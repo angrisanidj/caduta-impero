@@ -25,7 +25,7 @@
 var REGIONI=[
  {n:'I', it:'Porta Capena', la:'Porta Capena', cat:[3250,120,16,86,81,20], cur:{4:87},
   cosa:'Dalla porta Capena delle mura serviane verso sud, lungo la via Appia, fino al fiume Almone; con i versanti ovest e sud del Celio.',
-  mon:['antoniniano'], bordo:['arcocostantino'], ancore:[[75,110],[100,125],[118,150],[133,180]],
+  mon:['antoniniano'], bordo:['arcocostantino','sepolcroscipioni'], ancore:[[75,110],[100,125],[118,150],[133,180]],
   nota:'Il suo catalogo non nomina nessun monumento del modello; l\'acquedotto Antoniniano vi passa.'},
  {n:'II', it:'Celio', la:'Caelimontium', cat:[3600,127,27,85,65,15],
   cosa:'La parte centrale del Celio. Confinava con la regione I, con le mura aureliane e con la strada diritta dal Colosseo alla porta Celimontana e alla porta Asinaria.',
@@ -36,7 +36,7 @@ var REGIONI=[
   mon:['*colosseo','*ludusmagnus','*tito','*traiano'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
  {n:'IV', it:'Tempio della Pace', la:'Templum Pacis', cat:[2757,88,18,65,71,15], cur:{3:75,4:78},
   cosa:'La via Sacra dall\'inizio all\'atrio di Vesta, la Suburra e il Cispio, con la parte nord del Foro. Confinava con le mura serviane, con il vico Patricio e con il passaggio fra il foro di Nerva e quello di Vespasiano.',
-  mon:['*colosso','*metasudans','*metasudansvasca','*venere','*massenzio','*emilia','*emiliarovina','*antonino','pace','arcotito','cosma','santamarianova','mariamaggiore'], bordo:['casenerva','esquilino','arcocostantino','foronerva'],
+  mon:['*colosso','*metasudans','*metasudansvasca','*venere','*massenzio','colossocostantino','*emilia','*emiliarovina','*antonino','pace','arcotito','cosma','santamarianova','mariamaggiore'], bordo:['casenerva','esquilino','arcocostantino','foronerva'],
   ancore:[[36,12],[50,-30],[108,-55]],
   nota:'Il nome non può essere più antico del Tempio della Pace di Vespasiano. Il foro di Nerva sta in due cataloghi: in questo come «forum transitorium», in quello della VIII come foro di Nerva.'},
  {n:'V', it:'Esquilie', la:'Esquiliae', cat:[3850,180,22,75,74,15],
@@ -50,7 +50,7 @@ var REGIONI=[
   nota:'Fuori dalle mura la scena non dà tinta: dove finisse la regione non si sa.'},
  {n:'VII', it:'Via Lata', la:'Via Lata', cat:[3805,120,25,75,76,15],
   cosa:'Fra il tratto sud della via Flaminia, detto via Lata (oggi via del Corso), e la regione VI.',
-  mon:['*sole','*arcusnovus','arcoclaudio','arcoportogallo'], bordo:[], ancore:[],      // 27 novembre 2026: i due archi del gruppo «archivialata», ora voci a sé, ciascuno al suo punto sulla via Lata
+  mon:['*sole','*arcusnovus','arcoclaudio','arcoportogallo'], bordo:['sepolcrobibulo'], ancore:[],      // 27 novembre 2026: i due archi del gruppo «archivialata», ora voci a sé, ciascuno al suo punto sulla via Lata
   luoghi:'Il catalogo nomina un «campus Agrippae»: dove fosse esattamente, le pagine lette non lo dicono.'},
  {n:'VIII', it:'Foro Romano', la:'Forum Romanum (vel) Magnum', cat:[3480,130,18,86,120,20], cur:{3:85},
   cosa:'Il Foro (non tutta la via Sacra), i fori imperiali, il Campidoglio e la zona a sud, fino a una linea a nord del Foro Boario che attraversava il Velabro.',
@@ -63,7 +63,7 @@ var REGIONI=[
   mon:['*palatino','*settizodio','*magnamater','*tiberiana','domusflavia','domusaugustana','*apollopalatino'], bordo:['arcocostantino'], ancore:[[15,42],[25,35],[5,49],[20,49],[10,35]]},      // il Settizodio è nel catalogo della X («Septizonium divi Severi»)
  {n:'XI', it:'Circo Massimo', la:'Circus Maximus', cat:[2500,88,16,15,20,16], cur:{0:2600,1:89},
   cosa:'Molto irregolare: il Circo Massimo e il terreno fra il Tevere e le regioni IX, VIII, X, XII e XIII, col Foro Boario.',
-  mon:['circo','obelisco357','obeliscoflaminio','fiaccola357','fangocirco','*foroboario','ercolevincitore','portuno','giano'], bordo:['argentari'], ancore:[[-22,56],[22,86]],      // 27 novembre 2026: i pezzi del Foro Boario; l'arco degli Argentari, al Velabro, sul confine con la VIII
+  mon:['circo','obelisco357','obeliscoflaminio','fiaccola357','fangocirco','*foroboario','ercolevincitore','portuno','giano','cloaca'], bordo:['argentari'], ancore:[[-22,56],[22,86]],      // 27 novembre 2026: i pezzi del Foro Boario; l'arco degli Argentari, al Velabro, sul confine con la VIII
   nota:'Il catalogo nomina qui un «arcum divi Constantini»; l\'arco del modello sta dove si incontrano le regioni I, II, III, IV e X: le pagine lette non sciolgono la cosa.'},
  {n:'XII', it:'Piscina Pubblica', la:'Piscina Publica', cat:[2487,113,27,63,80,25], cur:{4:81},
   cosa:'La parte est dell\'Aventino. Confinava con la via Appia, con la regione I, con le mura aureliane e con due vicoli, quello della porta Raudusculana e quello della Piscina Pubblica. Il nome è quello di un antico quartiere con una grande vasca pubblica.',

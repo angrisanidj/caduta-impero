@@ -531,6 +531,33 @@ function marcoAurelio(B){
   pelle(B,f([[0,2.14,.04,.17,.05],[0,1.97,-.01,.23,.06],[0,1.77,-.04,.25,.065],[0,1.62,-.08,.26,.06],[0,1.54,-.1,.2,.04]]),BR,14,{sudd:2,patina:2.6,muscoli:[-3,-1.5,0,1.5,3].map(function(q){ return {t:2,wt:3,dir:[q*.18,0,-1],wa:.12,h:-.25}; })});
   pelle(B,f([[0,1.3,-.15,.14,.12],[0,1.29,-.24,.31,.23],[0,1.29,-.45,.322,.235],[0,1.27,-.62,.31,.22],[0,1.25,-.7,.14,.1]]),BR,18,{sudd:2,patina:2.6,muscoli:[-.6,-.35,-.12,.12,.35,.6].map(function(q){ return {t:2,wt:2.5,dir:[q,.3,0],wa:.18,h:-.12}; })});      // sul dorso del cavallo, con le pieghe che scendono
 }
+/* La statua colossale di Costantino (28 novembre 2026; l'utente: «verifica dove si trovava la grande statua ed i piedi di Costantino»). Fonti in coda a src/testi/topografia-fonti.md,
+   «Colosso, Lupa, sepolcri, Cloaca Massima». Musei Capitolini (scheda della testa e i due approfondimenti del 2024): trovata nel 1486 «in the western apse» della basilica di Massenzio;
+   alta in origine «between 10 and 12 metres»; testa di 2,60 m; «La statua è un acrolito, con le parti nude realizzate in marmo, montate su una struttura portante rivestita da
+   panneggi in bronzo dorato o in preziosi marmi colorati»; il modello è un dio «seduto in trono» col mantello che «lascia scoperti il torso, le braccia e il ginocchio»; fatta negli
+   anni dopo il 312 (scheda: 313-324). Platner e Ashby, Basilica Constantini: «The statue probably sat in this apse». Qui alta 12 m col basamento, seduta, rivolta verso la navata;
+   marmo per testa, torso, braccia, ginocchio destro, stinco destro e piedi (i frammenti che restano), bronzo dorato per il mantello (la fonte dice «o marmi colorati»: scelta).
+   Posa delle braccia, trono e basamento sono schema; la mano non tiene nulla, perché la fonte non dice che cosa tenesse. Misure in metri; la statua guarda +x, la sua destra è +z. */
+function colossoCostantino(B){
+  var B0=B, MA=P.marmo, BR=P.bronzo, F=.1, Y=-.4;
+  B=Object.create(B0); B.geo=function(g,c){      // il tipo delle statue (niente conci, crepe né crolli parziali); il colore resta quello del pezzo
+    if(!g.attributes.color){ var n=g.attributes.position.count, a=new Float32Array(n*3), cc=c||MA; for(var i=0;i<n;i++){ a[i*3]=cc.r; a[i*3+1]=cc.g; a[i*3+2]=cc.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); }
+    return B0.geo.call(this,g,P.statua); };
+  function f(l){ return l.map(function(q){ return [q[0]*F,(q[1]+Y)*F,q[2]*F,q[3]*F,(q[4]==null?q[3]:q[4])*F]; }); }
+  function p(x,y,z){ return [x*F,(y+Y)*F,z*F]; }
+  B.scatola(.75,.06,.85,0,0,0,MA).scatola(.42,.4,.72,-.06,.06,0,MA).scatola(.08,.55,.72,-.30,.46,0,MA);      // basamento, sedile e schienale del trono (schema)
+  pelle(B,f([[-1.3,5.2,0,1.3,1.6],[-1.3,6,0,1.25,1.65],[-1.25,7,0,1.15,1.55],[-1.25,8,0,1.2,1.75],[-1.3,8.8,0,1.1,1.9],[-1.3,9.4,0,.8,1.4],[-1.3,9.7,0,.45,.5]]),MA,14,{sudd:2,patina:1.4});      // il torso nudo
+  pelle(B,f([[-1.2,9.5,0,.5],[-1.15,10,0,.55,.5],[-1.05,10.4,0,.95,.8],[-1,11,0,1.15,.95],[-1.05,11.6,0,1.1,.95],[-1.1,12.1,0,.85,.75],[-1.15,12.4,0,.3]]),MA,14,{sudd:2,patina:1.2});      // collo e testa: 2,6 m dal mento alla cima
+  function ar(a,b,r0,r1,c,l,g){ return arto(B,a,b,r0*F,r1*F,c,l,g); }      // arto coi raggi in metri
+  ar(p(.05,11.15,0),p(.3,10.8,0),.17,.12,MA,6,false);                                                                                       // il naso
+  [1,-1].forEach(function(k){ ar(p(-1.3,8.8,k*1.9),p(-.9,6.9,k*2.35),.6,.5,MA,8); });                                                      // le braccia
+  ar(p(-.9,6.9,2.35),p(1,7.5,2.3),.48,.38,MA,8); palla(B,.05,.14,(7.6+Y)*F,.23,MA,1,.8,.9);                                                // il braccio destro in avanti e la mano (posa: schema)
+  ar(p(-1,6.9,-2.35),p(.8,6.1,-1.6),.48,.38,MA,8); palla(B,.05,.115,(6+Y)*F,-.15,MA,1,.8,.9);                                              // il sinistro appoggiato sulla coscia
+  pelle(B,f([[.4,5.5,-2.1,.4,.35],[.5,5.6,-1.6,2.1,.75],[.5,5.7,0,2.2,.8],[.5,5.6,1.6,2.1,.75],[.4,5.5,2.1,.4,.35]]),BR,14,{sudd:2,patina:2});      // il mantello sul grembo, di bronzo dorato
+  palla(B,.075,.27,(5.4+Y)*F,.11,MA,1,.9,1); ar(p(2.7,5.2,1.1),p(2.9,1.5,1.2),.55,.4,MA,8);                                                 // il ginocchio destro scoperto e lo stinco
+  ar(p(2.6,5.2,-1.1),p(2.8,1.5,-1.2),.65,.5,BR,8); ar(p(2.6,5.4,0),p(2.9,1.6,0),.6,.45,BR,8,false);                                           // la gamba sinistra sotto il mantello e il lembo che scende fra le gambe
+  [1,-1].forEach(function(k){ ar(p(2.75,1.25,k*1.2),p(3.9,1.05,k*1.25),.45,.35,MA,7,false); });                                             // i piedi
+}
 /* La Pigna di bronzo (27 novembre 2026; l'utente: «Anche la pigna»). Musei Vaticani (pagina del restauro del 2020): fatta fra il I e il II secolo d.C. da Publius Cincius Salvius,
    «doveva ornare un monumento pubblico della Roma antica, forse nel Campo Marzio»; alta quasi 4 m (en.wikipedia, «Fontana della Pigna», dalla pagina storica del Vaticano), un
    tempo gettava acqua dalla cima. Forma guardando la fotografia di Wikimedia Commons «Rome - Pine cone.jpg» (27 novembre 2026): un ovale appuntito in alto, largo poco più di metà
@@ -1378,6 +1405,8 @@ var M=[
     B.colonne(-1,3.75,1,3.75,4,1.5,.09,0).scatola(2.6,.14,.8,0,1.5,3.7,P.marmo);                                  // il portico d'ingresso sul fianco sud
     B.cilindro(1,2.4,0,0,-3.3,P.mattone,null,16).cupola(1,0,2.4,-3.3,P.intonaco,.6);                               // l'abside nord, la sala del tribunale
  }},
+ {id:'colossocostantino', nome:'Statua colossale di Costantino', etichetta:'Colosso di Costantino', x:20.726,z:5.44, ry:-.35, come:'massenzio', zone:[], fa:function(B){ colossoCostantino(B); }},      // 28 novembre 2026: seduta nell'abside ovest della basilica (x -4,55 nel riferimento della basilica, girata come lei), rivolta verso la navata; fino all'847 la si vede solo da dentro
+
  {id:'venere', nome:'Tempio di Venere e Roma', x:36.3,z:17.8, ry:-.42, zone:[[0,0,[3.75,1.5],3.5],[-9,4.5,4.5,6]], fa:function(B){      // tempio di Venere e Roma. Zone (25 novembre 2026): il podio, spianato fino ai suoi muri; il colmo della Velia verso il Foro, dove stanno l'arco di Tito e la via Sacra
     /* Posizione e orientamento dal contorno della piattaforma su OpenStreetMap (relazione 1841091, 23 novembre 2026): i lati lunghi corrono a circa 24° a sud dell'est, lungo la via Sacra,
        che passa libera fra il podio e il Palatino. Prima era girato di 7° di meno e copriva la strada a est dell'Arco di Tito.
@@ -2186,8 +2215,20 @@ var M=[
     l'attico tolto nel 1827 non c'è. Arco degli Argentari (204): architrave su due piloni, alto 6,15 m, luce 3,30 (Platner e Ashby). Cloaca: arco di circa 4,5 m (a memoria). */
  {id:'foroboario', nome:'Foro Boario', x:-29,z:37, ry:0, altoFisso:2.0100255, raggioFisso:11.6825, zone:[[-8.57,4.76,1.2],[-7.45,-.89,1.3],[8.02,-2.06,1],[9.96,-3.56,.5],[-12.93,3.79,.5]], fa:function(B){      // altoFisso, raggioFisso: le misure del gruppo prima che i quattro pezzi qui sotto ne uscissero (27 novembre 2026)
     var X=-29, Z=37;
-    /* il tempio rotondo, il tempio di Portuno, l'arco di Giano e l'arco degli Argentari sono monumenti a sé dal 27 novembre 2026 (id 'ercolevincitore', 'portuno', 'giano', 'argentari', qui sotto) */
-    luogo(B,X,Z,-41.93,40.79,0,.5,function(B){ B.scatola(.3,.7,1.2,0,-.55,0,P.tufo).vano(-.16,-.55,0,0,1,.45,.5); });
+    /* il tempio rotondo, il tempio di Portuno, l'arco di Giano e l'arco degli Argentari sono monumenti a sé dal 27 novembre 2026 (id 'ercolevincitore', 'portuno', 'giano', 'argentari', qui sotto);
+       lo sbocco della Cloaca Massima dal 28 novembre 2026 (id 'cloaca'): qui prima c'era un blocco «a memoria» */
+ }},
+ /* Lo sbocco della Cloaca Massima nel Tevere (28 novembre 2026). Platner e Ashby, Cloaca Maxima: «The three concentric arches at the mouth of it, which show a combination of Gabine
+    stone and Grotta Oscura stone, are assigned to 100 B.C. or slightly before»; il canale presso il Foro è alto 4,20 m e largo 3,20; la bocca non ha misure nella voce. Il punto è quello
+    di Nominatim (nodo 4754734734) portato sull'orlo dell'acqua del modello, a 5,6 unità dalla linea del fiume (sul punto vero il modello ha la riva asciutta); la fronte guarda il fiume.
+    Qui: luce di 3,20 m come il canale, soglia appena sopra il pelo dell'acqua (y -0,50), tre ghiere che sporgono a gradini, alternate grigio (pietra gabina) e giallo (tufo di Grotta
+    Oscura: quale ghiera sia di quale pietra è una scelta), muro di sponda lungo 14 m. Altezze, spessori e lunghezza del muro sono schema. Niente condotto sotterraneo. */
+ {id:'cloaca', nome:'Sbocco della Cloaca Massima', etichetta:'Cloaca Massima', x:-42.19,z:40.94, ry:-1.035, zone:[], fa:function(B){      // il piede del monumento cade a y -0,78 (quota del terreno grezzo): il muro scende di 0,5 sotto, la soglia sta a +0,29 (y -0,49, appena sopra il pelo dell'acqua a -0,50), la cima a +0,78 (y 0)
+    B.dentro(0,0,-.02,0,function(C){ muroForato(C,1.4,1.28,.04,[[0,.56,1.21]],P.granito,-.5); });                                      // la ghiera esterna e il muro di sponda
+    B.dentro(0,0,-.06,0,function(C){ muroForato(C,1.4,1.28,.04,[[0,.44,1.15]],P.tufo,-.5); });                                         // la seconda
+    B.dentro(0,0,-.1,0,function(C){ muroForato(C,1.4,1.28,.04,[[0,.32,1.09]],P.granito,-.5); });                                       // la terza, sulla luce del canale
+    B.scatola(.56,.79,.12,0,-.5,-.06,P.tufo).scatola(1.4,1.28,.88,0,-.5,-.56,P.tufo);                                                    // sotto il pelo dell'acqua il muro è pieno; dietro, il corpo della sponda
+    B.scatola(.32,.14,.01,0,.29,-.117,P.ombra).geo(new THREE.CircleGeometry(.16,10,0,Math.PI).translate(0,.43,-.115),P.ombra);          // il buio del condotto nella luce dell'arco
  }},
  /* Edifici del Foro Boario resi monumenti a sé il 27 novembre 2026: stesso disegno, stesso posto (il punto che il gruppo dava a luogo()), stessa quota del piede; ora hanno nome,
     scheda e storia propria. Fonti in coda a src/testi/topografia-fonti.md, «Mancanti aggiunti, secondo gruppo». */
@@ -2354,6 +2395,32 @@ var M=[
  {id:'eurisace', nome:'Sepolcro di Eurisace', x:248.73,z:11.94, ry:1.187, zone:[[0,0,.7]], fa:function(B){
     B.scatola(.8,.95,.6,0,0,0,P.travertino).scatola(.84,.18,.64,0,.72,0,P.marmo);                    // il fregio con le scene della panificazione
     [.2,.45].forEach(function(y){ B.aperture(-.4,.31,.4,.31,6,y,.14,.07).aperture(.4,-.31,-.4,-.31,6,y,.14,.07); });      // le file di bocche cilindriche
+ }},
+ /* Sepolcri lungo le vie (28 novembre 2026; l'utente: dei monumenti arrivati fino a noi «devono esserci tutti»). Fonti in coda a src/testi/topografia-fonti.md, «Colosso, Lupa, sepolcri,
+    Cloaca Massima». La fronte del sepolcro guarda +z locale.
+    Bibulo (Platner e Ashby, Sepulcrum Bibuli): sul lato est della via Flaminia, al piede del Campidoglio, dentro le mura; resta la fronte (lato sud-ovest) col principio del lato sud-est;
+    travertino, tufo dove non si vedeva; uno stereobate alto 4,76 m e largo 6,50, sopra quattro lesene tuscaniche, una nicchia in mezzo (probabile) e tavole per le iscrizioni ai lati,
+    fregio con ghirlande, rosette e bucrani. Posto e verso dal contorno di OpenStreetMap (way 124808519: fronte di 6,4 m, rivolta a sud-ovest); spostato 1,8 m a nord-est perché la
+    strada 18 del modello (il clivo Argentario) gli passerebbe sopra lo spigolo. Profondità (5 m) e altezza della parte alta sono schema. */
+ {id:'sepolcrobibulo', nome:'Sepolcro di Bibulo', etichetta:'Bibulo', x:-17.13,z:-30.66, ry:-.571, zone:[[0,0,.45]], fa:function(B){
+    B.scatola(.65,.4,.5,0,-.4,0,P.tufo).scatola(.65,.476,.5,0,0,0,P.travertino).scatola(.61,.38,.46,0,.476,0,P.travertino).scatola(.67,.07,.52,0,.856,0,P.travertino);      // stereobate, parte alta, trabeazione
+    [-.27,-.09,.09,.27].forEach(function(x){ B.scatola(.05,.38,.03,x,.476,.245,P.travertino); });                                          // le quattro lesene tuscaniche
+    [-.18,.18].forEach(function(x){ B.scatola(.1,.13,.02,x,.6,.245,P.marmo); });                                                         // le tavole delle iscrizioni
+    B.vano(0,.55,.231,0,1,.1,.24).scatola(.6,.08,.02,0,.33,.255,P.marmo);                                                                // la nicchia e l'iscrizione sullo stereobate
+ }},
+ /* Sepolcro degli Scipioni (Platner e Ashby, Sepulcrum Scipionum): «about 400 metres south-east» dal bivio della via Latina, su una traversa fra l'Appia e la Latina; la fronte
+    era la roccia tagliata a picco e intonacata, lunga circa 25 m, dipinta; un ingresso principale e forse una finestra; nel III e IV secolo vi si costruisce sopra una casa.
+    Posto dal contorno dell'area su OpenStreetMap (way 254710670). La fronte sul lato nord-ovest dell'area, verso la Latina, è una nostra scelta; altezza, ingresso e finestra sono schema. */
+ {id:'sepolcroscipioni', nome:'Sepolcro degli Scipioni', etichetta:'Scipioni', x:126.07,z:183.36, ry:-2.512, zone:[[0,-.6,.95]], fa:function(B){
+    B.scatola(2.8,.55,1.4,0,-.05,-.72,P.tufo).scatola(2.84,.03,1.44,0,.5,-.72,P.prato).scatola(2.5,.45,.04,0,0,.0,P.intonaco);           // il banco di tufo, l'erba sopra, la fronte intonacata
+    B.scatola(.16,.25,.01,-.3,.1,.025,P.ombra).scatola(.09,.09,.01,.55,.28,.025,P.ombra);                                                  // l'ingresso e la finestra
+ }},
+ /* Sepolcro di Q. Sulpicio Massimo, morto a undici anni dopo aver vinto nella poesia improvvisata ai terzi giochi Capitolini, nel 95 per la voce (Platner e Ashby, Sepulcra: «found in 1871 inside the east tower of the Porta
+    Salaria, which had been built over it»): fuori dalla porta, a est della Salaria; dal 271 sta dentro la torre (il blocco di marmo sotto la torre est in js/mura.js). Il punto è quello
+    di quel blocco; forma e misure (un altare di marmo su uno zoccolo, rivolto verso la strada) sono schema: la fonte dà solo il posto. */
+ {id:'sepolcrosulpicio', nome:'Sepolcro di Sulpicio Massimo', etichetta:'Sulpicio Massimo', x:106.98,z:-203.0, ry:-1.595, zone:[[0,0,.3]], fa:function(B){
+    B.scatola(.32,.05,.26,0,0,0,P.travertino).scatola(.24,.22,.18,0,.05,0,P.marmo).scatola(.28,.04,.22,0,.27,0,P.marmo);
+    B.vano(0,.09,.091,0,1,.08,.12);                                                                                                       // la nicchia con la figura del ragazzo
  }},
  /* Archi della via Lata. Arco di Claudio (51-52), sull'acqua Vergine dove passa la via Lata, «in ruins as early as the eighth century» (Platner e Ashby, Arcus Claudii); posizione da it.wikipedia
     (41,89932 N, 12,48110 E): l'acquedotto del modello, interpolato, passa una quarantina di metri più a nord. Arco di Portogallo, «close to the Ara Pacis», di età incerta, con rilievi di Adriano;

@@ -453,6 +453,17 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa resta**: riserve 291-300 in `src/design/riserve.md` (il 720 e l'847, il cortile basso dell'Augustana, la Tiberiana piccola, le divisioni dello stadio, `PIANTA_REG` da rifare).
 - **Peso**: palazzo da 7.716 a 13.044 triangoli; scena intera a «media» +0,3% nel 300 (+10.044 su 3,44 milioni) e +0,25% nell'800; un disegno in più fino al 537 (l'acqua della vasca), nessuno dopo; nessun materiale o shader nuovo.
 
+## 45. Colosso di Costantino, Lupa, sepolcri, Cloaca Massima (28-29 novembre, notte)
+
+- **Colosso di Costantino**: le fonti lette (Musei Capitolini e Platner e Ashby) dicono che i pezzi furono trovati nel 1486 nell'abside ovest della basilica di Massenzio, dove la statua «probably sat»; era seduta in trono, alta 10-12 m (o circa 13, secondo un'altra pagina dei Musei Capitolini), un acrolito: parti nude di marmo e mantello di bronzo dorato o di marmi colorati. Ora c'è (`colossocostantino`), seduta nell'abside ovest, dal 315 all'847. **Dall'esterno non si vede**: la basilica è chiusa, e nell'847, quando cade la volta, il modello la toglie. La scheda si apre dall'elenco dei monumenti e la scheda della basilica la nomina.
+- **Lupa**: non c'è. Due cronisti del X secolo nominano un luogo dei giudizi al Laterano detto «ad Lupam», raccontando fatti dei tempi di Carlo Magno e di Ludovico il Pio; ma non dicono che statua ci fosse, e l'età della Lupa di oggi è discussa (catalogo dello Stato: «V sec. a.C. / età medievale»). Tutto questo è scritto nella scheda del Patriarchio.
+- **Sepolcri nuovi**: Bibulo (al piede del Campidoglio, sulla Flaminia), Scipioni (fra Appia e Latina), Sulpicio Massimo (fuori porta Salaria fino al 271, poi dentro la torre). Lasciati fuori, col motivo, in `src/design/riserve.md` (308): Galba, Platorino, i colombari sotterranei, Cecilia Metella.
+- **Cloaca Massima**: c'era solo un blocco «a memoria» dentro il gruppo del Foro Boario; ora lo sbocco è un monumento a sé, con tre ghiere a gradini nel muro di sponda, la soglia appena sopra il pelo dell'acqua.
+- **Dove guardare**: la basilica di Massenzio nel 400 e nell'852; il sepolcro di Bibulo dalla via Lata nel 235 e nell'800; gli Scipioni dall'Appia; porta Salaria nel 235 e nel 300; la riva del Tevere davanti al Foro Boario. Foglio: `src/prove/resti-antichi/foglio.png` (il colosso è fotografato con la basilica tolta).
+- **Che cosa sarebbe un difetto**: un sepolcro che galleggia o che sta sulla strada; la Cloaca che buca la riva o sta sott'acqua; il colosso che spunta dal tetto della basilica.
+- **Da decidere tu**: se il colosso, chiuso nella basilica, va mostrato in qualche modo (riserva 301).
+- **Peso**: 2.432 triangoli nuovi in tutto (il colosso 1.944); scena intera a «media», vista d'insieme: +364 triangoli nel 300 (+0,02%), +2.308 nell'800 (+0,09%); un disegno in più nel 300, due nell'800; nessun materiale né shader nuovo. Case: 2.434, identiche per numero, posto e tipo.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
