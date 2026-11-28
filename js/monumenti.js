@@ -38,7 +38,7 @@ function basilica(B,w,d,h,x,z,tetto){                    // basilica civile a du
    la trabeazione è poco più di un quinto dell'altezza delle colonne (proporzione corrente, non letta); il tetto è a una falda, dalla cima del muro di fondo all'architrave, come nei portici veri, con la pendenza bassa
    dei tetti di coppi (circa 17°). La cima dell'architrave sta dove prima stava la lastra; i muri sono un metro più bassi (prima sporgevano sopra il tetto e gettavano
    sulla falda un'ombra radente a dente di sega). Il lato senza muro (+z) ha una seconda fila di colonne verso l'esterno, su cui poggia la falda: è uno schema. */
-function portico(B,w,d,x,y,z,h,suolo){
+function portico(B,w,d,x,y,z,h,suolo,porte){
   var m=.65, a=y+.1, he=h*.18, hc=h-he, r=hc/20, ia=r*6.5, X0=x-w/2+m, X1=x+w/2-m, Z0=z-d/2+m, Z1=z+d/2-m, ya=a+h, yo=a+h+.17, k;
   function quante(L){ return Math.max(3,Math.round(L/ia)+1); }
   var nx=quante(X1-X0), nz=quante(Z1-Z0), sz=(Z1-Z0)/(nz-1);
@@ -63,7 +63,11 @@ function portico(B,w,d,x,y,z,h,suolo){
       B.quad(lungo(O[k],O[j],f0),lungo(O[k],O[j],f1),lungo(I[k],I[j],f1),lungo(I[k],I[j],f0),P.coppi); }
     B.fc=0; }
   trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
-  B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo).scatola(.14,h+.27,d,x-w/2,y,z,P.tufo).scatola(.14,h+.27,d,x+w/2,y,z,P.tufo);
+  B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo);
+  /* porte (28 novembre 2026, foro di Nerva): i muri di testa a x-w/2 (porte.x0) e a x+w/2 (porte.x1) possono avere archi aperti, [[z del centro, larghezza, altezza]…] */
+  [[-1,(porte||{}).x0],[1,(porte||{}).x1]].forEach(function(q){ var xm=x+q[0]*w/2;
+    if(!q[1]||!q[1].length){ B.scatola(.14,h+.27,d,xm,y,z,P.tufo); return; }
+    B.dentro(xm,y,z,PI/2,function(B){ muroForato(B,d,h+.27,.14,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),P.tufo); }); });      // girato di 90 gradi: la x del muro va verso -z
 }
 /* Muri di sostegno attorno a un rettangolo, da y0 a y1 (25 novembre 2026): dove il terreno scende oltre il bordo di una terrazza si vede il muro, non il vuoto sotto l'edificio */
 function zoccolo(B,x0,x1,z0,z1,y0,y1,colore,s){ var h=y1-y0, c=colore||P.mattone; s=s||.3;
@@ -961,7 +965,7 @@ var M=[
       B.striscia(es,0,es,1.7,P.tufo,false).striscia(es,1.7,ce,2.1,P.coppi,false); });
  }},
  {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', x:10.7,z:-8.9, ry:.672, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
-    portico(B,12,4.2,0,0,0,1.2); B.tempio(1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6});                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
+    portico(B,12,4.2,0,0,0,1.2,null,{x0:[[-.7,.6,.95],[.7,.6,.95]], x1:[[1.5,.5,.9]]}); B.tempio(1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6});      // le porte (28 novembre 2026): il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva una, «east of the temple», l'arcus Aurae (Platner e Ashby, Forum Nervae). Il posto lungo il muro, la larghezza (6 e 5 m) e l'altezza (9,5 e 9 m) degli archi sono schema; le due strade arrivano nei fornici (src/roma/genera.mjs, RM.strozzature)                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
  }},
  {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:0,z:-13.2, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
     portico(B,7,15,0,0,0,1.1); B.tempio(2.6,3.6,1.7,0,-5.2,0,{fronte:8});
@@ -974,7 +978,7 @@ var M=[
       B.striscia(es,0,es,1.7,P.marmo,false).striscia(es,1.7,ce,2.1,P.coppi,false); });        // le due grandi esedre ai lati della piazza
     basilica(B,17,5.6,2.4,0,-7.6,P.bronzo);                                                  // basilica Ulpia, con le absidi alle due testate
     [-1,1].forEach(function(q){ B.cilindro(2.5,2,q*8.5,0,-7.6,P.marmo,null,18).cilindro(2.5,.55,q*8.5,2,-7.6,P.bronzo,.3,18); });
-    B.scatola(2,1.8,2.6,-2.8,0,-11.6,P.mattone).scatola(2,1.8,2.6,2.8,0,-11.6,P.mattone);     // biblioteche
+    [-1,1].forEach(function(q){ B.scatola(2,1.8,1.8,q*2.2,0,-11.3,P.marmo).falde(2.1,.45,1.95,q*2.2,1.8,-11.3,P.coppi,0,P.marmo); });      // le biblioteche (28 novembre 2026): «On either side of the column and abutting against the north-east wall of the basilica were the two buildings of the library», attorno a «a small rectangular court, 24 metres wide and 16 deep» (Platner e Ashby, Forum Traiani). Qui due aule fra la basilica e il tempio, a 24 m l'una dall'altra, profonde 18 m; la larghezza (20 m), l'altezza (18 m), il tetto a due falde col frontone verso la colonna sono schema, detto nella scheda
     B.tempio(3.8,5.4,2.4,0,-16.4,PI,{fronte:8,lati:9,podio:.7});                              // tempio del Divo Traiano
  }},
  {id:'pace', nome:'Tempio della Pace', x:16.9,z:-2.6, ry:.672, come:'fori', zone:[], fa:function(B){      // una piazza a giardino di circa 110 x 105 m (Fogagnolo e Rossi 2010); con le aule di fondo il complesso arriva a 125 m
@@ -1903,8 +1907,14 @@ var M=[
             arto(Bk,[0,.11,.06],[0,.155,.1],.017,.013,MULO,5,false); palla(Bk,.021,0,.155,.118,MULO,.8,.8,1.5,5);
             if(carico) [-1,1].forEach(function(a){ palla(Bk,.03,a*.058,.1,-.01,ANF[(a+1)/2],1,1.2,1,6); }); }); };
           var ryA=Math.atan2(ux,uz), ryR=Math.atan2(-ux,-uz), q2;
-          for(q2=0;q2<8;q2++){ var sA=1+q2*2.5; if(sA>LL-.6) break; bestia(A0[0]+ux*sA+uz*.09,A0[1]+uz*sA-ux*.09,ryA,true); }      // all'andata, a destra
-          for(q2=0;q2<3;q2++){ var sR=3.2+q2*6; bestia(A0[0]+ux*sR-uz*.09,A0[1]+uz*sR+ux*.09,ryR,false); }      // al ritorno, scariche
+          /* I mulattieri (28 novembre 2026; l'utente vuole anche chi guida le bestie). IPOTESI, come il bovaro delle chiatte (js/vita.js): nessuna fonte letta li nomina.
+             Un uomo a piedi ogni due o tre bestie, sul lato esterno della stradella, all'altezza del collo della bestia; la figura comune della gente (RM.figura.uomo), ferma,
+             in lana non tinta. Quanti e dove camminano è schema, detto nella scheda */
+          var posti=RM.testaccio.mulattieri=[], uomo=function(x,z,ry,k){ posti.push([x-gp.x,z-gp.z,RM.hSuolo(x,z)+.1-gp.y,ry,k]); };      // fatti più sotto, quando c'è RM.figura (js/vita.js si carica dopo)
+          for(q2=0;q2<8;q2++){ var sA=1+q2*2.5; if(sA>LL-.6) break; bestia(A0[0]+ux*sA+uz*.09,A0[1]+uz*sA-ux*.09,ryA,true);      // all'andata, a destra
+            if(q2%3===0) uomo(A0[0]+ux*(sA+.08)+uz*.22,A0[1]+uz*(sA+.08)-ux*.22,ryA,q2); }
+          for(q2=0;q2<3;q2++){ var sR=3.2+q2*6; bestia(A0[0]+ux*sR-uz*.09,A0[1]+uz*sR+ux*.09,ryR,false);      // al ritorno, scariche
+            if(q2===1) uomo(A0[0]+ux*(sR-.08)-uz*.22,A0[1]+uz*(sR-.08)+ux*.22,ryR,q2); }
           var carovana=Bk.maglia(RM.matPietra()); carovana.receiveShadow=true; carovana.castShadow=!RM.piccolo; o.g.add(carovana); RM.testaccio.carovana=carovana; }
         /* dopo il modulo dei monumenti (che qui si aggiunge in coda): la tinta dello stato «abbandonato» scurirebbe i cocci come un muro sporco, e l'erba incolta dello shader
            del prato (uCrepe; con uVerde scura come i rovi dei recinti) seguirebbe i tempi degli edifici. Qui: cocci appena più spenti col tempo, e l'erba incolta dello shader
@@ -1926,6 +1936,10 @@ var M=[
         o.g.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2)); o.mat.map=tx; o.mat.needsUpdate=true; }
       var tq=RM.QUALITA&&RM.QUALITA.verde, fr=tq&&tq[RM.q]!=null?tq[RM.q]:1;
       vivo.visible=anno<265.5; if(RM.testaccio.carovana) RM.testaccio.carovana.visible=vivo.visible;
+      if(RM.testaccio.mulattieri && !RM.testaccio.uomini && RM.figura){ var Bu=new RM.Costruttore(), LANA=RM.lanaGrezza||{};      // i mulattieri della stradella (più sopra): la figura comune, ferma, in lana non tinta
+        RM.testaccio.mulattieri.forEach(function(p){ RM.figura.uomo(Bu,p[0],p[1],p[2],[LANA.crema,LANA.bruno,LANA.grigio][p[4]%3],null,p[3]); });
+        var mu=RM.testaccio.uomini=Bu.maglia(RM.matPietra()); mu.receiveShadow=true; mu.castShadow=!RM.piccolo; o.g.add(mu); }
+      if(RM.testaccio.uomini) RM.testaccio.uomini.visible=vivo.visible;
       if(fr===qU && (anno===ultimo || (RM.inViaggio && Math.abs(anno-ultimo)<.05))) return; ultimo=anno; qU=fr;      // all'arrivo l'anno esatto (28 novembre 2026)
       var v=verde(anno);
       var nn=0; cespi.forEach(function(e){ var w=Math.max(0,Math.min(1,(v-.3-.6*e.soglia)*4)); if(w<=0||e.q>=fr) return;
@@ -2651,6 +2665,8 @@ M.forEach(function(o){
 /* dove una strada passa sotto un arco si stringe alla luce del fornice: [x, z, raggio, mezza larghezza] (24 novembre 2026: con strade larghe 16 m e fornici di 5 o 6, anche un arco
    ben centrato sembrava stare «accanto» alla strada) */
 RM.strozzature=[[-34.81,-75.79,2,.28],[-48,-117.8,2,.21],[-31.24,-63.12,2,.23],[133.07,-36.43,1.6,.34],[27.2,20.15,1.6,.25],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25],[-155.49,-94.14,1.6,.26],[-7.53,.64,.9,.3]];      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
+RM.strozzature.push([16.33,-11.46,1.5,.22],[5.6,-5.7,1,.27]);      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
+RM.strozzature.push([-22,-37,3,.45]);      // 28 novembre 2026: la via Lata comincia larga quanto il clivo Argentario (9 m) e arriva ai suoi 16 m in 30 m: prima i due nastri si toccavano sfalsati
 /* Le porte delle mura di Aureliano (28 novembre 2026): dove una strada taglia la cinta (prima in js/mura.js, che ora legge RM.portePosti), col nome antico e la mezza larghezza
    della strada sotto i fornici. I nomi: Platner e Ashby, le voci delle singole porte (frasi in src/testi/topografia-fonti.md, «Le porte delle mura, una per una»); il punto
    viene da OpenStreetMap (RM_TOPO.porte) o, per Aurelia e Prenestina, dal solo incrocio con la strada. Le porte senza strada (Pinciana, Metronia) stanno sul punto di OpenStreetMap. */
