@@ -473,15 +473,49 @@ function posaSuolo(){
      RM.pianiFermi (da js/monumenti.js, campo fermo dei monumenti): rettangoli [x, z, coseno, seno, mezza lunghezza, mezza larghezza, quota]; ogni vertice che sta a meno di una
      diagonale di cella dal rettangolo non sale sopra la quota del piano, così nessun triangolo che tocca la pianta esce sopra il pavimento. RM.h non cambia: case e alberi restano dove erano */
   var FERMI=RM.pianiFermi||[], passoC=2/S;
+  /* Le rive del Tevere (28 novembre 2026; l'utente, sull'iPhone, lontano dal centro: «Le rive a spine del Tevere»). L'acqua è una maglia sua, piatta a -0,5 e larga 5,6 unità per
+     lato; la riva che si vede è dove il suolo esce dall'acqua. RM.h scende verso il letto con una pendenza lievissima (da -0,1 a -0,6 in sessanta metri), quindi un triangolo del
+     suolo largo 70-140 m, interpolato fra un vertice in acqua appena sotto il pelo e uno sulla riva appena sopra, usciva dall'acqua a decine di metri dall'orlo, a denti di sega
+     sui suoi spigoli. Ora i soli vertici IN ACQUA (sotto la maglia dell'acqua, che è opaca: non si vedono) scendono quanto serve perché ogni spigolo che li unisce a un vertice
+     della riva esca dall'acqua all'orlo o appena fuori: per un vicino a riva A (distanza dall'orlo eA, quota yA) e il vertice in acqua B (eB < 0) basta yB <= -0,53 - (yA+0,53)·|eB|/eA.
+     I vertici della riva non si toccano: la riva resta com'era e l'orlo che si vede è quello liscio della maglia dell'acqua. RM.h non cambia (case e alberi fermi). */
+  /* La distanza si misura dalla curva che disegna l'acqua (la stessa di magliaFiume, con i prolungamenti), non dalla spezzata di RM.FIUME: nelle anse le due si scostano
+     di qualche unità e un vertice «a riva» per la spezzata stava in acqua per la curva (un dente rimasto alla prima prova). Punti ogni unità, in secchi di 10 per 10. */
+  var RIVA_W=5.6, fiumeOk=!!(RM.FIUME&&RM.FIUME.length>1), eRiva=new Float32Array(pos.count), yRiva=new Float32Array(pos.count), SECCHI={};
+  if(fiumeOk){ var Lf=RM.FIUME, fa=Lf[0], fa1=Lf[1], fz=Lf[Lf.length-1], fz1=Lf[Lf.length-2], la=Math.hypot(fa[0]-fa1[0],fa[1]-fa1[1]), lz=Math.hypot(fz[0]-fz1[0],fz[1]-fz1[1]), pre=[], post=[], kk;
+    for(kk=10;kk>=1;kk--) pre.push([fa[0]+(fa[0]-fa1[0])/la*250*kk,fa[1]+(fa[1]-fa1[1])/la*250*kk]);
+    for(kk=1;kk<=10;kk++) post.push([fz[0]+(fz[0]-fz1[0])/lz*250*kk,fz[1]+(fz[1]-fz1[1])/lz*250*kk]);
+    var cvF=new THREE.CatmullRomCurve3(pre.concat(Lf,post).map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), nF=Math.round(cvF.getLength());
+    cvF.arcLengthDivisions=nF*2; cvF.updateArcLengths();
+    for(kk=0;kk<=nF;kk++){ var pF=cvF.getPointAt(kk/nF), chF=Math.floor(pF.x/10)+','+Math.floor(pF.z/10); (SECCHI[chF]||(SECCHI[chF]=[])).push(pF.x,pF.z); } }
+  function distAcqua(x,z){ var cx=Math.floor(x/10), cz=Math.floor(z/10), m=1e18, a, b, s, q;
+    for(a=-2;a<=2;a++) for(b=-2;b<=2;b++){ s=SECCHI[(cx+a)+','+(cz+b)]; if(!s) continue; for(q=0;q<s.length;q+=2) m=Math.min(m,(s[q]-x)*(s[q]-x)+(s[q+1]-z)*(s[q+1]-z)); }
+    return m>400?1e9:Math.sqrt(m); }
   for(i=0;i<pos.count;i++){
     x=curva(pos.getX(i)); z=curva(pos.getZ(i));
-    var yV=RM.h(x,z);
+    var yV=RM.h(x,z), diagC=Math.hypot(curva(Math.min(1,Math.abs(pos.getX(i))+passoC))-curva(Math.abs(pos.getX(i))),curva(Math.min(1,Math.abs(pos.getZ(i))+passoC))-curva(Math.abs(pos.getZ(i))));
     for(var kf=0;kf<FERMI.length;kf++){ var pf=FERMI[kf], dxf=x-pf[0], dzf=z-pf[1];
       var df=Math.hypot(Math.max(Math.abs(dxf*pf[2]-dzf*pf[3])-pf[4],0),Math.max(Math.abs(dxf*pf[3]+dzf*pf[2])-pf[5],0));
-      if(df<Math.hypot(curva(Math.min(1,Math.abs(pos.getX(i))+passoC))-curva(Math.abs(pos.getX(i))),curva(Math.min(1,Math.abs(pos.getZ(i))+passoC))-curva(Math.abs(pos.getZ(i))))+.2 && yV>pf[6]) yV=pf[6]; }
+      if(df<diagC+.2 && yV>pf[6]) yV=pf[6]; }
+    eRiva[i]=fiumeOk?distAcqua(x,z)-RIVA_W:1e9; yRiva[i]=yV;
     pos.setXYZ(i,x,yV,z); uv.setXY(i,x/42,z/42);
     urb[i*2]=coloreSuolo(x,z,c); urb[i*2+1]=urb[i*2]>0?nucleo(x,z):0; col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
   }
+  /* Un triangolo coi tre vertici a riva può avere un lato che taglia l'acqua (all'apice di un'ansa, o dove la cella è larga quanto il fiume): lì il suolo passava sopra l'acqua.
+     I due capi di quel lato scendono appena sotto il pelo; è il solo caso in cui un vertice di riva si abbassa (RM.riveAbbassate li conta). */
+  var abbassati=[];
+  if(fiumeOk) for(i=0;i<pos.count;i++){ if(eRiva[i]<0 || eRiva[i]>25 || yRiva[i]<=-.56 || yRiva[i]>3 || Math.abs(pos.getX(i))>700 || Math.abs(pos.getZ(i))>700) continue;      // non oltre 35 m e non oltre 7 km dal Foro: più in là, nei prolungamenti del fiume, la riva è un colle e un vertice abbassato farebbe un canyon; lì resta com'era
+    var ixA=i%(S+1), izA=(i/(S+1))|0, xa=pos.getX(i), za=pos.getZ(i), taglia=false;
+    for(var dzA=-1;dzA<=1&&!taglia;dzA++) for(var dxA=-1;dxA<=1&&!taglia;dxA++){ var ja=ixA+dxA, jb=izA+dzA; if((!dxA&&!dzA)||ja<0||jb<0||ja>S||jb>S) continue; var jj=jb*(S+1)+ja; if(eRiva[jj]<0) continue;
+      for(var tq=.25;tq<.8;tq+=.25) if(distAcqua(xa+(pos.getX(jj)-xa)*tq,za+(pos.getZ(jj)-za)*tq)<RIVA_W){ taglia=true; break; } }
+    if(taglia) abbassati.push(i); }
+  abbassati.forEach(function(k){ yRiva[k]=Math.min(yRiva[k],-.56); pos.setY(k,yRiva[k]); });
+  RM.riveAbbassate=abbassati.length;
+  if(fiumeOk) for(i=0;i<pos.count;i++){ if(eRiva[i]>=0) continue;
+    var ixR=i%(S+1), izR=(i/(S+1))|0, yB=Math.min(yRiva[i],-.53+.6*eRiva[i]);
+    for(var dzR=-1;dzR<=1;dzR++) for(var dxR=-1;dxR<=1;dxR++){ var jx=ixR+dxR, jz=izR+dzR; if(jx<0||jz<0||jx>S||jz>S) continue; var j=jz*(S+1)+jx;
+      if(eRiva[j]>0 && yRiva[j]>-.53) yB=Math.min(yB,-.53-(yRiva[j]+.53)*(-eRiva[i])/Math.max(eRiva[j],.05)); }
+    pos.setY(i,Math.max(yB,-8)); }
   geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.setAttribute('urb',new THREE.BufferAttribute(urb,2)); geo.computeVertexNormals();
   var granaTerra=RM.tela(256,256,function(g,W,H){
     var r=RM.casuale(3), d=g.createImageData(W,H), k, v;
@@ -787,8 +821,14 @@ function magliaFiume(){
   for(i=1;i<=10;i++) post.push([z[0]+(z[0]-z1[0])/lz*250*i,z[1]+(z[1]-z1[1])/lz*250*i]);
   var curva=new THREE.CatmullRomCurve3(pre.concat(L,post).map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), lung=curva.getLength(), n=Math.round(lung), v=[], uv=[], idx=[], k, p, t, nx, nz, W=5.6;
   curva.arcLengthDivisions=Math.round(lung*2); curva.updateArcLengths();
+  /* 28 novembre 2026: nelle anse strette (raggio sotto le 5,6 unità della mezza larghezza) l'orlo interno tornava indietro e il nastro si ripiegava; i triangoli rovesciati non si
+     disegnano (faccia di dietro) e lì si vedeva il suolo, a denti, dentro l'acqua. Ora un punto d'orlo che andrebbe indietro rispetto al precedente resta fermo sul precedente
+     (triangoli degeneri): l'orlo interno segue l'inviluppo e non si ripiega. */
+  var prA=null, prB=null;
   for(k=0;k<=n;k++){ p=curva.getPointAt(k/n); t=curva.getTangentAt(k/n); nx=-t.z; nz=t.x;
-    v.push(p.x+nx*W,-.5,p.z+nz*W, p.x-nx*W,-.5,p.z-nz*W); uv.push(0,k*lung/n/6,1,k*lung/n/6); if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
+    var qa=[p.x+nx*W,p.z+nz*W], qb=[p.x-nx*W,p.z-nz*W];
+    if(prA && (qa[0]-prA[0])*t.x+(qa[1]-prA[1])*t.z<0) qa=prA.slice(); if(prB && (qb[0]-prB[0])*t.x+(qb[1]-prB[1])*t.z<0) qb=prB.slice(); prA=qa; prB=qb;
+    v.push(qa[0],-.5,qa[1], qb[0],-.5,qb[1]); uv.push(0,k*lung/n/6,1,k*lung/n/6); if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
   var m=new THREE.Mesh(g,RM.matFiume); m.receiveShadow=true; m.userData.gruppo='strade'; m.frustumCulled=false; scene.add(m); return m;
 }

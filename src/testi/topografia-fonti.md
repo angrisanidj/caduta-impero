@@ -1349,3 +1349,40 @@ Fonti lette in questa sessione: Mariano Armellini, *Le chiese di Roma dal secolo
 - Gli edifici antichi che ospitavano le diaconie di via Lata e di Santa Martina e l'aula di Santa Maria Antiqua: non sono nel modello.
 - Il posto del titolo antico di Santa Prassede («non lungi») e quello della prima San Lorenzo in Damaso.
 - Le vite del Liber Pontificalis non già citate in `RESTAURI`: non lette in questa sessione.
+
+## Strade, ponti, rive: controllo del 28 novembre
+
+Richiesta dell'utente, dall'iPhone, nell'anno 235: «Il terreno dentro la Septa Iulia / I Ponti che non vanno da nessuna parte / Le rive a spine del Tevere / Le strade che non vanno da nessuna parte / Il monte Testaccio senza nessuno che ci va a portare anfore nè una via da mulattiere per arrivare su / Gli acquedotti sopra al circo variano». Controlli a tappeto con i numeri negli anni 235, 412 e 800 (script in `src/prove/difetti-28nov/`, fuori dal repository).
+
+### Fonti lette (28 novembre 2026)
+
+- Platner e Ashby, *A Topographical Dictionary of Ancient Rome* (1929), LacusCurtius, `…/PLATOP*/<voce>.html` con `curl -g`: Pons_Neronianus, Via_Triumphalis, Alta_Semita, Via_Salaria, Via_Praenestina, Via_Labicana, Sessorium, Testaceus_Mons, Aqua_Claudia, Anio_Novus, e la pagina collettiva `vici.html` (Vicus Longus, Vicus Patricius). Non trovate a quell'indirizzo: Circus Varianus, Forum Traiani.
+- it.wikipedia, «Circo Variano» (testo dall'API); en.wikipedia, «Monte Testaccio» (testo dall'API).
+- OpenStreetMap con Nominatim: «Carceres del Circo Variano» (way 261041472, 41,88805 N 12,51706 E), via Alcamo (way 26804184, 41,88634 N 12,52386 E), palazzo Koch (41,89721 N 12,48843 E), via Quintino Sella (capo sud-est 41,90647 N 12,49725 E), piazza del Quirinale; e la via 1000800331 («Acquedotto Felice») in `src/roma/grezzi/osm-q19.json`.
+
+### Frasi usate
+
+- **Pons Neronianus**: «connected the campus Martius with the Vatican meadows, the horti Agrippinae and the circus of Nero»; «It crossed the river immediately below the new Ponte Vittorio Emanuele»; «The Via Triumphalis (1) ran north from it».
+- **Via Triumphalis (1)**: «a road running northwards from the Pons Neronianus across the Prati di Castello, ascending the southern slopes of Monte Mario».
+- **Vicus Longus**: «the street that traversed the valley between the Quirinal and the Viminal and joined the Alta Semita (q.v.) inside the porta Collina, very near where the via Quintino Sella runs into the via Venti Settembre»; «The pavement of this street has been found on a line that crosses the via Nazionale at an angle of twenty degrees near the Banca d'Italia, at various points between the bank and the baths of Diocletian, a distance of one kilometre»; «A considerable part of the north-east section was destroyed by the erection of these baths».
+- **Vicus Patricius**: «a street that branched off from the Subura and ran north between the Cispius and the Viminal to the porta Viminalis (FUR frg. 9), and perhaps beyond».
+- **Alta Semita**: «which ran north-east along the ridge of the Quirinal to the porta Collina, corresponding with the modern Via del Quirinale and Via Venti Settembre from the Piazza del Quirinale eastward».
+- **Via Salaria**: «passing through the porta Collina of the Servian wall (immediately outside which it left the via Nomentana on the right) and the porta Salaria of the Aurelian wall».
+- **Via Praenestina**: «a road which began at the porta Esquilina of the Servian wall (to which the Clivus Suburanus led) and separated from the Via Labicana just before the Porta Praenestina». **Via Labicana**: «diverged to the right from the via Praenestina just inside the porta Praenestina of the Aurelian wall».
+- **Aqua Claudia**: i due canali «still pass over the via Labicana and via Praenestina by a great monumental arch, which later became the Porta Maior». **Sessorium**: «It was earlier than the Aurelian wall which cut through it».
+- **Circo Variano** (it.wikipedia): «La parte occidentale del circo, il lato della partenza, è stato ritrovato all'interno delle mura, mentre il lato orientale incurvato si trovava all'altezza di via Alcamo; il lato settentrionale del circo ha fornito poi il sostegno per l'ultimo tratto dell'Acqua Felice»; «In origine lungo 630 m e largo 125 m … venne poi ridotto a 565 m».
+- **Testaceus Mons**: il materiale datato va dal 140 al 251 (Platner, già in sezione 3). **Monte Testaccio** (en.wikipedia): «the mound had been raised as a series of level terraces with retaining walls made of nearly intact amphorae»; «Empty amphorae were probably carried up the mound intact on the backs of donkeys or mules and then broken up on the spot»; «Layers of small sherds were laid down in some places, possibly to serve as paths for those carrying out the waste disposal operations»; «Monte Testaccio's use as an amphora dump seems to have ceased after about the 260s».
+
+### Che cosa è cambiato e che cosa è schema
+
+| Difetto | Causa trovata | Correzione | Schema |
+|---|---|---|---|
+| Rive a denti di sega | RM.h scende al letto con pendenza lievissima (da -0,1 a -0,6 in 60 m); i triangoli del suolo, larghi 45-140 m, uscivano dall'acqua a decine di metri dall'orlo | i soli vertici in acqua scendono quanto serve perché ogni lato verso la riva esca all'orlo (`posaSuolo`, js/base.js); 58-80 vertici di riva che con un lato tagliano l'acqua scendono appena sotto il pelo (mai più di 35 m, mai oltre 7 km dal Foro); l'orlo interno del nastro d'acqua non si ripiega più nelle anse strette | — |
+| Terreno nei Saepta (e in altri dieci) | il suolo usciva fino a 3,7 m sopra il piano in undici voci | `FERMI_MONDO` in js/monumenti.js | — |
+| Strada sotto l'arcata di ponte Milvio | la Flaminia di OpenStreetMap passava 20-30 m a ovest del ponte e sotto le arcate | la via sale sul ponte da testata a testata; i nastri sotto ogni ponte si annullano (js/mura.js) | — |
+| Ponte Neroniano senza strade | nessuna via alle due testate | a sinistra dalla via del ponte Elio; a destra la via Settimiana fino alla testata e il primo tratto della via Trionfale verso nord | tracciati |
+| Circo Variano sotto gli acquedotti e sulla Prenestina | l'asse andava verso nord-nord-est, 330 m fuori posto | asse dai carceres verso via Alcamo, lato nord sotto la linea dell'acquedotto | larghezza e posizione esatta dell'asse |
+| Vico Longo dentro il foro di Augusto, finito nel nulla | scheletro a mano senza fonte | dalla Suburra al palazzo della Banca d'Italia all'incrocio con l'Alta Semita | linea diritta, punto d'inizio |
+| Capi staccati (Salaria, Settimiana, vico Tusco, vico Iugario, via Nova, clivo di Scauro, vico Capo d'Africa) | capi a 4-128 m da una via vicina | `aggancio` in src/roma/genera.mjs | i raccordi |
+| Portuense dentro la cinta | la porta sta nell'angolo fra due lati e la via correva 60 m dentro uno | la via passa la porta sulla bisettrice | i tre punti |
+| Testaccio senza vita | rampa e cinque bestie c'erano ma invisibili; nessuna strada | stradella dall'Emporio al piede della rampa, otto bestie cariche e tre scariche, fino al 265 | percorso della stradella, numero delle bestie, ritorno a vuoto; nessun mulattiere |

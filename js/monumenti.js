@@ -715,8 +715,17 @@ function castraEdificio(B,X,Z,o,raso){
     } else if(t==='tempietto'){ B.scatola(L,.38,W,0,-.3,0,P.travertino).scatola(L*.7,.5,W*.7,.05,.08,0,P.intonaco).falde(L*.74,.18,W*.74,.05,.58,0,P.coppi,0,P.intonaco); }
   });
 }
-/* circo Variano: asse dai carceres verso nord-nord-est (vedi la voce sessoriano); zone lungo l'asse, relative all'anfiteatro Castrense */
-var VARIANO={x:277.7, z:25.3, ry:1.065};
+/* circo Variano: zone lungo l'asse, relative all'anfiteatro Castrense.
+   28 novembre 2026 (l'utente, sull'iPhone: «Gli acquedotti sopra al circo variano», e la via Prenestina che passava sotto la pista). Prima l'asse andava dai carceres verso
+   nord-nord-est, centro a 277,7, 25,3: la pista finiva sulla Prenestina e sotto le arcate degli acquedotti presso porta Maggiore. Ora segue i resti: it.wikipedia, «Circo Variano»
+   (letta il 28 novembre 2026): «La parte occidentale del circo, il lato della partenza, è stato ritrovato all'interno delle mura, mentre il lato orientale incurvato si trovava
+   all'altezza di via Alcamo»; i carceres sono su OpenStreetMap (way 261041472, «Carceres del Circo Variano», 41,88805 N 12,51706 E, nel modello 263,2, 49,5) e via Alcamo
+   (way 26804184, 41,88634 N 12,52386 E, nel modello 319,5, 68,5). La testata piatta sta sui carceres e la curva va verso via Alcamo: asse a est, 18,7 gradi verso sud.
+   Le mura di Aureliano tagliano il circo fra le due, come dice la fonte. La larghezza (115 m contro i 125 della fonte) resta quella di prima.
+   Di lato la posizione la fissa la stessa voce: «il lato settentrionale del circo ha fornito poi il sostegno per l'ultimo tratto dell'Acqua Felice» (1586), e la linea della
+   Claudia del modello (js/mura.js, linea 0) segue proprio la via 1000800331 di OpenStreetMap, «Acquedotto Felice»: il centro sta 16 m a sud della retta carceres-via Alcamo
+   (che unisce il centro di un edificio e quello di una strada, non due punti dell'asse), così il lato nord del circo corre sotto le arcate e la pista resta libera */
+var VARIANO={x:289.5, z:60.0, ry:-.326};
 
 /* ---------- elenco ---------- */
 var M=[
@@ -1815,6 +1824,7 @@ var M=[
     /* la rampa: a tornanti sul lato nord-ovest, un tratto per gradone, avanti e indietro dentro la stessa finestra di J raggi; il tratto è scavato nella scarpata */
     var iA=0, J=picc?4:8; for(i=1;i<n;i++) if(Math.hypot(P[i][0]+5.6,P[i][1]+7.9)<Math.hypot(P[iA][0]+5.6,P[iA][1]+7.9)) iA=i;
     var i0=idx(iA-J/2);
+    RM.testaccioPiede=[-83.3+P[i0][0],184.4+P[i0][1]];      // il piede della rampa nel mondo: lì arriva la stradella (strada 35 di js/roma-topo.js, 28 novembre 2026)
     function inRampa(i,mg){ var d=idx(i-i0); return d<=J+mg || d>=n-mg; }
     function posRampa(i){ return idx(i-i0); }
     var V=[], T=[], RO=[], RI=[], RS=[], RE=[], rowE, PL=picc?2:4;       // V[riga][raggio] = punto; T = che cosa è la fascia che finisce su quella riga (0 scarpata, 1 ripiano, 2 strada)
@@ -1880,6 +1890,22 @@ var M=[
     RM.moduli.push(function(anno){
       if(!o){ o=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='testaccio'; })[0]; if(!o||!o.g) { o=null; return; }
         o.g.add(vivo); o.g.add(mc);
+        /* La fila di bestie sulla stradella dall'Emporio al piede della rampa (28 novembre 2026; l'utente: «senza nessuno che ci va a portare anfore»). Fonte: en.wikipedia,
+           «Monte Testaccio», letta il 28 novembre 2026: «Empty amphorae were probably carried up the mound intact on the backs of donkeys or mules and then broken up on the spot»
+           (lo stesso «al llom de cavalleries» di Remesal già citato). Otto bestie a 25 m l'una dall'altra, cariche verso il monte, e tre che tornano scariche sull'altro lato: quante,
+           a che distanza e il ritorno a vuoto sono schema, detto nella scheda. Nessun mulattiere: le fonti lette non nominano chi le guidava. Una maglia sola nella stessa materia
+           delle bestie della rampa (circa 2.700 triangoli in tutto); come quelle, solo negli anni dello scarico */
+        var lin=((window.RM_TOPO||{}).strade||[])[35], gp=o.g.position;
+        if(lin && lin.length>1 && RM.hSuolo){ var Bk=new RM.Costruttore(), A0=lin[0], A1=lin[lin.length-1], LL=Math.hypot(A1[0]-A0[0],A1[1]-A0[1]), ux=(A1[0]-A0[0])/LL, uz=(A1[1]-A0[1])/LL;
+          var bestia=function(x,z,ry,carico){ var y=RM.hSuolo(x,z)+.1-gp.y; Bk.dentro(x-gp.x,y,z-gp.z,ry,function(){
+            palla(Bk,.04,0,.1,0,MULO,.85,.9,1.9,6);
+            [-1,1].forEach(function(a){ [-1,1].forEach(function(b){ arto(Bk,[a*.022,.07,b*.055],[a*.022,0,b*.058],.009,.008,MULO,4,false); }); });
+            arto(Bk,[0,.11,.06],[0,.155,.1],.017,.013,MULO,5,false); palla(Bk,.021,0,.155,.118,MULO,.8,.8,1.5,5);
+            if(carico) [-1,1].forEach(function(a){ palla(Bk,.03,a*.058,.1,-.01,ANF[(a+1)/2],1,1.2,1,6); }); }); };
+          var ryA=Math.atan2(ux,uz), ryR=Math.atan2(-ux,-uz), q2;
+          for(q2=0;q2<8;q2++){ var sA=1+q2*2.5; if(sA>LL-.6) break; bestia(A0[0]+ux*sA+uz*.09,A0[1]+uz*sA-ux*.09,ryA,true); }      // all'andata, a destra
+          for(q2=0;q2<3;q2++){ var sR=3.2+q2*6; bestia(A0[0]+ux*sR-uz*.09,A0[1]+uz*sR+ux*.09,ryR,false); }      // al ritorno, scariche
+          var carovana=Bk.maglia(RM.matPietra()); carovana.receiveShadow=true; carovana.castShadow=!RM.piccolo; o.g.add(carovana); RM.testaccio.carovana=carovana; }
         /* dopo il modulo dei monumenti (che qui si aggiunge in coda): la tinta dello stato «abbandonato» scurirebbe i cocci come un muro sporco, e l'erba incolta dello shader
            del prato (uCrepe; con uVerde scura come i rovi dei recinti) seguirebbe i tempi degli edifici. Qui: cocci appena più spenti col tempo, e l'erba incolta dello shader
            (chiazze larghe, uCrepe) che cresce secondo il verde del monte: per i tre quarti trecento anni dopo; le scarpate restano in parte scoperte dove le chiazze non arrivano */
@@ -1899,7 +1925,7 @@ var M=[
           if(Math.abs(ny)>.75){ uv[q*2]=(px*.8+pz*.6)/TT; uv[q*2+1]=(pz*.8-px*.6)/TT; } else { uv[q*2]=(-px*nz+pz*nx)/lh/TT; uv[q*2+1]=(py*1.25+(px*nx+pz*nz)/lh*.3)/TT; } }
         o.g.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2)); o.mat.map=tx; o.mat.needsUpdate=true; }
       var tq=RM.QUALITA&&RM.QUALITA.verde, fr=tq&&tq[RM.q]!=null?tq[RM.q]:1;
-      vivo.visible=anno<265.5;
+      vivo.visible=anno<265.5; if(RM.testaccio.carovana) RM.testaccio.carovana.visible=vivo.visible;
       if(fr===qU && (anno===ultimo || (RM.inViaggio && Math.abs(anno-ultimo)<.05))) return; ultimo=anno; qU=fr;      // all'arrivo l'anno esatto (28 novembre 2026)
       var v=verde(anno);
       var nn=0; cespi.forEach(function(e){ var w=Math.max(0,Math.min(1,(v-.3-.6*e.soglia)*4)); if(w<=0||e.q>=fr) return;
@@ -2239,7 +2265,7 @@ var M=[
  {id:'castrense', nome:'Anfiteatro Castrense', x:246.79,z:53.9, ry:0, fa:function(B){ luogo(B,246.79,53.9,246.79,53.9,0,3,function(B){ castrense(B,false); }); }},
  {id:'castrensemura', nome:'Anfiteatro Castrense', x:246.79,z:53.9, ry:0, note:{chiuso:'murato nelle mura, come bastione'}, fa:function(B){ luogo(B,246.79,53.9,246.79,53.9,0,3,function(B){ castrense(B,true); }); }},
  /* Sessoriano: resta il circo Variano (l'anfiteatro ha le sue due voci qui sopra) */
- {id:'sessoriano', nome:'Circo Variano', ex:VARIANO.x, ez:VARIANO.z, x:246.79,z:53.9, ry:0, zone:[[0,0,4.8]].concat([-24,-16,-8,0,8,16,24].map(function(t){ return [VARIANO.x-246.79+.485*t, VARIANO.z-53.9-.875*t, 6.2]; })), fa:function(B){
+ {id:'sessoriano', nome:'Circo Variano', ex:VARIANO.x, ez:VARIANO.z, x:246.79,z:53.9, ry:0, zone:[[0,0,4.8]].concat([-24,-16,-8,0,8,16,24].map(function(t){ return [VARIANO.x-246.79+Math.cos(VARIANO.ry)*t, VARIANO.z-53.9-Math.sin(VARIANO.ry)*t, 6.2]; })), fa:function(B){
     var X=246.79, Z=53.9;
     luogo(B,X,Z,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){
       var L=56.5, o=RM.stadio(L,11.5,26,14), t=RM.stadio(L-2,9.5,26,14), asse=t.map(function(p){ return [Math.max(-L/2+4,Math.min(L/2-6,p[0])),0]; });
@@ -2600,7 +2626,17 @@ var PENDIO={campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonin
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
 var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48]], massenzio:[[-.65,-.1,4.75,4.2]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2; massenzio 0,9
   apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,.32,4.84,5.79]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3; mariamaggiore 0,3; tempioclaudio 0,6
-  ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};      // ottavia 2; piazza del Pantheon 0,5: qui il suolo scende 60 cm sotto il piano del Pantheon, perché il lastricato della piazza sta 30 cm sotto quel piano e il suolo lo copriva (raggi verticali: a meno di 2 mm in cinque punti)
+  ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};
+/* Piani fermi in coordinate del mondo (28 novembre 2026; l'utente, sull'iPhone: «Il terreno dentro la Septa Iulia», e una macchia di terreno dentro la pista del circo Variano).
+   Prova a tappeto con raggi dall'alto su tutti i monumenti negli anni 235, 412 e 800 (src/prove/difetti-28nov/piani.js): il terreno disegnato usciva sopra la superficie più alta
+   del monumento in undici voci (la Castra rasa solo nell'800). Qui un rettangolo per ognuna, [x0, x1, z0, z1, quota]: il rettangolo dei punti trovati allargato di 6 m, la quota del piano più basso trovato
+   lì meno 40 cm. Vale anche per i monumenti che seguono il pendio (Castra, circo Variano, horti), che non hanno una quota propria. Fra parentesi, quanto usciva.
+   Non c'è il punto degli horti Acilii (8 m, un punto solo): abbassare il pendio lì farebbe una buca di 60 m nel fianco del Pincio. Se un monumento cambia quota o pianta,
+   questi numeri vanno rifatti con la prova */
+var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16], testaccio:[-89.5,-75.3,171.2,197.4,.03], castrapretorio:[177.3,190.5,-176.2,-159.0,7.69],      // tito 3,7 m; venere 3,1; testaccio 2,3; castra 1,8
+  argentina:[-73.2,-69.0,-36.3,-28.1,1.57], iseo:[-48.2,-47.0,-73.2,-68.0,2.18], saepta:[-60.1,-55.9,-73.1,-51.9,1.99], sessoriano:[267.3,293.5,45.9,55.1,6.05], hortisallustiani:[71.5,79.7,-161.5,-154.3,9.21], castrapretoriorasa:[159.4,160.6,-162.2,-161.0,8.54]};      // castra rasi (dal 313) 0,6; argentina 1,6; iseo 0,8; saepta 1,6; circo Variano 1,6; horti Sallustiani 1,3
+Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFermi||(RM.pianiFermi=[])).push([(r[0]+r[1])/2,(r[2]+r[3])/2,1,0,(r[1]-r[0])/2,(r[3]-r[2])/2,r[4]]); });
+/* (FERMI_TAB, ultima riga) ottavia 2; piazza del Pantheon 0,5: qui il suolo scende 60 cm sotto il piano del Pantheon, perché il lastricato della piazza sta 30 cm sotto quel piano e il suolo lo copriva (raggi verticali: a meno di 2 mm in cinque punti) */
 M.forEach(function(o){
   var h=PENDIO[o.id]?null:RM.hGrezza(o.x,o.z)-.05; o.quota=h;
   var st=D.MONUMENTI&&D.MONUMENTI[o.id], dal=st&&st[0][1]==='assente'&&st.length>1?(D.CANTIERI&&D.CANTIERI[o.id]?D.CANTIERI[o.id]-1:st[1][0]-8):0;      // monumento non ancora costruito: fino all'apertura del cantiere (otto anni prima) sul sito ci sono case (js/citta.js)

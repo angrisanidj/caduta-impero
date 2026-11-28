@@ -629,6 +629,16 @@ var acque=(function(){
   var gSub=sub.maglia(RM.matPietra('C')); RM.scene.add(gSub); storie.push({dal:0, fino:500, intero:gSub});
   RM.ponti.push({id:'pontesublicio', nome:'Ponte Sublicio', x:S.q.x, z:S.q.z, rot:S.rot, mezzo:6.6, larga:.3, yTop:.45, classe:'C', piedi:subPiedi});
   RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:gSub, id:'pontesublicio'}]);
+  /* Le strade sotto i ponti (28 novembre 2026; l'utente, con una cattura di ponte Milvio: una strada lastricata passava SOTTO l'arcata di riva). Il nastro di una strada segue il
+     terreno (RM.nastro in js/base.js, fatto prima che i ponti esistano): dove una via attraversa il fiume su un ponte (Flaminia su ponte Milvio, la via del Borgo su ponte Elio)
+     il nastro scendeva sotto l'impalcato, nascosto dall'acqua in mezzo ma visibile sotto le arcate asciutte delle rive. Qui i triangoli del nastro che cadono fra i due piedi
+     delle rampe e dentro la larghezza del ponte si annullano: sul ponte la strada è l'impalcato stesso. Nessun triangolo in più, nessun disegno in più. */
+  (function(){ var M=RM.magliaStrade; if(!M||!M.geometry.index) return; var g=M.geometry, P2=g.attributes.position, I=g.index.array, tolti=0;
+    var tratti=RM.ponti.filter(function(p){ return p.piedi&&p.piedi.length===2; }).map(function(p){ var a=p.piedi[0], b=p.piedi[1], dx=b.x-a.x, dz=b.z-a.z, L=Math.hypot(dx,dz); return {a:a, ux:dx/L, uz:dz/L, L:L, w:(p.larga||.5)+.25}; });
+    for(var t=0;t<I.length;t+=3){ var cx=(P2.getX(I[t])+P2.getX(I[t+1])+P2.getX(I[t+2]))/3, cz=(P2.getZ(I[t])+P2.getZ(I[t+1])+P2.getZ(I[t+2]))/3;
+      for(var k=0;k<tratti.length;k++){ var q=tratti[k], rx=cx-q.a.x, rz=cz-q.a.z, s=rx*q.ux+rz*q.uz, l=Math.abs(rx*q.uz-rz*q.ux);
+        if(s>.15 && s<q.L-.15 && l<q.w){ I[t+1]=I[t]; I[t+2]=I[t]; tolti++; break; } } }
+    if(tolti){ g.index.needsUpdate=true; } RM.stradeSottoPonti=tolti; })();
   RM.moduli.push(function(anno){ storie.forEach(function(s){
     var su=anno>=s.dal&&!(s.fino&&anno>=s.fino), r=(s.rotto&&anno>=s.rotto)||(s.taglio&&anno>=s.taglio[0]&&anno<s.taglio[1]), pi=s.pile&&anno>=s.pile;      // taglio: un varco solo in quegli anni (ponte Milvio nel 312)
     s.intero.visible=su&&!r&&!pi; if(s.mezzo) s.mezzo.visible=su&&r; if(s.resti) s.resti.visible=pi; });
