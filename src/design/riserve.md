@@ -431,6 +431,21 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 290 | Fori (cattura dell'utente): l'Argileto che viene dal Foro (strada 33) finisce contro il muro sud-ovest del foro di Nerva e la strada 4 comincia all'arco a nord-est del tempio di Minerva, perché il recinto del modello non ha i varchi che la fonte dà («pierced by two monumental archways» verso il Foro, uno «east of the temple»: Platner e Ashby, Forum Nervae, già in `src/testi/topografia-fonti.md`); dentro il foro la via è la piazza stessa e non si disegna. Non toccato: è lavoro sul monumento | Strade | Aprire i due archi nel muro sud-ovest e quello a nord-est nel disegno di `nerva` (js/monumenti.js) | noi | chiusa (28 novembre, sera): due archi di 6 m nel muro sud-ovest, uno di 5 m a est del tempio; la strada 33 finisce nel fornice ovest, la strada 4 comincia nell'arco a est del tempio, tutte e due ristrette alla luce del fornice; posto, larghezza e altezza degli archi sono schema, detto nella scheda `foronerva` |
 | 289 | Raccordi a mano: via Settimiana dall'Aurelia (128 m), Salaria (70 m), vico Capo d'Africa (48 e 49 m), via Celimontana (26 e 28 m), via Trionfale (53 m): linee diritte che tolgono qualche casa (con le altre strade nuove, da 2.448 a 2.435) | Strade | Tracciati da fonte, se si trovano | noi | aperta |
 
+## Dal palazzo del Palatino (28 novembre, sera; da-guardare, scheda 44; fonti in `src/testi/topografia-fonti.md`, «Il palazzo del Palatino e la sua rovina»)
+
+| N | Riserva | Da quale lavoro | Che cosa serve per chiuderla | Chi la chiude | Stato |
+|---|---|---|---|---|---|
+| 291 | Il 720 come anno in cui nessuno tiene più il palazzo è una scelta: l'ultima notizia letta è del 713. | Palatino | Leggere Augenti, *Il Palatino nel Medioevo* (1996), o un'altra sintesi degli scavi | noi | aperta |
+| 292 | Che il terremoto dell'847 abbia rovinato il centro del palazzo è un «perhaps» di Platner e Ashby; il Liber Pontificalis non nomina edifici. | Palatino | Una fonte sugli scavi del Palatino nel IX secolo | noi | aperta |
+| 293 | La vasca del peristilio della Domus Flavia si secca nel 537 come le altre fontane del modello: nessuna fonte letta lo dice. Forma e misura della vasca sono schema (la fonte: il labirinto ottagonale è ricostruito «from rather insufficient indications»). | Palatino | Una fonte sull'acqua del Palatino dopo il 537 | noi | aperta |
+| 294 | Parte di Settimio Severo: pianta (74 x 166 m), quattro ordini di arcate, due gradoni verso il Circo e forma delle terme sopra sono schema; la piattaforma è un solido pieno con le arcate dipinte come vani scuri. Non confrontata con fotografie. | Palatino | Pianta degli scavi e fotografie delle arcate severiane; misurare l'altezza vera | noi | aperta |
+| 295 | Domus Augustana: la volta a botte della sala di mezzo non è disegnata; il piano basso verso il Circo (il cortile inferiore) non c'è, perché il palazzo poggia sul piano unico del gruppo `palatino`. | Palatino | Rifare il gruppo `palatino` con due quote | noi | aperta |
+| 296 | Stadio: il portico e il muro che lo dividono in tre e il recinto ellittico (forse di Teodorico e Atalarico, «perhaps») non sono disegnati; le arcate sono un muro a fornici con una falda, profondità schema. | Palatino | Decidere se disegnare le divisioni dal 525 | noi e l'utente | aperta |
+| 297 | Le statue tolte dal palazzo nel 571 (Excerpta Sangallensia, citati da Duchesne) e il bottino del 455 (Procopio) sono nelle schede ma non cambiano il modello: il palazzo non ha statue disegnate e lo stato «spogliato» toglierebbe coperture e marmi per sempre. | Palatino | — | l'utente (va bene così?) | aperta |
+| 298 | Domus Tiberiana, tempio di Apollo, Magna Mater: forme non toccate; la Tiberiana resta 100 x 60 m (la fonte dà 100 x 150). | Palatino | Allargare il pianoro del colle nel modello | noi | aperta |
+| 299 | Il fianco del colle verso il Circo resta un pendio nudo fra la Domus Augustana e il Circo (il cortile basso e le sostruzioni domizianee non ci sono). | Palatino | Come la 295 | noi | aperta |
+| 300 | Pianta delle regioni: la zona nuova della Domus Augustana (sul pendio sotto le arcate di Severo) toglie una domus (case da 2.300 a 2.299 nel 300); `PIANTA_REG` in js/citta.js e js/regioni.js non sono stati rifatti. | Palatino | Rifare `PIANTA_REG` (script `V/griglia.mjs`) | noi | aperta |
+
 ## Scelte fatte senza chiedere, da confermare
 
 1. Le corse nel Circo Massimo solo in alcune tappe: 235, 260, 301 (il 284 tolto il 27 novembre: è un intermezzo e la città resta al 274), 330, 363, 384, 402, 418, 439, 468, 507 (una sì e una no, saltando quelle con un'altra scena vicina) (86bd7ae).
@@ -464,6 +479,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 29. Specie, viali e recinti degli otto horti; statue dei Lamiani via nel 537 (4be91f6).
 30. Infografica sulle mura sì (in fondo alla coda), trionfo di Aureliano in movimento sì, infografica su Artù no, sugli Arabi no (memoria, 26 sera).
 31. «Riproduci»: risalita lenta alla carta quando si arriva in fondo al testo, mai mentre si legge, mai con «meno animazioni» (lettura nostra della proposta dell'utente).
+32. Palatino: Domus Flavia, Domus Augustana e Domus Tiberiana «chiuse» (tetti e cime che cedono piano) dal 720 invece che «abbandonate, ma in piedi»; le sostruzioni del colle invece «abbandonate» (in piedi) invece che «chiuse»; il terremoto dell'847 sul centro del palazzo, non sulla Tiberiana (28 novembre, sera).
 
 ## Che cosa le fonti lette non dicono, e resta schema dichiarato in pagina
 
@@ -487,3 +503,4 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 18. Dioscuri: la fonte dice «probabile»; posto, altezza e forma.
 19. Vesti delle figure: lana non tinta dove manca una fonte.
 20. Pantheon: forma e data del tondo di bronzo nel timpano.
+21. Palatino: quando il palazzo fu lasciato (ultima notizia nel 713), che cosa fece il terremoto dell'847, altezze di tutte le parti, la forma delle terme di Severo.

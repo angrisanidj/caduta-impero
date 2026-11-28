@@ -1193,25 +1193,70 @@ var M=[
     (x 13, z 47, ry -0,62), portato nella città; dentro, lo stesso disegno di prima spostato di quel centro e alzato di 1,1 come nel gruppo. Fonti in coda a src/testi/topografia-fonti.md,
     «Mancanti aggiunti, secondo gruppo». */
  {id:'domusflavia', nome:'Domus Flavia', etichetta:'Domus Flavia', x:8.755,z:40.898, ry:-.62, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Domus Augustiana: «almost entirely» di Rabirio, finita nel 92; peristilio, Aula Regia, basilica, larario, triclinio
+    /* 28 novembre 2026, sulla voce Domus Augustiana di Platner e Ashby riletta (src/testi/topografia-fonti.md, «Il palazzo del Palatino e la sua rovina»): «in the centre was a large
+       shallow open water basin» (prima il cortile era un prato; forma e misura della vasca sono schema: la fonte dice che il labirinto ottagonale è ricostruito «from rather insufficient
+       indications»); l'Aula Regia «almost square in plan, had a span of about 100 feet» (prima larga 46 m, ora 31); il larario «a good deal smaller»; la facciata a colonne
+       verso nord-est, che Adriano dovette reggere «with walls projecting at right angles … in which many of the columns were enclosed»: quattro muri di traverso (numero e
+       misure schema). Basilica e larario restano alti 24 m, l'Aula 34: altezze non lette. */
     B.dentro(7,1.1,2.5,0,function(B){
-      portico(B,8.5,8,-7,0,-1,1.2,P.prato);                                                    // Domus Flavia: peristilio
-      B.scatola(4.6,3.4,5,-7,0,-7.6,P.intonaco).falde(5,.9,4.8,-7,3.4,-7.6,P.coppi,PI/2,P.intonaco);          // Aula Regia: la sala delle udienze, altissima, con la facciata a colonne verso l'area Palatina
-      B.scatola(2.4,2.4,5,-10.8,0,-7.6,P.intonaco).scatola(2.4,2.4,5,-3.2,0,-7.6,P.intonaco);                 // basilica e larario, ai lati
-      B.colonne(-11.8,-10.4,-2.2,-10.4,12,1.9,.09,0).scatola(10.2,.14,.7,-7,1.9,-10.3,P.marmo).vano(-7,0,-10.12,1,0,.7,1.5);
-      B.aperture(-8.9,-10.12,-5.1,-10.12,3,2.2,.8,.5);
+      portico(B,8.5,8,-7,0,-1,1.2,P.marmo);                                                    // Domus Flavia: peristilio, lastricato
+      B.scatola(4.4,.04,3.8,-7,.1,-1,P.selce);                                                  // il fondo della vasca bassa al centro; l'acqua è una maglia a parte (ACQUA_FLAVIA, più sotto), che si secca nel 537
+      B.scatola(3.1,3.4,3.8,-7,0,-7.9,P.intonaco).falde(3.8,.7,3.1,-7,3.4,-7.9,P.coppi,PI/2,P.intonaco);          // Aula Regia: la sala delle udienze, quasi quadrata, con la facciata a colonne verso l'area Palatina
+      B.scatola(2.4,2.4,3.8,-9.9,0,-7.9,P.intonaco).scatola(1.6,2.4,2.6,-4.55,0,-7.3,P.intonaco);             // basilica (all'angolo nord) e larario, molto più piccolo
+      B.colonne(-11.0,-10.4,-3.85,-10.4,10,1.9,.09,0).scatola(7.4,.14,.7,-7.42,1.9,-10.3,P.marmo).vano(-7,0,-9.82,1,0,.7,1.5);
+      [-10.21,-8.62,-5.44,-4.64].forEach(function(x){ B.scatola(.24,1.9,1.0,x,0,-10.3,P.mattone); });            // i muri di Adriano, di traverso, che chiudono parte delle colonne
+      B.aperture(-8.1,-9.9,-5.9,-9.9,3,2.2,.8,.45);
       B.scatola(5.4,2.6,3.6,-7,0,5,P.intonaco).falde(5.6,.7,3.8,-7,2.6,5,P.coppi,0,P.intonaco);               // triclinio, con i due ninfei ovali ai fianchi
-      [-1,1].forEach(function(q){ B.cilindro(.9,.14,-7+q*3.6,0,5,P.marmo,null,14).cilindro(.75,.05,-7+q*3.6,.14,5,P.acqua,null,14); });
+      [-1,1].forEach(function(q){ B.cilindro(.9,.14,-7+q*3.6,0,5,P.marmo,null,14).cilindro(.75,.02,-7+q*3.6,.14,5,P.selce,null,14); });      // i due ninfei; l'acqua sta in ACQUA_FLAVIA
     });
  }},
- {id:'domusaugustana', nome:'Domus Augustana e stadio palatino', etichetta:'Domus Augustana', x:17.883,z:50.486, ry:-.62, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Domus Augustiana: il palazzo privato e l'«hippodromus Palatii», riparato da Teodorico e Atalarico (bolli dei mattoni)
+ /* Domus Augustana, stadio e parte di Settimio Severo, rifatti il 28 novembre 2026 sulla voce Domus Augustiana di Platner e Ashby riletta (src/testi/topografia-fonti.md,
+    «Il palazzo del Palatino e la sua rovina»). Prima la Domus Augustana era un blocco pieno ad arcate alto 27 m con due cortili dipinti di scuro sul tetto, lo stadio era lungo
+    140 m e largo 44 con due file di colonne (una fuori dal muro) e la parte di Severo non c'era: sul fianco verso il Circo Massimo restava il pendio nudo.
+    - Domus Augustana: «a courtyard, surrounded by a colonnade, behind which were rooms of elaborate plan»; «From a curved terrace on the south-west a large arched opening …
+      led into a courtyard»; «Three rooms on the north-east side of the peristyle …: the central one has an interesting barrel vault …, while those on each side are octagonal and domed»
+      (qui le due cupole; la volta di mezzo non è disegnata); «The slightly curved exedra … towards the Circus Maximus» (la facciata curva di prima, tenuta). Ali di stanze a due
+      piani attorno al cortile: altezze e numero delle finestre sono schema.
+    - Stadio: «160 metres long and 50 wide, the north-east end of which is straight … and the south-west curved»; «The open space in the centre had a semicircular fountain at each end.
+      It was enclosed by arcades» (due ordini: «the second order of the 'Hippodromus'»), rifatte da Severo; «On the south-east side is a huge semicircular exedra with a semi-dome».
+      Le arcate sono un muro a fornici con una falda verso il muro di fuori: la loro profondità è schema.
+    - Severo: «the superstructure (thermae) was in the main the work of Septimius Severus, who also erected … the huge arched substructions which still tower over the valley of the
+      circus Maximus, and which must have once extended a considerable distance further, right to the edge of the circus itself». Qui una piattaforma a sud-est dello stadio,
+      alla quota del palazzo, retta da quattro ordini di arcate sui lati verso il Circo e verso il Settizodio (verso il Circo in due gradoni), con sopra i corpi delle terme;
+      pianta, misure (74 x 166 m) e numero degli ordini sono schema («of the superstructure … but little is left»). Nel terremoto dell'847 regge: CROLLI, più sotto. La zona (rettangolo) tiene lontane le case dal
+      pendio dove ora stanno le arcate, senza toccare il terreno (PENDIO). */
+ {id:'domusaugustana', nome:'Domus Augustana e stadio palatino', etichetta:'Domus Augustana', x:17.883,z:50.486, ry:-.62, come:'palatino', zone:[[11.5,6.3,[4,8.6],.3]], fa:function(B){      // Platner e Ashby, Domus Augustiana: il palazzo privato e l'«hippodromus Palatii», riparato da Teodorico e Atalarico (bolli dei mattoni)
     B.dentro(-6,1.1,0,0,function(B){
-      arcato(B,9,2.7,13.5,2.6,0,-.5,P.mattone,2,7);                                            // Domus Augustana
-      B.scatola(4,.12,4,2.6,2.7,-3.4,P.ombra).scatola(4,.12,4,2.6,2.7,2.6,P.ombra);
-      var es=RM.ellisse(4.4,2.2,14,0,PI).map(function(p){ return [p[0]+2.6,p[1]+6.2]; }); B.striscia(es,-1.4,es,2.2,P.mattone,false).fornici(es,-1.1,.8,.5,1,false).fornici(es,.6,.8,.5,1,false);
-      B.scatola(4.6,1.6,.3,9.4,0,-4.6,P.mattone).scatola(.3,1.6,14,7.2,0,2.4,P.mattone).scatola(.3,1.6,14,11.6,0,2.4,P.mattone).scatola(4,.1,13.6,9.4,0,2.4,P.prato);   // stadio palatino: giardino a forma di circo, col lato sud curvo
-      var cs=RM.ellisse(2.2,1.4,8,0,PI).map(function(p){ return [p[0]+10.6,p[1]+6.8]; }); B.striscia(cs,0,cs,1.6,P.mattone,false);
-      B.colonne(9,-6.6,9,6.4,46,.9,.045,.1).colonne(12.2,-6.6,12.2,6.4,46,.9,.045,.1).scatola(.5,.08,13.4,8.75,1,-.1,P.coppi).scatola(.5,.08,13.4,12.45,1,-.1,P.coppi);      // il portico attorno (colonne con le proporzioni di portico(): prima 14 per lato, a 10 m)
-      B.scatola(1.6,2.2,2.6,13.6,0,-.2,P.mattone).cupola(1.3,13.6,2.2,-.2,P.intonaco,.5);        // la tribuna imperiale, sul lato est
+      function mezzoDisco(cx,y,cz,r,verso,col){ for(var k=0;k<8;k++){ var a0=PI*k/8, a1=PI*(k+1)/8; B.tri([cx,y,cz],[cx+r*Math.cos(a1),y,cz+verso*r*Math.sin(a1)],[cx+r*Math.cos(a0),y,cz+verso*r*Math.sin(a0)],col); } }      // verso: +1 la pancia verso +z, -1 verso -z
+      /* Domus Augustana: ali di stanze attorno al cortile col colonnato */
+      B.scatola(9,2.2,3.6,2.6,0,-5.45,P.mattone);                                                 // il lato nord-est, con le tre sale
+      [.9,4.3].forEach(function(x){ B.cilindro(.62,.35,x,2.2,-4.6,P.mattone,null,8).cupola(.62,x,2.55,-4.6,P.intonaco,.7); });      // le due sale ottagonali con la cupola
+      B.scatola(9,2.2,2.6,2.6,0,4.95,P.mattone).falde(9,.45,2.6,2.6,2.2,4.95,P.coppi,0,P.intonaco);        // il lato verso il Circo
+      B.vano(2.6,0,6.27,1,0,1.0,1.7);                                                             // il grande arco dalla terrazza curva al cortile
+      [-1.15,6.35].forEach(function(x){ B.scatola(1.5,2.2,7.3,x,0,0,P.mattone).falde(7.3,.4,1.5,x,2.2,0,P.coppi,PI/2,P.intonaco); });      // le ali
+      portico(B,6,7.3,2.6,0,0,1.0,P.selce);                                                       // il cortile
+      [[.3,.6],[1.25,.5]].forEach(function(q){ B.aperture(-1.9,6.3,7.1,6.3,9,q[0],q[1],.45).aperture(7.1,-7.3,-1.9,-7.3,9,q[0],q[1],.45).aperture(-1.95,-7.25,-1.95,6.25,13,q[0],q[1],.4); });      // finestre e porte su due piani
+      var es=RM.ellisse(4.4,2.2,14,0,PI).map(function(p){ return [p[0]+2.6,p[1]+6.2]; }); B.striscia(es,-1.4,es,2.2,P.mattone,false).fornici(es,-1.1,.8,.5,1,false).fornici(es,.6,.8,.5,1,false);      // la facciata curva verso il Circo
+      /* stadio: 160 x 50 m, il capo nord-est diritto, il sud-ovest curvo */
+      var xa=7.25, xb=12.25, xc=9.75, zn=-6.6, zs=6.9;
+      B.scatola(.3,1.6,zs-zn,xa,0,(zn+zs)/2,P.mattone).scatola(.3,1.6,zs-zn,xb,0,(zn+zs)/2,P.mattone).scatola(5.3,1.6,.3,xc,0,zn,P.mattone);      // i muri di fuori
+      var cs=RM.ellisse(2.5,2.5,12,0,PI).map(function(p){ return [p[0]+xc,p[1]+zs]; }); B.striscia(cs,0,cs,1.6,P.mattone,false);      // il capo curvo
+      B.scatola(4.4,.1,zs-zn-.15,xc,0,(zn+.15+zs)/2,P.prato); mezzoDisco(xc,.1,zs,2.2,1,P.prato);                                            // il giardino
+      [[xa+.47,1],[xb-.47,-1]].forEach(function(q){ var x=q[0], f=q[1];                              // le arcate su due ordini, con la falda verso il muro di fuori
+        B.scatola(.14,1.6,zs-zn-.45,x,0,(zn+zs)/2+.22,P.mattone).scatola(.48,.08,zs-zn-.45,x-f*.24,1.6,(zn+zs)/2+.22,P.coppi);
+        [[.12,.75],[.95,.55]].forEach(function(l){ B.aperture(x+.07,zs,x+.07,zn+.45,17,l[0],l[1],.45).aperture(x-.07,zn+.45,x-.07,zs,17,l[0],l[1],.45); }); });
+      mezzoDisco(xc,.12,zn+.45,.55,1,P.acqua); mezzoDisco(xc,.12,zs-.1,.55,-1,P.acqua);           // le due fontane a mezzaluna
+      var ex=[]; for(var k=0;k<=10;k++){ var a=-PI/2+PI*k/10; ex.push([Math.cos(a),Math.sin(a)]); }      // l'esedra sul lato sud-est, con la mezza cupola
+      B.striscia(ex.map(function(p){ return [xb+1.4*p[0],.15+1.4*p[1]]; }),0,ex.map(function(p){ return [xb+1.4*p[0],.15+1.4*p[1]]; }),2.4,P.mattone,false);
+      for(k=0;k<4;k++){ var t0=PI/2*k/4, t1=PI/2*(k+1)/4, r0=1.4*Math.cos(t0), r1=1.4*Math.cos(t1);
+        B.striscia(ex.map(function(p){ return [xb+r0*p[0],.15+r0*p[1]]; }),2.4+.9*Math.sin(t0),ex.map(function(p){ return [xb+r1*p[0],.15+r1*p[1]]; }),2.4+.9*Math.sin(t1),P.intonaco,false); }
+      /* la parte di Settimio Severo: piattaforma ad arcate a sud-est, alla quota del palazzo, e sopra le terme */
+      var sx0=13.8, sx1=21.2, sz0=-2, sz1=12, sz2=14.6, sy=-7.1, sm=-3.4;      // il corpo alto fino a sz1; davanti, verso il Circo, un ordine più basso (fino a sz2, quota sm): due gradoni
+      B.scatola(sx1-sx0,-sy,sz1-sz0,(sx0+sx1)/2,sy,(sz0+sz1)/2,P.mattone).scatola(sx1-sx0,sm-sy,sz2-sz1,(sx0+sx1)/2,sy,(sz1+sz2)/2,P.mattone);
+      for(var l=0;l<4;l++){ var yy=sy-sy*(l+.14)/4, hh=-sy/4*.6; if(yy>sm) B.aperture(sx0,sz1+.05,sx1,sz1+.05,7,yy,hh); else B.aperture(sx0,sz2+.05,sx1,sz2+.05,7,yy,hh); B.aperture(sx1+.05,yy>sm?sz1:sz2,sx1+.05,sz0,yy>sm?14:17,yy,hh); }
+      B.scatola(3.2,1.4,3.6,16.6,0,2.4,P.mattone).falde(3.2,.45,3.6,16.6,1.4,2.4,P.coppi,0,P.intonaco);      // le terme: corpi di forma schematica
+      B.cilindro(.9,1.6,15.6,0,8.2,P.mattone,null,16).cupola(.9,15.6,1.6,8.2,P.intonaco,.6);
+      B.scatola(2.2,1.2,2.6,18.2,0,10.6,P.mattone).falde(2.2,.4,2.6,18.2,1.2,10.6,P.coppi,PI/2,P.intonaco);
     });
  }},
  {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:1.665,z:43.085, ry:-.62, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata
@@ -2633,7 +2678,7 @@ function globale(o,lx,lz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); return 
 /* prima le zone: sotto ogni monumento il terreno si spiana alla quota del suo centro; poi si posa il suolo */
 var PENDIO={campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1};        // complessi che seguono il pendio: niente terrazza
 ['orologio','castrapretorio','castrapretoriorasa','foroboario','esquilino','sessoriano','campidoglio'].forEach(function(k){ PENDIO[k]=1; });
-['magnamater','tiberiana'].forEach(function(k){ PENDIO[k]=1; });
+['magnamater','tiberiana','domusaugustana'].forEach(function(k){ PENDIO[k]=1; });      // domusaugustana (28 novembre 2026): la sua zona copre il pendio sotto le arcate di Severo e deve solo tenere lontane le case
 ['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
 ['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
@@ -2715,6 +2760,12 @@ M.forEach(function(o){
   o.g.userData.gruppo='monumenti'; RM.scene.add(o.g);
   if(o.nome){ o.div=document.createElement('span'); o.div.textContent=o.etichetta||o.nome;      /* etichetta: nome corto per la scena, dove quello della scheda è lungo (23 novembre 2026) */ etichette.appendChild(o.div); o.div.addEventListener('click',function(){ if(RM.apriScheda) RM.apriScheda(o.id); }); }
 });
+/* ACQUA_FLAVIA (28 novembre 2026): l'acqua della vasca del peristilio e dei due ninfei della Domus Flavia è una maglia a parte, figlia del palazzo e col suo materiale
+   (nessun materiale nuovo, un disegno in più), perché possa seccarsi: dal 537, come le altre fontane del modello quando i Goti tagliano gli acquedotti (scelta del modello:
+   nessuna fonte letta dice quando la vasca restò senz'acqua). Prima l'acqua restava azzurra anche nel palazzo in rovina dell'800. */
+(function(){ var o=perId.domusflavia; if(!o||!o.g) return; var B=new RM.Costruttore();
+  B.dentro(7,1.1,2.5,0,function(B){ B.scatola(4.3,.03,3.7,-7,.14,-1,P.acqua); [-1,1].forEach(function(q){ B.cilindro(.74,.02,-7+q*3.6,.16,5,P.acqua,null,14); }); });
+  var m=B.maglia(o.mat); m.customDepthMaterial=o.mat.userData.ombra; m.castShadow=false; m.receiveShadow=o.g.receiveShadow; o.g.add(m); o.vasca=m; })();
 RM.MONUMENTI=M.filter(function(o){ return o.nome; }).concat([{id:'mura', nome:'Mura Aureliane', x:106,z:-203, raggio:28, alto:2}, {id:'acquedotti', nome:'Acquedotti', note:{chiuso:'tagliati nel 537'}, x:249,z:12, raggio:30, alto:3},
   {id:'antoniniano', nome:'Acquedotto Antoniniano', note:{chiuso:'tagliato nel 537'}, x:120,z:200, raggio:26, alto:2}]);
 
@@ -2762,6 +2813,7 @@ var CROLLI={
   massenzio:{zona:[0,1,-1.45,-1.25], peso:[.05,1.3], base:.45},      // Platner e Ashby, Basilica Constantini (letta il 26 novembre 2026): «The south aisle and the roof of the nave probably collapsed in the earthquake of Leo IV in 847»; «the north wall and the north aisle … are still standing». Qui -z è il nord e la navata nord va da z -3,3 a -1,3: regge lei, con il muro nord e l'abside nord; cade tutto ciò che nella navata centrale e in quella sud sta sopra le volte laterali (base 0,45: sopra 2,4 unità su 4,4, l'imposta delle volte), cioè la volta e le pareti alte della navata, e la navata sud scende ancora, per campate. Che con la volta cadessero anche le pareti alte e quanto in basso arrivi la rottura è una resa; «probably» è di Platner e Ashby
   foroaugusto:{zona:[-1,0,-5.1,-4.6], peso:[0,1]},      // 27 novembre 2026. La scheda: «Restano tre colonne del tempio con l'architrave, alte 15,30 metri, il podio e il grande muro di fondo». Il muro tagliafuoco del modello sta a x da 5,25 a 5,75 (nel riferimento del foro): regge intero (peso 0); portici, esedre e tempio, davanti, prendono il taglio della cava. Prima la cava abbassava anche il muro fino a due terzi
   arcoclaudio:{zona:[1,0,-.25,.25], peso:[.5,1.4], base:.5},      // 27 novembre 2026. Platner e Ashby, Arcus Claudii: «It seems to have been in ruins as early as the eighth century»: dal 700 metà dell'arco scende a metà altezza. Quale metà e quanto è una resa: la fonte dice solo «in ruins»
+  domusaugustana:{zona:[1,0,7.65,7.8], peso:[1,0]},      // 28 novembre 2026. Platner e Ashby, Domus Augustiana: le sostruzioni di Settimio Severo «still tower over the valley of the circus Maximus»: la parte di Severo (x da 7,8 in su nel riferimento della voce) regge intera (peso 0) quando il palazzo e lo stadio, senza cura dal 720 e scossi nell'847 (ipotesi di Platner e Ashby), perdono tetti e cime
   paolo:{zona:[0,0,-2,-1], peso:[1,1], muri:0}      // Annali del regno dei Franchi, 801: «tectum basilicae beati Pauli apostoli magna ex parte cum suis trabibus decidit»: cade il tetto, non i muri
 };
 /* La quota del taglio di rmCrollo (js/costruttore.js) rifatta qui, con le ottave fini al loro valore medio: serve a posare macerie e verde dove la cima è caduta davvero.
@@ -2838,6 +2890,12 @@ var RESTAURI=[
   ['rostri',470,1],      // Platner e Ashby, Rostra Augusti: ultimo restauro verso il 470, di Giunio Valentino, prefetto della città (iscrizione): restaura e allunga la piattaforma
   ['pompeo',509,.6],      // Platner e Ashby, Theatrum Pompei: restaurato «finally by Symmachus at the command of Theodoric between 507 and 511 (Cassiod. Var. IV.51)»; Variae IV 51: va rinforzato («roboranda»): un rinforzo della struttura, non una pulitura di tutte le facce; anno a metà
   ['caracalla',510,.4],      // Platner e Ashby, Thermae Antoninianae: mattoni col bollo di Teodorico (493-526): riparazioni, di quali parti non è detto; anno scelto
+  ['domusflavia',500,.5],      // 28 novembre 2026. Anonimo Valesiano 67 (Excerpta Valesiana II, LacusCurtius): Teodorico «ad restaurationem palatii, seu ad recuperationem moeniae civitatis singulis annis libras ducentas de arca vinaria dari praecepit»; quali parti del palazzo non è detto: quota scelta, uguale per le tre
+  ['domusaugustana',500,.5],      // stessa frase
+  ['tiberiana',500,.5],      // stessa frase
+  ['domusflavia',686,.15],      // epitaffio di Platone «cura palatii urbis Romae» (in Duchesne, Liber Pontificalis I, p. 386, nota 1): «Post ergo multiplices quas prisca palatia Romae praestiterant curas longo refecta gradu»; quale parte non si sa (Platner e Ashby: forse la scala dalla Domus Tiberiana al Foro); quota piccola, scelta
+  ['domusaugustana',686,.15],      // stessa frase
+  ['tiberiana',686,.15],      // stessa frase
   ['domusaugustana',525,.4],      // Platner e Ashby, Domus Augustiana: «Repairs by Theodoric and Athalaric are vouched for by brick-stamps (CIL XV.1665 a, 1, 1672)»; anno scelto fra i due regni (493-534)
   ['laterano',780,.5,1],      // Liber Pontificalis, vita di Adriano I, cc. LXXI-LXXVIII (Duchesne I, pp. 505-509): la basilica «in ruinis posita» con i portici, rifatta; anno scelto dentro il pontificato (772-795); soprattutto tetti e portici. Terzo giro: c. LXX (Duchesne I, p. 507) «a noviter sicut ecclesias beatorum principum Petri et Pauli renovavit, in qua et mutavit trabes maiores numero XV»: il tetto nuovo (quarto valore)
   /* Terzo giro (27 novembre 2026), Liber Pontificalis nell'edizione Duchesne letto su archive.org (duchesne01, duchesne02). Il quarto valore, se c'è, è la quota del tetto (i coppi:
@@ -2917,6 +2975,7 @@ function statoUno(o,anno){
     else if(q.s1==='uso' && q.s0!=='uso' && q.s0!=='assente') o.mat.color.copy(TINTA[q.s0]);      // e non schiarisce nei sei anni prima, come faceva la sfumatura degli stati
     var cr=CROLLI[o.id]; if(cr){ var uz=o.mat.userData.u; uz.uCrZona.value.set(cr.zona[0],cr.zona[1],cr.zona[2],cr.zona[3]); uz.uCrPeso.value.set(cr.peso[0],cr.peso[1],(cr.base||0)*(rv.k||0),cr.muri==null?1:cr.muri); }
     if(o.id==='pompeo' && anno>=493){ var tPo=1-RM.sfuma(546,640,anno); o.mat.userData.u.uCrepe.value*=1-.45*tPo; o.mat.userData.u.uRovina.value*=1-.5*tPo; }      // restaurato sotto Teodorico (Cassiodoro, Variae IV 51: «roboranda», a spese del re): crepe e crolli arretrano; di quanto è una resa. Abbandonato dal 546 (25 novembre 2026): l'effetto del restauro svanisce in un secolo
+    if(o.vasca) o.vasca.visible=anno<537;      // ACQUA_FLAVIA
     if(o.id==='pantheon'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uSpoglio.value=RM.sfuma(662.6,663.3,anno)*(1-RM.sfuma(734,736,anno)); o.mat.userData.u.uPiombo.value=RM.sfuma(734,736,anno); }   // la chiesa resta in uso: cambia solo il tetto. Bronzo tolto da Costante II (LP LXXVIII 3), piombo di Gregorio III (LP XCII 12)
     if(o.id==='colosseo'){ var us=o.mat.userData.u; us.uSudDir.value.set(-Math.sin(o.ry),Math.cos(o.ry)); us.uSudR.value.set(9.4,7.8);
       us.uSud.value=.2*RM.sfuma(523,800,anno)+.3*RM.sfuma(846.6,847,anno); us.uRovina.value*=.4; }      // il fronte sud: cava dal VI secolo; nell'847, secondo il Parco del Colosseo, cade quel che ne resta
@@ -2933,7 +2992,7 @@ function statoUno(o,anno){
 (function(){
   var MISURA=MISURA_V, QUANTI={diocleziano:400, caracalla:400, pompeo:220, sessoriano:160, massenzio:130, pantheon:50, minervamedica:35, foroboario:50, esquilino:50, metasudans:14, hortisallustiani:170, casasallustio:45, hortiacilii:110, hortimaecenatis:60, hortilamiani:55, hortiliciniani:55, hortiluculliani:60, hortispeiveteris:35, horticaesaris:55,
     colosseo:220, venere:110, traiano:190, termecostantino:90, termenerone:90, termeagrippa:80, mercatitraiano:80, marcello:100, tabularium:45, giulia:55, settizodio:45, augusto:70, sole:80, tempioclaudio:80, forotraiano:90, forocesare:55, foronerva:40, foroaugusto:70, odeon:45,
-    circo:110, fori:90, palatino:140, tiberiana:55, domiziano:85, balbo:50, ottavia:50, pace:50, tito:60, saepta:50, ludusmagnus:35, emporio:55, emiliarovina:30};      // 27 novembre 2026: anche i monumenti chiusi, cavati, spogliati (VERDE_OVUNQUE), con la quantità a misura della mole      // horti: arbusti sulle aiuole e sui pezzi, a giardino lasciato      // MISURA: la stessa del verde nello shader (RM.rovina)
+    circo:110, fori:90, palatino:140, tiberiana:55, domusflavia:90, domusaugustana:120, domiziano:85, balbo:50, ottavia:50, pace:50, tito:60, saepta:50, ludusmagnus:35, emporio:55, emiliarovina:30};      // 27 novembre 2026: anche i monumenti chiusi, cavati, spogliati (VERDE_OVUNQUE), con la quantità a misura della mole      // horti: arbusti sulle aiuole e sui pezzi, a giardino lasciato      // MISURA: la stessa del verde nello shader (RM.rovina)
   var ruderi=M.filter(function(o){ var st=D.MONUMENTI[o.id]; return o.g&&st&&CURA[o.id]!==0&&(o.raggio==null||o.raggio>=1.5)&&st.some(function(q){ return q[1]!=='uso'&&q[1]!=='assente'; }); });      // dal 27 novembre 2026 ogni monumento uscito dall'uso, non solo gli «abbandonati» (VERDE_OVUNQUE); non le chiese tenute (CURA 0) né le cose piccole
   if(!ruderi.length) return;
   var tel=RM.piccolo, quota=tel?.35:1, cespi=[], viti=[], alberi=[], seme=7;
@@ -2941,7 +3000,7 @@ function statoUno(o,anno){
      sono puntini e il verde si leggeva a macchie uguali. Quanti per monumento: pochi e grandi, a misura della mole e dello spazio scoperto (cortili delle terme, arene,
      piste, fori). Che specie fossero e quanti, nessuna fonte letta lo dice: è una resa dell'abbandono, come i cespugli; crescono dopo una cinquantina d'anni fuori uso. */
   var ALBERI={caracalla:26, diocleziano:24, traiano:16, termecostantino:7, colosseo:12, circo:14, domiziano:9, fori:10, forotraiano:8, foroaugusto:5, forocesare:5, pace:8, palatino:14,
-    marcello:5, pompeo:10, balbo:5, ottavia:5, saepta:8, ludusmagnus:4, venere:5, emiliarovina:4, sessoriano:6, tiberiana:5, emporio:6};
+    marcello:5, pompeo:10, balbo:5, ottavia:5, saepta:8, ludusmagnus:4, venere:5, emiliarovina:4, sessoriano:6, tiberiana:5, emporio:6, domusflavia:5, domusaugustana:8};      // domusflavia, domusaugustana (28 novembre 2026): il peristilio, il cortile e il giardino dello stadio
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
   function semeDi(id){ var h=2166136261, k; for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619)>>>0; } return 1+h%2147483645; }      // ogni monumento il suo seme (27 novembre 2026): prima un solo filo di numeri per tutti, e aggiungere un monumento spostava il verde di tutti gli altri
   ruderi.forEach(function(o){ seme=semeDi(o.id);
