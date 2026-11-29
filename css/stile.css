@@ -1123,3 +1123,9 @@ body.roma-grande .rg-nota{top:56px;right:12px}
   .evento,.evento *,.m-didascalia,.m-didascalia *,.apertura,.apertura *,.piede,.piede *,.atto-scheda .as-testa,.atto-scheda .as-testa *{scrollbar-color:rgba(226,196,120,.8) rgba(255,255,255,.08)}
   .m-passi,.as-scorre{scrollbar-color:auto}
 }
+/* lo spaccato della basilica di Massenzio (29 novembre 2026): il bottone nelle schede della basilica e del colosso (js/pagina.js) */
+.scheda p.spaccato{margin:6px 0 8px}
+.scheda .spaccato-btn{font:600 13px/1.2 var(--ui,system-ui,sans-serif);color:#fff;background:var(--porpora);border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.scheda .spaccato-btn:hover{background:var(--vino-chiaro)}
+.scheda .spaccato-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scheda .spaccato-btn[aria-pressed="true"]{background:#fff;color:var(--porpora);box-shadow:inset 0 0 0 1.5px var(--porpora)}

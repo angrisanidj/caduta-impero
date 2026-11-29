@@ -464,6 +464,16 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Da decidere tu**: se il colosso, chiuso nella basilica, va mostrato in qualche modo (riserva 301).
 - **Peso**: 2.432 triangoli nuovi in tutto (il colosso 1.944); scena intera a «media», vista d'insieme: +364 triangoli nel 300 (+0,02%), +2.308 nell'800 (+0,09%); un disegno in più nel 300, due nell'800; nessun materiale né shader nuovo. Case: 2.434, identiche per numero, posto e tipo.
 
+## 46. Basilica di Massenzio e Colosso, dentro (29 novembre, notte)
+
+- **Che cosa è cambiato**: la basilica non è più un blocco pieno. Ha la pianta della voce di Platner e Ashby, letta per intero: navata di 80 x 25 m alta 35 con tre volte a crociera a cassettoni, otto colonne di marmo, navate laterali di 16 m divise da muri ad archi e coperte da volte a botte a cassettoni, vestibolo a est con cinque porte, abside ovest di 20 m, portico di porfido e scalinata a sud, abside nord più bassa con sedici nicchie e il «tribunale», pavimento di marmo. Tabella «fonte / modello / scarto» in `src/testi/topografia-fonti.md`.
+- **Lo spaccato**: nelle schede della basilica e del colosso c'è il bottone «Guarda dentro la basilica» (dal 312 all'846). Toglie i tetti, la volta della navata, la parte alta del lato sud e la semicupola dell'abside ovest, e porta la vista da sud-est sulla navata e sul colosso. «Richiudi la basilica» rimette tutto. La scheda del colosso, aperta dall'elenco, apre lo spaccato da sola; chiudendo la scheda o cambiando tappa si richiude.
+- **Il colosso**: rifatto con superfici lisce. Mano destra alzata, chiusa sull'asta di uno scettro, a circa 10 m da terra (Musei Capitolini: «probably»); l'indice alzato del pezzo di oggi è un'aggiunta moderna, quindi qui non c'è. Globo nella sinistra e mantello sulla spalla sinistra vengono dalla copia del 2024: scelte dette in scheda. Ginocchio e stinco destri nudi, la gamba sinistra sotto il mantello di bronzo dorato.
+- **Dove guardare**: scheda del colosso nel 320 (sul PC e sul telefono in verticale); la basilica da fuori nel 320, nell'800 e nell'852; il bottone che non c'è più nell'852; la storia nella scheda della basilica (663 e 1613).
+- **Che cosa sarebbe un difetto**: cespugli sospesi nella navata con lo spaccato aperto nell'800; muri che lampeggiano agli spigoli; il bottone che resta «Richiudi» dopo un cambio di tappa; la statua che esce dal tetto.
+- **Da sapere**: il colosso resta una figura semplice (corpo liscio, mantello sul grembo a cuscino, volto appena accennato): riserva 311. Le finestre sono uno schema (riserva 312). La storia delle tegole di bronzo non torna fra le due voci di Platner e Ashby (riserva 316).
+- **Peso** (a «media», 1280 x 800, vista ravvicinata sulla basilica chiusa): triangoli della basilica da 2.018 a 9.460, del colosso da 1.944 a 7.536 (+13.034 in tutto, sotto il tetto di 25.000); disegni e programmi uguali (66 e 91 nel 320, 117 e 91 nell'800). Lo spaccato scambia la geometria della stessa maglia: nessun disegno né shader in più. Nessuna misura su un telefono vero. Foglio: `src/prove/colosso/foglio.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

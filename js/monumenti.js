@@ -531,32 +531,193 @@ function marcoAurelio(B){
   pelle(B,f([[0,2.14,.04,.17,.05],[0,1.97,-.01,.23,.06],[0,1.77,-.04,.25,.065],[0,1.62,-.08,.26,.06],[0,1.54,-.1,.2,.04]]),BR,14,{sudd:2,patina:2.6,muscoli:[-3,-1.5,0,1.5,3].map(function(q){ return {t:2,wt:3,dir:[q*.18,0,-1],wa:.12,h:-.25}; })});
   pelle(B,f([[0,1.3,-.15,.14,.12],[0,1.29,-.24,.31,.23],[0,1.29,-.45,.322,.235],[0,1.27,-.62,.31,.22],[0,1.25,-.7,.14,.1]]),BR,18,{sudd:2,patina:2.6,muscoli:[-.6,-.35,-.12,.12,.35,.6].map(function(q){ return {t:2,wt:2.5,dir:[q,.3,0],wa:.18,h:-.12}; })});      // sul dorso del cavallo, con le pieghe che scendono
 }
+/* Un muro dritto lungo x locale, da x0 a x1, spesso sp (centrato su z=0), nella fascia di quote [y0, y1], con buchi veri anche uno sopra l'altro (29 novembre 2026, basilica di
+   Massenzio: porte sotto finestre, che muroForato non sa fare). buchi: [[x del centro, larghezza, quota del piede, quota della cima]…]; la cima è un arco a tutto sesto se il buco
+   è più alto di 0,6 volte la sua larghezza. Un muro tagliato in due fasce (la parte alta che lo spaccato toglie) si fa con due chiamate: i buchi si tagliano sulla fascia. */
+function parete(B,x0,x1,sp,y0,y1,buchi,col){
+  var N=6, z=sp/2, xs=[x0,x1], k;
+  buchi=(buchi||[]).map(function(b){ var a=b[1]/2; return {c:b[0],a:a,yb:b[2],yt:b[3],arco:(b[3]-b[2])>b[1]*.6}; });
+  function cima(b,x){ if(!b.arco) return b.yt; var d=Math.min(b.a,Math.abs(x-b.c)); return b.yt-b.a+Math.sqrt(Math.max(0,b.a*b.a-d*d)); }
+  buchi.forEach(function(b){ xs.push(b.c-b.a,b.c+b.a); if(b.arco) for(k=1;k<N;k++) xs.push(b.c-b.a*Math.cos(Math.PI*k/N)); });
+  xs=xs.filter(function(x){ return x>=x0-1e-6&&x<=x1+1e-6; }).sort(function(p,q){ return p-q; });
+  function cl(y){ return Math.max(y0,Math.min(y1,y)); }
+  for(var i=0;i<xs.length-1;i++){ var xa=xs[i], xb=xs[i+1]; if(xb-xa<1e-5) continue; var xm=(xa+xb)/2;
+    var H=buchi.filter(function(b){ return xm>b.c-b.a&&xm<b.c+b.a; }).sort(function(p,q){ return p.yb-q.yb; });
+    var lo=[y0,y0], j;
+    for(j=0;j<=H.length;j++){ var hi=j<H.length?[cl(H[j].yb),cl(H[j].yb)]:[y1,y1];
+      if(hi[0]>lo[0]+1e-5||hi[1]>lo[1]+1e-5){ [z,-z].forEach(function(zz){ var p0=[xa,lo[0],zz], p1=[xb,lo[1],zz], p2=[xb,hi[1],zz], p3=[xa,hi[0],zz]; if(zz>0) B.quad(p0,p1,p2,p3,col); else B.quad(p1,p0,p3,p2,col); });
+        if(j<H.length&&H[j].yb>y0&&H[j].yb<y1) B.quad([xa,hi[0],z],[xb,hi[1],z],[xb,hi[1],-z],[xa,hi[0],-z],col); }      // il davanzale
+      if(j<H.length){ var ta=cl(cima(H[j],xa)), tb=cl(cima(H[j],xb)); if(ta<y1||tb<y1) B.quad([xa,ta,-z],[xb,tb,-z],[xb,tb,z],[xa,ta,z],col); lo=[ta,tb]; } }      // l'intradosso
+  }
+  buchi.forEach(function(b){ [b.c-b.a,b.c+b.a].forEach(function(x){ var ya=cl(b.yb), yb=cl(b.arco?b.yt-b.a:b.yt); if(yb>ya&&x>x0&&x<x1) B.quad([x,ya,z],[x,ya,-z],[x,yb,-z],[x,yb,z],col); }); });      // gli stipiti
+  B.quad([x0,y0,-z],[x0,y0,z],[x0,y1,z],[x0,y1,-z],col).quad([x1,y0,z],[x1,y0,-z],[x1,y1,-z],[x1,y1,z],col);      // le teste
+  var cime=xs.map(function(x){ var t=y1; buchi.forEach(function(b){ if(x>b.c-b.a+1e-6&&x<b.c+b.a-1e-6&&b.yb<y1&&cima(b,x)>=y1) t=null; }); return t; });
+  for(i=0;i<xs.length-1;i++) if(cime[i]!=null&&cime[i+1]!=null&&xs[i+1]-xs[i]>1e-5) B.quad([xs[i],y1,z],[xs[i+1],y1,z],[xs[i+1],y1,-z],[xs[i],y1,-z],col);      // la cresta (si vede dove lo spaccato taglia il muro)
+  return B;
+}
+/* Una superficie a griglia con i cassettoni: f(u,v) dà il punto [x,y,z] (u e v da 0 a 1), nu x nv riquadri; in ogni riquadro, se cass(u,v) è vero, un riquadro più scuro
+   portato in dentro di .012 unità (12 cm) verso chi guarda da sotto, lungo la direzione d(u,v). Sono cassettoni dipinti dalla loro ombra, non incavati: a questa scala basta. */
+function grigliaCass(B,f,nu,nv,col,scuro,d,cass){
+  var i, j;
+  for(i=0;i<nu;i++) for(j=0;j<nv;j++){ var a=f(i/nu,j/nv), b=f((i+1)/nu,j/nv), c=f((i+1)/nu,(j+1)/nv), e=f(i/nu,(j+1)/nv); B.quad(a,b,c,e,col);
+    if(!cass||cass((i+.5)/nu,(j+.5)/nv)){ var m=.17, g=function(u,v){ var p=f(u,v), q=d(u,v); return [p[0]+q[0]*.012,p[1]+q[1]*.012,p[2]+q[2]*.012]; };
+      B.quad(g((i+m)/nu,(j+m)/nv),g((i+1-m)/nu,(j+m)/nv),g((i+1-m)/nu,(j+1-m)/nv),g((i+m)/nu,(j+1-m)/nv),scuro); } }
+  return B;
+}
+/* metà di un muro tondo (abside): centro (cx, cz), raggi rin e rout, quote y0-y1, dall'angolo a0 per mezzo giro (angolo 0 = +z, π/2 = +x); con la cresta */
+function absideMuro(B,cx,cz,rin,rout,y0,y1,a0,col,N){
+  N=N||16; for(var k=0;k<N;k++){ var t0=a0+Math.PI*k/N, t1=a0+Math.PI*(k+1)/N;
+    function p(r,t,y){ return [cx+r*Math.sin(t),y,cz+r*Math.cos(t)]; }
+    B.quad(p(rin,t0,y0),p(rin,t1,y0),p(rin,t1,y1),p(rin,t0,y1),col).quad(p(rout,t1,y0),p(rout,t0,y0),p(rout,t0,y1),p(rout,t1,y1),col).quad(p(rin,t0,y1),p(rin,t1,y1),p(rout,t1,y1),p(rout,t0,y1),col); }
+  return B;
+}
+/* La basilica di Massenzio (29 novembre 2026; l'utente: «fai vedere il colosso con uno spaccato della basilica», «Fai 1 + colosso Costantino e Basilica Massenzio»). Rifatta sulla
+   voce di Platner e Ashby, Basilica Constantini, letta per intero quel giorno (frasi in coda a src/testi/topografia-fonti.md, «Basilica di Massenzio e Colosso, dentro»):
+   piattaforma di 100 x 65 m; navata di 80 x 25 m, alta 35, coperta da tre campate a crociera con cassettoni esagonali e ottagonali; navate laterali larghe 16 m e alte 24,5,
+   divise in tre parti da muri traforati da grandi archi (le volte a botte a cassettoni ottagonali delle campate laterali: it.wikipedia, «lacunari ottagonali»); otto colonne di
+   marmo davanti ai pilastri e agli angoli della navata (alte 14,5 m per it.wikipedia); vestibolo di 8 m a est, largo quanto l'edificio, con cinque porte (tre nella navata, una
+   per navata laterale); abside ovest di 20 m; l'ingresso di Costantino a metà del fianco sud con portico e scalinata; di fronte, nel muro nord, l'abside più bassa con sedici
+   nicchie in due file e due colonne con transenne davanti; pavimento di lastre di marmo. Unità di 10 m; +x è l'est, +z il sud, il pavimento a quota Y0.
+   Schema, detto nella scheda: altezza della piattaforma, spessore dei muri, finestre (la voce non ne parla: numero e forma sono nostri), porte del vestibolo verso fuori,
+   altezza del vestibolo, forma dei tetti, cassettoni quadrati invece che esagonali e ottagonali, colonne del portico sud («porphyry columns (?)» per Platner), scalinata corta.
+   aperto: la versione dello spaccato, senza tetti, volta della navata, volte e parte alta della navata sud e semicupola dell'abside ovest (RM.spaccato, più sotto). */
+function basilicaMassenzio(B,aperto){
+  var Y0=.15, MA=P.mattone, IN=P.intonaco, SC=IN.clone().multiplyScalar(.58), MR=P.marmo, BR=P.bronzo, PO=RM.col(0x6e3434), XB=[-2.667,0,2.667], RA=1.158, k;
+  var chiuso=!aperto;
+  B.scatola(10.45,Y0,6.6,-.025,0,0,P.travertino);                                                               // la piattaforma, 50 cm oltre i muri (sul loro filo avrebbe facce alla stessa quota)
+  B.scatola(7.98,.004,6.18,0,Y0,0,MR).scatola(.78,.004,6.18,4.6,Y0,0,MR);                                            // il pavimento di lastre di marmo, 4 mm sopra la piattaforma: navate e vestibolo
+  /* i muri lunghi: la navata (z ±1,375, spessi 25 cm×10) e i muri esterni (z ±3,175) */
+  [-1,1].forEach(function(s){
+    var archi=XB.map(function(x){ return [x,2*RA,Y0,2.6]; }), fin=XB.map(function(x){ return [x,1.1,2.85,3.5]; });
+    B.dentro(0,0,s*1.375,0,function(B){
+      if(s<0||chiuso) parete(B,-4.15,4.15,.25,0,3.9,archi.concat(fin),MA);      // le teste stanno dentro i muri di testa (5 cm×10): sul filo esterno farebbero due facce alla stessa quota
+      else parete(B,-4.15,4.15,.25,0,1.6,archi,MA); });                                                          // a sud lo spaccato lascia i pilastri fino a 16 m
+    var est=[];
+    XB.forEach(function(x){
+      if(s<0&&x===0){ est.push([0,2,Y0,2.45]); return; }                                                         // l'apertura dell'abside nord
+      est.push([x,1.3,1.5,2.4]);                                                                                 // il finestrone
+      if(s>0&&x===0) est.push([0,1,Y0,1.45]);                                                                    // la porta di Costantino sulla via Sacra
+      else [-.7,0,.7].forEach(function(q){ est.push([x+q,.35,.55,1.1]); });                                      // tre finestre basse
+    });
+    B.dentro(0,0,s*3.175,0,function(B){
+      if(s<0||chiuso) parete(B,-4.15,4.15,.15,0,2.8,est,MA);
+      else parete(B,-4.15,4.15,.15,0,1.2,est,MA);
+      parete(B,4.15,5.1,.15,0,1.6,[],MA); });                                                                    // e il fianco del vestibolo, più basso
+    /* i muri fra le campate delle navate laterali, traforati da un grande arco */
+    [-1.333,1.333].forEach(function(x){ B.dentro(x,0,s*2.3,-Math.PI/2,function(B){
+      if(s<0||chiuso) parete(B,-.78,.78,.35,0,2.8,[[0,.9,Y0,1.3]],MA); else parete(B,-.78,.78,.35,0,1.2,[[0,.9,Y0,1.3]],MA); }); });      // 2 cm×10 dentro i muri lunghi, per non avere facce sulla stessa quota
+  });
+  /* i muri di testa: a ovest con l'arco dell'abside, a est il muro fra navate e vestibolo con le cinque porte, poi la facciata del vestibolo */
+  B.dentro(-4.1,0,0,-Math.PI/2,function(B){ parete(B,-1.5,1.5,.2,0,3.9,[[0,2,Y0,3.3]],MA); parete(B,-3.25,-1.5,.2,0,2.8,[],MA); parete(B,1.5,3.25,.2,0,2.8,[],MA); });
+  B.dentro(4.1,0,0,-Math.PI/2,function(B){ parete(B,-1.5,1.5,.2,0,3.9,[[-.75,.45,Y0,1],[0,.45,Y0,1],[.75,.45,Y0,1]],MA); parete(B,-3.25,-1.5,.2,0,2.8,[[-2.3,.5,Y0,1]],MA); parete(B,1.5,3.25,.2,0,2.8,[[2.3,.5,Y0,1]],MA); });
+  B.dentro(5.075,0,0,-Math.PI/2,function(B){ parete(B,-3.25,3.25,.15,0,1.6,[[-2.3,.45,Y0,1],[-.75,.45,Y0,1],[0,.45,Y0,1],[.75,.45,Y0,1],[2.3,.45,Y0,1]],MA); });      // la facciata est: le cinque porte allineate a quelle di dentro (schema)
+  B.falde(6.5,.22,1.05,4.6,1.6,0,BR,Math.PI/2,MA);                                                              // il tetto del vestibolo
+  /* le otto colonne, davanti ai pilastri e agli angoli della navata, con l'imposta e la lesena sopra */
+  [-1,1].forEach(function(s){ var z=s*1.13;
+    B.colonne(-3.86,z,-1.333,z,2,1.45,.08,Y0,MR).colonne(1.333,z,3.86,z,2,1.45,.08,Y0,MR);
+    [-3.86,-1.333,1.333,3.86].forEach(function(x){ B.scatola(.24,.1,.24,x,Y0+1.45,z,MR); if(s<0||chiuso) B.scatola(.2,.75,.05,x,Y0+1.55,s*1.225,MA); }); });
+  /* le volte delle navate laterali: a botte, con l'asse da nord a sud, a cassettoni */
+  [-1,1].forEach(function(s){ if(s>0&&aperto) return;
+    XB.forEach(function(xc){ grigliaCass(B,function(u,v){ var t=Math.PI*u; return [xc+RA*Math.cos(t),1.442+RA*Math.sin(t),s*(1.5+1.6*v)]; },10,5,IN,SC,
+      function(u){ var t=Math.PI*u; return [-Math.cos(t),-Math.sin(t),0]; },function(u){ return u>.08&&u<.92; }); }); });
+  B.falde(8.6,.3,1.95,0,2.8,-2.375,BR,0,MA); if(chiuso) B.falde(8.6,.3,1.95,0,2.8,2.375,BR,0,MA);             // i tetti delle navate laterali, di tegole di bronzo
+  /* l'abside ovest: muro, semicupola (dentro di stucco, fuori di bronzo) */
+  absideMuro(B,-4.2,0,1,1.12,0,2.3,Math.PI,MA);
+  B.geo(new THREE.CylinderGeometry(1,1,Y0+.004,16,1,false,Math.PI,Math.PI).translate(-4.2,(Y0+.004)/2,0),MR);      // il pavimento dell'abside
+  if(chiuso){ B.geo(new THREE.SphereGeometry(1,16,6,-Math.PI/2,Math.PI,0,Math.PI/2).translate(-4.2,2.3,0),IN); B.geo(new THREE.SphereGeometry(1.12,16,6,-Math.PI/2,Math.PI,0,Math.PI/2).scale(1,1.02,1).translate(-4.2,2.3,0),BR); }
+  /* l'abside nord, più bassa, con le sedici nicchie in due file e le due colonne con le transenne davanti (il «tribunale») */
+  absideMuro(B,0,-3.25,1,1.12,0,1.45,Math.PI/2,MA);
+  B.geo(new THREE.CylinderGeometry(1,1,Y0+.004,16,1,false,Math.PI/2,Math.PI).translate(0,(Y0+.004)/2,-3.25),MR);
+  B.geo(new THREE.SphereGeometry(1,16,6,Math.PI,Math.PI,0,Math.PI/2).translate(0,1.45,-3.25),IN); B.geo(new THREE.SphereGeometry(1.12,16,6,Math.PI,Math.PI,0,Math.PI/2).scale(1,1.02,1).translate(0,1.45,-3.25),BR);
+  for(k=0;k<8;k++){ var t=Math.PI/2+Math.PI*(k+.5)/8; [[.4,.35],[.85,.3]].forEach(function(q){ B.dentro(Math.sin(t)*.985,0,-3.25+Math.cos(t)*.985,t+Math.PI,function(B){ B.vano(0,Y0+q[0],0,1,0,.16,q[1],true); }); }); }
+  B.colonne(-.75,-3.2,.75,-3.2,2,1.2,.06,Y0,MR).scatola(.55,.12,.04,-.4,Y0,-3.2,MR).scatola(.55,.12,.04,.4,Y0,-3.2,MR);
+  /* la navata: tre campate a crociera (in ogni punto la più alta delle due volte che si incrociano), a cassettoni; fra una campata e l'altra l'arco sopra il pilastro */
+  if(chiuso){
+    XB.forEach(function(xc){ grigliaCass(B,function(u,v){ var dx=(u-.5)*2, dz=(v-.5)*2; return [xc+dx*RA,2.4+1.25*Math.max(Math.sqrt(Math.max(0,1-dz*dz)),Math.sqrt(Math.max(0,1-dx*dx))),dz*1.25]; },12,12,IN,SC,
+      function(){ return [0,-1,0]; },function(u,v){ var a=Math.abs(u-.5), b=Math.abs(v-.5); return Math.abs(a-b)>.06; }); });
+    [[-4,-3.825],[-1.509,-1.158],[1.158,1.509],[3.825,4]].forEach(function(q){ grigliaCass(B,function(u,v){ var dz=(v-.5)*2; return [q[0]+(q[1]-q[0])*u,2.4+1.25*Math.sqrt(Math.max(0,1-dz*dz)),dz*1.25]; },1,12,IN,SC,function(){ return [0,-1,0]; },function(){ return false; }); });      // gli archi sopra i pilastri e alle due teste
+    B.falde(8.6,.9,3.15,0,3.9,0,BR,0,MA);                                                                         // il tetto della navata, di tegole di bronzo
+  }
+  /* il portico di Costantino sul fianco sud: quattro colonne (di porfido, con il punto di domanda di Platner), il tettuccio, la scalinata verso la via Sacra */
+  B.scatola(2.2,Y0-.004,.55,0,0,3.575,P.travertino); B.colonne(-.8,3.75,.8,3.75,4,1.1,.06,Y0,PO).scatola(1.9,.08,.6,0,Y0+1.1,3.55,MR).falde(1.9,.18,.68,0,Y0+1.18,3.55,BR,0,MR);
+  for(k=0;k<4;k++) B.scatola(2.2,Y0*(4-k)/5,.1,0,0,3.9+k*.1,P.travertino);
+}
 /* La statua colossale di Costantino (28 novembre 2026; l'utente: «verifica dove si trovava la grande statua ed i piedi di Costantino»). Fonti in coda a src/testi/topografia-fonti.md,
    «Colosso, Lupa, sepolcri, Cloaca Massima». Musei Capitolini (scheda della testa e i due approfondimenti del 2024): trovata nel 1486 «in the western apse» della basilica di Massenzio;
    alta in origine «between 10 and 12 metres»; testa di 2,60 m; «La statua è un acrolito, con le parti nude realizzate in marmo, montate su una struttura portante rivestita da
    panneggi in bronzo dorato o in preziosi marmi colorati»; il modello è un dio «seduto in trono» col mantello che «lascia scoperti il torso, le braccia e il ginocchio»; fatta negli
    anni dopo il 312 (scheda: 313-324). Platner e Ashby, Basilica Constantini: «The statue probably sat in this apse». Qui alta 12 m col basamento, seduta, rivolta verso la navata;
    marmo per testa, torso, braccia, ginocchio destro, stinco destro e piedi (i frammenti che restano), bronzo dorato per il mantello (la fonte dice «o marmi colorati»: scelta).
-   Posa delle braccia, trono e basamento sono schema; la mano non tiene nulla, perché la fonte non dice che cosa tenesse. Misure in metri; la statua guarda +x, la sua destra è +z. */
+   Posa delle braccia, trono e basamento sono schema; la mano non tiene nulla, perché la fonte non dice che cosa tenesse. Misure in metri; la statua guarda +x, la sua destra è +z.
+   RIFATTA il 29 novembre 2026 (l'utente: «Fai 1 + colosso Costantino e Basilica Massenzio»; frasi in src/testi/topografia-fonti.md, «Basilica di Massenzio e Colosso, dentro»).
+   Musei Capitolini, scheda della mano destra: «probably held the shaft of a sceptre», la mano «rose about 10 m above the ground»; l'indice alzato del pezzo esposto è «a modern
+   integration»: qui la mano è chiusa sull'asta. Pagina della ricostruzione del 2024 (copia moderna, nel giardino di Villa Caffarelli): circa 13 m, «his right arm holding the sceptre
+   with a long shaft and his left hand holding the globe», il mantello «resting on his shoulder»; il globo nella sinistra e il mantello sulla spalla sinistra vengono da qui e
+   sono scelte dette in scheda. Testo dei Musei sul Colosso (PDF del 2024): il mantello lascia scoperti «torso, arms, and knee»; fra i pezzi c'è lo stinco destro, quindi qui sono
+   nudi ginocchio e stinco destri, sotto il mantello la gamba sinistra. Proporzioni: figura d'uomo seduto in metri (alto 1,8 in piedi) per 7,4 (il piede viene circa 1,9 m: il
+   frammento è lungo 2 m per it.wikipedia); la testa 1,35 volte più grande del corpo, come nei frammenti (testa di 2,60 m), la mano 1,15 volte (frammento di 1,66 m). Alta 12 m
+   col basamento. Volto: occhi grandi, ciocche sulla fronte, mento forte, senza barba (il mento rilavorato: Musei Capitolini), dalla descrizione e non da fotografie. Circa
+   8.000 triangoli. Il pavimento della basilica sta a .154 unità: la statua poggia lì. */
 function colossoCostantino(B){
-  var B0=B, MA=P.marmo, BR=P.bronzo, F=.1, Y=-.4;
+  var B0=B, MA=P.marmo, BR=P.bronzo, S=.74, b=.09, Yb=.154, HF=1.35, k;
   B=Object.create(B0); B.geo=function(g,c){      // il tipo delle statue (niente conci, crepe né crolli parziali); il colore resta quello del pezzo
     if(!g.attributes.color){ var n=g.attributes.position.count, a=new Float32Array(n*3), cc=c||MA; for(var i=0;i<n;i++){ a[i*3]=cc.r; a[i*3+1]=cc.g; a[i*3+2]=cc.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); }
     return B0.geo.call(this,g,P.statua); };
-  function f(l){ return l.map(function(q){ return [q[0]*F,(q[1]+Y)*F,q[2]*F,q[3]*F,(q[4]==null?q[3]:q[4])*F]; }); }
-  function p(x,y,z){ return [x*F,(y+Y)*F,z*F]; }
-  B.scatola(.75,.06,.85,0,0,0,MA).scatola(.42,.4,.72,-.06,.06,0,MA).scatola(.08,.55,.72,-.30,.46,0,MA);      // basamento, sedile e schienale del trono (schema)
-  pelle(B,f([[-1.3,5.2,0,1.3,1.6],[-1.3,6,0,1.25,1.65],[-1.25,7,0,1.15,1.55],[-1.25,8,0,1.2,1.75],[-1.3,8.8,0,1.1,1.9],[-1.3,9.4,0,.8,1.4],[-1.3,9.7,0,.45,.5]]),MA,14,{sudd:2,patina:1.4});      // il torso nudo
-  pelle(B,f([[-1.2,9.5,0,.5],[-1.15,10,0,.55,.5],[-1.05,10.4,0,.95,.8],[-1,11,0,1.15,.95],[-1.05,11.6,0,1.1,.95],[-1.1,12.1,0,.85,.75],[-1.15,12.4,0,.3]]),MA,14,{sudd:2,patina:1.2});      // collo e testa: 2,6 m dal mento alla cima
-  function ar(a,b,r0,r1,c,l,g){ return arto(B,a,b,r0*F,r1*F,c,l,g); }      // arto coi raggi in metri
-  ar(p(.05,11.15,0),p(.3,10.8,0),.17,.12,MA,6,false);                                                                                       // il naso
-  [1,-1].forEach(function(k){ ar(p(-1.3,8.8,k*1.9),p(-.9,6.9,k*2.35),.6,.5,MA,8); });                                                      // le braccia
-  ar(p(-.9,6.9,2.35),p(1,7.5,2.3),.48,.38,MA,8); palla(B,.05,.14,(7.6+Y)*F,.23,MA,1,.8,.9);                                                // il braccio destro in avanti e la mano (posa: schema)
-  ar(p(-1,6.9,-2.35),p(.8,6.1,-1.6),.48,.38,MA,8); palla(B,.05,.115,(6+Y)*F,-.15,MA,1,.8,.9);                                              // il sinistro appoggiato sulla coscia
-  pelle(B,f([[.4,5.5,-2.1,.4,.35],[.5,5.6,-1.6,2.1,.75],[.5,5.7,0,2.2,.8],[.5,5.6,1.6,2.1,.75],[.4,5.5,2.1,.4,.35]]),BR,14,{sudd:2,patina:2});      // il mantello sul grembo, di bronzo dorato
-  palla(B,.075,.27,(5.4+Y)*F,.11,MA,1,.9,1); ar(p(2.7,5.2,1.1),p(2.9,1.5,1.2),.55,.4,MA,8);                                                 // il ginocchio destro scoperto e lo stinco
-  ar(p(2.6,5.2,-1.1),p(2.8,1.5,-1.2),.65,.5,BR,8); ar(p(2.6,5.4,0),p(2.9,1.6,0),.6,.45,BR,8,false);                                           // la gamba sinistra sotto il mantello e il lembo che scende fra le gambe
-  [1,-1].forEach(function(k){ ar(p(2.75,1.25,k*1.2),p(3.9,1.05,k*1.25),.45,.35,MA,7,false); });                                             // i piedi
+  function p(x,y,z){ return [x*S,Yb+(y+b)*S,z*S]; }                                                             // da metri d'uomo seduto (y dal piano del basamento) a unità
+  function f(l){ return l.map(function(q){ var r=p(q[0],q[1],q[2]); r.push(q[3]*S,(q[4]==null?q[3]:q[4])*S); return r; }); }
+  function ar(a,c,r0,r1,col,l,g){ return arto(B,p(a[0],a[1],a[2]),p(c[0],c[1],c[2]),r0*S,r1*S,col,l,g); }
+  function pa(r,x,y,z,col,sx,sy,sz,l){ var q=p(x,y,z); return palla(B,r*S,q[0],q[1],q[2],col,sx,sy,sz,l); }
+  function sol(t,wt,dir,wa,h){ return {t:t,wt:wt,dir:dir,wa:wa,h:h}; }
+  /* basamento e trono (schema: la fonte dice solo «seduto in trono») */
+  B.scatola(1.23*S,b*S,.74*S,.235*S,Yb,0,P.granito);
+  B.scatola(.6*S,.45*S,.62*S,-.02*S,Yb+b*S,0,MA).scatola(.08*S,.82*S,.56*S,-.29*S,Yb+(b+.45)*S,0,MA).scatola(.66*S,.04*S,.68*S,-.02*S,Yb+(b+.41)*S,0,MA);
+  /* il torso nudo: dal bacino al collo */
+  pelle(B,f([[-.07,.5,0,.14,.2],[-.07,.6,0,.13,.19],[-.06,.72,0,.12,.175],[-.06,.84,0,.13,.19],[-.05,.95,0,.14,.215],[-.05,1.03,0,.125,.225],[-.05,1.08,0,.1,.17],[-.04,1.12,0,.075,.085],[-.03,1.18,0,.07,.075]]),MA,20,
+    {sudd:3,patina:.9,muscoli:[sol(4.4,.5,[1,0,0],.18,-.03),sol(3.4,.4,[1,0,0],.5,-.035),sol(1.8,.6,[1,0,0],.5,.03),sol(4.2,.4,[0,0,1],.4,.05),sol(4.2,.4,[0,0,-1],.4,.05)]});      // l'incavo dello sterno, il solco sotto il petto, il ventre, i fianchi del torace
+  [1,-1].forEach(function(s){ pa(.07,-.05,1.02,s*.235,MA,1,.95,1,10); });                                        // le spalle
+  /* la testa, 1,35 volte il corpo: anelli dal cranio al collo, i lineamenti come rilievi della stessa pelle (come il capo dei protagonisti in js/scene-tappe.js) */
+  var AN=[[-.005,1.437,.025,.02],[-.005,1.428,.06,.05],[0,1.41,.085,.07],[0,1.385,.098,.078],[0,1.355,.103,.08],[.002,1.325,.102,.079],[.004,1.295,.098,.077],[.004,1.265,.093,.072],[.002,1.24,.084,.064],[0,1.218,.07,.054],[-.01,1.203,.055,.05],[-.02,1.18,.06,.062],[-.03,1.14,.065,.068]];      // il collo largo, come nel frammento
+  function hy(y){ return 1.17+(y-1.17)*HF; }
+  function tY(y){ for(var i=0;i<AN.length-1;i++) if(y<=AN[i][1]&&y>=AN[i+1][1]) return i+(AN[i][1]-y)/(AN[i][1]-AN[i+1][1]); return y>AN[0][1]?0:AN.length-1; }
+  var L=[]; function M(y,a,h,wy,wa){ var t=tY(y), i=Math.min(AN.length-2,Math.floor(t)), dy=AN[i][1]-AN[i+1][1]; L.push(sol(t,wy/dy,[Math.cos(a),0,Math.sin(a)],wa,h)); }
+  function M2(y,a,h,wy,wa){ M(y,a,h,wy,wa); M(y,-a,h,wy,wa); }
+  M(1.37,0,.02,.02,.6); M(1.405,Math.PI,.03,.03,1.2);                                                             // la fronte; la nuca tonda
+  for(k=-4;k<=4;k++){ M(1.352,k*.17,.05,.006,.08); M(1.368,k*.17+.085,.04,.006,.08); }                             // le ciocche sulla fronte, in due file sfalsate
+  M2(1.327,.38,.06,.006,.3);                                                                                      // l'arcata delle sopracciglia
+  M2(1.305,.4,-.11,.010,.22); M2(1.314,.4,.05,.004,.2); M2(1.296,.4,.03,.003,.2);                                 // le orbite grandi e le palpebre
+  M(1.31,0,.08,.007,.13); M(1.29,0,.17,.009,.15); M(1.272,0,.25,.007,.17); M2(1.267,.2,.1,.005,.1);               // il naso: radice, dorso, punta, ali
+  M2(1.29,.85,.05,.012,.3); M2(1.262,.32,-.03,.008,.06);                                                          // gli zigomi, il solco fra naso e bocca
+  M(1.249,0,.045,.004,.22); M(1.243,0,-.04,.0022,.26); M(1.238,0,.04,.0045,.2); M(1.23,0,-.025,.004,.25);          // le labbra, la bocca, il solco sotto il labbro
+  M(1.218,0,.09,.009,.32); M(1.21,Math.PI,-.3,.015,1); M2(1.225,1.35,.04,.014,.3); M2(1.34,1.3,-.025,.02,.35);    // il mento forte, sotto la mascella, l'angolo della mascella, le tempie
+  pelle(B,f(AN.map(function(q){ return [q[0]*HF,hy(q[1]),0,q[2]*HF,q[3]*HF]; })),MA,36,{sudd:2,patina:1,muscoli:L});
+  [1,-1].forEach(function(s){ var a=.4, ex=.098*HF*Math.cos(a)-.017, ez=s*.077*HF*Math.sin(a);                    // gli occhi grandi, in volume, con la pupilla incisa
+    pa(.019,ex,hy(1.305),ez,MA,1,1,1,10); pa(.006,ex+.018,hy(1.305)+.004,ez*1.06,MA.clone().multiplyScalar(.45),.5,1,1,6);
+    pa(.03,-.012,hy(1.29),s*.079*HF,MA,.55,1.25,.35,8); });                                                      // le orecchie
+  /* il braccio destro: alzato, la mano chiusa sull'asta dello scettro a circa 10 m da terra */
+  pelle(B,f([[-.05,1.03,.24,.07],[.03,.95,.29,.064],[.1,.88,.32,.052]]),MA,12,{sudd:3,patina:.9});
+  pelle(B,f([[.1,.88,.32,.05],[.19,1.05,.33,.045],[.27,1.2,.33,.036,.03]]),MA,12,{sudd:3,patina:.9});
+  pelle(B,f([[.27,1.2,.33,.035,.03],[.295,1.25,.33,.05,.04],[.31,1.285,.33,.045,.036]]),MA,12,{sudd:2,patina:.9});      // il pugno, 1,15 volte la mano d'uomo
+  ar([.29,1.265,.355],[.33,1.27,.36],.014,.012,MA,6); ar([.33,1.27,.36],[.34,1.255,.34],.012,.011,MA,6);            // il pollice sopra le dita
+  B.cilindro(.013*S,1.67*S,.3*S,Yb+b*S,.33*S,BR,null,10); pa(.035,.3,1.67,.33,BR,1,1.3,1,10);                  // lo scettro: l'asta dal basamento e il pomo (forma: schema)
+  /* il braccio sinistro: giù lungo il fianco, l'avambraccio in avanti, la mano col palmo in su che tiene il globo (dalla ricostruzione del 2024: scelta) */
+  pelle(B,f([[-.05,1.03,-.24,.07],[-.04,.92,-.29,.064],[-.02,.8,-.31,.052]]),MA,12,{sudd:3,patina:.9});
+  pelle(B,f([[-.02,.8,-.31,.05],[.1,.77,-.31,.045],[.22,.75,-.3,.036,.03]]),MA,12,{sudd:3,patina:.9});
+  pelle(B,f([[.22,.75,-.3,.016,.03],[.28,.755,-.3,.018,.042],[.32,.76,-.3,.016,.038]]),MA,12,{sudd:2,patina:.9});      // il palmo (la catena corre lungo x: il primo raggio è quello in alto)
+  for(k=0;k<4;k++){ var zd=-.3+(k-1.5)*.017; ar([.32,.762,zd],[.355,.775,zd],.008,.007,MA,5); }                   // le dita, che salgono attorno al globo
+  ar([.25,.765,-.27],[.29,.79,-.26],.01,.008,MA,5);                                                                // il pollice
+  pa(.075,.3,.84,-.3,BR,1,1,1,16);                                                                                // il globo (materia: schema)
+  /* il mantello di bronzo dorato: sul grembo (lascia fuori il ginocchio destro), sulla gamba sinistra fino al piede, fra le gambe e sulla spalla sinistra, poi dietro */
+  var pieghe=[.6,1.4,2.2,3,3.8].map(function(t){ return sol(t,.25,[0,1,0],.9,-.07); }).concat([sol(2.5,5,[1,-1.3,0],.5,.7),sol(2.5,5,[0,1,0],.5,-.25),sol(2.5,5,[-1,0,0],.6,-.1)]);      // le pieghe di traverso; il davanti che ricade oltre le ginocchia, il piano di sopra, il dietro sotto il torso
+  pelle(B,f([[.17,.55,-.28,.27,.06],[.21,.56,-.17,.32,.075],[.21,.56,-.02,.31,.075],[.17,.57,.09,.26,.075],[.13,.56,.18,.23,.068],[.11,.55,.26,.18,.05]]),BR,24,{sudd:3,patina:2.2,muscoli:pieghe});
+  var vert=[-1,-.5,0,.5,1].map(function(q){ return sol(1.5,3,[Math.cos(q),0,Math.sin(q)],.18,-.09); });
+  pelle(B,f([[.46,.6,-.14,.09,.1],[.49,.4,-.145,.11,.12],[.52,.2,-.15,.12,.13],[.54,.05,-.15,.135,.14]]),BR,18,{sudd:3,patina:2.2,muscoli:vert});      // sulla gamba sinistra, fino alla caviglia
+  pelle(B,f([[.4,.54,-.01,.06,.08],[.45,.3,0,.055,.09],[.5,.06,0,.06,.1]]),BR,12,{sudd:2,patina:2.2});           // il lembo fra le gambe
+  pelle(B,f([[.03,1.03,-.16,.05,.07],[-.05,1.1,-.2,.07,.1],[-.17,1.02,-.18,.05,.12],[-.2,.78,-.12,.04,.16],[-.21,.52,-.05,.04,.2]]),BR,12,{sudd:3,patina:2.2});      // sulla spalla sinistra e giù per la schiena
+  /* la gamba destra: ginocchio e stinco nudi */
+  pa(.07,.46,.56,.12,MA,1.05,.95,1,12);
+  pelle(B,f([[.46,.54,.12,.06,.065],[.49,.33,.13,.055,.06],[.52,.1,.14,.04,.045]]),MA,12,{sudd:3,patina:.9,muscoli:[sol(.8,.6,[-1,0,0],.6,.12)]});      // lo stinco, col polpaccio dietro
+  /* i piedi nudi (il frammento è lungo 2 m) */
+  [.14,-.15].forEach(function(z){ ar([.48,.035,z],[.74,.03,z+.005],.045,.04,MA,8,false); pa(.042,.48,.04,z,MA,1,1,1,8); pa(.03,.76,.03,z,MA,1.2,.7,1.4,8); pa(.017,.795,.03,z+(z>0?-.025:.025),MA,1.3,.9,1,6); });
 }
 /* La Pigna di bronzo (27 novembre 2026; l'utente: «Anche la pigna»). Musei Vaticani (pagina del restauro del 2020): fatta fra il I e il II secolo d.C. da Publius Cincius Salvius,
    «doveva ornare un monumento pubblico della Roma antica, forse nel Campo Marzio»; alta quasi 4 m (en.wikipedia, «Fontana della Pigna», dalla pagina storica del Vaticano), un
@@ -1394,18 +1555,8 @@ var M=[
  }},      // corpo centrale di circa 190 x 212 m, verso il lato nord del recinto (it.wikipedia, da Caruso e Volpe); il caldarium tondo è schematico
  {id:'caracalla', nome:'Terme di Caracalla', x:59,z:150, ry:-.78, zone:[[0,0,25]], et:1, fa:function(B){ termeCaracalla(B); }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner)
  {id:'diocleziano', nome:'Terme di Diocleziano', x:101,z:-122, ry:-.78, zone:[[0,0,27.5]], et:1, fa:function(B){ termeDiocleziano(B); }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner)
- {id:'massenzio', nome:'Basilica di Massenzio', x:25,z:7, ry:-.35, zone:[[0,0,7.5]], fa:function(B){
-    B.scatola(8.2,3.5,2.6,0,0,0,P.mattone); for(var i=-1;i<=1;i++){ B.falde(2.7,.9,2.7,i*2.72,3.5,0,P.bronzo,PI/2,P.mattone);
-      [-1,1].forEach(function(k){ B.scatola(2.6,2.4,2,i*2.72,0,k*2.3,P.mattone).volta(2,1.3,i*2.72,2.4,k*2.3,P.intonaco,PI/2); B.vano(i*2.72,.25,k*3.31,1,0,.5,.9).vano(i*2.72-.75,.25,k*3.31,1,0,.5,.9).vano(i*2.72+.75,.25,k*3.31,1,0,.5,.9).vano(i*2.72,1.4,k*3.31,1,0,1.6,1.5); }); }      // ogni campata laterale: tre archi in basso e il grande finestrone sopra
-    B.falde(8.2,.9,2.6,0,3.5,0,P.bronzo,0,P.mattone);
-    B.aperture(-3.9,1.31,3.9,1.31,3,2.75,.7,1.5).aperture(3.9,-1.31,-3.9,-1.31,3,2.75,.7,1.5);                    // i finestroni della navata, sopra le volte laterali
-    B.cilindro(1.25,3.2,-4.15,0,0,P.mattone,null,16).cupola(1.25,-4.15,3.2,0,P.intonaco,.6);                      // l'abside ovest, dove stava il colosso di Costantino
-    /* Costantino aggiunge «a second entrance from the Sacra via in the middle of the south side» e, di fronte, «a second semicircular apse in the north wall», grande come quella ovest
-       ma più bassa (Platner e Ashby, Basilica Constantini). Qui +z è il sud, verso la via Sacra. */
-    B.colonne(-1,3.75,1,3.75,4,1.5,.09,0).scatola(2.6,.14,.8,0,1.5,3.7,P.marmo);                                  // il portico d'ingresso sul fianco sud
-    B.cilindro(1,2.4,0,0,-3.3,P.mattone,null,16).cupola(1,0,2.4,-3.3,P.intonaco,.6);                               // l'abside nord, la sala del tribunale
- }},
- {id:'colossocostantino', nome:'Statua colossale di Costantino', etichetta:'Colosso di Costantino', x:20.726,z:5.44, ry:-.35, come:'massenzio', zone:[], fa:function(B){ colossoCostantino(B); }},      // 28 novembre 2026: seduta nell'abside ovest della basilica (x -4,55 nel riferimento della basilica, girata come lei), rivolta verso la navata; fino all'847 la si vede solo da dentro
+ {id:'massenzio', nome:'Basilica di Massenzio', x:25,z:7, ry:-.35, zone:[[0,0,7.5]], fa:function(B){ basilicaMassenzio(B,false); }},      // 29 novembre 2026: rifatta sulla voce letta, con l'interno (basilicaMassenzio, più sopra); prima un blocco pieno di 82 x 26 m con le campate laterali a scatole. Lo spaccato: RM.spaccato, più sotto
+ {id:'colossocostantino', nome:'Statua colossale di Costantino', etichetta:'Colosso di Costantino', x:20.6601,z:5.4158, ry:-.35, come:'massenzio', zone:[], fa:function(B){ colossoCostantino(B); }},      // 28 novembre 2026: seduta nell'abside ovest della basilica, girata come lei, rivolta verso la navata; fino all'847 la si vede solo da dentro (o con lo spaccato). 29 novembre 2026: x -4,62 nel riferimento della basilica (l'abside nuova, di 20 m, ha il centro a x -4,2)
 
  {id:'venere', nome:'Tempio di Venere e Roma', x:36.3,z:17.8, ry:-.42, zone:[[0,0,[3.75,1.5],3.5],[-9,4.5,4.5,6]], fa:function(B){      // tempio di Venere e Roma. Zone (25 novembre 2026): il podio, spianato fino ai suoi muri; il colmo della Velia verso il Foro, dove stanno l'arco di Tito e la via Sacra
     /* Posizione e orientamento dal contorno della piattaforma su OpenStreetMap (relazione 1841091, 23 novembre 2026): i lati lunghi corrono a circa 24° a sud dell'est, lungo la via Sacra,
@@ -2750,7 +2901,7 @@ var PENDIO={campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonin
 ['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
-var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48]], massenzio:[[-.65,-.1,4.75,4.2]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2; massenzio 0,9
+var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2; massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
   apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,.32,4.84,5.79]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3; mariamaggiore 0,3; tempioclaudio 0,6
   ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};
 /* Piani fermi in coordinate del mondo (28 novembre 2026; l'utente, sull'iPhone: «Il terreno dentro la Septa Iulia», e una macchia di terreno dentro la pista del circo Variano).
@@ -2833,6 +2984,33 @@ M.forEach(function(o){
 (function(){ var o=perId.domusflavia; if(!o||!o.g) return; var B=new RM.Costruttore();
   B.dentro(7,1.1,2.5,0,function(B){ B.scatola(4.3,.03,3.7,-7,.14,-1,P.acqua); [-1,1].forEach(function(q){ B.cilindro(.74,.02,-7+q*3.6,.16,5,P.acqua,null,14); }); });
   var m=B.maglia(o.mat); m.customDepthMaterial=o.mat.userData.ombra; m.castShadow=false; m.receiveShadow=o.g.receiveShadow; o.g.add(m); o.vasca=m; })();
+/* Lo spaccato della basilica di Massenzio (29 novembre 2026; l'utente: «fai vedere il colosso con uno spaccato della basilica»). La basilica ha due geometrie fatte dalla
+   stessa funzione (basilicaMassenzio): quella intera e quella aperta, senza tetti, volta della navata, volte e parte alta della navata sud, semicupola dell'abside ovest.
+   Aprire scambia la geometria della stessa maglia: niente piani di taglio, niente shader nuovi, nessun disegno in più (a basilica chiusa la geometria aperta non si disegna).
+   Si apre dal bottone delle schede della basilica e del colosso (js/pagina.js) e da sé con la scheda del colosso; si richiude chiudendo la scheda o cambiando anno.
+   Non dopo l'847: la volta è caduta e il colosso non c'è più. La camera va da sud-est, alta, sulla navata e sull'abside ovest. */
+(function(){ var o=perId.massenzio; if(!o||!o.g) return;
+  var B=new RM.Costruttore(); basilicaMassenzio(B,true); var gA=B.geometria(), gC=o.g.geometry; gA.computeBoundingBox(); gA.computeBoundingSphere(); gC.computeBoundingSphere(); o.geoVerde=gA;      // il verde dei ruderi (più sotto) cresce solo sulle parti che restano anche aperta
+  var aperto=false, annoAp=null, minPrima=null;
+  function puo(anno){ return anno>=312&&anno<846.6&&RM.statoMonumento('massenzio',anno).s0!=='assente'; }
+  function vista(){ function g(lx,lz){ return globale(o,lx,lz); } var t=g(-3.7,.1), c=g(.4,4.3), y0=o.g.position.y;
+    var v=RM.adatta({t:t,c:[c[0],y0+4.4,c[1]]}), d=Math.hypot(v.c[0]-v.t[0],v.c[1]-RM.h(v.t[0],v.t[1])-1,v.c[2]-v.t[1]);
+    if(RM.controlli){ if(minPrima==null) minPrima=RM.controlli.minDistance; RM.controlli.minDistance=Math.min(RM.controlli.minDistance,d*.85); }
+    if(RM.volaA) RM.volaA(v.t,v.c,1.6); }
+  function metti(si,anno){
+    if(si&&!puo(anno)) si=false;
+    if(si===aperto) return aperto;
+    aperto=si; annoAp=si?anno:null; o.g.geometry=si?gA:gC;
+    if(!si&&RM.controlli&&minPrima!=null){ RM.controlli.minDistance=Math.max(RM.controlli.minDistance,minPrima); minPrima=null; }
+    if(RM.chiediOmbra) RM.chiediOmbra();
+    return aperto; }
+  RM.spaccato={
+    puo:function(anno,id){ return puo(anno)&&(id!=='colossocostantino'||RM.statoMonumento('colossocostantino',anno).s0==='uso'); },
+    aperto:function(){ return aperto; },
+    apri:function(si,anno,senzaVolo){ var r=metti(!!si,anno); if(r&&!senzaVolo) vista(); return r; }
+  };
+  RM.moduli.push(function(anno){ if(aperto&&Math.abs(anno-annoAp)>.01) metti(false,anno); });      // cambiando anno si richiude
+})();
 RM.MONUMENTI=M.filter(function(o){ return o.nome; }).concat([{id:'mura', nome:'Mura Aureliane', x:106,z:-203, raggio:28, alto:2}, {id:'acquedotti', nome:'Acquedotti', note:{chiuso:'tagliati nel 537'}, x:249,z:12, raggio:30, alto:3},
   {id:'antoniniano', nome:'Acquedotto Antoniniano', note:{chiuso:'tagliato nel 537'}, x:120,z:200, raggio:26, alto:2}]);
 
@@ -2877,7 +3055,7 @@ var TENUTA={colosseo:0};
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,
    in frazioni dell'altezza, che arriva col crollo; muri: 0 se cadde solo il tetto. Gli altri monumenti crollano col campo continuo, uguale ovunque. */
 var CROLLI={
-  massenzio:{zona:[0,1,-1.45,-1.25], peso:[.05,1.3], base:.45},      // Platner e Ashby, Basilica Constantini (letta il 26 novembre 2026): «The south aisle and the roof of the nave probably collapsed in the earthquake of Leo IV in 847»; «the north wall and the north aisle … are still standing». Qui -z è il nord e la navata nord va da z -3,3 a -1,3: regge lei, con il muro nord e l'abside nord; cade tutto ciò che nella navata centrale e in quella sud sta sopra le volte laterali (base 0,45: sopra 2,4 unità su 4,4, l'imposta delle volte), cioè la volta e le pareti alte della navata, e la navata sud scende ancora, per campate. Che con la volta cadessero anche le pareti alte e quanto in basso arrivi la rottura è una resa; «probably» è di Platner e Ashby
+  massenzio:{zona:[0,1,-1.25,-1.05], peso:[.05,1.3], base:.45},      // 29 novembre 2026, pianta nuova: il muro nord della navata sta fra z -1,5 e -1,25 e regge con la navata nord (oggi in piedi i tre archi verso la navata)      // Platner e Ashby, Basilica Constantini (letta il 26 novembre 2026): «The south aisle and the roof of the nave probably collapsed in the earthquake of Leo IV in 847»; «the north wall and the north aisle … are still standing». Qui -z è il nord e la navata nord va da z -3,3 a -1,3: regge lei, con il muro nord e l'abside nord; cade tutto ciò che nella navata centrale e in quella sud sta sopra le volte laterali (base 0,45: sopra 2,4 unità su 4,4, l'imposta delle volte), cioè la volta e le pareti alte della navata, e la navata sud scende ancora, per campate. Che con la volta cadessero anche le pareti alte e quanto in basso arrivi la rottura è una resa; «probably» è di Platner e Ashby
   foroaugusto:{zona:[-1,0,-5.1,-4.6], peso:[0,1]},      // 27 novembre 2026. La scheda: «Restano tre colonne del tempio con l'architrave, alte 15,30 metri, il podio e il grande muro di fondo». Il muro tagliafuoco del modello sta a x da 5,25 a 5,75 (nel riferimento del foro): regge intero (peso 0); portici, esedre e tempio, davanti, prendono il taglio della cava. Prima la cava abbassava anche il muro fino a due terzi
   arcoclaudio:{zona:[1,0,-.25,.25], peso:[.5,1.4], base:.5},      // 27 novembre 2026. Platner e Ashby, Arcus Claudii: «It seems to have been in ruins as early as the eighth century»: dal 700 metà dell'arco scende a metà altezza. Quale metà e quanto è una resa: la fonte dice solo «in ruins»
   domusaugustana:{zona:[1,0,7.65,7.8], peso:[1,0]},      // 28 novembre 2026. Platner e Ashby, Domus Augustiana: le sostruzioni di Settimio Severo «still tower over the valley of the circus Maximus»: la parte di Severo (x da 7,8 in su nel riferimento della voce) regge intera (peso 0) quando il palazzo e lo stadio, senza cura dal 720 e scossi nell'847 (ipotesi di Platner e Ashby), perdono tetti e cime
@@ -3071,7 +3249,7 @@ function statoUno(o,anno){
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
   function semeDi(id){ var h=2166136261, k; for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619)>>>0; } return 1+h%2147483645; }      // ogni monumento il suo seme (27 novembre 2026): prima un solo filo di numeri per tutti, e aggiungere un monumento spostava il verde di tutti gli altri
   ruderi.forEach(function(o){ seme=semeDi(o.id);
-    var g=o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], at=0, am=0, ac=0, ab=0, i;
+    var g=o.geoVerde||o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], at=0, am=0, ac=0, ab=0, i;      // geoVerde: la basilica di Massenzio mette il verde solo dove c'è anche con lo spaccato aperto (29 novembre 2026: sulla volta tolta restava sospeso nella navata)
     for(i=0;i<P0.length;i+=9){
       var tp=T?Math.round(T.array[i/3])%10%5:0; if(tp!==0&&tp!==3) continue;                                // murature e prati dei cortili: niente coppi, chiome
       if(tp===3){ var qy=(P0[i+1]+P0[i+4]+P0[i+7])/3, qa=Math.abs((P0[i+3]-P0[i])*(P0[i+8]-P0[i+2])-(P0[i+5]-P0[i+2])*(P0[i+6]-P0[i])); if(qa>1e-6&&qy<o.alto*.12){ ac+=qa; corti.push([ac,i]); } continue; }      // cortili e giardini dentro il recinto (25 novembre 2026)

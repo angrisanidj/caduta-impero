@@ -1503,3 +1503,65 @@ L'utente: «verifica dove si trovava la grande statua ed i piedi di Costantino e
 - Pomponio Hylas, Statilii, Arrunzi: colombari sotto terra; da fuori non si vedevano.
 - Galba e Sulpicio Platorino: oggi in museo; il posto c'è nella fonte, ma non c'è stato tempo di leggerne le misure fino in fondo (Platorino: 7,44 x 7,12 m, ingresso a ovest): da fare.
 - Cecilia Metella e gli altri sepolcri dell'Appia fuori porta: non sono nelle voci di Platner e Ashby lette; da cercare in un'altra fonte (Parco dell'Appia Antica).
+
+## Basilica di Massenzio e Colosso, dentro (29 novembre 2026)
+
+L'utente: «Si, fai vedere il colosso con uno spaccato della basilica», poi «Fai 1 + colosso Costantino e Basilica Massenzio». Lavoro in `js/monumenti.js` (`basilicaMassenzio`, `parete`, `grigliaCass`, `absideMuro`, `colossoCostantino`, `RM.spaccato`), `js/pagina.js` (il bottone nella scheda), `js/dati.js` (schede e certezza), `css/stile.css`.
+
+### Fonti lette
+
+Platner e Ashby, *A Topographical Dictionary of Ancient Rome* (1929), voce «Basilica Constantini», pp. 76-78, letta per intero su https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Constantini.html :
+
+- «The basilica stood on an enormous rectangular platform of concrete 100 metres long and 65 wide» (pp. 76-77).
+- «consisted of a central nave 80 metres long, 25 wide and 35 high, with side aisles 16 metres wide and 24.50 high.»
+- «These aisles were divided into three sections by walls pierced by wide arches»
+- «On the piers rested the roof of the nave, divided into three bays with quadripartite groining.» «The ceiling was decorated with deep hexagonal and octagonal coffers.»
+- «In front of these piers and at the corners of the nave were eight monolithic columns of marble, all of which have been destroyed except one that was removed by Paul V in 1613» (a Santa Maria Maggiore).
+- Il vestibolo: «a corridor or vestibule, 8 metres deep, which extended across the whole width of the building.» «From this vestibule there were five entrances into the basilica, three into the nave, and one into each of the aisles.»
+- «At the west end of the nave was a semicircular apse, 20 metres in diameter»; «the fragments of the colossal statue of Constantine, now in the Palazzo dei Conservatori, were probably found in 1487»; «The statue probably sat in this apse, which would have been its natural place.»
+- Costantino: «he constructed a second entrance from the Sacra via in the middle of the south side», «where he built a porch with porphyry columns (?) and a long flight of steps»; «Opposite this new entrance he constructed a second semicircular apse in the north wall», «as large as that at the west end of the nave but lower». «The semicircular apse in the central hall contains sixteen rectangular niches in two rows», «which was separated from the rest of the hall by two columns and marble screens, thus forming a sort of tribunal.»
+- «Of the pavement of slabs of marble considerable fragments have been found.»
+- La storia: «in the sixth century it was called templum Romae»; «in the seventh when Pope Honorius took its bronze tiles for the roof of St. Peter's»; «The south aisle and the roof of the nave probably collapsed in the earthquake of Leo IV in 847»; oggi «the north wall and the north aisle» «are still standing»; «Nothing of the nave remains except the bases of the great piers.»
+- La voce non parla di finestre.
+
+it.wikipedia, «Basilica di Massenzio» (letta il 29 novembre 2026, https://it.wikipedia.org/wiki/Basilica_di_Massenzio ): le campate laterali coperte da «volta a botte» con «lacunari ottagonali»; colonne di marmo proconnesio alte 14,5 m; a sud un «portico tetrastilo con fusti in porfido»; per la statua: alta 12 m, la testa 2,60 m e il piede 2 m. La pagina dà come «ingresso principale» quello sud: Platner dice che quello est è l'ingresso di Massenzio e quello sud un secondo ingresso di Costantino.
+
+Musei Capitolini:
+
+- Scheda della mano destra, https://www.museicapitolini.org/en/node/2695 : «cm 166»; «The index finger raised to the sky» è «a modern integration of an ancient fragment»; la mano «probably held the shaft of a sceptre»; nonostante il peso, la mano originale «rose about 10 m above the ground»; i pezzi sono di «a seated statue of the emperor», «solemnly seated on a throne».
+- Testo «The Colossus of Constantine» (PDF del 6 febbraio 2024, https://www.museicapitolini.org/sites/default/files/f_file/2.%20The%20Colossus%20of%20Constantine.pdf ): «nine Parian marble fragments»; segni di rilavorazione «at the chin and chin strap, indicating that the person originally depicted had a beard»; «The statue is an acrolith, with the naked parts made of marble, mounted on a supporting structure covered with draperies of gilded bronze or precious colored marble. The god, seated on a throne, is wrapped in a cloak that leaves his torso, arms, and knee uncovered.»
+- Pagina della ricostruzione a grandezza vera del 2024 (giardino di Villa Caffarelli), https://museicapitolini.org/en/node/1017426 : «At approximately 13 metres in height»; «Costantino is represented as Giove with the upper part of his body uncovered and his cloak resting on his shoulder, his right arm holding the sceptre with a long shaft and his left hand holding the globe»; «has allowed us to hypothesise that the Colosso was seated». È una ricostruzione moderna: nel modello se ne prendono il globo e il mantello sulla spalla, come scelte dette in scheda.
+
+Non guardate: fotografie della navata nord e dei frammenti (né su Wikimedia Commons né altrove): il volto del colosso e le finestre della basilica non sono stati confrontati con un'immagine.
+
+### Fonte / modello / scarto
+
+| Parte | Fonte | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Piattaforma | 100 x 65 m | nessuna (l'edificio sul terreno) | 103,5 x 65 m, alta 1,5 m | +3,5 m sulla lunghezza (absidi e muri); l'altezza è schema |
+| Navata | 80 x 25 m, alta 35 | blocco pieno 82 x 26, alto 35 più il tetto | 80 x 25 dentro, volta alta 35 sul pavimento | — |
+| Volta della navata | tre campate a crociera, cassettoni esagonali e ottagonali | nessuna (tetto sul blocco) | tre crociere con cassettoni | cassettoni quadrati (schema) |
+| Navate laterali | larghe 16 m, alte 24,5, tre parti divise da muri con grandi archi | scatole di 26 x 20 m con una volta di 13 m di raggio | 16 m, volte a botte alte 24,5 sul pavimento, muri traforati da archi | — |
+| Volte laterali | a botte, cassettoni ottagonali (it.wikipedia) | botte liscia | botte con cassettoni | cassettoni quadrati |
+| Colonne | otto, davanti ai pilastri e agli angoli della navata; 14,5 m (it.wikipedia) | nessuna | otto, alte 14,5 m, con l'imposta | diametro 1,6 m: schema |
+| Vestibolo est | profondo 8 m, largo quanto l'edificio, cinque porte verso l'interno | nessuno | 8 m, cinque porte dentro e cinque fuori | porte verso fuori e altezza (16 m): schema |
+| Abside ovest | 20 m di diametro | 25 m | 20 m | — |
+| Ingresso sud | portico con colonne di porfido (?) e lunga scalinata | quattro colonne bianche e un'architrave | quattro colonne rosso porfido, tettuccio, quattro gradini | scalinata corta: il terreno del modello è in piano lì |
+| Abside nord | come l'ovest ma più bassa; 16 nicchie in due file; due colonne e transenne | 20 m, alta 24 | 20 m, alta 24,5 con la semicupola; 16 nicchie; due colonne e transenne | altezza scelta |
+| Pavimento | lastre di marmo | nessuno | marmo | — |
+| Finestre | la voce non ne parla | finestroni sopra le volte | finestroni nei muri esterni e nelle lunette della navata, tre finestre basse per campata | schema (nessuna fotografia guardata) |
+| Tetti | tegole di bronzo (Onorio) | bronzo | bronzo, a falde | forma schema |
+| Colosso: posto | «probably» nell'abside ovest | abside ovest | abside ovest, lo schienale del trono a circa 3,5 m dal fondo | distanza scelta |
+| Colosso: altezza | 10-12 m (13 la copia) | 12 m | 12 m col basamento | — |
+| Colosso: mano destra | stringeva probabilmente un'asta di scettro, a circa 10 m da terra | in avanti, vuota | alzata, chiusa sull'asta a circa 10 m dal pavimento | — |
+| Colosso: parti scoperte | torso, braccia, un ginocchio; fra i pezzi lo stinco destro | torso, braccia, ginocchio e stinco destri | lo stesso | — |
+| Colosso: globo, mantello sulla spalla | solo nella ricostruzione del 2024 | nessuno | globo nella sinistra, mantello sulla spalla sinistra | scelte dette in scheda |
+| Colosso: misure dei pezzi | testa 2,60 m, piede circa 2 m, mano 1,66 m | testa 2,6 m, piede schema | piede 2,1 m, testa circa 2,2 m dal mento alla cima, collo largo | la testa del modello è più piccola del pezzo, che comprende il collo |
+
+### La storia nei secoli (`MONUMENTI.massenzio`)
+
+- 312 «uso»: la fine dei lavori con Costantino (Platner); l'inizio nel 308 viene da `CANTIERI`, senza frase letta accanto.
+- 600 «abbandonato»: scelta, detta in scheda (Platner dice solo «templum Romae» nel VI secolo).
+- 663 «spogliato»: scelta, detta in scheda. La voce letta dà a Onorio I le tegole della basilica; il modello le dà al tempio di Venere e Roma. Le due cose non stanno insieme: la scheda lo dice.
+- 847 «crollato»: Platner, «probably».
+- Il colosso dal 315 all'847: scelte, dette in scheda.

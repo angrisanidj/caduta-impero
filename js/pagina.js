@@ -132,11 +132,13 @@ var schedaDi=null, schedaChiave='';
 function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function scriviScheda(){
   if(!schedaDi) return;
-  var m=schedaDi, q=m.porta&&RM.statoPorta?{s0:RM.statoPorta(m.id,anno),t:0}:m.chiesa&&RM.statoChiesa?{s0:RM.statoChiesa(m.id,anno),t:0}:RM.statoMonumento(m.id,anno), st=q.t>.5?q.s1:q.s0, sc=(D.SCHEDE||{})[m.id]||{}, ce=(D.CERTEZZA||{}).provvisorio?null:(D.CERTEZZA||{})[m.id], chiave=m.id+st+Math.round(anno);
+  var m=schedaDi, q=m.porta&&RM.statoPorta?{s0:RM.statoPorta(m.id,anno),t:0}:m.chiesa&&RM.statoChiesa?{s0:RM.statoChiesa(m.id,anno),t:0}:RM.statoMonumento(m.id,anno), st=q.t>.5?q.s1:q.s0, sc=(D.SCHEDE||{})[m.id]||{}, ce=(D.CERTEZZA||{}).provvisorio?null:(D.CERTEZZA||{})[m.id];
+  var spa=(m.id==='massenzio'||m.id==='colossocostantino')&&RM.spaccato&&RM.spaccato.puo(anno,m.id), chiave=m.id+st+Math.round(anno)+(spa?(RM.spaccato.aperto()?'A':'C'):'');      // lo spaccato della basilica di Massenzio (29 novembre 2026; RM.spaccato in js/monumenti.js)
   if(chiave===schedaChiave) return; schedaChiave=chiave;
   var righe=(sc.date||[]).map(function(r){ var futura=typeof r[0]==='number'&&r[0]>anno+.5; return '<li'+(futura?' class="futura"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; }).join('');
   $('scheda').innerHTML='<button type="button" class="chiudi" aria-label="Chiudi la scheda">✕</button><h3>'+esc(m.nome)+'</h3>'+
-    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> nel '+Math.round(anno)+'</p>'+(sc.cosa?'<p class="cosa">'+esc(sc.cosa)+'</p>':'')+(ce?'<p class="certezza"><i class="c'+ce[0]+'"></i><span><b>Che cosa sappiamo:</b> '+NOMI_CERTEZZA[ce[0]]+(ce[1]?'. '+esc(ce[1]):'')+'</span></p>':'')+(righe?'<ul>'+righe+'</ul>':'');
+    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> nel '+Math.round(anno)+'</p>'+
+    (spa?'<p class="spaccato"><button type="button" class="spaccato-btn" aria-pressed="'+RM.spaccato.aperto()+'">'+(RM.spaccato.aperto()?'Richiudi la basilica':'Guarda dentro la basilica')+'</button></p>':'')+(sc.cosa?'<p class="cosa">'+esc(sc.cosa)+'</p>':'')+(ce?'<p class="certezza"><i class="c'+ce[0]+'"></i><span><b>Che cosa sappiamo:</b> '+NOMI_CERTEZZA[ce[0]]+(ce[1]?'. '+esc(ce[1]):'')+'</span></p>':'')+(righe?'<ul>'+righe+'</ul>':'');
 }
 /* la scena si sposta di metà di quanto è coperta: dal foglio in basso (telefono), dal riquadro a sinistra (schermi larghi), dalla linea del tempo (schermo intero) */
 function scostaScena(){
@@ -156,10 +158,13 @@ function apriScheda(m){
   if($('scene').getAttribute('data-vista')!=='roma'){ var b=document.querySelector('.schede button[data-vista="roma"]'); if(b) b.click(); }
   var r=document.querySelector('.riquadro.roma').getBoundingClientRect(); if(r.top<0||r.bottom>window.innerHeight+40) document.querySelector('.riquadro.roma').scrollIntoView({behavior:'smooth',block:'start'});
   if(RM.vola&&m.x!=null) RM.vola(m.x,m.z,Math.max(46,(m.raggio||6)*6));
+  if(RM.spaccato){ if(m.id==='colossocostantino'&&RM.spaccato.puo(anno,m.id)){ RM.spaccato.apri(true,anno); schedaChiave=''; scriviScheda(); }      // la scheda del colosso apre lo spaccato da sé
+    else if(m.id!=='massenzio') RM.spaccato.apri(false,anno); }
   scostaScena();
 }
-function chiudiScheda(){ if(!schedaDi) return; schedaDi=null; $('scheda').hidden=true; document.querySelector('.riquadro.roma').classList.remove('con-scheda'); scostaScena(); voci.forEach(function(v){ v.li.classList.remove('scelto'); }); if(RM.vistaInsieme) RM.vistaInsieme(); }
-$('scheda').addEventListener('click',function(ev){ if(ev.target.className==='chiudi') chiudiScheda(); });
+function chiudiScheda(){ if(!schedaDi) return; if(RM.spaccato) RM.spaccato.apri(false,anno); schedaDi=null; $('scheda').hidden=true; document.querySelector('.riquadro.roma').classList.remove('con-scheda'); scostaScena(); voci.forEach(function(v){ v.li.classList.remove('scelto'); }); if(RM.vistaInsieme) RM.vistaInsieme(); }
+$('scheda').addEventListener('click',function(ev){ if(ev.target.className==='chiudi') chiudiScheda();
+  else if(ev.target.className==='spaccato-btn'&&RM.spaccato&&schedaDi){ var si=!RM.spaccato.aperto(); RM.spaccato.apri(si,anno); if(!si&&RM.vola&&schedaDi.x!=null) RM.vola(schedaDi.x,schedaDi.z,Math.max(46,(schedaDi.raggio||6)*6)); schedaChiave=''; scriviScheda(); var b=document.querySelector('#scheda .spaccato-btn'); if(b) b.focus(); } });      // lo spaccato: apre e porta la camera dentro; richiudendo torna sulla basilica
 voci.forEach(function(v){
   v.li.tabIndex=0; v.li.setAttribute('role','button');
   v.li.addEventListener('click',function(){ apriScheda(v.m); });
