@@ -1,0 +1,11 @@
+[out:json][timeout:60];
+(
+  way["name"~"Ponte Milvio|Piazzale di Ponte Milvio|Via Flaminia|Via Cassia|Via Flaminia Vecchia|Via Tor di Quinto|Via Riano|Lungotevere Maresciallo Cadorna|Lungotevere Maresciallo Diaz|Via Capoprati|Via Prati della Farnesina"](41.928,12.455,41.947,12.480);
+  way["man_made"="bridge"](41.932,12.462,41.940,12.472);
+);
+out geom;
+/* 29 novembre 2026: ponte Milvio e le vie sulle due rive. Overpass non rispondeva (406, 502, nessuna risposta da tre server): gli stessi dati sono stati presi
+   dall'API di OpenStreetMap, https://api.openstreetmap.org/api/0.6/map?bbox=12.4625,41.9320,12.4720,41.9400 (© OpenStreetMap contributors, ODbL).
+   In osm-q23.json stanno, nel formato di Overpass, le sole vie usate dal generatore: Via Cassia e Piazzale di Ponte Milvio.
+   Letti e non salvati: il ponte (way 113077526, pedonale, da -149,3 -469,9 a -154,6 -486,0 in coordinate della scena; contorno way 224999187),
+   Via Flaminia a nord del piazzale (way 26816657 e 38283269) e a sud (202591020, 30059558). */

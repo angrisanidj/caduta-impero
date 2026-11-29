@@ -635,9 +635,13 @@ var acque=(function(){
      delle rampe e dentro la larghezza del ponte si annullano: sul ponte la strada è l'impalcato stesso. Nessun triangolo in più, nessun disegno in più. */
   (function(){ var M=RM.magliaStrade; if(!M||!M.geometry.index) return; var g=M.geometry, P2=g.attributes.position, I=g.index.array, tolti=0;
     var tratti=RM.ponti.filter(function(p){ return p.piedi&&p.piedi.length===2; }).map(function(p){ var a=p.piedi[0], b=p.piedi[1], dx=b.x-a.x, dz=b.z-a.z, L=Math.hypot(dx,dz); return {a:a, ux:dx/L, uz:dz/L, L:L, w:(p.larga||.5)+.25}; });
+    /* 29 novembre 2026 (l'utente, dall'iPhone a ponte Milvio: la Flaminia finiva sull'erba prima della testata): il nastro ha un tratto ogni 30 m, e si toglieva ogni triangolo col
+       baricentro fra i due piedi: quello a cavallo di un piede spariva intero e lasciava fino a 30 m di prato fra la strada e la rampa. Ora si toglie solo un triangolo che sta tutto
+       fra i due piedi (i suoi tre vertici); quello a cavallo resta, e la strada arriva al piede e sale per un paio di metri sulla rampa, che poi la copre */
+    function dentro(q,v){ var rx=P2.getX(v)-q.a.x, rz=P2.getZ(v)-q.a.z, s=rx*q.ux+rz*q.uz; return s>-.05 && s<q.L+.05 && Math.abs(rx*q.uz-rz*q.ux)<q.w+.9; }
     for(var t=0;t<I.length;t+=3){ var cx=(P2.getX(I[t])+P2.getX(I[t+1])+P2.getX(I[t+2]))/3, cz=(P2.getZ(I[t])+P2.getZ(I[t+1])+P2.getZ(I[t+2]))/3;
       for(var k=0;k<tratti.length;k++){ var q=tratti[k], rx=cx-q.a.x, rz=cz-q.a.z, s=rx*q.ux+rz*q.uz, l=Math.abs(rx*q.uz-rz*q.ux);
-        if(s>.15 && s<q.L-.15 && l<q.w){ I[t+1]=I[t]; I[t+2]=I[t]; tolti++; break; } } }
+        if(s>.15 && s<q.L-.15 && l<q.w && dentro(q,I[t]) && dentro(q,I[t+1]) && dentro(q,I[t+2])){ I[t+1]=I[t]; I[t+2]=I[t]; tolti++; break; } } }
     if(tolti){ g.index.needsUpdate=true; } RM.stradeSottoPonti=tolti; })();
   RM.moduli.push(function(anno){ storie.forEach(function(s){
     var su=anno>=s.dal&&!(s.fino&&anno>=s.fino), r=(s.rotto&&anno>=s.rotto)||(s.taglio&&anno>=s.taglio[0]&&anno<s.taglio[1]), pi=s.pile&&anno>=s.pile;      // taglio: un varco solo in quegli anni (ponte Milvio nel 312)

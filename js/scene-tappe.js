@@ -418,21 +418,9 @@ var M312=(function(){
 /* La riva a ponte Milvio (24 novembre 2026, l'utente: «il ponte sembra staccato dal nulla»). Lì la pianura è bassa (la griglia SRTM di js/roma-topo.js dà da 1 a 4 m sotto la
    riva del Tevere in città) e il letto scavato da RM.hGrezza faceva scendere il terreno sotto il pelo dell'acqua (-0,5) per circa 45 m lungo le due rive: il fiume pareva una
    lastra sollevata dentro un fosso, e le rampe dei ponti ci scendevano dentro. Solo qui, per 800 m attorno ai due ponti, una sponda copre il fosso: all'orlo sta 60 cm sopra
-   l'acqua e sale piano fino al terreno; ai due capi sfuma nel terreno. È una correzione del disegno, non un dato: quanto fossero alte le rive nel 312 non è noto. Sempre visibile. */
-var riva312=(function(){
-  var curva=RM.curvaFiume, L=curva.getLength(), hq=RM.hSuolo||RM.h, B=new RM.Costruttore(), verde=RM.col(0x6c7f4d), terra=RM.col(0x5f5645);
-  var OFF=[5.45,6.2,7,8,9,10.5,12,14], NS=90, MEZZO=40, i, j, righe=[];
-  for(i=0;i<=NS;i++){
-    var sl=-MEZZO+2*MEZZO*i/NS, t=M312.tm+sl/L, p=curva.getPoint(t), g=curva.getTangent(t), nx=-g.z, nz=g.x, fine=RM.sfuma(MEZZO,MEZZO-12,Math.abs(sl)), lati=[];
-    [-1,1].forEach(function(sg){ lati.push(OFF.map(function(o){ var x=p.x+nx*sg*o, z=p.z+nz*sg*o, h=hq(x,z); return [x,h+(Math.max(h+.02,M312.rivaY(o))-h)*fine,z]; })); });
-    righe.push(lati);
-  }
-  for(i=0;i<NS;i++) for(var s=0;s<2;s++){ var A=righe[i][s], Z=righe[i+1][s];
-    for(j=0;j<OFF.length-1;j++){ if(s) B.quad(A[j],A[j+1],Z[j+1],Z[j],verde); else B.quad(A[j],Z[j],Z[j+1],A[j+1],verde); }
-    B.quad([A[0][0],-.9,A[0][2]],A[0],Z[0],[Z[0][0],-.9,Z[0][2]],terra);      // l'orlo verso l'acqua, fino sotto il pelo dell'acqua
-  }
-  var m=B.maglia(RM.matPietra()); m.castShadow=false; RM.scene.add(m); return m;
-})();
+   l'acqua e sale piano fino al terreno; ai due capi sfuma nel terreno. È una correzione del disegno, non un dato: quanto fossero alte le rive nel 312 non è noto. Sempre visibile.
+   Dal 29 novembre 2026 la sponda sta in js/base.js (rivaMilvio): è un pezzo del suolo, col suo materiale e i suoi colori, e la sua quota entra in RM.hSuolo. Prima era una maglia
+   di un solo verde stesa sopra il terreno e sopra la Flaminia: la strada spariva sotto l'erba prima del ponte e il terreno vero sbucava a chiazze color sabbia. */
 
 /* La messa in scena del 312 (dal 24 novembre 2026 animata: l'utente, «non si vede la folla che ci sale sopra e poi crolla?»).
    Fonti: Lattanzio 44, 9, Massenzio, messo in fuga, «properat ad pontem, qui interruptus erat, ac multitudine fugientium pressus in Tiberim deturbatur»; Panegirico del 313, 16, 3
@@ -465,7 +453,7 @@ var fuga312=(function(){
   var P2=M312.P, AP=M312.AP, SUD=M312.SUD, n=M312.n, c=M312.c, TC=8, i;
   /* quote: una griglia locale (passo 10 m) con la sponda; costa meno di RM.h a ogni fotogramma */
   var X0=Math.floor(c.x-44), Z0=Math.floor(c.z-46), NX=90, NZ=96, G=new Float32Array(NX*NZ);
-  for(var r=0;r<NZ;r++) for(var k=0;k<NX;k++){ var gx=X0+k, gz=Z0+r, d=RM.distFiume(gx,gz); G[r*NX+k]=Math.max(H(gx,gz),d>5.45&&d<14?M312.rivaY(d):-9); }
+  for(var r=0;r<NZ;r++) for(var k=0;k<NX;k++){ var gx=X0+k, gz=Z0+r, d=RM.distFiume(gx,gz); G[r*NX+k]=RM.rivaMilvio?H(gx,gz):Math.max(H(gx,gz),d>5.45&&d<14?M312.rivaY(d):-9); }      // la sponda è già in RM.hSuolo (js/base.js, rivaMilvio)
   function Hm(x,z){ var cx=x-X0, cz=z-Z0; if(cx<0||cz<0||cx>=NX-1||cz>=NZ-1) return H(x,z); var k=cx|0, r=cz|0, fx=cx-k, fz=cz-r, i0=r*NX+k;
     return (G[i0]*(1-fx)+G[i0+1]*fx)*(1-fz)+(G[i0+NX]*(1-fx)+G[i0+NX+1]*fx)*fz; }
   /* quota lungo il passaggio: impalcato (ponte di pietra 0,65, passerella 0,5), rampa, terreno */
@@ -476,8 +464,17 @@ var fuga312=(function(){
     B.quad([x0,.5,.4],[x1,y1,.4],[x1,y1,-.4],[x0,.5,-.4],legno).quad([x0,y1-.4,.4],[x1,y1-.4,.4],[x1,y1,.4],[x0,.5,.4],legno).quad([x0,.5,-.4],[x1,y1,-.4],[x1,y1-.4,-.4],[x0,y1-.4,-.4],legno); }); });
   function piste(L){ var k, s, tot=0, seg=[]; for(k=0;k<L.length-1;k++){ var l=Math.hypot(L[k+1][0]-L[k][0],L[k+1][1]-L[k][1]); seg.push(l); tot+=l; }
     var pr=null; for(s=0;s<=tot+1e-6;s+=.5){ var d=s, j=0; while(j<seg.length-1&&d>seg[j]){ d-=seg[j]; j++; } var A=L[j], Bp=L[j+1], dx=(Bp[0]-A[0])/seg[j], dz=(Bp[1]-A[1])/seg[j], x=A[0]+dx*d, z=A[1]+dz*d;
-      var cur=[[x-dz*.3,Hm(x-dz*.3,z+dx*.3)+.035,z+dx*.3],[x+dz*.3,Hm(x+dz*.3,z-dx*.3)+.035,z-dx*.3]]; if(pr) BF.quad(pr[0],cur[0],cur[1],pr[1],pista); pr=cur; } }
-  piste([P2(AP,10.3),P2(AP,12.3),[-153.1,-494.5]]); piste([P2(AP,-10.3),P2(AP,-12.5),[-152.6,-462]]);      // fino alla Flaminia (strada 0 di js/roma-topo.js) a nord e a sud
+      var hP=RM.rivaMilvio?RM.hSuolo:Hm;      // sul terreno, non sopra la strada: dove la tocca, la pista le passa sotto (29 novembre 2026)
+      var cur=[[x-dz*.3,hP(x-dz*.3,z+dx*.3)+.035,z+dx*.3],[x+dz*.3,hP(x+dz*.3,z-dx*.3)+.035,z-dx*.3]]; if(pr) BF.quad(pr[0],cur[0],cur[1],pr[1],pista); pr=cur; } }
+  /* 29 novembre 2026 (l'utente, dall'iPhone: al ponte di travi arrivava «una striscia color sabbia che si innesta di sbieco sulla Flaminia con un cuneo bianco del marciapiede
+     che la attraversa»): le piste finivano su un punto fisso in mezzo alla via, che poi è stata spostata, e il loro capo passava sotto il marciapiede. Ora ognuna va verso il
+     punto della Flaminia più vicino a un punto dell'asse della passerella un poco più in là e si ferma appena dentro l'orlo, alla quota del terreno: il capo resta sotto il
+     lastricato, la via resta intera col suo marciapiede e la pista le arriva di fianco */
+  function allaVia(da,verso){ var F=RM.STRADE[0], w=(RM_TOPO.stradeLarghe[0]||.8)-.3, m=1e9, q=null, k;      // si ferma 3 m dentro l'orlo: il capo resta sotto il lastricato
+    for(k=0;k<F.length-1;k++){ var ax=F[k][0], az=F[k][1], dx=F[k+1][0]-ax, dz=F[k+1][1]-az, l2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((verso[0]-ax)*dx+(verso[1]-az)*dz)/l2)), px=ax+dx*t, pz=az+dz*t, d=Math.hypot(verso[0]-px,verso[1]-pz); if(d<m){ m=d; q=[px,pz]; } }
+    var ex=q[0]-da[0], ez=q[1]-da[1], L=Math.hypot(ex,ez), s; for(s=0;s<L;s+=.05) if(RM.distLinea(da[0]+ex*s/L,da[1]+ez*s/L,F,false)<w) break;
+    return [da[0]+ex*s/L,da[1]+ez*s/L]; }
+  piste([P2(AP,10.3),P2(AP,12.3),allaVia(P2(AP,12.3),P2(AP,17))]); piste([P2(AP,-10.3),P2(AP,-12.5),allaVia(P2(AP,-12.5),P2(AP,-17))]);      // fino all'orlo della Flaminia (strada 0 di js/roma-topo.js) a nord e a sud
   var fissa=BF.maglia(RM.matPietra()); fissa.visible=false; RM.scene.add(fissa);
   function meta(s){      // s=1 la metà nord, -1 quella sud; asse x locale dal capo a terra verso il centro, quota 0 = piano dell'impalcato
     var B=new RM.Costruttore(), dir=s>0?[-n[0],-n[1]]:[n[0],n[1]], ferro=RM.col(0x3a3a3c);

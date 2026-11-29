@@ -848,9 +848,44 @@ function unisciStrade(pezzi){
     scene.remove(m); g.dispose(); });
   var G=new THREE.BufferGeometry(); nomi.forEach(function(n){ G.setAttribute(n,new THREE.BufferAttribute(dati[n],pezzi[0].geometry.attributes[n].itemSize)); }); G.setIndex(new THREE.BufferAttribute(idx,1));
   var M=new THREE.Mesh(G,pezzi[0].material); M.receiveShadow=true; M.userData.gruppo='strade'; scene.add(M); RM.magliaStrade=M; }
+/* La riva a ponte Milvio (24 novembre 2026 in js/scene-tappe.js, «riva312»; spostata qui il 29 novembre 2026). Lì la pianura è bassa e il letto scavato da RM.hGrezza faceva
+   scendere il terreno sotto il pelo dell'acqua per circa 45 m lungo le due rive: il fiume pareva una lastra dentro un fosso. Per 800 m attorno al ponte una sponda copre il fosso:
+   all'orlo sta 60 cm sopra l'acqua e sale piano fino al terreno; ai due capi sfuma nel terreno. È una correzione del disegno, non un dato: quanto fossero alte le rive non è noto.
+   29 novembre 2026 (l'utente, dall'iPhone nel 312: la Flaminia finiva sull'erba prima del ponte, riquadri e triangoli color sabbia sul prato, verdi di toni diversi): la sponda di
+   prima era una maglia a sé di un solo verde, stesa SOPRA il terreno e sopra le strade, che il terreno attraversava qua e là (le chiazze color sabbia erano il suolo vero che
+   sbucava). Ora la sponda è un pezzo del suolo: stesso materiale, stessi colori per vertice (coloreSuolo), e la sua quota entra in RM.hSuolo, così le strade, le rampe dei
+   ponti e le figure le stanno sopra. Stessa forma di prima; il terzo di metro in più (0,02) sfuma a zero fra 12 e 14 unità dal fiume e la sponda si raccorda al terreno fino a 18,
+   invece di finire con un gradino. Nessun materiale né programma nuovo: un disegno in più col programma del suolo. */
+function rivaMilvio(){
+  if(!RM.FIUME||RM.FIUME.length<2||!RM.suolo) return;
+  var curva=new THREE.CatmullRomCurve3(RM.FIUME.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=curva.getLength(), i, j, q, m=1e9, tm=0, dd;      // la stessa curva di RM.curvaFiume
+  for(i=0;i<=2400;i++){ q=curva.getPoint(i/2400); dd=Math.hypot(q.x+152,q.z+479); if(dd<m){ m=dd; tm=i/2400; } }      // lo stesso centro di M312 in js/scene-tappe.js
+  var MEZZO=40, NS=90, NF=320, hS=RM.hSuolo, rivaY=function(d){ return -.44+(d-5.45)*.012; }, C=[], c0=curva.getPoint(tm);
+  for(i=0;i<=NF;i++){ var sl=-MEZZO+2*MEZZO*i/NF, p=curva.getPoint(tm+sl/L), g=curva.getTangent(tm+sl/L); C.push([p.x,p.z,g.x,g.z,sl]); }
+  function alza(o,h){ if(o<5.45||o>18) return 0; var r=rivaY(o); if(o>14) return Math.max(0,r-h)*(1-RM.sfuma(14,18,o)); return Math.max(0,r-h)+.02*(1-RM.sfuma(12,14,o)); }
+  function quota(x,z){ var h=hS(x,z); if(Math.abs(x-c0.x)>62||Math.abs(z-c0.z)>62) return h;
+    var k, b=0, mb=1e9; for(k=0;k<=NF;k+=8){ dd=(x-C[k][0])*(x-C[k][0])+(z-C[k][1])*(z-C[k][1]); if(dd<mb){ mb=dd; b=k; } }      // prima a passi larghi, poi attorno
+    for(k=Math.max(0,b-8);k<=Math.min(NF,b+8);k++){ dd=(x-C[k][0])*(x-C[k][0])+(z-C[k][1])*(z-C[k][1]); if(dd<mb){ mb=dd; b=k; } }
+    var P=C[b], dx=x-P[0], dz=z-P[1], o=Math.abs(-dx*P[3]+dz*P[2]), sl=P[4]+dx*P[2]+dz*P[3];
+    return h+alza(o,h)*(1-RM.sfuma(MEZZO-12,MEZZO,Math.abs(sl))); }
+  RM.hSuolo=quota; RM.rivaMilvio={quota:quota, centro:[c0.x,c0.z], rivaY:rivaY};
+  /* la maglia: per ogni sezione, da 5,45 a 18 unità dal fiume sulle due rive, più l'orlo che scende sotto l'acqua */
+  var OFF=[5.45,6.2,7,8,9,10.5,12,13,14,15,16.5,18], pos=[], col=[], urb=[], uv=[], idx=[], cc=new THREE.Color(), nO=OFF.length+1;
+  function vert(x,y,z){ var u=coloreSuolo(x,z,cc); pos.push(x,y,z); col.push(cc.r,cc.g,cc.b); urb.push(u,u>0?nucleo(x,z):0); uv.push(x/42,z/42); return pos.length/3-1; }
+  for(i=0;i<=NS;i++){ var s2=-MEZZO+2*MEZZO*i/NS, t=tm+s2/L, pc=curva.getPoint(t), gc=curva.getTangent(t), nx=-gc.z, nz=gc.x;
+    [-1,1].forEach(function(sg){ var x0=pc.x+nx*sg*OFF[0], z0=pc.z+nz*sg*OFF[0]; vert(x0,-.9,z0); OFF.forEach(function(o){ var x=pc.x+nx*sg*o, z=pc.z+nz*sg*o; vert(x,quota(x,z),z); }); }); }
+  function tri(a,b,c,wx,wy,wz){      // il verso dei triangoli: la faccia guarda in su, l'orlo guarda verso l'acqua (il materiale del suolo ha una faccia sola)
+    var ux=pos[b*3]-pos[a*3], uy=pos[b*3+1]-pos[a*3+1], uz=pos[b*3+2]-pos[a*3+2], vx=pos[c*3]-pos[a*3], vy=pos[c*3+1]-pos[a*3+1], vz=pos[c*3+2]-pos[a*3+2];
+    var fx=uy*vz-uz*vy, fy=uz*vx-ux*vz, fz=ux*vy-uy*vx; if(fx*wx+fy*wy+fz*wz<0) idx.push(a,c,b); else idx.push(a,b,c); }
+  for(i=0;i<NS;i++) for(var s=0;s<2;s++){ var a=(i*2+s)*nO, b2=((i+1)*2+s)*nO, ti=curva.getTangent(tm+(-MEZZO+2*MEZZO*(i+.5)/NS)/L), sg2=s?1:-1, ax=ti.z*sg2, az=-ti.x*sg2;      // (ax,az): verso l'acqua
+    for(j=0;j<nO-1;j++){ var wx=j?0:ax, wy=j?1:0, wz=j?0:az; tri(a+j,b2+j,b2+j+1,wx,wy,wz); tri(a+j,b2+j+1,a+j+1,wx,wy,wz); } }
+  var G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  G.setAttribute('urb',new THREE.Float32BufferAttribute(urb,2)); G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G.setIndex(idx); G.computeVertexNormals();
+  var M=new THREE.Mesh(G,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M); RM.rivaMilvio.maglia=M;
+}
 RM.posa=function(){
   if(RM.suolo) return;
-  posaSuolo();
+  posaSuolo(); rivaMilvio();
   /* Le strade si disegnano sul loro tracciato (24 novembre 2026). La curva che le liscia, dove un tratto corto confina con uno lungo, sbordava dalla linea dei dati fino a 38 m e faceva
      cappi: ma porte, case e passanti si calcolano sulla linea, e così la strada passava accanto all'arco di Gallieno invece che sotto. Con un punto ogni 30 m lo scarto resta sotto i 3. */
   function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); for(j=1;j<=n;j++) o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); } return o; }
