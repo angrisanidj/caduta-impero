@@ -147,7 +147,11 @@ const VIE=[
      l'altro capo ne aveva uno, «east of the temple». Quindi dentro il foro la via è la piazza stessa e non si disegna: la strada 4 comincia dall'arco a est del tempio, e il tratto
      fra il Foro Romano e il capo sud-ovest del foro di Nerva è questa via a parte, in coda all'elenco perché gli indici delle altre (TENUTE in js/base.js) non cambino. Il primo tratto
      è il sentiero «Argiletum» di OpenStreetMap fra la Curia e la basilica Emilia; l'ultimo pezzo, fino alla soglia del foro, è a mano */
-  {nome:'Argileto, dal Foro al foro di Nerva', stretta:true, p:[[-.1,-1.2],[3.1,-5],[5.1,-5.34],[5.57,-5.71]], vie:['Argiletum']},      /* 28 novembre 2026: finisce nel fornice ovest dei due archi del lato verso il Foro (x -6, z -0,7 del foro di Nerva), arrivandoci diritta; prima finiva contro il muro */
+  /* 29 novembre 2026 (l'utente, dall'iPhone: la via «si strozza, piega e si infila in un fornice solo, in salita», e dalla Curia un pezzo lastricato finisce sull'erba): ora tutta a mano,
+     senza il sentiero di OpenStreetMap che la tirava contro l'angolo della basilica Emilia. Parte dentro il lastricato della piazza del Foro (2 m oltre l'orlo), sale fra il fianco
+     della Curia e il lato corto dell'Emilia (13-16 m di spazio), passa diritta fra l'angolo nord della Curia e quello dell'Emilia e arriva all'arco ovest del lato sud-ovest del foro
+     di Nerva con l'ultimo tratto (10 m) nell'asse del foro. Gli archi stanno ora a 11,5 m dall'asse del foro (prima 7): posto schema, la fonte dice solo «two monumental archways» */
+  {nome:'Argileto, dal Foro al foro di Nerva', stretta:true, p:[[.46,-.23],[2.08,-3.19],[2.73,-5.11],[4.51,-5.45],[5.29,-6.07]], vie:[]},      /* 28 novembre 2026: finisce nel fornice ovest dei due archi del lato verso il Foro (x -6, z -0,7 del foro di Nerva), arrivandoci diritta; prima finiva contro il muro */
   /* 28 novembre 2026: la testata destra del ponte Neroniano. «The Via Triumphalis (1) ran north from it» (Pons Neronianus); «a road running northwards from the Pons Neronianus across
      the Prati di Castello» (Via Triumphalis). Si disegna solo il primo tratto verso nord, fino alla strada 7 del Borgo: dove la via Trionfale passasse attraversando il Borgo la fonte
      non lo dice. Con la via Settimiana, che arriva alla stessa testata da sud */

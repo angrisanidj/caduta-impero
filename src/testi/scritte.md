@@ -1,6 +1,6 @@
 # Come finisce un impero · tutte le scritte
 
-Generato da `src/testi.mjs` il 29/11/2026, 02:00:15.
+Generato da `src/testi.mjs` il 29/11/2026, 09:49:33.
 
 **Come correggere.** Ogni scritta sta su una riga e comincia con la sua sigla fra parentesi quadre. Cambia liberamente il testo dopo la sigla; non toccare la sigla e non unire due righe.
 Le citazioni («Voci di allora», citazioni degli storici) sono traduzioni da fonti lette: lì conviene ritoccare solo l'italiano, non il contenuto.
@@ -153,7 +153,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [pagina.69] Il codice si può riutilizzare secondo la licenza MIT. Per riutilizzare testi, schede, confini della carta e tabelle dei dati occorre citare la fonte e distribuire gli adattamenti con la stessa licenza (CC BY-SA 4.0). I dati topografici di Roma provengono da OpenStreetMap (© OpenStreetMap contributors, licenza ODbL). Accanto a ogni immagine tratta da Wikimedia Commons trovi il nome dell'autore e la licenza. La foto del rilievo dell'arco di Tito, nella tappa del 534, è di Gunnar Bach Pedersen, che l'ha rilasciata nel pubblico dominio ( Wikimedia Commons ). Le immagini con l'etichetta «Ricostruzione» sono state generate per questa pagina sulla base delle fonti. I volti sono immaginari. Le didascalie delle immagini di Commons riprendono le descrizioni dei file. Non le abbiamo confrontate con le schede dei musei. Per i dettagli consulta il file LICENZA.md .
 
-[pagina.70] Versione del 29/11/2026, ore 00:17
+[pagina.70] Versione del 29/11/2026, ore 03:19
 
 
 ## 2. Gli atti
@@ -1756,7 +1756,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [T47-630.titolo] La Curia diventa una chiesa
 
-[T47-630.testo] Papa Onorio I, fra il 625 e il 638, fa della Curia del Foro, l'aula dove per secoli si era riunito il Senato, la chiesa di Sant'Adriano. Il Liber Pontificalis dice soltanto che fece la chiesa del beato Adriano «ai Tre Fati», l'angolo nord del Foro. Che fosse proprio la Curia lo mostrano gli studi sull'edificio, arrivato fino a noi perché diventato chiesa. Già nel 593 Gregorio Magno chiedeva: «Dov'è il Senato?». Lo stesso Onorio, con il permesso dell'imperatore Eraclio, toglie le tegole di bronzo dal tempio di Roma, sulla via Sacra, per coprire San Pietro.
+[T47-630.testo] Papa Onorio I, fra il 625 e il 638, fa della Curia del Foro, l'aula dove per secoli si era riunito il Senato, la chiesa di Sant'Adriano. Il Liber Pontificalis dice soltanto che fece la chiesa del beato Adriano «ai Tre Fati», l'angolo nord del Foro. Che fosse proprio la Curia lo mostrano gli studi sull'edificio, arrivato fino a noi perché diventato chiesa. Già nel 593 Gregorio Magno chiedeva: «Dov'è il Senato?». Lo stesso Onorio, con il permesso dell'imperatore Eraclio, toglie le tegole di bronzo dal «tempio di Roma», sulla via Sacra, per coprire San Pietro. Il nome è ambiguo; seguiamo Platner e Ashby, che lo intendono come la basilica di Massenzio.
 
 [T47-630.chi1.nome] Onorio I
 
@@ -2238,7 +2238,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [evento.piena791] Dicembre 791 · Secondo il Liber Pontificalis, il Tevere in piena travolge porta Flaminia e la trascina lungo la via Lata fino all'arco chiamato Tres Falciclas. In quel punto l'acqua raggiunge un'altezza superiore al doppio della statura di un uomo. La corrente torna poi verso il letto del Tevere e abbatte un tratto delle mura vicino all'attuale ponte Sisto. Nel modello, l'estensione dell'area allagata e la lunghezza del muro crollato sono approssimative.
 
-[evento.santadriano630] Verso il 630 · Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano: sul frontone ora c'è una croce. Per questo l'edificio è arrivato fino a noi. Lo stesso papa toglie le tegole di bronzo del tempio di Roma per coprire San Pietro.
+[evento.santadriano630] Verso il 630 · Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano: sul frontone ora c'è una croce. Per questo l'edificio è arrivato fino a noi. Lo stesso papa toglie le tegole di bronzo del «tempio di Roma» per coprire San Pietro: qui la basilica di Massenzio, come per Platner e Ashby.
 
 [evento.costante663] 5-17 luglio 663 · Costante II è l'ultimo imperatore a visitare Roma finché l'impero la governa. In dodici giorni fa smontare il bronzo dei monumenti, comprese le tegole del Pantheon.
 
@@ -2717,7 +2717,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.foronerva.nome] Foro di Nerva e tempio di Minerva
 
-[scheda.foronerva.cosa] Il foro costruito da Domiziano e dedicato da Nerva nel 97, fra il foro di Augusto e quello della Pace: una piazza stretta e lunga, circa 120 metri per 40, ricavata dall'Argileto, la strada fra la Suburra e il Foro. Per questo fu chiamato anche foro Transitorio, «di passaggio». In fondo stava il tempio di Minerva, la dea cara a Domiziano, con sei colonne sulla fronte. Attorno, un colonnato di marmo addossato al muro di cinta. Si entrava da due grandi archi sul lato verso il Foro Romano e da un arco in fondo, a est del tempio, l'arco detto «Aurae»: le strade arrivano lì. Dove stessero di preciso lungo il muro e quanto fossero grandi è una nostra scelta.
+[scheda.foronerva.cosa] Il foro costruito da Domiziano e dedicato da Nerva nel 97, fra il foro di Augusto e quello della Pace: una piazza stretta e lunga, circa 120 metri per 40, ricavata dall'Argileto, la strada fra la Suburra e il Foro. Per questo fu chiamato anche foro Transitorio, «di passaggio». In fondo stava il tempio di Minerva, la dea cara a Domiziano, con sei colonne sulla fronte. Il muro di cinta, di peperino rivestito di marmo, è lo stesso dei fori vicini, prolungato: per questo i lati lunghi toccano il foro di Augusto e quello della Pace. Lungo il muro, tutt'attorno, colonne di marmo alte 8,80 metri senza il capitello, a 5,30 metri l'una dall'altra; sopra, la cornice e un attico alto 4,40 metri corrono lungo il muro e girano attorno a ogni colonna, come nelle «Colonnacce» (Platner e Ashby). Non c'era un portico coperto. Si entrava da due grandi archi sul lato verso il Foro Romano e da un arco in fondo, a est del tempio, l'arco detto «Aurae»: le strade arrivano lì. Nel modello sono una scelta nostra: dove stessero gli archi e quanto fossero grandi, quanto le colonne fossero staccate dal muro, l'altezza della cornice, le colonne dei lati corti e i lati corti diritti (la fonte li dice «leggermente curvi»). I rilievi di Minerva fra le colonne e il fregio non sono disegnati. L'abside del tempio sporgeva oltre il muro di fondo; la sua grandezza è indicativa.
 
 [scheda.foronerva.data1-97] Nerva lo dedica all'inizio dell'anno, insieme al tempio di Minerva.
 
@@ -3485,30 +3485,32 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.massenzio.nome] Basilica di Massenzio
 
-[scheda.massenzio.cosa] È l'ultima grande basilica civile costruita a Roma. Per i Romani una basilica civile era un edificio pubblico, dove si poteva anche amministrare la giustizia. L'uso preciso di questa basilica resta incerto. Secondo l'archeologo Filippo Coarelli, il tribunale del prefetto di Roma si trovava nell'abside, lo spazio semicircolare aggiunto sul lato nord. La maggior parte degli studiosi colloca invece gli uffici del prefetto sul colle Oppio.
+[scheda.massenzio.cosa] È l'ultima grande basilica civile costruita a Roma. Per i Romani una basilica civile era un edificio pubblico, dove si poteva anche amministrare la giustizia. L'uso preciso di questa basilica resta incerto. Secondo l'archeologo Filippo Coarelli, il tribunale del prefetto di Roma si trovava nell'abside, lo spazio semicircolare aggiunto sul lato nord. La maggior parte degli studiosi colloca invece gli uffici del prefetto sul colle Oppio. La forma segue Platner e Ashby: una piattaforma di 100 metri per 65; una navata centrale lunga 80 metri, larga 25 e alta 35, coperta da tre volte a crociera con cassettoni esagonali e ottagonali, appoggiate su pilastri; davanti ai pilastri e agli angoli della navata otto colonne di marmo; due navate laterali larghe 16 metri e alte 24 e mezzo, divise in tre parti da muri con grandi archi; a est un vestibolo profondo 8 metri con cinque porte verso l'interno; a ovest un'abside larga 20 metri; il pavimento di lastre di marmo. Le volte a botte delle navate laterali hanno cassettoni ottagonali (it.wikipedia). Nel modello alcune cose sono uno schema: l'altezza della piattaforma, lo spessore dei muri, le finestre (la fonte letta non ne parla), le porte del vestibolo verso l'esterno, la forma dei tetti, i cassettoni disegnati quadrati, le colonne del portico sud, che Platner dice di porfido con un punto di domanda, e una scalinata più corta. Il bottone «Guarda dentro la basilica» toglie il tetto, la volta della navata e la parte alta del lato sud: si vedono l'interno e la statua di Costantino nell'abside.
 
-[scheda.massenzio.data1-312] Iniziata da Massenzio nel 308, finita da Costantino. Costantino aggiunge un secondo ingresso con portico in mezzo al fianco sud, sulla via Sacra, e di fronte una seconda abside nel muro nord.
+[scheda.massenzio.data1-312] Iniziata da Massenzio nel 308, finita da Costantino. Costantino aggiunge un secondo ingresso a metà del fianco sud, con un portico e una lunga scalinata verso la via Sacra. Di fronte, nel muro nord, aggiunge una seconda abside, grande come quella ovest ma più bassa. Ha sedici nicchie in due file ed è separata dalla sala da due colonne e da transenne di marmo: una specie di tribunale (Platner e Ashby).
 
 [scheda.massenzio.data2.quando] 313-324
 
-[scheda.massenzio.data2] Nell'abside ovest, in fondo alla navata, siede probabilmente la statua colossale di Costantino, alta più di dieci metri (Platner e Ashby; Musei Capitolini). Nel modello c'è, ma dall'esterno non si vede: la sua scheda è nell'elenco dei monumenti.
+[scheda.massenzio.data2] Nell'abside ovest, in fondo alla navata, siede probabilmente la statua colossale di Costantino, alta più di dieci metri (Platner e Ashby; Musei Capitolini). Nel modello c'è. Dall'esterno non si vede, ma il bottone «Guarda dentro la basilica» la mostra.
 
 [scheda.massenzio.data3.quando] VI secolo
 
-[scheda.massenzio.data3] Non sappiamo quando l'edificio cessò di essere usato. Il modello colloca l'abbandono intorno al 600; volte e muri reggono fino al terremoto dell'847.
+[scheda.massenzio.data3] La basilica è chiamata «templum Romae» (Platner e Ashby). Non sappiamo quando l'edificio cessò di essere usato. Il modello colloca l'abbandono intorno al 600: è una scelta. Volte e muri reggono fino al terremoto dell'847.
 
-[scheda.massenzio.data4-663] Le tegole di bronzo del tetto: secondo alcuni sono quelle che papa Onorio I tolse verso il 630 al «tempio di Roma» (si veda il tempio di Venere e Roma). Nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta.
+[scheda.massenzio.data4-630] Le tegole di bronzo del tetto. Il Liber Pontificalis dice che papa Onorio I (625-638) le tolse dal «tempio chiamato di Roma» per coprire San Pietro. Il nome è ambiguo: anche il vicino tempio di Venere e Roma era detto «tempio della città di Roma». Platner e Ashby, nella voce della basilica, lo intendono come questa basilica, che nel VI secolo si chiamava «templum Romae»: il modello segue loro. L'anno 630 è scelto dentro il pontificato.
 
-[scheda.massenzio.data5-847] Con il terremoto di quest'anno crollano probabilmente la navata sud e la volta centrale (Platner e Ashby). Il Liber Pontificalis registra la scossa ma non nomina la basilica. Resta in piedi la navata nord con le sue tre volte, come oggi. Le macerie e l'altezza dei muri spezzati sono una ricostruzione.
+[scheda.massenzio.data5-847] Con il terremoto di Leone IV, in quest'anno, crollano probabilmente la navata sud e la volta centrale (Platner e Ashby: «probably»). Resta in piedi la navata nord con le sue tre volte, come oggi; della navata centrale oggi restano solo le basi dei grandi pilastri. Le macerie e l'altezza dei muri spezzati sono una ricostruzione.
 
-[scheda.massenzio.certezza-A] In piedi la navata nord; la pianta è nota per intero.
+[scheda.massenzio.data6-1613] Delle otto colonne ne resta una sola: papa Paolo V la porta davanti a Santa Maria Maggiore (Platner e Ashby).
+
+[scheda.massenzio.certezza-A] In piedi la navata nord; la pianta è nota per intero (Platner e Ashby). Finestre, tetti, spessori dei muri e porte del vestibolo verso fuori sono uno schema.
 
 
 ### Statua colossale di Costantino
 
 [scheda.colossocostantino.nome] Statua colossale di Costantino
 
-[scheda.colossocostantino.cosa] Una statua enorme di Costantino seduto in trono, alta in origine fra 10 e 12 metri secondo la scheda della testa dei Musei Capitolini, circa 13 secondo la pagina della copia a grandezza vera del 2024; nel modello 12. Era un acrolito: le parti nude di marmo, cioè testa, torso, braccia, il ginocchio e i piedi, montate su una struttura coperta da un mantello di bronzo dorato o di marmi colorati. Stava probabilmente nell'abside ovest della basilica di Massenzio, in fondo alla navata, dove i pezzi furono trovati (Platner e Ashby). Dall'esterno non si vedeva: era dentro la basilica. Nel modello è di marmo con il mantello di bronzo dorato; la posa delle braccia, il trono e il basamento sono una nostra scelta, e la mano non tiene nulla, perché non sappiamo che cosa tenesse.
+[scheda.colossocostantino.cosa] Una statua enorme di Costantino seduto in trono. La scheda della testa dei Musei Capitolini la dice alta in origine fra 10 e 12 metri; la copia a grandezza vera del 2024 è alta circa 13 metri; nel modello 12, col basamento. Era un acrolito: le parti nude di marmo, montate su una struttura coperta da un mantello di bronzo dorato o di marmi colorati. Il mantello lasciava scoperti il torso, le braccia e un ginocchio; fra i pezzi rimasti c'è anche lo stinco destro, quindi nel modello sono nudi il ginocchio e lo stinco destri. La mano destra, secondo i Musei Capitolini, probabilmente stringeva l'asta di uno scettro e stava a circa 10 metri da terra. L'indice alzato del pezzo esposto oggi è un'aggiunta moderna: per questo nel modello la mano è chiusa sull'asta. Stava probabilmente nell'abside ovest della basilica di Massenzio, in fondo alla navata, dove i pezzi furono trovati (Platner e Ashby). Dall'esterno non si vedeva. Per guardarla c'è il bottone «Guarda dentro la basilica», che toglie il tetto e la parte sud dell'edificio. Sono nostre scelte, in parte prese dalla ricostruzione moderna del 2024: il globo nella mano sinistra, il mantello sulla spalla sinistra, la posa delle braccia, il trono, il basamento, il mantello di bronzo dorato invece che di marmi colorati, la forma dello scettro e del globo. Il volto, con gli occhi grandi, le ciocche sulla fronte e il mento forte, è semplificato: non è un ritratto. Le misure vengono dai pezzi: la testa è alta 2,60 metri, il piede è lungo circa 2 metri.
 
 [scheda.colossocostantino.data1.quando] 313-324
 
@@ -3518,7 +3520,9 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.colossocostantino.data3-1486] Nell'abside ovest della basilica si trovano nove pezzi di marmo: la testa, alta 2,60 metri, il braccio destro, il polso, la mano destra, il ginocchio destro, lo stinco destro e i due piedi. Un decimo pezzo, del torace, è trovato nel 1951. Sono portati nel cortile del Palazzo dei Conservatori, dove sono ancora (Musei Capitolini).
 
-[scheda.colossocostantino.certezza-C] I pezzi esistono (Musei Capitolini) e il posto, l'abside ovest, è «probably» per Platner e Ashby. Altezza dalla stima dei Musei Capitolini. La forma è semplificata; posa, trono, basamento, colore del mantello e anni (315 e 847) sono nostre scelte.
+[scheda.colossocostantino.data4-2024] Nel giardino di Villa Caffarelli, ai Musei Capitolini, si mette una copia a grandezza vera, alta circa 13 metri. È una ricostruzione moderna, fatta su un'ipotesi: Costantino seduto, a torso nudo, col mantello sulla spalla, lo scettro nella destra e il globo nella sinistra (Musei Capitolini).
+
+[scheda.colossocostantino.certezza-C] I pezzi esistono (Musei Capitolini) e il posto, l'abside ovest, è «probably» per Platner e Ashby. Altezza dalla stima dei Musei Capitolini; lo scettro nella destra è «probably» per i Musei. Il globo, il mantello sulla spalla sinistra, la posa, il trono, il basamento, il colore del mantello e gli anni (315 e 847) sono nostre scelte, in parte dalla ricostruzione del 2024.
 
 
 ### Tempio di Venere e Roma
@@ -3531,7 +3535,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.venere.data2-392] Nella ricostruzione, dal 392 il tempio di Venere e Roma è ancora in piedi, ma al suo interno non si celebrano più riti. La data in cui il culto cessò davvero è incerta.
 
-[scheda.venere.data3-630] Papa Onorio I (625-638), con il permesso dell'imperatore Eraclio, toglie le tegole di bronzo del «tempio di Roma» per coprire San Pietro. Per i più è questo tempio; secondo altri la vicina basilica di Massenzio.
+[scheda.venere.data3-663] Il tetto era coperto di tegole dorate (Platner e Ashby). Quando furono tolte non si sa: la storia della distruzione del tempio, scrivono Platner e Ashby, è ignota. Nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta. Le tegole che papa Onorio I tolse verso il 630 dal «tempio chiamato di Roma» il modello le prende dalla vicina basilica di Massenzio, come Platner e Ashby; il nome è ambiguo, perché anche questo tempio era detto «tempio della città di Roma».
 
 [scheda.venere.data4-847] Un forte terremoto scuote Roma (Liber Pontificalis). Per Platner e Ashby potrebbe aver causato molti danni nel Foro e attorno, ma la storia della distruzione del tempio è ignota. Nel modello il tempio, già spogliato, crolla in quest'anno: è un'ipotesi.
 
@@ -3731,7 +3735,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.curiaantica.nome] Curia
 
-[scheda.curiaantica.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano.
+[scheda.curiaantica.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
 
 [scheda.curiaantica.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
@@ -3742,7 +3746,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.curia.nome] Curia
 
-[scheda.curia.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano.
+[scheda.curia.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
 
 [scheda.curia.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
@@ -3753,7 +3757,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.santadriano.nome] Sant'Adriano (la Curia)
 
-[scheda.santadriano.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano.
+[scheda.santadriano.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
 
 [scheda.santadriano.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
@@ -3772,7 +3776,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.pietro.data3-500] Papa Simmaco (498-514) costruisce residenze ai due lati dell'atrio, fontane e ospizi per i poveri.
 
-[scheda.pietro.data4-630] Papa Onorio I (625-638) copre tutta la basilica con le tegole di bronzo tolte al tempio di Venere e Roma, col permesso dell'imperatore Eraclio (Liber Pontificalis).
+[scheda.pietro.data4-630] Papa Onorio I (625-638) copre tutta la basilica con le tegole di bronzo tolte al «tempio chiamato di Roma», col permesso dell'imperatore Eraclio (Liber Pontificalis). Il nome è ambiguo; seguiamo Platner e Ashby, che lo intendono come la basilica di Massenzio.
 
 [scheda.pietro.data5-727] Una tradizione tarda colloca in questi anni la nascita della Schola Saxonum, la casa di accoglienza dei pellegrini anglosassoni. Sarebbe la prima organizzata per popolo d'origine. Le fonti permettono solo di datare la nascita di queste comunità all'VIII secolo.
 
@@ -6695,75 +6699,79 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 [ui.pagina.16-r85] Mostra tutti i
 
-[ui.pagina.17-r213] Vai alla fine:
+[ui.pagina.17-r141] Richiudi la basilica
 
-[ui.pagina.18-r213] Vai all’ultima tappa,
+[ui.pagina.18-r141] Guarda dentro la basilica
 
-[ui.pagina.19-r213] Vai alla prima tappa,
+[ui.pagina.19-r218] Vai alla fine:
 
-[ui.pagina.20-r213] Vai alla fine
+[ui.pagina.20-r218] Vai all’ultima tappa,
 
-[ui.pagina.21-r213] Vai all’ultima tappa
+[ui.pagina.21-r218] Vai alla prima tappa,
 
-[ui.pagina.22-r213] Vai alla prima tappa
+[ui.pagina.22-r218] Vai alla fine
 
-[ui.pagina.23-r270] · si legge sotto
+[ui.pagina.23-r218] Vai all’ultima tappa
 
-[ui.pagina.24-r310] Voci di allora
+[ui.pagina.24-r218] Vai alla prima tappa
 
-[ui.pagina.25-r310] Una voce di allora
+[ui.pagina.25-r275] · si legge sotto
 
-[ui.pagina.26-r395] Esci dallo schermo intero
+[ui.pagina.26-r315] Voci di allora
 
-[ui.pagina.27-r395] Scena a tutto schermo
+[ui.pagina.27-r315] Una voce di allora
 
-[ui.pagina.28-r395] Tutto schermo
+[ui.pagina.28-r400] Esci dallo schermo intero
 
-[ui.pagina.29-r472] Leggi la fine
+[ui.pagina.29-r400] Scena a tutto schermo
 
-[ui.pagina.30-r472] Leggi l’intermezzo
+[ui.pagina.30-r400] Tutto schermo
 
-[ui.pagina.31-r472] Leggi la tappa
+[ui.pagina.31-r477] Leggi la fine
 
-[ui.pagina.32-r472] Leggi la fine, «
+[ui.pagina.32-r477] Leggi l’intermezzo
 
-[ui.pagina.33-r472] Leggi il testo della tappa
+[ui.pagina.33-r477] Leggi la tappa
 
-[ui.pagina.34-r472] , sotto la linea del tempo
+[ui.pagina.34-r477] Leggi la fine, «
 
-[ui.pagina.35-r510] ↑ Torna alla carta e alla città
+[ui.pagina.35-r477] Leggi il testo della tappa
 
-[ui.pagina.36-r536] Riduci l’avviso e guarda la scena
+[ui.pagina.36-r477] , sotto la linea del tempo
 
-[ui.pagina.37-r548] La carta e la città restano
+[ui.pagina.37-r515] ↑ Torna alla carta e alla città
 
-[ui.pagina.38-r548] Si legge sotto.
+[ui.pagina.38-r541] Riduci l’avviso e guarda la scena
 
-[ui.pagina.39-r548] L’intermezzo si legge sotto.
+[ui.pagina.39-r553] La carta e la città restano
 
-[ui.pagina.40-r549] Esci e leggi ↓
+[ui.pagina.40-r553] Si legge sotto.
 
-[ui.pagina.41-r549] Leggi la fine ↓
+[ui.pagina.41-r553] L’intermezzo si legge sotto.
 
-[ui.pagina.42-r549] Leggi l’intermezzo ↓
+[ui.pagina.42-r554] Esci e leggi ↓
 
-[ui.pagina.43-r583] voci di allora
+[ui.pagina.43-r554] Leggi la fine ↓
 
-[ui.pagina.44-r584] Fra storia e leggenda
+[ui.pagina.44-r554] Leggi l’intermezzo ↓
 
-[ui.pagina.45-r585] Gli storici discutono
+[ui.pagina.45-r588] voci di allora
 
-[ui.pagina.46-r587] Letture di questa tappa
+[ui.pagina.46-r589] Fra storia e leggenda
 
-[ui.pagina.47-r608] Ingrandisci l’immagine e vedi fonte e licenza
+[ui.pagina.47-r590] Gli storici discutono
 
-[ui.pagina.48-r616] Immagine ingrandita
+[ui.pagina.48-r592] Letture di questa tappa
 
-[ui.pagina.49-r629] Il file su Wikimedia Commons
+[ui.pagina.49-r613] Ingrandisci l’immagine e vedi fonte e licenza
 
-[ui.pagina.50-r653] A Roma, in quest'anno
+[ui.pagina.50-r621] Immagine ingrandita
 
-[ui.pagina.51-r653] Guarda la città →
+[ui.pagina.51-r634] Il file su Wikimedia Commons
+
+[ui.pagina.52-r658] A Roma, in quest'anno
+
+[ui.pagina.53-r658] Guarda la città →
 
 
 ### js/mappa.js

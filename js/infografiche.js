@@ -3822,7 +3822,7 @@ var CRISTIANESIMO={ titolo:"Il trionfo del Cristianesimo a\u00a0Roma",      /* �
     ["391-392","Teodosio vieta i sacrifici e l'ingresso nei templi per celebrarvi riti. Quando finì davvero il culto degli dèi non si sa: nella pianta i templi chiudono nel 392, per scelta del modello."],
     ["593","I Longobardi marciano su Roma. È papa Gregorio Magno a organizzare la distribuzione del grano e a trattare con gli assedianti."],
     ["609","L'imperatore Foca dona il Pantheon a papa Bonifacio IV. Il 13 maggio Bonifacio lo consacra come chiesa di Santa Maria ad Martyres. Il nuovo uso lo preserva."],
-    ["630","Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano. Con il permesso dell'imperatore Eraclio toglie le tegole di bronzo dal tempio di Roma per coprire San Pietro."],
+    ["630","Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano. Con il permesso dell'imperatore Eraclio toglie le tegole di bronzo dal «tempio di Roma» per coprire San Pietro: qui la basilica di Massenzio, come per Platner e Ashby."],
     ["756","Pipino, re dei Franchi, consegna al papa i territori tolti ai Longobardi. Nasce lo Stato della Chiesa: i papi esercitano anche il potere politico."],
     ["800","Nella basilica di San Pietro papa Leone III incorona Carlo Magno imperatore. Roma è la sede dei papi e la meta dei pellegrini."],
     ["852","Leone IV fa costruire nuove mura attorno a San Pietro: nasce la «città leonina». È qui che Roma ha trovato un nuovo centro."]],
@@ -3884,8 +3884,9 @@ function disegnaCristianesimo(svg,S,W,H){
   ((D.CHIESE)||[]).forEach(function(c){ chiese.push({g:segnoChiesa(gC,LL(c[1],c[2]),cs,false),a:c[3],f:c[5]||1e4}); });
   GRANDI.forEach(function(c){ var g=segnoChiesa(gC,B(c[1]),sT*1.05,true); chiese.push({g:g,a:c[2],f:1e4,muta:c[3],grande:true}); if(c[3]){ var p=B(c[1]); c.alone=el('circle',{cx:r1(p[0]),cy:r1(p[1]),r:r1(sT*1.3),'class':'ig-cr-muta'},gC); } });
   var aloni=GRANDI.filter(function(c){ return c.alone; });
-  /* l'arco delle tegole: dal tempio di Roma a San Pietro (630) */
-  var pV=B([36.3,17.8]), pP=B([-259,-108]), teg=el('path',{d:'M'+xy(pV)+' Q'+r1((pV[0]+pP[0])/2)+' '+r1(Math.min(pV[1],pP[1])-pb[3]*.14)+' '+xy(pP),'class':'ig-cr-tegole'},carta); scopri(teg);
+  /* l'arco delle tegole: dal tempio di Roma a San Pietro (630). Dal 29 novembre 2026 parte dalla basilica di Massenzio (25, 7), come nella città: il «templum Romae» del Liber
+     Pontificalis inteso come per Platner e Ashby, Basilica Constantini (prima dal tempio di Venere e Roma, 36,3, 17,8) */
+  var pV=B([25,7]), pP=B([-259,-108]), teg=el('path',{d:'M'+xy(pV)+' Q'+r1((pV[0]+pP[0])/2)+' '+r1(Math.min(pV[1],pP[1])-pb[3]*.14)+' '+xy(pP),'class':'ig-cr-tegole'},carta); scopri(teg);
   /* i nomi: sopra i segni (nomiInCima); uno solo per quadro, dove serve */
   function nome(p,s,dx,dy,an){ var g=el('g',{'class':'ig-v-luogo ig-cr-luogo',transform:'translate('+xy(p)+')'},carta), t=tx(g,dx,dy,'ig-v-nome ig-cr-nome',s,an||'start'), b;
     try{ b=t.getBBox(); }catch(e){ b=null; }      // il nome sta tutto dentro la pianta: se esce da un lato, passa dall'altro (24 novembre 2026)

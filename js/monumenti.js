@@ -69,6 +69,30 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
     if(!q[1]||!q[1].length){ B.scatola(.14,h+.27,d,xm,y,z,P.tufo); return; }
     B.dentro(xm,y,z,PI/2,function(B){ muroForato(B,d,h+.27,.14,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),P.tufo); }); });      // girato di 90 gradi: la x del muro va verso -z
 }
+/* Il foro di Nerva (29 novembre 2026; l'utente: «Argileto, Foro di Nerva e Curia Iulia, rivedi?»; prima era un portico() coperto come gli altri fori, «una scatola vuota col tempio
+   in fondo»). Dalla voce letta per intero (Platner e Ashby, Forum Nervae): «Its length was about 120 metres, its width about 40»; «Within the enclosure wall was a colonnade of marble
+   columns, entirely surrounding the forum»; delle Colonnacce: «The wall is peperino, lined with marble, the columns are 8.80 metres high without the capital, and 1.08 in diameter at
+   the base, and the intercolumniations 5.30 metres in width. Above the columns are a cornice and lofty attic which, instead of following the line of the columns, run along the wall
+   itself in the intercolumnar spaces, and project and return round the columns … The attic, which is 4.40 metres high». Quindi niente tetto di portico: colonne staccate di poco dal
+   muro, con trabeazione e attico che girano attorno a ogni colonna. Il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva uno «east of the
+   temple». Schema, detto in scheda: la distanza delle colonne dal muro (1,3 m al centro), l'altezza della trabeazione (2 m), il capitello (1,1 m), le colonne dei lati corti (due
+   per lato), posto e misura degli archi, i lati corti diritti (la fonte li dice «slightly curved»), i rilievi di Minerva fra le colonne e il fregio non disegnati. Unità di 10 m;
+   x lungo il foro (verso nord-est), z di traverso (verso sud-est). */
+function foroNerva(B){
+  var L=12, Wd=4.2, hw=Wd/2, t=.14, a=.1, hc=.99, r=.054, ht=.2, ha=.44, H=a+hc+ht+ha, PEP=RM.col(0x948c7f), n=18, u0=-5.42, passo=.638, k;      // passo: 1,08 + 5,30 m
+  B.scatola(L,a,Wd,0,0,0,P.selce);                                                                                   // il piano del foro
+  [-1,1].forEach(function(q){
+    B.scatola(L+2*t,H,t,0,0,q*(hw+t/2),PEP).scatola(L,H,.02,0,0,q*(hw-.01),P.marmo);                                  // il muro di peperino e, dentro, il rivestimento di marmo
+    B.scatola(L,ht+ha,.06,0,a+hc,q*(hw-.05),P.marmo);                                                                  // trabeazione e attico lungo il muro, fra le colonne
+    B.colonne(u0,q*(hw-.13),-u0,q*(hw-.13),n,hc,r,a,P.marmo);                                                          // diciotto colonne per lato
+    for(k=0;k<n;k++) B.scatola(.16,ht+ha,.17,u0+k*passo,a+hc,q*(hw-.105),P.marmo);                                    // trabeazione e attico che sporgono sopra ogni colonna
+  });
+  B.colonne(-L/2+.13,-.35,-L/2+.13,.35,2,hc,r,a,P.marmo).colonne(L/2-.13,-1.9,L/2-.13,-1.3,2,hc,r,a,P.marmo);          // sui lati corti: fra i due archi, e a nord-ovest del tempio
+  [[-1,[[-1.15,.6,.95],[1.15,.6,.95]]],[1,[[1.5,.5,.9]]]].forEach(function(q){ var xm=q[0]*(L/2+t/2);
+    B.dentro(xm,0,0,PI/2,function(B){ muroForato(B,Wd+2*t,H,t,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),PEP); });      // i muri corti con gli archi (girati di 90 gradi: la x del muro va verso -z)
+    if(q[0]<0) B.scatola(.06,ht+ha,Wd,-(L/2-.03),a+hc,0,P.marmo);                                                     // trabeazione e attico anche sui lati corti; a nord-est solo ai lati del tempio
+    else [-1,1].forEach(function(s){ B.scatola(.06,ht+ha,.9,L/2-.03,a+hc,s*1.65,P.marmo); }); });
+}
 /* Muri di sostegno attorno a un rettangolo, da y0 a y1 (25 novembre 2026): dove il terreno scende oltre il bordo di una terrazza si vede il muro, non il vuoto sotto l'edificio */
 function zoccolo(B,x0,x1,z0,z1,y0,y1,colore,s){ var h=y1-y0, c=colore||P.mattone; s=s||.3;
   return B.scatola(x1-x0,h,s,(x0+x1)/2,y0,z0+s/2,c).scatola(x1-x0,h,s,(x0+x1)/2,y0,z1-s/2,c).scatola(s,h,z1-z0-2*s,x0+s/2,y0,(z0+z1)/2,c).scatola(s,h,z1-z0-2*s,x1-s/2,y0,(z0+z1)/2,c); }
@@ -384,13 +408,14 @@ function sanPietro(B){
   for(var g=0;g<3;g++) B.scatola(.3,.3-.1*g,5.4,11.87+.3*g,0,0,P.travertino);                                            // la gradinata
 }
 /* Le tegole di bronzo di Onorio I (625-638): «cooperuit ecclesiam omnem ex tegulis aereis quas levavit de templo qui appellatur Romae» (Liber Pontificalis, Onorio I, Duchesne I p. 323).
-   Uno strato sottile sopra i tetti di sanPietro, con le stesse misure: compare dal 630 come monumento a parte (tegolepietro). Hanno lo stesso colore dorato che avevano
-   sul tempio di Venere e Roma: sono le stesse tegole (23 novembre 2026; prima erano verdi). */
+   Uno strato sottile sopra i tetti di sanPietro, con le stesse misure: compare dal 630 come monumento a parte (tegolepietro). Dal 29 novembre 2026 il «templum Romae» del
+   Liber Pontificalis è, nel modello, la basilica di Massenzio, come per Platner e Ashby («Pope Honorius took its bronze tiles for the roof of St. Peter's», Basilica Constantini):
+   le tegole hanno quindi il colore del bronzo del tetto della basilica (P.bronzo), non più l'oro delle tegole dorate del tempio di Venere e Roma (23 novembre 2026: prima erano verdi). */
 function tegolePietro(B){
-  var Ln=9.7, xn=.9, e=.025;
-  B.falde(Ln+.04,.75,2.6+.04,xn,3.3+e,0,P.oro,0,P.mattone);
-  [-1,1].forEach(function(k){ B.scatola(Ln+.08,.03,1.06,xn,2.17,k*1.7,P.oro).scatola(Ln+.08,.03,1.08,xn,1.52,k*2.7,P.oro); });
-  B.falde(9+.04,.7,2+.04,-4.85,3+e,0,P.oro,PI/2,P.mattone).cono(.97,.6,-5.75,2.4+e,0,P.oro,14);
+  var Ln=9.7, xn=.9, e=.025, T=P.bronzo;
+  B.falde(Ln+.04,.75,2.6+.04,xn,3.3+e,0,T,0,P.mattone);
+  [-1,1].forEach(function(k){ B.scatola(Ln+.08,.03,1.06,xn,2.17,k*1.7,T).scatola(Ln+.08,.03,1.08,xn,1.52,k*2.7,T); });
+  B.falde(9+.04,.7,2+.04,-4.85,3+e,0,T,PI/2,P.mattone).cono(.97,.6,-5.75,2.4+e,0,T,14);
 }
 
 /* complessi su terreno in pendenza: ogni corpo poggia alla quota del suo punto */
@@ -810,10 +835,19 @@ var LEO=(function(){ var L=[[-163,-120],[-233.3,-121],[-250,-124],[-272,-127],[-
 
 /* dal mondo al riferimento locale del gruppo dei Fori (origine 3,-8; rotazione -.35): così gli edifici si scrivono con le loro coordinate di scena reali */
 function LF(x,z){ var dx=x-3, dz=z+8, c=Math.cos(-.35), s=Math.sin(-.35); return [dx*c-dz*s, dx*s+dz*c]; }
+/* 29 novembre 2026, rifatta sulla voce letta per intero (Platner e Ashby, Curia Iulia): «The curia proper is a hall 25.20 metres by 17.61 metres, of brick-faced concrete, with a huge
+   buttress at each angle» (prima 27 x 19 m, senza contrafforti); «A flight of steps led up to the entrance door»; la porta «5.90 metres in height» (prima 10,5 m); «Over the door were three
+   large windows». L'altezza dell'aula (24 m al cornicione), la forma dei contrafforti, quanto sporgono e la grandezza delle finestre la voce non le dà: schema, detto in scheda */
+var CURIA_W=1.761, CURIA_D=2.52, CURIA_F=CURIA_D/2;      // larghezza, profondità, fronte
 function curiaAula(B,tetto,corpo){      // l'aula della Curia: corpo intonacato (o di mattoni, corpo), frontone, tre finestre, porta con i battenti di bronzo
-  B.scatola(1.9,2.4,2.7,0,0,0,corpo||P.intonaco).falde(2.7,.6,2,0,2.4,0,tetto,PI/2,corpo||P.intonaco);
-  B.vano(0,.25,1.37,1,0,.46,1.05,true).aperture(-.72,1.37,.72,1.37,3,1.55,.42,.2);
-  B.scatola(.2,1.02,.03,-.11,.25,1.355,P.bronzo).scatola(.2,1.02,.03,.11,.25,1.355,P.bronzo);      // i due battenti, appena dentro il vano
+  var F=CURIA_F, W=CURIA_W, c=corpo||P.intonaco;
+  B.scatola(W,2.4,CURIA_D,0,0,0,c).falde(CURIA_D,.55,W+.06,0,2.4,0,tetto,PI/2,c);
+  [-1,1].forEach(function(a){ [-1,1].forEach(function(b){ B.scatola(.3,2.45,.3,a*(W/2-.05),0,b*(F-.05),c); }); });      // i quattro contrafforti agli angoli
+  B.vano(0,.25,F+.003,1,0,.4,.59,true).aperture(-.55,F+.01,.55,F+.01,3,1.05,.6,.24);      // la porta di 5,90 m e, sopra, le tre finestre
+  B.scatola(.19,.57,.03,-.1,.25,F-.004,P.bronzo).scatola(.19,.57,.03,.1,.25,F-.004,P.bronzo);      // i due battenti, 11 cm fuori dal muro, davanti al vano scuro
+}
+function curiaScala(B,larga){      // «A flight of steps led up to the entrance door»: cinque gradini dal piano del Comizio alla soglia, 2,5 m più su (numero e larghezza: schema)
+  for(var k=0;k<5;k++) B.scatola(larga,.25*(5-k)/5,.12,0,0,CURIA_F+.06+.12*k,P.travertino);
 }
 function inForo(B,x,z,ry,fn){ var p=LF(x,z); return B.dentro(p[0],0,p[1],ry||0,fn); }
 /* Monte Testaccio: il piede del monte com'è oggi, cioè il recinto del Parco Testaccio, «Monte de' Cocci» (OpenStreetMap, way 190994645; scaricato il 25 novembre 2026 con
@@ -1139,9 +1173,10 @@ var M=[
     var POZZA=RM.col(0x5d6650);      // 27 novembre 2026: acqua ferma e torbida di palude («waterlogged»), grigio-verde come il Tevere del modello; prima l'azzurro di P.acqua, quello delle vasche
     for(k=0;k<9;k++) B.cilindro(.5+.8*rnd(),.02,-25+48*rnd(),.14,(rnd()<.5?-1:1)*(1+1.8*rnd()),POZZA,null,12);
  }},
- {id:'fori', nome:'Fori', ex:-1.5,ez:2, x:3,z:-8, ry:-.35, altoFisso:4.118, raggioFisso:25.931, zone:[[-1.2,2.5,10.5],[-11,-1.5,7],[9,6,6],[0,-13.2,9],[11.5,-19.5,8.5],[13,-6,9.5],[-1.3,-27.8,9.5],[-7.5,-36,9.5],[5,-33,6],[11.2,13.1,3.8]].map(function(q){ var p=LF(q[0],q[1]); return [p[0],p[1],q[2]]; }), et:1, fa:function(B){
+ {id:'fori', nome:'Fori', etichetta:'Foro Romano', ey:.3, ex:-1.5,ez:2, x:3,z:-8, ry:-.35, altoFisso:4.118, raggioFisso:25.931, zone:[[-1.2,2.5,10.5],[-11,-1.5,7],[9,6,6],[0,-13.2,9],[11.5,-19.5,8.5],[13,-6,9.5],[-1.3,-27.8,9.5],[-7.5,-36,9.5],[5,-33,6],[11.2,13.1,3.8]].map(function(q){ var p=LF(q[0],q[1]); return [p[0],p[1],q[2]]; }), et:1, fa:function(B){
     /* Il nome «Fori» sta sul centro della piazza del Foro di OpenStreetMap (relazione 1849832, «Piazza del Foro»): dal 26 novembre 2026 il gruppo disegna solo la piazza, e il nome
-       stava ancora nel mezzo del vecchio gruppo, fra la Curia e il foro di Nerva (27 novembre 2026, notte) */
+       stava ancora nel mezzo del vecchio gruppo, fra la Curia e il foro di Nerva (27 novembre 2026, notte). Dal 29 novembre 2026 sulla scena si legge «Foro Romano», 3 m sopra
+       il lastricato (ey): il gruppo è solo la piazza, e «Fori» 70 m più in alto, visto di sbieco, cadeva sulla basilica Emilia */
     /* Posizioni reali: i centri dei resti rilevati in OpenStreetMap (src/roma/grezzi/osm-foro.json), scritti qui in coordinate di scena.
        Orientamenti: il Foro Romano lungo il suo asse, i fori imperiali sulla loro griglia comune, girata di circa 58° rispetto al Foro.
        Forme e misure restano schematiche; qualche edificio è accorciato di poco perché le vie vere gli passino accanto e non sopra. */
@@ -1215,12 +1250,13 @@ var M=[
  }},
  /* i fori imperiali resi monumenti a sé il 26 novembre 2026: x, z sono il punto che il gruppo dava a inForo, ry quello dei fori imperiali (-0,35 + 1,022) */
  {id:'foroaugusto', nome:'Foro di Augusto e tempio di Marte Ultore', etichetta:'Foro di Augusto', x:11.2,z:-19.5, ry:.672, come:'fori', zone:[], fa:function(B){      // Marte Ultore contro il muro tagliafuoco verso la Suburra, le due esedre ai lati
-    portico(B,10.5,9.5,0,0,0,1.2); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,10.5,5.5,0,0,P.tufo);      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
+    portico(B,10.5,10.47,0,0,.485,1.2); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,10.5,5.5,0,0,P.tufo);      // 29 novembre 2026: il lato verso il foro di Nerva arriva al muro di quel foro (prima 11 m di prato in mezzo): il foro di Nerva «occupied the space between the forum Augustum on the north-west and the forum Pacis on the south-east … the walls of the fora already existing were extended so as to form a continuous enclosure» (Platner e Ashby, Forum Nervae)      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
     [-1,1].forEach(function(q){ var es=RM.ellisse(2,2,10,q>0?0:PI,q>0?PI:2*PI).map(function(p){ return [p[0]+1.6,p[1]+q*4.75]; }), ce=es.map(function(){ return [1.6,q*4.75]; });
       B.striscia(es,0,es,1.7,P.tufo,false).striscia(es,1.7,ce,2.1,P.coppi,false); });
  }},
  {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', x:10.7,z:-8.9, ry:.672, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
-    portico(B,12,4.2,0,0,0,1.2,null,{x0:[[-.7,.6,.95],[.7,.6,.95]], x1:[[1.5,.5,.9]]}); B.tempio(1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6});      // le porte (28 novembre 2026): il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva una, «east of the temple», l'arcus Aurae (Platner e Ashby, Forum Nervae). Il posto lungo il muro, la larghezza (6 e 5 m) e l'altezza (9,5 e 9 m) degli archi sono schema; le due strade arrivano nei fornici (src/roma/genera.mjs, RM.strozzature)                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
+    foroNerva(B); B.tempio(      /* archi del lato sud-ovest a z ±1,15 (29 novembre 2026; prima ±0,7) */1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6,podio:.45});
+    B.cilindro(.62,1.45,7.1,0,0,P.marmo,null,16).cupola(.64,7.1,1.45,0,P.coppi,.5);      // 29 novembre 2026: l'abside del tempio, che «projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae); raggio e altezza sono schema      // le porte (28 novembre 2026): il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva una, «east of the temple», l'arcus Aurae (Platner e Ashby, Forum Nervae). Il posto lungo il muro, la larghezza (6 e 5 m) e l'altezza (9,5 e 9 m) degli archi sono schema; le due strade arrivano nei fornici (src/roma/genera.mjs, RM.strozzature)                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
  }},
  {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:0,z:-13.2, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
     portico(B,7,15,0,0,0,1.1); B.tempio(2.6,3.6,1.7,0,-5.2,0,{fronte:8});
@@ -1237,7 +1273,7 @@ var M=[
     B.tempio(3.8,5.4,2.4,0,-16.4,PI,{fronte:8,lati:9,podio:.7});                              // tempio del Divo Traiano
  }},
  {id:'pace', nome:'Tempio della Pace', x:16.9,z:-2.6, ry:.672, come:'fori', zone:[], fa:function(B){      // una piazza a giardino di circa 110 x 105 m (Fogagnolo e Rossi 2010); con le aule di fondo il complesso arriva a 125 m
-    portico(B,11,10.5,0,0,-.9,1.2,P.prato);
+    portico(B,11,10.81,0,0,-1.055,1.2,P.prato);      // 29 novembre 2026: il muro verso il foro di Nerva arriva a quello del foro (prima 5 m di prato in mezzo; Platner e Ashby, Forum Nervae, frase accanto al foro di Augusto)
     B.scatola(3.6,1.7,1.8,3.7,0,5.25,P.mattone).scatola(3.7,.12,1.9,3.7,1.7,5.25,P.coppi);                                         // le aule sul lato di fondo (sud-est); quella all'angolo sud è Santi Cosma e Damiano
     B.tempio(3.2,2.4,2.1,0,5.15,PI,{fronte:6,podio:.2});                                                                          // il tempio: un'aula dietro il portico, da cui sporge solo il pronao a sei colonne
     [-1,1].forEach(function(q){ for(var k=0;k<3;k++) B.scatola(.42,.14,6,q*(1.3+k*1.15),.1,-1.3,P.mattone).scatola(.3,.04,5.86,q*(1.3+k*1.15),.24,-1.3,P.acqua); });      // le sei lunghe vasche fra le aiuole
@@ -1630,7 +1666,7 @@ var M=[
        che passa libera fra il podio e il Palatino. Prima era girato di 7° di meno e copriva la strada a est dell'Arco di Tito.
        Podio di 145 x 100 m rivestito di travertino; tempio decastilo e pseudodiptero, con colonne di 1,8 m di diametro e due celle schiena contro schiena, ciascuna con quattro colonne fra le ante;
        sui lati lunghi del recinto, portici di colonne di granito grigio (Platner e Ashby). La cella di Roma guarda il Foro (-x), quella di Venere il Colosseo (+x).
-       Non lette: il numero delle colonne sui fianchi (qui 22) e le altezze. Le tegole erano di bronzo dorato: le porta via papa Onorio I verso il 630. */
+       Non lette: il numero delle colonne sui fianchi (qui 22) e le altezze. Le tegole erano di bronzo dorato («covered with gilt tiles», Platner e Ashby, Templum Veneris et Romae); quando sparirono non si sa («The history of its destruction is unknown»): nel modello nel 663, con gli altri bronzi di Costante II, scelta detta in scheda. Le tegole di Onorio I (630) il modello le prende dalla basilica di Massenzio (29 novembre 2026; prima da qui). */
     /* Il podio scende fino al piede della Velia (25 novembre 2026): prima era alto 7 m e sotto c'era un pendio di terra di 70 m. Verso il Colosseo è più alto, per il pendio, e dentro
        ha le camere «for the storage of the machinery and apparatus of the amphitheatre»; verso il Foro «a wide flight of steps», verso il Colosseo «only two small flights» (Platner e Ashby).
        Le due scale piccole scendono lungo il muro, perché fra il podio e il Colosseo non c'è spazio per una scala diritta: è una resa, come il numero dei gradini e delle camere. */
@@ -1766,13 +1802,13 @@ var M=[
  /* nome sulla scena (27 novembre 2026; l'utente aveva preso la Curia per i Rostri: fra il 285 e il 630 l'aula non aveva un nome suo); la scheda è quella di Sant'Adriano, che racconta la Curia.
     ey: il nome sta appena sopra il tetto, non a 70 m come gli altri: a mezza distanza «Rostri», alto sopra la tribuna, finiva sulla Curia. Lo stesso per Rostri, Sant'Adriano e i due archi. */
  {id:'curiaantica', nome:'Curia', ey:3.5, x:.8,z:-5.1, ry:-.35, come:'fori', zone:[], fa:function(B){
-    curiaAula(B,P.bronzo); B.scatola(1.5,.25,.5,0,0,1.6,P.travertino);
+    curiaAula(B,P.coppi); curiaScala(B,.9);      // 29 novembre 2026: tetto di coppi (prima di bronzo, giallo acceso: nessuna fonte letta dice di che cosa fosse coperto) e una scala a gradini al posto del blocco di 2,5 m che sembrava una lastra staccata
  }},
  {id:'curia', nome:'Curia', ey:3.5, x:.8,z:-5.1, ry:-.35, come:'fori', zone:[], fa:function(B){
-    curiaAula(B,P.bronzo);
-    B.scatola(1.96,.85,.04,0,0,1.36,P.marmo).scatola(2.0,.1,2.76,0,2.32,0,P.marmo);                                                  // zoccolo di marmo in facciata e cornice tutt'attorno
-    B.scatola(.5,.12,.05,0,1.32,1.37,P.marmo);                                                                                       // architrave della porta
-    B.scatola(1.5,.25,.5,0,0,1.6,P.travertino).colonne(-.62,1.72,.62,1.72,4,.95,.055,.25).scatola(1.6,.07,.62,0,1.2,1.6,P.coppi);          // gradini e portichetto davanti alla porta
+    curiaAula(B,P.coppi);      // 29 novembre 2026: coppi, come sopra
+    [-1,1].forEach(function(s){ B.scatola(.66,.85,.04,s*.55,0,CURIA_F+.01,P.marmo); }); B.scatola(      /* lo zoccolo di marmo ai due lati della porta (29 novembre 2026: prima copriva anche la porta) */CURIA_W+.1,.1,CURIA_D+.06,0,2.32,0,P.travertino);      // «the lower part of the front wall was decorated with slabs of marble»; la cornice di mattoni su mensole di travertino, «coated with stucco», tutt'attorno
+    B.scatola(.5,.1,.05,0,.84,CURIA_F+.02,P.marmo);                                                                                  // l'architrave della porta, con l'iscrizione del prefetto
+    curiaScala(B,.9);      // la scala davanti alla porta; il portichetto che c'era prima è tolto: la voce letta non lo nomina
  }},
  /* Le statue di bronzo sul frontone della Curia, a parte dal 25 novembre 2026: sono già un'ipotesi (le monete con la Curia di Augusto) e nel modello spariscono nel 455,
     quando i Vandali portano via i bronzi (Procopio, Guerre III 5). Scelta dichiarata nella scheda dei Fori. */
@@ -1784,13 +1820,13 @@ var M=[
        stucco a finti blocchi, che non si sa quanto restasse; la cornice, l'architrave della porta e i battenti di bronzo, che dal 1660 stanno in San Giovanni in Laterano e quindi
        c'erano ancora nella chiesa. Niente statue sul frontone e niente portichetto; tetto di coppi e la croce. Quanto stucco e quanto marmo restassero non è detto dalle fonti lette. */
     curiaAula(B,P.coppi,P.mattone);
-    B.scatola(2.0,.1,2.76,0,2.32,0,P.travertino).scatola(.5,.12,.05,0,1.32,1.37,P.marmo);                                              // la cornice tutt'attorno e l'architrave della porta
-    B.scatola(1.0,.18,.4,0,0,1.55,P.travertino);                                                                                    // i gradini davanti alla porta
-    B.scatola(.07,.5,.07,0,2.95,1.3,P.oro).scatola(.28,.07,.07,0,3.27,1.3,P.oro);                                                    // la croce sul frontone
+    B.scatola(CURIA_W+.1,.1,CURIA_D+.06,0,2.32,0,P.travertino).scatola(.5,.1,.05,0,.84,CURIA_F+.02,P.marmo);                         // la cornice tutt'attorno e l'architrave della porta (misure della Curia rifatte il 29 novembre 2026)
+    curiaScala(B,.9);      // la stessa scala: la voce dice che dopo il 630 si seppellivano corpi «in the concrete core of the steps», quindi i gradini c'erano ancora
+    B.scatola(.07,.5,.07,0,2.9,CURIA_F-.06,P.oro).scatola(.28,.07,.07,0,3.22,CURIA_F-.06,P.oro);                                      // la croce sul frontone
     /* L'abside: la chiesa «was founded in the curia by Honorius I (625‑638; LP LXXII.6), who added the apse» (Platner e Ashby, Curia Iulia, riletta il 25 novembre 2026). Il passo
        non dice su quale muro né quanto fosse grande, né se sporgesse fuori dall'aula: qui sta sul muro di fondo, di fronte alla porta che resta in uso, e sporge (raggio di 5 m,
        alta 16): scelta dichiarata nella scheda. Fino al 630 l'aula è la Curia, senza abside. */
-    B.cilindro(.5,1.6,0,0,-1.38,P.mattone,null,16).cupola(.52,0,1.6,-1.38,P.coppi,.55);
+    B.cilindro(.5,1.6,0,0,-CURIA_F-.12,P.mattone,null,16).cupola(.52,0,1.6,-CURIA_F-.12,P.coppi,.55);      // 29 novembre 2026: segue il muro di fondo, ora a 12,6 m dal centro
  }},
  {id:'pietro', nome:'San Pietro', x:-259,z:-108, ry:0, zone:[[0,0,9],[10,0,7]], et:1, fa:function(B){
     sanPietro(B);
@@ -2995,7 +3031,7 @@ M.forEach(function(o){
 /* dove una strada passa sotto un arco si stringe alla luce del fornice: [x, z, raggio, mezza larghezza] (24 novembre 2026: con strade larghe 16 m e fornici di 5 o 6, anche un arco
    ben centrato sembrava stare «accanto» alla strada) */
 RM.strozzature=[[-34.81,-75.79,2,.28],[-48,-117.8,2,.21],[-31.24,-63.12,2,.23],[133.07,-36.43,1.6,.34],[27.2,20.15,1.6,.25],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25],[-155.49,-94.14,1.6,.26],[-7.53,.64,.9,.3]];      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
-RM.strozzature.push([16.33,-11.46,1.5,.22],[5.6,-5.7,1,.27]);      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
+RM.strozzature.push([16.33,-11.46,1.5,.22],[5.29,-6.07,1,.27]);      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
 RM.strozzature.push([-22,-37,3,.45]);      // 28 novembre 2026: la via Lata comincia larga quanto il clivo Argentario (9 m) e arriva ai suoi 16 m in 30 m: prima i due nastri si toccavano sfalsati
 /* Le porte delle mura di Aureliano (28 novembre 2026): dove una strada taglia la cinta (prima in js/mura.js, che ora legge RM.portePosti), col nome antico e la mezza larghezza
    della strada sotto i fornici. I nomi: Platner e Ashby, le voci delle singole porte (frasi in src/testi/topografia-fonti.md, «Le porte delle mura, una per una»); il punto
@@ -3043,6 +3079,10 @@ M.forEach(function(o){
   o.g.position.set(o.x,o.quota!=null?o.quota-.05:quota(o.x,o.z),o.z); o.g.rotation.y=o.ry||0;
   if(o.come) o.g.position.y=perId[o.come].g.position.y;                       // poggia sullo stesso piano del complesso vicino
   o.g.userData.gruppo='monumenti'; RM.scene.add(o.g);
+  /* 29 novembre 2026 (l'utente dall'iPhone, nel 235: «Basilica Emilia» scritto sul giardino del tempio della Pace e «Fori» sulla basilica Emilia): nel Foro e nei fori imperiali gli edifici
+     stanno a poche decine di metri l'uno dall'altro, e un nome 70 m sopra il monumento, visto di sbieco, cade sull'edificio dietro. Qui il nome sta 3,5 m sopra il punto più alto
+     del monumento (o.alto), per tutti quelli che hanno il centro nel riquadro del Foro e dei fori imperiali e non hanno già un ey loro */
+  if(o.nome && o.ey==null && !o.et && o.x>-20 && o.x<45 && o.z>-45 && o.z<25) o.eyTetto=o.alto+.35;
   if(o.nome){ o.div=document.createElement('span'); o.div.textContent=o.etichetta||o.nome;      /* etichetta: nome corto per la scena, dove quello della scheda è lungo (23 novembre 2026) */ etichette.appendChild(o.div); o.div.addEventListener('click',function(){ if(RM.apriScheda) RM.apriScheda(o.id); }); }
 });
 /* ACQUA_FLAVIA (28 novembre 2026): l'acqua della vasca del peristilio e dei due ninfei della Domus Flavia è una maglia a parte, figlia del palazzo e col suo materiale
@@ -3618,7 +3658,7 @@ RM.frame.push(function(){
   var w=w0, h=h0, messi=pr.slice();      // posti riservati: il nome del Campidoglio (js/strade-nomi.js), a cui i monumenti vicini cedono il posto (27 novembre 2026); messi: i rettangoli delle etichette già visibili; una che ne coprirebbe un'altra si nasconde (23 novembre 2026: le due scholae si accavallavano)
   M.forEach(function(o){
     if(!o.div) return;
-    var ex=o.ex!=null?o.ex:o.x, ez=o.ez!=null?o.ez:o.z, ey=o.ey!=null?o.ey:7;      // ex, ez: dove sta il nome, se non al centro del gruppo; ey: a che altezza sopra il gruppo (di norma 70 m; 27 novembre 2026)
+    var ex=o.ex!=null?o.ex:o.x, ez=o.ez!=null?o.ez:o.z, ey=o.ey!=null?o.ey:o.eyTetto!=null?o.eyTetto:7;      // ex, ez: dove sta il nome, se non al centro del gruppo; ey: a che altezza sopra il gruppo (di norma 70 m; 27 novembre 2026); eyTetto: appena sopra il tetto, nel Foro e nei fori imperiali (29 novembre 2026, più sopra)
     var vis=o.presenza>.5 && (o.et || Math.hypot(RM.camera.position.x-o.x,RM.camera.position.y,RM.camera.position.z-o.z)<(o.raggio>6?150:95));      // i monumenti minori hanno il nome solo da vicino; chi non c'è o è lontano non si proietta (28 novembre 2026: stesso esito, meno conti mentre la camera si muove)
     if(vis){ v.set(ex,o.g.position.y+ey,ez).applyMatrix4(RM.camera.matrixWorldInverse); var davanti=v.z<-2;      // dietro la camera non si proietta
       v.set(ex,o.g.position.y+ey,ez).project(RM.camera);
