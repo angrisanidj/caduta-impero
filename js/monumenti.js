@@ -655,69 +655,136 @@ function basilicaMassenzio(B,aperto){
    with a long shaft and his left hand holding the globe», il mantello «resting on his shoulder»; il globo nella sinistra e il mantello sulla spalla sinistra vengono da qui e
    sono scelte dette in scheda. Testo dei Musei sul Colosso (PDF del 2024): il mantello lascia scoperti «torso, arms, and knee»; fra i pezzi c'è lo stinco destro, quindi qui sono
    nudi ginocchio e stinco destri, sotto il mantello la gamba sinistra. Proporzioni: figura d'uomo seduto in metri (alto 1,8 in piedi) per 7,4 (il piede viene circa 1,9 m: il
-   frammento è lungo 2 m per it.wikipedia); la testa 1,35 volte più grande del corpo, come nei frammenti (testa di 2,60 m), la mano 1,15 volte (frammento di 1,66 m). Alta 12 m
-   col basamento. Volto: occhi grandi, ciocche sulla fronte, mento forte, senza barba (il mento rilavorato: Musei Capitolini), dalla descrizione e non da fotografie. Circa
-   8.000 triangoli. Il pavimento della basilica sta a .154 unità: la statua poggia lì. */
+   frammento è lungo 2 m per it.wikipedia). Alta 12 m col basamento. Il pavimento della basilica sta a .154 unità: la statua poggia lì.
+   LA FIGURA RIFATTA il 29 novembre 2026, notte, guardando le fotografie di Wikimedia Commons (restano fuori dalla pagina): la testa nel cortile dei Conservatori («Head of
+   Colossus of Constantine, Aug 24 2021.jpg»), il piede, la mano, e la copia del 2024 di fronte e di lato («Colossus of Constantine I 03.jpg», «… I. 01.jpg», «… I. 03.jpg»).
+   Dalla testa: volto largo, occhi enormi con l'iride incisa e lo sguardo in alto, palpebre spesse, sopracciglia ad arco con i solchi verticali fra loro, naso lungo e largo
+   alla base, bocca piccola, mento tondo e sporgente sotto un solco, collo massiccio, capelli corti con la frangia di ciocche a virgola in fila sulla fronte, orecchie scoperte;
+   senza barba (il mento rilavorato: Musei Capitolini). Non è un ritratto. Dalla copia (posa, proporzioni e panneggio, che la scheda dichiara presi da lì): il gomito destro in
+   fuori all'altezza della spalla e l'avambraccio diritto in su, il pugno sopra la testa; il gomito sinistro al fianco e il palmo in su col globo; il mantello sulla spalla
+   sinistra, giù per il fianco, arrotolato in vita, sul grembo e sulla gamba sinistra fino alla caviglia, con la caduta di pieghe fra le ginocchia e un lembo fuori dalla coscia
+   destra. Piedi nudi, l'alluce staccato (il frammento). Trono a fianchi pieni con braccioli, schienale e suppedaneo, basamento con le cornici: schema. Il marmo cambia appena
+   di tinta da un pezzo all'altro (era un acrolito). Testa 1,12 volte una testa d'uomo sul corpo per 7,4: alta circa 2,1 m dal mento alla cima, 2,6 col collo come il frammento.
+   Ogni parte si scrive in metri d'uomo seduto (x avanti, y in su dal piano del basamento, z verso la destra della statua) e passa per una matrice (conM): testa, mano sinistra,
+   piedi e membra che piegano hanno un riferimento loro (rif). Circa 16.000 triangoli. */
 function colossoCostantino(B){
-  var B0=B, MA=P.marmo, BR=P.bronzo, S=.74, b=.09, Yb=.154, HF=1.35, k;
+  var B0=B, MA=P.marmo, BR=P.bronzo, S=.74, b=.11, Yb=.154, PI=Math.PI, k;
   B=Object.create(B0); B.geo=function(g,c){      // il tipo delle statue (niente conci, crepe né crolli parziali); il colore resta quello del pezzo
     if(!g.attributes.color){ var n=g.attributes.position.count, a=new Float32Array(n*3), cc=c||MA; for(var i=0;i<n;i++){ a[i*3]=cc.r; a[i*3+1]=cc.g; a[i*3+2]=cc.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); }
     return B0.geo.call(this,g,P.statua); };
-  function p(x,y,z){ return [x*S,Yb+(y+b)*S,z*S]; }                                                             // da metri d'uomo seduto (y dal piano del basamento) a unità
-  function f(l){ return l.map(function(q){ var r=p(q[0],q[1],q[2]); r.push(q[3]*S,(q[4]==null?q[3]:q[4])*S); return r; }); }
-  function ar(a,c,r0,r1,col,l,g){ return arto(B,p(a[0],a[1],a[2]),p(c[0],c[1],c[2]),r0*S,r1*S,col,l,g); }
-  function pa(r,x,y,z,col,sx,sy,sz,l){ var q=p(x,y,z); return palla(B,r*S,q[0],q[1],q[2],col,sx,sy,sz,l); }
+  var CALDO=new THREE.Color(0xefe3cc), MT=MA.clone().lerp(CALDO,.08), MH=MA.clone().lerp(CALDO,.15), MBd=MA.clone().lerp(CALDO,.04).multiplyScalar(.985), MBs=MA.clone().lerp(CALDO,.12).multiplyScalar(.975), MG=MA.clone().lerp(CALDO,.2).multiplyScalar(.97), TR=MA.clone().multiplyScalar(.9);      // i pezzi di marmo appena diversi (acrolito): torso, testa, braccio destro, braccio sinistro, gambe e piedi; il trono
+  function conM(m){ var Q=Object.create(B); Q.geo=function(g,c){ g.applyMatrix4(m); return B.geo.call(this,g,c); }; return Q; }
+  var MC=new THREE.Matrix4().makeScale(S,S,S).setPosition(0,Yb+b*S,0), BC=conM(MC);      // il corpo, in metri d'uomo seduto, y dal piano del basamento
+  function rif(o,X,Y,Z,sc){ var m=new THREE.Matrix4().makeBasis(new THREE.Vector3(X[0],X[1],X[2]),new THREE.Vector3(Y[0],Y[1],Y[2]),new THREE.Vector3(Z[0],Z[1],Z[2])).scale(new THREE.Vector3(sc,sc,sc)).setPosition(o[0],o[1],o[2]); return conM(MC.clone().multiply(m)); }      // un riferimento suo (testa, mani, piedi)
   function sol(t,wt,dir,wa,h){ return {t:t,wt:wt,dir:dir,wa:wa,h:h}; }
-  /* basamento e trono (schema: la fonte dice solo «seduto in trono») */
-  B.scatola(1.23*S,b*S,.74*S,.235*S,Yb,0,P.granito);
-  B.scatola(.6*S,.45*S,.62*S,-.02*S,Yb+b*S,0,MA).scatola(.08*S,.82*S,.56*S,-.29*S,Yb+(b+.45)*S,0,MA).scatola(.66*S,.04*S,.68*S,-.02*S,Yb+(b+.41)*S,0,MA);
-  /* il torso nudo: dal bacino al collo */
-  pelle(B,f([[-.07,.5,0,.14,.2],[-.07,.6,0,.13,.19],[-.06,.72,0,.12,.175],[-.06,.84,0,.13,.19],[-.05,.95,0,.14,.215],[-.05,1.03,0,.125,.225],[-.05,1.08,0,.1,.17],[-.04,1.12,0,.075,.085],[-.03,1.18,0,.07,.075]]),MA,20,
-    {sudd:3,patina:.9,muscoli:[sol(4.4,.5,[1,0,0],.18,-.03),sol(3.4,.4,[1,0,0],.5,-.035),sol(1.8,.6,[1,0,0],.5,.03),sol(4.2,.4,[0,0,1],.4,.05),sol(4.2,.4,[0,0,-1],.4,.05)]});      // l'incavo dello sterno, il solco sotto il petto, il ventre, i fianchi del torace
-  [1,-1].forEach(function(s){ pa(.07,-.05,1.02,s*.235,MA,1,.95,1,10); });                                        // le spalle
-  /* la testa, 1,35 volte il corpo: anelli dal cranio al collo, i lineamenti come rilievi della stessa pelle (come il capo dei protagonisti in js/scene-tappe.js) */
-  var AN=[[-.005,1.437,.025,.02],[-.005,1.428,.06,.05],[0,1.41,.085,.07],[0,1.385,.098,.078],[0,1.355,.103,.08],[.002,1.325,.102,.079],[.004,1.295,.098,.077],[.004,1.265,.093,.072],[.002,1.24,.084,.064],[0,1.218,.07,.054],[-.01,1.203,.055,.05],[-.02,1.18,.06,.062],[-.03,1.14,.065,.068]];      // il collo largo, come nel frammento
-  function hy(y){ return 1.17+(y-1.17)*HF; }
-  function tY(y){ for(var i=0;i<AN.length-1;i++) if(y<=AN[i][1]&&y>=AN[i+1][1]) return i+(AN[i][1]-y)/(AN[i][1]-AN[i+1][1]); return y>AN[0][1]?0:AN.length-1; }
-  var L=[]; function M(y,a,h,wy,wa){ var t=tY(y), i=Math.min(AN.length-2,Math.floor(t)), dy=AN[i][1]-AN[i+1][1]; L.push(sol(t,wy/dy,[Math.cos(a),0,Math.sin(a)],wa,h)); }
+  function tDi(A,y){ for(var i=0;i<A.length-1;i++){ var a=A[i][1], c=A[i+1][1]; if((y-a)*(y-c)<=0) return i+(y-a)/((c-a)||1); } return Math.abs(y-A[0][1])<Math.abs(y-A[A.length-1][1])?0:A.length-1; }      // da una quota all'indice d'anello
+  function onde(u,K){ var s=0,m=0; for(var i=0;i<K.length;i++){ s+=K[i][1]*Math.sin(K[i][0]*u*2*PI+K[i][2]); m+=K[i][1]; } return s/m; }      // fra -1 e 1: le pieghe di un telo
+  function luce(f,q){ return 1.08*(f>0?1+.3*q*f:1+.5*q*f); }      // creste appena più chiare, fondi delle pieghe molto più scuri (come il bronzo vecchio)
+  function telo(Q,nu,nv,F,col){ var pos=[],tin=[],idx=[],i,j;      // un telo a una superficie (il materiale ha due facce): F(u,v) dà [x,y,z,luce]
+    for(j=0;j<=nv;j++) for(i=0;i<=nu;i++){ var q=F(i/nu,j/nv), l=q[3]==null?1:q[3]; pos.push(q[0],q[1],q[2]); tin.push(col.r*l,col.g*l,col.b*l); }
+    for(j=0;j<nv;j++) for(i=0;i<nu;i++){ var a=j*(nu+1)+i; idx.push(a,a+nu+1,a+1,a+1,a+nu+1,a+nu+2); }
+    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(tin,3)); g.setIndex(idx); g.computeVertexNormals(); return Q.geo(g,col); }
+  function sc(w,h,d,x,y,z,col){ B.scatola(w*S,h*S,d*S,x*S,Yb+(y+b)*S,z*S,col); }
+  /* il basamento (zoccolo, toro, dado, cornice) e il trono: sedile su quattro zampe a balaustro, schienale con la cornice, braccioli su colonnine, suppedaneo. Schema */
+  sc(1.34,.022,.86,.235,-.11,0,P.granito); sc(1.3,.012,.82,.235,-.088,0,P.granito); sc(1.24,.06,.76,.235,-.076,0,P.granito); sc(1.285,.01,.805,.235,-.016,0,P.granito); sc(1.32,.006,.835,.235,-.006,0,P.granito);
+  sc(.56,.05,.66,.57,0,0,TR); sc(.52,.012,.62,.57,.05,0,TR);                                                     // il suppedaneo
+  sc(.56,.11,.68,-.06,.3,0,TR); sc(.61,.022,.73,-.06,.41,0,TR); sc(.585,.014,.705,-.06,.432,0,TR);              // il sedile e le sue cornici
+  sc(.5,.3,.6,-.07,0,0,TR);                                                                                     // il corpo del sedile, pieno
+  sc(.06,.78,.66,-.34,.446,0,TR); sc(.085,.028,.72,-.34,1.226,0,TR); sc(.07,.02,.69,-.34,1.254,0,TR);         // lo schienale e la cornice
+  [1,-1].forEach(function(s){ sc(.54,.68,.06,-.07,0,s*.335,TR); sc(.4,.4,.012,-.08,.13,s*.367,TR.clone().multiplyScalar(.94)); sc(.58,.035,.085,-.07,.68,s*.335,TR);      // i fianchi pieni col riquadro, il bracciolo
+    palla(BC,.05,.2,.69,s*.335,TR,1,.85,.9,8); palla(BC,.045,.18,.035,s*.335,TR,1.3,.75,1,8); });             // la voluta davanti al bracciolo, la zampa
+  /* il torso nudo: pettorali larghi e piatti, addominali, dentati, la schiena; il collo massiccio */
+  var TO=[[-.06,.5,0,.12,.17],[-.05,.58,0,.11,.155],[-.045,.67,0,.115,.16],[-.048,.77,0,.125,.177],[-.05,.87,0,.135,.192],[-.055,.95,0,.13,.205],[-.06,1.01,0,.11,.2],[-.06,1.055,0,.085,.15],[-.055,1.09,0,.072,.09],[-.048,1.14,0,.07,.077],[-.042,1.19,0,.066,.07]];
+  function ty(y){ return tDi(TO,y); }
+  var FR=[1,0,0], DI=[-1,0,0];
+  pelle(BC,TO,MT,20,{sudd:3,patina:1.5,muscoli:[sol(ty(.905),.55,[1,0,.62],.34,.09),sol(ty(.905),.55,[1,0,-.62],.34,.09),sol(ty(.835),.22,[1,0,.55],.42,-.05),sol(ty(.835),.22,[1,0,-.55],.42,-.05),
+    sol(ty(.9),.9,FR,.07,-.04),sol(ty(.7),1.6,FR,.05,-.035),sol(ty(.785),.22,[1,0,.24],.15,.045),sol(ty(.785),.22,[1,0,-.24],.15,.045),sol(ty(.72),.22,[1,0,.24],.15,.045),sol(ty(.72),.22,[1,0,-.24],.15,.045),
+    sol(ty(.655),.2,[1,0,.22],.15,.035),sol(ty(.655),.2,[1,0,-.22],.15,.035),sol(ty(.615),.12,FR,.04,-.06),sol(ty(.78),.7,[.45,0,1],.3,.035),sol(ty(.78),.7,[.45,0,-1],.3,.035),
+    sol(ty(.86),2,DI,.08,-.035),sol(ty(.95),.6,[-1,0,.75],.35,.04),sol(ty(.95),.6,[-1,0,-.75],.35,.04),sol(ty(1.12),.5,[1,0,.6],.22,.06),sol(ty(1.12),.5,[1,0,-.6],.22,.06),sol(ty(1.03),.4,[0,0,1],.5,.04),sol(ty(1.03),.4,[0,0,-1],.5,.04)]});      // pettorali e loro orlo, sterno, linea alba, addominali, ombelico, dentati, spina, scapole, collo, trapezi
+  /* la testa (1,12 volte una testa d'uomo, in un riferimento suo: il volto guarda +x): una pelle sola con i lineamenti come rilievi, occhi in volume, capelli in un guscio */
+  var BH=rif([-.03,1.15,0],[1,0,0],[0,1,0],[0,0,1],1.12);
+  var AN=[[-.012,.248,0,.02,.018],[-.014,.24,0,.05,.045],[-.012,.226,0,.078,.068],[-.01,.208,0,.096,.08],[-.008,.188,0,.104,.084],[-.006,.168,0,.107,.083],[-.005,.15,0,.106,.082],[-.004,.135,0,.104,.081],[-.004,.12,0,.102,.081],
+    [-.003,.105,0,.099,.08],[-.002,.09,0,.096,.079],[0,.077,0,.094,.075],[0,.065,0,.092,.071],[0,.054,0,.089,.066],[-.001,.044,0,.087,.06],[-.005,.034,0,.081,.054],[-.015,.023,0,.07,.05],[-.026,.012,0,.057,.05]];      // il volto largo; sotto la bocca il mento corto e tondo
+  var L=[]; function M(y,a,h,wy,wa){ var t=tDi(AN,y), i=Math.min(AN.length-2,Math.floor(t)), dy=Math.abs(AN[i][1]-AN[i+1][1]); L.push(sol(t,wy/dy,[Math.cos(a),0,Math.sin(a)],wa,h)); }
   function M2(y,a,h,wy,wa){ M(y,a,h,wy,wa); M(y,-a,h,wy,wa); }
-  M(1.37,0,.02,.02,.6); M(1.405,Math.PI,.03,.03,1.2);                                                             // la fronte; la nuca tonda
-  for(k=-4;k<=4;k++){ M(1.352,k*.17,.05,.006,.08); M(1.368,k*.17+.085,.04,.006,.08); }                             // le ciocche sulla fronte, in due file sfalsate
-  M2(1.327,.38,.06,.006,.3);                                                                                      // l'arcata delle sopracciglia
-  M2(1.305,.4,-.11,.010,.22); M2(1.314,.4,.05,.004,.2); M2(1.296,.4,.03,.003,.2);                                 // le orbite grandi e le palpebre
-  M(1.31,0,.08,.007,.13); M(1.29,0,.17,.009,.15); M(1.272,0,.25,.007,.17); M2(1.267,.2,.1,.005,.1);               // il naso: radice, dorso, punta, ali
-  M2(1.29,.85,.05,.012,.3); M2(1.262,.32,-.03,.008,.06);                                                          // gli zigomi, il solco fra naso e bocca
-  M(1.249,0,.045,.004,.22); M(1.243,0,-.04,.0022,.26); M(1.238,0,.04,.0045,.2); M(1.23,0,-.025,.004,.25);          // le labbra, la bocca, il solco sotto il labbro
-  M(1.218,0,.09,.009,.32); M(1.21,Math.PI,-.3,.015,1); M2(1.225,1.35,.04,.014,.3); M2(1.34,1.3,-.025,.02,.35);    // il mento forte, sotto la mascella, l'angolo della mascella, le tempie
-  pelle(B,f(AN.map(function(q){ return [q[0]*HF,hy(q[1]),0,q[2]*HF,q[3]*HF]; })),MA,36,{sudd:2,patina:1,muscoli:L});
-  [1,-1].forEach(function(s){ var a=.4, ex=.098*HF*Math.cos(a)-.017, ez=s*.077*HF*Math.sin(a);                    // gli occhi grandi, in volume, con la pupilla incisa
-    pa(.019,ex,hy(1.305),ez,MA,1,1,1,10); pa(.006,ex+.018,hy(1.305)+.004,ez*1.06,MA.clone().multiplyScalar(.45),.5,1,1,6);
-    pa(.03,-.012,hy(1.29),s*.079*HF,MA,.55,1.25,.35,8); });                                                      // le orecchie
-  /* il braccio destro: alzato, la mano chiusa sull'asta dello scettro a circa 10 m da terra */
-  pelle(B,f([[-.05,1.03,.24,.07],[.03,.95,.29,.064],[.1,.88,.32,.052]]),MA,12,{sudd:3,patina:.9});
-  pelle(B,f([[.1,.88,.32,.05],[.19,1.05,.33,.045],[.27,1.2,.33,.036,.03]]),MA,12,{sudd:3,patina:.9});
-  pelle(B,f([[.27,1.2,.33,.035,.03],[.295,1.25,.33,.05,.04],[.31,1.285,.33,.045,.036]]),MA,12,{sudd:2,patina:.9});      // il pugno, 1,15 volte la mano d'uomo
-  ar([.29,1.265,.355],[.33,1.27,.36],.014,.012,MA,6); ar([.33,1.27,.36],[.34,1.255,.34],.012,.011,MA,6);            // il pollice sopra le dita
-  B.cilindro(.013*S,1.67*S,.3*S,Yb+b*S,.33*S,BR,null,10); pa(.035,.3,1.67,.33,BR,1,1.3,1,10);                  // lo scettro: l'asta dal basamento e il pomo (forma: schema)
-  /* il braccio sinistro: giù lungo il fianco, l'avambraccio in avanti, la mano col palmo in su che tiene il globo (dalla ricostruzione del 2024: scelta) */
-  pelle(B,f([[-.05,1.03,-.24,.07],[-.04,.92,-.29,.064],[-.02,.8,-.31,.052]]),MA,12,{sudd:3,patina:.9});
-  pelle(B,f([[-.02,.8,-.31,.05],[.1,.77,-.31,.045],[.22,.75,-.3,.036,.03]]),MA,12,{sudd:3,patina:.9});
-  pelle(B,f([[.22,.75,-.3,.016,.03],[.28,.755,-.3,.018,.042],[.32,.76,-.3,.016,.038]]),MA,12,{sudd:2,patina:.9});      // il palmo (la catena corre lungo x: il primo raggio è quello in alto)
-  for(k=0;k<4;k++){ var zd=-.3+(k-1.5)*.017; ar([.32,.762,zd],[.355,.775,zd],.008,.007,MA,5); }                   // le dita, che salgono attorno al globo
-  ar([.25,.765,-.27],[.29,.79,-.26],.01,.008,MA,5);                                                                // il pollice
-  pa(.075,.3,.84,-.3,BR,1,1,1,16);                                                                                // il globo (materia: schema)
-  /* il mantello di bronzo dorato: sul grembo (lascia fuori il ginocchio destro), sulla gamba sinistra fino al piede, fra le gambe e sulla spalla sinistra, poi dietro */
-  var pieghe=[.6,1.4,2.2,3,3.8].map(function(t){ return sol(t,.25,[0,1,0],.9,-.07); }).concat([sol(2.5,5,[1,-1.3,0],.5,.7),sol(2.5,5,[0,1,0],.5,-.25),sol(2.5,5,[-1,0,0],.6,-.1)]);      // le pieghe di traverso; il davanti che ricade oltre le ginocchia, il piano di sopra, il dietro sotto il torso
-  pelle(B,f([[.17,.55,-.28,.27,.06],[.21,.56,-.17,.32,.075],[.21,.56,-.02,.31,.075],[.17,.57,.09,.26,.075],[.13,.56,.18,.23,.068],[.11,.55,.26,.18,.05]]),BR,24,{sudd:3,patina:2.2,muscoli:pieghe});
-  var vert=[-1,-.5,0,.5,1].map(function(q){ return sol(1.5,3,[Math.cos(q),0,Math.sin(q)],.18,-.09); });
-  pelle(B,f([[.46,.6,-.14,.09,.1],[.49,.4,-.145,.11,.12],[.52,.2,-.15,.12,.13],[.54,.05,-.15,.135,.14]]),BR,18,{sudd:3,patina:2.2,muscoli:vert});      // sulla gamba sinistra, fino alla caviglia
-  pelle(B,f([[.4,.54,-.01,.06,.08],[.45,.3,0,.055,.09],[.5,.06,0,.06,.1]]),BR,12,{sudd:2,patina:2.2});           // il lembo fra le gambe
-  pelle(B,f([[.03,1.03,-.16,.05,.07],[-.05,1.1,-.2,.07,.1],[-.17,1.02,-.18,.05,.12],[-.2,.78,-.12,.04,.16],[-.21,.52,-.05,.04,.2]]),BR,12,{sudd:3,patina:2.2});      // sulla spalla sinistra e giù per la schiena
-  /* la gamba destra: ginocchio e stinco nudi */
-  pa(.07,.46,.56,.12,MA,1.05,.95,1,12);
-  pelle(B,f([[.46,.54,.12,.06,.065],[.49,.33,.13,.055,.06],[.52,.1,.14,.04,.045]]),MA,12,{sudd:3,patina:.9,muscoli:[sol(.8,.6,[-1,0,0],.6,.12)]});      // lo stinco, col polpaccio dietro
-  /* i piedi nudi (il frammento è lungo 2 m) */
-  [.14,-.15].forEach(function(z){ ar([.48,.035,z],[.74,.03,z+.005],.045,.04,MA,8,false); pa(.042,.48,.04,z,MA,1,1,1,8); pa(.03,.76,.03,z,MA,1.2,.7,1.4,8); pa(.017,.795,.03,z+(z>0?-.025:.025),MA,1.3,.9,1,6); });
+  M(.19,0,.025,.03,.7); M2(.175,1.25,-.02,.02,.35);                                                                // la fronte, le tempie
+  M2(.159,.36,.09,.006,.3); M2(.162,.44,.035,.005,.14); M(.155,0,.025,.006,.08); M2(.153,.065,-.03,.01,.018);       // l'arcata e le sopracciglia ad arco, la glabella, i solchi verticali fra le sopracciglia
+  M2(.139,.41,-.17,.015,.27); M2(.1575,.41,.075,.005,.23); M2(.1215,.41,.04,.004,.22); M2(.117,.42,.02,.006,.2);      // le orbite, la palpebra di sopra spessa che copre il globo in alto, quella di sotto, le borse
+  M(.144,0,.09,.006,.11); M(.131,0,.19,.008,.1); M(.118,0,.26,.008,.11); M(.103,0,.34,.007,.13); M(.0955,0,.08,.004,.1); M2(.0975,.13,.1,.006,.06); M2(.093,.09,-.04,.003,.04);      // il naso lungo: radice, dorso, punta, sotto la punta, le ali larghe, le narici
+  M2(.12,.85,.05,.012,.3); M2(.078,.75,.04,.02,.35); M2(.084,.3,-.035,.01,.06); M(.072,0,.035,.018,.4);            // gli zigomi, le guance piene, il solco fra naso e bocca, la bocca che sporge appena
+  M(.0765,0,.032,.004,.14); M(.084,0,-.015,.005,.035); M(.0705,0,-.05,.0018,.15); M2(.0705,.17,-.035,.004,.05); M(.0645,0,.045,.0045,.12);      // la bocca piccola, vicina al naso: labbro di sopra, filtro, la linea, gli angoli, il labbro di sotto
+  M(.056,0,-.05,.004,.22); M(.042,0,.16,.009,.24); M(.041,0,-.02,.006,.035); M2(.05,1.3,.05,.014,.3); M(.022,PI,-.25,.012,1);      // il solco sotto il labbro, il mento tondo e sporgente con la fossetta, la mascella larga, sotto la mascella
+  function gau(a,s){ return Math.exp(-a*a/(s*s)); }
+  var BHt=Object.create(BH); BHt.geo=function(g,c){ var p=g.attributes.position, co=g.attributes.color, i;      // le pieghe del volto più scure (lo sporco nei solchi del marmo): la bocca, le narici, gli angoli degli occhi, sotto il labbro
+    for(i=0;i<p.count;i++){ var x=p.getX(i), y=p.getY(i), z=p.getZ(i), f=Math.atan2(z,x), a=Math.abs(f);
+      var k=1-.32*gau(y-.0705,.002)*gau(f,.13)-.2*gau(y-.093,.003)*gau(a-.09,.03)-.3*gau(y-.139,.006)*gau(a-.2,.05)-.12*gau(y-.056,.003)*gau(f,.16)-.12*gau(y-.086,.01)*gau(a-.3,.04);
+      co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k); }
+    return BH.geo.call(this,g,c); };
+  pelle(BHt,AN,MH,38,{sudd:2,patina:1,muscoli:L});
+  var dO=new THREE.Vector3(), X1=new THREE.Vector3(1,0,0);
+  [1,-1].forEach(function(s){ var cx=.053, cy=.139, cz=s*.036, r=.028;
+    palla(BH,r,cx,cy,cz,MH,1,1,1,12);                                                                            // il globo dell'occhio, grande
+    dO.set(Math.cos(.36)*Math.cos(s*.1),Math.sin(.36),Math.cos(.36)*Math.sin(s*.1));                              // lo sguardo in alto, appena in fuori
+    [[.0115,r-.0006,.3,.8],[.0052,r+.0014,.45,.45]].forEach(function(q){ var g=new THREE.SphereGeometry(q[0],10,6).scale(q[2],1,1); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(X1,dO)));
+      g.translate(cx+dO.x*q[1],cy+dO.y*q[1],cz+dO.z*q[1]); BH.geo(g,MH.clone().multiplyScalar(q[3])); });      // l'iride incisa e la pupilla
+    palla(BH,.027,-.014,.122,s*.083,MH.clone().multiplyScalar(.97),.5,1.2,.35,8); });                              // le orecchie, scoperte
+  (function(){      /* i capelli: un guscio sopra il cranio che sotto l'attaccatura rientra nella testa; ciocche corte a virgola, la frangia in fila sulla fronte */
+    var g=new THREE.SphereGeometry(1,48,24), p=g.attributes.position, n=p.count, tin=new Float32Array(n*3), giu=new Uint8Array(n), i, Y0=AN[0][1];
+    var ATT=[[0,.196],[.55,.19],[.9,.165],[1.2,.16],[1.6,.168],[2,.12],[2.5,.075],[3.2,.068]];
+    function att(f){ f=Math.abs(f); for(var k=0;k<ATT.length-1;k++) if(f<=ATT[k+1][0]) return ATT[k][1]+(ATT[k+1][1]-ATT[k][1])*(f-ATT[k][0])/(ATT[k+1][0]-ATT[k][0]); return ATT[ATT.length-1][1]; }
+    function anello(y){ if(y>=Y0){ var q=Math.sqrt(Math.max(0,(Y0+.007-y)/.007)); return [AN[0][0],AN[0][3]*q,AN[0][4]*q]; } var t=tDi(AN,y), j=Math.min(AN.length-2,Math.floor(t)), u=t-j, A=AN[j], C=AN[j+1]; return [A[0]+(C[0]-A[0])*u,A[3]+(C[3]-A[3])*u,A[4]+(C[4]-A[4])*u]; }      // il cranio a quella quota: centro, raggi
+    for(i=0;i<n;i++){ var ny=p.getY(i), f=Math.atan2(p.getZ(i),p.getX(i)), y=Y0+.007-Math.acos(Math.max(-1,Math.min(1,ny)))/PI*.2, an=anello(y), cio=.5+.5*Math.cos(f*17+y*40+Math.sin(f*5)), fr=Math.max(0,1-Math.abs(f)/1.3), so=y-att(f);
+      var tau=(.004+.004*cio*(.5+.5*Math.cos(y*130+f*2)))*Math.min(1,.35+so/.03), k=Math.max(0,Math.min(1,(so+.004)/.008)); tau=-.012+(tau+.012)*k*k*(3-2*k); giu[i]=so<-.004?1:0;      // spessore delle ciocche, che si assottigliano verso l'attaccatura; sotto il guscio rientra
+      p.setXYZ(i,an[0]+(an[1]+tau)*Math.cos(f),y+tau*Math.max(0,(y-.2)/.055),(an[2]+tau)*Math.sin(f)); var lu=.66+.44*cio*(.6+.4*k); tin[i*3]=MH.r*lu; tin[i*3+1]=MH.g*lu; tin[i*3+2]=MH.b*lu; }
+    var id=g.index.array, nid=[]; for(i=0;i<id.length;i+=3) if(!(giu[id[i]]&&giu[id[i+1]]&&giu[id[i+2]])) nid.push(id[i],id[i+1],id[i+2]);
+    g.setIndex(nid); g.setAttribute('color',new THREE.BufferAttribute(tin,3)); g.computeVertexNormals(); BH.geo(g,MH);
+    for(i=0;i<15;i++){ var f=-1.15+2.3*i/14, y=att(f)+.005, an=anello(y), q=new THREE.SphereGeometry(1,6,4).scale(.0075,.014,.0105).rotateX(.4).rotateY(-f);      // la frangia: una fila regolare di ciocche a virgola sulla fronte, la punta in giù
+      q.translate(an[0]+(an[1]+.003)*Math.cos(f),y,(an[2]+.003)*Math.sin(f)); BH.geo(q,MH.clone().multiplyScalar(.96)); } })();
+  /* il braccio destro alzato: il gomito in fuori all'altezza della spalla, l'avambraccio in su, il pugno chiuso sull'asta sopra la testa */
+  pelle(BC,[[-.05,1.0,.16,.078,.082],[-.03,1.005,.27,.086,.08],[-.005,1.0,.38,.072,.068],[.02,.99,.47,.062,.06],[.035,1.0,.525,.058,.056],[.042,1.08,.51,.062,.056],[.05,1.21,.465,.05,.046],[.056,1.34,.425,.04,.034],[.06,1.415,.405,.037,.031]],MBd,16,{sudd:3,patina:1.2,
+    muscoli:[sol(.9,.7,[0,1,0],.8,.12),sol(2.2,.8,[.5,.85,0],.5,.1),sol(2,.9,[0,-1,0],.6,.06),sol(4.4,.35,[-.3,0,1],.6,.08),sol(5.3,.8,[.3,0,1],.6,.12)]});      // un pezzo solo dalla spalla al polso: deltoide, bicipite, tricipite, il gomito, l'avambraccio
+  pelle(BC,[[.065,1.4,.4,.048,.04],[.07,1.435,.395,.062,.055],[.075,1.48,.395,.068,.058],[.073,1.52,.395,.062,.054],[.066,1.55,.395,.045,.04]],MBd,16,{sudd:3,patina:1,
+    muscoli:[1.15,1.75,2.35,2.95].map(function(t){ return sol(t,.22,[1,0,-.3],.9,.1); }).concat([1.45,2.05,2.65].map(function(t){ return sol(t,.1,[1,0,-.3],.7,-.06); }))});      // il pugno: le quattro dita piegate attorno all'asta, coi solchi fra l'una e l'altra
+  arto(BC,[.045,1.525,.355],[.1,1.556,.377],.018,.015,MBd,8); arto(BC,[.1,1.556,.377],[.13,1.542,.395],.015,.012,MBd,8);      // il pollice sopra l'indice
+  B.cilindro(.014*S,1.74*S,.068*S,Yb+(b+.05)*S,.395*S,BR,null,10); palla(BC,.036,.068,1.81,.395,BR,1,1.25,1,12);      // lo scettro: l'asta e il pomo (forma: schema)
+  /* il braccio sinistro: il gomito al fianco, l'avambraccio in avanti, la mano col palmo in su che regge il globo */
+  var BL=rif([0,0,0],[0,0,1],[0,1,0],[-1,0,0],1);      // per le membra che piegano davanti-dietro: il riferimento di RM.pelle (l'asse x) diventa il fianco, e non è mai parallelo all'arto
+  function lat(A){ return A.map(function(q){ return [q[2],q[1],-q[0],q[3],q[4]]; }); } function ld(d){ return [d[2],d[1],-d[0]]; }
+  pelle(BL,lat([[-.05,1.0,-.16,.08,.078],[-.045,.93,-.27,.072,.075],[-.04,.84,-.3,.062,.065],[-.03,.77,-.31,.058,.058],[.05,.78,-.32,.055,.058],[.15,.795,-.33,.042,.046],[.235,.8,-.34,.032,.036]]),MBs,14,{sudd:3,patina:1,muscoli:[sol(4.3,.6,ld([0,1,0]),.6,.12)]});      // un pezzo solo dalla spalla al polso
+  var BM=rif([.232,.8,-.34],[0,1,0],[1,0,0],[0,0,-1],1);      // la mano: y lungo le dita, x il palmo in su
+  pelle(BM,[[0,0,0,.02,.028],[.003,.03,0,.024,.042],[.005,.07,0,.022,.047],[.006,.1,0,.017,.046]],MBs,14,{sudd:2,patina:.7});
+  [[-.033,.0085],[-.011,.009],[.011,.0088],[.032,.0078]].forEach(function(q){ var a=[.009,.098,q[0]], c=[.024,.138,q[0]], d=[.045,.165,q[0]*1.05], e=[.064,.177,q[0]*1.08];
+    arto(BM,a,c,q[1],q[1]*.95,MBs,6,false); arto(BM,c,d,q[1]*.95,q[1]*.88,MBs,6,false); arto(BM,d,e,q[1]*.88,q[1]*.8,MBs,6); });      // le dita che salgono attorno al globo
+  arto(BM,[.006,.025,.04],[.028,.06,.06],.012,.011,MBs,6,false); arto(BM,[.028,.06,.06],[.05,.09,.062],.011,.009,MBs,6);      // il pollice
+  palla(BC,.085,.34,.89,-.345,BR,1,1,1,16);                                                                      // il globo (materia: schema)
+  /* le gambe: coscia, ginocchio e stinco destri nudi (il polpaccio dietro, la cresta della tibia, i malleoli); la sinistra sotto il mantello */
+  pelle(BL,lat([[-.02,.52,.12,.1,.095],[.16,.53,.13,.095,.09],[.33,.535,.135,.08,.075],[.46,.53,.14,.066,.066],[.49,.43,.145,.054,.056],[.51,.32,.15,.046,.05],[.525,.22,.155,.036,.037],[.535,.16,.16,.033,.033],[.54,.12,.16,.036,.035]]),MG,14,{sudd:2,patina:1,
+    muscoli:[sol(3,.5,ld([.7,.7,0]),.5,.12),sol(4.6,.9,ld([-1,0,0]),.6,.25),sol(4.4,.8,ld([-.3,0,1]),.5,.08),sol(5.5,1.5,ld([1,0,0]),.18,.05),sol(7.8,.4,ld([0,0,1]),.4,.12),sol(7.8,.4,ld([0,0,-1]),.4,.1)]});      // un pezzo solo dall'anca alla caviglia: la rotula, il polpaccio, la tibia, i malleoli
+  pelle(BC,[[-.02,.52,-.12,.095,.1],[.16,.53,-.13,.09,.095],[.33,.535,-.135,.075,.08],[.44,.535,-.14,.062,.064]],MG,12,{sudd:2});
+  pelle(BC,[[.45,.55,-.14,.058,.058],[.44,.4,-.16,.054,.05],[.425,.25,-.18,.04,.038],[.415,.16,-.19,.033,.033],[.41,.12,-.195,.035,.036]],MG,12,{sudd:2,patina:.6});
+  /* i piedi nudi (il frammento è lungo 2 m), su un riferimento loro: y lungo il piede, x in su; il destro avanti, il sinistro un poco indietro e girato in fuori */
+  [[.5,.16,.1,1],[.37,-.2,-.28,-1]].forEach(function(q){ var c=Math.cos(q[2]), s=Math.sin(q[2]), F=rif([q[0],.05,q[1]],[0,1,0],[c,0,s],[s,0,-c],1), z=q[3];      // z: dove sta l'alluce (verso dentro)
+    pelle(F,[[.03,-.03,0,.03,.028],[.045,0,0,.045,.036],[.045,.05,0,.05,.044],[.035,.11,0,.04,.05],[.022,.16,0,.024,.053],[.015,.19,0,.016,.05]],MG,14,{sudd:2,patina:.7,muscoli:[sol(2.3,.6,[1,0,0],.6,.08)]});
+    [[.033,.2,.017,.022],[.009,.205,.0125,.019],[-.012,.198,.0115,.017],[-.029,.188,.0105,.015],[-.043,.174,.0095,.013]].forEach(function(t){ palla(F,t[2],.014,t[1],t[0]*z,MG,.8,t[3]/t[2],1,7); }); });      // le dita, l'alluce staccato
+  /* il mantello di bronzo dorato: sulla spalla sinistra e giù per il fianco, il rotolo in vita, il grembo con la gamba sinistra fino alla caviglia e la caduta di pieghe
+     fra le ginocchia, il lembo fuori dalla coscia destra, la schiena. Pieghe e orli dalla copia del 2024 */
+  telo(BC,22,16,function(u,v){ var ph=(-25+240*u)*PI/180, k=Math.min(1,v/.18), cap=Math.sqrt(k*(2-k)), f=onde(u+.05*v,[[9,1,.3],[5,.7,1.8],[15,.3,.9]]), r=1+.17*f*(.15+v);
+    return [-.045+(.05+.085*cap)*(1+.15*v)*r*Math.cos(ph), 1.1-.5*v+.03*(1-cap), -.2-(.05+.085*cap)*(1+.18*v)*r*Math.sin(ph), luce(f,1)]; },BR);      // sulla spalla e giù per il fianco sinistro
+  pelle(BC,[[-.14,.63,-.2,.05,.045],[-.02,.62,-.215,.055,.05],[.1,.6,-.12,.06,.05],[.135,.6,.02,.055,.05],[.09,.61,.15,.05,.045],[-.02,.62,.21,.045,.04],[-.13,.63,.19,.035,.03]],BR,16,{sudd:3,patina:2.2,
+    muscoli:[[.6,[0,1,.3],.14],[1.4,[.7,-.5,0],-.16],[2.1,[0,1,-.4],.15],[2.8,[.6,.6,0],-.14],[3.6,[0,-1,.5],.13],[4.5,[.5,.8,0],-.15],[5.3,[0,1,0],.12]].map(function(q){ return sol(q[0],.3,q[1],.7,q[2]); })});      // il rotolo in vita, attorcigliato
+  telo(BC,28,26,function(u,v){      // il grembo: dalla vita alle ginocchia, poi giù fino ai piedi; il lato destro si ritira e lascia fuori il ginocchio destro
+    var z=-.31+.4*u-.07*u*Math.min(1,Math.max(0,(v-.25)/.25)), lg=Math.exp(-Math.pow((z+.13)/.1,2)), rg=Math.exp(-Math.pow((z-.12)/.09,2)), co=Math.max(lg,rg);
+    var yt=.585+.06*co-.12*Math.pow(Math.max(0,-z-.2)/.11,2), xk=.44+.05*lg, yb=.075+.1*Math.max(0,z+.02)/.1+.03*Math.exp(-Math.pow((z+.19)/.05,2)),      // l'orlo: più giù fra le gambe, alla caviglia sulla gamba sinistra, corto a destra
+      xb=.4+.06*Math.exp(-Math.pow((z+.18)/.07,2))-.05*Math.exp(-Math.pow((z+.03)/.05,2))+.06*Math.max(0,z)/.1-.18*Math.pow(Math.max(0,-.24-z)/.07,2), x, y, nx, ny;      // in basso il telo segue lo stinco sinistro e rientra fra le gambe
+    var f=onde(u+.12*v,[[5,1,0],[9,.6,1.3],[3,.8,2.2],[14,.25,.7]]), a=.008+.035*v*v+.01*v;
+    if(v<.45){ var w=v/.45; x=-.1+(xk+.04-(-.1))*w; y=yt-.02*w; nx=0; ny=1; }
+    else if(v<.56){ var th=(v-.45)/.11*PI/2; x=xk+.04+.07*Math.sin(th); y=yt-.02-.07*(1-Math.cos(th)); nx=Math.sin(th); ny=Math.cos(th); }
+    else { var w2=(v-.56)/.44; x=xk+.11+(xb-xk-.11)*w2; y=yt-.09+(yb-(yt-.09))*w2+.012*onde(u,[[11,1,.4]])*w2*w2; nx=1; ny=0; }
+    return [x+nx*a*f, y+ny*a*f, z, luce(f,1)*(1-.12*v)]; },BR);
+  telo(BC,16,16,function(u,v){ var f=onde(u+.08*v,[[4,1,.5],[7,.5,2],[11,.25,1]]), e=Math.sin(u*PI);      // il lembo che scende fuori dalla coscia destra
+    return [-.16+.5*u, .6-.46*v*(.72+.28*e)+.01*f*v, .225+.025*v+.035*f*(.25+v), luce(f,1)]; },BR);
+  telo(BC,12,10,function(u,v){ var f=onde(u,[[5,1,.7],[9,.4,2]]), yt=1.0-.3*u;      // dietro: dalla spalla sinistra al fianco destro, giù sul sedile
+    return [-.205-.03*v+.012*f*v, yt-(yt-.47)*v, -.2+.38*u, luce(f,1)]; },BR);
 }
 /* La Pigna di bronzo (27 novembre 2026; l'utente: «Anche la pigna»). Musei Vaticani (pagina del restauro del 2020): fatta fra il I e il II secolo d.C. da Publius Cincius Salvius,
    «doveva ornare un monumento pubblico della Roma antica, forse nel Campo Marzio»; alta quasi 4 m (en.wikipedia, «Fontana della Pigna», dalla pagina storica del Vaticano), un
