@@ -46,7 +46,7 @@ export function protagonisti() {
 // Chiave della persona per nome in tabella (eccezioni per anno|nome); due chiavi per le righe doppie
 const OMONIMI = { '468|Leone I': 'leone1imp' };
 export const PERSONE = {
-  'Severo Alessandro': ['Severus Alexander'], 'Giulia Mamea': ['Julia Avita Mamaea'], 'Massimino il Trace': ['Maximinus Thrax'],
+  'Alessandro Severo': ['Severus Alexander'], 'Giulia Mamea': ['Julia Avita Mamaea'], 'Massimino il Trace': ['Maximinus Thrax'],
   'Decio': ['Decius'], 'Cniva': ['Cniva'], 'Cipriano': ['Cyprian'],
   'Valeriano': ['Valerian (emperor)'], 'Shapur I': ['Shapur I'], 'Postumo': ['Postumus'],
   'Aureliano': ['Aurelian'], 'Zenobia': ['Zenobia'], 'Tetrico': ['Tetricus I'],

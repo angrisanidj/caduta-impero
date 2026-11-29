@@ -5,7 +5,7 @@
 // dove non ho letto la descrizione completa lo dice «verificato:false».
 export const SCELTE = {
   // 235
-  'Severo Alessandro': { file: '0 Alexandre Sévère - MR 408 - Louvre (1b).JPG', oggetto: 'busto in marmo, 222-235, Louvre (MR 408)', coevo: 'si' },
+  'Alessandro Severo': { file: '0 Alexandre Sévère - MR 408 - Louvre (1b).JPG', oggetto: 'busto in marmo, 222-235, Louvre (MR 408)', coevo: 'si' },
   'Giulia Mamea': { file: 'Denarius-Julia Mamea-RIC 0335.jpg', autore: 'Classical Numismatic Group, Inc. (cngcoins.com)', oggetto: 'denaro di Giulia Mamea (RIC 335), 222-235', coevo: 'si',
     alt: [{ file: 'Julia Avita Mamaea Louvre Ma3552.jpg', oggetto: 'busto in marmo, Louvre (Ma 3552): identificazione da controllare sulla scheda del museo' }],
     nota: 'L\'immagine di Wikidata («Julia mammea01 pushkin») è un calco del Museo Puškin (Commons ha la categoria «Casting of Bust of Julia Mamea in the Pushkin Museum»): scartata.' },

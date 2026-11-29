@@ -123,8 +123,8 @@ function nomeTetraA(x,y){      // il nome di un tetrarca sotto il dito, con un m
   return null;
 }
 /* la parte di ciascuno con le parole delle fonti lette (src/mappa/genera.mjs, TETRARCHIA): Aurelio Vittore 39, 30; la Hispania solo in Lattanzio 8, 3; la Britannia ripresa nel 296 (Eutropio IX 22) */
-var PARTE={costanzo:'le Gallie al di là delle Alpi (Aurelio Vittore)', massimiano:'Italia e Africa (Aurelio Vittore); la Hispania, più chiara, gliela dà Lattanzio ma è discussa',
-  galerio:'l’Illirico fino allo stretto del Ponto (Aurelio Vittore); la Tracia, più chiara, è discussa', diocleziano:'tutto il resto, cioè l’Oriente (Aurelio Vittore)'};
+var PARTE={costanzo:'le Gallie al di là delle Alpi (Aurelio Vittore)', massimiano:'Italia e Africa (Aurelio Vittore). La Hispania è più chiara perché non è sicuro chi la comandasse: Lattanzio, il solo contemporaneo che la nomina, la dà a Massimiano; alcune ricostruzioni moderne la mettono con Costanzo',
+  galerio:'l’Illirico fino allo stretto del Ponto (Aurelio Vittore). La Tracia è più chiara perché non è sicuro chi la comandasse: è di Galerio se le parole di Vittore valgono alla lettera; alcune ricostruzioni moderne la mettono con Diocleziano',      /* 29 novembre 2026, l'utente: «Perché l'Hispania si vede colorata in modo diverso…? Chi la controllava?»: la riga lo dice per esteso (fonti in src/mappa/genera.mjs, TETRARCHIA) */ diocleziano:'tutto il resto, cioè l’Oriente (Aurelio Vittore)'};
 function britanniaDiCostanzo(){ return fuocoT==='costanzo' && annoVisto>=296; }
 function scriviNotaTetra(){
   if(!notaT) return; var n=fuocoT && G.tetrarchia.nomi.filter(function(q){ return q[4]===fuocoT; })[0];
