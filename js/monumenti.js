@@ -124,7 +124,9 @@ function circo(B,L,W,h,spina){                           // circo o stadio: grad
   B.fornici(est,.15,h*.36,.5,1,false).fornici(est,h*.56,h*.28,.4,1,false).aperture(-L/2,-W/2+1,-L/2,W/2-1,12,.15,h*.4);
   if(spina){
     B.scatola(L*.56,.4,.8,-1,.12,0,P.travertino);      // la spina; l'obelisco di Augusto che stava nel mezzo (oggi in piazza del Popolo) è una voce a sé dal 27 novembre 2026 (obeliscoflaminio)
-    [-1,1].forEach(function(s2){ B.colonne(-1+s2*L*.12-.4,0,-1+s2*L*.12+.4,0,2,.9,.05,.52).scatola(1,.08,.2,-1+s2*L*.12,1.42,0,P.marmo); B.cilindro(.5,.12,-1+s2*L*.2,.52,0,P.acqua,null,10); });      // i contagiri (le uova e i delfini) e le vasche
+    [-1,1].forEach(function(s2){ B.colonne(-1+s2*L*.12-.4,0,-1+s2*L*.12+.4,0,2,.9,.05,.52).scatola(1,.08,.2,-1+s2*L*.12,1.42,0,P.marmo);      // i contagiri (le uova e i delfini)
+      var cx=-1+s2*L*.2, e1=RM.ellisse(.5,.5,10).map(function(p){ return [cx+p[0],p[1]]; }), e2=RM.ellisse(.45,.45,10).map(function(p){ return [cx+p[0],p[1]]; });
+      B.striscia(e1,.52,e1,.64,P.marmo).striscia(e1,.64,e2,.64,P.marmo).striscia(e2,.64,e2,.56,P.marmo).cilindro(.45,.04,cx,.52,0,P.marmo,null,10); });      // le vasche (29 novembre 2026): orlo e fondo di marmo; l'acqua è una voce a sé, vaschecirco, perché dal 537 sono asciutte
     [-1,1].forEach(function(s){ for(var k=0;k<3;k++) B.cono(.16,.8,-1+s*(L*.28+.6),.12,(k-1)*.36,P.oro,8); });
     B.scatola(4,h+1,1.6,-4,0,-W/2+.2,P.marmo).falde(4,.7,1.8,-4,h+1,-W/2+.2,P.coppi);          // pulvinar, lato del Palatino
   }
@@ -1167,6 +1169,12 @@ var M=[
  /* Dopo le ultime corse (550) la valle non è più drenata: la pista diventa un velo di fango e pozze. Che il circo si interrasse è certo («gradually buried under waterlogged alluvial soil»,
     en.wikipedia «Circus Maximus»: oggi la pista sta circa 6 m sotto il suolo; nel 1587 gli obelischi erano a circa 7 m, Platner e Ashby). Quanto deposito ci fosse nell'852 non lo sappiamo:
     per questo il suolo non si alza, si bagna soltanto. Forma e posizione delle pozze sono di fantasia. */
+ /* L'acqua delle vasche sulla spina (29 novembre 2026): «basins of water on the spina» (Platner e Ashby, Circus Maximus). Prima stava nella maglia del circo e restava anche dopo
+    il 537; ora è un pezzo con la sua storia (js/dati.js): c'è finché arrivano gli acquedotti, come la Meta Sudans, poi le vasche restano asciutte. Numero, forma rotonda, misura
+    (10 m) e quota dell'acqua sono uno schema, detto nella scheda del circo. */
+ {id:'vaschecirco', x:0,z:71, ry:-.651, come:'circo', fa:function(B){
+    [-1,1].forEach(function(s2){ B.cilindro(.45,.04,-1+s2*62*.2,.56,0,P.acqua,null,10); });      // stesso centro delle vasche di circo(B,62,…): l'acqua fra il fondo (0,56) e 0,60, sotto l'orlo (0,64)
+ }},
  {id:'fangocirco', x:0,z:71, ry:-.651, come:'circo', fa:function(B){
     var FANGO=RM.col(0x8a7656), L=62, w=8.3, p=RM.stadio(L-(14-w),w,26,14), asse=p.map(function(q){ return [Math.max(-L/2+4,Math.min(L/2-7,q[0])),0]; }), rnd=RM.casuale(550), k;
     B.striscia(p,.135,asse,.135,FANGO);
@@ -1686,7 +1694,7 @@ var M=[
     teatroVero(B,{r:6.3, archi:40, ordini:[[.05,1.1,.76],[1.1,2.2,.72]], rorc:1.9, scena:[9,1,2.2], frons:4, nc:22});
  }},
  {id:'domiziano', nome:'Stadio di Domiziano', x:-101,z:-74, ry:PI/2, lunga:[28,7.5], fa:function(B){ stadio(B,27.5,10.6,1.9); }},      // circa 275 x 106 m, la curva a nord: è piazza Navona. Ordini di arcate e altezza della facciata sono ricostruiti
- {id:'traiano', nome:'Terme di Traiano', x:97.4,z:3.7, ry:-.524, zone:[[0,0,[12,12.5],3.5],[0,17,2.4,1.5]], fa:function(B){ termeTraiano(B);      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby). Posizione: il centro della relazione OpenStreetMap 13162787 «Thermae Traianae» (Nominatim, 23 novembre 2026); prima stava circa 95 m più a ovest */
+ {id:'traiano', nome:'Terme di Traiano', x:97.4,z:3.7, ry:-.524, zone:[[0,0,[12,12.5],3.5],[0,17,2.4,1.5]], libere:[[0,0,[12,12.5],4.4]], fa:function(B){ termeTraiano(B);      /* libere (29 novembre 2026): due case toccavano con un angolo il muro della piattaforma, a nord davanti al corpo e a est; ora il centro di una casa resta a 6,8 unità dal rettangolo, circa 3 oltre il muro */      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby). Posizione: il centro della relazione OpenStreetMap 13162787 «Thermae Traianae» (Nominatim, 23 novembre 2026); prima stava circa 95 m più a ovest */
     /* La terrazza (25 novembre 2026): le terme stanno su un piano artificiale, fondato dentro le sale della domus Aurea riempite («This exedra was built over part of the domus Aurea»,
        muri aggiunti «to provide sufficiently strong foundations», Platner e Ashby, Thermae Traiani). Verso la valle del Colosseo (+z) il piano sta circa 35 m sopra il terreno: lì e sugli
        altri lati dove il colle scende si vedono muri di mattoni. Prima la zona sfumava su 70 m e la terrazza stava su un cumulo, staccata da terra fino a 15 m. Forma dei muri: una resa. */
@@ -1908,7 +1916,7 @@ var M=[
       [-.9,-.7,.7,.9].forEach(function(x){ disco(B,.085,.02,x,.98,z,ry,P.travertino); });                                                         // i tondi
       B.scatola(.5,.1,.02,-.8,1.16,z,P.travertino).scatola(.5,.1,.02,.8,1.16,z,P.travertino); });                                                 // il fregio basso sopra i fornici laterali
  }},
- {id:'termecostantino', nome:'Terme di Costantino', x:21.5,z:-65.9, ry:-.2, sc:.45, zone:[[0,.33,[2,2.9],2.8]], fa:function(B){      // senza peribolo: il corpo occupa tutto lo spazio fra le strade, davanti si apre un'area chiusa a nord da una linea curva (Platner). Misure schematiche
+ {id:'termecostantino', nome:'Terme di Costantino', x:21.5,z:-65.9, ry:-.2, sc:.45, zone:[[0,.33,[2,2.9],2.8]], libere:[[0,.33,[2,2.9],3.4]], fa:function(B){      /* libere (29 novembre 2026): una casa a nord toccava con un angolo il piano murato; ora il centro di una casa resta circa 3 unità oltre il muro */      // senza peribolo: il corpo occupa tutto lo spazio fra le strade, davanti si apre un'area chiusa a nord da una linea curva (Platner). Misure schematiche
     /* «Because the baths were built on a side-hill, it was necessary to make an artificial level» (Platner e Ashby, Thermae Constantinianae, letta il 25 novembre 2026): qui un piano
        murato che scende fino al pendio a est e a sud; prima la zona sfumava su 70 m e le terme stavano su un cumulo. La scala che dal lato ovest scendeva verso il Campo Marzio
        («a magnificent flight of steps») non c'è: nel modello il lato ovest sta alla quota della cima del colle. Le misure del piano sono quelle dell'edificio (qui si conta in unità
@@ -2943,7 +2951,10 @@ function horti(B,k){
       var len=(R-1.3)*6.283/n+.05, hgt=cad+.45, yb=hS(xo,zo)-Y0-.25;
       B.dentro(xm-H[0],yb,zm-H[1],-a-PI/2,function(B){ arcato(B,len,hgt,.4,0,0,0,P.tufo,hgt>1.3?2:1,2); }); }
     var tr=RM.ll(41.9060,12.4832), tx=tr.x!=null?tr.x:tr[0], tz=tr.z!=null?tr.z:tr[1], dl=Math.hypot(tx-H[0],tz-H[1]);
-    var em=null; if((p=em=postoH(H[0]+(tx-H[0])/dl*(R-3.2),H[1]+(tz-H[1])/dl*(R-3.2),1.6,H))) luogo(B,H[0],H[1],p[0],p[1],-PI/2,1.4,function(B){      // l'emiciclo, aperto a ovest (verso +z locale), con le rampe
+    /* 29 novembre 2026: l'emiciclo stava a R-3,2 dal centro, a metà sul pendio: luogo() lo posa sul punto più basso dell'impronta e il fianco verso il pianoro restava
+       sepolto fino a 24 m sotto il terreno (src/prove/difetti-28nov/piani.js). Ora sta a R-6, sul pianoro, circa 20 m prima che il terreno cominci a scendere verso la
+       Trinità, sempre aperto a ovest con le rampe; il posto esatto resta uno schema. Prova a 235, 412, 800: nessun punto sepolto */
+    var em=null; if((p=em=postoH(H[0]+(tx-H[0])/dl*(R-6),H[1]+(tz-H[1])/dl*(R-6),1.6,H))) luogo(B,H[0],H[1],p[0],p[1],-PI/2,1.4,function(B){      // l'emiciclo, aperto a ovest (verso +z locale), con le rampe
       var arc=[]; for(var q=0;q<=12;q++){ var t2=PI*q/12; arc.push([1.3*Math.cos(t2),-1.3*Math.sin(t2)]); }
       B.striscia(arc,-.2,arc,.6,P.tufo,false).striscia(arc,.6,arc.map(function(c){ return [c[0]*.88,c[1]*.88]; }),.6,P.marmo,false);
       for(var g=0;g<4;g++) B.scatola(2.4-g*.2,.42-g*.12,.32,0,-.3,.25+g*.32,P.travertino); });
@@ -3054,7 +3065,7 @@ var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta
    Prova a tappeto con raggi dall'alto su tutti i monumenti negli anni 235, 412 e 800 (src/prove/difetti-28nov/piani.js): il terreno disegnato usciva sopra la superficie più alta
    del monumento in undici voci (la Castra rasa solo nell'800). Qui un rettangolo per ognuna, [x0, x1, z0, z1, quota]: il rettangolo dei punti trovati allargato di 6 m, la quota del piano più basso trovato
    lì meno 40 cm. Vale anche per i monumenti che seguono il pendio (Castra, circo Variano, horti), che non hanno una quota propria. Fra parentesi, quanto usciva.
-   Non c'è il punto degli horti Acilii (8 m, un punto solo): abbassare il pendio lì farebbe una buca di 60 m nel fianco del Pincio. Se un monumento cambia quota o pianta,
+   Non c'è il punto degli horti Acilii: abbassare il pendio lì farebbe una buca di 60 m nel fianco del Pincio; era l'emiciclo posato a metà sul pendio, e dal 29 novembre 2026 sta sul pianoro (horti()). Se un monumento cambia quota o pianta,
    questi numeri vanno rifatti con la prova */
 var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16], testaccio:[-89.5,-75.3,171.2,197.4,.03], castrapretorio:[177.3,190.5,-176.2,-159.0,7.69],      // tito 3,7 m; venere 3,1; testaccio 2,3; castra 1,8
   argentina:[-73.2,-69.0,-36.3,-28.1,1.57], iseo:[-48.2,-47.0,-73.2,-68.0,2.18], saepta:[-60.1,-55.9,-73.1,-51.9,1.99], sessoriano:[267.3,293.5,45.9,55.1,6.05], hortisallustiani:[71.5,79.7,-161.5,-154.3,9.21], castrapretoriorasa:[159.4,160.6,-162.2,-161.0,8.54]};      // castra rasi (dal 313) 0,6; argentina 1,6; iseo 0,8; saepta 1,6; circo Variano 1,6; horti Sallustiani 1,3
@@ -3066,6 +3077,9 @@ M.forEach(function(o){
   (o.zone||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:h,dal:dal};
     if(q[3]!=null) z.t=q[3];                                                                     // [x, z, raggio, sfumatura]: la sfumatura sottile per le piattaforme murate (RM.h in js/base.js)
     if(q[2] instanceof Array){ var gz=(o.ry||0)+(q[4]||0); z.r=0; z.a=q[2][0]; z.b=q[2][1]; z.c=Math.cos(gz); z.s=Math.sin(gz); z.R=Math.hypot(z.a,z.b); }      // [x, z, [mezza larghezza, mezza profondità], sfumatura, rotazione in più]: un rettangolo girato col monumento
+    RM.zone.push(z); });
+  (o.libere||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:null,dal:dal}; if(q[3]!=null) z.t=q[3];      // 29 novembre 2026: zone senza case che non spianano il terreno (h nullo: RM.h le salta); stessa forma delle zone. Servono dove le case, girate, toccano con un angolo il muro della piattaforma: libero() di js/citta.js tiene il centro della casa a 2,4 unità dal bordo, meno della mezza diagonale di una casa (fino a 3,75)
+    if(q[2] instanceof Array){ var gz=(o.ry||0)+(q[4]||0); z.r=0; z.a=q[2][0]; z.b=q[2][1]; z.c=Math.cos(gz); z.s=Math.sin(gz); z.R=Math.hypot(z.a,z.b); }
     RM.zone.push(z); });
   if(o.lunga){ var n=Math.ceil(o.lunga[0]/o.lunga[1]); for(var i=0;i<n;i++){ var p=globale(o,((i+.5)/n-.5)*o.lunga[0],0); RM.zone.push({x:p[0],z:p[1],r:o.lunga[1],h:h}); } }
   var fe=o.fermo||FERMI_TAB[o.id], hf=o.come?(M.filter(function(p){ return p.id===o.come; })[0]||{}).quota:h;      // i pezzi con come poggiano sul piano del complesso

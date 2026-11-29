@@ -146,7 +146,7 @@ async function vai(casi,r,s){
     if(c.durata){ for(var q=0;q<30 && !stop;q++){ RM.ritmo30=q>=18; r.textContent='800 fermo, '+(q*10)+' secondi su 300'; s.textContent=q<18?'a ritmo libero':'a 30 fotogrammi al secondo';
         var u=await misura(10000); u.caso=c.n; u.k='durata'; u.passo=(q<18?'ritmo libero':'30 al secondo')+', da '+(q*10)+' a '+(q*10+10)+' s'; esiti.push(u); }
       RM.ritmo30=RITMO0; continue; }
-    for(var j=0;j<PASSI.length && !stop;j++){ var P=PASSI[j]; if(P.k==='fusi' && !(RM.fluido && RM.fluido.fusi)) continue; r.textContent=c.n+' ('+(j+1)+' di '+PASSI.length+')'; s.textContent=P.n;
+    for(var j=0;j<PASSI.length && !stop;j++){ var P=PASSI[j]; r.textContent=c.n+' ('+(j+1)+' di '+PASSI.length+')'; s.textContent=P.n;
       var e=await passo(c,P); e.caso=c.n; e.passo=P.n; e.k=P.k; esiti.push(e); } }
   gira=false; nascondi=[]; ombreFerme=false; finisci=false; RM.senzaGiro=false; fine(); }
 function testo(){ var cv=R.domElement, e=gl.getExtension('WEBGL_debug_renderer_info'), sg=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'?';

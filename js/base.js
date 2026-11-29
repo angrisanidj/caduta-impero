@@ -835,7 +835,7 @@ function magliaFiume(){
 /* Le strade in un disegno solo (28 novembre 2026, notte; l'utente: «rendere più fluido tutto dal cell»). Erano un nastro per strada, ventisette disegni nella vista d'insieme,
    tutti con lo stesso materiale, fermi all'origine: three li disegnava uno dopo l'altro nell'ordine in cui erano nati (stesso materiale, stessa distanza). Qui i nastri si
    cuciono in una geometria sola nello stesso ordine: i triangoli arrivano alla scheda grafica nella stessa sequenza, quindi dove due strade si sovrappongono (gli incroci)
-   vince la stessa. Da vicino si disegnano anche i tratti fuori dall'inquadratura (pochi triangoli, che la scheda scarta). ?strade1=1 lascia i nastri separati. */
+   vince la stessa. Da vicino si disegnano anche i tratti fuori dall'inquadratura (pochi triangoli, che la scheda scarta). */
 function unisciStrade(pezzi){
   var nV=0, nI=0, chiavi=null, ok=pezzi.length>1;
   pezzi.forEach(function(m){ var g=m.geometry, k=Object.keys(g.attributes).sort().join(','); if(chiavi===null) chiavi=k; if(k!==chiavi || !g.index || m.material!==pezzi[0].material || m.parent!==scene || m.position.lengthSq()!==0 || m.quaternion.w!==1 || m.scale.x!==1 || m.scale.y!==1 || m.scale.z!==1) ok=false; nV+=g.attributes.position.count; nI+=g.index?g.index.count:0; });
@@ -893,12 +893,13 @@ RM.posa=function(){
      (src/testi/vita-roma-fonti.md, «Strade e rovine»: porta di San Pietro, Flaminia «per porticum usque columna Antonini», Numentana e Salaria, Tiburtina fino alla Suburra,
      Prenestina, Aurelia, Appia, «uia Lateranense», «uico longo», «uico patricii», «in uia latina intus in ciuitate»), più il Percorso del pellegrino (ITINERARIO di js/dati.js)
      dovunque passi. Indici di RM_TOPO.strade: 0 Flaminia e via Lata, 1 Appia, 2 Ostiense, 3 Aurelia, 4 Tiburtina, 5 Prenestina, 6 Alta Semita e Nomentana, 7 via di San Pietro,
-     8 vico Longo, 9 Latina, 12 Salaria, 13 la via del Laterano, 14 la via Sacra, 15 vico Patrizio. Le vie brevi del centro, la Portuense (10) e la via fra Trastevere e il Borgo (11) non sono nominate: si guastano con le case. */
-  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];
+     8 vico Longo, 9 Latina, 12 Salaria, 13 la via del Laterano, 14 la via Sacra, 15 vico Patrizio, 33 l'Argileto dal Foro al foro di Nerva (29 novembre 2026: è il primo tratto
+     della stessa via della 4, che lo continua dall'arco a est del tempio di Minerva; prima si guastava con le case e il lastricato si staccava a metà). Le vie brevi del centro, la Portuense (10) e la via fra Trastevere e il Borgo (11) non sono nominate: si guastano con le case. */
+  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];
   PEL=PEL.map(function(q){ return RM.ll(q[0],q[1]); });
   function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
   var pezzi=RM.STRADE.map(function(s,i){ return RM.nastro(fitta(s),TOPO.stradeLarghe[i],matStrada,.1,null,tenuta(i)); });
-  if(!/[?&]strade1=1/.test(location.search)) unisciStrade(pezzi);
+  unisciStrade(pezzi);
   if(FIUME_VAR){ RM.curvaFiume=new THREE.CatmullRomCurve3(RM.FIUME.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35); magliaFiume(); }      // la stessa curva che RM.nastro faceva per il fiume
   else RM.curvaFiume=RM.nastro(RM.FIUME,5.6,RM.matFiume,0,-.5).userData.curva;
 };
@@ -1546,9 +1547,9 @@ RM.riquadri=(function(){
    Sul banco da telefono un fotogramma faceva da 17 a 45 disegni che non disegnano nulla: maglie a istanze con zero istanze (i pacchi delle case di un tipo che in
    quell'anno non c'è, le figure ferme) e geometrie vuote. three le prepara lo stesso (programma, uniformi, attributi: per le maglie a istanze tutti, a ogni disegno) e
    poi disegna zero triangoli. Qui, prima di ogni disegno della scena, si nascondono per quel disegno e si rimettono subito dopo: lo schermo non cambia (non avevano nulla
-   da mostrare né ombre da gettare). Non durante RM.prepara, che le disegna apposta per preparare i programmi. ?vuoti=1 lo spegne (per le prove). */
+   da mostrare né ombre da gettare). Non durante RM.prepara, che le disegna apposta per preparare i programmi. RM.fluido.vuoti=false lo spegne a pagina aperta (per le prove). */
 var preparando=false;
-RM.fluido={vuoti:!/[?&]vuoti=1/.test(location.search), istanze:!/[?&]istanze=1/.test(location.search), matrici:!/[?&]matrici=1/.test(location.search), comune:!/[?&]comune=1/.test(location.search)};      // i tre interruttori di questo blocco, anche a pagina aperta (per le prove prima e dopo nella stessa pagina)
+RM.fluido={vuoti:true, istanze:true, matrici:true, comune:true};      // gli interruttori di questo blocco e dei seguenti, a pagina aperta (per le prove prima e dopo nella stessa pagina: li usa js/prova-cause.js); i parametri d'indirizzo di prova sono tolti dal 29 novembre 2026
 (function(){
   var cand=[], giro=0, nascoste=[];
   function nVert(g){ return g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0); }
@@ -1571,8 +1572,8 @@ RM.fluido={vuoti:!/[?&]vuoti=1/.test(location.search), istanze:!/[?&]istanze=1/.
    lo shader muove: zampe, braccia, piante che crescono) e three la scarta da sé quando è tutta fuori: dall'inquadratura nel disegno, dal riquadro della luce nella mappa
    delle ombre. Ciò che si vede non cambia. Le maglie grandi che cambiano (le case nel viaggio fra due tappe) restano come prima finché non stanno ferme; quelle con poche
    istanze (le figure vicine, le barche) hanno la sfera rifatta a ogni disegno; le copie dei riquadri hanno già
-   le loro sfere; le geometrie usate da più maglie restano fuori. Fuori dal disegno la geometria ha di nuovo la sua sfera (per i raggi dei clic). ?scarta=1 lo spegne. */
-RM.fluido.scarta=!/[?&]scarta=1/.test(location.search);
+   le loro sfere; le geometrie usate da più maglie restano fuori. Fuori dal disegno la geometria ha di nuovo la sua sfera (per i raggi dei clic). RM.fluido.scarta=false lo spegne a pagina aperta. */
+RM.fluido.scarta=true;
 (function(){
   var QUIETE=8, cand=[], giro=0, stato=new WeakMap(), scambi=[];
   function sferaBase(g){ var p=g.attributes.position, s=g.__sfB; if(s && s.__p===p && s.__v===p.version) return s;
@@ -1613,7 +1614,7 @@ RM.fluido.scarta=!/[?&]scarta=1/.test(location.search);
    USE_INSTANCING scritto nelle sue definizioni invece che dato da three (una «variante» che eredita tutto dal materiale vero: uniformi, colori, versione, onBeforeCompile).
    Lo shader è lo stesso, riga per riga, e anche l'ordine dei disegni (la lista di three porta il materiale vero): lo schermo non cambia. three rifà gli attributi solo
    quando cambiano (geometria, attributi, matrici delle istanze). Solo con WebGL2; i materiali ShaderMaterial e quelli col colore delle istanze ma senza colori dei
-   vertici restano come prima. ?istanze=1 lo spegne (per le prove). */
+   vertici restano come prima. RM.fluido.istanze=false lo spegne a pagina aperta (per le prove). */
 if(renderer.capabilities.isWebGL2) (function(){
   var ORIG=renderer.renderBufferDirect, GEMELLE=new WeakMap(), VAR=[new WeakMap(),new WeakMap()];
   function gemella(o,g){ var p=GEMELLE.get(o), a=g.attributes, k, n=0;
@@ -1662,7 +1663,7 @@ if(renderer.capabilities.isWebGL2) (function(){
 /* Le matrici: three a ogni disegno ricompone la matrice di ogni oggetto (1.200 nella città) da posizione, rotazione e scala, e la moltiplica per quella del genitore, anche
    se nulla si è mosso (sul banco a 4x da 0,8 a 1,9 millesimi a disegno). Qui la stessa regola di three (Object3D.updateMatrixWorld), ma la matrice si ricompone solo
    quando posizione, rotazione o scala sono cambiate da quella di prima, e quindi il mondo si rifà solo dove serve: i numeri sono gli stessi. Chi ha un updateMatrixWorld
-   suo (le camere) lo usa. ?matrici=1 lo spegne. */
+   suo (le camere) lo usa. RM.fluido.matrici=false lo spegne a pagina aperta. */
 (function(){
   var PROTO=THREE.Object3D.prototype.updateMatrixWorld;
   function passo(o,force){

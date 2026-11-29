@@ -461,7 +461,7 @@ window.addEventListener('hashchange',function(){ var i=tappaDaIndirizzo(location
   var mo=(RM.MONUMENTI||[]).filter(function(x){ return x.id===id; })[0], x=mo?mo.x:parseFloat(cerca('x')), z=mo?mo.z:parseFloat(cerca('z')); if(isNaN(x)||isNaN(z)) return;
   var d=parseFloat(cerca('dist'))||40, dir={n:[0,-1],s:[0,1],e:[1,0],o:[-1,0],so:[-.6,.8],se:[.6,.8],no:[-.6,-.8],ne:[.6,-.8]}[cerca('da')||'so']||[-.6,.8], a=parseFloat(cerca('anno'));
   setTimeout(function(){ grande(true); if(!isNaN(a)){ anno=meta=a; applica(true); } var tp=document.querySelector('.tempo'); if(tp) tp.style.display='none';
-    RM.renderer.domElement.dispatchEvent(new Event('pointerdown'));      // ferma il volo d'apertura: qui la camera va messa subito al suo posto
+    RM.renderer.domElement.dispatchEvent(new Event('pointerdown')); window.dispatchEvent(new Event('pointerup'));      // ferma il volo d'apertura: qui la camera va messa subito al suo posto; il «pointerup» (ascoltato su window in js/base.js, come in js/prova-qualita.js) spegne il segnale «dito giù», se no il dondolio non riparte
     var q=RM.h(x,z)+1; RM.controlli.target.set(x,q,z); RM.camera.position.set(x+dir[0]*d*.82,q+d*.56,z+dir[1]*d*.82); RM.controlli.update(); },400);
 })();
 [].forEach.call(document.querySelectorAll('.menu a'),function(a){ a.addEventListener('click',function(e){ var el=document.getElementById(a.getAttribute('href').slice(1)); if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); } }); });
