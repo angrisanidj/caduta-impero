@@ -245,7 +245,7 @@ Le cinque C che chi guarda la pagina nota di più: 25 (il 552 che non aspetta la
 29. (116) Marco Aurelio a piazza Colonna e la Pigna nell'Iseo, come ipotesi dichiarate: vanno bene?
 30. (122, 134, 147) La patina e i restauri (quote e anni scelti da noi dentro i pontificati) vanno bene così?
 31. (147) Santa Prassede e Santa Cecilia rifatte da Pasquale I: le chiese minori ora lo mostrano dall'820; la riga di `CHIESE` (490 e 450) va lasciata com'è?
-32. (150) Le mura di Aureliano più rosse anche nel 235 e nel 300: sì o no? (`?mura=prima` mostra il colore vecchio.)
+32. (150) Le mura di Aureliano più rosse anche nel 235 e nel 300: sì o no? (`?mura=prima` mostra il colore vecchio.) — Decisa sulle fonti il 29 novembre: no. Le fotografie dei tratti antichi danno un fulvo aranciato (tinta 24-33 gradi); le cinque tinte ora stanno attorno al mattone di prima, con la sola varietà del mattone di recupero.
 33. (125) Il tempio di Fauno sul capo a monte dell'isola, come ipotesi: sì o no?
 34. (133) Le mura dei Castra sui lati nord ed est, più chiare: vanno bene?
 35. (163) Diciamo nella didascalia dell'800 che anche l'età nei volti è una scelta?
@@ -259,7 +259,7 @@ Le cinque C che chi guarda la pagina nota di più: 25 (il 552 che non aspetta la
 43. (226) La preparazione dei programmi a pagina ferma sul PC: va bene che lavori anche se non apri «Roma»?
 44. (296) Stadio del Palatino: disegniamo dal 525 il recinto ellittico «forse» di Teodorico?
 45. (297) Statue tolte dal Palatino nel 571 e bottino del 455: va bene che restino solo nelle schede?
-46. (333) Curia come chiesa: intonaco o mattoni? Oggi infografica e città dicono due cose diverse.
+46. (333) Curia come chiesa: intonaco o mattoni? Oggi infografica e città dicono due cose diverse. — Decisa sulle fonti il 29 novembre: intonaco. Platner e Ashby dicono intonacato tutto il paramento esterno; Hülsen dice che nel Cinquecento restavano ancora molti pezzi dello stucco. La città ora è come l'infografica; l'abside resta di mattoni.
 47. (341) Un ramo della via Sacra sotto l'arco di Augusto (Hülsen) o no (Platner)?
 48. (1, nuova) I nomi di regione che non trovano posto sulla carta diventano chiari (Tracia nel 378, Italia nel 410): va bene così?
 

@@ -49,7 +49,7 @@ var mura=(function(){
      Ogni porta ha la sua maglia per fase (al più tre), con lo stesso materiale delle mura (stesso programma della scheda grafica); se ne vede una per volta.
      Il posto (RM.portePosti) si calcola in js/monumenti.js, prima delle strade, per stringere la strada nei fornici. Locale: x lungo la cinta, -z fuori, y da 3 m sotto il suolo. */
   var posti=(RM.portePosti||[]).slice(), MURA_PR=/[?&]mura=prima/.test(location.search);
-  var MAT=MURA_PR?P.mattone:P.mattone.clone().multiply(new THREE.Color(.95,.64,.58)), TRAV=P.travertino, MARMO=P.marmo, PIET=RM.col(0xb9ad98);      // MAT: il mattone della cinta (MATTONI qui sotto), già nella geometria
+  var MAT=MURA_PR?P.mattone:P.mattone.clone().multiply(new THREE.Color(.99,.94,.91)), TRAV=P.travertino, MARMO=P.marmo, PIET=RM.col(0xb9ad98);      // MAT: il mattone della cinta (MATTONI qui sotto), già nella geometria
   var areaM=0; M.forEach(function(p,i){ var q=M[(i+1)%M.length]; areaM+=p[0]*q[1]-q[0]*p[1]; });
   if(areaM<0) posti.forEach(function(o){ o.ang+=PI; });      // -z locale sempre fuori dalla città: lo dice il verso del poligono della cinta (una prova col punto fuori sbagliava a porta Portese, che sta su uno spigolo)
   /* pezzi */
@@ -181,8 +181,14 @@ var mura=(function(){
   /* Il mattone della cinta (27 novembre 2026, terzo giro della patina; scelta della sessione, da confermare dall'utente). Platner e Ashby, Muri Aureliani: «They are built of concrete
      faced with brick», e «The material used for the walls was largely older brick»: una cortina di laterizi in buona parte di recupero, quindi di cotture e tinte diverse. Prima la
      cinta aveva il solo P.mattone e al sole sembrava travertino (beige-ocra, circa 219, 174, 110); qui un mattone più rosso, con cinque tinte che cambiano da un tratto all'altro (a
-     coppie di passi, dal posto: RM.grana) e un poco di luce in più o in meno per passo. Tinte scelte, non misurate. ?mura=prima rimette il colore di prima (per le prove). */
-  var MURA_PRIMA=/[?&]mura=prima/.test(location.search), MATTONI=[[.98,.62,.58],[.84,.56,.52],[1.0,.76,.62],[.9,.64,.6],[1.02,.66,.54]];      // rosso, rosso scuro, giallastro, bruno, arancio (moltiplicano P.mattone)
+     coppie di passi, dal posto: RM.grana) e un poco di luce in più o in meno per passo. ?mura=prima rimette il colore di prima (per le prove).
+     29 novembre 2026, verifica sulle fotografie (l'utente: «le mura più rosse fai una verifica con le fonti»; tabella in src/testi/topografia-fonti.md, «Curia intonacata e
+     colore delle mura»): sei riquadri di paramento antico su Wikimedia Commons (porta Ardeatina, porta San Sebastiano, porta Asinaria) danno al sole una tinta fra 24 e 33 gradi
+     e una saturazione fra 0,34 e 0,41, in ombra 27-36 gradi e 0,37-0,45; il rosso del 27 novembre reso dalla scena era a 20 gradi e 0,76 (in ombra 14 e 0,67), il colore di prima a
+     29 e 0,62. Quindi il rosso era sbagliato: le cinque tinte ora stanno attorno a P.mattone (che ha già la tinta delle fotografie) e ne tengono solo la varietà, che la fonte
+     giustifica («largely older brick»: mattoni di cotture diverse) e le fotografie mostrano (tratti più rosati, più aranciati, più bruni). Il mattone di oggi ha 1.750 anni di
+     patina: che nel 271-300 fosse della stessa tinta, solo più pulito, è una scelta, detta nel piede. */
+  var MURA_PRIMA=/[?&]mura=prima/.test(location.search), MATTONI=[[1.05,1.05,1.04],[1.0,.9,.86],[1.0,.91,.95],[.88,.82,.78],[1.03,1.0,.9]];      // fulvo, aranciato, rosato, bruno, giallastro (moltiplicano P.mattone; prima, il 27 novembre: [.98,.62,.58],[.84,.56,.52],[1.0,.76,.62],[.9,.64,.6],[1.02,.66,.54])
   passi.forEach(function(p,j){ var t=MATTONI[Math.floor(RM.grana(Math.floor(j/2),77)*MATTONI.length)%MATTONI.length], l=.9+.2*RM.grana(j,78);
     p.mattone=MURA_PRIMA?BIANCO:new THREE.Color(t[0]*l,t[1]*l,t[2]*l); });
   if(MURA_PRIMA) RICUPERO.setRGB(.9,.72,.62);      // anche il mattone di recupero come prima

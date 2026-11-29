@@ -1867,10 +1867,15 @@ var M=[
     B.scatola(.12,.34,.12,0,3.0,1.25,P.bronzo).scatola(.1,.26,.1,-.88,2.4,1.25,P.bronzo).scatola(.1,.26,.1,.88,2.4,1.25,P.bronzo);      // statue di bronzo sul frontone
  }},
  {id:'santadriano', nome:"Sant'Adriano (la Curia)", etichetta:"Sant'Adriano", ey:3.9, x:.8,z:-5.1, ry:-.35, come:'fori', zone:[], fa:function(B){
-    /* 24 novembre 2026 (segnalato nelle prove delle infografiche: nel 700 era «una scatola bianca senza dettagli»). È la stessa aula della Curia: la facciata di mattoni, qui senza lo
-       stucco a finti blocchi, che non si sa quanto restasse; la cornice, l'architrave della porta e i battenti di bronzo, che dal 1660 stanno in San Giovanni in Laterano e quindi
-       c'erano ancora nella chiesa. Niente statue sul frontone e niente portichetto; tetto di coppi e la croce. Quanto stucco e quanto marmo restassero non è detto dalle fonti lette. */
-    curiaAula(B,P.coppi,P.mattone);
+    /* 24 novembre 2026 (segnalato nelle prove delle infografiche: nel 700 era «una scatola bianca senza dettagli»). È la stessa aula della Curia: la cornice, l'architrave della porta
+       e i battenti di bronzo, che dal 1660 stanno in San Giovanni in Laterano e quindi c'erano ancora nella chiesa. Niente statue sul frontone e niente portichetto; tetto di coppi e la croce.
+       29 novembre 2026 (l'utente: «La Curia nella chiesa … fai una verifica con le fonti»): fino a oggi qui la facciata era di mattoni a vista; ora è intonacata come la Curia, con le
+       lastre di marmo in basso. Platner e Ashby, Curia Iulia: «The brick facing of the exterior and cornice were coated with stucco to represent marble»; Hülsen, Il Foro Romano
+       (1905), cap. XIX «Curia Julia», p. 99: dello stucco «nel secolo XVI, come dimostrano parecchi disegni del tempo, rimanevano ancora molti avanzi»; l'incisione di Giovannoli del 1616 mostra ancora
+       file di finti blocchi sotto la cornice. Quindi nel VII-IX secolo lo stucco c'era. Delle lastre di marmo nessuna fonte letta dice quando sparirono: restano, con la patina
+       (regola del modello per ciò che è in uso), scelta detta nella scheda. L'abside di Onorio resta di mattoni: nessuna fonte letta dice se fosse intonacata. */
+    curiaAula(B,P.coppi);
+    [-1,1].forEach(function(s){ B.scatola(.66,.85,.04,s*.55,0,CURIA_F+.01,P.marmo); });                                                   // le lastre di marmo ai lati della porta, come nella Curia
     B.scatola(CURIA_W+.1,.1,CURIA_D+.06,0,2.32,0,P.travertino).scatola(.5,.1,.05,0,.84,CURIA_F+.02,P.marmo);                         // la cornice tutt'attorno e l'architrave della porta (misure della Curia rifatte il 29 novembre 2026)
     curiaScala(B,.9);      // la stessa scala: la voce dice che dopo il 630 si seppellivano corpi «in the concrete core of the steps», quindi i gradini c'erano ancora
     B.scatola(.07,.5,.07,0,2.9,CURIA_F-.06,P.oro).scatola(.28,.07,.07,0,3.22,CURIA_F-.06,P.oro);                                      // la croce sul frontone

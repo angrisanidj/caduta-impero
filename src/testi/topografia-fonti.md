@@ -1718,3 +1718,58 @@ Voce riletta il 29 novembre 2026 (seconda lettura, per le frasi che l'infografic
 | Oggi | «è stata una chiesa fino al Novecento» | `CERTEZZA` di Sant'Adriano | invariato |
 | Prima e dopo (384 e 700) | posa a 108 m, di lato e dall'alto: Curia piccola, nel 384 coperta in parte da un edificio bianco in primo piano | modello | posa a 75 m davanti, un poco a destra, a 29 m d'altezza: facciata, fianco coi contrafforti, scala e (nel 700) la croce; stessa camera nei due anni |
 | Avvertenze | «misure e facciata dai commenti del modello», «il portico davanti è discusso» | — | nominano la voce di Platner e Ashby e dicono che cosa è schema: altezza, contrafforti, gradini, finestre, statue, croce, incendio, cantiere, Curia di prima |
+
+## Curia intonacata e colore delle mura: verifica del 29 novembre
+
+Richiesta dell'utente: «La Curia nella chiesa e le mura più rosse fai una verifica con le fonti non devo deciderlo io» (riserve 333 e 150). Fonti lette e fotografie guardate il 29 novembre 2026; le fotografie restano fuori dalla pagina (solo nel foglio `src/prove/curia-mura-29nov/foglio.png`, fuori dal repository).
+
+### A. La facciata della Curia, anche da chiesa
+
+Fonti lette:
+- Platner e Ashby, *A Topographical Dictionary of Ancient Rome* (1929), «Curia Iulia», pp. 143-146, https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Curia_Julia.html. p. 144: «the lower part of the front wall was decorated with slabs of marble, while the upper part (like the exterior of the thermae of Caracalla and Diocletian) was covered with stucco in imitation of white marble blocks with heavily draughted joints». p. 145: «When the building became a church, a metrical (?) inscription was painted over it [l'architrave della porta]»; «The marble facing of the internal walls was destroyed in 1562»; «The brick facing of the exterior and cornice were coated with stucco to represent marble (ib.), just as was the case in the Thermae of Diocletian». La voce non dice quando lo stucco esterno o le lastre di marmo caddero.
+- Christian Hülsen, *Il Foro Romano. Storia e monumenti* (Loescher, 1905), cap. XIX «Curia Julia», pp. 97-100, https://penelope.uchicago.edu/Thayer/I/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/Forum_Romanum/_Texts/Huelsen*/2/19.html. p. 99: «La facciata di mattoni era rivestita con lastre di marmo nella parte inferiore e di stucchi imitanti un'incrostazione marmorea nella superiore; nel secolo XVI, come dimostrano parecchi disegni del tempo, rimanevano ancora molti avanzi di questi stucchi». p. 97: «La chiesa di S. Adriano, con la facciata di mattoni ora priva di ornati» (oggi). pp. 98-99: «Caduto il regno gotico, la Curia rimase abbandonata; verso la metà del settimo secolo, sulle sue rovine furono fondate le chiese di S. Adriano e di S. Martina» (non usato qui: riserva 349). pp. 99-100: la porta di Diocleziano fu murata «rozzamente» con «pezzi di marmo preziosi» in un restauro medievale, dopo l'VIII-IX secolo.
+
+Immagini guardate (Wikimedia Commons):
+- «Facade of Curia Julia - Rome 2016.jpg», José Luiz, CC BY-SA 4.0 (oggi: mattone a vista; sotto la cornice una fila di blocchi chiari).
+- «Curia corbels detail.jpg», Thorvaldsson, CC BY-SA 3.0 (mensole di travertino e cornice di mattoni).
+- «Curia Iulia front.jpg», Jensens, pubblico dominio; «Curia Iulia.jpg», derivata da Giovanni Dall'Orto (O. Mustafin), attribuzione.
+- «Sant'Adriano al Foro by Girolamo Francino (1588).jpg», pubblico dominio: la facciata con crepe, il frontone a blocchi.
+- «Sant'Adriano al Foro (Curia Iulia).jpg», Alò Giovannoli, 1616, pubblico dominio: sotto la cornice file di finti blocchi, sotto il mattone in gran parte scoperto.
+- «Sant'Adriano al Foro.jpg» (1915, interno della chiesa) e «Achille Pinelli – Sant'Adriano.jpg» (1834): scaricate, non utili per la facciata antica.
+
+Decisione: (a) 300-630, la Curia di Diocleziano: lastre di marmo in basso, stucco a finti blocchi in alto e su tutto il paramento esterno (Platner: «the exterior»), cornice intonacata; così era già nella città. (b) 630-852, la chiesa: la stessa facciata. Molti pezzi dello stucco c'erano ancora nel Cinquecento e nel 1616 (Hülsen, Giovannoli), quindi nel VII-IX secolo c'era; delle lastre di marmo nessuna fonte letta dice quando caddero, e per la regola del modello (una cosa in uso resta com'era, con la patina) restano: scelta detta nella scheda. L'abside aggiunta da Onorio I resta di mattoni: nessuna fonte letta dice se fosse intonacata. In `js/monumenti.js` `santadriano` ora usa `curiaAula(B,P.coppi)` (corpo `P.intonaco`, come `curia`) e le stesse lastre di `P.marmo` ai lati della porta; prima `curiaAula(B,P.coppi,P.mattone)`. Nessun materiale nuovo. L'infografica disegnava già lo stucco anche come chiesa: il quadro 625-638 ora lo dice.
+
+### B. Il colore delle mura di Aureliano
+
+Fonte letta: Platner e Ashby, «Muri Aureliani», pp. 348-350, https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Muri_Aureliani.html. p. 350: «They are built of concrete faced with brick, are about 12 feet thick, and of varying height»; «The material used for the walls was largely older brick (BC 1892, 91‑93; PAS I.1‑86)»; p. 349: «For the haste with which the work was done, see BC 1892, 104‑106». Nessuna parola sul colore. Richmond, *The City Wall of Imperial Rome* (1930), non cercato oltre: non raggiungibile in pochi minuti.
+
+Fotografie guardate (Wikimedia Commons; misurate con PIL in riquadri scelti a mano di solo mattone, senza cielo, erba o rappezzi di malta):
+- «Celio - le mura tra porta san Sebastiano e porta Ardeatina 2004.JPG», Lalupa, pubblico dominio (guardata, non misurata: troppo lontana).
+- f01 «Tratto di Mura Aureliane vicino Porta San Sebastiano 050.jpg», Nicolò Musmeci, pubblico dominio.
+- f02 «Aurelian wall outside Porta Ardeatina.jpg», Wknight94, CC BY-SA 3.0.
+- f03 «5283RomaMuraAureliane.jpg» e f04 «5285RomaMuraAureliane.jpg», Geobia, CC BY-SA 4.0 (presso porta Ardeatina; un riquadro di f03 al sole era un rappezzo intonacato: scartato).
+- f05 «Aurelian Walls - Porta Asinaria.jpg», MrPanyGoff, CC BY-SA 4.0.
+- «Porta Asinaria and the Aurelian Walls from inside the city, Rome 1.jpg», Wilfredor, CC0 (riquadro con troppo cielo: scartato).
+- «Mura a via della Ferratella 2193st.JPG», Lalupa, pubblico dominio (guardata, non misurata: verde davanti).
+- f08 «Aurelian Wall tower.JPG», Joris, CC BY-SA 3.0.
+- «L06 896 Aurelianische Mauer, abgegangener Wehrganspfeiler.jpg», Falk2, CC BY-SA 4.0 (guardata: un pilastro rotto, non misurata).
+- «Porta Pia with old City Wal.jpg», Ricardalovesmonuments, CC BY-SA 4.0 (scartata: tratti rifatti accanto a porta Pia).
+
+| riquadro | luce | R | G | B | tinta (gradi) | saturazione | valore |
+|---|---|---|---|---|---|---|---|
+| f01 San Sebastiano, torre | sole | 209 | 183 | 183 | 2 | 0,13 | 0,82 |
+| f02 Ardeatina | ombra | 105 | 79 | 58 | 27 | 0,45 | 0,41 |
+| f03 Ardeatina, contrafforte | ombra | 94 | 80 | 59 | 36 | 0,37 | 0,37 |
+| f04 Ardeatina | sole | 205 | 173 | 136 | 33 | 0,34 | 0,80 |
+| f05 Asinaria | sole | 184 | 138 | 108 | 24 | 0,41 | 0,72 |
+| f08 torre | coperto | 117 | 99 | 100 | 359 | 0,15 | 0,46 |
+| modello 300, rosso del 27 novembre | sole | 179 | 91 | 43 | 20 | 0,76 | 0,71 |
+| modello 300, `?mura=prima` | sole | 184 | 127 | 70 | 29 | 0,62 | 0,72 |
+| modello 300, nuovo | sole | 189 | 123 | 65 | 27 | 0,65 | 0,74 |
+| modello 300, rosso | ombra | 49 | 24 | 16 | 14 | 0,67 | 0,19 |
+| modello 300, prima | ombra | 47 | 34 | 25 | 24 | 0,47 | 0,19 |
+| modello 300, nuovo | ombra | 51 | 36 | 25 | 24 | 0,50 | 0,20 |
+
+Modello: catture a 1280 x 800, qualità «media», anno 300, tratto fra porta Appia e porta Ardeatina (faccia interna al sole, faccia esterna in ombra), media dei pixel della cortina fra le torri. Una fotografia e una resa non sono la stessa cosa (esposizione, bilanciamento del bianco, tone mapping ACES e luce calda della scena): si confrontano soprattutto la tinta e, fra le versioni, la saturazione. La resa satura tutto: `P.mattone` (179, 146, 116: tinta 29 gradi, saturazione 0,35, già quella delle fotografie) esce a 0,62.
+
+Decisione: il rosso del 27 novembre è sbagliato (tinta 20 gradi contro 24-33 al sole, 14 contro 27-36 in ombra, saturazione molto più alta). Il colore di prima è vicino nella tinta; la varietà fra un tratto e l'altro, che la fonte giustifica («largely older brick»: mattoni di cotture e età diverse) e le fotografie mostrano (tratti rosati, aranciati, bruni), è buona e resta. Terza taratura, solo numeri: `MATTONI` in `js/mura.js` da [.98,.62,.58],[.84,.56,.52],[1.0,.76,.62],[.9,.64,.6],[1.02,.66,.54] a [1.05,1.05,1.04],[1.0,.9,.86],[1.0,.91,.95],[.88,.82,.78],[1.03,1.0,.9] (fulvo, aranciato, rosato, bruno, giallastro attorno a `P.mattone`); il mattone delle porte (`MAT`) da (.95,.64,.58) a (.99,.94,.91), la media delle cinque. `?mura=prima` funziona come prima. Per il 271-300: il mattone di oggi ha più di diciassette secoli di patina, e quello del 271 era in parte già vecchio di recupero; che allora avesse la stessa tinta, solo più pulita, è una scelta, detta nel piede e nella scheda delle mura (la patina del modello comincia dal V secolo).
