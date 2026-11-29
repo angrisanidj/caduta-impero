@@ -1,6 +1,6 @@
 # Come finisce un impero · tutte le scritte
 
-Generato da `src/testi.mjs` il 29/11/2026, 11:20:26.
+Generato da `src/testi.mjs` il 29/11/2026, 12:05:39.
 
 **Come correggere.** Ogni scritta sta su una riga e comincia con la sua sigla fra parentesi quadre. Cambia liberamente il testo dopo la sigla; non toccare la sigla e non unire due righe.
 Le citazioni («Voci di allora», citazioni degli storici) sono traduzioni da fonti lette: lì conviene ritoccare solo l'italiano, non il contenuto.
@@ -153,7 +153,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [pagina.69] Il codice si può riutilizzare secondo la licenza MIT. Per riutilizzare testi, schede, confini della carta e tabelle dei dati occorre citare la fonte e distribuire gli adattamenti con la stessa licenza (CC BY-SA 4.0). I dati topografici di Roma provengono da OpenStreetMap (© OpenStreetMap contributors, licenza ODbL). Accanto a ogni immagine tratta da Wikimedia Commons trovi il nome dell'autore e la licenza. La foto del rilievo dell'arco di Tito, nella tappa del 534, è di Gunnar Bach Pedersen, che l'ha rilasciata nel pubblico dominio ( Wikimedia Commons ). Le immagini con l'etichetta «Ricostruzione» sono state generate per questa pagina sulla base delle fonti. I volti sono immaginari. Le didascalie delle immagini di Commons riprendono le descrizioni dei file. Non le abbiamo confrontate con le schede dei musei. Per i dettagli consulta il file LICENZA.md .
 
-[pagina.70] Versione del 29/11/2026, ore 10:49
+[pagina.70] Versione del 29/11/2026, ore 11:20
 
 
 ## 2. Gli atti
@@ -2549,7 +2549,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.divogiulio.nome] Tempio del Divo Giulio
 
-[scheda.divogiulio.cosa] Il tempio di Giulio Cesare divinizzato, all'estremità est del Foro, nel punto dove il suo corpo fu bruciato. Stava su una piattaforma alta 3,5 metri; nel mezzo della fronte, in una nicchia, c'era l'altare rotondo nel luogo del rogo. Ai lati la piattaforma era ornata con i rostri delle navi prese ad Azio, e da lì parlavano gli imperatori. Il tempio era ionico, con sei colonne sulla fronte; dentro, una statua colossale di Cesare con una stella sul capo.
+[scheda.divogiulio.cosa] Il tempio di Giulio Cesare divinizzato, all'estremità est del Foro, nel punto dove il suo corpo fu bruciato. Stava su una piattaforma alta 3,5 metri; nel mezzo della fronte, in una nicchia, c'era l'altare rotondo nel luogo del rogo. Ai lati la piattaforma era ornata con i rostri delle navi prese ad Azio, e da lì parlavano gli imperatori. Il tempio era ionico, con sei colonne sulla fronte; dentro, una statua colossale di Cesare con una stella sul capo. La piattaforma era larga 26 metri e lunga circa 30 (Platner e Ashby); al suo lato sud si appoggiava l'arco di Augusto. Nel modello misure, nicchia e posto vengono dalla voce e dalla pianta del Foro di Platner e Ashby; le due scale agli angoli della fronte vengono dalla pianta; le altezze del tempio sopra la piattaforma, i gradini e la grandezza dell'altare sono una nostra scelta, e i rostri delle navi non sono disegnati.
 
 [scheda.divogiulio.data1.quando] 29 a.C.
 
@@ -2565,7 +2565,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.divogiulio.data4] Restano il nucleo di cemento del podio, quasi tutto spogliato delle pietre del rivestimento, l'esedra con i resti dell'altare e pezzi della decorazione.
 
-[scheda.divogiulio.certezza-B] Restano le fondazioni, da cui si ricostruisce la pianta nelle linee principali (Platner e Ashby). Nel modello la forma è semplificata e la piattaforma con i rostri non è disegnata; la chiusura nel 392 e lo stato fino all'852 sono una nostra scelta.
+[scheda.divogiulio.certezza-B] Restano le fondazioni, da cui si ricostruisce la pianta nelle linee principali (Platner e Ashby). Nel modello piattaforma (26 x 29 m, alta 3,5), nicchia e scale vengono dalla voce e dalla pianta del Foro di Platner e Ashby; il tempio sopra è semplificato e i rostri delle navi non sono disegnati; la chiusura nel 392 e lo stato fino all'852 sono una nostra scelta.
 
 
 ### Basilica Giulia
@@ -3061,6 +3061,37 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.arcotiberio.data4-1900] Scavate le fondazioni di calcestruzzo.
 
 [scheda.arcotiberio.certezza-C] Restano le fondazioni (9 x 6,3 m) e pochi frammenti; il posto e il fornice unico sono sicuri (Platner e Ashby). Altezza, larghezza del fornice, zoccolo, gradini e il lato della fronte sono nostri. Quando cadde non si sa: nel modello è in piedi fino all'852.
+
+
+### Arco di Augusto
+
+[scheda.arcoaugusto.nome] Arco di Augusto
+
+[scheda.arcoaugusto.cosa] L'arco a tre fornici che stava fra il tempio del Divo Giulio e quello dei Castori, appoggiato al lato sud del tempio di Cesare. Il Senato votò due archi per Augusto nel Foro: uno nel 29 a.C. per la vittoria di Azio, l'altro nel 19 a.C. per le insegne che i Parti avevano preso a Carre e restituirono. Un commentatore antico dice che il secondo stava «accanto al tempio del Divo Giulio»; un'iscrizione del 29 a.C. fu però trovata vicino a queste fondazioni, e quale dei due fosse resta incerto (Platner e Ashby). Restano le fondazioni di travertino di tre delle quattro pile: le due di mezzo larghe 2,95 metri, quelle dei lati 1,35; il fornice di mezzo largo 4,05 metri, quelli laterali 2,55; in tutto 17,75 metri. Le monete lo mostrano con una quadriga sopra il centro e figure di barbari sui lati; quelle del 19 a.C. con la parte di mezzo molto più alta dei lati. Nel modello si segue questa forma; le altezze (13 metri al centro, 8 ai lati), la profondità, gli attici e il marmo liscio sono una nostra scelta, e la quadriga e i barbari non sono disegnati, perché non si sa quando sparirono. Il posto viene dalla pianta del Foro di Platner e Ashby.
+
+[scheda.arcoaugusto.data1.quando] 29 a.C.
+
+[scheda.arcoaugusto.data1] Il Senato vota un arco per la vittoria di Azio (Cassio Dione LI 19).
+
+[scheda.arcoaugusto.data2.quando] 19 a.C.
+
+[scheda.arcoaugusto.data2] Un arco per le insegne riprese ai Parti (Cassio Dione LIV 8); per Platner e Ashby questi resti sarebbero di questo arco, ma non è sicuro.
+
+[scheda.arcoaugusto.data3.quando] dopo il I secolo
+
+[scheda.arcoaugusto.data3] Le fonti lette non dicono nulla. Quando cadde non si sa: nel modello resta in piedi fino all'852.
+
+[scheda.arcoaugusto.data4.quando] 1546-1547
+
+[scheda.arcoaugusto.data4] Vicino alle fondazioni si trova un'iscrizione del 29 a.C. dedicata ad Augusto.
+
+[scheda.arcoaugusto.data5-1872] Presso la Regia si trovano frammenti dorici che alcuni studiosi attribuiscono all'arco.
+
+[scheda.arcoaugusto.data6.quando] oggi
+
+[scheda.arcoaugusto.data6] Restano le fondazioni delle pile e un tratto del lastricato del fornice di mezzo.
+
+[scheda.arcoaugusto.certezza-C] Restano le fondazioni di tre pile su quattro; posto e larghezze sono sicuri (Platner e Ashby e la loro pianta del Foro). Le altezze, la profondità, gli attici e la forma del 19 a.C. sono una nostra scelta, come il fatto che fosse questo l'arco del 19 e non quello del 29 a.C. Quando cadde non si sa: nel modello è in piedi fino all'852.
 
 
 ### Tempio di Vesta e casa delle Vestali

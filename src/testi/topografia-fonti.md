@@ -1631,7 +1631,7 @@ Che cosa era sbagliato, e la causa:
 
 ## Arco di Augusto: la ricerca della pianta
 
-L'arco resta FUORI dal modello. Che cosa si è trovato il 29 novembre 2026:
+(Mattina del 29 novembre: l'arco restava fuori. Dal pomeriggio dello stesso giorno è nel modello: vedi sotto, «Arco di Augusto: messo nel modello».) Che cosa si è trovato il 29 novembre 2026:
 
 - Platner e Ashby, «Arcus Augusti» (https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html), letta per intero: «The foundations of one of these arches exist between the temple of Julius and that of Castor, being laid on the short axis of the former temple and close to it. They consist of travertine blocks on concrete beds, and those of three of the four piers are in situ. The middle piers were 2.95 metres wide, and those of the sides 1.35, corresponding to the representation on the coins. The depth of the middle piers is also greater than that of the side piers. The width of the central archway was 4.05 metres and that of those at the side arches 2.55, the breadth of the whole structure being 17.75 metres.» Le monete: «a triple arch, surmounted with a quadriga in the centre and barbarians on the sides»; in quelle del 19 a.C. «the central portion is much higher than the sides». L'identificazione con l'arco del 29 o del 19 a.C. «is therefore still uncertain».
 - Hülsen, «Il Foro Romano», 1905, cap. XXV «Arcus Augusti» (https://penelope.uchicago.edu/Thayer/I/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/Forum_Romanum/_Texts/Huelsen*/2/25.html): «Appoggiato al lato meridionale del tempio di Cesare sorgeva sopra la Sacra Via un arco»; «aveva tre luci»; «Quando il tempio dei Castori fu ingrandito (sotto Tiberio o sotto Adriano?), l'arcata destra del monumento rimase quasi coperta dalla grande scalinata sporgente verso la Sacra Via»; le fondamenta «posano sopra il lastricato di una strada più antica, la quale corre verso il tempio di Cesare, formando un angolo retto con l'asse di questa strada».
@@ -1650,6 +1650,44 @@ Perché non si è messo lo stesso:
 | Il poligono «Arco di Augusto» di OpenStreetMap (relazione 1841077) | — | — | sta 25 m a est-nord-est del posto della pianta e del testo, con nodi in comune con la Regia: forse un'altra interpretazione dei resti, forse un errore. Non usato |
 
 Per metterlo: rimisurare il Divo Giulio (26 m, sul centro della pianta collocata), controllare via Sacra e corteo del 274, poi l'arco a tre fornici (centrale 4,05 m, laterali 2,55, pile 2,95 e 1,35, fila lunga 17,75; altezze, attico, quadriga e barbari delle monete sono schema; la fine non si sa: in piedi fino all'852 e la scheda lo dice). Stima: un'ora. Gli studi citati da Platner (Richter, Jahrbuch des Instituts 1889, 151-162; Antike Denkmäler I, tavv. 27-28) non sono stati letti.
+
+## Arco di Augusto: messo nel modello
+
+29 novembre 2026, richiesta dell'utente: «Ok fai questo dell'arco». Codice: `divogiulio` e `arcoaugusto` in `js/monumenti.js`; storia, scheda e certezza in `js/dati.js`; punto della VIII in `js/regioni.js`. Foglio prima e dopo: `src/prove/arco-augusto/foglio.png`.
+
+Voce riletta per intero lo stesso giorno: Platner e Ashby, «Arcus Augusti», pp. 34-35 (indirizzo sopra). Frasi usate, oltre a quelle già annotate sopra:
+
+- «two arches erected in honour of Augustus in the forum, one in 29 B.C., to commemorate the victory at Actium, the other in 19 B.C., on account of the return of the standards captured by the Parthians at Carrhae (Cass. Dio LI.19; LIV.8). It is explicitly stated that the latter stood iuxta aedem divi Iulii».
+- «The earlier coins represent a triple arch, surmounted with a quadriga in the centre and barbarians on the sides. The archways are of equal height, and the middle piers double the width of the outer. The later coins also represent a triple arch, with quadriga and figures of barbarians … but the central portion is much higher than the sides.»
+- «The pavement in the central passage is still partially preserved, and some of the marble fragments of the arch have been set in modern brick beds on the travertine foundations».
+- «If the evidence cited above were all we had, we should identify these ruins with the arch of 19 B.C.»; un'iscrizione del 29 a.C. «was found in 1546/7 close to these foundations»; «the identification of the existing ruins is therefore still uncertain».
+- Fiechter e Hülsen «attribute to this arch the Doric fragments found near the Regia in 1872».
+- Della fine dell'arco la voce non dice nulla: nel modello resta in piedi fino all'852 e la scheda dice «Quando cadde non si sa» (regola degli obelischi e dell'arco di Tiberio).
+- Nessuna parola su Fasti, statue sopra i piloni o iscrizione dell'attico (la voce dice solo che l'iscrizione trovata «cannot have been the principal inscription on the attic»): nulla di questo è disegnato.
+
+Per il Divo Giulio le frasi della voce «Divus Iulius, aedes» annotate più sopra (piattaforma «3.5 metres high, 26 wide, and about 30 long», nicchia di 8,3 m con l'altare rotondo, «Ionic, hexastyle»).
+
+Immagini guardate (restano fuori dalla pagina):
+
+- https://commons.wikimedia.org/wiki/File:Forum-Romanum-Platner.jpg — la pianta del Foro, fig. 24 di Platner e Ashby (1400 x 1037 punti), ritagliata e ingrandita tre volte sulla zona fra il Divo Giulio, i Castori, Vesta e la Regia. Si vedono: la piattaforma del Divo Giulio con la nicchia e l'altare (n. 9) al centro della fronte, le due scale tratteggiate agli angoli della fronte, il podio del tempio con sei colonne in fronte e una dietro ciascuna d'angolo, la cella; le quattro pile dell'arco in fila lungo il lato sud della piattaforma, la prima a contatto, all'altezza del mezzo della piattaforma (circa 1,3 m a ovest); la Regia circa 6 m dietro il tempio. Misure prese sulla pianta (0,2256 m per punto): piattaforma 29 x 27 m (con la cornice), tempio 20 x 20 m, cella 16,5 x 12 m, pile profonde circa 4,9 m.
+- https://commons.wikimedia.org/wiki/File:Arch_of_Augustus_Ruins.jpg — fotografia dei resti a livello del suolo: blocchi di travertino e un capitello sopra un basamento, il lastricato di basoli, il Palatino dietro. Conferma solo che restano fondazioni e pochi pezzi.
+- https://commons.wikimedia.org/wiki/File:Arch_of_Augustus_present.jpg — veduta dall'alto con un riquadro rosso sul posto dei resti: fra il tempio di Vesta e il Divo Giulio, accanto all'angolo nord-est dei Castori. È il posto della pianta di Platner, non quello del poligono di OpenStreetMap.
+- https://commons.wikimedia.org/wiki/File:Coin_depicting_the_Arch_of_August_(149201662).png — disegno di una moneta: tre fornici ad arco di uguale altezza, la quadriga sopra il centro, una figura per lato, legenda «CIVIB ET SIGN MILITAR A PART RECVPER». Ha la legenda delle insegne ma i fornici uguali: non concorda con la frase di Platner sulle monete del 19 a.C. (riserva 338).
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Divo Giulio, piattaforma | 26 m di larghezza, «about 30» di lunghezza, alta 3,5 (Platner); 29 m sulla pianta | podio del tempio generico (`B.tempio`) 29 x 33 m alto 5, più 10 m di scala in fronte | 26 x 29 m, alta 3,5 | 0 in larghezza, -1 m in lunghezza dalla voce, 0 dalla pianta |
+| Divo Giulio, fronte | nicchia semicircolare di 8,3 m con l'altare rotondo (voce); due scale agli angoli (pianta) | scala larga in mezzo alla fronte, niente nicchia | nicchia di 8,3 m con l'altare (2,2 m: schema), due scale larghe 3,8 m agli angoli, cinque gradini (schema) | — |
+| Divo Giulio, tempio sopra | «Ionic, hexastyle» (voce); 20 x 20 m, sei colonne più una dietro ciascuna d'angolo (pianta) | sei colonne in fronte, cella larga 18 m, colonne di 14 m | 19,6 x 20,3 m, sei colonne più due, cella 16,5 x 12 m; colonne di 12 m e podio di 1 m (schema) | — |
+| Divo Giulio, posto | asse corto sulla fila delle pile, lato sud a contatto con la pila nord (voce di Hülsen e pianta) | centro 6,15 5,35, largo 29: il lato sud passava 2 m oltre la pila nord | centro 6,81 5,565, ry -0,531 (asse del contorno di OpenStreetMap, invariato): lato sud 20 cm a nord della pila nord, asse corto 0,5 m a est della fila | 6,9 m dal posto di prima; 2,2 m dal centro della pianta collocata (6,59 5,55), quasi tutto lungo l'asse |
+| Arco, larghezza | 17,75 m; pile 1,35 + 2,95 + 2,95 + 1,35; fornici 2,55 + 4,05 + 2,55 | — | 17,75 m; pile 1,35, 2,95, 2,95, 1,35; fornici 2,50, 4,05, 2,50 | -0,05 m sui fornici laterali (perché i blocchi non abbiano facce in comune) |
+| Arco, posto | pile esterne della pianta collocata a 6,09 6,74 e 5,20 8,13 | — | centro 5,65 7,44, ry -0,531; pile esterne a 6,07 6,73 e 5,24 8,15 | 0,3 e 0,4 m |
+| Arco, profondità | pile di mezzo più profonde delle laterali (voce, senza numeri); 4-5 m sulla pianta | — | 5 m al centro, 4,4 ai lati | schema |
+| Arco, altezze | monete del 19 a.C.: la parte di mezzo molto più alta | — | fornice di mezzo alto 8,6 m, laterali 5,5; 13 m al centro con l'attico, 8 ai lati | schema |
+| Arco, sopra | quadriga e barbari sulle monete | — | non disegnati (non si sa quando sparirono) | — |
+| Arco, fine | nessuna notizia | — | in piedi fino all'852 | — |
+
+Controlli fatti nella pagina (raggi verticali, anno 235): sotto l'impronta dell'arco nessun altro monumento (né Castori né Divo Giulio); sotto la piattaforma del Divo Giulio solo la Regia, nell'angolo nord-est (riserva 340); nessuna coppia di facce alla stessa quota visibile dall'alto sull'arco e sul tempio; arco e tempio poggiano sul piano dei Fori (quota 0,754, il suolo lì sta 5 cm più su). Nessuna strada passa sotto l'arco; la via Sacra (strada 14) ha l'asse 5,7 m a nord della piattaforma; il corteo del 274 non tocca né il tempio né l'arco, e la folla (che non si disegna sopra i monumenti) ora evita anche l'arco.
 
 ## La Curia nel tempo: controllo dell'infografica del 29 novembre
 

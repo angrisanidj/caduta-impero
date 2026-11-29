@@ -1218,8 +1218,32 @@ var M=[
  {id:'vespasiano', nome:'Tempio di Vespasiano e Tito', etichetta:'Vespasiano', x:-11.4,z:-2.6, ry:-.576, come:'fori', zone:[], fa:function(B){      // «prostyle hexastyle, 33 metres long and 22 wide», addossato al Tabularium (Platner e Ashby, Divus Vespasianus)
     B.tempio(1.7,2.8,1.6,0,0,PI/2,{fronte:6,podio:.6});      // 27 novembre 2026 (notte): girato di 13 gradi sul contorno di OpenStreetMap (relazione 1767603: centro -11,43, -2,56, come il modello; lati a 33 gradi, il modello a 20) e podio lungo 33 m come la fonte (prima 35); il clivo Capitolino passa davanti alla scala
  }},
- {id:'divogiulio', nome:'Tempio del Divo Giulio', etichetta:'Divo Giulio', x:6.15,z:5.35, ry:-.531, come:'fori', zone:[], fa:function(B){      // ionico, sei colonne sulla fronte, su una piattaforma alta 3,5 m con i rostri (Platner e Ashby, Divus Iulius, aedes)
-    B.tempio(2.4,2.8,1.4,0,0,-PI/2,{fronte:6});
+ /* Divo Giulio rifatto il 29 novembre 2026 (con l'arco di Augusto, più sotto). Platner e Ashby, Divus Iulius, aedes: «a rectangular platform 3.5 metres high, 26 wide, and about 30 long»;
+    nella fronte «a semi-circular niche 8.3 metres in diameter … a round altar»; «The temple was Ionic, hexastyle». La pianta del Foro di Platner (fig. 24) dà il resto: le due scale
+    agli angoli della fronte, ai lati della nicchia; sulla piattaforma il podio del tempio, sei colonne in fronte e una dietro ciascuna delle due d'angolo, la cella; le pile dell'arco di
+    Augusto toccano il lato sud della piattaforma sul suo asse corto. Posto: l'asse del contorno di OpenStreetMap (way 131451819, 30 gradi: ry -0,531); il centro è messo dalle pile
+    dell'arco della pianta collocata sulla scena (src/testi/topografia-fonti.md, «Arco di Augusto»): il lato sud 20 cm a nord della pila nord, l'asse corto 0,5 m a est della fila delle pile
+    (prima il tempio era largo 29 m e stava 6,5 m più a ovest). Riferimento locale: +x verso il fondo (est), +z verso sud; la fronte guarda a ovest-nord-ovest, verso la piazza.
+    Schema, detto in scheda: altezza del podio del tempio, delle colonne e del tetto, numero dei gradini, grandezza dell'altare; i rostri delle navi di Azio non sono disegnati. */
+ {id:'divogiulio', nome:'Tempio del Divo Giulio', etichetta:'Divo Giulio', x:6.81,z:5.565, ry:-.531, come:'fori', zone:[], fa:function(B){
+    var L=2.9, W=2.6, HP=.35, RN=.415, ST=.38, TR=P.travertino, k, a, q;
+    B.scatola(L-RN,HP,W,RN/2,0,0,TR);                                                                                         // la piattaforma, 29 x 26 m (la pianta dà 29), alta 3,5 m
+    [1,-1].forEach(function(q){ B.scatola(RN,HP,W/2-ST-RN,-L/2+RN/2,0,q*(RN+W/2-ST)/2,TR);                                    // ai lati della nicchia
+      for(k=0;k<5;k++) B.scatola(RN/5,HP*(k+1)/5,ST,-L/2+RN/10+k*RN/5,0,q*(W/2-ST/2),TR); });                                // le due scale agli angoli della fronte (pianta di Platner; cinque gradini: schema)
+    var arco=[], rett=[];
+    for(k=0;k<=8;k++){ a=-PI/2+k*PI/8; q=RN/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a))); arco.push([-L/2+RN*Math.cos(a),RN*Math.sin(a)]); rett.push([-L/2+q*Math.cos(a),q*Math.sin(a)]); }
+    B.striscia(arco,0,arco,HP,TR,false).striscia(arco,HP,rett,HP,TR,false);                                                   // la nicchia semicircolare di 8,3 m nella fronte (i «rostra aedis divi Iuli»)
+    B.cilindro(.11,.12,-L/2+.25,0,0,P.marmo,null,14);                                                                         // l'altare rotondo nella nicchia (grandezza: schema)
+    B.dentro(.28,HP,0,-PI/2,function(B){                                                                                       // il tempio sulla piattaforma, la fronte verso la piazza (+z qui)
+      var w=1.96, h=1.2, r=.065, hp=.1;
+      B.scatola(w,hp,2.03,0,0,0,TR);                                                                                          // il podio del tempio (pianta: 20 x 20 m)
+      for(k=0;k<3;k++) B.scatola(w*.62,hp*(3-k)/3,.08,0,0,1.015+.04+k*.08,TR);                                                // tre gradini sul davanti
+      B.scatola(1.65,h,1.21,0,hp,-.345,P.marmo);                                                                              // la cella
+      B.vano(0,hp,.265+.02,1,0,.36,h*.72,true);                                                                               // la porta
+      B.colonne(-w/2+r,.8,w/2-r,.8,6,h,r,hp);                                                                                 // «Ionic, hexastyle»
+      [1,-1].forEach(function(q){ B.colonne(q*(w/2-r),.43,q*(w/2-r),.43,1,h,r,hp); });                                        // una colonna dietro ciascuna d'angolo (pianta)
+      B.scatola(w,.18,1.82,0,hp+h,-.04,P.marmo); B.falde(1.92,w*.21,w+.1,0,hp+h+.18,-.04,P.coppi,PI/2,P.marmo);              // trabeazione e tetto
+    });
  }},
  {id:'giulia', nome:'Basilica Giulia', x:-4.6,z:6, ry:-.35, come:'fori', zone:[], fa:function(B){ basilica(B,9.6,4.9,1.9,0,0); }},      // «101 metres long and 49 wide» (Platner e Ashby, Basilica Iulia)
  {id:'rostri', nome:'Rostri', ey:1, x:-5.5,z:-1, ry:-.44, come:'fori', zone:[], fa:function(B){      // la tribuna degli oratori sul lato ovest della piazza: fronte «about 24 metres in length and 3 high» (Platner e Ashby, Rostra Augusti)
@@ -1450,6 +1474,25 @@ var M=[
     B.scatola(.9,.15,.63,0,0,0,P.travertino);                                                                                    // lo zoccolo sulle fondazioni di 9 x 6,3 m
     for(var g=0;g<3;g++) B.scatola(.6,.05*(3-g),.09,0,0,.315+.045+g*.09,P.travertino);                                         // i gradini dal piano del Foro (lato +z, verso la piazza)
     B.dentro(0,.15,0,0,function(B){ muroForato(B,.9,.66,.63,[[0,.4,.55]],P.marmo); B.scatola(.96,.06,.67,0,.66,0,P.marmo).scatola(.9,.2,.63,0,.72,0,P.marmo); });      // il fornice, la cornice, l'attico
+ }},
+ /* Arco di Augusto (29 novembre 2026; l'utente: «Ok fai questo dell'arco»). Platner e Ashby, Arcus Augusti, letta per intero: «The foundations of one of these arches exist between the
+    temple of Julius and that of Castor, being laid on the short axis of the former temple and close to it»; «The middle piers were 2.95 metres wide, and those of the sides 1.35»;
+    «The depth of the middle piers is also greater than that of the side piers»; «The width of the central archway was 4.05 metres and that of those at the side arches 2.55, the
+    breadth of the whole structure being 17.75 metres»; le monete: «a triple arch, surmounted with a quadriga in the centre and barbarians on the sides», e in quelle del 19 a.C.
+    «the central portion is much higher than the sides». Hülsen 1905: «aveva tre luci», «appoggiato al lato meridionale del tempio di Cesare». Posto: le pile della pianta del Foro di
+    Platner collocata sulla scena (pila nord 6,09 6,74, pila sud 5,20 8,13; il centro 5,65 7,44), girate come il Divo Giulio; il passaggio va verso ovest-nord-ovest, lungo il fianco del tempio.
+    Fra le due forme delle monete si è scelta quella del 19 a.C., che la voce dice la più naturale per questi resti («iuxta aedem divi Iuli»). Schema, detto in scheda: le altezze (fornice
+    di mezzo 8,6 m, fornici laterali 5,5, arco 13 m al centro e 8 ai lati), la profondità (5 m al centro, 4,4 ai lati), attici e cornici, il marmo liscio senza colonne; la quadriga e i barbari
+    non si disegnano (non si sa quando sparirono, come per l'arco di Severo); i fornici laterali larghi 2,5 m invece di 2,55, perché i due blocchi non abbiano facce in comune.
+    Quando cadde non si sa: in piedi fino all'852. Niente strozzatura: nessuna strada del modello ci passa sotto (la via Sacra del modello corre a nord del Divo Giulio). */
+ {id:'arcoaugusto', nome:'Arco di Augusto', etichetta:'Arco di Augusto', x:5.65,z:7.44, ry:-.531, come:'fori', zone:[], fa:function(B){
+    var M=P.marmo;
+    B.dentro(0,0,0,PI/2,function(B){                                                                                           // qui x corre lungo la fila delle pile, z lungo il passaggio
+      muroForato(B,.995,1,.5,[[0,.405,.86]],M);                                                                                // il corpo di mezzo: le due pile di 2,95 m e il fornice di 4,05
+      B.scatola(1.035,.05,.54,0,1,0,M).scatola(.995,.25,.5,0,1.05,0,M);                                                        // cornice e attico
+      [1,-1].forEach(function(q){ B.dentro(q*.69,0,0,0,function(B){ muroForato(B,.395,.66,.44,[[-q*.0625,.25,.55]],M); });     // i corpi laterali: il fornice e la pila di 1,35 m
+        B.scatola(.415,.04,.48,q*.69,.66,0,M).scatola(.395,.1,.44,q*.69,.7,0,M); });                                           // cornice e attico bassi
+    });
  }},
  {id:'vesta', nome:'Tempio di Vesta e casa delle Vestali', etichetta:'Vesta', x:7.4,z:9, ry:-.35, come:'fori', zone:[], fa:function(B){
     B.cilindro(.76,.32,0,0,0,P.marmo,null,20).cilindro(.47,1.25,0,.32,0,P.marmo,null,16);                                      // il tempio: rotondo, colonne tutt'attorno, tetto conico con il foro per il fumo; il podio è largo 15 m («a circular foundation … 15.05 metres in diameter», Platner e Ashby, Vesta; 27 novembre 2026: prima 20)
