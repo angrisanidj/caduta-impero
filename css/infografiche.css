@@ -749,14 +749,9 @@
 .ig-c-porte.via{opacity:0}
 .ig-c-battente{stroke:#4E3A1E;stroke-width:.8}
 .ig-c-formella{fill:none;stroke:rgba(255,235,190,.35);stroke-width:.8}
-.ig-c-gradini{fill:#DDD2BC;stroke:rgba(90,70,50,.3);stroke-width:.6;transition:opacity .8s}
-.ig-c-gradini.via{opacity:0}
-.ig-c-gradini.chiesa{opacity:0}
-.ig-c-gradini.chiesa.vis{opacity:1}
-.ig-c-portico{opacity:0;transition:opacity 1s ease}
-.ig-c-portico.vis{opacity:.82}
-.ig-c-tettuccio{fill:#C9704A;stroke:rgba(90,40,20,.4);stroke-width:.7;stroke-dasharray:3 2}
-.ig-c-colonna{fill:#F3EDE1;stroke:rgba(90,70,50,.45);stroke-width:.8;stroke-dasharray:3 2}
+.ig-c-gradini{fill:#DDD2BC;stroke:rgba(90,70,50,.38);stroke-width:.6}
+.ig-c-contraff{fill:#E6DAC4;stroke:rgba(90,70,50,.42);stroke-width:.8}      /* i contrafforti agli angoli (29 novembre 2026: il portichetto è tolto) */
+.ig-c-coppi{fill:none;stroke:#B0603E;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}      /* l'orlo dei coppi sul frontone */
 .ig-c-statue{fill:#6F5129;opacity:0;transition:opacity 1s ease}
 .ig-c-statue.vis{opacity:1}
 .ig-c-croce{fill:none;stroke:#C9A14A;stroke-width:2.4;stroke-linecap:round;opacity:0;transition:opacity .8s}

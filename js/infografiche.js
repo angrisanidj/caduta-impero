@@ -1867,7 +1867,10 @@ function disegnaPantheon(svg,S,W,H){
 
 /* ======================================================================
    10. La Curia nel tempo
-   Aggiunta il 23 novembre 2026. La tavola è la facciata della Curia vista di fronte, disegnata con le misure del modello (js/monumenti.js, curiaAula e curia: aula di 27 x 18 m,
+   Aggiunta il 23 novembre 2026; rivista da capo il 29 novembre 2026 sulla voce «Curia Iulia» di Platner e Ashby (frasi e tabella in coda a src/testi/topografia-fonti.md, «La Curia
+   nel tempo: controllo dell'infografica del 29 novembre»): misure 25,20 x 17,61, contrafforti, porta di 5,90 m, scala, niente portichetto, incendio «di Carino», abside di Onorio I,
+   porte portate al Laterano da Borromini. Quello che segue è il commento del 23 novembre, superato dove dice altro.
+   La tavola è la facciata della Curia vista di fronte, disegnata con le misure del modello (js/monumenti.js, curiaAula e curia: aula di 27 x 18 m,
    zoccolo di lastre di marmo, stucco a finti blocchi, cornice, frontone, tre finestre, porta con i battenti di bronzo; il portichetto «discusso»; le statue di bronzo sul frontone
    come sulle monete della Curia di Augusto, «qui indicative»; la chiesa: stesse mura, niente portico né statue, croce indicativa). Fatti: l'incendio del 283 e la ricostruzione
    di Diocleziano (EVENTI tetrarchia293 e scheda dei Fori in js/dati.js), l'altare della Vittoria tolto nel 357, rimesso «probabilmente sotto Giuliano: le fonti non dicono quando»,
@@ -1884,9 +1887,9 @@ function disegnaPantheon(svg,S,W,H){
    Dalla tappa del 384 si apre sul primo quadro del 357 (campo da di INFO). */
 var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio del 283 alla chiesa di Sant'Adriano",
   fasi:[["Il Foro","Nel Foro romano, l'aula dove si riunisce il Senato: la Curia. Qui la si vede nella città di questa pagina com'è nel 300, dopo la ricostruzione."],
-    ["283","Un incendio devasta il Foro. La Curia brucia."],
-    ["284-305","Diocleziano la fa ricostruire: un'aula alta e stretta, di 27 metri per 18."],
-    ["284-305","La facciata è di mattoni, rivestita di stucco a finti blocchi, con uno zoccolo di lastre di marmo, tre finestre e la porta con i battenti di bronzo. Il portico davanti è discusso; le statue sul frontone sono indicative."],
+    ["283","Al tempo dell'imperatore Carino (283-285) un incendio colpisce il Foro. La Curia brucia."],
+    ["284-305","Diocleziano la fa ricostruire: un'aula di 25 metri per 18. È quella che si vede ancora oggi."],
+    ["284-305","È di calcestruzzo rivestito di mattoni, con un grosso contrafforte a ogni angolo. In basso la facciata ha lastre di marmo, in alto uno stucco che imita blocchi di marmo bianco. Una scala sale alla porta, alta quasi sei metri; sopra la porta ci sono tre grandi finestre. Le statue sul frontone sono indicative."],
     ["357","Durante la sua visita, l'imperatore Costanzo II fa togliere dalla Curia l'altare della dea Vittoria."],
     ["357","Ma, secondo Simmaco, Costanzo rispetta i privilegi delle Vestali e non nega le spese per i riti. Ambrogio osserva che ordinò di togliere l'altare, non di rimetterlo."],
     ["dopo il 357","L'altare torna al suo posto, probabilmente sotto Giuliano: le fonti non dicono quando."],
@@ -1894,10 +1897,10 @@ var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio
     ["384","Simmaco, prefetto di Roma, chiede che l'altare torni nella Curia. Ambrogio, vescovo di Milano, si oppone. Valentiniano II respinge la richiesta."],
     ["392-394","Con l'appoggio del generale Arbogaste, Eugenio diventa imperatore d'Occidente. È cristiano, ma fa doni ai senatori che difendono i culti tradizionali. Paolino di Milano nomina anche l'altare della Vittoria: le fonti divergono."],
     ["593","«Dov'è il Senato?», chiede Gregorio Magno. Il Senato è attestato fino al 603."],
-    ["625-638","Papa Onorio I fa la chiesa del beato Adriano «ai Tre Fati», l'angolo nord del Foro. Che fosse proprio la Curia lo mostrano gli studi sull'edificio."],
-    ["1660","Le porte di bronzo restano al loro posto fino al 1660. Oggi sono in San Giovanni in Laterano."],
+    ["625-638","Papa Onorio I fa nella Curia la chiesa del beato Adriano «ai Tre Fati» e le aggiunge un'abside. La croce sul frontone è indicativa."],
+    ["verso il 1660","Le porte di bronzo restano qui per più di mille anni. Verso il 1660 l'architetto Borromini le porta in San Giovanni in Laterano, dove sono ancora oggi."],
     ["Oggi","La Curia è ancora in piedi: è stata una chiesa fino al Novecento. Così è arrivata fino a noi."]],
-  fonte:"Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono; misure e facciata dai commenti del modello della Curia. L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non dicono quando. La facciata è uno schema dalle misure del modello: il portico davanti è discusso, le statue sul frontone e la croce sono indicative, l'incendio e il cantiere sono disegni. L'altare disegnato è un altare qualsiasi. Le fotografie sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
+  fonte:"Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e le porte portate al Laterano da Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non dicono quando. La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte nostre, come nella città in 3D; le statue sul frontone (sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce sono indicative; l'incendio e il cantiere sono disegni; della Curia di prima del 283 non si conosce la forma. L'altare disegnato è un altare qualsiasi. Le fotografie sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
 function disegnaCuria(svg,S,W,H){
   var oriz=W/H>=1.15, pad=oriz?18:12, defs=el('defs',null,svg), fasi=CURIA.fasi;
   var T=[1400,5200,8600,12600,17600,22400,27400,31000,34400,41000,47000,51200,56800,61400], tFin=T[13]+6200;      // 14 quadri dal 26 novembre 2026: il secondo 357 e il 392-394 vengono da «L'altare della Vittoria»
@@ -1910,11 +1913,14 @@ function disegnaCuria(svg,S,W,H){
   var tav=el('g',{'class':'ig-c-tavola'},svg); el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],rx:12,fill:'url(#ig-c-cielo)','class':'ig-c-fondo'},tav);
   var dentro=el('g',{'clip-path':'url(#ig-c-clip)'},tav);
   /* la facciata, in metri (dal modello): larga 19, muri alti 24, frontone fino a 30; il terreno a quota 0. La scala lascia posto fino a 36,5 m: la croce della chiesa arriva a 34,6 e prima usciva dal riquadro (24 novembre 2026) */
-  var s=Math.min(fb[2]/34,(fb[3]-20)/36.5), x0=fb[0]+fb[2]*(oriz?.5:.35), y0=fb[1]+fb[3]-14, M=function(x,y){ return [x0+x*s,y0-y*s]; };
+  /* se la colonna non ha posto per l'altare (telefono coricato: lo stesso conto di mostraA più sotto), l'altare va nella tavola: la facciata si sposta a sinistra perché il riquadro
+     dell'altare e il cartellino delle porte abbiano posto (29 novembre 2026: a 812 x 375 le scritte scendevano a 11 punti e uscivano dal riquadro) */
+  var fsA0=oriz?Math.min(60,cb[2]/4.4):Math.min(34,W/10.5), ay0=cb[1]+fsA0*.82+(oriz?64:48), altInTav=oriz&&!(Math.min(92,cb[3]-(ay0-cb[1])-30)>=40&&cb[2]>=230);
+  var s=Math.min(fb[2]/34,(fb[3]-20)/36.5), x0=fb[0]+fb[2]*(altInTav?.34:oriz?.5:.35), y0=fb[1]+fb[3]-14, M=function(x,y){ return [x0+x*s,y0-y*s]; };
   function R(p,x1,y1,x2,y2,cl){ var a=M(x1,y2), c=M(x2,y1); return el('rect',{x:r1(a[0]),y:r1(a[1]),width:r1(c[0]-a[0]),height:r1(c[1]-a[1]),'class':cl},p); }
   el('rect',{x:fb[0],y:r1(y0),width:fb[2],height:r1(fb[1]+fb[3]-y0),'class':'ig-c-suolo'},dentro);
   /* la Curia di prima, nel 283: solo un contorno (la sua forma non si disegna) */
-  var prima=el('g',{'class':'ig-c-prima'},dentro), pr1=M(-9.5,0), pr2=M(9.5,24), pr3=M(0,30);
+  var prima=el('g',{'class':'ig-c-prima'},dentro), pr1=M(-8.8,0), pr2=M(8.8,24), pr3=M(0,29.7);
   el('path',{d:'M'+xy(pr1)+' V'+r1(pr2[1])+' L'+xy(pr3)+' L'+r1(pr2[0])+' '+r1(pr2[1])+' V'+r1(pr1[1]),'class':'ig-c-contorno'},prima);
   /* L'incendio del 283, rifatto il 24 novembre 2026 (l'utente: «l'incendio più bello e credibile»): il cielo scurito dal fumo e arrossato in basso, il bagliore sul suolo,
      il contorno annerito della Curia di prima, fiamme a due strati (rosse fuori, chiare dentro) dal basso, dentro l'aula e sul tetto, faville che salgono, colonne di fumo che si
@@ -1949,48 +1955,59 @@ function disegnaCuria(svg,S,W,H){
   /* la nuova Curia: sale dal basso dentro il cantiere */
   var cpC=el('clipPath',{id:'ig-c-sale'},defs), cpR=el('rect',{x:fb[0],y:r1(y0),width:fb[2],height:0},cpC);
   var nuova=el('g',{'clip-path':'url(#ig-c-sale)'},dentro), fac=el('g',null,nuova);
-  R(fac,-9.5,0,9.5,24,'ig-c-stucco');
+  /* 29 novembre 2026, sulla voce «Curia Iulia» di Platner e Ashby letta per intero e sul modello rifatto lo stesso giorno (js/monumenti.js, curiaAula e curiaScala): aula larga
+     17,61 m (prima 19), «a huge buttress at each angle», marmo in basso e stucco «in imitation of white marble blocks» in alto, «A flight of steps», porta «5.90 metres in height»
+     (prima 10,4), «Over the door were three large windows» (centri a ±5,5 m, da 10,5 a 16,5 m, archi in cima come nel modello); niente portichetto: la voce non lo nomina.
+     Altezza (24 m), forma dei contrafforti (3 m, fino a 24,5), cinque gradini fino a 2,5 m e misura delle finestre: schema, come nel modello */
+  R(fac,-8.8,0,8.8,24,'ig-c-stucco');
   var blocchi=el('g',{'class':'ig-c-blocchi'},fac), bd='';
-  for(var yb=8.5;yb<23.2;yb+=1.25){ var a1=M(-9.5,yb), a2=M(9.5,yb); bd+='M'+xy(a1)+' H'+r1(a2[0])+' '; var off=((yb-8.5)/1.25)%2?1.5:0; for(var xb=-9.5+off;xb<9.5;xb+=3){ var v1=M(xb,yb), v2=M(xb,Math.min(23.2,yb+1.25)); bd+='M'+xy(v1)+' V'+r1(v2[1])+' '; } }
+  for(var yb=8.5;yb<23.2;yb+=1.25){ var a1=M(-8.8,yb), a2=M(8.8,yb); bd+='M'+xy(a1)+' H'+r1(a2[0])+' '; var off=((yb-8.5)/1.25)%2?1.5:0; for(var xb=-8.8+off;xb<8.8;xb+=3){ var v1=M(xb,yb), v2=M(xb,Math.min(23.2,yb+1.25)); bd+='M'+xy(v1)+' V'+r1(v2[1])+' '; } }
   el('path',{d:bd},blocchi);
   /* la luce (24 novembre 2026, «i dettagli più curati»): il sole da sinistra schiarisce il muro e lo scurisce verso destra, la cornice getta un'ombra sotto di sé */
   grad(defs,'ig-c-luce',[[0,'#FFFFFF',.22],[.55,'#FFFFFF',0],[1,'#5A4430',.16]],{x1:0,y1:0,x2:1,y2:0}); grad(defs,'ig-c-sotto',[[0,'#5A4430',.32],[1,'#5A4430',0]]);
-  R(fac,-9.5,8.5,9.5,24,'ig-c-luce'); R(fac,-9.5,21.6,9.5,23.2,'ig-c-sottocornice');
-  var zoccolo=R(fac,-9.8,0,9.8,8.5,'ig-c-marmo'), zl=''; for(var xz=-9.8;xz<9.8;xz+=2.45){ var z1=M(xz,0), z2=M(xz,8.5); zl+='M'+xy(z1)+' V'+r1(z2[1])+' '; } el('path',{d:zl,'class':'ig-c-giunti'},fac);
-  var cornice=R(fac,-10,23.2,10,24.2,'ig-c-cornice');
-  var f1=M(-10,24.2), f2=M(10,24.2), f3=M(0,30); var frontone=el('path',{d:'M'+xy(f1)+' L'+xy(f3)+' L'+xy(f2)+' Z','class':'ig-c-frontone'},fac);
-  var fi1=M(-6.4,25.4), fi2=M(6.4,25.4), fi3=M(0,28.9); el('path',{d:'M'+xy(fi1)+' L'+xy(fi3)+' L'+xy(fi2)+' Z','class':'ig-c-timpano'},fac);
-  var finestre=el('g',{'class':'ig-c-finestre'},fac); [-6.3,0,6.3].forEach(function(cx){ var a=M(cx-1.9,13), b=M(cx+1.9,19.6), rr=(b[0]-a[0])/2; el('path',{d:'M'+xy(a)+' V'+r1(b[1]+rr)+' A'+r1(rr)+' '+r1(rr)+' 0 0 1 '+r1(b[0])+' '+r1(b[1]+rr)+' V'+r1(a[1])+' Z'},finestre); });
-  [-6.3,0,6.3].forEach(function(cx){ R(fac,cx-2.3,12.35,cx+2.3,13,'ig-c-marmo'); });      // i davanzali
-  R(fac,-9.8,8.1,9.8,8.6,'ig-c-cornice');      // il listello sopra lo zoccolo
-  R(fac,-2.9,12.9,2.9,13.8,'ig-c-marmo');      // l'architrave della porta
-  var vano=R(fac,-2.3,2.5,2.3,12.9,'ig-c-vano');
-  var porte=el('g',{'class':'ig-c-porte'},fac); [-1,1].forEach(function(sx){ var g=el('g',null,porte), a=M(sx<0?-2.2:0.05,2.5), b=M(sx<0?-0.05:2.2,12.8); el('rect',{x:r1(a[0]),y:r1(b[1]),width:r1(b[0]-a[0]),height:r1(a[1]-b[1]),fill:'url(#ig-c-bronzo)','class':'ig-c-battente'},g);
-    for(var k=0;k<4;k++){ var c1=M(sx<0?-1.9:.35,3.2+k*2.35), c2=M(sx<0?-.35:1.9,4.9+k*2.35); el('rect',{x:r1(c1[0]),y:r1(c2[1]),width:r1(c2[0]-c1[0]),height:r1(c1[1]-c2[1]),'class':'ig-c-formella'},g); } });
+  R(fac,-8.8,8.5,8.8,24,'ig-c-luce'); R(fac,-8.8,21.6,8.8,23.2,'ig-c-sottocornice');
+  var zoccolo=R(fac,-8.8,0,8.8,8.5,'ig-c-marmo'), zl=''; for(var xz=-8.8;xz<8.8;xz+=2.2){ var z1=M(xz,0), z2=M(xz,8.5); zl+='M'+xy(z1)+' V'+r1(z2[1])+' '; } el('path',{d:zl,'class':'ig-c-giunti'},fac);
+  R(fac,-8.8,8.1,8.8,8.6,'ig-c-cornice');      // il listello sopra lo zoccolo
+  /* i quattro contrafforti: dal davanti se ne vedono due, ai lati della facciata, un poco più alti del cornicione */
+  [-1,1].forEach(function(a){ R(fac,a<0?-9.8:6.8,0,a<0?-6.8:9.8,24.5,'ig-c-contraff'); R(fac,a<0?-9.8:6.8,8.5,a<0?-6.8:9.8,24.5,'ig-c-luce'); });
+  var cornice=R(fac,-9.3,23.2,9.3,24.2,'ig-c-cornice');
+  var f1=M(-9.3,24.2), f2=M(9.3,24.2), f3=M(0,29.7); var frontone=el('path',{d:'M'+xy(f1)+' L'+xy(f3)+' L'+xy(f2)+' Z','class':'ig-c-frontone'},fac);
+  el('path',{d:'M'+xy(M(-9.5,24.1))+' L'+xy(M(0,29.85))+' L'+xy(M(9.5,24.1)),'class':'ig-c-coppi'},fac);      // l'orlo dei coppi sulle due falde (tetto di coppi: scelta del modello)
+  var fi1=M(-6,25.3), fi2=M(6,25.3), fi3=M(0,28.6); el('path',{d:'M'+xy(fi1)+' L'+xy(fi3)+' L'+xy(fi2)+' Z','class':'ig-c-timpano'},fac);
+  var finestre=el('g',{'class':'ig-c-finestre'},fac); [-5.5,0,5.5].forEach(function(cx){ var a=M(cx-1.2,10.5), b=M(cx+1.2,16.5), rr=(b[0]-a[0])/2; el('path',{d:'M'+xy(a)+' V'+r1(b[1]+rr)+' A'+r1(rr)+' '+r1(rr)+' 0 0 1 '+r1(b[0])+' '+r1(b[1]+rr)+' V'+r1(a[1])+' Z'},finestre); });
+  [-5.5,0,5.5].forEach(function(cx){ R(fac,cx-1.6,9.95,cx+1.6,10.5,'ig-c-marmo'); });      // i davanzali
+  R(fac,-2.5,8.4,2.5,9.4,'ig-c-marmo');      // l'architrave della porta
+  var vano=R(fac,-2,2.5,2,8.4,'ig-c-vano');
+  var porte=el('g',{'class':'ig-c-porte'},fac); [-1,1].forEach(function(sx){ var g=el('g',null,porte), a=M(sx<0?-1.95:0.05,2.5), b=M(sx<0?-0.05:1.95,8.35); el('rect',{x:r1(a[0]),y:r1(b[1]),width:r1(b[0]-a[0]),height:r1(a[1]-b[1]),fill:'url(#ig-c-bronzo)','class':'ig-c-battente'},g);
+    for(var k=0;k<4;k++){ var c1=M(sx<0?-1.7:.3,2.95+k*1.35), c2=M(sx<0?-.3:1.7,3.95+k*1.35); el('rect',{x:r1(c1[0]),y:r1(c2[1]),width:r1(c2[0]-c1[0]),height:r1(c1[1]-c2[1]),'class':'ig-c-formella'},g); } });
   /* dove vanno le porte (fase del 1660, dal commento del monumento curia: in San Giovanni in Laterano dal 1660): un cartellino chiaro a destra della facciata, sopra la strada
      dei battenti, a capo se serve; prima era una riga corsiva sottile sopra la facciata e sul telefono non si leggeva (24 novembre 2026) */
-  var pVia=el('g',{'class':'ig-c-porte-via'},dentro), xV=M(10.6,0)[0]+10, wV=fb[0]+fb[2]-10-xV, yV=M(0,24)[1], fV=wV<150?13:14.5;
+  var pVia=el('g',{'class':'ig-c-porte-via'},dentro), xV=M(10.2,0)[0]+10, wV=fb[0]+fb[2]-10-xV, yV=M(0,24)[1], fV=wV<150?13:14.5;
   var pViaR=el('rect',{x:r1(xV),y:r1(yV),rx:9,'class':'ig-c-porte-via-f'},pVia), pViaT=el('text',{x:r1(xV+10),y:r1(yV+fV+5),'class':'ig-c-porte-via-t'},pVia); pViaT.style.fontSize=fV+'px';
-  var nV=adatta(pViaT,'verso San Giovanni in Laterano →',wV*.88-20,{lh:fV*1.25,min:11}), wT=0; fV=corpo(pViaT); [].forEach.call(pViaT.childNodes,function(ts){ wT=Math.max(wT,largo(ts)); });
+  var nV=adatta(pViaT,'verso San Giovanni in Laterano →',wV*.88-20,{lh:fV*1.25}), wT=0; fV=corpo(pViaT); [].forEach.call(pViaT.childNodes,function(ts){ wT=Math.max(wT,largo(ts)); });
   pViaR.setAttribute('width',r1(Math.min(wV,wT*1.1+20))); pViaR.setAttribute('height',r1(nV*fV*1.25+12));
-  var gradini=R(fac,-7.5,0,7.5,2.5,'ig-c-gradini'), gradChiesa=R(fac,-5,0,5,1.8,'ig-c-gradini chiesa');
-  /* il portichetto (discusso) e le statue (indicative) */
-  var portico=el('g',{'class':'ig-c-portico'},fac); R(portico,-7.2,11.5,7.2,12.4,'ig-c-tettuccio'); [-6.2,-2.07,2.07,6.2].forEach(function(cx){ R(portico,cx-.42,2.5,cx+.42,11.5,'ig-c-colonna'); });
-  var statue=el('g',{'class':'ig-c-statue'},fac); [[0,30,1.2],[-9.6,24.2,.9],[9.6,24.2,.9]].forEach(function(q){ var b=M(q[0],q[1]), h=3.2*s*q[2]+3;
+  /* la scala: cinque gradini fino alla soglia, 2,5 m più su (numero e larghezza: schema, come nel modello). Resta anche nella chiesa: Platner e Ashby dicono che dopo Onorio I
+     si seppellivano corpi «in the concrete core of the steps» (prima nel 630 la scala diventava più bassa) */
+  var gradini=el('g',{'class':'ig-c-gradini'},fac); for(var kg=0;kg<5;kg++) R(gradini,-4.5+kg*.05,kg*.5,4.5-kg*.05,(kg+1)*.5,'');
+  /* le statue sul frontone (indicative: sulle monete la Curia di Augusto ha in cima una Vittoria sul globo, Platner e Ashby); nel modello spariscono nel 455, con i bronzi
+     presi dai Vandali (scelta del modello). Il portichetto «discusso» che stava qui è tolto il 29 novembre 2026: la voce letta non lo nomina */
+  var statue=el('g',{'class':'ig-c-statue'},fac); [[0,29.7,1.2],[-8.3,24.5,.9],[8.3,24.5,.9]].forEach(function(q){ var b=M(q[0],q[1]), h=3.2*s*q[2]+3;
     el('path',{d:'M'+r1(b[0]-h*.16)+' '+r1(b[1])+' L'+r1(b[0]-h*.12)+' '+r1(b[1]-h*.7)+' Q'+r1(b[0])+' '+r1(b[1]-h*.84)+' '+r1(b[0]+h*.12)+' '+r1(b[1]-h*.7)+' L'+r1(b[0]+h*.16)+' '+r1(b[1])+' Z'},statue); el('circle',{cx:r1(b[0]),cy:r1(b[1]-h*.9),r:r1(h*.12)},statue); });
-  var cr=M(0,30), croce=el('path',{d:'M'+r1(cr[0])+' '+r1(cr[1])+' v'+r1(-4.6*s)+' M'+r1(cr[0]-1.3*s)+' '+r1(cr[1]-3.4*s)+' h'+r1(2.6*s),'class':'ig-c-croce'},fac);
+  var cr=M(0,29.7), croce=el('path',{d:'M'+r1(cr[0])+' '+r1(cr[1])+' v'+r1(-4.6*s)+' M'+r1(cr[0]-1.3*s)+' '+r1(cr[1]-3.4*s)+' h'+r1(2.6*s),'class':'ig-c-croce'},fac);
   /* il ponteggio del cantiere */
   var ponteggio=el('g',{'class':'ig-c-ponteggio'},dentro), pd=''; for(var xp=-11;xp<=11;xp+=3.67){ var q1=M(xp,0), q2=M(xp,31); pd+='M'+xy(q1)+' V'+r1(q2[1])+' '; } for(var yp=3;yp<=30;yp+=3.5){ var h1=M(-11,yp), h2=M(11,yp); pd+='M'+xy(h1)+' H'+r1(h2[0])+' '; }
   el('path',{d:pd},ponteggio);
   /* il velo del Senato vuoto (593) */
   var velo=el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],'class':'ig-c-velo'},dentro);
-  var quota=el('g',{'class':'ig-p-quota'},dentro), qa=M(-9.5,-1.6), qb=M(9.5,-1.6); el('path',{d:'M'+xy(qa)+' H'+r1(qb[0])+' M'+r1(qa[0])+' '+r1(qa[1]-4)+' v8 M'+r1(qb[0])+' '+r1(qb[1]-4)+' v8'},quota);
+  var quota=el('g',{'class':'ig-p-quota'},dentro), qa=M(-8.8,-1.6), qb=M(8.8,-1.6); el('path',{d:'M'+xy(qa)+' H'+r1(qb[0])+' M'+r1(qa[0])+' '+r1(qa[1]-4)+' v8 M'+r1(qb[0])+' '+r1(qb[1]-4)+' v8'},quota);
   /* la nota «facciata: schema» sta nella striscia del suolo, sotto i gradini, su una riga sola e più scura: sul telefono, su tre righe, finiva sullo zoccolo e sulle colonne
      del portico e si leggeva poco (26 novembre 2026) */
   var etS=tx(dentro,fb[0]+10,fb[1]+fb[3]-3,'ig-p-dida vis','','start'); etS.style.fill='#5F554B'; adatta(etS,'facciata: schema dal modello',fb[2]-20,{righe:1});
   /* le fotografie: il Foro nel 300 (all'inizio), la Curia nel 384 e Sant'Adriano nel 700 (alla fine, prima e dopo) */
   var X0=.8, Z0=-5.1, ry=-.35, fx2=Math.sin(ry), fz2=Math.cos(ry), hC=.8;
-  var posaV={t:[X0,hC+1.4,Z0],c:[X0+fx2*10.8-fz2*4.6,hC+5.6,Z0+fz2*10.8+fx2*4.6]}, posaF={t:[X0+1,hC+.6,Z0-2],c:[X0+fx2*20+6,hC+12.5,Z0+fz2*20]};
+  /* la posa vicina (384 e 700, prima e dopo): 75 m davanti alla facciata, un poco a destra, a 29 m d'altezza; si vedono la facciata, un fianco coi contrafforti, la scala e la croce.
+     Prima (108 m, molto di lato e dall'alto) la Curia era piccola e nel 384 la copriva in parte un edificio bianco in primo piano (29 novembre 2026) */
+  var posaV={t:[X0,hC+1.2,Z0],c:[X0+fx2*7.5+fz2*2.2,hC+2.9,Z0+fz2*7.5-fx2*2.2]}, posaF={t:[X0+1,hC+.6,Z0-2],c:[X0+fx2*20+6,hC+12.5,Z0+fz2*20]};
   var foto=[0,1,2].map(function(){ return el('image',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],preserveAspectRatio:'xMidYMid slice','class':'ig-p-img'},dentro); }), fOk=[false,false,false], pCuria=null, cW=.5;
   var cpW=el('clipPath',{id:'ig-c-wipe'},defs), cpWr=el('rect',{x:fb[0],y:fb[1],width:fb[2]/2,height:fb[3]},cpW); foto[1].setAttribute('clip-path','url(#ig-c-wipe)'); dentro.insertBefore(foto[2],foto[1]);      // il 384 sta sopra il 700 e si vede a sinistra della lama
  
@@ -1998,14 +2015,15 @@ function disegnaCuria(svg,S,W,H){
   var dW1=tx(dentro,fb[0]+12,fb[1]+fb[3]-14,'ig-c-wipe-t','384 · la Curia','start'), dW2=tx(dentro,fb[0]+fb[2]-12,fb[1]+fb[3]-14,'ig-c-wipe-t','700 · Sant\'Adriano','end');
   var pd=cursorePD(S,fb,'Prima e dopo: la Curia nel 384 e Sant\'Adriano nel 700',function(f){ return f<.15?'quasi tutto il 700, Sant\'Adriano':f>.85?'quasi tutto il 384, la Curia':'a sinistra il 384, a destra il 700'; },function(){ if(ultimoT!=null) S.passo(ultimoT); });
   var dida=el('g',{'class':'ig-p-dida-f'},dentro), didaR=el('rect',{x:fb[0]+10,y:fb[1]+fb[3]-30,height:20,rx:10,'class':'ig-p-dida-fondo'},dida), didaT=tx(dida,fb[0]+20,fb[1]+fb[3]-16,'ig-p-dida-t','La città di questa pagina, anno 300');
-  fissa(didaR,'width',r1(largo(didaT)+20));
+  fissa(didaR,'width',r1(largo(didaT)+20)); didaR.style.fill='rgba(20,14,10,.72)';      // più scuro: sul cielo chiaro del 300 il contrasto era 4 a 1 (29 novembre 2026)
   var fCuria=fumetto(dentro,fb,'la Curia','dx');
   fotogrammi('curia',[{a:300,posa:posaF,punti:[['curia',X0,hC+1.6,Z0]]},{a:384,posa:posaV,punti:[['curia',X0,hC+1.3,Z0]]},{a:700,posa:posaV}],null,Math.round(fb[2]),Math.round(fb[3]),[],function(i,r){ href(foto[i],r.url); fOk[i]=true; if(i===0&&r.p&&r.p.curia) pCuria=r.p.curia; if(i===1&&r.p&&r.p.curia) cW=clamp(r.p.curia[0],.3,.7); if(ultimoT!=null) S.passo(ultimoT); });
   /* i fumetti sulla facciata */
   function frac(x,y){ var p=M(x,y); return [(p[0]-fb[0])/fb[2],(p[1]-fb[1])/fb[3]]; }
-  var F={zoccolo:[fumetto(svg,fb,'zoccolo di marmo','sx'),frac(-7,5)],stucco:[fumetto(svg,fb,'stucco a finti blocchi','sx'),frac(-7.5,20)],finestre:[fumetto(svg,fb,'tre finestre','dx'),frac(6.3,17)],
-    porte:[fumetto(svg,fb,'porte di bronzo','dx'),frac(1.2,7)],portico:[fumetto(svg,fb,'portico: discusso','sx'),frac(-6.2,9)],statue:[fumetto(svg,fb,'statue: indicative','dx'),frac(9.6,26)],
-    croce:[fumetto(svg,fb,'croce: indicativa','dx'),frac(0,32)],misura:[fumetto(svg,fb,'fronte: 19 m','dx'),frac(8,-1.6)]};
+  var F={zoccolo:[fumetto(svg,fb,'lastre di marmo','sx'),frac(-4.5,5)],stucco:[fumetto(svg,fb,'stucco a finti blocchi','sx'),frac(-3,20.5)],finestre:[fumetto(svg,fb,'tre finestre','dx'),frac(5.5,14)],
+    porte:[fumetto(svg,fb,'porte di bronzo','dx'),frac(1,6)],contrafforti:[fumetto(svg,fb,'contrafforte','sx'),frac(-8.3,15)],scala:[fumetto(svg,fb,'scala','dx'),frac(3.5,1.3)],
+    statue:[fumetto(svg,fb,'statue: indicative','dx'),frac(8.3,26)],
+    croce:[fumetto(svg,fb,'croce: indicativa','dx'),frac(0,32)],misura:[fumetto(svg,fb,'fronte: 17,6 m','dx'),frac(8,-1.6)]};
   /* le voci del 384 e del 593, sopra la tavola */
   function carta(x,y,w,q,chi,cl){ var g=el('g',{'class':'ig-c-voce '+(cl||'')},svg), t=el('text',{x:r1(x+14),y:r1(y+24),'class':'ig-c-voce-t'},g), n=avvolgi(t,q,w-28,20), hh=n*20+44;
     el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(hh),rx:10,'class':'ig-c-voce-fondo'},g).parentNode.insertBefore(g.lastChild,g.firstChild); tx(g,x+14,y+24+n*20+6,'ig-c-voce-chi',chi); g._h=hh; return g; }
@@ -2032,20 +2050,20 @@ function disegnaCuria(svg,S,W,H){
   /* l'altare della Vittoria: un altare qualsiasi, che entra ed esce */
   var ay=cb[1]+fsA*.82+(oriz?64:48), ah=Math.min(oriz?92:62,cb[3]-(ay-cb[1])-30), gA=el('g',{'class':'ig-c-altare-box'},gC), mostraA=ah>=40&&!stretta, ayQ=ay, inTav=false, xL=0, wL=0, fondoA=null;
   /* senza posto nella colonna (telefono in piedi) l'altare va nella tavola, a destra della facciata: prima stava in alto a sinistra e copriva il frontone */
-  if(!mostraA){ inTav=true; mostraA=true; xL=M(10.8,0)[0]+8; wL=fb[0]+fb[2]-8-xL; ah=Math.min(44,fb[3]*0.19); ay=fb[1]+16; svg.appendChild(gA); fondoA=el('rect',{x:r1(xL),y:r1(ay-8),width:r1(wL),rx:10,'class':'ig-c-altare-fondo'},gA); }
+  if(!mostraA){ inTav=true; mostraA=true; xL=M(10.4,0)[0]+8; wL=fb[0]+fb[2]-8-xL; ah=Math.min(44,fb[3]*0.19); ay=fb[1]+16; svg.appendChild(gA); fondoA=el('rect',{x:r1(xL),y:r1(ay-8),width:r1(wL),rx:10,'class':'ig-c-altare-fondo'},gA); }
   var aw=ah*0.62, ax=inTav?xL+10:cb[0]+8, alt=el('g',{'class':'ig-c-altare'},gA), alGhost=el('g',{'class':'ig-c-altare-ombra'},gA);
   function altare(p){ var P=function(x,y){ return xy([ax+x*aw,ay+y*ah]); };
     el('path',{d:'M'+P(.05,1)+' L'+P(.95,1)+' L'+P(.95,.9)+' L'+P(.85,.86)+' L'+P(.85,.32)+' L'+P(.95,.27)+' L'+P(.95,.18)+' L'+P(.05,.18)+' L'+P(.05,.27)+' L'+P(.15,.32)+' L'+P(.15,.86)+' L'+P(.05,.9)+' Z'},p);
     el('path',{d:'M'+P(.02,.18)+' Q'+P(.02,.06)+' '+P(.16,.08)+' L'+P(.84,.08)+' Q'+P(.98,.06)+' '+P(.98,.18)+' Z'},p); el('path',{d:'M'+P(.3,.45)+' Q'+P(.5,.38)+' '+P(.7,.45)+' L'+P(.7,.7)+' Q'+P(.5,.76)+' '+P(.3,.7)+' Z','class':'ig-c-altare-rilievo'},p); }
   altare(alt); altare(alGhost);
   var tX=ax+aw+(inTav?10:14), aT=el('text',{x:r1(tX),y:r1(ay+ah*(inTav?.3:.38)),'class':'ig-c-alt-tit'},gA), nT=1;
-  if(inTav) nT=adatta(aT,'l\'altare della Vittoria',xL+wL-10-tX,{lh:17,min:11}); else { aT.textContent='l\'altare della Vittoria'; if(tX+largo(aT)>cb[0]+cb[2]) aT.textContent='l\'altare'; }
+  if(inTav) nT=adatta(aT,'l\'altare della Vittoria',xL+wL-10-tX,{lh:17}); else { aT.textContent='l\'altare della Vittoria'; if(tX+largo(aT)>cb[0]+cb[2]) aT.textContent='l\'altare'; }
   var sX=inTav?xL+10:tX, sY=inTav?Math.max(ay+ah,ay+ah*.3+(nT-1)*17)+18:ay+ah*0.38+19, wS=inTav?wL-20:cb[0]+cb[2]-tX, aS=el('text',{x:r1(sX),y:r1(sY),'class':'ig-c-alt-st'},gA);
-  function statoA(s0){ if(aS._s===s0) return; aS._s=s0; aS.textContent=''; aS.style.fontSize=''; if(inTav){ adatta(aS,s0,wS,{lh:15,min:11}); return; } aS.textContent=s0; if(largo(aS)>wS) aS.style.fontSize='12px'; }
+  function statoA(s0){ if(aS._s===s0) return; aS._s=s0; aS.textContent=''; aS.style.fontSize=''; if(inTav){ adatta(aS,s0,wS,{lh:15}); return; } aS.textContent=s0; if(largo(aS)>wS) aS.style.fontSize='12px'; }
   if(fondoA){ var nMax=1; ['nella Curia','tolto da Costanzo II','rimesso, probabilmente sotto Giuliano','tolto da Graziano','la richiesta di Simmaco è respinta','sotto Eugenio: le fonti divergono'].forEach(function(s0){ aS.textContent=''; nMax=Math.max(nMax,avvolgi(aS,s0,wS,15)); }); aS.textContent=''; fondoA.setAttribute('height',r1(sY+(nMax-1)*15+12-(ay-8))); }
   var yQ=inTav?ayQ:ay+ah+22, gQ=el('g',{'class':'ig-p-cita'},gC), qVista=-2;
   var CQ={5:["«Ordinò di toglierlo, non ordinò di rimetterlo.»","Ambrogio, Lettera 18, 32, su Costanzo II"],11:["«Fece la chiesa del beato Adriano ai Tre Fati, la dedicò e vi offrì molti doni.»","Liber Pontificalis, vita di Onorio I"]};
-  var SCH={1:[['il fuoco','devasta il Foro']],2:[['aula','27 × 18 m'],['la rifà','Diocleziano'],['anni','284-305']],9:[['Eugenio','cristiano, fa doni ai senatori pagani'],['Paolino','nomina anche l\'altare'],['le fonti','divergono']],10:[['il Senato','attestato fino al 603']],12:[['porte di bronzo','qui fino al 1660'],['oggi','in San Giovanni in Laterano']],13:[['la Curia','ancora in piedi'],['chiesa','fino al Novecento']]};
+  var SCH={1:[['il fuoco','al tempo di Carino']],2:[['aula','25,2 × 17,6 m'],['la rifà','Diocleziano'],['anni','284-305']],9:[['Eugenio','cristiano, fa doni ai senatori pagani'],['Paolino','nomina anche l\'altare'],['le fonti','divergono']],10:[['il Senato','attestato fino al 603']],12:[['le porta via','Borromini'],['oggi','in San Giovanni in Laterano']],13:[['la Curia','ancora in piedi'],['chiesa','fino al Novecento']]};
   function scriviQ(i){ gQ.textContent=''; var c=CQ[i]; if(stretta) return;
     if(!c && SCH[i]){ var rr=SCH[i], rh2=oriz?28:24, y0q=mostraA&&!inTav&&i>=4&&i<10?yQ:ayQ, wl0=oriz?118:104; if(y0q+rr.length*rh2>cb[1]+cb[3]) rr=rr.slice(0,Math.max(0,Math.floor((cb[1]+cb[3]-y0q)/rh2)));
       rr.forEach(function(r,j){ var y=y0q+j*rh2; el('line',{x1:r1(cb[0]),x2:r1(cb[0]+cb[2]),y1:r1(y),y2:r1(y),'class':'ig-p-sch-filo'},gQ); var kq=tx(gQ,cb[0],y+rh2*.66,'ig-p-sch-k',r[0].toUpperCase()), wl=Math.max(wl0,largo(kq)*1.1+12); var v=tx(gQ,cb[0]+wl,y+rh2*.68,'ig-p-sch-v',r[1]);      /* la chiave lunga («PORTE DI BRONZO») spinge il valore a destra: prima ci finiva sopra */ if(largo(v)>cb[2]-wl) v.style.fontSize='14px'; if(largo(v)>cb[2]-wl){ v.setAttribute('x',r1(cb[0])); v.setAttribute('y',r1(y+rh2*.68+16)); } });
@@ -2065,17 +2083,19 @@ function disegnaCuria(svg,S,W,H){
     var su=E.io(fase(t,T[2]+200,T[3]-600)); fissa(cpR,'y',r1(y0-su*(y0-fb[1]))); fissa(cpR,'height',r1(su*(y0-fb[1])+2)); cls(ponteggio,'vis',t>=T[2]&&t<T[3]+400);
     cls(blocchi,'vis',t>=T[3]); cls(porte,'vis',true); cls(finestre,'vis',true);
     var chiesa=i>=11, porteVia=i>=12;
-    cls(portico,'vis',su>=1&&!chiesa); cls(statue,'vis',su>=1&&!chiesa); cls(croce,'vis',chiesa); cls(gradini,'via',chiesa); cls(gradChiesa,'vis',chiesa);
+    cls(statue,'vis',su>=1&&i<10); cls(croce,'vis',chiesa);      // le statue: via nel 455 come nel modello, quindi già nel 593
     var dp=E.io(fase(t,T[12]+500,T[12]+2200)); fissa(porte,'transform',dp>0?'translate('+r1(dp*fb[2]*0.7)+',0)':''); cls(porte,'via',dp>=1); cls(pVia,'vis',dp>0.15&&i===12);
     cls(velo,'vis',i===10); cls(quota,'vis',i===2&&t>=T[2]+1600); cls(etS,'vis',t>=T[2]&&!(i===2&&t>=T[2]+1600)&&i!==10&&!(fin&&fOk[1]&&fOk[2]));      // non sotto il velo del 593
     /* le fotografie della fine: prima e dopo */
     var vF=fin&&fOk[1]&&fOk[2]; cls(foto[2],'vis',vF); cls(foto[1],'vis',vF); var wp=fase(t,T[13]+1400,T[13]+5200), fw=cW+0.2*Math.sin(wp*Math.PI*2)*(1-wp*0.4);
     if(!fin) pd.libera(); if(pd.mano) fw=pd.f; else pd.metti(fw); pd.mostra(vF); var wx=fb[0]+fb[2]*fw;      // presa in mano, la lama sta dove la lascia chi guarda
-    fissa(cpWr,'width',r1(wx-fb[0])); fissa(lama,'transform','translate('+r1(wx)+',0)'); cls(lama,'vis',vF); cls(dW1,'vis',vF); cls(dW2,'vis',vF);
+    fissa(cpWr,'width',r1(wx-fb[0])); fissa(lama,'transform','translate('+r1(wx)+',0)'); cls(lama,'vis',vF);
+    /* i due nomi degli anni si spengono quando la lama ci passa sopra (29 novembre 2026: la prova delle scritte la trovava sopra «700 · Sant'Adriano» a 393 punti) */
+    if(dW1._w==null){ dW1._w=largo(dW1); dW2._w=largo(dW2); } cls(dW1,'vis',vF&&wx>fb[0]+12+dW1._w+16); cls(dW2,'vis',vF&&wx<fb[0]+fb[2]-12-dW2._w-16);
     /* i fumetti */
     function Fu(k,da,a){ var f=F[k]; cls(f[0],'vis',t>=da&&t<a); f[0].metti(f[1]); }
-    var uno=fb[2]<520, seq=['stucco','zoccolo','finestre','porte','portico','statue'];      // sul telefono i cartellini della facciata vengono uno alla volta
-    Fu('misura',T[2]+1800,T[3]-200); seq.forEach(function(k,j){ var da=T[3]+200+j*(uno?760:400); Fu(k,da,uno?da+740:T[4]-300); });
+    var uno=fb[2]<520, seq=['stucco','zoccolo','contrafforti','finestre','porte','scala','statue'];      // sul telefono i cartellini della facciata vengono uno alla volta
+    Fu('misura',T[2]+1800,T[3]-200); seq.forEach(function(k,j){ var da=T[3]+200+j*(uno?660:400); Fu(k,da,uno?da+620:T[4]-300); });      // sette cartellini dal 29 novembre 2026: sul telefono finiscono prima del quadro dopo
     Fu('croce',T[11]+1200,T[12]-200);
     /* l'altare */
     var st=i<4||i===4&&t<T[4]+1500?'c':i===4||i===5?'via':i===6?'forse':i===9?'eugenio':'via2';      // 392-394: solo l'ombra, col punto di domanda: le fonti divergono
@@ -2088,7 +2108,8 @@ function disegnaCuria(svg,S,W,H){
     cls(gR,'vis',t>=T[0]+300); fissa(cur,'transform','translate('+r1(X(a))+',0)'); fissa(cpNr,'width',r1(Math.max(0,X(a)-rx0+2)));
     /* la colonna */
     cls(gC,'vis',t>=T[0]-200);
-    if(i!==visto){ visto=i; scrivi(tA,i<0?'':fasi[ii][0]); var fa=fsA; tA.style.fontSize=fa+'px'; while(largo(tA)>cb[2]&&fa>18){ fa-=2; tA.style.fontSize=fa+'px'; } tSt.textContent=''; if(i>=0) avvolgi(tSt,STATI[ii],cb[2],17); scriviQ(ii); }
+    if(i!==visto){ visto=i; scrivi(tA,i<0?'':fasi[ii][0]); var fa=fsA; tA.style.fontSize=fa+'px'; while(largo(tA)>cb[2]&&fa>18){ fa-=2; tA.style.fontSize=fa+'px'; } tSt.textContent=''; tSt.style.fontSize=''; if(i>=0){ avvolgi(tSt,STATI[ii],cb[2],17); var wS0=0; [].forEach.call(tSt.childNodes,function(q){ wS0=Math.max(wS0,largo(q)); }); if(wS0>cb[2]) tSt.style.fontSize=Math.max(12,Math.floor(15*cb[2]/wS0))+'px'; }      /* una parola sola più larga della colonna («RICOSTRUZIONE» a 812 x 375) si stringe */
+      scriviQ(ii); }
   };
   S.dura=tFin;
   S.battute=fasi.map(function(f,j){ return {t:T[j],anno:f[0],testo:f[1]}; });
