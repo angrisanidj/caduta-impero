@@ -267,69 +267,71 @@ Le dieci più importanti: 4, 5, 15, 20, 22, 25, 32, 42, 46, 47.
 
 ## E: ferme per mancanza di fonti
 
-| N | Che cosa manca | Dove cercarla |
-|---|---|---|
-| 19 | Richmond 1930 e Gatti 1936 sull'Emporio | JSTOR (Papers of the British School at Rome), Bullettino comunale su archive.org |
-| 32 | San Marcello nel 418 (resta di it.wikipedia) | Liber Pontificalis, vita di Bonifacio I, nell'edizione Duchesne |
-| 34 | storia dell'area sacra di Sant'Omobono | pubblicazioni del progetto Sant'Omobono (Università del Michigan), Sovrintendenza |
-| 39 | Templum Romuli (Santi Cosma e Damiano) | LacusCurtius, Platner e Ashby, voce «Romulus, Divus, Templum» |
-| 44 | posto antico dell'obelisco Capitolino | Platner e Ashby, «Obeliscus Capitolinus»; Iversen, Obelisks in Exile |
-| 62 | quando caddero colonnato e sedili di legno del Colosseo | Rea, Il Colosseo; pagina del Parco archeologico sul Colosseo nel Medioevo |
-| 72 | scavi delle case del IX secolo (Meneghini, Santangeli Valenzani) | Reti Medievali, Academia.edu; Crypta Balbi: Manacorda |
-| 114 | vita di Stefano II e Mirabilia | Duchesne I su archive.org; Mirabilia, edizione Nichols 1889 (già usata per il Marforio) |
-| 115 | quando l'Ara Pacis sparì sotto il suolo | relazioni degli scavi del 1903 e del 1937-38 (Moretti) |
-| 117 | vita di Leone IV leggibile | un'altra scansione di Duchesne II, o la traduzione di Davis (Liverpool, 1995) |
-| 118 | murature delle mura di Aureliano | Richmond, The City Wall of Imperial Rome (1930), su archive.org |
-| 120 | commento di Duchesne alle vite di Adriano I e Leone IV | Duchesne I e II, note 48 e 125 |
-| 126 | l'isola Tiberina fra VI e IX secolo | Brucia, Tiber Island in Ancient and Medieval Rome |
-| 128 | cimitero dei Castra del VI secolo | De Rossi, Roma sotterranea I 218 |
-| 129 | interno dei Castra | Richmond, PBS X; Corpus Antiquitatum Romanarum III |
-| 130 | che cosa restava dei Castra dopo il 312 | Lanciani, Storia degli scavi I 243 |
-| 132 | restauro bizantino del recinto dei Castra | LTUR I (anno e parte non dati) |
-| 135 | Sant'Adriano 630, Santi Quattro di Leone IV, Santa Maria in Domnica | OCR migliore di Duchesne (archive.org, altra scansione) |
-| 136 | posto dei bolli di Teodorico nelle mura | Richmond 1930; CIL XV |
-| 144 | fine delle statue sull'arco di Settimio Severo | Platner e Ashby non lo dice; Brilliant, The Arch of Septimius Severus |
-| 145 | misure della scalinata dell'arco di Severo | Brilliant 1967; piante degli scavi |
-| 146 | Fornix Fabiorum | LacusCurtius, voce «Fornix Fabiorum» (pagina non raggiunta) |
-| 149 | tratto finale della Vergine nell'VIII-IX secolo | Liber Pontificalis, vita di Adriano I |
-| 154 | alzato dell'arco di Tiberio | rilievi degli scavi del 1900 (Boni), Nash |
-| 166 | insulae con piani di legno | Packer 1968-69, Priester 2002 (Ara Coeli) |
-| 190 | quote antiche delle valli dell'altopiano | scavi di via Cavour e della Suburra; Lanciani, Forma Urbis |
-| 198 | misure delle arcate delle singole linee | Ashby, The Aqueducts of Ancient Rome (1935); Lanciani, I commentarii di Frontino |
-| 199 | dove piegava la Vergine | Lanciani, Forma Urbis, tavole 15-16 |
-| 200 | piscina della Claudia (Vigna Belardi) | Lanciani, Forma Urbis; Ashby 1935 |
-| 201 | partenza del ramo della Giulia | Ashby 1935 |
-| 202 | dove finiva la Traiana in Trastevere | Ashby 1935 |
-| 205 | arcate dell'Appia a porta Capena, rivus Herculaneus | Ashby 1935 |
-| 260 | misure delle porte | Richmond 1930 |
-| 261 | date dei cambi di forma delle porte | Richmond 1930; Todd, The Walls of Rome |
-| 262 | forma di porta Aurelia, di San Pietro, Settimiana | Richmond 1930; disegni del Cinquecento |
-| 263 | chi fece la torre sulla tomba di Eurisace; quando fu murata la seconda apertura | Richmond 1930; Coates-Stephens |
-| 266 | strade dietro le porte Pinciana e Metronia | Richmond 1930; piante storiche |
-| 271 | piante antiche delle chiese | Krautheimer, Corpus basilicarum christianarum Romae |
-| 272 | forma di quindici chiese | Krautheimer; vite del Liber Pontificalis |
-| 273 | anni dentro i pontificati delle chiese | vite del Liber Pontificalis lette per intero |
-| 274 | posti delle prime Santa Prassede e San Lorenzo in Damaso | Krautheimer |
-| 275 | forma delle diaconie | Bertolini; Dey, The Diaconiae of Rome |
-| 277 | Santa Maria Domine Rose e gli scavi della Crypta Balbi | Manacorda, Crypta Balbi (Electa) |
-| 289 | tracciati dei raccordi a mano | Lanciani, Forma Urbis |
-| 291 | quando il palazzo del Palatino fu lasciato | Augenti, Il Palatino nel Medioevo (1996) |
-| 292 | che cosa fece il terremoto dell'847 sul Palatino | Augenti 1996 |
-| 293 | l'acqua del Palatino dopo il 537 | Augenti 1996 |
-| 302 | posa, trono e fine del Colosso | Musei Capitolini, studi del 2024 sulla ricostruzione |
-| 303 | età e posto della Lupa | studio al radiocarbonio del 2025; Carruba 2006 |
-| 312 | finestre della basilica di Massenzio | Minoprio (PBSR 1932); fotografie della navata nord |
-| 314 | alzato del vestibolo est | Minoprio 1932 |
-| 315 | quote della via Sacra e del piano della basilica | piante di scavo; Minoprio 1932 |
-| 323 | pianta degli scavi del foro di Nerva | Meneghini, I Fori imperiali (2009) |
-| 327 | quota delle rive antiche a ponte Milvio | nessuna fonte nota: resta schema |
-| 330 | pianta antica della testata sud di ponte Milvio | Ashby, The Roman Campagna in Classical Times |
-| 335 | statue sulla Curia di Diocleziano | Bartoli, Curia Senatus (1963) |
-| 336 | data dello spostamento delle porte e della sconsacrazione | Bartoli 1963 |
-| 338 | forma dell'arco di Augusto | Richter 1889; monete del British Museum |
-| 339 | altezze e ordine dell'arco di Augusto | Richter; Töbelmann per i frammenti dorici |
-| 342 | misure del Divo Giulio dagli scavi | Richter; Gros |
-| 343 | il tempio sopra la piattaforma del Divo Giulio | Hülsen, voce sul tempio |
-| 344 | fine dei monumenti del Foro | Liber Pontificalis; Itinerario di Einsiedeln |
+Esito della ricerca del 30 novembre 2026 (un subagente, dalle 17:14 alle 17:40; testi, indirizzi e frasi in `src/testi/fonti-recuperate.md`): su 62 righe, 31 hanno ora una fonte letta o trovata: 22 rispondono del tutto, 6 solo in parte (62, con una fonte debole, poi 128, 129, 149, 261, 323) e 3 sono testi trovati da spogliare (260, 271, 272). Per 7 la fonte letta non lo dice (19, 202, 205, 274, 292, 293, 315). Restano ferme 24: testo non trovato, non libero o non cercato per il tempo; fra queste la 34, che ha una sola fonte debole. Le riserve non sono chiuse: si chiudono quando il lavoro sul modello è fatto.
 
-Per le riserve 194 e 321, la parte ferma è la lettura di Porticus Absidata, tempio di Minerva e Ianus Quadrifrons (pagine che danno 404): da cercare nella pagina collettiva di LacusCurtius che le contiene, come si è fatto per i vici.
+| N | Che cosa manca | Dove cercarla | Esito del 30 novembre (src/testi/fonti-recuperate.md) |
+|---|---|---|---|
+| 19 | Richmond 1930 e Gatti 1936 sull'Emporio | JSTOR (Papers of the British School at Rome), Bullettino comunale su archive.org | Richmond letto: non lo dice; Gatti non trovato |
+| 32 | San Marcello nel 418 (resta di it.wikipedia) | Liber Pontificalis, vita di Bonifacio I, nell'edizione Duchesne | LETTO (Duchesne I, nota a Bonifacio I): ordinato nel titulus Marcelli il 29 dicembre 418; si può lavorare |
+| 34 | storia dell'area sacra di Sant'Omobono | pubblicazioni del progetto Sant'Omobono (Università del Michigan), Sovrintendenza | solo fonte debole (Turismo Roma): riuso cristiano «già nella tarda antichità» |
+| 39 | Templum Romuli (Santi Cosma e Damiano) | LacusCurtius, Platner e Ashby, voce «Romulus, Divus, Templum» | LETTO (pagina `R.html`; Janus_Quadrifrons.html); si può lavorare |
+| 44 | posto antico dell'obelisco Capitolino | Platner e Ashby, «Obeliscus Capitolinus»; Iversen, Obelisks in Exile | LETTO (`obelisci.html`): forse presso Isis Capitolina; si può lavorare. Iversen solo in prestito |
+| 62 | quando caddero colonnato e sedili di legno del Colosseo | Rea, Il Colosseo; pagina del Parco archeologico sul Colosseo nel Medioevo | LETTO, fonte debole (the-colosseum.net): colonnato smontato con Venanzio, 484/508; Parco: fronte sud caduto dopo l'847 |
+| 72 | scavi delle case del IX secolo (Meneghini, Santangeli Valenzani) | Reti Medievali, Academia.edu; Crypta Balbi: Manacorda | LETTO (Santangeli Valenzani, MEFRM 1999, Persée); si può lavorare |
+| 114 | vita di Stefano II e Mirabilia | Duchesne I su archive.org; Mirabilia, edizione Nichols 1889 (già usata per il Marforio) | LETTO: Stefano II non lo dice; Nichols: cavallo nel Foro ancora nel IX secolo; si può lavorare |
+| 115 | quando l'Ara Pacis sparì sotto il suolo | relazioni degli scavi del 1903 e del 1937-38 (Moretti) | non cercato |
+| 117 | vita di Leone IV leggibile | un'altra scansione di Duchesne II, o la traduzione di Davis (Liverpool, 1995) | LETTO (Vignoli III, 1755, archive.org); si può lavorare |
+| 118 | murature delle mura di Aureliano | Richmond, The City Wall of Imperial Rome (1930), su archive.org | LETTO (Richmond 1930, archive.org); si può lavorare |
+| 120 | commento di Duchesne alle vite di Adriano I e Leone IV | Duchesne I e II, note 48 e 125 | LETTO (Duchesne I, introduzione § 30 e note 48 e 125; Vignoli III); si può lavorare |
+| 126 | l'isola Tiberina fra VI e IX secolo | Brucia, Tiber Island in Ancient and Medieval Rome | NON TROVATO (Brucia); il libro su San Bartolomeo solo in prestito |
+| 128 | cimitero dei Castra del VI secolo | De Rossi, Roma sotterranea I 218 | LETTO (De Rossi I): conferma l'anno, non il posto |
+| 129 | interno dei Castra | Richmond, PBS X; Corpus Antiquitatum Romanarum III | LETTO (Richmond PBSR X): solo le caserme a due piani |
+| 130 | che cosa restava dei Castra dopo il 312 | Lanciani, Storia degli scavi I 243 | LETTO (Richmond PBSR X); si può lavorare. Lanciani SdS I non lo dice |
+| 132 | restauro bizantino del recinto dei Castra | LTUR I (anno e parte non dati) | non cercato |
+| 135 | Sant'Adriano 630, Santi Quattro di Leone IV, Santa Maria in Domnica | OCR migliore di Duchesne (archive.org, altra scansione) | LETTO (Vignoli II e III): Santi Quattro e Domnica; si può lavorare |
+| 136 | posto dei bolli di Teodorico nelle mura | Richmond 1930; CIL XV | LETTO (Richmond 1930, pp. 37-38); si può lavorare |
+| 144 | fine delle statue sull'arco di Settimio Severo | Platner e Ashby non lo dice; Brilliant, The Arch of Septimius Severus | NON TROVATO (Brilliant) |
+| 145 | misure della scalinata dell'arco di Severo | Brilliant 1967; piante degli scavi | NON TROVATO (Brilliant) |
+| 146 | Fornix Fabiorum | LacusCurtius, voce «Fornix Fabiorum» (pagina non raggiunta) | LETTO (`Fornix_Fabianus.html`); si può lavorare |
+| 149 | tratto finale della Vergine nell'VIII-IX secolo | Liber Pontificalis, vita di Adriano I | LETTO (Duchesne I; Ashby): il restauro sì, dove arrivava no |
+| 154 | alzato dell'arco di Tiberio | rilievi degli scavi del 1900 (Boni), Nash | non cercato |
+| 166 | insulae con piani di legno | Packer 1968-69, Priester 2002 (Ara Coeli) | non cercato |
+| 190 | quote antiche delle valli dell'altopiano | scavi di via Cavour e della Suburra; Lanciani, Forma Urbis | non cercato (Forma Urbis su archive.org come immagine unica) |
+| 198 | misure delle arcate delle singole linee | Ashby, The Aqueducts of Ancient Rome (1935); Lanciani, I commentarii di Frontino | LETTO (Ashby 1935, archive.org); si può lavorare |
+| 199 | dove piegava la Vergine | Lanciani, Forma Urbis, tavole 15-16 | LETTO (Ashby 1935); si può lavorare |
+| 200 | piscina della Claudia (Vigna Belardi) | Lanciani, Forma Urbis; Ashby 1935 | LETTO (Ashby 1935); si può lavorare |
+| 201 | partenza del ramo della Giulia | Ashby 1935 | LETTO (Ashby 1935): il ramo è dell'Aniene Nuovo; si può lavorare |
+| 202 | dove finiva la Traiana in Trastevere | Ashby 1935 | LETTO (Ashby 1935): non lo dice |
+| 205 | arcate dell'Appia a porta Capena, rivus Herculaneus | Ashby 1935 | Ashby letto in parte: non lo dice nelle pagine lette |
+| 260 | misure delle porte | Richmond 1930 | TROVATO (Richmond 1930): da spogliare porta per porta |
+| 261 | date dei cambi di forma delle porte | Richmond 1930; Todd, The Walls of Rome | LETTO in parte (Richmond 1930 e PBSR X; Vignoli III per il 849). Todd solo in prestito |
+| 262 | forma di porta Aurelia, di San Pietro, Settimiana | Richmond 1930; disegni del Cinquecento | Richmond c'è, capitolo delle porte demolite non spogliato |
+| 263 | chi fece la torre sulla tomba di Eurisace; quando fu murata la seconda apertura | Richmond 1930; Coates-Stephens | LETTO (Richmond 1930, pp. 205-216); si può lavorare |
+| 266 | strade dietro le porte Pinciana e Metronia | Richmond 1930; piante storiche | non cercato |
+| 271 | piante antiche delle chiese | Krautheimer, Corpus basilicarum christianarum Romae | TROVATO (Krautheimer, archive.org `corpus-basilicarum`): da spogliare |
+| 272 | forma di quindici chiese | Krautheimer; vite del Liber Pontificalis | TROVATO (Krautheimer): da spogliare |
+| 273 | anni dentro i pontificati delle chiese | vite del Liber Pontificalis lette per intero | LETTO (Vignoli III, Duchesne I): San Martino è di Sergio II; si può lavorare |
+| 274 | posti delle prime Santa Prassede e San Lorenzo in Damaso | Krautheimer | LETTO per Santa Prassede (Krautheimer III): non lo dice |
+| 275 | forma delle diaconie | Bertolini; Dey, The Diaconiae of Rome | non cercato |
+| 277 | Santa Maria Domine Rose e gli scavi della Crypta Balbi | Manacorda, Crypta Balbi (Electa) | non cercato |
+| 289 | tracciati dei raccordi a mano | Lanciani, Forma Urbis | non cercato |
+| 291 | quando il palazzo del Palatino fu lasciato | Augenti, Il Palatino nel Medioevo (1996) | LETTO (Augenti, MEFRM 1999, Persée); si può lavorare. Il libro del 1996 non è libero |
+| 292 | che cosa fece il terremoto dell'847 sul Palatino | Augenti 1996 | Augenti 1999 letto: non lo dice |
+| 293 | l'acqua del Palatino dopo il 537 | Augenti 1996 | Augenti 1999 letto: non lo dice |
+| 302 | posa, trono e fine del Colosso | Musei Capitolini, studi del 2024 sulla ricostruzione | non cercato |
+| 303 | età e posto della Lupa | studio al radiocarbonio del 2025; Carruba 2006 | LETTO (studio del 2025, accesso aperto): XI-XII secolo; si può lavorare |
+| 312 | finestre della basilica di Massenzio | Minoprio (PBSR 1932); fotografie della navata nord | LETTO (Minoprio, PBSR XII, archive.org); si può lavorare |
+| 314 | alzato del vestibolo est | Minoprio 1932 | LETTO (Minoprio 1932); si può lavorare |
+| 315 | quote della via Sacra e del piano della basilica | piante di scavo; Minoprio 1932 | LETTO (Minoprio 1932): le quote in metri non le dice |
+| 323 | pianta degli scavi del foro di Nerva | Meneghini, I Fori imperiali (2009) | LETTO in parte (Santangeli Valenzani 1999): strada obliqua; pianta non guardata. Meneghini 2009 non cercato |
+| 327 | quota delle rive antiche a ponte Milvio | nessuna fonte nota: resta schema | nessuna fonte nota |
+| 330 | pianta antica della testata sud di ponte Milvio | Ashby, The Roman Campagna in Classical Times | non cercato |
+| 335 | statue sulla Curia di Diocleziano | Bartoli, Curia Senatus (1963) | NON TROVATO (Bartoli) |
+| 336 | data dello spostamento delle porte e della sconsacrazione | Bartoli 1963 | NON TROVATO (Bartoli) |
+| 338 | forma dell'arco di Augusto | Richter 1889; monete del British Museum | NON TROVATO (Richter) |
+| 339 | altezze e ordine dell'arco di Augusto | Richter; Töbelmann per i frammenti dorici | NON TROVATO (Richter) |
+| 342 | misure del Divo Giulio dagli scavi | Richter; Gros | non cercato |
+| 343 | il tempio sopra la piattaforma del Divo Giulio | Hülsen, voce sul tempio | non cercato |
+| 344 | fine dei monumenti del Foro | Liber Pontificalis; Itinerario di Einsiedeln | non lavorato; Meneghini, MEFRA 2003, libera solo la prima pagina |
+
+Per le riserve 194 e 321, la parte ferma è la lettura di Porticus Absidata, tempio di Minerva e Ianus Quadrifrons (pagine che danno 404): da cercare nella pagina collettiva di LacusCurtius che le contiene, come si è fatto per i vici. 30 novembre: fatto. Porticus Absidata sta in `porticus.html`, Ianus Quadrifrons in `Janus_Quadrifrons.html`; il tempio di Minerva del foro di Nerva è nella voce Forum Nervae. Anche la 349 (Curia abbandonata dal 553?) ha ora una fonte letta: Augenti 1999 dice la Curia «sostanzialmente intatta nel VI secolo».

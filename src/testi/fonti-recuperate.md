@@ -1,0 +1,233 @@
+# Fonti recuperate in rete (30 novembre 2026, dalle 17:14 alle 17:40)
+
+Lavoro di sola ricerca sui testi che mancavano alle riserve della classe E di `src/design/riserve-passaggio.md`. Solo copie a lettura libera (archive.org, Persée, LacusCurtius, siti di musei e università, riviste ad accesso aperto). Citazioni brevi; le pagine sono quelle della stampa quando l'OCR le lascia leggere, altrimenti il capitolo. Nessun file di codice toccato.
+
+Avvertenza sul diritto d'autore: Richmond 1930, Ashby 1935 e il *Corpus basilicarum* di Krautheimer sono su archive.org a lettura libera, caricati da utenti e non dagli editori. Ashby (morto nel 1931) è di pubblico dominio quasi ovunque; Richmond e Krautheimer no. Qui se ne citano solo frasi brevi.
+
+## Tabella riassuntiva
+
+| Testo | Esito | Riserve che sblocca |
+|---|---|---|
+| Richmond, *The City Wall of Imperial Rome* (1930) | LETTO IN RETE, OCR buono | 118, 136, 263; in parte 261, 260 (misure da spogliare porta per porta), 19 («non lo dice») |
+| Richmond, «The relation of the Castra Praetoria to Aurelian's Wall», PBSR X (1927) | LETTO IN RETE, OCR buono | 130; in parte 129, 261 |
+| Ashby, *The Aqueducts of Ancient Rome* (1935) | LETTO IN RETE, OCR buono | 198, 199, 200, 201 (cambia la fonte del ramo); in parte 149; 202 e 205 «non lo dice» nelle pagine lette |
+| Liber Pontificalis, ed. Duchesne I (1886), scansione `duchesne01` già usata | LETTO IN RETE: le pagine di Adriano I e di Bonifacio I sono leggibili | 32, 120, 149; 114 («non lo dice») |
+| Liber Pontificalis, ed. Vignoli III (Roma 1755) | LETTO IN RETE, OCR discreto (s lunga letta come f) | 117, 120, 135 (Santi Quattro), 273 |
+| Liber Pontificalis, ed. Vignoli II (1752) | LETTO IN RETE, OCR discreto | 135 e 273 (Santa Maria in Domnica) |
+| Krautheimer, *Corpus basilicarum christianarum Romae* I-V | LETTO IN RETE (OCR buono), spogliato solo per Santa Prassede | 274 in parte; 271, 272 ora lavorabili chiesa per chiesa |
+| Augenti, «Il potere e la memoria. Il Palatino tra IV e VIII secolo», MEFRM 111 (1999) | LETTO IN RETE (Persée, pagine HTML) | 291, 349; 292 e 293 «non lo dice» |
+| Augenti, *Il Palatino nel Medioevo* (1996) | C'È MA NON SI LEGGE LIBERAMENTE | (291-293) |
+| Santangeli Valenzani, «Strade, case e orti nell'alto Medioevo nell'area del foro di Nerva», MEFRM 111 (1999) | LETTO IN RETE (Persée, pagine HTML) | 72; in parte 323 |
+| Meneghini, «La trasformazione dello spazio pubblico a Roma…», MEFRA 115 (2003) | C'È MA NON SI LEGGE LIBERAMENTE (solo la prima pagina; il PDF è dietro una verifica anti-robot) | (344) |
+| Minoprio, «A restoration of the Basilica of Constantine», PBSR XII (1932) | LETTO IN RETE, OCR buono | 312, 314, 315 |
+| Bartoli, *Curia Senatus* (1963) | NON TROVATO | (335, 336) |
+| Platner e Ashby su LacusCurtius: Fornix Fabianus, Janus Quadrifrons, Romulus Divus, Obeliscus Capitolinus (pagina `obelisci.html`), Porticus Absidata (pagina `porticus.html`), Templum Minervae | LETTO IN RETE | 146, 39, 44, 194, 321 |
+| De Rossi, *La Roma sotterranea cristiana* I (1864) | LETTO IN RETE, OCR buono | 128 in parte |
+| Lanciani, *Storia degli scavi* I (1902) | LETTO IN RETE: non risponde | 130 («non lo dice») |
+| Mirabilia, ed. Nichols (1889), con le note | LETTO IN RETE | 114 |
+| Parco archeologico del Colosseo, pagine sul Medioevo e diario dello scavo | LETTO IN RETE | 62 in parte |
+| the-colosseum.net, «Middle Ages» (sito divulgativo) | LETTO IN RETE, fonte debole | 62 in parte |
+| Studio 2025 sulla Lupa (*Archaeological and Anthropological Sciences*) | LETTO IN RETE (riassunto, accesso aperto) | 303 |
+| Terrenato e altri, Sant'Omobono, *Internet Archaeology* 31 (2012); Turismo Roma | LETTO IN RETE: quasi nulla sul periodo | 34 in parte |
+| Lanciani, *Forma Urbis Romae* (tavole) | C'È, immagine unica di 102 MB su archive.org, non guardata | (199, 289, 190) |
+| Todd, *The Walls of Rome*; Iversen, *Obelisks in Exile*; Krautheimer, *Rome. Profile of a City* | C'È MA NON SI LEGGE LIBERAMENTE (prestito digitale archive.org) | (261, 44) |
+| Brilliant 1967; Richter 1889; Gatti 1936; Brucia; Davis, *Lives of the eighth/ninth-century popes*; Lanciani, *I commentarii di Frontino* | NON TROVATO in rete a lettura libera | (144, 145, 338, 339, 19, 126, 117) |
+
+## 1. Liber Pontificalis
+
+### Duchesne I (1886), archive.org `duchesne01`, file `duchesne1_djvu.txt`
+
+Le pagine di Adriano I e di Bonifacio I, che si pensava fossero guaste, nel testo OCR si leggono bene.
+
+- **Riserva 32 (San Marcello nel 418).** Il testo dice «Bonifatius autem in basilica Iuliae» (vita di Bonifacio I, c. 1), ma Duchesne nella nota lo corregge con gli atti della *Collectio Avellana*. Nota 1: l'ordinazione di Bonifacio «fut célébrée dans l'église de Marcel (titulus Marcelli), en présence de neuf évêques», la domenica 29 dicembre 418. Nota 4: «Boniface ne fut ni élu, ni ordonné dans la basilique Iuliae». Quindi il titolo di Marcello esiste nel dicembre 418. Fonte letta: si può togliere it.wikipedia.
+- **Riserva 120 (anni dentro il pontificato di Adriano I).** Introduzione di Duchesne, § 30: nella vita di Adriano conta «l'ordre chronologique des travaux exécutés». Datazioni che dà: la forma Sabbatina e la forma Iobia rifatte «après vingt ans d'interruption», cioè nel 776, contando dall'assedio del 756; il tetto di San Pietro nel 779 o 780 (Codex Carolinus 67); il concilio di Nicea del 787; la piena del dicembre 791. Mura, due passi:
+  - p. 501: «muros atque turres huius Romane urbis quae diruti erant et usque ad fundamenta destructi renovavit», spesa «usque ad centum auri libras». Sta subito dopo il racconto del 774.
+  - p. 513 (pagina data dalla nota 48), subito prima della piena del dicembre 791: mura «in ruinis positos et per loca plures turres usque ad terram eversas»; il lavoro è diviso «per pedicas» fra le città di Tuscia e Campania, il popolo romano e i patrimoni della Chiesa.
+
+  Note 48 e 125: nessuna descrizione, solo il rimando all'elenco delle mura dell'Itinerario di Einsiedeln. Per l'ordine del testo, i due restauri cadono quindi poco dopo il 774 e verso il 790. Richmond 1930 (p. 43) dà «Hadrian I in 772».
+- **Riserva 149 (Vergine sotto Adriano I).** Vita di Adriano I, poco dopo il tetto di San Pietro: la «forma quae Virginis appellatur», «demolita atque a ruinis plena», portava «vix modica aqua»; Adriano «a noviter eam restauravit, et tantam aquam abundantiae praefulsit, qui poene totam civitatem satiavit». Nota 78: l'Itinerario di Einsiedeln la chiama «fracta», «ce qui paraît indiquer un état antérieur à la restauration d'Hadrien». Dove arrivasse l'acqua non è detto.
+- **Riserva 114 (vita di Stefano II).** La vita non nomina né la Pigna né la statua equestre. Di lavori a San Pietro dice solo una torre, «fecit super basilicam beati Petri apostoli turrem», e due xenodochia. La fonte non dice nulla sul 755.
+- Nota 127 (piena del 791): l'«arcum qui vocatur Tres Falciclas» è per Duchesne l'arco di Marco Aurelio sulla Flaminia, presso San Lorenzo in Lucina.
+- Già letta prima, ricontrollata: vita di Onorio I, «Fecit ecclesiam beati Adriani in Tribus Fatis, quam et dedicavit» (riserva 135: la frase c'è, la scelta di lasciarla fuori dai restauri resta).
+
+### Vignoli, *Liber pontificalis seu De gestis Romanorum pontificum*, III (Roma 1755), archive.org `bub_gb_hKb_LU9QtAMC` (seconda copia `bub_gb_ck7BBvKPfCQC`)
+
+È la vita di Leone IV che nella scansione di Duchesne II, p. 115, è guasta (riserva 117).
+
+- **Riserve 117 e 120, Leone IV e le mura** (c. XXXVIII-XL):
+  - Il papa trova le mura «longo jam senio atque vetustate nimia fracti, dirutique funditus» e le rinnova «duodecima siquidem instante Indictione»; la nota di Vignoli dà l'anno: «anno Christi DCCCXLIX».
+  - Le porte: «portas, quibus omnis saepe clauditur civitas, novo cultu lignisque privalidis» rifatte, cioè battenti nuovi di legno molto forte. Non dice che una porta fu ricostruita in muratura.
+  - Le torri: «quindecim ab ipso solo turres, quas funditus dirutas per circuitum urbis reperit, novis fabricis restaurari praecepit».
+  - Due di quelle torri «juxta Portuensem portam… ad ipsam oram Tiberis», perché prima «non solum naves, verum etiam homines ante facile ingrediebantur». La nota di Vignoli parla di una catena fra le due torri.
+
+  Richmond 1930, p. 43, legge lo stesso passo come «the restoration of fifteen towers».
+- **Riserve 135 e 273, Santi Quattro Coronati** (c. XLI, subito dopo le mura del 849): Leone IV trova i corpi dei Quattro e la basilica, «quassata… et paene ruinis confracta», «a fundamentis construxit». Anno non detto; dall'ordine del testo, dopo il 849.
+- **Riserva 273, San Martino ai Monti.** Vita di Leone IV: «beati Silvestri et Martini ecclesiam, quam domnus Sergius praedecessor ejus noviter ab imis aedificaverat», e Leone IV la «decoravit ac depinxit». Quindi la ricostruzione è di Sergio II (844-847), non di Leone IV; Leone IV fa la decorazione. Il modello tiene il 849: da correggere.
+
+### Vignoli II (1752), archive.org `bub_gb_7NI4XQW0PoIC`
+
+- **Riserve 135 e 273, Santa Maria in Domnica.** Vita di Pasquale I: la chiesa, «olim constructam et jam ruinae proximam», è rifatta «ampliorem melioremque quam ante fuerat, a fundamentis aedificans», con l'abside «musivo» e il ciborio d'argento. Nessun anno.
+
+### Altre copie
+
+- Mommsen, *Gestorum pontificum Romanorum* I (MGH 1898, fino al 715): archive.org `monumentagegesto01geseuoft`, lettura libera; non spogliato, perché per le vite che servivano Duchesne I è leggibile.
+- Migne, *Patrologia Latina* 128 (Anastasio Bibliotecario): archive.org `patrologiaecursu128mign`, lettura libera; OCR peggiore di Vignoli.
+- Loomis, *The Book of the Popes* (fino a Gregorio I): archive.org `bookofpopesliber00loomuoft`, già usato.
+- Davis, *The Lives of the Eighth-Century Popes* e *Ninth-Century Popes* (Liverpool): NON TROVATI in rete a lettura libera.
+
+## 2. Richmond, *The City Wall of Imperial Rome* (Oxford 1930)
+
+archive.org `citywallofimperi0000unse_t5t0`, lettura libera, testo `citywallofimperi0000unse_t5t0_djvu.txt`. L'edizione del 1971 (`citywallofimperi0000rich`) è in prestito digitale.
+
+- **Riserva 136 (bolli di Teodorico).** Pp. 37-38: i bolli «REG D N THEODERICO BONO ROME» «have appeared in the sixth curtain east of Porta Asinaria, and at Porta Flaminia»; si trovano «in groups», quindi i lavori furono «slight refacing where this was needed». Il posto ora c'è.
+- **Riserva 118 (Totila, Belisario, i papi):**
+  - Pp. 41-42: Richmond nega che Totila abbia abbattuto un terzo della cinta, perché «not even one mile of the original Wall has been pulled down and rebuilt since Totila's day». Secondo lui il danno riguardava la faccia del muro: «the damage done by Totila in Rome was not so serious as has been thought, and… it was confined to the face of the Wall».
+  - I rattoppi di Belisario, di grandi blocchi messi a secco e stuccati dopo, «visible to-day in many parts of the circuit»; il primo ad attribuirli a Belisario fu Nibby.
+  - P. 43, i papi: «by Sisinnius in 708, by Gregory II and Gregory III in 725-31, and by Hadrian I in 772. Excepting Hadrian's, these seem to have been little more than botching»; e Leone IV nel 849, «involving the restoration of fifteen towers».
+
+  Questo tocca il modello: i «monconi» di Totila dal 546,5 andrebbero ridotti a danni della faccia esterna; c'è un restauro di Sisinnio (708) che nel modello manca.
+- **Riserva 263 (porta Maggiore):**
+  - Pp. 205-216: la porta più antica, di mattone e quindi prima di Onorio, aveva già «a large gate with a semicircular central tower, using for its core the tomb of Eurysaces». Onorio la rivestì poi con una torre quadrangolare di pietra.
+  - L'apertura della Labicana fu chiusa «not very long after Honorius' day. It was shut by A.D. 966». Un'occasione possibile sarebbe l'assedio gotico (ipotesi di Richmond).
+
+  Quindi la torre sulla tomba è di Aureliano, non di Onorio, e la seconda apertura va chiusa nel VI secolo.
+- **Riserva 261 (date delle porte), in parte:**
+  - Pinciana: «the Gate was still open» nel 537; l'Itinerario di Einsiedeln la dice «clausa» (p. 49).
+  - Ostiense ovest: chiusa con mattoni bollati del 307 e oltre (PBSR X, vedi sotto).
+  - Le altre date (Salaria, Asinaria, Flaminia del 848) sono nelle pagine delle singole porte, non ancora spogliate.
+- **Riserva 260 (misure delle porte):** ogni porta ha pianta in scala e misure nel testo (per esempio, a porta Pinciana la torre est ha «a diameter of twenty-three feet», p. 160). Si può lavorare, porta per porta.
+- **Riserva 262** (Aurelia, San Pietro, Settimiana): Richmond ha un capitolo sulle porte demolite, non ancora spogliato. Per la Settimiana dice solo che fu demolita nel 1498.
+- **Riserva 19 (Emporio):** Richmond non parla dell'Emporio. Dice solo (p. 246 circa) che l'elenco di Einsiedeln conta «five in the River Wall», cioè cinque posterule sul muro del fiume, senza posto. La fonte letta non lo dice. Gatti 1936 non trovato.
+
+## 3. Richmond, PBSR X (1927), «The relation of the Castra Praetoria to Aurelian's Wall of Rome»
+
+archive.org `papers-of-the-british-school-at-rome_1927_10`, lettura libera.
+
+- **Riserva 130:** «Constantine knocked down the inner wall of the fortress and disbanded the Praetorians»; e «after the demolition of the fortress by Constantine in 312 its gates must have been blocked up». Le torri delle porte restano. Lanciani, *Storia degli scavi* I (archive.org `storiadegliscavi01lanciala`) non risponde: l'indice dà per i Castra solo p. 169, l'«arcus marmoreus Gordiani apud portam inter aggeres» visto da Albertini nel 1515.
+- **Riserva 129, in parte:** «barracks of two storeys were found within the area in 1873», e «the main lines of the camp remained the same until their destruction by Constantine». Le case di due piani sono quindi confermate; la pianta delle altre file no.
+- **Riserva 261, in parte:** la porta Ostiense ovest fu chiusa «in the early fourth century» con mattoni bollati «OF S OF DOM DECEMB» (dopo il 307), non da Onorio.
+
+## 4. Ashby, *The Aqueducts of Ancient Rome* (1935)
+
+archive.org `1935TheAqueductsOfAncientRomeThomasAshby`, lettura libera, testo `…_djvu.txt`; seconda copia `aqueducts-of-ancient-rome-the-thomas-ashby`.
+
+- **Riserva 198 (misure delle arcate):**
+  - Vergine, pp. 176-177: nel cortile di palazzo Sciarra «four very fine arches of tufa, with travertine keystones»; «The span of each arch was 3.15 m. and the total width of the aqueduct was 3.60 m»; alla Galleria Sciarra pile «2.50 m. wide, built of tufa or peperino».
+  - Claudia e Aniene Nuovo dentro porta Maggiore: pile di «4.10 by 3.65 m.» e altre di «4.02 and 5.58 m.»; «The dimensions no doubt conform to a standard».
+  - Ramo dei trofei di Mario: pile di «2.90 by 2.95 m. at the base», rinforzate in tre punti fino a 3,90 x 4,30, con «a double row of arches, at 8.47 m. and 20.73 m. from the ground».
+- **Riserva 199 (dove piegava la Vergine):**
+  - Pp. 176-177: piloni continui dall'arco del Nazareno a Fontana di Trevi; un arco attraversava via delle Muratte, poi «the aqueduct turned», con direzione «WSW.»; nessuna traccia fino a via delle Vergini.
+  - «The whole of this stretch of arches, from Fontana di Trevi to the Via Lata, runs in a gentle curve».
+  - P. 182: le arcate finivano, con Hülsen, «near the Palazzo Serlupi».
+- **Riserva 200 (piscina della Claudia):** «From Porta Maggiore to the terminal castellum, in the former Vigna Belardi, Lanciani shows twenty-six piers, including the three against which the castellum itself was built». Il castello è sparito dal 1880. Posto e misura: si possono contare 26 pile di passo noto.
+- **Riserva 201 (ramo dei trofei di Mario), cambia la fonte:** «the question depends on levels, and these seem decisive for the Anio Novus»; il canale sulle arcate sta a «64.33 m.», «which makes it quite impossible that it can have conveyed any water but that of the Anio Novus». Sono «thirty-four piers extending over 365 m.». Il modello lo fa partire dalla Marcia e lo chiama ramo della Giulia: da correggere.
+- **Riserva 202 (fine della Traiana):** in città Ashby dà solo il canale sotterraneo «1 m. wide and 1.90 high» a villa Sciarra; dove finisse non si sa. La fonte letta non lo dice. Per la Traiana in generale: la tagliò Vitige nel 537 e la rifece Belisario (iscrizione); Onorio I fece un mulino presso le mura a San Pancrazio.
+- **Riserva 205:** dell'Appia, Ashby dà il punto finale «in Publicii clivo», a 15 m sul mare; delle arcate a porta Capena non trovato nelle pagine lette. La fonte letta non lo dice (non spogliato per intero).
+- **Riserva 149, in parte:** Ashby (p. 177, nota 8) dice che l'Itinerario di Einsiedeln nomina solo «arches to the left of Via Lata going from Porta Flaminia, and these are broken». Per la Marcia (forma Iobia) cita il Liber Pontificalis: Adriano I (I 504), Sergio II, «tanta aqua abundanter praefulsit, quae pene totam civitatem satiavit» (II 91), e Niccolò I (II 154).
+
+## 5. Krautheimer, *Corpus basilicarum christianarum Romae* I-V
+
+archive.org `corpus-basilicarum`, lettura libera, testi `CBCR-I_djvu.txt` … `CBCR-V_djvu.txt`, OCR buono. Vi sono fra le altre Bibiana, Agata, Eusebio (vol. I), Marcello e Lucina (vol. II), Prassede, Prisca, Martina, Nereo e Achilleo (vol. III).
+
+- **Riserva 274, Santa Prassede** (vol. III, pp. 234-235):
+  - Pasquale I trovò la vecchia chiesa «nimia iam lassata senio» e la rifece «in alio non longe demutans loco».
+  - Adriano I l'aveva già restaurata «in integro» (L.P. I 509).
+  - La fondazione di Pio I «in vico Laterano» «cannot be substantiated».
+
+  Il posto della prima chiesa non è dato nella pagina letta.
+- **Riserve 271 e 272:** il Corpus c'è e si legge. Lo spoglio chiesa per chiesa è un lavoro a sé.
+
+## 6. Palatino e Curia: Augenti 1999
+
+Persée, `https://www.persee.fr/doc/mefr_1123-9883_1999_num_111_1_3686`, pp. 197-207, letto pagina per pagina (`?pageId=T1_198` …). Il PDF è dietro una verifica anti-robot, non aperto.
+
+- **Riserva 291:**
+  - P. 199: le fonti scritte danno per il Palatino «un quadro di notevole continuità funzionale fino all'VIII secolo».
+  - P. 203: «una cesura piuttosto netta si verifica intorno alla metà dell'VIII secolo. Dopo il ritorno dei papi al Laterano… progressivamente questa [la sommità] rimane priva di edifici».
+  - P. 201: l'episcopio di Giovanni VII, «all'inizio dell'VIII secolo».
+
+  Il 720 del modello sta prima della «metà dell'VIII secolo»: va riconsiderato, per esempio verso il 750.
+- **Riserva 349 (Curia):** p. 200: «la Curia, il tempio di Giano o il Comizio sono ancora sostanzialmente intatti nel VI secolo». È contro l'«abbandonata» di Hülsen dopo i Goti, e sostiene l'uso fino al 630.
+- **Riserve 292 e 293:** l'articolo non parla del terremoto dell'847 né dell'acqua. La fonte letta non lo dice. Il libro del 1996 non si legge liberamente (L'Erma di Bretschneider; recensione di D. Kinney in AJA 102, 1998, su CORE, non aperta per una verifica anti-robot).
+
+## 7. Foro di Nerva: Santangeli Valenzani 1999
+
+Persée, `https://www.persee.fr/doc/mefr_1123-9883_1999_num_111_1_3683`, pp. 163-169, letto pagina per pagina.
+
+- **Riserva 72 (case del IX secolo):**
+  - Fino all'VIII secolo la piazza resta lastricata; una strada la attraversa di sbieco «riproponendo… lo stesso andamento dell'Argiletum repubblicano», con solchi di carri e poi un acciottolato.
+  - Nella prima metà del IX secolo il piano si rialza fino a 50 cm e nascono le case: «due domus a due piani», «costruite in blocchi di peperino di reimpiego al piano terreno e in laterizio al primo piano, servito da una scala esterna»; la meglio conservata è «larga più di m 10 e lunga quasi m 20», con «un portico costituito da quattro arcate in blocchi di peperino», un pozzo e un pozzo nero.
+  - C'è anche «una modesta capanna», «un'unica stanza larga circa m 2,5», e attorno «ampi spazi aperti, probabilmente coltivati».
+
+  Conferma il modello, ma la casa a due piani è più grande di quanto le fonti di seconda mano lasciassero capire.
+- **Riserva 323, in parte:** la strada altomedievale attraversa il foro di Nerva «obliquamente». Una pianta degli scavi c'è (fig. 1-2), ma è un'immagine non guardata.
+
+## 8. Basilica di Massenzio: Minoprio, PBSR XII (1932)
+
+archive.org `papers-of-the-british-school-at-rome_1932_12`, lettura libera.
+
+- **Riserva 312 (finestre):**
+  - «The south facade was pierced by fifteen arched windows in groups of three corresponding to those on the north side», salvo la campata di mezzo.
+  - Navata: «clerestory lunettes», e le campate «lighted both by these and by tall arched windows in the exterior wall».
+  - Abside ovest: «no window need be postulated therein».
+  - Il mattone era «everywhere faced with stucco moulded as coursed ashlar», come la Curia di Diocleziano.
+- **Riserva 314 (vestibolo est):**
+  - «a single-storey narthex projecting from the main block», con due ingressi da fuori, uno sull'asse della navata e uno su quello della navata sud.
+  - Intonacato, senza colonne: Nibby nel 1819 «was unable to find any trace of column bases».
+  - Sopra il tetto del nartece, «three arched windows» e la lunetta.
+- **Riserva 315 (portico sud e quote):**
+  - In origine c'era una terrazza larga 7'6" lungo la fronte sud; poi un portico di 79 piedi a quattro colonne corinzie. Minoprio accetta che fossero quelle di porfido.
+  - Poi Costantino aggiunse «a flight of steps» dalla via Sacra, con statue sui bastioni e una balaustra.
+  - I livelli della via sono quattro (Augusto, Nerone, quello della basilica, il medievale); lo scavo del 1900 è sceso al livello augusteo.
+
+  Le quote in metri non sono nelle pagine lette.
+
+## 9. Platner e Ashby su LacusCurtius
+
+Indirizzo `https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/<voce>.html`, con `curl -g`. I nomi giusti dei file si trovano nelle pagine per lettera (`F.html`, `O.html`, `P.html`…).
+
+- **Riserva 146, `Fornix_Fabianus.html`:**
+  - «an honorary arch erected on or over the Sacra via at the east end of the forum by Q. Fabius Allobrogicus in 121 B.C.», restaurato nel 56 a.C.
+  - Si credeva «single, 3.945 metres in diameter».
+  - Van Deman lo riconosce in «some scanty remains of tufa foundations on the north side of the temple of Julius Caesar».
+- **Riserva 44, `obelisci.html`:** l'obelisco Capitolino stette «in front of the church of Ara Coeli on the Capitol… until some time between 1555 and 1561, when it fell»; «may have been set up on the Capitoline in connection with the shrine of Isis». Posto antico: probabilmente sul Campidoglio, presso Isis Capitolina (scelta da dichiarare).
+- **Riserve 194 e 321:**
+  - `porticus.html`, Porticus Absidata: «mentioned only in the Notitia (Reg. IV)»; il nome dice che girava attorno a un'abside, «perhaps that adjacent to the eastern end of the forum of Augustus».
+  - Il tempio di Minerva del foro di Nerva sta nella voce Forum Nervae, già letta; `Templum_Minervae.html` è un'altra cosa (presso i Castori).
+  - `Janus_Quadrifrons.html`: «a four-way arch of marble, which stands directly over the cloaca Maxima».
+- **Riserva 39:**
+  - Romulus Divus, nella pagina `R.html`: Platner riferisce che l'edificio era «generally identified, until recent years, with the circular brick structure on the east side of the Sacra via», e rimanda per le altre teorie a Pax, Penates, Urbis Fanum.
+  - Ianus Quadrifrons è letto. Restano da guardare le parti tarde di Vesta, Magna Mater e Apollo Palatino, se servono.
+
+## 10. Altri
+
+- **Riserva 128, De Rossi, *La Roma sotterranea cristiana* I (1864)**, archive.org `laromasotterrane01ross`: «verso la fine di quel secolo [V] o nei principii del sesto, regnante Teodorico, pare, che un sepolcreto sia stato fatto nell'antico castro pretorio». Rimanda a Lupi e al *Bullettino di archeologia cristiana* 1863, p. 32. Conferma l'anno attorno al 500; il posto e l'estensione non sono detti.
+- **Riserva 114, Mirabilia, ed. Nichols 1889** (archive.org `marvelsromeorap00nichgoog`):
+  - Nota di Nichols al capitolo del cavallo del Laterano: la statua di Marco Aurelio «was before the Lateran Palace as early as the tenth century», e quella chiamata «Horse of Constantine» nel Foro «appears to have been still there in the ninth century», secondo l'Itinerario di Einsiedeln (Urlichs 71).
+  - Il testo mette la Pigna di bronzo nella fontana dell'atrio di San Pietro («In the midst of the basin is a brazen Pine-cone») e racconta che stava sul Pantheon (leggenda).
+
+  Quindi il passaggio di Marco Aurelio al Laterano nel 790 contrasta con Einsiedeln: meglio dopo l'800 (fra IX e X secolo). Per la Pigna nessuna data prima del XII secolo.
+- **Riserva 62, Colosseo:**
+  - Parco archeologico del Colosseo, «La vita nel Colosseo durante il Medioevo #1» (`colosseo.it`): «Dopo il terremoto dell'847 d.C. quello che restava del fronte meridionale già ampiamente fatiscente, cadde del tutto formando la cosiddetta coxa»; restano «solo 33» delle 80 arcate, a nord.
+  - Diario dello scavo 2022-23 (`colosseo.it/?p=34172`): i due ambulacri sud crollarono «a seguito di demolizioni e terremoti già a partire dal VI-VII secolo».
+  - Sul colonnato di legno in cima, solo un sito divulgativo (`the-colosseum.net`, «Middle Ages»): coi restauri di Venanzio (484 o 508) si smontò «the remaining colonnade», e nel 1874-75 Rosa trovò nel riempimento dell'arena «70% of the columns of the upper portico… wooden beams». Fonte debole, da confermare con Rea o con la relazione di Rosa; se regge, nel 519 e nel 523 l'anfiteatro era già «without the upper portico».
+- **Riserva 303, Lupa:** Springer, *Archaeological and Anthropological Sciences* (aprile 2025), «Geochemical and Pb isotopic constraints on the provenance of the Lupa Capitolina bronze statue», accesso aperto. Il riassunto dà la statua come «from the same epoch as the Lupa Capitolina statue (11th–12th centuries AD)»: lo studio parte dalla datazione al radiocarbonio (Calcagnile e altri 2019), che la mette fra XI e XII secolo. Lo studio del 2025 non è una nuova datazione. Conferma di lasciarla fuori dall'852.
+- **Riserva 34, Sant'Omobono:**
+  - Turismo Roma: «la cella di Mater Matuta fu riusata già nella tarda antichità come edificio di culto cristiano»; la chiesa è San Salvatore in Portico, rifatta a fine Quattrocento.
+  - Terrenato e altri, *Internet Archaeology* 31 (2012), accesso aperto: nulla sul periodo 235-852 nelle sezioni lette.
+
+  Fonte debole; manca ancora una data.
+
+## 11. Non trovati o non liberi
+
+- Bartoli, *Curia Senatus* (1963): solo nei cataloghi (Zenon DAI, Nantes). Riserve 335 e 336.
+- Brilliant, *The Arch of Septimius Severus* (MAAR 29, 1967): non trovato a lettura libera (riserve 144, 145).
+- Richter 1889 (archi di Augusto) e Töbelmann: non trovati (338, 339, 342, 343).
+- Gatti 1936 sull'Emporio: non trovato (19).
+- Brucia, *Tiber Island*: non trovato. Su archive.org c'è *St. Bartholomew's on the Tiber Island* (1998), solo in prestito (126).
+- Todd, *The Walls of Rome* (1978): archive.org, solo prestito digitale (261).
+- Iversen, *Obelisks in Exile* (1968): archive.org, solo prestito digitale (44).
+- Krautheimer, *Rome. Profile of a City*: archive.org, solo prestito digitale.
+- Meneghini, *I Fori imperiali* (2009); Manacorda, *Crypta Balbi*; Rea, *Il Colosseo*: non cercati a fondo per il tempo (323, 277, 62).
+- Lanciani, *Forma Urbis Romae*: archive.org `forma-urbis-romae-complete`, una sola immagine di 102 MB (JPG) e una TIFF di 685 MB; libera, ma non guardata (199, 289, 190).
+- Non cercati per il tempo: 115, 126, 132, 154, 166, 190, 275, 277, 289, 302, 327, 330, 338-344.
