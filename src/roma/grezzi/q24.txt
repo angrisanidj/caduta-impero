@@ -1,0 +1,12 @@
+[out:json][timeout:90];
+(
+  way["name"~"Mura [Ll]eonine|Passetto|Passetto di Borgo|Corridoio di Borgo|Mura Vaticane"](41.895,12.440,41.912,12.470);
+  way["historic"~"city_walls|citywalls|tower|city_gate"](41.896,12.443,41.910,12.466);
+  node["historic"~"city_gate|tower"](41.896,12.443,41.910,12.466);
+  way["barrier"="city_wall"](41.896,12.443,41.910,12.466);
+  nwr["name"~"Porta Santo Spirito|Porta Cavalleggeri|Porta Pertusa|Porta Angelica|Porta Castello|Torre di San Giovanni|Torrione di Niccol|Torre dei Venti|San Pellegrino|Porta San Pellegrino"](41.896,12.443,41.910,12.466);
+  way["name"~"Basilica di San Giovanni in Laterano|Arcibasilica|Battistero"](41.884,12.502,41.889,12.509);
+);
+out geom;
+/* 30 novembre 2026: mura leonine (tratti, torri, porte) e contorno di San Giovanni in Laterano, per il controllo delle basiliche e delle mura leonine.
+   Risultato in osm-q24.json (© OpenStreetMap contributors, ODbL). */

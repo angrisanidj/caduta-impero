@@ -832,8 +832,19 @@ function casa(B,y,lx,lz,w,d,h,ry){ B.scatola(w,h+.3,d,lx,y-.3,lz,P.mattone,ry).f
    accanto a porta Pertusa; a sud porta Cavalleggeri e porta Santo Spirito. Fra un punto e l'altro il tracciato è interpolato. */
 var LEO=(function(){ var L=[[-163,-120],[-233.3,-121],[-250,-124],[-272,-127],[-294,-124.5],[-300,-119],[-307,-111],[-313,-100.5],[-304,-96.5],[-285,-89],[-262,-87],[-240.2,-87.7],[-212,-86.5],[-196.5,-86.7],[-187,-84]], passi=[], zone=[];
   for(var i=0;i<L.length-1;i++){ var a=L[i], b=L[i+1], len=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(len/3.2));
-    for(var k=0;k<n;k++){ var x=a[0]+(b[0]-a[0])*(k+.5)/n+215, z=a[1]+(b[1]-a[1])*(k+.5)/n+92; passi.push({x:x,z:z,len:len/n,ang:Math.atan2(-(b[1]-a[1]),b[0]-a[0])}); if(k%2===0) zone.push([x,z,2.4]); } }
-  return {passi:passi,zone:zone}; })();
+    for(var k=0;k<n;k++){ var x=a[0]+(b[0]-a[0])*(k+.5)/n+215, z=a[1]+(b[1]-a[1])*(k+.5)/n+92; passi.push({x:x,z:z,len:len/n,ang:Math.atan2(-(b[1]-a[1]),b[0]-a[0]),tratto:i,ux:(b[0]-a[0])/len,uz:(b[1]-a[1])/len}); if(k%2===0) zone.push([x,z,2.4]); } }
+  /* 30 novembre 2026, controllo sulle fonti (in coda a src/testi/topografia-fonti.md, «Basiliche e mura leonine»). Il tracciato regge: i punti stanno entro pochi metri dai resti
+     di OpenStreetMap (src/roma/grezzi/q24.txt). Lanciani, The Destruction of Ancient Rome (1899), pp. 133-134: il muro «is twelve feet thick» (3,66 m: prima 4,5), e nel tratto in
+     piano fra il Vaticano e Castel Sant'Angelo «has two galleries, one above the other. The lower gallery is supported by open arcades facing within» (le arcate furono murate
+     nel Quattrocento: è il Passetto); sul colle «a plain wall with no galleries»; «The most exposed angles were protected by round towers, two of which are still in existence».
+     Quindi: arcate verso l'interno nel tratto nord (numero, luce e altezza: schema), due torri tonde agli angoli del colle (la torre di San Giovanni, punto di OpenStreetMap, e
+     l'angolo nord-ovest: posto scelto), le altre torri restano quadre come prima (la forma non la dice nessuna fonte letta). Le tre aperture sono le sole che nomina la vita di
+     Leone IV, c. 73: la porta «que respicit ad sanctum Peregrinum», la postierla «ubi … castellum preminet que vocitatur sancti Angeli» e la postierla «que respicit ad scolam
+     Saxonum»; dove stesse la prima lo dice RM_TOPO (porta San Pellegrino), le due postierle sono messe presso il castello e presso porta Santo Spirito (scelta). */
+  var tondi=[[-313,-100.5,.95],[-300,-119,.85]], porte=[[RM_TOPO.porte['Porta San Pellegrino']||[-233.3,-121],.42],[[-170,-120.1],.24],[[-196.5,-86.7],.24]];
+  function quadra(p,j){ return j%4===0 && !tondi.some(function(t){ return Math.hypot(t[0]+215-p.x,t[1]+92-p.z)<2.2; }); }      // una torre quadra ogni quattro tratti, salvo accanto a una tonda
+  return {passi:passi,zone:zone,tondi:tondi,porte:porte,quadra:quadra}; })();
+RM.leoTondi=LEO.tondi;      // la processione dell'852 (js/scene-tappe.js) le scansa
 
 /* dal mondo al riferimento locale del gruppo dei Fori (origine 3,-8; rotazione -.35): così gli edifici si scrivono con le loro coordinate di scena reali */
 function LF(x,z){ var dx=x-3, dz=z+8, c=Math.cos(-.35), s=Math.sin(-.35); return [dx*c-dz*s, dx*s+dz*c]; }
@@ -2778,8 +2789,15 @@ var M=[
     luogo(B,X,Z,-17.39,-30.39,2.566,.4,function(B){ B.scatola(.64,.6,.5,0,0,0,P.travertino).vano(0,.1,.26,1,0,.16,.3,true); });
  }},
  {id:'leonine', nome:'Mura leonine', x:-215,z:-92, ry:0, zone:LEO.zone, fa:function(B){
-    var y=suTerreno(-215,-92,0);
-    LEO.passi.forEach(function(p,j){ var q=y(p.x,p.z); B.scatola(p.len+.15,1.35,.45,p.x,q-.3,p.z,P.tufo,p.ang); if(j%4===0) B.scatola(1,2.1,1,p.x,q-.3,p.z,P.tufo,p.ang).scatola(1.15,.12,1.15,p.x,q+1.8,p.z,P.mattone,p.ang); });
+    var y=suTerreno(-215,-92,0), S=.366/2;      // spessore: «twelve feet thick» (Lanciani)
+    LEO.passi.forEach(function(p,j){ var q=y(p.x,p.z); B.scatola(p.len+.15,1.35,.366,p.x,q-.3,p.z,P.tufo,p.ang); if(LEO.quadra(p,j)) B.scatola(1,2.1,1,p.x,q-.3,p.z,P.tufo,p.ang).scatola(1.15,.12,1.15,p.x,q+1.8,p.z,P.mattone,p.ang);
+      if(p.tratto===0) for(var k=0;k<6;k++){ var s=(k+.5)/6-.5, cx=p.x+p.ux*s*p.len+p.uz*(S+.012), cz=p.z+p.uz*s*p.len-p.ux*(S+.012), qa=y(cx,cz);      // le arcate della galleria bassa, rivolte verso il Borgo (+z: il tratto va verso ovest, il Borgo sta alla sua sinistra)
+        B.vano(cx,qa-.05,cz,-p.ux,-p.uz,.3,.48); } });
+    LEO.tondi.forEach(function(t){ var x=t[0]+215, z=t[1]+92, q=y(x,z); B.cilindro(t[2],2.05,x,q-.3,z,P.tufo,null,16).cilindro(t[2]+.06,.12,x,q+1.75,z,P.mattone,null,16); });      // le torri tonde agli angoli del colle
+    LEO.porte.forEach(function(g){ var x=g[0][0]+215, z=g[0][1]+92, best=null, d=1e9;      // le tre aperture della vita di Leone IV: un vano su ciascuna faccia del muro
+      LEO.passi.forEach(function(p){ var e=Math.hypot(p.x-x,p.z-z); if(e<d){ d=e; best=p; } });
+      var p=best, q=y(x,z), w=g[1], h=w>.3?.55:.32;
+      [1,-1].forEach(function(f){ var cx=x-p.uz*f*(S+.012), cz=z+p.ux*f*(S+.012); B.vano(cx,q-.05,cz,f*p.ux,f*p.uz,w,h); }); });
  }},
  /* Le mura serviane, due dei tratti che Platner e Ashby (Murus Servii Tullii) dicono ancora in vista: «(b) in the Piazza dei Cinquecento, opposite the station», che era «the retaining
     wall at the back of the agger», e «a fine piece of wall … in the depression between the greater and the lesser Aventine in the Via di Porta S. Paolo». Il tracciato di ciascuno è il

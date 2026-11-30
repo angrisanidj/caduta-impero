@@ -1,0 +1,3905 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T15:33:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1435574747,
+  "lat": 41.9039694,
+  "lon": 12.4575742,
+  "tags": {
+    "access": "permit",
+    "barrier": "gate",
+    "historic": "city_gate",
+    "material": "metal",
+    "name": "Porta di Sant'Anna",
+    "name:de": "St.-Anna-Tor",
+    "name:en": "Saint Anna Gate",
+    "name:fr": "Porte Sainte-Anne",
+    "name:it": "Porta di Sant'Anna",
+    "source": "survey",
+    "wheelchair": "yes",
+    "wikimedia_commons": "Category:Porta Sant'Anna (Vatican City)"
+  }
+},
+{
+  "type": "node",
+  "id": 1490313730,
+  "lat": 41.9017606,
+  "lon": 12.4550242,
+  "tags": {
+    "historic": "city_gate",
+    "name": "Arcus de Campanis",
+    "name:en": "Arch of the Bells",
+    "name:es": "Arco de las Campanas",
+    "name:fr": "Arc des Cloches",
+    "name:it": "Arco delle Campane",
+    "name:la": "Arcus de Campanis",
+    "wikidata": "Q16529937",
+    "wikimedia_commons": "Category:Arco delle Campane (Vatican City)"
+  }
+},
+{
+  "type": "node",
+  "id": 5156841892,
+  "lat": 41.9067351,
+  "lon": 12.4535013,
+  "tags": {
+    "access": "customers",
+    "barrier": "gate",
+    "description:en": "Exit of the Vatican museum",
+    "description:fr": "Sortie des Musées du Vatican",
+    "entrance": "exit",
+    "historic": "city_gate",
+    "image": "https://photos.app.goo.gl/3LYPx5m2iJQJjHbUA",
+    "name": "Porta Musei Vaticani",
+    "name:de": "Tor der Vatikanischen Museen"
+  }
+},
+{
+  "type": "node",
+  "id": 6204294310,
+  "lat": 41.9013627,
+  "lon": 12.4473874,
+  "tags": {
+    "historic": "city_gate",
+    "name": "Porta Pertusa",
+    "wikidata": "Q3908760",
+    "wikimedia_commons": "Category:Porta Pertusa",
+    "wikipedia": "en:Porta Pertusa"
+  }
+},
+{
+  "type": "node",
+  "id": 6205478926,
+  "lat": 41.9003883,
+  "lon": 12.4563148,
+  "tags": {
+    "historic": "city_gate",
+    "name": "Porta Cavalleggeri"
+  }
+},
+{
+  "type": "node",
+  "id": 6710441144,
+  "lat": 41.9003871,
+  "lon": 12.4562273,
+  "tags": {
+    "amenity": "drinking_water",
+    "capacity": "2",
+    "fee": "no",
+    "fountain": "sarcophagus",
+    "name": "Fontana di Porta Cavalleggeri",
+    "wikidata": "Q76977920",
+    "wikimedia_commons": "File:Drinking fountain Roma, Italia Dec 30, 2021 03-37-02 PM.jpeg"
+  }
+},
+{
+  "type": "node",
+  "id": 12156140501,
+  "lat": 41.9043791,
+  "lon": 12.4629823,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "28",
+    "addr:street": "Via di Porta Castello",
+    "amenity": "restaurant",
+    "check_date": "2025-10-05",
+    "cuisine": "italian;pizza",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Osteria Pizzeria Porta Castello",
+    "opening_hours": "Mo,We-Su 12:00-23:00; Tu off",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:ec_cards": "yes",
+    "phone": "+39 06 6813 6353",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13017498725,
+  "lat": 41.9001923,
+  "lon": 12.4565396,
+  "tags": {
+    "name": "Largo di Porta Cavalleggeri",
+    "place": "square"
+  }
+},
+{
+  "type": "node",
+  "id": 13435802042,
+  "lat": 41.9002342,
+  "lon": 12.4562155,
+  "tags": {
+    "name": "Porta Cavalleggeri",
+    "proposed:railway": "tram_stop",
+    "railway": "proposed",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13435802043,
+  "lat": 41.9002636,
+  "lon": 12.4562142,
+  "tags": {
+    "name": "Porta Cavalleggeri",
+    "proposed:railway": "tram_stop",
+    "railway": "proposed",
+    "tram": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 20935765,
+  "bounds": {
+    "minlat": 41.9014581,
+    "minlon": 12.4458171,
+    "maxlat": 41.9015391,
+    "maxlon": 12.4458706
+  },
+  "nodes": [
+    153474053,
+    10862084848,
+    10862084847,
+    10862084853
+  ],
+  "geometry": [
+    { "lat": 41.9015391, "lon": 12.4458706 },
+    { "lat": 41.9015176, "lon": 12.4458639 },
+    { "lat": 41.9014952, "lon": 12.4458513 },
+    { "lat": 41.9014581, "lon": 12.4458171 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Pertusa",
+    "name:etymology:wikidata": "Q3908760",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt",
+    "tourist_bus": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 22716331,
+  "bounds": {
+    "minlat": 41.9035576,
+    "minlon": 12.4577156,
+    "maxlat": 41.9039591,
+    "maxlon": 12.4577275
+  },
+  "nodes": [
+    250556582,
+    3135802244,
+    9219741335,
+    12974292968,
+    243640585
+  ],
+  "geometry": [
+    { "lat": 41.9039591, "lon": 12.4577259 },
+    { "lat": 41.9039194, "lon": 12.4577236 },
+    { "lat": 41.9038758, "lon": 12.4577225 },
+    { "lat": 41.9038659, "lon": 12.4577275 },
+    { "lat": 41.9035576, "lon": 12.4577156 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "is_in:city": "Roma",
+    "lanes": "2",
+    "lit": "yes",
+    "motor_vehicle": "private",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "width": "8",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 22912144,
+  "bounds": {
+    "minlat": 41.9040951,
+    "minlon": 12.4628374,
+    "maxlat": 41.9041524,
+    "maxlon": 12.4631998
+  },
+  "nodes": [
+    243639941,
+    13874060655,
+    13874060653,
+    13874060654,
+    4227895390,
+    13874060652,
+    12680457412,
+    13874060651,
+    12680457411,
+    1584053358
+  ],
+  "geometry": [
+    { "lat": 41.9041524, "lon": 12.4631998 },
+    { "lat": 41.9041384, "lon": 12.4631713 },
+    { "lat": 41.9041244, "lon": 12.4631375 },
+    { "lat": 41.9041119, "lon": 12.4631017 },
+    { "lat": 41.9041008, "lon": 12.4630624 },
+    { "lat": 41.9040981, "lon": 12.4630418 },
+    { "lat": 41.9040964, "lon": 12.4630154 },
+    { "lat": 41.9040951, "lon": 12.4629892 },
+    { "lat": 41.9040956, "lon": 12.4629595 },
+    { "lat": 41.9041023, "lon": 12.4628374 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "maxspeed": "30",
+    "name": "Largo di Porta Castello",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 22951762,
+  "bounds": {
+    "minlat": 41.8999377,
+    "minlon": 12.4542526,
+    "maxlat": 41.9001496,
+    "maxlon": 12.4546932
+  },
+  "nodes": [
+    122547985,
+    2178078793,
+    376079143
+  ],
+  "geometry": [
+    { "lat": 41.8999377, "lon": 12.4542526 },
+    { "lat": 41.8999762, "lon": 12.4543605 },
+    { "lat": 41.9001496, "lon": 12.4546932 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:psv:backward": "1",
+    "lanes:psv:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "oneway:psv": "no",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 22951766,
+  "bounds": {
+    "minlat": 41.8989840,
+    "minlon": 12.4520495,
+    "maxlat": 41.8990821,
+    "maxlon": 12.4521746
+  },
+  "nodes": [
+    247290576,
+    12710522361,
+    2017426637,
+    247290577
+  ],
+  "geometry": [
+    { "lat": 41.8989840, "lon": 12.4520495 },
+    { "lat": 41.8990019, "lon": 12.4520682 },
+    { "lat": 41.8990199, "lon": 12.4520900 },
+    { "lat": 41.8990821, "lon": 12.4521746 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 22951775,
+  "bounds": {
+    "minlat": 41.8988217,
+    "minlon": 12.4513566,
+    "maxlat": 41.8995666,
+    "maxlon": 12.4529338
+  },
+  "nodes": [
+    247290543,
+    8072800361,
+    8072800347,
+    247290542,
+    12710522346,
+    12710522348,
+    12710522347,
+    12710522349,
+    32630162
+  ],
+  "geometry": [
+    { "lat": 41.8995666, "lon": 12.4529338 },
+    { "lat": 41.8994842, "lon": 12.4527049 },
+    { "lat": 41.8994019, "lon": 12.4524992 },
+    { "lat": 41.8993254, "lon": 12.4523170 },
+    { "lat": 41.8991181, "lon": 12.4518740 },
+    { "lat": 41.8990629, "lon": 12.4517642 },
+    { "lat": 41.8990107, "lon": 12.4516646 },
+    { "lat": 41.8989416, "lon": 12.4515457 },
+    { "lat": 41.8988217, "lon": 12.4513566 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 23173266,
+  "bounds": {
+    "minlat": 41.9033147,
+    "minlon": 12.4630864,
+    "maxlat": 41.9033814,
+    "maxlon": 12.4631296
+  },
+  "nodes": [
+    243639229,
+    1690412387,
+    1334500983
+  ],
+  "geometry": [
+    { "lat": 41.9033147, "lon": 12.4630864 },
+    { "lat": 41.9033587, "lon": 12.4631210 },
+    { "lat": 41.9033814, "lon": 12.4631296 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "source:maxspeed": "IT:urban",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 23173360,
+  "bounds": {
+    "minlat": 41.9033510,
+    "minlon": 12.4577072,
+    "maxlat": 41.9035576,
+    "maxlon": 12.4577168
+  },
+  "nodes": [
+    243640585,
+    1286703894,
+    1987287698
+  ],
+  "geometry": [
+    { "lat": 41.9035576, "lon": 12.4577156 },
+    { "lat": 41.9034010, "lon": 12.4577072 },
+    { "lat": 41.9033510, "lon": 12.4577168 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "is_in:city": "Roma",
+    "lanes": "2",
+    "lit": "yes",
+    "motor_vehicle": "private",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 28039822,
+  "bounds": {
+    "minlat": 41.9035947,
+    "minlon": 12.4463195,
+    "maxlat": 41.9043664,
+    "maxlon": 12.4468723
+  },
+  "nodes": [
+    12855708766,
+    3727936800,
+    3727936799,
+    307880856,
+    3727936763,
+    307880857,
+    307880858
+  ],
+  "geometry": [
+    { "lat": 41.9043664, "lon": 12.4465192 },
+    { "lat": 41.9043481, "lon": 12.4465357 },
+    { "lat": 41.9042863, "lon": 12.4466378 },
+    { "lat": 41.9041155, "lon": 12.4468723 },
+    { "lat": 41.9037698, "lon": 12.4463267 },
+    { "lat": 41.9037366, "lon": 12.4463195 },
+    { "lat": 41.9035947, "lon": 12.4464557 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Clivo delle Mura Vaticane",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33290568,
+  "bounds": {
+    "minlat": 41.9041524,
+    "minlon": 12.4631998,
+    "maxlat": 41.9048611,
+    "maxlon": 12.4633059
+  },
+  "nodes": [
+    243639941,
+    3135800728,
+    3135802237,
+    243639845
+  ],
+  "geometry": [
+    { "lat": 41.9041524, "lon": 12.4631998 },
+    { "lat": 41.9043410, "lon": 12.4632259 },
+    { "lat": 41.9047979, "lon": 12.4632964 },
+    { "lat": 41.9048611, "lon": 12.4633059 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35027806,
+  "bounds": {
+    "minlat": 41.9014437,
+    "minlon": 12.4474101,
+    "maxlat": 41.9016258,
+    "maxlon": 12.4476555
+  },
+  "nodes": [
+    410833117,
+    3757485309,
+    410833135,
+    1945962914,
+    410833136,
+    5113905554,
+    1190184423,
+    410833137,
+    1354368969,
+    410833138,
+    5113905555,
+    410833140,
+    1799200313,
+    1275664302,
+    1945962903,
+    410833142,
+    1945962920,
+    442579929,
+    1945962923,
+    1945962906,
+    410833145,
+    410833121,
+    5113905556,
+    3757485314,
+    3757485313,
+    410833117
+  ],
+  "geometry": [
+    { "lat": 41.9015422, "lon": 12.4476555 },
+    { "lat": 41.9015166, "lon": 12.4476535 },
+    { "lat": 41.9014924, "lon": 12.4476422 },
+    { "lat": 41.9014747, "lon": 12.4476261 },
+    { "lat": 41.9014580, "lon": 12.4476006 },
+    { "lat": 41.9014501, "lon": 12.4475805 },
+    { "lat": 41.9014449, "lon": 12.4475585 },
+    { "lat": 41.9014437, "lon": 12.4475175 },
+    { "lat": 41.9014518, "lon": 12.4474804 },
+    { "lat": 41.9014672, "lon": 12.4474496 },
+    { "lat": 41.9014808, "lon": 12.4474334 },
+    { "lat": 41.9014971, "lon": 12.4474208 },
+    { "lat": 41.9015125, "lon": 12.4474137 },
+    { "lat": 41.9015355, "lon": 12.4474101 },
+    { "lat": 41.9015585, "lon": 12.4474144 },
+    { "lat": 41.9015798, "lon": 12.4474263 },
+    { "lat": 41.9015983, "lon": 12.4474451 },
+    { "lat": 41.9016127, "lon": 12.4474695 },
+    { "lat": 41.9016221, "lon": 12.4474979 },
+    { "lat": 41.9016258, "lon": 12.4475286 },
+    { "lat": 41.9016237, "lon": 12.4475596 },
+    { "lat": 41.9016159, "lon": 12.4475889 },
+    { "lat": 41.9016061, "lon": 12.4476094 },
+    { "lat": 41.9015934, "lon": 12.4476269 },
+    { "lat": 41.9015712, "lon": 12.4476455 },
+    { "lat": 41.9015422, "lon": 12.4476555 }
+  ],
+  "tags": {
+    "addr:postcode": "00120",
+    "building": "yes",
+    "castle_type": "fortress",
+    "man_made": "tower",
+    "name": "Torre di San Giovanni",
+    "name:de": "Johannesturm",
+    "name:en": "St John's Tower",
+    "name:es": "Torre de San Juan",
+    "name:fr": "Tour Saint-Jean",
+    "name:it": "Torre di San Giovanni",
+    "name:la": "Turris Sanctus Ioannes",
+    "name:pt": "Torre de São João",
+    "tower:type": "defensive",
+    "wheelchair": "limited",
+    "wikidata": "Q6504489",
+    "wikimedia_commons": "Category:Saint John's Tower",
+    "wikipedia": "en:Saint John's Tower (Vatican City)"
+  }
+},
+{
+  "type": "way",
+  "id": 37732346,
+  "bounds": {
+    "minlat": 41.9011594,
+    "minlon": 12.4475889,
+    "maxlat": 41.9027480,
+    "maxlon": 12.4486693
+  },
+  "nodes": [
+    410833129,
+    1272451583,
+    5737556365,
+    410833128,
+    410833123,
+    410833121,
+    5113905556,
+    3757485314,
+    3757485313,
+    410833117,
+    1799200312,
+    410833116,
+    1275664301,
+    1284100346,
+    1275664298,
+    1275664299,
+    1275664297,
+    1275667421,
+    1275667429,
+    1275667432,
+    5737556364,
+    1275664300,
+    410833129
+  ],
+  "geometry": [
+    { "lat": 41.9027480, "lon": 12.4485600 },
+    { "lat": 41.9026998, "lon": 12.4485053 },
+    { "lat": 41.9026062, "lon": 12.4483863 },
+    { "lat": 41.9025268, "lon": 12.4482883 },
+    { "lat": 41.9024681, "lon": 12.4482084 },
+    { "lat": 41.9016159, "lon": 12.4475889 },
+    { "lat": 41.9016061, "lon": 12.4476094 },
+    { "lat": 41.9015934, "lon": 12.4476269 },
+    { "lat": 41.9015712, "lon": 12.4476455 },
+    { "lat": 41.9015422, "lon": 12.4476555 },
+    { "lat": 41.9015072, "lon": 12.4477594 },
+    { "lat": 41.9011594, "lon": 12.4486513 },
+    { "lat": 41.9011836, "lon": 12.4486693 },
+    { "lat": 41.9015768, "lon": 12.4476716 },
+    { "lat": 41.9016139, "lon": 12.4476350 },
+    { "lat": 41.9023740, "lon": 12.4481740 },
+    { "lat": 41.9023624, "lon": 12.4482117 },
+    { "lat": 41.9024242, "lon": 12.4482473 },
+    { "lat": 41.9024649, "lon": 12.4482990 },
+    { "lat": 41.9024782, "lon": 12.4482711 },
+    { "lat": 41.9025852, "lon": 12.4484053 },
+    { "lat": 41.9027332, "lon": 12.4485847 },
+    { "lat": 41.9027480, "lon": 12.4485600 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Mura Leonine",
+    "name:cs": "Leonské hradby",
+    "name:de": "Leoninische Mauer",
+    "name:en": "Leonine Wall",
+    "name:fr": "Mur Léonin",
+    "name:it": "Mura Leonine",
+    "name:pt": "Muralha Leonina",
+    "name:ru": "Львиная стена"
+  }
+},
+{
+  "type": "way",
+  "id": 42762633,
+  "bounds": {
+    "minlat": 41.9030204,
+    "minlon": 12.4464557,
+    "maxlat": 41.9035947,
+    "maxlon": 12.4470531
+  },
+  "nodes": [
+    307880858,
+    2175080459,
+    5762310895,
+    534720736
+  ],
+  "geometry": [
+    { "lat": 41.9035947, "lon": 12.4464557 },
+    { "lat": 41.9031654, "lon": 12.4468865 },
+    { "lat": 41.9030847, "lon": 12.4469792 },
+    { "lat": 41.9030204, "lon": 12.4470531 }
+  ],
+  "tags": {
+    "handrail": "yes",
+    "highway": "steps",
+    "incline": "up",
+    "name": "Clivo delle Mura Vaticane",
+    "ramp": "no",
+    "step_count": "112",
+    "surface": "concrete",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 42762634,
+  "bounds": {
+    "minlat": 41.9028357,
+    "minlon": 12.4470531,
+    "maxlat": 41.9030204,
+    "maxlon": 12.4473535
+  },
+  "nodes": [
+    534720736,
+    2175080456,
+    12906352673,
+    153474028
+  ],
+  "geometry": [
+    { "lat": 41.9030204, "lon": 12.4470531 },
+    { "lat": 41.9030037, "lon": 12.4471079 },
+    { "lat": 41.9028777, "lon": 12.4472864 },
+    { "lat": 41.9028357, "lon": 12.4473535 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Clivo delle Mura Vaticane",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 44132631,
+  "bounds": {
+    "minlat": 41.8860514,
+    "minlon": 12.5041390,
+    "maxlat": 41.8862454,
+    "maxlon": 12.5044443
+  },
+  "nodes": [
+    277519613,
+    302971743,
+    1771514759,
+    302971744,
+    1771514761,
+    302971742,
+    1771514763,
+    1771514792,
+    277519614,
+    560746944,
+    277519615,
+    733313636,
+    265837220,
+    2017354234,
+    1224078599,
+    265837222,
+    560745606,
+    560745609,
+    277519613
+  ],
+  "geometry": [
+    { "lat": 41.8860514, "lon": 12.5043430 },
+    { "lat": 41.8860651, "lon": 12.5042231 },
+    { "lat": 41.8860577, "lon": 12.5041919 },
+    { "lat": 41.8860558, "lon": 12.5041766 },
+    { "lat": 41.8860600, "lon": 12.5041572 },
+    { "lat": 41.8860682, "lon": 12.5041474 },
+    { "lat": 41.8860806, "lon": 12.5041403 },
+    { "lat": 41.8860938, "lon": 12.5041390 },
+    { "lat": 41.8861061, "lon": 12.5041469 },
+    { "lat": 41.8861162, "lon": 12.5041676 },
+    { "lat": 41.8861248, "lon": 12.5041662 },
+    { "lat": 41.8861327, "lon": 12.5041664 },
+    { "lat": 41.8861951, "lon": 12.5041776 },
+    { "lat": 41.8862203, "lon": 12.5042261 },
+    { "lat": 41.8862454, "lon": 12.5042743 },
+    { "lat": 41.8862336, "lon": 12.5043804 },
+    { "lat": 41.8861717, "lon": 12.5044443 },
+    { "lat": 41.8860968, "lon": 12.5044331 },
+    { "lat": 41.8860514, "lon": 12.5043430 }
+  ],
+  "tags": {
+    "alt_name": "San Giovanni in Fonte",
+    "amenity": "place_of_worship",
+    "building": "baptistery",
+    "contact:phone": "+39 06 69886452",
+    "contact:website": "https://www.battisterolaterano.it/",
+    "height": "15 m",
+    "name": "Battistero Lateranense",
+    "name:de": "Lateran-Baptisterium",
+    "name:fr": "Baptistère du Latran",
+    "name:hu": "Lateráni keresztelőkápolna",
+    "opening_hours": "09:00-19:00",
+    "religion": "christian",
+    "tourism": "attraction",
+    "wheelchair": "limited",
+    "wikidata": "Q2519438",
+    "wikimedia_commons": "Category:Lateran Baptistry (Rome)",
+    "wikipedia": "it:Battistero lateranense"
+  }
+},
+{
+  "type": "way",
+  "id": 44455343,
+  "bounds": {
+    "minlat": 41.9003889,
+    "minlon": 12.4563573,
+    "maxlat": 41.9005557,
+    "maxlon": 12.4563585
+  },
+  "nodes": [
+    5731353289,
+    1271571359,
+    13011866940,
+    152447227
+  ],
+  "geometry": [
+    { "lat": 41.9005557, "lon": 12.4563573 },
+    { "lat": 41.9005289, "lon": 12.4563585 },
+    { "lat": 41.9004009, "lon": 12.4563580 },
+    { "lat": 41.9003889, "lon": 12.4563573 }
+  ],
+  "tags": {
+    "barrier": "wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 48520541,
+  "bounds": {
+    "minlat": 41.8995296,
+    "minlon": 12.4531744,
+    "maxlat": 41.8999377,
+    "maxlon": 12.4542526
+  },
+  "nodes": [
+    247290591,
+    8084388186,
+    122547985
+  ],
+  "geometry": [
+    { "lat": 41.8995296, "lon": 12.4531744 },
+    { "lat": 41.8998581, "lon": 12.4540476 },
+    { "lat": 41.8999377, "lon": 12.4542526 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes:backward": "1",
+    "lanes:forward": "4",
+    "lanes:psv:backward": "1",
+    "lanes:psv:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "oneway:psv": "no",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48585792,
+  "bounds": {
+    "minlat": 41.9000734,
+    "minlon": 12.4544171,
+    "maxlat": 41.9001496,
+    "maxlon": 12.4546932
+  },
+  "nodes": [
+    376079143,
+    11379575971,
+    11379575973
+  ],
+  "geometry": [
+    { "lat": 41.9001496, "lon": 12.4546932 },
+    { "lat": 41.9000869, "lon": 12.4544758 },
+    { "lat": 41.9000734, "lon": 12.4544171 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48598991,
+  "bounds": {
+    "minlat": 41.9001423,
+    "minlon": 12.4565939,
+    "maxlat": 41.9002584,
+    "maxlon": 12.4571389
+  },
+  "nodes": [
+    122546577,
+    1243443354,
+    7500717461
+  ],
+  "geometry": [
+    { "lat": 41.9002584, "lon": 12.4565939 },
+    { "lat": 41.9002207, "lon": 12.4567722 },
+    { "lat": 41.9001423, "lon": 12.4571389 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:psv:backward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Largo di Porta Cavalleggeri",
+    "oneway": "yes",
+    "oneway:psv": "no",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48932935,
+  "bounds": {
+    "minlat": 41.8990821,
+    "minlon": 12.4521746,
+    "maxlat": 41.8991854,
+    "maxlon": 12.4523233
+  },
+  "nodes": [
+    247290577,
+    1359697204
+  ],
+  "geometry": [
+    { "lat": 41.8990821, "lon": 12.4521746 },
+    { "lat": 41.8991854, "lon": 12.4523233 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 103137662,
+  "bounds": {
+    "minlat": 41.9055260,
+    "minlon": 12.4578064,
+    "maxlat": 41.9057943,
+    "maxlon": 12.4578103
+  },
+  "nodes": [
+    246677437,
+    13004304242,
+    12523844005,
+    9221153501,
+    130608982
+  ],
+  "geometry": [
+    { "lat": 41.9055260, "lon": 12.4578064 },
+    { "lat": 41.9055746, "lon": 12.4578072 },
+    { "lat": 41.9057455, "lon": 12.4578099 },
+    { "lat": 41.9057736, "lon": 12.4578103 },
+    { "lat": 41.9057943, "lon": 12.4578084 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "smoothness": "excellent",
+    "surface": "paving_stones",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 108349470,
+  "bounds": {
+    "minlat": 41.8997992,
+    "minlon": 12.4617740,
+    "maxlat": 41.9001132,
+    "maxlon": 12.4620709
+  },
+  "nodes": [
+    250557790,
+    13019136956,
+    12012370316,
+    2343138794,
+    13936722386,
+    12012370317,
+    1914719590,
+    5731353295
+  ],
+  "geometry": [
+    { "lat": 41.8997992, "lon": 12.4620709 },
+    { "lat": 41.8998129, "lon": 12.4620372 },
+    { "lat": 41.8998293, "lon": 12.4620057 },
+    { "lat": 41.8998456, "lon": 12.4619791 },
+    { "lat": 41.8998606, "lon": 12.4619630 },
+    { "lat": 41.8998753, "lon": 12.4619504 },
+    { "lat": 41.8999173, "lon": 12.4619184 },
+    { "lat": 41.9001132, "lon": 12.4617740 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Via di Porta Santo Spirito",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 108732596,
+  "bounds": {
+    "minlat": 41.9001496,
+    "minlon": 12.4546932,
+    "maxlat": 41.9002690,
+    "maxlon": 12.4551782
+  },
+  "nodes": [
+    376079143,
+    6370806412,
+    12076820617,
+    1105701452,
+    6370806413,
+    6370806411,
+    1966971422,
+    12076820615,
+    12366079126,
+    32629239
+  ],
+  "geometry": [
+    { "lat": 41.9001496, "lon": 12.4546932 },
+    { "lat": 41.9001742, "lon": 12.4547702 },
+    { "lat": 41.9001859, "lon": 12.4548063 },
+    { "lat": 41.9002029, "lon": 12.4548582 },
+    { "lat": 41.9002203, "lon": 12.4549183 },
+    { "lat": 41.9002347, "lon": 12.4549789 },
+    { "lat": 41.9002488, "lon": 12.4550423 },
+    { "lat": 41.9002596, "lon": 12.4551013 },
+    { "lat": 41.9002646, "lon": 12.4551403 },
+    { "lat": 41.9002690, "lon": 12.4551782 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway:both": "lane",
+    "cycleway:both:lane": "exclusive",
+    "highway": "primary",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lanes:psv:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "excellent",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 109373555,
+  "bounds": {
+    "minlat": 41.9044240,
+    "minlon": 12.4464670,
+    "maxlat": 41.9045350,
+    "maxlon": 12.4464714
+  },
+  "nodes": [
+    1252279793,
+    1950045532,
+    1198599871
+  ],
+  "geometry": [
+    { "lat": 41.9045350, "lon": 12.4464670 },
+    { "lat": 41.9044703, "lon": 12.4464701 },
+    { "lat": 41.9044240, "lon": 12.4464714 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Clivo delle Mura Vaticane",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111699140,
+  "bounds": {
+    "minlat": 41.9036427,
+    "minlon": 12.4512377,
+    "maxlat": 41.9037368,
+    "maxlon": 12.4517909
+  },
+  "nodes": [
+    565609811,
+    1272003197,
+    11014177683,
+    11014177682,
+    11014177680,
+    11014177681,
+    1272003195,
+    1272003196,
+    1272003194,
+    1272003198
+  ],
+  "geometry": [
+    { "lat": 41.9037368, "lon": 12.4512377 },
+    { "lat": 41.9037308, "lon": 12.4512841 },
+    { "lat": 41.9037203, "lon": 12.4513435 },
+    { "lat": 41.9037107, "lon": 12.4513980 },
+    { "lat": 41.9036918, "lon": 12.4514817 },
+    { "lat": 41.9036796, "lon": 12.4515553 },
+    { "lat": 41.9036517, "lon": 12.4517072 },
+    { "lat": 41.9036768, "lon": 12.4517135 },
+    { "lat": 41.9036687, "lon": 12.4517909 },
+    { "lat": 41.9036427, "lon": 12.4517852 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 111699354,
+  "bounds": {
+    "minlat": 41.9033248,
+    "minlon": 12.4569954,
+    "maxlat": 41.9034472,
+    "maxlon": 12.4573012
+  },
+  "nodes": [
+    1272006087,
+    5973181257,
+    1272006068,
+    1272299750,
+    1272006067,
+    7300652474,
+    1272299753,
+    1272299762,
+    1272006080,
+    5973181256,
+    1272006078,
+    1272299756,
+    1272299755,
+    7300652472,
+    1272299759,
+    1272299763,
+    1272006087
+  ],
+  "geometry": [
+    { "lat": 41.9033250, "lon": 12.4571884 },
+    { "lat": 41.9033385, "lon": 12.4571303 },
+    { "lat": 41.9033509, "lon": 12.4570780 },
+    { "lat": 41.9033702, "lon": 12.4569954 },
+    { "lat": 41.9033938, "lon": 12.4570053 },
+    { "lat": 41.9034158, "lon": 12.4570143 },
+    { "lat": 41.9034472, "lon": 12.4570272 },
+    { "lat": 41.9034276, "lon": 12.4571133 },
+    { "lat": 41.9033972, "lon": 12.4571008 },
+    { "lat": 41.9033864, "lon": 12.4571484 },
+    { "lat": 41.9033713, "lon": 12.4572134 },
+    { "lat": 41.9034009, "lon": 12.4572259 },
+    { "lat": 41.9033834, "lon": 12.4573012 },
+    { "lat": 41.9033702, "lon": 12.4572956 },
+    { "lat": 41.9033248, "lon": 12.4572765 },
+    { "lat": 41.9033435, "lon": 12.4571962 },
+    { "lat": 41.9033250, "lon": 12.4571884 }
+  ],
+  "tags": {
+    "alt_name": "Porta di San Pellegrino",
+    "alt_name:it": "Porta di San Pellegrino",
+    "barrier": "gate",
+    "building": "city_gate",
+    "historic": "city_gate",
+    "name": "Porta San Pellegrino",
+    "name:de": "St.-Pellegrino-Tor",
+    "name:en": "St. Pellegrino Gate",
+    "name:it": "Porta San Pellegrino",
+    "name:ru": "Ворота Сан-Пеллегрино",
+    "old_name": "Porta Viridaria",
+    "wikidata": "Q3908808",
+    "wikipedia": "it:Porta San Pellegrino"
+  }
+},
+{
+  "type": "way",
+  "id": 111996197,
+  "bounds": {
+    "minlat": 41.9049002,
+    "minlon": 12.4569045,
+    "maxlat": 41.9050310,
+    "maxlon": 12.4571442
+  },
+  "nodes": [
+    1274312867,
+    1274312886,
+    1275511230,
+    1274312856,
+    1274312870,
+    1274312881,
+    1274312883,
+    1274312859,
+    1274312872,
+    1274312878,
+    1274312862,
+    1274312864,
+    1275511265,
+    1274312867
+  ],
+  "geometry": [
+    { "lat": 41.9049597, "lon": 12.4569045 },
+    { "lat": 41.9049002, "lon": 12.4569457 },
+    { "lat": 41.9049336, "lon": 12.4570482 },
+    { "lat": 41.9049641, "lon": 12.4571415 },
+    { "lat": 41.9049770, "lon": 12.4571321 },
+    { "lat": 41.9049850, "lon": 12.4571429 },
+    { "lat": 41.9049970, "lon": 12.4571442 },
+    { "lat": 41.9050100, "lon": 12.4571388 },
+    { "lat": 41.9050190, "lon": 12.4571268 },
+    { "lat": 41.9050249, "lon": 12.4571147 },
+    { "lat": 41.9050239, "lon": 12.4570986 },
+    { "lat": 41.9050310, "lon": 12.4570930 },
+    { "lat": 41.9050119, "lon": 12.4570425 },
+    { "lat": 41.9049597, "lon": 12.4569045 }
+  ],
+  "tags": {
+    "alt_name": "Chiesa di San Pellegrino in Vaticano",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "building:architecture": "romanic;baroque",
+    "denomination": "roman_catholic",
+    "name": "Chiesa di San Pellegrino in Naumachia",
+    "name:en": "Saint Peregrin's Church",
+    "name:it": "Chiesa di San Pellegrino in Naumachia",
+    "name:pt": "Igreja de São Peregrino no Vaticano",
+    "religion": "christian",
+    "start_date": "C8",
+    "wikidata": "Q3671583",
+    "wikimedia_commons": "Category:San Pellegrino in Vaticano",
+    "wikipedia": "it:Chiesa di San Pellegrino in Vaticano"
+  }
+},
+{
+  "type": "way",
+  "id": 118706680,
+  "bounds": {
+    "minlat": 41.9034066,
+    "minlon": 12.4631305,
+    "maxlat": 41.9034806,
+    "maxlon": 12.4631322
+  },
+  "nodes": [
+    1334500985,
+    1690412412
+  ],
+  "geometry": [
+    { "lat": 41.9034066, "lon": 12.4631305 },
+    { "lat": 41.9034806, "lon": 12.4631322 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "intermediate",
+    "source:maxspeed": "IT:urban",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 118706685,
+  "bounds": {
+    "minlat": 41.9033814,
+    "minlon": 12.4631296,
+    "maxlat": 41.9034066,
+    "maxlon": 12.4631305
+  },
+  "nodes": [
+    1334500983,
+    1334500985
+  ],
+  "geometry": [
+    { "lat": 41.9033814, "lon": 12.4631296 },
+    { "lat": 41.9034066, "lon": 12.4631305 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "maxheight": "default",
+    "maxspeed": "50",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "intermediate",
+    "source:maxspeed": "IT:urban",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 121460419,
+  "bounds": {
+    "minlat": 41.8993917,
+    "minlon": 12.4528377,
+    "maxlat": 41.8995296,
+    "maxlon": 12.4531744
+  },
+  "nodes": [
+    807730277,
+    3930323792,
+    247290591
+  ],
+  "geometry": [
+    { "lat": 41.8993917, "lon": 12.4528377 },
+    { "lat": 41.8994855, "lon": 12.4530691 },
+    { "lat": 41.8995296, "lon": 12.4531744 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:psv:backward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway:bicycle": "yes",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 124457121,
+  "bounds": {
+    "minlat": 41.9032231,
+    "minlon": 12.4577269,
+    "maxlat": 41.9032621,
+    "maxlon": 12.4577872
+  },
+  "nodes": [
+    1189873122,
+    243639224
+  ],
+  "geometry": [
+    { "lat": 41.9032621, "lon": 12.4577269 },
+    { "lat": 41.9032231, "lon": 12.4577872 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "smoothness": "intermediate",
+    "surface": "sett",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 128817395,
+  "bounds": {
+    "minlat": 41.9025640,
+    "minlon": 12.4641616,
+    "maxlat": 41.9052426,
+    "maxlon": 12.4684893
+  },
+  "nodes": [
+    3237621479,
+    3237621483,
+    3237621484,
+    3237621486,
+    3237621488,
+    3237621489,
+    3237621487,
+    3237621485,
+    3237621481,
+    3237621482,
+    3237621512,
+    3237621511,
+    3237621509,
+    3237621507,
+    3237621506,
+    3237621508,
+    3237621510,
+    1282940104,
+    1282940096,
+    1282940101,
+    1282940092,
+    1282940094,
+    1282940102,
+    1282940103,
+    1282940100,
+    3237621515,
+    3237621520,
+    1422518380,
+    1422518278,
+    1422518249,
+    1422518251,
+    1422518298,
+    1422518362,
+    1422518426,
+    1422518473,
+    1422518625,
+    1422518672,
+    1422518689,
+    1422518431,
+    1422518324,
+    1422518252,
+    1422518212,
+    1422518186,
+    1422518178,
+    1422518164,
+    1422518162,
+    1422518169,
+    1422518282,
+    3237621519,
+    3237621514,
+    1422517960,
+    1422517967,
+    1422518003,
+    1422518015,
+    1422518031,
+    1422518035,
+    1422518049,
+    1422518051,
+    1422518050,
+    1422518033,
+    1422518008,
+    1422517916,
+    1422517895,
+    3237621502,
+    3237621499,
+    3237621496,
+    3237621494,
+    3237621492,
+    3237621493,
+    3237621495,
+    3237621498,
+    3237621500,
+    3237621504,
+    3237621505,
+    1422517100,
+    1422517098,
+    1422517110,
+    1422517123,
+    1422517127,
+    1422517140,
+    1422517147,
+    1422517145,
+    1422517142,
+    1422517136,
+    1422517125,
+    1422517121,
+    1422517112,
+    1422517102,
+    1422517096,
+    12793495325,
+    3237621477
+  ],
+  "geometry": [
+    { "lat": 41.9028061, "lon": 12.4679235 },
+    { "lat": 41.9028911, "lon": 12.4679518 },
+    { "lat": 41.9029222, "lon": 12.4679473 },
+    { "lat": 41.9029488, "lon": 12.4679332 },
+    { "lat": 41.9029666, "lon": 12.4679055 },
+    { "lat": 41.9029744, "lon": 12.4678570 },
+    { "lat": 41.9029627, "lon": 12.4678085 },
+    { "lat": 41.9029238, "lon": 12.4677757 },
+    { "lat": 41.9028488, "lon": 12.4677436 },
+    { "lat": 41.9028672, "lon": 12.4676577 },
+    { "lat": 41.9037639, "lon": 12.4679319 },
+    { "lat": 41.9037478, "lon": 12.4680074 },
+    { "lat": 41.9036226, "lon": 12.4679966 },
+    { "lat": 41.9036001, "lon": 12.4680225 },
+    { "lat": 41.9035921, "lon": 12.4680829 },
+    { "lat": 41.9036146, "lon": 12.4681455 },
+    { "lat": 41.9036627, "lon": 12.4681692 },
+    { "lat": 41.9037858, "lon": 12.4682347 },
+    { "lat": 41.9042274, "lon": 12.4684893 },
+    { "lat": 41.9043893, "lon": 12.4677030 },
+    { "lat": 41.9043893, "lon": 12.4676599 },
+    { "lat": 41.9043771, "lon": 12.4676270 },
+    { "lat": 41.9043481, "lon": 12.4676168 },
+    { "lat": 41.9043160, "lon": 12.4676291 },
+    { "lat": 41.9042673, "lon": 12.4677118 },
+    { "lat": 41.9042013, "lon": 12.4676557 },
+    { "lat": 41.9047160, "lon": 12.4665262 },
+    { "lat": 41.9047753, "lon": 12.4665822 },
+    { "lat": 41.9047439, "lon": 12.4666739 },
+    { "lat": 41.9047339, "lon": 12.4667069 },
+    { "lat": 41.9047362, "lon": 12.4667358 },
+    { "lat": 41.9047492, "lon": 12.4667615 },
+    { "lat": 41.9047715, "lon": 12.4667780 },
+    { "lat": 41.9047968, "lon": 12.4667770 },
+    { "lat": 41.9048292, "lon": 12.4667386 },
+    { "lat": 41.9050525, "lon": 12.4664449 },
+    { "lat": 41.9051235, "lon": 12.4663516 },
+    { "lat": 41.9052426, "lon": 12.4661949 },
+    { "lat": 41.9048041, "lon": 12.4657726 },
+    { "lat": 41.9047591, "lon": 12.4657293 },
+    { "lat": 41.9047370, "lon": 12.4657224 },
+    { "lat": 41.9047163, "lon": 12.4657292 },
+    { "lat": 41.9047032, "lon": 12.4657391 },
+    { "lat": 41.9046955, "lon": 12.4657519 },
+    { "lat": 41.9046868, "lon": 12.4657735 },
+    { "lat": 41.9046860, "lon": 12.4657957 },
+    { "lat": 41.9046951, "lon": 12.4658177 },
+    { "lat": 41.9047476, "lon": 12.4659208 },
+    { "lat": 41.9046859, "lon": 12.4660047 },
+    { "lat": 41.9039890, "lon": 12.4648917 },
+    { "lat": 41.9040431, "lon": 12.4648203 },
+    { "lat": 41.9040618, "lon": 12.4648519 },
+    { "lat": 41.9040898, "lon": 12.4648992 },
+    { "lat": 41.9041198, "lon": 12.4649427 },
+    { "lat": 41.9041437, "lon": 12.4649604 },
+    { "lat": 41.9041701, "lon": 12.4649555 },
+    { "lat": 41.9041869, "lon": 12.4649362 },
+    { "lat": 41.9041953, "lon": 12.4649056 },
+    { "lat": 41.9041893, "lon": 12.4648670 },
+    { "lat": 41.9041617, "lon": 12.4647945 },
+    { "lat": 41.9041113, "lon": 12.4646666 },
+    { "lat": 41.9039563, "lon": 12.4642730 },
+    { "lat": 41.9039124, "lon": 12.4641616 },
+    { "lat": 41.9034750, "lon": 12.4644993 },
+    { "lat": 41.9034387, "lon": 12.4645255 },
+    { "lat": 41.9034175, "lon": 12.4645411 },
+    { "lat": 41.9034069, "lon": 12.4645535 },
+    { "lat": 41.9033964, "lon": 12.4645811 },
+    { "lat": 41.9033970, "lon": 12.4646108 },
+    { "lat": 41.9034106, "lon": 12.4646397 },
+    { "lat": 41.9034258, "lon": 12.4646477 },
+    { "lat": 41.9034453, "lon": 12.4646513 },
+    { "lat": 41.9035498, "lon": 12.4646242 },
+    { "lat": 41.9035703, "lon": 12.4647170 },
+    { "lat": 41.9026549, "lon": 12.4651360 },
+    { "lat": 41.9026278, "lon": 12.4650134 },
+    { "lat": 41.9026739, "lon": 12.4649877 },
+    { "lat": 41.9027017, "lon": 12.4649709 },
+    { "lat": 41.9027143, "lon": 12.4649585 },
+    { "lat": 41.9027243, "lon": 12.4649418 },
+    { "lat": 41.9027293, "lon": 12.4649205 },
+    { "lat": 41.9027286, "lon": 12.4648962 },
+    { "lat": 41.9027249, "lon": 12.4648767 },
+    { "lat": 41.9027197, "lon": 12.4648641 },
+    { "lat": 41.9027104, "lon": 12.4648493 },
+    { "lat": 41.9026982, "lon": 12.4648396 },
+    { "lat": 41.9026762, "lon": 12.4648319 },
+    { "lat": 41.9026552, "lon": 12.4648342 },
+    { "lat": 41.9026269, "lon": 12.4648382 },
+    { "lat": 41.9025940, "lon": 12.4648326 },
+    { "lat": 41.9025640, "lon": 12.4648075 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "castle_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 138251987,
+  "bounds": {
+    "minlat": 41.9039591,
+    "minlon": 12.4577259,
+    "maxlat": 41.9055260,
+    "maxlon": 12.4578064
+  },
+  "nodes": [
+    250556582,
+    3135802242,
+    250556547,
+    250556459,
+    5735235923,
+    246677437
+  ],
+  "geometry": [
+    { "lat": 41.9039591, "lon": 12.4577259 },
+    { "lat": 41.9040137, "lon": 12.4577294 },
+    { "lat": 41.9044280, "lon": 12.4577521 },
+    { "lat": 41.9047332, "lon": 12.4577674 },
+    { "lat": 41.9050702, "lon": 12.4577870 },
+    { "lat": 41.9055260, "lon": 12.4578064 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "residential",
+    "horse": "yes",
+    "is_in:city": "Roma",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 144927034,
+  "bounds": {
+    "minlat": 41.9041023,
+    "minlon": 12.4628374,
+    "maxlat": 41.9042727,
+    "maxlon": 12.4628670
+  },
+  "nodes": [
+    1584053359,
+    12615361370,
+    1584053358
+  ],
+  "geometry": [
+    { "lat": 41.9042727, "lon": 12.4628670 },
+    { "lat": 41.9041716, "lon": 12.4628490 },
+    { "lat": 41.9041023, "lon": 12.4628374 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Largo di Porta Castello",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 156806006,
+  "bounds": {
+    "minlat": 41.9033843,
+    "minlon": 12.4630372,
+    "maxlat": 41.9034092,
+    "maxlon": 12.4630381
+  },
+  "nodes": [
+    1690412407,
+    1690412394
+  ],
+  "geometry": [
+    { "lat": 41.9034092, "lon": 12.4630381 },
+    { "lat": 41.9033843, "lon": 12.4630372 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "yes",
+    "cycleway:left": "no",
+    "foot": "yes",
+    "highway": "tertiary",
+    "lanes": "1",
+    "maxheight": "default",
+    "maxspeed": "50",
+    "motor_vehicle": "designated",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 156806008,
+  "bounds": {
+    "minlat": 41.9034092,
+    "minlon": 12.4630381,
+    "maxlat": 41.9034810,
+    "maxlon": 12.4630473
+  },
+  "nodes": [
+    1690412415,
+    1690412407
+  ],
+  "geometry": [
+    { "lat": 41.9034810, "lon": 12.4630473 },
+    { "lat": 41.9034092, "lon": 12.4630381 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "foot": "yes",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "motor_vehicle": "designated",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "intermediate",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 156806010,
+  "bounds": {
+    "minlat": 41.9033147,
+    "minlon": 12.4630372,
+    "maxlat": 41.9033843,
+    "maxlon": 12.4630864
+  },
+  "nodes": [
+    1690412394,
+    1690412391,
+    243639229
+  ],
+  "geometry": [
+    { "lat": 41.9033843, "lon": 12.4630372 },
+    { "lat": 41.9033673, "lon": 12.4630432 },
+    { "lat": 41.9033147, "lon": 12.4630864 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "yes",
+    "cycleway:left": "no",
+    "foot": "yes",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "motor_vehicle": "designated",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 176719116,
+  "bounds": {
+    "minlat": 41.9050889,
+    "minlon": 12.4540874,
+    "maxlat": 41.9052291,
+    "maxlon": 12.4543038
+  },
+  "nodes": [
+    1871959167,
+    8123195414,
+    1871959137,
+    1871959142,
+    1871959148,
+    1871959151,
+    1871959160,
+    1272249174,
+    1272249175,
+    1871959169,
+    1871959167
+  ],
+  "geometry": [
+    { "lat": 41.9052232, "lon": 12.4540874 },
+    { "lat": 41.9051370, "lon": 12.4540951 },
+    { "lat": 41.9050889, "lon": 12.4540996 },
+    { "lat": 41.9050991, "lon": 12.4543038 },
+    { "lat": 41.9051102, "lon": 12.4543028 },
+    { "lat": 41.9051263, "lon": 12.4543015 },
+    { "lat": 41.9051472, "lon": 12.4542998 },
+    { "lat": 41.9052135, "lon": 12.4542938 },
+    { "lat": 41.9052092, "lon": 12.4542081 },
+    { "lat": 41.9052291, "lon": 12.4542063 },
+    { "lat": 41.9052232, "lon": 12.4540874 }
+  ],
+  "tags": {
+    "alt_name": "Torre Gregoriana",
+    "alt_name:en": "Gregorian Tower",
+    "man_made": "tower",
+    "name": "Torre dei Venti",
+    "name:de": "Turm der Winde",
+    "name:en": "Tower of the Winds",
+    "name:es": "Torre de los Vientos",
+    "name:it": "Torre dei Venti",
+    "tower:type": "defensive",
+    "wikidata": "Q2460920",
+    "wikimedia_commons": "Category:Torre dei Venti, Vatican City",
+    "wikipedia": "it:Torre Gregoriana"
+  }
+},
+{
+  "type": "way",
+  "id": 181029527,
+  "bounds": {
+    "minlat": 41.9002939,
+    "minlon": 12.4615651,
+    "maxlat": 41.9003820,
+    "maxlon": 12.4616338
+  },
+  "nodes": [
+    1288222864,
+    1288222845
+  ],
+  "geometry": [
+    { "lat": 41.9002939, "lon": 12.4616338 },
+    { "lat": 41.9003820, "lon": 12.4615651 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxheight": "default",
+    "name": "Via di Porta Santo Spirito",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "surface": "sett",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 186004324,
+  "bounds": {
+    "minlat": 41.8998626,
+    "minlon": 12.4535654,
+    "maxlat": 41.9000423,
+    "maxlon": 12.4542030
+  },
+  "nodes": [
+    376057609,
+    12366079087,
+    12366079086,
+    12366079088,
+    376054547,
+    12366079125,
+    376054694
+  ],
+  "geometry": [
+    { "lat": 41.9000423, "lon": 12.4542030 },
+    { "lat": 41.9000278, "lon": 12.4541091 },
+    { "lat": 41.9000134, "lon": 12.4540234 },
+    { "lat": 41.9000038, "lon": 12.4539800 },
+    { "lat": 41.8999943, "lon": 12.4539406 },
+    { "lat": 41.8998699, "lon": 12.4535914 },
+    { "lat": 41.8998626, "lon": 12.4535654 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "sidewalk:right": "yes",
+    "surface": "asphalt",
+    "tourist_bus": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 186004325,
+  "bounds": {
+    "minlat": 41.9002584,
+    "minlon": 12.4551782,
+    "maxlat": 41.9002832,
+    "maxlon": 12.4565939
+  },
+  "nodes": [
+    32629239,
+    12366079127,
+    1246716472,
+    12366079128,
+    11336113841,
+    376079134,
+    1246716479,
+    12988984618,
+    12710522379,
+    12076820613,
+    122546577
+  ],
+  "geometry": [
+    { "lat": 41.9002690, "lon": 12.4551782 },
+    { "lat": 41.9002727, "lon": 12.4552424 },
+    { "lat": 41.9002742, "lon": 12.4553138 },
+    { "lat": 41.9002763, "lon": 12.4554065 },
+    { "lat": 41.9002777, "lon": 12.4556161 },
+    { "lat": 41.9002804, "lon": 12.4559455 },
+    { "lat": 41.9002832, "lon": 12.4563114 },
+    { "lat": 41.9002790, "lon": 12.4563509 },
+    { "lat": 41.9002733, "lon": 12.4564073 },
+    { "lat": 41.9002686, "lon": 12.4564691 },
+    { "lat": 41.9002584, "lon": 12.4565939 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway": "lane",
+    "highway": "primary",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lanes:psv:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "sidewalk": "both",
+    "source:maxspeed": "IT:urban",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 186180211,
+  "bounds": {
+    "minlat": 41.9002048,
+    "minlon": 12.4457878,
+    "maxlat": 41.9019669,
+    "maxlon": 12.4545808
+  },
+  "nodes": [
+    152447230,
+    2026298228,
+    152447232,
+    1271571350,
+    565546232,
+    3698839309,
+    12983125706,
+    12983125704,
+    2616065807,
+    2616065808,
+    13281151842,
+    2151213026,
+    1291668546,
+    152447236,
+    1190847732,
+    152447241,
+    1190847730,
+    565633669,
+    13046269231,
+    565633671,
+    442586039,
+    5863444826,
+    1278559343,
+    565601424,
+    639236159,
+    6204375150,
+    2151204969,
+    5863444831,
+    1283432007,
+    5114374319,
+    11011887274,
+    11011887273,
+    152447252,
+    152447257,
+    152447263,
+    5863444849,
+    152447265,
+    152447268,
+    11011887272,
+    11011887271,
+    152447272,
+    11011887268,
+    11011887269,
+    6204294310,
+    11011887270,
+    11011887267,
+    152447273,
+    152447278,
+    1276134214,
+    152447281
+  ],
+  "geometry": [
+    { "lat": 41.9003896, "lon": 12.4545788 },
+    { "lat": 41.9003440, "lon": 12.4545808 },
+    { "lat": 41.9002048, "lon": 12.4545155 },
+    { "lat": 41.9002498, "lon": 12.4542374 },
+    { "lat": 41.9002909, "lon": 12.4539906 },
+    { "lat": 41.9003061, "lon": 12.4538853 },
+    { "lat": 41.9003158, "lon": 12.4538798 },
+    { "lat": 41.9003298, "lon": 12.4537687 },
+    { "lat": 41.9003996, "lon": 12.4533796 },
+    { "lat": 41.9004382, "lon": 12.4531493 },
+    { "lat": 41.9004712, "lon": 12.4529513 },
+    { "lat": 41.9004747, "lon": 12.4529304 },
+    { "lat": 41.9004825, "lon": 12.4528837 },
+    { "lat": 41.9004910, "lon": 12.4528348 },
+    { "lat": 41.9003709, "lon": 12.4528060 },
+    { "lat": 41.9002848, "lon": 12.4527910 },
+    { "lat": 41.9002996, "lon": 12.4525599 },
+    { "lat": 41.9003213, "lon": 12.4522215 },
+    { "lat": 41.9003279, "lon": 12.4520982 },
+    { "lat": 41.9003289, "lon": 12.4520874 },
+    { "lat": 41.9003561, "lon": 12.4518065 },
+    { "lat": 41.9004154, "lon": 12.4515570 },
+    { "lat": 41.9004473, "lon": 12.4514229 },
+    { "lat": 41.9004810, "lon": 12.4512814 },
+    { "lat": 41.9004978, "lon": 12.4512105 },
+    { "lat": 41.9005048, "lon": 12.4511812 },
+    { "lat": 41.9005115, "lon": 12.4511530 },
+    { "lat": 41.9005162, "lon": 12.4511333 },
+    { "lat": 41.9005398, "lon": 12.4510337 },
+    { "lat": 41.9005862, "lon": 12.4508389 },
+    { "lat": 41.9008134, "lon": 12.4508789 },
+    { "lat": 41.9008147, "lon": 12.4508651 },
+    { "lat": 41.9008270, "lon": 12.4508676 },
+    { "lat": 41.9009986, "lon": 12.4487752 },
+    { "lat": 41.9008166, "lon": 12.4487750 },
+    { "lat": 41.9007190, "lon": 12.4481270 },
+    { "lat": 41.9006923, "lon": 12.4479497 },
+    { "lat": 41.9008499, "lon": 12.4477919 },
+    { "lat": 41.9009781, "lon": 12.4479350 },
+    { "lat": 41.9009743, "lon": 12.4479414 },
+    { "lat": 41.9010020, "lon": 12.4479728 },
+    { "lat": 41.9013362, "lon": 12.4474486 },
+    { "lat": 41.9013292, "lon": 12.4474403 },
+    { "lat": 41.9013627, "lon": 12.4473874 },
+    { "lat": 41.9013963, "lon": 12.4473346 },
+    { "lat": 41.9014028, "lon": 12.4473425 },
+    { "lat": 41.9017975, "lon": 12.4467233 },
+    { "lat": 41.9016406, "lon": 12.4465468 },
+    { "lat": 41.9016602, "lon": 12.4465013 },
+    { "lat": 41.9019669, "lon": 12.4457878 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "height": "4",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 187771653,
+  "bounds": {
+    "minlat": 41.8988370,
+    "minlon": 12.4575078,
+    "maxlat": 41.9002463,
+    "maxlon": 12.4617928
+  },
+  "nodes": [
+    1287575724,
+    1240179781,
+    1287573549,
+    1287575722,
+    1287571806,
+    1287571805,
+    1287569421,
+    12999694829,
+    13017956777,
+    13017956782,
+    13017956788,
+    13017956792,
+    12979901097,
+    12979901100,
+    12979901094,
+    12979901092,
+    12979901091,
+    13017956757,
+    12979901088,
+    13017956764,
+    1185740856,
+    13017956762,
+    1287569424,
+    1287569420,
+    1288222867,
+    13034045358,
+    12875789274
+  ],
+  "geometry": [
+    { "lat": 41.8991571, "lon": 12.4575078 },
+    { "lat": 41.8990517, "lon": 12.4577524 },
+    { "lat": 41.8988370, "lon": 12.4582844 },
+    { "lat": 41.8989830, "lon": 12.4586020 },
+    { "lat": 41.8990230, "lon": 12.4586744 },
+    { "lat": 41.8994262, "lon": 12.4594362 },
+    { "lat": 41.8996951, "lon": 12.4592986 },
+    { "lat": 41.8997795, "lon": 12.4596217 },
+    { "lat": 41.8998208, "lon": 12.4597546 },
+    { "lat": 41.8998413, "lon": 12.4598431 },
+    { "lat": 41.8998758, "lon": 12.4599669 },
+    { "lat": 41.9000238, "lon": 12.4604823 },
+    { "lat": 41.9000324, "lon": 12.4605095 },
+    { "lat": 41.8999588, "lon": 12.4605399 },
+    { "lat": 41.8998082, "lon": 12.4606025 },
+    { "lat": 41.8998026, "lon": 12.4606047 },
+    { "lat": 41.8997857, "lon": 12.4606154 },
+    { "lat": 41.8998023, "lon": 12.4609372 },
+    { "lat": 41.8998081, "lon": 12.4610647 },
+    { "lat": 41.8998144, "lon": 12.4612157 },
+    { "lat": 41.8998451, "lon": 12.4617928 },
+    { "lat": 41.8998566, "lon": 12.4617914 },
+    { "lat": 41.8999463, "lon": 12.4617898 },
+    { "lat": 41.9001040, "lon": 12.4616691 },
+    { "lat": 41.9002177, "lon": 12.4614966 },
+    { "lat": 41.9002463, "lon": 12.4615230 },
+    { "lat": 41.9002354, "lon": 12.4615458 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 188107490,
+  "bounds": {
+    "minlat": 41.9032621,
+    "minlon": 12.4577138,
+    "maxlat": 41.9033055,
+    "maxlon": 12.4577269
+  },
+  "nodes": [
+    1987287682,
+    1189873122
+  ],
+  "geometry": [
+    { "lat": 41.9033055, "lon": 12.4577138 },
+    { "lat": 41.9032621, "lon": 12.4577269 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "surface": "sett",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 188107493,
+  "bounds": {
+    "minlat": 41.9033055,
+    "minlon": 12.4577138,
+    "maxlat": 41.9033510,
+    "maxlon": 12.4577168
+  },
+  "nodes": [
+    1987287698,
+    1987287682
+  ],
+  "geometry": [
+    { "lat": 41.9033510, "lon": 12.4577168 },
+    { "lat": 41.9033055, "lon": 12.4577138 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "default",
+    "name": "Via di Porta Angelica",
+    "name:etymology:wikidata": "Q3908682",
+    "smoothness": "good",
+    "surface": "sett",
+    "tunnel": "building_passage",
+    "wikidata": "Q107456386"
+  }
+},
+{
+  "type": "way",
+  "id": 189733335,
+  "bounds": {
+    "minlat": 41.9041524,
+    "minlon": 12.4628670,
+    "maxlat": 41.9042727,
+    "maxlon": 12.4631998
+  },
+  "nodes": [
+    1584053359,
+    1422587192,
+    3135802241,
+    243639941
+  ],
+  "geometry": [
+    { "lat": 41.9042727, "lon": 12.4628670 },
+    { "lat": 41.9042124, "lon": 12.4630350 },
+    { "lat": 41.9041999, "lon": 12.4630718 },
+    { "lat": 41.9041524, "lon": 12.4631998 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Largo di Porta Castello",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 191159417,
+  "bounds": {
+    "minlat": 41.8991854,
+    "minlon": 12.4523233,
+    "maxlat": 41.8993917,
+    "maxlon": 12.4528377
+  },
+  "nodes": [
+    1359697204,
+    376064376,
+    807730277
+  ],
+  "geometry": [
+    { "lat": 41.8991854, "lon": 12.4523233 },
+    { "lat": 41.8992704, "lon": 12.4525338 },
+    { "lat": 41.8993917, "lon": 12.4528377 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:psv:backward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway:bicycle": "yes",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 202591024,
+  "bounds": {
+    "minlat": 41.9036302,
+    "minlon": 12.4630937,
+    "maxlat": 41.9041524,
+    "maxlon": 12.4631998
+  },
+  "nodes": [
+    243639941,
+    13103682976,
+    1422587191,
+    13103682977,
+    13046006758
+  ],
+  "geometry": [
+    { "lat": 41.9041524, "lon": 12.4631998 },
+    { "lat": 41.9041253, "lon": 12.4631845 },
+    { "lat": 41.9040428, "lon": 12.4631752 },
+    { "lat": 41.9040216, "lon": 12.4631706 },
+    { "lat": 41.9036302, "lon": 12.4630937 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "foot": "yes",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lanes:forward": "1",
+    "lanes:psv:backward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "motor_vehicle": "designated",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "oneway:psv": "no",
+    "parking:both:orientation": "parallel",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 205146903,
+  "bounds": {
+    "minlat": 41.9031863,
+    "minlon": 12.4491575,
+    "maxlat": 41.9037506,
+    "maxlon": 12.4498706
+  },
+  "nodes": [
+    1284223143,
+    410833131,
+    1275667422,
+    1275667430,
+    410833132,
+    1284223143
+  ],
+  "geometry": [
+    { "lat": 41.9036897, "lon": 12.4497653 },
+    { "lat": 41.9032065, "lon": 12.4491575 },
+    { "lat": 41.9031863, "lon": 12.4491865 },
+    { "lat": 41.9037300, "lon": 12.4498706 },
+    { "lat": 41.9037506, "lon": 12.4498420 },
+    { "lat": 41.9036897, "lon": 12.4497653 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Mura Leonine",
+    "name:ar": "جدار ليونين",
+    "name:de": "Leoninische Mauer",
+    "name:en": "Leonine Wall",
+    "name:fr": "Mur Léonin",
+    "name:it": "Mura Leonine",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 293319222,
+  "bounds": {
+    "minlat": 41.8992032,
+    "minlon": 12.4518316,
+    "maxlat": 41.8996479,
+    "maxlon": 12.4529409
+  },
+  "nodes": [
+    2549441428,
+    12710522367,
+    376063846,
+    12710522364,
+    12710522365,
+    1105701412,
+    12710522366,
+    12906378007,
+    247290590
+  ],
+  "geometry": [
+    { "lat": 41.8992032, "lon": 12.4518316 },
+    { "lat": 41.8992197, "lon": 12.4518785 },
+    { "lat": 41.8992362, "lon": 12.4519220 },
+    { "lat": 41.8993328, "lon": 12.4521323 },
+    { "lat": 41.8993811, "lon": 12.4522392 },
+    { "lat": 41.8994294, "lon": 12.4523508 },
+    { "lat": 41.8994710, "lon": 12.4524592 },
+    { "lat": 41.8996342, "lon": 12.4528753 },
+    { "lat": 41.8996479, "lon": 12.4529409 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "sidewalk:left": "separate"
+  }
+},
+{
+  "type": "way",
+  "id": 367242223,
+  "bounds": {
+    "minlat": 41.8885663,
+    "minlon": 12.4578400,
+    "maxlat": 41.8988370,
+    "maxlon": 12.4610533
+  },
+  "nodes": [
+    1287573549,
+    13041889492,
+    13041889493,
+    13041889494,
+    13041889495,
+    1139592784,
+    1287578982,
+    1287578981,
+    1287462153,
+    1139592853,
+    1139592644,
+    1139592746,
+    1139592824,
+    1139592920,
+    1139592686,
+    2144734759,
+    2144734746,
+    2144734735,
+    1139592796,
+    1139592855,
+    2144734721,
+    1139592829,
+    1139592896,
+    1288275518,
+    1288275520,
+    1139592691,
+    1139592765,
+    6492859978,
+    1139592740,
+    1287670119,
+    1287670152,
+    1287670192,
+    1287670172,
+    1287670170,
+    1287670157,
+    1287670178,
+    1287670150,
+    1287670121,
+    1287670165,
+    1287670112,
+    1287670175,
+    1287670155,
+    1287670197,
+    1287670141,
+    1287670134,
+    1287670195,
+    1287670126,
+    1287670174,
+    1287670169,
+    1287670184,
+    1287670145,
+    1287670140,
+    1287670116,
+    1287670108,
+    1287670143,
+    12994297600,
+    12994297598,
+    12994297596,
+    2169133956,
+    2169133951,
+    1139592641,
+    1139592744,
+    1139592821,
+    1139592580
+  ],
+  "geometry": [
+    { "lat": 41.8988370, "lon": 12.4582844 },
+    { "lat": 41.8987149, "lon": 12.4581628 },
+    { "lat": 41.8986233, "lon": 12.4580423 },
+    { "lat": 41.8986018, "lon": 12.4580061 },
+    { "lat": 41.8985826, "lon": 12.4579682 },
+    { "lat": 41.8985302, "lon": 12.4578400 },
+    { "lat": 41.8983840, "lon": 12.4578803 },
+    { "lat": 41.8980774, "lon": 12.4579113 },
+    { "lat": 41.8980355, "lon": 12.4579155 },
+    { "lat": 41.8977857, "lon": 12.4579418 },
+    { "lat": 41.8968646, "lon": 12.4580513 },
+    { "lat": 41.8967037, "lon": 12.4581622 },
+    { "lat": 41.8964475, "lon": 12.4583210 },
+    { "lat": 41.8964844, "lon": 12.4584901 },
+    { "lat": 41.8962292, "lon": 12.4585884 },
+    { "lat": 41.8959918, "lon": 12.4586728 },
+    { "lat": 41.8959070, "lon": 12.4587029 },
+    { "lat": 41.8958290, "lon": 12.4587307 },
+    { "lat": 41.8957830, "lon": 12.4587470 },
+    { "lat": 41.8957556, "lon": 12.4586205 },
+    { "lat": 41.8955556, "lon": 12.4586802 },
+    { "lat": 41.8955323, "lon": 12.4586854 },
+    { "lat": 41.8951576, "lon": 12.4589047 },
+    { "lat": 41.8951701, "lon": 12.4589848 },
+    { "lat": 41.8951967, "lon": 12.4589798 },
+    { "lat": 41.8952164, "lon": 12.4590866 },
+    { "lat": 41.8948985, "lon": 12.4591949 },
+    { "lat": 41.8943072, "lon": 12.4594080 },
+    { "lat": 41.8938512, "lon": 12.4595573 },
+    { "lat": 41.8938215, "lon": 12.4592906 },
+    { "lat": 41.8933308, "lon": 12.4593362 },
+    { "lat": 41.8929260, "lon": 12.4596473 },
+    { "lat": 41.8929509, "lon": 12.4597352 },
+    { "lat": 41.8929804, "lon": 12.4597211 },
+    { "lat": 41.8930203, "lon": 12.4598499 },
+    { "lat": 41.8925097, "lon": 12.4601563 },
+    { "lat": 41.8922731, "lon": 12.4603038 },
+    { "lat": 41.8922142, "lon": 12.4603494 },
+    { "lat": 41.8921054, "lon": 12.4603856 },
+    { "lat": 41.8918768, "lon": 12.4604747 },
+    { "lat": 41.8918338, "lon": 12.4602636 },
+    { "lat": 41.8918159, "lon": 12.4601724 },
+    { "lat": 41.8913876, "lon": 12.4600664 },
+    { "lat": 41.8909449, "lon": 12.4604286 },
+    { "lat": 41.8909489, "lon": 12.4605037 },
+    { "lat": 41.8909758, "lon": 12.4605024 },
+    { "lat": 41.8910038, "lon": 12.4607692 },
+    { "lat": 41.8907083, "lon": 12.4608122 },
+    { "lat": 41.8903467, "lon": 12.4608971 },
+    { "lat": 41.8898956, "lon": 12.4609691 },
+    { "lat": 41.8896222, "lon": 12.4609955 },
+    { "lat": 41.8895097, "lon": 12.4610041 },
+    { "lat": 41.8894765, "lon": 12.4608191 },
+    { "lat": 41.8895050, "lon": 12.4608067 },
+    { "lat": 41.8894766, "lon": 12.4606705 },
+    { "lat": 41.8890671, "lon": 12.4603300 },
+    { "lat": 41.8889823, "lon": 12.4602601 },
+    { "lat": 41.8889477, "lon": 12.4603191 },
+    { "lat": 41.8886794, "lon": 12.4607372 },
+    { "lat": 41.8886250, "lon": 12.4608229 },
+    { "lat": 41.8885663, "lon": 12.4609154 },
+    { "lat": 41.8885865, "lon": 12.4609884 },
+    { "lat": 41.8886442, "lon": 12.4609789 },
+    { "lat": 41.8886592, "lon": 12.4610533 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls",
+    "name": "Mura gianicolensi",
+    "name:en": "Janiculum walls",
+    "name:it": "Mura gianicolensi"
+  }
+},
+{
+  "type": "way",
+  "id": 525783139,
+  "bounds": {
+    "minlat": 41.9002048,
+    "minlon": 12.4457878,
+    "maxlat": 41.9073829,
+    "maxlon": 12.4568814
+  },
+  "nodes": [
+    279591213,
+    2245522272,
+    13040209126,
+    2245522270,
+    7300517618,
+    1272012830,
+    1272006082,
+    7300652476,
+    279591187,
+    279591188,
+    3539669112,
+    279591189,
+    3539669111,
+    279591190,
+    3539669110,
+    279591191,
+    3539669109,
+    279591193,
+    3539669108,
+    279591194,
+    3539669107,
+    279591195,
+    3539669106,
+    279591196,
+    3539669105,
+    1272037875,
+    1272037847,
+    279591197,
+    279591199,
+    279591200,
+    279591201,
+    9563799709,
+    9563799710,
+    9563799711,
+    2773490177,
+    279591202,
+    13921208804,
+    280939136,
+    13921208801,
+    1272251351,
+    1272263220,
+    1272251356,
+    522810854,
+    1272251352,
+    1272251357,
+    1272263212,
+    7579471471,
+    1272251354,
+    1272251353,
+    282800351,
+    1272271355,
+    522811239,
+    522811238,
+    2616090516,
+    11011887277,
+    11011887278,
+    11011887279,
+    11011887280,
+    281466264,
+    442567305,
+    281466033,
+    5156841892,
+    281466032,
+    281466031,
+    1271592496,
+    281466022,
+    281466260,
+    281466259,
+    281466256,
+    11011887276,
+    11011887275,
+    281466255,
+    281466017,
+    281466253,
+    281466252,
+    281466251,
+    281466250,
+    281466011,
+    442570304,
+    5890985185,
+    152447303,
+    152447299,
+    152447296,
+    442586570,
+    1286689217,
+    1284230859,
+    152447293,
+    152447290,
+    152447288,
+    152447284,
+    152447281,
+    1276134214,
+    152447278,
+    152447273,
+    11011887267,
+    11011887270,
+    6204294310,
+    11011887269,
+    11011887268,
+    152447272,
+    11011887271,
+    11011887272,
+    152447268,
+    152447265,
+    5863444849,
+    152447263,
+    152447257,
+    152447252,
+    11011887273,
+    11011887274,
+    5114374319,
+    1283432007,
+    5863444831,
+    2151204969,
+    6204375150,
+    639236159,
+    565601424,
+    1278559343,
+    5863444826,
+    442586039,
+    13046269234,
+    13046269230,
+    13046218164,
+    13046218169,
+    13046218172,
+    152447236,
+    1291668546,
+    13281151842,
+    12989489547,
+    12989489550,
+    12983125704,
+    12983125709,
+    13050566006,
+    152447232,
+    2026298228,
+    152447230,
+    13025626280,
+    259651586,
+    1360191341,
+    1271571327,
+    1360191346,
+    1271571340,
+    1271571328,
+    6205478926,
+    152447227
+  ],
+  "geometry": [
+    { "lat": 41.9027564, "lon": 12.4561843 },
+    { "lat": 41.9030091, "lon": 12.4563348 },
+    { "lat": 41.9030153, "lon": 12.4563385 },
+    { "lat": 41.9030174, "lon": 12.4563397 },
+    { "lat": 41.9032068, "lon": 12.4564525 },
+    { "lat": 41.9033699, "lon": 12.4565442 },
+    { "lat": 41.9033960, "lon": 12.4565588 },
+    { "lat": 41.9034189, "lon": 12.4565699 },
+    { "lat": 41.9035792, "lon": 12.4566090 },
+    { "lat": 41.9036238, "lon": 12.4566231 },
+    { "lat": 41.9036245, "lon": 12.4566918 },
+    { "lat": 41.9036404, "lon": 12.4567572 },
+    { "lat": 41.9036614, "lon": 12.4568003 },
+    { "lat": 41.9036891, "lon": 12.4568361 },
+    { "lat": 41.9037288, "lon": 12.4568664 },
+    { "lat": 41.9037730, "lon": 12.4568814 },
+    { "lat": 41.9038129, "lon": 12.4568811 },
+    { "lat": 41.9038517, "lon": 12.4568684 },
+    { "lat": 41.9038878, "lon": 12.4568433 },
+    { "lat": 41.9039184, "lon": 12.4568074 },
+    { "lat": 41.9039419, "lon": 12.4567626 },
+    { "lat": 41.9039568, "lon": 12.4567115 },
+    { "lat": 41.9039622, "lon": 12.4566568 },
+    { "lat": 41.9039577, "lon": 12.4566020 },
+    { "lat": 41.9039452, "lon": 12.4565547 },
+    { "lat": 41.9039253, "lon": 12.4565122 },
+    { "lat": 41.9038922, "lon": 12.4564697 },
+    { "lat": 41.9038901, "lon": 12.4564331 },
+    { "lat": 41.9039208, "lon": 12.4564095 },
+    { "lat": 41.9038327, "lon": 12.4561563 },
+    { "lat": 41.9039243, "lon": 12.4561063 },
+    { "lat": 41.9038851, "lon": 12.4559869 },
+    { "lat": 41.9039375, "lon": 12.4559929 },
+    { "lat": 41.9039478, "lon": 12.4558693 },
+    { "lat": 41.9039658, "lon": 12.4556443 },
+    { "lat": 41.9039979, "lon": 12.4552765 },
+    { "lat": 41.9040774, "lon": 12.4552698 },
+    { "lat": 41.9041104, "lon": 12.4552670 },
+    { "lat": 41.9041970, "lon": 12.4552621 },
+    { "lat": 41.9047380, "lon": 12.4552312 },
+    { "lat": 41.9047827, "lon": 12.4553280 },
+    { "lat": 41.9048343, "lon": 12.4554397 },
+    { "lat": 41.9048510, "lon": 12.4554819 },
+    { "lat": 41.9048613, "lon": 12.4555081 },
+    { "lat": 41.9048832, "lon": 12.4555577 },
+    { "lat": 41.9052420, "lon": 12.4555747 },
+    { "lat": 41.9056316, "lon": 12.4555884 },
+    { "lat": 41.9059349, "lon": 12.4555856 },
+    { "lat": 41.9059558, "lon": 12.4557478 },
+    { "lat": 41.9062965, "lon": 12.4556582 },
+    { "lat": 41.9073829, "lon": 12.4554001 },
+    { "lat": 41.9073159, "lon": 12.4551327 },
+    { "lat": 41.9072614, "lon": 12.4549180 },
+    { "lat": 41.9071272, "lon": 12.4543805 },
+    { "lat": 41.9070937, "lon": 12.4542466 },
+    { "lat": 41.9070125, "lon": 12.4539308 },
+    { "lat": 41.9069936, "lon": 12.4538672 },
+    { "lat": 41.9069904, "lon": 12.4538682 },
+    { "lat": 41.9069806, "lon": 12.4538290 },
+    { "lat": 41.9068876, "lon": 12.4538569 },
+    { "lat": 41.9068006, "lon": 12.4538830 },
+    { "lat": 41.9067351, "lon": 12.4535013 },
+    { "lat": 41.9066742, "lon": 12.4531458 },
+    { "lat": 41.9067151, "lon": 12.4531340 },
+    { "lat": 41.9066803, "lon": 12.4526334 },
+    { "lat": 41.9065280, "lon": 12.4520606 },
+    { "lat": 41.9064850, "lon": 12.4520743 },
+    { "lat": 41.9063716, "lon": 12.4514347 },
+    { "lat": 41.9065751, "lon": 12.4513711 },
+    { "lat": 41.9065324, "lon": 12.4509145 },
+    { "lat": 41.9065221, "lon": 12.4509161 },
+    { "lat": 41.9064855, "lon": 12.4505145 },
+    { "lat": 41.9059883, "lon": 12.4503233 },
+    { "lat": 41.9058394, "lon": 12.4505185 },
+    { "lat": 41.9050402, "lon": 12.4494506 },
+    { "lat": 41.9051795, "lon": 12.4492722 },
+    { "lat": 41.9050442, "lon": 12.4489405 },
+    { "lat": 41.9047274, "lon": 12.4488888 },
+    { "lat": 41.9046784, "lon": 12.4491049 },
+    { "lat": 41.9043451, "lon": 12.4489439 },
+    { "lat": 41.9041090, "lon": 12.4488442 },
+    { "lat": 41.9036102, "lon": 12.4486477 },
+    { "lat": 41.9037046, "lon": 12.4483873 },
+    { "lat": 41.9034179, "lon": 12.4479072 },
+    { "lat": 41.9033354, "lon": 12.4478044 },
+    { "lat": 41.9033228, "lon": 12.4477887 },
+    { "lat": 41.9031239, "lon": 12.4476422 },
+    { "lat": 41.9029913, "lon": 12.4478558 },
+    { "lat": 41.9021876, "lon": 12.4468736 },
+    { "lat": 41.9023518, "lon": 12.4466245 },
+    { "lat": 41.9019669, "lon": 12.4457878 },
+    { "lat": 41.9016602, "lon": 12.4465013 },
+    { "lat": 41.9016406, "lon": 12.4465468 },
+    { "lat": 41.9017975, "lon": 12.4467233 },
+    { "lat": 41.9014028, "lon": 12.4473425 },
+    { "lat": 41.9013963, "lon": 12.4473346 },
+    { "lat": 41.9013627, "lon": 12.4473874 },
+    { "lat": 41.9013292, "lon": 12.4474403 },
+    { "lat": 41.9013362, "lon": 12.4474486 },
+    { "lat": 41.9010020, "lon": 12.4479728 },
+    { "lat": 41.9009743, "lon": 12.4479414 },
+    { "lat": 41.9009781, "lon": 12.4479350 },
+    { "lat": 41.9008499, "lon": 12.4477919 },
+    { "lat": 41.9006923, "lon": 12.4479497 },
+    { "lat": 41.9007190, "lon": 12.4481270 },
+    { "lat": 41.9008166, "lon": 12.4487750 },
+    { "lat": 41.9009986, "lon": 12.4487752 },
+    { "lat": 41.9008270, "lon": 12.4508676 },
+    { "lat": 41.9008147, "lon": 12.4508651 },
+    { "lat": 41.9008134, "lon": 12.4508789 },
+    { "lat": 41.9005862, "lon": 12.4508389 },
+    { "lat": 41.9005398, "lon": 12.4510337 },
+    { "lat": 41.9005162, "lon": 12.4511333 },
+    { "lat": 41.9005115, "lon": 12.4511530 },
+    { "lat": 41.9005048, "lon": 12.4511812 },
+    { "lat": 41.9004978, "lon": 12.4512105 },
+    { "lat": 41.9004810, "lon": 12.4512814 },
+    { "lat": 41.9004473, "lon": 12.4514229 },
+    { "lat": 41.9004154, "lon": 12.4515570 },
+    { "lat": 41.9003561, "lon": 12.4518065 },
+    { "lat": 41.9003279, "lon": 12.4520982 },
+    { "lat": 41.9003213, "lon": 12.4522215 },
+    { "lat": 41.9002996, "lon": 12.4525599 },
+    { "lat": 41.9002848, "lon": 12.4527910 },
+    { "lat": 41.9003709, "lon": 12.4528060 },
+    { "lat": 41.9004910, "lon": 12.4528348 },
+    { "lat": 41.9004825, "lon": 12.4528837 },
+    { "lat": 41.9004712, "lon": 12.4529513 },
+    { "lat": 41.9004382, "lon": 12.4531493 },
+    { "lat": 41.9003996, "lon": 12.4533796 },
+    { "lat": 41.9003298, "lon": 12.4537687 },
+    { "lat": 41.9003158, "lon": 12.4538798 },
+    { "lat": 41.9003061, "lon": 12.4538853 },
+    { "lat": 41.9002048, "lon": 12.4545155 },
+    { "lat": 41.9003440, "lon": 12.4545808 },
+    { "lat": 41.9003896, "lon": 12.4545788 },
+    { "lat": 41.9003892, "lon": 12.4549969 },
+    { "lat": 41.9003885, "lon": 12.4557456 },
+    { "lat": 41.9003885, "lon": 12.4557490 },
+    { "lat": 41.9003884, "lon": 12.4557768 },
+    { "lat": 41.9003883, "lon": 12.4557857 },
+    { "lat": 41.9003883, "lon": 12.4558353 },
+    { "lat": 41.9003880, "lon": 12.4560946 },
+    { "lat": 41.9003883, "lon": 12.4563148 },
+    { "lat": 41.9003889, "lon": 12.4563573 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls",
+    "material": "stone"
+  }
+},
+{
+  "type": "way",
+  "id": 732441637,
+  "bounds": {
+    "minlat": 41.9031863,
+    "minlon": 12.4491575,
+    "maxlat": 41.9039814,
+    "maxlon": 12.4512377
+  },
+  "nodes": [
+    1275667422,
+    410833131,
+    410833132,
+    2151204985,
+    1272002753,
+    1271585149,
+    1271585170,
+    1271585159,
+    1271585154,
+    6204320803,
+    1271585174,
+    6204320804,
+    1271585178,
+    6204320805,
+    1271585180,
+    1271585176,
+    6204320806,
+    1271585168,
+    6204320807,
+    1271585152,
+    1271585158,
+    1271585163,
+    1271585177,
+    1271585169,
+    14022328965,
+    14022328964,
+    14022328963,
+    14022328962,
+    1274807964,
+    565609812,
+    565609811
+  ],
+  "geometry": [
+    { "lat": 41.9031863, "lon": 12.4491865 },
+    { "lat": 41.9032065, "lon": 12.4491575 },
+    { "lat": 41.9037506, "lon": 12.4498420 },
+    { "lat": 41.9037547, "lon": 12.4498323 },
+    { "lat": 41.9038353, "lon": 12.4499331 },
+    { "lat": 41.9038562, "lon": 12.4499473 },
+    { "lat": 41.9038785, "lon": 12.4499387 },
+    { "lat": 41.9039007, "lon": 12.4499378 },
+    { "lat": 41.9039264, "lon": 12.4499457 },
+    { "lat": 41.9039452, "lon": 12.4499602 },
+    { "lat": 41.9039614, "lon": 12.4499794 },
+    { "lat": 41.9039748, "lon": 12.4500077 },
+    { "lat": 41.9039814, "lon": 12.4500400 },
+    { "lat": 41.9039812, "lon": 12.4500684 },
+    { "lat": 41.9039757, "lon": 12.4500957 },
+    { "lat": 41.9039660, "lon": 12.4501190 },
+    { "lat": 41.9039521, "lon": 12.4501389 },
+    { "lat": 41.9039350, "lon": 12.4501537 },
+    { "lat": 41.9039214, "lon": 12.4501606 },
+    { "lat": 41.9039071, "lon": 12.4501643 },
+    { "lat": 41.9039079, "lon": 12.4502187 },
+    { "lat": 41.9039290, "lon": 12.4502183 },
+    { "lat": 41.9039313, "lon": 12.4504656 },
+    { "lat": 41.9038926, "lon": 12.4504662 },
+    { "lat": 41.9038931, "lon": 12.4505213 },
+    { "lat": 41.9038782, "lon": 12.4505216 },
+    { "lat": 41.9038784, "lon": 12.4505316 },
+    { "lat": 41.9038403, "lon": 12.4505324 },
+    { "lat": 41.9038521, "lon": 12.4510440 },
+    { "lat": 41.9038568, "lon": 12.4512322 },
+    { "lat": 41.9037368, "lon": 12.4512377 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 732441638,
+  "bounds": {
+    "minlat": 41.9011594,
+    "minlon": 12.4474101,
+    "maxlat": 41.9027480,
+    "maxlon": 12.4486513
+  },
+  "nodes": [
+    1275664300,
+    410833129,
+    1272451583,
+    5737556365,
+    410833128,
+    6203501520,
+    6203501519,
+    6203501518,
+    6203501517,
+    6203501524,
+    6203501523,
+    6203501522,
+    6203501521,
+    6203501516,
+    410833123,
+    410833121,
+    410833145,
+    1945962906,
+    1945962923,
+    442579929,
+    1945962920,
+    410833142,
+    1945962903,
+    1275664302,
+    1799200313,
+    410833140,
+    5113905555,
+    410833138,
+    1354368969,
+    410833137,
+    1190184423,
+    5113905554,
+    410833136,
+    1945962914,
+    410833135,
+    3757485309,
+    410833117,
+    1799200312,
+    410833116
+  ],
+  "geometry": [
+    { "lat": 41.9027332, "lon": 12.4485847 },
+    { "lat": 41.9027480, "lon": 12.4485600 },
+    { "lat": 41.9026998, "lon": 12.4485053 },
+    { "lat": 41.9026062, "lon": 12.4483863 },
+    { "lat": 41.9025268, "lon": 12.4482883 },
+    { "lat": 41.9025400, "lon": 12.4482726 },
+    { "lat": 41.9025457, "lon": 12.4482550 },
+    { "lat": 41.9025467, "lon": 12.4482358 },
+    { "lat": 41.9025431, "lon": 12.4482173 },
+    { "lat": 41.9025352, "lon": 12.4482013 },
+    { "lat": 41.9025238, "lon": 12.4481897 },
+    { "lat": 41.9025102, "lon": 12.4481838 },
+    { "lat": 41.9024959, "lon": 12.4481841 },
+    { "lat": 41.9024825, "lon": 12.4481907 },
+    { "lat": 41.9024681, "lon": 12.4482084 },
+    { "lat": 41.9016159, "lon": 12.4475889 },
+    { "lat": 41.9016237, "lon": 12.4475596 },
+    { "lat": 41.9016258, "lon": 12.4475286 },
+    { "lat": 41.9016221, "lon": 12.4474979 },
+    { "lat": 41.9016127, "lon": 12.4474695 },
+    { "lat": 41.9015983, "lon": 12.4474451 },
+    { "lat": 41.9015798, "lon": 12.4474263 },
+    { "lat": 41.9015585, "lon": 12.4474144 },
+    { "lat": 41.9015355, "lon": 12.4474101 },
+    { "lat": 41.9015125, "lon": 12.4474137 },
+    { "lat": 41.9014971, "lon": 12.4474208 },
+    { "lat": 41.9014808, "lon": 12.4474334 },
+    { "lat": 41.9014672, "lon": 12.4474496 },
+    { "lat": 41.9014518, "lon": 12.4474804 },
+    { "lat": 41.9014437, "lon": 12.4475175 },
+    { "lat": 41.9014449, "lon": 12.4475585 },
+    { "lat": 41.9014501, "lon": 12.4475805 },
+    { "lat": 41.9014580, "lon": 12.4476006 },
+    { "lat": 41.9014747, "lon": 12.4476261 },
+    { "lat": 41.9014924, "lon": 12.4476422 },
+    { "lat": 41.9015166, "lon": 12.4476535 },
+    { "lat": 41.9015422, "lon": 12.4476555 },
+    { "lat": 41.9015072, "lon": 12.4477594 },
+    { "lat": 41.9011594, "lon": 12.4486513 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 781938105,
+  "bounds": {
+    "minlat": 41.9033598,
+    "minlon": 12.4556582,
+    "maxlat": 41.9062965,
+    "maxlon": 12.4576569
+  },
+  "nodes": [
+    1439167636,
+    810087860,
+    13007144089,
+    13002580172,
+    810086881,
+    1272919351,
+    1274309133,
+    1274309131,
+    1274267911,
+    1274267905,
+    1274267915,
+    282800352,
+    1274267900,
+    1274267896,
+    1274267913,
+    1274267906,
+    12882386459,
+    2152321059,
+    1274268606,
+    282800351
+  ],
+  "geometry": [
+    { "lat": 41.9033598, "lon": 12.4575590 },
+    { "lat": 41.9039251, "lon": 12.4575815 },
+    { "lat": 41.9039675, "lon": 12.4575826 },
+    { "lat": 41.9039837, "lon": 12.4575838 },
+    { "lat": 41.9040210, "lon": 12.4575849 },
+    { "lat": 41.9043196, "lon": 12.4575996 },
+    { "lat": 41.9043892, "lon": 12.4576023 },
+    { "lat": 41.9044528, "lon": 12.4576025 },
+    { "lat": 41.9050046, "lon": 12.4576244 },
+    { "lat": 41.9053563, "lon": 12.4576384 },
+    { "lat": 41.9056398, "lon": 12.4576497 },
+    { "lat": 41.9058208, "lon": 12.4576569 },
+    { "lat": 41.9059040, "lon": 12.4573198 },
+    { "lat": 41.9059385, "lon": 12.4571801 },
+    { "lat": 41.9059766, "lon": 12.4570240 },
+    { "lat": 41.9060118, "lon": 12.4568797 },
+    { "lat": 41.9060391, "lon": 12.4567678 },
+    { "lat": 41.9060748, "lon": 12.4566132 },
+    { "lat": 41.9061053, "lon": 12.4564965 },
+    { "lat": 41.9062965, "lon": 12.4556582 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "height": "3",
+    "historic": "citywalls",
+    "material": "stone"
+  }
+},
+{
+  "type": "way",
+  "id": 801915860,
+  "bounds": {
+    "minlat": 41.9001390,
+    "minlon": 12.4571389,
+    "maxlat": 41.9001423,
+    "maxlon": 12.4571668
+  },
+  "nodes": [
+    7500717461,
+    32629242
+  ],
+  "geometry": [
+    { "lat": 41.9001423, "lon": 12.4571389 },
+    { "lat": 41.9001390, "lon": 12.4571668 }
+  ],
+  "tags": {
+    "cycleway:right": "track",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:psv:backward": "1",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Largo di Porta Cavalleggeri",
+    "oneway": "yes",
+    "oneway:psv": "no",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 881447617,
+  "bounds": {
+    "minlat": 41.8995002,
+    "minlon": 12.4577046,
+    "maxlat": 41.9007867,
+    "maxlon": 12.4584871
+  },
+  "nodes": [
+    8198999029,
+    1287573550,
+    2592198587,
+    8202963159,
+    8203761174,
+    8203761175,
+    1287573542,
+    2592198586,
+    2592198584,
+    7459191624
+  ],
+  "geometry": [
+    { "lat": 41.9007867, "lon": 12.4581455 },
+    { "lat": 41.9004531, "lon": 12.4584808 },
+    { "lat": 41.9004468, "lon": 12.4584871 },
+    { "lat": 41.9004329, "lon": 12.4584773 },
+    { "lat": 41.9003776, "lon": 12.4584384 },
+    { "lat": 41.9002542, "lon": 12.4583515 },
+    { "lat": 41.9000821, "lon": 12.4582303 },
+    { "lat": 41.9000374, "lon": 12.4580388 },
+    { "lat": 41.8996177, "lon": 12.4577046 },
+    { "lat": 41.8995002, "lon": 12.4577682 }
+  ],
+  "tags": {
+    "barrier": "city_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 881612069,
+  "bounds": {
+    "minlat": 41.8991571,
+    "minlon": 12.4569876,
+    "maxlat": 41.9000418,
+    "maxlon": 12.4575078
+  },
+  "nodes": [
+    7488911128,
+    13041561415,
+    8202963184,
+    8203761169,
+    1287575726,
+    8197480419,
+    1287575724
+  ],
+  "geometry": [
+    { "lat": 41.9000418, "lon": 12.4569876 },
+    { "lat": 41.8998375, "lon": 12.4570453 },
+    { "lat": 41.8997148, "lon": 12.4570716 },
+    { "lat": 41.8996387, "lon": 12.4570875 },
+    { "lat": 41.8993099, "lon": 12.4571528 },
+    { "lat": 41.8992229, "lon": 12.4573540 },
+    { "lat": 41.8991571, "lon": 12.4575078 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 881698960,
+  "bounds": {
+    "minlat": 41.8991571,
+    "minlon": 12.4575078,
+    "maxlat": 41.8995002,
+    "maxlon": 12.4577682
+  },
+  "nodes": [
+    7459191624,
+    8201619631,
+    8205711118,
+    1287575724
+  ],
+  "geometry": [
+    { "lat": 41.8995002, "lon": 12.4577682 },
+    { "lat": 41.8994524, "lon": 12.4577319 },
+    { "lat": 41.8992567, "lon": 12.4575834 },
+    { "lat": 41.8991571, "lon": 12.4575078 }
+  ],
+  "tags": {
+    "barrier": "city_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 881724597,
+  "bounds": {
+    "minlat": 41.8991571,
+    "minlon": 12.4569876,
+    "maxlat": 41.9000418,
+    "maxlon": 12.4575078
+  },
+  "nodes": [
+    1287575724,
+    8197480419,
+    13041523463,
+    8203761169,
+    8202963184,
+    13041561415,
+    7488911128
+  ],
+  "geometry": [
+    { "lat": 41.8991571, "lon": 12.4575078 },
+    { "lat": 41.8992229, "lon": 12.4573540 },
+    { "lat": 41.8993128, "lon": 12.4571609 },
+    { "lat": 41.8996387, "lon": 12.4570875 },
+    { "lat": 41.8997148, "lon": 12.4570716 },
+    { "lat": 41.8998375, "lon": 12.4570453 },
+    { "lat": 41.9000418, "lon": 12.4569876 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "wall": "castle_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 881724602,
+  "bounds": {
+    "minlat": 41.9003228,
+    "minlon": 12.4567157,
+    "maxlat": 41.9003913,
+    "maxlon": 12.4569056
+  },
+  "nodes": [
+    13029764336,
+    8247583993,
+    1288226928,
+    6205491352,
+    1288226935,
+    6205491353,
+    1288226937,
+    6205491354,
+    1288226920,
+    1288226916,
+    6205491355,
+    8247583987,
+    1288226938
+  ],
+  "geometry": [
+    { "lat": 41.9003862, "lon": 12.4567229 },
+    { "lat": 41.9003801, "lon": 12.4567157 },
+    { "lat": 41.9003655, "lon": 12.4567206 },
+    { "lat": 41.9003511, "lon": 12.4567308 },
+    { "lat": 41.9003358, "lon": 12.4567509 },
+    { "lat": 41.9003260, "lon": 12.4567763 },
+    { "lat": 41.9003228, "lon": 12.4568046 },
+    { "lat": 41.9003264, "lon": 12.4568327 },
+    { "lat": 41.9003363, "lon": 12.4568577 },
+    { "lat": 41.9003516, "lon": 12.4568772 },
+    { "lat": 41.9003707, "lon": 12.4568892 },
+    { "lat": 41.9003913, "lon": 12.4568926 },
+    { "lat": 41.9003910, "lon": 12.4569056 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 881963600,
+  "bounds": {
+    "minlat": 41.9003361,
+    "minlon": 12.4569056,
+    "maxlat": 41.9003910,
+    "maxlon": 12.4569589
+  },
+  "nodes": [
+    1288226938,
+    13041523444,
+    7488911141
+  ],
+  "geometry": [
+    { "lat": 41.9003910, "lon": 12.4569056 },
+    { "lat": 41.9003893, "lon": 12.4569522 },
+    { "lat": 41.9003361, "lon": 12.4569589 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 886737560,
+  "bounds": {
+    "minlat": 41.9005557,
+    "minlon": 12.4563557,
+    "maxlat": 41.9007043,
+    "maxlon": 12.4563871
+  },
+  "nodes": [
+    649027241,
+    1190896990,
+    6198546716,
+    1190896991,
+    6198546715,
+    1190896993,
+    6198546714,
+    1190897011,
+    1190896997,
+    6198546713,
+    1190897009,
+    6198546718,
+    5731353289
+  ],
+  "geometry": [
+    { "lat": 41.9007043, "lon": 12.4563751 },
+    { "lat": 41.9006592, "lon": 12.4563714 },
+    { "lat": 41.9006539, "lon": 12.4563785 },
+    { "lat": 41.9006475, "lon": 12.4563836 },
+    { "lat": 41.9006419, "lon": 12.4563861 },
+    { "lat": 41.9006360, "lon": 12.4563871 },
+    { "lat": 41.9006271, "lon": 12.4563857 },
+    { "lat": 41.9006188, "lon": 12.4563809 },
+    { "lat": 41.9006111, "lon": 12.4563718 },
+    { "lat": 41.9006074, "lon": 12.4563642 },
+    { "lat": 41.9006051, "lon": 12.4563557 },
+    { "lat": 41.9005949, "lon": 12.4563558 },
+    { "lat": 41.9005557, "lon": 12.4563573 }
+  ],
+  "tags": {
+    "barrier": "wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 1029577098,
+  "bounds": {
+    "minlat": 41.9000634,
+    "minlon": 12.4543531,
+    "maxlat": 41.9000734,
+    "maxlon": 12.4544171
+  },
+  "nodes": [
+    11379575973,
+    8084388187,
+    11379575972
+  ],
+  "geometry": [
+    { "lat": 41.9000734, "lon": 12.4544171 },
+    { "lat": 41.9000694, "lon": 12.4543934 },
+    { "lat": 41.9000634, "lon": 12.4543531 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1198008397,
+  "bounds": {
+    "minlat": 41.9001132,
+    "minlon": 12.4616338,
+    "maxlat": 41.9002939,
+    "maxlon": 12.4617740
+  },
+  "nodes": [
+    5731353295,
+    1288222864
+  ],
+  "geometry": [
+    { "lat": 41.9001132, "lon": 12.4617740 },
+    { "lat": 41.9002939, "lon": 12.4616338 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Via di Porta Santo Spirito",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 1222278026,
+  "bounds": {
+    "minlat": 41.9001733,
+    "minlon": 12.4565939,
+    "maxlat": 41.9002612,
+    "maxlon": 12.4571782
+  },
+  "nodes": [
+    11336113840,
+    12391044829,
+    12391044830,
+    11336113842,
+    12076820609,
+    122546577
+  ],
+  "geometry": [
+    { "lat": 41.9001733, "lon": 12.4571782 },
+    { "lat": 41.9002119, "lon": 12.4569445 },
+    { "lat": 41.9002370, "lon": 12.4568353 },
+    { "lat": 41.9002612, "lon": 12.4567378 },
+    { "lat": 41.9002587, "lon": 12.4566961 },
+    { "lat": 41.9002584, "lon": 12.4565939 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "service",
+    "name": "Largo di Porta Cavalleggeri",
+    "oneway": "yes",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1227151851,
+  "bounds": {
+    "minlat": 41.8999963,
+    "minlon": 12.4542248,
+    "maxlat": 41.9000634,
+    "maxlon": 12.4543531
+  },
+  "nodes": [
+    11379575972,
+    11379575986,
+    11379575974
+  ],
+  "geometry": [
+    { "lat": 41.9000634, "lon": 12.4543531 },
+    { "lat": 41.9000472, "lon": 12.4543262 },
+    { "lat": 41.8999963, "lon": 12.4542248 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "service",
+    "motor_vehicle": "no",
+    "name": "Via di Porta Cavalleggeri",
+    "oneway": "yes",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1227151852,
+  "bounds": {
+    "minlat": 41.8995701,
+    "minlon": 12.4531243,
+    "maxlat": 41.8999963,
+    "maxlon": 12.4542248
+  },
+  "nodes": [
+    11379575974,
+    11379575975,
+    11379575976,
+    11379575977,
+    11379575978
+  ],
+  "geometry": [
+    { "lat": 41.8999963, "lon": 12.4542248 },
+    { "lat": 41.8999328, "lon": 12.4540590 },
+    { "lat": 41.8996729, "lon": 12.4533708 },
+    { "lat": 41.8996168, "lon": 12.4532204 },
+    { "lat": 41.8995701, "lon": 12.4531243 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "service",
+    "motor_vehicle": "no",
+    "name": "Via di Porta Cavalleggeri",
+    "oneway": "yes",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1227151854,
+  "bounds": {
+    "minlat": 41.9000423,
+    "minlon": 12.4542030,
+    "maxlat": 41.9000634,
+    "maxlon": 12.4543531
+  },
+  "nodes": [
+    11379575972,
+    376062335,
+    376057609
+  ],
+  "geometry": [
+    { "lat": 41.9000634, "lon": 12.4543531 },
+    { "lat": 41.9000594, "lon": 12.4543203 },
+    { "lat": 41.9000423, "lon": 12.4542030 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Cavalleggeri",
+    "name:etymology:wikidata": "Q3908699",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1227151857,
+  "bounds": {
+    "minlat": 41.8989627,
+    "minlon": 12.4518554,
+    "maxlat": 41.8995701,
+    "maxlon": 12.4531243
+  },
+  "nodes": [
+    11379575978,
+    11379575979,
+    11379575980,
+    11379575981,
+    11379575982,
+    11379575983,
+    11379575984,
+    11379575985
+  ],
+  "geometry": [
+    { "lat": 41.8995701, "lon": 12.4531243 },
+    { "lat": 41.8995288, "lon": 12.4530372 },
+    { "lat": 41.8994710, "lon": 12.4528778 },
+    { "lat": 41.8993098, "lon": 12.4524617 },
+    { "lat": 41.8992359, "lon": 12.4522873 },
+    { "lat": 41.8990854, "lon": 12.4519796 },
+    { "lat": 41.8989869, "lon": 12.4518660 },
+    { "lat": 41.8989627, "lon": 12.4518554 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "service",
+    "motor_vehicle": "no",
+    "name": "Via di Porta Cavalleggeri",
+    "oneway": "yes",
+    "psv": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1320726637,
+  "bounds": {
+    "minlat": 41.9011930,
+    "minlon": 12.4453551,
+    "maxlat": 41.9014581,
+    "maxlon": 12.4458171
+  },
+  "nodes": [
+    10862084853,
+    1105701470,
+    10862084854,
+    10862084852,
+    1105701436,
+    224898178
+  ],
+  "geometry": [
+    { "lat": 41.9014581, "lon": 12.4458171 },
+    { "lat": 41.9014409, "lon": 12.4457932 },
+    { "lat": 41.9014260, "lon": 12.4457671 },
+    { "lat": 41.9014112, "lon": 12.4457396 },
+    { "lat": 41.9013642, "lon": 12.4456469 },
+    { "lat": 41.9011930, "lon": 12.4453551 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Via di Porta Pertusa",
+    "name:etymology:wikidata": "Q3908760",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "IT:urban",
+    "surface": "asphalt",
+    "tourist_bus": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1394563246,
+  "bounds": {
+    "minlat": 41.9001723,
+    "minlon": 12.4615458,
+    "maxlat": 41.9003814,
+    "maxlon": 12.4621744
+  },
+  "nodes": [
+    12875789274,
+    1984105953,
+    2103241845,
+    1288222864,
+    1288222848,
+    13034045360,
+    12999732988,
+    12999732987,
+    12999732986,
+    12999732985,
+    12999732984,
+    12999732982
+  ],
+  "geometry": [
+    { "lat": 41.9002354, "lon": 12.4615458 },
+    { "lat": 41.9002430, "lon": 12.4615537 },
+    { "lat": 41.9002760, "lon": 12.4615909 },
+    { "lat": 41.9002939, "lon": 12.4616338 },
+    { "lat": 41.9003025, "lon": 12.4616563 },
+    { "lat": 41.9003173, "lon": 12.4616924 },
+    { "lat": 41.9003340, "lon": 12.4617390 },
+    { "lat": 41.9003182, "lon": 12.4617473 },
+    { "lat": 41.9003184, "lon": 12.4617909 },
+    { "lat": 41.9002193, "lon": 12.4617996 },
+    { "lat": 41.9001723, "lon": 12.4618623 },
+    { "lat": 41.9003814, "lon": 12.4621744 }
+  ],
+  "tags": {
+    "barrier": "city_wall",
+    "historic": "citywalls"
+  }
+},
+{
+  "type": "way",
+  "id": 1413057840,
+  "bounds": {
+    "minlat": 41.9043664,
+    "minlon": 12.4464714,
+    "maxlat": 41.9044240,
+    "maxlon": 12.4465192
+  },
+  "nodes": [
+    1198599871,
+    12855708766
+  ],
+  "geometry": [
+    { "lat": 41.9044240, "lon": 12.4464714 },
+    { "lat": 41.9043664, "lon": 12.4465192 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Clivo delle Mura Vaticane",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1425577280,
+  "bounds": {
+    "minlat": 41.9034810,
+    "minlon": 12.4630473,
+    "maxlat": 41.9036302,
+    "maxlon": 12.4630937
+  },
+  "nodes": [
+    13046006758,
+    1690412415
+  ],
+  "geometry": [
+    { "lat": 41.9036302, "lon": 12.4630937 },
+    { "lat": 41.9034810, "lon": 12.4630473 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "yes",
+    "cycleway:left": "no",
+    "foot": "yes",
+    "highway": "tertiary",
+    "lanes": "1",
+    "maxspeed": "50",
+    "motor_vehicle": "designated",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 1425577281,
+  "bounds": {
+    "minlat": 41.9034806,
+    "minlon": 12.4631289,
+    "maxlat": 41.9041524,
+    "maxlon": 12.4632059
+  },
+  "nodes": [
+    1690412412,
+    13103682973,
+    13103682974,
+    14055940918,
+    13103682975,
+    243639941
+  ],
+  "geometry": [
+    { "lat": 41.9034806, "lon": 12.4631322 },
+    { "lat": 41.9036248, "lon": 12.4631289 },
+    { "lat": 41.9040188, "lon": 12.4631936 },
+    { "lat": 41.9040400, "lon": 12.4631970 },
+    { "lat": 41.9041246, "lon": 12.4632059 },
+    { "lat": 41.9041524, "lon": 12.4631998 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "Via di Porta Castello",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 1527128600,
+  "bounds": {
+    "minlat": 41.9004961,
+    "minlon": 12.4511180,
+    "maxlat": 41.9005406,
+    "maxlon": 12.4512491
+  },
+  "nodes": [
+    12990083744,
+    12990083738,
+    12990083741,
+    12990083745,
+    12990083744
+  ],
+  "geometry": [
+    { "lat": 41.9005406, "lon": 12.4511247 },
+    { "lat": 41.9005139, "lon": 12.4512491 },
+    { "lat": 41.9004961, "lon": 12.4512422 },
+    { "lat": 41.9005234, "lon": 12.4511180 },
+    { "lat": 41.9005406, "lon": 12.4511247 }
+  ],
+  "tags": {
+    "building": "yes",
+    "historic": "city_gate",
+    "layer": "1",
+    "name": "Valico della ferrovia",
+    "name:cs": "Brána železnice",
+    "wikimedia_commons": "Category:Vatican Railway Gate"
+  }
+},
+{
+  "type": "way",
+  "id": 1527652398,
+  "bounds": {
+    "minlat": 41.9030266,
+    "minlon": 12.4542183,
+    "maxlat": 41.9031721,
+    "maxlon": 12.4542683
+  },
+  "nodes": [
+    13921133784,
+    13921133785,
+    13921133786,
+    13921133787,
+    13921133784
+  ],
+  "geometry": [
+    { "lat": 41.9031659, "lon": 12.4542183 },
+    { "lat": 41.9030266, "lon": 12.4542210 },
+    { "lat": 41.9030271, "lon": 12.4542683 },
+    { "lat": 41.9031721, "lon": 12.4542647 },
+    { "lat": 41.9031659, "lon": 12.4542183 }
+  ],
+  "tags": {
+    "historic": "city_gate",
+    "name": "Arco della Sentinella",
+    "name:cs": "Strážcův oblouk"
+  }
+},
+{
+  "type": "way",
+  "id": 1527657922,
+  "bounds": {
+    "minlat": 41.9040774,
+    "minlon": 12.4552621,
+    "maxlat": 41.9041998,
+    "maxlon": 12.4553097
+  },
+  "nodes": [
+    13921208801,
+    13921208802,
+    13921208803,
+    13921208804,
+    13921208801
+  ],
+  "geometry": [
+    { "lat": 41.9041970, "lon": 12.4552621 },
+    { "lat": 41.9041998, "lon": 12.4552972 },
+    { "lat": 41.9040794, "lon": 12.4553097 },
+    { "lat": 41.9040774, "lon": 12.4552698 },
+    { "lat": 41.9041970, "lon": 12.4552621 }
+  ],
+  "tags": {
+    "area": "yes",
+    "historic": "city_gate"
+  }
+},
+{
+  "type": "relation",
+  "id": 19246348,
+  "bounds": {
+    "minlat": 41.9002057,
+    "minlon": 12.4614039,
+    "maxlat": 41.9004034,
+    "maxlon": 12.4617710
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 113615963,
+      "role": "outer",
+      "geometry": [
+         { "lat": 41.9002354, "lon": 12.4615458 },
+         { "lat": 41.9002430, "lon": 12.4615537 },
+         { "lat": 41.9002760, "lon": 12.4615909 },
+         { "lat": 41.9002939, "lon": 12.4616338 },
+         { "lat": 41.9003025, "lon": 12.4616563 },
+         { "lat": 41.9003151, "lon": 12.4616862 },
+         { "lat": 41.9003173, "lon": 12.4616924 },
+         { "lat": 41.9003340, "lon": 12.4617390 },
+         { "lat": 41.9003405, "lon": 12.4617417 },
+         { "lat": 41.9003457, "lon": 12.4617710 },
+         { "lat": 41.9003657, "lon": 12.4617675 },
+         { "lat": 41.9003802, "lon": 12.4617665 },
+         { "lat": 41.9003792, "lon": 12.4617367 },
+         { "lat": 41.9003617, "lon": 12.4616770 },
+         { "lat": 41.9003791, "lon": 12.4616633 },
+         { "lat": 41.9003745, "lon": 12.4616475 },
+         { "lat": 41.9004034, "lon": 12.4616256 },
+         { "lat": 41.9003939, "lon": 12.4615997 },
+         { "lat": 41.9003820, "lon": 12.4615651 },
+         { "lat": 41.9003655, "lon": 12.4615229 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1394563250,
+      "role": "outer",
+      "geometry": [
+         { "lat": 41.9003655, "lon": 12.4615229 },
+         { "lat": 41.9003417, "lon": 12.4614776 },
+         { "lat": 41.9003047, "lon": 12.4614039 },
+         { "lat": 41.9002267, "lon": 12.4614475 },
+         { "lat": 41.9002057, "lon": 12.4614833 },
+         { "lat": 41.9002177, "lon": 12.4614966 },
+         { "lat": 41.9002463, "lon": 12.4615230 },
+         { "lat": 41.9002354, "lon": 12.4615458 }
+      ]
+    }
+  ],
+  "tags": {
+    "barrier": "entrance",
+    "building": "yes",
+    "historic": "city_gate",
+    "name": "Porta Santo Spirito",
+    "name:it": "Porta Santo Spirito",
+    "type": "multipolygon",
+    "wikidata": "Q3908831",
+    "wikipedia": "it:Porta Santo Spirito"
+  }
+}
+
+  ]
+}

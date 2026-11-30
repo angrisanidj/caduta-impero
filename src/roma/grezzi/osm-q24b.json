@@ -1,0 +1,194 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T15:35:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 44132631,
+  "bounds": {
+    "minlat": 41.8860514,
+    "minlon": 12.5041390,
+    "maxlat": 41.8862454,
+    "maxlon": 12.5044443
+  },
+  "nodes": [
+    277519613,
+    302971743,
+    1771514759,
+    302971744,
+    1771514761,
+    302971742,
+    1771514763,
+    1771514792,
+    277519614,
+    560746944,
+    277519615,
+    733313636,
+    265837220,
+    2017354234,
+    1224078599,
+    265837222,
+    560745606,
+    560745609,
+    277519613
+  ],
+  "geometry": [
+    { "lat": 41.8860514, "lon": 12.5043430 },
+    { "lat": 41.8860651, "lon": 12.5042231 },
+    { "lat": 41.8860577, "lon": 12.5041919 },
+    { "lat": 41.8860558, "lon": 12.5041766 },
+    { "lat": 41.8860600, "lon": 12.5041572 },
+    { "lat": 41.8860682, "lon": 12.5041474 },
+    { "lat": 41.8860806, "lon": 12.5041403 },
+    { "lat": 41.8860938, "lon": 12.5041390 },
+    { "lat": 41.8861061, "lon": 12.5041469 },
+    { "lat": 41.8861162, "lon": 12.5041676 },
+    { "lat": 41.8861248, "lon": 12.5041662 },
+    { "lat": 41.8861327, "lon": 12.5041664 },
+    { "lat": 41.8861951, "lon": 12.5041776 },
+    { "lat": 41.8862203, "lon": 12.5042261 },
+    { "lat": 41.8862454, "lon": 12.5042743 },
+    { "lat": 41.8862336, "lon": 12.5043804 },
+    { "lat": 41.8861717, "lon": 12.5044443 },
+    { "lat": 41.8860968, "lon": 12.5044331 },
+    { "lat": 41.8860514, "lon": 12.5043430 }
+  ],
+  "tags": {
+    "alt_name": "San Giovanni in Fonte",
+    "amenity": "place_of_worship",
+    "building": "baptistery",
+    "contact:phone": "+39 06 69886452",
+    "contact:website": "https://www.battisterolaterano.it/",
+    "height": "15 m",
+    "name": "Battistero Lateranense",
+    "name:de": "Lateran-Baptisterium",
+    "name:fr": "Baptistère du Latran",
+    "name:hu": "Lateráni keresztelőkápolna",
+    "opening_hours": "09:00-19:00",
+    "religion": "christian",
+    "tourism": "attraction",
+    "wheelchair": "limited",
+    "wikidata": "Q2519438",
+    "wikimedia_commons": "Category:Lateran Baptistry (Rome)",
+    "wikipedia": "it:Battistero lateranense"
+  }
+},
+{
+  "type": "way",
+  "id": 200347639,
+  "bounds": {
+    "minlat": 41.8870300,
+    "minlon": 12.5066214,
+    "maxlat": 41.8873178,
+    "maxlon": 12.5071326
+  },
+  "nodes": [
+    1738385526,
+    2103334574,
+    1738385554,
+    4709861294,
+    2103334581,
+    1738385548,
+    265837232,
+    1738984727,
+    1738984722,
+    1738984728,
+    1738984726,
+    1738984724,
+    2103409552,
+    2103367550,
+    2103367546,
+    2103367543,
+    1738385526
+  ],
+  "geometry": [
+    { "lat": 41.8870327, "lon": 12.5068978 },
+    { "lat": 41.8870305, "lon": 12.5066805 },
+    { "lat": 41.8870300, "lon": 12.5066297 },
+    { "lat": 41.8870509, "lon": 12.5066290 },
+    { "lat": 41.8872505, "lon": 12.5066221 },
+    { "lat": 41.8872712, "lon": 12.5066214 },
+    { "lat": 41.8872715, "lon": 12.5067205 },
+    { "lat": 41.8872692, "lon": 12.5068391 },
+    { "lat": 41.8872326, "lon": 12.5068412 },
+    { "lat": 41.8872370, "lon": 12.5069798 },
+    { "lat": 41.8873032, "lon": 12.5069825 },
+    { "lat": 41.8873178, "lon": 12.5069998 },
+    { "lat": 41.8873176, "lon": 12.5070153 },
+    { "lat": 41.8873161, "lon": 12.5071313 },
+    { "lat": 41.8871799, "lon": 12.5071296 },
+    { "lat": 41.8870369, "lon": 12.5071326 },
+    { "lat": 41.8870327, "lon": 12.5068978 }
+  ],
+  "tags": {
+    "addr:housenumber": "14",
+    "addr:street": "Piazza San Giovanni in Laterano",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "contact:email": "scalasantaroma@gmail.com",
+    "contact:facebook": "santuarioscalasanta",
+    "contact:website": "https://www.scala-santa.com/",
+    "denomination": "roman_catholic",
+    "ise": "Zona extraterritoriale della Santa Sede",
+    "name": "Scala Santa",
+    "name:cs": "Svaté schody",
+    "name:de": "Heilige Treppe",
+    "name:hu": "Szent Lépcső",
+    "name:ru": "Святая Лестница",
+    "opening_hours": "Oct-Mar Mo-Fr 06:00-14:00,15:00-18:30; Oct-Mar Sa,Su 07:00-14:00,15:00-18:30; Apr-Sep Mo-Fr 06:00-14:00,15:00-18:30; Apr-Sep Sa,Su 07:00-14:00,15:00-19:00",
+    "religion": "christian",
+    "tourism": "attraction",
+    "wikidata": "Q1768461",
+    "wikimedia_commons": "Category:Scala Santa (Rome)",
+    "wikipedia": "it:Scala Santa"
+  }
+},
+{
+  "type": "way",
+  "id": 200347640,
+  "bounds": {
+    "minlat": 41.8869728,
+    "minlon": 12.5068960,
+    "maxlat": 41.8870369,
+    "maxlon": 12.5071328
+  },
+  "nodes": [
+    1738385526,
+    2103367543,
+    2103367536,
+    2103367535,
+    1738385555,
+    2103367533,
+    1738385527,
+    1738385526
+  ],
+  "geometry": [
+    { "lat": 41.8870327, "lon": 12.5068978 },
+    { "lat": 41.8870369, "lon": 12.5071326 },
+    { "lat": 41.8869907, "lon": 12.5071328 },
+    { "lat": 41.8869879, "lon": 12.5071100 },
+    { "lat": 41.8869728, "lon": 12.5071087 },
+    { "lat": 41.8869730, "lon": 12.5070984 },
+    { "lat": 41.8869765, "lon": 12.5068960 },
+    { "lat": 41.8870327, "lon": 12.5068978 }
+  ],
+  "tags": {
+    "alt_name": "Oratorio di San Lorenzo alla Scala Santa",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Oratorio dell'Arciconfraternita del Santissimo Sacramento",
+    "religion": "christian",
+    "wikidata": "Q3884475",
+    "wikimedia_commons": "Category:Santissimo Sacramento al Laterano",
+    "wikipedia": "it:Oratorio del Santissimo Sacramento al Laterano"
+  }
+}
+
+  ]
+}

@@ -966,8 +966,9 @@ var leone852=(function(){
       via=spezzata(L), lung=via(0).lung, n=Math.round(lung/.36), i, p, PP=RM_TOPO.porte['Porta San Pellegrino'], torri=[], r2=RM.casuale(852);
   for(i=0;i<L.length-1;i++){ var a=L[i], b=L[i+1], len=Math.hypot(b[0]-a[0],b[1]-a[1]), m=Math.max(1,Math.round(len/3.2)); for(var k=0;k<m;k++) torri.push([a[0]+(b[0]-a[0])*(k+.5)/m, a[1]+(b[1]-a[1])*(k+.5)/m]); }
   torri=torri.filter(function(q,j){ return j%4===0; });      // le torri: come in js/monumenti.js (LEO), una ogni quattro tratti
+  if(RM.leoTondi) torri=torri.filter(function(q){ return !RM.leoTondi.some(function(t){ return Math.hypot(t[0]-q[0],t[1]-q[1])<2.2; }); }).concat(RM.leoTondi.map(function(t){ return [t[0],t[1],t[2]+.12]; }));      // 30 novembre 2026: e le due torri tonde agli angoli del colle (Lanciani)
   function cima(x,z){ return RM.h(x,z)+1.05; }
-  function libero(x,z){ return !torri.some(function(q){ return Math.hypot(q[0]-x,q[1]-z)<.62; }); }
+  function libero(x,z){ return !torri.some(function(q){ return Math.hypot(q[0]-x,q[1]-z)<(q[2]||.62); }); }
   var tp=0; for(i=0;i<n;i++){ var d=via(i/n,0); if(Math.hypot(d.x-PP[0],d.z-PP[1])<1.1){ tp=i; } }      // dov'è la porta lungo il giro
   /* le persone (24 novembre 2026): clero e papa in veste lunga, scalzi («nudis pedibus»); il papa con la veste che la scena gli dava (oro), il seguito in bianco e in lana
      chiara (prima in parte in porpora: i colori delle vesti dell'852 non sono nelle fonti lette, e la porpora resta a chi la portava) */
