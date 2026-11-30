@@ -193,7 +193,7 @@ RM.moduli.push(function(anno){
 RM.frame.push(function(dt){
   if(!acceso) return;
   tempo+=dt; fuocoCarta+=(fuocoMira-fuocoCarta)*Math.min(1,dt*1.2);
-  matFumo.uniforms.lato.value=RM.renderer.domElement.height*.5;
+  matFumo.uniforms.lato.value=(RM.altoDisegno?RM.altoDisegno():RM.renderer.domElement.height)*.5;      // 30 novembre 2026: i pixel della parte disegnata (RM.altoDisegno in js/base.js)
   for(var k=0;k<NF;k++){
     var f=fonti[(k/PER)|0], p=(fFase[k]+tempo*.05*(1+(k%4)*.15))%1, o=k*3;
     fPos[o]=f.x+p*f.alto*.9+Math.sin(tempo*.25+k)*1.2*p; fPos[o+1]=f.y+p*f.alto; fPos[o+2]=f.z+p*f.alto*.35+Math.cos(tempo*.2+k)*1.2*p;

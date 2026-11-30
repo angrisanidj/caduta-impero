@@ -1063,6 +1063,7 @@ RM.occhio=function(cam,H){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU
     ao:uAO, aoN:uNAO, larga:uLarga, telaAO:telaAO,
     /* la parte della tela in cui si disegna (scala adattiva, 28 novembre 2026): le tele restano della grandezza piena, la scena si disegna nel rettangolo in basso a sinistra
        di s volte i lati (viewport e scissor di three, che con lo scissor pulisce solo quello) e le passate leggono lì; l'ultima ingrandisce sulla tela della pagina */
+    alto:function(){ return Math.max(2,Math.round(PIENA.H*uS.value.y)); },      // l'altezza in pixel della parte disegnata (si veda RM.altoDisegno)
     parte:function(s){ var W=PIENA.W, H=PIENA.H, w=s>=1?W:Math.max(2,Math.round(W*s)), h=s>=1?H:Math.max(2,Math.round(H*s)); if(w===W && h===H) s=1;
       var k=s<1?w+'x'+h:1; if(k===scalaUsata) return; scalaUsata=k; var taglia=s<1;
       [tela,tela2].forEach(function(t){ t.viewport.set(0,0,w,h); t.scissor.set(0,0,w,h); t.scissorTest=taglia; });
@@ -1085,6 +1086,11 @@ RM.occhio=function(cam,H){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU
     } };
 })();
 RM.post=post;
+/* L'altezza, in pixel veri, del rettangolo in cui la scena si disegna in questo momento (30 novembre 2026; l'utente: «verificare il numero di pixel da lontano se è ancora corretto»).
+   Serve a chi dà ai punti una grandezza in pixel (il fumo di js/vita.js e di js/eventi.js): prima usavano l'altezza della tela della pagina, ma dal 28 novembre la scena si disegna
+   in una parte più piccola della tela degli effetti (scala adattiva) e poi viene ingrandita, e ai gradini «alta» e «massima» la tela degli effetti è più grande di quella della
+   pagina: sul telefono, con la scala a 0,4-0,62, il fumo usciva da 1,6 a 2,5 volte più largo del dovuto; sul PC ad «alta» e «massima» un poco più stretto. */
+RM.altoDisegno=function(){ return (post && post.attivo)?post.alto():renderer.domElement.height; };
 /* le misure della tela della pagina e delle tele degli effetti. La densità di disegno (pixel della tela per punto) è quella della scala della qualità (DENS, più sotto)
    o, sotto la densità di base, quella del regolatore di prima (prReg); la tela della pagina si rifà solo se cambia davvero, perché rifarla la svuota */
 function misura(){

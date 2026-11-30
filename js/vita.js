@@ -850,13 +850,14 @@ var matFumo=new THREE.ShaderMaterial({
 });
 var fumo=new THREE.Points(gFumo,matFumo); fumo.frustumCulled=false; fumo.userData.gruppo='vita'; RM.scene.add(fumo);
 var fumoG=RM.col(0xaeb7c2), fumoN=RM.col(0x30343f);      // 27 novembre 2026: grigio-azzurro, il fumo di legna sottile (prima bianco sporco); colonne più sottili e più trasparenti, che si allargano e svaniscono salendo: fili di cucina, non comignoli di fabbrica. Terme e calcare restano più larghe e più dense
-function vivaF(f,qf){ return f.b?(f.b.a0>.5&&f.q<qf&&(!f.nucleo||f.b.qv0>=8)?1:0):f.vivo; }      // fuma? le case finché sono abitate; i nuclei con almeno otto case accese
+var NUCLEI_FUMO=.78;      // 30 novembre 2026, l'utente: «ridurre leggermente il numero di fumo che esce nella città medioevale»: fuma poco più di tre nuclei su quattro (quali, lo decide il posto: f.q); prima tutti
+function vivaF(f,qf){ return f.b?(f.b.a0>.5&&f.q<qf*(f.nucleo?NUCLEI_FUMO:1)&&(!f.nucleo||f.b.qv0>=8)?1:0):f.vivo; }      // fuma? le case finché sono abitate; i nuclei con almeno otto case accese
 /* Veduta dei secoli tardi (RM.vedutaU in js/base.js; come la corrente del fiume, che da lontano va più svelta): oltre 1,2 km dall'occhio, e pieno oltre 4, il filo si fa un poco più
    alto, largo e denso, e grigio più chiaro contro il bruno dei ruderi, perché dalla vista d'insieme si veda dove si vive. Da vicino e fino al 520 restano i fili sottili di prima.
    Lo stesso giorno l'utente: «Riduci leggermente il fumo della Roma alto medioevale»: larghezza da lontano da 2,8 a 2,25 volte, altezza da 1,7 a 1,55, meno denso e meno bianco, fili dei nuclei un poco più tenui. */
 var fumoV=RM.col(0xd9dde0), occhioF=new THREE.Vector3();
 function muoviFumo(){
-  matFumo.uniforms.lato.value=RM.renderer.domElement.height*.5;
+  matFumo.uniforms.lato.value=(RM.altoDisegno?RM.altoDisegno():RM.renderer.domElement.height)*.5;      // 30 novembre 2026: i pixel della parte disegnata, non della tela della pagina (RM.altoDisegno in js/base.js)
   var vU=RM.vedutaU?RM.vedutaU.value:0, k, f;
   matFumo.uniforms.colore.value.copy(fumoG);
   if(vU>0){ occhioF.copy(RM.camera.position); matFumo.uniforms.colore.value.lerp(fumoV,.42*vU*RM.sfuma(120,400,occhioF.distanceTo(RM.controlli.target))); }
