@@ -264,3 +264,9 @@ L'utente ha preso il libro in prestito digitale su archive.org (`wallsofrome0000
 7. **Terremoto del 442**: riparazioni a porta Appia e contrafforti; nel modello non c'è.
 8. **Totila**: conferma Richmond, i danni non andarono lontano; i rattoppi di Belisario sono blocchi di recupero, non un muro nuovo a tutta altezza.
 9. **Misure**: muro di Aureliano 6,5 m più il parapetto; torri ogni 30 m, 381; da confrontare con `js/mura.js`.
+
+## Altri due prestiti dell'utente, guardati il 30 novembre 2026
+
+- **Iversen, *Obelisks in Exile*** (archive.org `obelisksinexile0000iver`): la copia è il SECONDO volume (1972: gli obelischi di Istanbul e d'Inghilterra; l'indice dà l'obelisco dell'Ippodromo, quelli di Costantinopoli, Bankes, Alnwick, Londra). Per Roma serve il primo volume, *The Obelisks of Rome* (1968), che su archive.org non risulta. La riserva 44 (posto antico dell'obelisco Capitolino) resta ferma.
+- **Pupillo, *St. Bartholomew's on the Tiber Island*** (1998, archive.org `stbartholomewson0000pupi`, pp. 11-20 lette): una guida della chiesa. Comincia da sant'Adalberto, ucciso nel 997, e dalla chiesa che Ottone III fonda «most likely» nel 998 sulla punta sud dell'isola, dove era stato il tempio di Esculapio; della chiesa di Ottone restano la vera del pozzo e due capitelli; rifatta sotto Pasquale II (iscrizione del 1113). Dell'isola fra il VI e il IX secolo non dice nulla: per la riserva 126 «la fonte letta non lo dice». Conferma solo che prima del 998 lì non c'era una chiesa, come nel modello.
+- **Richmond, edizione del 1971** (`citywallofimperi0000rich`): è la ristampa del testo del 1930, che si legge già liberamente (`citywallofimperi0000unse_t5t0`): non serve il prestito. Restano da ricopiare da lì le misure porta per porta (riserva 260).
