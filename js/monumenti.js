@@ -2703,10 +2703,10 @@ var M=[
     B.scatola(.5,.3,.5,-1,.52,0,P.marmo).cilindro(.17,2.13,-1,.82,0,P.sabbia,.1,4).cono(.1,.24,-1,2.95,0,P.sabbia,4);
  }},
  {id:'obeliscomausoleo1', nome:"Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)", etichetta:'Obelisco', x:-74.9,z:-145.9, ry:0, fa:function(B){      // «a little over 14 metres high» (Platner e Ashby, Obelisci Mausolei Augusti); dei due, uno è oggi dietro Santa Maria Maggiore e l'altro in piazza del Quirinale: quale stesse a ovest non si sa
-    B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.sabbia,.06,4).cono(.065,.13,0,1.5,0,P.sabbia,4);
+    B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.granitoRosso,.06,4).cono(.065,.13,0,1.5,0,P.granitoRosso,4);      // 1 dicembre 2026: granito rosato, non color sabbia (fotografia dell'obelisco Esquilino su Wikimedia Commons, «Obelisco Esquilino.jpg», guardata; l'utente ci è passato accanto)
  }},
  {id:'obeliscomausoleo2', nome:"Obelisco del Mausoleo di Augusto (a est dell'ingresso)", etichetta:'Obelisco', x:-73.1,z:-145.9, ry:0, fa:function(B){      // il gemello, alto uguale
-    B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.sabbia,.06,4).cono(.065,.13,0,1.5,0,P.sabbia,4);
+    B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.granitoRosso,.06,4).cono(.065,.13,0,1.5,0,P.granitoRosso,4);      // 1 dicembre 2026: granito rosato, non color sabbia (fotografia dell'obelisco Esquilino su Wikimedia Commons, «Obelisco Esquilino.jpg», guardata; l'utente ci è passato accanto)
  }},
  {id:'obeliscomacuteo', nome:"Obelisco Macuteo", x:-49.39,z:-72.35, ry:0, fa:function(B){ obelisco(B,.6,0,.12,0,0); }},      // «6 metres high» (Platner e Ashby, Obelisci Isei Campensis, 1); oggi davanti al Pantheon
  {id:'obeliscominerva', nome:"Obelisco della Minerva", x:-53.8,z:-64, ry:0, fa:function(B){ obelisco(B,.547,0,.12,0,0); }},      // trovato nel 1665, oggi sull'elefante di Bernini (Obelisci Isei Campensis, 2); 5,47 m (commento dell'Iseo)
