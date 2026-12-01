@@ -445,12 +445,23 @@ var acque=(function(){
     {passo:1, larga:.23, gruppo:3, fila2:2.5, min:.8, morto:function(x){ return x<156; }, p:[[244.9,17.4,9.74,'a'],[241,16.6,9.73,'a'],[234.6,18.1,9.71,'a'],[226,22,9.69,'a'],[220,27,9.67,'a'],[208,36.3,9.63,'a'],
       [204.5,39.3,9.62,'a'],[196.2,45.7,9.59,'a'],[186,51.3,9.56,'a'],[176.9,54.4,9.53,'a'],[156.7,57.1,9.46,'a'],[120,70,9.2,'a'],[87.1,81.7,8.4,'a'],[82.16,76.83,8.35,'q',.65,.89,.52],
       [81.56,76.29,8.348,'a'],[76.1,71.7,8.34,'a'],[71.1,66.9,8.335,'a'],[37,60.4,8.32,'a'],[32,59.4,8.31,'a'],[26,54,8.3]]},
-    /* 6. Il ramo della Giulia per il ninfeo di Alessandro (aggiunto il 27 novembre 2026, notte). Platner e Ashby, Aqua Iulia: «a branch ran to the Nymphaeum Alexandri (q.v.) of which
+    /* 6. Il ramo dell'Aniene Nuovo per il ninfeo di Alessandro (aggiunto il 27 novembre 2026, notte, come ramo della Giulia; corretto il 1° dicembre, qui sotto). Platner e Ashby, Aqua Iulia: «a branch ran to the Nymphaeum Alexandri (q.v.) of which
        some arches still remain in the Piazza Guglielmo Pepe» (OpenStreetMap, via 97834048, «Acquedotto Julio»); la voce aggiunge che per un'altra livellazione il ramo potrebbe venire
        dalla Claudia o dall'Anio Novus. Qui parte dalla linea della Marcia, che porta anche la Giulia, sulla retta che unisce i resti di piazza Pepe ai trofei di Mario (js/monumenti.js):
        dove si staccasse, che corresse diritto e le quote sono uno schema; le misure sono quelle degli archi neroniani. Senz'acqua dal 537, come il ninfeo; le arcate di piazza Pepe
        sono in piedi oggi e non cadono. */
-    {passo:1, larga:.23, gruppo:2, min:.8, morto:true, resti:[[181.5,-36.9,2.6]], p:[[215.1,-44.3,9.44,'a'],[181.5,-36.9,9.38,'a'],[155.6,-31.2,9.3]]}];
+    /* 1° dicembre 2026: è un ramo dell'Aniene Nuovo, non della Giulia. Ashby, The Aqueducts of Ancient Rome (1935), p. 297, «(f) The Aqueduct of Piazza Guglielmo Pepe»: il ramo
+       per il ninfeo di Alessandro «has been attributed to both Aquae Alexandriana and Iulia; but the question depends on levels, and these seem decisive for the Anio Novus»; il
+       canale sulle arcate sta a «64.33 m.», «which makes it quite impossible that it can have conveyed any water but that of the Anio Novus» (p. 319, nota 5: la Giulia a porta
+       Maggiore ha il fondo a 59,04 m, l'Alessandrina a 47,07); «thirty-four piers extending over 365 m.», pile di «2.90 by 2.95 m. at the base», rinforzate più tardi «with a
+       double row of arches, at 8.47 m. and 20.73 m. from the ground». Du Pérac lo disegna «almost completely preserved between the main aqueducts and the nymphaeum». Ora il ramo
+       parte dalla linea 0 (Claudia e Aniene Nuovo, che corrono sulle stesse arcate) alla piscina dietro gli orti di Pallante, dove quella linea finisce: il punto in cui si staccava
+       la fonte non lo dice (schema). Il tratto da piazza Pepe al ninfeo resta quello di prima. Passo 10,7 m (365 m diviso 34 pile) e pile larghe 2,9 m, dalla fonte; prima passo 10
+       e pile di 2,3. Quote: appena sotto la piscina, perché l'acqua scenda; in piazza Pepe il canale sta così circa 18 m sopra il suolo del modello, meno dei più di 20,7 m che la
+       fonte lascia intendere (il ramo non può stare più in alto della linea da cui parte, e il rilievo del modello è accentuato 1,8 volte). Prima partiva dalla Marcia a 9,44-9,3.
+       Acqua: come la Claudia, il ramo la perde nel 537; Adriano I rifà la Claudia per il Laterano (Liber Pontificalis), ma nessuna fonte letta dice che il ramo per il ninfeo
+       fu rifatto: resta asciutto, come il ninfeo (scelta, detta in scheda). */
+    {passo:1.07, larga:.29, gruppo:2, min:.8, morto:true, resti:[[181.5,-36.9,2.6]], p:[[238.3,-14.4,9.73,'a'],[181.5,-36.9,9.72,'a'],[155.6,-31.2,9.71]]}];
   /* 27 novembre 2026, notte: ogni linea ha il suo generatore di numeri a caso (prima solo la 5): cambiare una linea non sposta i crolli delle altre. CIMA da 0,48 a 0,52 perché
      l'arco è più largo (luce 0,775 del passo, come i 7,75 m su 10 degli archi neroniani; prima 0,6). */
   var el=[], rndN=RM.casuale(5375), GEN=LINEE.map(function(l,li){ return li===5?rndN:RM.casuale(537+li*7919); }), CIMA=.52, PEZZI=new RM.Costruttore(), ATTICI_CADUTI=[];

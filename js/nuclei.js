@@ -78,7 +78,7 @@ var FORME={
  "Sant'Agata dei Goti":{fasi:[[465,'a',{L:32,W:16,p:465}]], schema:1},
  'Santa Bibiana':{o:[198.4,-33.83,2.814,22.8,18.6], fasi:[[468,'a',{W:12,p:468}]], schema:1},
  'Santa Prassede':{o:[111.06,-41.3,.574,47.5,44.7], fasi:[[499,'a',{L:26,W:13}],[820,'b',{W:26,or:820,chd:820}]]},
- 'San Martino ai Monti':{o:[106.91,-23.6,-.878,51,27.1], fasi:[[500,'a',{L:36,W:16}],[849,'b',{}]]},
+ 'San Martino ai Monti':{o:[106.91,-23.6,-.878,51,27.1], fasi:[[500,'a',{L:36,W:16}],[847,'b',{cant:3}]]},      // 1° dicembre 2026: basilica di Sergio II (844-847), non di Leone IV; prima 849 con sei anni di cantiere. Liber Pontificalis (Vignoli III, 1755), vita di Sergio II, c. XXXI: la chiesa «a fundamentis perfecit»; c. XLI: il fratello Benedetto l'aveva distrutta «initio suae exaltationis»; vita di Leone IV: «quam domnus Sergius praedecessor ejus noviter ab imis aedificaverat», Leone «decoravit ac depinxit». Qui l'aula sparisce fra l'843 e l'845 e la basilica sale dall'844 al 847 (cant:3), finita alla morte di Sergio (gennaio 847): anni scelti dentro il pontificato
  'Santa Maria in Cosmedin':{o:[-29.64,48.9,2.557,52.7,26], fasi:[[550,'d',{L:28,W:15,col:1}],[780,'b',{col:1}]]},
  'Santa Maria Antiqua':{fasi:[[560,'d',{L:24,W:14}]], schema:1},
  'Santi Apostoli':{fasi:[[570,'b',{L:48,W:26}]]},
@@ -121,7 +121,7 @@ var NOTE={
  'Santa Cecilia':["Titolo attestato nel 499 (concilio di Simmaco, in Armellini): com'era la chiesa la fonte non lo dice.","Pasquale I «la rinnovò dai fondamenti» e vi fece «un gran monastero»; davanti un atrio col cantharus e un portico di quattro colonne. La chiesa di oggi «conserva ancora il carattere» di quella di Pasquale (Armellini). L'anno 820 è scelto nel pontificato (817-824)."],
  'Santi Quattro Coronati':["La chiesa prima di Onorio I: forma non descritta.","Onorio I «la rinnovò dalle fondamenta»; la sua forma è sparita (Armellini).","Leone IV la ricostruisce: di lui resta «l'ambulacro dietro la tribuna» (Armellini). Anno scelto nel pontificato (847-855)."],
  'Santa Prassede':["Titolo attestato nel 499 (Armellini). Dove stesse non si sa: «non lungi» da quella di Pasquale.","Pasquale I la rifà in un altro posto vicino, con due oratori ai lati e un monastero dietro l'abside; la chiesa di oggi è la sua (Armellini). L'anno 820 è scelto nel pontificato (817-824)."],
- 'San Martino ai Monti':["Papa Simmaco la costruisce sopra un'aula più antica, al piano delle terme (Armellini).","Sergio II la comincia, Leone IV la finisce; tre navate su due file di dodici colonne (Armellini). Anno scelto."],
+ 'San Martino ai Monti':["Papa Simmaco la costruisce sopra un'aula più antica, al piano delle terme (Armellini).","Papa Sergio II (844-847), che ne era stato il prete titolare, la rifà da capo; Leone IV la decora e la fa dipingere (Liber Pontificalis, vite di Sergio II e di Leone IV). L'iscrizione riportata da Armellini dice invece che Sergio la cominciò e Leone IV la finì: le fonti non si accordano. All'inizio del pontificato di Sergio, dice la sua vita, il fratello Benedetto l'aveva abbattuta. Nel modello la vecchia chiesa sparisce verso l'844 e la nuova sale fino all'847, quando Sergio muore: gli anni sono una scelta. Tre navate su due file di dodici colonne (Armellini)."],
  'Santa Maria in Cosmedin':["Diaconia fra le rovine di un tempio antico, di cui restano colonne nei muri (Armellini): piccola e «angusta».","Adriano I la riedifica più grande (Armellini). Anno scelto nel pontificato (772-795)."],
  'Santi Apostoli':["«L'antica basilica era a tre navi sostenute da due file di colonne» (Armellini)."],
  'San Gregorio al Celio':["Gregorio Magno fa della sua casa un monastero con una chiesa; Gregorio II vi aggiunge un'altra chiesa (Armellini; anno scelto)."],
@@ -162,7 +162,7 @@ elenco.forEach(function(c,i){
   c.forme=F; c.schema=!!F.schema; c.conContorno=!!o; c.fasi=F.fasi.map(function(f){ return {anno:f[0],forma:f[1]}; });
   var ca=Math.cos(c.ry), sa=Math.sin(c.ry);
   F.fasi.forEach(function(f,k){
-    var op=f[2]||{}, dal=f[0], al=k+1<F.fasi.length?F.fasi[k+1][0]-2:c.fine, forma=f[1];
+    var op=f[2]||{}, dal=f[0], al=k+1<F.fasi.length?F.fasi[k+1][0]-2:c.fine, forma=f[1], n0=ISTANZE.length;      // n0: le istanze di questa fase cominciano qui (per op.cant, in fondo alla fase)
     var Lt=(op.L||(o?o[3]:30))/10, W=(op.W||(o?o[4]:15))/10;      // lunghezza tutta (abside compresa) e larghezza, in unità
     if(forma==='r'){ metti('rotonda',0,0,W,Math.max(1,W*.62),W,dal,al); metti('abside',-W*.48,0,W*.2,W*.45,W*.2,dal,al); return; }
     var b=forma==='b', ra=b?W*.22:W*.36, Lp=op.p&&!b?Math.min(.5,Lt*.12):(op.p?Math.min(.6,Lt*.12):0);
@@ -181,6 +181,7 @@ elenco.forEach(function(c,i){
     if(op.sup){ var lcs=Math.max(2.4,W*1.15); metti('aula',xn-Ln*.05,W/2+.15+lcs*.88,Ln*.45,.5,lcs*.24,dal,al,false,0,.8); }      // l'oratorio «in superioribus monasterii moeniis»: sul tetto del corpo del chiostro
     if(op.s2) metti('aula',xn-Ln*.1,-W/2-.9,Ln*.7,H*.85,1.1,Math.max(dal,op.s2),al);      // la seconda chiesa di Gregorio II
     if(forma==='d') metti('aula',xn+Ln*.05,-W/2-.5,Ln*.75,H*.6,1,dal,al,false,0,0,true);      // il corpo basso della diaconia (schema)
+    if(op.cant) for(var j=n0;j<ISTANZE.length;j++) ISTANZE[j].cant=op.cant;      // op.cant: anni del cantiere di questa fase (di norma 6, nel modulo più sotto); 1° dicembre 2026, San Martino ai Monti
     function metti(g,lx,lz,sx,sy,sz,d0,d1,giu,ry2,su,intonaco){ var x=c.x+lx*ca+lz*sa, z=c.z-lx*sa+lz*ca, r=c.ry+(ry2||0);
       var I={g:g,c:i,x:x,z:z,ry:r,sx:sx,sy:sy,sz:sz,dal:d0,al:d1,y:quota(x,z,r,Math.max(.2,sx),Math.max(.2,sz))+(su||0),p0:-1};
       if(g==='abside'||g==='rotonda') I.y=quota(x,z,r,sx*2,sz*2)+(su||0);
@@ -243,7 +244,7 @@ RM.moduli.push(function(anno){
   MAGLIE.forEach(function(G){
     var mosso=false;
     G.lista.forEach(function(I){
-      var p=RM.sfuma(I.dal-6,I.dal,anno)*(1-RM.sfuma(I.al-2,I.al,anno)); if(p===I.p0 || (RM.inViaggio && Math.abs(p-I.p0)<.002)) return; I.p0=p; mosso=true;      // all'arrivo il valore esatto (28 novembre 2026)
+      var p=RM.sfuma(I.dal-(I.cant||6),I.dal,anno)*(1-RM.sfuma(I.al-2,I.al,anno)); if(p===I.p0 || (RM.inViaggio && Math.abs(p-I.p0)<.002)) return; I.p0=p; mosso=true;      // all'arrivo il valore esatto (28 novembre 2026)
       d.position.set(I.x,I.y,I.z); d.rotation.set(0,I.ry,0); d.scale.set(p>.01?I.sx:0,Math.max(p*I.sy,.001),p>.01?I.sz:0); d.updateMatrix(); G.m.setMatrixAt(I.k,d.matrix);
     });
     if(mosso) G.m.instanceMatrix.needsUpdate=true;
