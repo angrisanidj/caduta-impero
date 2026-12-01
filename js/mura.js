@@ -6,7 +6,13 @@ var D=window.RM_DATI, P=RM.P, PI=Math.PI, d=new THREE.Object3D();
 function classe(id){ return ((D.CERTEZZA||{})[id]||['B'])[0]; }
 function istanze(geo,mat,quante){ var m=new THREE.InstancedMesh(geo,mat,quante); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; RM.scene.add(m); return m; }
 
-/* ---------- mura: 271-275, rialzate nel 401-403 ---------- */
+/* ---------- mura: 271-280, rialzate da Massenzio nel 307-312, restaurate da Onorio nel 401-403 ----------
+   1 dicembre 2026 (fonti in coda a src/testi/topografia-fonti.md, «Mura e porte: correzioni dalle fonti lette (1 dicembre)»). Prima il modello dava il raddoppio dell'altezza
+   a Onorio. Richmond, The City Wall of Imperial Rome (1930), pp. 250-255, e Todd, The Walls of Rome (1978), pp. 46-59, lo danno a Massenzio: l'opera di Onorio alle porte,
+   datata dalle iscrizioni, è «a quite different type of stone construction» e viene dopo il rialzo; tegole bollate del primo decennio del IV secolo nel rialzo a est di porta
+   Ostiense; il fossato «aperuit, sed non perfecit» del Cronografo del 354; il lavoro lasciato a mezzo. Richmond stesso scrive che per il rialzo «There is no direct evidence»,
+   solo «very strong presumptive proof». Dey (2011) e Colini (1944) tornano a Onorio: letti solo l'estratto gratuito di Dey e la recensione di Bruce (BMCR 2013.12.52), che
+   non rispondono ai bolli; l'appendice di Dey sul problema di Massenzio non è stata letta. Il modello segue le fonti lette, e la scheda dice la divergenza. */
 var mura=(function(){
   var passi=[], M=RM.MURA, i, a, b, L, n, k;
   /* I lati della cinta che attraversano il Tevere non si disegnano (25 novembre 2026): il poligono di src/roma/genera.mjs è chiuso, e due suoi lati passavano sull'acqua, sotto il ponte
@@ -79,46 +85,82 @@ var mura=(function(){
   function aurelioDoppia(B){ cortina(B,1.45,1.3,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.02,.4,1.5,MAT); tonda(B,1.02,.4,1.5,MAT); }
   function aurelioSemplice(B,o){ o=o||{}; cortina(B,1.0,1.3,.45,uno(.42,.85),MAT,{basso:o.trav?[TRAV,.95]:null}); tonda(B,-.78,.38,1.5,MAT); tonda(B,.78,.38,1.5,MAT);
     if(o.tre) finestre(B,-.36,.36,.98,.22,.13,3,-.225); }
+  /* porta Appia sotto Onorio (402) e dopo il terremoto del 442: un fornice fra torri quadrate rivestite di marmo, sopra mattone con due file di sette archetti; le torri tonde
+     di Massenzio salgono sopra i bastioni (h: la cima; fascia: le fasce di travertino della riparazione del 442) */
+  function appiaOnorio(B,h,fascia){ cortina(B,1.15,2.0,.5,uno(.44,.95),MAT,{basso:[MARMO,1.25]}); finestre(B,-.5,.5,1.36,.15,.07,7,-.25); finestre(B,-.5,.5,1.65,.15,.07,7,-.25);
+    [-1,1].forEach(function(k){ quadra(B,k*1.05,.95,.85,1.9,MAT,{zoc:[MARMO,1.25],bugne:true}); tonda(B,k*1.05,.44,h,MAT,{base:1.9,fin:h>2.8?[2.15,2.6]:[2.15]});
+      if(fascia) [2.05,2.45,2.75].forEach(function(y){ B.cilindro(.455,.05,k*1.05,y,-.17,TRAV,null,16); }); }); }
+  function corteOstiense(B){ B.dentro(0,0,1.0,0,function(C){ cortina(C,1.4,1.2,.4,due(.4,.85,.24),TRAV,{merli:false}); }); B.scatola(.3,1.2,.85,-.85,0,.6,MAT).scatola(.3,1.2,.85,.85,0,.6,MAT); }      // il cortile dietro la porta, coi due fornici di travertino affiancati (Platner e Ashby)
+  /* porta Maggiore, la cortina fuori dagli archi: H alta, ht la torre sulla tomba, quadre le torri ai capi, onorio la torre chiusa in pietra quadrangolare, murata la Labicana */
+  function prenestina(B,H,ht,quadre,onorio,murata,col){
+    B.dentro(.35,0,-1.15,0,function(C){ cortina(C,4.5,H,.4,[[-.8,.5,.85],[.6,.5,.85]],MAT,{basso:col===MAT?null:[col,1.0]});
+      if(onorio) quadra(C,1.65,1.2,.75,ht,MAT,{zoc:[TRAV,1.1]}); else tonda(C,1.65,.55,ht,MAT,{zc:-.05});
+      if(quadre){ quadra(C,-2.6,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); quadra(C,2.65,.8,.8,2.05,MAT,onorio?{zoc:[TRAV,1.0]}:null); }
+      if(murata) C.scatola(.52,.86,.42,.6,0,0,PIET); });
+    B.scatola(.3,H,1.0,-1.9,0,-.65,MAT).scatola(.3,H,1.0,2.6,0,-.65,MAT); }
+  function corteLatina(B){ B.dentro(0,0,.95,0,function(C){ cortina(C,1.0,1.25,.4,uno(.42,.85),MAT,{merli:false}); }); B.scatola(.25,1.25,.8,-.62,0,.55,MAT).scatola(.25,1.25,.8,.62,0,.55,MAT); }      // il cortile interno di porta Latina (Todd p. 52): misure schema
   var FORME={
-    portaflaminia:[[0,aurelioDoppia],[402,function(B){      // Onorio: bastioni quadrati rivestiti di blocchi di marmo presi dalle tombe, coi tondi in rilievo (come all'Appia)
-      cortina(B,1.45,1.85,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); quadra(B,-1.17,.9,.8,2.05,MAT,{zoc:[MARMO,1.25],bugne:true}); quadra(B,1.17,.9,.8,2.05,MAT,{zoc:[MARMO,1.25],bugne:true}); }],
-      [790.9,function(B){ B.scatola(1.5,.36,.8,0,0,-.1,PIET).scatola(.9,.2,.6,-1.1,.3,-.3,MAT).scatola(.7,.16,.5,1.0,.3,-.25,MAT); }],      // dicembre 791: la piena la strappa dalle fondamenta (Liber Pontificalis, Adriano I 94); restano macerie basse e il varco nella cinta (schema)
-      [848,function(B){      // rifatta da Leone IV (scelta: la fonte non dice come): stessa pianta, mattone di recupero sopra il marmo
-      cortina(B,1.45,1.85,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); quadra(B,-1.17,.9,.8,2.05,MAT,{zoc:[MARMO,1.25]}); quadra(B,1.17,.9,.8,2.05,MAT,{zoc:[MARMO,1.25]}); }]],
-    portaappia:[[0,aurelioDoppia],[402,function(B){      // un fornice fra torri quadrate rivestite di marmo; sopra mattone, due file di sette archetti; le torri salgono quasi tonde per due piani con cinque finestre; 28 m
-      cortina(B,1.15,2.0,.5,uno(.56,.95),MAT,{basso:[MARMO,1.25]}); finestre(B,-.5,.5,1.36,.15,.07,7,-.25); finestre(B,-.5,.5,1.65,.15,.07,7,-.25);
-      [-1,1].forEach(function(k){ quadra(B,k*1.05,.95,.85,1.9,MAT,{zoc:[MARMO,1.25],bugne:true}); tonda(B,k*1.05,.44,3.1,MAT,{base:1.9,fin:[2.15,2.6]}); }); }]],
-    portaostiense:[[0,aurelioDoppia],[402,function(B){      // fuori un fornice solo di travertino con una cortina molto larga fra torri semicircolari rinforzate; dentro due fornici di travertino affiancati (il cortile)
-      cortina(B,1.7,1.8,.45,uno(.5,.9),MAT,{basso:[TRAV,1.0]}); tonda(B,-1.28,.48,2.0,MAT); tonda(B,1.28,.48,2.0,MAT);
-      B.dentro(0,0,1.0,0,function(C){ cortina(C,1.4,1.2,.4,due(.4,.85,.24),TRAV,{merli:false}); }); B.scatola(.3,1.2,.85,-.85,0,.6,MAT).scatola(.3,1.2,.85,.85,0,.6,MAT); }]],
-    portaaurelia:[[0,function(B){ aurelioSemplice(B); }],[402,function(B){ cortina(B,1.0,1.8,.45,uno(.42,.85),MAT); tonda(B,-.78,.38,2.0,MAT); tonda(B,.78,.38,2.0,MAT); }]],      // la forma non è nota: lo schema comune delle porte di Aureliano, detto in scheda
-    portasanpietro:[[0,function(B){ aurelioSemplice(B); }],[402,function(B){ cortina(B,1.0,1.8,.45,uno(.42,.85),MAT); tonda(B,-.78,.38,2.0,MAT); tonda(B,.78,.38,2.0,MAT); }]],      // idem
+    /* 1 dicembre 2026: le fasi seguono Richmond 1930 e Todd 1978 (src/testi/topografia-fonti.md, «Mura e porte: correzioni dalle fonti lette (1 dicembre)»): Aureliano dal 271;
+       il rialzo, che Richmond e Todd danno a Massenzio, qui nel 309 per le porte rifatte allora (Appia, Asinaria, Ostiense, Latina, Pinciana, Prenestina; l'anno dentro il
+       307-312 è una scelta); le altre salgono col muro. Onorio nel 402: portali di pietra a un fornice di circa 4 m ad Appia, Flaminia, Ostiense (non alla Portuense), torri
+       quadre di pietra. Le fasi dal 300 in poi sono disegnate alla loro altezza: per questo le porte di Onorio che salgono di un piano (Salaria, Pinciana, Ostiense) sono più alte
+       di quelle di Aureliano rialzate con le mura. */
+    portaflaminia:[[0,aurelioDoppia],[402,function(B){      // Onorio: un fornice solo, un portale di pietra (Todd, «about 4 m»), fra bastioni quadrati rivestiti di blocchi di marmo presi dalle tombe, coi tondi in rilievo (come all'Appia)
+      cortina(B,1.45,1.95,.45,uno(.44,.9),MAT,{basso:[TRAV,1.0]}); quadra(B,-1.17,.9,.8,2.25,MAT,{zoc:[MARMO,1.25],bugne:true}); quadra(B,1.17,.9,.8,2.25,MAT,{zoc:[MARMO,1.25],bugne:true}); }]],
+      /* Tolte (1 dicembre 2026) le macerie del 791 e la porta rifatta nel 848: la vita di Adriano I (Duchesne I, p. 513) dice che la piena «portam … a fundamenta evellens» la
+         portò «usque ad arcum qui vocatur Tres Falciclas», cioè fino all'arco presso San Lorenzo in Lucina, circa un chilometro: si può portar via così un battente, non un muro;
+         e i piani bassi dei bastioni rivestiti di marmo erano in piedi fino al 1877, quando le torri di Aureliano furono ritrovate dentro di loro (Richmond, pp. 191-200).
+         Quindi nel modello la porta resta in piedi: che la piena portasse via i battenti è una nostra lettura, detta in scheda. Leone IV nel 849 fa battenti nuovi («lignisque privalidis»). */
+    portaappia:[[0,aurelioDoppia],
+      [309,function(B){      // Massenzio (Richmond, Todd p. 52): due fornici, torri a fronte tonda di quattro piani, alte 24 m e profonde 13; il cortile dietro, con l'arco di Druso come ingresso, non è disegnato
+      cortina(B,1.45,2.0,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]});
+      [-1,1].forEach(function(k){ B.scatola(.88,2.7,.6,k*1.05,0,-.3,MAT); tonda(B,k*1.05,.44,2.7,MAT,{zc:-.6,fin:[1.25,1.7,2.15]}); }); }],
+      [402,function(B){ appiaOnorio(B,2.7,false); }],      // Onorio: un fornice di pietra, le torri prese in basso da bastioni quadri rivestiti di marmo (Todd p. 61)
+      [442,function(B){ appiaOnorio(B,3.1,true); }]],      // dopo il terremoto del 442 (Todd p. 66; Richmond: le fasce di travertino del «periodo IV»): un piano in più e fasce di travertino; i 28 m di oggi
+    portaostiense:[[0,aurelioDoppia],
+      [309,function(B){      // Massenzio (Todd p. 52): fronti delle torri e piani alti rifatti, dentro un cortile con due passaggi; fuori ancora i due fornici
+      cortina(B,1.45,1.95,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.15,.46,2.2,MAT); tonda(B,1.15,.46,2.2,MAT); corteOstiense(B); }],
+      [402,function(B){      // Onorio (Todd p. 61): fuori un fornice solo di travertino, con una cortina molto larga fra torri semicircolari rivestite e alzate di un piano; dentro il cortile di prima
+      cortina(B,1.7,1.95,.45,uno(.5,.9),MAT,{basso:[TRAV,1.0]}); tonda(B,-1.28,.48,2.55,MAT,{zoc:[TRAV,.9]}); tonda(B,1.28,.48,2.55,MAT,{zoc:[TRAV,.9]}); corteOstiense(B); }]],
+    portaaurelia:[[0,function(B){ cortina(B,1.0,1.3,.45,uno(.42,.85),MAT); quadra(B,-.85,.75,.46,1.42,MAT); quadra(B,.85,.75,.46,1.42,MAT); }],      // Todd p. 44: un fornice fra torri quadre di mattone come quelle del muro (1 dicembre 2026: prima torri tonde)
+      [402,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),TRAV); quadra(B,-.85,.8,.5,2.25,MAT,{zoc:[TRAV,1.0]}); quadra(B,.85,.8,.5,2.25,MAT,{zoc:[TRAV,1.0]}); }]],      // Richmond p. 222: la porta di fuori «would appear» del terzo periodo, «with a stone curtain and Square towers», un solo arco; il cortile interno forse di Paolo III: non c'è
+    portasanpietro:[[0,function(B){ aurelioSemplice(B); }],[402,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT); tonda(B,-.78,.38,2.25,MAT); tonda(B,.78,.38,2.25,MAT); }]],      // la forma non è nota: lo schema comune delle porte di Aureliano, detto in scheda
     portatiburtina:[[0,function(B){ tonda(B,-1.85,.4,1.5,MAT); tonda(B,1.85,.4,1.5,MAT); }],      // Aureliano affianca con due torri l'arco di Augusto dei tre acquedotti (l'arco lo disegna l'acquedotto, più sotto)
       [402,function(B){      // Onorio: l'arco esterno di pietra con l'iscrizione, l'arco interno di pietra (il cortile), forse le grandi torri quadrate fuori
-      B.dentro(0,0,-.7,0,function(C){ cortina(C,1.5,1.7,.4,uno(.5,.9),TRAV); C.scatola(1.1,.14,.02,0,1.15,-.21,MARMO); });
+      B.dentro(0,0,-.7,0,function(C){ cortina(C,1.5,1.7,.4,uno(.4,.9),TRAV);      /* 1 dicembre 2026: fornice largo 4 m (Todd p. 61, «stretta a 4 m»; prima 5) */ C.scatola(1.1,.14,.02,0,1.15,-.21,MARMO); });
       B.dentro(0,0,.85,0,function(C){ cortina(C,1.3,1.3,.4,uno(.5,.9),TRAV,{merli:false}); }); B.scatola(.25,1.3,1.2,-.66,0,.2,MAT).scatola(.25,1.3,1.2,.66,0,.2,MAT);
       quadra(B,-1.85,.95,1.1,2.05,MAT); quadra(B,1.85,.95,1.1,2.05,MAT); }]],
-    portaprenestina:[[0,function(B){ muretti(B,1); }],[402,function(B){ muretti(B,1.5);      // Onorio: fuori dagli archi di Claudio una cortina con due aperture (il cortile), torri quadrate ai capi e una torre semicircolare in mezzo, sopra la tomba di Eurisace
-      /* nel modello la tomba sta 20 m a lato del centro dell'arco e 9 m fuori (js/monumenti.js, eurisace): la torre tonda le sta sopra, la cortina corre 11,5 m fuori dagli archi; la
-         sola strada del modello passa dall'apertura di sinistra (a 4,5 m dal centro), l'altra apertura resta per la Labicana, che il modello non ha */
-      B.dentro(.35,0,-1.15,0,function(C){ cortina(C,4.5,1.75,.4,[[-.8,.5,.85],[.6,.5,.85]],MAT); tonda(C,1.65,.55,2.0,MAT,{zc:-.05}); quadra(C,-2.6,.8,.8,2.05,MAT); quadra(C,2.65,.8,.8,2.05,MAT); });
-      B.scatola(.3,1.75,1.0,-1.9,0,-.65,MAT).scatola(.3,1.75,1.0,2.6,0,-.65,MAT); }]],
+    /* porta Maggiore (1 dicembre 2026, Richmond pp. 205-216 e Todd p. 40): la porta di mattone davanti agli archi di Claudio, con la torre a fronte tonda costruita sulla tomba di
+       Eurisace, è già di Aureliano («almost certainly dating from the time of Aurelian», Todd); le torri quadre ai capi «most probably» del IV secolo (qui col rialzo, 309);
+       Onorio riveste di pietra e chiude la torre tonda in una torre quadrangolare di pietra; l'apertura della Labicana è murata «not very long after Honorius' day» (Richmond,
+       che propone come occasione l'assedio gotico: qui il 537, scelta). Nel modello la tomba sta 20 m a lato del centro dell'arco e 9 m fuori (js/monumenti.js, eurisace): la
+       torre le sta sopra, la cortina corre 11,5 m fuori dagli archi; la sola strada del modello passa dall'apertura di sinistra (a 4,5 m dal centro), l'altra è la Labicana */
+    portaprenestina:[[0,function(B){ muretti(B,1); prenestina(B,1.2,1.4,false,false,false,MAT); }],
+      [309,function(B){ muretti(B,1.5); prenestina(B,1.75,2.0,true,false,false,MAT); }],
+      [402,function(B){ muretti(B,1.5); prenestina(B,1.75,2.1,true,true,false,TRAV); }],
+      [537,function(B){ muretti(B,1.5); prenestina(B,1.75,2.1,true,true,true,TRAV); }]],
     portanomentana:[[0,function(B){ cortina(B,1.0,1.3,.45,uno(.42,.85),MAT); tonda(B,-.78,.38,1.5,MAT); finestre(B,-.36,.36,.98,.22,.13,3,-.225); B.scatola(.8,.55,.7,-.78,0,-.3,MAT); B.scatola(.8,.55,.7,.78,0,-.3,TRAV); }],      // la torre di sinistra, di Aureliano, sulla tomba quadrata di mattone; a destra la tomba di Q. Haterius ancora scoperta: la torre che la copre è di Onorio (Platner e Ashby, Sepulcra; 29 novembre 2026: prima stava già dal 271). Se prima del 402 a destra ci fosse un'altra torre la fonte non lo dice: qui non c'è (schema). Tre finestre sopra il fornice, per analogia con la Salaria
-      [402,function(B){ cortina(B,1.0,1.8,.45,uno(.42,.85),MAT); finestre(B,-.36,.36,.98,.22,.13,3,-.225); tonda(B,-.78,.38,2.0,MAT); tonda(B,.78,.38,2.0,MAT); B.scatola(.8,.55,.7,-.78,0,-.3,MAT); B.scatola(.8,.55,.7,.78,0,-.3,TRAV); }]],      // mai rivestita: come salisse col rialzo non si sa (schema)
-    portalatina:[[0,function(B){ aurelioSemplice(B); }],[402,function(B){      // Onorio: fornice di blocchi irregolari di travertino, cinque finestre e una sesta di mattone, merli di pietra; torri semicircolari che non superano la cortina
-      cortina(B,1.15,1.75,.45,uno(.42,.98),TRAV,{merliCol:TRAV});      // l'arco più alto che largo, come nella fotografia di oggi (Wikimedia Commons, «Porta Latina de Rome») finestre(B,-.5,.3,1.25,.2,.08,5,-.225); finestre(B,.38,.5,1.25,.2,.08,1,-.225); B.scatola(.2,.32,.02,.44,1.2,-.23,MAT);
-      tonda(B,-.85,.38,1.7,MAT); tonda(B,.85,.38,1.7,MAT); }]],
-    portaportuense:[[0,aurelioDoppia],[402,function(B){ cortina(B,1.45,1.8,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.02,.4,2.0,MAT); tonda(B,1.02,.4,2.0,MAT); B.scatola(.9,.12,.02,0,1.05,-.23,MARMO); }]],      // due fornici e torri semicircolari, come le altre tre principali; nel 403 l'iscrizione di Onorio
+      [402,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT); finestre(B,-.36,.36,.98,.22,.13,3,-.225); tonda(B,-.78,.38,2.25,MAT); tonda(B,.78,.38,2.25,MAT); B.scatola(.8,.55,.7,-.78,0,-.3,MAT); B.scatola(.8,.55,.7,.78,0,-.3,TRAV); }]],      // mai rivestita di pietra (Todd p. 62); dal 307-312 sale col muro, nel 402 la torre di Onorio sulla tomba di Haterio (Platner e Ashby)
+    portalatina:[[0,function(B){ aurelioSemplice(B); }],
+      [309,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT); tonda(B,-.85,.38,1.9,MAT); tonda(B,.85,.38,1.9,MAT); corteLatina(B); }],      // Massenzio (Todd p. 52): un cortile interno; fuori la porta sale col muro
+      [402,function(B){      // Onorio: fornice di blocchi irregolari di travertino, cinque finestre e una sesta di mattone, merli di pietra; torri semicircolari che non superano la cortina (in parte lasciate a mezzo: Todd p. 63)
+      cortina(B,1.15,1.95,.45,uno(.42,.98),TRAV,{merliCol:TRAV}); finestre(B,-.5,.3,1.25,.2,.08,5,-.225); finestre(B,.38,.5,1.25,.2,.08,1,-.225); B.scatola(.2,.32,.02,.44,1.2,-.23,MAT);      // l'arco più alto che largo, come nella fotografia di oggi (Wikimedia Commons, «Porta Latina de Rome»); 1 dicembre 2026: le finestre erano spente da un commento a metà riga
+      tonda(B,-.85,.38,1.9,MAT); tonda(B,.85,.38,1.9,MAT); corteLatina(B); }]],
+    portaportuense:[[0,aurelioDoppia],[402,function(B){ cortina(B,1.45,1.95,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.02,.4,2.25,MAT); tonda(B,1.02,.4,2.25,MAT); B.scatola(.9,.12,.02,0,1.05,-.23,MARMO); }]],      // due fornici anche dopo Onorio (Todd p. 61) e torri semicircolari; nel 403 l'iscrizione di Onorio
     portasettimiana:[[0,function(B){ cortina(B,.65,1.15,.4,uno(.32,.7),MAT); }],[402,function(B){ cortina(B,.65,1.65,.4,uno(.32,.7),MAT); }]],      // forse solo una posterula: nessuna torre (schema)
     portasalaria:[[0,function(B){ aurelioSemplice(B,{trav:true,tre:true}); B.scatola(.8,.5,.7,.78,0,-.3,MARMO); }],      // fornice di pietra, torri semicircolari di mattone; sotto la torre est la tomba di Q. Sulpicio Massimo
-      [402,function(B){ cortina(B,1.0,1.85,.45,uno(.42,.85),MAT,{basso:[TRAV,.95]}); finestre(B,-.4,.4,1.15,.3,.1,4,-.225); tonda(B,-.78,.38,2.05,MAT); tonda(B,.78,.38,2.05,MAT); B.scatola(.8,.5,.7,.78,0,-.3,MARMO); }]],      // un'arcata di mattone sopra il fornice
-    portaasinaria:[[0,function(B){ cortina(B,1.0,1.3,.45,uno(.42,.85),MAT); tonda(B,-.74,.34,1.45,MAT); tonda(B,.74,.34,1.45,MAT); }],      // la forma di Aureliano non è nota: schema, col parapetto merlato poi coperto dalla camera
-      [402,function(B){      // due lunghi bastioni a fronte semicircolare con tre file di finestre, affiancati da torri quadrate delle scale; sopra il fornice la camera con due file di finestre
+      [402,function(B){ cortina(B,1.0,1.95,.45,uno(.42,.85),MAT,{basso:[TRAV,.95]}); finestre(B,-.4,.4,1.15,.3,.1,4,-.225); tonda(B,-.78,.38,2.45,MAT); tonda(B,.78,.38,2.45,MAT); B.scatola(.8,.5,.7,.78,0,-.3,MARMO); }]],      // un'arcata di mattone sopra il fornice; Onorio non la riveste di pietra e la alza di un piano (Todd p. 62)
+    /* porta Asinaria (1 dicembre 2026): sotto Aureliano una posterula larga 4,5 m fra due torri quadre del muro (Todd p. 37; i 30 m fra le torri qui sono 26 da centro a centro);
+       Massenzio aggiunge alle due torri le grandi torri a fronte tonda di quattro piani, alte 18,5 m (Todd p. 52; Richmond: «two ordinary wall-towers were converted»). Todd p. 64
+       la dice murata da Onorio «never to be reopened», ma a p. 67 scrive che Totila entrò di lì nel 546, come dice Procopio: il modello la tiene aperta, con Procopio. */
+    portaasinaria:[[0,function(B){ cortina(B,2.64,1.0,.4,uno(.45,.62),MAT); quadra(B,-1.32,.75,.46,1.42,MAT); quadra(B,1.32,.75,.46,1.42,MAT); }],
+      [309,function(B){      // due lunghi bastioni a fronte semicircolare con tre file di finestre, affiancati da torri quadrate delle scale; sopra il fornice la camera con due file di finestre
       cortina(B,1.0,2.05,.45,uno(.42,.85),MAT); finestre(B,-.4,.4,1.3,.15,.08,4,-.225); finestre(B,-.4,.4,1.62,.15,.08,4,-.225);
       [-1,1].forEach(function(k){ B.scatola(.62,2.2,.6,k*.84,0,-.3,MAT); tonda(B,k*.84,.31,2.2,MAT,{zc:-.6,fin:[1.05,1.45,1.85]}); quadra(B,k*1.32,.4,.55,2.35,MAT); }); }]],
     portapinciana:[[0,function(B){ cortina(B,.55,1.05,.38,uno(.3,.6),MAT,{merli:false}); }],      // in origine una posterula
-      [402,function(B){ cortina(B,.9,1.75,.42,uno(.4,.8),MAT,{basso:[TRAV,.9]}); tonda(B,-.7,.36,1.95,MAT); tonda(B,.7,.36,1.95,MAT); }],      // Onorio ne fa una porta: arco di travertino, a destra la torre quadrata resa semicircolare, a sinistra una torre tonda nuova
-      [810,function(B){ cortina(B,.9,1.75,.42,uno(.4,.8),MAT,{basso:[TRAV,.9]}); B.scatola(.4,.82,.36,0,0,0,PIET); tonda(B,-.7,.36,1.95,MAT); tonda(B,.7,.36,1.95,MAT); }]],      // chiusa nel IX secolo: 810 è una scelta
+      [309,function(B,o){ var w=Math.cos(o.ang)>0?-1:1; cortina(B,.55,1.5,.38,uno(.3,.6),MAT); tonda(B,w*.62,.36,1.95,MAT); }],      // Massenzio: una torre tonda a ovest (Todd p. 52); la posterula sale col muro
+      [402,function(B){ cortina(B,.9,1.95,.42,uno(.4,.8),MAT,{basso:[TRAV,.9]}); tonda(B,-.7,.36,2.4,MAT); tonda(B,.7,.36,2.4,MAT); }],      // Onorio ne fa una porta: arco di travertino, a destra la torre quadrata resa semicircolare, a sinistra una torre tonda (Platner e Ashby); alzata di un piano (Todd p. 62)
+      [810,function(B){ cortina(B,.9,1.95,.42,uno(.4,.8),MAT,{basso:[TRAV,.9]}); B.scatola(.4,.82,.36,0,0,0,PIET); tonda(B,-.7,.36,2.4,MAT); tonda(B,.7,.36,2.4,MAT); }]],      // chiusa nel IX secolo: 810 è una scelta
     portametronia:[[0,function(B){ cortina(B,.5,1.0,.38,uno(.28,.6),MAT,{merli:false,basso:[TRAV,.66]}); }],[402,function(B){ cortina(B,.5,1.5,.38,uno(.28,.6),MAT,{merli:false,basso:[TRAV,.66]}); }]]      // posterula senza torri
   };
   /* le porte senza strada sono vani chiusi da un muro pieno dietro (dentro non c'è via): un fondo scuro nel fornice */
@@ -128,7 +170,7 @@ var mura=(function(){
   posti.forEach(function(o,j){
     var f=FORME[o.id]||[[0,function(B){ aurelioSemplice(B); }]], hs=RM.hSuolo||RM.h, c=Math.cos(o.ang), s=Math.sin(o.ang), lo=1e9, hi=-1e9, bx=new THREE.Box3(), v3=new THREE.Vector3();
     o.fasi=[];
-    var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B); if(o.senzaStrada) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });
+    var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B,o); if(o.senzaStrada) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });
     var s0=1e9, s1=-1e9, sp=[];      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp)
     BB.forEach(function(B){ var a0=1e9, a1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } }
       if(o.id==='portaprenestina'||o.id==='portatiburtina'){ a0=Math.min(a0,-1.5); a1=Math.max(a1,1.5); }      // l'arco dell'acquedotto, largo 30 m
@@ -146,7 +188,7 @@ var mura=(function(){
     for(var i=0;i<=6;i++) for(var k=0;k<=4;k++){ var y=suolo(bx.min.x+(bx.max.x-bx.min.x)*i/6,bx.min.z+(bx.max.z-bx.min.z)*k/4); lo=Math.min(lo,y); hi=Math.max(hi,y); }
     o.y=lo-.3; o.dislivello=hi-lo; o.nucleo=[bx.min.x,bx.min.z,bx.max.x,bx.max.z];
     tagliati.forEach(function(q){ bx.expandByPoint(v3.set(q[0],0,-.17)); bx.expandByPoint(v3.set(q[1],0,.17)); }); o.ingombro=[bx.min.x,bx.min.z,bx.max.x,bx.max.z];
-    BB.forEach(function(B,k){ var H=f[k][0]<400?1:1.5;      // i pezzi di cinta accanto alla porta, come i tratti: spessi 3,4 m, merlati sul filo esterno; scendono e salgono col suolo sotto di loro
+    BB.forEach(function(B,k){ var H=f[k][0]<300?1:1.5;      // le fasi di Aureliano salgono col rialzo (307-312); quelle dal 309 in poi sono già alte      // i pezzi di cinta accanto alla porta, come i tratti: spessi 3,4 m, merlati sul filo esterno; scendono e salgono col suolo sotto di loro
       pezziF[k].forEach(function(q){ var L=q[1]-q[0]; if(L<.02) return; var g0=1e9, g1=-1e9;
         for(var t=0;t<=4;t++) [-.17,0,.17].forEach(function(z){ var y=suolo(q[0]+L*t/4,z); g0=Math.min(g0,y); g1=Math.max(g1,y); });
         var y0=Math.min(0,g0-lo), top=H+Math.max(0,g1-lo);
@@ -162,7 +204,7 @@ var mura=(function(){
     RM.etichetteExtra.push({div:dv, x:o.x, z:o.z, y:o.y, ey:2.4, raggio:2, presenza:0, porta:o}); });
   /* la scheda: stato nell'anno (in uso, murata, abbattuta, non ancora costruita), letto dalle fasi */
   RM.statoPorta=function(id,anno){ var o=posti.filter(function(q){ return q.id===id; })[0]; if(!o) return 'uso';
-    if(anno<270.6) return 'assente'; if(o.flaminia&&anno>=790.9&&anno<848) return 'crollato';
+    if(anno<270.6) return 'assente';      // 1 dicembre 2026: porta Flaminia non è più «abbattuta dalla piena» dal 791 al 848 (FORME, qui sopra)
     if(id==='portapinciana'&&anno>=810) return 'chiuso'; return 'uso'; };
   RM.porteVoci={}; posti.forEach(function(o){ if(o.id) RM.porteVoci[o.id]={id:o.id, nome:o.nome, x:o.x, z:o.z, raggio:2, porta:true}; });
   /* La patina del tempo (PATINA in js/costruttore.js), istanza per istanza: un tratto rifatto riparte pulito dall'anno del restauro e invecchia da lì; i rattoppi
@@ -192,23 +234,42 @@ var mura=(function(){
   passi.forEach(function(p,j){ var t=MATTONI[Math.floor(RM.grana(Math.floor(j/2),77)*MATTONI.length)%MATTONI.length], l=.9+.2*RM.grana(j,78);
     p.mattone=MURA_PRIMA?BIANCO:new THREE.Color(t[0]*l,t[1]*l,t[2]*l); });
   if(MURA_PRIMA) RICUPERO.setRGB(.9,.72,.62);      // anche il mattone di recupero come prima
-  [tratti,torri,merliP,merliA,toppe].forEach(function(m){ for(var j=0;j<passi.length;j++) m.setColorAt(j,BIANCO); });  passi.forEach(function(p,j){ p.rotto=RM.grana(Math.floor(j/10),7)<.3; p.riva791=Math.hypot(p.x+117.4,p.z+7.4)<2.4; });      /* 25 novembre 2026: la cinta di riva ora parte dalla testata del ponte (prima 50 m più a valle): il tratto del 791 sono i suoi primi due passi */      // riva791: il tratto di mura sul Tevere presso ponte Sisto che la piena del dicembre 791 abbatte («usque ad pontem Antonini, ipsum evertens murum», Liber Pontificalis, Adriano I 95; ponte Sisto per Duchesne). Lunghezza indicativa; rifatto qui nel 795, anno ignoto     // i tratti che Totila fa abbattere nel 546: circa un terzo, a blocchi di 300 m
+  [tratti,torri,merliP,merliA,toppe].forEach(function(m){ for(var j=0;j<passi.length;j++) m.setColorAt(j,BIANCO); });  passi.forEach(function(p,j){ p.rotto=RM.grana(Math.floor(j/10),7)<.3; p.riva791=Math.hypot(p.x+117.4,p.z+7.4)<2.4; });      /* 25 novembre 2026: la cinta di riva ora parte dalla testata del ponte (prima 50 m più a valle): il tratto del 791 sono i suoi primi due passi */      // riva791: il tratto di mura sul Tevere presso ponte Sisto che la piena del dicembre 791 abbatte («usque ad pontem Antonini, ipsum evertens murum», Liber Pontificalis, Adriano I 95; ponte Sisto per Duchesne). Lunghezza indicativa; rifatto qui nel 795, anno ignoto. p.rotto: i tratti che Totila danneggia nel 546, circa un terzo come dice Procopio, a blocchi di 300 m
   /* Il cantiere. «Rome, which before had no walls, was now surrounded with them. This work was begun in the reign of Aurelianus, and was finished by Probus» (Zosimo I 49,
      letto il 22 novembre 2026 nella traduzione del 1814, tertullian.org). L'anno della fine non è scritto: nel modello il 280, a metà del regno di Probo (276-282); che il grosso
      fosse in piedi alla morte di Aureliano (275) è l'opinione corrente, non un dato. In che ordine salissero i tratti non si sa: qui a blocchi di circa 240 m, in ordine casuale.
      Dove il lavoro non è cominciato si vede il solo filare di fondazione lungo tutto il tracciato; dove è in corso, i ponteggi di legno. */
   passi.forEach(function(p,j){ p.turno=RM.grana(Math.floor(j/8),13); });
+  /* Il rialzo di Massenzio (1 dicembre 2026; prima era di Onorio, nel 401-403). Richmond, pp. 253-254: il lavoro «started on grandiose lines, which had soon to be modified»;
+     poche torri nuove e grandi, molte torri vecchie adattate, «Some of the towers thus received no alteration whatever», e dove restarono com'erano «the newly-heightened Wall
+     equalled them in height» (p. 250); Todd p. 53: molte torri lasciate com'erano, altre con una camera in più, lavoro non finito nel 312. Qui il muro sale a tratti di circa
+     180 m fra il 307 e la morte di Massenzio (ottobre 312), coi ponteggi, e alla tappa del 312 un tratto su cinque è ancora in cantiere; una torre su tre, a gruppi di tre,
+     resta all'altezza di Aureliano (pari al muro rialzato). Ordine dei tratti, quota delle torri non alzate e anni sono uno schema, detto in scheda. Il muro sul fiume non fu mai
+     alzato (Richmond p. 253, da Procopio): nel modello non c'è. */
+  passi.forEach(function(p,j){ p.turnoR=RM.grana(Math.floor(j/6),21); p.torreBassa=RM.grana(Math.floor(j/3),23)<.27;
+    p.fiume=RM.distFiume(p.x,p.z)<8.5; });      // .27 dà circa una torre su tre (a gruppi di tre la quota oscilla)
+  /* Il muro sul Tevere (1 dicembre 2026): Procopio lo dice basso e senza torri (Todd p. 44: «nessuna torre sul fronte del fiume»; l'elenco di Einsiedeln ne conta sedici, Todd
+     non le colloca), e Richmond (p. 253) scrive che non fu mai alzato. Prima qui aveva una torre ogni 30 m ed era rialzato come il resto: ora i circa 150 passi a meno di 85 m
+     dal centro del fiume (4,5 km di riva) restano all'altezza di Aureliano e senza torri. La soglia è nostra. */      // .27 dà circa una torre su tre (a gruppi di tre la quota oscilla)
   /* Le mura nei secoli (27 novembre 2026, l'utente: «Verifica anche se le mura crollano nel periodo in oggetto»). Fonti lette, in src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»:
      536: Belisario trova la cinta «fallen into ruin in many places» e la ripara, coi merli ad ala (Procopio, Guerra gotica I 14, 15).
      546-547: Totila «tore down the fortifications in many places so that about one third of the defences were destroyed» (III 22, 7: Platner e Ashby, Muri Aureliani, «this is an
        exaggeration»); Belisario richiude in venticinque giorni con pietre a secco e pali (III 24, 3-6). Il terzo resta, a blocchi di 300 m (p.rotto): dove, Procopio non lo dice.
-     708: Sisinnio fa cuocere la calce «pro restauratione murorum», ma muore dopo venti giorni (Liber Pontificalis, ed. Duchesne I, p. 388): nessun lavoro.
+       1 dicembre 2026: Richmond (pp. 41-42) nega il terzo: «not even one mile of the original Wall has been pulled down and rebuilt since Totila's day», il danno «was confined to
+       the face of the Wall»; Todd (p. 67): Totila cominciò a demolire ma «did not proceed far», e i rattoppi del 547 sono blocchi di pietra e marmo di recupero cacciati negli
+       squarci e, alle torri, appoggiati contro la faccia. Quindi nel modello i tratti di Totila restano in piedi, quasi a tutta altezza: senza merli, la faccia esterna squarciata
+       (più scura, un decimo più bassa); il rattoppo di Belisario è una toppa di pietre sulla faccia esterna, non più un muro nuovo. Il numero dei tratti resta quello di Procopio.
+     708: Sisinnio fa cuocere la calce «pro restauratione murorum», ma muore dopo venti giorni (Liber Pontificalis, ed. Duchesne I, p. 388): nessun lavoro. Riletto il 1 dicembre
+       2026: «Qui et calcarias pro restauratione murorum iussit dequoquere. Verumtamen repentina morte defunctus est»; Richmond (p. 43) lo conta fra i restauri, la vita no.
      715: Gregorio II «a portico sancti Laurenti inquoans, huius civitatis muros restaurare decreverat; et aliquam partem faciens» si ferma (Duchesne I, p. 396): qui dieci passi per parte
        da porta Tiburtina, dove comincia il portico di San Lorenzo; la lunghezza è una scelta.
      731-741: sotto Gregorio III «plurima pars murorum huius civitatis Romane restaurata est», e il papa paga la calce (Duchesne I, p. 420): qui sette danni su dieci.
      772-795: Adriano I trova «muros ... in ruinis positos et per loca plures turres usque ad terram eversas» e rifà «muros atque turres ... quae diruti erant et usque ad fundamenta
        destructi», «omnia in circuitu», con cento libbre d'oro (Duchesne I, pp. 501 e 513): qui il resto, fra il 776 e il 790 (gli anni dentro il pontificato sono una scelta).
-     847-849: Leone IV rifà le mura, «longo iam senio» (il testo dell'OCR è guasto), «sed et portas» (Duchesne II, p. 115): qui nel 848-849.
+     849: Leone IV rifà le mura «longo jam senio atque vetustate nimia fracti», le porte «novo cultu lignisque privalidis» (battenti nuovi di legno molto forte), e «quindecim ab
+       ipso solo turres, quas funditus dirutas per circuitum urbis reperit» (Liber Pontificalis, ed. Vignoli III, vita di Leone IV, cc. XXXVIII-XL; anno 849 nella nota di Vignoli):
+       qui nel 849. Fra l'800 e il 846 cadono circa quindici torri (una su venticinque), che Leone IV rifà. Due torri nuove sul Tevere presso porta Portuense, con la catena
+       fra loro: non disegnate (riserva).
      Che cosa cade fra un restauro e l'altro, e quando, le fonti non lo dicono: sono scelte nostre, prese dal posto (RM.grana), e piccole: merli caduti su un tratto su tre, torri
      a terra su una su dieci, tratti di cortina caduti fino alla fondazione su uno su trenta, prima di Adriano. Nessun tratto lungo cade. Ciò che i papi rifanno ha il colore del
      mattone di recupero, come gli acquedotti di Adriano I. */
@@ -222,13 +283,13 @@ var mura=(function(){
   passi[iTorto].piega=-.12; if(passi[iTorto+1]) passi[iTorto+1].piega=.12;      // sette gradi: quanto pendesse non è detto
   passi.forEach(function(p,j){
     function g(k){ return RM.grana(j,40+k); }
-    var greg2=Math.abs(j-iT)<=10?715.5+1.5*Math.abs(j-iT)/10:0, greg3=731.5+g(1)*9.4, adr=776+g(2)*14, leo=848+g(3)*1.4, bel=536.5+g(4)*.4;
+    var greg2=Math.abs(j-iT)<=10?715.5+1.5*Math.abs(j-iT)/10:0, greg3=731.5+g(1)*9.4, adr=776+g(2)*14, leo=849+g(3)*.9, bel=536.5+g(4)*.4;
     var rip=[greg2||(g(5)<.7?greg3:adr),adr,adr,leo].filter(function(a){ return a>0; });
     function quando(da){ var a=9999; [bel<da?9999:bel].concat(rip).forEach(function(r){ if(r>da&&r<a) a=r; }); return a; }      // il primo restauro dopo il danno
     var ev=[];
     if(g(6)<.25) ev.push({tipo:'merli',da:505+g(7)*30}); if(g(8)<.04) ev.push({tipo:'torre',da:510+g(9)*25});      // prima del 536: «fallen into ruin in many places»
     if(g(10)<.33) ev.push({tipo:'merli',da:560+g(11)*170}); if(g(12)<.1) ev.push({tipo:'torre',da:580+g(13)*190}); if(g(14)<.033) ev.push({tipo:'muro',da:600+g(15)*170});      // fra Belisario e Adriano
-    if(g(16)<.12) ev.push({tipo:'merli',da:796+g(17)*50}); if(g(18)<.03) ev.push({tipo:'torre',da:800+g(19)*46});      // prima di Leone IV: «longo iam senio»
+    if(g(16)<.12) ev.push({tipo:'merli',da:796+g(17)*50}); if(g(18)<.04) ev.push({tipo:'torre',da:800+g(19)*46});      // prima di Leone IV: «longo iam senio»; una su venticinque: circa le quindici torri «funditus dirutas» della vita (prima .03)
     ev.forEach(function(e){ e.a=e.da<536.5?bel:quando(e.da); });
     if(p.rotto) ev.push({tipo:'totila',da:546.5,a:547.25},{tipo:'toppa',da:547.25,a:quando(547.3)});      // la breccia di Totila e il rattoppo di Belisario, finché un papa non lo rifà
     p.ev=ev; p.rifatto=9999; ev.forEach(function(e){ if(e.a<9999&&e.a>600&&e.a<p.rifatto) p.rifatto=e.a; });      // il primo restauro di un papa: da lì il mattone di recupero
@@ -236,27 +297,35 @@ var mura=(function(){
   RM.muraPassi=passi;      // per le prove
   var S=new RM.Costruttore(); [-.42,-.14,.14,.42].forEach(function(x){ S.scatola(.014,1.14,.03,x,0,.3,P.tronco); }); [.3,.62,.94].forEach(function(y){ S.scatola(1,.02,.1,0,y,.27,P.tronco); });
   var ponteggi=istanze(S.geometria(),RM.matPietra(),passi.length); ponteggi.visible=false; ponteggi.receiveShadow=false;
-  /* Dicembre 791: il Tevere «portam quae dicitur Flamminea … a fundamenta evellens» (LP, Adriano I 94). Quando sia stata rifatta non è scritto: qui torna su nel 848, con le porte che Leone IV fa rifare («sed et portas»), ed è una scelta. */
+  /* Dicembre 791: la piena porta via i battenti di porta Flaminia (lettura nostra: si veda FORME); la porta resta in piedi. */
   /* 493 (24 novembre 2026, l'utente: «anche le mura restaurate da Teodorico vanno fatte vedere»). Anonimo Valesiano 66-67, citato nella tappa: «per la riparazione delle mura della città
-     si dessero ogni anno duecento libbre». Quale tratto si riparasse non è detto: qui, per ipotesi, i tre passi di cortina più vicini al teatro di Pompeo, lungo il Tevere, con il ponteggio,
-     solo nell'anno della tappa, così si vedono nella stessa inquadratura del teatro in restauro. */
-  var TEOD=(function(){ var d=passi.map(function(p,j){ return [Math.hypot(p.x+94.3,p.z+30.8),j]; }).sort(function(a,b){ return a[0]-b[0]; }); return d.slice(0,3).map(function(q){ return q[1]; }); })();
-  RM.muraTeodorico=TEOD.map(function(j){ return [passi[j].x,passi[j].z]; });      // per la regia del 493 (js/scene-tappe.js)
-  var ultima=-1, ultimoCant=-1, ultimo791=-1, ultimaFlam=-1, ultimoTeod=-1, ultimoPasso=-1;      // alla tappa del 791 la porta Flaminia è già a terra, come dicono testo e didascalia
+     si dessero ogni anno duecento libbre». 1 dicembre 2026: il posto c'è. Richmond (pp. 37-38): i bolli «REG D N THEODERICO BONO ROME» «have appeared in the sixth curtain east of
+     Porta Asinaria, and at Porta Flaminia», a gruppi, quindi «slight refacing where this was needed». Qui la sesta cortina a est di porta Asinaria (contando i passi interi dalla
+     porta verso est) e i due passi accanto a porta Flaminia, col ponteggio nell'anno della tappa (prima, per ipotesi, tre passi presso il teatro di Pompeo). */
+  var TEOD=(function(){ var L=[];
+    function porta(id){ return posti.filter(function(o){ return o.id===id; })[0]; }
+    function vicino(x,z,ok){ var b=-1, bd=1e9; passi.forEach(function(p,j){ var d=Math.hypot(p.x-x,p.z-z); if(ok(p)&&d<bd){ bd=d; b=j; } }); return b; }
+    var A=porta('portaasinaria'), F=porta('portaflaminia'), n=passi.length;
+    if(A){ var i0=vicino(A.x,A.z,function(p){ return p.taglio; }), s=passi[(i0+1)%n].x>passi[(i0-1+n)%n].x?1:-1, k=0, j=i0;
+      while(k<6&&Math.abs(j-i0)<40){ j=(j+s+n)%n; if(!passi[j].taglio) k++; } if(k===6) L.push(j); }
+    if(F){ var t=passi.map(function(p,j){ return [Math.hypot(p.x-F.x,p.z-F.z),j]; }).filter(function(q){ return !passi[q[1]].taglio; }).sort(function(a,b){ return a[0]-b[0]; }); t.slice(0,2).forEach(function(q){ L.push(q[1]); }); }
+    return L; })();
+  RM.muraTeodorico=TEOD.slice(0,1).map(function(j){ return [passi[j].x,passi[j].z]; });      // per la regia del 493 (js/scene-tappe.js): la cortina di porta Asinaria
+  var ultima=-1, ultimoCant=-1, ultimo791=-1, ultimoTeod=-1, ultimoPasso=-1;
   function zero(m,j){ d.scale.set(0,0,0); d.updateMatrix(); m.setMatrixAt(j,d.matrix); }
   return function(alt,anno,cant){
-    var r791=anno>=790.9&&anno<795?1:0, rialzo=alt>1.004&&alt<1.496, teod=anno>=492.6&&anno<494?1:0, porteSu=alt*Math.min(1,cant/.8);      // le porte salgono con la cinta; «rialzo»: i lavori di Onorio (401-403), con i ponteggi su tutta la cinta
-    var flamGiu=anno>=790.9&&anno<848?1:0;      // Leone IV fa rifare le mura «sed et portas» (Duchesne II, p. 115): che fra queste ci fosse porta Flaminia la fonte non lo dice; qui torna su nel 848
+    var r791=anno>=790.9&&anno<795?1:0, teod=anno>=492.6&&anno<494?1:0, porteSu=alt*Math.min(1,cant/.8);      // le porte salgono con la cinta
+    var qR=alt<=1?0:Math.min(1,(alt-1)/.5);      // quanto è avanti il rialzo di Massenzio (MURA_ALTE in js/dati.js: dal 307 alla fine del 312)
     var passo=anno>=500?Math.round(anno*8):0;      // dal 500 lo stato dei tratti cambia con gli anni (danni e restauri), un ottavo d'anno alla volta
     var PA=RM.patinaAnno, pAn=PA(anno); if(anno>400&&anno<500) passo=-Math.round(anno*4);      // fra il 400 e il 500 cambia solo la patina
-    if(Math.abs(alt-ultima)<.002 && Math.abs(cant-ultimoCant)<.002 && r791===ultimo791 && flamGiu===ultimaFlam && teod===ultimoTeod && passo===ultimoPasso) return; ultima=alt; ultimoCant=cant; ultimo791=r791; ultimaFlam=flamGiu; ultimoTeod=teod; ultimoPasso=passo;
-    /* le porte: si vede la fase dell'anno; quelle di Aureliano salgono col cantiere e col rialzo, quelle rifatte da Onorio (402) sono già alte 1,5 volte */
+    if(Math.abs(alt-ultima)<.002 && Math.abs(cant-ultimoCant)<.002 && r791===ultimo791 && teod===ultimoTeod && passo===ultimoPasso) return; ultima=alt; ultimoCant=cant; ultimo791=r791; ultimoTeod=teod; ultimoPasso=passo;
+    /* le porte: si vede la fase dell'anno; quelle di Aureliano salgono col cantiere e col rialzo, quelle dal 309 in poi sono già alte 1,5 volte */
     posti.forEach(function(o){ o.vis=false;
       o.fasi.forEach(function(f){
-        var su=anno>=f.da&&anno<f.a, sy=f.da<400?porteSu:Math.min(1,porteSu/1.5);      // porta Flaminia dal 790,9 al 848 ha una fase sua: le macerie e il varco (FORME)
+        var su=anno>=f.da&&anno<f.a, sy=f.da<300?porteSu:Math.min(1,porteSu/1.5);
         f.m.visible=su&&sy>.01; if(!f.m.visible) return; o.vis=sy>.5;
         d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ang,0); d.scale.set(1,sy,1); d.updateMatrix(); f.m.setMatrixAt(0,d.matrix); f.m.instanceMatrix.needsUpdate=true;
-        f.pat.array[0]=o.flaminia&&anno>=848?pAn-PA(848):pAn; f.pat.needsUpdate=true;      // porta Flaminia rifatta nel 848 (si veda flamGiu); le altre invecchiano dal 271 (la patina comincia dopo il 400)
+        f.pat.array[0]=pAn; f.pat.needsUpdate=true;      // le porte invecchiano dal 271 (la patina comincia dopo il 400); 1 dicembre 2026: porta Flaminia non è più rifatta nel 848
       });
     });
     var cantPapi=false, paliSu=false, ala=anno>=536.9;
@@ -267,25 +336,29 @@ var mura=(function(){
       var senzaMerli=false, torreGiu=false, muroGiu=false, breccia=0, toppa=false, lavori=false;
       p.ev.forEach(function(e){ if(anno>=e.da&&anno<e.a){ if(e.tipo==='merli') senzaMerli=true; else if(e.tipo==='torre') torreGiu=true; else if(e.tipo==='muro') muroGiu=true; else if(e.tipo==='totila') breccia=RM.sfuma(e.da,e.da+.25,anno); else if(e.tipo==='toppa') toppa=true; }
         if(e.a>600&&e.a<9999&&anno>=e.a-.9&&anno<e.a&&anno>=e.da) lavori=true; });      // il ponteggio del papa nell'anno prima della fine del restauro
-      var y=p.y, h=Math.max(alt*c,.0001), sy=h*(1-.75*breccia)*(muroGiu?.25:1)*(p.riva791&&r791?.12:1), piega=anno>=536.9&&p.piega?p.piega:0;
-      d.position.set(p.x,y,p.z); d.rotation.set(piega,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix();
-      if(toppa){ toppe.setMatrixAt(j,d.matrix); zero(tratti,j); d.rotation.set(piega,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix(); } else { tratti.setMatrixAt(j,d.matrix); zero(toppe,j); d.rotation.set(piega,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix(); }
+      var rR=p.fiume||qR<=0?0:qR>=1?1:Math.max(0,Math.min(1,(qR-p.turnoR*.6)/.4)), altP=alt<=1?alt:1+.5*rR, rialzoP=rR>0&&rR<1;      // il rialzo di Massenzio, tratto per tratto; il muro sul fiume non sale
+      var giu=(1-.1*breccia)*(muroGiu?.25:1)*(p.riva791&&r791?.12:1);      // Totila: un decimo più basso (la cresta e i merli), non più tre quarti (1 dicembre 2026)
+      var y=p.y, h=Math.max(altP*c,.0001), sy=h*giu, piega=anno>=536.9&&p.piega?p.piega:0;
+      var hT=p.torreBassa?Math.max(Math.min(altP,1)*c,.0001):h, syT=hT*giu;      // una torre su tre resta all'altezza di Aureliano
+      d.position.set(p.x,y,p.z); d.rotation.set(piega,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix(); tratti.setMatrixAt(j,d.matrix);
+      if(toppa){ d.position.set(p.x-Math.sin(p.ang)*.17,y,p.z-Math.cos(p.ang)*.17); d.scale.set((p.len/Math.cos(p.pend))*.62,sy*.8,.32); d.updateMatrix(); toppe.setMatrixAt(j,d.matrix);      // il rattoppo di Belisario: una toppa di pietre sulla faccia esterna, larga sei decimi del tratto (schema)
+        d.position.set(p.x,y,p.z); d.scale.set(p.len/Math.cos(p.pend)+.05,sy,1); d.updateMatrix(); } else zero(toppe,j);
       var mSu=!(senzaMerli||muroGiu||toppa||breccia>.02||(p.riva791&&r791));
       if(mSu){ (ala?merliA:merliP).setMatrixAt(j,d.matrix); zero(ala?merliP:merliA,j); } else { zero(merliA,j); zero(merliP,j); }
       if(toppa&&anno<553){ paliSu=true; d.rotation.set(0,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend),1,1); d.updateMatrix(); pali.setMatrixAt(j,d.matrix); } else zero(pali,j);      // i pali di Belisario: quando li si tolse non è scritto, qui con la fine della guerra
-      d.position.set(p.x-Math.cos(p.ang)*p.len/2,p.yt,p.z+Math.sin(p.ang)*p.len/2); d.rotation.set(0,p.ang,0,'YZX'); d.scale.set(1,torreGiu?h*.12:sy,1); d.updateMatrix(); torri.setMatrixAt(j,d.matrix);      // una torre a ogni passo; a terra resta il moncone
+      d.position.set(p.x-Math.cos(p.ang)*p.len/2,p.yt,p.z+Math.sin(p.ang)*p.len/2); d.rotation.set(0,p.ang,0,'YZX'); d.scale.set(1,torreGiu?hT*.12:syT,1); d.updateMatrix(); torri.setMatrixAt(j,d.matrix);      // una torre a ogni passo; a terra resta il moncone
       d.rotation.order='XYZ';
-      tinta.copy(anno>=p.rifatto?RICUPERO:p.mattone); if(toppa) tinta.multiply(PIETRA);
+      tinta.copy(anno>=p.rifatto?RICUPERO:p.mattone); if(breccia>0&&!toppa) tinta.multiplyScalar(1-.28*breccia);      // la faccia squarciata da Totila: il nucleo di calcestruzzo, più scuro del paramento (schema)
       tratti.setColorAt(j,tinta); torri.setColorAt(j,tinta); merliA.setColorAt(j,tinta); merliP.setColorAt(j,tinta); toppe.setColorAt(j,BIANCO);
-      var rf=TEOD.indexOf(j)>=0&&anno>=493.5?493.5:0; p.ev.forEach(function(e){ if(e.a>530&&e.a<9999&&e.tipo!=='totila'&&anno>=e.a&&e.a>rf) rf=e.a; }); patI.array[j]=rf?pAn-PA(rf):pAn;      // patina: dall'ultimo restauro (Teodorico per ipotesi, Belisario nel 536, i papi); la fine della breccia di Totila non è un restauro: il rattoppo è di pietre vecchie
-      var suPonteggio=rialzo||(c>.1&&c<1)||(teod&&TEOD.indexOf(j)>=0)||lavori;
-      if(lavori) cantPapi=true;
-      if(suPonteggio){ d.position.set(p.x,y,p.z); d.rotation.set(0,p.ang,p.pend); d.scale.set(p.len/Math.cos(p.pend),alt*Math.min(1,c+.2),1); } else d.scale.set(0,0,0);      // ponteggio sui tratti che stanno salendo, un poco più alto del muro
+      var rf=TEOD.indexOf(j)>=0&&anno>=493.5?493.5:0; p.ev.forEach(function(e){ if(e.a>530&&e.a<9999&&e.tipo!=='totila'&&anno>=e.a&&e.a>rf) rf=e.a; }); patI.array[j]=rf?pAn-PA(rf):pAn;      // patina: dall'ultimo restauro (Teodorico dove stanno i suoi bolli, Belisario nel 536, i papi); la fine della breccia di Totila non è un restauro: il rattoppo è di pietre vecchie
+      var suPonteggio=rialzoP||(c>.1&&c<1)||(teod&&TEOD.indexOf(j)>=0)||lavori;
+      if(lavori||rialzoP) cantPapi=true;
+      if(suPonteggio){ d.position.set(p.x,y,p.z); d.rotation.set(0,p.ang,p.pend); d.scale.set(p.len/Math.cos(p.pend),(rialzoP?1.5:altP)*Math.min(1,c+.2),1); } else d.scale.set(0,0,0);      // ponteggio sui tratti che stanno salendo, un poco più alto del muro
       d.updateMatrix(); ponteggi.setMatrixAt(j,d.matrix);
       if(p.taglio){ zero(tratti,j); zero(merliA,j); zero(merliP,j); zero(toppe,j); zero(pali,j); zero(ponteggi,j); }      // il passo che attraversa una porta: il muro accanto lo porta la porta (più sopra)
-      if(p.senzaTorre) zero(torri,j);
+      if(p.senzaTorre||p.fiume) zero(torri,j);      // nessuna torre sul muro del Tevere (si veda p.fiume)
     });
-    var inCantiere=(cant>0&&cant<1)||rialzo||teod||cantPapi;
+    var inCantiere=(cant>0&&cant<1)||teod||cantPapi;
     [tratti,torri,merliP,merliA,toppe,pali,ponteggi].forEach(function(m){ m.instanceMatrix.needsUpdate=true; });
     [tratti,torri,merliP,merliA,toppe].forEach(function(m){ m.instanceColor.needsUpdate=true; }); patI.needsUpdate=true;
     ponteggi.visible=inCantiere; pali.visible=paliSu;

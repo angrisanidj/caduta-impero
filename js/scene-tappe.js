@@ -897,10 +897,10 @@ var teatro493=(function(){
      dove fosse non è detto, qui il più vicino al teatro), il Colosseo con la caccia agli orsi (i giochi più sotto) */
   var VT=mira(X0-1,Z0+2,[C0[0]-15,H(X0,Z0)+11,C0[1]+17]);
   var MT=RM.muraTeodorico||[[-118,-38]], mx=0, mz=0; MT.forEach(function(q){ mx+=q[0]/MT.length; mz+=q[1]/MT.length; });
-  var VM=mira(mx,mz,[mx-12,H(mx,mz)+9,mz+4]);      // da sopra il Tevere: davanti il muro col ponteggio, dietro la città
+  var vl=Math.hypot(mx,mz)||1, vx=-mx/vl, vz=-mz/vl, VM=mira(mx,mz,[mx+vx*6-vz*2,H(mx,mz)+3.5,mz+vz*6+vx*2]);      // dalla città, a 60 m: il muro col ponteggio dentro, dietro la campagna (1 dicembre 2026: il tratto ora è quello dei bolli di Teodorico presso porta Asinaria, js/mura.js; prima stava sul Tevere e la camera guardava da sopra il fiume)
   var VK=mira(57,26,[67,H(57,26)+10.5,41]);
   var o=sequenza({fine:15, attesa:1.8, disegna:function(){}, visibile:function(){ return g.visible; },
-    righe:[[0,'1 · Il teatro di Pompeo si restaura'],[5,'2 · Si riparano le mura (il tratto è un’ipotesi)'],[10,'3 · Al Colosseo, la caccia agli orsi']],
+    righe:[[0,'1 · Il teatro di Pompeo si restaura'],[5,'2 · Si riparano le mura: qui, presso porta Asinaria, stanno i mattoni col suo nome (Richmond)'],[10,'3 · Al Colosseo, la caccia agli orsi']],
     azioni:[[5,function(){ var v=inquadra(VM); RM.volaA(v.t,v.c,2.2); }],[10,function(){ var v=inquadra(VK); RM.volaA(v.t,v.c,2.4); }]]});
   return {g:g, da:492.6, a:494, vista:VT, seq:o};
 })();

@@ -3136,7 +3136,8 @@ RM.strozzature.push([-22,-37,3,.45]);      // 28 novembre 2026: la via Lata comi
       if(!best||d<best.d) best={d:d,x:x,z:z,ang:Math.atan2(-dz,dx),lato:j}; }
     if(best) posti.push({x:best.x, z:best.z, ang:best.ang, lato:best.lato, senzaStrada:true}); });
   /* nome e mezza larghezza della strada nel fornice (unità di 10 m): [x, z del punto, id, nome, mezza larghezza o 0 se non c'è strada] */
-  var NOMI=[[-77.2,-211.3,'portaflaminia','Porta Flaminia',.45],[134.4,211.2,'portaappia','Porta Appia',.26],[-32.1,175.7,'portaostiense','Porta Ostiense',.24],
+  var NOMI=[[-77.2,-211.3,'portaflaminia','Porta Flaminia',.22],      // 1 dicembre 2026: Flaminia .22 (prima .45): dal 402 un fornice solo di circa 4 m (Todd p. 61), come all'Appia
+[134.4,211.2,'portaappia','Porta Appia',.26],[-32.1,175.7,'portaostiense','Porta Ostiense',.24],
     [-198,45.5,'portaaurelia','Porta Aurelia',.19],[207.7,-55.3,'portatiburtina','Porta Tiburtina',.23],[248.8,9.7,'portaprenestina','Porta Prenestina',.6],
     [139.4,-178.7,'portanomentana','Porta Nomentana',.19],[-155.7,-97.8,'portasanpietro','Porta di San Pietro',.19],[141.9,179.1,'portalatina','Porta Latina',.19],
     [-94.3,95.9,'portaportuense','Porta Portuense',.45],[-145.8,3,'portasettimiana','Porta Settimiana',.16],[106.2,-202.7,'portasalaria','Porta Salaria',.19],
