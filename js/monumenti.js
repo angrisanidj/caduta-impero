@@ -3203,8 +3203,12 @@ var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta
    Non c'è il punto degli horti Acilii: abbassare il pendio lì farebbe una buca di 60 m nel fianco del Pincio; era l'emiciclo posato a metà sul pendio, e dal 29 novembre 2026 sta sul pianoro (horti()). Se un monumento cambia quota o pianta,
    questi numeri vanno rifatti con la prova */
 var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16], testaccio:[-89.5,-75.3,171.2,197.4,.03], castrapretorio:[177.3,190.5,-176.2,-159.0,7.69],      // tito 3,7 m; venere 3,1; testaccio 2,3; castra 1,8
-  argentina:[-73.2,-69.0,-36.3,-28.1,1.57], iseo:[-48.2,-47.0,-73.2,-68.0,2.18], saepta:[-60.1,-55.9,-73.1,-51.9,1.99], sessoriano:[267.3,293.5,45.9,55.1,6.05], hortisallustiani:[71.5,79.7,-161.5,-154.3,9.21], castrapretoriorasa:[159.4,160.6,-162.2,-161.0,8.54]};      // castra rasi (dal 313) 0,6; argentina 1,6; iseo 0,8; saepta 1,6; circo Variano 1,6; horti Sallustiani 1,3
+  argentina:[-73.2,-69.0,-36.3,-28.1,1.57], iseo:[-48.2,-47.0,-73.2,-68.0,2.18], saepta:[-60.1,-55.9,-73.1,-51.9,1.99], hortisallustiani:[71.5,79.7,-161.5,-154.3,9.21], castrapretoriorasa:[159.4,160.6,-162.2,-161.0,8.54]};      // castra rasi (dal 313) 0,6; argentina 1,6; iseo 0,8; saepta 1,6; circo Variano 1,6; horti Sallustiani 1,3
 Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFermi||(RM.pianiFermi=[])).push([(r[0]+r[1])/2,(r[2]+r[3])/2,1,0,(r[1]-r[0])/2,(r[3]-r[2])/2,r[4]]); });
+/* Circo Variano (4 dicembre 2026; l'utente, con una cattura: «un circo semi interrato?»). Il rettangolo di FERMI_MONDO era quello del 28 novembre mattina, diritto e sul posto vecchio:
+   lo stesso giorno il circo è stato spostato e girato (VARIANO), e il rettangolo ne copriva solo un pezzo. Ora è girato col circo e lo copre tutto (35 x 13 unità); la pista sta a
+   6,04 (raggi verticali su 385 punti: il suolo usciva di 1-3 cm in 34), il piano 40 cm sotto. Se il circo cambia posto o quota, va rifatto */
+(RM.pianiFermi||(RM.pianiFermi=[])).push([VARIANO.x,VARIANO.z,Math.cos(VARIANO.ry),Math.sin(VARIANO.ry),17.5,6.5,6.00]);
 /* (FERMI_TAB, ultima riga) ottavia 2; piazza del Pantheon 0,5: qui il suolo scende 60 cm sotto il piano del Pantheon, perché il lastricato della piazza sta 30 cm sotto quel piano e il suolo lo copriva (raggi verticali: a meno di 2 mm in cinque punti) */
 M.forEach(function(o){
   var h=PENDIO[o.id]?null:RM.hGrezza(o.x,o.z)-.05; o.quota=h;
