@@ -1013,3 +1013,49 @@ Nel modello (`RM.vicoli` in `js/citta.js`, shader delle strade e del suolo in `j
 - **Schema**: il degrado. Fra case lasciate il vicolo diventa subito una traccia di terra (nessuno lo tiene: Digesto 43, 10, 3, già annotato), e sparisce col degrado delle vie (`RM.statoVie`). Negli anni tardi, accanto alle case abitate, resta circa metà dei vicoli come sentiero di terra battuta (Peresso parla di strade strette e sinuose: il posto e il numero sono schema).
 
 Non letti: le voci di Platner e Ashby «Vicus» e «Angiportus» (non trovate); Festo, Varrone, *De lingua Latina* V 145 sull'angiportus (non cercati); studi moderni sulle larghezze delle vie misurate negli scavi di Roma e di Ostia; la tavola della Forma Urbis marmorea con i vicoli disegnati.
+
+## Le case, riviste sulle fonti e sulle fotografie (3 dicembre 2026)
+
+Richieste dell'utente: «rivedi le case per renderle più diverse, simili a quelle che effettivamente c'erano a Roma nell'epoca (sia insulae sia grandi case patrizie)» e «il colore del terreno in città è realistico?». Testi e immagini scaricati e guardati il 3 dicembre 2026 (ostia-antica.org, il sito di Jan Theo Bakker; LacusCurtius; Wikimedia Commons). Le schede di Ostia sono in inglese: le frasi sono citate come stanno.
+
+Testi letti:
+- **Caseggiato di Diana, Ostia I, III, 3-4** (scheda di J. T. Bakker, `regio1/3/3-3.htm`): caseggiato di mattoni gialli, «yellow opus latericium», verso il 150 d.C.; botteghe con retrobottega lungo le vie; «Above the entrances to the shops are mezzanine-windows»; un cortile interno con la cisterna; «The facade of the first floor was decorated by a narrow balcony»; i muri del pianterreno spessi «0.90 - 1.00, pointing to a considerable number of floors»; una scala di travertino che sale dalla strada. Il disegno ricostruttivo di Gismondi (in Calza 1923) è moderno: quattro piani, botteghe ad arco, finestrelle del mezzanino, balcone, tetto basso di tegole.
+- **Caseggiato degli Aurighi, Ostia III, X, 1** (`regio3/10/10-1.htm`): le stanze stanno attorno al «courtyard 11, surrounded by high arches»; un doppio portico a sud; scale verso gli appartamenti di sopra; verso il 140 d.C.; «The south facade too must have been covered entirely by plaster».
+- **Domus di Giove e Ganimede, Ostia I, IV, 2** (`regio1/4/4-2.htm`), dove si parla della Casa dei Dipinti accanto: età di Adriano, una domus e due appartamenti a *medianum* «arranged in an L-shape around a garden».
+- **Domus di Amore e Psiche, Ostia I, XIV, 5** (`regio1/14/14-5.htm`): tardoantica (opera listata, secondo quarto del IV secolo), dietro una fila di botteghe; vestibolo, sala principale alta due piani, piccolo giardino con colonne e archi, ninfeo monumentale a nicchie.
+- **Domus della Fortuna Annonaria, Ostia V, II, 8** (`regio5/2/2-8.htm` e la pianta assonometrica `2-8_12.gif`): ingresso con due colonne e timpano; cortile con portico su tre lati (colonne di travertino), giardino, vasca e pozzo; una sala con abside, «apse may have been a stibadium, a semicircular dining couch»; ninfeo a nicchie; «remodelling on a large scale during the first quarter of the fourth century».
+- **Smith, *Dictionary of Greek and Roman Antiquities*, «Taberna»** (LacusCurtius, `SMIGRA*/Taberna.html`): le botteghe erano per lo più parte di una casa grande, date in affitto dal proprietario; l'editto di Domiziano (Marziale VII 61) le costrinse dentro il filo delle case.
+- **Smith, «Maenianum»** (`SMIGRA*/Maenianum.html`): i balconi in genere si chiamano *maeniana*; le leggi li regolavano.
+- **Ammiano Marcellino XXVII 9, 10** (latino e traduzione di J. C. Rolfe su LacusCurtius): il prefetto della città Pretestato, nel 367-368, «Maeniana sustulit omnia, fabricari Romae priscis quoque vetita legibus»; Rolfe: «He removed all the balconies, which ancient laws also had forbidden to be built at Rome». Nel modello: dal 368 nessun balcone (prima restavano finché la casa era abitata).
+- Già annotati più sopra e non riletti: Vitruvio II 8 (graticcio, mattone), Tacito, *Annali* XV 43 (case con muri propri, altezze limitate, portici), Erodiano VII 12 (balconi di legno nel 238), Smith, «Domus» (atrio, compluvio, tablino, peristilio).
+
+Immagini guardate (restano fuori dalla pagina; servono al foglio di confronto):
+- «Insula dell'Ara Coeli 01.jpg», Hugo DK, CC BY 4.0, Wikimedia Commons: mattone, botteghe con architravi di mattone e piattabande, piani alti con file di finestre.
+- «Ostia, House of Diana (II) (4688458160).jpg», ISAW, CC BY 2.0: facciata di mattone, porte delle botteghe con archi di scarico e soglie di travertino, finestrelle del mezzanino, mensole in alto.
+- «Multistory Buildings in Ostia Antica, northern section.jpg», Ethan Doyle White, CC BY-SA 4.0: due piani di mattone su una via lastricata, archi di scarico sopra le botteghe, una fila di mensole di mattone per un balcone.
+- «Via Biberatica Mercati Traianei Roma.jpg», AlMare, CC BY-SA 3.0: mattone, stipiti di travertino, archi di scarico, finestre piccole, cornice su mensole.
+- «Forma Urbis-Cypta Balbi.JPG», Ursus, CC BY-SA 3.0, e «Forma Urbis Romae - Macellum Liviae.png», Lanciani, pubblico dominio: nella pianta marmorea le botteghe stanno in file fitte, un vano accanto all'altro, e i blocchi arrivano fino alla via.
+- Da ostia-antica.org (diritti del sito): la pianta del Caseggiato di Diana (`i_3-3_20.jpg`, isolato a corte con le botteghe sulla via), la ricostruzione di Gismondi (`i_3-3_18.jpg`), il cortile (`i_3-3_15.jpg`, muri di mattone con archi di scarico), l'assonometria della Fortuna Annonaria (`i_2-8_12.gif`).
+
+Per chi disegna le case:
+
+| Tratto | Fonte o immagine | Nel modello | Certezza |
+|---|---|---|---|
+| Pianta: isolato pieno fino alla via, vicoli stretti fra i blocchi | pianta marmorea (Crypta Balbi, Macellum Liviae); Ostia, Diana | le insulae dentro le mura si allargano verso i bordi del lotto: nei quartieri fitti restano 3-5 m verso il vicino, ai margini 10-13 m | probabile per la pianta, schema per le misure |
+| Pianta: blocco a corte | Diana (cortile con cisterna), Aurighi (cortile con archi alti) | forma 1, come prima | certo che esistessero; schema quale lotto |
+| Pianta: L attorno a un giardino | Casa dei Dipinti | forma 6, nuova: due ali di quattro piani e un cortile chiuso da un muro basso | certo che esistesse; schema le misure e quale lotto |
+| Pianta: domus grande | Vitruvio VI 3-4, Smith, Fortuna Annonaria | forma 7, nuova: atrio, corpo del tablino, peristilio largo con 24 colonne, giardino e vasca lunga | probabile; schema numero delle colonne e misure |
+| Aula absidata della domus tarda | Fortuna Annonaria, Amore e Psiche (IV secolo) | NON disegnata | certo che esistesse; manca nel modello |
+| Altezza e piani | Diana (muri spessi, «considerable number of floors»), Gismondi (quattro piani), limite di Traiano | come prima: fino a 70 piedi, 3-6 piani | probabile |
+| Botteghe e mezzanino | Diana, Ara Coeli, via Biberatica, caseggiati di Ostia | nella trama dei muri, con la piattabanda di mattoni (prima un architrave di legno) e la soglia di travertino; gli archi di scarico non sono disegnati | certo |
+| Finestre | Ara Coeli, Ostia | come prima, file di finestre nella trama | certo |
+| Balconi | Diana (balcone al primo piano), mensole a Ostia; Ammiano XXVII 9, 10 | su mensole, al primo solaio, solo fino al 367 | certo che ci fossero e che Pretestato li togliesse; schema quali case |
+| Cortile | Diana, Aurighi | lastricato chiaro (forma 1 e 6) | probabile |
+| Tetto | Gismondi, tegole trovate ovunque | coppi a falde basse, come prima | probabile; le terrazze non sono disegnate (nessuna immagine guardata le mostra a Roma) |
+| Materiale e colore | Diana («yellow opus latericium»), Aurighi («covered entirely by plaster») | intonaco e, in parte, mattone a vista, come prima | probabile; schema la quota |
+| Come si toccano | Tacito XV 43 (muri propri, niente muri in comune dopo il 64); Smith, «Servitutes» | due case vicine non si toccano mai: resta almeno un vicolo di 2,5 m | probabile |
+| Suolo fra le case | nessuna fonte letta | battuto grigio-bruno su tutto l'abitato fino al VI secolo; dal 560 al 760 si torna alla regola di prima | schema |
+
+Schema, detto nel piede: quale forma tocchi a quale lotto; quanto un caseggiato riempia il lotto; le misure delle due forme nuove; il colore del suolo battuto.
+
+Non letti: la pagina delle Case a Giardino di Ostia (il file non si è aperto); la scheda propria della Casa dei Dipinti (letta solo la riga nella pagina accanto); le voci dello Smith «Insula» e «Ambitus» (non esistono con i nomi provati); Festo su *ambitus*; le pagine della Sovrintendenza sulle case del Celio (Case Romane di Santi Giovanni e Paolo) e sulle domus tarde di Roma; Packer, *The Insulae of Imperial Ostia* (1971); Guidobaldi sulle domus tardoantiche di Roma; studi sulle aule absidate.

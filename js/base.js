@@ -415,9 +415,16 @@ var VESTE_SUOLO_A=['vec4 mcA=vec4(0.5); vec4 mcB=vec4(0.5); float hoV=0.0;',
    a chiazze: il tono dei cortili e dei passaggi fra i caseggiati, non della campagna. Si spegne con le case: dove sono lasciate torna la terra e poi l'erba; negli anni tardi
    (uTardo, dal 560 al 760) resta un quinto, perché le case nuove stanno fra orti e campi. Il colore è schema
    (nessuna fonte letta descrive il suolo fra le case). Una lettura di trama in più per pixel; vale anche a «bassa», che non ha i vicoli. */
-var VESTE_SUOLO_V=['{ vec4 svS=texture2D(tStatoV,(vXZ-uBoxV.xy)*uBoxV.zw);',
-  '  citV=smoothstep(0.18,0.7,svS.a)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x*(1.0-0.8*uTardo);',
-  '  vec3 btS=vec3(0.172,0.154,0.128)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',
+/* 3 dicembre 2026, sera (l'utente: «il colore del terreno in città è realistico?»): il battuto copriva solo dove le case attorno erano molte, e fra i lotti vuoti, vicino alle mura
+   e ai margini dei quartieri tornava la terra gialla di sabbia. Ora fino al 560 vale su tutto l'abitato: la quantità di case si legge anche a 65 m nei quattro versi (aL), la soglia è
+   più bassa, e vicino alle mura non sfuma più per 260 m ma per 65; fuori porta solo dove ci sono case. Restano chiari solo gli spazi aperti veri (horti, campi, aree dei monumenti),
+   lontani dalle case. Dal 560 al 760 (uTardo) si torna alla regola di prima, e dal 760 il suolo è identico a prima. Schema: nessuna fonte letta descrive il suolo fra le case. */
+var VESTE_SUOLO_V=['{ vec2 pS=(vXZ-uBoxV.xy)*uBoxV.zw; vec2 dS=vec2(1.3/136.0,1.3/164.0); vec4 svS=texture2D(tStatoV,pS);',
+  '  float citN=0.0; if(uTardo<0.999){',      // dal 760 il ramo si salta: le quattro letture in più non costano nulla negli anni tardi
+  '    float aL=0.4*svS.a+0.15*(texture2D(tStatoV,pS+vec2(dS.x,0.0)).a+texture2D(tStatoV,pS-vec2(dS.x,0.0)).a+texture2D(tStatoV,pS+vec2(0.0,dS.y)).a+texture2D(tStatoV,pS-vec2(0.0,dS.y)).a);',
+  '    citN=smoothstep(0.04,0.28,aL)*(1.0-smoothstep(0.3,0.8,svS.r))*smoothstep(0.0,0.25,vUrb.x)*(1.0-hoV)*(1.0-uTardo); }',
+  '  citV=max(smoothstep(0.18,0.7,svS.a)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x,citN)*(1.0-0.8*uTardo);',
+  '  vec3 btS=mix(vec3(0.172,0.154,0.128),vec3(0.128,0.118,0.104),1.0-uTardo)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',      // fino al 560 un poco più scuro e meno giallo (polvere e battuto calpestato); dal 760 il colore di prima
   '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88); }'].join(String.fromCharCode(10));
 var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(hc*9.0); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',
   '    diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(1.0),rc,0.75)*(0.92+0.16*mcB.g),camp); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.18*camp);',      // un poco meno saturi: con la curva della passata finale la scacchiera dei campi da lontano gridava

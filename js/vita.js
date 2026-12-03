@@ -685,8 +685,8 @@ function muoviGente(dt){
       if(pos[o+1]>-50 && (d3=lontano(o,j))===0) continue;      // lontano: si muove un fotogramma su tre
       s=giro[j]=(giro[j]+passo[j]*dtm*(d3||1)+4)%4;
       if(b.vv<0 || (q%2===1 && b.vicoli)){                                                 // nei vicoli, attorno all'isolato
-        ca=Math.cos(b.ry); sa=Math.sin(b.ry); lato=s|0; f=s-lato; hs=b.w/2+.45;
-        if(lato===0){ lx=-hs+2*hs*f; lz=hs; } else if(lato===1){ lx=hs; lz=hs-2*hs*f; } else if(lato===2){ lx=hs-2*hs*f; lz=-hs; } else { lx=-hs; lz=-hs+2*hs*f; }
+        ca=Math.cos(b.ry); sa=Math.sin(b.ry); lato=s|0; f=s-lato; var mV=Math.min(.45,.5*(b.vuoto||1)); hs=b.w/2+mV; var hz=b.d/2+mV;      // a metà del vicolo verso il vicino (3 dicembre 2026: nei quartieri fitti fra due case restano 3-5 m)
+        if(lato===0){ lx=-hs+2*hs*f; lz=hz; } else if(lato===1){ lx=hs; lz=hz-2*hz*f; } else if(lato===2){ lx=hs-2*hs*f; lz=-hz; } else { lx=-hs; lz=-hz+2*hz*f; }
         pos[o]=b.x+lx*ca+lz*sa; pos[o+1]=b.y+.16; piedi[j]=b.y; pos[o+2]=b.z-lx*sa+lz*ca;
       } else {
         vp=vie[b.vv]; tt=b.vi+(3+2*q+(q>1?3:0))*(Math.abs(s-2)-1);                                 // avanti e indietro lungo la via di casa, per una sessantina di metri
@@ -821,7 +821,8 @@ var forni=[];
 });
 for(i=0;i<130+130*4+3*16+forni.length*8;i++) rnd();      // i numeri a caso che il fumo di prima prendeva da rnd: consumati lo stesso, così le barche (che vengono dopo) restano dove erano
 isolati.forEach(function(b){ var g=RM.grana(Math.round(b.x*3.7)+101,Math.round(b.z*2.9)-77), p=.06*(b.tipo<3?.5+.5*b.alt:b.tipo===3?.7:.55)*(1+1.4*(b.sub||0));      // case: fuochi di cucina
-  if(g<p) FONTI.push({x:b.x,y:b.y+b.alt,z:b.z,b:b,n:22,alto:7+4*(g/p),larg:.3+.08*(g/p),forza:.8,q:g/p}); });      // 27 novembre 2026: un filo largo tre metri alla bocca, non più sbuffi di tredici-sedici metri
+  var fx=b.x, fz=b.z; if(b.fm===6){ var cL=Math.cos(b.ry), sL=Math.sin(b.ry), lx=-.27*b.w, lz=-.27*b.d; fx=b.x+lx*cL+lz*sL; fz=b.z-lx*sL+lz*cL; }      // l'insula a L (js/citta.js, 3 dicembre 2026): il fumo esce dal colmo dell'ala, non sopra il cortile
+  if(g<p) FONTI.push({x:fx,y:b.y+b.alt,z:fz,b:b,n:22,alto:7+4*(g/p),larg:.3+.08*(g/p),forza:.8,q:g/p}); });      // 27 novembre 2026: un filo largo tre metri alla bocca, non più sbuffi di tredici-sedici metri
 PISTRINA.forEach(function(np,r){ var c=isolati.filter(function(b){ return b.reg===r && b.tipo<3; }).map(function(b){ return [RM.grana(Math.round(b.x*5.9)-31,Math.round(b.z*4.3)+53),b]; }).sort(function(a,b){ return a[0]-b[0]; }), quanti=Math.round(np/4);
   for(var k=0;k<Math.min(c.length,quanti);k++){ var b=c[k][1]; FONTI.push({x:b.x+.8,y:b.y+b.alt,z:b.z-.6,b:b,n:16,alto:11,larg:.42,forza:.85,q:k/quanti,forno:1}); } });      // forni del pane
 ['caracalla','diocleziano','traiano','tito','termecostantino','termenerone','termeagrippa'].forEach(function(id,k){ var m=(RM.MONUMENTI||[]).filter(function(o){ return o.id===id; })[0]; if(!m||m.x==null) return;
@@ -1138,7 +1139,7 @@ RM.barcheProva={ lista:function(){ return dati.map(function(b){ return {i:b.i, x
    in uso gli acquedotti: fino al 537, quando i Goti li tagliano (Procopio V 19); poi le vasche restano asciutte, col fondo di terra. Dal 776 il modello rimette in uso
    gli acquedotti (i restauri di Adriano I, Liber Pontificalis): l'acqua torna solo nelle vasche accanto a una casa abitata (schema). Circa 4.000 triangoli in tutto. */
 var LACUS=[81,65,65,71,74,73,76,120,120,90,20,80,89,180], vasche=[];
-LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r && b.dentro && !b.via; }).map(function(b){ return [RM.grana(Math.round(b.x*4.9)+211,Math.round(b.z*6.3)-157),b]; }).sort(function(a,b){ return a[0]-b[0]; }), quante=Math.round(nl/6), k, n=0;
+LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r && b.dentro && !b.via && !(b.vuoto<.45); }).map(function(b){ return [RM.grana(Math.round(b.x*4.9)+211,Math.round(b.z*6.3)-157),b]; }).sort(function(a,b){ return a[0]-b[0]; }), quante=Math.round(nl/6), k, n=0;      // 3 dicembre 2026: non all'angolo di una casa che arriva a meno di 4,5 m dal vicino (la vasca non ci sta)
   for(k=0;k<c.length && n<quante;k++){ var b=c[k][1], ca=Math.cos(b.ry), sa=Math.sin(b.ry), angoli=[[1,1],[-1,1],[1,-1],[-1,-1]], j;
     for(j=0;j<4;j++){ var lx=angoli[j][0]*(b.w/2+.42), lz=angoli[j][1]*(b.d/2+.42), x=b.x+lx*ca+lz*sa, z=b.z-lx*sa+lz*ca;      // l'angolo dell'isolato, fuori dai muri
       if(RM.distStrade(x,z)>1.1 && RM.distFiume(x,z)>12){ vasche.push({x:x,z:z,y:(RM.hSuolo||RM.h)(x,z),ry:b.ry,b:b}); n++; break; } } } });

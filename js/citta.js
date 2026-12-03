@@ -140,6 +140,59 @@ QUARTIERI.forEach(function(Q,k){
   }
 });
 isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.tipo=b.tipo===2||b.tipo===5?5:4; } });      // il Borgo non si svuota: è l'unico quartiere che cresce
+/* Lotti pieni (3 dicembre 2026; l'utente: case «simili a quelle che effettivamente c'erano a Roma»; fonti in coda a src/testi/vita-roma-fonti.md, «Le case, riviste sulle fonti
+   e sulle fotografie»). Nella pianta marmorea e a Ostia i caseggiati riempiono l'isolato fino alla via e fra due edifici resta un vicolo stretto; prima nel modello ogni casa
+   stava al centro del suo lotto di 56 m con 6-18 m di terra attorno. Qui, dopo che il posto e il numero delle case sono già decisi, ogni insula dentro le mura si allarga
+   verso i bordi del lotto: nei quartieri fitti (il peso della regione, la Suburra, la vicinanza al centro) fino a lasciare 3-5 m verso il vicino, ai margini poco o nulla;
+   le domus grandi prendono quasi tutto il lotto, una su tre resta piccola. Nessun numero a caso cambia (solo RM.grana dal posto); posto, numero e tipo delle case restano.
+   L'allargamento si ferma prima di una via (sullaVia), del fiume, delle mura, di una zona di monumento o di horti, di un'arcata d'acquedotto, di una scarpata e della casa
+   vicina di un altro quartiere (la griglia di ogni quartiere è girata a modo suo); se non c'è posto la casa resta com'era. Quanto si allarga è uno schema del modello. */
+(function(){
+  var M=12, celle={}, ZN=RM.zone.map(function(q){ return [q,(q.a?Math.hypot(q.a,q.b):0)+q.r+(q.t||0)]; });
+  function chiave(i,j){ return i+','+j; }
+  isolati.forEach(function(b){ b.w0=b.w; b.d0=b.d; b.vuoto=1; var c=chiave(Math.floor(b.x/M),Math.floor(b.z/M)); (celle[c]||(celle[c]=[])).push(b); });
+  function proietta(b,w,d,X,Z){ var ca=Math.cos(b.ry), sa=Math.sin(b.ry); return Math.abs(X*ca-Z*sa)*w/2+Math.abs(X*sa+Z*ca)*d/2; }
+  function tocca(a,wa,da,b,g){ var dx=b.x-a.x, dz=b.z-a.z, A=[a,b], k, j;      // due rettangoli girati, con un vicolo g fra loro (assi separatori)
+    for(k=0;k<2;k++){ var ca=Math.cos(A[k].ry), sa=Math.sin(A[k].ry), ax=[[ca,-sa],[sa,ca]];
+      for(j=0;j<2;j++){ var X=ax[j][0], Z=ax[j][1]; if(Math.abs(dx*X+dz*Z)>proietta(a,wa,da,X,Z)+proietta(b,b.w,b.d,X,Z)+g) return false; } }
+    return true; }
+  function puntoLibero(px,pz,b,zv,cv){ var i, q;
+    if(RM.distFiume(px,pz)<7.5 || RM.dentroMura(px,pz)!==b.dentro || RM.distLinea(px,pz,RM.MURA,true)<2) return false;
+    for(i=0;i<zv.length;i++){ q=zv[i]; if(RM.dZona(q,px,pz)<q.r+(q.a?q.t||0:0)+.4) return false; }
+    for(i=0;i<RM.HORTI.length;i++){ q=RM.HORTI[i]; if(Math.hypot(px-q[0],pz-q[1])<q[2]+.6) return false; }
+    for(i=0;i<cv.length;i++){ q=cv[i]; if(Math.hypot(px-q.x,pz-q.z)<q.len*.5+.8) return false; }
+    return true; }
+  isolati.forEach(function(b){
+    if(!b.dentro || b.nasce || b.tipo>3) return;
+    var centro=Math.hypot(b.x-5,b.z-5), F=b.reg<0?1:FITTEZZA[b.reg];
+    var g1=RM.grana(Math.round(b.x*3.1)+211,Math.round(b.z*2.7)-97), g2=RM.grana(Math.round(b.z*4.3)-31,Math.round(b.x*3.9)+149), g3=RM.grana(Math.round(b.x*5.9)+7,Math.round(b.z*6.7)+313);
+    var pieno=Math.max(0,Math.min(1,.2+.55*(1-RM.sfuma(60,260,centro))+.9*(F-1)+1.3*b.sub)), gap, w1, d1;
+    if(b.tipo===3){ if(g1<.33) return; gap=.45+.35*g2; w1=PASSO-gap; d1=PASSO-gap-.3*g3; }      // la domus grande prende quasi tutto il lotto; una su tre resta com'era
+    else { gap=1.05-.8*pieno+.25*g1; w1=(PASSO-gap)*(.96+.04*g2); d1=(PASSO-gap)*(.96+.04*g3); }      // fra due caseggiati vicini restano da 3-5 m (Suburra, centro) a 10-13 m (margini)
+    w1=Math.max(b.w0,w1); d1=Math.max(b.d0,d1); if(w1-b.w0<.15 && d1-b.d0<.15) return;
+    var zv=ZN.filter(function(e){ return Math.hypot(e[0].x-b.x,e[0].z-b.z)<e[1]+6; }).map(function(e){ return e[0]; }), cv=RM.campateAcquedotti.filter(function(q){ return Math.hypot(q.x-b.x,q.z-b.z)<q.len*.5+6; });
+    var vicini=[], ci=Math.floor(b.x/M), cj=Math.floor(b.z/M), i, j;
+    for(i=-1;i<=1;i++) for(j=-1;j<=1;j++) (celle[chiave(ci+i,cj+j)]||[]).forEach(function(o){ if(o!==b) vicini.push(o); });
+    var ca=Math.cos(b.ry), sa=Math.sin(b.ry), T=[[1,1],[.7,.7],[1,0],[0,1],[.45,.45],[.7,0],[0,.7],[.2,.2],[.45,0],[0,.45]], t, w, d, ok;      // prima nei due versi, poi in uno solo (la casa resta col centro dov'era: verso la via si ferma, verso il vicolo cresce)
+    for(t=0;t<T.length;t++){ w=b.w0+(w1-b.w0)*T[t][0]; d=b.d0+(d1-b.d0)*T[t][1];
+      if(sullaVia({x:b.x,z:b.z,ry:b.ry,w:w,d:d})) continue;
+      ok=vicini.every(function(o){ return !tocca(b,w,d,o,.25); }); if(!ok) continue;
+      var hMin=b.y, hMax=-1e9, e;
+      for(e=0;e<8;e++){ var lx=[1,1,-1,-1,1,-1,0,0][e]*w/2, lz=[1,-1,-1,1,0,0,1,-1][e]*d/2, px=b.x+lx*ca+lz*sa, pz=b.z-lx*sa+lz*ca;
+        if(!puntoLibero(px,pz,b,zv,cv)){ ok=false; break; } var h=RM.h(px,pz); hMin=Math.min(hMin,h); hMax=Math.max(hMax,h); }
+      if(!ok || hMax-hMin>(b.tipo===3?.38:2.4)) continue;      // la domus ha il pavimento dell'atrio e il giardino poco sopra il suolo: si allarga solo dove il lotto è quasi piano
+      b.w=w; b.d=d; b.y=b.tipo===3?hMin+Math.min(.14,Math.max(0,hMax-hMin-.05)):hMin; b.vuoto=gap; break; }      // e si alza fino a 1,4 m perché il giardino resti sopra il terreno (i muri partono 1,5 m sotto)
+  });
+  /* quanto possono uscire le macerie dalla pianta senza arrivare in strada o sul vicino (si veda scriviCasa) */
+  isolati.forEach(function(b){ var s, L=[1.27,1.15,1.06], k; b.lib=1;
+    for(k=0;k<L.length;k++){ s=L[k]; if(!sullaVia({x:b.x,z:b.z,ry:b.ry,w:b.w*s,d:b.d*s})){ b.lib=s; break; } }
+    b.lib=Math.max(1,Math.min(b.lib,1+b.vuoto/Math.max(b.w,b.d))); });
+  /* la forma (b.fm): quale maglia disegna la casa. Il tipo (b.tipo) resta quello di prima e dice a tutto il resto che cosa è la casa. Fuori dalla Suburra circa un'insula
+     a falde o a padiglione su tre è a L attorno a un cortile (forma 6); le domus allargate a tutto il lotto hanno la pianta grande (forma 7). Scelta dal posto (RM.grana). */
+  isolati.forEach(function(b){ b.fm=b.tipo;
+    if(b.dentro && !b.nasce && (b.tipo===0||b.tipo===2) && b.sub<.45 && b.w>3.8 && b.d>3.8 && RM.grana(Math.round(b.x*2.1)-71,Math.round(b.z*3.3)+157)<.33) b.fm=6;
+    if(b.tipo===3 && b.w>4.6 && b.d>4.4) b.fm=7; });
+})();
 /* Il portico davanti alle insulae lungo le vie larghe (Tacito, Annali XV 43; quali vie, ipotesi: qui quelle larghe 12 m e più nel modello, mezza larghezza da 0,6).
    Per ogni insula dentro le mura si cerca il lato che guarda una via larga, con fra muro e strada almeno tre metri: lì il portico, profondo al più 3,2 m, senza mai toccare la via.
    Nessun numero a caso: la scelta dipende solo dal posto della casa e dalle strade. b.por = [lato (0 +z, 1 +x, 2 -z, 3 -x, nel riferimento della casa), profondità] */
@@ -151,7 +204,7 @@ isolati.forEach(function(b){
     for(k=0;k<q.length;k+=3){ var lw=q[k+2], dx=q[k]-b.x, dz=q[k+1]-b.z, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca;
       if(Math.abs(lx)<b.w*.42){ if(lz>0) metti(0,lz-b.d/2-lw,lw); else metti(2,-lz-b.d/2-lw,lw); }
       if(Math.abs(lz)<b.d*.42){ if(lx>0) metti(1,lx-b.w/2-lw,lw); else metti(3,-lx-b.w/2-lw,lw); } } }
-  var best=-1; for(k=0;k<4;k++) if(gap[k]>=.3 && gap[k]<1.8 && str[k]>gap[k] && (best<0 || gap[k]<gap[best])) best=k;
+  var best=-1; for(k=0;k<4;k++) if(gap[k]>=.3 && gap[k]<1.8 && str[k]>gap[k] && !(b.fm===6 && k<2) && (best<0 || gap[k]<gap[best])) best=k;      // l'insula a L ha i lati pieni solo verso -z e -x
   if(best>=0){ b.por=[best,Math.min(.32,gap[best]-.06)];
     var aP=b.ry+best*Math.PI/2, eP=(best%2?b.w:b.d)/2, hq=RM.hSuolo||RM.h, L2=(best%2?b.d:b.w)*.4, cx2=b.x+Math.sin(aP)*eP, cz2=b.z+Math.cos(aP)*eP, y2=-1e9;      // la quota: il terreno più alto sotto il portico (b.y è il più basso sotto la casa: in pendenza il portico finiva sotto terra)
     [-1,0,1].forEach(function(s){ [0,b.por[1]].forEach(function(o){ y2=Math.max(y2,hq(cx2+Math.cos(aP)*L2*s+Math.sin(aP)*o,cz2-Math.sin(aP)*L2*s+Math.cos(aP)*o)); }); }); b.porY=y2; }
@@ -286,8 +339,8 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
 
 /* ---------- trame ---------- */
 var FIN=[], rf=RM.casuale(21);
-/* Insula (26 novembre 2026): la trama di una facciata, dall'alto (gronda) al basso (la base dell'istanza sta 1,5 m sotto terra). A terra sei botteghe a porta larga, con l'architrave
-   di legno e sopra la finestrella del mezzanino, dove stava il bottegaio (Ostia, Caseggiato di Diana, «mezzanine-windows» sopra le porte; Ara Coeli); una fascia; poi quattro file
+/* Insula (26 novembre 2026): la trama di una facciata, dall'alto (gronda) al basso (la base dell'istanza sta 1,5 m sotto terra). A terra sei botteghe a porta larga, con la piattabanda
+   di mattoni (dal 3 dicembre 2026; prima un architrave di legno) e la soglia di travertino, e sopra la finestrella del mezzanino, dove stava il bottegaio (Ostia, Caseggiato di Diana, «mezzanine-windows» sopra le porte; Ara Coeli); una fascia; poi quattro file
    fitte di finestre, dieci per fila, l'ultima più bassa sotto le tegole. Numero e misura delle aperture sono una resa: le fonti lette non danno larghezza del fronte né altezza dei piani. */
 (function(){ var r, c, t;
   for(r=0;r<4;r++) for(c=0;c<10;c++) FIN.push([7+c*25.6,r?22+r*33:24,11,r?19:14,rf()<.4]);      // i piani, dall'alto: la fila sotto il tetto è più bassa
@@ -299,8 +352,9 @@ var texMuri=RM.tela(256,256,function(g,W,H){
   g.fillStyle='rgba(235,226,208,.95)'; g.fillRect(0,148,W,4); g.fillStyle='rgba(90,70,50,.3)'; g.fillRect(0,152,W,2);      // la fascia sopra il piano delle botteghe
   g.fillStyle='rgba(95,75,55,.18)'; g.fillRect(0,226,W,30);                                  // lo zoccolo
   FIN.forEach(function(f){ g.fillStyle='#35281f'; g.fillRect(f[0],f[1],f[2],f[3]); });
-  for(var t=0;t<6;t++){ var x=8+t*42.7; g.fillStyle='rgba(120,70,45,.85)'; g.fillRect(x-3,175,33,5);      // l'architrave di legno della bottega
-    g.fillStyle='rgba(80,60,45,.55)'; g.fillRect(x+27,180,4,46); }                            // lo stipite fra una bottega e l'altra, in ombra
+  for(var t=0;t<6;t++){ var x=8+t*42.7; g.fillStyle='rgba(150,84,54,.9)'; g.fillRect(x-3,174,33,6); g.fillStyle='rgba(95,55,38,.5)'; for(var k=0;k<8;k++) g.fillRect(x-2+k*4.1,174,1,6);      // la piattabanda di mattoni sopra la porta della bottega (3 dicembre 2026: così a Ostia, Casa di Diana, e all'Ara Coeli; prima un architrave di legno)
+    g.fillStyle='rgba(80,60,45,.55)'; g.fillRect(x+27,180,4,46);                               // lo stipite fra una bottega e l'altra, in ombra
+    g.fillStyle='rgba(226,219,200,.92)'; g.fillRect(x-1,222,29,4); }                           // la soglia di travertino (fotografie di Ostia e della via Biberatica)
 });
 /* casa bassa: una fila di finestre sopra porte e botteghe */
 var FINB=[]; (function(){ for(var c=0;c<5;c++) FINB.push([10+c*24,26,9,16,rf()<.4]); FINB.push([10,78,22,44,rf()<.5],[54,74,16,50,false],[92,78,22,44,rf()<.5]); })();
@@ -428,6 +482,42 @@ function geoDomusDet(det){ var f=new Forma(), T=1, B=.78, y0=.3, xp=.3, zp0=-.43
   return f.fine(); }
 var detPeristilio=RM.QUALITA.peristilio[RM.q]?1:0, geoDomus=geoDomusDet(detPeristilio);
 FORME.push(geoDomus,FORME[0],FORME[2]);                                                   // 3 domus; 4 e 5 le case basse, con le stesse forme delle insulae a falde e a padiglione
+/* L'insula a L attorno a un cortile (3 dicembre 2026; fonti in coda a src/testi/vita-roma-fonti.md, «Le case, riviste sulle fonti e sulle fotografie»): a Ostia la Casa dei Dipinti
+   ha appartamenti «arranged in an L-shape around a garden» (scheda di Ostia, Domus di Giove e Ganimede). Due ali di quattro piani, una lungo il lato -z e una lungo il lato -x,
+   con il tetto a due falde; nell'angolo libero un cortile chiuso da un muro basso. Misure e altezze sono uno schema. Forma 6 (b.fm): resta un'insula, tipo 0 o 2. */
+function geoInsulaL(){ var f=new Forma(), h=.82, xm=-.04, zm=-.04, vT=Math.min(1,h/.78), zr=(-s+zm)/2, xr=(-s+xm)/2, hb=.14;
+  function parete(a,b,h0,h1,uT){ var L=Math.hypot(b[0]-a[0],b[1]-a[1]); f.qu(0,[a[0],h0,a[1]],[b[0],h0,b[1]],[b[0],h1,b[1]],[a[0],h1,a[1]],[[0,0],[L,0],[L,uT],[0,uT]]); }
+  [[[-s,s],[xm,s]],[[xm,s],[xm,zm]],[[xm,zm],[s,zm]],[[s,zm],[s,-s]],[[s,-s],[-s,-s]],[[-s,-s],[-s,s]]].forEach(function(e){ parete(e[0],e[1],0,h,vT); });      // il contorno della L
+  f.t(0,[s,h,zm],[s,h,-s],[s,1,zr]).t(0,[-s,h,-s],[-s,h,zm],[-s,1,zr]).t(0,[-s,h,s],[xm,h,s],[xr,1,s]);      // i timpani alle testate
+  f.q(1,[-o,h-.04,zm+.04],[s+.04,h-.04,zm+.04],[s+.04,1,zr],[-o,1,zr]).q(1,[s+.04,h-.04,-o],[-o,h-.04,-o],[-o,1,zr],[s+.04,1,zr]);      // le due falde dell'ala lungo x
+  f.q(1,[xm+.04,h-.04,s+.04],[xm+.04,h-.04,zr],[xr,1,zr],[xr,1,s+.04]).q(1,[-o,h-.04,zr],[-o,h-.04,s+.04],[xr,1,s+.04],[xr,1,zr]);      // e dell'ala lungo z, che entra sotto la prima
+  [[[s,zm],[s,s]],[[s,s],[xm,s]]].forEach(function(e){ parete(e[0],e[1],0,hb,.15); });       // il muro basso del cortile
+  return f.q(2,[xm,.035,s],[s,.035,s],[s,.035,zm],[xm,.035,zm],1).fine(); }
+FORME[6]=geoInsulaL();
+/* La domus grande (3 dicembre 2026): la pianta di Vitruvio e dello Smith (Domus) per un lotto intero. Davanti l'atrio col compluvio e la vasca; in mezzo il corpo del tablino
+   e delle sale; dietro un peristilio largo, un terzo più largo che profondo (Vitruvio VI 3, 7), con il colonnato sui quattro lati, il giardino e in fondo una vasca lunga
+   (a Ostia la Domus della Fortuna Annonaria ha un cortile con portico su tre lati, giardino, vasca e pozzo). Numero delle colonne, misure e vasca sono uno schema.
+   Il pavimento sta a quattro decimi dell'altezza (più su che nella domus piccola) perché su un lotto di 50 m in leggera pendenza il giardino resti sopra il terreno.
+   Le aule absidate della tarda antichità (Fortuna Annonaria, Amore e Psiche, IV secolo) NON sono disegnate: servirebbe una forma per gli anni dopo il 300. */
+function geoDomusGrande(){ var f=new Forma(), T=1, B=.8, y0=.42, xp=.38, zp0=-.45, zp1=-.15;
+  f.qu(0,[-s,0,s],[s,0,s],[s,T,s],[-s,T,s],[[0,0],[.5,0],[.5,1],[0,1]]);
+  [[[s,0,-s],[-s,0,-s]],[[s,0,s],[s,0,-s]],[[-s,0,-s],[-s,0,s]]].forEach(function(l){ f.qu(0,l[0],l[1],[l[1][0],T,l[1][2]],[l[0][0],T,l[0][2]],[[.5,0],[1,0],[1,1],[.5,1]]); });
+  function anello(x0,x1,z0,z1,a0,a1,c0,c1){
+    f.q(1,[x0,T,z1],[x1,T,z1],[a1,B,c1],[a0,B,c1]).q(1,[x1,T,z0],[x0,T,z0],[a0,B,c0],[a1,B,c0]).q(1,[x1,T,z1],[x1,T,z0],[a1,B,c0],[a1,B,c1]).q(1,[x0,T,z0],[x0,T,z1],[a0,B,c1],[a0,B,c0]); }
+  anello(-s,s,.12,s,-.07,.07,.24,.38); anello(-s,s,-.12,.12,-.32,.32,-.004,.004); anello(-s,s,-s,-.12,-xp,xp,zp0,zp1);      // atrio; corpo del tablino; peristilio
+  f.q(2,[-s,y0,s],[s,y0,s],[s,y0,-s],[-s,y0,-s],1).q(4,[-.06,y0+.02,.37],[.06,y0+.02,.37],[.06,y0+.02,.25],[-.06,y0+.02,.25],1);      // i pavimenti e l'impluvio
+  var xg=xp-.04, g0=zp0+.04, g1=zp1-.04, zc=(g0+g1)/2;
+  f.q(3,[-xg,y0+.02,g1],[xg,y0+.02,g1],[xg,y0+.02,g0+.05],[-xg,y0+.02,g0+.05],1).q(4,[-.16,y0+.02,g0+.045],[.16,y0+.02,g0+.045],[.16,y0+.02,g0+.005],[-.16,y0+.02,g0+.005],1);      // il giardino e, in fondo, la vasca lunga sul pavimento del portico (mai due facce alla stessa quota)
+  f.q(2,[-.02,y0+.026,g1],[.02,y0+.026,g1],[.02,y0+.026,g0+.05],[-.02,y0+.026,g0+.05],1).q(2,[-xg,y0+.026,zc+.018],[xg,y0+.026,zc+.018],[xg,y0+.026,zc-.018],[-xg,y0+.026,zc-.018],1);
+  [[-.2,zc-.06],[.2,zc-.06],[-.2,zc+.07],[.2,zc+.07],[-.08,zc+.07],[.08,zc+.07]].forEach(function(c,i){ var r=i<4?.055:.035, h=y0+(i<4?.15:.1), n=6, k;
+    for(k=0;k<n;k++){ var a0=k/n*6.283, a1=(k+1)/n*6.283; f.t(6,[c[0]+Math.cos(a0)*r,y0+.02,c[1]+Math.sin(a0)*r],[c[0],h,c[1]],[c[0]+Math.cos(a1)*r,y0+.02,c[1]+Math.sin(a1)*r]); } });
+  var col=[], k;
+  for(k=0;k<9;k++){ var x=-xp+.02+(2*xp-.04)*k/8; col.push([x,zp0+.02],[x,zp1-.02]); }
+  for(k=1;k<4;k++){ var z=zp0+.02+(zp1-zp0-.04)*k/4; col.push([-xp+.02,z],[xp-.02,z]); }
+  col.forEach(function(c){ var r=.012, x=c[0], z=c[1];
+    f.q(5,[x-r,y0,z+r],[x+r,y0,z+r],[x+r,B,z+r],[x-r,B,z+r],1).q(5,[x+r,y0,z-r],[x-r,y0,z-r],[x-r,B,z-r],[x+r,B,z-r],1).q(5,[x+r,y0,z+r],[x+r,y0,z-r],[x+r,B,z-r],[x+r,B,z+r],1).q(5,[x-r,y0,z-r],[x-r,y0,z+r],[x-r,B,z+r],[x-r,B,z-r],1); });
+  return f.fine(); }
+FORME[7]=geoDomusGrande();
 /* guscio: muri perimetrali a creste rotte, due tramezzi. Alto 1: l'istanza lo abbassa man mano che crolla */
 var geoRudere=(function(){ var f=new Forma(), n=4, lati=[[-s,s,s,s],[s,s,s,-s],[s,-s,-s,-s],[-s,-s,-s,s]],
     alt=[[[1,1],[.92,.7],[.7,.96],[.96,.82]],[[.82,.82],[.36,.3],[.3,.9],[1,1]],[[.66,.52],[.94,.94],[.94,.8],[.46,.2]],[[.9,.9],[.74,.6],[.2,.26],[.6,.88]]];
@@ -695,10 +785,10 @@ function chiaveCasa(mat){ var k=mat.customProgramCacheKey, sua=mat.hasOwnPropert
 var VIVA_CASA='(1.0-step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w)))';
 [matMuri,matBasse,matDomus].forEach(function(m){ RM.veduta(m,{luce:.22,muro:0xe9d6ae,quanta:.22,tetto:0xc4683f,quantaT:.3,vivo:VIVA_CASA}); });
 RM.veduta(matTetti,{luce:.3,muro:0xc4683f,quanta:.38,vivo:VIVA_CASA});
-var conta=[0,0,0,0,0,0]; isolati.forEach(function(b){ b.ti=conta[b.tipo]++; }); RM.contaCase=conta;
-var MAT_INS=[matMuri,matTetti,matCorte], MAT_BAS=[matBasse,matTetti,matCorte], MATERIALI=[MAT_INS,MAT_INS,MAT_INS,[matDomus,matTetti,matAtrio,matGiardino,matVasca,matColonne,matArbusti],MAT_BAS,MAT_BAS];
+var conta=[0,0,0,0,0,0], contaF=[0,0,0,0,0,0,0,0]; isolati.forEach(function(b){ conta[b.tipo]++; b.ti=contaF[b.fm]++; }); RM.contaCase=conta; RM.contaForme=contaF;      // contaCase per tipo, come prima; l'indice nel pacco è per forma (b.fm)
+var MAT_INS=[matMuri,matTetti,matCorte], MAT_BAS=[matBasse,matTetti,matCorte], MAT_DOM=[matDomus,matTetti,matAtrio,matGiardino,matVasca,matColonne,matArbusti], MATERIALI=[MAT_INS,MAT_INS,MAT_INS,MAT_DOM,MAT_BAS,MAT_BAS,MAT_INS,MAT_DOM];
 FORME[4]=FORME[0].clone(); FORME[5]=FORME[2].clone();      // le case basse prendono una copia delle forme delle insulae: l'attributo del degrado sta sulla geometria, una per pacco
-var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,conta[k]),true); p.maglia.customDepthMaterial=ombraC; return p; });
+var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]),true); p.maglia.customDepthMaterial=ombraC; return p; });
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.peristilio[g]?1:0; if(d===detPeristilio) return; detPeristilio=d;      // al cambio di gradino cambia solo la forma della domus; il degrado (aDeg) passa alla forma nuova
   var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); n.setAttribute('aDeg',v.getAttribute('aDeg')); m.geometry=n; v.dispose(); });
 /* I portici delle insulae lungo le vie larghe (b.por, più sopra): pilastri, architrave e un tetto a una falda appoggiato al muro, alti circa 4,5 m. Misure e passo dei pilastri
@@ -725,6 +815,7 @@ if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.portici[g]||0; if
    crollato sulla strada (scheda di J. T. Bakker, da Calza). Qui un ballatoio di legno al primo piano, sopra le botteghe e il mezzanino (dove la trama ha la fascia), su una parte
    delle insulae dentro le mura, più spesso sulle alte (dal 12 al 45%). Lato, lunghezza e forma (tavolato su mensole, asse di parapetto e corrimano) sono uno schema, scelti
    dal posto con RM.grana: nessun numero a caso delle case cambia. Mai sul lato del portico. C'è finché la casa è abitata; lasciata, cade nei primi anni, prima dei muri.
+   Dal 368 nessuno (3 dicembre 2026): Ammiano XXVII 9, 10, sul prefetto Pretestato (367-368), «Maeniana sustulit omnia, fabricari Romae priscis quoque vetita legibus».
    Circa 60 triangoli a balcone col dettaglio 2 (cinque mensole), 36 col dettaglio 1; al gradino «bassa» nessuno. */
 RM.QUALITA.balconi=[0,2,2,2,1];      // bassa, media, alta, massima, telefono
 var listaBal=[], detBal=RM.QUALITA.balconi[RM.q]||0;
@@ -732,13 +823,13 @@ isolati.forEach(function(b){
   if(!b.dentro || b.tipo>2 || b.nasce) return;
   var g1=RM.grana(Math.round(b.x*4.9)+83,Math.round(b.z*3.3)-47), g2=RM.grana(Math.round(b.z*5.7)+29,Math.round(b.x*2.9)+71), g3=RM.grana(Math.round(b.x*6.3)-13,Math.round(b.z*7.1)+5);
   if(g1>=.12+.33*RM.sfuma(1.05,1.7,b.alt)) return;
-  var lati=b.tipo===0?[0,2,3]:[0,1,2,3]; if(b.por) lati=lati.filter(function(f){ return f!==b.por[0]; }); if(!lati.length) return;      // nella casa a due corpi solo sul corpo alto
+  var lati=b.fm===6?[2,3]:b.tipo===0?[0,2,3]:[0,1,2,3]; if(b.por) lati=lati.filter(function(f){ return f!==b.por[0]; }); if(!lati.length) return;      // nella casa a due corpi solo sul corpo alto
   var f=lati[Math.min(lati.length-1,Math.floor(g2*lati.length))], lun, cen=0;
-  if(b.tipo===0 && f!==3){ lun=.62*b.w; cen=(f===0?-.19:.19)*b.w; } else lun=f%2?b.d:b.w;      // il corpo alto va da -0,5 a 0,12 lungo x (FORME[0]); sul lato -z l'asse del balcone è girato
+  if(b.tipo===0 && f!==3 && b.fm!==6){ lun=.62*b.w; cen=(f===0?-.19:.19)*b.w; } else lun=f%2?b.d:b.w;      // il corpo alto va da -0,5 a 0,12 lungo x (FORME[0]); sul lato -z l'asse del balcone è girato
   var L=lun*(.4+.45*g3); cen+=(lun-L)*.5*(2*((g3*7.31)%1)-1);
   var aB=b.ry+f*Math.PI/2, eB=(f%2?b.w:b.d)/2+.05, hq=RM.hSuolo||RM.h, gF=-1e9;
   [-.45,0,.45].forEach(function(s){ var lx=cen+s*L; gF=Math.max(gF,hq(b.x+Math.sin(aB)*eB+Math.cos(aB)*lx,b.z+Math.cos(aB)*eB-Math.sin(aB)*lx)); });      // il suolo più alto sotto il balcone
-  b.bal=[f,L,cen,b.tipo===0?.78:b.tipo===1?.9:.72,gF]; b.bi=listaBal.length; listaBal.push(b); });      // l'altezza dei muri della forma (0,78, 0,9, 0,72): il balcone sta su una linea di solaio della trama (si veda aggiorna)
+  b.bal=[f,L,cen,b.fm===6?.82:b.tipo===0?.78:b.tipo===1?.9:.72,gF]; b.bi=listaBal.length; listaBal.push(b); });      // l'altezza dei muri della forma (0,78, 0,9, 0,72): il balcone sta su una linea di solaio della trama (si veda aggiorna)
 var SOLAI=[.42,.547,.676];      // le linee della trama sopra il mezzanino, il primo e il secondo piano (v): la casa sta 1,5 m sotto terra, e in pendenza il primo piano può essere a filo del suolo
 function balconeGeo(det){ var B=new RM.Costruttore(), LG=RM.col(0x6a5038), LG2=RM.col(0x56402e), n=det>1?5:2, k;
   if(det<1) return B.geo(new THREE.PlaneGeometry(.001,.001),LG).geometria();
@@ -1256,13 +1347,13 @@ function scriviCasa(i,ctx){
     d.rotation.set(0,b.ry,0);
     var aR=a*(1-med);      // la casa romana cede il posto a quella altomedievale
     d.position.set(b.x,b.y-.15,b.z); if(inPiedi) d.scale.set(b.w,Y,b.d); else if(aR>.01) d.scale.set(b.w,b.alt*aR*(b.nasce?1:bassa)+.15,b.d); else d.scale.set(0,0,0); d.updateMatrix();
-    vivi[b.tipo].setMatrixAt(b.ti,d.matrix); vivi[b.tipo].setColorAt(b.ti,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar((.86+.28*b.sfasa)*(1-.1*s1)*(1-.4*rip)));
-    vivi[b.tipo].setDegAt(b.ti,inPiedi?Math.max(s1,a<.5?.001:0):rip,s2,hT,b.sfasa+(rip>0&&!inPiedi?2:0));      // rappezzata: il segno +2 sul numero del posto dice allo shader che la casa è abitata (lumi, finestre, tetto intero)
+    vivi[b.fm].setMatrixAt(b.ti,d.matrix); vivi[b.fm].setColorAt(b.ti,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar((.86+.28*b.sfasa)*(1-.1*s1)*(1-.4*rip)));
+    vivi[b.fm].setDegAt(b.ti,inPiedi?Math.max(s1,a<.5?.001:0):rip,s2,hT,b.sfasa+(rip>0&&!inPiedi?2:0));      // rappezzata: il segno +2 sul numero del posto dice allo shader che la casa è abitata (lumi, finestre, tetto intero)
     scriviMed(b,i,med*a); if(b.villa.length) scriviVilla(b,med*a,anno,qV); pPos[i*3+1]=med>.5?b.y+.4:b.y+b.alt*.8; d.position.set(b.x,b.y-.15,b.z);
     if(b.por){ var pk=inPiedi?1-RM.sfuma(b.t1,b.t1+.6*(b.t2-b.t1),eta):aR>.5?1:0, fP=b.por[0], aP=b.ry+fP*Math.PI/2, eP=(fP%2?b.w:b.d)/2;      // il portico: con la casa abitata; lasciata, cade nei primi anni dello stadio 2
       d.rotation.set(0,aP,0); d.position.set(b.x+Math.sin(aP)*eP,b.porY-.15,b.z+Math.cos(aP)*eP); if(pk>.02) d.scale.set((fP%2?b.d:b.w)*.92,.6*pk,b.por[1]); else d.scale.set(0,0,0); d.updateMatrix();
       portici.setMatrixAt(b.pi,d.matrix); portici.setColorAt(b.pi,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar(.95+.1*b.sfasa)); d.position.set(b.x,b.y-.15,b.z); }
-    if(b.bal){ var kB=inPiedi?1-RM.sfuma(0,Math.max(2,.35*b.t1),eta):aR>.5?1:0, fB=b.bal[0], aB=b.ry+fB*Math.PI/2, eB=(fB%2?b.w:b.d)/2+.004, syB=inPiedi?Y:b.alt*aR*(b.nasce?1:bassa)+.15, yB=0, sB;      // il balcone: con la casa abitata; lasciata, cade per primo
+    if(b.bal){ var kB=anno>=368?0:inPiedi?1-RM.sfuma(0,Math.max(2,.35*b.t1),eta):aR>.5?1:0, fB=b.bal[0], aB=b.ry+fB*Math.PI/2, eB=(fB%2?b.w:b.d)/2+.004, syB=inPiedi?Y:b.alt*aR*(b.nasce?1:bassa)+.15, yB=0, sB;      // il balcone: con la casa abitata; lasciata, cade per primo
       for(sB=0;sB<SOLAI.length;sB++){ yB=b.y-.15+SOLAI[sB]*b.bal[3]*syB; if(yB>=b.bal[4]+.3) break; } if(sB===SOLAI.length) kB=0;      // il primo solaio almeno 3 m sopra la strada
       d.rotation.set(0,aB,0); d.position.set(b.x+Math.sin(aB)*eB+Math.cos(aB)*b.bal[2],yB,b.z+Math.cos(aB)*eB-Math.sin(aB)*b.bal[2]); if(kB>.02) d.scale.set(b.bal[1],1,1); else d.scale.set(0,0,0); d.updateMatrix();
       balconi.setMatrixAt(b.bi,d.matrix); balconi.setColorAt(b.bi,c.copy(bianco).multiplyScalar(.8+.3*b.sfasa)); d.position.set(b.x,b.y-.15,b.z); }
@@ -1280,7 +1371,7 @@ function scriviCasa(i,ctx){
     m=sventrata?v*(1-RM.sfuma(10,34,eta))*(1-arso):0; d.scale.set(m>.02?b.w:0,b.alt*(.35+.65*m),m>.02?b.d:0); d.updateMatrix(); tettiRotti.setMatrixAt(i,d.matrix);
     tettiRotti.setColorAt(i,c.copy(bianco).lerp(COPPI_ROTTI,RM.sfuma(0,25,eta)).multiplyScalar(.8+.25*b.tono));
     /* macerie: crescono mentre i muri scendono e restano (nessuno le porta via, se non per farci un orto), coperte via via da rovi ed erba */
-    var macerie=macerieV[b.mv], lM=b.tipo===3?1.18:1.05+.22*b.fit, hM=(b.tipo===3?.7:1)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
+    var macerie=macerieV[b.mv], lM=Math.min(b.lib,b.tipo===3?1.18:1.05+.22*b.fit), hM=(b.tipo===3?.7:1)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
     m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); d.position.y=b.y-.06; d.scale.set(m>.02?b.w*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin)),m>.02?b.d*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);
     macerie.setColorAt(i,c.copy(MACERIA).lerp(MACERIA_VECCHIA,RM.sfuma(30,150,eta)).multiplyScalar(.8+.35*b.tono));
     macerie.setDegAt(i,v*RM.sfuma(15,170,eta),0,1,b.sfasa);
