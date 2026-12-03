@@ -319,8 +319,8 @@ body.roma-grande .riquadro.roma.confronto-attivo .evento{bottom:calc(var(--tempo
   .scheda,body.roma-grande .scheda{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   /* a tutto schermo la scheda sta sopra la linea del tempo e la riga dei comandi, non sotto; la didascalia dell'evento le cede il posto */
   body.roma-grande .scheda{bottom:calc(var(--tempo,111px) + 84px + env(safe-area-inset-bottom,0px));max-height:36vh}
-  .riquadro.roma.con-scheda .evento{display:none}
 }
+.riquadro.roma.con-scheda .evento{display:none}      /* con una scheda aperta la didascalia dell'evento si fa da parte (dal 3 dicembre 2026 anche sugli schermi larghi: copriva il monumento); torna chiudendo la scheda */
 /* dispositivi al tocco: fuori dallo schermo intero la scena non cattura il dito (la pagina deve poter scorrere); un tocco la apre */
 body.tocco:not(.roma-grande) #btnPiu,body.tocco:not(.roma-grande) #btnMeno,body.tocco:not(.roma-grande) #btnInsieme{display:none}
 body.tocco:not(.roma-grande) .esplora{display:block;position:absolute;left:10px;bottom:10px;z-index:5;font-family:var(--cap);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--gold2);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -1129,3 +1129,61 @@ body.roma-grande .rg-nota{top:56px;right:12px}
 .scheda .spaccato-btn:hover{background:var(--vino-chiaro)}
 .scheda .spaccato-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .scheda .spaccato-btn[aria-pressed="true"]{background:#fff;color:var(--porpora);box-shadow:inset 0 0 0 1.5px var(--porpora)}
+
+/* Scheda dei monumenti, raccolta e aperta (3 dicembre 2026; js/pagina.js, scriviScheda; l'utente: «prende troppo spazio. Va fatto più smart»).
+   Vale solo per #scheda: il Percorso del pellegrino (#itinerario) e le regioni (#schedaRegione) restano come erano, con le regole .scheda più sopra.
+   Raccolta: in alto a sinistra nella scena, larga un terzo e alta al più metà; il monumento resta nella parte libera (scostaScena).
+   Aperta («Leggi tutto»): più larga e alta, la testa ferma, le parti una per volta, «Riduci» sempre in fondo; scorre solo il corpo.
+   Telefono in piedi (fino a 560 punti): foglio dal basso, un terzo dello schermo raccolto e due terzi aperto, con la maniglia. */
+#scheda{display:flex;flex-direction:column;padding:0;overflow:hidden;width:clamp(165px,33.3%,290px);max-height:calc(50% - 8px);font-size:14px}
+#scheda[hidden]{display:none}
+#scheda.sk-aperta{width:clamp(250px,54%,390px);max-height:calc(100% - 150px)}
+body.roma-grande #scheda{max-height:calc(50% - 50px)}
+body.roma-grande #scheda.sk-aperta{max-height:calc(100% - 220px)}
+#scheda .sk-maniglia{display:none}
+#scheda .sk-testa{flex:0 0 auto;padding:10px 12px 2px}
+#scheda h3{margin:0 34px 4px 0;font-size:15.5px;line-height:1.2}
+#scheda .stato{margin:0 0 2px;font-size:12.5px;line-height:1.3}
+#scheda .sk-cert{display:flex;align-items:baseline;gap:6px;margin:0 0 2px;font:12px/1.3 var(--ui);color:var(--muted)}
+#scheda .sk-cert i{flex:0 0 auto;width:10px;height:10px;border-radius:2px;border:1px solid rgba(43,36,32,.35);transform:translateY(1px)}
+#scheda p.spaccato{margin:7px 0 3px}
+#scheda .sk-corpo{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px}
+#scheda .sk-breve{margin:5px 0 2px;font-size:14.5px;line-height:1.32;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}      /* raccolta: la frase non scorre; se non entra, i puntini e «Leggi tutto» */
+#scheda:not(.sk-aperta) .sk-corpo{overflow:hidden}
+#scheda:not(.sk-aperta) h3{font-size:14.5px;line-height:1.18}
+@media (max-height:520px){ #scheda .sk-breve{-webkit-line-clamp:1;line-clamp:1} }      /* telefono coricato: la linea del tempo incollata copre il fondo della scena, la scheda raccolta resta corta */
+#scheda .sk-pane .cosa{margin:6px 0 8px;font-size:15px;line-height:1.42}
+#scheda .sk-pane ul{margin:2px 0 6px;padding-top:6px;border-top:0}
+#scheda .sk-pane .certezza{margin:8px 0 8px;font-size:13.5px;line-height:1.4}
+#scheda .sk-pane .certezza b{font-weight:600}
+#scheda .sk-parti{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;padding-top:8px;border-top:1px solid rgba(160,130,60,.35)}
+#scheda .sk-parte{font:600 12px/1.2 var(--ui);color:var(--ink);background:#fff;border:1px solid rgba(160,130,60,.5);border-radius:999px;padding:6px 10px;min-height:32px;cursor:pointer}
+#scheda .sk-parte:hover{background:#f6ecd4}
+#scheda .sk-parte[aria-expanded="true"]{background:#F1E2B8;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#scheda .sk-piede{flex:0 0 auto;display:flex;padding:4px 10px 9px;border-top:1px solid transparent}
+#scheda.sk-aperta .sk-piede{border-top-color:rgba(160,130,60,.25)}
+#scheda .sk-leggi{font:600 12.5px/1.2 var(--ui);letter-spacing:.02em;color:var(--oro-t);background:#fff;border:1px solid rgba(160,130,60,.55);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+#scheda .sk-leggi::after{content:"\00a0▾"}
+#scheda .sk-leggi[aria-expanded="true"]::after{content:"\00a0▴"}
+#scheda .sk-leggi:hover{background:#f6ecd4}
+#scheda button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#scheda .chiudi:focus-visible{outline-offset:-3px}
+@media (pointer:coarse){ #scheda .sk-leggi,#scheda .sk-parte{min-height:44px} #scheda .chiudi{width:44px;height:44px;right:0;top:0} }
+@media (prefers-reduced-motion:no-preference){ #scheda:not([hidden]){animation:skEntra .18s ease-out} }
+@keyframes skEntra{from{opacity:0;transform:translateY(6px)}}
+/* fra 561 e 700 punti (finestre strette, telefono coricato) la scheda resta un riquadro nella scena, non un foglio */
+@media (min-width:561px) and (max-width:700px){
+  #scheda,body.roma-grande #scheda{position:absolute;left:10px;right:auto;top:80px;bottom:auto;z-index:4}
+}
+/* telefono in piedi: foglio dal basso, sopra la linea del tempo; a tutto schermo sopra la linea del tempo e la riga dei comandi */
+@media (max-width:560px){
+  #scheda,body.roma-grande #scheda{position:fixed;left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:33vh;max-height:33dvh;z-index:70;border-radius:14px 14px 10px 10px;box-shadow:0 -4px 26px rgba(20,14,8,.32)}
+  #scheda.sk-aperta{width:auto;max-height:66vh;max-height:66dvh}
+  body.roma-grande #scheda{bottom:calc(var(--tempo,111px) + 84px + env(safe-area-inset-bottom,0px));max-height:min(33dvh,calc(100dvh - var(--tempo,111px) - 160px))}
+  body.roma-grande #scheda.sk-aperta{width:auto;max-height:calc(66dvh - var(--tempo,111px) - 80px)}      /* a tutto schermo la scena (z-index 50) sta sotto la linea del tempo (60): la scheda aperta resta sopra la linea e arriva a due terzi dello schermo */
+  #scheda .sk-maniglia{display:block;flex:0 0 auto;height:20px;touch-action:none;cursor:grab}
+  #scheda .sk-maniglia i{display:block;width:40px;height:4px;margin:8px auto 0;border-radius:2px;background:rgba(95,85,75,.45)}
+  #scheda .sk-testa{padding-top:0;touch-action:none}
+  #scheda .chiudi{top:4px}
+  #scheda.sk-tiro,body.roma-grande #scheda.sk-tiro{max-height:none;animation:none;cursor:grabbing}
+}

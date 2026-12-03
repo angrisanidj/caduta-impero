@@ -127,20 +127,66 @@ var contaElenco=0, contaMonumenti=function(){}, mostraVoce=function(){};
   if(pc.addEventListener) pc.addEventListener('change',misura); else if(pc.addListener) pc.addListener(misura);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(poi);
 })();
-/* scheda di un monumento: che cos'è, in che stato è nell'anno corrente, le date che contano */
-var schedaDi=null, schedaChiave='';
+/* Scheda di un monumento: che cos'è, in che stato è nell'anno corrente, le date che contano.
+   Raccolta e aperta (3 dicembre 2026; l'utente: «prende troppo spazio. Va fatto più smart»). Si apre RACCOLTA e lascia vedere il monumento: nome, stato nell'anno,
+   il segno della certezza in tre parole, la prima frase del racconto (fraseBreve) e, se c'è, lo spaccato. «Leggi tutto» la APRE: tre parti, una aperta per volta
+   (il racconto, che cosa sappiamo, le date), con i bottoni delle parti sopra il testo: chi cerca le date non scorre prima tutto il racconto. Sul telefono in piedi
+   (fino a 560 punti) è un foglio dal basso, alto al più un terzo dello schermo e due terzi aperto, che si tira su e giù dalla maniglia o dalla testa e, tirato giù, si chiude.
+   Aperta o raccolta e la parte scelta valgono per tutta la visita (variabili, niente localStorage); la riscrittura a ogni anno tiene fuoco e scorrimento. */
+var schedaDi=null, schedaChiave='', skAperta=false, skParte='racconto', skCima=false;
 function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+/* la prima frase del racconto: al primo punto (o ! ?) fuori da parentesi e virgolette, seguito da uno spazio e da una maiuscola o una cifra, che non chiuda un'abbreviazione;
+   non oltre 160 caratteri (con 20 di tolleranza): una prima frase più lunga si taglia a una virgola, a un punto e virgola o a uno spazio, coi puntini */
+var SK_ABBR=/(?:^|[\s(«'’])(?:ca|cfr|cap|capp|cod|ed|f|ff|fig|n|nn|p|pp|s|ss|sg|sgg|sec|secc|S|SS|v|vol|voll|tav|lib|ep|art|op|cit|ms|nr|St|Mt|sig|dott|prof|[A-Z]|[a-z])$/;
+function fraseBreve(t){
+  t=String(t||'').replace(/\s+/g,' ').trim(); var MAX=160, par=0, gui=0;
+  for(var i=0;i<t.length;i++){
+    var ch=t.charAt(i), fine=false;
+    if(ch==='('||ch==='[') par++; else if((ch===')'||ch===']')&&par) par--; else if(ch==='«') gui++;
+    else if(ch==='»'&&gui){ gui--; fine=!gui&&!par&&/[.!?]/.test(t.charAt(i-1)); }
+    else if(/[.!?]/.test(ch)&&!par&&!gui) fine=!(ch==='.'&&SK_ABBR.test(t.slice(Math.max(0,i-8),i)));
+    if(!fine) continue;
+    var dopo=t.slice(i+1); if(dopo&&!/^ [«"(]?[A-ZÀ-Ý0-9]/.test(dopo)) continue;
+    if(i+1<=MAX+20) return t.slice(0,i+1);
+    break;
+  }
+  if(t.length<=MAX+20) return t;
+  var c=t.slice(0,MAX), j=Math.max(c.lastIndexOf(', '),c.lastIndexOf('; '),c.lastIndexOf(': '),c.lastIndexOf(' – '));
+  if(j<70) j=c.lastIndexOf(' ');
+  while(j>40&&/[A-ZÀ-Ý]/.test(t.charAt(j+1))&&t.charAt(j-1)!==',') j=c.lastIndexOf(' ',j-1);      // non spezzare un nome proprio («del Circo… Massimo»)
+  return c.slice(0,j>40?j:MAX).replace(/(\s(?:e|o|di|del|della|dei|degli|delle|a|al|alla|da|dal|dalla|in|nel|nella|su|sul|sulla|con|per|il|lo|la|i|gli|le|un|una|che))+$/,'').replace(/[\s,;:.(«–]+$/,'')+'…';
+}
+function skFoglio(){ return window.matchMedia('(max-width:560px)').matches; }
 function scriviScheda(){
   if(!schedaDi) return;
   var m=schedaDi, q=m.porta&&RM.statoPorta?{s0:RM.statoPorta(m.id,anno),t:0}:m.chiesa&&RM.statoChiesa?{s0:RM.statoChiesa(m.id,anno),t:0}:RM.statoMonumento(m.id,anno), st=q.t>.5?q.s1:q.s0, sc=(D.SCHEDE||{})[m.id]||{}, ce=(D.CERTEZZA||{}).provvisorio?null:(D.CERTEZZA||{})[m.id];
-  var spa=(m.id==='massenzio'||m.id==='colossocostantino')&&RM.spaccato&&RM.spaccato.puo(anno,m.id), chiave=m.id+st+Math.round(anno)+(spa?(RM.spaccato.aperto()?'A':'C'):'');      // lo spaccato della basilica di Massenzio (29 novembre 2026; RM.spaccato in js/monumenti.js)
+  var spa=(m.id==='massenzio'||m.id==='colossocostantino')&&RM.spaccato&&RM.spaccato.puo(anno,m.id), chiave=m.id+st+Math.round(anno)+(spa?(RM.spaccato.aperto()?'A':'C'):'')+(skAperta?'+':'-')+skParte;      // lo spaccato della basilica di Massenzio (29 novembre 2026; RM.spaccato in js/monumenti.js)
   if(chiave===schedaChiave) return; schedaChiave=chiave;
-  var righe=(sc.date||[]).map(function(r){ var futura=typeof r[0]==='number'&&r[0]>anno+.5; return '<li'+(futura?' class="futura"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; }).join('');
-  $('scheda').innerHTML='<button type="button" class="chiudi" aria-label="Chiudi la scheda">✕</button><h3>'+esc(m.nome)+'</h3>'+
+  var el=$('scheda'), at=document.activeElement, fk=at&&el.contains(at)?at.getAttribute('data-k'):null, cp=el.querySelector('.sk-corpo'), sy=cp&&!skCima&&el.getAttribute('data-id')===m.id?cp.scrollTop:0;      // fuoco e scorrimento sopravvivono alla riscrittura
+  skCima=false;
+  var date=sc.date||[], righe=date.map(function(r){ var futura=typeof r[0]==='number'&&r[0]>anno+.5; return '<li'+(futura?' class="futura"':'')+'><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; }).join('');
+  var cosa=sc.cosa?String(sc.cosa).trim():'', breve=cosa?fraseBreve(cosa):'';
+  var parti=[]; if(cosa) parti.push(['racconto','Il racconto']); if(ce) parti.push(['sapere','Che cosa sappiamo']); if(date.length) parti.push(['date','Le date · '+date.length]);
+  var altro=breve!==cosa||!!(ce&&ce[1])||date.length>0, aperta=skAperta&&altro, parte=parti.filter(function(p){ return p[0]===skParte; }).length?skParte:(parti[0]||[''])[0];
+  var h='<div class="sk-maniglia" aria-hidden="true"><i></i></div><button type="button" class="chiudi" data-k="chiudi" aria-label="Chiudi la scheda">✕</button>'+
+    '<div class="sk-testa"><h3 id="skNome">'+esc(m.nome)+'</h3>'+
     '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> nel '+Math.round(anno)+'</p>'+
-    (spa?'<p class="spaccato"><button type="button" class="spaccato-btn" aria-pressed="'+RM.spaccato.aperto()+'">'+(RM.spaccato.aperto()?'Richiudi la basilica':'Guarda dentro la basilica')+'</button></p>':'')+(sc.cosa?'<p class="cosa">'+esc(sc.cosa)+'</p>':'')+(ce?'<p class="certezza"><i class="c'+ce[0]+'"></i><span><b>Che cosa sappiamo:</b> '+NOMI_CERTEZZA[ce[0]]+(ce[1]?'. '+esc(ce[1]):'')+'</span></p>':'')+(righe?'<ul>'+righe+'</ul>':'');
+    (ce?'<p class="sk-cert"><i class="c'+ce[0]+'" aria-hidden="true"></i>'+NOMI_CERTEZZA[ce[0]]+'</p>':'')+
+    (spa?'<p class="spaccato"><button type="button" class="spaccato-btn" data-k="spaccato" aria-pressed="'+RM.spaccato.aperto()+'">'+(RM.spaccato.aperto()?'Richiudi la basilica':'Guarda dentro la basilica')+'</button></p>':'')+
+    (aperta&&parti.length>1?'<div class="sk-parti" role="group" aria-label="Parti della scheda">'+parti.map(function(p){ return '<button type="button" class="sk-parte" data-parte="'+p[0]+'" data-k="p-'+p[0]+'" aria-expanded="'+(p[0]===parte)+'" aria-controls="skP-'+p[0]+'">'+p[1]+'</button>'; }).join('')+'</div>':'')+
+    '</div><div class="sk-corpo" id="skCorpo">';
+  if(!aperta) h+=(breve?'<p class="cosa sk-breve">'+esc(breve)+'</p>':'');
+  else h+=(cosa?'<div class="sk-pane" id="skP-racconto"'+(parte==='racconto'?'':' hidden')+'><p class="cosa">'+esc(cosa)+'</p></div>':'')+
+    (ce?'<div class="sk-pane" id="skP-sapere"'+(parte==='sapere'?'':' hidden')+'><p class="certezza"><i class="c'+ce[0]+'" aria-hidden="true"></i><span><b>'+NOMI_CERTEZZA[ce[0]].charAt(0).toUpperCase()+NOMI_CERTEZZA[ce[0]].slice(1)+'.</b> '+(ce[1]?esc(ce[1]):'')+'</span></p></div>':'')+
+    (righe?'<div class="sk-pane" id="skP-date"'+(parte==='date'?'':' hidden')+'><ul>'+righe+'</ul></div>':'');
+  h+='</div>'+(altro?'<div class="sk-piede"><button type="button" class="sk-leggi" data-k="leggi" aria-expanded="'+aperta+'" aria-controls="skCorpo">'+(aperta?'Riduci':'Leggi tutto')+'</button></div>':'');
+  el.innerHTML=h; el.setAttribute('data-id',m.id); el.classList.toggle('sk-aperta',aperta); el.setAttribute('aria-labelledby','skNome');
+  if(sy){ var c2=el.querySelector('.sk-corpo'); if(c2) c2.scrollTop=sy; }
+  if(fk){ var f=el.querySelector('[data-k="'+fk+'"]'); if(f) f.focus({preventScroll:true}); }
 }
-/* la scena si sposta di metà di quanto è coperta: dal foglio in basso (telefono), dal riquadro a sinistra (schermi larghi), dalla linea del tempo (schermo intero) */
+/* la scena si sposta di metà di quanto è coperta: dal foglio in basso (telefono), dal riquadro a sinistra (schermi larghi), dalla linea del tempo (schermo intero).
+   Si misura all'apertura, alla chiusura, al ridimensionamento e quando la scheda cambia grandezza (ResizeObserver qui sotto: aperta, raccolta, un'altra parte, tirata col dito);
+   RM.sposta (js/base.js) porta la scena alla posizione nuova senza scatti. */
 function scostaScena(){
   if(!RM.sposta) return;
   var rq=document.querySelector('.riquadro.roma').getBoundingClientRect(), sc=$('scheda'), su=0, dx=0;
@@ -152,8 +198,9 @@ function scostaScena(){
   }
   RM.sposta(dx/2,Math.max(0,su)/2);
 }
+if(window.ResizeObserver) new ResizeObserver(function(){ if(schedaDi) scostaScena(); }).observe($('scheda'));
 function apriScheda(m){
-  schedaDi=m; schedaChiave=''; scriviScheda(); $('scheda').hidden=false; document.querySelector('.riquadro.roma').classList.add('con-scheda');
+  schedaDi=m; schedaChiave=''; skCima=true; scriviScheda(); $('scheda').hidden=false; document.querySelector('.riquadro.roma').classList.add('con-scheda');
   voci.forEach(function(v){ v.li.classList.toggle('scelto',v.m===m); }); mostraVoce(m);
   if($('scene').getAttribute('data-vista')!=='roma'){ var b=document.querySelector('.schede button[data-vista="roma"]'); if(b) b.click(); }
   var r=document.querySelector('.riquadro.roma').getBoundingClientRect(); if(r.top<0||r.bottom>window.innerHeight+40) document.querySelector('.riquadro.roma').scrollIntoView({behavior:'smooth',block:'start'});
@@ -163,8 +210,37 @@ function apriScheda(m){
   scostaScena();
 }
 function chiudiScheda(){ if(!schedaDi) return; if(RM.spaccato) RM.spaccato.apri(false,anno); schedaDi=null; $('scheda').hidden=true; document.querySelector('.riquadro.roma').classList.remove('con-scheda'); scostaScena(); voci.forEach(function(v){ v.li.classList.remove('scelto'); }); if(RM.vistaInsieme) RM.vistaInsieme(); }
-$('scheda').addEventListener('click',function(ev){ if(ev.target.className==='chiudi') chiudiScheda();
-  else if(ev.target.className==='spaccato-btn'&&RM.spaccato&&schedaDi){ var si=!RM.spaccato.aperto(); RM.spaccato.apri(si,anno); if(!si&&RM.vola&&schedaDi.x!=null) RM.vola(schedaDi.x,schedaDi.z,Math.max(46,(schedaDi.raggio||6)*6)); schedaChiave=''; scriviScheda(); var b=document.querySelector('#scheda .spaccato-btn'); if(b) b.focus(); } });      // lo spaccato: apre e porta la camera dentro; richiudendo torna sulla basilica
+var skTirata=0;      // l'ora dell'ultimo tiro col dito: il clic che lo segue non conta
+function skCambia(aperta){ if(aperta===skAperta) return; skAperta=aperta; schedaChiave=''; skCima=true; scriviScheda(); }
+$('scheda').addEventListener('click',function(ev){ var t=ev.target.closest?ev.target.closest('button,.sk-maniglia'):ev.target; if(!t) return;
+  if(t.classList.contains('chiudi')) chiudiScheda();
+  else if(t.classList.contains('spaccato-btn')&&RM.spaccato&&schedaDi){ var si=!RM.spaccato.aperto(); RM.spaccato.apri(si,anno); if(!si&&RM.vola&&schedaDi.x!=null) RM.vola(schedaDi.x,schedaDi.z,Math.max(46,(schedaDi.raggio||6)*6)); schedaChiave=''; scriviScheda(); var b=document.querySelector('#scheda .spaccato-btn'); if(b) b.focus(); }      // lo spaccato: apre e porta la camera dentro; richiudendo torna sulla basilica
+  else if(t.classList.contains('sk-leggi')) skCambia(!skAperta);
+  else if(t.classList.contains('sk-maniglia')){ if(performance.now()-skTirata>350) skCambia(!skAperta); }
+  else if(t.classList.contains('sk-parte')){ var p=t.getAttribute('data-parte'); if(p!==skParte){ skParte=p; schedaChiave=''; skCima=true; scriviScheda(); } } });
+/* il foglio del telefono si tira col dito dalla maniglia o dalla testa: su apre, giù riduce, giù dalla scheda raccolta (o fin quasi in fondo) chiude */
+(function(){
+  var el=$('scheda'), g=null;
+  el.addEventListener('pointerdown',function(ev){
+    if(ev.button||!skFoglio()||!ev.target.closest) return;
+    if(!ev.target.closest('.sk-maniglia,.sk-testa')||ev.target.closest('button')) return;
+    g={y:ev.clientY,h:el.getBoundingClientRect().height,id:ev.pointerId,mosso:false};
+  });
+  el.addEventListener('pointermove',function(ev){
+    if(!g||ev.pointerId!==g.id) return; var dy=ev.clientY-g.y;
+    if(!g.mosso){ if(Math.abs(dy)<6) return; g.mosso=true; try{ el.setPointerCapture(g.id); }catch(e){} el.classList.add('sk-tiro'); }
+    el.style.height=Math.max(56,Math.min(window.innerHeight*.86,g.h-dy))+'px';
+  });
+  function lascia(ev){
+    if(!g||ev.pointerId!==g.id) return; var gg=g; g=null; if(!gg.mosso) return;
+    skTirata=performance.now(); el.classList.remove('sk-tiro'); el.style.height='';
+    var dy=ev.type==='pointercancel'?0:ev.clientY-gg.y, resta=gg.h-dy;
+    if(dy>60&&(!skAperta||resta<window.innerHeight*.16)) chiudiScheda();
+    else if(dy<-40) skCambia(true);
+    else if(dy>50) skCambia(false);
+  }
+  el.addEventListener('pointerup',lascia); el.addEventListener('pointercancel',lascia);
+})();
 voci.forEach(function(v){
   v.li.tabIndex=0; v.li.setAttribute('role','button');
   v.li.addEventListener('click',function(){ apriScheda(v.m); });

@@ -547,7 +547,7 @@ var acque=(function(){
       if(tipo!=='a'&&tipo!=='m'&&tipo!=='w'){ ord+=2; continue; }
       if(tipo==='w') n=1;      // 'w': una campata sola dove la linea passa una via su un arco che c'è ancora (l'arco di Druso); a[4] spessore, a[5] non cade
       for(var k=0;k<n;k++){
-        var t=(k+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t, len=L/n, y=RM.h(x,z), ya=RM.h(x-ux*len/2,z-uz*len/2), yb=RM.h(x+ux*len/2,z+uz*len/2), m=tipo==='m', giu=m?y:Math.min(y,ya,yb);
+        var t=(k+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t, len=L/n, y=RM.h(x,z), ya=RM.h(x-ux*len/2,z-uz*len/2), yb=RM.h(x+ux*len/2,z+uz*len/2), m=tipo==='m', hsD=RM.hSuolo||RM.h, giu=m?y:Math.min(y,ya,yb,hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2));      // 3 dicembre 2026: il piede delle pile scende fino al suolo come è DISEGNATO (RM.hSuolo), non solo fino a RM.h: accanto al tempio di Claudio 49 campate degli archi neroniani restavano sospese fino a 12 m, perché lì il terreno disegnato sta più in basso di RM.h
         var cima=m?y+l.suolo:Math.max(a[2]+(b[2]-a[2])*t,y+(l.min||0)), morto=typeof l.morto==='function'?l.morto(x,z):!!l.morto;
         var gr=l.gruppo||1, cas=GEN[li];      // ogni linea il suo generatore (qui sopra)
         var fermo=!!a[5]||(l.resti||[]).some(function(r){ return Math.hypot(x-r[0],z-r[1])<r[2]; });      // in piedi oggi: non cade mai (perde solo l'acqua)
