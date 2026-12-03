@@ -420,10 +420,11 @@ var VESTE_SUOLO_A=['vec4 mcA=vec4(0.5); vec4 mcB=vec4(0.5); float hoV=0.0;',
    più bassa, e vicino alle mura non sfuma più per 260 m ma per 65; fuori porta solo dove ci sono case. Restano chiari solo gli spazi aperti veri (horti, campi, aree dei monumenti),
    lontani dalle case. Dal 560 al 760 (uTardo) si torna alla regola di prima, e dal 760 il suolo è identico a prima. Schema: nessuna fonte letta descrive il suolo fra le case. */
 var VESTE_SUOLO_V=['{ vec2 pS=(vXZ-uBoxV.xy)*uBoxV.zw; vec2 dS=vec2(1.3/136.0,1.3/164.0); vec4 svS=texture2D(tStatoV,pS);',
+  '  float jS=(mcB.r-0.5)*0.22*(1.0-uTardo);',      // 3 dicembre 2026, notte: la grana che lo shader ha già sposta la soglia di qualche metro, così l'orlo del battuto non segue le celle da 50 m della trama (linee diritte); dal 760 zero
   '  float citN=0.0; if(uTardo<0.999){',      // dal 760 il ramo si salta: le quattro letture in più non costano nulla negli anni tardi
   '    float aL=0.4*svS.a+0.15*(texture2D(tStatoV,pS+vec2(dS.x,0.0)).a+texture2D(tStatoV,pS-vec2(dS.x,0.0)).a+texture2D(tStatoV,pS+vec2(0.0,dS.y)).a+texture2D(tStatoV,pS-vec2(0.0,dS.y)).a);',
-  '    citN=smoothstep(0.04,0.28,aL)*(1.0-smoothstep(0.3,0.8,svS.r))*smoothstep(0.0,0.25,vUrb.x)*(1.0-hoV)*(1.0-uTardo); }',
-  '  citV=max(smoothstep(0.18,0.7,svS.a)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x,citN)*(1.0-0.8*uTardo);',
+  '    citN=smoothstep(0.2,0.5,aL+jS)*smoothstep(0.12,0.35,svS.a+jS)*(1.0-smoothstep(0.3,0.8,svS.r))*smoothstep(0.0,0.25,vUrb.x)*(1.0-hoV)*(1.0-uTardo); }',      // 3 dicembre 2026, notte (giro delle periferie, src/design/audit-periferie.md): il battuto solo dove c'è costruito, cioè entro circa 50-70 m da una casa; prima arrivava a 150 m e copriva i vuoti delle periferie
+  '  citV=max(smoothstep(mix(0.32,0.18,uTardo),mix(0.85,0.7,uTardo),svS.a+jS)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x,citN)*(1.0-0.8*uTardo);',      // stessa sera: anche attorno alle case sparse fuori porta l'alone si stringe; a uTardo 1 (dal 760) la soglia è quella di prima, e l'800 non cambia
   '  vec3 btS=mix(vec3(0.172,0.154,0.128),vec3(0.128,0.118,0.104),1.0-uTardo)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',      // fino al 560 un poco più scuro e meno giallo (polvere e battuto calpestato); dal 760 il colore di prima
   '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88); }'].join(String.fromCharCode(10));
 var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(hc*9.0); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',
@@ -756,12 +757,13 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
   sh.uniforms.uTempo=RM.tempoFiume; sh.uniforms.uNotte=RM.notteFiume; sh.uniforms.uVesteF=RM.vesteU; sh.uniforms.tMacchie={value:tx};
   sh.uniforms.uAcquaC={value:RM.acquaFiume.centro}; sh.uniforms.uAcquaR={value:RM.acquaFiume.riva}; sh.uniforms.uFango={value:RM.col(0x4a4334)}; sh.uniforms.uSabbia={value:RM.col(0x6e6450)}; sh.uniforms.uCieK={value:1}; sh.uniforms.uCieF={value:.03};
   sh.uniforms.uCieloA=cielo.material.uniforms.alto; sh.uniforms.uCieloB=cielo.material.uniforms.basso; sh.uniforms.uPile=RM.pileU; sh.uniforms.uNPile=RM.nPileU; sh.uniforms.uScia=RM.sciaU;
+  sh.uniforms.uCloaca=RM.cloacaU; sh.uniforms.uCloacaN=RM.cloacaN;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf;')
     .replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.0,1.0,0.0);')      // il nastro è a due facce: la normale sempre in su, anche per lo scostamento dell'ombra
     .replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vRiva=uv; vWf=(modelMatrix*vec4(transformed,1.0)).xyz;')
     .replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP'+A+'worldPosition.y+=0.15;'+A+'#endif'+A+'#include <shadowmap_vertex>'+A+'#ifdef USE_SHADOWMAP'+A+'worldPosition.y-=0.15;'+A+'#endif');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf; uniform float uTempo; uniform float uNotte; uniform float uVesteF; uniform sampler2D tMacchie;'+
-      ' uniform vec3 uAcquaC; uniform vec3 uAcquaR; uniform vec3 uFango; uniform vec3 uSabbia; uniform float uCieK; uniform float uCieF; uniform vec3 uCieloA; uniform vec3 uCieloB; uniform vec4 uPile[48]; uniform float uNPile; uniform float uScia; vec3 nFiume=vec3(0.0,1.0,0.0);')
+      ' uniform vec3 uAcquaC; uniform vec3 uAcquaR; uniform vec3 uFango; uniform vec3 uSabbia; uniform float uCieK; uniform float uCieF; uniform vec3 uCieloA; uniform vec3 uCieloB; uniform vec4 uPile[48]; uniform float uNPile; uniform float uScia; uniform vec4 uCloaca; uniform vec2 uCloacaN; vec3 nFiume=vec3(0.0,1.0,0.0); float kCl=0.0;')
     .replace('#include <color_fragment>',['#include <color_fragment>',
       'float bw=abs(vRiva.x-0.5)*2.0; float sF=vRiva.y*6.0; float fwF=max(fwidth(vWf.x),fwidth(vWf.z));',      // bw: 0 al centro, 1 sulla riva; sF: lungo il fiume, in unità (i punti del nastro sono a circa 3 unità)
       'float lato=step(0.5,vRiva.x);',      // le due rive hanno rive diverse
@@ -769,6 +771,7 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
       'vec4 rF=uVesteF>0.5?texture2D(tMacchie,vec2(sF/23.0+lato*0.61,bw*0.9+lato*0.5)):vec4(0.5);',      // frastagliatura e chiazze della sabbia
       'if(uVesteF>0.5 && bw>0.993-0.055*texture2D(tMacchie,vec2(sF/7.0+lato*0.2,0.71)).b) discard;',      // l'orlo verso l'erba è frastagliato: dove il nastro si ritira si vede la scarpata del terreno, che lì sta più in basso dell'acqua (misurato: da 0,5 a 3 m)
       'float wR=clamp((rL.r-0.42)*0.32+(rL.g-0.5)*0.1,0.008,0.15);',      // da quasi nulla a circa 8 m (la mezza larghezza del fiume è 56 m)
+      'if(uCloaca.x!=0.0) wR*=smoothstep(1.5,4.0,length(vWf.xz-uCloaca.xy));',      // davanti alla bocca della Cloaca niente spiaggia di sabbia (3 dicembre 2026; l'acqua comincia comunque circa 10 m davanti al muro, dove il suolo della riva scende sotto il fiume)
       'float filo=1.0-wR+(rF.b-0.5)*0.035;',      // il filo dell'acqua, frastagliato
       'float acqua=1.0-smoothstep(filo-0.012-0.5*fwF/5.6,filo+0.006+0.5*fwF/5.6,bw);',
       'vec3 cA=mix(uAcquaC,uAcquaR,smoothstep(0.3,0.95,bw/filo));',
@@ -778,6 +781,13 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
       '  float tb=texture2D(tMacchie,c1*vec2(0.38,0.6)).g*w1+texture2D(tMacchie,c2*vec2(0.38,0.6)).g*(1.0-w1); float fs=texture2D(tMacchie,c1*vec2(2.0,1.5)).b*w1+texture2D(tMacchie,c2*vec2(2.0,1.5)).b*(1.0-w1);',
       '  float kV=smoothstep(0.01,0.06,fwF), kL=smoothstep(0.08,0.5,fwF);',      // kV: da vicino si spengono (il fiume da vicino resta com\'era); kL: da lontano la torbida un poco più marcata, se no il filtro della trama la cancella
       '  cA*=1.0+kV*(0.14+0.2*kL)*(tb-0.5); cA=mix(cA,vec3(0.27,0.29,0.28),smoothstep(0.66,0.86,fs)*0.07*kV*(1.0-smoothstep(480.0,820.0,length(vWf.xz)))); }',      // strisce di torbida larghe qualche decina di metri e filamenti di schiuma sporca, poco contrastati
+      'if(uVesteF>0.5 && uCloaca.w>0.0){ vec2 dC=vWf.xz-uCloaca.xy; if(dot(dC,dC)<400.0){ vec2 fC=vec2(cos(uCloaca.z),sin(uCloaca.z)); float al=dot(dC,fC), ac=dot(dC,uCloacaN);',      // il liquame della Cloaca Massima (3 dicembre 2026): vedi cloacaFiume, più sotto
+      '  float cc=0.8+0.5*smoothstep(0.0,4.0,al), wC=0.35+0.08*max(al,0.0);',      // esce dalla bocca, la corrente lo piega a valle e lo tiene lungo la riva sinistra allargandolo (l'acqua comincia circa 10 m davanti al muro: il suolo della riva sta più in alto)
+      '  float pl=exp(-pow((ac-cc)/wC,2.0))*smoothstep(-0.7,0.1,al)*(1.0-smoothstep(4.0,17.0,al));',
+      '  float jet=exp(-pow(al/0.3,2.0))*(1.0-smoothstep(1.0,1.8,ac))*step(-0.3,ac);',
+      '  float tC=texture2D(tMacchie,vec2(al*0.11-uTempo*0.011*(1.0-jet),(ac-uTempo*0.05*jet)*0.37+0.2)).g;',      // a chiazze, che scendono con la corrente a circa un metro al secondo; nel getto e nel canale escono dalla bocca verso il fiume
+      '  float kC=clamp(max(pl*(0.8+1.0*(tC-0.5)),jet),0.0,1.0)*uCloaca.w*(1.0-0.5*smoothstep(4.0,17.0,al));',      // verso valle sbiadisce
+      '  kCl=kC; cA=mix(cA,vec3(0.068,0.063,0.036)*(0.8+0.4*tC),kC*0.93); }}',      // 3 dicembre 2026, notte: bruno-oliva scuro, più scuro dell'acqua attorno (prima era più chiaro e sembrava schiuma)
       'float secco=smoothstep(filo,1.0,bw)*(0.6+0.8*rF.g);',      // bagnata vicino all'acqua, più asciutta verso l'erba
       'vec3 cR=mix(uFango,uSabbia,clamp(secco,0.0,1.0))*(0.9+0.2*rF.r);',
       'cR=mix(cR,cA*1.25,(1.0-smoothstep(filo,filo+0.05,bw))*0.6);',      // sabbia appena coperta: sfuma nell'acqua
@@ -806,11 +816,11 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
       '  gF*=acqua; }',
       'nFiume=normalize(vec3(-gF.x,1.0,-gF.y)); normal=normalize((viewMatrix*vec4(nFiume,0.0)).xyz);'].join(A))
     .replace('#include <lights_fragment_end>',['#include <lights_fragment_end>',
-      'reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(mix(1.2,0.16,smoothstep(0.015,0.15,fwF))))*mix(vec3(1.0),vec3(0.8,0.88,0.92),smoothstep(0.015,0.15,fwF));'].join(A))      // il sole riflesso: da vicino punti chiari sulle increspature, da lontano un tetto basso e grigio-azzurro (radente, controsole, il riflesso largo del sole faceva il fiume bianco come ghiaccio)
+      'reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(mix(1.2,0.16,smoothstep(0.015,0.15,fwF))))*mix(vec3(1.0),vec3(0.8,0.88,0.92),smoothstep(0.015,0.15,fwF))*(1.0-0.7*kCl);'].join(A))      // il sole riflesso: da vicino punti chiari sulle increspature, da lontano un tetto basso e grigio-azzurro (radente, controsole, il riflesso largo del sole faceva il fiume bianco come ghiaccio)
     .replace('#include <emissivemap_fragment>',['#include <emissivemap_fragment>',
       '{ vec3 Vf=normalize(cameraPosition-vWf); vec3 Rf=reflect(-Vf,nFiume); vec3 cie=mix(uCieloB,uCieloA,pow(clamp(Rf.y*1.5,0.0,1.0),0.6));',
       '  cie=mix(vec3(dot(cie,vec3(0.3,0.4,0.3))),cie,0.6)*vec3(0.72,0.8,0.86);',      // il cielo riflesso più grigio-azzurro e più scuro: l'orizzonte della scena è quasi bianco, e radente il fiume sembrava latte o ghiaccio (26 novembre 2026)
-      '  float Ff=0.02+0.98*pow(1.0-max(dot(nFiume,Vf),0.0),5.0); totalEmissiveRadiance+=cie*min(0.3,uCieF+Ff*uCieK)*acqua*(1.0-0.7*lontF); }'].join(A));      // tetto al riflesso: anche radente resta acqua grigio-verde scura; le increspature lasciano strisce chiare sottili
+      '  float Ff=0.02+0.98*pow(1.0-max(dot(nFiume,Vf),0.0),5.0); totalEmissiveRadiance+=cie*min(0.3,uCieF+Ff*uCieK)*acqua*(1.0-0.7*lontF)*(1.0-0.75*kCl); }'].join(A));      // tetto al riflesso: anche radente resta acqua grigio-verde scura; le increspature lasciano strisce chiare sottili
 }
 /* Le pile dei ponti nel fiume (26 novembre 2026): da RM.ponti di js/mura.js, per la schiuma attorno a ciascuna e la scia a V a valle. Le pile dei ponti di pietra comuni sono quelle
    disegnate da ponte() in js/mura.js (quattro, a ±1,5 e ±4,4 unità dal centro); per il Sublicio le stilate di legname() (una ogni 1,1 unità). Fabricio e Cestio, con le arcate
@@ -833,8 +843,44 @@ function pileFiume(anno){
   var n=0; PILE.forEach(function(P){ if(n<48 && anno>=P.dal && anno<P.fino){ RM.pileU.value[n].set(P.x,P.z,P.a,P.r); n++; } }); RM.nPileU.value=n;
 }
 RM.moduli.push(pileFiume);
+/* Il liquame della Cloaca Massima (3 dicembre 2026; l'utente: «Fai in modo che dalla Cloaca Maxima quando funzionava uscisse del liquame»). Platner e Ashby: la Cloaca
+   prosciugava il Foro e le valli fra i colli; le case private si affidavano per lo più a pozzi neri; ancora sotto Teodorico le cloache di Roma erano
+   una meraviglia e lui le fa restaurare (Cassiodoro, Varie III 30). Nel modello dalla bocca esce una lingua d'acqua scura che la corrente piega a valle lungo la riva
+   sinistra. Forma, colore e lunghezza (circa 160 m) sono schema. Piena fino al 536; dal 538 resta un filo, perché senza acquedotti le fontane e le terme non lavano più
+   i condotti: è una nostra scelta, detta nella scheda. Nelle piene la bocca è sott'acqua e non si vede nulla. Non a «bassa» (uVesteF), ferma con meno animazioni. */
+RM.cloacaU={value:new THREE.Vector4(0,0,0,0)}; RM.cloacaN={value:new THREE.Vector2(0,1)};
+var CLOACA=null;
+function cloacaFiume(anno){
+  if(!RM.curvaFiume) return;
+  if(!CLOACA){ var mo=(RM.MONUMENTI||[]).filter(function(o){ return o.id==='cloaca'; })[0]; if(!mo) return;
+    var c=RM.curvaFiume, m=1e9, tm=0, i, q; for(i=0;i<=2400;i++){ q=c.getPoint(i/2400); var dd=(q.x-mo.x)*(q.x-mo.x)+(q.z-mo.z)*(q.z-mo.z); if(dd<m){ m=dd; tm=i/2400; } }
+    var a=c.getPoint(tm), g=c.getTangent(tm), nx=a.x-mo.x, nz=a.z-mo.z, L=Math.hypot(nx,nz)||1;
+    CLOACA={x:mo.x+nx/L*.15, z:mo.z+nz/L*.15, ang:Math.atan2(g.z,g.x), nx:nx/L, nz:nz/L}; }
+  var D=window.RM_DATI, k=anno<536?1:(anno<538?1-.55*(anno-536)/2:.45);
+  if(D && D.EVENTI && D.EVENTI.some(function(ev){ return ev.piena && anno>=ev.da-.01 && anno<=ev.a+.01; })) k=0;
+  RM.cloacaU.value.set(CLOACA.x,CLOACA.z,CLOACA.ang,k); RM.cloacaN.value.set(CLOACA.nx,CLOACA.nz);
+  if(!CLOACA.canali && RM.hSuolo && FIUME_VAR){ CLOACA.canali=[canaleCloaca(.16,.25),canaleCloaca(.06,.1)]; }
+  if(CLOACA.canali){ CLOACA.k=k; vediCanali(); }
+}
+/* Il canale del liquame (3 dicembre 2026, notte; la sessione principale, guardando il foglio: «Serve che il liquame si veda USCIRE»). Fra la bocca e l'acqua il modello ha circa
+   10 m di riva: qui una striscia bagnata, larga come la luce del canale (3,20 m) e un poco di più verso il fiume, dalla soglia fino a 3 m dentro l'acqua. È disegnata col
+   materiale del fiume (nessun programma nuovo): lo shader la tinge col getto del liquame (jet) e la fa scorrere verso il fiume con lo stesso orologio. Sta 12 cm sopra il
+   suolo disegnato (RM.hSuolo) e, sopra l'acqua, 12 cm sopra il pelo (-0,5). Dal 538 un canale stretto (il filo); nelle piene e a «bassa» nessuno. Forma e larghezza sono schema. */
+function canaleCloaca(w0,w1){
+  var C=CLOACA, ux=C.nx, uz=C.nz, px=-uz, pz=ux, mo=(RM.MONUMENTI||[]).filter(function(o){ return o.id==='cloaca'; })[0], s, fine=3, v=[], uv=[], idx=[], n, k, t;
+  for(s=0;s<3;s+=.05) if(RM.hSuolo(mo.x+ux*s,mo.z+uz*s)<-.5){ fine=s+.3; break; }
+  n=Math.max(4,Math.ceil(fine/.08));
+  for(k=0;k<=n;k++){ s=fine*k/n; t=s/fine; var w=w0+(w1-w0)*t, cx=mo.x+ux*s, cz=mo.z+uz*s;
+    [-1,1].forEach(function(lt){ var x=cx+px*w*lt, z=cz+pz*w*lt; v.push(x,Math.max(RM.hSuolo(x,z),-.5)+.012,z); uv.push(.5+.24*lt,s/6); });
+    if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+  var m=new THREE.Mesh(g,RM.matFiume); m.receiveShadow=true; m.userData.gruppo='strade'; m.visible=false; scene.add(m); return m;
+}
+function vediCanali(){ if(!CLOACA || !CLOACA.canali) return; var on=CLOACA.k>0 && RM.vesteU.value>.5;
+  CLOACA.canali[0].visible=on && CLOACA.k>.5; CLOACA.canali[1].visible=on && CLOACA.k<=.5; }
+RM.moduli.push(cloacaFiume);
 if(FIUME_VAR){ RM.matFiume.onBeforeCompile=fiumeNuovo; RM.matFiume.color.setRGB(1,1,1); RM.matFiume.metalness=0; RM.matFiume.roughness=.3;
-  RM.frame.push(function(dt){ if(!MENO_MOTO) RM.tempoFiume.value+=dt; RM.sciaU.value=(RM.vesteU.value>.5 && RM.q>=1 && RM.q<=3)?1:0; }); }      // la scia delle pile: «media», «alta», «massima» (RM.q 1-3; 0 è «bassa», 4 «telefono»)
+  RM.frame.push(function(dt){ if(!MENO_MOTO) RM.tempoFiume.value+=dt; RM.sciaU.value=(RM.vesteU.value>.5 && RM.q>=1 && RM.q<=3)?1:0; vediCanali(); }); }      // la scia delle pile: «media», «alta», «massima» (RM.q 1-3; 0 è «bassa», 4 «telefono»)
 /* La maglia del fiume (26 novembre 2026). L'asse resta quello di sempre: RM.curvaFiume è la stessa curva di prima (barche, ponti, isola, mura di riva e piena ci stanno sopra).
    Cambia solo il disegno: un punto ogni 10 m invece che ogni 30 (nelle anse strette l'orlo esterno girava a gomito, a facce di 30 m) e la linea prolungata di 25 km diritta oltre
    i due capi, dove la foschia e la carta antica la nascondono (prima il fiume finiva con un taglio diritto contro l'erba). Le coordinate lungo il fiume sono in unità vere. */

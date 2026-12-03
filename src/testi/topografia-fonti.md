@@ -2064,3 +2064,59 @@ L'utente: «Verifica anche giovedì che le mura aureliane dovrebbero avere nel m
 ### Fonti non lette
 
 - Richmond, le tavole e la pianta generale (solo il testo dell'OCR); Todd per il tracciato a Trastevere; Colini 1944; Cozza sul tracciato del Gianicolo; la *Forma Urbis* di Lanciani per la porta Portuense antica (il punto preciso).
+
+## Magazzini, depositi e Cloaca Maxima: controllo del 3 dicembre
+
+Richiesta dell'utente: «Fai una verifica di tutte le periferie allora assieme ai magazzini e depositi», «Bisogna ricostruire Roma in tutti i periodi al massimo della fedeltà possibile», «Fai in modo che dalla Cloaca Maxima quando funzionava uscisse del liquame». Il giro delle periferie, settore per settore, sta in `src/design/audit-periferie.md`.
+
+### Frasi lette
+
+- Platner e Ashby, «Horrea Galbae» (LacusCurtius): magazzini «between the south-west side of the Aventine and the Tiber»; lì la tomba di «Ser. Sulpicius Galba, consul in 144 or 108 B.C.», e «about that time, or before the end of the republic, the horrea were built»; «enlarged or restored by the Emperor Galba»; «curator horreorum Galbae» nella *Notitia dignitatum*; depositi «not only for grain, but for goods of all kinds» (Porfirione: «vino et oleo»); scavata prima del 1911 «a rectangle on each side of the present Via Bodoni, about 200 metres long and 155 wide, enclosed by a wall»; «These courts, three in number, were surrounded by travertine colonnades, through which opened the chambers»; scavi più recenti: «much larger, extending north-west beyond the present Via Giovanni Branca and as far as the river»; «The construction was mostly in opus reticulatum»; un tesoretto di monete «149‑268 A.D.»; le rovine danno il nome a una regione medievale e a «three churches called 'in horrea'».
+- Platner e Ashby, «Horrea» (pagina collettiva), «Horrea Seiana»: muri «found between the Via Giovanni Branca, the Via Beniamino Franklin and the Tiber. The horrea were therefore south of the Emporium and near the river». Nessuna misura.
+- Platner e Ashby, «Cellae Vinariae nova et Arruntiana»: «a wine warehouse … on the right bank of the Tiber that was excavated when the garden of the Villa Farnesina was reduced in size for the new embankment. It was just north of the line of the Aurelian wall and was buried beneath its glacis. It was a rectangular structure, resembling the horrea, of which the first story consisted of vaulted store-rooms and the second of a complex of courts surrounded by long porticoes».
+- Platner e Ashby, «Cloaca Maxima»: costruita per «drain the forum and the valleys between the hills»; nel tratto sotto il Foro «Eight branches empty into this section — none of them … from private houses, which must have relied largely on cesspools»; nota: «Even in the time of Theodoric the cloacae of Rome were objects of wonder (Cassiod. Var. III.30)».
+- Cassiodoro, *Varie*, nell'edizione di Hodgkin (1886, archive.org, `lettersofcassiod00cassuoft`): III 29, il patrizio Paolino dice che «such and such granaries are falling into ruin and are of no use to anyone» e chiede di restaurarli; il re consente. III 30, ordine di restaurare le cloache di Roma, «those splendid works». Hodgkin riassume: il testo latino non è stato letto.
+- Altre voci di Platner lette per il giro (Horrea Agrippiana, Lolliana, Piperataria, Chartaria, Ummidiana, Nervae, Severiana; Porticus Aemilia, Navalia, Emporium, Marmorata): posti e motivi in `src/design/audit-periferie.md`.
+
+### Immagini guardate (non entrano nella pagina)
+
+- 0000ff, «Map of Testaccio, Rome, ancient buildings» (2020), CC BY-SA 4.0: la pianta marmorea riportata sulle vie di oggi. I tre cortili di Galba corrono con via Zabaglia, il lato lungo con via Bodoni; i cortili sono perpendicolari alla Porticus Aemilia.
+- Marie-Lan Nguyen, «Horrea Epagathiana Ostia Antica 2006-09-08» (2006), CC BY 2.5: un solo portale di mattoni con due semicolonne e il frontone.
+- Marie-Lan Nguyen, «Grandi Horrea Ostia Antica 2006-09-08» (2006), CC BY 2.5: file di celle uguali, portico di colonne nel cortile.
+- Gobbler, «Roma Testaccio Ruderi Porticus Aemilia» (2009), CC BY-SA 3.0.
+- Penelope Davies, «Tiber Embarkment Wall around an outlet of the Cloaca Maxima» (2020), CC BY-SA 4.0: l'arco della bocca nel muraglione moderno.
+- Lalupa, «040227 tevere16CloacaMaxima» (2005), pubblico dominio: la bocca oggi, asciutta.
+
+Coordinate delle vie (OpenStreetMap, attraverso Nominatim): via Bodoni, via Zabaglia, via Branca, via Franklin, la Farnesina.
+
+### Fonte, modello prima, modello ora
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Magazzini di Galba, posto | ai due lati di via Bodoni | quattro corpi dentro il monumento dell'Emporio, centro circa (-87,8; 149,3), asse della Porticus | monumento `horreagalbae`, centro (-86,4; 149,4) sull'incrocio di via Bodoni e via Zabaglia, asse di via Bodoni (ry 0,479) | asse: prima 16 gradi fuori |
+| Galba, misure | 200 x 155 m | 200 x 155 (schema) | 200 x 155 | — |
+| Galba, pianta | tre cortili con colonnati di travertino, celle sui portici, muro di cinta | quattro corpi a falde, niente colonnati né celle | quattro corpi di celle a doppia fila e due di testata, tre cortili lunghi con portico di colonne di travertino su tutti i lati, porte delle celle, un portale | — |
+| Galba, materiale | per lo più opera reticolata | mattone | tufo (il reticolato), colonne di travertino, coppi | — |
+| Galba, parte più grande | oltre via Branca e fino al fiume | — | non disegnata | riserva 430 |
+| Galba, anni | in uso almeno fino alla *Notitia dignitatum*; rovine visibili nel medioevo | come l'Emporio (uso, poi chiuso dal 430) | uso fino al 430, abbandonato, crollato dal 600 (anni scelti) | — |
+| Magazzini di Seio | fra via Branca, via Franklin e il Tevere | mancavano | monumento `horreaseiana`, (-109; 158), 70 x 50 m, un cortile (tutto schema tranne il posto) | — |
+| Cantine del vino | Farnesina, appena a nord della linea delle mura, sotto il terrapieno; volte sotto, cortili porticati sopra | mancavano | monumento `cellaevinariae`, (-144; -4,5), 50 x 30 m, asse del muro accanto; fino al 271 | posto stimato: riserva 435 |
+| Cloaca, liquame | la fogna del Foro e delle valli; Teodorico la restaura | nulla | una lingua d'acqua scura dalla bocca, piegata a valle lungo la riva per circa 160 m; piena fino al 536, poi un filo; nulla nelle piene | tutto schema |
+| Cloaca, riva | la bocca sbocca nel fiume | spiaggia di sabbia del modello davanti alla bocca | niente spiaggia nel raggio di 15-40 m dalla bocca | — |
+
+### Che cosa è schema
+
+- Altezze, numero delle celle, il portico basso su tutti i lati dei cortili, i tetti, il portale copiato dagli Horrea Epagathiana di Ostia (magazzini di Galba).
+- Tutto dei magazzini di Seio tranne il posto.
+- Misure, asse e lato delle aperture delle cantine del vino; il punto preciso nel giardino della Farnesina.
+- Gli anni della fine: 430 (come l'Emporio), 600 per il crollo. Cassiodoro, *Varie* III 29, parla di magazzini in rovina verso il 510 ma non dice quali.
+- Forma, colore e lunghezza del liquame; la scelta di un filo dopo il 536.
+
+### Lasciati fuori, e perché
+
+- I magazzini generici: i Cataloghi regionari danno solo quanti erano per regione (e al Palatino ne danno 48, dove il palazzo occupa tutto): niente posti né forme. Disegnarli vorrebbe dire inventarli.
+- Horrea Agrippiana (posto noto, al piede del Palatino: non è periferia; riserva 434); Lolliana (solo «probably in Region XIII»); Piperataria (bruciati sotto Commodo, poi sotto la basilica di Massenzio); Chartaria, Ummidiana, Nervae, Severiana (posto vago).
+
+### Fonti non lette
+
+- Il testo latino delle *Varie* III 29 e III 30; Rickman, *Roman Granaries and Store Buildings* (1971); Gatti sugli scavi di via Bodoni (BC 1885); Lanciani, *Forma Urbis*, tavole del Testaccio; le relazioni degli scavi della Farnesina (NS 1878-1880).

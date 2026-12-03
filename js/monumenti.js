@@ -448,6 +448,33 @@ function tegolePietro(B){
   B.falde(9+.04,.7,2+.04,-4.85,3+e,0,T,PI/2,P.mattone).cono(.97,.6,-5.75,2.4+e,0,T,14);
 }
 
+/* Magazzini (horrea), 3 dicembre 2026: corpi di celle in fila attorno a cortili lunghi, con un portico di colonne davanti alle celle e un solo portale
+   (Platner e Ashby, «Horrea Galbae»: cortili «surrounded by travertine colonnades, through which opened the chambers», muri «mostly in opus reticulatum»;
+   la pianta marmorea sulle vie di oggi; Ostia, Horrea Epagathiana e Grandi Horrea, guardati in fotografia). a, b: mezza larghezza e mezza profondità;
+   ali: corpi di celle lungo z (i cortili sono uno di meno). Altezze, numero delle celle, portico e tetti sono schema (src/testi/topografia-fonti.md). */
+function horreum(B,a,b,ali,o){
+  o=o||{}; var wd=o.wd||1.8, td=o.td||1, h=o.h||.8, M=o.muro||P.tufo, nc=ali-1, cw=(2*a-ali*wd)/nc, zl=b-td, k, i, porta=o.porta==null?Math.floor(nc/2):o.porta;
+  for(k=0;k<ali;k++){ var x=-a+wd/2+k*(wd+cw);
+    B.scatola(wd,h,2*zl,x,0,0,M).falde(2*zl+.1,.35,wd+.1,x,h,0,P.coppi,PI/2,M);
+    var n=Math.max(4,Math.round(2*zl/.55));
+    if(k>0) B.aperture(x-wd/2,-zl+.3,x-wd/2,zl-.3,n,0,.42,.22);                                       // le porte delle celle sul cortile a ovest del corpo
+    if(k<ali-1) B.aperture(x+wd/2,zl-.3,x+wd/2,-zl+.3,n,0,.42,.22);                                   // e su quello a est
+  }
+  [-1,1].forEach(function(q){ var z=q*(b-td/2);                                                       // i corpi di testata, con una fila di celle
+    B.scatola(2*a,h,td,0,0,z,M).falde(2*a+.1,.35,td+.1,0,h,z,P.coppi,0,M); });
+  for(k=0;k<nc;k++){ var x0=-a+wd+k*(wd+cw), x1=x0+cw, xc=(x0+x1)/2, nC=Math.max(4,Math.round(2*zl/.75));
+    [x0+.42,x1-.42].forEach(function(xc2){ B.colonne(xc2,-zl+.42,xc2,zl-.42,nC,.48,.035,0,P.travertino); });
+    [[x0+.21,.44],[x1-.21,.44]].forEach(function(s){ B.scatola(s[1],.05,2*zl-.4,s[0],.48,0,P.coppi); });      // il tetto basso del portico
+    [-1,1].forEach(function(q){ B.colonne(x0+.84,q*(zl-.42),x1-.84,q*(zl-.42),Math.max(2,Math.round((cw-1.68)/.75)),.48,.035,0,P.travertino);
+      B.scatola(cw-.84,.05,.44,xc,.48,q*(zl-.21),P.coppi); });
+    if(k===porta){                                                                                     // il portale sulla testata verso -z, come agli Horrea Epagathiana: cornice di mattone, due semicolonne, frontone
+      B.scatola(1.1,.72,.12,xc,0,-b-.06,P.mattone).vano(xc,0,-b-.125,-1,0,.42,.56).vano(xc,0,-b+td+.075,1,0,.42,.56);
+      [-1,1].forEach(function(q){ B.cilindro(.05,.62,xc+q*.4,0,-b-.12,P.mattone); });
+      B.falde(1.2,.2,.18,xc,.72,-b-.07,P.mattone,0,P.mattone);
+    }
+  }
+}
+
 /* complessi su terreno in pendenza: ogni corpo poggia alla quota del suo punto */
 function quota(x,z){ return Math.min(RM.h(x,z),RM.h(x+5,z),RM.h(x-5,z),RM.h(x,z+5),RM.h(x,z-5))-.1; }
 function suTerreno(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ return RM.h(X+lx*c+lz*s,Z-lx*s+lz*c)-q; }; }
@@ -2205,8 +2232,8 @@ var M=[
  }},
  /* Emporio. La Porticus Aemilia è posta sul muro superstite fra via Rubattino e via Florio (OpenStreetMap, relazione 17192321), che ne dà l'orientamento, e va da via Marmorata
     a via Franklin: 487 x 60 m, cinquanta navate a gradoni verso il fiume (ricostruzione di G. Gatti sulla Forma Urbis). Che il muro sia al centro dell'edificio è una nostra scelta.
-    I magazzini di Galba (circa 200 x 155 m, tre cortili) sono dietro, verso il Testaccio: la posizione è indicativa, la pianta è schematica. Banchine lungo la riva reale. */
- {id:'emporio', nome:'Emporio e Porticus Aemilia', x:-89.6,z:133, ry:.764, lunga:[48.7,4.2], zone:[[-15,13,8.6],[-5,13,8.6]], et:1, fa:function(B){
+    Banchine lungo la riva reale. I magazzini di Galba, che stavano qui dietro con le loro zone, sono dal 3 dicembre 2026 il monumento horreagalbae. */
+ {id:'emporio', nome:'Emporio e Porticus Aemilia', x:-89.6,z:133, ry:.764, lunga:[48.7,4.2], et:1, fa:function(B){
     var n=50, w=48.7/n, r=w/2-.04, j, k, i;
     for(j=0;j<4;j++){ var z0=-3+j*1.5, hh=.62+j*.17, arco=[];
       for(i=0;i<=5;i++) arco.push([r*Math.cos(PI*i/5), hh+r*Math.sin(PI*i/5)]);
@@ -2219,11 +2246,22 @@ var M=[
         }
       }
     }
-    B.aperture(24.35,-3,-24.35,-3,n,.05,.5);
-    for(k=0;k<4;k++){ var ax=-19.1+k*6.07; B.scatola(1.8,.95,15.5,ax,0,13,P.mattone).falde(15.6,.4,1.9,ax,.95,13,P.coppi,PI/2,P.mattone); }     // magazzini di Galba: quattro ali di celle, tre cortili
-    [-1,1].forEach(function(q){ B.scatola(20,.95,1.8,-10,0,13+q*6.85,P.mattone).falde(20.1,.4,1.9,-10,.95,13+q*6.85,P.coppi,0,P.mattone); });
+    B.aperture(24.35,-3,-24.35,-3,n,.05,.5);                                                                                                 // i magazzini di Galba sono dal 3 dicembre 2026 un monumento a sé (horreagalbae)
     B.scatola(47,1.5,1,0,-1.75,-12.7,P.travertino);                                                                                         // muro di banchina (27 novembre 2026: un metro di modello più verso terra; a -13,7 la sua faccia stava da 4,3 a 4,6 unità dall'asse del fiume, che è largo 5,6 per parte: 10-13 m dentro l'acqua)
     for(k=-4;k<=4;k++) B.scatola(1.8,1.15,1.2,k*5.2,-1.75,-13.6,P.travertino);                                                             // scale e rampe verso l'acqua
+ }},
+ /* Magazzini di Galba (3 dicembre 2026). Platner e Ashby: «on each side of the present Via Bodoni, about 200 metres long and 155 wide, enclosed by a wall», tre cortili.
+    Centro e asse da via Bodoni su OpenStreetMap (il lato lungo corre con la via, i cortili con via Zabaglia, come nella pianta marmorea riportata sulle vie di oggi). */
+ {id:'horreagalbae', nome:'Magazzini di Galba', etichetta:'Magazzini di Galba', x:-86.4,z:149.4, ry:.479, zone:[[0,0,[10.2,7.95],2.5]], libere:[[0,0,[10.7,8.45]]], fermo:[[0,0,10,7.75]], fa:function(B){ horreum(B,10,7.75,4); }},
+ /* Magazzini di Seio (3 dicembre 2026). Platner e Ashby: muri «between the Via Giovanni Branca, the Via Beniamino Franklin and the Tiber… south of the Emporium and near
+    the river». La voce non dà né misure né pianta: grandezza (70 x 50 m), un cortile e asse uguale ai magazzini di Galba sono schema, detto in scheda. */
+ {id:'horreaseiana', nome:'Magazzini di Seio', etichetta:'Magazzini di Seio', x:-109,z:158, ry:.479, zone:[[0,0,[3.7,2.7],2.5]], libere:[[0,0,[4.2,3.2]]], fermo:[[0,0,3.5,2.5]], fa:function(B){ horreum(B,3.5,2.5,2,{wd:1.4,td:.8}); }},
+ /* Cantine del vino (cellae vinariae) della Farnesina (3 dicembre 2026). Platner e Ashby: nel giardino della Farnesina, «just north of the line of the Aurelian wall»,
+    «buried beneath its glacis»; a pianterreno «vaulted store-rooms», sopra «courts surrounded by long porticoes». Sepolte dalle mura: nel modello ci sono fino al 271.
+    Misure (50 x 30 m), asse (quello del muro accanto) e lato delle aperture sono schema. */
+ {id:'cellaevinariae', nome:'Cantine del vino', etichetta:'Cantine del vino', x:-144,z:-4.5, ry:.61, zone:[[0,0,[2.6,1.6],2]], fermo:[[0,0,2.5,1.5]], fa:function(B){
+    B.scatola(5,.45,3,0,0,0,P.tufo).aperture(2.4,-1.5,-2.4,-1.5,9,0,.36,.3).aperture(-2.5,-1.4,-2.5,1.4,4,0,.36,.3);      // i magazzini a volta del pianterreno
+    B.dentro(0,.45,0,0,function(Q){ horreum(Q,2.5,1.5,2,{wd:.7,td:.45,h:.4,porta:-1}); });                                   // sopra, il cortile coi portici lunghi
  }},
  {id:'testaccio', nome:'Monte Testaccio', x:-83.3,z:184.4, ry:0, zone:[[-1.5,-1.3,8],[-2.8,-1.5,7],[-.5,-3.3,7],[.8,2.5,6.4],[3.3,6.5,4.8],[1.5,-7.5,4.3],[4.5,10.5,2.7],[2.8,-10.8,2.3],[4,12.5,1.5]], et:1, fa:function(B){       // collina di cocci d'anfora: 35 m sul piano, qui 1,8 volte tanto come gli altri rilievi; le zone (cerchi scelti per coprire il contorno con poco avanzo) tengono le case fuori dal monte
     /* Rifatto il 25 novembre 2026 sulle fonti lette (src/testi/topografia-fonti.md, sezione «Monte Testaccio»); contorno e gradoni rifatti la sera dello stesso giorno.
@@ -3140,7 +3178,7 @@ Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFer
 M.forEach(function(o){
   var h=PENDIO[o.id]?null:RM.hGrezza(o.x,o.z)-.05; o.quota=h;
   var st=D.MONUMENTI&&D.MONUMENTI[o.id], dal=st&&st[0][1]==='assente'&&st.length>1?(D.CANTIERI&&D.CANTIERI[o.id]?D.CANTIERI[o.id]-1:st[1][0]-8):0;      // monumento non ancora costruito: fino all'apertura del cantiere (otto anni prima) sul sito ci sono case (js/citta.js)
-  (o.zone||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:h,dal:dal};
+  (o.zone||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:h,dal:dal,mon:o.id};      // mon (3 dicembre 2026): di chi è la zona, per il suolo battuto attorno ai monumenti in uso (statoVieMon in js/citta.js)
     if(q[3]!=null) z.t=q[3];                                                                     // [x, z, raggio, sfumatura]: la sfumatura sottile per le piattaforme murate (RM.h in js/base.js)
     if(q[2] instanceof Array){ var gz=(o.ry||0)+(q[4]||0); z.r=0; z.a=q[2][0]; z.b=q[2][1]; z.c=Math.cos(gz); z.s=Math.sin(gz); z.R=Math.hypot(z.a,z.b); }      // [x, z, [mezza larghezza, mezza profondità], sfumatura, rotazione in più]: un rettangolo girato col monumento
     RM.zone.push(z); });

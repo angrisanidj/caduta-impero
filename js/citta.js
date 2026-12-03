@@ -1211,7 +1211,23 @@ RM.vicoli=(function(){
    di quelle case sono lasciate, senza attendere gli anni: serve al suolo fra le case e ai vicoli (js/base.js). Ogni casa pesa con la distanza
    (circa 60 m). Si rifà quando cambiano le case, quindi a passi d'anno: il degrado sale senza scatti. Con la veste le strisce d'erba sulle vie (VIE_ERBA) non servono più. */
 var SVW=136, SVH=164, svDati=new Uint8Array(SVW*SVH*4), svG=new Float32Array(SVW*SVH), svB=new Float32Array(SVW*SVH), svA=new Float32Array(SVW*SVH), svR=new Float32Array(SVW*SVH), svTex=null;      // R (3 dicembre 2026): quante delle case attorno sono lasciate, da subito (il suolo fra le case e i vicoli)
-function statoVie(){ if(!RM.statoVie) return; statoVieInizio(); statoVieCase(0,N); statoVieFine(); }
+function statoVie(anno){ if(!RM.statoVie) return; statoVieInizio(); statoVieCase(0,N); statoVieFine(anno); }
+/* I monumenti in uso contano come costruito (3 dicembre 2026, giro delle periferie: attorno ai magazzini del porto il suolo diventava prato). Ogni zona di un monumento in uso
+   in quell'anno (RM.zone, campo mon) aggiunge alla quantità di case (A) un peso per ogni punto di una griglia di 25 m dentro la sua pianta, come una casa abitata ogni 50 m;
+   G, B, R non cambiano (pesano zero, come le case abitate). Gli horti no (sono giardini). Il peso cala dal 560 al 760 e dal 760 è zero: l'800 resta com'era.
+   La firma dice quali monumenti contano: se cambia senza che cambino le case, la trama si rifà lo stesso (lo stato dipende dal solo anno). */
+var svFirma=null;
+function pesoMon(anno){ return 1-RM.sfuma(560,760,anno); }
+function firmaMon(anno){ var p=pesoMon(anno); if(!(p>0) || !RM.zone || !RM.statoMonumento) return '0'; var f=[p.toFixed(4)], vist={};
+  RM.zone.forEach(function(q){ if(!q.mon || vist[q.mon]) return; vist[q.mon]=1; if(q.mon.indexOf('horti')===0) return; if(RM.statoMonumento(q.mon,anno).s0==='uso') f.push(q.mon); });
+  return f.join(','); }
+function statoVieMon(anno){ var p=pesoMon(anno), i, j, ii, jj; if(!(p>0) || !RM.zone || !RM.statoMonumento) return;
+  RM.zone.forEach(function(q){ if(!q.mon || q.mon.indexOf('horti')===0 || RM.statoMonumento(q.mon,anno).s0!=='uso') return;
+    var R=q.a?q.R:q.r, x, z;
+    for(x=q.x-R;x<=q.x+R;x+=2.5) for(z=q.z-R;z<=q.z+R;z+=2.5){ if(RM.dZona(q,x,z)>(q.a?0:q.r)) continue;
+      var cx=(x+340)/5, cz=(z+390)/5;
+      for(jj=Math.max(0,Math.floor(cz-2));jj<=Math.min(SVH-1,Math.ceil(cz+2));jj++) for(ii=Math.max(0,Math.floor(cx-2));ii<=Math.min(SVW-1,Math.ceil(cx+2));ii++){
+        var dx=ii+.5-cx, dz=jj+.5-cz; svA[jj*SVW+ii]+=.25*p*Math.exp(-(dx*dx+dz*dz)/2.6); } } }); }
 function statoVieInizio(){ svG.fill(0); svB.fill(0); svA.fill(0); svR.fill(0); }      // a pezzi nell'arrivo (lavoro, più sotto): stesse somme nello stesso ordine
 function statoVieCase(k0,k1){ var i, j, k, b, cx, cz;
   for(k=k0;k<k1;k++){ b=isolati[k]; if(!b.vX) continue;
@@ -1219,7 +1235,8 @@ function statoVieCase(k0,k1){ var i, j, k, b, cx, cz;
     cx=(b.x+340)/5; cz=(b.z+390)/5;
     for(j=Math.max(0,Math.floor(cz-2));j<=Math.min(SVH-1,Math.ceil(cz+2));j++) for(i=Math.max(0,Math.floor(cx-2));i<=Math.min(SVW-1,Math.ceil(cx+2));i++){
       var dx=i+.5-cx, dz=j+.5-cz, w=Math.exp(-(dx*dx+dz*dz)/2.6), o=j*SVW+i; svA[o]+=w; svG[o]+=w*dec; svB[o]+=w*den; svR[o]+=w*lasc; } } }
-function statoVieFine(){ var k;
+function statoVieFine(anno){ var k;
+  if(anno!=null){ statoVieMon(anno); svFirma=firmaMon(anno); }
   for(k=0;k<SVW*SVH;k++){ var a=svA[k], o4=k*4; svDati[o4]=a>1e-4?Math.round(255*Math.min(1,svR[k]/a)):0; svDati[o4+1]=a>1e-4?Math.round(255*Math.min(1,svG[k]/a)):0; svDati[o4+2]=a>1e-4?Math.round(255*Math.min(1,svB[k]/a)):0; svDati[o4+3]=Math.round(255*Math.min(1,a/1.6)); }
   if(!svTex){ svTex=new THREE.DataTexture(svDati,SVW,SVH,THREE.RGBAFormat); svTex.magFilter=svTex.minFilter=THREE.LinearFilter; RM.statoVie.tex.value=svTex; }
   svTex.needsUpdate=true; }
@@ -1518,8 +1535,8 @@ function aggiorna(anno){
   for(k=0;k<alberi.length;k++) scriviAlberi(anno,k);
   if(da.length || daStringere){ daStringere=false;
     PACCHI().forEach(function(p){ p.stringi(); });
-    gLuci.attributes.color.needsUpdate=true; gLuci.attributes.position.needsUpdate=true; aggiornaVie(); statoVie();
-  }
+    gLuci.attributes.color.needsUpdate=true; gLuci.attributes.position.needsUpdate=true; aggiornaVie(); statoVie(anno);
+  } else if(RM.statoVie && firmaMon(anno)!==svFirma) statoVie(anno);      // cambiano solo i monumenti in uso (statoVieMon)
   fineAnno(anno);
 }
 /* LA SCRITTURA A PEZZI (28 novembre 2026; l'utente: «rendere più fluido tutto dal cell»). Sui dispositivi al tocco, all'arrivo a una tappa (js/pagina.js chiama i moduli con
@@ -1536,12 +1553,12 @@ function iniziaLavoro(anno){
 function avanzaLavoro(scad){ var L=lavoro, n;
   while(performance.now()<scad){
     if(L.fase===0){ for(n=0;n<6 && L.k<L.da.length;n++) scriviCasa(L.da[L.k++],L.ctx); if(L.k>=L.da.length){ L.fase=1; L.j=0; } }
-    else if(L.fase===1){ if(L.j<alberi.length) scriviAlberi(L.ctx.anno,L.j++); else { L.fase=L.scritte?2:5; L.pacchi=PACCHI(); L.j=0; } }
+    else if(L.fase===1){ if(L.j<alberi.length) scriviAlberi(L.ctx.anno,L.j++); else { L.fase=L.scritte?2:(RM.statoVie && firmaMon(L.ctx.anno)!==svFirma?4:5); L.pacchi=PACCHI(); L.j=0; } }      // anche senza case cambiate si rifà lo stato delle vie se cambiano i monumenti in uso
     else if(L.fase===2){ if(L.j<L.pacchi.length) L.pacchi[L.j++].stringi(); else { daStringere=false; gLuci.attributes.color.needsUpdate=true; gLuci.attributes.position.needsUpdate=true; L.fase=3; } }
     else if(L.fase===3){ aggiornaVie(); L.fase=4; }
     else if(L.fase===4){ if(!RM.statoVie) L.fase=5; else { statoVieInizio(); L.j=0; L.fase=6; } }
     else if(L.fase===6){ statoVieCase(L.j,Math.min(N,L.j+300)); L.j+=300; if(L.j>=N) L.fase=7; }      // lo stato delle vie a pacchi di 300 case
-    else if(L.fase===7){ statoVieFine(); L.fase=5; }
+    else if(L.fase===7){ statoVieFine(L.ctx.anno); L.fase=5; }
     else { lavoro=null; if(RM.chiediOmbra) RM.chiediOmbra(); if(RM.caseFatte) RM.caseFatte.forEach(function(f){ f(L.ctx.anno); }); return; } } }
 RM.caseLavoro=function(){ return !!lavoro; };      // per js/pagina.js e per le prove
 RM.frame.push(function(){ if(lavoro && !(RM.arrivoInCorso && RM.arrivoInCorso())) avanzaLavoro(performance.now()+RM.PEZZO_MS); });      // dopo gli altri moduli dell'arrivo (js/pagina.js), così le scene della tappa non aspettano le case
