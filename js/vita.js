@@ -670,6 +670,12 @@ var tX=0, tZ=1;      // la direzione della via nell'ultimo punto (sulla)
 /* Chi è lontano dalla camera (più di 450 m) si muove un fotogramma su tre, con un passo tre volte più lungo: a quella distanza non si vede, e il lavoro per fotogramma
    cala di quasi due terzi. lontano(o,j): 1 vicino, 3 lontano e tocca a lui, 0 lontano e non tocca a lui (la posizione resta quella di prima). */
 var FC=0, CX=0, CZ=0, CY2=0;
+/* La quota di chi gira attorno all'isolato (3 dicembre 2026, controllo a tappeto: i piedi stavano alla base della casa, b.y, e sui pendii quasi tutti i passanti dei vicoli
+   camminavano sotto il nastro del vicolo, in media 2,4 m). Ora la quota del suolo disegnato ai quattro angoli del giro, più il rialzo del vicolo, presa una volta per isolato
+   e interpolata lungo il lato: nessun calcolo in più per fotogramma. */
+function quotaGiro(b,hs,hz,ca,sa,lato,f){ var k=hs*1000+hz;
+  if(b._gk!==k){ b._gk=k; b._gh=[[-hs,hz],[hs,hz],[hs,-hz],[-hs,-hz]].map(function(c){ return RM.hSuolo(b.x+c[0]*ca+c[1]*sa,b.z-c[0]*sa+c[1]*ca)+.05; }); }
+  var a=b._gh[lato], c=b._gh[(lato+1)%4]; return a+(c-a)*f; }
 function lontano(o,j){ var dx=pos[o]-CX, dz=pos[o+2]-CZ, d2=dx*dx+dz*dz+CY2; if(d2<2025) return 1; if(d2<8100) return (j+FC)%3?0:3; return (j+FC)%6?0:6; }      // oltre 900 m un fotogramma su sei (25 novembre 2026: nel 300, con la città piena, la gente costava 6 millesimi per fotogramma; i più sono lontani)
 function muoviGente(dt){
   var j=0, n, b, s, o, vp, tt, f, hs, lx, lz, ca, sa, lato, k, L;
@@ -687,7 +693,7 @@ function muoviGente(dt){
       if(b.vv<0 || (q%2===1 && b.vicoli)){                                                 // nei vicoli, attorno all'isolato
         ca=Math.cos(b.ry); sa=Math.sin(b.ry); lato=s|0; f=s-lato; var mV=Math.min(.45,.5*(b.vuoto||1)); hs=b.w/2+mV; var hz=b.d/2+mV;      // a metà del vicolo verso il vicino (3 dicembre 2026: nei quartieri fitti fra due case restano 3-5 m)
         if(lato===0){ lx=-hs+2*hs*f; lz=hz; } else if(lato===1){ lx=hs; lz=hz-2*hz*f; } else if(lato===2){ lx=hs-2*hs*f; lz=-hz; } else { lx=-hs; lz=-hz+2*hz*f; }
-        pos[o]=b.x+lx*ca+lz*sa; pos[o+1]=b.y+.16; piedi[j]=b.y; pos[o+2]=b.z-lx*sa+lz*ca;
+        pos[o]=b.x+lx*ca+lz*sa; var yG=quotaGiro(b,hs,hz,ca,sa,lato,f); pos[o+1]=yG+.16; piedi[j]=yG; pos[o+2]=b.z-lx*sa+lz*ca;
       } else {
         vp=vie[b.vv]; tt=b.vi+(3+2*q+(q>1?3:0))*(Math.abs(s-2)-1);                                 // avanti e indietro lungo la via di casa, per una sessantina di metri
         sulla(vp,tt,((j*.618034)%1-.5)*1.5*vp.larga,o,j);

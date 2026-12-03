@@ -413,6 +413,8 @@ Forma.prototype.qu=function(gr,a,b,c,d,u){
   var v=[a,b,c,d]; [[0,1,2],[0,2,3]].forEach(function(t){ t.forEach(function(k){ this.g[gr].push(v[k][0],v[k][1],v[k][2],u[k][0],u[k][1]); },this); },this); return this;
 };
 Forma.prototype.t=function(gr,a,b,c){ [a,b,c].forEach(function(p){ this.g[gr].push(p[0],p[1],p[2],.01,.99); },this); return this; };
+/* come t, ma con le coordinate della trama date punto per punto (3 dicembre 2026: le falde triangolari dei tetti a padiglione erano fatte con t e restavano lisce, senza coppi) */
+Forma.prototype.tu=function(gr,a,b,c,u){ [a,b,c].forEach(function(p,k){ this.g[gr].push(p[0],p[1],p[2],u[k][0],u[k][1]); },this); return this; };
 Forma.prototype.muri=function(h){
   var s=.5;
   return this.q(0,[-s,0,s],[s,0,s],[s,h,s],[-s,h,s]).q(0,[s,0,-s],[-s,0,-s],[-s,h,-s],[s,h,-s]).q(0,[s,0,s],[s,0,-s],[s,h,-s],[s,h,s]).q(0,[-s,0,-s],[-s,0,s],[-s,h,s],[-s,h,-s]);
@@ -452,7 +454,7 @@ var FORME=[
     return f.q(2,[-c,.04,c],[c,.04,c],[c,.04,-c],[-c,.04,-c],1).fine(); })(),
   (function(){ var f=new Forma().muri(.72), r=.2;                                      // a padiglione
     f.q(1,[-o,.7,o],[o,.7,o],[r,1,0],[-r,1,0]).q(1,[o,.7,-o],[-o,.7,-o],[-r,1,0],[r,1,0]);
-    return f.t(1,[o,.7,o],[o,.7,-o],[r,1,0]).t(1,[-o,.7,-o],[-o,.7,o],[-r,1,0]).fine(); })()
+    return f.tu(1,[o,.7,o],[o,.7,-o],[r,1,0],[[0,0],[1,0],[.5,1]]).tu(1,[-o,.7,-o],[-o,.7,o],[-r,1,0],[[0,0],[1,0],[.5,1]]).fine(); })()
 ];
 /* Domus (vedi in testa): i tetti scendono verso l'interno, come nelle case ad atrio. Davanti l'atrio, col foro del compluvio e sotto la vasca; dietro il peristilio, un giardino
    a cielo aperto col suo colonnato. Il pavimento sta a un terzo dell'altezza, per restare sopra il terreno anche in pendenza. Misure e numero delle colonne indicativi. */
@@ -1022,7 +1024,7 @@ function geoSolarata(portico){ var f=new Forma(), E=.78, F=.44, s=.5, oo=.53, xa
 /* La casa a un piano: muri fino a 0,6, tetto di paglia a due falde (colmo a 1) o a padiglione, con la falda che sporge */
 function geoTerrinea(padiglione){ var f=new Forma(), E=.6, s=.5, oo=.58;
   [[[-s,s],[s,s]],[[s,-s],[-s,-s]],[[s,s],[s,-s]],[[-s,-s],[-s,s]]].forEach(function(q){ var l=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]); f.qu(0,[q[0][0],0,q[0][1]],[q[1][0],0,q[1][1]],[q[1][0],E,q[1][1]],[q[0][0],E,q[0][1]],[[0,0],[l,0],[l,1],[0,1]]); });
-  if(padiglione){ var r=.16; f.q(1,[-oo,E-.04,oo],[oo,E-.04,oo],[r,1,0],[-r,1,0]).q(1,[oo,E-.04,-oo],[-oo,E-.04,-oo],[-r,1,0],[r,1,0]).t(1,[oo,E-.04,oo],[oo,E-.04,-oo],[r,1,0]).t(1,[-oo,E-.04,-oo],[-oo,E-.04,oo],[-r,1,0]); }
+  if(padiglione){ var r=.16; f.q(1,[-oo,E-.04,oo],[oo,E-.04,oo],[r,1,0],[-r,1,0]).q(1,[oo,E-.04,-oo],[-oo,E-.04,-oo],[-r,1,0],[r,1,0]).tu(1,[oo,E-.04,oo],[oo,E-.04,-oo],[r,1,0],[[0,0],[1,0],[.5,1]]).tu(1,[-oo,E-.04,-oo],[-oo,E-.04,oo],[-r,1,0],[[0,0],[1,0],[.5,1]]); }
   else { timpano(f,0,[-s,-s],[-s,s],E,1,.97); timpano(f,0,[s,s],[s,-s],E,1,.97);
     f.q(1,[-oo,E-.05,oo],[oo,E-.05,oo],[oo,1,0],[-oo,1,0]).q(1,[oo,E-.05,-oo],[-oo,E-.05,-oo],[-oo,1,0],[oo,1,0]); }
   return f.fine(); }
@@ -1331,7 +1333,7 @@ function alberoGeo(sp,det){
   return B.geometria();
 }
 var alberi=[[],[]];
-isolati.forEach(function(b,i){ var rnd=RM.casuale(b.seme^0x5BD1E995); if(rnd()<(b.tipo===3&&b.dentro?.65:b.fato===2?.4:b.fato===0&&b.fit>.5?.5:.24)) alberi[rnd()<(b.orto?.45:0)?0:1].push({x:b.x+(rnd()-.5)*3,z:b.z+(rnd()-.5)*3,s:.7+rnd()*.7,r:rnd()*6.283,b:i}); });   // negli orti, e selvatici fra le rovine; nella domus in rovina il giardino del peristilio inselvatichito, con più alberi (26 novembre 2026)
+isolati.forEach(function(b,i){ var rnd=RM.casuale(b.seme^0x5BD1E995); if(rnd()<(b.tipo===3&&b.dentro?.65:b.fato===2?.4:b.fato===0&&b.fit>.5?.5:.24)) { var kA=rnd()<(b.orto?.45:0)?0:1, alI={x:b.x+(rnd()-.5)*3,z:b.z+(rnd()-.5)*3,s:.7+rnd()*.7,r:rnd()*6.283,b:i}; if(liberoAlbero(alI.x,alI.z)) alberi[kA].push(alI); } });   // negli orti (3 dicembre 2026: mai sulle strade, stessi numeri a caso), e selvatici fra le rovine; nella domus in rovina il giardino del peristilio inselvatichito, con più alberi (26 novembre 2026)
 /* negli horti: pini e lecci curati; dal 26 novembre 2026 mai sopra i pezzi dei giardini (RM.hortiIngombri, js/monumenti.js) né sulle strade che li attraversano (i numeri a caso si estraggono lo stesso: gli altri alberi restano dove sono).
    E gli alberi che nascono da soli dopo l'abbandono (b -3): fichi e olmi, come fra le rovine delle case, dall'anno in cui js/dati.js lascia il giardino (ipotesi, detta nella scheda). */
 var HORTI_ID=['hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris'];      // nell'ordine di RM.HORTI
@@ -1344,7 +1346,7 @@ RM.HORTI.forEach(function(h,kh){ var rnd=RM.casuale(semePosto(Math.round(h[0]*10
   if(mie.length) mie.forEach(function(q){ var al={x:q.x,z:q.z,s:q.s*(.88+.24*rnd()),r:rnd()*6.283,b:-4,sp:q.sp,cresce:st?st[0]:9999}; if(liberoAlbero(al.x,al.z)) alberi[q.sp===0?0:1].push(al); });
   else for(k=0;k<h[2]*h[2]/9;k++){ var a=rnd()*6.283, r=Math.sqrt(rnd())*h[2], sp=rnd()<.4?0:1, al={x:h[0]+r*Math.cos(a),z:h[1]+r*Math.sin(a),s:.8+rnd()*.7,r:rnd()*6.283,b:-1}; if(liberoAlbero(al.x,al.z)) alberi[sp].push(al); }
   if(st) for(k=0;k<h[2]*h[2]/2.2;k++){ var a2=r2()*6.283, rr=Math.sqrt(r2())*h[2]*.92, sel={x:h[0]+rr*Math.cos(a2),z:h[1]+rr*Math.sin(a2),s:.75+r2()*.6,r:r2()*6.283,b:-3,dal:st[0]+5+40*r2()}; if(liberoAlbero(sel.x,sel.z)) alberi[1].push(sel); } });
-(function(){ var rnd=RM.casuale(478); for(var f=0;f<260;f++){ var t=rnd(), pf=RM.curvaFiume.getPoint(.12+t*.76), lato=rnd()<.5?-1:1, tg=RM.curvaFiume.getTangent(.12+t*.76); alberi[1].push({x:pf.x-tg.z*lato*(9+rnd()*4),z:pf.z+tg.x*lato*(9+rnd()*4),s:.6+rnd()*.5,r:rnd()*6.283,b:-2}); } })();   // rive: una fila a sé, che dipende solo dal fiume
+(function(){ var rnd=RM.casuale(478); for(var f=0;f<260;f++){ var t=rnd(), pf=RM.curvaFiume.getPoint(.12+t*.76), lato=rnd()<.5?-1:1, tg=RM.curvaFiume.getTangent(.12+t*.76); var alR={x:pf.x-tg.z*lato*(9+rnd()*4),z:pf.z+tg.x*lato*(9+rnd()*4),s:.6+rnd()*.5,r:rnd()*6.283,b:-2}; if(liberoAlbero(alR.x,alR.z)) alberi[1].push(alR); } })();   // rive: una fila a sé, che dipende solo dal fiume (3 dicembre 2026: mai sulle strade lungo la riva)
 /* dalle due liste di prima alle sette specie, per posto: lungo il fiume pioppi; negli horti pini e lecci; negli orti ulivi, pini e lecci; fra le rovine fichi e olmi
    (fino al 25 novembre 2026 lecci e pini: ma sui muri di Roma gli alberi autoctoni come il leccio sono sempre stati scarsi, Celesti-Grapow e Ricotta 2021) */
 alberi=(function(){ var L=[alberi[0],[],[],[],[],[],[]];
