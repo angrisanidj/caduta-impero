@@ -1059,3 +1059,37 @@ Per chi disegna le case:
 Schema, detto nel piede: quale forma tocchi a quale lotto; quanto un caseggiato riempia il lotto; le misure delle due forme nuove; il colore del suolo battuto.
 
 Non letti: la pagina delle Case a Giardino di Ostia (il file non si è aperto); la scheda propria della Casa dei Dipinti (letta solo la riga nella pagina accanto); le voci dello Smith «Insula» e «Ambitus» (non esistono con i nomi provati); Festo su *ambitus*; le pagine della Sovrintendenza sulle case del Celio (Case Romane di Santi Giovanni e Paolo) e sulle domus tarde di Roma; Packer, *The Insulae of Imperial Ostia* (1971); Guidobaldi sulle domus tardoantiche di Roma; studi sulle aule absidate.
+
+## Le rovine delle case (3 dicembre 2026)
+
+Richiesta: rifare le rovine delle case specie per specie, sulle forme rivedute lo stesso giorno (`js/citta.js`: `geoRovinaInsula`, `geoRovinaBassa`, `geoRovinaL`, `geoRovinaDomus`, shader `RUDERE_F`).
+
+Immagini guardate (Wikimedia Commons; restano fuori dalla pagina):
+- «Ostia antica - Casa di Diana 01.JPG», Massimop, CC BY-SA 3.0: muri di mattone alti, intonaco dipinto rimasto all'interno.
+- «Ostia Antica - R3 Caseggiato degli Aurighi large P1110138.jpg», Lalupa, CC BY-SA 4.0: facciata di mattone alta, grandi archi di scarico, porte delle botteghe con l'architrave, finestre dei piani alti, cresta irregolare.
+- «Ostia Antica - R3 Caseggiato degli Aurighi murature a botte P1110131.jpg», Lalupa, CC BY-SA 4.0: del piano terra restano le volte a botte.
+- «Insula Ara Coeli - Rome (IT62) - 2021-08-27 - 1.jpg», Chabe01, CC BY-SA 4.0: botteghe al piano terra con piattabande di mattoni, al piano sopra volte a botte aperte, muri a gradini dove sono caduti.
+- «Ostia Antica street with shops.jpg», Kleuske, CC BY 2.5: lungo la via le botteghe sono ridotte a file di pilastri e muri bassi perpendicolari alla strada, archi qua e là, erba.
+- «Domus della Fortuna Annonaria.jpg», Udimu, CC BY-SA 3.0 (pianta): stanze attorno a un peristilio con una vasca nel mezzo, sala absidata.
+- «House of the Fortuna Annonaria 06.jpg», MumblerJamie, CC BY-SA 2.0: pavimento a mosaico, muri bassi.
+- «Domus di Amore e Psiche Ostia Antica 2006-09-08 n1.jpg», Marie-Lan Nguyen, CC BY 2.5: muri di mattone di tre-quattro metri, tre colonne in piedi, pavimento.
+- «Caseggiato degli aurighi 2.jpg», Rudolfo Kithera, CC0: archi, una colonna in piedi nel cortile, muro basso in primo piano.
+
+Che cosa se ne è preso: i muri hanno spessore (circa un metro) e una cresta; le aperture sono vere e in metri: porte delle botteghe di tre metri ogni quattro e venti, con la piattabanda e l'arco di scarico; finestrelle del mezzanino; file di finestre di un metro ogni due metri e sessanta, un piano ogni tre metri. Le botteghe stanno in basso e quindi, quando il muro cala, sono l'ultima cosa che si riconosce. Lungo i lati delle botteghe restano i tramezzi bassi perpendicolari alla via. Nelle domus: muri bassi sulla pianta delle stanze, colonne del peristilio in parte in piedi e in parte a terra, il bordo della vasca.
+
+Frasi lette: nessuna nuova. Cassiodoro, *Variae* nella traduzione di Hodgkin (archive.org): si è letto solo l'indice, dove II 7 è «Embellishment of City», III 29 «Repair of granaries in Rome», III 31 «Conservation of aqueducts and temples in Rome»; il testo delle lettere non è stato raggiunto (pagina troppo lunga; Project Gutenberg aveva il certificato scaduto). Restano valide le fonti già annotate in «Strade e rovine» e «Le case altomedievali».
+
+Per chi disegna le rovine (anni dall'abbandono; «visto» = in una fotografia guardata, «probabile» = coerente con le fotografie ma non visto in quella fase, «schema» = scelta nostra):
+
+| Specie | 50 anni | 150 anni | 300 anni | Immagine | Certezza |
+|---|---|---|---|---|---|
+| Insula, guscio alto (forme 0, 1, 2; un terzo circa dei lotti) | tetto e solai caduti; muri esterni quasi interi, con le file di finestre vuote e le botteghe al piano terra; un lato più basso; macerie dentro e nei vicoli | muri alti dove reggono gli angoli, cresta irregolare; le botteghe ancora leggibili | si abbassa di un altro decimo; erba e edera sulla cresta e al piede | Aurighi, Diana, Ara Coeli | visto per la forma; schema i tempi e quale lato cade |
+| Insula, rudere basso (forme 0, 1, 2, il resto) | muri a uno o due piani, rotti; tramezzi delle botteghe su due lati | muri bassi con le porte delle botteghe | muretti e cumuli | via delle botteghe di Ostia | visto per la forma finale; schema i tempi |
+| Insula a L (forma 6) | guscio sulle due ali, tramezzo lungo in ogni ala, botteghe sui due lati esterni | come il guscio alto | come il guscio alto | nessuna rovina di questa pianta guardata | probabile la forma; schema il resto |
+| Domus (forme 3 e 7) | muri delle stanze fino a tre metri e mezzo; colonne del peristilio in piedi o a terra; bordo della vasca e dell'impluvio | muri da uno a due metri; colonne spezzate più basse | muri bassi, qualche colonna, giardino a macchia | Amore e Psiche, Fortuna Annonaria | visto per la forma; schema numero e posto delle colonne rimaste, i tempi |
+| Case basse (forme 4 e 5) | stessa forma del rudere basso, senza botteghe né finestre | tracce | tracce | nessuna | schema |
+| Case altomedievali lasciate | come prima del 3 dicembre (forma di allora) | | | nessuna | schema |
+
+Schema, detto nel piede: in che ordine e in quanto tempo cadessero le case di Roma; quale lato cade; quante botteghe e colonne restano; la tinta chiara delle creste. Le volte a botte del piano terra (Aurighi, Ara Coeli) non sono disegnate.
+
+Non letti: Santangeli Valenzani e Meneghini sulla fine delle case di Roma (nessuna pagina libera cercata, per il tempo); il testo delle lettere di Cassiodoro; Packer sulle insulae di Ostia.

@@ -388,8 +388,7 @@ var texRudere=RM.tela(64,64,function(g,W,H){                     // muro scrosta
   g.fillStyle='#d9cfc0'; g.fillRect(0,0,W,H);
   for(var i=0;i<120;i++){ g.fillStyle=['rgba(160,100,70,.45)','rgba(95,82,66,.28)','rgba(240,232,215,.45)','rgba(110,120,80,.25)','rgba(150,95,65,.3)'][(rf()*5)|0]; g.fillRect(rf()*W,rf()*H,3+rf()*10,2+rf()*6); }
   for(var y=0;y<H;y+=4){ g.fillStyle='rgba(90,60,40,.07)'; g.fillRect(0,y,W,1); }
-  g.fillStyle='#3a2d24'; [[12,8],[42,8],[12,36],[42,36]].forEach(function(f){ g.fillRect(f[0],f[1],9,12); });
-  g.fillStyle='rgba(60,50,40,.35)'; g.fillRect(0,58,W,6);
+  g.fillStyle='rgba(60,50,40,.35)'; g.fillRect(0,58,W,6);      // 3 dicembre 2026: tolte le quattro finestre dipinte; le aperture delle insulae le fa lo shader (RUDERE_F), in metri veri
   g.fillStyle='rgba(40,30,24,.8)'; for(var x=1;x<W;x+=5){ g.fillRect(x,29,2,2); g.fillRect(x+2,2,2,2); }      // i fori delle travi dei solai (27 novembre 2026): il legno se n'è andato per primo, nei muri restano i buchi; nessun numero a caso, la fila degli altri non cambia
 });
 var texIncolto=RM.tela(64,64,function(g,W,H){                    // il suolo fra le rovine (26 novembre 2026): terra e calcinacci grigio-bruni, sassi e cocci, erba secca e ciuffi verdi a chiazze; prima era un prato giallo-verde
@@ -518,7 +517,8 @@ function geoDomusGrande(){ var f=new Forma(), T=1, B=.8, y0=.42, xp=.38, zp0=-.4
     f.q(5,[x-r,y0,z+r],[x+r,y0,z+r],[x+r,B,z+r],[x-r,B,z+r],1).q(5,[x+r,y0,z-r],[x-r,y0,z-r],[x-r,B,z-r],[x+r,B,z-r],1).q(5,[x+r,y0,z+r],[x+r,y0,z-r],[x+r,B,z-r],[x+r,B,z+r],1).q(5,[x-r,y0,z-r],[x-r,y0,z+r],[x-r,B,z+r],[x-r,B,z-r],1); });
   return f.fine(); }
 FORME[7]=geoDomusGrande();
-/* guscio: muri perimetrali a creste rotte, due tramezzi. Alto 1: l'istanza lo abbassa man mano che crolla */
+/* guscio: muri perimetrali a creste rotte, due tramezzi. Alto 1: l'istanza lo abbassa man mano che crolla. Dal 3 dicembre 2026 resta solo per i muri antichi in cui sta una
+   casa altomedievale (bassoM) e per le case altomedievali lasciate (medLasc): le altre rovine hanno le forme qui sotto (geoRovinaInsula, geoRovinaL, geoRovinaDomus) */
 var geoRudere=(function(){ var f=new Forma(), n=4, lati=[[-s,s,s,s],[s,s,s,-s],[s,-s,-s,-s],[-s,-s,-s,s]],
     alt=[[[1,1],[.92,.7],[.7,.96],[.96,.82]],[[.82,.82],[.36,.3],[.3,.9],[1,1]],[[.66,.52],[.94,.94],[.94,.8],[.46,.2]],[[.9,.9],[.74,.6],[.2,.26],[.6,.88]]];
   lati.forEach(function(l,i){ for(var k=0;k<n;k++){ var x0=l[0]+(l[2]-l[0])*k/n, z0=l[1]+(l[3]-l[1])*k/n, x1=l[0]+(l[2]-l[0])*(k+1)/n, z1=l[1]+(l[3]-l[1])*(k+1)/n, h=alt[i][k];
@@ -529,15 +529,96 @@ var geoRudere=(function(){ var f=new Forma(), n=4, lati=[[-s,s,s,s],[s,s,s,-s],[
    ruderi bassi: un foglio di muro, che dall'alto è una linea, con due file di finestre stirate su tutta l'altezza (un muro di dieci metri sembrava di un piano solo). Ora:
    quattro file di finestre vuote sull'altezza intera (circa un piano ogni tre metri nei gusci più alti), gli angoli più alti dei tratti di mezzo, un lato quasi caduto
    (quale, cambia col quarto di giro del posto: b.giro), e sulla cresta di ogni tratto una lastra larga quaranta centimetri che prende la luce, perché dall'alto si veda
-   lo spessore. Quanto restasse in piedi e come è una resa: nessuna fonte letta descrive le insulae in rovina. 84 triangoli invece di 36. */
-var geoGuscio=(function(){ var f=new Forma(), n=5, lati=[[-s,s,s,s],[s,s,s,-s],[s,-s,-s,-s],[-s,-s,-s,s]],
-    alt=[[[1,.97],[.86,.9],[.94,.82],[.8,.88],[.93,1]],[[.98,.9],[.66,.58],[.44,.36],[.5,.62],[.86,.95]],[[.95,.9],[.78,.84],[.9,.7],[.62,.72],[.8,1]],[[1,.56],[.3,.2],[.16,.2],[.24,.34],[.5,.62]]];
-  lati.forEach(function(l,i){ var ex=(l[2]-l[0])/n, ez=(l[3]-l[1])/n, ln=Math.hypot(ex,ez), nx=-ez/ln*.018, nz=ex/ln*.018;
-    for(var k=0;k<n;k++){ var x0=l[0]+ex*k, z0=l[1]+ez*k, x1=x0+ex, z1=z0+ez, h=alt[i][k];
-      f.qu(0,[x0,0,z0],[x1,0,z1],[x1,h[1],z1],[x0,h[0],z0],[[k*.4,0],[(k+1)*.4,0],[(k+1)*.4,h[1]*2],[k*.4,h[0]*2]]);
-      f.q(0,[x0-nx,h[0],z0-nz],[x1-nx,h[1],z1-nz],[x1+nx,h[1],z1+nz],[x0+nx,h[0],z0+nz],1); } });      // il muro e la sua cresta
-  f.qu(0,[-.1,0,-s],[-.1,0,s],[-.1,.46,s],[-.1,.78,-s],[[0,0],[2,0],[2,.92],[0,1.56]]).qu(0,[-.1,0,.12],[s,0,.12],[s,.3,.12],[-.1,.58,.12],[[0,0],[1.2,0],[1.2,.6],[0,1.16]]);      // due tramezzi, più bassi
-  return f.fine(); })();
+   lo spessore. Quanto restasse in piedi e come è una resa: nessuna fonte letta descrive le insulae in rovina. 84 triangoli invece di 36.
+   Dal 3 dicembre 2026 il guscio è geoRovinaInsula, qui sotto (muri spessi, aperture in metri veri): geoGuscio è tolta. */
+/* ---------- Le rovine delle case, specie per specie (3 dicembre 2026) ----------
+   La richiesta dell'utente: «ricostruisci rovine», diverse nella Suburra e nelle zone ricche. Fotografie guardate (in coda a src/testi/vita-roma-fonti.md, «Le rovine delle case»):
+   a Ostia il Caseggiato degli Aurighi e la Casa di Diana, a Roma l'insula dell'Ara Coeli: muri di mattoni spessi quasi un metro, in piedi per uno o due piani, con la cresta
+   irregolare; le porte delle botteghe con la piattabanda di mattoni e sopra l'arco di scarico; le file di finestre vuote; tetti e solai spariti. Lungo una via di Ostia le botteghe
+   sono ridotte a file di muri bassi perpendicolari alla strada. Nelle domus di Amore e Psiche e della Fortuna Annonaria restano muri di un metro o due sulla pianta delle stanze,
+   qualche colonna del peristilio in piedi, la vasca col suo bordo.
+   Qui: ogni muro ha due facce e la cresta (lo spessore); le aperture le disegna lo shader dei ruderi (RUDERE_F) in metri veri, così una finestra resta della sua misura quando il
+   muro si abbassa e il piano delle botteghe, che sta in basso, resta per ultimo; i tramezzi delle botteghe sono muri bassi perpendicolari a due lati. Coordinate della trama: u oltre
+   1000 vuol dire muro interno (niente aperture), oltre 2000 pietra chiara (colonne, bordi delle vasche). Altezze dei tratti, quali lati cadono, quante botteghe e quante colonne
+   restano sono uno schema, fissato una volta per tutte (RM.casuale): nessuna fonte letta dice in che ordine caddero le case di Roma. */
+function muroSpesso(f,a,b,h0,h1,t,mu){ var dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz), nx=-dz/l*t/2, nz=dx/l*t/2, L=l*2; mu=mu||0;      // un muro dritto spesso t, da a a b, con la cresta
+  f.qu(0,[a[0]+nx,0,a[1]+nz],[b[0]+nx,0,b[1]+nz],[b[0]+nx,h1,b[1]+nz],[a[0]+nx,h0,a[1]+nz],[[mu,0],[mu+L,0],[mu+L,h1*2],[mu,h0*2]]);
+  f.qu(0,[b[0]-nx,0,b[1]-nz],[a[0]-nx,0,a[1]-nz],[a[0]-nx,h0,a[1]-nz],[b[0]-nx,h1,b[1]-nz],[[mu+L,0],[mu,0],[mu,h0*2],[mu+L,h1*2]]);
+  f.qu(0,[a[0]+nx,h0,a[1]+nz],[b[0]+nx,h1,b[1]+nz],[b[0]-nx,h1,b[1]-nz],[a[0]-nx,h0,a[1]-nz],[[mu,.1],[mu+L,.1],[mu+L,.12],[mu,.12]]); }
+/* il guscio sul contorno cont (giro antiorario visto dall'alto, come i lati delle case), con le altezze prof[lato] ai punti di ogni lato (il primo e l'ultimo sono gli angoli,
+   uguali a quelli dei lati vicini: niente fessure), spesso t; dentro = anche la faccia interna */
+function guscioForma(f,cont,prof,t,dentro){ var m=cont.length, inn=[], i, k, u=0;
+  for(i=0;i<m;i++){ var p=cont[(i+m-1)%m], c=cont[i], q=cont[(i+1)%m], l1=Math.hypot(c[0]-p[0],c[1]-p[1]), l2=Math.hypot(q[0]-c[0],q[1]-c[1]);
+    inn.push([c[0]+t*((c[1]-p[1])/l1+(q[1]-c[1])/l2),c[1]-t*((c[0]-p[0])/l1+(q[0]-c[0])/l2)]); }      // l'angolo interno: per piante ad angoli retti la somma delle due normali verso dentro
+  for(i=0;i<m;i++){ var A=cont[i], B=cont[(i+1)%m], A2=inn[i], B2=inn[(i+1)%m], hh=prof[i], n=hh.length-1, L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+    for(k=0;k<n;k++){ var s0=k/n, s1=(k+1)/n, h0=hh[k], h1=hh[k+1], u0=u+L*s0*2, u1=u+L*s1*2;
+      var P0=[A[0]+(B[0]-A[0])*s0,A[1]+(B[1]-A[1])*s0], P1=[A[0]+(B[0]-A[0])*s1,A[1]+(B[1]-A[1])*s1], Q0=[A2[0]+(B2[0]-A2[0])*s0,A2[1]+(B2[1]-A2[1])*s0], Q1=[A2[0]+(B2[0]-A2[0])*s1,A2[1]+(B2[1]-A2[1])*s1];
+      f.qu(0,[P0[0],0,P0[1]],[P1[0],0,P1[1]],[P1[0],h1,P1[1]],[P0[0],h0,P0[1]],[[u0,0],[u1,0],[u1,h1*2],[u0,h0*2]]);
+      if(dentro) f.qu(0,[Q1[0],0,Q1[1]],[Q0[0],0,Q0[1]],[Q0[0],h0,Q0[1]],[Q1[0],h1,Q1[1]],[[u1,0],[u0,0],[u0,h0*2],[u1,h1*2]]);
+      f.qu(0,[P0[0],h0,P0[1]],[P1[0],h1,P1[1]],[Q1[0],h1,Q1[1]],[Q0[0],h0,Q0[1]],[[u0,.1],[u1,.1],[u1,.12],[u0,.12]]); }      // la cresta, che prende la luce
+    u+=L*2; } }
+/* le altezze dei lati: angoli (gli angoli reggono meglio) e, per ogni lato, un livello e quanto varia; n punti per lato secondo la lunghezza */
+function profili(cont,angoli,livelli,amp,r,passo){ return cont.map(function(A,i){ var B=cont[(i+1)%cont.length], n=Math.max(2,Math.round(Math.hypot(B[0]-A[0],B[1]-A[1])/passo)), h=[angoli[i]], k;
+  for(k=1;k<n;k++) h.push(Math.max(.12,Math.min(1,livelli[i]+(r()-.5)*2*amp))); h.push(angoli[(i+1)%cont.length]); return h; }); }
+/* i tramezzi delle botteghe: muri bassi perpendicolari al lato da a a b, verso dentro, profondi pr, n per lato */
+function botteghe(f,a,b,n,pr,t,h,r){ var dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz), ix=dz/l, iz=-dx/l;
+  for(var k=1;k<=n;k++){ var q=k/(n+1)+(r()-.5)*.03, x=a[0]+dx*q+ix*t, z=a[1]+dz*q+iz*t, hh=h*(.55+.45*r()); muroSpesso(f,[x,z],[x+ix*pr,z+iz*pr],hh,hh*(.6+.4*r()),t*.8,1000); } }
+var RET=[[-s,s],[s,s],[s,-s],[-s,-s]], TG=.021;      // il rettangolo della casa; lo spessore dei muri esterni in frazioni del lato (un lotto di 45 m: circa un metro)
+/* Il guscio alto di un'insula (fato 0): quattro piani di finestre dove regge, un lato più basso, gli angoli alti; le botteghe sui lati +z e +x, due tramezzi lunghi. 132 triangoli */
+/* Dettaglio delle rovine per gradino (RM.QUALITA.rovine; 3 dicembre 2026, sera): 1 le forme intere, da «media» in su; 0, a «bassa» e «telefono», le stesse forme con meno pezzi
+   (lati in meno punti, niente tramezzi o una bottega per lato, meno muri di stanze e meno colonne, a quattro lati), perché sul banco da telefono le forme intere pesavano
+   l'8,5% di triangoli in più nella vista d'insieme dell'800. Le aperture le disegna lo shader e restano a tutti i gradini. Al cambio di gradino si scambia la geometria. */
+RM.QUALITA.rovine=[0,1,1,1,0];      // bassa, media, alta, massima, telefono
+function geoRovinaInsulaD(d){ var f=new Forma(), r=RM.casuale(4031);
+  guscioForma(f,RET,profili(RET,[1,.94,.86,.62],[.86,.72,.84,.36],.13,r,d?.34:.5),TG,true);
+  if(!d){ botteghe(f,RET[0],RET[1],1,.13,TG,.36,r); botteghe(f,RET[1],RET[2],1,.13,TG,.36,r); return f.fine(); }      // 60 triangoli
+  botteghe(f,RET[0],RET[1],4,.13,TG,.36,r); botteghe(f,RET[1],RET[2],4,.13,TG,.36,r);
+  muroSpesso(f,[-.08,-s+TG],[-.08,s-TG],.62,.48,TG*.8,1000); muroSpesso(f,[-.08,.1],[s-TG,.1],.4,.3,TG*.8,1000);
+  return f.fine(); }
+/* Il rudere basso di un'insula (fato 1 e 2): muri più rotti, le botteghe su due lati, un tramezzo. 78 triangoli (il rudere di prima ne aveva 36); leggero 48, solo il guscio */
+function geoRovinaBassaD(d){ var f=new Forma(), r=RM.casuale(4057);
+  guscioForma(f,RET,profili(RET,[1,.78,.9,.5],[.82,.5,.7,.34],.2,r,.5),TG,true);
+  if(!d) return f.fine();
+  botteghe(f,RET[0],RET[1],2,.13,TG,.75,r); botteghe(f,RET[3],RET[0],2,.13,TG,.75,r);
+  muroSpesso(f,[.06,-s+TG],[.06,.1],.7,.4,TG*.8,1000);
+  return f.fine(); }
+var detRovine=RM.QUALITA.rovine[RM.q]?1:0, geoRovinaInsula=geoRovinaInsulaD(detRovine), geoRovinaBassa=geoRovinaBassaD(detRovine);
+/* L'insula a L in rovina (forma 6): il guscio sulle due ali (il contorno della L di geoInsulaL), un tramezzo lungo in ogni ala, le botteghe sui due lati lunghi esterni,
+   e il muro basso del cortile ridotto a una traccia. Circa 170 triangoli */
+function geoRovinaLD(d){ var f=new Forma(), r=RM.casuale(4093), xm=-.04, zm=-.04, C=[[-s,s],[xm,s],[xm,zm],[s,zm],[s,-s],[-s,-s]];
+  guscioForma(f,C,profili(C,[.7,.92,1,.88,.96,1],[.62,.82,.86,.8,.74,.9],.14,r,d?.24:.5),TG,true);
+  if(!d){ botteghe(f,C[4],C[5],1,.12,TG,.36,r); botteghe(f,C[5],C[0],1,.12,TG,.36,r); return f.fine(); }      // leggero: una bottega per lato, niente tramezzi
+  botteghe(f,C[4],C[5],5,.12,TG,.36,r); botteghe(f,C[5],C[0],5,.12,TG,.36,r);
+  muroSpesso(f,[-s+TG,(-s+zm)/2],[s-TG,(-s+zm)/2],.56,.66,TG*.8,1000); muroSpesso(f,[(-s+xm)/2,-s+TG],[(-s+xm)/2,s-TG],.6,.5,TG*.8,1000);
+  muroSpesso(f,[s-.01,zm],[s-.01,s-.01],.1,.07,.012,1000); muroSpesso(f,[s-.01,s-.01],[xm,s-.01],.07,.11,.012,1000);      // il muro basso del cortile
+  return f.fine(); }
+/* Le domus in rovina: muri bassi sulla pianta delle stanze, il bordo dell'impluvio (e, nella domus grande, della vasca del peristilio) di pietra chiara, le colonne del
+   peristilio in parte in piedi a altezze diverse, in parte a terra (rocchi). L'istanza parte appena sotto il suolo (si veda scriviCasa): l'altezza 1 è quella dei muri. */
+function colonnaRov(f,x,z,h,r,lati){ var k, n=lati||6; for(k=0;k<n;k++){ var a0=k/n*6.283, a1=(k+1)/n*6.283;
+  f.qu(0,[x+Math.cos(a1)*r,0,z+Math.sin(a1)*r],[x+Math.cos(a0)*r,0,z+Math.sin(a0)*r],[x+Math.cos(a0)*r,h,z+Math.sin(a0)*r],[x+Math.cos(a1)*r,h,z+Math.sin(a1)*r],[[2000,0],[2000.1,0],[2000.1,h],[2000,h]]); } }
+function roccoRov(f,x,z,L,r,ry,ang){ var k, n=6, ca=Math.cos(ang), sa=Math.sin(ang), yc=ry+.05;      // un rocchio a terra, lungo L, girato di ang
+  function P(e,a){ var lx=e*L/2, lz=Math.cos(a)*r; return [x+lx*ca-lz*sa,yc+Math.sin(a)*ry,z+lx*sa+lz*ca]; }
+  for(k=0;k<n;k++){ var a0=k/n*6.283, a1=(k+1)/n*6.283; f.qu(0,P(-1,a0),P(1,a0),P(1,a1),P(-1,a1),[[2000,0],[2000.1,0],[2000.1,.1],[2000,.1]]); } }
+function vascaRov(f,x0,x1,z0,z1,h){ [[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x1,z1],[x0,z1]],[[x0,z1],[x0,z0]]].forEach(function(e){ muroSpesso(f,e[0],e[1],h,h,.01,2000); }); }
+function geoRovinaDomus(grande,d){ var f=new Forma(), r=RM.casuale(grande?4111:4127), t=.016, H=function(a,b){ return a+(b-a)*r(); };
+  if(d===undefined) d=1;
+  guscioForma(f,RET,profili(RET,[1,.8,.95,.7],[.72,.62,.8,.55],.25,r,d?.3:.5),t,true);
+  var W=grande?[[-.22,.14,-.22,.48],[.22,.14,.22,.48],[-s,.31,-.22,.31],[.22,.31,s,.31],[-s,.12,-.1,.12],[.1,.12,s,.12],[-s,-.12,-.1,-.12],[.1,-.12,s,-.12],[-.12,-.12,-.12,.12],[.12,-.12,.12,.12],[-.42,-.45,-.42,-.15],[.42,-.45,.42,-.15],[-s,-.3,-.42,-.3]]
+              :[[-.2,.05,-.2,.45],[.2,.05,.2,.45],[-s,.25,-.2,.25],[.2,.25,s,.25],[-s,0,-.12,0],[.12,0,s,0],[-.33,-.45,-.33,-.05],[.33,-.45,.33,-.05]];      // i muri delle stanze: attorno all'atrio, il tablino, le stanze ai lati del peristilio
+  var cl=function(v){ return Math.max(-s+t,Math.min(s-t,v)); };      // i muri delle stanze si fermano alla faccia interna del muro esterno: mai un muro dentro l'altro
+  W.forEach(function(w,i){ var h0=H(.35,.95), h1=H(.25,.9); if(d||i<4) muroSpesso(f,[cl(w[0]),cl(w[1])],[cl(w[2]),cl(w[3])],h0,h1,t*.8,1000); });      // leggero: solo i muri attorno all'atrio
+  var vasca=d?vascaRov:function(f,x0,x1,z0,z1,h){ var e=.01, u=[[2000,.1],[2000.1,.1],[2000.1,.12],[2000,.12]];      // leggero: del bordo della vasca resta solo il piano di sopra, un anello chiaro
+    f.qu(0,[x0,h,z1],[x1,h,z1],[x1,h,z1-e],[x0,h,z1-e],u); f.qu(0,[x0,h,z0+e],[x1,h,z0+e],[x1,h,z0],[x0,h,z0],u);
+    f.qu(0,[x0,h,z1-e],[x0+e,h,z1-e],[x0+e,h,z0+e],[x0,h,z0+e],u); f.qu(0,[x1-e,h,z1-e],[x1,h,z1-e],[x1,h,z0+e],[x1-e,h,z0+e],u); };
+  if(grande){ vasca(f,-.06,.06,.25,.37,.2); vasca(f,-.16,.16,-.405,-.365,.2); } else vasca(f,-.075,.075,.175,.325,.2);
+  var xp=grande?.36:.28, z0=grande?-.43:-.41, z1=grande?-.17:-.09, nl=grande?9:6, col=[], k;      // i posti delle colonne (geoDomusGrande, geoDomusDet)
+  for(k=0;k<nl;k++){ var x=-xp+2*xp*k/(nl-1); col.push([x,z0],[x,z1]); }
+  for(k=1;k<(grande?4:3);k++){ var z=z0+(z1-z0)*k/(grande?4:3); col.push([-xp,z],[xp,z]); }
+  col.forEach(function(c,i){ var q=r(); if(!d){ if(q<.42&&i%2===0) colonnaRov(f,c[0],c[1],H(1.1,1.9),grande?.011:.013,4); return; }      // leggero: metà delle colonne in piedi, a quattro lati, niente rocchi
+    if(q<.42) colonnaRov(f,c[0],c[1],H(1.1,1.9),grande?.011:.013);      // in piedi, spezzate a altezze diverse (1,1-1,9 volte i muri: da 2 a 7 m)
+    else if(q<.62) roccoRov(f,c[0]+(r()-.5)*.06,c[1]+(r()-.5)*.06,H(.025,.05),grande?.011:.013,.28,r()*3.1); });      // a terra; le altre portate via
+  return f.fine(); }
+var geoRovinaDomusP=geoRovinaDomus(false,detRovine), geoRovinaDomusG=geoRovinaDomus(true,detRovine), geoRovinaL=geoRovinaLD(detRovine);
 /* quel che resta del tetto subito dopo l'abbandono: una falda e mezza, sfondata */
 var geoTettoRotto=(function(){ var f=new Forma();
   f.q(0,[-o,.74,o],[.12,.74,o],[-.05,1,0],[-o,1,0]).t(0,[.12,.74,o],[.34,.8,.3],[-.05,1,0]).q(0,[-.2,.74,-o],[-o,.74,-o],[-o,1,0],[-.3,1,0]);
@@ -755,7 +836,27 @@ function ombraCasa(){ var m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBA
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD).replace('#include <clipping_planes_fragment>',CASA_OMBRA+NLc+'#include <clipping_planes_fragment>'); };
   return m; }
 /* rovine: l'edera sale dal piede dei muri a lingue (x: quanta, w: il posto), e i muri anneriscono (y); macerie: rovi e erba sui cumuli, dove guardano in su (x) */
-var RUDERE_F=['if(vDeg.x>0.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',
+/* 3 dicembre 2026, le rovine rifatte (si veda geoRovinaInsula): la pietra chiara (u oltre 1500), le aperture delle insulae in metri veri (vDeg.z 2: botteghe con la porta
+   di tre metri ogni quattro e venti, la piattabanda e l'arco di scarico, la finestrella del mezzanino; sopra, dal primo piano, file di finestre di un metro ogni due e sessanta,
+   un piano ogni tre metri), solo sulle facce dei muri esterni; le botteghe su circa tre lati su quattro, scelti dal posto. Da vicino le aperture sono vuote (discard), da lontano,
+   sotto i cinque pixel, solo buie: un buco più piccolo farebbe sfarfallare. Le creste prendono una tinta di malta e, coi decenni, l'erba. Misure e passo sono una resa
+   (Ostia, Caseggiato di Diana e degli Aurighi; insula dell'Ara Coeli). */
+var RUDERE_F=['{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y); float fwF=max(fwidth(cA.x),fwidth(vLC.y))+0.00001;',      // la grandezza del pixel fuori da ogni ramo (le derivate dentro un ramo non sono garantite)
+  '  if(vUv.x>1500.0) diffuseColor.rgb=vec3(0.64,0.61,0.54)*(0.82+0.3*cN(vec3(vLC*4.0+vDeg.w*3.0)))*mix(0.75,1.0,smoothstep(0.0,0.3,vAlto));',      // colonne e bordi delle vasche
+  '  else if(vDeg.z>1.5 && vUv.x<500.0 && nA.y<0.5){',
+  '    float xS=cA.x+vDeg.w*0.37;',
+  '    float latoF=nA.x>nA.z?(vLC.x>0.0?1.0:3.0):(vLC.z>0.0?0.0:2.0); float bot=step(fract(vDeg.w*7.31+latoF*0.37),0.74);',      // su quali lati le botteghe (lo stesso lato per la faccia esterna e per quella interna)
+  '    float pS=(fract(xS/0.42)-0.5)*0.42; float porta=bot*step(abs(pS),0.15)*step(vLC.y,0.4);',
+  '    float pB=bot*step(abs(pS),0.17)*step(0.4,vLC.y)*step(vLC.y,0.435); float rA=length(vec2(pS,vLC.y-0.43)); float aS=bot*step(0.43,vLC.y)*step(0.145,rA)*step(rA,0.168);',
+  '    float mz=bot*step(abs(pS),0.06)*step(0.47,vLC.y)*step(vLC.y,0.55);',
+  '    float fS=(fract(xS/0.26+0.5)-0.5)*0.26; float yF=vLC.y-0.62; float rF=yF-floor(yF/0.3)*0.3; float fin=step(0.0,yF)*step(abs(fS),0.05)*step(0.08,rF)*step(rF,0.24);',
+  '    float buco=max(max(porta,mz),fin);',
+  '    if(buco>0.5){ if(fwF<0.02) discard; diffuseColor.rgb*=0.34; }',
+  '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.24,0.15),max(pB,aS)*0.55); }',      // piattabanda e arco di scarico, mattoni più rossi
+  '  if(nA.y>0.6 && vUv.x<1500.0) diffuseColor.rgb=mix(diffuseColor.rgb*0.6+vec3(0.26,0.245,0.21),vec3(0.29,0.33,0.17)*(0.8+0.4*cN(vec3(vLC.xz*6.0,9.0))),clamp(vDeg.x*1.1,0.0,0.55));',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)
+  '  if(!gl_FrontFacing) diffuseColor.rgb*=0.72;',      // dentro lo spessore e il retro dei muri sottili, più scuri
+  '}',
+  'if(vDeg.x>0.0 && vUv.x<1500.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',      // l'edera non sale sulle colonne
   '  float nE=cN(vec3(cA*1.3+vDeg.w*7.0,6.0))*0.7+0.3*cN(vec3(cA*4.0,6.5)); float hE=vDeg.x*(0.12+0.75*nE)+0.15;',
   '  float iv=(1.0-smoothstep(hE-0.05,hE,vLC.y))*smoothstep(0.38,0.5,nE+0.25*vDeg.x);',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.13,0.19,0.08)*(0.75+0.5*cN(vec3(cA*9.0,7.0))),iv*0.9)*(1.0-0.12*vDeg.y); }'].join(NLc);
@@ -842,7 +943,11 @@ var matBal=RM.tingi(RM.matPietra(),'C'), balconi=pacco(balconeGeo(detBal),matBal
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.balconi[g]||0; if(d===detBal) return; detBal=d; var v=balconi.maglia.geometry; balconi.maglia.geometry=balconeGeo(d); v.dispose(); });
 var matRuderi=verdeRovina(appoggio(new THREE.MeshStandardMaterial({map:texRudere,roughness:1,side:THREE.DoubleSide})),RUDERE_F,'muri'); RM.tingi(matRuderi,'C'); chiaveCasa(matRuderi);
 var ZERO=new THREE.Matrix4().makeScale(0,0,0);
-var ruderi=pacco(geoRudere,matRuderi,N,true), gusci=pacco(geoGuscio,matRuderi,N,true);      // i gusci alti (fato 0) hanno la loro forma (geoGuscio)
+var ruderi=pacco(geoRovinaBassa,matRuderi,N,true), gusci=pacco(geoRovinaInsula,matRuderi,N,true), gusciL=pacco(geoRovinaL,matRuderi,N,true);      // 3 dicembre 2026: le rovine delle insulae (fato 1-2, fato 0, forma 6)
+var ruderiV=pacco(geoRudere,matRuderi,N,true), domRov=pacco(geoRovinaDomusP,matRuderi,N,true), domRovG=pacco(geoRovinaDomusG,matRuderi,N,true), ROVINE=[ruderi,gusci,gusciL,ruderiV,domRov,domRovG];      // il rudere di prima (case altomedievali), le domus piccola e grande; un pacco per forma, uno solo acceso per casa
+if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.rovine[g]?1:0; if(d===detRovine) return; detRovine=d;      // al cambio di gradino cambia solo la forma delle rovine; il degrado (aDeg) passa alla forma nuova
+  [[ruderi,geoRovinaBassaD(d)],[gusci,geoRovinaInsulaD(d)],[gusciL,geoRovinaLD(d)],[domRov,geoRovinaDomus(false,d)],[domRovG,geoRovinaDomus(true,d)]].forEach(function(c){
+    var m=c[0].maglia, v=m.geometry; c[1].setAttribute('aDeg',v.getAttribute('aDeg')); m.geometry=c[1]; v.dispose(); }); });
 var tettiRotti=pacco(geoTettoRotto,RM.tingi(new THREE.MeshStandardMaterial({map:texCoppi,roughness:1,side:THREE.DoubleSide}),'C'),N);
 var matMacerie=verdeRovina(new THREE.MeshStandardMaterial({roughness:1,side:THREE.DoubleSide}),MACERIE_F,'macerie',[MACERIE_VD,MACERIE_V]); RM.tingi(matMacerie,'C'); chiaveCasa(matMacerie);
 var ombraMac=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});      // l'ombra delle piante che crescono: la stessa crescita
@@ -851,13 +956,8 @@ ombraMac.customProgramCacheKey=function(){ return 'ombra-macerie'; };
 var macerieV=MACERIE_VAR.map(function(q,v){ var p=pacco(geoMacerieVar(v,detIncolto),matMacerie,N,true); p.maglia.customDepthMaterial=ombraMac; p.maglia.castShadow=false; return p; });      // 27 novembre 2026: i cumuli, bassi e lisci, non gettano ombra (la ricevono): circa 180.000 triangoli in meno nella mappa delle ombre dell'800, che pagano i gusci, i cumuli più rotondi e il verde dei monumenti
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.incolto[g]||0; macerieV.forEach(function(p,v){ var m=p.maglia, o=m.geometry; if(o.userData.det===d) return; var n=geoMacerieVar(v,d); n.userData.det=d; n.setAttribute('aDeg',o.getAttribute('aDeg')); m.geometry=n; o.dispose(); }); });
 macerieV.forEach(function(p){ p.maglia.geometry.userData.det=detIncolto; });
-/* Colonne del peristilio rimaste in piedi fra i cumuli delle domus (27 novembre 2026): tre o quattro fusti spezzati ad altezze diverse, dove stava il colonnato
-   (geoDomusDet: il peristilio fra z -0,43 e -0,07, x fino a 0,3). Spariscono a poco a poco, prese per le chiese e per la calce; in una domus su tre restano fino all'852.
-   Quante e quali è una resa. */
-var geoColonneRov=(function(){ var B=new RM.Costruttore(), MARMO=RM.col(0xe8e0cf);
-  [[-.27,-.41,.62],[-.09,-.41,.45],[.27,-.41,.3],[.27,-.25,.56],[-.27,-.09,.38]].forEach(function(q){ B.geo(new THREE.CylinderGeometry(.011,.013,q[2],6,1,true).translate(q[0],q[2]/2,q[1]),MARMO); });
-  return B.geometria(); })();
-var colonneRov=pacco(geoColonneRov,RM.tingi(RM.matPietra(),'C'),N);
+/* Le colonne del peristilio rimaste fra i ruderi delle domus: dal 3 dicembre 2026 stanno nella forma della domus in rovina (geoRovinaDomus), in piedi e a terra; prima erano un
+   pacco a sé, cinque fusti uguali per tutte le domus */
 var matMacchia=RM.matPietra(), macchiaD=pacco(macchiaGeo(false,Math.min(1,detIncolto)),matMacchia,N), macchiaF=pacco(macchiaGeo(true,detIncolto),matMacchia,N); macchiaD.maglia.castShadow=macchiaF.maglia.castShadow=false;      // 27 novembre 2026: la macchia dentro i muri al dettaglio 1 (circa 60 triangoli invece di 170): finché un commento a metà riga la spegneva non costava nulla, e dentro i muri si vede poco
 var vigne=pacco(geoVigna,RM.matPietra(),N); vigne.maglia.castShadow=false;
 /* Le case altomedievali (si veda dove si preparano, dopo l'abbandono): trame e forme. Le trame: sotto filari irregolari di blocchi di reimpiego (tufo giallastro, peperino grigio,
@@ -1362,21 +1462,24 @@ function scriviCasa(i,ctx){
     if(med>0 && b.medRud){ vR=Math.max(v,med*a); eR=b.medRotta?Math.max(0,anno-da0):80; }
     var medLasc=!b.nasce && med<.01 && anno>=b.medDa && da0>=b.medDa && !b.medRud;      // 27 novembre 2026: lasciata quando era già una casa altomedievale, bassa e d'argilla: resta un rudere basso, non quello di un'insula
     hm=inPiedi?0:bassoM?vR*(.4+.18*b.tono):medLasc?vR*(.15+(.2+.08*b.tono)*(1-.4*RM.sfuma(0,80,eta))):vR*altezzaMuri(b,eR,anno); if(q>0) hm=Math.min(hm,hm*(1-q)+q*(.27+.05*b.tono));      // attorno a un orto i monconi si abbassano a muretti (1-2 m fuori terra)
-    d.rotation.set(0,b.ry+b.giro*Math.PI/2,0);
-    var gu=b.fato===0&&!bassoM, pR=gu?gusci:ruderi; (gu?ruderi:gusci).setMatrixAt(i,ZERO);      // il guscio alto o il rudere basso: l'altra forma resta vuota
-    d.scale.set(hm>.01?b.w:0,hm,hm>.01?b.d:0); d.updateMatrix(); pR.setMatrixAt(i,d.matrix);
+    /* la forma della rovina (3 dicembre 2026): le case altomedievali come prima (ruderiV); la domus bassa e larga, coi muri delle stanze e le colonne (l'altezza della forma
+       sta fra 1,2 e 3,6 m sopra il suolo: i muri delle stanze da 0,3 a 3 m, le colonne 1,1-1,9 volte, cioè da 2 a 7 m, calano coi secoli); l'insula a L col suo guscio;
+       le altre insulae col guscio alto (fato 0) o il rudere basso. Il quarto di giro del posto sceglie il lato che cade: col giro dispari i lati della casa si scambiano */
+    var dom=b.tipo===3&&!bassoM&&!medLasc, pR=bassoM||medLasc?ruderiV:dom?(b.fm===7?domRovG:domRov):b.fm===6?gusciL:b.fato===0?gusci:ruderi, gD=pR===ruderi||pR===gusci?b.giro%2:0;
+    var kR=ROVINE.indexOf(pR); if(b.kRov!==kR){ ROVINE.forEach(function(p,k){ if(k!==kR) p.setMatrixAt(i,ZERO); }); b.kRov=kR; }      // una sola forma accesa per casa; le altre si spengono solo quando la forma cambia (meno pacchi da rimandare alla scheda grafica)
+    if(dom){ hm=hm>.01?Math.max(.14,Math.min(hm-.13,.26+.12*(1-RM.sfuma(10,80,eR)))):0; d.position.y=b.y-.02; }
+    d.rotation.set(0,b.ry+(pR===gusciL||dom?0:b.giro*Math.PI/2),0);
+    d.scale.set(hm>.01?(gD?b.d:b.w):0,hm,hm>.01?(gD?b.w:b.d):0); d.updateMatrix(); pR.setMatrixAt(i,d.matrix); d.position.y=b.y-.15;
     pR.setColorAt(i,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar(.9).lerp(MURO_VECCHIO[(b.sfasa*MURO_VECCHIO.length)|0],RM.sfuma(3,70,eR)).multiplyScalar((.82+.3*b.tono)*(1-.55*arso*(1-RM.sfuma(0,30,eR)))));    // annerito se è bruciato da poco
-    pR.setDegAt(i,vR*RM.sfuma(25,250,eR)*(b.tono>.2?1:.4),RM.sfuma(20,200,eR),1,b.sfasa);      // edera e sporco
+    pR.setDegAt(i,vR*RM.sfuma(25,250,eR)*(b.tono>.2?1:.4),RM.sfuma(20,200,eR),(pR===gusci||pR===ruderi||pR===gusciL)&&b.tipo<3?2:1,b.sfasa);      // edera e sporco; z 2: facciata d'insula, con botteghe e finestre (RUDERE_F)
     /* il tetto bruciato cede nei primi trent'anni (solo le case sventrate da un incendio: le altre perdono il tetto nello shader) */
     m=sventrata?v*(1-RM.sfuma(10,34,eta))*(1-arso):0; d.scale.set(m>.02?b.w:0,b.alt*(.35+.65*m),m>.02?b.d:0); d.updateMatrix(); tettiRotti.setMatrixAt(i,d.matrix);
     tettiRotti.setColorAt(i,c.copy(bianco).lerp(COPPI_ROTTI,RM.sfuma(0,25,eta)).multiplyScalar(.8+.25*b.tono));
     /* macerie: crescono mentre i muri scendono e restano (nessuno le porta via, se non per farci un orto), coperte via via da rovi ed erba */
-    var macerie=macerieV[b.mv], lM=Math.min(b.lib,b.tipo===3?1.18:1.05+.22*b.fit), hM=(b.tipo===3?.7:1)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
-    m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); d.position.y=b.y-.06; d.scale.set(m>.02?b.w*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin)),m>.02?b.d*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);
+    var macerie=macerieV[b.mv], lM=Math.min(b.lib,b.tipo===3?.95:1.05+.22*b.fit), hM=(b.tipo===3?.7:1)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
+    m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); var gM=b.mv===1&&b.giro%2; d.position.y=b.y-.06; d.scale.set(m>.02?(gM?b.d:b.w)*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin))*(dom?.6:1),m>.02?(gM?b.w:b.d)*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);      // 3 dicembre 2026: col giro dispari i lati si scambiano (la fila resta dentro il lotto); nella domus il cumulo è più basso, perché si leggano le stanze
     macerie.setColorAt(i,c.copy(MACERIA).lerp(MACERIA_VECCHIA,RM.sfuma(30,150,eta)).multiplyScalar(.8+.35*b.tono));
     macerie.setDegAt(i,v*RM.sfuma(15,170,eta),0,1,b.sfasa);
-    if(b.tipo===3){ var kC=v*(inPiedi?0:1)*(1-RM.sfuma(90+200*b.tono,160+260*b.tono,eta)*(b.sorte<.33?0:1));      // le colonne del peristilio: in piedi dopo il crollo, poi portate via a poco a poco
-      d.rotation.set(0,b.ry,0); d.position.y=b.y-.1; d.scale.set(kC>.02?b.w:0,b.alt*(1.3+.3*b.sfasa)*kC,kC>.02?b.d:0); d.updateMatrix(); colonneRov.setMatrixAt(i,d.matrix); colonneRov.setColorAt(i,c.copy(bianco).multiplyScalar(.75+.25*b.tono)); }
     /* rovi, lentisco, sambuco nano, valeriana: dentro i muri dopo il tetto, fuori contro i muri presto */
     d.rotation.set(0,b.ry,0); d.position.y=b.y-.02;
     m=v*RM.sfuma(b.t1,b.t1+45,eta)*(1-.85*q); d.scale.set(m>.02?b.w:0,(b.tipo===3?1.6:1)*(.3+.7*m),m>.02?b.d:0); d.updateMatrix(); macchiaD.setMatrixAt(i,d.matrix); macchiaD.setColorAt(i,c.copy(bianco).multiplyScalar(.8+.3*b.sfasa));      // nella domus il giardino inselvatichito cresce più alto (27 novembre 2026: fino a oggi questo commento stava a metà riga e spegneva il resto: le macchie dentro i muri non si aggiornavano mai)
@@ -1401,7 +1504,7 @@ function scriviAlberi(anno,k){
     al.q0=qa; mosso=true; d.rotation.set(0,al.r,0); d.position.set(al.x,al.y-.05,al.z); d.scale.setScalar(al.s*qa*1.25); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
   });
   if(mosso) magliaAlberi[k].instanceMatrix.needsUpdate=true; }
-function PACCHI(){ return vivi.concat([ruderi,gusci,tettiRotti,macchiaD,macchiaF,vigne,incolti,orti,ortiCasa,portici,balconi,colonneRov,medRec,medPoz,vilRec],macerieV,MED,VIL); }
+function PACCHI(){ return vivi.concat(ROVINE,[tettiRotti,macchiaD,macchiaF,vigne,incolti,orti,ortiCasa,portici,balconi,medRec,medPoz,vilRec],macerieV,MED,VIL); }
 function fineAnno(anno){      // ciò che non dipende dalle singole case: uniformi della manutenzione, lumi della notte, erba
   uLegno.value=1-.42*RM.sfuma(470,720,anno);      // il piano di legno delle insulae (legnoMuri) legge l'altezza della casa senza l'abbassamento dei secoli tardi
   if(RM.statoVie){ RM.statoVie.anno.value=.3*RM.sfuma(450,800,anno); RM.statoVie.esterno.value=.55*RM.sfuma(430,780,anno); if(RM.statoVie.annoC) RM.statoVie.annoC.value=anno; }      // la manutenzione che cala per tutti; fuori, dove non ci sono case, le vie consolari
