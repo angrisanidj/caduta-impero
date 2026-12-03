@@ -390,6 +390,34 @@ function stadio(B,L,W,h){
 }
 /* San Pietro di Costantino: cinque navate con i tetti a scalare, transetto continuo più basso della navata, abside a ovest (-x), quadriportico con la fontana a est.
    Misure: circa 110 m dalla facciata all'abside, 64 di larghezza, transetto di 90, navata alta poco più di 30 (pianta di Alfarano e scavi; le altezze sono indicative). */
+/* Il circo di Gaio e Nerone (3 dicembre 2026; fonti accanto alla voce 'circonerone' più sotto). lato 1: metà sud con la spina; -1: metà nord. Coordinate del monumento:
+   spina sull'asse (lz 0), arena fino a 3,7, tre muri a 3,7, 4,7 e 5,7; carceres a est (lx 10,75), curva a ovest con centro a lx -5,05. Altezze e muri radiali sono schema. */
+function circoNerone(B,lato){
+  var X=-258.05, Z=-101.1, y=suTerreno(X,Z,0), L0=-5.05, L1=10.75, R=[3.7,4.7,5.7], H=[.45,.8,1.15], k, i, a, n=12, q;
+  for(k=0;k<3;k++){ var lz=lato*R[k], m, nn=8;                                                                       // i tre muri lunghi
+    for(m=0;m<nn;m++){ var xa=L0+(L1-L0)*m/nn, xb=L0+(L1-L0)*(m+1)/nn; q=y((xa+xb)/2,lz); B.scatola(xb-xa+.02,H[k]+.3,.12,(xa+xb)/2,q-.3,lz,P.mattone); }
+    for(i=0;i<n;i++){ a=(i+.5)/n*PI/2; var r=R[k], cx=L0-r*Math.sin(a), cz=lato*r*Math.cos(a), lg=r*PI/2/n+.03; q=y(cx,cz);      // la curva a ovest, in dodici tratti
+      B.scatola(lg,H[k]+.3,.12,cx,q-.3,cz,P.mattone,-lato*a); } }
+  for(i=0;i<=16;i++){ var xr=L0+(L1-L0)*i/16; q=y(xr,lato*4.7); B.scatola(.1,.7,2,xr,q-.3,lato*4.7,P.mattone); }        // muri radiali sotto le gradinate
+  q=y(L1,lato*2.85); B.scatola(.5,.95,5.7,L1,q-.3,lato*2.85,P.mattone);                                              // i carceres, a est verso il Tevere
+  var tw=lato>0?.9:.7; q=y(L1+.1,lato*5.5); B.scatola(tw,1.5,tw,L1+.1,q-.3,lato*5.5,P.mattone);                     // le due torri, non simmetriche (Platner)
+  if(lato>0){ for(i=0;i<9;i++){ var xs=-7.1+i*1.65; q=y(xs,0); B.scatola(1.67,.42,.5,xs,q-.3,0,P.travertino); } }   // la spina, da ovest a est, coi rotondi e l'obelisco sopra
+}
+/* La necropoli lungo la via (3 dicembre 2026): mausolei di mattoni a schiera, porta a sud verso la via; la via fra le due file prosegue fino alla strada del Borgo del modello. */
+function necropoliVaticana(B){
+  var X=-256.5, Z=-107.9, y=suTerreno(X,Z,0), i, x, w, h, q, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); };
+  for(i=0;i<17;i++){ x=-8.6+i*1.04; q=y(x,0); B.scatola(1.06,.4,.42,x,q-.3,0,P.selce); }                             // la via funeraria, a nord del muro esterno del circo
+  q=y(8.93,1.44); B.scatola(3.5,.4,.42,8.93,q-.3,1.44,P.selce,-.998);                                              // il raccordo con la fine della strada del Borgo (-246,64; -105,02)
+  for(x=-8.1;x<8;x+=w+.14){ w=.55+.3*r(x,1); h=.42+.28*r(x,2); q=y(x,-.78);                                       // la fila nord: i mausolei più antichi
+    B.scatola(w,h+.3,.7,x+w/2,q-.3,-.78,P.mattone).scatola(w+.03,.04,.73,x+w/2,q+h,-.78,P.tufo).scatola(.16,.26,.04,x+w/2,q,-.42,P.ombra); }
+  for(x=-6.9;x<7.4;x+=w+.5+.6*r(x,4)){ w=.45+.25*r(x,3); h=.36+.2*r(x,5); q=y(x,.62);                             // la fila sud, più rada e più tarda
+    B.scatola(w,h+.3,.46,x+w/2,q-.3,.62,P.mattone).scatola(w+.03,.04,.49,x+w/2,q+h,.62,P.tufo).scatola(.14,.22,.04,x+w/2,q,.38,P.ombra); }
+}
+function rotondaVaticana(B){
+  var q=suTerreno(-260.6,-101.4,0)(0,0); B.cilindro(1.3,1.0,0,q-.3,0,P.mattone,null,24).cilindro(1.34,.06,0,q+.7,0,P.travertino,null,24)       // il tamburo basso e largo
+    .cilindro(1.0,1.0,0,q+.76,0,P.mattone,null,20).cupola(1.02,0,q+1.76,0,P.coppi,.32);                                                        // il corpo con le nicchie e la cupola bassa (Heemskerck)
+  for(var k=0;k<8;k++){ var a=k*PI/4+PI/8; B.scatola(.24,.42,.05,1.0*Math.cos(a),q+1.0,1.0*Math.sin(a),P.ombra,-a+PI/2); }      // otto aperture ad arco, scure
+}
 function sanPietro(B){
   var Ln=9.7, xn=.9, xf=5.78;
   B.scatola(Ln,3.3,2.4,xn,0,0,P.mattone).falde(Ln,.75,2.6,xn,3.3,0,P.coppi,0,P.mattone);
@@ -885,10 +913,10 @@ function muroServiano(B,X,Z,linee,seme,hMin,hMax){
   });
 }
 /* obelisco a sezione quadrata: alto h con la cuspide (un decimo dell'altezza), lato alla base l (se manca, un decimo di h), su un basamento alto hb e largo lb */
-function obelisco(B,h,l,hb,x,z,lb,cb){
-  l=l||h*.1; var r=l/Math.SQRT2, hc=h*.1;
+function obelisco(B,h,l,hb,x,z,lb,cb,cg){      // cg (3 dicembre 2026, facoltativo): il colore del fusto; senza, il granito grigio di prima
+  l=l||h*.1; var r=l/Math.SQRT2, hc=h*.1, g=cg||P.granito;
   if(hb>0) B.scatola(lb||l*1.5,hb,lb||l*1.5,x,0,z,cb||P.marmo);
-  B.dentro(x,hb||0,z,PI/4,function(B){ B.cilindro(r,h-hc,0,0,0,P.granito,r*.68,4).cilindro(r*.68,hc,0,h-hc,0,P.granito,0,4); });
+  B.dentro(x,hb||0,z,PI/4,function(B){ B.cilindro(r,h-hc,0,0,0,g,r*.68,4).cilindro(r*.68,hc,0,h-hc,0,g,0,4); });
 }
 /* tempio piccolo (B.tempio aggiunge 5 m di podio per lato): podio w x d alto hp, colonne alte hc, nf sulla fronte; lati: periptero; fronte verso +z */
 function tempietto(B,w,d,hp,hc,nf,x,z,ry,lati){
@@ -1170,7 +1198,7 @@ var M=[
     Ammiano lo dice messo «in media», ma nel mezzo della spina stava già quello di Augusto: il punto, 35 m a est di quello, è una nostra scelta. Che fosse ancora in piedi nell'852 non si sa. */
  {id:'obelisco357', nome:'Obelisco di Costanzo II', x:2.78,z:73.12, ry:-.651, come:'circo', fa:function(B){
     B.scatola(.62,.36,.62,0,.52,0,P.marmo);                                                       // il basamento, con l'iscrizione di Costanzo sui quattro lati
-    B.cilindro(.2,3.25,0,.88,0,P.sabbia,.13,4).cono(.13,.25,0,4.13,0,P.sabbia,4);                   // fusto e cuspide
+    B.cilindro(.2,3.25,0,.88,0,P.granitoVaticano,.13,4).cono(.13,.25,0,4.13,0,P.granitoVaticano,4);                   // fusto e cuspide; 3 dicembre 2026: granito rosato dalle fotografie di piazza San Giovanni, non più color sabbia
  }},
  /* La fiaccola di bronzo dorato in cima all'obelisco (Ammiano XVII 4.15), a parte dal 25 novembre 2026 perché possa sparire: quando sia stata tolta non si sa; nel modello
     va via nel 663 con Costante II, che porta via «omnia quae erant in aere ad ornatum civitatis» (Liber Pontificalis, vita di Vitaliano). Scelta dichiarata nella scheda. */
@@ -1903,8 +1931,21 @@ var M=[
  /* L'obelisco del circo di Nerone (Caligola, anno 40) resta in piedi accanto alla rotonda di Sant'Andrea (it.wikipedia, Obelisco Vaticano): c'è da prima della basilica.
     Posizione originale dalla targa in piazza dei Protomartiri Romani (OpenStreetMap, nodo 13308484173, «Original Obelisk Position»). */
  {id:'obeliscovaticano', nome:'Obelisco vaticano', x:-258.3,z:-101.1, ry:0, come:'pietro', zone:[[0,0,.8]], fa:function(B){
-    B.scatola(.5,.3,.5,0,0,0,P.travertino).cilindro(.2,2.4,0,.3,0,P.sabbia,.12,4).cono(.13,.25,0,2.7,0,P.sabbia,4);
+    B.scatola(.5,.3,.5,0,0,0,P.travertino).cilindro(.2,2.29,0,.3,0,P.granitoVaticano,.12,4).cono(.13,.245,0,2.59,0,P.granitoVaticano,4);      // 3 dicembre 2026: «a monolith of red granite, without hieroglyphs, 25.36 metres in height» (Platner e Ashby, Obeliscus Vaticanus): prima era color sabbia e alto 26,5 m; la tinta dalle fotografie di Wikimedia Commons
  }},
+ /* 3 dicembre 2026, il Vaticano prima della basilica (fonti e tabella in coda a src/testi/topografia-fonti.md, «Il Vaticano prima della basilica e la via Cornelia»).
+    Il circo di Gaio e Nerone: Platner e Ashby, Circus Gai et Neronis: «The axis of the circus ran east and west», «the carceres were at the east end, toward the Tiber, flanked by two towers
+    placed unsymmetrically», largo 90 m per Grimaldi e 111,50 per Cerrati; «the south wall and the two southernmost rows of columns of the church were built on the three parallel north walls
+    of the circus». Qui la spina passa per il posto vero dell'obelisco e i tre muri nord stanno sotto il muro sud e le due file di colonne più a sud della basilica del modello: ne viene una
+    larghezza di 114 m, vicina a quella di Cerrati. La lunghezza (215 m) e la spina vengono dalla pianta di Lanciani (Pagan and Christian Rome, p. 127), riportata sulla basilica del modello;
+    Lanciani mette la curva a est, Platner i carceres a est: seguiamo Platner. Altezze, muri radiali e torri sono schema. Il circo è in due pezzi: la metà nord sparisce nel 320, quando
+    il cantiere di Costantino la usa come fondazione; la metà sud con la spina resta in rovina. */
+ {id:'circonerone', nome:'Circo di Gaio e Nerone', etichetta:'Circo di Nerone', x:-258.05,z:-101.1, ry:0, libere:[[0,2.95,[11.1,3.05]]], fa:function(B){ circoNerone(B,1); }},
+ {id:'circoneronenord', x:-258.05,z:-101.1, ry:0, libere:[[0,-2.95,[11.1,3.05]]], fa:function(B){ circoNerone(B,-1); }},
+ /* La necropoli lungo la via: «mausolei in laterizio disposti lungo una via funeraria», i più antichi «sulla fila a nord della strada», «quelli del lato sud, più tardi, sono del
+    III secolo», sotto la navata centrale (Turismo Roma, Tomba di San Pietro, Necropoli Vaticana); Lanciani: la via Cornelia «ran parallel with the north side of the circus», con le
+    tombe pagane lungo i suoi bordi. Numero, misure e altezze dei mausolei sono schema. Dal 320 il cantiere li interra: nel modello affondano fino al 326. */
+ {id:'necropolivaticana', nome:'Necropoli del Vaticano', etichetta:'Necropoli', x:-256.5,z:-107.9, ry:0, libere:[[0,0,[8.9,1.3]]], fa:function(B){ necropoliVaticana(B); }},
  /* ---- costruiti durante la storia, in ordine di data ---- */
  {id:'sole', nome:'Tempio del Sole', x:-30,z:-106, ry:.16, zone:[[0,0,9],[0,11.6,5]], fa:function(B){
     /* Dai disegni di Palladio, attribuiti al tempio da Hülsen (incerto): un cortile grande di 130 x 90 m con al centro una rotonda di 25 m circa, la cella di 10 e sedici colonne;
@@ -2062,9 +2103,11 @@ var M=[
  /* Le due rotonde sul fianco sud, lungo la spina del circo di Nerone. Da ovest: il mausoleo di Onorio (poi Santa Petronilla), attaccato alla testata del transetto,
     e un mausoleo dell'età di Caracalla, che Simmaco (498-514) fa chiesa di Sant'Andrea (it.wikipedia, Antica basilica di San Pietro; Liber Pontificalis, Simmaco).
     Sant'Andrea sta subito a ovest del posto vero dell'obelisco; distanze fra le due rotonde e diametri sono indicativi (pianta di Alfarano, non riletta). */
- {id:'andreapietro', nome:"Rotonda di Sant'Andrea", x:-260.6,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){
-    var q=suTerreno(-260.6,-101.4,0)(0,0); B.cilindro(1.3,1.9,0,q-.3,0,P.mattone,null,18).cono(1.4,.5,0,q+1.6,0,P.coppi,18);
- }},
+ {id:'andreapietro', nome:"Rotonda di Sant'Andrea", x:-260.6,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){ rotondaVaticana(B); }},
+ /* 3 dicembre 2026: la stessa rotonda prima di diventare Sant'Andrea (Simmaco, 498-514). Datazione discussa (V secolo per Platner e Ashby e per Lanciani, età dei Severi per Gem 2005, letto solo il titolo):
+    il modello segue la più recente. La forma dal disegno di Heemskerck (Berlino, verso il 1532-1536, su Wikimedia Commons): un tamburo basso e largo, sopra un corpo rotondo con nicchie
+    e finestre ad arco e una cupola bassa. Misure indicative. */
+ {id:'rotondavaticana', nome:'Mausoleo rotondo', x:-260.6,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){ rotondaVaticana(B); }},
  {id:'petronilla', nome:'Mausoleo di Onorio (Santa Petronilla)', x:-263.2,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){
     var q=suTerreno(-263.2,-101.4,0)(0,0); B.cilindro(1.3,1.9,0,q-.3,0,P.mattone,null,18).cono(1.4,.5,0,q+1.6,0,P.coppi,18);
  }},
@@ -2379,7 +2422,7 @@ var M=[
  {id:'orologio', nome:'Orologio di Augusto', x:-56.68,z:-108.69, ry:0, zone:[[0,0,1.4],[0,-2.8,2.4],[-8.62,8.12,.7]], fa:function(B){      // 27 novembre 2026: l'Ara Pacis è una voce a sé (arapacis, qui sotto), con la sua zona
     var X=-56.68, Z=-108.69;
     luogo(B,X,Z,X,Z,0,.4,function(B){
-      obelisco(B,2.18,.24,.3,0,0); B.geo(new THREE.SphereGeometry(.09,10,8).translate(0,2.57,0),P.oro);           // basamento, fusto e sfera
+      obelisco(B,2.18,.24,.3,0,0,0,0,P.granitoVaticano); B.geo(new THREE.SphereGeometry(.09,10,8).translate(0,2.57,0),P.oro);           // basamento, fusto e sfera
       B.scatola(1.6,.04,5.2,0,0,-2.85,P.marmo).scatola(.05,.045,5,0,0,-2.85,P.oro);                               // il pavimento della meridiana e la linea di bronzo dorato
     });
     luogo(B,X,Z,-65.3,-100.57,0,.3,function(B){                                                                    // colonna di Antonino Pio
@@ -2404,7 +2447,7 @@ var M=[
  /* Obelisco degli Horti Sallustiani: copia romana, alta 13 m, dei geroglifici dell'obelisco di Ramesse II del Circo Massimo; in piedi nell'VIII secolo (Itinerario di Einsiedeln); nel XV secolo
     a terra in due pezzi. La base di granito, di 2,50 x 2,55 m, fu ritrovata nel 1843 fra via Sicilia, via Sardegna, via Toscana e via Abruzzi (Platner e Ashby, Obeliscus Hortorum Sallustianorum).
     Il punto è via Toscana (Nominatim, way 4951071): vale per il luogo del ritrovamento; dell'ippodromo degli horti, sulla cui spina it.wikipedia lo pone, non si conosce la pianta. Altezza della base indicativa. */
- {id:'obeliscosallustiano', nome:'Obelisco degli Horti Sallustiani', x:51.38,z:-182.26, ry:0, zone:[[0,0,1]], fa:function(B){ obelisco(B,1.3,.135,.25,0,0,.255,P.granito); }},
+ {id:'obeliscosallustiano', nome:'Obelisco degli Horti Sallustiani', x:51.38,z:-182.26, ry:0, zone:[[0,0,1]], fa:function(B){ obelisco(B,1.3,.135,.25,0,0,.255,P.granito,P.granitoVaticano); }},      // 3 dicembre 2026: il fusto della tinta delle fotografie (Trinità dei Monti), il basamento resta
  /* Piramide di Gaio Cestio (18-12 a.C.): alta 36,40 m, base quadrata di 29,50 m (it.wikipedia «Piramide Cestia»; Platner e Ashby danno 27 e circa 22). Contorno e orientamento: OpenStreetMap,
     way 432946457. Dal 271-275 è murata nella cinta Aureliana. */
  {id:'piramide', nome:'Piramide Cestia', x:-36.84,z:178.38, ry:1.152, zone:[[0,0,2.4]], fa:function(B){ B.scatola(3.05,.08,3.05,0,-.03,0,P.travertino).cono(2.086,3.64,0,.05,0,P.marmo,4); }},
@@ -2697,10 +2740,10 @@ var M=[
  /* Gli obelischi, ognuno una voce a sé (27 novembre 2026; fonti in coda a src/testi/topografia-fonti.md, «Gli obelischi»). Disegno e punto sono quelli che avevano dentro i
     loro gruppi; cambia solo l'altezza dove Platner e Ashby la danno. Per nessuno di questi le fonti lette danno l'anno della caduta: restano in piedi fino all'852. */
  {id:'obeliscoantinoo', nome:"Obelisco di Antinoo", x:246.79,z:53.9, ry:0, fa:function(B){      // «about 9 metres high» (Platner e Ashby, Obeliscus Antinoi); sulla spina del circo Variano (it.wikipedia, ipotesi già dichiarata)
-    luogo(B,246.79,53.9,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ B.dentro(-1,.38,0,0,function(B){ obelisco(B,.924,0,.1,0,0); }); });
+    luogo(B,246.79,53.9,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ B.dentro(-1,.38,0,0,function(B){ obelisco(B,.924,0,.1,0,0,0,0,P.granitoVaticano); }); });
  }},
  {id:'obeliscoflaminio', nome:"Obelisco di Augusto nel Circo Massimo", etichetta:'Obelisco di Augusto', x:0,z:71, ry:-.651, come:'circo', fa:function(B){      // «23.70 metres» (Platner e Ashby, Obeliscus Augusti in Circo Maximo): fusto e cuspide 2,37 unità; prima 2,6
-    B.scatola(.5,.3,.5,-1,.52,0,P.marmo).cilindro(.17,2.13,-1,.82,0,P.sabbia,.1,4).cono(.1,.24,-1,2.95,0,P.sabbia,4);
+    B.scatola(.5,.3,.5,-1,.52,0,P.marmo).cilindro(.17,2.13,-1,.82,0,P.granitoVaticano,.1,4).cono(.1,.24,-1,2.95,0,P.granitoVaticano,4);      // 3 dicembre 2026: granito rosato dalle fotografie di piazza del Popolo, non più color sabbia
  }},
  {id:'obeliscomausoleo1', nome:"Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)", etichetta:'Obelisco', x:-74.9,z:-145.9, ry:0, fa:function(B){      // «a little over 14 metres high» (Platner e Ashby, Obelisci Mausolei Augusti); dei due, uno è oggi dietro Santa Maria Maggiore e l'altro in piazza del Quirinale: quale stesse a ovest non si sa
     B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.granitoRosso,.06,4).cono(.065,.13,0,1.5,0,P.granitoRosso,4);      // 1 dicembre 2026: granito rosato, non color sabbia (fotografia dell'obelisco Esquilino su Wikimedia Commons, «Obelisco Esquilino.jpg», guardata; l'utente ci è passato accanto)
@@ -2708,9 +2751,9 @@ var M=[
  {id:'obeliscomausoleo2', nome:"Obelisco del Mausoleo di Augusto (a est dell'ingresso)", etichetta:'Obelisco', x:-73.1,z:-145.9, ry:0, fa:function(B){      // il gemello, alto uguale
     B.scatola(.22,.2,.22,0,0,0,P.marmo).cilindro(.09,1.3,0,.2,0,P.granitoRosso,.06,4).cono(.065,.13,0,1.5,0,P.granitoRosso,4);      // 1 dicembre 2026: granito rosato, non color sabbia (fotografia dell'obelisco Esquilino su Wikimedia Commons, «Obelisco Esquilino.jpg», guardata; l'utente ci è passato accanto)
  }},
- {id:'obeliscomacuteo', nome:"Obelisco Macuteo", x:-49.39,z:-72.35, ry:0, fa:function(B){ obelisco(B,.6,0,.12,0,0); }},      // «6 metres high» (Platner e Ashby, Obelisci Isei Campensis, 1); oggi davanti al Pantheon
- {id:'obeliscominerva', nome:"Obelisco della Minerva", x:-53.8,z:-64, ry:0, fa:function(B){ obelisco(B,.547,0,.12,0,0); }},      // trovato nel 1665, oggi sull'elefante di Bernini (Obelisci Isei Campensis, 2); 5,47 m (commento dell'Iseo)
- {id:'obeliscodogali', nome:"Obelisco di Dogali", x:-52.6,z:-61.5, ry:0, fa:function(B){ obelisco(B,.634,0,.12,0,0); }},      // «about 6 metres high», trovato nel 1883 sotto l'abside della Minerva (Obelisci Isei Campensis, 3)
+ {id:'obeliscomacuteo', nome:"Obelisco Macuteo", x:-49.39,z:-72.35, ry:0, fa:function(B){ obelisco(B,.6,0,.12,0,0,0,0,P.granitoVaticano); }},      // «6 metres high» (Platner e Ashby, Obelisci Isei Campensis, 1); oggi davanti al Pantheon
+ {id:'obeliscominerva', nome:"Obelisco della Minerva", x:-53.8,z:-64, ry:0, fa:function(B){ obelisco(B,.547,0,.12,0,0,0,0,P.granitoVaticano); }},      // trovato nel 1665, oggi sull'elefante di Bernini (Obelisci Isei Campensis, 2); 5,47 m (commento dell'Iseo)
+ {id:'obeliscodogali', nome:"Obelisco di Dogali", x:-52.6,z:-61.5, ry:0, fa:function(B){ obelisco(B,.634,0,.12,0,0,0,0,P.granitoVaticano); }},      // «about 6 metres high», trovato nel 1883 sotto l'abside della Minerva (Obelisci Isei Campensis, 3)
  /* Sepolcro di Eurisace, il fornaio (fine della repubblica): trapezio di 8,75, 6,85, 5,80 e 4,05 m, rivestito di travertino, nell'angolo fra Prenestina e Labicana; quando Onorio rifà le mura
     una delle torri di porta Maggiore lo chiude dentro di sé (Platner e Ashby, Sepulchrum Eurysacis): sparisce alla vista nel 402. OpenStreetMap, way 585473524. Altezza (circa 10 m) a memoria. */
  {id:'eurisace', nome:'Sepolcro di Eurisace', x:248.73,z:11.94, ry:1.187, zone:[[0,0,.7]], fa:function(B){
@@ -3074,7 +3117,7 @@ var riquadro=document.getElementById('scena').parentNode;
 var etichette=document.createElement('div'); etichette.className='etichette3d'; riquadro.appendChild(etichette);
 function globale(o,lx,lz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); return [o.x+lx*c+lz*s, o.z-lx*s+lz*c]; }
 /* prima le zone: sotto ogni monumento il terreno si spiana alla quota del suo centro; poi si posa il suolo */
-var PENDIO={campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1};        // complessi che seguono il pendio: niente terrazza
+var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:1,campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1};        // complessi che seguono il pendio: niente terrazza
 ['orologio','castrapretorio','castrapretoriorasa','foroboario','esquilino','sessoriano','campidoglio'].forEach(function(k){ PENDIO[k]=1; });
 ['magnamater','tiberiana','domusaugustana'].forEach(function(k){ PENDIO[k]=1; });      // domusaugustana (28 novembre 2026): la sua zona copre il pendio sotto le arcate di Severo e deve solo tenere lontane le case
 ['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
@@ -3208,7 +3251,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];      // inizio dei lavori, dove la scheda lo dice (CANTIERI in js/dati.js)
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };
@@ -3217,7 +3260,7 @@ RM.statoMonumento=function(id,anno){
    r = crolli veri e propri: pochi, e solo decenni dopo la chiusura; alla fine del VI secolo i grandi edifici sono ancora in piedi.
    Fino al 23 novembre 2026 alla chiusura toglieva subito un poco di cima a ogni tratto: sul tetto di Giove Capitolino il colmo si spezzava a blocchi e il tempio sembrava spaccato (l'utente: «fai delle crepe, non che si spacchi a metà»).
    Le basiliche cristiane sono tenute in ordine; il mausoleo di Adriano, ormai fortezza, quasi. */
-var CURA={laterano:0, santamarianova:0, santadriano:0, curia:.5, curiaantica:.5, pantheonchiesa:0, patriarchio:0, triclinioleone:0, pietro:0, croce:0, lorenzo:0, lorenzopelagio:0, agnese:0, paolo:0, sabina:0, mariamaggiore:0, stefano:0, cosma:0, monasteripietro:0, campanilepietro:0, porticopietro:0, scholae:0, leonine:0, costanza:0, agneseonorio:0, paolocostantino:0, tegolepietro:0, obeliscovaticano:.2, andreapietro:0, petronilla:0, monasteripietro2:0, episcopiapietro:0, scholae2:0, ospizionaumachia:0, mulini:0, casenerva:0, foca:.4, focastatua:.4, fiaccola357:.4, curiastatue:.5, adriano:.35, arcocostantino:.5, arcotito:.5, arcoseveroforo:.5, colonnatraiana:.5, testaccio:.5, colosso:0, obelisco357:.4, fangocirco:0, giano:.5, argentari:.5, arcogallieno:.5, ottaviapropileo:.4, marcoaurelio:0, marcoaureliolat:0, pigna:0, pignapietro:0};      // 27 novembre 2026: i tre archi usciti dai gruppi, come gli altri archi in uso; il propileo d'Ottavia, che è in piedi oggi con le sue colonne, perde meno pezzi
+var CURA={laterano:0, santamarianova:0, santadriano:0, curia:.5, curiaantica:.5, pantheonchiesa:0, patriarchio:0, triclinioleone:0, pietro:0, croce:0, lorenzo:0, lorenzopelagio:0, agnese:0, paolo:0, sabina:0, mariamaggiore:0, stefano:0, cosma:0, monasteripietro:0, campanilepietro:0, porticopietro:0, scholae:0, leonine:0, costanza:0, agneseonorio:0, paolocostantino:0, tegolepietro:0, obeliscovaticano:.2, andreapietro:0, rotondavaticana:0, necropolivaticana:0, petronilla:0, monasteripietro2:0, episcopiapietro:0, scholae2:0, ospizionaumachia:0, mulini:0, casenerva:0, foca:.4, focastatua:.4, fiaccola357:.4, curiastatue:.5, adriano:.35, arcocostantino:.5, arcotito:.5, arcoseveroforo:.5, colonnatraiana:.5, testaccio:.5, colosso:0, obelisco357:.4, fangocirco:0, giano:.5, argentari:.5, arcogallieno:.5, ottaviapropileo:.4, marcoaurelio:0, marcoaureliolat:0, pigna:0, pignapietro:0};      // 27 novembre 2026: i tre archi usciti dai gruppi, come gli altri archi in uso; il propileo d'Ottavia, che è in piedi oggi con le sue colonne, perde meno pezzi
 /* «abbandonato» (25 novembre 2026, l'utente: «Ok» alla proposta della verifica degli anacronismi, src/testi/audit-anacronismi.md): non più in uso, ma la struttura regge
    per secoli (la cupola di Minerva Medica fino al 1828, il Pantheon fra il 392 e il 609, i templi del Foro Boario diventati chiese). Prende l'incuria della chiusura
    (sporco, crepe, erba, coppi mancanti: uCrepe) ma niente crolli (uRovina resta a zero), finché un evento non li porta (terremoto, incendio, cava). Uno «spogliato»
@@ -3363,7 +3406,7 @@ function cresciCon(rs,p,a,b,qt){ var PA=RM.patinaAnno; rs.forEach(function(r){ i
 RM.patinaRestauri=function(chiave,a0,anno){ if(a0>=anno) return 0; return cresciCon(RESTAURI.filter(function(r){ return r[0]===chiave&&r[1]<anno; }),0,a0,anno); };
 /* Chi continua un altro (stesse pietre, nuova voce nel modello): prende la patina di quello nell'anno in cui compare, invece di partire pulito. La Curia diventa Sant'Adriano nel 630
    (la vita di Onorio I non è letta: nessun restauro); la Basilica Emilia bruciata resta in piedi come rovina; statue e pigna portate altrove sono le stesse; la Regia diventa una casa. */
-var CONTINUA={santadriano:'curia', emiliarovina:'emilia', marcoaureliolat:'marcoaurelio', pignapietro:'pigna', regiacasa:'regia', castrapretoriorasa:'castrapretorio', castrensemura:'castrense'};
+var CONTINUA={andreapietro:'rotondavaticana', santadriano:'curia', emiliarovina:'emilia', marcoaureliolat:'marcoaurelio', pignapietro:'pigna', regiacasa:'regia', castrapretoriorasa:'castrapretorio', castrensemura:'castrense'};
 RM.RESTAURI=RESTAURI;      // per le prove
 RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, b, rs=RESTAURI.filter(function(r){ return r[0]===id&&r[1]<anno; }), prima=true;
   for(k=0;k<st.length;k++){ a=st[k][0]; if(a>=anno) break; if(st[k][1]==='assente'){ p=0; continue; }
@@ -3373,7 +3416,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
+var SENZA_CANTIERE={andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){

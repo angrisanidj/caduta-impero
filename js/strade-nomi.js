@@ -38,7 +38,7 @@ var NOMI=[
   {n:'via Ostiense', a:[-34,182], b:[-139,549], g:1},        // Via Ostiensis (src/testi/topografia-fonti.md): fuori porta San Paolo
   {n:'via Portuense', a:[-94,96], b:[-316,389], g:1},        // Via Portuensis (topografia-fonti.md): dal pons Aemilius per Trastevere alla porta Portuense
   {n:'via Aurelia', a:[-110,45], b:[-455,13], g:1},          // Via Aurelia (topografia-fonti.md): per Trastevere, su al Gianicolo, fuori per la porta Aurelia
-  {n:'via Cornelia', a:[-162,-110.8], b:[-246,-105]}         // Via Cornelia: passava San Pietro ed era «later extended» a est fino al pons Aelius
+  {n:'via Cornelia', a:[-162,-110.8], b:[-246,-105]}         // Via Cornelia (riletta il 3 dicembre 2026): il nome sta nell'appendice dei cataloghi regionari (IV secolo); «ran along the north side of the circus Gai», «After the construction of the pons Ælius it was prolonged eastward to communicate with it»: dal 134 il tratto da ponte Elio a San Pietro è Cornelia, quindi il nome vale in tutti gli anni del modello. Fra il 235 e il 320 la via prosegue a ovest a nord del circo fra le tombe (la disegna 'necropolivaticana' in js/monumenti.js); dopo resta sotto la basilica
 ];
 
 /* il pezzo della strada più vicina ai due capi */
