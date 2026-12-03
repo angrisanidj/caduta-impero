@@ -410,6 +410,15 @@ var VESTE_SUOLO_A=['vec4 mcA=vec4(0.5); vec4 mcB=vec4(0.5); float hoV=0.0;',
   '  hoV=vHo;',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.15,0.22,0.07)*(0.8+0.4*mcB.r)*(0.9+0.2*mcA.b),hoV*0.8);',
   '  verdeV=mix(vec3(0.19,0.25,0.075),vec3(0.34,0.31,0.12),smoothstep(0.3,0.75,mcB.g*0.6+mcA.r*0.4)*(1.0-0.3*uTardo)); }'].join(String.fromCharCode(10));
+/* Il suolo fra le case (3 dicembre 2026; l'utente: «C'è troppo "terreno" visibile»; fonti in src/testi/vita-roma-fonti.md, «I vicoli fra le case»). Dove attorno ci sono case
+   abitate (la trama di RM.statoVie, riempita da js/citta.js: A quante case, R quante sono lasciate) la terra chiara della città diventa un battuto scuro e calpestato, grigio-bruno,
+   a chiazze: il tono dei cortili e dei passaggi fra i caseggiati, non della campagna. Si spegne con le case: dove sono lasciate torna la terra e poi l'erba; negli anni tardi
+   (uTardo, dal 560 al 760) resta un quinto, perché le case nuove stanno fra orti e campi. Il colore è schema
+   (nessuna fonte letta descrive il suolo fra le case). Una lettura di trama in più per pixel; vale anche a «bassa», che non ha i vicoli. */
+var VESTE_SUOLO_V=['{ vec4 svS=texture2D(tStatoV,(vXZ-uBoxV.xy)*uBoxV.zw);',
+  '  citV=smoothstep(0.18,0.7,svS.a)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x*(1.0-0.8*uTardo);',
+  '  vec3 btS=vec3(0.172,0.154,0.128)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',
+  '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88); }'].join(String.fromCharCode(10));
 var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(hc*9.0); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',
   '    diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(1.0),rc,0.75)*(0.92+0.16*mcB.g),camp); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.18*camp);',      // un poco meno saturi: con la curva della passata finale la scacchiera dei campi da lontano gridava
   '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.07,0.1,0.035),camp*siepe*0.55); }'].join(String.fromCharCode(10));
@@ -530,18 +539,21 @@ function posaSuolo(){
   matSuolo.onBeforeCompile=function(sh){
     sh.uniforms.uErba=RM.erba; sh.uniforms.uVerde={value:RM.col(0x8e9163)}; sh.uniforms.uPrato=RM.pratoU; sh.uniforms.uTardo=RM.tardoU;
     if(TV){ sh.uniforms.tErba={value:TV.erba}; sh.uniforms.tTerra={value:TV.terra}; sh.uniforms.tMacchie={value:TV.macchie}; sh.uniforms.uMediaE={value:TV.mediaE}; sh.uniforms.uMediaT={value:TV.mediaT}; sh.uniforms.uVeste=RM.vesteU;
-      sh.uniforms.uCampi={value:TV.campi}; sh.uniforms.uHorti={value:RM.HORTI.map(function(h){ return new THREE.Vector3(h[0],h[1],h[2]); })}; }
+      sh.uniforms.uCampi={value:TV.campi}; sh.uniforms.uHorti={value:RM.HORTI.map(function(h){ return new THREE.Vector3(h[0],h[1],h[2]); })};
+      sh.uniforms.tStatoV=RM.statoVie.tex; sh.uniforms.uBoxV=RM.statoVie.box; }      // il suolo fra le case (VESTE_SUOLO_V) legge lo stato delle case attorno, come le strade
     sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute vec2 urb;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',TV?'uniform vec3 uHorti[8]; varying float vHo;':''].join(A))
       .replace('#include <begin_vertex>',['#include <begin_vertex>','vUrb=urb; vXZ=position.xz; vPend=1.0-normal.y;',
         TV?'vHo=0.0; for(int k=0;k<8;k++){ vec3 hq=uHorti[k]; vHo=max(vHo,1.0-smoothstep(hq.z*0.7,hq.z*1.1,length(position.xz-hq.xy))); }':''].join(A));      // gli horti nel vertice: nel frammento il giro costava a ogni pixel
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',['#include <common>','uniform float uErba; uniform vec3 uVerde; uniform float uPrato; uniform float uTardo;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',
-        TV?'uniform sampler2D tErba; uniform sampler2D tTerra; uniform sampler2D tMacchie; uniform vec3 uMediaE; uniform vec3 uMediaT; uniform float uVeste; uniform vec3 uCampi[9]; varying float vHo;':''].join(A))
+        TV?'uniform sampler2D tErba; uniform sampler2D tTerra; uniform sampler2D tMacchie; uniform vec3 uMediaE; uniform vec3 uMediaT; uniform float uVeste; uniform vec3 uCampi[9]; varying float vHo; uniform sampler2D tStatoV; uniform vec4 uBoxV;':''].join(A))
       .replace('#include <color_fragment>',['#include <color_fragment>',
         'float pe=sin(vXZ.x*0.21+sin(vXZ.y*0.13)*2.0)*sin(vXZ.y*0.19+sin(vXZ.x*0.11)*2.0)*0.5+0.5;',
         'float gr=dot(diffuseColor.rgb,vec3(0.34))/0.42;',
         'vec3 verdeV=uVerde;',
         TV?VESTE_SUOLO_A:'',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,verdeV*(0.72+0.4*pe)*clamp(gr,0.7,1.25),vUrb.x*smoothstep(0.1,0.5,uErba-vUrb.y*0.95)*(0.6+0.4*pe));',
+        'float citV=0.0;',
+        TV?VESTE_SUOLO_V:'',
+        'diffuseColor.rgb=mix(diffuseColor.rgb,verdeV*(0.72+0.4*pe)*clamp(gr,0.7,1.25),vUrb.x*smoothstep(0.1,0.5,uErba-vUrb.y*0.95)*(0.6+0.4*pe)*(1.0-citV));',      // dove le case attorno sono abitate (citV) l'erba della città lasciata non arriva
         /* campagna: i confini fra i campi (siepi, fossi) e i solchi, ogni campo col suo verso e il suo passo; solo fuori città. La scacchiera è la stessa di coloreSuolo */
         'float camp=1.0-smoothstep(0.0,0.25,vUrb.x);',
         'if(camp>0.0){ vec2 fq=vec2(dot(vXZ,vec2(0.82,0.57))/26.0,dot(vXZ,vec2(-0.57,0.82))/19.0); float hc=fract(sin(dot(floor(fq),vec2(127.1,311.7)))*43758.5453);',
@@ -619,7 +631,7 @@ var matStrada=new THREE.MeshStandardMaterial({color:RM.col(0xcdbfa3),roughness:1
    Coi decenni: erba nelle fughe, basoli sconnessi e mancanti (i primi a sparire sono sempre gli stessi: la scelta sta nella trama), terra e calcinacci a chiazze, poi la via si
    stringe a un sentiero di terra battuta in mezzo all'erba. Le vie ancora battute (aTenuta: i percorsi dell'Itinerario di Einsiedeln e del pellegrino, RM.posa) tengono pulita
    e lastricata la striscia di mezzo. Il modo e il ritmo del degrado sono schema: nessuna fonte letta descrive il lastricato rotto. */
-RM.statoVie={tex:{value:new THREE.DataTexture(new Uint8Array(4),1,1,THREE.RGBAFormat)}, box:{value:new THREE.Vector4(-340,-390,1/680,1/820)}, anno:{value:0}, esterno:{value:0}};
+RM.statoVie={tex:{value:new THREE.DataTexture(new Uint8Array(4),1,1,THREE.RGBAFormat)}, box:{value:new THREE.Vector4(-340,-390,1/680,1/820)}, anno:{value:0}, esterno:{value:0}, annoC:{value:0}};      // annoC: l'anno, per i vicoli che un monumento copre (js/citta.js)
 function trameBasoli(){ var W=512, N=12, r=RM.casuale(4242), C=[], i, j, k, x, y;      // N x N basoli per piastrella, centri a caso in una griglia (poligoni di Voronoi, che si ripetono senza giunte)
   for(j=0;j<N;j++) for(i=0;i<N;i++) C.push([(i+.5+(r()-.5)*.8)/N,(j+.5+(r()-.5)*.8)/N,.45+.55*r(),r()]);
   var cv=document.createElement('canvas'); cv.width=cv.height=W; var g=cv.getContext('2d'), im=g.createImageData(W,W), D=im.data, G=.0055;      // G: la fuga, circa 6 cm
@@ -632,18 +644,22 @@ function trameBasoli(){ var W=512, N=12, r=RM.casuale(4242), C=[], i, j, k, x, y
   var t=new THREE.CanvasTexture(cv); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t; }
 if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(10), TVs=RM.trameVeste(), SV=RM.statoVie;
   sh.uniforms.uVeste=RM.vesteU; sh.uniforms.tMacchie={value:TVs.macchie}; sh.uniforms.tBasoli={value:RM.trameBasoli||(RM.trameBasoli=trameBasoli())};
-  sh.uniforms.uTardoS=RM.tardoU; sh.uniforms.tStatoV=SV.tex; sh.uniforms.uBoxV=SV.box; sh.uniforms.uAnnoV=SV.anno; sh.uniforms.uEsternoV=SV.esterno;
+  sh.uniforms.uTardoS=RM.tardoU; sh.uniforms.tStatoV=SV.tex; sh.uniforms.uBoxV=SV.box; sh.uniforms.uAnnoV=SV.anno; sh.uniforms.uEsternoV=SV.esterno; sh.uniforms.uAnnoC=SV.annoC;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; varying vec2 vXZs; varying vec2 vUvS; varying float vTen;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vXZs=position.xz; vUvS=uv; vTen=aTenuta;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV;')
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;')
     .replace('#include <color_fragment>',['#include <color_fragment>',
+      'if(vTen<-0.5 && uVeste<0.5) discard;',      // a «bassa» niente vicoli: resta solo la tinta del suolo
       'if(uVeste>0.5){ float sx=(vUvS.x-0.5)*2.0; float bx=abs(sx); vec2 p=vXZs; float fwB=fwidth(vUvS.x)*2.0+0.002;',
       '  vec4 mS=texture2D(tMacchie,p/9.0); vec4 mL=texture2D(tMacchie,p/70.0+0.3); vec4 mM=texture2D(tMacchie,p/2.7+0.61);',
       '  vec4 tb=texture2D(tBasoli,p*0.83);',      // una piastrella ogni 12 m, dodici pietre per lato: basoli di circa un metro
       '  vec4 stv=texture2D(tStatoV,(p-uBoxV.xy)*uBoxV.zw);',
       '  float dLoc=mix(uEsternoV,stv.g,smoothstep(0.05,0.35,stv.a)); float dg=1.0-(1.0-dLoc)*(1.0-uAnnoV);',
-      '  float ten=vTen; float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
+      '  float vic=step(vTen,-0.5);',      // i vicoli fra le case (js/citta.js, aTenuta negativa): ci sono solo dove attorno ci sono case, e, dove un monumento li copre, fino all'anno del cantiere
+      '  if(vic>0.5){ if(stv.a<0.1+0.08*mS.r || (vTen<-1.5 && uAnnoC>=-vTen) || mS.g<0.55*uTardoS) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(dg>0.86+0.08*(mL.r-0.5)) discard; }',      // fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
+      '  float ten=max(vTen,0.0); float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
       '  float crep=smoothstep(0.8-fwB,0.8+fwB,bx); float cordo=smoothstep(0.765-fwB,0.765+fwB,bx)*(1.0-crep); float solco=1.0-smoothstep(0.0,0.07+fwB,abs(bx-0.36));',      // marciapiede, cordolo, solchi delle ruote
       '  vec3 sel=vec3(0.075,0.078,0.085)*(0.55+0.7*tb.r)*(1.0+0.14*(mS.b-0.5))*(1.0-0.14*solco);',      // selce: lava basaltica grigio scura, ogni pietra col suo tono
+      '  sel=mix(sel,vec3(0.26,0.24,0.21)*(0.7+0.6*tb.r)*(1.0-0.4*tb.g),0.8*vic);',      // nei vicoli, senza solchi di ruote, la selce è coperta di polvere e fango (resa: se no, fra le case all'ombra, restava una riga nera)
       '  vec3 col=mix(mix(sel,vec3(0.4,0.39,0.37)*(0.85+0.25*tb.r),cordo),vec3(0.47,0.43,0.36)*(0.88+0.24*mM.r),crep);',
       '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(0.955,1.0,bx));',      // l'orlo verso il terreno
       '  float pav=1.0-crep; vec3 terra=vec3(0.33,0.28,0.2)*(0.85+0.3*mM.r); vec3 erbaV=mix(vec3(0.19,0.23,0.09),vec3(0.29,0.3,0.16),mS.g)*(0.85+0.3*mM.g);',
@@ -659,10 +675,10 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  float off=(mL.b-0.5)*0.8*smoothstep(0.5,0.9,dd); float wp=mix(1.25,(0.22+0.14*ten)*(0.7+0.6*mL.r),smoothstep(0.55,0.95,dg));',      // la via si stringe a un sentiero, che serpeggia
       '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5));',
       '  float lontS=uTardoS*smoothstep(90.0,260.0,length(vViewPosition));',      // negli anni tardi, da lontano (27 novembre 2026): la via lasciata resta una traccia d'erba più scura (come i segni dei tracciati nei campi), la via battuta si schiarisce di polvere; da vicino e fino al 550 nulla cambia
-      '  if(fuori>0.5+0.4*(mM.g-0.5)){ if(lontS<0.3) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
+      '  if(fuori>0.5+0.4*(mM.g-0.5)){ if(lontS<0.3||vic>0.5) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
       '  vec3 batt=mix(vec3(0.27,0.22,0.16),vec3(0.36,0.3,0.22),mM.r)*(0.85+0.3*mS.b); batt=mix(batt,sel,smoothstep(0.66,0.74,tb.b)*(1.0-tb.g)*(1.0-smoothstep(0.8,1.0,dd))*0.85);',      // terra battuta, con qua e là un basolo rimasto
       '  col=mix(col,erbaV,fuori); col=mix(col,batt,(1.0-fuori)*smoothstep(0.62,0.9,dd)*0.85);',      // erba ai lati, terra battuta nel mezzo
-      '  col=mix(col,vec3(0.52,0.46,0.37)*(0.9+0.2*mM.r),lontS*0.6*(1.0-fuori)*max(ten,1.0-smoothstep(0.3,0.7,dd)));',      // la polvere chiara delle vie ancora battute, vista da lontano
+      '  col=mix(col,vec3(0.52,0.46,0.37)*(0.9+0.2*mM.r),lontS*0.6*(1.0-fuori)*(1.0-vic)*max(ten,1.0-smoothstep(0.3,0.7,dd)));',      // la polvere chiara delle vie ancora battute, vista da lontano (non sui vicoli: dall'alto dell'800 disegnavano una griglia chiara)
       '  diffuseColor.rgb=col; } }'].join(A)); };
 
 /* Tevere */

@@ -134,7 +134,7 @@ QUARTIERI.forEach(function(Q,k){
     var g3=RM.grana(Math.round(x*2.3)+41,Math.round(z*4.7)-23), g4=RM.grana(Math.round(z*6.1)-7,Math.round(x*1.9)+61), giro=tp===3?0:Math.floor(g3*3.999)*Math.PI/2, fa=.8+.4*g4;      // contro lo stampino: un quarto di giro e proporzioni dal posto (non da rnd); la domus resta con la fronte verso la griglia
     var nuovo={x:x,z:z,y:yMin,ry:Q[2]+(rnd()-.5)*.05+giro,w:Math.min(5.3,(3.85+rnd()*.9)*lar*fa),d:Math.min(5.3,(3.85+rnd()*.9)*lar/fa),alt:alt,
       tipo:tp,              // 0 insula a falde, 1 insula a corte, 2 insula a padiglione, 3 domus, 4 casa bassa a falde, 5 casa bassa a padiglione
-      k:tenuta(x,z,rnd)+(dentro?0:-.35), k1:tenutaSparsa(x,z,rnd)+(dentro?0:-.6), rudere:.16+.3*rnd(), sorte:rnd(), tono:rnd(), sfasa:rnd(), dentro:dentro, via:lib>1?lib:0, a0:-1, q0:0, e0:-1, alb:0, nasce:borgo>.3?450+Math.round(330*rnd()*(1.15-borgo)):0, seme:seme, reg:reg, sub:sub};      // reg e sub servono anche al fumo (js/vita.js)
+      k:tenuta(x,z,rnd)+(dentro?0:-.35), k1:tenutaSparsa(x,z,rnd)+(dentro?0:-.6), rudere:.16+.3*rnd(), sorte:rnd(), tono:rnd(), sfasa:rnd(), dentro:dentro, via:lib>1?lib:0, a0:-1, q0:0, e0:-1, alb:0, nasce:borgo>.3?450+Math.round(330*rnd()*(1.15-borgo)):0, seme:seme, reg:reg, sub:sub, gq:k, gi:i, gj:j};      // reg e sub servono anche al fumo (js/vita.js); gq, gi, gj: quartiere e punto della griglia (i vicoli, più sotto)
     if(sullaVia(nuovo)){ nuovo.w=Math.max(3,nuovo.w*.78); nuovo.d=Math.max(3,nuovo.d*.78); if(sullaVia(nuovo)) continue; }      // sulla strada: l'isolato si stringe, e se non basta non c'è
     isolati.push(nuovo);
   }
@@ -914,21 +914,122 @@ var VIE_ERBA=[], vieMin=null, vieMag=null;
   vieMin=pacco(geo,mat(texSentiero),Math.max(1,nMin)); vieMag=pacco(geo.clone(),mat(texCiglio),Math.max(1,VIE_ERBA.length-nMin)); vieMin.maglia.castShadow=vieMag.maglia.castShadow=false;
   var a1=0, a2=0; VIE_ERBA.forEach(function(p){ p.k=p.minore?a1++:a2++; });
 })();
+/* I vicoli fra le case (3 dicembre 2026; l'utente: «tra le vie principali ci devono anche essere delle viuzzole che passano tra le case. C'è troppo "terreno" visibile»;
+   fonti in src/testi/vita-roma-fonti.md, «I vicoli fra le case»). Una casa del modello è un isolato su una griglia di 56 m: lo spazio fra due isolati vicini era una via.
+   Le fonti: la Roma di prima del 64 aveva «artis itineribus hucque et illuc flexis atque enormibus vicis», vie strette e piegate di qua e di là (Tacito, Annali XV 38); dopo
+   l'incendio «dimensis vicorum ordinibus et latis viarum spatiis», file di vici misurate e vie larghe (XV 43); l'angiportus è «a narrow lane between two rows of houses»,
+   che può anche non uscire da nessuna parte (Smith, Angiportus); la via ha per la legge delle Dodici Tavole otto piedi in rettilineo e sedici in curva (Digesto 8, 3, 8);
+   in città le vie si lastricano di selce (Livio XLI 27, 5). Nel modello: un vicolo corre a metà fra due isolati della stessa griglia che hanno tutti e due la casa (fra due file di
+   case, come l'angiportus), passa sopra un solo lotto vuoto se di qua e di là continua, e alle estremità prosegue fino alla via vicina se la raggiunge prima di una casa; largo
+   fra 1,5 m (i cinque piedi che le Dodici Tavole lasciavano fra due case: Smith, Servitutes) e 4,4 m (poco più degli otto piedi della via), quanto lascia libero lo spazio fra le
+   due case (se una casa lo stringe sotto 1,5 m, il vicolo lì si ferma: cede lui, non la casa), e sta a metà dello spazio libero, così segue le case e non è una riga diritta.
+   Una parte dei tratti manca (vicoli ciechi; più spesso dove le case sono rade e nel verso trasversale: scelta, dal posto con RM.grana). Selce come le vie (scelta: Livio parla di vie). Niente dentro i monumenti (dove uno sorge più
+   tardi, fino al suo cantiere), negli horti, sul fiume, sulle mura. Tracciato, larghezze e lastricato dei vicoli sono schema; il degrado nei secoli lo dà lo shader delle strade
+   (js/base.js) con la stessa trama dello stato delle case (RM.statoVie): dove le case sono lasciate il vicolo perde le pietre, diventa una traccia e poi sparisce; negli anni tardi
+   accanto alle case abitate resta un sentiero di terra battuta (le «strade strette e sinuose» fra le case nuove del IX secolo: Peresso, p. 135). Nessun numero a caso: tutto
+   viene dal posto delle case. I vicoli stanno nella stessa maglia delle strade (RM.magliaStrade): nessun disegno e nessun programma in più. Solo con la veste (RM.VESTE). */
+RM.vicoli=(function(){
+  if(!RM.VESTE || !RM.magliaStrade || !RM.hSuolo) return null;
+  var HW=.22, HW0=.075, ALZA=[.05,.062], hq=RM.hSuolo, lotti={}, hash={}, HC=6, t0=performance.now();
+  isolati.forEach(function(b,n){ if(b.gq==null) return; lotti[b.gq+','+b.gi+','+b.gj]=n; var r=Math.hypot(b.w,b.d)/2+.1, x, z;
+    for(x=Math.floor((b.x-r)/HC);x<=Math.floor((b.x+r)/HC);x++) for(z=Math.floor((b.z-r)/HC);z<=Math.floor((b.z+r)/HC);z++) (hash[(x+500)*2048+z+500]||(hash[(x+500)*2048+z+500]=[])).push(n); });
+  var VUOTA=[]; function vicine(x,z){ return hash[(Math.floor(x/HC)+500)*2048+Math.floor(z/HC)+500]||VUOTA; }
+  function bordoVia(x,z){ var cx=Math.floor(x/CELLA), cz=Math.floor(z/CELLA), fx=x/CELLA-cx, fz=z/CELLA-cz, m=9, i, j, k, q, dx, dz, w=.2;      // la distanza dall'orlo della via più vicina (negativa dentro la via); basta sapere se è sotto zero: le celle vicine solo se il punto è a meno di 1,6 unità dal bordo della sua
+    for(i=-1;i<=1;i++){ if((i<0&&fx>w)||(i>0&&fx<1-w)) continue; for(j=-1;j<=1;j++){ if((j<0&&fz>w)||(j>0&&fz<1-w)) continue; q=grigliaVie[(cx+i)+','+(cz+j)]; if(!q) continue;
+      for(k=0;k<q.length;k+=3){ dx=q[k]-x; dz=q[k+1]-z; if(dx*dx+dz*dz<(q[k+2]+.3)*(q[k+2]+.3)) m=Math.min(m,Math.sqrt(dx*dx+dz*dz)-q[k+2]); } } }
+    return m; }
+  function inCasa(x,z,mg){ var L=vicine(x,z), k, b, dx, dz, ca, sa;
+    for(k=0;k<L.length;k++){ b=isolati[L[k]]; ca=CA[L[k]]; sa=SA[L[k]]; dx=x-b.x; dz=z-b.z;
+      if(Math.abs(dx*ca-dz*sa)<b.w/2+mg && Math.abs(dx*sa+dz*ca)<b.d/2+mg) return true; }
+    return false; }
+  var CA=isolati.map(function(b){ return Math.cos(b.ry); }), SA=isolati.map(function(b){ return Math.sin(b.ry); });
+  function raggio(x,z,nx,nz,max){ var t=max, s, k, n, b, ca, sa, L, L0=vicine(x,z), o, d, e, lo, hi, t1, t2, q;      // fin dove si va lungo (nx,nz) prima di toccare una casa (il metodo delle lastre, nel riferimento di ogni casa)
+    for(s=0;s<2;s++){ L=s?vicine(x+nx*max,z+nz*max):L0; if(s && L===L0) break;
+      for(k=0;k<L.length;k++){ n=L[k]; b=isolati[n]; ca=CA[n]; sa=SA[n]; lo=0; hi=max;
+        for(q=0;q<2&&lo<=hi;q++){ o=q?(x-b.x)*sa+(z-b.z)*ca:(x-b.x)*ca-(z-b.z)*sa; d=q?nx*sa+nz*ca:nx*ca-nz*sa; e=q?b.d/2:b.w/2;
+          if(Math.abs(d)<1e-6){ if(Math.abs(o)>e) hi=-1; continue; } t1=(-e-o)/d; t2=(e-o)/d; if(t1>t2){ var tt=t1; t1=t2; t2=tt; } if(t1>lo) lo=t1; if(t2<hi) hi=t2; }
+        if(lo<=hi && lo<t) t=lo; } }
+    return t; }
+  /* com'è un punto: 0 no, 1 sì, un anno = sì fino a quell'anno (un monumento più tardo), -1 sulla via (il vicolo la raggiunge) */
+  var ZV=[], HV=[], FV=true, MV=true;      // per ogni corsa: zone, horti, fiume e mura abbastanza vicini da contare (prima della prova punto per punto: costava quasi quattro secondi)
+  function vicinato(x,z,r){ ZV=RM.zone.filter(function(q){ return RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.3+r; }); HV=RM.HORTI.filter(function(q){ return Math.hypot(x-q[0],z-q[1])<q[2]+r; });
+    FV=RM.distFiume(x,z)<7+r; MV=RM.distLinea(x,z,RM.MURA,true)<.6+r; }
+  function punto(x,z){ var bv=bordoVia(x,z); if(bv<-.08) return -1;
+    if((FV && RM.distFiume(x,z)<7) || (MV && RM.distLinea(x,z,RM.MURA,true)<.6)) return 0;
+    var i, q, fino=1;
+    for(i=0;i<ZV.length;i++){ q=ZV[i]; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.2){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }
+    for(i=0;i<HV.length;i++){ q=HV[i]; if(Math.hypot(x-q[0],z-q[1])<q[2]) return 0; }
+    return fino; }
+  var linee={};      // per ogni quartiere, linea e verso: i tratti attivi (indici lungo la linea)
+  var togli={};      // i tratti che non passano: l'angiportus può finire contro una casa (Smith); più spesso dove le case sono rade e nel verso trasversale (scelta, dal posto)
+  function segna(chiave,t,b,col){ (linee[chiave]||(linee[chiave]={}))[t]=1;
+    if(RM.grana(b.gq*131+Math.round(b.gi*2+b.gj*3)*7+(col?3:0),b.gj*13-b.gi*5+b.gq)<(col?.1:.28)+.3*(1-b.fit)) togli[chiave+'|'+t]=1; }
+  isolati.forEach(function(b){ if(b.gq==null) return;
+    if(lotti[b.gq+','+(b.gi+1)+','+b.gj]!=null) segna(b.gq+'|c|'+(b.gi+.5),b.gj,b,true);      // fra (i,j) e (i+1,j): il vicolo corre lungo j sulla linea i+0,5
+    if(lotti[b.gq+','+b.gi+','+(b.gj+1)]!=null) segna(b.gq+'|r|'+(b.gj+.5),b.gi,b,false); });  // fra (i,j) e (i,j+1): lungo i sulla linea j+0,5
+  var V=[], UV=[], NO=[], AT=[], IX=[], nTratti=0;
+  Object.keys(linee).forEach(function(ch){ var p=ch.split('|'), Q=QUARTIERI[+p[0]], col=p[1]==='c', L=+p[2], ca=Math.cos(Q[2]), sa=Math.sin(Q[2]), att=linee[ch];
+    var ks=Object.keys(att).map(Number).sort(function(a,b){ return a-b; }), k;
+    for(k=0;k<ks.length-1;k++) if(ks[k+1]-ks[k]===2) att[ks[k]+1]=1;      // un lotto vuoto in mezzo: il vicolo continua
+    ks.forEach(function(t){ if(togli[ch+'|'+t]) delete att[t]; });
+    ks=Object.keys(att).map(Number).sort(function(a,b){ return a-b; });
+    function mondo(t){ var i=col?L:t, j=col?t:L; return [Q[0]+(i*ca+j*sa)*PASSO, Q[1]+(-i*sa+j*ca)*PASSO]; }
+    var tx=col?sa:ca, tz=col?ca:-sa, nx=col?ca:sa, nz=col?-sa:ca, PS=.6/PASSO;      // tangente e normale della linea nel mondo; un campione ogni 6 m
+    var corse=[], a=null; ks.forEach(function(t){ if(a && t===a[1]+1) a[1]=t; else { a=[t,t]; corse.push(a); } });
+    corse.forEach(function(c){ var t0c=c[0]-.5, t1c=c[1]+.5, T, cam=[], mc=mondo((c[0]+c[1])/2);
+      vicinato(mc[0],mc[1],((c[1]-c[0])/2+2.1)*PASSO);
+      function prova(t){ var m=mondo(t); if(inCasa(m[0],m[1],HW0+.02)) return {st:0}; var st=punto(m[0],m[1]); if(st===0) return {st:0};
+        var cP=raggio(m[0],m[1],nx,nz,.9), cM=raggio(m[0],m[1],-nx,-nz,.9), hw=Math.min(HW,(cP+cM)/2-.05);
+        if(hw<HW0) return {st:0}; return {st:st, x:m[0], z:m[1], off:Math.max(-.3,Math.min(.3,(cP-cM)/2)), hw:hw}; }      // st -1: sulla via, ma il punto serve per arrivarci
+      [-1,1].forEach(function(s){ var lim=s<0?t0c:t1c, t, ok=false, r;      // alle estremità: avanti fino alla via, se la si raggiunge entro un lotto e mezzo senza toccare una casa
+        for(t=lim+s*PS;Math.abs(t-lim)<1.5;t+=s*PS){ r=prova(t); if(r.st===-1){ ok=true; break; } if(r.st===0) break; }
+        if(ok){ if(s<0) t0c=t; else t1c=t; } });
+      for(T=t0c;T<=t1c+1e-6;T+=PS) cam.push(prova(Math.min(T,t1c)));
+      var pezzo=[]; function chiudi(){ if(pezzo.length>=3) scrivi(pezzo); pezzo=[]; }
+      cam.forEach(function(r){ if(r.st>0) pezzo.push(r); else if(r.st===-1){ r.st=1; r.via=1; if(pezzo.length && !pezzo[pezzo.length-1].via){ pezzo.push(r); chiudi(); } else pezzo=[r]; } else chiudi(); }); chiudi(); });      // il primo punto sulla via apre o chiude il vicolo: la strada, più alta, ne copre il capo
+    function scrivi(P){ var n=P.length, i, j, s=[];
+      for(i=0;i<n;i++){ var a2=P[Math.max(0,i-1)], c2=P[Math.min(n-1,i+1)]; s.push({x:P[i].x, z:P[i].z, off:(a2.off+2*P[i].off+c2.off)/4, hw:Math.min(P[i].hw,(a2.hw+2*P[i].hw+c2.hw)/4), st:P[i].st}); }
+      s.forEach(function(q){ var cx=q.x+nx*q.off, cz=q.z+nz*q.off; q.lx=cx+nx*q.hw; q.lz=cz+nz*q.hw; q.rx=cx-nx*q.hw; q.rz=cz-nz*q.hw;
+        q.ly=hq(q.lx,q.lz)+ALZA[col?0:1]; q.ry=hq(q.rx,q.rz)+ALZA[col?0:1]; q.at=q.st>1?-q.st:-1; });
+      var tieni=[0], u=0, w;      // si tengono solo i campioni che servono: dove la quota, la larghezza o il centro non sono una retta fra i vicini tenuti
+      for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var f=(j-u)/(w-u), A2=s[u], B2=s[w], C2=s[j];
+          if(Math.abs(C2.ly-(A2.ly+(B2.ly-A2.ly)*f))>.03 || Math.abs(C2.ry-(A2.ry+(B2.ry-A2.ry)*f))>.03 || Math.abs(C2.hw-(A2.hw+(B2.hw-A2.hw)*f))>.025 || Math.abs(C2.off-(A2.off+(B2.off-A2.off)*f))>.025 || C2.at!==A2.at){ ok=false; break; } }
+        if(!ok){ u=w-1; tieni.push(u); } }
+      tieni.push(n-1);
+      var base=V.length/3; nTratti++;
+      tieni.forEach(function(k2,i2){ var q=s[k2]; V.push(q.lx,q.ly,q.lz, q.rx,q.ry,q.rz); UV.push(.12,i2/2,.88,i2/2); NO.push(0,1,0,0,1,0); AT.push(q.at,q.at);
+        if(i2>0){ var a3=base+(i2-1)*2;
+          var e1x=V[(a3+2)*3]-V[a3*3], e1z=V[(a3+2)*3+2]-V[a3*3+2], e2x=V[(a3+1)*3]-V[a3*3], e2z=V[(a3+1)*3+2]-V[a3*3+2];      // il triangolo deve guardare in su: con le facce rovesciate il materiale a due facce gira la normale in giù e il vicolo viene nero
+          if(e1z*e2x-e1x*e2z>0) IX.push(a3,a3+2,a3+1, a3+1,a3+2,a3+3); else IX.push(a3,a3+1,a3+2, a3+1,a3+3,a3+2); } }); }
+  });
+  if(!IX.length) return {tratti:0};
+  /* nella maglia delle strade: stessi attributi, un disegno solo */
+  var G=RM.magliaStrade.geometry, nomi=Object.keys(G.attributes), nV0=G.attributes.position.count, nV=nV0+V.length/3, idx0=G.index.array, nI=idx0.length+IX.length;
+  var mie={position:V, uv:UV, normal:NO, aTenuta:AT}, ok=nomi.every(function(nm){ return mie[nm]; });
+  if(!ok) return {tratti:0, errore:'attributi diversi: '+nomi.join(',')};
+  var NG=new THREE.BufferGeometry();
+  nomi.forEach(function(nm){ var at=G.attributes[nm], arr=new Float32Array(nV*at.itemSize); arr.set(at.array,0); arr.set(mie[nm],nV0*at.itemSize); NG.setAttribute(nm,new THREE.BufferAttribute(arr,at.itemSize)); });
+  var idx=nV>65535?new Uint32Array(nI):new Uint16Array(nI); idx.set(idx0,0); for(var k=0;k<IX.length;k++) idx[idx0.length+k]=IX[k]+nV0;
+  NG.setIndex(new THREE.BufferAttribute(idx,1)); NG.computeBoundingSphere(); NG.computeBoundingBox();
+  G.dispose(); RM.magliaStrade.geometry=NG;
+  return {tratti:nTratti, triangoli:IX.length/3, vertici:V.length/3, ms:Math.round(performance.now()-t0)};
+})();
 /* Lo stato delle vie per lo shader delle strade (27 novembre 2026, js/base.js, RM.statoVie): una trama di 136 x 164 punti, uno ogni 50 m, sopra tutta la città.
    G quanto sono lasciate le case attorno e da quanto (le abitate contano zero: le vie le teneva chi ci abitava, Digesto 43, 10, 3, in Smith, voce Viae); B quanto erano fitte
-   e alte le case lasciate (Suburra, insulae alte: più macerie nei vicoli); A quante case ci sono attorno (dove nessuna, la via è di campagna). Ogni casa pesa con la distanza
+   e alte le case lasciate (Suburra, insulae alte: più macerie nei vicoli); A quante case ci sono attorno (dove nessuna, la via è di campagna); R (dal 3 dicembre 2026) quante
+   di quelle case sono lasciate, senza attendere gli anni: serve al suolo fra le case e ai vicoli (js/base.js). Ogni casa pesa con la distanza
    (circa 60 m). Si rifà quando cambiano le case, quindi a passi d'anno: il degrado sale senza scatti. Con la veste le strisce d'erba sulle vie (VIE_ERBA) non servono più. */
-var SVW=136, SVH=164, svDati=new Uint8Array(SVW*SVH*4), svG=new Float32Array(SVW*SVH), svB=new Float32Array(SVW*SVH), svA=new Float32Array(SVW*SVH), svTex=null;
+var SVW=136, SVH=164, svDati=new Uint8Array(SVW*SVH*4), svG=new Float32Array(SVW*SVH), svB=new Float32Array(SVW*SVH), svA=new Float32Array(SVW*SVH), svR=new Float32Array(SVW*SVH), svTex=null;      // R (3 dicembre 2026): quante delle case attorno sono lasciate, da subito (il suolo fra le case e i vicoli)
 function statoVie(){ if(!RM.statoVie) return; statoVieInizio(); statoVieCase(0,N); statoVieFine(); }
-function statoVieInizio(){ svG.fill(0); svB.fill(0); svA.fill(0); }      // a pezzi nell'arrivo (lavoro, più sotto): stesse somme nello stesso ordine
+function statoVieInizio(){ svG.fill(0); svB.fill(0); svA.fill(0); svR.fill(0); }      // a pezzi nell'arrivo (lavoro, più sotto): stesse somme nello stesso ordine
 function statoVieCase(k0,k1){ var i, j, k, b, cx, cz;
   for(k=k0;k<k1;k++){ b=isolati[k]; if(!b.vX) continue;
     var lasc=1-b.vA, dec=lasc*RM.sfuma(4,230,b.vE)*(.75+.5*b.sfasa), den=lasc*Math.min(1,Math.max(b.sub*1.5,(b.alt-1.05)/.6,0))*RM.sfuma(15,160,b.vE);
     cx=(b.x+340)/5; cz=(b.z+390)/5;
     for(j=Math.max(0,Math.floor(cz-2));j<=Math.min(SVH-1,Math.ceil(cz+2));j++) for(i=Math.max(0,Math.floor(cx-2));i<=Math.min(SVW-1,Math.ceil(cx+2));i++){
-      var dx=i+.5-cx, dz=j+.5-cz, w=Math.exp(-(dx*dx+dz*dz)/2.6), o=j*SVW+i; svA[o]+=w; svG[o]+=w*dec; svB[o]+=w*den; } } }
+      var dx=i+.5-cx, dz=j+.5-cz, w=Math.exp(-(dx*dx+dz*dz)/2.6), o=j*SVW+i; svA[o]+=w; svG[o]+=w*dec; svB[o]+=w*den; svR[o]+=w*lasc; } } }
 function statoVieFine(){ var k;
-  for(k=0;k<SVW*SVH;k++){ var a=svA[k], o4=k*4; svDati[o4]=0; svDati[o4+1]=a>1e-4?Math.round(255*Math.min(1,svG[k]/a)):0; svDati[o4+2]=a>1e-4?Math.round(255*Math.min(1,svB[k]/a)):0; svDati[o4+3]=Math.round(255*Math.min(1,a/1.6)); }
+  for(k=0;k<SVW*SVH;k++){ var a=svA[k], o4=k*4; svDati[o4]=a>1e-4?Math.round(255*Math.min(1,svR[k]/a)):0; svDati[o4+1]=a>1e-4?Math.round(255*Math.min(1,svG[k]/a)):0; svDati[o4+2]=a>1e-4?Math.round(255*Math.min(1,svB[k]/a)):0; svDati[o4+3]=Math.round(255*Math.min(1,a/1.6)); }
   if(!svTex){ svTex=new THREE.DataTexture(svDati,SVW,SVH,THREE.RGBAFormat); svTex.magFilter=svTex.minFilter=THREE.LinearFilter; RM.statoVie.tex.value=svTex; }
   svTex.needsUpdate=true; }
 function aggiornaVie(){ var on=RM.QUALITA.vieErba[RM.q]&&!(RM.vesteU&&RM.vesteU.value>.5)?1:0, mosso=false;      // con la veste il degrado delle vie lo disegna lo shader delle strade
@@ -1212,7 +1313,7 @@ function scriviAlberi(anno,k){
 function PACCHI(){ return vivi.concat([ruderi,gusci,tettiRotti,macchiaD,macchiaF,vigne,incolti,orti,ortiCasa,portici,balconi,colonneRov,medRec,medPoz,vilRec],macerieV,MED,VIL); }
 function fineAnno(anno){      // ciò che non dipende dalle singole case: uniformi della manutenzione, lumi della notte, erba
   uLegno.value=1-.42*RM.sfuma(470,720,anno);      // il piano di legno delle insulae (legnoMuri) legge l'altezza della casa senza l'abbassamento dei secoli tardi
-  if(RM.statoVie){ RM.statoVie.anno.value=.3*RM.sfuma(450,800,anno); RM.statoVie.esterno.value=.55*RM.sfuma(430,780,anno); }      // la manutenzione che cala per tutti; fuori, dove non ci sono case, le vie consolari
+  if(RM.statoVie){ RM.statoVie.anno.value=.3*RM.sfuma(450,800,anno); RM.statoVie.esterno.value=.55*RM.sfuma(430,780,anno); if(RM.statoVie.annoC) RM.statoVie.annoC.value=anno; }      // la manutenzione che cala per tutti; fuori, dove non ci sono case, le vie consolari
   matMuri.emissiveIntensity=matBasse.emissiveIntensity=RM.notte*2.2; luci.material.opacity=RM.notte; luci.visible=RM.notte>.02;
   if(RM.erba) RM.erba.value=.6*(1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,anno-30)));   // l'erba arriva una trentina d'anni dopo; dal 26 novembre 2026 meno piena: fra le rovine il suolo è terra e calcinacci (gli isolati), non un prato
 }
