@@ -1093,3 +1093,19 @@ Per chi disegna le rovine (anni dall'abbandono; «visto» = in una fotografia gu
 Schema, detto nel piede: in che ordine e in quanto tempo cadessero le case di Roma; quale lato cade; quante botteghe e colonne restano; la tinta chiara delle creste. Le volte a botte del piano terra (Aurighi, Ara Coeli) non sono disegnate.
 
 Non letti: Santangeli Valenzani e Meneghini sulla fine delle case di Roma (nessuna pagina libera cercata, per il tempo); il testo delle lettere di Cassiodoro; Packer sulle insulae di Ostia.
+
+## Strade e incroci (3 dicembre 2026)
+
+L'utente, con le catture: un incrocio a Y dove i cordoli di ogni strada tagliano l'imbocco delle altre, «Queste cose che senso hanno?»; «Qui addirittura lampeggiano»; a porta Settimiana le strade «si espandono e chiudono». Lavoro sulla sola resa dei nastri (`js/base.js`, `js/citta.js`): i tracciati di `src/roma/genera.mjs` non cambiano.
+
+**Basoli.** Tre fotografie di Wikimedia Commons, guardate e non usate in pagina:
+
+- «Pedestrian crossing in Pompeii.jpg», di Meekkie Jones, CC BY 4.0: pietre di passaggio e basolato visti da vicino.
+- «Pompeii Via dell' Abbondanza 01.jpg», di Ad Meskens, CC BY-SA 4.0: la via in fuga con i marciapiedi, le pietre di passaggio in primo piano.
+- «Street chaussée Pompeii.jpg», di Jebulon, CC0: tre pietre di passaggio e il basolato attorno.
+
+Misura: nessuna delle tre ha un metro accanto; la scala viene dalle pietre di passaggio (poco più di mezzo metro di diametro nelle fotografie, confrontate coi cordoli e con la larghezza della carreggiata). I basoli attorno sono da una volta a una volta e mezza una pietra di passaggio: da 40 a 80 cm, i più sui 60. Il modello ha ora basoli di circa 60 cm (prima un metro). Sono strade di Pompei, non di Roma: la misura vale come ordine di grandezza; una misura presa a Roma (via Sacra, Appia antica) non è stata letta.
+
+**Che cosa è schema.** La larghezza del marciapiede (1,2 m su tutte le vie, come prima nel valore medio); il raggio con cui il marciapiede gira nell'altra via (circa 3 m); la regola che decide quale via passa e quale si taglia (la più larga, poi la prima dell'elenco); la curva negli angoli stretti (5-10 m); la soglia con cui il vicolo sale sul marciapiede della via (da 7 a 19 cm sopra il lastricato); la lunghezza dell'imbuto sotto archi e porte (la via si stringe in 3,5 m a ridosso del fornice). Nessuna fonte letta descrive come si raccordassero due vie romane a un incrocio: si sono seguite le fotografie di Pompei, dove il basolato è continuo e i marciapiedi girano l'angolo.
+
+**Larghezze.** Le vie del modello hanno tre mezze larghezze (8, 6 e 4,5 m: vie di 16, 12 e 9 m). Il Digesto (8, 3, 8) dà otto piedi in rettilineo e sedici in curva per una servitù di passaggio, e Smith («Viae») non dà misure per le vie di città: le vie larghe 16 m del modello (le strade 0-7: Flaminia e via Lata, Appia, Ostiense, Aurelia, Tiburtina, Prenestina, Alta Semita e Nomentana, via di San Pietro) non hanno una fonte letta per quella misura. Non sono state cambiate (cambierebbero le case).

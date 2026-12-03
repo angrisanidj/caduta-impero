@@ -632,8 +632,9 @@ var matStrada=new THREE.MeshStandardMaterial({color:RM.col(0xcdbfa3),roughness:1
 /* Strade lastricate e strade in rovina (27 novembre 2026; l'utente: «le strade devono essere lastricate appunto. Almeno all'epoca romana»; «Tra le rovine segna anche le strade
    che vanno in rovina»; fonti in src/testi/vita-roma-fonti.md, «Strade e rovine»). In città le vie si lastricano di selce (Livio XLI 27, 5: «uias sternendas silice in urbe»):
    poligoni di lava basaltica «fitted and jointed with the greatest nicety», con ai lati marciapiedi rialzati «strewed with gravel» (Smith, voce Viae). Il basolato è una trama
-   disegnata una volta (trameBasoli: poligoni di circa un metro con le fughe) e ripetuta nel mondo: i mipmap la filtrano, così da mezza distanza si leggono ancora le pietre e da
-   lontano resta il loro tono medio, senza moiré. Ai lati la fascia chiara del marciapiede col suo cordolo. Misura dei basoli e larghezza dei marciapiedi sono schema.
+   disegnata una volta (trameBasoli: poligoni con le fughe) e ripetuta nel mondo: i mipmap la filtrano, così da mezza distanza si leggono ancora le pietre e da
+   lontano resta il loro tono medio, senza moiré. Ai lati la fascia chiara del marciapiede col suo cordolo. Larghezza dei marciapiedi schema; i basoli dal 3 dicembre 2026
+   sono di circa 60 cm (prima un metro), misurati a occhio su tre fotografie di Pompei contro le pietre di passaggio e i cordoli (src/testi/vita-roma-fonti.md, «Strade e incroci»).
    Il degrado viene dalla città: tStatoV (riempita da js/citta.js, RM.statoVie) dice per ogni punto quanto sono lasciate le case attorno e da quanto (G), quanto erano fitte
    e alte (B: più macerie nei vicoli) e se attorno ci sono case (A; dove non ce ne sono, fuori, vale uEsternoV); uAnnoV è la manutenzione che cala per tutti dopo il V secolo.
    Coi decenni: erba nelle fughe, basoli sconnessi e mancanti (i primi a sparire sono sempre gli stessi: la scelta sta nella trama), terra e calcinacci a chiazze, poi la via si
@@ -653,23 +654,24 @@ function trameBasoli(){ var W=512, N=12, r=RM.casuale(4242), C=[], i, j, k, x, y
 if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(10), TVs=RM.trameVeste(), SV=RM.statoVie;
   sh.uniforms.uVeste=RM.vesteU; sh.uniforms.tMacchie={value:TVs.macchie}; sh.uniforms.tBasoli={value:RM.trameBasoli||(RM.trameBasoli=trameBasoli())};
   sh.uniforms.uTardoS=RM.tardoU; sh.uniforms.tStatoV=SV.tex; sh.uniforms.uBoxV=SV.box; sh.uniforms.uAnnoV=SV.anno; sh.uniforms.uEsternoV=SV.esterno; sh.uniforms.uAnnoC=SV.annoC;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; varying vec2 vXZs; varying vec2 vUvS; varying float vTen;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vXZs=position.xz; vUvS=uv; vTen=aTenuta;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;')
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; attribute vec2 aIncr; varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vXZs=position.xz; vUvS=uv; vTen=aTenuta; vInc=aIncr;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;')
     .replace('#include <color_fragment>',['#include <color_fragment>',
       'if(vTen<-0.5 && uVeste<0.5) discard;',      // a «bassa» niente vicoli: resta solo la tinta del suolo
       'if(uVeste>0.5){ float sx=(vUvS.x-0.5)*2.0; float bx=abs(sx); vec2 p=vXZs; float fwB=fwidth(vUvS.x)*2.0+0.002;',
       '  vec4 mS=texture2D(tMacchie,p/9.0); vec4 mL=texture2D(tMacchie,p/70.0+0.3); vec4 mM=texture2D(tMacchie,p/2.7+0.61);',
-      '  vec4 tb=texture2D(tBasoli,p*0.83);',      // una piastrella ogni 12 m, dodici pietre per lato: basoli di circa un metro
+      '  vec4 tb=texture2D(tBasoli,p*1.39);',      // una piastrella ogni 7,2 m, dodici pietre per lato: basoli di circa 60 cm (prima p*0.83, un metro)
       '  vec4 stv=texture2D(tStatoV,(p-uBoxV.xy)*uBoxV.zw);',
       '  float dLoc=mix(uEsternoV,stv.g,smoothstep(0.05,0.35,stv.a)); float dg=1.0-(1.0-dLoc)*(1.0-uAnnoV);',
       '  float vic=step(vTen,-0.5);',      // i vicoli fra le case (js/citta.js, aTenuta negativa): ci sono solo dove attorno ci sono case, e, dove un monumento li copre, fino all'anno del cantiere
       '  if(vic>0.5){ if(stv.a<0.1+0.08*mS.r || (vTen<-1.5 && uAnnoC>=-vTen) || mS.g<0.55*uTardoS) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(dg>0.86+0.08*(mL.r-0.5)) discard; }',      // fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
       '  float ten=max(vTen,0.0); float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
-      '  float crep=smoothstep(0.8-fwB,0.8+fwB,bx); float cordo=smoothstep(0.765-fwB,0.765+fwB,bx)*(1.0-crep); float solco=1.0-smoothstep(0.0,0.07+fwB,abs(bx-0.36));',      // marciapiede, cordolo, solchi delle ruote
+      '  float hwS=max(vUvS.y,0.05); float latS=bx*hwS; float dOw=latS-(hwS-0.12); float hK=max(0.3-abs(dOw-vInc.x),0.0)/0.3; float fC=min(dOw,vInc.x)-hK*hK*0.075; float fwC=fwidth(fC)+0.002;',      // 3 dicembre 2026: il marciapiede (1,2 m) e il cordolo (30 cm) seguono l'orlo dell'unione delle carreggiate: la propria (dOw) e quelle delle altre vie (vInc, js/base.js, stradeIncroci), con un minimo smussato di 3 m: agli incroci il lastricato è continuo e il marciapiede gira nell'altra via
+      '  float crep=smoothstep(-fwC,fwC,fC)*(1.0-vic); float cordo=smoothstep(-0.03-fwC,-0.03+fwC,fC)*(1.0-crep)*(1.0-vic); float solco=1.0-smoothstep(0.0,0.07+fwB,abs(bx-0.36));',      // marciapiede, cordolo, solchi delle ruote
       '  vec3 sel=vec3(0.075,0.078,0.085)*(0.55+0.7*tb.r)*(1.0+0.14*(mS.b-0.5))*(1.0-0.14*solco);',      // selce: lava basaltica grigio scura, ogni pietra col suo tono
       '  sel=mix(sel,vec3(0.26,0.24,0.21)*(0.7+0.6*tb.r)*(1.0-0.4*tb.g),0.8*vic);',      // nei vicoli, senza solchi di ruote, la selce è coperta di polvere e fango (resa: se no, fra le case all'ombra, restava una riga nera)
       '  vec3 col=mix(mix(sel,vec3(0.4,0.39,0.37)*(0.85+0.25*tb.r),cordo),vec3(0.47,0.43,0.36)*(0.88+0.24*mM.r),crep);',
-      '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(0.955,1.0,bx));',      // l'orlo verso il terreno
+      '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(hwS-0.035,hwS,latS)*crep);',      // l'orlo verso il terreno (solo dove c'è marciapiede: non attraverso la bocca di un'altra via)
       '  float pav=1.0-crep; vec3 terra=vec3(0.33,0.28,0.2)*(0.85+0.3*mM.r); vec3 erbaV=mix(vec3(0.19,0.23,0.09),vec3(0.29,0.3,0.16),mS.g)*(0.85+0.3*mM.g);',
       '  col=mix(col,vec3(0.17,0.21,0.08)*(0.85+0.3*mM.b),smoothstep(0.08,0.4,dd)*tb.g*(0.55+0.45*mM.g)*pav);',      // erba nelle fughe
       '  col=mix(col,col*(0.75+0.5*tb.b),smoothstep(0.15,0.5,dd)*pav);',      // pietre sconnesse: i toni si separano
@@ -681,7 +683,7 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  cov=mix(cov,erbaV,smoothstep(0.5,0.95,dd)*smoothstep(0.35,0.65,mL.g+0.25*(mM.b-0.5)));',
       '  col=mix(col,cov,cop);',
       '  float off=(mL.b-0.5)*0.8*smoothstep(0.5,0.9,dd); float wp=mix(1.25,(0.22+0.14*ten)*(0.7+0.6*mL.r),smoothstep(0.55,0.95,dg));',      // la via si stringe a un sentiero, che serpeggia
-      '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5));',
+      '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5)); fuori=min(fuori,smoothstep(0.15,0.21,abs(vInc.y)+0.04*(mM.r-0.5)));',      // 3 dicembre 2026: il nastro di una via che entra si ferma all'orlo dell'altra; dove la via è un sentiero, il sentiero dell'una prosegue fino a quello dell'altra (vInc.y: distanza dalla mezzeria delle altre vie)
       '  float lontS=uTardoS*smoothstep(90.0,260.0,length(vViewPosition));',      // negli anni tardi, da lontano (27 novembre 2026): la via lasciata resta una traccia d'erba più scura (come i segni dei tracciati nei campi), la via battuta si schiarisce di polvere; da vicino e fino al 550 nulla cambia
       '  if(fuori>0.5+0.4*(mM.g-0.5)){ if(lontS<0.3||vic>0.5) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
       '  vec3 batt=mix(vec3(0.27,0.22,0.16),vec3(0.36,0.3,0.22),mM.r)*(0.85+0.3*mS.b); batt=mix(batt,sel,smoothstep(0.66,0.74,tb.b)*(1.0-tb.g)*(1.0-smoothstep(0.8,1.0,dd))*0.85);',      // terra battuta, con qua e là un basolo rimasto
@@ -952,6 +954,134 @@ function rivaMilvio(){
   G.setAttribute('urb',new THREE.Float32BufferAttribute(urb,2)); G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G.setIndex(idx); G.computeVertexNormals();
   var M=new THREE.Mesh(G,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M); RM.rivaMilvio.maglia=M;
 }
+/* Strade e incroci (3 dicembre 2026; l'utente, con le catture: «Queste cose che senso hanno?», «Qui addirittura lampeggiano», le strade che a porta Settimiana «si espandono e
+   chiudono»; controllo a tappeto in src/design/audit-citta-3dic.md, classi 2 e 5). Prima ogni via era un nastro intero col suo marciapiede: agli incroci due nastri stavano alla
+   stessa quota (stesso materiale: lampeggiavano) e il marciapiede dell'una attraversava la carreggiata dell'altra.
+   (1) Un lastricato solo. Le vie hanno una precedenza (la più larga; a pari larghezza la prima dell'elenco). Dove il nastro di una via entra in quello di una via che la precede,
+   si taglia sull'orlo dell'altra: le sezioni che cadono dentro spariscono, quelle a cavallo si accorciano fino all'orlo, e due sezioni nuove stanno dove i due lati del nastro
+   incontrano l'orlo. Nessuna faccia sopra un'altra, nessuna quota da spartire. Il pezzo che resta oltre l'altra via, se è più corto di 10 m, si toglie (era una punta tronca).
+   (2) Cordoli raccordati. Il marciapiede è largo 1,2 m su tutte le vie (prima un quinto della mezza larghezza, da 0,9 a 1,6 m; misura schema: le fonti lette non la danno). Il
+   cordolo segue l'orlo dell'unione delle carreggiate: ogni vertice porta in aIncr la distanza dalla carreggiata delle altre vie (di una via che entra, solo la parte fuori dalla
+   carreggiata di questa), e lo shader la unisce alla propria con un minimo smussato (circa 3 m): dentro l'incrocio il lastricato è continuo e il marciapiede gira nell'altra via
+   con un angolo tondo. Vicino agli incroci, ai fornici e agli angoli il nastro ha una sezione ogni 3 m (ogni 6 nell'anello attorno). Triangoli della maglia delle
+   strade, vicoli compresi: da 20.144 a 22.822 (+13%; +15% al più, regola del lavoro); facce strada su strada sotto i 3 cm da 813 punti a 5 (src/prove/tappeto-3dic/, classe 2). (3) Sotto archi e porte (RM.strozzature) la via resta larga fino a
+   pochi metri dal fornice e si stringe in 3,5 m (prima in 13); dentro il fornice niente marciapiede. Il raccordo di 30 m della via Lata resta com'era.
+   (4) Gli angoli sotto i 120 gradi si smussano nel nastro (non nel tracciato) con una curva di 5-10 m, salvo le teste di ponte Elio e di ponte Milvio (lavoro a parte). */
+var MARG_V=.12, K_INC=.3, PASSO_F=.3;
+function stradeIncroci(fitta,tenuta,materiale){
+  var S=RM.STRADE, W=TOPO.stradeLarghe, NS=S.length, hq=RM.hSuolo||RM.h, i, j, k, t0=performance.now();
+  var FOR=(RM.strozzature||[]).map(function(q){ return {x:q[0],z:q[1],R:q[2],w:q[3],forn:q[2]<2.5,r0:q[2]*.35}; });
+  function largaIn(piena,x,z){ var l=piena, q, f, d; for(q=0;q<FOR.length;q++){ f=FOR[q]; d=Math.hypot(x-f.x,z-f.z); if(d>=f.R) continue;
+      l=Math.min(l,f.forn?f.w+(piena-f.w)*RM.sfuma(f.r0,f.r0+.35,d):f.w+(piena-f.w)*RM.sfuma(f.R*.35,f.R,d)); } return l; }
+  function campoFor(x,z){ var m=1, q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.forn) continue; m=Math.min(m,Math.hypot(x-f.x,z-f.z)-(f.r0+.15)); } return m; }      // dentro il fornice tutto è carreggiata
+  var NO_SMUSSO=[[-157,-113.3],[-152,-479]], ANGOLI=[];      // le teste di ponte Elio e di ponte Milvio non si toccano qui
+  function smussa(l,w,iv){ var o=[l[0]], k2, s2;
+    for(k2=1;k2<l.length-1;k2++){ var a=l[k2-1], b=l[k2], c=l[k2+1], ux=b[0]-a[0], uz=b[1]-a[1], vx=c[0]-b[0], vz=c[1]-b[1], lu=Math.hypot(ux,uz), lv=Math.hypot(vx,vz);
+      var ang=lu<1e-6||lv<1e-6?180:180-Math.acos(Math.max(-1,Math.min(1,(ux*vx+uz*vz)/(lu*lv))))*180/Math.PI;
+      if(ang>=120 || NO_SMUSSO.some(function(p){ return Math.hypot(b[0]-p[0],b[1]-p[1])<3; })){ o.push(b); continue; }
+      var r=Math.min(w*1.3,lu*.45,lv*.45), p0=[b[0]-ux/lu*r,b[1]-uz/lu*r], p2=[b[0]+vx/lv*r,b[1]+vz/lv*r]; ANGOLI.push([iv,b[0],b[1],r]);
+      for(s2=0;s2<=6;s2++){ var tt=s2/6, mm=1-tt; o.push([mm*mm*p0[0]+2*mm*tt*b[0]+tt*tt*p2[0], mm*mm*p0[1]+2*mm*tt*b[1]+tt*tt*p2[1]]); } }
+    o.push(l[l.length-1]); return o; }
+  function sopra(a,b){ return W[a]>W[b] || (W[a]===W[b] && a<b); }      // a precede b
+  /* un capo che tocca un'altra via si allunga di 2,5 m nel nastro (non nel tracciato): due vie che si continuano con un gomito non lasciano più uno spicchio vuoto fra i due capi diritti */
+  function allunga(l,iv){ var o=l.slice(), e, a, b, d, ok, q, k3, s3;
+    for(e=0;e<2;e++){ a=e?l[l.length-1]:l[0]; b=e?l[l.length-2]:l[1]; ok=false;
+      for(q=0;q<NS&&!ok;q++){ if(q===iv) continue; s3=S[q]; for(k3=0;k3<s3.length-1&&!ok;k3++){ var p=s3[k3], r=s3[k3+1], dx=r[0]-p[0], dz=r[1]-p[1], l2=dx*dx+dz*dz||1e-12, t=Math.max(0,Math.min(1,((a[0]-p[0])*dx+(a[1]-p[1])*dz)/l2)); if(Math.hypot(p[0]+dx*t-a[0],p[1]+dz*t-a[1])<.6) ok=true; } }
+      if(!ok || NO_SMUSSO.some(function(p){ return Math.hypot(a[0]-p[0],a[1]-p[1])<3; })) continue;
+      d=Math.hypot(a[0]-b[0],a[1]-b[1])||1; var c=[a[0]+(a[0]-b[0])/d*.25,a[1]+(a[1]-b[1])/d*.25]; if(e) o.push(c); else o.unshift(c); }
+    return o; }
+  /* il tracciato disegnato di ogni via, campionato ogni 2,5 m con la sua mezza larghezza */
+  var V=S.map(function(s,iv){ var lin=fitta(allunga(smussa(s,W[iv],iv),iv)), cu=new THREE.CatmullRomCurve3(lin.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=cu.getLength(), m=Math.max(2,Math.ceil(L/PASSO_F)), P=[], p, kk;
+    for(kk=0;kk<=m;kk++){ p=cu.getPointAt(kk/m); P.push({x:p.x, z:p.z, w:largaIn(W[iv],p.x,p.z)}); }
+    return {cu:cu, L:L, m:m, P:P, stub:new Uint8Array(m+1), sup:[]}; });
+  /* griglia dei tratti di mezzeria */
+  var CEL=2, G={}, RAG=.8+K_INC+.9;
+  function cella(x,z){ return (Math.floor(x/CEL)+2000)*4096+Math.floor(z/CEL)+2000; }
+  V.forEach(function(v,iv){ for(var kk=0;kk<v.m;kk++){ var a=v.P[kk], b=v.P[kk+1], x0=Math.floor((Math.min(a.x,b.x)-RAG)/CEL), x1=Math.floor((Math.max(a.x,b.x)+RAG)/CEL), z0=Math.floor((Math.min(a.z,b.z)-RAG)/CEL), z1=Math.floor((Math.max(a.z,b.z)+RAG)/CEL), cx, cz;
+      for(cx=x0;cx<=x1;cx++) for(cz=z0;cz<=z1;cz++){ var h=(cx+2000)*4096+cz+2000; (G[h]||(G[h]=[])).push(iv,kk); } } });
+  var VUOTO=[];
+  function seg(x,z,iv,kk){ var a=V[iv].P[kk], b=V[iv].P[kk+1], dx=b.x-a.x, dz=b.z-a.z, l2=dx*dx+dz*dz||1e-12, t0=((x-a.x)*dx+(z-a.z)*dz)/l2, t=Math.max(0,Math.min(1,t0));
+    if((kk===0&&t0<-1e-3)||(kk===V[iv].m-1&&t0>1+1e-3)) return [1e9,a.w];      // oltre il capo di una via non c'è via: il nastro finisce diritto, e chi la continua non si taglia su un mezzo cerchio che non c'è
+    return [Math.hypot(a.x+dx*t-x,a.z+dz*t-z), a.w+(b.w-a.w)*t]; }
+  /* dentro il nastro di una via che precede iv: negativo dentro (l'orlo è a zero) */
+  function dentroSup(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=1e9, q, r; for(q=0;q<L.length;q+=2){ if(!sopra(L[q],iv) || V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); m=Math.min(m,r[0]-r[1]); } return m; }
+  /* vicino all'orlo di una via che la precede la via scende di 4 cm per ognuna (sfumando in 6 m): dove il taglio, fatto a sezioni, lascia un'unghia sopra l'altra via, le due facce
+     non stanno alla stessa quota e si vede sempre quella che precede */
+  function cala(x,z,iv){ var L=G[cella(x,z)]||VUOTO, D={}, q, r, s=0, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(!sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); D[jv]=Math.min(D[jv]===undefined?1e9:D[jv],r[0]-r[1]); }
+    for(jv in D) s+=.004*(1-RM.sfuma(.3,.9,D[jv])); return s; }
+  /* le carreggiate delle altre vie (per lo shader): distanza, negativa dentro */
+  function campo(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=campoFor(x,z), q, r, jv, kk;
+    for(q=0;q<L.length;q+=2){ jv=L[q]; kk=L[q+1]; if(jv===iv || V[jv].stub[kk]) continue;
+      if(!sopra(jv,iv) && V[jv].sup[kk]&&V[jv].sup[kk].indexOf(iv)>=0 && V[jv].sup[kk+1]&&V[jv].sup[kk+1].indexOf(iv)>=0) continue;      // la parte di una via che entra che sta già nella carreggiata di questa
+      r=seg(x,z,jv,kk); m=Math.min(m,r[0]-(r[1]-MARG_V)); }
+    return Math.max(-.5,Math.min(1,m)); }
+  /* la distanza dalla mezzeria della via più vicina (con segno, dal lato: si interpola giusta attraverso il nastro), per il sentiero degli anni tardi; 1 oltre il capo */
+  function mezzeria(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=1e9, s=1, q, jv, kk;
+    for(q=0;q<L.length;q+=2){ jv=L[q]; kk=L[q+1]; if(jv===iv || V[jv].stub[kk]) continue; var a=V[jv].P[kk], b=V[jv].P[kk+1], dx=b.x-a.x, dz=b.z-a.z, l2=dx*dx+dz*dz||1e-12, t=((x-a.x)*dx+(z-a.z)*dz)/l2;
+      if((kk===0&&t<-.02)||(kk===V[jv].m-1&&t>1.02)) continue; var tc=Math.max(0,Math.min(1,t)), d=Math.hypot(a.x+dx*tc-x,a.z+dz*tc-z); if(d<m){ m=d; s=((x-a.x)*dz-(z-a.z)*dx)>0?1:-1; } }
+    return m>1?1:m*s; }
+  /* per ogni campione: le vie che lo precedono nella cui carreggiata cade */
+  V.forEach(function(v,iv){ v.P.forEach(function(p,kk){ var L=G[cella(p.x,p.z)]||VUOTO, q, r, s=null;
+    for(q=0;q<L.length;q+=2){ if(L[q]===iv || !sopra(L[q],iv)) continue; r=seg(p.x,p.z,L[q],L[q+1]); if(r[0]<r[1]-MARG_V){ if(!s) s=[]; if(s.indexOf(L[q])<0) s.push(L[q]); } }
+    v.sup[kk]=s; }); });
+  /* le sezioni di ogni via, dalla prima per precedenza */
+  var ordine=S.map(function(s,iv){ return iv; }).sort(function(a,b){ return sopra(a,b)?-1:sopra(b,a)?1:0; }), nastri=new Array(NS), conti={tagli:0,punte:0,sezioni:0};
+  ordine.forEach(function(iv){ var v=V[iv], cu=v.cu, L=v.L, n=Math.max(20,Math.round(L/(W[iv]<.5?2:3))), US=[], kk;
+    for(kk=0;kk<=n;kk++) US.push(kk/n);
+    v.P.forEach(function(p,kk2){ var vic=false, L2=G[cella(p.x,p.z)]||VUOTO, q, r;      // fitto vicino alle altre vie, ai fornici, agli angoli smussati
+      for(q=0;q<L2.length&&!vic;q+=2){ if(L2[q]===iv) continue; r=seg(p.x,p.z,L2[q],L2[q+1]); if(r[0]<p.w+r[1]+(kk2%2?.1:K_INC+.45)) vic=true; }      // ogni 3 m dove i nastri si toccano, ogni 6 m nell'anello attorno
+      if(!vic) vic=FOR.some(function(f){ return f.forn && Math.hypot(p.x-f.x,p.z-f.z)<f.r0+.8; });
+      if(kk2<v.m && ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.4; })) US.push((kk2+1/3)/v.m,(kk2+2/3)/v.m);      // dentro la curva dell'angolo una sezione ogni metro
+      if(!vic) vic=ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.8; });
+      if(vic) US.push(kk2/v.m); });
+    US.sort(function(a,b){ return a-b; });
+    function sez(u){ var p=cu.getPointAt(u), tg=cu.getTangentAt(u), nx=-tg.z, nz=tg.x, w=largaIn(W[iv],p.x,p.z);
+      return {u:u, x:p.x, z:p.z, nx:nx, nz:nz, w:w, L:[p.x+nx*w,p.z+nz*w], R:[p.x-nx*w,p.z-nz*w]}; }
+    var Z=[], prev=-1; US.forEach(function(u){ if(prev>=0 && (u-prev)*L<.03) return; prev=u; Z.push(sez(u)); });
+    Z.forEach(function(z){ z.dL=dentroSup(z.L[0],z.L[1],iv); z.dR=dentroSup(z.R[0],z.R[1],iv); });
+    /* le sezioni nuove dove un lato del nastro passa l'orlo di una via che precede */
+    var Z2=[Z[0]];
+    for(kk=1;kk<Z.length;kk++){ var a=Z[kk-1], b=Z[kk], nuove=[];
+      ['L','R'].forEach(function(lato){ var da=a['d'+lato], db=b['d'+lato]; if((da<0)===(db<0) || da>1e8 || db>1e8) return;
+        var u0=a.u, u1=b.u, it, um, sm; for(it=0;it<16;it++){ um=(u0+u1)/2; sm=sez(um); var dm=dentroSup(sm[lato][0],sm[lato][1],iv); if((dm<0)===(da<0)) u0=um; else u1=um; }
+        var zn=sez((u0+u1)/2); zn.dL=dentroSup(zn.L[0],zn.L[1],iv); zn.dR=dentroSup(zn.R[0],zn.R[1],iv); zn['d'+lato]=0; nuove.push(zn); });
+      nuove.sort(function(p,q){ return p.u-q.u; }).forEach(function(zn){ Z2.push(zn); }); Z2.push(b); }
+    Z=Z2;
+    /* via le sezioni tutte dentro; quelle a cavallo si accorciano fino all'orlo lungo la loro linea */
+    Z.forEach(function(z){ z.uvL=0; z.uvR=1; var iL=z.dL<-1e-4, iR=z.dR<-1e-4; z.via=iL&&iR;
+      if(iL!==iR && !z.via){ var O=iL?z.R:z.L, I=iL?z.L:z.R, t0b=0, t1b=1, it, tm; for(it=0;it<16;it++){ tm=(t0b+t1b)/2; if(dentroSup(O[0]+(I[0]-O[0])*tm,O[1]+(I[1]-O[1])*tm,iv)<0) t1b=tm; else t0b=tm; }
+        var P2=[O[0]+(I[0]-O[0])*t0b,O[1]+(I[1]-O[1])*t0b]; if(iL){ z.L=P2; z.uvL=t0b>=1?0:1-t0b; } else { z.R=P2; z.uvR=t0b; } conti.tagli++; } });
+    /* i pezzi che restano; quello oltre l'altra via, se è un capo corto, si toglie */
+    var pezzi=[], cur=null; Z.forEach(function(z,zi){ if(z.via){ cur=null; return; } if(!cur){ cur={a:zi,b:zi}; pezzi.push(cur); } else cur.b=zi; });
+    pezzi=pezzi.filter(function(pz){ var lung=(Z[pz.b].u-Z[pz.a].u)*L, capo=(pz.a===0&&pz.b<Z.length-1)||(pz.b===Z.length-1&&pz.a>0);
+      if(capo && pezzi.length>1 && lung<1){ for(var kk3=0;kk3<=v.m;kk3++){ var uu=kk3/v.m; if(uu>=Z[pz.a].u-1e-9 && uu<=Z[pz.b].u+1e-9) v.stub[kk3]=1; } conti.punte++; return false; }
+      return true; });
+    nastri[iv]={Z:Z, pezzi:pezzi}; });
+  /* la geometria */
+  var meshes=[];
+  for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], ten=tenuta(i);
+    Nz.pezzi.forEach(function(pz){ for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z);
+        pos.push(z.L[0],hq(z.L[0],z.L[1])+.1-cala(z.L[0],z.L[1],i),z.L[1], z.R[0],hq(z.R[0],z.R[1])+.1-cala(z.R[0],z.R[1],i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
+        if(q<pz.b) idx.push(b0,b0+2,b0+1, b0+1,b0+2,b0+3); conti.sezioni++; } });
+    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+    g.setAttribute('aTenuta',new THREE.Float32BufferAttribute(at,1)); g.setAttribute('aIncr',new THREE.Float32BufferAttribute(ai,2));
+    var me=new THREE.Mesh(g,materiale); me.receiveShadow=true; me.userData.gruppo='strade'; me.userData.curva=V[i].cu; scene.add(me); meshes.push(me); }
+  /* per i vicoli (js/citta.js): quanto si è dentro un nastro (e) e dentro una carreggiata (c), negativo dentro; e la quota del lastricato in un punto */
+  RM.campoStrade=function(x,z){ var L=G[cella(x,z)]||VUOTO, e=1e9, c=1e9, q, r; for(q=0;q<L.length;q+=2){ if(V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); e=Math.min(e,r[0]-r[1]); c=Math.min(c,r[0]-(r[1]-MARG_V)); } return {e:e, c:c}; };
+  RM.incroci={conti:conti, ms:Math.round(performance.now()-t0)};
+  return meshes; }
+/* la quota del lastricato delle vie (non dei vicoli) in un punto, o null: i triangoli della maglia delle strade in una griglia di 10 m, fatta alla prima domanda */
+RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=RM.quotaStrada;
+  if(!Q.G){ Q.G={}; var g=M.geometry, P=g.attributes.position, I=g.index.array, nv=RM.nVertStrade||P.count, t;
+    for(t=0;t<I.length;t+=3){ var a=I[t], b=I[t+1], c=I[t+2]; if(a>=nv||b>=nv||c>=nv || a===b||b===c||a===c) continue;
+      var x0=Math.floor(Math.min(P.getX(a),P.getX(b),P.getX(c))), x1=Math.floor(Math.max(P.getX(a),P.getX(b),P.getX(c))), z0=Math.floor(Math.min(P.getZ(a),P.getZ(b),P.getZ(c))), z1=Math.floor(Math.max(P.getZ(a),P.getZ(b),P.getZ(c))), cx, cz;
+      for(cx=x0;cx<=x1;cx++) for(cz=z0;cz<=z1;cz++){ var h=(cx+2000)*4096+cz+2000; (Q.G[h]||(Q.G[h]=[])).push(a,b,c); } } }
+  var L=Q.G[(Math.floor(x)+2000)*4096+Math.floor(z)+2000], P2=M.geometry.attributes.position, best=null, q;
+  if(!L) return null;
+  for(q=0;q<L.length;q+=3){ var ax=P2.getX(L[q]), az=P2.getZ(L[q]), bx=P2.getX(L[q+1]), bz=P2.getZ(L[q+1]), cx2=P2.getX(L[q+2]), cz2=P2.getZ(L[q+2]), d=(bz-cz2)*(ax-cx2)+(cx2-bx)*(az-cz2);
+    if(Math.abs(d)<1e-12) continue; var l1=((bz-cz2)*(x-cx2)+(cx2-bx)*(z-cz2))/d, l2=((cz2-az)*(x-cx2)+(ax-cx2)*(z-cz2))/d, l3=1-l1-l2;
+    if(l1<-1e-6||l2<-1e-6||l3<-1e-6) continue; var y=l1*P2.getY(L[q])+l2*P2.getY(L[q+1])+l3*P2.getY(L[q+2]); if(best===null||y>best) best=y; }
+  return best; };
 RM.posa=function(){
   if(RM.suolo) return;
   posaSuolo(); rivaMilvio();
@@ -967,8 +1097,8 @@ RM.posa=function(){
   var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];
   PEL=PEL.map(function(q){ return RM.ll(q[0],q[1]); });
   function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
-  var pezzi=RM.STRADE.map(function(s,i){ return RM.nastro(fitta(s),TOPO.stradeLarghe[i],matStrada,.1,null,tenuta(i)); });
-  unisciStrade(pezzi);
+  var pezzi=stradeIncroci(fitta,tenuta,matStrada);      // 3 dicembre 2026: prima RM.nastro per ogni via, intero (si veda sopra, «Strade e incroci»)
+  unisciStrade(pezzi); RM.nVertStrade=RM.magliaStrade?RM.magliaStrade.geometry.attributes.position.count:0;
   if(FIUME_VAR){ RM.curvaFiume=new THREE.CatmullRomCurve3(RM.FIUME.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35); magliaFiume(); }      // la stessa curva che RM.nastro faceva per il fiume
   else RM.curvaFiume=RM.nastro(RM.FIUME,5.6,RM.matFiume,0,-.5).userData.curva;
 };

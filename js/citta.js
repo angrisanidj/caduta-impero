@@ -1184,9 +1184,30 @@ RM.vicoli=(function(){
       for(i=0;i<n;i++){ var a2=P[Math.max(0,i-1)], c2=P[Math.min(n-1,i+1)]; s.push({x:P[i].x, z:P[i].z, off:(a2.off+2*P[i].off+c2.off)/4, hw:Math.min(P[i].hw,(a2.hw+2*P[i].hw+c2.hw)/4), st:P[i].st}); }
       s.forEach(function(q){ var cx=q.x+nx*q.off, cz=q.z+nz*q.off; q.lx=cx+nx*q.hw; q.lz=cz+nz*q.hw; q.rx=cx-nx*q.hw; q.rz=cz-nz*q.hw;
         q.ly=hq(q.lx,q.lz)+ALZA[col?0:1]; q.ry=hq(q.rx,q.rz)+ALZA[col?0:1]; q.at=q.st>1?-q.st:-1; });
+      /* La soglia (3 dicembre 2026; l'utente: un vicolo «entra senza bordo»). Prima il capo del vicolo finiva sotto il nastro della via, alla stessa quota in molti punti (584
+         incontri sotto i 3 cm). Ora il vicolo sale fuori dal nastro della via, poi attraversa il marciapiede da 7 a 19 cm sopra il lastricato, fino a 20 cm dentro la carreggiata: il cordolo
+         della via si apre sulla bocca del vicolo. Quota e forma della soglia sono schema. */
+      if(RM.campoStrade && RM.quotaStrada) [n-1,0].forEach(function(e){ if(!P[e].via) return; var dir=e?1:-1, qi=s[e], qo=s[e-dir]; if(!qo) return;
+        var ax=qo.x+nx*qo.off, az=qo.z+nz*qo.off, bx=qi.x+nx*qi.off, bz=qi.z+nz*qi.off, lg=Math.hypot(bx-ax,bz-az); if(lg<1e-4) return;
+        var T=1+.5/lg, tE=-1, tC=-1, t, c;
+        for(t=0;t<=T;t+=.02/lg){ c=RM.campoStrade(ax+(bx-ax)*t,az+(bz-az)*t); if(tE<0 && c.e<-.03) tE=t; if(c.c<-.02){ tC=t; break; } }
+        if(tE<0) return; if(tC<0) tC=T; if(tC<tE+.01/lg) tC=tE+.01/lg;
+        function nuova(tt){ var cx=ax+(bx-ax)*tt, cz=az+(bz-az)*tt, q={x:cx-nx*qi.off, z:cz-nz*qi.off, off:qi.off, hw:qi.hw, st:qi.st, at:qi.at};
+          q.lx=cx+nx*q.hw; q.lz=cz+nz*q.hw; q.rx=cx-nx*q.hw; q.rz=cz-nz*q.hw;
+          var yc=RM.quotaStrada(cx,cz), yl=RM.quotaStrada(q.lx,q.lz), yr=RM.quotaStrada(q.rx,q.rz); if(yc===null) yc=hq(cx,cz)+.1;
+          var su=(col?.007:.015)+(e?0:.004); q.ly=(yl!==null?yl:yc)+su; q.ry=(yr!==null?yr:yc)+su; q.sg=1; return q; }      // 7-19 cm: le due famiglie, e i due pezzi di un vicolo che attraversa la via, a 4 cm l'uno dall'altro
+        var tO=-1; for(t=tE;t>=0;t-=.02/lg){ var xo=ax+(bx-ax)*t, zo=az+(bz-az)*t; if(Math.min(RM.campoStrade(xo,zo).e,RM.campoStrade(xo+nx*qi.hw,zo+nz*qi.hw).e,RM.campoStrade(xo-nx*qi.hw,zo-nz*qi.hw).e)>.005){ tO=t; break; } }      // e la rampa sale fuori dal nastro della via, che così non la taglia
+        var qE=nuova(tE), qC=nuova(tC), qO=tO>=0&&tO<tE-.005/lg?nuova(tO):null, k, sk, kx, kz; if(qO){ qO.ly=qE.ly; qO.ry=qE.ry; }
+        else for(k=e-dir;k>=0&&k<n&&Math.abs(k-e)<=6;k-=dir){ sk=s[k]; kx=sk.x+nx*sk.off; kz=sk.z+nz*sk.off; sk.ly=qE.ly; sk.ry=qE.ry; sk.sg=1;      // il vicolo comincia già sul nastro della via: si alzano i campioni fino al primo fuori dal nastro
+          if(Math.min(RM.campoStrade(kx,kz).e,RM.campoStrade(kx+nx*sk.hw,kz+nz*sk.hw).e,RM.campoStrade(kx-nx*sk.hw,kz-nz*sk.hw).e)>.005) break; }
+        if(e) s.splice(e,1,qE,qC); else s.splice(0,1,qC,qE);
+        if(qO){ if(e) s.splice(e,0,qO); else s.splice(2,0,qO); } });
+      n=s.length;
       var tieni=[0], u=0, w;      // si tengono solo i campioni che servono: dove la quota, la larghezza o il centro non sono una retta fra i vicini tenuti
-      for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var f=(j-u)/(w-u), A2=s[u], B2=s[w], C2=s[j];
-          if(Math.abs(C2.ly-(A2.ly+(B2.ly-A2.ly)*f))>.03 || Math.abs(C2.ry-(A2.ry+(B2.ry-A2.ry)*f))>.03 || Math.abs(C2.hw-(A2.hw+(B2.hw-A2.hw)*f))>.025 || Math.abs(C2.off-(A2.off+(B2.off-A2.off)*f))>.025 || C2.at!==A2.at){ ok=false; break; } }
+      for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var A2=s[u], B2=s[w], C2=s[j], pA=A2.x*nz-A2.z*nx, pB=B2.x*nz-B2.z*nx, f=Math.abs(pB-pA)>1e-6?(C2.x*nz-C2.z*nx-pA)/(pB-pA):(j-u)/(w-u);      // la frazione si misura sulla lunghezza, non sul numero dei campioni (quelli della soglia sono fitti)
+          var dL=C2.ly-(A2.ly+(B2.ly-A2.ly)*f), dR=C2.ry-(A2.ry+(B2.ry-A2.ry)*f);
+          if(C2.sg && (dL>.002 || dR>.002)){ ok=false; break; }      // sulla soglia la retta non scende più di 2 cm sotto il campione: sotto c'è il lastricato
+          if(Math.abs(dL)>.03 || Math.abs(dR)>.03 || Math.abs(C2.hw-(A2.hw+(B2.hw-A2.hw)*f))>.025 || Math.abs(C2.off-(A2.off+(B2.off-A2.off)*f))>.025 || C2.at!==A2.at){ ok=false; break; } }
         if(!ok){ u=w-1; tieni.push(u); } }
       tieni.push(n-1);
       var base=V.length/3; nTratti++;
@@ -1198,7 +1219,7 @@ RM.vicoli=(function(){
   if(!IX.length) return {tratti:0};
   /* nella maglia delle strade: stessi attributi, un disegno solo */
   var G=RM.magliaStrade.geometry, nomi=Object.keys(G.attributes), nV0=G.attributes.position.count, nV=nV0+V.length/3, idx0=G.index.array, nI=idx0.length+IX.length;
-  var mie={position:V, uv:UV, normal:NO, aTenuta:AT}, ok=nomi.every(function(nm){ return mie[nm]; });
+  var AI=new Float32Array(V.length/3*2).fill(1), mie={position:V, uv:UV, normal:NO, aTenuta:AT, aIncr:AI}, ok=nomi.every(function(nm){ return mie[nm]; });
   if(!ok) return {tratti:0, errore:'attributi diversi: '+nomi.join(',')};
   var NG=new THREE.BufferGeometry();
   nomi.forEach(function(nm){ var at=G.attributes[nm], arr=new Float32Array(nV*at.itemSize); arr.set(at.array,0); arr.set(mie[nm],nV0*at.itemSize); NG.setAttribute(nm,new THREE.BufferAttribute(arr,at.itemSize)); });
