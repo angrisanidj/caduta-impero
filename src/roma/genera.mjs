@@ -71,6 +71,37 @@ mura=mura.map(p=>[r1(p[0]),r1(p[1])]).filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1]
    faceva un moncone che sporgeva dall'angolo (153,6, -170,3, lo spigolo dei Castra in js/monumenti.js). Il punto va sulla retta fra il vertice prima e lo spigolo, a una distanza
    scelta perché i due lati diano gli stessi passi di prima in js/mura.js (quattro e uno): così non cambia la numerazione dei passi, da cui dipendono danni e restauri presi dal posto. */
 mura=mura.map(p=>Math.hypot(p[0]-153,p[1]+172.3)<.3?[151.1,-171.3]:p);
+/* ---------- il tracciato fine (3 dicembre 2026) ----------
+   L'utente: «vorrei essere però sicuro anche del tracciato delle mura». Misura contro i resti di OpenStreetMap (grezzi/osm-q25.json, richiesta in grezzi/q25.txt; tabella in
+   src/testi/topografia-fonti.md, «Il tracciato delle mura di Aureliano e la piramide Cestia»): sui tratti in piedi il tracciato qui sopra (semplificato a 14 m) scostava dai resti
+   in media 2-3 m e fino a 15 m, per circa 2 km del giro; in Trastevere fino a 150 m. Ora:
+   - RM_TOPO.mura è il tracciato fine: i resti semplificati a 4,5 m (meno della sporgenza delle torri, 3,35 m, più il margine: i contorni delle torri su OpenStreetMap
+     non entrano nella linea), e in Trastevere i resti del Gianicolo (way 204334013, 204396557, 204145793: da porta Settimiana su per il
+     colle e, dall'altra parte, fino alla riva). Richmond, The City Wall of Imperial Rome (1930), p. 221: dalla porta Aurelia il muro faceva «the undoubted straight extension
+     … northwards beyond the Gate before it turned eastwards to descend the hill towards Pons Aurelius»; dove girasse non lo dice: qui all'altezza del capo ovest dei resti (schema).
+     Dalla riva, dove arrivano i resti, alla testata del ponte Aurelio il muro segue la sponda (schema: le bolle per Ostia, dal 1018, fanno partire il muro di Trastevere «a fracto ponte»).
+     Riva del Testaccio, riva del Campo Marzio e il tratto da porta Portuense alla porta Aurelia restano quelli di prima (ricostruiti: nessun resto).
+   - RM_TOPO.muraPassi è il tracciato di prima, che resta per contare i passi di js/mura.js: quanti per lato, nello stesso ordine; RM_TOPO.muraAncore dice dove cade ogni
+     suo vertice lungo il tracciato fine (in unità dall'inizio). Così la numerazione dei passi, da cui dipendono danni, restauri e colori, non cambia: i passi si spostano sui resti. */
+const muraPassi=mura;
+const osm25=JSON.parse(fs.readFileSync(qui('./grezzi/osm-q25.json'),'utf8')).elements;
+const viaQ=id=>osm25.find(e=>e.type==='way'&&e.id===id).geometry.map(g=>[X(g.lon),Z(g.lat)]);
+const salita=viaQ(204334013).concat(viaQ(204396557).slice(1,-1));                       // dal capo ovest dei resti verso est, fino quasi a (-164,5, 31,0)
+const discesa=viaQ(204145793).reverse().slice(1);                                         // da (-164,5, 32,2) giù per porta Settimiana fino alla riva
+const giunta=[-164.5,31.6];                                                               // i due tratti di OpenStreetMap non si toccano (12 m): il punto di mezzo
+const angoloAurelia=[trastevere[3][0],salita[0][1]];                                      // la piega a nord della porta Aurelia: schema
+const trastevereFine=trastevere.slice(0,4).concat([angoloAurelia],semplifica(salita.concat([giunta],discesa),.3),[trastevere[6]]);
+let muraFine=semplifica(catena,.45).concat(testaccio,trastevereFine,semplifica(campoMarzio,1.5));
+muraFine=muraFine.map(p=>[r1(p[0]),r1(p[1])]).filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>.4);
+muraFine=muraFine.map(p=>Math.hypot(p[0]-153,p[1]+172.3)<.3?[151.1,-171.3]:p);          // lo stesso spostamento dei Castra (qui sopra)
+/* le ancore: un vertice del tracciato di prima che sta anche sul tracciato fine prende la sua posizione; gli altri (la piega di Trastevere) stanno in proporzione ai passi */
+const lungoF=[0]; for(let i=1;i<=muraFine.length;i++){ const a=muraFine[i-1], b=muraFine[i%muraFine.length]; lungoF.push(lungoF[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1])); }
+const passiLato=muraPassi.map((a,i)=>{ const b=muraPassi[(i+1)%muraPassi.length]; return Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); });
+let kF=0; const ancore=muraPassi.map(p=>{ for(let k=kF;k<muraFine.length;k++) if(Math.hypot(muraFine[k][0]-p[0],muraFine[k][1]-p[1])<.35){ kF=k; return lungoF[k]; } return null; });
+for(let i=0;i<ancore.length;i++) if(ancore[i]===null){ let a=i-1, b=i+1; while(ancore[b%ancore.length]===null) b++;
+  const sa=ancore[a], sb=b<ancore.length?ancore[b]:lungoF[muraFine.length]+ancore[0]; let tot=0, fin=0; for(let k=a;k<b;k++){ tot+=passiLato[k%passiLato.length]; if(k<i) fin+=passiLato[k]; }
+  ancore[i]=Math.round((sa+(sb-sa)*fin/tot)*100)/100; }
+console.log('mura: tracciato fine',muraFine.length,'punti; tracciato dei passi',muraPassi.length,'; ancore interpolate',muraPassi.filter((p,i)=>!muraFine.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<.35)).length);
 
 /* ---------- strade ----------
    Ogni via ha uno scheletro tracciato a mano fra punti noti (porte, ponti, piazze) e l'elenco delle vie moderne che la ricalcano.
@@ -233,7 +264,7 @@ for(let giro=0;giro<2;giro++){ const n=q.slice();
 const quote={ x0:r1(X(g.lon0)), dx:+(g.dLon*8287).toFixed(4), z0:r1(Z(g.lat0)), dz:+(g.dLat*11113.2).toFixed(4), colonne:g.colonne, righe:g.righe,   // riga 0 = sud (z0), le righe salgono verso nord
   q:q.map(v=>Math.round((v-14)))};                                                                                                                      // metri sopra la riva
 
-const out={fiume:fiume.map(p=>[r1(p[0]),r1(p[1])]), mura, porte, strade:strade.map(o=>o.linea), stradeLarghe:strade.map((o,i)=>o.v.stretta?.45:i<8?.8:.6), quote};
+const out={fiume:fiume.map(p=>[r1(p[0]),r1(p[1])]), mura:muraFine, muraPassi, muraAncore:ancore.map(v=>Math.round(v*100)/100), porte, strade:strade.map(o=>o.linea), stradeLarghe:strade.map((o,i)=>o.v.stretta?.45:i<8?.8:.6), quote};
 fs.writeFileSync(qui('../../js/roma-topo.js'),'/* Generato da src/roma/genera.mjs: non modificare a mano.\n   Tevere, mura, porte e strade: © OpenStreetMap contributors (ODbL). Quote: SRTM 30 m (NASA), via opentopodata.org. */\nwindow.RM_TOPO='+JSON.stringify(out)+';\n');
 
 /* pianta di controllo */

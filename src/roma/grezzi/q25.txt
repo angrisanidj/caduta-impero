@@ -1,0 +1,19 @@
+[out:json][timeout:120];
+(
+  nwr["name"~"Mura [Aa]ureliane|Aurelian Walls|Muro Torto"](41.860,12.450,41.920,12.530);
+  way["historic"~"city_walls|citywalls"](41.860,12.450,41.920,12.530);
+  way["barrier"="city_wall"](41.860,12.450,41.920,12.530);
+  way["wall"="city_wall"](41.860,12.450,41.920,12.530);
+  nwr["historic"="city_gate"](41.860,12.450,41.920,12.530);
+  nwr["name"~"Piramide|Cestia|Caio Cestio|Gaius Cestius"](41.870,12.470,41.880,12.485);
+  nwr["name"~"Anfiteatro Castrense|Amphitheatrum Castrense"](41.884,12.510,41.892,12.522);
+  nwr["name"~"Castra Praetoria|Castro Pretorio"](41.900,12.495,41.912,12.512);
+);
+out geom;
+/* 3 dicembre 2026: tutti i tratti delle mura di Aureliano oggi in piedi, le porte, la piramide di Caio Cestio, l'anfiteatro Castrense e il contorno dei Castra Praetoria,
+   per il controllo del tracciato delle mura (src/testi/topografia-fonti.md, «Il tracciato delle mura di Aureliano e la piramide Cestia»).
+   Risultato in osm-q25.json (© OpenStreetMap contributors, ODbL).
+   Overpass il 3 dicembre non rispondeva (406, 502, 504, errore del database, su quattro server): la richiesta qui sopra NON è stata eseguita. Gli stessi oggetti sono stati presi
+   dall'interfaccia 0.6 di OpenStreetMap (api.openstreetmap.org): ways.json?ways=<numeri delle vie delle mura>, nodes.json?nodes=<i loro nodi>, relation/10129640 (Mura Aureliane),
+   map.json?bbox=12.4790,41.8745,12.4835,41.8775 (piramide e porta Ostiense) e map.json?bbox=12.5135,41.8865,12.5170,41.8890 (anfiteatro Castrense), più Nominatim per i numeri;
+   poi rimessi nella forma di Overpass («out geom»: elements con tags e geometry) da uno script dello scratchpad. 154 elementi: 124 vie, 25 nodi, 5 relazioni. */

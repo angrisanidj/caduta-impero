@@ -3162,13 +3162,28 @@ RM.strozzature.push([-22,-37,3,.45]);      // 28 novembre 2026: la via Lata comi
 (function(){
   var M2=RM.MURA, posti=[];
   function sulFiume(j){ var p=M2[j], q=M2[(j+1)%M2.length]; return RM.distFiume((p[0]+q[0])/2,(p[1]+q[1])/2)<2.5; }
+  /* 3 dicembre 2026: RM.MURA ora è il tracciato fine dei resti, che presso le porte gira attorno alle torri; il verso della porta si prende dalla corda di 50 m che la attraversa
+     (25 m per parte lungo la cinta), non dal lato corto su cui cade: se no porte come la Tiburtina o la Pinciana si giravano di 30-50 gradi rispetto al muro */
+  var lungoM=[0]; for(var q0=1;q0<=M2.length;q0++){ var a0=M2[q0-1], b0=M2[q0%M2.length]; lungoM.push(lungoM[q0-1]+Math.hypot(b0[0]-a0[0],b0[1]-a0[1])); }
+  function suLinea(s){ var tot=lungoM[M2.length], lo=0; s=((s%tot)+tot)%tot; while(lo<M2.length-1&&lungoM[lo+1]<=s) lo++; var p=M2[lo], q=M2[(lo+1)%M2.length], t=(s-lungoM[lo])/((lungoM[lo+1]-lungoM[lo])||1); return [p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]; }
+  function versoLungo(x,z,j){ var a=M2[j], s=lungoM[j]+Math.hypot(x-a[0],z-a[1]), A=suLinea(s-2.5), B=suLinea(s+2.5); return Math.atan2(-(B[1]-A[1]),B[0]-A[0]); }
+  /* La strada deve entrare nel fornice (3 dicembre 2026, correzione): dove la corda di 50 m sta più di sbieco sulla strada del lato del tracciato di prima (RM_TOPO.muraPassi),
+     come a porta Aurelia, che sta sull'angolo fra il muro che sale da porta Portuense e il tratto che prosegue diritto a nord (Richmond, p. 221), e a porta Settimiana, il verso
+     è quello, fra il lato di prima e i lati del tracciato fine attorno alla porta, che sta più vicino alla perpendicolare alla strada. Altrove resta la corda. */
+  var MP=(window.RM_TOPO||{}).muraPassi;
+  function versoLato(P,k){ var a=P[k], b=P[(k+1)%P.length]; return Math.atan2(-(b[1]-a[1]),b[0]-a[0]); }
+  function incidenza(ang,r){ var L=Math.hypot(r[0],r[1])||1; return Math.acos(Math.min(1,Math.abs(Math.cos(ang)*r[0]/L-Math.sin(ang)*r[1]/L)))*180/Math.PI; }      // gradi fra muro e strada: 90 = la strada entra diritta
+  function versoPorta(x,z,j,r){ var a=versoLungo(x,z,j); if(!MP) return a;
+    var kV=0, dV=1e9; for(var k=0;k<MP.length;k++){ var p=MP[k], q=MP[(k+1)%MP.length], dx=q[0]-p[0], dz=q[1]-p[1], t=Math.max(0,Math.min(1,((x-p[0])*dx+(z-p[1])*dz)/((dx*dx+dz*dz)||1))), d=Math.hypot(p[0]+dx*t-x,p[1]+dz*t-z); if(d<dV){ dV=d; kV=k; } }
+    var aV=versoLato(MP,kV); if(incidenza(a,r)>=incidenza(aV,r)) return a;
+    return [aV,versoLato(M2,(j-1+M2.length)%M2.length),versoLato(M2,j),versoLato(M2,(j+1)%M2.length)].reduce(function(m,c){ return incidenza(c,r)>incidenza(m,r)?c:m; },aV); }
   RM.STRADE.forEach(function(s){
     for(var i=0;i<s.length-1;i++) for(var j=0;j<M2.length;j++){
       if(sulFiume(j)) continue;
       var p=s[i], r=[s[i+1][0]-p[0],s[i+1][1]-p[1]], q=M2[j], w=M2[(j+1)%M2.length], sv=[w[0]-q[0],w[1]-q[1]], den=r[0]*sv[1]-r[1]*sv[0]; if(Math.abs(den)<1e-6) continue;
       var t=((q[0]-p[0])*sv[1]-(q[1]-p[1])*sv[0])/den, u=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den; if(t<0||t>1||u<0||u>1) continue;
       var x=p[0]+r[0]*t, z=p[1]+r[1]*t; if(posti.some(function(o){ return Math.hypot(o.x-x,o.z-z)<6; })) continue;      // una strada che taglia la cinta su uno spigolo darebbe due porte (25 novembre 2026: da 3 a 6 unità)
-      posti.push({x:x, z:z, ang:Math.atan2(-sv[1],sv[0]), flaminia:Math.hypot(x+74,z+211)<15, lato:j});
+      posti.push({x:x, z:z, ang:versoPorta(x,z,j,r), flaminia:Math.hypot(x+74,z+211)<15, lato:j});
     }
   });
   /* senza strada: la Pinciana («originally a postern», poi porta con Onorio, chiusa nel IX secolo) e la Metronia («in origin only a postern, as it has no towers»); il punto di
@@ -3176,7 +3191,7 @@ RM.strozzature.push([-22,-37,3,.45]);      // 28 novembre 2026: la via Lata comi
   var TP=(window.RM_TOPO||{}).porte||{};
   ['Porta Pinciana','Porta Metronia'].forEach(function(n){ var g=TP[n]; if(!g) return; var best=null;
     for(var j=0;j<M2.length;j++){ if(sulFiume(j)) continue; var a=M2[j], b=M2[(j+1)%M2.length], dx=b[0]-a[0], dz=b[1]-a[1], L2=dx*dx+dz*dz, t=Math.max(0,Math.min(1,((g[0]-a[0])*dx+(g[1]-a[1])*dz)/L2)), x=a[0]+dx*t, z=a[1]+dz*t, d=Math.hypot(x-g[0],z-g[1]);
-      if(!best||d<best.d) best={d:d,x:x,z:z,ang:Math.atan2(-dz,dx),lato:j}; }
+      if(!best||d<best.d) best={d:d,x:x,z:z,ang:versoLungo(x,z,j),lato:j}; }
     if(best) posti.push({x:best.x, z:best.z, ang:best.ang, lato:best.lato, senzaStrada:true}); });
   /* nome e mezza larghezza della strada nel fornice (unità di 10 m): [x, z del punto, id, nome, mezza larghezza o 0 se non c'è strada] */
   var NOMI=[[-77.2,-211.3,'portaflaminia','Porta Flaminia',.22],      // 1 dicembre 2026: Flaminia .22 (prima .45): dal 402 un fornice solo di circa 4 m (Todd p. 61), come all'Appia

@@ -1991,3 +1991,76 @@ Fonti deboli, lette e usate solo dove dette: it.wikipedia, «Antica basilica di 
 - Platner e Ashby, *Templum Magnae Matris in Vaticano* (Frigianum) e il Terebinto di Nerone: le pagine non sono state trovate coi nomi provati.
 - Liber Pontificalis, vita di Silvestro, nella traduzione di Loomis: non riletta (le date di San Pietro restano quelle di «Basiliche e mura leonine»).
 - OpenStreetMap: non interrogato; il posto dell'obelisco viene dalla targa già usata (nodo 13308484173) e il circo è riportato sui muri della basilica del modello.
+
+## Il tracciato delle mura di Aureliano e la piramide Cestia: controllo del 3 dicembre
+
+L'utente: «Verifica anche giovedì che le mura aureliane dovrebbero avere nel mezzo la Piramide Cestia» e «Io vorrei essere però sicuro anche del tracciato delle mura a questo punto».
+
+### Che cosa dicono le fonti
+
+- Richmond, *The City Wall of Imperial Rome* (1930), p. 12, sulle tombe prese dentro la cinta: «the Wall swallowed up other tombs», e fra queste «the most notable are the well-known Pyramid of Gaius Cestius». Più avanti, fra le cose fatte male dai costruttori, cita «the complete lack of communication along the Wall at the Pyramid»: il cammino di ronda si interrompe contro la piramide, cioè il muro arriva su una faccia e riparte dall'altra. P. 220 (Porta Ostiensis West): una seconda porta, demolita, stava «on the west side of the Pyramid», e prendeva il traffico pesante verso il porto.
+- Richmond, p. 10: la cinta gira attorno alla città «for twelve miles in all» (miglia inglesi: circa 19,3 km), ed è in piedi per più di due terzi; a Trastevere il tratto è corto e si lega al resto con lunghi muri bassi lungo il fiume.
+- Richmond, sui difetti di tracciato: «Few plans could be more awkward than the junction of the Wall with the north-west angle of Castra Praetoria»: il rientro dei Castra è vero, non un errore dei dati.
+- Platner e Ashby, *Sepulcrum C. Cestii* (pagina letta il 3 dicembre, indirizzo con «C.Cestii» senza trattino basso): la piramide sta «directly in the line of the later Aurelian wall close to the Porta Ostiensis», fra la via Ostiense e la strada sotto l'Aventino; «27 metres high and about 22 square». Le misure di Platner non tornano con i resti: il contorno di OpenStreetMap misura 29,7 m di lato (il modello 30,5 m, alto 36,4 m come le misure moderne): teniamo il contorno.
+- Platner e Ashby, *Muri Aureliani* (già letta): torri «every 100 feet», il muro «about 12 feet thick». Restano quasi tutte, «except along the river from near the porta Flaminia to the pons Aurelius on the left bank, and from the porta Aurelia to the porta Portuensis on the right bank»: questo secondo tratto sparì con Urbano VIII, «who brought the new porta Portese about 500 metres nearer the city». Quindi a Trastevere restano in piedi solo i tratti dalla porta Aurelia (San Pancrazio) in giù verso la Settimiana e il fiume, e sono quelli che OpenStreetMap chiama «Mura Aureliane»; le mura del Gianicolo verso porta Portese e verso il Vaticano sono di Urbano VIII e non sono state usate.
+- Richmond, pp. 201-203 (Porta Portuensis): porta a due fornici con torri semicircolari, uscita d'uso nel 1643; il posto «is not in doubt»: si conoscono le torri fra la porta e il fiume, e muro e strada furono trovati negli scavi delle fogne del 1892; la pianta della Forma Urbis viene da Nolli (1747). Il modello tiene la porta su porta Portese: riserva 401.
+
+### Che cosa è stato misurato
+
+- Resti: richiesta `src/roma/grezzi/q25.txt`, dati in `osm-q25.json` (124 vie, 25 nodi, 5 relazioni). Overpass non rispondeva (406, 502, 504, errore del database su quattro server): i dati vengono dall'interfaccia 0.6 di OpenStreetMap (vie per numero, nodi, relazione 10129640, due riquadri `map` attorno alla piramide e ai Castra), rimessi nella forma di Overpass. I tratti misurati sono le vie col nome «Mura Aureliane»: 1.694 punti.
+- Come: il tracciato del modello è campionato ogni 5 m; per ogni campione la distanza dal resto più vicino; «sui resti» vuol dire entro 15 m da un resto; fra parentesi i campioni sui resti che stanno a più di 5 m. Lunghezze da porta a porta sul modello. Poi, al contrario, i punti dei resti che stanno a più di 5 m dal modello.
+
+| Tratto (da porta a porta) | Lunghezza prima / ora (m) | Sui resti | Scarto medio prima → ora (m) | Campioni oltre 5 m prima → ora |
+|---|---|---|---|---|
+| Flaminia → Pinciana (Muro Torto) | 1.461 / 1.472 | 100% | 3,4 → 1,0 | 69 → 0 |
+| Pinciana → Salaria | 850 / 880 | 99% | 1,9 → 1,9 | 7 → 9 |
+| Salaria → Nomentana | 425 / 429 | 98% | 2,3 → 1,8 | 4 → 4 |
+| Nomentana → Tiburtina (Castra) | 2.062 / 2.110 | 94% | 2,8 → 1,8 | 66 → 33 |
+| Tiburtina → Prenestina | 789 / 800 | 88% | 2,1 → 1,8 | 11 → 6 |
+| Prenestina → Asinaria (Castrense) | 1.463 / 1.500 | 100% | 2,8 → 1,4 | 55 → 0 |
+| Asinaria → Metronia | 1.019 / 1.121 | 98% | 2,7 → 1,2 | 37 → 6 |
+| Metronia → Latina | 842 / 954 | 100% | 1,3 → 1,2 | 5 → 0 |
+| Latina → Appia | 466 / 487 | 100% | 1,5 → 1,2 | 1 → 0 |
+| Appia → Ostiense | 1.977 / 2.054 | 99% | 3,1 → 1,3 | 88 → 4 |
+| Ostiense → Portuense (piramide, Testaccio, muro di riva) | 2.921 / 2.924 | 34% | 3,0 → 1,8 | 37 → 14 |
+| Portuense → Aurelia (Trastevere, sud) | 1.236 / 1.236 | 0% | nessun resto | — |
+| Aurelia → Settimiana (Gianicolo) | 679 / 808 | 11% → 56% | 5,2 → 1,0 | 7 → 3 |
+| Settimiana → San Pietro (riva) | 1.584 / 1.648 | 1% → 10% | 8,1 → 1,7 | 3 → 2 |
+| San Pietro → Flaminia (riva sinistra) | 1.859 / 1.861 | 6% | 3,1 → 1,4 | 2 → 2 |
+
+- Giro intero senza i due passaggi sul fiume: 19.175 m prima, 19.825 m ora (vertici da 98 a 282); Richmond circa 19,3 km. La lunghezza cresce perché il tracciato fine segue le rientranze e gli angoli che quello di prima tagliava.
+- Punti dei resti a più di 5 m dal modello: 363 prima (fino a 149 m, sul Gianicolo), 10 ora: 8 al rientro dei Castra (fino a 13,9 m, tenuto apposta: vedi sotto), 1 alla giunta del Gianicolo (6,3 m), 1 a porta Prenestina (6,0 m).
+- Le porte: 15 nel modello, prima e ora, tutte col loro nome. Il punto di una porta è dove la strada taglia la cinta, quindi si sposta col tracciato: Flaminia 5,9 m, Ostiense 6,6 m, Tiburtina 5,3 m, Latina 7,0 m, Settimiana 5,1 m, Asinaria 7,0 m, Salaria 3,1 m, Metronia 2,8 m, Pinciana 2,2 m, Aurelia 1,3 m, Appia 0,3 m; Prenestina, Nomentana, San Pietro e Portuense non si muovono. Sul tracciato fine, che presso le porte gira attorno alle torri, il verso della porta preso dal lato corto su cui cade si girava fino a 48 gradi (Pinciana), 43 (Aurelia), 36 (Settimiana), 32 (Tiburtina): ora il verso viene dalla corda di 50 m che attraversa la porta (`versoLungo` in `RM.portePosti`, `js/monumenti.js`). Dove una strada passa la porta e la corda le sta più di sbieco del lato del tracciato di prima (porta Aurelia, sull'angolo, scendeva a 27 gradi fra muro e strada), il verso è il lato, di prima o del tracciato fine attorno alla porta, più vicino alla perpendicolare alla strada (`versoPorta`): angolo muro-strada prima del lavoro / con la sola corda / ora: Aurelia 89 / 27 / 89, Settimiana 76 / 62 / 76, Portuense 31 / 56 / 56, Ostiense 81 / 73 / 84, Salaria 72 / 67 / 84, Latina 68 / 67 / 79, Tiburtina 90 / 81 / 90, le altre entro 4 gradi. I pezzi di muro accanto alla porta seguono i tratti che sostituiscono (`js/mura.js`), così una porta girata sul muro non lascia buchi. Le porte di oggi che il modello non ha (porta Chiusa, Ardeatina, le posterule, porta Ostiense Ovest) sono nelle riserve.
+
+### Punti notevoli
+
+| Punto | Fonte e resti | Modello prima | Modello ora | Scarto ora |
+|---|---|---|---|---|
+| Piramide Cestia | Richmond p. 12; Platner; OSM: il muro tocca la faccia nord-est e la faccia sud-ovest (vie 1577585156, 1005826129, 432946457) | il muro passava dentro la metà nord della piramide (centro a 5,7 m dalla linea) | il muro arriva contro la faccia nord-est e riparte dalla sud-ovest; dentro la piramide nessun muro; i due passi che la toccano non hanno torre | entro 1 m dai resti |
+| Piramide prima del 271 | Platner: tomba sulla via Ostiense, I secolo a.C. | sola | sola (le mura sono «assenti» fino al 271, cantiere dal 271) | — |
+| Pianta della piramide | OSM: lato 29,7 m, asse a 65,5 gradi; Platner 22 m (non torna) | lato 30,5 m, asse a 66,0 gradi | invariata (scarti sotto 2 m e 3 gradi) | 0,8 m, 0,5 gradi |
+| Muro Torto (Pincio) | resti continui | corde lunghe che tagliavano la curva fino a 11 m | sui resti | media 1,0 m |
+| Gianicolo (Trastevere) | resti di OSM in salita da porta Aurelia e in discesa verso la Settimiana | una linea diritta fino a 149 m dai resti | sui resti; a nord di porta Aurelia il muro prosegue diritto e poi gira a est, come dice Richmond (p. 221, «the undoubted straight extension … northwards beyond the Gate»); il punto della piega è uno schema (riserva 403) | media 1,0 m |
+| Rientro dei Castra Praetoria | Richmond: giunta «awkward»; OSM: il muro fa un dente di 20 m | punto spostato il 27 novembre per togliere un moncone | invariato | 13,9 m (riserva 404) |
+| Porta Portuense | Platner: l'antica stava circa 500 m più fuori di porta Portese; pianta di de Rossi (1645) e carta di Stanford (1919) la mettono più a sud | sulla porta Portese di oggi | invariata | riserva 401 |
+| Porta Ostiense Ovest | Richmond p. 220: porta demolita a ovest della piramide | manca | manca | riserva 402 |
+| Muri di riva | nessun resto in piedi, salvo un tratto al Lungotevere della Farnesina | ricostruiti | ricostruiti, ora sul resto della Farnesina | — |
+
+### Decisioni
+
+- Il tracciato fine (282 punti, semplificato a 4,5 m, meno della sporgenza delle torri) sta ora in `RM_TOPO.mura`; il tracciato di prima resta come `muraPassi`, con le ancore `muraAncore`, perché i passi (uno ogni 30 m circa, 643) si contano ancora su di lui: danni di Totila, restauri dei papi, rialzo di Massenzio, tratti di Teodorico, il tratto del 791 e i colori vanno per numero di passo e non cambiano. I passi si posano sul tracciato fine (`src/roma/genera.mjs`, `js/mura.js`).
+- La piramide: il passo che la attraversa si accorcia fino alle facce; un passo tutto dentro non si disegna; i passi che la toccano, o che hanno la torre a meno di 8 m da una faccia, non hanno torre (nei resti e nelle fotografie non ce n'è una accanto alla piramide).
+- Porta Portuense, porta Ostiense Ovest, l'angolo a nord di porta Aurelia, il rientro dei Castra e i muri di riva restano come sono: nelle riserve 401-405.
+
+### Immagini guardate (non entrano nella pagina)
+
+- Edward Stanford, «Walls of Rome 6th century» (1919), pubblico dominio: porta Portuense molto a sud, il Gianicolo, la piramide sul filo.
+- Giovanni Domenico de Rossi, pianta di Roma del 1645, parte 6 (Metropolitan Museum, CC0): il muro arriva alla piramide da porta San Paolo e riparte; «Porta Portuensis» sulla riva destra, con il muro che scende al fiume a «Ripa».
+- Giuseppe Vasi, «Porta Portuensis» (1743), pubblico dominio.
+- Wknight94, «Pyramid of Caius Cestius Aurelian Walls» e «Aurelian wall near Pyramid of Caius Cestius» (2008), CC BY-SA 3.0: il muro di mattoni e il rattoppo di pietre arrivano diritti contro la faccia della piramide.
+- Blackcat, «Piazzale Ostiense Piramide porta san Paolo» (2019), CC BY-SA 4.0: da fuori, il muro a sinistra della piramide, porta San Paolo a destra.
+- Joris, «Aurelian Walls, last section before Tiber - Lungotevere Farnesina» (2025), CC BY-SA 4.0: l'ultimo tratto in piedi verso il fiume a Trastevere.
+
+### Fonti non lette
+
+- Richmond, le tavole e la pianta generale (solo il testo dell'OCR); Todd per il tracciato a Trastevere; Colini 1944; Cozza sul tracciato del Gianicolo; la *Forma Urbis* di Lanciani per la porta Portuense antica (il punto preciso).

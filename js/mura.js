@@ -14,7 +14,13 @@ function istanze(geo,mat,quante){ var m=new THREE.InstancedMesh(geo,mat,quante);
    solo «very strong presumptive proof». Dey (2011) e Colini (1944) tornano a Onorio: letti solo l'estratto gratuito di Dey e la recensione di Bruce (BMCR 2013.12.52), che
    non rispondono ai bolli; l'appendice di Dey sul problema di Massenzio non è stata letta. Il modello segue le fonti lette, e la scheda dice la divergenza. */
 var mura=(function(){
-  var passi=[], M=RM.MURA, i, a, b, L, n, k;
+  /* 3 dicembre 2026: RM.MURA è il tracciato fine, sui resti in piedi (src/roma/genera.mjs, «il tracciato fine»). I passi si contano ancora sul tracciato di prima
+     (RM_TOPO.muraPassi: stessi lati, stesso numero di passi per lato, stesso ordine, perché danni, restauri e colori vanno per numero di passo) e si posano sul tracciato fine:
+     gli n passi di un lato si dividono a lunghezze uguali il pezzo di tracciato fine fra le ancore dei suoi due vertici (RM_TOPO.muraAncore); ogni passo è la corda fra i suoi due capi. */
+  var T0=window.RM_TOPO||{}, F=RM.MURA, AN=T0.muraAncore, passi=[], M=(T0.muraPassi&&AN)?T0.muraPassi:RM.MURA, i, a, b, L, n, k;
+  var lungoF=[0]; for(i=1;i<=F.length;i++){ a=F[i-1]; b=F[i%F.length]; lungoF.push(lungoF[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1])); }
+  function suFine(s){ var tot=lungoF[F.length]; s=((s%tot)+tot)%tot; var lo=0, hi=F.length; while(hi-lo>1){ var m=(lo+hi)>>1; if(lungoF[m]<=s) lo=m; else hi=m; }
+    var p=F[lo], q=F[(lo+1)%F.length], t=(s-lungoF[lo])/((lungoF[lo+1]-lungoF[lo])||1); return [p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]; }
   /* I lati della cinta che attraversano il Tevere non si disegnano (25 novembre 2026): il poligono di src/roma/genera.mjs è chiuso, e due suoi lati passavano sull'acqua, sotto il ponte
      Aurelio e poco a valle del ponte di Probo, con merli e torri sul fiume. Nessuna fonte letta parla di un muro sull'acqua: al ponte Aurelio le due cinte si univano col ponte
      (Procopio, Guerra gotica I 19, 6-10); presso il ponte di Probo come si chiudesse la cinta non è detto. Il poligono resta chiuso per dire che cosa sta dentro le mura. */
@@ -22,8 +28,28 @@ var mura=(function(){
   for(i=0;i<M.length;i++){
     if(sulFiume(i)) continue;
     a=M[i]; b=M[(i+1)%M.length]; L=Math.hypot(b[0]-a[0],b[1]-a[1]); n=Math.max(1,Math.round(L/3));      // un passo ogni 30 m circa: tante sono le torri («every 100 feet», Platner)
+    if(M!==F){ var s0=AN[i], s1=i+1<M.length?AN[i+1]:AN[0]+lungoF[F.length];
+      for(k=0;k<n;k++){ var pa=suFine(s0+(s1-s0)*k/n), pb=suFine(s0+(s1-s0)*(k+1)/n);
+        passi.push({x:(pa[0]+pb[0])/2, z:(pa[1]+pb[1])/2, ang:Math.atan2(-(pb[1]-pa[1]),pb[0]-pa[0]), len:Math.hypot(pb[0]-pa[0],pb[1]-pa[1])}); }
+      continue; }
     for(k=0;k<n;k++) passi.push({x:a[0]+(b[0]-a[0])*(k+.5)/n, z:a[1]+(b[1]-a[1])*(k+.5)/n, ang:Math.atan2(-(b[1]-a[1]),b[0]-a[0]), len:L/n});
   }
+  /* La piramide di Caio Cestio (3 dicembre 2026; l'utente: «le mura aureliane dovrebbero avere nel mezzo la Piramide Cestia»). Sui resti il muro arriva da porta Ostiense contro
+     la faccia nord-est e riparte dalla faccia sud-ovest (OpenStreetMap, way 1577585156 e 1005826129, che toccano la piramide, way 432946457); Richmond (1930), p. 12: la piramide
+     è fra le tombe che il muro «swallowed up», e p. 220 (Porta Ostiensis West) la dà sul filo della cinta. Dentro la piramide non c'è muro: i passi si accorciano fino alle facce,
+     e un passo tutto dentro non si disegna. Pianta della piramide: la stessa di js/monumenti.js (centro -36,84, 178,38; ry 1,152; lato 30,5 m). */
+  (function(){ var cx=-36.84, cz=178.38, r=1.152, h=1.525+.05, c=Math.cos(r), s=Math.sin(r);
+    function loc(x,z){ var dx=x-cx, dz=z-cz; return [dx*c-dz*s, dx*s+dz*c]; }      // nel quadrato della piramide: |u|,|w| < h
+    passi.forEach(function(p){ var ca=Math.cos(p.ang), sa=Math.sin(p.ang), A=[p.x-ca*p.len/2, p.z+sa*p.len/2], B=[p.x+ca*p.len/2, p.z-sa*p.len/2];
+      var la=loc(A[0],A[1]), lb=loc(B[0],B[1]), t0=0, t1=1, d=[lb[0]-la[0],lb[1]-la[1]], ok=true;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(nv){ var q=nv[0]*la[0]+nv[1]*la[1]-h, v=nv[0]*d[0]+nv[1]*d[1]; if(Math.abs(v)<1e-9){ if(q>0) ok=false; return; } var t=-q/v; if(v>0) t1=Math.min(t1,t); else t0=Math.max(t0,t); });
+      if(!ok||t0>=t1){ if(Math.max(Math.abs(la[0]),Math.abs(la[1]))<h+.8){ p.piramide=true; p.senzaTorre=true; } return; }      // il passo non tocca la piramide; se il suo capo «a», dove sta la torre, è a meno di 8 m da una faccia, niente torre (nei resti non ce n'è)
+      var fuori=[[0,t0],[t1,1]].filter(function(q){ return q[1]-q[0]>.02; }).sort(function(u,v){ return (v[1]-v[0])-(u[1]-u[0]); })[0];
+      p.piramide=true; p.senzaTorre=true;
+      if(!fuori){ p.dentroPiramide=true; return; }
+      var u0=fuori[0], u1=fuori[1], P0=[A[0]+(B[0]-A[0])*u0, A[1]+(B[1]-A[1])*u0], P1=[A[0]+(B[0]-A[0])*u1, A[1]+(B[1]-A[1])*u1];
+      p.x=(P0[0]+P1[0])/2; p.z=(P0[1]+P1[1])/2; p.len=p.len*(u1-u0); });
+  })();
   /* tratto: cortina, cammino di ronda, merli. Spessa circa 3,5 m («about 12 feet thick», Platner); alta 7 m sul terreno nella prima fase («not more than 25 feet»), poi rialzata */
   var T=new RM.Costruttore().scatola(1,1,.34,0,0,0,P.mattone);
   /* I merli a parte (27 novembre 2026), per toglierli dove cadono e per l'ala che Belisario aggiunge nel 536: «he constructed each merlon of the battlement with a wing, adding a sort
@@ -166,33 +192,46 @@ var mura=(function(){
   /* le porte senza strada sono vani chiusi da un muro pieno dietro (dentro non c'è via): un fondo scuro nel fornice */
   /* Il muro della cinta passava sopra il fornice: i tratti (passi) sono scatole che attraversano la porta. Ora i passi che toccano una porta non si disegnano (p.taglio) e la porta
      porta con sé i pezzi di muro che mancano fra lei e il passo dopo, merlati, alti quanto la cinta della sua fase; le torri dei passi che cadono sulla porta non si disegnano. */
-  passi.forEach(function(p){ p.taglio=false; p.senzaTorre=false; });
+  passi.forEach(function(p){ p.taglio=false; p.senzaTorre=!!p.piramide; if(p.dentroPiramide) p.taglio=true; });      // 3 dicembre 2026: il passo tutto dentro la piramide di Cestio non si disegna (come quello di una porta); accanto alla piramide niente torri
   posti.forEach(function(o,j){
     var f=FORME[o.id]||[[0,function(B){ aurelioSemplice(B); }]], hs=RM.hSuolo||RM.h, c=Math.cos(o.ang), s=Math.sin(o.ang), lo=1e9, hi=-1e9, bx=new THREE.Box3(), v3=new THREE.Vector3();
     o.fasi=[];
     var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B,o); if(o.senzaStrada) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });
-    var s0=1e9, s1=-1e9, sp=[];      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp)
-    BB.forEach(function(B){ var a0=1e9, a1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } }
+    var s0=1e9, s1=-1e9, sp=[], w0=1e9, w1=-1e9;      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp, col suo spessore)
+    BB.forEach(function(B){ var a0=1e9, a1=-1e9, z0=1e9, z1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } if(v3.y>.05){ z0=Math.min(z0,v3.z); z1=Math.max(z1,v3.z); } }
       if(o.id==='portaprenestina'||o.id==='portatiburtina'){ a0=Math.min(a0,-1.5); a1=Math.max(a1,1.5); }      // l'arco dell'acquedotto, largo 30 m
       if(a0>a1){ if(sp.length){ a0=sp[sp.length-1][0]; a1=sp[sp.length-1][1]; } else { a0=0; a1=0; } }      // una fase vuota: il varco resta largo quanto la porta di prima
-      sp.push([a0,a1]); s0=Math.min(s0,a0); s1=Math.max(s1,a1); });
-    var tagliati=[];
-    passi.forEach(function(p){ var dx=p.x-o.x, dz=p.z-o.z, u=dx*c-dz*s, w=dx*s+dz*c; if(Math.abs(w)>.6||Math.abs(u)>p.len/2+s1-s0+1) return;
-      var a=u-p.len/2, b=u+p.len/2; if(b<=s0||a>=s1) return;
-      p.taglio=true; if(a>s0-.35&&a<s1+.35) p.senzaTorre=true;      // la torre del passo sta al suo capo «a»
-      tagliati.push([a,b]); });
+      if(z0>z1){ z0=-.6; z1=.6; } z0=Math.min(z0,-.17); z1=Math.max(z1,.17);
+      sp.push([a0,a1,z0,z1]); s0=Math.min(s0,a0); s1=Math.max(s1,a1); w0=Math.min(w0,z0); w1=Math.max(w1,z1); });
+    /* 3 dicembre 2026, correzione: i pezzi di muro seguono il tratto (passo) che sostituiscono, non l'asse della porta. Dove la porta sta di sbieco sul muro (porte su un angolo
+       della cinta o girate perché la strada entri nel fornice: Aurelia, Settimiana) un pezzo diritto lungo l'asse della porta lasciava un buco fra porta e muro e sporgeva dalla cinta.
+       Ogni passo che entra nell'ingombro della porta è tagliato; di lui resta, fase per fase, ciò che sta fuori dal rettangolo della porta di quella fase (taglio di Liang e Barsky,
+       come per la piramide), un poco dentro la porta perché non resti una fessura. */
+    function inPorta(p){ var ca=Math.cos(p.ang), sa=Math.sin(p.ang), A=[p.x-ca*p.len/2, p.z+sa*p.len/2], Bp=[p.x+ca*p.len/2, p.z-sa*p.len/2];
+      function lc(q){ var dx=q[0]-o.x, dz=q[1]-o.z; return [dx*c-dz*s, dx*s+dz*c]; } return [lc(A),lc(Bp)]; }
+    function dentro(la,lb,r,m){ var t0=0, t1=1, d=[lb[0]-la[0],lb[1]-la[1]], ok=true;      // l'intervallo del passo (0..1) dentro il rettangolo r ristretto di m
+      [[1,0,r[1]-m],[-1,0,-(r[0]+m)],[0,1,r[3]-m],[0,-1,-(r[2]+m)]].forEach(function(nv){ var q=nv[0]*la[0]+nv[1]*la[1]-nv[2], v=nv[0]*d[0]+nv[1]*d[1]; if(Math.abs(v)<1e-9){ if(q>0) ok=false; return; } var t=-q/v; if(v>0) t1=Math.min(t1,t); else t0=Math.max(t0,t); });
+      return ok&&t0<t1?[t0,t1]:null; }
+    var tagliati=[], tutta=[s0,s1,w0,w1];
+    passi.forEach(function(p){ if(p.dentroPiramide) return; var e=inPorta(p), la=e[0], lb=e[1];
+      if(!dentro(la,lb,tutta,-.02)) return;
+      p.taglio=true; if(la[0]>s0-.35&&la[0]<s1+.35&&la[1]>w0-.35&&la[1]<w1+.35) p.senzaTorre=true;      // la torre del passo sta al suo capo «a»
+      tagliati.push([la,lb]); });
     /* i pezzi di muro di ogni fase: il tratto tagliato meno ciò che la porta di quella fase occupa (una posterula è più stretta della porta che ne fa Onorio) */
-    var pezziF=sp.map(function(r){ var L=[]; tagliati.forEach(function(t){ if(t[0]<r[0]) L.push([t[0],Math.min(t[1],r[0])]); if(t[1]>r[1]) L.push([Math.max(t[0],r[1]),t[1]]); }); return L; });
+    var pezziF=sp.map(function(r){ var L=[]; tagliati.forEach(function(t){ var la=t[0], lb=t[1], i=dentro(la,lb,r,.08), iv=i?[[0,i[0]],[i[1],1]]:[[0,1]];
+      iv.forEach(function(q){ if(q[1]-q[0]<.005) return; L.push([[la[0]+(lb[0]-la[0])*q[0], la[1]+(lb[1]-la[1])*q[0]],[la[0]+(lb[0]-la[0])*q[1], la[1]+(lb[1]-la[1])*q[1]]]); }); }); return L; });
     /* la base: il punto più basso del suolo disegnato sotto la porta (tutte le fasi, senza i pezzi di muro), meno i 3 m di fondazione; così nessuna parte resta sospesa, anche sui pendii */
     function suolo(lx,lz){ return hs(o.x+lx*c+lz*s,o.z-lx*s+lz*c); }
     for(var i=0;i<=6;i++) for(var k=0;k<=4;k++){ var y=suolo(bx.min.x+(bx.max.x-bx.min.x)*i/6,bx.min.z+(bx.max.z-bx.min.z)*k/4); lo=Math.min(lo,y); hi=Math.max(hi,y); }
     o.y=lo-.3; o.dislivello=hi-lo; o.nucleo=[bx.min.x,bx.min.z,bx.max.x,bx.max.z];
-    tagliati.forEach(function(q){ bx.expandByPoint(v3.set(q[0],0,-.17)); bx.expandByPoint(v3.set(q[1],0,.17)); }); o.ingombro=[bx.min.x,bx.min.z,bx.max.x,bx.max.z];
+    tagliati.forEach(function(q){ [q[0],q[1]].forEach(function(e){ bx.expandByPoint(v3.set(e[0],0,e[1]-.17)); bx.expandByPoint(v3.set(e[0],0,e[1]+.17)); }); }); o.ingombro=[bx.min.x,bx.min.z,bx.max.x,bx.max.z];
     BB.forEach(function(B,k){ var H=f[k][0]<300?1:1.5;      // le fasi di Aureliano salgono col rialzo (307-312); quelle dal 309 in poi sono già alte      // i pezzi di cinta accanto alla porta, come i tratti: spessi 3,4 m, merlati sul filo esterno; scendono e salgono col suolo sotto di loro
-      pezziF[k].forEach(function(q){ var L=q[1]-q[0]; if(L<.02) return; var g0=1e9, g1=-1e9;
-        for(var t=0;t<=4;t++) [-.17,0,.17].forEach(function(z){ var y=suolo(q[0]+L*t/4,z); g0=Math.min(g0,y); g1=Math.max(g1,y); });
+      pezziF[k].forEach(function(q){ var du=q[1][0]-q[0][0], dw=q[1][1]-q[0][1], L=Math.hypot(du,dw); if(L<.02) return; var g0=1e9, g1=-1e9, cu=(q[0][0]+q[1][0])/2, cw=(q[0][1]+q[1][1])/2, ry=Math.atan2(-dw,du), cr=Math.cos(ry), sr=Math.sin(ry);
+        function lp(x,z){ return [cu+x*cr+z*sr, cw-x*sr+z*cr]; }      // dal sistema del pezzo (x lungo il passo, z verso l'interno) a quello della porta
+        for(var t=0;t<=4;t++) [-.17,0,.17].forEach(function(z){ var e=lp(-L/2+L*t/4,z), y=suolo(e[0],e[1]); g0=Math.min(g0,y); g1=Math.max(g1,y); });
         var y0=Math.min(0,g0-lo), top=H+Math.max(0,g1-lo);
-        B.scatola(L+.04,top-y0,.34,(q[0]+q[1])/2,y0,0,MAT); merli(B,q[0]+.06,q[1]-.06,top,-.12,MAT); }); });
+        B.scatola(L+.04,top-y0,.34,cu,y0,cw,MAT,ry);
+        var n=Math.max(2,Math.round((L-.12)/.25)), zm=cr>=0?-.12:.12; for(var m=0;m<n;m++){ var e=lp(-L/2+.06+(L-.12)*(m+.5)/n,zm); B.scatola(.11,.12,.1,e[0],top,e[1],MAT,ry); } }); });      // merli sul filo esterno della porta (-z)
     BB.forEach(function(B,k){ var fa=f[k], g=B.geometria();
       var m=istanze(g,mat,1); m.setColorAt(0,new THREE.Color(1,1,1)); m.userData.porta=o.id; o.fasi.push({da:fa[0],m:m,a:f[k+1]?f[k+1][0]:1e9}); });
   });
