@@ -1035,9 +1035,35 @@ function stradeIncroci(fitta,tenuta,materiale){
       if(!vic) vic=ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.8; });
       if(vic) US.push(kk2/v.m); });
     US.sort(function(a,b){ return a-b; });
-    function sez(u){ var p=cu.getPointAt(u), tg=cu.getTangentAt(u), nx=-tg.z, nz=tg.x, w=largaIn(W[iv],p.x,p.z);
+    function sez0(u){ var p=cu.getPointAt(u), tg=cu.getTangentAt(u), nx=-tg.z, nz=tg.x, w=largaIn(W[iv],p.x,p.z);
       return {u:u, x:p.x, z:p.z, nx:nx, nz:nz, w:w, L:[p.x+nx*w,p.z+nz*w], R:[p.x-nx*w,p.z-nz*w]}; }
-    var Z=[], prev=-1; US.forEach(function(u){ if(prev>=0 && (u-prev)*L<.03) return; prev=u; Z.push(sez(u)); });
+    /* 4 dicembre 2026 (l'utente, con la cattura di una via a V: «Cosa è questo? Si vede anche muovere sul terreno»): dove la via gira con un raggio più corto della sua mezza
+       larghezza (strada 11 presso l'isola: 47 gradi) l'orlo interno del nastro tornava indietro e si incrociava: triangoli ripiegati uno sull'altro alla stessa quota, che
+       lampeggiavano, col marciapiede dentro la carreggiata. Ora per ogni lato si cerca dove l'orlo torna indietro e dove i due rami in avanti si incrociano: fra i due punti tutte
+       le sezioni hanno quel lato sul punto d'incrocio (un angolo vivo all'interno della curva, un ventaglio di triangoli senza sovrapposizioni). Vale per ogni via e ogni angolo. */
+    var PIEGHE={L:[],R:[]};
+    function sez(u){ var z=sez0(u), q, F; F=PIEGHE.L; for(q=0;q<F.length;q++) if(u>F[q][0]&&u<F[q][1]) z.L=[F[q][2],F[q][3]]; F=PIEGHE.R; for(q=0;q<F.length;q++) if(u>F[q][0]&&u<F[q][1]) z.R=[F[q][2],F[q][3]]; return z; }
+    function rovescia(A,B){ return (B.L[0]-A.L[0])*(A.R[1]-A.L[1])-(B.L[1]-A.L[1])*(A.R[0]-A.L[0])>1e-7 || (B.L[0]-A.R[0])*(B.R[1]-A.R[1])-(B.L[1]-A.R[1])*(B.R[0]-A.R[0])>1e-7; }      // uno dei due triangoli fra due sezioni è girato al contrario
+    (function(){ var Z0=[], pv=-1, nz0, lati=['L','R'], kc, ultimo=-1;
+      US.forEach(function(u){ if(pv>=0 && (u-pv)*L<.03) return; pv=u; Z0.push(sez0(u)); }); nz0=Z0.length;
+      function incr(a,b,c,d){ var rx=b[0]-a[0], rz=b[1]-a[1], sx=d[0]-c[0], sz=d[1]-c[1], den=rx*sz-rz*sx; if(Math.abs(den)<1e-12) return null;
+        var t=((c[0]-a[0])*sz-(c[1]-a[1])*sx)/den, s=((c[0]-a[0])*rz-(c[1]-a[1])*rx)/den; return t>=0&&t<=1&&s>=0&&s<=1?[t,s,a[0]+rx*t,a[1]+rz*t]:null; }
+      function indietro(Zl,k,lato){ return (Zl[k][lato][0]-Zl[k-1][lato][0])*(Zl[k].x-Zl[k-1].x)+(Zl[k][lato][1]-Zl[k-1][lato][1])*(Zl[k].z-Zl[k-1].z)<0; }
+      function cerca(Zl){ var nl=Zl.length, li, lato, kq, a0, b0, tro, ii, jj, X;      // su una fila fitta di sezioni: dove un orlo torna indietro, e dove i due rami in avanti si incrociano
+        for(li=0;li<2;li++){ lato=lati[li]; kq=1;
+          while(kq<nl){ if(!indietro(Zl,kq,lato)){ kq++; continue; }
+            a0=kq; b0=kq; while(b0+1<nl && indietro(Zl,b0+1,lato)) b0++;
+            tro=null; for(ii=a0-1;ii>=1&&!tro;ii--) for(jj=b0;jj<nl-1&&!tro;jj++){ X=incr(Zl[ii-1][lato],Zl[ii][lato],Zl[jj][lato],Zl[jj+1][lato]);
+              if(X) tro=[Zl[ii-1].u+X[0]*(Zl[ii].u-Zl[ii-1].u), Zl[jj].u+X[1]*(Zl[jj+1].u-Zl[jj].u), X[2], X[3]]; }
+            kq=b0+1;
+            if(tro && !PIEGHE[lato].some(function(F){ return F[0]<=tro[0]&&F[1]>=tro[1]; })){ PIEGHE[lato]=PIEGHE[lato].filter(function(F){ return !(tro[0]<=F[0]&&tro[1]>=F[1]); }); PIEGHE[lato].push(tro); while(kq<nl && Zl[kq].u<=tro[1]) kq++; } } } }      // una piega dentro un'altra non conta: vale la più larga
+      var RAGP=Math.max(2.5,4*W[iv]), fatto=-1;      // il punto dove i due rami si incrociano può stare a più di due larghezze dall'angolo (47 gradi: 14 m per una via di 12)
+      for(kc=1;kc<nz0;kc++){ if(Z0[kc].u<=fatto || !(rovescia(Z0[kc-1],Z0[kc]) || indietro(Z0,kc,'L') || indietro(Z0,kc,'R'))) continue;      // attorno a ogni punto sospetto la fila si rifà fitta (400 sezioni) e lì si cerca
+        var ua=Math.max(0,Z0[kc].u-RAGP/L), ub=Math.min(1,Z0[kc].u+RAGP/L), fine=[], kf; for(kf=0;kf<=400;kf++) fine.push(sez0(ua+(ub-ua)*kf/400));
+        cerca(fine); fatto=Z0[kc].u+RAGP*.4/L; } })();
+    var Z=[], prev=-1, saltate=0; US.forEach(function(u){ if(prev>=0 && (u-prev)*L<.03) return; prev=u; var zz=sez(u);
+      if(Z.length>0 && rovescia(Z[Z.length-1],zz)){ if(u>=1-1e-9){ while(Z.length>1 && rovescia(Z[Z.length-1],zz)) Z.pop(); } else if(saltate<6){ saltate++; return; } } saltate=0;      // dove il nastro si attorciglia lo stesso (un capo di via con un uncino) la sezione che gira un triangolo al contrario si salta
+      Z.push(zz); });
     Z.forEach(function(z){ z.dL=dentroSup(z.L[0],z.L[1],iv); z.dR=dentroSup(z.R[0],z.R[1],iv); });
     /* le sezioni nuove dove un lato del nastro passa l'orlo di una via che precede */
     var Z2=[Z[0]];
