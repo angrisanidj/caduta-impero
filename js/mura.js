@@ -671,16 +671,16 @@ var acque=(function(){
   function arcata(B,x0,x1,ys,yc,w,col){ var N=8, k, xa, xb, ya, yb;
     for(k=0;k<N;k++){ xa=x0+(x1-x0)*k/N; xb=x0+(x1-x0)*(k+1)/N; ya=ys+(yc-ys)*Math.sin(Math.PI*k/N); yb=ys+(yc-ys)*Math.sin(Math.PI*(k+1)/N);
       B.quad([xa,ya,w],[xb,yb,w],[xb,yc,w],[xa,yc,w],col).quad([xb,yb,-w],[xa,ya,-w],[xa,yc,-w],[xb,yc,-w],col).quad([xa,ya,-w],[xb,yb,-w],[xb,yb,w],[xa,ya,w],col); } }
-  function ponte(B,parti,q,rot){      // parti: 'tutto', 'rotto' (senza un'arcata), 'pile'. Restituisce i piedi delle rampe
-    var piedi=null;
+  function ponte(B,parti,q,rot,nord){      // parti: 'tutto', 'rotto' (senza un'arcata), 'pile'. Restituisce i piedi delle rampe. nord: dove finisce l'impalcato dal lato +x (di norma 7,5, come dall'altro)
+    var piedi=null, nN=nord||7.5;
     [-4.4,-1.5,1.5,4.4].forEach(function(x){ B.scatola(.5,parti==='pile'?.45:.6,.5,x,0,.75,P.travertino,Math.PI/4).scatola(.5,parti==='pile'?.45:.6,.5,x,0,-.75,P.travertino,Math.PI/4); });      // i rostri delle pile
     if(parti!=='pile') (parti==='rotto'?[[-5.6,-4.75],[-4.05,-1.85],[4.75,5.6]]:[[-5.6,-4.75],[-4.05,-1.85],[-1.15,1.15],[1.85,4.05],[4.75,5.6]]).forEach(function(c){ arcata(B,c[0],c[1],.25,.87,.65,P.travertino); });
-    if(parti!=='pile'){ piedi=rampe(B,q,rot,7.5,1.15,.65,P.travertino,suolo);
+    if(parti!=='pile'){ piedi=rampe(B,q,rot,nN===7.5?7.5:[7.5,nN],1.15,.65,P.travertino,suolo);
       if(parti==='rotto'){ B.scatola(6.8,.3,1.3,-4.1,.85,0,P.travertino).scatola(5.2,.3,1.3,4.9,.85,0,P.travertino); }      // manca il tratto fra le due pile centrali
-      else B.scatola(15,.3,1.3,0,.85,0,P.travertino).scatola(15,.16,.12,0,1.15,.6,P.travertino).scatola(15,.16,.12,0,1.15,-.6,P.travertino);
+      else B.scatola(7.5+nN,.3,1.3,(nN-7.5)/2,.85,0,P.travertino).scatola(7.5+nN,.16,.12,(nN-7.5)/2,1.15,.6,P.travertino).scatola(7.5+nN,.16,.12,(nN-7.5)/2,1.15,-.6,P.travertino);
     }
     [-4.4,-1.5,1.5,4.4].forEach(function(x){ B.scatola(.7,parti==='pile'?.6:.9,1.5,x,0,0,P.travertino); });
-    if(parti!=='pile') B.scatola(2,.9,1.3,-6.6,0,0,P.travertino).scatola(2,.9,1.3,6.6,0,0,P.travertino);
+    if(parti!=='pile') B.scatola(2,.9,1.3,-6.6,0,0,P.travertino).scatola(nN===7.5?2:nN-5.6,.9,1.3,nN===7.5?6.6:5.6+(nN-5.6)/2,0,0,P.travertino);
     return piedi;
   }
   /* Un ponte con le arcate misurate (il Fabricio e il Cestio): parti è la fila, da sinistra a destra, di [larghezza, freccia dell'arco] (freccia 0: muratura piena dal fiume
@@ -708,7 +708,7 @@ var acque=(function(){
     isolaBordo=isS.map(function(p){ return [p[0],p[1]]; }).concat(isD.slice().reverse().map(function(p){ return [p[0],p[1]]; })); })();
   RM.isolaTiberina={bordo:isolaBordo, dentro:sullIsola, piano:.35};      // per le scene e le prove
   var GENERICI=[      // [x, z, classe, dal, rotto, pile, rotazione fissa, id, nome, cantiere [da, a]]
-    [-156.1,-104.37,'A',0,null,null,1.63,'ponteelio','Ponte Elio'],
+    [-156.1,-104.37,'A',0,null,null,1.63,'ponteelio','Ponte Elio',null,null,5.7],      // il dodicesimo campo: l'impalcato verso il mausoleo finisce a 57 m dal centro (si veda sotto)
     [-120,1,'B',0,772,null,null,'ponteaurelio','Ponte Aurelio',[364.6,367]],      // «rebuilding of arch and bridge by Valentinian I in 365-366» (Platner e Ashby, Pons Aurelius, letto il 25 novembre 2026)
     [-52,38,'A',0,null,null,null,'ponteemilio','Ponte Emilio'],
     [-84,97,'C',280,null,null,null,'ponteprobo','Ponte di Probo',[383,388]],      // i lavori del ponte di Teodosio: cominciati prima del 384, non finiti nel 387 (lettere di Simmaco, in Platner e Ashby, Pons Probi). Inizio e fine nel modello sono ipotesi
@@ -720,7 +720,13 @@ var acque=(function(){
        del modello, che lo girava di 8,4 gradi e lo faceva arrivare 15 m a ovest della porta del mausoleo. */
     if(p[6]!=null){ q=new THREE.Vector3(p[0],q.y,p[1]); rot=p[6]; RM.ponteElio={x:p[0], z:p[1], asse:[Math.cos(rot),-Math.sin(rot)]}; }
     var piedi=null, info={id:p[7], nome:p[8], x:q.x, z:q.z, rot:rot, mezzo:7.5, larga:.65, yTop:.65, classe:p[2]};
-    if(!p[3] && !p[4] && !p[5] && !p[10]){ PC[p[2]].dentro(q.x,-.5,q.z,rot,function(B){ piedi=ponte(B,'tutto',q,rot); }); info.comune=p[2]; }      // i ponti che non cambiano restano nella maglia comune
+    /* Ponte Elio dal lato del mausoleo (3 dicembre 2026; l'utente: «arriva il ponte va diretto all'ingresso e poi parte la strada... da dove?»). Platner e Ashby, Pons Aelius:
+       tre arcate maggiori, «three smaller arches on the left» e «two on the right, 7.59 and 3.75 in diameter», «the approach on the left side was by a long ramp»: dal lato destro
+       (il mausoleo) il ponte era corto. Mausoleum Hadriani: «The whole monument was enclosed by a low wall; at the entrance from the bridge were four travertine pillars».
+       Prima l'impalcato andava a 75 m dal centro anche da questo lato e la rampa scendeva contro il basamento; ora finisce a 57 m e la rampa tocca terra circa dove oggi ponte
+       Sant'Angelo tocca il lungotevere (OpenStreetMap, way 25752465, grezzi/osm-q26.json), e fra la rampa e il basamento resta il piazzale col recinto (adriano in js/monumenti.js).
+       La lunghezza esatta del lato destro antico non è nella voce: schema */
+    if(!p[3] && !p[4] && !p[5] && !p[10]){ PC[p[2]].dentro(q.x,-.5,q.z,rot,function(B){ piedi=ponte(B,'tutto',q,rot,p[11]); }); info.comune=p[2]; }      // i ponti che non cambiano restano nella maglia comune
     else { var mat=RM.matPietra(p[2]), fa=function(parti){ var C=new RM.Costruttore(); C.dentro(q.x,-.5,q.z,rot,function(B){ var pp=ponte(B,parti,q,rot); if(pp) piedi=pp; }); var g=C.maglia(mat); g.visible=false; RM.scene.add(g); return g; };
       var s={dal:p[3]||0, rotto:p[4], pile:p[5], taglio:p[10], intero:fa('tutto'), mezzo:(p[4]||p[10])?fa('rotto'):null, resti:p[5]?fa('pile'):null}; storie.push(s);
       RM.cliccabili=(RM.cliccabili||[]).concat([s.intero,s.mezzo,s.resti].filter(Boolean).map(function(g){ return {maglia:g, id:p[7]}; })); }
@@ -843,10 +849,11 @@ function rampe(B,q,rot,mezzo,yTop,larga,colore,suolo){
     /* il terreno lungo l'asse, mezzo metro alla volta. Se arriva all'altezza dell'impalcato, la rampa (quasi piana) va fin lì; se no si prende il punto più alto trovato
        (sull'isola, oltre il suo piano, c'è di nuovo il letto del fiume) e la pendenza decide la lunghezza. Prima, quando il terreno raggiungeva l'impalcato più in là,
        la rampa non si faceva e l'impalcato finiva in aria (25 novembre 2026, ponte Sublicio) */
-    var x0=s*mezzo, k, yg=-1e9, Lf=0, g0=hq(q.x+x0*c,q.z-x0*sn)+.5;
-    for(k=1;k<=12;k++){ var xl=s*(mezzo+k*.5), yk=hq(q.x+xl*c,q.z-xl*sn)+.5; if(yk>=yTop-.08){ Lf=k*.5; break; } yg=Math.max(yg,yk); }
+    var m=Array.isArray(mezzo)?mezzo[s<0?0:1]:mezzo;      // mezzo può essere [lato -x, lato +x] (ponte Elio, 3 dicembre 2026)
+    var x0=s*m, k, yg=-1e9, Lf=0, g0=hq(q.x+x0*c,q.z-x0*sn)+.5;
+    for(k=1;k<=12;k++){ var xl=s*(m+k*.5), yk=hq(q.x+xl*c,q.z-xl*sn)+.5; if(yk>=yTop-.08){ Lf=k*.5; break; } yg=Math.max(yg,yk); }
     var dy=Lf?0:yg-yTop; if(!Lf&&Math.abs(dy)<.05) return {x:q.x+x0*c, z:q.z-x0*sn, y:yTop-.5};
-    var L=Lf||Math.min(6,Math.max(1.2,Math.abs(dy)*3)), x1=s*(mezzo+L), y1=hq(q.x+x1*c,q.z-x1*sn)+.5+.04, fondo=Math.min(yTop,y1,g0)-.4;      // i fianchi scendono fino al terreno sotto la testata
+    var L=Lf||Math.min(6,Math.max(1.2,Math.abs(dy)*3)), x1=s*(m+L), y1=hq(q.x+x1*c,q.z-x1*sn)+.5+.04, fondo=Math.min(yTop,y1,g0)-.4;      // i fianchi scendono fino al terreno sotto la testata
     B.quad([x0,yTop,larga],[x1,y1,larga],[x1,y1,-larga],[x0,yTop,-larga],colore);      // il piano della rampa
     B.quad([x0,fondo,larga],[x1,fondo,larga],[x1,y1,larga],[x0,yTop,larga],colore).quad([x0,yTop,-larga],[x1,y1,-larga],[x1,fondo,-larga],[x0,fondo,-larga],colore);      // i fianchi
     return {x:q.x+x1*c, z:q.z-x1*sn, y:y1-.5};

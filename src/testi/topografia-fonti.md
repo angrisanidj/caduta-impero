@@ -2120,3 +2120,56 @@ Coordinate delle vie (OpenStreetMap, attraverso Nominatim): via Bodoni, via Zaba
 ### Fonti non lette
 
 - Il testo latino delle *Varie* III 29 e III 30; Rickman, *Roman Granaries and Store Buildings* (1971); Gatti sugli scavi di via Bodoni (BC 1885); Lanciani, *Forma Urbis*, tavole del Testaccio; le relazioni degli scavi della Farnesina (NS 1878-1880).
+
+## Collegamenti, ponte Elio e rete delle vie (3 dicembre 2026)
+
+L'utente: «Il mausoleo di augusto non è collegato con nulla, verifica tutti i collegamenti»; «Il Mausoleo di Adriano, arriva il ponte va diretto all'ingresso e poi parte la strada... da dove?»; «Bisogna ricostruire Roma in tutti i periodi al massimo della fedeltà possibile». Voci di Platner e Ashby lette il 3 dicembre su LacusCurtius; vie di oggi da OpenStreetMap (interfaccia 0.6, `src/roma/grezzi/q26.txt` e `osm-q26.json`).
+
+### Frasi lette
+
+- *Pons Aelius*: tre arcate grandi di 18,39 m, a sinistra tre minori, a destra due; larghezza 10,95 m; «the approach on the left side was by a long ramp».
+- *Mausoleum Hadriani*: «The whole monument was enclosed by a low wall; at the entrance from the bridge were four travertine pillars upon which stood the bronze peacocks», e fra i pilastri «bronze grilles» (NS 1892, 424); basamento di circa 84 m di lato e 10 di altezza.
+- *Mausoleum Augusti*: «between the via Flaminia and the Tiber»; «The entrance was on the south»; «In front of the entrance stood two obelisks»; «a spacious park planted with trees and laid out with walks».
+- *Via Tecta*: «connected the region of the via Flaminia and forum with the Tarentum»; selciato antico in «Via di Pescheria, del Pianto, de' Giubbonari, de' Capellari, and del Banco di S. Spirito».
+- *Clivus Palatinus*: «the road ascending to the Palatine from the Sacra Via near the Arch of Titus»; il selciato di Nerone largo circa 17 m.
+- *Clivus Victoriae*: «probably began at the porta Romana, a little south of the present church of S. Teodoro […] ascends to the north corner of the hill, where it turns abruptly to the right and passes under the substructures of the domus Tiberiana. Ancient pavement exists all along this path».
+- *Nova Via*: collegata «with the clivus Victoriae above and the forum below by a flight of steps and an inclined way».
+- *Area Capitolina*: «The principal entrance was in the middle of the south-east side, opposite the front of the great temple, where the clivus Capitolinus ended».
+- *Amphitheatrum Flavium*: l'edificio «stands upon a stylobate, which is raised two steps above a pavement of travertine. This pavement is 17.5 metres wide»; il suo orlo «is marked by a row of stone cippi».
+- *Alta Semita*: correva verso nord-est sulla cresta del Quirinale fino a porta Collina, oggi via del Quirinale e via Venti Settembre «from the Piazza del Quirinale eastward».
+- *Vicus Patricius*: correva verso nord «between the Cispius and the Viminal to the porta Viminalis».
+- *Via Labicana*: si staccava dalla Prenestina dentro porta Prenestina; il tratto dentro le mura partiva da porta Esquilina.
+
+### Fonte, modello prima, modello ora
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto, o perché |
+|---|---|---|---|---|
+| Ponte Elio, testata nord | rampa; recinto basso con quattro pilastri all'ingresso dal ponte | impalcato fino a 75 m dal centro, rampa che finiva a 0-1 m dal basamento; la strada entrava fino alla porta e ne ripartiva | impalcato fino a 57 m, piede della rampa a circa 14 m dal basamento; lastricato in discesa dalla porta alla testata; recinto basso a 8 m dal basamento, quattro pilastri di travertino sull'asse del ponte, grate di bronzo nei due varchi laterali | distanza e altezza del recinto, misure dei pilastri, varco di mezzo aperto: schema; pavoni non disegnati; quando sparì il recinto non si sa |
+| Strada dal ponte (7) | via Cornelia lungo il circo di Gaio (letta il 3 dicembre per il Vaticano) | dal ponte alla porta del mausoleo, poi indietro verso il portico | dal piede della rampa piega a ovest nel portico di San Pietro | — |
+| Portico di San Pietro | nessuna misura letta per il capo verso il ponte | l'ultimo tratto arrivava sull'asse del ponte; nell'800 la rampa ne attraversava le colonne | tolto l'ultimo tratto: finisce circa 75 m prima del ponte | dove cominciasse il portico è schema |
+| Mausoleo di Augusto | ingresso a sud, due obelischi davanti, viali nel parco | nessuna via a meno di 80 m | viale (37) dalla Flaminia all'ingresso fra gli obelischi | il tracciato del viale è schema |
+| Clivo Palatino | dalla via Sacra presso l'arco di Tito | la via Nova saliva solo il primo tratto | 38, sul tracciato del clivo di oggi fino alla fronte della Domus Flavia | ultimi due punti schema |
+| Clivo della Vittoria | da porta Romana presso San Teodoro all'angolo nord del colle, sotto la Tiberiana | assente; la via Nova finiva nel nulla (capo a 77 m da una via) | 39, dal vico Tusco alla fine della via Nova | tracciato schema sulle parole della fonte |
+| Via Tecta | dalla zona della Flaminia e del Foro al Tarentum, per le vie di oggi elencate | il primo tratto era la strada 23 (via del Pianto, dei Giubbonari) | 40, da Campo de' Fiori per via dei Cappellari, del Pellegrino, dei Banchi Vecchi, del Banco di Santo Spirito fino alla strada del ponte Neroniano | il pezzo fra la 23 e Campo de' Fiori è schema |
+| Clivo Capitolino | finiva all'ingresso dell'area, davanti al tempio | si fermava 77 m prima del tempio | 41, fino alla fronte del tempio di Giove | il tracciato dell'ultimo tratto è schema |
+| Tempio di Adriano | nessuna fonte letta sull'accesso | 79 m da una via | 42, dalla via Lata alla fronte | schema |
+| Colosseo | lastricato di travertino di 17,5 m con i cippi | assente; Labicana e via verso il Laterano finivano sul prato | anello lastricato che segue il suolo, 40 cippi; le due vie cominciano sul suo orlo | numero dei cippi e quota schema; quando fu spogliato non si sa |
+
+### Che cosa è schema
+
+- Tutti i tracciati nuovi dove la fonte dà solo i capi o le parole (viale di Augusto, clivo della Vittoria, ultimo tratto del clivo Capitolino, accesso al tempio di Adriano, pezzo della via Tecta fra la strada 23 e Campo de' Fiori, ultimi punti del clivo Palatino).
+- Le strade nuove ci sono in tutti gli anni, come le altre: nessuna ha un campo d'anno (le strade non ne hanno), e il clivo Palatino e il clivo della Vittoria restano anche dopo l'abbandono del palazzo.
+- Larghezze: le vie nuove hanno la larghezza delle vie secondarie del modello (6 m, o 4,5 per le strette), non i 17 m del selciato di Nerone.
+
+### Lasciati fuori, e perché
+
+- Il propileo del portico d'Ottavia: la via di oggi passerebbe dentro il recinto del portico del modello, che arriva quasi al teatro di Marcello; prima vanno rimisurati i due monumenti.
+- Alta Semita (strada 6): la fonte la fa cominciare in piazza del Quirinale, dove il modello non ha un'altra via; il clivo Salutis, che scendeva al Campo Marzio, non è stato letto.
+- Vico Patrizio (15): finisce a porta Viminalis, come dice la fonte.
+- Le vie della campagna (7 fine, 13 fine) e quelle legate a un monumento più tardo (29 a Santa Maria Maggiore, 30 a Santa Sabina, 31 al tempio di Claudio): le strade non hanno un campo d'anno, quindi stanno anche prima del monumento; lasciate.
+- Pantheon e colonna Traiana: si raggiungono dalle loro piazze lastricate (la piazza del Pantheon arriva alla strada 28), che la prova non conta come vie.
+- Ponte Cestio e ponte Fabricio, teste sull'isola: le unisce la strada disegnata sul piano dell'isola in `js/mura.js`, che non sta fra le strade di `RM_TOPO`.
+
+### Fonti non lette
+
+- Le voci *Circus Flaminius*, *Porticus Octaviae*, *Clivus Salutis*, *Area Palatina*; le piante di Lanciani per la via Tecta; gli scavi del piazzale di Castel Sant'Angelo (NS 1892, 424, citato da Platner).

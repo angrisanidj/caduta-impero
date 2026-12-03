@@ -478,6 +478,8 @@ function horreum(B,a,b,ali,o){
 /* complessi su terreno in pendenza: ogni corpo poggia alla quota del suo punto */
 function quota(x,z){ return Math.min(RM.h(x,z),RM.h(x+5,z),RM.h(x-5,z),RM.h(x,z+5),RM.h(x,z-5))-.1; }
 function suTerreno(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ return RM.h(X+lx*c+lz*s,Z-lx*s+lz*c)-q; }; }
+/* come suTerreno, ma col suolo com'è disegnato (RM.hSuolo: verso il fiume la riva scende più di RM.h). 3 dicembre 2026, per il piazzale del mausoleo di Adriano e il lastricato del Colosseo */
+function suSuolo(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ var wx=X+lx*c+lz*s, wz=Z-lx*s+lz*c; return (RM.hSuolo?RM.hSuolo(wx,wz):RM.h(wx,wz))-q; }; }
 /* Statue a tutto tondo (23 novembre 2026; prima erano blocchi, e da vicino il Colosso sembrava un giocattolo). Un arto è un tronco di cono fra due punti qualsiasi, con una sfera
    al giunto d'arrivo; un uomo in piedi e un cavallo col muso verso +z si fanno con quelli. s=1 è la grandezza naturale (cavallo lungo 2,2 m, uomo alto 1,85). Le pose sono indicative. */
 var SU=new THREE.Vector3(0,1,0);
@@ -1102,6 +1104,16 @@ var M=[
     /* facciata: tre ordini di arcate aperte, cornici, attico */
     for(k=0;k<n;k++) PIANI.forEach(function(q){ campata(B,e[k],e[(k+1)%n],q[0],q[1],.42,q[2],.24,P.travertino); });
     [1.28,2.48,3.7].forEach(function(y){ var c=RM.ellisse(9.5,7.9,n); B.striscia(c,y,c,y+.12,P.marmo).striscia(c,y+.12,e,y+.12,P.marmo).striscia(e,y,c,y,P.marmo); });      // cornici, con il loro aggetto
+    /* 3 dicembre 2026, il lastricato attorno all'anfiteatro (letto lo stesso giorno nella voce Amphitheatrum Flavium): l'edificio «stands upon a stylobate, which is raised two steps
+       above a pavement of travertine. This pavement is 17.5 metres wide», e il suo orlo esterno «is marked by a row of stone cippi». Prima non c'era: la Labicana e la via verso il
+       Laterano finivano sul prato. Ora finiscono sull'orlo del lastricato (src/roma/genera.mjs, campo testa). Numero dei cippi e quota sono schema; quando fu spogliato non si sa */
+    (function(){ var fuori=RM.ellisse(11.15,9.55,n), dentro=RM.ellisse(9.45,7.85,n), cp=RM.ellisse(11.08,9.48,n), g=suSuolo(57,26,-.3), k, j, a, b, c, d;
+      function due(p,q,r,s){ B.quad(p,q,r,s,P.travertino); B.quad(s,r,q,p,P.travertino); }
+      /* il lastricato segue il suolo com'è disegnato (sul lato dell'Oppio il terreno sta più in alto della base dell'edificio); fianco esterno fino a terra, gradino interno fino alla base */
+      for(k=0;k<n;k++){ j=(k+1)%n; a=[fuori[k][0],g(fuori[k][0],fuori[k][1])+.03,fuori[k][1]]; b=[fuori[j][0],g(fuori[j][0],fuori[j][1])+.03,fuori[j][1]];
+        c=[dentro[j][0],Math.max(g(dentro[j][0],dentro[j][1]),-.2)+.03,dentro[j][1]]; d=[dentro[k][0],Math.max(g(dentro[k][0],dentro[k][1]),-.2)+.03,dentro[k][1]];
+        due(a,b,c,d); due(a,b,[b[0],b[1]-.4,b[2]],[a[0],a[1]-.4,a[2]]); if(c[1]<.06||d[1]<.06) due(d,c,[c[0],.06,c[2]],[d[0],.06,d[2]]); }
+      for(k=0;k<n;k+=2) B.scatola(.05,.27,.05,cp[k][0],g(cp[k][0],cp[k][1])-.07,cp[k][1],P.travertino); })();
     B.striscia(e,3.82,e,4.85,P.travertino).striscia(e,4.85,i,4.85,P.travertino).striscia(i,4.85,i,3.75,P.travertino).fornici(e,4.02,.34,.26,2,true,true);                     // l'attico e le sue finestre, una ogni due riquadri
     { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,P.marmo).striscia(c2,4.87,e,4.87,P.marmo); }                                                                // il cornicione
     e.forEach(function(p,q){ var ang=Math.atan2(p[0],p[1]);
@@ -1830,6 +1842,24 @@ var M=[
     /* basamento quadrato di circa 84 m di lato e 10 di altezza, tamburo di 64 m di diametro e 21 di altezza, sopra un giardino (Platner) */
     B.scatola(8.4,1,8.4,0,0,0,P.marmo).scatola(8.55,.12,8.55,0,1,0,P.marmo).cilindro(3.2,2.07,0,1.12,0,P.travertino,null,40).cilindro(3.27,.1,0,3.12,0,P.marmo,null,40).cilindro(3,.3,0,3.22,0,P.prato,2.2,24).scatola(1.5,1.7,1.5,0,3.4,0,P.marmo).scatola(1.6,.1,1.6,0,5.1,0,P.marmo);      // 27 novembre 2026: il tamburo alto 2,07 e non 2,1 (la sua cima ora sta dentro lo spessore della cornice), perché la sua faccia di sopra stava alla stessa quota della cornice e le due si contendevano i pixel (raggi verticali)
     B.vano(0,0,4.23,1,0,.7,.85);                                                                                // l'ingresso, verso il ponte
+    /* 3 dicembre 2026: il recinto e l'ingresso dal ponte. Platner e Ashby, «Mausoleum Hadriani» (letta il 3 dicembre): «The whole monument was enclosed by a low wall; at the
+       entrance from the bridge were four travertine pillars upon which stood the bronze peacocks», e fra i pilastri «bronze grilles». Prima il ponte arrivava a un metro dalla porta.
+       Ora fra la testata del ponte e la porta ci sono circa 15 m di lastricato, chiuso a 8 m dalla porta dai quattro pilastri. Schema, detto in scheda: distanza e altezza del
+       recinto (8 m dal basamento, alto 1,5 m), misure dei pilastri, il varco di mezzo aperto e le grate nei due laterali; i pavoni non sono disegnati; quando sparirono non si sa */
+    var RZ=5, RW=5.35, gs=suSuolo(-156.97,-118,.064);      // il suolo com'è disegnato, in quota locale: verso il fiume la riva scende di circa 3 m
+    function due(a,b,c,d,col){ B.quad(a,b,c,d,col); B.quad(d,c,b,a,col); }
+    /* il piazzale lastricato, dalla porta alla testata del ponte: segue la discesa della riva, con i fianchi fino a terra */
+    var yA=Math.max(gs(0,4.2),0)+.05, yB=gs(0,5.755)+.05;
+    due([-.56,yA,4.2],[.56,yA,4.2],[.56,yB,5.755],[-.56,yB,5.755],P.travertino);
+    [-.56,.56].forEach(function(x){ due([x,yA,4.2],[x,yB,5.755],[x,yB-.4,5.755],[x,yA-.4,4.2],P.travertino); });
+    due([-.56,yB,5.755],[.56,yB,5.755],[.56,yB-.4,5.755],[-.56,yB-.4,5.755],P.travertino);
+    /* il recinto basso, a tratti che seguono il suolo: alto 1,5 m sul terreno, con il piede sotto terra */
+    function muro(x0,z0,x1,z1){ var L=Math.hypot(x1-x0,z1-z0), n=Math.max(1,Math.ceil(L/1.1)), k, xa, za, xb, zb, g;
+      for(k=0;k<n;k++){ xa=x0+(x1-x0)*k/n; za=z0+(z1-z0)*k/n; xb=x0+(x1-x0)*(k+1)/n; zb=z0+(z1-z0)*(k+1)/n; g=Math.min(gs(xa,za),gs(xb,zb),gs((xa+xb)/2,(za+zb)/2));
+        B.scatola(Math.abs(xb-xa)+.08,.15+(gs((xa+xb)/2,(za+zb)/2)-g)+.3,Math.abs(zb-za)+.08,(xa+xb)/2,g-.3,(za+zb)/2,P.travertino); } }
+    muro(-RW,RZ,-1.02,RZ); muro(1.02,RZ,RW,RZ); muro(-RW,-RW,RW,-RW); muro(-RW,-RW,-RW,RZ); muro(RW,-RW,RW,RZ);
+    [-.98,-.33,.33,.98].forEach(function(x){ var g=gs(x,RZ); B.scatola(.18,.66,.18,x,g-.3,RZ,P.travertino).scatola(.2,.03,.2,x,g+.36,RZ,P.travertino); });      // i quattro pilastri di travertino
+    [-1,1].forEach(function(s){ var g=gs(s*.655,RZ); for(var k=0;k<6;k++) B.scatola(.012,.2,.012,s*(.41+k*.098),g,RZ,P.bronzo); B.scatola(.56,.015,.015,s*.655,g+.19,RZ,P.bronzo); });      // le grate di bronzo nei due varchi laterali
     for(var st=0;st<20;st+=5) uomo(B,3.05*Math.cos(st*PI/10),3.22,3.05*Math.sin(st*PI/10),2.2,P.marmo);            // le poche statue sull'orlo che restano dopo il 537: le altre stanno in 'adrianostatue'
     for(var k=0;k<14;k++) B.cono(.22,1.2,2.5*Math.cos(k*.449),3.45,2.5*Math.sin(k*.449),P.chioma,6);
  }},
@@ -2147,6 +2177,7 @@ var M=[
  {id:'porticopietro', nome:'Portico dei pellegrini', x:-201.75,z:-108.1, ry:.0685, lunga:[90.5,2.2], fa:function(B){          // dalla testata di ponte Sant'Angelo (posizione da OpenStreetMap), sotto il mausoleo, ai gradini dell'atrio: circa 900 m
     var y=suTerreno(-201.75,-108.1,.0685), q;
     for(var k=0;k<12;k++){ var lx=(k-5.5)*7.54; q=y(lx,0);
+      if(k===11) continue;      /* 3 dicembre 2026: tolto l'ultimo tratto. Le sue colonne arrivavano sull'asse di ponte Elio e nell'800 la rampa del ponte le attraversava; ora il portico finisce circa 75 m prima e la strada piega dalla testata del ponte nel portico. Dove cominciasse davvero il portico nessuna fonte letta lo dice: schema */
       B.scatola(7.64,.12,1.5,lx,q+1.05,0,P.coppi).colonne(lx-3.65,-.6,lx+3.65,-.6,18,1.35,.0675,q-.3).colonne(lx-3.65,.6,lx+3.65,.6,18,1.35,.0675,q-.3); }      // colonne con il passo dei portici di portico() (dieci diametri d'altezza, interasse di 3,25 diametri): uno schema, il passo vero non è noto; prima erano 8 per tratto, a 10 m
  }},
  /* «Item episcopia in eodem loco dextra levaque fecit» (Liber Pontificalis, Simmaco, 498-514): le due case stanno dove erano prima nel portico, ora con un'origine davanti all'atrio */

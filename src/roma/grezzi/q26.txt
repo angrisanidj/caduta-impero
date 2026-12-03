@@ -1,0 +1,9 @@
+Richiesta del 3 dicembre 2026 (collegamenti, ponte Elio e via Tecta). Overpass non rispondeva: dati presi dall'interfaccia 0.6 di OpenStreetMap,
+chiamata «map» con due riquadri (lon min, lat min, lon max, lat max):
+
+  https://api.openstreetmap.org/api/0.6/map.json?bbox=12.4655,41.8945,12.4725,41.9015    (via dei Cappellari, del Pellegrino, dei Banchi Vecchi, del Banco di Santo Spirito, Campo de' Fiori)
+  https://api.openstreetmap.org/api/0.6/map.json?bbox=12.4640,41.9005,12.4685,41.9045    (ponte Sant'Angelo, lungotevere Castello, Castel Sant'Angelo)
+
+In osm-q26.json restano solo le vie usate, coi punti in longitudine e latitudine (© OpenStreetMap contributors, ODbL).
+Le coordinate della scena si ottengono con X=(lon-12.4853)*8287, Z=-(lat-41.8925)*11113.2 (unità di 10 m).
+Usate per la strada 40 (via Tecta) e per la testata nord di ponte Elio (src/roma/genera.mjs, js/mura.js).
