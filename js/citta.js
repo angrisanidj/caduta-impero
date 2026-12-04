@@ -740,20 +740,29 @@ var matDomus=appoggio(new THREE.MeshStandardMaterial({map:texDomus,roughness:.95
 var matGiardino=new THREE.MeshStandardMaterial({color:RM.col(0x86a85a),roughness:1}), matVasca=new THREE.MeshStandardMaterial({color:RM.col(0x4f93a8),roughness:.25}), matColonne=new THREE.MeshStandardMaterial({color:RM.col(0xf2ece0),roughness:.9,side:THREE.DoubleSide});
 var matAtrio=new THREE.MeshStandardMaterial({color:RM.col(0xc9b89c),roughness:1}), matArbusti=new THREE.MeshStandardMaterial({color:RM.col(0x4a6a32),roughness:1,side:THREE.DoubleSide});      // il pavimento chiaro dell'atrio e dei portici del peristilio, gli arbusti del giardino (26 novembre 2026: dall'alto la domus si legge dai due vuoti)
 function istanze(geo,mat,quante){ var m=new THREE.InstancedMesh(geo,mat,quante); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; m.userData.gruppo='citta'; RM.scene.add(m); return m; }
+/* 4 dicembre 2026, per lo zoccolo (CASA_V): quanto cresce la coordinata v della trama per unità di altezza, faccia per faccia (le geometrie delle case non hanno indice:
+   tre vertici per faccia; sui muri v = k·y, con k fisso per forma). Il vertice del piede che scende allunga la v di k per quanto scende: la trama sopra il piede resta dov'era */
+function kUv(g){ if(g.getAttribute('aKuv')||g.index) return; var p=g.getAttribute('position'), u=g.getAttribute('uv'), K=new Float32Array(p.count);
+  if(u) for(var t=0;t+2<p.count;t+=3){ var y0=Math.min(p.getY(t),p.getY(t+1),p.getY(t+2)), y1=Math.max(p.getY(t),p.getY(t+1),p.getY(t+2)), j0=t, j1=t;
+    for(var j=t;j<t+3;j++){ if(p.getY(j)===y0) j0=j; if(p.getY(j)===y1) j1=j; } var k=y1-y0>1e-4?(u.getY(j1)-u.getY(j0))/(y1-y0):0; K[t]=K[t+1]=K[t+2]=k; }
+  g.setAttribute('aKuv',new THREE.BufferAttribute(K,1)); }
 /* Pacco di istanze compattato: le istanze a scala zero (case sparite, rovine non ancora nate) non vengono inviate alla scheda grafica.
    Si scrive per indice come su una InstancedMesh; stringi() ricopia in testa solo quelle vive e aggiorna il conteggio. */
 function pacco(geo,mat,quante,conDeg){
   var m=istanze(geo,mat,quante), M=new Float32Array(quante*16), C=new Float32Array(quante*3), vivo=new Uint8Array(quante), G=conDeg?new Float32Array(quante*4):null, aG=null;
   m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(quante*3),3); m.instanceColor.setUsage(THREE.DynamicDrawUsage); m.count=0;
   if(G){ aG=new THREE.InstancedBufferAttribute(new Float32Array(quante*4),4); aG.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aDeg',aG); }      // il degrado di ogni istanza (si veda CASA_V): ogni geometria appartiene a un solo pacco
+  var Pd=G?new Float32Array(quante):null, aPd=null;      // 4 dicembre 2026: lo zoccolo (aPiede, si veda CASA_V), quanto scende il piede dei muri sotto la base della casa, in unità della scena
+  if(Pd){ aPd=new THREE.InstancedBufferAttribute(new Float32Array(quante),1); aPd.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPiede',aPd); kUv(geo); }
   var sporco=true;      // 27 novembre 2026, sera: stringi() ricopia e rimanda alla scheda grafica solo i pacchi dove un numero è davvero cambiato (prima tutti, a ogni passo d'anno; i dati restano identici)
   return { maglia:m,
     setMatrixAt:function(i,mat){ var e=mat.elements, o=i*16, v; for(var j=0;j<16;j++){ v=M[o+j]; M[o+j]=e[j]; if(M[o+j]!==v) sporco=true; } vivo[i]=(e[0]*e[0]+e[1]*e[1]+e[2]*e[2])>1e-10?1:0; },
     setColorAt:function(i,c){ var o=i*3; if(C[o]!==Math.fround(c.r)||C[o+1]!==Math.fround(c.g)||C[o+2]!==Math.fround(c.b)) sporco=true; C[o]=c.r; C[o+1]=c.g; C[o+2]=c.b; },
     setDegAt:function(i,x,y,z,w){ var o=i*4; if(G[o]!==Math.fround(x)||G[o+1]!==Math.fround(y)||G[o+2]!==Math.fround(z)||G[o+3]!==Math.fround(w)) sporco=true; G[o]=x; G[o+1]=y; G[o+2]=z; G[o+3]=w; },
-    stringi:function(forza){ if(!sporco && !forza) return; sporco=false; var k=0, a=m.instanceMatrix.array, ca=m.instanceColor.array, ga=aG?aG.array:null, i, j, o, t;
-      for(i=0;i<quante;i++) if(vivo[i]){ o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } k++; }
-      m.count=k; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; if(aG) aG.needsUpdate=true; } };
+    setPiedeAt:function(i,v){ if(!Pd) return; if(Pd[i]!==Math.fround(v)) sporco=true; Pd[i]=v; },
+    stringi:function(forza){ if(!sporco && !forza) return; sporco=false; var k=0, a=m.instanceMatrix.array, ca=m.instanceColor.array, ga=aG?aG.array:null, pa=aPd?aPd.array:null, i, j, o, t;
+      for(i=0;i<quante;i++) if(vivo[i]){ o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } if(pa) pa[k]=Pd[i]; k++; }
+      m.count=k; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; if(aG) aG.needsUpdate=true; if(aPd) aPd.needsUpdate=true; } };
 }
 /* ---------- case abbandonate: il degrado per istanza (26 novembre 2026) ----------
    Le case sono centinaia di migliaia di triangoli in poche maglie a istanze: il degrado non può stare in materiali diversi. Ogni istanza porta quattro numeri (aDeg):
@@ -774,10 +783,15 @@ var CASA_RUM=['float cH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))
 /* il rumore già pronto (28 novembre 2026; si veda RUM3 in js/costruttore.js): dove c'è WebGL2 cN legge la trama 3D invece di fare otto seni per pixel; stessa grana e scala */
 var RUMC=RM.rumore3||null;
 if(RUMC) CASA_RUM=CASA_RUM.replace(/float cN\(vec3 p\)\{[^}]*\}/,'uniform highp sampler3D tRumC; float cN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return texture(tRumC,(i+f+0.5)*0.015625).r; }');
-var CASA_VD='attribute vec4 aDeg; varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC;';
-var CASA_V=['vDeg=aDeg; vYC=position.y; vec3 scC=vec3(1.0);','#ifdef USE_INSTANCING','scC=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));','#endif',
-  'vLC=position*scC; vNC=normal/max(scC,vec3(0.0001));'].join(NLc);      // in unità della scena, nell'orientamento della casa
-function vertCasa(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+CASA_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+NLc+CASA_V); }
+/* 4 dicembre 2026, lo zoccolo: la casa sta sulla quota fine del terreno (RM.h), ma il terreno disegnato (RM.hSuolo, una maglia di 45 m) sul pendio passa più in basso e il piede
+   restava sospeso. Senza spostare la casa, i vertici al piede dei muri (y 0, normale orizzontale) scendono di aPiede fino al punto più basso del suolo disegnato sotto il lotto:
+   a valle si vede un basamento di muratura, a monte la parte in più resta sotto terra. Pavimenti, cortili e tetti non si muovono. Forma e tinta dello zoccolo sono uno schema. */
+var CASA_VD='attribute vec4 aDeg; attribute float aPiede; attribute float aKuv; varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC;';
+var CASA_V=['vDeg=aDeg; vec3 scC=vec3(1.0);','#ifdef USE_INSTANCING','scC=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));','#endif',
+  'float gC=0.0; if(aPiede>0.0 && position.y<0.002 && abs(normal.y)<0.5){ gC=aPiede/max(scC.y,0.0001); transformed.y-=gC;','#ifdef USE_UV','  vUv=(uvTransform*vec3(uv.x,uv.y-aKuv*gC,1.0)).xy;','#endif',' }',      // la trama sopra il piede resta dov'era (kUv)
+  'vYC=transformed.y; vLC=transformed*scC; vNC=normal/max(scC,vec3(0.0001));'].join(NLc);      // in unità della scena, nell'orientamento della casa
+function vertCasa(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+CASA_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+NLc+CASA_V);
+  if(sh.vertexShader.indexOf('vUvR=uv')>=0) sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vUvR.y-=aKuv*gC;'+NLc+'#include <project_vertex>'); }      // la trama delle facciate di mattoni e del piano di legno (vUvR), come vUv
 var CASA_FD=['varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC; uniform float uDegC;',TEXC?'#define CASA_TEX'+NLc+'uniform sampler2D tMacC;':'',CASA_RUM].join(NLc);
 var CASA_STR='float cStr(float x,float p,float w){ float f=max(fwidth(x),0.00001)/p; float y0=x/p+0.5*w/p-0.5*f; float y1=y0+f; float k=w/p; return clamp((floor(y1)*k+min(fract(y1),k)-floor(y0)*k-min(fract(y0),k))/f,0.0,1.0); }';
 var CASA_TETTO=[
@@ -823,7 +837,9 @@ function degradaCasa(mat,tipo){
   mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r);
     vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(tipo==='tetto'||tipo==='muro'?NLc+CASA_STR:''))
-      .replace('#include <alphamap_fragment>',['float cLeg=0.0; vec3 cLegC=vec3(0.0);','if(vDeg.x>0.0){ float s1=vDeg.x; float s2=vDeg.y;','  if(vYC>cTaglio()) discard;',
+      .replace('#include <alphamap_fragment>',['float cLeg=0.0; vec3 cLegC=vec3(0.0);',
+        tipo==='muro'?'if(vYC<-0.0005) diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.78+0.34*cN(vec3(vLC.xz*2.0+vLC.y*1.3,3.0)))*(0.8+0.2*cN(vec3(vLC.xz*9.0,vLC.y*14.0+5.0)))*(0.82+0.18*smoothstep(-0.6,0.0,vLC.y));':'',      // lo zoccolo (si veda CASA_V): muratura di tufo e scaglie, senza intonaco né aperture
+        'if(vDeg.x>0.0){ float s1=vDeg.x; float s2=vDeg.y;','  if(vYC>cTaglio()) discard;',
         tipo==='tetto'?CASA_TETTO:tipo==='muro'?CASA_MURO:CASA_ALTRO[tipo],'}','#include <alphamap_fragment>'].join(NLc))
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+NLc+'totalEmissiveRadiance*=1.0-step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w));'); };      // nelle case lasciate niente lumi la notte
   mat.userData.chiaveCasa='casa|'+tipo+'|'+(sua?prima.toString():'');
@@ -846,7 +862,7 @@ function ombraCasa(){ var m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBA
    (Ostia, Caseggiato di Diana e degli Aurighi; insula dell'Ara Coeli). */
 var RUDERE_F=['{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y); float fwF=max(fwidth(cA.x),fwidth(vLC.y))+0.00001;',      // la grandezza del pixel fuori da ogni ramo (le derivate dentro un ramo non sono garantite)
   '  if(vUv.x>1500.0) diffuseColor.rgb=vec3(0.64,0.61,0.54)*(0.82+0.3*cN(vec3(vLC*4.0+vDeg.w*3.0)))*mix(0.75,1.0,smoothstep(0.0,0.3,vAlto));',      // colonne e bordi delle vasche
-  '  else if(vDeg.z>1.5 && vUv.x<500.0 && nA.y<0.5){',
+  '  else if(vDeg.z>1.5 && vUv.x<500.0 && nA.y<0.5 && vLC.y>0.0){',      // sotto la base (lo zoccolo, CASA_V) niente aperture
   '    float xS=cA.x+vDeg.w*0.37;',
   '    float latoF=nA.x>nA.z?(vLC.x>0.0?1.0:3.0):(vLC.z>0.0?0.0:2.0); float bot=step(fract(vDeg.w*7.31+latoF*0.37),0.74);',      // su quali lati le botteghe (lo stesso lato per la faccia esterna e per quella interna)
   '    float pS=(fract(xS/0.42)-0.5)*0.42; float porta=bot*step(abs(pS),0.15)*step(vLC.y,0.4);',
@@ -894,7 +910,7 @@ var MAT_INS=[matMuri,matTetti,matCorte], MAT_BAS=[matBasse,matTetti,matCorte], M
 FORME[4]=FORME[0].clone(); FORME[5]=FORME[2].clone();      // le case basse prendono una copia delle forme delle insulae: l'attributo del degrado sta sulla geometria, una per pacco
 var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]),true); p.maglia.customDepthMaterial=ombraC; return p; });
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.peristilio[g]?1:0; if(d===detPeristilio) return; detPeristilio=d;      // al cambio di gradino cambia solo la forma della domus; il degrado (aDeg) passa alla forma nuova
-  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); n.setAttribute('aDeg',v.getAttribute('aDeg')); m.geometry=n; v.dispose(); });
+  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); kUv(n); m.geometry=n; v.dispose(); });
 /* I portici delle insulae lungo le vie larghe (b.por, più sopra): pilastri, architrave e un tetto a una falda appoggiato al muro, alti circa 4,5 m. Misure e passo dei pilastri
    sono una resa. Dettaglio per gradino (RM.QUALITA.portici): 0 nessuno («bassa»), 1 cinque pilastri per lato, 2 dieci; oltre 1,6 km dalla camera non si disegnano
    (il vertice li riduce a un punto: da lì un portico profondo tre metri è meno di un pixel). Meno di duemila triangoli in tutto per cento portici col dettaglio 1. */
@@ -955,15 +971,24 @@ var ruderi=pacco(geoRovinaBassa,matRuderi,N,true), gusci=pacco(geoRovinaInsula,m
 var ruderiV=pacco(geoRudere,matRuderi,N,true), domRov=pacco(geoRovinaDomusP,matRuderi,N,true), domRovG=pacco(geoRovinaDomusG,matRuderi,N,true), ROVINE=[ruderi,gusci,gusciL,ruderiV,domRov,domRovG];      // il rudere di prima (case altomedievali), le domus piccola e grande; un pacco per forma, uno solo acceso per casa
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.rovine[g]?1:0; if(d===detRovine) return; detRovine=d;      // al cambio di gradino cambia solo la forma delle rovine; il degrado (aDeg) passa alla forma nuova
   [[ruderi,geoRovinaBassaD(d)],[gusci,geoRovinaInsulaD(d)],[gusciL,geoRovinaLD(d)],[domRov,geoRovinaDomus(false,d)],[domRovG,geoRovinaDomus(true,d)]].forEach(function(c){
-    var m=c[0].maglia, v=m.geometry; c[1].setAttribute('aDeg',v.getAttribute('aDeg')); m.geometry=c[1]; v.dispose(); }); });
+    var m=c[0].maglia, v=m.geometry; c[1].setAttribute('aDeg',v.getAttribute('aDeg')); c[1].setAttribute('aPiede',v.getAttribute('aPiede')); kUv(c[1]); m.geometry=c[1]; v.dispose(); }); });
 var tettiRotti=pacco(geoTettoRotto,RM.tingi(new THREE.MeshStandardMaterial({map:texCoppi,roughness:1,side:THREE.DoubleSide}),'C'),N);
 var matMacerie=verdeRovina(new THREE.MeshStandardMaterial({roughness:1,side:THREE.DoubleSide}),MACERIE_F,'macerie',[MACERIE_VD,MACERIE_V]); RM.tingi(matMacerie,'C'); chiaveCasa(matMacerie);
 var ombraMac=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});      // l'ombra delle piante che crescono: la stessa crescita
 ombraMac.onBeforeCompile=function(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+'attribute vec4 aDeg; '+MACERIE_VD).replace('#include <project_vertex>',MACERIE_V+NLc+'#include <project_vertex>'); };
 ombraMac.customProgramCacheKey=function(){ return 'ombra-macerie'; };
 var macerieV=MACERIE_VAR.map(function(q,v){ var p=pacco(geoMacerieVar(v,detIncolto),matMacerie,N,true); p.maglia.customDepthMaterial=ombraMac; p.maglia.castShadow=false; return p; });      // 27 novembre 2026: i cumuli, bassi e lisci, non gettano ombra (la ricevono): circa 180.000 triangoli in meno nella mappa delle ombre dell'800, che pagano i gusci, i cumuli più rotondi e il verde dei monumenti
-if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.incolto[g]||0; macerieV.forEach(function(p,v){ var m=p.maglia, o=m.geometry; if(o.userData.det===d) return; var n=geoMacerieVar(v,d); n.userData.det=d; n.setAttribute('aDeg',o.getAttribute('aDeg')); m.geometry=n; o.dispose(); }); });
+if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.incolto[g]||0; macerieV.forEach(function(p,v){ var m=p.maglia, o=m.geometry; if(o.userData.det===d) return; var n=geoMacerieVar(v,d); n.userData.det=d; n.setAttribute('aDeg',o.getAttribute('aDeg')); n.setAttribute('aPiede',o.getAttribute('aPiede')); kUv(n); m.geometry=n; o.dispose(); }); });
 macerieV.forEach(function(p){ p.maglia.geometry.userData.det=detIncolto; });
+/* 4 dicembre 2026, lo zoccolo (si veda CASA_V): per ogni lotto il punto più basso del suolo disegnato (7 x 7 punti sul rettangolo della casa); i muri della casa, della rovina
+   e il piede del cumulo scendono fin 50 cm sotto. Fisso per casa: dipende solo dal terreno. b.piedeY è la base più alta fra le forme della casa (serve al collaudo). */
+isolati.forEach(function(b,i){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mn=1e9, lx, lz;
+  for(var u=0;u<7;u++) for(var v=0;v<7;v++){ lx=(u/3-1)*w; lz=(v/3-1)*d; mn=Math.min(mn,RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); }
+  var fondo=mn-.05, pi=function(base){ return Math.max(0,base-fondo); };
+  b.suoloMin=mn; b.piedeY=Math.min(b.y-(b.tipo===3?.02:.06),fondo);
+  vivi[b.fm].setPiedeAt(b.ti,pi(b.y-.15));
+  ROVINE.forEach(function(p){ p.setPiedeAt(i,pi(p===domRov||p===domRovG?b.y-.02:b.y-.15)); });
+  macerieV.forEach(function(p){ p.setPiedeAt(i,pi(b.y-.06)); }); });
 /* Le colonne del peristilio rimaste fra i ruderi delle domus: dal 3 dicembre 2026 stanno nella forma della domus in rovina (geoRovinaDomus), in piedi e a terra; prima erano un
    pacco a sé, cinque fusti uguali per tutte le domus */
 var matMacchia=RM.matPietra(), macchiaD=pacco(macchiaGeo(false,Math.min(1,detIncolto)),matMacchia,N), macchiaF=pacco(macchiaGeo(true,detIncolto),matMacchia,N); macchiaD.maglia.castShadow=macchiaF.maglia.castShadow=false;      // 27 novembre 2026: la macchia dentro i muri al dettaglio 1 (circa 60 triangoli invece di 170): finché un commento a metà riga la spegneva non costava nulla, e dentro i muri si vede poco

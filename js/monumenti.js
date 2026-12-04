@@ -1031,14 +1031,18 @@ var CASTRA_DENTRO=(function(){ var NO=CASTRA.NO, NE=CASTRA.NE, SE=CASTRA.SE, SO=
 /* un tratto del muro ovest o sud-ovest (fuori = +z locale), intero o rasato (dopo il 312). Colori più scuri dei comuni: con la luce della scena il mattone chiaro e la selce
    dall'alto si leggevano come un nastro bianco */
 var CORNICE_C=RM.col(0x87604a), MATT_C=RM.col(0x9c7158), RETIC_C=RM.col(0xa08b6c), CAMMINO_C=RM.col(0x857867), VIE_C=RM.col(0x8a7d6a);
+/* 4 dicembre 2026: l'altezza h di un moncone dei Castra rasi (base a -giu sotto il piede del pezzo, posato con luogo a raggio 0,6), alzata di quanto il suolo disegnato ai capi
+   e al centro supera la sua cima: un tratto lungo sul pendio finiva in parte sotto terra */
+function suMoncone(p,h,giu){ var c=Math.cos(p.ang||0), s=Math.sin(p.ang||0), L=p.len/2, b=piede(p.x,p.z,.6)-.05, m=Math.max(RM.hSuolo(p.x,p.z),RM.hSuolo(p.x+L*c,p.z-L*s),RM.hSuolo(p.x-L*c,p.z+L*s));
+  return h+Math.max(0,m+.02-(b-giu+h)); }
 function castraMuro(B,p,raso){
-  if(raso){ B.scatola(p.len+.05,.08+.06*((p.x*7.1)%1+1)%1,.3,0,-.05,0,MATT_C); return; }
+  if(raso){ B.scatola(p.len+.05,suMoncone(p,.08+.06*((p.x*7.1)%1+1)%1,.05),.3,0,-.05,0,MATT_C); return; }
   B.scatola(p.len+.1,.35,.3,0,-.05,0,MATT_C).scatola(p.len+.1,.025,.34,0,.3,0,CORNICE_C).scatola(p.len+.1,.06,.06,0,.325,.12,MATT_C).scatola(p.len+.1,.035,.04,0,.325,-.13,MATT_C).scatola(p.len+.1,.005,.2,0,.325,0,CAMMINO_C);
   var n=Math.max(1,Math.round(p.len/.3)); for(var k=0;k<n;k++) B.scatola(.15,.06,.06,-p.len/2+(k+.5)*p.len/n,.385,.12,MATT_C);      // i merli, a 3 m
 }
 /* una fila di camere addossate al muro (dentro = +z locale): intere, o rasate (dopo il 312, sui lati che Aureliano non usa) */
 function castraCamere(B,p,raso){
-  if(raso){ B.scatola(p.len,.1,.4,0,-.05,0,RETIC_C); return; }
+  if(raso){ B.scatola(p.len,suMoncone(p,.1,.05),.4,0,-.05,0,RETIC_C); return; }
   B.scatola(p.len+.05,.33,.4,0,-.03,0,RETIC_C).scatola(p.len+.05,.02,.42,0,.3,0,CAMMINO_C);
   var n=Math.max(1,Math.round(p.len/.42)); for(var k=0;k<n;k++) B.vano(-p.len/2+(k+.5)*p.len/n,0,.204,1,0,.16,.22,true);      // una porta per cella
 }
@@ -1049,9 +1053,14 @@ function castraEdificio(B,X,Z,o,raso){
   var P={coppi:RM.P.coppi, selce:VIE_C, acqua:RM.P.acqua, marmo:RM.P.marmo, travertino:RM.P.travertino, intonaco:RM.P.intonaco};      // i coppi restano P.coppi: il Costruttore riconosce il tetto dal colore (tipoDi)
   luogo(B,X,Z,p[0],p[1],ry,Math.min(L,W)/2,function(B){
     if(raso){ var hr=.05+.06*v, sp=.067;                                                                                          // muri di 67 cm (LTUR) rasati a 0,5-1,1 m
-      [[0,W/2-sp/2],[0,-W/2+sp/2]].forEach(function(q,k){ var tre=L/3; for(var j=0;j<3;j++) if((j+k+Math.floor(v*7))%4!==0) B.scatola(tre-.02,hr+.1,sp,-L/2+tre*(j+.5),-.1,q[1],muro); });
-      if(t==='caserma') B.scatola(L*.8,hr*.7+.1,sp,0,-.1,0,muro);                                                                 // la parete di fondo comune
-      [-1,1].forEach(function(s){ B.scatola(sp,hr+.1,W,s*(L/2-sp/2),-.1,0,muro); });
+      /* 4 dicembre 2026: l'edificio è lungo fino a 77 m e si posa sul punto più basso attorno al centro; dove il terreno disegnato sale, il moncone finiva sotto terra (fino a 90 cm).
+         Ogni moncone si alza di quanto il suolo disegnato ai suoi capi supera la sua cima: resta fuori terra di 0,5-1,1 m sul lato alto */
+      var c0=Math.cos(ry), s0=Math.sin(ry), base=piede(p[0],p[1],Math.min(L,W)/2)-.05;
+      function su(lx,lz){ return RM.hSuolo(p[0]+lx*c0+lz*s0,p[1]-lx*s0+lz*c0); }
+      function alza(h,x0,z0,x1,z1){ return h+Math.max(0,Math.max(su(x0,z0),su(x1,z1),su((x0+x1)/2,(z0+z1)/2))+.02-(base+h-.1)); }
+      [[0,W/2-sp/2],[0,-W/2+sp/2]].forEach(function(q,k){ var tre=L/3; for(var j=0;j<3;j++) if((j+k+Math.floor(v*7))%4!==0){ var cx=-L/2+tre*(j+.5); B.scatola(tre-.02,alza(hr+.1,cx-tre/2,q[1],cx+tre/2,q[1]),sp,cx,-.1,q[1],muro); } });
+      if(t==='caserma') B.scatola(L*.8,alza(hr*.7+.1,-L*.4,0,L*.4,0),sp,0,-.1,0,muro);                                                                 // la parete di fondo comune
+      [-1,1].forEach(function(s){ B.scatola(sp,alza(hr+.1,s*(L/2-sp/2),-W/2,s*(L/2-sp/2),W/2),W,s*(L/2-sp/2),-.1,0,muro); });
       return; }
     if(t==='caserma'){
       B.scatola(L,h+.3,W,0,-.3,0,muro).falde(L+.06,W*.24,W+.1,0,h,0,P.coppi,0,muro);
@@ -3193,7 +3202,7 @@ var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:
 ['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
-var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2; massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
+var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48,0,-.06]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2 (4 dicembre 2026: 6 cm sotto la quota, il cortile sta 3 cm sotto e il suolo ci usciva in 29 punti); massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
   apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,.32,4.84,5.79]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3; mariamaggiore 0,3; tempioclaudio 0,6
   ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};
 /* Piani fermi in coordinate del mondo (28 novembre 2026; l'utente, sull'iPhone: «Il terreno dentro la Septa Iulia», e una macchia di terreno dentro la pista del circo Variano).
@@ -3204,6 +3213,13 @@ var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta
    questi numeri vanno rifatti con la prova */
 var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16], testaccio:[-89.5,-75.3,171.2,197.4,.03], castrapretorio:[177.3,190.5,-176.2,-159.0,7.69],      // tito 3,7 m; venere 3,1; testaccio 2,3; castra 1,8
   argentina:[-73.2,-69.0,-36.3,-28.1,1.57], iseo:[-48.2,-47.0,-73.2,-68.0,2.18], saepta:[-60.1,-55.9,-73.1,-51.9,1.99], hortisallustiani:[71.5,79.7,-161.5,-154.3,9.21], castrapretoriorasa:[159.4,160.6,-162.2,-161.0,8.54]};      // castra rasi (dal 313) 0,6; argentina 1,6; iseo 0,8; saepta 1,6; circo Variano 1,6; horti Sallustiani 1,3
+/* 4 dicembre 2026 (collaudo, piani.suoloSopra): gli altri punti dove il suolo disegnato usciva sopra il piano di un monumento, quasi tutti di 1-4 cm (la maglia del suolo, una cella
+   ogni 45 m, passa sopra un pavimento basso fra due vertici). Stessa regola: il rettangolo dei punti trovati allargato di 3,5 m (di 50 cm dove il punto è uno solo sull'orlo del monumento: un rettangolo più largo uscirebbe dalla pianta), la quota del piano più basso lì meno 40 cm.
+   Fra parentesi, quanto usciva. Se un monumento cambia quota o pianta, vanno rifatti con src/collaudo (o la prova src/prove/suolo-4dic) */
+[['forotraiano',-14.99,-14.29,-42.95,-42.25,.91],['augustana',17.2,17.9,64.72,65.42,4.76],['titoovest',63.08,64.78,5.9,7.1,3.30],['balbo',-49.62,-48.42,-25.42,-23.22,1.26],      // foro di Traiano (1 cm); Domus Augustana, il piede delle arcate di Severo verso il Circo (48); terme di Tito, lato ovest (2); Balbo (1)
+  ['orologio',-56.58,-55.88,-109.74,-109.04,2.45],['arapacis',-51.26,-50.06,-121.35,-120.15,2.42],['piramide',-38.45,-34.75,176.27,179.97,.36],['castrapretorio2',190.12,190.25,-144.94,-144.84,7.78],      // orologio (0,5); Ara Pacis (3); piramide Cestia (2); Castra, angolo est (1 nel 300, 8 nei Castra rasi)
+  ['metaromuli',-185.86,-184.66,-113.76,-110.06,.56],['variano2',264.3,267,46.41,50.11,6.00],['sulpicio',107.05,107.15,-202.96,-202.86,10.05],      // Meta Romuli (2); circo Variano, i carceres (4); sepolcro di Sulpicio Massimo (2, nel 235). Ercole Vincitore (5) no: il piano abbassava anche la via accanto a Portuno
+  ['emilia',2.73,11.43,-4.14,2.06,.75],['regia',9.19,9.29,5.31,5.41,.75]].forEach(function(r){ FERMI_MONDO[r[0]+'4dic']=r.slice(1); });      // basilica Emilia in rovina nel 410 (1); un pezzo presso la Regia nell'800 (1). Horti Spei Veteris (1) no: il piano abbassava il suolo sotto tre alberi, che restavano sospesi di 50 cm
 Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFermi||(RM.pianiFermi=[])).push([(r[0]+r[1])/2,(r[2]+r[3])/2,1,0,(r[1]-r[0])/2,(r[3]-r[2])/2,r[4]]); });
 /* Circo Variano (4 dicembre 2026; l'utente, con una cattura: «un circo semi interrato?»). Il rettangolo di FERMI_MONDO era quello del 28 novembre mattina, diritto e sul posto vecchio:
    lo stesso giorno il circo è stato spostato e girato (VARIANO), e il rettangolo ne copriva solo un pezzo. Ora è girato col circo e lo copre tutto (35 x 13 unità); la pista sta a

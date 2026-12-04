@@ -2274,3 +2274,23 @@ Larghezza, quota e fianchi di ogni ripiano; il taglio nel colle sotto l'Aventino
 ### Fonti non lette
 
 - La voce *Murus Servii Tullii* e Merlin, *L'Aventin dans l'antiquité*, per il tracciato delle mura e la porta; le relazioni degli scavi dell'Emporio (BC 1886-1888); le voci *Salinae* e *Clivus Publicius* (non raggiunte).
+
+## Il terreno sotto monumenti e case (4 dicembre 2026)
+
+Due specie del collaudo (`node src/collaudo/gira.mjs`): `piani.suoloSopra`, il terreno disegnato che esce sopra il piano di un monumento (16 monumenti), e `appoggio.case`, le case col piede sospeso sopra il terreno disegnato (da 237 nel 235 a 222 nell'852). Nessuna fonte nuova letta: è un lavoro sulla geometria del modello. La causa comune: case e monumenti stanno sulla quota fine del terreno (`RM.h`), il terreno disegnato (`RM.hSuolo`) è una maglia con un vertice ogni 45 m, che sui pendii passa sopra o sotto quella quota. `RM.h` non è cambiata.
+
+### Le cause, monumento per monumento
+
+- **Tempio di Claudio** (29 m): il pendio del Celio del modello, a ovest della piattaforma, saliva fino a coprire quasi del tutto le due file di arcate del lato ovest. Il fondovalle verso il Palatino (via di San Gregorio) nel modello sta a 2,1-2,4 unità, il piede delle arcate a 2,13. Corretto con un ripiano su una linea sua (campo `linea` di `RIPIANI` in `js/base.js`): una striscia larga 6 m lungo la fronte alla quota del piede, poi una scarpata che torna al pendio entro 20 m. Schema, detto nella scheda.
+- **Castra Praetoria rasi** (dal 313, 72 punti, 87 cm): i monconi delle caserme, lunghe fino a 77 m, erano posati sul punto più basso attorno al centro; dove il terreno sale finivano sotto terra. Ogni moncone (e i muri e le camere rasi) si alza di quanto il suolo ai suoi capi ne supera la cima (`suMoncone`, `castraEdificio` in `js/monumenti.js`).
+- **Domus Augustana** (48 cm): il cortile basso fra le arcate di Severo verso il Circo era pieno di terreno. Un piano fermo piccolo.
+- **Basilica Emilia in rovina** (410, 58 punti, 1 cm), **terme di Traiano** (29 punti, 3 cm), **circo Variano** (i carceres fuori dal piano del 4 dicembre), **terme di Tito** (lato ovest), **Ara Pacis**, **piramide Cestia**, **Meta Romuli**, **Balbo**, **orologio di Augusto**, **foro di Traiano**, **Castra** (angolo est), **sepolcro di Sulpicio Massimo**, un pezzo senza nome presso la Regia (800): la maglia del terreno passa di 1-4 cm sopra un pavimento basso fra due vertici. Piani fermi (`FERMI_MONDO` e `FERMI_TAB` in `js/monumenti.js`), con la regola del 28 novembre.
+- **Restano**: l'**Auditorium di Mecenate** (6 m), perché la rampa che scende all'aula seminterrata («si entra in discesa») passa sotto il terreno: per scavarle una trincea servirebbe un terreno più fine di 45 m; il **tempio di Ercole Vincitore** (un punto a 51 cm) e gli **horti Spei Veteris** (4 punti a 8 cm): il piano fermo che li correggeva abbassava anche una via accanto a Portuno e il suolo sotto tre alberi. Il collaudo li conta: da 15-16 monumenti a 3.
+
+### Le case
+
+Dieci case a campione, tre vedute ciascuna: cinque stanno su una quota `RM.h` più alta del terreno disegnato sotto di loro, tre su un pendio vero, due accanto a un piano fermo o a un ripiano. Rimedio unico (`CASA_V`, `aPiede`, `kUv` in `js/citta.js`): la casa non si sposta; i vertici al piede dei muri (y 0, normale orizzontale) scendono fino a 50 cm sotto il punto più basso del terreno disegnato del lotto (7 x 7 punti), anche per le rovine e i cumuli; la trama sopra il piede resta dov'era; sotto la base vecchia lo shader dei muri disegna uno zoccolo di muratura senza intonaco né aperture. Nessun disegno né programma in più. 180 case su 2.407 hanno uno zoccolo: in media 2 m, 17 oltre 5 m, 4 oltre 10 m; la più alta (37 m) è l'insula davanti alla fronte ovest del tempio di Claudio. Il collaudo legge `b.piedeY`, la base disegnata più alta fra le forme della casa (prima confrontava `b.y`, che sta da 0,6 a 1,5 m sopra la base disegnata). Lo zoccolo è uno schema, detto nel piede: le fonti lette non dicono come le case di Roma si adattassero al pendio.
+
+### Fonti non lette
+
+- Nessuna fonte sulle fondazioni delle insulae sui pendi (Packer 1971, gli scavi di Ostia sui terrazzamenti); Colini, *Storia e topografia del Celio*, per il fondovalle davanti al tempio di Claudio.

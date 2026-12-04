@@ -278,7 +278,8 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
   (RM.isolati||[]).forEach(function(b){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; if(b.y==null) return;
     var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=(b.w||1)/2, d=(b.d||1)/2, hs=[];
     [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ var lx=q[0]*w*.95, lz=q[1]*d*.95; hs.push(RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); });
-    var mn=Math.min.apply(null,hs); if(b.y-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((b.y-mn)*U*10)/10); });
+    var mn=Math.min.apply(null,hs), pY=b.piedeY!=null?b.piedeY:b.y;      /* 4 dicembre 2026: b.piedeY è la base disegnata più alta fra le forme della casa, con lo zoccolo (aPiede in js/citta.js); prima si confrontava b.y, che stava da 0,6 a 1,5 m sopra la base vera */
+    if(pY-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((pY-mn)*U*10)/10); });
   /* la base di una porta è il punto più basso del suolo sotto di lei meno 3 m di fondazione (js/mura.js): si controlla che lo sia ancora */
   if(ANNO>=271) (RM.porte||[]).forEach(function(p){ if(p.y==null) return; var piede=p.y+.3, g=RM.hSuolo(p.x,p.z), sotto=g-piede, dis=(p.dislivello||0);
     if(piede-g>.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': base sospesa '+mt(piede-g)+' m',Math.round((piede-g)*U*10)/10);

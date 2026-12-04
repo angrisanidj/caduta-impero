@@ -979,7 +979,10 @@ var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:3, fiume:true, passi:7},  
   {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
   {via:[19,38], anche:14, cammino:true, x0:18, x1:32, z0:12, z1:27, D:2, passi:8},      // fra Venere e Roma, l'arco di Tito e il Colosseo
   {via:5, x0:78, x1:86, z0:19, z1:26, D:2},
-  {via:[14,41], anche:17, x0:-28, x1:-14, z0:2, z1:14, D:1.5, pend:.6, cammino:true, passi:10}];      // il clivo Capitolino (la pendenza resta fino al 60%: il rilievo del modello è accentuato 1,8 volte)
+  {via:[14,41], anche:17, x0:-28, x1:-14, z0:2, z1:14, D:1.5, pend:.6, cammino:true, passi:10},
+  /* 4 dicembre 2026: davanti alla fronte ovest del tempio di Claudio (le due file di archi, js/monumenti.js) il pendio del Celio del modello saliva fino a 29 m sopra il piede degli archi.
+     Una striscia lungo la fronte, larga 6 m, alla quota del piede (2,12: il fondovalle verso il Palatino sta a 2,2-2,4), poi una scarpata che torna al pendio entro 20 m. Schema. */
+  {linea:[[51.69,43.13],[55.74,53.93],[59.79,64.73]], quota:2.12, w:.6, D:2, x0:51, x1:61, z0:42, z1:66, passi:6}];      // il clivo Capitolino (la pendenza resta fino al 60%: il rilievo del modello è accentuato 1,8 volte)
 var PASSI_RIPIANO=6;      // passi per lato di un triangolo della maglia grande (45-64 m): 6, cioè 36 triangoli fini al posto di uno (il peso: tutti i ripiani entro l'1% dei triangoli della scena)
 function ripianiVie(){
   if(!RM.suolo||!RM.suoloTri||!RM.STRADE) return;
@@ -992,7 +995,7 @@ function ripianiVie(){
     BB[tb*4]=Math.min(xa,xb,xc); BB[tb*4+1]=Math.max(xa,xb,xc); BB[tb*4+2]=Math.min(za,zb,zc); BB[tb*4+3]=Math.max(za,zb,zc); }
   RIPIANI.forEach(function(R){ var i, C=[], SCELTI={};      // un ripiano non tocca i triangoli di un altro (i triangoli già presi restano dell'altro)
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
-    var PERC=[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });
+    var PERC=R.linea?[{l:R.linea, w:R.linea.map(function(){ return R.w; })}]:[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });      // R.linea: un ripiano su una linea sua (non una via), a quota fissa R.quota
     if(R.cammino) PERC=[PERC.reduce(function(A2,B2){ var a0=A2.l[A2.l.length-1], b0=B2.l[0], b1=B2.l[B2.l.length-1];      // le vie di un cammino una dopo l'altra (una salita in più vie: il clivo)
       if(Math.hypot(a0[0]-b1[0],a0[1]-b1[1])<Math.hypot(a0[0]-b0[0],a0[1]-b0[1])){ B2={l:B2.l.slice().reverse(), w:B2.w.slice().reverse()}; }
       return {l:A2.l.concat(B2.l.slice(1)), w:A2.w.concat(B2.w.slice(1))}; })];
@@ -1003,7 +1006,7 @@ function ripianiVie(){
           var nx=-uz, nz=ux, hA=hPrima(x+nx*w,z+nz*w), hB=hPrima(x-nx*w,z-nz*w), fA=R.fiume&&RM.distFiume(x+nx*w,z+nz*w)<RM.distFiume(x-nx*w,z-nz*w);
           var hF=fA?hA:hB, hC=fA?hB:hA, cs=Math.abs(hA-hB)/(2*w), gb=0, k5;
           for(k5=1;k5<4;k5++) gb=Math.max(gb,hPrima(x+nx*w*(1-k5/2),z+nz*w*(1-k5/2))-(hA+(hB-hA)*k5/4));      // il dosso fra i due orli (la via sopra un crinale)
-          var tq=R.fiume?hF+.25*Math.max(0,hC-hF):(hA+hB)/2, gq=Math.max(RM.sfuma(.06,.15,cs),R.fiume?0:RM.sfuma(.02,.08,gb));
+          var tq=R.quota!=null?R.quota:R.fiume?hF+.25*Math.max(0,hC-hF):(hA+hB)/2, gq=R.quota!=null?1:Math.max(RM.sfuma(.06,.15,cs),R.fiume?0:RM.sfuma(.02,.08,gb));
           Cv.push({x:x,z:z,ux:ux,uz:uz,w:w,t:tq,g:(x<R.x0||x>R.x1||z<R.z0||z>R.z1)?0:R.cammino?1:gq}); } }      // sul cammino di una salita la rampa c'è per tutto il tratto
       var nv2=Cv.length; if(nv2<3) return;
       function liscia(chi,r,modo){ var o=Cv.map(function(c,j){ var s=0, m=-1e9, q=0, h; for(h=Math.max(0,j-r);h<=Math.min(nv2-1,j+r);h++){ s+=Cv[h][chi]; m=Math.max(m,Cv[h][chi]); q++; } return modo?m:s/q; }); o.forEach(function(v,j){ Cv[j][chi]=v; }); }
@@ -1039,7 +1042,7 @@ function ripianiVie(){
     var N2=Math.max(2,Math.min(Math.ceil(latoMax/.4),R.passi||PASSI_RIPIANO));
     for(t in SCELTI){ t=+t; if(PATCH[t]) continue; var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
       /* i tre lati: sul bordo dell'insieme dei triangoli sostituiti la quota resta quella della maglia grande (i vicini: PlaneGeometry, celle (a,b,d) e (b,c,d)) */
-      var vicini=(t&1)?[t-1,t+2*SG-1,t+1]:[t-2*SG+1,t-1,t+1], fermo=vicini.map(function(q3){ return !SCELTI[q3]; });      // lati u=0, v=0, u+v=1
+      var vicini=(t&1)?[t-1,t+2*SG-1,t+1]:[t-2*SG+1,t-1,t+1], fermo=vicini.map(function(q3){ return !SCELTI[q3] || (PATCH[q3] && PATCH[q3].R!==R); });      // lati u=0, v=0, u+v=1; anche verso un triangolo già preso da un altro ripiano (4 dicembre 2026: se no fra i due restava una fessura)
       /* la maglia fine del triangolo: griglia baricentrica */
       var n2=N2, H=new Float32Array((n2+1)*(n2+2)/2), base=pos.length/3, id=function(a2,b2){ return a2*(n2+1)-a2*(a2-1)/2+b2; };
       var yA=P.getY(A), yB=P.getY(B), yC=P.getY(Cc);
@@ -1055,7 +1058,7 @@ function ripianiVie(){
       for(a2=0;a2<n2;a2++) for(b2=0;b2<n2-a2;b2++){ var p00=base+id(a2,b2), p10=base+id(a2+1,b2), p01=base+id(a2,b2+1);
         if(su) idx.push(p00,p10,p01); else idx.push(p00,p01,p10);
         if(a2+b2<n2-1){ var p11=base+id(a2+1,b2+1); if(su) idx.push(p10,p11,p01); else idx.push(p10,p01,p11); } }
-      PATCH[t]={xs:xs, zs:zs, n:n2, H:H, id:id}; quanti++; } });
+      PATCH[t]={xs:xs, zs:zs, n:n2, H:H, id:id, R:R}; quanti++; } });
   if(!quanti) return;
   /* le normali: dove il ripiano conta, dalla quota della maglia fine (differenze sui vicini); altrove quelle della maglia grande, interpolate (nessuno scalino di luce sul bordo) */
   var NP=pos.length/3, NN=new Float32Array(NP*3), Fa=new Float32Array(NP*3), j3;

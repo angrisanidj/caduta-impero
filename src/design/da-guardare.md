@@ -640,6 +640,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: una via che pende di traverso o fa un gradino; terra sopra il lastricato; un orlo della via in aria; una casa della riva sospesa.
 - **Da sapere**: il taglio nel colle è una scarpata chiara con righe scure a celle (riserva 493); l'ultimo tratto del clivo Capitolino è molto più ripido del vero (1:8 secondo la fonte) e lì il nastro sta fino a 2 m sopra il terreno (491); i gradini restano 17, più dei 12 di prima (490).
 
+## 67. Il terreno sotto monumenti e case (4 dicembre)
+
+- **Che cosa è stato fatto**: (1) le case sui pendii non hanno più il piede in aria: senza spostarle, i loro muri (e quelli delle rovine e dei cumuli) scendono fino al terreno con uno zoccolo di muratura senza intonaco (`js/citta.js`; schema, detto nel piede); 180 case su 2.407 lo hanno, in media 2 m. (2) Davanti alla fronte ovest del tempio di Claudio il terreno non copre più le due file di arcate: una striscia piana al loro piede, poi una scarpata (`js/base.js`, schema detto nella scheda). (3) I monconi dei Castra rasi non finiscono sotto terra sul pendio. (4) Il cortile basso della Domus Augustana verso il Circo non è più pieno di terra. (5) Piccoli piani fermi dove il terreno usciva di pochi centimetri sopra un pavimento (basilica Emilia in rovina, terme di Traiano e di Tito, circo Variano, Ara Pacis, piramide, Meta Romuli, Balbo e altri).
+- **I numeri** (collaudo, sei anni): terreno sopra un monumento da 15-16 a 3 (Auditorium di Mecenate, Ercole Vincitore, horti Spei Veteris: riserva 500); case col piede sospeso da 222-237 a 0; nessuna classe peggiorata. Disegni e programmi uguali; triangoli uguali dal 550 in poi, mezzo per cento in meno fra il 235 e il 410.
+- **Dove guardare**: le case sui pendii del Campidoglio presso il Tabularium, di Santa Sabina sull'Aventino, delle terme di Costantino sul Quirinale, dal lato basso (300 e 800); la fronte ovest del tempio di Claudio da nord-ovest e da ovest; i Castra nel 410 e nell'800. Foglio `src/prove/suolo-4dic/foglio.png`.
+- **Che cosa sarebbe un difetto**: una casa che galleggia; uno zoccolo che si vede dove non dovrebbe (in piano), o con le finestre stirate; una trama delle facciate che salta; una buca nel terreno attorno a un monumento.
+- **Da sapere**: l'insula davanti al tempio di Claudio ha uno zoccolo di 37 m (riserva 496); la metà sud della fronte del tempio resta nascosta da ovest dalla scarpata (497); gli zoccoli alti sono muri lisci (498); i cumuli scendono a lingua sul pendio (499).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
