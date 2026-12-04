@@ -33,7 +33,7 @@ var REGIONI=[
   luoghi:'Il catalogo nomina anche il «caput Africae» e la «Mica Aurea»: della seconda le pagine lette non dicono dove fosse.'},
  {n:'III', it:'Iside e Serapide', la:'Isis et Serapis', cat:[2757,60,18,80,65,16], cur:{1:160,2:17},
   cosa:'La valle del Colosseo e l\'Oppio. Confinava con la regione II, con le mura serviane e con il clivo Suburano, dalla porta Esquilina fino alla Meta Sudans.',
-  mon:['*colosseo','*ludusmagnus','*tito','*traiano'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
+  mon:['*colosseo','colosseocima','*ludusmagnus','*tito','*traiano'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
  {n:'IV', it:'Tempio della Pace', la:'Templum Pacis', cat:[2757,88,18,65,71,15], cur:{3:75,4:78},
   cosa:'La via Sacra dall\'inizio all\'atrio di Vesta, la Suburra e il Cispio, con la parte nord del Foro. Confinava con le mura serviane, con il vico Patricio e con il passaggio fra il foro di Nerva e quello di Vespasiano.',
   mon:['*colosso','*metasudans','*metasudansvasca','*venere','*massenzio','colossocostantino','*emilia','*emiliarovina','*antonino','pace','arcotito','cosma','santamarianova','mariamaggiore'], bordo:['casenerva','esquilino','arcocostantino','foronerva'],
@@ -63,7 +63,7 @@ var REGIONI=[
   mon:['*palatino','*settizodio','*magnamater','*tiberiana','domusflavia','domusaugustana','*apollopalatino'], bordo:['arcocostantino'], ancore:[[15,42],[25,35],[5,49],[20,49],[10,35]]},      // il Settizodio è nel catalogo della X («Septizonium divi Severi»)
  {n:'XI', it:'Circo Massimo', la:'Circus Maximus', cat:[2500,88,16,15,20,16], cur:{0:2600,1:89},
   cosa:'Molto irregolare: il Circo Massimo e il terreno fra il Tevere e le regioni IX, VIII, X, XII e XIII, col Foro Boario.',
-  mon:['circo','obelisco357','obeliscoflaminio','fiaccola357','fangocirco','vaschecirco','*foroboario','ercolevincitore','portuno','giano','cloaca'], bordo:['argentari'], ancore:[[-22,56],[22,86]],      // 27 novembre 2026: i pezzi del Foro Boario; l'arco degli Argentari, al Velabro, sul confine con la VIII
+  mon:['circo','pulvinar','pulvinarrovina','obelisco357','obeliscoflaminio','fiaccola357','fangocirco','vaschecirco','*foroboario','ercolevincitore','portuno','giano','cloaca'], bordo:['argentari'], ancore:[[-22,56],[22,86]],      // 27 novembre 2026: i pezzi del Foro Boario; l'arco degli Argentari, al Velabro, sul confine con la VIII
   nota:'Il catalogo nomina qui un «arcum divi Constantini»; l\'arco del modello sta dove si incontrano le regioni I, II, III, IV e X: le pagine lette non sciolgono la cosa.'},
  {n:'XII', it:'Piscina Pubblica', la:'Piscina Publica', cat:[2487,113,27,63,80,25], cur:{4:81},
   cosa:'La parte est dell\'Aventino. Confinava con la via Appia, con la regione I, con le mura aureliane e con due vicoli, quello della porta Raudusculana e quello della Piscina Pubblica. Il nome è quello di un antico quartiere con una grande vasca pubblica.',

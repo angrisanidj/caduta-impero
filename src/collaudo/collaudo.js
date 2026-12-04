@@ -22,7 +22,7 @@ function elencaMonumenti(){ var perG=new Map(); (RM.MONUMENTI||[]).forEach(funct
   NOMI=(RM.MONUMENTI||[]).filter(function(o){ return o.x!=null && o.nome; });
   MON=[]; RM.scene.children.forEach(function(g){ if(g.userData.gruppo!=='monumenti' || g.isInstancedMesh || !g.isMesh) return; var o=perG.get(g);
     var cen=null; if(!o){ var bb=new THREE.Box3().setFromObject(g); cen=bb.isEmpty()?g.position:bb.getCenter(new THREE.Vector3()); }
-    MON.push({g:g, o:o||null, id:o?o.id:'senza nome a ('+mt(cen.x)+', '+mt(cen.z)+'), '+luogo(cen.x,cen.z), nome:o?o.nome:null, i:MON.length}); });
+    MON.push({g:g, o:o||null, mon:g.userData.mon||(o?o.id:null), come:g.userData.come||null, id:o?o.id:(g.userData.mon?g.userData.mon+', ':'')+'senza nome a ('+mt(cen.x)+', '+mt(cen.z)+'), '+luogo(cen.x,cen.z), nome:o?o.nome:null, i:MON.length}); });
   NOMI=(RM.MONUMENTI||[]).filter(function(o){ return o.x!=null && o.nome; }); }
 function luogo(x,z){ var b=null, d=1e9; NOMI.forEach(function(o){ var q=Math.hypot(o.x-x,o.z-z)-(o.raggio||0)*.5; if(q<d){ d=q; b=o; } }); return b?b.nome+(d>3?' ('+Math.round(Math.max(0,d)*U)+' m)':''):'?'; }
 
@@ -332,8 +332,8 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
   /* due monumenti si compenetrano in una cella se le loro fasce di quota si sovrappongono per più di 1 m (un edificio su una piattaforma non conta) */
   Object.keys(CEL).forEach(function(k){ var L=CEL[k]; for(var a=0;a<L.length;a++) for(var b=a+1;b<L.length;b++){ var ra=IMP[L[a]][k], rb=IMP[L[b]][k]; if(Math.min(ra[1],rb[1])-Math.max(ra[0],rb[0])<.1) continue;
       var q=Math.min(L[a],L[b])+'+'+Math.max(L[a],L[b]); var p=k.split(','); (coppie[q]||(coppie[q]={n:0,x:p[0]/2,z:p[1]/2})).n++; } });
-  var C=classe('coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²');
-  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
+  var C=classe('coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)');
+  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
   K['ingombri.monumenti']=chiudi(C,0);
   /* case dentro monumenti, sulle vie, nell'acqua, attraverso le mura */
   var C2=classe('case (isolati presenti) col centro dentro l\'impronta di un monumento, sopra una via, nell\'acqua o tagliate dalle mura');

@@ -116,18 +116,55 @@ function porticoDritto(B,L,prof,h,muro,o){
       B.fc=id2?id2+q+1:0; B.scatola(xb-xa,ht,t,(xa+xb)/2,a+hc,-prof,P.marmo).quad([xa,yo,-prof/2],[xb,yo,-prof/2],[xb,yl,-prof-r*1.4],[xa,yl,-prof-r*1.4],P.coppi); } }
   B.fc=0;
 }
-function circo(B,L,W,h,spina){                           // circo o stadio: gradinate, fornici, pista
-  var pr=function(w){ return RM.stadio(L-(W-w),w,26,14); }, est=pr(W), cima=pr(W-1.3), pista=pr(W*.62);
+/* Il Circo Massimo (4 dicembre 2026, rifatto sulla voce Circus Maximus di Platner e Ashby, riletta: frasi in coda a src/testi/topografia-fonti.md, «Circhi, stadi, anfiteatri,
+   uno per uno»). Prima: muro esterno pieno di travertino con due file di fornici dipinti, i dodici carceres dipinti sulla faccia esterna, gradinate su tutto il giro, anche
+   davanti ai carceres. Ora: «The exterior had three stories with arches and engaged columns, like the Colosseum, but all covered with marble»: tre ordini di arcate aperte
+   (campata(), come al Colosseo) con le semicolonne, di marmo, e l'ambulacro dietro; «The cavea was divided into three bands or zones of seats, separated by corridors»: tre fasce
+   con due corridoi; a ovest i carceres, «twelve in number», con «the box of the magistrate» sopra il mezzo e «At each end of the carceres were towers and battlements suggesting
+   a walled town» (oppidum). Misure (lunghezza 600-621 m, arena larga 75-87, spina 344, cavea larga 27) come prima. SCHEMA, detto nella scheda: l'altezza (25 m) e quella dei
+   tre ordini, larghezza e numero delle arcate (passo di 6,6 m, come al Colosseo; sui telefoni 13,2 m e senza semicolonne), forma e altezza delle torri e del palco, la quota
+   dei corridoi, le porte sulla faccia esterna dei carceres. Le aggiunte di Traiano sopra le strade sui due lati («the extreme width thus secured on the Palatine side was
+   about 80 metres») e le botteghe sotto le arcate (l'incendio del 64 «broke out in the tabernae on the Palatine side») non sono disegnate. */
+function circo(B,L,W,h,spina){                           // solo il Circo Massimo chiama circo()
+  var pr=function(w){ return RM.stadio(L-(W-w),w,3,14); }, est=pr(W), cima=pr(W-1.3), pista=pr(W*.62);      // i rettilinei in tre tratti (prima 26: sono strisce diritte, e le circa venti strisce della facciata e della cavea costavano duemila triangoli)
   var asse=pista.map(function(p){ return [Math.max(-L/2+4,Math.min(L/2-W/2,p[0])),0]; });
-  B.striscia(est,0,est,h,P.travertino).striscia(est,h,cima,h,P.travertino).striscia(cima,h,cima,h-.3,P.travertino)
-   .striscia(cima,h-.3,pista,.45,P.tufo).striscia(pista,.45,pista,.12,P.travertino).striscia(pista,.12,asse,.12,P.arena);
-  B.fornici(est,.15,h*.36,.5,1,false).fornici(est,h*.56,h*.28,.4,1,false).aperture(-L/2,-W/2+1,-L/2,W/2-1,12,.15,h*.4);
+  var XT=-L/2+2.66, XC=XT-.26, k, q;                                                       // XT: la fronte dei carceres e delle torri (il capo dell'arena); XC: dentro le torri
+  function taglia(p){ return p.map(function(a){ return [Math.max(a[0],XC),a[1]]; }); }      // il profilo, usato aperto (senza la testata dei carceres), coi capi spinti dentro le torri; stesso numero di punti per tutti i profili
+  function lungo(p,passo){ var Lt=[], tot=0, i; for(i=0;i<p.length-1;i++){ Lt.push(Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])); tot+=Lt[i]; }
+    var n=Math.max(2,Math.round(tot/passo)), o=[], j=0, acc=0; for(i=0;i<=n;i++){ var s=tot*i/n; while(j<Lt.length-1 && acc+Lt[j]<s){ acc+=Lt[j]; j++; } var f=Math.min(1,(s-acc)/(Lt[j]||1)); o.push([p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f]); } return o; }
+  var eF=taglia(est), amb=taglia(pr(W-1)), cim=taglia(cima), pis=taglia(pista), fac=taglia(pr(W+.14));
+  var PIANI=[[0,.78,.56],[.78,1.56,.52],[1.56,2.34,.48]], yA=2.34, leggero=!!RM.piccolo, fit=lungo(eF,leggero?1.65:1.15);      // passo delle arcate di 11,5 m (schema: la fonte non lo dà; 6,6 m come al Colosseo costavano troppi triangoli); sui telefoni archi più radi, solo la fronte e niente cornici esterne (il tetto di triangoli del gradino «telefono»)
+  /* la facciata: tre ordini di arcate aperte, di marmo, con l'ambulacro dietro; in cima una fascia piena fino alla terrazza */
+  for(k=0;k<fit.length-1;k++){ if(fit[k][0]<XT-.05||fit[k+1][0]<XT-.05) continue;
+    PIANI.forEach(function(o){ campata(B,fit[k],fit[k+1],o[0],o[1],leggero?.84:.62,o[2],.24,P.marmo,true,4,leggero); }); }
+  if(!leggero) fit.forEach(function(p,i){ if(i===0||i===fit.length-1||p[0]<XT) return; var a=fit[i-1], b=fit[i+1], ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);      // le semicolonne fra gli archi
+    PIANI.forEach(function(o){ var hh=o[1]-o[0]-.1; B.dentro(p[0],o[0],p[1],ang,function(B){ B.quad([-.045,0,.03],[.045,0,.03],[.045,hh,.03],[-.045,hh,.03],P.marmo); }); }); });      // una faccia sola, 3 cm davanti al muro: da lontano è la semicolonna, e costa la metà
+  PIANI.forEach(function(o){ B.striscia(eF,o[1],amb,o[1],P.marmo,false); if(!leggero) B.striscia(fac,o[1]-.07,fac,o[1],P.marmo,false).striscia(eF,o[1]-.07,fac,o[1]-.07,P.marmo,false); });      // i piani dell'ambulacro e le cornici
+  B.striscia(amb,0,amb,h,P.marmo,false).striscia(eF,yA,eF,h,P.marmo,false).striscia(eF,h,cim,h,P.travertino,false).striscia(cim,h,cim,h-.3,P.travertino,false);      // il muro di fondo dell'ambulacro, la fascia in cima, la terrazza
+  /* la cavea: tre fasce di sedili divise da due corridoi (la quota dei corridoi è schema); la fascia bassa di marmo (Ovidio, letto da Platner: «faced with marble on the inside») */
+  var y0=.45, y3=h-.3, wP=W*.62, wC=W-1.3, F=[[wP,y0],[wP+(wC-wP)*.33,0],[wP+(wC-wP)*.66,0]], pp, pc;
+  function yy(w){ return y0+(y3-y0)*(w-wP)/(wC-wP); }
+  pp=taglia(pr(F[1][0])); B.striscia(pis,y0,pp,yy(F[1][0]),P.marmo,false);
+  pc=taglia(pr(F[1][0]+.25)); B.striscia(pp,yy(F[1][0]),pc,yy(F[1][0]),P.travertino,false).striscia(pc,yy(F[1][0]),pc,yy(F[1][0])+.12,P.travertino,false);
+  pp=taglia(pr(F[2][0])); B.striscia(pc,yy(F[1][0])+.12,pp,yy(F[2][0]),P.tufo,false);
+  pc=taglia(pr(F[2][0]+.25)); B.striscia(pp,yy(F[2][0]),pc,yy(F[2][0]),P.travertino,false).striscia(pc,yy(F[2][0]),pc,yy(F[2][0])+.12,P.travertino,false);
+  B.striscia(pc,yy(F[2][0])+.12,cim,y3,P.tufo,false);
+  B.striscia(pis,.45,pis,.12,P.travertino,false).striscia(pista,.12,asse,.12,P.arena);      // il podio attorno all'arena e la pista
+  /* i carceres: dodici stalli verso l'arena, il palco del magistrato sopra il mezzo, le torri merlate ai due capi */
+  var xc=(-L/2+XT)/2, dc=XT+L/2, hc=1.3, zt=(W/2+W*.31)/2, wt=W/2-W*.31;
+  B.scatola(dc,hc,W*.62,xc,0,0,P.marmo).aperture(XT,W*.31-.25,XT,-W*.31+.25,12,.12,.78,.5);      // il corpo dei carceres e i dodici stalli, aperti verso l'arena
+  for(q=0;q<17;q++) B.scatola(.14,.12,.14,XT-.07,hc,-W*.31+.25+q*(W*.62-.5)/16,P.marmo);      // i merli sulla fronte
+  B.scatola(1,.55,1,XT-.5,hc,0,P.marmo).scatola(1.06,.06,1.06,XT-.5,hc+.55,0,P.marmo).vano(XT+.005,hc+.05,0,0,-1,.6,.42,true).colonne(XT-.06,-.45,XT-.06,.45,2,.5,.035,hc);      // il palco del magistrato
+  [-1,1].forEach(function(s){ B.scatola(dc,2.9,wt,xc,0,s*zt,P.marmo).vano(XT+.005,1.6,s*zt,0,-1,.5,.6).vano(-L/2-.005,1.6,s*zt,0,1,.5,.6);      // le torri (oppida)
+    for(q=0;q<4;q++){ B.scatola(.16,.16,.16,XT-.08,2.9,s*zt-wt/2+.12+q*(wt-.24)/3,P.marmo).scatola(.16,.16,.16,-L/2+.08,2.9,s*zt-wt/2+.12+q*(wt-.24)/3,P.marmo); } });
+  [-.9,0,.9].forEach(function(z){ B.vano(-L/2-.005,0,z,0,1,z?.5:.8,z?.7:1); });      // le porte sulla faccia esterna (schema)
   if(spina){
     B.scatola(L*.56,.4,.8,-1,.12,0,P.travertino);      // la spina; l'obelisco di Augusto che stava nel mezzo (oggi in piazza del Popolo) è una voce a sé dal 27 novembre 2026 (obeliscoflaminio)
-    [-1,1].forEach(function(s2){ B.colonne(-1+s2*L*.12-.4,0,-1+s2*L*.12+.4,0,2,.9,.05,.52).scatola(1,.08,.2,-1+s2*L*.12,1.42,0,P.marmo);      // i contagiri (le uova e i delfini)
+    [-1,1].forEach(function(s2){ B.colonne(-1+s2*L*.12-.4,0,-1+s2*L*.12+.4,0,2,.9,.05,.52).scatola(1,.08,.2,-1+s2*L*.12,1.42,0,P.marmo);      // i contagiri: Agrippa «placed on the spina seven dolphins», e le «ova, or sets of seven large eggs» (Platner e Ashby); la forma è schema
       var cx=-1+s2*L*.2, e1=RM.ellisse(.5,.5,10).map(function(p){ return [cx+p[0],p[1]]; }), e2=RM.ellisse(.45,.45,10).map(function(p){ return [cx+p[0],p[1]]; });
-      B.striscia(e1,.52,e1,.64,P.marmo).striscia(e1,.64,e2,.64,P.marmo).striscia(e2,.64,e2,.56,P.marmo).cilindro(.45,.04,cx,.52,0,P.marmo,null,10); });      // le vasche (29 novembre 2026): orlo e fondo di marmo; l'acqua è una voce a sé, vaschecirco, perché dal 537 sono asciutte
-    [-1,1].forEach(function(s){ for(var k=0;k<3;k++) B.cono(.16,.8,-1+s*(L*.28+.6),.12,(k-1)*.36,P.oro,8); });
+      B.striscia(e1,.52,e1,.64,P.marmo).striscia(e1,.64,e2,.64,P.marmo).striscia(e2,.64,e2,.56,P.marmo).cilindro(.45,.04,cx,.52,0,P.marmo,null,10); });
+    for(k=0;k<7;k++) B.geo(new THREE.TorusGeometry(.032,.011,3,5,Math.PI).translate(-1+L*.12-.39+k*.13,1.5,0),P.bronzo);      // i sette delfini sulla sbarra a est (Smith, «Circus»: «two similar columns… sustaining seven dolphins»; Platner e Ashby: Agrippa «placed on the spina seven dolphins»): curvi come nel salto, circa 80 cm; forma, misura e materiale sono schema      // le vasche (29 novembre 2026): orlo e fondo di marmo; l'acqua è una voce a sé, vaschecirco, perché dal 537 sono asciutte
+    [-1,1].forEach(function(s){ for(var k=0;k<3;k++) B.cono(.16,.8,-1+s*(L*.28+.6),.12,(k-1)*.36,P.oro,8); });      // le mete: «at each end the metae or goals, three cones of gilt bronze» (Platner e Ashby, da Cassiodoro, Variae III 51)
     /* Il pulvinar (4 dicembre 2026; l'utente: «Cosa è questa casa sul Circo Massimo?». Prima era una scatola di 40 x 16 m col tetto di coppi in piedi sul muro esterno, senza fonte).
        Fonti lette (in coda a src/testi/topografia-fonti.md, «Il pulvinar del Circo Massimo»): Augusto «pulvinar ad circum maximum … feci» (Res Gestae 19); «a sort of box on the Palatine
        side of the circus from which the imperial family could view the games» (Platner e Ashby, Circus Maximus); Claudio non doveva sedervi perché «expositus enim in fronte prima
@@ -135,12 +172,23 @@ function circo(B,L,W,h,spina){                           // circo o stadio: grad
        (RIC II 571, guardato su Wikimedia Commons): sopra la gradinata del lato lontano un edificio a colonne col frontone; che sia il pulvinar è una lettura nostra. Posto lungo il lato
        (40 m a ovest del centro, quello di prima), misure, quattro colonne e tetto di marmo sono uno schema, detto nella scheda. Sta dentro il profilo della gradinata, che sale da
        z -4,34 (quota 0,45) a z -6,35 (quota 2,2): il podio esce dalle prime file, la cella e il tetto affondano dietro nella gradinata e il colmo resta sotto la cima del muro esterno (2,5).
-       Segue lo stato del circo. Solo il Circo Massimo chiama circo() con la spina: nessun altro circo del modello ha il pulvinar. */
-    B.scatola(1.62,.6,1.7,-4,.3,-5.27,P.marmo);      // il podio, fra z -4,42 e -6,12, dalla quota 0,3 alla 0,9 (la gradinata lì sta fra 0,52 e 2,0)
+       4 dicembre 2026, sera: è un pezzo a sé (voci pulvinar e pulvinarrovina, più sotto), con la sua storia: prima seguiva lo stato del circo e nell'800 aveva ancora il tetto. */
+  }
+}
+/* Il pulvinar, intero o in rovina (4 dicembre 2026, sera; nelle coordinate del Circo Massimo). Nessuna fonte letta dice quando cadde: nel modello resta in piedi, chiuso, dopo
+   le ultime corse (550) e perde tetto, trabeazione, cella e due colonne su quattro verso il 600 (anno scelto, detto nella scheda del circo); i pezzi restano sul podio. */
+function pulvinar(B,rotto){
+  B.scatola(1.62,.6,1.7,-4,.3,-5.27,P.marmo);      // il podio, fra z -4,42 e -6,12, dalla quota 0,3 alla 0,9 (la gradinata lì sta fra 0,52 e 2,0)
+  if(!rotto){
     B.scatola(1.5,1.1,1.33,-4,.85,-5.435,P.marmo);      // la cella, chiusa, fra z -4,77 e -6,10: la gradinata dentro resta coperta
     B.colonne(-4.66,-4.52,-3.34,-4.52,4,1.02,.065,.9);      // quattro colonne di 10 m verso la pista, sul podio
     B.scatola(1.62,.12,1.74,-4,1.9,-5.25,P.marmo).falde(1.74,.3,1.7,-4,2.02,-5.25,P.marmo,PI/2,P.marmo);      // la trabeazione; il tetto col frontone verso la pista, colmo a 2,32
-  }
+    return; }
+  B.colonne(-4.66,-4.52,-4.22,-4.52,2,1.02,.065,.9).scatola(.62,.12,.2,-4.44,1.92,-4.52,P.marmo);      // due colonne in piedi con un pezzo d'architrave
+  B.cilindro(.065,.32,-3.78,.88,-4.52,P.marmo,.06,8);      // il moncone della terza
+  B.geo(new THREE.CylinderGeometry(.065,.06,.95,8).rotateX(Math.PI/2).translate(-3.42,.96,-5.15),P.marmo);      // la quarta, a terra sul podio
+  B.scatola(1.5,.42,.12,-4,.85,-6.04,P.marmo).scatola(.12,.28,1.1,-4.69,.85,-5.45,P.marmo);      // i resti della cella: il muro di fondo e un fianco, bassi
+  B.scatola(.55,.12,.22,-3.95,.88,-5.7,P.marmo,.4).scatola(.4,.1,.3,-3.5,.87,-4.75,P.marmo,-.3);      // pezzi della trabeazione e del frontone sul podio, un poco affondati nelle macerie
 }
 function teatro(B,r,h,tre){                              // cavea a semicerchio verso +z, scena a -z; tre: un terzo ordine di arcate in facciata
   var est=RM.ellisse(r,r,22,0,PI), int=RM.ellisse(r*.9,r*.9,22,0,PI), orc=RM.ellisse(r*.3,r*.3,22,0,PI), cen=orc.map(function(){ return [0,0]; });
@@ -988,14 +1036,14 @@ function muroForato(B,w,h,p,fornici,col,y){
   return B;
 }
 /* una campata d'arcata lungo un muro curvo, fra due punti del profilo: i due piedritti, l'arco, l'intradosso profondo t verso l'interno */
-function campata(B,P0,P1,y0,y1,aw,ah,t,col,perp){                 // perp (27 novembre 2026): l'intradosso va perpendicolare al muro, non verso il centro (lati diritti dello stadio)
-  var dx=P1[0]-P0[0], dz=P1[1]-P0[1], L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, mx=(P0[0]+P1[0])/2, mz=(P0[1]+P1[1])/2, m=Math.hypot(mx,mz)||1, nx=mx/m, nz=mz/m, a=aw/2, hs=ah-a, N=6, k, sl=L/2-a;
+function campata(B,P0,P1,y0,y1,aw,ah,t,col,perp,nn,piatto){                 // perp (27 novembre 2026): l'intradosso va perpendicolare al muro, non verso il centro (lati diritti dello stadio)      // nn (4 dicembre 2026): i tratti dell'arco, 6 se manca (il Circo Massimo, lungo 1,2 km di facciata, ne usa meno)      // piatto (4 dicembre 2026): senza spalle né intradosso, solo la fronte (il Circo Massimo sui telefoni)
+  var dx=P1[0]-P0[0], dz=P1[1]-P0[1], L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, mx=(P0[0]+P1[0])/2, mz=(P0[1]+P1[1])/2, m=Math.hypot(mx,mz)||1, nx=mx/m, nz=mz/m, a=aw/2, hs=ah-a, N=nn||6, k, sl=L/2-a;
   if(perp){ nx=uz; nz=-ux; if(nx*mx+nz*mz<0){ nx=-nx; nz=-nz; } }
   function pt(q,yy,d){ return [P0[0]+ux*q-nx*d,yy,P0[1]+uz*q-nz*d]; }
   B.quad(pt(0,y0,0),pt(sl,y0,0),pt(sl,y1,0),pt(0,y1,0),col).quad(pt(L-sl,y0,0),pt(L,y0,0),pt(L,y1,0),pt(L-sl,y1,0),col);
-  B.quad(pt(sl,y0,0),pt(sl,y0,t),pt(sl,y0+hs,t),pt(sl,y0+hs,0),col).quad(pt(L-sl,y0,t),pt(L-sl,y0,0),pt(L-sl,y0+hs,0),pt(L-sl,y0+hs,t),col);
+  if(!piatto) B.quad(pt(sl,y0,0),pt(sl,y0,t),pt(sl,y0+hs,t),pt(sl,y0+hs,0),col).quad(pt(L-sl,y0,t),pt(L-sl,y0,0),pt(L-sl,y0+hs,0),pt(L-sl,y0+hs,t),col);
   for(k=0;k<N;k++){ var t0=Math.PI*(1-k/N), t1=Math.PI*(1-(k+1)/N), q0=L/2+a*Math.cos(t0), q1=L/2+a*Math.cos(t1), h0=y0+hs+a*Math.sin(t0), h1=y0+hs+a*Math.sin(t1);
-    B.quad(pt(q0,h0,0),pt(q1,h1,0),pt(q1,y1,0),pt(q0,y1,0),col).quad(pt(q0,h0,0),pt(q0,h0,t),pt(q1,h1,t),pt(q1,h1,0),col); }
+    B.quad(pt(q0,h0,0),pt(q1,h1,0),pt(q1,y1,0),pt(q0,y1,0),col); if(!piatto) B.quad(pt(q0,h0,0),pt(q0,h0,t),pt(q1,h1,t),pt(q1,h1,0),col); }
 }
 /* un disco in piedi (scudo, tondo a rilievo), la faccia verso +z locale */
 function disco(B,r,sp,x,y,z,ry,col){ return B.dentro(x,y,z,ry||0,function(B){ B.geo(new THREE.CylinderGeometry(r,r,sp,12).rotateX(Math.PI/2),col); }); }
@@ -1143,7 +1191,7 @@ var M=[
       if(q%2) disco(B,.12,.03,mx*1.004,4.2,mz*1.004,am,P.bronzo);                                                                                                           // gli scudi di bronzo, dove non c'è la finestra
       [1.4,2.6].forEach(function(y){ B.scatola(.07,.2,.05,mx*.985,y,mz*.985,P.marmo,am).scatola(.045,.05,.045,mx*.985,y+.2,mz*.985,P.marmo,am); });                        // una statua in ogni arco del secondo e del terzo ordine
       (ricco?[.25,.5,.75]:[.5]).forEach(function(f){ var x=p[0]+(d[0]-p[0])*f, z=p[1]+(d[1]-p[1])*f;
-        if(ricco) B.scatola(.05,.08,.07,x*1.006,4.5,z*1.006,P.travertino,am); B.scatola(.035,.85,.035,x*.999,4.58,z*.999,P.tronco,am); }); });                              // le mensole e le antenne del velario: tre per riquadro, duecentoquaranta in tutto
+        if(ricco) B.scatola(.05,.08,.07,x*1.006,4.5,z*1.006,P.travertino,am); }); });                              // le mensole del velario: tre per riquadro, duecentoquaranta in tutto; le antenne di legno stanno con la cima (colosseocima), perché di legno: se ne vanno con lei
     /* l'ambulacro dietro le arcate: i piani, e il secondo anello, che oggi fa da facciata sul lato sud dove l'anello esterno è caduto */
     var w=RM.ellisse(8.7,7.2,n), wc=RM.ellisse(8.74,7.24,n);
     [1.3,2.5,3.72].forEach(function(y){ B.striscia(e,y,w,y,P.travertino); });
@@ -1156,10 +1204,23 @@ var M=[
     gradinata(4.62,6.1,.52,1.75,10,P.marmo);                                                                                                                                 // maenianum primum
     B.striscia(an(6.1),1.75,an(6.1),2.05,P.travertino); gradinata(6.1,7.5,2.05,3.35,8,P.travertino);                                                                         // il muro di cintura e il maenianum secundum
     B.striscia(an(7.5),3.35,an(7.5),3.75,P.travertino).striscia(an(7.5),3.75,i.filter(function(q,z){ return z%2===0; }),3.75,P.travertino);                                   // il muro e il ripiano del colonnato
-    gradinata(7.75,8.4,3.78,4.2,3,P.tronco);                                                                                                                                 // maenianum summum in ligneis: i sedili di legno
-    RM.ellisse(7.62,6.02,n).forEach(function(p){ B.cilindro(.045,.82,p[0],3.75,p[1],P.granito,.04,5); });                                                                     // il colonnato in cima
-    B.striscia(RM.ellisse(7.56,5.96,n),4.57,i,4.8,P.coppi).striscia(RM.ellisse(7.56,5.96,n),4.5,RM.ellisse(7.56,5.96,n),4.57,P.travertino);                                   // il suo tetto (di tegole: ipotesi)
+    /* i sedili di legno, il colonnato in cima e il suo tetto sono dal 4 dicembre 2026 una voce a sé, colosseocima (più sotto), con la sua storia */
     B.scatola(.7,.5,.7,-11.7,0,-4.65,P.marmo);                                                                   // il basamento del Colosso: «7 metres square, of brick-faced concrete, and was originally covered with marble» (Platner e Ashby, Colossus Neronis); resta fino al 1936
+ }},
+ /* La cima del Colosseo (4 dicembre 2026, sera; l'utente aveva visto nell'800 il colonnato in cima col tetto rosso). Platner e Ashby, Amphitheatrum Flavium (riletta):
+    «On this wall was a Corinthian colonnade, which together with the outer wall, supported a flat roof. The columns were of cipollino and granite»; dietro, sotto il tetto,
+    «the maenianum summum in ligneis, which contained wooden seats for women»; «On the roof was standing room for the pullati»; nota 10: nelle ricostruzioni di Taylor e
+    Cresy, Canina e Von Gerkan il tetto del portico «reached to the summit of the outer wall». Prima il tetto era una falda di tegole rosse (ipotesi), e restava fino all'852.
+    Ora è piano, all'altezza della cima del muro esterno, del colore della pietra (di che cosa fosse fatto la fonte non lo dice: schema). Nessuna fonte letta dice quando
+    sparirono legno, tetto e colonne: nel modello, finiti gli spettacoli (523), sono la prima cosa che si porta via; dal 600 non ci sono più (anno scelto, detto nella scheda). */
+ {id:'colosseocima', x:57,z:26, ry:-.3, come:'colosseo', fa:function(B){
+    var n=80, i=RM.ellisse(8.5,6.9,n), ra=RM.ellisse(7.56,5.96,n), j;
+    function an(rx){ return RM.ellisse(rx,rx-1.6,40); }
+    for(j=0;j<3;j++){ var r0=7.75+.65*j/3, r1=7.75+.65*(j+1)/3, ya=3.78+.42*j/3, yb=3.78+.42*(j+1)/3; B.striscia(an(r0),ya,an(r0),yb,P.tronco).striscia(an(r0),yb,an(r1),yb,P.tronco); }      // maenianum summum in ligneis: i sedili di legno
+    RM.ellisse(7.62,6.02,n).forEach(function(p,k){ B.cilindro(.045,.82,p[0],3.75,p[1],k%3?P.granito:P.marmo,.04,5); });      // il colonnato in cima, di granito e cipollino (qui un marmo chiaro, una colonna su tre: la proporzione è schema)
+    B.striscia(ra,4.57,ra,4.8,P.travertino).striscia(ra,4.8,i,4.8,P.travertino);      // l'architrave e il tetto piano, alla quota della cima del muro esterno
+    var e=RM.ellisse(9.4,7.8,n); e.forEach(function(p,q){ var d=e[(q+1)%n], am=Math.atan2((p[0]+d[0])/2,(p[1]+d[1])/2);
+      (RM.piccolo?[.5]:[.25,.5,.75]).forEach(function(f){ var x=p[0]+(d[0]-p[0])*f, z=p[1]+(d[1]-p[1])*f; B.scatola(.035,.85,.035,x*1.006,4.58,z*1.006,P.tronco,am); }); });      // le antenne di legno del velario (Platner e Ashby: «sockets for the masts»), ritte sulle mensole davanti all'attico (prima, già in HEAD, stavano dentro lo spessore del muro): spariscono con la cima
  }},
  /* Il Colosso: statua di bronzo di circa 35 m, sul basamento reale (OpenStreetMap, way 709011412). La figura è indicativa: stante, corona di raggi, timone nella destra e globo
     nella sinistra come sulle monete; da che parte guardasse non si sa. */
@@ -1270,6 +1331,8 @@ var M=[
  /* L'acqua delle vasche sulla spina (29 novembre 2026): «basins of water on the spina» (Platner e Ashby, Circus Maximus). Prima stava nella maglia del circo e restava anche dopo
     il 537; ora è un pezzo con la sua storia (js/dati.js): c'è finché arrivano gli acquedotti, come la Meta Sudans, poi le vasche restano asciutte. Numero, forma rotonda, misura
     (10 m) e quota dell'acqua sono uno schema, detto nella scheda del circo. */
+ {id:'pulvinar', x:0,z:71, ry:-.651, come:'circo', fa:function(B){ pulvinar(B,false); }},      // 4 dicembre 2026, sera: il pulvinar ha la sua storia (js/dati.js); prima era dentro circo() e nell'800 aveva ancora il tetto
+ {id:'pulvinarrovina', x:0,z:71, ry:-.651, come:'circo', fa:function(B){ pulvinar(B,true); }},
  {id:'vaschecirco', x:0,z:71, ry:-.651, come:'circo', fa:function(B){
     [-1,1].forEach(function(s2){ B.cilindro(.45,.04,-1+s2*62*.2,.56,0,P.acqua,null,10); });      // stesso centro delle vasche di circo(B,62,…): l'acqua fra il fondo (0,56) e 0,60, sotto l'orlo (0,64)
  }},
@@ -3338,7 +3401,7 @@ M.forEach(function(o){
   /* 4 dicembre 2026: i fondi doppi, i fondi sotto terra o a meno di 15 cm dal suolo disegnato, e i fondi posati sul piano del complesso (come:) (js/costruttore.js); la scatola e l'altezza non cambiano */
   (function(){ var gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0), par=o.come?pianoCome(perId[o.come]):null;
     o.g.geometry=RM.togliFondiDoppi(o.g.geometry,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004+.004*(nAlza++%3)); })();      // alza: 4, 8 o 12 cm, a turno, perché due monumenti posati sullo stesso piano non si ritrovino alla stessa quota
-  o.g.userData.gruppo='monumenti'; RM.scene.add(o.g);
+  o.g.userData.gruppo='monumenti'; o.g.userData.mon=o.id; if(o.come) o.g.userData.come=o.come; RM.scene.add(o.g);
   /* 29 novembre 2026 (l'utente dall'iPhone, nel 235: «Basilica Emilia» scritto sul giardino del tempio della Pace e «Fori» sulla basilica Emilia): nel Foro e nei fori imperiali gli edifici
      stanno a poche decine di metri l'uno dall'altro, e un nome 70 m sopra il monumento, visto di sbieco, cade sull'edificio dietro. Qui il nome sta 3,5 m sopra il punto più alto
      del monumento (o.alto), per tutti quelli che hanno il centro nel riquadro del Foro e dei fori imperiali e non hanno già un ey loro */
@@ -3542,7 +3605,7 @@ function cresciCon(rs,p,a,b,qt){ var PA=RM.patinaAnno; rs.forEach(function(r){ i
 RM.patinaRestauri=function(chiave,a0,anno){ if(a0>=anno) return 0; return cresciCon(RESTAURI.filter(function(r){ return r[0]===chiave&&r[1]<anno; }),0,a0,anno); };
 /* Chi continua un altro (stesse pietre, nuova voce nel modello): prende la patina di quello nell'anno in cui compare, invece di partire pulito. La Curia diventa Sant'Adriano nel 630
    (la vita di Onorio I non è letta: nessun restauro); la Basilica Emilia bruciata resta in piedi come rovina; statue e pigna portate altrove sono le stesse; la Regia diventa una casa. */
-var CONTINUA={andreapietro:'rotondavaticana', santadriano:'curia', emiliarovina:'emilia', marcoaureliolat:'marcoaurelio', pignapietro:'pigna', regiacasa:'regia', castrapretoriorasa:'castrapretorio', castrensemura:'castrense'};
+var CONTINUA={andreapietro:'rotondavaticana', santadriano:'curia', emiliarovina:'emilia', marcoaureliolat:'marcoaurelio', pignapietro:'pigna', regiacasa:'regia', castrapretoriorasa:'castrapretorio', castrensemura:'castrense', pulvinarrovina:'pulvinar'};
 RM.RESTAURI=RESTAURI;      // per le prove
 RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, b, rs=RESTAURI.filter(function(r){ return r[0]===id&&r[1]<anno; }), prima=true;
   for(k=0;k<st.length;k++){ a=st[k][0]; if(a>=anno) break; if(st[k][1]==='assente'){ p=0; continue; }
@@ -3552,7 +3615,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
+var SENZA_CANTIERE={andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){

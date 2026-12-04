@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-04T13:40:55.019Z",
- "commit": "344082f",
- "costruzione_ms": 25807,
+ "quando": "2026-12-04T15:28:07.504Z",
+ "commit": "528b3dc",
+ "costruzione_ms": 35443,
  "anni": {
   "235": {
    "anno": 235,
@@ -3109,7 +3109,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -3548,8 +3548,8 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 25,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 21,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
       {
@@ -3575,17 +3575,6 @@
        ]
       },
       {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
        "x": 135,
        "z": -85,
        "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
@@ -3610,11 +3599,11 @@
       {
        "x": -2590,
        "z": -1070,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
        "quanto": 225,
        "dove": "San Pietro",
        "monumenti": [
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
         "necropolivaticana"
        ]
       },
@@ -3638,17 +3627,6 @@
        "monumenti": [
         "pace",
         "emilia"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
        ]
       },
       {
@@ -3696,247 +3674,14 @@
        ]
       },
       {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
-       ]
-      },
-      {
        "x": -2680,
        "z": -1010,
-       "che": "Circo di Gaio e Nerone e senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
        "quanto": 100,
        "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
        "monumenti": [
         "circonerone",
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
-       ]
-      },
-      {
-       "x": -30,
-       "z": -205,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 75,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 5,
-       "z": 455,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 750,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": -955,
-       "z": -675,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
-       "x": 135,
-       "z": -85,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 325,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": 110,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": -2590,
-       "z": -1070,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
-       "quanto": 225,
-       "dove": "San Pietro",
-       "monumenti": [
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-        "necropolivaticana"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 115,
-       "z": -5,
-       "che": "Tempio della Pace e Basilica Emilia",
-       "quanto": 150,
-       "dove": "Fori",
-       "monumenti": [
-        "pace",
-        "emilia"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 125,
-       "dove": "Regia",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 125,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": -105,
-       "z": -10,
-       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
-       "quanto": 100,
-       "dove": "Tempio di Vespasiano e Tito",
-       "monumenti": [
-        "vespasiano",
-        "saturno"
-       ]
-      },
-      {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
-       ]
-      },
-      {
-       "x": -2680,
-       "z": -1010,
-       "che": "Circo di Gaio e Nerone e senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-       "quanto": 100,
-       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
-       "monumenti": [
-        "circonerone",
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
        ]
       },
       {
@@ -3997,12 +3742,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -4026,16 +3771,227 @@
         "forocesare",
         "curiaantica"
        ]
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 5,
+       "z": 455,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 750,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
       },
       {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
+       "x": -955,
+       "z": -675,
+       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
+       "quanto": 625,
+       "dove": "Stadio di Domiziano",
        "monumenti": [
-        "venere",
-        "arcotito"
+        "domiziano",
+        "termenerone"
+       ]
+      },
+      {
+       "x": 135,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
+       "quanto": 325,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "pace"
+       ]
+      },
+      {
+       "x": 110,
+       "z": -120,
+       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foroaugusto",
+        "foronerva"
+       ]
+      },
+      {
+       "x": -2590,
+       "z": -1070,
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
+       "quanto": 225,
+       "dove": "San Pietro",
+       "monumenti": [
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+        "necropolivaticana"
+       ]
+      },
+      {
+       "x": -95,
+       "z": -30,
+       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
+       "quanto": 175,
+       "dove": "Fori",
+       "monumenti": [
+        "concordia",
+        "vespasiano"
+       ]
+      },
+      {
+       "x": 115,
+       "z": -5,
+       "che": "Tempio della Pace e Basilica Emilia",
+       "quanto": 150,
+       "dove": "Fori",
+       "monumenti": [
+        "pace",
+        "emilia"
+       ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 125,
+       "dove": "Regia",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
+      },
+      {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 125,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
+       "x": -105,
+       "z": -10,
+       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
+       "quanto": 100,
+       "dove": "Tempio di Vespasiano e Tito",
+       "monumenti": [
+        "vespasiano",
+        "saturno"
+       ]
+      },
+      {
+       "x": -2680,
+       "z": -1010,
+       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+       "quanto": 100,
+       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
+       "monumenti": [
+        "circonerone",
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+       ]
+      },
+      {
+       "x": -30,
+       "z": -205,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
+      },
+      {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 75,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
+       "x": -550,
+       "z": -730,
+       "che": "Iseo Campense e Saepta Iulia",
+       "quanto": 75,
+       "dove": "Obelisco Macuteo (56 m)",
+       "monumenti": [
+        "iseo",
+        "saepta"
+       ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
+       "quanto": 75,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
+       ]
+      },
+      {
+       "x": 20,
+       "z": -60,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 50,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curiaantica"
        ]
       },
       {
@@ -4190,7 +4146,7 @@
       {
        "x": -2512.4,
        "z": -1068.4,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
       },
@@ -4204,7 +4160,7 @@
       {
        "x": -1568.6,
        "z": -1179.1,
-       "che": "senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       }
@@ -4332,7 +4288,7 @@
       {
        "x": -2512.4,
        "z": -1068.4,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
       },
@@ -4346,7 +4302,7 @@
       {
        "x": -1568.6,
        "z": -1179.1,
-       "che": "senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       },
@@ -4409,7 +4365,7 @@
       {
        "x": 1646.5,
        "z": -223.7,
-       "che": "senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
       },
@@ -7815,32 +7771,32 @@
     }
    },
    "tempi": {
-    "prepara": 2233,
-    "strade": 825,
-    "piani": 180,
-    "acquedotti": 26,
-    "appoggio": 131,
-    "ingombri": 639,
-    "facce": 203,
-    "gente": 154
+    "prepara": 2569,
+    "strade": 1013,
+    "piani": 232,
+    "acquedotti": 33,
+    "appoggio": 135,
+    "ingombri": 555,
+    "facce": 187,
+    "gente": 182
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 248,
-    "triangoli": 1795704,
+    "disegni": 250,
+    "triangoli": 1804288,
     "programmi": 68
    },
-   "ms": 4524
+   "ms": 5063
   },
   "300": {
    "anno": 300,
@@ -10948,7 +10904,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -11387,8 +11343,8 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 26,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 22,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
       {
@@ -11414,17 +11370,6 @@
        ]
       },
       {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
        "x": 135,
        "z": -85,
        "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
@@ -11449,11 +11394,11 @@
       {
        "x": -2590,
        "z": -1070,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
        "quanto": 225,
        "dove": "San Pietro",
        "monumenti": [
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
         "necropolivaticana"
        ]
       },
@@ -11477,17 +11422,6 @@
        "monumenti": [
         "pace",
         "emilia"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
        ]
       },
       {
@@ -11535,247 +11469,14 @@
        ]
       },
       {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
-       ]
-      },
-      {
        "x": -2680,
        "z": -1010,
-       "che": "Circo di Gaio e Nerone e senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
        "quanto": 100,
        "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
        "monumenti": [
         "circonerone",
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
-       ]
-      },
-      {
-       "x": -30,
-       "z": -205,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 75,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 5,
-       "z": 455,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 750,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": -955,
-       "z": -675,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
-       "x": 135,
-       "z": -85,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 325,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": 110,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": -2590,
-       "z": -1070,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
-       "quanto": 225,
-       "dove": "San Pietro",
-       "monumenti": [
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-        "necropolivaticana"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 115,
-       "z": -5,
-       "che": "Tempio della Pace e Basilica Emilia",
-       "quanto": 150,
-       "dove": "Fori",
-       "monumenti": [
-        "pace",
-        "emilia"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 125,
-       "dove": "Regia",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 125,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": -105,
-       "z": -10,
-       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
-       "quanto": 100,
-       "dove": "Tempio di Vespasiano e Tito",
-       "monumenti": [
-        "vespasiano",
-        "saturno"
-       ]
-      },
-      {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
-       ]
-      },
-      {
-       "x": -2680,
-       "z": -1010,
-       "che": "Circo di Gaio e Nerone e senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-       "quanto": 100,
-       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
-       "monumenti": [
-        "circonerone",
-        "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
        ]
       },
       {
@@ -11836,12 +11537,234 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
+       ]
+      },
+      {
+       "x": 20,
+       "z": -60,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 50,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curia"
+       ]
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 5,
+       "z": 455,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 750,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
+       "x": -955,
+       "z": -675,
+       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
+       "quanto": 625,
+       "dove": "Stadio di Domiziano",
+       "monumenti": [
+        "domiziano",
+        "termenerone"
+       ]
+      },
+      {
+       "x": 135,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
+       "quanto": 325,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "pace"
+       ]
+      },
+      {
+       "x": 110,
+       "z": -120,
+       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foroaugusto",
+        "foronerva"
+       ]
+      },
+      {
+       "x": -2590,
+       "z": -1070,
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
+       "quanto": 225,
+       "dove": "San Pietro",
+       "monumenti": [
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+        "necropolivaticana"
+       ]
+      },
+      {
+       "x": -95,
+       "z": -30,
+       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
+       "quanto": 175,
+       "dove": "Fori",
+       "monumenti": [
+        "concordia",
+        "vespasiano"
+       ]
+      },
+      {
+       "x": 115,
+       "z": -5,
+       "che": "Tempio della Pace e Basilica Emilia",
+       "quanto": 150,
+       "dove": "Fori",
+       "monumenti": [
+        "pace",
+        "emilia"
+       ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 125,
+       "dove": "Regia",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
+      },
+      {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 125,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
+       "x": -105,
+       "z": -10,
+       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
+       "quanto": 100,
+       "dove": "Tempio di Vespasiano e Tito",
+       "monumenti": [
+        "vespasiano",
+        "saturno"
+       ]
+      },
+      {
+       "x": -2680,
+       "z": -1010,
+       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
+       "quanto": 100,
+       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
+       "monumenti": [
+        "circonerone",
+        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+       ]
+      },
+      {
+       "x": -30,
+       "z": -205,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
+      },
+      {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 75,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
+       "x": -550,
+       "z": -730,
+       "che": "Iseo Campense e Saepta Iulia",
+       "quanto": 75,
+       "dove": "Obelisco Macuteo (56 m)",
+       "monumenti": [
+        "iseo",
+        "saepta"
+       ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
+       "quanto": 75,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -11867,17 +11790,6 @@
        ]
       },
       {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
-       "monumenti": [
-        "venere",
-        "arcotito"
-       ]
-      },
-      {
        "x": -510,
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
@@ -11891,12 +11803,12 @@
       {
        "x": 10,
        "z": -35,
-       "che": "Curia e senza nome a (3.7, -39.3), Fori",
+       "che": "Curia e curiastatue, senza nome a (3.7, -39.3), Fori",
        "quanto": 50,
        "dove": "Fori",
        "monumenti": [
         "curia",
-        "senza nome a (3.7, -39.3), Fori"
+        "curiastatue, senza nome a (3.7, -39.3), Fori"
        ]
       }
      ]
@@ -12055,7 +11967,7 @@
       {
        "x": -2512.4,
        "z": -1068.4,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
       },
@@ -12069,7 +11981,7 @@
       {
        "x": -1568.6,
        "z": -1179.1,
-       "che": "senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       }
@@ -12197,7 +12109,7 @@
       {
        "x": -2512.4,
        "z": -1068.4,
-       "che": "senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
       },
@@ -12211,7 +12123,7 @@
       {
        "x": -1568.6,
        "z": -1179.1,
-       "che": "senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       },
@@ -12281,7 +12193,7 @@
       {
        "x": 1646.5,
        "z": -223.7,
-       "che": "senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
       },
@@ -15687,32 +15599,32 @@
     }
    },
    "tempi": {
-    "prepara": 1228,
-    "strade": 627,
-    "piani": 131,
-    "acquedotti": 11,
-    "appoggio": 149,
-    "ingombri": 498,
-    "facce": 140,
-    "gente": 124
+    "prepara": 1501,
+    "strade": 1120,
+    "piani": 153,
+    "acquedotti": 14,
+    "appoggio": 148,
+    "ingombri": 523,
+    "facce": 166,
+    "gente": 156
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 230,
-    "triangoli": 2049387,
+    "disegni": 232,
+    "triangoli": 2057707,
     "programmi": 68
    },
-   "ms": 3005
+   "ms": 3912
   },
   "410": {
    "anno": 410,
@@ -18831,7 +18743,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -19263,8 +19175,8 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 27,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 22,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
       {
@@ -19290,17 +19202,6 @@
        ]
       },
       {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
        "x": 135,
        "z": -85,
        "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
@@ -19334,36 +19235,14 @@
        ]
       },
       {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -19419,239 +19298,6 @@
        "monumenti": [
         "vespasiano",
         "saturno"
-       ]
-      },
-      {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
-       ]
-      },
-      {
-       "x": -30,
-       "z": -205,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 75,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 5,
-       "z": 455,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 750,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": -955,
-       "z": -675,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
-       "x": 135,
-       "z": -85,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 325,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": 110,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
-       "x": 460,
-       "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
-       "quanto": 125,
-       "dove": "Meta Sudans",
-       "monumenti": [
-        "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 125,
-       "dove": "Regia",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 125,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": 115,
-       "z": -5,
-       "che": "Tempio della Pace e Basilica Emilia",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "pace",
-        "emiliarovina"
-       ]
-      },
-      {
-       "x": -105,
-       "z": -10,
-       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
-       "quanto": 100,
-       "dove": "Tempio di Vespasiano e Tito",
-       "monumenti": [
-        "vespasiano",
-        "saturno"
-       ]
-      },
-      {
-       "x": -1545,
-       "z": -1165,
-       "che": "Mausoleo di Adriano e senza nome a (-1569.7, -1180), Mausoleo di Adriano",
-       "quanto": 100,
-       "dove": "Mausoleo di Adriano",
-       "monumenti": [
-        "adriano",
-        "senza nome a (-1569.7, -1180), Mausoleo di Adriano"
        ]
       },
       {
@@ -19712,12 +19358,234 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
+       ]
+      },
+      {
+       "x": 20,
+       "z": -60,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 50,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curia"
+       ]
+      },
+      {
+       "x": 210,
+       "z": 20,
+       "che": "Tempio della Pace e Basilica di Massenzio",
+       "quanto": 50,
+       "dove": "Tempio della Pace",
+       "monumenti": [
+        "pace",
+        "massenzio"
+       ]
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 5,
+       "z": 455,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 750,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
+       "x": -955,
+       "z": -675,
+       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
+       "quanto": 625,
+       "dove": "Stadio di Domiziano",
+       "monumenti": [
+        "domiziano",
+        "termenerone"
+       ]
+      },
+      {
+       "x": 135,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
+       "quanto": 325,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "pace"
+       ]
+      },
+      {
+       "x": 110,
+       "z": -120,
+       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foroaugusto",
+        "foronerva"
+       ]
+      },
+      {
+       "x": -95,
+       "z": -30,
+       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
+       "quanto": 175,
+       "dove": "Fori",
+       "monumenti": [
+        "concordia",
+        "vespasiano"
+       ]
+      },
+      {
+       "x": 460,
+       "z": 285,
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
+       "quanto": 125,
+       "dove": "Meta Sudans",
+       "monumenti": [
+        "metasudans",
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
+       ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 125,
+       "dove": "Regia",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
+      },
+      {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 125,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
+       "x": 115,
+       "z": -5,
+       "che": "Tempio della Pace e Basilica Emilia",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "pace",
+        "emiliarovina"
+       ]
+      },
+      {
+       "x": -105,
+       "z": -10,
+       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
+       "quanto": 100,
+       "dove": "Tempio di Vespasiano e Tito",
+       "monumenti": [
+        "vespasiano",
+        "saturno"
+       ]
+      },
+      {
+       "x": -30,
+       "z": -205,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
+      },
+      {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 75,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
+       "x": -550,
+       "z": -730,
+       "che": "Iseo Campense e Saepta Iulia",
+       "quanto": 75,
+       "dove": "Obelisco Macuteo (56 m)",
+       "monumenti": [
+        "iseo",
+        "saepta"
+       ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
+       "quanto": 75,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -19754,17 +19622,6 @@
        ]
       },
       {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
-       "monumenti": [
-        "venere",
-        "arcotito"
-       ]
-      },
-      {
        "x": -510,
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
@@ -19778,12 +19635,12 @@
       {
        "x": 10,
        "z": -35,
-       "che": "Curia e senza nome a (3.7, -39.3), Fori",
+       "che": "Curia e curiastatue, senza nome a (3.7, -39.3), Fori",
        "quanto": 50,
        "dove": "Fori",
        "monumenti": [
         "curia",
-        "senza nome a (3.7, -39.3), Fori"
+        "curiastatue, senza nome a (3.7, -39.3), Fori"
        ]
       }
      ]
@@ -20119,7 +19976,7 @@
       {
        "x": -1568.6,
        "z": -1179.1,
-       "che": "senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       },
@@ -20203,7 +20060,7 @@
       {
        "x": 1646.5,
        "z": -223.7,
-       "che": "senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
       },
@@ -20593,32 +20450,32 @@
     }
    },
    "tempi": {
-    "prepara": 2823,
-    "strade": 576,
-    "piani": 105,
-    "acquedotti": 7,
-    "appoggio": 183,
-    "ingombri": 462,
-    "facce": 143,
-    "gente": 27
+    "prepara": 2722,
+    "strade": 884,
+    "piani": 225,
+    "acquedotti": 10,
+    "appoggio": 151,
+    "ingombri": 618,
+    "facce": 234,
+    "gente": 43
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 270,
-    "triangoli": 2173051,
+    "disegni": 272,
+    "triangoli": 2181371,
     "programmi": 70
    },
-   "ms": 4427
+   "ms": 5063
   },
   "550": {
    "anno": 550,
@@ -23931,7 +23788,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -24356,8 +24213,8 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 27,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 23,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
       {
@@ -24383,17 +24240,6 @@
        ]
       },
       {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
        "x": 135,
        "z": -85,
        "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
@@ -24438,258 +24284,14 @@
        ]
       },
       {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 125,
-       "dove": "Regia",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 125,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": 115,
-       "z": -5,
-       "che": "Tempio della Pace e Basilica Emilia",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "pace",
-        "emiliarovina"
-       ]
-      },
-      {
-       "x": -105,
-       "z": -10,
-       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
-       "quanto": 100,
-       "dove": "Tempio di Vespasiano e Tito",
-       "monumenti": [
-        "vespasiano",
-        "saturno"
-       ]
-      },
-      {
-       "x": -30,
-       "z": -205,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 75,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 5,
-       "z": 455,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 750,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": -955,
-       "z": -675,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
-       ]
-      },
-      {
-       "x": 135,
-       "z": -85,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 325,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": 110,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 225,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
-       "x": 460,
-       "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
-       "quanto": 125,
-       "dove": "Meta Sudans",
-       "monumenti": [
-        "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -24816,12 +24418,234 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
+       ]
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 5,
+       "z": 455,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 750,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
+       "x": -955,
+       "z": -675,
+       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
+       "quanto": 625,
+       "dove": "Stadio di Domiziano",
+       "monumenti": [
+        "domiziano",
+        "termenerone"
+       ]
+      },
+      {
+       "x": 135,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
+       "quanto": 325,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "pace"
+       ]
+      },
+      {
+       "x": 110,
+       "z": -120,
+       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foroaugusto",
+        "foronerva"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 225,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
+       ]
+      },
+      {
+       "x": -95,
+       "z": -30,
+       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
+       "quanto": 175,
+       "dove": "Fori",
+       "monumenti": [
+        "concordia",
+        "vespasiano"
+       ]
+      },
+      {
+       "x": 460,
+       "z": 285,
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
+       "quanto": 125,
+       "dove": "Meta Sudans",
+       "monumenti": [
+        "metasudans",
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
+       ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 125,
+       "dove": "Regia",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
+      },
+      {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 125,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
+       "x": 115,
+       "z": -5,
+       "che": "Tempio della Pace e Basilica Emilia",
+       "quanto": 125,
+       "dove": "Fori",
+       "monumenti": [
+        "pace",
+        "emiliarovina"
+       ]
+      },
+      {
+       "x": -105,
+       "z": -10,
+       "che": "Tempio di Vespasiano e Tito e Tempio di Saturno",
+       "quanto": 100,
+       "dove": "Tempio di Vespasiano e Tito",
+       "monumenti": [
+        "vespasiano",
+        "saturno"
+       ]
+      },
+      {
+       "x": -30,
+       "z": -205,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
+      },
+      {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 75,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
+       "x": -2470,
+       "z": -1000,
+       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
+       "quanto": 75,
+       "dove": "Mura leonine",
+       "monumenti": [
+        "circonerone",
+        "episcopiapietro"
+       ]
+      },
+      {
+       "x": -550,
+       "z": -730,
+       "che": "Iseo Campense e Saepta Iulia",
+       "quanto": 75,
+       "dove": "Obelisco Macuteo (56 m)",
+       "monumenti": [
+        "iseo",
+        "saepta"
+       ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
+       "quanto": 75,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -24855,17 +24679,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
-       "monumenti": [
-        "venere",
-        "arcotito"
        ]
       },
       {
@@ -25289,7 +25102,7 @@
       {
        "x": 1646.5,
        "z": -223.7,
-       "che": "senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
       },
@@ -25911,32 +25724,32 @@
     }
    },
    "tempi": {
-    "prepara": 928,
-    "strade": 574,
-    "piani": 117,
-    "acquedotti": 11,
-    "appoggio": 128,
-    "ingombri": 453,
-    "facce": 119,
-    "gente": 18
+    "prepara": 1494,
+    "strade": 720,
+    "piani": 171,
+    "acquedotti": 14,
+    "appoggio": 142,
+    "ingombri": 550,
+    "facce": 159,
+    "gente": 11
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 235,
-    "triangoli": 2628239,
+    "disegni": 237,
+    "triangoli": 2636667,
     "programmi": 70
    },
-   "ms": 2420
+   "ms": 3342
   },
   "800": {
    "anno": 800,
@@ -29303,7 +29116,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -29721,21 +29534,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 32,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 27,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -2530,
-       "z": -1090,
-       "che": "San Pietro e senza nome a (-2594.5, -1080), San Pietro",
-       "quanto": 4100,
-       "dove": "Necropoli del Vaticano",
-       "monumenti": [
-        "pietro",
-        "senza nome a (-2594.5, -1080), San Pietro"
-       ]
-      },
       {
        "x": 5,
        "z": 455,
@@ -29756,17 +29558,6 @@
        "monumenti": [
         "domiziano",
         "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
        ]
       },
       {
@@ -29814,36 +29605,14 @@
        ]
       },
       {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -29860,12 +29629,12 @@
       {
        "x": 85,
        "z": 55,
-       "che": "Regia e senza nome a (95.1, 55.7), Regia",
+       "che": "Regia e regiacasa, senza nome a (95.1, 55.7), Regia",
        "quanto": 125,
        "dove": "Regia",
        "monumenti": [
         "regia",
-        "senza nome a (95.1, 55.7), Regia"
+        "regiacasa, senza nome a (95.1, 55.7), Regia"
        ]
       },
       {
@@ -29944,20 +29713,53 @@
         "forocesare",
         "forotraiano"
        ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
+      },
+      {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 75,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
+       "x": -2470,
+       "z": -1000,
+       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
+       "quanto": 75,
+       "dove": "Mura leonine",
+       "monumenti": [
+        "circonerone",
+        "episcopiapietro"
+       ]
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -2530,
-       "z": -1090,
-       "che": "San Pietro e senza nome a (-2594.5, -1080), San Pietro",
-       "quanto": 4100,
-       "dove": "Necropoli del Vaticano",
-       "monumenti": [
-        "pietro",
-        "senza nome a (-2594.5, -1080), San Pietro"
-       ]
-      },
       {
        "x": 5,
        "z": 455,
@@ -29978,17 +29780,6 @@
        "monumenti": [
         "domiziano",
         "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
        ]
       },
       {
@@ -30036,36 +29827,14 @@
        ]
       },
       {
-       "x": 205,
-       "z": 60,
-       "che": "Basilica di Massenzio e Statua colossale di Costantino",
-       "quanto": 175,
-       "dove": "Statua colossale di Costantino",
-       "monumenti": [
-        "massenzio",
-        "colossocostantino"
-       ]
-      },
-      {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -30082,12 +29851,12 @@
       {
        "x": 85,
        "z": 55,
-       "che": "Regia e senza nome a (95.1, 55.7), Regia",
+       "che": "Regia e regiacasa, senza nome a (95.1, 55.7), Regia",
        "quanto": 125,
        "dove": "Regia",
        "monumenti": [
         "regia",
-        "senza nome a (95.1, 55.7), Regia"
+        "regiacasa, senza nome a (95.1, 55.7), Regia"
        ]
       },
       {
@@ -30225,12 +29994,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -30264,17 +30033,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
-       "monumenti": [
-        "venere",
-        "arcotito"
        ]
       },
       {
@@ -30716,7 +30474,7 @@
      ]
     },
     "gente": {
-     "n": 412,
+     "n": 403,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -31476,12 +31234,12 @@
       }
      ],
      "perMille": {
-      "fuori": 398,
+      "fuori": 388,
       "sotto": 0,
       "casa": 0,
-      "acqua": 14
+      "acqua": 15
      },
-     "figure": 1262
+     "figure": 1232
     },
     "dati.monumenti": {
      "n": 1,
@@ -31500,32 +31258,32 @@
     }
    },
    "tempi": {
-    "prepara": 1010,
-    "strade": 529,
-    "piani": 117,
-    "acquedotti": 13,
-    "appoggio": 115,
-    "ingombri": 508,
-    "facce": 185,
-    "gente": 25
+    "prepara": 1627,
+    "strade": 777,
+    "piani": 204,
+    "acquedotti": 11,
+    "appoggio": 147,
+    "ingombri": 567,
+    "facce": 178,
+    "gente": 28
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 251,
-    "triangoli": 2951835,
+    "disegni": 252,
+    "triangoli": 2954707,
     "programmi": 70
    },
-   "ms": 2584
+   "ms": 3657
   },
   "852": {
    "anno": 852,
@@ -34901,7 +34659,7 @@
        "z": 959.9,
        "che": "casa (tipo 0, forma 0) incassata di 5.5 m a monte",
        "quanto": 5.5,
-       "dove": "Circo Massimo (150 m)"
+       "dove": "Circo Massimo (151 m)"
       },
       {
        "x": 227.6,
@@ -35319,21 +35077,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 33,
-     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²",
+     "n": 29,
+     "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -2530,
-       "z": -1090,
-       "che": "San Pietro e senza nome a (-2594.5, -1080), San Pietro",
-       "quanto": 4100,
-       "dove": "Necropoli del Vaticano",
-       "monumenti": [
-        "pietro",
-        "senza nome a (-2594.5, -1080), San Pietro"
-       ]
-      },
       {
        "x": 5,
        "z": 455,
@@ -35354,17 +35101,6 @@
        "monumenti": [
         "domiziano",
         "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
        ]
       },
       {
@@ -35434,25 +35170,14 @@
        ]
       },
       {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -35469,12 +35194,12 @@
       {
        "x": 85,
        "z": 55,
-       "che": "Regia e senza nome a (95.1, 55.7), Regia",
+       "che": "Regia e regiacasa, senza nome a (95.1, 55.7), Regia",
        "quanto": 125,
        "dove": "Regia",
        "monumenti": [
         "regia",
-        "senza nome a (95.1, 55.7), Regia"
+        "regiacasa, senza nome a (95.1, 55.7), Regia"
        ]
       },
       {
@@ -35542,20 +35267,42 @@
         "vespasiano",
         "saturno"
        ]
+      },
+      {
+       "x": -30,
+       "z": -205,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
+       ]
+      },
+      {
+       "x": 135,
+       "z": 20,
+       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
+       "quanto": 75,
+       "dove": "Tempio di Antonino e Faustina",
+       "monumenti": [
+        "pace",
+        "antonino"
+       ]
+      },
+      {
+       "x": -455,
+       "z": 145,
+       "che": "Templi del Foro Olitorio e Teatro di Marcello",
+       "quanto": 75,
+       "dove": "Templi del Foro Olitorio",
+       "monumenti": [
+        "olitorio",
+        "marcello"
+       ]
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -2530,
-       "z": -1090,
-       "che": "San Pietro e senza nome a (-2594.5, -1080), San Pietro",
-       "quanto": 4100,
-       "dove": "Necropoli del Vaticano",
-       "monumenti": [
-        "pietro",
-        "senza nome a (-2594.5, -1080), San Pietro"
-       ]
-      },
       {
        "x": 5,
        "z": 455,
@@ -35576,17 +35323,6 @@
        "monumenti": [
         "domiziano",
         "termenerone"
-       ]
-      },
-      {
-       "x": -545,
-       "z": 0,
-       "che": "Portico d'Ottavia e Propileo del portico d'Ottavia",
-       "quanto": 500,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumenti": [
-        "ottavia",
-        "ottaviapropileo"
        ]
       },
       {
@@ -35656,25 +35392,14 @@
        ]
       },
       {
-       "x": -705,
-       "z": -650,
-       "che": "Pantheon e senza nome a (-700, -745), Pantheon (44 m)",
-       "quanto": 150,
-       "dove": "Pantheon",
-       "monumenti": [
-        "pantheon",
-        "senza nome a (-700, -745), Pantheon (44 m)"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
-       "che": "Meta Sudans e senza nome a (456, 278), Meta Sudans",
+       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
        "quanto": 125,
        "dove": "Meta Sudans",
        "monumenti": [
         "metasudans",
-        "senza nome a (456, 278), Meta Sudans"
+        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
        ]
       },
       {
@@ -35691,12 +35416,12 @@
       {
        "x": 85,
        "z": 55,
-       "che": "Regia e senza nome a (95.1, 55.7), Regia",
+       "che": "Regia e regiacasa, senza nome a (95.1, 55.7), Regia",
        "quanto": 125,
        "dove": "Regia",
        "monumenti": [
         "regia",
-        "senza nome a (95.1, 55.7), Regia"
+        "regiacasa, senza nome a (95.1, 55.7), Regia"
        ]
       },
       {
@@ -35834,12 +35559,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e senza nome a (-155.2, -153.1), Fori (69 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "senza nome a (-155.2, -153.1), Fori (69 m)"
+        "campidoglio, senza nome a (-155.2, -153.1), Fori (69 m)"
        ]
       },
       {
@@ -35873,17 +35598,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": 275,
-       "z": 195,
-       "che": "Tempio di Venere e Roma e Arco di Tito",
-       "quanto": 50,
-       "dove": "Arco di Tito",
-       "monumenti": [
-        "venere",
-        "arcotito"
        ]
       },
       {
@@ -37532,37 +37246,37 @@
     }
    },
    "tempi": {
-    "prepara": 995,
-    "strade": 514,
-    "piani": 188,
-    "acquedotti": 13,
-    "appoggio": 133,
-    "ingombri": 559,
-    "facce": 146,
-    "gente": 21
+    "prepara": 2408,
+    "strade": 866,
+    "piani": 200,
+    "acquedotti": 10,
+    "appoggio": 149,
+    "ingombri": 630,
+    "facce": 194,
+    "gente": 28
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 201,
+    "monumenti": 204,
     "schede": 242,
     "certezza": 191,
     "chiese": 45,
     "case": 2407,
     "strade": 43,
-    "monumentiScena": 191,
+    "monumentiScena": 194,
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 236,
-    "triangoli": 2964769,
+    "disegni": 237,
+    "triangoli": 2967631,
     "programmi": 71
    },
-   "ms": 2657
+   "ms": 4582
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 11411,
+  "ms": 15265,
   "errori": 0,
   "testi": []
  },

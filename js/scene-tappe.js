@@ -2228,7 +2228,8 @@ var corse=(function(){
   /* ---- il Circo Massimo: misure di circo(B,62,14,2.5) in js/monumenti.js, nel riferimento del circo (x lungo l'asse, verso est; -z il lato del Palatino) ---- */
   var gC=gruppo(mC), L=62, W=14, h=2.5, YA=.12;
   var prC=function(w){ return RM.stadio(L-(W-w),w,26,14); };
-  var pubC=pubblico(gC,prC,[[W*.62,.45,W-1.3,h-.3]],235,LEGGERA?220:700,function(x,z){ return x>-4.92&&x<-3.08&&z<-4.3&&z>-6.4; });      // nessuna figura nel pulvinar (circo() in js/monumenti.js: fronte da x -4,81 a -3,19, da z -4,38 a -6,12): nessuna fonte letta dice chi vi sedesse
+  var wP=W*.62, wC=W-1.3, F1=wP+(wC-wP)*.33, F2=wP+(wC-wP)*.66, yyC=function(w){ return .45+(h-.3-.45)*(w-wP)/(wC-wP); };      // le tre fasce di sedili e i due corridoi di circo() (4 dicembre 2026): la gente sta sulle fasce, non sospesa sopra i corridoi
+  var pubC=pubblico(gC,prC,[[wP,.45,F1,yyC(F1)],[F1+.25,yyC(F1)+.12,F2,yyC(F2)],[F2+.25,yyC(F2)+.12,wC,h-.3]],235,LEGGERA?220:700,function(x,z){ return x>-4.92&&x<-3.08&&z<-4.3&&z>-6.4; });      // nessuna figura nel pulvinar (circo() in js/monumenti.js: fronte da x -4,81 a -3,19, da z -4,38 a -6,12): nessuna fonte letta dice chi vi sedesse
   var XE=-1+L*.28+.6, XW=-1-L*.28-.6, XC=-29.3, RS=[.95,1.4,1.85,2.3], LAPN=80, V=1.6, TA=4, GIRI=7, S0=XW-XC, T0=2, TB=7;      // le due mete (i coni di circo()), la linea dei carceres, le corsie, il giro «nominale», la velocità (16 m/s), i sette giri
   var LAPS=RS.map(function(r){ return 2*(XE-XW)+2*Math.PI*r; }), UFIN=S0+GIRI*LAPN;
   var VAR=[[1.3,.071,0,.009],[1.1,.083,2.1,-.004],[1.5,.064,4.0,.002],[1.2,.077,1.0,-.008]];      // chi sorpassa chi e chi vince: ampiezza, pulsazione, fase, tendenza (schema)
