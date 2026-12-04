@@ -1762,7 +1762,7 @@ var M=[
       B.scatola(2.2,1.2,2.6,18.2,0,10.6,P.mattone).falde(2.2,.4,2.6,18.2,1.2,10.6,P.coppi,PI/2,P.intonaco);
     });
  }},
- {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:1.665,z:43.085, ry:-.62, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata
+ {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:1.665,z:43.085, ry:-.838, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata. 4 dicembre 2026, verifica dei templi: asse girato di 12,5 gradi su quello del podio su OpenStreetMap (way 132881964, fronte a sud-ovest come in Platner, «facing south-west»); il posto vero sta 25 m più a est-nord-est, dove nel modello c'è il peristilio della Domus Flavia, che a sua volta sta circa 24 m troppo a ovest (riserva)
     B.dentro(0,1.1,0,0,function(B){ B.tempio(2.4,3.6,1.8,0,0,0,{fronte:6}); });
  }},
  /* Settizodio (203): facciata scenografica a tre ordini di colonne libere, con tre grandi nicchie, verso chi arriva dalla via Appia. Demolito nel 1588-89; forma dai disegni del Cinquecento.
@@ -1780,7 +1780,11 @@ var M=[
     corinzio, prostilo esastilo, con una scalinata larga quanto tutta la fronte; podio massiccio. Il punto di Wikidata (Q383609: x -5,8, z 32,2) nel modello cade sul fianco del colle,
     che qui è più stretto del vero: il tempio sta sul ciglio dell'angolo ovest del pianoro, a x 0, z 37 (scelta). Fronte verso l'esterno del colle (ovest-nord-ovest): scelta.
     Altezza delle colonne e del podio: nessuna fonte letta; qui 13 e 5 m. */
- {id:'magnamater', nome:'Tempio della Magna Mater', etichetta:'Magna Mater', x:0,z:37, ey:3.6, ry:-2.1, come:'palatino', zone:[[0,.3,[1.3,2.4],.3]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
+ /* 4 dicembre 2026, verifica dei templi: posto e asse dal contorno dei resti su OpenStreetMap («Tempio di Magna Mater», relazione 1860921: centro x -2,67, z 33,43, 31,3 x 17,7 m,
+    asse lungo verso sud-sud-ovest); prima stava 44 m più a sud-est, sul pianoro, girato di 83 gradi. Il verso della fronte (verso sud-sud-ovest) è una scelta: la fonte letta non lo dice.
+    Lì il terreno del modello scende fino a 17 m sotto il piano del palazzo: il tempio poggia su una sostruzione di tufo (schema, detto nella scheda). */
+ {id:'magnamater', nome:'Tempio della Magna Mater', etichetta:'Magna Mater', x:-2.67,z:33.43, ey:3.6, ry:-.4, come:'palatino', zone:[[0,.3,[1.3,2.4],.3]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
+    B.scatola(2.24,1.9,4.56,0,-1.905,.575,P.tufo);                                                                                // la sostruzione sotto podio e scalinata, fino al terreno del modello
     B.tempio(1.71,3.32,1.3,0,0,0,{fronte:6,podio:.5});
     for(var g=0;g<4;g++) B.scatola(2.2,.5*(4-g)/4.3,.22,0,0,1.66+.25+.11+g*.22,P.travertino);                                 // la scalinata larga quanto la fronte
  }},
@@ -2659,7 +2663,7 @@ var M=[
  /* Tempio del Divo Claudio sul Celio (iniziato nel 54, rifatto da Vespasiano): piattaforma di 180 x 200 m su muri alti fino a 15 m; tempio esastilo, con tre colonne di profondità nel pronao,
     rivolto verso il Palatino (it.wikipedia «Tempio del Divo Claudio»). Centro da it.wikipedia; il lato est è parallelo a via Claudia (OpenStreetMap, way 129115593), dove resta la facciata a nicchie
     della mostra d'acqua. Le misure del tempio sono indicative. */
- {id:'tempioclaudio', nome:'Tempio di Claudio', x:64.72,z:50.57, ry:-1.21, zone:[[0,0,[6,5],4]], fa:function(B){      // la zona spiana solo sotto la piattaforma e finisce ai suoi muri (25 novembre 2026; prima sei cerchi sfumati su 70 m facevano un cumulo di terra)
+ {id:'tempioclaudio', nome:'Tempio di Claudio', x:64.72,z:50.57, ry:-1.21, zone:[[0,0,[6,5],4]], libere:[[0,0,[10,9],1.4]], fa:function(B){      /* libere (4 dicembre 2026, verifica dei templi): tre insulae stavano a 24-28 m dai muri della piattaforma con case larghe fino a 45 m, cioè addossate alle arcate ovest, al lato sud e alle nicchie di via Claudia; ora il centro di una casa resta a 38 m dal muro (2,4 + 1,4 unità) */      // la zona spiana solo sotto la piattaforma e finisce ai suoi muri (25 novembre 2026; prima sei cerchi sfumati su 70 m facevano un cumulo di terra)
     /* La piattaforma sale di 8,5 m sopra la spianata (23 novembre 2026): prima il suo piano era a filo del terreno, e a sud-est il pendio del Celio, più alto, ne copriva un angolo.
        Dal vero la terrazza dominava la valle del Colosseo con le sue sostruzioni e verso il colle arrivava alla quota della cima; l'altezza qui è indicativa.
        Dal 25 novembre 2026 i muri di sostegno scendono fino al piede del colle e ciascun lato ha la sua sostruzione (Platner e Ashby, Templum Claudii, letta quel giorno): a ovest
@@ -2696,16 +2700,21 @@ var M=[
  }},
  /* Le siepi del giardino del tempio di Claudio (27 novembre 2026, riserva 47): potate finché il tempio è curato; dopo la chiusura (392) nessuno le pota più e dal 440 al loro posto
     ci sono macchie e arbusti disordinati lungo le stesse file. Che le siepi si inselvatichissero non lo dice nessuna fonte: è ciò che succede a un giardino lasciato, e l'anno è una scelta. */
+ /* 4 dicembre 2026 (verifica dei templi; l'utente: «una piattaforma verde enorme con un tempio piccolo in mezzo»): prima le siepi erano ventiquattro tratti di 9-15 m stretti attorno
+    al tempio e il resto della piattaforma, 200 x 180 m, era un prato liscio. La fonte letta (Stanford, scheda 4b, 25 novembre) dice strisce lunghe e strette attorno al tempio, spazio
+    libero davanti e dietro, sentieri sull'asse nord-sud dai bordi al tempio; sulla pianta di Lanciani (Forma Urbis Romae, 1901, tavole 29-30 e 35-36, guardata oggi) le strisce sono
+    file parallele. Ora le strisce sono file lunghe 60 m parallele all'asse del tempio, sei per lato a nord e a sud, interrotte dal sentiero; davanti e dietro al tempio resta un
+    viale libero largo quanto il tempio e i suoi gradini. Quante file, quanto lunghe e quanto distanti: schema (il disegno del frammento 5c non è stato guardato: il sito di Stanford
+    e la sua copia nella Wayback Machine non rispondevano). */
  {id:'tempioclaudiosiepi', x:64.72,z:50.57, ry:-1.21, come:'tempioclaudio', fa:function(B){
-    [[-1,1],[1,1]].forEach(function(q){ [3.2,5.2,7.2].forEach(function(dx){ B.scatola(.9,.12,.14,q[0]*dx,.93,-2.3,P.chioma).scatola(.9,.12,.14,q[0]*dx,.93,2.3,P.chioma); }); });      // le siepi ai lati lunghi del tempio, a nord e a sud
-    [-1,1].forEach(function(q){ [2.6,4.6,6.6].forEach(function(dx){ B.scatola(.14,.12,1.5,q*dx,.93,1.05,P.chioma).scatola(.14,.12,1.5,q*dx,.93,-1.05,P.chioma); }); });      // le siepi di traverso, interrotte dal sentiero
+    [-1,1].forEach(function(q){ [2.2,3.4,4.6,5.8,7,8.2].forEach(function(dx){ B.scatola(.14,.12,6,q*dx,.93,3.6,P.chioma).scatola(.14,.12,6,q*dx,.93,-3.6,P.chioma); }); });      // le file a nord e a sud del tempio, ogni fila in due pezzi ai lati del sentiero nord-sud
  }},
  {id:'tempioclaudiomacchie', x:64.72,z:50.57, ry:-1.21, come:'tempioclaudio', fa:function(B){
     var r=RM.casuale(441);
-    function macchia(x0,z0,lx,lz){ var n=3+Math.floor(r()*3); for(var j=0;j<n;j++){ var t=(j+.5)/n+(r()-.5)*.25, rr=.09+.12*r();      // lungo la vecchia siepe, a ciuffi di misura diversa, con dei vuoti
-      if(r()<.2) continue; palla(B,rr,x0+(t-.5)*lx+(r()-.5)*.12,.93+rr*.55,z0+(t-.5)*lz+(r()-.5)*.12,r()<.5?P.chioma:P.chioma2,1+.5*r(),.7+.4*r(),1+.5*r(),7); } }
-    [[-1,1],[1,1]].forEach(function(q){ [3.2,5.2,7.2].forEach(function(dx){ macchia(q[0]*dx,-2.3,.9,0); macchia(q[0]*dx,2.3,.9,0); }); });
-    [-1,1].forEach(function(q){ [2.6,4.6,6.6].forEach(function(dx){ macchia(q*dx,1.05,0,1.5); macchia(q*dx,-1.05,0,1.5); }); });
+    function macchia(x0,z0,lx,lz){ var n=4+Math.floor(r()*3); for(var j=0;j<n;j++){ var t=(j+.5)/n+(r()-.5)*.25, rr=.12+.14*r();      // lungo la vecchia siepe, a ciuffi di misura diversa, con dei vuoti
+      if(r()<.2) continue; var px=x0+(t-.5)*lx+(r()-.5)*.12, pz=z0+(t-.5)*lz+(r()-.5)*.12, pc=r()<.5?P.chioma:P.chioma2, sx=1+.5*r(), sy=.7+.4*r(), sz=1+.5*r();
+      palla(B,rr,px,.935+rr*sy,pz,pc,sx,sy,sz,6); } }      // il fondo della macchia poggia 5 mm sopra il prato (se affonda, tocca il piano di sotto del giardino: facce alla stessa quota nel collaudo)
+    [-1,1].forEach(function(q){ [2.2,3.4,4.6,5.8,7,8.2].forEach(function(dx){ macchia(q*dx,3.6,0,6); macchia(q*dx,-3.6,0,6); }); });
  }},
  /* Arco di Dolabella e Silano (10 d.C.), in travertino, poi sotto gli archi neroniani dell'acqua Claudia (Platner e Ashby, arcus). Contorno e orientamento: OpenStreetMap, way 135618677.
     Altezza e larghezza del fornice indicative. */

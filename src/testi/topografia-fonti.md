@@ -2424,3 +2424,54 @@ L'utente, dopo il pulvinar: «nell'800 il pulvinar è scurito come il resto del 
 | Anfiteatro Castrense | tre piani, mattoni, semicolonne (27 novembre) | arcate murate fra semicolonne corinzie di mattoni | come la foto | torna |
 | Ludus Magnus | solo il nome e il posto probabile | — | recinto di 87 x 73 m con arena ellittica | nessuna misura nella fonte: forma e misure restano schema (riserva) |
 | Circo Flaminio | 260 x 100 m, carceres a piazza Margana; «castellum aureum» in piedi nel XII secolo | — | assente | non messo: i resti che Platner gli dà cadono dove il modello, sugli scavi della Crypta Balbi, ha il portico di Balbo; una riga nella scheda di Balbo e una riserva |
+
+## I templi, verifica a tappeto (4 dicembre 2026)
+
+Richiesta dell'utente, con una cattura del tempio di Claudio: «metti in verifica tempio di Claudio e tutti i templi se sono riportati correttamente» (un tempio piccolo su una piattaforma verde enorme, un'insula addossata alle arcate sud). Lavoro di un subagente, consegna della sessione principale.
+
+### Il tempio di Claudio
+
+**Fonti già lette** (sezione 2 di questo file, «Il tempio di Claudio sul Celio»): lo Stanford Digital Forma Urbis Romae sul frammento 4b (il 5c, perduto, è «our only evidence for its design»: tempio prostilo, «oriented to the W, and with four steps in front providing access to its podium»; strisce lunghe e strette attorno al tempio, lette come siepi; spazio libero davanti e dietro; sentieri sull'asse nord-sud; portici scavati lungo il muro esterno ma assenti dalla pianta); Hülsen 1907 e Platner e Ashby, *Templum Claudii* (fronte a nord solo con la combinazione dei frammenti del 1903); Lanciani, *Ruins and Excavations*. Oggi il sito dello Stanford e la sua copia nell'archivio Wayback non rispondevano (000 e 503): il disegno del 5c **non** è stato guardato.
+
+**Immagini guardate** (Wikimedia Commons; restano fuori dalla pagina):
+- Rodolfo Lanciani, *Forma Urbis Romae*, tavole 29, 30, 35 e 36 (1893-1901), pubblico dominio, e il ritaglio `Forma Urbis Romae Lanciani-36-UL.jpg`: la piattaforma col contorno delle sostruzioni, i frammenti della pianta marmorea nella combinazione di Hülsen, con file di rettangoli lunghi attorno al tempio.
+- `Frammenti della mappa in marmo di Roma.jpg`, Eleven Explorer, pubblico dominio: i frammenti esposti (non quelli del Claudio).
+- `Roma antica. Maquette Colosseo en Tempio del Divo Claudio, GD005903.jpg`, autore ignoto, pubblico dominio: il plastico di Bigot. È una ricostruzione, non una fonte: tempio sul bordo nord, piattaforma piena d'alberi; serve solo come confronto.
+- `Celio - T del Divo Claudio arcate 1260097.JPG`, Lalupa, CC BY-SA 3.0: le arcate della fronte ovest, travertino a bugne con la trabeazione (come nel modello dal 27 novembre).
+- `Celio - via Claudia - sostruzioni del tempio del divo Claudio 1843.JPG`, Lalupa, CC BY-SA 4.0: il ninfeo a nicchie del lato est.
+- `Plan Rome- Tempel van Claudius.png`, ColdEel e Joris1919, CC BY-SA 3.0: solo il posto nella città.
+
+**Che cosa mostrava il modello**: tempio esastilo di 22 x 38 m, fronte a ovest, quattro gradini (torna con lo Stanford), al centro di una piattaforma di 200 x 180 m tutta a prato; ventiquattro tratti brevi di siepe sparsi; tre insulae con il centro a 24-28 m dai muri della piattaforma e larghe fino a 45 m, cioè addossate alle arcate ovest, al lato sud e alle nicchie di via Claudia (riserve 496 e 513); davanti alla fronte ovest il terreno del modello sale fino al piano del tempio (riserva 497).
+
+**Che cosa è cambiato**: (1) zona senza case attorno alla piattaforma (`libere` di `tempioclaudio` in `js/monumenti.js`): il centro di una casa resta a 38 m dal muro; tolte tre case (2.407 → 2.404), restano le due più vicine a 50 e 56 m. (2) Le siepi sono sei file per lato, lunghe 60 m, nelle metà nord e sud della piattaforma, interrotte dal sentiero nord-sud; davanti e dietro il tempio lo spazio è libero, come nella lettura dello Stanford; dal 440 le siepi diventano macchie lungo le stesse file. Quante file, quanto lunghe e quanto distanti è una stima: detto nella scheda. (3) La striscia di terreno davanti alla fronte ovest (`RIPIANI` in `js/base.js`) corre ora davanti a tutta la fronte, perché la casa che le stava in mezzo non c'è più; quota 4 cm sotto il piede degli archi. Una striscia larga 25 m è stata provata e tolta: il colle del modello lì è alto quanto il piano del tempio fino a 90 m dalla fronte e diventava una scarpata nuda di 38 m. Il portico lungo il muro esterno (Marziale) non è disegnato: la pianta marmorea non lo mostra; detto in scheda. Le misure del tempio (22 x 38 m) restano indicative: le fonti lette non le danno.
+
+### Tutti i templi contro i resti
+
+Contorni di OpenStreetMap (richiesta del 4 dicembre a un server Overpass, `maps.mail.ru`, nello scratchpad del lavoro; più i file `src/roma/grezzi/osm*.json`), misurati col rettangolo più piccolo che li contiene; soglia 3 m o 5 gradi. «Torna» vuol dire entro la soglia.
+
+| tempio (voce) | resti su OpenStreetMap | modello prima | scarto | esito |
+|---|---|---|---|---|
+| Claudio (`tempioclaudio`) | nessun contorno del tempio (non resta nulla) | fronte a ovest, 4 gradini, 6 colonne | — | torna con lo Stanford; case, siepi e striscia corrette (sopra) |
+| Castori (`castori`) | relazione 1842061, 39,6 x 55,3 m | centro e asse | 1,4 m; 5 gradi | torna, al limite |
+| Concordia (`concordia`) | relazione 1767601 | centro | 1 m | torna |
+| Vespasiano e Tito (`vespasiano`) | relazione 1767603, 28,4 x 24,7 m | centro e asse | 0,5 m; 0 gradi | torna; resta che tocca Saturno per uno spigolo e il clivo ci passa sopra (riserva 280) |
+| Saturno (`saturno`) | relazione 1849835, 26,9 x 38,8 m | centro e asse | 2,5 m; 1 grado | torna |
+| Divo Giulio (`divogiulio`) | way 131451819 | centro sulla pianta di Platner (29 novembre) | 9 m | scarto noto e voluto (il contorno arriva 11-12 m più a ovest della pianta) |
+| Antonino e Faustina (`antonino`) | relazione 1841090, 21 x 17,8 m: è il pronao | cella su San Lorenzo in Miranda | il pronao del contorno sta 18,7 m davanti al centro della cella, sull'asse, a 0,1 m di traverso | torna |
+| Vesta (`vesta`) | relazione 1842062 | centro | 0,6 m | torna |
+| Venere e Roma (`venere`) | relazione 1841091, 154,8 x 102 m | piattaforma | 2 m; 3 gradi | torna |
+| Marte Ultore (`foroaugusto`) | relazione 13353050, 50,5 x 33,5 m | tempio dentro il foro di Augusto | 6,9 m (6,5 di traverso); 1,5 gradi | riserva: va spostato tutto il foro, che dal 29 novembre si appoggia ai muri del foro di Nerva |
+| Minerva (`foronerva`) | way 140264246, 10,1 x 16,6 m: il nucleo del podio, non tutto il tempio | tempio dentro il foro di Nerva | 7,2 m | non decisivo (contorno parziale): riserva |
+| Venere Genitrice (`forocesare`) | relazione 1809171, 36,7 x 30,3 m | tempio dentro il foro di Cesare | 12,9 m lungo l'asse (il modello lo tiene più verso la piazza); 3,5 gradi | riserva: va rimisurato tutto il foro di Cesare (il tempio da solo uscirebbe dal portico) |
+| Romolo (dentro `cosma`) | relazione 1841089 | la rotonda dei Santi Cosma e Damiano | 6 m | riserva |
+| Magna Mater (`magnamater`) | relazione 1860921, 31,3 x 17,7 m (Platner: 33,18 x 17,10) | x 0, z 37, sul pianoro | **44 m e 83 gradi** | **corretto**: centro sul contorno, asse sud-sud-ovest; sostruzione di tufo dove il terreno del modello scende (fino a 17 m) |
+| Apollo Palatino (`apollopalatino`) | way 132881964, 17,7 x 38,4 m | x 1,665, z 43,085 | **24,6 m e 12,5 gradi** | asse **corretto** (fronte a sud-ovest: «facing south-west», Platner); il posto no: sul punto vero il modello ha il peristilio della Domus Flavia, che sta circa 24 m troppo a ovest (relazione 1857984, centro x 10,74, z 41,16): riserva |
+| Apollo Sosiano (`apollo`) | way 182282759 | centro, fronte a nord | 0,4 m; 2 gradi | torna |
+| Bellona (`bellona`) | way 998844739 | centro, fronte a nord | 0,1 m; 1 grado | torna |
+| Foro Olitorio (`olitorio`) | due frammenti (way 123530979 «Speranza (?)», 123530980 «Giunone Sospita»), con i nomi in ordine diverso da Platner | centro sulla chiesa di San Nicola in Carcere | 3,8 m dal centro della chiesa | non decisivo: i contorni sono pezzi; resta la pianta di Platner |
+| Portuno (`portuno`) | way 251331418 | centro e asse | 0 m | torna |
+| Ercole Vincitore (`ercolevincitore`) | way 251342364 | centro | 0 m | torna |
+| Adriano (`tempioadriano`) | way 130920782, 38,8 x 62,4 m: il palazzo della Borsa | centro, fronte a est | 5,7 m dal centro del palazzo; il colonnato nord del modello cade sul lato nord del palazzo (0,3 m) | torna |
+| Largo Argentina (`argentina`) | ways 125566965-125566969 (B, C, D) | centri, fronti a est | 0 m | torna (A non è nei dati scaricati) |
+| Giove Capitolino, Sole, Pantheon, Iseo, Pace | nessun contorno del tempio nei dati | — | — | non rimisurati in questo giro |
+| Tempio delle Ninfe (via delle Botteghe Oscure) | way 125375013 | non c'è | — | riserva: manca, posto e storia da leggere |
