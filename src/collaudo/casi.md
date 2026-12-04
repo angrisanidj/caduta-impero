@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 13:05 (commit 4538048). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 14:40 (commit 344082f). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -371,7 +371,7 @@ Casi per anno: 235 30, 300 31, 410 36, 550 35, 800 34, 852 35
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 81, 300 83, 410 61, 550 151, 800 399, 852 241
+Casi per anno: 235 81, 300 83, 410 59, 550 151, 800 412, 852 241
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.6, z -1.2 — Fori — 235, 300
@@ -789,169 +789,168 @@ Casi per anno: 235 81, 300 83, 410 61, 550 151, 800 399, 852 241
 413. fuori — quanto 1 — x -1581.4, z 413.3 — Cantine del vino (467 m) — 235, 300
 414. fuori — quanto 1 — x 824.7, z -1413.9 — Terme di Diocleziano (172 m) — 235, 235
 415. fuori — quanto 1 — x 866.5, z -1406.2 — Terme di Diocleziano (139 m) — 235
-416. fuori — quanto 1 — x -1523.7, z -638.5 — Arco di Graziano, Valentiniano e Teodosio (301 m) — 410
-417. fuori — quanto 1 — x -1399, z -887.3 — Arco di Graziano, Valentiniano e Teodosio (162 m) — 235
-418. fuori — quanto 1 — x -1527.9, z -643.8 — Arco di Graziano, Valentiniano e Teodosio (296 m) — 235
-419. fuori — quanto 1 — x -1609.9, z 421.8 — Cantine del vino (484 m) — 235, 300, 300
-420. fuori — quanto 1 — x -1533.5, z -653.9 — Arco di Graziano, Valentiniano e Teodosio (285 m) — 300
-421. fuori — quanto 1 — x -1617, z 423.7 — Cantine del vino (488 m) — 235
-422. fuori — quanto 1 — x 858.4, z -1441.8 — Horti Sallustiani (157 m) — 235
-423. fuori — quanto 1 — x -472.3, z 1612.4 — Piramide Cestia (193 m) — 235
-424. fuori — quanto 1 — x -1541.3, z -672.6 — Arco di Graziano, Valentiniano e Teodosio (266 m) — 235
-425. fuori — quanto 1 — x -469.5, z 1620.7 — Piramide Cestia (184 m) — 235
-426. fuori — quanto 1 — x -1439, z -889.3 — Arco di Graziano, Valentiniano e Teodosio (124 m) — 300
-427. fuori — quanto 1 — x -1647.7, z 430.9 — Cantine del vino (506 m) — 235, 300
-428. fuori — quanto 1 — x -1661.1, z 435.4 — Cantine del vino (516 m) — 300
-429. fuori — quanto 1 — x 891.7, z -1474.9 — Horti Sallustiani (137 m) — 300
-430. fuori — quanto 1 — x -1669.9, z 437.2 — Cantine del vino (521 m) — 235
-431. fuori — quanto 1 — x 906.3, z -1488.4 — Horti Sallustiani (132 m) — 235
-432. fuori — quanto 1 — x 1633.6, z 627 — San Giovanni in Laterano (61 m) — 235
-433. fuori — quanto 1 — x -324.9, z 1722 — Piramide Cestia (68 m) — 300
-434. fuori — quanto 1 — x 925, z -1504.9 — Horti Sallustiani (129 m) — 235
-435. fuori — quanto 1 — x -316.7, z 1738.8 — Piramide Cestia (61 m) — 235, 300
-436. fuori — quanto 1 — x -312.2, z 1742.2 — Piramide Cestia (62 m) — 235
-437. fuori — quanto 1 — x -311.1, z 1747.7 — Piramide Cestia (60 m) — 235
-438. fuori — quanto 1 — x -1524.4, z -910.3 — Arco di Graziano, Valentiniano e Teodosio (40 m) — 300
-439. fuori — quanto 1 — x -325.3, z 1758.3 — Piramide Cestia (42 m) — 300
-440. fuori — quanto 1 — x -315.2, z 1761.3 — Piramide Cestia (50 m) — 235
-441. fuori — quanto 1 — x -1535.9, z -919.9 — Arco di Graziano, Valentiniano e Teodosio — 235
-442. fuori — quanto 1 — x -1540.3, z -914.6 — Arco di Graziano, Valentiniano e Teodosio — 235, 300, 300
-443. fuori — quanto 1 — x -1544.5, z -931 — Arco di Graziano, Valentiniano e Teodosio — 235
-444. fuori — quanto 1 — x 953.3, z -1531.2 — Horti Sallustiani (129 m) — 235
-445. fuori — quanto 1 — x -1552.1, z -959.5 — Arco di Graziano, Valentiniano e Teodosio — 235
-446. fuori — quanto 1 — x 974.4, z -1551.1 — Horti Sallustiani (133 m) — 410
-447. fuori — quanto 1 — x -1552.6, z -972.7 — Arco di Graziano, Valentiniano e Teodosio — 300
-448. fuori — quanto 1 — x -349.6, z 1798.5 — Piramide Cestia — 235
-449. fuori — quanto 1 — x 985.4, z -1559.1 — Horti Sallustiani (138 m) — 235, 300
-450. fuori — quanto 1 — x -362.7, z 1841.5 — Piramide Cestia (50 m) — 235, 300
-451. acqua — quanto 1 — x -1563.6, z -1066.1 — Ponte Elio — 550, 800, 852
-452. acqua — quanto 1 — x -1561, z -1085.9 — Ponte Elio — 852
-453. acqua — quanto 1 — x -1566.4, z -1094.2 — Ponte Elio — 800, 852
-454. fuori — quanto 1 — x -1309.4, z 1394.4 — Horti di Cesare (216 m) — 235, 300
-455. acqua — quanto 1 — x -1562.4, z -1104.1 — Ponte Elio — 800, 852
-456. fuori — quanto 1 — x -382.8, z 1884.8 — Piramide Cestia (94 m) — 235
-457. fuori — quanto 1 — x -1567.4, z -1117.2 — Ponte Elio (34 m) — 800, 852
-458. fuori — quanto 1 — x -385.5, z 1894.3 — Piramide Cestia (104 m) — 235, 300
-459. fuori — quanto 1 — x -1612.5, z -1103.6 — Ponte Elio (39 m) — 800, 852
-460. fuori — quanto 1 — x -1624.9, z -1104.1 — Ponte Elio (48 m) — 410, 800, 852
-461. fuori — quanto 1 — x -1632.4, z -1106 — Ponte Elio (55 m) — 852
-462. fuori — quanto 1 — x -1913.1, z 514.1 — Cantine del vino (720 m) — 235, 300
-463. fuori — quanto 1 — x -1933.2, z 503.5 — Cantine del vino (725 m) — 235, 300
-464. fuori — quanto 1 — x -907.7, z 1782 — Monte Testaccio (31 m) — 300
-465. fuori — quanto 1 — x 1109.6, z -1667.8 — Mura Aureliane (226 m) — 235
-466. fuori — quanto 1 — x -1940.5, z 511.5 — Cantine del vino (736 m) — 235
-467. fuori — quanto 1 — x -1687.8, z -1101.1 — Ponte Elio (99 m) — 550, 800, 852
-468. fuori — quanto 1 — x 1124.1, z -1677.8 — Mura Aureliane (218 m) — 235
-469. fuori — quanto 1 — x -1695.8, z -1099.2 — Ponte Elio (106 m) — 852
-470. fuori — quanto 1 — x 1132.9, z -1679.6 — Mura Aureliane (218 m) — 235, 300
-471. fuori — quanto 1 — x 1137.6, z -1681.3 — Mura Aureliane (217 m) — 235
-472. fuori — quanto 1 — x 1895.2, z 742.9 — Triclinio di Leone III (133 m) — 235, 300
-473. fuori — quanto 1 — x -1721.5, z -1097.8 — Mura leonine (86 m) — 550, 800, 800, 852, 852
-474. fuori — quanto 1 — x 1153.2, z -1697.4 — Mura Aureliane (205 m) — 235
-475. fuori — quanto 1 — x 1910.6, z 752.3 — Triclinio di Leone III (149 m) — 300, 300
-476. fuori — quanto 1 — x 1158.2, z -1699.4 — Mura Aureliane (205 m) — 300
-477. fuori — quanto 1 — x 1168.9, z -1694.2 — Mura Aureliane (213 m) — 235
-478. fuori — quanto 1 — x 1917.1, z 754.9 — Triclinio di Leone III (155 m) — 235
-479. fuori — quanto 1 — x 1168.7, z -1697.1 — Mura Aureliane (210 m) — 235, 300
-480. fuori — quanto 1 — x 1163.9, z 1711.8 — Sepolcro degli Scipioni (148 m) — 300
-481. fuori — quanto 1 — x 1926.3, z 763.9 — Triclinio di Leone III (167 m) — 235
-482. fuori — quanto 1 — x 1174.4, z -1707.8 — Mura Aureliane (202 m) — 235
-483. fuori — quanto 1 — x -407.3, z 2035 — Piramide Cestia (247 m) — 235
-484. fuori — quanto 1 — x -1766.6, z -1096.8 — Portico dei pellegrini (44 m) — 550, 800, 852
-485. fuori — quanto 1 — x 1186.5, z -1712.1 — Mura Aureliane (202 m) — 235, 300
-486. fuori — quanto 1 — x 1938.1, z 776.4 — Triclinio di Leone III (184 m) — 235, 300
-487. fuori — quanto 1 — x 1188.8, z -1716.7 — Mura Aureliane (199 m) — 300
-488. fuori — quanto 1 — x 1206.1, z -1712.8 — Mura Aureliane (209 m) — 300
-489. casa — quanto 1 — x 1201.5, z -1717.2 — Mura Aureliane (203 m) — 235
-490. fuori — quanto 1 — x 1206.5, z -1716.6 — Mura Aureliane (206 m) — 235
-491. casa — quanto 1 — x 1210.8, z -1725.4 — Mura Aureliane (200 m) — 300
-492. fuori — quanto 1 — x -1803.5, z -1094.8 — Portico dei pellegrini — 800, 852
-493. fuori — quanto 1 — x 1218.6, z -1723.3 — Mura Aureliane (205 m) — 235, 235, 300
-494. fuori — quanto 1 — x 1222.6, z -1726.2 — Mura Aureliane (205 m) — 235, 300
-495. fuori — quanto 1 — x 1226.4, z -1728.3 — Mura Aureliane (205 m) — 235, 235, 300, 300
-496. fuori — quanto 1 — x -1825.1, z -1091 — Portico dei pellegrini — 852
-497. fuori — quanto 1 — x 1243.3, z -1731.7 — Mura Aureliane (210 m) — 300
-498. fuori — quanto 1 — x 1240, z -1736.2 — Mura Aureliane (205 m) — 235
-499. fuori — quanto 1 — x 1251.3, z -1731.7 — Mura Aureliane (214 m) — 235
-500. fuori — quanto 1 — x 1260.9, z -1738 — Mura Aureliane (214 m) — 235, 300
-501. fuori — quanto 1 — x 2079.2, z -549.7 — Tempio di Minerva Medica (400 m) — 300
-502. fuori — quanto 1 — x 1271.3, z -1743.8 — Mura Aureliane (216 m) — 235, 300
-503. fuori — quanto 1 — x 1273.3, z -1749.9 — Mura Aureliane (212 m) — 235, 235, 235, 300, 300
-504. fuori — quanto 1 — x 1095.6, z -1868.6 — Mura Aureliane — 235
-505. fuori — quanto 1 — x 1278.1, z -1749.1 — Mura Aureliane (216 m) — 300
-506. fuori — quanto 1 — x 2095.5, z -552.1 — Tempio di Minerva Medica (398 m) — 235, 300
-507. fuori — quanto 1 — x -1891.7, z -1087 — Portico dei pellegrini — 550, 852
-508. fuori — quanto 1 — x 1292.6, z 1760.6 — Sepolcro degli Scipioni (73 m) — 235, 300
-509. fuori — quanto 1 — x 1302, z -1755.5 — Mura Aureliane (226 m) — 235, 235
-510. fuori — quanto 1 — x -1895.7, z -1092.1 — Portico dei pellegrini — 550, 852
-511. fuori — quanto 1 — x 1306, z -1757.8 — Mura Aureliane (227 m) — 235, 300, 300
-512. fuori — quanto 1 — x 1087.3, z -1903.3 — Mura Aureliane — 235
-513. fuori — quanto 1 — x -1430.7, z 1660.7 — Magazzini di Seio (332 m) — 235, 300
-514. fuori — quanto 1 — x -1911.5, z -1081.7 — Portico dei pellegrini — 852
-515. fuori — quanto 1 — x -1910, z -1086.4 — Portico dei pellegrini — 852
-516. fuori — quanto 1 — x 1325.4, z 1765 — Sepolcro degli Scipioni (87 m) — 300
-517. fuori — quanto 1 — x -1922.6, z -1084.4 — Portico dei pellegrini — 550, 852
-518. fuori — quanto 1 — x -1940.7, z -1080.4 — Portico dei pellegrini — 550, 852, 852
-519. fuori — quanto 1 — x -1965.2, z -1077.7 — Portico dei pellegrini — 800, 852
-520. fuori — quanto 1 — x 1373, z 1774.4 — Sepolcro degli Scipioni (120 m) — 235
-521. fuori — quanto 1 — x 1380.1, z 1775.3 — Sepolcro degli Scipioni (126 m) — 235, 300
-522. fuori — quanto 1 — x 1386.3, z -1774 — Mura Aureliane (275 m) — 300
-523. fuori — quanto 1 — x -1978.4, z -1077.4 — Portico dei pellegrini — 800, 852
-524. fuori — quanto 1 — x 1390.1, z -1782.4 — Mura Aureliane (273 m) — 235
-525. fuori — quanto 1 — x -772.2, z -2124.9 — Horti degli Acilii (368 m) — 235
-526. fuori — quanto 1 — x -779.2, z -2124.5 — Horti degli Acilii (374 m) — 300
-527. fuori — quanto 1 — x 1399.3, z 1778.8 — Sepolcro degli Scipioni (142 m) — 235
-528. fuori — quanto 1 — x 1398.7, z -1780.8 — Mura Aureliane (280 m) — 235
-529. fuori — quanto 1 — x -2000.2, z -1080.4 — Portico dei pellegrini — 550, 852
-530. fuori — quanto 1 — x -2010.2, z -1078.2 — Portico dei pellegrini — 550, 852
-531. fuori — quanto 1 — x -2022.7, z -1073.9 — Portico dei pellegrini — 550, 852
-532. fuori — quanto 1 — x -2037.1, z -1077.9 — Portico dei pellegrini — 410, 550, 550, 550, 852, 852, 852
-533. fuori — quanto 1 — x -1476, z 1780 — Magazzini di Seio (417 m) — 235
-534. fuori — quanto 1 — x -2101.8, z -1076.4 — Mura leonine — 550, 852
-535. fuori — quanto 1 — x 1444.8, z -1885.9 — Mura Aureliane (271 m) — 235, 300
-536. fuori — quanto 1 — x 1449, z -1922.4 — Mura Aureliane (264 m) — 235, 300
-537. fuori — quanto 1 — x 1444.3, z -1931.8 — Mura Aureliane (257 m) — 235, 300
-538. fuori — quanto 1 — x 1450.4, z -1935.9 — Mura Aureliane (262 m) — 235, 300
-539. fuori — quanto 1 — x -2171.3, z -1069.9 — Mura leonine — 550, 852
-540. fuori — quanto 1 — x 1448.8, z -1945.6 — Mura Aureliane (258 m) — 235
-541. fuori — quanto 1 — x -2184.4, z -1071.3 — Mura leonine — 852
-542. fuori — quanto 1 — x -2192.8, z -1071.9 — Mura leonine — 550, 852
-543. fuori — quanto 1 — x -2196.5, z -1070.7 — Mura leonine — 550, 852
-544. fuori — quanto 1 — x 2372.6, z -621.5 — Tempio di Minerva Medica (483 m) — 235
-545. fuori — quanto 1 — x -1498.1, z 1950.9 — Magazzini di Seio (534 m) — 235, 300
-546. fuori — quanto 1 — x 1479.2, z -1992.6 — Mura Aureliane (281 m) — 235, 300, 300
-547. fuori — quanto 1 — x 1488.3, z -1992.6 — Mura Aureliane (290 m) — 235, 300
-548. fuori — quanto 1 — x -2247.4, z -1068.6 — Mura leonine — 550, 852
-549. fuori — quanto 1 — x -1494.3, z 1995.5 — Magazzini di Seio (562 m) — 235
-550. fuori — quanto 1 — x 2496.5, z 92 — Acquedotti — 235, 300
-551. fuori — quanto 1 — x 1494.8, z -2004 — Mura Aureliane (296 m) — 235
-552. fuori — quanto 1 — x 2428.8, z -660.2 — Tempio di Minerva Medica (541 m) — 300
-553. fuori — quanto 1 — x -2285.8, z -1065.3 — Mura leonine — 852
-554. fuori — quanto 1 — x -2314.8, z -1054 — Mura leonine — 550, 852
-555. fuori — quanto 1 — x -2314.5, z -1059.5 — Mura leonine — 550, 852
-556. fuori — quanto 1 — x 2556.7, z 88.1 — Acquedotti — 235, 235, 300
-557. fuori — quanto 1 — x 2557.3, z 82.2 — Acquedotti — 235, 300
-558. fuori — quanto 1 — x 2575.6, z 93 — Acquedotti — 235
-559. fuori — quanto 1 — x 2482.2, z -694.7 — San Lorenzo, la basilica maggiore (567 m) — 235
-560. fuori — quanto 1 — x -2348.1, z -1063.8 — Mura leonine — 550, 852
-561. fuori — quanto 1 — x -2370.2, z -1052.1 — Mura leonine — 550, 852
-562. fuori — quanto 1 — x -2375.5, z -1059.8 — Mura leonine — 852
-563. fuori — quanto 1 — x 2608.8, z 103.1 — Acquedotti — 235
-564. fuori — quanto 1 — x -2398.3, z -1049.5 — Mura leonine — 550, 550, 852, 852
-565. fuori — quanto 1 — x -2409.5, z -1050.3 — Mura leonine — 550, 852
-566. fuori — quanto 1 — x -2416.1, z -1053.9 — Mura leonine — 550, 852
-567. fuori — quanto 1 — x -2423.3, z -1055.3 — Mura leonine — 550, 852
-568. fuori — quanto 1 — x -2402.9, z -1114.7 — Mura leonine — 800, 800, 852, 852
-569. fuori — quanto 1 — x -2401.1, z -1129.2 — Mura leonine — 800, 852
-570. fuori — quanto 1 — x -2409.1, z -1118.9 — Mura leonine — 800, 852
-571. fuori — quanto 1 — x -2410.6, z -1130.6 — Mura leonine — tutti gli anni
-572. fuori — quanto 1 — x -2416.4, z -1137.4 — Mura leonine — 800, 800, 852, 852
-573. fuori — quanto 1 — x -2423.6, z -1127.2 — Mura leonine — 800, 852
-574. fuori — quanto 1 — x -2426.3, z -1125.5 — Mura leonine — 800, 852
-575. fuori — quanto 1 — x 1623.9, z -2150.9 — Mura Aureliane (437 m) — 235
-576. fuori — quanto 1 — x -481.4, z 2780 — Monte Testaccio (934 m) — 300
-577. fuori — quanto 1 — x 1717.6, z -3798.1 — Sant'Agnese, la basilica di Costantina (993 m) — 300
-578. fuori — quanto 1 — x -3160.1, z 3890.2 — San Paolo fuori le mura (2416 m) — 300
+416. fuori — quanto 1 — x -1399, z -887.3 — Arco di Graziano, Valentiniano e Teodosio (162 m) — 235
+417. fuori — quanto 1 — x -1527.9, z -643.8 — Arco di Graziano, Valentiniano e Teodosio (296 m) — 235
+418. fuori — quanto 1 — x -1609.9, z 421.8 — Cantine del vino (484 m) — 235, 300, 300
+419. fuori — quanto 1 — x -1533.5, z -653.9 — Arco di Graziano, Valentiniano e Teodosio (285 m) — 300
+420. fuori — quanto 1 — x -1617, z 423.7 — Cantine del vino (488 m) — 235
+421. fuori — quanto 1 — x 858.4, z -1441.8 — Horti Sallustiani (157 m) — 235
+422. fuori — quanto 1 — x -472.3, z 1612.4 — Piramide Cestia (193 m) — 235
+423. fuori — quanto 1 — x -1541.3, z -672.6 — Arco di Graziano, Valentiniano e Teodosio (266 m) — 235
+424. fuori — quanto 1 — x -469.5, z 1620.7 — Piramide Cestia (184 m) — 235
+425. fuori — quanto 1 — x -1439, z -889.3 — Arco di Graziano, Valentiniano e Teodosio (124 m) — 300
+426. fuori — quanto 1 — x -1647.7, z 430.9 — Cantine del vino (506 m) — 235, 300
+427. fuori — quanto 1 — x -1661.1, z 435.4 — Cantine del vino (516 m) — 300
+428. fuori — quanto 1 — x 891.7, z -1474.9 — Horti Sallustiani (137 m) — 300
+429. fuori — quanto 1 — x -1669.9, z 437.2 — Cantine del vino (521 m) — 235
+430. fuori — quanto 1 — x 906.3, z -1488.4 — Horti Sallustiani (132 m) — 235
+431. fuori — quanto 1 — x 1633.6, z 627 — San Giovanni in Laterano (61 m) — 235
+432. fuori — quanto 1 — x -324.9, z 1722 — Piramide Cestia (68 m) — 300
+433. fuori — quanto 1 — x 925, z -1504.9 — Horti Sallustiani (129 m) — 235
+434. fuori — quanto 1 — x -316.7, z 1738.8 — Piramide Cestia (61 m) — 235, 300
+435. fuori — quanto 1 — x -312.2, z 1742.2 — Piramide Cestia (62 m) — 235
+436. fuori — quanto 1 — x -311.1, z 1747.7 — Piramide Cestia (60 m) — 235
+437. fuori — quanto 1 — x -1524.4, z -910.3 — Arco di Graziano, Valentiniano e Teodosio (40 m) — 300
+438. fuori — quanto 1 — x -325.3, z 1758.3 — Piramide Cestia (42 m) — 300
+439. fuori — quanto 1 — x -315.2, z 1761.3 — Piramide Cestia (50 m) — 235
+440. fuori — quanto 1 — x -1535.9, z -919.9 — Arco di Graziano, Valentiniano e Teodosio — 235
+441. fuori — quanto 1 — x -1540.3, z -914.6 — Arco di Graziano, Valentiniano e Teodosio — 235, 300, 300
+442. fuori — quanto 1 — x -1544.5, z -931 — Arco di Graziano, Valentiniano e Teodosio — 235
+443. fuori — quanto 1 — x 953.3, z -1531.2 — Horti Sallustiani (129 m) — 235
+444. fuori — quanto 1 — x -1552.1, z -959.5 — Arco di Graziano, Valentiniano e Teodosio — 235
+445. fuori — quanto 1 — x 974.4, z -1551.1 — Horti Sallustiani (133 m) — 410
+446. fuori — quanto 1 — x -1552.6, z -972.7 — Arco di Graziano, Valentiniano e Teodosio — 300
+447. fuori — quanto 1 — x -349.6, z 1798.5 — Piramide Cestia — 235
+448. fuori — quanto 1 — x 985.4, z -1559.1 — Horti Sallustiani (138 m) — 235, 300
+449. fuori — quanto 1 — x -362.7, z 1841.5 — Piramide Cestia (50 m) — 235, 300
+450. acqua — quanto 1 — x -1563.6, z -1066.1 — Ponte Elio — 550, 800, 852
+451. acqua — quanto 1 — x -1561, z -1085.9 — Ponte Elio — 852
+452. acqua — quanto 1 — x -1566.4, z -1094.2 — Ponte Elio — 800, 852
+453. fuori — quanto 1 — x -1309.4, z 1394.4 — Horti di Cesare (216 m) — 235, 300
+454. acqua — quanto 1 — x -1562.4, z -1104.1 — Ponte Elio — 800, 852
+455. fuori — quanto 1 — x -382.8, z 1884.8 — Piramide Cestia (94 m) — 235
+456. fuori — quanto 1 — x -1567.4, z -1117.2 — Ponte Elio (34 m) — 800, 852
+457. fuori — quanto 1 — x -385.5, z 1894.3 — Piramide Cestia (104 m) — 235, 300
+458. fuori — quanto 1 — x -1612.5, z -1103.6 — Ponte Elio (39 m) — 800, 852
+459. fuori — quanto 1 — x -1624.9, z -1104.1 — Ponte Elio (48 m) — 410, 800, 852
+460. fuori — quanto 1 — x -1632.4, z -1106 — Ponte Elio (55 m) — 852
+461. fuori — quanto 1 — x -1913.1, z 514.1 — Cantine del vino (720 m) — 235, 300
+462. fuori — quanto 1 — x -1933.2, z 503.5 — Cantine del vino (725 m) — 235, 300
+463. fuori — quanto 1 — x -907.7, z 1782 — Monte Testaccio (31 m) — 300
+464. fuori — quanto 1 — x 1109.6, z -1667.8 — Mura Aureliane (226 m) — 235
+465. fuori — quanto 1 — x -1940.5, z 511.5 — Cantine del vino (736 m) — 235
+466. fuori — quanto 1 — x -1687.8, z -1101.1 — Ponte Elio (99 m) — 550, 800, 852
+467. fuori — quanto 1 — x 1124.1, z -1677.8 — Mura Aureliane (218 m) — 235
+468. fuori — quanto 1 — x -1695.8, z -1099.2 — Ponte Elio (106 m) — 852
+469. fuori — quanto 1 — x 1132.9, z -1679.6 — Mura Aureliane (218 m) — 235, 300
+470. fuori — quanto 1 — x 1137.6, z -1681.3 — Mura Aureliane (217 m) — 235
+471. fuori — quanto 1 — x 1895.2, z 742.9 — Triclinio di Leone III (133 m) — 235, 300
+472. fuori — quanto 1 — x -1721.5, z -1097.8 — Mura leonine (86 m) — 550, 800, 800, 852, 852
+473. fuori — quanto 1 — x 1153.2, z -1697.4 — Mura Aureliane (205 m) — 235
+474. fuori — quanto 1 — x 1910.6, z 752.3 — Triclinio di Leone III (149 m) — 300, 300
+475. fuori — quanto 1 — x 1158.2, z -1699.4 — Mura Aureliane (205 m) — 300
+476. fuori — quanto 1 — x 1168.9, z -1694.2 — Mura Aureliane (213 m) — 235
+477. fuori — quanto 1 — x 1917.1, z 754.9 — Triclinio di Leone III (155 m) — 235
+478. fuori — quanto 1 — x 1168.7, z -1697.1 — Mura Aureliane (210 m) — 235, 300
+479. fuori — quanto 1 — x 1163.9, z 1711.8 — Sepolcro degli Scipioni (148 m) — 300
+480. fuori — quanto 1 — x 1926.3, z 763.9 — Triclinio di Leone III (167 m) — 235
+481. fuori — quanto 1 — x 1174.4, z -1707.8 — Mura Aureliane (202 m) — 235
+482. fuori — quanto 1 — x -407.3, z 2035 — Piramide Cestia (247 m) — 235
+483. fuori — quanto 1 — x -1766.6, z -1096.8 — Portico dei pellegrini (44 m) — 550, 800, 852
+484. fuori — quanto 1 — x 1186.5, z -1712.1 — Mura Aureliane (202 m) — 235, 300
+485. fuori — quanto 1 — x 1938.1, z 776.4 — Triclinio di Leone III (184 m) — 235, 300
+486. fuori — quanto 1 — x 1188.8, z -1716.7 — Mura Aureliane (199 m) — 300
+487. fuori — quanto 1 — x 1206.1, z -1712.8 — Mura Aureliane (209 m) — 300
+488. casa — quanto 1 — x 1201.5, z -1717.2 — Mura Aureliane (203 m) — 235
+489. fuori — quanto 1 — x 1206.5, z -1716.6 — Mura Aureliane (206 m) — 235
+490. casa — quanto 1 — x 1210.8, z -1725.4 — Mura Aureliane (200 m) — 300
+491. fuori — quanto 1 — x -1803.5, z -1094.8 — Portico dei pellegrini — 800, 852
+492. fuori — quanto 1 — x 1218.6, z -1723.3 — Mura Aureliane (205 m) — 235, 235, 300
+493. fuori — quanto 1 — x 1222.6, z -1726.2 — Mura Aureliane (205 m) — 235, 300
+494. fuori — quanto 1 — x 1226.4, z -1728.3 — Mura Aureliane (205 m) — 235, 235, 300, 300
+495. fuori — quanto 1 — x -1825.1, z -1091 — Portico dei pellegrini — 852
+496. fuori — quanto 1 — x 1243.3, z -1731.7 — Mura Aureliane (210 m) — 300
+497. fuori — quanto 1 — x 1240, z -1736.2 — Mura Aureliane (205 m) — 235
+498. fuori — quanto 1 — x 1251.3, z -1731.7 — Mura Aureliane (214 m) — 235
+499. fuori — quanto 1 — x 1260.9, z -1738 — Mura Aureliane (214 m) — 235, 300
+500. fuori — quanto 1 — x 2079.2, z -549.7 — Tempio di Minerva Medica (400 m) — 300
+501. fuori — quanto 1 — x 1271.3, z -1743.8 — Mura Aureliane (216 m) — 235, 300
+502. fuori — quanto 1 — x 1273.3, z -1749.9 — Mura Aureliane (212 m) — 235, 235, 235, 300, 300
+503. fuori — quanto 1 — x 1095.6, z -1868.6 — Mura Aureliane — 235
+504. fuori — quanto 1 — x 1278.1, z -1749.1 — Mura Aureliane (216 m) — 300
+505. fuori — quanto 1 — x 2095.5, z -552.1 — Tempio di Minerva Medica (398 m) — 235, 300
+506. fuori — quanto 1 — x -1891.7, z -1087 — Portico dei pellegrini — 550, 852
+507. fuori — quanto 1 — x 1292.6, z 1760.6 — Sepolcro degli Scipioni (73 m) — 235, 300
+508. fuori — quanto 1 — x 1302, z -1755.5 — Mura Aureliane (226 m) — 235, 235
+509. fuori — quanto 1 — x -1895.7, z -1092.1 — Portico dei pellegrini — 550, 852
+510. fuori — quanto 1 — x 1306, z -1757.8 — Mura Aureliane (227 m) — 235, 300, 300
+511. fuori — quanto 1 — x 1087.3, z -1903.3 — Mura Aureliane — 235
+512. fuori — quanto 1 — x -1430.7, z 1660.7 — Magazzini di Seio (332 m) — 235, 300
+513. fuori — quanto 1 — x -1911.5, z -1081.7 — Portico dei pellegrini — 852
+514. fuori — quanto 1 — x -1910, z -1086.4 — Portico dei pellegrini — 852
+515. fuori — quanto 1 — x 1325.4, z 1765 — Sepolcro degli Scipioni (87 m) — 300
+516. fuori — quanto 1 — x -1922.6, z -1084.4 — Portico dei pellegrini — 550, 852
+517. fuori — quanto 1 — x -1940.7, z -1080.4 — Portico dei pellegrini — 550, 852, 852
+518. fuori — quanto 1 — x -1965.2, z -1077.7 — Portico dei pellegrini — 800, 852
+519. fuori — quanto 1 — x 1373, z 1774.4 — Sepolcro degli Scipioni (120 m) — 235
+520. fuori — quanto 1 — x 1380.1, z 1775.3 — Sepolcro degli Scipioni (126 m) — 235, 300
+521. fuori — quanto 1 — x 1386.3, z -1774 — Mura Aureliane (275 m) — 300
+522. fuori — quanto 1 — x -1978.4, z -1077.4 — Portico dei pellegrini — 800, 852
+523. fuori — quanto 1 — x 1390.1, z -1782.4 — Mura Aureliane (273 m) — 235
+524. fuori — quanto 1 — x -772.2, z -2124.9 — Horti degli Acilii (368 m) — 235
+525. fuori — quanto 1 — x -779.2, z -2124.5 — Horti degli Acilii (374 m) — 300
+526. fuori — quanto 1 — x 1399.3, z 1778.8 — Sepolcro degli Scipioni (142 m) — 235
+527. fuori — quanto 1 — x 1398.7, z -1780.8 — Mura Aureliane (280 m) — 235
+528. fuori — quanto 1 — x -2000.2, z -1080.4 — Portico dei pellegrini — 550, 852
+529. fuori — quanto 1 — x -2010.2, z -1078.2 — Portico dei pellegrini — 550, 852
+530. fuori — quanto 1 — x -2022.7, z -1073.9 — Portico dei pellegrini — 550, 852
+531. fuori — quanto 1 — x -2037.1, z -1077.9 — Portico dei pellegrini — 410, 550, 550, 550, 852, 852, 852
+532. fuori — quanto 1 — x -1476, z 1780 — Magazzini di Seio (417 m) — 235
+533. fuori — quanto 1 — x -2101.8, z -1076.4 — Mura leonine — 550, 852
+534. fuori — quanto 1 — x 1444.8, z -1885.9 — Mura Aureliane (271 m) — 235, 300
+535. fuori — quanto 1 — x 1449, z -1922.4 — Mura Aureliane (264 m) — 235, 300
+536. fuori — quanto 1 — x 1444.3, z -1931.8 — Mura Aureliane (257 m) — 235, 300
+537. fuori — quanto 1 — x 1450.4, z -1935.9 — Mura Aureliane (262 m) — 235, 300
+538. fuori — quanto 1 — x -2171.3, z -1069.9 — Mura leonine — 550, 852
+539. fuori — quanto 1 — x 1448.8, z -1945.6 — Mura Aureliane (258 m) — 235
+540. fuori — quanto 1 — x -2184.4, z -1071.3 — Mura leonine — 852
+541. fuori — quanto 1 — x -2192.8, z -1071.9 — Mura leonine — 550, 852
+542. fuori — quanto 1 — x -2196.5, z -1070.7 — Mura leonine — 550, 852
+543. fuori — quanto 1 — x 2372.6, z -621.5 — Tempio di Minerva Medica (483 m) — 235
+544. fuori — quanto 1 — x -1498.1, z 1950.9 — Magazzini di Seio (534 m) — 235, 300
+545. fuori — quanto 1 — x 1479.2, z -1992.6 — Mura Aureliane (281 m) — 235, 300, 300
+546. fuori — quanto 1 — x 1488.3, z -1992.6 — Mura Aureliane (290 m) — 235, 300
+547. fuori — quanto 1 — x -2247.4, z -1068.6 — Mura leonine — 550, 852
+548. fuori — quanto 1 — x -1494.3, z 1995.5 — Magazzini di Seio (562 m) — 235
+549. fuori — quanto 1 — x 2496.5, z 92 — Acquedotti — 235, 300
+550. fuori — quanto 1 — x 1494.8, z -2004 — Mura Aureliane (296 m) — 235
+551. fuori — quanto 1 — x 2428.8, z -660.2 — Tempio di Minerva Medica (541 m) — 300
+552. fuori — quanto 1 — x -2285.8, z -1065.3 — Mura leonine — 852
+553. fuori — quanto 1 — x -2314.8, z -1054 — Mura leonine — 550, 852
+554. fuori — quanto 1 — x -2314.5, z -1059.5 — Mura leonine — 550, 852
+555. fuori — quanto 1 — x 2556.7, z 88.1 — Acquedotti — 235, 235, 300
+556. fuori — quanto 1 — x 2557.3, z 82.2 — Acquedotti — 235, 300
+557. fuori — quanto 1 — x 2575.6, z 93 — Acquedotti — 235
+558. fuori — quanto 1 — x 2482.2, z -694.7 — San Lorenzo, la basilica maggiore (567 m) — 235
+559. fuori — quanto 1 — x -2348.1, z -1063.8 — Mura leonine — 550, 852
+560. fuori — quanto 1 — x -2370.2, z -1052.1 — Mura leonine — 550, 852
+561. fuori — quanto 1 — x -2375.5, z -1059.8 — Mura leonine — 852
+562. fuori — quanto 1 — x 2608.8, z 103.1 — Acquedotti — 235
+563. fuori — quanto 1 — x -2398.3, z -1049.5 — Mura leonine — 550, 550, 852, 852
+564. fuori — quanto 1 — x -2409.5, z -1050.3 — Mura leonine — 550, 852
+565. fuori — quanto 1 — x -2416.1, z -1053.9 — Mura leonine — 550, 852
+566. fuori — quanto 1 — x -2423.3, z -1055.3 — Mura leonine — 550, 852
+567. fuori — quanto 1 — x -2402.9, z -1114.7 — Mura leonine — 800, 800, 852, 852
+568. fuori — quanto 1 — x -2401.1, z -1129.2 — Mura leonine — 800, 852
+569. fuori — quanto 1 — x -2409.1, z -1118.9 — Mura leonine — 800, 852
+570. fuori — quanto 1 — x -2410.6, z -1130.6 — Mura leonine — tutti gli anni
+571. fuori — quanto 1 — x -2416.4, z -1137.4 — Mura leonine — 800, 800, 852, 852
+572. fuori — quanto 1 — x -2423.6, z -1127.2 — Mura leonine — 800, 852
+573. fuori — quanto 1 — x -2426.3, z -1125.5 — Mura leonine — 800, 852
+574. fuori — quanto 1 — x 1623.9, z -2150.9 — Mura Aureliane (437 m) — 235
+575. fuori — quanto 1 — x -481.4, z 2780 — Monte Testaccio (934 m) — 300
+576. fuori — quanto 1 — x 1717.6, z -3798.1 — Sant'Agnese, la basilica di Costantina (993 m) — 300
+577. fuori — quanto 1 — x -3160.1, z 3890.2 — San Paolo fuori le mura (2416 m) — 300
 
 ## ingombri.case
 

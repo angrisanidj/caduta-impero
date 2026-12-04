@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-04T12:05:46.091Z",
- "commit": "4538048",
- "costruzione_ms": 22407,
+ "quando": "2026-12-04T13:40:55.019Z",
+ "commit": "344082f",
+ "costruzione_ms": 25807,
  "anni": {
   "235": {
    "anno": 235,
@@ -5358,7 +5358,7 @@
        "dove": "Sepolcro degli Scipioni (126 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1913.1,
        "z": 514.1,
        "che": "fuori",
@@ -5598,7 +5598,7 @@
        "dove": "Isola Tiberina (154 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1034.2,
        "z": 312.1,
        "che": "fuori",
@@ -7791,12 +7791,12 @@
       }
      ],
      "perMille": {
-      "fuori": 81,
+      "fuori": 80,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47040
+     "figure": 47004
     },
     "dati.monumenti": {
      "n": 1,
@@ -7815,14 +7815,14 @@
     }
    },
    "tempi": {
-    "prepara": 2169,
-    "strade": 754,
-    "piani": 179,
-    "acquedotti": 20,
-    "appoggio": 126,
-    "ingombri": 535,
-    "facce": 119,
-    "gente": 137
+    "prepara": 2233,
+    "strade": 825,
+    "piani": 180,
+    "acquedotti": 26,
+    "appoggio": 131,
+    "ingombri": 639,
+    "facce": 203,
+    "gente": 154
    },
    "dati": {
     "tappe": 59,
@@ -7836,11 +7836,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 247,
-    "triangoli": 1798930,
+    "disegni": 248,
+    "triangoli": 1795704,
     "programmi": 68
    },
-   "ms": 4128
+   "ms": 4524
   },
   "300": {
    "anno": 300,
@@ -15663,12 +15663,12 @@
       }
      ],
      "perMille": {
-      "fuori": 83,
+      "fuori": 82,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 41760
+     "figure": 41748
     },
     "dati.monumenti": {
      "n": 1,
@@ -15687,14 +15687,14 @@
     }
    },
    "tempi": {
-    "prepara": 1152,
-    "strade": 603,
-    "piani": 108,
+    "prepara": 1228,
+    "strade": 627,
+    "piani": 131,
     "acquedotti": 11,
-    "appoggio": 106,
-    "ingombri": 448,
-    "facce": 138,
-    "gente": 100
+    "appoggio": 149,
+    "ingombri": 498,
+    "facce": 140,
+    "gente": 124
    },
    "dati": {
     "tappe": 59,
@@ -15708,11 +15708,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 229,
-    "triangoli": 2049789,
+    "disegni": 230,
+    "triangoli": 2049387,
     "programmi": 68
    },
-   "ms": 2750
+   "ms": 3005
   },
   "410": {
    "anno": 410,
@@ -20217,7 +20217,7 @@
      ]
     },
     "gente": {
-     "n": 61,
+     "n": 59,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -20566,23 +20566,15 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Elio (48 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1523.7,
-       "z": -638.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (301 m)"
       }
      ],
      "perMille": {
-      "fuori": 61,
+      "fuori": 59,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2364
+     "figure": 2358
     },
     "dati.monumenti": {
      "n": 1,
@@ -20601,14 +20593,14 @@
     }
    },
    "tempi": {
-    "prepara": 2055,
-    "strade": 605,
-    "piani": 125,
-    "acquedotti": 10,
-    "appoggio": 92,
-    "ingombri": 428,
-    "facce": 110,
-    "gente": 37
+    "prepara": 2823,
+    "strade": 576,
+    "piani": 105,
+    "acquedotti": 7,
+    "appoggio": 183,
+    "ingombri": 462,
+    "facce": 143,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
@@ -20622,11 +20614,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 269,
-    "triangoli": 2171441,
+    "disegni": 270,
+    "triangoli": 2173051,
     "programmi": 70
    },
-   "ms": 3577
+   "ms": 4427
   },
   "550": {
    "anno": 550,
@@ -25919,14 +25911,14 @@
     }
    },
    "tempi": {
-    "prepara": 908,
-    "strade": 546,
-    "piani": 127,
-    "acquedotti": 20,
-    "appoggio": 122,
-    "ingombri": 538,
-    "facce": 155,
-    "gente": 19
+    "prepara": 928,
+    "strade": 574,
+    "piani": 117,
+    "acquedotti": 11,
+    "appoggio": 128,
+    "ingombri": 453,
+    "facce": 119,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -25940,11 +25932,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 234,
-    "triangoli": 2628057,
+    "disegni": 235,
+    "triangoli": 2628239,
     "programmi": 70
    },
-   "ms": 2501
+   "ms": 2420
   },
   "800": {
    "anno": 800,
@@ -30724,7 +30716,7 @@
      ]
     },
     "gente": {
-     "n": 399,
+     "n": 412,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -31484,12 +31476,12 @@
       }
      ],
      "perMille": {
-      "fuori": 385,
+      "fuori": 398,
       "sotto": 0,
       "casa": 0,
-      "acqua": 15
+      "acqua": 14
      },
-     "figure": 1222
+     "figure": 1262
     },
     "dati.monumenti": {
      "n": 1,
@@ -31508,14 +31500,14 @@
     }
    },
    "tempi": {
-    "prepara": 1664,
-    "strade": 708,
-    "piani": 131,
-    "acquedotti": 11,
-    "appoggio": 113,
-    "ingombri": 582,
-    "facce": 197,
-    "gente": 29
+    "prepara": 1010,
+    "strade": 529,
+    "piani": 117,
+    "acquedotti": 13,
+    "appoggio": 115,
+    "ingombri": 508,
+    "facce": 185,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
@@ -31530,10 +31522,10 @@
    },
    "peso": {
     "disegni": 251,
-    "triangoli": 2951823,
+    "triangoli": 2951835,
     "programmi": 70
    },
-   "ms": 3522
+   "ms": 2584
   },
   "852": {
    "anno": 852,
@@ -37540,14 +37532,14 @@
     }
    },
    "tempi": {
-    "prepara": 1340,
-    "strade": 639,
-    "piani": 201,
-    "acquedotti": 14,
-    "appoggio": 123,
-    "ingombri": 572,
-    "facce": 129,
-    "gente": 28
+    "prepara": 995,
+    "strade": 514,
+    "piani": 188,
+    "acquedotti": 13,
+    "appoggio": 133,
+    "ingombri": 559,
+    "facce": 146,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -37562,15 +37554,15 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2964757,
+    "triangoli": 2964769,
     "programmi": 71
    },
-   "ms": 3125
+   "ms": 2657
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 10517,
+  "ms": 11411,
   "errori": 0,
   "testi": []
  },

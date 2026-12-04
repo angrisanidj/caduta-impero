@@ -1331,7 +1331,7 @@ function disegnaMilvio(svg,S,W,H){
   var tM=tx(gB,0,0,'ig-m-et-es mass','Massenzio','end'), tC=tx(gB,0,0,'ig-m-et-es cost','Costantino','end');
   var aOvest=Pp(piu(B0,80,90))[0]-largo(tC)>pb[0]+6, mOvest=Pp(piu(B0,74,32))[0]-largo(tM)>pb[0]+6;
   if(!aOvest) tC.setAttribute('text-anchor','start'); if(!mOvest) tM.setAttribute('text-anchor','start');
-  var gMi=el('g',{'class':'ig-f'},gB), lMi=Pp(piu(B0,-30,9));      // fra le file di Massenzio e il fiume (26 novembre 2026: a 13 toccava le file) var tAl=tx(gMi,lMi[0],lMi[1],'ig-m-alle','il Tevere alle spalle','middle');
+  var gMi=el('g',{'class':'ig-f'},gB), lMi=Pp(piu(B0,-30,9)); var tAl=tx(gMi,lMi[0],lMi[1],'ig-m-alle','il Tevere alle spalle','middle');      // fra le file di Massenzio e il fiume (26 novembre 2026: a 13 toccava le file); 4 dicembre 2026: la scritta era finita dentro questo commento e non si disegnava più
   /* il pannello accanto: la data, la legenda, le parole delle fonti */
   var xL=oriz?pb[0]+pb[2]+30:pad, yL=oriz?pad+6:pb[1]+pb[3]+12, wL=oriz?W-xL-pad:W-2*pad, hL=oriz?H-2*pad:H-yL-4, gL=el('g',{'class':'ig-m-lato'},gB);
   if(sovr){ wL=136; hL=58; xL=pb[0]+pb[2]-wL-10; yL=pb[1]+46; el('rect',{x:r1(xL-8),y:r1(yL-6),width:wL+14,height:hL+6,rx:8,'class':'ig-m-sovr'},gL); }

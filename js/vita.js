@@ -105,11 +105,11 @@ function rotta(j,b){      // il percorso della persona j, che abita b: [x, z, y,
    nel cortile, nell'orto e sulla scala esterna della casa a due piani. Quante: secondo la gente per lotto dell'anno (popolazione divisa per i lotti abitati, rispetto a
    REF_LOTTO), scelte dal posto (RM.grana, mai rnd); stato funzione del solo anno. Numero, posti e pose sono uno schema, detto nel piede. */
 var CC=false, CG={n:0, p:new Float32Array(0), g:{}}, CGC=6, REF_LOTTO=380, SOGLIA=[.055,.1,.16,.23,.31,.4];      // SOGLIA: quanto fuori dal muro si cerca il lastricato davanti a una bottega (unità)
-function suVicolo(x,z){ var cx=Math.floor(x/CVL), cz=Math.floor(z/CVL), a, c, k, q, L, i, e, best=null, bd=1e9;      // la quota del vicolo disegnato in un punto, o null
+function suVicolo(x,z,marg){ var mg=marg==null?-.03:marg, cx=Math.floor(x/CVL), cz=Math.floor(z/CVL), a, c, k, q, L, i, e, best=null, bd=1e9;      // la quota del vicolo disegnato in un punto, o null; marg: quanto oltre l'orlo (le fontane, 4 dicembre 2026; di norma 3 cm dentro)
   for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=gVL[(cx+a)+','+(cz+c)]; if(!q) continue;
     for(k=0;k<q.length;k+=2){ L=VLI[q[k]]; i=q[k+1]; if(i>=L.n-1) continue; e=i+1;
       var ax=L.p[i*4], az=L.p[i*4+1], ux=L.p[e*4]-ax, uz=L.p[e*4+1]-az, l2=ux*ux+uz*uz||1e-9, t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/l2)), d=Math.hypot(x-ax-ux*t,z-az-uz*t), hw=L.p[i*4+3]+(L.p[e*4+3]-L.p[i*4+3])*t;
-      if(d<hw-.03 && d<bd){ bd=d; best=L.p[i*4+2]+(L.p[e*4+2]-L.p[i*4+2])*t; } } }
+      if(d<hw+mg && d<bd){ bd=d; best=L.p[i*4+2]+(L.p[e*4+2]-L.p[i*4+2])*t; } } }
   return best; }
 function dentroBox(o,x,z,m){ var c2=Math.cos(o.ry), s2=Math.sin(o.ry), dx=x-o.x, dz=z-o.z; return Math.abs(dx*c2-dz*s2)<o.w/2+m && Math.abs(dx*s2+dz*c2)<o.d/2+m; }
 function zonaFino(x,z){ var fino=9999, i, q; for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(Math.abs(x-q.x)>45 || Math.abs(z-q.z)>45) continue;      // -1: dentro un monumento; se no fino a quale anno il posto è libero (un cantiere che arriva)
@@ -163,6 +163,47 @@ function genteCase(anno){ if(!CC) preparaCase();
   var p=new Float32Array(out), g={}; for(k=0;k<p.length/5;k++){ var key=(Math.floor(p[k*5]/CGC)+2000)*4096+Math.floor(p[k*5+2]/CGC)+2000; (g[key]||(g[key]=[])).push(k); }
   CG={n:p.length/5, p:p, g:g, k:ks}; C.totale=CG.n; CONTA_CASE=C; }
 RM.genteCaseConta=function(posti){ return posti?CG:CONTA_CASE; };      // per le prove: quante persone ferme nelle case quest'anno, per specie di posto (con posti: l'elenco)
+/* ---------- i banconi delle botteghe (4 dicembre 2026) ----------
+   L'utente: «Fai un check anche sulle fontane ed i negozi per le strade». Fonti lette (src/testi/vita-roma-fonti.md, «La strada: lettighe, carri, fontane, botteghe»):
+   Marziale VII 61: prima di Domiziano il bottegaio aveva preso tutta la città («Abstulerat totam temerarius institor urbem»); dopo l'editto «Tonsor, copo, cocus, lanius sua
+   limina servant»: ognuno sta sulla sua soglia, e la via è sgombra. Smith, «Taberna»: l'editto confinò le botteghe «within the areas of the houses». Ostia, Caseggiato del
+   Termopolio (ostia-antica.org, I,II,5): «an L-shaped bar counter», rivestito di marmo di recupero, con le mensole a gradini; banconi così si vedono nelle fotografie guardate
+   di Pompei («Thermopolium with counter holes…», «Marble surfaced counter of a thermopolium, Pompeii») e di Ostia: in muratura, alti circa un metro, il piano di marmo con le
+   bocche dei dolii, sulla soglia della bottega aperta sulla strada. Quindi: niente banchi, tende o merce in mezzo alla via (Marziale); il bancone sta nella soglia, dentro il
+   filo del muro per due terzi, e sporge appena. Dove: le botteghe a terra delle insulae abitate (la trama dei muri, texMuri in js/citta.js, ne ha sei per lato: i banconi
+   stanno davanti a una di quelle porte), solo dove davanti passa una via o un vicolo, come la gente sulla soglia (preparaCase). Quante: un bancone in un'insula su quattro,
+   scelto dal posto (RM.grana): quante botteghe fossero osterie non è nelle fonti lette, SCHEMA detto nel piede. Quando: finché la casa romana è abitata e fino al 600; dopo il
+   VI secolo nessuna fonte letta parla di botteghe, e nelle case altomedievali non ce ne sono. Nessun disegno in più di notte o di giorno: è una maglia ferma a istanze. */
+var BANCO_U=[-.416,-.25,-.083,.083,.25,.416], BANCO_FINE=600, BC=false;
+function preparaBanconi(){ BC=true;
+  isolati.forEach(function(b,n){ b.bc=null; if(b.tipo>2 || b.fm===6 || b.fm===7) return;
+    var L=[], f, q;
+    for(f=0;f<4;f++){ var a=b.ry+f*Math.PI/2, ox=Math.sin(a), oz=Math.cos(a), e0=(f%2?b.w:b.d)/2, lun=f%2?b.d:b.w, tx=Math.cos(a), tz=-Math.sin(a);
+      for(q=0;q<BANCO_U.length;q++){ var u=BANCO_U[q], x=b.x+ox*e0+tx*u*lun, z=b.z+oz*e0+tz*u*lun, y=null, s;
+        for(s=0;s<4 && y==null;s++){ var xs=b.x+ox*(e0+SOGLIA[s])+tx*u*lun, zs=b.z+oz*(e0+SOGLIA[s])+tz*u*lun; y=RM.quotaStrada?RM.quotaStrada(xs,zs):null; if(y==null) y=suVicolo(xs,zs); }      // davanti, entro 2,3 m dal muro, il lastricato di una via o di un vicolo
+        if(y==null || y-b.y>.25 || y-b.y<-.1 || fuoriAperto(x,z)) continue;      // la strada all'altezza della soglia (sui pendii, dove la casa sta più in alto o più in basso della via, niente)
+        if(b.vicini.some(function(v){ return dentroBox(isolati[v],x+ox*.06,z+oz*.06,.02); })) continue;
+        var fi=zonaFino(x+ox*.06,z+oz*.06); if(fi<0) continue;
+        L.push({x:x, z:z, y:y, yaw:a, fino:fi, r:RM.grana(n*13+f*7+q,587)}); } }
+    if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; } }); }
+var mBanchi=null;
+function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xe4dccb), MUR=RM.col(0xb7a58b), BOC=RM.col(0x3a2c22);      // in metri, la fronte verso +z (la strada); x lungo il muro
+  function facce(g,quali){ var q=g.toNonIndexed(), P=q.attributes.position.array, Nn=q.attributes.normal.array, p=[], nn=[];      // solo le facce che si vedono (ordine di BoxGeometry: +x, -x, +y, -y, +z, -z)
+    quali.forEach(function(f){ for(var i=f*18;i<f*18+18;i++){ p.push(P[i]); nn.push(Nn[i]); } });
+    var r=new THREE.BufferGeometry(); r.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); r.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3)); return r; }
+  B.metti(facce(scat(2.3,.97,.62,0,.485,-.06),[0,1,4]),MUR).metti(facce(scat(2.3,.97,.62,0,.485,-.06),[2]),MAR);      // il corpo in muratura (fianchi e fronte) e il piano di marmo; sporge 25 cm dal muro; fondo e retro non si vedono
+  [-.65,0,.65].forEach(function(x){ B.metti(new THREE.PlaneGeometry(.34,.34).rotateX(-Math.PI/2).translate(x,.972,-.06),BOC); });      // le bocche dei dolii (il braccio della L sta dentro la bottega, che nel modello è un muro pieno: non si disegna). 14 triangoli in tutto
+  return B.geometria(Math.max(1,N)); })();
+  mBanchi=new THREE.InstancedMesh(geoBanco,matAn,Math.max(1,N)); mBanchi.count=0; mBanchi.visible=false; mBanchi.frustumCulled=false; mBanchi.castShadow=false; mBanchi.receiveShadow=true; mBanchi.userData.gruppo='vita'; RM.scene.add(mBanchi);
+  mBanchi.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,N)*3).fill(1),3); }      // fatta alla prima chiamata: Pz e il materiale degli animali stanno più sotto nel file
+var CONTA_BANCHI=0;
+function banconiAnno(anno){ if(!BC) preparaBanconi(); if(!mBanchi) faiBanchi();
+  var o=new THREE.Object3D(), n=0, k, b;
+  if(anno<BANCO_FINE) for(k=0;k<N;k++){ b=isolati[k]; if(!b.bc || !(b.a0>.5) || anno>=b.medDa || anno>=b.bc.fino) continue;
+    if(RM.grana(k*5+2,591)>=.25) continue;      // un'insula su quattro
+    o.position.set(b.bc.x,b.bc.y,b.bc.z); o.rotation.set(0,b.bc.yaw,0); o.scale.setScalar(1); o.updateMatrix(); mBanchi.setMatrixAt(n++,o.matrix); }
+  mBanchi.count=n; mBanchi.visible=n>0; mBanchi.instanceMatrix.needsUpdate=true; CONTA_BANCHI=n; }
+RM.banconiConta=function(){ return CONTA_BANCHI; };      // per le prove
 
 /* ---------- i luoghi dove la gente si raccoglie ----------
    Per ogni luogo: centro e semiassi (unità della scena), n = quante figure al pieno (gradino «media», PC), anni, e se il numero segue la popolazione (di norma sì) o resta fisso
@@ -640,6 +681,42 @@ function istanze(geo,n,ombra){ var m=new THREE.InstancedMesh(geo,matAn,n); m.ins
 var mCarri=istanze(geoCarro(),NCAR,true), mMuli=istanze(geoMulo(),NMUL,false), mMerc=istanze(geoMercato(),28,false);      // tre disegni in tutto; muli e banchi senza ombra (piccoli: costerebbero un disegno e migliaia di triangoli in più)
 mMerc.instanceMatrix.setUsage(THREE.StaticDrawUsage);
 var oT=new THREE.Object3D();
+/* ---------- le lettighe (4 dicembre 2026) ----------
+   L'utente: «Nè le lettighe?». Fonti lette (src/testi/vita-roma-fonti.md, «La strada: lettighe, carri, fontane, botteghe»): Smith, «Lectica» (LacusCurtius): un letto col tetto
+   «of skin or leather expanded over it and supported by four posts», i lati coperti da tende («vela, plagae»), portato da schiavi (lecticarii) «by means of poles (asseres)»
+   che stavano «on the shoulders»; di solito due portatori, da due a otto («hexaphoron or octophoron» con sei o otto); davanti uno schiavo, l'«anteambulo», che faceva largo;
+   in città la usavano soprattutto le donne, poi «every wealthy Roman kept one or more». Ammiano XIV 6, 16 (anni 350-390): matrone che corrono «through all quarters of the city
+   with covered heads and in closed litters». Girolamo, lettera 22 (384): lettighe ed eunuchi davanti; polemico, e gli eunuchi non si disegnano (basta l'anteambulo di Smith).
+   Anni: dal 350 al 400, quanto coprono Ammiano e Girolamo (Smith non dà notizie per il III secolo; la fine al 400 è una scelta, detta nel piede). Di giorno, non negli assedi.
+   Disegno (Rich, Illustrated Companion, «Lectica», guardato su Commons): un letto con le testate, quattro montanti, tetto di cuoio ad arco, tende chiuse; sei portatori
+   (l'«hexaphoron» di Smith: tre davanti e tre dietro, quello di mezzo sotto una traversa: SCHEMA), l'anteambulo quattro metri avanti. Tende di lino non tinto, tetto di cuoio:
+   il colore delle tende non è nelle fonti. Quante: poche, sono dei ricchi (quattro al gradino «media», sei a «massima», uno sul telefono: numero SCHEMA). Una maglia a
+   istanze, senza ombra, circa 950 triangoli per lettiga. */
+var C_TENDA=RM.col(0xd9cdb2), C_TETTO=RM.col(0x6a4a30);
+function portatore(B,x0,z0,fs,veste,braccio){      // un uomo a piedi, la testa verso +z; braccio: x della stanga sopra la spalla (o null)
+  var pel=PELLE[(Math.abs(Math.round(x0*7+z0*3)))%PELLE.length];
+  [-1,1].forEach(function(s){ var x=x0+s*.09, fa=(s<0?0:Math.PI)+fs;      // poche facce: circa 90 triangoli per uomo
+    B.metti(tratto([x,.9,z0],[x,.42,z0],.075,.06,4),veste,.9,fa,z0).metti(tratto([x,.42,z0],[x,.02,z0+.03],.055,.045,3),pel,.9,fa,z0); });
+  B.metti(tratto([x0,.78,z0],[x0,1.42,z0],.2,.16,5),veste).metti(palla(.1,.12,.11,x0,1.6,z0,5),pel);
+  [-1,1].forEach(function(s){ var sx=x0+s*.19;
+    if(braccio!=null && Math.sign(braccio-x0)===s) B.metti(tratto([sx,1.38,z0],[braccio,1.5,z0+.16],.045,.04,3),pel);      // la mano sulla stanga
+    else B.metti(tratto([sx,1.38,z0],[sx+s*.03,.92,z0+.05],.045,.04,3),pel); }); }
+function geoLettiga(n){ var B=new Pz(), X=.5, Lz=2.75;
+  B.metti(scat(.86,.34,2.0,0,1.12,0),LEGNO).metti(scat(.9,.06,2.04,0,1.3,0),LEGNO);      // il letto
+  [-1,1].forEach(function(s){ B.metti(scat(.9,.55,.06,0,1.55,s*1.01),LEGNO);      // le testate
+    [-1,1].forEach(function(t){ B.metti(scat(.06,.78,.06,t*.43,1.7,s*.98),LEGNO); }); });      // i quattro montanti
+  B.metti(new THREE.CylinderGeometry(.5,.5,2.1,8,1,true,-Math.PI/2,Math.PI).rotateX(-Math.PI/2).scale(1,.42,1).translate(0,2.06,0),C_TETTO);      // il tetto di cuoio ad arco
+  B.metti(scat(.02,.72,1.96,-.44,1.7,0),C_TENDA).metti(scat(.02,.72,1.96,.44,1.7,0),C_TENDA).metti(scat(.86,.6,.02,0,1.62,1.04),C_TENDA).metti(scat(.86,.6,.02,0,1.62,-1.04),C_TENDA);      // le tende chiuse
+  [-1,1].forEach(function(s){ B.metti(scat(.07,.07,2*Lz,s*X,1.47,0),LEGNO); B.metti(scat(2*X+.07,.06,.07,0,1.47,s*(Lz-.12)),LEGNO); });      // le due stanghe e le traverse ai capi
+  var V=[LT.bianco,LT.crema,LT.grigio,LT.bianco,LT.crema,LT.grigio];
+  [-1,1].forEach(function(s,q){ [-X+.15,0,X-.15].forEach(function(x,k){ var z=s*(Lz-(k===1?.12:.42)), br=k===1?null:(x<0?-X:X);
+    portatore(B,x,z,(k+q)*.9,V[q*3+k],br); }); });
+  portatore(B,0,Lz+1.4,2.1,LT.crema,null);      // l'anteambulo, davanti
+  return B.geometria(n); }
+var LETT0=RM.piccolo?2:4, NLET=Math.round(LETT0*GMAX), mLett=istanze(geoLettiga(NLET),NLET,false);
+var lV=new Uint16Array(NLET), lC=new Float32Array(NLET), lR=new Float32Array(NLET), lT=new Float32Array(NLET), lVel=new Float32Array(NLET), lDir=new Float32Array(NLET), lVira=new Float32Array(NLET);
+for(i=0;i<NLET;i++){ lR[i]=6+hh(i,41)*14; lT[i]=(hh(i,42)*2-1)*lR[i]; lVel[i]=.055*(.9+.2*hh(i,43)); lDir[i]=hh(i,44)<.5?-1:1; }      // a passo d'uomo (circa 1,1 m al secondo)
+var LETT_DA=350, LETT_A=400;
 /* i banchi dell'Emporio sui posti liberi della striscia: banchi verso il portico, anfore e sacchi verso la banchina; i venditori dietro i banchi */
 function posaBanchi(L){
   if(!L.porto) return; var riva=[], terra=[], k, x, z, df;
@@ -675,8 +752,20 @@ function scegliCarri(anno){
   RM.vitaCantieri=k/2;
   for(j=k;j<NC;j++){ var u=hh(j,11)*tot, lo=0, hi=NCAMP-1; while(lo<hi){ var m=(lo+hi)>>1; if(cumC[m]<u) lo=m+1; else hi=m; }
     cV[j]=CAMP[lo*3]; cC[j]=CAMP[lo*3+1]; if(j<NCAR){ cTipo[j]=hh(j,12)<.45?0:2; cR[j]=8+hh(j,13)*22; } }      // vuoti o con sacchi
+  for(j=0;j<NLET;j++){ var u2=hh(j,45)*tot, lo2=0, hi2=NCAMP-1; while(lo2<hi2){ var m2=(lo2+hi2)>>1; if(cumC[m2]<u2) lo2=m2+1; else hi2=m2; } lV[j]=CAMP[lo2*3]; lC[j]=CAMP[lo2*3+1]; }      // le lettighe: sulle vie, come i carri
   nCarCant=k; }
 var nCarCant=0;
+/* Sotto un arco o in una porta (RM.strozzature di js/monumenti.js, con i loro anni) carri, muli e lettighe stanno dentro il fornice (4 dicembre 2026): prima tenevano la destra
+   a 2-3 m dalla mezzeria anche dove la via si stringe a una luce di 4 m, e passavano dentro i piloni. lm: per ogni punto di ogni via, quanto ci si può scostare dalla mezzeria
+   (unità); si rifà solo quando cambia l'insieme delle strettoie accese nell'anno. */
+var firmaStr='';
+function strettoie(anno){ var S=RM.strozzature||[], on=[], k;
+  for(k=0;k<S.length;k++){ var q=S[k]; if(anno>=(q[4]==null?-1e5:q[4]) && anno<(q[5]==null?1e5:q[5])) on.push(k); }
+  var f=on.join(','); if(f===firmaStr && vie[0].lm) return; firmaStr=f;
+  vie.forEach(function(v){ if(!v.lm) v.lm=new Float32Array(v.p.length); v.lm.fill(9);
+    if(!v.ok){ v.ok=new Uint8Array(v.p.length); for(var i=0;i<v.p.length;i++){ var c=RM.campoStrade?RM.campoStrade(v.p[i].x,v.p[i].z):null; v.ok[i]=(!c || c.c<.05)?1:0; } } });      // 4 dicembre 2026: i punti della via dove il nastro lastricato non c'è (capi tagliati agli incroci e nei fori, tratti dentro i monumenti): lì carri, muli e lettighe non passano (prima uno su dieci camminava sulla terra, fino a 16 m fuori dalla via)
+  on.forEach(function(k){ var q=S[k], R=q[2]+.3, R2=R*R, lim=Math.max(0,q[3]-.1);
+    vie.forEach(function(v){ for(var i=0;i<v.p.length;i++){ var dx=v.p[i].x-q[0], dz=v.p[i].z-q[1]; if(dx*dx+dz*dz<R2 && v.lm[i]>lim) v.lm[i]=lim; } }); }); }
 /* Le ronde dei vigili (Digesto I 15, 3: sette coorti, una ogni due regioni; il prefetto «per totam noctem vigilare»; graffiti di un posto di guardia in Trastevere dal 215 al 245,
    Platner, Cohortium Vigilum Stationes). Solo di notte e solo nel III secolo: dopo, le fonti lette non descrivono ronde per le vie di Roma. Vesti e attrezzi non sono descritti:
    la stessa veste di lana non tinta della gente comune.
@@ -868,6 +957,7 @@ function muoviGente(dt){
 /* carri e muli: avanti e indietro sul loro tratto, tenendo la destra; in fondo al tratto girano sul posto in tre secondi */
 function muoviCarri(dt,fr,nt){
   var giorno=1-nt, k, o, j, v, np, t, i0, f, pa, pb, ex, ez, el, x, z, y, ang, lat;
+  if(!vie[0].lm) strettoie(annoOra);
   var nCg=Math.round(CARRI0*fr*quotaGente*(giorno+1.6*nt)*VA.carri*F_());      // pochi di giorno, un poco di più di notte
   var nMu=Math.round(MULI0*fr*quotaGente*(1-.6*nt)*VA.carri*F_());
   var cm=0, cc=0;
@@ -878,18 +968,32 @@ function muoviCarri(dt,fr,nt){
     if(cVira[k]>0){ cVira[k]=Math.max(0,cVira[k]-dt/3); }
     else { cT[k]+=cDir[k]*cVel[k]*dt; if(cT[k]>cR[k]||cT[k]<-cR[k]){ cT[k]=Math.max(-cR[k],Math.min(cR[k],cT[k])); cDir[k]=-cDir[k]; cVira[k]=1; } }
     t=Math.max(0,Math.min(np-1.001,cC[k]+cT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
-    lat=cDir[k]*(.12+.25*v.larga);                                                       // tiene la destra
+    if(!v.ok[i0] || !v.ok[i0+1]){ pos[o+1]=-60; continue; }      // fuori dal lastricato
+    lat=cDir[k]*Math.min(.12+.25*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]);      // nelle vie strette resta in carreggiata (prima un mulo poteva camminare sul cordolo)                          // tiene la destra, ma sotto un arco sta nel fornice (strettoie)
     x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
     ang=Math.atan2(ex,ez)+(cDir[k]<0?Math.PI:0)+(cVira[k]>0?Math.PI*cVira[k]*cVira[k]*(3-2*cVira[k]):0);
     if(occupato(x,z)){ pos[o+1]=-60; continue; }
-    oT.position.set(x,y,z); oT.rotation.set(0,ang,0);      // 26 novembre 2026: sulla quota dei piedi di chi guida (prima 0,8 m più giù: ruote e zampe sparivano nel basolato) oT.scale.setScalar(1); oT.updateMatrix();
+    oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix();      // 26 novembre 2026: sulla quota dei piedi di chi guida (prima 0,8 m più giù: ruote e zampe sparivano nel basolato). 4 dicembre 2026: il commento stava a metà riga e spegneva scale e updateMatrix, così dal 26 novembre tutti i carri e i muli stavano ammucchiati sull'ultimo banco dell'Emporio
     var m=mulo?mMuli:mCarri, c=mulo?cm++:cc++;
     m.setMatrixAt(c,oT.matrix); m.geometry.attributes.tipo.array[c]=mulo?0:cTipo[k]+1; m.geometry.attributes.fase.array[c]=k*1.7; m.geometry.attributes.moto.array[c]=(MENO_MOTO||cVira[k]>0)?0:1; var tn=.88+.24*hh(k,8); m.instanceColor.setXYZ(c,tn,tn,tn);
     /* chi guida: accanto ai buoi, o davanti al mulo con la cavezza */
     var sx=Math.sin(ang), sz=Math.cos(ang), av=mulo?.13:.16, la=mulo?.03:-.11;
     pos[o]=x+sx*av+sz*la; pos[o+2]=z+sz*av-sx*la; piedi[j]=y; pos[o+1]=y+.2; if(cVira[k]>0) dirF[j]=ang;
   }
-  [[mCarri,cc],[mMuli,cm]].forEach(function(q){ var m=q[0], n=q[1]; m.count=n; m.visible=n>0; if(n){ parziale(m.instanceMatrix,n*16); parziale(m.instanceColor,n*3); var A=m.geometry.attributes; parziale(A.fase,n*A.fase.itemSize); parziale(A.moto,n*A.moto.itemSize); parziale(A.tipo,n*A.tipo.itemSize); } });      // solo le istanze contate (sesto giro, si veda parziale)
+  /* le lettighe: avanti e indietro sul loro tratto come i carri, tenendo la destra; solo dal 350 al 400, di giorno, non negli assedi (più sopra) */
+  var nL=(annoOra>=LETT_DA && annoOra<LETT_A)?Math.round(LETT0*fr*Math.max(0,1-1.6*nt)*VA.carri*F_()):0, cl=0;
+  for(k=0;k<NLET && k<nL;k++){ v=vie[lV[k]]; np=v.p.length;
+    if(lVira[k]>0){ lVira[k]=Math.max(0,lVira[k]-dt/3); }
+    else { lT[k]+=lDir[k]*lVel[k]*dt; if(lT[k]>lR[k]||lT[k]<-lR[k]){ lT[k]=Math.max(-lR[k],Math.min(lR[k],lT[k])); lDir[k]=-lDir[k]; lVira[k]=1; } }
+    t=Math.max(0,Math.min(np-1.001,lC[k]+lT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
+    if(!v.ok[i0] || !v.ok[i0+1]) continue;      // fuori dal lastricato
+    lat=lDir[k]*Math.min(.1+.2*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]);
+    x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
+    if(occupato(x,z)) continue;
+    ang=Math.atan2(ex,ez)+(lDir[k]<0?Math.PI:0)+(lVira[k]>0?Math.PI*lVira[k]*lVira[k]*(3-2*lVira[k]):0);
+    oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix(); mLett.setMatrixAt(cl,oT.matrix);
+    mLett.geometry.attributes.fase.array[cl]=k*2.3; mLett.geometry.attributes.moto.array[cl]=(MENO_MOTO||lVira[k]>0)?0:1; cl++; }
+  [[mCarri,cc],[mMuli,cm],[mLett,cl]].forEach(function(q){ var m=q[0], n=q[1]; m.count=n; m.visible=n>0; if(n){ parziale(m.instanceMatrix,n*16); parziale(m.instanceColor,n*3); var A=m.geometry.attributes; parziale(A.fase,n*A.fase.itemSize); parziale(A.moto,n*A.moto.itemSize); parziale(A.tipo,n*A.tipo.itemSize); } });      // solo le istanze contate (sesto giro, si veda parziale)
 }
 function F_(){ return RM.vitaFattore==null?1:RM.vitaFattore; }
 function muoviRonde(dt,nt){
@@ -1252,14 +1356,27 @@ RM.barcheProva={ lista:function(){ return dati.map(function(b){ return {i:b.i, x
 /* ---------- le fontane dei quartieri (27 novembre 2026) ----------
    I cataloghi del IV secolo contano i lacus, le vasche pubbliche, regione per regione: da 20 (XI) a 180 (XIV), 1.352 in tutto nel breviario (src/testi/vita-roma-fonti.md;
    src/testi/regioni-fonti.md, «Densità dei quartieri»). Qui una vasca ogni sei, all'angolo di un isolato della regione scelto dal posto, fra un lotto e l'altro: dove stessero
-   e che forma avessero (una vasca di pietra di circa 3,5 x 2 m con la bocca dell'acqua) è uno schema, detto nel piede della pagina. L'acqua c'è finché il modello tiene
+   e che forma avessero (una vasca di pietra di circa 2 x 1,4 m con la bocca dell'acqua, dal 4 dicembre 2026; prima 3,5 x 2) è uno schema, detto nel piede della pagina. L'acqua c'è finché il modello tiene
    in uso gli acquedotti: fino al 537, quando i Goti li tagliano (Procopio V 19); poi le vasche restano asciutte, col fondo di terra. Dal 776 il modello rimette in uso
    gli acquedotti (i restauri di Adriano I, Liber Pontificalis): l'acqua torna solo nelle vasche accanto a una casa abitata (schema). Circa 4.000 triangoli in tutto. */
 var LACUS=[81,65,65,71,74,73,76,120,120,90,20,80,89,180], vasche=[];
+/* Il posto (4 dicembre 2026; l'utente: «Fai un check anche sulle fontane»; riserva 530). Prima bastava che il centro stesse a più di 11 m dalla mezzeria di una via: nelle vie
+   larghe 16 m la vasca finiva sul marciapiede, e niente guardava vicoli e case vicine. Ora tutta la pianta della vasca (angoli, centro, metà dei lati, con un margine di 30 cm) sta
+   fuori dal nastro delle vie e dei marciapiedi (RM.campoStrade), fuori dai vicoli disegnati (suVicolo), fuori dalla casa e dalle vicine, fuori da monumenti presenti o futuri e
+   lontana da fiume e mura. Si prova lo stesso angolo a distanze crescenti dal muro (SCOSTA_V), poi l'angolo dopo; se nessuno va, l'isolato dopo nell'ordine di prima. */
+var SCOSTA_V=[.2,.3,.42,.55], VX=.1, VZ=.07;
+function postoVasca(x,z,ry,b){ var ca=Math.cos(ry), sa=Math.sin(ry), m=.03, P=[[0,0]], a, c;
+  for(a=-1;a<=1;a++) for(c=-1;c<=1;c++) if(a||c) P.push([a*(VX+m),c*(VZ+m)]);
+  for(var k=0;k<P.length;k++){ var px=x+P[k][0]*ca+P[k][1]*sa, pz=z-P[k][0]*sa+P[k][1]*ca;
+    if(RM.campoStrade){ if(RM.campoStrade(px,pz).e<.02) return false; } else if(RM.distStrade(px,pz)<1.1) return false;
+    if(suVicolo(px,pz,.05)!==null || fuoriAperto(px,pz)) return false;
+    if(dentroBox(b,px,pz,.02) || b.vicini.some(function(v){ return dentroBox(isolati[v],px,pz,.02); })) return false;
+    if(zonaFino(px,pz)!==9999) return false; }
+  return true; }
 LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r && b.dentro && !b.via && !(b.vuoto<.45); }).map(function(b){ return [RM.grana(Math.round(b.x*4.9)+211,Math.round(b.z*6.3)-157),b]; }).sort(function(a,b){ return a[0]-b[0]; }), quante=Math.round(nl/6), k, n=0;      // 3 dicembre 2026: non all'angolo di una casa che arriva a meno di 4,5 m dal vicino (la vasca non ci sta)
-  for(k=0;k<c.length && n<quante;k++){ var b=c[k][1], ca=Math.cos(b.ry), sa=Math.sin(b.ry), angoli=[[1,1],[-1,1],[1,-1],[-1,-1]], j;
-    for(j=0;j<4;j++){ var lx=angoli[j][0]*(b.w/2+.42), lz=angoli[j][1]*(b.d/2+.42), x=b.x+lx*ca+lz*sa, z=b.z-lx*sa+lz*ca;      // l'angolo dell'isolato, fuori dai muri
-      if(RM.distStrade(x,z)>1.1 && RM.distFiume(x,z)>12){ vasche.push({x:x,z:z,y:(RM.hSuolo||RM.h)(x,z),ry:b.ry,b:b}); n++; break; } } } });
+  for(k=0;k<c.length && n<quante;k++){ var b=c[k][1], ca=Math.cos(b.ry), sa=Math.sin(b.ry), angoli=[[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]], j, s, fatto=false;      // dopo i quattro angoli, la metà di ogni lato (così il numero per regione resta quello di prima)
+    for(j=0;j<8 && !fatto;j++) for(s=0;s<SCOSTA_V.length && !fatto;s++){ var lx=angoli[j][0]*(b.w/2+SCOSTA_V[s]), lz=angoli[j][1]*(b.d/2+SCOSTA_V[s]), x=b.x+lx*ca+lz*sa, z=b.z-lx*sa+lz*ca;      // l'angolo dell'isolato, fuori dai muri
+      if(RM.distFiume(x,z)>12 && postoVasca(x,z,b.ry,b)){ vasche.push({x:x,z:z,y:(RM.hSuolo||RM.h)(x,z),ry:b.ry,b:b,reg:r}); n++; fatto=true; } } } });
 /* 4 dicembre 2026 (l'utente: «Sugli acquedotti funzionanti fai passare l'acqua?»). La vasca era un blocco pieno alto 80 cm e lo specchio d'acqua, a 75 cm, restava chiuso dentro:
    l'acqua non si vedeva. Ora la vasca è cava (fondo di terra a 55 cm, sponde alte 80 cm e spesse 25 cm), lo specchio sta a 77 cm, quasi all'orlo (più in basso, dove una vasca
    tocca il nastro di una via, la via lo copriva). Frontinus, De aquis 103: nelle fontane
@@ -1267,34 +1384,40 @@ LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r
    caducam vocamus»: qui un getto chiaro dalla bocca nella vasca e un velo bagnato e scuro che scende dalla sponda opposta fino a terra. Getto, velo, misure:
    uno schema (src/testi/topografia-fonti.md, «L'acqua negli acquedotti»). Un materiale coi colori per vertice, senza animazione: con le increspature (una variante dello
    shader con l'orologio del Tevere) la compilazione saliva del 14%, oltre il 10% concesso. */
-var geoVasca=(function(){ var B=new RM.Costruttore(), X=.18, Z=.11, x=.155, z=.085, H=.08, F=.055, T=P.travertino, k;      // una cassa aperta: 26 triangoli più la bocca, quanti la vasca piena di prima
+/* Misure (4 dicembre 2026), dalle fotografie guardate di fontane di strada di Pompei e di Ercolano (Wikimedia Commons: «Fountain on street corner Pompeii ProWalk Tours.jpg»,
+   «Fountain in Pompeii 01.jpg», «Herculaneum Cardo V fountain.jpg»; src/testi/vita-roma-fonti.md): una cassa di quattro o cinque grandi lastre, all'altezza del ginocchio
+   e poco più, lunga circa una volta e mezza la larghezza, e sul lato corto un pilastrino con una testa scolpita e la bocca. Prima la vasca era di 3,6 x 2,2 m, circa il doppio
+   di ciò che si vede nelle fotografie; ora 2 x 1,4 m, lastre di 20 cm, orlo a 80 cm, pilastrino di 30 x 45 cm alto 1,35 m sul lato corto. Le misure vere di Roma non si
+   conoscono (nessuna fonte letta): sono prese a occhio dalle fotografie, uno schema detto nel piede. */
+var geoVasca=(function(){ var B=new RM.Costruttore(), X=VX, Z=VZ, x=VX-.02, z=VZ-.02, H=.08, F=.055, T=P.travertino, k;      // una cassa aperta: 26 triangoli più la bocca, quanti la vasca piena di prima
   var fuori=[[X,Z],[-X,Z],[-X,-Z],[X,-Z]], dentro=[[x,z],[-x,z],[-x,-z],[x,-z]];
   for(k=0;k<4;k++){ var a=fuori[k], b=fuori[(k+1)%4], c=dentro[k], d=dentro[(k+1)%4];
     B.quad([b[0],0,b[1]],[a[0],0,a[1]],[a[0],H,a[1]],[b[0],H,b[1]],T);      // la sponda di fuori
     B.quad([c[0],F,c[1]],[d[0],F,d[1]],[d[0],H,d[1]],[c[0],H,c[1]],T);      // la sponda di dentro
     B.quad([a[0],H,a[1]],[c[0],H,c[1]],[d[0],H,d[1]],[b[0],H,b[1]],T); }      // l'orlo
   B.quad([x,F,z],[x,F,-z],[-x,F,-z],[-x,F,z],P.terra||P.tufo);      // il fondo
-  return B.scatola(.05,.17,.05,.18,0,0,T).geometria(); })();      // la bocca
+  return B.scatola(.03,.135,.045,X-.012,0,0,T).geometria(); })();      // il pilastrino con la bocca, sul lato corto
 var magliaVasche=new THREE.InstancedMesh(geoVasca,RM.matPietra(),Math.max(1,vasche.length)), matAcqua=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.08,metalness:.1,emissive:RM.col(0x0b1a20)});      // a una faccia: le lame del getto hanno le due facce nella geometria
 var geoAcqua=(function(){ var P0=[], N0=[], A0=[], C0=[], TINTE=[RM.col(0x5d93a6),RM.col(0xd2e4ea),RM.col(0x4c5654)];      // aParte: 0 lo specchio, 1 il getto (due lame incrociate), 2 il velo che trabocca e scende fuori dalla sponda a -x
   function quad(a,b,c,d,n,k,due){ [a,b,c,a,c,d].forEach(function(p){ P0.push(p[0],p[1],p[2]); N0.push(n[0],n[1],n[2]); A0.push(k); C0.push(TINTE[k].r,TINTE[k].g,TINTE[k].b); }); if(due) quad(d,c,b,a,[-n[0],-n[1],-n[2]],k); }
-  quad([-.155,.077,.085],[.155,.077,.085],[.155,.077,-.085],[-.155,.077,-.085],[0,1,0],0);
-  quad([.155,.077,0],[.13,.077,0],[.13,.14,0],[.155,.14,0],[0,0,-1],1,1); quad([.142,.077,-.012],[.142,.077,.012],[.142,.14,.012],[.142,.14,-.012],[-1,0,0],1,1);
-  quad([-.1805,.002,-.04],[-.1805,.002,.04],[-.1805,.08,.04],[-.1805,.08,-.04],[-1,0,0],2);
+  var x=VX-.02, z=VZ-.02, xb=VX-.027;      // lo specchio dentro le lastre; il getto dalla bocca del pilastrino (a 1,1 m) allo specchio
+  quad([-x,.077,z],[x,.077,z],[x,.077,-z],[-x,.077,-z],[0,1,0],0);
+  quad([xb,.077,0],[xb-.02,.077,0],[xb-.02,.11,0],[xb,.11,0],[0,0,-1],1,1); quad([xb-.01,.077,-.008],[xb-.01,.077,.008],[xb-.01,.11,.008],[xb-.01,.11,-.008],[-1,0,0],1,1);
+  quad([-VX-.0005,.002,-.03],[-VX-.0005,.002,.03],[-VX-.0005,.08,.03],[-VX-.0005,.08,-.03],[-1,0,0],2);
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P0,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N0,3)); g.setAttribute('aParte',new THREE.Float32BufferAttribute(A0,1)); g.setAttribute('color',new THREE.Float32BufferAttribute(C0,3)); return g; })();
 var magliaAcqua=new THREE.InstancedMesh(geoAcqua,matAcqua,Math.max(1,vasche.length)); magliaAcqua.count=0;
 [magliaVasche,magliaAcqua].forEach(function(m){ m.frustumCulled=false; m.userData.gruppo='vita'; m.receiveShadow=true; RM.scene.add(m); }); magliaVasche.castShadow=true;
 (function(){ var o=new THREE.Object3D(); vasche.forEach(function(v,i){ o.position.set(v.x,v.y-.01,v.z); o.rotation.set(0,v.ry,0); o.scale.setScalar(1); o.updateMatrix(); magliaVasche.setMatrixAt(i,o.matrix); }); magliaVasche.count=vasche.length; magliaVasche.instanceMatrix.needsUpdate=true; })();
 function acquaVasche(anno){ var q=RM.statoMonumento?RM.statoMonumento('acquedotti',anno):null, su=q?(q.t>.5?q.s1:q.s0)==='uso':anno<537, o=new THREE.Object3D(), n=0;
   vasche.forEach(function(v){ if(!su || (anno>=537 && !(v.b.a0>.5))) return; o.position.set(v.x,v.y-.01,v.z); o.rotation.set(0,v.ry,0); o.updateMatrix(); magliaAcqua.setMatrixAt(n++,o.matrix); });
-  magliaAcqua.count=n; magliaAcqua.instanceMatrix.needsUpdate=true; RM.vascheConta={vasche:vasche.length, conAcqua:n}; }      // per le prove
+  magliaAcqua.count=n; magliaAcqua.instanceMatrix.needsUpdate=true; RM.vascheConta={vasche:vasche.length, conAcqua:n, perRegione:LACUS.map(function(l,r){ return vasche.filter(function(v){ return v.reg===r; }).length; })}; }      // per le prove
 
 var modVita=function(anno){
   if(RM.aPezzi){ var p=modVita.anno===anno?modVita.passo:0; modVita.anno=anno;      // all'arrivo a pezzi (js/pagina.js, 28 novembre 2026): tre fotogrammi invece di uno; stessi conti, stesso ordine
     if(p===0){ modVita.passo=1; acquaVasche(anno); annoOra=anno; vestiEpoca(anno); VA=vitaAnno(anno); quotaGente=Math.min(1,D.interp(D.CURVE.popolazione.punti,anno)/900000);
       quotaBarche=Math.min(1,D.interp(D.CURVE.commerci.punti,anno)/60); epocaBarche(anno); trattoTiro(anno); annoFermi(anno); return false; }
     if(p===1){ modVita.passo=2; quotaPellegrini=D.interp(PELLEGRINI_NEL_TEMPO,anno); luoghiFonti(anno); return false; }
-    modVita.anno=null; mostraForni(); vicoli(); genteCase(anno); return; }
+    modVita.anno=null; mostraForni(); vicoli(); genteCase(anno); banconiAnno(anno); return; }
   modVita.anno=null;
   acquaVasche(anno);
   annoOra=anno; vestiEpoca(anno);
@@ -1303,13 +1426,13 @@ var modVita=function(anno){
   quotaBarche=Math.min(1,D.interp(D.CURVE.commerci.punti,anno)/60); epocaBarche(anno); trattoTiro(anno); annoFermi(anno);      // 26 novembre 2026: tolto l'aumento a 16 barche nell'846 (era per le navi saracene, che dal 23 novembre stanno in js/scene-tappe.js; le chiatte coi buoi non sono navi saracene)
   quotaPellegrini=D.interp(PELLEGRINI_NEL_TEMPO,anno);
   luoghiFonti(anno);
-  mostraForni(); vicoli(); genteCase(anno);
+  mostraForni(); vicoli(); genteCase(anno); banconiAnno(anno);
 };
 function luoghiFonti(anno){
   LAT_TARDI=1-.75*RM.sfuma(560,640,anno);      // sulle vie lasciate si cammina sul sentiero in mezzo (js/base.js); stesso valore nei due rami di modVita
   LUOGHI.forEach(function(L){ var on=anno>=L.da && anno<L.a; if(on && L.mon){ var q=RM.statoMonumento(L.mon,anno); on=q.s0==='uso' && !(q.s1!=='uso' && q.t>.5); } L.vis=on?1:0; if(L.porto) banchiVisibili(on && !!L.ok); });
   if(Math.abs(anno-annoVie)>=2) vieDaRifare=true;
-  zoneDaRifare=true;
+  zoneDaRifare=true; strettoie(anno);
   var bassaF=1-.42*RM.sfuma(470,720,anno); FONTI.forEach(function(f){ if(f.id){ var q=RM.statoMonumento(f.id,anno), s=f.stato||'uso'; f.vivo=(q.s0===s?1-q.t:0)+(q.s1===s?q.t:0); } else if(f.b && !f.nucleo) faiTetto(f,anno); });      // il fumo esce dal tetto, che dal V secolo si abbassa con le case
   function faiTetto(f,anno){ var b=f.b, cm=b.medP&&b.medP.case&&b.medP.case[0];      // 27 novembre 2026: sulla casa altomedievale il fumo esce dal suo tetto (alta da 5 a 10 m), non 10-17 m più in alto dove stava il tetto della casa romana
     if(f.x0==null){ f.x0=f.x; f.z0=f.z; }
@@ -1326,7 +1449,7 @@ RM.frame.push(function(dt){
   provaLuoghi(annoOra,1.5);      // i posti liberi dei luoghi affollati, al più un millesimo e mezzo per fotogramma
   LUOGHI.forEach(function(L){ if(L.porto) banchiVisibili(L.vis && !!L.ok && !!L.banchi); });
   matGente.opacity=1-.8*RM.notte;
-  if(RM.leggero){ if(gente.visible){ gente.visible=false; fumo.visible=false; figure.forEach(function(m){ m.visible=false; }); if(ombraFig) ombraFig.visible=false; mCarri.visible=false; mMuli.visible=false; rondeSpente(); } }       // regolatore al terzo grado: si rinuncia a passanti e fumo
+  if(RM.leggero){ if(gente.visible){ gente.visible=false; fumo.visible=false; figure.forEach(function(m){ m.visible=false; }); if(ombraFig) ombraFig.visible=false; mCarri.visible=false; mMuli.visible=false; mLett.visible=false; rondeSpente(); } }       // regolatore al terzo grado: si rinuncia a passanti e fumo
   else { if(!gente.visible){ gente.visible=true; fumo.visible=true; }
     if(ALTERNA_V && !(RM.fluido && RM.fluido.alterna===false)){ pariV=!pariV; dtGente+=dt; if(pariV){ muoviGente(dtGente); dtGente=0; } else muoviFumo(); }
     else { muoviGente(dt); muoviFumo(); } }
@@ -1338,7 +1461,7 @@ RM.frame.push(function(dt){
 var ALTERNA_V=(navigator.maxTouchPoints>0)||!!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches), pariV=false, dtGente=0;
 /* per le prove: ?notte=1 accende la notte all'avvio (le catture senza finestra non possono premere «Notte») */
 if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.getElementById('btnNotte'); if(b && b.getAttribute('aria-pressed')!=='true') b.click(); else if(RM.applicaLuce) RM.applicaLuce(1); },1500);      // 27 novembre 2026: come il bottone, così la regia rifà anche i moduli (finestre accese di js/citta.js); prima si cambiava solo la luce
-RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri};      // per le prove
-RM.vitaConta=function(){ var c={persone:0, carri:mCarri.count, muli:mMuli.count, mercato:mMerc.visible?mMerc.count:0}, k; for(k=0;k<NP;k++) if(pos[k*3+1]>-50) c.persone++;
+RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; }};      // per le prove
+RM.vitaConta=function(){ var c={persone:0, carri:mCarri.count, muli:mMuli.count, lettighe:mLett.count, mercato:mMerc.visible?mMerc.count:0}, k; for(k=0;k<NP;k++) if(pos[k*3+1]>-50) c.persone++;
   figure.forEach(function(m){ c.persone+=m.count; }); c.luoghi={}; LUOGHI.forEach(function(L){ if(L.vis) c.luoghi[L.id]=L.nOk||0; }); return c; };      // quante figure ci sono ora (per le prove e per il rapporto)
 })();

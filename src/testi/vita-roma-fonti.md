@@ -1138,3 +1138,41 @@ L'utente, con una cattura del Quirinale: «Poi fai verificare anche le case che 
 **Secondo giro, la sera: le case incassate a monte.** Sui lotti con 20-28 m di dislivello la casa tutta sopra il punto più alto era, da valle, una torre. Ora (`js/citta.js`, `b.incassata`) la base si ferma 9 m sopra il punto più basso del suolo sotto i muri, purché il suolo a monte resti almeno 3 m sotto la cima del muro (72% dell'altezza dell'istanza: un piano più il tetto fuori terra); se neanche così ci sta, la base sale quanto basta; mai sotto la quota di prima. Circa 92 case sono incassate; le case con più di 9 m sotto la soglia passano da 101 a 31 e le sostruzioni cieche oltre 5 m da 35 a 8. Nessuna fonte nuova letta: la casa addossata al colle viene dall'insula dell'Ara Coeli già annotata, e Vitruvio VI 8, 5-6 (la terra ammassata contro i muri) dice che il muro a monte va fatto spesso, non quanto la casa entrava nel colle.
 
 **Che cosa è schema.** Quanti piani in più a valle (al più tre), quanto la casa entra nel colle a monte, dove stanno le botteghe, le file di finestre, la sostruzione oltre i 9 m e il suo paramento, i terrazzi fra le case, le casette altomedievali allungate verso valle. Nessuna fonte letta dice come si costruivano le case di Roma sui pendii.
+
+## La strada: lettighe, carri, fontane, botteghe (4 dicembre 2026)
+
+L'utente: «Per le strade della città non si vedono i carri?», «Nè le lettighe?», «Fai un check anche sulle fontane ed i negozi per le strade.»
+
+### Frasi lette
+- **Smith, «Lectica»** (penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Lectica.html): la lettiga romana «had a roof consisting of a large piece of skin or leather expanded over it and supported by four posts»; i lati «covered with curtains (vela, plagae, or plagulae)», o chiusi con finestre di pietra trasparente; dentro si stava sdraiati su un letto con un cuscino; ferma, poggiava su quattro piedi. Portatori: schiavi (lecticarii), «by means of poles (asseres) attached to it, but not fixed»; «There can be no doubt that the asseres rested on the shoulders». Quanti: «The ordinary number was probably two», da due a otto; «hexaphoron or octophoron» con sei o otto. Davanti, di solito, uno schiavo «called anteambulo, whose office was to make room for it». In città «only by ladies and invalids»; Cesare ne limitò l'uso a certe persone e a certi giorni, Claudio la concedeva ai favoriti; poi «every wealthy Roman kept one or more». Nulla sul III e sul IV secolo.
+- **Ammiano XIV 6, 16** (Rolfe, LacusCurtius, riletto): «many matrons, imitating them, rush about through all quarters of the city with covered heads and in closed litters»; nella stessa frase i nobili che corrono «through the broad streets of the city» trascinando «armies of slaves».
+- **Girolamo, lettera 22, 16 e 32** (già annotata più sopra, fase 2; non riletta oggi: il sito non era fra quelli concessi): lettighe ed eunuchi davanti. Girolamo è polemico: gli eunuchi non si disegnano.
+- **Marziale VII 61** (thelatinlibrary.com, testo latino letto per intero): «Abstulerat totam temerarius institor urbem / inque suo nullum limine limen erat»; Domiziano fece allargare i vicoli; «Nulla catenatis pila est praecincta lagonis»; «Tonsor, copo, cocus, lanius sua limina servant. / Nunc Roma est, nuper magna taberna fuit». Dopo l'editto ogni bottega sta sulla sua soglia e la via è sgombra.
+- **Smith, «Taberna»** (LacusCurtius, riletto): «Even under the emperors we find that shops were built out so far into the street as to obstruct the thoroughfare», e l'editto di Domiziano che le confina «within the areas of the houses». Non parla di banconi, imposte, insegne o merce sulla soglia.
+- **Ostia, Caseggiato del Termopolio, I,II,5** (ostia-antica.org/regio1/2/2-5.htm): «a large bar was installed, accessible from Via di Diana»; «an L-shaped bar counter with a water basin in the lower part of both sides»; «The marble decoration of the counter is reused material»; «three stepped shelves»; panche addossate ai muri sotto il balcone, ai lati degli ingressi. Costruito verso il 120.
+- **Tabula Heracleensis** (già annotata, «I carri: il testo della legge»): niente carri di giorno, salvo cantieri pubblici, macerie, culti, trionfi, giochi; i carri entrati di notte escono vuoti o col letame.
+
+### Immagini guardate (Wikimedia Commons; restano fuori dalla pagina)
+| Titolo | Autore | Licenza | Che cosa mostra |
+|---|---|---|---|
+| Fountain on street corner Pompeii ProWalk Tours.jpg | Isaac Harjo, ProWalk Tours | CC BY-SA 4.0 | Fontana d'angolo: cassa di quattro grandi lastre poco sopra il ginocchio, pilastrino sul lato corto con una maschera e la bocca |
+| Fountain in Pompeii 01.jpg | Bernard Gagnon | CC BY 4.0 | Pilastrino con un busto e la cornucopia sopra le lastre della vasca |
+| Herculaneum Cardo V fountain.jpg | Ad Meskens | CC BY-SA 4.0 | La testa scolpita con la bocca forata |
+| Thermopolium with counter holes and wall art in Pompeii, 2016.jpg | Sarahhoa | CC BY-SA 2.0 | Bancone lungo di muratura rivestito di marmi colorati, alto circa un metro, con quattro bocche di dolii |
+| Caseggiato del Termopolio Ostia Antica 2006-09-08 n1.jpg | Marie-Lan Nguyen | CC BY 2.5 | Il bancone di marmo di recupero e le mensole a gradini |
+| Plaustrum 1.1 - Anthony Rich, Illustrated Companion…, p. 509.jpg | Rich (1849) | pubblico dominio | Plaustrum da un monumento antico: due ruote piene di tavole, cassa bassa, due buoi aggiogati |
+| Lectica 1.1 - Anthony Rich, Illustrated Companion…, p. 373.jpg | Rich (1849) | pubblico dominio | Lettiga: letto con le testate, quattro montanti, tetto ad arco, tende, due stanghe lunghe |
+
+### Per chi disegna
+| Fonte | Che cosa si vede | Dove nel modello | Anni | Che cosa è schema |
+|---|---|---|---|---|
+| Smith, «Lectica»; Ammiano XIV 6, 16; Rich | Lettiga chiusa: letto, testate, montanti, tetto di cuoio ad arco, tende chiuse, due stanghe; sei portatori (tre davanti e tre dietro, quello di mezzo sotto una traversa) e l'anteambulo davanti | `js/vita.js`, `geoLettiga`, `mLett`; sulle vie come i carri, tenendo la destra; nel fornice sotto archi e porte | Dal 350 al 400, di giorno, non negli assedi | Il numero (4 a «media», 6 a «massima», 1 sul telefono), sei portatori e la traversa, il colore delle tende (lino non tinto), le misure, la fine al 400 |
+| Tabula Heracleensis; Rich | Carri a due ruote piene coi buoi, muli col basto; di giorno pochi, ai cantieri e vuoti o coi sacchi; di notte un po' di più | `js/vita.js`, `muoviCarri`; nel fornice sotto archi e porte (`strettoie`, da `RM.strozzature`), sempre in carreggiata, mai dove la via esce dal lastricato (`v.ok`) | Tutti gli anni, meno negli assedi | Numero, forma, colore; nessun numero cambiato oggi |
+| Fotografie di Pompei e di Ercolano; Cataloghi (1.352 lacus) | Vasca di lastre di 2 x 1,4 m, orlo a 80 cm, pilastrino alto 1,35 m con la bocca | `js/vita.js`, `geoVasca`, `postoVasca`: all'angolo di un isolato (o, se nessun angolo va, a metà di un lato), fuori da vie, marciapiedi, vicoli, case, monumenti presenti e futuri | L'acqua come prima (fino al 537; dal 776 solo accanto alle case abitate) | Misure prese a occhio dalle fotografie; dove stavano; una ogni sei lacus |
+| Marziale VII 61; Smith, «Taberna»; Ostia I,II,5; fotografie di Pompei e di Ostia | Bancone di muratura alto un metro col piano di marmo e tre bocche di dolii, nella soglia (sporge 25 cm dal muro) | `js/vita.js`, `preparaBanconi`, `banconiAnno`, `mBanchi`: davanti a una delle sei porte di bottega della trama dei muri, dove davanti c'è una via o un vicolo | Finché l'insula romana è abitata e fino al 600 | Uno su quattro insulae; la porta scelta; misure; il braccio della L non si vede (la bottega è un muro pieno) |
+
+### Che cosa NON si disegna, e perché
+- Banchi, tende, insegne, merce sulla via: Marziale dice la via sgombra dopo Domiziano; nessuna fonte letta li dà per Roma nel III secolo o dopo.
+- Gli eunuchi di Girolamo: fonte polemica; basta l'anteambulo di Smith.
+- Le panche di Ostia ai lati degli ingressi: una casa sola, sotto un balcone; per Roma nulla.
+- Botteghe dopo il 600 e nelle case altomedievali: nessuna fonte letta.
