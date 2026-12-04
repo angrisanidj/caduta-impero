@@ -1232,7 +1232,8 @@ RM.vicoli=(function(){
   if(!IX.length) return {tratti:0};
   /* nella maglia delle strade: stessi attributi, un disegno solo */
   var G=RM.magliaStrade.geometry, nomi=Object.keys(G.attributes), nV0=G.attributes.position.count, nV=nV0+V.length/3, idx0=G.index.array, nI=idx0.length+IX.length;
-  var AI=new Float32Array(V.length/3*2).fill(1), mie={position:V, uv:UV, normal:NO, aTenuta:AT, aIncr:AI}, ok=nomi.every(function(nm){ return mie[nm]; });
+  var TP=new Float32Array(V.length/3*2); for(var kt=0;kt<TP.length;kt+=2){ TP[kt]=-1e5; TP[kt+1]=1e5; }      // aAlt e aTempo (4 dicembre 2026): i vicoli non hanno una posizione larga, stanno dove sono in ogni anno
+  var AI=new Float32Array(V.length/3*2).fill(1), mie={position:V, uv:UV, normal:NO, aTenuta:AT, aIncr:AI, aAlt:V, aTempo:TP}, ok=nomi.every(function(nm){ return mie[nm]; });
   if(!ok) return {tratti:0, errore:'attributi diversi: '+nomi.join(',')};
   var NG=new THREE.BufferGeometry();
   nomi.forEach(function(nm){ var at=G.attributes[nm], arr=new Float32Array(nV*at.itemSize); arr.set(at.array,0); arr.set(mie[nm],nV0*at.itemSize); NG.setAttribute(nm,new THREE.BufferAttribute(arr,at.itemSize)); });

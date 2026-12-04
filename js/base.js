@@ -651,10 +651,12 @@ function trameBasoli(){ var W=512, N=12, r=RM.casuale(4242), C=[], i, j, k, x, y
     D[o]=Math.round(255*(1-fu)*C[s][2]*(.72+.28*bo)); D[o+1]=Math.round(255*fu); D[o+2]=Math.round(255*C[s][3]); D[o+3]=255; }      // R tono della pietra (spigoli consumati più scuri), G la fuga, B un numero per pietra
   g.putImageData(im,0,0);
   var t=new THREE.CanvasTexture(cv); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t; }
+RM.annoStrade={value:0}; RM.moduli.push(function(anno){ RM.annoStrade.value=anno; });      // l'anno per le strettoie delle strade (4 dicembre 2026)
 if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(10), TVs=RM.trameVeste(), SV=RM.statoVie;
   sh.uniforms.uVeste=RM.vesteU; sh.uniforms.tMacchie={value:TVs.macchie}; sh.uniforms.tBasoli={value:RM.trameBasoli||(RM.trameBasoli=trameBasoli())};
   sh.uniforms.uTardoS=RM.tardoU; sh.uniforms.tStatoV=SV.tex; sh.uniforms.uBoxV=SV.box; sh.uniforms.uAnnoV=SV.anno; sh.uniforms.uEsternoV=SV.esterno; sh.uniforms.uAnnoC=SV.annoC;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; attribute vec2 aIncr; varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vXZs=position.xz; vUvS=uv; vTen=aTenuta; vInc=aIncr;');
+  sh.uniforms.uAnnoS=RM.annoStrade;      // 4 dicembre 2026: fuori dagli anni della porta o dell'arco il vertice va nella posizione larga (aAlt, aTempo: stradeIncroci)
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; attribute vec2 aIncr; attribute vec3 aAlt; attribute vec2 aTempo; uniform float uAnnoS; varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'if(uAnnoS<aTempo.x || uAnnoS>=aTempo.y) transformed=aAlt;'+A+'vXZs=transformed.xz; vUvS=uv; vTen=aTenuta; vInc=aIncr;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;')
     .replace('#include <color_fragment>',['#include <color_fragment>',
       'if(vTen<-0.5 && uVeste<0.5) discard;',      // a «bassa» niente vicoli: resta solo la tinta del suolo
@@ -970,8 +972,12 @@ function rivaMilvio(){
 var MARG_V=.12, K_INC=.3, PASSO_F=.3;
 function stradeIncroci(fitta,tenuta,materiale){
   var S=RM.STRADE, W=TOPO.stradeLarghe, NS=S.length, hq=RM.hSuolo||RM.h, i, j, k, t0=performance.now();
-  var FOR=(RM.strozzature||[]).map(function(q){ return {x:q[0],z:q[1],R:q[2],w:q[3],forn:q[2]<2.5,r0:q[2]*.35}; });
-  function largaIn(piena,x,z){ var l=piena, q, f, d; for(q=0;q<FOR.length;q++){ f=FOR[q]; d=Math.hypot(x-f.x,z-f.z); if(d>=f.R) continue;
+  /* 4 dicembre 2026 (l'utente: la via si stringe alle porte anche negli anni in cui non ci sono): una voce di RM.strozzature può avere gli anni in cui c'è ciò che stringe la via
+     (quinto e sesto valore: dal, al). Il nastro si fa stretto come prima; ogni vertice che fuori da quegli anni starebbe altrove porta in aAlt la sua posizione larga e in aTempo
+     gli anni, e lo shader delle strade sceglie con l'anno (RM.annoStrade). Negli anni della porta o dell'arco l'immagine resta quella di prima; nessun programma nuovo. */
+  var FOR=(RM.strozzature||[]).map(function(q){ return {x:q[0],z:q[1],R:q[2],w:q[3],forn:q[2]<2.5,r0:q[2]*.35,dal:q[4]==null?-1e5:q[4],al:q[5]==null?1e5:q[5],tmp:q[4]!=null||q[5]!=null}; });
+  function tempoIn(x,z){ var t=[-1e5,1e5], q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.tmp || Math.hypot(x-f.x,z-f.z)>=f.R) continue; t[0]=Math.max(t[0],f.dal); t[1]=Math.min(t[1],f.al); } return t; }
+  function largaIn(piena,x,z,senzaTmp){ var l=piena, q, f, d; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(senzaTmp&&f.tmp) continue; d=Math.hypot(x-f.x,z-f.z); if(d>=f.R) continue;
       l=Math.min(l,f.forn?f.w+(piena-f.w)*RM.sfuma(f.r0,f.r0+.35,d):f.w+(piena-f.w)*RM.sfuma(f.R*.35,f.R,d)); } return l; }
   function campoFor(x,z){ var m=1, q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.forn) continue; m=Math.min(m,Math.hypot(x-f.x,z-f.z)-(f.r0+.15)); } return m; }      // dentro il fornice tutto è carreggiata
   var NO_SMUSSO=[[-157,-113.3],[-152,-479]], ANGOLI=[];      // le teste di ponte Elio e di ponte Milvio non si toccano qui
@@ -1009,6 +1015,16 @@ function stradeIncroci(fitta,tenuta,materiale){
      non stanno alla stessa quota e si vede sempre quella che precede */
   function cala(x,z,iv){ var L=G[cella(x,z)]||VUOTO, D={}, q, r, s=0, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(!sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); D[jv]=Math.min(D[jv]===undefined?1e9:D[jv],r[0]-r[1]); }
     for(jv in D) s+=.004*(1-RM.sfuma(.3,.9,D[jv])); return s; }
+  /* la quota dei due orli di una sezione (4 dicembre 2026): di norma il terreno sotto ciascuno; dove il terreno fra i due orli sta sopra la retta che li unisce (un dosso, una terrazza,
+     la riva che scende nel letto) la sezione sta sulla retta più bassa che resta sopra il terreno in cinque punti di traverso (la tangente al dosso che passa sopra il mezzo della via) */
+  function alzaSez(A,B){ var H=[], k, a, b, s0, s1, m, best=null;
+    for(k=0;k<=4;k++) H.push(hq(A[0]+(B[0]-A[0])*k/4,A[1]+(B[1]-A[1])*k/4));
+    for(k=1;k<4;k++) if(H[k]>H[0]+(H[4]-H[0])*k/4+.002) break;
+    if(k===4) return [H[0],H[4]];
+    for(a=0;a<5;a++) for(b=a+1;b<5;b++){ s0=a/4; s1=b/4; m=(H[b]-H[a])/(s1-s0);
+      var ok=true; for(k=0;k<5&&ok;k++) if(H[k]>H[a]+m*(k/4-s0)+1e-5) ok=false;
+      if(ok){ var c=H[a]+m*(.5-s0); if(best===null||c<best[2]) best=[H[a]-m*s0,H[a]+m*(1-s0),c]; } }
+    return best?[best[0],best[1]]:[H[0],H[4]]; }
   /* le carreggiate delle altre vie (per lo shader): distanza, negativa dentro */
   function campo(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=campoFor(x,z), q, r, jv, kk;
     for(q=0;q<L.length;q+=2){ jv=L[q]; kk=L[q+1]; if(jv===iv || V[jv].stub[kk]) continue;
@@ -1035,6 +1051,17 @@ function stradeIncroci(fitta,tenuta,materiale){
       if(!vic) vic=ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.8; });
       if(vic) US.push(kk2/v.m); });
     US.sort(function(a,b){ return a-b; });
+    /* 4 dicembre 2026 (l'utente, dall'iPhone: «una strada che costeggia l'acqua, la stessa che poco dopo risulta interrata»): fra due sezioni a 20-30 m il nastro è diritto, ma il terreno
+       disegnato (una cella ogni 45 m, con le terrazze e la riva che scende nel letto) può gonfiarsi sopra la corda di più del metro di cui la via sta sopra: il terreno la copriva a pezzi
+       (194 punti nel collaudo, fino a 5,7 m al Ludus Magnus e 17 m sul clivo della Vittoria). Ora dove a metà fra due sezioni il terreno sta più di 40 cm sopra la corda (al centro o a un orlo)
+       si aggiunge la sezione di mezzo, fino a una ogni 1,5 m; e ogni sezione sta piana sulla corda più bassa che resta sopra il terreno in cinque punti di traverso (alzaSez, più sotto) */
+    (function(){ var U2=[US[0]], q;
+      function devia(u0,u1){ var a=sez0(u0), b=sez0(u1), m=sez0((u0+u1)/2), d=-1e9, k, t;      // cinque punti di traverso, come alzaSez
+        function hT(s,t){ return hq(s.L[0]+(s.R[0]-s.L[0])*t,s.L[1]+(s.R[1]-s.L[1])*t); }
+        for(k=0;k<=4;k++){ t=k/4; d=Math.max(d,hT(m,t)-(hT(a,t)+hT(b,t))/2); } return d; }
+      function dividi(u0,u1,liv){ if(liv>5 || (u1-u0)*L<.15 || devia(u0,u1)<.04) return; var um=(u0+u1)/2; dividi(u0,um,liv+1); U2.push(um); dividi(um,u1,liv+1); }
+      for(q=1;q<US.length;q++){ if(US[q]-US[q-1]>1e-9) dividi(US[q-1],US[q],0); U2.push(US[q]); }
+      conti.aggiunte=(conti.aggiunte||0)+U2.length-US.length; US=U2; })();
     function sez0(u){ var p=cu.getPointAt(u), tg=cu.getTangentAt(u), nx=-tg.z, nz=tg.x, w=largaIn(W[iv],p.x,p.z);
       return {u:u, x:p.x, z:p.z, nx:nx, nz:nz, w:w, L:[p.x+nx*w,p.z+nz*w], R:[p.x-nx*w,p.z-nz*w]}; }
     /* 4 dicembre 2026 (l'utente, con la cattura di una via a V: «Cosa è questo? Si vede anche muovere sul terreno»): dove la via gira con un raggio più corto della sua mezza
@@ -1085,12 +1112,17 @@ function stradeIncroci(fitta,tenuta,materiale){
     nastri[iv]={Z:Z, pezzi:pezzi}; });
   /* la geometria */
   var meshes=[];
-  for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], ten=tenuta(i);
-    Nz.pezzi.forEach(function(pz){ for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z);
-        pos.push(z.L[0],hq(z.L[0],z.L[1])+.1-cala(z.L[0],z.L[1],i),z.L[1], z.R[0],hq(z.R[0],z.R[1])+.1-cala(z.R[0],z.R[1],i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
+  for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], alt=[], tpo=[], ten=tenuta(i);
+    Nz.pezzi.forEach(function(pz){ for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z), yy=alzaSez(z.L,z.R);
+        pos.push(z.L[0],yy[0]+.1-cala(z.L[0],z.L[1],i),z.L[1], z.R[0],yy[1]+.1-cala(z.R[0],z.R[1],i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
+        var w2=z.nx==null?z.w:largaIn(W[i],z.x,z.z,true), intera=Math.abs(Math.hypot(z.L[0]-z.x,z.L[1]-z.z)-z.w)<1e-4 && Math.abs(Math.hypot(z.R[0]-z.x,z.R[1]-z.z)-z.w)<1e-4;      // la posizione larga solo dove l'orlo non è tagliato da un'altra via
+        if(intera && w2-z.w>1e-5){ var L2=[z.x+z.nx*w2,z.z+z.nz*w2], R2=[z.x-z.nx*w2,z.z-z.nz*w2], y2=alzaSez(L2,R2), tq=tempoIn(z.x,z.z);
+          alt.push(L2[0],y2[0]+.1-cala(L2[0],L2[1],i),L2[1], R2[0],y2[1]+.1-cala(R2[0],R2[1],i),R2[1]); tpo.push(tq[0],tq[1],tq[0],tq[1]); conti.larghe=(conti.larghe||0)+1; }
+        else { alt.push(pos[pos.length-6],pos[pos.length-5],pos[pos.length-4],pos[pos.length-3],pos[pos.length-2],pos[pos.length-1]); tpo.push(-1e5,1e5,-1e5,1e5); }
         if(q<pz.b) idx.push(b0,b0+2,b0+1, b0+1,b0+2,b0+3); conti.sezioni++; } });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
     g.setAttribute('aTenuta',new THREE.Float32BufferAttribute(at,1)); g.setAttribute('aIncr',new THREE.Float32BufferAttribute(ai,2));
+    g.setAttribute('aAlt',new THREE.Float32BufferAttribute(alt,3)); g.setAttribute('aTempo',new THREE.Float32BufferAttribute(tpo,2));
     var me=new THREE.Mesh(g,materiale); me.receiveShadow=true; me.userData.gruppo='strade'; me.userData.curva=V[i].cu; scene.add(me); meshes.push(me); }
   /* per i vicoli (js/citta.js): quanto si è dentro un nastro (e) e dentro una carreggiata (c), negativo dentro; e la quota del lastricato in un punto */
   RM.campoStrade=function(x,z){ var L=G[cella(x,z)]||VUOTO, e=1e9, c=1e9, q, r; for(q=0;q<L.length;q+=2){ if(V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); e=Math.min(e,r[0]-r[1]); c=Math.min(c,r[0]-(r[1]-MARG_V)); } return {e:e, c:c}; };

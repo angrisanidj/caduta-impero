@@ -2173,3 +2173,35 @@ L'utente: «Il mausoleo di augusto non è collegato con nulla, verifica tutti i 
 ### Fonti non lette
 
 - Le voci *Circus Flaminius*, *Porticus Octaviae*, *Clivus Salutis*, *Area Palatina*; le piante di Lanciani per la via Tecta; gli scavi del piazzale di Castel Sant'Angelo (NS 1892, 424, citato da Platner).
+
+## Strade sulla riva, strettoie, porta Collina, via Aurelia (4 dicembre 2026)
+
+Lavoro chiesto dall'utente con cinque catture del 235 (una via col cordolo nell'acqua del Tevere; la stessa via che sparisce sotto il terreno; la via Aurelia che fa un cappio al Gianicolo) e dal collaudo della città (`src/collaudo/`).
+
+### Frasi lette
+
+- Platner e Ashby, *Porta Collina* (https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porta_Collina.html, letta il 4 dicembre 2026): «At this gate the via Salaria and the via Nomentana divided»; «Some remains of it were found in 1872 in the Via Venti Settembre under the north-east corner of the Ministero delle Finanze».
+- Platner e Ashby, *Via Salaria* (già in questo file): «passing through the porta Collina of the Servian wall (immediately outside which it left the via Nomentana on the right)».
+- Platner e Ashby, *Vicus Longus* (già in questo file): «joined the Alta Semita (q.v.) inside the porta Collina, very near where the via Quintino Sella runs into the via Venti Settembre»; il selciato trovato «at various points between the bank and the baths of Diocletian».
+- Platner e Ashby, *Via Ostiensis* (già in questo file): «kept under the north-west and south-west sides of the Aventine».
+- OpenStreetMap (interfaccia 0.6, riquadro 12,4975-12,5040 E, 41,9035-41,9085 N, scaricato il 4 dicembre 2026): l'incrocio di via Venti Settembre con via Goito, all'angolo nord-est del Ministero, sta a 41,90757 N, 12,49881 E, cioè x 112, z -167,5 nella scena.
+
+### Fonte / modello prima / modello ora
+
+| Punto | Fonte | Modello prima | Modello ora |
+|---|---|---|---|
+| Ostiense sotto l'Aventino | sotto i lati nord-ovest e sud-ovest dell'Aventino | orlo della via da 1 a 3 m dall'acqua, fra z 73 e 85 | scheletro 5 m più a est: orlo a più di 3 m |
+| Via della Lungara (Settimiana) sulla riva del Borgo | (nessuna sul punto) | orlo fino a 4 m nell'acqua, fra z -68 e -78 | punto fisso 8 m più a ovest: orlo a più di 3 m |
+| Inizio della Settimiana | dalla via Aurelia presso Santa Maria in Trastevere (Hülsen 1907, già in questo file) | 128 m a sud dell'Aurelia, poi un gomito | sull'Aurelia, a x -125 |
+| Salaria e Nomentana | si dividono appena fuori porta Collina | la Salaria si staccava 500 m prima, dentro le mura serviane, e attraversava gli horti Sallustiani | si stacca 30 m fuori porta Collina (punto schema) |
+| Vico Longo | raggiunge l'Alta Semita dentro porta Collina, vicino a via Quintino Sella | le correva accanto a meno di 25 m e la raggiungeva a 12 gradi | passa fra le terme di Diocleziano e l'Alta Semita e la raggiunge a 31 gradi (piega schema) |
+| Via Aurelia alla porta | (nessuna sul punto) | entrava di sbieco e piegava a gomito dentro e fuori | diritta sull'asse del fornice per 50 m, poi archi larghi (schema) |
+| Strettoie | la via si stringe dove passa sotto una porta o un arco | in tutti gli anni, anche prima delle mura e degli archi | solo negli anni della porta (dal 271) o dell'arco (Arcus Novus 293, Valentiniano 367, Graziano 381, Claudio fino al 700, cortina di Onorio 402); porta Maggiore e porta Tiburtina in tutti gli anni, perché sono archi degli acquedotti |
+
+### Schema
+
+Il punto del bivio fuori porta Collina, la piega del vico Longo, gli archi della via Aurelia attorno alla porta e i punti nuovi dello scheletro della Ostiense e della Settimiana non vengono da una fonte: sono scelti perché la via stia sul terreno, fuori dall'acqua e fuori dai monumenti.
+
+### Fonti non lette
+
+- La pianta dei resti di porta Collina (Mem. L. 2.ii, 1874-1875, tav. IV, citata da Platner); le tavole di Richmond per porta Aurelia.

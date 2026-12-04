@@ -116,9 +116,12 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
   /* strettoie senza motivo: ogni voce di RM.strozzature che stringe una via, con la porta o l'arco presente nell'anno */
   var C5=classe('voci di RM.strozzature che stringono una via in un anno in cui la porta (mura dal 271) o l\'arco non c\'è');
   strz.forEach(function(s){ var via=-1, dv=1e9; for(var i=0;i<NS;i++){ var d=dLinea(s[0],s[1],S[i]); if(d<dv){ dv=d; via=i; } }
+    if(s[6]==='via') return;      // 4 dicembre 2026: la via che si stringe da sé (via Lata all'innesto del clivo Argentario), non un arco
+    if(s[4]!=null&&ANNO<s[4] || s[5]!=null&&ANNO>=s[5]) return;      // 4 dicembre 2026: fuori dagli anni della voce la via non si stringe (stradeIncroci in js/base.js)
     if(dv>s[2]) { caso(C5,s[0],s[1],'strozzatura senza via',1); return; }
     if(s[3]>=larghe(via)*.95) return;
     var porta=porte.filter(function(p){ return Math.hypot(p.x-s[0],p.z-s[1])<2.5; })[0];
+    if(porta && s[4]==null && ANNO<271) return;      // una porta senza anni stringe la via anche prima delle mura (porta Maggiore e porta Tiburtina: archi degli acquedotti, che non stanno fra i monumenti del collaudo; js/monumenti.js, RM.portePosti)
     if(porta){ if(ANNO<271) caso(C5,s[0],s[1],'via '+via+' stretta a '+Math.round(s[3]*2*U)+' m alla '+(porta.nome||'porta')+' prima delle mura',Math.round((larghe(via)-s[3])*2*U),{strada:via}); return; }
     /* l'arco c'è se sopra la via, entro il raggio della strozzatura, c'è una faccia di monumento visibile più di 3 m sopra il lastricato (la volta del fornice) o i suoi piedritti accanto */
     var ys=RM.quotaStrada(s[0],s[1]); if(ys==null) ys=RM.hSuolo(s[0],s[1]); var arco=[];
