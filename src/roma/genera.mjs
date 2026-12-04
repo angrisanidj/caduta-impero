@@ -225,8 +225,12 @@ const VIE=[
      Campo de' Fiori, a ovest del teatro di Pompeo, è schema */
   {nome:'via Tecta', p:[[-103.5,-14.2],[-106,-22],[-109,-30],[-112.5,-34.5],[-114.33,-36.22],[-119.92,-40.75],[-123.99,-43.77],[-127.25,-46.55],[-128.97,-51.63],[-132.58,-52.66],[-137.67,-53.18],[-143.15,-54],[-146.79,-57.01],[-150.31,-61.56],[-152.91,-65.59],[-154.21,-68.41],[-154.9,-73.81],[-154.74,-81.47],[-154.7,-84.97],[-155,-88.5]], vie:[], aggancio:[23,32]},
   /* 41: l'ultimo tratto del clivo Capitolino. La strada 14 si fermava 80 m prima del tempio. «The principal entrance was in the middle of the south-east side, opposite the front of
-     the great temple, where the clivus Capitolinus ended» (Area Capitolina). Gli ultimi due punti stanno sull'asse del tempio del modello; il resto è schema */
-  {nome:'clivo Capitolino, ultimo tratto', p:[[-18.1,5.3],[-21.5,6.3],[-24.8,6],[-26.06,5.35],[-27,3.6]], vie:[], aggancio:[14,null]},
+     the great temple, where the clivus Capitolinus ended» (Area Capitolina). Gli ultimi tre punti stanno sull'asse del tempio del modello; il resto è schema.
+     4 dicembre 2026: «average gradient of 1:8» (Platner e Ashby, Clivus Capitolinus); col rilievo accentuato 1,8 volte fanno circa il 22%. Il tratto di prima saliva diritto la
+     rupe del Campidoglio (fino al 60-90%): ora gira sulla spalla sud-est del colle e arriva all'ingresso dell'area lungo l'asse del tempio, così la rampa (ripiano del clivo in
+     js/base.js) ha la lunghezza che serve. Resta larga come prima: stretta come la 14, la 14 la precedeva e il capo allungato della 14 si sovrapponeva al suo primo tratto
+     (due nastri alla stessa quota nel collaudo). Il giro sulla spalla è schema: della parte alta del clivo non resta traccia */
+  {nome:'clivo Capitolino, ultimo tratto', p:[[-18.1,5.3],[-20.2,7.6],[-22.4,9],[-24.2,8.85],[-25.12,7.1],[-26.06,5.35],[-27,3.6]], vie:[], aggancio:[14,null]},
   /* 42: davanti al tempio di Adriano, dalla via Lata. Il tempio guarda a est, verso la via; il tratto è schema (nessuna fonte letta dice come ci si arrivava) */
   {nome:'davanti al tempio di Adriano', p:[[-36.6,-81.2],[-45.7,-81]], vie:[], stretta:true, aggancio:[0,null]}
   /* il propileo del portico d'Ottavia resta senza strada: la via di oggi (via del Portico d'Ottavia) nel modello passerebbe dentro il recinto del portico, che arriva quasi al teatro

@@ -974,66 +974,113 @@ function rivaMilvio(){
 /* Gli altri ripiani (4 dicembre 2026, sera): dove il collaudo trovava le vie sollevate sopra un dosso del terreno, con un gradino accanto (strade.gradini, strade.sospese),
    il terreno sotto la via si fa piano di traverso alla quota media dei due orli (taglia il dosso e riempie la conca); più vie insieme hanno una quota sola dove si toccano;
    il clivo Capitolino (vie 14 e 41 una dopo l'altra) è una rampa continua lisciata, non un ripiano: lo strappo fra i due nastri stava in una salita di oltre il 100% in 11 m. */
-var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:3, fiume:true, passi:7},      // la via Ostiense fra porta Trigemina e la Marmorata
+var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7},      // la via Ostiense fra porta Trigemina e la Marmorata
   {via:11, x0:-184, x1:-168, z0:-64, z1:-40, D:2},      // lungo la riva sotto il Vaticano
   {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
-  {via:[19,38], anche:14, cammino:true, x0:18, x1:32, z0:12, z1:27, D:2, passi:8},      // fra Venere e Roma, l'arco di Tito e il Colosseo
+  /* il clivo Palatino (4 dicembre 2026, secondo giro): una rampa dall'arco di Tito alla cima, a pendenza costante (circa 25%: il colle del modello sale 39 m in 160 m, rilievo
+     accentuato 1,8 volte); prima la via seguiva il pendio fino al 68% e il cammino [19,38] univa le due vie da capi lontani (un tratto finto attraverso il colle) */
+  {via:38, anche:[19,14], cammino:true, x0:13, x1:32, z0:12, z1:32.5, D:2, Dmax:3, scarpa:1.5, pend:.3, passi:8, rampa:[[25.25,21.7,2.65],[14.35,31.25,null]]},      // con le vie fra Venere e Roma, l'arco di Tito e il Colosseo
   {via:5, x0:78, x1:86, z0:19, z1:26, D:2},
-  {via:[14,41], anche:17, x0:-28, x1:-14, z0:2, z1:14, D:1.5, pend:.6, cammino:true, passi:10},
+  /* il clivo Capitolino (4 dicembre 2026, secondo giro): una rampa sola dal piede, fra Saturno e Vespasiano, all'ingresso dell'area Capitolina, a pendenza costante (rampa: due punti
+     del cammino e le loro quote; null = il terreno). La fonte dà in media 1:8 (12,5%): col rilievo accentuato 1,8 volte la rampa sale del 23%. Dove il terreno del modello è più
+     basso della rampa (il piede della rupe) il ripiano è un terrapieno, dove è più alto un taglio nella spalla del colle; i fianchi si allargano col dislivello (scarpa), fino a Dmax */
+  {via:[14,41], anche:17, x0:-28.5, x1:-9.5, z0:-2.5, z1:11.5, D:1.5, Dmax:3.4, scarpa:1.5, pend:.27, cammino:true, passi:12, rampa:[[-10.6,-.6,null],[-26.45,4.6,5.89]]},
   /* 4 dicembre 2026: davanti alla fronte ovest del tempio di Claudio (le due file di archi, js/monumenti.js) il pendio del Celio del modello saliva fino a 29 m sopra il piede degli archi.
      Una striscia lungo la fronte, larga 6 m, alla quota del piede (2,12: il fondovalle verso il Palatino sta a 2,2-2,4), poi una scarpata che torna al pendio entro 20 m. Schema. */
-  {linea:[[51.69,43.13],[55.74,53.93],[59.79,64.73]], quota:2.12, w:.6, D:2, x0:51, x1:61, z0:42, z1:66, passi:6}];      // il clivo Capitolino (la pendenza resta fino al 60%: il rilievo del modello è accentuato 1,8 volte)
+  /* salva (4 dicembre 2026, secondo giro): il lotto dell'insula a nord-ovest del tempio (centro 55,55; 58,63; misure e giro della casa) resta al suo terreno: la striscia gli gira
+     attorno. La casa sta a cavallo della fronte (fino a 4 m oltre la linea degli archi): lì gli archi li copre la casa stessa, non il terreno. Se le case cambiano posto va rifatto */
+  {linea:[[51.69,43.13],[55.74,53.93],[59.79,64.73]], quota:2.12, w:.6, D:2, x0:51, x1:61, z0:42, z1:66, passi:10, salva:[[55.55,58.63,4.219,3.851,5.2207]]}];
 var PASSI_RIPIANO=6;      // passi per lato di un triangolo della maglia grande (45-64 m): 6, cioè 36 triangoli fini al posto di uno (il peso: tutti i ripiani entro l'1% dei triangoli della scena)
-function ripianiVie(){
+/* 4 dicembre 2026, secondo giro: lo stato dei ripiani resta fra una chiamata e l'altra. La prima (RM.posa) fa i ripiani delle vie; la seconda (RM.ripianiCase, da js/citta.js,
+   quando le case hanno il loro posto) aggiunge i pezzi fini attorno alle case con lo zoccolo alto. Gli stessi triangoli grandi non si prendono due volte, la maglia fine è una
+   sola (nessun disegno in più) e RM.hSuolo resta una funzione sola. */
+var RIP=null;
+function ripianiVie(LISTA){
   if(!RM.suolo||!RM.suoloTri||!RM.STRADE) return;
   var t0r=performance.now();
-  var geo=RM.suolo.geometry, P=geo.attributes.position, Co=geo.attributes.color, Ur=geo.attributes.urb, No=geo.attributes.normal, IX=geo.index.array, hPrima=RM.hSuolo, W=TOPO.stradeLarghe, PATCH={}, quanti=0;
-  var pos=[], col=[], urb=[], uv=[], nor=[], idx=[];
+  var geo=RM.suolo.geometry, P=geo.attributes.position, Co=geo.attributes.color, Ur=geo.attributes.urb, No=geo.attributes.normal, W=TOPO.stradeLarghe, quanti=0;
+  if(!RIP) RIP={IX:geo.index.array.slice(), hPrima:RM.hSuolo, PATCH:{}, pos:[], col:[], urb:[], uv:[], nor:[], idx:[], quanti:0, ms:0};      // l'indice della maglia intera (l'ordine di PlaneGeometry) e la quota senza ripiani
+  if(!RIP.VT){ var nVt=geo.attributes.position.count, V0=new Int32Array(nVt+1), Vt=new Int32Array(RIP.IX.length), kv;      // per ogni vertice della maglia grande, i triangoli che lo toccano (una volta)
+    for(kv=0;kv<RIP.IX.length;kv++) V0[RIP.IX[kv]+1]++; for(kv=0;kv<nVt;kv++) V0[kv+1]+=V0[kv]; var Vp=V0.slice(0,nVt); for(kv=0;kv<RIP.IX.length;kv++) Vt[Vp[RIP.IX[kv]]++]=(kv/3)|0; RIP.VT0=V0; RIP.VT=Vt; }
+  var VT0=RIP.VT0, VT=RIP.VT;
+  var IX=RIP.IX, hPrima=RIP.hPrima, PATCH=RIP.PATCH, pos=RIP.pos, col=RIP.col, urb=RIP.urb, uv=RIP.uv, nor=RIP.nor, idx=RIP.idx;
+  var FERMI=RM.pianiFermi||[];
+  function tettoFermi(x,z){ var m=1e9, k, pf, dx, dz; for(k=0;k<FERMI.length;k++){ pf=FERMI[k]; dx=x-pf[0]; dz=z-pf[1];      // vicino alla pianta di un piano fermo il terreno non sale sopra il piano (come in posaSuolo)
+      if(Math.hypot(Math.max(Math.abs(dx*pf[2]-dz*pf[3])-pf[4],0),Math.max(Math.abs(dx*pf[3]+dz*pf[2])-pf[5],0))<1.2) m=Math.min(m,pf[6]); } return m; }
   var SG=Math.round(Math.sqrt(P.count))-1;      // celle per lato della maglia grande
-  var NT=IX.length/3, BB=new Float32Array(NT*4), tb;      // l'ingombro in pianta di ogni triangolo (min x, max x, min z, max z), una volta per tutti i ripiani
-  for(tb=0;tb<NT;tb++){ var xa=P.getX(IX[tb*3]), xb=P.getX(IX[tb*3+1]), xc=P.getX(IX[tb*3+2]), za=P.getZ(IX[tb*3]), zb=P.getZ(IX[tb*3+1]), zc=P.getZ(IX[tb*3+2]);
-    BB[tb*4]=Math.min(xa,xb,xc); BB[tb*4+1]=Math.max(xa,xb,xc); BB[tb*4+2]=Math.min(za,zb,zc); BB[tb*4+3]=Math.max(za,zb,zc); }
-  RIPIANI.forEach(function(R){ var i, C=[], SCELTI={};      // un ripiano non tocca i triangoli di un altro (i triangoli già presi restano dell'altro)
+  var NT=IX.length/3, BB, tb;      // l'ingombro in pianta di ogni triangolo (min x, max x, min z, max z), una volta per tutti i ripiani
+  if(!RIP.BB){ BB=new Float32Array(NT*4);
+    for(tb=0;tb<NT;tb++){ var xa=P.getX(IX[tb*3]), xb=P.getX(IX[tb*3+1]), xc=P.getX(IX[tb*3+2]), za=P.getZ(IX[tb*3]), zb=P.getZ(IX[tb*3+1]), zc=P.getZ(IX[tb*3+2]);
+      BB[tb*4]=Math.min(xa,xb,xc); BB[tb*4+1]=Math.max(xa,xb,xc); BB[tb*4+2]=Math.min(za,zb,zc); BB[tb*4+3]=Math.max(za,zb,zc); }
+    /* le colonne e le file della maglia (4 dicembre 2026: con un pezzo per ogni casa sullo zoccolo i ripiani sono una sessantina, e scorrere per ognuno tutti i triangoli
+       costava 150 ms all'apertura). La maglia è una PlaneGeometry con la x che dipende solo dalla colonna e la z solo dalla fila (curva in posaSuolo), crescenti */
+    var SGb=Math.round(Math.sqrt(P.count))-1, XS=new Float64Array(SGb+1), ZS=new Float64Array(SGb+1);
+    for(tb=0;tb<=SGb;tb++){ XS[tb]=P.getX(tb); ZS[tb]=P.getZ(tb*(SGb+1)); }
+    RIP.BB=BB; RIP.XS=XS; RIP.ZS=ZS; RIP.SGb=SGb; }
+  BB=RIP.BB;
+  function cerca(A,v){ var lo=0, hi=A.length-1; while(lo<hi){ var m=(lo+hi+1)>>1; if(A[m]<=v) lo=m; else hi=m-1; } return lo; }      // l'ultima linea della maglia non oltre v
+  function triIn(x0,x1,z0,z1){ var n=RIP.SGb, out=[], ii, jj;      // i triangoli delle celle che toccano il riquadro, in ordine crescente (come l'indice: due per cella, fila per fila)
+    var i0=Math.max(0,cerca(RIP.XS,x0)), i1=Math.min(n-1,cerca(RIP.XS,x1)), j0=Math.max(0,cerca(RIP.ZS,z0)), j1=Math.min(n-1,cerca(RIP.ZS,z1));
+    for(jj=j0;jj<=j1;jj++) for(ii=i0;ii<=i1;ii++){ out.push(2*(jj*n+ii),2*(jj*n+ii)+1); }
+    return out; }
+  (LISTA||RIPIANI).forEach(function(R){ var i, C=[], SCELTI={}, D, G, peso, pressoFiume=false;      // un ripiano non tocca i triangoli di un altro (i triangoli già presi restano dell'altro)
+    if(R.casa){ (function(){ var b=R.casa, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0), hw=b.w/2+R.m, hd=b.d/2+R.m, u, v;      // il pezzo attorno a una casa: i campioni sono il rettangolo del lotto
+        D=R.D; G=[]; for(u=-2;u<=2;u++) for(v=-2;v<=2;v++){ var lx=u/2*hw, lz=v/2*hd; G.push({x:b.x+lx*ca+lz*sa, z:b.z-lx*sa+lz*ca, g:1}); }
+        peso=function(x,z){ var dx=x-b.x, dz=z-b.z, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dd=Math.hypot(Math.max(0,Math.abs(lx)-hw),Math.max(0,Math.abs(lz)-hd));
+          var w=1-RM.sfuma(0,D,dd); if(w<=0) return [0,0,dd]; w*=R.maschera(x,z); return [w,RM.h(x,z),dd]; }; })(); }
+    else {
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
     var PERC=R.linea?[{l:R.linea, w:R.linea.map(function(){ return R.w; })}]:[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });      // R.linea: un ripiano su una linea sua (non una via), a quota fissa R.quota
     if(R.cammino) PERC=[PERC.reduce(function(A2,B2){ var a0=A2.l[A2.l.length-1], b0=B2.l[0], b1=B2.l[B2.l.length-1];      // le vie di un cammino una dopo l'altra (una salita in più vie: il clivo)
       if(Math.hypot(a0[0]-b1[0],a0[1]-b1[1])<Math.hypot(a0[0]-b0[0],a0[1]-b0[1])){ B2={l:B2.l.slice().reverse(), w:B2.w.slice().reverse()}; }
-      return {l:A2.l.concat(B2.l.slice(1)), w:A2.w.concat(B2.w.slice(1))}; })];
+      return {l:A2.l.concat(B2.l.slice(1)), w:A2.w.concat(B2.w.slice(1)), cam:true}; })];
+    if(R.cammino) PERC[0].cam=true;      // anche un cammino di una via sola (la rampa del clivo Palatino)
     [].concat(R.anche||[]).forEach(function(iv){ if(RM.STRADE[iv]) PERC.push({l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}); });      // altre vie nello stesso ripiano, ognuna per sé
-    PERC.forEach(function(pc){ var l=pc.l, k, Cv=[];
-      for(k=0;k<l.length-1;k++){ var a=l[k], b=l[k+1], w=Math.max(pc.w[k],pc.w[k+1]), L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.5)), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L; if(L<1e-6) continue;
+    PERC.forEach(function(pc,ip){ var l=pc.l, k, Cv=[], sA=0;
+      for(k=0;k<l.length-1;sA+=Math.hypot(l[k+1][0]-l[k][0],l[k+1][1]-l[k][1]),k++){ var a=l[k], b=l[k+1], w=Math.max(pc.w[k],pc.w[k+1]), L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.5)), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L; if(L<1e-6) continue;
         for(i=0;i<n;i++){ var x=a[0]+ux*L*i/n, z=a[1]+uz*L*i/n; if(x<R.x0-6||x>R.x1+6||z<R.z0-6||z>R.z1+6) continue;
           var nx=-uz, nz=ux, hA=hPrima(x+nx*w,z+nz*w), hB=hPrima(x-nx*w,z-nz*w), fA=R.fiume&&RM.distFiume(x+nx*w,z+nz*w)<RM.distFiume(x-nx*w,z-nz*w);
           var hF=fA?hA:hB, hC=fA?hB:hA, cs=Math.abs(hA-hB)/(2*w), gb=0, k5;
           for(k5=1;k5<4;k5++) gb=Math.max(gb,hPrima(x+nx*w*(1-k5/2),z+nz*w*(1-k5/2))-(hA+(hB-hA)*k5/4));      // il dosso fra i due orli (la via sopra un crinale)
           var tq=R.quota!=null?R.quota:R.fiume?hF+.25*Math.max(0,hC-hF):(hA+hB)/2, gq=R.quota!=null?1:Math.max(RM.sfuma(.06,.15,cs),R.fiume?0:RM.sfuma(.02,.08,gb));
-          Cv.push({x:x,z:z,ux:ux,uz:uz,w:w,t:tq,g:(x<R.x0||x>R.x1||z<R.z0||z>R.z1)?0:R.cammino?1:gq}); } }      // sul cammino di una salita la rampa c'è per tutto il tratto
+          Cv.push({x:x,z:z,ux:ux,uz:uz,w:w,t:tq,s:sA+L*i/n,g:(x<R.x0||x>R.x1||z<R.z0||z>R.z1)?0:R.cammino?1:gq}); } }      // sul cammino di una salita la rampa c'è per tutto il tratto
       var nv2=Cv.length; if(nv2<3) return;
       function liscia(chi,r,modo){ var o=Cv.map(function(c,j){ var s=0, m=-1e9, q=0, h; for(h=Math.max(0,j-r);h<=Math.min(nv2-1,j+r);h++){ s+=Cv[h][chi]; m=Math.max(m,Cv[h][chi]); q++; } return modo?m:s/q; }); o.forEach(function(v,j){ Cv[j][chi]=v; }); }
       liscia('g',6,true); liscia('g',6); liscia('g',6);      // il ripiano comincia e finisce in circa 60 m
       liscia('t',8); liscia('t',8);
+      if(pc.cam && R.rampa){ var J=R.rampa.map(function(an){ var jb=0, db=1e9; Cv.forEach(function(c,j){ var d=Math.hypot(c.x-an[0],c.z-an[1]); if(d<db){ db=d; jb=j; } }); return [jb,an[2]==null?Cv[jb].t:an[2]]; });      // la rampa: fra due punti del cammino la quota sale con la strada fatta
+        for(var ja=0;ja<J.length-1;ja++){ var A3=J[ja], B3=J[ja+1], sa3=Cv[A3[0]].s, sb3=Cv[B3[0]].s; for(var j3=A3[0];j3<=B3[0];j3++) Cv[j3].t=A3[1]+(B3[1]-A3[1])*(Cv[j3].s-sa3)/Math.max(1e-6,sb3-sa3); }
+        for(j3=J[J.length-1][0]+1;j3<nv2;j3++) Cv[j3].t=Math.max(Cv[j3].t,J[J.length-1][1]); }      // la rampa dopo la lisciatura (che ne abbassava la cima di 60 cm); oltre la cima il piano
       var PE=R.pend||.1;      // pendenza lungo la via al più del 10% (o quanto dice il ripiano), nei due versi
       for(i=1;i<nv2;i++) Cv[i].t=Math.min(Cv[i].t,Cv[i-1].t+PE*Math.hypot(Cv[i].x-Cv[i-1].x,Cv[i].z-Cv[i-1].z));
       for(i=nv2-2;i>=0;i--) Cv[i].t=Math.min(Cv[i].t,Cv[i+1].t+PE*Math.hypot(Cv[i].x-Cv[i+1].x,Cv[i].z-Cv[i+1].z));
-      C=C.concat(Cv); });
+      Cv.forEach(function(c){ c.p=ip; }); C=C.concat(Cv); });
     var nC=C.length; if(nC<3) return;
-    if(PERC.length>1) for(var giro=0;giro<3;giro++){ var T2=C.map(function(c){ var s=0, q=0; C.forEach(function(e){ var d=Math.hypot(e.x-c.x,e.z-c.z); if(d<c.w+e.w+.4){ var p=1-d/(c.w+e.w+.4); s+=e.t*p; q+=p; } }); return s/q; });      // dove due vie del ripiano si toccano la quota è una sola (niente scalino nel terreno fra l'una e l'altra)
+    if(PERC.length>1) for(var giro=0;giro<3;giro++){ var T2=C.map(function(c){ var s=0, q=0; C.forEach(function(e){ var d=Math.hypot(e.x-c.x,e.z-c.z); if(R.rampa && e.p===c.p && e!==c) return;      // sulla rampa la quota si accomuna solo con le altre vie (lungo la stessa via la media abbassava la cima e alzava il piede)
+        if(d<c.w+e.w+.4){ var p=1-d/(c.w+e.w+.4); s+=e.t*p; q+=p; } }); return s/q; });      // dove due vie del ripiano si toccano la quota è una sola (niente scalino nel terreno fra l'una e l'altra)
       T2.forEach(function(v,j){ C[j].t=v; }); }
-    var D=R.D, G=C.filter(function(c){ return c.g>.001; });
-    var pressoFiume=R.fiume||RM.distFiume((R.x0+R.x1)/2,(R.z0+R.z1)/2)<Math.hypot(R.x1-R.x0,R.z1-R.z0)/2+D+14;      // il ripiano non scende nell'acqua: la distanza dal fiume si chiede solo se il fiume è vicino
+    /* i fianchi (4 dicembre 2026, secondo giro): dove il ripiano sta molto sopra o sotto il terreno (la rampa del clivo) la scarpata si allarga col dislivello, scarpa volte
+       l'altezza, fino a Dmax: un terrapieno o un taglio con la pendenza di una scarpata, non una parete */
+    if(R.Dmax){ C.forEach(function(c){ c.D=Math.max(R.D,Math.min(R.Dmax,c.w+(R.scarpa||1)*Math.abs(c.t-hPrima(c.x,c.z)))); });
+      for(var gD=0;gD<2;gD++){ var DD=C.map(function(c,j){ var m=0, h; for(h=Math.max(0,j-20);h<=Math.min(nC-1,j+20);h++) m=Math.max(m,C[h].D); return m; }); C.forEach(function(c,j){ c.D=DD[j]; }); } }
+    C.forEach(function(c,j){ var a=C[j-1], b=C[j+1]; a=(a&&a.p===c.p)?a:c; b=(b&&b.p===c.p)?b:c; var ds=(b.s-a.s)||1; c.dts=(a===b)?0:(b.t-a.t)/ds; });      // quanto sale la quota per unità di strada: fra un campione e l'altro la quota si interpola (la quota del più vicino faceva gradini di 11 cm ogni 5 m sulle rampe)
+    D=R.Dmax||R.D; G=C.filter(function(c){ return c.g>.001; });
+    pressoFiume=R.fiume||RM.distFiume((R.x0+R.x1)/2,(R.z0+R.z1)/2)<Math.hypot(R.x1-R.x0,R.z1-R.z0)/2+D+14;      // il ripiano non scende nell'acqua: la distanza dal fiume si chiede solo se il fiume è vicino
     var CS=D+.5, GR={}; C.forEach(function(c){ var k=(Math.floor(c.x/CS)+1000)*4096+Math.floor(c.z/CS)+1000; (GR[k]||(GR[k]=[])).push(c); });      // i campioni in celle larghe D+5 m: il più vicino entro D sta nelle nove celle attorno (oltre D il ripiano non conta)
-    function vicino(x,z){ var m=1e9, b=null, cx=Math.floor(x/CS), cz=Math.floor(z/CS), i2, j2, j;
+    var vicino=function(x,z){ var m=1e9, b=null, cx=Math.floor(x/CS), cz=Math.floor(z/CS), i2, j2, j;
       for(i2=-1;i2<=1;i2++) for(j2=-1;j2<=1;j2++){ var L2=GR[(cx+i2+1000)*4096+cz+j2+1000]; if(!L2) continue; for(j=0;j<L2.length;j++){ var d=(x-L2[j].x)*(x-L2[j].x)+(z-L2[j].z)*(z-L2[j].z); if(d<m){ m=d; b=L2[j]; } } }
-      return b; }
-    function peso(x,z){ var c=vicino(x,z); if(!c||c.g<=0) return [0,0]; var o=Math.abs(-(x-c.x)*c.uz+(z-c.z)*c.ux), sl=(x-c.x)*c.ux+(z-c.z)*c.uz;
-      var dd=Math.hypot(o,Math.max(0,Math.abs(sl)-.26)), wg=c.g*(1-RM.sfuma(c.w+.02,D,dd)); if(wg>0 && pressoFiume) wg*=RM.sfuma(5.6,6.05,RM.distFiume(x,z)); return [wg,c.t,dd-c.w]; }
+      return b; };
+    peso=function(x,z){ var c=vicino(x,z); if(!c||c.g<=0) return [0,0]; var o=Math.abs(-(x-c.x)*c.uz+(z-c.z)*c.ux), sl=(x-c.x)*c.ux+(z-c.z)*c.uz;
+      var dd=Math.hypot(o,Math.max(0,Math.abs(sl)-.26)), wg=c.g*(1-RM.sfuma(c.w+.02,c.D||D,dd)); if(wg>0 && pressoFiume) wg*=RM.sfuma(5.6,6.05,RM.distFiume(x,z)); return [wg,c.t+Math.max(-.3,Math.min(.3,sl))*(c.dts||0),dd-c.w]; };
+    }
     /* i triangoli della maglia grande con un punto a meno di D dalla via dove il ripiano conta */
     function vicinoA(xs,zs,soglia){ for(var q=0;q<G.length;q++){ var g0=G[q], px=g0.x, pz=g0.z;      // un campione a meno di soglia dal triangolo (dentro, o dai tre lati)
         var d0=(xs[1]-xs[0])*(pz-zs[0])-(zs[1]-zs[0])*(px-xs[0]), d1=(xs[2]-xs[1])*(pz-zs[1])-(zs[2]-zs[1])*(px-xs[1]), d2=(xs[0]-xs[2])*(pz-zs[2])-(zs[0]-zs[2])*(px-xs[2]);
         if((d0>=0&&d1>=0&&d2>=0)||(d0<=0&&d1<=0&&d2<=0)) return true;
         for(var e=0;e<3;e++){ var ax=xs[e], az=zs[e], bx=xs[(e+1)%3], bz=zs[(e+1)%3], dx=bx-ax, dz=bz-az, l2=dx*dx+dz*dz||1e-12, tt=Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l2)); if(Math.hypot(ax+dx*tt-px,az+dz*tt-pz)<soglia) return true; } }
       return false; }
-    for(var t=0;t<NT;t++){ if(BB[t*4+1]<R.x0-D-6||BB[t*4]>R.x1+D+6||BB[t*4+3]<R.z0-D-6||BB[t*4+2]>R.z1+D+6) continue;
+    var TR=triIn(R.x0-D-6,R.x1+D+6,R.z0-D-6,R.z1+D+6);
+    for(var it=0;it<TR.length;it++){ var t=TR[it]; if(BB[t*4+1]<R.x0-D-6||BB[t*4]>R.x1+D+6||BB[t*4+3]<R.z0-D-6||BB[t*4+2]>R.z1+D+6) continue;
       var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
       if(vicinoA(xs,zs,D+.05)) SCELTI[t]=1; }
     /* lo stesso numero di passi per tutti i triangoli (due triangoli vicini campionano il lato comune negli stessi punti: nessuna fessura), un passo ogni 50 cm
@@ -1042,12 +1089,21 @@ function ripianiVie(){
     var N2=Math.max(2,Math.min(Math.ceil(latoMax/.4),R.passi||PASSI_RIPIANO));
     for(t in SCELTI){ t=+t; if(PATCH[t]) continue; var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
       /* i tre lati: sul bordo dell'insieme dei triangoli sostituiti la quota resta quella della maglia grande (i vicini: PlaneGeometry, celle (a,b,d) e (b,c,d)) */
-      var vicini=(t&1)?[t-1,t+2*SG-1,t+1]:[t-2*SG+1,t-1,t+1], fermo=vicini.map(function(q3){ return !SCELTI[q3] || (PATCH[q3] && PATCH[q3].R!==R); });      // lati u=0, v=0, u+v=1; anche verso un triangolo già preso da un altro ripiano (4 dicembre 2026: se no fra i due restava una fessura)
+      var vicini=(t&1)?[t-1,t+2*SG-1,t+1]:[t-2*SG+1,t-1,t+1], fermo=vicini.map(function(q3){ return !SCELTI[q3] || (PATCH[q3] && PATCH[q3].R!==R); });
+      var angoli=[A,B,Cc].map(function(vv){ for(var k6=VT0[vv];k6<VT0[vv+1];k6++){ var q6=VT[k6]; if(!SCELTI[q6] || (PATCH[q6] && PATCH[q6].R!==R)) return true; } return false; });      // i tre vertici: fermi anche se li tocca (solo per il vertice) un triangolo di fuori o di un altro ripiano (4 dicembre 2026: fra due pezzi di case vicine restava una fessura a ventaglio, si vedeva il cielo)      // lati u=0, v=0, u+v=1; anche verso un triangolo già preso da un altro ripiano (4 dicembre 2026: se no fra i due restava una fessura)
       /* la maglia fine del triangolo: griglia baricentrica */
       var n2=N2, H=new Float32Array((n2+1)*(n2+2)/2), base=pos.length/3, id=function(a2,b2){ return a2*(n2+1)-a2*(a2-1)/2+b2; };
       var yA=P.getY(A), yB=P.getY(B), yC=P.getY(Cc);
       for(var a2=0;a2<=n2;a2++) for(var b2=0;b2<=n2-a2;b2++){ var u=a2/n2, v=b2/n2, r0=1-u-v, x=r0*xs[0]+u*xs[1]+v*xs[2], z=r0*zs[0]+u*zs[1]+v*zs[2], yc=r0*yA+u*yB+v*yC;
-        var bordo=(a2===0&&fermo[0])||(b2===0&&fermo[1])||(a2+b2===n2&&fermo[2]), pw=bordo?[0,0]:peso(x,z), y=yc+pw[0]*(pw[1]-yc);
+        var bordo=(a2===0&&fermo[0])||(b2===0&&fermo[1])||(a2+b2===n2&&fermo[2])||(a2===0&&b2===0&&angoli[0])||(a2===n2&&angoli[1])||(b2===n2&&angoli[2]), pw=bordo?[0,0]:peso(x,z), y, hb=yc, hr;
+        /* 4 dicembre 2026, secondo giro (le righe scure a celle sulle scarpate): fra il ripiano e il terreno di fuori la quota non sfuma più verso il piano del triangolo grande, che
+           fa uno spigolo su ogni lato (il contorno lo disegna come una riga), ma verso RM.h, liscia; a peso zero (il bordo del pezzo) resta il piano: nessuna fessura. Solo verso il
+           basso: dove RM.h sale sopra il piano del triangolo il terreno resta il piano (salendo seppelliva le case accanto alle vie, fino a 4 m in più: collaudo appoggio.sepolte) */
+        if(pw[0]>0){ hr=Math.min(yc,RM.h(x,z)); hb=yc+Math.min(1,pw[0]*3)*(hr-yc); }
+        if(R.casa){ var yb=Math.min(yc,R.casa.y); y=Math.max(yc,hb,yb+pw[0]*(Math.min(R.casa.y,Math.max(yc,tettoFermi(x,z)))-yb)); }      // attorno a una casa il terreno sale soltanto, e mai sopra il piede della casa (a valle un terrapieno con la scarpata attorno; a monte resta il terreno di prima)
+        else y=hb+pw[0]*(pw[1]-hb);
+        if(R.salva && !bordo) R.salva.forEach(function(sv){ var cs=Math.cos(sv[4]), sn=Math.sin(sv[4]), dx=x-sv[0], dz=z-sv[1], lx=dx*cs-dz*sn, lz=dx*sn+dz*cs;      // un lotto risparmiato dal ripiano: il terreno torna a RM.h (non più basso del piano)
+          var ws=1-RM.sfuma(0,.6,Math.hypot(Math.max(0,Math.abs(lx)-sv[2]/2-.3),Math.max(0,Math.abs(lz)-sv[3]/2-.3))); if(ws>0){ var tg=Math.max(yc,Math.min(RM.h(x,z),Math.max(yc,tettoFermi(x,z)))); y+=ws*(tg-y); } });
         if(R.fiume && pw[0]>0 && pw[2]>.5 && y<yc) y=Math.max(y,Math.min(yc,RM.h(x,z)-.04));      // sotto l'Aventino, oltre 5 m dall'orlo, il taglio nel colle non scende sotto RM.h: le case sopra la via (posate su RM.h) restano col piede a terra
         H[id(a2,b2)]=y;
         pos.push(x,y,z); uv.push(x/42,z/42);
@@ -1073,8 +1129,9 @@ function ripianiVie(){
   var nuovo=[]; for(var t2=0;t2<IX.length/3;t2++) if(!PATCH[t2]) nuovo.push(IX[t2*3],IX[t2*3+1],IX[t2*3+2]); geo.setIndex(nuovo);
   var G2=new THREE.BufferGeometry(); G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G2.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); G2.setAttribute('urb',new THREE.Float32BufferAttribute(urb,2));
   G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G2.setAttribute('normal',new THREE.Float32BufferAttribute(NN,3)); G2.setIndex(idx);
-  var M=new THREE.Mesh(G2,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M);
-  RM.ripiani={maglia:M, triangoli:quanti, fini:idx.length/3, sostituiti:PATCH, ms:Math.round(performance.now()-t0r)};
+  var M=RIP.M; if(M){ M.geometry.dispose(); M.geometry=G2; } else { M=RIP.M=new THREE.Mesh(G2,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M); }      // la seconda chiamata rifà la stessa maglia
+  RIP.quanti+=quanti; RIP.ms+=performance.now()-t0r;
+  RM.ripiani={maglia:M, triangoli:RIP.quanti, fini:idx.length/3, sostituiti:PATCH, ms:Math.round(RIP.ms)};
   /* la quota del terreno disegnato: nei triangoli sostituiti, quella della maglia fine (lo stesso spigolo della griglia baricentrica) */
   RM.hSuolo=function(x,z){ var T=PATCH[RM.suoloTri(x,z)]; if(!T) return hPrima(x,z);
     var xs=T.xs, zs=T.zs, de=(xs[1]-xs[0])*(zs[2]-zs[0])-(xs[2]-xs[0])*(zs[1]-zs[0]); if(Math.abs(de)<1e-12) return hPrima(x,z);
@@ -1083,7 +1140,41 @@ function ripianiVie(){
     if(a+b>=n-1 || fu+fv<=1) return H[id(a,b)]+fu*(H[id(a+1,b)]-H[id(a,b)])+fv*(H[id(a,b+1)]-H[id(a,b)]);
     return H[id(a+1,b+1)]+(1-fu)*(H[id(a,b+1)]-H[id(a+1,b+1)])+(1-fv)*(H[id(a+1,b)]-H[id(a+1,b+1)]); };
 }
-/* Strade e incroci (3 dicembre 2026; l'utente, con le catture: «Queste cose che senso hanno?», «Qui addirittura lampeggiano», le strade che a porta Settimiana «si espandono e
+/* Zoccoli alti (4 dicembre 2026, secondo giro; dal collaudo, appoggio.zoccoli: 32 case con lo zoccolo oltre 5 m). La casa sta sulla quota fine del terreno (RM.h), ma il terreno
+   disegnato (una cella ogni 45 m) sul pendio passa più in basso e sotto la casa restava un muro di 5-16 m. Per ogni casa con lo zoccolo oltre 3 m un pezzo fine del terreno porta
+   il suolo disegnato alla quota RM.h sotto la casa e 3 m attorno e sfuma in 15-30 m (più largo dove lo zoccolo era più alto); il terreno sale soltanto, e non sale vicino alle vie
+   (che sono già posate), al fiume, alle mura e alle porte, alle piante dei monumenti e ai piani fermi. Nessuna casa si sposta. Si chiama da js/citta.js quando le case hanno il
+   loro posto e prima che lo usi qualcos'altro (portici, vicoli, alberi, zoccoli). Restituisce quante case hanno il pezzo. */
+/* le case sepolte (4 dicembre 2026; l'utente: «le case che per metà finiscono sotto il terreno»): NON corrette qui. La casa sta su RM.h al centro del lotto e sul pendio il
+   suolo a monte sale sopra la soglia; in oltre 2.000 case su 2.400 di più di 1 m, e per il 95% la causa è RM.h stesso (il pendio, rilievo accentuato 1,8 volte), non la maglia larga.
+   Provato a scavare il lotto a monte con lo stesso pezzo fine (oltre 8 m, 200 lotti): con 4 passi la maglia fine (11-16 m) è troppo larga per un taglio dietro la casa (la casa
+   della cattura da 20 a 17,5 m) e gli zoccoli oltre 5 m salivano da 10 a 47; con passi utili i triangoli fini sarebbero centinaia di migliaia. Tolto: riserva */
+RM.ripianiCase=function(isolati){
+  if(!RIP || !isolati) return 0;
+  var L=[], BOX=[], hq=RM.hSuolo, P=RM.porte||[], cand=[];
+  isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mn=1e9, mx=-1e9, u, v, h0;
+    for(u=0;u<7;u++) for(v=0;v<7;v++){ var lx=(u/3-1)*w, lz=(v/3-1)*d; h0=hq(b.x+lx*c+lz*s,b.z-lx*s+lz*c); mn=Math.min(mn,h0); mx=Math.max(mx,h0); }
+    if(b.y-mn>.3) cand.push([b,b.y-mn]); });      // zoccolo oltre 3 m
+  if(!cand.length) return 0;
+  var LOTTI=isolati.map(function(b){ return {b:b, c:Math.cos(b.ry||0), s:Math.sin(b.ry||0), r:Math.hypot(b.w,b.d)/2}; });
+  function fuoriLotti(x,z,b0,VL,cel){ var f=1; for(var k=0;k<VL.length&&f>0;k++){ var q=VL[k], b=q.b; if(b===b0) continue; var dx=x-b.x, dz=z-b.z; if(Math.abs(dx)>q.r+cel*2||Math.abs(dz)>q.r+cel*2) continue;      // le altre case: il loro lotto e 5-7 m attorno non si alzano (con un margine di una cella intera, 16 m, gli zoccoli oltre 5 m restavano 22: dentro un lotto vicino il terreno sale al più fino al piede di questa casa, e il collaudo delle case sepolte non peggiora)
+      var lx=dx*q.c-dz*q.s, lz=dx*q.s+dz*q.c; f*=RM.sfuma(0,cel*1.45,Math.hypot(Math.max(0,Math.abs(lx)-b.w/2),Math.max(0,Math.abs(lz)-b.d/2))); } return f; }
+  (RM.MONUMENTI||[]).forEach(function(o){ if(!o.g || o.x==null || !cand.some(function(q){ return Math.hypot(q[0].x-o.x,q[0].z-o.z)<(o.raggio||3)+12; })) return;
+    var bb=new THREE.Box3().setFromObject(o.g); if(!bb.isEmpty()) BOX.push(bb); });
+  function maschera(x,z,salta){ var f=1, k, e, bb;
+    if(RM.campoStrade){ e=RM.campoStrade(x,z).e; f*=RM.sfuma(.2,1.2,e); }      // le vie (il nastro, marciapiede compreso)
+    f*=RM.sfuma(6.5,8,RM.distFiume(x,z));
+    if(RM.MURA) f*=RM.sfuma(1,2,RM.distLinea(x,z,RM.MURA,true));
+    for(k=0;k<P.length&&f>0;k++) if(P[k].x!=null) f*=RM.sfuma(3,4,Math.hypot(x-P[k].x,z-P[k].z));
+    for(k=0;k<BOX.length&&f>0;k++){ bb=BOX[k]; if(salta&&salta.indexOf(bb)>=0) continue; e=Math.hypot(Math.max(bb.min.x-x,0,x-bb.max.x),Math.max(bb.min.z-z,0,z-bb.max.z)); f*=RM.sfuma(.4,1.2,e); }
+    return f; }
+  cand.forEach(function(q){ var b=q[0], D=Math.min(3,1.5+.25*q[1]), r=Math.hypot(b.w,b.d)/2+.3+D;
+    var salta=BOX.filter(function(bb){ return b.x>bb.min.x&&b.x<bb.max.x&&b.z>bb.min.z&&b.z<bb.max.z; });      // l'ingombro di un monumento che contiene la casa è solo il suo riquadro (il tempio di Claudio, girato): lì contano i piani fermi
+    var cel=1, VL=LOTTI.filter(function(q2){ return q2.b!==b && Math.abs(q2.b.x-b.x)<r+q2.r+cel*2 && Math.abs(q2.b.z-b.z)<r+q2.r+cel*2; });
+    var cb=Math.cos(b.ry||0), sb=Math.sin(b.ry||0);
+    L.push({casa:b, dentro:function(x,z){ var dx=x-b.x, dz=z-b.z; return Math.abs(dx*cb-dz*sb)<b.w/2+.5 && Math.abs(dx*sb+dz*cb)<b.d/2+.5; }, m:.3, D:D, passi:4, x0:b.x-r, x1:b.x+r, z0:b.z-r, z1:b.z+r, maschera:function(x,z){ var f=maschera(x,z,salta); return f>0?f*fuoriLotti(x,z,b,VL,cel):0; }}); });
+  ripianiVie(L); return L.length; };
+/* Strade e incroci (3 dicembre 2026; l'utente, con le catture:«Queste cose che senso hanno?», «Qui addirittura lampeggiano», le strade che a porta Settimiana «si espandono e
    chiudono»; controllo a tappeto in src/design/audit-citta-3dic.md, classi 2 e 5). Prima ogni via era un nastro intero col suo marciapiede: agli incroci due nastri stavano alla
    stessa quota (stesso materiale: lampeggiavano) e il marciapiede dell'una attraversava la carreggiata dell'altra.
    (1) Un lastricato solo. Le vie hanno una precedenza (la più larga; a pari larghezza la prima dell'elenco). Dove il nastro di una via entra in quello di una via che la precede,
@@ -1262,8 +1353,7 @@ function stradeIncroci(fitta,tenuta,materiale){
   var CALO_CAPO=.1;
   ordine.forEach(function(iv){ var Nz=nastri[iv]; Nz.pezzi.forEach(function(pz){ var YP=alzaPezzo(Nz.Z,pz.a,pz.b), n=pz.b-pz.a+1;
     [[0,1],[n-1,-1]].forEach(function(cp){ var j0=cp[0], dir=cp[1], S=Nz.Z[pz.a+j0];
-      [0,1].forEach(function(lato){ var P=lato?S.R:S.L, jv=viaSotto(P[0],P[1],iv); if(jv<0) return; var yt=quotaNastro(jv,P[0],P[1]); if(yt==null) return;
-        var dd=yt-YP[lato][j0], s=0, j, Pj, f; if(Math.abs(dd)<.005 || Math.abs(dd)>3) return;
+      [0,1].forEach(function(lato){ var P=lato?S.R:S.L, jv=viaSotto(P[0],P[1],iv); if(jv<0) return; var yt=quotaNastro(jv,P[0],P[1]); if(yt==null) return;        var dd=yt-YP[lato][j0], s=0, j, Pj, f; if(Math.abs(dd)<.005 || Math.abs(dd)>3) return;
         for(j=j0;j>=0&&j<n;j+=dir){ if(j!==j0) s+=Math.hypot(Nz.Z[pz.a+j].x-Nz.Z[pz.a+j-dir].x,Nz.Z[pz.a+j].z-Nz.Z[pz.a+j-dir].z); f=1-s*CALO_CAPO/Math.abs(dd); if(f<=0) break;
           Pj=lato?Nz.Z[pz.a+j].R:Nz.Z[pz.a+j].L; YP[lato][j]=Math.max(hq(Pj[0],Pj[1]),YP[lato][j]+dd*f); } }); });
     pz.YP=YP; }); });

@@ -193,6 +193,9 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
     if(b.dentro && !b.nasce && (b.tipo===0||b.tipo===2) && b.sub<.45 && b.w>3.8 && b.d>3.8 && RM.grana(Math.round(b.x*2.1)-71,Math.round(b.z*3.3)+157)<.33) b.fm=6;
     if(b.tipo===3 && b.w>4.6 && b.d>4.4) b.fm=7; });
 })();
+/* 4 dicembre 2026, secondo giro: dove il terreno disegnato passa molto sotto la casa (zoccolo oltre 3 m) un pezzo fine del suolo lo porta alla quota della casa (RM.ripianiCase
+   in js/base.js). Qui, quando le case hanno posto e misura e prima che portici, vicoli, alberi e zoccoli leggano RM.hSuolo */
+RM.caseConPezzo=RM.ripianiCase?RM.ripianiCase(isolati):0;
 /* Il portico davanti alle insulae lungo le vie larghe (Tacito, Annali XV 43; quali vie, ipotesi: qui quelle larghe 12 m e più nel modello, mezza larghezza da 0,6).
    Per ogni insula dentro le mura si cerca il lato che guarda una via larga, con fra muro e strada almeno tre metri: lì il portico, profondo al più 3,2 m, senza mai toccare la via.
    Nessun numero a caso: la scelta dipende solo dal posto della casa e dalle strade. b.por = [lato (0 +z, 1 +x, 2 -z, 3 -x, nel riferimento della casa), profondità] */

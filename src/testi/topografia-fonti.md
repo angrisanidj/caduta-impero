@@ -2294,3 +2294,24 @@ Dieci case a campione, tre vedute ciascuna: cinque stanno su una quota `RM.h` pi
 ### Fonti non lette
 
 - Nessuna fonte sulle fondazioni delle insulae sui pendi (Packer 1971, gli scavi di Ostia sui terrazzamenti); Colini, *Storia e topografia del Celio*, per il fondovalle davanti al tempio di Claudio.
+
+## Clivo Capitolino, gradini, zoccoli, scarpate (4 dicembre 2026)
+
+Richiesta: chiudere lo strappo del clivo Capitolino con una rampa continua; togliere i gradini rimasti nelle vie; togliere gli zoccoli più alti di 10 m (il peggiore 38,7 m davanti al tempio di Claudio); le righe scure sulla scarpata sotto l'Aventino. Aggiunta dello stesso giorno: le case per metà sotto il terreno (una cattura dell'utente sul Quirinale, a ovest dell'inizio dell'Alta Semita).
+
+### Che cosa dice la fonte
+
+- Platner e Ashby, *A Topographical Dictionary of Ancient Rome* (1929), voce *Clivus Capitolinus* (penelope.uchicago.edu, `Clivus_Capitolinus.html`), riletta per il percorso: la via comincia nel Foro presso l'arco di Tiberio, gira attorno al tempio di Saturno, ha una svolta stretta presso il portico degli Dei Consenti e sale all'area Capitolina «with an average gradient of 1:8». Il percorso del modello (vie 14 e 41) segue già queste parole: non è stato spostato.
+- Nessuna fonte letta dà la forma delle sostruzioni del clivo, dei fianchi della via, né come si costruiva sul pendio nei quartieri.
+
+### Che cosa è stato fatto
+
+- **Clivo Capitolino** (`RIPIANI` in `js/base.js`, voce con `via:[14,41]` e `rampa`; via 41 in `src/roma/genera.mjs`): la quota della via sale regolare lungo il cammino, da 8,2 m al piede a 58,9 m in cima, in circa 220 m; pendenza al più del 24% (l'1:8 della fonte col rilievo accentuato 1,8 volte fa il 22%; prima l'ultimo tratto arrivava al 60-90%); ai lati il terreno è tagliato o riempito con una scarpata larga una volta e mezza il dislivello. La via 41 ha gli stessi capi e tre punti intermedi in più sulla stessa curva (la via 41 non è più «stretta»: sovrapposta al capo allungato della 14 dava due facce alla stessa quota); `js/roma-topo.js` rigenerato: cambia solo la via 41. Schema: rampa, tagli e terrapieni.
+- **Clivo Palatino verso l'arco di Tito** (voce con `via:38`, `anche:[19,14]`): rampa continua fino al 30%, stessa regola.
+- **Gradini**: da 17 a 11 nel collaudo. Tolti quelli delle vie 19 e 38 all'arco di Tito, quello della via 38 presso la Domus Flavia, due della via 41; restano quelli elencati nelle riserve.
+- **Zoccoli** (`RM.ripianiCase` in `js/base.js`, chiamato da `js/citta.js`): attorno a ogni casa con lo zoccolo oltre 3 m (53 lotti) un pezzo fine del terreno sale fino al piede della casa e sfuma in 15-30 m; mai sopra il piede, mai su vie, fiume, mura, porte, monumenti e piani fermi, e non dentro i lotti vicini né a meno di 15 m da loro. Nessuna casa si sposta (2.407). Zoccoli oltre 5 m da 32 a 16 nel 235 e nel 300; nessuno oltre 10 m (il peggiore 9,1 m, la casa sul tempio di Claudio, prima 38,7). Schema.
+- **Case sepolte**: contate dal collaudo (`appoggio.sepolte`), non corrette: vedi le riserve.
+
+### Fonti non lette
+
+- Le sostruzioni del clivo Capitolino negli scavi (Lugli, Coarelli); come le insulae stavano sui pendii (Packer 1971).

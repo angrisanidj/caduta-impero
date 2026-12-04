@@ -656,6 +656,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: un lampeggiare che resta su queste cime; un buco o una fessura nuova in un pavimento, in un cortile o alla base di un muro; un pezzo che sembra spostato.
 - **Da sapere**: alle terme di Caracalla restano tre punti in una falda (riserva 505); San Paolo, horti Sallustiani e Lamiani non toccati (506); l'apertura della città costa circa un decimo di secondo in più sul PC, sul telefono non misurato (507).
 
+## 69. Clivo Capitolino, gradini, zoccoli (4 dicembre)
+
+- **Che cosa è stato fatto**: il clivo Capitolino è una rampa continua dal Foro all'area di Giove, senza strappo: sale al più del 24% (la fonte dice in media 1:8; i colli del modello sono 1,8 volte più alti del vero), tagliata nel colle o portata su un terrapieno con le scarpate ai lati; il percorso è quello di prima. Lo stesso per il clivo Palatino verso l'arco di Tito. Attorno alle 53 case che avevano uno zoccolo oltre 3 m il terreno sale fino al piede della casa in un piccolo terrapieno. Nessuna casa si è spostata.
+- **I numeri** (collaudo): gradini da 17 a 11; zoccoli oltre 5 m da 32 a 16 (dal 410: da 27-28 a 12-13), nessuno oltre 10 m (prima sette, il peggiore 38,7 m davanti al tempio di Claudio, ora 9,1); vie inclinate da 66 a 62; orli sospesi da 34 a 27. Nuova la classe `appoggio.sepolte` (case col terreno più di 1 m sopra la soglia): circa 2.000 su 2.407, uguali a prima; non corrette (riserva 514).
+- **Dove guardare**: il clivo Capitolino da sud e da est nel 300 e nell'800 (la via sale senza scalini dall'arco di Tiberio a Giove); la salita all'arco di Tito; la casa davanti alla fronte ovest del tempio di Claudio (non più su un muro altissimo; ma il terrapieno copre due o tre arcate accanto a lei: riserva 513). Foglio `src/prove/clivo-4dic/foglio.png` (prima e dopo, 300 e 800, e sei case).
+- **Che cosa sarebbe un difetto**: uno scalino o una fessura sulla rampa del clivo, all'incontro fra le due vie a Saturno (lì resta un gradino: riserva 510); un buco nel terreno attorno alle case sui pendii; una casa vicina che sembra più sepolta di prima (riserva 515).
+- **Da sapere**: la scarpata sotto l'Aventino non è cambiata (riserva 516); le case per metà sotto il terreno, come quella del Quirinale della tua cattura, restano: la causa è il pendio stesso del modello, e serve una casa disegnata a due quote (riserva 514). Scene del 274 e del 455 guardate solo ferme; nulla su un telefono vero.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
