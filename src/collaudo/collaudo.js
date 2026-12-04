@@ -274,12 +274,14 @@ function acquedotti(K){ var E=(RM.campateAcquedotti||[]).filter(function(e){ ret
 
 /* ================= APPOGGIO (per specie, con la quota del piede vera) ================= */
 function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra il suolo disegnato in un angolo, o il terreno sopra la cima del muro'),
-  C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)');
+  C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)'),
+    C4=classe('case (isolati) con lo zoccolo, cioè b.y meno b.piedeY, più alto di 5 m: quanto è l\'altezza in metri');
   (RM.isolati||[]).forEach(function(b){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; if(b.y==null) return;
     var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=(b.w||1)/2, d=(b.d||1)/2, hs=[];
     [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ var lx=q[0]*w*.95, lz=q[1]*d*.95; hs.push(RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); });
     var mn=Math.min.apply(null,hs), pY=b.piedeY!=null?b.piedeY:b.y;      /* 4 dicembre 2026: b.piedeY è la base disegnata più alta fra le forme della casa, con lo zoccolo (aPiede in js/citta.js); prima si confrontava b.y, che stava da 0,6 a 1,5 m sopra la base vera */
-    if(pY-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((pY-mn)*U*10)/10); });
+    if(pY-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((pY-mn)*U*10)/10);
+    if(b.piedeY!=null && b.y-b.piedeY>.5) caso(C4,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') con lo zoccolo di '+mt(b.y-b.piedeY)+' m',Math.round((b.y-b.piedeY)*U*10)/10); });      /* 4 dicembre 2026: lo zoccolo scende dalla casa al suolo disegnato più basso del lotto (js/citta.js); oltre 5 m è un muro liscio che si vede */
   /* la base di una porta è il punto più basso del suolo sotto di lei meno 3 m di fondazione (js/mura.js): si controlla che lo sia ancora */
   if(ANNO>=271) (RM.porte||[]).forEach(function(p){ if(p.y==null) return; var piede=p.y+.3, g=RM.hSuolo(p.x,p.z), sotto=g-piede, dis=(p.dislivello||0);
     if(piede-g>.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': base sospesa '+mt(piede-g)+' m',Math.round((piede-g)*U*10)/10);
@@ -294,7 +296,7 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
       var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z]); });
       var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo-gy); if(lo-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo)<=.05){ ok=true; return; } });
       if(!ok) caso(C3,pts[4][0],pts[4][1],specie+' ('+gr+') sospesa',Math.round(sc*U*10)/10,{specie:specie}); } });
-  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); }
+  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.zoccoli']=chiudi(C4,0); }
 
 /* ================= INGOMBRI ================= */
 var HS={};

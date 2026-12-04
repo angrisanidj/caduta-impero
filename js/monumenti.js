@@ -242,7 +242,7 @@ function corpoTerme(B,o){
       var ns=Math.max(1,Math.round((zr-z0)/2.6)), ls=(zr-z0)/ns; for(i=0;i<ns;i++) B.falde(la+.06,.42+.12*(i%2),ls-.04,s*(xa+la/2),hb,z0+ls*(i+.5),P.coppi,0,I);
       B.aperture(Math.max(s*xa,s*xb),z0,Math.min(s*xa,s*xb),z0,Math.max(1,Math.round(la/.9)),hb*.25,hb*.45,.3); }
     if(pw){ var zp0=z0+.5, zp1=Math.min(zr,zp0+pd), zm=(zp0+zp1)/2, xo=s*W/2, xi=s*xp;                                     // la palestra: cortile scoperto con portico su tre lati
-      B.scatola(pw,.06,zp1-zp0,s*(W/2-pw/2),0,zm,P.sabbia).scatola(.25,hb*.85,zp1-zp0,xo-s*.12,0,zm,I);
+      B.scatola(pw,.065,zp1-zp0,s*(W/2-pw/2),-.005,zm,P.sabbia).scatola(.25,hb*.85,zp1-zp0,xo-s*.12,0,zm,I);      // 4 dicembre 2026: la sabbia del cortile parte 5 cm sotto il muro (prima i due fondi alla stessa quota lampeggiavano)
       B.aperture(xo,s>0?zp1-.3:zp0+.3,xo,s>0?zp0+.3:zp1-.3,Math.max(2,Math.round((zp1-zp0)/.9)),hb*.25,hb*.42,.32);      // finestre sul muro esterno, rivolte fuori
       B.colonne(xi+s*.25,zp0+.35,xo-s*.45,zp0+.35,Math.max(3,Math.round(pw/.45)),hb*.42,.05,.06).colonne(xi+s*.25,zp1-.35,xo-s*.45,zp1-.35,Math.max(3,Math.round(pw/.45)),hb*.42,.05,.06);
       B.colonne(xo-s*.45,zp0+.35,xo-s*.45,zp1-.35,Math.max(3,Math.round((zp1-zp0)/.45)),hb*.42,.05,.06);
@@ -303,7 +303,7 @@ function termeCaracalla(B){
    (Platner e Ashby, Thermae Traiani). Il frigidarium coperto e le misure del corpo centrale e delle esedre d'angolo sono schema. */
 function termeTraiano(B){
   var L=28, zN=-16.35, zS=12.6, a=1.5, s=.7, ex=4.65, ez=3.7;
-  B.scatola(L-1,.08,zS-zN-.6,0,0,(zN+zS)/2+.3,P.prato);
+  B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
   muroTerme(B,-L/2,zS,-ex,zS,a,s); muroTerme(B,ex,zS,L/2,zS,a,s);
   esedraTerme(B,0,zS,ex,ez,0,PI,a+1,P.mattone,false); gradiTeatro(B,0,zS,ex-.4,ez-.35,0,PI,5,a*.9);                       // la grande esedra a teatro, sopra le sale della domus Aurea
   [-1,1].forEach(function(k){ var X=k*L/2, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5;
@@ -1719,7 +1719,7 @@ var M=[
     var Y0=RM.hGrezza(13,47)-.1, T=7.22-Y0, yb=.6-Y0, l;                                                                     // Y0: il piano del gruppo palatino; T: il piano del colle (7,2 nel modello); yb: sotto il piede del pendio verso il Foro
     arcato(B,10,T-yb,6,0,yb,0,P.mattone,4,18);                                                                                // le sostruzioni, con le arcate verso il Foro
     for(l=0;l<4;l++){ var yy=yb+(T-yb)*(l+.14)/4, hh=(T-yb)/4*.6; B.aperture(-5,-3,-5,3,10,yy,hh).aperture(5,3,5,-3,10,yy,hh); }      // e sui lati corti
-    B.scatola(10.1,.12,6.1,0,T-.12,0,P.travertino);                                                                            // il piano, con la cornice
+    B.scatola(10.1,.125,6.1,0,T-.12,0,P.travertino);                                                                           // il piano, con la cornice (4 dicembre 2026: 5 cm sopra il piano delle sostruzioni, che lampeggiava con lei)
     portico(B,5,2.6,0,T,.1,.9);                                                                                                // il cortile coi pilastri
     [-1,1].forEach(function(q){ B.scatola(10,1.5,1.4,0,T,q*2.3,P.intonaco).falde(10,.42,1.5,0,T+1.5,q*2.3,P.coppi,0,P.intonaco);      // le ali lunghe
       B.aperture(q<0?4.8:-4.8,q*3,q<0?-4.8:4.8,q*3,16,T+.25,.45,.22,true).aperture(q<0?4.8:-4.8,q*3,q<0?-4.8:4.8,q*3,16,T+.95,.38,.2,true);
@@ -1808,7 +1808,7 @@ var M=[
     /* Il podio scende fino al piede della Velia (25 novembre 2026): prima era alto 7 m e sotto c'era un pendio di terra di 70 m. Verso il Colosseo è più alto, per il pendio, e dentro
        ha le camere «for the storage of the machinery and apparatus of the amphitheatre»; verso il Foro «a wide flight of steps», verso il Colosseo «only two small flights» (Platner e Ashby).
        Le due scale piccole scendono lungo il muro, perché fra il podio e il Colosseo non c'è spazio per una scala diritta: è una resa, come il numero dei gradini e delle camere. */
-    B.scatola(14.5,3.3,10,0,-2.6,0,P.travertino).scatola(14.56,.08,10.06,0,.62,0,P.marmo);
+    B.scatola(14.5,3.25,10,0,-2.6,0,P.travertino).scatola(14.56,.08,10.06,0,.62,0,P.marmo);      // 4 dicembre 2026: il podio finisce 50 cm sotto il piano di marmo che lo copre (prima tutti e due a 0,70: lampeggiavano)
     for(var g=0;g<8;g++) B.scatola(.12,.7*(8-g)/8,6,-7.31-g*.12,0,0,P.travertino);                                                  // la scalinata larga verso il Foro
     B.aperture(7.25,4.6,7.25,-4.6,10,-1.75,.8,.55);                                                                                   // le camere nel podio, verso il Colosseo
     [-1,1].forEach(function(q){ for(var gk=0;gk<12;gk++){ var top=.7-(gk+1)*2.4/12; B.scatola(.55,top+1.9,.31,7.53,-1.9,q*(1.25+(gk+.5)*.31),P.travertino); } });      // le due rampe verso il Colosseo, lungo il muro
@@ -2044,7 +2044,7 @@ var M=[
        murato che scende fino al pendio a est e a sud; prima la zona sfumava su 70 m e le terme stavano su un cumulo. La scala che dal lato ovest scendeva verso il Campo Marzio
        («a magnificent flight of steps») non c'è: nel modello il lato ovest sta alla quota della cima del colle. Le misure del piano sono quelle dell'edificio (qui si conta in unità
        scalate di 1/0,45). */
-    B.scatola(21.4,7.96,25.6,0,-7.8,.7,P.mattone).scatola(21.5,.1,25.7,0,.06,.7,P.selce);
+    B.scatola(21.4,7.94,25.6,0,-7.8,.7,P.mattone).scatola(21.5,.111,25.7,0,.06,.7,P.selce);      // 4 dicembre 2026: il muro finisce dentro il lastricato, non più alla sua quota; il lastricato sta 5 cm sopra il suolo spianato al suo piano
     /* 27 novembre 2026, pianta propria (prima la stessa delle altre terme in piccolo): «The frigidarium seems to have had its longer axis north and south instead of east and west,
        and behind it were tepidarium and caldarium both circular in shape. Because of the comparative narrowness of the building, the ordinary arrangement of the anterooms on each
        side of the caldarium was not carried out» (Platner e Ashby, Thermae Constantinianae). Qui in fila da nord a sud: frigidarium lungo, tepidarium e caldarium tondi; ai lati
@@ -2598,7 +2598,7 @@ var M=[
        proposta da Hülsen nel 1903, che lui stesso dà per condizionata. Scale della piattaforma: a nord «einer nach dem Colosseum hinabführenden Freitreppe» (Hülsen 1907, pp. 232-234: ne
        restavano tracce), a sud una rampa a gradini che sale dal piano più basso (pianta marmorea, scheda 4b). Di nessuna delle due si sanno posto e misure: qui stanno sull'asse nord-sud,
        dove la pianta mostra i sentieri che vanno al tempio, larghe 24 e 16 m; la pendenza della scalinata e il numero dei gradini sono uno schema. */
-    B.scatola(20,3.97,18,0,-3.07,0,P.tufo).scatola(19.6,.06,17.6,0,.87,0,P.prato);                // la piattaforma, a giardino, coi muri fino al piede del colle
+    B.scatola(20,3.92,18,0,-3.07,0,P.tufo).scatola(19.6,.06,17.6,0,.87,0,P.prato);                // la piattaforma, a giardino, coi muri fino al piede del colle (4 dicembre 2026: il tufo finisce dentro la cornice, non più alla sua quota)
     B.scatola(20.06,.12,18.06,0,.78,0,P.travertino);                                                // la cornice in cima ai muri
     B.scatola(20.04,3.9,.04,0,-3.07,9,P.travertino);                                               // ovest: la fronte di travertino
     B.aperture(-10,9,10,9,18,-2.75,1.05,.62).aperture(-10,9,10,9,18,-1.45,1.4,.62);               // le due file di arcate (27 novembre 2026: tutte e due ad arco, «double rows of travertine arches», Platner e Ashby; prima quella bassa era piatta)
@@ -2716,7 +2716,7 @@ var M=[
     colonne corinzie di marmo bianco su ogni fronte, alte 8,60 m; due colonne della fronte esterna «have been replaced by a brick arch, perhaps after the earthquake of A.D. 442» (non disegnato).
     È in piedi oggi, ingresso di Sant'Angelo in Pescheria. Stesso disegno e stesso posto di prima (il punto (0, 6) del portico, portato nella città), stessa quota del portico (come). */
  {id:'ottaviapropileo', nome:"Propileo del portico d'Ottavia", etichetta:"Propileo d'Ottavia", x:-55.713,z:-.26, ry:-.488, come:'ottavia', zone:[], fa:function(B){
-    tempietto(B,1.99,1.29,.12,.95,4,0,0,0,false);                                                     // il propileo
+    B.dentro(0,-.005,0,0,function(B){ tempietto(B,1.99,1.29,.12,.95,4,0,0,0,false); });      // il propileo; dal 4 dicembre 2026 la base 5 cm sotto il fondo del pavimento del portico (prima alla stessa quota: lampeggiavano)
  }},
  /* Area sacra di largo Argentina: quattro templi repubblicani (III-II secolo a.C.) rivolti a est. Contorni da OpenStreetMap: A (sotto San Nicola de Calcarario, way 125566963), B rotondo
     (way 125566965), C (way 125566967), D (way 125566969); il podio di ciascuno ha la misura del contorno. Altezze di podi e colonne indicative. */
@@ -3298,6 +3298,20 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
 RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
 RM.posa();
 var perId={};
+/* Il piano di un complesso (4 dicembre 2026): le facce orizzontali del complesso, in coordinate del mondo e per cella di 1 unità; dice se un punto (X, Z) alla quota y
+   (della geometria: un monumento con come: ha la stessa base del complesso) sta su una di esse. Un fondo posato sul piano del complesso, o dentro un suo fondo
+   nello stesso piano, non si vede: da sotto resta il fondo del complesso */
+var PIANI_COME={}, nAlza=0;
+function pianoCome(p){
+  if(!p||!p.g) return null; if(PIANI_COME[p.id]) return PIANI_COME[p.id];
+  var A=p.g.geometry.attributes.position.array, gx=p.g.position.x, gz=p.g.position.z, c=Math.cos(p.ry||0), s=Math.sin(p.ry||0), G={}, t, k;
+  for(t=0;t<A.length;t+=9){ if(Math.abs(A[t+1]-A[t+4])>1e-4||Math.abs(A[t+1]-A[t+7])>1e-4) continue;
+    var q=[]; for(k=0;k<3;k++){ var x=A[t+3*k], z=A[t+3*k+2]; q.push(gx+x*c+z*s, gz-x*s+z*c); } q.push(A[t+1]);
+    var x0=Math.floor(Math.min(q[0],q[2],q[4])), x1=Math.floor(Math.max(q[0],q[2],q[4])), z0=Math.floor(Math.min(q[1],q[3],q[5])), z1=Math.floor(Math.max(q[1],q[3],q[5])), i, j;
+    for(i=x0;i<=x1;i++) for(j=z0;j<=z1;j++) (G[i+','+j]||(G[i+','+j]=[])).push(q); }
+  return PIANI_COME[p.id]=function(X,Z,y){ return (G[Math.floor(X)+','+Math.floor(Z)]||[]).some(function(q){ if(Math.abs(q[6]-y)>.004) return false; var d=(q[3]-q[5])*(q[0]-q[4])+(q[4]-q[2])*(q[1]-q[5]); if(Math.abs(d)<1e-12) return false;
+    var l1=((q[3]-q[5])*(X-q[4])+(q[4]-q[2])*(Z-q[5]))/d, l2=((q[5]-q[1])*(X-q[4])+(q[0]-q[4])*(Z-q[5]))/d; return l1>-1e-4&&l2>-1e-4&&1-l1-l2>-1e-4; }); };
+}
 M.forEach(function(o){
   var B=new RM.Costruttore(); o.fa(B); perId[o.id]=o;
   o.g=B.maglia(RM.matPietra()); if(o.sc) o.g.geometry.scale(o.sc,o.sc,o.sc); o.g.geometry.computeBoundingBox();
@@ -3306,6 +3320,9 @@ M.forEach(function(o){
   o.certezza=((D.CERTEZZA||{})[o.id]||['C'])[0]; o.mat.userData.u.uSapCol.value.copy(RM.sapere.COL[o.certezza]);      // «che cosa sappiamo davvero»
   o.g.position.set(o.x,o.quota!=null?o.quota-.05:quota(o.x,o.z),o.z); o.g.rotation.y=o.ry||0;
   if(o.come) o.g.position.y=perId[o.come].g.position.y;                       // poggia sullo stesso piano del complesso vicino
+  /* 4 dicembre 2026: i fondi doppi, i fondi sotto terra o a meno di 15 cm dal suolo disegnato, e i fondi posati sul piano del complesso (come:) (js/costruttore.js); la scatola e l'altezza non cambiano */
+  (function(){ var gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0), par=o.come?pianoCome(perId[o.come]):null;
+    o.g.geometry=RM.togliFondiDoppi(o.g.geometry,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004+.004*(nAlza++%3)); })();      // alza: 4, 8 o 12 cm, a turno, perché due monumenti posati sullo stesso piano non si ritrovino alla stessa quota
   o.g.userData.gruppo='monumenti'; RM.scene.add(o.g);
   /* 29 novembre 2026 (l'utente dall'iPhone, nel 235: «Basilica Emilia» scritto sul giardino del tempio della Pace e «Fori» sulla basilica Emilia): nel Foro e nei fori imperiali gli edifici
      stanno a poche decine di metri l'uno dall'altro, e un nome 70 m sopra il monumento, visto di sbieco, cade sull'edificio dietro. Qui il nome sta 3,5 m sopra il punto più alto

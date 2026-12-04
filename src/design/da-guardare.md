@@ -648,6 +648,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: una casa che galleggia; uno zoccolo che si vede dove non dovrebbe (in piano), o con le finestre stirate; una trama delle facciate che salta; una buca nel terreno attorno a un monumento.
 - **Da sapere**: l'insula davanti al tempio di Claudio ha uno zoccolo di 37 m (riserva 496); la metà sud della fronte del tempio resta nascosta da ovest dalla scarpata (497); gli zoccoli alti sono muri lisci (498); i cumuli scendono a lingua sul pendio (499).
 
+## 68. Facce alla stessa quota nei monumenti (4 dicembre)
+
+- **Che cosa è stato fatto**: in molti monumenti due superfici stavano alla stessa quota e potevano lampeggiare quando la camera si muove. Quasi tutte erano fondi di blocchi posati uno sull'altro, dentro i muri o sotto terra, e non si vedevano; una nuova passata (`RM.togliFondiDoppi` in `js/costruttore.js`) li toglie o li sposta di pochi millimetri. Visibili dall'esterno erano tre: la cima del podio di Venere e Roma (travertino contro marmo), la cima delle terme di Costantino (mattone contro selce), l'orlo del tempio di Claudio (tufo contro la cornice). Lì il pezzo sotto ora finisce dentro quello sopra. Nessuna forma, misura o stato è cambiato.
+- **I numeri** (collaudo): monumenti o coppie con facce alla stessa quota da 61-83 a 30-36, punti da 5.792-8.411 a 109-146; i dieci più grandi da 87-1.837 punti a 0-12 (Diocleziano 1.837→6, Traiano 1.457→3, Claudio 1.434→1, Caracalla 1.306→10, Venere 574→0, Costantino 442→1). Disegni e programmi uguali, triangoli -0,1%. Nuova la classe `appoggio.zoccoli` (case con lo zoccolo oltre 5 m: 27-32).
+- **Dove guardare**, girando attorno lentamente: la cima di Venere e Roma (300), le terme di Costantino dall'alto (300), l'orlo del tempio di Claudio da ovest (300); i cortili delle terme di Traiano e di Diocleziano; il Palatino. Foglio `src/prove/facce-4dic/foglio.png` (prima e dopo, dall'alto e da vicino: deve sembrare tutto uguale).
+- **Che cosa sarebbe un difetto**: un lampeggiare che resta su queste cime; un buco o una fessura nuova in un pavimento, in un cortile o alla base di un muro; un pezzo che sembra spostato.
+- **Da sapere**: alle terme di Caracalla restano tre punti in una falda (riserva 505); San Paolo, horti Sallustiani e Lamiani non toccati (506); l'apertura della città costa circa un decimo di secondo in più sul PC, sul telefono non misurato (507).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

@@ -171,6 +171,91 @@ C.prototype.geometria=function(){
 C.prototype.maglia=function(materiale){ if(this.conFascia&&materiale&&materiale.defines) materiale.defines.RM_LOD=''; var m=new THREE.Mesh(this.geometria(),materiale); m.castShadow=m.receiveShadow=true; return m; };
 
 RM.Costruttore=C;
+/* I fondi doppi (4 dicembre 2026, collaudo, classe facce.monumenti). Due solidi che partono dalla stessa quota (un muro posato sul prato del recinto, le celle sulla platea)
+   hanno le facce di fondo, rivolte in giù, nello stesso piano: lì la scheda grafica sceglie a caso fra le due. Da sopra non si vedono, ma il collaudo le conta e,
+   dove un fondo resta in vista (una piattaforma su un pendio), lampeggiano. Qui si toglie ogni faccia di fondo, orizzontale e rivolta in giù, che sta tutta dentro
+   un'altra faccia di fondo più grande nello stesso piano (entro 4 mm, cioè 4 cm veri): resta la più grande, e da sotto si vede la stessa superficie. Non si tolgono
+   i prati (tipo 3) né i fondi sopra ymax, perché il verde dei ruderi (js/monumenti.js) li pesca a caso per area e cambierebbe posto. Le facce rivolte in su non si toccano.
+   Al piede (la quota più bassa della geometria) si toglie anche un fondo che ne tocca in parte uno più grande. L'ombra resta: la mappa delle ombre disegna le facce
+   rivolte via dalla luce, e per un solido posato il fondo tolto sta sotto un altro fondo o sotto terra. */
+RM.togliFondiDoppi=function(g,ymax,sotto,alza){
+  var P=g.attributes.position, A=P.array, T=g.attributes.tipo, nt=P.count/3, F=[], SU=[], t, k, stampa=0;
+  /* un indice per quota (secchi di 4 mm) e per cella di 2 unità: vicine(f,d0,d1,cb) chiama cb per le facce dei secchi da d0 a d1 attorno alla quota di f che toccano
+     la sua scatola, una volta sola; si ferma se cb dà true. Le facce più larghe di 8 unità stanno in un elenco a parte per secchio */
+  function indice(){ var c=new Map(), chiave=function(h,i,j){ return ((h+100000)*8192+i+4096)*8192+j+4096; }, metti1=function(k2,f){ var L=c.get(k2); if(L) L.push(f); else c.set(k2,[f]); };
+    return {
+    metti:function(f){ var yb=Math.floor(f.y*250), i, j; if(f.x1-f.x0>8||f.z1-f.z0>8){ metti1(-1-yb-100000,f); return; }
+      for(i=Math.floor(f.x0/2);i<=Math.floor(f.x1/2);i++) for(j=Math.floor(f.z0/2);j<=Math.floor(f.z1/2);j++) metti1(chiave(yb,i,j),f); },
+    vicine:function(f,d0,d1,cb){ var yb=Math.floor(f.y*250), s=++stampa, h, i, j, L, q, m;
+      for(h=yb+d0;h<=yb+d1;h++){ L=c.get(-1-h-100000); if(L) for(m=0;m<L.length;m++){ q=L[m]; if(q._s!==s){ q._s=s; if(cb(q)) return true; } }
+        for(i=Math.floor(f.x0/2-1e-4);i<=Math.floor(f.x1/2+1e-4);i++) for(j=Math.floor(f.z0/2-1e-4);j<=Math.floor(f.z1/2+1e-4);j++){ L=c.get(chiave(h,i,j)); if(L) for(m=0;m<L.length;m++){ q=L[m]; if(q._s!==s){ q._s=s; if(cb(q)) return true; } } } }
+      return false; } }; }
+  var IG=indice(), IU=indice();
+  for(t=0;t<nt;t++){ var i=t*9, ax=A[i],ay=A[i+1],az=A[i+2],bx=A[i+3],by=A[i+4],bz=A[i+5],cx=A[i+6],cy=A[i+7],cz=A[i+8];
+    var nx=(by-ay)*(cz-az)-(bz-az)*(cy-ay), ny=(bz-az)*(cx-ax)-(bx-ax)*(cz-az), nz=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax), L=Math.hypot(nx,ny,nz); if(L<1e-10) continue;
+    if(ny/L>=.999 && alza){ var u={t:t, y:(ay+by+cy)/3, a:L, p:[ax,az,bx,bz,cx,cz], x0:Math.min(ax,bx,cx), x1:Math.max(ax,bx,cx), z0:Math.min(az,bz,cz), z1:Math.max(az,bz,cz)};      // le facce in su: per non alzare un fondo fino al tetto del suo solido, e per le facce in su coperte (più sotto)
+      SU.push(u); IU.metti(u); }
+    if(ny/L>-.999) continue;
+    var f={t:t, y:(ay+by+cy)/3, a:L, p:[ax,az,bx,bz,cx,cz], x0:Math.min(ax,bx,cx), x1:Math.max(ax,bx,cx), z0:Math.min(az,bz,cz), z1:Math.max(az,bz,cz)};
+    F.push(f); IG.metti(f); }
+  function dentro(f,x,z){ var p=f.p, d=(p[3]-p[5])*(p[0]-p[4])+(p[4]-p[2])*(p[1]-p[5]); if(Math.abs(d)<1e-14) return false;
+    var l1=((p[3]-p[5])*(x-p[4])+(p[4]-p[2])*(z-p[5]))/d, l2=((p[5]-p[1])*(x-p[4])+(p[0]-p[4])*(z-p[5]))/d; return l1>-1e-5&&l2>-1e-5&&1-l1-l2>-1e-5; }
+  var via=new Uint8Array(nt), tolti=0;
+  F.forEach(function(f){ if(f.y>ymax) return; if(T && Math.round(T.array[f.t*3])%10%5===3) return;
+    var C=[]; IG.vicine(f,-1,1,function(q){ if(q!==f && Math.abs(q.y-f.y)<.004 && (q.a>f.a||(q.a===f.a&&q.t<f.t)) && q.x1>f.x0-1e-4 && q.x0<f.x1+1e-4 && q.z1>f.z0-1e-4 && q.z0<f.z1+1e-4) C.push(q); });
+    if(!C.length) return;
+    var p=f.p, mx=(p[0]+p[2]+p[4])/3, mz=(p[1]+p[3]+p[5])/3, pts=[[mx,mz]];
+    for(k=0;k<3;k++){ var x=p[2*k], z=p[2*k+1], x2=p[(2*k+2)%6], z2=p[(2*k+3)%6]; pts.push([x+(mx-x)*.02,z+(mz-z)*.02],[(x+x2)/2+(mx-(x+x2)/2)*.02,(z+z2)/2+(mz-(z+z2)/2)*.02]); }
+    if(pts.every(function(q){ return C.some(function(c){ return dentro(c,q[0],q[1]); }); })){ via[f.t]=1; tolti++; } });
+  /* Al piede del monumento (la quota più bassa della geometria) anche i fondi che si sovrappongono solo in parte: lì nessuno li vede da sotto, e resta il più grande */
+  var y0=Infinity; for(t=1;t<A.length;t+=3) if(A[t]<y0) y0=A[t];
+  function punti(f){ var p=f.p, mx=(p[0]+p[2]+p[4])/3, mz=(p[1]+p[3]+p[5])/3, o=[[mx,mz]], h; for(h=0;h<3;h++){ var x=p[2*h], z=p[2*h+1], x2=p[(2*h+2)%6], z2=p[(2*h+3)%6]; o.push([x+(mx-x)*.05,z+(mz-z)*.05],[(x+x2)/2+(mx-(x+x2)/2)*.05,(z+z2)/2+(mz-(z+z2)/2)*.05]); } return o; }
+  F.forEach(function(f){ if(via[f.t] || f.y>y0+.004 || f.y>ymax) return; if(T && Math.round(T.array[f.t*3])%10%5===3) return;
+    var pf=punti(f);
+    IG.vicine(f,-1,1,function(q){ if(q===f||via[q.t]||Math.abs(q.y-f.y)>=.004||!(q.a>f.a||(q.a===f.a&&q.t<f.t))) return false;
+      if(q.x1<=f.x0||q.x0>=f.x1||q.z1<=f.z0||q.z0>=f.z1) return false;
+      if(pf.some(function(z){ return dentro(q,z[0],z[1]); }) || punti(q).some(function(z){ return dentro(f,z[0],z[1]); })){ via[f.t]=1; tolti++; return true; } return false; }); });
+  /* Sotto terra: un fondo che sta tutto sotto il suolo disegnato, o poco sopra (sotto(x,y,z) lo dice per un punto della geometria: la chiama js/monumenti.js con la posizione
+     del monumento, e conta anche il piano del complesso su cui il monumento è posato), non si vede da nessun punto sopra il suolo; così spariscono anche i fondi doppi fra due
+     monumenti vicini posati sullo stesso piano. Sopra ymax il fondo non si toglie (il verde lo pescherebbe in un altro posto): si alza (alzaFondo) */
+  var alzati=0;
+  /* alzaFondo: il fondo sale di alza (4 mm o più, 4 cm veri) dentro il suo solido, alla prima quota libera fra 4 e 12 mm, e solo se lì sopra non c'è una faccia in su
+     dello stesso pezzo (il tetto di una lastra sottile): così due fondi dello stesso piano non tornano insieme e nulla buca la cima */
+  function suVicine(f,prova){ return IU.vicine(f,-6,6,prova); }      // le facce in su entro 2,4 cm di quota (4 mm per secchio; una faccia abbassata resta nel secchio di prima)
+  function alzaFondo(f){ if(!alza) return false;
+    var d=alza, ok=false, h;
+    while(!ok && d<.0125){ ok=!IG.vicine(f,-1,5,function(q){ return q!==f && !via[q.t] && Math.abs((q.y2!=null?q.y2:q.y)-(f.y+d))<.0035 && q.x1>f.x0 && q.x0<f.x1 && q.z1>f.z0 && q.z0<f.z1; }); if(!ok) d+=.004; }
+    if(!ok || suVicine(f,function(q){ return q.y>f.y+1e-4 && q.y<f.y+d+.004 && q.x1>f.x0 && q.x0<f.x1 && q.z1>f.z0 && q.z0<f.z1; })) return false;
+    f.y2=f.y+d; for(h=0;h<3;h++) A[f.t*9+3*h+1]+=d; alzati++; return true; }
+  if(sotto){ var cand=[]; F.forEach(function(f){ if(via[f.t]) return; if(T && Math.round(T.array[f.t*3])%10%5===3) return;
+      if(punti(f).every(function(z){ return sotto(z[0],f.y,z[1]); })) cand.push(f); });
+    cand.sort(function(a,b){ return b.a-a.a||a.t-b.t; });
+    cand.forEach(function(f){ if(f.y<=ymax){ via[f.t]=1; tolti++; return; } alzaFondo(f); }); }
+  /* I fondi che si sovrappongono solo in parte a uno più grande dello stesso piano, a ogni quota (i viali che si incrociano, la sabbia del cortile sotto un muro):
+     il più piccolo sale dentro il suo solido, come chiede il collaudo (staccati di almeno 4 cm, il più piccolo sopra) */
+  if(alza) F.slice().sort(function(a,b){ return a.a-b.a||b.t-a.t; }).forEach(function(f){ if(via[f.t] || f.y2!=null) return; if(T && Math.round(T.array[f.t*3])%10%5===3) return;
+    var pf=punti(f), tocca=IG.vicine(f,-1,1,function(q){ if(q===f||via[q.t]||q.y2!=null||Math.abs(q.y-f.y)>=.004||!(q.a>f.a||(q.a===f.a&&q.t<f.t))) return false;
+      if(q.x1<=f.x0||q.x0>=f.x1||q.z1<=f.z0||q.z0>=f.z1) return false;
+      return pf.some(function(z){ return dentro(q,z[0],z[1]); }) || punti(q).some(function(z){ return dentro(f,z[0],z[1]); }); });
+    if(tocca) alzaFondo(f); });
+  /* Le facce in su coperte: una faccia rivolta in su che sta tutta dentro una più grande dello stesso piano (il tetto di un pezzo che finisce a filo del piano di un altro)
+     scende di 4 mm o più (4 cm veri) sotto quella che la copre: da sopra resta la stessa superficie, ferma. Non si toglie, per il verde; dalla più piccola alla più grande */
+  if(alza) SU.slice().sort(function(a,b){ return a.a-b.a||b.t-a.t; }).forEach(function(f){
+    var C=[], h; IU.vicine(f,-1,1,function(q){ if(q!==f && !q.giu && Math.abs(q.y-f.y)<.004 && (q.a>f.a||(q.a===f.a&&q.t<f.t)) && q.x1>f.x0-1e-4 && q.x0<f.x1+1e-4 && q.z1>f.z0-1e-4 && q.z0<f.z1+1e-4) C.push(q); });
+    if(!C.length) return;
+    var p=f.p, mx=(p[0]+p[2]+p[4])/3, mz=(p[1]+p[3]+p[5])/3, pts=[[mx,mz]];
+    for(h=0;h<3;h++){ var x=p[2*h], z=p[2*h+1], x2=p[(2*h+2)%6], z2=p[(2*h+3)%6]; pts.push([x+(mx-x)*.02,z+(mz-z)*.02],[(x+x2)/2+(mx-(x+x2)/2)*.02,(z+z2)/2+(mz-(z+z2)/2)*.02]); }
+    if(!pts.every(function(q){ return C.some(function(c){ return dentro(c,q[0],q[1]); }); })) return;
+    var d=.004; while(d<.0125 && suVicine(f,function(q){ return q!==f && Math.abs(q.y-(f.y-d))<.0035 && q.x1>f.x0 && q.x0<f.x1 && q.z1>f.z0 && q.z0<f.z1; })) d+=.004;
+    if(d>=.0125) return;
+    for(h=0;h<3;h++) A[f.t*9+3*h+1]-=d; f.y-=d; f.giu=1; alzati++; });
+  if(alzati){ P.needsUpdate=true; g.userData.fondiAlzati=alzati; }
+  if(!tolti) return g;
+  var n=new THREE.BufferGeometry();
+  Object.keys(g.attributes).forEach(function(nome){ var at=g.attributes[nome], s=at.itemSize, src=at.array, dst=new Float32Array((nt-tolti)*3*s), j=0;
+    for(t=0;t<nt;t++){ if(via[t]) continue; for(k=0;k<3*s;k++) dst[j++]=src[t*3*s+k]; }
+    n.setAttribute(nome,new THREE.Float32BufferAttribute(dst,s)); });
+  n.computeBoundingBox(); n.userData.fondiTolti=tolti; n.userData.fondiAlzati=alzati; g.dispose(); return n; };
 /* «Che cosa sappiamo davvero»: i materiali possono prendere la tinta della loro classe di certezza
    (A: posizione e forma certe; B: posizione certa, forma ricostruita; C: ipotesi). RM.sapere.q va da 0 (colori veri) a 1 (tinta piena);
    resta la luminosità di ciò che c'è sotto, così si leggono ancora volumi, ombre e rovine. */
