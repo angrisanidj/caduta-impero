@@ -461,7 +461,11 @@ var acque=(function(){
        Nessuna arcata nominata dentro questo riquadro: il canale trovato sotto l'Accademia era sepolto. Prima la linea era un muro alto 5 m e spesso 6 con gli archi; ora è una traccia
        bassa coperta, 1,5 m per 2,5 (schema), e finisce in un castello verso i mulini (schema: la voce non dice dove arrivava). Le «cento arcate» crollate del Liber Pontificalis
        stanno fuori città: qui non si vedono. */
-    {passo:1.6, suolo:.15, larga:.25, castello:true, p:[[-382,40.2,0,'m'],[-356.4,40.6,0,'m'],[-348.3,38.3,0,'m'],[-327.1,38.4,0,'m'],[-305.4,39.4,0,'m'],[-288.4,40.1,0,'m'],[-266.4,38.4,0,'m'],[-251,44.2,0,'m'],
+    /* 4 dicembre 2026 (l'utente: una striscia bianca sul Gianicolo che sembra il cordolo di una strada). La traccia bassa coperta non viene da nessuna fonte: Platner e Ashby dice
+       «scanty traces» e un canale «found in the construction of the American Academy», cioè sepolto; Ashby 1935 in città dà solo il canale sotterraneo di villa Sciarra, «1 m. wide
+       and 1.90 high». Ora la Traiana dentro il riquadro corre tutta sotto terra e non si disegna (sotto:true); resta il castello, basso, dove finisce (posto e forma sono uno schema).
+       Le campate restano nell'elenco, invisibili, perché le case non cambino posto sopra il tracciato. */
+    {passo:1.6, suolo:.15, larga:.25, castello:true, sotto:true, p:[[-382,40.2,0,'m'],[-356.4,40.6,0,'m'],[-348.3,38.3,0,'m'],[-327.1,38.4,0,'m'],[-305.4,39.4,0,'m'],[-288.4,40.1,0,'m'],[-266.4,38.4,0,'m'],[-251,44.2,0,'m'],
       [-242.7,50.7,0,'m'],[-236.7,56,0,'m'],[-229.9,57.6,0,'m'],[-222,55.1,0,'m'],[-206,51.5,0,'m'],[-195.3,48.7,0,'m'],[-183,38,0,'m'],[-160,33,0]]},
     /* 4. Antoniniano (212-213), il ramo per le terme di Caracalla. Platner e Ashby, Aqua Marcia: l'inizio «is uncertain», forse presso il terzo miglio della via Latina; «crossed the
        via Appia by the so-called Arco di Druso and thence led to the great reservoir to the south-west of the thermae». Punti reali: i resti di piazza Galeria, dove le arcate escono
@@ -481,9 +485,15 @@ var acque=(function(){
        375705486 a nord-ovest dell'arco, 112174949 a sud-est; grezzi/osm-celio-foro.json, query q17.txt): corre lungo l'asse dell'arco e incrocia la via di San Paolo della Croce
        sull'arco con un angolo di circa venti gradi, da nord della strada a ovest a sud della strada a est. Gruppo 3: i crolli si decidono per tratti lunghi come prima.
        fila2: una sola fila di arcate su pile alte, come i resti; la seconda fila solo dove la pila supera i 25 m (la valle fra Celio e Palatino, «with two tiers of arches»). */
-    {passo:1, larga:.23, gruppo:3, fila2:2.5, min:.8, morto:function(x){ return x<156; }, p:[[244.9,17.4,9.74,'a'],[241,16.6,9.73,'a'],[234.6,18.1,9.71,'a'],[226,22,9.69,'a'],[220,27,9.67,'a'],[208,36.3,9.63,'a'],
-      [204.5,39.3,9.62,'a'],[196.2,45.7,9.59,'a'],[186,51.3,9.56,'a'],[176.9,54.4,9.53,'a'],[156.7,57.1,9.46,'a'],[120,70,9.2,'a'],[87.1,81.7,8.4,'a'],[82.16,76.83,8.35,'q',.65,.89,.52],
-      [81.56,76.29,8.348,'a'],[76.1,71.7,8.34,'a'],[71.1,66.9,8.335,'a'],[37,60.4,8.32,'a'],[32,59.4,8.31,'a'],[26,54,8.3]]},
+    /* 4 dicembre 2026: il ramo parte 3,5 m a ovest dello spigolo della Claudia (prima dallo spigolo stesso, dove le sue prime arcate entravano in quelle della Claudia) e lì sta
+       una pila sola, dal suolo al canale, per tutte e tre le arcate (PILA_NODO, qui sotto): Ashby 1935, p. 244, «The branch began where the aqueduct turned at right-angles from north
+       to east immediately before reaching the Porta Maggiore», e p. 242 conta le pile della Claudia «from the pier at the turn near Porta Maggiore». Forma e misura della pila sono uno
+       schema. Fra x 87 e 120 la linea passava sopra la via di Santo Stefano Rotondo (strada 20) per 120 m: ora le corre accanto, a sud, a 9-10 m dal suo asse (tre punti nuovi,
+       ipotesi come il punto 120,70). Il punto 71,1,66,9 (dove la linea piega verso il Palatino) cadeva sull'asse della strada 31, con la pila sulla carreggiata: ora sta 11 m più a
+       ovest, fuori dalla via (schema). */
+    {passo:1, larga:.23, gruppo:3, fila2:2.5, min:.8, morto:function(x){ return x<156; }, p:[[244.56,17.33,9.74,'a'],[241,16.6,9.73,'a'],[234.6,18.1,9.71,'a'],[226,22,9.69,'a'],[220,27,9.67,'a'],[208,36.3,9.63,'a'],
+      [204.5,39.3,9.62,'a'],[196.2,45.7,9.59,'a'],[186,51.3,9.56,'a'],[176.9,54.4,9.53,'a'],[156.7,57.1,9.46,'a'],[120,70,9.2,'a'],[110,73.6,8.96,'a'],[101,77.6,8.74,'a'],[94,80.4,8.57,'a'],[87.1,81.7,8.4,'a'],[82.16,76.83,8.35,'q',.65,.89,.52],
+      [81.56,76.29,8.348,'a'],[76.1,71.7,8.34,'a'],[70,66.7,8.335,'a'],[37,60.4,8.32,'a'],[32,59.4,8.31,'a'],[26,54,8.3]]},
     /* 6. Il ramo dell'Aniene Nuovo per il ninfeo di Alessandro (aggiunto il 27 novembre 2026, notte, come ramo della Giulia; corretto il 1° dicembre, qui sotto). Platner e Ashby, Aqua Iulia: «a branch ran to the Nymphaeum Alexandri (q.v.) of which
        some arches still remain in the Piazza Guglielmo Pepe» (OpenStreetMap, via 97834048, «Acquedotto Julio»); la voce aggiunge che per un'altra livellazione il ramo potrebbe venire
        dalla Claudia o dall'Anio Novus. Qui parte dalla linea della Marcia, che porta anche la Giulia, sulla retta che unisce i resti di piazza Pepe ai trofei di Mario (js/monumenti.js):
@@ -500,7 +510,9 @@ var acque=(function(){
        fonte lascia intendere (il ramo non può stare più in alto della linea da cui parte, e il rilievo del modello è accentuato 1,8 volte). Prima partiva dalla Marcia a 9,44-9,3.
        Acqua: come la Claudia, il ramo la perde nel 537; Adriano I rifà la Claudia per il Laterano (Liber Pontificalis), ma nessuna fonte letta dice che il ramo per il ninfeo
        fu rifatto: resta asciutto, come il ninfeo (scelta, detta in scheda). */
-    {passo:1.07, larga:.29, gruppo:2, min:.8, morto:true, resti:[[181.5,-36.9,2.6]], p:[[238.3,-14.4,9.73,'a'],[181.5,-36.9,9.72,'a'],[155.6,-31.2,9.71]]}];
+    /* 4 dicembre 2026: il ramo comincia sulla faccia della piscina (prima nel suo centro, dove la prima arcata entrava nell'ultima della Claudia) e finisce sulla faccia est dei trofei
+       di Mario (prima 22 m prima, col canale a 18 m dal suolo nel vuoto). Il tratto da piazza Pepe in poi resta diritto: piega di due gradi per arrivare al ninfeo (schema). */
+    {passo:1.07, larga:.29, gruppo:2, min:.8, morto:true, resti:[[181.5,-36.9,2.6]], p:[[237.65,-14.66,9.73,'a'],[181.5,-36.9,9.72,'a'],[153.34,-30.7,9.71]]}];
   /* 27 novembre 2026, notte: ogni linea ha il suo generatore di numeri a caso (prima solo la 5): cambiare una linea non sposta i crolli delle altre. CIMA da 0,48 a 0,52 perché
      l'arco è più largo (luce 0,775 del passo, come i 7,75 m su 10 degli archi neroniani; prima 0,6). */
   var el=[], rndN=RM.casuale(5375), GEN=LINEE.map(function(l,li){ return li===5?rndN:RM.casuale(537+li*7919); }), CIMA=.52, PEZZI=new RM.Costruttore(), ATTICI_CADUTI=[];
@@ -538,28 +550,53 @@ var acque=(function(){
     var y=RM.h(q[0],q[1])-.2, su=ultimo==='s'?1.1:ultimo==='m'?.6:Math.max(1.1,q[2]-y+.1);      // dopo una traccia bassa (la Traiana) un castello basso
     PEZZI.scatola(1.3,su,1.3,q[0],y,q[1],P.mattone).scatola(1.42,.08,1.42,q[0],y+su,q[1],P.tufo);
   }
+  /* 4 dicembre 2026: una pila sta sulla carreggiata di una via? (la pianta della pila, un po' allargata, provata in nove punti con RM.quotaStrada) */
+  function suVia(x,z,ux,uz,mL,mW){
+    for(var i=-1;i<=1;i++) for(var j=-1;j<=1;j++){ if(RM.quotaStrada(x+ux*mL*i-uz*mW*j,z+uz*mL*i+ux*mW*j)!=null) return true; }
+    return false;
+  }
   LINEE.forEach(function(l,li){
     var ord=0;
     for(var i=0;i<l.p.length-1;i++){
       var a=l.p[i], b=l.p[i+1], tipo=a[3], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/l.passo)), ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L;
       if(tipo==='p') attico(a,b,1.3,true);
       if(tipo==='q') attico(a,b,a[4],false);
+      /* 4 dicembre 2026: sopra una porta che è un arco d'acquedotto (porta Maggiore, porta Tiburtina) il canale corre sull'attico; qui una campata finta, mai disegnata, che dice
+         alle prove che la linea continua (prima il collaudo contava due capi nel vuoto per ogni porta). Non pesca numeri a caso e non tocca i crolli delle altre campate. */
+      if(tipo==='p'){ var gx=(a[0]+b[0])/2, gz=(a[1]+b[1])/2;
+        el.push({li:li,ord:ord+.5,perso:false,x:gx,z:gz,ang:ang,len:L,y:Math.min(RM.h(gx,gz),(RM.hSuolo||RM.h)(gx,gz))-.2,cima:(a[2]+b[2])/2,suolo:false,larga:l.larga,porta:true,fermo:true,pend:0,vis:true,rot:0,blocco:-1,blocchetto:-1}); }
       if(tipo!=='a'&&tipo!=='m'&&tipo!=='w'){ ord+=2; continue; }
       if(tipo==='w') n=1;      // 'w': una campata sola dove la linea passa una via su un arco che c'è ancora (l'arco di Druso); a[4] spessore, a[5] non cade
-      for(var k=0;k<n;k++){
-        var t=(k+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t, len=L/n, y=RM.h(x,z), ya=RM.h(x-ux*len/2,z-uz*len/2), yb=RM.h(x+ux*len/2,z+uz*len/2), m=tipo==='m', hsD=RM.hSuolo||RM.h, giu=m?y:Math.min(y,ya,yb,hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2));      // 3 dicembre 2026: il piede delle pile scende fino al suolo come è DISEGNATO (RM.hSuolo), non solo fino a RM.h: accanto al tempio di Claudio 49 campate degli archi neroniani restavano sospese fino a 12 m, perché lì il terreno disegnato sta più in basso di RM.h
+      /* 4 dicembre 2026: dove una pila cadrebbe sulla carreggiata di una via, le campate accanto si uniscono in un arco solo più largo, fino a 33 m (Platner e Ashby, Arcus Neroniani:
+         «Where the aqueduct crossed streets, the arches were wider»). Solo dove serve: altrove le pile restano dov'erano. Se non basta, resta com'era (riserva). */
+      var tagli=[0], kk, jj, s0=0, lc=L/n, mW=(a[4]||l.larga)/2+.03;
+      var pilaVia=function(q){ var t=q/n; return suVia(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,ux,uz,.1425*lc,mW); }
+      for(kk=1;kk<=n;kk++){
+        if(tipo==='a'&&!l.sotto&&RM.quotaStrada&&kk<n&&pilaVia(kk)){ jj=kk; while(jj<n&&pilaVia(jj)) jj++; if((jj-s0)*lc<=3.3){ tagli.push(jj); s0=jj; kk=jj; continue; } }
+        tagli.push(kk); s0=kk;
+      }
+      for(var q=0;q<tagli.length-1;q++){
+        var k=tagli[q], sp=tagli[q+1]-k, t=(k+sp/2)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t, len=L*sp/n, y=RM.h(x,z), ya=RM.h(x-ux*len/2,z-uz*len/2), yb=RM.h(x+ux*len/2,z+uz*len/2), m=tipo==='m', hsD=RM.hSuolo||RM.h, giu=m?y:Math.min(y,ya,yb,hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2));      // 3 dicembre 2026: il piede delle pile scende fino al suolo come è DISEGNATO (RM.hSuolo), non solo fino a RM.h: accanto al tempio di Claudio 49 campate degli archi neroniani restavano sospese fino a 12 m, perché lì il terreno disegnato sta più in basso di RM.h
         var cima=m?y+l.suolo:Math.max(a[2]+(b[2]-a[2])*t,y+(l.min||0)), morto=typeof l.morto==='function'?l.morto(x,z):!!l.morto;
         var gr=l.gruppo||1, cas=GEN[li];      // ogni linea il suo generatore (qui sopra)
         var fermo=!!a[5]||(l.resti||[]).some(function(r){ return Math.hypot(x-r[0],z-r[1])<r[2]; });      // in piedi oggi: non cade mai (perde solo l'acqua)
-        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,larga:a[4]||l.larga,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3,rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
+        /* 4 dicembre 2026, testate: dove il canale entra sotto terra o ne esce (accanto a un tratto 's'), la campata è un muro pieno dal suolo al canale e non un arco aperto sul vuoto
+           (la Vergine dove esce dal colle a Capo le Case, la Marcia dopo porta Tiburtina); e le campate basse, che prima non si disegnavano (canale a meno di 3 m), sono un muretto pieno
+           finché il canale sta sopra il suolo (l'Antoniniano a piazza Galeria): così la linea arriva a terra invece di cominciare a mezz'aria. Forma: uno schema. */
+        var gmax=Math.max(hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2)), testa=!m&&((q===0&&i>0&&l.p[i-1][3]==='s')||(q===tagli.length-2&&b[3]==='s')), pieno=!m&&(testa||(cima-y<=.3&&cima-gmax>.02));
+        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,pieno:pieno,sotto:!!l.sotto,larga:a[4]||l.larga,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3||pieno,rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
       }
     }
     if(l.castello) castello(l.p[l.p.length-1],l.p[l.p.length-2][3]);
   });
+  /* PILA_NODO (4 dicembre 2026): la pila allo spigolo della Claudia prima di porta Maggiore, dove comincia il ramo neroniano (linea 5); vedi il commento della linea 5 */
+  (function(){ var nx=244.9, nz=17.4, ny=Math.min(RM.h(nx,nz),(RM.hSuolo||RM.h)(nx,nz))-.2, top=9.76;
+    PEZZI.dentro(nx,ny,nz,Math.atan2(12.3,-20),function(B){ B.scatola(.5,top-ny-.1,.5,0,0,0,P.tufo).scatola(.56,.1,.56,0,top-ny-.1,0,P.travertino); }); })();
   /* RIPARA e INCURIA, per linea: quota dei tagli riparati dopo il 554; quota dei tratti che cedono per incuria fra VI e VIII secolo. VENTI: le linee «rotte da vent'anni» del
      Liber Pontificalis, la Marcia (Iobia) e la Sabbatina, di nuovo rotte probabilmente nell'assedio di Astolfo. I tratti in rovina (perso) non si riparano e cedono di più. */
   var sorte={}, RIPARA=[.5,.85,.4,1,0,.5,0], INCURIA=[.3,.2,.35,.1,.2,.3,.2], VENTI={1:1,3:1};
   el.forEach(function(e){
+    if(e.porta){ e.taglio=e.ripara=e.cede=e.rotto756=e.rifatto=9999; return; }      // la campata finta sopra una porta non pesca numeri
     var cas=GEN[e.li], b=sorte[e.blocco]||(sorte[e.blocco]=[cas(),cas(),cas(),cas()]), c=sorte['c'+e.blocchetto]||(sorte['c'+e.blocchetto]=[cas(),cas()]);
     e.taglio=b[0]<.4?536.5+b[1]*.48:9999;
     e.ripara=e.taglio<9999&&!e.perso&&b[2]<RIPARA[e.li]?556+b[3]*50:9999;
@@ -623,10 +660,11 @@ var acque=(function(){
     el.forEach(function(e,j){
       var s=st[j], rotto=s.rotto, spenta=(e.perso&&anno>=537)||anno>=(e.spentaDa||9999), ar=spenta?spente:arcate, T=CIMA*e.len, larga=e.larga||(e.suolo?.6:.8), H=e.cima-e.y, Hp=H-T;
       d.rotation.set(0,e.ang,0);
+      if(e.porta||e.sotto){ [arcate,spente].forEach(function(m){ zero(m,j); zero(m,N+j); }); zero(pile,j); zero(monconi,j); zero(muri,j); return; }      // la campata finta sopra le porte; la Traiana sotto terra
       zero(spenta?arcate:spente,j); zero(spenta?arcate:spente,N+j);
-      if(rotto||!e.suolo) zero(muri,j);
+      if(rotto||!(e.suolo||e.pieno)) zero(muri,j);
       if(rotto){ zero(ar,j); zero(ar,N+j); zero(pile,j); }
-      else if(e.suolo){ d.rotation.z=e.pend; d.position.set(e.x,e.y,e.z); d.scale.set(e.len/Math.cos(e.pend)+.05,H,larga); d.updateMatrix(); muri.setMatrixAt(j,d.matrix); d.rotation.z=0; zero(ar,j); zero(ar,N+j); zero(pile,j); }
+      else if(e.suolo||e.pieno){ d.rotation.z=e.pend; d.position.set(e.x,e.y,e.z); d.scale.set(e.len/Math.cos(e.pend)+.05,H,larga); d.updateMatrix(); muri.setMatrixAt(j,d.matrix); d.rotation.z=0; zero(ar,j); zero(ar,N+j); zero(pile,j); }
       else{
         d.position.set(e.x,e.cima-T,e.z); d.scale.set(e.len,e.len,larga); d.updateMatrix(); ar.setMatrixAt(j,d.matrix);
         if(Hp>.02){ d.position.y=e.y; d.scale.set(e.len,Hp,larga); d.updateMatrix(); pile.setMatrixAt(j,d.matrix); } else zero(pile,j);

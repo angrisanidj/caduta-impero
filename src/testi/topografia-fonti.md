@@ -2205,3 +2205,41 @@ Il punto del bivio fuori porta Collina, la piega del vico Longo, gli archi della
 ### Fonti non lette
 
 - La pianta dei resti di porta Collina (Mem. L. 2.ii, 1874-1875, tav. IV, citata da Platner); le tavole di Richmond per porta Aurelia.
+
+## Traiana, nodo di porta Prenestina, capi degli acquedotti (4 dicembre 2026)
+
+Secondo lancio sui difetti del 4 dicembre (le strade sono nella sezione qui sopra). L'utente, con le catture: una striscia bianca sul Gianicolo che sembra il cordolo di una strada; arcate che si incrociano a X accanto a porta Maggiore; arcate che finiscono nel vuoto dopo porta Tiburtina e a Capo le Case; un'arcata che entra in un giardino. Lavoro in `js/mura.js` (blocco `acque`) e in `js/infografiche.js` (`ACQUEDOTTI`, solo i tracciati); prove in `src/prove/difetti-4dic/acquedotti.js`.
+
+### Fonti lette
+
+- Ashby, The Aqueducts of Ancient Rome (1935), archive.org, testo libero (file «1935 - The aqueducts of Ancient Rome (Thomas Ashby)_djvu.txt»).
+  - p. 242, Claudia e Aniene Nuovo: «turned at right angles and crossed Viae Labicana and Praenestina immediately after their divergence»; porta Maggiore «24 m. high and 32 m. wide, the two road arches being 14 m. high, 6·35 m. wide»; da porta Maggiore al castello «Lanciani shows twenty-six piers»; fuori, le pile si contano «from the pier at the turn near Porta Maggiore».
+  - p. 244, archi neroniani: «The branch began where the aqueduct turned at right-angles from north to east immediately before reaching the Porta Maggiore».
+  - p. 245: pile di Lanciani «2·10 m. thick and 2·30 m. wide, with arches 7·75 m. in span»; le luci «vary from 18½ to 27½ feet in span, according to their height».
+  - pp. 141-143, Marcia: dentro porta Maggiore tre pile della Marcia a 5 m l'una dall'altra; una pila con i tre canali «preserved by inclusion in Aurelian's Wall».
+  - Traiana in città: solo il canale sotterraneo di villa Sciarra, «1 m. wide and 1.90 high» (già in `fonti-recuperate.md`, riserva 202).
+- Platner e Ashby, Arcus Neroniani (già in questo file): «Where the aqueduct crossed streets, the arches were wider»; Aqua Traiana: «scanty traces of the ancient channel», il canale trovato sotto l'Accademia Americana.
+
+### Fonte, modello prima, modello ora
+
+| Punto | Fonte | Modello prima | Modello ora |
+|---|---|---|---|
+| Traiana sul Gianicolo | canale sepolto (Platner, Ashby) | traccia bassa coperta, 1,5 x 2,5 m, bianca, lungo 2,3 km | tutta sotto terra, non si disegna; resta il castello basso (posto schema) |
+| Spigolo della Claudia prima di porta Maggiore | il ramo neroniano comincia alla svolta ad angolo retto; «the pier at the turn» | il ramo partiva dallo spigolo stesso e le sue prime arcate entravano in quelle della Claudia (due incroci) | una pila sola dal suolo al canale sullo spigolo; il ramo parte 3,5 m a ovest |
+| Ramo dell'Aniene Nuovo, inizio | si staccava dalle linee principali (punto non detto) | dal centro della piscina: la prima arcata entrava nell'ultima della Claudia | dalla faccia della piscina |
+| Ramo dell'Aniene Nuovo, fine | arriva al ninfeo di Alessandro | 22 m prima dei trofei di Mario, canale a 18 m nel vuoto | sulla faccia est dei trofei |
+| Porta Maggiore e porta Tiburtina | il canale passa sull'attico della porta | per le prove la linea si interrompeva sulla porta | campata finta sopra l'attico, mai disegnata: la linea è continua |
+| Marcia dopo porta Tiburtina | «begin to run underground once more» | tre arcate e poi il canale nel vuoto a 18,7 m | l'ultima campata è un muro pieno dal suolo al canale (alto perché il terreno del modello è basso: riserva) |
+| Vergine a Capo le Case | esce dal colle e comincia sulle arcate | primo arco aperto col canale a 3,9 m | la prima campata è un muro pieno |
+| Antoniniano a piazza Galeria | «where the arches emerge from the ground» (resti) | le prime quattro campate, sotto i 3 m, non si disegnavano: la linea cominciava a mezz'aria | muretto pieno fino a dove il canale tocca il suolo |
+| Arcate sopra le vie | archi più larghi dove passano le strade | pile sulla carreggiata: 29 casi (57 pile) | dove una pila cadrebbe sulla via, le campate accanto diventano un arco solo, fino a 33 m: Laterano (due vie), Settizodio, tempio di Claudio, Marcia sulla Prenestina; restano 4 casi |
+| Archi neroniani lungo via di Santo Stefano Rotondo (strada 20) | (nessuna sul punto; 120,70 era già ipotesi) | 120 m sulla carreggiata | tre punti nuovi: la linea corre a sud della via, a 9-10 m dall'asse |
+| Piega verso il Palatino (71,1,66,9) | resti di OpenStreetMap | sull'asse della strada 31 | 11 m più a ovest, fuori dalla via |
+
+### Schema
+
+La forma della pila sullo spigolo, dei muri pieni alle testate e del castello della Traiana; i tre punti accanto a via di Santo Stefano Rotondo e la piega spostata di 11 m; la larghezza degli archi sopra le vie (si uniscono le campate del modello, fino a 33 m: la fonte dice solo «wider»).
+
+### Fonti non lette
+
+- Le tavole di Lanciani (Forma Urbis) per porta Maggiore e il Celio; la pianta degli scavi di piazza Galeria.
