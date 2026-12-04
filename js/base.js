@@ -1100,7 +1100,7 @@ function ripianiVie(LISTA){
            fa uno spigolo su ogni lato (il contorno lo disegna come una riga), ma verso RM.h, liscia; a peso zero (il bordo del pezzo) resta il piano: nessuna fessura. Solo verso il
            basso: dove RM.h sale sopra il piano del triangolo il terreno resta il piano (salendo seppelliva le case accanto alle vie, fino a 4 m in più: collaudo appoggio.sepolte) */
         if(pw[0]>0){ hr=Math.min(yc,RM.h(x,z)); hb=yc+Math.min(1,pw[0]*3)*(hr-yc); }
-        if(R.casa){ var yb=Math.min(yc,R.casa.y); y=Math.max(yc,hb,yb+pw[0]*(Math.min(R.casa.y,Math.max(yc,tettoFermi(x,z)))-yb)); }      // attorno a una casa il terreno sale soltanto, e mai sopra il piede della casa (a valle un terrapieno con la scarpata attorno; a monte resta il terreno di prima)
+        if(R.casa){ var cY=R.cima!=null?R.cima:R.casa.y, yb=Math.min(yc,cY); y=Math.max(yc,hb,yb+pw[0]*(Math.min(cY,R.tetto?R.tetto(x,z):1e9,Math.max(yc,tettoFermi(x,z)))-yb)); }      // R.tetto: le soglie delle case vicine (4 dicembre 2026, sera); cY: fin dove sale il terreno (4 dicembre 2026: il terrazzo sotto le case sui pendii, R.cima)      // attorno a una casa il terreno sale soltanto, e mai sopra il piede della casa (a valle un terrapieno con la scarpata attorno; a monte resta il terreno di prima)
         else y=hb+pw[0]*(pw[1]-hb);
         if(R.salva && !bordo) R.salva.forEach(function(sv){ var cs=Math.cos(sv[4]), sn=Math.sin(sv[4]), dx=x-sv[0], dz=z-sv[1], lx=dx*cs-dz*sn, lz=dx*sn+dz*cs;      // un lotto risparmiato dal ripiano: il terreno torna a RM.h (non più basso del piano)
           var ws=1-RM.sfuma(0,.6,Math.hypot(Math.max(0,Math.abs(lx)-sv[2]/2-.3),Math.max(0,Math.abs(lz)-sv[3]/2-.3))); if(ws>0){ var tg=Math.max(yc,Math.min(RM.h(x,z),Math.max(yc,tettoFermi(x,z)))); y+=ws*(tg-y); } });
@@ -1154,7 +1154,7 @@ RM.ripianiCase=function(isolati){
   var L=[], BOX=[], hq=RM.hSuolo, P=RM.porte||[], cand=[];
   isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mn=1e9, mx=-1e9, u, v, h0;
     for(u=0;u<7;u++) for(v=0;v<7;v++){ var lx=(u/3-1)*w, lz=(v/3-1)*d; h0=hq(b.x+lx*c+lz*s,b.z-lx*s+lz*c); mn=Math.min(mn,h0); mx=Math.max(mx,h0); }
-    if(b.y-mn>.3) cand.push([b,b.y-mn]); });      // zoccolo oltre 3 m
+    if(b.y-.15-mn>.9) cand.push([b,b.y-.15-.9-mn]); });      // 4 dicembre 2026, le case sui pendii: dalla base della casa (b.y-.15, sul lato a monte) al suolo più basso oltre 9 m. Fino a 9 m sotto la base a valle ci sono piani abitati (CASA_SOTTO in js/citta.js): il pezzo fine alza il suolo solo fino a 8,8 m sotto la base (R.cima), un terrazzo; prima alzava fino alla casa ogni zoccolo oltre 3 m
   if(!cand.length) return 0;
   var LOTTI=isolati.map(function(b){ return {b:b, c:Math.cos(b.ry||0), s:Math.sin(b.ry||0), r:Math.hypot(b.w,b.d)/2}; });
   function fuoriLotti(x,z,b0,VL,cel){ var f=1; for(var k=0;k<VL.length&&f>0;k++){ var q=VL[k], b=q.b; if(b===b0) continue; var dx=x-b.x, dz=z-b.z; if(Math.abs(dx)>q.r+cel*2||Math.abs(dz)>q.r+cel*2) continue;      // le altre case: il loro lotto e 5-7 m attorno non si alzano (con un margine di una cella intera, 16 m, gli zoccoli oltre 5 m restavano 22: dentro un lotto vicino il terreno sale al più fino al piede di questa casa, e il collaudo delle case sepolte non peggiora)
@@ -1172,7 +1172,13 @@ RM.ripianiCase=function(isolati){
     var salta=BOX.filter(function(bb){ return b.x>bb.min.x&&b.x<bb.max.x&&b.z>bb.min.z&&b.z<bb.max.z; });      // l'ingombro di un monumento che contiene la casa è solo il suo riquadro (il tempio di Claudio, girato): lì contano i piani fermi
     var cel=1, VL=LOTTI.filter(function(q2){ return q2.b!==b && Math.abs(q2.b.x-b.x)<r+q2.r+cel*2 && Math.abs(q2.b.z-b.z)<r+q2.r+cel*2; });
     var cb=Math.cos(b.ry||0), sb=Math.sin(b.ry||0);
-    L.push({casa:b, dentro:function(x,z){ var dx=x-b.x, dz=z-b.z; return Math.abs(dx*cb-dz*sb)<b.w/2+.5 && Math.abs(dx*sb+dz*cb)<b.d/2+.5; }, m:.3, D:D, passi:4, x0:b.x-r, x1:b.x+r, z0:b.z-r, z1:b.z+r, maschera:function(x,z){ var f=maschera(x,z,salta); return f>0?f*fuoriLotti(x,z,b,VL,cel):0; }}); });
+    /* 4 dicembre 2026, le case sui pendii: le case vicine non fermano più il terrazzo (fuoriLotti lo spegneva a 14 m da ogni lotto, cioè quasi ovunque nei quartieri fitti);
+       il terreno sale al più fino alla soglia della casa vicina (b.y - 1 m: le case hanno già la loro quota sul lato a monte, e nessuna resta sepolta), e da lì in su di un
+       mezzo metro per metro di distanza dal suo lotto, oltre i primi 4 m: un terrazzo a gradoni fra una casa e l'altra (la maglia fine ha un punto ogni 5-6 m, e fra due punti
+       la quota si interpola: con una salita più ripida il terreno entrava nel lotto vicino fino a 4 m sopra la soglia) */
+    var tetto=function(x,z){ var cap=1e9; for(var k=0;k<VL.length;k++){ var q2=VL[k], o=q2.b, dx=x-o.x, dz=z-o.z, lx=dx*q2.c-dz*q2.s, lz=dx*q2.s+dz*q2.c;
+        cap=Math.min(cap,o.y-.15+.5*Math.max(0,Math.hypot(Math.max(0,Math.abs(lx)-o.w/2),Math.max(0,Math.abs(lz)-o.d/2))-.4)); } return cap; };
+    L.push({casa:b, cima:b.y-.15-.88, tetto:tetto, dentro:function(x,z){ var dx=x-b.x, dz=z-b.z; return Math.abs(dx*cb-dz*sb)<b.w/2+.5 && Math.abs(dx*sb+dz*cb)<b.d/2+.5; }, m:.3, D:D, passi:4, x0:b.x-r, x1:b.x+r, z0:b.z-r, z1:b.z+r, maschera:function(x,z){ return maschera(x,z,salta); }}); });
   ripianiVie(L); return L.length; };
 /* Strade e incroci (3 dicembre 2026; l'utente, con le catture:«Queste cose che senso hanno?», «Qui addirittura lampeggiano», le strade che a porta Settimiana «si espandono e
    chiudono»; controllo a tappeto in src/design/audit-citta-3dic.md, classi 2 e 5). Prima ogni via era un nastro intero col suo marciapiede: agli incroci due nastri stavano alla

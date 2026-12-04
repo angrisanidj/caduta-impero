@@ -193,6 +193,16 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
     if(b.dentro && !b.nasce && (b.tipo===0||b.tipo===2) && b.sub<.45 && b.w>3.8 && b.d>3.8 && RM.grana(Math.round(b.x*2.1)-71,Math.round(b.z*3.3)+157)<.33) b.fm=6;
     if(b.tipo===3 && b.w>4.6 && b.d>4.4) b.fm=7; });
 })();
+/* Le case sui pendii (4 dicembre 2026; l'utente, con la cattura di un'insula del Quirinale sepolta fino al tetto: «le case che per metà finiscono sotto il terreno»; fonti e
+   immagini in coda a src/testi/vita-roma-fonti.md, «Le case sui pendii»). Prima la casa stava alla quota più bassa del lotto (RM.h) e il pendio, col rilievo accentuato 1,8 volte,
+   le saliva addosso dal lato a monte: in 2.076 case su 2.407 più di un metro, in 99 oltre dieci. Ora la soglia sta sul lato a monte: la quota più alta del suolo disegnato sul
+   perimetro dei muri (13 punti per lato) e nel lotto (7 x 7), meno 70-80 cm (un pianterreno poco incassato a monte); a valle i muri scendono fino a terra (CASA_V) e fino a
+   nove metri sono piani abitati (CASA_SOTTO), oltre è sostruzione. La casa non si sposta in pianta, non cambia specie né altezza sopra la soglia; mai più bassa di prima.
+   b.y0 resta la quota di prima: la tengono i piani stesi sul lotto (incolto, vigne, orti), che a valle resterebbero sospesi. Fisso per casa: dipende solo dal terreno. */
+isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mx=-1e9, u, v;
+  for(u=0;u<=12;u++) for(v=0;v<=12;v++){ if(u>0 && u<12 && v>0 && v<12 && (u%2 || v%2)) continue;
+    var lx=(u/6-1)*w, lz=(v/6-1)*d; mx=Math.max(mx,RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); }
+  b.y0=b.y; b.yMonte=mx; b.y=Math.max(b.y,mx-(b.tipo===3?.06:.02)); });
 /* 4 dicembre 2026, secondo giro: dove il terreno disegnato passa molto sotto la casa (zoccolo oltre 3 m) un pezzo fine del suolo lo porta alla quota della casa (RM.ripianiCase
    in js/base.js). Qui, quando le case hanno posto e misura e prima che portici, vicoli, alberi e zoccoli leggano RM.hSuolo */
 RM.caseConPezzo=RM.ripianiCase?RM.ripianiCase(isolati):0;
@@ -279,7 +289,8 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
 (function(){
   var soglie=[], y, hq=RM.hSuolo||RM.h; for(y=640;y<=852;y++) soglie.push(1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,y)));
   function G(b,a,c){ return RM.grana(Math.round(b.x*a)+c*7,Math.round(b.z*(a+1.3))-c*11); }      // un numero del posto, diverso per ogni c
-  function basePosto(x,z,ry,w,d){ var ca=Math.cos(ry), sa=Math.sin(ry), m=1e9; [[0,0],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){ var lx=q[0]*w/2, lz=q[1]*d/2; m=Math.min(m,hq(x+lx*ca+lz*sa,z-lx*sa+lz*ca)); }); return m; }
+  var ALTO=0;      // il terreno più alto sotto l'ultimo posto misurato (4 dicembre 2026, le case sui pendii)
+  function basePosto(x,z,ry,w,d){ var ca=Math.cos(ry), sa=Math.sin(ry), m=1e9; ALTO=-1e9; [[0,0],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){ var lx=q[0]*w/2, lz=q[1]*d/2, hh=hq(x+lx*ca+lz*sa,z-lx*sa+lz*ca); m=Math.min(m,hh); ALTO=Math.max(ALTO,hh); }); return m; }
   isolati.forEach(function(b){
     var da0=b.lasciato+b.sfasa*12, k;
     b.m0=0; b.rinasce=9999;
@@ -308,7 +319,9 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
       if(G(b,3.5,34)<.45) P.poz={lx:lato*W*.3,lz:Dd*.05};
     }
     var ca=Math.cos(b.ry), sa=Math.sin(b.ry);
-    function mondo(o,w,d,r){ o.x=b.x+o.lx*ca+o.lz*sa; o.z=b.z-o.lx*sa+o.lz*ca; o.ry=b.ry+(r||0); o.y=basePosto(o.x,o.z,o.ry,w,d)-.15; }
+    /* o.dh (4 dicembre 2026, le case sui pendii): quanto sale il terreno sotto la casetta. La casetta resta col piede sul punto più basso e i muri salgono di tanto in più,
+       così a monte resta in vista tutta la sua altezza e a valle ha un piede più alto (scelta di resa: le fonti lette non dicono come si costruiva sui pendii) */
+    function mondo(o,w,d,r){ o.x=b.x+o.lx*ca+o.lz*sa; o.z=b.z-o.lx*sa+o.lz*ca; o.ry=b.ry+(r||0); o.y=basePosto(o.x,o.z,o.ry,w,d)-.15; o.dh=Math.max(0,ALTO-o.y-.15); }
     P.case.forEach(function(o){ mondo(o,o.w,o.d,o.r); }); if(P.rec) mondo(P.rec,P.rec.w,P.rec.d); if(P.poz) mondo(P.poz,.12,.12); mondo(P.orto,P.orto.w,P.orto.d);
     b.medP=P;
     /* Il nucleo (27 novembre 2026; l'utente: «Le casette nuove son troppo piccole quasi invisibili a volte»). Un lotto del modello sta per la gente di un isolato: nell'800 circa
@@ -755,16 +768,16 @@ function pacco(geo,mat,quante,conDeg){
   var m=istanze(geo,mat,quante), M=new Float32Array(quante*16), C=new Float32Array(quante*3), vivo=new Uint8Array(quante), G=conDeg?new Float32Array(quante*4):null, aG=null;
   m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(quante*3),3); m.instanceColor.setUsage(THREE.DynamicDrawUsage); m.count=0;
   if(G){ aG=new THREE.InstancedBufferAttribute(new Float32Array(quante*4),4); aG.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aDeg',aG); }      // il degrado di ogni istanza (si veda CASA_V): ogni geometria appartiene a un solo pacco
-  var Pd=G?new Float32Array(quante):null, aPd=null;      // 4 dicembre 2026: lo zoccolo (aPiede, si veda CASA_V), quanto scende il piede dei muri sotto la base della casa, in unità della scena
-  if(Pd){ aPd=new THREE.InstancedBufferAttribute(new Float32Array(quante),1); aPd.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPiede',aPd); kUv(geo); }
+  var Pd=G?new Float32Array(quante*4):null, aPd=null;      // 4 dicembre 2026: lo zoccolo (aPiede, si veda CASA_V), quanto scende il piede dei muri sotto la base della casa, in unità della scena; y, z, w: il piano del suolo sotto la casa (CASA_SOTTO)
+  if(Pd){ aPd=new THREE.InstancedBufferAttribute(new Float32Array(quante*4),4); aPd.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPiede',aPd); kUv(geo); }
   var sporco=true;      // 27 novembre 2026, sera: stringi() ricopia e rimanda alla scheda grafica solo i pacchi dove un numero è davvero cambiato (prima tutti, a ogni passo d'anno; i dati restano identici)
   return { maglia:m,
     setMatrixAt:function(i,mat){ var e=mat.elements, o=i*16, v; for(var j=0;j<16;j++){ v=M[o+j]; M[o+j]=e[j]; if(M[o+j]!==v) sporco=true; } vivo[i]=(e[0]*e[0]+e[1]*e[1]+e[2]*e[2])>1e-10?1:0; },
     setColorAt:function(i,c){ var o=i*3; if(C[o]!==Math.fround(c.r)||C[o+1]!==Math.fround(c.g)||C[o+2]!==Math.fround(c.b)) sporco=true; C[o]=c.r; C[o+1]=c.g; C[o+2]=c.b; },
     setDegAt:function(i,x,y,z,w){ var o=i*4; if(G[o]!==Math.fround(x)||G[o+1]!==Math.fround(y)||G[o+2]!==Math.fround(z)||G[o+3]!==Math.fround(w)) sporco=true; G[o]=x; G[o+1]=y; G[o+2]=z; G[o+3]=w; },
-    setPiedeAt:function(i,v){ if(!Pd) return; if(Pd[i]!==Math.fround(v)) sporco=true; Pd[i]=v; },
+    setPiedeAt:function(i,v,p0,p1,p2){ if(!Pd) return; var o=i*4, q=[v,p0||0,p1||0,p2||0]; for(var j=0;j<4;j++){ if(Pd[o+j]!==Math.fround(q[j])) sporco=true; Pd[o+j]=q[j]; } },
     stringi:function(forza){ if(!sporco && !forza) return; sporco=false; var k=0, a=m.instanceMatrix.array, ca=m.instanceColor.array, ga=aG?aG.array:null, pa=aPd?aPd.array:null, i, j, o, t;
-      for(i=0;i<quante;i++) if(vivo[i]){ o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } if(pa) pa[k]=Pd[i]; k++; }
+      for(i=0;i<quante;i++) if(vivo[i]){ o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } if(pa){ for(j=0;j<4;j++) pa[k*4+j]=Pd[i*4+j]; } k++; }
       m.count=k; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; if(aG) aG.needsUpdate=true; if(aPd) aPd.needsUpdate=true; } };
 }
 /* ---------- case abbandonate: il degrado per istanza (26 novembre 2026) ----------
@@ -789,13 +802,13 @@ if(RUMC) CASA_RUM=CASA_RUM.replace(/float cN\(vec3 p\)\{[^}]*\}/,'uniform highp 
 /* 4 dicembre 2026, lo zoccolo: la casa sta sulla quota fine del terreno (RM.h), ma il terreno disegnato (RM.hSuolo, una maglia di 45 m) sul pendio passa più in basso e il piede
    restava sospeso. Senza spostare la casa, i vertici al piede dei muri (y 0, normale orizzontale) scendono di aPiede fino al punto più basso del suolo disegnato sotto il lotto:
    a valle si vede un basamento di muratura, a monte la parte in più resta sotto terra. Pavimenti, cortili e tetti non si muovono. Forma e tinta dello zoccolo sono uno schema. */
-var CASA_VD='attribute vec4 aDeg; attribute float aPiede; attribute float aKuv; varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC;';
-var CASA_V=['vDeg=aDeg; vec3 scC=vec3(1.0);','#ifdef USE_INSTANCING','scC=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));','#endif',
-  'float gC=0.0; if(aPiede>0.0 && position.y<0.002 && abs(normal.y)<0.5){ gC=aPiede/max(scC.y,0.0001); transformed.y-=gC;','#ifdef USE_UV','  vUv=(uvTransform*vec3(uv.x,uv.y-aKuv*gC,1.0)).xy;','#endif',' }',      // la trama sopra il piede resta dov'era (kUv)
+var CASA_VD='attribute vec4 aDeg; attribute vec4 aPiede; attribute float aKuv; varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC; varying vec3 vPiano;';      // aPiede.yzw: il piano del suolo sotto la casa (si veda CASA_SOTTO)
+var CASA_V=['vDeg=aDeg; vPiano=aPiede.yzw; vec3 scC=vec3(1.0);','#ifdef USE_INSTANCING','scC=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));','#endif',
+  'float gC=0.0; if(aPiede.x>0.0 && position.y<0.002 && abs(normal.y)<0.5){ gC=aPiede.x/max(scC.y,0.0001); transformed.y-=gC;','#ifdef USE_UV','  vUv=(uvTransform*vec3(uv.x,uv.y-aKuv*gC,1.0)).xy;','#endif',' }',      // la trama sopra il piede resta dov'era (kUv)
   'vYC=transformed.y; vLC=transformed*scC; vNC=normal/max(scC,vec3(0.0001));'].join(NLc);      // in unità della scena, nell'orientamento della casa
 function vertCasa(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+CASA_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+NLc+CASA_V);
   if(sh.vertexShader.indexOf('vUvR=uv')>=0) sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','vUvR.y-=aKuv*gC;'+NLc+'#include <project_vertex>'); }      // la trama delle facciate di mattoni e del piano di legno (vUvR), come vUv
-var CASA_FD=['varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC; uniform float uDegC;',TEXC?'#define CASA_TEX'+NLc+'uniform sampler2D tMacC;':'',CASA_RUM].join(NLc);
+var CASA_FD=['varying vec4 vDeg; varying vec3 vLC; varying vec3 vNC; varying float vYC; varying vec3 vPiano; uniform float uDegC;',TEXC?'#define CASA_TEX'+NLc+'uniform sampler2D tMacC;':'',CASA_RUM].join(NLc);
 var CASA_STR='float cStr(float x,float p,float w){ float f=max(fwidth(x),0.00001)/p; float y0=x/p+0.5*w/p-0.5*f; float y1=y0+f; float k=w/p; return clamp((floor(y1)*k+min(fract(y1),k)-floor(y0)*k-min(fract(y0),k))/f,0.0,1.0); }';
 var CASA_TETTO=[
   '  float dC=cBuco(); float orC=1.0-smoothstep(0.0,0.03,-dC);',
@@ -828,23 +841,50 @@ var CASA_MURO=[
   '    if(kF>0.0 && s1>0.3){ vec2 pC=vec2(cA.x*2.2,cA.y*0.8)+vDeg.w*31.0; vec2 nC=floor(pC); vec2 fC=fract(pC); float d1=8.0; float d2=8.0;',      // crepe lunghe, quasi verticali
   '      for(int j=-1;j<=1;j++){ for(int i=-1;i<=1;i++){ vec2 g=vec2(float(i),float(j)); float d=length(g+cH2(nC+g)-fC); if(d<d1){ d2=d1; d1=d; } else if(d<d2){ d2=d; } } }',
   '      float lC=(1.0-smoothstep(0.012,0.03,d2-d1))*smoothstep(0.5,0.7,mA.b)*kF; diffuseColor.rgb*=1.0-0.6*lC*min(1.0,(s1-0.3)*2.0); }',
-  '    float gP=1.0-smoothstep(0.0,0.05,vLC.y-0.15-(0.05+0.12*mA.r)*s1); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.2,0.24,0.11)*(0.8+0.4*mB.g),gP*min(1.0,s1*2.0)*0.85*(1.0-cAb())); }',      // erba al piede dei muri (la base della casa sta 1,5 m sotto il suolo)
+  '    float gP=1.0-smoothstep(0.0,0.05,hGC-(0.05+0.12*mA.r)*s1); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.2,0.24,0.11)*(0.8+0.4*mB.g),gP*min(1.0,s1*2.0)*0.85*(1.0-cAb())); }',      // erba al piede dei muri (la base della casa sta 1,5 m sotto il suolo)
   '  #endif'].join(NLc);
 var CASA_ALTRO={
   corte:'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.3,0.32,0.17)*(0.75+0.45*cN(vec3(vLC.xz*3.0,4.0))),min(1.0,s1*1.5)*0.8);',      // cortili e pavimenti: erba e terra
   giardino:'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.19,0.24,0.11)*(0.8+0.4*cN(vec3(vLC.xz*4.0,5.0))),min(1.0,s1*1.5));',      // il giardino del peristilio inselvatichito
   vasca:'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.24,0.25,0.16),min(1.0,s1*3.0));',      // la vasca dell'atrio, asciutta e piena di foglie e terra
   colonna:'  diffuseColor.rgb*=1.0-0.25*s1;'};
+/* Le case sui pendii (4 dicembre 2026; si veda dove le case prendono la soglia sul lato a monte). Sotto la base della casa (vYC negativo: i muri scesi fino a terra con aPiede)
+   fino a nove metri non più muratura nuda ma piani abitati, come le case addossate ai colli (l'insula dell'Ara Coeli al piede del Campidoglio, i mercati di Traiano):
+   l'intonaco della casa (la trama letta in un punto senza aperture, uPiana), una fila di finestre di un metro ogni due e sessanta per ogni piano di tre metri, contati dalla base
+   in giù, e a terra le botteghe (porta di tre metri ogni quattro e venti, piattabanda, finestrella del mezzanino) con la soglia al suolo di ogni campata, non in pendenza:
+   il suolo è un piano per casa (vPiano, adattato al suolo disegnato del lotto), letto al centro della campata. Le botteghe solo dove stanno tutte sotto la base. Oltre nove
+   metri sotto la base, sostruzione di tufo a filari con una cornice. Misure e passo come le rovine (RUDERE_F); tutto è uno schema, detto nel piede. Da lontano (un pixel oltre
+   20-60 cm) le aperture sfumano in un velo scuro medio, perché non sfarfallino. Nessuna luce di notte sotto la base. */
+var CASA_SOTTO=['float gPC=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z; float hGC=vLC.y-gPC;',      // il suolo sotto questo punto (piano della casa) e l'altezza sopra il suolo
+  'if(vYC<-0.0005){ vec3 nS=abs(normalize(vNC)); bool lX=nS.x>nS.z; float aS=lX?vLC.z:vLC.x; float kS=lX?vPiano.z:vPiano.y; float dS=-vLC.y;',      // aS lungo il muro; kS quanto sale il suolo lungo il muro
+  '  float fwS=max(fwidth(aS),fwidth(vLC.y))+0.00001; float vicS=1.0-smoothstep(0.02,0.06,fwS);',
+  '  if(nS.y<0.5 && dS<0.9){ vec3 wS=vec3(0.8,0.77,0.7);',
+  '    #ifdef USE_MAP','    wS=mapTexelToLinear(texture2D(map,vec2(vUv.x,uPiana))).rgb*diffuse;','    #endif',
+  '    #ifdef USE_COLOR','    wS*=vColor;','    #endif',
+  '    #ifdef CASA_MATT','    if(uVeste>0.5 && vHi<0.42) wS=vec3(0.62,0.33,0.2)*(0.82+0.36*fract(vHi*17.3))*0.9;','    #endif',      // la cortina di mattoni (vesteMuri) continua sotto
+  '    float xS=aS+fract(vDeg.w*3.7)*0.42; float cB=(floor(xS/0.42)+0.5)*0.42; float pB=xS-cB; float gB=gPC+kS*(cB-xS); float yB=vLC.y-gB;',      // la campata della bottega e il suolo al suo centro
+  '    float bot=step(gB,-0.48)*step(-0.9,gB);',
+  '    float porta=bot*step(abs(pB),0.15)*step(-0.02,yB)*step(yB,0.3); float mz=bot*step(abs(pB),0.06)*step(0.37,yB)*step(yB,0.44);',      // la porta della bottega e la finestrella del mezzanino (piattabanda e soglia tolte il 4 dicembre, sera: compilazione)
+  '    float xF=aS+fract(vDeg.w*5.3)*0.26; float cF=(floor(xF/0.26)+0.5)*0.26; float pF=xF-cF; float gF=gPC+kS*(cF-xF);',
+  '    float rB=-(floor(dS/0.3)+1.0)*0.3; float yR=vLC.y-rB; float fin=step(abs(pF),0.05)*step(0.08,yR)*step(yR,0.22)*step(gF+0.48,rB+0.08);',      // le finestre: un piano ogni tre metri dalla base in giù, sopra le botteghe della loro campata
+  '    float buio=mix(0.12,max(max(porta,mz),fin),vicS);',
+  '    vec3 cS=wS*mix(0.62,1.0,smoothstep(0.0,0.45,hGC));',      // più scuro verso il suolo
+  '    diffuseColor.rgb=mix(cS,vec3(0.11,0.085,0.07),buio); }',
+  '  else { float fiS=vicS*smoothstep(0.38,0.5,abs(fract(vLC.y/0.055)-0.5)); float coS=step(0.9,dS)*step(dS,0.93);',      // oltre nove metri: la sostruzione, a filari, con una cornice in cima
+  '    float fl=floor(vLC.y/0.055); float bl=floor(aS/0.11+0.5*fl);',      // il filare e il blocco (sfalsato di mezzo blocco a ogni filare); un tono per blocco, senza il rumore cN (compilazione: un terzo più lunga)
+  '    diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.82+0.3*vicS*(fract(sin(bl*12.9898+fl*78.233)*43758.55)-0.5))*(1.0-0.22*fiS)*mix(0.7,1.0,smoothstep(0.0,0.45,hGC));',
+  '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.62,0.58,0.5),coS*0.7); } }'].join(NLc);
 function degradaCasa(mat,tipo){
   var prima=mat.onBeforeCompile, sua=mat.hasOwnProperty('onBeforeCompile');
   mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r);
     vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(tipo==='tetto'||tipo==='muro'?NLc+CASA_STR:''))
+    if(tipo==='muro') sh.uniforms.uPiana={value:mat.userData.piana||.8};      // dove la trama del muro non ha aperture (CASA_SOTTO)
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(tipo==='tetto'||tipo==='muro'?NLc+CASA_STR:'')+(tipo==='muro'?NLc+'uniform float uPiana;':''))
       .replace('#include <alphamap_fragment>',['float cLeg=0.0; vec3 cLegC=vec3(0.0);',
-        tipo==='muro'?'if(vYC<-0.0005) diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.78+0.34*cN(vec3(vLC.xz*2.0+vLC.y*1.3,3.0)))*(0.8+0.2*cN(vec3(vLC.xz*9.0,vLC.y*14.0+5.0)))*(0.82+0.18*smoothstep(-0.6,0.0,vLC.y));':'',      // lo zoccolo (si veda CASA_V): muratura di tufo e scaglie, senza intonaco né aperture
+        tipo==='muro'?CASA_SOTTO:'',      // sotto la base: piani abitati e sostruzione (si veda CASA_SOTTO); prima uno zoccolo di muratura di tufo e scaglie, senza intonaco né aperture
         'if(vDeg.x>0.0){ float s1=vDeg.x; float s2=vDeg.y;','  if(vYC>cTaglio()) discard;',
         tipo==='tetto'?CASA_TETTO:tipo==='muro'?CASA_MURO:CASA_ALTRO[tipo],'}','#include <alphamap_fragment>'].join(NLc))
-      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+NLc+'totalEmissiveRadiance*=1.0-step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w));'); };      // nelle case lasciate niente lumi la notte
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+NLc+'totalEmissiveRadiance*=(1.0-step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w)))*step(-0.0005,vYC);'); };      // nelle case lasciate niente lumi la notte; sotto la base nemmeno (la trama dei lumi non vi corrisponde)
   mat.userData.chiaveCasa='casa|'+tipo+'|'+(sua?prima.toString():'');
   return mat; }
 /* l'ombra: gli stessi tagli (muri spezzati, coppi caduti oltre le travi); nella maglia le falde si riconoscono dalla normale inclinata */
@@ -900,6 +940,7 @@ function verdeRovina(mat,corpo,nome,vert){ var prima=mat.onBeforeCompile, sua=ma
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(vert?NLc+'varying float vPianta;':'')).replace('#include <alphamap_fragment>',corpo+NLc+'#include <alphamap_fragment>'); };
   mat.userData.chiaveCasa='rovina|'+nome+'|'+(sua?prima.toString():''); return mat; }
 function chiaveCasa(mat){ var k=mat.customProgramCacheKey, sua=mat.hasOwnProperty('customProgramCacheKey'); mat.customProgramCacheKey=function(){ return mat.userData.chiaveCasa+'|'+(sua?k.call(mat):''); }; }
+matMuri.userData.piana=1-47/256; matBasse.userData.piana=1-55/128; matDomus.userData.piana=1-20/128; matMuri.defines={CASA_MATT:''};      // CASA_SOTTO: la riga delle trame senza aperture (fra due file di finestre); le insulae hanno la cortina di mattoni
 [[matMuri,'muro'],[matBasse,'muro'],[matDomus,'muro'],[matTetti,'tetto'],[matCorte,'corte'],[matAtrio,'corte'],[matGiardino,'giardino'],[matArbusti,'giardino'],[matVasca,'vasca'],[matColonne,'colonna']].forEach(function(q){ degradaCasa(q[0],q[1]); });
 [matMuri,matTetti,matBasse,matDomus].forEach(function(m){ RM.tingi(m,'C'); });      // «che cosa sappiamo davvero»: le case sono ipotesi
 [matMuri,matTetti,matBasse,matDomus,matCorte,matAtrio,matGiardino,matArbusti,matVasca,matColonne].forEach(chiaveCasa);      // un programma per specie di materiale: three li riconosce dal testo di onBeforeCompile, che qui è lo stesso
@@ -985,13 +1026,18 @@ if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.incolto[g]||0; ma
 macerieV.forEach(function(p){ p.maglia.geometry.userData.det=detIncolto; });
 /* 4 dicembre 2026, lo zoccolo (si veda CASA_V): per ogni lotto il punto più basso del suolo disegnato (7 x 7 punti sul rettangolo della casa); i muri della casa, della rovina
    e il piede del cumulo scendono fin 50 cm sotto. Fisso per casa: dipende solo dal terreno. b.piedeY è la base più alta fra le forme della casa (serve al collaudo). */
-isolati.forEach(function(b,i){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mn=1e9, lx, lz;
-  for(var u=0;u<7;u++) for(var v=0;v<7;v++){ lx=(u/3-1)*w; lz=(v/3-1)*d; mn=Math.min(mn,RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); }
+/* 4 dicembre 2026, le case sui pendii: anche il perimetro a 13 punti per lato (come il collaudo), e il piano del suolo sotto la casa per CASA_SOTTO (minimi quadrati sui 7 x 7
+   punti, in unità della scena, nel riferimento della casa e dalla sua base): c0 + c1·x + c2·z */
+isolati.forEach(function(b,i){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mn=1e9, lx, lz, h, base0=b.y-.15, sg=0, sx=0, sz=0, xx=0, zz=0;
+  for(var u=0;u<=12;u++) for(var v=0;v<=12;v++){ if(u>0 && u<12 && v>0 && v<12 && (u%2 || v%2)) continue;
+    lx=(u/6-1)*w; lz=(v/6-1)*d; h=RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c); mn=Math.min(mn,h);
+    if(!(u%2) && !(v%2)){ h-=base0; sg+=h; sx+=h*lx; sz+=h*lz; xx+=lx*lx; zz+=lz*lz; } }
   var fondo=mn-.05, pi=function(base){ return Math.max(0,base-fondo); };
-  b.suoloMin=mn; b.piedeY=Math.min(b.y-(b.tipo===3?.02:.06),fondo);
-  vivi[b.fm].setPiedeAt(b.ti,pi(b.y-.15));
+  b.suoloMin=mn; b.piedeY=Math.min(b.y-(b.tipo===3?.02:.06),fondo); b.piano=[sg/49,xx>0?sx/xx:0,zz>0?sz/zz:0];
+  vivi[b.fm].setPiedeAt(b.ti,pi(b.y-.15),b.piano[0],b.piano[1],b.piano[2]);
   ROVINE.forEach(function(p){ p.setPiedeAt(i,pi(p===domRov||p===domRovG?b.y-.02:b.y-.15)); });
-  macerieV.forEach(function(p){ p.setPiedeAt(i,pi(b.y-.06)); }); });
+  b.yMac=Math.max(fondo,Math.min(b.y-.06,base0+b.piano[0]));      // il cumulo poggia sul suolo medio del lotto, non sulla soglia a monte (4 dicembre 2026, sera: sui pendii il piede del cumulo scendeva fino a 28 m e faceva un pilastro)
+  macerieV.forEach(function(p){ p.setPiedeAt(i,pi(b.yMac)); }); });
 /* Le colonne del peristilio rimaste fra i ruderi delle domus: dal 3 dicembre 2026 stanno nella forma della domus in rovina (geoRovinaDomus), in piedi e a terra; prima erano un
    pacco a sé, cinque fusti uguali per tutte le domus */
 var matMacchia=RM.matPietra(), macchiaD=pacco(macchiaGeo(false,Math.min(1,detIncolto)),matMacchia,N), macchiaF=pacco(macchiaGeo(true,detIncolto),matMacchia,N); macchiaD.maglia.castShadow=macchiaF.maglia.castShadow=false;      // 27 novembre 2026: la macchia dentro i muri al dettaglio 1 (circa 60 triangoli invece di 170): finché un commento a metà riga la spegneva non costava nulla, e dentro i muri si vede poco
@@ -1100,19 +1146,19 @@ function scriviVilla(b,k,anno,quante){ var V=b.villa, j, o, sl, t;      // accen
     if(k<.02 || j>=quante) continue;
     var sol=o.sol && anno>=775, kk=k*RM.sfuma(j,j+1,quante);      // l'ultima casa accesa cresce con la gente: nessun salto
     d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0);
-    if(o.sol && !sol) d.scale.set(.55,(.5+.1*o.h)*kk+.15,.5); else d.scale.set(o.w,o.h*kk+.15,o.d);      // prima del 775 al posto della casa a due piani una a un piano
+    if(o.sol && !sol) d.scale.set(.55,(.5+.1*o.h)*kk+.15+o.dh*kk,.5); else d.scale.set(o.w,o.h*kk+.15+o.dh*kk,o.d);      // prima del 775 al posto della casa a due piani una a un piano; o.dh: il pendio sotto la casetta (si veda mondo)
     d.updateMatrix(); t=o.sol&&!sol?2:o.t; VIL[t].setMatrixAt(sl,d.matrix);
     VIL[t].setColorAt(sl,c.copy(bianco).multiplyScalar(.9+.32*RM.grana(Math.round(o.x*9.7)+j,Math.round(o.z*8.3)-j)));      // argilla e paglia al sole un poco più chiare dei muri di pietra (27 novembre 2026)
-    if(o.rec){ d.scale.set(.74,.3*kk,.74); d.updateMatrix(); vilRec.setMatrixAt(sl,d.matrix); vilRec.setColorAt(sl,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); } } }
+    if(o.rec){ d.scale.set(.74,.3*kk+o.dh*kk,.74); d.updateMatrix(); vilRec.setMatrixAt(sl,d.matrix); vilRec.setColorAt(sl,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); } } }
 function scriviMed(b,i,k){ var Pm=b.medP, j, o, sl;      // le parti altomedievali del lotto i, alte quanto k (0 nessuna, 1 intere)
   MED[0].setMatrixAt(i,ZERO); MED[1].setMatrixAt(i,ZERO); for(j=0;j<3;j++){ MED[2].setMatrixAt(i*3+j,ZERO); MED[3].setMatrixAt(i*3+j,ZERO); }
   medRec.setMatrixAt(i,ZERO); medPoz.setMatrixAt(i,ZERO);
   if(k<.02) return;
   for(j=0;j<Pm.case.length;j++){ o=Pm.case[j]; sl=o.t<2?i:i*3+j;
-    d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(o.w,o.h*k+.15,o.d); d.updateMatrix(); MED[o.t].setMatrixAt(sl,d.matrix);
+    d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(o.w,o.h*k+.15+o.dh*k,o.d); d.updateMatrix(); MED[o.t].setMatrixAt(sl,d.matrix);
     MED[o.t].setColorAt(sl,c.copy(bianco).multiplyScalar(.82+.3*RM.grana(Math.round(o.x*9.7)+j,Math.round(o.z*8.3)-j))); }
-  if(Pm.rec){ o=Pm.rec; d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(o.w,.3*k,o.d); d.updateMatrix(); medRec.setMatrixAt(i,d.matrix); medRec.setColorAt(i,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); }
-  if(Pm.poz){ o=Pm.poz; d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(.12,.24*k,.12); d.updateMatrix(); medPoz.setMatrixAt(i,d.matrix); medPoz.setColorAt(i,c.copy(bianco).multiplyScalar(.9)); } }
+  if(Pm.rec){ o=Pm.rec; d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(o.w,.3*k+o.dh*k,o.d); d.updateMatrix(); medRec.setMatrixAt(i,d.matrix); medRec.setColorAt(i,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); }
+  if(Pm.poz){ o=Pm.poz; d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(.12,.24*k+o.dh*k,.12); d.updateMatrix(); medPoz.setMatrixAt(i,d.matrix); medPoz.setColorAt(i,c.copy(bianco).multiplyScalar(.9)); } }
 /* Strade nei quartieri vuoti (26 novembre 2026): le vie strette (larghe 9 m nel modello) diventano sentieri, erba ai lati e terra battuta nel mezzo; sulle vie larghe l'erba
    cresce solo ai margini, così il lastricato e le messe in scena restano libere. Un pezzo di nastro ogni 24 m, acceso quando le case attorno (entro 70 m) sono lasciate da
    qualche decennio; niente vicino ai monumenti. Quanto in fretta l'erba prenda le vie è un'ipotesi; che le vie si coprissero d'erba e di macerie non lo misura nessuna fonte letta. */
@@ -1419,7 +1465,7 @@ alberi=(function(){ var L=[alberi[0],[],[],[],[],[],[]];
   return L; })();
 var detAlberi=RM.QUALITA.alberi[RM.q]||0;
 var magliaAlberi=alberi.map(function(l,k){ return istanze(alberoGeo(k,detAlberi),matAlbero,Math.max(1,l.length)); });
-alberi.forEach(function(l){ l.forEach(function(a){ a.y=RM.h(a.x,a.z); a.q0=-1; }); });
+alberi.forEach(function(l){ l.forEach(function(a){ var bA=a.b>=0?isolati[a.b]:null; a.y=!bA?RM.h(a.x,a.z):bA.tipo===3?bA.y-.02:Math.min(RM.h(a.x,a.z),RM.hSuolo(a.x,a.z)); a.q0=-1; }); });      // dentro un lotto (4 dicembre 2026, le case sui pendii): nel giardino della domus sul suo piano, fra i muri di un'insula sul suolo disegnato
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.alberi[g]||0; if(d===detAlberi) return; detAlberi=d;      // al cambio di gradino si cambia solo la forma: posizioni e scale restano
   magliaAlberi.forEach(function(m,k){ var vecchia=m.geometry; m.geometry=alberoGeo(k,d); vecchia.dispose(); }); });
 magliaAlberi.forEach(function(m,k){ m.count=alberi[k].length; });      // una specie senza alberi non deve lasciare un'istanza nell'origine
@@ -1559,19 +1605,19 @@ function scriviCasa(i,ctx){
     tettiRotti.setColorAt(i,c.copy(bianco).lerp(COPPI_ROTTI,RM.sfuma(0,25,eta)).multiplyScalar(.8+.25*b.tono));
     /* macerie: crescono mentre i muri scendono e restano (nessuno le porta via, se non per farci un orto), coperte via via da rovi ed erba */
     var macerie=macerieV[b.mv], lM=Math.min(b.lib,b.tipo===3?.95:1.05+.22*b.fit), hM=(b.tipo===3?.7:1)*(1+.45*b.fit);      // nei quartieri fitti i cumuli escono nei vicoli e sono più alti; la domus fa un cumulo largo e basso
-    m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); var gM=b.mv===1&&b.giro%2; d.position.y=b.y-.06; d.scale.set(m>.02?(gM?b.d:b.w)*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin))*(dom?.6:1),m>.02?(gM?b.w:b.d)*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);      // 3 dicembre 2026: col giro dispari i lati si scambiano (la fila resta dentro il lotto); nella domus il cumulo è più basso, perché si leggano le stanze
+    m=v*crollo*(1-.85*q)*(inPiedi?s2:1)*(medLasc?.35:1); d.rotation.set(0,b.ry+(b.mv===1?b.giro*Math.PI/2:b.sfasa*6),0); var gM=b.mv===1&&b.giro%2; d.position.y=b.yMac; d.scale.set(m>.02?(gM?b.d:b.w)*lM:0,hM*m*Math.min(.6,.24+.28*b.alt*(1-b.hFin))*(dom?.6:1),m>.02?(gM?b.w:b.d)*lM:0); d.updateMatrix(); macerie.setMatrixAt(i,d.matrix);      // 3 dicembre 2026: col giro dispari i lati si scambiano (la fila resta dentro il lotto); nella domus il cumulo è più basso, perché si leggano le stanze
     macerie.setColorAt(i,c.copy(MACERIA).lerp(MACERIA_VECCHIA,RM.sfuma(30,150,eta)).multiplyScalar(.8+.35*b.tono));
     macerie.setDegAt(i,v*RM.sfuma(15,170,eta),0,1,b.sfasa);
     /* rovi, lentisco, sambuco nano, valeriana: dentro i muri dopo il tetto, fuori contro i muri presto */
     d.rotation.set(0,b.ry,0); d.position.y=b.y-.02;
     m=v*RM.sfuma(b.t1,b.t1+45,eta)*(1-.85*q); d.scale.set(m>.02?b.w:0,(b.tipo===3?1.6:1)*(.3+.7*m),m>.02?b.d:0); d.updateMatrix(); macchiaD.setMatrixAt(i,d.matrix); macchiaD.setColorAt(i,c.copy(bianco).multiplyScalar(.8+.3*b.sfasa));      // nella domus il giardino inselvatichito cresce più alto (27 novembre 2026: fino a oggi questo commento stava a metà riga e spegneva il resto: le macchie dentro i muri non si aggiornavano mai)
-    m=(b.anello?1:0)*v*RM.sfuma(5,40,eta)*(1-.6*q); d.scale.set(m>.02?b.w:0,.3+.7*m,m>.02?b.d:0); d.updateMatrix(); macchiaF.setMatrixAt(i,d.matrix); macchiaF.setColorAt(i,c.copy(bianco).multiplyScalar(.75+.35*b.tono));
-    m=b.vigna?q:0; d.position.y=b.y+.02; d.scale.set(m>.02?b.w*.95:0,m,m>.02?b.d*.95:0); d.updateMatrix(); vigne.setMatrixAt(i,d.matrix); vigne.setColorAt(i,c.copy(bianco).multiplyScalar(.85+.25*b.tono));
+    m=(b.anello?1:0)*v*RM.sfuma(5,40,eta)*(1-.6*q); d.position.y=b.y0-.02; d.scale.set(m>.02?b.w:0,.3+.7*m,m>.02?b.d:0); d.updateMatrix(); macchiaF.setMatrixAt(i,d.matrix); macchiaF.setColorAt(i,c.copy(bianco).multiplyScalar(.75+.35*b.tono));
+    m=b.vigna?q:0; d.position.y=b.y0+.02; d.scale.set(m>.02?b.w*.95:0,m,m>.02?b.d*.95:0); d.updateMatrix(); vigne.setMatrixAt(i,d.matrix); vigne.setColorAt(i,c.copy(bianco).multiplyScalar(.85+.25*b.tono));
     /* suolo: terra, calcinacci ed erba fra le rovine, poi (per alcuni) filari */
-    m=v*RM.sfuma(10,55,eta); d.rotation.set(0,b.ry,0); d.position.y=b.y+.04; d.scale.set(PASSO*1.04*m,1,PASSO*1.04*m); d.updateMatrix(); incolti.setMatrixAt(i,d.matrix);
+    m=v*RM.sfuma(10,55,eta); d.rotation.set(0,b.ry,0); d.position.y=b.y0+.04; d.scale.set(PASSO*1.04*m,1,PASSO*1.04*m); d.updateMatrix(); incolti.setMatrixAt(i,d.matrix);
     incolti.setColorAt(i,c.copy(ERBE[(b.sfasa*ERBE.length)|0]).multiplyScalar(.8+.3*b.tono));
     if(med*a>.02){ var oM=b.medP.orto; d.position.set(oM.x,oM.y+.23,oM.z); d.rotation.set(0,oM.ry,0); d.scale.set(oM.w*med,1,oM.d*med); }      // l'orto accanto alla casa altomedievale
-    else { d.position.y=b.y+.08; d.scale.set(PASSO*1.02*q,1,PASSO*1.02*q); }
+    else { d.position.y=b.y0+.08; d.scale.set(PASSO*1.02*q,1,PASSO*1.02*q); }      // i piani stesi sul lotto alla quota di prima (b.y0): a valle sarebbero sospesi
     var oC=med*a>.02?ortiCasa:orti; d.updateMatrix(); oC.setMatrixAt(i,d.matrix); (oC===orti?ortiCasa:orti).setMatrixAt(i,ZERO);      // l'orto di casa nella sua maglia (si veda ortiCasa)
     oC.setColorAt(i,c.copy(CAMPI[(b.sfasa*CAMPI.length)|0]).multiplyScalar((.8+.3*b.tono)*(med*a>.02?.72:1)));      // l'orto di casa più scuro: terra lavorata, non stoppie
     var l=a*(.3+.7*b.sfasa); pCol[i*3]=l; pCol[i*3+1]=l*.88; pCol[i*3+2]=l*.66;

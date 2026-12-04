@@ -275,7 +275,8 @@ function acquedotti(K){ var E=(RM.campateAcquedotti||[]).filter(function(e){ ret
 /* ================= APPOGGIO (per specie, con la quota del piede vera) ================= */
 function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra il suolo disegnato in un angolo, o il terreno sopra la cima del muro'),
   C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)'),
-    C4=classe('case (isolati) con lo zoccolo, cioè b.y meno b.piedeY, più alto di 5 m: quanto è l\'altezza in metri'),
+    C4=classe('case (isolati) con la parte cieca dello zoccolo più alta di 5 m: sotto la soglia i primi 9 m sono piani con finestre e botteghe, sotto è sostruzione (dal 4 dicembre 2026, sera: prima si contava tutto lo zoccolo, b.y meno b.piedeY, oltre 5 m); quanto = metri di parte cieca'),
+    C7=classe('case (isolati) con più di 9 m di muro sotto la soglia (dalla base della casa, b.y meno 1,5 m, al suolo disegnato più basso del lotto): i lotti troppo ripidi per un terrazzo; quanto = metri'),
     C6=classe('case (isolati, anche in rovina e i lotti dei nuclei altomedievali) sepolte: il suolo disegnato, nella griglia 7 x 7 del lotto o lungo il perimetro dei muri, sta più di 1 m sopra la soglia (b.y meno 60 cm, 20 cm per le domus: il piano del pianterreno); quanto = metri');
   /* appoggio.sepolte (4 dicembre 2026; l'utente, con una cattura del Quirinale: «le case che per metà finiscono sotto il terreno»): il caso opposto dello zoccolo. La casa sta su
      RM.h al centro del lotto; il suolo disegnato è una maglia larga (45-64 m) che fra due vertici passa sopra o sotto RM.h. appoggio.case guardava solo il terreno sopra la cima del muro */
@@ -289,7 +290,9 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
     [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ var lx=q[0]*w*.95, lz=q[1]*d*.95; hs.push(RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); });
     var mn=Math.min.apply(null,hs), pY=b.piedeY!=null?b.piedeY:b.y;      /* 4 dicembre 2026: b.piedeY è la base disegnata più alta fra le forme della casa, con lo zoccolo (aPiede in js/citta.js); prima si confrontava b.y, che stava da 0,6 a 1,5 m sopra la base vera */
     if(pY-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((pY-mn)*U*10)/10);
-    if(b.piedeY!=null && b.y-b.piedeY>.5) caso(C4,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') con lo zoccolo di '+mt(b.y-b.piedeY)+' m',Math.round((b.y-b.piedeY)*U*10)/10); });      /* 4 dicembre 2026: lo zoccolo scende dalla casa al suolo disegnato più basso del lotto (js/citta.js); oltre 5 m è un muro liscio che si vede */
+    var sotto=b.piedeY!=null?b.y-.15-b.piedeY:0;      /* 4 dicembre 2026, sera (le case sui pendii): la casa sta sul lato a monte e sotto la soglia a valle continua con piani abitati per 9 m (js/citta.js, CASA_SOTTO); oltre, sostruzione a filari */
+    if(sotto-.9>.5) caso(C4,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') con '+mt(sotto-.9)+' m di sostruzione cieca sotto i piani a valle',Math.round((sotto-.9)*U*10)/10);
+    if(sotto>.9) caso(C7,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') con '+mt(sotto)+' m di muro sotto la soglia',Math.round(sotto*U*10)/10); });
   /* la base di una porta è il punto più basso del suolo sotto di lei meno 3 m di fondazione (js/mura.js): si controlla che lo sia ancora */
   if(ANNO>=271) (RM.porte||[]).forEach(function(p){ if(p.y==null) return; var piede=p.y+.3, g=RM.hSuolo(p.x,p.z), sotto=g-piede, dis=(p.dislivello||0);
     if(piede-g>.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': base sospesa '+mt(piede-g)+' m',Math.round((piede-g)*U*10)/10);
@@ -304,7 +307,7 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
       var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z]); });
       var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo-gy); if(lo-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo)<=.05){ ok=true; return; } });
       if(!ok) caso(C3,pts[4][0],pts[4][1],specie+' ('+gr+') sospesa',Math.round(sc*U*10)/10,{specie:specie}); } });
-  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.zoccoli']=chiudi(C4,0); K['appoggio.sepolte']=chiudi(C6,0); }
+  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.zoccoli']=chiudi(C4,0); K['appoggio.sottoSoglia']=chiudi(C7,0); K['appoggio.sepolte']=chiudi(C6,0); }
 
 /* ================= INGOMBRI ================= */
 var HS={};

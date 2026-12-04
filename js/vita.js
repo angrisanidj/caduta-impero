@@ -116,7 +116,7 @@ function zonaFino(x,z){ var fino=9999, i, q; for(i=0;i<RM.zone.length;i++){ q=RM
     if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.05){ if(!(q.dal>0)) return -1; fino=Math.min(fino,q.dal-6); } } return fino; }
 function fuoriAperto(x,z){ return RM.distFiume(x,z)<2.6 || (RM.MURA && RM.distLinea(x,z,RM.MURA,true)<.5); }
 function scalaEsterna(o){ var xa=o.t===0?.5:.2, x1=Math.min(xa,.5)-.06, u=.7, lx=(x1-.4*u)*o.w, lz=-.5375*o.d, c2=Math.cos(o.ry), s2=Math.sin(o.ry);      // a metà della scala di geoSolarata (js/citta.js), salendo
-  return {x:o.x+lx*c2+lz*s2, z:o.z-lx*s2+lz*c2, y:o.y+.44*u*(o.h+.15), yaw:Math.atan2(-c2,s2)}; }
+  return {x:o.x+lx*c2+lz*s2, z:o.z-lx*s2+lz*c2, y:o.y+.44*u*(o.h+.15+(o.dh||0)), yaw:Math.atan2(-c2,s2)}; }
 function preparaCase(){ CC=true;      // i posti possibili di ogni casa, una volta sola (non dipendono dall'anno)
   isolati.forEach(function(b,n){ var L=b.cg=[], ca=Math.cos(b.ry), sa=Math.sin(b.ry), k;
     function metti(o){ o.r=RM.grana(n*17+L.length*5+3,o.k.charCodeAt(0)*7+11); L.push(o); }
@@ -948,7 +948,7 @@ PISTRINA.forEach(function(np,r){ var c=isolati.filter(function(b){ return b.reg=
    ma il fumo partiva solo dal lotto, una volta su diciassette, come per le insulae. Con la stessa regola di una casa su diciassette un nucleo acceso di almeno otto case fa un filo,
    dal tetto della quinta casa; si accende con le case e si spegne con loro. Messi in coda, così le fasi del fumo di prima restano le stesse. */
 isolati.forEach(function(b){ if(!b.villa || b.villa.length<8) return; var o=b.villa[4];
-  FONTI.push({x:o.x,y:o.y+o.h+.15,z:o.z,b:b,nucleo:1,n:14,alto:6,larg:.3,forza:.68,q:RM.grana(Math.round(b.x*4.1)-13,Math.round(b.z*3.3)+29)}); });
+  FONTI.push({x:o.x,y:o.y+o.h+.15+(o.dh||0),z:o.z,b:b,nucleo:1,n:14,alto:6,larg:.3,forza:.68,q:RM.grana(Math.round(b.x*4.1)-13,Math.round(b.z*3.3)+29)}); });
 var geoForno=new RM.Costruttore().cilindro(.6,.55,0,0,0,P.tufo,.48,10).cupola(.48,0,.55,0,P.mattone,.8).scatola(.55,.26,.36,1,0,.25,P.marmo).scatola(.42,.22,.3,1.05,.26,.2,P.marmo).scatola(.5,.2,.3,.85,0,-.5,P.marmo,.6).geometria();
 var magliaForni=new THREE.InstancedMesh(geoForno,RM.matPietra(),Math.max(1,forni.length)), dF=new THREE.Object3D();
 magliaForni.castShadow=true; magliaForni.frustumCulled=false; magliaForni.userData.gruppo='vita'; RM.scene.add(magliaForni);
@@ -1294,7 +1294,7 @@ function luoghiFonti(anno){
   var bassaF=1-.42*RM.sfuma(470,720,anno); FONTI.forEach(function(f){ if(f.id){ var q=RM.statoMonumento(f.id,anno), s=f.stato||'uso'; f.vivo=(q.s0===s?1-q.t:0)+(q.s1===s?q.t:0); } else if(f.b && !f.nucleo) faiTetto(f,anno); });      // il fumo esce dal tetto, che dal V secolo si abbassa con le case
   function faiTetto(f,anno){ var b=f.b, cm=b.medP&&b.medP.case&&b.medP.case[0];      // 27 novembre 2026: sulla casa altomedievale il fumo esce dal suo tetto (alta da 5 a 10 m), non 10-17 m più in alto dove stava il tetto della casa romana
     if(f.x0==null){ f.x0=f.x; f.z0=f.z; }
-    if(cm && anno>=b.medDa+1.5){ f.x=cm.x; f.z=cm.z; f.y=cm.y+cm.h+.15; }      // la prima casa del lotto: la sua scala in altezza (o.h + 0,15) è quella di scriviMed in js/citta.js
+    if(cm && anno>=b.medDa+1.5){ f.x=cm.x; f.z=cm.z; f.y=cm.y+cm.h+.15+(cm.dh||0); }      // la prima casa del lotto: la sua scala in altezza (o.h + 0,15) è quella di scriviMed in js/citta.js
     else { f.x=f.x0; f.z=f.z0; f.y=b.y+b.alt*(b.nasce?1:bassaF)+.15; } }
 }
 modVita.arrivo=0; RM.moduli.push(modVita);      // sul telefono nel viaggio fra due tappe non lavora: all'arrivo, a pezzi (js/pagina.js, 28 novembre 2026)

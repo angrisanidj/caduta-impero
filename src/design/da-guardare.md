@@ -664,6 +664,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: uno scalino o una fessura sulla rampa del clivo, all'incontro fra le due vie a Saturno (lì resta un gradino: riserva 510); un buco nel terreno attorno alle case sui pendii; una casa vicina che sembra più sepolta di prima (riserva 515).
 - **Da sapere**: la scarpata sotto l'Aventino non è cambiata (riserva 516); le case per metà sotto il terreno, come quella del Quirinale della tua cattura, restano: la causa è il pendio stesso del modello, e serve una casa disegnata a due quote (riserva 514). Scene del 274 e del 455 guardate solo ferme; nulla su un telefono vero.
 
+## 70. Le case sui pendii (4 dicembre, sera)
+
+- **Che cosa è stato fatto**: ogni casa poggia sul lato a monte (la base al punto più alto del terreno sotto i suoi muri); a valle la facciata continua per al più 9 m con file di finestre e, dove il terreno è fra 4,8 e 9 m più in basso, con le botteghe a terra; più giù una sostruzione di tufo a filari. Fra una casa e l'altra il terreno sale a terrazzo, ma mai sopra la soglia della casa vicina. I cumuli delle rovine stanno sul suolo medio del lotto, gli alberi dei lotti sul giardino o sul terreno, le casette altomedievali allungano i muri fino al lato a monte. Nessuna casa si è spostata né cambiata (2.407).
+- **I numeri** (collaudo): case sepolte da 2.076 a 4 nel 235 (da 2.000 a 4 nell'800), al più 1,3 m; prima 472 oltre 5 m e 99 oltre 10 m. Case con più di 9 m di muro sotto la soglia: 101 (97 nell'800), elencate nel collaudo (riserva 519). Alberi sospesi da 62-66 a 59-65 dal 550. Disegni e programmi uguali, triangoli +0,1-0,8%.
+- **Dove guardare**: la tua cattura del Quirinale, a ovest del capo dell'Alta Semita (l'insula a L ora intera); la casa sopra l'arco di Tito (ora intera, da valle una torre: riserva 519); il Quirinale verso la Suburra da mezza distanza, nel 300 e nell'800. Foglio `src/prove/sepolte-4dic/foglio.png` (22 vedute prima e dopo, 300 e 800, da monte e da valle).
+- **Che cosa sarebbe un difetto**: una casa che spunta dal terreno col solo tetto; una casa sospesa con il terreno sotto visibile; finestre tagliate a metà dal suolo; una fila di botteghe a mezza facciata vista da valle (c'è: riserva 520); muri lisci altissimi (le sostruzioni oltre i 9 m: riserva 519).
+- **Da sapere**: piani, botteghe, sostruzione e terrazzi sono uno schema (detto nel piede): le fonti lette (Vitruvio II 8, 17 e VI 8, 5-6) dicono perché le case erano alte e come si fanno i muri contro terra, non come si costruiva sui pendii. Le rovine sotto la base sono muri pieni (riserva 521); casette altomedievali allungate (522). Nulla su un telefono vero.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
