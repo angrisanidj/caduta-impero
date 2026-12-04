@@ -605,6 +605,11 @@ function posaSuolo(){
     var a=pos.getY(iz*N+ix), b=pos.getY((iz+1)*N+ix), c=pos.getY((iz+1)*N+ix+1), d=pos.getY(iz*N+ix+1);      // i due triangoli della cella: (a,b,d) e (b,c,d), come in PlaneGeometry
     return fx+fz<=1 ? a+(d-a)*fx+(b-a)*fz : c+(b-c)*(1-fx)+(d-c)*(1-fz);
   };
+  RM.suoloTri=function(x,z){      // il triangolo della maglia del suolo (posizione nell'indice) sotto un punto: lo usa ripianiVie (4 dicembre 2026)
+    var tx=(inv(x)+1)*S/2, tz=(inv(z)+1)*S/2, ix=Math.max(0,Math.min(S-1,Math.floor(tx))), iz=Math.max(0,Math.min(S-1,Math.floor(tz)));
+    var x0=curva(ix*2/S-1), x1=curva((ix+1)*2/S-1), z0=curva(iz*2/S-1), z1=curva((iz+1)*2/S-1);
+    return 2*(iz*S+ix)+((x-x0)/(x1-x0)+(z-z0)/(z1-z0)<=1?0:1);
+  };
 }
 
 /* nastro steso sul terreno lungo una linea */
@@ -956,6 +961,125 @@ function rivaMilvio(){
   G.setAttribute('urb',new THREE.Float32BufferAttribute(urb,2)); G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G.setIndex(idx); G.computeVertexNormals();
   var M=new THREE.Mesh(G,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M); RM.rivaMilvio.maglia=M;
 }
+/* Il ripiano della via sotto l'Aventino (4 dicembre 2026; l'utente: «una strada che costeggia l'acqua, la stessa che poco dopo risulta interrata», «una strada che viene interrata ogni
+   tanto»; fonti in src/testi/topografia-fonti.md, «La via sotto l'Aventino e il terreno delle vie»). La via Ostiense «kept under the north-west and south-west sides of the Aventine»
+   (Platner e Ashby, Via Ostiensis), fra il colle e il Tevere, dove stavano porta Trigemina, le saline e le banchine dell'Emporio. Nel modello il terreno disegnato (una cella ogni
+   45 m, rilievo accentuato 1,8 volte) sale dal letto del fiume al colle senza un ripiano: 80 m in 50, e la via restava inclinata di traverso fino al 250%, con gradini e orli sospesi.
+   Qui i triangoli del suolo attorno alla via si tolgono dalla maglia grande e al loro posto c'è una maglia fine (stesso materiale, stessi colori, normali e trama della maglia grande,
+   ripresi triangolo per triangolo): largo quanto la via più un metro per lato il terreno è un ripiano piano di traverso, alla quota dell'orlo verso il fiume più un quarto del dislivello
+   (un taglio nel colle e un poco di riporto verso il fiume), lisciata lungo la via e con la pendenza tenuta sotto il 10%; verso il colle il fianco risale al pendio entro 30 m
+   dall'asse della via, verso il fiume scende alla riva prima dell'acqua. Il ripiano c'è solo dove il terreno pende di traverso (oltre il 6%) e sfuma lungo la via in circa 60 m.
+   Sul bordo dei triangoli tolti la quota è quella della maglia grande: nessuna fessura né seconda superficie. RM.hSuolo dà la quota della maglia fine (triangolo per triangolo);
+   RM.h non cambia (case, alberi, monumenti fermi). Larghezza, quota e fianchi del ripiano sono schema: le fonti dicono solo che la via passava sotto il colle. */
+/* Gli altri ripiani (4 dicembre 2026, sera): dove il collaudo trovava le vie sollevate sopra un dosso del terreno, con un gradino accanto (strade.gradini, strade.sospese),
+   il terreno sotto la via si fa piano di traverso alla quota media dei due orli (taglia il dosso e riempie la conca); più vie insieme hanno una quota sola dove si toccano;
+   il clivo Capitolino (vie 14 e 41 una dopo l'altra) è una rampa continua lisciata, non un ripiano: lo strappo fra i due nastri stava in una salita di oltre il 100% in 11 m. */
+var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:3, fiume:true, passi:7},      // la via Ostiense fra porta Trigemina e la Marmorata
+  {via:11, x0:-184, x1:-168, z0:-64, z1:-40, D:2},      // lungo la riva sotto il Vaticano
+  {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
+  {via:[19,38], anche:14, cammino:true, x0:18, x1:32, z0:12, z1:27, D:2, passi:8},      // fra Venere e Roma, l'arco di Tito e il Colosseo
+  {via:5, x0:78, x1:86, z0:19, z1:26, D:2},
+  {via:[14,41], anche:17, x0:-28, x1:-14, z0:2, z1:14, D:1.5, pend:.6, cammino:true, passi:10}];      // il clivo Capitolino (la pendenza resta fino al 60%: il rilievo del modello è accentuato 1,8 volte)
+var PASSI_RIPIANO=6;      // passi per lato di un triangolo della maglia grande (45-64 m): 6, cioè 36 triangoli fini al posto di uno (il peso: tutti i ripiani entro l'1% dei triangoli della scena)
+function ripianiVie(){
+  if(!RM.suolo||!RM.suoloTri||!RM.STRADE) return;
+  var t0r=performance.now();
+  var geo=RM.suolo.geometry, P=geo.attributes.position, Co=geo.attributes.color, Ur=geo.attributes.urb, No=geo.attributes.normal, IX=geo.index.array, hPrima=RM.hSuolo, W=TOPO.stradeLarghe, PATCH={}, quanti=0;
+  var pos=[], col=[], urb=[], uv=[], nor=[], idx=[];
+  var SG=Math.round(Math.sqrt(P.count))-1;      // celle per lato della maglia grande
+  var NT=IX.length/3, BB=new Float32Array(NT*4), tb;      // l'ingombro in pianta di ogni triangolo (min x, max x, min z, max z), una volta per tutti i ripiani
+  for(tb=0;tb<NT;tb++){ var xa=P.getX(IX[tb*3]), xb=P.getX(IX[tb*3+1]), xc=P.getX(IX[tb*3+2]), za=P.getZ(IX[tb*3]), zb=P.getZ(IX[tb*3+1]), zc=P.getZ(IX[tb*3+2]);
+    BB[tb*4]=Math.min(xa,xb,xc); BB[tb*4+1]=Math.max(xa,xb,xc); BB[tb*4+2]=Math.min(za,zb,zc); BB[tb*4+3]=Math.max(za,zb,zc); }
+  RIPIANI.forEach(function(R){ var i, C=[], SCELTI={};      // un ripiano non tocca i triangoli di un altro (i triangoli già presi restano dell'altro)
+    /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
+    var PERC=[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });
+    if(R.cammino) PERC=[PERC.reduce(function(A2,B2){ var a0=A2.l[A2.l.length-1], b0=B2.l[0], b1=B2.l[B2.l.length-1];      // le vie di un cammino una dopo l'altra (una salita in più vie: il clivo)
+      if(Math.hypot(a0[0]-b1[0],a0[1]-b1[1])<Math.hypot(a0[0]-b0[0],a0[1]-b0[1])){ B2={l:B2.l.slice().reverse(), w:B2.w.slice().reverse()}; }
+      return {l:A2.l.concat(B2.l.slice(1)), w:A2.w.concat(B2.w.slice(1))}; })];
+    [].concat(R.anche||[]).forEach(function(iv){ if(RM.STRADE[iv]) PERC.push({l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}); });      // altre vie nello stesso ripiano, ognuna per sé
+    PERC.forEach(function(pc){ var l=pc.l, k, Cv=[];
+      for(k=0;k<l.length-1;k++){ var a=l[k], b=l[k+1], w=Math.max(pc.w[k],pc.w[k+1]), L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.5)), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L; if(L<1e-6) continue;
+        for(i=0;i<n;i++){ var x=a[0]+ux*L*i/n, z=a[1]+uz*L*i/n; if(x<R.x0-6||x>R.x1+6||z<R.z0-6||z>R.z1+6) continue;
+          var nx=-uz, nz=ux, hA=hPrima(x+nx*w,z+nz*w), hB=hPrima(x-nx*w,z-nz*w), fA=R.fiume&&RM.distFiume(x+nx*w,z+nz*w)<RM.distFiume(x-nx*w,z-nz*w);
+          var hF=fA?hA:hB, hC=fA?hB:hA, cs=Math.abs(hA-hB)/(2*w), gb=0, k5;
+          for(k5=1;k5<4;k5++) gb=Math.max(gb,hPrima(x+nx*w*(1-k5/2),z+nz*w*(1-k5/2))-(hA+(hB-hA)*k5/4));      // il dosso fra i due orli (la via sopra un crinale)
+          var tq=R.fiume?hF+.25*Math.max(0,hC-hF):(hA+hB)/2, gq=Math.max(RM.sfuma(.06,.15,cs),R.fiume?0:RM.sfuma(.02,.08,gb));
+          Cv.push({x:x,z:z,ux:ux,uz:uz,w:w,t:tq,g:(x<R.x0||x>R.x1||z<R.z0||z>R.z1)?0:R.cammino?1:gq}); } }      // sul cammino di una salita la rampa c'è per tutto il tratto
+      var nv2=Cv.length; if(nv2<3) return;
+      function liscia(chi,r,modo){ var o=Cv.map(function(c,j){ var s=0, m=-1e9, q=0, h; for(h=Math.max(0,j-r);h<=Math.min(nv2-1,j+r);h++){ s+=Cv[h][chi]; m=Math.max(m,Cv[h][chi]); q++; } return modo?m:s/q; }); o.forEach(function(v,j){ Cv[j][chi]=v; }); }
+      liscia('g',6,true); liscia('g',6); liscia('g',6);      // il ripiano comincia e finisce in circa 60 m
+      liscia('t',8); liscia('t',8);
+      var PE=R.pend||.1;      // pendenza lungo la via al più del 10% (o quanto dice il ripiano), nei due versi
+      for(i=1;i<nv2;i++) Cv[i].t=Math.min(Cv[i].t,Cv[i-1].t+PE*Math.hypot(Cv[i].x-Cv[i-1].x,Cv[i].z-Cv[i-1].z));
+      for(i=nv2-2;i>=0;i--) Cv[i].t=Math.min(Cv[i].t,Cv[i+1].t+PE*Math.hypot(Cv[i].x-Cv[i+1].x,Cv[i].z-Cv[i+1].z));
+      C=C.concat(Cv); });
+    var nC=C.length; if(nC<3) return;
+    if(PERC.length>1) for(var giro=0;giro<3;giro++){ var T2=C.map(function(c){ var s=0, q=0; C.forEach(function(e){ var d=Math.hypot(e.x-c.x,e.z-c.z); if(d<c.w+e.w+.4){ var p=1-d/(c.w+e.w+.4); s+=e.t*p; q+=p; } }); return s/q; });      // dove due vie del ripiano si toccano la quota è una sola (niente scalino nel terreno fra l'una e l'altra)
+      T2.forEach(function(v,j){ C[j].t=v; }); }
+    var D=R.D, G=C.filter(function(c){ return c.g>.001; });
+    var pressoFiume=R.fiume||RM.distFiume((R.x0+R.x1)/2,(R.z0+R.z1)/2)<Math.hypot(R.x1-R.x0,R.z1-R.z0)/2+D+14;      // il ripiano non scende nell'acqua: la distanza dal fiume si chiede solo se il fiume è vicino
+    var CS=D+.5, GR={}; C.forEach(function(c){ var k=(Math.floor(c.x/CS)+1000)*4096+Math.floor(c.z/CS)+1000; (GR[k]||(GR[k]=[])).push(c); });      // i campioni in celle larghe D+5 m: il più vicino entro D sta nelle nove celle attorno (oltre D il ripiano non conta)
+    function vicino(x,z){ var m=1e9, b=null, cx=Math.floor(x/CS), cz=Math.floor(z/CS), i2, j2, j;
+      for(i2=-1;i2<=1;i2++) for(j2=-1;j2<=1;j2++){ var L2=GR[(cx+i2+1000)*4096+cz+j2+1000]; if(!L2) continue; for(j=0;j<L2.length;j++){ var d=(x-L2[j].x)*(x-L2[j].x)+(z-L2[j].z)*(z-L2[j].z); if(d<m){ m=d; b=L2[j]; } } }
+      return b; }
+    function peso(x,z){ var c=vicino(x,z); if(!c||c.g<=0) return [0,0]; var o=Math.abs(-(x-c.x)*c.uz+(z-c.z)*c.ux), sl=(x-c.x)*c.ux+(z-c.z)*c.uz;
+      var dd=Math.hypot(o,Math.max(0,Math.abs(sl)-.26)), wg=c.g*(1-RM.sfuma(c.w+.02,D,dd)); if(wg>0 && pressoFiume) wg*=RM.sfuma(5.6,6.05,RM.distFiume(x,z)); return [wg,c.t,dd-c.w]; }
+    /* i triangoli della maglia grande con un punto a meno di D dalla via dove il ripiano conta */
+    function vicinoA(xs,zs,soglia){ for(var q=0;q<G.length;q++){ var g0=G[q], px=g0.x, pz=g0.z;      // un campione a meno di soglia dal triangolo (dentro, o dai tre lati)
+        var d0=(xs[1]-xs[0])*(pz-zs[0])-(zs[1]-zs[0])*(px-xs[0]), d1=(xs[2]-xs[1])*(pz-zs[1])-(zs[2]-zs[1])*(px-xs[1]), d2=(xs[0]-xs[2])*(pz-zs[2])-(zs[0]-zs[2])*(px-xs[2]);
+        if((d0>=0&&d1>=0&&d2>=0)||(d0<=0&&d1<=0&&d2<=0)) return true;
+        for(var e=0;e<3;e++){ var ax=xs[e], az=zs[e], bx=xs[(e+1)%3], bz=zs[(e+1)%3], dx=bx-ax, dz=bz-az, l2=dx*dx+dz*dz||1e-12, tt=Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l2)); if(Math.hypot(ax+dx*tt-px,az+dz*tt-pz)<soglia) return true; } }
+      return false; }
+    for(var t=0;t<NT;t++){ if(BB[t*4+1]<R.x0-D-6||BB[t*4]>R.x1+D+6||BB[t*4+3]<R.z0-D-6||BB[t*4+2]>R.z1+D+6) continue;
+      var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
+      if(vicinoA(xs,zs,D+.05)) SCELTI[t]=1; }
+    /* lo stesso numero di passi per tutti i triangoli (due triangoli vicini campionano il lato comune negli stessi punti: nessuna fessura), un passo ogni 50 cm
+       o meno fitto, al più PASSI_RIPIANO per lato (il peso: triangoli entro l'1% della scena) */
+    var latoMax=0, nS=0; for(t in SCELTI){ nS++; var t3=+t*3; for(var e2=0;e2<3;e2++){ var pa=IX[t3+e2], pb=IX[t3+(e2+1)%3]; latoMax=Math.max(latoMax,Math.hypot(P.getX(pa)-P.getX(pb),P.getZ(pa)-P.getZ(pb))); } }
+    var N2=Math.max(2,Math.min(Math.ceil(latoMax/.4),R.passi||PASSI_RIPIANO));
+    for(t in SCELTI){ t=+t; if(PATCH[t]) continue; var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
+      /* i tre lati: sul bordo dell'insieme dei triangoli sostituiti la quota resta quella della maglia grande (i vicini: PlaneGeometry, celle (a,b,d) e (b,c,d)) */
+      var vicini=(t&1)?[t-1,t+2*SG-1,t+1]:[t-2*SG+1,t-1,t+1], fermo=vicini.map(function(q3){ return !SCELTI[q3]; });      // lati u=0, v=0, u+v=1
+      /* la maglia fine del triangolo: griglia baricentrica */
+      var n2=N2, H=new Float32Array((n2+1)*(n2+2)/2), base=pos.length/3, id=function(a2,b2){ return a2*(n2+1)-a2*(a2-1)/2+b2; };
+      var yA=P.getY(A), yB=P.getY(B), yC=P.getY(Cc);
+      for(var a2=0;a2<=n2;a2++) for(var b2=0;b2<=n2-a2;b2++){ var u=a2/n2, v=b2/n2, r0=1-u-v, x=r0*xs[0]+u*xs[1]+v*xs[2], z=r0*zs[0]+u*zs[1]+v*zs[2], yc=r0*yA+u*yB+v*yC;
+        var bordo=(a2===0&&fermo[0])||(b2===0&&fermo[1])||(a2+b2===n2&&fermo[2]), pw=bordo?[0,0]:peso(x,z), y=yc+pw[0]*(pw[1]-yc);
+        if(R.fiume && pw[0]>0 && pw[2]>.5 && y<yc) y=Math.max(y,Math.min(yc,RM.h(x,z)-.04));      // sotto l'Aventino, oltre 5 m dall'orlo, il taglio nel colle non scende sotto RM.h: le case sopra la via (posate su RM.h) restano col piede a terra
+        H[id(a2,b2)]=y;
+        pos.push(x,y,z); uv.push(x/42,z/42);
+        col.push(r0*Co.getX(A)+u*Co.getX(B)+v*Co.getX(Cc), r0*Co.getY(A)+u*Co.getY(B)+v*Co.getY(Cc), r0*Co.getZ(A)+u*Co.getZ(B)+v*Co.getZ(Cc));
+        urb.push(r0*Ur.getX(A)+u*Ur.getX(B)+v*Ur.getX(Cc), r0*Ur.getY(A)+u*Ur.getY(B)+v*Ur.getY(Cc));
+        nor.push(r0*No.getX(A)+u*No.getX(B)+v*No.getX(Cc), r0*No.getY(A)+u*No.getY(B)+v*No.getY(Cc), r0*No.getZ(A)+u*No.getZ(B)+v*No.getZ(Cc), pw[0]); }
+      var su=((xs[1]-xs[0])*(zs[2]-zs[0])-(zs[1]-zs[0])*(xs[2]-xs[0]))<0;      // il verso della faccia: in su, come la maglia grande
+      for(a2=0;a2<n2;a2++) for(b2=0;b2<n2-a2;b2++){ var p00=base+id(a2,b2), p10=base+id(a2+1,b2), p01=base+id(a2,b2+1);
+        if(su) idx.push(p00,p10,p01); else idx.push(p00,p01,p10);
+        if(a2+b2<n2-1){ var p11=base+id(a2+1,b2+1); if(su) idx.push(p10,p11,p01); else idx.push(p10,p01,p11); } }
+      PATCH[t]={xs:xs, zs:zs, n:n2, H:H, id:id}; quanti++; } });
+  if(!quanti) return;
+  /* le normali: dove il ripiano conta, dalla quota della maglia fine (differenze sui vicini); altrove quelle della maglia grande, interpolate (nessuno scalino di luce sul bordo) */
+  var NP=pos.length/3, NN=new Float32Array(NP*3), Fa=new Float32Array(NP*3), j3;
+  for(j3=0;j3<idx.length;j3+=3){ var i0=idx[j3], i1=idx[j3+1], i2=idx[j3+2], ux2=pos[i1*3]-pos[i0*3], uy2=pos[i1*3+1]-pos[i0*3+1], uz2=pos[i1*3+2]-pos[i0*3+2], vx2=pos[i2*3]-pos[i0*3], vy2=pos[i2*3+1]-pos[i0*3+1], vz2=pos[i2*3+2]-pos[i0*3+2];
+    var fx=uy2*vz2-uz2*vy2, fy=uz2*vx2-ux2*vz2, fz=ux2*vy2-uy2*vx2; [i0,i1,i2].forEach(function(q2){ Fa[q2*3]+=fx; Fa[q2*3+1]+=fy; Fa[q2*3+2]+=fz; }); }
+  (function(){ var S2={}, k2, q4;      // i punti sul lato fra due triangoli sostituiti sono doppi (uno per triangolo): la normale è la somma di tutte e due, se no il lato si vede come una riga
+    for(q4=0;q4<NP;q4++){ k2=Math.round(pos[q4*3]*500)*4e6+Math.round(pos[q4*3+2]*500); var s2=S2[k2]||(S2[k2]=[0,0,0]); s2[0]+=Fa[q4*3]; s2[1]+=Fa[q4*3+1]; s2[2]+=Fa[q4*3+2]; }
+    for(q4=0;q4<NP;q4++){ k2=Math.round(pos[q4*3]*500)*4e6+Math.round(pos[q4*3+2]*500); Fa[q4*3]=S2[k2][0]; Fa[q4*3+1]=S2[k2][1]; Fa[q4*3+2]=S2[k2][2]; } })();
+  for(j3=0;j3<NP;j3++){ var wq=Math.min(1,nor[j3*4+3]*4), fl=Math.hypot(Fa[j3*3],Fa[j3*3+1],Fa[j3*3+2])||1, nl=Math.hypot(nor[j3*4],nor[j3*4+1],nor[j3*4+2])||1;
+    var mx=nor[j3*4]/nl*(1-wq)+Fa[j3*3]/fl*wq, my=nor[j3*4+1]/nl*(1-wq)+Fa[j3*3+1]/fl*wq, mz=nor[j3*4+2]/nl*(1-wq)+Fa[j3*3+2]/fl*wq, ml=Math.hypot(mx,my,mz)||1; NN[j3*3]=mx/ml; NN[j3*3+1]=my/ml; NN[j3*3+2]=mz/ml; }
+  /* la maglia grande senza i triangoli sostituiti */
+  var nuovo=[]; for(var t2=0;t2<IX.length/3;t2++) if(!PATCH[t2]) nuovo.push(IX[t2*3],IX[t2*3+1],IX[t2*3+2]); geo.setIndex(nuovo);
+  var G2=new THREE.BufferGeometry(); G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G2.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); G2.setAttribute('urb',new THREE.Float32BufferAttribute(urb,2));
+  G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G2.setAttribute('normal',new THREE.Float32BufferAttribute(NN,3)); G2.setIndex(idx);
+  var M=new THREE.Mesh(G2,RM.suolo.material); M.receiveShadow=true; M.renderOrder=.5; M.userData.gruppo='suolo'; scene.add(M);
+  RM.ripiani={maglia:M, triangoli:quanti, fini:idx.length/3, sostituiti:PATCH, ms:Math.round(performance.now()-t0r)};
+  /* la quota del terreno disegnato: nei triangoli sostituiti, quella della maglia fine (lo stesso spigolo della griglia baricentrica) */
+  RM.hSuolo=function(x,z){ var T=PATCH[RM.suoloTri(x,z)]; if(!T) return hPrima(x,z);
+    var xs=T.xs, zs=T.zs, de=(xs[1]-xs[0])*(zs[2]-zs[0])-(xs[2]-xs[0])*(zs[1]-zs[0]); if(Math.abs(de)<1e-12) return hPrima(x,z);
+    var u=((x-xs[0])*(zs[2]-zs[0])-(xs[2]-xs[0])*(z-zs[0]))/de, v=((xs[1]-xs[0])*(z-zs[0])-(x-xs[0])*(zs[1]-zs[0]))/de, n=T.n, H=T.H, id=T.id;
+    u=Math.max(0,Math.min(1,u)); v=Math.max(0,Math.min(1-u,v)); var a=Math.min(n-1,Math.floor(u*n)), b=Math.min(n-1-a,Math.floor(v*n)), fu=u*n-a, fv=v*n-b;
+    if(a+b>=n-1 || fu+fv<=1) return H[id(a,b)]+fu*(H[id(a+1,b)]-H[id(a,b)])+fv*(H[id(a,b+1)]-H[id(a,b)]);
+    return H[id(a+1,b+1)]+(1-fu)*(H[id(a,b+1)]-H[id(a+1,b+1)])+(1-fv)*(H[id(a+1,b)]-H[id(a+1,b+1)]); };
+}
 /* Strade e incroci (3 dicembre 2026; l'utente, con le catture: «Queste cose che senso hanno?», «Qui addirittura lampeggiano», le strade che a porta Settimiana «si espandono e
    chiudono»; controllo a tappeto in src/design/audit-citta-3dic.md, classi 2 e 5). Prima ogni via era un nastro intero col suo marciapiede: agli incroci due nastri stavano alla
    stessa quota (stesso materiale: lampeggiavano) e il marciapiede dell'una attraversava la carreggiata dell'altra.
@@ -1011,10 +1135,10 @@ function stradeIncroci(fitta,tenuta,materiale){
     return [Math.hypot(a.x+dx*t-x,a.z+dz*t-z), a.w+(b.w-a.w)*t]; }
   /* dentro il nastro di una via che precede iv: negativo dentro (l'orlo è a zero) */
   function dentroSup(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=1e9, q, r; for(q=0;q<L.length;q+=2){ if(!sopra(L[q],iv) || V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); m=Math.min(m,r[0]-r[1]); } return m; }
-  /* vicino all'orlo di una via che la precede la via scende di 4 cm per ognuna (sfumando in 6 m): dove il taglio, fatto a sezioni, lascia un'unghia sopra l'altra via, le due facce
+  /* vicino all'orlo di una via che la precede la via scende di 6 cm per ognuna (sfumando in 6 m): dove il taglio, fatto a sezioni, lascia un'unghia sopra l'altra via, le due facce
      non stanno alla stessa quota e si vede sempre quella che precede */
   function cala(x,z,iv){ var L=G[cella(x,z)]||VUOTO, D={}, q, r, s=0, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(!sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); D[jv]=Math.min(D[jv]===undefined?1e9:D[jv],r[0]-r[1]); }
-    for(jv in D) s+=.004*(1-RM.sfuma(.3,.9,D[jv])); return s; }
+    for(jv in D) s+=.006*(1-RM.sfuma(.3,.9,D[jv])); return s; }      // 6 cm dal 4 dicembre 2026, sera (prima 4: sui ripiani due vie che si toccano stanno sullo stesso piano e 4 cm non bastavano: facce a 2 mm all'arco di Tito)
   /* la quota dei due orli di una sezione (4 dicembre 2026): di norma il terreno sotto ciascuno; dove il terreno fra i due orli sta sopra la retta che li unisce (un dosso, una terrazza,
      la riva che scende nel letto) la sezione sta sulla retta più bassa che resta sopra il terreno in cinque punti di traverso (la tangente al dosso che passa sopra il mezzo della via) */
   function alzaSez(A,B){ var H=[], k, a, b, s0, s1, m, best=null;
@@ -1025,6 +1149,19 @@ function stradeIncroci(fitta,tenuta,materiale){
       var ok=true; for(k=0;k<5&&ok;k++) if(H[k]>H[a]+m*(k/4-s0)+1e-5) ok=false;
       if(ok){ var c=H[a]+m*(.5-s0); if(best===null||c<best[2]) best=[H[a]-m*s0,H[a]+m*(1-s0),c]; } }
     return best?[best[0],best[1]]:[H[0],H[4]]; }
+  /* la quota continua lungo la via (4 dicembre 2026, sera; l'utente: «una strada che viene interrata ogni tanto», e dopo il primo lancio la sessione principale ha trovato gradini
+     fino a 6,5 m fra due sezioni vicine): una sezione sollevata da alzaSez sopra un dosso e la sezione accanto posata sul terreno facevano un gradino. Ora, orlo per orlo, il
+     sollevamento sopra il terreno (mai negativo) passa alle sezioni vicine calando del 20% della distanza (2 m ogni 10 m), avanti e indietro: la via sale e scende in rampa
+     e resta sopra il terreno dove stava già sopra (si alza soltanto). Restituisce le quote dei due orli e le quote di alzaSez di prima, sezione per sezione del pezzo. */
+  var CALO_ALZA=.2;
+  function alzaPezzo(Z,a,b){ var n=b-a+1, yl=[], yr=[], y0l=[], y0r=[], tl=[], tr=[], d=[0], q, j;
+    for(q=a;q<=b;q++){ var yy=alzaSez(Z[q].L,Z[q].R); y0l.push(yy[0]); y0r.push(yy[1]); tl.push(hq(Z[q].L[0],Z[q].L[1])); tr.push(hq(Z[q].R[0],Z[q].R[1]));
+      if(q>a) d.push(Math.hypot(Z[q].x-Z[q-1].x,Z[q].z-Z[q-1].z)); }
+    function passa(y,t,o){ var s=[]; for(j=0;j<n;j++) s.push(Math.max(0,y[j]-t[j]));
+      for(j=1;j<n;j++) s[j]=Math.max(s[j],s[j-1]-CALO_ALZA*d[j]);
+      for(j=n-2;j>=0;j--) s[j]=Math.max(s[j],s[j+1]-CALO_ALZA*d[j+1]);
+      for(j=0;j<n;j++) o.push(Math.max(y[j],t[j]+s[j])); }
+    passa(y0l,tl,yl); passa(y0r,tr,yr); return [yl,yr,y0l,y0r]; }
   /* le carreggiate delle altre vie (per lo shader): distanza, negativa dentro */
   function campo(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=campoFor(x,z), q, r, jv, kk;
     for(q=0;q<L.length;q+=2){ jv=L[q]; kk=L[q+1]; if(jv===iv || V[jv].stub[kk]) continue;
@@ -1110,14 +1247,32 @@ function stradeIncroci(fitta,tenuta,materiale){
       if(capo && pezzi.length>1 && lung<1){ for(var kk3=0;kk3<=v.m;kk3++){ var uu=kk3/v.m; if(uu>=Z[pz.a].u-1e-9 && uu<=Z[pz.b].u+1e-9) v.stub[kk3]=1; } conti.punte++; return false; }
       return true; });
     nastri[iv]={Z:Z, pezzi:pezzi}; });
+  /* i capi sul nastro di un'altra via (4 dicembre 2026, notte): il capo di un pezzo che finisce sulla carreggiata di una via che lo precede prendeva la quota del terreno sotto di
+     sé, mentre l'altra via, alzata sopra un dosso, stava più in alto o più in basso (fino a 30 cm nel collaudo). Ora, per precedenza, ogni capo prende la quota del nastro su cui
+     finisce e la differenza si spegne verso l'interno del pezzo col 10% della distanza (1 m ogni 10 m), mai sotto il terreno disegnato */
+  function viaSotto(x,z,iv){ var L=G[cella(x,z)]||VUOTO, q, r, b=-1, bm=.15, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(jv===iv || !sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); if(r[0]-r[1]<bm){ bm=r[0]-r[1]; b=jv; } } return b; }
+  function quotaNastro(jv,x,z){ var N=nastri[jv], best=null, bd=2, q; if(!N) return null;
+    N.pezzi.forEach(function(pz){ if(!pz.YP) return; for(q=pz.a;q<pz.b;q++){ var A=N.Z[q], B=N.Z[q+1], dx=B.x-A.x, dz=B.z-A.z, l2=dx*dx+dz*dz||1e-12, t=Math.max(0,Math.min(1,((x-A.x)*dx+(z-A.z)*dz)/l2)), d=Math.hypot(A.x+dx*t-x,A.z+dz*t-z); if(d<bd){ bd=d; best=[pz,q,t]; } } });
+    if(!best) return null; var pz=best[0], j=best[1]-pz.a, A2=N.Z[best[1]], B2=N.Z[best[1]+1];
+    function tr(S){ var rx=S.R[0]-S.L[0], rz=S.R[1]-S.L[1], l2=rx*rx+rz*rz||1e-12; return Math.max(0,Math.min(1,((x-S.L[0])*rx+(z-S.L[1])*rz)/l2)); }
+    var sA=tr(A2), sB=tr(B2), yA=pz.YP[0][j]+(pz.YP[1][j]-pz.YP[0][j])*sA, yB=pz.YP[0][j+1]+(pz.YP[1][j+1]-pz.YP[0][j+1])*sB; return yA+(yB-yA)*best[2]; }
+  var CALO_CAPO=.1;
+  ordine.forEach(function(iv){ var Nz=nastri[iv]; Nz.pezzi.forEach(function(pz){ var YP=alzaPezzo(Nz.Z,pz.a,pz.b), n=pz.b-pz.a+1;
+    [[0,1],[n-1,-1]].forEach(function(cp){ var j0=cp[0], dir=cp[1], S=Nz.Z[pz.a+j0];
+      [0,1].forEach(function(lato){ var P=lato?S.R:S.L, jv=viaSotto(P[0],P[1],iv); if(jv<0) return; var yt=quotaNastro(jv,P[0],P[1]); if(yt==null) return;
+        var dd=yt-YP[lato][j0], s=0, j, Pj, f; if(Math.abs(dd)<.005 || Math.abs(dd)>3) return;
+        for(j=j0;j>=0&&j<n;j+=dir){ if(j!==j0) s+=Math.hypot(Nz.Z[pz.a+j].x-Nz.Z[pz.a+j-dir].x,Nz.Z[pz.a+j].z-Nz.Z[pz.a+j-dir].z); f=1-s*CALO_CAPO/Math.abs(dd); if(f<=0) break;
+          Pj=lato?Nz.Z[pz.a+j].R:Nz.Z[pz.a+j].L; YP[lato][j]=Math.max(hq(Pj[0],Pj[1]),YP[lato][j]+dd*f); } }); });
+    pz.YP=YP; }); });
   /* la geometria */
   var meshes=[];
   for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], alt=[], tpo=[], ten=tenuta(i);
-    Nz.pezzi.forEach(function(pz){ for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z), yy=alzaSez(z.L,z.R);
+    Nz.pezzi.forEach(function(pz){ var YP=pz.YP;
+      for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z), yy=[YP[0][q-pz.a],YP[1][q-pz.a]], dyL=yy[0]-YP[2][q-pz.a], dyR=yy[1]-YP[3][q-pz.a];
         pos.push(z.L[0],yy[0]+.1-cala(z.L[0],z.L[1],i),z.L[1], z.R[0],yy[1]+.1-cala(z.R[0],z.R[1],i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
         var w2=z.nx==null?z.w:largaIn(W[i],z.x,z.z,true), intera=Math.abs(Math.hypot(z.L[0]-z.x,z.L[1]-z.z)-z.w)<1e-4 && Math.abs(Math.hypot(z.R[0]-z.x,z.R[1]-z.z)-z.w)<1e-4;      // la posizione larga solo dove l'orlo non è tagliato da un'altra via
         if(intera && w2-z.w>1e-5){ var L2=[z.x+z.nx*w2,z.z+z.nz*w2], R2=[z.x-z.nx*w2,z.z-z.nz*w2], y2=alzaSez(L2,R2), tq=tempoIn(z.x,z.z);
-          alt.push(L2[0],y2[0]+.1-cala(L2[0],L2[1],i),L2[1], R2[0],y2[1]+.1-cala(R2[0],R2[1],i),R2[1]); tpo.push(tq[0],tq[1],tq[0],tq[1]); conti.larghe=(conti.larghe||0)+1; }
+          alt.push(L2[0],y2[0]+dyL+.1-cala(L2[0],L2[1],i),L2[1], R2[0],y2[1]+dyR+.1-cala(R2[0],R2[1],i),R2[1]); tpo.push(tq[0],tq[1],tq[0],tq[1]); conti.larghe=(conti.larghe||0)+1; }
         else { alt.push(pos[pos.length-6],pos[pos.length-5],pos[pos.length-4],pos[pos.length-3],pos[pos.length-2],pos[pos.length-1]); tpo.push(-1e5,1e5,-1e5,1e5); }
         if(q<pz.b) idx.push(b0,b0+2,b0+1, b0+1,b0+2,b0+3); conti.sezioni++; } });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
@@ -1142,7 +1297,7 @@ RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=R
   return best; };
 RM.posa=function(){
   if(RM.suolo) return;
-  posaSuolo(); rivaMilvio();
+  posaSuolo(); rivaMilvio(); ripianiVie();
   /* Le strade si disegnano sul loro tracciato (24 novembre 2026). La curva che le liscia, dove un tratto corto confina con uno lungo, sbordava dalla linea dei dati fino a 38 m e faceva
      cappi: ma porte, case e passanti si calcolano sulla linea, e così la strada passava accanto all'arco di Gallieno invece che sotto. Con un punto ogni 30 m lo scarto resta sotto i 3. */
   function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); for(j=1;j<=n;j++) o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); } return o; }

@@ -45,7 +45,7 @@ function prepara(){ SEC={}; TRI=[]; ACQ={}; ACQT=[]; RM.scene.updateMatrixWorld(
       if(vic && ten && ten.getX(a)<-1.5 && ANNO>=-ten.getX(a)) continue;      // vicolo sotto un monumento già costruito: lo shader lo scarta
       var tr={ax:A.x,ay:A.y,az:A.z,bx:B.x,by:B.y,bz:B.z,cx:C.x,cy:C.y,cz:C.z,o:lab,su:ny>0,mi:mi,vic:vic,ti:t,ogg:o,va:a};
       var j=TRI.length; TRI.push(tr); metti(SEC,j,x0,x1,z0,z1); } }
-  aggiungi(RM.suolo,'suolo',-1); if(RM.rivaMilvio&&RM.rivaMilvio.maglia) aggiungi(RM.rivaMilvio.maglia,'suolo',-1);
+  aggiungi(RM.suolo,'suolo',-1); if(RM.rivaMilvio&&RM.rivaMilvio.maglia) aggiungi(RM.rivaMilvio.maglia,'suolo',-1); if(RM.ripiani&&RM.ripiani.maglia) aggiungi(RM.ripiani.maglia,'suolo',-1);
   if(RM.magliaStrade) aggiungi(RM.magliaStrade,'strade',-1);
   MON.forEach(function(m){ if(!vis(m.g)) return; m.g.traverse(function(c){ if(!c.isMesh || c.isInstancedMesh || !vis(c)) return; var mm=Array.isArray(c.material)?c.material[0]:c.material; if(mm&&mm.transparent) return; aggiungi(c,'mon',m.i); }); });
   /* l'acqua del Tevere: la maglia col materiale del fiume (in pianta) */
@@ -176,7 +176,45 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
             if(Math.abs(a.t.ti-b.t.ti)<3 && !a.t.vic && !b.t.vic) continue;      // triangoli vicini dello stesso pezzo di nastro
             var tipo=(a.t.vic||b.t.vic)?'via/vicolo':'via/via'; if(a.t.vic&&b.t.vic) continue; caso(C12,x,z,tipo,Math.round((.003-(a.y-b.y))*U*1000)/10); break; } } } } }
   K['strade.stessaQuota']=chiudi(C12,2,true);
+  stradeForma(K);
 }
+/* La forma del nastro (4 dicembre 2026; l'utente: «una strada che viene interrata ogni tanto»; la correzione del primo lancio aveva tolto il terreno dalle vie inclinandole di traverso
+   e mettendo gradini, che il collaudo non vedeva). Si legge la maglia delle strade: sotto RM.nVertStrade i vertici stanno a coppie (2s orlo sinistro, 2s+1 orlo destro della
+   sezione s) e due sezioni vicine dello stesso nastro hanno i triangoli (2s, 2s+2, 2s+1). I vicoli (oltre RM.nVertStrade) sono esclusi: le loro soglie sono gradini voluti.
+   strade.inclinate: sezioni con pendenza di traverso oltre il 15% (orli larghi almeno 2 m: le sezioni tagliate a un incrocio sono più strette), in gruppi di 30 m.
+   strade.gradini: (a) fra due sezioni vicine dello stesso nastro (meno di 40 m) un orlo sale o scende più del 30% E più di 10 cm oltre quanto sale o scende il terreno disegnato
+   sotto di lui (una salita vera, che segue il pendio, non è un gradino); (b) il capo di un nastro (orli e mezzo) che sta più di 15 cm sopra o sotto il nastro di un'altra
+   via (o di un altro pezzo della stessa) nello stesso punto o 1,5 m oltre il capo. In gruppi di 30 m.
+   strade.sospese: orli più di 50 cm sopra la quota normale (il lastricato sta 1 m sopra il terreno disegnato: RM.posa), cioè col vuoto sotto. In gruppi di 30 m. */
+function stradeForma(K){ var g=RM.magliaStrade.geometry, P=g.attributes.position, I=g.index.array, nv=RM.nVertStrade, ns=nv>>1, s, t;
+  var X=function(v){ return P.getX(v); }, Y=function(v){ return P.getY(v); }, Z=function(v){ return P.getZ(v); };
+  var VIA={}; function via(x,z){ var k=Math.round(x)+','+Math.round(z); if(VIA[k]!=null) return VIA[k]; var b=-1, d=1e9; RM_TOPO.strade.forEach(function(l,i){ var q=dLinea(x,z,l); if(q<d){ d=q; b=i; } }); return VIA[k]=b; }
+  var dopo=new Int32Array(ns).fill(-1), prima=new Int32Array(ns).fill(-1);
+  for(t=0;t<I.length;t+=3){ var a=I[t]; if(a<nv && (a&1)===0 && I[t+1]===a+2 && I[t+2]===a+1 && a+3<nv){ dopo[a>>1]=(a>>1)+1; prima[(a>>1)+1]=a>>1; } }
+  var pezzo=new Int32Array(ns).fill(-1), np=0; for(s=0;s<ns;s++){ if(pezzo[s]>=0) continue; if(prima[s]>=0 && pezzo[prima[s]]>=0){ pezzo[s]=pezzo[prima[s]]; continue; } var q=s; while(q>=0 && pezzo[q]<0){ pezzo[q]=np; q=dopo[q]; } np++; }
+  /* inclinate e sospese */
+  var CI=classe('sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %'),
+      CS=classe('orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale');
+  for(s=0;s<ns;s++){ var l=2*s, r=l+1, wh=Math.hypot(X(l)-X(r),Z(l)-Z(r)); if(wh<.2) continue; var pe=Math.abs(Y(l)-Y(r))/wh, cx=(X(l)+X(r))/2, cz=(Z(l)+Z(r))/2;
+    if(pe>.15) caso(CI,cx,cz,'via '+via(cx,cz)+' inclinata di traverso',Math.round(pe*100));
+    [l,r].forEach(function(v){ var su=suoloA(X(v),Z(v)); if(su==null) return; var al=Y(v)-.1-su; if(al>.05) caso(CS,X(v),Z(v),'orlo della via '+via(X(v),Z(v))+' sospeso',Math.round(al*U*100)); }); }
+  K['strade.inclinate']=chiudi(CI,30); K['strade.sospese']=chiudi(CS,30);
+  /* gradini lungo il nastro */
+  var CG=classe('gradini delle vie: fra due sezioni vicine (meno di 40 m) un orlo sale o scende più del 30% e più di 10 cm oltre il terreno sotto di lui; o il capo di un nastro più di 15 cm sopra o sotto il nastro che lo continua o lo incrocia; in gruppi di 30 m; quanto = cm');
+  for(s=0;s<ns;s++){ if(dopo[s]<0) continue; [0,1].forEach(function(lato){ var v0=2*s+lato, v1=2*(s+1)+lato, d=Math.hypot(X(v1)-X(v0),Z(v1)-Z(v0)); if(d>4||d<1e-3) return;
+      var dy=Y(v1)-Y(v0), s0=suoloA(X(v0),Z(v0)), s1=suoloA(X(v1),Z(v1)), dt=(s0==null||s1==null)?0:s1-s0;
+      if(Math.abs(dy)/d>.3 && Math.abs(dy-dt)>.01) caso(CG,(X(v0)+X(v1))/2,(Z(v0)+Z(v1))/2,'gradino lungo la via '+via(X(v0),Z(v0)),Math.round(Math.abs(dy-dt)*U*100)); }); }
+  /* gradini fra due nastri: i triangoli delle vie in secchi di 1 unità, col loro pezzo */
+  var GT={}; for(t=0;t<I.length;t+=3){ var a2=I[t], b2=I[t+1], c2=I[t+2]; if(a2>=nv||b2>=nv||c2>=nv) continue; var x0=Math.floor(Math.min(X(a2),X(b2),X(c2))), x1=Math.floor(Math.max(X(a2),X(b2),X(c2))), z0=Math.floor(Math.min(Z(a2),Z(b2),Z(c2))), z1=Math.floor(Math.max(Z(a2),Z(b2),Z(c2)));
+    if(x1-x0>8||z1-z0>8) continue; for(var ix=x0;ix<=x1;ix++) for(var iz=z0;iz<=z1;iz++){ var h=ix*100000+iz; (GT[h]||(GT[h]=[])).push(t); } }
+  function quoteAltri(x,z,pz){ var L=GT[Math.floor(x)*100000+Math.floor(z)]||[], o=[]; L.forEach(function(t3){ var a3=I[t3]; if(pezzo[a3>>1]===pz) return;
+      var y=quotaTri({ax:X(a3),ay:Y(a3),az:Z(a3),bx:X(I[t3+1]),by:Y(I[t3+1]),bz:Z(I[t3+1]),cx:X(I[t3+2]),cy:Y(I[t3+2]),cz:Z(I[t3+2])},x,z,-.02); if(y!=null) o.push(y); }); return o; }
+  for(s=0;s<ns;s++){ var capo=(prima[s]<0)?1:(dopo[s]<0)?-1:0; if(!capo) continue; var nb=capo>0?dopo[s]:prima[s]; if(nb<0) continue;
+    var l3=2*s, r3=l3+1, mx=(X(l3)+X(r3))/2, mz=(Z(l3)+Z(r3))/2, nx=mx-(X(2*nb)+X(2*nb+1))/2, nz=mz-(Z(2*nb)+Z(2*nb+1))/2, nl=Math.hypot(nx,nz)||1, peg=0, px=0, pz2=0;
+    [[X(l3),Z(l3),Y(l3)],[X(r3),Z(r3),Y(r3)],[mx,mz,(Y(l3)+Y(r3))/2]].forEach(function(p){ [0,.15].forEach(function(o){ var x=p[0]+nx/nl*o, z=p[1]+nz/nl*o, q=quoteAltri(x,z,pezzo[s]); if(!q.length) return;
+        var m=q.reduce(function(a4,b4){ return Math.abs(b4-p[2])<Math.abs(a4-p[2])?b4:a4; }); if(Math.abs(m-p[2])>peg){ peg=Math.abs(m-p[2]); px=p[0]; pz2=p[1]; } }); });
+    if(peg>.015) caso(CG,px,pz2,'capo della via '+via(px,pz2)+' fuori quota sul nastro accanto',Math.round(peg*U*100)); }
+  K['strade.gradini']=chiudi(CG,30); }
 
 /* ================= PIANI ================= */
 function piani(K){ var C=classe('monumenti presenti con punti (griglia di 5 m) dove il suolo disegnato sta più di 2 cm sopra la superficie più alta del monumento; quanto = cm al punto peggiore'),

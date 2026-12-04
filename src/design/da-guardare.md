@@ -632,6 +632,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: un arco largo con la via che tocca ancora una pila; una pila che esce dal canale allo spigolo; il ramo che non tocca la piscina o i trofei; un muro pieno sospeso.
 - **Da sapere**: dopo porta Tiburtina il muro pieno è alto 18,7 m in un prato, perché il terreno del modello lì è troppo basso (riserva 482); a sud-est dell'arco di Dolabella e all'arco di Druso la via tocca ancora le pile (riserve 483 e 484: vanno corretti i tracciati delle vie); nell'800 i tratti crollati degli archi neroniani attorno a Santo Stefano Rotondo e al Laterano sono cambiati (riserva 486).
 
+## 66. La via sotto l'Aventino e il terreno delle vie (4 dicembre)
+
+- **Che cosa è stato fatto** (`js/base.js`): (1) dove una via corre di traverso su un pendio il terreno disegnato ha un ripiano per lei: sotto l'Aventino la via Ostiense corre piana fra il colle e il fiume, tagliata nel colle (Platner e Ashby: la via «kept under the north-west and south-west sides of the Aventine»; larghezza, quota e fianchi sono schema, detto nel piede); ripiani anche al clivo Capitolino, alla salita dell'arco di Tito, sul Celio (via 20), sulla riva destra verso il Vaticano (via 11) e presso il Ludus Magnus. `RM.h` non cambia. (2) La quota della via è continua: dove una sezione deve stare sopra un dosso, le vicine salgono in rampa. (3) Il capo di una via prende la quota della via su cui finisce.
+- **I numeri** (collaudo, uguali nei sei anni; prima il commit e35dd73, poi il commit di stamattina, poi ora): vie inclinate di traverso 111, 131, 66; gradini lungo la via 12, 44, 17; orli sospesi 0, 56, 35; terreno sopra la via 194, 3, 0; acqua 82, 0, 0; facce alla stessa quota 11, 7, 4. Nessuna classe peggiorata; case 2.407; disegni +1, triangoli da +0,3 a +0,6%, programmi uguali; costruzione circa +120 ms; tempi al gradino «telefono» entro il rumore.
+- **Dove guardare**: la via sotto l'Aventino da vicino, dal fiume e dal colle (235 e 800); il clivo Capitolino presso Saturno; l'incrocio sotto l'arco di Tito; la piena del 589 e del 791 sotto l'Aventino. Foglio `src/prove/aventino-4dic/foglio.png`.
+- **Che cosa sarebbe un difetto**: una via che pende di traverso o fa un gradino; terra sopra il lastricato; un orlo della via in aria; una casa della riva sospesa.
+- **Da sapere**: il taglio nel colle è una scarpata chiara con righe scure a celle (riserva 493); l'ultimo tratto del clivo Capitolino è molto più ripido del vero (1:8 secondo la fonte) e lì il nastro sta fino a 2 m sopra il terreno (491); i gradini restano 17, più dei 12 di prima (490).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

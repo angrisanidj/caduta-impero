@@ -2243,3 +2243,34 @@ La forma della pila sullo spigolo, dei muri pieni alle testate e del castello de
 ### Fonti non lette
 
 - Le tavole di Lanciani (Forma Urbis) per porta Maggiore e il Celio; la pianta degli scavi di piazza Galeria.
+
+## La via sotto l'Aventino e il terreno delle vie (4 dicembre 2026)
+
+Richiesta: dopo il lavoro delle strade del 4 dicembre la via Ostiense sotto l'Aventino restava inclinata di traverso e a gradini, perché il terreno del modello sale dal fiume al colle senza un ripiano; il clivo Capitolino aveva uno strappo fra le vie 14 e 41.
+
+### Fonti lette (Platner e Ashby, 1929, su penelope.uchicago.edu)
+
+- *Via Ostiensis*: la strada da porta Trigemina, «which is probably the original via Ostiensis, kept under the north-west and south-west sides of the Aventine»; un pezzo del suo lastricato fu trovato nel 1824 nel fossato del cimitero protestante.
+- *Porta Trigemina*: porta delle mura serviane «between the Aventine and the Tiber»; il posto esatto è discusso (sotto Santa Sabina; 40 m a sud di Santa Maria in Cosmedin, dove nel 1886 si trovò un arco di tufo largo 3,30 m sopra una via lastricata; all'angolo nord dell'Aventino, presso Sant'Anna dei Calzettari, che Platner dice la più probabile).
+- *Emporium*: porti e magazzini «extended along the left bank of the river for a kilometre south from the porta Trigemina», con scale e rampe lastricate verso l'acqua.
+- *Clivus Capitolinus*: comincia presso l'arco di Tiberio all'angolo della basilica Giulia, gira attorno alla fronte nord e al lato ovest del tempio di Saturno, con una svolta stretta all'angolo del portico degli Dei Consenti, e sale all'Asylum «with an average gradient of 1:8» (12,5%); in basso restano tratti del lastricato.
+- Non raggiunte (404 con tre varianti del nome): *Salinae*, *Clivus Publicius*.
+
+### Che cosa dicono e che cosa no
+
+La via correva sotto il colle, fra il colle e la riva occupata da porti e magazzini: un piano fra colle e fiume c'era. Nessuna delle voci dice quanto fosse larga la fascia piana, a che quota stesse sul fiume né come fossero i fianchi verso il colle (muri, terrapieni, scarpate). Il clivo Capitolino saliva in media del 12,5%: nel modello, col rilievo accentuato 1,8 volte e il tracciato di prima, l'ultimo tratto verso Giove sale fino al 60-90%.
+
+### Che cosa è stato fatto (`js/base.js`)
+
+- **Ripiani nel terreno disegnato** (`RIPIANI`, `ripianiVie()` in `RM.posa`, dopo `rivaMilvio` e prima dei nastri): dove una via corre di traverso su un pendio, i triangoli del suolo attorno alla via si dividono in triangoli piccoli (17.009 in tutto) e la quota si porta a quella della via, sfumando fino a 15-30 m dall'orlo. `RM.h` non cambia: cambia solo `RM.hSuolo`, il terreno come è disegnato. Sotto l'Aventino (via 2, fra x -800 e -280 m, z 400 e 1180 m) il ripiano sta poco sopra il lato del fiume (un quarto della salita fra la riva e il colle) ed è tagliato nel colle; oltre 5 m dall'orlo della via il terreno non scende mai sotto `RM.h` meno 40 cm, perché le case posate su `RM.h` accanto alla via non restino col piede in aria. Gli altri ripiani: via 11 sulla riva destra a nord di Trastevere, verso il Vaticano, tre tratti della via 20 sul Celio, la salita all'arco di Tito (vie 19 e 38, col tratto della 14), la via 5 presso il Ludus Magnus, il clivo Capitolino (vie 14 e 41, con una pendenza massima lungo il cammino del 60%).
+- **Quota continua lungo la via** (`alzaPezzo` in `stradeIncroci`): dove una sezione deve stare sopra un dosso, il sollevamento passa alle sezioni vicine calando del 20% della distanza, avanti e indietro: niente gradini fra una sezione alzata e una posata.
+- **Capi sul nastro di un'altra via**: il capo di un pezzo che finisce sulla carreggiata di una via che lo precede prende la quota di quel nastro, e la differenza si spegne verso l'interno del pezzo (10% della distanza).
+- **Due vie che si toccano** scendono di 6 cm invece di 4 vicino all'orlo dell'altra (`cala`): sui ripiani due vie stanno sullo stesso piano.
+
+### Schema
+
+Larghezza, quota e fianchi di ogni ripiano; il taglio nel colle sotto l'Aventino (una scarpata di terra: nessuna fonte letta dice se ci fosse un muro); la quota del ripiano sul fiume; il punto di porta Trigemina (non disegnata: il tracciato serviano lì non è nel modello).
+
+### Fonti non lette
+
+- La voce *Murus Servii Tullii* e Merlin, *L'Aventin dans l'antiquité*, per il tracciato delle mura e la porta; le relazioni degli scavi dell'Emporio (BC 1886-1888); le voci *Salinae* e *Clivus Publicius* (non raggiunte).

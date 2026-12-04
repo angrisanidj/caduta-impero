@@ -31,6 +31,11 @@ Uno strumento che conta i difetti della città in 3D per classe, negli anni 235,
 | strade.svincoli | 11 | 11 | 11 | 11 | 11 | 11 |
 | strade.angoli | 17 | 17 | 17 | 17 | 17 | 17 |
 | strade.stessaQuota | 11 | 11 | 11 | 11 | 11 | 11 |
+| strade.inclinate (dal 4 dicembre, sera; non nella base) | 111 | 111 | 111 | 111 | 111 | 111 |
+| strade.gradini (idem) | 12 | 12 | 12 | 12 | 12 | 12 |
+| strade.sospese (idem) | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Le tre classi della forma del nastro (aggiunte il 4 dicembre 2026, sera, in `stradeForma` di `src/collaudo/collaudo.js`; i valori qui sopra sono del commit e35dd73, misurati dopo con il collaudo nuovo): **strade.inclinate**, sezioni con pendenza di traverso oltre il 15% (orli a più di 2 m); **strade.gradini**, (a) fra due sezioni vicine dello stesso nastro (meno di 40 m) un orlo che sale o scende più del 30% e più di 10 cm oltre il terreno disegnato sotto di lui, (b) il capo di un nastro più di 15 cm sopra o sotto il nastro di un'altra via (o di un altro pezzo) nello stesso punto o 1,5 m oltre; **strade.sospese**, orli più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato). Tutte in gruppi di 30 m. Nel commit 8320a11: 131, 44, 56. Dopo il lavoro «La via sotto l'Aventino e il terreno delle vie» (4 dicembre, sera): 66, 17, 35, uguali nei sei anni. Le vie a meno di 2 m di larghezza (sezioni tagliate a un incrocio) e i vicoli non contano.
 | piani.suoloSopra | 16 | 15 | 16 | 15 | 16 | 16 |
 | piani.fermiScoperti | 2 | 2 | 3 | 3 | 3 | 3 |
 | acquedotti.capi | 6 | 6 | 7 | 7 | 7 | 7 |
@@ -119,6 +124,7 @@ L'elenco completo, con coordinate, luogo, quanto e anni, sta in `src/collaudo/ca
 - **strade.doppie** e **strade.svincoli**: nodo dell'Alta Semita; 13/20 al Laterano; 4/15 presso le terme di Tito; 7/32 all'arco di Graziano; 16/39 e 19/38 sul Palatino e all'arco di Tito; 14/41 al clivo Capitolino; 17/23 al Foro Olitorio (il gomito noto); falsi 0/18 (via Lata) e 0/36 (Clodia a ponte Milvio). Lavoro: rete delle vie.
 - **strade.angoli** (17): vie 11 (47 gradi presso l'isola, è la piega corretta il 4 dicembre: il nastro ora regge, la linea di mezzo no), 12 (63), 39 (78), 7 (81), 20, 0 (ponte Milvio), 37, 21, 14, 19, 22, 3, 30 (due), 40. Da guardare uno per uno: non tutti sono difetti.
 - **strade.stessaQuota** (11): sette via/vicolo (soglie dei vicoli) e un gruppo via/via all'arco di Valentiniano (-1030, -139). Lavoro: strade.
+- **strade.inclinate**, **strade.gradini**, **strade.sospese** (dopo il lavoro dell'Aventino, 4 dicembre sera: 66, 17, 35): i gradini rimasti sono le salite del clivo Capitolino e dell'arco di Tito, la via 30 e sette giunzioni testa a testa (riserva 490); gli orli sospesi stanno dove il nastro è alzato sopra un dosso o una sponda (riserva 492); le inclinate più forti nelle vie 11, 20 e 2 fuori dai ripiani. Lavoro: terreno delle vie.
 - **piani.suoloSopra** (15-16): Claudio, Auditorium di Mecenate, Domus Augustana, Ercole Vincitore (51 cm), circo Variano (19 punti a 42 cm: il rettangolo del 4 dicembre non basta a un capo), terme di Traiano (29 punti, 30 cm), Ara Pacis, terme di Tito, piramide Cestia (25 punti su 40, 24 cm), Meta Romuli, Crypta di Balbo, horti Spei Veteris, foro di Traiano, Castra, orologio di Augusto. Lavoro: rilievo e piani.
 - **piani.fermiScoperti**: horti Sallustiani (32%), Testaccio (48%), dal 410 un piano piccolo dei Castra (6%). Non so se sono difetti: da guardare.
 - **acquedotti**: capi e incroci a porta Prenestina e Tiburtina; pile sulle vie; altezze massime: linea 5 62 m, linea 0 44, linea 1 41, linea 6 37. La Traiana (linea a terra) non è controllata. Lavoro: difetti del 4 dicembre.
