@@ -433,7 +433,7 @@ function sanPietro(B){
   B.vano(xf,0,0,0,1,.5,1.05,true); [-1,1].forEach(function(k){ B.vano(xf,0,k*.8,0,1,.34,.85,true).vano(xf,0,k*2.2,0,1,.34,.8,true); });      // le cinque porte
   [1.75,2.55].forEach(function(y){ [-.75,0,.75].forEach(function(z){ B.vano(xf,y,z,0,1,.38,.55); }); });                // due file di tre finestre in facciata
   portico(B,5.28,6.2,8.39,0,0,1.1); B.scatola(5.28,1.45,.14,8.39,0,3.1,P.tufo);                                          // il quadriportico
-  B.cilindro(.36,.16,8.39,.1,0,P.acqua,null,10).colonne(8.11,-.28,8.67,-.28,2,.7,.04,.1).colonne(8.11,.28,8.67,.28,2,.7,.04,.1).scatola(.78,.08,.78,8.39,.8,0,P.bronzo).cono(.5,.28,8.39,.88,0,P.bronzo,4);      // la fontana sotto il baldacchino di bronzo
+  B.cilindro(.36,.16,8.39,.1,0,P.marmo,null,10).cilindro(.33,.006,8.39,.2595,0,P.acqua,null,10).colonne(8.11,-.28,8.67,-.28,2,.7,.04,.1).colonne(8.11,.28,8.67,.28,2,.7,.04,.1).scatola(.78,.08,.78,8.39,.8,0,P.bronzo).cono(.5,.28,8.39,.88,0,P.bronzo,4);      // la fontana sotto il baldacchino di bronzo
   B.scatola(.7,1.7,3.4,11.35,0,0,P.mattone).scatola(.8,.12,3.5,11.35,1.7,0,P.coppi); [-1,0,1].forEach(function(z){ B.vano(11.73,0,z,0,1,.5,1); });      // l'ingresso a tre fornici
   for(var g=0;g<3;g++) B.scatola(.3,.3-.1*g,5.4,11.87+.3*g,0,0,P.travertino);                                            // la gradinata
 }
@@ -2785,6 +2785,10 @@ var M=[
     luogo(B,152.14,-30.42,152.14,-30.42,.052,1.5,function(B){
       B.scatola(2.4,.5,3.4,0,0,0,P.mattone).scatola(1.2,1.5,1.5,0,.5,0,P.mattone).vano(-.61,.5,0,0,1,.7,1.1);
       [-.95,.95].forEach(function(z){ B.scatola(.3,.9,.5,0,.5,z,P.mattone).scatola(.22,.35,.3,0,1.4,z,P.statua); });   // i due trofei, ai lati
+      /* 4 dicembre 2026, la vasca davanti alla nicchia: Platner e Ashby, Nymphaeum (1): «In front, was a curved basin into which the water flowed from the building behind».
+         Qui l'orlo di una vasca a semicerchio, di 5 m di raggio, sul piano davanti alla nicchia; raggio, altezza, materiale e che stesse sul piano e non a terra sono uno schema.
+         L'acqua sta in «le mostre degli acquedotti», più sotto. L'orlo affonda di un centimetro nel piano: nessuna faccia alla stessa quota. */
+      for(var k=0;k<9;k++){ var a=-PI/2+PI*(k+.5)/9; B.scatola(.185,.075,.05,-.6-.5*Math.cos(a),.49,.5*Math.sin(a),P.travertino,a-PI/2); }
     });
  }},
  /* Tempio di Minerva Medica: aula decagona di mattoni, larga circa 24 m e alta 33, con nove nicchie oltre all'ingresso e dieci finestre ad arco sopra; la cupola cade in parte nel 1828
@@ -3827,6 +3831,7 @@ function statoUno(o,anno){
     '  float l=smoothstep(0.85,1.6,o);',
     '  vec3 col=vec3(0.33,0.54,0.6)*(0.9+0.07*o)+vec3(0.35,0.37,0.36)*l;',
     '  gl_FragColor=vec4(col*(1.0-0.7*uNotte),0.9*uForza); }'].join(NL)});
+  RM.matAcquaHorti={cascata:matCascata, specchio:matSpecchio, notte:uN};      // 4 dicembre 2026: le mostre degli acquedotti (qui sotto) ne fanno copie, con lo stesso programma
   ACQUE_HORTI.forEach(function(a){ var g, m;
     if(a.tipo==='cascata'){ g=new THREE.PlaneGeometry(a.w,a.h); m=new THREE.Mesh(g,matCascata); }
     else if(a.tipo==='specchio'){ g=new THREE.PlaneGeometry(a.w,a.d); m=new THREE.Mesh(g,matSpecchio); m.rotation.x=-Math.PI/2; }
@@ -3836,6 +3841,40 @@ function statoUno(o,anno){
   RM.moduli.push(function(anno){ var f=1-RM.sfuma(secca-.3,secca+.2,anno); uF.value=f; uN.value=RM.notte||0; gr.visible=f>.01; });
   RM.acqueHorti=gr;      // per le prove
   var cs=M.filter(function(o){ return o.id==='casasallustio'; })[0]; if(cs&&cs.g) RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:cs.g, id:'hortisallustiani'}]);      // la casa di Sallustio apre la scheda degli horti
+})();
+
+/* ---------- le mostre degli acquedotti (4 dicembre 2026) ----------
+   L'utente: «Sugli acquedotti funzionanti fai passare l'acqua?». Fonti lette quel giorno (frasi in coda a src/testi/topografia-fonti.md, «L'acqua negli acquedotti»): sulle arcate
+   il canale era coperto, «ut minime sol aquam tangat» (Vitruvio VIII 6, 1; Ashby 1935: la copertura serviva «to keep out the rain and to preserve the waters from the heat of the
+   sun»), quindi sulle arcate non si disegna acqua. Si vedeva dove usciva: nelle mostre e nelle vasche pubbliche (Frontinus 78: 39 «munera», 591 «lacus»; 103: nei castelli e nelle
+   fontane pubbliche l'acqua deve correre «sine intermissione diebus noctibusque»). Qui:
+   - trofei di Mario: Platner e Ashby, Nymphaeum (1), «In front, was a curved basin into which the water flowed from the building behind»: un velo d'acqua che scende nella nicchia
+     e lo specchio della vasca a semicerchio (l'orlo sta nella voce trofeimario). Fino al 537, poi la vasca è asciutta: il ramo dell'Aniene Nuovo non torna (js/mura.js, linea 6).
+   - la fontana dell'atrio di San Pietro: Liber Pontificalis, vita di Adriano I (Duchesne I, p. 503-504 e 510): l'acqua della Sabbatina, l'antica Traiana, «decurrebat … in atrio
+     ecclesiae beati Petri»; rotta da vent'anni, l'acqua «neque in atrio beati Petri neque infra civitatem decurrebat»; Adriano la rifà. Qui l'acqua che corre increspa la vasca,
+     che il modello disegnava già piena e ferma anche negli anni asciutti (com'era prima, scelta detta in scheda): corre fino al 537 e dal 776, come gli acquedotti del modello (prima del 756 la fonte la dice corrente, ma quali
+     acquedotti andassero fra il 538 e il 776 la pagina non lo dice: scelta).
+   Le vasche dei quartieri (i «lacus») stanno in js/vita.js. Stessi programmi delle acque degli horti (copie dei loro materiali) e l'orologio del Tevere, RM.tempoFiume, che sta
+   fermo con «meno animazioni». Forma, misura e velocità del velo e delle increspature sono uno schema. */
+(function(){
+  var H=RM.matAcquaHorti; if(!H) return;
+  function copia(m){ var c=m.clone(); c.uniforms.uTempo=RM.tempoFiume; c.uniforms.uNotte=H.notte; c.uniforms.uForza={value:1}; return c; }
+  var mon=function(id){ return M.filter(function(o){ return o.id===id; })[0]; }, voci=[];
+  var tr=mon('trofeimario');
+  if(tr&&tr.g){ var gT=new THREE.Group(); gT.position.set(0,piede(152.14,-30.42,1.5)-quota(152.14,-30.42)-.05,0); gT.rotation.y=.052; tr.g.add(gT);      // lo stesso riferimento di luogo() nella voce
+    var cT=copia(H.cascata), sT=copia(H.specchio);
+    var velo=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),cT); velo.rotation.y=-PI/2; velo.position.set(-.616,.745,0);      // davanti al vano della nicchia, dal piano della vasca a 4 m d'altezza
+    var vasca=new THREE.Mesh(new THREE.CircleGeometry(.48,24,PI/2,PI),sT); vasca.rotation.x=-PI/2; vasca.position.set(-.6,.535,0);
+    [velo,vasca].forEach(function(m){ m.renderOrder=3; gT.add(m); });
+    voci.push({g:gT, u:[cT.uniforms.uForza,sT.uniforms.uForza], su:function(a){ return 1-RM.sfuma(536.7,537.2,a); }});
+  }
+  var pt=mon('pietro');
+  if(pt&&pt.g){ var sP=copia(H.specchio), cerchio=new THREE.Mesh(new THREE.CircleGeometry(.345,20),sP);
+    cerchio.rotation.x=-PI/2; cerchio.position.set(8.39,.268,0); cerchio.renderOrder=3; pt.g.add(cerchio);      // sopra lo specchio fermo della vasca (a .2655 nella voce pietro: l'orlo è di marmo dal 4 dicembre 2026, prima tutta la vasca era color acqua)
+    voci.push({g:cerchio, u:[sP.uniforms.uForza], su:function(a){ return 1-RM.sfuma(536.7,537.2,a)+RM.sfuma(775.5,776.2,a); }});
+  }
+  RM.moduli.push(function(anno){ voci.forEach(function(v){ var f=Math.max(0,Math.min(1,v.su(anno))); v.u.forEach(function(u){ u.value=f; }); v.g.visible=f>.01; }); });
+  RM.acqueMostre=voci;      // per le prove
 })();
 
 /* ---------- travertini ai piedi del Colosseo ----------

@@ -2315,3 +2315,39 @@ Richiesta: chiudere lo strappo del clivo Capitolino con una rampa continua; togl
 ### Fonti non lette
 
 - Le sostruzioni del clivo Capitolino negli scavi (Lugli, Coarelli); come le insulae stavano sui pendii (Packer 1971).
+
+## L'acqua negli acquedotti (4 dicembre 2026)
+
+L'utente: «Sugli acquedotti funzionanti fai passare l'acqua?». Prima di disegnare si è cercato dove l'acqua si vedeva davvero.
+
+### Fonti lette
+
+- **Vitruvio, VIII 6, 1** (LacusCurtius, testo latino e traduzione di Gwilt, penelope.uchicago.edu, `Thayer/L/Roman/Texts/Vitruvius/8*.html` e `Thayer/E/…/Vitruvius/8*.html`): i canali in muratura vanno voltati «ut minime sol aquam tangat» («arched over at top, that the sun may strike on the water as little as possible»); arrivata alle mura l'acqua va in un «castellum» con tre condotte. **Il canale era coperto.**
+- **Ashby, *The Aqueducts of Ancient Rome* (1935)** (archive.org, `1935TheAqueductsOfAncientRomeThomasAshby`, capitolo sulla costruzione dei canali): «Above ground the covering was necessary to keep out the rain and to preserve the waters from the heat of the sun». Sul ramo della Marcia a porta Capena (il *rivus Herculaneus*, capitolo della Marcia): Frontino dice che finiva sopra porta Capena; Giovenale chiama la porta «madida» e lo scoliaste «arcus stillans»: «its terminal *castellum*, somewhat leaky, was situated over the gate».
+- **Giovenale, III 11** (thelatinlibrary.com, `juvenal/3.shtml`): «substitit ad veteres arcus madidamque Capenam».
+- **Marziale, III 47, 1** (thelatinlibrary.com, `martial/mart3.shtml`): «Capena grandi porta qua pluit gutta».
+- **Frontino, *De aquis*** (LacusCurtius, latino e traduzione di Bennett, penelope.uchicago.edu, `Thayer/L/Roman/Texts/Frontinus/De_Aquis/2*.html` e la pagina inglese corrispondente): 78, a Roma 39 mostre («munera», «ornamental fountains») e 591 vasche pubbliche («lacus», «water-basins»); 94, l'acqua «quae ex lacu humum accidit», cioè quella che trabocca dalla vasca e cade a terra, «eam nos caducam vocamus»; 103, nei castelli e nelle fontane pubbliche bisogna controllare «ut sine intermissione diebus noctibusque aqua fluat».
+- **Platner e Ashby, *Nymphaeum*** (penelope.uchicago.edu, `PLATOP*/Nymphaeum.html`; la pagina `Nymphaeum_Alexandri.html` non esiste, la voce sta lì): trofei di Mario, «In front, was a curved basin into which the water flowed from the building behind»; il «Nymphaeum Alexandri» dei Cataloghi «was probably a monumental fountain connected with the aqua Alexandrina» (Ashby 1935 dà invece il ramo all'Aniene Nuovo: già nel modello dal 1 dicembre).
+- **Platner e Ashby, *Lacus*** (`PLATOP*/Lacus.html`): le singole fontane nominate dalle fonti; nessuna con una posizione utile per il modello oltre a quelle già disegnate.
+- **Liber Pontificalis, vita di Adriano I** (Duchesne I, 1886, archive.org `duchesne01`, p. 503-504): la Sabbatina, rotta da vent'anni, era quella «per quam decurrebat aqua … in atrio ecclesiae beati Petri apostoli, simulque et in balneo iuxta eandem ecclesiam»; in quegli anni l'acqua «neque in atrio beati Petri neque infra civitatem decurrebat»; Adriano la rifà. Duchesne (introduzione) lega i vent'anni all'assedio del 756.
+
+Non trovato nei testi salvati, quindi non usato: che negli anni asciutti le fontane di San Pietro si riempissero coi carri (lo si era scritto a memoria in un primo commento, poi tolto).
+
+### Che cosa si disegna
+
+| fonte | che cosa si vede | dove nel modello | anni |
+|---|---|---|---|
+| Vitruvio VIII 6, 1; Ashby 1935 | niente: il canale sulle arcate è coperto | arcate di tutte le linee (`js/mura.js`) | sempre |
+| Platner e Ashby, *Nymphaeum* | un velo d'acqua che scende nella nicchia e la vasca curva davanti, increspata | trofei di Mario (`trofeimario`, orlo della vasca nella voce; acqua in «le mostre degli acquedotti», `js/monumenti.js`) | fino al 537; dopo la vasca è vuota (il ramo dell'Aniene Nuovo non torna) |
+| Liber Pontificalis, Adriano I | l'acqua corre e increspa la vasca della fontana dell'atrio | San Pietro (`pietro`, fontana sotto il baldacchino) | fino al 537 e dal 776; negli altri anni acqua ferma (com'era il modello: scelta, detta in scheda) |
+| Frontino 78, 94, 103 | nelle vasche dei quartieri l'acqua sta all'orlo, un getto chiaro scende dalla bocca e un velo bagnato e scuro trabocca dalla sponda fino a terra (fermi: con le increspature la compilazione dello shader saliva del 14%) | 193 vasche di `js/vita.js` (prima erano blocchi pieni e l'acqua restava chiusa dentro) | fino al 537; dal 776 solo accanto alle case abitate (regola già del modello); negli altri anni vasca vuota col fondo di terra |
+
+Forma, numero e misure (getto, cerchi, velo, raggio della vasca dei trofei, altezza dell'acqua) sono uno schema, detto nelle schede `acquedotti`, `trofeimario`, `pietro` e nel piede.
+
+### Lasciato fuori
+
+- **Porta Capena «madida»**: le fonti ci sono (Giovenale, Marziale, Ashby), ma il modello non ha porta Capena né il *rivus Herculaneus* sopra di essa: andrebbe disegnato prima l'arco del ramo.
+- **Castelli terminali** (Claudia e Aniene Nuovo alla piscina, Marcia-Tepula-Giulia alle terme di Diocleziano, Vergine presso Sant'Ignazio, Traiana sul Gianicolo): Vitruvio li descrive come serbatoi chiusi con le condotte; nessuna fonte letta dice che da fuori si vedesse acqua. Restano scatole chiuse.
+- **Arcate che gocciolano o con le colature di calcare**: l'unica fonte è porta Capena (sopra); per le altre linee nessuna.
+- **Le 39 mostre di Frontino** oltre ai trofei di Mario: nessuna fonte letta ne dà il posto (il Settizodio, che nel modello è un ninfeo fino al 537, non ha nelle fonti lette una descrizione dell'acqua).
+- **Laterano** (la Claudia «riporta l'acqua al Laterano» nel 776): il Liber Pontificalis parla del battistero e del bagno, che stanno dentro gli edifici.

@@ -672,6 +672,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: una casa che spunta dal terreno col solo tetto; una casa sospesa con il terreno sotto visibile; finestre tagliate a metà dal suolo; una fila di botteghe a mezza facciata vista da valle (c'è: riserva 520); muri lisci altissimi (le sostruzioni oltre i 9 m: riserva 519).
 - **Da sapere**: piani, botteghe, sostruzione e terrazzi sono uno schema (detto nel piede): le fonti lette (Vitruvio II 8, 17 e VI 8, 5-6) dicono perché le case erano alte e come si fanno i muri contro terra, non come si costruiva sui pendii. Le rovine sotto la base sono muri pieni (riserva 521); casette altomedievali allungate (522). Nulla su un telefono vero.
 
+## 71. L'acqua negli acquedotti (4 dicembre)
+
+- **Che cosa è stato fatto**: prima le fonti (in coda a `src/testi/topografia-fonti.md`, «L'acqua negli acquedotti»). Sulle arcate il canale era coperto «ut minime sol aquam tangat» (Vitruvio VIII 6, 1; Ashby 1935): lì l'acqua non si disegna. Si vede dove usciva: la vasca curva davanti ai trofei di Mario, con un velo d'acqua che scende nella nicchia (Platner e Ashby, *Nymphaeum*), fino al 537; la fontana dell'atrio di San Pietro, dove l'acqua corre e increspa la vasca fino al 537 e dal 776 (Liber Pontificalis, vita di Adriano I; negli altri anni acqua ferma, com'era); le 193 vasche dei quartieri, dove l'acqua corre giorno e notte e trabocca a terra (Frontino 103 e 94): getto dalla bocca e velo bagnato sulla sponda (fermi, senza increspature), fino al 537 e dal 776 solo accanto alle case abitate. Le vasche erano blocchi pieni con l'acqua chiusa dentro: ora sono cave, e negli anni asciutti si vede il fondo di terra.
+- **Dove guardare**: i trofei di Mario da 30-40 m nel 300 e nel 550; una vasca della Suburra o del Celio da vicino nel 300, nel 550 e nell'800 (accanto alle case abitate); la fontana sotto il baldacchino nell'atrio di San Pietro nel 400, nel 550 e nell'800. Foglio `src/prove/acqua-4dic/foglio.png`.
+- **Che cosa sarebbe un difetto**: acqua sopra le arcate; acqua dopo il 537 ai trofei; una vasca dei quartieri con l'acqua fra il 537 e il 776; il velo che non tocca la vasca; una via che taglia una vasca (succede: riserva 530).
+- **Da sapere**: dalla distanza di una cattura dal telefono l'acqua non si legge (riserva 534); si vede da 20-40 m. Porta Capena «madida», castelli e altre mostre restano fuori (riserve 529, 533). Getto, cerchi, velo e misure sono uno schema (detto nel piede e nelle schede). Nulla su un telefono vero.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

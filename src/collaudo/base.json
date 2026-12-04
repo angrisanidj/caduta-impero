@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-04T09:50:52.100Z",
- "commit": "2bb3cd7",
- "costruzione_ms": 20524,
+ "quando": "2026-12-04T11:25:49.026Z",
+ "commit": "07bcb53",
+ "costruzione_ms": 26091,
  "anni": {
   "235": {
    "anno": 235,
@@ -4423,7 +4423,7 @@
      ]
     },
     "gente": {
-     "n": 85,
+     "n": 81,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7791,12 +7791,12 @@
       }
      ],
      "perMille": {
-      "fuori": 84,
+      "fuori": 81,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47780
+     "figure": 47040
     },
     "dati.monumenti": {
      "n": 1,
@@ -7815,14 +7815,14 @@
     }
    },
    "tempi": {
-    "prepara": 1115,
-    "strade": 560,
-    "piani": 95,
-    "acquedotti": 12,
-    "appoggio": 105,
-    "ingombri": 364,
-    "facce": 95,
-    "gente": 105
+    "prepara": 2005,
+    "strade": 677,
+    "piani": 184,
+    "acquedotti": 30,
+    "appoggio": 147,
+    "ingombri": 664,
+    "facce": 149,
+    "gente": 126
    },
    "dati": {
     "tappe": 59,
@@ -7836,11 +7836,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 254,
-    "triangoli": 1839408,
-    "programmi": 65
+    "disegni": 238,
+    "triangoli": 1791516,
+    "programmi": 68
    },
-   "ms": 2530
+   "ms": 4095
   },
   "300": {
    "anno": 300,
@@ -12295,7 +12295,7 @@
      ]
     },
     "gente": {
-     "n": 96,
+     "n": 83,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -15663,12 +15663,12 @@
       }
      ],
      "perMille": {
-      "fuori": 96,
+      "fuori": 83,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 42546
+     "figure": 41760
     },
     "dati.monumenti": {
      "n": 1,
@@ -15687,14 +15687,14 @@
     }
    },
    "tempi": {
-    "prepara": 766,
-    "strade": 639,
-    "piani": 120,
-    "acquedotti": 11,
-    "appoggio": 110,
-    "ingombri": 330,
-    "facce": 89,
-    "gente": 92
+    "prepara": 1227,
+    "strade": 783,
+    "piani": 177,
+    "acquedotti": 12,
+    "appoggio": 124,
+    "ingombri": 456,
+    "facce": 149,
+    "gente": 120
    },
    "dati": {
     "tappe": 59,
@@ -15708,11 +15708,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 233,
-    "triangoli": 1972251,
-    "programmi": 65
+    "disegni": 229,
+    "triangoli": 2049597,
+    "programmi": 68
    },
-   "ms": 2243
+   "ms": 3139
   },
   "410": {
    "anno": 410,
@@ -20217,7 +20217,7 @@
      ]
     },
     "gente": {
-     "n": 70,
+     "n": 61,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -20553,38 +20553,6 @@
       },
       {
        "punti": 1,
-       "x": -1070.4,
-       "z": 1359.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (55 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1053.1,
-       "z": 1331.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (35 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1039.5,
-       "z": 1331.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia"
-      },
-      {
-       "punti": 1,
-       "x": -943.8,
-       "z": 1243.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia"
-      },
-      {
-       "punti": 1,
        "x": -2037.1,
        "z": -1077.9,
        "che": "fuori",
@@ -20609,12 +20577,12 @@
       }
      ],
      "perMille": {
-      "fuori": 70,
+      "fuori": 61,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2400
+     "figure": 2364
     },
     "dati.monumenti": {
      "n": 1,
@@ -20633,14 +20601,14 @@
     }
    },
    "tempi": {
-    "prepara": 1790,
-    "strade": 502,
-    "piani": 97,
+    "prepara": 1998,
+    "strade": 608,
+    "piani": 114,
     "acquedotti": 10,
-    "appoggio": 94,
-    "ingombri": 389,
-    "facce": 109,
-    "gente": 25
+    "appoggio": 110,
+    "ingombri": 653,
+    "facce": 154,
+    "gente": 41
    },
    "dati": {
     "tappe": 59,
@@ -20654,11 +20622,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 270,
-    "triangoli": 2120505,
-    "programmi": 69
+    "disegni": 269,
+    "triangoli": 2171249,
+    "programmi": 70
    },
-   "ms": 3097
+   "ms": 3809
   },
   "550": {
    "anno": 550,
@@ -25952,13 +25920,13 @@
    },
    "tempi": {
     "prepara": 1005,
-    "strade": 404,
-    "piani": 128,
-    "acquedotti": 10,
-    "appoggio": 97,
-    "ingombri": 359,
-    "facce": 97,
-    "gente": 13
+    "strade": 524,
+    "piani": 160,
+    "acquedotti": 9,
+    "appoggio": 142,
+    "ingombri": 693,
+    "facce": 164,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
@@ -25973,10 +25941,10 @@
    },
    "peso": {
     "disegni": 234,
-    "triangoli": 2683811,
-    "programmi": 69
+    "triangoli": 2627865,
+    "programmi": 70
    },
-   "ms": 2156
+   "ms": 2805
   },
   "800": {
    "anno": 800,
@@ -30756,7 +30724,7 @@
      ]
     },
     "gente": {
-     "n": 415,
+     "n": 396,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -31412,70 +31380,6 @@
       },
       {
        "punti": 1,
-       "x": 1307.4,
-       "z": -380.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Gallieno"
-      },
-      {
-       "punti": 1,
-       "x": 1318.4,
-       "z": -374.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Gallieno"
-      },
-      {
-       "punti": 1,
-       "x": 1315.1,
-       "z": -389.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Gallieno"
-      },
-      {
-       "punti": 1,
-       "x": -526.1,
-       "z": 967.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina (77 m)"
-      },
-      {
-       "punti": 1,
-       "x": -551.7,
-       "z": 982.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina (106 m)"
-      },
-      {
-       "punti": 1,
-       "x": -523.4,
-       "z": 980.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina (86 m)"
-      },
-      {
-       "punti": 1,
-       "x": -528.2,
-       "z": 968.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina (79 m)"
-      },
-      {
-       "punti": 1,
-       "x": -545.6,
-       "z": 977.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina (98 m)"
-      },
-      {
-       "punti": 1,
        "x": -1624.9,
        "z": -1104.1,
        "che": "fuori",
@@ -31580,12 +31484,12 @@
       }
      ],
      "perMille": {
-      "fuori": 401,
+      "fuori": 381,
       "sotto": 0,
       "casa": 0,
-      "acqua": 14
+      "acqua": 15
      },
-     "figure": 1272
+     "figure": 1212
     },
     "dati.monumenti": {
      "n": 1,
@@ -31604,14 +31508,14 @@
     }
    },
    "tempi": {
-    "prepara": 906,
-    "strade": 436,
-    "piani": 105,
-    "acquedotti": 9,
-    "appoggio": 90,
-    "ingombri": 403,
-    "facce": 108,
-    "gente": 17
+    "prepara": 1460,
+    "strade": 668,
+    "piani": 135,
+    "acquedotti": 14,
+    "appoggio": 95,
+    "ingombri": 455,
+    "facce": 122,
+    "gente": 37
    },
    "dati": {
     "tappe": 59,
@@ -31625,11 +31529,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 262,
-    "triangoli": 3020419,
-    "programmi": 69
+    "disegni": 251,
+    "triangoli": 2951573,
+    "programmi": 70
    },
-   "ms": 2147
+   "ms": 3075
   },
   "852": {
    "anno": 852,
@@ -37636,14 +37540,14 @@
     }
    },
    "tempi": {
-    "prepara": 1048,
-    "strade": 426,
-    "piani": 126,
-    "acquedotti": 8,
-    "appoggio": 89,
-    "ingombri": 395,
-    "facce": 115,
-    "gente": 16
+    "prepara": 1170,
+    "strade": 628,
+    "piani": 202,
+    "acquedotti": 12,
+    "appoggio": 138,
+    "ingombri": 544,
+    "facce": 203,
+    "gente": 39
    },
    "dati": {
     "tappe": 59,
@@ -37657,16 +37561,16 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 241,
-    "triangoli": 3054001,
-    "programmi": 70
+    "disegni": 236,
+    "triangoli": 2964435,
+    "programmi": 71
    },
-   "ms": 2277
+   "ms": 3035
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12521,
+  "ms": 11689,
   "errori": 0,
   "testi": []
  },

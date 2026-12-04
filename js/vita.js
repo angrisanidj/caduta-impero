@@ -1260,9 +1260,28 @@ LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r
   for(k=0;k<c.length && n<quante;k++){ var b=c[k][1], ca=Math.cos(b.ry), sa=Math.sin(b.ry), angoli=[[1,1],[-1,1],[1,-1],[-1,-1]], j;
     for(j=0;j<4;j++){ var lx=angoli[j][0]*(b.w/2+.42), lz=angoli[j][1]*(b.d/2+.42), x=b.x+lx*ca+lz*sa, z=b.z-lx*sa+lz*ca;      // l'angolo dell'isolato, fuori dai muri
       if(RM.distStrade(x,z)>1.1 && RM.distFiume(x,z)>12){ vasche.push({x:x,z:z,y:(RM.hSuolo||RM.h)(x,z),ry:b.ry,b:b}); n++; break; } } } });
-var geoVasca=new RM.Costruttore().scatola(.36,.08,.22,0,0,0,P.travertino).scatola(.3,.012,.16,0,.06,0,P.terra||P.tufo).scatola(.05,.17,.05,.16,0,0,P.travertino).geometria();      // la vasca, il fondo, la bocca
-var magliaVasche=new THREE.InstancedMesh(geoVasca,RM.matPietra(),Math.max(1,vasche.length)), matAcqua=new THREE.MeshStandardMaterial({color:RM.col(0x5d93a6),roughness:.08,metalness:.1,emissive:RM.col(0x16303a)});
-var geoAcqua=new THREE.PlaneGeometry(.3,.16); geoAcqua.rotateX(-Math.PI/2); geoAcqua.translate(0,.075,0);
+/* 4 dicembre 2026 (l'utente: «Sugli acquedotti funzionanti fai passare l'acqua?»). La vasca era un blocco pieno alto 80 cm e lo specchio d'acqua, a 75 cm, restava chiuso dentro:
+   l'acqua non si vedeva. Ora la vasca è cava (fondo di terra a 55 cm, sponde alte 80 cm e spesse 25 cm), lo specchio sta a 77 cm, quasi all'orlo (più in basso, dove una vasca
+   tocca il nastro di una via, la via lo copriva). Frontinus, De aquis 103: nelle fontane
+   pubbliche l'acqua deve correre «sine intermissione diebus noctibusque»; 94: l'acqua «quae ex lacu humum accidit», cioè quella che trabocca dalla vasca e cade a terra, «eam nos
+   caducam vocamus»: qui un getto chiaro dalla bocca nella vasca e un velo bagnato e scuro che scende dalla sponda opposta fino a terra. Getto, velo, misure:
+   uno schema (src/testi/topografia-fonti.md, «L'acqua negli acquedotti»). Un materiale coi colori per vertice, senza animazione: con le increspature (una variante dello
+   shader con l'orologio del Tevere) la compilazione saliva del 14%, oltre il 10% concesso. */
+var geoVasca=(function(){ var B=new RM.Costruttore(), X=.18, Z=.11, x=.155, z=.085, H=.08, F=.055, T=P.travertino, k;      // una cassa aperta: 26 triangoli più la bocca, quanti la vasca piena di prima
+  var fuori=[[X,Z],[-X,Z],[-X,-Z],[X,-Z]], dentro=[[x,z],[-x,z],[-x,-z],[x,-z]];
+  for(k=0;k<4;k++){ var a=fuori[k], b=fuori[(k+1)%4], c=dentro[k], d=dentro[(k+1)%4];
+    B.quad([b[0],0,b[1]],[a[0],0,a[1]],[a[0],H,a[1]],[b[0],H,b[1]],T);      // la sponda di fuori
+    B.quad([c[0],F,c[1]],[d[0],F,d[1]],[d[0],H,d[1]],[c[0],H,c[1]],T);      // la sponda di dentro
+    B.quad([a[0],H,a[1]],[c[0],H,c[1]],[d[0],H,d[1]],[b[0],H,b[1]],T); }      // l'orlo
+  B.quad([x,F,z],[x,F,-z],[-x,F,-z],[-x,F,z],P.terra||P.tufo);      // il fondo
+  return B.scatola(.05,.17,.05,.18,0,0,T).geometria(); })();      // la bocca
+var magliaVasche=new THREE.InstancedMesh(geoVasca,RM.matPietra(),Math.max(1,vasche.length)), matAcqua=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.08,metalness:.1,emissive:RM.col(0x0b1a20)});      // a una faccia: le lame del getto hanno le due facce nella geometria
+var geoAcqua=(function(){ var P0=[], N0=[], A0=[], C0=[], TINTE=[RM.col(0x5d93a6),RM.col(0xd2e4ea),RM.col(0x4c5654)];      // aParte: 0 lo specchio, 1 il getto (due lame incrociate), 2 il velo che trabocca e scende fuori dalla sponda a -x
+  function quad(a,b,c,d,n,k,due){ [a,b,c,a,c,d].forEach(function(p){ P0.push(p[0],p[1],p[2]); N0.push(n[0],n[1],n[2]); A0.push(k); C0.push(TINTE[k].r,TINTE[k].g,TINTE[k].b); }); if(due) quad(d,c,b,a,[-n[0],-n[1],-n[2]],k); }
+  quad([-.155,.077,.085],[.155,.077,.085],[.155,.077,-.085],[-.155,.077,-.085],[0,1,0],0);
+  quad([.155,.077,0],[.13,.077,0],[.13,.14,0],[.155,.14,0],[0,0,-1],1,1); quad([.142,.077,-.012],[.142,.077,.012],[.142,.14,.012],[.142,.14,-.012],[-1,0,0],1,1);
+  quad([-.1805,.002,-.04],[-.1805,.002,.04],[-.1805,.08,.04],[-.1805,.08,-.04],[-1,0,0],2);
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P0,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N0,3)); g.setAttribute('aParte',new THREE.Float32BufferAttribute(A0,1)); g.setAttribute('color',new THREE.Float32BufferAttribute(C0,3)); return g; })();
 var magliaAcqua=new THREE.InstancedMesh(geoAcqua,matAcqua,Math.max(1,vasche.length)); magliaAcqua.count=0;
 [magliaVasche,magliaAcqua].forEach(function(m){ m.frustumCulled=false; m.userData.gruppo='vita'; m.receiveShadow=true; RM.scene.add(m); }); magliaVasche.castShadow=true;
 (function(){ var o=new THREE.Object3D(); vasche.forEach(function(v,i){ o.position.set(v.x,v.y-.01,v.z); o.rotation.set(0,v.ry,0); o.scale.setScalar(1); o.updateMatrix(); magliaVasche.setMatrixAt(i,o.matrix); }); magliaVasche.count=vasche.length; magliaVasche.instanceMatrix.needsUpdate=true; })();
