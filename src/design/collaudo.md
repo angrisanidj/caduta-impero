@@ -148,3 +148,15 @@ L'elenco completo, con coordinate, luogo, quanto e anni, sta in `src/collaudo/ca
 - La Traiana e la presenza delle arcate per anno (le campate sono le stesse in tutti gli anni nel conto).
 - Le strade nell'anno: i tracciati sono gli stessi in tutti gli anni; il collaudo non sa se una via doveva esserci.
 - I tempi su un telefono vero; il peso è contato su Edge a «media» in una vista fissa.
+
+## Classi cambiate nel giro dei difetti (4 dicembre 2026, sera)
+
+Cinque classi misurano ora in un modo un po' diverso; nessuna tolleranza è cambiata. Le regole stanno in `src/collaudo/collaudo.js`, ognuna con la data nel commento.
+
+- **`acquedotti.capi`, le testate**: una campata piena dal suolo al canale alta meno di 6 m non conta più come capo nel vuoto: è il canale che entra nel terreno o ne esce (inizi della Vergine e dell'Antoniniano). Una testata più alta resta un caso, come la Marcia dopo porta Tiburtina prima di questo giro.
+- **`strade.strettoie`**: anche una campata d'acquedotto sopra la via vale come arco che giustifica una strettoia (l'Appia sotto l'arco di Druso, campata dell'Antoniniano).
+- **`strade.svincoli`**: due vie che si toccano coi capi e proseguono l'una nell'altra (testa a testa: le due direzioni lasciano il capo comune da parti opposte) non sono uno svincolo, perché fra loro non c'è un cuneo; il caso resta se una torna indietro sull'altra.
+- **`strade.gradini`**: oltre il capo di una via la quota attesa è quella del nastro proseguito con la sua pendenza, non quella del capo (una via che continua in salita al 13% faceva «gradini» di 19-22 cm che non c'erano); un capo a punta, cioè tagliato di sbieco sull'orlo di un'altra via, si misura solo sulla punta, perché 1,5 m oltre si misurava la pendenza di traverso dell'altra via.
+- **`strade.capi`**: la regola non è cambiata; i capi sono scesi perché due vie sono state accorciate o fatte cominciare sulla via vicina (campi `inizio` e `fine` di `VIE` in `src/roma/genera.mjs`).
+- **`gente`**: prima la classe ballava fino a 40 per mille fra due giri dello stesso anno, secondo che cosa era girato prima. Ora a ogni giro la camera sta ferma e lontana (nessun passante vicino diventa persona e sparisce dai punti), giochi e corse sono spenti, e i posti dei luoghi affollati (`provaLuoghi` di `js/vita.js`, che lavora a tempo) sono finiti prima di contare; poi tutto torna com'era. Nell'800 quattro giri (tre completi, uno della sola gente) danno 430 ogni volta. Con la regola nuova il 235 e il 300 danno 93 e 99 per mille contro 81 e 82 della base, perché si contano come punti anche i passanti vicini alla camera di prima: la base di questa classe va risalvata con `--base` dalla sessione principale. Resta il moto dei passanti, che dipende dal tempo passato dall'apertura.
+- **Peso**: fra un giro e l'altro la vista d'insieme può passare da 240 disegni e 68 programmi a 258 e 60, e i triangoli di ±2%, senza cambi nel codice (preparazione dei programmi e tempo passato): si confrontano solo giri dello stesso tipo (completo con completo, `--svelto` con `--svelto`).

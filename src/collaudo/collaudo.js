@@ -127,6 +127,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
     var ys=RM.quotaStrada(s[0],s[1]); if(ys==null) ys=RM.hSuolo(s[0],s[1]); var arco=[];
     for(var a=0;a<12&&!arco.length;a++){ var rr=a?Math.min(s[2],1.5)*(a<6?.4:.9):0, an=a*Math.PI/3, x=s[0]+Math.cos(an)*rr, z=s[1]+Math.sin(an)*rr;
       if(colonna(x,z,function(t){ return t.o==='mon'; }).some(function(c){ return c.y>ys+.3; })) arco.push(1); }
+    if(!arco.length && (RM.campateAcquedotti||[]).some(function(e){ return e.vis && !e.sotto && !e.porta && Math.hypot(e.x-s[0],e.z-s[1])<Math.max(s[2],e.len/2) && e.cima>ys+.3; })) arco.push(1);      // 4 dicembre 2026: anche una campata d'acquedotto è un arco (l'arco di Druso, campata dell'Antoniniano sull'Appia)
     if(!arco.length) caso(C5,s[0],s[1],'via '+via+' stretta a '+Math.round(s[3]*2*U)+' m senza un arco presente nell\'anno',Math.round((larghe(via)-s[3])*2*U),{strada:via}); });
   K['strade.strettoie']=chiudi(C5,0);
   /* vie che attraversano le mura fuori da una porta (dal 271) */
@@ -156,11 +157,14 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
       /* angoli: incroci fra segmenti e capi che toccano l'altra via */
       var m=S[k];
       function ang(u,v){ var c=Math.abs(u[0]*v[0]+u[1]*v[1])/(Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1])||1); return Math.acos(Math.min(1,c))*180/Math.PI; }
+      /* 4 dicembre 2026: due vie che si toccano coi capi e proseguono l'una nell'altra (testa a testa: clivo Argentario e via Lata, vico Iugario e via dei ponti alla porta Carmentale) non fanno uno svincolo: fra loro non c'è un cuneo. Il caso resta se l'una torna indietro sull'altra */
+      function testaATesta(A1,B1,x,z){ function capo(L){ var a=L[0], b=L[L.length-1]; if(Math.hypot(a[0]-x,a[1]-z)<1.2) return {p:a,d:[L[1][0]-a[0],L[1][1]-a[1]]}; if(Math.hypot(b[0]-x,b[1]-z)<1.2) return {p:b,d:[L[L.length-2][0]-b[0],L[L.length-2][1]-b[1]]}; return null; }
+        var ca=capo(A1), cb=capo(B1); if(!ca||!cb||Math.hypot(ca.p[0]-cb.p[0],ca.p[1]-cb.p[1])>1.2) return false; return ca.d[0]*cb.d[0]+ca.d[1]*cb.d[1]<0; }      // le due direzioni lasciano il capo comune da parti opposte: la via prosegue
       for(var a=0;a<l.length-1;a++) for(var b=0;b<m.length-1;b++){ var p=l[a], r=[l[a+1][0]-p[0],l[a+1][1]-p[1]], q=m[b], sv=[m[b+1][0]-q[0],m[b+1][1]-q[1]], den=r[0]*sv[1]-r[1]*sv[0]; if(Math.abs(den)<1e-9) continue;
-        var tt=((q[0]-p[0])*sv[1]-(q[1]-p[1])*sv[0])/den, uu=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den; if(tt<0||tt>1||uu<0||uu>1) continue; var an=ang(r,sv); if(an<30) caso(C10,p[0]+r[0]*tt,p[1]+r[1]*tt,'vie '+i+' e '+k+' si incrociano a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[i,k]}); }
+        var tt=((q[0]-p[0])*sv[1]-(q[1]-p[1])*sv[0])/den, uu=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den; if(tt<0||tt>1||uu<0||uu>1) continue; var an=ang(r,sv); if(an<30 && !testaATesta(l,m,p[0]+r[0]*tt,p[1]+r[1]*tt)) caso(C10,p[0]+r[0]*tt,p[1]+r[1]*tt,'vie '+i+' e '+k+' si incrociano a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[i,k]}); }
       [[l,m,i,k],[m,l,k,i]].forEach(function(z4){ var A1=z4[0], B1=z4[1]; [0,A1.length-1].forEach(function(j){ var p=A1[j], pp=A1[j?j-1:1], best=1e9, bs=-1;
           for(var b=0;b<B1.length-1;b++){ var d=dSeg(p[0],p[1],B1[b][0],B1[b][1],B1[b+1][0],B1[b+1][1]); if(d<best){ best=d; bs=b; } }
-          if(best<1.2 && bs>=0){ var an=ang([p[0]-pp[0],p[1]-pp[1]],[B1[bs+1][0]-B1[bs][0],B1[bs+1][1]-B1[bs][1]]); if(an<30) caso(C10,p[0],p[1],'la via '+z4[2]+' entra nella '+z4[3]+' a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[z4[2],z4[3]]}); } }); }); }
+          if(best<1.2 && bs>=0){ var an=ang([p[0]-pp[0],p[1]-pp[1]],[B1[bs+1][0]-B1[bs][0],B1[bs+1][1]-B1[bs][1]]); if(an<30 && !testaATesta(A1,B1,p[0],p[1])) caso(C10,p[0],p[1],'la via '+z4[2]+' entra nella '+z4[3]+' a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[z4[2],z4[3]]}); } }); }); }
   K['strade.doppie']=chiudi(C9,0); K['strade.svincoli']=chiudi(C10,2.5);
   /* angoli stretti sulla linea di mezzo (sotto i 120 gradi fra due tratti) */
   var C11=classe('angoli sotto i 120 gradi fra due tratti consecutivi della linea di mezzo di una via');
@@ -211,8 +215,10 @@ function stradeForma(K){ var g=RM.magliaStrade.geometry, P=g.attributes.position
       var y=quotaTri({ax:X(a3),ay:Y(a3),az:Z(a3),bx:X(I[t3+1]),by:Y(I[t3+1]),bz:Z(I[t3+1]),cx:X(I[t3+2]),cy:Y(I[t3+2]),cz:Z(I[t3+2])},x,z,-.02); if(y!=null) o.push(y); }); return o; }
   for(s=0;s<ns;s++){ var capo=(prima[s]<0)?1:(dopo[s]<0)?-1:0; if(!capo) continue; var nb=capo>0?dopo[s]:prima[s]; if(nb<0) continue;
     var l3=2*s, r3=l3+1, mx=(X(l3)+X(r3))/2, mz=(Z(l3)+Z(r3))/2, nx=mx-(X(2*nb)+X(2*nb+1))/2, nz=mz-(Z(2*nb)+Z(2*nb+1))/2, nl=Math.hypot(nx,nz)||1, peg=0, px=0, pz2=0;
-    [[X(l3),Z(l3),Y(l3)],[X(r3),Z(r3),Y(r3)],[mx,mz,(Y(l3)+Y(r3))/2]].forEach(function(p){ [0,.15].forEach(function(o){ var x=p[0]+nx/nl*o, z=p[1]+nz/nl*o, q=quoteAltri(x,z,pezzo[s]); if(!q.length) return;
-        var m=q.reduce(function(a4,b4){ return Math.abs(b4-p[2])<Math.abs(a4-p[2])?b4:a4; }); if(Math.abs(m-p[2])>peg){ peg=Math.abs(m-p[2]); px=p[0]; pz2=p[1]; } }); });
+    var punta=Math.hypot(X(l3)-X(r3),Z(l3)-Z(r3))<.05;      // 4 dicembre 2026, giro dei difetti: un capo a punta (i due orli nello stesso punto: la via tagliata di sbieco sull'orlo di un'altra) sta già dentro l'altra via; 1,5 m oltre la punta si misurava la pendenza di traverso dell'altra via (fino a 27 cm), non un gradino: lì si guarda solo la punta
+    var yn=[Y(2*nb),Y(2*nb+1),(Y(2*nb)+Y(2*nb+1))/2];      // 4 dicembre 2026, giro dei difetti: 1,5 m oltre il capo la quota attesa è quella del nastro proseguito con la sua pendenza (da la sezione accanto al capo), non quella del capo: una via che continua in salita o in discesa al 13% faceva «gradini» di 19-22 cm che non c'erano (vie 0/18, 23, 32)
+    [[X(l3),Z(l3),Y(l3)],[X(r3),Z(r3),Y(r3)],[mx,mz,(Y(l3)+Y(r3))/2]].forEach(function(p,ip){ (punta?[0]:[0,.15]).forEach(function(o){ var x=p[0]+nx/nl*o, z=p[1]+nz/nl*o, q=quoteAltri(x,z,pezzo[s]); if(!q.length) return;
+        var at=p[2]+(o?(p[2]-yn[ip])/nl*o:0), m=q.reduce(function(a4,b4){ return Math.abs(b4-at)<Math.abs(a4-at)?b4:a4; }); if(Math.abs(m-at)>peg){ peg=Math.abs(m-at); px=p[0]; pz2=p[1]; } }); });
     if(peg>.015) caso(CG,px,pz2,'capo della via '+via(px,pz2)+' fuori quota sul nastro accanto',Math.round(peg*U*100)); }
   K['strade.gradini']=chiudi(CG,30); }
 
@@ -252,6 +258,7 @@ function acquedotti(K){ var E=(RM.campateAcquedotti||[]).filter(function(e){ ret
         var x=cp[0], z=cp[1], alto=e.cima-RM.hSuolo(x,z);
         if(Math.hypot(x,z)>380) return; if(!v && z2[1]===1 && CASTELLO[li]) return;
         if(vicinoMon(x,z)) return;
+        if(e.pieno && alto<.6) return;      // 4 dicembre 2026: una testata (campata piena dal suolo al canale, js/mura.js) alta meno di 6 m è il canale che entra nel terreno o ne esce (inizi della Vergine e dell'Antoniniano): non è un capo nel vuoto; più alta resta un caso
         var altra=T.some(function(q){ return q.li!=e.li && Math.hypot(q.x-x,q.z-z)<1.5; }); if(altra) return;
         var pv=(RM.portePosti||[]).filter(function(p){ return Math.hypot(p.x-x,p.z-z)<3; })[0];
         caso(C1,x,z,'linea '+li+': '+(v?'interruzione':'capo')+' (campata '+e.ord+')'+(pv?' a '+Math.round(Math.hypot(pv.x-x,pv.z-z)*U)+' m dalla '+pv.nome:''),Math.round(alto*U)); }); }
@@ -373,6 +380,12 @@ function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && 
   IS.forEach(function(b,i){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; var cx=Math.floor(b.x/6), cz=Math.floor(b.z/6); for(var a=-1;a<=1;a++) for(var c=-1;c<=1;c++){ var kk=(cx+a)+','+(cz+c); (H[kk]||(H[kk]=[])).push(i); } });
   function inCasa(x,z){ var L=H[Math.floor(x/6)+','+Math.floor(z/6)]||[]; for(var i=0;i<L.length;i++){ var b=IS[L[i]], dx=x-b.x, dz=z-b.z, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2-.05 && Math.abs(dx*sa+dz*ca)<b.d/2-.05) return true; } return false; }
   var cnt={fuori:0,sotto:0,casa:0,acqua:0}, tot=0, posti=[];
+  /* 4 dicembre 2026 (sera): la classe ballava fino a 40 per mille fra due giri dello stesso anno, secondo che cosa era girato prima. Ora a ogni giro: camera ferma e lontana
+     (nessun passante vicino diventa persona e sparisce dai punti), giochi e corse spenti, e i posti dei luoghi affollati (provaLuoghi di js/vita.js, che lavora a tempo,
+     1,5 ms per fotogramma) finiti prima di contare. Resta il moto dei passanti, che dipende dal tempo passato dall'apertura: pochi per mille. */
+  var Cm=RM.camera, cp=Cm.position.clone(), cq=Cm.quaternion.clone(), sG=RM.senzaGiochi, sC=RM.senzaCorse, LU=(RM.vitaProve&&RM.vitaProve.luoghi)||[];
+  Cm.position.set(0,400,700); Cm.lookAt(0,0,0); Cm.updateMatrixWorld(true); RM.senzaGiochi=true; RM.senzaCorse=true;
+  for(var w=0;w<400 && LU.some(function(L){ return L.vis && (!L.ok || L.prova); });w++) RM.frame.forEach(function(fn){ fn(.02); });
   for(var f=0;f<6;f++){ RM.frame.forEach(function(fn){ fn(.25); }); var P=GP.geometry.attributes.position;
     for(var k=0;k<P.count;k++){ var x=P.getX(k), y=P.getY(k), z=P.getZ(k); if(y<-50) continue; tot++;
       var col=colonna(x,z,function(t){ return t.su; }), st=null, mo=null, g0=suoloA(x,z); if(g0==null) g0=RM.hSuolo(x,z);
@@ -380,6 +393,7 @@ function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && 
       var dove=null;
       if(st||mo) dove=null; else if(inAcqua(x,z)) dove='acqua'; else if(inCasa(x,z)) dove='casa'; else if(g0-y>.08) dove='sotto'; else dove='fuori';
       if(dove){ cnt[dove]++; if(f===0) posti.push([x,z,dove]); } } }
+  Cm.position.copy(cp); Cm.quaternion.copy(cq); Cm.updateMatrixWorld(true); RM.senzaGiochi=sG; RM.senzaCorse=sC;      // tutto com'era
   posti.forEach(function(p){ caso(C,p[0],p[1],p[2],1); });
   chiudi(C,3,true);
   C.n=Math.round((cnt.fuori+cnt.sotto+cnt.casa+cnt.acqua)/Math.max(1,tot)*1000);

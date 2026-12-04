@@ -441,9 +441,12 @@ var acque=(function(){
        they have been made use of by it as far as the Porta Tiburtina», dove passano sull'arco di Augusto; poi «begin to run underground once more» fino al castello «at the north
        angle of the thermae Diocletiani» (OpenStreetMap, via 201568922). Fuori città è uno schema: lo stesso corridoio della Claudia, una quindicina di metri più a nord-est. */
     /* Misure (27 novembre 2026, notte): la voce non ne dà; quelle degli archi neroniani, come la Claudia (prima passo di 32 m e spessore di 8). Una sola fila. */
+    /* 4 dicembre 2026 (riserva 482): dopo porta Tiburtina restavano tre campate e un muro pieno alto 18,7 m in un prato; la fonte dice che da qui i canali «begin to run underground
+       once more». Ora il tratto dopo la porta va sotto terra subito (nono valore 'sotto': le campate restano nell'elenco, invisibili, perché le case non cambino posto) e la linea
+       finisce sull'attico della porta. Il terreno del modello qui sta 18-20 m sotto il canale: dove la linea è sotto terra non si vede, ed è un limite del rilievo, non della fonte. */
     {passo:1, larga:.23, gruppo:3, min:.8, castello:true, p:[[436,224,9.65,'a'],[423,207,9.64,'a'],[413.5,176.5,9.63,'a'],[398.5,138.5,9.62,'a'],[390.5,126,9.61,'a'],[378,100.2,9.6,'a'],[351.6,73.8,9.58,'a'],
       [337,69.4,9.57,'a'],[319,62.2,9.56,'a'],[303,55.6,9.55,'a'],[277,39.5,9.53,'a'],[262,21,9.5,'a'],[253.5,6.5,9.47,'a'],[247.55,2.85,9.46,'a'],[241.1,-12.3,9.45,'a'],
-      [209.8,-50.8,9.44,'a'],[208.34,-53.94,9.435,'p'],[207.06,-56.66,9.43,'a'],[205.75,-59.46,9.42,'s'],[160,-95,9.3,'s'],[107,-140,9.2]]},
+      [209.8,-50.8,9.44,'a'],[208.34,-53.94,9.435,'p'],[207.06,-56.66,9.43,'a',null,null,null,null,'sotto'],[205.75,-59.46,9.42,'s'],[160,-95,9.3,'s'],[107,-140,9.2]]},
     /* 2. Vergine. Platner e Ashby, Aqua Virgo: sotto terra fino al Pincio, sulle arcate dalla curva presso via Capo le Case (posizione a memoria); un arco in via del Nazareno
        (OpenStreetMap, via 1390965274); passa la via Lata sull'arco di Claudio (js/monumenti.js: l'arco porta il canale, nessuna campata fra i suoi spigoli, a 0,7 unità dal centro
        lungo la direzione del muro); le arcate finiscono «near the north-west angle of the church of S. Ignazio», dove stava il castello (coordinate della chiesa a memoria). */
@@ -588,7 +591,7 @@ var acque=(function(){
            (la Vergine dove esce dal colle a Capo le Case, la Marcia dopo porta Tiburtina); e le campate basse, che prima non si disegnavano (canale a meno di 3 m), sono un muretto pieno
            finché il canale sta sopra il suolo (l'Antoniniano a piazza Galeria): così la linea arriva a terra invece di cominciare a mezz'aria. Forma: uno schema. */
         var gmax=Math.max(hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2)), testa=!m&&((q===0&&i>0&&l.p[i-1][3]==='s')||(q===tagli.length-2&&b[3]==='s')), pieno=!m&&(testa||(cima-y<=.3&&cima-gmax>.02));
-        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,pieno:pieno,sotto:!!l.sotto,larga:a[4]||l.larga,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3||pieno,rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
+        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,pieno:pieno,sotto:!!l.sotto||a[8]==='sotto',larga:a[4]||l.larga,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3||pieno,rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
       }
     }
     if(l.castello) castello(l.p[l.p.length-1],l.p[l.p.length-2][3]);

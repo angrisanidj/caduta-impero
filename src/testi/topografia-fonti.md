@@ -2475,3 +2475,14 @@ Contorni di OpenStreetMap (richiesta del 4 dicembre a un server Overpass, `maps.
 | Largo Argentina (`argentina`) | ways 125566965-125566969 (B, C, D) | centri, fronti a est | 0 m | torna (A non è nei dati scaricati) |
 | Giove Capitolino, Sole, Pantheon, Iseo, Pace | nessun contorno del tempio nei dati | — | — | non rimisurati in questo giro |
 | Tempio delle Ninfe (via delle Botteghe Oscure) | way 125375013 | non c'è | — | riserva: manca, posto e storia da leggere |
+
+## Giro dei difetti (4 dicembre 2026, sera): misure cambiate
+
+Nessuna fonte nuova letta: le frasi sono quelle già trascritte più sopra (sezioni dei templi del Foro, degli archi e degli acquedotti), rilette per queste correzioni.
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Tempio di Saturno (`saturno`) | Platner e Ashby, «Saturnus, aedes»: podio «22.50 metres wide, about 40 long»; contorno di OpenStreetMap, relazione 1849835, lungo 38,7 m | podio di 40 m più 7 m di scala davanti: 47 m in tutto; la fronte entrava nel podio di Vespasiano; centro -10,1, 1,1 | podio di 33 m più la scala: 40 m in tutto, col retro dov'era; centro -10,31, 1,39 (4 m più indietro lungo l'asse); colonne e larghezza invariate | che i 40 m della fonte comprendano la scala è una nostra lettura, che concorda col contorno dei resti (38,7 m) |
+| Tempio di Vespasiano e Tito (`vespasiano`) | Platner e Ashby: «an unusual arrangement of the steps on account of the narrow space between the Tabularium, against which it was built, and the clivus Capitolinus» | scala di 7 m davanti al podio, sul clivo Capitolino e contro Saturno | la scala non è disegnata (opzione `senzaScala` di `B.tempio` in `js/costruttore.js`); podio di 33 m come la fonte | come fosse la scala la voce non lo dice: la sua mancanza è uno schema |
+| Arco di Druso, strettoia dell'Appia | Platner e Ashby, «Arcus Drusi»: «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» | la via, larga 16 m, passava sotto la campata e toccava le due pile | la via si stringe a 5,34 m nel fornice (`RM.strozzature` in `js/monumenti.js`) | — |
+| Marcia dopo porta Tiburtina | Platner e Ashby: i canali «begin to run underground once more» | l'ultima campata era un muro pieno dal suolo al canale, alto 18,7 m in un prato | la linea va sotto terra subito dopo la porta (punto con il nono valore 'sotto' in `LINEE` di `js/mura.js`) | il terreno del modello sta 18-20 m sotto il canale (rilievo accentuato): non si vede, ed è un limite del rilievo |

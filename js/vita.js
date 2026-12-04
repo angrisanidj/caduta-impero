@@ -496,15 +496,15 @@ RM.VESTI=VESTI; RM.epocaVesti=epoca; RM.lanaGrezza=LT;      // per js/scene-tapp
    davanti, giunte); anca: il peso su una gamba (il bacino si sposta di lato, in unità della scena, le spalle meno). v e n in unità della scena (1 = 10 m); os: «oscilla».
    La stessa cosa la fa lo shader dei passanti (matFigure, più sotto). Pose indicative. */
 function posaVertice(v,n,os,P){
-  var ao=Math.abs(os), s=os>0?1:-1, a, c, q;
-  if(P.braccio && ao>1.5 && (P.braccio===2 || P.braccio===s) && v.y<.1125){
-    a=P.braccio===2?-1.3:-1.1; c=Math.cos(a); q=Math.sin(a); var y=v.y-.1115, z=v.z; v.y=y*c-z*q+.1115; v.z=y*q+z*c; if(n){ var ny=n.y, nz=n.z; n.y=ny*c-nz*q; n.z=ny*q+nz*c; }
-    var b=-s*(P.braccio===2?.55:.3), cb=Math.cos(b), sb=Math.sin(b), x=v.x-s*.0199; z=v.z; v.x=x*cb+z*sb+s*.0199; v.z=-x*sb+z*cb; if(n){ var nx=n.x; nz=n.z; n.x=nx*cb+nz*sb; n.z=-nx*sb+nz*cb; } }      // e verso il centro
+  var ao=Math.abs(os), s=os>0?1:-1, a, c, q, alz=Math.abs(P.braccio||0)>2.5, due=P.braccio===2||P.braccio===4, lato=P.braccio>2.5?(P.braccio>3.5?0:1):P.braccio<-2.5?-1:P.braccio;      // 4 dicembre 2026: ±3 un avambraccio alzato alla spalla (la mano sulla stanga dei portatori delle lettighe), 4 tutti e due
+  if(P.braccio && ao>1.5 && (due || lato===s) && v.y<.1125){
+    a=alz?-2.8:P.braccio===2?-1.3:-1.1; c=Math.cos(a); q=Math.sin(a); var y=v.y-.1115, z=v.z; v.y=y*c-z*q+.1115; v.z=y*q+z*c; if(n){ var ny=n.y, nz=n.z; n.y=ny*c-nz*q; n.z=ny*q+nz*c; }
+    var b=alz?0:-s*(P.braccio===2?.55:.3), cb=Math.cos(b), sb=Math.sin(b), x=v.x-s*.0199; z=v.z; v.x=x*cb+z*sb+s*.0199; v.z=-x*sb+z*cb; if(n){ var nx=n.x; nz=n.z; n.x=nx*cb+nz*sb; n.z=-nx*sb+nz*cb; } }      // e verso il centro
   if(P.anca){ var w=v.y<.092?Math.sin(Math.PI/2*Math.max(0,v.y)/.092):1-.6*sm(.092,.145,v.y); v.x+=P.anca*w; }
   if(P.yaw){ var t=P.yaw*sm(.141,.152,v.y), ct=Math.cos(t), st=Math.sin(t), x2=v.x, z2=v.z; v.x=x2*ct+z2*st; v.z=-x2*st+z2*ct; if(n){ var n1=n.x, n2=n.z; n.x=n1*ct+n2*st; n.z=-n1*st+n2*ct; } }
 }
 RM.figuraPosa=posaVertice;
-var POSE=[{yaw:0,braccio:0,anca:0},{yaw:.4,braccio:0,anca:.0035},{yaw:-.3,braccio:-1,anca:-.003},{yaw:.15,braccio:2,anca:0}];      // le quattro pose ferme delle scene (poche: ogni posa è una maglia in più)
+var POSE=[{yaw:0,braccio:0,anca:0},{yaw:.4,braccio:0,anca:.0035},{yaw:-.3,braccio:-1,anca:-.003},{yaw:.15,braccio:2,anca:0},{yaw:0,braccio:-3,anca:0}];      // le quattro pose ferme delle scene (poche: ogni posa è una maglia in più); la quinta (4 dicembre 2026), la mano destra alzata alla spalla, non la sceglie posaDi (h%4): è quella dei portatori delle lettighe
 function posaDi(j,ferma){ var h=((j*2246822519)>>>0)%1000, br=h%10;      // la posa di una persona, fissa per numero: chi passa per strada ha la testa e un braccio suoi; chi sta fermo in una scena una delle quattro pose
   if(ferma) return POSE[h%4];
   return {yaw:((h*.0377)%1-.5)*(h%3?.5:1.1), braccio:br<6?0:br<8?-1:br<9?1:2, anca:0}; }
@@ -529,10 +529,11 @@ function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), 
       .replace('#include <color_vertex>',['#include <color_vertex>','vColor.xyz=mix(vColor.xyz,color.xyz,fisso);'].join(A))
       .replace('#include <begin_vertex>',['#include <begin_vertex>',
         'float fP=uPasso*5.6+fase; float ao=abs(oscilla); float sg=sign(oscilla);',
-        'float pg=(ao>1.5 && (posa.y>1.5 || abs(posa.y-sg)<0.1))?1.0:0.0;',      // questo braccio è piegato (posaVertice, più sopra)
-        'if(pg>0.5 && transformed.y<0.1125){ vec3 q=transformed; q.y-=0.1115; float b=posa.y>1.5?-1.3:-1.1; float cb=cos(b), sb=sin(b); transformed=vec3(q.x,q.y*cb-q.z*sb+0.1115,q.y*sb+q.z*cb); }',
+        'float alz=step(2.5,abs(posa.y)); float due=(abs(posa.y-2.0)<0.1 || posa.y>3.5)?1.0:0.0; float lt=posa.y-2.0*sign(posa.y)*alz;',      // 4 dicembre 2026: ±3 un braccio alzato alla spalla, 4 tutti e due (posaVertice, più sopra)
+        'float pg=(ao>1.5 && (due>0.5 || abs(lt-sg)<0.1))?1.0:0.0;',      // questo braccio è piegato (posaVertice, più sopra)
+        'if(pg>0.5 && transformed.y<0.1125){ vec3 q=transformed; q.y-=0.1115; float b=alz>0.5?-2.8:(due>0.5?-1.3:-1.1); float cb=cos(b), sb=sin(b); transformed=vec3(q.x,q.y*cb-q.z*sb+0.1115,q.y*sb+q.z*cb); }',
         'transformed.x+=posa.z*(transformed.y<0.092?sin(1.5708*max(transformed.y,0.0)/0.092):1.0-0.6*smoothstep(0.092,0.145,transformed.y));',
-        'if(ao>0.5){ float br=step(1.5,ao); float pv=mix(0.092,0.138,br); float an=sin(fP)*moto*mix(0.42,-0.32,br)*sign(oscilla)*(1.0-0.75*pg);',
+        'if(ao>0.5){ float br=step(1.5,ao); float pv=mix(0.092,0.138,br); float an=sin(fP)*moto*mix(0.42,-0.32,br)*sign(oscilla)*(1.0-mix(0.75,1.0,alz)*pg);',
         '  vec3 q=transformed; q.y-=pv; float ca=cos(an), sa=sin(an); transformed=vec3(q.x,q.y*ca-q.z*sa,q.y*sa+q.z*ca); transformed.y+=pv; }',
         '{ float t=posa.x*smoothstep(0.141,0.152,transformed.y); float ct=cos(t), st=sin(t); transformed.xz=vec2(transformed.x*ct+transformed.z*st,-transformed.x*st+transformed.z*ct); }',      // la testa girata
         'transformed.y+=abs(sin(fP))*0.0035*moto;'].join(A));
@@ -580,12 +581,12 @@ function figureVicine(n){
   var cam=RM.camera.position, lim=.165*RM.vistaU.uPxScala.value/12, lim2=lim*lim, M=null, TB=tabella(EP), T=TB.t, conta=null, tot=0, cx=cam.x, cy=cam.y, cz=cam.z;      // vicina: alta più di dodici pixel sullo schermo
   for(var ii=0;ii<n;ii++){ i=ii<NLP?NP0+ii:ii-NLP; var o=i*3, y=pos[o+1]; if(y<-50) continue;      // 4 dicembre 2026: prima i portatori delle lettighe (in coda alla fila), che da vicino non hanno altro corpo che questo; poi gli altri come prima
     var dx=pos[o]-cx, dz=pos[o+2]-cz, dy=y-cy, d2=dx*dx+dy*dy+dz*dz, mx=pos[o]-prima[i*2], mz=pos[o+2]-prima[i*2+1], mv=mx*mx+mz*mz;
-    if(mv>1e-8 && mv<1) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];
+    if(mv>1e-8 && mv<1 && forza[i]!==2) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];      // i portatori delle lettighe guardano dove va la lettiga (dirF scritto da muoviCarri), anche mentre gira (riserva 559)
     if(d2>lim2 || tot>=max) continue;
     if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
     var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=fz?{yaw:0,braccio:1,anca:0}:lp?POSA_LT[(i-I_LT)%7]:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
     eF.set(0,dirF[i],0); qF.setFromEuler(eF); vF.set(pos[o],piedi[i],pos[o+2]); sF.set(fg.s,fg.s,fg.s); mF.compose(vF,qF,sF); m.setMatrixAt(c,mF);
-    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=mo;
+    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=lp?faseLT(i-I_LT):(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=mo;
     m.geometry.attributes.posa.array[c*3]=ps.yaw*(mo?.6:1); m.geometry.attributes.posa.array[c*3+1]=ps.braccio; m.geometry.attributes.posa.array[c*3+2]=mo?0:(((i>>3)%3)-1)*.0035;      // chi cammina gira meno la testa; chi sta fermo sposta il peso su una gamba
     sF.set(.075*fg.s,1,.075*fg.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF);
     pos[o+1]=-60;                                                                                                           // il punto lontano si spegne
@@ -705,7 +706,8 @@ var C_TENDA=RM.col(0xd9cdb2), C_TETTO=RM.col(0x6a4a30);
    dietro il collo. Posa: l'avambraccio dal lato della stanga piegato in avanti, quella di mezzo con le due mani avanti (le pose che ci sono: posaVertice); disposizione SCHEMA. */
 var X_LT=.5, LZ_LT=2.75, Y_LT=1.44;      // le stanghe: mezzo interasse, mezza lunghezza, quota del centro (m)
 var POSTI_LT=[[-.33,2.33],[0,2.74],[.33,2.33],[-.33,-2.25],[0,-2.52],[.33,-2.25],[0,4.15]];      // dove stanno i sette, in metri nella lettiga (+z avanti): tre davanti, tre dietro (quello di mezzo davanti alla traversa), l'anteambulo
-var POSA_LT=POSTI_LT.map(function(p,k){ return {yaw:0, braccio:k===6?0:p[0]<0?-1:p[0]>0?1:2, anca:0}; });
+var POSA_LT=POSTI_LT.map(function(p,k){ return {yaw:0, braccio:k===6?0:p[0]<0?-3:p[0]>0?3:4, anca:0}; });      // 4 dicembre 2026 (riserva 558): la mano dal lato della stanga alzata alla spalla, sotto la stanga; quelli di mezzo con le due mani alla traversa (posaVertice)
+function faseLT(q){ var k=(q/7)|0, s=q%7; return k*2.3+(s===6?1.1:POSTI_LT[s][1]<0?Math.PI:0); }      // al passo: i tre davanti con la stessa fase, i tre dietro mezzo passo dopo (la stanga non dondola di lato), l'anteambulo col suo
 function portatore(B,x0,z0,fs,veste,braccio){      // un uomo a piedi, la testa verso +z; braccio: x della stanga sopra la spalla (o null)
   var pel=PELLE[(Math.abs(Math.round(x0*7+z0*3)))%PELLE.length];
   [-1,1].forEach(function(s){ var x=x0+s*.09, fa=(s<0?0:Math.PI)+fs;      // poche facce: circa 90 triangoli per uomo
@@ -1009,19 +1011,24 @@ function muoviCarri(dt,fr,nt){
   for(qq=0;qq<NLP;qq++) pos[(I_LT+qq)*3+1]=-60;      // i portatori come persone: solo per le lettighe vicine, qui sotto
   var maxFL=MAXF?(RM.QUALITA.figure[RM.q]||0):0, limL=maxFL?.9*.165*RM.vistaU.uPxScala.value/12:0, cpL=RM.camera.position;      // la stessa distanza delle figure vicine (figureVicine), un poco più stretta perché tutti e sette ci stiano dentro
   for(k=0;k<NLET && k<nL;k++){ v=vie[lV[k]]; np=v.p.length;
-    if(lVira[k]>0){ lVira[k]=Math.max(0,lVira[k]-dt/3); }
-    else { lT[k]+=lDir[k]*lVel[k]*dt; if(lT[k]>lR[k]||lT[k]<-lR[k]){ lT[k]=Math.max(-lR[k],Math.min(lR[k],lT[k])); lDir[k]=-lDir[k]; lVira[k]=1; } }
+    if(lVira[k]<=0){ lT[k]+=lDir[k]*lVel[k]*dt; if(lT[k]>lR[k]||lT[k]<-lR[k]){ lT[k]=Math.max(-lR[k],Math.min(lR[k],lT[k])); lDir[k]=-lDir[k]; lVira[k]=1; } }
     t=Math.max(0,Math.min(np-1.001,lC[k]+lT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
     if(!v.ok[i0] || !v.ok[i0+1]) continue;      // fuori dal lastricato
-    lat=lDir[k]*fornice(pa.x+ex*f,pa.z+ez*f,lDir[k]*ex/el,lDir[k]*ez/el,Math.min(.1+.2*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]));
-    x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
+    var lw=Math.min(.1+.2*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]), cxL=pa.x+ex*f, czL=pa.z+ez*f, ux=ex/el, uz=ez/el;
+    lat=lDir[k]*fornice(cxL,czL,lDir[k]*ux,lDir[k]*uz,lw); ang=Math.atan2(ex,ez)+(lDir[k]<0?Math.PI:0);
+    if(lVira[k]>0){      // 4 dicembre 2026 (riserva 559): in fondo al tratto la lettiga torna indietro su un mezzo giro dalla corsia di prima a quella nuova, al passo, guardando dove va (prima saltava di là dalla via e girava sul posto per tre secondi)
+      var latO=-lDir[k]*fornice(cxL,czL,-lDir[k]*ux,-lDir[k]*uz,lw), mR=(lat+latO)/2, rR=(lat-latO)/2, aR=Math.abs(rR), ph=Math.PI*(1-lVira[k]), dO=-lDir[k];
+      lVira[k]=Math.max(0,lVira[k]-dt/Math.max(2.5,Math.PI*aR*10/1.1));      // la durata dalla lunghezza del mezzo giro, a circa 1,1 m al secondo
+      if(aR>.005){ var uu=dO*aR*Math.sin(ph), tu=dO*aR*Math.cos(ph), tl=rR*Math.sin(ph); lat=mR-rR*Math.cos(ph); cxL+=ux*uu; czL+=uz*uu; ang=Math.atan2(ux*tu-uz*tl,uz*tu+ux*tl); }
+      else ang+=Math.PI*lVira[k];
+    }
+    x=cxL-uz*lat; z=czL+ux*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
     if(occupato(x,z)) continue;
-    ang=Math.atan2(ex,ez)+(lDir[k]<0?Math.PI:0)+(lVira[k]>0?Math.PI*lVira[k]*lVira[k]*(3-2*lVira[k]):0);
     oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix(); mLett.setMatrixAt(cl,oT.matrix);
     var dxL=x-cpL.x, dyL=y-cpL.y, dzL=z-cpL.z, vic=limL>0 && dxL*dxL+dyL*dyL+dzL*dzL<limL*limL, cL=Math.cos(ang), sL=Math.sin(ang);
     mLett.geometry.attributes.tipo.array[cl]=vic?2:1;      // 2: da vicino i bastoncini si spengono e al loro posto ci sono le persone
-    if(vic) for(qq=0;qq<7;qq++){ var jL=I_LT+k*7+qq, oL=jL*3, lx=POSTI_LT[qq][0]*.1, lz=POSTI_LT[qq][1]*.1; pos[oL]=x+lx*cL+lz*sL; pos[oL+2]=z-lx*sL+lz*cL; piedi[jL]=y; pos[oL+1]=y+.2; dirF[jL]=ang; }
-    mLett.geometry.attributes.fase.array[cl]=k*2.3; mLett.geometry.attributes.moto.array[cl]=(MENO_MOTO||lVira[k]>0)?0:1; cl++; }
+    if(vic) for(qq=0;qq<7;qq++){ var jL=I_LT+k*7+qq, oL=jL*3, lx=POSTI_LT[qq][0]*.1, lz=POSTI_LT[qq][1]*.1; pos[oL]=x+lx*cL+lz*sL; pos[oL+2]=z-lx*sL+lz*cL; var qP=RM.quotaStrada?RM.quotaStrada(pos[oL],pos[oL+2]):null; piedi[jL]=qP!=null&&Math.abs(qP-y)<.06?qP:y; pos[oL+1]=piedi[jL]+.2; dirF[jL]=ang; }      // 4 dicembre 2026 (riserva 558): i piedi di ognuno sul lastricato disegnato sotto di lui (sui clivi chi sta davanti sale), non alla quota del centro della lettiga
+    mLett.geometry.attributes.fase.array[cl]=k*2.3; mLett.geometry.attributes.moto.array[cl]=MENO_MOTO?0:1; cl++; }      // anche mentre gira cammina (il mezzo giro, più sopra)
   [[mCarri,cc],[mMuli,cm],[mLett,cl]].forEach(function(q){ var m=q[0], n=q[1]; m.count=n; m.visible=n>0; if(n){ parziale(m.instanceMatrix,n*16); parziale(m.instanceColor,n*3); var A=m.geometry.attributes; parziale(A.fase,n*A.fase.itemSize); parziale(A.moto,n*A.moto.itemSize); parziale(A.tipo,n*A.tipo.itemSize); } });      // solo le istanze contate (sesto giro, si veda parziale)
 }
 function F_(){ return RM.vitaFattore==null?1:RM.vitaFattore; }

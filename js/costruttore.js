@@ -138,8 +138,8 @@ C.prototype.tempio=function(w,d,h,x,z,ry,opz){
   opz=opz||{}; var tetto=opz.tetto||P.coppi, nf=opz.fronte||6, nl=opz.lati||0, hp=opz.podio==null?.5:opz.podio, r=opz.r||Math.min(.16,w/nf*.22);
   return this.dentro(x,0,z,ry||0,function(B){
     B.scatola(w+.5,hp,d+.5,0,0,0,P.travertino);                                                               // podio
-    for(var g=0;g<3;g++) B.scatola(w*.74,hp*(3-g)/3.6,.24,0,0,d/2+.25+.12+g*.24,P.travertino);                // gradinata sulla fronte
-    B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+.25+.37,P.travertino);   // guance della scala
+    if(!opz.senzaScala){ for(var g=0;g<3;g++) B.scatola(w*.74,hp*(3-g)/3.6,.24,0,0,d/2+.25+.12+g*.24,P.travertino);                // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
+      B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+.25+.37,P.travertino); }   // guance della scala
     B.scatola(w*.74,h,d*.66,0,hp,-d*.13,P.marmo);                                                              // cella
     B.vano(0,hp,-d*.13+d*.33+.02,1,0,Math.min(w*.2,.9),h*.72,true);                                            // la porta
     B.colonne(-w/2+r,d/2-r,w/2-r,d/2-r,nf,h,r,hp); if(nf>4) B.colonne(-w/2+r,d/2-r*5,w/2-r,d/2-r*5,nf,h,r,hp);

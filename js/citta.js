@@ -204,10 +204,16 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
    un piano più il tetto: il suolo a monte non arriva a meno di 3 m dalla cima del muro (muro: 72% dell'altezza piena dell'istanza; dopo il 720 le case abitate sono più
    basse e il margine si stringe: il collaudo lo conta). Se neanche così ci sta, la base sale quanto serve perché il piano a monte resti fuori. Mai sopra la regola di prima, mai sotto la quota di prima (b.y0).
    È una casa addossata al colle: a valle al più tre piani in più, a monte esce dal pendio con uno o più piani (schema, detto nel piede). */
+/* 4 dicembre 2026, terzo giro (riserva 519: 31 case sui lotti più ripidi restavano da valle torri con 9-22 m di muro sotto la soglia). Dove il dislivello sotto i muri supera
+   l'altezza del muro più 5 m la casa si fa più piccola attorno al suo centro (al più a metà dei lati), finché il dislivello ci sta: su un pendio forte si costruiva meno
+   largo. Centro, specie, forma e altezza non cambiano; b.ridotta dice di quanto. Quanto e se si restringesse una casa sul pendio nessuna fonte letta lo dice: schema. */
 isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mx=-1e9, mn=1e9, u, v, hh;
-  for(u=0;u<=12;u++) for(v=0;v<=12;v++){ if(u>0 && u<12 && v>0 && v<12 && (u%2 || v%2)) continue;
-    var lx=(u/6-1)*w, lz=(v/6-1)*d; hh=RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c); mx=Math.max(mx,hh); mn=Math.min(mn,hh); }
-  var muro=.72*(b.alt+.15), sopra=mx-(b.tipo===3?.06:.02), base=Math.max(mn+.84,mx-muro+.33)+.15;      // base: la b.y che lascia 9 m a valle, o il piano a monte fuori terra
+  function misura(w,d){ var a=1e9, z=-1e9; for(u=0;u<=12;u++) for(v=0;v<=12;v++){ if(u>0 && u<12 && v>0 && v<12 && (u%2 || v%2)) continue;
+      var lx=(u/6-1)*w, lz=(v/6-1)*d, q=RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c); z=Math.max(z,q); a=Math.min(a,q); } return [a,z]; }
+  var r=misura(w,d); mn=r[0]; mx=r[1];
+  var muro=.72*(b.alt+.15);
+  if(mx-mn>muro+.5){ for(var k=1;k<=10;k++){ var f=1-.05*k; r=misura(w*f,d*f); if(r[1]-r[0]<=muro+.5 || k===10){ b.w*=f; b.d*=f; b.ridotta=f; mn=r[0]; mx=r[1]; break; } } }
+  var sopra=mx-(b.tipo===3?.06:.02), base=Math.max(mn+.84,mx-muro+.33)+.15;      // base: la b.y che lascia 9 m a valle, o il piano a monte fuori terra
   b.y0=b.y; b.yMonte=mx; b.y=Math.max(b.y,Math.min(sopra,base)); b.incassata=b.y<sopra-.05; });
 /* 4 dicembre 2026, secondo giro: dove il terreno disegnato passa molto sotto la casa (zoccolo oltre 3 m) un pezzo fine del suolo lo porta alla quota della casa (RM.ripianiCase
    in js/base.js). Qui, quando le case hanno posto e misura e prima che portici, vicoli, alberi e zoccoli leggano RM.hSuolo */
@@ -1471,7 +1477,7 @@ alberi=(function(){ var L=[alberi[0],[],[],[],[],[],[]];
   return L; })();
 var detAlberi=RM.QUALITA.alberi[RM.q]||0;
 var magliaAlberi=alberi.map(function(l,k){ return istanze(alberoGeo(k,detAlberi),matAlbero,Math.max(1,l.length)); });
-alberi.forEach(function(l){ l.forEach(function(a){ var bA=a.b>=0?isolati[a.b]:null; a.y=!bA?RM.h(a.x,a.z):bA.tipo===3?bA.y-.02:Math.min(RM.h(a.x,a.z),RM.hSuolo(a.x,a.z)); a.q0=-1; }); });      // dentro un lotto (4 dicembre 2026, le case sui pendii): nel giardino della domus sul suo piano, fra i muri di un'insula sul suolo disegnato
+alberi.forEach(function(l){ l.forEach(function(a){ var bA=a.b>=0?isolati[a.b]:null; a.y=!bA?RM.hSuolo(a.x,a.z):bA.tipo===3?bA.y-.02:Math.min(RM.h(a.x,a.z),RM.hSuolo(a.x,a.z)); if(bA&&bA.tipo===3) a.ys=RM.hSuolo(a.x,a.z); a.q0=-1; }); });      // a.ys: nella domus lasciata il piano del giardino non c'è più e l'albero sta sul suolo disegnato (scriviAlberi)      // fuori dai lotti (horti, rive, alberi selvatici; 4 dicembre 2026, riserva 501) sul suolo disegnato, non più su RM.h: negli horti Sallustiani e degli Acilii il terreno disegnato sta fino a 8 m sotto RM.h (piani fermi, maglia larga) e 35-65 alberi restavano sospesi      // dentro un lotto (4 dicembre 2026, le case sui pendii): nel giardino della domus sul suo piano, fra i muri di un'insula sul suolo disegnato
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.alberi[g]||0; if(d===detAlberi) return; detAlberi=d;      // al cambio di gradino si cambia solo la forma: posizioni e scale restano
   magliaAlberi.forEach(function(m,k){ var vecchia=m.geometry; m.geometry=alberoGeo(k,d); vecchia.dispose(); }); });
 magliaAlberi.forEach(function(m,k){ m.count=alberi[k].length; });      // una specie senza alberi non deve lasciare un'istanza nell'origine
@@ -1634,8 +1640,9 @@ function scriviAlberi(anno,k){
   var lista=alberi[k], mosso=false;
   lista.forEach(function(al,j){
     var qa=al.b===-3?RM.sfuma(al.dal,al.dal+70,anno):al.b===-4?1+.5*RM.sfuma(al.cresce,al.cresce+250,anno):al.b<0?1:isolati[al.b].alb;      // gli alberi selvatici degli horti crescono in settant'anni dall'abbandono; quelli piantati, lasciati a sé, continuano a crescere
-    if(qa===al.q0) return;
-    al.q0=qa; mosso=true; d.rotation.set(0,al.r,0); d.position.set(al.x,al.y-.05,al.z); d.scale.setScalar(al.s*qa*1.25); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
+    var bL=al.ys!=null?isolati[al.b]:null, yy=bL&&bL.lasciato!=null&&anno>=bL.lasciato?Math.min(al.y,al.ys):al.y;      // 4 dicembre 2026: nella domus lasciata sul suolo disegnato (prima restava sospeso sul piano del giardino, fino a 3,6 m nell'800)
+    if(qa===al.q0 && yy===al.yq) return;
+    al.q0=qa; al.yq=yy; mosso=true; d.rotation.set(0,al.r,0); d.position.set(al.x,yy-.05,al.z); d.scale.setScalar(al.s*qa*1.25); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
   });
   if(mosso) magliaAlberi[k].instanceMatrix.needsUpdate=true; }
 function PACCHI(){ return vivi.concat(ROVINE,[tettiRotti,macchiaD,macchiaF,vigne,incolti,orti,ortiCasa,portici,balconi,medRec,medPoz,vilRec],macerieV,MED,VIL); }

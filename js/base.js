@@ -581,6 +581,10 @@ function posaSuolo(){
         '  diffuseColor.rgb=mix(diffuseColor.rgb,c0,verde); }',
         TV?VESTE_SUOLO_B:'',
         'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.27,0.25,0.15)*(0.8+0.4*pe),smoothstep(0.025,0.2,vPend)*0.8);',
+        /* le scarpate ripide (4 dicembre 2026, giro dei difetti; riserve 493, 516, 517): oltre i 35-40 gradi il pendio non è più il color paglia chiaro del colle ma terra scura
+           e ciuffi d'erba a chiazze, più scuri dove è più ripido; nessun muro di sostegno (nessuna fonte letta lo dà). Vale per ogni pendio così ripido, ripiani e colli */
+        TV?'float ripS=smoothstep(0.14,0.42,vPend); if(ripS>0.0){ vec3 scS=mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.4,0.62,mcB.g*0.6+mcA.r*0.4)); diffuseColor.rgb=mix(diffuseColor.rgb,scS*(0.72+0.56*mcB.r)*(0.9+0.2*mcA.b),ripS*0.85); }'
+          :'float ripS=smoothstep(0.14,0.42,vPend); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.105,0.083,0.058),vec3(0.078,0.096,0.042),smoothstep(0.35,0.65,pe))*(0.8+0.4*pe),ripS*0.85);',
         /* da vicino il terreno prende una grana più fine (ciuffi, sassi), che sfuma quando ci si allontana e non sfarfalla */
         /* 24 novembre 2026: la grana più fine (g2, passo di 5 cm) si spegne prima dell'altra e il contrasto è più basso: da vicino era una puntinatura dura */
         'float fwS=max(fwidth(vXZ.x),fwidth(vXZ.y)); float vic=1.0-smoothstep(0.03,0.14,fwS); float vic2=1.0-smoothstep(0.015,0.06,fwS);',
@@ -974,14 +978,13 @@ function rivaMilvio(){
 /* Gli altri ripiani (4 dicembre 2026, sera): dove il collaudo trovava le vie sollevate sopra un dosso del terreno, con un gradino accanto (strade.gradini, strade.sospese),
    il terreno sotto la via si fa piano di traverso alla quota media dei due orli (taglia il dosso e riempie la conca); più vie insieme hanno una quota sola dove si toccano;
    il clivo Capitolino (vie 14 e 41 una dopo l'altra) è una rampa continua lisciata, non un ripiano: lo strappo fra i due nastri stava in una salita di oltre il 100% in 11 m. */
-var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7},      // la via Ostiense fra porta Trigemina e la Marmorata
+var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7, tieni:[[-54.674,89.870,4.023,4.553,.3038]]},      // la via Ostiense fra porta Trigemina e la Marmorata
   {via:11, x0:-184, x1:-168, z0:-64, z1:-40, D:2},      // lungo la riva sotto il Vaticano
   {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
   /* il clivo Palatino (4 dicembre 2026, secondo giro): una rampa dall'arco di Tito alla cima, a pendenza costante (circa 25%: il colle del modello sale 39 m in 160 m, rilievo
      accentuato 1,8 volte); prima la via seguiva il pendio fino al 68% e il cammino [19,38] univa le due vie da capi lontani (un tratto finto attraverso il colle) */
   {via:38, anche:[19,14], cammino:true, x0:13, x1:32, z0:12, z1:32.5, D:2, Dmax:3, scarpa:1.5, pend:.3, passi:8, rampa:[[25.25,21.7,2.65],[14.35,31.25,null]]},      // con le vie fra Venere e Roma, l'arco di Tito e il Colosseo
-  {via:5, x0:78, x1:86, z0:19, z1:26, D:2},
-  /* il clivo Capitolino (4 dicembre 2026, secondo giro): una rampa sola dal piede, fra Saturno e Vespasiano, all'ingresso dell'area Capitolina, a pendenza costante (rampa: due punti
+  {via:5, x0:78, x1:86, z0:19, z1:26, D:2},  /* il clivo Capitolino (4 dicembre 2026, secondo giro): una rampa sola dal piede, fra Saturno e Vespasiano, all'ingresso dell'area Capitolina, a pendenza costante (rampa: due punti
      del cammino e le loro quote; null = il terreno). La fonte dà in media 1:8 (12,5%): col rilievo accentuato 1,8 volte la rampa sale del 23%. Dove il terreno del modello è più
      basso della rampa (il piede della rupe) il ripiano è un terrapieno, dove è più alto un taglio nella spalla del colle; i fianchi si allargano col dislivello (scarpa), fino a Dmax */
   {via:[14,41], anche:17, x0:-28.5, x1:-9.5, z0:-2.5, z1:11.5, D:1.5, Dmax:3.4, scarpa:1.5, pend:.27, cammino:true, passi:12, rampa:[[-10.6,-.6,null],[-26.45,4.6,5.89]]},
@@ -1024,6 +1027,7 @@ function ripianiVie(LISTA){
     var i0=Math.max(0,cerca(RIP.XS,x0)), i1=Math.min(n-1,cerca(RIP.XS,x1)), j0=Math.max(0,cerca(RIP.ZS,z0)), j1=Math.min(n-1,cerca(RIP.ZS,z1));
     for(jj=j0;jj<=j1;jj++) for(ii=i0;ii<=i1;ii++){ out.push(2*(jj*n+ii),2*(jj*n+ii)+1); }
     return out; }
+  var LIS=[], v0=pos.length/3, idxPrima=idx.length;      // i punti fini di questa chiamata (per la lisciatura delle scarpate)
   (LISTA||RIPIANI).forEach(function(R){ var i, C=[], SCELTI={}, D, G, peso, pressoFiume=false;      // un ripiano non tocca i triangoli di un altro (i triangoli già presi restano dell'altro)
     if(R.casa){ (function(){ var b=R.casa, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0), hw=b.w/2+R.m, hd=b.d/2+R.m, u, v;      // il pezzo attorno a una casa: i campioni sono il rettangolo del lotto
         D=R.D; G=[]; for(u=-2;u<=2;u++) for(v=-2;v<=2;v++){ var lx=u/2*hw, lz=v/2*hd; G.push({x:b.x+lx*ca+lz*sa, z:b.z-lx*sa+lz*ca, g:1}); }
@@ -1105,8 +1109,16 @@ function ripianiVie(LISTA){
         else y=hb+pw[0]*(pw[1]-hb);
         if(R.salva && !bordo) R.salva.forEach(function(sv){ var cs=Math.cos(sv[4]), sn=Math.sin(sv[4]), dx=x-sv[0], dz=z-sv[1], lx=dx*cs-dz*sn, lz=dx*sn+dz*cs;      // un lotto risparmiato dal ripiano: il terreno torna a RM.h (non più basso del piano)
           var ws=1-RM.sfuma(0,.6,Math.hypot(Math.max(0,Math.abs(lx)-sv[2]/2-.3),Math.max(0,Math.abs(lz)-sv[3]/2-.3))); if(ws>0){ var tg=Math.max(yc,Math.min(RM.h(x,z),Math.max(yc,tettoFermi(x,z)))); y+=ws*(tg-y); } });
-        if(R.fiume && pw[0]>0 && pw[2]>.5 && y<yc) y=Math.max(y,Math.min(yc,RM.h(x,z)-.04));      // sotto l'Aventino, oltre 5 m dall'orlo, il taglio nel colle non scende sotto RM.h: le case sopra la via (posate su RM.h) restano col piede a terra
+        /* 4 dicembre 2026, giro dei difetti: tolto il limite che, sotto l'Aventino, oltre 5 m dall'orlo non lasciava scendere il taglio sotto RM.h (era per le case posate su RM.h;
+           dal lavoro «case sui pendii» la soglia delle case viene dal terreno disegnato, RM.hSuolo). Faceva una parete quasi verticale alta fino a 26 m, con le pieghe dei triangoli
+           fini che la passata dei contorni disegnava come righe scure: ora fra 3 e 30 m dall'orlo il fianco sale a RM.h con una curva morbida, come una scarpata (oltre 30 m il
+           terreno resta quello di prima); il lotto della casa sopra la via presso Santa Sabina (R.tieni: centro, misure e giro della casa) resta al terreno di prima, se no la casa
+           restava con 22 m di muro sotto la soglia. Se le case cambiano posto va rifatto */
+        if(R.fiume && pw[0]>0 && y<yc){ var yT=Math.min(yc,RM.h(x,z)-.04); if(yT>y){ var wT=RM.sfuma(.3,3,pw[2]);
+          (R.tieni||[]).forEach(function(sv){ var cs=Math.cos(sv[4]), sn=Math.sin(sv[4]), dx=x-sv[0], dz=z-sv[1], lx=dx*cs-dz*sn, lz=dx*sn+dz*cs; if(pw[2]>.5) wT=Math.max(wT,1-RM.sfuma(0,.6,Math.hypot(Math.max(0,Math.abs(lx)-sv[2]/2-1),Math.max(0,Math.abs(lz)-sv[3]/2-1)))); });      // R.tieni: i lotti delle case accanto al taglio tengono il terreno di prima
+          y+=(yT-y)*wT; } }
         H[id(a2,b2)]=y;
+        LIS.push({H:H, k:id(a2,b2), fisso:bordo||pw[0]>.97||!R.casa, casa:!!R.casa, lo:(R.casa?yc:-1e9), hi:(R.casa?y:1e9), acqua:pressoFiume&&RM.distFiume(x,z)<7});      // per la lisciatura delle scarpate (g1, 4 dicembre 2026, qui sotto)
         pos.push(x,y,z); uv.push(x/42,z/42);
         col.push(r0*Co.getX(A)+u*Co.getX(B)+v*Co.getX(Cc), r0*Co.getY(A)+u*Co.getY(B)+v*Co.getY(Cc), r0*Co.getZ(A)+u*Co.getZ(B)+v*Co.getZ(Cc));
         urb.push(r0*Ur.getX(A)+u*Ur.getX(B)+v*Ur.getX(Cc), r0*Ur.getY(A)+u*Ur.getY(B)+v*Ur.getY(Cc));
@@ -1117,6 +1129,19 @@ function ripianiVie(LISTA){
         if(a2+b2<n2-1){ var p11=base+id(a2+1,b2+1); if(su) idx.push(p10,p11,p01); else idx.push(p10,p01,p11); } }
       PATCH[t]={xs:xs, zs:zs, n:n2, H:H, id:id, R:R}; quanti++; } });
   if(!quanti) return;
+  /* Le scarpate lisciate (4 dicembre 2026, giro dei difetti; riserve 493, 516, 517). Fra il ripiano e il terreno di fuori la quota seguiva ancora i piani dei triangoli grandi:
+     dove due piani si piegano la scarpata faceva una piega concava, e la passata dei contorni la disegnava come una riga scura. Qui, nei soli pezzi attorno alle case (i terrazzi),
+     i punti della maglia fine fuori dal terrazzo e dal bordo si lisciano sui vicini (otto giri, metà per giro): restano fermi il bordo (nessuna fessura con la maglia grande), il
+     piano del terrazzo, i punti presso l'acqua, e il terreno può solo scendere verso il piano di prima (mai sotto, mai sopra la quota di prima). Nei ripiani delle vie no: lisciare
+     lì spostava il terreno sotto gli orli delle vie (più vie inclinate e gradini nel collaudo). RM.h non cambia. */
+  (function(){ var n=LIS.length; if(!n) return; var KEY={}, gr=new Int32Array(n), ng=0, q, i0=idxPrima;
+    for(q=0;q<n;q++){ var pp=(v0+q)*3, kk=Math.round(pos[pp]*500)*4e6+Math.round(pos[pp+2]*500); if(KEY[kk]==null) KEY[kk]=ng++; gr[q]=KEY[kk]; }      // i punti doppi sui lati fra due triangoli fini sono un punto solo
+    var Y=new Float64Array(ng), FIS=new Uint8Array(ng), LO=new Float64Array(ng).fill(-1e9), HI=new Float64Array(ng).fill(1e9), VIC=[];
+    for(q=0;q<ng;q++) VIC.push([]);
+    for(q=0;q<n;q++){ var g=gr[q], L=LIS[q]; Y[g]=pos[(v0+q)*3+1]; if(L.fisso||L.acqua) FIS[g]=1; LO[g]=Math.max(LO[g],L.lo); HI[g]=Math.min(HI[g],L.hi); }
+    for(q=i0;q<idx.length;q+=3){ var a=gr[idx[q]-v0], b=gr[idx[q+1]-v0], c=gr[idx[q+2]-v0]; VIC[a].push(b,c); VIC[b].push(a,c); VIC[c].push(a,b); }
+    for(var giro=0;giro<8;giro++){ var Y2=Y.slice(); for(q=0;q<ng;q++){ if(FIS[q]) continue; var V=VIC[q]; if(!V.length) continue; var s=0; for(var j=0;j<V.length;j++) s+=Y[V[j]]; Y2[q]=Math.min(HI[q],Math.max(LO[q],Y[q]+.5*(s/V.length-Y[q]))); } Y=Y2; }
+    for(q=0;q<n;q++){ var y2=Y[gr[q]]; pos[(v0+q)*3+1]=y2; LIS[q].H[LIS[q].k]=y2; } })();
   /* le normali: dove il ripiano conta, dalla quota della maglia fine (differenze sui vicini); altrove quelle della maglia grande, interpolate (nessuno scalino di luce sul bordo) */
   var NP=pos.length/3, NN=new Float32Array(NP*3), Fa=new Float32Array(NP*3), j3;
   for(j3=0;j3<idx.length;j3+=3){ var i0=idx[j3], i1=idx[j3+1], i2=idx[j3+2], ux2=pos[i1*3]-pos[i0*3], uy2=pos[i1*3+1]-pos[i0*3+1], uz2=pos[i1*3+2]-pos[i0*3+2], vx2=pos[i2*3]-pos[i0*3], vy2=pos[i2*3+1]-pos[i0*3+1], vz2=pos[i2*3+2]-pos[i0*3+2];
@@ -1351,7 +1376,12 @@ function stradeIncroci(fitta,tenuta,materiale){
   /* i capi sul nastro di un'altra via (4 dicembre 2026, notte): il capo di un pezzo che finisce sulla carreggiata di una via che lo precede prendeva la quota del terreno sotto di
      sé, mentre l'altra via, alzata sopra un dosso, stava più in alto o più in basso (fino a 30 cm nel collaudo). Ora, per precedenza, ogni capo prende la quota del nastro su cui
      finisce e la differenza si spegne verso l'interno del pezzo col 10% della distanza (1 m ogni 10 m), mai sotto il terreno disegnato */
-  function viaSotto(x,z,iv){ var L=G[cella(x,z)]||VUOTO, q, r, b=-1, bm=.15, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(jv===iv || !sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); if(r[0]-r[1]<bm){ bm=r[0]-r[1]; b=jv; } } return b; }
+  function viaSotto(x,z,iv){ var L=G[cella(x,z)]||VUOTO, q, r, b=-1, bm=.15, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(jv===iv || !sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); if(r[0]>1e8) r=segCapo(x,z,jv,L[q+1]); if(r[0]-r[1]<bm){ bm=r[0]-r[1]; b=jv; } } return b; }
+  /* 4 dicembre 2026, giro dei difetti (riserva 490): due vie che si continuano testa a testa. Il capo di quella che viene dopo sta appena oltre il capo dell'altra, e seg() oltre un
+     capo non vede via: il capo non prendeva la quota dell'altra e restava 17-27 cm sopra o sotto. Qui oltre il capo dell'altra si conta la via fino a 4 m (il nastro allungato da
+     allunga() e un margine) */
+  function segCapo(x,z,jv,kk){ var a=V[jv].P[kk], b=V[jv].P[kk+1], dx=b.x-a.x, dz=b.z-a.z, l2=dx*dx+dz*dz||1e-12, t0=((x-a.x)*dx+(z-a.z)*dz)/l2, t=Math.max(0,Math.min(1,t0)), fuori=Math.max(0,-t0,t0-1)*Math.sqrt(l2);
+    if(fuori>.4) return [1e9,a.w]; return [Math.hypot(a.x+dx*t-x,a.z+dz*t-z), a.w+(b.w-a.w)*t]; }
   function quotaNastro(jv,x,z){ var N=nastri[jv], best=null, bd=2, q; if(!N) return null;
     N.pezzi.forEach(function(pz){ if(!pz.YP) return; for(q=pz.a;q<pz.b;q++){ var A=N.Z[q], B=N.Z[q+1], dx=B.x-A.x, dz=B.z-A.z, l2=dx*dx+dz*dz||1e-12, t=Math.max(0,Math.min(1,((x-A.x)*dx+(z-A.z)*dz)/l2)), d=Math.hypot(A.x+dx*t-x,A.z+dz*t-z); if(d<bd){ bd=d; best=[pz,q,t]; } } });
     if(!best) return null; var pz=best[0], j=best[1]-pz.a, A2=N.Z[best[1]], B2=N.Z[best[1]+1];
