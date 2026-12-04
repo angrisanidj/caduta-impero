@@ -199,10 +199,16 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
    perimetro dei muri (13 punti per lato) e nel lotto (7 x 7), meno 70-80 cm (un pianterreno poco incassato a monte); a valle i muri scendono fino a terra (CASA_V) e fino a
    nove metri sono piani abitati (CASA_SOTTO), oltre è sostruzione. La casa non si sposta in pianta, non cambia specie né altezza sopra la soglia; mai più bassa di prima.
    b.y0 resta la quota di prima: la tengono i piani stesi sul lotto (incolto, vigne, orti), che a valle resterebbero sospesi. Fisso per casa: dipende solo dal terreno. */
-isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mx=-1e9, u, v;
+/* Secondo giro, la sera (le «torri»: sui lotti ripidi, 20-28 m di dislivello, la casa tutta sopra il punto più alto aveva da valle fino a 28 m di muro sotto la soglia).
+   Quando il lotto è ripido la casa si INCASSA a monte: la base si ferma 9 m sopra il punto più basso del suolo sotto i muri (mn), purché a monte resti fuori terra almeno
+   un piano più il tetto: il suolo a monte non arriva a meno di 3 m dalla cima del muro (muro: 72% dell'altezza piena dell'istanza; dopo il 720 le case abitate sono più
+   basse e il margine si stringe: il collaudo lo conta). Se neanche così ci sta, la base sale quanto serve perché il piano a monte resti fuori. Mai sopra la regola di prima, mai sotto la quota di prima (b.y0).
+   È una casa addossata al colle: a valle al più tre piani in più, a monte esce dal pendio con uno o più piani (schema, detto nel piede). */
+isolati.forEach(function(b){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b.w/2, d=b.d/2, mx=-1e9, mn=1e9, u, v, hh;
   for(u=0;u<=12;u++) for(v=0;v<=12;v++){ if(u>0 && u<12 && v>0 && v<12 && (u%2 || v%2)) continue;
-    var lx=(u/6-1)*w, lz=(v/6-1)*d; mx=Math.max(mx,RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); }
-  b.y0=b.y; b.yMonte=mx; b.y=Math.max(b.y,mx-(b.tipo===3?.06:.02)); });
+    var lx=(u/6-1)*w, lz=(v/6-1)*d; hh=RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c); mx=Math.max(mx,hh); mn=Math.min(mn,hh); }
+  var muro=.72*(b.alt+.15), sopra=mx-(b.tipo===3?.06:.02), base=Math.max(mn+.84,mx-muro+.33)+.15;      // base: la b.y che lascia 9 m a valle, o il piano a monte fuori terra
+  b.y0=b.y; b.yMonte=mx; b.y=Math.max(b.y,Math.min(sopra,base)); b.incassata=b.y<sopra-.05; });
 /* 4 dicembre 2026, secondo giro: dove il terreno disegnato passa molto sotto la casa (zoccolo oltre 3 m) un pezzo fine del suolo lo porta alla quota della casa (RM.ripianiCase
    in js/base.js). Qui, quando le case hanno posto e misura e prima che portici, vicoli, alberi e zoccoli leggano RM.hSuolo */
 RM.caseConPezzo=RM.ripianiCase?RM.ripianiCase(isolati):0;

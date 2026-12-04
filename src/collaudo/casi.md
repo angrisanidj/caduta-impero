@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 10:34 (commit bbfd2e9). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 10:50 (commit 2bb3cd7). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -53,6 +53,113 @@ case (isolati) col piede più di 50 cm sopra il suolo disegnato in un angolo, o 
 
 Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
+
+## appoggio.incassate
+
+case incassate a monte (solo registro, non è un difetto): il suolo sta più di 1 m sopra la soglia, ma almeno 3 m di muro restano fuori; quanto = metri sopra la soglia
+
+Casi per anno: 235 100, 300 100, 410 99, 550 96, 800 95, 852 95
+
+1. casa (tipo 1, forma 1) incassata di 9.1 m a monte — quanto 9.1 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — 235, 300, 410
+2. casa (tipo 0, forma 0) incassata di 9.1 m a monte — quanto 9.1 — x -165.5, z -192.6 — Fori (96 m) — tutti gli anni
+3. casa (tipo 1, forma 1) incassata di 9.1 m a monte — quanto 9.1 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
+4. casa (tipo 2, forma 2) incassata di 9.1 m a monte — quanto 9.1 — x 404.8, z 53.8 — Tempio di Venere e Roma (91 m) — tutti gli anni
+5. casa (tipo 2, forma 2) incassata di 9.1 m a monte — quanto 9.1 — x 436.5, z 100 — Tempio di Venere e Roma (67 m) — tutti gli anni
+6. casa (tipo 2, forma 6) incassata di 7.7 m a monte — quanto 7.7 — x -224.2, z -82 — Tabularium (66 m) — tutti gli anni
+7. casa (tipo 2, forma 2) incassata di 8.2 m a monte — quanto 8.2 — x 86.2, z -610.3 — Terme di Costantino (109 m) — tutti gli anni
+8. casa (tipo 1, forma 1) incassata di 8.7 m a monte — quanto 8.7 — x 320.1, z -750.4 — Dioscuri del Quirinale (99 m) — tutti gli anni
+9. casa (tipo 2, forma 2) incassata di 9.1 m a monte — quanto 9.1 — x 765.4, z 656.2 — Arco di Dolabella e Silano (120 m) — tutti gli anni
+10. casa (tipo 0, forma 6) incassata di 7.8 m a monte — quanto 7.8 — x 170.5, z -802.6 — Dioscuri del Quirinale (105 m) — tutti gli anni
+11. casa (tipo 2, forma 2) incassata di 8.9 m a monte — quanto 8.9 — x 174.1, z 1144.7 — Circo Massimo (313 m) — tutti gli anni
+12. casa (tipo 0, forma 0) incassata di 9.1 m a monte — quanto 9.1 — x 190.7, z 1198.2 — Circo Massimo (369 m) — tutti gli anni
+13. casa (tipo 2, forma 2) incassata di 5.9 m a monte — quanto 5.9 — x -20.8, z -469.2 — Colonna Traiana (118 m) — tutti gli anni
+14. casa (tipo 2, forma 2) incassata di 8.4 m a monte — quanto 8.4 — x 738.9, z 805.1 — Arco di Dolabella e Silano (87 m) — tutti gli anni
+15. casa (tipo 2, forma 2) incassata di 8.3 m a monte — quanto 8.3 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
+16. casa (tipo 2, forma 2) incassata di 7.9 m a monte — quanto 7.9 — x -196.5, z 1083.5 — Mura serviane (tratto dell'Aventino) (248 m) — 235, 300, 410
+17. casa (tipo 2, forma 2) incassata di 7.2 m a monte — quanto 7.2 — x -192.6, z 906.4 — Circo Massimo (120 m) — tutti gli anni
+18. casa (tipo 0, forma 6) incassata di 8.9 m a monte — quanto 8.9 — x 1092, z 867.5 — Santo Stefano Rotondo (131 m) — tutti gli anni
+19. casa (tipo 2, forma 6) incassata di 5.2 m a monte — quanto 5.2 — x -399.4, z -125.7 — Portico d'Ottavia (113 m) — tutti gli anni
+20. casa (tipo 2, forma 2) incassata di 7.7 m a monte — quanto 7.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
+21. casa (tipo 2, forma 6) incassata di 7.9 m a monte — quanto 7.9 — x 83.7, z 1231.2 — Mura serviane (tratto dell'Aventino) (303 m) — tutti gli anni
+22. casa (tipo 2, forma 2) incassata di 6.5 m a monte — quanto 6.5 — x 510.9, z 738.2 — Tempio di Claudio (206 m) — tutti gli anni
+23. casa (tipo 0, forma 6) incassata di 4.9 m a monte — quanto 4.9 — x 57, z -454.6 — Mercati di Traiano (120 m) — tutti gli anni
+24. casa (tipo 0, forma 6) incassata di 5.9 m a monte — quanto 5.9 — x 120.1, z -778.2 — Dioscuri del Quirinale (120 m) — tutti gli anni
+25. casa (tipo 2, forma 2) incassata di 8.5 m a monte — quanto 8.5 — x 1356.2, z 934.6 — San Giovanni in Laterano (335 m) — tutti gli anni
+26. casa (tipo 1, forma 1) incassata di 4.4 m a monte — quanto 4.4 — x 88.6, z -408.4 — Mercati di Traiano (88 m) — tutti gli anni
+27. casa (tipo 1, forma 1) incassata di 7.5 m a monte — quanto 7.5 — x 256.9, z 1412.1 — Terme di Caracalla (243 m) — tutti gli anni
+28. casa (tipo 2, forma 2) incassata di 7.7 m a monte — quanto 7.7 — x 1333.8, z 711.7 — San Giovanni in Laterano (300 m) — tutti gli anni
+29. casa (tipo 2, forma 2) incassata di 6.7 m a monte — quanto 6.7 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
+30. casa (tipo 0, forma 0) incassata di 6.7 m a monte — quanto 6.7 — x 453.1, z 1216.5 — Terme di Caracalla (213 m) — tutti gli anni
+31. casa (tipo 2, forma 2) incassata di 3.8 m a monte — quanto 3.8 — x 310, z -84.9 — Tempio della Pace (120 m) — tutti gli anni
+32. casa (tipo 2, forma 6) incassata di 4.2 m a monte — quanto 4.2 — x -198.1, z -422.5 — Sepolcro di Bibulo (117 m) — tutti gli anni
+33. casa (tipo 2, forma 2) incassata di 7 m a monte — quanto 7 — x 1168, z 889.8 — Santo Stefano Rotondo (207 m) — tutti gli anni
+34. casa (tipo 0, forma 0) incassata di 5.5 m a monte — quanto 5.5 — x -176.1, z 959.9 — Circo Massimo (150 m) — tutti gli anni
+35. casa (tipo 1, forma 1) incassata di 4.1 m a monte — quanto 4.1 — x -98.7, z -483.8 — Colonna Traiana (114 m) — tutti gli anni
+36. casa (tipo 0, forma 6) incassata di 6.9 m a monte — quanto 6.9 — x 1194.9, z 938.9 — Santo Stefano Rotondo (240 m) — tutti gli anni
+37. casa (tipo 2, forma 6) incassata di 5.9 m a monte — quanto 5.9 — x -534, z 1129.2 — Santa Sabina (226 m) — tutti gli anni
+38. casa (tipo 1, forma 1) incassata di 3.9 m a monte — quanto 3.9 — x -214.7, z -476 — Colonna Traiana (167 m) — tutti gli anni
+39. casa (tipo 0, forma 0) incassata di 5.5 m a monte — quanto 5.5 — x 227.6, z 1128.1 — Circo Massimo (321 m) — tutti gli anni
+40. casa (tipo 2, forma 2) incassata di 6.6 m a monte — quanto 6.6 — x 1270.9, z 961.2 — Santo Stefano Rotondo (319 m) — tutti gli anni
+41. casa (tipo 0, forma 0) incassata di 6.8 m a monte — quanto 6.8 — x 1411.9, z 929 — San Giovanni in Laterano (286 m) — tutti gli anni
+42. casa (tipo 0, forma 0) incassata di 4.8 m a monte — quanto 4.8 — x -456.3, z 812.1 — Santa Sabina (53 m) — 235, 300, 410
+43. casa (tipo 2, forma 2) incassata di 4.3 m a monte — quanto 4.3 — x 745.4, z -43.5 — Terme di Tito (131 m) — tutti gli anni
+44. casa (tipo 0, forma 0) incassata di 6.2 m a monte — quanto 6.2 — x 1389.5, z 706.1 — San Giovanni in Laterano (245 m) — tutti gli anni
+45. casa (tipo 0, forma 0) incassata di 6.4 m a monte — quanto 6.4 — x 1506.6, z 750.6 — San Giovanni in Laterano (128 m) — tutti gli anni
+46. casa (tipo 0, forma 0) incassata di 3.2 m a monte — quanto 3.2 — x -345.9, z -142.3 — Tempio di Giove Capitolino (136 m) — tutti gli anni
+47. casa (tipo 2, forma 6) incassata di 6.3 m a monte — quanto 6.3 — x 1585.3, z 836.2 — San Giovanni in Laterano (93 m) — tutti gli anni
+48. casa (tipo 1, forma 1) incassata di 5.8 m a monte — quanto 5.8 — x 1450.8, z 756.2 — San Giovanni in Laterano (184 m) — tutti gli anni
+49. casa (tipo 2, forma 2) incassata di 4.6 m a monte — quanto 4.6 — x 932.6, z 639.4 — Arco di Dolabella e Silano (168 m) — tutti gli anni
+50. casa (tipo 2, forma 2) incassata di 5.7 m a monte — quanto 5.7 — x 1471.8, z 889.1 — San Giovanni in Laterano (214 m) — tutti gli anni
+51. casa (tipo 0, forma 0) incassata di 5.4 m a monte — quanto 5.4 — x 1541.4, z 801.4 — San Giovanni in Laterano (108 m) — tutti gli anni
+52. casa (tipo 0, forma 0) incassata di 5.3 m a monte — quanto 5.3 — x 1437, z 933 — San Giovanni in Laterano (268 m) — tutti gli anni
+53. casa (tipo 2, forma 6) incassata di 3.3 m a monte — quanto 3.3 — x -341.5, z 621.1 — Ponte Sublicio (130 m) — tutti gli anni
+54. casa (tipo 0, forma 0) incassata di 4.3 m a monte — quanto 4.3 — x -604.1, z 1092.3 — Ponte di Probo (188 m) — tutti gli anni
+55. casa (tipo 0, forma 0) incassata di 5.2 m a monte — quanto 5.2 — x 1550.5, z 880.1 — San Giovanni in Laterano (148 m) — tutti gli anni
+56. casa (tipo 0, forma 0) incassata di 2.6 m a monte — quanto 2.6 — x 166.5, z -393.8 — Mercati di Traiano (134 m) — tutti gli anni
+57. casa (tipo 2, forma 2) incassata di 4 m a monte — quanto 4 — x -464, z 1166.2 — Santa Sabina (251 m) — tutti gli anni
+58. casa (tipo 1, forma 1) incassata di 2.6 m a monte — quanto 2.6 — x -52.4, z -515.4 — Colonna Traiana (149 m) — tutti gli anni
+59. casa (tipo 2, forma 2) incassata di 4.4 m a monte — quanto 4.4 — x 1445.2, z 700.5 — San Giovanni in Laterano (190 m) — tutti gli anni
+60. casa (tipo 1, forma 1) incassata di 4.3 m a monte — quanto 4.3 — x 1548.4, z 59.2 — Horti di Mecenate (292 m) — tutti gli anni
+61. casa (tipo 2, forma 2) incassata di 3 m a monte — quanto 3 — x -295.8, z 762.5 — Circo Massimo (145 m) — tutti gli anni
+62. casa (tipo 2, forma 2) incassata di 2.8 m a monte — quanto 2.8 — x 806.2, z -152.9 — Terme di Traiano (170 m) — tutti gli anni
+63. casa (tipo 2, forma 2) incassata di 3.2 m a monte — quanto 3.2 — x 988.3, z 633.8 — Arco di Dolabella e Silano (213 m) — tutti gli anni
+64. casa (tipo 2, forma 2) incassata di 3.1 m a monte — quanto 3.1 — x -1149.8, z 184.6 — Mulini sul Tevere (108 m) — tutti gli anni
+65. casa (tipo 2, forma 6) incassata di 3.1 m a monte — quanto 3.1 — x -286.9, z 1170 — Mura serviane (tratto dell'Aventino) (173 m) — tutti gli anni
+66. casa (tipo 0, forma 0) incassata di 2.5 m a monte — quanto 2.5 — x 295.7, z -800.9 — Dioscuri del Quirinale (114 m) — tutti gli anni
+67. casa (tipo 5, forma 5) incassata di 4.1 m a monte — quanto 4.1 — x -587.2, z -2014.7 — Horti degli Acilii (155 m) — tutti gli anni
+68. casa (tipo 0, forma 0) incassata di 1.7 m a monte — quanto 1.7 — x 341.6, z -38.6 — Basilica di Massenzio (116 m) — tutti gli anni
+69. casa (tipo 2, forma 2) incassata di 3.1 m a monte — quanto 3.1 — x 1476.6, z 25.8 — Horti di Mecenate (230 m) — tutti gli anni
+70. casa (tipo 4, forma 4) incassata di 3.7 m a monte — quanto 3.7 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
+71. casa (tipo 2, forma 6) incassata di 3.4 m a monte — quanto 3.4 — x 1859.6, z 111.9 — Horti Liciniani (365 m) — tutti gli anni
+72. casa (tipo 5, forma 5) incassata di 3.4 m a monte — quanto 3.4 — x -1713.4, z 926.9 — Horti di Cesare (291 m) — tutti gli anni
+73. casa (tipo 1, forma 1) incassata di 3.1 m a monte — quanto 3.1 — x -1781.1, z 415 — Cantine del vino (560 m) — tutti gli anni
+74. casa (tipo 0, forma 0) incassata di 2.8 m a monte — quanto 2.8 — x 1620.2, z 92.6 — Horti Lamiani (337 m) — tutti gli anni
+75. casa (tipo 0, forma 0) incassata di 1.4 m a monte — quanto 1.4 — x 151.9, z -316 — Foro di Augusto e tempio di Marte Ultore (94 m) — tutti gli anni
+76. casa (tipo 0, forma 6) incassata di 2.3 m a monte — quanto 2.3 — x 170.3, z 1321.7 — Terme di Caracalla (354 m) — tutti gli anni
+77. casa (tipo 2, forma 6) incassata di 2.7 m a monte — quanto 2.7 — x 1515.7, z 924 — San Giovanni in Laterano (204 m) — tutti gli anni
+78. casa (tipo 0, forma 0) incassata di 1.7 m a monte — quanto 1.7 — x 765.8, z 854.3 — Arco di Dolabella e Silano (101 m) — tutti gli anni
+79. casa (tipo 2, forma 2) incassata di 1.8 m a monte — quanto 1.8 — x 1145.7, z 965.8 — Santo Stefano Rotondo (202 m) — tutti gli anni
+80. casa (tipo 4, forma 4) incassata di 2.1 m a monte — quanto 2.1 — x -1694.2, z 979.5 — Horti di Cesare (238 m) — tutti gli anni
+81. casa (tipo 2, forma 2) incassata di 1.2 m a monte — quanto 1.2 — x 269.7, z -726.1 — Dioscuri del Quirinale (43 m) — 235, 300
+82. casa (tipo 5, forma 5) incassata di 1.9 m a monte — quanto 1.9 — x 1914.5, z 100.7 — Horti Liciniani (313 m) — tutti gli anni
+83. casa (tipo 0, forma 0) incassata di 1.4 m a monte — quanto 1.4 — x 841.8, z 876.6 — Santo Stefano Rotondo (87 m) — 235, 300, 410, 550
+84. casa (tipo 1, forma 1) incassata di 1.9 m a monte — quanto 1.9 — x 2013.1, z 23.6 — Horti Liciniani (188 m) — tutti gli anni
+85. casa (tipo 3, forma 7) incassata di 1.3 m a monte — quanto 1.3 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
+86. casa (tipo 0, forma 6) incassata di 1.6 m a monte — quanto 1.6 — x -1594, z 764 — Horti di Cesare (390 m) — tutti gli anni
+87. casa (tipo 2, forma 2) incassata di 1.3 m a monte — quanto 1.3 — x 354.9, z 1270.2 — Terme di Caracalla (227 m) — tutti gli anni
+88. casa (tipo 4, forma 4) incassata di 1.7 m a monte — quanto 1.7 — x -1689.2, z 1156.5 — Horti di Cesare (138 m) — tutti gli anni
+89. casa (tipo 5, forma 5) incassata di 1.6 m a monte — quanto 1.6 — x -1855.2, z 254.2 — Cantine del vino (499 m) — tutti gli anni
+90. casa (tipo 2, forma 2) incassata di 1.1 m a monte — quanto 1.1 — x -934.4, z 284.8 — Isola Tiberina (183 m) — tutti gli anni
+91. casa (tipo 1, forma 1) incassata di 1.2 m a monte — quanto 1.2 — x 1044, z 628.2 — Santo Stefano Rotondo (254 m) — tutti gli anni
+92. casa (tipo 0, forma 6) incassata di 1.3 m a monte — quanto 1.3 — x 203.4, z 1428.7 — Terme di Caracalla (291 m) — tutti gli anni
+93. casa (tipo 5, forma 5) incassata di 1.6 m a monte — quanto 1.6 — x -2031.7, z 268 — Cantine del vino (657 m) — tutti gli anni
+94. casa (tipo 4, forma 4) incassata di 1.4 m a monte — quanto 1.4 — x 1683.8, z 90.4 — Horti Lamiani (325 m) — tutti gli anni
+95. casa (tipo 2, forma 6) incassata di 1.1 m a monte — quanto 1.1 — x 120.6, z 1161.2 — Circo Massimo (312 m) — tutti gli anni
+96. casa (tipo 1, forma 1) incassata di 1.4 m a monte — quanto 1.4 — x -1685, z 678 — Horti di Cesare (498 m) — tutti gli anni
+97. casa (tipo 2, forma 6) incassata di 1.1 m a monte — quanto 1.1 — x -1221.6, z 151.2 — Ponte Aurelio (103 m) — tutti gli anni
+98. casa (tipo 3, forma 3) incassata di 1 m a monte — quanto 1 — x -340.4, z 1186.6 — Mura serviane (tratto dell'Aventino) (183 m) — tutti gli anni
+99. casa (tipo 5, forma 5) incassata di 1.2 m a monte — quanto 1.2 — x -1847.1, z 1214.1 — Horti di Cesare (291 m) — tutti gli anni
+100. casa (tipo 4, forma 4) incassata di 1.1 m a monte — quanto 1.1 — x -1636.6, z 1137.3 — Horti di Cesare (94 m) — tutti gli anni
 
 ## appoggio.istanze
 
@@ -140,164 +247,67 @@ Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
 ## appoggio.sepolte
 
-case (isolati, anche in rovina e i lotti dei nuclei altomedievali) sepolte: il suolo disegnato, nella griglia 7 x 7 del lotto o lungo il perimetro dei muri, sta più di 1 m sopra la soglia (b.y meno 60 cm, 20 cm per le domus: il piano del pianterreno); quanto = metri
+case (isolati, anche in rovina e i lotti dei nuclei altomedievali) sepolte: il suolo disegnato, nella griglia 7 x 7 del lotto o lungo il perimetro dei muri, arriva a meno di 3 m dalla cima del muro, o sopra (dal 4 dicembre 2026, sera; prima: più di 1 m sopra la soglia); quanto = metri che mancano ai 3 m
 
-Casi per anno: 235 4, 300 4, 410 4, 550 4, 800 4, 852 4
+Casi per anno: 235 0, 300 0, 410 0, 550 2, 800 2, 852 2
 
-1. casa (tipo 2, forma 6) sepolta di 1.3 m sopra la soglia — quanto 1.3 — x 120.6, z 1161.2 — Circo Massimo (312 m) — tutti gli anni
-2. casa (tipo 1, forma 1) sepolta di 1.1 m sopra la soglia — quanto 1.1 — x -155.7, z 836.4 — Circo Massimo (45 m) — tutti gli anni
-3. casa (tipo 0, forma 6) sepolta di 1.1 m sopra la soglia — quanto 1.1 — x -122.6, z 943.4 — Circo Massimo (108 m) — tutti gli anni
-4. casa (tipo 2, forma 2) sepolta di 1 m sopra la soglia — quanto 1 — x 372.6, z 1069.1 — Settizodio (293 m) — tutti gli anni
+1. casa (tipo 1, forma 1) sepolta: il suolo a -1.7 m dalla cima del muro — quanto 4.7 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — 800, 852
+2. casa (tipo 2, forma 2) sepolta: il suolo a -1 m dalla cima del muro — quanto 4 — x -196.5, z 1083.5 — Mura serviane (tratto dell'Aventino) (248 m) — 800, 852
+3. casa (tipo 1, forma 1) sepolta: il suolo a 2.1 m dalla cima del muro — quanto 0.9 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — 550
+4. casa (tipo 2, forma 2) sepolta: il suolo a 2.8 m dalla cima del muro — quanto 0.2 — x -196.5, z 1083.5 — Mura serviane (tratto dell'Aventino) (248 m) — 550
 
 ## appoggio.sottoSoglia
 
 case (isolati) con più di 9 m di muro sotto la soglia (dalla base della casa, b.y meno 1,5 m, al suolo disegnato più basso del lotto): i lotti troppo ripidi per un terrazzo; quanto = metri
 
-Casi per anno: 235 101, 300 101, 410 99, 550 98, 800 97, 852 97
+Casi per anno: 235 31, 300 31, 410 30, 550 29, 800 29, 852 29
 
-1. casa (tipo 1, forma 1) con 28 m di muro sotto la soglia — quanto 28 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
-2. casa (tipo 1, forma 1) con 26.4 m di muro sotto la soglia — quanto 26.4 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
-3. casa (tipo 0, forma 0) con 17.2 m di muro sotto la soglia — quanto 17.2 — x -165.5, z -192.6 — Fori (96 m) — tutti gli anni
-4. casa (tipo 2, forma 2) con 16.9 m di muro sotto la soglia — quanto 16.9 — x 436.5, z 100 — Tempio di Venere e Roma (67 m) — tutti gli anni
-5. casa (tipo 2, forma 2) con 15.8 m di muro sotto la soglia — quanto 15.8 — x 404.8, z 53.8 — Tempio di Venere e Roma (91 m) — tutti gli anni
-6. casa (tipo 2, forma 2) con 24.1 m di muro sotto la soglia — quanto 24.1 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
-7. casa (tipo 2, forma 2) con 22.7 m di muro sotto la soglia — quanto 22.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
-8. casa (tipo 3, forma 3) con 15 m di muro sotto la soglia — quanto 15 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
-9. casa (tipo 2, forma 2) con 20.5 m di muro sotto la soglia — quanto 20.5 — x 738.9, z 805.1 — Arco di Dolabella e Silano (87 m) — tutti gli anni
-10. casa (tipo 2, forma 2) con 21.2 m di muro sotto la soglia — quanto 21.2 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
-11. casa (tipo 2, forma 6) con 21.3 m di muro sotto la soglia — quanto 21.3 — x -534, z 1129.2 — Santa Sabina (226 m) — tutti gli anni
-12. casa (tipo 2, forma 2) con 18.9 m di muro sotto la soglia — quanto 18.9 — x 765.4, z 656.2 — Arco di Dolabella e Silano (120 m) — tutti gli anni
-13. casa (tipo 1, forma 1) con 16.4 m di muro sotto la soglia — quanto 16.4 — x 320.1, z -750.4 — Dioscuri del Quirinale (99 m) — tutti gli anni
-14. casa (tipo 0, forma 0) con 19.9 m di muro sotto la soglia — quanto 19.9 — x 190.7, z 1198.2 — Circo Massimo (369 m) — tutti gli anni
-15. casa (tipo 1, forma 1) con 12.5 m di muro sotto la soglia — quanto 12.5 — x 88.6, z -408.4 — Mercati di Traiano (88 m) — tutti gli anni
-16. casa (tipo 0, forma 6) con 15.8 m di muro sotto la soglia — quanto 15.8 — x 170.5, z -802.6 — Dioscuri del Quirinale (105 m) — tutti gli anni
-17. casa (tipo 2, forma 2) con 12.6 m di muro sotto la soglia — quanto 12.6 — x -20.8, z -469.2 — Colonna Traiana (118 m) — tutti gli anni
-18. casa (tipo 2, forma 6) con 10.2 m di muro sotto la soglia — quanto 10.2 — x -224.2, z -82 — Tabularium (66 m) — tutti gli anni
-19. casa (tipo 0, forma 0) con 11.3 m di muro sotto la soglia — quanto 11.3 — x -345.9, z -142.3 — Tempio di Giove Capitolino (136 m) — tutti gli anni
-20. casa (tipo 4, forma 4) con 24.9 m di muro sotto la soglia — quanto 24.9 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
-21. casa (tipo 2, forma 6) con 12 m di muro sotto la soglia — quanto 12 — x -198.1, z -422.5 — Sepolcro di Bibulo (117 m) — tutti gli anni
-22. casa (tipo 3, forma 7) con 17.4 m di muro sotto la soglia — quanto 17.4 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
-23. casa (tipo 0, forma 6) con 18.6 m di muro sotto la soglia — quanto 18.6 — x 1092, z 867.5 — Santo Stefano Rotondo (131 m) — tutti gli anni
-24. casa (tipo 1, forma 1) con 11.8 m di muro sotto la soglia — quanto 11.8 — x -214.7, z -476 — Colonna Traiana (167 m) — tutti gli anni
-25. casa (tipo 2, forma 2) con 20.5 m di muro sotto la soglia — quanto 20.5 — x 1356.2, z 934.6 — San Giovanni in Laterano (335 m) — tutti gli anni
-26. casa (tipo 0, forma 6) con 19.2 m di muro sotto la soglia — quanto 19.2 — x 1194.9, z 938.9 — Santo Stefano Rotondo (240 m) — tutti gli anni
-27. casa (tipo 2, forma 2) con 14.4 m di muro sotto la soglia — quanto 14.4 — x 510.9, z 738.2 — Tempio di Claudio (206 m) — tutti gli anni
-28. casa (tipo 0, forma 0) con 10.7 m di muro sotto la soglia — quanto 10.7 — x 166.5, z -393.8 — Mercati di Traiano (134 m) — tutti gli anni
-29. casa (tipo 2, forma 2) con 16.1 m di muro sotto la soglia — quanto 16.1 — x 174.1, z 1144.7 — Circo Massimo (313 m) — tutti gli anni
-30. casa (tipo 2, forma 2) con 9.8 m di muro sotto la soglia — quanto 9.8 — x 310, z -84.9 — Tempio della Pace (120 m) — tutti gli anni
-31. casa (tipo 2, forma 2) con 15.4 m di muro sotto la soglia — quanto 15.4 — x -196.5, z 1083.5 — Mura serviane (tratto dell'Aventino) (248 m) — tutti gli anni
-32. casa (tipo 0, forma 0) con 9.8 m di muro sotto la soglia — quanto 9.8 — x 341.6, z -38.6 — Basilica di Massenzio (116 m) — tutti gli anni
-33. casa (tipo 2, forma 2) con 14 m di muro sotto la soglia — quanto 14 — x -192.6, z 906.4 — Circo Massimo (120 m) — tutti gli anni
-34. casa (tipo 1, forma 1) con 10.7 m di muro sotto la soglia — quanto 10.7 — x -52.4, z -515.4 — Colonna Traiana (149 m) — tutti gli anni
-35. casa (tipo 0, forma 0) con 9.5 m di muro sotto la soglia — quanto 9.5 — x 151.9, z -316 — Foro di Augusto e tempio di Marte Ultore (94 m) — tutti gli anni
-36. casa (tipo 0, forma 0) con 17.6 m di muro sotto la soglia — quanto 17.6 — x 1389.5, z 706.1 — San Giovanni in Laterano (245 m) — tutti gli anni
-37. casa (tipo 2, forma 2) con 11.1 m di muro sotto la soglia — quanto 11.1 — x 86.2, z -610.3 — Terme di Costantino (109 m) — tutti gli anni
-38. casa (tipo 2, forma 6) con 9.7 m di muro sotto la soglia — quanto 9.7 — x -399.4, z -125.7 — Portico d'Ottavia (113 m) — tutti gli anni
-39. casa (tipo 0, forma 0) con 13.2 m di muro sotto la soglia — quanto 13.2 — x -176.1, z 959.9 — Circo Massimo (150 m) — tutti gli anni
-40. casa (tipo 2, forma 6) con 11.4 m di muro sotto la soglia — quanto 11.4 — x -341.5, z 621.1 — Ponte Sublicio (130 m) — tutti gli anni
-41. casa (tipo 0, forma 6) con 11.8 m di muro sotto la soglia — quanto 11.8 — x 120.1, z -778.2 — Dioscuri del Quirinale (120 m) — tutti gli anni
-42. casa (tipo 2, forma 6) con 14.7 m di muro sotto la soglia — quanto 14.7 — x 83.7, z 1231.2 — Mura serviane (tratto dell'Aventino) (303 m) — tutti gli anni
-43. casa (tipo 0, forma 6) con 9.4 m di muro sotto la soglia — quanto 9.4 — x 57, z -454.6 — Mercati di Traiano (120 m) — tutti gli anni
-44. casa (tipo 1, forma 1) con 9.4 m di muro sotto la soglia — quanto 9.4 — x -98.7, z -483.8 — Colonna Traiana (114 m) — tutti gli anni
-45. casa (tipo 0, forma 0) con 17.1 m di muro sotto la soglia — quanto 17.1 — x 1550.5, z 880.1 — San Giovanni in Laterano (148 m) — tutti gli anni
-46. casa (tipo 0, forma 0) con 16.6 m di muro sotto la soglia — quanto 16.6 — x 1437, z 933 — San Giovanni in Laterano (268 m) — tutti gli anni
-47. casa (tipo 2, forma 2) con 15.1 m di muro sotto la soglia — quanto 15.1 — x 1168, z 889.8 — Santo Stefano Rotondo (207 m) — tutti gli anni
-48. casa (tipo 0, forma 0) con 13 m di muro sotto la soglia — quanto 13 — x 227.6, z 1128.1 — Circo Massimo (321 m) — tutti gli anni
-49. casa (tipo 2, forma 2) con 10.9 m di muro sotto la soglia — quanto 10.9 — x -295.8, z 762.5 — Circo Massimo (145 m) — tutti gli anni
-50. casa (tipo 1, forma 1) con 15.8 m di muro sotto la soglia — quanto 15.8 — x 1450.8, z 756.2 — San Giovanni in Laterano (184 m) — tutti gli anni
-51. casa (tipo 1, forma 1) con 14.3 m di muro sotto la soglia — quanto 14.3 — x 256.9, z 1412.1 — Terme di Caracalla (243 m) — tutti gli anni
-52. casa (tipo 2, forma 2) con 12.4 m di muro sotto la soglia — quanto 12.4 — x 932.6, z 639.4 — Arco di Dolabella e Silano (168 m) — tutti gli anni
-53. casa (tipo 0, forma 0) con 11.2 m di muro sotto la soglia — quanto 11.2 — x -456.3, z 812.1 — Santa Sabina (53 m) — 235, 300, 410
-54. casa (tipo 2, forma 2) con 10.1 m di muro sotto la soglia — quanto 10.1 — x 745.4, z -43.5 — Terme di Tito (131 m) — tutti gli anni
-55. casa (tipo 2, forma 2) con 15.4 m di muro sotto la soglia — quanto 15.4 — x 1471.8, z 889.1 — San Giovanni in Laterano (214 m) — tutti gli anni
-56. casa (tipo 2, forma 2) con 10.1 m di muro sotto la soglia — quanto 10.1 — x 806.2, z -152.9 — Terme di Traiano (170 m) — tutti gli anni
-57. casa (tipo 0, forma 0) con 12.4 m di muro sotto la soglia — quanto 12.4 — x -604.1, z 1092.3 — Ponte di Probo (188 m) — tutti gli anni
-58. casa (tipo 2, forma 2) con 14.3 m di muro sotto la soglia — quanto 14.3 — x 1270.9, z 961.2 — Santo Stefano Rotondo (319 m) — tutti gli anni
-59. casa (tipo 0, forma 0) con 12.4 m di muro sotto la soglia — quanto 12.4 — x 453.1, z 1216.5 — Terme di Caracalla (213 m) — tutti gli anni
-60. casa (tipo 0, forma 0) con 14.4 m di muro sotto la soglia — quanto 14.4 — x 1506.6, z 750.6 — San Giovanni in Laterano (128 m) — tutti gli anni
-61. casa (tipo 0, forma 0) con 14.2 m di muro sotto la soglia — quanto 14.2 — x 1411.9, z 929 — San Giovanni in Laterano (286 m) — tutti gli anni
-62. casa (tipo 2, forma 2) con 11.3 m di muro sotto la soglia — quanto 11.3 — x 988.3, z 633.8 — Arco di Dolabella e Silano (213 m) — tutti gli anni
-63. casa (tipo 0, forma 0) con 9.6 m di muro sotto la soglia — quanto 9.6 — x 295.7, z -800.9 — Dioscuri del Quirinale (114 m) — tutti gli anni
-64. casa (tipo 2, forma 6) con 14.4 m di muro sotto la soglia — quanto 14.4 — x 1585.3, z 836.2 — San Giovanni in Laterano (93 m) — tutti gli anni
-65. casa (tipo 2, forma 2) con 11.1 m di muro sotto la soglia — quanto 11.1 — x -1149.8, z 184.6 — Mulini sul Tevere (108 m) — tutti gli anni
-66. casa (tipo 2, forma 6) con 11.2 m di muro sotto la soglia — quanto 11.2 — x -286.9, z 1170 — Mura serviane (tratto dell'Aventino) (173 m) — tutti gli anni
-67. casa (tipo 2, forma 2) con 9 m di muro sotto la soglia — quanto 9 — x 269.7, z -726.1 — Dioscuri del Quirinale (43 m) — 235, 300
-68. casa (tipo 2, forma 2) con 11.4 m di muro sotto la soglia — quanto 11.4 — x -464, z 1166.2 — Santa Sabina (251 m) — tutti gli anni
-69. casa (tipo 0, forma 0) con 13.5 m di muro sotto la soglia — quanto 13.5 — x 1541.4, z 801.4 — San Giovanni in Laterano (108 m) — tutti gli anni
-70. casa (tipo 2, forma 2) con 12.5 m di muro sotto la soglia — quanto 12.5 — x 1445.2, z 700.5 — San Giovanni in Laterano (190 m) — tutti gli anni
-71. casa (tipo 2, forma 2) con 9.2 m di muro sotto la soglia — quanto 9.2 — x -934.4, z 284.8 — Isola Tiberina (183 m) — tutti gli anni
-72. casa (tipo 3, forma 3) con 10.3 m di muro sotto la soglia — quanto 10.3 — x -340.4, z 1186.6 — Mura serviane (tratto dell'Aventino) (183 m) — tutti gli anni
-73. casa (tipo 0, forma 0) con 9.7 m di muro sotto la soglia — quanto 9.7 — x 765.8, z 854.3 — Arco di Dolabella e Silano (101 m) — tutti gli anni
-74. casa (tipo 2, forma 2) con 9 m di muro sotto la soglia — quanto 9 — x -1006.2, z 251.4 — Mulini sul Tevere (199 m) — tutti gli anni
-75. casa (tipo 0, forma 6) con 10.3 m di muro sotto la soglia — quanto 10.3 — x 170.3, z 1321.7 — Terme di Caracalla (354 m) — tutti gli anni
-76. casa (tipo 0, forma 0) con 9.5 m di muro sotto la soglia — quanto 9.5 — x 841.8, z 876.6 — Santo Stefano Rotondo (87 m) — 235, 300, 410, 550
-77. casa (tipo 1, forma 1) con 9.3 m di muro sotto la soglia — quanto 9.3 — x 1044, z 628.2 — Santo Stefano Rotondo (254 m) — tutti gli anni
-78. casa (tipo 2, forma 6) con 9.2 m di muro sotto la soglia — quanto 9.2 — x -1221.6, z 151.2 — Ponte Aurelio (103 m) — tutti gli anni
-79. casa (tipo 2, forma 2) con 10.2 m di muro sotto la soglia — quanto 10.2 — x 1476.6, z 25.8 — Horti di Mecenate (230 m) — tutti gli anni
-80. casa (tipo 2, forma 2) con 9.4 m di muro sotto la soglia — quanto 9.4 — x 354.9, z 1270.2 — Terme di Caracalla (227 m) — tutti gli anni
-81. casa (tipo 1, forma 1) con 10.1 m di muro sotto la soglia — quanto 10.1 — x 1548.4, z 59.2 — Horti di Mecenate (292 m) — tutti gli anni
-82. casa (tipo 2, forma 2) con 9.9 m di muro sotto la soglia — quanto 9.9 — x 1333.8, z 711.7 — San Giovanni in Laterano (300 m) — tutti gli anni
-83. casa (tipo 2, forma 2) con 9.8 m di muro sotto la soglia — quanto 9.8 — x 1145.7, z 965.8 — Santo Stefano Rotondo (202 m) — tutti gli anni
-84. casa (tipo 2, forma 6) con 10.5 m di muro sotto la soglia — quanto 10.5 — x 1515.7, z 924 — San Giovanni in Laterano (204 m) — tutti gli anni
-85. casa (tipo 0, forma 0) con 9.5 m di muro sotto la soglia — quanto 9.5 — x 1620.2, z 92.6 — Horti Lamiani (337 m) — tutti gli anni
-86. casa (tipo 2, forma 6) con 10.2 m di muro sotto la soglia — quanto 10.2 — x 1859.6, z 111.9 — Horti Liciniani (365 m) — tutti gli anni
-87. casa (tipo 4, forma 4) con 9.5 m di muro sotto la soglia — quanto 9.5 — x 1683.8, z 90.4 — Horti Lamiani (325 m) — tutti gli anni
-88. casa (tipo 0, forma 6) con 9.5 m di muro sotto la soglia — quanto 9.5 — x -1594, z 764 — Horti di Cesare (390 m) — tutti gli anni
-89. casa (tipo 5, forma 5) con 10 m di muro sotto la soglia — quanto 10 — x 1914.5, z 100.7 — Horti Liciniani (313 m) — tutti gli anni
-90. casa (tipo 1, forma 1) con 9.5 m di muro sotto la soglia — quanto 9.5 — x -1685, z 678 — Horti di Cesare (498 m) — tutti gli anni
-91. casa (tipo 1, forma 1) con 9.5 m di muro sotto la soglia — quanto 9.5 — x -1781.1, z 415 — Cantine del vino (560 m) — tutti gli anni
-92. casa (tipo 5, forma 5) con 10.3 m di muro sotto la soglia — quanto 10.3 — x -587.2, z -2014.7 — Horti degli Acilii (155 m) — tutti gli anni
-93. casa (tipo 4, forma 4) con 10.1 m di muro sotto la soglia — quanto 10.1 — x -1689.2, z 1156.5 — Horti di Cesare (138 m) — tutti gli anni
-94. casa (tipo 5, forma 5) con 9.6 m di muro sotto la soglia — quanto 9.6 — x -1713.4, z 926.9 — Horti di Cesare (291 m) — tutti gli anni
-95. casa (tipo 4, forma 4) con 9.1 m di muro sotto la soglia — quanto 9.1 — x -1704.2, z 625.4 — Horti di Cesare (554 m) — tutti gli anni
-96. casa (tipo 4, forma 4) con 9.5 m di muro sotto la soglia — quanto 9.5 — x -1694.2, z 979.5 — Horti di Cesare (238 m) — tutti gli anni
-97. casa (tipo 5, forma 5) con 9.2 m di muro sotto la soglia — quanto 9.2 — x -1855.2, z 254.2 — Cantine del vino (499 m) — tutti gli anni
-98. casa (tipo 4, forma 4) con 9.2 m di muro sotto la soglia — quanto 9.2 — x -1636.6, z 1137.3 — Horti di Cesare (94 m) — tutti gli anni
-99. casa (tipo 1, forma 1) con 9.2 m di muro sotto la soglia — quanto 9.2 — x 2013.1, z 23.6 — Horti Liciniani (188 m) — tutti gli anni
-100. casa (tipo 5, forma 5) con 9.2 m di muro sotto la soglia — quanto 9.2 — x -2031.7, z 268 — Cantine del vino (657 m) — tutti gli anni
-101. casa (tipo 5, forma 5) con 9.3 m di muro sotto la soglia — quanto 9.3 — x -1847.1, z 1214.1 — Horti di Cesare (291 m) — tutti gli anni
+1. casa (tipo 1, forma 1) con 19.6 m di muro sotto la soglia — quanto 19.6 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
+2. casa (tipo 1, forma 1) con 18.1 m di muro sotto la soglia — quanto 18.1 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
+3. casa (tipo 3, forma 3) con 15 m di muro sotto la soglia — quanto 15 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
+4. casa (tipo 0, forma 0) con 10.2 m di muro sotto la soglia — quanto 10.2 — x -165.5, z -192.6 — Fori (96 m) — tutti gli anni
+5. casa (tipo 3, forma 7) con 16.9 m di muro sotto la soglia — quanto 16.9 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
+6. casa (tipo 2, forma 6) con 9.4 m di muro sotto la soglia — quanto 9.4 — x -224.2, z -82 — Tabularium (66 m) — tutti gli anni
+7. casa (tipo 2, forma 2) con 16.6 m di muro sotto la soglia — quanto 16.6 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
+8. casa (tipo 2, forma 2) con 10.2 m di muro sotto la soglia — quanto 10.2 — x 404.8, z 53.8 — Tempio di Venere e Roma (91 m) — tutti gli anni
+9. casa (tipo 4, forma 4) con 22 m di muro sotto la soglia — quanto 22 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
+10. casa (tipo 2, forma 2) con 15.7 m di muro sotto la soglia — quanto 15.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
+11. casa (tipo 2, forma 2) con 15.3 m di muro sotto la soglia — quanto 15.3 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
+12. casa (tipo 2, forma 2) con 10.7 m di muro sotto la soglia — quanto 10.7 — x 86.2, z -610.3 — Terme di Costantino (109 m) — tutti gli anni
+13. casa (tipo 2, forma 2) con 9.5 m di muro sotto la soglia — quanto 9.5 — x 436.5, z 100 — Tempio di Venere e Roma (67 m) — tutti gli anni
+14. casa (tipo 2, forma 2) con 13 m di muro sotto la soglia — quanto 13 — x 738.9, z 805.1 — Arco di Dolabella e Silano (87 m) — tutti gli anni
+15. casa (tipo 2, forma 2) con 10.8 m di muro sotto la soglia — quanto 10.8 — x 765.4, z 656.2 — Arco di Dolabella e Silano (120 m) — tutti gli anni
+16. casa (tipo 0, forma 0) con 11.6 m di muro sotto la soglia — quanto 11.6 — x 190.7, z 1198.2 — Circo Massimo (369 m) — tutti gli anni
+17. casa (tipo 0, forma 0) con 9.6 m di muro sotto la soglia — quanto 9.6 — x -456.3, z 812.1 — Santa Sabina (53 m) — 235, 300, 410
+18. casa (tipo 2, forma 2) con 12.8 m di muro sotto la soglia — quanto 12.8 — x 1356.2, z 934.6 — San Giovanni in Laterano (335 m) — tutti gli anni
+19. casa (tipo 2, forma 6) con 10.7 m di muro sotto la soglia — quanto 10.7 — x -534, z 1129.2 — Santa Sabina (226 m) — tutti gli anni
+20. casa (tipo 0, forma 6) con 11.6 m di muro sotto la soglia — quanto 11.6 — x 1194.9, z 938.9 — Santo Stefano Rotondo (240 m) — tutti gli anni
+21. casa (tipo 3, forma 3) con 10.2 m di muro sotto la soglia — quanto 10.2 — x -340.4, z 1186.6 — Mura serviane (tratto dell'Aventino) (183 m) — tutti gli anni
+22. casa (tipo 0, forma 6) con 10.6 m di muro sotto la soglia — quanto 10.6 — x 1092, z 867.5 — Santo Stefano Rotondo (131 m) — tutti gli anni
+23. casa (tipo 1, forma 1) con 9.9 m di muro sotto la soglia — quanto 9.9 — x 256.9, z 1412.1 — Terme di Caracalla (243 m) — tutti gli anni
+24. casa (tipo 1, forma 1) con 10.7 m di muro sotto la soglia — quanto 10.7 — x 1450.8, z 756.2 — San Giovanni in Laterano (184 m) — tutti gli anni
+25. casa (tipo 2, forma 2) con 10.5 m di muro sotto la soglia — quanto 10.5 — x 1471.8, z 889.1 — San Giovanni in Laterano (214 m) — tutti gli anni
+26. casa (tipo 0, forma 0) con 10.3 m di muro sotto la soglia — quanto 10.3 — x 1437, z 933 — San Giovanni in Laterano (268 m) — tutti gli anni
+27. casa (tipo 0, forma 0) con 9.6 m di muro sotto la soglia — quanto 9.6 — x 1389.5, z 706.1 — San Giovanni in Laterano (245 m) — tutti gli anni
+28. casa (tipo 0, forma 0) con 9.7 m di muro sotto la soglia — quanto 9.7 — x 1550.5, z 880.1 — San Giovanni in Laterano (148 m) — tutti gli anni
+29. casa (tipo 4, forma 4) con 9.7 m di muro sotto la soglia — quanto 9.7 — x -1689.2, z 1156.5 — Horti di Cesare (138 m) — tutti gli anni
+30. casa (tipo 4, forma 4) con 9.4 m di muro sotto la soglia — quanto 9.4 — x -1694.2, z 979.5 — Horti di Cesare (238 m) — tutti gli anni
+31. casa (tipo 5, forma 5) con 9.5 m di muro sotto la soglia — quanto 9.5 — x -587.2, z -2014.7 — Horti degli Acilii (155 m) — tutti gli anni
 
 ## appoggio.zoccoli
 
 case (isolati) con la parte cieca dello zoccolo più alta di 5 m: sotto la soglia i primi 9 m sono piani con finestre e botteghe, sotto è sostruzione (dal 4 dicembre 2026, sera: prima si contava tutto lo zoccolo, b.y meno b.piedeY, oltre 5 m); quanto = metri di parte cieca
 
-Casi per anno: 235 35, 300 35, 410 34, 550 34, 800 34, 852 34
+Casi per anno: 235 8, 300 8, 410 7, 550 7, 800 7, 852 7
 
-1. casa (tipo 1, forma 1) con 19 m di sostruzione cieca sotto i piani a valle — quanto 19 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
-2. casa (tipo 1, forma 1) con 17.4 m di sostruzione cieca sotto i piani a valle — quanto 17.4 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
-3. casa (tipo 2, forma 2) con 15.1 m di sostruzione cieca sotto i piani a valle — quanto 15.1 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
-4. casa (tipo 0, forma 0) con 8.2 m di sostruzione cieca sotto i piani a valle — quanto 8.2 — x -165.5, z -192.6 — Fori (96 m) — tutti gli anni
-5. casa (tipo 2, forma 2) con 13.7 m di sostruzione cieca sotto i piani a valle — quanto 13.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
-6. casa (tipo 2, forma 2) con 12.2 m di sostruzione cieca sotto i piani a valle — quanto 12.2 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
-7. casa (tipo 2, forma 2) con 11.5 m di sostruzione cieca sotto i piani a valle — quanto 11.5 — x 738.9, z 805.1 — Arco di Dolabella e Silano (87 m) — tutti gli anni
-8. casa (tipo 2, forma 6) con 12.3 m di sostruzione cieca sotto i piani a valle — quanto 12.3 — x -534, z 1129.2 — Santa Sabina (226 m) — tutti gli anni
-9. casa (tipo 2, forma 2) con 7.9 m di sostruzione cieca sotto i piani a valle — quanto 7.9 — x 436.5, z 100 — Tempio di Venere e Roma (67 m) — tutti gli anni
-10. casa (tipo 4, forma 4) con 15.9 m di sostruzione cieca sotto i piani a valle — quanto 15.9 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
-11. casa (tipo 2, forma 2) con 9.9 m di sostruzione cieca sotto i piani a valle — quanto 9.9 — x 765.4, z 656.2 — Arco di Dolabella e Silano (120 m) — tutti gli anni
-12. casa (tipo 0, forma 0) con 10.9 m di sostruzione cieca sotto i piani a valle — quanto 10.9 — x 190.7, z 1198.2 — Circo Massimo (369 m) — tutti gli anni
-13. casa (tipo 2, forma 2) con 6.8 m di sostruzione cieca sotto i piani a valle — quanto 6.8 — x 404.8, z 53.8 — Tempio di Venere e Roma (91 m) — tutti gli anni
-14. casa (tipo 2, forma 2) con 11.5 m di sostruzione cieca sotto i piani a valle — quanto 11.5 — x 1356.2, z 934.6 — San Giovanni in Laterano (335 m) — tutti gli anni
-15. casa (tipo 3, forma 3) con 6 m di sostruzione cieca sotto i piani a valle — quanto 6 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
-16. casa (tipo 1, forma 1) con 7.4 m di sostruzione cieca sotto i piani a valle — quanto 7.4 — x 320.1, z -750.4 — Dioscuri del Quirinale (99 m) — tutti gli anni
-17. casa (tipo 0, forma 6) con 10.2 m di sostruzione cieca sotto i piani a valle — quanto 10.2 — x 1194.9, z 938.9 — Santo Stefano Rotondo (240 m) — tutti gli anni
-18. casa (tipo 0, forma 6) con 9.6 m di sostruzione cieca sotto i piani a valle — quanto 9.6 — x 1092, z 867.5 — Santo Stefano Rotondo (131 m) — tutti gli anni
-19. casa (tipo 3, forma 7) con 8.4 m di sostruzione cieca sotto i piani a valle — quanto 8.4 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
-20. casa (tipo 0, forma 6) con 6.8 m di sostruzione cieca sotto i piani a valle — quanto 6.8 — x 170.5, z -802.6 — Dioscuri del Quirinale (105 m) — tutti gli anni
-21. casa (tipo 0, forma 0) con 8.6 m di sostruzione cieca sotto i piani a valle — quanto 8.6 — x 1389.5, z 706.1 — San Giovanni in Laterano (245 m) — tutti gli anni
-22. casa (tipo 2, forma 2) con 7.1 m di sostruzione cieca sotto i piani a valle — quanto 7.1 — x 174.1, z 1144.7 — Circo Massimo (313 m) — tutti gli anni
-23. casa (tipo 2, forma 2) con 6.4 m di sostruzione cieca sotto i piani a valle — quanto 6.4 — x -196.5, z 1083.5 — Mura serviane (tratto dell'Aventino) (248 m) — tutti gli anni
-24. casa (tipo 0, forma 0) con 8.1 m di sostruzione cieca sotto i piani a valle — quanto 8.1 — x 1550.5, z 880.1 — San Giovanni in Laterano (148 m) — tutti gli anni
-25. casa (tipo 2, forma 2) con 5.4 m di sostruzione cieca sotto i piani a valle — quanto 5.4 — x 510.9, z 738.2 — Tempio di Claudio (206 m) — tutti gli anni
-26. casa (tipo 0, forma 0) con 7.6 m di sostruzione cieca sotto i piani a valle — quanto 7.6 — x 1437, z 933 — San Giovanni in Laterano (268 m) — tutti gli anni
-27. casa (tipo 1, forma 1) con 6.8 m di sostruzione cieca sotto i piani a valle — quanto 6.8 — x 1450.8, z 756.2 — San Giovanni in Laterano (184 m) — tutti gli anni
-28. casa (tipo 2, forma 6) con 5.7 m di sostruzione cieca sotto i piani a valle — quanto 5.7 — x 83.7, z 1231.2 — Mura serviane (tratto dell'Aventino) (303 m) — tutti gli anni
-29. casa (tipo 2, forma 2) con 6.1 m di sostruzione cieca sotto i piani a valle — quanto 6.1 — x 1168, z 889.8 — Santo Stefano Rotondo (207 m) — tutti gli anni
-30. casa (tipo 2, forma 2) con 6.4 m di sostruzione cieca sotto i piani a valle — quanto 6.4 — x 1471.8, z 889.1 — San Giovanni in Laterano (214 m) — tutti gli anni
-31. casa (tipo 1, forma 1) con 5.3 m di sostruzione cieca sotto i piani a valle — quanto 5.3 — x 256.9, z 1412.1 — Terme di Caracalla (243 m) — tutti gli anni
-32. casa (tipo 2, forma 2) con 5.3 m di sostruzione cieca sotto i piani a valle — quanto 5.3 — x 1270.9, z 961.2 — Santo Stefano Rotondo (319 m) — tutti gli anni
-33. casa (tipo 0, forma 0) con 5.4 m di sostruzione cieca sotto i piani a valle — quanto 5.4 — x 1506.6, z 750.6 — San Giovanni in Laterano (128 m) — tutti gli anni
-34. casa (tipo 2, forma 6) con 5.4 m di sostruzione cieca sotto i piani a valle — quanto 5.4 — x 1585.3, z 836.2 — San Giovanni in Laterano (93 m) — tutti gli anni
-35. casa (tipo 0, forma 0) con 5.2 m di sostruzione cieca sotto i piani a valle — quanto 5.2 — x 1411.9, z 929 — San Giovanni in Laterano (286 m) — tutti gli anni
+1. casa (tipo 1, forma 1) con 10.6 m di sostruzione cieca sotto i piani a valle — quanto 10.6 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
+2. casa (tipo 1, forma 1) con 9.1 m di sostruzione cieca sotto i piani a valle — quanto 9.1 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
+3. casa (tipo 4, forma 4) con 13 m di sostruzione cieca sotto i piani a valle — quanto 13 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
+4. casa (tipo 3, forma 3) con 6 m di sostruzione cieca sotto i piani a valle — quanto 6 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
+5. casa (tipo 3, forma 7) con 7.9 m di sostruzione cieca sotto i piani a valle — quanto 7.9 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
+6. casa (tipo 2, forma 2) con 7.6 m di sostruzione cieca sotto i piani a valle — quanto 7.6 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
+7. casa (tipo 2, forma 2) con 6.7 m di sostruzione cieca sotto i piani a valle — quanto 6.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
+8. casa (tipo 2, forma 2) con 6.3 m di sostruzione cieca sotto i piani a valle — quanto 6.3 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
 
 ## dati.monumenti
 
@@ -361,7 +371,7 @@ Casi per anno: 235 30, 300 31, 410 36, 550 35, 800 34, 852 35
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 81, 300 90, 410 70, 550 151, 800 415, 852 241
+Casi per anno: 235 85, 300 96, 410 70, 550 151, 800 415, 852 241
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.6, z -1.2 — Fori — 235, 300
