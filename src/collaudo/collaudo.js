@@ -1,0 +1,377 @@
+/* Il collaudo della città (4 dicembre 2026). Si carica nella pagina (lo fa da sé src/collaudo/gira.mjs; a mano, dalla console:
+     var s=document.createElement('script'); s.src='src/collaudo/collaudo.js?'+Date.now(); document.head.appendChild(s);
+   poi:  RM_collaudo({anno:300}).then(r=>console.log(r))
+   Porta la città all'anno con RM_pagina.anno(y), aspetta che sia scritta, e conta i difetti per classe. Restituisce
+     {anno, classi:{nome:{n, soglia, tolleranza, casi:[{x,z,che,quanto,dove}] (i primi 20 dal più grande)}}, peso:{…}, dati:{…}}
+   Coordinate dei casi in METRI (unità della scena per 10); «dove» è il monumento con nome più vicino. Legge la geometria DISEGNATA (vertici, matrici), non i dati da cui nasce.
+   Nulla di questo file gira nella pagina normale: non è caricato da index.html.
+   Le classi e i loro limiti sono descritti in src/design/collaudo.md. Riusa la logica di src/prove/tappeto-3dic/tappeto.js (3 dicembre) e di src/prove/difetti-28nov/ (28 novembre). */
+(function(){
+'use strict';
+var U=10, MAXC=20;
+function vis(o){ while(o){ if(!o.visible) return false; o=o.parent; } return true; }
+function mt(v){ return Math.round(v*U*10)/10; }
+function dSeg(px,pz,ax,az,bx,bz){ var dx=bx-ax, dz=bz-az, L=dx*dx+dz*dz||1e-12, t=Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/L)); return Math.hypot(ax+t*dx-px,az+t*dz-pz); }
+function dLinea(x,z,l){ var m=1e9; for(var i=0;i<l.length-1;i++) m=Math.min(m,dSeg(x,z,l[i][0],l[i][1],l[i+1][0],l[i+1][1])); return m; }
+function attesa(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function presente(id,anno){ if(!id||!RM.statoMonumento) return true; return RM.statoMonumento(id,anno).s0!=='assente'; }
+
+/* ---------- i monumenti: i gruppi della scena con userData.gruppo 'monumenti' (anche quelli senza nome, che RM.MONUMENTI non elenca) ---------- */
+var MON=[], NOMI=[];
+function elencaMonumenti(){ var perG=new Map(); (RM.MONUMENTI||[]).forEach(function(o){ if(o.g) perG.set(o.g,o); });
+  NOMI=(RM.MONUMENTI||[]).filter(function(o){ return o.x!=null && o.nome; });
+  MON=[]; RM.scene.children.forEach(function(g){ if(g.userData.gruppo!=='monumenti' || g.isInstancedMesh || !g.isMesh) return; var o=perG.get(g);
+    var cen=null; if(!o){ var bb=new THREE.Box3().setFromObject(g); cen=bb.isEmpty()?g.position:bb.getCenter(new THREE.Vector3()); }
+    MON.push({g:g, o:o||null, id:o?o.id:'senza nome a ('+mt(cen.x)+', '+mt(cen.z)+'), '+luogo(cen.x,cen.z), nome:o?o.nome:null, i:MON.length}); });
+  NOMI=(RM.MONUMENTI||[]).filter(function(o){ return o.x!=null && o.nome; }); }
+function luogo(x,z){ var b=null, d=1e9; NOMI.forEach(function(o){ var q=Math.hypot(o.x-x,o.z-z)-(o.raggio||0)*.5; if(q<d){ d=q; b=o; } }); return b?b.nome+(d>3?' ('+Math.round(Math.max(0,d)*U)+' m)':''):'?'; }
+
+/* ---------- i triangoli rivolti in su o in giù di suolo, strade e monumenti, in secchi di 1 unità ---------- */
+var SEC=null, TRI=null, ACQ=null, ACQT=null;
+function chiave(ix,iz){ return (ix+3000)*8192+iz+3000; }
+var GR=16;      // i triangoli grandi (il suolo lontano, largo fino a centinaia di metri) vanno in secchi di 16 unità: nei secchi piccoli sarebbero milioni di voci
+function metti(S,j,x0,x1,z0,z1){ if((Math.floor(x1)-Math.floor(x0)+1)*(Math.floor(z1)-Math.floor(z0)+1)>64){ var G=S.g||(S.g={}); for(var gx=Math.floor(x0/GR);gx<=Math.floor(x1/GR);gx++) for(var gz=Math.floor(z0/GR);gz<=Math.floor(z1/GR);gz++){ var k=chiave(gx,gz); (G[k]||(G[k]=[])).push(j); } return; }
+  for(var ix=Math.floor(x0);ix<=Math.floor(x1);ix++) for(var iz=Math.floor(z0);iz<=Math.floor(z1);iz++){ var h=chiave(ix,iz); (S[h]||(S[h]=[])).push(j); } }
+function secchio(S,x,z){ var L=S[chiave(Math.floor(x),Math.floor(z))], G=S.g&&S.g[chiave(Math.floor(x/GR),Math.floor(z/GR))]; if(!G) return L; if(!L) return G; return L.concat(G); }
+function prepara(){ SEC={}; TRI=[]; ACQ={}; ACQT=[]; RM.scene.updateMatrixWorld(true);
+  var A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3();
+  function aggiungi(o,lab,mi){ var g=o.geometry, P=g.attributes.position, I=g.index, nt=I?I.count/3:P.count/3, W=o.matrixWorld, ten=g.attributes.aTenuta, nv=RM.nVertStrade||1e9;
+    for(var t=0;t<nt;t++){ var a=I?I.getX(t*3):t*3, b=I?I.getX(t*3+1):t*3+1, c=I?I.getX(t*3+2):t*3+2;
+      A.fromBufferAttribute(P,a).applyMatrix4(W); B.fromBufferAttribute(P,b).applyMatrix4(W); C.fromBufferAttribute(P,c).applyMatrix4(W);
+      var nx=(B.y-A.y)*(C.z-A.z)-(B.z-A.z)*(C.y-A.y), ny=(B.z-A.z)*(C.x-A.x)-(B.x-A.x)*(C.z-A.z), nz=(B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x), L=Math.hypot(nx,ny,nz); if(L<1e-9) continue;
+      if(Math.abs(ny)/L<.6) continue;
+      var x0=Math.min(A.x,B.x,C.x), x1=Math.max(A.x,B.x,C.x), z0=Math.min(A.z,B.z,C.z), z1=Math.max(A.z,B.z,C.z); if((x1-x0>60||z1-z0>60) && lab!=='suolo') continue;
+      var vic=lab==='strade' && (a>=nv || (ten && ten.getX(a)<-.5));
+      if(vic && ten && ten.getX(a)<-1.5 && ANNO>=-ten.getX(a)) continue;      // vicolo sotto un monumento già costruito: lo shader lo scarta
+      var tr={ax:A.x,ay:A.y,az:A.z,bx:B.x,by:B.y,bz:B.z,cx:C.x,cy:C.y,cz:C.z,o:lab,su:ny>0,mi:mi,vic:vic,ti:t,ogg:o,va:a};
+      var j=TRI.length; TRI.push(tr); metti(SEC,j,x0,x1,z0,z1); } }
+  aggiungi(RM.suolo,'suolo',-1); if(RM.rivaMilvio&&RM.rivaMilvio.maglia) aggiungi(RM.rivaMilvio.maglia,'suolo',-1);
+  if(RM.magliaStrade) aggiungi(RM.magliaStrade,'strade',-1);
+  MON.forEach(function(m){ if(!vis(m.g)) return; m.g.traverse(function(c){ if(!c.isMesh || c.isInstancedMesh || !vis(c)) return; var mm=Array.isArray(c.material)?c.material[0]:c.material; if(mm&&mm.transparent) return; aggiungi(c,'mon',m.i); }); });
+  /* l'acqua del Tevere: la maglia col materiale del fiume (in pianta) */
+  var F=null; RM.scene.traverse(function(o){ if(o.isMesh && o.material===RM.matFiume && (!F || o.geometry.attributes.position.count>F.geometry.attributes.position.count)) F=o; });
+  if(F){ var g=F.geometry, P=g.attributes.position, I=g.index, nt=I?I.count/3:P.count/3; F.updateMatrixWorld(true);
+    for(var t=0;t<nt;t++){ A.fromBufferAttribute(P,I?I.getX(t*3):t*3).applyMatrix4(F.matrixWorld); B.fromBufferAttribute(P,I?I.getX(t*3+1):t*3+1).applyMatrix4(F.matrixWorld); C.fromBufferAttribute(P,I?I.getX(t*3+2):t*3+2).applyMatrix4(F.matrixWorld);
+      var tr={ax:A.x,az:A.z,bx:B.x,bz:B.z,cx:C.x,cz:C.z,ay:0,by:0,cy:0}, j=ACQT.length; ACQT.push(tr);
+      metti(ACQ,j,Math.min(A.x,B.x,C.x),Math.max(A.x,B.x,C.x),Math.min(A.z,B.z,C.z),Math.max(A.z,B.z,C.z)); } }
+  return TRI.length; }
+function quotaTri(t,x,z,m){ var d=(t.bz-t.cz)*(t.ax-t.cx)+(t.cx-t.bx)*(t.az-t.cz); if(Math.abs(d)<1e-12) return null; m=m||-1e-6;
+  var l1=((t.bz-t.cz)*(x-t.cx)+(t.cx-t.bx)*(z-t.cz))/d, l2=((t.cz-t.az)*(x-t.cx)+(t.ax-t.cx)*(z-t.cz))/d, l3=1-l1-l2;
+  if(l1<m||l2<m||l3<m) return null; return l1*t.ay+l2*t.by+l3*t.cy; }
+function colonna(x,z,filtro,marg){ var L=secchio(SEC,x,z), out=[]; if(!L) return out;
+  for(var i=0;i<L.length;i++){ var t=TRI[L[i]]; if(filtro && !filtro(t)) continue; var y=quotaTri(t,x,z,marg); if(y!=null) out.push({y:y,t:t}); }
+  out.sort(function(a,b){ return b.y-a.y; }); return out; }
+function suoloA(x,z){ var c=colonna(x,z,function(t){ return t.o==='suolo'; }); return c.length?c[0].y:null; }
+function inAcqua(x,z){ var L=secchio(ACQ,x,z); if(!L) return false; for(var i=0;i<L.length;i++) if(quotaTri(ACQT[L[i]],x,z)!=null) return true; return false; }
+function vicinoAcqua(x,z,r){ if(inAcqua(x,z)) return 0; for(var k=0;k<12;k++){ var a=k*Math.PI/6; if(inAcqua(x+Math.cos(a)*r,z+Math.sin(a)*r)) return r; } return null; }
+
+/* ---------- l'elenco dei casi: raggruppati per vicinanza, ordinati dal più grande ---------- */
+function classe(soglia,tol){ return {n:0, soglia:soglia, tolleranza:tol||0, casi:[], _tutti:[]}; }
+function caso(C,x,z,che,quanto,extra){ var c={x:mt(x),z:mt(z),che:che,quanto:quanto,dove:luogo(x,z)}; if(extra) Object.assign(c,extra); C._tutti.push(c); }
+function chiudi(C,passo,perChe){ var G={}, L=[];
+  C._tutti.forEach(function(c){ var k=(perChe?c.che+'|':'')+(passo?Math.round(c.x/passo)+','+Math.round(c.z/passo):L.length+'');
+    if(!passo){ L.push(c); return; } if(!G[k]){ G[k]=Object.assign({punti:0},c); L.push(G[k]); } var g=G[k]; g.punti++; if(Math.abs(c.quanto)>Math.abs(g.quanto)){ g.quanto=c.quanto; g.x=c.x; g.z=c.z; } });
+  L.sort(function(a,b){ return Math.abs(b.quanto)-Math.abs(a.quanto); });
+  C.n=L.length; C.casi=L.slice(0,MAXC); C.tuttiCasi=L.length>MAXC?L.slice(0,400):undefined; delete C._tutti; return C; }
+
+var ANNO=0, LARGHE=null;
+function larghe(i){ return (LARGHE&&LARGHE[i])||.4; }
+
+/* ================= STRADE ================= */
+function strade(K){ var S=RM_TOPO.strade, NS=S.length;
+  /* 1. triangoli girati al contrario (segno dell'area in pianta) nelle vie (non nei vicoli) */
+  var C=classe('triangoli del nastro delle vie con l\'area in pianta di segno opposto alla maggioranza (oltre 0,01 m²)');
+  var g=RM.magliaStrade.geometry, P=g.attributes.position, I=g.index.array, nv=RM.nVertStrade, pos=0, neg=0, cand=[];
+  for(var t=0;t<I.length;t+=3){ var a=I[t], b=I[t+1], c=I[t+2]; if(a>=nv||b>=nv||c>=nv) continue;
+    var ar=((P.getX(b)-P.getX(a))*(P.getZ(c)-P.getZ(a))-(P.getX(c)-P.getX(a))*(P.getZ(b)-P.getZ(a)))/2; if(Math.abs(ar)<1e-4) continue;
+    if(ar>0) pos++; else neg++; cand.push([ar,(P.getX(a)+P.getX(b)+P.getX(c))/3,(P.getZ(a)+P.getZ(b)+P.getZ(c))/3]); }
+  var segno=pos>=neg?1:-1; cand.forEach(function(q){ if(q[0]*segno<0) caso(C,q[1],q[2],'triangolo girato',Math.round(Math.abs(q[0])*U*U*100)/100); });
+  K['strade.girati']=chiudi(C,0);
+  /* 2. terreno sopra il lastricato; 3. nastro in acqua o a meno di 3 m; 4. nastro dentro un monumento; 5. strettoie; 6. vie negli horti */
+  var C2=classe('punti di una via (centro e orli, ogni 3 m) dove il suolo disegnato sta più di 2 cm sopra il lastricato'), C3=classe('punti di una via (centro e orli, ogni 3 m) nel Tevere o a meno di 3 m dall\'acqua, fuori dai ponti'),
+      C4=classe('tratti di via sotto una superficie di un monumento presente più di 2,5 m sopra il lastricato, fuori da archi, porte e ponti'), C6=classe('tratti di via dentro un horto o un recinto presente nell\'anno (zone dei monumenti horti*, castra*)');
+  var ponti=RM.ponti||[], porte=RM.portePosti||[], strz=RM.strozzature||[];
+  function suPonte(x,z){ return ponti.some(function(pn){ if(!pn.piedi||pn.piedi.length<2) return false; var a=pn.piedi[0], b=pn.piedi[1], dx=b.x-a.x, dz=b.z-a.z, L=Math.hypot(dx,dz), s=((x-a.x)*dx+(z-a.z)*dz)/L, l=Math.abs(((x-a.x)*dz-(z-a.z)*dx)/L); return s>-1.2&&s<L+1.2&&l<(pn.larga||.5)+.5; }); }
+  /* horti e recinti: il contorno convesso dei vertici del monumento visibile nell'anno, ristretto di 5 m */
+  var ZH=MON.filter(function(m){ return vis(m.g) && /^horti|^castra/.test(m.id); }).map(function(m){ var pts=[], V=new THREE.Vector3();
+      m.g.traverse(function(c){ if(!c.isMesh||c.isInstancedMesh||!vis(c)) return; var P=c.geometry.attributes.position, st=Math.max(1,Math.floor(P.count/4000)); for(var k=0;k<P.count;k+=st){ V.fromBufferAttribute(P,k).applyMatrix4(c.matrixWorld); pts.push([V.x,V.z]); } });
+      pts.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }); function cr(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); } var lo=[], up=[];
+      pts.forEach(function(p){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }); for(var k=pts.length-1;k>=0;k--){ var p=pts[k]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
+      return {mon:m.id, h:lo.slice(0,-1).concat(up.slice(0,-1))}; }).filter(function(q){ return q.h.length>2; });
+  function dentroH(H,x,z){ for(var i=0;i<H.length;i++){ var a=H[i], b=H[(i+1)%H.length], L=Math.hypot(b[0]-a[0],b[1]-a[1])||1; if(((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))/L<.5) return false; } return true; }
+  for(var i=0;i<NS;i++){ var l=S[i], w=larghe(i), cur4=null, cur6=null;
+    for(var k=0;k<l.length-1;k++){ var A0=l[k], B0=l[k+1], L=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]); if(L<1e-6) continue; var n=Math.max(1,Math.ceil(L/.3)), ux=(B0[0]-A0[0])/L, uz=(B0[1]-A0[1])/L;
+      for(var j=0;j<n;j++){ var cx=A0[0]+ux*L*j/n, cz=A0[1]+uz*L*j/n;
+        var ponte=suPonte(cx,cz);
+        [0,-.85,.85].forEach(function(q){ var x=cx-uz*w*q, z=cz+ux*w*q, ys=RM.quotaStrada(x,z); if(ys==null) return;
+          var s=suoloA(x,z); if(s!=null && s-ys>.002) caso(C2,x,z,'suolo sopra la via '+i,Math.round((s-ys)*U*100),{strada:i});
+          if(!ponte){ var va=vicinoAcqua(x,z,.3); if(va!=null) caso(C3,x,z,(va===0?'nell\'acqua':'a meno di 3 m dall\'acqua')+', via '+i,va===0?3:1,{strada:i}); } });
+        /* dentro un monumento: raggio sul centro */
+        var arco=strz.some(function(s){ return Math.hypot(s[0]-cx,s[1]-cz)<s[2]+.3; }) || porte.some(function(p){ return Math.hypot(p.x-cx,p.z-cz)<2.5; });
+        if(!arco && !ponte){ var ys0=RM.quotaStrada(cx,cz); if(ys0!=null){ var col=colonna(cx,cz,function(t){ return t.o==='mon'; }), hit=null; for(var q=0;q<col.length;q++) if(col[q].y>ys0+.25){ hit=col[q]; break; }
+            if(hit){ var mm=MON[hit.t.mi]; if(cur4&&cur4.mi===hit.t.mi){ cur4.n++; } else { cur4={mi:hit.t.mi,n:1}; caso(C4,cx,cz,'via '+i+' sotto '+(mm.nome||mm.id),Math.round((hit.y-ys0)*U*10)/10,{strada:i,monumento:mm.id}); } } else cur4=null; } else cur4=null; } else cur4=null;
+        var zh=null; for(var q2=0;q2<ZH.length;q2++){ if(dentroH(ZH[q2].h,cx,cz)){ zh=ZH[q2]; break; } }
+        if(zh){ if(!(cur6&&cur6.mon===zh.mon)){ cur6={mon:zh.mon}; caso(C6,cx,cz,'via '+i+' dentro '+zh.mon,1,{strada:i,monumento:zh.mon}); } else C6._tutti[C6._tutti.length-1].quanto++; } else cur6=null; } } }
+  K['strade.suoloSopra']=chiudi(C2,3); K['strade.acqua']=chiudi(C3,3); K['strade.dentroMonumenti']=chiudi(C4,0); K['strade.inHortiRecinti']=chiudi(C6,0);
+  /* strettoie senza motivo: ogni voce di RM.strozzature che stringe una via, con la porta o l'arco presente nell'anno */
+  var C5=classe('voci di RM.strozzature che stringono una via in un anno in cui la porta (mura dal 271) o l\'arco non c\'è');
+  strz.forEach(function(s){ var via=-1, dv=1e9; for(var i=0;i<NS;i++){ var d=dLinea(s[0],s[1],S[i]); if(d<dv){ dv=d; via=i; } }
+    if(dv>s[2]) { caso(C5,s[0],s[1],'strozzatura senza via',1); return; }
+    if(s[3]>=larghe(via)*.95) return;
+    var porta=porte.filter(function(p){ return Math.hypot(p.x-s[0],p.z-s[1])<2.5; })[0];
+    if(porta){ if(ANNO<271) caso(C5,s[0],s[1],'via '+via+' stretta a '+Math.round(s[3]*2*U)+' m alla '+(porta.nome||'porta')+' prima delle mura',Math.round((larghe(via)-s[3])*2*U),{strada:via}); return; }
+    /* l'arco c'è se sopra la via, entro il raggio della strozzatura, c'è una faccia di monumento visibile più di 3 m sopra il lastricato (la volta del fornice) o i suoi piedritti accanto */
+    var ys=RM.quotaStrada(s[0],s[1]); if(ys==null) ys=RM.hSuolo(s[0],s[1]); var arco=[];
+    for(var a=0;a<12&&!arco.length;a++){ var rr=a?Math.min(s[2],1.5)*(a<6?.4:.9):0, an=a*Math.PI/3, x=s[0]+Math.cos(an)*rr, z=s[1]+Math.sin(an)*rr;
+      if(colonna(x,z,function(t){ return t.o==='mon'; }).some(function(c){ return c.y>ys+.3; })) arco.push(1); }
+    if(!arco.length) caso(C5,s[0],s[1],'via '+via+' stretta a '+Math.round(s[3]*2*U)+' m senza un arco presente nell\'anno',Math.round((larghe(via)-s[3])*2*U),{strada:via}); });
+  K['strade.strettoie']=chiudi(C5,0);
+  /* vie che attraversano le mura fuori da una porta (dal 271) */
+  var C7=classe('vie che tagliano il tracciato delle mura (dal 271) a più di 25 m da una porta e fuori dai tratti sul fiume'), MU=RM.MURA;
+  if(ANNO>=271) for(var i=0;i<NS;i++){ var l=S[i]; for(var k=0;k<l.length-1;k++){ var p=l[k], r=[l[k+1][0]-p[0],l[k+1][1]-p[1]];
+      for(var j=0;j<MU.length;j++){ var q=MU[j], w2=MU[(j+1)%MU.length], sv=[w2[0]-q[0],w2[1]-q[1]], den=r[0]*sv[1]-r[1]*sv[0]; if(Math.abs(den)<1e-9) continue;
+        var tt=((q[0]-p[0])*sv[1]-(q[1]-p[1])*sv[0])/den, uu=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den; if(tt<0||tt>1||uu<0||uu>1) continue;
+        var x=p[0]+r[0]*tt, z=p[1]+r[1]*tt; if(RM.distFiume((q[0]+w2[0])/2,(q[1]+w2[1])/2)<2.5) continue;
+        var dp=porte.reduce(function(m,o){ return Math.min(m,Math.hypot(o.x-x,o.z-z)); },1e9); if(dp>2.5) caso(C7,x,z,'via '+i+' attraverso le mura',Math.round(dp*U),{strada:i}); } } }
+  K['strade.attraversoMura']=chiudi(C7,0);
+  /* capi di via nel nulla */
+  var C8=classe('capi di via a più di 12 m da un\'altra via, a più di 30 m da porta e testa di ponte, non dentro (o a 15 m da) un monumento presente, entro 3,8 km'), piedi=[];
+  ponti.forEach(function(pn){ (pn.piedi||[]).forEach(function(f){ piedi.push(f); }); });
+  var BB=MON.filter(function(m){ return vis(m.g); }).map(function(m){ return {m:m,b:new THREE.Box3().setFromObject(m.g)}; });
+  for(var i=0;i<NS;i++){ [0,S[i].length-1].forEach(function(j){ var p=S[i][j], d=1e9; for(var k=0;k<NS;k++) if(k!==i) d=Math.min(d,dLinea(p[0],p[1],S[k])-larghe(k));
+      var dp=porte.reduce(function(m,o){ return Math.min(m,Math.hypot(o.x-p[0],o.z-p[1])); },1e9), dpo=piedi.reduce(function(m,f){ return Math.min(m,Math.hypot(f.x-p[0],f.z-p[1])); },1e9);
+      var dm=1e9, mv=null; BB.forEach(function(q){ var b=q.b, dd=Math.hypot(Math.max(b.min.x-p[0],0,p[0]-b.max.x),Math.max(b.min.z-p[1],0,p[1]-b.max.z)); if(dd<dm){ dm=dd; mv=q.m; } });
+      if(d>1.2 && dp>3 && dpo>3 && dm>1.5 && Math.hypot(p[0],p[1])<380) caso(C8,p[0],p[1],'capo '+(j?'finale':'iniziale')+' della via '+i,Math.round(Math.min(d,dp,dpo,dm)*U),{strada:i}); }); }
+  K['strade.capi']=chiudi(C8,0);
+  /* vie doppie (a meno di 25 m per più di 60 m) e svincoli (angolo sotto i 30 gradi) */
+  var C9=classe('coppie di vie con gli assi a meno di 25 m per più di 60 m di fila'), C10=classe('incontri fra due vie (incrocio o capo che tocca) con un angolo sotto i 30 gradi');
+  for(var i=0;i<NS;i++) for(var k=i+1;k<NS;k++){ var l=S[i], run=0, x0=0, z0=0, dmin=1e9, fatto=false;
+      for(var a=0;a<l.length-1&&!fatto;a++){ var L=Math.hypot(l[a+1][0]-l[a][0],l[a+1][1]-l[a][1]), n=Math.max(1,Math.ceil(L/.5));
+        for(var j=0;j<n;j++){ var x=l[a][0]+(l[a+1][0]-l[a][0])*j/n, z=l[a][1]+(l[a+1][1]-l[a][1])*j/n, d=dLinea(x,z,S[k]);
+          if(d<2.5){ if(!run){ x0=x; z0=z; dmin=1e9; } run+=L/n; dmin=Math.min(dmin,d); } else { if(run>6){ caso(C9,x0,z0,'vie '+i+' e '+k+' affiancate per '+Math.round(run*U)+' m (a '+Math.round(dmin*U)+'-25 m)',Math.round(run*U),{strade:[i,k]}); fatto=true; break; } run=0; } } }
+      if(!fatto && run>6) caso(C9,x0,z0,'vie '+i+' e '+k+' affiancate per '+Math.round(run*U)+' m',Math.round(run*U),{strade:[i,k]});
+      /* angoli: incroci fra segmenti e capi che toccano l'altra via */
+      var m=S[k];
+      function ang(u,v){ var c=Math.abs(u[0]*v[0]+u[1]*v[1])/(Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1])||1); return Math.acos(Math.min(1,c))*180/Math.PI; }
+      for(var a=0;a<l.length-1;a++) for(var b=0;b<m.length-1;b++){ var p=l[a], r=[l[a+1][0]-p[0],l[a+1][1]-p[1]], q=m[b], sv=[m[b+1][0]-q[0],m[b+1][1]-q[1]], den=r[0]*sv[1]-r[1]*sv[0]; if(Math.abs(den)<1e-9) continue;
+        var tt=((q[0]-p[0])*sv[1]-(q[1]-p[1])*sv[0])/den, uu=((q[0]-p[0])*r[1]-(q[1]-p[1])*r[0])/den; if(tt<0||tt>1||uu<0||uu>1) continue; var an=ang(r,sv); if(an<30) caso(C10,p[0]+r[0]*tt,p[1]+r[1]*tt,'vie '+i+' e '+k+' si incrociano a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[i,k]}); }
+      [[l,m,i,k],[m,l,k,i]].forEach(function(z4){ var A1=z4[0], B1=z4[1]; [0,A1.length-1].forEach(function(j){ var p=A1[j], pp=A1[j?j-1:1], best=1e9, bs=-1;
+          for(var b=0;b<B1.length-1;b++){ var d=dSeg(p[0],p[1],B1[b][0],B1[b][1],B1[b+1][0],B1[b+1][1]); if(d<best){ best=d; bs=b; } }
+          if(best<1.2 && bs>=0){ var an=ang([p[0]-pp[0],p[1]-pp[1]],[B1[bs+1][0]-B1[bs][0],B1[bs+1][1]-B1[bs][1]]); if(an<30) caso(C10,p[0],p[1],'la via '+z4[2]+' entra nella '+z4[3]+' a '+Math.round(an)+' gradi',Math.round(30-an),{strade:[z4[2],z4[3]]}); } }); }); }
+  K['strade.doppie']=chiudi(C9,0); K['strade.svincoli']=chiudi(C10,2.5);
+  /* angoli stretti sulla linea di mezzo (sotto i 120 gradi fra due tratti) */
+  var C11=classe('angoli sotto i 120 gradi fra due tratti consecutivi della linea di mezzo di una via');
+  for(var i=0;i<NS;i++){ var l=S[i]; for(var h=1;h<l.length-1;h++){ var ux=l[h][0]-l[h-1][0], uz=l[h][1]-l[h-1][1], vx=l[h+1][0]-l[h][0], vz=l[h+1][1]-l[h][1], lu=Math.hypot(ux,uz), lv=Math.hypot(vx,vz); if(lu<1e-4||lv<1e-4) continue;
+      var a=180-Math.acos(Math.max(-1,Math.min(1,(ux*vx+uz*vz)/(lu*lv))))*180/Math.PI; if(a<120) caso(C11,l[h][0],l[h][1],'via '+i+': angolo di '+Math.round(a)+' gradi',Math.round(120-a),{strada:i}); } }
+  K['strade.angoli']=chiudi(C11,0);
+  /* facce alla stessa quota: via su via, via su vicolo (lungo i nastri, ogni 2,5 m) */
+  var C12=classe('punti dove due nastri diversi (via/via o via/vicolo) hanno facce rivolte allo stesso verso a meno di 3 cm');
+  var vist={};
+  for(var i=0;i<NS;i++){ var l=S[i], w=larghe(i); for(var k=0;k<l.length-1;k++){ var A0=l[k], B0=l[k+1], L=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]); if(L<1e-6) continue; var n=Math.max(1,Math.ceil(L/.25)), ux=(B0[0]-A0[0])/L, uz=(B0[1]-A0[1])/L;
+      for(var j=0;j<n;j++){ for(var q=-1;q<=1;q+=.5){ var x=A0[0]+ux*L*j/n-uz*w*q*.95, z=A0[1]+uz*L*j/n+ux*w*q*.95, col=colonna(x,z,function(t){ return t.o==='strade' && t.su; },1e-3);
+          for(var c=0;c<col.length-1;c++){ var a=col[c], b=col[c+1]; if(a.y-b.y>.003) continue; if(a.t.ti===b.t.ti) continue;
+            if(Math.abs(a.t.ti-b.t.ti)<3 && !a.t.vic && !b.t.vic) continue;      // triangoli vicini dello stesso pezzo di nastro
+            var tipo=(a.t.vic||b.t.vic)?'via/vicolo':'via/via'; if(a.t.vic&&b.t.vic) continue; caso(C12,x,z,tipo,Math.round((.003-(a.y-b.y))*U*1000)/10); break; } } } } }
+  K['strade.stessaQuota']=chiudi(C12,2,true);
+}
+
+/* ================= PIANI ================= */
+function piani(K){ var C=classe('monumenti presenti con punti (griglia di 5 m) dove il suolo disegnato sta più di 2 cm sopra la superficie più alta del monumento; quanto = cm al punto peggiore'),
+  C2=classe('voci di RM.pianiFermi coperte da superfici di monumento visibili per più del 5 e meno del 50%: il terreno resta schiacciato dove il monumento non c\'è (sotto il 5% il monumento manca nell\'anno e non conta)');
+  var per={};
+  MON.forEach(function(m){ if(!vis(m.g)) return; var bb=new THREE.Box3().setFromObject(m.g); if(bb.isEmpty()) return;
+    var n=0, tot=0, mx=0, dove=null;
+    for(var x=bb.min.x+.25;x<bb.max.x;x+=.5) for(var z=bb.min.z+.25;z<bb.max.z;z+=.5){ var col=colonna(x,z,function(t){ return t.o==='mon' && t.mi===m.i && t.su; }); if(!col.length) continue; tot++;
+      var s=suoloA(x,z); if(s==null) continue; var d=s-col[0].y; if(d>.002){ n++; if(d>mx){ mx=d; dove=[x,z]; } } }
+    if(n) caso(C,dove[0],dove[1],(m.nome||m.id)+': '+n+' punti su '+tot,Math.round(mx*U*100),{monumento:m.id,punti:n,su:tot}); });
+  K['piani.suoloSopra']=chiudi(C,0);
+  (RM.pianiFermi||[]).forEach(function(f){ var tot=0, ok=0;
+    for(var a=-1;a<=1.001;a+=.25) for(var b=-1;b<=1.001;b+=.25){ var lx=a*f[4]*.9, lz=b*f[5]*.9, x=f[0]+lx*f[2]+lz*f[3], z=f[1]-lx*f[3]+lz*f[2]; tot++;
+      var col=colonna(x,z,function(t){ return t.o==='mon' && t.su; }); if(col.length) ok++; }
+    if(ok/tot<.05) return;      // quasi nulla sotto: il monumento del piano non c'è nell'anno (terme di Costantino nel 300, cantine dopo il 271…), il piano non fa danni
+    if(ok/tot<.5) caso(C2,f[0],f[1],'piano fermo a quota '+mt(f[6])+' m ('+Math.round(f[4]*2*U)+' x '+Math.round(f[5]*2*U)+' m): coperto '+Math.round(ok/tot*100)+'%',Math.round((1-ok/tot)*100)); });
+  K['piani.fermiScoperti']=chiudi(C2,0); }
+
+/* ================= ACQUEDOTTI ================= */
+var CASTELLO={0:1,1:1,2:1,3:1};      // le linee che finiscono in un castello (castello:true in LINEE di js/mura.js: Claudia e Aniene Nuovo, Marcia, Vergine, Traiana)
+function acquedotti(K){ var E=(RM.campateAcquedotti||[]).filter(function(e){ return !e.suolo; }), T=(RM.campateAcquedotti||[]), per={};
+  T.forEach(function(e){ (per[e.li]||(per[e.li]=[])).push(e); });
+  var C1=classe('capi e interruzioni delle arcate a più di 15 m da un castello, un monumento, un\'altra linea, e dentro 3,8 km; quanto = altezza dell\'ultima arcata in m'),
+      C2=classe('pile di una linea dentro la luce o la pila di un\'altra linea'), C3=classe('pile dentro la carreggiata di una via'), C4=classe('altezza massima delle pile per linea (solo registro: casi oltre 30 m)'),
+      C5=classe('campate col piede più di 50 cm sopra il suolo disegnato o col canale sotto il suolo');
+  var BB=MON.filter(function(m){ return vis(m.g); }).map(function(m){ return new THREE.Box3().setFromObject(m.g); });
+  function vicinoMon(x,z){ return BB.some(function(b){ return x>b.min.x-1.5&&x<b.max.x+1.5&&z>b.min.z-1.5&&z<b.max.z+1.5; }); }
+  function capi(e){ var c=Math.cos(e.ang), s=-Math.sin(e.ang); return [[e.x-c*e.len/2,e.z-s*e.len/2],[e.x+c*e.len/2,e.z+s*e.len/2]]; }
+  Object.keys(per).forEach(function(li){ var L=per[li].slice().sort(function(a,b){ return a.ord-b.ord; }), hmax=0, hx=0, hz=0;
+    L.forEach(function(e){ var h=e.cima-e.y-.2; if(h>hmax){ hmax=h; hx=e.x; hz=e.z; } });
+    if(hmax>3) caso(C4,hx,hz,'linea '+li+': pile alte fino a '+Math.round(hmax*U)+' m',Math.round(hmax*U));
+    if(L[0].suolo) return;
+    for(var k=0;k<L.length;k++){ var e=L[k], prima=L[k-1], dopo=L[k+1];
+      [[prima,0],[dopo,1]].forEach(function(z2){ var v=z2[0], cp=capi(e)[z2[1]], aperto=!v || Math.hypot(v.x-e.x,v.z-e.z)>(e.len+v.len)/2*1.4; if(!aperto) return;
+        var x=cp[0], z=cp[1], alto=e.cima-RM.hSuolo(x,z);
+        if(Math.hypot(x,z)>380) return; if(!v && z2[1]===1 && CASTELLO[li]) return;
+        if(vicinoMon(x,z)) return;
+        var altra=T.some(function(q){ return q.li!=e.li && Math.hypot(q.x-x,q.z-z)<1.5; }); if(altra) return;
+        var pv=(RM.portePosti||[]).filter(function(p){ return Math.hypot(p.x-x,p.z-z)<3; })[0];
+        caso(C1,x,z,'linea '+li+': '+(v?'interruzione':'capo')+' (campata '+e.ord+')'+(pv?' a '+Math.round(Math.hypot(pv.x-x,pv.z-z)*U)+' m dalla '+pv.nome:''),Math.round(alto*U)); }); }
+    });
+  /* incroci fra linee: campate di linee diverse con le scatole in pianta che si toccano */
+  var G={}; T.forEach(function(e,i){ var k=Math.floor(e.x/2)+','+Math.floor(e.z/2); (G[k]||(G[k]=[])).push(i); });
+  function rett(e){ var c=Math.cos(e.ang), s=-Math.sin(e.ang); return {x:e.x,z:e.z,ux:c,uz:s,a:e.len/2,b:(e.larga||.25)/2}; }
+  function tocca(A,B){ var ax=[[A.ux,A.uz],[-A.uz,A.ux],[B.ux,B.uz],[-B.uz,B.ux]]; for(var i=0;i<4;i++){ var n=ax[i], pa=Math.abs(A.ux*n[0]+A.uz*n[1])*A.a+Math.abs(-A.uz*n[0]+A.ux*n[1])*A.b, pb=Math.abs(B.ux*n[0]+B.uz*n[1])*B.a+Math.abs(-B.uz*n[0]+B.ux*n[1])*B.b, d=Math.abs((B.x-A.x)*n[0]+(B.z-A.z)*n[1]); if(d>pa+pb-.01) return false; } return true; }
+  var visti={};
+  T.forEach(function(e,i){ var cx=Math.floor(e.x/2), cz=Math.floor(e.z/2); for(var a=-1;a<=1;a++) for(var b=-1;b<=1;b++){ (G[(cx+a)+','+(cz+b)]||[]).forEach(function(j){ if(j<=i) return; var f=T[j]; if(f.li===e.li) return;
+      var kk=Math.min(e.li,f.li)+'-'+Math.max(e.li,f.li)+'@'+Math.round(e.x)+','+Math.round(e.z); if(visti[kk]) return;
+      if(tocca(rett(e),rett(f))){ visti[kk]=1; caso(C2,(e.x+f.x)/2,(e.z+f.z)/2,'linee '+e.li+' e '+f.li+' si compenetrano',Math.round(Math.min(e.cima-e.y,f.cima-f.y)*U)); } }); } });
+  /* pile sulla carreggiata; appoggio */
+  T.forEach(function(e){ var cp=capi(e);
+    if(!e.suolo) cp.forEach(function(p){ var ys=RM.quotaStrada(p[0],p[1]); if(ys!=null) caso(C3,p[0],p[1],'pila della linea '+e.li+' sulla via',1,{linea:e.li}); });
+    var g=Math.min(RM.hSuolo(cp[0][0],cp[0][1]),RM.hSuolo(cp[1][0],cp[1][1]),RM.hSuolo(e.x,e.z)), gm=Math.max(RM.hSuolo(cp[0][0],cp[0][1]),RM.hSuolo(cp[1][0],cp[1][1]),RM.hSuolo(e.x,e.z));
+    if(e.y-g>.05) caso(C5,e.x,e.z,'linea '+e.li+': piede sospeso',Math.round((e.y-g)*U*100)/100);
+    else if(!e.suolo && gm>e.cima) caso(C5,e.x,e.z,'linea '+e.li+': canale sotto il suolo',Math.round((gm-e.cima)*U*100)/100); });
+  K['acquedotti.capi']=chiudi(C1,0); K['acquedotti.incroci']=chiudi(C2,3); K['acquedotti.pileSullaVia']=chiudi(C3,1.5); K['acquedotti.altezze']=chiudi(C4,0); K['acquedotti.appoggio']=chiudi(C5,1); }
+
+/* ================= APPOGGIO (per specie, con la quota del piede vera) ================= */
+function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra il suolo disegnato in un angolo, o il terreno sopra la cima del muro'),
+  C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)');
+  (RM.isolati||[]).forEach(function(b){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; if(b.y==null) return;
+    var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=(b.w||1)/2, d=(b.d||1)/2, hs=[];
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ var lx=q[0]*w*.95, lz=q[1]*d*.95; hs.push(RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)); });
+    var mn=Math.min.apply(null,hs); if(b.y-mn>.05) caso(C,b.x,b.z,'casa (tipo '+b.tipo+') col piede sospeso',Math.round((b.y-mn)*U*10)/10); });
+  /* la base di una porta è il punto più basso del suolo sotto di lei meno 3 m di fondazione (js/mura.js): si controlla che lo sia ancora */
+  if(ANNO>=271) (RM.porte||[]).forEach(function(p){ if(p.y==null) return; var piede=p.y+.3, g=RM.hSuolo(p.x,p.z), sotto=g-piede, dis=(p.dislivello||0);
+    if(piede-g>.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': base sospesa '+mt(piede-g)+' m',Math.round((piede-g)*U*10)/10);
+    else if(sotto>dis+.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': fondazione sotto il suolo di '+mt(sotto+.3)+' m (attesi 3 + '+mt(dis)+')',Math.round((sotto-dis)*U*10)/10); });
+  /* istanze: per gruppo citta (alberi), nuclei, mura; la base della scatola contro suolo, vie e monumenti */
+  var M=new THREE.Matrix4(), W=new THREE.Matrix4(), V=new THREE.Vector3(), per={};
+  RM.scene.traverse(function(ob){ if(!ob.isInstancedMesh || !vis(ob)) return; var gr=ob.userData.gruppo||'-'; if(gr==='vita'||gr==='monumenti') return;
+    var g=ob.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, alto=bb.max.y-bb.min.y, largo=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);
+    /* solo alberi (gruppo citta) e chiese minori (nuclei): le maglie senza gruppo (mura, ponti, pezzi degli acquedotti) hanno la scatola che non parte dal piede e danno solo falsi casi */
+    var specie=gr==='citta'?(alto>largo*1.2&&largo<2?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
+    for(var k=0;k<ob.count;k++){ ob.getMatrixAt(k,M); W.multiplyMatrices(ob.matrixWorld,M); if(Math.abs(W.elements[0])+Math.abs(W.elements[5])+Math.abs(W.elements[10])<1e-6) continue;
+      var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z]); });
+      var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo-gy); if(lo-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo)<=.05){ ok=true; return; } });
+      if(!ok) caso(C3,pts[4][0],pts[4][1],specie+' ('+gr+') sospesa',Math.round(sc*U*10)/10,{specie:specie}); } });
+  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); }
+
+/* ================= INGOMBRI ================= */
+var HS={};
+function hsCella(x,z){ var k=Math.round(x*2)*100000+Math.round(z*2); var v=HS[k]; if(v===undefined) v=HS[k]=RM.hSuolo(Math.round(x*2)/2,Math.round(z*2)/2); return v; }      // il suolo al centro della cella di 5 m (basta per le impronte)
+function impronte(){ var IMP={}, A=new THREE.Vector3(), B=new THREE.Vector3(), Cc=new THREE.Vector3();
+  MON.forEach(function(m){ if(!vis(m.g)) return; var celle={};
+    m.g.traverse(function(c){ if(!c.isMesh || c.isInstancedMesh || !vis(c)) return; var g=c.geometry, P=g.attributes.position, I=g.index, nt=I?I.count/3:P.count/3, W=c.matrixWorld;
+      for(var t=0;t<nt;t++){ A.fromBufferAttribute(P,I?I.getX(3*t):3*t).applyMatrix4(W); B.fromBufferAttribute(P,I?I.getX(3*t+1):3*t+1).applyMatrix4(W); Cc.fromBufferAttribute(P,I?I.getX(3*t+2):3*t+2).applyMatrix4(W);
+        var lato=Math.max(Math.hypot(A.x-B.x,A.z-B.z),Math.hypot(B.x-Cc.x,B.z-Cc.z),Math.hypot(Cc.x-A.x,Cc.z-A.z)), ns=Math.max(1,Math.min(12,Math.ceil(lato/.4)));
+        for(var s=0;s<=ns;s++) for(var r=0;r<=ns-s;r++){ var w1=s/ns, w2=r/ns, w3=1-w1-w2, x=A.x*w1+B.x*w2+Cc.x*w3, y=A.y*w1+B.y*w2+Cc.y*w3, z=A.z*w1+B.z*w2+Cc.z*w3;
+          var kc=Math.round(x*2)+','+Math.round(z*2); if(y-hsCella(x,z)<.1) continue; var ce=celle[kc]; if(!ce) celle[kc]=[y,y]; else { if(y<ce[0]) ce[0]=y; if(y>ce[1]) ce[1]=y; } } } });
+    IMP[m.i]=celle; });
+  return IMP; }
+function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
+  Object.keys(IMP).forEach(function(i){ Object.keys(IMP[i]).forEach(function(k){ (CEL[k]||(CEL[k]=[])).push(+i); }); });
+  /* due monumenti si compenetrano in una cella se le loro fasce di quota si sovrappongono per più di 1 m (un edificio su una piattaforma non conta) */
+  Object.keys(CEL).forEach(function(k){ var L=CEL[k]; for(var a=0;a<L.length;a++) for(var b=a+1;b<L.length;b++){ var ra=IMP[L[a]][k], rb=IMP[L[b]][k]; if(Math.min(ra[1],rb[1])-Math.max(ra[0],rb[0])<.1) continue;
+      var q=Math.min(L[a],L[b])+'+'+Math.max(L[a],L[b]); var p=k.split(','); (coppie[q]||(coppie[q]={n:0,x:p[0]/2,z:p[1]/2})).n++; } });
+  var C=classe('coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²');
+  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
+  K['ingombri.monumenti']=chiudi(C,0);
+  /* case dentro monumenti, sulle vie, nell'acqua, attraverso le mura */
+  var C2=classe('case (isolati presenti) col centro dentro l\'impronta di un monumento, sopra una via, nell\'acqua o tagliate dalle mura');
+  var tutte={}; Object.keys(IMP).forEach(function(i){ Object.keys(IMP[i]).forEach(function(k){ tutte[k]=+i; }); });
+  var MU=RM.MURA;
+  (RM.isolati||[]).forEach(function(b){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return;
+    var k=Math.round(b.x*2)+','+Math.round(b.z*2); if(tutte[k]!=null){ var m=MON[tutte[k]]; caso(C2,b.x,b.z,'casa dentro '+(m.nome||m.id),2); return; }
+    var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=(b.w||1)/2, d=(b.d||1)/2, su=0;
+    [[0,0],[-.7,-.7],[.7,-.7],[.7,.7],[-.7,.7]].forEach(function(q){ var lx=q[0]*w, lz=q[1]*d, x=b.x+lx*c+lz*s, z=b.z-lx*s+lz*c; if(RM.quotaStrada(x,z)!=null) su++; });
+    if(su>=2){ caso(C2,b.x,b.z,'casa sopra una via ('+su+' punti su 5)',su); return; }
+    if(inAcqua(b.x,b.z)){ caso(C2,b.x,b.z,'casa nell\'acqua',3); return; }
+    if(ANNO>=271){ var r=Math.hypot(w,d); for(var j=0;j<MU.length;j++){ var p=MU[j], q=MU[(j+1)%MU.length]; if(dSeg(b.x,b.z,p[0],p[1],q[0],q[1])<Math.min(w,d)*.8){ caso(C2,b.x,b.z,'casa tagliata dalle mura',1); return; } } } });
+  K['ingombri.case']=chiudi(C2,0);
+  /* angolo muro-strada di ogni porta (dal 271) */
+  var C3=classe('porte con la via che entra a meno di 75 gradi dal muro; quanto = 90 meno l\'angolo');
+  if(ANNO>=271) (RM.portePosti||[]).forEach(function(p){ if(p.senzaStrada) return; var best=1e9, dir=null; RM_TOPO.strade.forEach(function(l){ for(var i=0;i<l.length-1;i++){ var d=dSeg(p.x,p.z,l[i][0],l[i][1],l[i+1][0],l[i+1][1]); if(d<best){ best=d; dir=[l[i+1][0]-l[i][0],l[i+1][1]-l[i][1]]; } } });
+    if(!dir) return; var L=Math.hypot(dir[0],dir[1]), inc=Math.acos(Math.min(1,Math.abs(Math.cos(p.ang)*dir[0]/L-Math.sin(p.ang)*dir[1]/L)))*180/Math.PI;
+    if(inc<75) caso(C3,p.x,p.z,(p.nome||p.id)+': '+Math.round(inc)+' gradi',Math.round(90-inc)); });
+  K['ingombri.portaStrada']=chiudi(C3,0); }
+
+/* ================= FACCE ALLA STESSA QUOTA nei monumenti ================= */
+function facce(K){ var C=classe('monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti'), AGG={};
+  MON.forEach(function(m){ if(!vis(m.g)) return; var bb=new THREE.Box3().setFromObject(m.g); if(bb.isEmpty()) return;
+    for(var x=bb.min.x+.13;x<bb.max.x;x+=.5) for(var z=bb.min.z+.11;z<bb.max.z;z+=.5){ var col=colonna(x,z,function(t){ return t.o==='mon' || t.o==='suolo'; },1e-3);
+      for(var c=0;c<col.length-1;c++){ var a=col[c], b=col[c+1]; if(a.y-b.y>.003) continue; if(a.t===b.t || a.t.su!==b.t.su) continue; if(a.t.o==='suolo'&&b.t.o==='suolo') continue;
+        if(a.t.mi!==m.i && b.t.mi!==m.i) continue;
+        var ma=a.t.o==='suolo'?'suolo':(MON[a.t.mi].nome||MON[a.t.mi].id), mb=b.t.o==='suolo'?'suolo':(MON[b.t.mi].nome||MON[b.t.mi].id);
+        var et=ma===mb?ma+' (dentro di sé)':[ma,mb].sort().join(' / '), q=AGG[et]||(AGG[et]={x:x,z:z,n:0}); q.n++; break; } } });
+  /* un caso per monumento (o coppia): quanto = punti della griglia di 5 m, cioè circa 25 m² l'uno */
+  Object.keys(AGG).forEach(function(et){ var q=AGG[et]; caso(C,q.x,q.z,et+': '+q.n+' punti',q.n); });
+  K['facce.monumenti']=chiudi(C,0); }
+
+/* ================= GENTE ================= */
+function gente(K){ var GP=null; RM.scene.traverse(function(o){ if(o.isPoints && o.userData.gruppo==='vita' && (!GP || o.geometry.attributes.position.count>GP.geometry.attributes.position.count)) GP=o; });
+  var C=classe('passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille',20); if(!GP){ K['gente']=chiudi(C,0); return; }
+  var IS=RM.isolati||[], H={};
+  IS.forEach(function(b,i){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; var cx=Math.floor(b.x/6), cz=Math.floor(b.z/6); for(var a=-1;a<=1;a++) for(var c=-1;c<=1;c++){ var kk=(cx+a)+','+(cz+c); (H[kk]||(H[kk]=[])).push(i); } });
+  function inCasa(x,z){ var L=H[Math.floor(x/6)+','+Math.floor(z/6)]||[]; for(var i=0;i<L.length;i++){ var b=IS[L[i]], dx=x-b.x, dz=z-b.z, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2-.05 && Math.abs(dx*sa+dz*ca)<b.d/2-.05) return true; } return false; }
+  var cnt={fuori:0,sotto:0,casa:0,acqua:0}, tot=0, posti=[];
+  for(var f=0;f<6;f++){ RM.frame.forEach(function(fn){ fn(.25); }); var P=GP.geometry.attributes.position;
+    for(var k=0;k<P.count;k++){ var x=P.getX(k), y=P.getY(k), z=P.getZ(k); if(y<-50) continue; tot++;
+      var col=colonna(x,z,function(t){ return t.su; }), st=null, mo=null, g0=suoloA(x,z); if(g0==null) g0=RM.hSuolo(x,z);
+      for(var i=0;i<col.length;i++){ var c=col[i]; if(c.t.o==='strade' && !st && Math.abs(c.y-y)<.3) st=c; if(c.t.o==='mon' && Math.abs(c.y-y)<.3 && !mo) mo=c; }
+      var dove=null;
+      if(st||mo) dove=null; else if(inAcqua(x,z)) dove='acqua'; else if(inCasa(x,z)) dove='casa'; else if(g0-y>.08) dove='sotto'; else dove='fuori';
+      if(dove){ cnt[dove]++; if(f===0) posti.push([x,z,dove]); } } }
+  posti.forEach(function(p){ caso(C,p[0],p[1],p[2],1); });
+  chiudi(C,3,true);
+  C.n=Math.round((cnt.fuori+cnt.sotto+cnt.casa+cnt.acqua)/Math.max(1,tot)*1000);
+  C.perMille={}; Object.keys(cnt).forEach(function(k){ C.perMille[k]=Math.round(cnt[k]/Math.max(1,tot)*1000); }); C.figure=tot;
+  K['gente']=C; }
+
+/* ================= DATI ================= */
+function dati(K){ var D=window.RM_DATI||{}, out={};
+  out.tappe=(D.TAPPE||[]).length; out.monumenti=Object.keys(D.MONUMENTI||{}).length; out.schede=Object.keys(D.SCHEDE||{}).length; out.certezza=Object.keys(D.CERTEZZA||{}).length; out.chiese=(D.CHIESE||[]).length;
+  out.case=(RM.contaCase||[]).reduce(function(a,b){ return a+b; },0); out.vicoli=RM.vicoli&&RM.vicoli.length!=null?RM.vicoli.length:(RM.vicoli&&RM.vicoli.tratti?RM.vicoli.tratti.length:null); out.strade=RM_TOPO.strade.length;
+  out.monumentiScena=MON.length; out.monumentiConNome=(RM.MONUMENTI||[]).length;
+  var C=classe('monumenti con nome senza storia in MONUMENTI di js/dati.js, senza scheda o senza certezza');
+  (RM.MONUMENTI||[]).forEach(function(o){ if(!o.g) return; var mancano=[]; if(!(D.MONUMENTI||{})[o.id]) mancano.push('storia'); if(!(D.SCHEDE||{})[o.id]) mancano.push('scheda'); if(!(D.CERTEZZA||{})[o.id]) mancano.push('certezza');
+    if(mancano.length) caso(C,o.x||0,o.z||0,(o.nome||o.id)+' ('+o.id+'): manca '+mancano.join(', '),mancano.length,{monumento:o.id}); });
+  K['dati.monumenti']=chiudi(C,0); return out; }
+
+/* ================= PESO ================= */
+function peso(){ var R=RM.renderer, Cm=RM.camera, P=RM.post, W=640, H=420;
+  var a=20*Math.PI/180, el=42*Math.PI/180, d=560, tx=20, tz=-10, ty=RM.hSuolo(tx,tz);
+  Cm.position.set(tx+Math.sin(a)*Math.cos(el)*d,ty+Math.sin(el)*d,tz+Math.cos(a)*Math.cos(el)*d); Cm.lookAt(tx,ty,tz); Cm.updateMatrixWorld(true);
+  R.info.autoReset=false; R.info.reset();
+  if(P&&P.attivo&&P.disegna){ P.disegna(RM.scene,Cm); } else R.render(RM.scene,Cm);
+  var out={disegni:R.info.render.calls, triangoli:R.info.render.triangles, programmi:(R.info.programs||[]).length}; R.info.autoReset=true; return out; }
+
+/* ================= il giro di un anno ================= */
+window.RM_collaudo=async function(op){ op=op||{}; var t0=performance.now(), anno=op.anno||300; ANNO=anno; LARGHE=RM_TOPO.stradeLarghe;
+  var tempi={}, t=performance.now();
+  if(!op.riusa){      // riusa: stessa pagina e stesso anno della chiamata di prima (gira.mjs chiama una classe per volta, per dire a che punto è)
+    if(window.RM_mappa&&RM_mappa.fermaRegia) RM_mappa.fermaRegia();
+    RM.senzaGiro=true;
+    RM_pagina.anno(anno); for(var i=0;i<4;i++){ RM.frame.forEach(function(f){ f(.1); }); await attesa(30); }
+    RM_pagina.anno(anno); RM.scene.updateMatrixWorld(true);
+    elencaMonumenti(); prepara(); tempi.prepara=Math.round(performance.now()-t); }
+  var K={}, dt;
+  var passi=[['strade',strade],['piani',piani],['acquedotti',acquedotti],['appoggio',appoggio],['ingombri',ingombri],['facce',facce],['gente',gente]];
+  var datiOut=null;
+  for(var p=0;p<passi.length;p++){ if(op.solo && op.solo.indexOf(passi[p][0])<0) continue; t=performance.now(); try{ passi[p][1](K); }catch(e){ K['errore.'+passi[p][0]]={n:1,soglia:'errore nel collaudo',casi:[{x:0,z:0,che:String(e&&e.stack||e).slice(0,400),quanto:1}]}; } tempi[passi[p][0]]=Math.round(performance.now()-t); await attesa(0); }
+  if(!op.solo || op.solo.indexOf('dati')>=0) datiOut=dati(K);
+  var ps=op.peso?peso():null;
+  return {anno:anno, classi:K, dati:datiOut, peso:ps, tempi:tempi, ms:Math.round(performance.now()-t0)}; };
+
+/* ================= il giro fotografico: un'inquadratura e il confronto con un'altra immagine ================= */
+window.RM_collaudoFoto=function(v,w,h){ w=w||480; h=h||320; var Rd=RM.renderer, Cm=RM.camera, P=RM.post;
+  var a=(v.az||0)*Math.PI/180, el=(v.el==null?35:v.el)*Math.PI/180, d=v.d, q=RM.hSuolo(v.x,v.z)+.5;
+  for(var i=0;i<2;i++){ Cm.position.set(v.x+Math.sin(a)*Math.cos(el)*d,q+Math.sin(el)*d,v.z+Math.cos(a)*Math.cos(el)*d); Cm.lookAt(v.x,q,v.z); Cm.updateMatrixWorld(true); if(RM.controlli) RM.controlli.target.set(v.x,q,v.z); if(!i) RM.frame.forEach(function(f){ f(.05); }); }
+  Cm.aspect=w/h; Cm.clearViewOffset(); Cm.updateProjectionMatrix(); Rd.setPixelRatio(1); Rd.setSize(w,h,false); Rd.shadowMap.needsUpdate=true;
+  if(P&&P.attivo){ P.misura(w,h); if(P.mat&&P.mat.uniforms.sfoca) P.mat.uniforms.sfoca.value=0; P.disegna(RM.scene,Cm); } else Rd.render(RM.scene,Cm);
+  return Rd.domElement.toDataURL('image/jpeg',.85); };
+window.RM_collaudoDiff=function(urlA,urlB){ function carica(u){ return new Promise(function(r,e){ var im=new Image(); im.onload=function(){ r(im); }; im.onerror=e; im.src=u; }); }
+  return Promise.all([carica(urlA),carica(urlB)]).then(function(L){ var w=L[0].width, h=L[0].height; if(L[1].width!==w||L[1].height!==h) return 1;
+    function pix(im){ var c=document.createElement('canvas'); c.width=w; c.height=h; var g=c.getContext('2d'); g.drawImage(im,0,0); return g.getImageData(0,0,w,h).data; }
+    var A=pix(L[0]), B=pix(L[1]), n=0; for(var i=0;i<A.length;i+=4){ if(Math.abs(A[i]-B[i])>24||Math.abs(A[i+1]-B[i+1])>24||Math.abs(A[i+2]-B[i+2])>24) n++; } return n/(w*h); }); };
+window.RM_collaudoFoglio=function(urls,titoli,col){ col=col||6; function carica(u){ return new Promise(function(r){ var im=new Image(); im.onload=function(){ r(im); }; im.onerror=function(){ r(null); }; im.src=u; }); }
+  return Promise.all(urls.map(carica)).then(function(L){ var w=240, h=160, rows=Math.ceil(L.length/col), c=document.createElement('canvas'); c.width=w*col; c.height=(h+16)*rows; var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.font='11px sans-serif'; g.fillStyle='#000';
+    L.forEach(function(im,i){ var x=(i%col)*w, y=Math.floor(i/col)*(h+16); if(im) g.drawImage(im,x,y+16,w,h); g.fillText(titoli[i]||'',x+3,y+12); }); return c.toDataURL('image/jpeg',.85); }); };
+})();
