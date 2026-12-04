@@ -44,7 +44,7 @@ function hVia(x,z){ var a=RM.hRapida(x,z); return RM.hSuolo?Math.max(a,RM.hSuolo
 /* vie campionate a passo costante, con la quota del nastro in ogni punto: a ogni fotogramma basta un'interpolazione (prima due quote per persona, per fotogramma) */
 var vie=RM.STRADE.map(function(s,i){
   var cv=new THREE.CatmullRomCurve3(s.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=cv.getLength(), p=cv.getSpacedPoints(Math.max(2,Math.round(L/2))), y=new Float32Array(p.length), k;
-  for(k=0;k<p.length;k++) y[k]=hVia(p[k].x,p[k].z);
+  for(k=0;k<p.length;k++){ var qS=RM.quotaStrada?RM.quotaStrada(p[k].x,p[k].z):null; y[k]=qS!=null?qS:hVia(p[k].x,p[k].z); }      // 4 dicembre 2026: la quota del nastro disegnato, dove c'è (prima RM.hRapida poteva stare sopra il nastro: piedi sospesi sopra la strada)
   return {p:p, y:y, L:L, larga:((window.RM_TOPO||{}).stradeLarghe||[])[i]||.6};
 });
 /* A ogni isolato la via più vicina (entro 120 metri): la sua gente cammina lì. Le vie disegnate sono solo le principali: dove le case abitate sono fitte
@@ -63,7 +63,106 @@ var vie=RM.STRADE.map(function(s,i){
     for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=gi[(cx+a)+','+(cz+c)]; if(!q) continue; for(k=0;k<q.length;k++){ o=isolati[q[k]]; if(q[k]!==n && Math.hypot(o.x-b.x,o.z-b.z)<8.6) b.vicini.push(q[k]); } }
   });
 })();
-function vicoli(){ isolati.forEach(function(b){ var n=0, k; for(k=0;k<b.vicini.length;k++) if(isolati[b.vicini[k]].a0>.5) n++; b.vicoli=n>=3; }); }      // tre vicini abitati: fra le case ci sono vicoli
+function vicoli(){ isolati.forEach(function(b){ var n=0, k; for(k=0;k<b.vicini.length;k++) if(isolati[b.vicini[k]].a0>.5) n++; b.vicoli=n>=3; }); }      // tre vicini abitati: negli anni tardi solo lì si cammina nei vicoli (il vicolo fra case lasciate sparisce: js/base.js)
+/* ---------- i passanti dei vicoli (4 dicembre 2026) ----------
+   L'utente: «Perchè le persone camminano al di fuori delle strade alle volte?». Prima chi abitava un isolato con dei vicini girava attorno alla casa sui quattro lati, anche dove
+   non c'era un vicolo: il 28% dei piedi stava sul battuto (src/prove/tappeto-3dic, classe «gente»). Ora cammina sulla rete: dalla porta di casa, sul vicolo disegnato che corre
+   lungo la casa (RM.vicoliLinee, js/citta.js), fino al capo; se il capo arriva a una via, svolta e la percorre per un tratto (da 40 a 120 m), poi torna indietro e rientra in casa:
+   sulla soglia sparisce per qualche secondo. Dove il vicolo è cieco torna indietro al capo. Il percorso è fisso per persona (dal numero della persona e dalle case), e vale
+   finché il vicolo c'è (fino all'anno in cui un monumento lo copre). Quale vicolo, quale capo, quanto lungo il tratto di via: schema, detto nel piede. */
+var VLI=RM.vicoliLinee||[], gVL={}, gVie={}, CVL=4, CVV=8;
+VLI.forEach(function(L,l){ for(var k=0;k<L.n;k++){ var c=Math.floor(L.p[k*4]/CVL)+','+Math.floor(L.p[k*4+1]/CVL); (gVL[c]||(gVL[c]=[])).push(l,k); } });
+vie.forEach(function(v,vi){ v.p.forEach(function(q,pi){ var c=Math.floor(q.x/CVV)+','+Math.floor(q.z/CVV); (gVie[c]||(gVie[c]=[])).push(vi,pi); }); });
+function viaVicina(x,z,dmax){ var cx=Math.floor(x/CVV), cz=Math.floor(z/CVV), m=dmax*dmax, r=null, a, c, k, q, pt, dd;      // [via, punto] della via più vicina entro dmax
+  for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=gVie[(cx+a)+','+(cz+c)]; if(!q) continue; for(k=0;k<q.length;k+=2){ pt=vie[q[k]].p[q[k+1]]; dd=(pt.x-x)*(pt.x-x)+(pt.z-z)*(pt.z-z); if(dd<m){ m=dd; r=[q[k],q[k+1]]; } } }
+  return r; }
+isolati.forEach(function(b){ b.vl=[]; if(!VLI.length) return;      // i vicoli che corrono lungo la casa: per ognuno il campione più vicino (la porta)
+  var ca=Math.cos(b.ry), sa=Math.sin(b.ry), r=Math.hypot(b.w,b.d)/2+.8, x0=Math.floor((b.x-r)/CVL), x1=Math.floor((b.x+r)/CVL), z0=Math.floor((b.z-r)/CVL), z1=Math.floor((b.z+r)/CVL), best={}, i, j, k, q;
+  for(i=x0;i<=x1;i++) for(j=z0;j<=z1;j++){ q=gVL[i+','+j]; if(!q) continue;
+    for(k=0;k<q.length;k+=2){ var L=VLI[q[k]], x=L.p[q[k+1]*4]-b.x, z=L.p[q[k+1]*4+1]-b.z, lx=x*ca-z*sa, lz=x*sa+z*ca, ex=Math.max(0,Math.abs(lx)-b.w/2), ez=Math.max(0,Math.abs(lz)-b.d/2), d=Math.hypot(ex,ez);
+      if(d>0 && d<.75 && L.n>=3 && (!best[q[k]] || d<best[q[k]][1])) best[q[k]]=[q[k+1],d]; } }
+  Object.keys(best).sort(function(a,c){ return a-c; }).forEach(function(l){ b.vl.push([+l,best[l][0]]); }); });
+var rotte=new Array(N*PER_ISOLATO), rT=new Float32Array(N*PER_ISOLATO), rV=new Float32Array(N*PER_ISOLATO), rS=new Uint16Array(N*PER_ISOLATO), PAUSA=.7;      // rT: dove sta lungo il percorso (sotto zero: dentro casa); rV: unità al secondo
+function rotta(j,b){      // il percorso della persona j, che abita b: [x, z, y, lunghezza fin lì] per punto, in unità
+  var c=b.vl[Math.min(b.vl.length-1,(hh(j,11)*b.vl.length)|0)], L=VLI[c[0]], k=c[1], dir, P=[], i, lat=(hh(j,14)-.5)*.9, sx, sz, ux, uz, ul;
+  if(L.c1 && !L.c0) dir=1; else if(L.c0 && !L.c1) dir=-1; else dir=hh(j,12)<.5?-1:1;
+  for(i=k;i>=0 && i<L.n;i+=dir){ var a=Math.max(0,i-1), e=Math.min(L.n-1,i+1); ux=L.p[e*4]-L.p[a*4]; uz=L.p[e*4+1]-L.p[a*4+1]; ul=Math.hypot(ux,uz)||1;
+    P.push(L.p[i*4]-uz/ul*lat*L.p[i*4+3], L.p[i*4+1]+ux/ul*lat*L.p[i*4+3], L.p[i*4+2]); }      // un poco di qua o di là dalla mezzeria, dentro il vicolo
+  if(dir>0?L.c1:L.c0){ var ex=P[P.length-3], ez=P[P.length-2], w=viaVicina(ex,ez,2.5);      // il capo sulla via: si svolta e si va avanti per un tratto
+    if(w){ var v=vie[w[0]], sv=hh(j,13)<.5?-1:1, m=2+((hh(j,15)*5)|0), lv=(hh(j,16)-.5)*1.2*v.larga, p0;
+      for(i=w[1], p0=0;p0<=m && i>=0 && i<v.p.length;i+=sv, p0++){ var a2=v.p[Math.max(0,i-1)], e2=v.p[Math.min(v.p.length-1,i+1)]; ux=e2.x-a2.x; uz=e2.z-a2.z; ul=Math.hypot(ux,uz)||1;
+        P.push(v.p[i].x-uz/ul*lv, v.p[i].z+ux/ul*lv, v.y[i]); } } }
+  var n=P.length/3, R=new Float32Array(n*4), s=0;
+  for(i=0;i<n;i++){ if(i) s+=Math.hypot(P[i*3]-P[i*3-3],P[i*3+1]-P[i*3-2]); R[i*4]=P[i*3]; R[i*4+1]=P[i*3+1]; R[i*4+2]=P[i*3+2]; R[i*4+3]=s; }
+  rT[j]=hh(j,17)*s; rV[j]=(hh(j,18)<.5?-1:1)*(.11+.07*hh(j,19)); rS[j]=0;
+  return {p:R, n:n, L:s, fino:L.fino}; }
+
+/* ---------- la gente nelle case (4 dicembre 2026) ----------
+   L'utente: «Fai vedere anche delle persone all'interno delle case?». Persone ferme, scelte una volta per anno (genteCase, da modVita) e disegnate solo da vicino, con le
+   figure dei passanti (figureVicine): nessun disegno né programma in più, nulla da lontano, nulla in «bassa» e di notte (la gente è in casa).
+   Dove: sulla soglia delle botteghe al piano terra delle insulae, solo dove davanti passa una via o un vicolo (Smith, «Taberna»: la bottega aperta sulla strada); nel cortile
+   dell'insula a L; nel peristilio e nell'atrio della domus; sui balconi fino al 367 (Ammiano XXVII 9, 10: Pretestato fa togliere i balconi); nei nuclei altomedievali
+   nel cortile, nell'orto e sulla scala esterna della casa a due piani. Quante: secondo la gente per lotto dell'anno (popolazione divisa per i lotti abitati, rispetto a
+   REF_LOTTO), scelte dal posto (RM.grana, mai rnd); stato funzione del solo anno. Numero, posti e pose sono uno schema, detto nel piede. */
+var CC=false, CG={n:0, p:new Float32Array(0), g:{}}, CGC=6, REF_LOTTO=380, SOGLIA=[.055,.1,.16,.23,.31,.4];      // SOGLIA: quanto fuori dal muro si cerca il lastricato davanti a una bottega (unità)
+function suVicolo(x,z){ var cx=Math.floor(x/CVL), cz=Math.floor(z/CVL), a, c, k, q, L, i, e, best=null, bd=1e9;      // la quota del vicolo disegnato in un punto, o null
+  for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=gVL[(cx+a)+','+(cz+c)]; if(!q) continue;
+    for(k=0;k<q.length;k+=2){ L=VLI[q[k]]; i=q[k+1]; if(i>=L.n-1) continue; e=i+1;
+      var ax=L.p[i*4], az=L.p[i*4+1], ux=L.p[e*4]-ax, uz=L.p[e*4+1]-az, l2=ux*ux+uz*uz||1e-9, t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/l2)), d=Math.hypot(x-ax-ux*t,z-az-uz*t), hw=L.p[i*4+3]+(L.p[e*4+3]-L.p[i*4+3])*t;
+      if(d<hw-.03 && d<bd){ bd=d; best=L.p[i*4+2]+(L.p[e*4+2]-L.p[i*4+2])*t; } } }
+  return best; }
+function dentroBox(o,x,z,m){ var c2=Math.cos(o.ry), s2=Math.sin(o.ry), dx=x-o.x, dz=z-o.z; return Math.abs(dx*c2-dz*s2)<o.w/2+m && Math.abs(dx*s2+dz*c2)<o.d/2+m; }
+function zonaFino(x,z){ var fino=9999, i, q; for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(Math.abs(x-q.x)>45 || Math.abs(z-q.z)>45) continue;      // -1: dentro un monumento; se no fino a quale anno il posto è libero (un cantiere che arriva)
+    if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.05){ if(!(q.dal>0)) return -1; fino=Math.min(fino,q.dal-6); } } return fino; }
+function fuoriAperto(x,z){ return RM.distFiume(x,z)<2.6 || (RM.MURA && RM.distLinea(x,z,RM.MURA,true)<.5); }
+function scalaEsterna(o){ var xa=o.t===0?.5:.2, x1=Math.min(xa,.5)-.06, u=.7, lx=(x1-.4*u)*o.w, lz=-.5375*o.d, c2=Math.cos(o.ry), s2=Math.sin(o.ry);      // a metà della scala di geoSolarata (js/citta.js), salendo
+  return {x:o.x+lx*c2+lz*s2, z:o.z-lx*s2+lz*c2, y:o.y+.44*u*(o.h+.15), yaw:Math.atan2(-c2,s2)}; }
+function preparaCase(){ CC=true;      // i posti possibili di ogni casa, una volta sola (non dipendono dall'anno)
+  isolati.forEach(function(b,n){ var L=b.cg=[], ca=Math.cos(b.ry), sa=Math.sin(b.ry), k;
+    function metti(o){ o.r=RM.grana(n*17+L.length*5+3,o.k.charCodeAt(0)*7+11); L.push(o); }
+    function dentro(k2,lx,lz,yf){ var lx2=lx*b.w, lz2=lz*b.d, x=b.x+lx2*ca+lz2*sa, z=b.z-lx2*sa+lz2*ca, fi=zonaFino(x,z); if(fi<0) return; metti({k:k2, x:x, z:z, yf:yf, yaw:RM.grana(n+7,L.length+41)*6.283, fino:fi}); }
+    if(b.tipo<=2) (b.fm===6?[2,3]:[0,1,2,3]).forEach(function(f){      // le botteghe: sulla soglia, verso la via o il vicolo
+      var a=b.ry+f*Math.PI/2, ox=Math.sin(a), oz=Math.cos(a), e0=(f%2?b.w:b.d)/2, lun=f%2?b.d:b.w, tx=Math.cos(a), tz=-Math.sin(a);
+      [-.36,-.18,0,.18,.36].forEach(function(u,q){ var x, z, y=null, s;
+        for(s=0;s<SOGLIA.length && y==null;s++){ x=b.x+ox*(e0+SOGLIA[s])+tx*u*lun; z=b.z+oz*(e0+SOGLIA[s])+tz*u*lun; y=RM.quotaStrada?RM.quotaStrada(x,z):null; if(y==null) y=suVicolo(x,z); }      // davanti alla bottega, sul primo lastricato entro 4 m dal muro
+        if(y==null || fuoriAperto(x,z)) return;
+        if(b.vicini.some(function(v){ return dentroBox(isolati[v],x,z,.03); })) return;
+        var fi=zonaFino(x,z); if(fi<0) return;
+        metti({k:'b', x:x, y:y, z:z, yaw:a+(RM.grana(n*7+f,q*13+5)-.5)*1.2, fino:fi}); }); });
+    if(b.fm===6) [[.12,.3],[.3,.12],[.3,.32]].forEach(function(p){ dentro('c',p[0],p[1],.038); });      // il cortile dell'insula a L (forma 6)
+    if(b.fm===3){ [[0,-.34],[0,-.16],[-.1,-.25],[.1,-.25]].forEach(function(p){ dentro('p',p[0],p[1],.329); }); dentro('a',0,.17,.303); }      // domus: i vialetti del peristilio, l'orlo della vasca dell'atrio
+    if(b.fm===7){ [[0,-.355],[0,-.215],[-.12,-.3],[.12,-.3]].forEach(function(p){ dentro('p',p[0],p[1],.449); }); dentro('a',0,.245,.423); }
+    if(b.bal) [-.3,0,.3].forEach(function(u){ var p=RM.postoBalcone&&RM.postoBalcone(b,u); if(p) metti({k:'l', x:p[0], y:p[1]+.005, z:p[2], yaw:p[3], fino:368}); });      // fino al 367 (Ammiano)
+    var P=b.medP; if(P && b.medDa<=852){      // il nucleo altomedievale
+      var box=P.case.concat(b.villa||[]), c0=b.cortile||[b.x,b.z];
+      var libero=function(x,z){ if(box.some(function(o){ return dentroBox(o,x,z,.06); })) return false; if(P.poz && Math.hypot(x-P.poz.x,z-P.poz.z)<.15) return false; return !fuoriAperto(x,z); }
+      for(k=0;k<6;k++){ var an=k*1.047+RM.grana(n,k+90)*.8, r=.12+.14*RM.grana(n+3,k+97), x=c0[0]+Math.cos(an)*r, z=c0[1]+Math.sin(an)*r;
+        if(!libero(x,z) || dentroBox(P.orto,x,z,.03)) continue; var fi=zonaFino(x,z); if(fi<0) continue; metti({k:'m', x:x, y:RM.hSuolo(x,z), z:z, yaw:an+Math.PI+(RM.grana(n,k+77)-.5), fino:fi}); }
+      [[-.22,.18],[.2,-.15]].forEach(function(p,q){ var o=P.orto, lx=p[0]*o.w, lz=p[1]*o.d, c2=Math.cos(o.ry), s2=Math.sin(o.ry), x=o.x+lx*c2+lz*s2, z=o.z-lx*s2+lz*c2;
+        if(!libero(x,z)) return; var fi=zonaFino(x,z); if(fi<0) return; metti({k:'o', x:x, y:RM.hSuolo(x,z), z:z, yaw:RM.grana(n+q,61)*6.283, fino:fi}); });
+      P.case.forEach(function(o,i){ if(o.t<2){ var s=scalaEsterna(o); metti({k:'S', x:s.x, y:s.y, z:s.z, yaw:s.yaw, fino:9999, i:i}); } });
+      (b.villa||[]).forEach(function(o,i){ if(o.sol){ var s=scalaEsterna(o); metti({k:'V', x:s.x, y:s.y, z:s.z, yaw:s.yaw, fino:9999, i:i}); } }); }
+    L.sort(function(p,q){ return p.r-q.r; }); }); }
+var CONTA_CASE={}, CASE_Q=.12, ANELLI=[];      // ANELLI: gli spostamenti di cella attorno alla camera, dal più vicino (dx, dz, distanza)
+(function(){ var a, e, L=[]; for(a=-8;a<=8;a++) for(e=-8;e<=8;e++) L.push([a,e,Math.max(0,Math.hypot(a,e)-.75)]); L.sort(function(p,q){ return p[2]-q[2]; }); L.forEach(function(p){ ANELLI.push(p[0],p[1],p[2]); }); })();
+function genteCase(anno){ if(!CC) preparaCase();
+  var pop=D.interp(D.CURVE.popolazione.punti,anno), ab=0, n, b, k, o;
+  for(n=0;n<N;n++) if(isolati[n].a0>.5) ab++;
+  var kq=Math.max(.3,Math.min(1.2,pop/Math.max(1,ab)/REF_LOTTO)), qVil=RM.quanteVilla?RM.quanteVilla(anno):0, bassa=1-.42*RM.sfuma(470,720,anno), out=[], ks=[], C={botteghe:0, cortili:0, domus:0, balconi:0, nuclei:0};
+  for(n=0;n<N;n++){ b=isolati[n]; if(!(b.a0>.5) || !b.cg.length) continue;
+    var med=anno>=b.medDa+1.5, rom=anno<b.medDa, Y=b.alt*(b.nasce?1:bassa)+.15, g1=RM.grana(n*3+1,501), g2=RM.grana(n*3+2,503), g3=RM.grana(n*3+5,509);
+    var vuole={b:rom?Math.round((1+2*g1)*kq):0, c:rom?1+(g2<.5*kq?1:0):0, p:rom?1+(g2<.6*kq?1:0):0, a:rom&&g3<.5?1:0, l:rom&&anno<368&&g3<.35*kq?1:0, m:0, o:0};
+    if(med){ var nC=b.medP.case.length+(b.villa.length?Math.min(b.villa.length,Math.max(0,qVil-b.medP.case.length)):0); vuole.m=Math.min(4,1+Math.floor(nC/4)); vuole.o=g1<.6?1:0; }
+    var qV=med&&b.villa.length?Math.min(b.villa.length,Math.max(0,Math.round(qVil)-b.medP.case.length)):0;
+    for(k=0;k<b.cg.length;k++){ o=b.cg[k]; if(anno>=o.fino) continue;
+      if(o.k==='S'||o.k==='V'){ if(!med || (o.k==='V' && (anno<775 || o.i>=qV)) || RM.grana(n*5+o.i,o.k==='S'?521:523)>=.4) continue; }
+      else { if(!(vuole[o.k]>0)) continue; vuole[o.k]--; }
+      var y=o.y!=null?o.y:Math.max(b.y-.15+o.yf*Y,o.k==='c'?RM.hSuolo(o.x,o.z):-1e9);
+      out.push(o.x,y,o.z,o.yaw,((n*2654435761+k*40503)>>>0)%NP); ks.push(o.k);
+      C[o.k==='b'?'botteghe':o.k==='c'?'cortili':(o.k==='p'||o.k==='a')?'domus':o.k==='l'?'balconi':'nuclei']++; } }
+  var p=new Float32Array(out), g={}; for(k=0;k<p.length/5;k++){ var key=(Math.floor(p[k*5]/CGC)+2000)*4096+Math.floor(p[k*5+2]/CGC)+2000; (g[key]||(g[key]=[])).push(k); }
+  CG={n:p.length/5, p:p, g:g, k:ks}; C.totale=CG.n; CONTA_CASE=C; }
+RM.genteCaseConta=function(posti){ return posti?CG:CONTA_CASE; };      // per le prove: quante persone ferme nelle case quest'anno, per specie di posto (con posti: l'elenco)
 
 /* ---------- i luoghi dove la gente si raccoglie ----------
    Per ogni luogo: centro e semiassi (unità della scena), n = quante figure al pieno (gradino «media», PC), anni, e se il numero segue la popolazione (di norma sì) o resta fisso
@@ -445,6 +544,16 @@ function figureVicine(n){
     sF.set(.075*fg.s,1,.075*fg.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF);
     pos[o+1]=-60;                                                                                                           // il punto lontano si spegne
   }
+  if(CG.n && tot<max && (RM.notte||0)<.5){      // la gente ferma nelle case (genteCase): le celle dalla più vicina alla camera, al più CASE_Q delle figure del gradino (tetto di triangoli); di notte è dentro
+    var lc=lim*.6, lc2=lc*lc, maxC=Math.min(max,tot+Math.round(max*CASE_Q)), a0=Math.floor(cx/CGC)+2000, e0=Math.floor(cz/CGC)+2000, Lc, w2, P2=CG.p, oc;
+    for(oc=0;oc<ANELLI.length && tot<maxC;oc+=3){ if(ANELLI[oc+2]*CGC>lc+CGC*1.5) break; Lc=CG.g[(a0+ANELLI[oc])*4096+e0+ANELLI[oc+1]]; if(!Lc) continue;
+      for(w2=0;w2<Lc.length && tot<maxC;w2++){ var u2=Lc[w2]*5, X=P2[u2], Yp=P2[u2+1], Z=P2[u2+2], ddx=X-cx, ddy=Yp-cy, ddz=Z-cz; if(ddx*ddx+ddy*ddy+ddz*ddz>lc2 || (occN && occupato(X,Z))) continue;
+        if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
+        var pid=P2[u2+4]|0, fg2=T[((pid*2654435761)>>>0)%100], m2=M[fg2.f], c2=conta[fg2.f]++, ps2=posaDi(pid,true); tot++;
+        eF.set(0,P2[u2+3],0); qF.setFromEuler(eF); vF.set(X,Yp,Z); sF.set(fg2.s,fg2.s,fg2.s); mF.compose(vF,qF,sF); m2.setMatrixAt(c2,mF);
+        m2.instanceColor.setXYZ(c2,colT[pid*3],colT[pid*3+1],colT[pid*3+2]); m2.geometry.attributes.fase.array[c2]=0; m2.geometry.attributes.moto.array[c2]=0;
+        m2.geometry.attributes.posa.array[c2*3]=ps2.yaw; m2.geometry.attributes.posa.array[c2*3+1]=ps2.braccio; m2.geometry.attributes.posa.array[c2*3+2]=ps2.anca||0;
+        sF.set(.075*fg2.s,1,.075*fg2.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF); } } }
   var S2=SET[EP]||[];
   for(k=0;k<S2.length;k++){ var mm=S2[k], ck=conta?conta[k]:0; mm.count=ck; mm.visible=ck>0; if(ck){ var ga=mm.geometry.attributes; parziale(mm.instanceMatrix,ck*16); parziale(mm.instanceColor,ck*3); parziale(ga.fase,ck); parziale(ga.moto,ck); parziale(ga.posa,ck*3); } }
   ombraFig.count=tot; ombraFig.visible=tot>0; if(tot) parziale(ombraFig.instanceMatrix,tot*16);
@@ -670,15 +779,12 @@ var tX=0, tZ=1;      // la direzione della via nell'ultimo punto (sulla)
 /* Chi è lontano dalla camera (più di 450 m) si muove un fotogramma su tre, con un passo tre volte più lungo: a quella distanza non si vede, e il lavoro per fotogramma
    cala di quasi due terzi. lontano(o,j): 1 vicino, 3 lontano e tocca a lui, 0 lontano e non tocca a lui (la posizione resta quella di prima). */
 var FC=0, CX=0, CZ=0, CY2=0;
-/* La quota di chi gira attorno all'isolato (3 dicembre 2026, controllo a tappeto: i piedi stavano alla base della casa, b.y, e sui pendii quasi tutti i passanti dei vicoli
-   camminavano sotto il nastro del vicolo, in media 2,4 m). Ora la quota del suolo disegnato ai quattro angoli del giro, più il rialzo del vicolo, presa una volta per isolato
-   e interpolata lungo il lato: nessun calcolo in più per fotogramma. */
-function quotaGiro(b,hs,hz,ca,sa,lato,f){ var k=hs*1000+hz;
-  if(b._gk!==k){ b._gk=k; b._gh=[[-hs,hz],[hs,hz],[hs,-hz],[-hs,-hz]].map(function(c){ return RM.hSuolo(b.x+c[0]*ca+c[1]*sa,b.z-c[0]*sa+c[1]*ca)+.05; }); }
-  var a=b._gh[lato], c=b._gh[(lato+1)%4]; return a+(c-a)*f; }
+/* La quota di chi cammina nei vicoli: dal 3 dicembre 2026 il suolo disegnato (prima la base della casa, b.y: i piedi stavano sotto il nastro del vicolo, in media 2,4 m);
+   dal 4 dicembre 2026, con i percorsi sui vicoli (rotta, più sopra), la quota stessa del nastro disegnato, presa dai campioni del vicolo: il giro attorno alla casa (quotaGiro) non c'è più. */
+var LAT_TARDI=1;      // negli anni tardi la via lasciata è un sentiero in mezzo (js/base.js): chi ci cammina sta più vicino alla mezzeria (modVita)
 function lontano(o,j){ var dx=pos[o]-CX, dz=pos[o+2]-CZ, d2=dx*dx+dz*dz+CY2; if(d2<2025) return 1; if(d2<8100) return (j+FC)%3?0:3; return (j+FC)%6?0:6; }      // oltre 900 m un fotogramma su sei (25 novembre 2026: nel 300, con la città piena, la gente costava 6 millesimi per fotogramma; i più sono lontani)
 function muoviGente(dt){
-  var j=0, n, b, s, o, vp, tt, f, hs, lx, lz, ca, sa, lato, k, L;
+  var j=0, n, b, s, o, vp, tt, f, k, L, R;
   var fr=RM.QUALITA.gente[RM.q]||1, nt=RM.notte||0, F=(RM.vitaFattore==null?1:RM.vitaFattore)*VA.quota, dtm=MENO_MOTO?0:dt;
   var fracRes=(.1+.9*Math.pow(quotaGente,.7))*(1-.88*nt)*F, d3;      // nelle case di una città piena escono in tanti, in quella vuota dell'VIII secolo pochi
   FC++; CX=RM.camera.position.x; CZ=RM.camera.position.z; CY2=RM.camera.position.y*RM.camera.position.y;
@@ -687,16 +793,21 @@ function muoviGente(dt){
     b=isolati[n];
     for(var q=0;q<PER_ISOLATO;q++,j++){
       o=j*3;
-      if(b.a0<.5 || (b.vv<0 && !b.vicoli) || (q>0 && fr<.8) || hh(j,1)>=fracRes){ pos[o+1]=-60; continue; }
+      if(b.a0<.5 || (q>0 && fr<.8) || hh(j,1)>=fracRes){ pos[o+1]=-60; continue; }      // casa lasciata o persona in casa: nessun conto in più (prima della rotta, che si fa solo per chi esce)
+      var nelVicolo=b.vl.length>0 && (b.vv<0 || ((n+q)&1)===1) && (annoOra<560 || b.vicoli);      // metà nei vicoli, metà sulla via di casa; negli anni tardi nei vicoli solo dove attorno si abita ancora
+      if(nelVicolo){ R=rotte[j]||(rotte[j]=rotta(j,b)); if(R.fino && annoOra>=R.fino) nelVicolo=false; }      // un monumento ha coperto il vicolo
+      if(b.vv<0 && !nelVicolo){ pos[o+1]=-60; continue; }
       if(pos[o+1]>-50 && (d3=lontano(o,j))===0) continue;      // lontano: si muove un fotogramma su tre
-      s=giro[j]=(giro[j]+passo[j]*dtm*(d3||1)+4)%4;
-      if(b.vv<0 || (q%2===1 && b.vicoli)){                                                 // nei vicoli, attorno all'isolato
-        ca=Math.cos(b.ry); sa=Math.sin(b.ry); lato=s|0; f=s-lato; var mV=Math.min(.45,.5*(b.vuoto||1)); hs=b.w/2+mV; var hz=b.d/2+mV;      // a metà del vicolo verso il vicino (3 dicembre 2026: nei quartieri fitti fra due case restano 3-5 m)
-        if(lato===0){ lx=-hs+2*hs*f; lz=hz; } else if(lato===1){ lx=hs; lz=hz-2*hz*f; } else if(lato===2){ lx=hs-2*hs*f; lz=-hz; } else { lx=-hs; lz=-hz+2*hz*f; }
-        pos[o]=b.x+lx*ca+lz*sa; var yG=quotaGiro(b,hs,hz,ca,sa,lato,f); pos[o+1]=yG+.16; piedi[j]=yG; pos[o+2]=b.z-lx*sa+lz*ca;
+      if(nelVicolo){                                                                        // dalla porta, lungo il vicolo, e per un tratto sulla via (rotta, più sopra)
+        tt=rT[j]+rV[j]*dtm*(d3||1); if(tt>R.L){ tt=R.L; rV[j]=-Math.abs(rV[j]); } else if(tt<-PAUSA){ tt=-PAUSA; rV[j]=Math.abs(rV[j]); } rT[j]=tt;
+        if(tt<0 || R.n<2){ pos[o+1]=-60; continue; }                                        // sulla soglia: è entrato in casa
+        var Rp=R.p, si=rS[j]; while(si<R.n-2 && Rp[si*4+7]<tt) si++; while(si>0 && Rp[si*4+3]>tt) si--; rS[j]=si;
+        f=(tt-Rp[si*4+3])/Math.max(1e-6,Rp[si*4+7]-Rp[si*4+3]); var yR=Rp[si*4+2]+(Rp[si*4+6]-Rp[si*4+2])*f;
+        pos[o]=Rp[si*4]+(Rp[si*4+4]-Rp[si*4])*f; pos[o+2]=Rp[si*4+1]+(Rp[si*4+5]-Rp[si*4+1])*f; piedi[j]=yR; pos[o+1]=yR+.16;
       } else {
+        s=giro[j]=(giro[j]+passo[j]*dtm*(d3||1)+4)%4;
         vp=vie[b.vv]; tt=b.vi+(3+2*q+(q>1?3:0))*(Math.abs(s-2)-1);                                 // avanti e indietro lungo la via di casa, per una sessantina di metri
-        sulla(vp,tt,((j*.618034)%1-.5)*1.5*vp.larga,o,j);
+        sulla(vp,tt,((j*.618034)%1-.5)*1.5*vp.larga*LAT_TARDI,o,j);
       }
       if(occupato(pos[o],pos[o+2])) pos[o+1]=-60;
     }
@@ -709,7 +820,7 @@ function muoviGente(dt){
     if(pos[o+1]>-50 && (d3=lontano(o,j))===0) continue;
     vp=vie[wV[n]];
     if(!wFermo[n]){ wT[n]+=wVel[n]*dtm*(d3||1); if(wT[n]>wR[n]||wT[n]<-wR[n]){ wVel[n]=-wVel[n]; wT[n]=Math.max(-wR[n],Math.min(wR[n],wT[n])); } }
-    var pr=wFermo[n]&&(n%6===1), lat=(pr?wLato[n-1]:wLato[n])*vp.larga, t0=pr?wC[n-1]+wT[n-1]:wC[n]+wT[n], sg=(lat+.14>vp.larga*.75)?-1:1;
+    var pr=wFermo[n]&&(n%6===1), lat=(pr?wLato[n-1]:wLato[n])*vp.larga*LAT_TARDI, t0=pr?wC[n-1]+wT[n-1]:wC[n]+wT[n], sg=(lat+.14>vp.larga*.75)?-1:1;
     if(pr) lat+=sg*.14;                                                                      // il compagno, a un metro e mezzo
     sulla(vp,t0,lat,o,j);
     if(wFermo[n]){ var d=pr?-sg:sg; dirF[j]=Math.atan2(-tZ*d,tX*d); }                         // fermi a coppie, l'uno davanti all'altro
@@ -1164,7 +1275,7 @@ var modVita=function(anno){
     if(p===0){ modVita.passo=1; acquaVasche(anno); annoOra=anno; vestiEpoca(anno); VA=vitaAnno(anno); quotaGente=Math.min(1,D.interp(D.CURVE.popolazione.punti,anno)/900000);
       quotaBarche=Math.min(1,D.interp(D.CURVE.commerci.punti,anno)/60); epocaBarche(anno); trattoTiro(anno); annoFermi(anno); return false; }
     if(p===1){ modVita.passo=2; quotaPellegrini=D.interp(PELLEGRINI_NEL_TEMPO,anno); luoghiFonti(anno); return false; }
-    modVita.anno=null; mostraForni(); vicoli(); return; }
+    modVita.anno=null; mostraForni(); vicoli(); genteCase(anno); return; }
   modVita.anno=null;
   acquaVasche(anno);
   annoOra=anno; vestiEpoca(anno);
@@ -1173,9 +1284,10 @@ var modVita=function(anno){
   quotaBarche=Math.min(1,D.interp(D.CURVE.commerci.punti,anno)/60); epocaBarche(anno); trattoTiro(anno); annoFermi(anno);      // 26 novembre 2026: tolto l'aumento a 16 barche nell'846 (era per le navi saracene, che dal 23 novembre stanno in js/scene-tappe.js; le chiatte coi buoi non sono navi saracene)
   quotaPellegrini=D.interp(PELLEGRINI_NEL_TEMPO,anno);
   luoghiFonti(anno);
-  mostraForni(); vicoli();
+  mostraForni(); vicoli(); genteCase(anno);
 };
 function luoghiFonti(anno){
+  LAT_TARDI=1-.75*RM.sfuma(560,640,anno);      // sulle vie lasciate si cammina sul sentiero in mezzo (js/base.js); stesso valore nei due rami di modVita
   LUOGHI.forEach(function(L){ var on=anno>=L.da && anno<L.a; if(on && L.mon){ var q=RM.statoMonumento(L.mon,anno); on=q.s0==='uso' && !(q.s1!=='uso' && q.t>.5); } L.vis=on?1:0; if(L.porto) banchiVisibili(on && !!L.ok); });
   if(Math.abs(anno-annoVie)>=2) vieDaRifare=true;
   zoneDaRifare=true;

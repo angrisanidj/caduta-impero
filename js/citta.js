@@ -316,6 +316,7 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
     var vive=false; for(y=Math.ceil(b.medDa);y<=852 && !vive;y+=3){ if(b.nasce ? y>=b.nasce : rango(b,y)-soglie[Math.min(soglie.length-1,Math.max(0,y-640))]>0) vive=true; }
     b.villa=[]; if(!vive) return;
     var cx0=(G(b,3.4,40)-.5)*W*.2, cz0=(G(b,4.6,41)-.5)*Dd*.2, CL=.78, WL=W+.3, DL=Dd+.3, nx=Math.max(1,Math.floor(WL/CL)), nz=Math.max(1,Math.floor(DL/CL)), celle=[], ix, iz;      // celle di 7,8 m sul lotto e un metro e mezzo oltre il suo bordo, verso la via
+    b.cortile=[b.x+cx0*ca+cz0*sa, b.z-cx0*sa+cz0*ca];      // il centro del cortile, nel mondo: lì sta la gente del nucleo (js/vita.js, 4 dicembre 2026)
     var viaGrande=!!b.por || NUCLEI.some(function(n){ return Math.hypot(b.x-n[0],b.z-n[1])<n[3]*.45; });      // lungo una via larga (il lotto ha il portico) o nel cuore di un nucleo attorno a una chiesa: più case a due piani
     for(ix=0;ix<nx;ix++) for(iz=0;iz<nz;iz++){ var cx=-WL/2+(ix+.5)*WL/nx, cz=-DL/2+(iz+.5)*DL/nz, o2=P.orto, libero=true;
       if(Math.hypot(cx-cx0,cz-cz0)<.6) libero=false;      // il cortile
@@ -934,6 +935,11 @@ isolati.forEach(function(b){
   [-.45,0,.45].forEach(function(s){ var lx=cen+s*L; gF=Math.max(gF,hq(b.x+Math.sin(aB)*eB+Math.cos(aB)*lx,b.z+Math.cos(aB)*eB-Math.sin(aB)*lx)); });      // il suolo più alto sotto il balcone
   b.bal=[f,L,cen,b.fm===6?.82:b.tipo===0?.78:b.tipo===1?.9:.72,gF]; b.bi=listaBal.length; listaBal.push(b); });      // l'altezza dei muri della forma (0,78, 0,9, 0,72): il balcone sta su una linea di solaio della trama (si veda aggiorna)
 var SOLAI=[.42,.547,.676];      // le linee della trama sopra il mezzanino, il primo e il secondo piano (v): la casa sta 1,5 m sotto terra, e in pendenza il primo piano può essere a filo del suolo
+/* Un posto sul tavolato del balcone (4 dicembre 2026, per la gente di js/vita.js): u da -0,5 a 0,5 lungo il balcone; [x, y, z, verso] nel mondo, o null. Stessa quota di aggiorna
+   per una casa abitata (i balconi ci sono solo fino al 367, prima che le case si abbassino: l'altezza è b.alt + 0,15) */
+RM.postoBalcone=function(b,u){ if(!b.bal) return null; var Y=b.alt+.15, yB=0, sB, f=b.bal[0];
+  for(sB=0;sB<SOLAI.length;sB++){ yB=b.y-.15+SOLAI[sB]*b.bal[3]*Y; if(yB>=b.bal[4]+.3) break; } if(sB===SOLAI.length) return null;
+  var aB=b.ry+f*Math.PI/2, eB=(f%2?b.w:b.d)/2+.004+.045, lx=b.bal[2]+u*b.bal[1]; return [b.x+Math.sin(aB)*eB+Math.cos(aB)*lx, yB, b.z+Math.cos(aB)*eB-Math.sin(aB)*lx, aB]; };
 function balconeGeo(det){ var B=new RM.Costruttore(), LG=RM.col(0x6a5038), LG2=RM.col(0x56402e), n=det>1?5:2, k;
   if(det<1) return B.geo(new THREE.PlaneGeometry(.001,.001),LG).geometria();
   B.scatola(1,.014,.085,0,-.014,.0425,LG);                                    // il tavolato, 85 cm fuori dal muro
@@ -1060,6 +1066,7 @@ var viviAnno={};      // lotti abitati per anno intero, contati una volta sola
 function quanteVilla(anno){ var y=Math.round(anno); if(y<650) return 0;
   if(viviAnno[y]==null) viviAnno[y]=Math.max(1,RM.caseIn(y,function(){ return true; }).abitate);
   return D.interp(D.CURVE.popolazione.punti,anno)/viviAnno[y]/NUCLEO_PERSONE; }
+RM.quanteVilla=quanteVilla;      // per la gente dei nuclei (js/vita.js, 4 dicembre 2026): quante case del nucleo sono accese in un anno, come in statoCasa
 function scriviVilla(b,k,anno,quante){ var V=b.villa, j, o, sl, t;      // accende le prime «quante» case del nucleo, alte quanto k
   for(j=0;j<V.length;j++){ o=V[j]; sl=b.vi0+j; for(t=0;t<4;t++) VIL[t].setMatrixAt(sl,ZERO); vilRec.setMatrixAt(sl,ZERO);
     if(k<.02 || j>=quante) continue;
@@ -1160,7 +1167,7 @@ RM.vicoli=(function(){
   isolati.forEach(function(b){ if(b.gq==null) return;
     if(lotti[b.gq+','+(b.gi+1)+','+b.gj]!=null) segna(b.gq+'|c|'+(b.gi+.5),b.gj,b,true);      // fra (i,j) e (i+1,j): il vicolo corre lungo j sulla linea i+0,5
     if(lotti[b.gq+','+b.gi+','+(b.gj+1)]!=null) segna(b.gq+'|r|'+(b.gj+.5),b.gi,b,false); });  // fra (i,j) e (i,j+1): lungo i sulla linea j+0,5
-  var V=[], UV=[], NO=[], AT=[], IX=[], nTratti=0;
+  var V=[], UV=[], NO=[], AT=[], IX=[], nTratti=0, VL=[];      // VL (4 dicembre 2026): la mezzeria di ogni tratto, per la gente di js/vita.js (RM.vicoliLinee)
   Object.keys(linee).forEach(function(ch){ var p=ch.split('|'), Q=QUARTIERI[+p[0]], col=p[1]==='c', L=+p[2], ca=Math.cos(Q[2]), sa=Math.sin(Q[2]), att=linee[ch];
     var ks=Object.keys(att).map(Number).sort(function(a,b){ return a-b; }), k;
     for(k=0;k<ks.length-1;k++) if(ks[k+1]-ks[k]===2) att[ks[k]+1]=1;      // un lotto vuoto in mezzo: il vicolo continua
@@ -1203,6 +1210,12 @@ RM.vicoli=(function(){
         if(e) s.splice(e,1,qE,qC); else s.splice(0,1,qC,qE);
         if(qO){ if(e) s.splice(e,0,qO); else s.splice(2,0,qO); } });
       n=s.length;
+      /* La mezzeria del tratto per chi ci cammina (4 dicembre 2026; l'utente: «Perchè le persone camminano al di fuori delle strade alle volte?»): un punto per campione, alla quota
+         del nastro disegnato (la media dei due orli), con la mezza larghezza, l'anno fino a cui il tratto c'è (fino: 0 sempre; un anno se un monumento lo copre dopo) e se i capi
+         arrivano a una via (c0, c1). La legge js/vita.js: i passanti dei vicoli camminano qui. Nessun conto nuovo: sono i campioni già fatti per il nastro. */
+      var lp=new Float32Array(n*4), fino=0;
+      for(i=0;i<n;i++){ var qq=s[i]; lp[i*4]=qq.x+nx*qq.off; lp[i*4+1]=qq.z+nz*qq.off; lp[i*4+2]=(qq.ly+qq.ry)/2; lp[i*4+3]=qq.hw; if(qq.at<-1.5) fino=fino?Math.min(fino,-qq.at):-qq.at; }
+      VL.push({p:lp, n:n, fino:fino, c0:!!P[0].via, c1:!!P[P.length-1].via});
       var tieni=[0], u=0, w;      // si tengono solo i campioni che servono: dove la quota, la larghezza o il centro non sono una retta fra i vicini tenuti
       for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var A2=s[u], B2=s[w], C2=s[j], pA=A2.x*nz-A2.z*nx, pB=B2.x*nz-B2.z*nx, f=Math.abs(pB-pA)>1e-6?(C2.x*nz-C2.z*nx-pA)/(pB-pA):(j-u)/(w-u);      // la frazione si misura sulla lunghezza, non sul numero dei campioni (quelli della soglia sono fitti)
           var dL=C2.ly-(A2.ly+(B2.ly-A2.ly)*f), dR=C2.ry-(A2.ry+(B2.ry-A2.ry)*f);
@@ -1225,7 +1238,7 @@ RM.vicoli=(function(){
   nomi.forEach(function(nm){ var at=G.attributes[nm], arr=new Float32Array(nV*at.itemSize); arr.set(at.array,0); arr.set(mie[nm],nV0*at.itemSize); NG.setAttribute(nm,new THREE.BufferAttribute(arr,at.itemSize)); });
   var idx=nV>65535?new Uint32Array(nI):new Uint16Array(nI); idx.set(idx0,0); for(var k=0;k<IX.length;k++) idx[idx0.length+k]=IX[k]+nV0;
   NG.setIndex(new THREE.BufferAttribute(idx,1)); NG.computeBoundingSphere(); NG.computeBoundingBox();
-  G.dispose(); RM.magliaStrade.geometry=NG;
+  G.dispose(); RM.magliaStrade.geometry=NG; RM.vicoliLinee=VL;
   return {tratti:nTratti, triangoli:IX.length/3, vertici:V.length/3, ms:Math.round(performance.now()-t0)};
 })();
 /* Lo stato delle vie per lo shader delle strade (27 novembre 2026, js/base.js, RM.statoVie): una trama di 136 x 164 punti, uno ogni 50 m, sopra tutta la città.
