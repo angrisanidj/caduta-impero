@@ -189,6 +189,10 @@ var mura=(function(){
       [810,function(B){ cortina(B,.9,1.95,.42,uno(.4,.8),MAT,{basso:[TRAV,.9]}); B.scatola(.4,.82,.36,0,0,0,PIET); tonda(B,-.7,.36,2.4,MAT); tonda(B,.7,.36,2.4,MAT); }]],      // chiusa nel IX secolo: 810 è una scelta
     portametronia:[[0,function(B){ cortina(B,.5,1.0,.38,uno(.28,.6),MAT,{merli:false,basso:[TRAV,.66]}); }],[402,function(B){ cortina(B,.5,1.5,.38,uno(.28,.6),MAT,{merli:false,basso:[TRAV,.66]}); }]]      // posterula senza torri
   };
+  /* Solo lettura (4 dicembre 2026, per js/vita.js: carri, muli e lettighe passano nel centro di un fornice, non nel pilone): le fasi di FORME qui sopra con due fornici affiancati.
+     [dal, al, distanza del centro di ogni fornice dall'asse, z del muro nella porta (0 la cortina di fuori; 1,0 il cortile dell'Ostiense), da dove e fin dove si scostano lungo la via (unità)].
+     Numeri presi dalle stesse chiamate di FORME: due(.38,.85,.22) dà ±.30, il cortile dell'Ostiense due(.4,.85,.24) dà ±.32. Chi cambia FORME aggiorni anche questa tabella. */
+  RM.porteFornici={portaflaminia:[[271,402,.30,0,.5,1.8]], portaappia:[[271,402,.30,0,.5,1.8]], portaostiense:[[271,402,.30,0,.35,.9],[309,1e5,.32,1.0,.35,.9]], portaportuense:[[271,1e5,.30,0,.5,1.8]]};
   /* le porte senza strada sono vani chiusi da un muro pieno dietro (dentro non c'è via): un fondo scuro nel fornice */
   /* Il muro della cinta passava sopra il fornice: i tratti (passi) sono scatole che attraversano la porta. Ora i passi che toccano una porta non si disegnano (p.taglio) e la porta
      porta con sé i pezzi di muro che mancano fra lei e il passo dopo, merlati, alti quanto la cinta della sua fase; le torri dei passi che cadono sulla porta non si disegnano. */

@@ -158,7 +158,7 @@ function genteCase(anno){ if(!CC) preparaCase();
       if(o.k==='S'||o.k==='V'){ if(!med || (o.k==='V' && (anno<775 || o.i>=qV)) || RM.grana(n*5+o.i,o.k==='S'?521:523)>=.4) continue; }
       else { if(!(vuole[o.k]>0)) continue; vuole[o.k]--; }
       var y=o.y!=null?o.y:Math.max(b.y-.15+o.yf*Y,o.k==='c'?RM.hSuolo(o.x,o.z):-1e9);
-      out.push(o.x,y,o.z,o.yaw,((n*2654435761+k*40503)>>>0)%NP); ks.push(o.k);
+      out.push(o.x,y,o.z,o.yaw,((n*2654435761+k*40503)>>>0)%NP0); ks.push(o.k);
       C[o.k==='b'?'botteghe':o.k==='c'?'cortili':(o.k==='p'||o.k==='a')?'domus':o.k==='l'?'balconi':'nuclei']++; } }
   var p=new Float32Array(out), g={}; for(k=0;k<p.length/5;k++){ var key=(Math.floor(p[k*5]/CGC)+2000)*4096+Math.floor(p[k*5+2]/CGC)+2000; (g[key]||(g[key]=[])).push(k); }
   CG={n:p.length/5, p:p, g:g, k:ks}; C.totale=CG.n; CONTA_CASE=C; }
@@ -187,12 +187,15 @@ function preparaBanconi(){ BC=true;
         L.push({x:x, z:z, y:y, yaw:a, fino:fi, r:RM.grana(n*13+f*7+q,587)}); } }
     if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; } }); }
 var mBanchi=null;
-function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xe4dccb), MUR=RM.col(0xb7a58b), BOC=RM.col(0x3a2c22);      // in metri, la fronte verso +z (la strada); x lungo il muro
+function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xeee8dc), MUR=RM.col(0xd2b892), BOC=RM.col(0x2a1f18);      // in metri, la fronte verso +z (la strada); x lungo il muro. 4 dicembre 2026, ritocco: intonaco caldo e marmo più chiaro (prima un grigio che in ombra sembrava cemento)
   function facce(g,quali){ var q=g.toNonIndexed(), P=q.attributes.position.array, Nn=q.attributes.normal.array, p=[], nn=[];      // solo le facce che si vedono (ordine di BoxGeometry: +x, -x, +y, -y, +z, -z)
     quali.forEach(function(f){ for(var i=f*18;i<f*18+18;i++){ p.push(P[i]); nn.push(Nn[i]); } });
     var r=new THREE.BufferGeometry(); r.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); r.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3)); return r; }
-  B.metti(facce(scat(2.3,.97,.62,0,.485,-.06),[0,1,4]),MUR).metti(facce(scat(2.3,.97,.62,0,.485,-.06),[2]),MAR);      // il corpo in muratura (fianchi e fronte) e il piano di marmo; sporge 25 cm dal muro; fondo e retro non si vedono
-  [-.65,0,.65].forEach(function(x){ B.metti(new THREE.PlaneGeometry(.34,.34).rotateX(-Math.PI/2).translate(x,.972,-.06),BOC); });      // le bocche dei dolii (il braccio della L sta dentro la bottega, che nel modello è un muro pieno: non si disegna). 14 triangoli in tutto
+  /* 4 dicembre 2026, ritocco (riserva 547): prima un blocco lungo 2,3 m che chiudeva quasi tutta la porta larga 3. Il bancone a L di Ostia (I,II,5) lascia l'ingresso: qui il braccio
+     corto sulla soglia, 1,3 m contro lo stipite sinistro (da -1,45 a -0,15 m: resta libero 1,6 m del vano); il braccio lungo va dentro la bottega, che nel modello è un muro pieno,
+     e non si disegna. Il piano di marmo sporge 3 cm attorno al corpo; due bocche di dolii tonde. 30 triangoli. */
+  B.metti(facce(scat(1.3,.94,.62,-.8,.47,.17),[0,1,4]),MUR).metti(facce(scat(1.36,.06,.68,-.8,.97,.17),[0,1,2,4]),MAR);      // il corpo intonacato (fianchi e fronte) e il piano di marmo; sporge 48 cm dal muro (prima 25: il resto stava dentro il muro pieno della bottega e da vicino si vedeva una lastra); fondo e retro non si vedono
+  [-1.12,-.5].forEach(function(x){ B.metti(new THREE.CircleGeometry(.15,8).rotateX(-Math.PI/2).translate(x,1.002,.2),BOC); });      // le bocche dei dolii, fuori dal filo del muro
   return B.geometria(Math.max(1,N)); })();
   mBanchi=new THREE.InstancedMesh(geoBanco,matAn,Math.max(1,N)); mBanchi.count=0; mBanchi.visible=false; mBanchi.frustumCulled=false; mBanchi.castShadow=false; mBanchi.receiveShadow=true; mBanchi.userData.gruppo='vita'; RM.scene.add(mBanchi);
   mBanchi.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,N)*3).fill(1),3); }      // fatta alla prima chiamata: Pz e il materiale degli animali stanno più sotto nel file
@@ -228,10 +231,11 @@ var SCALA_L=RM.piccolo?.55:1, NL=0;
 LUOGHI.forEach(function(L,k){ L.max=Math.ceil(L.n*SCALA_L*GMAX); L.i0=NL; NL+=L.max; L.da=L.da||0; L.a=L.a||9999; L.vis=0; L.ok=null; L.annoOk=-1e9; L.seme=901+k*37; });
 /* carri e bestie da soma: quanti al massimo (gli strumenti a istanze più sotto) e chi li guida (una persona per ciascuno, tra la gente) */
 var CARRI0=RM.piccolo?8:14, MULI0=RM.piccolo?16:30, NCAR=Math.round(CARRI0*GMAX*1.6)+12, NMUL=Math.round(MULI0*GMAX), NC=NCAR+NMUL, NRD=14;      // NRD: due ronde di sette vigili
-var I_V=NR, I_L=I_V+NV, I_G=I_L+NL, I_C=I_G+NG, I_R=I_C+NC, NP=I_R+NRD;      // dove comincia ogni gruppo nella fila delle persone
+var LETT0=RM.piccolo?2:4, NLET=Math.round(LETT0*GMAX), NLP=NLET*7;      // le lettighe (più sotto): sei portatori e l'anteambulo per ciascuna
+var I_V=NR, I_L=I_V+NV, I_G=I_L+NL, I_C=I_G+NG, I_R=I_C+NC, NP0=I_R+NRD, I_LT=NP0, NP=NP0+NLP;      // dove comincia ogni gruppo nella fila delle persone; I_LT: i portatori delle lettighe (4 dicembre 2026), in coda, così la fila di prima non cambia (NP0)
 var pos=new Float32Array(NP*3), col=new Float32Array(NP*3), giro=new Float32Array(NP), passo=new Float32Array(NP), piedi=new Float32Array(NP), forza=new Uint8Array(NP);      // piedi: la quota del suolo sotto ciascuno (le figure vicine stanno lì); forza: 1 = portatore (la veste col sacco in spalla)
 var i, c;
-for(i=0;i<NP;i++){ giro[i]=rnd()*4; passo[i]=(rnd()<.5?-1:1)*(.02+.035*rnd()); pos[i*3+1]=-60; }      // passo: il giro attorno all'isolato, lento come chi cammina (prima era tre volte più svelto)
+for(i=0;i<NP;i++){ if(i<NP0){ giro[i]=rnd()*4; passo[i]=(rnd()<.5?-1:1)*(.02+.035*rnd()); } else forza[i]=2; pos[i*3+1]=-60; }      // forza 2: i portatori delle lettighe, che non prendono numeri da rnd (la sequenza resta quella di prima); passo: il giro attorno all'isolato, lento come chi cammina (prima era tre volte più svelto)
 function hh(j,s){ return (((j+(s||0)*7919)*2654435761)>>>0)/4294967296; }      // un numero fisso fra 0 e 1 per ogni persona
 
 /* I viandanti: ognuno ha un tratto di via suo (centro e lunghezza) e lo percorre avanti e indietro a passo d'uomo; uno su tre sta fermo, a coppie, a parlare.
@@ -542,7 +546,8 @@ function tabella(ep){ if(TAB[ep]) return TAB[ep]; var L=EPOCHE[ep], nomi=[], t=[
   for(i=0;i<L.length;i++) for(j=0;j<L[i][1];j++) t.push({f:nomi.indexOf(L[i][0]), s:L[i][2]||1, v:VESTI[L[i][0]]});
   while(t.length<100) t.push(t[t.length-1]);
   var pf=nomi.indexOf(ep===0?'portatore3':'portatore4');      // la veste di chi la porta per forza (forza[i]=1: i portatori); nel VII-IX secolo non serve
-  return (TAB[ep]={nomi:nomi, t:t, fz:pf<0?null:{f:pf, s:1, v:VESTI[nomi[pf]]}}); }
+  var pl=nomi.indexOf(['tunica3','tunica4','tunica7'][ep]);      // 4 dicembre 2026: i portatori delle lettighe (forza[i]=2) in tunica corta, con la maglia della tunica dell'epoca: nessuna maglia nuova
+  return (TAB[ep]={nomi:nomi, t:t, fz:pf<0?null:{f:pf, s:1, v:VESTI[nomi[pf]]}, lt:pl<0?null:{f:pl, s:1, v:VESTI[nomi[pl]]}}); }
 function maglieEpoca(ep){
   if(SET[ep]) return SET[ep];
   SET[ep]=tabella(ep).nomi.map(function(nome,q){ var g=cuoci(corpo(nome,q*3+1)); g.setAttribute('fase',new THREE.InstancedBufferAttribute(new Float32Array(MAXF),1)); g.setAttribute('moto',new THREE.InstancedBufferAttribute(new Float32Array(MAXF),1));
@@ -552,7 +557,7 @@ function maglieEpoca(ep){
   return SET[ep]; }
 function vestiEpoca(anno){      // le tinte di tutti, per l'epoca dell'anno
   var ep=epoca(anno); if(ep===EP) return; EP=ep; var TB=tabella(ep), T=TB.t, i;
-  for(i=0;i<NP;i++){ var h=((i*2654435761)>>>0)%100, v=(forza[i]&&TB.fz)?TB.fz.v:T[h].v, ti=v.tinte, c=ti[((i*7919)>>>0)%ti.length], k=.9+((i*.371)%1)*.2, cp=(v.manto&&v.manto.col)||(v.velo&&v.velo.col)||c;
+  for(i=0;i<NP;i++){ var h=((i*2654435761)>>>0)%100, v=(forza[i]===1&&TB.fz)?TB.fz.v:(forza[i]===2&&TB.lt)?TB.lt.v:T[h].v, ti=v.tinte, c=ti[((i*7919)>>>0)%ti.length], k=.9+((i*.371)%1)*.2, cp=(v.manto&&v.manto.col)||(v.velo&&v.velo.col)||c;
     colT[i*3]=c.r*k; colT[i*3+1]=c.g*k; colT[i*3+2]=c.b*k; k*=.8; col[i*3]=cp.r*k; col[i*3+1]=cp.g*k; col[i*3+2]=cp.b*k; }      // il punto lontano non ha luce né ombra: un poco più scuro, come la figura illuminata
   if(gGente) gGente.attributes.color.needsUpdate=true;
   figure.forEach(function(m){ m.count=0; m.visible=false; }); }
@@ -573,12 +578,12 @@ function figureVicine(n){
   if(!max){ if(MAXF && (figure.some(function(m){ return m.count; })||ombraFig.count||ombraFig.visible)){ figure.forEach(function(m){ m.count=0; m.visible=false; }); ombraFig.count=0; ombraFig.visible=false; } return; }      // spente: in «bassa» non si compilano né si disegnano
   if(EP<0) vestiEpoca(annoOra);
   var cam=RM.camera.position, lim=.165*RM.vistaU.uPxScala.value/12, lim2=lim*lim, M=null, TB=tabella(EP), T=TB.t, conta=null, tot=0, cx=cam.x, cy=cam.y, cz=cam.z;      // vicina: alta più di dodici pixel sullo schermo
-  for(i=0;i<n;i++){ var o=i*3, y=pos[o+1]; if(y<-50) continue;
+  for(var ii=0;ii<n;ii++){ i=ii<NLP?NP0+ii:ii-NLP; var o=i*3, y=pos[o+1]; if(y<-50) continue;      // 4 dicembre 2026: prima i portatori delle lettighe (in coda alla fila), che da vicino non hanno altro corpo che questo; poi gli altri come prima
     var dx=pos[o]-cx, dz=pos[o+2]-cz, dy=y-cy, d2=dx*dx+dy*dy+dz*dz, mx=pos[o]-prima[i*2], mz=pos[o+2]-prima[i*2+1], mv=mx*mx+mz*mz;
     if(mv>1e-8 && mv<1) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];
     if(d2>lim2 || tot>=max) continue;
     if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
-    var fz=forza[i]&&TB.fz, fg=fz?TB.fz:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=fz?{yaw:0,braccio:1,anca:0}:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
+    var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=fz?{yaw:0,braccio:1,anca:0}:lp?POSA_LT[(i-I_LT)%7]:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
     eF.set(0,dirF[i],0); qF.setFromEuler(eF); vF.set(pos[o],piedi[i],pos[o+2]); sF.set(fg.s,fg.s,fg.s); mF.compose(vF,qF,sF); m.setMatrixAt(c,mF);
     m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=mo;
     m.geometry.attributes.posa.array[c*3]=ps.yaw*(mo?.6:1); m.geometry.attributes.posa.array[c*3+1]=ps.braccio; m.geometry.attributes.posa.array[c*3+2]=mo?0:(((i>>3)%3)-1)*.0035;      // chi cammina gira meno la testa; chi sta fermo sposta il peso su una gamba
@@ -693,27 +698,35 @@ var oT=new THREE.Object3D();
    il colore delle tende non è nelle fonti. Quante: poche, sono dei ricchi (quattro al gradino «media», sei a «massima», uno sul telefono: numero SCHEMA). Una maglia a
    istanze, senza ombra, circa 950 triangoli per lettiga. */
 var C_TENDA=RM.col(0xd9cdb2), C_TETTO=RM.col(0x6a4a30);
+/* 4 dicembre 2026, ritocco (l'utente: «Quando sistemi i portatori delle lettighe…?»): da vicino i sei portatori e l'anteambulo non sono più bastoncini ma persone, le stesse figure
+   della gente (corpo, la tunica corta dell'epoca, gambe che camminano nello shader), nella fila delle persone in coda (I_LT); entro la distanza a cui le altre figure sono persone
+   e dentro il tetto del gradino (RM.QUALITA.figure), contati per primi. Da lontano restano i bastoncini della maglia della lettiga (parte 1, accesi dall'attributo tipo).
+   La stanga poggia sulla spalla di fuori dei portatori ai lati (a 17 cm dal centro della persona, alla quota della spalla, 1,44 m); quelli di mezzo hanno la traversa sulle spalle,
+   dietro il collo. Posa: l'avambraccio dal lato della stanga piegato in avanti, quella di mezzo con le due mani avanti (le pose che ci sono: posaVertice); disposizione SCHEMA. */
+var X_LT=.5, LZ_LT=2.75, Y_LT=1.44;      // le stanghe: mezzo interasse, mezza lunghezza, quota del centro (m)
+var POSTI_LT=[[-.33,2.33],[0,2.74],[.33,2.33],[-.33,-2.25],[0,-2.52],[.33,-2.25],[0,4.15]];      // dove stanno i sette, in metri nella lettiga (+z avanti): tre davanti, tre dietro (quello di mezzo davanti alla traversa), l'anteambulo
+var POSA_LT=POSTI_LT.map(function(p,k){ return {yaw:0, braccio:k===6?0:p[0]<0?-1:p[0]>0?1:2, anca:0}; });
 function portatore(B,x0,z0,fs,veste,braccio){      // un uomo a piedi, la testa verso +z; braccio: x della stanga sopra la spalla (o null)
   var pel=PELLE[(Math.abs(Math.round(x0*7+z0*3)))%PELLE.length];
   [-1,1].forEach(function(s){ var x=x0+s*.09, fa=(s<0?0:Math.PI)+fs;      // poche facce: circa 90 triangoli per uomo
     B.metti(tratto([x,.9,z0],[x,.42,z0],.075,.06,4),veste,.9,fa,z0).metti(tratto([x,.42,z0],[x,.02,z0+.03],.055,.045,3),pel,.9,fa,z0); });
   B.metti(tratto([x0,.78,z0],[x0,1.42,z0],.2,.16,5),veste).metti(palla(.1,.12,.11,x0,1.6,z0,5),pel);
   [-1,1].forEach(function(s){ var sx=x0+s*.19;
-    if(braccio!=null && Math.sign(braccio-x0)===s) B.metti(tratto([sx,1.38,z0],[braccio,1.5,z0+.16],.045,.04,3),pel);      // la mano sulla stanga
+    if(braccio!=null && Math.sign(braccio-x0)===s) B.metti(tratto([sx,1.38,z0],[braccio,Y_LT,z0+.16],.045,.04,3),pel);      // la mano sulla stanga
     else B.metti(tratto([sx,1.38,z0],[sx+s*.03,.92,z0+.05],.045,.04,3),pel); }); }
-function geoLettiga(n){ var B=new Pz(), X=.5, Lz=2.75;
+function geoLettiga(n){ var B=new Pz(), X=X_LT, Lz=LZ_LT;
   B.metti(scat(.86,.34,2.0,0,1.12,0),LEGNO).metti(scat(.9,.06,2.04,0,1.3,0),LEGNO);      // il letto
   [-1,1].forEach(function(s){ B.metti(scat(.9,.55,.06,0,1.55,s*1.01),LEGNO);      // le testate
     [-1,1].forEach(function(t){ B.metti(scat(.06,.78,.06,t*.43,1.7,s*.98),LEGNO); }); });      // i quattro montanti
   B.metti(new THREE.CylinderGeometry(.5,.5,2.1,8,1,true,-Math.PI/2,Math.PI).rotateX(-Math.PI/2).scale(1,.42,1).translate(0,2.06,0),C_TETTO);      // il tetto di cuoio ad arco
   B.metti(scat(.02,.72,1.96,-.44,1.7,0),C_TENDA).metti(scat(.02,.72,1.96,.44,1.7,0),C_TENDA).metti(scat(.86,.6,.02,0,1.62,1.04),C_TENDA).metti(scat(.86,.6,.02,0,1.62,-1.04),C_TENDA);      // le tende chiuse
-  [-1,1].forEach(function(s){ B.metti(scat(.07,.07,2*Lz,s*X,1.47,0),LEGNO); B.metti(scat(2*X+.07,.06,.07,0,1.47,s*(Lz-.12)),LEGNO); });      // le due stanghe e le traverse ai capi
-  var V=[LT.bianco,LT.crema,LT.grigio,LT.bianco,LT.crema,LT.grigio];
-  [-1,1].forEach(function(s,q){ [-X+.15,0,X-.15].forEach(function(x,k){ var z=s*(Lz-(k===1?.12:.42)), br=k===1?null:(x<0?-X:X);
-    portatore(B,x,z,(k+q)*.9,V[q*3+k],br); }); });
-  portatore(B,0,Lz+1.4,2.1,LT.crema,null);      // l'anteambulo, davanti
+  [-1,1].forEach(function(s){ B.metti(scat(.07,.07,2*Lz,s*X,Y_LT,0),LEGNO); B.metti(scat(2*X+.07,.06,.07,0,Y_LT,s*(Lz-.12)),LEGNO); });      // le due stanghe e le traverse ai capi, all'altezza delle spalle (prima 1,47 m: con le persone vere la traversa passava nelle teste)
+  var V=[LT.bianco,LT.crema,LT.grigio,LT.bianco,LT.crema,LT.grigio,LT.crema];
+  B.parte=1;      // i bastoncini: solo da lontano (tipo 1); da vicino ci sono le persone (tipo 2)
+  POSTI_LT.forEach(function(p,k){ portatore(B,p[0],p[1],k*.9,V[k],(k===6||p[0]===0)?null:(p[0]<0?-X:X)); });
+  B.parte=0;
   return B.geometria(n); }
-var LETT0=RM.piccolo?2:4, NLET=Math.round(LETT0*GMAX), mLett=istanze(geoLettiga(NLET),NLET,false);
+var mLett=istanze(geoLettiga(NLET),NLET,false);
 var lV=new Uint16Array(NLET), lC=new Float32Array(NLET), lR=new Float32Array(NLET), lT=new Float32Array(NLET), lVel=new Float32Array(NLET), lDir=new Float32Array(NLET), lVira=new Float32Array(NLET);
 for(i=0;i<NLET;i++){ lR[i]=6+hh(i,41)*14; lT[i]=(hh(i,42)*2-1)*lR[i]; lVel[i]=.055*(.9+.2*hh(i,43)); lDir[i]=hh(i,44)<.5?-1:1; }      // a passo d'uomo (circa 1,1 m al secondo)
 var LETT_DA=350, LETT_A=400;
@@ -766,6 +779,17 @@ function strettoie(anno){ var S=RM.strozzature||[], on=[], k;
     if(!v.ok){ v.ok=new Uint8Array(v.p.length); for(var i=0;i<v.p.length;i++){ var c=RM.campoStrade?RM.campoStrade(v.p[i].x,v.p[i].z):null; v.ok[i]=(!c || c.c<.05)?1:0; } } });      // 4 dicembre 2026: i punti della via dove il nastro lastricato non c'è (capi tagliati agli incroci e nei fori, tratti dentro i monumenti): lì carri, muli e lettighe non passano (prima uno su dieci camminava sulla terra, fino a 16 m fuori dalla via)
   on.forEach(function(k){ var q=S[k], R=q[2]+.3, R2=R*R, lim=Math.max(0,q[3]-.1);
     vie.forEach(function(v){ for(var i=0;i<v.p.length;i++){ var dx=v.p[i].x-q[0], dz=v.p[i].z-q[1]; if(dx*dx+dz*dz<R2 && v.lm[i]>lim) v.lm[i]=lim; } }); }); }
+/* Le porte a due fornici (4 dicembre 2026, ritocco; RM.porteFornici di js/mura.js, letta da FORME): un carro, un mulo o una lettiga che tiene la destra passava nel pilone di mezzo.
+   Ora vicino alla porta si sposta nel centro del fornice di destra nel suo verso di marcia e dopo torna al suo posto sulla via. cx, cz: il punto sulla mezzeria; tx, tz: il verso
+   di marcia; val: lo scostamento verso destra che avrebbe; torna quello da tenere. Nessun lavoro se non c'è una porta a meno di 30 m. */
+var FORN=null;
+function preparaFornici(){ FORN=[]; var T=RM.porteFornici||{}; (RM.portePosti||[]).forEach(function(o){ var f=T[o.id]; if(!f||o.senzaStrada) return; var c=Math.cos(o.ang), s=Math.sin(o.ang); FORN.push({x:o.x, z:o.z, wx:c, wz:-s, nx:s, nz:c, f:f}); }); }      // w: lungo la cinta (la x della porta), n: verso dentro (la z della porta)
+function fornice(cx,cz,tx,tz,val){ if(!FORN) preparaFornici(); var best=0, L=0, k, q, g, a, dx, dz;
+  for(k=0;k<FORN.length;k++){ g=FORN[k]; dx=cx-g.x; dz=cz-g.z; if(dx*dx+dz*dz>9) continue;
+    for(q=0;q<g.f.length;q++){ a=g.f[q]; if(annoOra<a[0]||annoOra>=a[1]) continue;
+      var sg=(g.wx*-tz+g.wz*tx)>0?1:-1, ux=g.x+sg*a[2]*g.wx+a[3]*g.nx-cx, uz=g.z+sg*a[2]*g.wz+a[3]*g.nz-cz, e=Math.abs(ux*tx+uz*tz);      // il centro del fornice di destra, visto dal punto della via
+      if(e>=a[5]) continue; var w=1-sm(a[4],a[5],e); if(w>best){ best=w; L=ux*-tz+uz*tx; } } }
+  return best>0?val+(L-val)*best:val; }
 /* Le ronde dei vigili (Digesto I 15, 3: sette coorti, una ogni due regioni; il prefetto «per totam noctem vigilare»; graffiti di un posto di guardia in Trastevere dal 215 al 245,
    Platner, Cohortium Vigilum Stationes). Solo di notte e solo nel III secolo: dopo, le fonti lette non descrivono ronde per le vie di Roma. Vesti e attrezzi non sono descritti:
    la stessa veste di lana non tinta della gente comune.
@@ -969,7 +993,7 @@ function muoviCarri(dt,fr,nt){
     else { cT[k]+=cDir[k]*cVel[k]*dt; if(cT[k]>cR[k]||cT[k]<-cR[k]){ cT[k]=Math.max(-cR[k],Math.min(cR[k],cT[k])); cDir[k]=-cDir[k]; cVira[k]=1; } }
     t=Math.max(0,Math.min(np-1.001,cC[k]+cT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
     if(!v.ok[i0] || !v.ok[i0+1]){ pos[o+1]=-60; continue; }      // fuori dal lastricato
-    lat=cDir[k]*Math.min(.12+.25*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]);      // nelle vie strette resta in carreggiata (prima un mulo poteva camminare sul cordolo)                          // tiene la destra, ma sotto un arco sta nel fornice (strettoie)
+    lat=cDir[k]*fornice(pa.x+ex*f,pa.z+ez*f,cDir[k]*ex/el,cDir[k]*ez/el,Math.min(.12+.25*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]));      // alle porte a due fornici nel centro di quello di destra (fornice, più sopra)      // nelle vie strette resta in carreggiata (prima un mulo poteva camminare sul cordolo)                          // tiene la destra, ma sotto un arco sta nel fornice (strettoie)
     x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
     ang=Math.atan2(ex,ez)+(cDir[k]<0?Math.PI:0)+(cVira[k]>0?Math.PI*cVira[k]*cVira[k]*(3-2*cVira[k]):0);
     if(occupato(x,z)){ pos[o+1]=-60; continue; }
@@ -981,17 +1005,22 @@ function muoviCarri(dt,fr,nt){
     pos[o]=x+sx*av+sz*la; pos[o+2]=z+sz*av-sx*la; piedi[j]=y; pos[o+1]=y+.2; if(cVira[k]>0) dirF[j]=ang;
   }
   /* le lettighe: avanti e indietro sul loro tratto come i carri, tenendo la destra; solo dal 350 al 400, di giorno, non negli assedi (più sopra) */
-  var nL=(annoOra>=LETT_DA && annoOra<LETT_A)?Math.round(LETT0*fr*Math.max(0,1-1.6*nt)*VA.carri*F_()):0, cl=0;
+  var nL=(annoOra>=LETT_DA && annoOra<LETT_A)?Math.round(LETT0*fr*Math.max(0,1-1.6*nt)*VA.carri*F_()):0, cl=0, qq;
+  for(qq=0;qq<NLP;qq++) pos[(I_LT+qq)*3+1]=-60;      // i portatori come persone: solo per le lettighe vicine, qui sotto
+  var maxFL=MAXF?(RM.QUALITA.figure[RM.q]||0):0, limL=maxFL?.9*.165*RM.vistaU.uPxScala.value/12:0, cpL=RM.camera.position;      // la stessa distanza delle figure vicine (figureVicine), un poco più stretta perché tutti e sette ci stiano dentro
   for(k=0;k<NLET && k<nL;k++){ v=vie[lV[k]]; np=v.p.length;
     if(lVira[k]>0){ lVira[k]=Math.max(0,lVira[k]-dt/3); }
     else { lT[k]+=lDir[k]*lVel[k]*dt; if(lT[k]>lR[k]||lT[k]<-lR[k]){ lT[k]=Math.max(-lR[k],Math.min(lR[k],lT[k])); lDir[k]=-lDir[k]; lVira[k]=1; } }
     t=Math.max(0,Math.min(np-1.001,lC[k]+lT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
     if(!v.ok[i0] || !v.ok[i0+1]) continue;      // fuori dal lastricato
-    lat=lDir[k]*Math.min(.1+.2*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]);
+    lat=lDir[k]*fornice(pa.x+ex*f,pa.z+ez*f,lDir[k]*ex/el,lDir[k]*ez/el,Math.min(.1+.2*v.larga,Math.max(0,v.larga-.24),v.lm[i0],v.lm[i0+1]));
     x=pa.x+ex*f-ez/el*lat; z=pa.z+ez*f+ex/el*lat; y=v.y[i0]+(v.y[i0+1]-v.y[i0])*f;
     if(occupato(x,z)) continue;
     ang=Math.atan2(ex,ez)+(lDir[k]<0?Math.PI:0)+(lVira[k]>0?Math.PI*lVira[k]*lVira[k]*(3-2*lVira[k]):0);
     oT.position.set(x,y,z); oT.rotation.set(0,ang,0); oT.scale.setScalar(1); oT.updateMatrix(); mLett.setMatrixAt(cl,oT.matrix);
+    var dxL=x-cpL.x, dyL=y-cpL.y, dzL=z-cpL.z, vic=limL>0 && dxL*dxL+dyL*dyL+dzL*dzL<limL*limL, cL=Math.cos(ang), sL=Math.sin(ang);
+    mLett.geometry.attributes.tipo.array[cl]=vic?2:1;      // 2: da vicino i bastoncini si spengono e al loro posto ci sono le persone
+    if(vic) for(qq=0;qq<7;qq++){ var jL=I_LT+k*7+qq, oL=jL*3, lx=POSTI_LT[qq][0]*.1, lz=POSTI_LT[qq][1]*.1; pos[oL]=x+lx*cL+lz*sL; pos[oL+2]=z-lx*sL+lz*cL; piedi[jL]=y; pos[oL+1]=y+.2; dirF[jL]=ang; }
     mLett.geometry.attributes.fase.array[cl]=k*2.3; mLett.geometry.attributes.moto.array[cl]=(MENO_MOTO||lVira[k]>0)?0:1; cl++; }
   [[mCarri,cc],[mMuli,cm],[mLett,cl]].forEach(function(q){ var m=q[0], n=q[1]; m.count=n; m.visible=n>0; if(n){ parziale(m.instanceMatrix,n*16); parziale(m.instanceColor,n*3); var A=m.geometry.attributes; parziale(A.fase,n*A.fase.itemSize); parziale(A.moto,n*A.moto.itemSize); parziale(A.tipo,n*A.tipo.itemSize); } });      // solo le istanze contate (sesto giro, si veda parziale)
 }
@@ -1396,14 +1425,14 @@ var geoVasca=(function(){ var B=new RM.Costruttore(), X=VX, Z=VZ, x=VX-.02, z=VZ
     B.quad([c[0],F,c[1]],[d[0],F,d[1]],[d[0],H,d[1]],[c[0],H,c[1]],T);      // la sponda di dentro
     B.quad([a[0],H,a[1]],[c[0],H,c[1]],[d[0],H,d[1]],[b[0],H,b[1]],T); }      // l'orlo
   B.quad([x,F,z],[x,F,-z],[-x,F,-z],[-x,F,z],P.terra||P.tufo);      // il fondo
-  return B.scatola(.03,.135,.045,X-.012,0,0,T).geometria(); })();      // il pilastrino con la bocca, sul lato corto
+  return B.scatola(.03,.135,.045,X-.0165,0,0,T).geometria(); })();      // il pilastrino con la bocca, sul lato corto. 4 dicembre 2026, ritocco: la sua faccia di fuori stava 3 cm davanti alla sponda e le due facce quasi alla pari si contendevano i pixel (le righe e l'alone scuro dietro il pilastrino); ora sta 1,5 cm dentro la sponda e sopra l'orlo è a filo
 var magliaVasche=new THREE.InstancedMesh(geoVasca,RM.matPietra(),Math.max(1,vasche.length)), matAcqua=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.08,metalness:.1,emissive:RM.col(0x0b1a20)});      // a una faccia: le lame del getto hanno le due facce nella geometria
-var geoAcqua=(function(){ var P0=[], N0=[], A0=[], C0=[], TINTE=[RM.col(0x5d93a6),RM.col(0xd2e4ea),RM.col(0x4c5654)];      // aParte: 0 lo specchio, 1 il getto (due lame incrociate), 2 il velo che trabocca e scende fuori dalla sponda a -x
+var geoAcqua=(function(){ var P0=[], N0=[], A0=[], C0=[], TINTE=[RM.col(0x5d93a6),RM.col(0xd2e4ea),RM.col(0xe2ecec)];      // aParte: 0 lo specchio, 1 il getto (due lame incrociate), 2 la colatura che trabocca e scende fuori dalla sponda sotto la bocca
   function quad(a,b,c,d,n,k,due){ [a,b,c,a,c,d].forEach(function(p){ P0.push(p[0],p[1],p[2]); N0.push(n[0],n[1],n[2]); A0.push(k); C0.push(TINTE[k].r,TINTE[k].g,TINTE[k].b); }); if(due) quad(d,c,b,a,[-n[0],-n[1],-n[2]],k); }
   var x=VX-.02, z=VZ-.02, xb=VX-.027;      // lo specchio dentro le lastre; il getto dalla bocca del pilastrino (a 1,1 m) allo specchio
   quad([-x,.077,z],[x,.077,z],[x,.077,-z],[-x,.077,-z],[0,1,0],0);
   quad([xb,.077,0],[xb-.02,.077,0],[xb-.02,.11,0],[xb,.11,0],[0,0,-1],1,1); quad([xb-.01,.077,-.008],[xb-.01,.077,.008],[xb-.01,.11,.008],[xb-.01,.11,-.008],[-1,0,0],1,1);
-  quad([-VX-.0005,.002,-.03],[-VX-.0005,.002,.03],[-VX-.0005,.08,.03],[-VX-.0005,.08,-.03],[-1,0,0],2);
+  // 4 dicembre 2026, ritocco: tolto il velo che traboccava (largo 60 cm e verde scuro, da vicino sembrava una lastra); provata una colatura stretta e chiara sotto la bocca, ma i contorni la disegnavano come una riga azzurra a trattini: la sponda resta asciutta (consegna: «o si toglie»)
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P0,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N0,3)); g.setAttribute('aParte',new THREE.Float32BufferAttribute(A0,1)); g.setAttribute('color',new THREE.Float32BufferAttribute(C0,3)); return g; })();
 var magliaAcqua=new THREE.InstancedMesh(geoAcqua,matAcqua,Math.max(1,vasche.length)); magliaAcqua.count=0;
 [magliaVasche,magliaAcqua].forEach(function(m){ m.frustumCulled=false; m.userData.gruppo='vita'; m.receiveShadow=true; RM.scene.add(m); }); magliaVasche.castShadow=true;
@@ -1461,7 +1490,9 @@ RM.frame.push(function(dt){
 var ALTERNA_V=(navigator.maxTouchPoints>0)||!!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches), pariV=false, dtGente=0;
 /* per le prove: ?notte=1 accende la notte all'avvio (le catture senza finestra non possono premere «Notte») */
 if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.getElementById('btnNotte'); if(b && b.getAttribute('aria-pressed')!=='true') b.click(); else if(RM.applicaLuce) RM.applicaLuce(1); },1500);      // 27 novembre 2026: come il bottone, così la regia rifà anche i moduli (finestre accese di js/citta.js); prima si cambiava solo la luce
-RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; }};      // per le prove
+RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; },
+  metti:function(quale,x,z,dir){ var best=-1, bt=0, bd=1e9; vie.forEach(function(v,k){ for(var i=0;i<v.p.length-1;i++){ var a=v.p[i], b=v.p[i+1], dx=b.x-a.x, dz=b.z-a.z, L2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/L2)), d=Math.hypot(a.x+dx*t-x,a.z+dz*t-z); if(d<bd){ bd=d; best=k; bt=i+t; } } });      // 4 dicembre 2026, per le catture: mette il primo carro libero (o la prima lettiga) sulla via più vicina al punto, fermo lì per un poco
+    if(best<0) return null; if(quale==='lettiga'){ lV[0]=best; lC[0]=bt; lT[0]=0; lDir[0]=dir||1; lR[0]=6; lVira[0]=0; } else { var k=nCarCant; cV[k]=best; cC[k]=bt; cT[k]=0; cDir[k]=dir||1; cR[k]=8; cVira[k]=0; } return [best,bt,bd]; }};      // per le prove
 RM.vitaConta=function(){ var c={persone:0, carri:mCarri.count, muli:mMuli.count, lettighe:mLett.count, mercato:mMerc.visible?mMerc.count:0}, k; for(k=0;k<NP;k++) if(pos[k*3+1]>-50) c.persone++;
   figure.forEach(function(m){ c.persone+=m.count; }); c.luoghi={}; LUOGHI.forEach(function(L){ if(L.vis) c.luoghi[L.id]=L.nOk||0; }); return c; };      // quante figure ci sono ora (per le prove e per il rapporto)
 })();
