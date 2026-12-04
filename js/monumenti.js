@@ -128,7 +128,18 @@ function circo(B,L,W,h,spina){                           // circo o stadio: grad
       var cx=-1+s2*L*.2, e1=RM.ellisse(.5,.5,10).map(function(p){ return [cx+p[0],p[1]]; }), e2=RM.ellisse(.45,.45,10).map(function(p){ return [cx+p[0],p[1]]; });
       B.striscia(e1,.52,e1,.64,P.marmo).striscia(e1,.64,e2,.64,P.marmo).striscia(e2,.64,e2,.56,P.marmo).cilindro(.45,.04,cx,.52,0,P.marmo,null,10); });      // le vasche (29 novembre 2026): orlo e fondo di marmo; l'acqua è una voce a sé, vaschecirco, perché dal 537 sono asciutte
     [-1,1].forEach(function(s){ for(var k=0;k<3;k++) B.cono(.16,.8,-1+s*(L*.28+.6),.12,(k-1)*.36,P.oro,8); });
-    B.scatola(4,h+1,1.6,-4,0,-W/2+.2,P.marmo).falde(4,.7,1.8,-4,h+1,-W/2+.2,P.coppi);          // pulvinar, lato del Palatino
+    /* Il pulvinar (4 dicembre 2026; l'utente: «Cosa è questa casa sul Circo Massimo?». Prima era una scatola di 40 x 16 m col tetto di coppi in piedi sul muro esterno, senza fonte).
+       Fonti lette (in coda a src/testi/topografia-fonti.md, «Il pulvinar del Circo Massimo»): Augusto «pulvinar ad circum maximum … feci» (Res Gestae 19); «a sort of box on the Palatine
+       side of the circus from which the imperial family could view the games» (Platner e Ashby, Circus Maximus); Claudio non doveva sedervi perché «expositus enim in fronte prima
+       spectaculorum conspicietur» (Svetonio, Claudio 4): stava davanti, sopra il podio («generally upon the podium», Smith, Circus). La forma viene dal sesterzio di Traiano col Circo
+       (RIC II 571, guardato su Wikimedia Commons): sopra la gradinata del lato lontano un edificio a colonne col frontone; che sia il pulvinar è una lettura nostra. Posto lungo il lato
+       (40 m a ovest del centro, quello di prima), misure, quattro colonne e tetto di marmo sono uno schema, detto nella scheda. Sta dentro il profilo della gradinata, che sale da
+       z -4,34 (quota 0,45) a z -6,35 (quota 2,2): il podio esce dalle prime file, la cella e il tetto affondano dietro nella gradinata e il colmo resta sotto la cima del muro esterno (2,5).
+       Segue lo stato del circo. Solo il Circo Massimo chiama circo() con la spina: nessun altro circo del modello ha il pulvinar. */
+    B.scatola(1.62,.6,1.7,-4,.3,-5.27,P.marmo);      // il podio, fra z -4,42 e -6,12, dalla quota 0,3 alla 0,9 (la gradinata lì sta fra 0,52 e 2,0)
+    B.scatola(1.5,1.1,1.33,-4,.85,-5.435,P.marmo);      // la cella, chiusa, fra z -4,77 e -6,10: la gradinata dentro resta coperta
+    B.colonne(-4.66,-4.52,-3.34,-4.52,4,1.02,.065,.9);      // quattro colonne di 10 m verso la pista, sul podio
+    B.scatola(1.62,.12,1.74,-4,1.9,-5.25,P.marmo).falde(1.74,.3,1.7,-4,2.02,-5.25,P.marmo,PI/2,P.marmo);      // la trabeazione; il tetto col frontone verso la pista, colmo a 2,32
   }
 }
 function teatro(B,r,h,tre){                              // cavea a semicerchio verso +z, scena a -z; tre: un terzo ordine di arcate in facciata
@@ -1232,7 +1243,7 @@ var M=[
     var e1=RM.ellisse(1.05,1.05,28), e2=RM.ellisse(.97,.97,28), e3=RM.ellisse(.67,.67,28);
     B.striscia(e1,0,e1,.2,P.marmo).striscia(e1,.2,e2,.2,P.marmo).striscia(e2,.2,e2,.1,P.marmo).striscia(e2,.1,e3,.1,P.marmo);
  }},
- {id:'circo', nome:'Circo Massimo', x:0,z:71, ry:-.651, lunga:[62,10], fermo:[[0,0,31.2,7.2]], et:1, fa:function(B){      // fermo (27 novembre 2026): il fianco del Palatino non entra più nell'arena e nelle gradinate
+ {id:'circo', nome:'Circo Massimo', x:0,z:71, ry:-.651, lunga:[62,10], fermo:[[0,0,31.2,7.2]], altoFisso:4.2, et:1, fa:function(B){      // fermo (27 novembre 2026): il fianco del Palatino non entra più nell'arena e nelle gradinate      // altoFisso (4 dicembre 2026): l'altezza di prima, data dal vecchio pulvinar (4,2), perché degrado, verde e nome del resto del circo non cambino
     circo(B,62,14,2.5,true);
     /* l'arco di Tito al centro della curva orientale (81): «replaced by a triple arch, erected by the senate in honour of Titus» (Platner e Ashby, Circus Maximus; CIL VI.944, pianta marmorea fr. 38).
        Largo circa 17 m e profondo 15, tre fornici, colonne libere alte oltre 10 m, quadriga sull'attico (scavi del 2015, da it.wikipedia «Circo Massimo»). Le altezze qui sono ipotetiche. */

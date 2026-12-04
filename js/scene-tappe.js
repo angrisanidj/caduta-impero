@@ -2196,7 +2196,7 @@ var corse=(function(){
   /* Il pubblico (schema): sulle gradinate un «tappeto» di gente, una trama in cui ogni punto è una persona (50 cm per 60), piena secondo la curva della popolazione
      come al Colosseo; nelle prime file qualche figura a istanze. Si vede solo quando c'è la corsa. pr(w): il contorno della gradinata larga w (come circo() e stadio() di js/monumenti.js) */
   var TINTE=[C.bianco,C.tunica,C.folla[0],C.folla[1],C.folla[2],C.folla[3],C.folla[4],C.folla[5]];
-  function pubblico(gr,pr,bande,seme,nFig){
+  function pubblico(gr,pr,bande,seme,nFig,via){      // via(x,z): vero dove non si mette nessuna figura (il pulvinar del Circo Massimo, 4 dicembre 2026)
     var Pp=[], Uv=[], Ii=[], n0=0, posti=[], r=RM.casuale(seme);
     bande.forEach(function(b){ var A=pr(b[0]), B2=pr(b[2]), d=0, i;
       for(i=0;i<A.length;i++){ if(i>0) d+=Math.hypot(A[i][0]-A[i-1][0],A[i][1]-A[i-1][1]);
@@ -2219,6 +2219,7 @@ var corse=(function(){
       fig=istMesh(gF,matPersone(),nFig); fig.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(nFig*3),3);
       for(var q=0;q<nFig*6&&cnt<nFig;q++){ var s=r()*(nn-1.001), i0=s|0, fr=s-i0, uu=.04+.3*r(), xa=Ain[i0][0]+(Ain[i0+1][0]-Ain[i0][0])*fr, za=Ain[i0][1]+(Ain[i0+1][1]-Ain[i0][1])*fr,
           xb=Aout[i0][0]+(Aout[i0+1][0]-Aout[i0][0])*fr, zb=Aout[i0][1]+(Aout[i0+1][1]-Aout[i0][1])*fr, x=xa+(xb-xa)*uu, z=za+(zb-za)*uu, y=b0[1]+(b0[3]-b0[1])*uu;
+        if(via&&via(x,z)){ r(); continue; }      // il numero a caso del colore si consuma lo stesso: le altre figure restano dove erano
         Ob.position.set(x,y,z); Ob.rotation.set(0,Math.atan2(xa-xb,za-zb),0); Ob.scale.setScalar(1); Ob.updateMatrix(); fig.setMatrixAt(cnt,Ob.matrix);
         var tt=TINTE[(r()*TINTE.length)|0]; fig.instanceColor.setXYZ(cnt,tt.r,tt.g,tt.b); cnt++; }
       fig.count=cnt; fig.castShadow=true; gr.add(fig); }
@@ -2227,7 +2228,7 @@ var corse=(function(){
   /* ---- il Circo Massimo: misure di circo(B,62,14,2.5) in js/monumenti.js, nel riferimento del circo (x lungo l'asse, verso est; -z il lato del Palatino) ---- */
   var gC=gruppo(mC), L=62, W=14, h=2.5, YA=.12;
   var prC=function(w){ return RM.stadio(L-(W-w),w,26,14); };
-  var pubC=pubblico(gC,prC,[[W*.62,.45,W-1.3,h-.3]],235,LEGGERA?220:700);
+  var pubC=pubblico(gC,prC,[[W*.62,.45,W-1.3,h-.3]],235,LEGGERA?220:700,function(x,z){ return x>-4.92&&x<-3.08&&z<-4.3&&z>-6.4; });      // nessuna figura nel pulvinar (circo() in js/monumenti.js: fronte da x -4,81 a -3,19, da z -4,38 a -6,12): nessuna fonte letta dice chi vi sedesse
   var XE=-1+L*.28+.6, XW=-1-L*.28-.6, XC=-29.3, RS=[.95,1.4,1.85,2.3], LAPN=80, V=1.6, TA=4, GIRI=7, S0=XW-XC, T0=2, TB=7;      // le due mete (i coni di circo()), la linea dei carceres, le corsie, il giro «nominale», la velocità (16 m/s), i sette giri
   var LAPS=RS.map(function(r){ return 2*(XE-XW)+2*Math.PI*r; }), UFIN=S0+GIRI*LAPN;
   var VAR=[[1.3,.071,0,.009],[1.1,.083,2.1,-.004],[1.5,.064,4.0,.002],[1.2,.077,1.0,-.008]];      // chi sorpassa chi e chi vince: ampiezza, pulsazione, fase, tendenza (schema)

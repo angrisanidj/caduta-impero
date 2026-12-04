@@ -679,6 +679,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa sarebbe un difetto**: acqua sopra le arcate; acqua dopo il 537 ai trofei; una vasca dei quartieri con l'acqua fra il 537 e il 776; il velo che non tocca la vasca; una via che taglia una vasca (succede: riserva 530).
 - **Da sapere**: dalla distanza di una cattura dal telefono l'acqua non si legge (riserva 534); si vede da 20-40 m. Porta Capena «madida», castelli e altre mostre restano fuori (riserve 529, 533). Getto, cerchi, velo e misure sono uno schema (detto nel piede e nelle schede). Nulla su un telefono vero.
 
+## 72. Il pulvinar del Circo Massimo (4 dicembre)
+
+- **Che cosa è stato fatto**: la «casa» col tetto di coppi che vedevi sulla gradinata del lato del Palatino era il pulvinar, disegnato senza fonte come una scatola di 40 x 16 m in piedi sul muro esterno. Le fonti lette (in coda a `src/testi/topografia-fonti.md`, «Il pulvinar del Circo Massimo») dicono che Augusto lo fece (Res Gestae 19), che stava sul lato del Palatino (Platner e Ashby) e davanti, nelle prime file, in vista di tutti (Svetonio, Claudio 4). Ora è un piccolo tempio di marmo che sale dalle prime file sopra il podio della pista: quattro colonne di 10 m e il frontone verso la pista, la cella che affonda dietro nella gradinata, il colmo sotto la cima del muro esterno; la forma viene dal sesterzio di Traiano col circo, dove sopra la gradinata c'è un edificio a colonne col frontone (che sia il pulvinar è una lettura nostra, detta nella scheda). Durante le corse nessuna figura del pubblico sta dentro il pulvinar.
+- **Dove guardare**: il Circo Massimo dal Palatino (la tua inquadratura) e dalla pista, nel 300 e nell'800; una tappa con la corsa (235, 301, 330…). Foglio `src/prove/pulvinar-4dic/foglio.png` (prima e dopo).
+- **Che cosa sarebbe un difetto**: qualcosa che spunta dal muro esterno; il tempio sospeso sopra la gradinata o con le file di sedili dentro il portico; figure del pubblico dentro.
+- **Da sapere**: il punto lungo il lato, le misure, le quattro colonne e il tetto di marmo sono uno schema (riserva 536). Nell'800 è ancora in piedi col tetto, scurito come il resto del circo (riserva 539). Dall'alto se ne vede il dorso come un piccolo blocco bianco. Nulla su un telefono vero.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

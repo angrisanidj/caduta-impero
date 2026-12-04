@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 12:25 (commit 07bcb53). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 04/12/26, 13:05 (commit 4538048). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -264,7 +264,7 @@ Casi per anno: 235 31, 300 31, 410 30, 550 29, 800 29, 852 29
 
 1. casa (tipo 1, forma 1) con 19.6 m di muro sotto la soglia — quanto 19.6 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
 2. casa (tipo 1, forma 1) con 18.1 m di muro sotto la soglia — quanto 18.1 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
-3. casa (tipo 3, forma 3) con 15 m di muro sotto la soglia — quanto 15 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
+3. casa (tipo 3, forma 3) con 14.2 m di muro sotto la soglia — quanto 14.2 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
 4. casa (tipo 0, forma 0) con 10.2 m di muro sotto la soglia — quanto 10.2 — x -165.5, z -192.6 — Fori (96 m) — tutti gli anni
 5. casa (tipo 3, forma 7) con 16.9 m di muro sotto la soglia — quanto 16.9 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
 6. casa (tipo 2, forma 6) con 9.4 m di muro sotto la soglia — quanto 9.4 — x -224.2, z -82 — Tabularium (66 m) — tutti gli anni
@@ -303,8 +303,8 @@ Casi per anno: 235 8, 300 8, 410 7, 550 7, 800 7, 852 7
 1. casa (tipo 1, forma 1) con 10.6 m di sostruzione cieca sotto i piani a valle — quanto 10.6 — x 127.3, z 217.6 — Domus Tiberiana (101 m) — tutti gli anni
 2. casa (tipo 1, forma 1) con 9.1 m di sostruzione cieca sotto i piani a valle — quanto 9.1 — x 283.2, z 272.7 — Arco di Tito (68 m) — tutti gli anni
 3. casa (tipo 4, forma 4) con 13 m di sostruzione cieca sotto i piani a valle — quanto 13 — x -570.6, z -1961.2 — Horti degli Acilii (128 m) — tutti gli anni
-4. casa (tipo 3, forma 3) con 6 m di sostruzione cieca sotto i piani a valle — quanto 6 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
-5. casa (tipo 3, forma 7) con 7.9 m di sostruzione cieca sotto i piani a valle — quanto 7.9 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
+4. casa (tipo 3, forma 7) con 7.9 m di sostruzione cieca sotto i piani a valle — quanto 7.9 — x -497.1, z 1059.2 — Santa Sabina (148 m) — tutti gli anni
+5. casa (tipo 3, forma 3) con 5.2 m di sostruzione cieca sotto i piani a valle — quanto 5.2 — x -113.6, z 458.4 — Circo Massimo (121 m) — 235, 300
 6. casa (tipo 2, forma 2) con 7.6 m di sostruzione cieca sotto i piani a valle — quanto 7.6 — x 244.2, z 1181.6 — Terme di Caracalla (368 m) — tutti gli anni
 7. casa (tipo 2, forma 2) con 6.7 m di sostruzione cieca sotto i piani a valle — quanto 6.7 — x -427, z 1096.1 — Santa Sabina (184 m) — tutti gli anni
 8. casa (tipo 2, forma 2) con 6.3 m di sostruzione cieca sotto i piani a valle — quanto 6.3 — x 350.3, z 1145.1 — Terme di Caracalla (326 m) — tutti gli anni
@@ -371,7 +371,7 @@ Casi per anno: 235 30, 300 31, 410 36, 550 35, 800 34, 852 35
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 81, 300 83, 410 61, 550 151, 800 396, 852 241
+Casi per anno: 235 81, 300 83, 410 61, 550 151, 800 399, 852 241
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.6, z -1.2 — Fori — 235, 300

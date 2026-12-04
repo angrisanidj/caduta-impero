@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-04T11:25:49.026Z",
- "commit": "07bcb53",
- "costruzione_ms": 26091,
+ "quando": "2026-12-04T12:05:46.091Z",
+ "commit": "4538048",
+ "costruzione_ms": 22407,
  "anni": {
   "235": {
    "anno": 235,
@@ -2320,8 +2320,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 6 m di sostruzione cieca sotto i piani a valle",
-       "quanto": 6,
+       "che": "casa (tipo 3, forma 3) con 5.2 m di sostruzione cieca sotto i piani a valle",
+       "quanto": 5.2,
        "dove": "Circo Massimo (121 m)"
       }
      ]
@@ -2383,8 +2383,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 15 m di muro sotto la soglia",
-       "quanto": 15,
+       "che": "casa (tipo 3, forma 3) con 14.2 m di muro sotto la soglia",
+       "quanto": 14.2,
        "dove": "Circo Massimo (121 m)"
       },
       {
@@ -2525,8 +2525,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 15 m di muro sotto la soglia",
-       "quanto": 15,
+       "che": "casa (tipo 3, forma 3) con 14.2 m di muro sotto la soglia",
+       "quanto": 14.2,
        "dove": "Circo Massimo (121 m)"
       },
       {
@@ -7815,14 +7815,14 @@
     }
    },
    "tempi": {
-    "prepara": 2005,
-    "strade": 677,
-    "piani": 184,
-    "acquedotti": 30,
-    "appoggio": 147,
-    "ingombri": 664,
-    "facce": 149,
-    "gente": 126
+    "prepara": 2169,
+    "strade": 754,
+    "piani": 179,
+    "acquedotti": 20,
+    "appoggio": 126,
+    "ingombri": 535,
+    "facce": 119,
+    "gente": 137
    },
    "dati": {
     "tappe": 59,
@@ -7836,11 +7836,11 @@
     "monumentiConNome": 182
    },
    "peso": {
-    "disegni": 238,
-    "triangoli": 1791516,
+    "disegni": 247,
+    "triangoli": 1798930,
     "programmi": 68
    },
-   "ms": 4095
+   "ms": 4128
   },
   "300": {
    "anno": 300,
@@ -10159,8 +10159,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 6 m di sostruzione cieca sotto i piani a valle",
-       "quanto": 6,
+       "che": "casa (tipo 3, forma 3) con 5.2 m di sostruzione cieca sotto i piani a valle",
+       "quanto": 5.2,
        "dove": "Circo Massimo (121 m)"
       }
      ]
@@ -10222,8 +10222,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 15 m di muro sotto la soglia",
-       "quanto": 15,
+       "che": "casa (tipo 3, forma 3) con 14.2 m di muro sotto la soglia",
+       "quanto": 14.2,
        "dove": "Circo Massimo (121 m)"
       },
       {
@@ -10364,8 +10364,8 @@
       {
        "x": -113.6,
        "z": 458.4,
-       "che": "casa (tipo 3, forma 3) con 15 m di muro sotto la soglia",
-       "quanto": 15,
+       "che": "casa (tipo 3, forma 3) con 14.2 m di muro sotto la soglia",
+       "quanto": 14.2,
        "dove": "Circo Massimo (121 m)"
       },
       {
@@ -15687,14 +15687,14 @@
     }
    },
    "tempi": {
-    "prepara": 1227,
-    "strade": 783,
-    "piani": 177,
-    "acquedotti": 12,
-    "appoggio": 124,
-    "ingombri": 456,
-    "facce": 149,
-    "gente": 120
+    "prepara": 1152,
+    "strade": 603,
+    "piani": 108,
+    "acquedotti": 11,
+    "appoggio": 106,
+    "ingombri": 448,
+    "facce": 138,
+    "gente": 100
    },
    "dati": {
     "tappe": 59,
@@ -15709,10 +15709,10 @@
    },
    "peso": {
     "disegni": 229,
-    "triangoli": 2049597,
+    "triangoli": 2049789,
     "programmi": 68
    },
-   "ms": 3139
+   "ms": 2750
   },
   "410": {
    "anno": 410,
@@ -20601,14 +20601,14 @@
     }
    },
    "tempi": {
-    "prepara": 1998,
-    "strade": 608,
-    "piani": 114,
+    "prepara": 2055,
+    "strade": 605,
+    "piani": 125,
     "acquedotti": 10,
-    "appoggio": 110,
-    "ingombri": 653,
-    "facce": 154,
-    "gente": 41
+    "appoggio": 92,
+    "ingombri": 428,
+    "facce": 110,
+    "gente": 37
    },
    "dati": {
     "tappe": 59,
@@ -20623,10 +20623,10 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 2171249,
+    "triangoli": 2171441,
     "programmi": 70
    },
-   "ms": 3809
+   "ms": 3577
   },
   "550": {
    "anno": 550,
@@ -25919,14 +25919,14 @@
     }
    },
    "tempi": {
-    "prepara": 1005,
-    "strade": 524,
-    "piani": 160,
-    "acquedotti": 9,
-    "appoggio": 142,
-    "ingombri": 693,
-    "facce": 164,
-    "gente": 25
+    "prepara": 908,
+    "strade": 546,
+    "piani": 127,
+    "acquedotti": 20,
+    "appoggio": 122,
+    "ingombri": 538,
+    "facce": 155,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -25941,10 +25941,10 @@
    },
    "peso": {
     "disegni": 234,
-    "triangoli": 2627865,
+    "triangoli": 2628057,
     "programmi": 70
    },
-   "ms": 2805
+   "ms": 2501
   },
   "800": {
    "anno": 800,
@@ -30724,7 +30724,7 @@
      ]
     },
     "gente": {
-     "n": 396,
+     "n": 399,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -31484,12 +31484,12 @@
       }
      ],
      "perMille": {
-      "fuori": 381,
+      "fuori": 385,
       "sotto": 0,
       "casa": 0,
       "acqua": 15
      },
-     "figure": 1212
+     "figure": 1222
     },
     "dati.monumenti": {
      "n": 1,
@@ -31508,14 +31508,14 @@
     }
    },
    "tempi": {
-    "prepara": 1460,
-    "strade": 668,
-    "piani": 135,
-    "acquedotti": 14,
-    "appoggio": 95,
-    "ingombri": 455,
-    "facce": 122,
-    "gente": 37
+    "prepara": 1664,
+    "strade": 708,
+    "piani": 131,
+    "acquedotti": 11,
+    "appoggio": 113,
+    "ingombri": 582,
+    "facce": 197,
+    "gente": 29
    },
    "dati": {
     "tappe": 59,
@@ -31530,10 +31530,10 @@
    },
    "peso": {
     "disegni": 251,
-    "triangoli": 2951573,
+    "triangoli": 2951823,
     "programmi": 70
    },
-   "ms": 3075
+   "ms": 3522
   },
   "852": {
    "anno": 852,
@@ -37540,14 +37540,14 @@
     }
    },
    "tempi": {
-    "prepara": 1170,
-    "strade": 628,
-    "piani": 202,
-    "acquedotti": 12,
-    "appoggio": 138,
-    "ingombri": 544,
-    "facce": 203,
-    "gente": 39
+    "prepara": 1340,
+    "strade": 639,
+    "piani": 201,
+    "acquedotti": 14,
+    "appoggio": 123,
+    "ingombri": 572,
+    "facce": 129,
+    "gente": 28
    },
    "dati": {
     "tappe": 59,
@@ -37562,15 +37562,15 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2964435,
+    "triangoli": 2964757,
     "programmi": 71
    },
-   "ms": 3035
+   "ms": 3125
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 11689,
+  "ms": 10517,
   "errori": 0,
   "testi": []
  },

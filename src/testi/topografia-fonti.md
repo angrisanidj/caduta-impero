@@ -2351,3 +2351,33 @@ Forma, numero e misure (getto, cerchi, velo, raggio della vasca dei trofei, alte
 - **Arcate che gocciolano o con le colature di calcare**: l'unica fonte è porta Capena (sopra); per le altre linee nessuna.
 - **Le 39 mostre di Frontino** oltre ai trofei di Mario: nessuna fonte letta ne dà il posto (il Settizodio, che nel modello è un ninfeo fino al 537, non ha nelle fonti lette una descrizione dell'acqua).
 - **Laterano** (la Claudia «riporta l'acqua al Laterano» nel 776): il Liber Pontificalis parla del battistero e del bagno, che stanno dentro gli edifici.
+
+## Il pulvinar del Circo Massimo (4 dicembre 2026)
+
+L'utente, con una cattura: «Cosa è questa casa sul Circo Massimo?». Era il «pulvinar» di `circo()` in `js/monumenti.js`: una scatola di marmo di 40 x 16 m alta 35 m col tetto di coppi, in piedi sul muro esterno del lato del Palatino e sporgente di 6 m verso fuori, senza una fonte accanto. `circo()` è chiamata solo dal Circo Massimo (`circo(B,62,14,2.5,true)`): nessun altro circo o stadio del modello aveva il pulvinar.
+
+### Fonti lette
+
+- Res Gestae 19 (LacusCurtius, https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/4*.html, testo latino): fra le opere che Augusto dice di aver fatto, «pulvinar ad circum maximum». Nient'altro: né lato, né forma.
+- Platner e Ashby, *Circus Maximus* (https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Circus_Maximus.html, letta per intero): «Augustus himself records only the construction or restoration of the pulvinar ad circum maximum (Mon. Anc. IV.4), a sort of box on the Palatine side of the circus from which the imperial family could view the games»; «Augustus and succeeding emperors also watched the games from the imperial residences on the Palatine, or the houses of their friends, as well as from the pulvinar (Suet. Aug. 45; Claud. 4…)»; Plinio, Panegirico 51, «seems to mean that Trajan removed a sort of private box (cubiculum), from which Domitian, while invisible to the people, had viewed the games, and sat himself exposed to the gaze of the spectators»; delle divinità del circo: «Their shrines were either on the spina or in the cavea». La voce non dice il posto lungo il lato, la forma, le misure, chi lo rifece dopo Augusto né quando sparì; delle ultime corse: «The last recorded games took place under Totila in 550».
+- Svetonio, Augusto 45, 1 (LacusCurtius, testo latino e traduzione di Rolfe): «circenses ex amicorum fere libertorumque cenaculis spectabat, interdum ex pulvinari et quidem cum coniuge ac liberis sedens». Claudio 4, 3 (lettera di Augusto a Livia): «Spectare eum circenses ex pulvinari non placet nobis; expositus enim in fronte prima spectaculorum conspicietur»: il pulvinar stava davanti, in vista di tutti.
+- Smith, *Circus* (https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Circus.html): per il circo di Massenzio sull'Appia, che prende a modello, «an outwork (B), which was probably the pulvinar, or station for the emperor, as it is placed in the best situation for seeing both the commencement and end of the course» (sulla pianta, la B sta sul lato lungo di sinistra, verso i cancelli); per il Circo Massimo: «The seat of the emperor — pulvinar (Suet. Aug. 44, Claud. 4), cubiculum (id. Nero 12), was most likely in the same situation in the Circus Maximus, as in the one above described. It was generally upon the podium».
+- Non letti: Dione su Traiano (LXVIII 7, 2, citato da Platner per l'ampliamento, non per il pulvinar), Humphrey, *Roman Circuses* (1986).
+
+### Immagini guardate (restano fuori dalla pagina)
+
+- «Trajan Sestertius Circus Maximus.jpg», Wikimedia Commons, Christopher Gardner (Yale University Art Gallery 2018.65.1), CC0: il sesterzio di Traiano col Circo (RIC II 571). Sul lato lontano, sopra la gradinata, un edificio con quattro colonne e il frontone verso la pista, più alto delle gradinate, con una figura in cima. Che sia il pulvinar è una lettura nostra (la descrizione su Commons dice solo «panoramic view of the Circus Maximus»); potrebbe essere anche un tempio del circo (Platner: santuari «in the cavea»).
+- «Relief depicting scenes from the Circus Maximus… Palazzo Trinci, Foligno» (Carole Raddato, CC BY-SA 2.0): in alto a sinistra, sulla gradinata, un piccolo edificio col frontone e figure sedute dentro: anche qui l'identificazione è nostra.
+
+### Decisione
+
+| | fonte | modello prima | modello ora | scarto |
+|---|---|---|---|---|
+| lato | Palatino (Platner e Ashby) | Palatino | Palatino | nessuno |
+| posto lungo il lato | nessuna fonte per il Circo Massimo; Smith, per analogia col circo di Massenzio, verso i cancelli | 40 m a ovest del centro del circo | stesso punto (40 m a ovest del centro del circo, di fronte alla metà della spina verso i cancelli) | schema, detto in scheda |
+| quota | «in fronte prima spectaculorum» (Svetonio, Claudio 4); «upon the podium» (Smith) | sul muro esterno, sopra la cima della gradinata, sporgente 6 m verso fuori | sale dalle prime file sopra il podio della pista; dietro affonda nella gradinata, il colmo resta sotto la cima del muro esterno | nessuno sul principio; la quota esatta è schema |
+| forma | nessuna fonte scritta; il sesterzio di Traiano mostra un edificio a colonne col frontone sopra la gradinata (lettura nostra) | scatola chiusa col tetto di coppi a due falde | podio, quattro colonne verso la pista, cella chiusa, trabeazione, tetto e frontone, tutto di marmo | la forma è una lettura della moneta, detta in scheda |
+| misure | nessuna | 40 x 16 m, alto 35 m sopra la pista più il tetto | fronte 16 m, profondo 17 m, colonne di 10 m, colmo a 22 m sopra la pista | schema |
+| storia | Augusto lo costruisce o lo rifà (Res Gestae 19); Traiano toglie il palco chiuso di Domiziano (Plinio, Panegirico 51, come lo legge Platner); dopo, nessuna notizia | segue lo stato del circo | segue lo stato del circo (in uso, dal 556 «chiuso»): va in rovina con lui | nessuna fonte per gli anni 235-852 |
+
+Nessuna figura nel pulvinar durante le corse: nessuna fonte letta dice chi sedesse lì negli anni delle corse del modello.
