@@ -1,0 +1,19 @@
+{"fonte":"OpenStreetMap, interfaccia 0.6, 4 dicembre 2026 (q28.txt). Rettangolo minimo attorno agli anelli esterni.",
+ "contorni":{
+  "Foro di Augusto (relazione 1899638)":{"a":133,"L":95.8,"W":120.4,"cx":11.97,"cz":-19.04},
+  "Tempio di Marte Ultore (relazione 13353050)":{"a":49.5,"L":33.4,"W":50.4,"cx":13.25,"cz":-20.29},
+  "Foro di Nerva (relazione 1899639)":{"a":49.5,"L":45.4,"W":172.1,"cx":10.58,"cz":-9.19},
+  "Tempio di Minerva (way 140264246)":{"a":50,"L":10.1,"W":16.6,"cx":15.41,"cz":-13.28},
+  "Foro di Cesare (relazione 1841081)":{"a":41.5,"L":181.4,"W":72.8,"cx":-0.84,"cz":-13.17},
+  "Tempio di Venere Genitrice (relazione 1809171)":{"a":48.5,"L":36.6,"W":30.3,"cx":-3.79,"cz":-18.44},
+  "Tempio della Pace (relazione 1841167)":{"a":31.5,"L":167.4,"W":59.1,"cx":16.68,"cz":-1.48},
+  "Tempio di Romolo (relazione 1841089)":{"a":24,"L":17.6,"W":23.1,"cx":15.83,"cz":7.01},
+  "Basilica Aemilia (relazione 1766532)":{"a":32.5,"L":99.4,"W":27,"cx":6.49,"cz":-1.4},
+  "Curia Iulia (relazione 1841079)":{"a":50,"L":26.5,"W":30.4,"cx":0.81,"cz":-5.14},
+  "Regia (relazione 1765429)":{"a":17.5,"L":29.1,"W":30.1,"cx":9.38,"cz":6.86},
+  "Tempio della Concordia (relazione 1767601)":{"a":32,"L":44.7,"W":41.7,"cx":-9.01,"cz":-4.93},
+  "Tempio di Vespasiano e Tito (relazione 1767603)":{"a":33.5,"L":28.4,"W":22.8,"cx":-11.38,"cz":-2.64},
+  "Rostra Vetera (relazione 13357829)":{"a":115.5,"L":29.7,"W":18.2,"cx":-5.5,"cz":-1.28},
+  "Piazza del Foro (relazione 1849832)":{"a":114.5,"L":44.4,"W":110.9,"cx":-1.05,"cz":1.41}
+ }
+}

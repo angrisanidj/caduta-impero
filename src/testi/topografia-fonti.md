@@ -2486,3 +2486,73 @@ Nessuna fonte nuova letta: le frasi sono quelle già trascritte più sopra (sezi
 | Tempio di Vespasiano e Tito (`vespasiano`) | Platner e Ashby: «an unusual arrangement of the steps on account of the narrow space between the Tabularium, against which it was built, and the clivus Capitolinus» | scala di 7 m davanti al podio, sul clivo Capitolino e contro Saturno | la scala non è disegnata (opzione `senzaScala` di `B.tempio` in `js/costruttore.js`); podio di 33 m come la fonte | come fosse la scala la voce non lo dice: la sua mancanza è uno schema |
 | Arco di Druso, strettoia dell'Appia | Platner e Ashby, «Arcus Drusi»: «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» | la via, larga 16 m, passava sotto la campata e toccava le due pile | la via si stringe a 5,34 m nel fornice (`RM.strozzature` in `js/monumenti.js`) | — |
 | Marcia dopo porta Tiburtina | Platner e Ashby: i canali «begin to run underground once more» | l'ultima campata era un muro pieno dal suolo al canale, alto 18,7 m in un prato | la linea va sotto terra subito dopo la porta (punto con il nono valore 'sotto' in `LINEE` di `js/mura.js`) | il terreno del modello sta 18-20 m sotto il canale (rilievo accentuato): non si vede, ed è un limite del rilievo |
+
+## Giro 2: il centro dalle fonti (4 dicembre 2026)
+
+Secondo giro del piano concordato con l'utente («Bisogna ricostruire Roma in tutti i periodi al massimo della fedeltà possibile»): il Palatino e come ci si arriva, i fori imperiali al posto dei resti, il resto del Foro Romano, il Campidoglio, le vie del Campo Marzio centrale, le terme. Due subagenti: il primo ha fatto i passi 1-4 e metà del 6 ed è stato fermato; il secondo ha chiuso il 6, ha verificato il 5 e ha scritto questa sezione. Voci di Platner e Ashby (*A Topographical Dictionary of Ancient Rome*, 1929, su LacusCurtius) lette il 4 dicembre 2026 e salvate nello scratchpad; le frasi qui sotto sono state ricontrollate parola per parola su quei file. Contorni dei resti: OpenStreetMap, interfaccia 0.6 (Overpass non rispondeva), richieste in `src/roma/grezzi/q27.txt` (Palatino) e `q28.txt` (fori), misure in `osm-q27.json` e `osm-q28.json`. Foglio prima e dopo, anche da terra: `src/prove/g2-centro-4dic/foglio.png`.
+
+### 1. Palatino: come ci si arriva, e i palazzi al posto giusto
+
+- *Scalae Caci* (file `Scalae_Caci.html`): «an ancient stairway on the south side of the Palatine»; forse «a short cut to the bottom of the clivus Victoriae»; «At the top the travertine foundations of a gate of the imperial period are in situ, together with a small piece of road pavement».
+- *Domus Tiberiana* (`Domus_Tiberiana.html`): Adriano costruì «the majestic ramp by which one still ascends to the Palatine»; il balcone «above the clivus Victoriae»; «the whole rectangle (about 100 by 150 metres)»; «A great deal of it … rests upon arched substructions»; il palazzo in «three approximately similar parts»; sul lato sud-ovest un «open fish pond».
+- *Clivus Victoriae* (pagina collettiva `cliva.html`): il clivo «passes under the substructures» della Domus Tiberiana; «Ancient pavement exists all along this path».
+- Contorni di OpenStreetMap: Domus Flavia (relazione 1857984), Domus Augustana (1805347), Stadio Palatino (1805355), podio del tempio di Apollo (way 132881964), Domus Tiberiana (relazione 1860920), sentiero del clivo della Vittoria.
+
+### 2. Fori imperiali al posto dei resti
+
+Solo contorni di OpenStreetMap (`osm-q28.json`): tempio di Marte Ultore (relazione 13353050), foro di Nerva (1899639), tempio di Venere Genitrice (1809171), rotonda detta tempio di Romolo (1841089). Per il foro di Nerva resta la misura della fonte già letta il 29 novembre («about 120 metres, its width about 40»): il contorno di OpenStreetMap è lungo 172 m perché arriva sopra la basilica Emilia.
+
+### 3. Foro Romano, resto
+
+- *Comitium* (`Comitium.html`): «directly in front of the later steps of the curia is a pavement of blocks of Luna marble»; «Beyond this the pavement was of slabs of travertine»; l'ultimo lastricato «begins at about 11 metres from the front of the curia» ed è «about 20 centimetres higher».
+- *Basilica Aemilia* (`Basilica_Aemilia.html`): «The main hall was about 90 metres long and 27 wide»; la facciata «had fifteen arches». Contorno: relazione 1766532 (99,4 x 27 m).
+- *Regia*: contorno di OpenStreetMap, relazione 1765429.
+- *Equus Constantini* (`Equus_Constantini.html`): «an equestrian statue of Constantine in the forum»; «It may have stood on a low pedestal that still exists near the eastern end of the forum area», «made of bricks on which blocks of travertine and fragments of marble columns were placed».
+
+### 4. Campidoglio
+
+- *Arx* (`Arx.html`): «the northern part of the Capitoline hill»; «On the site of this house, Camillus erected the temple of Iuno Moneta»; «the construction of the church and cloisters of S. Maria in Aracoeli in the ninth century changed completely all previous conditions».
+- *Iuno Moneta, aedes* (`Aedes_Junonis_Monetae.html`): «nothing further is heard of the temple»; «it may have occupied the site of the transepts of the church of S. Maria in Aracoeli».
+- *Scalae Gemoniae* (`Scalae_Gemoniae.html`): «a flight of steps leading up to the Capitoline past the carcer»; «it coincided approximately with the present Via di S. Pietro in carcere». *Gradus Monetae* (`gradus_scalaeque.html`): «evidently leading up to the arx from the temple of Concord». *Centum Gradus* (`Tarpeius_Mons.html`): «of which nothing further is known»: non disegnati.
+
+### 5. Vie del Campo Marzio centrale: nessuna via nuova
+
+Lette per cercare una via che le fonti o i resti diano: *Campus Martius*, *Pantheon*, *Saepta Julia*, *Thermae Agrippae*, *Hadrianeum*, *Stadium Domitiani*, *Theatrum Pompei*, *Porticus Pompei*, *Via Tecta*, la pagina collettiva *porticus* (Porticus Maximae). Che cosa dicono delle vie:
+- *Pantheon*: «the entrance, which faces due north» (la piazza davanti e la via 28 che la unisce alla via di ponte Elio ci sono già).
+- *Saepta Julia*: il portico si stendeva «along the west side of the Via Lata»; di una via antica trovata nel 1875 dal Corso a palazzo Venezia, «The evidence for the antiquity of this street is not conclusive».
+- *Porticus Maximae*: «leading from the theatre of Balbus to the pons Ælius» (è la via Tecta, già nel modello come via 40).
+- *Thermae Agrippae*: dà i limiti dell'edificio con le vie di oggi (via di Torre Argentina, via dei Cestari, corso Vittorio Emanuele), non vie antiche.
+- Le altre voci non nominano vie.
+Nessuna di queste frasi dà il tracciato di una via che manchi: non è stata aggiunta nessuna via (regola: «solo vie che una fonte letta o i resti giustificano»). Distanze dei centri dalla via più vicina, invariate: Pantheon 174 m (ma la sua piazza arriva alla via 28), terme di Agrippa 362 m, Saepta 264 m, Iseo 192 m, tempio di Adriano 30 m, teatro di Pompeo 141 m, stadio di Domiziano circa 140 m. Restano nelle riserve.
+
+### 6. Terme, secondo giro
+
+- *Thermae Agrippae* (`Thermae_Agrippae.html`): «the earliest known example of meridian ribs in its dome»; «The arrangement of the other rooms is uncertain».
+- Sala centrale di Caracalla e Diocleziano: frasi già lette il 27 novembre (sezione «Le terme, una per una»): «covered with an intersecting barrel vault» (Caracalla), «an intersecting vault divided into three bays» (Diocleziano).
+- Immagini guardate su Wikimedia Commons (restano fuori dalla pagina): «Eastern palaestra of the Baths of Caracalla.jpg» e «Mosaic in the western palaestra of the Caracalla Baths.jpg» (Ethan Doyle White, CC BY-SA 4.0: pavimento a mosaico bianco e nero e a dischi colorati nella palestra); «Exterior view of the Baths of Diocletian PK-P-144.881, PK-1894-P-20.tif» (Piranesi, «Veduta degli avanzi superiori delle Terme di Diocleziano», CC BY 4.0: la sala centrale mostra sui lati lunghi grandi lunette sotto le volte); «Santa Maria degli Angeli e dei Martiri (14583212798).jpg» (Amphipolis, CC BY-SA 2.0) e «MNR Terme di Diocleziano - aula X P1200748.jpg» (Lalupa, CC BY-SA 4.0).
+
+### Tabella: fonte o resto / modello prima / modello ora / scarto
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Domus Flavia | contorno OSM 1857984, centro 10,79; 41,17, asse 44,5° | 24 m troppo a ovest, asse 35,5° come il gruppo | centro sul contorno, asse 44,5° | il disegno è 90 x 177 m contro 100 x 152 del contorno (forma di prima) |
+| Domus Augustana e stadio | contorni OSM 1805347 e 1805355 | girati come il gruppo | asse 44,5°, stadio sul suo contorno spostato di 14 m a sud-est | lo spostamento tiene il palazzo staccato dalla Flavia |
+| Apollo Palatino | podio OSM, way 132881964 | 25 m a ovest-sud-ovest del podio | 29 m più a nord-nord-est, a circa 5 m dal podio | scalinata compresa nel disegno |
+| Domus Tiberiana | «about 100 by 150 metres»; contorno OSM 1860920 (asse 40,5°) | 100 x 60 m, 60 m più a sud-ovest, mezzo fuori dal colle | 100 x 150 m girato come il contorno, sostruzioni ad arcate dal piede del pendio, tre parti, cortile a pilastri, vasca dei pesci, balcone sul clivo, rampa di Adriano con ingresso ad arco, criptoportico | la parte verso il Foro sotto cui passava il clivo non è disegnata; ali, rampa (cinque rampe lette dalle aperture), balcone e criptoportico sono schema |
+| Clivo della Vittoria (via 39) | sentiero dei resti su OSM; «passes under the substructures» | scendeva sulla via Nova | dal quarto punto segue il sentiero dei resti, gira all'angolo nord, corre sotto il balcone; finisce all'angolo est del palazzo | dove andasse dopo, la fonte non lo dice |
+| Scalae Caci | porta di travertino in cima, svolta ad angolo retto | assenti | porta col tratto lastricato, due rampe con un pianerottolo fino al piede del clivo della Vittoria | tracciato, larghezza 3,5 m, gradini, forma della porta: schema |
+| Foro di Augusto, Marte Ultore | contorno OSM 13353050 | Marte Ultore 6,5 m di traverso | foro spostato di 6,8 m, portico simmetrico sul tempio, lato sud-est contro il foro di Nerva | — |
+| Foro di Cesare, Venere Genitrice | contorno OSM 1809171 | tempio 12,9 m verso la piazza | tempio 12,6 m più a nord-ovest, portico 2 m più lungo, foro 3 m a nord-est | il retro del tempio sporge 5 m dal muro di fondo (scelta: il foro di Traiano del modello non lascia altro posto) |
+| Foro di Nerva, Minerva | contorno OSM 1899639 | Minerva 7,2 m fuori | foro 3,3 m a nord-ovest, archi e capi delle vie 4 e 33 spostati con lui; Minerva a 1,6 m di traverso dal nucleo del podio | lungo l'asse il nucleo sta 5 m più in fondo (è solo il nucleo, senza pronao); il foro della Pace allungato di 3,3 m |
+| Rotonda («tempio di Romolo») | contorno OSM 1841089 | 6 m fuori | sul centro del contorno | — |
+| Regia | contorno OSM 1765429 | entrava 1,5 m nella piattaforma del Divo Giulio | 3,2 m a sud-est, ne resta fuori di 1,2 m | la pianta di Platner la mette qualche metro più indietro: vale il contorno |
+| Basilica Emilia | «about 90 metres long and 27 wide», «fifteen arches»; contorno 99,4 x 27 m | 80 x 34 m, nove arcate | 99,4 x 27 m, quindici arcate per lato, 6 m più a ovest; anche la rovina dopo il 410 | asse quello del Foro del modello (il contorno è girato di 12,5° in più: girandola entrerebbe nell'Argileto); altezza scelta |
+| Argileto (via 33) | — (voce Argiletum non letta) | curvava attorno alla basilica larga 49 m | passa fra la Curia e la testata della basilica, poi nel varco di 10 m verso il foro di Cesare, larga 6 m (campo nuovo `larga` in `VIE`) | larghezza: schema |
+| Comizio | marmo di Luni per 11 m, poi travertino, 20 cm più alto | terra | 11 m di marmo davanti alla Curia, poi travertino fino al lastricato della piazza | limiti laterali: schema; la differenza di 20 cm non è disegnata; vasca e pietra nera no |
+| Cavallo di Costantino (`equusconstantini`) | «may have stood on a low pedestal … near the eastern end of the forum» | assente | basamento basso di mattoni e travertino verso il capo est della piazza, statua di bronzo una volta e mezza il vero, dal 330 all'852 | posto, misure, materiale e anno: schema e scelte; certezza C |
+| Giunone Moneta (`iunomoneta`) | «may have occupied the site of the transepts» dell'Aracoeli | assente | tempio di 16 x 26 m sul margine sud della chiesa, dove il colle del modello è piano, su un basamento di tufo; «abbandonato» dal 392 | il transetto nel terreno del modello cade su un pendio di 28 m in 37; misure, ordine, verso: schema; certezza C |
+| Scale Gemonie e Gradus Monetae (`scalegemonie`) | «approximately with the present Via di S. Pietro in carcere»; Gradus «from the temple of Concord» | assenti | prima rampa sul tratto in salita della via di oggi (OSM, way 33734275 e 1236323214), seconda rampa fino al tempio sull'Arx | il prolungamento è una delle tre letture della fonte; larghezza 4 m e gradini: schema; certezza C |
+| Vie del Campo Marzio centrale | nessuna frase dà una via mancante | — | nessuna via nuova | restano scollegati terme di Agrippa, Saepta, Iseo, teatro di Pompeo, stadio |
+| Caracalla e Diocleziano, sala centrale | volta a crociera in tre campate; lunette sui lati lunghi (Piranesi) | tre timpani di tegole sopra la sala | tre volte trasversali e una volta lunga: da fuori tre lunette per lato (`crociere` in `corpoTerme`) | le crociere hanno il colmo più basso della volta lunga (le campate non sono quadrate): schema |
+| Caracalla, palestre | mosaico nella palestra (fotografie) | sabbia | pavimento chiaro col colore del marmo (`palPav`) | il disegno del mosaico non c'è |
+| Agrippa | costole lungo i meridiani della cupola; disposizione «uncertain» | un blocco di 90 x 110 m sotto un tetto unico | due corpi di altezza diversa (nord basso a tetto piano con un'ala a falde, sud più alto), otto costole di mattone sulla cupola | divisione dei corpi e numero delle costole: scelte, dette in scheda |

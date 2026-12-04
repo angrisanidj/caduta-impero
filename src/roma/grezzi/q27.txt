@@ -1,0 +1,14 @@
+Richiesta del 4 dicembre 2026 (giro 2, il centro dalle fonti: palazzi e accessi del Palatino). Overpass rispondeva 504: dati presi dall'interfaccia 0.6
+di OpenStreetMap, chiamata «map» con un riquadro (lon min, lat min, lon max, lat max):
+
+  https://api.openstreetmap.org/api/0.6/map.json?bbox=12.4835,41.8865,12.4900,41.8915    (Palatino, Velabro, casa delle Vestali)
+
+In osm-q27.json restano solo le misure usate (centri, lati, assi dei contorni in coordinate di scena: 1 unità = 10 m, origine al Foro, x verso est, z verso sud;
+asse = angolo del lato lungo da est verso nord, in gradi) e i punti dei sentieri antichi. Richiesta Overpass che si sarebbe usata:
+
+[out:json][timeout:120];
+(
+  nwr["historic"](41.8860,12.4825,41.8915,12.4905);
+  nwr["name"~"Tiberian|Scal|Caco|Rampa|Criptoportico|Clivus|Clivo|Apollo|Magna|Cibele|Vittoria|Flavia|Augustana|Severian|Stadio|Paedagogium|Vesta|Maria Antiqua",i](41.8860,12.4800,41.8960,12.4905);
+);
+out geom;

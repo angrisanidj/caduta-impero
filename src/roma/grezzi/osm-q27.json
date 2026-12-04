@@ -1,0 +1,19 @@
+{"fonte":"OpenStreetMap, interfaccia 0.6, 4 dicembre 2026 (q27.txt). Coordinate di scena (10 m), rettangolo minimo attorno al contorno.",
+ "contorni":{
+  "Domus Flavia (relazione 1857984)":{"x":10.79,"z":41.17,"lati_m":[100.1,152.5],"asse":44.5},
+  "Domus Augustana (relazione 1805347)":{"x":14.36,"z":49.29,"lati_m":[86.5,224.9],"asse":44},
+  "Stadio Palatino (relazione 1805355)":{"x":18.64,"z":55.51,"lati_m":[69.6,167.6],"asse":41.5},
+  "Tempio di Apollo Palatino (way 132881964)":{"x":3.2,"z":41.17,"lati_m":[17.7,38.4],"asse":48},
+  "Tempio di Magna Mater (relazione 1860921)":{"x":-2.67,"z":33.43},
+  "Domus Tiberiana (relazione 1860920)":{"x":7.31,"z":24.26,"lati_m":[120,220],"asse":40.5},
+  "Arcate severiane (relazione 1861910)":{"x":20.48,"z":68.07},
+  "Terme severiane (relazione 1805359)":{"x":20.75,"z":62.58},
+  "Criptoportico ipogeo centrale (relazione 1856081)":{"x":5.43,"z":27.26},
+  "Santa Maria Antiqua (way 13402532)":{"x":2.22,"z":17.59},
+  "Casa delle Vestali (relazione 1842058)":{"x":11.0,"z":12.46}
+ },
+ "sentieri":{
+  "Clivus Victoriae":[[-2.2,23.6],[-0.4,22.2],[0.9,21.1],[1.9,20.1],[2.8,19.2],[5.4,16.9],[5.6,16.6],[6.6,17.3],[8.1,17.7],[9.7,18.2],[10.7,18.6],[11.3,18.9],[12,19.5],[12.7,20.3],[13.5,21.4],[14.2,21.6],[14.9,22],[15.2,22.3],[16,22.7]],
+  "Criptoportico Neroniano":[[6.7,34.4],[8.3,32.5],[8.5,32.3],[13.9,25.9],[15.5,27.6]]
+ }
+}

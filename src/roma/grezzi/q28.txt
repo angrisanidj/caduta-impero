@@ -1,0 +1,7 @@
+Richiesta del 4 dicembre 2026 (giro 2, il centro dalle fonti: fori imperiali e Foro Romano). Overpass non risponde: dati presi dall'interfaccia 0.6
+di OpenStreetMap, chiamata «map» con un riquadro (lon min, lat min, lon max, lat max):
+
+  https://api.openstreetmap.org/api/0.6/map.json?bbox=12.4840,41.8915,12.4900,41.8960    (fori di Augusto, di Nerva, di Cesare, della Pace; Foro Romano)
+
+In osm-q28.json restano solo i rettangoli minimi attorno ai contorni usati (coordinate di scena, 1 unità = 10 m, origine al Foro, x verso est, z verso sud;
+a = angolo del primo lato, da est verso sud, in gradi; L lungo quel lato e W di traverso, in metri).

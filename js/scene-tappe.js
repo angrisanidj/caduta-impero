@@ -913,7 +913,7 @@ ANIMA[493]=function(){ avvia(teatro493.seq); };
    Che cosa fosse il bronzo Procopio non lo dice: statue, porte, arredi, tegole sono possibili, e le forme qui sono generiche; posto, numeri e colori sono uno schema.
    La regia va dal palazzo al Campidoglio (il mezzo tetto di Giove) e poi alla fila verso Porto. */
 var palazzo455=(function(){
-  var r5=RM.casuale(455), B=new RM.Costruttore(), cx=18.5, cz=35.5, i, x, z, VAND=C.grigio;
+  var r5=RM.casuale(455), B=new RM.Costruttore(), cx=20.18, cz=33.79, i, x, z, VAND=C.grigio;      // 4 dicembre 2026 (giro 2): spostata con la Domus Flavia rimessa sui resti, 30 m davanti alla sua fronte nord-est (prima 18,5; 35,5, che ora cadeva dentro il palazzo)
   for(i=0;i<10;i++){ x=cx-2.2+i*.75; z=cz+(i%2)*.5-(i>5?(i-5)*.5:0); carro(B,x,z,H(x,z),2.4+(r5()-.5)*.3,i%3===1?C.oro:P.bronzo); }      // i carri, in fila verso la discesa al Foro
   for(i=0;i<16;i++){ x=cx-2.6+r5()*5; z=cz-1.6+r5()*.9; B.scatola(.12+r5()*.12,.05+r5()*.12,.1+r5()*.14,x,H(x,z),z,r5()<.3?C.oro:P.bronzo,r5()*3); }      // il mucchio del bottino: pezzi di bronzo e d'oro, di forma generica
   vicine(B,'455',[cx,cz],function(){

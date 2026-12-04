@@ -291,8 +291,10 @@ function corpoTerme(B,o){
     [-1,1].forEach(function(s){ B.scatola(.2,hb*.7,nd,s*nw/2,0,z0+nd/2,I); }); }
   if(o.ingresso){ B.scatola(2.2,hb*1.7,.6,0,0,z0+.1,I).vano(0,0,z0-.21,-1,0,1,hb*1.15).falde(2.3,.5,.7,0,hb*1.7,z0+.1,P.coppi,0,I); }      // il portale al centro della facciata
   B.scatola(sw,sh,sd,0,0,zs,I);                                                                                                // la sala centrale, a tre crociere
-  for(i=-1;i<=1;i++) B.falde(sd+.12,.7,sw/3,i*sw/3,sh,zs,P.coppi,PI/2,I);
-  B.falde(sw+.05,.6,sd+.05,0,sh,zs,P.coppi,0,I);
+  if(o.crociere){ for(i=-1;i<=1;i++) B.volta(sd+.08,sw/6,i*sw/3,sh,zs,I,PI/2);                                                // giro 2 (4 dicembre 2026): Caracalla e Diocleziano, «an intersecting barrel vault» (Platner e Ashby); da fuori le tre crociere
+    B.volta(sw+.04,sd/2+.02,0,sh,zs,I); }                                                                                      // mostrano sui lati lunghi tre lunette a semicerchio (Piranesi, «Veduta degli avanzi superiori delle Terme di Diocleziano»), non tre timpani di coppi
+  else { for(i=-1;i<=1;i++) B.falde(sd+.12,.7,sw/3,i*sw/3,sh,zs,P.coppi,PI/2,I);
+    B.falde(sw+.05,.6,sd+.05,0,sh,zs,P.coppi,0,I); }
   B.aperture(-sw/2,zs+sd/2,sw/2,zs+sd/2,3,sh*.62,sh*.3,sw/3*.62).aperture(sw/2,zs-sd/2,-sw/2,zs-sd/2,3,sh*.62,sh*.3,sw/3*.62);      // i finestroni termali sopra i tetti vicini
   [-1,1].forEach(function(s){
     if(nw<sw) B.scatola((sw-nw)/2,hb,nd,s*(nw+sw)/4,0,z0+nd/2,I);                                                              // i vestiboli accanto alla natatio
@@ -301,7 +303,7 @@ function corpoTerme(B,o){
       var ns=Math.max(1,Math.round((zr-z0)/2.6)), ls=(zr-z0)/ns; for(i=0;i<ns;i++) B.falde(la+.06,.42+.12*(i%2),ls-.04,s*(xa+la/2),hb,z0+ls*(i+.5),P.coppi,0,I);
       B.aperture(Math.max(s*xa,s*xb),z0,Math.min(s*xa,s*xb),z0,Math.max(1,Math.round(la/.9)),hb*.25,hb*.45,.3); }
     if(pw){ var zp0=z0+.5, zp1=Math.min(zr,zp0+pd), zm=(zp0+zp1)/2, xo=s*W/2, xi=s*xp;                                     // la palestra: cortile scoperto con portico su tre lati
-      B.scatola(pw,.065,zp1-zp0,s*(W/2-pw/2),-.005,zm,P.sabbia).scatola(.25,hb*.85,zp1-zp0,xo-s*.12,0,zm,I);      // 4 dicembre 2026: la sabbia del cortile parte 5 cm sotto il muro (prima i due fondi alla stessa quota lampeggiavano)
+      B.scatola(pw,.065,zp1-zp0,s*(W/2-pw/2),-.005,zm,o.palPav||P.sabbia).scatola(.25,hb*.85,zp1-zp0,xo-s*.12,0,zm,I);      // 4 dicembre 2026: la sabbia del cortile parte 5 cm sotto il muro (prima i due fondi alla stessa quota lampeggiavano)
       B.aperture(xo,s>0?zp1-.3:zp0+.3,xo,s>0?zp0+.3:zp1-.3,Math.max(2,Math.round((zp1-zp0)/.9)),hb*.25,hb*.42,.32);      // finestre sul muro esterno, rivolte fuori
       B.colonne(xi+s*.25,zp0+.35,xo-s*.45,zp0+.35,Math.max(3,Math.round(pw/.45)),hb*.42,.05,.06).colonne(xi+s*.25,zp1-.35,xo-s*.45,zp1-.35,Math.max(3,Math.round(pw/.45)),hb*.42,.05,.06);
       B.colonne(xo-s*.45,zp0+.35,xo-s*.45,zp1-.35,Math.max(3,Math.round((zp1-zp0)/.45)),hb*.42,.05,.06);
@@ -351,7 +353,7 @@ function termeCaracalla(B){
   [.2,1.25].forEach(function(y){ B.aperture(ws/2,zf,-ws/2,zf,16,y,.75); });
   for(g=0;g<4;g++) B.scatola(ws*.86,.9-.22*g,.42,0,0,zf-.21-.42*g,P.travertino);                                  // lo stadio: le file di sedili verso il giardino
   [-1,1].forEach(function(k){ var cu=RM.ellisse(1.7,1.7,8,0,PI).map(function(q){ return [k*(ws*.43+q[1]*.8),zf-.84+q[0]*-.5]; }); B.striscia(cu,0,cu,.5,P.travertino,false); });
-  corpoTerme(B,{W:22,D:11.4,z0:-11,hb:2,sala:[5.8,2.4,4],nat:[5.4,3.2],pal:[4.4,4.8],frig:'scoperto',cald:{forma:'tondo',r:1.7,sporge:2.6,h:3.4},tep:{forma:'rett',w:1.9,d:1.5}});
+  corpoTerme(B,{W:22,D:11.4,z0:-11,hb:2,sala:[5.8,2.4,4],nat:[5.4,3.2],pal:[4.4,4.8],frig:'scoperto',crociere:true,palPav:P.marmo,cald:{forma:'tondo',r:1.7,sporge:2.6,h:3.4},tep:{forma:'rett',w:1.9,d:1.5}});
 }
 /* Diocleziano: recinto di 356 x 316 m, corpo centrale «280 by 160 metres» (Platner e Ashby), più grande rispetto al recinto che a Caracalla; sala centrale a tre crociere;
    natatio scoperta con il muro nord a nicchie; tepidarium tondo e caldarium rettangolare che sporge a sud-ovest; al centro del lato sud-ovest la grande esedra con le gradinate,
@@ -381,7 +383,7 @@ function termeDiocleziano(B){
     muroTerme(B,X,-Pd/2,X,-6,a,s); muroTerme(B,X,-2,X,Pd/2,a,s);
     esedraTerme(B,X,-4,1.4,2,k>0?-PI/2:PI/2,k>0?PI/2:PI*1.5,a+.3,P.mattone,false);                                 // un'esedra piccola sul fianco (schema)
     B.cilindro(1.15,1.9,k*(L/2-.6),0,Pd/2-.6,P.intonaco,null,16).cupola(1.15,k*(L/2-.6),1.9,Pd/2-.6,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud
-  corpoTerme(B,{W:28,D:16,z0:-13.4,hb:2.1,sala:[9,2.7,4.4],nat:[10,3.6],pal:[6,6.4],frig:'scoperto',cald:{forma:'rett',w:5.4,d:3.2,sporge:2.2,h:3.6},tep:{forma:'tondo',r:1.15}});
+  corpoTerme(B,{W:28,D:16,z0:-13.4,hb:2.1,sala:[9,2.7,4.4],nat:[10,3.6],pal:[6,6.4],frig:'scoperto',crociere:true,cald:{forma:'rett',w:5.4,d:3.2,sporge:2.2,h:3.6},tep:{forma:'tondo',r:1.15}});
 }
 /* opz (facoltativo): strette = navatelle larghe circa metà della navata, il rapporto delle basiliche a tre navate di Roma (senza opz restano larghe come prima);
    finestre = finestre per lato della navata; atrio:false = niente quadriportico */
@@ -1351,6 +1353,7 @@ var M=[
        Forme e misure restano schematiche; qualche edificio è accorciato di poco perché le vie vere gli passino accanto e non sopra. */
     var IMP=1.022;
     inForo(B,-1.2,1.6,0,function(B){ B.scatola(12.5,.1,5,0,0,0,P.selce); });                                                       // piazza del Foro
+    inForo(B,-1.2,1.6,0,function(B){ B.scatola(2,.06,1.1,-.42,0,-4.57,P.marmo).scatola(4.5,.08,1.47,-1.47,0,-3.285,P.travertino); });      // il Comizio (4 dicembre 2026, giro 2; Platner e Ashby, Comitium): «directly in front of the later steps of the curia is a pavement of blocks of Luna marble», e «Beyond this the pavement was of slabs of travertine … towards the Arch of Severus»; l'ultimo lastricato, di travertino, «begins at about 11 metres from the front of the curia» ed è «about 20 centimetres higher». Qui 11 m di marmo davanti alla Curia e poi travertino fino al lastricato della piazza; i limiti laterali sono schema; la vasca della fontana e la pietra nera non sono disegnate
     /* la basilica Giulia è un monumento a sé dal 26 novembre 2026 (id 'giulia', più sotto); l'Emilia è un edificio a sé: brucia nel 410 */
     /* la Curia è un edificio a sé (id 'curia', più sotto): fino al 630 aula del Senato, poi la chiesa di Sant'Adriano */
     /* i Rostri sono un monumento a sé dal 26 novembre 2026 (id 'rostri', più sotto) */
@@ -1442,17 +1445,27 @@ var M=[
     B.scatola(1.9,yc+1.5,1.8,4.9,0,-2.3,P.mattone).scatola(2,.12,1.9,4.9,yc+1.5,-2.3,P.coppi);                               // il corpo centrale
  }},
  /* i fori imperiali resi monumenti a sé il 26 novembre 2026: x, z sono il punto che il gruppo dava a inForo, ry quello dei fori imperiali (-0,35 + 1,022) */
- {id:'foroaugusto', nome:'Foro di Augusto e tempio di Marte Ultore', etichetta:'Foro di Augusto', x:11.2,z:-19.5, ry:.672, come:'fori', zone:[], fa:function(B){      // Marte Ultore contro il muro tagliafuoco verso la Suburra, le due esedre ai lati
-    portico(B,10.5,10.47,0,0,.485,1.2); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,10.5,5.5,0,0,P.tufo);      // 29 novembre 2026: il lato verso il foro di Nerva arriva al muro di quel foro (prima 11 m di prato in mezzo): il foro di Nerva «occupied the space between the forum Augustum on the north-west and the forum Pacis on the south-east … the walls of the fora already existing were extended so as to form a continuous enclosure» (Platner e Ashby, Forum Nervae)      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
+ /* 4 dicembre 2026 (giro 2, riserva 563): il foro di Augusto spostato di 6,8 m (x 11,2 → 11,454, z -19,5 → -18,859) perché Marte Ultore stia sul contorno dei resti su OpenStreetMap
+    (relazione 13353050, centro 13,25; -20,29; dati in src/roma/grezzi/q28.txt); il portico ora è simmetrico sull'asse del tempio, largo 94,8 m, e il lato sud-est arriva al muro
+    del foro di Nerva, spostato anch'esso sul suo contorno. */
+ {id:'foroaugusto', nome:'Foro di Augusto e tempio di Marte Ultore', etichetta:'Foro di Augusto', x:11.454,z:-18.859, ry:.672, come:'fori', zone:[], fa:function(B){      // Marte Ultore contro il muro tagliafuoco verso la Suburra, le due esedre ai lati
+    portico(B,10.5,9.48,0,0,0,1.2); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,9.48,5.5,0,0,P.tufo);      // 29 novembre 2026: il lato verso il foro di Nerva arriva al muro di quel foro (prima 11 m di prato in mezzo): il foro di Nerva «occupied the space between the forum Augustum on the north-west and the forum Pacis on the south-east … the walls of the fora already existing were extended so as to form a continuous enclosure» (Platner e Ashby, Forum Nervae)      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
     [-1,1].forEach(function(q){ var es=RM.ellisse(2,2,10,q>0?0:PI,q>0?PI:2*PI).map(function(p){ return [p[0]+1.6,p[1]+q*4.75]; }), ce=es.map(function(){ return [1.6,q*4.75]; });
       B.striscia(es,0,es,1.7,P.tufo,false).striscia(es,1.7,ce,2.1,P.coppi,false); });
  }},
- {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', x:10.7,z:-8.9, ry:.672, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
+ /* 4 dicembre 2026 (giro 2): il foro di Nerva spostato di 3,3 m verso nord-ovest (x 10,7 → 10,495, z -8,9 → -9,158), sull'asse del contorno dei resti (relazione 1899639); la
+    lunghezza resta quella della fonte, 120 m: il contorno di OpenStreetMap è lungo 172 m perché a sud-ovest arriva sopra la basilica Emilia. Con lui si spostano i due archi
+    (RM.strozzature) e i capi delle strade 4 e 33 (src/roma/genera.mjs). Minerva ora sta a 1,6 m di traverso dal nucleo del podio di OpenStreetMap; lungo l'asse il nucleo
+    sta 5 m più in fondo, perché è il solo nucleo, senza pronao. */
+ {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', x:10.495,z:-9.158, ry:.672, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
     foroNerva(B); B.tempio(      /* archi del lato sud-ovest a z ±1,15 (29 novembre 2026; prima ±0,7) */1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6,podio:.45});
     B.cilindro(.62,1.45,7.1,0,0,P.marmo,null,16).cupola(.64,7.1,1.45,0,P.coppi,.5);      // 29 novembre 2026: l'abside del tempio, che «projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae); raggio e altezza sono schema      // le porte (28 novembre 2026): il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva una, «east of the temple», l'arcus Aurae (Platner e Ashby, Forum Nervae). Il posto lungo il muro, la larghezza (6 e 5 m) e l'altezza (9,5 e 9 m) degli archi sono schema; le due strade arrivano nei fornici (src/roma/genera.mjs, RM.strozzature)                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
  }},
- {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:0,z:-13.2, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
-    portico(B,7,15,0,0,0,1.1); B.tempio(2.6,3.6,1.7,0,-5.2,0,{fronte:8});
+ /* 4 dicembre 2026 (giro 2, riserva 564): Venere Genitrice stava 12,9 m troppo verso la piazza rispetto al contorno dei resti (relazione 1809171, centro -3,79; -18,44). Ora il
+    tempio è 12,6 m più a nord-ovest e il portico si allunga di 2 m da quella parte, fino al foro di Traiano (il lato sud-est, verso la Curia, resta dov'era); tutto il foro
+    3 m verso nord-est. */
+ {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:.235,z:-13.387, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
+    portico(B,7,15.21,0,0,-.125,1.1); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8});      // il portico arriva al foro di Traiano e il retro del tempio sporge di 5 m dal muro di fondo (scelta: il foro di Traiano del modello non lascia altro posto)
  }},
  {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', x:-1.3,z:-27.8, ry:.672, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
     portico(B,11.5,9,0,0,0,1.3);
@@ -1466,7 +1479,7 @@ var M=[
     B.tempio(3.8,5.4,2.4,0,-16.4,PI,{fronte:8,lati:9,podio:.7});                              // tempio del Divo Traiano
  }},
  {id:'pace', nome:'Tempio della Pace', x:16.9,z:-2.6, ry:.672, come:'fori', zone:[], fa:function(B){      // una piazza a giardino di circa 110 x 105 m (Fogagnolo e Rossi 2010); con le aule di fondo il complesso arriva a 125 m
-    portico(B,11,10.81,0,0,-1.055,1.2,P.prato);      // 29 novembre 2026: il muro verso il foro di Nerva arriva a quello del foro (prima 5 m di prato in mezzo; Platner e Ashby, Forum Nervae, frase accanto al foro di Augusto)
+    portico(B,11,11.14,0,0,-1.22,1.2,P.prato);      // 4 dicembre 2026 (giro 2): 3,3 m più lungo verso il foro di Nerva, spostato di tanto verso nord-ovest      // 29 novembre 2026: il muro verso il foro di Nerva arriva a quello del foro (prima 5 m di prato in mezzo; Platner e Ashby, Forum Nervae, frase accanto al foro di Augusto)
     B.scatola(3.6,1.7,1.8,3.7,0,5.25,P.mattone).scatola(3.7,.12,1.9,3.7,1.7,5.25,P.coppi);                                         // le aule sul lato di fondo (sud-est); quella all'angolo sud è Santi Cosma e Damiano
     B.tempio(3.2,2.4,2.1,0,5.15,PI,{fronte:6,podio:.2});                                                                          // il tempio: un'aula dietro il portico, da cui sporge solo il pronao a sei colonne
     [-1,1].forEach(function(q){ for(var k=0;k<3;k++) B.scatola(.42,.14,6,q*(1.3+k*1.15),.1,-1.3,P.mattone).scatola(.3,.04,5.86,q*(1.3+k*1.15),.24,-1.3,P.acqua); });      // le sei lunghe vasche fra le aiuole
@@ -1571,7 +1584,10 @@ var M=[
     Platner e Ashby, Regia: dopo il restauro di Calvino (36 a.C.) un pentagono irregolare; la parte principale trapezia, lunga in media 22 m e larga 8, «of solid blocks of white
     marble», tre stanze; fra lei e la via Sacra un cortile lastricato di marmo con un'anticamera coperta a est, dove stava l'ingresso; tutta l'area larga da 12 a 27 m.
     Altezza: nessuna fonte letta; qui 7 m (scelta). Orientamento quello del Foro (-0,35). Il cortile è verso la via Sacra (a -z locale, verso nord). */
- {id:'regia', nome:'Regia', x:9.1,z:6.7, ry:-.35, come:'fori', zone:[], fa:function(B){
+ /* Giro 2 (4 dicembre 2026): il centro sta ora su quello del contorno della Regia di OpenStreetMap (relazione 1765429, x 9,38, z 6,86; src/roma/grezzi/osm-q28.json), 3,2 m più a
+    sud-est del punto di Wikidata. Prima l'angolo nord-ovest del cortile entrava di circa 1,5 m nella piattaforma del Divo Giulio; ora ne resta fuori di 1,2 m. Nella pianta di Platner
+    la Regia sta ancora qualche metro più indietro: il contorno dei resti vale più del disegno ricalcato. La casa del VII-VIII secolo e il piano fermo qui accanto si spostano con lei. */
+ {id:'regia', nome:'Regia', x:9.38,z:6.86, ry:-.35, come:'fori', zone:[], fa:function(B){
     B.scatola(2.2,.7,.8,0,0,.5,P.marmo).falde(2.2,.25,.86,0,.7,.5,P.coppi,0,P.marmo);                                        // la parte principale, di marmo bianco
     B.vano(0,0,.09,1,0,.22,.4,true);                                                                                        // la porta, verso il cortile
     B.scatola(2.2,.05,1.2,0,0,-.5,P.marmo);                                                                                    // il cortile lastricato
@@ -1581,7 +1597,7 @@ var M=[
  }},
  /* La casa privata nella Regia, «in the seventh or eighth century» (Platner e Ashby, Regia): verso la via Sacra due gradini rozzi di marmo e travertino e sopra una fila di
     colonne di cipollino prese da un edificio antico. Nel modello dal 700 (la data esatta non c'è); il numero delle colonne e l'altezza sono una scelta. */
- {id:'regiacasa', x:9.1,z:6.7, ry:-.35, come:'fori', zone:[], fa:function(B){
+ {id:'regiacasa', x:9.38,z:6.86, ry:-.35, come:'fori', zone:[], fa:function(B){
     var CIP=RM.col(0xc6ccb8);                                                                                                  // cipollino: marmo bianco verdastro
     B.scatola(2.1,.04,.22,0,0,-1.2,P.travertino).scatola(2.1,.04,.14,0,.04,-1.16,P.marmo);                                     // i due gradini
     B.colonne(-.95,-1.16,.95,-1.16,6,.42,.028,.08,CIP).scatola(2.05,.06,.1,0,.5,-1.16,P.tronco);                               // le colonne e una trave sopra (la trave è una scelta)
@@ -1670,18 +1686,23 @@ var M=[
     var p=LF(10.78,12.35), q=LF(7.4,9);                                                                                            // la casa delle Vestali: il centro del cortile su OpenStreetMap (relazione 13402580; prima 11,2, 13,1, dal gruppo dei Fori)
     B.dentro(p[0]-q[0],0,p[1]-q[1],0,function(B){ portico(B,6.8,3,0,0,0,1); B.scatola(6.8,1.1,.5,0,1.15,-1.5,P.mattone).scatola(.5,1.1,3,-3.4,1.15,0,P.mattone).scatola(.5,1.1,3,3.4,1.15,0,P.mattone); });      // il lungo cortile porticato, a due piani
  }},
- {id:'emilia', nome:'Basilica Emilia', x:7.2,z:-1, ry:-.35, come:'fori', fa:function(B){ basilica(B,8,3.4,1.8,0,0); }},
+ /* 4 dicembre 2026 (giro 2, riserva 322): la basilica Emilia alla misura dei resti. Platner e Ashby, Basilica Aemilia (letta il 4 dicembre): «The main hall was about 90 metres long
+    and 27 wide»; fuori dal muro sud-ovest della navata una fila di botteghe (tabernae) e la facciata, il cui arcone «had fifteen arches». Il contorno su OpenStreetMap
+    (relazione 1766532) è lungo 99,4 m e largo 27: qui 99,4 x 27 m con quindici arcate per lato (prima 80 x 34 m, nove arcate), centro 6 m più a ovest (x 7,2 → 6,62,
+    z -1 → -1,35) perché fra il fianco della Curia e la testata resti l'Argileto, largo 8 m; l'asse resta quello del Foro del modello (il contorno è girato di 12,5 gradi in più:
+    girandola, la testata entrerebbe nella via). Botteghe e facciata stanno dentro questa misura (schema). */
+ {id:'emilia', nome:'Basilica Emilia', x:6.62,z:-1.35, ry:-.35, come:'fori', fa:function(B){ arcato(B,9.94,1.8,2.7,0,0,0,P.travertino,2,15); B.scatola(9.94*.92,1.8*.4,2.7*.46,0,1.8,0,P.marmo).falde(9.94*.92,1.8*.24,2.7*.5,0,1.8*1.4,0,P.coppi); }},
  /* La Basilica Emilia dopo l'incendio, probabilmente del 410 (scheda): il tetto è crollato e non viene rifatto; sul pavimento restano le monete. Qui il pavimento di marmo, i pilastri
     delle arcate rotti ad altezze diverse, i monconi delle colonne della navata, qualche fusto caduto e le travi bruciate. Altezze e numero dei pezzi sono indicativi; il portico di
     facciata che alcuni studiosi vogliono rifatto nel V secolo non si disegna (è discusso). Prima del 23 novembre 2026 era il blocco intero annerito dallo shader («va resa meglio»). */
- {id:'emiliarovina', nome:'Basilica Emilia', x:7.2,z:-1, ry:-.35, come:'fori', note:{chiuso:'in rovina dopo l’incendio'}, fa:function(B){
+ {id:'emiliarovina', nome:'Basilica Emilia', x:6.62,z:-1.35, ry:-.35, come:'fori', note:{chiuso:'in rovina dopo l’incendio'}, fa:function(B){      // 4 dicembre 2026 (giro 2): alla misura nuova della basilica, 99,4 x 27 m
     var r=RM.casuale(410), i, h, x, TR=P.travertino, CARB=RM.col(0x3a3129);
-    B.scatola(8,.08,3.4,0,0,0,P.marmo);                                                                                      // il pavimento
-    for(i=0;i<8;i++){ x=-3.5+i; h=.45+1.25*r(); if(r()>.15) B.scatola(.42,h,.34,x,0,1.55,TR); h=.6+1.1*r(); if(r()>.1) B.scatola(.42,h,.34,x,0,-1.55,TR); }      // pilastri delle arcate, verso il Foro e dietro
-    [-1,1].forEach(function(k){ B.scatola(.3,.9+.8*r(),3.4,k*3.85,0,0,TR); });                                               // i lati corti
-    for(i=0;i<12;i++){ x=-3.3+i*.6; [-.75,.75].forEach(function(z){ if(r()<.75) B.cilindro(.07,.15+.9*r(),x,.08,z,P.marmo,.065,8); }); }      // i monconi delle colonne della navata
-    for(i=0;i<5;i++) B.scatola(.85,.12,.12,-3+6*r(),.08,-1+2*r(),P.marmo,r()*3.14);                                            // fusti caduti
-    for(i=0;i<6;i++) B.scatola(1.4,.1,.1,-3+6*r(),.1,-1.2+2.4*r(),CARB,r()*3.14);                                               // travi del tetto bruciate
+    B.scatola(9.94,.08,2.7,0,0,0,P.marmo);                                                                                   // il pavimento
+    for(i=0;i<15;i++){ x=-4.64+i*.663; h=.45+1.25*r(); if(r()>.15) B.scatola(.36,h,.3,x,0,1.2,TR); h=.6+1.1*r(); if(r()>.1) B.scatola(.36,h,.3,x,0,-1.2,TR); }      // pilastri delle arcate, verso il Foro e dietro
+    [-1,1].forEach(function(k){ B.scatola(.3,.9+.8*r(),2.7,k*4.82,0,0,TR); });                                               // i lati corti
+    for(i=0;i<14;i++){ x=-4.2+i*.646; [-.55,.55].forEach(function(z){ if(r()<.75) B.cilindro(.07,.15+.9*r(),x,.08,z,P.marmo,.065,8); }); }      // i monconi delle colonne della navata
+    for(i=0;i<5;i++) B.scatola(.85,.12,.12,-3.8+7.6*r(),.08,-.8+1.6*r(),P.marmo,r()*3.14);                                     // fusti caduti
+    for(i=0;i<6;i++) B.scatola(1.4,.1,.1,-3.6+7.2*r(),.1,-.9+1.8*r(),CARB,r()*3.14);                                            // travi del tetto bruciate
  }},
  {id:'giove', nome:'Tempio di Giove Capitolino', x:-29,z:0, ry:.5, zone:[[0,0,7.5]], fa:function(B){      // basamento di circa 54 x 62 m, la misura più citata (le stime pubblicate vanno da 50 a 74 m di lato: pianta discussa)
     B.scatola(5.4,.2,6.2,0,0,0,P.tufo).dentro(0,.2,0,0,function(B){ B.tempio(4.5,5.3,2.8,0,0,0,{fronte:6,lati:7,tetto:P.oro,podio:.3,r:.17}); });      // podio alto in tutto 5 m: «Its height was apparently from 4 to 5 metres» (Platner e Ashby, Aedes Iovis Capitolini)
@@ -1695,7 +1716,13 @@ var M=[
  /* Palazzi del Palatino resi monumenti a sé il 27 novembre 2026 (l'utente: «Almeno di questi devono esserci tutti»). x, z: il centro di ogni pezzo nelle coordinate del gruppo 'palatino'
     (x 13, z 47, ry -0,62), portato nella città; dentro, lo stesso disegno di prima spostato di quel centro e alzato di 1,1 come nel gruppo. Fonti in coda a src/testi/topografia-fonti.md,
     «Mancanti aggiunti, secondo gruppo». */
- {id:'domusflavia', nome:'Domus Flavia', etichetta:'Domus Flavia', x:8.755,z:40.898, ry:-.62, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Domus Augustiana: «almost entirely» di Rabirio, finita nel 92; peristilio, Aula Regia, basilica, larario, triclinio
+ /* 4 dicembre 2026 (giro 2, il centro dalle fonti; riserva 565): Domus Flavia, Domus Augustana con lo stadio e tempio di Apollo rimessi sui contorni dei resti di OpenStreetMap
+    (interfaccia 0.6, relazioni 1857984 Domus Flavia, 1805347 Domus Augustana, 1805355 Stadio Palatino, way 132881964 Tempio di Apollo). Prima stavano tutti girati come il gruppo
+    (35,5 gradi) e la Flavia 24 m troppo a ovest; ora asse a 44,5 gradi (quello del contorno della Flavia, -0,777), centro del disegno della Flavia sul centro del contorno
+    (10,79; 41,17), lo stadio sul suo contorno spostato di 14 m verso sud-est perché il palazzo della Augustana non entri nella Flavia e ne resti staccato di qualche metro (nel modello la Flavia è larga 90 m e lunga
+    177 contro 100 x 152 del contorno), Apollo 5,5 m a nord-ovest del suo podio per lo stesso motivo. Forme di prima. Spostati con loro: il piano fermo 'augustana' di
+    FERMI_MONDO (il piede delle arcate di Severo), la scena del 455 (palazzo455 in js/scene-tappe.js). Frasi e tabella in src/testi/topografia-fonti.md, «Giro 2, il centro dalle fonti». */
+ {id:'domusflavia', nome:'Domus Flavia', etichetta:'Domus Flavia', x:11.176,z:40.778, ry:-.777, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Domus Augustiana: «almost entirely» di Rabirio, finita nel 92; peristilio, Aula Regia, basilica, larario, triclinio
     /* 28 novembre 2026, sulla voce Domus Augustiana di Platner e Ashby riletta (src/testi/topografia-fonti.md, «Il palazzo del Palatino e la sua rovina»): «in the centre was a large
        shallow open water basin» (prima il cortile era un prato; forma e misura della vasca sono schema: la fonte dice che il labirinto ottagonale è ricostruito «from rather insufficient
        indications»); l'Aula Regia «almost square in plan, had a span of about 100 feet» (prima larga 46 m, ora 31); il larario «a good deal smaller»; la facciata a colonne
@@ -1728,7 +1755,7 @@ var M=[
       alla quota del palazzo, retta da quattro ordini di arcate sui lati verso il Circo e verso il Settizodio (verso il Circo in due gradoni), con sopra i corpi delle terme;
       pianta, misure (74 x 166 m) e numero degli ordini sono schema («of the superstructure … but little is left»). Nel terremoto dell'847 regge: CROLLI, più sotto. La zona (rettangolo) tiene lontane le case dal
       pendio dove ora stanno le arcate, senza toccare il terreno (PENDIO). */
- {id:'domusaugustana', nome:'Domus Augustana e stadio palatino', etichetta:'Domus Augustana', x:17.883,z:50.486, ry:-.62, come:'palatino', zone:[[11.5,6.3,[4,8.6],.3]], fa:function(B){      // Platner e Ashby, Domus Augustiana: il palazzo privato e l'«hippodromus Palatii», riparato da Teodorico e Atalarico (bolli dei mattoni)
+ {id:'domusaugustana', nome:'Domus Augustana e stadio palatino', etichetta:'Domus Augustana', x:17.945,z:52.866, ry:-.777, come:'palatino', zone:[[11.5,6.3,[4,8.6],.3]], fa:function(B){      // Platner e Ashby, Domus Augustiana: il palazzo privato e l'«hippodromus Palatii», riparato da Teodorico e Atalarico (bolli dei mattoni)
     B.dentro(-6,1.1,0,0,function(B){
       function mezzoDisco(cx,y,cz,r,verso,col){ for(var k=0;k<8;k++){ var a0=PI*k/8, a1=PI*(k+1)/8; B.tri([cx,y,cz],[cx+r*Math.cos(a1),y,cz+verso*r*Math.sin(a1)],[cx+r*Math.cos(a0),y,cz+verso*r*Math.sin(a0)],col); } }      // verso: +1 la pancia verso +z, -1 verso -z
       /* Domus Augustana: ali di stanze attorno al cortile col colonnato */
@@ -1762,7 +1789,7 @@ var M=[
       B.scatola(2.2,1.2,2.6,18.2,0,10.6,P.mattone).falde(2.2,.4,2.6,18.2,1.2,10.6,P.coppi,PI/2,P.intonaco);
     });
  }},
- {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:1.665,z:43.085, ry:-.838, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata. 4 dicembre 2026, verifica dei templi: asse girato di 12,5 gradi su quello del podio su OpenStreetMap (way 132881964, fronte a sud-ovest come in Platner, «facing south-west»); il posto vero sta 25 m più a est-nord-est, dove nel modello c'è il peristilio della Domus Flavia, che a sua volta sta circa 24 m troppo a ovest (riserva)
+ {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:3.08,z:40.53, ry:-.838, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata. 4 dicembre 2026, verifica dei templi: asse girato di 12,5 gradi su quello del podio su OpenStreetMap (way 132881964, fronte a sud-ovest come in Platner, «facing south-west»); il posto vero sta 25 m più a est-nord-est, dove nel modello c'era il peristilio della Domus Flavia, che a sua volta stava circa 24 m troppo a ovest; giro 2 (4 dicembre 2026): Flavia rimessa sui resti e tempio 29 m più a nord-nord-est, sul podio di OpenStreetMap (il centro del disegno, scalinata compresa, ne sta a circa 5 m)
     B.dentro(0,1.1,0,0,function(B){ B.tempio(2.4,3.6,1.8,0,0,0,{fronte:6}); });
  }},
  /* Settizodio (203): facciata scenografica a tre ordini di colonne libere, con tre grandi nicchie, verso chi arriva dalla via Appia. Demolito nel 1588-89; forma dai disegni del Cinquecento.
@@ -1783,25 +1810,59 @@ var M=[
  /* 4 dicembre 2026, verifica dei templi: posto e asse dal contorno dei resti su OpenStreetMap («Tempio di Magna Mater», relazione 1860921: centro x -2,67, z 33,43, 31,3 x 17,7 m,
     asse lungo verso sud-sud-ovest); prima stava 44 m più a sud-est, sul pianoro, girato di 83 gradi. Il verso della fronte (verso sud-sud-ovest) è una scelta: la fonte letta non lo dice.
     Lì il terreno del modello scende fino a 17 m sotto il piano del palazzo: il tempio poggia su una sostruzione di tufo (schema, detto nella scheda). */
- {id:'magnamater', nome:'Tempio della Magna Mater', etichetta:'Magna Mater', x:-2.67,z:33.43, ey:3.6, ry:-.4, come:'palatino', zone:[[0,.3,[1.3,2.4],.3]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
+ /* 4 dicembre 2026 (giro 2): le Scalae Caci (Platner e Ashby, Scalae Caci: «an ancient stairway on the south side of the Palatine», forse «a short cut to the bottom of the clivus
+    Victoriae»; «At the top the travertine foundations of a gate of the imperial period are in situ, together with a small piece of road pavement; a little lower down they turned at
+    right angles and ran to the south-west corner of the hill»). Qui la porta di travertino col tratto lastricato accanto al tempio, una prima rampa verso ovest, la svolta e la
+    seconda rampa fino al piede del clivo della Vittoria. Tracciato, larghezza (3,5 m), gradini e forma della porta sono schema, detto nella scheda; i gradini seguono il terreno
+    del modello. La porta Romanula non è disegnata (la fonte dice solo «probably»). */
+ {id:'magnamater', nome:'Tempio della Magna Mater', etichetta:'Magna Mater', x:-2.67,z:33.43, ey:3.6, ry:-.4, come:'palatino', zone:[[0,.3,[1.3,2.4],.3],[-1.93,3.6,[1.3,.45],.2],[-4.2,1.85,[.55,2.1],.2]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
     B.scatola(2.24,1.9,4.56,0,-1.905,.575,P.tufo);                                                                                // la sostruzione sotto podio e scalinata, fino al terreno del modello
     B.tempio(1.71,3.32,1.3,0,0,0,{fronte:6,podio:.5});
     for(var g=0;g<4;g++) B.scatola(2.2,.5*(4-g)/4.3,.22,0,0,1.66+.25+.11+g*.22,P.travertino);                                 // la scalinata larga quanto la fronte
+    B.dentro(0,0,0,.4,function(B){                                                                                             // le Scalae Caci (4 dicembre 2026): in coordinate del mondo attorno al tempio (x -2,67, z 33,43; quote sopra 7,1)
+      function rampa(x0,z0,x1,z1,H,n){ var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), ry=Math.atan2(dx,dz), i, t, y, k;            // H: il terreno del modello (misurato) a 0, 1/4, 1/2, 3/4 e 1 della rampa
+        for(i=0;i<n;i++){ t=(i+.5)/n; k=Math.min(3,Math.floor(t*4)); y=H[k]+(H[k+1]-H[k])*(t*4-k)-7.1+.12; B.scatola(.35,.65,L/n*1.04,x0+dx*t+2.67,y-.65,z0+dz*t-33.43,P.travertino,ry); } }
+      rampa(-4.75,36.37,-6.95,35.6,[6.75,6.2,5.55,4.85,4.2],12);                                                               // dalla porta in cima giù verso ovest
+      rampa(-7.05,35.4,-7.55,31.6,[3.95,3.3,2.95,2.75,2.5],14);                                                                // poi ad angolo verso il piede del clivo della Vittoria
+      B.scatola(.5,.3,.45,-6.95+2.67,4.2-7.1-.16,35.55-33.43,P.travertino);                                                   // il pianerottolo della svolta
+      var gx=-4.45+2.67, gz=36.45-33.43, gy=6.98-7.1, px=.33, pz=-.944;                                                        // la porta in cima, di travertino, col tratto di strada lastricata
+      [-1,1].forEach(function(s){ B.scatola(.12,.5,.2,gx+s*px*.26,gy,gz+s*pz*.26,P.travertino,Math.atan2(px,pz)); });
+      B.scatola(.2,.09,.64,gx,gy+.5,gz,P.travertino,Math.atan2(px,pz)).scatola(.4,.06,.5,gx+.3,gy-.02,gz+.1,P.selce,Math.atan2(px,pz));
+    });
  }},
  /* La Domus Tiberiana, il palazzo sulla metà nord-ovest del Palatino (Platner e Ashby, Domus Tiberiana): rifatto da Domiziano; «the whole rectangle (about 100 by 150 metres) seems
     to have had a large courtyard with pillars in the centre», e gran parte poggia su sostruzioni ad arcate; verso il Foro, sopra il clivo della Vittoria, un balcone a due ordini
     e uno a un ordine tutt'attorno. Qui: un rettangolo di 100 x 60 m (scelta: il pianoro del modello è più piccolo del vero), le sostruzioni ad arcate dal piede del pendio fino al
     piano del colle, sopra le ali a due piani attorno al cortile con i pilastri. Posto: Wikidata (Q1238767: x 7,5, z 25,6) cade sul pendio; il centro è a x 2, z 28,5, sul ciglio
     nord-ovest, girato come il palazzo (-0,62). Forme e altezze sono uno schema. La parte su cui fu costruita Santa Maria Antiqua, ai piedi del colle, non è disegnata. */
- {id:'tiberiana', nome:'Domus Tiberiana', etichetta:'Domus Tiberiana', x:2,z:28.5, ry:-.62, come:'palatino', zone:[[0,0,[5.3,3.3],.3]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
-    var Y0=RM.hGrezza(13,47)-.1, T=7.22-Y0, yb=.6-Y0, l;                                                                     // Y0: il piano del gruppo palatino; T: il piano del colle (7,2 nel modello); yb: sotto il piede del pendio verso il Foro
-    arcato(B,10,T-yb,6,0,yb,0,P.mattone,4,18);                                                                                // le sostruzioni, con le arcate verso il Foro
-    for(l=0;l<4;l++){ var yy=yb+(T-yb)*(l+.14)/4, hh=(T-yb)/4*.6; B.aperture(-5,-3,-5,3,10,yy,hh).aperture(5,3,5,-3,10,yy,hh); }      // e sui lati corti
-    B.scatola(10.1,.125,6.1,0,T-.12,0,P.travertino);                                                                           // il piano, con la cornice (4 dicembre 2026: 5 cm sopra il piano delle sostruzioni, che lampeggiava con lei)
-    portico(B,5,2.6,0,T,.1,.9);                                                                                                // il cortile coi pilastri
-    [-1,1].forEach(function(q){ B.scatola(10,1.5,1.4,0,T,q*2.3,P.intonaco).falde(10,.42,1.5,0,T+1.5,q*2.3,P.coppi,0,P.intonaco);      // le ali lunghe
-      B.aperture(q<0?4.8:-4.8,q*3,q<0?-4.8:4.8,q*3,16,T+.25,.45,.22,true).aperture(q<0?4.8:-4.8,q*3,q<0?-4.8:4.8,q*3,16,T+.95,.38,.2,true);
-      B.scatola(2.4,1.5,3.2,q*3.8,T,0,P.intonaco).falde(3.2,.42,2.5,q*3.8,T+1.5,0,P.coppi,PI/2,P.intonaco); });                // le ali corte
+ /* 4 dicembre 2026 (giro 2, il centro dalle fonti). Il contorno della Domus Tiberiana su OpenStreetMap (relazione 1860920: centro 7,31; 24,26, 120 x 220 m, asse a 40,5 gradi)
+    comprende anche la parte bassa verso il Foro; la fonte dà «the whole rectangle (about 100 by 150 metres)». Qui il rettangolo di 100 x 150 m, girato come il contorno, con il
+    lato sud-ovest 6 m dentro il lato sud-ovest del contorno (perché resti staccato dalla Magna Mater) e il lato nord-est a pochi metri dal clivo della Vittoria, che nel modello
+    gli corre accanto: la parte del palazzo verso il Foro, sotto cui il clivo passava, non è disegnata (prima: 100 x 60 m a x 2, z 28,5, 60 m più a sud-ovest, mezzo fuori dal colle). Il colle del modello lì scende fino al Foro (rilievo 1,8 volte): le sostruzioni arrivano dal piede del pendio, come dice la fonte
+    («A great deal of it … rests upon arched substructions»). Sul colle i «three approximately similar parts» con il grande cortile a pilastri in mezzo; la vasca dei pesci («open fish
+    pond», lato sud-ovest). Sul lato nord-est il balcone a due ordini «above the clivus Victoriae»; sulla stessa facciata, in basso verso Santa Maria Antiqua, la rampa di Adriano
+    («the majestic ramp by which one still ascends to the Palatine», che univa il palazzo all'Atrium Vestae): qui un ingresso ad arco e cinque rampe a zig-zag lette dalle file di
+    aperture che salgono. Sul lato sud-est il criptoportico (OpenStreetMap, «Criptoportico Neroniano», circa 10 m fuori dal lato), coperto, con le bocche di luce; il ramo verso la
+    Domus Augustana non è disegnato. Misure delle ali, rampe, balcone e criptoportico sono schema, detto nella scheda. */
+ {id:'tiberiana', nome:'Domus Tiberiana', etichetta:'Domus Tiberiana', x:5.19,z:26.744, ry:-.707, come:'palatino', zone:[[.55,0,[5.85,7.8],.3]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
+    var Y0=RM.hGrezza(13,47)-.1, T=7.22-Y0, yb=.6-Y0, l, k, i;                                                                // Y0: il piano del gruppo palatino; T: il piano del colle (7,2 nel modello); yb: sotto il piede del pendio verso il Foro
+    B.scatola(10,T-yb,15,0,yb,0,P.mattone);                                                                                   // le sostruzioni: x verso sud-est, z verso sud-ovest; il lato nord-est (z -7,5) guarda il Foro
+    for(l=0;l<4;l++){ var yy=yb+(T-yb)*(l+.14)/4, hh=(T-yb)/4*.6; B.aperture(-5,-7.5,-5,7.5,14,yy,hh); }                       // le arcate sul lato nord-ovest, verso il Velabro (in basso dentro il pendio)
+    for(l=0;l<3;l++) B.aperture(5,-7.5,0,-7.5,6,2.9-Y0+l*1.25,.75);                                                           // lato nord-est, metà verso est: tre ordini di arcate sopra il pendio
+    B.vano(-4.35,yb+.45,-7.58,-1,0,.9,1.35);                                                                                   // l'ingresso della rampa, verso Santa Maria Antiqua e il Foro
+    for(k=0;k<5;k++){ var y0=yb+.75+k*1.12; for(i=0;i<7;i++){ var t=(i+.5)/7, xx=k%2?-.6-3.7*t:-4.3+3.7*t; B.vano(xx,y0+1.12*t,-7.58,-1,0,.32,.42); } }      // le cinque rampe a zig-zag, lette dalle aperture che salgono (schema)
+    B.scatola(10,.8,.5,0,T-.95,-7.75,P.mattone);                                                                               // il balcone a due ordini sopra il clivo della Vittoria
+    B.aperture(5,-8.01,-5,-8.01,18,T-.9,.3).aperture(5,-8.01,-5,-8.01,18,T-.5,.28);
+    B.scatola(10.1,.125,15.1,0,T-.12,0,P.travertino);                                                                         // il piano, con la cornice
+    [-1,1].forEach(function(q){ B.scatola(1.4,1.5,15,q*4.3,T,0,P.intonaco).falde(15,.42,1.5,q*4.3,T+1.5,0,P.coppi,PI/2,P.intonaco);      // le ali lunghe, a due piani
+      B.aperture(q*5.01,q<0?-7.4:7.4,q*5.01,q<0?7.4:-7.4,24,T+.25,.45,.22,true).aperture(q*5.01,q<0?-7.4:7.4,q*5.01,q<0?7.4:-7.4,24,T+.95,.38,.2,true);
+      B.scatola(7.2,1.5,1.4,0,T,q*6.8,P.intonaco).falde(7.2,.42,1.5,0,T+1.5,q*6.8,P.coppi,0,P.intonaco);                         // le ali di testa
+      B.scatola(7.2,1.2,1,0,T,q*2.5,P.intonaco).falde(7.2,.32,1.1,0,T+1.2,q*2.5,P.coppi,0,P.intonaco); });                       // le due ali che dividono il palazzo in tre parti
+    portico(B,7.2,3.8,0,T,0,.9);                                                                                              // in mezzo il grande cortile coi pilastri
+    B.scatola(7.2,.06,3,0,T,-4.55,P.selce).scatola(7.2,.06,3,0,T,4.55,P.selce);                                                // le altre due parti, lastricate
+    B.scatola(3.2,.045,1.5,0,T+.02,4.55,P.travertino).scatola(3,.045,1.3,0,T+.04,4.55,P.acqua);                                // la vasca dei pesci, sul lato sud-ovest
+    B.scatola(.5,.55,11.4,6.07,T-.25,-1.4,P.mattone);                                                                          // il criptoportico, 10 m fuori dal lato sud-est (OpenStreetMap), mezzo interrato
+    B.aperture(6.32,4.2,6.32,-7,16,T+.08,.14,.16,true);                                                                        // le bocche di luce
  }},
  {id:'pantheon', nome:'Pantheon', x:-70,z:-68, ry:PI, zone:[[0,0,7],[0,7,6],[0,11.5,5],[0,-3.7,3.5],[0,11.1,[3.4,6.6],.5]], et:1, fa:function(B){      // l'ultima zona è la piazza porticata (pantheonpiazza), fino al lato nord, aperto
     /* La rotonda: tamburo di 56 m di diametro (43,2 dentro e muri di 6,2: Platner), alto circa 31, diviso in tre fasce da cornici; sopra, sette gradoni, il primo
@@ -2226,7 +2287,7 @@ var M=[
     for(k=0;k<22;k++) B.scatola(.12,.3,.06,1.145*Math.cos(k*.2856),1.75,1.145*Math.sin(k*.2856),P.ombra,-k*.2856+PI/2);
  }},
  {id:'cosma', nome:'Santi Cosma e Damiano', x:16.5,z:4, ry:-.35, come:'fori', fa:function(B){
-    B.scatola(2.2,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.4,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,0,0,2.6,P.mattone,null,16).cupola(.9,0,1.4,2.6,P.bronzo,.6);
+    B.scatola(2.2,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.4,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,.4,0,3.06,P.mattone,null,16).cupola(.9,.4,1.4,3.06,P.bronzo,.6);      // 4 dicembre 2026 (giro 2, riserva 567): la rotonda («tempio di Romolo») 6 m più in là, sul centro del contorno su OpenStreetMap (relazione 1841089, src/roma/grezzi/osm-q28.json)
  }},
  {id:'foca', nome:'Colonna dell\'imperatore Foca', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){
     B.scatola(1.1,.22,1.1,0,0,0,P.mattone).scatola(.7,.28,.7,0,.22,0,P.marmo).cilindro(.07,1.36,0,.5,0,P.marmo,.065,10).scatola(.2,.1,.2,0,1.86,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high», con «the statue of Phocas in gilt bronze» (Platner e Ashby, Columna Phocae)
@@ -2648,8 +2709,17 @@ var M=[
  /* Terme di Agrippa (25-19 a.C.): orientate nord-sud sull'asse del Pantheon, circa 100-120 m da nord a sud e 80-100 da est a ovest; appena a nord del centro una sala rotonda di circa 25 m,
     di un rifacimento non anteriore ad Alessandro Severo, l'«arco della Ciambella» (Platner e Ashby, Thermae Agrippae). Centro: OpenStreetMap, relazione 6596512. Altezze indicative. */
  {id:'termeagrippa', nome:'Terme di Agrippa', x:-68.78,z:-49.23, ry:0, zone:[[0,-2.5,5],[0,2.5,5]], fa:function(B){
-    B.scatola(9,1.3,11,0,0,0,P.intonaco).falde(11,.4,9.2,0,1.3,0,P.coppi,PI/2,P.intonaco);
+    /* Giro 2 (4 dicembre 2026): prima un solo blocco di 90 x 110 m sotto un unico tetto a due falde. Ora due corpi di altezza diversa (schema: la fonte dice che la disposizione delle
+       sale «is uncertain»): a nord, attorno alla rotonda, sale basse col tetto piano e un'ala a falde a est; a sud un corpo più alto. Sulla cupola della rotonda le costolature lungo i
+       meridiani: «the earliest known example of meridian ribs in its dome» (Platner e Ashby, Thermae Agrippae); numero e sporgenza delle costole: schema. */
+    B.scatola(9,1.3,6.1,0,0,-2.45,P.intonaco).falde(6.1,.35,3,3,1.3,-2.45,P.coppi,PI/2,P.intonaco);
+    B.scatola(9,1.8,5.1,0,0,2.95,P.intonaco).falde(5.2,.4,9.2,0,1.8,2.95,P.coppi,PI/2,P.intonaco);
     B.cilindro(1.25,1.9,0,0,-1,P.mattone,null,24).cupola(1.25,0,1.9,-1,P.intonaco,.55);
+    (function(){ var R=1.265, k, s, f0, f1, fm, g, lun;                                                                         // otto costole di mattone, quattro conci ciascuna
+      for(k=0;k<8;k++) for(s=0;s<4;s++){ f0=s*PI/8; f1=(s+1)*PI/8; fm=(f0+f1)/2;
+        lun=Math.hypot(R*(Math.cos(f1)-Math.cos(f0)),.55*R*(Math.sin(f1)-Math.sin(f0)));
+        g=new THREE.BoxGeometry(lun+.02,.05,.07); g.rotateZ(Math.atan2(.55*Math.cos(fm),-Math.sin(fm))); g.rotateY(-k*PI/4);
+        g.translate(R*Math.cos(fm)*Math.cos(k*PI/4),1.9+.55*R*Math.sin(fm),-1+R*Math.cos(fm)*Math.sin(k*PI/4)); B.geo(g,P.mattone); } })();
     /* 27 novembre 2026: «the caldarium was probably directly west of the circular hall» (Platner e Ashby, Thermae Agrippae): una sala più alta a ovest della rotonda, con l'abside
        verso ovest e le finestre al sole del pomeriggio. Forma e misure: schema, perché la fonte dice «probably» e la disposizione delle altre sale «is uncertain». */
     B.scatola(2.4,1.65,2.8,-3.1,0,-1,P.intonaco).falde(2.9,.5,2.5,-3.1,1.65,-1,P.coppi,PI/2,P.intonaco).cilindro(.9,1.4,-4.3,0,-1,P.intonaco,null,12).cupola(.9,-4.3,1.4,-1,P.intonaco,.6);
@@ -3037,7 +3107,47 @@ var M=[
  {id:'hortiliciniani', nome:'Horti Liciniani', x:RM.HORTI[4][0],z:RM.HORTI[4][1], ry:0, fa:function(B){ horti(B,4); }},
  {id:'hortiluculliani', nome:'Horti di Lucullo', x:RM.HORTI[5][0],z:RM.HORTI[5][1], ry:0, fa:function(B){ horti(B,5); }},
  {id:'hortispeiveteris', nome:'Horti Spei Veteris', x:RM.HORTI[6][0],z:RM.HORTI[6][1], ry:0, fa:function(B){ horti(B,6); }},
- {id:'horticaesaris', nome:'Horti di Cesare', x:RM.HORTI[7][0],z:RM.HORTI[7][1], ry:0, fa:function(B){ horti(B,7); }}
+ {id:'horticaesaris', nome:'Horti di Cesare', x:RM.HORTI[7][0],z:RM.HORTI[7][1], ry:0, fa:function(B){ horti(B,7); }},
+ /* Il cavallo di Costantino (4 dicembre 2026, giro 2, riserva 378). Platner e Ashby, Equus Constantini (letta il 4 dicembre): «an equestrian statue of Constantine in the forum»,
+    nominata nei Cataloghi (regione VIII) e nell'Itinerario di Einsiedeln; «It may have stood on a low pedestal that still exists near the eastern end of the forum area. This base stands
+    directly on the travertine pavement and is made of bricks on which blocks of travertine and fragments of marble columns were placed». Qui su un basamento basso di mattoni con
+    blocchi di travertino sopra, verso il capo est della piazza; misure del basamento, grandezza della statua (una volta e mezza il vero), il bronzo e il posto preciso sono schema;
+    l'anno (330) è scelto nel regno di Costantino; resta fino all'852 (l'Itinerario la nomina ancora).
+    Sta in fondo all'elenco apposta: ogni monumento prende a turno un'alzata dei fondi di 4, 8 o 12 mm (nAlza, più sotto), e una voce nuova in mezzo cambia il turno di tutti
+    quelli dopo (nel collaudo erano comparse facce alla stessa quota al tempio di Claudio, negli horti degli Acilii, nelle scholae). Le voci nuove vanno messe qui in fondo. */
+ {id:'equusconstantini', nome:'Cavallo di Costantino', etichetta:'Cavallo di Costantino', x:3.12,z:3.18, ry:-.35, come:'fori', zone:[], fa:function(B){
+    B.scatola(.7,.11,.36,0,0,0,P.mattone).scatola(.62,.05,.3,0,.11,0,P.travertino);                                          // il basamento basso, mattoni e travertino
+    cavallo(B,0,.16,0,PI/2,1.5,P.bronzo); uomo(B,-.02,.16+11.5*.015,0,1.5,P.bronzo,PI/2);                                   // Costantino a cavallo, verso est (schema)
+ }},
+ /* L'Arx e il tempio di Giunone Moneta (4 dicembre 2026, giro 2). Platner e Ashby, Arx: «the northern part of the Capitoline hill, separated from the southern part, the Capitolium
+    proper, by a depression»; «On the site of this house, Camillus erected the temple of Iuno Moneta»; «the construction of the church and cloisters of S. Maria in Aracoeli in the ninth
+    century changed completely all previous conditions». Iuno Moneta, aedes: dedicato nel 344 a.C.; la zecca vi stette fino alla fine del I secolo, poi «nothing further is heard of the
+    temple»; «it may have occupied the site of the transepts of the church of S. Maria in Aracoeli» (Hülsen). La chiesa (contorno di OpenStreetMap, way 25640152) sta fra x -21,3
+    e -13,7 e z -19,2 e -13,6; nel terreno del modello (quote SRTM per 1,8, coi palazzi di oggi) il transetto cade sul fianco nord, che scende di 28 m in 37, e la cima piana sta più a
+    sud, sotto la piazza del Campidoglio di oggi. Il tempio sta quindi sul margine sud della chiesa, dove il colle del modello è piano, lungo le curve di livello, su un basamento di
+    tufo che sul lato nord esce dal pendio. Misure, ordine, verso, podio: nessuna fonte letta; schema (un tempio di 16 x 26 m). Dal 392 «abbandonato» come gli altri templi (scelta del
+    modello). Gli altri templi dell'Arx (Concordia del 217 a.C., forse Vediove e Honos et Virtus) e l'Auguraculum non hanno un posto nella fonte: non disegnati, detto in scheda. */
+ {id:'iunomoneta', nome:'Tempio di Giunone Moneta', etichetta:'Giunone Moneta', x:-19.6,z:-13.2, ry:PI/2, quota:6.3, zone:[], fa:function(B){
+    B.scatola(2.1,1.2,3.1,0,-1.2,0,P.tufo);                                                                                    // il basamento di tufo, sepolto a sud e fuori terra a nord (schema)
+    B.tempio(1.6,2.6,1.05,0,0,0,{fronte:6,podio:.35});                                                                         // fronte a est, verso l'arrivo delle scale
+ }},
+ /* Le Scale Gemonie e i Gradus Monetae (4 dicembre 2026, giro 2). Platner e Ashby, Scalae Gemoniae: «a flight of steps leading up to the Capitoline past the carcer»; «It is
+    probable, however, that it coincided approximately with the present Via di S. Pietro in carcere». Gradus Monetae: «steps mentioned only in Ovid ... and evidently leading up to
+    the arx from the temple of Concord. It is not certain whether these steps were independent of the scalae Gemoniae, or are to be identified with them ..., or were a prolongation
+    of them». Qui: la prima rampa sul tratto in salita di via di San Pietro in Carcere (OpenStreetMap, way 33734275 e 1236323214), dalla quota del Foro dietro il tempio della
+    Concordia fino all'avvallamento fra le due cime; la seconda, che sale da lì all'Arx davanti al tempio di Giunone Moneta, è una delle tre letture della fonte (il prolungamento),
+    e il suo tracciato è schema. Larghezza (4 m), gradini e sponde: schema. I Centum Gradus di Tacito (Historiae III 71) non hanno un posto: «of which nothing further is known». */
+ {id:'scalegemonie', nome:'Scale Gemonie', etichetta:'Scale Gemonie', x:-10.45,z:-7.9, ry:0, zone:[], fa:function(B){
+    var X=-10.45, Z=-7.9, hs=suSuolo(X,Z,0), ultimo=-1e9;
+    function rampa(P,lato){ var i, k, L=0, seg=[];
+      for(i=0;i<P.length-1;i++){ var l=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]); seg.push(l); L+=l; }
+      var n=Math.max(8,Math.round(L/.06)), d=L/n, s=0, j=0, t0=0;
+      for(k=0;k<n;k++){ var m=(k+.5)*d; while(j<seg.length-1&&m>t0+seg[j]){ t0+=seg[j]; j++; } var u=(m-t0)/seg[j], ax=P[j][0], az=P[j][1], dx=P[j+1][0]-ax, dz=P[j+1][1]-az, ll=Math.hypot(dx,dz);
+        var cx=ax+dx*u-X, cz=az+dz*u-Z, nx=-dz/ll, nz=dx/ll, y=Math.max(hs(cx,cz),hs(cx+nx*lato,cz+nz*lato),hs(cx-nx*lato,cz-nz*lato))+.03;
+        y=Math.max(y,ultimo+.004); ultimo=y; B.scatola(lato*2,.3,d,cx,y-.3,cz,P.travertino,Math.atan2(dx,dz)); } }      // un gradino ogni 60 cm di cammino, sempre più alto del precedente
+    rampa([[-10.45,-7.9],[-11.4,-8.4],[-12.5,-9.3],[-13.6,-10],[-14.6,-10.4],[-15.4,-10.45]],.2);                           // le Scale Gemonie, sul tracciato di via di San Pietro in Carcere (5 m più a nord dove la via moderna rasenta il Tabularium del modello)
+    rampa([[-15.4,-10.45],[-16.2,-11.6],[-17,-12.6],[-17.4,-13.2]],.15);                                                                // i Gradus Monetae fino al tempio sull'Arx (prolungamento: una delle letture della fonte; tracciato schema)
+ }}
 ];
 
 /* ---------- gli horti: come si costruiscono ----------
@@ -3303,10 +3413,10 @@ var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16
 /* 4 dicembre 2026 (collaudo, piani.suoloSopra): gli altri punti dove il suolo disegnato usciva sopra il piano di un monumento, quasi tutti di 1-4 cm (la maglia del suolo, una cella
    ogni 45 m, passa sopra un pavimento basso fra due vertici). Stessa regola: il rettangolo dei punti trovati allargato di 3,5 m (di 50 cm dove il punto è uno solo sull'orlo del monumento: un rettangolo più largo uscirebbe dalla pianta), la quota del piano più basso lì meno 40 cm.
    Fra parentesi, quanto usciva. Se un monumento cambia quota o pianta, vanno rifatti con src/collaudo (o la prova src/prove/suolo-4dic) */
-[['forotraiano',-14.99,-14.29,-42.95,-42.25,.91],['augustana',17.2,17.9,64.72,65.42,4.76],['titoovest',63.08,64.78,5.9,7.1,3.30],['balbo',-49.62,-48.42,-25.42,-23.22,1.26],      // foro di Traiano (1 cm); Domus Augustana, il piede delle arcate di Severo verso il Circo (48); terme di Tito, lato ovest (2); Balbo (1)
+[['forotraiano',-14.99,-14.29,-42.95,-42.25,.91],['augustana',14.985,15.685,66.876,67.576,4.76],['titoovest',63.08,64.78,5.9,7.1,3.30],['balbo',-49.62,-48.42,-25.42,-23.22,1.26],      // foro di Traiano (1 cm); Domus Augustana, il piede delle arcate di Severo verso il Circo (48); terme di Tito, lato ovest (2); Balbo (1)
   ['orologio',-56.58,-55.88,-109.74,-109.04,2.45],['arapacis',-51.26,-50.06,-121.35,-120.15,2.42],['piramide',-38.45,-34.75,176.27,179.97,.36],['castrapretorio2',190.12,190.25,-144.94,-144.84,7.78],      // orologio (0,5); Ara Pacis (3); piramide Cestia (2); Castra, angolo est (1 nel 300, 8 nei Castra rasi)
   ['metaromuli',-185.86,-184.66,-113.76,-110.06,.56],['variano2',264.3,267,46.41,50.11,6.00],['sulpicio',107.05,107.15,-202.96,-202.86,10.05],      // Meta Romuli (2); circo Variano, i carceres (4); sepolcro di Sulpicio Massimo (2, nel 235). Ercole Vincitore (5) no: il piano abbassava anche la via accanto a Portuno
-  ['emilia',2.73,11.43,-4.14,2.06,.75],['regia',9.19,9.29,5.31,5.41,.75]].forEach(function(r){ FERMI_MONDO[r[0]+'4dic']=r.slice(1); });      // basilica Emilia in rovina nel 410 (1); un pezzo presso la Regia nell'800 (1). Horti Spei Veteris (1) no: il piano abbassava il suolo sotto tre alberi, che restavano sospesi di 50 cm
+  ['emilia',1.6,11.7,-4.3,1.6,.75],['regia',9.47,9.57,5.47,5.57,.75]].forEach(function(r){ FERMI_MONDO[r[0]+'4dic']=r.slice(1); });      // basilica Emilia in rovina nel 410 (1); un pezzo presso la Regia nell'800 (1). Horti Spei Veteris (1) no: il piano abbassava il suolo sotto tre alberi, che restavano sospesi di 50 cm
 Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFermi||(RM.pianiFermi=[])).push([(r[0]+r[1])/2,(r[2]+r[3])/2,1,0,(r[1]-r[0])/2,(r[3]-r[2])/2,r[4]]); });
 /* Circo Variano (4 dicembre 2026; l'utente, con una cattura: «un circo semi interrato?»). Il rettangolo di FERMI_MONDO era quello del 28 novembre mattina, diritto e sul posto vecchio:
    lo stesso giorno il circo è stato spostato e girato (VARIANO), e il rettangolo ne copriva solo un pezzo. Ora è girato col circo e lo copre tutto (35 x 13 unità); la pista sta a
@@ -3330,7 +3440,7 @@ M.forEach(function(o){
 /* dove una strada passa sotto un arco si stringe alla luce del fornice: [x, z, raggio, mezza larghezza] (24 novembre 2026: con strade larghe 16 m e fornici di 5 o 6, anche un arco
    ben centrato sembrava stare «accanto» alla strada) */
 RM.strozzature=[[-34.81,-75.79,2,.28,null,700],[-48,-117.8,2,.21],[-31.24,-63.12,2,.23,293],[133.07,-36.43,1.6,.34],[27.2,20.15,1.6,.25],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25,367],[-155.49,-94.14,1.6,.26,381],[-7.53,.64,.9,.3]];      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
-RM.strozzature.push([16.33,-11.46,1.5,.22],[5.29,-6.07,1,.27]);      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
+RM.strozzature.push([16.125,-11.718,1.5,.22],[5.085,-6.328,1,.27]);      // 4 dicembre 2026 (giro 2): spostati col foro di Nerva      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
 RM.strozzature.push([133.7,208.03,1.6,.267]);      // 4 dicembre 2026 (riserva 484): l'Appia passa sotto l'arco di Druso, la campata dell'Antoniniano (js/mura.js, linea 4, tipo 'w'); prima vi passava larga 16 m e le due pile stavano sulla carreggiata. «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» (Platner e Ashby, Arcus Drusi, in src/testi/topografia-fonti.md)
 RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: il settimo valore 'via' dice al collaudo che qui la via si stringe da sé, senza un arco      // 28 novembre 2026: la via Lata comincia larga quanto il clivo Argentario (9 m) e arriva ai suoi 16 m in 30 m: prima i due nastri si toccavano sfalsati
 /* Le porte delle mura di Aureliano (28 novembre 2026): dove una strada taglia la cinta (prima in js/mura.js, che ora legge RM.portePosti), col nome antico e la mezza larghezza
@@ -3795,8 +3905,7 @@ function statoUno(o,anno){
   if(!cad.length) return;
   var tel=RM.piccolo, el=[], seme=11;
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
-  cad.forEach(function(o){
-    var st=D.MONUMENTI[o.id], yc=st.filter(function(q){ return q[1]==='crollato'; })[0][0], rv=RM.rovina(o.id,yc+1), g=o.g.geometry, P0=g.attributes.position.array, bb=g.boundingBox, piani=[], i;
+  cad.forEach(function(o){    var st=D.MONUMENTI[o.id], yc=st.filter(function(q){ return q[1]==='crollato'; })[0][0], rv=RM.rovina(o.id,yc+1), g=o.g.geometry, P0=g.attributes.position.array, bb=g.boundingBox, piani=[], i;
     for(i=0;i<P0.length;i+=9){ var ux=P0[i+3]-P0[i],uy=P0[i+4]-P0[i+1],uz=P0[i+5]-P0[i+2],vx=P0[i+6]-P0[i],vy=P0[i+7]-P0[i+1],vz=P0[i+8]-P0[i+2], nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, a2=Math.hypot(nx,ny,nz);
       if(a2>1e-6 && Math.abs(ny)/a2>.9) piani.push(i); }      // i piani orizzontali, dove un cumulo può posarsi
     function suolo(x,z,sopra){ var y=-1, j; for(j=0;j<piani.length;j++){ var i=piani[j], ax=P0[i],az=P0[i+2],bx=P0[i+3],bz=P0[i+5],cx=P0[i+6],cz=P0[i+8], yy=(P0[i+1]+P0[i+4]+P0[i+7])/3; if(yy<=y||yy>sopra) continue;
