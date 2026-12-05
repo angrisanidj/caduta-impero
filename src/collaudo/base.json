@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-05T11:07:34.131Z",
- "commit": "22a44b0",
- "costruzione_ms": 19248,
+ "quando": "2026-12-05T12:50:40.579Z",
+ "commit": "6f341ca",
+ "costruzione_ms": 18361,
  "anni": {
   "235": {
    "anno": 235,
@@ -2233,7 +2233,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -2447,10 +2447,10 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
+       "x": 55,
+       "z": 400,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
+       "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -2758,6 +2758,13 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -2784,13 +2791,6 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
-      },
-      {
-       "x": 270.3,
-       "z": 525.9,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -2900,6 +2900,13 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -2933,13 +2940,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -446.6,
@@ -6133,7 +6133,7 @@
        "z": 161.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (52 m)"
+       "dove": "Colosseo (53 m)"
       },
       {
        "punti": 3,
@@ -6157,7 +6157,7 @@
        "z": 146.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (57 m)"
+       "dove": "Terme di Tito (60 m)"
       },
       {
        "punti": 1,
@@ -6221,7 +6221,7 @@
        "z": 155.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (49 m)"
+       "dove": "Terme di Tito (52 m)"
       },
       {
        "punti": 1,
@@ -6357,7 +6357,7 @@
        "z": 171.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (45 m)"
+       "dove": "Terme di Tito (48 m)"
       }
      ],
      "perMille": {
@@ -6385,14 +6385,14 @@
     }
    },
    "tempi": {
-    "prepara": 1585,
-    "strade": 563,
-    "piani": 116,
-    "acquedotti": 12,
-    "appoggio": 114,
-    "ingombri": 392,
-    "facce": 122,
-    "gente": 178
+    "prepara": 1468,
+    "strade": 632,
+    "piani": 167,
+    "acquedotti": 21,
+    "appoggio": 179,
+    "ingombri": 463,
+    "facce": 161,
+    "gente": 195
    },
    "dati": {
     "tappe": 59,
@@ -6407,13 +6407,13 @@
    },
    "peso": {
     "disegni": 216,
-    "triangoli": 1794218,
+    "triangoli": 1799317,
     "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3496
+   "ms": 3833
   },
   "300": {
    "anno": 300,
@@ -8645,7 +8645,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -8859,10 +8859,10 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
+       "x": 55,
+       "z": 400,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
+       "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -9185,6 +9185,13 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -9211,13 +9218,6 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
-      },
-      {
-       "x": 270.3,
-       "z": 525.9,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -9327,6 +9327,13 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -9360,13 +9367,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -446.6,
@@ -12312,7 +12312,7 @@
        "z": 161.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (52 m)"
+       "dove": "Colosseo (53 m)"
       },
       {
        "punti": 3,
@@ -12336,7 +12336,7 @@
        "z": 146.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (57 m)"
+       "dove": "Terme di Tito (60 m)"
       },
       {
        "punti": 1,
@@ -12400,7 +12400,7 @@
        "z": 155.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (49 m)"
+       "dove": "Terme di Tito (52 m)"
       },
       {
        "punti": 1,
@@ -12536,7 +12536,7 @@
        "z": 171.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (45 m)"
+       "dove": "Terme di Tito (48 m)"
       },
       {
        "punti": 1,
@@ -12568,7 +12568,7 @@
        "z": 172.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (45 m)"
+       "dove": "Terme di Tito (48 m)"
       },
       {
        "punti": 1,
@@ -12812,14 +12812,14 @@
     }
    },
    "tempi": {
-    "prepara": 905,
-    "strade": 474,
-    "piani": 100,
+    "prepara": 1046,
+    "strade": 501,
+    "piani": 97,
     "acquedotti": 9,
-    "appoggio": 90,
-    "ingombri": 376,
-    "facce": 107,
-    "gente": 145
+    "appoggio": 98,
+    "ingombri": 399,
+    "facce": 112,
+    "gente": 146
    },
    "dati": {
     "tappe": 59,
@@ -12834,13 +12834,13 @@
    },
    "peso": {
     "disegni": 235,
-    "triangoli": 2017929,
+    "triangoli": 2023028,
     "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2514
+   "ms": 2696
   },
   "410": {
    "anno": 410,
@@ -15091,7 +15091,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -15298,10 +15298,10 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
+       "x": 55,
+       "z": 400,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
+       "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -15638,6 +15638,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -15648,13 +15655,6 @@
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": -1568.6,
-       "z": -1179.1,
-       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
       }
@@ -15780,6 +15780,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -15820,13 +15827,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": 211.8,
@@ -16263,14 +16263,14 @@
     }
    },
    "tempi": {
-    "prepara": 1320,
-    "strade": 501,
-    "piani": 190,
-    "acquedotti": 10,
-    "appoggio": 111,
-    "ingombri": 568,
-    "facce": 184,
-    "gente": 189
+    "prepara": 1272,
+    "strade": 416,
+    "piani": 103,
+    "acquedotti": 8,
+    "appoggio": 106,
+    "ingombri": 443,
+    "facce": 154,
+    "gente": 128
    },
    "dati": {
     "tappe": 59,
@@ -16285,13 +16285,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 2105918,
+    "triangoli": 2110980,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3886
+   "ms": 3058
   },
   "550": {
    "anno": 550,
@@ -18530,7 +18530,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -18737,17 +18737,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": 155,
        "z": 35,
        "che": "Tempio della Pace e Santi Cosma e Damiano",
@@ -18756,6 +18745,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -18959,17 +18959,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": 155,
        "z": 35,
        "che": "Tempio della Pace e Santi Cosma e Damiano",
@@ -18978,6 +18967,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -19314,6 +19314,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -19333,13 +19340,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -767.4,
-       "z": -846.4,
-       "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Nerone e di Alessandro (56 m)"
       }
      ],
      "tuttiCasi": [
@@ -19456,6 +19456,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -19489,13 +19496,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": 211.8,
@@ -20132,14 +20132,14 @@
     }
    },
    "tempi": {
-    "prepara": 1276,
-    "strade": 641,
-    "piani": 156,
-    "acquedotti": 14,
-    "appoggio": 124,
-    "ingombri": 537,
-    "facce": 168,
-    "gente": 20
+    "prepara": 1043,
+    "strade": 456,
+    "piani": 112,
+    "acquedotti": 9,
+    "appoggio": 104,
+    "ingombri": 606,
+    "facce": 172,
+    "gente": 22
    },
    "dati": {
     "tappe": 59,
@@ -20154,13 +20154,13 @@
    },
    "peso": {
     "disegni": 249,
-    "triangoli": 2733667,
+    "triangoli": 2739060,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3448
+   "ms": 3064
   },
   "800": {
    "anno": 800,
@@ -22399,7 +22399,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -22606,17 +22606,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": 155,
        "z": 35,
        "che": "Tempio della Pace e Santi Cosma e Damiano",
@@ -22625,6 +22614,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -22828,17 +22828,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": 155,
        "z": 35,
        "che": "Tempio della Pace e Santi Cosma e Damiano",
@@ -22847,6 +22836,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -23227,6 +23227,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -23246,13 +23253,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -767.4,
-       "z": -846.4,
-       "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Nerone e di Alessandro (56 m)"
       }
      ],
      "tuttiCasi": [
@@ -23369,6 +23369,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -23402,13 +23409,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1.2,
@@ -24285,14 +24285,14 @@
     }
    },
    "tempi": {
-    "prepara": 1318,
-    "strade": 445,
-    "piani": 111,
-    "acquedotti": 9,
-    "appoggio": 115,
-    "ingombri": 507,
-    "facce": 149,
-    "gente": 28
+    "prepara": 1640,
+    "strade": 686,
+    "piani": 190,
+    "acquedotti": 13,
+    "appoggio": 98,
+    "ingombri": 411,
+    "facce": 147,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
@@ -24307,13 +24307,13 @@
    },
    "peso": {
     "disegni": 275,
-    "triangoli": 3070159,
+    "triangoli": 3075062,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3397
+   "ms": 3986
   },
   "852": {
    "anno": 852,
@@ -26561,7 +26561,7 @@
        "z": -43.5,
        "che": "casa (tipo 2, forma 2) incassata di 2.9 m a monte",
        "quanto": 2.9,
-       "dove": "Terme di Tito (124 m)"
+       "dove": "Terme di Tito (127 m)"
       },
       {
        "x": 806.2,
@@ -26768,17 +26768,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": -2380,
        "z": -880,
        "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine",
@@ -26798,6 +26787,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -26990,17 +26990,6 @@
        ]
       },
       {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 250,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
        "x": -2380,
        "z": -880,
        "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine",
@@ -27020,6 +27009,17 @@
        "monumenti": [
         "pace",
         "cosma"
+       ]
+      },
+      {
+       "x": 55,
+       "z": 400,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 225,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
        ]
       },
       {
@@ -27418,6 +27418,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -27430,13 +27437,6 @@
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": 1900.8,
-       "z": -1565.3,
-       "che": "Castra Praetoria (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Castra Praetoria"
       }
      ],
      "tuttiCasi": [
@@ -27560,6 +27560,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 57.2,
+       "z": 247.1,
+       "che": "Domus Tiberiana (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 281.8,
        "z": 91.8,
        "che": "Basilica di Massenzio (dentro di sé): 2 punti",
@@ -27593,13 +27600,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
-      },
-      {
-       "x": 67.2,
-       "z": 256.2,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1.2,
@@ -28780,14 +28780,14 @@
     }
    },
    "tempi": {
-    "prepara": 1343,
-    "strade": 733,
-    "piani": 220,
-    "acquedotti": 12,
-    "appoggio": 107,
-    "ingombri": 535,
-    "facce": 172,
-    "gente": 81
+    "prepara": 1455,
+    "strade": 538,
+    "piani": 156,
+    "acquedotti": 14,
+    "appoggio": 113,
+    "ingombri": 491,
+    "facce": 141,
+    "gente": 34
    },
    "dati": {
     "tappe": 59,
@@ -28802,18 +28802,18 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 3100897,
+    "triangoli": 3105988,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4121
+   "ms": 3845
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15278,
+  "ms": 15212,
   "errori": 0,
   "testi": []
  },

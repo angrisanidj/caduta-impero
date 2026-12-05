@@ -28,6 +28,11 @@ function arcato(B,w,h,d,x,y,z,col,livelli,n){            // corpo con file di ar
     B.aperture(x-w/2,z+d/2,x+w/2,z+d/2,n,yy,hh).aperture(x+w/2,z-d/2,x-w/2,z-d/2,n,yy,hh); }
   return B;
 }
+var EMILIA_NO=-4.31;                                                                            // basilica Emilia (giro 2 ter): l'angolo nord del lato verso la Curia, che nei resti è obliquo
+function cunEmilia(B,y0,h,col){                                                                 // il cuneo fra il lato obliquo e il rettangolo; senza il fondo, che sta a terra
+  var W=EMILIA_NO, A0=[W,y0,-1.35], Ah=[W,y0+h,-1.35], S0=[-4.97,y0,1.35], Sh=[-4.97,y0+h,1.35], C0=[W,y0,1.35], Ch=[W,y0+h,1.35];
+  return B.tri(Ah,Sh,Ch,col).quad(A0,S0,Sh,Ah,col).quad(S0,C0,Ch,Sh,col);
+}
 function basilica(B,w,d,h,x,z,tetto){                    // basilica civile a due ordini, navata rialzata
   arcato(B,w,h,d,x,0,z,P.travertino,2,Math.round(w/1.1));
   B.scatola(w*.92,h*.4,d*.46,x,h,z,P.marmo).falde(w*.92,h*.24,d*.5,x,h*1.4,z,tetto||P.coppi);
@@ -983,7 +988,7 @@ function curiaAula(B,tetto,corpo){      // l'aula della Curia: corpo intonacato 
   B.scatola(W,2.4,CURIA_D,0,0,0,c).falde(CURIA_D,.55,W+.06,0,2.4,0,tetto,PI/2,c);
   [-1,1].forEach(function(a){ [-1,1].forEach(function(b){ B.scatola(.3,2.45,.3,a*(W/2-.05),0,b*(F-.05),c); }); });      // i quattro contrafforti agli angoli
   B.vano(0,.25,F+.003,1,0,.4,.59,true).aperture(-.55,F+.01,.55,F+.01,3,1.05,.6,.24);      // la porta di 5,90 m e, sopra, le tre finestre
-  B.scatola(.19,.57,.03,-.1,.25,F-.004,P.bronzo).scatola(.19,.57,.03,.1,.25,F-.004,P.bronzo);      // i due battenti, 11 cm fuori dal muro, davanti al vano scuro
+  B.scatola(.19,.57,.03,-.1,.25,F-.004,P.statua).scatola(.19,.57,.03,.1,.25,F-.004,P.statua);      // i due battenti, 11 cm fuori dal muro, davanti al vano scuro; 5 dicembre 2026 (giro 2 ter): bronzo scuro delle statue (P.statua) e non più il bronzo dorato dei tetti (P.bronzo), che li faceva giallo oro: le porte, oggi in San Giovanni in Laterano, sono di bronzo senza doratura (fotografia di Commons, «Bronze doors San Giovanni in Laterano 2006-09-07.jpg»; il verde di oggi è la patina, non disegnata)
 }
 function curiaScala(B,larga){      // «A flight of steps led up to the entrance door»: cinque gradini dal piano del Comizio alla soglia, 2,5 m più su (numero e larghezza: schema)
   for(var k=0;k<5;k++) B.scatola(larga,.25*(5-k)/5,.12,0,0,CURIA_F+.06+.12*k,P.travertino);
@@ -1709,16 +1714,22 @@ var M=[
     z -1 → -1,35) perché fra il fianco della Curia e la testata resti l'Argileto, largo 8 m; l'asse resta quello del Foro del modello (il contorno è girato di 12,5 gradi in più:
     girandola, la testata entrerebbe nella via). Botteghe e facciata stanno dentro questa misura (schema). */
  /* 5 dicembre 2026 (giro 2 bis): l'Emilia sul centro e sull'asse del contorno dei resti (OpenStreetMap, relazione 1766532: 99,4 x 27 m, asse a 32,6 gradi da est verso sud),
-    12,6 gradi più dell'asse del Foro che aveva prima. Il lato corto verso la Curia nei resti è obliquo; qui è diritto, e l'angolo nord sporge circa 4 m oltre il resto. */
- {id:'emilia', nome:'Basilica Emilia', x:6.49,z:-1.39, ry:-.569, come:'fori', fa:function(B){ arcato(B,9.94,1.8,2.7,0,0,0,P.travertino,2,15); B.scatola(9.94*.92,1.8*.4,2.7*.46,0,1.8,0,P.marmo).falde(9.94*.92,1.8*.24,2.7*.5,0,1.8*1.4,0,P.coppi); }},
+    12,6 gradi più dell'asse del Foro che aveva prima. Il lato corto verso la Curia nei resti è obliquo; fino al 5 dicembre qui era diritto (vedi sotto). */
+ /* 5 dicembre 2026 (giro 2 ter, riserva 602): la pianta è un trapezio come il contorno dei resti (OpenStreetMap, relazione 1766532, riportato sugli assi della basilica):
+    il lato corto verso la Curia è obliquo, e all'angolo nord sta 6,6 m più dentro che all'angolo sud. Le quindici arcate restano sul lato lungo verso il Foro; sul lato
+    nord, più corto, quattordici. La navata alta resta un rettangolo dentro il trapezio (schema). */
+ {id:'emilia', nome:'Basilica Emilia', x:6.49,z:-1.39, ry:-.569, come:'fori', fa:function(B){ var W=EMILIA_NO, h=1.8, TR=P.travertino;
+    B.scatola(4.97-W,h,2.7,(4.97+W)/2,0,0,TR); cunEmilia(B,0,h,TR);
+    for(var l=0;l<2;l++){ var yy=h*(l+.14)/2, hh=h/2*.6; B.aperture(-4.97,1.35,4.97,1.35,15,yy,hh).aperture(4.97,-1.35,W,-1.35,14,yy,hh); }
+    B.scatola(8.97,h*.4,1.24,.085,h,0,P.marmo).falde(8.97,h*.24,1.35,.085,h*1.4,0,P.coppi); }},
  /* La Basilica Emilia dopo l'incendio, probabilmente del 410 (scheda): il tetto è crollato e non viene rifatto; sul pavimento restano le monete. Qui il pavimento di marmo, i pilastri
     delle arcate rotti ad altezze diverse, i monconi delle colonne della navata, qualche fusto caduto e le travi bruciate. Altezze e numero dei pezzi sono indicativi; il portico di
     facciata che alcuni studiosi vogliono rifatto nel V secolo non si disegna (è discusso). Prima del 23 novembre 2026 era il blocco intero annerito dallo shader («va resa meglio»). */
  {id:'emiliarovina', nome:'Basilica Emilia', x:6.49,z:-1.39, ry:-.569, come:'fori', note:{chiuso:'in rovina dopo l’incendio'}, fa:function(B){      // 4 dicembre 2026 (giro 2): alla misura nuova della basilica, 99,4 x 27 m
     var r=RM.casuale(410), i, h, x, TR=P.travertino, CARB=RM.col(0x3a3129);
-    B.scatola(9.94,.08,2.7,0,0,0,P.marmo);                                                                                   // il pavimento
-    for(i=0;i<15;i++){ x=-4.64+i*.663; h=.45+1.25*r(); if(r()>.15) B.scatola(.36,h,.3,x,0,1.2,TR); h=.6+1.1*r(); if(r()>.1) B.scatola(.36,h,.3,x,0,-1.2,TR); }      // pilastri delle arcate, verso il Foro e dietro
-    [-1,1].forEach(function(k){ B.scatola(.3,.9+.8*r(),2.7,k*4.82,0,0,TR); });                                               // i lati corti
+    B.scatola(4.97-EMILIA_NO,.08,2.7,(4.97+EMILIA_NO)/2,0,0,P.marmo); cunEmilia(B,0,.08,P.marmo);                         // il pavimento, sul trapezio dei resti (giro 2 ter)
+    for(i=0;i<15;i++){ x=-4.64+i*.663; h=.45+1.25*r(); if(r()>.15) B.scatola(.36,h,.3,x,0,1.2,TR); h=.6+1.1*r(); if(i<14&&r()>.1) B.scatola(.36,h,.3,EMILIA_NO+.33+i*.663,0,-1.2,TR); }      // pilastri delle arcate: quindici verso il Foro, quattordici dietro
+    B.scatola(.3,.9+.8*r(),2.78,-4.494,0,.036,TR,-.2397); B.scatola(.3,.9+.8*r(),2.7,4.82,0,0,TR);                           // i lati corti: quello verso la Curia obliquo
     for(i=0;i<14;i++){ x=-4.2+i*.646; [-.55,.55].forEach(function(z){ if(r()<.75) B.cilindro(.07,.15+.9*r(),x,.08,z,P.marmo,.065,8); }); }      // i monconi delle colonne della navata
     for(i=0;i<5;i++) B.scatola(.85,.12,.12,-3.8+7.6*r(),.08,-.8+1.6*r(),P.marmo,r()*3.14);                                     // fusti caduti
     for(i=0;i<6;i++) B.scatola(1.4,.1,.1,-3.6+7.2*r(),.1,-.9+1.8*r(),CARB,r()*3.14);                                            // travi del tetto bruciate
@@ -1767,8 +1778,31 @@ var M=[
       /* il peristilio, al centro, con la vasca larga e bassa («a large shallow open water basin»); ai due lati le ali di stanze (triclinia, la sala ottagonale, l'oecus) */
       portico(B,5.88,6.55,-.34,0,1.28,1.2,P.marmo);
       B.scatola(2.8,.04,3.5,-.31,.1,1.21,P.selce);                                                // il fondo della vasca; l'acqua è una maglia a parte (ACQUA_FLAVIA, più sotto), che si secca nel 537
-      B.scatola(1.27,1.8,6.79,-3.92,0,1.16,P.intonaco).falde(6.91,.45,1.39,-3.92,1.8,1.16,P.coppi,PI/2,P.intonaco);                  // l'ala nord-ovest
-      B.scatola(1.95,1.8,6.0,3.575,0,.82,P.intonaco).falde(6.12,.5,2.07,3.575,1.8,.82,P.coppi,PI/2,P.intonaco);                       // l'ala sud-est (fino a 4,55: a 4,8 toccava la Domus Augustana del modello)
+      /* 5 dicembre 2026 (giro 2 ter, riserva 599): l'isola ottagonale nella vasca e le stanze delle ali, sulla pianta guardata («Domus Flavia.png», Cristiano64, CC BY-SA 3.0:
+         «fons cum octangula insula», un labirinto ottagonale di circa 20 m nella vasca di 26 x 33; ala nord-ovest: due triclini, l'aula ottagonale, due triclini; ala sud-est:
+         un cortile con la fontana a esedra, due triclini, l'oecus, due triclini, un altro cortile a esedra) e sulla fotografia «Upper Peristyle Octagonal Fountain.jpg»
+         (MumblerJamie, CC BY-SA 2.0: anelli ottagonali di muretti di mattone). Platner e Ashby: il labirinto è ricostruito «from rather insufficient indications».
+         Prima le ali erano due blocchi pieni col tetto, alti 18 m. Ora stanze di 12 m con il loro tetto, l'aula ottagonale col tetto a padiglione, i cortili aperti; il
+         labirinto è reso con quattro gradoni ottagonali di mattone. Altezze, tetti e forma del labirinto sono schema. */
+      [[1.05,.1,.09,P.mattone],[.8,.185,.045,P.travertino],[.55,.225,.045,P.mattone],[.25,.265,.055,P.marmo]].forEach(function(q){ B.cilindro(q[0],q[2],-.31,q[1],1.21,q[3],null,8); });      // l'isola ottagonale: gradoni sopra l'acqua (che arriva a 0,17)
+      var xa=-4.555, xb=-3.285, xm=-3.92, ZN=[-2.235,-.835,.565,1.765,3.165,4.555];                                                  // l'ala nord-ovest: cinque stanze lungo l'asse
+      B.scatola(.12,1.36,6.79,xa+.06,-.16,1.16,P.intonaco).scatola(.12,1.36,6.79,xb-.06,-.16,1.16,P.intonaco);                          // i due muri lunghi (il piede sotto il pavimento, come nell'ala sud-est)
+      ZN.forEach(function(z,i){ B.scatola(1.03,1.24,.1,xm,-.04,i===0?z+.05:i===5?z-.05:z,P.intonaco); });                              // i muri fra le stanze (il piede 40 cm sotto il pavimento: fondi alla stessa quota di quelli dei muri lunghi, nel collaudo)
+      for(var st=0;st<5;st++){ var za=ZN[st], zb=ZN[st+1];
+        if(st===2) B.cilindro(.6,1.43,xm,-.08,(za+zb)/2,P.intonaco,null,8).cilindro(.62,.3,xm,1.35,(za+zb)/2,P.coppi,.06,8);                // l'aula ottagonale, più alta, col tetto a padiglione
+        else B.falde(1.39,.3,zb-za-.02,xm,1.2,(za+zb)/2,P.coppi,0,P.intonaco); }                                                    // ogni triclinio col suo tetto
+      var ya=2.6, yb2=4.55, ym=3.575, ZS=[-2.18,-.88,-.08,1.72,2.52,3.82];                                                       // l'ala sud-est (fino a 4,55: a 4,8 toccava la Domus Augustana del modello)
+      B.scatola(.12,1.26,6.0,ya+.06,-.16,.82,P.intonaco).scatola(.12,1.26,6.0,yb2-.06,-.16,.82,P.intonaco);                             // i due muri lunghi (il piede sotto il pavimento: il muro dietro il portico del peristilio ha il fondo a 0)
+      [ZS[0]+.05,ZS[5]-.05].forEach(function(z){ B.scatola(1.71,1.14,.1,ym,-.04,z,P.intonaco); });                                      // i muri di testa (il piede sotto il pavimento, come sopra)
+      [[ZS[1],ZS[2]],[ZS[3],ZS[4]]].forEach(function(r){ var zc=(r[0]+r[1])/2, d=r[1]-r[0];                                          // le due coppie di triclini, un muro in mezzo
+        B.scatola(1.71,1.14,.1,ym,-.04,r[0]+.05,P.intonaco).scatola(1.71,1.14,.1,ym,-.04,r[1]-.05,P.intonaco).scatola(.1,1.18,d-.2,ym,-.08,zc,P.intonaco);
+        [-1,1].forEach(function(s){ B.falde(1.02,.28,d-.02,ym+s*.49,1.1,zc,P.coppi,0,P.intonaco); }); });
+      B.scatola(1.71,1.53,1.8,ym,-.08,.82,P.intonaco).falde(2.07,.4,1.9,ym,1.45,.82,P.coppi,0,P.intonaco);                                   // l'oecus, la sala più alta in mezzo
+      [[ZS[0],ZS[1],-1],[ZS[4],ZS[5],1]].forEach(function(r){ var zc=(r[0]+r[1])/2, s=r[2], ex=[];                                    // i due cortili aperti con la fontana a esedra in fondo
+        B.scatola(1.71,.18,r[1]-r[0]-.1,ym,-.12,zc,P.marmo);
+        for(var e=0;e<=10;e++){ var a=PI*e/10; ex.push([ym+.8*Math.cos(a),zc+s*(.05+.5*Math.sin(a))]); }
+        B.striscia(ex,0,ex,.6,P.intonaco,false).striscia(ex.slice().reverse(),0,ex.slice().reverse(),.6,P.intonaco,false);
+        B.cilindro(.45,.08,ym,.06,zc+s*.2,P.marmo,null,12); });                                                                    // la vasca davanti all'esedra
       B.aperture(-4.56,-2.0,-4.56,4.3,8,.3,.5,.3).aperture(4.56,3.7,4.56,-2.0,7,.3,.5,.3);                                            // porte e finestre sui fianchi
       /* a sud-ovest il triclinio, la grande sala dei banchetti, con l'abside in fondo e ai fianchi due cortili a portico con il ninfeo ovale (le finestre verso la sala murate) */
       B.scatola(3.39,2.6,3.51,-.44,0,6.31,P.intonaco).falde(3.63,.7,3.51,-.44,2.6,6.31,P.coppi,PI/2,P.intonaco);
@@ -1777,7 +1811,7 @@ var M=[
         B.scatola(x1-x0,.06,3.82,cx,0,6.46,P.marmo);                                                                                   // il cortile
         B.scatola(.14,1.24,3.82,cx<0?x0+.07:x1-.07,.06,6.46,P.intonaco).scatola(x1-x0,1.24,.14,cx,.06,8.3,P.intonaco).scatola(x1-x0,1.24,.14,cx,.06,4.62,P.intonaco);      // i muri del cortile, sopra il suo lastricato
         B.colonne(nx-.68,5.3,nx-.68,7.4,4,.9,.05,.06).colonne(nx+.68,5.3,nx+.68,7.4,4,.9,.05,.06);                                     // il portico attorno al ninfeo
-        B.cilindro(.6,.14,nx,0,6.36,P.marmo,null,14).cilindro(.5,.02,nx,.14,6.36,P.selce,null,14); });                               // il ninfeo (ovale nella pianta: qui tondo, schema); l'acqua sta in ACQUA_FLAVIA
+        [[.45,.9,.04,.1,P.marmo],[.15,.55,.15,.08,P.mattone]].forEach(function(q){ var g=new THREE.CylinderGeometry(1,1,q[3],20); g.scale(q[0],1,q[1]); g.translate(nx,q[2]+q[3]/2,6.36); B.geo(g,q[4]); }); });      // il ninfeo ovale con l'isola ovale in mezzo (5 dicembre 2026: prima tondo; pianta «Domus Flavia.png», misure lette sulla pianta: 9 x 18 m); l'acqua sta in ACQUA_FLAVIA
     });
  }},
  /* Domus Augustana, stadio e parte di Settimio Severo, rifatti il 28 novembre 2026 sulla voce Domus Augustiana di Platner e Ashby riletta (src/testi/topografia-fonti.md,
@@ -1903,8 +1937,25 @@ var M=[
     arcate(function(u){ return [-5.195,-u]; },15,PI/2,T-.12,4,13,.55,function(u,y,a,h){ B.vano(-5.008,y,-u,0,1,a,h); });           // lato nord-ovest, verso il Velabro: quattro ordini
     /* la rampa di Domiziano e di Adriano, dal Foro presso Santa Maria Antiqua: un corpo davanti al lato nord-est, con le finestre che salgono a zig-zag seguendo le cinque rampe (schema) */
     B.scatola(4.35,T-.95-yb,.46,-2.775,yb,-7.75,P.mattone);
-    B.vano(-4.3,gS(-4.3,-8)+.02,-7.988,-1,0,.6,1.0);                                                                         // l'ingresso della rampa
-    for(k=0;k<5;k++){ var y1=gS(-2.8,-8)+.9+k*(T-.95-gS(-2.8,-8)-1.3)/5; for(i=0;i<6;i++){ var t=(i+.5)/6, xx=k%2?-.85-3.6*t:-4.45+3.6*t; B.vano(xx,y1+.75*t,-7.988,-1,0,.42,.6); } }
+    /* 5 dicembre 2026 (giro 2 ter, riserva 580): la fronte della rampa era una parete bruna con trenta finestrelle, il «muro cieco» visto dal Foro. Le fotografie della fronte dietro
+       Santa Maria Antiqua (Commons, «Foro romano - santa Maria Antiqua 00754.JPG») mostrano pareti di mattone con pilastri e archi alti, un ordine sopra l'altro: qui quattro ordini di
+       quattro archi veri, con la stanza in ombra dietro, come sugli altri lati (numero e misura degli archi: schema). L'ingresso della rampa è l'arco più basso. */
+    if(!RM.piccolo) arcate(function(u){ return [-2.775+u,-8.18]; },4.35,0,T-.95,4,4,.5,function(u,y,a,h){ B.vano(-2.775+u,y,-7.99,-1,0,a,h); });
+    else (function(){ var ya=gS(-2.775,-8)-.25, h=(T-.95-ya)/4; for(l=0;l<4;l++) for(i=0;i<4;i++){ var xx=-2.775-2.175+4.35/4*(i+.5); if(gS(xx,-8)<ya+l*h+h*.32) B.vano(xx,ya+l*h+.04,-7.99,-1,0,.5,h*.72-.1); } })();      // sui telefoni gli stessi archi solo disegnati sulla parete, senza il muro davanti (costo dei pixel: banco da telefono)
+    /* La parte che scavalca il clivo della Vittoria (riserva 600). Platner e Ashby, «Domus Tiberiana»: il «double-tiered balcony above the clivus Victoriae» e, sotto Adriano,
+       «the lofty guardrooms on the slope above vanished, in their turn, behind even more lofty vaults and arches»; «Clivus Victoriae» (pagina cliva.html): il clivo sale all'angolo nord
+       del colle, gira a destra e «passes under the substructures». Qui quattro muri di traverso, alti fino al balcone, che scavalcano la via con un arco (la via passa sotto, i piedritti
+       restano fuori dalla carreggiata), con due archi più alti sopra, e in cima un ponte lastricato davanti al balcone. Numero, passo, misure e archi alti sono schema. */
+    function zClivo(x){ return x<-1.1?-8.35-.3198*(x+5.54):-9.77; }                                                         // la linea di mezzo della via 39 davanti alla rampa (RM_TOPO.strade[39], in coordinate del palazzo)
+    /* sui telefoni (RM.piccolo) due muri soli, ai capi del ponte: col banco da telefono, quattro muri e la fronte della rampa costavano circa 3 ms in più a fotogramma sul Palatino da vicino */
+    (RM.piccolo?[-3.3,-.9]:[-3.3,-2.5,-1.7,-.9]).forEach(function(x){ var z0=-8.37, zr=zClivo(x), z1=zr-.8, w=z0-z1, zc=(z0+z1)/2, yg=1e9, j;
+      for(j=0;j<=6;j++) yg=Math.min(yg,gS(x,z0-w*j/6)); yg-=.25;
+      var u=zc-zr, h1=1.9, h2=1.8, h3=T-.95-yg-h1-h2;
+      B.dentro(x,yg,zc,PI/2,function(B){ muroForato(B,w,h1,.3,[[u,1,1.6]],P.mattone,0); muroForato(B,w,h2,.3,[[0,w*.45,1.35]],P.mattone,h1); muroForato(B,w,h3,.3,[[0,w*.45,h3*.72]],P.mattone,h1+h2);
+        B.scatola(w+.06,.06,.36,0,h1-.1,0,P.travertino).scatola(w+.06,.06,.36,0,h1+h2-.1,0,P.travertino); }); });      // due cornici di travertino, 4 cm sotto la cima di ogni ordine
+    var dA=-3.45, dB=-.75, yD=T-.95;                                                                                             // il ponte in cima, davanti al balcone
+    (function(){ var a=[dA,yD+.08,-8.36], b=[dB,yD+.08,-8.36], c=[dB,yD+.08,zClivo(dB)-.82], d=[dA,yD+.08,zClivo(dA)-.82], e=function(p){ return [p[0],yD,p[2]]; };
+      B.quad(a,b,c,d,P.travertino).quad(e(a),e(d),e(c),e(b),P.travertino).quad(e(c),e(d),d,c,P.travertino).quad(e(d),e(a),a,d,P.travertino).quad(e(b),e(c),c,b,P.travertino); })();
     B.scatola(10,.8,.5,0,T-.95,-7.75,P.mattone);                                                                               // il balcone a due ordini sopra il clivo della Vittoria
     B.aperture(5,-8.01,-5,-8.01,18,T-.9,.3).aperture(5,-8.01,-5,-8.01,18,T-.5,.28);
     B.scatola(10.1,.125,15.1,0,T-.12,0,P.travertino);                                                                         // il piano, con la cornice
@@ -1991,9 +2042,15 @@ var M=[
     nel mezzo del lato sud: in Palladio la scala è una sola, al centro; larghezza, numero dei gradini e la doppia rampa sono schema. */
  {id:'tito', nome:'Terme di Tito', x:68,z:10, ry:0, zone:[[0,-.2,[4,3.3],1.6],[0,4.35,.9,.8]], fa:function(B){ corpoTerme(B,{W:10.5,D:10.5,z0:-6.75,hb:1.6,sala:[3.2,1.8,2.8],nat:[3.4,1.8],frig:'sala',ingresso:true,pal:[2.4,3.4],cald:{forma:'tondo',r:.9,sporge:1.5,h:2.2},tep:{forma:'rett',w:1.1,d:.9}});      // 27 novembre 2026: lo stesso corpo delle terme imperiali (corpoTerme), senza recinto, ingresso a nord e caldarium che sporge a sud (Platner e Ashby); le sale interne sono schema. Zone a misura dell'edificio (25 novembre 2026: prima un cerchio di 50 m sotto un corpo di 105 x 102, che restava in parte sepolto e in parte sospeso)
     zoccolo(B,-5.25,5.25,-6.75,3.75,-1,.02,P.mattone,.25); B.cilindro(.9,1.02,0,-1,4.35,P.mattone,null,16);
-    var hsT=suSuolo(68,10,0); [-1,1].forEach(function(q){ var L=2.6, n=12, xs=q*2.75, ye=Math.min(-.05,hsT(xs,3.75+L)), k;      // le due scale verso il Colosseo (5 dicembre 2026, vedi sopra)
-      for(k=0;k<n;k++){ var za=3.75+L*k/n, zb=za+L/n, yt=ye*(k+.5)/n, yb=Math.min(hsT(xs-1.1,zb),hsT(xs+1.1,zb),yt)-.1; B.scatola(2.2,yt-yb,L/n,xs,yb,(za+zb)/2,P.travertino); }
-      B.scatola(.12,.12-ye,L,xs-1.16,ye-.1,3.75+L/2,P.mattone).scatola(.12,.12-ye,L,xs+1.16,ye-.1,3.75+L/2,P.mattone); });      // e i loro parapetti      // lo zoccolo dove il bordo dell'Oppio scende, «on the edge of the slope overhanging the Colosseum» (Platner e Ashby)
+    /* Le due scale verso il Colosseo a gradini veri (5 dicembre 2026, giro 2 ter, riserva 604; prima erano dodici lastre inclinate, e misuravano il suolo da quota() invece che dalla
+       base del gruppo, 1 m più in basso): alzata 18 cm, pedata 35, un pianerottolo di 1,5 m ogni dieci gradini; scendono dal piano delle terme finché arrivano al suolo disegnato.
+       Il suolo del modello qui è circa 13 m più alto della fonte («18 metres below»): la scala ovest scende circa 4 m (finché arriva al punto più alto del suolo di traverso; il lato ovest resta su un riempimento), a est il suolo arriva quasi al piano delle terme e la scala non nasce. */
+    var GT=RM.hGrezza(68,10)-.1, hsT=function(lx,lz){ return RM.hSuolo(68+lx,10+lz)-GT; };                                    // il suolo disegnato, misurato dalla base del gruppo
+    [-1,1].forEach(function(q){ var xs=q*2.75, y=0, z=3.75, k=0, A=.018, PD=.035, PL=.15, g=function(za,zb){ return Math.min(hsT(xs-1.1,za),hsT(xs+1.1,za),hsT(xs,za),hsT(xs-1.1,zb),hsT(xs+1.1,zb),hsT(xs,zb)); };
+      function gradino(len,yt){ var yb=Math.min(g(z,z+len),yt)-.1; B.scatola(2.2,yt-yb,len,xs,yb,z+len/2,P.travertino).scatola(.12,yt+.1-yb,len,xs-1.16,yb,z+len/2,P.mattone); if(!RM.piccolo||q>0) B.scatola(.12,yt+.1-yb,len,xs+1.16,yb,z+len/2,P.mattone); z+=len; }      // gradino, col suo pezzo di parapetto ai due lati (sui telefoni, alla scala ovest, solo verso valle: lì il suolo sale verso est e il parapetto a monte è quasi interrato; tetto dei triangoli)
+      var gM=function(za,zb){ var m=-1e9, i, zz; for(i=0;i<=8;i++) for(zz=za;zz<=zb+1e-6;zz+=(zb-za)/2) m=Math.max(m,hsT(xs-1.1+2.2*i/8,zz)); return m; };      // il punto più alto del suolo sotto il gradino: qui il terreno scende anche di traverso, verso ovest
+      while(k<60 && y-A>gM(z,z+PD)+.004){ y-=A; gradino(PD,y); k++; if(k%10===0 && y-A>gM(z,z+PL)+.004) gradino(PL,y); }
+    });      // lo zoccolo dove il bordo dell'Oppio scende, «on the edge of the slope overhanging the Colosseum» (Platner e Ashby)
  }},      // corpo centrale di circa 190 x 212 m, verso il lato nord del recinto (it.wikipedia, da Caruso e Volpe); il caldarium tondo è schematico
  {id:'caracalla', nome:'Terme di Caracalla', x:59,z:150, ry:-.78, zone:[[0,0,25]], et:1, fa:function(B){ termeCaracalla(B); }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner)
  {id:'diocleziano', nome:'Terme di Diocleziano', x:101,z:-122, ry:-.78, zone:[[0,0,27.5]], et:1, fa:function(B){ termeDiocleziano(B); }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner)
@@ -3214,23 +3271,44 @@ var M=[
     Concordia fino all'avvallamento fra le due cime; la seconda, che sale da lì all'Arx davanti al tempio di Giunone Moneta, è una delle tre letture della fonte (il prolungamento),
     e il suo tracciato è schema. Larghezza (4 m), gradini e sponde: schema. I Centum Gradus di Tacito (Historiae III 71) non hanno un posto: «of which nothing further is known». */
  {id:'scalegemonie', nome:'Scale Gemonie', etichetta:'Scale Gemonie', x:-10.45,z:-7.9, ry:0, zone:[], fa:function(B){
-    var X=-10.45, Z=-7.9, hs=suSuolo(X,Z,0), ultimo=-1e9;
+    var X=-10.45, Z=-7.9, G=RM.hGrezza(X,Z)-.1, ultimo=-1e9;      // G: la quota del gruppo (o.quota-.05 nel ciclo in fondo al file). 5 dicembre 2026 (giro 2 ter): prima le quote venivano da suSuolo, che misura dal minimo di RM.h in un raggio di 50 m (quota()): il gruppo stava 37 cm di unità più in alto, e la scala partiva 3 m sopra il suolo con un muro davanti al piede
+    function hs(lx,lz){ return RM.hSuolo(X+lx,Z+lz)-G; }
     /* 5 dicembre 2026 (giro 2 bis): prima ogni gradino era un blocco bianco di travertino alto 3 m e largo 4, e la scala era un nastro bianco sottile, alta sul terreno
        dove il pendio scende. Ora, come la via di San Pietro in Carcere di oggi (fotografia guardata: una scala larga fra due parapetti, con i pianerottoli): pedata
        di 60 cm, ogni gradino un riempimento di tufo fino al terreno, la pedata e il filo dell'alzata di travertino, due parapetti di mattone alti un metro.
        L'alzata segue il pendio del modello (rilievo accentuato 1,8 volte); larghezza, materiali e parapetti sono schema. */
-    var E=.012;
-    function rampa(Q,lato){ var i, k, L=0, seg=[], gr=[];      // Q: il tracciato (prima si chiamava P e copriva i colori: i gradini prendevano il travertino per caso)
-      for(i=0;i<Q.length-1;i++){ var l=Math.hypot(Q[i+1][0]-Q[i][0],Q[i+1][1]-Q[i][1]); seg.push(l); L+=l; }
-      var n=Math.max(8,Math.round(L/.06)), d=L/n, j=0, t0=0;
-      for(k=0;k<n;k++){ var m=(k+.5)*d; while(j<seg.length-1&&m>t0+seg[j]){ t0+=seg[j]; j++; } var u=(m-t0)/seg[j], ax=Q[j][0], az=Q[j][1], dx=Q[j+1][0]-ax, dz=Q[j+1][1]-az, ll=Math.hypot(dx,dz);
-        var cx=ax+dx*u-X, cz=az+dz*u-Z, nx=-dz/ll, nz=dx/ll, h0=hs(cx,cz), h1=hs(cx+nx*lato,cz+nz*lato), h2=hs(cx-nx*lato,cz-nz*lato), y=Math.max(h0,h1,h2)+.03, yb=Math.min(h0,h1,h2)-.05;
-        y=Math.max(y,ultimo+.004); ultimo=y; var an=Math.atan2(dx,dz); gr.push([cx,cz,y,yb,an]);
-        B.dentro(cx,0,cz,an,function(B){ B.quad([lato,yb,-d/2],[-lato,yb,-d/2],[-lato,y-E,-d/2],[lato,y-E,-d/2],P.tufo).quad([lato,yb,d/2],[lato,yb,-d/2],[lato,y,-d/2],[lato,y,d/2],P.tufo).quad([-lato,yb,-d/2],[-lato,yb,d/2],[-lato,y,d/2],[-lato,y,-d/2],P.tufo);      // il riempimento fino al terreno: solo la fronte e i due fianchi (5 dicembre: dietro lo copre il gradino dopo, sotto c'è il terreno; 6 triangoli invece di 12)
-          B.quad([-lato,y,-d/2],[-lato,y,d/2],[lato,y,d/2],[lato,y,-d/2],P.travertino).quad([lato,y-E,-d/2],[-lato,y-E,-d/2],[-lato,y,-d/2],[lato,y,-d/2],P.travertino); }); }      // la pedata e il filo dell'alzata
-      for(k=0;k<n;k+=3){ var g=gr.slice(k,k+3), c=g[Math.floor((g.length-1)/2)], top=-1e9, bot=1e9;                               // i parapetti, uno ogni tre gradini
-        g.forEach(function(q){ top=Math.max(top,q[2]); bot=Math.min(bot,q[3]); });
-        B.dentro(c[0],0,c[1],c[4],function(B){ [-1,1].forEach(function(q){ B.scatola(.05,top+.1-bot,d*g.length,q*(lato+.025),bot,0,P.mattone); }); }); } }
+    /* 5 dicembre 2026 (giro 2 ter, riserva 601). Prima: pedate tutte di 60 cm e alzate quanto il pendio (da mezzo centimetro a 51 cm: salti e tratti a scivolo), parapetti a
+       blocchi di tre gradini col profilo a dente di sega, e un muro davanti al piede. Ora l'alzata è sempre di 20 cm e la pedata cambia col pendio: dove il terreno è piano i
+       gradini si allungano in pianerottoli, dove è ripido si accorciano (fino a circa 23 cm nel tratto più ripido, che nel modello è 1,8 volte il vero). Ogni gradino sta sopra
+       il terreno disegnato (il più alto fra il mezzo e le due sponde), il primo parte dal suolo. I parapetti di mattone vanno da gradino a gradino fino a terra e hanno la
+       copertina di travertino, come in via di San Pietro in Carcere oggi (fotografia guardata: «On the way to Via di San Pietro in Carcere - panoramio.jpg», Patrick Nouhailler,
+       CC BY-SA 3.0). Le sponde del tracciato si raccordano ad angolo ai gomiti (niente buchi fra due tratti). Alzata, pedata e copertina sono schema. */
+    var A=.02, W=.05, DS=.005;                                                                    // alzata (20 cm), spessore dei parapetti, passo dei campioni lungo il tracciato
+    function rampa(Q,lato){ var i, k, j, L=0, t=[0], nn=[], mm=[];      // Q: il tracciato (prima si chiamava P e copriva i colori: i gradini prendevano il travertino per caso)
+      Q=Q.map(function(p){ return [p[0]-X,p[1]-Z]; });
+      for(i=0;i<Q.length-1;i++){ var dx=Q[i+1][0]-Q[i][0], dz=Q[i+1][1]-Q[i][1], l=Math.hypot(dx,dz); L+=l; t.push(L); nn.push([-dz/l,dx/l]); }      // nn: il lato «sinistro» di ogni tratto
+      for(i=0;i<Q.length;i++){ var a=nn[Math.max(0,i-1)], b=nn[Math.min(nn.length-1,i)], dd=1+a[0]*b[0]+a[1]*b[1]; mm.push([(a[0]+b[0])/dd,(a[1]+b[1])/dd]); }      // mm: lo spigolo a ugnatura ai gomiti
+      function E(s,off){ for(j=0;j<nn.length-1&&s>t[j+1];j++); var u=Math.min(1,Math.max(0,(s-t[j])/(t[j+1]-t[j]))), p=Q[j], q=Q[j+1];      // il punto a distanza off dal mezzo, alla lunghezza s
+        return [(p[0]+off*mm[j][0])*(1-u)+(q[0]+off*mm[j+1][0])*u, (p[1]+off*mm[j][1])*(1-u)+(q[1]+off*mm[j+1][1])*u, j]; }
+      var n=Math.ceil(L/DS), pr=-1e9, y0=null, liv=[], camp=[];
+      for(k=0;k<n;k++){ var s=(k+.5)*L/n, c=E(s,0), e1=E(s,lato), e2=E(s,-lato), h0=hs(c[0],c[1]), h1=hs(e1[0],e1[1]), h2=hs(e2[0],e2[1]);
+        pr=Math.max(pr,Math.max(h0,h1,h2)+.03,ultimo+A); if(y0===null) y0=pr;      // la seconda rampa parte un gradino sopra l'ultimo della prima (al gomito le pedate si sovrappongono: alla stessa quota lampeggerebbero)
+        var lv=y0+Math.ceil((pr-y0)/A-1e-6)*A; camp.push([s,lv,c[2],Math.min(h0,h1)-.05,Math.min(h0,h2)-.05]); }      // il livello del gradino: il primo multiplo dell'alzata sopra il terreno
+      var gr=[], g=null;
+      camp.forEach(function(c,k){ var sa=k*L/n, sb=(k+1)*L/n; if(g&&g.y===c[1]&&g.j===c[2]){ g.sb=sb; g.bs=Math.min(g.bs,c[3]); g.bd=Math.min(g.bd,c[4]); } else { g={sa:sa,sb:sb,y:c[1],j:c[2],bs:c[3],bd:c[4]}; gr.push(g); } });      // un gradino per ogni tratto allo stesso livello, spezzato ai gomiti
+      var prec=null;
+      gr.forEach(function(g){ var y=g.y, p0=prec?prec.y:Math.min(g.bs,g.bd);
+        function V(s,off,yy){ var e=E(s,off); return [e[0],yy,e[1]]; }
+        var La=g.sa, Lb=g.sb;
+        B.quad(V(La,lato,y),V(Lb,lato,y),V(Lb,-lato,y),V(La,-lato,y),P.travertino);                                    // la pedata
+        if(y>p0+1e-4) B.quad(V(La,-lato,p0),V(La,lato,p0),V(La,lato,y),V(La,-lato,y),P.travertino);                         // l'alzata (al primo gradino, dal suolo)
+        [[lato+W,lato,g.bs],[-lato,-lato-W,g.bd]].forEach(function(q){ var hi=q[0], lo=q[1], bt=q[2], top=y+.1, tp=prec?prec.y+.1:bt;      // i parapetti, da terra a 1 m sopra la pedata, con la copertina; hi: la faccia verso il lato sinistro, lo: verso il destro
+          if(!RM.piccolo) B.quad(V(La,hi,top),V(Lb,hi,top),V(Lb,lo,top),V(La,lo,top),P.travertino);                    // la copertina (non sui telefoni: tetto dei triangoli, giro 2 ter)
+          B.quad(V(La,hi,bt),V(Lb,hi,bt),V(Lb,hi,top),V(La,hi,top),P.mattone).quad(V(Lb,lo,bt),V(La,lo,bt),V(La,lo,top),V(Lb,lo,top),P.mattone);      // le due facce
+          if(top>tp+1e-4) B.quad(V(La,lo,tp),V(La,hi,tp),V(La,hi,top),V(La,lo,top),P.mattone);                       // il gradino del parapetto, verso valle
+          if(g===gr[gr.length-1]) B.quad(V(Lb,hi,bt),V(Lb,lo,bt),V(Lb,lo,top),V(Lb,hi,top),P.mattone); });            // la testa del parapetto in cima
+        prec=g; });
+      ultimo=prec.y; }
     rampa([[-10.45,-7.9],[-11.4,-8.4],[-12.5,-9.3],[-13.6,-10],[-14.6,-10.4],[-15.4,-10.45]],.19);                           // le Scale Gemonie, sul tracciato di via di San Pietro in Carcere (5 m più a nord dove la via moderna rasenta il Tabularium del modello)
     rampa([[-15.4,-10.45],[-16.2,-11.6],[-17,-12.6],[-17.4,-13.2]],.16);                                                                // i Gradus Monetae fino al tempio sull'Arx (prolungamento: una delle letture della fonte; tracciato schema)
  }},
@@ -3594,6 +3672,7 @@ Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFer
    lo stesso giorno il circo è stato spostato e girato (VARIANO), e il rettangolo ne copriva solo un pezzo. Ora è girato col circo e lo copre tutto (35 x 13 unità); la pista sta a
    6,04 (raggi verticali su 385 punti: il suolo usciva di 1-3 cm in 34), il piano 40 cm sotto. Se il circo cambia posto o quota, va rifatto */
 (RM.pianiFermi||(RM.pianiFermi=[])).push([VARIANO.x,VARIANO.z,Math.cos(VARIANO.ry),Math.sin(VARIANO.ry),17.5,6.5,6.00]);
+RM.pianiFermi.push([6.49,-1.39,Math.cos(-.569),Math.sin(-.569),4.97,1.35,.75]);      // basilica Emilia (giro 2 ter): il piano fermo anche sugli assi della basilica, che il rettangolo emilia4dic, fatto sugli assi del mondo, non copre agli angoli
 /* (FERMI_TAB, ultima riga) ottavia 2; piazza del Pantheon 0,5: qui il suolo scende 60 cm sotto il piano del Pantheon, perché il lastricato della piazza sta 30 cm sotto quel piano e il suolo lo copriva (raggi verticali: a meno di 2 mm in cinque punti) */
 M.forEach(function(o){
   var h=PENDIO[o.id]?null:RM.hGrezza(o.x,o.z)-.05; o.quota=h;
@@ -3713,7 +3792,7 @@ M.forEach(function(o){
    (nessun materiale nuovo, un disegno in più), perché possa seccarsi: dal 537, come le altre fontane del modello quando i Goti tagliano gli acquedotti (scelta del modello:
    nessuna fonte letta dice quando la vasca restò senz'acqua). Prima l'acqua restava azzurra anche nel palazzo in rovina dell'800. */
 (function(){ var o=perId.domusflavia; if(!o||!o.g) return; var B=new RM.Costruttore();
-  B.dentro(0,1.1,0,0,function(B){ B.scatola(2.7,.03,3.4,-.31,.14,1.21,P.acqua); [-2.74,1.99].forEach(function(x){ B.cilindro(.49,.02,x,.16,6.36,P.acqua,null,14); }); });      // 5 dicembre 2026: sulla pianta nuova della Flavia
+  B.dentro(0,1.1,0,0,function(B){ B.scatola(2.7,.03,3.4,-.31,.14,1.21,P.acqua); [-2.74,1.99].forEach(function(x){ var g=new THREE.CylinderGeometry(1,1,.02,20); g.scale(.39,1,.81); g.translate(x,.17,6.36); B.geo(g,P.acqua); }); });      // 5 dicembre 2026: sulla pianta nuova della Flavia; giro 2 ter: i ninfei ovali
   var m=B.maglia(o.mat); m.customDepthMaterial=o.mat.userData.ombra; m.castShadow=false; m.receiveShadow=o.g.receiveShadow; o.g.add(m); o.vasca=m; })();
 /* Lo spaccato della basilica di Massenzio (29 novembre 2026; l'utente: «fai vedere il colosso con uno spaccato della basilica»). La basilica ha due geometrie fatte dalla
    stessa funzione (basilicaMassenzio): quella intera e quella aperta, senza tetti, volta della navata, volte e parte alta della navata sud, semicupola dell'abside ovest.

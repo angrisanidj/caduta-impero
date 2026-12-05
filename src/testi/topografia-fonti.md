@@ -2822,3 +2822,77 @@ Misure e fonti per esteso in `src/testi/caserme-fonti.md`. In breve:
 ### Passo 8, chiese (NON fatto per il tempo)
 
 - Nessuna chiesa toccata; riserva 616.
+
+## Giro 2 ter: il centro, cinque punti (5 dicembre 2026)
+
+Chiude cinque punti rimasti brutti dopo il giro 2 bis (riserve 580, 599, 600, 601, 602, 604). Voci di Platner e Ashby (*A Topographical Dictionary of Ancient Rome*, 1929, LacusCurtius) e immagini di Wikimedia Commons guardate il 5 dicembre 2026; le immagini restano fuori dalla pagina.
+
+### Passo 1, le Scale Gemonie dal piede (`js/monumenti.js`, `js/dati.js`)
+
+- Platner e Ashby, *Scalae Gemoniae*: già letta nel giro 2 bis; la voce non dà larghezza, materiale, alzata né numero dei gradini.
+- Immagini guardate: «On the way to Via di San Pietro in Carcere - panoramio.jpg» (Patrick Nouhailler, CC BY-SA 3.0): la scala di oggi accanto a San Giuseppe dei Falegnami, a rampe fra parapetti di mattone con una copertina chiara di travertino, gradini bassi e pianerottoli; «Tabularium Via di San Piètro in Càrcere 00186 Roma RM Italy.jpg» (Spudgun67, CC0).
+- Causa del muro al piede, trovata nel codice: le quote dei gradini venivano da `suSuolo`, che misura dal minimo di `RM.h` in un raggio di 50 m, mentre il gruppo del monumento sta a `RM.hGrezza` del centro meno 10 cm: la scala stava 3,7 m più in alto del suolo disegnato, e il riempimento del primo gradino faceva un muro alto 3 m davanti al piede. Lo stesso modo di misurare (`suSuolo` in un gruppo che non è in `PENDIO`) lo usano anche le scale delle terme di Tito (passo 5) e il piazzale del mausoleo di Adriano: per quest'ultimo non è stato guardato (riserva).
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Piede della scala | — | primo gradino 3,7 m sopra il suolo, con davanti la fronte del riempimento (un muro scuro di 4 x 3 m) | il primo gradino parte dal suolo disegnato (3 cm sopra) | errore nostro, del 4-5 dicembre |
+| Gradini | nessuna misura nella fonte; scala di oggi a gradini bassi con pianerottoli | pedata fissa di 60 cm, alzata uguale al pendio del modello: da 0,5 a 51 cm (tratti a scivolo e salti) | alzata fissa di 20 cm, pedata secondo il pendio: pianerottoli di qualche metro dove il terreno è piano, gradini di circa 23 cm nel tratto più ripido; ogni gradino sopra il terreno disegnato | il tratto più alto è 1,8 volte più ripido del vero (rilievo accentuato): lì la scala è più erta di quanto fosse; alzata e pedata sono schema |
+| Parapetti | parapetti di mattone con copertina di travertino (fotografia di oggi) | blocchi di mattone ogni tre gradini, profilo a dente di sega, nessuna copertina | parapetti continui da gradino a gradino, da terra a 1 m sopra la pedata, copertina di travertino; ai gomiti le sponde si raccordano ad angolo | il mattone resta scuro nelle facce in ombra (è la luce di tutta la città: giro 4) |
+| Riempimento di tufo | — | fronte e fianchi a vista | non si vede: lo coprono i parapetti, che arrivano a terra | — |
+
+### Passo 2, Domus Flavia: l'isola della vasca, le ali, i ninfei (`js/monumenti.js`, `js/dati.js`)
+
+- Platner e Ashby, *Domus Augustiana* (`Domus_Augustiana.html`, riletta): «in the centre was a large shallow open water basin»; nota 2: «An octagonal maze has been reconstructed in the centre from rather insufficient indications»; il triclinio «was flanked by a nymphaeum on each side». La voce non dà la forma dei ninfei né le stanze delle ali.
+- Immagini guardate: «Domus Flavia.png» (Cristiano64, CC BY-SA 3.0), pianta ricostruita: nella vasca (circa 26 x 33 m) un labirinto ottagonale di circa 20 m con al centro «fons cum octangula insula»; ala nord-ovest: due triclini, l'aula ottagonale, due triclini; ala sud-est: un cortile con la fontana a esedra, due triclini affiancati, l'oecus, due triclini, un altro cortile a esedra; ai lati del triclinio due cortili porticati con un ninfeo ovale (circa 9 x 18 m, misurato sulla pianta alla scala dei 100 m di larghezza) e un'isola ovale dentro. «Upper Peristyle Octagonal Fountain.jpg» (MumblerJamie, CC BY-SA 2.0): oggi anelli ottagonali di muretti bassi di mattone, nel prato.
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Isola della vasca | labirinto ottagonale di circa 20 m (pianta), ricostruito «from rather insufficient indications» | non c'era | quattro gradoni ottagonali (mattone, travertino, mattone, marmo) di 21, 16, 11 e 5 m, appena sopra l'acqua | il labirinto non è disegnato: gradoni come schema, detto in scheda |
+| Ala nord-ovest | due triclini, aula ottagonale, due triclini (pianta) | un blocco pieno di 13 x 68 m alto 18, col tetto | cinque stanze alte 12 m, ognuna col suo tetto a falde, e in mezzo l'aula ottagonale alta 14 m col tetto a padiglione | altezze e tetti: schema |
+| Ala sud-est | cortile a esedra, due triclini, oecus, due triclini, cortile a esedra (pianta) | un blocco pieno di 20 x 60 m alto 18 | due cortili aperti con la fontana a esedra e una vasca, due coppie di triclini coi loro tetti, l'oecus alto 15 m | l'ala finisce sempre 5 m prima del contorno (Domus Augustana del modello) |
+| Ninfei ai lati del triclinio | ovali di circa 9 x 18 m con un'isola ovale (pianta) | vasche tonde di 12 m | vasche ovali di 9 x 18 m con l'isola ovale di 3 x 11 m; l'acqua (`ACQUA_FLAVIA`) ovale anche lei, asciutta dal 537 come prima | — |
+| Facce alla stessa quota | — | — | i piedi dei muri delle ali stanno da 40 cm a 1,6 m sotto il pavimento (mai alla stessa quota di un altro fondo); il fondo del ninfeo 40 cm sopra quello del cortile | nel collaudo: Domus Flavia senza casi, sparito anche un punto della Domus Augustana |
+
+Triangoli della Domus Flavia (maglia del monumento, misurati nella pagina): da 6.684 a 7.418 (+734).
+
+### Passo 3: la basilica Emilia a trapezio (riserva 602)
+
+- Fonte: il contorno dei resti su OpenStreetMap, relazione 1766532 (scaricata dall'interfaccia 0.6 il 5 dicembre), riportato sugli assi della basilica del modello (centro 6,49; -1,39; ry -0,569). Angoli in unità del modello (1 = 10 m): sud-ovest (-4,98; 1,07), (-4,83; 1,10), (-4,39; 1,345); nord-ovest (-4,31; -1,36); nord-est (4,93; -1,26); sud-est (4,97; 1,17). Il lato verso la Curia è obliquo: all'angolo nord sta 6,6 m più dentro che all'angolo sud. Il lato verso il Foro (+z locale) resta lungo 99,4 m, come nella voce Basilica Aemilia di Platner e Ashby («fifteen arches»).
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Pianta | trapezio, lato ovest obliquo (contorno) | rettangolo 99,4 x 27 m: l'angolo nord sporgeva circa 6,6 m oltre il resto | trapezio: lato sud 99,4 m, lato nord 92,8 m, lato ovest obliquo di 27,8 m (`EMILIA_NO`, `cunEmilia` in `js/monumenti.js`) | la piccola rientranza dell'angolo sud-ovest dei resti (circa 2,5 m) non è disegnata |
+| Arcate | quindici verso il Foro (Platner) | quindici per lato | quindici verso il Foro, quattordici sul lato nord, più corto | il numero del lato nord è una scelta |
+| Navata alta e tetto | — | rettangolo di 91,4 m | rettangolo di 89,7 m, dentro il trapezio | schema |
+| Rovina dal 410 (`emiliarovina`) | — | pavimento e lati corti diritti | pavimento a trapezio, lato corto verso la Curia obliquo, quattordici pilastri sul lato nord | i pezzi caduti cambiano posto (stessa sequenza di numeri a caso, una chiamata in meno) |
+| Piano fermo | — | solo il rettangolo `emilia4dic` sugli assi del mondo | in più un piano sugli assi della basilica, a quota 0,75 come quello | — |
+
+Controlli: Argileto (strada 33) non toccata; il lato obliquo gli lascia più spazio, non meno. `CROLLI` non ha una voce per l'Emilia. Il corteo del 274 passa sulla via Sacra, dal lato del Foro, che non cambia. Il nome «Basilica Emilia» resta sullo stesso centro. Collaudo completo: nessuna classe cambiata.
+
+### Passo 4: Domus Tiberiana, sopra il clivo della Vittoria e la fronte verso il Foro (riserve 600 e 580)
+
+- Platner e Ashby, *Domus Tiberiana* (`Domus_Tiberiana.html`, riletta il 5 dicembre): «the double-tiered balcony above the clivus Victoriae», «the rooms behind it are supposed to be guard rooms»; sotto Adriano «the lofty guardrooms on the slope above vanished, in their turn, behind even more lofty vaults and arches»; Adriano «also built the majestic ramp by which one still ascends to the Palatine».
+- Platner e Ashby, *Clivus Victoriae* (pagina collettiva `cliva.html`, letta in un riassunto: il sito non lascia citare la voce intera): sale dal Velabro all'angolo nord del colle, gira a destra e passa sotto le sostruzioni della Domus Tiberiana; lastricato antico lungo tutto il percorso.
+- Fotografie guardate (Wikimedia Commons): «RomaPalatinoClivusVictoriaeDomusTiberiana.JPG» (MM, pubblico dominio): il clivo lastricato a basoli fra muri di mattone, con pilastri e vani a destra; «Domus Tiberiana in Rome (1).jpg» (Tournasol7, CC BY-SA 4.0): stanze di servizio con archi alti di mattone, muri a filari con ricorsi di tufo; «Foro romano - santa Maria Antiqua 00754.JPG» (Lalupa, CC BY-SA 3.0): la fronte verso il Foro dietro Santa Maria Antiqua, pareti alte di mattone a pilastri, archi e nicchie su più ordini, fori da ponteggio. Restano fuori dalla pagina.
+
+| Che cosa | Fonte o fotografia | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Fronte della rampa verso il Foro | pareti di mattone ad archi su più ordini (fotografia 3) | parete bruna con trenta finestrelle a zig-zag e un ingresso | quattro ordini di quattro archi veri (`arcate`) con la stanza in ombra dietro; l'ingresso è l'arco più basso | numero e misura degli archi: schema; le cinque rampe non si leggono più da fuori |
+| Il palazzo sopra il clivo | «vaults and arches» di Adriano; il clivo «passes under the substructures» | non disegnato (la via 39 corre davanti, a 10-24 m) | quattro muri di traverso (palazzo x -3,3, -2,5, -1,7, -0,9) alti fino al balcone: arco di 10 m sopra la via, due archi alti, cornici di travertino; in cima un ponte lastricato davanti al balcone | posto, numero, passo, misure: schema; arco centrato sulla via misurata coi raggi (via e marciapiedi larghi 8,8-9,2 m lungo i muri) |
+
+Triangoli della Domus Tiberiana: circa +1.750 (vista d'insieme del 300 da 2.021.040 a 2.022.790). Collaudo: `strade.dentroMonumenti` +1 in ogni anno, il caso «via 39 sotto Domus Tiberiana», cioè la via che passa sotto il ponte, come chiesto; il collaudo non è stato cambiato.
+
+### Passo 5: Terme di Tito, la scala verso il Colosseo (riserva 604)
+
+- Fonte (già letta nel giro 2 bis): Platner e Ashby, *Thermae Titi*: «On the south side a wide flight of steps led down to the paved area around the Colosseum, 18 metres below». Alzata e pedata non sono date: 18 e 35 cm sono scelte a misura d'uomo.
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Scale | una scalinata larga, 18 m di dislivello | due scale di dodici lastre inclinate, ai lati del caldarium, che misuravano il suolo da `quota()` (1 m più in basso della base del gruppo) e restavano sospese | a ovest del caldarium gradini veri (alzata 18 cm, pedata 35, pianerottolo di 1,5 m ogni dieci gradini) che scendono finché arrivano al punto più alto del suolo disegnato sotto il gradino; parapetti di mattone gradino per gradino; a est il suolo è quasi al piano delle terme e la scala non nasce | il modello scende circa 4 m invece di 18, perché il terreno qui è più alto del vero: detto in scheda, si corregge col lavoro sul rilievo |
+
+Il terreno non è stato toccato. Al primo tentativo la scala scendeva fino al punto più basso del suolo e restava sepolta di 3,5 m sul lato est (il suolo scende anche di traverso): il collaudo l'ha vista (`piani.suoloSopra` +1) e la regola è passata al punto più alto.
+
+### Passo 6: la porta della Curia
+
+- Fotografia guardata (Wikimedia Commons): «Bronze doors San Giovanni in Laterano 2006-09-07.jpg» (Jastrow, CC BY 2.5): i battenti di bronzo antichi della Curia, portati in San Giovanni in Laterano nel Seicento, a riquadri bordati di borchie e stelle; oggi verdi di patina (colore medio della parte centrale della fotografia: 75, 85, 62). Nessuna doratura.
+- Nel modello i battenti erano del bronzo dorato dei tetti (`P.bronzo`, che lo shader rende lucido: da terra giallo oro acceso). Ora sono del bronzo scuro delle statue (`P.statua`, colore della tavolozza, nessun materiale nuovo), in `curiaAula`, quindi anche per Sant'Adriano. Il verde di oggi è patina e non è disegnato: è una scelta, perché nessuna fonte letta dice di che colore fosse il bronzo fra il 300 e l'852. Riquadri e borchie non sono disegnati.

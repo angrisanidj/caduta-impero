@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 05/12/26, 12:07 (commit 22a44b0). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 05/12/26, 13:50 (commit 6f341ca). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -113,7 +113,7 @@ Casi per anno: 235 93, 300 93, 410 92, 550 90, 800 90, 852 90
 55. casa (tipo 1, forma 1) incassata di 2.6 m a monte — quanto 2.6 — x -52.4, z -515.4 — Colonna Traiana (149 m) — tutti gli anni
 56. casa (tipo 2, forma 2) incassata di 4.4 m a monte — quanto 4.4 — x 1445.2, z 700.5 — San Giovanni in Laterano (190 m) — tutti gli anni
 57. casa (tipo 1, forma 1) incassata di 4.3 m a monte — quanto 4.3 — x 1548.4, z 59.2 — Horti di Mecenate (292 m) — tutti gli anni
-58. casa (tipo 2, forma 2) incassata di 2.9 m a monte — quanto 2.9 — x 745.4, z -43.5 — Terme di Tito (124 m) — tutti gli anni
+58. casa (tipo 2, forma 2) incassata di 2.9 m a monte — quanto 2.9 — x 745.4, z -43.5 — Terme di Tito (127 m) — tutti gli anni
 59. casa (tipo 2, forma 2) incassata di 3 m a monte — quanto 3 — x -295.8, z 762.5 — Circo Massimo (145 m) — tutti gli anni
 60. casa (tipo 0, forma 0) incassata di 4.5 m a monte — quanto 4.5 — x 1550.5, z 880.1 — San Giovanni in Laterano (148 m) — tutti gli anni
 61. casa (tipo 2, forma 2) incassata di 2.8 m a monte — quanto 2.8 — x 806.2, z -152.9 — Terme di Traiano (170 m) — tutti gli anni
@@ -220,15 +220,15 @@ Casi per anno: 235 28, 300 28, 410 32, 550 30, 800 30, 852 31
 13. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
 14. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.9 — Horti Spei Veteris — tutti gli anni
 15. Horti di Cesare (dentro di sé): 5 punti — quanto 5 — x -1524.1, z 1254 — Horti di Cesare — tutti gli anni
-16. Basilica di Massenzio (dentro di sé): 2 punti — quanto 2 — x 281.8, z 91.8 — Basilica di Massenzio — 410, 550, 800, 852
-17. Terme di Traiano (dentro di sé): 3 punti — quanto 3 — x 1044.7, z -23.7 — Terme di Traiano — tutti gli anni
-18. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-19. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
-20. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
-21. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
-22. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
-23. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
-24. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 67.2, z 256.2 — Domus Tiberiana — tutti gli anni
+16. Domus Tiberiana (dentro di sé): 2 punti — quanto 2 — x 57.2, z 247.1 — Domus Tiberiana — tutti gli anni
+17. Basilica di Massenzio (dentro di sé): 2 punti — quanto 2 — x 281.8, z 91.8 — Basilica di Massenzio — 410, 550, 800, 852
+18. Terme di Traiano (dentro di sé): 3 punti — quanto 3 — x 1044.7, z -23.7 — Terme di Traiano — tutti gli anni
+19. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+20. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
+21. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
+22. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
+23. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
+24. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
 25. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
 26. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
 27. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
@@ -350,14 +350,14 @@ Casi per anno: 235 90, 300 94, 410 59, 550 147, 800 405, 852 230
 97. fuori — quanto 1 — x -632.1, z -18 — Propileo del portico d'Ottavia (71 m) — 235, 235
 98. fuori — quanto 1 — x -635.9, z -32.7 — Portico d'Ottavia (75 m) — 300
 99. fuori — quanto 1 — x 525.1, z 362.5 — Colosseo (54 m) — 235, 300
-100. fuori — quanto 1 — x 620.6, z 161.1 — Terme di Tito (52 m) — 235, 235, 300, 300
+100. fuori — quanto 1 — x 620.6, z 161.1 — Colosseo (53 m) — 235, 235, 300, 300
 101. fuori — quanto 1 — x 287.9, z -577.3 — Terme di Costantino (81 m) — 235, 235, 300
 102. fuori — quanto 1 — x 625.6, z 174.9 — Colosseo (44 m) — tutti gli anni
 103. fuori — quanto 1 — x 289.2, z -588.3 — Terme di Costantino (74 m) — 235
 104. fuori — quanto 1 — x 412.2, z 512.8 — Tempio di Claudio (171 m) — 235, 300
 105. fuori — quanto 1 — x 406.5, z 528.5 — Domus Augustana e stadio palatino (169 m) — 235
 106. fuori — quanto 1 — x -664.8, z -60.6 — Portico d'Ottavia (102 m) — 235
-107. fuori — quanto 1 — x 646.3, z 171.1 — Terme di Tito (45 m) — 235, 300, 300
+107. fuori — quanto 1 — x 646.3, z 171.1 — Terme di Tito (48 m) — 235, 300, 300
 108. fuori — quanto 1 — x 647, z 194.1 — Colosseo (43 m) — 235, 300
 109. fuori — quanto 1 — x 561.2, z 377.1 — Colosseo (59 m) — 235, 300
 110. fuori — quanto 1 — x 304, z -609.1 — Terme di Costantino (73 m) — 300
@@ -830,9 +830,9 @@ Casi per anno: 235 19, 300 19, 410 19, 550 21, 800 25, 852 27
 2. Stadio di Domiziano e Terme di Nerone e di Alessandro — quanto 450 — x -955, z -750 — Stadio di Domiziano — tutti gli anni
 3. Tempio della Pace e Santi Cosma e Damiano — quanto 225 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
 4. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 200 — x 45, z -70 — Fori — tutti gli anni
-5. Domus Flavia e Tempio di Apollo Palatino — quanto 250 — x 45, z 410 — Tempio di Apollo Palatino — tutti gli anni
-6. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
-7. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
+5. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
+6. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
+7. Domus Flavia e Tempio di Apollo Palatino — quanto 225 — x 55, z 400 — Tempio di Apollo Palatino — tutti gli anni
 8. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
 9. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 175 — x 15, z -340 — Mercati di Traiano — tutti gli anni
 10. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 20, z -55 — Fori — 235, 300, 410, 550

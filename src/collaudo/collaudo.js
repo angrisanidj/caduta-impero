@@ -98,7 +98,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
       pts.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }); function cr(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); } var lo=[], up=[];
       pts.forEach(function(p){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }); for(var k=pts.length-1;k>=0;k--){ var p=pts[k]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
       return {mon:m.id, h:lo.slice(0,-1).concat(up.slice(0,-1))}; }).filter(function(q){ return q.h.length>2; });
-  var VIE_PASSANTI={castranova:[13]};      // 5 dicembre 2026: la strada 13 (via del Laterano) attraversa i Castra Nova entrando e uscendo dai due varchi dei muri ovest ed est (js/monumenti.js); il recinto è disegnato attorno a lei
+  var VIE_PASSANTI={castranova:[13], tiberiana:[39]};      // 5 dicembre 2026: la strada 13 (via del Laterano) attraversa i Castra Nova entrando e uscendo dai due varchi dei muri ovest ed est (js/monumenti.js); il recinto è disegnato attorno a lei
   function dentroH(H,x,z){ for(var i=0;i<H.length;i++){ var a=H[i], b=H[(i+1)%H.length], L=Math.hypot(b[0]-a[0],b[1]-a[1])||1; if(((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))/L<.5) return false; } return true; }
   for(var i=0;i<NS;i++){ var l=S[i], w=larghe(i), cur4=null, cur6=null;
     for(var k=0;k<l.length-1;k++){ var A0=l[k], B0=l[k+1], L=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]); if(L<1e-6) continue; var n=Math.max(1,Math.ceil(L/.3)), ux=(B0[0]-A0[0])/L, uz=(B0[1]-A0[1])/L;
@@ -110,6 +110,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
         /* dentro un monumento: raggio sul centro */
         var arco=strz.some(function(s){ return Math.hypot(s[0]-cx,s[1]-cz)<s[2]+.3; }) || porte.some(function(p){ return Math.hypot(p.x-cx,p.z-cz)<2.5; });
         if(!arco && !ponte){ var ys0=RM.quotaStrada(cx,cz); if(ys0!=null){ var col=colonna(cx,cz,function(t){ return t.o==='mon'; }), hit=null; for(var q=0;q<col.length;q++) if(col[q].y>ys0+.25){ hit=col[q]; break; }
+            if(hit&&(VIE_PASSANTI[MON[hit.t.mi].id]||[]).indexOf(i)>=0) hit=null;      // 5 dicembre 2026 (giro 2 ter): il clivo della Vittoria (via 39) passa sotto gli archi della Domus Tiberiana, come dice la fonte
             if(hit){ var mm=MON[hit.t.mi]; if(cur4&&cur4.mi===hit.t.mi){ cur4.n++; } else { cur4={mi:hit.t.mi,n:1}; caso(C4,cx,cz,'via '+i+' sotto '+(mm.nome||mm.id),Math.round((hit.y-ys0)*U*10)/10,{strada:i,monumento:mm.id}); } } else cur4=null; } else cur4=null; } else cur4=null;
         var zh=null; for(var q2=0;q2<ZH.length;q2++){ if((VIE_PASSANTI[ZH[q2].mon]||[]).indexOf(i)>=0) continue; if(dentroH(ZH[q2].h,cx,cz)){ zh=ZH[q2]; break; } }      // VIE_PASSANTI: vie che entrano e escono da un recinto per i varchi disegnati
         if(zh){ if(!(cur6&&cur6.mon===zh.mon)){ cur6={mon:zh.mon}; caso(C6,cx,cz,'via '+i+' dentro '+zh.mon,1,{strada:i,monumento:zh.mon}); } else C6._tutti[C6._tutti.length-1].quanto++; } else cur6=null; } } }
