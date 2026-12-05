@@ -12,13 +12,15 @@ var D=window.RM_DATI, P=RM.P, PI=Math.PI, elenco=(D.CHIESE||[]).map(function(c){
 if(!elenco.length) return;
 
 /* ---- I pezzi, in unità: pianta 1 x 1 (asse della navata lungo x, facciata a +x, abside a -x), alto 1 alla gronda; ogni istanza li porta alla misura della sua chiesa ---- */
+/* zoccolo (giro 3, riserva 276): sotto basilica, abside e rotonda il muro scende ancora di 0,4 volte l'altezza, così sui pendii il lato a valle non resta sollevato da terra;
+   sotto terra non si vede. Schema. Non sotto l'aula: la stessa forma fa anche l'oratorio sul tetto del monastero di San Silvestro, e lì lo zoccolo entrerebbe nel tetto (e il collaudo, che per la forma prende l'aula alta per un albero, la conta sospesa) */
 function aula(B){      // aula a una navata: muri, tetto a due falde, finestre alte sui fianchi, porta in facciata
   B.scatola(1,1,1,0,0,0,P.mattone).falde(1.03,.3,1.06,0,1,0,P.coppi,0,P.mattone);
   B.aperture(-.4,.5,.4,.5,5,.62,.22,.06).aperture(.4,-.5,-.4,-.5,5,.62,.22,.06);
   B.vano(.505,0,0,0,1,.24,.56);
 }
 function basilica(B){      // tre navate: la mediana più alta col cleristorio, le laterali basse con tetto a uno spiovente; tre porte in facciata
-  B.scatola(1,1,.5,0,0,0,P.mattone).falde(1.03,.2,.54,0,1,0,P.coppi,0,P.mattone);
+  B.scatola(1,.4,1,0,-.4,0,P.mattone).scatola(1,1,.5,0,0,0,P.mattone).falde(1.03,.2,.54,0,1,0,P.coppi,0,P.mattone);
   B.scatola(1,.56,.25,0,0,.375,P.mattone).scatola(1,.56,.25,0,0,-.375,P.mattone);
   [1,-1].forEach(function(s){ var y0=.56, y1=.68;      // tetto della navata laterale, dal muro della mediana in giù verso fuori
     B.quad([-.51,y1,.25*s],[.51,y1,.25*s],[.51,y0,.51*s],[-.51,y0,.51*s],P.coppi);
@@ -28,7 +30,7 @@ function basilica(B){      // tre navate: la mediana più alta col cleristorio, 
   B.aperture(-.4,.5,.4,.5,6,.2,.2,.04).aperture(.4,-.5,-.4,-.5,6,.2,.2,.04);
   B.vano(.505,0,0,0,1,.16,.5).vano(.505,0,.375,0,1,.08,.32).vano(.505,0,-.375,0,1,.08,.32);
 }
-function abside(B){ B.cilindro(1,1,0,0,0,P.mattone,null,14).cono(1.04,.42,0,1,0,P.coppi,14); }      // mezza è dentro la navata
+function abside(B){ B.cilindro(1,.4,0,-.4,0,P.mattone,null,14).cilindro(1,1,0,0,0,P.mattone,null,14).cono(1.04,.42,0,1,0,P.coppi,14); }      // mezza è dentro la navata
 function portico(B){      // portico in facciata: pilastri sul fronte, tetto a uno spiovente appoggiato alla facciata (a -x)
   for(var i=0;i<5;i++){ var z=-.45+.9*i/4; B.scatola(.16,.84,.06,.38,0,z,P.travertino); }
   B.scatola(1,.1,1.02,0,.84,0,P.travertino);
@@ -50,7 +52,7 @@ function chiostro(B){      // monastero: quattro corpi bassi attorno al chiostro
     C.scatola(1-(k%2?2*d:0),1,d,0,0,.5-d/2,P.intonaco).falde(1.02-(k%2?2*d:0),.26,d+.03,0,1,.5-d/2,P.coppi,0,P.intonaco);
     C.aperture(-.38,.501,.38,.501,6,.55,.14,.04,true).aperture(.3,.5-d-.001,-.3,.5-d-.001,4,.08,.3,.06); });
 }
-function rotonda(B){ B.cilindro(.5,1,0,0,0,P.mattone,null,18).cono(.54,.36,0,1,0,P.coppi,18); B.vano(.505,0,0,0,1,.18,.5); }
+function rotonda(B){ B.cilindro(.5,.4,0,-.4,0,P.mattone,null,18).cilindro(.5,1,0,0,0,P.mattone,null,18).cono(.54,.36,0,1,0,P.coppi,18); B.vano(.505,0,0,0,1,.18,.5); }
 var MODULI={aula:aula, basilica:basilica, abside:abside, portico:portico, atrio:atrio, chiostro:chiostro, rotonda:rotonda};
 
 /* ---- Le chiese. o: [x, z, ry, lunghezza, larghezza] dal contorno di OpenStreetMap (q21.txt, rettangolo più piccolo che lo contiene; il lato dell'abside è quello più stretto o
@@ -75,7 +77,7 @@ var FORME={
  'San Pietro in Vincoli':{o:[65.45,-15.6,-2.667,66.1,37], fasi:[[439,'b',{}]]},
  'Santa Cecilia':{o:[-78.46,54.76,-.485,53.3,24.3], fasi:[[499,'a',{L:30,W:14}],[820,'b',{p:820,at:820,ch:820}]]},
  'Santi Quattro Coronati':{o:[106.05,47.28,-.081,35.9,17.9], fasi:[[450,'a',{L:28,W:14}],[630,'b',{}],[850,'b',{amb:1}]]},
- "Sant'Agata dei Goti":{fasi:[[465,'a',{L:32,W:16,p:465}]], schema:1},
+ "Sant'Agata dei Goti":{fasi:[[465,'b',{L:30,W:20,at:465}]]},      // giro 3 (4 dicembre 2026): Krautheimer, Corpus I, «Era una basilica a tre navate», lunga m 30,08 con l'abside, larga m 20,11; c'era un atrio (prima: aula di 32 x 16, schema)
  'Santa Bibiana':{o:[198.4,-33.83,2.814,22.8,18.6], fasi:[[468,'a',{W:12,p:468}]], schema:1},
  'Santa Prassede':{o:[111.06,-41.3,.574,47.5,44.7], fasi:[[499,'a',{L:26,W:13}],[820,'b',{W:26,or:820,chd:820}]]},
  'San Martino ai Monti':{o:[106.91,-23.6,-.878,51,27.1], fasi:[[500,'a',{L:36,W:16}],[847,'b',{cant:3}]]},      // 1° dicembre 2026: basilica di Sergio II (844-847), non di Leone IV; prima 849 con sei anni di cantiere. Liber Pontificalis (Vignoli III, 1755), vita di Sergio II, c. XXXI: la chiesa «a fundamentis perfecit»; c. XLI: il fratello Benedetto l'aveva distrutta «initio suae exaltationis»; vita di Leone IV: «quam domnus Sergius praedecessor ejus noviter ab imis aedificaverat», Leone «decoravit ac depinxit». Qui l'aula sparisce fra l'843 e l'845 e la basilica sale dall'844 al 847 (cant:3), finita alla morte di Sergio (gennaio 847): anni scelti dentro il pontificato
@@ -100,7 +102,7 @@ var FORME={
  'Santa Maria Domine Rose':{fasi:[[850,'a',{L:18,W:9}]], schema:1},
  'Santa Prisca':{o:[-10.93,104.71,-2.799,34.6,19.9], fasi:[[499,'b',{}]], schema:1},
  'San Sisto Vecchio':{fasi:[[499,'a',{L:30,W:15,ch:850}]], schema:1},
- 'San Marcello':{o:[-27.33,-68.69,-2.868,55.2,29.6], fasi:[[418,'a',{W:16,p:418}]], schema:1},
+ 'San Marcello':{o:[-27.33,-68.69,-2.868,55.2,29.6], fasi:[[418,'b',{W:20,p:418}]], schema:1},      // giro 3: Krautheimer, Corpus II, la chiesa fra il 380 e il 450 «Presumably this was a basilica» (la pianta non si conosce); prima aula
  "Sant'Eusebio":{o:[153.35,-42.76,-2.106,52,19.8], fasi:[[499,'a',{p:499}]], schema:1},
  'San Giovanni a Porta Latina':{o:[138.09,169.76,2.525,25.3,22.1], fasi:[[496,'a',{L:22,W:12}],[772,'b',{}]]},
  'Santa Martina':{fasi:[[630,'a',{L:20,W:12}]], schema:1}
@@ -136,6 +138,9 @@ var NOTE={
  'San Silvestro in Capite':["Paolo I fa della sua casa un monastero, con un oratorio al piano alto e una chiesa dentro il recinto (Armellini)."],
  "Sant'Apollinare":["Adriano I la costruisce verso il 780: «tre piccole navi da tre colonne per lato» e una nave traversa in fondo (Armellini)."],
  'San Sisto Vecchio':["Accanto, il «monasterium Corsarum» della vita di Leone IV (Armellini)."],
+ "Sant'Agata dei Goti":["La chiesa di Ricimero, del V secolo. Krautheimer la ricostruisce dagli scavi: una basilica a tre navate su sei colonne per lato, lunga circa 30 metri con l'abside e larga circa 20, con un atrio davanti. Il posto e il verso nel modello sono una scelta."],
+ 'San Marcello':["La prima chiesa sorse fra il 380 e il 450 (Krautheimer, dai muri che restano). La sua pianta non si conosce: «probabilmente» era una basilica, e così è nel modello."],
+ 'Santa Bibiana':["Dedicata da papa Simplicio nel V secolo. La chiesa di oggi è una piccola basilica a tre navate, ma secondo Krautheimer i suoi muri sembrano del XII-XIII secolo: com'era quella del V secolo non si sa, e nel modello è un'aula."],
  'San Giovanni a Porta Latina':["Eretta da Gelasio I (492-496).","Riedificata da Adriano I nel 772, a tre navate su dieci colonne (Armellini)."],
  'Santa Martina':["Costruita sulle rovine del Secretarium Senatus (Armellini), che nel modello non c'è."]
 };
@@ -245,7 +250,7 @@ RM.moduli.push(function(anno){
     var mosso=false;
     G.lista.forEach(function(I){
       var p=RM.sfuma(I.dal-(I.cant||6),I.dal,anno)*(1-RM.sfuma(I.al-2,I.al,anno)); if(p===I.p0 || (RM.inViaggio && Math.abs(p-I.p0)<.002)) return; I.p0=p; mosso=true;      // all'arrivo il valore esatto (28 novembre 2026)
-      d.position.set(I.x,I.y,I.z); d.rotation.set(0,I.ry,0); d.scale.set(p>.01?I.sx:0,Math.max(p*I.sy,.001),p>.01?I.sz:0); d.updateMatrix(); G.m.setMatrixAt(I.k,d.matrix);
+      d.position.set(I.x,I.y,I.z); d.rotation.set(0,I.ry,0); d.scale.set(p>.01?I.sx:0,p>.01?Math.max(p*I.sy,.001):0,p>.01?I.sz:0); d.updateMatrix(); G.m.setMatrixAt(I.k,d.matrix);      // giro 3: una chiesa che non c'è ha la scala tutta a zero (prima l'altezza restava a 0,001: invisibile, ma il collaudo la contava)
     });
     if(mosso) G.m.instanceMatrix.needsUpdate=true;
   });

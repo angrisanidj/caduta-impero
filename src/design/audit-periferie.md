@@ -109,14 +109,14 @@ Per ogni settore: che cosa c'è nel modello; che cosa le fonti lette dicono che 
 | # | Che cosa | Fonte che lo colloca | Lavoro |
 |---|---|---|---|
 | 1 | I magazzini di Galba come edificio vero (tre cortili, celle, cinta) | Platner, Horrea Galbae; pianta marmorea | questo (fatto) |
-| 2 | Le tombe lungo le vie fuori porta (Appia, Flaminia, Salaria, Nomentana, Portuense, Ostiense, Trionfale) | Platner, voci delle vie; riserva 308 | tombe e campagna |
+| 2 | Le tombe lungo le vie fuori porta (Appia, Flaminia, Salaria, Nomentana, Portuense, Ostiense, Trionfale) | Platner, voci delle vie; riserva 308 | IN PARTE nel giro 3 (4 dicembre 2026): Appia, Latina, Flaminia e Salaria fuori porta hanno tombe generiche a istanze (279, schema detto nel piede; `modTombe` in `js/mura.js`) e il sepolcro di Lucilio Peto sulla Salaria; Nomentana, Portuense, Ostiense, Trionfale no (riserva 594) |
 | 3 | Le banchine e i magazzini lungo la riva sinistra fra Emporio e porta Ostiense, compresi i Seiani | Platner, Horrea Seiana; Lanciani p. 510 | questo (Seiani fatti); il resto delle banchine: altro |
 | 4 | Il suolo di città su piani senza case (Laterano, Celio sud, Caracalla, Gianicolo, Testaccio) | — (nessuna fonte dice che lì ci fosse costruito) | questo (corretto) |
-| 5 | Le basiliche e i monasteri fuori le mura nei secoli tardi (San Lorenzo, Sant'Agnese, San Paolo c'è) | Liber Pontificalis (non riletto qui) | tombe e campagna |
-| 6 | Le caserme della periferia (Castra Nova al Laterano, Castra Peregrina sul Celio, coorti dei vigili) | Platner (voci non lette in questo giro) | caserme, mercati e bagni |
-| 7 | La Marmorata con i blocchi di marmo sulla riva | Platner, Marmorata; Lanciani pp. 525 e 530 | altro (posto «further upstream under the west angle of the Aventine») |
+| 5 | Le basiliche e i monasteri fuori le mura nei secoli tardi (San Lorenzo, Sant'Agnese, San Paolo c'è) | Liber Pontificalis (non riletto qui) | non fatto nel giro 3: fuori dal riquadro della scena o senza una pianta letta (riserva 595) |
+| 6 | Le caserme della periferia (Castra Nova al Laterano, Castra Peregrina sul Celio, coorti dei vigili) | Platner (voci non lette in questo giro) | lette nel giro 3 (Castra Peregrina, Equitum Singularium, Misenatium, Ravennatium): posto vago o forma non data, non messe; la voce dei vigili non raggiunta (riserva 596) |
+| 7 | La Marmorata con i blocchi di marmo sulla riva | Platner, Marmorata; Lanciani pp. 525 e 530 | fatto nel giro 3: trenta blocchi fermi fra il portico e la banchina, numero e misure schema (`marmorata`; riserva 597) |
 | 8 | Le cellae vinariae di Trastevere | Platner, Cellae vinariae | questo (fatto) |
-| 9 | I magazzini Agrippiani al Foro Boario | Platner, Horrea Agrippiana | altro (non periferia) |
+| 9 | I magazzini Agrippiani al Foro Boario | Platner, Horrea Agrippiana | provati nel giro 3 e tolti: il loro posto toglie un lotto e sposta il rango d'abbandono delle case (riserva 434) |
 | 10 | Le strade che finiscono nel nulla in periferia (stradella del Testaccio, Esquilino, Alta Semita, Borgo) | — | altro (tracciati da verificare) |
 | 11 | I Navalia | Platner: posto incerto | nessun posto nelle fonti lette |
 | 12 | Gli horrea Lolliana e gli altri dei Cataloghi | Solo la regione | nessun posto nelle fonti lette |

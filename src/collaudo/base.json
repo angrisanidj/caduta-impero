@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-04T21:39:55.024Z",
- "commit": "74dff23",
- "costruzione_ms": 27239,
+ "quando": "2026-12-05T01:28:57.198Z",
+ "commit": "9e43317",
+ "costruzione_ms": 28958,
  "anni": {
   "235": {
    "anno": 235,
@@ -2433,9 +2433,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -2685,13 +2685,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -2742,7 +2735,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -2805,10 +2798,17 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 169,
+       "z": -104,
+       "che": "Tempio della Pace (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       }
      ],
      "tuttiCasi": [
@@ -2827,13 +2827,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -2884,7 +2877,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -2947,7 +2940,7 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -3002,6 +2995,13 @@
        "dove": "Pantheon (57 m)"
       },
       {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
        "x": 1322.9,
        "z": -243.2,
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
@@ -3025,7 +3025,7 @@
      ]
     },
     "gente": {
-     "n": 95,
+     "n": 96,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -4001,22 +4001,6 @@
       },
       {
        "punti": 1,
-       "x": 1303.9,
-       "z": 1762,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (77 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1550.2,
-       "z": 1848.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Acquedotto Antoniniano (252 m)"
-      },
-      {
-       "punti": 1,
        "x": -1592.3,
        "z": 417,
        "che": "fuori",
@@ -4982,14 +4966,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Acquedotti"
-      },
-      {
-       "punti": 1,
-       "x": 1284.8,
-       "z": 1760.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (70 m)"
       },
       {
        "punti": 1,
@@ -6385,20 +6361,44 @@
       },
       {
        "punti": 1,
-       "x": 1323.1,
-       "z": 1766,
+       "x": -1621.1,
+       "z": 424.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (85 m)"
+       "dove": "Cantine del vino (490 m)"
+      },
+      {
+       "punti": 1,
+       "x": 401.8,
+       "z": 925,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (176 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1114.2,
+       "z": -340.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Teatro di Pompeo (104 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1449.2,
+       "z": 376.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (398 m)"
       }
      ],
      "perMille": {
-      "fuori": 94,
+      "fuori": 95,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47868
+     "figure": 47082
     },
     "dati.monumenti": {
      "n": 1,
@@ -6417,32 +6417,32 @@
     }
    },
    "tempi": {
-    "prepara": 1518,
-    "strade": 707,
-    "piani": 158,
-    "acquedotti": 14,
-    "appoggio": 118,
-    "ingombri": 536,
-    "facce": 157,
-    "gente": 186
+    "prepara": 2106,
+    "strade": 856,
+    "piani": 225,
+    "acquedotti": 18,
+    "appoggio": 154,
+    "ingombri": 518,
+    "facce": 208,
+    "gente": 303
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 261,
-    "triangoli": 1844553,
-    "programmi": 66
+    "disegni": 263,
+    "triangoli": 1857377,
+    "programmi": 68
    },
-   "ms": 3514
+   "ms": 4608
   },
   "300": {
    "anno": 300,
@@ -8874,9 +8874,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -9096,9 +9096,9 @@
      "tuttiCasi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -9374,13 +9374,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -9431,149 +9424,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
-       "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
-      },
-      {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 1044.7,
-       "z": -23.7,
-       "che": "Terme di Traiano (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Traiano"
-      },
-      {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
-       "x": -2512.4,
-       "z": -1068.4,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": -1540.6,
-       "z": -1186.1,
-       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": -1568.6,
-       "z": -1179.1,
-       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": -1.3,
-       "z": -51,
-       "che": "Curia (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
-       "x": -2625,
-       "z": -1079.3,
-       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "San Pietro"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
-       "x": 757.2,
-       "z": -1572.6,
-       "che": "Horti Sallustiani (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Horti Sallustiani"
-      },
-      {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
-       "x": 498,
-       "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Colosseo"
-      },
-      {
-       "x": -96,
-       "z": -41,
-       "che": "Tempio della Concordia (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
-       "x": 2350.3,
-       "z": 465.9,
-       "che": "Horti Spei Veteris / suolo: 6 punti",
-       "quanto": 6,
-       "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
-       "x": 678.1,
-       "z": 136.1,
-       "che": "Terme di Tito (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Tito"
-      },
-      {
-       "x": 1560.5,
-       "z": -1635.3,
-       "che": "Castra Praetoria (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Castra Praetoria (106 m)"
-      },
-      {
-       "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -9643,7 +9494,149 @@
       },
       {
        "x": -767.4,
+       "z": -846.4,
+       "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Nerone e di Alessandro (56 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 358.2,
+       "z": 1497.7,
+       "che": "Terme di Caracalla (dentro di sé): 9 punti",
+       "quanto": 9,
+       "dove": "Terme di Caracalla (130 m)"
+      },
+      {
+       "x": 757.2,
+       "z": -1572.6,
+       "che": "Horti Sallustiani (dentro di sé): 9 punti",
+       "quanto": 9,
+       "dove": "Horti Sallustiani"
+      },
+      {
+       "x": 498,
+       "z": 304.3,
+       "che": "Colosseo (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Colosseo"
+      },
+      {
+       "x": -96,
+       "z": -41,
+       "che": "Tempio della Concordia (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 44.3,
+       "z": -71.2,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Fori"
+      },
+      {
+       "x": 2350.3,
+       "z": 465.9,
+       "che": "Horti Spei Veteris / suolo: 6 punti",
+       "quanto": 6,
+       "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": -1524.1,
+       "z": 1254,
+       "che": "Horti di Cesare (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Horti di Cesare"
+      },
+      {
+       "x": 678.1,
+       "z": 136.1,
+       "che": "Terme di Tito (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito"
+      },
+      {
+       "x": 1560.5,
+       "z": -1635.3,
+       "che": "Castra Praetoria (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Castra Praetoria (106 m)"
+      },
+      {
+       "x": -872.4,
        "z": -771.4,
+       "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Nerone e di Alessandro"
+      },
+      {
+       "x": -137.6,
+       "z": -262.4,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Sepolcro di Bibulo (54 m)"
+      },
+      {
+       "x": -312.4,
+       "z": -14.4,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 1044.7,
+       "z": -23.7,
+       "che": "Terme di Traiano (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Traiano"
+      },
+      {
+       "x": 588.2,
+       "z": 1477.7,
+       "che": "Terme di Caracalla / suolo: 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -2512.4,
+       "z": -1068.4,
+       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -1540.6,
+       "z": -1186.1,
+       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": -1568.6,
+       "z": -1179.1,
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": -1.3,
+       "z": -51,
+       "che": "Curia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
+      },
+      {
+       "x": -2625,
+       "z": -1079.3,
+       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "San Pietro"
+      },
+      {
+       "x": -767.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -9696,6 +9689,13 @@
        "che": "Saepta Iulia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Pantheon (57 m)"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
       },
       {
        "x": 1322.9,
@@ -10614,14 +10614,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro degli Scipioni (198 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1303.9,
-       "z": 1762,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (77 m)"
       },
       {
        "punti": 1,
@@ -11593,14 +11585,6 @@
       },
       {
        "punti": 1,
-       "x": 1595.4,
-       "z": 1884.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Acquedotto Antoniniano (282 m)"
-      },
-      {
-       "punti": 1,
        "x": -1554,
        "z": 404,
        "che": "fuori",
@@ -11766,14 +11750,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Graziano, Valentiniano e Teodosio (266 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1320.2,
-       "z": 1764.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (84 m)"
       },
       {
        "punti": 1,
@@ -12585,14 +12561,6 @@
       },
       {
        "punti": 1,
-       "x": 1293.9,
-       "z": 1761.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (72 m)"
-      },
-      {
-       "punti": 1,
        "x": -462.6,
        "z": 1625.4,
        "che": "fuori",
@@ -12774,14 +12742,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1361.5,
-       "z": 1772.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (111 m)"
       },
       {
        "punti": 1,
@@ -13086,15 +13046,55 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Meta Sudans (37 m)"
+      },
+      {
+       "punti": 1,
+       "x": 679.8,
+       "z": 325.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (70 m)"
+      },
+      {
+       "punti": 1,
+       "x": 463.8,
+       "z": 223.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (40 m)"
+      },
+      {
+       "punti": 1,
+       "x": 684.1,
+       "z": 269,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (56 m)"
+      },
+      {
+       "punti": 1,
+       "x": 459.1,
+       "z": 207.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole"
+      },
+      {
+       "punti": 2,
+       "x": 516,
+       "z": 354.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (51 m)"
       }
      ],
      "perMille": {
-      "fuori": 98,
+      "fuori": 99,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 42378
+     "figure": 41754
     },
     "dati.monumenti": {
      "n": 1,
@@ -13113,32 +13113,32 @@
     }
    },
    "tempi": {
-    "prepara": 961,
-    "strade": 616,
-    "piani": 160,
+    "prepara": 1135,
+    "strade": 603,
+    "piani": 149,
     "acquedotti": 13,
-    "appoggio": 114,
-    "ingombri": 408,
-    "facce": 144,
-    "gente": 232
+    "appoggio": 146,
+    "ingombri": 562,
+    "facce": 184,
+    "gente": 268
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 242,
-    "triangoli": 2014056,
-    "programmi": 66
+    "disegni": 243,
+    "triangoli": 1969960,
+    "programmi": 68
    },
-   "ms": 2751
+   "ms": 3189
   },
   "410": {
    "anno": 410,
@@ -15582,9 +15582,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -15804,9 +15804,9 @@
      "tuttiCasi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -16103,13 +16103,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -16160,7 +16153,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -16206,6 +16199,13 @@
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": -1568.6,
+       "z": -1179.1,
+       "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
       }
      ],
      "tuttiCasi": [
@@ -16243,13 +16243,6 @@
        "che": "Terme di Diocleziano / suolo: 8 punti",
        "quanto": 8,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
       },
       {
        "x": 498,
@@ -16302,7 +16295,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -16372,7 +16365,7 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -16441,6 +16434,13 @@
        "dove": "Pantheon (57 m)"
       },
       {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
        "x": 1322.9,
        "z": -243.2,
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
@@ -16464,7 +16464,7 @@
      ]
     },
     "gente": {
-     "n": 83,
+     "n": 85,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -16904,12 +16904,12 @@
       }
      ],
      "perMille": {
-      "fuori": 83,
+      "fuori": 85,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2454
+     "figure": 2394
     },
     "dati.monumenti": {
      "n": 1,
@@ -16928,32 +16928,32 @@
     }
    },
    "tempi": {
-    "prepara": 2334,
-    "strade": 570,
-    "piani": 201,
+    "prepara": 2686,
+    "strade": 523,
+    "piani": 174,
     "acquedotti": 12,
-    "appoggio": 131,
-    "ingombri": 445,
-    "facce": 137,
-    "gente": 156
+    "appoggio": 124,
+    "ingombri": 530,
+    "facce": 164,
+    "gente": 214
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 280,
-    "triangoli": 2137499,
+    "disegni": 281,
+    "triangoli": 2116587,
     "programmi": 70
    },
-   "ms": 4109
+   "ms": 4580
   },
   "550": {
    "anno": 550,
@@ -19385,9 +19385,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -19607,9 +19607,9 @@
      "tuttiCasi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -19910,13 +19910,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -19967,7 +19960,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -20020,6 +20013,13 @@
        "che": "Curia (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Fori"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
       }
      ],
      "tuttiCasi": [
@@ -20050,13 +20050,6 @@
        "che": "Terme di Diocleziano / suolo: 8 punti",
        "quanto": 8,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
       },
       {
        "x": 498,
@@ -20109,7 +20102,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -20172,7 +20165,7 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -20248,6 +20241,13 @@
        "dove": "Pantheon (57 m)"
       },
       {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
        "x": 1322.9,
        "z": -243.2,
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
@@ -20271,7 +20271,7 @@
      ]
     },
     "gente": {
-     "n": 150,
+     "n": 156,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -20285,11 +20285,35 @@
       },
       {
        "punti": 1,
-       "x": -1453.9,
-       "z": 377,
+       "x": -733.3,
+       "z": 1108.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (402 m)"
+       "dove": "Ponte di Probo (95 m)"
+      },
+      {
+       "punti": 1,
+       "x": 366.6,
+       "z": 866.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (108 m)"
+      },
+      {
+       "punti": 1,
+       "x": -694.5,
+       "z": -892.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Nerone e di Alessandro (142 m)"
+      },
+      {
+       "punti": 1,
+       "x": -90.3,
+       "z": 305.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio della Magna Mater (54 m)"
       },
       {
        "punti": 1,
@@ -20309,19 +20333,11 @@
       },
       {
        "punti": 1,
-       "x": 252.7,
-       "z": 218.8,
+       "x": -911.3,
+       "z": 328,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -931.3,
-       "z": 325.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Isola Tiberina (186 m)"
+       "dove": "Isola Tiberina (168 m)"
       },
       {
        "punti": 1,
@@ -20418,22 +20434,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Tempio del Sole (162 m)"
-      },
-      {
-       "punti": 1,
-       "x": -129.3,
-       "z": -935.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio del Sole (156 m)"
-      },
-      {
-       "punti": 1,
-       "x": -139.4,
-       "z": -922.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio del Sole (156 m)"
       }
      ],
      "tuttiCasi": [
@@ -20447,11 +20447,35 @@
       },
       {
        "punti": 1,
-       "x": -1453.9,
-       "z": 377,
+       "x": -733.3,
+       "z": 1108.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (402 m)"
+       "dove": "Ponte di Probo (95 m)"
+      },
+      {
+       "punti": 1,
+       "x": 366.6,
+       "z": 866.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (108 m)"
+      },
+      {
+       "punti": 1,
+       "x": -694.5,
+       "z": -892.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Nerone e di Alessandro (142 m)"
+      },
+      {
+       "punti": 1,
+       "x": -90.3,
+       "z": 305.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio della Magna Mater (54 m)"
       },
       {
        "punti": 1,
@@ -20471,19 +20495,11 @@
       },
       {
        "punti": 1,
-       "x": 252.7,
-       "z": 218.8,
+       "x": -911.3,
+       "z": 328,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -931.3,
-       "z": 325.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Isola Tiberina (186 m)"
+       "dove": "Isola Tiberina (168 m)"
       },
       {
        "punti": 1,
@@ -20847,7 +20863,7 @@
       }
      ],
      "perMille": {
-      "fuori": 147,
+      "fuori": 153,
       "sotto": 0,
       "casa": 0,
       "acqua": 3
@@ -20871,32 +20887,32 @@
     }
    },
    "tempi": {
-    "prepara": 997,
-    "strade": 642,
-    "piani": 138,
-    "acquedotti": 11,
-    "appoggio": 124,
-    "ingombri": 435,
-    "facce": 137,
-    "gente": 15
+    "prepara": 1120,
+    "strade": 612,
+    "piani": 180,
+    "acquedotti": 10,
+    "appoggio": 161,
+    "ingombri": 500,
+    "facce": 185,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 241,
-    "triangoli": 2696029,
+    "disegni": 243,
+    "triangoli": 2716077,
     "programmi": 70
    },
-   "ms": 2574
+   "ms": 2888
   },
   "800": {
    "anno": 800,
@@ -23321,9 +23337,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -23543,9 +23559,9 @@
      "tuttiCasi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -23890,13 +23906,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23947,7 +23956,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -24000,6 +24009,13 @@
        "che": "Sant'Adriano (la Curia) (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Fori"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
       }
      ],
      "tuttiCasi": [
@@ -24030,13 +24046,6 @@
        "che": "Terme di Diocleziano / suolo: 8 punti",
        "quanto": 8,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
       },
       {
        "x": 498,
@@ -24089,7 +24098,7 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
@@ -24152,7 +24161,7 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -24235,6 +24244,13 @@
        "dove": "Pantheon (57 m)"
       },
       {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
        "x": 1322.9,
        "z": -243.2,
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
@@ -24244,7 +24260,7 @@
      ]
     },
     "gente": {
-     "n": 419,
+     "n": 411,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -24266,14 +24282,6 @@
       },
       {
        "punti": 1,
-       "x": 1420.8,
-       "z": 1787.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (159 m)"
-      },
-      {
-       "punti": 1,
        "x": -962.5,
        "z": 320,
        "che": "fuori",
@@ -24290,19 +24298,11 @@
       },
       {
        "punti": 1,
-       "x": 337,
-       "z": -657.2,
+       "x": 380.3,
+       "z": -724.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (93 m)"
-      },
-      {
-       "punti": 1,
-       "x": -483.2,
-       "z": 2771.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (925 m)"
+       "dove": "Terme di Costantino (149 m)"
       },
       {
        "punti": 1,
@@ -24407,6 +24407,22 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 2,
+       "x": -2401.1,
+       "z": -1113.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 2,
+       "x": -2402.7,
+       "z": -1114.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -24428,14 +24444,6 @@
       },
       {
        "punti": 1,
-       "x": 1420.8,
-       "z": 1787.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (159 m)"
-      },
-      {
-       "punti": 1,
        "x": -962.5,
        "z": 320,
        "che": "fuori",
@@ -24452,19 +24460,11 @@
       },
       {
        "punti": 1,
-       "x": 337,
-       "z": -657.2,
+       "x": 380.3,
+       "z": -724.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (93 m)"
-      },
-      {
-       "punti": 1,
-       "x": -483.2,
-       "z": 2771.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (925 m)"
+       "dove": "Terme di Costantino (149 m)"
       },
       {
        "punti": 1,
@@ -24776,7 +24776,7 @@
        "z": -651.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (53 m)"
+       "dove": "Pantheon (68 m)"
       },
       {
        "punti": 1,
@@ -24788,27 +24788,27 @@
       },
       {
        "punti": 1,
-       "x": -778,
-       "z": -653.8,
+       "x": -793.9,
+       "z": -673.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (56 m)"
+       "dove": "Pantheon (73 m)"
       },
       {
        "punti": 1,
-       "x": -803.2,
-       "z": -662.3,
+       "x": -793.1,
+       "z": -670.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (32 m)"
+       "dove": "Pantheon (72 m)"
       },
       {
        "punti": 1,
-       "x": -774.3,
-       "z": -665.2,
+       "x": -791.1,
+       "z": -668.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (52 m)"
+       "dove": "Pantheon (71 m)"
       },
       {
        "punti": 2,
@@ -25068,12 +25068,12 @@
       }
      ],
      "perMille": {
-      "fuori": 414,
+      "fuori": 407,
       "sotto": 0,
       "casa": 0,
       "acqua": 5
      },
-     "figure": 1290
+     "figure": 1284
     },
     "dati.monumenti": {
      "n": 1,
@@ -25092,32 +25092,32 @@
     }
    },
    "tempi": {
-    "prepara": 1376,
-    "strade": 583,
-    "piani": 196,
-    "acquedotti": 12,
-    "appoggio": 143,
-    "ingombri": 623,
-    "facce": 146,
-    "gente": 22
+    "prepara": 1540,
+    "strade": 667,
+    "piani": 221,
+    "acquedotti": 21,
+    "appoggio": 158,
+    "ingombri": 544,
+    "facce": 200,
+    "gente": 46
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 267,
-    "triangoli": 3026686,
+    "disegni": 269,
+    "triangoli": 3049252,
     "programmi": 70
    },
-   "ms": 3200
+   "ms": 3519
   },
   "852": {
    "anno": 852,
@@ -27551,9 +27551,9 @@
      "casi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -27773,9 +27773,9 @@
      "tuttiCasi": [
       {
        "x": -955,
-       "z": -675,
+       "z": -750,
        "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 625,
+       "quanto": 450,
        "dove": "Stadio di Domiziano",
        "monumenti": [
         "domiziano",
@@ -28142,13 +28142,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28199,10 +28192,17 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
+      },
+      {
+       "x": -3093.8,
+       "z": -1065.8,
+       "che": "Mura leonine (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "San Pietro (446 m)"
       },
       {
        "x": -137.6,
@@ -28284,13 +28284,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 1648.2,
-       "z": -302.1,
-       "che": "Horti Lamiani (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Horti Lamiani"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28341,10 +28334,17 @@
       },
       {
        "x": -872.4,
-       "z": -696.4,
+       "z": -771.4,
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
+      },
+      {
+       "x": -3093.8,
+       "z": -1065.8,
+       "che": "Mura leonine (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "San Pietro (446 m)"
       },
       {
        "x": -137.6,
@@ -28404,7 +28404,7 @@
       },
       {
        "x": -767.4,
-       "z": -771.4,
+       "z": -846.4,
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
@@ -28487,11 +28487,11 @@
        "dove": "Pantheon (57 m)"
       },
       {
-       "x": -2108.8,
-       "z": -1205.8,
-       "che": "Mura leonine (dentro di sé): 1 punti",
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Mura leonine"
+       "dove": "Horti degli Acilii"
       },
       {
        "x": 1322.9,
@@ -28503,7 +28503,7 @@
      ]
     },
     "gente": {
-     "n": 246,
+     "n": 239,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -28525,14 +28525,6 @@
       },
       {
        "punti": 1,
-       "x": 1420.8,
-       "z": 1787.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (159 m)"
-      },
-      {
-       "punti": 1,
        "x": -962.5,
        "z": 320,
        "che": "fuori",
@@ -28549,14 +28541,6 @@
       },
       {
        "punti": 1,
-       "x": 391.3,
-       "z": -741.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Dioscuri del Quirinale (163 m)"
-      },
-      {
-       "punti": 1,
        "x": 348.9,
        "z": 811.7,
        "che": "fuori",
@@ -28565,35 +28549,19 @@
       },
       {
        "punti": 1,
-       "x": 1499.6,
-       "z": -2019.9,
+       "x": -1017.9,
+       "z": 313.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (300 m)"
+       "dove": "Mulini sul Tevere (251 m)"
       },
       {
        "punti": 1,
-       "x": -1037.9,
-       "z": 312,
+       "x": -891.7,
+       "z": 331.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (243 m)"
-      },
-      {
-       "punti": 1,
-       "x": -911.3,
-       "z": 328.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Isola Tiberina (168 m)"
-      },
-      {
-       "punti": 1,
-       "x": 692.7,
-       "z": 366.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Claudio (83 m)"
+       "dove": "Isola Tiberina (150 m)"
       },
       {
        "punti": 1,
@@ -28666,6 +28634,38 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -2400.9,
+       "z": -1129.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 2,
+       "x": -2401.1,
+       "z": -1113.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 2,
+       "x": -2402.7,
+       "z": -1114.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -2422,
+       "z": -1128.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -28687,14 +28687,6 @@
       },
       {
        "punti": 1,
-       "x": 1420.8,
-       "z": 1787.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (159 m)"
-      },
-      {
-       "punti": 1,
        "x": -962.5,
        "z": 320,
        "che": "fuori",
@@ -28711,14 +28703,6 @@
       },
       {
        "punti": 1,
-       "x": 391.3,
-       "z": -741.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Dioscuri del Quirinale (163 m)"
-      },
-      {
-       "punti": 1,
        "x": 348.9,
        "z": 811.7,
        "che": "fuori",
@@ -28727,35 +28711,19 @@
       },
       {
        "punti": 1,
-       "x": 1499.6,
-       "z": -2019.9,
+       "x": -1017.9,
+       "z": 313.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (300 m)"
+       "dove": "Mulini sul Tevere (251 m)"
       },
       {
        "punti": 1,
-       "x": -1037.9,
-       "z": 312,
+       "x": -891.7,
+       "z": 331.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (243 m)"
-      },
-      {
-       "punti": 1,
-       "x": -911.3,
-       "z": 328.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Isola Tiberina (168 m)"
-      },
-      {
-       "punti": 1,
-       "x": 692.7,
-       "z": 366.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Claudio (83 m)"
+       "dove": "Isola Tiberina (150 m)"
       },
       {
        "punti": 1,
@@ -29067,7 +29035,7 @@
        "z": -651.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (53 m)"
+       "dove": "Pantheon (68 m)"
       },
       {
        "punti": 1,
@@ -29079,35 +29047,35 @@
       },
       {
        "punti": 1,
-       "x": -778,
-       "z": -653.8,
+       "x": -793.9,
+       "z": -673.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (56 m)"
+       "dove": "Pantheon (73 m)"
       },
       {
        "punti": 1,
-       "x": -803.2,
-       "z": -662.3,
+       "x": -793.1,
+       "z": -670.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (32 m)"
+       "dove": "Pantheon (72 m)"
       },
       {
        "punti": 1,
-       "x": -774.3,
-       "z": -665.2,
+       "x": -791.1,
+       "z": -668.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (52 m)"
+       "dove": "Pantheon (71 m)"
       },
       {
        "punti": 1,
-       "x": -794.3,
-       "z": -645.8,
+       "x": -777.7,
+       "z": -651.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (50 m)"
+       "dove": "Pantheon (62 m)"
       },
       {
        "punti": 2,
@@ -29687,7 +29655,7 @@
       }
      ],
      "perMille": {
-      "fuori": 244,
+      "fuori": 237,
       "sotto": 0,
       "casa": 0,
       "acqua": 2
@@ -29711,37 +29679,37 @@
     }
    },
    "tempi": {
-    "prepara": 1099,
-    "strade": 548,
-    "piani": 138,
-    "acquedotti": 10,
-    "appoggio": 116,
-    "ingombri": 424,
-    "facce": 138,
-    "gente": 29
+    "prepara": 1234,
+    "strade": 674,
+    "piani": 196,
+    "acquedotti": 19,
+    "appoggio": 157,
+    "ingombri": 670,
+    "facce": 218,
+    "gente": 83
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 207,
-    "schede": 245,
-    "certezza": 194,
+    "monumenti": 209,
+    "schede": 250,
+    "certezza": 199,
     "chiese": 45,
     "case": 2403,
     "strade": 43,
-    "monumentiScena": 197,
-    "monumentiConNome": 185
+    "monumentiScena": 199,
+    "monumentiConNome": 187
    },
    "peso": {
-    "disegni": 246,
-    "triangoli": 3059165,
+    "disegni": 248,
+    "triangoli": 3081902,
     "programmi": 71
    },
-   "ms": 2584
+   "ms": 3370
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 19818,
+  "ms": 22622,
   "errori": 0,
   "testi": []
  },

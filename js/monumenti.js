@@ -2704,7 +2704,8 @@ var M=[
  /* Terme di Nerone (62 o 64), rifatte da Alessandro Severo nel 227 e da allora dette Alessandrine: «a rectangular area extending from the north-west corner of the Pantheon to the stadium
     of Domitian, an area of about 190 by 120 metres, and fronted north», con il caldarium che sporge dal centro del lato sud (Platner e Ashby, Thermae Neronianae). Il riquadro sta fra lo stadio
     del modello e il Pantheon, alla latitudine di palazzo Madama, dove ne restano muri (Nominatim, relazione 76432). La pianta interna è quella schematica delle altre terme. */
- {id:'termenerone', nome:'Terme di Nerone e di Alessandro', x:-85.8,z:-72, ry:0, zone:[[-5,0,6.2],[5,0,6.2]], fa:function(B){      // 27 novembre 2026, pianta propria: frigidarium al centro del lato nord, tepidarium, caldarium che sporge dal centro del lato sud, grandi cortili a colonne a est e a ovest della sala centrale, quattro sale per parte del caldarium (Platner e Ashby). Misure delle sale e altezze: schema
+ {id:'termenerone', nome:'Terme di Nerone e di Alessandro', x:-85.8,z:-79.5, ry:0,      // giro 3 (riserva 267): 75 m più a nord (prima z -72), perché l'angolo sud-est del riquadro stia all'angolo nord-ovest del Pantheon come dice Platner; Sant'Eustachio resta fuori, a sud
+ zone:[[-5,0,6.2],[5,0,6.2]], fermo:[[0,-.7,9.7,5.5]], fa:function(B){      // giro 3: nel posto nuovo il terreno all'angolo nord-ovest stava alla quota del pavimento delle palestre (41 punti alla stessa quota nel collaudo): il piano fermo lo tiene sotto. 27 novembre 2026, pianta propria: frigidarium al centro del lato nord, tepidarium, caldarium che sporge dal centro del lato sud, grandi cortili a colonne a est e a ovest della sala centrale, quattro sale per parte del caldarium (Platner e Ashby). Misure delle sale e altezze: schema
     corpoTerme(B,{W:19,D:10.6,z0:-6,hb:1.8,sala:[5,2.2,3.2],nat:[4.4,2.4],frig:'sala',ingresso:true,pal:[5,6.4],cald:{forma:'tondo',r:1.4,sporge:1.6,h:2.8},tep:{forma:'rett',w:1.6,d:1.4}}); }},
  /* Terme di Agrippa (25-19 a.C.): orientate nord-sud sull'asse del Pantheon, circa 100-120 m da nord a sud e 80-100 da est a ovest; appena a nord del centro una sala rotonda di circa 25 m,
     di un rifacimento non anteriore ad Alessandro Severo, l'«arco della Ciambella» (Platner e Ashby, Thermae Agrippae). Centro: OpenStreetMap, relazione 6596512. Altezze indicative. */
@@ -3021,6 +3022,14 @@ var M=[
     B.scatola(.32,.05,.26,0,0,0,P.travertino).scatola(.24,.22,.18,0,.05,0,P.marmo).scatola(.28,.04,.22,0,.27,0,P.marmo);
     B.vano(0,.09,.091,0,1,.08,.12);                                                                                                       // la nicchia con la figura del ragazzo
  }},
+ /* Sepolcro di Lucilio Peto (giro 3, 4 dicembre 2026; Platner e Ashby, Sepulcra: «found in 1885 about 300 metres beyond the Porta Salaria. It was a round mausoleum, 34 metres
+    in diameter, on which stood, probably, a conical mound of earth about 17 metres high»). Centro e diametro dal contorno di OpenStreetMap (way 204040113, «Mausoleo di Lucilio Peto»,
+    41,91499 N, 12,49658 E: 34,6 m). Il tamburo di travertino a blocchi con la cornice, alto circa 4,5 m, è preso a occhio da una fotografia di Wikimedia Commons (Lalupa, CC BY-SA 3.0);
+    il cono di terra è quello «probabile» della fonte. Sotto terra uno zoccolo di tufo, perché sul pendio il tamburo non resti sospeso. */
+ {id:'sepolcropeto', nome:'Sepolcro di Lucilio Peto', etichetta:'Lucilio Peto', x:93.5,z:-249.9, ry:0, zone:[[0,0,2]], fa:function(B){
+    B.cilindro(1.73,.5,0,-.5,0,P.tufo,null,28).cilindro(1.73,.45,0,0,0,P.travertino,null,28).cilindro(1.78,.06,0,.45,0,P.travertino,null,28);      // zoccolo, tamburo, cornice
+    B.cilindro(1.66,.04,0,.51,0,P.prato,null,28).cono(1.66,1.7,0,.55,0,P.prato,28);                                                              // il cono di terra con l'erba
+ }},
  /* Archi della via Lata. Arco di Claudio (51-52), sull'acqua Vergine dove passa la via Lata, «in ruins as early as the eighth century» (Platner e Ashby, Arcus Claudii); posizione da it.wikipedia
     (41,89932 N, 12,48110 E): l'acquedotto del modello, interpolato, passa una quarantina di metri più a nord. Arco di Portogallo, «close to the Ara Pacis», di età incerta, con rilievi di Adriano;
     demolito nel 1662 (Platner e Ashby, Arco di Portogallo); posizione da it.wikipedia (41,90310 N, 12,47960 E). Misure di entrambi indicative; i fornici guardano lungo la strada. */
@@ -3147,6 +3156,15 @@ var M=[
         y=Math.max(y,ultimo+.004); ultimo=y; B.scatola(lato*2,.3,d,cx,y-.3,cz,P.travertino,Math.atan2(dx,dz)); } }      // un gradino ogni 60 cm di cammino, sempre più alto del precedente
     rampa([[-10.45,-7.9],[-11.4,-8.4],[-12.5,-9.3],[-13.6,-10],[-14.6,-10.4],[-15.4,-10.45]],.2);                           // le Scale Gemonie, sul tracciato di via di San Pietro in Carcere (5 m più a nord dove la via moderna rasenta il Tabularium del modello)
     rampa([[-15.4,-10.45],[-16.2,-11.6],[-17,-12.6],[-17.4,-13.2]],.15);                                                                // i Gradus Monetae fino al tempio sull'Arx (prolungamento: una delle letture della fonte; tracciato schema)
+ }},
+ /* Blocchi di marmo della Marmorata (giro 3). Platner e Ashby, Marmorata: «the modern name for the wharf where marble was loaded, downstream of the west side of the Aventine»;
+    «Until lately numerous blocks of marble were still to be seen there». Nel modello una trentina di blocchi fermi sullo spiazzo dell'Emporio fra il portico e la banchina, nello
+    stesso riferimento dell'Emporio; quanti, misure e posti sono schema. Dal 430, quando l'Emporio non è più in uso, restano lì.
+    Sta in fondo all'elenco apposta: il turno di «alza» dei fondi doppi (nAlza, più sotto) va per ordine, e una voce nuova nel mezzo cambierebbe la quota di tutte quelle dopo. */
+ {id:'marmorata', nome:'Blocchi di marmo della Marmorata', etichetta:'Marmorata', x:-89.6,z:133, ry:.764, fa:function(B){
+    for(var k=0;k<30;k++){ var g=function(s){ return RM.grana(k,500+s); }, w=.18+.25*g(1), h=.1+.14*g(2), d=.14+.2*g(3);
+      B.scatola(w,h,d,-21+42*g(4),0,-8.2-3.4*g(5),P.marmo,(g(6)-.5)*.8);
+      if(g(7)<.3) B.scatola(w*.8,h*.9,d*.8,-21+42*g(4)+.05,h,-8.2-3.4*g(5),P.marmo,(g(8)-.5)*.8); }      // qualche blocco messo sopra un altro
  }}
 ];
 
@@ -3480,13 +3498,21 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
     for(var j=0;j<M2.length;j++){ if(sulFiume(j)) continue; var a=M2[j], b=M2[(j+1)%M2.length], dx=b[0]-a[0], dz=b[1]-a[1], L2=dx*dx+dz*dz, t=Math.max(0,Math.min(1,((g[0]-a[0])*dx+(g[1]-a[1])*dz)/L2)), x=a[0]+dx*t, z=a[1]+dz*t, d=Math.hypot(x-g[0],z-g[1]);
       if(!best||d<best.d) best={d:d,x:x,z:z,ang:versoLungo(x,z,j),lato:j}; }
     if(best) posti.push({x:best.x, z:best.z, ang:best.ang, lato:best.lato, senzaStrada:true}); });
+  /* giro 3 (4 dicembre 2026): tre porte senza strada nel modello, dai capitoli di Richmond 1930 sulle porte (frasi in src/testi/topografia-fonti.md, «Giro 3»). Chiusa: «on the south
+     side of the Caserma Castro Pretorio», «in an angle» (Audebert): qui 10 m a sud dell'angolo della cinta sotto i Castra; Ardeatina: «between the twelfth and thirteenth towers west
+     of Porta Appia», sul punto di OpenStreetMap; Ostiense Ovest: demolita nel 1888, a ovest della piramide, «just to one side of a salient angle»: il punto è una scelta */
+  [[181.85,-123.15],[97.8,214],[-56.2,191]].forEach(function(g){ var best=null;
+    for(var j=0;j<M2.length;j++){ if(sulFiume(j)) continue; var a=M2[j], b=M2[(j+1)%M2.length], dx=b[0]-a[0], dz=b[1]-a[1], L2=dx*dx+dz*dz, t=Math.max(0,Math.min(1,((g[0]-a[0])*dx+(g[1]-a[1])*dz)/L2)), x=a[0]+dx*t, z=a[1]+dz*t, d=Math.hypot(x-g[0],z-g[1]);
+      if(!best||d<best.d) best={d:d,x:x,z:z,ang:versoLungo(x,z,j),lato:j}; }
+    if(best) posti.push({x:best.x, z:best.z, ang:best.ang, lato:best.lato, senzaStrada:true}); });
   /* nome e mezza larghezza della strada nel fornice (unità di 10 m): [x, z del punto, id, nome, mezza larghezza o 0 se non c'è strada] */
   var NOMI=[[-77.2,-211.3,'portaflaminia','Porta Flaminia',.22],      // 1 dicembre 2026: Flaminia .22 (prima .45): dal 402 un fornice solo di circa 4 m (Todd p. 61), come all'Appia
 [134.4,211.2,'portaappia','Porta Appia',.26],[-32.1,175.7,'portaostiense','Porta Ostiense',.24],
     [-198,45.5,'portaaurelia','Porta Aurelia',.19],[207.7,-55.3,'portatiburtina','Porta Tiburtina',.23],[248.8,9.7,'portaprenestina','Porta Prenestina',.6],
     [139.4,-178.7,'portanomentana','Porta Nomentana',.19],[-155.7,-97.8,'portasanpietro','Porta di San Pietro',.19],[141.9,179.1,'portalatina','Porta Latina',.19],
     [-94.3,95.9,'portaportuense','Porta Portuense',.45],[-145.8,3,'portasettimiana','Porta Settimiana',.16],[106.2,-202.7,'portasalaria','Porta Salaria',.19],
-    [194.4,76.3,'portaasinaria','Porta Asinaria',.19],[25.5,-188.6,'portapinciana','Porta Pinciana',0],[110.5,113.1,'portametronia','Porta Metronia',0]];
+    [194.4,76.3,'portaasinaria','Porta Asinaria',.19],[25.5,-188.6,'portapinciana','Porta Pinciana',0],[110.5,113.1,'portametronia','Porta Metronia',0],
+    [181.85,-123.15,'portachiusa','Porta Chiusa',0],[97.8,214,'portaardeatina','Porta Ardeatina',0],[-56.2,191,'portaostienseovest','Porta Ostiense Ovest',0]];      // giro 3: le tre porte senza strada
   posti.forEach(function(o){ var best=null, bd=1e9; NOMI.forEach(function(n){ var d=Math.hypot(n[0]-o.x,n[1]-o.z); if(d<bd){ bd=d; best=n; } });
     if(best&&bd<8){ o.id=best[2]; o.nome=best[3]; o.luce=best[4]; } });
   RM.portePosti=posti;

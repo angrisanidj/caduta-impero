@@ -2556,3 +2556,99 @@ Nessuna di queste frasi dà il tracciato di una via che manchi: non è stata agg
 | Caracalla e Diocleziano, sala centrale | volta a crociera in tre campate; lunette sui lati lunghi (Piranesi) | tre timpani di tegole sopra la sala | tre volte trasversali e una volta lunga: da fuori tre lunette per lato (`crociere` in `corpoTerme`) | le crociere hanno il colmo più basso della volta lunga (le campate non sono quadrate): schema |
 | Caracalla, palestre | mosaico nella palestra (fotografie) | sabbia | pavimento chiaro col colore del marmo (`palPav`) | il disegno del mosaico non c'è |
 | Agrippa | costole lungo i meridiani della cupola; disposizione «uncertain» | un blocco di 90 x 110 m sotto un tetto unico | due corpi di altezza diversa (nord basso a tetto piano con un'ala a falde, sud più alto), otto costole di mattone sulla cupola | divisione dei corpi e numero delle costole: scelte, dette in scheda |
+
+## Giro 3: cinta e fuori (4 dicembre 2026)
+
+Fonti lette in questo giro: Richmond, *The City Wall of Imperial Rome* (1930), testo su archive.org (`citywallofimperi0000unse_t5t0`, caricato da un utente: se ne citano solo frasi brevi); gli appunti di Todd (1978) già in `src/testi/fonti-recuperate.md`; Platner e Ashby su LacusCurtius dove detto.
+
+### Passo 1, le misure delle mura
+
+- Richmond, p. 10: il muro di Aureliano è «twelve feet thick» e il rialzo arriva a «sixty feet high»; le torri «project for eleven feet at an average interval of one hundred feet». La galleria: «a gallery, or covered rampart-walk, lit by an open arcade at the back and protected in front by a thick wall, pierced with a varying number of loop-holes».
+- Richmond, p. 63: il muro della prima fase era «some twenty feet high and twelve feet thick»; settori senza galleria (muro pieno): fra porta Chiusa e porta Tiburtina, fra porta Tiburtina e Santa Croce in Gerusalemme, fra il bastione di Sangallo e porta Ostiense Est.
+- Richmond, p. 68: il rialzo mise «a sixty-foot wall on to a base designed for one not quite half as high»; «Three types of gallery were built, the first with six or seven loop-holes (one to each bay)…».
+(Le tre righe che seguono vengono dal testo di archive.org, che non ha i numeri di pagina: si trovano cercando le parole citate.)
+- Richmond, capitolo sulle torri: le torri erano lunghe «twenty-five feet», sporgevano «eleven feet» e arrivavano «as high as the rampart-walk».
+- Richmond, conto delle torri: 381 dall'elenco di Einsiedeln, numero «approximately right».
+- Richmond, capitolo sulle porte, porta Appia: il muro misura «fifty-eight feet six inches from ground-level to upper rampart-walk».
+
+| Cosa | Fonte o resto | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Spessore | 12 piedi, 3,66 m | 3,4 m | 3,66 m | — |
+| Muro di Aureliano | circa 20 piedi, 6,1 m (Todd 6,5) | 7 m | 6,1 m fuori terra più 30 cm di fondazione | — |
+| Muro rialzato | 60 piedi, 18,3 m al parapetto; 58 piedi e 6 pollici al cammino alto a porta Appia | 12 m | 15,5 m al cammino alto, merli sopra (circa 17 m) | 1-2 m in meno: le quote al suolo del modello e quelle delle fotografie non sono le stesse |
+| Galleria | arcate verso la città, feritoie verso fuori, una per arcata nel primo tipo | muro pieno | sette arcate e sette feritoie per tratto di 30 m; tre arcate a «bassa» e «telefono» | luce e altezza delle arcate: schema |
+| Settori senza galleria | Chiusa-Tiburtina, Tiburtina-Santa Croce, Sangallo-Ostiense Est | — | 130 tratti a muro pieno | i capi dei settori: scelti a vista |
+| Torri | 381; sporgono 11 piedi (3,35 m), lunghe 25 piedi (7,6 m), alte quanto il cammino di ronda | 474 torri fuori dal Tevere (una per passo) | 377 (una su cinque tolta a caso) | dove mancano davvero non è seguito |
+| Merli | sopra il cammino alto | allungati col muro | posati sopra il muro, alti come prima | — |
+| Pezzi di cinta accanto alle porte | — | pezzi della maglia della porta, scalati con la porta | istanze dei tratti, con altezza, galleria e merli del tratto da cui vengono | — |
+
+### Passo 2, porte e particolari
+
+- Richmond, «La Porta Chiusa»: la porta sta «on the south side of the Caserma Castro Pretorio»; «The earliest Gateway on the site has now disappeared, and that which exists is of Honorian type», tutta di travertino, con un arco di 13 piedi e 6 pollici; sopra «six blocked windows»; «the Gate was a little higher than the Wall at this point». Audebert (1576), citato da Richmond: la porta sta «en un recoing», in un angolo. Todd (appunti del 30 novembre) la dice stretta da Massenzio a 3,6 m e murata da Onorio.
+- Richmond, «Porta Ardeatina (? Laurentina)»: sparita nel 1534 sotto il bastione del Sangallo; «between the twelfth and thirteenth towers west of Porta Appia»; «it is not likely to have been wide»; «travertine jambs»; «a Gate set between two normally placed Wall-towers»; «At an early but unknown date in its history the Gate was blocked»; non è nell'elenco di Einsiedeln.
+- Richmond, «Porta Ostiensis West»: demolita nel 1888; Lanciani ne misurò la luce, 3,60 m, con le spalle di blocchi di travertino; «a small postern»; «The Gate itself was recessed and the architraves were moulded»; murata «by a wall more than two metres thick» con tegole bollate dopo il 307, «assigning it to the time of Maxentius»; il tipo di porta stava o accanto a un angolo sporgente o in un tratto diritto.
+- Richmond, «The Vantage-Court» di porta Appia: «Behind the Gate lay a walled court»; «the Arch was made to serve as the back gate of the court»; «The walls of the court joined the south-west and south-east angles of the Arch»; del secondo periodo.
+- Richmond, periodo IV (dopo il terremoto del 442): la torre «at the angle of Aqua Antoniniana» a est di porta Appia diventa «an exceptionally large angle-ballistarium»; contrafforti a est di porta Latina; due torri ai lati di porta Metronia. I posti sono dati con le sigle delle tavole (non guardate): non fatti.
+
+| Cosa | Fonte o resto | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Porta Chiusa | posterula sparita; porta di Onorio di travertino, arco 4,1 m, sei finestre, un poco più alta del muro; murata (anno ignoto) | non c'era | posterula dal 271, porta di travertino con sei finestre dal 402, murata dal 600 | punto (10 m a sud dell'angolo sotto i Castra), posterula e anno della chiusura: scelte |
+| Porta Ardeatina | porta piccola con stipiti di travertino fra due torri del muro; murata presto | non c'era | posterula col fondo di travertino sul punto di OpenStreetMap, murata dal 402 | larghezza e anno: schema e scelta |
+| Porta Ostiense Ovest | luce 3,60 m, spalle di travertino, rientrata, cornici; murata dopo il 307 | non c'era | posterula con l'arco di travertino e gli stipiti, murata di mattoni dal 309 | punto a ovest della piramide: scelta |
+| Cortile di porta Appia | due muri dalla porta agli spigoli dell'arco di Druso | non c'era | due muri merlati di mattone dal 309, alti circa 10 m | altezza e spessore: schema |
+| Fasi del 309 | — | comparivano di colpo | salgono in due anni e mezzo, con la porta di prima ancora in piedi | schema |
+| Porta Aurelia, strada da dentro | — | 50 m lungo il muro a circa 3 m | invariata: la correzione provata peggiorava le strade nel collaudo ed è stata tolta (riserva 408) | — |
+
+### Passo 3, chiese minori
+
+Fonte: Krautheimer, Frankl, Corbett, *Corpus basilicarum christianarum Romae* (archive.org `corpus-basilicarum`, testo OCR; caricato da un utente: solo frasi brevi). Guardate le voci di Sant'Agata dei Goti, Santa Bibiana, San Marcello; per le altre generiche (Lucina, Nereo e Achilleo, Santa Maria Antiqua, Lucia in Selci, Santa Maria in Campo Marzio, Vito, Bonifacio, Domine Rose, Prisca, Sisto Vecchio, Eusebio, Martina) le voci non sono state spogliate in tempo.
+
+- Sant'Agata dei Goti (vol. I): «Era una basilica a tre navate», sei colonne e due pilastri per lato; navata mediana larga m 9,85; lunghezza con l'abside m 30,08, larghezza delle tre navate m 20,11; c'era un atrio.
+- Santa Bibiana (vol. I): oggi una «piccola basilica a tre navate» su quattro colonne per lato con l'architrave, ma finestre e muri indicano il XII-XIII secolo: la chiesa di Simplicio (V secolo) non è descritta.
+- San Marcello (vol. II): un tratto di muro della chiesa più antica, fra il 380 e il 450; «Presumably this was a basilica»; «The archaeological evidence at this point is obviously insufficient to suggest even the vaguest outline».
+- Terme di Nerone (Platner e Ashby, Thermae Neronianae, già in `js/monumenti.js`): «a rectangular area extending from the north-west corner of the Pantheon to the stadium of Domitian … about 190 by 120 metres, and fronted north».
+
+| Cosa | Fonte o resto | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Sant'Agata dei Goti | basilica a tre navate, 30 x 20 m, atrio | aula di 32 x 16 m col portico (schema) | basilica di 30 x 20 m con l'atrio | posto e verso: scelta (nessun contorno utile) |
+| San Marcello | «probabilmente» una basilica, pianta ignota | aula | basilica larga 20 m, ancora schema | — |
+| Santa Bibiana | forma del V secolo ignota | aula (schema) | invariata; la scheda lo dice | — |
+| Terme di Nerone | riquadro dall'angolo nord-ovest del Pantheon allo stadio | centro a z -72: la metà est copriva Sant'Eustachio | centro 75 m più a nord (z -79,5), l'angolo sud-est all'altezza del pronao del Pantheon | il caldarium sporge ancora 16 m a sud del riquadro |
+| Chiese sui pendii | — | lato a valle sollevato fino a 2,4 m (Santa Balbina) | sotto basilica, abside e rotonda il muro scende 0,4 volte l'altezza; l'aula no (vedi la riserva 276) | schema |
+
+### Passo 4, fuori porta: tombe
+
+Fin dove arriva la scena: il terreno va fino a 34 km dal Foro; le strade di `RM_TOPO` fino a 4-6 km (Appia, Flaminia, Ostiense, Labicana); il punto guardato dalla camera sta fra x -330 e 330 e fra z -520 e 420 (`controlli` in `js/base.js`), cioè circa 1,3-2 km fuori da ogni porta. Si lavora solo lì.
+
+Fonti (Platner e Ashby, voci delle vie e voce Sepulcra, lette il 4 dicembre 2026):
+- Via Appia: «It was flanked with tombs and columbaria both within and without the walls.»
+- Via Latina: dopo il bivio, 830 m da porta Capena, «The whole triangle between the two roads was occupied by tombs».
+- Via Flaminia: le due chiese di piazza del Popolo «both stand on ancient tombs, while many other tombs were sacrificed for the construction of the Porta Flaminia».
+- Via Salaria: la Salaria vetus, «A very large number of tombs have been found along the first part of its course» (la Salaria vetus non è nel modello; sulla Salaria principale stanno le tombe di Sulpicio Massimo e di Lucilio Peto).
+- Sepulcrum Lucilii Paeti: «found in 1885 about 300 metres beyond the Porta Salaria. It was a round mausoleum, 34 metres in diameter, on which stood, probably, a conical mound of earth about 17 metres high».
+- Resto: OpenStreetMap, way 204040113 «Mausoleo di Lucilio Peto», 41,91499 N, 12,49658 E, largo 34,6 m. Fotografia guardata: «M02 Q04 v Salaria mausoleo Lucilio Peto 1080599.JPG» (Lalupa, CC BY-SA 3.0, Wikimedia Commons): tamburo di blocchi di travertino con la cornice, in basso rispetto alla strada di oggi, coperto d'erba sopra.
+- Non messi come monumenti, perché la fonte letta non dà una forma che si veda: i colombari dei Statili e degli Arrunti presso porta Maggiore (camere sotto terra), il colombario di Pomponio Hylas fuori porta Latina (sotto terra), il sepolcro dei Sempronii (dentro le mura, alla porta Sanqualis, una facciata nella roccia). Haterii, Priscilla, Cecilia Metella: fuori dal riquadro della camera o senza un posto letto.
+- Basiliche fuori le mura (San Lorenzo, Sant'Agnese con Santa Costanza, San Sebastiano, San Pancrazio, San Valentino): non fatte in questo giro, nessuna fonte letta in tempo (riserva 595).
+
+| Cosa | Fonte o resto | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Sepolcro di Lucilio Peto | rotondo, 34 m, cono di terra «probabile» di 17 m; resto su OpenStreetMap | non c'era | tamburo di travertino di 34,6 m alto 4,5 m con la cornice, cono di terra d'erba alto 17 m; «abbandonato, ma in piedi» dal 400 | altezza del tamburo a occhio dalla fotografia; anno dell'abbandono scelto; la Salaria del modello passa 30 m a est del suo orlo |
+| Tombe lungo le vie | «flanked with tombs», «occupied by tombs», senza dire quali | prato | 279 tombe senza nome: Appia fuori per 1,3 km e dentro dal bivio alla porta, Latina dal bivio alla porta e fuori per 1,1 km, Flaminia fuori per 600 m, Salaria fuori per 700 m; altare, edicola, tomba a torre, recinto; dal 550 una parte spogliata | tutto schema (posti, forme, misure, quante): detto nel piede |
+
+### Passo 5, dentro le mura ai margini
+
+Fonti (Platner e Ashby, pagine collettive `horrea.html`, `castra.html`, `M.html`, e `Castra_Peregrina.html`, lette il 4 dicembre 2026; Richmond 1930, testo su archive.org):
+- Horrea Agrippiana: fra il clivo della Vittoria e il vico Tusco; scavato il maggiore dei tre cortili, «a trapezoidal court surrounded with rectangular chambers of opus quadratum (above which are later upper stories of brickwork) decorated with engaged columns of the Corinthian order of Augustan date». Resto: OpenStreetMap, relazione 13426221 «Horrea Agrippiana» (un quadrilatero di circa 53 x 46 m).
+- Marmorata: «the modern name for the wharf where marble was loaded, downstream of the west side of the Aventine»; «Until lately numerous blocks of marble were still to be seen there».
+- Castra Peregrina: «on the Caelian hill»; resti trovati nel 1905 «just south-east of S. Stefano Rotondo». La forma non è data: non messi.
+- Castra Equitum Singularium (le Castra Nova): resti nel 1885 in via Tasso, «the wall of a large rectangular court, in which were niches»; due caserme, la più tarda di Severo, «probably adjacent structures»; altri muri davanti al Laterano. Misure non date: non messi.
+- Castra Misenatium: «between the thermae Traianae and the via Labicana»; Castra Ravennatium: solo nel Breviario e nei Mirabilia, sulla riva destra. Posto vago o forma ignota: non messi.
+- Stazioni dei vigili (voce «Cohortium Vigilum Stationes»): la pagina non è stata raggiunta in questo giro (nomi provati: `Cohortium_Vigilum_Stationes`, `Cohortes_Vigilum`).
+- Striscia dietro le mura (riserva 432): Richmond non nomina una via interna; scrive che al Laterano le stanze «immediately behind the Wall» restarono, che gli acquedotti «were left behind the Wall», e che in alcuni tratti c'è un terrapieno dietro il muro (San Saba, porta Chiusa), forse naturale.
+
+| Cosa | Fonte o resto | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Magazzini di Agrippa | cortile a trapezio con celle; resti su OpenStreetMap | non c'erano | NON messi: fatti e provati (un cortile con le celle, 46 x 40 m, sul contorno dei resti), poi tolti, perché il loro posto toglie un lotto di casa e il cambio del numero dei lotti sposta il rango d'abbandono di tutte le case: nel collaudo una casa dell'800 lontana (presso le terme di Caracalla) diventava «sepolta» (riserva 434) | tutto da fare |
+| Blocchi della Marmorata | «numerous blocks of marble» sulla riva | merce sulla banchina dell'Emporio | trenta blocchi di marmo fermi fra il portico e la banchina, in tutti gli anni | numero, misure, posti: schema |
+| Caserme | posti vaghi o forma ignota | — | invariato | riserva 596 |
+| Striscia dietro le mura | nessuna via interna nominata | nessuna casa a meno di 35 m | invariato (proposta nella riserva 432) | — |
