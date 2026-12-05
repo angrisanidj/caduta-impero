@@ -2652,3 +2652,108 @@ Fonti (Platner e Ashby, pagine collettive `horrea.html`, `castra.html`, `M.html`
 | Blocchi della Marmorata | «numerous blocks of marble» sulla riva | merce sulla banchina dell'Emporio | trenta blocchi di marmo fermi fra il portico e la banchina, in tutti gli anni | numero, misure, posti: schema |
 | Caserme | posti vaghi o forma ignota | — | invariato | riserva 596 |
 | Striscia dietro le mura | nessuna via interna nominata | nessuna casa a meno di 35 m | invariato (proposta nella riserva 432) | — |
+
+## Giro 2 bis: il centro, punti rimasti (5 dicembre 2026)
+
+Chiude i punti aperti del giro 2 (riserve 579-591). Voci di Platner e Ashby (*A Topographical Dictionary of Ancient Rome*, 1929, LacusCurtius) lette il 5 dicembre 2026; immagini di Wikimedia Commons guardate, che restano fuori dalla pagina. Contorni dei resti: OpenStreetMap (interfaccia 0.6).
+
+### Passo 1, la Domus Flavia sulla pianta dei resti
+
+- Platner e Ashby, *Domus Augustiana* (`Domus_Augustiana.html`): «The state apartments are arranged round a huge peristyle»; la sala all'angolo nord «has the form of a basilica»; la seguente, «almost square in plan, had a span of about 100 feet»; il larario «is a good deal smaller»; «On the south of the peristyle is the triclinium», con «a nymphaeum on each side»; la facciata verso nord-est «with a low portico in front of their outer walls»; «An octagonal maze has been reconstructed in the centre from rather insufficient indications».
+- Contorno di OpenStreetMap, relazione 1857984, riletto il 5 dicembre con la geometria intera (`relation/1857984/full.json`): 152,5 m lungo l'asse a 44,5 gradi, 100 m di traverso; il lato sud-est è rientrato di circa 18 m per i primi 52 m dalla fronte (il blocco delle tre sale è più stretto del resto).
+- Immagini guardate: «Domus Flavia.png» (Cristiano64, CC BY-SA 3.0): pianta ricostruita con vestibolo a portico, basilica, Aula Regia e larario davanti, peristilio con la vasca e l'isola ottagonale, ali di stanze ai due lati (triclinia, sala ottagonale, oecus), il triclinio con l'abside e i due cortili a portico coi ninfei ovali. Alla scala della sua larghezza (100 m) è lunga 171 m: il contorno di OpenStreetMap non comprende il portico davanti (13 m) né l'abside. «Upper Peristyle Octagonal Fountain.jpg» (MumblerJamie, CC BY-SA 2.0): la vasca ottagonale nel peristilio, oggi.
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Domus Flavia, misura | contorno 100 x 152,5 m; pianta degli scavi | 90 x 177 m, sale di misura schematica | corpo 100 x 152 m sul contorno, col rientro del lato sud-est; portico basso davanti (13 m) fuori dal contorno | altezze e tetti: schema, come prima |
+| Basilica, Aula Regia, larario | basilica all'angolo nord; Aula «about 100 feet»; larario più piccolo | 24 x 38 m, 31 x 38 m, 16 x 26 m | 22 x 39 m, 41 x 50 m coi muri (30 m dentro), 17 x 26 m più le stanze della scala | — |
+| Peristilio e vasca | «huge peristyle», vasca larga e bassa | 85 x 80 m, vasca 44 x 38 m | 59 x 66 m, colonnato 46 x 53, vasca 28 x 35 m | l'isola ottagonale non è disegnata (la fonte: ricostruita «from rather insufficient indications») |
+| Ali ai lati del peristilio | pianta degli scavi | non c'erano | ala nord-ovest 13 x 68 m, ala sud-est 20 x 60 m | stanze interne non disegnate; l'ala sud-est finisce 5 m prima del contorno, perché non tocchi la Domus Augustana del modello |
+| Triclinio e ninfei | triclinio a sud del peristilio, un ninfeo per lato | sala 54 x 36 m, ninfei tondi accanto | sala 34 x 35 m con l'abside, due cortili a portico coi ninfei | ninfei tondi invece che ovali: schema |
+| Portico davanti | «a low portico in front» | colonnato alto 19 m, appeso fuori dal piano del colle | portico basso (10 m) con i muri di Adriano; sotto, un muro di sostruzioni fino al terreno | il terreno del modello davanti al palazzo sta 10 m sotto il piano del palazzo (il colle del modello): le sostruzioni sotto il portico sono uno schema |
+| Scena del 455 (`palazzo455`) | — | 30 m davanti alla fronte | invariata, ora 29 m davanti al portico | guardata in movimento: la camera arriva sul palazzo, i carri e Eudossia stanno sul piazzale ai piedi delle sostruzioni |
+| `portico()` | — | negli angoli le due travi avevano la faccia di sopra alla stessa quota | le travi dei lati corti 5 mm più in basso | vale per tutti i portici del modello; nel collaudo le facce alla stessa quota calano (300: da 31 a 29 monumenti) |
+
+### Passo 2, la Domus Tiberiana vista da terra
+
+- Platner e Ashby, *Domus Tiberiana* (`Domus_Tiberiana.html`): «A great deal of it (more than is generally supposed) rests upon arched substructions»; sopra il clivo della Vittoria «the double-tiered balcony … the so-called Bridge of Caligula», e «the rooms behind it are supposed to be guard rooms»; «A single-tiered balcony of the same form continues all round the exterior of the substructions as far as the east angle»; sotto Adriano le «lofty guardrooms on the slope above vanished … behind even more lofty vaults and arches, which united the palace above to the new Atrium Vestae below»; la rampa, «the majestic ramp by which one still ascends to the Palatine».
+- Immagini guardate (Wikimedia Commons): «House of the Vestals and Domus Tiberiana 2 (15235280901).jpg» (daryl_mitchell, CC BY-SA 2.0), «Domus Tiberiana in Rome (1).jpg» (Tournasol7, CC BY-SA 4.0), «Domus Tiberiana 1 (15237956212).jpg» (daryl_mitchell, CC BY-SA 2.0), «Palatino - Domus Tiberiana sostruzioni del Palatium P1100006.JPG» (Lalupa, CC BY-SA 4.0), «RomaPalatinoClivusVictoriaeDomusTiberiana.JPG» (pubblico dominio). Mostrano sostruzioni di mattone con archi alti su due o tre ordini, molti murati, e il clivo lastricato fra muri di mattone.
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Sostruzioni verso il Foro (lato nord-est) | archi alti di mattone su più ordini (fotografie); «arched substructions» | tre file di macchie scure piatte sulla parete, 6 per fila | muro di mattone spesso 3,5 m davanti alla parete, tre ordini di sei archi veri (piedritti, arco, intradosso), cornice fra un ordine e l'altro, stanza in ombra dietro ogni arco | numero degli ordini, archi di 5,2 m di luce, cornice di travertino: schema; gli archi che resterebbero sotto il pendio non si aprono |
+| Sostruzioni verso il Velabro (lato nord-ovest) | come sopra | quattro file di 14 macchie scure | quattro ordini di tredici archi veri con le cornici | come sopra |
+| Balcone tutto attorno | «single-tiered balcony … all round the exterior» | non c'era | le cornici fra gli ordini, sporgenti 1,5 m | una cornice per ordine invece di un balcone solo: schema |
+| Rampa di Domiziano e Adriano | «the majestic ramp» dal Foro | ingresso e 35 finestrelle piatte sulla parete | un corpo di mattone davanti alla metà ovest della facciata, ingresso ad arco di 6 x 10 m, trenta finestre che salgono a zig-zag lungo cinque rampe | forma del corpo e delle finestre: schema; l'ingresso prima era 9 x 13,5 m |
+| Parte sopra il clivo («vaults and arches» di Adriano) | il clivo passava sotto | non disegnata | non disegnata | riserva: disegnarla vuol dire mettere il monumento sopra la via 39 |
+| Luce | — | — | — | il lato verso il Foro guarda a nord-est e sta quasi sempre in ombra: da terra resta scuro, ma ora si leggono archi e cornici |
+
+### Passo 3, le Scale Gemonie
+
+- Platner e Ashby, *Scalae Gemoniae* (`Scalae_Gemoniae.html`): «a flight of steps leading up to the Capitoline past the carcer»; «It is probable, however, that it coincided approximately with the present Via di S. Pietro in carcere»; i Gradus Monetae «may have connected in some way with these steps». La voce non dà larghezza, materiale né numero dei gradini.
+- Immagine guardata: «On the way to Via di San Pietro in Carcere - panoramio.jpg» (Patrick Nouhailler, CC BY-SA 3.0): la via di oggi scende dal Campidoglio verso il Foro come una scala larga, a rampe di gradini lunghi e bassi con pianerottoli, fra parapetti di mattone coperti di travertino. Guardate anche «Tabularium Via di San Piètro in Càrcere 00186 Roma RM Italy.jpg» (Spudgun67, CC0) e «The view from Via di San Pietro in Carcere - panoramio.jpg» (Patrick Nouhailler, CC BY-SA 3.0).
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Gradini | nessuna misura nella fonte; scala di oggi a gradini lunghi e bassi | blocchi di travertino alti 3 m, uno ogni 60 cm di cammino, larghi 4 m: un nastro bianco | pedata di 60 cm di travertino col filo dell'alzata, sotto un riempimento di tufo fino al terreno; larghezza 3,8 m (3,2 i Gradus Monetae) | l'alzata segue il pendio del modello (rilievo 1,8 volte): non è uniforme; misure e materiali: schema |
+| Parapetti | scala di oggi fra due parapetti | non c'erano | due parapetti di mattone alti circa un metro sopra i gradini, a tratti di tre gradini | schema |
+| «Blocco» al piede | — | ogni gradino prendeva il travertino per caso: il tracciato si chiamava come la tavolozza dei colori | corretto | errore nostro, del 4 dicembre |
+| Tracciato | «approximately» via di San Pietro in Carcere | 5 m a nord della via di oggi (il Tabularium del modello) | invariato | più larga di 3,8 m la scala toccherebbe il Tabularium del modello |
+
+### Passo 4, Curia, basilica Emilia, Argileto e Comizio insieme
+
+- Platner e Ashby, *Argiletum* (`Argiletum.html`): «the street between the Subura and the forum, which it entered between the Curia and the basilica Aemilia». Nessuna misura.
+- Platner e Ashby, *Curia Julia*: nella didascalia di una fotografia la via accanto alla Curia è «the narrow street that in Antiquity was called Argiletum».
+- Platner e Ashby, *Comitium* (`Comitium.html`): «The latest pavement of the comitium begins at about 11 metres from the front of the curia … about 20 centimetres higher than the marble pavement»; «Beyond this the pavement was of slabs of travertine, which still exists round the black marble pavement, or niger lapis (?), and towards the Arch of Severus».
+- Platner e Ashby, *Sepulcrum Romuli* (non c'è una voce «Lapis Niger»: ci rimanda la pagina N): «a pavement of black marble slabs … about 4 metres long by 3 wide, lying on the same level as the Caesarian pavement»; sta «opposite the front of the curia Iulia, and orientated with it».
+- Platner e Ashby, *Basilica Aemilia*: quindici arcate verso il Foro (già letto nel giro 2).
+- Resti da OpenStreetMap (richiesta del giro 2, `osm-foro5.json` nello scratchpad): Curia Iulia (relazione 1841079), contorno di 30,4 x 26,5 m, lato della fronte a 49,7 gradi da est verso sud; basilica Emilia (relazione 1766532), 99,4 x 27 m, asse a 32,6 gradi; nodo «Lapis Niger», che cade sull'asse della Curia 38 m davanti al centro; il sentiero «Argiletum» fra le due.
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Curia, centro e asse | contorno dei resti: lato lungo a 50 gradi; la fronte guarda a sud-ovest | asse del Foro (20 gradi), centro 3 m più a nord-ovest | centro del contorno, girata di 30 gradi (ry -0,867); Sant'Adriano e le statue con lei | le misure dell'aula restano quelle della fonte (25,2 x 17,6 m): il contorno di OpenStreetMap è più grande perché prende anche i muri attorno |
+| Basilica Emilia, centro e asse | 99,4 x 27 m, asse a 32,6 gradi | misure giuste, asse del Foro (12,6 gradi di meno) | centro e asse del contorno (ry -0,569); anche la rovina dopo il 410 | il lato corto verso la Curia nei resti è obliquo, qui è diritto: l'angolo nord sporge circa 4 m oltre il resto |
+| Argileto | «entered between the Curia and the basilica Aemilia»; «narrow street» | larga 6 m, passava rasente la testata della basilica | larga 4 m, a metà fra il fianco della Curia e la testata della basilica (13 m davanti, 6 m dietro la Curia), poi attorno all'angolo nord della basilica fino al fornice ovest del foro di Nerva | la larghezza è schema; cambia solo la strada 33 di `js/roma-topo.js` |
+| Comizio, lastricato | travertino da 11 m davanti alla Curia, 20 cm più alto del marmo | un rettangolo di travertino sull'asse del Foro, alla quota della piazza | girato con la Curia; fascia di marmo fino a 11 m dalla fronte, poi il travertino 20 cm più alto, che arriva alla piazza | larghezza del Comizio: scelta |
+| Pietra nera (Lapis Niger) | lastre nere di circa 4 x 3 m, «opposite the front of the curia … orientated with it», alla quota del lastricato di Cesare | non c'era | lastre scure di 4 x 3 m sul punto di OpenStreetMap, alla quota del marmo, dentro il travertino rialzato che la circonda (un recinto basso di travertino ai lati) | quale lato lungo sia verso la Curia: scelta |
+| Vasca del Comizio | — | non c'era | non disegnata | nessuna fonte letta ne dà posto e forma |
+| Corteo del 274, infografica «La Curia nel tempo», nomi | — | — | l'infografica prende i fotogrammi dal centro e dall'asse nuovi (`js/infografiche.js`); il nome «Curia» resta 3,5 m sopra il tetto | corteo del 274 guardato in movimento nel passo 7 |
+
+### Passo 5, Venere Genitrice dentro il suo foro
+
+- Platner e Ashby, *Forum Julium* (la pagina `Forum_Iulium.html` dà 404): il tempio «in the centre of his forum»; il foro «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall»; «Its main axis ran north-west to south-east»; il tempio «facing south-east». Non dice quanto spazio restasse dietro il tempio.
+- Resti da OpenStreetMap (interfaccia 0.6, riquadro 12.4828,41.8928,12.4862,41.8962, 5 dicembre; nello scratchpad): tempio di Venere Genitrice (relazione 1809171), 30 x 37,5 m, che torna col modello entro 1-2 m; foro di Cesare (relazione 1841081): il contorno arriva 10-14 m dietro il retro del tempio sul lato sud-ovest (dove sul lato nord-est comincia l'area del foro di Traiano); foro di Traiano (relazione 1754380): il lato sud-ovest del contorno finisce verso il foro di Augusto circa 12 m prima del lato della piazza del modello; colonna Traiana (relazione 3376015), che cade sull'asse del foro di Traiano del modello (scarto 0,6 m).
+- Immagine guardata: «KWP Fora-of-Rome v03.png» (KWPrentice, CC BY-SA 4.0), pianta schematica dei fori: dietro il tempio di Venere Genitrice il recinto continua per una quindicina di metri; il foro di Traiano sta a nord-est del retro del foro di Cesare, separato da una striscia.
+
+| Che cosa | Fonte o resto | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Muro di fondo del foro di Cesare | recinto 10-14 m dietro il tempio (contorno), circa 15 m (pianta schematica) | 5 m davanti al retro del tempio: il tempio usciva dal muro | 3,4 m dietro il tempio (portico lungo 160,8 m invece di 152,1; il lato verso la Curia non cambia) | 7-11 m meno dei resti, perché dietro c'è l'angolo del foro di Traiano del modello (riserva 603) |
+| Lato della piazza di Traiano verso il foro di Augusto | contorno: sul lato sud-ovest finisce circa 12 m prima; Platner: piazza «116 metres wide and 95 long» | piazza di 115 x 90 m | piazza di 115 x 80 m: il lato verso il foro di Augusto 10 m più a nord-ovest; basilica, biblioteche, colonna, tempio ed esedre fermi | 15 m meno della misura della fonte: scelta, detta in scheda |
+
+### Passo 6, terme: le crociere di Caracalla e Diocleziano, le terme di Tito
+
+- Platner e Ashby, *Thermae Diocletiani*: la sala centrale «has an intersecting vault divided into three bays; the four columns of grey granite on each side do not support the vault, but are purely ornamental». Nessuna altezza.
+- Immagini guardate (Wikimedia Commons): «Baths of Diocletian - Paulin 1880.jpg» (Edmond Paulin, pubblico dominio), sezione prospettica ricostruita della sala centrale: preso come metro il fusto di granito (circa 1,9 volte meno della larghezza della sala), il colmo delle volte sta a circa 1,6 volte la larghezza della sala, cioè circa 43 m per 27 m di sala, e le crociere hanno il colmo alla stessa quota della volta lunga; da fuori la sala finisce con un piano e una cornice. «Roma. Basilica di Santa Maria degli Angeli e dei Martiri Interieur Transept, GD004881.jpg» (pubblico dominio): le colonne di granito con la trabeazione, le volte tagliate dall'inquadratura; «0 Basilique Santa Maria degli Angeli e dei Martiri à Rome 8a.jpg» (Jean-Pol Grandmont, CC BY 4.0): da fuori le lunette coi finestroni sotto i timpani moderni. Il disegno di Paulin è una ricostruzione; la misura è letta a occhio.
+- Platner e Ashby, *Thermae Titi*: «about 105 by 120 metres»; «The façade and principal entrance were on the north side. On the south side a wide flight of steps led down to the paved area around the Colosseum, 18 metres below»; «the main hall … in the centre of the north side flanked by colonnaded courts, and a caldarium projecting out from the south side»; Palladio ne fece una pianta.
+- Immagine guardata: Palladio, *Le terme dei Romani*, tavole V e VI («Terme di Vespasiano», cioè quelle di Tito), nel PDF «Le terme dei Romani (IA gri 33125011161524).pdf» su Wikimedia Commons, pagine 56-57: corpo con la sala a crociera nel mezzo fra due cortili a colonne, ingresso dal lato opposto alla scala, a sud un grande spazio chiuso con una scala nel mezzo e un portico in fondo.
+- Mosaico delle palestre di Caracalla: con i mezzi che ci sono (un colore per pezzo, nessuna trama nuova) non si disegna; resta la pietra chiara, come dice già la scheda.
+
+| Che cosa | Fonte o immagine | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Diocleziano, colmo delle volte della sala | circa 43 m (Paulin, a occhio) | muri di 44 m e volte sopra: colmo a 57,5 e 59 m | colmo di tutte le volte a 44 m; muri fino all'imposta | la misura viene da un disegno ricostruttivo |
+| Caracalla, colmo delle volte della sala | stessa proporzione (sala di 24 m) | muri di 40 m e volte sopra: colmo a 49,7 e 52 m | colmo di tutte le volte a 40 m | stima per proporzione: nessuna fonte letta dà l'altezza |
+| Crociere e volta lunga | Paulin: stesso colmo | colmi diversi (campate non quadrate) | stesso colmo: la volta più stretta parte più in alto | la forma della volta più stretta (rialzata) è schema |
+| Terme di Tito, misura | 105 x 120 m | corpo di 105 x 85 m più 15 m di caldarium | 105 x 105 m più il caldarium: 120 m, allungato a nord (il lato sud resta sul ciglio) | — |
+| Terme di Tito, scala verso il Colosseo | «a wide flight of steps», 18 m sotto; Palladio: una scala nel mezzo | non c'era | due scale larghe 22 m e lunghe 26 m ai lati del caldarium, con le sponde | una invece di due e il salto (circa 5 m nel terreno del modello invece di 18): schema, detto in scheda |
+| Terme di Tito, spazio chiuso a sud | Palladio | — | non disegnato: nel modello il ciglio sta subito a sud del corpo | riserva 604 |
+
+### Passo 7, la casa sparita e le scene in movimento
+
+- Case del commit 74dff23 (2.404) contro quelle del 9e43317 (2.403), lette nella pagina (`RM.isolati`): spariscono le case a (12,7; 21,8) e a (21,3; -42,5), ne nasce una a (1,7; 15,9). La prima sta a 12 m dal nuovo tracciato del clivo della Vittoria del giro 2 (una casa non sta a meno di 25 m dal centro di una via); l'ultima nasce dove passava il tracciato vecchio; la seconda non è toccata da nessuna zona, via, fiume o arcata: sta nella cella della pianta delle regioni passata dalla VIII alla VI, che ne cambia la fittezza. Nessuna zona troppo larga: nulla da stringere.
+- Scene guardate in movimento (`?moto=1`, Edge senza finestra, regia della tappa): 274 (il corteo con Aureliano, Zenobia e Tetrico passa lungo la basilica Giulia, lontano da Curia, Comizio ed Emilia), 455 (la folla davanti al palazzo spogliato sul Palatino, poi la fila verso le navi), 663 (le tegole sul sagrato del Pantheon).
+
+### Passo 8, le vie del Campo Marzio centrale (solo ricerca)
+
+- Lanciani, *Forma Urbis Romae*, tavole 15 e 21 (Wikimedia Commons, pubblico dominio), guardate a 3840 punti: i tratti di lastricato antico disegnati (basoli in nero) nel Campo Marzio centrale sono la via lungo via delle Coppelle e via dei Coronari (scavi 1873-1883: nel modello è la via che dal Pantheon va a ponte Elio) e la via Lata; fra Pantheon, terme di Agrippa, Iseo e Saepta la tavola 21 non disegna nessun lastricato. Nella parte sud della tavola 21 ci sono tratti lungo il portico detto Porticus Maximae e presso il circo Flaminio: non sono il Campo Marzio centrale e non sono stati riportati.
+- Forma Urbis di Stanford: la pagina principale risponde, ma la ricerca dei frammenti (`fragment.php`) risponde «403 Forbidden» a un programma: non letta.
+- Esito: nessuna via aggiunta; con le dieci voci di Platner e Ashby lette nel giro 2, nessuna fonte letta dà una via che manchi fra punti riconoscibili.

@@ -2004,7 +2004,7 @@ function disegnaCuria(svg,S,W,H){
      del portico e si leggeva poco (26 novembre 2026) */
   var etS=tx(dentro,fb[0]+10,fb[1]+fb[3]-3,'ig-p-dida vis','','start'); etS.style.fill='#5F554B'; adatta(etS,'facciata: schema dal modello',fb[2]-20,{righe:1});
   /* le fotografie: il Foro nel 300 (all'inizio), la Curia nel 384 e Sant'Adriano nel 700 (alla fine, prima e dopo) */
-  var X0=.8, Z0=-5.1, ry=-.35, fx2=Math.sin(ry), fz2=Math.cos(ry), hC=.8;
+  var X0=.805, Z0=-5.13, ry=-.867, fx2=Math.sin(ry), fz2=Math.cos(ry), hC=.8;      // 5 dicembre 2026: la Curia girata sul contorno dei resti (js/monumenti.js); le pose la seguono
   /* la posa vicina (384 e 700, prima e dopo): 75 m davanti alla facciata, un poco a destra, a 29 m d'altezza; si vedono la facciata, un fianco coi contrafforti, la scala e la croce.
      Prima (108 m, molto di lato e dall'alto) la Curia era piccola e nel 384 la copriva in parte un edificio bianco in primo piano (29 novembre 2026) */
   var posaV={t:[X0,hC+1.2,Z0],c:[X0+fx2*7.5+fz2*2.2,hC+2.9,Z0+fz2*7.5-fx2*2.2]}, posaF={t:[X0+1,hC+.6,Z0-2],c:[X0+fx2*20+6,hC+12.5,Z0+fz2*20]};
