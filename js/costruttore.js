@@ -9,7 +9,7 @@ var P=RM.P={ travertino:RM.col(0xe8dcc2), marmo:RM.col(0xf3ede0), tufo:RM.col(0x
   coppi:RM.col(0xb0603e), bronzo:RM.col(0xa8843f), oro:RM.col(0xd9b24a), ombra:RM.col(0x2c221b), sabbia:RM.col(0xd8c08f), arena:RM.col(0xd8c08f),
   prato:RM.col(0x879a58), chioma:RM.col(0x3d6b2c), chioma2:RM.col(0x5c8a3a), tronco:RM.col(0x5a4633), selce:RM.col(0xb9ad98), acqua:RM.col(0x6d9aa0), cocci:RM.col(0x9c7355), statua:RM.col(0x7a6238), granito:RM.col(0x9d9b97), granitoRosso:RM.col(0xb08a76), granitoVaticano:RM.col(0xa89280) };      // granitoVaticano (3 dicembre 2026): il granito dell'obelisco Vaticano, «red granite» per Platner e Ashby, ma nelle fotografie (Wikimedia Commons, «The Vatican obelisk at St. Peter's Square.jpg», «Vatican Obelisk St Peter's Square.jpg») un beige rosato più spento e più grigio dell'Esquilino      // granitoRosso (1 dicembre 2026): il granito rosato degli obelischi, tinta presa dalla fotografia dell'obelisco Esquilino su Wikimedia Commons («Obelisco Esquilino.jpg»)
 
-function C(){ this.pos=[]; this.nor=[]; this.col=[]; this.tip=[]; this.fil=[]; this.fc=0; this.nFile=0; this.ultimaFila=0; this.lt=0; this.sf=null; this.conFascia=false; this.pila=[new THREE.Matrix4()]; }
+function C(){ this.pos=[]; this.nor=[]; this.col=[]; this.tip=[]; this.fil=[]; this.fc=0; this.nFile=0; this.ultimaFila=0; this.lt=0; this.sf=null; this.conFascia=false; this.conScale=false; this.pila=[new THREE.Matrix4()]; }
 /* Colonnati vicini e lontani (24 novembre 2026). Una fila di colonne più sottile di qualche pixel brulica quando la camera si muove: ogni fusto compare e sparisce
    fra un pixel e l'altro. Ora ogni fila di tre o più colonne ha anche una «fascia», un piano sull'asse della fila, colorato nello shader a strisce filtrate
    (la quota di colonna e di vuoto che cade in ogni pixel, calcolata con fwidth: da lontano diventa un tono medio fermo). Lo shader mostra le colonne finché il loro
@@ -44,6 +44,16 @@ C.prototype.tri=function(p0,p1,p2,colore){
   return this;
 };
 C.prototype.quad=function(p0,p1,p2,p3,colore){ return this.tri(p0,p1,p2,colore).tri(p0,p2,p3,colore); };
+/* Le scale da lontano (5 dicembre 2026, parte 0 bis; l'utente, con una cattura della Magna Mater dall'iPhone: «Guarda l'effetto sulle scale», «Ondeggia questo effetto»).
+   Gradini di 20 cm più piccoli di qualche pixel battevano con la griglia dei pixel (pedata chiara, alzata scura, contorni dalla profondità): una trama a rombi che scorreva
+   col dondolio della camera. Ora ogni faccia di una scala porta in «fila» un segno (0,1) più quanto il suo vertice sale per finire sul piano dei cigli (dS): lo shader
+   (LOD_V, più sotto) lo alza di dS per la quota k che va da 0, quando l'alzata è alta almeno sei pixel della parte disegnata, a 1 sotto tre pixel (le pedate salgono 2 cm di più e coprono
+   il ciglio dopo). Da lontano la scala diventa un piano inclinato liscio sopra i cigli (niente righe, niente contorni; alzate e pedate con la stessa luce, quella della pedata
+   un po' scurita: SCALA_N); da vicino i gradini veri; nel mezzo l'alzata si accorcia a poco a poco.
+   L'ombra resta quella dei gradini veri (la mappa delle ombre non è toccata; il piano sta sopra i gradini, quindi al sole). 0,05 < fila < 0,45: i rocchi e le fasce non la usano così. */
+C.prototype.quadS=function(p0,p1,p2,p3,colore,d0,d1,d2,d3,ped){ var ok=Math.max(d0,d1,d2,d3)<.14, f=function(d){ return !ok||d<=0?.1:(ped?.3:.1)+d; }; this.conScale=true;      // ped: una pedata, il cui bordo alzato sale 2 cm più del ciglio dopo (si veda LOD_V); un'alzata sale esatta e si chiude
+  this.sf=[f(d0),f(d1),f(d2)]; this.tri(p0,p1,p2,colore); this.sf=[f(d0),f(d2),f(d3)]; this.tri(p0,p2,p3,colore); this.sf=null; return this; };
+C.prototype.triS=function(p0,p1,p2,colore,d0,d1,d2){ var ok=Math.max(d0,d1,d2)<.14; this.conScale=true; this.sf=[.1+(ok?d0:0),.1+(ok?d1:0),.1+(ok?d2:0)]; this.tri(p0,p1,p2,colore); this.sf=null; return this; };
 /* Le scale (5 dicembre 2026, giro A; l'utente: «Ci sono delle scale dove non ci si arriva, altre che sono immerse nel terreno»). Chi disegna una scala la registra qui, senza
    cambiare la geometria: punti in coordinate locali (quelle della pila di dentro), dal basso verso l'alto: il primo è il piede (il piano da cui sale il primo gradino), poi il
    piano di ogni gradino, l'ultimo è il capo (il piano dove la scala arriva). larga: la mezza larghezza. js/monumenti.js porta i punti nel mondo (RM.scale) dopo aver posato
@@ -53,10 +63,11 @@ C.prototype.scalaDritta=function(x0,y0,z0,x1,y1,z1,n,larga){ var p=[], i; for(i=
 /* Giro A (5 dicembre 2026): una gradinata verso +z, larga 2*xs, dal suolo (y 0, in zF) al piano hp (in zB), con gradini di circa 20 cm: alzata e pedata di ogni gradino, un
    triangolo per fianco sotto il ciglio; nessuna alzata in zB (lì c'è la fronte del podio). Prima i templi avevano tre gradoni alti un quarto del podio (alzate fino a 1,4 m). */
 C.prototype.gradinata=function(xs,hp,zB,zF,colore,capo,y0){ y0=Math.max(0,Math.min(y0||0,hp-.06)); var nG=Math.max(3,Math.round((hp-y0)/.02)), tG=(zF-zB)/nG, sp=[[0,y0,zF+.02]], g;      // capo: dove la scala arriva, oltre zB (di norma 5 cm dentro il podio); y0: dove sta il suolo davanti alla scala, sopra la base (il primo gradino parte da lì; sotto c'è lo zoccolo)
-  for(g=0;g<nG;g++){ var yA=g?y0+(hp-y0)*g/nG:0, yB=y0+(hp-y0)*(g+1)/nG, za=zF-g*tG, zb=zF-(g+1)*tG;
-    this.quad([-xs,yA,za],[xs,yA,za],[xs,yB,za],[-xs,yB,za],colore).quad([-xs,yB,za],[xs,yB,za],[xs,yB,zb],[-xs,yB,zb],colore); sp.push([0,yB,(za+zb)/2]); }
+  var rS=(hp-y0)/nG;      // parte 0 bis: quanto sale un vertice per finire sul piano dei cigli (B.quadS, più sopra)
+  for(g=0;g<nG;g++){ var yA=g?y0+(hp-y0)*g/nG:0, yB=y0+(hp-y0)*(g+1)/nG, za=zF-g*tG, zb=zF-(g+1)*tG, dA=g?rS:0, dB=g<nG-1?rS:0;
+    this.quadS([-xs,yA,za],[xs,yA,za],[xs,yB,za],[-xs,yB,za],colore,dA,dA,0,0).quadS([-xs,yB,za],[xs,yB,za],[xs,yB,zb],[-xs,yB,zb],colore,0,0,dB,dB,true); sp.push([0,yB,(za+zb)/2]); }
   if(y0>0) this.quad([xs,0,zF],[xs,0,zB],[xs,y0,zB],[xs,y0,zF],colore).quad([-xs,0,zB],[-xs,0,zF],[-xs,y0,zF],[-xs,y0,zB],colore);      // i fianchi dello zoccolo
-  this.tri([xs,y0,zF],[xs,y0,zB],[xs,hp,zB],colore).tri([-xs,y0,zB],[-xs,y0,zF],[-xs,hp,zB],colore);
+  this.triS([xs,y0,zF],[xs,y0,zB],[xs,hp,zB],colore,rS,0,0).triS([-xs,y0,zB],[-xs,y0,zF],[-xs,hp,zB],colore,0,rS,0);
   sp.push([0,hp,zB-(capo==null?.05:capo)]); return this.scala(sp,xs); };      // la scala per il collaudo
 
 C.prototype.scatola=function(w,h,d,x,y,z,colore,ry){
@@ -179,7 +190,7 @@ C.prototype.fornici=function(prof,y,h,quota,passo,chiusa,quadra){
 C.prototype.geometria=function(){
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(this.pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(this.col,3)); g.setAttribute('tipo',new THREE.Float32BufferAttribute(this.tip,1));
-  if(this.conFascia) g.setAttribute('fila',new THREE.Float32BufferAttribute(this.fil,1));      // solo dove ci sono fasce: altrove l'attributo manca e vale zero
+  if(this.conFascia||this.conScale) g.setAttribute('fila',new THREE.Float32BufferAttribute(this.fil,1));      // solo dove ci sono fasce o scale: altrove l'attributo manca e vale zero
   return g;
 };
 C.prototype.maglia=function(materiale){ if(this.conFascia&&materiale&&materiale.defines) materiale.defines.RM_LOD=''; var m=new THREE.Mesh(this.geometria(),materiale); m.castShadow=m.receiveShadow=true; return m; };
@@ -279,19 +290,24 @@ if(RM.QUALITA && !RM.QUALITA.degrado) RM.QUALITA.degrado=[0,1,1,1,.5];      // p
 if(RM.QUALITA && !RM.QUALITA.verde) RM.QUALITA.verde=[.45,1,1,1,.7];      // quota dei cespugli sui ruderi abbandonati (js/monumenti.js)
 var SAP_DICH='uniform float uSapQ; uniform vec3 uSapCol;', SAP_TINTA='diffuseColor.rgb=mix(diffuseColor.rgb,uSapCol*(0.42+0.8*dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),uSapQ);';
 /* Da vicino la muratura mostra i conci: filari sfalsati e una lieve differenza di tono fra un blocco e l'altro. Sfuma con la distanza (fwidth), così da lontano non sfarfalla. */
-var CONCI=[
+/* 5 dicembre 2026 (archi da vicino): CK è la grandezza dei conci rispetto a quella di sempre (3,6 x 1,8 m): 1 dappertutto, uFotoP.z nei monumenti (gli archi hanno conci a misura
+   d'uomo); KF toglie i conci finti dove c'è la fotografia (fwF, si veda FOTO), che ha i giunti veri */
+var CONCI_T=[
   'if(vTipo<0.5 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);',
-  '  float fwC=max(fwidth(qC.x),fwidth(qC.y)); float vicC=1.0-smoothstep(0.012,0.05,fwC);',
-  '  if(vicC>0.0){ vec2 gC=qC/vec2(0.36,0.18); gC.x+=0.5*floor(gC.y); vec2 fC=abs(fract(gC)-0.5);',
+  '  float fwC=max(fwidth(qC.x),fwidth(qC.y))/CK; float vicC=(1.0-smoothstep(0.012,0.05,fwC))*KF;',
+  '  if(vicC>0.0){ vec2 gC=qC/(vec2(0.36,0.18)*CK); gC.x+=0.5*floor(gC.y); vec2 fC=abs(fract(gC)-0.5);',
   '    float dG=min((0.5-fC.x)*0.36,(0.5-fC.y)*0.18); float giunto=(1.0-smoothstep(0.006-fwC*0.5,0.006+fwC*0.5,dG))*min(1.0,0.012/fwC);',      // il giunto largo 12 cm, sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
   '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5;',
   '    diffuseColor.rgb*=1.0+vicC*(0.09*tono-0.16*giunto); } }'].join(String.fromCharCode(10));
+var CONCI=CONCI_T.replace(/CK/g,'1.0').replace(/KF/g,'1.0');
 /* colonne o fascia (si veda in testa): dichiarazioni, decodifica del tipo nel vertice, scelta e colore nel frammento */
-var LOD_VD=['attribute float tipo; attribute float fila;','varying float vTipo; varying vec3 vLoc; varying vec3 vNor; varying float vFascia; varying float vLodR; varying float vWf; varying float vFila; varying vec3 vMondo;'].join(String.fromCharCode(10));
+var LOD_VD=['attribute float tipo; attribute float fila; uniform vec3 uOcchio; uniform float uPxDis; varying float vScK;','varying float vTipo; varying vec3 vLoc; varying vec3 vNor; varying float vFascia; varying float vLodR; varying float vWf; varying float vFila; varying vec3 vMondo;'].join(String.fromCharCode(10));
 var LOD_V=['float tq=floor(tipo/10.0+0.0001); float tr=tipo-tq*10.0; vFascia=step(4.5,tr); vTipo=tr-5.0*vFascia;',
   'float tw=floor(tq/1000.0+0.0001); vLodR=(tq-tw*1000.0)*0.001; vWf=tw*0.01; vFila=fila; vLoc=position; vNor=normal;',
-  'vec4 mwL=vec4(transformed,1.0);','#ifdef USE_INSTANCING','mwL=instanceMatrix*mwL;','#endif','vMondo=(modelMatrix*mwL).xyz;'].join(String.fromCharCode(10));
-var LOD_FD='varying float vTipo; varying vec3 vLoc; varying vec3 vNor; varying float vFascia; varying float vLodR; varying float vWf; varying float vFila; varying vec3 vMondo; uniform vec3 uOcchio; uniform float uPxScala; uniform float uSogliaCol;';
+  'vec4 mwL=vec4(transformed,1.0);','#ifdef USE_INSTANCING','mwL=instanceMatrix*mwL;','#endif','vMondo=(modelMatrix*mwL).xyz;',
+  'vScK=0.0; if(fila>0.05 && fila<0.45){ float pSc=step(0.28,fila); float dSc=fila-0.1-0.2*pSc; vScK=min(1.0,1.05*(1.0-smoothstep(3.0,6.0,0.02*uPxDis/max(0.5,length(vMondo-uOcchio))))); if(dSc>0.0){ float kSc=min(1.0,1.05*(1.0-smoothstep(3.0,6.0,dSc*uPxDis/max(0.5,length(vMondo-uOcchio)))));',      // le scale da lontano (parte 0 bis, B.quadS): il vertice sale sul piano dei cigli quando l'alzata scende sotto i sei pixel (il passo del gradino, alzata più pedata, sotto i dieci circa); sotto i tre e un po' sopra è tutto su (un'alzata quasi chiusa lasciava puntini a griglia)
+  '  kSc*=dSc+0.002*pSc; transformed.y+=kSc; vec4 mwS=vec4(0.0,kSc,0.0,0.0);','#ifdef USE_INSTANCING','  mwS=instanceMatrix*mwS;','#endif','  vMondo+=(modelMatrix*mwS).xyz; } }'].join(String.fromCharCode(10));      // 2 cm in più: il bordo alzato copre di poco la pedata dopo (con lo stesso punto calcolato in due modi restavano fessure di un pixel, puntini a griglia)
+var LOD_FD='varying float vScK; varying float vTipo; varying vec3 vLoc; varying vec3 vNor; varying float vFascia; varying float vLodR; varying float vWf; varying float vFila; varying vec3 vMondo; uniform vec3 uOcchio; uniform float uPxScala; uniform float uSogliaCol;';
 var LOD_SCEGLI='if(vLodR>0.0){ float dpxL=2.0*vLodR*uPxScala/max(0.5,length(vMondo-uOcchio)); if((dpxL<uSogliaCol)!=(vFascia>0.5)) discard; }';
 var LOD_SCEGLI_SE=['#ifdef RM_LOD',LOD_SCEGLI,'if(vFila<-0.5) discard;','#endif'].join(String.fromCharCode(10));      // fuori dai monumenti i rocchi non si vedono mai      // fuori dai monumenti la scelta si compila solo nei materiali che portano fasce (C.maglia): un «discard» nello shader toglie alla scheda il test di profondità anticipato
 /* la fascia: quanta parte del pixel cade su una colonna (integrale della fila di impulsi su una finestra larga un pixel); fra le colonne c'è l'ombra del portico */
@@ -299,7 +315,7 @@ var LOD_COLORE=['if(vFascia>0.5){ float xs=vFila+0.5; float fwL=max(fwidth(xs),0
   '  float F0=floor(a0)*vWf+clamp(fract(a0)-mz,0.0,vWf); float F1=floor(a1)*vWf+clamp(fract(a1)-mz,0.0,vWf);',
   '  diffuseColor.rgb*=mix(0.45,1.0,clamp((F1-F0)/fwL,0.0,1.0)); }'].join(String.fromCharCode(10));
 var LOD_OMBRA='if(vFascia>0.5 && abs(fract(vFila+0.5)-0.5)>vWf*0.5) discard;';      // nell'ombra la fascia lascia passare la luce fra le colonne
-function lodUniformi(sh){ var U=RM.vistaU; sh.uniforms.uOcchio=U.uOcchio; sh.uniforms.uPxScala=U.uPxScala; sh.uniforms.uSogliaCol=U.uSogliaCol; }
+function lodUniformi(sh){ var U=RM.vistaU; sh.uniforms.uOcchio=U.uOcchio; sh.uniforms.uPxScala=U.uPxScala; sh.uniforms.uSogliaCol=U.uSogliaCol; sh.uniforms.uPxDis=U.uPxDis; }
 /* PATINA (27 novembre 2026; l'utente: «Anche il bianco ha poco senso durante la rovina?»). Fino a qui una cosa in uso restava bianca come nel 235 anche nell'800: il degrado
    (COLORA, DEGRADO) parte solo quando il monumento esce dall'uso, e ponti, isola, mura e chiese non ci passano nemmeno. Ora marmo, travertino, intonaco, tufo e mattone invecchiano
    con gli anni anche se l'edificio è in uso: solo la superficie, niente crepe né crolli (quelli restano a RM.rovina). La pietra chiara ingiallisce o ingrigisce (secondo il posto),
@@ -372,7 +388,9 @@ RM.patinaSpenta=/[?&]patina=0/.test(location.search);      // ?patina=0: niente 
 RM.patinaAnno=function(a){ if(a<=400||RM.patinaSpenta) return 0; if(a<=500){ var t=(a-400)/100; return .25*t*t; } if(a<=650) return .25+.35*(a-500)/150; if(a<=800) return .6+.4*(a-650)/150; return 1+.15*Math.min(1,(a-800)/150); };
 RM.patinaMat=[];      // i materiali di pietra con la patina comune (si veda conConci); chi ha userData.patinaPropria la regola da sé
 RM.moduli.push(function(anno){ var p=RM.patinaAnno(anno); RM.patinaMat.forEach(function(m){ if(!m.userData.patinaPropria) m.userData.patina.value=p; }); });
-function lodVertice(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+String.fromCharCode(10)+LOD_VD+String.fromCharCode(10)+PAT_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+String.fromCharCode(10)+LOD_V+String.fromCharCode(10)+PAT_V); }
+function lodVertice(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+String.fromCharCode(10)+LOD_VD+String.fromCharCode(10)+PAT_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+String.fromCharCode(10)+LOD_V+String.fromCharCode(10)+PAT_V);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>'+String.fromCharCode(10)+SCALA_N); }
+var SCALA_N='if(vScK>0.001){ normal=normalize(mix(normal,normalize((viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz),vScK)); diffuseColor.rgb*=1.0-0.14*vScK; }';      // parte 0 bis: da lontano alzate e pedate prendono la stessa luce (quella della pedata, un po' più scura: la media con le alzate), così le alzate quasi chiuse non lasciano puntini
 var PAT_TETTO_NO={value:-1};      // senza dose propria del tetto: i coppi seguono uPatina
 function conConci(mat){
   var A=String.fromCharCode(10), uP={value:0};
@@ -602,6 +620,28 @@ if(RM.VESTE && THREE.DataTexture3D && !/[?&]rumore=calcolo/.test(location.search
   var t3=new THREE.DataTexture3D(d3,R3,R3,R3); t3.format=THREE.RedFormat; t3.type=THREE.UnsignedByteType; t3.minFilter=t3.magFilter=THREE.LinearFilter;
   t3.wrapS=t3.wrapT=t3.wrapR=THREE.RepeatWrapping; t3.unpackAlignment=1; t3.generateMipmaps=false; t3.needsUpdate=true; RUM3={value:t3};
 }
+/* Archi da vicino (5 dicembre 2026; si veda «Archi da vicino» in src/testi/topografia-fonti.md). Sulle facciate degli archi che esistono ancora il chiaroscuro di una fotografia
+   libera (Wikimedia Commons, elenco in src/immagini/archi.md): la foto, raddrizzata sul disegno del monumento, è divisa per la sua media locale (luce e ombre larghe se ne
+   vanno, restano rilievi, giunti, scritte, macchie) e codificata attorno a 0,5; qui moltiplica il colore del modello, che resta il suo. Proiezione piana sulle facce rivolte a +z
+   e -z del monumento (uFotoS e uFotoN: angolo e passo nell'atlante; uFotoBox: il riquadro del disegno coperto dalla foto); da 80 a 150 m sfuma, oltre non c'è (le mipmap
+   tendono comunque a 0,5). Una trama sola per tutti (img/archi/atlante.jpg, scaricata dopo il primo disegno: fino ad allora uFotoG è zero e gli archi restano come prima). */
+RM.fotoArchi={tex:{value:null}, g:{value:0}};
+var FOTO_MODO=/[?&]archifoto=0/.test(location.search)?0:2;      // ?archifoto=0 spegne le fotografie (per le prove). Al passo 0 si sono provati anche il colore della foto (modo 1) e un rilievo dalla foto (modo 3): scartati, si veda il file delle fonti
+RM.fotoArchi.modo=FOTO_MODO;
+var FOTO_P0={value:new THREE.Vector4(0,1,1,0)};      // spenta, conci di prima
+var FOTO_D='uniform sampler2D tFoto; uniform float uFotoG; uniform vec4 uFotoP; uniform vec4 uFotoBox; uniform vec4 uFotoS; uniform vec4 uFotoN;';      // uFotoP: accesa, forza, conci
+var FOTO_W=['float fwF=0.0; vec2 uvF=vec2(0.0);',
+  'if(uFotoP.x*uFotoG>0.5 && vFascia<0.5){ vec2 csF=vec2(cos(uFotoP.w),sin(uFotoP.w)); float nzF=csF.y*vNor.x+csF.x*vNor.z;',      // uFotoP.w: l'arco girato dentro il suo monumento (luogo in js/monumenti.js)
+  '  vec2 stF=(vec2(csF.x*vLoc.x-csF.y*vLoc.z,vLoc.y)-uFotoBox.xy)/(uFotoBox.zw-uFotoBox.xy);',
+  '  if(abs(nzF)>0.7 && stF.x>0.0 && stF.x<1.0 && stF.y>0.0 && stF.y<1.0){ vec4 tlF=csF.y*vLoc.x+csF.x*vLoc.z>0.0?uFotoS:uFotoN; uvF=tlF.xy+tlF.zw*stF;',      // la facciata si sceglie dal lato in cui sta, non dalla normale: muroForato disegna le due fronti con lo stesso verso
+  '    fwF=tlF.w>0.0?1.0-smoothstep(8.0,15.0,length(vMondo-uOcchio)):0.0; } }'].join(String.fromCharCode(10));
+var FOTO_C=FOTO_MODO?['if(fwF>0.0){ float cF=texture2D(tFoto,uvF).r; float soF=0.0;',
+    '  #if NUM_DIR_LIGHTS > 0',
+    '  soF=smoothstep(0.05,0.4,dot((gl_FrontFacing?1.0:-1.0)*normalize(vNormal),directionalLights[0].direction));',      // al sole il chiaroscuro conta di più: la curva dei toni schiaccia i chiari, e nella foto le ombre dei rilievi sono più nette
+    '  #endif',
+    '  diffuseColor.rgb*=max(0.05,1.0+fwF*uFotoP.y*(1.0+0.8*soF)*(cF-0.5)*2.0); }'].join(String.fromCharCode(10)):'';
+if(!FOTO_MODO) FOTO_W='float fwF=0.0;';
+var CONCI_R=CONCI_T.replace(/CK/g,'uFotoP.z').replace(/KF/g,'(1.0-0.9*fwF)');      // uFotoP.z: la grandezza dei conci finti (1 = quella di prima; gli archi 0,4, a misura d'uomo)
 var DICHIARA3=RUM3?DICHIARA.replace(/float rmN\(vec3 p\)\{[^}]*\}/,'uniform highp sampler3D tRum3; float rmN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return texture(tRum3,(i+f+0.5)*0.015625).r; }'):DICHIARA;
 RM.rumorePronto=!!RUM3 && DICHIARA3!==DICHIARA;      // per le prove
 RM.rumore3=RM.rumorePronto?RUM3:null;      // anche per il degrado delle case (cN in js/citta.js)
@@ -619,12 +659,13 @@ function innesta(sh,u,colore){
   var SCEGLI=LOD_SCEGLI.replace('dpxL<uSogliaCol','dpxL<uSogliaCol*(1.0-step(0.02,uRovina))');      // in rovina niente fascia: il portico è senza tetto e senza muri, e fra i monconi si vede il prato, non l'ombra
   SCEGLI+=NL+MANCA;      // le colonne che mancano, e i rocchi a terra
   sh.uniforms.uPatina=u.uPatina; sh.uniforms.uPatTetto=u.uPatTetto||PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ;      // la patina del tempo (si veda PATINA): RM.patinaMon in js/monumenti.js
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE:''));
-  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,CONCI,patina({riduci:true,piede:true}),COLORA,DEGRADO,LEGNO,NUCLEO,MOLE,VIVA,SAP_TINTA].join(NL));
+  if(colore){ sh.uniforms.uFotoP=u.uFotoP||FOTO_P0; if(FOTO_MODO){ sh.uniforms.tFoto=RM.fotoArchi.tex; sh.uniforms.uFotoG=RM.fotoArchi.g; sh.uniforms.uFotoBox=u.uFotoBox; sh.uniforms.uFotoS=u.uFotoS; sh.uniforms.uFotoN=u.uFotoN; } }      // archi da vicino: si veda FOTO
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE+NL+(FOTO_MODO?FOTO_D:'uniform vec4 uFotoP;'):''));
+  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,patina({riduci:true,piede:true}),COLORA,DEGRADO,LEGNO,NUCLEO,MOLE,VIVA,SAP_TINTA].join(NL));
   else sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>',[SCEGLI,LOD_OMBRA,taglio(false),'#include <clipping_planes_fragment>'].join(NL));
 }
 RM.matRovina=function(alt){
-  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1}};      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
+  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1},uFotoP:{value:new THREE.Vector4(0,1,1,0)},uFotoBox:{value:new THREE.Vector4(0,0,1,1)},uFotoS:{value:new THREE.Vector4()},uFotoN:{value:new THREE.Vector4()}};      // uFotoP e seguenti: archi da vicino (si veda FOTO)      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
   var m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0,side:THREE.DoubleSide});
   m.onBeforeCompile=function(sh){ innesta(sh,u,true); };
   m.userData.u=u;

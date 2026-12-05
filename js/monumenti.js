@@ -603,9 +603,9 @@ function scalaSuolo(B,Q,lato,hs,opz){ opz=opz||{}; var A=.02, DS=.005, i, j, k, 
     pr=Math.max(pr,he); if(y0===null) y0=pr;
     camp.push([s,y0+Math.ceil((pr-y0)/A-1e-6)*A,c[2],Math.min(h0,h1)-.05,Math.min(h0,h2)-.05]); }
   camp.forEach(function(c,k){ var sa=k*L/n, sb=(k+1)*L/n; if(g&&g.y===c[1]&&g.j===c[2]){ g.sb=sb; g.bs=Math.min(g.bs,c[3]); g.bd=Math.min(g.bd,c[4]); } else { g={sa:sa,sb:sb,y:c[1],j:c[2],bs:c[3],bd:c[4]}; gr.push(g); } });
-  gr.forEach(function(g){ var y=g.y, p0=prec?prec.y:Math.min(g.bs,g.bd), La=g.sa, Lb=g.sb;
-    B.quad(V(La,lato,y),V(Lb,lato,y),V(Lb,-lato,y),V(La,-lato,y),mat);                                                   // la pedata
-    if(y>p0+1e-4) B.quad(V(La,-lato,p0),V(La,lato,p0),V(La,lato,y),V(La,-lato,y),mat);                                  // l'alzata (al primo gradino, dal suolo)
+  gr.forEach(function(g,ig){ var y=g.y, p0=prec?prec.y:Math.min(g.bs,g.bd), La=g.sa, Lb=g.sb, dB=ig<gr.length-1?gr[ig+1].y-y:0, dA=prec?y-p0:0;      // dA, dB: parte 0 bis (B.quadS in js/costruttore.js), da lontano la scala diventa il piano dei cigli
+    B.quadS(V(La,lato,y),V(Lb,lato,y),V(Lb,-lato,y),V(La,-lato,y),mat,0,dB,dB,0,true);                                       // la pedata
+    if(y>p0+1e-4) B.quadS(V(La,-lato,p0),V(La,lato,p0),V(La,lato,y),V(La,-lato,y),mat,dA,dA,0,0);                       // l'alzata (al primo gradino, dal suolo)
     prec=g; });
   /* i fianchi, fino a terra: una guancia a piano inclinato per tratti di più gradini, col ciglio sopra gli spigoli dei gradini (al più 45 cm sopra la pedata), come le guance
      delle scale dei templi; prima un riempimento per ogni gradino (4 triangoli per gradino: il peso, giro A) */
@@ -1106,7 +1106,7 @@ function tempietto(B,w,d,hp,hc,nf,x,z,ry,lati,zS){      // zS (giro A): dove com
 /* Un muro attraversato da fornici veri (23 novembre 2026: prima gli archi erano toppe scure dipinte su un blocco pieno, e da vicino non ci si passava sotto con lo sguardo).
    Largo w, alto h, profondo p, la base a quota y; fornici: [[x del centro, larghezza, altezza, piatto]…], piatto = architrave dritto invece dell'arco. */
 function muroForato(B,w,h,p,fornici,col,y){
-  y=y||0; var N=8, P2=p/2, W2=w/2, ord=fornici.slice().sort(function(q,r){ return q[0]-r[0]; }), c=col||P.marmo;
+  y=y||0; var N=RM.piccolo?8:16, P2=p/2, W2=w/2, ord=fornici.slice().sort(function(q,r){ return q[0]-r[0]; }), c=col||P.marmo;      // 5 dicembre 2026: 16 tratti per arco sul PC (da vicino l'arco a 8 tratti si vedeva a spigoli), 8 sui telefoni
   function arco(f){ var a=f[1]/2, hs=f[3]?f[2]:f[2]-a, l=[], k; if(f[3]) return [[f[0]-a,y+hs],[f[0]+a,y+hs]]; for(k=0;k<=N;k++){ var t=Math.PI*(1-k/N); l.push([f[0]+a*Math.cos(t),y+hs+a*Math.sin(t)]); } return l; }
   [1,-1].forEach(function(q){ var z=q*P2, xa=-W2;
     ord.forEach(function(f){ var l=arco(f), k; B.quad([xa,y,z],[l[0][0],y,z],[l[0][0],y+h,z],[xa,y+h,z],c);
@@ -1737,9 +1737,12 @@ var M=[
     La quadriga a sei o otto cavalli e i quattro cavalieri in cima, noti dalle monete, non sono disegnati: non si sa quando sparirono. Nessuna strada ci passa sotto («never traversed
     by a road until mediaeval times»): niente strozzatura. */
  {id:'arcoseveroforo', nome:'Arco di Settimio Severo', etichetta:'Arco di Severo', ey:2.8, x:-4.6,z:-3.7, ry:.94, come:'fori', zone:[], fa:function(B){
-    muroForato(B,2.5,1.62,1.185,[[0,.7,1.2],[-.82,.3,.78],[.82,.3,.78]],P.marmo); B.scatola(2.62,.13,1.3,0,1.62,0,P.marmo).scatola(2.5,.56,1.185,0,1.75,0,P.marmo);      // i fornici, la trabeazione che gira tutt'attorno, l'attico
-    [1,-1].forEach(function(q){ var z=q*.71; [-1.11,-.51,.51,1.11].forEach(function(x){ B.scatola(.22,.55,.22,x,0,z,P.marmo).colonne(x,z,x,z,1,.88,.045,.55).scatola(.24,.19,.24,x,1.43,z,P.marmo); B.scatola(.12,1.62,.03,x,0,q*.6,P.marmo); });      // piedistallo con la base (alto 5,5 m: schema), colonna libera (8,78 m, diametro 0,90), il suo tratto di trabeazione; dietro, la lesena
-      B.scatola(1.9,.42,.02,0,1.8,q*.6,P.travertino); [-.82,.82].forEach(function(x){ B.scatola(.5,.42,.02,x,1.0,q*.6,P.travertino).scatola(.4,.07,.02,x,.82,q*.6,P.travertino); }); });      // l'iscrizione dell'attico, i quattro grandi rilievi sopra i fornici laterali e le fasce strette sotto
+    /* 5 dicembre 2026 (archi da vicino): le proporzioni fra muro, trabeazione e attico prese dalle due fotografie delle facciate (src/immagini/archi.md), con la luce del fornice
+       centrale (7 m) come metro; altezza totale, fornici e colonne restano quelli della fonte. Prima la trabeazione era alta 1,3 m e sotto restavano 4,2 m di muro sopra il
+       fornice centrale; nelle foto la trabeazione è alta circa 2,2 m e comincia circa 1,5 m sopra la chiave del fornice, l'attico circa 6,8 m. */
+    muroForato(B,2.5,1.37,1.185,[[0,.7,1.2],[-.82,.3,.78],[.82,.3,.78]],P.marmo); B.scatola(2.62,.26,1.3,0,1.37,0,P.marmo).scatola(2.5,.68,1.185,0,1.63,0,P.marmo);      // i fornici, la trabeazione che gira tutt'attorno, l'attico
+    [1,-1].forEach(function(q){ var z=q*.71; [-1.11,-.51,.51,1.11].forEach(function(x){ B.scatola(.22,.49,.22,x,0,z,P.marmo).colonne(x,z,x,z,1,.88,.045,.49).scatola(.24,.25,.24,x,1.37,z,P.marmo); B.scatola(.12,1.37,.03,x,0,q*.6,P.marmo); });      // piedistallo con la base (alto 4,9 m, dalla foto), colonna libera (8,78 m, diametro 0,90), il suo tratto di trabeazione; dietro, la lesena
+      B.scatola(1.9,.5,.02,0,1.72,q*.6,P.travertino); [-.82,.82].forEach(function(x){ B.scatola(.5,.45,.02,x,.9,q*.6,P.travertino).scatola(.4,.07,.02,x,.82,q*.6,P.travertino); }); });      // l'iscrizione dell'attico, i quattro grandi rilievi sopra i fornici laterali e le fasce strette sotto
  }},
  /* Arco di Tiberio (27 novembre 2026), dalla voce Arcus Tiberii di Platner e Ashby letta per intero (src/testi/topografia-fonti.md, «Gli archi, uno per uno»): eretto nel 16 d.C.;
     «It stood at the north-west corner of the basilica Julia, on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south.
@@ -1980,8 +1983,12 @@ var M=[
       function hs(lx,lz){ return RM.hSuolo(lx-2.67,lz+33.43)-7.1; }
       scalaSuolo(B,[[-7.8,30.95],[-7.55,31.6],[-7.02,35.45],[-4.75,36.37],[-4.45,36.45]].map(function(p){ return [p[0]+2.67,p[1]-33.43]; }),.17,hs,{fino:PZ});      // dal clivo della Vittoria su verso sud, la svolta ad angolo, poi a est fino alla porta
       var gx=-4.45+2.67, gz=36.45-33.43, gy=PZ, px=.33, pz=-.944;                                                              // la porta in cima, di travertino, sul piano del piazzale
-      [-1,1].forEach(function(s){ B.scatola(.12,.5,.2,gx+s*px*.26,gy,gz+s*pz*.26,P.travertino,Math.atan2(px,pz)); });
-      B.scatola(.2,.09,.64,gx,gy+.5,gz,P.travertino,Math.atan2(px,pz));
+      /* 5 dicembre 2026 (parte 0 bis; l'utente: la porta era «un architrave bianco tozzo su due stipiti», alta 5 m e larga 6,4): una porta a misura d'uomo, larga 2,6 m e alta 3,4,
+         di tufo come la sostruzione, sopra la soglia di travertino (le fondazioni di travertino «in situ» di Platner). Misure e forma: schema, detto nella scheda. */
+      var rP=Math.atan2(px,pz);
+      B.scatola(.14,.012,.46,gx,gy-.01,gz,P.travertino,rP);                                                                     // la soglia di travertino
+      [-1,1].forEach(function(s){ B.scatola(.12,.34,.1,gx+s*px*.18,gy,gz+s*pz*.18,P.tufo,rP); });                                // gli stipiti
+      B.scatola(.12,.06,.48,gx,gy+.34,gz,P.tufo,rP);                                                                             // l'architrave
     });
  }},
  /* La Domus Tiberiana, il palazzo sulla metà nord-ovest del Palatino (Platner e Ashby, Domus Tiberiana): rifatto da Domiziano; «the whole rectangle (about 100 by 150 metres) seems
@@ -2176,10 +2183,12 @@ var M=[
  {id:'arcotito', nome:'Arco di Tito', x:27.2,z:20.15, ry:1.14, come:'venere', fa:function(B){                                     // un solo fornice, a cavallo della via Sacra; posizione e orientamento dal contorno su OpenStreetMap (way 23913953): il fornice guarda a ovest-nord-ovest verso il Foro e a est-sud-est verso il Colosseo
     /* «13.50 metres wide, 15.40 high, and 4.75 deep. The archway is 8.30 metres high and 5.36 wide»; colonne scanalate su piedistalli; «an attic 4.40 metres in height, on which is
        the inscription» (Platner e Ashby, Arcus Titi). Il fornice ora è aperto (23 novembre 2026). Che cosa stesse in cima la voce non lo dice: niente. */
-    muroForato(B,1.35,1,.475,[[0,.536,.83]],P.marmo);
-    B.scatola(1.45,.1,.58,0,1,0,P.marmo).scatola(1.35,.44,.475,0,1.1,0,P.marmo);
+    /* 5 dicembre 2026 (archi da vicino): la trabeazione comincia sopra i capitelli, a 9,3 m, ed è alta 1,7 m (dalla fotografia della facciata est, src/immagini/archi.md); prima
+       il muro saliva fino a 10 m e la cornice era di un metro */
+    muroForato(B,1.35,.93,.475,[[0,.536,.83]],P.marmo);
+    B.scatola(1.45,.17,.58,0,.93,0,P.marmo).scatola(1.35,.44,.475,0,1.1,0,P.marmo);
     [1,-1].forEach(function(q){ B.vano(q*.677,.42,0,0,-q,.13,.26,true); });      // 27 novembre 2026: «the sides of the piers … were adorned with niches like windows» (Platner e Ashby, Arcus Titi): una nicchia per fianco
-    [1,-1].forEach(function(q){ [-.58,-.38,.38,.58].forEach(function(x){ B.scatola(.13,.2,.1,x,0,q*.27,P.marmo); }); B.colonne(-.58,q*.27,.58,q*.27,2,.8,.05,.2).colonne(-.38,q*.27,.38,q*.27,2,.8,.05,.2);
+    [1,-1].forEach(function(q){ [-.58,-.38,.38,.58].forEach(function(x){ B.scatola(.13,.2,.1,x,0,q*.27,P.marmo); }); B.colonne(-.58,q*.27,.58,q*.27,2,.73,.05,.2).colonne(-.38,q*.27,.38,q*.27,2,.73,.05,.2);
       B.scatola(.7,.28,.02,0,1.18,q*.24,P.travertino); });                                                                                        // i piedistalli, le colonne, la lastra dell'iscrizione
  }},
  /* Santa Maria Nova (25 novembre 2026, l'utente: «Papa Leone IV costruisce Santa Maria Nova fra le sue rovine. Non vedo la chiesa»). Prima era una chiesetta di CHIESE (js/nuclei.js):
@@ -3073,7 +3082,7 @@ var M=[
       [1,-1].forEach(function(q){ B.dentro(q*.4425,0,0,PI/2,function(B){ muroForato(B,.57,1.6,.315,[[0,.57,1.06]],P.marmo); }); });      // i due archi est e ovest, fra i piloni
       B.scatola(.57,.54,.57,0,1.06,0,P.marmo).scatola(1.24,.06,1.24,0,1.6,0,P.marmo).scatola(1.2,.25,1.2,0,1.66,0,P.marmo);      // sopra la crociera; la cornice e l'attico
       [[0,.61,1,0],[.61,0,0,-1],[0,-.61,-1,0],[-.61,0,0,1]].forEach(function(f){
-        [-1,1].forEach(function(s){ [.3,.68].forEach(function(y){ [-.09,0,.09].forEach(function(q){ var o=s*.45+q; B.vano(f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3],.055,.16); }); }); });   // tre nicchie per pilone, su due file
+        [-1,1].forEach(function(s){ [.43,.9].forEach(function(y){ [-.09,0,.09].forEach(function(q){ var o=s*.45+q; B.vano(f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3],.068,.25); }); }); });   // tre nicchie per pilone, su due file; 5 dicembre 2026: quota e misura dalla fotografia della facciata (src/immagini/archi.md), prima più basse e piccole
       });
     });
  }},
@@ -3131,7 +3140,9 @@ var M=[
     var W=9, L=29;
     B.scatola(W-.4,.04,L-.4,0,0,0,P.selce);                                                             // la grande piazza
     [-1,1].forEach(function(q){ var x=q*(W/2-.7);                                                      // i due portici lunghi, a ovest e a est
-      B.scatola(.2,1.3,L,q*(W/2-.1),0,0,P.intonaco).colonne(x-q*.6,-L/2+.6,x-q*.6,L/2-.6,Math.round((L-1.2)/.374)+1,1.15,.0575,0).falde(L,.32,1.4,x,1.15,0,P.coppi,PI/2,P.intonaco); });      // colonne con le proporzioni dei portici (in portico(), qui sopra): prima erano 24 per lato, a 12 m l'una dall'altra
+      if(q>0){ var zv=10.15, lv=.2; B.scatola(.2,1.3,L/2+zv-lv,q*(W/2-.1),0,(-L/2+zv-lv)/2,P.intonaco).scatola(.2,1.3,L/2-zv-lv,q*(W/2-.1),0,(zv+lv+L/2)/2,P.intonaco).scatola(.2,.7,2*lv,q*(W/2-.1),.6,zv,P.intonaco); }      // 5 dicembre 2026 (archi da vicino, parte 0): un varco di 4 m alto 6 nel muro est, dove arriva il tratto d'accesso; le fonti lette non dicono dove si entrava: posto e misure sono schema, detto in scheda
+      else B.scatola(.2,1.3,L,q*(W/2-.1),0,0,P.intonaco);
+      B.colonne(x-q*.6,-L/2+.6,x-q*.6,L/2-.6,Math.round((L-1.2)/.374)+1,1.15,.0575,0).falde(L,.32,1.4,x,1.15,0,P.coppi,PI/2,P.intonaco); });      // colonne con le proporzioni dei portici (in portico(), qui sopra): prima erano 24 per lato, a 12 m l'una dall'altra
     [-1,1].forEach(function(q){ B.scatola(W,1.3,.25,0,0,q*(L/2-.12),P.intonaco); });                  // i lati corti
  }},
  /* Esquilino. Arco di Gallieno: la porta Esquilina rifatta e dedicata a Gallieno nel 262 (Platner e Ashby, Porta Esquilina; OpenStreetMap, way 81741050); misure a memoria, indicative
@@ -3155,9 +3166,11 @@ var M=[
     in due ali basse: schema, detto in scheda). */
  {id:'arcogallieno', nome:'Arco di Gallieno', etichetta:'Arco di Gallieno', x:133.07,z:-36.43, ry:0, zone:[], fa:function(B){      // Platner e Ashby, Porta Esquilina: il posto della porta «is marked by the existing Arcus Gallieni»
     luogo(B,133.07,-36.43,133.07,-36.43,1.6,.6,function(B){
-      muroForato(B,1.13,.92,.35,[[0,.73,.88]],P.travertino);                                                                     // il fornice di 7,30 x 8,80 fra i piloni di 1,40
-      B.scatola(1.17,.2,.37,0,.92,0,P.travertino).scatola(1.21,.03,.4,0,1.12,0,P.travertino);                                     // la trabeazione di 2 m, con l'iscrizione sull'architrave, e la cornice
-      [-1,1].forEach(function(s){ [-1,1].forEach(function(q){ B.scatola(.07,.92,.02,s*.53,0,q*.18,P.travertino).scatola(.09,.05,.03,s*.53,.87,q*.18,P.travertino); });      // le lesene coi capitelli corinzi
+      /* 5 dicembre 2026 (archi da vicino): sopra la chiave del fornice c'è ancora circa 2,3 m di muro prima della trabeazione (fotografia della facciata ovest, src/immagini/archi.md,
+         col fornice di 7,30 m come metro): prima la trabeazione toccava la chiave e l'arco era alto 11,5 m, ora 13,4 */
+      muroForato(B,1.13,1.11,.35,[[0,.73,.88]],P.travertino);                                                                    // il fornice di 7,30 x 8,80 fra i piloni di 1,40
+      B.scatola(1.17,.2,.37,0,1.11,0,P.travertino).scatola(1.21,.03,.4,0,1.31,0,P.travertino);                                    // la trabeazione di 2 m, con l'iscrizione sull'architrave, e la cornice
+      [-1,1].forEach(function(s){ [-1,1].forEach(function(q){ B.scatola(.07,1.11,.02,s*.53,0,q*.18,P.travertino).scatola(.09,.05,.03,s*.53,1.06,q*.18,P.travertino); });      // le lesene coi capitelli corinzi
         B.scatola(.16,.025,.37,s*.435,.495,0,P.travertino);                                                                      // la cornice semplice sotto l'imposta dell'arco
         B.dentro(s*.835,0,0,0,function(B){ muroForato(B,.54,.44,.3,[[0,.24,.38]],P.travertino); B.scatola(.56,.04,.32,0,.44,0,P.travertino); }); });      // gli archi minori ai lati (schema)
     });
@@ -3408,9 +3421,9 @@ var M=[
       camp.forEach(function(c,k){ var sa=k*L/n, sb=(k+1)*L/n; if(g&&g.y===c[1]&&g.j===c[2]){ g.sb=sb; g.bs=Math.min(g.bs,c[3]); g.bd=Math.min(g.bd,c[4]); } else { g={sa:sa,sb:sb,y:c[1],j:c[2],bs:c[3],bd:c[4]}; gr.push(g); } });      // un gradino per ogni tratto allo stesso livello, spezzato ai gomiti
       var prec=null;
       function V(s,off,yy){ var e=E(s,off); return [e[0],yy,e[1]]; }
-      gr.forEach(function(g){ var y=g.y, p0=prec?prec.y:Math.min(g.bs,g.bd), La=g.sa, Lb=g.sb;
-        B.quad(V(La,lato,y),V(Lb,lato,y),V(Lb,-lato,y),V(La,-lato,y),P.travertino);                                    // la pedata
-        if(y>p0+1e-4) B.quad(V(La,-lato,p0),V(La,lato,p0),V(La,lato,y),V(La,-lato,y),P.travertino);                         // l'alzata (al primo gradino, dal suolo)
+      gr.forEach(function(g,ig){ var y=g.y, p0=prec?prec.y:Math.min(g.bs,g.bd), La=g.sa, Lb=g.sb, dB=ig<gr.length-1?gr[ig+1].y-y:0, dA=prec?y-p0:0;      // parte 0 bis: come in scalaSuolo
+        B.quadS(V(La,lato,y),V(Lb,lato,y),V(Lb,-lato,y),V(La,-lato,y),P.travertino,0,dB,dB,0,true);                          // la pedata
+        if(y>p0+1e-4) B.quadS(V(La,-lato,p0),V(La,lato,p0),V(La,lato,y),V(La,-lato,y),P.travertino,dA,dA,0,0);              // l'alzata (al primo gradino, dal suolo)
         prec=g; });
       /* i parapetti, da terra a 1 m sopra la pedata, con la copertina; hi: la faccia verso il lato sinistro, lo: verso il destro. Giro A (5 dicembre 2026): per tratti di più
          gradini, col ciglio inclinato fra 1 m e 1,45 m sopra le pedate (prima un pezzo di parapetto per ogni gradino, 16 triangoli a gradino: il peso dei gradini nuovi) */
@@ -3933,12 +3946,36 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null};      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
+/* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto
+   (x0, y0, x1, y1 in coordinate del monumento), S e N = riquadro della foto nell'atlante in pixel (x, y, larghezza, altezza; origine in alto a sinistra) per la facciata a +z
+   e per quella a -z (la seconda vista da dietro: la sinistra di chi guarda è +x), k = forza del chiaroscuro, c = grandezza dei conci rispetto a quella di sempre (3,6 x 1,8 m).
+   Le fotografie, i loro autori e licenze: src/immagini/archi.md; il modo in cui sono raddrizzate: src/prove/archi-vicino/ (fuori dal repository). */
+var ATLANTE_ARCHI={lato:2048, src:'img/archi/atlante.jpg', archi:{
+  arcocostantino:{box:[-1.345,0,1.345,2.13], S:[0,0,896,710], N:[896,0,896,710], k:.9, c:.4},
+  arcoseveroforo:{box:[-1.25,0,1.25,2.31], S:[0,710,704,650], N:[704,710,704,650], k:.9, c:.4},      // S: la facciata verso il Foro (est), N: quella verso il Campidoglio
+  arcotito:{box:[-.675,0,.675,1.54], S:[1408,710,570,650], N:null, k:.9, c:.4},      // solo la facciata est, e solo la parte antica (i fianchi sono di Valadier, 1821); la facciata ovest resta com'era
+  giano:{box:[-.6,0,.6,1.6], S:null, N:[0,1360,480,640], k:.9, c:.4, luogo:[.314+Math.PI/2,.7]},      // la fronte verso ovest-sud-ovest (dietro il fornice, nella foto, il portico di San Giorgio al Velabro); sopra 11,8 m la foto non c'è (riserve)
+  arcogallieno:{box:[-.565,0,.565,1.34], S:null, N:[480,1360,520,620], k:.9, c:.4, luogo:[1.6,.6]},      // la facciata ovest; sotto i 4 m la cancellata la copre: lì niente foto
+  argentari:{box:[-.315,0,.315,.615], S:[1000,1360,420,410], N:null, k:.9, c:.4, luogo:[0,.4]}}};      // la facciata verso la piazza; sotto i 4 m la cancellata: lì niente foto
+var CONCI_ARCHI={arcoarcadio:1,arcoaugusto:1,arcoclaudio:1,arcograziano:1,arcoportogallo:1,arcotiberio:1,arcovalentiniano:1,arcusnovus:1,dolabella:1};      // archi senza fotografia (perduti, o senza una foto di fronte): solo i conci finti a misura d'uomo, nessuna immagine
+function fotoArco(o){ var a=ATLANTE_ARCHI.archi[o.id], u=o.mat.userData.u, L=ATLANTE_ARCHI.lato; if(CONCI_ARCHI[o.id]) u.uFotoP.value.set(0,0,.4,0); if(!a) return;
+  function riq(t,sp){ if(!t) return new THREE.Vector4(0,0,0,0); return sp?new THREE.Vector4((t[0]+t[2])/L,1-(t[1]+t[3])/L,-t[2]/L,t[3]/L):new THREE.Vector4(t[0]/L,1-(t[1]+t[3])/L,t[2]/L,t[3]/L); }      // la trama è caricata capovolta (flipY): v cresce verso l'alto
+  var dy=a.luogo?piede(o.x,o.z,a.luogo[1])-quota(o.x,o.z)-.05:0;      // luogo: [ry, r] dell'arco messo con luogo() (stesso spostamento in altezza)
+  u.uFotoP.value.set(1,a.k,a.c,a.luogo?a.luogo[0]:0); u.uFotoBox.value.set(a.box[0],a.box[1]+dy,a.box[2],a.box[3]+dy); u.uFotoS.value.copy(riq(a.S,false)); u.uFotoN.value.copy(riq(a.N,true)); }
+(function(){ var via=false;      // l'atlante si scarica dopo il primo disegno della città, e non al gradino «bassa»
+  function prendi(){ if(via || !RM.fotoArchi.modo) return; via=true;
+    new THREE.TextureLoader().load(ATLANTE_ARCHI.src,function(t){
+      t.format=THREE.LuminanceFormat; t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter;
+      t.anisotropy=Math.min(4,RM.renderer&&RM.renderer.capabilities?RM.renderer.capabilities.getMaxAnisotropy():1); t.needsUpdate=true;
+      RM.fotoArchi.tex.value=t; RM.fotoArchi.g.value=RM.q===0?0:1; RM.fotoArchi.pronta=true; }); }
+  RM.frame.push(function(){ if(!via && RM.disegnata && RM.q!==0) prendi(); });
+  if(RM.qualita) RM.qualita.quando(function(g){ if(RM.fotoArchi.pronta) RM.fotoArchi.g.value=g===0?0:1; }); })();
 M.forEach(function(o){
   var B=new RM.Costruttore(); o.fa(B); perId[o.id]=o;
   o.g=B.maglia(RM.matPietra()); if(o.sc) o.g.geometry.scale(o.sc,o.sc,o.sc); o.g.geometry.computeBoundingBox();
   var bb=o.g.geometry.boundingBox; o.raggio=o.raggioFisso||Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2; o.alto=o.altoFisso||bb.max.y;      // altoFisso, raggioFisso: le misure di un gruppo da cui si sono staccati dei pezzi (26 novembre 2026), perché il degrado del resto non cambi
   o.mat=o.g.material=RM.matRovina(o.alto); o.g.customDepthMaterial=o.mat.userData.ombra;
-  o.certezza=((D.CERTEZZA||{})[o.id]||['C'])[0]; o.mat.userData.u.uSapCol.value.copy(RM.sapere.COL[o.certezza]);      // «che cosa sappiamo davvero»
+  o.certezza=((D.CERTEZZA||{})[o.id]||['C'])[0]; o.mat.userData.u.uSapCol.value.copy(RM.sapere.COL[o.certezza]); fotoArco(o);      // «che cosa sappiamo davvero»; fotoArco: archi da vicino, qui sopra
   o.g.position.set(o.x,o.quota!=null?o.quota-.05:quota(o.x,o.z),o.z); o.g.rotation.y=o.ry||0;
   if(o.come) o.g.position.y=perId[o.come].g.position.y;                       // poggia sullo stesso piano del complesso vicino
   if(SU_VIA.indexOf(o.id)>=0) suVia(o);

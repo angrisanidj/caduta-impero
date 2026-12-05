@@ -1395,25 +1395,46 @@ function nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX){ var G=RM.magliaStrade.geometry,
    hills and the river», proprietà pubblica difesa dai cippi. Nel modello: un piano battuto come i vicoli (stessa maglia, stesso degrado), a celle di 3 m, che si ferma dove ci sono
    case, monumenti, vie, il fiume. Il contorno è uno schema (la fonte dà misure e confini, non la forma esatta): detto nel piede. */
 var PIAZZE=[
-  {nome:'Foro Olitorio e area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13],[-46.5,3],[-49.5,-.5]]},
-  {nome:'Foro Boario', p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-40,45.5],[-41.5,38]]}];
+  {nome:'Area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-46.5,3],[-49.5,-.5]]},
+  {nome:'Foro Olitorio', at:-.6, p:[[-46.5,3],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13]]},      // 5 dicembre 2026: a lastre di travertino (Platner e Ashby, Forum Holitorium: «considerable fragments of its pavement of travertine have been found»); at -0,6 lo dice allo shader delle strade (js/base.js)
+  {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]}];      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
   var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
+  var ROTONDI={ercolevincitore:1};      // 5 dicembre 2026: per il tempio rotondo l'ingombro è il cerchio, non il quadrato che lo contiene (la piazza arriva al piede dei gradini)
   var OB=RM.MONUMENTI.filter(function(o){ return o.g && o.g.geometry; }).map(function(o){ var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox; o.g.updateMatrixWorld(true);
-    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {b:b, I:I}; });
+    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {b:b, I:I, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
   var v3=new THREE.Vector3();
-  function dentroMon(x,z){ for(var i=0;i<OB.length;i++){ var q=OB[i]; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I); if(v3.x>q.b.min.x-.1 && v3.x<q.b.max.x+.1 && v3.z>q.b.min.z-.1 && v3.z<q.b.max.z+.1) return true; } return false; }
+  function dentroMon(x,z){ for(var i=0;i<OB.length;i++){ var q=OB[i]; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
+      if(q.tondo){ if(Math.hypot(v3.x-q.cx,v3.z-q.cz)<q.r+.02) return true; continue; }
+      if(v3.x>q.b.min.x-.03 && v3.x<q.b.max.x+.03 && v3.z>q.b.min.z-.03 && v3.z<q.b.max.z+.03) return true; } return false; }      // margine 30 cm (prima 1 m): la piazza arriva al piede, il monumento la copre
   function inCasa(x,z){ for(var i=0;i<isolati.length;i++){ var b=isolati[i], dx=x-b.x, dz=z-b.z; if(dx*dx+dz*dz>40) continue; var ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
   function inPoli(p,x,z){ var d=false, i, j; for(i=0,j=p.length-1;i<p.length;j=i++){ if(((p[i][1]>z)!==(p[j][1]>z)) && x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) d=!d; } return d; }
+  /* 5 dicembre 2026 (archi da vicino, parte 0; l'orlo a denti di sega del giro A): la stessa griglia di 3 m, ma ogni punto della griglia dice se sta dentro o fuori, e le celle a cavallo
+     dell'orlo si tagliano dove il confine passa davvero (marching squares: il punto di passaggio su ogni lato si cerca dimezzando sei volte). Un disegno solo, come prima. */
   PIAZZE.forEach(function(Pz){ var x0=1e9, x1=-1e9, z0=1e9, z1=-1e9; Pz.p.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); });
-    var ni=Math.ceil((x1-x0)/C), nj=Math.ceil((z1-z0)/C), i, j, vi={};
-    function vert(i,j){ var k=i+','+j; if(vi[k]!=null) return vi[k]; var x=x0+i*C, z=z0+j*C, y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(-1); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
-    for(i=0;i<ni;i++) for(j=0;j<nj;j++){ var cx=x0+(i+.5)*C, cz=z0+(j+.5)*C, ok=inPoli(Pz.p,cx,cz), k;
-      if(ok) for(k=0;k<5&&ok;k++){ var px=cx+(k===1?-C/2:k===2?C/2:0), pz=cz+(k===3?-C/2:k===4?C/2:0);      // il centro e i quattro mezzi lati: la cella sta tutta fuori da vie, case, monumenti, fiume
-        if(RM.campoStrade(px,pz).e<.03 || RM.distFiume(px,pz)<4.2 || inCasa(px,pz) || dentroMon(px,pz)) ok=false; }
-      if(!ok) continue; nc++; celle[Math.floor(cx/C)+','+Math.floor(cz/C)]=1;
-      var a=vert(i,j), b=vert(i+1,j), c=vert(i+1,j+1), d=vert(i,j+1); IX.push(a,c,b, a,d,c); } });
+    var ni=Math.ceil((x1-x0)/C), nj=Math.ceil((z1-z0)/C), i, j, vi={}, sta={}, ATp=Pz.at||-1;
+    function libero(x,z){ return inPoli(Pz.p,x,z) && !(RM.campoStrade(x,z).e<.03 || RM.distFiume(x,z)<4.2 || inCasa(x,z) || dentroMon(x,z)); }
+    function dent(i,j){ var k=i+','+j; if(sta[k]==null) sta[k]=libero(x0+i*C,z0+j*C); return sta[k]; }
+    function punto(k,x,z){ if(vi[k]!=null) return vi[k]; var y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(ATp); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
+    function vert(i,j){ return punto(i+','+j,x0+i*C,z0+j*C); }
+    function taglio(i1,j1,i2,j2){ var k=Math.min(i1,i2)+','+Math.min(j1,j2)+(i1!==i2?'h':'v'), a=0, b=1, s1=dent(i1,j1), n;      // il punto di passaggio sul lato fra due punti della griglia
+      if(vi[k]!=null) return vi[k];
+      for(n=0;n<6;n++){ var m=(a+b)/2; if(libero(x0+(i1+(i2-i1)*m)*C,z0+(j1+(j2-j1)*m)*C)===s1) a=m; else b=m; }
+      var t=s1?a:b; return punto(k,x0+(i1+(i2-i1)*t)*C,z0+(j1+(j2-j1)*t)*C); }
+    for(i=0;i<ni;i++) for(j=0;j<nj;j++){ var Q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]], ins=Q.map(function(q){ return dent(q[0],q[1]); }), nin=ins.filter(Boolean).length;
+      if(!nin) continue;
+      if(nin===4){ if(!libero(x0+(i+.5)*C,z0+(j+.5)*C)) continue; nc++; celle[Math.floor((x0+(i+.5)*C)/C)+','+Math.floor((z0+(j+.5)*C)/C)]=1;
+        var a=vert(i,j), b=vert(i+1,j), c=vert(i+1,j+1), d=vert(i,j+1); IX.push(a,c,b, a,d,c); continue; }
+      if(nin===2 && ins[0]===ins[2]){ [0,1,2,3].forEach(function(e){ if(!ins[e]) return; var p=Q[(e+3)%4], q=Q[(e+1)%4], m=Q[e];      // la sella: due angoli opposti, due triangoli separati (non si scavalca l'ostacolo in mezzo)
+          var v0=vert(m[0],m[1]), v1=taglio(m[0],m[1],q[0],q[1]), v2=taglio(m[0],m[1],p[0],p[1]); IX.push(v0,v1,v2); }); continue; }
+      var Pl=[]; for(var e=0;e<4;e++){ var A=Q[e], B=Q[(e+1)%4]; if(ins[e]) Pl.push(vert(A[0],A[1])); if(ins[e]!==ins[(e+1)%4]) Pl.push(taglio(A[0],A[1],B[0],B[1])); }
+      for(var t=1;t+1<Pl.length;t++) IX.push(Pl[0],Pl[t],Pl[t+1]);      // il verso: lo stesso dei quadrati pieni (a,b,c in giro), si corregge qui sotto
+      if(ins[0]||ins[1]) celle[Math.floor((x0+(i+.5)*C)/C)+','+Math.floor((z0+(j+.5)*C)/C)]=1; }
+    /* il verso dei triangoli: tutti con la faccia in su (come a,c,b dei quadrati pieni) */
+    });
+  for(var it=0;it<IX.length;it+=3){ var ia=IX[it]*3, ib=IX[it+1]*3, ic=IX[it+2]*3, cr=(V[ib]-V[ia])*(V[ic+2]-V[ia+2])-(V[ib+2]-V[ia+2])*(V[ic]-V[ia]);
+    if(cr>0){ var tmp=IX[it+1]; IX[it+1]=IX[it+2]; IX[it+2]=tmp; } }      // a,c,b con x verso est e z verso sud: il prodotto è negativo
   if(!IX.length) return {celle:0};
   if(!nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX)) return {celle:0, errore:'attributi'};
   return {celle:nc, triangoli:IX.length/3, dentro:function(x,z){ return !!celle[Math.floor(x/C)+','+Math.floor(z/C)]; }};
@@ -1491,7 +1512,7 @@ RM.accessi=(function(){
     var qv=(!punta && RM.quotaStrada)?RM.quotaStrada(x1+ux*.15,z1+uz*.15):null, rampa=Math.min(L,1);
     function y(x,z,t){ var s=hq(x,z)+ALZA; if(qv==null || t<L-rampa) return s; var f=(t-(L-rampa))/rampa; return s+(qv-.004-s)*f; }
     for(i=0;i<=m;i++){ var t=L*i/m, hw=punta?HW*Math.max(.08,Math.min(1,(L-t)/2)):HW, cx=x0+ux*t, cz=z0+uz*t, lx=cx+nx*hw, lz=cz+nz*hw, rx=cx-nx*hw, rz=cz-nz*hw, yc=hq(cx,cz);      // a punta: gli ultimi 20 m si stringono
-      V.push(lx,y(lx,lz,t),lz, rx,y(rx,rz,t),rz); AL.push(cx,yc-.3,cz, cx,yc-.3,cz); TP.push(Y[0],Y[1],Y[0],Y[1]); UV.push(.12,i/2,.88,i/2); NO.push(0,1,0,0,1,0); AT.push(-1,-1);
+      V.push(lx,y(lx,lz,t),lz, rx,y(rx,rz,t),rz); AL.push(cx,yc-.3,cz, cx,yc-.3,cz); TP.push(Y[0],Y[1],Y[0],Y[1]); UV.push(.12,i/2,.88,i/2); NO.push(0,1,0,0,1,0); AT.push(-.8,-.8);      // -0,8 (5 dicembre 2026): lo shader delle strade li fa viottoli lastricati con l'orlo, che si leggono sul battuto
       if(i>0){ var a=base+(i-1)*2, e1x=V[(a+2)*3]-V[a*3], e1z=V[(a+2)*3+2]-V[a*3+2], e2x=V[(a+1)*3]-V[a*3], e2z=V[(a+1)*3+2]-V[a*3+2];
         if(e1z*e2x-e1x*e2z>0) IX.push(a,a+2,a+1, a+1,a+2,a+3); else IX.push(a,a+1,a+2, a+1,a+3,a+2); } }
     n++; });

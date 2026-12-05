@@ -261,8 +261,10 @@ RM.frame.push(function(dt){
 RM.zoom=function(f){
   fermaGiro();
   var d=camera.position.clone().sub(controlli.target), L=Math.max(controlli.minDistance*1.3,Math.min(controlli.maxDistance,d.length()*f));
-  volo={t:0,dur:.45,t0:controlli.target.clone(),p0:camera.position.clone(),t1:controlli.target.clone(),p1:controlli.target.clone().add(d.setLength(L))};
+  volo={t:0,dur:.45,t0:controlli.target.clone(),p0:camera.position.clone(),t1:controlli.target.clone(),p1:controlli.target.clone().add(d.setLength(L)),utente:true};      // utente: il bottone l'ha premuto il visitatore (js/camera.js lo tiene fuori da muri e terreno)
+  if(RM.vincoloCamera) RM.vincoloCamera.mano(true);
 };
+RM.voloAttivo=function(){ return volo; };      // per js/camera.js
 RM.inVistaInsieme=function(){ return Math.abs(camera.position.distanceTo(controlli.target)-567)<50 && Math.abs(camera.position.y-255)<60 && controlli.target.length()<25; };      // la rotazione lenta dell'avvio non conta: conta distanza, quota e punto guardato
 var INSIEME=new THREE.Vector3(-200,255,470);
 RM.apertura();
@@ -675,14 +677,17 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  vec4 stv=texture2D(tStatoV,(p-uBoxV.xy)*uBoxV.zw);',
       '  float dLoc=mix(uEsternoV,stv.g,smoothstep(0.05,0.35,stv.a)); float dg=1.0-(1.0-dLoc)*(1.0-uAnnoV);',
       '  float vic=step(vTen,-0.5);',      // i vicoli fra le case (js/citta.js, aTenuta negativa): ci sono solo dove attorno ci sono case, e, dove un monumento li copre, fino all'anno del cantiere
-      '  if(vic>0.5){ if(stv.a<0.1+0.08*mS.r || (vTen<-1.5 && uAnnoC>=-vTen) || mS.g<0.55*uTardoS) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(dg>0.86+0.08*(mL.r-0.5)) discard; }',      // fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
+      '  float trt=vic*step(-0.9,vTen)*step(vTen,-0.7); float trv=vic*step(-0.65,vTen);',      // 5 dicembre 2026 (archi da vicino, parte 0): aTenuta -0,8 i tratti d'accesso ai monumenti, -0,6 il Foro Olitorio a lastre di travertino, -0,92 il Foro Boario battuto (js/citta.js); tratti e piazze stanno dove la tabella li mette, anche senza case attorno (prima il Foro Boario spariva lontano dalle case)
+      '  if(vic>0.5){ if((stv.a<0.1+0.08*mS.r && vTen<-0.95) || (vTen<-1.5 && uAnnoC>=-vTen) || mS.g<0.55*uTardoS) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(dg>0.86+0.08*(mL.r-0.5)) discard; }',      // fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
       '  float ten=max(vTen,0.0); float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
       '  float hwS=max(vUvS.y,0.05); float latS=bx*hwS; float dOw=latS-(hwS-0.12); float hK=max(0.3-abs(dOw-vInc.x),0.0)/0.3; float fC=min(dOw,vInc.x)-hK*hK*0.075; float fwC=fwidth(fC)+0.002;',      // 3 dicembre 2026: il marciapiede (1,2 m) e il cordolo (30 cm) seguono l'orlo dell'unione delle carreggiate: la propria (dOw) e quelle delle altre vie (vInc, js/base.js, stradeIncroci), con un minimo smussato di 3 m: agli incroci il lastricato è continuo e il marciapiede gira nell'altra via
       '  float crep=smoothstep(-fwC,fwC,fC)*(1.0-vic); float cordo=smoothstep(-0.03-fwC,-0.03+fwC,fC)*(1.0-crep)*(1.0-vic); float solco=1.0-smoothstep(0.0,0.07+fwB,abs(bx-0.36));',      // marciapiede, cordolo, solchi delle ruote
       '  vec3 sel=vec3(0.075,0.078,0.085)*(0.55+0.7*tb.r)*(1.0+0.14*(mS.b-0.5))*(1.0-0.14*solco);',      // selce: lava basaltica grigio scura, ogni pietra col suo tono
-      '  sel=mix(sel,vec3(0.26,0.24,0.21)*(0.7+0.6*tb.r)*(1.0-0.4*tb.g),0.8*vic);',      // nei vicoli, senza solchi di ruote, la selce è coperta di polvere e fango (resa: se no, fra le case all'ombra, restava una riga nera)
+      '  sel=mix(sel,vec3(0.26,0.24,0.21)*(0.7+0.6*tb.r)*(1.0-0.4*tb.g),0.8*vic*(1.0-trt)*(1.0-trv));',      // nei vicoli, senza solchi di ruote, la selce è coperta di polvere e fango (resa: se no, fra le case all'ombra, restava una riga nera)
       '  vec3 col=mix(mix(sel,vec3(0.4,0.39,0.37)*(0.85+0.25*tb.r),cordo),vec3(0.47,0.43,0.36)*(0.88+0.24*mM.r),crep);',
-      '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(hwS-0.035,hwS,latS)*crep);',      // l'orlo verso il terreno (solo dove c'è marciapiede: non attraverso la bocca di un'altra via)
+      '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(hwS-0.035,hwS,latS)*crep);',
+      '  col=mix(col,vec3(0.47,0.43,0.37)*(0.85+0.25*tb.r),trt*smoothstep(0.58-fwB,0.6+fwB,bx));',      // i tratti d'accesso: selce scura in mezzo e un orlo di pietra chiara di circa 35 cm (schema)
+      '  col=mix(col,vec3(0.6,0.56,0.48)*(0.8+0.3*tb.r)*(1.0-0.35*tb.g),trv);',      // il Foro Olitorio: lastre di travertino (la trama dei basoli fa i giunti)      // l'orlo verso il terreno (solo dove c'è marciapiede: non attraverso la bocca di un'altra via)
       '  float pav=1.0-crep; vec3 terra=vec3(0.33,0.28,0.2)*(0.85+0.3*mM.r); vec3 erbaV=mix(vec3(0.19,0.23,0.09),vec3(0.29,0.3,0.16),mS.g)*(0.85+0.3*mM.g);',
       '  col=mix(col,vec3(0.17,0.21,0.08)*(0.85+0.3*mM.b),smoothstep(0.08,0.4,dd)*tb.g*(0.55+0.45*mM.g)*pav);',      // erba nelle fughe
       '  col=mix(col,col*(0.75+0.5*tb.b),smoothstep(0.15,0.5,dd)*pav);',      // pietre sconnesse: i toni si separano
@@ -1504,8 +1509,8 @@ var VESTE_POST_C=['  if(uVeste>0.5){',
 var post=null, ALTA=1;      // ALTA: quante volte i pixel dello schermo ha la tela degli effetti (1; 1,25 o 1,5 con l'«alta qualità», più sotto)
 /* Per i colonnati che da lontano diventano una fascia (js/costruttore.js): dov'è l'occhio e quanti pixel fa un'unità a distanza 1. Si aggiornano a ogni disegno,
    anche per l'ombra, che così sceglie colonne o fascia come le vede la camera e non come le vede il sole (24 novembre 2026) */
-RM.vistaU={uOcchio:{value:new THREE.Vector3()}, uPxScala:{value:1000}, uSogliaCol:{value:7}};      // sotto i sette pixel di diametro una fila di colonne fitta (interasse di tre diametri) tremola: le misure del 24 novembre 2026 lo dicono
-RM.occhio=function(cam,H){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU.uPxScala.value=H/(2*Math.tan(cam.fov*Math.PI/360)/(cam.zoom||1)); };
+RM.vistaU={uOcchio:{value:new THREE.Vector3()}, uPxScala:{value:1000}, uSogliaCol:{value:7}, uPxDis:{value:1000}};      // uPxDis (5 dicembre 2026, parte 0 bis): come uPxScala ma in pixel della parte disegnata (scala adattiva compresa), per le scale da lontano      // sotto i sette pixel di diametro una fila di colonne fitta (interasse di tre diametri) tremola: le misure del 24 novembre 2026 lo dicono
+RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU.uPxScala.value=H/(2*Math.tan(cam.fov*Math.PI/360)/(cam.zoom||1)); RM.vistaU.uPxDis.value=RM.vistaU.uPxScala.value*(dis||1); };
 (function(){
   if(!renderer.capabilities.isWebGL2) return;
   var NL=String.fromCharCode(10);
@@ -1632,7 +1637,7 @@ RM.occhio=function(cam,H){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU
       post.parte(s>0?s:1);
       var piena=Math.max(1,tela.width/Math.max(1,renderer.domElement.width));
       uScala.value=piena*uS.value.y;      // pixel della parte disegnata per pixel dello schermo: contorni, sfocatura e riduzione dell'«alta qualità» restano della stessa larghezza sullo schermo
-      if(cam.isPerspectiveCamera) RM.occhio(cam,tela.height/piena);      // in pixel dello schermo: la soglia dei colonnati non cambia con la tela (né con la scala adattiva: le colonne non devono cambiare forma mentre la scala si muove)
+      if(cam.isPerspectiveCamera) RM.occhio(cam,tela.height/piena,uScala.value);      // in pixel dello schermo: la soglia dei colonnati non cambia con la tela (né con la scala adattiva: le colonne non devono cambiare forma mentre la scala si muove)
       if(cam.isPerspectiveCamera && matC.uniforms.vicino.value!==cam.near){ matC.uniforms.vicino.value=cam.near; if(matAO) matAO.uniforms.vicino.value=cam.near; }      // il piano vicino può scendere per i primi piani (800, js/scene-tappe.js): le passate leggono la profondità con quello vero
       renderer.setRenderTarget(tela); renderer.render(sc,cam);
       if(telaAO && uAO.value>0 && cam.isPerspectiveCamera){ var ty=Math.tan(cam.fov*Math.PI/360)/(cam.zoom||1); uTan.value.set(ty*cam.aspect,ty); uPxS.value=tela.height*uS.value.y/(2*ty);
@@ -2314,6 +2319,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   }
   for(var i=0;i<RM.frame.length;i++) RM.frame[i](dt);
   controlli.update();
+  if(RM.dopoControlli) RM.dopoControlli();      // 5 dicembre 2026: la camera del visitatore non entra nel terreno, nell'acqua, nelle case e nei muri (js/camera.js)
   if(ombraChiesta && (ombraSporca || (ora-ombraFatta>(TOCCO_Q?200:66) && !(TOCCO_Q && ora-ultimoAnno<150)))){ renderer.shadowMap.needsUpdate=true; ombraChiesta=false; ombraSporca=false; ombraFatta=ora; }      // 28 novembre 2026: sui dispositivi al tocco nel viaggio fra due tappe la mappa delle ombre aspetta l'arrivo (ogni rifacimento è un secondo disegno di tutta la città). Prima (27 novembre 2026, notte) nel viaggio la mappa delle ombre si rifaceva cinque volte al secondo, non quindici: sul banco da telefono ogni rifacimento costava da 5 a 24 millesimi di scheda grafica; all'arrivo si rifà sempre una volta dopo l'ultimo cambio, come prima
   if(rifai){ rifai=false; misura(); }      // un cambio di densità chiesto dopo il fotogramma di prima: la tela della pagina si rifà qui, prima di disegnare, e non resta vuota sullo schermo
   if(post && post.attivo){

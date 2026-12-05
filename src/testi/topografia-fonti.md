@@ -3093,3 +3093,48 @@ Le tre piazze stanno nella maglia delle strade (`PIAZZE` e `RM.piazze` in `js/ci
 Porte minori senza via (aggiunta della sessione principale): Pinciana, Metronia, Chiusa, Ardeatina, Ostiense Ovest. Platner e Ashby, «Via Ardeatina»: «Nothing is left of the course of the road just outside the gate»; per le altre nessuna voce letta dà il tracciato. Quindi nessuna via in `VIE`: dentro le mura un tratto stretto fino alla via o al vicolo più vicini (a porta Pinciana nessuno entro 160 m: 40 m diritti; a porta Ardeatina il muro gira e dentro non c'è posto), fuori 50 m diritti che si stringono fino a sparire, solo negli anni in cui la porta è aperta (Pinciana 271-810, Metronia dal 271, Chiusa 271-600, Ardeatina 271-402, Ostiense Ovest 271-309, da `RM.statoPorta` in `js/mura.js`). Schema, detto nel piede.
 
 Riserva 628: la casa davanti al portale della caserma della I coorte dei vigili è tolta con una seconda zona piccola, `tardi`, solo sul suo posto (le altre case non si muovono; case da 2.400 a 2.399); davanti al portale dell'excubitorium della VII coorte, entro 25 m, non c'era più nessuna casa dopo il giro 3 ter.
+
+## Archi da vicino (5 dicembre 2026)
+
+### Parte 0: piazze e tratti d'accesso che si leggano
+
+Nessuna fonte nuova letta. Usate le frasi già in questo file: «Forum Holitorium» (Platner e Ashby): «the forum had been paved, and considerable fragments of its pavement of travertine have been found»; «Saepta Julia»: portico lungo il lato ovest della via Lata, nessuna frase su dove si entrava.
+
+| Punto | Modello prima | Modello ora | Scarto, riserva |
+|---|---|---|---|
+| Orlo delle piazze | celle di 3 m intere: orlo a denti di sega | stessa griglia, ma le celle a cavallo dell'orlo si tagliano dove il confine passa (marching squares, punto di passaggio cercato dimezzando sei volte) | nessuno; contorno schema come prima |
+| Foro Olitorio | una piazza sola con l'area davanti ad Apollo e Bellona, pietra polverosa dei vicoli | due piazze: l'area davanti ad Apollo e Bellona come prima; il Foro Olitorio a lastre di travertino (`at:-.6`, tinta chiara) | il confine fra le due (z 3, circa all'altezza del teatro di Marcello) è schema |
+| Tratti d'accesso | pietra polverosa dei vicoli, come il battuto attorno | selce scura in mezzo e orlo di pietra chiara di circa 35 cm (`aTenuta` -0,8 nello shader delle strade) | l'orlo è schema |
+| Saepta | il tratto finiva contro il muro est, cieco | un varco di 4 m alto 6 nel muro est, dove arriva il tratto | posto e misure schema, detto in scheda |
+| Porta Metronia | da dentro, a 15 m, il fornice non si vedeva: due tratti della cinta passavano 4 m fuori e 4 m dentro la porta (il tracciato fine torna su sé stesso: punti 130-133 di `RM_TOPO.mura`) e un riquadro scuro chiudeva il fornice | i due tratti si tagliano nel varco della porta; tolto il riquadro scuro alle porte con un tratto da dentro (Metronia, Chiusa, Ostiense Ovest, Pinciana) | il tracciato che torna su sé stesso resta (va rifatto in `src/roma/genera.mjs`) |
+| Foro Boario | il lastricato non arrivava al piede del tempio rotondo né di Portuno: fra le case lontane lo shader lo toglieva (regola dei vicoli) e il quadrato attorno al tempio rotondo lo fermava a 1 m | la piazza (`at:-.92`) resta anche lontano dalle case, l'ingombro del tempio rotondo è il cerchio, margine 30 cm; il contorno allargato attorno al tempio | contorno schema |
+
+### Passo 0: come mettere una fotografia su un arco
+
+Tre strade provate sullo stesso arco (Costantino, facciata sud, 400), stesso codice, interruttore nella pagina; misure in Edge senza finestra sul PC a «media», 1280 x 800, vista a 40 m dall'arco, disegno della scena con `gl.finish` (mediana di 40), compilazione di un materiale nuovo con definizione propria (tre volte):
+
+| Strada | Compilazione (ms) | Fotogramma (ms) | Disegni | Triangoli | Giudizio |
+|---|---|---|---|---|---|
+| nessuna foto | 806, 832, 720; ripetuta 965, 1197, 1525 | 1,4; ripetuta 3,6 | 128 | 1.331.330 | — |
+| (i) colore della foto | 1150, 1364, 914 | 1,7 | 128 | 1.331.330 | scuro e sporco: le ombre della foto si sommano a quelle del modello, e il colore non è quello del modello |
+| (ii) solo chiaroscuro, che moltiplica il colore del modello | 777, 880, 776; ripetuta 1288, 1078, 990 | 1,3; ripetuta 1,8 | 128 | 1.331.330 | **scelta**: rilievi, giunti e scritte si leggono, la tinta resta quella del modello |
+| (iii) rilievo dalla foto (normali dalle derivate) | 1142, 866, 805 | 1,4 | 128 | 1.331.330 | rumoroso, sembra goffrato |
+
+Le differenze di tempo stanno dentro lo scarto fra due misure uguali (la stessa strada «nessuna foto» ha dato 1,4 e 3,6 ms). Una trama in più (`tFoto`), nessun programma in più (il ramo sta nello stesso materiale dei monumenti), nessun disegno in più.
+La foto si prepara fuori dalla pagina: raddrizzata sul disegno del modello con punti di controllo (spigoli di piloni, imposte, cornici, attico misurati sulla foto e sul modello), divisa per la sua media locale (sfocatura gaussiana di 10-14 pixel: luce e ombre larghe se ne vanno), centrata su 0,5 e messa in toni di grigio nell'atlante `img/archi/atlante.jpg` (2048 x 2048, 774 kB; in memoria grafica circa 5,6 MB con le mipmap). Nello shader moltiplica il colore per `1 + forza (cF - 0,5) 2`, con forza 0,9 e una volta e otto decimi sulle facce al sole (la curva dei toni ACES schiaccia i chiari: senza, al sole non si vedeva quasi nulla); da 80 a 150 m sfuma; al gradino «bassa» spenta; dove c'è la foto i conci finti spariscono (la foto ha i giunti veri). Elenco delle fotografie, licenze e parti tolte: `src/immagini/archi.md`.
+
+### Gli archi uno per uno
+
+| Arco | Fotografia (si veda `src/immagini/archi.md`) | Proporzioni del modello | Voto prima / dopo (da vicino, 15-40 m) |
+|---|---|---|---|
+| Costantino | sud e nord | invariate (tornano con la foto) | 4 / 7 |
+| Settimio Severo | est e ovest | rifatte sulla foto: fornice di mezzo 7 m come metro, larghezza 25 m, cornice a 13,7 m, attico fino a 23,1 m, piedistalli alti 4,9 m, colonne 8,8 m | 4 / 7 (la facciata ovest si vede poco: in ombra) |
+| Tito | solo la facciata est, solo la parte antica | rifatte sulla foto: larghezza 13,5 m, cornice a 9,3 m (l'attico resta a 11 m) | 4 / 7 (facciata ovest senza foto: 4) |
+| Giano | solo la fronte ovest-sud-ovest, fino a 11,8 m | nicchie più alte e grandi (file a 4,3 e 9 m, alte 2,5 m) | 3 / 5 (la fronte con la foto guarda un'insula a pochi metri: da terra quasi non si vede) |
+| Gallieno | facciata ovest, sopra 4,2 m | rifatte sulla foto: fornice 7,30 x 8,80 m (Platner e Ashby), cornice a 11,1 m, attico fino a 13,4 m | 3 / 6 |
+| Argentari | facciata verso la piazza, sopra 4 m | invariate | 3 / 5 |
+| Dolabella | nessuna: le due fotografie trovate sono di scorcio | invariate; conci a misura d'uomo | 3 / 3,5 |
+| Arcus Novus, Claudio, Portogallo, Graziano, Valentiniano, Arcadio, Tiberio, Augusto | nessuna (perduti: nessuna immagine inventata né presa da altri archi; nessuna iscrizione aggiunta, perché nessuna fonte letta in questo lavoro ne riporta il testo) | invariate; conci a misura d'uomo | 4 / 4,5 |
+| Druso, porta Maggiore | non fatti: sono disegnati in `js/mura.js` col materiale di mura e acquedotti, che non ha il ramo della foto | invariate | — |
+
+Per tutti: i conci finti (riquadri chiari e scuri disegnati dallo shader sulle facce piane) passano da 3,6 x 1,8 m a 1,44 x 0,72 m, misura di un blocco vero (`uFotoP.z` 0,4); gli archi a tutto sesto hanno 16 tratti invece di 8 sul PC (`muroForato`; sui telefoni restano 8). Che la foto di Giano sia la fronte ovest-sud-ovest e quella di Gallieno la facciata ovest è una lettura nostra (dal portico di San Giorgio dentro il fornice; dalla foto della facciata est, «182 arc Gallien Est.JPG», che è diversa).

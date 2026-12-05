@@ -252,16 +252,19 @@ var mura=(function(){
   /* le porte senza strada sono vani chiusi da un muro pieno dietro (dentro non c'è via): un fondo scuro nel fornice */
   /* Il muro della cinta passava sopra il fornice: i tratti (passi) sono scatole che attraversano la porta. Ora i passi che toccano una porta non si disegnano (p.taglio) e la porta
      porta con sé i pezzi di muro che mancano fra lei e il passo dopo, merlati, alti quanto la cinta della sua fase; le torri dei passi che cadono sulla porta non si disegnano. */
+  /* 5 dicembre 2026 (archi da vicino, parte 0): le porte senza via che hanno un tratto d'accesso da dentro (ACCESSI in js/citta.js) non hanno più il riquadro scuro nel fornice, che da dentro lo chiudeva (porta Metronia a 15 m: l'apertura non si vedeva) */
+  var TRATTO_DENTRO={portametronia:1, portachiusa:1, portaostienseovest:1, portapinciana:1};
   passi.forEach(function(p){ p.taglio=false; p.senzaTorre=!!p.piramide; if(p.dentroPiramide) p.taglio=true; });      // 3 dicembre 2026: il passo tutto dentro la piramide di Cestio non si disegna (come quello di una porta); accanto alla piramide niente torri
   posti.forEach(function(o,j){
     var f=FORME[o.id]||[[0,function(B){ aurelioSemplice(B); }]], hs=RM.hSuolo||RM.h, c=Math.cos(o.ang), s=Math.sin(o.ang), lo=1e9, hi=-1e9, bx=new THREE.Box3(), v3=new THREE.Vector3();
     o.fasi=[];
-    var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B,o); if(o.senzaStrada) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });
+    var BB=f.map(function(fa){ var B=new RM.Costruttore(); fa[1](B,o); if(o.senzaStrada && !TRATTO_DENTRO[o.id]) B.scatola(.36,.8,.04,0,0,.12,P.ombra); return B; });      // TRATTO_DENTRO: si veda qui sopra
     var s0=1e9, s1=-1e9, sp=[], w0=1e9, w1=-1e9;      // quanto la porta occupa lungo la cinta (i punti a meno di 60 cm dalla linea del muro): in tutte le fasi (s0, s1) e fase per fase (sp, col suo spessore)
     BB.forEach(function(B){ var a0=1e9, a1=-1e9, z0=1e9, z1=-1e9; for(var q=0;q<B.pos.length;q+=3){ v3.set(B.pos[q],B.pos[q+1],B.pos[q+2]); bx.expandByPoint(v3); if(Math.abs(v3.z)<.6){ a0=Math.min(a0,v3.x); a1=Math.max(a1,v3.x); } if(v3.y>.05){ z0=Math.min(z0,v3.z); z1=Math.max(z1,v3.z); } }
       if(o.id==='portaprenestina'||o.id==='portatiburtina'){ a0=Math.min(a0,-1.5); a1=Math.max(a1,1.5); }      // l'arco dell'acquedotto, largo 30 m
       if(a0>a1){ if(sp.length){ a0=sp[sp.length-1][0]; a1=sp[sp.length-1][1]; } else { a0=0; a1=0; } }      // una fase vuota: il varco resta largo quanto la porta di prima
       if(z0>z1){ z0=-.6; z1=.6; } z0=Math.min(z0,-.17); z1=Math.max(z1,.17);
+      if(o.id==='portametronia'){ z0=Math.min(z0,-.6); z1=Math.max(z1,.6); }      // 5 dicembre 2026 (archi da vicino, parte 0): qui il tracciato fine della cinta torna su sé stesso (punti 130-133 di RM_TOPO.mura) e due tratti passano 4 m fuori e 4 m dentro la porta, chiudendo il fornice: si tagliano anche loro nel varco
       sp.push([a0,a1,z0,z1]); s0=Math.min(s0,a0); s1=Math.max(s1,a1); w0=Math.min(w0,z0); w1=Math.max(w1,z1); });
     /* 3 dicembre 2026, correzione: i pezzi di muro seguono il tratto (passo) che sostituiscono, non l'asse della porta. Dove la porta sta di sbieco sul muro (porte su un angolo
        della cinta o girate perché la strada entri nel fornice: Aurelia, Settimiana) un pezzo diritto lungo l'asse della porta lasciava un buco fra porta e muro e sporgeva dalla cinta.
