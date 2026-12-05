@@ -133,7 +133,7 @@ try{
   console.log('\n'+tabella(righe));
   /* peso: solo registrato */
   console.log('\nPeso (vista d\'insieme, solo registro):');
-  for(const a of Object.keys(esito.anni)){ const p=esito.anni[a].peso||{}, pb=base&&base.anni[a]&&base.anni[a].peso||null; console.log('  '+a+': disegni '+p.disegni+(pb?' ('+(p.disegni-pb.disegni>=0?'+':'')+(p.disegni-pb.disegni)+')':'')+', triangoli '+p.triangoli+(pb?' ('+(((p.triangoli/pb.triangoli)-1)*100).toFixed(1)+'%)':'')+', programmi '+p.programmi+(pb?' ('+(p.programmi-pb.programmi>=0?'+':'')+(p.programmi-pb.programmi)+')':'')); }
+  for(const a of Object.keys(esito.anni)){ const p=esito.anni[a].peso||{}, pb=base&&base.anni[a]&&base.anni[a].peso||null; console.log('  '+a+': disegni '+p.disegni+(pb?' ('+(p.disegni-pb.disegni>=0?'+':'')+(p.disegni-pb.disegni)+')':'')+', triangoli '+p.triangoli+(pb?' ('+(((p.triangoli/pb.triangoli)-1)*100).toFixed(1)+'%)':'')+', programmi '+p.programmi+(pb?' ('+(p.programmi-pb.programmi>=0?'+':'')+(p.programmi-pb.programmi)+')':'')+(p.programmiUsati!=null?', programmi adoperati '+p.programmiUsati+(pb&&pb.programmiUsati!=null?' ('+(p.programmiUsati-pb.programmiUsati>=0?'+':'')+(p.programmiUsati-pb.programmiUsati)+')':''):'')+(p.fermo===false?' (MISURA NON FERMA)':'')); }      // 5 dicembre 2026: «programmi adoperati» e il segno di misura non ferma (src/collaudo/collaudo.js, peso)
   console.log('  costruzione della pagina '+(costruzione/1000).toFixed(1)+' s'+(base?' (base '+(base.costruzione_ms/1000).toFixed(1)+' s)':''));
   if(BASE){ fs.writeFileSync(fb,JSON.stringify(esito,null,1)); console.log('\nBase salvata in src/collaudo/base.json.'); }
   else if(!base) console.log('\nNessuna base: lanciare con --base per salvarla.');

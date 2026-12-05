@@ -98,6 +98,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
       pts.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }); function cr(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); } var lo=[], up=[];
       pts.forEach(function(p){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }); for(var k=pts.length-1;k>=0;k--){ var p=pts[k]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
       return {mon:m.id, h:lo.slice(0,-1).concat(up.slice(0,-1))}; }).filter(function(q){ return q.h.length>2; });
+  var VIE_PASSANTI={castranova:[13]};      // 5 dicembre 2026: la strada 13 (via del Laterano) attraversa i Castra Nova entrando e uscendo dai due varchi dei muri ovest ed est (js/monumenti.js); il recinto è disegnato attorno a lei
   function dentroH(H,x,z){ for(var i=0;i<H.length;i++){ var a=H[i], b=H[(i+1)%H.length], L=Math.hypot(b[0]-a[0],b[1]-a[1])||1; if(((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))/L<.5) return false; } return true; }
   for(var i=0;i<NS;i++){ var l=S[i], w=larghe(i), cur4=null, cur6=null;
     for(var k=0;k<l.length-1;k++){ var A0=l[k], B0=l[k+1], L=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]); if(L<1e-6) continue; var n=Math.max(1,Math.ceil(L/.3)), ux=(B0[0]-A0[0])/L, uz=(B0[1]-A0[1])/L;
@@ -110,7 +111,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
         var arco=strz.some(function(s){ return Math.hypot(s[0]-cx,s[1]-cz)<s[2]+.3; }) || porte.some(function(p){ return Math.hypot(p.x-cx,p.z-cz)<2.5; });
         if(!arco && !ponte){ var ys0=RM.quotaStrada(cx,cz); if(ys0!=null){ var col=colonna(cx,cz,function(t){ return t.o==='mon'; }), hit=null; for(var q=0;q<col.length;q++) if(col[q].y>ys0+.25){ hit=col[q]; break; }
             if(hit){ var mm=MON[hit.t.mi]; if(cur4&&cur4.mi===hit.t.mi){ cur4.n++; } else { cur4={mi:hit.t.mi,n:1}; caso(C4,cx,cz,'via '+i+' sotto '+(mm.nome||mm.id),Math.round((hit.y-ys0)*U*10)/10,{strada:i,monumento:mm.id}); } } else cur4=null; } else cur4=null; } else cur4=null;
-        var zh=null; for(var q2=0;q2<ZH.length;q2++){ if(dentroH(ZH[q2].h,cx,cz)){ zh=ZH[q2]; break; } }
+        var zh=null; for(var q2=0;q2<ZH.length;q2++){ if((VIE_PASSANTI[ZH[q2].mon]||[]).indexOf(i)>=0) continue; if(dentroH(ZH[q2].h,cx,cz)){ zh=ZH[q2]; break; } }      // VIE_PASSANTI: vie che entrano e escono da un recinto per i varchi disegnati
         if(zh){ if(!(cur6&&cur6.mon===zh.mon)){ cur6={mon:zh.mon}; caso(C6,cx,cz,'via '+i+' dentro '+zh.mon,1,{strada:i,monumento:zh.mon}); } else C6._tutti[C6._tutti.length-1].quanto++; } else cur6=null; } } }
   K['strade.suoloSopra']=chiudi(C2,3); K['strade.acqua']=chiudi(C3,3); K['strade.dentroMonumenti']=chiudi(C4,0); K['strade.inHortiRecinti']=chiudi(C6,0);
   /* strettoie senza motivo: ogni voce di RM.strozzature che stringe una via, con la porta o l'arco presente nell'anno */
@@ -411,12 +412,28 @@ function dati(K){ var D=window.RM_DATI||{}, out={};
   K['dati.monumenti']=chiudi(C,0); return out; }
 
 /* ================= PESO ================= */
-function peso(){ var R=RM.renderer, Cm=RM.camera, P=RM.post, W=640, H=420;
+/* 5 dicembre 2026 (giro 3 bis, riserva 577): la misura ballava (nel 300 da 243 a 265 disegni e da 1,98 a 2,06 milioni di triangoli con lo stesso codice) perché dipendeva
+   da quanti disegni erano passati dal cambio d'anno: js/base.js nasconde le maglie vuote e scarta le maglie a istanze fuori inquadratura con elenchi rifatti ogni 60 disegni
+   e sfere date solo dopo otto disegni fermi, e i moduli della vita scelgono le figure dalla camera dell'ultimo fotogramma. Ora, sempre nello stesso stato: camera della
+   vista d'insieme, giochi e corse spenti, tre fotogrammi di 0,02 s con quella camera, poi la scena si disegna (senza mappa delle ombre) finché i disegni non restano
+   uguali per dieci volte di fila dopo almeno 70 disegni; si conta l'ultimo. Alla fine camera, giochi e corse tornano com'erano. «programmiUsati» conta i programmi
+   adoperati in quell'ultimo disegno (non cambia con la preparazione dei programmi fatta a pagina ferma, che fa crescere «programmi»). */
+function peso(){ var R=RM.renderer, Cm=RM.camera, P=RM.post, sm=R.shadowMap;
+  var cp=Cm.position.clone(), cq=Cm.quaternion.clone(), ct=RM.controlli?RM.controlli.target.clone():null, sG=RM.senzaGiochi, sC=RM.senzaCorse, nu=sm.needsUpdate;
   var a=20*Math.PI/180, el=42*Math.PI/180, d=560, tx=20, tz=-10, ty=RM.hSuolo(tx,tz);
-  Cm.position.set(tx+Math.sin(a)*Math.cos(el)*d,ty+Math.sin(el)*d,tz+Math.cos(a)*Math.cos(el)*d); Cm.lookAt(tx,ty,tz); Cm.updateMatrixWorld(true);
-  R.info.autoReset=false; R.info.reset();
-  if(P&&P.attivo&&P.disegna){ P.disegna(RM.scene,Cm); } else R.render(RM.scene,Cm);
-  var out={disegni:R.info.render.calls, triangoli:R.info.render.triangles, programmi:(R.info.programs||[]).length}; R.info.autoReset=true; return out; }
+  function metti(){ Cm.position.set(tx+Math.sin(a)*Math.cos(el)*d,ty+Math.sin(el)*d,tz+Math.cos(a)*Math.cos(el)*d); Cm.lookAt(tx,ty,tz); Cm.updateMatrixWorld(true); if(RM.controlli) RM.controlli.target.set(tx,ty,tz); }
+  RM.senzaGiochi=true; RM.senzaCorse=true; metti(); RM_pagina.anno(ANNO);      // i giochi del Colosseo si spengono solo riapplicando l'anno (giochi.aggiorna è un modulo, non un fotogramma): senza, i triangoli del 235-522 ballavano di 8-47 mila
+  for(var f=0;f<3;f++){ RM.frame.forEach(function(fn){ fn(.02); }); metti(); }
+  function disegna(){ sm.needsUpdate=false; if(P&&P.attivo&&P.disegna){ P.disegna(RM.scene,Cm); } else R.render(RM.scene,Cm); }
+  var prec=-1, stabili=0, giri=0, out=null, orig=R.renderBufferDirect, usati=new Set(), props=R.properties;
+  try{ for(var k=0;k<160;k++){ R.info.autoReset=false; R.info.reset(); disegna(); var c=R.info.render.calls; giri++;
+      if(c===prec) stabili++; else stabili=0; prec=c; if(k>=70 && stabili>=10) break; }
+    R.renderBufferDirect=function(cam,sc,geo,mat){ var r=orig.apply(this,arguments); try{ var pp=props&&props.get(mat); var pr=pp&&(pp.currentProgram||pp.program); if(pr) usati.add(pr.id); }catch(e){} return r; };
+    R.info.autoReset=false; R.info.reset(); disegna();
+    out={disegni:R.info.render.calls, triangoli:R.info.render.triangles, programmi:(R.info.programs||[]).length, programmiUsati:usati.size, giri:giri+1, fermo:stabili>=10}; }
+  finally{ R.renderBufferDirect=orig; R.info.autoReset=true; sm.needsUpdate=nu; RM.senzaGiochi=sG; RM.senzaCorse=sC; RM_pagina.anno(ANNO);
+    Cm.position.copy(cp); Cm.quaternion.copy(cq); Cm.updateMatrixWorld(true); if(ct&&RM.controlli) RM.controlli.target.copy(ct); }
+  return out; }
 
 /* ================= il giro di un anno ================= */
 window.RM_collaudo=async function(op){ op=op||{}; var t0=performance.now(), anno=op.anno||300; ANNO=anno; LARGHE=RM_TOPO.stradeLarghe;

@@ -1,46 +1,37 @@
-# Caserme e stazioni dei vigili: che cosa dicono le fonti lette
+# Le caserme della città: fonti lette e misure prese (5 dicembre 2026)
 
-Ricerca della sessione principale, 5 dicembre 2026 (l'utente: «Caserme e stazioni dei vigili: nessuna voce letta dà le misure. Non trovi proprio nulla?»). Nel giro 3 era stato letto solo Platner e Ashby, che dà i posti e non le forme. Qui ci sono le altre fonti. Nessun codice toccato. Va unito alla riserva 596 e al giro 3 bis.
+Giro 3 bis, passo 2. Cinque caserme nuove in `js/monumenti.js` (in fondo all'elenco `M`), con scheda e certezza in `js/dati.js` e regione in `js/regioni.js`. Qui le misure prese e da dove vengono; le frasi brevi stanno anche in coda a `src/testi/topografia-fonti.md`, «Giro 3 bis».
 
-## Fonti lette
+## Castra Nova degli equites singulares (`castranova`, regione II, al confine)
 
-- **Lanciani, The Ruins and Excavations of Ancient Rome (1897)**, testo libero su archive.org (`ruinsexcavations00lanc`, file `_djvu.txt`), pp. 336-339 (caserme del Celio e del Laterano), p. 361 circa (Castra Misenatium), pp. 544-546 (excubitorium).
-- **Platner e Ashby, «Cohortium Vigilum Stationes»** (LacusCurtius, `PLATOP*/Stationes_Vigilum.html`, pp. 128-130), riletta per intero.
-- **Liverani, Haynes, Bosman, «Dai Castra Nova alla Basilica Lateranensis» (2022)**, copia dell'autore nell'archivio aperto dell'Università di Firenze (flore.unifi.it), 8 pagine con pianta ricostruttiva (fig. 3, non ancora guardata: va resa come immagine).
-- **ostia-antica.org**, «Vigiles – The barracks in Rome» (`dict/topics/caserma/rome.htm`) e scheda della Caserma dei Vigili di Ostia (`regio2/5/5-1.htm`).
-- en.wikipedia e it.wikipedia, «Castra Peregrina», «Castra Nova equitum singularium», «Equites singulares» (fonti deboli: servono solo a ritrovare gli studi).
+- Fonte: P. Liverani, I. Haynes, L. Bosman, studio del 2022 sulla caserma sotto il Laterano (PDF a lettura libera su flore.unifi.it), figura 3 (pianta della caserma sotto la basilica), e Platner e Ashby, «Castra Nova Equitum Singularium».
+- Dalla figura 3, misurata sull'immagine: scala 100 m = 144,5 pixel; il contorno nel riferimento della basilica (origine al centro della navata, x verso est, y verso nord, in metri): nord-ovest (-45; -103), nord-est (67,5; -104), sud-est (70,6; 103), sud (-21; 109), sud-ovest (-47; 72). Il recinto arriva a sud alla linea delle future mura di Aureliano e a nord al muro sotto il palazzo del Laterano; il limite est non è stato trovato.
+- Dentro (testo dello studio): strigae, corpi lunghi con un portico e un piano di sopra (in una, a est, un magazzino sotterraneo); i principia con un cortile e il sacrario; la via principale attraversa tutta la caserma e prosegue a ovest.
+- Nel modello: recinto di circa 116 x 202 m girato di 0,1 radianti; la via del Laterano (strada 13) fa da via principale ed entra ed esce per due varchi; principia a nord (57 x 22 m, rivolti alla via), un blocco di cinque strigae a sud (110 x 125 m). Numero e misure dei corpi, altezze (muro 5,5 m, corpi 8 m) e cortile dei principia sono scelte. Date: costruita sotto Settimio Severo (193-197), rasa da Costantino dopo il 312; nel modello sparisce nel 313, quando si apre il cantiere del Laterano.
 
-## Che cosa dicono, caserma per caserma
+## Caserma della I coorte dei vigili (`statiovigilum1`, regione VII)
 
-| Caserma | Posto | Forma | Storia | Che cosa manca |
-|---|---|---|---|---|
-| **Castra Nova equitum singularium** (Laterano) | Sotto la basilica del Laterano. Liverani 2022: limite sud sulla linea delle future mura di Aureliano; limite nord, secondo Colini, un muro sotto il palazzo del Laterano: così l'asse della basilica cade a metà della caserma; il limite est non è trovato. | Liverani 2022: «strigae», corpi lunghi per cavalieri, stalle e magazzini, con portici su cui si aprono le porte, e un piano di sopra; la più a est ha un sotterraneo-magazzino; «principia» con cortile centrale e sacrario; davanti corre la via principale, che attraversa tutta la caserma e prosegue a ovest verso le terme (poi battistero). Lanciani: resti «oriented» con la strada antica sotto il transetto. | Costruita fra il 193 e il 197; rasa al suolo da Costantino dopo il 312, e sul posto la basilica. | Misure in metri: vanno prese dalla fig. 3. Colini 1944 non letto. |
-| **Castra Priora equitum singularium** | Via Tasso (Lanciani: scoperti fra il 1885 e il 1887 nella villa Giustiniani). | Platner: muro di un grande cortile rettangolare con nicchie. | — | Tutto il resto. |
-| **Castra Peregrina** (Celio) | Lanciani: fra l'acquedotto di Nerone, Santo Stefano Rotondo e la Navicella; per Bartoli nel giardino poi ospedale militare (villa Casali). | Lanciani, da Ligorio e Holstenius: due recinti rettangolari; uno «lined with cells», con torri e muri spessi 1,20 m, e in mezzo al cortile un tempio rotondo con colonne di porfido e di granito; da Bartoli: file di celle, grandi sale, cortili a colonne. | In uso ancora nel IV secolo (Ammiano, via Wikipedia: da rileggere); mitreo sotto Santo Stefano Rotondo. | Misure dei recinti; scavi del 1904-1909 e Lissi Caronna 1986 non letti. |
-| **Stazione della I coorte dei vigili** | Platner: lato est della via Lata, di fronte ai Saepta. Lanciani: sotto San Marcello e palazzo Muti-Balestra. | Platner: la pianta è sul frammento 36 della pianta marmorea: edificio rettangolare con l'asse da nord a sud, a 18 gradi dalla via Lata, in tre parti, ognuna con un cortile, un portico e file di stanze. | Statue fino a Graziano (rapporto del 1644 citato su ostia-antica.org): in uso almeno fino al 380 circa. Platner: molti cambi dopo Severo. | Misure: dal frammento 36 (il sito di Stanford il 5 dicembre non rispondeva). |
-| **Stazione della V coorte** | Lanciani: sul pianoro di villa Celimontana; nel 1820 due basi trovate al loro posto presso il cancello, su un pavimento a mosaico del vestibolo. | Solo il vestibolo a mosaico; forse un cortile e un portico (ostia-antica.org). | Basi del 205 e del 210; nel 210 la coorte ha 109 graduati e 1.013 uomini. | Pianta. |
-| **Stazioni II, III, IV, VI** | II all'estremo sud di piazza Vittorio (Platner) o presso Santa Bibiana (ostia-antica.org); IV a nord di San Saba (Lanciani: nulla resta fuori terra); III e VI incerte. | Nessuna. | — | Tutto. |
-| **Excubitorium della VII coorte** (Trastevere) | Monte de' Fiori, quasi di fronte a San Crisogono. | Lanciani e Platner: una grande casa privata adattata; cortile con mosaico in bianco e nero e fontana al centro; larario di mattoni lavorati; muri alti fino al secondo piano delle case moderne. | Graffiti dal 215 al 245. | Misure (i resti ci sono: si possono prendere da una pianta). |
-| **Castra Misenatium** | Fra le terme di Traiano e il Summum Choragium. | Lanciani: un quadrilatero; nel 1888 scoperta tutta la fila di celle del lato sud, lungo la via Labicana. | — | Misure (Forma Urbis di Lanciani, tavola XXX). |
+- Fonti: Platner e Ashby, «Cohortium Vigilum Stationes»; Lanciani. Sotto San Marcello e il palazzo Muti-Balestra, sul lato est della via Lata di fronte ai Saepta; un edificio rettangolare con l'asse da nord a sud, a 18 gradi dalla via Lata, in tre parti, ognuna con un cortile, un portico e file di stanze (pianta marmorea, frammento 36: non letto, formaurbis.stanford.edu non rispondeva); statue degli imperatori fino a Graziano.
+- Confronto (non una misura di Roma): la caserma dei vigili di Ostia, cortile di 21 x 40 m con portico su pilastri di mattone (ostia-antica.org).
+- Nel modello: tre cortili di quella misura in fila, 100 x 56 m in tutto, mattone; in uso fino al 400 (scelta), ruderi dal 418 (San Marcello).
 
-## Confronto misurato
+## Castra Peregrina (`castraperegrina`, regione II)
 
-Caserma dei Vigili di Ostia (ostia-antica.org): cortile rettangolare di 21 x 40 m, con portico su pilastri di mattoni, pavimento di bipedali, vasche agli angoli, sacello imperiale in fondo, file di stanze attorno, piano di sopra. È una caserma dei vigili vera e intera: può dare le misure dello schema, detto in scheda.
+- Fonti: Ammiano XVI 12, 66 (Cnodomario muore nel 357 «nei Castra Peregrina, che sono sul Celio»); Platner e Ashby, «Castra Peregrina»; Lanciani dai disegni di Ligorio e Holstenius: due recinti rettangolari, celle lungo i muri, torri, muri spessi 1,20 m, nel cortile un tempio rotondo con colonne di porfido e di granito; Iuppiter Redux nella caserma (CIL VI 428, citato da Platner).
+- Posto: fra l'acquedotto di Nerone, Santo Stefano Rotondo e Santa Maria in Domnica (punti di OpenStreetMap). Il primo punto provato (x 88, z 64) aveva 24 m di dislivello sotto la pianta: nel modello sta a x 86, z 94, a sud degli archi, fra le due chiese e un poco più a sud (detto in scheda).
+- Nel modello: due recinti affiancati di 52 x 50 e 48 x 50 m, torri agli angoli del primo, un tempietto rotondo a otto colonne (granito grigio e rosso, per il porfido). Misure e torri sono scelte; fine dell'uso nel 400, scelta.
 
-## In più, per le ronde
+## Excubitorium della VII coorte (`excubitorium7`, regione XIV)
 
-Lanciani, p. 546: Henzen leggeva i «sebaciaria» dei graffiti come il servizio delle torce e dei lumi di sego che i vigili usavano in caserma e nelle ronde di notte; Lanciani giudica la spiegazione non soddisfacente. Riguarda il lume della ronda (riserva 172): c'è un'ipotesi di studioso, non una prova.
+- Fonti: Platner e Ashby, «Excubitorium Cohortis VII Vigilum»; Lanciani: grande casa privata adattata, cortile con mosaico bianco e nero e fontana al centro, larario di mattoni lavorati; graffiti dal 215 al 245; scoperta nel 1866. Posto: via della VII Coorte, quasi di fronte a San Crisogono (OpenStreetMap).
+- Nel modello: 30 x 25 m (scelta), cortile col mosaico, la vasca e il larario; fine dell'uso nel 330 (scelta, lo stesso anno delle ronde).
 
-## Che cosa si può disegnare
+## Castra Misenatium (`castramisenatium`, regione III)
 
-1. **Castra Nova** dal 193 al 312, sotto il posto della basilica: corpi lunghi con portici e due piani, comando con cortile, via principale; limiti sud e nord dalla fonte, misure dalla fig. 3, limite est schema. Poi rasi, col cantiere della basilica.
-2. **Stazione della I coorte** sulla via Lata: tre cortili porticati in fila, asse a 18 gradi dalla via; misure dal frammento 36, se si riesce a leggerlo, altrimenti dal cortile di Ostia (schema detto).
-3. **Castra Peregrina**: due recinti con celle e torri, tempio rotondo nel cortile; posto dalla fonte, misure schema.
-4. **Excubitorium della VII coorte**: casa con cortile a mosaico e fontana.
-5. **Castra Misenatium**: quadrilatero con celle lungo la via Labicana.
+- Fonti: Platner e Ashby, «Castra Misenatium»; Lanciani: fra le terme di Traiano e il Summum Choragium; nel 1888 scoperta la fila di celle del lato sud lungo la via Labicana; la Notitia la elenca nella regione III.
+- Nel modello: un quadrilatero di 70 x 50 m a nord della via Labicana, parallelo alla via (girato di -0,18 radianti), spostato a est quanto basta per non toccare il recinto delle terme di Traiano. Misure, altezze e fine dell'uso nel 400 sono scelte.
 
-Restano fuori, perché c'è solo il posto: stazioni II, III, IV, V, VI, Castra Priora, Castra Ravennatium.
+## Altro
 
-## Non letti
-
-Baillie Reynolds, The Vigiles of Imperial Rome (1926): su archive.org solo in prestito (`vigilesofimperia0000pkba`). Colini 1944; LTUR (voci «Castra»); Sablayrolles 1996; Lissi Caronna 1986.
+- Ronde dei vigili (`PUNTI_RONDE` in `js/vita.js`): la seconda ronda (Trastevere) partiva a più di 30 m dall'excubitorium: ora parte dalla sua porta. La prima parte già dentro la stazione della I coorte.
+- Le stazioni II, III, IV, V, VI, i Castra Priora e i Castra Ravennatium non sono nel modello: le fonti lette danno solo il posto, e la scheda della I coorte lo dice.

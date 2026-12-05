@@ -524,10 +524,10 @@ function horreum(B,a,b,ali,o){
   [-1,1].forEach(function(q){ var z=q*(b-td/2);                                                       // i corpi di testata, con una fila di celle
     B.scatola(2*a,h,td,0,0,z,M).falde(2*a+.1,.35,td+.1,0,h,z,P.coppi,0,M); });
   for(k=0;k<nc;k++){ var x0=-a+wd+k*(wd+cw), x1=x0+cw, xc=(x0+x1)/2, nC=Math.max(4,Math.round(2*zl/.75));
-    [x0+.42,x1-.42].forEach(function(xc2){ B.colonne(xc2,-zl+.42,xc2,zl-.42,nC,.48,.035,0,P.travertino); });
+    [x0+.42,x1-.42].forEach(function(xc2){ B.colonne(xc2,-zl+.42,xc2,zl-.42,nC,.48,.035,0,o.col||P.travertino); });      // o.col (5 dicembre 2026): il colore dei sostegni (caserme: pilastri di mattone, come a Ostia)
     [[x0+.21,.44],[x1-.21,.44]].forEach(function(s){ B.scatola(s[1],.05,2*zl-.4,s[0],.48,0,P.coppi); });      // il tetto basso del portico
-    [-1,1].forEach(function(q){ B.colonne(x0+.84,q*(zl-.42),x1-.84,q*(zl-.42),Math.max(2,Math.round((cw-1.68)/.75)),.48,.035,0,P.travertino);
-      B.scatola(cw-.84,.05,.44,xc,.48,q*(zl-.21),P.coppi); });
+    [-1,1].forEach(function(q){ B.colonne(x0+.84,q*(zl-.42),x1-.84,q*(zl-.42),Math.max(2,Math.round((cw-1.68)/.75)),.48,.035,0,o.col||P.travertino);
+      B.scatola(cw-.84,.05,.44,xc,o.col?.47:.48,q*(zl-.21),P.coppi); });      // caserme (o.col, 5 dicembre 2026): 10 cm più basso, perché agli angoli il tetto non stia alla stessa quota di quello del lato lungo
     if(k===porta){                                                                                     // il portale sulla testata verso -z, come agli Horrea Epagathiana: cornice di mattone, due semicolonne, frontone
       B.scatola(1.1,.72,.12,xc,0,-b-.06,P.mattone).vano(xc,0,-b-.125,-1,0,.42,.56).vano(xc,0,-b+td+.075,1,0,.42,.56);
       [-1,1].forEach(function(q){ B.cilindro(.05,.62,xc+q*.4,0,-b-.12,P.mattone); });
@@ -536,6 +536,14 @@ function horreum(B,a,b,ali,o){
   }
 }
 
+/* Caserme (5 dicembre 2026, giro 3 bis): ogni corpo sta su uno zoccolo di mattone la cui cima è appena sopra il suolo più alto sotto di lui (suSuolo), e scende fino al più basso:
+   niente piani fermi, che abbassano la maglia del suolo per decine di metri attorno e cambierebbero le case vicine. X, Z, ry: il monumento; cx, cz, a, b: il corpo in coordinate del monumento. */
+function suZoccolo(B,X,Z,ry,cx,cz,a,b,col,fn,giro){ var f=suSuolo(X,Z,ry), mn=1e9, mx=-1e9, u, v, h;
+  for(u=-a;u<=a+1e-6;u+=a/5) for(v=-b;v<=b+1e-6;v+=b/5){ var c=Math.cos(giro||0), s=Math.sin(giro||0); h=f(cx+u*c+v*s,cz-u*s+v*c); mn=Math.min(mn,h); mx=Math.max(mx,h); }
+  var y=mx+.03; B.scatola(2*a+.08,y-mn+.12,2*b+.08,cx,mn-.12,cz,col,giro||0); B.dentro(cx,y,cz,giro||0,fn); return y; }
+function muroSu(B,X,Z,ry,x0,z0,x1,z1,h,sp,col){ var f=suSuolo(X,Z,ry), mn=1e9, mx=-1e9, L=Math.hypot(x1-x0,z1-z0), n=Math.max(2,Math.ceil(L/.5)), k;      // un muro diritto da (x0,z0) a (x1,z1), dal suolo più basso a h sopra il più alto
+  for(k=0;k<=n;k++){ var q=f(x0+(x1-x0)*k/n,z0+(z1-z0)*k/n); mn=Math.min(mn,q); mx=Math.max(mx,q); }
+  B.scatola(L,mx-mn+.1+h,sp,(x0+x1)/2,mn-.1,(z0+z1)/2,col,Math.atan2(-(z1-z0),x1-x0)); }
 /* complessi su terreno in pendenza: ogni corpo poggia alla quota del suo punto */
 function quota(x,z){ return Math.min(RM.h(x,z),RM.h(x+5,z),RM.h(x-5,z),RM.h(x,z+5),RM.h(x,z-5))-.1; }
 function suTerreno(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ return RM.h(X+lx*c+lz*s,Z-lx*s+lz*c)-q; }; }
@@ -3085,7 +3093,9 @@ var M=[
     il cono di terra è quello «probabile» della fonte. Sotto terra uno zoccolo di tufo, perché sul pendio il tamburo non resti sospeso. */
  {id:'sepolcropeto', nome:'Sepolcro di Lucilio Peto', etichetta:'Lucilio Peto', x:93.5,z:-249.9, ry:0, zone:[[0,0,2]], fa:function(B){
     B.cilindro(1.73,.5,0,-.5,0,P.tufo,null,28).cilindro(1.73,.45,0,0,0,P.travertino,null,28).cilindro(1.78,.06,0,.45,0,P.travertino,null,28);      // zoccolo, tamburo, cornice
-    B.cilindro(1.66,.04,0,.51,0,P.prato,null,28).cono(1.66,1.7,0,.55,0,P.prato,28);                                                              // il cono di terra con l'erba
+    var n0=B.col.length; B.cilindro(1.66,.04,0,.51,0,P.prato,null,28).cono(1.66,1.7,0,.55,0,P.prato,28);                                      // il cono di terra con l'erba
+    for(var i=n0, q=0;i<B.col.length;i+=3,q++){ var y=B.pos[i+1], t=Math.max(0,Math.min(1,(y-.5)/1.75)), f=.78+.14*t+.08*RM.grana(q,611);      // 5 dicembre 2026: erba secca e bruciata dal sole, come nella fotografia del sepolcro
+      B.col[i]*=f*1.14; B.col[i+1]*=f*.86; B.col[i+2]*=f*.52; }                                                                                         // (Wikimedia Commons, «M02 Q04 v Salaria mausoleo Lucilio Peto»): più scura al piede, mai verde acceso; il tipo «prato» resta
  }},
  /* Archi della via Lata. Arco di Claudio (51-52), sull'acqua Vergine dove passa la via Lata, «in ruins as early as the eighth century» (Platner e Ashby, Arcus Claudii); posizione da it.wikipedia
     (41,89932 N, 12,48110 E): l'acquedotto del modello, interpolato, passa una quarantina di metri più a nord. Arco di Portogallo, «close to the Ara Pacis», di età incerta, con rilievi di Adriano;
@@ -3228,10 +3238,87 @@ var M=[
     «Until lately numerous blocks of marble were still to be seen there». Nel modello una trentina di blocchi fermi sullo spiazzo dell'Emporio fra il portico e la banchina, nello
     stesso riferimento dell'Emporio; quanti, misure e posti sono schema. Dal 430, quando l'Emporio non è più in uso, restano lì.
     Sta in fondo all'elenco apposta: il turno di «alza» dei fondi doppi (nAlza, più sotto) va per ordine, e una voce nuova nel mezzo cambierebbe la quota di tutte quelle dopo. */
- {id:'marmorata', nome:'Blocchi di marmo della Marmorata', etichetta:'Marmorata', x:-89.6,z:133, ry:.764, fa:function(B){
+ {id:'marmorata', nome:'Blocchi di marmo della Marmorata', etichetta:'Marmorata', x:-89.6,z:133, ry:.764, tardi:true, libere:[[-8.75,-10.1,[12.6,1.6]]], fa:function(B){      // libere e tardi (5 dicembre 2026): lo spiazzo è suolo battuto finché la Marmorata è in uso (campo mon delle zone, statoVieMon di js/citta.js)
     for(var k=0;k<30;k++){ var g=function(s){ return RM.grana(k,500+s); }, w=.18+.25*g(1), h=.1+.14*g(2), d=.14+.2*g(3);
       B.scatola(w,h,d,-21+42*g(4),0,-8.2-3.4*g(5),P.marmo,(g(6)-.5)*.8);
       if(g(7)<.3) B.scatola(w*.8,h*.9,d*.8,-21+42*g(4)+.05,h,-8.2-3.4*g(5),P.marmo,(g(8)-.5)*.8); }      // qualche blocco messo sopra un altro
+ }},
+ /* ---------- Caserme (5 dicembre 2026, giro 3 bis). Fonti e misure in src/testi/caserme-fonti.md e in coda a src/testi/topografia-fonti.md, «Giro 3 bis».
+    Tutte «tardi» (esclusioni tardive di js/citta.js: tolgono i lotti che toccano senza spostare l'abbandono delle altre case), con zone senza case (libere) e senza piano fermo (ogni corpo sta su uno zoccolo, suZoccolo);
+    stanno in fondo all'elenco (il turno di nAlza va per ordine). Mattone e coppi della tavolozza; i cortili sono quelli dei magazzini (horreum) con pilastri di mattone. */
+ /* Castra Nova degli equites singulares, sotto il Laterano (Liverani, Haynes, Bosman 2022, fig. 3, misurata sull'immagine: 100 m = 144,5 pixel). Nello stesso riferimento della
+    basilica (laterano: x 169, z 73, ry 0,1): il recinto va da 46 m a ovest a 70 m a est del centro della basilica e da 103 m a nord fino alla linea delle mura di Aureliano
+    (circa 100 m a sud); il limite est la fonte non lo ha trovato (schema). La via del Laterano (strada 13 di js/roma-topo.js) attraversa il recinto da ovest a est: è letta come la
+    via principale («davanti corre la via principale, che attraversa tutta la caserma e prosegue a ovest»), con un varco nei due muri. A nord i principia con il cortile e il sacrario
+    (il cortile della figura: 45 x 42 m; qui, perché la via passa più a nord, 46 x 9 m dentro un corpo di 56 x 21 m: schema), a sud le strigae, corpi lunghi da nord a sud con il portico
+    e il piano di sopra. Il terrazzamento (circa 6 m per la fonte) è lo zoccolo. Misure dei corpi, altezze, numero delle strigae sono schema. Rasi nel 312-313 (Costantino). */
+ {id:'castranova', nome:'Castra Nova degli equites singulares', etichetta:'Castra Nova', x:169,z:73, ry:.1, tardi:true, libere:(function(){ var L=[], u, n=12, w=11.9/n;      // la zona senza case a strisce, lasciando fuori la via del Laterano che la attraversa di sbieco (al centro v = -6,535 + 0,413 u, larga 1,3)
+      for(u=0;u<n;u++){ var u0=-4.75+u*w, u1=u0+w, vn=Math.min(-6.535+.413*u0,-6.535+.413*u1)-.7, vs=Math.max(-6.535+.413*u0,-6.535+.413*u1)+.7;
+        L.push([(u0+u1)/2,(vn-10.3)/2,[w/2,(vn+10.3)/2]],[(u0+u1)/2,(vs+10.05)/2,[w/2,(10.05-vs)/2]]); } return L; })(), fa:function(B){
+    var M=P.mattone, h=.55, sp=.1, X=169, Z=73, R=.1;
+    function muro(x0,z0,x1,z1){ muroSu(B,X,Z,R,x0,z0,x1,z1,h,sp,M); }
+    muro(-4.6,-10.25,7.0,-10.25); muro(-4.6,9.95,7.0,9.95);                                                                     // muro nord e muro sud (la linea delle future mura)
+    muro(-4.55,-10.2,-4.55,-9.3); muro(-4.55,-7.55,-4.55,9.9); muro(6.95,-10.2,6.95,-4.55); muro(6.95,-2.75,6.95,9.9);           // muri ovest ed est, col varco della via principale (la via del Laterano, strada 13, che qui passa di sbieco)
+    suZoccolo(B,X,Z,R,1.6,-9.1,2.85,1.1,M,function(B){ horreum(B,2.8,1.05,2,{wd:.75,td:.6,h:.75,muro:M,col:M});                // i principia, col portale verso la via
+      B.scatola(.9,1.03,.56,0,.05,.75,M).falde(1.0,.28,.66,0,1.08,.75,P.coppi,0,M); },Math.PI);                                       // il sacrario, più alto, nel corpo di fondo dei principia
+    suZoccolo(B,X,Z,R,1.2,3.6,5.5,6.25,M,function(B){ horreum(B,5.45,6.2,5,{wd:1.1,td:.7,h:.8,muro:M,col:M,porta:-1}); });     // le strigae col portico
+ }},
+ /* Stazione della I coorte dei vigili, sulla via Lata di fronte ai Saepta, sotto San Marcello (Platner e Ashby, «Cohortium Vigilum Stationes»; Lanciani). La fonte: un edificio
+    rettangolare con l'asse da nord a sud, a 18 gradi dalla via Lata, in tre parti, ognuna con un cortile, un portico e file di stanze (pianta marmorea, frammento 36: non letto,
+    il sito non rispondeva). Qui l'asse è da nord a sud (la via Lata del modello è girata di 16 gradi); ogni cortile ha le misure di quello della caserma dei vigili di Ostia
+    (21 x 40 m, confronto dichiarato), con pilastri di mattone: in tutto 100 x 56 m (schema). In uso almeno fino al 380 circa (statue fino a Graziano); 400 e 418 sono scelte. */
+ {id:'statiovigilum1', nome:'Caserma della I coorte dei vigili', etichetta:'Vigili, I coorte', x:-25.2,z:-68, ry:Math.PI/2, tardi:true, libere:[[0,0,[5.25,3.05]]], fa:function(B){
+    suZoccolo(B,-25.2,-68,Math.PI/2,0,0,5.05,2.85,P.mattone,function(B){ horreum(B,5,2.8,4,{wd:.8,td:.8,h:.8,muro:P.mattone,col:P.mattone}); });
+ }},
+ /* Castra Peregrina sul Celio (Platner e Ashby; Lanciani, da Ligorio e Holstenius; Ammiano XVI 12, 66: nel 357 il re alamanno Cnodomario vi muore «in the Castra Peregrina,
+    which is on the Caelian Hill»). Due recinti rettangolari, uno con le celle, le torri e i muri di 1,20 m, e nel cortile un tempio rotondo con colonne di porfido e di granito
+    (dentro la caserma c'era un tempio di Giove Reduce, CIL VI 428: che sia il tempio rotondo è una lettura nostra). Posto: fra l'acquedotto di Nerone, Santo Stefano Rotondo e la
+    Navicella; qui a sud degli archi neroniani, fra Santa Maria in Domnica e Santo Stefano Rotondo, più a sud delle due chiese perché lì il modello ha i loro sagrati (gli scavi
+    del 1904-1909 sono fra le due chiese). Misure, torri e altezze sono schema; ogni recinto sta sul suo zoccolo (il colle qui scende di circa 8 m in 100). */
+ {id:'castraperegrina', nome:'Castra Peregrina', etichetta:'Castra Peregrina', x:86,z:94, ry:-.46, tardi:true, libere:[[0,0,[5.25,2.75]]], fa:function(B){
+    var M=P.mattone;
+    suZoccolo(B,86,94,-.46,-2.45,0,2.65,2.55,M,function(B){ horreum(B,2.6,2.5,2,{wd:.7,td:.7,h:.7,muro:M,col:M});              // il recinto con le celle
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ B.scatola(.55,.95,.55,q[0]*2.45,0,q[1]*2.35,M); });                   // le torri agli angoli
+      B.cilindro(.32,.5,0,0,0,P.marmo,null,16).cono(.42,.22,0,.5,0,P.coppi,16);                                                  // il tempio rotondo nel cortile
+      for(var k=0;k<8;k++){ var a=k*Math.PI/4; B.cilindro(.03,.5,Math.cos(a)*.4,0,Math.sin(a)*.4,k%2?P.granito:P.granitoRosso,null,6); } });
+    suZoccolo(B,86,94,-.46,2.6,0,2.45,2.55,M,function(B){ horreum(B,2.4,2.5,3,{wd:.7,td:.6,h:.65,muro:M,col:M,porta:-1}); });  // il secondo recinto, con le file di stanze
+ }},
+ /* Excubitorium della VII coorte dei vigili, in Trastevere (Monte de' Fiori, quasi di fronte a San Crisogono; via della VII Coorte su OpenStreetMap). Lanciani e Platner:
+    una grande casa privata adattata, cortile con mosaico in bianco e nero e una fontana al centro, larario di mattoni lavorati; graffiti dal 215 al 245. Misure schema
+    (30 x 25 m); la fine dell'uso nel 330 è una scelta, come le ronde dei vigili di js/vita.js. */
+ {id:'excubitorium7', nome:'Excubitorium della VII coorte dei vigili', etichetta:'Vigili, VII coorte', x:-91,z:42.5, ry:0, tardi:true, libere:[[0,0,[1.7,1.45]]], fa:function(B){
+    suZoccolo(B,-91,42.5,0,0,0,1.52,1.27,P.mattone,function(B){ horreum(B,1.5,1.25,2,{wd:.6,td:.55,h:.75,muro:P.mattone,col:P.mattone});
+      B.scatola(1.7,.012,1.3,0,0,0,P.marmo);                                                                                    // il mosaico bianco e nero del cortile
+      B.cilindro(.13,.07,0,.012,0,P.marmo,null,12).cilindro(.1,.05,0,.025,0,P.acqua,null,12);                                  // la fontana al centro
+      B.scatola(.2,.25,.12,.3,.012,-.15,P.mattone).falde(.24,.08,.16,.3,.262,-.15,P.mattone,0,P.mattone); });                   // il larario
+ }},
+ /* Castra Misenatium, la caserma dei marinai della flotta di Miseno (che manovravano il velario del Colosseo): Lanciani, un quadrilatero fra le terme di Traiano e il Summum
+    Choragium; nel 1888 scoperta tutta la fila di celle del lato sud, lungo la via Labicana. Qui a nord della via Labicana, parallelo alla via; misure (70 x 50 m) e altezze
+    sono schema; la Notitia del IV secolo la elenca ancora nella regione III; la fine dell'uso nel 400 è una scelta. */
+ {id:'castramisenatium', nome:'Castra Misenatium', etichetta:'Castra Misenatium', x:110.9,z:25.9, ry:-.18, tardi:true, libere:[[0,0,[3.75,2.75]]], fa:function(B){
+    suZoccolo(B,110.9,25.9,-.18,0,0,3.55,2.55,P.mattone,function(B){ horreum(B,3.5,2.5,2,{wd:.9,td:.8,h:.75,muro:P.mattone,col:P.mattone}); },Math.PI);      // il portale verso la via Labicana
+ }},
+ /* Magazzini di Agrippa (Horrea Agrippiana), ai piedi del Palatino fra il clivo della Vittoria e il vico Tusco (Platner e Ashby, «Horrea Agrippiana»: la pianta marmorea, frammenti
+    37 e 86, ne disegna tre cortili; gli scavi dal 1904 hanno scoperto il più grande, riconosciuto da un altare del Genio dei magazzini trovato al suo posto: «a trapezoidal court
+    surrounded with rectangular chambers of opus quadratum», piani di sopra più tardi di mattone, semicolonne corinzie; orientati come la Domus Tiberiana). Posto e misure dal
+    contorno dei resti su OpenStreetMap (relazione 13426221): un rettangolo di 52 x 36 m girato come il contorno (-0,755); la punta del trapezio verso sud-ovest non è disegnata.
+    Celle alte due piani tutte di tufo (il piano di mattone non è distinto), portico del cortile, portale verso il vico Tusco: schema. Gli altri due cortili non sono disegnati (posto non letto). In uso
+    fino al 450 e poi abbandonati: anno scelto (la Notitia del IV secolo li elenca ancora). Voce in fondo all'elenco (il turno dei fondi doppi va per ordine). */
+ {id:'horreaagrippiana', nome:'Magazzini di Agrippa', etichetta:'Magazzini di Agrippa', x:-1.98,z:18.1, ry:-.755, tardi:true, libere:[[0,0,[2.75,1.95]]], fa:function(B){
+    suZoccolo(B,-1.98,18.1,-.755,0,0,2.65,1.83,P.tufo,function(B){ horreum(B,2.62,1.8,2,{wd:.75,td:.75,h:.9,muro:P.tufo}); },Math.PI);      // il portale verso il vico Tusco; celle alte due piani, tutte di tufo (il piano di mattone non è distinto)
+ }},
+ /* Le due torri di Leone IV sul Tevere presso porta Portuense (5 dicembre 2026, giro 3 bis). Richmond 1930, p. 52: le 46 «turres castellatae» dei cataloghi sono le torri della
+    città leonina, «forty-four in the circuit, and two beyond it, guarding the river near Porta Portuensis», tutte con i parapetti sporgenti («machicolated parapets»). Qui una
+    torre per riva dove la cinta arriva al fiume: sulla riva destra al capo del tratto che scende da porta Portuense, sulla sinistra davanti a lei. Posto, misura (8 x 8 m, 20 m),
+    materiale e anno (849, nel pontificato) sono una nostra scelta. La vita di Leone IV (Liber Pontificalis, ed. Vignoli III, appunti in src/testi/fonti-recuperate.md) dà le due
+    torri «juxta Portuensem portam… ad ipsam oram Tiberis»; la catena fra le due sta nella nota di Vignoli. La catena è disegnata abbassata, con la metà sott'acqua: scelta nostra. */
+ {id:'torrileone', nome:'Torri di Leone IV sul Tevere', etichetta:'Torri di Leone IV', x:-107.9,z:115.2, ry:0, tardi:true, libere:[[0,0,1.1],[7.3,10.5,1.1]], fa:function(B){      // ognuna 10 m dal capo della cinta verso l'acqua
+    [[0,0],[7.3,10.5]].forEach(function(t){ suZoccolo(B,-107.9,115.2,0,t[0],t[1],.42,.42,P.mattone,function(B){
+      B.scatola(.8,1.75,.8,0,0,0,P.mattone).scatola(.96,.1,.96,0,1.75,0,P.mattone);      // il fusto e il parapetto sporgente sui beccatelli
+      for(var q=-1;q<=1;q+=2){ B.scatola(.96,.14,.08,0,1.85,q*.44,P.mattone).scatola(.08,.14,.8,q*.44,1.85,0,P.mattone); } }); });      // i merli del parapetto
+    var y0=-.5-quota(-107.9,115.2), L=Math.hypot(7.3,10.5), ux=7.3/L, uz=10.5/L, ang=Math.atan2(-uz,ux), k, n=Math.round((L-.9)/.07);      // la catena (nota di Vignoli): -0,5 è il pelo dell'acqua del modello
+    for(k=0;k<n;k++){ var t=.45+(k+.5)*.07, c=(t-L/2)/(L/2), y=y0+.16-.26*(1-c*c); if(y<y0+.02) continue;      // abbassata: a metà fiume sta sott'acqua (scelta), si vede solo vicino alle rive
+      B.scatola(.078,k%2?.03:.012,k%2?.012:.03,ux*t,y,uz*t,P.ombra,ang); }      // anelli di ferro di circa 80 cm, uno piatto e uno ritto
  }}
 ];
 
@@ -3513,9 +3600,10 @@ M.forEach(function(o){
   var st=D.MONUMENTI&&D.MONUMENTI[o.id], dal=st&&st[0][1]==='assente'&&st.length>1?(D.CANTIERI&&D.CANTIERI[o.id]?D.CANTIERI[o.id]-1:st[1][0]-8):0;      // monumento non ancora costruito: fino all'apertura del cantiere (otto anni prima) sul sito ci sono case (js/citta.js)
   (o.zone||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:h,dal:dal,mon:o.id};      // mon (3 dicembre 2026): di chi è la zona, per il suolo battuto attorno ai monumenti in uso (statoVieMon in js/citta.js)
     if(q[3]!=null) z.t=q[3];                                                                     // [x, z, raggio, sfumatura]: la sfumatura sottile per le piattaforme murate (RM.h in js/base.js)
+    if(o.tardi){ z.tardi=true; z.h=null; }      // 5 dicembre 2026: un monumento aggiunto dopo che le case hanno preso il rango (esclusioni tardive di js/citta.js) non spiana il terreno: RM.h cambierebbe la tenuta delle case vicine e l'ordine di tutte; per il piano si usa fermo
     if(q[2] instanceof Array){ var gz=(o.ry||0)+(q[4]||0); z.r=0; z.a=q[2][0]; z.b=q[2][1]; z.c=Math.cos(gz); z.s=Math.sin(gz); z.R=Math.hypot(z.a,z.b); }      // [x, z, [mezza larghezza, mezza profondità], sfumatura, rotazione in più]: un rettangolo girato col monumento
     RM.zone.push(z); });
-  (o.libere||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:null,dal:dal}; if(q[3]!=null) z.t=q[3];      // 29 novembre 2026: zone senza case che non spianano il terreno (h nullo: RM.h le salta); stessa forma delle zone. Servono dove le case, girate, toccano con un angolo il muro della piattaforma: libero() di js/citta.js tiene il centro della casa a 2,4 unità dal bordo, meno della mezza diagonale di una casa (fino a 3,75)
+  (o.libere||[]).forEach(function(q){ var p=globale(o,q[0],q[1]), z={x:p[0],z:p[1],r:q[2],h:null,dal:dal,tardi:!!o.tardi}; if(q[3]!=null) z.t=q[3]; if(o.tardi) z.mon=o.id;      // 29 novembre 2026: zone senza case che non spianano il terreno (h nullo: RM.h le salta); stessa forma delle zone. Servono dove le case, girate, toccano con un angolo il muro della piattaforma: libero() di js/citta.js tiene il centro della casa a 2,4 unità dal bordo, meno della mezza diagonale di una casa (fino a 3,75)
     if(q[2] instanceof Array){ var gz=(o.ry||0)+(q[4]||0); z.r=0; z.a=q[2][0]; z.b=q[2][1]; z.c=Math.cos(gz); z.s=Math.sin(gz); z.R=Math.hypot(z.a,z.b); }
     RM.zone.push(z); });
   if(o.lunga){ var n=Math.ceil(o.lunga[0]/o.lunga[1]); for(var i=0;i<n;i++){ var p=globale(o,((i+.5)/n-.5)*o.lunga[0],0); RM.zone.push({x:p[0],z:p[1],r:o.lunga[1],h:h}); } }
@@ -3663,7 +3751,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];      // inizio dei lavori, dove la scheda lo dice (CANTIERI in js/dati.js)
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };

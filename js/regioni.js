@@ -29,11 +29,11 @@ var REGIONI=[
   nota:'Il suo catalogo non nomina nessun monumento del modello; l\'acquedotto Antoniniano vi passa.'},
  {n:'II', it:'Celio', la:'Caelimontium', cat:[3600,127,27,85,65,15],
   cosa:'La parte centrale del Celio. Confinava con la regione I, con le mura aureliane e con la strada diritta dal Colosseo alla porta Celimontana e alla porta Asinaria.',
-  mon:['*tempioclaudio','dolabella','stefano'], bordo:['laterano','patriarchio','triclinioleone','arcocostantino','marcoaureliolat'], ancore:[[62,60],[120,76],[145,84]],
+  mon:['*tempioclaudio','dolabella','stefano','castraperegrina'], bordo:['laterano','castranova','patriarchio','triclinioleone','arcocostantino','marcoaureliolat'], ancore:[[62,60],[120,76],[145,84]],
   luoghi:'Il catalogo nomina anche il «caput Africae» e la «Mica Aurea»: della seconda le pagine lette non dicono dove fosse.'},
  {n:'III', it:'Iside e Serapide', la:'Isis et Serapis', cat:[2757,60,18,80,65,16], cur:{1:160,2:17},
   cosa:'La valle del Colosseo e l\'Oppio. Confinava con la regione II, con le mura serviane e con il clivo Suburano, dalla porta Esquilina fino alla Meta Sudans.',
-  mon:['*colosseo','colosseocima','*ludusmagnus','*tito','*traiano'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
+  mon:['*colosseo','colosseocima','*ludusmagnus','*tito','*traiano','castramisenatium'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
  {n:'IV', it:'Tempio della Pace', la:'Templum Pacis', cat:[2757,88,18,65,71,15], cur:{3:75,4:78},
   cosa:'La via Sacra dall\'inizio all\'atrio di Vesta, la Suburra e il Cispio, con la parte nord del Foro. Confinava con le mura serviane, con il vico Patricio e con il passaggio fra il foro di Nerva e quello di Vespasiano.',
   mon:['*colosso','*metasudans','*metasudansvasca','*venere','*massenzio','colossocostantino','*emilia','*emiliarovina','*antonino','pace','arcotito','cosma','santamarianova','mariamaggiore'], bordo:['casenerva','esquilino','arcocostantino','foronerva'],
@@ -50,11 +50,11 @@ var REGIONI=[
   nota:'Fuori dalle mura la scena non dà tinta: dove finisse la regione non si sa.'},
  {n:'VII', it:'Via Lata', la:'Via Lata', cat:[3805,120,25,75,76,15],
   cosa:'Fra il tratto sud della via Flaminia, detto via Lata (oggi via del Corso), e la regione VI.',
-  mon:['*sole','*arcusnovus','arcoclaudio','arcoportogallo'], bordo:['sepolcrobibulo'], ancore:[],      // 27 novembre 2026: i due archi del gruppo «archivialata», ora voci a sé, ciascuno al suo punto sulla via Lata
+  mon:['*sole','*arcusnovus','arcoclaudio','arcoportogallo','statiovigilum1'], bordo:['sepolcrobibulo'], ancore:[],      // 27 novembre 2026: i due archi del gruppo «archivialata», ora voci a sé, ciascuno al suo punto sulla via Lata
   luoghi:'Il catalogo nomina un «campus Agrippae»: dove fosse esattamente, le pagine lette non lo dicono.'},
  {n:'VIII', it:'Foro Romano', la:'Forum Romanum (vel) Magnum', cat:[3480,130,18,86,120,20], cur:{3:85},
   cosa:'Il Foro (non tutta la via Sacra), i fori imperiali, il Campidoglio e la zona a sud, fino a una linea a nord del Foro Boario che attraversava il Velabro.',
-  mon:['*fori','*curia','*curiaantica','*curiastatue','*santadriano','*giove','*campidoglio','foca','focastatua','*castori','*saturno','*vesta','arcoseveroforo','*colonnatraiana','*concordia','*vespasiano','divogiulio','arcotiberio','arcoaugusto','equusconstantini','iunomoneta','scalegemonie','*giulia','*rostri','tabularium','*foroaugusto','*forocesare','*forotraiano','marforio','regia','regiacasa'], bordo:['casenerva','mercatitraiano','foronerva'], ancore:[[-6,-22],[-19,-11]]},      // 26 novembre 2026: gli edifici del Foro resi monumenti a sé (con l'asterisco quelli del catalogo della VIII; l'arco di Severo, il Divo Giulio, il Tabularium e i mercati no)
+  mon:['*fori','*curia','*curiaantica','*curiastatue','*santadriano','*giove','*campidoglio','foca','focastatua','*castori','*saturno','*vesta','arcoseveroforo','*colonnatraiana','*concordia','*vespasiano','divogiulio','arcotiberio','arcoaugusto','equusconstantini','iunomoneta','scalegemonie','*giulia','*rostri','tabularium','*foroaugusto','*forocesare','*forotraiano','marforio','regia','regiacasa','horreaagrippiana'], bordo:['casenerva','mercatitraiano','foronerva'], ancore:[[-6,-22],[-19,-11]]},      // 26 novembre 2026: gli edifici del Foro resi monumenti a sé (con l'asterisco quelli del catalogo della VIII; l'arco di Severo, il Divo Giulio, il Tabularium e i mercati no)
  {n:'IX', it:'Circo Flaminio', la:'Circus Flaminius', cat:[2777,140,25,63,120,20],
   cosa:'Tutto il terreno fra le mura serviane, la via Flaminia e il Tevere: la parte del Campo Marzio a ovest della via Lata.',
   mon:['*pompeo','*marcello','*balbo','*domiziano','*odeon','*pantheon','*pantheonpiazza','*pantheonchiesa','*termeagrippa','*termenerone','*tempioadriano','*colonnamarco','*iseo','obeliscomacuteo','obeliscominerva','obeliscodogali','saepta','argentina','ottavia','apollo','bellona','orologio','obeliscomausoleo1','obeliscomausoleo2','augusto','arcovalentiniano','arcograziano','olitorio','ottaviapropileo','arapacis','marcoaurelio','pigna'], bordo:[], ancore:[]},      // 27 novembre 2026: l'Ara Pacis, a sé dall'orologio, a ovest della via Lata; la statua di Marco Aurelio presso la colonna e la Pigna nell'Iseo (posti ipotetici, nelle schede)
@@ -73,7 +73,7 @@ var REGIONI=[
   mon:['sabina','emporio','testaccio','horreagalbae','horreaseiana','marmorata'], bordo:['piramide','servianeaventino'], ancore:[[-42,96],[-25,118],[-40,150],[-15,170]]},      // il tratto di mura serviane fra il grande e il piccolo Aventino sta sul confine con la XII
  {n:'XIV', it:'Trastevere', la:'Transtiberim', cat:[4405,150,22,86,180,24],
   cosa:'Tutta la riva destra del Tevere con l\'isola Tiberina. I limiti non si possono determinare: andava molto oltre le mura aureliane, a sud fino al tempio di Fors Fortuna, a nord fino al Vaticano. Sulla scena, fuori dalle mura, la tinta sfuma senza bordo.',
-  mon:['*pietro','*tegolepietro','*obeliscovaticano','esculapio','isolatiberina','obeliscoisola','adriano','adrianostatue','metaromuli','porticopietro','campanilepietro','episcopiapietro','monasteripietro','monasteripietro2','andreapietro','rotondavaticana','circonerone','necropolivaticana','petronilla','scholae','scholae2','ospizionaumachia','leonine','arcoarcadio','cellaevinariae'], bordo:['mulini'], ancore:[],
+  mon:['*pietro','*tegolepietro','*obeliscovaticano','excubitorium7','esculapio','isolatiberina','obeliscoisola','adriano','adrianostatue','metaromuli','porticopietro','campanilepietro','episcopiapietro','monasteripietro','monasteripietro2','andreapietro','rotondavaticana','circonerone','necropolivaticana','petronilla','scholae','scholae2','ospizionaumachia','leonine','arcoarcadio','cellaevinariae','torrileone'], bordo:['mulini'], ancore:[],
   luoghi:'Il catalogo nomina anche il Gianicolo e i mulini («molinas»): sono i mulini del Gianicolo, non quelli sulle barche del modello, che stanno sul confine del Tevere.'}
 ];
 /* dove il modello non dà un monumento con un nome (parti di altri gruppi), le coordinate stanno nell'elenco M di js/monumenti.js */

@@ -805,7 +805,7 @@ function fornice(cx,cz,tx,tz,val){ if(!FORN) preparaFornici(); var best=0, L=0, 
      uncini e asce. Qui due uomini per ronda portano l'uncino in cima a un'asta e due l'ascia (forme e misure: schema);
    - il lume: nessuna fonte letta dà torce o lanterne ai vigili (Cassiodoro, Variae VII 7, descrive anzi un lavoro «sub profunda caligine»). Il lume che porta il primo,
      un punto caldo con l'alone a terra, c'è solo perché la ronda si veda di notte anche dalla vista d'insieme: è detto nel piede della pagina. */
-var RONDE=[], PUNTI_RONDE=[{da:RM.ll(41.8987,12.4822), meta:[[-22,-37],[0,-8]], min:.75}, {da:RM.ll(41.8889,12.4733), meta:[RM.ll(41.8907,12.4776)], min:.55, max:24}];      // caserma della I coorte (via Lata) e posto di guardia della VII (Trastevere); mete: il piede della via Lata, il Foro; l'isola Tiberina
+var RONDE=[], PUNTI_RONDE=[{da:RM.ll(41.8987,12.4822), meta:[[-22,-37],[0,-8]], min:.75}, {da:RM.ll(41.88866,12.47432), meta:[RM.ll(41.8907,12.4776)], min:.55, max:24}];      // caserma della I coorte (via Lata) e posto di guardia della VII (Trastevere); mete: il piede della via Lata, il Foro; l'isola Tiberina. 5 dicembre 2026: la ronda della VII parte dall'excubitorium disegnato (excubitorium7 in js/monumenti.js), prima 90 m più a ovest
 (function(){
   function vicinoSu(k,x,z){ var v=vie[k], m=1e9, r=0; v.p.forEach(function(q,i){ var d=(q.x-x)*(q.x-x)+(q.z-z)*(q.z-z); if(d<m){ m=d; r=i; } }); return [r,Math.sqrt(m)]; }
   function piuVicina(x,z,min,salta){ var best=-1, bd=1e9; vie.forEach(function(v,k){ if(v.larga<min || k===salta) return; var r=vicinoSu(k,x,z); if(r[1]<bd){ bd=r[1]; best=k; } }); return [best,bd]; }

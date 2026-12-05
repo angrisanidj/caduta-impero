@@ -60,25 +60,34 @@ function tenutaSparsa(x,z,rnd){
 }
 /* 0 = occupato; 1 = libero; un anno = libero fino a quell'anno, quando sul sito si apre il cantiere di un monumento e le case vengono demolite
    (per le terme di Diocleziano lo dice l'iscrizione dedicatoria: edifici comprati e abbattuti per far posto all'opera) */
-function libero(x,z,margine){
-  if(RM.distFiume(x,z)<9.5 || RM.distStrade(x,z)<2.5) return 0;
+/* LE ESCLUSIONI TARDIVE (5 dicembre 2026, giro 3 bis; riserva 434: i magazzini di Agrippa, fatti il 4 dicembre, toglievano un lotto e spostavano l'abbandono di case lontane,
+   perché il rango d'abbandono è la posizione della casa nell'elenco ordinato, indice/(N-1)). Le case nascono, si allargano e prendono il rango come se non ci fossero né le vie
+   aggiunte dopo la 42 (VIE_PRIME: quelle in coda a VIE di src/roma/genera.mjs) né le zone dei monumenti segnati «tardi» (campo tardi in js/monumenti.js, che li dà solo come
+   zone senza case, h nullo: una zona che spiana il terreno cambierebbe RM.h e quindi la tenuta delle case vicine e l'ordine di tutte). Solo dopo i ranghi si tolgono i lotti
+   che toccano una di quelle zone o vie (più sotto, TOLTI): prima la casa prova a tornare alla misura di prima dell'allargamento, poi più stretta, e se ancora tocca non c'è.
+   Le altre case restano identiche (prova: src/prove/case-ferme.js e lo script del giro 3 bis); i lotti tolti contano ancora nel conto dei lotti abitati da cui si ricava
+   quante casette ha ogni nucleo (quanteVilla), così i nuclei lontani non cambiano. Una zona tarda con l'anno del cantiere (dal) toglie il lotto da sempre: semplificazione. */
+var VIE_PRIME=43;
+function distPrime(x,z){ if(RM.STRADE.length<=VIE_PRIME) return RM.distStrade(x,z); var d=1e9; for(var i=0;i<VIE_PRIME;i++) d=Math.min(d,RM.distLinea(x,z,RM.STRADE[i],false)); return d; }
+function libero(x,z,margine,prime){      // prime: solo le vie e le zone che decidono dove nascono le case (si veda VIE_PRIME)
+  if(RM.distFiume(x,z)<9.5 || (prime?distPrime(x,z):RM.distStrade(x,z))<2.5) return 0;
   var i, q, fino=1;
-  for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+margine){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }      // un rettangolo (RM.dZona, js/base.js) arriva fino al bordo della sua sfumatura, cioè al muro della piattaforma
+  for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(prime && q.tardi) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+margine){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }      // un rettangolo (RM.dZona, js/base.js) arriva fino al bordo della sua sfumatura, cioè al muro della piattaforma
   for(i=0;i<RM.HORTI.length;i++){ q=RM.HORTI[i]; if(Math.hypot(x-q[0],z-q[1])<q[2]+1) return 0; }
   for(i=0;i<RM.campateAcquedotti.length;i++){ q=RM.campateAcquedotti[i]; if(Math.abs(x-q.x)<6 && Math.hypot(x-q.x,z-q.z)<3.5+q.len*.25) return 0; }   // né sotto le arcate degli acquedotti
   return fino;
 }
 /* Le vie campionate ogni mezza unità, in una griglia: un isolato non deve toccare la strada. La prova sul solo centro (in libero) non basta,
    perché l'angolo di una casa può finire su una via che passa di sbieco. */
-var CELLA=8, grigliaVie={};
+var CELLA=8, grigliaVie={}, grigliaPrime={}, grigliaTarde={};      // tutte le vie; le prime (VIE_PRIME), per nascita e allargamento delle case; le tarde, per le esclusioni
 RM.STRADE.forEach(function(s,i){
-  var lw=((window.RM_TOPO||{}).stradeLarghe||[])[i]||.6;
+  var lw=((window.RM_TOPO||{}).stradeLarghe||[])[i]||.6, G2=i<VIE_PRIME?grigliaPrime:grigliaTarde;
   for(var k=0;k<s.length-1;k++){ var a=s[k], b=s[k+1], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5));
-    for(var j=0;j<n;j++){ var px=a[0]+(b[0]-a[0])*j/n, pz=a[1]+(b[1]-a[1])*j/n, c=Math.floor(px/CELLA)+','+Math.floor(pz/CELLA); (grigliaVie[c]||(grigliaVie[c]=[])).push(px,pz,lw); } }
+    for(var j=0;j<n;j++){ var px=a[0]+(b[0]-a[0])*j/n, pz=a[1]+(b[1]-a[1])*j/n, c=Math.floor(px/CELLA)+','+Math.floor(pz/CELLA); (grigliaVie[c]||(grigliaVie[c]=[])).push(px,pz,lw); (G2[c]||(G2[c]=[])).push(px,pz,lw); } }
 });
-function sullaVia(b){
-  var ca=Math.cos(b.ry), sa=Math.sin(b.ry), cx=Math.floor(b.x/CELLA), cz=Math.floor(b.z/CELLA), i, j, k, q, dx, dz;
-  for(i=-1;i<=1;i++) for(j=-1;j<=1;j++){ q=grigliaVie[(cx+i)+','+(cz+j)]; if(!q) continue;
+function sullaVia(b,G){      // G: quale griglia (di norma tutte le vie)
+  var ca=Math.cos(b.ry), sa=Math.sin(b.ry), cx=Math.floor(b.x/CELLA), cz=Math.floor(b.z/CELLA), i, j, k, q, dx, dz; G=G||grigliaVie;
+  for(i=-1;i<=1;i++) for(j=-1;j<=1;j++){ q=G[(cx+i)+','+(cz+j)]; if(!q) continue;
     for(k=0;k<q.length;k+=3){ dx=q[k]-b.x; dz=q[k+1]-b.z; if(Math.abs(dx*ca-dz*sa)<b.w/2+q[k+2]+.3 && Math.abs(dx*sa+dz*ca)<b.d/2+q[k+2]+.3) return true; } }
   return false;
 }
@@ -121,7 +130,7 @@ QUARTIERI.forEach(function(Q,k){
     var borgo=dentro?0:Math.exp(-((x+228)*(x+228)/(27*27)+(z+104)*(z+104)/(15*15)));               // il Borgo, fra San Pietro e il fiume: case che nasceranno dal V secolo, dentro quella che sarà la città leonina (a nord non oltre il Passetto)
     var reg=dentro?regioneDi(x,z):-1, F=reg<0?1:FITTEZZA[reg], sub=dentro?Math.exp(-(Math.pow((x-56)/30,2)+Math.pow((z+34)/15,2))):0;      // sub: quanto si è dentro la Suburra
     var dens=dentro ? Math.min(1,(.95-.28*RM.sfuma(150,290,centro))*(.55+.45*F)+.3*sub)*(reg===9?.55:1) : Math.max(.36*Math.exp(-bordo/24),.8*borgo);      // la regione e la Suburra: più case dove i cataloghi danno più insulae per ettaro; sul Palatino una casa su due di prima
-    var lib; if(bordo<3.5 || rnd()>dens || !(lib=libero(x,z,2.4)) || (lib>1&&borgo>.3)) continue;
+    var lib; if(bordo<3.5 || rnd()>dens || !(lib=libero(x,z,2.4,true)) || (lib>1&&borgo>.3)) continue;
     var e=1.9, y0=RM.h(x,z), y1=RM.h(x+e,z+e), y2=RM.h(x-e,z+e), y3=RM.h(x+e,z-e), y4=RM.h(x-e,z-e), yMin=Math.min(y0,y1,y2,y3,y4);
     if(Math.max(y0,y1,y2,y3,y4)-yMin>2.2) continue;        // rupi e scarpate restano nude
     var fitto=1-RM.sfuma(30,240,centro), fH=Math.max(0,Math.min(1,fitto+.7*(F-1))), alt=dentro ? Math.min(sub>.45?1.78:1.7,.85+1.25*fH*(.5+.5*rnd())+.3*rnd()) : .55+.5*rnd(), s=rnd();      // l'altezza: dalla vicinanza al centro (come prima) più o meno il peso della regione; i 60 piedi pieni solo nella Suburra
@@ -135,7 +144,7 @@ QUARTIERI.forEach(function(Q,k){
     var nuovo={x:x,z:z,y:yMin,ry:Q[2]+(rnd()-.5)*.05+giro,w:Math.min(5.3,(3.85+rnd()*.9)*lar*fa),d:Math.min(5.3,(3.85+rnd()*.9)*lar/fa),alt:alt,
       tipo:tp,              // 0 insula a falde, 1 insula a corte, 2 insula a padiglione, 3 domus, 4 casa bassa a falde, 5 casa bassa a padiglione
       k:tenuta(x,z,rnd)+(dentro?0:-.35), k1:tenutaSparsa(x,z,rnd)+(dentro?0:-.6), rudere:.16+.3*rnd(), sorte:rnd(), tono:rnd(), sfasa:rnd(), dentro:dentro, via:lib>1?lib:0, a0:-1, q0:0, e0:-1, alb:0, nasce:borgo>.3?450+Math.round(330*rnd()*(1.15-borgo)):0, seme:seme, reg:reg, sub:sub, gq:k, gi:i, gj:j};      // reg e sub servono anche al fumo (js/vita.js); gq, gi, gj: quartiere e punto della griglia (i vicoli, più sotto)
-    if(sullaVia(nuovo)){ nuovo.w=Math.max(3,nuovo.w*.78); nuovo.d=Math.max(3,nuovo.d*.78); if(sullaVia(nuovo)) continue; }      // sulla strada: l'isolato si stringe, e se non basta non c'è
+    if(sullaVia(nuovo,grigliaPrime)){ nuovo.w=Math.max(3,nuovo.w*.78); nuovo.d=Math.max(3,nuovo.d*.78); if(sullaVia(nuovo,grigliaPrime)) continue; }      // sulla strada: l'isolato si stringe, e se non basta non c'è (solo le vie prime: si veda VIE_PRIME)
     isolati.push(nuovo);
   }
 });
@@ -148,7 +157,7 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
    L'allargamento si ferma prima di una via (sullaVia), del fiume, delle mura, di una zona di monumento o di horti, di un'arcata d'acquedotto, di una scarpata e della casa
    vicina di un altro quartiere (la griglia di ogni quartiere è girata a modo suo); se non c'è posto la casa resta com'era. Quanto si allarga è uno schema del modello. */
 (function(){
-  var M=12, celle={}, ZN=RM.zone.map(function(q){ return [q,(q.a?Math.hypot(q.a,q.b):0)+q.r+(q.t||0)]; });
+  var M=12, celle={}, ZN=RM.zone.filter(function(q){ return !q.tardi; }).map(function(q){ return [q,(q.a?Math.hypot(q.a,q.b):0)+q.r+(q.t||0)]; });      // le zone tarde no (si veda VIE_PRIME)
   function chiave(i,j){ return i+','+j; }
   isolati.forEach(function(b){ b.w0=b.w; b.d0=b.d; b.vuoto=1; var c=chiave(Math.floor(b.x/M),Math.floor(b.z/M)); (celle[c]||(celle[c]=[])).push(b); });
   function proietta(b,w,d,X,Z){ var ca=Math.cos(b.ry), sa=Math.sin(b.ry); return Math.abs(X*ca-Z*sa)*w/2+Math.abs(X*sa+Z*ca)*d/2; }
@@ -175,7 +184,7 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
     for(i=-1;i<=1;i++) for(j=-1;j<=1;j++) (celle[chiave(ci+i,cj+j)]||[]).forEach(function(o){ if(o!==b) vicini.push(o); });
     var ca=Math.cos(b.ry), sa=Math.sin(b.ry), T=[[1,1],[.7,.7],[1,0],[0,1],[.45,.45],[.7,0],[0,.7],[.2,.2],[.45,0],[0,.45]], t, w, d, ok;      // prima nei due versi, poi in uno solo (la casa resta col centro dov'era: verso la via si ferma, verso il vicolo cresce)
     for(t=0;t<T.length;t++){ w=b.w0+(w1-b.w0)*T[t][0]; d=b.d0+(d1-b.d0)*T[t][1];
-      if(sullaVia({x:b.x,z:b.z,ry:b.ry,w:w,d:d})) continue;
+      if(sullaVia({x:b.x,z:b.z,ry:b.ry,w:w,d:d},grigliaPrime)) continue;
       ok=vicini.every(function(o){ return !tocca(b,w,d,o,.25); }); if(!ok) continue;
       var hMin=b.y, hMax=-1e9, e;
       for(e=0;e<8;e++){ var lx=[1,1,-1,-1,1,-1,0,0][e]*w/2, lz=[1,-1,-1,1,0,0,1,-1][e]*d/2, px=b.x+lx*ca+lz*sa, pz=b.z-lx*sa+lz*ca;
@@ -193,6 +202,32 @@ isolati.forEach(function(b){ if(b.nasce){ b.k=9; b.k1=9; b.alt=.6+.5*b.tono; b.t
     if(b.dentro && !b.nasce && (b.tipo===0||b.tipo===2) && b.sub<.45 && b.w>3.8 && b.d>3.8 && RM.grana(Math.round(b.x*2.1)-71,Math.round(b.z*3.3)+157)<.33) b.fm=6;
     if(b.tipo===3 && b.w>4.6 && b.d>4.4) b.fm=7; });
 })();
+/* i ranghi d'abbandono (spostati qui il 5 dicembre 2026 da dopo i portici: dipendono solo da k e k1, scritti alla nascita della casa), prima delle esclusioni tardive */
+isolati.slice().sort(function(a,b){ return a.k-b.k; }).forEach(function(o,i,tutti){ o.p2=i/(tutti.length-1); });     // rango dall'VIII secolo: nuclei sul Tevere e isole attorno alle chiese
+isolati.slice().sort(function(a,b){ return a.k1-b.k1; }).forEach(function(o,i,tutti){ o.p1=i/(tutti.length-1); });   // rango fino al VII secolo: abitato sparso
+/* le esclusioni tardive (si veda VIE_PRIME): i lotti che toccano una zona tarda o una via aggiunta dopo la 42. La casa prova la misura che aveva prima dell'allargamento
+   (b.w0, b.d0), poi quella stretta della nascita (0,78), e se tocca ancora si toglie; i lotti tolti restano in TOLTI per il conto dei lotti abitati (quanteVilla) */
+var TOLTI=[]; RM.isolatiTolti=TOLTI;
+(function(){
+  var ZT=RM.zone.filter(function(q){ return q.tardi; }), tarde=RM.STRADE.length>VIE_PRIME;
+  if(!ZT.length && !tarde) return;
+  function tocca(b,w,d){ var ca=Math.cos(b.ry), sa=Math.sin(b.ry), u, v, i, q, px, pz;
+    if(tarde && sullaVia({x:b.x,z:b.z,ry:b.ry,w:w,d:d},grigliaTarde)) return true;
+    for(u=-1;u<=1;u++) for(v=-1;v<=1;v++){ px=b.x+u*w/2*ca+v*d/2*sa; pz=b.z-u*w/2*sa+v*d/2*ca;
+      for(i=0;i<ZT.length;i++){ q=ZT[i]; if(RM.dZona(q,px,pz)<q.r+(q.a?q.t||0:0)+.4) return true; } }
+    return false; }
+  function vicinaTarda(b){ if(!tarde) return false; for(var i=VIE_PRIME;i<RM.STRADE.length;i++) if(RM.distLinea(b.x,b.z,RM.STRADE[i],false)<2.5) return true; return false; }
+  var resta=[];
+  isolati.forEach(function(b){
+    if(!tocca(b,b.w,b.d)){ resta.push(b); return; }
+    var prove=[[b.w0,b.d0],[Math.max(3,b.w0*.78),Math.max(3,b.d0*.78)]], k;
+    if(!b.nasce && !vicinaTarda(b)) for(k=0;k<prove.length;k++){ if(prove[k][0]>=b.w || tocca(b,prove[k][0],prove[k][1])) continue;
+      b.w=prove[k][0]; b.d=prove[k][1]; b.vuoto=1; b.ridottaTarda=true;      // stretta: forma e spazio per le macerie come una casa non allargata
+      if(b.fm===6 && !(b.w>3.8 && b.d>3.8)) b.fm=b.tipo; if(b.fm===7 && !(b.w>4.6 && b.d>4.4)) b.fm=b.tipo;
+      var L=[1.27,1.15,1.06], s; b.lib=1; for(s=0;s<L.length;s++){ if(!sullaVia({x:b.x,z:b.z,ry:b.ry,w:b.w*L[s],d:b.d*L[s]})){ b.lib=L[s]; break; } } b.lib=Math.max(1,Math.min(b.lib,1+b.vuoto/Math.max(b.w,b.d)));
+      resta.push(b); return; }
+    b.tolto=true; TOLTI.push(b); });
+  isolati=resta; })();
 /* Le case sui pendii (4 dicembre 2026; l'utente, con la cattura di un'insula del Quirinale sepolta fino al tetto: «le case che per metà finiscono sotto il terreno»; fonti e
    immagini in coda a src/testi/vita-roma-fonti.md, «Le case sui pendii»). Prima la casa stava alla quota più bassa del lotto (RM.h) e il pendio, col rilievo accentuato 1,8 volte,
    le saliva addosso dal lato a monte: in 2.076 case su 2.407 più di un metro, in 99 oltre dieci. Ora la soglia sta sul lato a monte: la quota più alta del suolo disegnato sul
@@ -234,15 +269,14 @@ isolati.forEach(function(b){
     var aP=b.ry+best*Math.PI/2, eP=(best%2?b.w:b.d)/2, hq=RM.hSuolo||RM.h, L2=(best%2?b.d:b.w)*.4, cx2=b.x+Math.sin(aP)*eP, cz2=b.z+Math.cos(aP)*eP, y2=-1e9;      // la quota: il terreno più alto sotto il portico (b.y è il più basso sotto la casa: in pendenza il portico finiva sotto terra)
     [-1,0,1].forEach(function(s){ [0,b.por[1]].forEach(function(o){ y2=Math.max(y2,hq(cx2+Math.cos(aP)*L2*s+Math.sin(aP)*o,cz2-Math.sin(aP)*L2*s+Math.cos(aP)*o)); }); }); b.porY=y2; }
 });
-isolati.slice().sort(function(a,b){ return a.k-b.k; }).forEach(function(o,i,tutti){ o.p2=i/(tutti.length-1); });     // rango dall'VIII secolo: nuclei sul Tevere e isole attorno alle chiese
-isolati.slice().sort(function(a,b){ return a.k1-b.k1; }).forEach(function(o,i,tutti){ o.p1=i/(tutti.length-1); });   // rango fino al VII secolo: abitato sparso
+/* (i ranghi p1 e p2 si calcolano più sopra, prima delle esclusioni tardive) */
 /* fra il 640 e il 790 si passa da un ordine all'altro: la gente si raccoglie nel Campo Marzio e attorno alle chiese, e lì si torna a costruire */
 function rango(b,anno){ return b.p1+(b.p2-b.p1)*RM.sfuma(640,790,anno); }
 var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
 /* anno in cui ciascun isolato viene lasciato, e che cosa ne resta alla fine */
 (function(){
   var soglie=[], y; for(y=200;y<=852;y++) soglie.push(1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,y)));
-  isolati.forEach(function(b){
+  isolati.concat(TOLTI).forEach(function(b){      // anche i lotti tolti (5 dicembre 2026): servono al conto dei lotti abitati (quanteVilla)
     b.lasciato=9999; for(var k=0;k<soglie.length;k++) if(rango(b,200+k)<soglie[k]){ b.lasciato=200+k; break; }
     /* Rovine diverse per quartiere (27 novembre 2026; l'utente: «Anche le rovine ovviamente dipendono dalla densità precedente. Mi aspetto rovine "diverse" nella Suburra e nelle
        zone ricche»). b.fit: quanto la casa era un'insula alta in un quartiere fitto (Suburra, regioni dal peso alto, case oltre i 12 m). Dove le insulae erano fitte e alte restano
@@ -275,7 +309,7 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
   var CAVE=[]; (RM.MONUMENTI||[]).forEach(function(m){ var st=(D.MONUMENTI||{})[m.id]||[]; st.forEach(function(q){ if(q[1]==='cava' && m.x!=null) CAVE.push([m.x,m.z,(m.raggio||6)+22,q[0]]); }); });
   isolati.forEach(function(b){ CAVE.forEach(function(c){ if(Math.hypot(b.x-c[0],b.z-c[1])<c[2]) b.cava=Math.min(b.cava||9999,c[3]); }); });
   /* incendi dei sacchi: attorno a ogni fuoco una parte degli isolati brucia e resta un guscio annerito per qualche decennio */
-  (D.EVENTI||[]).forEach(function(ev){ if(!ev.bruciati) return; ev.fuochi.forEach(function(f){ isolati.forEach(function(b){
+  (D.EVENTI||[]).forEach(function(ev){ if(!ev.bruciati) return; ev.fuochi.forEach(function(f){ isolati.concat(TOLTI).forEach(function(b){
     var dd=Math.hypot(b.x-f[0],b.z-f[1])/(ev.bruciati*f[2]);
     if(dd<1 && b.fuoco==null && b.tono<1.05-dd){ b.fuoco=ev.da; b.fuocoFine=ev.da+(ev.ricostruzione?ev.ricostruzione*(.6+.8*b.sfasa):18+30*b.sfasa); }   // il Borgo dell'847 viene rifatto in pochi anni
   }); }); });
@@ -1150,7 +1184,7 @@ var VIL=[pacco(geoSolarata(true),[matMed,matScandole,matBuio],Math.max(1,VIL_N))
 var vilRec=pacco(geoRecinto,[matMed],Math.max(1,VIL_N)); vilRec.maglia.castShadow=false; RM.caseNuclei=VIL;      // per le prove
 var viviAnno={};      // lotti abitati per anno intero, contati una volta sola
 function quanteVilla(anno){ var y=Math.round(anno); if(y<650) return 0;
-  if(viviAnno[y]==null) viviAnno[y]=Math.max(1,RM.caseIn(y,function(){ return true; }).abitate);
+  if(viviAnno[y]==null) viviAnno[y]=Math.max(1,RM.caseIn(y,function(){ return true; },TOLTI.length?isolati.concat(TOLTI):null).abitate);      // con i lotti tolti dalle esclusioni tardive: i nuclei lontani non cambiano (5 dicembre 2026)
   return D.interp(D.CURVE.popolazione.punti,anno)/viviAnno[y]/NUCLEO_PERSONE; }
 RM.quanteVilla=quanteVilla;      // per la gente dei nuclei (js/vita.js, 4 dicembre 2026): quante case del nucleo sono accese in un anno, come in statoCasa
 function scriviVilla(b,k,anno,quante){ var V=b.villa, j, o, sl, t;      // accende le prime «quante» case del nucleo, alte quanto k
@@ -1553,7 +1587,7 @@ function statoCasa(b,ctx){ var anno=ctx.anno;
   S.a=a; S.arso=arso; S.da0=da0; S.dm=dm; S.eta=eta; S.med=med; S.rip=rip; S.qV=qV;
   FC[0]=a; FC[1]=arso; FC[2]=dm; FC[3]=Math.min(eta,ETAX); FC[4]=med; FC[5]=rip; FC[6]=qV; FC[7]=a>.01?ctx.bassa:-1;      // oltre i 451 anni ogni sfumatura dell'età è finita (la più lunga, altezzaRovina, a 450)
   FC[8]=b.cava&&anno>b.cava?RM.sfuma(b.cava,b.cava+120,anno):0;
-  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0);
+  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0)+(b.bal&&anno>=368?16:0);      // 16: i balconi tolti dal 368 (5 dicembre 2026: senza questo segno una casa abitata prima e dopo il 368 teneva il balcone dell'anno scritto per primo)
   FC[10]=b.medRotta?Math.min(Math.max(0,anno-da0),ETAX):0; }
 function firmaUguale(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) if(FW[o+k]!==FC[k]) return false; return true; }
 function firmaScritta(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) FW[o+k]=FC[k]; }
@@ -1695,9 +1729,9 @@ RM.moduli.push(function(anno){
 /* Per lo strumento «Regioni e quartieri» (26 novembre 2026): quante case ci sono in una zona in un dato anno. dentro(x, z) dice se un punto è nella zona.
    abitate; abbandonate ma ancora in piedi (stadi 1 e 2); rovine; e fra abitate e abbandonate in piedi quante domus e quante insulae (le case basse, tipi 4 e 5, in nessuna delle due).
    Non conta le case non ancora nate (il Borgo) né quelle demolite per un monumento. Rifà i conti di aggiorna() senza toccare nulla; costa solo quando la si chiama. */
-RM.caseIn=function(anno,dentro){
+RM.caseIn=function(anno,dentro,lista){      // lista: di norma le case della città (quanteVilla ci aggiunge i lotti tolti)
   var soglia=1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,anno)), r={abitate:0,abbandonate:0,rovine:0,domus:0,insulae:0,altomedievali:0,adueepiani:0};
-  isolati.forEach(function(b){ if(!dentro(b.x,b.z)) return;
+  (lista||isolati).forEach(function(b){ if(!dentro(b.x,b.z)) return;
     var a=RM.sfuma(-.02,.02,rango(b,anno)-soglia), arso=0, da0=b.lasciato+b.sfasa*12;
     if(b.fuoco!=null && anno>b.fuoco-.4){ if(anno<b.fuocoFine){ arso=RM.sfuma(b.fuoco-.4,b.fuoco,anno)*(1-RM.sfuma(b.fuocoFine-Math.min(5,(b.fuocoFine-b.fuoco)*.5),b.fuocoFine,anno)); a*=1-arso; } if(b.fuoco<da0) da0=b.fuoco; }
     var dm=b.via?RM.sfuma(b.via-3*b.sfasa-1,b.via-3*b.sfasa,anno):0; if(dm>.5) return; if(dm>0) a*=1-dm;

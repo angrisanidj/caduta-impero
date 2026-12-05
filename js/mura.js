@@ -286,7 +286,33 @@ var mura=(function(){
   /* torri (giro 3): Richmond (p. 10) «rectangular towers project for eleven feet at an average interval of one hundred feet», 381 in tutto secondo l'elenco di Einsiedeln
      (p. 45: «The number of towers appears to be approximately right»); il modello aveva una torre per passo, 474 sul muro di terra. Qui un passo su cinque, scelto dal posto
      (RM.grana), resta senza torre: 381 circa. Quali sono, la fonte non lo dice: scelta detta nella scheda delle mura. Il passo resta, col suo numero (danni e restauri). */
-  passi.forEach(function(p,j){ if(RM.distFiume(p.x,p.z)>=8.5&&!p.senzaTorre&&RM.grana(j,61)<.197) p.senzaTorre=p.radaTorre=true; });      // 8,5: la stessa soglia di p.fiume, più sotto
+  /* 5 dicembre 2026 (giro 3 bis): l'elenco di Einsiedeln dà le torri di ogni tratto da porta a porta (Richmond 1930, appendice I, sui facsimili di Hülsen): qui ogni tratto
+     di terra tiene quel numero, a passo regolare fra i passi che possono avere una torre; i passi in più restano senza. Asinaria-Metronia manca nel testo letto (riga
+     perduta nella scansione): 15 è ciò che resta del totale di 383 dell'elenco (Richmond, p. 45: una differenza di due fra le voci e il totale). I tratti sul Tevere
+     (porta San Pietro-Flaminia 16, Tevere-Portuense 4, Tevere-San Pietro 9 e le 6 del mausoleo di Adriano) restano come prima: il muro di riva è senza torri, come in
+     Procopio (si veda p.fiume). Se un tratto ha meno passi possibili del numero dell'elenco, li tiene tutti. */
+  (function(){ var TRATTI=[['portaflaminia','portapinciana',29],['portapinciana','portasalaria',22],['portasalaria','portanomentana',10],['portanomentana','portatiburtina',57],['portatiburtina','portaprenestina',19],['portaprenestina','portaasinaria',26],['portaasinaria','portametronia',15],['portametronia','portalatina',20],['portalatina','portaappia',12],['portaappia','portaostiense',48],['portaostiense',null,35,'portaappia'],['portaportuense','portaaurelia',28],['portaaurelia',null,27,'portaportuense'],[null,'portaportuense',4,'portaaurelia']];      // il quarto valore: la porta vicina dall'altra parte, per sapere verso dove sta il Tevere
+    var n=passi.length, PP=RM.portePosti||[]; function idx(id){ var g=PP.filter(function(o){ return o.id===id; })[0], b=-1, bd=1e9; if(!g) return -1; passi.forEach(function(p,j){ var q=Math.hypot(p.x-g.x,p.z-g.z); if(q<bd){ bd=q; b=j; } }); return b; }
+    function puo(j){ var p=passi[j%n]; return RM.distFiume(p.x,p.z)>=8.5&&!p.senzaTorre; }      // 8,5: la stessa soglia di p.fiume, più sotto
+    RM.torriTratti=[];
+    TRATTI.forEach(function(t){ var a=t[0]?idx(t[0]):-1, b=t[1]?idx(t[1]):-1, verso=1, i, lista=[];
+      if(a<0&&b<0) return;
+      if(a<0||b<0){ var s=a>=0?a:b, v=idx(t[3]), dir=((v-s+n)%n)<n/2?-1:1; for(i=1;i<n;i++){ var j=(s+dir*i+n*2)%n; if(RM.distFiume(passi[j].x,passi[j].z)<8.5) break; lista.push(j); } }      // dalla porta fino al Tevere
+      else { var aa=a, bb=b; if(((bb-aa+n)%n)>n/2){ var tt=aa; aa=bb; bb=tt; } for(i=1;i<((bb-aa+n)%n);i++) lista.push((aa+i)%n); }
+      var ok=lista.filter(puo), keep={}; if(ok.length>t[2]) for(i=0;i<t[2];i++) keep[ok[Math.floor((i+.5)*ok.length/t[2])]]=1; else ok.forEach(function(j){ keep[j]=1; });
+      ok.forEach(function(j){ if(!keep[j]) passi[j].senzaTorre=passi[j].radaTorre=true; });
+      RM.torriTratti.push((t[0]||'Tevere')+'-'+(t[1]||'Tevere')+': elenco '+t[2]+', passi '+lista.length+', possibili '+ok.length+', torri '+Math.min(ok.length,t[2])); }); })();
+  /* i contrafforti del 442 (Richmond 1930, p. 88): dopo il terremoto del 442 «the buttresses east of that Gate [porta Appia], where the tower at the angle of Aqua Antoniniana
+     was made into an exceptionally large angle-ballistarium; the buttressing system east of Porta Latina ... the important angle there; and the buttressing of two towers,
+     situated at the tips of a weak re-entrant, east and west of Porta Metrobia». Qui, per ognuno, la torre del passo che gira di più a quel lato della porta, entro 8 passi
+     (6 a porta Metronia): la torre si fa più larga e più sporgente e più chiara (le fasce di travertino). Quale torre sia, la fonte la dà per numero (J 2, J 33…), che nel
+     modello non c'è: scelta detta nella scheda delle mura. */
+  (function(){ var n=passi.length, PP=RM.portePosti||[];
+    function idx(id){ var g=PP.filter(function(o){ return o.id===id; })[0], b=-1, bd=1e9; if(!g) return -1; passi.forEach(function(p,j){ var q=Math.hypot(p.x-g.x,p.z-g.z); if(q<bd){ bd=q; b=j; } }); return b; }
+    function giro(j){ var a=passi[(j+n)%n].ang-passi[(j-1+n)%n].ang; while(a>Math.PI) a-=2*Math.PI; while(a<-Math.PI) a+=2*Math.PI; return Math.abs(a); }
+    function angolo(id,verso,k1){ var g=idx(id), v0=idx(verso), b=-1, bv=-1, k; if(g<0||v0<0) return -1; var dir=((v0-g+n)%n)<n/2?1:-1;      // verso: la porta vicina da quel lato (a est)
+      for(k=2;k<=k1;k++){ var j=(g+dir*k+n)%n, p=passi[j]; if(p.senzaTorre||RM.distFiume(p.x,p.z)<8.5||Math.hypot(p.x-passi[g].x,p.z-passi[g].z)<5) continue; var v=giro(j); if(v>bv){ bv=v; b=j; } } if(b>=0) passi[b].contrafforte=true; return b; }      // da k=2: non la torre accanto alla porta
+    RM.contrafforti442=[angolo('portaappia','portalatina',8),angolo('portalatina','portametronia',8),angolo('portametronia','portaasinaria',6),angolo('portametronia','portalatina',6)]; })();
   /* settori senza galleria: «between the Porta Chiusa and Porta Tiburtina, between Porta Tiburtina and S. Croce in Gerusalemme, and between the Bastione di Sangallo and
      Porta Ostiensis East» (Richmond p. 63): lì il rialzo è pieno. Capi presi sui passi più vicini a porta Chiusa (circa, a sud dei Castra), porta Tiburtina, Santa Croce
      (accanto al Castrense), Bastione del Sangallo (fra porta Ardeatina e porta Appia, ad occhio sulla pianta) e porta Ostiense: punti scelti, detto nella scheda */
@@ -320,6 +346,7 @@ var mura=(function(){
   RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:tratti,id:'mura'},{maglia:torri,id:'mura'},{maglia:merli,id:'mura'},{maglia:galleria,id:'mura'},{maglia:toppe,id:'mura'}]);
   posti.forEach(function(o){ o.fasi.forEach(function(f){ RM.cliccabili.push({maglia:f.m,id:o.id||'mura'}); }); });      // ogni porta apre la sua scheda
   /* colore per istanza: le maglie condividono il materiale, quindi tutte lo devono avere (come negli acquedotti) */
+  var CHIARA=new THREE.Color(), TRAV_TINTA=new THREE.Color(1.15,1.12,1.05);      // le torri rinforzate nel 442 (contrafforti, più sopra)
   var BIANCO=new THREE.Color(1,1,1), RICUPERO=new THREE.Color(.7,.6,.56),      /* terzo giro (27 novembre 2026): più scuro e grigio (prima 0,9, 0,72, 0,62), perché resti distinto dal mattone più rosso della cinta (MATTONI qui sotto) */      /* mattone di recupero: mattoni vecchi tolti dalle rovine, più scuri e spenti del mattone nuovo; la patina del tratto riparte comunque da zero (secondo giro, 27 novembre 2026: prima 1,03, 0,86, 0,76, e al sole i lati nord ed est dei Castra sembravano quasi bianchi). Tinta scelta, non misurata */ PIETRA=new THREE.Color(.95,1.04,1.22), tinta=new THREE.Color();
   /* Il mattone della cinta (27 novembre 2026, terzo giro della patina; scelta della sessione, da confermare dall'utente). Platner e Ashby, Muri Aureliani: «They are built of concrete
      faced with brick», e «The material used for the walls was largely older brick»: una cortina di laterizi in buona parte di recupero, quindi di cotture e tinte diverse. Prima la
@@ -456,10 +483,11 @@ var mura=(function(){
       if(mSu) sopra(merli,j,p.len/Math.cos(p.pend)+.05,sy,1); else zero(merli,j);
       if(galH>.02) sopra(galleria,j,(p.len/Math.cos(p.pend))/3,HA*c*giu,galH/gH); else zero(galleria,j);
       if(toppa&&anno<553){ paliSu=true; d.rotation.set(0,p.ang,p.pend,'YZX'); d.scale.set(p.len/Math.cos(p.pend),1,1); d.updateMatrix(); pali.setMatrixAt(j,d.matrix); } else zero(pali,j);      // i pali di Belisario: quando li si tolse non è scritto, qui con la fine della guerra
-      d.position.set(p.x-Math.cos(p.ang)*p.len/2,p.yt,p.z+Math.sin(p.ang)*p.len/2); d.rotation.set(0,p.ang,0,'YZX'); d.scale.set(1,torreGiu?hT*.12:syT,1); d.updateMatrix(); torri.setMatrixAt(j,d.matrix);      // una torre a ogni passo; a terra resta il moncone
+      var cf=(p.contrafforte&&anno>=442.5&&!torreGiu)?1.45:1;      // 5 dicembre 2026: le torri rinforzate dopo il terremoto del 442 (Richmond p. 88), più larghe e più sporgenti
+      d.position.set(p.x-Math.cos(p.ang)*p.len/2,p.yt,p.z+Math.sin(p.ang)*p.len/2); d.rotation.set(0,p.ang,0,'YZX'); d.scale.set(cf,torreGiu?hT*.12:syT,cf); d.updateMatrix(); torri.setMatrixAt(j,d.matrix);      // una torre a ogni passo; a terra resta il moncone
       d.rotation.order='XYZ';
       tinta.copy(anno>=p.rifatto?RICUPERO:p.mattone); if(breccia>0&&!toppa) tinta.multiplyScalar(1-.28*breccia);      // la faccia squarciata da Totila: il nucleo di calcestruzzo, più scuro del paramento (schema)
-      tratti.setColorAt(j,tinta); torri.setColorAt(j,tinta); merli.setColorAt(j,tinta); galleria.setColorAt(j,tinta); toppe.setColorAt(j,BIANCO); p.st.tinta=tinta.clone();
+      tratti.setColorAt(j,tinta); torri.setColorAt(j,cf>1?CHIARA.copy(tinta).lerp(TRAV_TINTA,.35):tinta); merli.setColorAt(j,tinta); galleria.setColorAt(j,tinta); toppe.setColorAt(j,BIANCO); p.st.tinta=tinta.clone();      // le torri del 442: le fasce di travertino, rese come una tinta più chiara (schema)
       var rf=TEOD.indexOf(j)>=0&&anno>=493.5?493.5:0; p.ev.forEach(function(e){ if(e.a>530&&e.a<9999&&e.tipo!=='totila'&&anno>=e.a&&e.a>rf) rf=e.a; }); patI.array[j]=rf?pAn-PA(rf):pAn;      // patina: dall'ultimo restauro (Teodorico dove stanno i suoi bolli, Belisario nel 536, i papi); la fine della breccia di Totila non è un restauro: il rattoppo è di pietre vecchie
       var suPonteggio=rialzoP||(c>.1&&c<1)||(teod&&TEOD.indexOf(j)>=0)||lavori;
       if(lavori||rialzoP) cantPapi=true;
@@ -1001,10 +1029,30 @@ function rampe(B,q,rot,mezzo,yTop,larga,colore,suolo){
 var modTombe=(function(){
   var mat=RM.matPietraAcque; if(!mat) return function(){};
   RM.QUALITA.tombe=[0,1,1,1,0];
-  function geo(ricca){ var B=new RM.Costruttore();
-    if(ricca) B.scatola(1,.16,1,0,0,0,P.travertino).scatola(.84,.62,.84,0,.16,0,P.travertino).scatola(.92,.07,.92,0,.78,0,P.travertino).falde(.92,.17,.92,0,.85,0,P.travertino,0,P.travertino);
-    else B.scatola(.9,.85,.9,0,0,0,P.travertino).falde(.92,.17,.92,0,.85,0,P.travertino,0,P.travertino);
-    return B.geometria(); }
+  /* Le cinque specie (5 dicembre 2026, giro 3 bis), guardate su sei fotografie di Wikimedia Commons dell'Appia Antica (sepolcro di Ilario Fusco, sepolcro di Priscilla, il «monumento
+     dorico» due volte, il sepolcro di Annia Regilla, la tomba di Cecilia Metella): altare di pietra grigia col fregio e i due pulvini in cima, senza tetto; edicola di mattone col
+     timpano; tomba a torre a due piani con la punta a piramide; tamburo rotondo su un dado quadrato; recinto di muri bassi. Ogni specie in misura 1 x 1 x 1, base a quota 0: la
+     tomba la scala con w, h, d. Le tombe stanno in una maglia sola (un disegno, nessun programma nuovo): le specie, i posti, le tinte e lo spoglio sono scritti nei vertici. */
+  var GRIGIO=RM.col(0xbdb6a6);
+  var FORME=[
+    function(B,r){ if(!r){ B.scatola(.9,1,.9,0,0,0,GRIGIO); return; } B.scatola(.86,.8,.86,0,0,0,GRIGIO).scatola(.94,.1,.94,0,.8,0,GRIGIO); [-1,1].forEach(function(q){ B.scatola(.18,.1,.84,q*.33,.9,0,GRIGIO); }); },      // altare, come il «monumento dorico»: dado, cornice, pulvini
+    function(B,r){ if(!r){ B.scatola(.9,.8,.9,0,0,0,P.mattone).falde(.92,.2,.92,0,.8,0,P.coppi,0,P.mattone); return; } B.scatola(1,.12,1,0,0,0,P.travertino).scatola(.86,.62,.86,0,.12,0,P.mattone).scatola(.94,.06,.94,0,.74,0,P.travertino).falde(.94,.2,.94,0,.8,0,P.coppi,0,P.mattone); },      // edicola di mattone col timpano (Annia Regilla, Ilario Fusco)
+    function(B,r){ if(!r){ B.scatola(.9,.55,.9,0,0,0,P.travertino).scatola(.7,.45,.7,0,.55,0,P.travertino); return; } B.scatola(1,.1,1,0,0,0,P.travertino).scatola(.9,.45,.9,0,.1,0,P.travertino).scatola(.96,.05,.96,0,.55,0,P.travertino).scatola(.7,.3,.7,0,.6,0,P.travertino).cono(.495,.1,0,.9,0,P.travertino,4); },      // tomba a torre
+    function(B,r){ B.scatola(1,.35,1,0,0,0,P.travertino).cilindro(.42,r?.5:.65,0,.35,0,P.travertino,null,r?8:6); if(r) B.cono(.42,.15,0,.85,0,P.tufo,8); },      // tamburo su un dado (Priscilla, Cecilia Metella)
+    function(B){ B.scatola(1,1,.07,0,0,.465,P.tufo).scatola(1,1,.07,0,0,-.465,P.tufo).scatola(.07,1,.86,.465,0,0,P.tufo).scatola(.07,1,.86,-.465,0,0,P.tufo); }      // recinto
+  ];
+  var KIT={};
+  function kit(ricca){ if(KIT[ricca]) return KIT[ricca]; var K=[]; FORME.forEach(function(f){ var B=new RM.Costruttore(); f(B,ricca); K.push({p:B.pos.slice(),n:B.nor.slice(),c:B.col.slice(),t:B.tip.slice()}); }); return KIT[ricca]=K; }
+  function costruisci(ricca,k){ var K=kit(ricca), sp=.45*RM.sfuma(550,800,k), nv=0, j=0; lista.forEach(function(o){ nv+=K[o.ti].p.length/3; });
+    var P3=new Float32Array(nv*3), N3=new Float32Array(nv*3), C3=new Float32Array(nv*3), T1=new Float32Array(nv), c=new THREE.Color();
+    lista.forEach(function(o){ var q=K[o.ti], giu=k>=550&&o.sp<sp, sy=o.h*(giu?.5:1), ca=Math.cos(o.ry), sa=Math.sin(o.ry);
+      c.copy(TINTE[o.t<.5?0:o.t<.8?1:2]); if(giu) c.multiply(SPOGLIA);
+      for(var i=0;i<q.p.length;i+=3,j++){ var x=q.p[i]*o.w, y=q.p[i+1]*sy, z=q.p[i+2]*o.d, nx=q.n[i]/o.w, ny=q.n[i+1]/sy, nz=q.n[i+2]/o.d, L=Math.hypot(nx,ny,nz)||1;
+        P3[j*3]=o.x+x*ca+z*sa; P3[j*3+1]=o.y+y; P3[j*3+2]=o.z-x*sa+z*ca;
+        N3[j*3]=(nx*ca+nz*sa)/L; N3[j*3+1]=ny/L; N3[j*3+2]=(-nx*sa+nz*ca)/L;
+        C3[j*3]=q.c[i]*c.r; C3[j*3+1]=q.c[i+1]*c.g; C3[j*3+2]=q.c[i+2]*c.b; T1[j]=q.t[i/3]; } });
+    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P3,3)); g.setAttribute('normal',new THREE.BufferAttribute(N3,3)); g.setAttribute('color',new THREE.BufferAttribute(C3,3)); g.setAttribute('tipo',new THREE.BufferAttribute(T1,1));
+    g.computeBoundingSphere(); return g; }
   /* le vie: indice in RM_TOPO.strade, il tratto [da, a] in unità lungo la via misurate dalla porta (negativo = dentro), e dentro le mura il punto da cui comincia */
   var VIE=[{s:1, porta:'portaappia', fuori:130, dentro:[118.1,174.7]}, {s:9, porta:'portalatina', fuori:110, dentro:[118.1,174.7]}, {s:0, porta:'portaflaminia', fuori:60}, {s:12, porta:'portasalaria', fuori:70}];
   var lista=null, m=null, ultimo=null, TINTE=[new THREE.Color(1,1,1), RM.col(0xf2cdb6), RM.col(0xdad6c4)], SPOGLIA=RM.col(0xb9ab98);
@@ -1044,18 +1092,15 @@ var modTombe=(function(){
             var ry=Math.atan2(ux,uz), ca=Math.cos(ry), sa=Math.sin(ry), mn=1e9, mx=-1e9;
             [[-1,-1],[1,-1],[-1,1],[1,1],[0,0]].forEach(function(q){ var lx=q[0]*w/2, lz=q[1]*d/2, y=hq(x+lx*ca+lz*sa,z-lx*sa+lz*ca); mn=Math.min(mn,y); mx=Math.max(mx,y); });
             if(mx-mn>.3) return;      // non sui pendii forti
-            lista.push({x:x,z:z,y:mn-.03,ry:ry,w:w,d:d,h:h+(mx-mn),r:r,t:RM.grana(key,407),sp:RM.grana(key,408)}); }); }); }); });
-    m=istanze(geo(RM.QUALITA.tombe[RM.q]),mat,Math.max(1,lista.length)); m.count=lista.length; m.userData.tombe=true;
-    if(RM.qualita && RM.qualita.quando) RM.qualita.quando(function(gq){ var nuova=geo(RM.QUALITA.tombe[gq]); m.geometry.dispose(); m.geometry=nuova; });
+            var ti=sp<.35?0:sp<.52?1:sp<.68?3:sp<.86?2:4;      // altare, edicola, tamburo, torre, recinto (le misure restano quelle del 4 dicembre: posti e numero delle tombe non cambiano)
+            lista.push({x:x,z:z,y:mn-.03,ry:ry,w:w,d:d,h:h+(mx-mn),r:r,t:RM.grana(key,407),sp:RM.grana(key,408),ti:ti}); }); }); }); });
+    m=istanze(costruisci(RM.QUALITA.tombe[RM.q],0),mat,1); m.count=1; m.setMatrixAt(0,new THREE.Matrix4()); m.setColorAt(0,new THREE.Color(1,1,1)); m.userData.tombe=true; ultimo=0;      // una sola istanza: la maglia intera
+    if(RM.qualita && RM.qualita.quando) RM.qualita.quando(function(gq){ var nuova=costruisci(RM.QUALITA.tombe[gq],ultimo||0); m.geometry.dispose(); m.geometry=nuova; });
     RM.tombeLungoLeVie=lista; }
   return function(anno){
     if(!lista) prepara();
-    var k=Math.floor(anno<550?0:Math.min(anno,800)); if(k===ultimo) return; ultimo=k;
-    var sp=.45*RM.sfuma(550,800,anno), c=new THREE.Color();
-    lista.forEach(function(o,i){ var giu=o.sp<sp;
-      d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0); d.scale.set(o.w,o.h*(giu?.5:1),o.d); d.updateMatrix(); m.setMatrixAt(i,d.matrix);
-      c.copy(TINTE[o.t<.5?0:o.t<.8?1:2]); if(giu) c.multiply(SPOGLIA); m.setColorAt(i,c); });
-    m.instanceMatrix.needsUpdate=true; if(m.instanceColor) m.instanceColor.needsUpdate=true; };
+    var k=anno<550?0:Math.floor(Math.min(anno,800)/25)*25; if(k===ultimo) return; ultimo=k;      // lo spoglio va a passi di 25 anni: la maglia si riscrive al più undici volte fra il 550 e l'800
+    var nuova=costruisci(RM.QUALITA.tombe[RM.q],k); m.geometry.dispose(); m.geometry=nuova; };
 })();
 RM.moduli.push(modTombe);
 
