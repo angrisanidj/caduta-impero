@@ -1375,6 +1375,130 @@ RM.vicoli=(function(){
   G.dispose(); RM.magliaStrade.geometry=NG; RM.vicoliLinee=VL;
   return {tratti:nTratti, triangoli:IX.length/3, vertici:V.length/3, ms:Math.round(performance.now()-t0)};
 })();
+/* I tratti d'accesso ai monumenti (5 dicembre 2026, giro A, seconda metà; l'utente, con una cattura dall'alto di Balbo, portico d'Ottavia, Apollo, Bellona e Marcello: «Vedi altri
+   monumenti senza una via di ingresso comunque»). Le fonti lette non dicono per dove ci si arrivava (src/testi/topografia-fonti.md, «Gli ingressi dei monumenti»): dall'ingresso
+   dichiarato (o.ingresso, js/monumenti.js) a cui entro 8 m non arriva né una via né un vicolo, un tratto diritto largo 3,5 m, come un vicolo (stessa maglia, stessi attributi,
+   stesso degrado nei secoli), fino alla via o al vicolo più vicini che si raggiungono senza passare su una casa, su un altro monumento, sulle mura o nel fiume; uno per monumento,
+   il più corto; c'è solo negli anni in cui il monumento esiste (aTempo, aAlt: fuori da quegli anni i due orli stanno nello stesso punto). È uno schema, detto nel piede. */
+/* aggiunge un pezzo alla maglia delle strade (vicoli, piazze, tratti d'accesso): stessi attributi, un disegno solo */
+function nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX){ var G=RM.magliaStrade.geometry, nomi=Object.keys(G.attributes), nV0=G.attributes.position.count, nV=nV0+V.length/3, idx0=G.index.array, nI=idx0.length+IX.length;
+  var AI=new Float32Array(V.length/3*2).fill(1), mie={position:V, uv:UV, normal:NO, aTenuta:AT, aIncr:AI, aAlt:AL, aTempo:TP};
+  if(!nomi.every(function(nm){ return mie[nm]; })) return false;
+  var NG=new THREE.BufferGeometry();
+  nomi.forEach(function(nm){ var at=G.attributes[nm], arr=new Float32Array(nV*at.itemSize); arr.set(at.array,0); arr.set(mie[nm],nV0*at.itemSize); NG.setAttribute(nm,new THREE.BufferAttribute(arr,at.itemSize)); });
+  var idx=nV>65535?new Uint32Array(nI):new Uint16Array(nI); idx.set(idx0,0); for(var k=0;k<IX.length;k++) idx[idx0.length+k]=IX[k]+nV0;
+  NG.setIndex(new THREE.BufferAttribute(idx,1)); NG.computeBoundingSphere(); NG.computeBoundingBox();
+  G.dispose(); RM.magliaStrade.geometry=NG; return true; }
+/* Le piazze delle fonti (5 dicembre 2026, giro A, seconda metà; frasi in src/testi/topografia-fonti.md, «Gli ingressi dei monumenti»). Platner e Ashby, Forum Holitorium: la
+   piazza era lastricata di travertino, «about 125 by 40-50 metres», chiusa dai templi e dal teatro di Marcello, fra il teatro e il Campidoglio; Circus Flaminius: oltre che circo
+   era «a market-place» e luogo di assemblee, e su quell'area davano i templi di Apollo e di Bellona; Forum Boarium: «this large open space», «this narrow level space between the
+   hills and the river», proprietà pubblica difesa dai cippi. Nel modello: un piano battuto come i vicoli (stessa maglia, stesso degrado), a celle di 3 m, che si ferma dove ci sono
+   case, monumenti, vie, il fiume. Il contorno è uno schema (la fonte dà misure e confini, non la forma esatta): detto nel piede. */
+var PIAZZE=[
+  {nome:'Foro Olitorio e area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13],[-46.5,3],[-49.5,-.5]]},
+  {nome:'Foro Boario', p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-40,45.5],[-41.5,38]]}];
+RM.piazze=(function(){
+  if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
+  var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
+  var OB=RM.MONUMENTI.filter(function(o){ return o.g && o.g.geometry; }).map(function(o){ var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox; o.g.updateMatrixWorld(true);
+    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {b:b, I:I}; });
+  var v3=new THREE.Vector3();
+  function dentroMon(x,z){ for(var i=0;i<OB.length;i++){ var q=OB[i]; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I); if(v3.x>q.b.min.x-.1 && v3.x<q.b.max.x+.1 && v3.z>q.b.min.z-.1 && v3.z<q.b.max.z+.1) return true; } return false; }
+  function inCasa(x,z){ for(var i=0;i<isolati.length;i++){ var b=isolati[i], dx=x-b.x, dz=z-b.z; if(dx*dx+dz*dz>40) continue; var ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
+  function inPoli(p,x,z){ var d=false, i, j; for(i=0,j=p.length-1;i<p.length;j=i++){ if(((p[i][1]>z)!==(p[j][1]>z)) && x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) d=!d; } return d; }
+  PIAZZE.forEach(function(Pz){ var x0=1e9, x1=-1e9, z0=1e9, z1=-1e9; Pz.p.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); });
+    var ni=Math.ceil((x1-x0)/C), nj=Math.ceil((z1-z0)/C), i, j, vi={};
+    function vert(i,j){ var k=i+','+j; if(vi[k]!=null) return vi[k]; var x=x0+i*C, z=z0+j*C, y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(-1); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
+    for(i=0;i<ni;i++) for(j=0;j<nj;j++){ var cx=x0+(i+.5)*C, cz=z0+(j+.5)*C, ok=inPoli(Pz.p,cx,cz), k;
+      if(ok) for(k=0;k<5&&ok;k++){ var px=cx+(k===1?-C/2:k===2?C/2:0), pz=cz+(k===3?-C/2:k===4?C/2:0);      // il centro e i quattro mezzi lati: la cella sta tutta fuori da vie, case, monumenti, fiume
+        if(RM.campoStrade(px,pz).e<.03 || RM.distFiume(px,pz)<4.2 || inCasa(px,pz) || dentroMon(px,pz)) ok=false; }
+      if(!ok) continue; nc++; celle[Math.floor(cx/C)+','+Math.floor(cz/C)]=1;
+      var a=vert(i,j), b=vert(i+1,j), c=vert(i+1,j+1), d=vert(i,j+1); IX.push(a,c,b, a,d,c); } });
+  if(!IX.length) return {celle:0};
+  if(!nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX)) return {celle:0, errore:'attributi'};
+  return {celle:nc, triangoli:IX.length/3, dentro:function(x,z){ return !!celle[Math.floor(x/C)+','+Math.floor(z/C)]; }};
+})();
+/* La ricerca (RM.accessiCerca(ids), da chiamare a mano nella pagina per rifare la tabella ACCESSI qui sotto: all'apertura costerebbe un secondo e mezzo): dagli ingressi del
+   monumento, in un ventaglio di 150 gradi, il tratto diritto più corto fino a 60 m che arriva al nastro di una via o di un vicolo senza passare su una casa (di qualunque anno),
+   sulla zona di un altro monumento, sulle mura o nel fiume; i monumenti che hanno già una via o un vicolo entro 8 m davanti a un ingresso si saltano. */
+RM.accessiCerca=function(ids,maxl,porte){      // porte (giro A): [{id,x,z,dx,dz}], un ingresso solo, verso l'interno; le zone di tutti i monumenti bloccano
+  var HW=.175, MAXL=maxl||8, VL=RM.vicoliLinee||[], out=[], H={};
+  isolati.forEach(function(b,i){ var cx=Math.floor(b.x/6), cz=Math.floor(b.z/6), a, c; for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ var k=(cx+a)+','+(cz+c); (H[k]||(H[k]=[])).push(i); } });
+  function inCasa(x,z){ var L=H[Math.floor(x/6)+','+Math.floor(z/6)]||[], i, b, dx, dz, ca, sa; for(i=0;i<L.length;i++){ b=isolati[L[i]]; dx=x-b.x; dz=z-b.z; ca=Math.cos(b.ry||0); sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
+  var GV={}; VL.forEach(function(v,i){ for(var k=0;k<v.n;k++){ var c=Math.floor(v.p[k*4]/4)+','+Math.floor(v.p[k*4+1]/4); (GV[c]||(GV[c]=[])).push(i*1e4+k); } });
+  function vicolo(x,z){ var c0=Math.floor(x/4), c1=Math.floor(z/4), a, b, L, q, v, k; for(a=-1;a<=1;a++) for(b=-1;b<=1;b++){ L=GV[(c0+a)+','+(c1+b)]; if(!L) continue;
+      for(q=0;q<L.length;q++){ v=VL[Math.floor(L[q]/1e4)]; k=L[q]%1e4; if(Math.hypot(v.p[k*4]-x,v.p[k*4+1]-z)<v.p[k*4+3]+.05) return true; } } return false; }
+  function sullaVia(x,z){ return RM.campoStrade(x,z).e<.01 || vicolo(x,z) || (RM.piazze && RM.piazze.dentro && RM.piazze.dentro(x,z)); }
+  (porte||[]).forEach(function(P){ var E=[{x:P.x,z:P.z,dx:P.dx,dz:P.dz}], Z=RM.zone.filter(function(q){ return q.mon && RM.dZona(q,P.x,P.z)<q.r+(q.R||0)+MAXL+2; }), best=null;
+    function libero(x,z){ if(inCasa(x,z) || RM.distFiume(x,z)<4.2 || RM.distLinea(x,z,RM.MURA,true)<.2) return false; for(var i=0;i<Z.length;i++) if(RM.dZona(Z[i],x,z)<Z[i].r+(Z[i].a?1e-6:0)) return false; return true; }      // dalle mura basta 2 m: il tratto parte dalla porta
+    E.forEach(function(e){ for(var k=-12;k<=12;k++){ var an=k*Math.PI/36, ux=e.dx*Math.cos(an)-e.dz*Math.sin(an), uz=e.dx*Math.sin(an)+e.dz*Math.cos(an), r, x, z, ok=true;
+        for(r=0;r<=MAXL;r+=.1){ x=e.x+ux*r; z=e.z+uz*r; if(r>.3 && sullaVia(x,z)) break; if(r>.3 && (!libero(x,z) || !libero(x+uz*HW,z-ux*HW) || !libero(x-uz*HW,z+ux*HW))){ ok=false; break; } }
+        if(ok && r<=MAXL && (!best || r<best.L)) best={x:e.x,z:e.z,ux:ux,uz:uz,L:r}; } });
+    if(best) out.push([P.id, Math.round(best.x*100)/100, Math.round(best.z*100)/100, Math.round((best.x+best.ux*best.L)*100)/100, Math.round((best.z+best.uz*best.L)*100)/100]); else { var e=E[0], r=0; while(r<4 && libero(e.x+e.dx*(r+.1),e.z+e.dz*(r+.1)) && libero(e.x+e.dx*(r+.1)+e.dz*HW,e.z+e.dz*(r+.1)-e.dx*HW) && libero(e.x+e.dx*(r+.1)-e.dz*HW,e.z+e.dz*(r+.1)+e.dx*HW)) r+=.1;      // nessuna via: un tratto diritto finché è libero, al più 40 m, che finisce a punta
+      out.push([P.id, Math.round(e.x*100)/100, Math.round(e.z*100)/100, Math.round((e.x+e.dx*r)*100)/100, Math.round((e.z+e.dz*r)*100)/100, 'punta']); } });
+  if(porte) return out;
+  RM.MONUMENTI.forEach(function(o){ if(!o.g || !o.g.geometry || o.ingresso==null || (ids && ids.indexOf(o.id)<0)) return;
+    var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, W=o.g.matrixWorld, v3=new THREE.Vector3(), E=[], cxl=(bb.min.x+bb.max.x)/2, czl=(bb.min.z+bb.max.z)/2; o.g.updateMatrixWorld(true);
+    function mondo(lx,lz){ v3.set(lx,0,lz).applyMatrix4(W); return [v3.x,v3.z]; }
+    function metti(lx,lz,vx,vz){ var p=mondo(lx,lz), q=mondo(lx+vx,lz+vz), dx=q[0]-p[0], dz=q[1]-p[1], L=Math.hypot(dx,dz)||1; E.push({x:p[0]+dx/L*.15,z:p[1]+dz/L*.15,dx:dx/L,dz:dz/L}); }
+    (Array.isArray(o.ingresso)?o.ingresso:[o.ingresso]).forEach(function(q){
+      if(q==='scala') (RM.scale||[]).forEach(function(s){ if(s.mon!==o.id) return; var a=s.p[0], b=s.p[1]||a, dx=a[0]-b[0], dz=a[2]-b[2], L=Math.hypot(dx,dz)||1; E.push({x:a[0]+dx/L*.05,z:a[2]+dz/L*.05,dx:dx/L,dz:dz/L}); });
+      else if(q==='giro'){ for(var i=0;i<10;i++){ var t=(i+.5)/10, lx=bb.min.x+(bb.max.x-bb.min.x)*t, lz=bb.min.z+(bb.max.z-bb.min.z)*t; metti(lx,bb.min.z,0,-1); metti(lx,bb.max.z,0,1); metti(bb.min.x,lz,-1,0); metti(bb.max.x,lz,1,0); } }
+      else if(q==='x+') metti(bb.max.x,czl,1,0); else if(q==='x-') metti(bb.min.x,czl,-1,0); else if(q==='z+') metti(cxl,bb.max.z,0,1); else if(q==='z-') metti(cxl,bb.min.z,0,-1);
+      else if(Array.isArray(q)) metti(q[0],q[1],q[0]-cxl,q[1]-czl); });
+    if(!E.length) return;
+    var RR=(o.raggio||5)+MAXL+1, Z=RM.zone.filter(function(q){ return q.mon && RM.dZona(q,o.x,o.z)<q.r+(q.R||0)+RR && q.mon!==o.id && q.mon!==o.come && !(RM.MONUMENTI.some(function(p){ return p.id===q.mon && (p.come===o.id || (o.come && p.come===o.come)); })); });
+    function libero(x,z){ if(inCasa(x,z) || RM.distFiume(x,z)<4.2 || RM.distLinea(x,z,RM.MURA,true)<.5) return false; for(var i=0;i<Z.length;i++) if(RM.dZona(Z[i],x,z)<Z[i].r+(Z[i].a?1e-6:0)) return false; return true; }      // i rettangoli hanno r zero: dentro, dZona dà zero
+    /* già servito: una via o un vicolo entro 8 m davanti a un ingresso */
+    var servito=E.some(function(e){ for(var r=0;r<=.8;r+=.1) for(var k=-4;k<=4;k++){ var an=k*Math.PI/12, ux=e.dx*Math.cos(an)-e.dz*Math.sin(an), uz=e.dx*Math.sin(an)+e.dz*Math.cos(an); if(sullaVia(e.x+ux*r,e.z+uz*r)) return true; } return false; });
+    if(servito) return;
+    var best=null;
+    var PK=E.length>4?3:1;      // per i contorni ('giro', 40 punti) un verso ogni 15 gradi, per gli altri ogni 5
+    E.forEach(function(e){ for(var k=-15;k<=15;k+=PK){ var an=k*Math.PI/36, ux=e.dx*Math.cos(an)-e.dz*Math.sin(an), uz=e.dx*Math.sin(an)+e.dz*Math.cos(an), r, x, z, ok=true;
+        for(r=0;r<=MAXL;r+=.1){ x=e.x+ux*r; z=e.z+uz*r; if(sullaVia(x,z)) break; if(r>.2 && (!libero(x,z) || !libero(x+uz*HW,z-ux*HW) || !libero(x-uz*HW,z+ux*HW))){ ok=false; break; } }
+        if(ok && r<=MAXL && (!best || r<best.L)) best={x:e.x,z:e.z,ux:ux,uz:uz,L:r}; } });
+    if(!best || best.L<.15) return;
+    function r2(v){ return Math.round(v*100)/100; }
+    out.push([o.id, r2(best.x), r2(best.z), r2(best.x+best.ux*best.L), r2(best.z+best.uz*best.L)]); });
+  return out; };
+/* La tabella (fatta con RM.accessiCerca il 5 dicembre 2026 sui monumenti che il collaudo dava senza ingresso): [monumento, x e z dell'ingresso, x e z dove il tratto arriva alla
+   via o al vicolo]. DA RIFARE se cambiano vie, case, zone dei monumenti o ingressi (js/monumenti.js, INGRESSI). */
+var ACCESSI=[["vespasiano",-12.08,-1.55,-11.21,-0.59],["domusaugustana",33.38,59.25,37.83,60.4],["odeon",-88.78,-50.45,-85.78,-50.45],["traiano",102.07,25.47,102.07,27.77],
+  ["scholae",-196,-92.92,-190.46,-89.72],["balbo",-47.51,-26.47,-48.52,-30.24],["termeagrippa",-74.13,-53.13,-75.17,-57],["argentari",-19.35,33.1,-21.4,29.54],
+  ["ottaviapropileo",-56.35,0.93,-62.18,2.72],["saepta",-54.85,-48.35,-53.22,-46.72],["esquilino",131.55,-16.25,125.85,-16.25],["statiovigilum1",-28.24,-68,-31.23,-66.61],
+  ["castraperegrina",87.2,91.49,88.53,90.42],["castramisenatium",111.39,23.2,114.1,22.49],["horreaagrippiana",-0.6,16.63,-2.44,13.65],
+  ["circo",-17.82,48.35,-16.63,47.43],["concordia",-6.78,-3.45,-7.3,-1.73],["saturno",-8.89,-0.59,-9.46,-1.29],["arcoaugusto",5.7,6.53,3.54,5.26],["massenzio",23.34,11.56,22.71,12.46],
+  ["pompeo",-81.27,-22.57,-80.75,-20.64],["lorenzo",291.15,-102.63,283.72,-110.05],["costanza",267.7,-333.32,273.85,-327.17],["cellaevinariae",-145.44,-1.8,-146.34,-0.72],
+  ["giano",-21.68,34.01,-23.43,30.98],["minervamedica",219.61,-17.59,214.48,-31.68],["castrense",242.14,51.12,234.44,37.79],["excubitorium7",-91,41.04,-91.77,40.83]];      // seconda ricerca: fino a 160 m (RM.accessiCerca(ids,16))
+/* Le porte minori senza via (giro A, 5 dicembre 2026; Pinciana, Metronia, Chiusa, Ardeatina, Ostiense Ovest): il tracciato delle loro vie non è noto (Platner e Ashby, Via
+   Ardeatina: «Nothing is left of the course of the road just outside the gate»; riserva 614), quindi nessuna via in VIE: dentro, un tratto stretto fino alla via o al vicolo più
+   vicini (RM.accessiCerca con le porte; a porta Pinciana nessuno entro 160 m: 40 m diritti che finiscono a punta; a porta Ardeatina il muro gira lì e dentro non c'è posto); fuori,
+   50 m diritti verso la campagna che si stringono fino a sparire. Solo negli anni in cui la porta è aperta (FORME e RM.statoPorta in js/mura.js). Schema, detto nel piede. */
+ACCESSI=ACCESSI.concat([
+  ["portapinciana",25.6,-187.94,25.98,-183.96,'punta',[270.6,810]],["portapinciana",25.46,-189.33,24.98,-194.31,'punta',[270.6,810]],
+  ["portametronia",109.86,113.16,106.51,110.79,null,[270.6,1e5]],["portametronia",111.25,113.05,116.24,112.65,'punta',[270.6,1e5]],
+  ["portachiusa",181.11,-123.55,174.16,-119.6,null,[270.6,600]],["portachiusa",182.51,-123.67,187.49,-124.07,'punta',[270.6,600]],
+  ["portaardeatina",98.33,215.1,100.36,219.67,'punta',[270.6,402]],
+  ["portaostienseovest",-56.46,190.31,-60.72,186.23,null,[270.6,309]],["portaostienseovest",-55.63,191.44,-52.68,195.47,'punta',[270.6,309]]]);
+RM.accessi=(function(){
+  if(!RM.VESTE || !RM.magliaStrade || !ACCESSI.length) return null;
+  var HW=.175, ALZA=.056, PS=.4, hq=RM.hSuolo, V=[], UV=[], NO=[], AT=[], IX=[], AL=[], TP=[], n=0;
+  function anni(id){ var st=(D.MONUMENTI||{})[id], dal=-1e5, al=1e5, i; if(!st) return [dal,al]; if(st[0][1]==='assente' && st.length>1) dal=st[1][0]-6;
+    for(i=1;i<st.length;i++) if(st[i][1]==='assente' && st[i][0]>dal+6){ al=st[i][0]; break; } return [dal,al]; }
+  ACCESSI.forEach(function(A){ var x0=A[1], z0=A[2], x1=A[3], z1=A[4], L=Math.hypot(x1-x0,z1-z0); if(L<.05) return; var ux=(x1-x0)/L, uz=(z1-z0)/L, nx=-uz, nz=ux;
+    var Y=A[6]||anni(A[0]), punta=A[5]==='punta', m=Math.max(2,Math.ceil(L/PS)), base=V.length/3, i;      // le porte minori portano gli anni e la punta (si veda sopra)
+    /* l'ultimo tratto sale (o scende) fino alla quota del nastro della via, preso 1,5 m dentro la via: il capo non resta sotto il marciapiede né lo scavalca */
+    var qv=(!punta && RM.quotaStrada)?RM.quotaStrada(x1+ux*.15,z1+uz*.15):null, rampa=Math.min(L,1);
+    function y(x,z,t){ var s=hq(x,z)+ALZA; if(qv==null || t<L-rampa) return s; var f=(t-(L-rampa))/rampa; return s+(qv-.004-s)*f; }
+    for(i=0;i<=m;i++){ var t=L*i/m, hw=punta?HW*Math.max(.08,Math.min(1,(L-t)/2)):HW, cx=x0+ux*t, cz=z0+uz*t, lx=cx+nx*hw, lz=cz+nz*hw, rx=cx-nx*hw, rz=cz-nz*hw, yc=hq(cx,cz);      // a punta: gli ultimi 20 m si stringono
+      V.push(lx,y(lx,lz,t),lz, rx,y(rx,rz,t),rz); AL.push(cx,yc-.3,cz, cx,yc-.3,cz); TP.push(Y[0],Y[1],Y[0],Y[1]); UV.push(.12,i/2,.88,i/2); NO.push(0,1,0,0,1,0); AT.push(-1,-1);
+      if(i>0){ var a=base+(i-1)*2, e1x=V[(a+2)*3]-V[a*3], e1z=V[(a+2)*3+2]-V[a*3+2], e2x=V[(a+1)*3]-V[a*3], e2z=V[(a+1)*3+2]-V[a*3+2];
+        if(e1z*e2x-e1x*e2z>0) IX.push(a,a+2,a+1, a+1,a+2,a+3); else IX.push(a,a+1,a+2, a+1,a+3,a+2); } }
+    n++; });
+  if(!IX.length) return {tratti:0};
+  if(!nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX)) return {tratti:0, errore:'attributi'};
+  return {tratti:n, triangoli:IX.length/3};
+})();
 /* Lo stato delle vie per lo shader delle strade (27 novembre 2026, js/base.js, RM.statoVie): una trama di 136 x 164 punti, uno ogni 50 m, sopra tutta la città.
    G quanto sono lasciate le case attorno e da quanto (le abitate contano zero: le vie le teneva chi ci abitava, Digesto 43, 10, 3, in Smith, voce Viae); B quanto erano fitte
    e alte le case lasciate (Suburra, insulae alte: più macerie nei vicoli); A quante case ci sono attorno (dove nessuna, la via è di campagna); R (dal 3 dicembre 2026) quante

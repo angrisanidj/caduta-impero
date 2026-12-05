@@ -980,6 +980,7 @@ function rivaMilvio(){
    il clivo Capitolino (vie 14 e 41 una dopo l'altra) è una rampa continua lisciata, non un ripiano: lo strappo fra i due nastri stava in una salita di oltre il 100% in 11 m. */
 var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7, tieni:[[-54.674,89.870,4.023,4.553,.3038]]},      // la via Ostiense fra porta Trigemina e la Marmorata
   {via:11, x0:-184, x1:-168, z0:-64, z1:-40, D:2},      // lungo la riva sotto il Vaticano
+  {via:7, x0:-162, x1:-156.8, z0:-114.5, z1:-109.3, D:2.5, quota:-.42},      // 5 dicembre 2026 (giro A): dove la via scende dalla testata nord di ponte Elio e gira a ovest pendeva di traverso fino al 23% (collaudo, strade.inclinate); alla quota del piede della rampa (-0,41): senza quota il ripiano prendeva anche i campioni sul ponte, sopra il letto del fiume, e scendeva di 9 m
   {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
   /* il clivo Palatino (4 dicembre 2026, secondo giro): una rampa dall'arco di Tito alla cima, a pendenza costante (circa 25%: il colle del modello sale 39 m in 160 m, rilievo
      accentuato 1,8 volte); prima la via seguiva il pendio fino al 68% e il cammino [19,38] univa le due vie da capi lontani (un tratto finto attraverso il colle) */

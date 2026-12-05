@@ -44,6 +44,20 @@ C.prototype.tri=function(p0,p1,p2,colore){
   return this;
 };
 C.prototype.quad=function(p0,p1,p2,p3,colore){ return this.tri(p0,p1,p2,colore).tri(p0,p2,p3,colore); };
+/* Le scale (5 dicembre 2026, giro A; l'utente: «Ci sono delle scale dove non ci si arriva, altre che sono immerse nel terreno»). Chi disegna una scala la registra qui, senza
+   cambiare la geometria: punti in coordinate locali (quelle della pila di dentro), dal basso verso l'alto: il primo è il piede (il piano da cui sale il primo gradino), poi il
+   piano di ogni gradino, l'ultimo è il capo (il piano dove la scala arriva). larga: la mezza larghezza. js/monumenti.js porta i punti nel mondo (RM.scale) dopo aver posato
+   il monumento; il collaudo (src/collaudo/collaudo.js, classe scale) li confronta col suolo disegnato, con le vie e con i piani dei monumenti. Nessun effetto sul disegno. */
+C.prototype.scala=function(punti,larga){ var m=this.pila[this.pila.length-1], v=new THREE.Vector3(); (this.scale||(this.scale=[])).push({p:punti.map(function(q){ v.set(q[0],q[1],q[2]).applyMatrix4(m); return [v.x,v.y,v.z]; }),larga:larga||.2}); return this; };
+C.prototype.scalaDritta=function(x0,y0,z0,x1,y1,z1,n,larga){ var p=[], i; for(i=0;i<=n;i++) p.push([x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,z0+(z1-z0)*i/n]); return this.scala(p,larga); };      // piede in (x0,y0,z0), capo in (x1,y1,z1), n alzate uguali
+/* Giro A (5 dicembre 2026): una gradinata verso +z, larga 2*xs, dal suolo (y 0, in zF) al piano hp (in zB), con gradini di circa 20 cm: alzata e pedata di ogni gradino, un
+   triangolo per fianco sotto il ciglio; nessuna alzata in zB (lì c'è la fronte del podio). Prima i templi avevano tre gradoni alti un quarto del podio (alzate fino a 1,4 m). */
+C.prototype.gradinata=function(xs,hp,zB,zF,colore,capo,y0){ y0=Math.max(0,Math.min(y0||0,hp-.06)); var nG=Math.max(3,Math.round((hp-y0)/.02)), tG=(zF-zB)/nG, sp=[[0,y0,zF+.02]], g;      // capo: dove la scala arriva, oltre zB (di norma 5 cm dentro il podio); y0: dove sta il suolo davanti alla scala, sopra la base (il primo gradino parte da lì; sotto c'è lo zoccolo)
+  for(g=0;g<nG;g++){ var yA=g?y0+(hp-y0)*g/nG:0, yB=y0+(hp-y0)*(g+1)/nG, za=zF-g*tG, zb=zF-(g+1)*tG;
+    this.quad([-xs,yA,za],[xs,yA,za],[xs,yB,za],[-xs,yB,za],colore).quad([-xs,yB,za],[xs,yB,za],[xs,yB,zb],[-xs,yB,zb],colore); sp.push([0,yB,(za+zb)/2]); }
+  if(y0>0) this.quad([xs,0,zF],[xs,0,zB],[xs,y0,zB],[xs,y0,zF],colore).quad([-xs,0,zB],[-xs,0,zF],[-xs,y0,zF],[-xs,y0,zB],colore);      // i fianchi dello zoccolo
+  this.tri([xs,y0,zF],[xs,y0,zB],[xs,hp,zB],colore).tri([-xs,y0,zB],[-xs,y0,zF],[-xs,hp,zB],colore);
+  sp.push([0,hp,zB-(capo==null?.05:capo)]); return this.scala(sp,xs); };      // la scala per il collaudo
 
 C.prototype.scatola=function(w,h,d,x,y,z,colore,ry){
   var g=new THREE.BoxGeometry(w,h,d); if(ry) g.rotateY(ry); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
@@ -138,7 +152,7 @@ C.prototype.tempio=function(w,d,h,x,z,ry,opz){
   opz=opz||{}; var tetto=opz.tetto||P.coppi, nf=opz.fronte||6, nl=opz.lati||0, hp=opz.podio==null?.5:opz.podio, r=opz.r||Math.min(.16,w/nf*.22);
   return this.dentro(x,0,z,ry||0,function(B){
     B.scatola(w+.5,hp,d+.5,0,0,0,P.travertino);                                                               // podio
-    if(!opz.senzaScala){ for(var g=0;g<3;g++) B.scatola(w*.74,hp*(3-g)/3.6,.24,0,0,d/2+.25+.12+g*.24,P.travertino);                // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
+    if(!opz.senzaScala){ B.gradinata(w*.37,hp,d/2+.25,d/2+.97,P.travertino,null,opz.piede);      // opz.piede (giro A): la quota del suolo davanti alla scala, se la base del tempio sta sotto terra                                      // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
       B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+.25+.37,P.travertino); }   // guance della scala
     B.scatola(w*.74,h,d*.66,0,hp,-d*.13,P.marmo);                                                              // cella
     B.vano(0,hp,-d*.13+d*.33+.02,1,0,Math.min(w*.2,.9),h*.72,true);                                            // la porta

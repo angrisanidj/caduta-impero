@@ -3020,3 +3020,76 @@ Nessuna fonte: è un difetto del codice. `suSuolo` (usata da `suZoccolo` e `muro
 | Colosseo (lastricato), mausoleo di Adriano (piazzale), Castra Nova | 0,50 m | 50 cm più in basso: il lastricato del Colosseo e il piazzale di Adriano stavano mezzo metro più alti di come sono calcolati; guardato da terra solo il Colosseo nel 300 (nessuna differenza leggibile) |
 
 Non toccati: gli altri usi di `quota(X, Z)` come base (horti: `viale`, `recinto`, `aiuole`, `muroLinea`, `terrazza`, `statueH`, `parterre`; `luogo`; `suTerreno` a San Pietro e alla basilica di Claudio): per quelli in `PENDIO` la base è giusta, per gli altri non è stato misurato.
+
+## Le scale, una per una (5 dicembre 2026)
+
+Giro A, prima metà. L'utente, dall'iPhone: «Ci sono delle scale dove non ci si arriva, altre che sono immerse nel terreno», «L'arco di Tito è sospeso a mezz'aria?», «Questo ponte di legno … finisce nel vuoto?». Il collaudo ha quattro classi nuove per le scale (`scale.alzate`, `scale.isolate`, `scale.sepolte`, `scale.sospese`), una per i monumenti sospesi o sepolti (`appoggio.monumenti`) e una per le testate dei ponti (`ponti.testate`). Ogni scala disegnata si registra con `B.scala` (`js/costruttore.js`) e `RM.scale` (`js/monumenti.js`), senza effetto sul disegno. Il rimedio comune è `scalaSuolo` (`js/monumenti.js`): una scala che poggia sul terreno disegnato (`RM.hSuolo`) gradino per gradino, con alzata di circa 20 cm, le sponde e il riempimento sotto fusi in pochi pezzi inclinati. `B.gradinata` (`js/costruttore.js`) fa le scale corte dei templi con gradini di circa 20 cm, e può partire da un piede più alto del fondo del gruppo (`y0`, opzione `piede` di `B.tempio`).
+
+Fonti lette (Platner e Ashby, su LacusCurtius):
+- «Scalae Caci»: «an ancient stairway on the south side of the Palatine, leading down to the valley of the circus Maximus»; «Probably the steps originally served as a short cut to the bottom of the clivus Victoriae»; «At the top the travertine foundations of a gate of the imperial period are in situ, together with a small piece of road pavement; a little lower down they turned at right angles and ran to the south-west corner of the hill».
+- «Magna Mater, aedes»: i giochi Megalensi erano «celebrated in front of the temple»; il tempio sta «At the top of the Scalae Caci, on the west corner of the Palatine». La fonte non dice da che parte fosse la fronte.
+- «Pons Sublicius»: «The strongest evidence indicates that it crossed from the forum Boarium just below the later pons Aemilius»; la voce non dice dove arrivassero le vie.
+- «Forum Boarium»: «the road leading from the pons Sublicius (or pons Aemilius) towards the Velabrum».
+- «Porta Trigemina»: la porta aveva forse tre aperture «to accommodate the heavy traffic of this district and of the Via Ostiensis»: conferma che dal ponte si andava sull'Ostiense, non dà un tracciato.
+- Arco di Graziano (voce letta il 27 novembre): «It stood close to the pons Ælius, and probably spanned its southern approach».
+
+Immagini guardate su Wikimedia Commons (restano fuori dalla pagina): «Scalae Caci P1080381.jpg» (Lalupa, CC BY-SA 4.0: la scala di oggi tagliata nel fianco del colle, gradini bassi fra due muri); «Plan Rome - Temple of Magna Mater.png» (Joris, CC BY-SA 4.0: il podio con la scalinata larga quanto la fronte).
+
+| Scala o appoggio | Fonte | Modello prima | Modello ora | Scarto |
+|---|---|---|---|---|
+| Scalae Caci | dalla valle del Circo al lato sud-ovest, svolta ad angolo retto, porta di travertino in cima, «short cut» al clivo della Vittoria | 26 blocchi alti 6,5 m a gradoni, alzate fino a 3,2 m, piede 4,5 m sopra il suolo, cima 90 cm sotto la porta | dal clivo della Vittoria (via 39) su verso sud, la svolta, poi a est fino alla porta; alzata 20 cm, pedata fino a 17 cm nel tratto più ripido | tracciato schema sulla frase della fonte; pedata corta perché il rilievo è accentuato 1,8 volte |
+| Magna Mater | giochi «in front of the temple» | scalinata che finiva sull'orlo della sostruzione, nel vuoto; quattro gradoni fino a 1,2 m | piazzale lastricato su riempimento di tufo dalla porta delle Scalae Caci ai gradini del tempio; scalinata larga quanto la fronte | forma e misure del piazzale sono schema (detto in scheda) |
+| Venere e Roma, verso il Foro | «wide flight of steps» (voce letta nel giro dei templi) | otto gradoni di 87 cm attaccati in cima al podio, 25 m sopra il terreno | scala di 55 m con gradini di 20 cm, larga 6 m, che parte presso la via Sacra | non larga quanto la fronte: lì il terreno pende 2,5 m su 10 di traverso e il primo gradino veniva da 76 a 136 cm (scelta detta in scheda) |
+| Venere e Roma, verso il Colosseo | due scale piccole | dodici gradoni di 2 m che finivano 1,6 m sotto terra | due rampe lungo il muro, gradini di 20 cm | forma ricostruita, detta in scheda |
+| Tempio di Claudio | scalinata nord e rampa sud (pianta marmorea, letta il 27 novembre) | 44 gradini di 82 cm che finivano 6 m sopra il suolo; sei gradini di 40 cm a sud | scalinata e rampa sul terreno, gradini di 20 cm, fino alla cornice in cima ai muri | — |
+| Terme di Tito, scala ovest (riserva 621) | «a wide flight of steps led down» | 1,9 m sopra il suolo su un riempimento alto fino a 3,5 m | sul terreno, scende per 28 m verso il Colosseo | scende 4 m e non 18 (rilievo del modello) |
+| Teatro di Pompeo, tempio di Venere Vincitrice | i sedili «come gradini» | la scala del tempio finiva 12 m sopra i sedili | scende sulle file della cavea | il collaudo vede ancora il piede «sospeso» (misura sulla cavea, falso) |
+| Basilica di Massenzio, portico sud | scalinata verso la via Sacra (voce letta il 29 novembre) | quattro gradini di 30 cm che finivano 1,4 m sopra il suolo | fino al terreno | dal 410 il piede ha un'alzata di 69 cm |
+| Propileo d'Ottavia | — | la scala verso fuori finiva 1,8 m sopra il suolo | fino a terra | — |
+| Portico d'Ottavia, i due templi | — | 10 cm dentro il pavimento, con la scala che ci finiva sotto | sul pavimento | — |
+| Scale Gemonie e Gradus Monetae | tracciato «probabile» (giro 2 bis) | il tempio di Giunone Moneta aveva una sua scala che finiva 5,8 m sopra il terreno | le due rampe arrivano a un pianerottolo alla quota del podio; parapetti con il ciglio inclinato a tratti (da 1 a 1,4 m sopra i gradini) e il fondo inclinato sotto terra | aspetto cambiato: prima i parapetti erano a gradoni |
+| Curia (e Sant'Adriano), arco di Tiberio, Divo Giulio, Giove Capitolino, tempio del Divo Traiano | — | cinque gradini di 50 cm (Curia), tre di 50 (Tiberio), scala del Divo Giulio a blocchi di 70 cm, Giove 1,5 m sopra il suolo, Traiano 1,2 m sotto terra | gradini di 19-20 cm; Giove fino a terra; Traiano parte dal suolo, che lì è 75 cm sopra il piano dei Fori | numero e larghezza dei gradini sono schema |
+| Arco di Dolabella (riserve 624 e 627) | — | fino a 52 cm sopra il suolo da un lato | i piedritti scendono fino al suolo; l'arco non si abbassa, perché sopra c'è la muratura dell'acquedotto | — |
+| Blocchi della Marmorata | — | tutti alla quota del gruppo: verso il fiume alcuni 6 m sospesi | ogni blocco sul suolo del suo posto | — |
+| Ponte Sublicio, testata sinistra | «the road leading from the pons Sublicius … towards the Velabrum» | la testata stava a 39 m dalla via Ostiense, sul prato | via corta in coda a `VIE` (la 43, «ponte Sublicio, riva sinistra») fino all'Ostiense, che porta al Foro Boario e al Velabro | tracciato schema, detto in scheda; il ponte resta di legno e non si sposta (resta 150 m più a valle del posto indicato dalla fonte, come prima) |
+| Arco di Graziano (riserva 625) | «probably spanned its southern approach» | la via 7 passava 9 m più in là; l'arco stava sul prato | la via 7 arriva diritta sull'asse del ponte negli ultimi 30 m e passa sotto l'arco, stretta al fornice dal 381; i piloni poggiano sul suolo (`suVia`) | la curva prima dell'arco è schema; il ponte e l'arco non si sono spostati |
+
+Effetto sulle vie: con la via 7 cambiata, i nastri sono ricampionati per tutta la lunghezza e al piede della testata nord di ponte Elio la via pendeva di traverso fino al 23%: un ripiano nuovo in `RIPIANI` (`js/base.js`, via 7, alla quota del piede della rampa, -0,42) lo toglie; senza la quota il ripiano prendeva anche i campioni sul ponte e scavava una fossa di 8,7 m.
+
+Non fatto in questa metà: la parte della Domus Tiberiana sopra il clivo della Vittoria (riserva 620); gli altri usi di `quota()` come base (horti, `luogo`, `suTerreno`: riserva 617); i gradini di San Pietro (la scena dell'800 li usa: riserva 354).
+
+## Gli ingressi dei monumenti (5 dicembre 2026)
+
+Giro A, seconda metà. L'utente, con una cattura dall'alto sopra il portico d'Ottavia, il teatro di Marcello e il teatro di Balbo, nel 300: da dove si entrava in questi monumenti, se attorno c'è solo prato? Ogni monumento con un nome ha ora il campo `ingresso` (tabella `INGRESSI` in `js/monumenti.js`: una o più scale registrate, un lato, «giro» per archi, teatri e circhi che si aprono tutto attorno, `null` per sostruzioni, cisterne, tombe, obelischi, statue, horti e per i pezzi che si raggiungono dal monumento padre). Il collaudo ha la classe `ingressi.monumenti`: l'ingresso sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, oppure è chiuso entro 6 m davanti da una casa o da un altro monumento.
+
+Fonti lette (Platner e Ashby, A Topographical Dictionary of Ancient Rome, 1929, su LacusCurtius):
+- «Porticus Octaviae»: «the principal entrance was in the middle of the south-west side» (il propileo).
+- «Forum Holitorium»: «the forum had been paved, and considerable fragments of its pavement of travertine have been found»; «after it was surrounded by buildings, was about 125 by 40‑50 metres in area»; i limiti a sud-est e a nord-est erano le mura serviane e il pendio del Campidoglio; il foro era collegato col vico Iugario e col Foro Boario da una via (porta Carmentalis).
+- «Theatrum Marcelli»: «stands near the Tiber, on the north-west side of the forum Holitorium»; «The stage is toward the river».
+- «Circus Flaminius»: «It was also a market-place»; la voce lo descrive come edificio, con le arcate del lato nord trasformate in botteghe nel Medioevo; i resti che gli attribuisce cadono nel modello sul portico di Balbo (riserva 555).
+- «Forum Boarium»: «this large open space was greatly encroached upon by buildings», fra i colli e il fiume, verso il Velabro.
+- «Theatrum Balbi»: «near the Tiber, directly north of the upper end of the island»; asse da nord-ovest a sud-est. Nessuna parola sugli ingressi.
+- «Campus Martius»: la parte sud attorno al circo Flaminio «more or less built over», a nord il prato.
+- «Pantheon»: «The building faces due north». «Thermae Agrippae»: «oriented north and south on the axis of the Pantheon». «Saepta Julia»: portico rettangolare lungo il lato ovest della via Lata; per Lanciani il limite sud era una via antica trovata nel 1875 fra il Corso e palazzo Venezia (non è una via che porti ai Saepta da un altro luogo: non aggiunta). «Porticus Pompei»: cortile di 180 x 135 m attaccato alla scena.
+
+Nessuna voce letta dice per dove si arrivasse agli ingressi dei singoli monumenti, salvo le piazze qui sotto. Per questo i tratti d'accesso sono uno schema, detto nel piede.
+
+| Monumento | Da dove si entrava secondo la fonte | Che cosa c'è nel modello (prima) | Che cosa facciamo |
+|---|---|---|---|
+| Portico d'Ottavia | dal propileo, al centro del lato sud-ovest | il propileo dava sul prato, la via 23 a 60 m | tratto d'accesso dal propileo alla via 23 |
+| Apollo Sosiano, Bellona | fronte a nord, sull'area del circo Flaminio, che era anche mercato | prato fra il teatro di Marcello e il portico | piazza «Circo Flaminio» (contorno schema); Apollo resta «chiuso davanti» (l'angolo del portico d'Ottavia gli sta a meno di 6 m) |
+| Templi del Foro Olitorio | piazza lastricata di travertino, 125 x 40-50 m, fra Marcello e il Campidoglio | prato | piazza «Foro Olitorio» |
+| Ercole Vincitore, Portuno, Giano, Argentari | Foro Boario, «large open space» fra i colli e il fiume | prato fra le vie 17 e 23 | piazza «Foro Boario»; tratto d'accesso per Giano e Argentari |
+| Teatro di Marcello | arcate aperte tutto attorno, scena verso il fiume | la cavea dava sul prato verso il Campidoglio | nulla di suo: il collaudo lo dà raggiunto (vie 17 e 23 e, dopo, la piazza del Foro Olitorio) |
+| Teatro di Balbo | la voce non lo dice | ingresso a circa 40 m dalla via | tratto d'accesso di circa 40 m (schema) |
+| Teatro di Pompeo | la voce non lo dice | ingresso a più di 8 m da una via | tratto d'accesso (schema) |
+| Pantheon | entrata verso nord | la piazza del Pantheon c'è già | nulla |
+| Terme di Agrippa, Saepta | la voce non lo dice | via lontana | tratto d'accesso (schema) |
+| Domus Augustana, terme di Traiano, Odeon, Vespasiano, Concordia, Saturno, arco di Augusto, basilica di Massenzio, Circo Massimo, Castrense, Minerva Medica, San Lorenzo, Santa Costanza, Cantine del vino, Excubitorium, caserme, magazzini di Agrippa, Auditorium di Mecenate, scholae | nessuna voce letta | ingresso a più di 8 m da una via | tratto d'accesso (schema) |
+| Scale Gemonie, foro di Traiano, terme di Tito, magazzini di Galba e di Seio, circo Variano, Santa Croce, San Paolo, Sant'Agnese, San Lorenzo di Pelagio, monasteri del Vaticano, Ospizio della Naumachia, Patriarchio, Santo Stefano Rotondo, Giove Capitolino | nessuna voce letta | ingresso a più di 8 m o nessuna via entro 30 m | non fatto: nessun tratto libero entro 160 m, o la via sta a un'altra quota; riserve 638-640 |
+
+Le tre piazze stanno nella maglia delle strade (`PIAZZE` e `RM.piazze` in `js/citta.js`): celle di 3 m alla quota del terreno disegnato più 5 cm, con le pietre e il degrado dei vicoli, che si fermano dove ci sono vie, case, monumenti, fiume. Contorno: schema. I tratti d'accesso (`ACCESSI`, `RM.accessi`) sono larghi 3,5 m, diritti, al più 160 m, fatti una volta con `RM.accessiCerca` e scritti nella tabella; ci sono solo negli anni in cui il monumento esiste. Fonte della regola: nessuna.
+
+Porte minori senza via (aggiunta della sessione principale): Pinciana, Metronia, Chiusa, Ardeatina, Ostiense Ovest. Platner e Ashby, «Via Ardeatina»: «Nothing is left of the course of the road just outside the gate»; per le altre nessuna voce letta dà il tracciato. Quindi nessuna via in `VIE`: dentro le mura un tratto stretto fino alla via o al vicolo più vicini (a porta Pinciana nessuno entro 160 m: 40 m diritti; a porta Ardeatina il muro gira e dentro non c'è posto), fuori 50 m diritti che si stringono fino a sparire, solo negli anni in cui la porta è aperta (Pinciana 271-810, Metronia dal 271, Chiusa 271-600, Ardeatina 271-402, Ostiense Ovest 271-309, da `RM.statoPorta` in `js/mura.js`). Schema, detto nel piede.
+
+Riserva 628: la casa davanti al portale della caserma della I coorte dei vigili è tolta con una seconda zona piccola, `tardi`, solo sul suo posto (le altre case non si muovono; case da 2.400 a 2.399); davanti al portale dell'excubitorium della VII coorte, entro 25 m, non c'era più nessuna casa dopo il giro 3 ter.

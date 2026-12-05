@@ -118,7 +118,7 @@ try{
   if(ha('--resta')){ console.log('Pagina aperta per le prove (protocollo di debug sulla porta '+DEBUG+'); Ctrl+C chiude e pulisce.'); await new Promise(()=>{}); }
   if(FOTO){ await giroFoto(); await chiudi(0); }
   const esito={quando:new Date().toISOString(), commit:(()=>{ try{ return execSync('git rev-parse --short HEAD',{cwd:RADICE}).toString().trim(); }catch(e){ return '?'; } })(), costruzione_ms:costruzione, anni:{}};
-  const PASSI=(val('--solo')||'strade,piani,acquedotti,appoggio,ingombri,facce,gente,dati').split(',');
+  const PASSI=(val('--solo')||'strade,piani,acquedotti,appoggio,scale,ingressi,ingombri,facce,gente,dati').split(',');      // scale (5 dicembre 2026, giro A): scale.* e appoggio.monumenti; ingressi: ingressi.monumenti
   for(const a of ANNI){ const r={anno:a, classi:{}, tempi:{}}; let ms=0, riga='  anno '+a+':';
     for(let k=0;k<PASSI.length;k++){ const q=await valuta('RM_collaudo({anno:'+a+',solo:["'+PASSI[k]+'"],riusa:'+(k>0)+',peso:'+(k===PASSI.length-1)+'})');
       Object.assign(r.classi,q.classi); Object.assign(r.tempi,q.tempi); if(q.dati) r.dati=q.dati; if(q.peso) r.peso=q.peso; ms+=q.ms; process.stdout.write((k?'':riga)+' '+PASSI[k]+' '+(q.ms/1000).toFixed(1)+' s;'); }

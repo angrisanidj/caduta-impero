@@ -324,6 +324,115 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
       if(!ok) caso(C3,pts[4][0],pts[4][1],specie+' ('+gr+') sospesa',Math.round(sc*U*10)/10,{specie:specie}); } });
   K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.zoccoli']=chiudi(C4,0); K['appoggio.sottoSoglia']=chiudi(C7,0); K['appoggio.sepolte']=chiudi(C6,0); K['appoggio.incassate']=chiudi(C8,0); }
 
+/* ================= SCALE E APPOGGIO DEI MONUMENTI (5 dicembre 2026, giro A) =================
+   L'utente, dall'iPhone: «Ci sono delle scale dove non ci si arriva, altre che sono immerse nel terreno»; «L'arco di Tito è sospeso a mezz'aria?».
+   Le scale le registra chi le disegna (B.scala in js/costruttore.js, RM.scale in js/monumenti.js: punti dal piede al capo, in coordinate del mondo). Contano solo le scale dei
+   monumenti presenti e visibili nell'anno.
+   scale.sepolte: un gradino (o il piede) col piano più di 25 cm sotto il suolo disegnato nel suo punto; quanto = cm al gradino peggiore.
+   scale.sospese: il piede più di 30 cm sopra la superficie più alta che ha sotto (suolo, via, monumento), o il capo senza un piano entro 30 cm; quanto = cm.
+   scale.alzate: un'alzata (fra due punti registrati) più alta di 50 cm: un gradino che non si sale; quanto = cm dell'alzata più alta.
+   scale.isolate: il piede a più di 12 m da un posto dove si cammina (via o vicolo, un piano di monumento entro 1 m dal suolo, il capo di un'altra scala raggiungibile, o un piano
+   alla quota del capo di una scala raggiungibile dello stesso monumento) alla stessa quota (entro 1 m più 25 cm ogni 10 m di distanza); quanto = metri al posto più vicino, o 99.
+   appoggio.monumenti: per ogni monumento presente, il piede (il vertice più basso entro 2 m da quattro punti presso gli angoli della pianta, al 90%, e dal centro) contro la
+   superficie più alta sotto di lui (suolo disegnato, via, altro monumento): sospeso oltre 30 cm, o sepolto oltre 1 m sotto il suolo; quanto = cm. */
+var SC_TOL=.03;
+function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return presente(s.mon,ANNO) && MON.some(function(m){ return m.mon===s.mon && vis(m.g); }); });
+  var CS=classe('scale con un gradino (o il piede) più di 25 cm sotto il suolo disegnato; quanto = cm al gradino peggiore'),
+      CP=classe('scale col piede più di 30 cm sopra la superficie che ha sotto, o col capo senza un piano entro 30 cm; quanto = cm'),
+      CA=classe('scale con un\'alzata più alta di 50 cm (fra due punti registrati); quanto = cm'),
+      CI=classe('scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un\'altra scala raggiungibile); quanto = metri, 99 oltre 30 m');
+  function nomeS(s){ return (s.nome||s.mon); }
+  function sotto(x,z,y){ var c=colonna(x,z,function(t){ return t.su; },1e-3), m=null; for(var i=0;i<c.length;i++){ if(c[i].y<=y+SC_TOL){ m=c[i].y; break; } } var s=RM.hSuolo(x,z); return m==null?s:Math.max(m,Math.min(s,y+SC_TOL)); }
+  S.forEach(function(s){ var p=s.p, i, peg=0, pp=null;
+    for(i=0;i<p.length-1;i++){ var d=RM.hSuolo(p[i][0],p[i][2])-p[i][1]; if(d>.025 && d>peg){ peg=d; pp=p[i]; } }
+    if(pp) caso(CS,pp[0],pp[2],nomeS(s)+': gradino '+Math.round(peg*U*100)+' cm sotto il suolo',Math.round(peg*U*100),{monumento:s.mon});
+    var a=p[0], su=sotto(a[0],a[2],a[1]); if(a[1]-su>SC_TOL) caso(CP,a[0],a[2],nomeS(s)+': piede '+Math.round((a[1]-su)*U*100)+' cm sopra ciò che ha sotto',Math.round((a[1]-su)*U*100),{monumento:s.mon});
+    var c=p[p.length-1], cc=colonna(c[0],c[2],function(t){ return t.su; },1e-3), ok=cc.some(function(q){ return Math.abs(q.y-c[1])<=SC_TOL; }) || Math.abs(RM.hSuolo(c[0],c[2])-c[1])<=SC_TOL;
+    if(!ok){ var near=cc.reduce(function(m,q){ return Math.min(m,Math.abs(q.y-c[1])); },Math.abs(RM.hSuolo(c[0],c[2])-c[1])); caso(CP,c[0],c[2],nomeS(s)+': capo senza piano ('+Math.round(near*U*100)+' cm)',Math.round(near*U*100),{monumento:s.mon}); }
+    var al=0; for(i=1;i<p.length;i++) al=Math.max(al,Math.abs(p[i][1]-p[i-1][1])); if(al>.05) caso(CA,a[0],a[2],nomeS(s)+': alzata di '+Math.round(al*U*100)+' cm',Math.round(al*U*100),{monumento:s.mon}); });
+  /* raggiungibili: si parte dalle scale col piede vicino a una via, a un vicolo o a un piano a terra; poi i capi delle scale raggiunte rendono raggiungibili i piani alla loro quota */
+  var R=S.map(function(){ return false; }), dist=S.map(function(){ return 99; });
+  function aTerra(t,x,z){ return t.o==='mon' && t.y<=RM.hSuolo(x,z)+.1; }
+  function cerca(s,pred){ var a=s.p[0], best=99; for(var ri=0;ri<=4;ri++){ var r=ri*.3, na=ri?12:1; for(var k=0;k<na;k++){ var an=k*Math.PI/6, x=a[0]+Math.cos(an)*r, z=a[2]+Math.sin(an)*r, tol=.1+.025*r;
+      var col=colonna(x,z,function(t){ return t.su && (t.o==='strade' || t.o==='mon'); },1e-3);
+      for(var q=0;q<col.length;q++){ var t=col[q]; if(Math.abs(t.y-a[1])>tol) continue; t={o:t.t.o,y:t.y,mi:t.t.mi}; if(pred(t,x,z)){ best=Math.min(best,r); break; } } } if(best<99) break; } return best; }
+  S.forEach(function(s,i){ var d=cerca(s,function(t,x,z){ return t.o==='strade' || aTerra(t,x,z); }); if(d<99){ R[i]=true; dist[i]=d; } });
+  for(var giro=0;giro<6;giro++){ var cambiato=false;
+    S.forEach(function(s,i){ if(R[i]) return; var a=s.p[0];
+      /* il capo di un'altra scala raggiungibile accanto al piede, o un piano dello stesso monumento (o del monumento su cui poggia) alla quota del capo di una sua scala raggiungibile */
+      var vic=S.some(function(o,j){ if(!R[j]||j===i) return false; var c=o.p[o.p.length-1]; return Math.hypot(c[0]-a[0],c[2]-a[2])<1.2 && Math.abs(c[1]-a[1])<.1; });
+      var d=vic?0:cerca(s,function(t){ if(t.o!=='mon') return false; var mm=MON[t.mi]; return S.some(function(o,j){ if(!R[j]) return false; var c=o.p[o.p.length-1]; return (o.mon===mm.mon) && Math.abs(c[1]-t.y)<.05; }); });
+      if(d<99){ R[i]=true; dist[i]=d; cambiato=true; } });
+    if(!cambiato) break; }
+  S.forEach(function(s,i){ if(R[i]) return; var a=s.p[0], b=99;      /* quanto è lontano il posto più vicino dove si cammina, anche a un'altra quota (per l'elenco) */
+    for(var r=1.5;r<=3;r+=.5){ for(var k=0;k<16&&b>=99;k++){ var an=k*Math.PI/8, x=a[0]+Math.cos(an)*r, z=a[2]+Math.sin(an)*r; if(colonna(x,z,function(t){ return t.su && t.o==='strade'; },1e-3).length) b=r; } if(b<99) break; }
+    caso(CI,a[0],a[2],nomeS(s)+': piede lontano da vie e piazze'+(b<99?' (una via a '+Math.round(b*U)+' m)':' (nessuna via entro 30 m)'),b<99?Math.round(b*U):99,{monumento:s.mon}); });
+  K['scale.sepolte']=chiudi(CS,0); K['scale.sospese']=chiudi(CP,0); K['scale.alzate']=chiudi(CA,0); K['scale.isolate']=chiudi(CI,0);
+  /* appoggio dei monumenti */
+  var CM=classe('monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm'), V=new THREE.Vector3();
+  MON.forEach(function(m){ if(!vis(m.g) || !m.g.geometry || !m.g.geometry.attributes.position) return; var g=m.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, W=m.g.matrixWorld;
+    var cx=(bb.min.x+bb.max.x)/2, cz=(bb.min.z+bb.max.z)/2, hx=(bb.max.x-bb.min.x)/2*.9, hz=(bb.max.z-bb.min.z)/2*.9;
+    /* la pianta (scatola locale) divisa in 3 x 3: in ogni cella d'angolo e in quella di mezzo il vertice più basso; il sospeso si guarda solo agli angoli (in mezzo stanno fornici, volte, corti) */
+    var hx3=(bb.max.x-bb.min.x)/3, hz3=(bb.max.z-bb.min.z)/3, cel=[[0,0],[2,0],[2,2],[0,2],[1,1]].map(function(q){ return {i:q[0],j:q[1],lo:1e9,x:0,z:0}; });
+    var P=g.attributes.position, st=Math.max(1,Math.floor(P.count/80000)), I3=new THREE.Matrix4();
+    for(var k=0;k<P.count;k+=st){ var lx=P.getX(k), lz=P.getZ(k), ci=Math.min(2,Math.floor((lx-bb.min.x)/(hx3||1))), cj=Math.min(2,Math.floor((lz-bb.min.z)/(hz3||1)));
+      for(var j=0;j<5;j++){ var q=cel[j]; if(q.i!==ci||q.j!==cj) continue; V.fromBufferAttribute(P,k).applyMatrix4(W); if(V.y<q.lo){ q.lo=V.y; q.x=V.x; q.z=V.z; } } }
+    var peg=0, dove=null, che='', gmin=Math.min.apply(null,cel.map(function(q){ return q.lo; })), soglia=gmin+Math.max(.3,(bb.max.y-bb.min.y)/3);      // una cella d'angolo che ha solo parti alte (il braccio di una statua, la cornice) non è un piede
+    cel.forEach(function(q,j){ if(q.lo>1e8) return; var s=RM.hSuolo(q.x,q.z), su=sotto(q.x,q.z,q.lo);
+      if(inAcqua(q.x,q.z)) return;      // nell'acqua (mulini, pile): il fondo non conta
+      if(j<4 && q.lo<=soglia && q.lo-su>.03 && q.lo-su>peg){ peg=q.lo-su; dove=q; che='sospeso'; }
+      else if(s-q.lo>.1 && s-q.lo-.1>peg){ peg=s-q.lo-.1; dove=q; che='sepolto'; } });
+    if(dove) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
+  K['appoggio.monumenti']=chiudi(CM,0);
+  /* le testate dei ponti (5 dicembre 2026, giro A; l'utente: «Questo ponte di legno … finisce nel vuoto?»): il piede di ogni rampa (RM.ponti[i].piedi, da rampe() in js/mura.js)
+     deve toccare il lastricato di una via entro 3 m, alla sua quota (entro 50 cm). Sull'isola Tiberina vale il piano dell'isola. Non contano i ponti chiusi o assenti in quell'anno */
+  var CT=classe('piedi delle rampe dei ponti presenti a più di 3 m dal lastricato di una via (non un vicolo), sull\'isola escluso; quanto = metri, 99 oltre 30 m');
+  (RM.ponti||[]).forEach(function(p){ if(!p.piedi) return; var st=RM.statoMonumento?RM.statoMonumento(p.id,ANNO).s0:'uso'; if(st==='assente'||st==='chiuso') return;
+    p.piedi.forEach(function(f,k){ if(RM.isolaTiberina && RM.isolaTiberina.dentro && RM.isolaTiberina.dentro(f.x,f.z)) return; var best=99;
+      for(var r=0;r<=3&&best>=99;r+=.1){ var na=r?Math.max(8,Math.round(r*40)):1; for(var j=0;j<na;j++){ var an=j*2*Math.PI/na, x=f.x+Math.cos(an)*r, z=f.z+Math.sin(an)*r;
+          if(colonna(x,z,function(t){ return t.su && t.o==='strade' && !t.vic; },1e-3).some(function(c){ return Math.abs(c.y-f.y)<.5; })){ best=r; break; } } }
+      if(best*U>3) caso(CT,f.x,f.z,(p.nome||p.id)+': testata '+(k+1)+' senza via'+(best<99?' (una via a '+Math.round(best*U)+' m)':' (nessuna via entro 30 m)'),best<99?Math.round(best*U):99,{monumento:p.id}); }); });
+  K['ponti.testate']=chiudi(CT,0); }
+
+/* ================= INGRESSI DEI MONUMENTI (5 dicembre 2026, giro A, seconda metà) =================
+   L'utente, con una cattura dall'alto di Balbo, portico d'Ottavia, Apollo, Bellona e Marcello: «Vedi altri monumenti senza una via di ingresso comunque».
+   Ogni monumento con un nome dichiara il suo ingresso (o.ingresso, tabella INGRESSI in js/monumenti.js): null non conta; 'scala' = i piedi delle sue scale registrate (verso fuori:
+   dal secondo punto al piede); 'giro' = punti lungo il contorno della pianta, 1,5 m fuori (verso fuori: dal centro); 'x+'... = il mezzo di quel lato; [x, z] = un punto.
+   Un ingresso va bene se entro 8 m davanti a lui (ventaglio di 120 gradi) c'è un posto dove si cammina alla sua quota (entro 1 m più 25 cm ogni 10 m): nastro di una via o di un
+   vicolo, o un piano di un monumento (piazza, lastricato, gradini, anche dello stesso monumento) che non sia la scala da cui parte, e se nei 6 m davanti non c'è una casa o un
+   altro monumento più alto di 2 m. Il monumento conta se nessun suo ingresso va bene; quanto = metri al posto più vicino (99 oltre 30 m), o 0 se è chiuso davanti. */
+function ingressi(K){ var C=classe('monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)');
+  var IS=RM.isolati||[], H={}, V=new THREE.Vector3();
+  IS.forEach(function(b,i){ if((b.nasce && ANNO<b.nasce) || (b.via && ANNO>=b.via-1)) return; var cx=Math.floor(b.x/6), cz=Math.floor(b.z/6); for(var a=-1;a<=1;a++) for(var c=-1;c<=1;c++){ var kk=(cx+a)+','+(cz+c); (H[kk]||(H[kk]=[])).push(i); } });
+  function inCasa(x,z){ var L=H[Math.floor(x/6)+','+Math.floor(z/6)]||[]; for(var i=0;i<L.length;i++){ var b=IS[L[i]], dx=x-b.x, dz=z-b.z, ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2-.05 && Math.abs(dx*sa+dz*ca)<b.d/2-.05) return true; } return false; }
+  function quotaDi(x,z){ var c=colonna(x,z,function(t){ return t.su && (t.o==='strade'||t.o==='mon'); },1e-3), s=RM.hSuolo(x,z); for(var i=0;i<c.length;i++) if(c[i].y<=s+.4) return Math.max(s,c[i].y); return s; }
+  /* un ingresso: punto (x, z), quota y, verso fuori (dx, dz), scala da escludere (i suoi triangoli stanno entro 1 m dal piede, dietro) */
+  function prova(e,mi){ var bloc=false, r, k, x, z;
+    for(r=.15;r<=.6&&!bloc;r+=.15){ x=e.x+e.dx*r; z=e.z+e.dz*r; if(inCasa(x,z)) bloc=true;
+      else if(colonna(x,z,function(t){ return t.su && t.o==='mon' && t.mi!==mi; },1e-3).some(function(c){ return c.y>e.y+.2; })) bloc=true; }
+    var best=99;
+    for(r=.1;r<=3&&best>=99;r+=.1){ for(k=-4;k<=4;k++){ var an=k*Math.PI/12, ca=Math.cos(an), sa=Math.sin(an), ux=e.dx*ca-e.dz*sa, uz=e.dx*sa+e.dz*ca; x=e.x+ux*r; z=e.z+uz*r;
+        var tol=.1+.025*r, col=colonna(x,z,function(t){ return t.su && (t.o==='strade'||t.o==='mon'); },1e-3);
+        if(col.some(function(c){ return Math.abs(c.y-e.y)<=tol && !(c.t.o==='mon' && c.t.mi===mi && r<.12); })){ best=r; break; } } }
+    return {bloc:bloc, d:best}; }
+  MON.forEach(function(m){ var o=m.o; if(!o || !o.nome || o.ingresso===null || !vis(m.g) || !m.g.geometry) return; if(!presente(o.id,ANNO)) return;
+    var g=m.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, W=m.g.matrixWorld, E=[], cxl=(bb.min.x+bb.max.x)/2, czl=(bb.min.z+bb.max.z)/2;
+    function mondo(lx,lz){ V.set(lx,0,lz).applyMatrix4(W); return [V.x,V.z]; }
+    function aggiungi(lx,lz,vx,vz){ var p=mondo(lx,lz), q=mondo(lx+vx,lz+vz), dx=q[0]-p[0], dz=q[1]-p[1], L=Math.hypot(dx,dz)||1; dx/=L; dz/=L; var x=p[0]+dx*.15, z=p[1]+dz*.15; E.push({x:x,z:z,dx:dx,dz:dz,y:quotaDi(x,z)}); }
+    var ing=o.ingresso, lista=Array.isArray(ing)?ing:[ing];
+    if(ing==null){ caso(C,o.x,o.z,o.nome+': ingresso non dichiarato',99,{monumento:o.id}); return; }
+    lista.forEach(function(q){
+      if(q==='scala') (RM.scale||[]).forEach(function(s){ if(s.mon!==o.id) return; var a=s.p[0], b=s.p[1]||a, dx=a[0]-b[0], dz=a[2]-b[2], L=Math.hypot(dx,dz)||1; E.push({x:a[0]+dx/L*.05,z:a[2]+dz/L*.05,dx:dx/L,dz:dz/L,y:a[1]}); });
+      else if(q==='giro'){ var n=10, i; for(i=0;i<n;i++){ var t=(i+.5)/n, lx=bb.min.x+(bb.max.x-bb.min.x)*t, lz=bb.min.z+(bb.max.z-bb.min.z)*t;
+          aggiungi(lx,bb.min.z,0,-1); aggiungi(lx,bb.max.z,0,1); aggiungi(bb.min.x,lz,-1,0); aggiungi(bb.max.x,lz,1,0); } }
+      else if(q==='x+') aggiungi(bb.max.x,czl,1,0); else if(q==='x-') aggiungi(bb.min.x,czl,-1,0); else if(q==='z+') aggiungi(cxl,bb.max.z,0,1); else if(q==='z-') aggiungi(cxl,bb.min.z,0,-1);
+      else if(Array.isArray(q)) aggiungi(q[0],q[1],q[0]-cxl,q[1]-czl); });
+    if(!E.length){ caso(C,o.x,o.z,o.nome+': nessun ingresso trovato ('+JSON.stringify(ing)+')',99,{monumento:o.id}); return; }
+    var ok=false, bd=99, chiuso=0;
+    for(var i=0;i<E.length&&!ok;i++){ var r=prova(E[i],m.i); if(!r.bloc && r.d*U<=8) ok=true; else { if(r.bloc) chiuso++; else bd=Math.min(bd,r.d); } }
+    if(!ok) caso(C,o.x,o.z,o.nome+': '+(bd<99?'il posto più vicino dove si cammina a '+Math.round(bd*U)+' m':(chiuso===E.length?'chiuso davanti':'nessuna via entro 30 m'))+(chiuso?' ('+chiuso+' ingressi chiusi davanti)':''),bd<99?Math.round(bd*U):(chiuso===E.length?0:99),{monumento:o.id}); });
+  K['ingressi.monumenti']=chiudi(C,0); }
+
 /* ================= INGOMBRI ================= */
 var HS={};
 function hsCella(x,z){ var k=Math.round(x*2)*100000+Math.round(z*2); var v=HS[k]; if(v===undefined) v=HS[k]=RM.hSuolo(Math.round(x*2)/2,Math.round(z*2)/2); return v; }      // il suolo al centro della cella di 5 m (basta per le impronte)
@@ -446,7 +555,7 @@ window.RM_collaudo=async function(op){ op=op||{}; var t0=performance.now(), anno
     RM_pagina.anno(anno); RM.scene.updateMatrixWorld(true);
     elencaMonumenti(); prepara(); tempi.prepara=Math.round(performance.now()-t); }
   var K={}, dt;
-  var passi=[['strade',strade],['piani',piani],['acquedotti',acquedotti],['appoggio',appoggio],['ingombri',ingombri],['facce',facce],['gente',gente]];
+  var passi=[['strade',strade],['piani',piani],['acquedotti',acquedotti],['appoggio',appoggio],['scale',scaleEAppoggio],['ingressi',ingressi],['ingombri',ingombri],['facce',facce],['gente',gente]];
   var datiOut=null;
   for(var p=0;p<passi.length;p++){ if(op.solo && op.solo.indexOf(passi[p][0])<0) continue; t=performance.now(); try{ passi[p][1](K); }catch(e){ K['errore.'+passi[p][0]]={n:1,soglia:'errore nel collaudo',casi:[{x:0,z:0,che:String(e&&e.stack||e).slice(0,400),quanto:1}]}; } tempi[passi[p][0]]=Math.round(performance.now()-t); await attesa(0); }
   if(!op.solo || op.solo.indexOf('dati')>=0) datiOut=dati(K);
