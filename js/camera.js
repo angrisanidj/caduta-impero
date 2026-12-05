@@ -120,32 +120,47 @@
   /* sposta l'occhio da a verso b a passi di 8 cm al più; dove urta prova a scivolare (solo x, solo z, solo quota); restituisce il punto raggiunto in a */
   function muovi(a,b){
     var dx=b.x-a.x, dy=b.y-a.y, dz=b.z-a.z, L=Math.sqrt(dx*dx+dy*dy+dz*dz); if(L<1e-6) return;
-    var n=Math.min(60,Math.ceil(L/.08)); dx/=n; dy/=n; dz/=n; daP.x=1e9;
+    var n=Math.min(600,Math.ceil(L/.08)); dx/=n; dy/=n; dz/=n; daP.x=1e9;      // passi di 80 cm al più anche nei gesti veloci (con 60 passi un salto di oltre 48 m in un fotogramma poteva scavalcare un muro)
     for(var s=0;s<n;s++){
       if(prova(a,a.x+dx,a.y+dy,a.z+dz) || prova(a,a.x+dx,a.y,a.z) || prova(a,a.x,a.y,a.z+dz) || prova(a,a.x,a.y+dy,a.z)) a.copy(q);
       else { conta.urti++; break; } } }
   /* ---- ogni fotogramma, dopo i controlli (js/base.js) ---- */
+  /* Il piano vicino (5 dicembre 2026, sera; l'utente dall'iPhone: «Alcune parti del Campidoglio ancora vanno dentro quando passo con la camera»). La camera taglia via
+     tutto ciò che sta a meno di RM.camera.near dall'occhio, e near vale 2 unità, cioè 20 m (js/base.js): fermarsi a 80 cm da un muro non bastava, il muro spariva lo stesso
+     e si vedeva dentro. Finché guida il visitatore il piano vicino scende a 60 cm quando l'occhio sta sotto la cosa più alta dei riquadri attorno (o vicino a terra) e
+     risale a 20 m sopra i tetti, dove la profondità serve fine per le cose lontane. Gli effetti a tutto schermo leggono già il valore vero (RM.post.disegna). Quando il
+     vincolo si spegne (regia, scene, spaccato) torna quello di prima. */
+  var NEAR0=RM.camera.near, NEAR_MIN=.06, nearMio=false, ALTO_IGNOTO=5;
+  function pianoVicino(nv){ var c=RM.camera; if(Math.abs(c.near-nv)>nv*.04){ c.near=nv; c.updateProjectionMatrix(); } }
+  function cimaAttorno(x,z,g){ var top=-1e9, k, rr; for(k=0;k<4;k++){ rr=riquadro(x+(k&1?2:-2),z+(k&2?2:-2)); top=Math.max(top,(rr&&rr.pronto)?rr.alto:g+ALTO_IGNOTO); } return top; }      // la cosa più alta entro 20 m; dove la pianta non c'è ancora si suppone 50 m
+  function regolaVicino(cam,g){ var hh=cam.y-g+OCCHIO, lib=Math.max(0,cam.y-cimaAttorno(cam.x,cam.z,g)); nearMio=true; pianoVicino(Math.min(NEAR0,Math.max(NEAR_MIN,Math.min(hh*.4,NEAR_MIN+lib*.5)))); }
+  var urgente=false, fermoDa=0;
   RM.dopoControlli=function(){
     var v=RM.voloAttivo?RM.voloAttivo():null;
     if(v && !v.utente) mano=false;
-    if(RM.cameraLibera || !mano || RM.senzaGiro || (RM.spaccato && RM.spaccato.aperto && RM.spaccato.aperto())){ ha=false; return; }
+    if(RM.cameraLibera || !mano || RM.senzaGiro || (RM.spaccato && RM.spaccato.aperto && RM.spaccato.aperto())){ ha=false; if(nearMio){ nearMio=false; pianoVicino(NEAR0); } return; }
     var cam=RM.camera.position, t=RM.controlli.target, gt=RM.hSuolo(t.x,t.z);
     if(t.y<gt) t.y=gt;      // il punto guardato non sotto terra
     var g=suolo(cam.x,cam.z);
     if(!ha){ p0.copy(cam); if(p0.y<g) p0.y=g; ha=true; }
     if(cam.y<g) cam.y=g;
-    if(cam.x===p0.x && cam.y===p0.y && cam.z===p0.z) return;
+    if(cam.x===p0.x && cam.y===p0.y && cam.z===p0.z){ regolaVicino(cam,g); return; }
     var r=riquadro(cam.x,cam.z);
     var kq=chiave(Math.floor(cam.x/CH),Math.floor(cam.z/CH));
-    if(cam.y-g<80 && kq!==chiesto && (!r||!r.pronto||coda.length)){ chiedi(cam.x,cam.z,8); chiesto=kq; }      // sotto gli 800 m si prepara la pianta attorno, prima che serva (una volta per riquadro)
-    if(Math.max(p0.y,cam.y)-g>60){ p0.copy(cam); return; }      // alto sopra la città: nessun urto possibile
+    if(cam.y-g<80 && (!r || (kq!==chiesto && (!r.pronto||coda.length)))){ chiedi(cam.x,cam.z,8); chiesto=kq; r=riquadro(cam.x,cam.z); }      // sotto gli 800 m si prepara la pianta attorno, prima che serva (una volta per riquadro; sempre se il riquadro manca)
+    if(Math.max(p0.y,cam.y)-g>60){ p0.copy(cam); fermoDa=0; regolaVicino(cam,g); return; }      // alto sopra la città: nessun urto possibile
+    if((!r||!r.pronto) && cam.y-g<8){ urgente=true;      // la pianta di qui non è ancora pronta e si è già bassi: si costruisce più in fretta (fette più lunghe, qui sotto)…
+      if(cam.y-g<4){ var ora=performance.now(); if(!fermoDa) fermoDa=ora;      // …e sotto i 40 m l'occhio aspetta dov'è, al più un secondo e mezzo: prima, in quei momenti, passava i muri
+        if(ora-fermoDa<1500){ cam.copy(p0); if(cam.y<suolo(cam.x,cam.z)) cam.y=suolo(cam.x,cam.z); regolaVicino(cam,suolo(cam.x,cam.z)); return; } } }
+    else fermoDa=0;
     cur.copy(p0); muovi(cur,cam); cam.copy(cur); p0.copy(cur);
+    regolaVicino(cam,suolo(cam.x,cam.z));
   };
   function gesto(){ mano=true; }
   RM.renderer.domElement.addEventListener('pointerdown',gesto);
   RM.renderer.domElement.addEventListener('wheel',gesto,{passive:true});
   RM.controlli.addEventListener('start',gesto);
-  RM.frame.push(function(){ if(coda.length && mano) lavora(FETTA); });
+  RM.frame.push(function(){ if(coda.length && mano) lavora(urgente?(TOCCO?6:8):FETTA); urgente=false; });      // fette di 6-8 millesimi solo finché l'occhio è basso dove la pianta manca (pochi fotogrammi)
   RM.moduli.push(function(anno){ if(anno!==annoR){ annoR=anno; riq.clear(); ultimo=null; coda.length=0; ha=false; chiesto=null; } });      // ogni anno ha le sue case e i suoi monumenti: la pianta si rifà quando serve
   RM.vincoloCamera={ urta:urta, attraversa:attraversa, conta:conta, mano:function(s){ mano=s!==false; ha=false; },
     tutto:function(x,z,rag){ chiedi(x,z,rag); var t0=performance.now(); while(coda.length) lavora(1e6); return performance.now()-t0; },
