@@ -2896,3 +2896,127 @@ Il terreno non è stato toccato. Al primo tentativo la scala scendeva fino al pu
 
 - Fotografia guardata (Wikimedia Commons): «Bronze doors San Giovanni in Laterano 2006-09-07.jpg» (Jastrow, CC BY 2.5): i battenti di bronzo antichi della Curia, portati in San Giovanni in Laterano nel Seicento, a riquadri bordati di borchie e stelle; oggi verdi di patina (colore medio della parte centrale della fotografia: 75, 85, 62). Nessuna doratura.
 - Nel modello i battenti erano del bronzo dorato dei tetti (`P.bronzo`, che lo shader rende lucido: da terra giallo oro acceso). Ora sono del bronzo scuro delle statue (`P.statua`, colore della tavolozza, nessun materiale nuovo), in `curiaAula`, quindi anche per Sant'Adriano. Il verde di oggi è patina e non è disegnato: è una scelta, perché nessuna fonte letta dice di che colore fosse il bronzo fra il 300 e l'852. Riquadri e borchie non sono disegnati.
+
+## Giro 3 ter: archi, porte, caserme (5 dicembre 2026)
+
+### Passo 0: la pianta delle regioni delle case
+
+`PIANTA_REG` di `js/citta.js` rifatta da `js/regioni.js` com'è oggi (celle di 40 m; per ogni cella `RM.dentroMura` e `RM.regioni.regioneIn` al centro, come nello script del 27 novembre, riscritto nello scratchpad del giro). Celle cambiate: 124 su 33.532. Le cause: i punti nuovi delle caserme e dei magazzini di Agrippa, il tracciato fine delle mura del 3 dicembre (celle sul bordo che entrano o escono) e il vico Patricio, che dal 4 dicembre parte dall'Argileto e sposta il confine fra IV e VI (è uno dei confini «veri» di `VINC` in `js/regioni.js`). Case che cambiano regione: 24 (sei della Suburra fra x 41 e 56 passano dalla IV alla VI, due dalla IV alla VIII, sei dalla I alla II lungo l'Appia, due dalla II alla IV, due dalla XI alla VIII al Velabro, tre dalla VI alla VII presso la via Lata; tre in Trastevere entrano o escono per il bordo delle mura). Il numero delle case non cambia (2.383) e nessuna si sposta; una sola cambia forma (a x -5,6, z -75,6, da insula a insula a L), perché la forma si sceglie anche con il peso della regione.
+
+### Passo 1: le strade sotto gli archi
+
+Il difetto: sotto ogni arco e ogni porta la via si stringeva a imbuto (`RM.strozzature` restringeva la carreggiata in 3,5 m fino alla luce del fornice), col cordolo che entrava in diagonale nel lastricato. Una via vera passa sotto un arco col suo lastricato intero fino alle facce dei piloni: i piloni stanno sul lastricato o ai suoi lati.
+
+Fonti lette (Platner e Ashby, pagina collettiva `arcus.html` e voci `Arcus_Claudii.html`, `Arco_di_Portogallo.html`, `Via_Flaminia.html`; Lanciani, *The Ruins and Excavations of Ancient Rome*, 1897):
+- Arcus Novus: «the marble arch, adorned with trophies, which spanned the via Lata» (abbattuto nel 1491).
+- Arco di Claudio: l'arco dell'acqua Vergine «where this aqueduct crossed the via Lata».
+- Arco di Portogallo: «an arch over the via Lata», «a single archway flanked on each side with two columns».
+- Arco di Gallieno: fornice largo 7,30 m, profondo 3,50 (già nel modello).
+- Arco di Graziano: «probably spanned its southern approach» (la testata del ponte Elio): nel modello la via 7 passa 9 m più in là e l'arco sta sul prato.
+- Via Flaminia: «The modern Corso coincides absolutely with the ancient line»; nessuna larghezza. Lanciani non dà la larghezza della via Lata né dell'Appia (dà solo i 17,50 m del lastricato attorno al Colosseo). La riserva 456 resta: i 16 m delle vie grandi non hanno una fonte letta.
+
+| Che cosa | Fonte | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Tutte le strettoie | — | la via si stringe in 3,5 m fino alla luce del fornice (imbuto) | due valori nuovi per voce di `RM.strozzature` (ottavo e nono: mezza profondità dell'arco e mezza larghezza del passaggio, in unità): la via resta larga fino alla faccia dell'arco, sotto l'arco ha la larghezza del passaggio con un taglio netto (due sezioni del nastro sulle due facce, `stradeIncroci` in `js/base.js`); il marciapiede finisce contro la faccia del pilone | i piloni che cadono sulla carreggiata coprono il lastricato |
+| Arcus Novus | «spanned the via Lata» | arco di 11 m su una via di 16, via a imbuto | arco largo 16,6 m (`arcoUno`, fornice 7 m alto 10,5, alto 16 con cornice e attico di marmo); la via passa intera sotto il fornice e sotto i piloni | larghezza dei piloni, altezza, attico: schema; trofei non disegnati (detto in scheda) |
+| Arco di Claudio | «crossed the via Lata» | arco di 13 m, via a imbuto | arco largo 16,6 m, via intera fino alle facce, sotto l'arco larga 11 m (la pila dell'acquedotto accanto sta fuori dal lastricato) | misure: schema |
+| Arco di Portogallo | «over the via Lata», un fornice con due colonne per lato | arco di 13 m, via a imbuto | arco largo 16,6 m con le quattro colonne, la via intera sotto | misure: schema |
+| Arco di Tito, Gallieno, Valentiniano, porte delle mura | — | imbuto | nessun restringimento: il fornice (o la porta) è largo quanto la via o la via passa fra i piloni | da terra non guardati Tito e porta Prenestina (vedute fallite) |
+| Arco di Druso, porta Tiburtina, porta Prenestina | arcate di acquedotto | imbuto | taglio netto alla faccia dell'arco, larghezza del fornice sotto | — |
+| Arco di Dolabella | — | imbuto | invariato: la via attraversa l'arco di sbieco e le pile dell'acquedotto accanto cadrebbero sul lastricato (il collaudo le contava) | resta l'imbuto (riserva 624) |
+| Archi del foro di Nerva | — | imbuto | taglio netto | — |
+
+Carri, muli e lettighe usano `RM.strozzature` solo per stare nella luce del fornice (`strettoie` in `js/vita.js`): con i valori nuovi passano dentro il fornice come prima. Il collaudo (`--svelto`) dopo il passo: nessuna classe peggiorata; dopo la prima prova `acquedotti.pileSullaVia` saliva di 2 (la pila dell'acqua Vergine accanto all'arco di Claudio sotto la via intera e Dolabella): corretti col passaggio di 11 m a Claudio e lasciando Dolabella com'era.
+
+#### Passo 1, aggiunta: la quota degli archi (l'arco di Tito sospeso)
+
+L'utente, dall'iPhone: «L'arco di Tito è sospeso a mezz'aria?». Causa: `arcotito` ha `come:'venere'` e stava sul piano di Venere e Roma; dal 4 dicembre i ripiani delle vie («salita all'arco di Tito», vie 19 e 38) hanno abbassato il terreno sotto la via, che gli passa sotto (la via 14 a 0,2 m dal centro), e l'arco è restato circa 10 m sopra il lastricato, su un dosso. Rimedio (`SU_VIA` e `suVia` in `js/monumenti.js`): gli archi sotto cui passa una via poggiano col piede 20 cm sotto il punto più basso fra la via (`RM.quotaStrada`) e il suolo disegnato (`RM.hSuolo`) ai quattro angoli della pianta e al centro. Venere e Roma non cambia.
+
+Misura per tutte le voci di `RM.strozzature`: piede dei piloni meno suolo disegnato ai quattro angoli della pianta, in metri (positivo: sospeso; negativo: sepolto), anno 300.
+
+| Arco | Prima | Ora |
+|---|---|---|
+| Arco di Tito | +9,8 / +10,4 / +10,3 / +10,0 | -0,7 / -0,2 / -0,3 / -0,8 (via sopra il piede di 1,6 m a un angolo: il lastricato sale lungo l'arco) |
+| Arco di Portogallo | +0,9 ai quattro angoli | -0,2 |
+| Arco di Claudio | -0,6 / -0,7 / -0,7 / -0,6 | -0,2 / -0,3 / -0,3 / -0,2 |
+| Arcus Novus | -0,5 / -0,7 / -0,7 / -0,5 | -0,2 / -0,4 / -0,4 / -0,2 |
+| Arco di Gallieno | -1,0 / -1,0 / -0,6 / -0,6 | -0,6 / -0,6 / -0,2 / -0,2 (pendio di 40 cm) |
+| Arco di Valentiniano | -1,0 / -0,8 / -0,4 / -0,8 | -0,8 / -0,6 / -0,2 / -0,6 (pendio di 60 cm) |
+| Arco di Graziano | -0,7 / -0,7 / -0,8 / -0,8 | -0,2 / -0,2 / -0,3 / -0,3 |
+| Arco di Tiberio | -0,4 / -0,3 / -0,2 / -0,2 | uguale (era già entro i 30 cm salvo un angolo) |
+| Arco di Dolabella | +0,8 / +0,4 / +0,2 / +0,4 | invariato: la muratura dell'acquedotto sopra l'arco (`attico` in `js/mura.js`) sta a una quota sua e si staccherebbe (riserva 627) |
+| Archi del foro di Nerva, arco di Druso, la via Lata stretta | non sono monumenti a sé (pezzi del foro di Nerva e campate degli acquedotti) | non misurati come archi |
+| Porte delle mura (15 voci) | base 3 m sotto il punto più basso del suolo sotto la porta (fondazione voluta, `js/mura.js`, riga «la base»): nessuna sospesa | invariate |
+
+Sui pendii (Gallieno, Valentiniano, Tito) gli angoli a monte restano sepolti quanto il dislivello sotto la pianta: un arco non si piega. Il corteo del 274: la folla che cadrebbe sotto l'arco non si disegnava neanche prima (il raggio dall'alto colpiva l'arco sospeso), le figure sono le stesse.
+
+### Passo 2: lo spiazzo nudo attorno alle caserme
+
+Nessuna fonte nuova: è una regola del modello. Prima, con le esclusioni tardive di `js/citta.js` (zone `tardi` delle caserme e dei magazzini aggiunti dopo che le case avevano preso il rango), un lotto che toccava la caserma provava la misura di prima e quella stretta della nascita, sempre attorno al suo centro, e se toccava ancora si toglieva intero: attorno all'excubitorium della VII coorte (una casa di 30 x 25 m) restava uno spiazzo nudo di circa 100 m. Ora (`parte()` in `js/citta.js`) si prova anche il rettangolo più grande dentro il lotto, girato come il lotto e col centro spostato, che resta ad almeno 8 m dalla caserma (una via davanti ai muri e al portale) e non tocca una via tarda; il lotto si toglie solo se non c'è posto per una casa di almeno 8 x 8 m. I ranghi d'abbandono sono scritti prima, quindi le altre case non cambiano.
+
+Case: 2.383 prima, 2.400 dopo; lotti tolti da 20 a 3 (i tre dei Castra Nova al centro delle strigae). I 17 lotti che tornano, con la misura nuova: 3 attorno alla caserma della I coorte dei vigili (una di 9 x 36 m sul lato ovest, a 8 m dal portale), 1 ai Castra Misenatium, 6 attorno ai Castra Peregrina, 4 attorno all'excubitorium della VII coorte, 1 accanto ai magazzini di Agrippa, 2 ai margini dei Castra Nova (uno di 17 x 9 m in mezzo allo spiazzo). Le altre 2.383 case: posto, misura, specie, forma, quota, ranghi e anno d'abbandono identici (confronto casa per casa con la copia del passo 1). Le forme 6 e 7 tornano semplici se la casa diventa troppo piccola.
+
+Per anno (i lotti dei Castra Nova che tornano liberi dal 313 dove non c'è il Laterano): non fatto. Le case del modello possono sparire in un anno (campo `dal` delle zone) ma non nascere dopo, salvo quelle del Borgo (`b.nasce`), che seguono un'altra regola (non si svuotano, specie bassa); servirebbe un campo nuovo e toccherebbe i ranghi. Riserva 628.
+
+Dopo il passo 3 (portali): due case tornate stavano davanti alla porta della I coorte dei vigili e dell'excubitorium. Ognuna delle due ha avuto una seconda zona libera, un passaggio dalla porta alla via (largo 12 e 6 m). TOLTA alla fine del giro: cambiava le case attorno e la classe `gente` del collaudo nel 410 passava da 75 a 83 (base 59, tolleranza 20; con i soli lotti del passo 2 resta a 75). Le due case restano davanti alle porte (riserva 628).
+
+### Passo 3: le forme delle caserme
+
+Guardate prima:
+- Liverani, Haynes, Bosman 2022 (PDF a lettura libera su flore.unifi.it, già nello scratchpad del giro 3 bis): la ricostruzione della fig. 2 (immagini estratte dal PDF): strigae come corpi lunghi a due piani, in coppie, coi portici che si guardano; recinto merlato con torri; i principia col cortile. Il testo: «strigae, dotate di portici su cui si aprivano le porte di accesso agli alloggi», «un piano superiore», nella più orientale «un sotterraneo con funzioni di magazzino».
+- Caserma dei vigili di Ostia: pianta delle fasi (Wikimedia Commons, «OstiaAnticaCasermaVigiliSchemaPianteFasi.jpg», MM, pubblico dominio): celle attorno al cortile, l'Augusteo in fondo; fotografie del sacello e dei muri (Commons: «Shrine Caserma dei Vigili Ostia Antica 2006-09-08.jpg», Jastrow, CC BY 2.5; «Italy-0269 - Barracks of the Fire Brigade (5147340374).jpg», Dennis G. Jarvis, CC BY-SA 2.0): tutto mattone a vista. Testo di ostia-antica.org: «The main entrance was on the east side (vestibule 1). Here the facade is flanked by several small rooms that have been called bars». Nessuna fotografia letta mostra un portale con lesene e frontone: per questo la I coorte ha un vestibolo fra botteghe e non un portale ornato.
+- Excubitorium della VII coorte (Commons: «Excubitorium dei Cohortes Vigilum - Trastevere, Roma.jpg», Marten253, CC BY 3.0: dentro, la porta col frontone di mattone del larario; «Excubitorium in Trastevere.jpg», Sarah Nichols, CC BY-SA 2.0: fuori, un muro di mattone alto): mattone, una casa.
+- Una porta dei Castra Praetoria: non guardata (Commons ha risposto «too many requests» per mezz'ora).
+- Frammento 36 della pianta marmorea (I coorte): tre tentativi su formaurbis.stanford.edu, nessuna risposta (due senza risposta, uno 403). Resta non letto.
+
+| Che cosa | Fonte o immagine | Modello prima | Modello ora | Scarto, scelte |
+|---|---|---|---|---|
+| Strigae dei Castra Nova | Liverani e altri, testo e fig. 2 | un magazzino (`horreum`) di cinque corpi con i corpi di testata ciechi verso la via del Laterano | `strigae()` in `js/monumenti.js`: tre coppie di corpi lunghi a due piani (alti 7,5 m, larghi 8), portico di pilastri di mattone sul lato che guarda il cortiletto della coppia, porte degli alloggi sotto il portico, finestre del piano di sopra sui due lati, due finestre per piano sulle testate | numero, misure, finestre: schema; sotterraneo non disegnato |
+| Portale della I coorte | Ostia: vestibolo fra le botteghe | portale dei magazzini di Ostia (due semicolonne e frontone) | fornice di mattone senza colonne, due porte di botteghe per lato (`portale:'vestibolo'` di `horreum`) | confronto con Ostia, non una misura |
+| Porta dell'excubitorium | una casa privata | lo stesso portale | una porta di casa nella cornice di mattone (`portale:'casa'`) | misure: schema |
+| Ingressi dei Castra Peregrina e Misenatium | le fonti non li descrivono | lo stesso portale | fornice di mattone fra due pilastri, senza frontone (`portale:'arco'`) | schema, detto in scheda |
+| Magazzini di Agrippa, principia dei Castra Nova | — | portale dei magazzini di Ostia | invariato (per i magazzini è il confronto giusto; per i principia resta una scelta) | — |
+| Muri | Ostia e excubitorium: mattone | `P.mattone` (lo stesso mattone delle mura, tinta decisa il 29 novembre sulle fotografie) | invariato | da terra al sole il mattone del modello è chiaro |
+
+Nessun materiale nuovo: `strigae()` usa la tavolozza (`P.mattone`, `P.coppi`) e i vani scuri (`B.aperture`).
+
+### Passo 4: le strade delle porte nuove (nessuna strada disegnata)
+
+Piante guardate (immagini, nello scratchpad del giro; restano fuori dalla pagina):
+
+- Lanciani, Forma Urbis Romae, tavola d'insieme (Synopsis 1): segna una strada a porta Pinciana (la Salaria Vetus verso fuori, a nord-est, e una linea nord-sud dentro), a porta Chiusa (la via che passa dalla porta verso il Viminale), a porta Metronia (una via dentro, verso la porta) e a porta Ardeatina (la via Ardeatina verso dentro, a nord-nord-ovest). Riportata sul modello con sette porte come punti d'appoggio, la tavola ha scarti da 30 a 150 m: a quella scala le strade sono uno schema, non un tracciato.
+- Forma Urbis, tavola 11: a porta Chiusa, «PORTA INTER AGGERES», la scritta «VIA A PORTA VIMINALI AD VIAM TIBVRTINAM DVCENS» lungo il lato sud dei Castra; i due capi escono dalla tavola, e la rete del modello più vicina sta a 520-700 m: la via finirebbe nel nulla da tutte e due le parti (la classe `strade.capi` del collaudo peggiorerebbe).
+- Forma Urbis, tavola 46: porta Ardeatina sotto il bastione di Sangallo, senza una strada disegnata; a ovest di porta Appia una «POSTERVLA ?» e un «SEPVLCR».
+
+Decisione: nessuna strada aggiunta. Le piante guardate danno la direzione, non un tracciato con due capi su vie del modello. La strada interna di porta Aurelia (riserva 408) non è stata riprovata: il giro 3 l'aveva provata e tolta e non c'è una pianta nuova.
+
+### Passo 5: la posterula di Vigna Casali
+
+Richmond 1930 (testo di archive.org, `citywallofimperi0000unse_t5t0`), pp. 232-233, «Postern of Vigna Casali»: «This Gateway lies in the eleventh curtain west of Porta Appia»; «the Gateway has been inserted in an earlier entrance connected with a tomb»; dietro la porta «a high structure with travertine casing and mouldings»; il vecchio ingresso è «a beautiful door in brickwork, flanked by pilasters with caps of terra-cotta», con un arco di tegole e una cornice di terracotta sopra; i costruttori delle mura «equipped it with a tower based on the early tomb, reduced the opening to nine and a half feet, and provided it with travertine imposts and flat arch». Per le posterule Richmond scrive che sembrano murate presto, forse insieme a porta Ostiense Ovest (murata al tempo di Massenzio). A p. 12 la stessa posterula è fra le tombe prese nel muro. P. 234: la «Doorway of Vigna Casali», nel tredicesimo tratto, due tratti più a ovest, è una porticina di uso ignoto.
+
+| Cosa | Fonte | Modello |
+|---|---|---|
+| Posto | undicesimo tratto a ovest di porta Appia; porta Ardeatina fra la dodicesima e la tredicesima torre | 65 m di cinta a est di porta Ardeatina (401 m di cinta fra le due porte nel modello, circa 32 m a tratto): stima |
+| Apertura | 2,9 m, spalle di travertino, architrave piatto | 2,9 m, spalle e architrave di travertino, alta 3,6 m (altezza: schema) |
+| Vecchio ingresso | porta di mattone fra pilastri con capitelli di terracotta, arco di tegole, cornice | pilastri di mattone, capitelli e cornice color terracotta, arco di mattone sulla faccia esterna (misure: schema) |
+| Torre | «based on the early tomb» | torre quadrata accanto alla porta (lato e misure: schema) |
+| Tomba dietro | alta, rivestita di travertino, con modanature; il muro le passa sopra | un blocco di travertino con una cornice, dietro la porta, sotto il muro (misure: schema) |
+| Murata | «at an early date» | dal 309, come porta Ostiense Ovest (scelta) |
+
+Non disegnati: la tomba piccola a due piani davanti alla torre (ne restano tracce), la porticina del tredicesimo tratto. Le altre tombe prese nel muro di p. 12 non si disegnano: Cornelia Vatiena «built into the west tower» di porta Salaria e la tomba alla terza torre a ovest di porta Flaminia stanno dentro le torri e non se ne conosce la forma; Eurisace, Haterio, Sulpicio Massimo, la piramide c'erano già; Sulpicio Platorino resta fuori (riserva 308). I contrafforti del 442 (Richmond p. 88) erano già nel modello dal 5 dicembre (`RM.contrafforti442` in `js/mura.js`, commit 6f341ca): nulla da aggiungere.
+
+### Passo 6: lo scarto di quota alla base dei gruppi
+
+Nessuna fonte: è un difetto del codice. `suSuolo` (usata da `suZoccolo` e `muroSu`: caserme, magazzini di Agrippa, torri di Leone IV, piazzale del mausoleo di Adriano, lastricato del Colosseo) misurava il suolo da `quota(X, Z)`, il minimo di `RM.h` in 50 m, mentre il gruppo di un monumento fuori da `PENDIO` sta a `RM.hGrezza` del centro meno 10 cm. Ora misura dalla base vera del gruppo (`baseGruppo` in `js/monumenti.js`; anche la catena delle torri di Leone IV, che ora sta al pelo dell'acqua del modello).
+
+| Monumento | Base del gruppo sopra quota(), prima | Vertici bassi: il più alto sopra il suolo disegnato, prima / ora |
+|---|---|---|
+| Castra Peregrina | 3,42 m | 2,27 / -1,16 m |
+| Excubitorium della VII coorte | 2,25 m | 4,05 / 1,80 m (parti interne a meno di 3 m dal fondo, non lo zoccolo) |
+| Castra Misenatium | 2,17 m | 0,99 / -1,18 m |
+| Caserma della I coorte | 1,25 m | 0,06 / -1,20 m |
+| Magazzini di Agrippa | 0,87 m | 2,33 / 1,46 m (come sopra) |
+| Torri di Leone IV | 4,84 m | la catena era circa 4,8 m sopra il pelo dell'acqua; ora ci sta sopra di 2 cm |
+| Colosseo (lastricato), mausoleo di Adriano (piazzale), Castra Nova | 0,50 m | 50 cm più in basso: il lastricato del Colosseo e il piazzale di Adriano stavano mezzo metro più alti di come sono calcolati; guardato da terra solo il Colosseo nel 300 (nessuna differenza leggibile) |
+
+Non toccati: gli altri usi di `quota(X, Z)` come base (horti: `viale`, `recinto`, `aiuole`, `muroLinea`, `terrazza`, `statueH`, `parterre`; `luogo`; `suTerreno` a San Pietro e alla basilica di Claudio): per quelli in `PENDIO` la base è giusta, per gli altri non è stato misurato.

@@ -1225,11 +1225,20 @@ function stradeIncroci(fitta,tenuta,materiale){
   /* 4 dicembre 2026 (l'utente: la via si stringe alle porte anche negli anni in cui non ci sono): una voce di RM.strozzature può avere gli anni in cui c'è ciò che stringe la via
      (quinto e sesto valore: dal, al). Il nastro si fa stretto come prima; ogni vertice che fuori da quegli anni starebbe altrove porta in aAlt la sua posizione larga e in aTempo
      gli anni, e lo shader delle strade sceglie con l'anno (RM.annoStrade). Negli anni della porta o dell'arco l'immagine resta quella di prima; nessun programma nuovo. */
-  var FOR=(RM.strozzature||[]).map(function(q){ return {x:q[0],z:q[1],R:q[2],w:q[3],forn:q[2]<2.5,r0:q[2]*.35,dal:q[4]==null?-1e5:q[4],al:q[5]==null?1e5:q[5],tmp:q[4]!=null||q[5]!=null}; });
-  function tempoIn(x,z){ var t=[-1e5,1e5], q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.tmp || Math.hypot(x-f.x,z-f.z)>=f.R) continue; t[0]=Math.max(t[0],f.dal); t[1]=Math.min(t[1],f.al); } return t; }
+  var FOR=(RM.strozzature||[]).map(function(q){ return {x:q[0],z:q[1],R:q[2],w:q[3],forn:q[2]<2.5,r0:q[2]*.35,dal:q[4]==null?-1e5:q[4],al:q[5]==null?1e5:q[5],tmp:q[4]!=null||q[5]!=null,p:q[7],q:q[8],faccia:q[8]!=null}; });
+  /* 5 dicembre 2026 (giro 3 ter; l'utente, con la cattura dell'Arcus Novus: «Perché questo effetto delle strade sotto gli archi?»): la via larga si chiudeva a imbuto in 3,5 m e accanto
+     ai piloni restava terra. Ora una voce con l'ottavo e il nono valore (p: mezza profondità dell'arco o della porta lungo la via; q: mezza larghezza di ciò che sta sopra la via,
+     cioè fin dove il nastro può arrivare sotto i piloni senza vedersi) tiene la via piena fino alla faccia (p dal centro) e lì, in mezzo metro, la porta a q. Se q è almeno la
+     mezza larghezza della via (archi larghi quanto la via, porte con le torri e le mura) la via non si stringe affatto: passa sotto i piloni, che la coprono, e nel fornice si vede
+     la carreggiata. La direzione della via (dir) serve al riquadro della carreggiata nel fornice (campoFor). */
+  FOR.forEach(function(f){ if(!f.faccia) return; var best=1e9, d=[1,0]; RM.STRADE.forEach(function(l){ for(var k=0;k<l.length-1;k++){ var a=l[k], b=l[k+1], dx=b[0]-a[0], dz=b[1]-a[1], l2=dx*dx+dz*dz||1e-12, t=Math.max(0,Math.min(1,((f.x-a[0])*dx+(f.z-a[1])*dz)/l2)), e=Math.hypot(a[0]+dx*t-f.x,a[1]+dz*t-f.z); if(e<best){ best=e; var ll=Math.sqrt(l2); d=[dx/ll,dz/ll]; } } }); f.dir=d; });
+  function tempoIn(x,z){ var t=[-1e5,1e5], q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.tmp || Math.hypot(x-f.x,z-f.z)>=f.R) continue; if(f.faccia && f.q>=.8) continue; t[0]=Math.max(t[0],f.dal); t[1]=Math.min(t[1],f.al); } return t; }      // una voce che non stringe la via non porta anni al nastro
   function largaIn(piena,x,z,senzaTmp){ var l=piena, q, f, d; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(senzaTmp&&f.tmp) continue; d=Math.hypot(x-f.x,z-f.z); if(d>=f.R) continue;
+      if(f.faccia){ if(f.q<piena) l=Math.min(l,f.q+(piena-f.q)*RM.sfuma(f.p-.02,f.p+.02,d)); continue; }
       l=Math.min(l,f.forn?f.w+(piena-f.w)*RM.sfuma(f.r0,f.r0+.35,d):f.w+(piena-f.w)*RM.sfuma(f.R*.35,f.R,d)); } return l; }
-  function campoFor(x,z){ var m=1, q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.forn) continue; m=Math.min(m,Math.hypot(x-f.x,z-f.z)-(f.r0+.15)); } return m; }      // dentro il fornice tutto è carreggiata
+  function campoFor(x,z){ var m=1, q, f; for(q=0;q<FOR.length;q++){ f=FOR[q]; if(!f.forn) continue;
+      if(f.faccia){ if(f.q>=.8) continue; var dx=x-f.x, dz=z-f.z, a=Math.abs(dx*f.dir[0]+dz*f.dir[1]), b=Math.abs(-dx*f.dir[1]+dz*f.dir[0]); m=Math.min(m,Math.max(a-f.p,b-f.q)); continue; }      // il riquadro del fornice fra le due facce
+      m=Math.min(m,Math.hypot(x-f.x,z-f.z)-(f.r0+.15)); } return m; }      // dentro il fornice tutto è carreggiata
   var NO_SMUSSO=[[-157,-113.3],[-152,-479]], ANGOLI=[];      // le teste di ponte Elio e di ponte Milvio non si toccano qui
   function smussa(l,w,iv){ var o=[l[0]], k2, s2;
     for(k2=1;k2<l.length-1;k2++){ var a=l[k2-1], b=l[k2], c=l[k2+1], ux=b[0]-a[0], uz=b[1]-a[1], vx=c[0]-b[0], vz=c[1]-b[1], lu=Math.hypot(ux,uz), lv=Math.hypot(vx,vz);
@@ -1313,6 +1322,11 @@ function stradeIncroci(fitta,tenuta,materiale){
       if(kk2<v.m && ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.4; })) US.push((kk2+1/3)/v.m,(kk2+2/3)/v.m);      // dentro la curva dell'angolo una sezione ogni metro
       if(!vic) vic=ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.8; });
       if(vic) US.push(kk2/v.m); });
+    FOR.forEach(function(f){ if(!f.faccia || f.q>=W[iv]) return;      // 5 dicembre 2026: due sezioni a mezzo metro l'una dall'altra sulle due facce dell'arco (p dal centro), dove la via passa da piena a stretta
+      function dd(u){ var p=cu.getPointAt(u); return Math.hypot(p.x-f.x,p.z-f.z); }
+      for(var k4=0;k4<v.m;k4++){ var a4=v.P[k4], b4=v.P[k4+1], da=Math.hypot(a4.x-f.x,a4.z-f.z), db=Math.hypot(b4.x-f.x,b4.z-f.z);
+        [f.p-.025,f.p+.025].forEach(function(r){ if((da-r)*(db-r)>0) return; var u0=k4/v.m, u1=(k4+1)/v.m, s0=da-r;
+          for(var it=0;it<30;it++){ var um=(u0+u1)/2, sm=dd(um)-r; if(sm*s0>0){ u0=um; s0=sm; } else u1=um; } US.push((u0+u1)/2); }); } });
     US.sort(function(a,b){ return a-b; });
     /* 4 dicembre 2026 (l'utente, dall'iPhone: «una strada che costeggia l'acqua, la stessa che poco dopo risulta interrata»): fra due sezioni a 20-30 m il nastro è diritto, ma il terreno
        disegnato (una cella ogni 45 m, con le terrazze e la riva che scende nel letto) può gonfiarsi sopra la corda di più del metro di cui la via sta sopra: il terreno la copriva a pezzi

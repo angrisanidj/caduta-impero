@@ -96,7 +96,7 @@ var mura=(function(){
   var MAT=MURA_PR?P.mattone:P.mattone.clone().multiply(new THREE.Color(.99,.94,.91)), TRAV=P.travertino, MARMO=P.marmo, PIET=RM.col(0xb9ad98);      // MAT: il mattone della cinta (MATTONI qui sotto), già nella geometria
   /* giro 3: le tre porte senza strada aggiunte (Chiusa, Ardeatina, Ostiense Ovest) stanno dove la cinta gira, e lì la corda dei passi passa fino a 5 m dal tracciato fine:
      la porta si posa sul passo più vicino (sulla sua linea e col suo verso), se no resterebbe dietro il muro */
-  posti.forEach(function(o){ if(!/^porta(chiusa|ardeatina|ostienseovest)$/.test(o.id||'')) return; var best=null;
+  posti.forEach(function(o){ if(!/^(porta(chiusa|ardeatina|ostienseovest)|posterulacasali)$/.test(o.id||'')) return; var best=null;
     passi.forEach(function(p){ var ca=Math.cos(p.ang), sa=Math.sin(p.ang), ax=p.x-ca*p.len/2, az=p.z+sa*p.len/2, dx=ca*p.len, dz=-sa*p.len, t=Math.max(.15,Math.min(.85,((o.x-ax)*dx+(o.z-az)*dz)/(p.len*p.len))), x=ax+dx*t, z=az+dz*t, d=Math.hypot(x-o.x,z-o.z);
       if(!best||d<best.d) best={d:d,x:x,z:z,ang:p.ang}; });
     if(best){ o.x=best.x; o.z=best.z; o.ang=best.ang; } });
@@ -125,6 +125,22 @@ var mura=(function(){
   function muretti(B,H){ [[-2.1,-1.5],[1.5,2.8]].forEach(function(q){ B.scatola(q[1]-q[0],H,.34,(q[0]+q[1])/2,0,0,MAT); merli(B,q[0]+.06,q[1]-.06,H,-.12,MAT); }); }      // porta Maggiore: la cinta fino ai fianchi dell'arco di Claudio
   function due(l,h,p){ return [[-(l+p)/2,l,h],[(l+p)/2,l,h]]; }      // due fornici divisi da un pilone largo p
   function uno(l,h){ return [[0,l,h]]; }
+  /* giro 3 ter (5 dicembre 2026): la posterula di Vigna Casali (Richmond 1930, pp. 232-233, «Postern of Vigna Casali»): «in the eleventh curtain west of Porta Appia», messa
+     dentro un ingresso più antico legato a una tomba, «a beautiful door in brickwork, flanked by pilasters with caps of terra-cotta», arco di tegole e cornice di terracotta sopra;
+     i costruttori delle mura la ridussero a una posterula «nine and a half feet» (2,9 m) con spalle di travertino e architrave piatto e le misero accanto una torre «based on
+     the early tomb»; dietro la porta i resti della tomba, «a high structure with travertine casing and mouldings», con il muro costruito sopra. Murata «at an early date»: qui dal
+     309 come porta Ostiense Ovest (scelta: Richmond lo sospetta, non lo prova). Altezze, lato della torre, misure della tomba e dell'arco sono schema */
+  function casali(B,H,TH,murata){ var TER=RM.col(0xa95c3c), MB=P.mattone, N=8, k, a0, a1;
+    cortina(B,.62,H,.38,[[0,.29,.66,true]],MAT,{merli:false});
+    B.scatola(.035,.66,.04,-.163,0,-.205,TRAV); B.scatola(.035,.66,.04,.163,0,-.205,TRAV); B.scatola(.36,.06,.045,0,.66,-.207,TRAV);      // spalle e architrave di travertino
+    [-.225,.225].forEach(function(x){ B.scatola(.055,.72,.03,x,0,-.21,MB); B.scatola(.075,.03,.04,x,.72,-.212,TER); });      // i pilastri di mattone col capitello di terracotta
+    for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N;      // l'arco di tegole del vecchio ingresso, sopra l'architrave
+      B.quad([.2*Math.cos(a0),.75+.2*Math.sin(a0),-.211],[.25*Math.cos(a0),.75+.25*Math.sin(a0),-.211],[.25*Math.cos(a1),.75+.25*Math.sin(a1),-.211],[.2*Math.cos(a1),.75+.2*Math.sin(a1),-.211],MB); }
+    B.scatola(.56,.025,.035,0,1.005,-.21,TER);      // la cornice di terracotta sopra l'arco
+    quadra(B,.66,.7,.32,TH,MAT);      // la torre «based on the early tomb»
+    B.scatola(.52,.78,.36,.6,0,.37,TRAV); B.scatola(.56,.035,.4,.6,.78,.37,TRAV);      // la tomba alta rivestita di travertino, dietro la porta, sotto il muro
+    if(murata) B.scatola(.29,.65,.36,0,0,0,MAT);
+  }
   /* fasi tipiche: Aurelio a due fornici di travertino con torri semicircolari (Appia, Flaminia; probabile per l'Ostiense; la Portuense le somigliava) */
   function aurelioDoppia(B){ cortina(B,1.45,1.3,.45,due(.38,.85,.22),MAT,{basso:[TRAV,.98]}); tonda(B,-1.02,.4,1.5,MAT); tonda(B,1.02,.4,1.5,MAT); }
   function aurelioSemplice(B,o){ o=o||{}; cortina(B,1.0,1.3,.45,uno(.42,.85),MAT,{basso:o.trav?[TRAV,.95]:null}); tonda(B,-.78,.38,1.5,MAT); tonda(B,.78,.38,1.5,MAT);
@@ -226,7 +242,8 @@ var mura=(function(){
     /* Porta Ostiense Ovest (Richmond, «Porta Ostiensis West»): «a small postern», luce di 3,60 m (Lanciani), spalle di travertino, «The Gate itself was recessed and the
        architraves were moulded»; murata «by a wall more than two metres thick» con mattoni bollati dopo il 307: «assigning it to the time of Maxentius». Qui murata dal 309 */
     portaostienseovest:[[0,function(B){ cortina(B,.6,1.05,.4,uno(.36,.62),MAT,{merli:false,basso:[TRAV,.7]}); B.scatola(.5,.06,.04,0,.64,-.2,TRAV); B.scatola(.04,.62,.04,-.2,0,-.2,TRAV); B.scatola(.04,.62,.04,.2,0,-.2,TRAV); }],
-      [309,function(B){ cortina(B,.6,1.5,.4,uno(.36,.62),MAT,{merli:false,basso:[TRAV,.7]}); B.scatola(.5,.06,.04,0,.64,-.2,TRAV); B.scatola(.36,.61,.38,0,0,0,MAT); }]]
+      [309,function(B){ cortina(B,.6,1.5,.4,uno(.36,.62),MAT,{merli:false,basso:[TRAV,.7]}); B.scatola(.5,.06,.04,0,.64,-.2,TRAV); B.scatola(.36,.61,.38,0,0,0,MAT); }]],
+    posterulacasali:[[0,function(B){ casali(B,1.05,1.35,false); }],[309,function(B){ casali(B,1.5,1.8,true); }]]      // giro 3 ter: la posterula di Vigna Casali (casali(), qui sopra)
   };
   /* Solo lettura (4 dicembre 2026, per js/vita.js: carri, muli e lettighe passano nel centro di un fornice, non nel pilone): le fasi di FORME qui sopra con due fornici affiancati.
      [dal, al, distanza del centro di ogni fornice dall'asse, z del muro nella porta (0 la cortina di fuori; 1,0 il cortile dell'Ostiense), da dove e fin dove si scostano lungo la via (unità)].
@@ -329,7 +346,7 @@ var mura=(function(){
   RM.statoPorta=function(id,anno){ var o=posti.filter(function(q){ return q.id===id; })[0]; if(!o) return 'uso';
     if(anno<270.6) return 'assente';      // 1 dicembre 2026: porta Flaminia non è più «abbattuta dalla piena» dal 791 al 848 (FORME, qui sopra)
     if(id==='portapinciana'&&anno>=810) return 'chiuso';
-    if((id==='portachiusa'&&anno>=600)||(id==='portaardeatina'&&anno>=402)||(id==='portaostienseovest'&&anno>=309)) return 'chiuso';      // giro 3: gli anni in cui sono murate (FORME)
+    if((id==='portachiusa'&&anno>=600)||(id==='portaardeatina'&&anno>=402)||(id==='portaostienseovest'&&anno>=309)||(id==='posterulacasali'&&anno>=309)) return 'chiuso';      // giro 3: gli anni in cui sono murate (FORME)
     return 'uso'; };
   RM.porteVoci={}; posti.forEach(function(o){ if(o.id) RM.porteVoci[o.id]={id:o.id, nome:o.nome, x:o.x, z:o.z, raggio:2, porta:true}; });
   /* La patina del tempo (PATINA in js/costruttore.js), istanza per istanza: un tratto rifatto riparte pulito dall'anno del restauro e invecchia da lì; i rattoppi

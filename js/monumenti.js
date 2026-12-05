@@ -533,7 +533,17 @@ function horreum(B,a,b,ali,o){
     [[x0+.21,.44],[x1-.21,.44]].forEach(function(s){ B.scatola(s[1],.05,2*zl-.4,s[0],.48,0,P.coppi); });      // il tetto basso del portico
     [-1,1].forEach(function(q){ B.colonne(x0+.84,q*(zl-.42),x1-.84,q*(zl-.42),Math.max(2,Math.round((cw-1.68)/.75)),.48,.035,0,o.col||P.travertino);
       B.scatola(cw-.84,.05,.44,xc,o.col?.47:.48,q*(zl-.21),P.coppi); });      // caserme (o.col, 5 dicembre 2026): 10 cm più basso, perché agli angoli il tetto non stia alla stessa quota di quello del lato lungo
-    if(k===porta){                                                                                     // il portale sulla testata verso -z, come agli Horrea Epagathiana: cornice di mattone, due semicolonne, frontone
+    if(k===porta && o.portale){      /* 5 dicembre 2026 (giro 3 ter): le caserme non hanno più tutte il portale dei magazzini di Ostia. 'vestibolo': un fornice di mattone senza
+         colonne, fra le porte di botteghe sulla facciata (la caserma dei vigili di Ostia, ostia-antica.org: «The main entrance was on the east side (vestibule 1). Here the facade is
+         flanked by several small rooms that have been called bars»); 'casa': una porta di casa (l'excubitorium era una casa privata adattata, Platner e Ashby); 'arco': un fornice
+         di mattone fra due pilastri, senza frontone (Castra Peregrina e Misenatium: le fonti non descrivono l'ingresso). Misure: schema. */
+      var pz=-b-.005;
+      if(o.portale==='casa'){ B.scatola(.24,.32,.04,xc,0,pz-.015,P.mattone).vano(xc,0,pz-.04,-1,0,.16,.26,true); }
+      else { var lv=o.portale==='vestibolo'?.42:.5;
+        B.scatola(lv+.2,.66,.08,xc,0,pz-.035,P.mattone).vano(xc,0,pz-.08,-1,0,lv,.55).vano(xc,0,-b+td+.075,1,0,lv,.55);
+        if(o.portale==='arco') [-1,1].forEach(function(q){ B.scatola(.12,.72,.14,xc+q*(lv/2+.12),0,pz-.06,P.mattone); });
+        else for(var j=1;j<=2;j++) [-1,1].forEach(function(q){ B.vano(xc+q*(lv/2+.1+j*.38),0,pz-.01,-1,0,.24,.3,true); }); }      // le botteghe ai lati del vestibolo
+    } else if(k===porta){                                                                                     // il portale sulla testata verso -z, come agli Horrea Epagathiana: cornice di mattone, due semicolonne, frontone
       B.scatola(1.1,.72,.12,xc,0,-b-.06,P.mattone).vano(xc,0,-b-.125,-1,0,.42,.56).vano(xc,0,-b+td+.075,1,0,.42,.56);
       [-1,1].forEach(function(q){ B.cilindro(.05,.62,xc+q*.4,0,-b-.12,P.mattone); });
       B.falde(1.2,.2,.18,xc,.72,-b-.07,P.mattone,0,P.mattone);
@@ -541,6 +551,21 @@ function horreum(B,a,b,ali,o){
   }
 }
 
+/* Strigae dei Castra Nova (5 dicembre 2026, giro 3 ter; Liverani, Haynes, Bosman 2022: «strigae, dotate di portici su cui si aprivano le porte di accesso agli alloggi», «un piano
+   superiore»; guardata la loro fig. 2, la ricostruzione: corpi lunghi a due piani in coppie, coi portici che si guardano). Prima erano un magazzino (horreum) coi corpi di testata
+   ciechi verso la via. np coppie di corpi lunghi lungo z dentro a (mezza larghezza) e b (mezza lunghezza); in ogni coppia i portici di pilastri di mattone guardano il cortiletto
+   di mezzo, le porte degli alloggi al pianterreno sotto il portico, le finestre del piano di sopra sui due lati lunghi e due per piano sulle testate. Misure, numero, finestre: schema. */
+function strigae(B,a,b,np,o){
+  o=o||{}; var wd=o.wd||.8, pd=o.pd||.3, g=o.g||1.2, h=o.h||.75, M=o.muro||P.mattone, passo=2*a/np, p, s, x, lato, xp, n=Math.max(4,Math.round(2*b/.55));
+  for(p=0;p<np;p++) for(s=-1;s<=1;s+=2){ x=-a+(p+.5)*passo+s*(g/2+pd+wd/2); lato=-s; xp=x+lato*(wd/2);      // lato: verso il cortiletto della coppia
+    B.scatola(wd,h,2*b,x,0,0,M).falde(2*b+.1,.25,wd+.1,x,h,0,P.coppi,PI/2,M);
+    B.aperture(xp,lato>0?b-.3:-b+.3,xp,lato>0?-b+.3:b-.3,n,0,.26,.16);                                    // le porte degli alloggi, sotto il portico (aperture mette il vano a sinistra del verso: qui verso il cortiletto)
+    [xp,x-lato*(wd/2)].forEach(function(xx,k){ var dir=k===0?lato:-lato; B.aperture(xx,dir>0?b-.3:-b+.3,xx,dir>0?-b+.3:b-.3,n,.45,.14,.1,true); });      // le finestre del piano di sopra, sui due lati lunghi
+    [-1,1].forEach(function(q){ B.aperture(x-q*wd*.3,q*b,x+q*wd*.3,q*b,2,.1,.14,.1,true).aperture(x-q*wd*.3,q*b,x+q*wd*.3,q*b,2,.45,.14,.1,true); });      // due finestre per piano sulle testate
+    var xc=x+lato*(wd/2+pd*.85), m=Math.max(3,Math.round(2*b/.75));
+    B.colonne(xc,-b+.2,xc,b-.2,m,.36,.035,0,o.col||M);                                                  // i pilastri del portico
+    B.scatola(pd+.04,.04,2*b,x+lato*(wd/2+pd/2),.36,0,P.coppi); }                                     // il tetto basso del portico
+}
 /* Caserme (5 dicembre 2026, giro 3 bis): ogni corpo sta su uno zoccolo di mattone la cui cima è appena sopra il suolo più alto sotto di lui (suSuolo), e scende fino al più basso:
    niente piani fermi, che abbassano la maglia del suolo per decine di metri attorno e cambierebbero le case vicine. X, Z, ry: il monumento; cx, cz, a, b: il corpo in coordinate del monumento. */
 function suZoccolo(B,X,Z,ry,cx,cz,a,b,col,fn,giro){ var f=suSuolo(X,Z,ry), mn=1e9, mx=-1e9, u, v, h;
@@ -553,7 +578,10 @@ function muroSu(B,X,Z,ry,x0,z0,x1,z1,h,sp,col){ var f=suSuolo(X,Z,ry), mn=1e9, m
 function quota(x,z){ return Math.min(RM.h(x,z),RM.h(x+5,z),RM.h(x-5,z),RM.h(x,z+5),RM.h(x,z-5))-.1; }
 function suTerreno(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ return RM.h(X+lx*c+lz*s,Z-lx*s+lz*c)-q; }; }
 /* come suTerreno, ma col suolo com'è disegnato (RM.hSuolo: verso il fiume la riva scende più di RM.h). 3 dicembre 2026, per il piazzale del mausoleo di Adriano e il lastricato del Colosseo */
-function suSuolo(X,Z,ry){ var q=quota(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ var wx=X+lx*c+lz*s, wz=Z-lx*s+lz*c; return (RM.hSuolo?RM.hSuolo(wx,wz):RM.h(wx,wz))-q; }; }
+/* 5 dicembre 2026 (giro 3 ter, passo 6, riserva 617): la quota da cui si misura è quella del gruppo del monumento che sta in (X, Z) (o.quota-.05 nel ciclo in fondo al file), non
+   quota(X, Z), il minimo di RM.h in 50 m: fuori da PENDIO il gruppo sta a RM.hGrezza del centro meno 10 cm, e zoccoli e muri restavano sospesi fino a 4,8 m (torri di Leone IV, excubitorium) */
+function baseGruppo(X,Z){ var b=null; M.forEach(function(o){ if(b==null&&o.x===X&&o.z===Z&&!o.come&&o.quota!=null) b=o.quota-.05; }); return b!=null?b:quota(X,Z); }
+function suSuolo(X,Z,ry){ var q=baseGruppo(X,Z), c=Math.cos(ry||0), s=Math.sin(ry||0); return function(lx,lz){ var wx=X+lx*c+lz*s, wz=Z-lx*s+lz*c; return (RM.hSuolo?RM.hSuolo(wx,wz):RM.h(wx,wz))-q; }; }
 /* Statue a tutto tondo (23 novembre 2026; prima erano blocchi, e da vicino il Colosso sembrava un giocattolo). Un arto è un tronco di cono fra due punti qualsiasi, con una sfera
    al giunto d'arrivo; un uomo in piedi e un cavallo col muso verso +z si fanno con quelli. s=1 è la grandezza naturale (cavallo lungo 2,2 m, uomo alto 1,85). Le pose sono indicative. */
 var SU=new THREE.Vector3(0,1,0);
@@ -3161,12 +3189,12 @@ var M=[
     per intero). Stessi punti, stesse misure, stesse zone di prima. L'arco di Claudio «seems to have been in ruins as early as the eighth century»: crollato dal 700 (anno scelto
     all'inizio del secolo). L'arco di Portogallo: i disegni del Cinque e Seicento mostrano «a single archway flanked on each side with two columns, and surrounded with a cornice»;
     l'età è incerta (Adriano, Marco Aurelio, o per Hülsen il IV o il V secolo): nel modello c'è già nel 235, scelta detta in scheda. Un lato fu demolito nel XII secolo, dopo il periodo. */
- {id:'arcoclaudio', nome:'Arco di Claudio', x:-34.81,z:-75.79, ry:.285, zone:[[0,0,.9]], fa:function(B){ arcoUno(B,1.4,.55,1.3,.6,.85,0,0,0,0,P.travertino);
+ {id:'arcoclaudio', nome:'Arco di Claudio', x:-34.91,z:-75.76, ry:.285, zone:[[0,0,.9]], fa:function(B){ arcoUno(B,1.66,.55,1.3,.7,.9,0,0,0,0,P.travertino);      // 5 dicembre 2026 (giro 3 ter): largo 16,6 m invece di 14 e sull'asse della via (1 m più a ovest): l'arcata «spanned» la via (Platner e Ashby, Arcus Claudii); la via del modello è larga 16 m, senza una fonte (riserva 456); fornice di 7 m, schema
     [1,-1].forEach(function(q){ B.scatola(.9,.3,.02,0,.95,q*.285,P.travertino); }); }},      // la lastra dell'iscrizione sulle due fronti (ne furono trovati pezzi: Platner e Ashby)
  {id:'arcoportogallo', nome:'Arco di Portogallo', x:-48,z:-117.8, ry:.285, zone:[[0,0,.8]], fa:function(B){      /* 8 m più a ovest del punto di it.wikipedia, sull'asse della via del Corso (24 novembre 2026): che l'arco scavalcasse la strada è il dato della fonte */
-    arcoUno(B,1,.5,1.15,.45,.75,0,0,0,0,P.marmo);
-    B.scatola(1.06,.06,.56,0,.86,0,P.marmo);                                                                                    // la cornice che gira tutt'attorno
-    [1,-1].forEach(function(q){ [-.41,-.3,.3,.41].forEach(function(x){ B.scatola(.1,.12,.08,x,0,q*.28,P.marmo).colonne(x,q*.28,x,q*.28,1,.74,.035,.12); }); });      // due colonne per parte del fornice, sulle due fronti (forma dai disegni citati dalla fonte; misure schema)
+    arcoUno(B,1.66,.5,1.4,.8,1.12,0,0,0,0,P.marmo);      // 5 dicembre 2026 (giro 3 ter): largo 16,6 m (prima 10) perché «an arch over the via Lata» scavalca tutta la via del modello, larga 16 m; fornice di 8 m: misure schema
+    B.scatola(1.72,.06,.56,0,1.18,0,P.marmo);                                                                                    // la cornice che gira tutt'attorno
+    [1,-1].forEach(function(q){ [-.71,-.53,.53,.71].forEach(function(x){ B.scatola(.1,.12,.08,x,0,q*.28,P.marmo).colonne(x,q*.28,x,q*.28,1,1.06,.045,.12); }); });      // due colonne per parte del fornice, sulle due fronti (forma dai disegni citati dalla fonte; misure schema)
  }},
  /* Archi alle teste dei ponti (27 novembre 2026, Platner e Ashby, voce Arcus, letta per intero). Arco di Graziano, Valentiniano e Teodosio: «built between 379 and 383 … as the
     monumental end of their Porticus Maximae. It stood close to the pons Ælius, and probably spanned its southern approach. It was destroyed in the fourteenth century»: qui dal 381
@@ -3180,7 +3208,10 @@ var M=[
     B.scatola(1.26,.06,.56,0,.95,0,P.marmo); [1,-1].forEach(function(q){ B.scatola(.7,.2,.02,0,1.02,q*.255,P.travertino); }); }},
  /* Arcus Novus sulla via Lata, per Diocleziano e Massimiano: «fu eretto nel 293» per i decennali e demolito nel 1491 (it.wikipedia «Arcus Novus», dove sta anche la posizione:
     41,89818 N, 12,48153 E). Misure indicative. */
- {id:'arcusnovus', nome:'Arcus Novus', x:-31.24,z:-63.12, ry:.285, zone:[[0,0,.8]], fa:function(B){ arcoUno(B,1.2,.5,1.3,.5,.8,0,0,0,0,P.marmo); }},
+ {id:'arcusnovus', nome:'Arcus Novus', x:-30.99,z:-63.2, ry:.285, zone:[[0,0,.8]], fa:function(B){ arcoUno(B,1.66,.5,1.6,.7,1.05,0,0,0,0,P.marmo);      /* 5 dicembre 2026 (giro 3 ter; l'utente: «Perché questo effetto delle strade sotto gli archi?»): Platner e Ashby, Arcus, letta: «the marble arch, adorned with trophies,
+      which spanned the via Lata». Ora largo quanto la via del modello (16,6 m; prima 12, e la via si chiudeva a imbuto) e sul suo asse (2,6 m più a est); un fornice di 7 m; numero dei fornici,
+      altezza (16 m) e trofei non dati dalla fonte: schema, detto in scheda. Il marmo è quello della fonte */
+    B.scatola(1.72,.07,.56,0,1.28,0,P.marmo); B.scatola(1.5,.25,.46,0,1.35,0,P.marmo); }},      // cornice e attico; i trofei non sono disegnati (la fonte non dice dove né come)
  /* Arco di Valentiniano e Valente alla testata del ponte Aurelio sulla riva del Campo Marzio (25 novembre 2026; src/testi/topografia-fonti.md, sezione 1): «rebuilding of arch and bridge
     by Valentinian I in 365-366» (Platner e Ashby, Pons Aurelius); l'iscrizione di Simmaco stava sul ponte e su un arco alla testata est (Taylor 2002); un arco trionfale «decorated the approach
     from the Campus Martius» e nel 1878 i suoi pezzi stavano nel fiume, con le statue di bronzo (Lanciani, Ruins and Excavations, pp. 25-26). Il punto è il piede della rampa del ponte del
@@ -3339,14 +3370,14 @@ var M=[
     muro(-4.55,-10.2,-4.55,-9.3); muro(-4.55,-7.55,-4.55,9.9); muro(6.95,-10.2,6.95,-4.55); muro(6.95,-2.75,6.95,9.9);           // muri ovest ed est, col varco della via principale (la via del Laterano, strada 13, che qui passa di sbieco)
     suZoccolo(B,X,Z,R,1.6,-9.1,2.85,1.1,M,function(B){ horreum(B,2.8,1.05,2,{wd:.75,td:.6,h:.75,muro:M,col:M});                // i principia, col portale verso la via
       B.scatola(.9,1.03,.56,0,.05,.75,M).falde(1.0,.28,.66,0,1.08,.75,P.coppi,0,M); },Math.PI);                                       // il sacrario, più alto, nel corpo di fondo dei principia
-    suZoccolo(B,X,Z,R,1.2,3.6,5.5,6.25,M,function(B){ horreum(B,5.45,6.2,5,{wd:1.1,td:.7,h:.8,muro:M,col:M,porta:-1}); });     // le strigae col portico
+    suZoccolo(B,X,Z,R,1.2,3.6,5.5,6.25,M,function(B){ strigae(B,5.45,6.2,3,{wd:.8,pd:.3,g:1.2,h:.75,muro:M}); });     // le strigae col portico: tre coppie di corpi a due piani (giro 3 ter; prima un magazzino coi corpi di testata ciechi verso la via)
  }},
  /* Stazione della I coorte dei vigili, sulla via Lata di fronte ai Saepta, sotto San Marcello (Platner e Ashby, «Cohortium Vigilum Stationes»; Lanciani). La fonte: un edificio
     rettangolare con l'asse da nord a sud, a 18 gradi dalla via Lata, in tre parti, ognuna con un cortile, un portico e file di stanze (pianta marmorea, frammento 36: non letto,
     il sito non rispondeva). Qui l'asse è da nord a sud (la via Lata del modello è girata di 16 gradi); ogni cortile ha le misure di quello della caserma dei vigili di Ostia
     (21 x 40 m, confronto dichiarato), con pilastri di mattone: in tutto 100 x 56 m (schema). In uso almeno fino al 380 circa (statue fino a Graziano); 400 e 418 sono scelte. */
- {id:'statiovigilum1', nome:'Caserma della I coorte dei vigili', etichetta:'Vigili, I coorte', x:-25.2,z:-68, ry:Math.PI/2, tardi:true, libere:[[0,0,[5.25,3.05]]], fa:function(B){
-    suZoccolo(B,-25.2,-68,Math.PI/2,0,0,5.05,2.85,P.mattone,function(B){ horreum(B,5,2.8,4,{wd:.8,td:.8,h:.8,muro:P.mattone,col:P.mattone}); });
+ {id:'statiovigilum1', nome:'Caserma della I coorte dei vigili', etichetta:'Vigili, I coorte', x:-25.2,z:-68, ry:Math.PI/2, tardi:true, libere:[[0,0,[5.25,3.05]]], fa:function(B){      // giro 3 ter (5 dicembre 2026): una seconda zona, il passaggio dal portale alla via Lata, è stata provata e tolta: cambiava le case e peggiorava il collaudo (gente del 410); una casa tornata nella parte libera del lotto sta davanti al portale (riserva 628)
+    suZoccolo(B,-25.2,-68,Math.PI/2,0,0,5.05,2.85,P.mattone,function(B){ horreum(B,5,2.8,4,{wd:.8,td:.8,h:.8,muro:P.mattone,col:P.mattone,portale:'vestibolo'}); });
  }},
  /* Castra Peregrina sul Celio (Platner e Ashby; Lanciani, da Ligorio e Holstenius; Ammiano XVI 12, 66: nel 357 il re alamanno Cnodomario vi muore «in the Castra Peregrina,
     which is on the Caelian Hill»). Due recinti rettangolari, uno con le celle, le torri e i muri di 1,20 m, e nel cortile un tempio rotondo con colonne di porfido e di granito
@@ -3355,7 +3386,7 @@ var M=[
     del 1904-1909 sono fra le due chiese). Misure, torri e altezze sono schema; ogni recinto sta sul suo zoccolo (il colle qui scende di circa 8 m in 100). */
  {id:'castraperegrina', nome:'Castra Peregrina', etichetta:'Castra Peregrina', x:86,z:94, ry:-.46, tardi:true, libere:[[0,0,[5.25,2.75]]], fa:function(B){
     var M=P.mattone;
-    suZoccolo(B,86,94,-.46,-2.45,0,2.65,2.55,M,function(B){ horreum(B,2.6,2.5,2,{wd:.7,td:.7,h:.7,muro:M,col:M});              // il recinto con le celle
+    suZoccolo(B,86,94,-.46,-2.45,0,2.65,2.55,M,function(B){ horreum(B,2.6,2.5,2,{wd:.7,td:.7,h:.7,muro:M,col:M,portale:'arco'});              // il recinto con le celle
       [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){ B.scatola(.55,.95,.55,q[0]*2.45,0,q[1]*2.35,M); });                   // le torri agli angoli
       B.cilindro(.32,.5,0,0,0,P.marmo,null,16).cono(.42,.22,0,.5,0,P.coppi,16);                                                  // il tempio rotondo nel cortile
       for(var k=0;k<8;k++){ var a=k*Math.PI/4; B.cilindro(.03,.5,Math.cos(a)*.4,0,Math.sin(a)*.4,k%2?P.granito:P.granitoRosso,null,6); } });
@@ -3364,8 +3395,8 @@ var M=[
  /* Excubitorium della VII coorte dei vigili, in Trastevere (Monte de' Fiori, quasi di fronte a San Crisogono; via della VII Coorte su OpenStreetMap). Lanciani e Platner:
     una grande casa privata adattata, cortile con mosaico in bianco e nero e una fontana al centro, larario di mattoni lavorati; graffiti dal 215 al 245. Misure schema
     (30 x 25 m); la fine dell'uso nel 330 è una scelta, come le ronde dei vigili di js/vita.js. */
- {id:'excubitorium7', nome:'Excubitorium della VII coorte dei vigili', etichetta:'Vigili, VII coorte', x:-91,z:42.5, ry:0, tardi:true, libere:[[0,0,[1.7,1.45]]], fa:function(B){
-    suZoccolo(B,-91,42.5,0,0,0,1.52,1.27,P.mattone,function(B){ horreum(B,1.5,1.25,2,{wd:.6,td:.55,h:.75,muro:P.mattone,col:P.mattone});
+ {id:'excubitorium7', nome:'Excubitorium della VII coorte dei vigili', etichetta:'Vigili, VII coorte', x:-91,z:42.5, ry:0, tardi:true, libere:[[0,0,[1.7,1.45]]], fa:function(B){      // giro 3 ter: il passaggio dalla porta alla via provato e tolto, come per la I coorte (riserva 628)
+    suZoccolo(B,-91,42.5,0,0,0,1.52,1.27,P.mattone,function(B){ horreum(B,1.5,1.25,2,{wd:.6,td:.55,h:.75,muro:P.mattone,col:P.mattone,portale:'casa'});
       B.scatola(1.7,.012,1.3,0,0,0,P.marmo);                                                                                    // il mosaico bianco e nero del cortile
       B.cilindro(.13,.07,0,.012,0,P.marmo,null,12).cilindro(.1,.05,0,.025,0,P.acqua,null,12);                                  // la fontana al centro
       B.scatola(.2,.25,.12,.3,.012,-.15,P.mattone).falde(.24,.08,.16,.3,.262,-.15,P.mattone,0,P.mattone); });                   // il larario
@@ -3374,7 +3405,7 @@ var M=[
     Choragium; nel 1888 scoperta tutta la fila di celle del lato sud, lungo la via Labicana. Qui a nord della via Labicana, parallelo alla via; misure (70 x 50 m) e altezze
     sono schema; la Notitia del IV secolo la elenca ancora nella regione III; la fine dell'uso nel 400 è una scelta. */
  {id:'castramisenatium', nome:'Castra Misenatium', etichetta:'Castra Misenatium', x:110.9,z:25.9, ry:-.18, tardi:true, libere:[[0,0,[3.75,2.75]]], fa:function(B){
-    suZoccolo(B,110.9,25.9,-.18,0,0,3.55,2.55,P.mattone,function(B){ horreum(B,3.5,2.5,2,{wd:.9,td:.8,h:.75,muro:P.mattone,col:P.mattone}); },Math.PI);      // il portale verso la via Labicana
+    suZoccolo(B,110.9,25.9,-.18,0,0,3.55,2.55,P.mattone,function(B){ horreum(B,3.5,2.5,2,{wd:.9,td:.8,h:.75,muro:P.mattone,col:P.mattone,portale:'arco'}); },Math.PI);      // il portale verso la via Labicana
  }},
  /* Magazzini di Agrippa (Horrea Agrippiana), ai piedi del Palatino fra il clivo della Vittoria e il vico Tusco (Platner e Ashby, «Horrea Agrippiana»: la pianta marmorea, frammenti
     37 e 86, ne disegna tre cortili; gli scavi dal 1904 hanno scoperto il più grande, riconosciuto da un altare del Genio dei magazzini trovato al suo posto: «a trapezoidal court
@@ -3394,7 +3425,7 @@ var M=[
     [[0,0],[7.3,10.5]].forEach(function(t){ suZoccolo(B,-107.9,115.2,0,t[0],t[1],.42,.42,P.mattone,function(B){
       B.scatola(.8,1.75,.8,0,0,0,P.mattone).scatola(.96,.1,.96,0,1.75,0,P.mattone);      // il fusto e il parapetto sporgente sui beccatelli
       for(var q=-1;q<=1;q+=2){ B.scatola(.96,.14,.08,0,1.85,q*.44,P.mattone).scatola(.08,.14,.8,q*.44,1.85,0,P.mattone); } }); });      // i merli del parapetto
-    var y0=-.5-quota(-107.9,115.2), L=Math.hypot(7.3,10.5), ux=7.3/L, uz=10.5/L, ang=Math.atan2(-uz,ux), k, n=Math.round((L-.9)/.07);      // la catena (nota di Vignoli): -0,5 è il pelo dell'acqua del modello
+    var y0=-.5-baseGruppo(-107.9,115.2), L=Math.hypot(7.3,10.5), ux=7.3/L, uz=10.5/L, ang=Math.atan2(-uz,ux), k, n=Math.round((L-.9)/.07);      // la catena (nota di Vignoli): -0,5 è il pelo dell'acqua del modello
     for(k=0;k<n;k++){ var t=.45+(k+.5)*.07, c=(t-L/2)/(L/2), y=y0+.16-.26*(1-c*c); if(y<y0+.02) continue;      // abbassata: a metà fiume sta sott'acqua (scelta), si vede solo vicino alle rive
       B.scatola(.078,k%2?.03:.012,k%2?.012:.03,ux*t,y,uz*t,P.ombra,ang); }      // anelli di ferro di circa 80 cm, uno piatto e uno ritto
  }}
@@ -3691,9 +3722,9 @@ M.forEach(function(o){
 });
 /* dove una strada passa sotto un arco si stringe alla luce del fornice: [x, z, raggio, mezza larghezza] (24 novembre 2026: con strade larghe 16 m e fornici di 5 o 6, anche un arco
    ben centrato sembrava stare «accanto» alla strada) */
-RM.strozzature=[[-34.81,-75.79,2,.28,null,700],[-48,-117.8,2,.21],[-31.24,-63.12,2,.23,293],[133.07,-36.43,1.6,.34],[27.2,20.15,1.6,.25],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25,367],[-155.49,-94.14,1.6,.26,381],[-7.53,.64,.9,.3]];      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
-RM.strozzature.push([16.125,-11.718,1.5,.22],[5.085,-6.328,1,.27]);      // 4 dicembre 2026 (giro 2): spostati col foro di Nerva      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
-RM.strozzature.push([133.7,208.03,1.6,.267]);      // 4 dicembre 2026 (riserva 484): l'Appia passa sotto l'arco di Druso, la campata dell'Antoniniano (js/mura.js, linea 4, tipo 'w'); prima vi passava larga 16 m e le due pile stavano sulla carreggiata. «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» (Platner e Ashby, Arcus Drusi, in src/testi/topografia-fonti.md)
+RM.strozzature=[[-34.91,-75.76,2,.35,null,700,null,.27,.55],[-48,-117.8,2,.4,null,null,null,.25,9],[-30.99,-63.2,2,.35,293,null,null,.25,9],[133.07,-36.43,1.6,.34,null,null,null,.17,9],[27.2,20.15,1.6,.25,null,null,null,.2,9],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25,367,null,null,.2,9],[-155.49,-94.14,1.6,.26,381,null,null,.25,9],[-7.53,.64,.9,.3]];      // 5 dicembre 2026 (giro 3 ter): ottavo e nono valore, mezza profondità dell'arco lungo la via e mezza larghezza di ciò che copre la via (stradeIncroci in js/base.js); 9 = l'arco è largo quanto la via o più, e la via non si stringe. Claudio, Portogallo e Arcus Novus allargati a 16,6 m perché le fonti li dicono sopra la via («spanned», «over the via Lata»); Graziano non sta sulla via (la via 7 gli passa accanto a 9 m: prima vi si stringeva lo stesso) e resta com'era: la mezza larghezza del fornice (quarto valore, per carri e collaudo) segue i fornici nuovi      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
+RM.strozzature.push([16.125,-11.718,1.5,.22,null,null,null,.15,9],[5.085,-6.328,1,.27,null,null,null,.15,9]);      // 4 dicembre 2026 (giro 2): spostati col foro di Nerva      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
+RM.strozzature.push([133.7,208.03,1.6,.267,null,null,null,.22,.267]);      // 4 dicembre 2026 (riserva 484): l'Appia passa sotto l'arco di Druso, la campata dell'Antoniniano (js/mura.js, linea 4, tipo 'w'); prima vi passava larga 16 m e le due pile stavano sulla carreggiata. «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» (Platner e Ashby, Arcus Drusi, in src/testi/topografia-fonti.md)
 RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: il settimo valore 'via' dice al collaudo che qui la via si stringe da sé, senza un arco      // 28 novembre 2026: la via Lata comincia larga quanto il clivo Argentario (9 m) e arriva ai suoi 16 m in 30 m: prima i due nastri si toccavano sfalsati
 /* Le porte delle mura di Aureliano (28 novembre 2026): dove una strada taglia la cinta (prima in js/mura.js, che ora legge RM.portePosti), col nome antico e la mezza larghezza
    della strada sotto i fornici. I nomi: Platner e Ashby, le voci delle singole porte (frasi in src/testi/topografia-fonti.md, «Le porte delle mura, una per una»); il punto
@@ -3735,7 +3766,7 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
   /* giro 3 (4 dicembre 2026): tre porte senza strada nel modello, dai capitoli di Richmond 1930 sulle porte (frasi in src/testi/topografia-fonti.md, «Giro 3»). Chiusa: «on the south
      side of the Caserma Castro Pretorio», «in an angle» (Audebert): qui 10 m a sud dell'angolo della cinta sotto i Castra; Ardeatina: «between the twelfth and thirteenth towers west
      of Porta Appia», sul punto di OpenStreetMap; Ostiense Ovest: demolita nel 1888, a ovest della piramide, «just to one side of a salient angle»: il punto è una scelta */
-  [[181.85,-123.15],[97.8,214],[-56.2,191]].forEach(function(g){ var best=null;
+  [[181.85,-123.15],[97.8,214],[-56.2,191],[103.8,213.73]].forEach(function(g){ var best=null;      // giro 3 ter (5 dicembre 2026): la quarta è la posterula di Vigna Casali, «in the eleventh curtain west of Porta Appia» (Richmond p. 232): 65 m di cinta a est di porta Ardeatina, che sta fra la dodicesima e la tredicesima torre; il punto è una stima
     for(var j=0;j<M2.length;j++){ if(sulFiume(j)) continue; var a=M2[j], b=M2[(j+1)%M2.length], dx=b[0]-a[0], dz=b[1]-a[1], L2=dx*dx+dz*dz, t=Math.max(0,Math.min(1,((g[0]-a[0])*dx+(g[1]-a[1])*dz)/L2)), x=a[0]+dx*t, z=a[1]+dz*t, d=Math.hypot(x-g[0],z-g[1]);
       if(!best||d<best.d) best={d:d,x:x,z:z,ang:versoLungo(x,z,j),lato:j}; }
     if(best) posti.push({x:best.x, z:best.z, ang:best.ang, lato:best.lato, senzaStrada:true}); });
@@ -3746,12 +3777,12 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
     [139.4,-178.7,'portanomentana','Porta Nomentana',.19],[-155.7,-97.8,'portasanpietro','Porta di San Pietro',.19],[141.9,179.1,'portalatina','Porta Latina',.19],
     [-94.3,95.9,'portaportuense','Porta Portuense',.45],[-145.8,3,'portasettimiana','Porta Settimiana',.16],[106.2,-202.7,'portasalaria','Porta Salaria',.19],
     [194.4,76.3,'portaasinaria','Porta Asinaria',.19],[25.5,-188.6,'portapinciana','Porta Pinciana',0],[110.5,113.1,'portametronia','Porta Metronia',0],
-    [181.85,-123.15,'portachiusa','Porta Chiusa',0],[97.8,214,'portaardeatina','Porta Ardeatina',0],[-56.2,191,'portaostienseovest','Porta Ostiense Ovest',0]];      // giro 3: le tre porte senza strada
+    [181.85,-123.15,'portachiusa','Porta Chiusa',0],[97.8,214,'portaardeatina','Porta Ardeatina',0],[-56.2,191,'portaostienseovest','Porta Ostiense Ovest',0],[103.8,213.73,'posterulacasali','Posterula di Vigna Casali',0]];      // giro 3: le tre porte senza strada
   posti.forEach(function(o){ var best=null, bd=1e9; NOMI.forEach(function(n){ var d=Math.hypot(n[0]-o.x,n[1]-o.z); if(d<bd){ bd=d; best=n; } });
     if(best&&bd<8){ o.id=best[2]; o.nome=best[3]; o.luce=best[4]; } });
   RM.portePosti=posti;
-  posti.forEach(function(o){ if(o.luce&&!o.senzaStrada) RM.strozzature.push([o.x,o.z,2,o.luce].concat(o.id==='portaprenestina'||o.id==='portatiburtina'?[]:[271])); });      // la strada sta dentro i fornici; dal 4 dicembre 2026 solo dal 271, con le mura, salvo porta Maggiore e porta Tiburtina, che sono archi degli acquedotti più antichi delle mura
-  posti.forEach(function(o){ if(o.id!=='portaprenestina') return; var c=Math.cos(o.ang), s=Math.sin(o.ang), lx=-.45, lz=-1.15; RM.strozzature.push([o.x+lx*c+lz*s,o.z-lx*s+lz*c,.9,.23,402]); });      // porta Maggiore: anche l'apertura della cortina di Onorio, 11,5 m fuori dagli archi (js/mura.js)
+  posti.forEach(function(o){ if(o.luce&&!o.senzaStrada) RM.strozzature.push([o.x,o.z,2,o.luce].concat(o.id==='portaprenestina'||o.id==='portatiburtina'?[null,null,null,.2,o.luce]:[271,null,null,.2,9])); });      // 5 dicembre 2026 (giro 3 ter): la via passa piena sotto torri e mura; negli archi degli acquedotti (Prenestina, Tiburtina) si stringe sulla faccia      // la strada sta dentro i fornici; dal 4 dicembre 2026 solo dal 271, con le mura, salvo porta Maggiore e porta Tiburtina, che sono archi degli acquedotti più antichi delle mura
+  posti.forEach(function(o){ if(o.id!=='portaprenestina') return; var c=Math.cos(o.ang), s=Math.sin(o.ang), lx=-.45, lz=-1.15; RM.strozzature.push([o.x+lx*c+lz*s,o.z-lx*s+lz*c,.9,.23,402,null,null,.15,9]); });      // porta Maggiore: anche l'apertura della cortina di Onorio, 11,5 m fuori dagli archi (js/mura.js)
 })();
 RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
 RM.posa();
@@ -3770,6 +3801,15 @@ function pianoCome(p){
   return PIANI_COME[p.id]=function(X,Z,y){ return (G[Math.floor(X)+','+Math.floor(Z)]||[]).some(function(q){ if(Math.abs(q[6]-y)>.004) return false; var d=(q[3]-q[5])*(q[0]-q[4])+(q[4]-q[2])*(q[1]-q[5]); if(Math.abs(d)<1e-12) return false;
     var l1=((q[3]-q[5])*(X-q[4])+(q[4]-q[2])*(Z-q[5]))/d, l2=((q[5]-q[1])*(X-q[4])+(q[0]-q[4])*(Z-q[5]))/d; return l1>-1e-4&&l2>-1e-4&&1-l1-l2>-1e-4; }); };
 }
+/* 5 dicembre 2026 (giro 3 ter; l'utente dall'iPhone: «L'arco di Tito è sospeso a mezz'aria?»): gli archi sotto cui passa una via poggiano sul lastricato o sul suolo disegnato.
+   Prima l'arco di Tito stava sul piano di Venere e Roma (come:'venere'), circa 10 m sopra la via che dal 4 dicembre (ripiani delle vie) gli passa sotto; gli altri archi stavano
+   alla quota() di prima del terreno disegnato, da 1 m sepolti (Gallieno, Valentiniano) a 0,9 m sospesi (Portogallo). Ora il piede del monumento sta 20 cm sotto il punto più
+   basso fra la via (RM.quotaStrada) e il suolo disegnato (RM.hSuolo) ai quattro angoli della pianta e al centro: nessun angolo resta sospeso; sui pendii gli angoli a monte
+   restano sepolti quanto il dislivello. Dolabella no: la muratura dell'acquedotto sopra l'arco (js/mura.js) sta alla quota di prima e si staccherebbe. */
+var SU_VIA=['arcotito','arcoportogallo','arcoclaudio','arcusnovus','arcogallieno','arcovalentiniano','arcograziano','arcotiberio'];
+function suVia(o){ var bb=o.g.geometry.boundingBox, c=Math.cos(o.ry||0), s=Math.sin(o.ry||0), m=1e9;
+  [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.max.x,bb.max.z],[bb.min.x,bb.max.z],[0,0]].forEach(function(p){ var X=o.x+p[0]*c+p[1]*s, Z=o.z-p[0]*s+p[1]*c, q=RM.quotaStrada?RM.quotaStrada(X,Z):null, h=RM.hSuolo(X,Z); m=Math.min(m,q!=null?Math.max(q,h):h); });
+  o.g.position.y=m-.02-bb.min.y; }
 M.forEach(function(o){
   var B=new RM.Costruttore(); o.fa(B); perId[o.id]=o;
   o.g=B.maglia(RM.matPietra()); if(o.sc) o.g.geometry.scale(o.sc,o.sc,o.sc); o.g.geometry.computeBoundingBox();
@@ -3778,6 +3818,7 @@ M.forEach(function(o){
   o.certezza=((D.CERTEZZA||{})[o.id]||['C'])[0]; o.mat.userData.u.uSapCol.value.copy(RM.sapere.COL[o.certezza]);      // «che cosa sappiamo davvero»
   o.g.position.set(o.x,o.quota!=null?o.quota-.05:quota(o.x,o.z),o.z); o.g.rotation.y=o.ry||0;
   if(o.come) o.g.position.y=perId[o.come].g.position.y;                       // poggia sullo stesso piano del complesso vicino
+  if(SU_VIA.indexOf(o.id)>=0) suVia(o);
   /* 4 dicembre 2026: i fondi doppi, i fondi sotto terra o a meno di 15 cm dal suolo disegnato, e i fondi posati sul piano del complesso (come:) (js/costruttore.js); la scatola e l'altezza non cambiano */
   (function(){ var gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0), par=o.come?pianoCome(perId[o.come]):null;
     o.g.geometry=RM.togliFondiDoppi(o.g.geometry,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004+.004*(nAlza++%3)); })();      // alza: 4, 8 o 12 cm, a turno, perché due monumenti posati sullo stesso piano non si ritrovino alla stessa quota
