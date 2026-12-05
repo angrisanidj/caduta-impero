@@ -1,0 +1,10 @@
+# Costi da recuperare
+
+Costi accettati in un lavoro e da recuperare in un lavoro sulla fluidità. Ogni riga: che cosa, quanto, misurato come, perché accettato, come si potrebbe recuperare.
+
+## Giro B, seconda metà (5 dicembre 2026): parco del Sessorio e horti di Domizia
+
+- **Che cosa**: sul banco da telefono (393 x 852, densità 3, gradino «telefono», anno 300) la vista d'insieme disegna 1.365.122 triangoli contro 1.313.681 di prima (+3,9%), con gli stessi 176 disegni.
+- **Misurato come**: conteggio dei triangoli per maglia in un disegno (`renderBufferDirect` avvolto), stessa camera. Quasi tutta la differenza (+50.232 su +51.168) sta in una maglia di alberi (fichi e olmi, 84 triangoli l'uno al gradino «telefono»): prima `RM.riquadri` (`js/base.js`, regole del tocco, `TOCCO_R`) la disegnava a copie per zona e in questa vista ne mostrava solo una parte; ora la disegna intera. Con `?riquadri=0` le due versioni differiscono di +0,03% (1.658.044 contro 1.658.598): ciò che il lavoro aggiunge davvero è poco.
+- **Perché**: le case tolte dal parco (11) e i viali nuovi tolgono una trentina di alberi di quella specie (da 603 a 577); il riquadro delle istanze cambia, le nove copie si dividono in un altro modo e la regola «un disegno in più vale 60.000 triangoli» in questa inquadratura sceglie la maglia intera. È una soglia, non un costo del disegno: nelle altre tre viste del banco i triangoli scendono (parco dall'alto -5,1%, viale da terra -5,5%) o salgono poco (horti di Domizia +1,1%). I tempi di disegno del banco restano nel rumore (vista d'insieme 13,3-13,6 ms contro 13,5-14,9, con un giro disturbato a 19,7).
+- **Come recuperare**: nelle regole del tocco di `RM.riquadri` le copie potrebbero essere scelte per numero di triangoli visibili e non per tutto o niente (per esempio usare le copie quando i triangoli risparmiati superano i disegni in più per una soglia più bassa sulle maglie leggere), oppure dividere per zone fisse del mondo invece che sul riquadro delle istanze, così che togliere pochi alberi non sposti i confini delle copie. Da misurare sull'iPhone.

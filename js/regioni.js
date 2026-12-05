@@ -41,7 +41,7 @@ var REGIONI=[
   nota:'Il nome non può essere più antico del Tempio della Pace di Vespasiano. Il foro di Nerva sta in due cataloghi: in questo come «forum transitorium», in quello della VIII come foro di Nerva.'},
  {n:'V', it:'Esquilie', la:'Esquiliae', cat:[3850,180,22,75,74,15],
   cosa:'Tutta fuori dalle mura serviane, a nord della via Asinaria, con l\'estremità est del Celio. Nel IV secolo il confine seguiva le mura aureliane dalla via Labicana al lato sud dei Castra Pretoria. Molti horti; Properzio chiama le Esquilie «aquosae», per gli acquedotti che entravano da porta Prenestina.',
-  mon:['sessoriano','obeliscoantinoo','*castrense','*castrensemura','*minervamedica','croce','eurisace','*trofeimario'], bordo:['laterano','patriarchio','triclinioleone','esquilino','arcogallieno','marcoaureliolat'], ancore:[[176,-28],[215,-40],[195,22],[168,-82],[168,5]],
+  mon:['sessoriano','obeliscoantinoo','*castrense','*castrensemura','*minervamedica','croce','sessorioaula','sessorioaula2','hortisessoriani','eurisace','*trofeimario'], bordo:['laterano','patriarchio','triclinioleone','esquilino','arcogallieno','marcoaureliolat'], ancore:[[176,-28],[215,-40],[195,22],[168,-82],[168,5]],
   luoghi:'Il catalogo nomina anche un «campus Viminalis subager»: il posto non si sa. In origine il nome Esquiliae indicava l\'Oppio e il Cispio, che restano fuori da questa regione (sono nella III e nella IV).',
   nota:'Che la «Minerva medica» del catalogo sia proprio l\'edificio che il modello chiama così non è stato verificato.'},
  {n:'VI', it:'Alta Semita', la:'Alta Semita', cat:[3403,146,18,75,73,16],
@@ -73,7 +73,7 @@ var REGIONI=[
   mon:['sabina','emporio','testaccio','horreagalbae','horreaseiana','marmorata'], bordo:['piramide','servianeaventino'], ancore:[[-42,96],[-25,118],[-40,150],[-15,170]]},      // il tratto di mura serviane fra il grande e il piccolo Aventino sta sul confine con la XII
  {n:'XIV', it:'Trastevere', la:'Transtiberim', cat:[4405,150,22,86,180,24],
   cosa:'Tutta la riva destra del Tevere con l\'isola Tiberina. I limiti non si possono determinare: andava molto oltre le mura aureliane, a sud fino al tempio di Fors Fortuna, a nord fino al Vaticano. Sulla scena, fuori dalle mura, la tinta sfuma senza bordo.',
-  mon:['*pietro','*tegolepietro','*obeliscovaticano','excubitorium7','esculapio','isolatiberina','obeliscoisola','adriano','adrianostatue','metaromuli','porticopietro','campanilepietro','episcopiapietro','monasteripietro','monasteripietro2','andreapietro','rotondavaticana','circonerone','necropolivaticana','petronilla','scholae','scholae2','ospizionaumachia','leonine','arcoarcadio','cellaevinariae','torrileone'], bordo:['mulini'], ancore:[],
+  mon:['*pietro','*tegolepietro','*obeliscovaticano','excubitorium7','esculapio','isolatiberina','obeliscoisola','adriano','adrianostatue','hortidomitiae','metaromuli','porticopietro','campanilepietro','episcopiapietro','monasteripietro','monasteripietro2','andreapietro','rotondavaticana','circonerone','necropolivaticana','petronilla','scholae','scholae2','ospizionaumachia','leonine','arcoarcadio','cellaevinariae','torrileone'], bordo:['mulini'], ancore:[],
   luoghi:'Il catalogo nomina anche il Gianicolo e i mulini («molinas»): sono i mulini del Gianicolo, non quelli sulle barche del modello, che stanno sul confine del Tevere.'}
 ];
 /* dove il modello non dà un monumento con un nome (parti di altri gruppi), le coordinate stanno nell'elenco M di js/monumenti.js */

@@ -262,8 +262,64 @@ function castrense(B,murato){
   B.striscia(w,0,w,2.05,MT,false); [.8,1.5].forEach(function(y){ B.striscia(e,y,w,y,MT,false); });                                         // l'ambulacro
   for(f=0;f<7;f++){ var s0=.74-f*.105, s1=s0-.105; B.striscia(parte(ell(s0)),1.9-f*.23,parte(ell(s0)),1.67-f*.23,P.tufo,false).striscia(parte(ell(s0)),1.67-f*.23,parte(ell(s1)),1.67-f*.23,P.tufo,false); }      // la cavea
   var ar=parte(RM.ellisse(2.4,1.9,n)); B.striscia(ar,0,ar,.3,MT,false);                                                                    // il muro dell'arena
-  if(!murato) B.striscia(ar,.12,ar.map(function(){ return [0,0]; }),.12,P.sabbia,false);
+  if(!murato) B.striscia(ar,.165,ar.map(function(){ return [0,0]; }),.165,P.arena,false);      // 5 dicembre 2026 (giro B): la sabbia della pista (P.arena, come nel Circo e nel Ludus Magnus: con P.sabbia lo shader la disegnava a lastre), 45 cm più alta: nella metà est il suolo usciva fino a 3 cm sopra (un piano fermo lì sospendeva il bastione murato dopo il 271)
   else [-1,1].forEach(function(s){ B.quad([s*2.4,0,0],[s*4.43,0,0],[s*4.43,2.05,0],[s*2.4,.3,0],MT).quad([s*2.4,.3,0],[s*4.43,2.05,0],[s*4.43,0,0],[s*2.4,0,0],MT); });      // le testate del taglio
+}
+/* Il Ludus Magnus (5 dicembre 2026, giro B; fonti in coda a src/testi/vita-roma-fonti.md, «Il Ludus Magnus e l'allenamento dei gladiatori»). Platner e Ashby, «Ludi»: sulla pianta
+   marmorea (frammento 4) «a rectangular court, about 60 by 90 metres in size, surrounded with small chambers and containing an elliptical enclosure». Dai resti su OpenStreetMap
+   (vie 140073109, 140073098, 140073075, 140073094, 202852109): il centro dell'arena 8 m più a sud di prima, celle profonde circa 5,3 m e larghe circa 4, curva della cavea di
+   71 x 49 m. Dal frammento guardato (Commons, «Forma Urbis Romae - ludus magnus.jpg»): la cavea a doppia linea, sul lato corto dell'ellisse un riquadro sporgente con due punti
+   (lettura nostra: un palco con due colonne), una fila di punti davanti alle celle (i pilastri del portico; quelli scavati sono di mattoni). SCHEMA, detto in scheda: due piani
+   di celle, altezze, numero e misura delle porte, le due porte sul mezzo dei lati lunghi, le file della cavea (sette), le aperture dell'arena alle teste dell'ellisse.
+   Coordinate: x lungo il lato lungo, z verso sud; il centro dell'arena nel mezzo. hs: il suolo disegnato meno la quota del gruppo, nelle coordinate del monumento. */
+RM.ludusPali=[[-2.15,.6],[2.2,-.5]];      // i due pali nell'arena, nelle coordinate dell'arena (js/scene-tappe.js vi mette chi li colpisce)
+function ludusMagnus(B,hs,dx,dz){
+  var CL=4.5, CW=3.15, D=.58, HL=CL+D, HW=CW+D, H1=.4, H2=.75, PD=.33, MT=P.mattone, TR=P.travertino, A=3, BZ=1.92, K=7, GA=.1, m=16;
+  function suolo(x,z){ return hs(x+dx,z+dz); }
+  B.dentro(dx,0,dz,0,function(B){
+    [[-HL,-HW+.125,HL,-HW+.125],[HL-.125,-HW+.25,HL-.125,HW-.25],[HL,HW-.125,-HL,HW-.125],[-HL+.125,HW-.25,-HL+.125,-HW+.25]].forEach(function(L){ var mn=0, i;      // i lati corti più corti di 25 cm a ogni capo: gli angoli sono dei lati lunghi (niente facce doppie)      // i muri di sostegno, lato per lato fino al suolo più basso
+      for(i=0;i<=16;i++) mn=Math.min(mn,suolo(L[0]+(L[2]-L[0])*i/16,L[1]+(L[3]-L[1])*i/16));
+      if(mn>-.04) return; B.scatola(Math.hypot(L[2]-L[0],L[3]-L[1]),.02-(mn-.06),.25,(L[0]+L[2])/2,mn-.06,(L[1]+L[3])/2,MT,Math.atan2(-(L[3]-L[1]),L[2]-L[0])); });
+    [-1,1].forEach(function(s){ var zc=s*(CW+D/2);      // i lati lunghi: due piani di celle, la porta nel mezzo
+      B.dentro(0,0,zc,0,function(B){ muroForato(B,2*HL,H2,D,[[0,.36,.36]],MT); });
+      B.falde(2*HL,.16,D+.08,0,H2,zc,P.coppi,0,MT);
+      B.aperture(-s*(HL-.3),zc+s*(D/2-.07),s*(HL-.3),zc+s*(D/2-.07),22,.5,.12,.07,true).aperture(-s*(HL-.3),zc+s*(D/2-.07),s*(HL-.3),zc+s*(D/2-.07),22,.24,.08,.05,true);      // le finestre verso fuori
+      [[CL-.05,.25],[-.25,-CL+.05]].forEach(function(q){ var a=s*q[0], b=s*q[1], zi=s*(CW+.07); B.aperture(a,zi,b,zi,10,.01,.22,.12,true).aperture(a,zi,b,zi,10,.44,.2,.11,true); }); });      // le porte delle celle sul portico, ai due piani
+    [-1,1].forEach(function(s){ var xc=s*(CL+D/2);      // i lati corti
+      B.scatola(D,H2,2*CW,xc,0,0,MT).falde(2*CW,.16,D+.08,xc,H2,0,P.coppi,PI/2,MT);
+      B.aperture(xc+s*(D/2-.07),s*(CW-.3),xc+s*(D/2-.07),-s*(CW-.3),15,.5,.12,.07,true).aperture(xc+s*(D/2-.07),s*(CW-.3),xc+s*(D/2-.07),-s*(CW-.3),15,.24,.08,.05,true);
+      var xi=s*(CL+.07); B.aperture(xi,-s*(CW-.05),xi,s*(CW-.05),15,.01,.22,.12,true).aperture(xi,-s*(CW-.05),xi,s*(CW-.05),15,.44,.2,.11,true); });
+    /* il portico a due piani: pilastri di mattoni, il pavimento della galleria, la falda verso il cortile */
+    function pila(x,z,y0,y1){ var w=.045; B.quad([x-w,y0,z+w],[x+w,y0,z+w],[x+w,y1,z+w],[x-w,y1,z+w],MT).quad([x+w,y0,z-w],[x-w,y0,z-w],[x-w,y1,z-w],[x+w,y1,z-w],MT).quad([x+w,y0,z+w],[x+w,y0,z-w],[x+w,y1,z-w],[x+w,y1,z+w],MT).quad([x-w,y0,z-w],[x-w,y0,z+w],[x-w,y1,z+w],[x-w,y1,z-w],MT); }
+    var XL=CL-PD, ZL=CW-PD, i, k;
+    for(i=0;i<=21;i++){ var x=-XL+2*XL*i/21; [-ZL,ZL].forEach(function(z){ pila(x,z,0,H1-.04); pila(x,z,H1+.02,H2-.05); }); }
+    for(i=1;i<14;i++){ var z=-ZL+2*ZL*i/14; [-XL,XL].forEach(function(x){ pila(x,z,0,H1-.04); pila(x,z,H1+.02,H2-.05); }); }
+    [-1,1].forEach(function(s){ var w=PD+.045;
+      B.scatola(2*CL,.06,w,0,H1-.04,s*(CW-w/2),TR).scatola(w,.06,2*ZL-.1,s*(CL-w/2),H1-.04,0,TR);      // il pavimento della galleria
+      B.quad([-CL,H2-.05,s*(CW-w-.05)],[CL,H2-.05,s*(CW-w-.05)],[CL,H2-.005,s*CW],[-CL,H2-.005,s*CW],P.coppi);      // le falde del portico, più basse della gronda delle celle
+      B.quad([s*(CL-w-.05),H2-.05,-ZL+w+.005],[s*(CL-w-.05),H2-.05,ZL-w-.005],[s*CL,H2-.005,ZL-w-.005],[s*CL,H2-.005,-ZL+w+.005],P.coppi); });
+    /* l'arena (60 x 38 m) con la cavea di sette file, aperta alle due teste dell'ellisse */
+    function E(off,t,y){ return [(A+off)*Math.cos(t),y,(BZ+off)*Math.sin(t)]; }
+    var OF=[]; for(k=0;k<=K;k++) OF.push(.06+.07*k);
+    var YK=function(k){ return k<0?.24:.28+.04*k; };
+    [[GA,PI-GA],[PI+GA,2*PI-GA]].forEach(function(H){
+      for(i=0;i<m;i++){ var t0=H[0]+(H[1]-H[0])*i/m, t1=H[0]+(H[1]-H[0])*(i+1)/m;
+        B.quad(E(0,t0,0),E(0,t1,0),E(0,t1,.24),E(0,t0,.24),MT).quad(E(0,t0,.24),E(0,t1,.24),E(.06,t1,.24),E(.06,t0,.24),TR);      // il muro dell'arena e il ripiano
+        for(k=0;k<K;k++){ var y=YK(k), dA=k?.04:0, dB=k<K-1?.04:0;
+          B.quadS(E(OF[k],t0,YK(k-1)),E(OF[k],t1,YK(k-1)),E(OF[k],t1,y),E(OF[k],t0,y),TR,dA,dA,0,0);      // l'alzata
+          B.quadS(E(OF[k],t0,y),E(OF[k],t1,y),E(OF[k+1],t1,y),E(OF[k+1],t0,y),TR,0,0,dB,dB,true); }      // il sedile
+        var yt=YK(K-1); B.quad(E(OF[K],t0,yt),E(OF[K],t1,yt),E(OF[K],t1,.56),E(OF[K],t0,.56),MT).quad(E(OF[K],t0,.56),E(OF[K],t1,.56),E(.58,t1,.56),E(.58,t0,.56),TR).quad(E(.58,t1,0),E(.58,t0,0),E(.58,t0,.56),E(.58,t1,.56),MT); }      // il parapetto e il muro di fuori
+      B.fornici(RM.ellisse(A+.5,BZ+.5,m,H[0],H[1]),.02,.24,.35,2,false);      // gli archi del muro di fuori, sotto la cavea
+      [H[0],H[1]].forEach(function(t){      // le testate verso i passaggi
+        B.quad(E(0,t,0),E(.06,t,0),E(.06,t,.24),E(0,t,.24),MT);
+        for(k=0;k<K;k++) B.quad(E(OF[k],t,0),E(OF[k+1],t,0),E(OF[k+1],t,YK(k)),E(OF[k],t,YK(k)),MT);
+        B.quad(E(OF[K],t,0),E(.58,t,0),E(.58,t,.56),E(OF[K],t,.56),MT); });
+      [.3,.5,.7].forEach(function(f){ var t=H[0]+(H[1]-H[0])*f, p=E(-.006,t,0), q=E(-.006,t+.01,0), l=Math.hypot(q[0]-p[0],q[2]-p[2]); B.vano(p[0],.01,p[2],(q[0]-p[0])/l,(q[2]-p[2])/l,.12,.2); }); });      // le porte nel muro dell'arena
+    var fondo=RM.ellisse(A,BZ,32); for(i=0;i<32;i++){ var j=(i+1)%32; B.tri([0,.01,0],[fondo[j][0],.01,fondo[j][1]],[fondo[i][0],.01,fondo[i][1]],P.arena); }      // la sabbia
+    RM.ludusPali.forEach(function(q){ B.cilindro(.012,.18,q[0],.01,q[1],P.tronco,.014,6); });      // i pali per l'esercizio (Smith, «Palus»; Giovenale VI 247): due, alti 1,8 m (numero, posto e misura: schema); restano anche dopo la chiusura
+    [-1,1].forEach(function(s){ var z0=s*(BZ+.36), z1=s*(BZ+.76);      // i due palchi sul mezzo dei lati lunghi (il riquadro con due punti del frammento: lettura nostra)
+      B.scatola(.56,.54,Math.abs(z1-z0),0,0,(z0+z1)/2,MT).scatola(.56,.18,.04,0,.54,z1-s*.02,MT).colonne(-.2,z0+s*.03,.2,z0+s*.03,2,.15,.02,.54,P.marmo).scatola(.62,.03,.44,0,.69,(z0+z1)/2,TR); });
+  });
 }
 /* Le terme una per una (27 novembre 2026). Prima tutte le terme uscivano da terme() e da mezza distanza sembravano la stessa cosa (richiesta dell'utente: «mi convincono poco
    perché tutti uguali»). Ora le grandi terme hanno misure, orientamento e parti proprie, dalle voci di Platner e Ashby e da it.wikipedia lette quel giorno: frasi e tabella
@@ -3027,14 +3083,7 @@ var M=[
  /* Ludus Magnus, la caserma dei gladiatori accanto al Colosseo (Domiziano, rifatta sotto Traiano): celle su tre piani attorno a un cortile con un'arena ellittica e piccole gradinate
     (it.wikipedia «Ludus Magnus»). Orientamento e lunghezza (86 m) dalla parte scavata (OpenStreetMap, relazione 1894844), che è la metà nord; larghezza (circa 72 m) e arena (circa 62 x 45)
     a memoria, indicative. */
- {id:'ludusmagnus', nome:'Ludus Magnus', x:79.6,z:27.8, ry:-.296, zone:[[0,0,[3,2.3],1.4]], fa:function(B){      // zona a misura del recinto (25 novembre 2026: prima un cerchio di 50 m, e la terra del Celio sovrastava il lato sud)
-    zoccolo(B,-4.35,4.35,-3.65,3.65,-.9,.02,P.mattone,.25);
-    [-3,3].forEach(function(z){ B.scatola(8.6,.95,1.2,0,0,z,P.mattone).falde(8.6,.3,1.3,0,.95,z,P.coppi,0,P.mattone); });
-    [-3.7,3.7].forEach(function(x){ B.scatola(1.2,.95,4.8,x,0,0,P.mattone).falde(4.8,.3,1.3,x,.95,0,P.coppi,PI/2,P.mattone); });
-    B.aperture(-4.2,3.6,4.2,3.6,12,.15,.3).aperture(4.2,-3.6,-4.2,-3.6,12,.15,.3);
-    var a=RM.ellisse(3.1,2.25,28), g=RM.ellisse(2.6,1.75,28), c=g.map(function(){ return [0,0]; });
-    B.striscia(a,0,a,.35,P.travertino).striscia(a,.35,g,.12,P.tufo).striscia(g,.12,c,.12,P.sabbia);
- }},
+ {id:'ludusmagnus', nome:'Ludus Magnus', x:79.6,z:27.8, ry:-.296, zone:[[.233,.765,[5.15,3.8],1.2]], fermo:[[.233,.765,3.05,1.95,0,-.055]], fa:function(B){ ludusMagnus(B,suSuolo(79.6,27.8,-.296),.233,.765); }},      // 5 dicembre 2026 (giro B): ludusMagnus(), più sopra; il centro dell'arena sta in (.233, .765), 8 m a sud del punto del monumento (resti su OpenStreetMap); il punto non si sposta, perché ingressi, verde e regioni lo usano (prima, dal 25 novembre 2026: recinto di 87 x 73 m, celle profonde 12 m e alte 9,5, arena di 52 x 35 m)
  /* Meta Romuli: piramide fra il mausoleo di Adriano e il Vaticano, «larger than the pyramid of Cestius»; copriva l'incrocio di Borgo Nuovo con via di Porta Castello e Alessandro VI
     ne tolse la parte sud nel 1499 (Platner e Ashby, Meta Romuli). Il punto: via di Porta Castello prolungata (OpenStreetMap, way 202591024) fino a Borgo Nuovo, poco a nord del portico
     dei pellegrini: un'ipotesi. Misure: un decimo più della piramide Cestia, indicative. */
@@ -3533,6 +3582,90 @@ var M=[
     var y0=-.5-baseGruppo(-107.9,115.2), L=Math.hypot(7.3,10.5), ux=7.3/L, uz=10.5/L, ang=Math.atan2(-uz,ux), k, n=Math.round((L-.9)/.07);      // la catena (nota di Vignoli): -0,5 è il pelo dell'acqua del modello
     for(k=0;k<n;k++){ var t=.45+(k+.5)*.07, c=(t-L/2)/(L/2), y=y0+.16-.26*(1-c*c); if(y<y0+.02) continue;      // abbassata: a metà fiume sta sott'acqua (scelta), si vede solo vicino alle rive
       B.scatola(.078,k%2?.03:.012,k%2?.012:.03,ux*t,y,uz*t,P.ombra,ang); }      // anelli di ferro di circa 80 cm, uno piatto e uno ritto
+ }},
+ /* ---------- il palazzo Sessoriano e il suo parco (5 dicembre 2026; l'utente: «Questi horti sono disegnati bene? Il Circo Variano non mi sembra invece collegato a nulla»;
+    fonti in coda a src/testi/topografia-fonti.md, «Sessorio, Horti Spei Veteris e ville della riva destra»). Platner e Ashby, «Sessorium»: un edificio «earlier than the
+    Aurelian wall which cut through it», residenza imperiale «by the beginning of the fourth century», dove abitò Elena; Costantino fece chiesa (Santa Croce) di una sua aula
+    «34.35 metres long, 21.75 wide and 20 high, with five open arches on each side and windows above», murò gli archi e aggiunse l'abside a est; a nord della chiesa l'abside
+    «with external buttresses» di un'altra aula, «probably belonging to the time of Maxentius», intatta fino al Cinquecento; nel 500 circa ancora «palatio quod appellatur
+    Sessorium» (Excerpta Valesiana 69). Lanciani, Ruins and Excavations (1897), pp. 395-400: il parco degli horti Variani fra l'acquedotto Claudio, a nord, e l'anfiteatro
+    Castrense, con circo, palazzo e terme, residenza imperiale «of the third and part of the fourth century»; dell'aula nord «its columns of red granite, its portico and
+    vestibule». ---------- */
+ /* l'aula del palazzo prima della chiesa (fino al 330): la stessa di Santa Croce, coi cinque archi aperti in basso su ogni lato e le finestre sopra, senza l'abside.
+    Quando fu costruita non si sa: c'è dal 235 (scelta; Lanciani la dà alla residenza del III secolo). */
+ {id:'sessorioaula', nome:'Aula del palazzo Sessoriano', etichetta:'Palazzo Sessoriano', x:253.3,z:47.6, ry:2.72, zone:[[0,0,4]], fa:function(B){
+    var L=3.65, W=2.2, H=2.2;
+    B.scatola(L,H,W,0,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);
+    [1,-1].forEach(function(q){ var a=-q*(L/2-.15), b=q*(L/2-.15); B.aperture(a,q*W/2,b,q*W/2,5,.02,1.05,.5).aperture(a,q*W/2,b,q*W/2,5,1.35,.62,.4); });      // cinque archi aperti in basso e cinque finestre sopra, per lato
+    B.vano(L/2+.03,0,0,0,1,.45,.9).vano(L/2+.03,1.25,0,0,1,.5,.6);
+ }},
+ /* l'aula absidata a nord della chiesa (il cosiddetto tempio di Venere e Cupido): l'abside sta sul resto di OpenStreetMap (way 358514852, centro 256,6; 39,7, larga circa
+    17 m); la navata verso ovest è uno schema (larghezza, lunghezza 30 m, altezza 18 m, finestre), come il portico di quattro colonne di granito rosso sulla fronte e i tre
+    contrafforti. Dal 312 (Massenzio, «probably»; cantiere dal 306); in uso fino al 550, poi abbandonata ma in piedi (scelta: le fonti lette la dicono intatta nel Cinquecento). */
+ {id:'sessorioaula2', nome:'Aula absidata del palazzo Sessoriano', etichetta:'Aula absidata', x:255.13,z:39.39, ry:2.934, zone:[[0,0,2.6]], fa:function(B){
+    var L=3.0, W=1.9, H=1.8;
+    B.scatola(L,H,W,0,0,0,P.mattone).falde(L,.36,W+.12,0,H,0,P.coppi,0,P.mattone);
+    [1,-1].forEach(function(q){ var a=-q*(L/2-.2), b=q*(L/2-.2); B.aperture(a,q*W/2,b,q*W/2,4,1.05,.55,.36); });      // quattro finestre ad arco per lato, in alto
+    B.cilindro(.9,1.55,-L/2,0,0,P.mattone,null,16).cono(.93,.38,-L/2,1.55,0,P.coppi,16);      // l'abside verso est
+    [-.85,0,.85].forEach(function(a){ B.scatola(.3,1.3,.2,-L/2-.98*Math.cos(a),0,.98*Math.sin(a),P.mattone,-a); });      // i contrafforti fuori dall'abside
+    B.scatola(.55,.06,W,L/2+.27,0,0,P.travertino).colonne(L/2+.45,-W/2+.12,L/2+.45,W/2-.12,4,1.0,.055,.06,P.granitoRosso).scatola(.6,.1,W+.06,L/2+.28,1.06,0,P.coppi);      // il portico sulla fronte
+    B.vano(L/2+.03,0,0,0,1,.4,.85);
+ }},
+ /* il parco del palazzo: niente case fra l'acquedotto, il palazzo e l'anfiteatro (zone «libere», tarde: le altre case non si muovono); i viali che uniscono palazzo, aula
+    absidata, horti Spei Veteris (il giro di RM.HORTI[6], disegnato da horti()), anfiteatro e circo, e il viale d'ingresso dalla via Labicana dentro porta Maggiore, sotto un
+    arco dell'acquedotto di Nerone. Tracciati, larghezze e alberi sono uno schema: nessuna fonte letta dà un viale o un ingresso; Lanciani dà solo la vicinanza dei tre edifici
+    nello stesso parco. Gli alberi vanno con quelli degli Horti Spei Veteris (k 6: crescono dopo il 537 come quelli). */
+ {id:'hortisessoriani', nome:'Parco del palazzo Sessoriano', etichetta:'Parco Sessoriano', x:253,z:38, ry:0, tardi:true, libere:[[.5,0,[8.5,14]],[-12.5,-7,[4.5,7]]], fa:function(B){
+    var X=253, Z=38, Y0=quota(X,Z), VS=[];
+    function seg(pts,w,dy){ for(var k=0;k<pts.length-1;k++){ var a=pts[k], b=pts[k+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.8)), j;
+        VS.push([a[0],a[1],b[0],b[1],w]); VIALI_H.push([a[0],a[1],b[0],b[1],w]);
+        for(j=0;j<n;j++){ var x0=a[0]+(b[0]-a[0])*j/n, z0=a[1]+(b[1]-a[1])*j/n, x1=a[0]+(b[0]-a[0])*(j+1)/n, z1=a[1]+(b[1]-a[1])*(j+1)/n, nx=-(z1-z0)/(L/n)*w/2, nz=(x1-x0)/(L/n)*w/2, xm=(x0+x1)/2, zm=(z0+z1)/2;
+          if(RM.distStrade(xm,zm)<.45 || RM.distLinea(xm,zm,RM.MURA,true)<w/2+.5) continue;
+          var v=function(x,z){ return [x-X,hS(x,z)+dy-Y0,z-Z]; };
+          B.quad(v(x0+nx,z0+nz),v(x1+nx,z1+nz),v(x1-nx,z1-nz),v(x0-nx,z0-nz),P.sabbia); } } }      // la faccia guarda in su (in viale() degli horti guarda in giù: il collaudo non la conta come un posto dove si cammina)      // ogni viale a una quota appena diversa (5 mm di scena): dove due viali si incrociano le facce non si contendono i pixel
+    var E=[[241.25,12.4],[241.4,16.75],[241.9,19.6],[245.0,28.0],[248.7,36.5],[250.6,42.6],[251.2,46.2]];      // l'ingresso dalla via Labicana, sotto un arco dell'acquedotto di Nerone (la campata con centro a 241,4; 16,7)
+    var V1=[[251.63,46.84],[251.0,46.7],[248.0,46.9],[245.3,47.0],[244.12,47.0]];      // dalla porta del palazzo (fronte ovest, 251,6; 46,8) al viale degli Horti Spei Veteris
+    var V2=[[249.6,47.0],[247.9,48.6],[247.0,49.9]];      // all'anfiteatro, sul lato nord
+    var V3=[[253.6,49.4],[256.5,49.9],[259.0,50.2],[262.2,50.6]];      // al circo, verso i carceres
+    var V4=[[253.12,38.97],[252.55,39.0],[250.3,41.0]];      // all'aula absidata, fino al portico della fronte ovest (253,1; 39,0)
+    seg(E,.38,.02); seg(V1,.38,.022); seg(V2,.3,.024); seg(V3,.34,.026); seg(V4,.3,.028);      // sotto i 30 cm dal suolo: più su il collaudo li legge come un monumento sospeso
+    var AQ=(RM.campateAcquedotti||[]).filter(function(c){ return c.x>230&&c.x<275&&c.z>5&&c.z<60; });
+    function piantaS(x,z,sp,s){ var i, q; if(RM.distStrade(x,z)<1.3 || RM.distLinea(x,z,RM.MURA,true)<1.2) return;
+      if(Math.hypot(x-RM.HORTI[6][0],z-RM.HORTI[6][1])<RM.HORTI[6][2]+.3) return;      // dentro il giro degli Horti Spei Veteris pianta horti()
+      for(i=0;i<VS.length;i++) if(dSeg(x,z,VS[i])<VS[i][4]/2+.35) return;
+      for(i=0;i<AQ.length;i++) if(Math.hypot(x-AQ[i].x,z-AQ[i].z)<1) return;
+      for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(q.h==null) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.3) return; }
+      PIANTE_HORTI.push({k:6,x:x,z:z,sp:sp,s:s||1}); }
+    function fila(pts,passo,lato,sp,s){ for(var i=0;i<pts.length-1;i++){ var a=pts[i], b=pts[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/passo)), nx=-(b[1]-a[1])/L, nz=(b[0]-a[0])/L, j;
+      for(j=0;j<n;j++){ var t=(j+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t; piantaS(x+nx*lato,z+nz*lato,sp,s); piantaS(x-nx*lato,z-nz*lato,sp,s); } } }
+    fila(E.slice(2),2.8,.62,0,.95); fila(V3,2.9,.6,1,1);      // cipressi radi lungo l'ingresso, pochi pini verso il circo (pochi apposta: ogni albero costa 120-260 triangoli)
+    var rnd=RM.casuale(5121); [[246.6,40.6,2.0,4],[257.6,44.8,1.4,3]].forEach(function(g){
+      for(var i=0;i<g[3];i++){ var a=rnd()*6.283, d=Math.sqrt(rnd())*g[2]; piantaS(g[0]+d*Math.cos(a),g[1]+d*Math.sin(a),rnd()<.6?1:3,.85+rnd()*.4); } });      // pini e lecci a gruppi nei prati
+ }},
+ /* Horti Domitiae (5 dicembre 2026; Platner e Ashby, «Horti»): i giardini di Domizia, moglie di Domiziano, sulla riva destra; «contained within their limits the mausoleum
+    of Hadrian», «probably extended eastwards to about the middle of the new Palazzo di Giustizia» (nel modello circa x -122), «called horti Domitiae as late as the time of
+    Aurelian». Nel modello: un viale dalla testata di ponte Elio verso nord-est, a fianco del recinto del mausoleo, pochi pini in fila e a gruppi. Il disegno è uno schema (la fonte non descrive il
+    giardino); il prato del suolo non c'è (lo shader ha posto per otto horti). In uso fino al 275, poi lasciati (scelta: dopo Aureliano le fonti lette tacciono); gli alberi
+    vanno con quelli degli horti di Cesare (k 7). */
+ {id:'hortidomitiae', nome:'Horti di Domizia', etichetta:'Horti di Domizia', x:-138,z:-123, ry:0, fa:function(B){
+    var X=-138, Z=-123, Y0=quota(X,Z), VS=[], CASE=(RM.isolati||[]).filter(function(b){ return b.x>-165&&b.x<-110&&b.z>-145&&b.z<-100; });
+    function seg(pts,w,dy){ for(var k=0;k<pts.length-1;k++){ var a=pts[k], b=pts[k+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/.8)), j;
+        VS.push([a[0],a[1],b[0],b[1],w]); VIALI_H.push([a[0],a[1],b[0],b[1],w]);
+        for(j=0;j<n;j++){ var x0=a[0]+(b[0]-a[0])*j/n, z0=a[1]+(b[1]-a[1])*j/n, x1=a[0]+(b[0]-a[0])*(j+1)/n, z1=a[1]+(b[1]-a[1])*(j+1)/n, nx=-(z1-z0)/(L/n)*w/2, nz=(x1-x0)/(L/n)*w/2, xm=(x0+x1)/2, zm=(z0+z1)/2;
+          if(RM.distStrade(xm,zm)<.45 || RM.distFiume(xm,zm)<7) continue;
+          var v=function(x,z){ return [x-X,hS(x,z)+dy-Y0,z-Z]; };
+          B.quad(v(x0+nx,z0+nz),v(x1+nx,z1+nz),v(x1-nx,z1-nz),v(x0-nx,z0-nz),P.sabbia); } } }      // la faccia guarda in su
+    var V=[[-155.0,-112.5],[-150.6,-112.7],[-144,-117.4],[-137,-121.4],[-130.6,-124.3]], T=[[-138.6,-120.5],[-141.4,-126.6]];      // il viale parte dalla testata di ponte Elio (dove comincia la via 7), gira attorno al recinto del mausoleo e va a nord-est; uno di traverso
+    seg(V,.36,.02); seg(T,.28,.024);
+    function piantaD(x,z,sp,s){ var i; if(RM.distStrade(x,z)<1.3 || RM.distFiume(x,z)<8) return;
+      for(i=0;i<VS.length;i++) if(dSeg(x,z,VS[i])<VS[i][4]/2+.35) return;
+      for(i=0;i<CASE.length;i++) if(Math.hypot(x-CASE[i].x,z-CASE[i].z)<Math.max(CASE[i].w,CASE[i].d)/2+1.2) return;
+      for(i=0;i<RM.zone.length;i++){ var q=RM.zone[i]; if(q.h==null) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.4) return; }
+      PIANTE_HORTI.push({k:7,x:x,z:z,sp:sp,s:s||1}); }
+    for(var i=0;i<V.length-1;i++){ var a=V[i], b=V[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.round(L/3.2), nx=-(b[1]-a[1])/L, nz=(b[0]-a[0])/L;
+      for(var j=0;j<n;j++){ var t=(j+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t; piantaD(x-nx*.6,z-nz*.6,1,1); } }      // pini radi su un lato del viale (pochi apposta: un pino costa 264 triangoli)
+    var rnd=RM.casuale(5123); [[-143,-128.5,2.2,3],[-131,-131,2.0,3]].forEach(function(g){
+      for(var k=0;k<g[3];k++){ var a2=rnd()*6.283, d=Math.sqrt(rnd())*g[2]; piantaD(g[0]+d*Math.cos(a2),g[1]+d*Math.sin(a2),rnd()<.5?1:3,.85+rnd()*.4); } });
  }}
 ];
 
@@ -3755,11 +3888,18 @@ function horti(B,k){
     muroLinea(B,H,(function(){ var g=[]; for(var q=0;q<=14;q++){ var a=Math.atan2(-d4[1],-d4[0])-1.3+2.6*q/14; g.push([H[0]+(R-.9)*Math.cos(a),H[1]+(R-.9)*Math.sin(a)]); } return g; })(),.35,P.mattone,.12);
   } else if(k===6){
     /* Horti Spei Veteris: «mentioned only once» (Storia Augusta, Elagabalo 13), presso Spes Vetus, «the district just inside the later Porta Praenestina, where several
-       aqueducts met», «the highest point on the east side of the city». Nessun edificio, nessuna forma. 27 novembre 2026: un bosco fitto di lecci con una radura e un solo
-       viale diritto verso nord, verso la porta e gli acquedotti. Bosco, radura e viale sono uno schema, i lecci una scelta. */
-    var v6=[[H[0]-.5,H[1]+R-1],[H[0]+1.2,H[1]-R+1]]; viale(B,H,v6,.34);
-    boschetto(k,H,H[0]-3.5,H[1],4.5,34,[3,3,3,6],961); boschetto(k,H,H[0]+4.5,H[1]+1,4,28,[3,3,6],962);
-    var Y6=quota(H[0],H[1]); B.dentro(0,hS(H[0]+.3,H[1]-.2)-Y6-.08,0,0,function(B){ B.cilindro(1.9,.1,.3,0,-.2,P.prato,1.9,20); });      // la radura
+       aqueducts met», «the highest point on the east side of the city» (Platner e Ashby). Lanciani (Ruins and Excavations, 1897, pp. 395-400, letto il 5 dicembre 2026) li
+       identifica con gli horti Variani, il parco della famiglia di Elagabalo fra l'acquedotto Claudio e l'anfiteatro Castrense, con il circo, il palazzo (poi Sessoriano)
+       e le terme: Platner cita la stessa lettura con un «cf., however». 5 dicembre 2026: tolto il bosco di lecci e il viale diritto che lo attraversava e usciva dal giro
+       (l'utente: «Questi horti sono disegnati bene?»). Ora il giardino è la parte ovest del parco del palazzo: il viale entra dal palazzo, a est (voce hortisessoriani,
+       che disegna il resto del parco e i viali verso il circo, l'anfiteatro e la via Labicana), e finisce in un prato tondo cinto di cipressi; pini e lecci a gruppi
+       ai lati. Viali, prato, alberi e specie sono uno schema: la fonte non descrive il giardino. */
+    var Y6=quota(H[0],H[1]), e6=[H[0]+R-.9,H[1]-1], c6=[H[0]+1.9,H[1]-.45];
+    viale(B,H,[e6,c6],.38);                                                                       // dal palazzo (a est) al prato
+    B.dentro(0,hS(H[0]+.3,H[1]-.2)-Y6-.08,0,0,function(B){ B.cilindro(1.9,.1,.3,0,-.2,P.prato,1.9,20); });      // il prato tondo
+    for(var q6=0;q6<12;q6++){ var a6=q6/12*6.283+.26; if(Math.abs(a6-6.283)<.4||a6<.4) continue; pianta(k,H,H[0]+.3+2.35*Math.cos(a6),H[1]-.2+2.35*Math.sin(a6),0,.95); }      // i cipressi attorno al prato, lasciando libero l'arrivo del viale
+    filare(k,H,[e6,c6],1.1,.62,0,.9);                                                             // cipressi lungo il viale
+    boschetto(k,H,H[0]-3.2,H[1]-4.4,2.9,16,[1,1,3],961); boschetto(k,H,H[0]-3.6,H[1]+4.2,3,16,[3,1,3],962); boschetto(k,H,H[0]+4.6,H[1]+4.6,2.2,9,[1,3],963);      // pini e lecci a gruppi
   } else if(k===7){
     /* Horti di Cesare (Platner e Ashby, Caesaris 2): sulla riva destra, «from a point near the porta Portuensis southwards along the via Portuensis»; lasciati al popolo
        romano. Il terreno scende verso il Tevere. 27 novembre 2026: un giardino pubblico in lunghezza, con tre viali paralleli alla via Portuense e viali di traverso, le file
@@ -3782,7 +3922,7 @@ var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:
 ['orologio','castrapretorio','castrapretoriorasa','foroboario','esquilino','sessoriano','campidoglio'].forEach(function(k){ PENDIO[k]=1; });
 ['magnamater','tiberiana','domusaugustana'].forEach(function(k){ PENDIO[k]=1; });      // domusaugustana (28 novembre 2026): la sua zona copre il pendio sotto le arcate di Severo e deve solo tenere lontane le case
 ['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
-['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
+['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris','hortisessoriani','hortidomitiae'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
 var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48,0,-.06]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2 (4 dicembre 2026: 6 cm sotto la quota, il cortile sta 3 cm sotto e il suolo ci usciva in 29 punti); massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
@@ -3942,7 +4082,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   obeliscomausoleo1:null, obeliscomausoleo2:null, obeliscomacuteo:null, obeliscominerva:null, obeliscodogali:null, eurisace:null, sepolcrobibulo:null, sepolcroscipioni:null,
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
-  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
+  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:'x+', sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
   statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null};      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
@@ -4032,7 +4172,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];      // inizio dei lavori, dove la scheda lo dice (CANTIERI in js/dati.js)
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };
@@ -4197,7 +4337,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
+var SENZA_CANTIERE={croce:1,andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){

@@ -2157,6 +2157,65 @@ var giochi=(function(){
   }};
 })();
 
+/* ---------- l'allenamento nel Ludus Magnus e nell'anfiteatro Castrense (5 dicembre 2026, giro B) ----------
+   L'utente: «Nel Ludus Magnus fai vedere i gladiatori che combattono?» e «Anche anfiteatro castrense fai vedere che combattono». Fonti in src/testi/vita-roma-fonti.md, «Il Ludus
+   Magnus e l'allenamento dei gladiatori»: nelle scuole i gladiatori «fought … with wooden swords, called rudes» e li allenavano i lanisti, che sui rilievi stanno dietro o accanto
+   ai due (Smith, «Gladiatores»); il palo piantato in terra da colpire (Smith, «Palus»; Giovenale VI 247). Ludus: due coppie che si battono con la spada di legno, ognuna col suo
+   maestro accanto, e due uomini che colpiscono il palo (sul telefono due coppie e un maestro). Castrense: nessuna fonte letta dice che cosa vi si desse (Smith: «probably»
+   i soldati della guardia, coi gladiatori); quindi lo schema più sobrio, due coppie, senza pubblico, fino al 270. Sempre di giorno negli anni in uso (fino al 403 il Ludus,
+   come i gladiatori del Colosseo), non solo nelle tappe: costano solo da vicino (entro 250 m dalla camera, al più 12 figure, un disegno; nulla a «bassa», nulla di notte).
+   Le figure sono quelle dei passanti (RM.figureVive di js/vita.js), in tunica corta dell'epoca, la spada di legno nella destra; i passi, il braccio alzato e il colpo sono
+   le pose dei passanti (fase, moto, posa per istanza). Il ritmo dello scambio, le distanze, chi attacca, le vesti e il bastone del maestro sono uno schema, detto in scheda.
+   Con meno animazioni restano fermi in guardia. RM.senzaLudus e RM.senzaCastrense li spengono. */
+var allenamento=(function(){
+  var FV=RM.figureVive, lud=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='ludusmagnus'; })[0], cas=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='castrense'; })[0];
+  if(!FV || !lud || !lud.g || !cas || !cas.g) return null;
+  var N=12, PC=!LEGGERA, geos={}, mesh=null, attori=[], annoA=0, tempo=0, O=new THREE.Object3D(), rc=new THREE.Raycaster(), SU=new THREE.Vector3(0,-1,0), lana=RM.lanaGrezza||{};
+  function spada(){ var M=RM.figuraMani['-1'], g1=new THREE.BoxGeometry(.034,.03,.62).translate(0,.02,.33), g2=new THREE.BoxGeometry(.11,.024,.024).translate(0,0,.03);      // la «rudis»: lunga 62 cm, in metri dalla mano destra in avanti (misura: schema)
+    return [g1,g2].map(function(g){ g.rotateX(-.08); g.translate(M[0],M[1],M[2]); return [g,RM.col(0x7b6043),-2]; }); }
+  function geo(ep){ if(!geos[ep]) geos[ep]=FV.geo(['tunica3','tunica4'][ep],1,PC?6:4,spada(),N); return geos[ep]; }
+  function piano(o,x,z){ o.g.updateMatrixWorld(true); x+=.31; z+=.17; rc.set(new THREE.Vector3(x,o.g.position.y+3,z),SU); var h=rc.intersectObject(o.g,true)[0]; return h?h.point.y:Math.max(o.g.position.y,RM.hSuolo(x,z)); }      // la quota della sabbia, presa sulla maglia del monumento (un poco fuori dal centro: lì si toccano tutti i triangoli della sabbia e il raggio poteva passare fra loro)
+  function mondo(o,lx,lz,dx,dz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); lx+=dx; lz+=dz; return [o.x+lx*c+lz*s, o.z-lx*s+lz*c]; }
+  /* gli attori: tipo 'c' combattente (coppia p, lato ±1), 'm' maestro della coppia p, 'p' chi colpisce il palo; [x, z] nelle coordinate dell'arena */
+  function prepara(){
+    var Lc=PC?[[-1.05,-.3,.4],[.95,.35,-.7]]:[[-.9,-.2,.4],[.9,.3,-.7]], k=0, yl, yc;
+    function luogo(o,lx,lz,dx,dz){ return mondo(o,lx,lz,dx,dz); }
+    yl=yc=null;      // la quota della sabbia si prende al primo disegno (quota(), più sotto): quando i moduli girano la prima volta la maglia del monumento non risponde ancora al raggio
+    Lc.forEach(function(q,p){ [-1,1].forEach(function(s){ attori.push({dove:lud, tipo:'c', p:p, s:s, cx:q[0], cz:q[1], a0:q[2], y:yl, fz:p*1.7, col:[lana.crema,lana.grigio,lana.bianco,lana.bruno][k++%4]}); });
+      if(PC || p===0) attori.push({dove:lud, tipo:'m', p:p, cx:q[0], cz:q[1], a0:q[2], y:yl, col:lana.brunoS||lana.bruno}); });
+    if(PC) RM.ludusPali.forEach(function(q,i){ attori.push({dove:lud, tipo:'p', cx:q[0], cz:q[1], a0:i?2.4:-.7, y:yl, fz:i*.9, col:[lana.grigio,lana.crema][i]}); });
+    [[-.7,0,.3],[.7,.1,-1.2]].forEach(function(q,p){ [-1,1].forEach(function(s){ attori.push({dove:cas, tipo:'c', p:p+2, s:s, cx:q[0], cz:q[1], a0:q[2], y:yc, fz:p*2.3+.6, col:[lana.bianco,lana.bruno,lana.crema,lana.grigio][k++%4]}); }); });
+    attori.forEach(function(a){ a.dx=a.dove===lud?.233:0; a.dz=a.dove===lud?.765:0; });
+    mesh=new THREE.InstancedMesh(geo(0),FV.mat(),N); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);
+    attori.forEach(function(a,i){ var c=a.col||lana.crema; mesh.instanceColor.setXYZ(i,c.r,c.g,c.b); });
+    mesh.count=0; mesh.visible=false; mesh.frustumCulled=false; mesh.receiveShadow=true; mesh.castShadow=false; mesh.userData.gruppo='vita'; RM.scene.add(mesh); }
+  function sm(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); }
+  /* uno scambio ogni 2,6 s: guardia e passi attorno al centro, poi chi attacca alza la spada e avanza, colpisce, l'altro arretra; poi si invertono. Il palo: un colpo ogni 1,5 s */
+  function posa(a,t,G,P,F,M){ var x, z, ry, br=-1, mo=.5, ang;
+    if(a.tipo==='c'){ var T=2.6, w=t/T+a.fz, u=w-Math.floor(w), att=(Math.floor(w)+(a.s>0?0:1))%2===0, giro=a.a0+.35*Math.sin(t*.23+a.fz)+.12*t, r=.08;
+      if(att){ r-=.03*sm(.3,.55,u)*(1-sm(.75,1,u)); br=(u>.3&&u<.55)?-3:-1; } else r+=.025*sm(.5,.7,u)*(1-sm(.8,1,u));
+      mo=u>.25&&u<.8?.75:.35; ang=giro+(a.s>0?0:Math.PI); x=a.cx+r*Math.cos(ang); z=a.cz+r*Math.sin(ang); ry=Math.atan2(a.cx-x,a.cz-z); }
+    else if(a.tipo==='m'){ var g2=a.a0+.35*Math.sin(t*.23+a.p*1.7)+.12*t+Math.PI/2; x=a.cx+.32*Math.cos(g2); z=a.cz+.32*Math.sin(g2); ry=Math.atan2(a.cx-x,a.cz-z); mo=0; br=0; }
+    else { var u2=t/1.5+a.fz, v2=u2-Math.floor(u2); x=a.cx-.095*Math.cos(a.a0); z=a.cz-.095*Math.sin(a.a0); ry=Math.atan2(a.cx-x,a.cz-z); br=v2<.45?-3:-1; mo=.25;
+      var av=.012*sm(.45,.6,v2)*(1-sm(.7,1,v2)); x+=av*Math.cos(a.a0); z+=av*Math.sin(a.a0); }
+    if(MENO){ br=a.tipo==='m'?0:-1; mo=0; }
+    var w2=mondo(a.dove,x,z,a.dx,a.dz); G[0]=w2[0]; G[1]=w2[1]; G[2]=ry+(a.dove.ry||0); P[0]=a.tipo==='m'?.25*Math.sin(t*.4):0; P[1]=br; P[2]=a.tipo==='m'?.003:0; F[0]=mo; }
+  var G=[0,0,0], Pz=[0,0,0], F=[0];
+  function disegna(){ var fa=mesh.geometry.attributes.fase, mo=mesh.geometry.attributes.moto, po=mesh.geometry.attributes.posa, n=0;
+    attori.forEach(function(a,i){ if(!a.vivo) return; if(a.y==null){ var c0=mondo(a.dove,0,0,a.dx,a.dz); a.y=a.dove.yS!=null?a.dove.yS:(a.dove.yS=piano(a.dove,c0[0],c0[1])); }
+      posa(a,tempo,G,Pz,F); O.position.set(G[0],a.y,G[1]); O.rotation.set(0,G[2],0); O.updateMatrix(); mesh.setMatrixAt(n,O.matrix);
+      var c=a.col||lana.crema; mesh.instanceColor.setXYZ(n,c.r,c.g,c.b); fa.setX(n,i*1.3+(a.fz||0)); mo.setX(n,F[0]); po.setXYZ(n,Pz[0],Pz[1],Pz[2]); n++; });
+    mesh.count=n; mesh.instanceMatrix.needsUpdate=true; mesh.instanceColor.needsUpdate=true; fa.needsUpdate=mo.needsUpdate=po.needsUpdate=true; }
+  RM.frame.push(function(dt){
+    if(!mesh || !annoA) return;
+    var cp=RM.camera.position, vicino=false, notte=(RM.notte||0)>.5, ok=RM.q!==0 && !notte;
+    attori.forEach(function(a){ var on=ok && (a.dove===lud?(annoA>=235&&annoA<404&&!RM.senzaLudus):(annoA>=235&&annoA<271&&!RM.senzaCastrense)); a.vivo=on && Math.hypot(cp.x-a.dove.x,cp.z-a.dove.z)<25; if(a.vivo) vicino=true; });
+    mesh.visible=vicino; if(!vicino) return;
+    if(!MENO) tempo+=Math.min(dt,.25); disegna(); });
+  return {aggiorna:function(anno){ if(!mesh) prepara(); annoA=anno; var ep=RM.epocaVesti?Math.min(1,RM.epocaVesti(anno)):0; if(mesh.geometry!==geo(ep)) mesh.geometry=geo(ep); }};
+})();
+RM.allenamento=allenamento;      // per le prove
+
 /* ---------- le corse: il Circo Massimo e lo stadio di Domiziano (27 novembre 2026) ----------
    L'utente: «per Circo Massimo e Stadio di Domiziano fai vedere le corse ogni tanto quando erano in uso». Fonti lette: src/testi/vita-roma-fonti.md, sezione «Le corse».
    Circo: quattro quadrighe, una per fazione (Smith, «Circus»: «The usual number of chariots which started for each race was four»; i quattro colori anche in Cassiodoro,
@@ -2485,6 +2544,7 @@ RM.moduli.push(function(anno){
   if(!(anno>=409.6&&anno<411)) giornoDiNuovo();      // la notte del 410 non resta accesa nelle altre tappe
   var inv=carlo800.acceso?1:0; inverno800(inv); if(inv) notte(.1);      // 800: la luce d'inverno, un poco più fredda (giornoDiNuovo la toglie nelle altre tappe)
   if(giochi) giochi.aggiorna(anno);      // RM.senzaGiochi=true li spegne (per le prove di peso)
+  if(allenamento) allenamento.aggiorna(anno);      // l'allenamento nel Ludus Magnus e nel Castrense (RM.senzaLudus, RM.senzaCastrense)
   if(terremoto801){ terremoto801.detriti.visible=anno>=801&&anno<806; applicaScossa(); }
   if(S852){ t852=anno>=851.6&&anno<853; if(!t852) S852.macerie.visible=anno>=846.95; if(S852.anni&&!t852) S852.anni.style.display='none';
     if(!t852 && S852.attiva){ S852.leo.mat.userData.u.uCant.value=1; S852.attiva=false; } if(t852 && !S852.attiva){ S852.attiva=true; if(S852.seq.t==null) quadro(S852.seq); } }      // le macerie del Colosseo restano dopo l'847      // le travi restano a terra fino ai restauri; durante la sequenza la scossa comanda

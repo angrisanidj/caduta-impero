@@ -1180,3 +1180,40 @@ L'utente: «Per le strade della città non si vedono i carri?», «Nè le lettig
 ### Ritocco della resa (4 dicembre 2026, sera; nessuna fonte nuova)
 - Da vicino i sei portatori e l'anteambulo sono le figure comuni della città in tunica corta dell'epoca, con le gambe che camminano; le stanghe stanno all'altezza delle spalle (1,44 m) e poggiano sulla spalla di fuori, la traversa sulle spalle di quello di mezzo, dietro il collo (disposizione schema); da lontano restano i bastoncini. Carri, muli e lettighe passano le porte a due fornici (Flaminia e Appia fino al 402, Ostiense fino al 402 e il suo cortile dal 309, Portuense) nel centro del fornice di destra.
 - La vasca non ha più il velo largo e scuro sul lato opposto alla bocca; una colatura stretta sotto la bocca è stata provata e tolta (i contorni la disegnavano come una riga a trattini), quindi l'acqua «caduca» di Frontino 94 non si vede; il pilastrino non sta più quasi a filo della sponda (le due facce si contendevano i pixel). Il bancone è il braccio corto della L di Ostia: 1,3 m contro uno stipite, metà del vano libero, sporge 48 cm, intonaco caldo, piano di marmo chiaro, due bocche di dolii tonde.
+
+## Il Ludus Magnus e l'allenamento dei gladiatori (5 dicembre 2026)
+
+Richiesta dell'utente: «Nel Ludus Magnus fai vedere i gladiatori che combattono?» e «Anche anfiteatro castrense fai vedere che combattono». Lavoro del giro B, prima metà.
+
+### Fonti lette (frasi brevi)
+- Platner e Ashby, «Ludi», voce Ludus Magnus (LacusCurtius, letta per intero): «the principal training school for gladiators in Rome», nella regione III; sulla pianta marmorea (frammento 4) «a rectangular court, about 60 by 90 metres in size, surrounded with small chambers and containing an elliptical enclosure»; «probably one of the four established by Domitian (Chron. 146) near the Colosseum, perhaps at the beginning of the via Labicana». Nella stessa pagina il Ludus Matutinus, forse per i cacciatori delle venationes («by no means certain»).
+- Smith, «Gladiatores» (LacusCurtius, letta per intero): «Gladiators were kept in schools (ludi), where they were trained by persons called lanistae»; «The gladiators fought in these ludi with wooden swords, called rudes (Suet. Cal. 32, 54)»; la dieta («gladiatoria sagina»); il gruppo di un lanista si chiamava «familia»; i Traci col «round shield» e la sica (Festo), i Sanniti con l'«oblong scutum»; sui rilievi descritti «The lanista stands behind the retiarius» e «the lanista holds him back»; «Shows of gladiators were abolished by Constantine … but appear notwithstanding to have been generally exhibited till the time of Honorius» (Teodoreto V 26).
+- Smith, «Palus»: «It was stuck into the ground, and the tirones had to attack it as if it had been a real enemy» (Vegezio I 11, non letto); Giovenale VI 247, «Quis non vidit vulnera pali?», e Marziale VII 32, 8, «Aut nudi stipitis ictus hebes».
+- Smith, «Amphitheatrum»: «The little Amphitheatrum Castrense was probably only intended for the soldiers of the guard, who amused themselves there with fights of gladiators» (un «probably» di Smith, senza una fonte antica citata).
+- Platner e Ashby, «Amphitheatrum Castrense» (letta per intero): il nome sta solo nel Catalogo regionario; «Castrense is to be explained as meaning 'belonging to the imperial court'»; mattoni dell'età di Traiano per Platner (altri studiosi i Severi); 88,5 x 78 m; murato nelle mura di Aureliano, con la metà interna abbattuta «so that little use can have been made of the edifice at that time». Nessuna parola su che cosa vi si desse.
+- Resti guardati: OpenStreetMap, vie 140073109, 140073098, 140073075 (la fila nord delle celle: muro esterno, celle larghe circa 4 m e profonde circa 5,3), 140073094 e 202852109 (la curva della cavea, est e ovest). Il centro dell'ellisse adattata ai resti sta in (79,6; 28,6) unità, cioè 8 m più a sud del modello di prima; semiassi esterni 35,5 x 24,7 m; dal centro dell'arena al muro esterno nord 37,6 m, quindi un cortile largo circa 63 m (Platner: 60).
+- Immagini guardate su Wikimedia Commons: «Forma Urbis Romae - ludus magnus.jpg» (pubblico dominio: l'ellisse a doppia linea, sul suo asse corto un riquadro sporgente con due punti, una fila di punti davanti alle celle); «3007 - Roma - Ludus Magnus - Foto Giovanni Dall'Orto 16-June-2007.jpg» (G. Dall'Orto: pilastri di mattoni del portico, celle, curva dell'arena); «Interno dell'arena del Ludus Magnus.JPG» (Marten253, CC BY-SA 3.0: il muro dell'arena di mattoni con le porte); «Ludus Magnus taken from north-western end.jpg» (Ethan Doyle White, CC BY-SA 4.0); «Ludus Magnus - Rome (IT62) - 2021-08-29 - 1.jpg» (Chabe01, CC BY-SA 4.0). Le immagini restano fuori dalla pagina.
+- Non raggiunti: il sito della pianta marmorea di Stanford (tre tentativi, nessuna risposta), Vegezio I 11.
+
+### Che cosa la fonte dà / che cosa c'è nel modello / che cosa manca
+| La fonte dà | Nel modello prima | Nel modello ora | Schema o mancante |
+|---|---|---|---|
+| Cortile di circa 60 x 90 m con celle attorno (Platner) | Recinto di 87 x 73 m, celle profonde 12 m e alte 9,5 | Cortile di 63 x 90 m, celle profonde 5,8 m (muri compresi), recinto di 102 x 75 m | Lunghezza del cortile: 90 m da Platner (i lati corti stanno sotto le vie di oggi) |
+| Arena ellittica (Platner, frammento 4, resti) | Arena di 52 x 35 m, centro 8 m più a nord | Arena di 60 x 38 m sul centro dei resti; cavea di sette file fino a 71,6 x 50 m | Numero delle file e loro misura; le aperture alle teste dell'ellisse |
+| Riquadro con due punti sull'asse corto (frammento) | — | Due palchi con due colonne sul mezzo dei lati lunghi | Lettura nostra del frammento |
+| Fila di punti davanti alle celle (frammento), pilastri di mattoni (fotografia) | — | Portico a due piani di pilastri di mattoni, uno per cella | Due piani; altezze; galleria di travertino |
+| Il posto: presso il Colosseo, all'inizio della via Labicana (Platner, «perhaps») | Uguale | Uguale | — |
+| Anni: forse Domiziano; i combattimenti fino a Onorio (Smith) | Uso fino al 440 | Uso fino al 403, chiuso dal 410 (passaggio dal 404) | Anno scelto, legato alla fine dei combattimenti nel Colosseo del modello |
+
+### Per chi disegna l'allenamento
+| Che cosa | Fonte | Nel modello | Schema |
+|---|---|---|---|
+| Uomini che si battono con spade di legno | Smith, «Gladiatores» (Svetonio, Caligola 32 e 54) | Coppie che si fronteggiano nell'arena, spada di legno nella destra | Numero, pose, chi vince |
+| Il lanista accanto alla coppia | Smith, rilievi descritti: dietro uno dei due, o che ne trattiene uno | Un uomo accanto a ogni coppia che gira con lei e la guarda; tiene nella destra un bastone della stessa forma della spada di legno, tenuto di traverso | Dove sta, la veste, il bastone |
+| Il palo | Smith, «Palus»; Giovenale VI 247; Marziale VII 32, 8 | Un palo piantato nella sabbia e un uomo che lo colpisce | Altezza del palo (1,8 m) |
+| Scudo tondo dei Traci, scudo lungo dei Sanniti | Smith (Festo, Livio) | Nessuno scudo | Lo scudo nell'allenamento non è detto dalle fonti lette: non lo mettiamo (5 dicembre, scelta dopo il disegno) |
+| Le vesti | Nessuna fonte letta per l'allenamento | La tunica corta dei passanti dell'epoca (`VESTI` di `js/vita.js`) | Tutto |
+| Quando | Smith: fino a Onorio | Di giorno, dal 235 al 403, sempre (non solo nelle tappe) | La fine: anno del modello |
+
+### Anfiteatro Castrense: che cosa vi si dava
+Nessuna fonte antica letta lo dice. Smith scrive «probably» per i soldati della guardia che vi davano combattimenti di gladiatori; Platner lo dice dell'imperatore («belonging to the imperial court») e non dice che cosa vi si desse. Quindi il caso è il secondo della consegna: due coppie che si allenano, senza pubblico, fino al 270, e la scheda dice che è uno schema («un anfiteatro serve a questo; che cosa vi si desse le fonti lette non lo dicono»).

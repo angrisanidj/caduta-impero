@@ -542,6 +542,17 @@ function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), 
    si spengono quelle dell'altra. Il colore della tunica (colT) e quello del punto lontano (col: il mantello o il velo, se ci sono) vengono dalle tinte della veste. */
 var figure=[], ombraFig, MAXF=Math.max.apply(null,RM.QUALITA.figure), EP=-1, SET=[], TAB=[], colT=new Float32Array(NP*3);
 var matF=MAXF?matFigure():null;
+/* Figure che si muovono fuori dai passanti (5 dicembre 2026, giro B: gli uomini che si allenano nel Ludus Magnus e nell'anfiteatro Castrense, js/scene-tappe.js). Lo stesso
+   materiale dei passanti (matF: nessun programma nuovo), con fase, moto e posa per istanza; extra: [[geometria in metri, colore, oscilla]] aggiunte al corpo (la spada di legno
+   nella destra ha oscilla -2 e segue l'avambraccio, anche nelle pose piegate e alzate). n: quante istanze al più. */
+RM.figureVive={ uPasso:uPasso, mat:function(){ return matF||(matF=matFigure()); },
+  geo:function(veste,k,d,extra,n){ var g=corpo(veste,k,d), B=new Parti(), A=g.attributes;
+    (extra||[]).forEach(function(q){ B.metti(q[0],q[1],q[2],true); });
+    function unisci(nome,b,w){ var a=A[nome].array, o=new Float32Array(a.length+b.length); o.set(a); o.set(b,a.length); return new THREE.Float32BufferAttribute(o,w); }
+    var q=new THREE.BufferGeometry(); q.setAttribute('position',unisci('position',B.p,3)); q.setAttribute('normal',unisci('normal',B.n,3)); q.setAttribute('color',unisci('color',B.c,3));
+    q.setAttribute('oscilla',unisci('oscilla',B.o,1)); q.setAttribute('fisso',unisci('fisso',B.f,1)); q.setAttribute('ombra',unisci('ombra',B.s,1)); g.dispose(); cuoci(q);
+    q.setAttribute('fase',new THREE.InstancedBufferAttribute(new Float32Array(n),1)); q.setAttribute('moto',new THREE.InstancedBufferAttribute(new Float32Array(n),1)); q.setAttribute('posa',new THREE.InstancedBufferAttribute(new Float32Array(n*3),3));
+    return q; } };
 function tabella(ep){ if(TAB[ep]) return TAB[ep]; var L=EPOCHE[ep], nomi=[], t=[], i, j;
   L.forEach(function(q){ if(nomi.indexOf(q[0])<0) nomi.push(q[0]); });
   for(i=0;i<L.length;i++) for(j=0;j<L[i][1];j++) t.push({f:nomi.indexOf(L[i][0]), s:L[i][2]||1, v:VESTI[L[i][0]]});
