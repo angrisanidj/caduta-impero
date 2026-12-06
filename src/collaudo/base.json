@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-06T19:05:28.174Z",
- "commit": "576ee77",
- "costruzione_ms": 27422,
+ "quando": "2026-12-06T20:48:51.450Z",
+ "commit": "fa02bce",
+ "costruzione_ms": 31111,
  "anni": {
   "235": {
    "anno": 235,
@@ -74,7 +74,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 310,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -90,7 +90,7 @@
        "z": -529,
        "che": "capo iniziale della via 29",
        "quanto": 172,
-       "dove": "Santa Maria Maggiore (53 m)",
+       "dove": "Santa Maria Maggiore (56 m)",
        "strada": 29
       },
       {
@@ -98,7 +98,7 @@
        "z": 843,
        "che": "capo finale della via 30",
        "quanto": 122,
-       "dove": "Santa Sabina (42 m)",
+       "dove": "Santa Sabina (41 m)",
        "strada": 30
       }
      ]
@@ -268,7 +268,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -276,7 +276,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -308,7 +308,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -317,14 +325,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -347,7 +347,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -355,7 +355,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -509,7 +509,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -517,7 +517,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -800,14 +800,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -830,6 +822,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -1036,7 +1036,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -1147,7 +1147,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -1198,7 +1198,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -1309,7 +1309,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -1389,7 +1389,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -1994,7 +1994,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -2015,7 +2015,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -2048,8 +2048,8 @@
       {
        "x": -456.3,
        "z": 812.1,
-       "che": "casa (tipo 0, forma 0) incassata di 4.8 m a monte",
-       "quanto": 4.8,
+       "che": "casa (tipo 0, forma 0) incassata di 4.9 m a monte",
+       "quanto": 4.9,
        "dove": "Santa Sabina (53 m)"
       },
       {
@@ -2071,7 +2071,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -3270,7 +3270,7 @@
        "z": 659.4,
        "che": "Castra Nova degli equites singulares: sepolto di 202 cm",
        "quanto": 102,
-       "dove": "San Giovanni in Laterano (31 m)",
+       "dove": "San Giovanni in Laterano (32 m)",
        "monumento": "castranova",
        "tipo": "sepolto"
       },
@@ -4581,7 +4581,7 @@
        "z": -767.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (205 m)"
+       "dove": "Santa Maria Maggiore (207 m)"
       },
       {
        "punti": 1,
@@ -4621,7 +4621,7 @@
        "z": -530,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (53 m)"
+       "dove": "Santa Maria Maggiore (56 m)"
       },
       {
        "punti": 1,
@@ -4637,7 +4637,7 @@
        "z": -529.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (53 m)"
+       "dove": "Santa Maria Maggiore (56 m)"
       },
       {
        "punti": 1,
@@ -4853,7 +4853,7 @@
        "z": 943.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina (122 m)"
+       "dove": "Santa Sabina (121 m)"
       },
       {
        "punti": 1,
@@ -7441,16 +7441,16 @@
     }
    },
    "tempi": {
-    "prepara": 1426,
-    "strade": 600,
-    "piani": 159,
-    "acquedotti": 14,
-    "appoggio": 108,
-    "scale": 70,
-    "ingressi": 56,
-    "ingombri": 785,
-    "facce": 218,
-    "gente": 148
+    "prepara": 1718,
+    "strade": 621,
+    "piani": 153,
+    "acquedotti": 13,
+    "appoggio": 119,
+    "scale": 63,
+    "ingressi": 55,
+    "ingombri": 667,
+    "facce": 171,
+    "gente": 237
    },
    "dati": {
     "tappe": 59,
@@ -7465,13 +7465,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1866355,
+    "triangoli": 1866353,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4001
+   "ms": 4327
   },
   "300": {
    "anno": 300,
@@ -7544,7 +7544,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 310,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -7560,7 +7560,7 @@
        "z": -529,
        "che": "capo iniziale della via 29",
        "quanto": 172,
-       "dove": "Santa Maria Maggiore (53 m)",
+       "dove": "Santa Maria Maggiore (56 m)",
        "strada": 29
       },
       {
@@ -7568,7 +7568,7 @@
        "z": 843,
        "che": "capo finale della via 30",
        "quanto": 122,
-       "dove": "Santa Sabina (42 m)",
+       "dove": "Santa Sabina (41 m)",
        "strada": 30
       }
      ]
@@ -7738,7 +7738,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -7746,7 +7746,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -7778,7 +7778,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -7787,14 +7795,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -7817,7 +7817,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -7825,7 +7825,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -7979,7 +7979,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -7987,7 +7987,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -8270,14 +8270,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -8300,6 +8292,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -8506,7 +8506,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -8617,7 +8617,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -8668,7 +8668,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -8779,7 +8779,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -8859,7 +8859,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -9464,7 +9464,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -9485,7 +9485,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -9518,8 +9518,8 @@
       {
        "x": -456.3,
        "z": 812.1,
-       "che": "casa (tipo 0, forma 0) incassata di 4.8 m a monte",
-       "quanto": 4.8,
+       "che": "casa (tipo 0, forma 0) incassata di 4.9 m a monte",
+       "quanto": 4.9,
        "dove": "Santa Sabina (53 m)"
       },
       {
@@ -9541,7 +9541,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -10731,7 +10731,7 @@
        "z": 659.4,
        "che": "Castra Nova degli equites singulares: sepolto di 202 cm",
        "quanto": 102,
-       "dove": "San Giovanni in Laterano (31 m)",
+       "dove": "San Giovanni in Laterano (32 m)",
        "monumento": "castranova",
        "tipo": "sepolto"
       },
@@ -12058,7 +12058,7 @@
        "z": -767.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (205 m)"
+       "dove": "Santa Maria Maggiore (207 m)"
       },
       {
        "punti": 1,
@@ -12074,7 +12074,7 @@
        "z": -530,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (53 m)"
+       "dove": "Santa Maria Maggiore (56 m)"
       },
       {
        "punti": 1,
@@ -12090,7 +12090,7 @@
        "z": -529.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (53 m)"
+       "dove": "Santa Maria Maggiore (56 m)"
       },
       {
        "punti": 1,
@@ -12298,7 +12298,7 @@
        "z": 943.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina (122 m)"
+       "dove": "Santa Sabina (121 m)"
       },
       {
        "punti": 1,
@@ -14926,16 +14926,16 @@
     }
    },
    "tempi": {
-    "prepara": 1056,
-    "strade": 462,
-    "piani": 123,
-    "acquedotti": 11,
-    "appoggio": 110,
-    "scale": 80,
-    "ingressi": 43,
-    "ingombri": 499,
-    "facce": 137,
-    "gente": 171
+    "prepara": 1230,
+    "strade": 552,
+    "piani": 164,
+    "acquedotti": 14,
+    "appoggio": 100,
+    "scale": 45,
+    "ingressi": 32,
+    "ingombri": 407,
+    "facce": 147,
+    "gente": 182
    },
    "dati": {
     "tappe": 59,
@@ -14950,13 +14950,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2091300,
+    "triangoli": 2091298,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3068
+   "ms": 3298
   },
   "410": {
    "anno": 410,
@@ -14993,11 +14993,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -1641,
-       "z": -1106.6,
+       "x": -1644,
+       "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 11.8,
-       "dove": "Ponte Elio (62 m)",
+       "quanto": 13.6,
+       "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
       },
@@ -15005,7 +15005,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.5,
+       "quanto": 11.6,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -15048,7 +15048,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 176,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -15056,7 +15056,7 @@
        "z": -529,
        "che": "capo iniziale della via 29",
        "quanto": 172,
-       "dove": "Santa Maria Maggiore (53 m)",
+       "dove": "Santa Maria Maggiore (56 m)",
        "strada": 29
       },
       {
@@ -15064,7 +15064,7 @@
        "z": 843,
        "che": "capo finale della via 30",
        "quanto": 122,
-       "dove": "Santa Sabina (42 m)",
+       "dove": "Santa Sabina (41 m)",
        "strada": 30
       },
       {
@@ -15242,7 +15242,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -15250,7 +15250,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -15282,7 +15282,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -15291,14 +15299,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -15321,7 +15321,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -15329,7 +15329,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -15483,7 +15483,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -15491,7 +15491,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -15774,14 +15774,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -15804,6 +15796,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -16010,7 +16010,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -16121,7 +16121,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -16172,7 +16172,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -16283,7 +16283,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -16363,7 +16363,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -16968,7 +16968,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -16989,7 +16989,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -17022,8 +17022,8 @@
       {
        "x": -456.3,
        "z": 812.1,
-       "che": "casa (tipo 0, forma 0) incassata di 4.8 m a monte",
-       "quanto": 4.8,
+       "che": "casa (tipo 0, forma 0) incassata di 4.9 m a monte",
+       "quanto": 4.9,
        "dove": "Santa Sabina (53 m)"
       },
       {
@@ -17045,7 +17045,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -18420,10 +18420,10 @@
        "tipo": "sospeso"
       },
       {
-       "x": -639.9,
-       "z": 3754.8,
-       "che": "San Paolo fuori le mura: sepolto di 124 cm",
-       "quanto": 24,
+       "x": -638.2,
+       "z": 3744.9,
+       "che": "San Paolo fuori le mura: sepolto di 132 cm",
+       "quanto": 32,
        "dove": "San Paolo di Costantino",
        "monumento": "paolo",
        "tipo": "sepolto"
@@ -18789,11 +18789,11 @@
        "dove": "Fori"
       },
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -18931,11 +18931,11 @@
        "dove": "Fori"
       },
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -19552,16 +19552,16 @@
     }
    },
    "tempi": {
-    "prepara": 1103,
-    "strade": 488,
-    "piani": 170,
+    "prepara": 1295,
+    "strade": 592,
+    "piani": 133,
     "acquedotti": 9,
-    "appoggio": 94,
-    "scale": 65,
-    "ingressi": 47,
-    "ingombri": 533,
-    "facce": 153,
-    "gente": 125
+    "appoggio": 106,
+    "scale": 70,
+    "ingressi": 53,
+    "ingombri": 610,
+    "facce": 149,
+    "gente": 146
    },
    "dati": {
     "tappe": 59,
@@ -19576,13 +19576,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 2183533,
+    "triangoli": 2185039,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3260
+   "ms": 3747
   },
   "550": {
    "anno": 550,
@@ -19619,11 +19619,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -1641,
-       "z": -1106.6,
+       "x": -1644,
+       "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 11.8,
-       "dove": "Ponte Elio (62 m)",
+       "quanto": 13.6,
+       "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
       },
@@ -19631,7 +19631,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.5,
+       "quanto": 11.6,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -19673,8 +19673,8 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 173,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "quanto": 176,
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -19852,7 +19852,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -19860,7 +19860,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -19892,7 +19892,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -19901,14 +19909,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -19931,7 +19931,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -19939,7 +19939,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -20093,7 +20093,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -20101,7 +20101,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -20384,14 +20384,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -20414,6 +20406,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -20620,7 +20620,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -20731,7 +20731,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -20782,7 +20782,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -20893,7 +20893,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -20973,7 +20973,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -21167,7 +21167,7 @@
        "z": -454.9,
        "che": "albero (citta) sospesa",
        "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (140 m)",
+       "dove": "Santa Maria Maggiore (142 m)",
        "specie": "albero"
       }
      ]
@@ -21589,7 +21589,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -21610,7 +21610,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -21659,7 +21659,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -23025,10 +23025,10 @@
        "tipo": "sospeso"
       },
       {
-       "x": -639.9,
-       "z": 3754.8,
-       "che": "San Paolo fuori le mura: sepolto di 124 cm",
-       "quanto": 24,
+       "x": -638.2,
+       "z": 3744.9,
+       "che": "San Paolo fuori le mura: sepolto di 132 cm",
+       "quanto": 32,
        "dove": "San Paolo di Costantino",
        "monumento": "paolo",
        "tipo": "sepolto"
@@ -23647,11 +23647,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -23789,11 +23789,11 @@
      ],
      "tuttiCasi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -23987,7 +23987,7 @@
      ]
     },
     "gente": {
-     "n": 144,
+     "n": 141,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -24041,51 +24041,27 @@
       },
       {
        "punti": 1,
-       "x": -1130.9,
-       "z": -356.9,
+       "x": -695.7,
+       "z": -892.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro di Pompeo (124 m)"
+       "dove": "Terme di Nerone e di Alessandro (141 m)"
       },
       {
        "punti": 1,
-       "x": 359.1,
-       "z": 848.6,
+       "x": -1098.1,
+       "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (215 m)"
       },
       {
        "punti": 1,
-       "x": 699.8,
-       "z": 375.9,
+       "x": -703.6,
+       "z": -80.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (71 m)"
-      },
-      {
-       "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (160 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1057.5,
-       "z": 306.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (181 m)"
-      },
-      {
-       "punti": 1,
-       "x": -721.3,
-       "z": -89.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (152 m)"
+       "dove": "Portico d'Ottavia (142 m)"
       },
       {
        "punti": 1,
@@ -24097,11 +24073,19 @@
       },
       {
        "punti": 1,
-       "x": -911.3,
-       "z": 328,
+       "x": 252.7,
+       "z": 218.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (89 m)"
+       "dove": "Arco di Tito"
+      },
+      {
+       "punti": 1,
+       "x": -951.3,
+       "z": 322.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
@@ -24150,6 +24134,22 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (55 m)"
+      },
+      {
+       "punti": 1,
+       "x": -689.7,
+       "z": -776.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Pantheon (75 m)"
+      },
+      {
+       "punti": 1,
+       "x": -702.2,
+       "z": -749.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Pantheon (48 m)"
       }
      ],
      "tuttiCasi": [
@@ -24203,51 +24203,27 @@
       },
       {
        "punti": 1,
-       "x": -1130.9,
-       "z": -356.9,
+       "x": -695.7,
+       "z": -892.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro di Pompeo (124 m)"
+       "dove": "Terme di Nerone e di Alessandro (141 m)"
       },
       {
        "punti": 1,
-       "x": 359.1,
-       "z": 848.6,
+       "x": -1098.1,
+       "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (215 m)"
       },
       {
        "punti": 1,
-       "x": 699.8,
-       "z": 375.9,
+       "x": -703.6,
+       "z": -80.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (71 m)"
-      },
-      {
-       "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (160 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1057.5,
-       "z": 306.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (181 m)"
-      },
-      {
-       "punti": 1,
-       "x": -721.3,
-       "z": -89.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (152 m)"
+       "dove": "Portico d'Ottavia (142 m)"
       },
       {
        "punti": 1,
@@ -24259,11 +24235,19 @@
       },
       {
        "punti": 1,
-       "x": -911.3,
-       "z": 328,
+       "x": 252.7,
+       "z": 218.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (89 m)"
+       "dove": "Arco di Tito"
+      },
+      {
+       "punti": 1,
+       "x": -951.3,
+       "z": 322.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
@@ -24451,6 +24435,14 @@
       },
       {
        "punti": 1,
+       "x": -2378.5,
+       "z": -1061.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -1794.9,
        "z": -1089.5,
        "che": "fuori",
@@ -24555,12 +24547,12 @@
       }
      ],
      "perMille": {
-      "fuori": 144,
+      "fuori": 141,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2130
+     "figure": 2124
     },
     "dati.monumenti": {
      "n": 1,
@@ -24579,16 +24571,16 @@
     }
    },
    "tempi": {
-    "prepara": 1221,
-    "strade": 711,
-    "piani": 157,
-    "acquedotti": 10,
-    "appoggio": 103,
-    "scale": 57,
-    "ingressi": 42,
-    "ingombri": 462,
-    "facce": 158,
-    "gente": 27
+    "prepara": 1130,
+    "strade": 514,
+    "piani": 124,
+    "acquedotti": 8,
+    "appoggio": 270,
+    "scale": 69,
+    "ingressi": 44,
+    "ingombri": 488,
+    "facce": 178,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -24603,13 +24595,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2811517,
+    "triangoli": 2809998,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3452
+   "ms": 3521
   },
   "800": {
    "anno": 800,
@@ -24646,11 +24638,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -1641,
-       "z": -1106.6,
+       "x": -1644,
+       "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 11.8,
-       "dove": "Ponte Elio (62 m)",
+       "quanto": 13.6,
+       "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
       },
@@ -24658,7 +24650,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.5,
+       "quanto": 11.6,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -24700,8 +24692,8 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 173,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "quanto": 176,
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -24879,7 +24871,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -24887,7 +24879,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -24919,7 +24911,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -24928,14 +24928,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -24958,7 +24950,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -24966,7 +24958,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -25120,7 +25112,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -25128,7 +25120,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -25411,14 +25403,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -25441,6 +25425,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -25647,7 +25639,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -25758,7 +25750,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -25809,7 +25801,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -25920,7 +25912,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -26000,7 +25992,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -26194,7 +26186,7 @@
        "z": -454.9,
        "che": "albero (citta) sospesa",
        "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (140 m)",
+       "dove": "Santa Maria Maggiore (142 m)",
        "specie": "albero"
       }
      ]
@@ -26616,7 +26608,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -26637,7 +26629,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -26686,7 +26678,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -28097,10 +28089,10 @@
        "tipo": "sospeso"
       },
       {
-       "x": -639.9,
-       "z": 3754.8,
-       "che": "San Paolo fuori le mura: sepolto di 124 cm",
-       "quanto": 24,
+       "x": -638.2,
+       "z": 3744.9,
+       "che": "San Paolo fuori le mura: sepolto di 132 cm",
+       "quanto": 32,
        "dove": "San Paolo di Costantino",
        "monumento": "paolo",
        "tipo": "sepolto"
@@ -28812,11 +28804,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -28954,11 +28946,11 @@
      ],
      "tuttiCasi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -29984,16 +29976,16 @@
     }
    },
    "tempi": {
-    "prepara": 1492,
-    "strade": 478,
-    "piani": 145,
-    "acquedotti": 11,
-    "appoggio": 103,
-    "scale": 55,
-    "ingressi": 57,
-    "ingombri": 483,
-    "facce": 164,
-    "gente": 19
+    "prepara": 1444,
+    "strade": 719,
+    "piani": 220,
+    "acquedotti": 13,
+    "appoggio": 131,
+    "scale": 68,
+    "ingressi": 50,
+    "ingombri": 500,
+    "facce": 160,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -30008,13 +30000,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3151575,
+    "triangoli": 3150361,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3784
+   "ms": 4293
   },
   "852": {
    "anno": 852,
@@ -30051,11 +30043,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -1641,
-       "z": -1106.6,
+       "x": -1644,
+       "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 11.8,
-       "dove": "Ponte Elio (62 m)",
+       "quanto": 13.6,
+       "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
       },
@@ -30063,7 +30055,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.5,
+       "quanto": 11.6,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -30114,8 +30106,8 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 173,
-       "dove": "Santa Maria Maggiore (203 m)",
+       "quanto": 176,
+       "dove": "Santa Maria Maggiore (205 m)",
        "strada": 15
       },
       {
@@ -30293,7 +30285,7 @@
        "z": 756,
        "che": "via 30: angolo di 112 gradi",
        "quanto": 8,
-       "dove": "Santa Sabina (119 m)",
+       "dove": "Santa Sabina (118 m)",
        "strada": 30
       },
       {
@@ -30301,7 +30293,7 @@
        "z": 784,
        "che": "via 30: angolo di 115 gradi",
        "quanto": 5,
-       "dove": "Santa Sabina (107 m)",
+       "dove": "Santa Sabina (106 m)",
        "strada": 30
       },
       {
@@ -30333,7 +30325,15 @@
        "z": -501,
        "che": "via/vicolo",
        "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (103 m)"
+       "dove": "Santa Maria Maggiore (106 m)"
+      },
+      {
+       "punti": 2,
+       "x": -402.1,
+       "z": 825.2,
+       "che": "via/vicolo",
+       "quanto": 1.8,
+       "dove": "Santa Sabina (62 m)"
       },
       {
        "punti": 1,
@@ -30342,14 +30342,6 @@
        "che": "via/vicolo",
        "quanto": 1.6,
        "dove": "Sepolcro di Bibulo (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": -402,
-       "z": 826,
-       "che": "via/vicolo",
-       "quanto": 1.5,
-       "dove": "Santa Sabina (62 m)"
       }
      ]
     },
@@ -30372,7 +30364,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -30380,7 +30372,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -30534,7 +30526,7 @@
        "z": 777,
        "che": "via 30 inclinata di traverso",
        "quanto": 74,
-       "dove": "Santa Sabina (114 m)"
+       "dove": "Santa Sabina (113 m)"
       },
       {
        "punti": 10,
@@ -30542,7 +30534,7 @@
        "z": 759.8,
        "che": "via 30 inclinata di traverso",
        "quanto": 42,
-       "dove": "Santa Sabina (126 m)"
+       "dove": "Santa Sabina (125 m)"
       },
       {
        "punti": 1,
@@ -30825,14 +30817,6 @@
        "dove": "Tempio di Giove Capitolino (117 m)"
       },
       {
-       "punti": 2,
-       "x": -391.2,
-       "z": 808.5,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 19,
-       "dove": "Santa Sabina (82 m)"
-      },
-      {
        "punti": 1,
        "x": -1675.9,
        "z": -367.6,
@@ -30855,6 +30839,14 @@
        "che": "via 11 inclinata di traverso",
        "quanto": 18,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -391.2,
+       "z": 808.5,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Santa Sabina (81 m)"
       },
       {
        "punti": 1,
@@ -31061,7 +31053,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -31172,7 +31164,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       }
      ],
@@ -31223,7 +31215,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1556 m)"
+       "dove": "San Paolo fuori le mura (1555 m)"
       },
       {
        "punti": 1,
@@ -31334,7 +31326,7 @@
        "x": -390.4,
        "z": 819.7,
        "che": "orlo della via 30 sospeso",
-       "quanto": 72,
+       "quanto": 73,
        "dove": "Santa Sabina (74 m)"
       },
       {
@@ -31414,7 +31406,7 @@
        "z": 818.1,
        "che": "gradino lungo la via 30",
        "quanto": 70,
-       "dove": "Santa Sabina (76 m)"
+       "dove": "Santa Sabina (75 m)"
       },
       {
        "punti": 4,
@@ -31608,7 +31600,7 @@
        "z": -454.9,
        "che": "albero (citta) sospesa",
        "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (140 m)",
+       "dove": "Santa Maria Maggiore (142 m)",
        "specie": "albero"
       }
      ]
@@ -32030,7 +32022,7 @@
        "z": 1129.2,
        "che": "casa (tipo 2, forma 6) incassata di 5.7 m a monte",
        "quanto": 5.7,
-       "dove": "Santa Sabina (226 m)"
+       "dove": "Santa Sabina (225 m)"
       },
       {
        "x": -176.1,
@@ -32051,7 +32043,7 @@
        "z": 801.4,
        "che": "casa (tipo 0, forma 0) incassata di 5.4 m a monte",
        "quanto": 5.4,
-       "dove": "San Giovanni in Laterano (108 m)"
+       "dove": "San Giovanni in Laterano (109 m)"
       },
       {
        "x": 1450.8,
@@ -32100,7 +32092,7 @@
        "z": 880.1,
        "che": "casa (tipo 0, forma 0) incassata di 4.5 m a monte",
        "quanto": 4.5,
-       "dove": "San Giovanni in Laterano (148 m)"
+       "dove": "San Giovanni in Laterano (149 m)"
       },
       {
        "x": 88.6,
@@ -33555,10 +33547,10 @@
        "tipo": "sospeso"
       },
       {
-       "x": -639.9,
-       "z": 3754.8,
-       "che": "San Paolo fuori le mura: sepolto di 124 cm",
-       "quanto": 24,
+       "x": -638.2,
+       "z": 3744.9,
+       "che": "San Paolo fuori le mura: sepolto di 132 cm",
+       "quanto": 32,
        "dove": "San Paolo di Costantino",
        "monumento": "paolo",
        "tipo": "sepolto"
@@ -34308,11 +34300,11 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -34450,11 +34442,11 @@
      ],
      "tuttiCasi": [
       {
-       "x": -663.8,
-       "z": 3754.1,
-       "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
-       "quanto": 24,
-       "dove": "San Paolo fuori le mura"
+       "x": -804.9,
+       "z": 3718.7,
+       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -34655,7 +34647,7 @@
      ]
     },
     "gente": {
-     "n": 237,
+     "n": 238,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -35479,6 +35471,14 @@
       },
       {
        "punti": 1,
+       "x": -2378.5,
+       "z": -1061.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -1794.9,
        "z": -1089.5,
        "che": "fuori",
@@ -35807,7 +35807,7 @@
       }
      ],
      "perMille": {
-      "fuori": 237,
+      "fuori": 238,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -35831,16 +35831,16 @@
     }
    },
    "tempi": {
-    "prepara": 1079,
-    "strade": 447,
-    "piani": 160,
-    "acquedotti": 8,
-    "appoggio": 102,
-    "scale": 49,
-    "ingressi": 54,
-    "ingombri": 460,
-    "facce": 164,
-    "gente": 14
+    "prepara": 986,
+    "strade": 571,
+    "piani": 158,
+    "acquedotti": 9,
+    "appoggio": 114,
+    "scale": 87,
+    "ingressi": 77,
+    "ingombri": 470,
+    "facce": 157,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -35855,18 +35855,18 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 3185617,
+    "triangoli": 3184403,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3339
+   "ms": 3538
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 16725,
+  "ms": 17978,
   "errori": 0,
   "testi": []
  },

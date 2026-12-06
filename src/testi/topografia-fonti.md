@@ -3634,3 +3634,66 @@ Giro in due tempi: prima la ricerca delle piante degli scavi (elenco, autori, li
 | E. Fianchi | il Paedagogium nella cella più vicina al punto della tavola 29 (x -0,2, z 53,7: la 29 riportata come la 35, perché le due tavole si toccano: il fondo della mappa della 29 a 7.211 punti, il capo della 35 a 467; i contorni di OpenStreetMap della Flavia e dello stadio cadono sui disegni della 29 a 5-10 m a occhio) | forma del Paedagogium invariata (schema); bordo diritto verso il Velabro non fatto |
 | B. Tiberiana | non fatto | si veda la riga B qui sopra e le riserve 620, 737, 746 |
 | C. Apollo | non fatto: le biblioteche cadrebbero circa 8 m oltre il capo sud-ovest della Flavia del modello (stima a mano, errore di 10 m) | riserva 735 |
+
+## Basiliche cristiane: Laterano, Santa Maria Maggiore, San Paolo, San Pietro (6 dicembre 2026)
+
+Giro di forma (consegna `src/prove/consegne/consegna-basiliche-cristiane.md`). Testi letti: R. Krautheimer, *Corpus basilicarum christianarum Romae* (archive.org, `corpus-basilicarum`, caricato da utenti: solo frasi brevi), voll. III (Santa Maria Maggiore) e V (Laterano, San Pietro, San Paolo); *Liber Pontificalis* nell'edizione Duchesne, I e II (archive.org, `duchesne01` e il volume II). Frasi brevi, il resto in parole nostre.
+
+### Difetto comune trovato prima delle fonti
+
+`chiesa()` e `cinqueNavate()` mettevano davanti alla facciata un quadriportico fatto con `portico()`: il muro di testa davanti era cieco, alto quanto le navatelle (circa 13,7 m), e il muro di testa verso la basilica stava sul piano della facciata, così le porte dipinte della facciata finivano dietro un muro. Da terra, arrivando, si vedeva un muro senza porta. Ora (`basilicaCristiana`, `atrioBasilica` in `js/monumenti.js`) l'ingresso del quadriportico ha tre fornici aperti, i muri esterni sono più bassi dei portici, le colonne hanno l'architrave e il tetto a una falda, il portico contro la facciata è il nartece, la porta di mezzo della navata è aperta e si vede la prima campata con le colonne. Forma dell'ingresso a tre fornici: scelta nostra (salvo San Paolo, dove la fonte dà un propileo a tre porte), detta nelle schede.
+
+### San Giovanni in Laterano
+
+Krautheimer, vol. V, «Reconstruction»: navata larga 18,73 m, navatelle interne 7,94 e esterne 7,69 (in tutto circa 55,4 m); lunghezza interna con l'abside 99,76 m; corda dell'abside circa 15,6 m. Muro della navatella esterna alto 30 piedi romani (8,86 m), finestre ad arco di 5½ x 10 piedi (1,60 x 2,95 m) col davanzale a 4,15 m. Fra le navatelle 21 colonne di verde antico con archi; le colonne della navata, di granito rosso (diametro 1,10 m, alte circa 11 m), «carried an entablature»; navatella interna alta almeno 52 piedi (15,4 m) con finestre sue (la domanda resta «open»); navata alta circa 90 piedi (26,6 m), davanzale delle finestre alte a 65 piedi (19,2 m), numero delle finestre aperto. Facciata: «three doorways led into the nave, but none opened into any of the four aisles»; una facciata ad arcate aperte è data «only as a hypothesis». ATRIO: «No archaeological evidence points to the existence of an atrium and the literary evidence is vague». Il *Liber Pontificalis* (Duchesne I, vita di Adriano I) dice la basilica del Salvatore «in ruinis posita una cum quadriporticis suis atriisque»; Leone III (Duchesne II) ne rifà i tetti «cum quadriporticos» e mette nelle finestre dell'abside vetri «diversis coloribus». Decisione: l'atrio resta (le due vite lo nominano per l'VIII secolo), con forma e misure di schema, e la scheda dice che Krautheimer non ne trova traccia negli scavi. Sergio II (844-847) fece archi davanti alle porte: non disegnati (forma ignota).
+
+### Patriarchio
+
+*Liber Pontificalis*, vita di Zaccaria (741-752, Duchesne I): «a fundamentis ante scrinium Lateranensem porticum atque turrem», con porte di bronzo e cancelli, e «per ascendentes scalas in superioribus super eandem turrem triclinium»; e «omnem patriarchium paene a novo restauravit». Adriano I: i poveri raccolti «in portico quae est iuxta scala que ascendit in patriarchio». Leone III (Duchesne II): un «triclinium maiorem super omnes triclineos … mire magnitudinis» e un altro «cum absida de musibo; seu et alias absidas duas» (il triclinio di Leone III è già nel modello, `triclinioleone`). Le fonti nominano i pezzi e non dicono la pianta: corpi, cortile, altezze e posto della torre sono schema, detto in scheda.
+
+### Santa Maria Maggiore
+
+Krautheimer, vol. III: navata lunga 73,14 m (250 piedi) coi muri e senza l'abside, larghezza in tutto circa 35 m, navata 60 piedi (17,7 m) da asse ad asse; abside di 10 piedi più stretta della navata; 40 colonne (34 di proconnesio, 6 di cipollino), interasse circa 3,33 m, fusti di 6,5 m, diametro 0,8-0,9 m, con l'architrave; 21 intercolunni; finestre alte ad arco larghe 2,10-2,23 m e alte circa 3,75 m, una per intercolunnio, quelle alterne murate più tardi (quando, non si sa: nel modello sono aperte tutte); facciata dove è oggi il muro di fondo dell'atrio moderno, con porte (il numero ha un punto di domanda) e in alto forse cinque finestre (Krautheimer lascia la cosa «in abeyance»); nessun transetto. ATRIO: «very little evidence that an atrium ever existed except the reference to a quadriporticus» nella vita di Leone III (Duchesne II: «in quadriportica»). Decisione: un quadriportico piccolo, forma di schema, detto in scheda.
+
+### Immagini
+
+L'interfaccia di Wikimedia Commons ha rifiutato le richieste per troppe chiamate («You are making too many requests»): per Laterano e Santa Maria Maggiore NON sono state guardate fotografie o vedute; ci si è tenuti alle misure scritte (riserva).
+
+### Tabella (prima metà)
+
+| Pezzo | Fonte | Modello prima | Modello dopo | Scarto |
+|---|---|---|---|---|
+| Laterano, lunghezza | 99,76 m con l'abside | facciata a +50 m dal centro, abside fino a -57,8 (107,8 m) | 92 m di navate più l'abside di 7,8 (99,8 m), facciata ferma | 0 |
+| Laterano, larghezza | 55,4 m | 53 m | 54,8 m | 0,6 m |
+| Laterano, navata | alta 26,6 m, finestre col davanzale a 19,2 | 29 m, finestre schema | 26,6 m, 15 finestre per lato da 2,7 x 4 m a 19,2 m | numero delle finestre: scelta |
+| Laterano, navatelle | interne 15,4 m con finestre, esterne 8,86 m con finestre di 1,6 x 2,95 a 4,15 | 20 e 14 m, finestre solo alte | 15,4 e 8,9 m, finestre come la fonte | numero delle finestre: scelta |
+| Laterano, facciata | tre porte nella navata, nessuna nelle navatelle | cinque porte dipinte, dietro il muro del quadriportico | tre porte, quella di mezzo aperta, tre finestre (schema) | finestre: scelta |
+| Laterano, colonne della navata | granito rosso, 1,10 m, circa 11 m, con trabeazione | nessuna | nella prima campata, viste dalla porta | passo nella quinta 4,9 m contro 5,75 |
+| Laterano, atrio | nessuna traccia negli scavi; il LP lo nomina | quadriportico di 48 x 48 m col muro cieco | 48 x 48 m, ingresso a tre fornici, portici bassi | forma: schema |
+| Santa Maria Maggiore, navata | 73,14 m, 35 m di larghezza, navata 17,7 da asse ad asse | 82 m (scala 0,82), navata 29,5 m (`chiesa` generica) | 73,1 m, 35 m, navata 17,2 m | 0,5 m |
+| Santa Maria Maggiore, colonne e finestre | 20 per lato, 3,33 m, fusti 6,5 m; 21 finestre di 2,15 x 3,75 m | 21 finestre schema | 21 finestre a misura; colonne nella prima campata | numero delle colonne nella quinta: 2 |
+| Santa Maria Maggiore, facciata | porte (?), forse cinque finestre | cinque vani dietro il muro del portico | tre porte, cinque finestre (scelta detta in scheda) | scelta |
+| Santa Maria Maggiore, atrio | solo il «quadriporticus» della vita di Leone III | quadriportico generico di 49 m col muro cieco | quadriportico di 38 x 35 m (profondità tenuta perché il tratto d'accesso arrivi all'ingresso), forma schema | forma: schema |
+| Patriarchio | portico, torre, scale, triclinio in cima (Zaccaria); portico presso la scala (Adriano I) | tre scatole con una torre senza data | tre corpi a due piani attorno a un cortile col portico; dal 745 la torre col portico, la rampa esterna e il triclinio in cima | pianta, posto della torre: schema |
+
+### San Pietro
+
+Krautheimer, vol. V: l'atrio in origine senza portici laterali, aggiunti fra la fine del V e l'inizio del VI secolo (Simmaco: «ipsum vero atrium compaginavit»; la parola «quadriporticus» compare allora); nel lato d'ingresso un corpo di porta stretto e alto fra due corpi più bassi, con l'oratorio di Santa Maria in Turri sopra; un nartece davanti alle porte della basilica; finestre della navata di 4,91 x 3,23 m col davanzale a 23,64 m (80 piedi), una ogni due campate; navata alta circa 110 piedi. *Liber Pontificalis* (Duchesne I): Simmaco orna il cantaro «cum quadriporticum» e allarga i gradini; Stefano II e Paolo I rinnovano il baldacchino della fontana nell'atrio, «columnas marmoreas VIII» con un tetto di bronzo. Le tegole di bronzo dal 630 (Onorio I) erano già nel modello. VINCOLO della consegna: posto e misure di atrio, scala, sagrato e interno non cambiano (scene dell'800, dell'846, dell'852).
+
+### San Paolo fuori le mura
+
+Krautheimer, vol. V: ventuno finestre alte per lato nella navata; venti finestre ad arco nelle navate laterali; atrio con un propileo che sporge oltre il muro di ponente, «with its triple portal and two projecting columns»; sul muro nord del transetto tre grandi finestre ad arco (con tre occhi sopra, murati più tardi). Le misure di pianta del modello restano quelle del 30 novembre (verso e grandezza tornano); le travi e le tegole del terremoto dell'801 (`terremoto801` in `js/scene-tappe.js`) stanno dentro le navate e non si spostano.
+
+### Santa Sabina
+
+Krautheimer, vol. IV (OCR guasto, letto a pezzi): la chiesa è orientata da sud-ovest a nord-est, l'abside «at the east end of the nave», le porte «in the west wall» (tre in origine; quella di mezzo 3,13 m); un nartece fra il muro di facciata e un muro parallelo circa sette metri più a ovest, che si apriva solo sui lati corti, a nord e a sud (verso le due vie romane lungo i fianchi; a nord-ovest il Vicus Altus, «more or less parallel with the side of the church»); «we do not concur» con chi propone un atrio porticato davanti al nartece. Navata di 46,80 m dalla porta alla corda dell'abside, 14,30 m fra i centri delle colonne; navate laterali di 5,25 m; larghezza libera 24,80 m; lunghezza col nartece e l'abside 62,98 m; ventiquattro colonne uguali, tredici archi per lato; finestre alte da 12,90 m, larghe 2,30 e alte 4,35, interasse 3,55 m; abside larga circa 11 m con tre finestre di 2,60 x 4,30 col davanzale a 6,5 m; le finestre piccole delle navate laterali sono del XII-XIII secolo. Il contorno di OpenStreetMap (relazione 8437973, preso dall'interfaccia dell'API) ha la curva dell'abside a nord-est, verso (-43,5; 86,5): il modello aveva abside e facciata scambiate.
+
+### Tabella (seconda metà)
+
+| Pezzo | Fonte | Modello prima | Modello dopo | Scarto |
+|---|---|---|---|---|
+| San Pietro, atrio | corpo di porta alto fra corpi bassi; nartece; portici laterali dal V-VI secolo | portico() col muro verso la basilica sul piano della facciata (porte coperte) e corpo d'ingresso pieno con tre porte dipinte | stesse misure; muro verso la basilica con cinque archi davanti alle cinque porte; muro d'ingresso e corpo di porta con tre fornici aperti | i portici laterali ci sono dal 333 (fonte: dal 500 circa) |
+| San Pietro, finestre della navata | 4,91 x 3,23 m a 23,64 m, una ogni due campate | 11 per lato di 6 x 3 m a 24 m | 11 per lato di 4,9 x 3,2 m a 23,6 m | 0 |
+| Portico dei pellegrini | nessuna misura letta | colonne sotto una lastra di coppi, senza architrave | colonne, architrave e tetto a due falde | passo e altezza: schema |
+| Santa Sabina | abside a nord-est; nave 46,8 x 14,3 m, navate laterali 5,25; 13 finestre di 2,30 x 4,35; nartece di 7 m aperto a nord e a sud; nessun atrio | `chiesa()` generica, 62 x 37 m, abside a sud-ovest e quadriportico a nord-est | girata di mezzo giro; misure della fonte (scala 0,62); nartece senza porta sulla fronte, con le porte sui lati corti e due piccoli sagrati; lastricato lungo il fianco nord-ovest fino alla via 30 | altezze e lastricato: schema |
+| San Paolo | 21 finestre alte, 20 basse per lato; propileo a tre porte con due colonne; tre finestroni nel transetto | `cinqueNavate` generico: 13 finestre, quadriportico col muro cieco | 21 e 20 finestre; propileo a tre fornici aperti con due colonne; tre finestroni sulle testate del transetto; porta di mezzo aperta con la prima campata | misure delle finestre: schema |

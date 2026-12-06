@@ -719,6 +719,114 @@ function cinqueNavate(B,L,o){
   [hi+.2,hi+.8].forEach(function(y){ if(y+.5<hn) [-.6,0,.6].forEach(function(z){ B.vano(L/2+.03,y,z*nv/2.4,0,1,.36,.5); }); });                         // finestre in facciata
   if(o.atrio) portico(B,o.atrio.lato,o.atrio.prof,L/2+o.atrio.prof/2,0,0,1.1);
 }
+/* Le basiliche cristiane rifatte sulle fonti (giro «Basiliche cristiane», 6 dicembre 2026; frasi e tabella in coda a src/testi/topografia-fonti.md, «Basiliche cristiane:
+   Laterano, Santa Maria Maggiore, San Paolo, San Pietro»). Prima chiesa() e cinqueNavate() mettevano davanti alla facciata un quadriportico col muro di fronte cieco e alto
+   più delle navatelle, e le porte della facciata finivano dentro il muro del portico: da terra si vedeva un muro. Ora: il quadriportico (atrioBasilica) ha un ingresso a tre
+   fornici aperti, muri esterni più bassi dei portici, colonne coi loro architravi e tetti a una falda; il lato contro la facciata è il nartece; la facciata ha le sue porte e
+   finestre, la porta di mezzo è aperta e dietro c'è la prima campata della navata vuota, con le colonne (la quinta); i fianchi hanno le finestre a misura della fonte.
+   Coordinate come chiesa(): navata lungo x, abside a -x, facciata a +L/2. o: L lunghezza delle navate; nv larghezza della navata; hn sua altezza; nav: [[larghezza, altezza]…]
+   delle navatelle dall'interno verso fuori (una per le tre navate, due per le cinque); cler {n, w, h, y, x0} finestre della navata per lato (x0: dove cominciano, se c'è il
+   transetto); finNav: per ogni navatella {n, w, h, y} sul suo muro esterno (null: nessuna); ra, ha: raggio e altezza dell'abside, fa: finestre dell'abside {n, w, h, y};
+   porte: [[z, larghezza, altezza]…] della facciata della navata (quella con z 0 è aperta, se c'è col); porteNav: [larghezza, altezza] delle porte delle navatelle (null: nessuna);
+   ff: finestre della facciata [[z, y, larghezza, altezza]…]; col: {h, r, ht, n, q, c} colonne della navata nella quinta (h fusto con base e capitello, ht trabeazione, n per lato,
+   q profondità della quinta, c colore); transetto: {prof, lung, h, fin:{n, w, h, y}}; ali {prof, h}: navatella trasversale bassa in fondo (Laterano). */
+function quadSu(B,p0,p1,p2,p3,col){ return B.quad(p0,p1,p2,p3,col); }      // la faccia è a due lati (RM.matPietra): il verso dei vertici non conta
+function basilicaCristiana(B,o){
+  var L=o.L, nv=o.nv, hn=o.hn, xf=L/2, x0=-L/2, tel=RM.piccolo, C=o.col, q=C?C.q:0, hc=C?C.h+C.ht:0, nz=nv/2, i, k;
+  B.scatola(L-q,hn,nv,x0+(L-q)/2,0,0,P.mattone);                                                           // la navata, piena fino alla quinta
+  if(o.fr!==0) B.falde(L+.04,o.fr||.6,nv+.18,0,hn,0,P.coppi,0,P.mattone);                                  // il tetto a due falde, col timpano in facciata
+  var cl=o.cler, cx0=cl.x0==null?x0+.2:cl.x0;
+  B.aperture(cx0,nz,xf-.2,nz,cl.n,cl.y,cl.h,cl.w).aperture(xf-.2,-nz,cx0,-nz,cl.n,cl.y,cl.h,cl.w);         // le finestre della navata, sopra i tetti delle navatelle
+  var zi=nz;
+  o.nav.forEach(function(nv2,j){ var w=nv2[0], h=nv2[1], zo=zi+w, hIn=j===0?Math.min(h+.14,hn-.05):Math.min(h+.12,o.nav[j-1][1]-.03), xa=x0, xb=xf;
+    [1,-1].forEach(function(s){
+      B.scatola(xb-xa,h,w,(xa+xb)/2,0,s*(zi+w/2),P.mattone);                                               // la navatella
+      quadSu(B,[xa,hIn,s*zi],[xb,hIn,s*zi],[xb,h,s*(zo+.05)],[xa,h,s*(zo+.05)],P.coppi);                   // il tetto a una falda
+      [xa,xb].forEach(function(x){ B.tri([x,h,s*zi],[x,hIn,s*zi],[x,h,s*zo],P.mattone); });                 // i triangoli sotto la falda, in testa
+      var fn=o.finNav&&o.finNav[j], fa0=fn&&fn.x0!=null?fn.x0:xa+.25; if(fn) B.aperture(s>0?fa0:xb-.25,s*zo,s>0?xb-.25:fa0,s*zo,fn.n,fn.y,fn.h,fn.w);      // le finestre del muro esterno (le navatelle interne più alte: sopra il tetto di quelle esterne)
+      if(o.porteNav) B.vano(xf+.03,0,s*(zi+w/2),0,1,o.porteNav[0],o.porteNav[1]); });                         // la porta della navatella
+    zi=zo; });
+  var Wt=zi*2;
+  if(o.ali) B.scatola(o.ali.prof,o.ali.h,Wt+.5,x0+o.ali.prof/2,0,0,P.mattone).falde(Wt+.5,.3,o.ali.prof+.1,x0+o.ali.prof/2,o.ali.h,0,P.coppi,PI/2,P.mattone);
+  if(o.transetto){ var T=o.transetto, xt=x0+T.prof/2;                                                       // il transetto, alto quanto la navata
+    B.scatola(T.prof,T.h,T.lung,xt,0,0,P.mattone).falde(T.lung+.04,o.fr||.6,T.prof+.16,xt,T.h,0,P.coppi,PI/2,P.mattone);
+    if(T.fin) [1,-1].forEach(function(s){ B.aperture(s>0?xt+T.prof/2-.3:xt-T.prof/2+.3,s*T.lung/2,s>0?xt-T.prof/2+.3:xt+T.prof/2-.3,s*T.lung/2,T.fin.n,T.fin.y,T.fin.h,T.fin.w);
+      B.aperture(xt-T.prof/2,s>0?nz+.3:-T.lung/2+.3,xt-T.prof/2,s>0?T.lung/2-.3:-nz-.3,T.fin.n,T.fin.y,T.fin.h,T.fin.w); }); }      // tre finestroni sulle testate e sul muro di fondo
+  var xa=o.transetto?x0:x0, lati=tel?12:20;                                                                 // l'abside, mezza fuori dal muro di fondo
+  B.cilindro(o.ra,o.ha,xa,0,0,P.mattone,null,lati).cono(o.ra+.04,Math.min(.5,o.ra*.45),xa,o.ha,0,P.coppi,lati);
+  if(o.fa) B.dentro(xa,0,0,0,function(B){ var pr=RM.ellisse(o.ra,o.ra,o.fa.n*2,PI*.5,PI*1.5); B.fornici(pr,o.fa.y,o.fa.h,o.fa.w/(PI*o.ra/(o.fa.n*2)),2,false); });
+  /* la facciata della navata: un muro con la porta di mezzo aperta (parete), le altre porte e le finestre come vani */
+  var pm=(o.porte||[]).filter(function(p){ return C&&p[0]===0; })[0], sp=.12;
+  B.dentro(xf+sp/2-.01,0,0,PI/2,function(B){ parete(B,-nz,nz,sp,0,hn,pm?[[0,pm[1],0,pm[2]]]:[],P.mattone); });      // girato: la x del muro va verso -z
+  (o.porte||[]).forEach(function(p){ if(p!==pm) B.vano(xf+sp+.02,0,p[0],0,1,p[1],p[2]); });
+  (o.ff||[]).forEach(function(f){ B.vano(xf+sp+.02,f[1],f[0],0,1,f[2],f[3]); });
+  if(C){ var xq=xf-q, nc=C.n;                                                                                 // la quinta: la prima campata vuota, con le colonne della navata
+    var yp=.1;                                                                                                 // il pavimento, alto un metro come il lastricato dell'atrio (più basso cadeva sul piano del suolo)
+    B.scatola(q,yp,nv,xf-q/2,0,0,P.marmo).quad([xq,hn,-nz],[xf,hn,-nz],[xf,hn,nz],[xq,hn,nz],P.mattone);     // pavimento e soffitto
+    [1,-1].forEach(function(s){ B.scatola(q,hn-hc-yp,.06,xf-q/2,hc+yp,s*(nz-.03),P.mattone);                  // il muro sopra le colonne
+      B.colonne(xf-.25,s*(nz-.08),xq+.12,s*(nz-.08),nc,C.h,C.r,yp,C.c||P.marmo).scatola(q,C.ht,.14,xf-q/2,C.h+yp,s*(nz-.08),P.marmo); });      // colonne e trabeazione
+    B.quad([xq+.01,0,-nz],[xq+.01,0,nz],[xq+.01,hn,nz],[xq+.01,hn,-nz],P.ombra); }                         // più in là la navata è buia: il fondo della quinta
+  if(o.atrio) atrioBasilica(B,xf+sp,o.atrio);
+}
+/* Il quadriportico davanti alla facciata (atrio): da x0 (la facciata) verso +x, profondo d, largo w; i portici sui quattro lati, profondi m, colonne alte hc;
+   il lato contro la facciata è il nartece (le colonne davanti alla facciata, il tetto appoggiato alla facciata); muri esterni alti hm; sul lato di fronte un ingresso
+   a tre fornici aperti (ing: [[z, larghezza, altezza]…]) in un corpo un po' più alto col tetto a due falde (larghezza wi, altezza hi), per scelta (detto nelle schede,
+   salvo San Paolo dove la fonte dà un propileo a tre porte). fontana: un bacino al centro. */
+function atrioBasilica(B,x0,a){
+  var d=a.d, w=a.w, m=a.m||.5, hc=a.hc||.5, r=a.r||.03, ht=hc*.12, hm=a.hm||(hc+ht+.2), x1=x0+d, zw=w/2, ia=r*6.5*1.1, k;
+  var X0=x0+m, X1=x1-m, Z0=-zw+m, Z1=zw-m, ya=hc+ht, yr=hm+.06;
+  function n(L){ return Math.max(3,Math.round(L/ia)+1); }
+  var yp=.1;                                                                                                   // il lastricato alto un metro, come in portico()
+  B.scatola(d,yp,w,x0+d/2,0,0,a.pav||P.selce);                                                               // il cortile lastricato
+  [1,-1].forEach(function(s){ B.scatola(d,hm,.12,x0+d/2,0,s*(zw-.06),P.mattone); });                       // i muri dei fianchi
+  B.colonne(X0,Z0,X0,Z1,n(Z1-Z0),hc,r,yp,a.colC).colonne(X1,Z0,X1,Z1,n(Z1-Z0),hc,r,yp,a.colC);              // i colonnati: nartece e lato d'ingresso
+  B.colonne(X0,Z0,X1,Z0,n(X1-X0),hc,r,yp,a.colC).colonne(X0,Z1,X1,Z1,n(X1-X0),hc,r,yp,a.colC);              // i fianchi
+  var y0=yp+hc, t=r*2.6;
+  [[X0,Z0,X0,Z1],[X1,Z0,X1,Z1],[X0,Z0,X1,Z0],[X0,Z1,X1,Z1]].forEach(function(l){ var lx=Math.abs(l[2]-l[0])+t, lz=Math.abs(l[3]-l[1])+t;
+    B.scatola(Math.max(lx,t),ht,Math.max(lz,t),(l[0]+l[2])/2,y0,(l[1]+l[3])/2,P.marmo); });                // gli architravi
+  var yA=y0+ht, E=.05;                                                                                         // i tetti a una falda, dal muro (o dalla facciata) all'architrave
+  quadSu(B,[x0,yr,-zw],[x0,yr,zw],[X0+E,yA,Z1+E],[X0+E,yA,Z0-E],P.coppi);
+  quadSu(B,[x1,yr,zw],[x1,yr,-zw],[X1-E,yA,Z0-E],[X1-E,yA,Z1+E],P.coppi);
+  quadSu(B,[x0,yr,-zw],[x1,yr,-zw],[X1-E,yA,Z0-E],[X0+E,yA,Z0-E],P.coppi);
+  quadSu(B,[x1,yr,zw],[x0,yr,zw],[X0+E,yA,Z1+E],[X1-E,yA,Z1+E],P.coppi);
+  /* il lato d'ingresso: muro con i tre fornici e, nel mezzo, il corpo dell'ingresso più alto col tetto a due falde */
+  var wi=a.wi||1.4, hi=a.hi||hm*1.35, ing=a.ing||[[0,.36,.62],[.46,.22,.46],[-.46,.22,.46]];
+  [1,-1].forEach(function(s){ B.scatola(.14,hm,zw-wi/2,x1-.07,0,s*(wi/2+(zw-wi/2)/2),P.mattone); });
+  B.dentro(x1-.1,0,0,PI/2,function(B){ parete(B,-wi/2,wi/2,.28,0,hi,ing.map(function(f){ return [-f[0],f[1],0,f[2]]; }),P.mattone); });
+  B.falde(wi+.1,.28,.46,x1-.1,hi,0,P.coppi,PI/2,P.mattone);
+  if(a.colonneIng) B.colonne(x1+.12,-wi/2+.15,x1+.12,wi/2-.15,a.colonneIng,hi*.82,r*1.3,0,a.colC);            // San Paolo: le due colonne davanti al propileo (Krautheimer)
+  if(a.fontana) B.cilindro(.42,.12,x0+d/2,.06,0,P.marmo,null,12).cilindro(.38,.004,x0+d/2,.17,0,P.acqua,null,12);
+}
+/* Il Patriarchio (giro «Basiliche cristiane», 6 dicembre 2026). Le fonti nominano i pezzi e non la pianta (Liber Pontificalis, Duchesne I e II; frasi in src/testi/topografia-fonti.md):
+   Zaccaria (741-752) fa «a fundamentis ante scrinium Lateranensem porticum atque turrem», con porte di bronzo, e «per ascendentes scalas in superioribus super eandem turrem
+   triclinium»; sotto Adriano I c'è un «portico … iuxta scala que ascendit in patriarchio». Nel modello: tre corpi a due piani attorno a un cortile aperto verso est, col portico sul
+   cortile (schema: posto, misure, altezze); dal 745 (zac vero; anno scelto nel pontificato) la torre di Zaccaria col portico davanti, la scala esterna e il triclinio in cima,
+   messi dove oggi è la Scala Santa (scelta nostra: la tradizione la vuole la scala del palazzo, nessuna fonte letta lo dice). Coordinate locali del monumento, sud a +z (la basilica). */
+function patriarchioForma(B,zac){
+  var I=P.intonaco;
+  B.scatola(7,1.5,1.5,0,0,.25,I).falde(7.2,.42,1.7,0,1.5,.25,P.coppi,0,I);                                   // il corpo lungo verso la basilica
+  B.aperture(-3.3,1.01,3.3,1.01,12,.35,.3,.14).aperture(-3.3,1.01,3.3,1.01,12,1.0,.28,.13);                    // due file di finestre verso la basilica
+  B.scatola(1.5,1.5,3.9,-2.75,0,-2.45,I).falde(4.1,.42,1.7,-2.75,1.5,-2.45,P.coppi,PI/2,I);                   // l'ala a ovest
+  B.aperture(-3.51,-4.2,-3.51,-.6,6,1.0,.28,.13);
+  B.scatola(3.6,1.3,1.2,-.25,0,-3.8,I).falde(3.8,.38,1.4,-.25,1.3,-3.8,P.coppi,0,I);                          // il corpo a nord
+  B.aperture(1.55,-4.41,-2,-4.41,6,.85,.26,.13);
+  B.colonne(-1.95,-.6,3.3,-.6,12,.42,.026,0).scatola(5.3,.06,.08,.67,.42,-.6,P.marmo);                         // il portico sul cortile
+  B.quad([-1.95,.78,-.51],[3.3,.78,-.51],[3.3,.48,-.66],[-1.95,.48,-.66],P.coppi);
+  B.aperture(3.3,-.49,-1.95,-.49,8,.15,.24,.14);                                                               // le porte nel portico
+  if(!zac) return B;
+  var tx=2.7, tz=-3.45;                                                                                         // la torre di Zaccaria, dove oggi è la Scala Santa
+  B.scatola(1.05,2.1,1.05,tx,0,tz,P.mattone).aperture(tx-.4,tz+.53,tx+.4,tz+.53,2,1.2,.2,.1);
+  B.scatola(1.5,.62,1.3,tx,2.1,tz,I).falde(1.6,.32,1.4,tx,2.72,tz,P.coppi,0,I);                              // il triclinio sopra la torre
+  B.aperture(tx-.6,tz+.66,tx+.6,tz+.66,3,2.25,.3,.16).aperture(tx+.76,tz+.55,tx+.76,tz-.55,2,2.25,.3,.16);
+  B.vano(tx,0,tz+.55,1,0,.3,.42);                                                                              // la porta di bronzo (dipinta)
+  /* la scala che sale da fuori, lungo il lato est della torre: una rampa coperta di pietra col parapetto (i gradini non si disegnano) */
+  var xa=tx+.53, xb=tx+.85, z0=tz+1.9, z1=tz-.4, h=2.1;
+  B.quad([xa,0,z0],[xb,0,z0],[xb,h,z1],[xa,h,z1],P.travertino);                                                // il piano della rampa
+  B.tri([xb,0,z0],[xb,0,z1],[xb,h,z1],P.mattone).quad([xb,0,z0],[xb,h,z1],[xb,h+.1,z1],[xb,.1,z0],P.mattone);   // il muro sotto la rampa e il parapetto
+  B.tri([xa,0,z0],[xa,0,z1],[xa,h,z1],P.mattone);
+  B.colonne(tx-.45,tz+.9,tx+.45,tz+.9,4,.34,.024,0).scatola(1.0,.05,.42,tx,.34,tz+.73,P.marmo);             // il portico davanti alla torre
+  return B;
+}
 
 /* vani lungo un profilo curvo, sul lato che guarda il punto (cx,cz): servono alle facciate concave, dove C.fornici li metterebbe dietro il muro */
 function vaniVerso(B,prof,cx,cz,y,h,quota,quadra){
@@ -783,7 +891,7 @@ function rotondaVaticana(B){
 function sanPietro(B){
   var Ln=9.7, xn=.9, xf=5.78;
   B.scatola(Ln,3.3,2.4,xn,0,0,P.mattone).falde(Ln,.75,2.6,xn,3.3,0,P.coppi,0,P.mattone);
-  B.aperture(xn-Ln/2+.3,1.2,xn+Ln/2-.3,1.2,11,2.4,.6,.3).aperture(xn+Ln/2-.3,-1.2,xn-Ln/2+.3,-1.2,11,2.4,.6,.3);          // undici finestre per lato sopra i tetti delle navatelle
+  B.aperture(xn-Ln/2+.3,1.2,xn+Ln/2-.3,1.2,11,2.36,.49,.32).aperture(xn+Ln/2-.3,-1.2,xn-Ln/2+.3,-1.2,11,2.36,.49,.32);      // undici finestre per lato sopra i tetti delle navatelle: 4,91 x 3,23 m col davanzale a 23,64 m, una ogni due campate (Krautheimer, Corpus V; giro «Basiliche cristiane»)
   [-1,1].forEach(function(k){
     B.scatola(Ln,2.05,1,xn,0,k*1.7,P.mattone).scatola(Ln+.06,.12,1.04,xn,2.05,k*1.7,P.coppi);                            // navatelle interne
     B.scatola(Ln,1.4,1,xn,0,k*2.7,P.mattone).scatola(Ln+.06,.12,1.06,xn,1.4,k*2.7,P.coppi);                              // navatelle esterne, più basse
@@ -794,9 +902,12 @@ function sanPietro(B){
   B.cilindro(.9,2.4,-5.75,0,0,P.mattone,null,14).cono(.95,.6,-5.75,2.4,0,P.coppi,14);                                    // l'abside, sopra la tomba
   B.vano(xf,0,0,0,1,.5,1.05,true); [-1,1].forEach(function(k){ B.vano(xf,0,k*.8,0,1,.34,.85,true).vano(xf,0,k*2.2,0,1,.34,.8,true); });      // le cinque porte
   [1.75,2.55].forEach(function(y){ [-.75,0,.75].forEach(function(z){ B.vano(xf,y,z,0,1,.38,.55); }); });                // due file di tre finestre in facciata
-  portico(B,5.28,6.2,8.39,0,0,1.1); B.scatola(5.28,1.45,.14,8.39,0,3.1,P.tufo);                                          // il quadriportico
+  /* il quadriportico (misure e posto invariati: ci sono costruite le scene dell'800, dell'846 e dell'852). Giro «Basiliche cristiane» (6 dicembre 2026): il muro verso la basilica
+     stava sul piano della facciata e copriva le cinque porte; ora ha cinque archi davanti alle porte (il portico lungo la facciata fa da nartece, Krautheimer), e il muro d'ingresso
+     tre archi in fila coi fornici del corpo di porta, aperti. Forma e misure degli archi: schema */
+  portico(B,5.28,6.2,8.39,0,0,1.1,null,{x0:[[0,.62,1.12],[.8,.44,.92],[-.8,.44,.92],[2.2,.42,.88],[-2.2,.42,.88]],x1:[[-1,.5,1],[0,.5,1],[1,.5,1]]}); B.scatola(5.28,1.45,.14,8.39,0,3.1,P.tufo);
   B.cilindro(.36,.16,8.39,.1,0,P.marmo,null,10).cilindro(.33,.006,8.39,.2595,0,P.acqua,null,10).colonne(8.11,-.28,8.67,-.28,2,.7,.04,.1).colonne(8.11,.28,8.67,.28,2,.7,.04,.1).scatola(.78,.08,.78,8.39,.8,0,P.bronzo).cono(.5,.28,8.39,.88,0,P.bronzo,4);      // la fontana sotto il baldacchino di bronzo
-  B.scatola(.7,1.7,3.4,11.35,0,0,P.mattone).scatola(.8,.12,3.5,11.35,1.7,0,P.coppi); [-1,0,1].forEach(function(z){ B.vano(11.73,0,z,0,1,.5,1); });      // l'ingresso a tre fornici
+  B.dentro(11.35,0,0,PI/2,function(B){ muroForato(B,3.4,1.7,.7,[[1,.5,1],[0,.5,1],[-1,.5,1]],P.mattone); }).scatola(.8,.12,3.5,11.35,1.7,0,P.coppi);      // l'ingresso a tre fornici, aperti (prima erano dipinti su un blocco pieno); girato: la x del muro va verso -z
   for(var g=0;g<3;g++) B.scatola(.3,.3-.1*g,5.4,11.87+.3*g,0,0,P.travertino);                                            // la gradinata
   B.scalaDritta(12.5,0,0,11.75,.3,0,3,2.7);                                                                                // giro A: la scala per il collaudo
 }
@@ -2822,17 +2933,22 @@ var M=[
  {id:'apollo', nome:'Tempio di Apollo Sosiano', x:-47.8,z:.8, ry:PI, zone:[[0,0,2.3]], fa:function(B){ B.tempio(2,3.3,1.5,0,0,0,{fronte:6,lati:9,podio:.4}); }},
  {id:'bellona', nome:'Tempio di Bellona', x:-44.8,z:1.15, ry:PI, zone:[[0,0,2.4]], fa:function(B){ B.tempio(1.6,3.9,1.4,0,0,0,{fronte:6,podio:.4}); }},      // «built with three series of open arcades»: dorico, ionico e un terzo ordine a lesene corinzie, perduto (Platner)
  {id:'laterano', nome:'San Giovanni in Laterano', x:169,z:73, ry:.1, zone:[[0,0,8],[8,0,6],[-11.3,-3.5,2.6]], fa:function(B){
-    /* cinque navate «fortemente digradanti in altezza» e in fondo «una navatella trasversale, il primitivo transetto» (it.wikipedia, Basilica di San Giovanni in Laterano); larghezze e altezze indicative */
-    cinqueNavate(B,10,{nave:1.9,nav:.85,hn:2.9,hi:2,he:1.4,ra:.95,ali:{prof:1.4,alto:1.9},atrio:{lato:4.8,prof:4.8}});
+    /* Giro «Basiliche cristiane» (6 dicembre 2026), sulle misure di Krautheimer, Corpus basilicarum V, «Reconstruction» (frasi in src/testi/topografia-fonti.md): navata 18,73 m,
+       navatelle 7,94 e 7,69; 99,76 m con l'abside (corda 15,6); navata alta circa 26,6 m con le finestre a 19,2; navatelle alte 15,4 e 8,86 m, le esterne con finestre di 1,60 x 2,95
+       col davanzale a 4,15; tre porte nella navata e nessuna nelle navatelle; colonne della navata di granito rosso, 1,10 m, circa 11 m, con la trabeazione. Numero delle finestre,
+       finestre della facciata, altezza delle porte e forma dell'atrio sono schema (l'atrio: «No archaeological evidence», ma il Liber Pontificalis lo nomina sotto Adriano I e Leone III).
+       In fondo la navatella trasversale bassa («il primitivo transetto»). La facciata resta dov'era (+5), le navate cominciano 0,8 più in qua. */
+    B.dentro(.4,0,0,0,function(B){ basilicaCristiana(B,{L:9.2,nv:1.87,hn:2.66,fr:.55,nav:[[.794,1.54],[.769,.886]],
+      cler:{n:15,w:.27,h:.4,y:1.92,x0:-4.6+1.5},finNav:[{n:15,w:.15,h:.22,y:1.13},{n:14,w:.16,h:.295,y:.415}],ra:.78,ha:1.6,fa:{n:5,w:.2,h:.42,y:.7},
+      porte:[[0,.3,.55],[.58,.18,.42],[-.58,.18,.42]],ff:[[0,1.55,.32,.6],[.6,1.65,.24,.45],[-.6,1.65,.24,.45]],
+      col:{h:1.1,r:.055,ht:.25,n:3,q:1.35,c:P.granitoRosso},ali:{prof:1.4,h:1.6},
+      atrio:{d:4.68,w:4.8,m:.5,hc:.5,r:.03,hm:.72,wi:1.4,hi:.98}}); });
     B.cilindro(1.2,1.6,-11.3,0,-3.5,P.mattone,null,8).cono(1.3,.7,-11.3,1.6,-3.5,P.coppi,8); }},      // il battistero ottagonale, dov'è oggi (OpenStreetMap): dietro l'abside, verso nord
  /* Il Patriarchio, la residenza del vescovo di Roma accanto alla basilica dal IV secolo (it.wikipedia, «Palazzo del Laterano», che riassume il Liber Pontificalis): verso la metà dell'VIII secolo
     papa Zaccaria vi costruisce un triclinio; Leone III (795-816) un altro, «di ampiezza impressionante», con un'abside a mosaico e altre dieci absidi. Demolito da Sisto V alla fine del Cinquecento.
     Stava a nord della basilica, dove oggi sono il palazzo del Laterano e la Scala Santa (OpenStreetMap: Scala Santa a 178,8, 59,2). Forma e misure sono uno schema: della pianta antica non sappiamo. */
  {id:'patriarchio', nome:'Patriarchio lateranense', x:176.5,z:63, ry:.1, zone:[[0,0,4.2]], fa:function(B){
-    B.scatola(7,1.6,2,0,0,0,P.intonaco).falde(7.2,.5,2.2,0,1.6,0,P.coppi,0,P.intonaco);                       // il corpo lungo, verso la basilica
-    B.scatola(2.2,1.9,3,-2.6,0,-2.2,P.intonaco).falde(2.4,.5,3.2,-2.6,1.9,-2.2,P.coppi,PI/2,P.intonaco);      // un'ala a nord
-    B.scatola(1,3,1,3.1,0,-.6,P.mattone).falde(1.1,.4,1.1,3.1,3,-.6,P.coppi,0,P.mattone);                   // una torre
- }},
+    patriarchioForma(B,false); }},      // giro «Basiliche cristiane»: corpi attorno al cortile; la torre di Zaccaria dal 745 si scambia per anno (in fondo al file, «Il Patriarchio dal 745»)
  {id:'triclinioleone', nome:'Triclinio di Leone III', x:183,z:61.5, ry:.1, come:'patriarchio', zone:[[0,0,2.4]], fa:function(B){
     B.scatola(3.4,1.8,1.5,0,0,0,P.intonaco).falde(3.5,.45,1.6,0,1.8,0,P.coppi,0,P.intonaco);
     B.cilindro(.62,1.5,1.7,0,0,P.intonaco,null,12).cono(.66,.35,1.7,1.5,0,P.coppi,12);                       // l'abside principale; le dieci absidi laterali non si disegnano
@@ -3029,15 +3145,57 @@ var M=[
  }},
  /* San Paolo dei tre imperatori: «un edificio a cinque navate, con 80 colonne e un quadriportico» (it.wikipedia), lunga 131 m e larga 65, alta 29,70; transetto alto quanto la navata. Larghezze delle navate indicative. */
  {id:'paolo', nome:'San Paolo fuori le mura', x:-70.1,z:375.7, ry:2.98, zone:[[0,0,10],[8,0,7]], et:1, fa:function(B){
-    cinqueNavate(B,12,{nave:2.4,nav:1,hn:2.8,hi:2,he:1.4,ra:1.2,transetto:{prof:2.4,lung:7.2,alto:true},atrio:{lato:5.3,prof:5.3}});
+    /* Giro «Basiliche cristiane» (6 dicembre 2026). Pianta, larghezze e altezze come prima (le travi e le tegole del terremoto dell'801, in js/scene-tappe.js, stanno nelle navate).
+       Krautheimer, Corpus V: ventuno finestre alte per lato, venti ad arco nelle navate laterali, tre grandi finestre ad arco sulla testata del transetto, un propileo che sporge
+       dall'atrio «with its triple portal and two projecting columns». Misure delle finestre, porte, finestre della facciata e la trabeazione delle colonne nella prima campata
+       (a San Paolo c'erano gli archi) sono schema. */
+    basilicaCristiana(B,{L:12,nv:2.4,hn:2.8,fr:.65,nav:[[1,2],[1,1.4]],cler:{n:21,w:.26,h:.45,y:2.2,x0:-3.5},
+      finNav:[{n:20,w:.15,h:.28,y:1.6,x0:-3.4},{n:20,w:.22,h:.5,y:.55,x0:-3.4}],ra:1.2,ha:2.24,fa:{n:5,w:.3,h:.6,y:.9},
+      porte:[[0,.4,.75]],porteNav:[.22,.5],ff:[[0,1.7,.4,.6],[.75,1.7,.32,.55],[-.75,1.7,.32,.55]],
+      col:{h:1.05,r:.055,ht:.12,n:3,q:1.35,c:P.marmo},transetto:{prof:2.4,lung:7.2,h:2.8,fin:{n:3,w:.42,h:.85,y:1.2}},
+      atrio:{d:5.3,w:5.3,m:.55,hc:.5,r:.03,hm:.74,wi:1.7,hi:1.15,colonneIng:2,ing:[[0,.4,.72],[.52,.26,.52],[-.52,.26,.52]]}});
  }},
  /* la prima chiesa, di Costantino: «fecit Augustus Constantinus basilicam beato Paulo apostolo» (Liber Pontificalis, Silvestro); «un piccolo edificio probabilmente a tre navate» con la tomba presso l'abside (it.wikipedia).
     Rivolta al contrario della basilica di Teodosio: abside a ovest, sulla tomba, ingresso dalla via Ostiense. Misure ipotetiche. */
  {id:'paolocostantino', nome:'San Paolo di Costantino', x:-63.4,z:376.8, ry:-.162, zone:[[0,0,2.6]], fa:function(B){ chiesa(B,4,2.2,false,{strette:true,atrio:false}); }},
  /* Santa Sabina: «tre navate, divise da dodici colonne doppie» e un nartece che era un braccio del quadriportico (it.wikipedia). Le navatelle larghe metà della navata sono il rapporto consueto, non una misura letta. */
- {id:'sabina', nome:'Santa Sabina', x:-46,z:89, ry:.785, sc:.62, zone:[[0,0,6],[8.6,0,1.6,1.5]], fa:function(B){ chiesa(B,10,6,false,{strette:true}); }},      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
+ {id:'sabina', nome:'Santa Sabina', x:-46,z:89, ry:3.927, sc:.62, zone:[[0,0,6],[8.6,0,1.6,1.5]], fa:function(B){      // ry (6 dicembre 2026): girata di mezzo giro, abside a nord-est e facciata a sud-ovest, come il contorno di OpenStreetMap (relazione 8437973, la curva dell'abside verso -43,5; 86,5) e Krautheimer («the apse, at the east end»; porte «in the west wall»); prima era al contrario
+    /* Giro «Basiliche cristiane» (6 dicembre 2026), Krautheimer, Corpus IV (frasi in src/testi/topografia-fonti.md): navata di 46,80 m dalla porta alla corda dell'abside, 14,30 m
+       fra i centri delle colonne, navate laterali di 5,25 m; ventiquattro colonne e tredici archi per lato; finestre alte di 2,30 x 4,35 m da 12,90 m, interasse 3,55; abside larga
+       circa 11 m con tre finestre di 2,60 x 4,30 col davanzale a 6,5 m; tre porte nel muro di facciata (quella di mezzo 3,13 m); un nartece profondo circa 7 m, che si apriva solo
+       sui lati corti, a nord e a sud; nessun atrio («we do not concur» con chi ne propone uno). Le finestre delle navate laterali di oggi sono del XII-XIII secolo: qui niente.
+       Altezze della navata e delle navate laterali, colonne nella prima campata, finestre della facciata e altezza del nartece sono schema. Misure divise per la scala (0,62). */
+    basilicaCristiana(B,{L:7.55,nv:2.31,hn:3.06,fr:.55,nav:[[.85,1.53]],cler:{n:13,w:.37,h:.7,y:2.08},finNav:null,ra:.89,ha:2.0,fa:{n:3,w:.42,h:.69,y:1.05},
+      porte:[[0,.5,.89]],porteNav:[.3,.55],ff:[[0,2.25,.42,.7],[.66,2.25,.36,.6],[-.66,2.25,.36,.6]],col:{h:1.3,r:.07,ht:.1,n:2,q:1.0,c:P.marmo}});
+    var xn=7.55/2+.12, pn=1.13, wn=4.15, hn=1.5, xw=xn+pn;      // il nartece: dal muro di facciata a un muro parallelo 7 m più a ovest
+    B.dentro(xw-.06,0,0,PI/2,function(B){ parete(B,-wn/2,wn/2,.12,0,hn,[],P.mattone); });                                 // il muro verso ovest, senza porte
+    [1,-1].forEach(function(s){ B.dentro(xn+pn/2,0,s*(wn/2-.06),0,function(B){ parete(B,-pn/2,pn/2,.12,0,hn,[[0,.42,0,.75]],P.mattone); }); });      // i lati corti, con la porta
+    quadSu(B,[xn,hn+.28,-wn/2-.05],[xn,hn+.28,wn/2+.05],[xw+.06,hn,wn/2+.05],[xw+.06,hn,-wn/2-.05],P.coppi);             // il tetto a una falda, appoggiato alla facciata
+    [1,-1].forEach(function(s){ B.tri([xn,hn,s*wn/2],[xn,hn+.28,s*wn/2],[xw,hn,s*wn/2],P.mattone); });
+    /* la via lungo il fianco nord-ovest: Krautheimer dice che nell'antichità il Vicus Altus correva fra la chiesa e il ciglio, «more or less parallel with the side of the church»,
+       e che l'ingresso nord del nartece dava su di lei. Qui un lastricato di 3 m dalla porta nord del nartece, lungo il fianco, fino al capo della via 30 dietro l'abside
+       (girando la chiesa la via 30 è rimasta dietro l'abside: il suo capo è dove stava l'atrio). Tracciato e larghezza sono schema. In coordinate del disegno, scala 0,62. */
+    var S=.62, hs=suSuolo(-46,89,3.927), V=[[xn+pn/2,wn/2+.95],[xn+pn/2,3.25],[-2.6,3.25],[-5.4,2.4],[-10.6,0]];      // comincia dall'orlo del sagrato della porta nord
+    function hB(u,v){ return (hs(u*S,v*S)+.025)/S; }      // 25 cm sopra il suolo: sotto i 15 cm RM.togliFondiDoppi toglie le facce come sepolte
+    var Q=[], i, k;                                                                                                   // i punti, uno ogni 45 cm del disegno (28 m), con la normale media agli angoli
+    for(i=0;i<V.length-1;i++){ var a=V[i], b=V[i+1], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.45)); for(k=(i?1:0);k<=n;k++) Q.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]); }
+    var N=Q.map(function(p,j){ var p0=Q[Math.max(0,j-1)], p1=Q[Math.min(Q.length-1,j+1)], dx=p1[0]-p0[0], dz=p1[1]-p0[1], l=Math.hypot(dx,dz)||1; return [-dz/l*.25,dx/l*.25]; });
+    [1,-1].forEach(function(s){ var x0=xn+.1, x1=xw+.5, z0=s*(wn/2+.05), z1=s*(wn/2+.95), u, v, du=(x1-x0)/3, dv=(z1-z0)/2;      // davanti alle due porte del nartece, un piccolo sagrato lastricato (schema)
+      for(u=0;u<3;u++) for(v=0;v<2;v++){ var a0=x0+u*du, a1=a0+du, b0=z0+v*dv, b1=b0+dv; quadSu(B,[a0,hB(a0,b0),b0],[a1,hB(a1,b0),b0],[a1,hB(a1,b1),b1],[a0,hB(a0,b1),b1],P.selce); } });
+    for(i=0;i<Q.length-1;i++){ var p=Q[i], q=Q[i+1], m=N[i], r=N[i+1];
+      quadSu(B,[p[0]-m[0],hB(p[0]-m[0],p[1]-m[1]),p[1]-m[1]],[q[0]-r[0],hB(q[0]-r[0],q[1]-r[1]),q[1]-r[1]],[q[0]+r[0],hB(q[0]+r[0],q[1]+r[1]),q[1]+r[1]],[p[0]+m[0],hB(p[0]+m[0],p[1]+m[1]),p[1]+m[1]],P.selce); }
+ }},      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
  /* Santa Maria Maggiore di Sisto III: «tre navate, divise da 21 colonne» per lato, con 21 finestre per lato nella navata (it.wikipedia). Navatelle: come a Santa Sabina, proporzione consueta. */
- {id:'mariamaggiore', nome:'Santa Maria Maggiore', x:109,z:-57, ry:-.5, sc:.82, zone:[[0,0,8],[10.4,0,1.8,1.5]], fa:function(B){ chiesa(B,10,6,false,{strette:true,finestre:21}); }},      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
+ {id:'mariamaggiore', nome:'Santa Maria Maggiore', x:109,z:-57, ry:-.5, sc:.82, zone:[[0,0,8],[10.4,0,1.8,1.5]], fa:function(B){
+    /* Giro «Basiliche cristiane» (6 dicembre 2026), Krautheimer, Corpus basilicarum III (frasi in src/testi/topografia-fonti.md): 73,14 m coi muri e senza l'abside, 35 m di larghezza,
+       navata 17,7 m da asse ad asse, abside 10 piedi più stretta della navata, nessun transetto; colonne con l'architrave, fusti di 6,5 m, interasse 3,33; 21 finestre per lato di
+       2,15 x 3,75 m, una per intercolunnio. Altezze di navata e navatelle, finestre delle navatelle, porte, cinque finestre della facciata (la fonte: forse) e forma del quadriportico
+       (la fonte: solo il nome nella vita di Leone III) sono schema. Misure divise per la scala del monumento (0,82); facciata ferma a +5. */
+    B.dentro(.54,0,0,0,function(B){ basilicaCristiana(B,{L:8.92,nv:2.1,hn:2.26,fr:.5,nav:[[1.03,1.1]],
+      cler:{n:21,w:.26,h:.46,y:1.5},finNav:[{n:10,w:.16,h:.3,y:.45}],ra:.9,ha:1.55,fa:{n:3,w:.22,h:.45,y:.6},
+      porte:[[0,.3,.55],[.62,.2,.42],[-.62,.2,.42]],ff:[[0,1.55,.22,.4],[.42,1.55,.22,.4],[-.42,1.55,.22,.4],[.84,1.55,.22,.4],[-.84,1.55,.22,.4]],
+      col:{h:.97,r:.052,ht:.15,n:3,q:1.1,c:P.marmo},
+      atrio:{d:4.68,w:4.26,m:.5,hc:.5,r:.03,hm:.72,wi:1.3,hi:.95}}); }); }},      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
  {id:'stefano', nome:'Santo Stefano Rotondo', x:94.5,z:88, ry:0, zone:[[0,0,5.5]], fa:function(B){
     /* tre cerchi: tamburo (22 m di diametro e 22 di altezza), ambulacro (42 m), anello esterno (66 m). Nell'anello esterno quattro bracci più alti disegnano una croce:
        stanno sulle diagonali (quello di nord-est sopravvive, è la cappella dei Santi Primo e Feliciano); fra un braccio e l'altro, un corridoio basso lungo il muro e un cortile. */
@@ -3088,7 +3246,8 @@ var M=[
     var y=suTerreno(-201.75,-108.1,.0685), q;
     for(var k=0;k<12;k++){ var lx=(k-5.5)*7.54; q=y(lx,0);
       if(k===11) continue;      /* 3 dicembre 2026: tolto l'ultimo tratto. Le sue colonne arrivavano sull'asse di ponte Elio e nell'800 la rampa del ponte le attraversava; ora il portico finisce circa 75 m prima e la strada piega dalla testata del ponte nel portico. Dove cominciasse davvero il portico nessuna fonte letta lo dice: schema */
-      B.scatola(7.64,.12,1.5,lx,q+1.05,0,P.coppi).colonne(lx-3.65,-.6,lx+3.65,-.6,18,1.35,.0675,q-.3).colonne(lx-3.65,.6,lx+3.65,.6,18,1.35,.0675,q-.3); }      // colonne con il passo dei portici di portico() (dieci diametri d'altezza, interasse di 3,25 diametri): uno schema, il passo vero non è noto; prima erano 8 per tratto, a 10 m
+      B.scatola(7.6,.1,.16,lx,q+1.05,-.6,P.marmo).scatola(7.6,.1,.16,lx,q+1.05,.6,P.marmo).falde(7.6,.22,1.46,lx,q+1.15,0,P.coppi,0,P.mattone);      // giro «Basiliche cristiane» (6 dicembre 2026): l'architrave sulle due file e il tetto a due falde (prima una lastra di coppi posata sulle colonne); i tratti staccati di 4 cm, che i timpani non stiano sullo stesso piano. Misure: schema
+      B.colonne(lx-3.65,-.6,lx+3.65,-.6,18,1.35,.0675,q-.3).colonne(lx-3.65,.6,lx+3.65,.6,18,1.35,.0675,q-.3); }      // colonne con il passo dei portici di portico() (dieci diametri d'altezza, interasse di 3,25 diametri): uno schema, il passo vero non è noto; prima erano 8 per tratto, a 10 m
  }},
  /* «Item episcopia in eodem loco dextra levaque fecit» (Liber Pontificalis, Simmaco, 498-514): le due case stanno dove erano prima nel portico, ora con un'origine davanti all'atrio */
  {id:'episcopiapietro', nome:'Residenze di papa Simmaco', x:-248.11,z:-108.18, ry:.0685, fa:function(B){
@@ -4636,7 +4795,8 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   venere:'scala', arcotito:'giro', santamarianova:'scala', adriano:null, augusto:null, pompeo:'giro', marcello:'giro', apollo:'scala', bellona:'scala', laterano:'x+',
   patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null,
   sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.62,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
-  paolo:'x+', paolocostantino:'x+', sabina:'x+', mariamaggiore:'x+', stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',
+  paolo:'x+', paolocostantino:'x+', sabina:[[2.77,1.29],[2.77,-1.29]], mariamaggiore:'x+',      // sabina (giro «Basiliche cristiane»): le porte del nartece sui lati corti, nord e sud (Krautheimer), in coordinate della geometria scalata (0,62)
+ stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',
   rotondavaticana:null, petronilla:'giro', campanilepietro:null, porticopietro:'giro', episcopiapietro:'giro', scholae:'giro', scholae2:'giro', ospizionaumachia:'giro', mulini:null,
   casenerva:'giro', balbo:'giro', emporio:'giro', horreagalbae:'z-', horreaseiana:'z-', cellaevinariae:'giro', testaccio:null, colonnamarco:null, marcoaurelio:null, marcoaureliolat:null,
   pigna:null, pignapietro:null, orologio:null, arapacis:'scala', obeliscosallustiano:null, piramide:null, castrapretorio:'giro', castrapretoriorasa:null, termenerone:'giro',
@@ -4843,6 +5003,11 @@ M.forEach(function(o){
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=363?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Il Patriarchio dal 745: la torre di Zaccaria col portico, la scala e il triclinio in cima (patriarchioForma, più sopra): stessa maglia, la geometria cambia con l'anno */
+(function(){ var o=perId.patriarchio; if(!o||!o.g) return;
+  var B=new RM.Costruttore(); patriarchioForma(B,true); var g=B.geometria(), gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=745?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Il Settizodio senz'acqua dal 537 e caduto nel mezzo dal 780 (settizodioFacciata, più sopra): stessa maglia, tre geometrie; il verde dei ruderi cresce su quella del 780 */
 (function(){ var o=perId.settizodio; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
@@ -5031,6 +5196,7 @@ var RESTAURI=[
   ['pietro',780,.1,1],      // vita di Adriano I, cc. LXIV-LXV (Duchesne I, p. 505): «mutavit ibidem trabes numero XIIII; atque totum eiusdem basilice tectum et portica a noviter restauravit»; anno scelto (772-795)
   ['paolo',780,.3,1],      // vita di Adriano I, c. LXVII (Duchesne I, p. 506): travi «ad modicumque ruituras […] totam a noviter restauravit. In qua et mutavit trabes maiores numero XXXV»; anno scelto
   ['paolo',806,.5,1],      // vita di Leone III, c. XXXI (Duchesne II, p. 9): il terremoto del 30 aprile 801, «omnia sarta tecta ruerunt»; il papa «tota aecclesia marmoravit et eius portica renovavit […] sarta tecta omnia noviter restauravit». 806: l'anno in cui nella scena (terremoto801, js/scene-tappe.js) spariscono le macerie, scelto
+  ['patriarchio',745,.6,1],      // vita di Zaccaria (Duchesne I): «omnem patriarchium paene a novo restauravit»; anno scelto dentro il pontificato (741-752)
   ['mariamaggiore',780,.5,1],      // vita di Adriano I, c. LXXIV (Duchesne I, p. 508): la basilica «ad Praesepe quae a priscis temporibus tota marcuerat, ultro citroque restauravit, et in sarta tecta eiusdem ecclesiae posuit trabes maiores XX»; anno scelto
   ['santadriano',780,.8],      // vita di Adriano I, c. LXXXI (Duchesne I, pp. 509-510): «basilicas, scilicet beati Adriani martyris seu sanctorum Cosme et Damiani, quas noviter restauravit»; anno scelto. Onorio I (c. VI, Duchesne I, p. 324) «Fecit ecclesiam beati Adriani in Tribus Fatis»: fa la chiesa, non dice di restauri; non entra
   ['pantheon',735,.1],      // Liber Pontificalis, vita di Gregorio III, XCII 12: il tetto rifatto con lastre di piombo (uPiombo più sotto): solo il tetto, i muri restano quasi come prima
