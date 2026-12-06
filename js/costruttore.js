@@ -311,9 +311,16 @@ var CONCI_T=[
   '  float fwC=mix(max(fwidth(qC.x),fwidth(qC.y)),fwidth(qC.y),mtC)*0.18/sC.y; float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.05,0.06,mtC),fwC))*KF;',      // pieno sopra i 15 pixel per filare, niente sotto i 3,6; i filari di mattoni (righe quasi orizzontali) contano solo il passo in verticale, pieni sopra i 6 pixel e spenti sotto i 3
   '  if(vicC>0.0){ vec2 gC=qC/sC; gC.x+=mix(0.5*floor(gC.y),fract(sin(floor(gC.y)*78.233)*43758.5453),mtC); vec2 fC=abs(fract(gC)-0.5);',
   '    float dG=min((0.5-fC.x)*sC.x,(0.5-fC.y)*sC.y)*0.18/sC.y; float jC=mix(0.006,0.022,mtC);',      // distanza dal giunto, in diciottesimi del filare; il giunto (metà): 2 cm fra i conci, 0,7 cm fra i mattoni
+  '    float cgP=min(1.0,uPatina*vPatI)*(1.0-mtC)*(1.0-step(0.5,abs(vFila)));',      // non sulle colonne (vFila): un fusto non ha giunti verticali, e coi giunti aperti sembrava fatto di mattoncini (correzione della sessione principale, 6 dicembre 2026)
+  '    #ifdef TONE_MAPPING',
+  '    cgP*=floor(toneMappingExposure/8.0)/64.0;',      // solo di giorno: notte e interno dell'800 restano come prima
+  '    #else',
+  '    cgP=0.0;',
+  '    #endif',
+  '    float cgA=step(fract(sin(dot(floor(gC),vec2(269.5,183.3)))*43758.5453),0.16*cgP); jC*=1.0+cgP*(0.2+1.0*cgA);',      // giro 4b bis: col tempo gli spigoli dei conci si consumano e i giunti si aprono (fotografie del teatro di Marcello e dell'arco di Costantino, nelle fonti); in un concio su sei, nell'800, il giunto attorno è una fessura larga
   '    float giunto=(1.0-smoothstep(jC-fwC*0.5,jC+fwC*0.5,dG))*min(1.0,2.0*jC/fwC);',      // sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
   '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5;',
-  '    diffuseColor.rgb*=1.0+vicC*(mix(0.09,0.14,mtC)*tono+mix(-0.16,0.1,mtC)*giunto); }',      // fra i mattoni la malta è più chiara
+  '    diffuseColor.rgb*=1.0+vicC*(mix(0.09,0.14,mtC)*tono+(mix(-0.16,0.1,mtC)-cgP*(0.04+0.11*cgA))*giunto); }',      // fra i mattoni la malta è più chiara
   '  if(mtC>0.5 && uPatQ>0.75){ vec2 g2C=qC/vec2(0.08,0.035); g2C.x+=0.5*floor(g2C.y); float v2C=(1.0-smoothstep(0.012,0.05,max(fwidth(qC.x),fwidth(qC.y))*0.18/0.035))*KF*(1.0-vicC);',      // il mattone a mezza distanza: macchie di 80 x 35 cm di mattoni di tinta diversa (partite e recuperi), dove i filari non si vedono più
   '    diffuseColor.rgb*=1.0+v2C*0.2*(fract(sin(dot(floor(g2C),vec2(41.3,289.1)))*43758.5453)-0.5); } }'].join(String.fromCharCode(10));
 var CONCI=CONCI_T.replace(/CK/g,'0.3333').replace(/KF/g,'1.0');
@@ -392,8 +399,12 @@ var PAT_FD=['uniform float uPatina; uniform float uPatTetto; uniform float uPatQ
   'float ptN(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(ptH(i),ptH(i+vec2(1.0,0.0)),f.x),mix(ptH(i+vec2(0.0,1.0)),ptH(i+vec2(1.0,1.0)),f.x),f.y); }'].join(String.fromCharCode(10));
 function patina(o){ o=o||{}; return [
   '{ float ptP=((vTipo>0.5&&uPatTetto>=0.0)?uPatTetto:uPatina)*vPatI;',      // terzo giro (27 novembre 2026): i coppi hanno la loro dose (uPatTetto, RM.patinaTetto in js/monumenti.js): un tetto rifatto riparte pulito anche se i muri no; -1: come i muri
-  o.riduci?'  ptP*=1.0-0.45*clamp(uVerde*1.5+uRovina*2.0+uIntonaco,0.0,1.0);':'',      // sui monumenti già segnati dal degrado la patina si aggiunge di meno: non si somma fino al nero
+  o.riduci?'  float ptP0=ptP; ptP*=1.0-0.45*clamp(uVerde*1.5+uRovina*2.0+uIntonaco,0.0,1.0);':'  float ptP0=ptP;',      // ptP0: la dose intera (giro 4b bis, per il grigio della pietra lasciata a sé, ptVe)      // sui monumenti già segnati dal degrado la patina si aggiunge di meno: non si somma fino al nero
   'if(ptP>0.001 && vTipo<1.5){',
+  '  float ptDay=0.0;',      // giro 4b bis: le correzioni di questo giro valgono solo di giorno (il numero nascosto nell'esposizione, si veda tonoOmbre in js/base.js): la notte e la penombra dell'interno dell'800 restano come prima
+  '  #ifdef TONE_MAPPING',
+  '  ptDay=floor(toneMappingExposure/8.0)/64.0;',
+  '  #endif',
   '  vec3 ptNw=(gl_FrontFacing?1.0:-1.0)*normalize(vNormal)*mat3(viewMatrix); float ptSu=clamp(ptNw.y,0.0,1.0); float ptNord=smoothstep(0.0,0.8,-ptNw.z)*(1.0-ptSu);',      // la normale nel mondo, dal lato che si vede; z va a sud
   '  float ptSo=0.6;',
   '  #if NUM_DIR_LIGHTS > 0',
@@ -416,12 +427,16 @@ function patina(o){ o=o||{}; return [
   '  if(ptSu<0.5 && uPatQ>0.75){ vec3 ptAn=abs(vNor); float ptX=ptAn.x>ptAn.z?vMondo.z:vMondo.x; float ptKs=1.0-smoothstep(0.012,0.05,fwidth(ptX)+fwidth(vMondo.y));',      // colature: strisce di circa un metro, lunghe dieci; si spengono sotto i tre pixel
   '    float ptS=0.34; if(ptKs>0.0) ptS=mix(0.34,smoothstep(0.52,0.8,ptN(vec2(ptX*9.0,vMondo.y*0.7+ptX*0.3)))*smoothstep(0.25,0.6,ptN(vec2(ptX*2.1+5.0,vMondo.y*1.6))),ptKs);',
   '    ptC*=1.0-min(0.8,(0.45+0.2*ptM)*ptAl)*ptQ*ptS*mix(0.35,1.0,ptSo); }',      // sul mattone più nere
-  '  float ptVe=smoothstep(0.55,1.0,ptP)*smoothstep(0.5,0.7,ptL)*step(vTipo,0.5);',      // giro 4b (6 dicembre 2026, riserva della rassegna «marmi nuovi nell'800»): la pietra chiara rimasta in piedi senza cura per secoli (archi, piramide, colonne) prendeva solo la patina e restava chiara accanto alle rovine, che hanno anche la tinta dello stato e il degrado; ora dal 630 circa (dose oltre 0,55), piena nell'800, si fa grigia a chiazze, più scura in ombra (croste dove la pioggia non lava). Sui monumenti già segnati dal degrado ptP è ridotta (riduci) e qui arriva poco
+  o.riduci?'  float ptVe=smoothstep(0.55,1.0,mix(ptP,ptP0,uPulito*ptDay))*smoothstep(0.5,0.7,ptL)*step(vTipo,0.5);':'  float ptVe=smoothstep(0.55,1.0,ptP)*smoothstep(0.5,0.7,ptL)*step(vTipo,0.5);',      // giro 4b bis (riserva 711): sui monumenti ripuliti al ritorno in uso (uPulito, RIUSO in js/monumenti.js: erba e muschio tolti, nessun restauro letto) il grigio prende la dose intera; prima la riduzione per il degrado rimasto lo spegneva e Antonino e Faustina restava bianco nell'800      // giro 4b (6 dicembre 2026, riserva della rassegna «marmi nuovi nell'800»): la pietra chiara rimasta in piedi senza cura per secoli (archi, piramide, colonne) prendeva solo la patina e restava chiara accanto alle rovine, che hanno anche la tinta dello stato e il degrado; ora dal 630 circa (dose oltre 0,55), piena nell'800, si fa grigia a chiazze, più scura in ombra (croste dove la pioggia non lava). Sui monumenti già segnati dal degrado ptP è ridotta (riduci) e qui arriva poco
+  '  #ifdef RM_PAT_MURA',
+  '  ptVe*=1.0-0.5*ptDay;',      // giro 4b bis (6 dicembre 2026): sulle mura e sulle porte la pietra chiara (i bastioni di marmo di Onorio) ingrigisce la metà; nelle fotografie di porta San Sebastiano di oggi (P. Kunec, CC BY-SA 4.0; Falk2, CC BY-SA 4.0) il marmo dei bastioni al sole è un grigio chiaro (luminanza 167-180) una volta e mezza il mattone accanto (102-129), che nel modello dell'800 era solo 1,2 volte
+  '  #endif',
   '  vec3 ptAv=abs(vNor); vec2 ptW=ptSu>0.5?vMondo.xz:vec2(ptAv.x>ptAv.z?vMondo.z:vMondo.x,vMondo.y); float ptWf=fwidth(ptW.x)+fwidth(ptW.y);',      // le coordinate della faccia nel mondo (unità di 10 m), per le chiazze; la derivata fuori dal ramo
   '  if(ptVe>0.0){ float ptG=0.5; if(uPatQ>0.75) ptG=0.55*ptN(ptW*0.8+4.4)+0.45*mix(0.5,ptN(ptW*3.3+9.1),1.0-smoothstep(0.05,0.1,ptWf));',      // chiazze di una dozzina di metri e di tre (blocco per blocco, come sulla piramide prima del restauro del 2015); le piccole si spengono sotto i tre pixel; sotto «media» una tinta sola
-  '    ptC=mix(ptC,dot(ptC,vec3(0.3,0.59,0.11))*vec3(0.92,0.86,0.76)*(0.48+0.42*ptG),ptVe*mix(0.55,0.7,1.0-ptSo)); }',      // grigio, più cupo dove le chiazze sono scure e nell'ombra
+  '    ptC=mix(ptC,dot(ptC,vec3(0.3,0.59,0.11))*vec3(0.92,0.86,0.76)*mix(0.48+0.42*ptG,0.4+0.4*ptG,ptDay),ptVe*mix(mix(0.55,0.7,1.0-ptSo),mix(0.75,0.8,1.0-ptSo),ptDay)); }',      // grigio, più cupo dove le chiazze sono scure e nell'ombra
   '  float ptDu=min(1.0,ptQ)*ptSu; ptC=mix(ptC,dot(ptC,vec3(0.3,0.59,0.11))*vec3(0.98,0.93,0.84),0.45*ptDu);',      // piani, cornici e cime: polvere, licheni grigi e pietra consumata, dove l'acqua non lava
   '  ptC*=1.0-0.55*min(1.0,ptQ)*ptSu*(0.75+0.5*ptV);',      // (secondo giro: prima 0,3, e al sole il piano dei ponti e i basamenti restavano quasi bianchi)
+  '  ptC*=1.0-0.32*ptDay*min(1.0,ptQ)*smoothstep(0.35,0.8,-ptNw.y)*step(vTipo,0.5);',      // giro 4b bis: le croste sotto le cornici (le facce di pietra rivolte in giù: soffitti delle cornici, sotto degli architravi), dove la pioggia non lava; misura sulle fotografie dell'arco di Costantino prima del restauro e del tempio di Adriano (nelle fonti): lì il sotto delle cornici è scuro, non nero
   '  float ptCap=min(mix(1.0,0.38,min(1.0,ptQ)*(0.55+0.45*ptSu)),mix(1.0,0.2,min(1.0,ptQ)*ptSo*(1.0-ptSu))); float ptLc=dot(ptC,vec3(0.3,0.59,0.11)); if(ptLc>ptCap) ptC*=ptCap/ptLc;',      // il tetto di chiarezza della pietra invecchiata: più basso sui piani, che il sole sbianca; terzo giro: anche sulle facce verticali al sole (ponte Elio, mausoleo, arco di Tito), che ricevono il doppio della luce dei piani: 0,2 sul colore vale al sole un poco più del piano
   '  if(uPatQ>0.75) ptC=mix(ptC,ptC*vec3(0.8,0.87,0.72),min(1.0,ptQ)*(0.4+0.2*ptM)*ptNord*smoothstep(0.4,0.7,ptA+0.35*ptN(vMondo.xz*0.9+vMondo.y*0.5)));',      // muschio sui muri a nord, a zone
   '  #ifdef RM_PAT_MURA',
@@ -447,7 +462,7 @@ function patina(o){ o=o||{}; return [
 RM.patinaSpenta=/[?&]patina=0/.test(location.search);      // ?patina=0: niente patina, per le prove (vale anche per mura, chiese, isola: tutti passano di qui)
 RM.patinaAnno=function(a){ if(a<=400||RM.patinaSpenta) return 0; if(a<=500){ var t=(a-400)/100; return .25*t*t; } if(a<=650) return .25+.35*(a-500)/150; if(a<=800) return .6+.4*(a-650)/150; return 1+.15*Math.min(1,(a-800)/150); };
 RM.patinaMat=[];      // i materiali di pietra con la patina comune (si veda conConci); chi ha userData.patinaPropria la regola da sé
-RM.moduli.push(function(anno){ var p=RM.patinaAnno(anno); RM.patinaMat.forEach(function(m){ if(!m.userData.patinaPropria) m.userData.patina.value=p; }); });
+RM.moduli.push(function(anno){ var p=RM.patinaAnno(anno); RM.patinaMat.forEach(function(m){ if(!m.userData.patinaPropria) m.userData.patina.value=p; }); VERDE_P.value=p; });      // VERDE_P: il verde dei ruderi nell'ombra (si veda soloLod)
 function lodVertice(sh){ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+String.fromCharCode(10)+LOD_VD+String.fromCharCode(10)+PAT_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+String.fromCharCode(10)+LOD_V+String.fromCharCode(10)+PAT_V);
   sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>'+String.fromCharCode(10)+SCALA_N); }
 var SCALA_N='if(vScK>0.001){ normal=normalize(mix(normal,normalize((viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz),vScK)); diffuseColor.rgb*=1.0-0.14*vScK; }';      // parte 0 bis: da lontano alzate e pedate prendono la stessa luce (quella della pedata, un po' più scura: la media con le alzate), così le alzate quasi chiuse non lasciano puntini
@@ -458,16 +473,25 @@ function conConci(mat){
   mat.onBeforeCompile=function(sh){
     lodUniformi(sh); lodVertice(sh); sh.uniforms.uPatina=uP; sh.uniforms.uPatTetto=PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ; if(PAT_FD3) sh.uniforms.tRum3P=RUM3;      // il rumore già pronto (si veda RUM3, più sotto)
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+(PAT_FD3||PAT_FD))
-      .replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,CONCI,TEGOLE_T,patina(),VANO_T].join(A)).replace('#include <lights_fragment_begin>',LUCI_VANO);      // tegole e coppi (si veda TEGOLE_T); giro 4b: anche qui i vani bruni con l'ombra dell'imbotte, che non prendono il sole (riserva 699: le fessure delle tombe e delle porte erano nere piene)
+      .replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,CONCI,TEGOLE_T,patina(),SOFFITTO,PIETRA_VC,VANO_T].join(A)).replace('#include <lights_fragment_begin>',LUCI_VANO);      // tegole e coppi (si veda TEGOLE_T); giro 4b: anche qui i vani bruni con l'ombra dell'imbotte, che non prendono il sole (riserva 699: le fessure delle tombe e delle porte erano nere piene)
   };
   return mat;
 }
 /* senza conci (barche, alberi, ponteggi): solo la scelta fra colonne e fascia */
+/* Il verde dei ruderi nell'ombra (giro 4b bis, 6 dicembre 2026): l'edera, i rovi e i cespugli secchi sui monumenti lasciati (js/monumenti.js, «il verde sui ruderi
+   abbandonati») sono fatti con questo materiale; nell'ombra l'edera scendeva al nero (Castori da terra: la metà dei pixel d'edera in ombra sotto 30 di luminanza). Qui, solo per
+   quei tre colori, lo stesso pavimento morbido di PIETRA_V (7% della luce, la tinta resta verde scura), solo di giorno e solo dove c'è la patina della città (uVerdeP, zero fino
+   al 400: il 300 identico). Resa nostra. */
+var VERDE_P={value:0};
+var VERDE_V=(function(){ var c=[0x3a4f2a,0x4c5a30,0x75744a].map(function(h){ var k=RM.col(h); return 'vec3('+k.r.toFixed(5)+','+k.g.toFixed(5)+','+k.b.toFixed(5)+')'; });      // edera, rovo, secco: i colori di js/monumenti.js
+  return ['#ifdef TONE_MAPPING','{ float vdP=min(1.0,uVerdeP*1.6)*floor(toneMappingExposure/8.0)/64.0;',
+    '  if(vdP>0.001 && min(min(distance(vColor,'+c[0]+'),distance(vColor,'+c[1]+')),distance(vColor,'+c[2]+'))<0.004){ float vdL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float vdF=0.07*vdP;',
+    '    diffuseColor.rgb*=min(3.0,(vdL+vdF*exp(-vdL/vdF))/max(vdL,0.0001)); } }','#endif'].join(String.fromCharCode(10)); })();
 function soloLod(mat){
   var A=String.fromCharCode(10);
   mat.onBeforeCompile=function(sh){
-    lodUniformi(sh); lodVertice(sh);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD).replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE].join(A));
+    lodUniformi(sh); lodVertice(sh); sh.uniforms.uVerdeP=VERDE_P;
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+'uniform float uVerdeP;').replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,VERDE_V].join(A));
   };
   return mat;
 }
@@ -671,6 +695,23 @@ var PIETRA_V=['#ifdef TONE_MAPPING',
   '  if(pvP>0.001 && vTipo<0.5 && rmLegno<0.5){ float pvL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float pvF='+PV_F.toFixed(3)+'*pvP;',
   '    float pvN=pvL+pvF*exp(-pvL/pvF); diffuseColor.rgb=mix(diffuseColor.rgb*min(3.0,pvN/max(pvL,0.0001)),vec3(pvN)*vec3(1.08,1.0,0.88),smoothstep(0.5,0.0,pvL/pvF)*0.5); } }',      // pavimento morbido: a luce zero sale a pvF, a una volta pvF di poco più di un terzo, oltre quasi niente; dove il colore era quasi nero la tinta va verso un grigio caldo
   '#endif'].join(String.fromCharCode(10));
+/* L'ombra dei monumenti lasciati (giro 4b bis, 6 dicembre 2026; Castori da terra). Sui monumenti segnati dal degrado (verde, rovina, intonaco caduto) le facce rivolte via dal
+   sole erano scese a metà della luce del 300 (Castori: mediana 43 contro 91), mentre al sole a due terzi: il rapporto fra ombra e sole scendeva da 0,44 a 0,33, e le colonne
+   in ombra erano nere. La pietra non ha un colore diverso in ombra: qui quelle facce si alzano fino a tre quinti, solo con la patina (zero fino al 400) e solo di giorno.
+   Resa nostra, regolata sul rapporto del 300 e sulle fotografie dell'arco di Severo (giro 4b). */
+var PIETRA_OMBRA=['#ifdef TONE_MAPPING','#if NUM_DIR_LIGHTS > 0',
+  '{ float poP=min(1.0,uPatina*1.6)*floor(toneMappingExposure/8.0)/64.0*clamp(uVerde*1.5+uRovina*2.0+uIntonaco,0.0,1.0);',
+  '  if(poP>0.001 && vTipo<0.5 && rmLegno<0.5){ float poS=smoothstep(0.05,0.4,dot((gl_FrontFacing?1.0:-1.0)*normalize(vNormal),directionalLights[0].direction)); diffuseColor.rgb*=1.0+0.6*poP*(1.0-poS); } }',
+  '#endif','#endif'].join(String.fromCharCode(10));
+/* Giro 4b bis (6 dicembre 2026): la stessa regola per mura, porte, ponti, acquedotti, tombe e chiese minori (conConci), che non hanno il legno dei monumenti (rmLegno) */
+var PIETRA_VC=PIETRA_V.replace(' && rmLegno<0.5','');
+/* Il sotto della gronda (giro 4b bis, 6 dicembre 2026; la «fessura sotto la cornice» dei Castori). Le falde (C.prototype.falde) sono lastre senza spessore: da terra, sotto la
+   gronda, si vedeva il retro della falda col colore dei coppi vecchi rivolto in giù, cioè una riga quasi nera fra la trabeazione e il tetto. Nei templi veri lì c'è il soffitto
+   della cornice, di pietra: qui il retro di una copertura rivolto verso il basso prende una tinta di pietra (con la tinta dello stato, diffuse, e un poco della patina). Resa nostra. */
+var SOFFITTO=['#ifdef TONE_MAPPING',
+  'if(vTipo>0.5 && vTipo<1.5 && uPatina*vPatI>0.001){ vec3 sfN=(gl_FrontFacing?1.0:-1.0)*normalize(vNormal)*mat3(viewMatrix);',
+  '  if(sfN.y<-0.2) diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*vec3(0.52,0.48,0.42)*(1.0-0.3*min(1.0,uPatina*vPatI)),floor(toneMappingExposure/8.0)/64.0); }',      // solo di giorno, come PIETRA_V
+  '#endif'].join(NL);
 var MOLE='diffuseColor.rgb*=1.0+uTardoR*uMoleR*smoothstep(120.0,400.0,length(vViewPosition))*(0.3+1.0*(1.0-smoothstep(0.3,0.7,abs(vNor.y))));';
 /* VIVA (27 novembre 2026, stessa veduta; si veda RM.veduta in js/base.js): dalla vista d'insieme degli anni tardi un monumento ancora in uso (senza crolli, spoglio, verde,
    crepe né intonaco caduto: le chiese, le basiliche, il Pantheon chiesa) ha i muri un poco più chiari e il tetto intero di coppi di un rosso più pulito, così si stacca dalle
@@ -756,7 +797,7 @@ function innesta(sh,u,colore){
   sh.uniforms.uPatina=u.uPatina; sh.uniforms.uPatTetto=u.uPatTetto||PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ;      // la patina del tempo (si veda PATINA): RM.patinaMon in js/monumenti.js
   if(colore){ sh.uniforms.uFotoP=u.uFotoP||FOTO_P0; if(FOTO_MODO){ sh.uniforms.tFoto=RM.fotoArchi.tex; sh.uniforms.uFotoG=RM.fotoArchi.g; sh.uniforms.uFotoBox=u.uFotoBox; sh.uniforms.uFotoS=u.uFotoS; sh.uniforms.uFotoN=u.uFotoN; } }      // archi da vicino: si veda FOTO
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE+NL+(FOTO_MODO?FOTO_D:'uniform vec4 uFotoP;'):''));
-  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,TEGOLE_T,patina({riduci:true,piede:true}),COLORA,DEGRADO,LEGNO,NUCLEO,PIETRA_V,MOLE,VIVA,SAP_TINTA,VANO_T].join(NL)).replace('#include <lights_fragment_begin>',LUCI_VANO)
+  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,TEGOLE_T,patina({riduci:true,piede:true}),SOFFITTO,COLORA,DEGRADO,LEGNO,NUCLEO,PIETRA_OMBRA,PIETRA_V,MOLE,VIVA,SAP_TINTA,VANO_T].join(NL)).replace('#include <lights_fragment_begin>',LUCI_VANO)
     .replace('#include <lights_physical_fragment>',TEGOLE_M+NL+'#include <lights_physical_fragment>');      // VANO_T e LUCI_VANO: i vani non prendono il sole (si veda VANO); TEGOLE_T e TEGOLE_M: tegole, coppi e bronzo
   else sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>',[SCEGLI,LOD_OMBRA,taglio(false),'#include <clipping_planes_fragment>'].join(NL));
 }

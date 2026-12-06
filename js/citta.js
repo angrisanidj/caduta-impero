@@ -849,6 +849,7 @@ function pacco(geo,mat,quante,conDeg){
    In «bassa» e sul «telefono» (RM.QUALITA.degradoCase 0) restano colore, finestre buie, tetti bucati e muri spezzati: niente intonaco, crepe ed erba disegnati. */
 RM.QUALITA.degradoCase=[0,1,1,1,0];      // bassa, media, alta, massima, telefono
 var uDegC={value:RM.QUALITA.degradoCase[RM.q]||0}, NLc=String.fromCharCode(10), TEXC=!!RM.VESTE;
+var uPatC={value:0}; RM.moduli.push(function(anno){ uPatC.value=RM.patinaAnno?RM.patinaAnno(anno):0; });      // giro 4b bis (6 dicembre 2026): la patina della città per le rovine delle case (si veda la fine di RUDERE_F)
 var CASA_RUM=['float cH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
   'vec2 cH2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }',
   'float cN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(cH(i),cH(i+vec3(1.0,0.0,0.0)),f.x),mix(cH(i+vec3(0.0,1.0,0.0)),cH(i+vec3(1.0,1.0,0.0)),f.x),f.y),mix(mix(cH(i+vec3(0.0,0.0,1.0)),cH(i+vec3(1.0,0.0,1.0)),f.x),mix(cH(i+vec3(0.0,1.0,1.0)),cH(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z); }',
@@ -972,7 +973,11 @@ var RUDERE_F=['{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y
   '    float mz=bot*step(abs(pS),0.06)*step(0.47,vLC.y)*step(vLC.y,0.55);',
   '    float fS=(fract(xS/0.26+0.5)-0.5)*0.26; float yF=vLC.y-0.62; float rF=yF-floor(yF/0.3)*0.3; float fin=step(0.0,yF)*step(abs(fS),0.05)*step(0.08,rF)*step(rF,0.24);',
   '    float buco=max(max(porta,mz),fin);',
-  '    if(buco>0.5){ if(fwF<0.02) discard; diffuseColor.rgb*=0.34; }',
+  '    float bcD=0.0;',
+  '    #ifdef TONE_MAPPING',
+  '    bcD=floor(toneMappingExposure/8.0)/64.0;',      // solo di giorno: la notte resta come prima
+  '    #endif',
+  '    if(buco>0.5){ if(fwF<0.02) discard; diffuseColor.rgb=mix(diffuseColor.rgb*0.34,vec3(0.15,0.086,0.052),0.6*min(1.0,uPatC*4.0)*bcD); }',      // giro 4b bis (riserva 705): da lontano il vano ha il fondo bruno dei vani dei monumenti (VANO in js/costruttore.js, 6b5240), non il nero del muro scurito
   '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.24,0.15),max(pB,aS)*0.55); }',      // piattabanda e arco di scarico, mattoni più rossi
   '  if(nA.y>0.6 && vUv.x<1500.0) diffuseColor.rgb=mix(diffuseColor.rgb*0.6+vec3(0.26,0.245,0.21),vec3(0.29,0.33,0.17)*(0.8+0.4*cN(vec3(vLC.xz*6.0,9.0))),clamp(vDeg.x*1.1,0.0,0.55));',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)
   '  if(!gl_FrontFacing) diffuseColor.rgb*=0.72;',      // dentro lo spessore e il retro dei muri sottili, più scuri
@@ -980,7 +985,12 @@ var RUDERE_F=['{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y
   'if(vDeg.x>0.0 && vUv.x<1500.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',      // l'edera non sale sulle colonne
   '  float nE=cN(vec3(cA*1.3+vDeg.w*7.0,6.0))*0.7+0.3*cN(vec3(cA*4.0,6.5)); float hE=vDeg.x*(0.12+0.75*nE)+0.15;',
   '  float iv=(1.0-smoothstep(hE-0.05,hE,vLC.y))*smoothstep(0.38,0.5,nE+0.25*vDeg.x);',
-  '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.13,0.19,0.08)*(0.75+0.5*cN(vec3(cA*9.0,7.0))),iv*0.9)*(1.0-0.12*vDeg.y); }'].join(NLc);
+  '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.13,0.19,0.08)*(0.75+0.5*cN(vec3(cA*9.0,7.0))),iv*0.9)*(1.0-0.12*vDeg.y); }',
+  '#ifdef TONE_MAPPING',      // giro 4b bis (6 dicembre 2026): la pietra vecchia nell'ombra, come PIETRA_V dei monumenti (js/costruttore.js): un pavimento morbido del colore proprio, solo dove c'è la patina (uPatC, zero fino al 400: il 300 identico) e solo di giorno (il numero nascosto nell'esposizione, si veda tonoOmbre in js/base.js)
+  '{ float pvP=min(1.0,uPatC*1.6)*floor(toneMappingExposure/8.0)/64.0;',
+  '  if(pvP>0.001){ float pvL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float pvF=0.07*pvP; float pvN=pvL+pvF*exp(-pvL/pvF);',
+  '    diffuseColor.rgb=mix(diffuseColor.rgb*min(3.0,pvN/max(pvL,0.0001)),vec3(pvN)*vec3(1.08,1.0,0.88),smoothstep(0.5,0.0,pvL/pvF)*0.5); } }',
+  '#endif'].join(NLc);
 var MACERIE_F=['if(vPianta>0.5){ float nP=cN(vec3(vLC*2.2+vDeg.w*13.0)); vec3 pc=mix(vec3(0.09,0.15,0.05),vec3(0.2,0.25,0.1),nP);',      // cespugli, rovi, lentisco: verdi scuri e lucidi, a chiazze
   '  pc=mix(pc,vec3(0.27,0.27,0.13),smoothstep(0.72,0.9,cN(vec3(vLC*6.0+1.0)))); diffuseColor.rgb=pc*(0.8+0.4*cN(vec3(vLC*11.0))); }',
   /* 27 novembre 2026, contro la «tuta mimetica»: la normale liscia della cupola (non più quella delle facce), tinte larghe e morbide di mattone, tufo e calcinaccio, e il verde
@@ -996,7 +1006,8 @@ var MACERIE_VD='attribute float aPianta; attribute vec3 aCentro; varying float v
 function verdeRovina(mat,corpo,nome,vert){ var prima=mat.onBeforeCompile, sua=mat.hasOwnProperty('onBeforeCompile');
   mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r); vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
     if(vert) sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+vert[0]).replace('#include <project_vertex>',vert[1]+NLc+'#include <project_vertex>');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(vert?NLc+'varying float vPianta;':'')).replace('#include <alphamap_fragment>',corpo+NLc+'#include <alphamap_fragment>'); };
+    sh.uniforms.uPatC=uPatC;      // giro 4b bis: la dose della patina della città (RM.patinaAnno), per la pietra vecchia nell'ombra delle rovine
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+NLc+'uniform float uPatC;'+(vert?NLc+'varying float vPianta;':'')).replace('#include <alphamap_fragment>',corpo+NLc+'#include <alphamap_fragment>'); };
   mat.userData.chiaveCasa='rovina|'+nome+'|'+(sua?prima.toString():''); return mat; }
 function chiaveCasa(mat){ var k=mat.customProgramCacheKey, sua=mat.hasOwnProperty('customProgramCacheKey'); mat.customProgramCacheKey=function(){ return mat.userData.chiaveCasa+'|'+(sua?k.call(mat):''); }; }
 matMuri.userData.piana=1-47/256; matBasse.userData.piana=1-55/128; matDomus.userData.piana=1-20/128; matMuri.defines={CASA_MATT:''};      // CASA_SOTTO: la riga delle trame senza aperture (fra due file di finestre); le insulae hanno la cortina di mattoni
