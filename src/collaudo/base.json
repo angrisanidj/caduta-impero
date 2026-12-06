@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-06T14:09:12.779Z",
- "commit": "e123820",
- "costruzione_ms": 28081,
+ "quando": "2026-12-06T17:05:41.363Z",
+ "commit": "978585b",
+ "costruzione_ms": 25279,
  "anni": {
   "235": {
    "anno": 235,
@@ -196,7 +196,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -2575,7 +2575,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 74,
+     "n": 73,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -2634,15 +2634,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -2650,15 +2641,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -2758,6 +2740,24 @@
        "dove": "Castra Misenatium",
        "monumento": "castramisenatium",
        "tipo": "sepolto"
+      },
+      {
+       "x": 927.5,
+       "z": -2514.6,
+       "che": "Sepolcro di Lucilio Peto: sepolto di 559 cm",
+       "quanto": 459,
+       "dove": "Sepolcro di Lucilio Peto",
+       "monumento": "sepolcropeto",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -109.3,
+       "z": 632.4,
+       "che": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo (come: circo): sospeso di 440 cm",
+       "quanto": 440,
+       "dove": "Circo Massimo",
+       "monumento": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo",
+       "tipo": "sospeso"
       }
      ],
      "tuttiCasi": [
@@ -2816,15 +2816,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -2832,15 +2823,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -3029,6 +3011,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -3802,6 +3793,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -3821,13 +3819,6 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -3858,11 +3849,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": -446.6,
@@ -3944,6 +3935,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -3963,13 +3961,6 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -4000,11 +3991,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": -446.6,
@@ -7450,16 +7441,16 @@
     }
    },
    "tempi": {
-    "prepara": 1907,
-    "strade": 499,
-    "piani": 124,
-    "acquedotti": 12,
+    "prepara": 1502,
+    "strade": 583,
+    "piani": 150,
+    "acquedotti": 11,
     "appoggio": 100,
-    "scale": 57,
-    "ingressi": 39,
-    "ingombri": 421,
-    "facce": 122,
-    "gente": 149
+    "scale": 56,
+    "ingressi": 37,
+    "ingombri": 455,
+    "facce": 166,
+    "gente": 185
    },
    "dati": {
     "tappe": 59,
@@ -7474,13 +7465,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1848552,
+    "triangoli": 1861195,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3816
+   "ms": 3844
   },
   "300": {
    "anno": 300,
@@ -7675,7 +7666,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -10054,7 +10045,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 74,
+     "n": 73,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10122,15 +10113,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -10138,15 +10120,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -10237,6 +10210,24 @@
        "dove": "Sbocco della Cloaca Massima",
        "monumento": "cloaca",
        "tipo": "sepolto"
+      },
+      {
+       "x": 1149,
+       "z": 239.9,
+       "che": "Castra Misenatium: sepolto di 574 cm",
+       "quanto": 474,
+       "dove": "Castra Misenatium",
+       "monumento": "castramisenatium",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 927.5,
+       "z": -2514.6,
+       "che": "Sepolcro di Lucilio Peto: sepolto di 559 cm",
+       "quanto": 459,
+       "dove": "Sepolcro di Lucilio Peto",
+       "monumento": "sepolcropeto",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -10304,15 +10295,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -10320,15 +10302,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -10517,6 +10490,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -11296,6 +11278,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -11315,13 +11304,6 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -11352,11 +11334,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": -446.6,
@@ -11438,6 +11420,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -11457,13 +11446,6 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -11494,11 +11476,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": -446.6,
@@ -14944,16 +14926,16 @@
     }
    },
    "tempi": {
-    "prepara": 1050,
-    "strade": 538,
-    "piani": 140,
-    "acquedotti": 11,
-    "appoggio": 99,
-    "scale": 55,
-    "ingressi": 37,
-    "ingombri": 433,
-    "facce": 134,
-    "gente": 124
+    "prepara": 986,
+    "strade": 477,
+    "piani": 122,
+    "acquedotti": 10,
+    "appoggio": 112,
+    "scale": 41,
+    "ingressi": 29,
+    "ingombri": 399,
+    "facce": 138,
+    "gente": 141
    },
    "dati": {
     "tappe": 59,
@@ -14968,13 +14950,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2073497,
+    "triangoli": 2086140,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2929
+   "ms": 2826
   },
   "410": {
    "anno": 410,
@@ -15188,7 +15170,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -17585,7 +17567,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 78,
+     "n": 77,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -17662,15 +17644,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -17678,15 +17651,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -17768,6 +17732,24 @@
        "dove": "Tempio di Saturno",
        "monumento": "saturno",
        "tipo": "sepolto"
+      },
+      {
+       "x": -409.7,
+       "z": 410.3,
+       "che": "Sbocco della Cloaca Massima: sepolto di 682 cm",
+       "quanto": 582,
+       "dove": "Sbocco della Cloaca Massima",
+       "monumento": "cloaca",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
+       "monumento": "massenzio",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -17844,15 +17826,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -17860,15 +17833,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -18075,6 +18039,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -18900,6 +18873,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -18912,13 +18892,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -19042,6 +19015,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -19054,13 +19034,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -19091,11 +19064,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -19579,16 +19552,16 @@
     }
    },
    "tempi": {
-    "prepara": 1165,
-    "strade": 560,
-    "piani": 159,
-    "acquedotti": 11,
-    "appoggio": 113,
-    "scale": 64,
-    "ingressi": 52,
-    "ingombri": 488,
-    "facce": 126,
-    "gente": 122
+    "prepara": 1172,
+    "strade": 450,
+    "piani": 125,
+    "acquedotti": 8,
+    "appoggio": 94,
+    "scale": 54,
+    "ingressi": 44,
+    "ingombri": 549,
+    "facce": 157,
+    "gente": 151
    },
    "dati": {
     "tappe": 59,
@@ -19602,14 +19575,14 @@
     "monumentiConNome": 201
    },
    "peso": {
-    "disegni": 275,
-    "triangoli": 2163712,
+    "disegni": 276,
+    "triangoli": 2178373,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3305
+   "ms": 3264
   },
   "550": {
    "anno": 550,
@@ -19807,7 +19780,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -22208,7 +22181,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 77,
+     "n": 76,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -22276,15 +22249,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -22292,15 +22256,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -22391,6 +22346,24 @@
        "dove": "Sbocco della Cloaca Massima",
        "monumento": "cloaca",
        "tipo": "sepolto"
+      },
+      {
+       "x": -2663,
+       "z": -1189,
+       "che": "Monastero dei Santi Giovanni e Paolo: sepolto di 620 cm",
+       "quanto": 520,
+       "dove": "San Pietro (73 m)",
+       "monumento": "monasteripietro",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
+       "monumento": "massenzio",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -22458,15 +22431,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -22474,15 +22438,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -22689,6 +22644,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -23767,6 +23731,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -23779,13 +23750,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -23809,11 +23773,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -23909,6 +23873,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -23921,13 +23892,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -23951,11 +23915,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -24615,16 +24579,16 @@
     }
    },
    "tempi": {
-    "prepara": 1098,
-    "strade": 501,
-    "piani": 124,
+    "prepara": 1428,
+    "strade": 672,
+    "piani": 173,
     "acquedotti": 10,
-    "appoggio": 131,
-    "scale": 49,
-    "ingressi": 48,
-    "ingombri": 464,
-    "facce": 126,
-    "gente": 10
+    "appoggio": 327,
+    "scale": 118,
+    "ingressi": 132,
+    "ingombri": 684,
+    "facce": 238,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -24639,13 +24603,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2793486,
+    "triangoli": 2806357,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2997
+   "ms": 4561
   },
   "800": {
    "anno": 800,
@@ -24843,7 +24807,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -27244,7 +27208,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 83,
+     "n": 82,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -27321,15 +27285,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -27337,15 +27292,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -27427,6 +27373,24 @@
        "dove": "Tempio di Saturno",
        "monumento": "saturno",
        "tipo": "sepolto"
+      },
+      {
+       "x": -409.7,
+       "z": 410.3,
+       "che": "Sbocco della Cloaca Massima: sepolto di 682 cm",
+       "quanto": 582,
+       "dove": "Sbocco della Cloaca Massima",
+       "monumento": "cloaca",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2663,
+       "z": -1189,
+       "che": "Monastero dei Santi Giovanni e Paolo: sepolto di 620 cm",
+       "quanto": 520,
+       "dove": "San Pietro (73 m)",
+       "monumento": "monasteripietro",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -27503,15 +27467,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -27519,15 +27474,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -27752,6 +27698,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -28941,6 +28896,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -28953,13 +28915,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -28983,11 +28938,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -29083,6 +29038,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -29095,13 +29057,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -29125,11 +29080,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -30029,16 +29984,16 @@
     }
    },
    "tempi": {
-    "prepara": 1410,
-    "strade": 532,
-    "piani": 120,
-    "acquedotti": 12,
-    "appoggio": 102,
-    "scale": 51,
-    "ingressi": 55,
-    "ingombri": 440,
-    "facce": 144,
-    "gente": 16
+    "prepara": 1674,
+    "strade": 778,
+    "piani": 276,
+    "acquedotti": 14,
+    "appoggio": 146,
+    "scale": 143,
+    "ingressi": 109,
+    "ingombri": 826,
+    "facce": 208,
+    "gente": 62
    },
    "dati": {
     "tappe": 59,
@@ -30052,14 +30007,14 @@
     "monumentiConNome": 201
    },
    "peso": {
-    "disegni": 265,
-    "triangoli": 3122800,
+    "disegni": 276,
+    "triangoli": 3148067,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3591
+   "ms": 5159
   },
   "852": {
    "anno": 852,
@@ -30266,7 +30221,7 @@
        "z": 310,
        "che": "via 39: angolo di 77 gradi",
        "quanto": 43,
-       "dove": "Tempio della Magna Mater (38 m)",
+       "dove": "Tempio della Magna Mater (37 m)",
        "strada": 39
       },
       {
@@ -32675,7 +32630,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 87,
+     "n": 86,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -32752,15 +32707,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -32768,15 +32714,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -32858,6 +32795,24 @@
        "dove": "Tempio di Saturno",
        "monumento": "saturno",
        "tipo": "sepolto"
+      },
+      {
+       "x": -409.7,
+       "z": 410.3,
+       "che": "Sbocco della Cloaca Massima: sepolto di 682 cm",
+       "quanto": 582,
+       "dove": "Sbocco della Cloaca Massima",
+       "monumento": "cloaca",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2663,
+       "z": -1189,
+       "che": "Monastero dei Santi Giovanni e Paolo: sepolto di 620 cm",
+       "quanto": 520,
+       "dove": "San Pietro (73 m)",
+       "monumento": "monasteripietro",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -32934,15 +32889,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 187.6,
-       "z": 621.7,
-       "che": "Palazzi del Palatino: sospeso di 1187 cm",
-       "quanto": 1187,
-       "dove": "Domus Augustana e stadio palatino (35 m)",
-       "monumento": "palatino",
-       "tipo": "sospeso"
-      },
-      {
        "x": -211.5,
        "z": -121.5,
        "che": "Tempio di Giunone Moneta: sepolto di 1208 cm",
@@ -32950,15 +32896,6 @@
        "dove": "Tempio di Giunone Moneta",
        "monumento": "iunomoneta",
        "tipo": "sepolto"
-      },
-      {
-       "x": 5.9,
-       "z": 408.2,
-       "che": "Tempio di Apollo Palatino (come: palatino): sospeso di 1050 cm",
-       "quanto": 1050,
-       "dove": "Tempio di Apollo Palatino",
-       "monumento": "apollopalatino",
-       "tipo": "sospeso"
       },
       {
        "x": -310.2,
@@ -33201,6 +33138,15 @@
        "quanto": 292,
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
+       "tipo": "sepolto"
+      },
+      {
+       "x": 275.9,
+       "z": 462.5,
+       "che": "Palazzi del Palatino: sepolto di 376 cm",
+       "quanto": 276,
+       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "monumento": "palatino",
        "tipo": "sepolto"
       },
       {
@@ -34453,6 +34399,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -34465,13 +34418,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -34495,11 +34441,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       }
      ],
      "tuttiCasi": [
@@ -34595,6 +34541,13 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
+       "x": 55.1,
+       "z": 245.3,
+       "che": "Domus Tiberiana (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Domus Tiberiana"
+      },
+      {
        "x": 1044.7,
        "z": -23.7,
        "che": "Terme di Traiano (dentro di sé): 3 punti",
@@ -34607,13 +34560,6 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 57.2,
-       "z": 247.1,
-       "che": "Domus Tiberiana (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Domus Tiberiana"
       },
       {
        "x": -1540.6,
@@ -34637,11 +34583,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 270.3,
+       "x": 87.6,
        "z": 525.9,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (33 m)"
+       "dove": "Palazzi del Palatino"
       },
       {
        "x": 254.9,
@@ -35885,16 +35831,16 @@
     }
    },
    "tempi": {
-    "prepara": 1145,
-    "strade": 450,
-    "piani": 144,
-    "acquedotti": 10,
-    "appoggio": 105,
-    "scale": 44,
-    "ingressi": 49,
-    "ingombri": 407,
-    "facce": 141,
-    "gente": 15
+    "prepara": 1290,
+    "strade": 554,
+    "piani": 171,
+    "acquedotti": 14,
+    "appoggio": 114,
+    "scale": 59,
+    "ingressi": 75,
+    "ingombri": 556,
+    "facce": 174,
+    "gente": 26
    },
    "dati": {
     "tappe": 59,
@@ -35908,19 +35854,19 @@
     "monumentiConNome": 201
    },
    "peso": {
-    "disegni": 249,
-    "triangoli": 3135710,
+    "disegni": 254,
+    "triangoli": 3181757,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3372
+   "ms": 3949
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12121,
+  "ms": 18583,
   "errori": 0,
   "testi": []
  },

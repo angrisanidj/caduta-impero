@@ -1426,6 +1426,39 @@ function muroForato(B,w,h,p,fornici,col,y){
   B.quad([-W2,y,P2],[-W2,y,-P2],[-W2,y+h,-P2],[-W2,y+h,P2],c).quad([W2,y,-P2],[W2,y,P2],[W2,y+h,P2],[W2,y+h,-P2],c).quad([-W2,y+h,P2],[W2,y+h,P2],[W2,y+h,-P2],[-W2,y+h,-P2],c);
   return B;
 }
+/* Il tempio di Apollo Palatino (giro «Palatino», 6 dicembre 2026). Platner e Ashby, Apollo Palatinus (letta il 6 dicembre 2026): tempio di marmo lunense, «perhaps surrounded» dal
+   portico di colonne di giallo antico con le statue delle Danaidi; «burned down on 18th March, 363». Prima del 363 il tempio di sempre e, sul lato verso la Magna Mater, dove il
+   piano del palazzo finisce, una terrazza col portico di otto colonne gialle (solo un lato: sugli altri il palazzo è a pochi metri; posto, numero e misure: schema).
+   Dal 363 (rov) la cella non è più intera: restano il podio con la scala, i monconi dei muri della cella a varie altezze, tre colonne del pronao e due del portico, i rocchi
+   caduti (quante e quali: nessuna fonte lo dice, schema detto in scheda). Si scambia la geometria nel 363 (più sotto, dopo i fianchi del Palatino). */
+var GIALLO=RM.col(0xd6b46a);
+/* Le sale grandi del palazzo nell'800 (giro «Palatino», 6 dicembre 2026; la consegna: «Tetti: nell'800, cinquant'anni dopo l'abbandono, non tutti interi né tutti caduti: scegli e
+   dillo in scheda»). Nessuna fonte letta dice quando caddero i tetti. Scelta del modello: dal 790, quarant'anni dopo il 750, cedono per primi i tetti a grande luce (le travi più
+   lunghe): Aula Regia, basilica e triclinio della Domus Flavia, le due cupole delle sale ottagonali della Domus Augustana; le sale restano coi quattro muri, scoperte. I tetti delle
+   stanze piccole restano (li consuma il degrado). Detto nelle schede. SALE_GIU è vero solo mentre si costruisce la geometria dal 790 (più sotto). */
+var SALE_GIU=false;
+function sala(B,w,h,d,x,z,fw,fh,fd,ry){ if(!SALE_GIU){ B.scatola(w,h,d,x,0,z,P.intonaco).falde(fw,fh,fd,x,h,z,P.coppi,ry,P.intonaco); return; }
+  var t=.12; B.scatola(w,h,t,x,0,z-d/2+t/2,P.intonaco).scatola(w,h,t,x,0,z+d/2-t/2,P.intonaco).scatola(t,h,d-2*t,x-w/2+t/2,0,z,P.intonaco).scatola(t,h,d-2*t,x+w/2-t/2,0,z,P.intonaco)
+    .scatola(w-2*t,.05,d-2*t,x,0,z,P.marmo); }      // scoperta: quattro muri e il pavimento (5 cm sopra il piano del colle: non alla stessa quota)
+function apolloPalatino(B,rov){ B.dentro(0,1.1,0,0,function(B){
+  var w=2.4, d=3.6, h=1.8, r=.088;
+  B.scatola(.69,1.05,4.6,-1.805,-1.1,.5,P.tufo);                                                                    // la terrazza del portico, 5 cm sotto il piano del palazzo
+  if(!rov){ B.tempio(w,d,h,0,0,0,{fronte:6});
+    B.colonne(-1.95,-1.6,-1.95,2.6,8,.85,.045,-.05,GIALLO);
+    B.scatola(.12,.08,4.35,-1.95,.8,.5,P.marmo).scatola(.08,.93,4.4,-2.11,-.05,.5,P.intonaco).scatola(.36,.035,4.45,-2.0,.88,.5,P.coppi);      // architrave, muro di fondo, tetto
+    return; }
+  B.scatola(w+.5,.5,d+.5,0,0,0,P.travertino); B.gradinata(w*.37,.5,d/2+.25,d/2+.97,P.travertino);
+  B.scatola(.12,.45,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,.45,.75,w*.37+.06,0,d/2+.25+.37,P.travertino);
+  var cw=w*.74, cd=d*.66, cz=-d*.13, t=.14, i, k;                                                                    // i monconi della cella: ogni lato in quattro tratti, alti da 1 a 9 m
+  var LT=[[-cw/2,cz-cd/2,cw/2,cz-cd/2],[cw/2,cz-cd/2,cw/2,cz+cd/2],[-cw/2,cz+cd/2,-cw/2,cz-cd/2]], AL=[.9,.35,.6,.1, .25,.7,.45,.15, .5,.2,.8,.3];
+  LT.forEach(function(L,j){ for(k=0;k<4;k++){ var a=k/4, b=(k+1)/4, x=L[0]+(L[2]-L[0])*(a+b)/2, z=L[1]+(L[3]-L[1])*(a+b)/2, lx=Math.abs(L[2]-L[0])/4, lz=Math.abs(L[3]-L[1])/4;
+      B.scatola(Math.max(t,lx),.5+h*AL[j*4+k]*.55,Math.max(t,lz),x,.5,z,P.marmo); } });
+  [[-cw/2+.2,.18],[cw/2-.2,.3]].forEach(function(q){ B.scatola(.4,.5+h*q[1],t,q[0],.5,cz+cd/2,P.marmo); });          // la fronte della cella, ai lati della porta crollata
+  [1,4].forEach(function(i){ var x=-w/2+r+(w-2*r)*i/5; B.cilindro(r,h*.92,x,.5,d/2-r,P.marmo,r*.86,12); });           // due colonne del pronao in piedi, senza capitello
+  B.cilindro(r,h*.55,-w/2+r+(w-2*r)*2/5,.5,d/2-r*5,P.marmo,r*.9,12);                                                  // una della seconda fila, spezzata
+  [[-.6,1.2,.4],[.3,.9,-.6],[.8,1.5,1.1],[-.2,-1.2,.2]].forEach(function(q){ B.geo(new THREE.CylinderGeometry(r*.92,r*.92,.42,8).rotateZ(Math.PI/2).rotateY(q[2]).translate(q[0],.5+r*.92,q[1]),P.marmo); });      // rocchi caduti sul podio
+  [-1.6,1.0].forEach(function(z){ B.cilindro(.045,.6,-1.95,-.05,z,GIALLO,.04,8); });                                // del portico, due colonne senza trabeazione
+  B.scatola(.08,.3,4.4,-2.11,-.05,.5,P.intonaco); }); }
 /* una campata d'arcata lungo un muro curvo, fra due punti del profilo: i due piedritti, l'arco, l'intradosso profondo t verso l'interno */
 function campata(B,P0,P1,y0,y1,aw,ah,t,col,perp,nn,piatto){                 // perp (27 novembre 2026): l'intradosso va perpendicolare al muro, non verso il centro (lati diritti dello stadio)      // nn (4 dicembre 2026): i tratti dell'arco, 6 se manca (il Circo Massimo, lungo 1,2 km di facciata, ne usa meno)      // piatto (4 dicembre 2026): senza spalle né intradosso, solo la fronte (il Circo Massimo sui telefoni)
   var dx=P1[0]-P0[0], dz=P1[1]-P0[1], L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, mx=(P0[0]+P1[0])/2, mz=(P0[1]+P1[1])/2, m=Math.hypot(mx,mz)||1, nx=mx/m, nz=mz/m, a=aw/2, hs=ah-a, N=nn||6, k, sl=L/2-a;
@@ -2183,7 +2216,10 @@ var M=[
     B.gradinata(4.5*.37,.5,2.9,3.65,P.travertino);      // giro A (5 dicembre 2026): la scala scende fino a terra (prima partiva dal basamento di tufo e finiva 1,5 m sopra il suolo)      // podio alto in tutto 5 m: «Its height was apparently from 4 to 5 metres» (Platner e Ashby, Aedes Iovis Capitolini)
  }},
  {id:'palatino', nome:'Palazzi del Palatino', x:13,z:47, ry:-.62, altoFisso:5.4, raggioFisso:14.25, zone:[[-7,-1,13],[7,-1,13],[0,6,12]], fa:function(B){
-    arcato(B,27,1.5,18,0,-.4,0,P.mattone,2,22);                                                // sostruzioni
+    B.scatola(27,1.5,18,0,-.4,0,P.mattone);                                                    // sostruzioni
+    /* giro «Palatino» (6 dicembre 2026; la rassegna: «sostruzioni a file di archi regolari e lisci», «buchi quadri neri»): prima due file di 22 vani larghi e bassi, che sembravano
+       buchi quadri; ora archi stretti e alti, uno ogni due campate in basso e finestre ad arco più piccole sopra, sui due lati lunghi (misure: schema) */
+    [[13.5,-9.01,-13.5,-9.01],[-13.5,9.01,13.5,9.01]].forEach(function(q){ B.aperture(q[0],q[1],q[2],q[3],18,-.33,.68,.38,RM.piccolo).aperture(q[0],q[1],q[2],q[3],26,.45,.36,.2,RM.piccolo); });      // sui telefoni vani quadri (limite di peso)
     /* Domus Flavia, Domus Augustana con lo stadio e tempio di Apollo sono monumenti a sé dal 27 novembre 2026 (id 'domusflavia', 'domusaugustana', 'apollopalatino', qui sotto):
        stesso disegno, stesso posto, stessa quota; il gruppo tiene le sostruzioni e le sue misure (altoFisso, raggioFisso) */
     /* il Settizodio è un monumento a sé dal 26 novembre 2026 (id 'settizodio', qui sotto), spostato all'angolo sud-est del colle */
@@ -2214,8 +2250,9 @@ var M=[
       [-3.6,-2.56,1.66,2.6].forEach(function(x){ B.scatola(.24,1.0,1.2,x,.06,-7.76,P.mattone); });
       B.scatola(8.2,1.08,1.33,-.71,-1.1,-7.76,P.mattone).aperture(3.38,-8.425,-4.8,-8.425,12,-.9,.5);      // sotto il portico, fino al terreno del modello, le sostruzioni come quelle del colle (qui il piano del palazzo sta 10 m sopra il terreno: è il colle del modello, non il vero)
       /* le tre sale di Stato verso nord-est: la basilica all'angolo nord, l'Aula Regia (quasi quadrata, «a span of about 100 feet»: 30 m dentro i muri), il larario, molto più piccolo */
-      B.scatola(2.18,2.4,3.94,-3.71,0,-5.06,P.intonaco).falde(4.06,.6,2.3,-3.71,2.4,-5.06,P.coppi,PI/2,P.intonaco);                  // basilica
-      B.scatola(4.13,3.4,5.03,-.44,0,-4.52,P.intonaco).falde(5.15,.8,4.25,-.44,3.4,-4.52,P.coppi,PI/2,P.intonaco);                     // Aula Regia
+      sala(B,2.18,2.4,3.94,-3.71,-5.06,4.06,.6,2.3,PI/2);                                                                          // basilica (sala(): dal 790 scoperta, più sopra)
+      sala(B,4.13,3.4,5.03,-.44,-4.52,5.15,.8,4.25,PI/2);                                                                          // Aula Regia
+      if(!SALE_GIU) [-1,1].forEach(function(s){ B.aperture(-.44+s*2.075,s<0?-6.6:-2.4,-.44+s*2.075,s<0?-2.4:-6.6,3,2.05,.95,.45); });      // giro «Palatino»: tre finestroni ad arco per lato in alto nell'Aula Regia (numero e misura: schema)
       B.scatola(1.69,2.4,2.61,2.54,0,-5.73,P.intonaco).falde(2.73,.5,1.81,2.54,2.4,-5.73,P.coppi,PI/2,P.intonaco);                     // larario
       B.scatola(1.69,1.6,2.24,2.54,0,-3.3,P.intonaco).falde(2.36,.35,1.81,2.54,1.6,-3.3,P.coppi,PI/2,P.intonaco);                      // le stanze dietro il larario, con la scala
       B.vano(-.44,0,-7.12,-1,0,.75,1.7).vano(-3.71,0,-7.12,-1,0,.5,1.3).vano(2.54,0,-7.12,-1,0,.45,1.2);                               // le porte dal portico
@@ -2250,7 +2287,7 @@ var M=[
         B.cilindro(.45,.08,ym,.06,zc+s*.2,P.marmo,null,12); });                                                                    // la vasca davanti all'esedra
       B.aperture(-4.56,-2.0,-4.56,4.3,8,.3,.5,.3).aperture(4.56,3.7,4.56,-2.0,7,.3,.5,.3);                                            // porte e finestre sui fianchi
       /* a sud-ovest il triclinio, la grande sala dei banchetti, con l'abside in fondo e ai fianchi due cortili a portico con il ninfeo ovale (le finestre verso la sala murate) */
-      B.scatola(3.39,2.6,3.51,-.44,0,6.31,P.intonaco).falde(3.63,.7,3.51,-.44,2.6,6.31,P.coppi,PI/2,P.intonaco);
+      sala(B,3.39,2.6,3.51,-.44,6.31,3.63,.7,3.51,PI/2);                                                                           // il triclinio (dal 790 scoperto)
       B.cilindro(.62,2.0,-.44,0,8.0,P.intonaco,null,12);                                                                             // l'abside, dietro il triclinio
       [[-3.16,-4.19,-2.13,-2.74],[2.45,1.26,3.63,1.99]].forEach(function(q){ var cx=q[0], x0=q[1], x1=q[2], nx=q[3];
         B.scatola(x1-x0,.06,3.82,cx,0,6.46,P.marmo);                                                                                   // il cortile
@@ -2279,7 +2316,7 @@ var M=[
       function mezzoDisco(cx,y,cz,r,verso,col){ for(var k=0;k<8;k++){ var a0=PI*k/8, a1=PI*(k+1)/8; B.tri([cx,y,cz],[cx+r*Math.cos(a1),y,cz+verso*r*Math.sin(a1)],[cx+r*Math.cos(a0),y,cz+verso*r*Math.sin(a0)],col); } }      // verso: +1 la pancia verso +z, -1 verso -z
       /* Domus Augustana: ali di stanze attorno al cortile col colonnato */
       B.scatola(9,2.2,3.6,2.6,0,-5.45,P.mattone);                                                 // il lato nord-est, con le tre sale
-      [.9,4.3].forEach(function(x){ B.cilindro(.62,.35,x,2.2,-4.6,P.mattone,null,8).cupola(.62,x,2.55,-4.6,P.intonaco,.7); });      // le due sale ottagonali con la cupola
+      [.9,4.3].forEach(function(x){ B.cilindro(.62,.35,x,2.2,-4.6,P.mattone,null,8); if(!SALE_GIU) B.cupola(.62,x,2.55,-4.6,P.intonaco,.7); });      // le due sale ottagonali con la cupola (dal 790 la cupola è caduta: SALE_GIU, più sopra)
       B.scatola(9,2.2,2.6,2.6,0,4.95,P.mattone).falde(9,.45,2.6,2.6,2.2,4.95,P.coppi,0,P.intonaco);        // il lato verso il Circo
       B.vano(2.6,0,6.27,1,0,1.0,1.7);                                                             // il grande arco dalla terrazza curva al cortile
       [-1.15,6.35].forEach(function(x){ B.scatola(1.5,2.2,7.3,x,0,0,P.mattone).falde(7.3,.4,1.5,x,2.2,0,P.coppi,PI/2,P.intonaco); });      // le ali
@@ -2302,14 +2339,26 @@ var M=[
       /* la parte di Settimio Severo: piattaforma ad arcate a sud-est, alla quota del palazzo, e sopra le terme */
       var sx0=13.8, sx1=21.2, sz0=-2, sz1=12, sz2=14.6, sy=-7.1, sm=-3.4;      // il corpo alto fino a sz1; davanti, verso il Circo, un ordine più basso (fino a sz2, quota sm): due gradoni
       B.scatola(sx1-sx0,-sy,sz1-sz0,(sx0+sx1)/2,sy,(sz0+sz1)/2,P.mattone).scatola(sx1-sx0,sm-sy,sz2-sz1,(sx0+sx1)/2,sy,(sz1+sz2)/2,P.mattone);
-      for(var l=0;l<4;l++){ var yy=sy-sy*(l+.14)/4, hh=-sy/4*.6; if(yy>sm) B.aperture(sx0,sz1+.05,sx1,sz1+.05,7,yy,hh); else B.aperture(sx0,sz2+.05,sx1,sz2+.05,7,yy,hh); B.aperture(sx1+.05,yy>sm?sz1:sz2,sx1+.05,sz0,yy>sm?14:17,yy,hh); }
+      for(var l=0;l<4;l++){ var yy=sy-sy*(l+.14)/4, hh=-sy/4*.6; B.aperture(sx1+.05,yy>sm?sz1:sz2,sx1+.05,sz0,yy>sm?14:17,yy,hh); }      // il fianco verso il Celio: le file di vani di prima
+      /* giro «Palatino» (6 dicembre 2026; la rassegna: «verso il Circo una parete enorme di archi tutti uguali su sei ordini»). Le fotografie delle arcate di Severo dal Circo
+         Massimo (Commons: Golik, Lil Herodotus, asw909) mostrano archi alti in basso, archi più piccoli sopra, piloni che sporgono. Qui, davanti ai due gradoni verso il Circo,
+         muri di mattone con archi veri (muroForato), ordini di altezza diversa (in cima archi più piccoli), cornici di travertino e piloni ogni due archi; dietro ogni arco la stanza
+         in ombra. Numero e misura di archi, ordini e piloni: schema. */
+      function fronteSevero(x0,x1,z,yA,yB,pesi,n){ var w=x1-x0, xm=(x0+x1)/2, sp=0, y=yA, k; pesi.forEach(function(p){ sp+=p; });
+        pesi.forEach(function(p,l){ var h=(yB-yA)*p/sp, cima=l===pesi.length-1&&pesi.length>2, aw=w/n*(cima?.4:.62), ah=h*(cima?.55:.78), fr=[], i;
+          for(i=0;i<n;i++){ var u=-w/2+w/n*(i+.5); fr.push([u,aw,ah]); B.vano(xm+u,y+.03,z+.02,1,0,aw*.8,ah-.08); }
+          (function(y,h,l){ B.dentro(xm,y,z+.2,0,function(B){ if(!RM.piccolo) muroForato(B,w,h,.3,fr,P.mattone,0); if(l<pesi.length-1) B.scatola(w+.08,.06,.4,0,h-.03,.05,P.travertino); }); })(y,h,l);      // sui telefoni solo i vani dipinti sul corpo, senza il muro ad archi davanti (limite di peso)
+          y+=h; });
+        for(k=0;k<=n;k+=2){ var xx=x0+w/n*k; B.scatola(.24,yB-yA-.05,.16,Math.min(x1-.12,Math.max(x0+.12,xx)),yA,z+.43,P.mattone); } }      // i piloni, ogni due archi
+      fronteSevero(sx0,sx1,sz2,sy,sm,[1.3,1],6);                                                   // il gradone basso, verso il Circo
+      fronteSevero(sx0,sx1,sz1,sm,0,[1.25,1,.75],7);                                               // il corpo alto, dietro
       B.scatola(3.2,1.4,3.6,16.6,0,2.4,P.mattone).falde(3.2,.45,3.6,16.6,1.4,2.4,P.coppi,0,P.intonaco);      // le terme: corpi di forma schematica
       B.cilindro(.9,1.6,15.6,0,8.2,P.mattone,null,16).cupola(.9,15.6,1.6,8.2,P.intonaco,.6);
       B.scatola(2.2,1.2,2.6,18.2,0,10.6,P.mattone).falde(2.2,.4,2.6,18.2,1.2,10.6,P.coppi,PI/2,P.intonaco);
     });
  }},
  {id:'apollopalatino', nome:'Tempio di Apollo Palatino', etichetta:'Apollo Palatino', x:3.08,z:40.53, ry:-.838, come:'palatino', zone:[], fa:function(B){      // Platner e Ashby, Apollo Palatinus: «burned down on 18th March, 363 (Amm. XXIII.3.3)»; resta il podio con la scalinata. 4 dicembre 2026, verifica dei templi: asse girato di 12,5 gradi su quello del podio su OpenStreetMap (way 132881964, fronte a sud-ovest come in Platner, «facing south-west»); il posto vero sta 25 m più a est-nord-est, dove nel modello c'era il peristilio della Domus Flavia, che a sua volta stava circa 24 m troppo a ovest; giro 2 (4 dicembre 2026): Flavia rimessa sui resti e tempio 29 m più a nord-nord-est, sul podio di OpenStreetMap (il centro del disegno, scalinata compresa, ne sta a circa 5 m)
-    B.dentro(0,1.1,0,0,function(B){ B.tempio(2.4,3.6,1.8,0,0,0,{fronte:6}); });
+    apolloPalatino(B,false);
  }},
  /* Settizodio (203): facciata scenografica a tre ordini di colonne libere, con tre grandi nicchie, verso chi arriva dalla via Appia. Demolito nel 1588-89; forma dai disegni del Cinquecento.
     Fino al 26 novembre 2026 stava in fondo al gruppo 'palatino', sul pianoro, circa 200 m a nord-ovest del suo posto. Ora sta al punto di Wikidata (Q1234446: 41.8856 N, 12.4887 E, con RM.ll
@@ -2336,6 +2385,15 @@ var M=[
     del modello. La porta Romanula non è disegnata (la fonte dice solo «probably»). */
  {id:'magnamater', nome:'Tempio della Magna Mater', etichetta:'Magna Mater', x:-2.67,z:33.43, ey:3.6, ry:-.4, come:'palatino', zone:[[0,.3,[1.3,2.4],.3],[-1.93,3.6,[1.3,.45],.2],[-4.2,1.85,[.55,2.1],.2]], fa:function(B){      // poggia sul piano del palazzo (come); la zona tiene lontane le case, senza toccare il terreno (PENDIO, più sotto)
     B.scatola(2.24,1.9,4.56,0,-1.905,.575,P.tufo);                                                                                // la sostruzione sotto podio e scalinata, fino al terreno del modello
+    /* giro «Palatino» (6 dicembre 2026; la rassegna: «un piedistallo su una duna», riserva 566): la sostruzione non più cieca. Platner e Ashby (Aedes Matris Deum): il podio è
+       di blocchi irregolari di tufo e peperino «faced on the outside with stucco»; le fotografie del podio (Commons) mostrano muri di blocchi con riseghe. Qui contrafforti sui
+       due fianchi lunghi e sul retro, una risega a metà altezza e la cornice di travertino in cima; quanti, quanto sporgenti, a che quota: schema */
+    function sotto(lx,lz){ var c4=Math.cos(-.4), s4=Math.sin(-.4); return RM.hSuolo(-2.67+lx*c4+lz*s4,33.43-lx*s4+lz*c4)-7.1; }      // il suolo disegnato, nel riferimento del tempio: un contrafforte solo dove il muro esce dal terreno
+    [-1,1].forEach(function(q){ for(var k=0;k<5;k++){ var zk=-1.4+k*1.0; if(sotto(q*1.27,zk)<-.6) B.scatola(.16,1.86,.26,q*1.19,-1.905,zk,P.tufo); }
+      if(Math.max(sotto(q*1.2,-1.6),sotto(q*1.2,.575),sotto(q*1.2,2.75))<-1.05) B.scatola(.06,.06,4.56,q*1.15,-.95,.575,P.travertino); });
+    [-.7,0,.7].forEach(function(x){ if(sotto(x,-1.9)<-.6) B.scatola(.26,1.86,.16,x,-1.905,-1.77,P.tufo); });
+    [-1,1].forEach(function(q){ if(Math.max(sotto(q*1.16,-1.6),sotto(q*1.16,.575),sotto(q*1.16,2.75))<-.3) B.scatola(.12,.07,4.68,q*1.12,-.21,.575,P.travertino); });      // la cornice 14 cm sotto il piano (le due facce di sopra non alla stessa quota), solo sui lati che escono dal terreno
+    if(Math.max(sotto(-1,-1.76),sotto(0,-1.76),sotto(1,-1.76))<-.3) B.scatola(2.36,.07,.12,0,-.21,-1.705,P.travertino);
     B.tempio(1.71,3.32,1.3,0,0,0,{fronte:6,podio:.5,senzaScala:true});
     B.gradinata(1.1,.5,1.91,2.79,P.travertino);                                                                                 // la scalinata larga quanto la fronte (giro A: prima quattro gradoni alti fino a 1,2 m sopra la scala comune dei templi)
     /* Giro A (5 dicembre 2026). Prima le Scalae Caci erano 26 blocchi di travertino alti 6,5 m messi a gradoni su quote del terreno misurate una volta (alzate fino a 3,2 m,
@@ -2345,7 +2403,7 @@ var M=[
        «small piece of road pavement» di Platner allungato fino al tempio: forma e misure sono schema, detto nella scheda. */
     var cT=Math.cos(-.4), sT=Math.sin(-.4), PZ=-.02;                                                                           // PZ: il piano del piazzale (2 m sotto il piano del palazzo)
     function hT(lx,lz){ return RM.hSuolo(-2.67+lx*cT+lz*sT,33.43-lx*sT+lz*cT)-7.1; }                                           // il suolo disegnato nel riferimento del tempio
-    [[-1.2,1.15,2.855,3.2],[-.47,1.15,3.2,3.75]].forEach(function(q){ var bt=1e9, a, b;
+    [[-1.2,1.15,2.855,3.2],[-.47,1.15,3.2,3.75],[-.47,1.1,3.75,4.45]].forEach(function(q){ var bt=1e9, a, b;      // giro «Palatino»: il piazzale più lungo, 16 x 16 m davanti alla scalinata (verso est il terreno sale sopra il piano) (Platner e Ashby, Aedes Matris Deum: i ludi Megalenses «celebrated in front of the temple»; misure schema)
       for(a=0;a<=4;a++) for(b=0;b<=4;b++) bt=Math.min(bt,hT(q[0]+(q[1]-q[0])*a/4,q[2]+(q[3]-q[2])*b/4));
       bt-=.05; if(bt<PZ-.01) B.scatola(q[1]-q[0],PZ-.01-bt,q[3]-q[2],(q[0]+q[1])/2,bt,(q[2]+q[3])/2,P.tufo);               // il riempimento, fino a terra
       B.scatola(q[1]-q[0],.01,q[3]-q[2],(q[0]+q[1])/2,PZ-.01,(q[2]+q[3])/2,P.selce); });                                        // il lastricato
@@ -2386,10 +2444,14 @@ var M=[
     function gS(lx,lz){ var wx=5.19+lx*cR+lz*sR, wz=26.744-lx*sR+lz*cR; return (RM.hSuolo?RM.hSuolo(wx,wz):RM.h(wx,wz))-Y0; }      // il terreno disegnato, in coordinate del palazzo
     function arcate(pos,w,ry,top,ord,n,aw,dietro){                                                                            // pos dà il punto locale lungo il lato, dietro disegna la stanza in ombra
       var ya=1e9, j; for(j=0;j<=10;j++){ var q=pos(-w/2+w*j/10); ya=Math.min(ya,gS(q[0],q[1])); } ya-=.25;
-      var h=(top-ya)/ord, ah=h*.72, m=pos(0);
-      for(l=0;l<ord;l++){ var y0=ya+l*h, fr=[];
-        for(i=0;i<n;i++){ var u=-w/2+w/n*(i+.5), q=pos(u); if(gS(q[0],q[1])<y0+ah*.45){ fr.push([u,aw,ah]); dietro(u,y0+.04,aw*.8,ah-.1); } }
-        B.dentro(m[0],y0,m[1],ry,function(B){ muroForato(B,w,h,.35,fr,P.mattone,0); if(l<ord-1) B.scatola(w+.1,.07,.46,0,h,-.095,P.travertino); }); } }      // la cornice sporge verso fuori
+      /* giro «Palatino» (6 dicembre 2026; la rassegna: «quattro ordini di archi uguali, alta e piatta»): gli ordini bassi più alti di quelli in cima (pesi 1,3 / 1,1 / 0,9 / 0,7),
+         e nell'ordine in cima archi più stretti e bassi (le fotografie delle sostruzioni verso il Velabro e via Nova: archi grandi in basso, aperture più piccole sopra). Pesi e
+         misure: schema */
+      var pe=[], sp=0, m=pos(0), y0=ya; for(l=0;l<ord;l++){ pe.push(1.3-.6*l/Math.max(1,ord-1)); sp+=pe[l]; }
+      for(l=0;l<ord;l++){ var h=(top-ya)*pe[l]/sp, cima=ord>2&&l===ord-1, ah=h*(cima?.5:.72), awl=cima?aw*.55:aw, fr=[];
+        for(i=0;i<n;i++){ var u=-w/2+w/n*(i+.5), q=pos(u); if(gS(q[0],q[1])<y0+ah*.45){ fr.push([u,awl,ah]); dietro(u,y0+.04,awl*.8,ah-.1); } }
+        (function(y0,h){ B.dentro(m[0],y0,m[1],ry,function(B){ muroForato(B,w,h,.35,fr,P.mattone,0); if(l<ord-1) B.scatola(w+.1,.07,.46,0,h,-.095,P.travertino); }); })(y0,h);      // la cornice sporge verso fuori
+        y0+=h; } }
     arcate(function(u){ return [2.25+u,-7.695]; },5.5,0,T-.95,3,6,.52,function(u,y,a,h){ B.vano(2.25+u,y,-7.508,-1,0,a,h); });      // lato nord-est, verso il Foro: tre ordini fino al balcone
     arcate(function(u){ return [-5.195,-u]; },15,PI/2,T-.12,4,13,.55,function(u,y,a,h){ B.vano(-5.008,y,-u,0,1,a,h); });           // lato nord-ovest, verso il Velabro: quattro ordini
     /* la rampa di Domiziano e di Adriano, dal Foro presso Santa Maria Antiqua: un corpo davanti al lato nord-est, con le finestre che salgono a zig-zag seguendo le cinque rampe (schema) */
@@ -2416,6 +2478,7 @@ var M=[
     B.scatola(10,.8,.5,0,T-.95,-7.75,P.mattone);                                                                               // il balcone a due ordini sopra il clivo della Vittoria
     B.aperture(5,-8.01,-5,-8.01,18,T-.9,.3).aperture(5,-8.01,-5,-8.01,18,T-.5,.28);
     B.scatola(10.1,.125,15.1,0,T-.12,0,P.travertino);                                                                         // il piano, con la cornice
+    B.scatola(.42,.05,15.1,-5.58,T-.17,0,P.travertino).scatola(.035,.1,15.1,-5.77,T-.12,0,P.mattone);                         // giro «Palatino»: il balcone a un ordine «all round the exterior of the substructions» (Platner e Ashby), qui sul lato verso il Velabro, col parapetto; sporgenza e altezza schema
     [-1,1].forEach(function(q){ B.scatola(1.4,1.5,15,q*4.3,T,0,P.intonaco).falde(15,.42,1.5,q*4.3,T+1.5,0,P.coppi,PI/2,P.intonaco);      // le ali lunghe, a due piani
       B.aperture(q*5.01,q<0?-7.4:7.4,q*5.01,q<0?7.4:-7.4,24,T+.25,.45,.22,true).aperture(q*5.01,q<0?-7.4:7.4,q*5.01,q<0?7.4:-7.4,24,T+.95,.38,.2,true);
       B.scatola(7.2,1.5,1.4,0,T,q*6.8,P.intonaco).falde(7.2,.42,1.5,0,T+1.5,q*6.8,P.coppi,0,P.intonaco);                         // le ali di testa
@@ -4542,6 +4605,156 @@ M.forEach(function(o){
 (function(){ var o=perId.domusflavia; if(!o||!o.g) return; var B=new RM.Costruttore();
   B.dentro(0,1.1,0,0,function(B){ B.scatola(2.7,.03,3.4,-.31,.14,1.21,P.acqua); [-2.74,1.99].forEach(function(x){ var g=new THREE.CylinderGeometry(1,1,.02,20); g.scale(.39,1,.81); g.translate(x,.17,6.36); B.geo(g,P.acqua); }); });      // 5 dicembre 2026: sulla pianta nuova della Flavia; giro 2 ter: i ninfei ovali
   var m=B.maglia(o.mat); m.customDepthMaterial=o.mat.userData.ombra; m.castShadow=false; m.receiveShadow=o.g.receiveShadow; o.g.add(m); o.vasca=m; })();
+/* I fianchi costruiti del Palatino (6 dicembre 2026, giro «Palatino»; l'utente: «mi guardi bene anche il palazzo imperiale sul Palatino e come è andato in rovina?»). Fino a oggi sotto
+   le sostruzioni del gruppo 'palatino' i pendii del colle erano sabbia nuda alta fino a 60 m, verso il Circo, verso il Velabro e verso il Celio. Platner e Ashby, Domus Augustiana
+   (letta il 6 dicembre 2026): il Paedagogium «Halfway down the hill», «Still lower down the hill is a private house», «Below the summit of the hill on the south-east slope are remains
+   of private houses», le sostruzioni di Severo «right to the edge of the circus itself»; Domus Tiberiana: il palazzo sporge sul Velabro e sul Foro con sostruzioni ad arcate.
+   Qui il pendio è coperto da terrazze di sostruzione di mattone, a gradoni, con le arcate sui fronti verso valle, e da case sulle terrazze più basse; più il Paedagogium.
+   Dove stanno, quante, quanto alte, che forma hanno le case: SCHEMA, detto nella scheda e in src/testi/topografia-fonti.md («Palatino: il colle dei palazzi»).
+   Come si fa: una griglia di 15 m nel riferimento del gruppo; una cella diventa terrazza se il suolo vi scende di almeno 4 m e se non tocca un altro monumento (celle di 5 m dove
+   sta più di 1 m sopra il suolo, dalle geometrie già costruite), una via, la scala di Caco, l'acquedotto, le chiese minori e le case vicine (elencate qui: si costruiscono dopo, in
+   js/nuclei.js e js/citta.js). Il fondo di ogni terrazza segue il suolo ai quattro angoli; la cima sta sopra il punto più alto, a gradini di 4,5 m.
+   Due geometrie della stessa maglia, nessun disegno né materiale in più: in uso, e dal 750 (fine del palazzo, Augenti 1999) le case senza tetti e coi muri abbassati. */
+(function(){ var o=perId.palatino; if(!o||!o.g||!RM.hSuolo) return;
+  var X0=o.x, Z0=o.z, c=Math.cos(o.ry), s=Math.sin(o.ry), gy=o.g.position.y, G=1.5, OC={}, HC={}, Va=new THREE.Vector3(), Vb=new THREE.Vector3(), Vc=new THREE.Vector3();
+  function mondo(lx,lz){ return [X0+lx*c+lz*s, Z0-lx*s+lz*c]; }
+  function hh(a,b){ var q=Math.sin(a*127.1+b*311.7)*43758.5453; return q-Math.floor(q); }
+  function hs(x,z){ var k=Math.round(x*2)*100000+Math.round(z*2), v=HC[k]; if(v===undefined) v=HC[k]=RM.hSuolo(Math.round(x*2)/2,Math.round(z*2)/2); return v; }
+  M.forEach(function(m){ if(!m.g||!m.g.geometry) return; m.g.updateMatrixWorld(true); var bb=new THREE.Box3().setFromObject(m.g); if(bb.max.x<-26||bb.min.x>48||bb.max.z<10||bb.min.z>90) return;
+    var P=m.g.geometry.attributes.position, W=m.g.matrixWorld, t, i, j;
+    for(t=0;t<P.count;t+=3){ Va.fromBufferAttribute(P,t).applyMatrix4(W); Vb.fromBufferAttribute(P,t+1).applyMatrix4(W); Vc.fromBufferAttribute(P,t+2).applyMatrix4(W);
+      var L=Math.max(Math.hypot(Va.x-Vb.x,Va.z-Vb.z),Math.hypot(Vb.x-Vc.x,Vb.z-Vc.z),Math.hypot(Vc.x-Va.x,Vc.z-Va.z)), n=Math.max(1,Math.min(90,Math.ceil(L/.4)));
+      for(i=0;i<=n;i++) for(j=0;j<=n-i;j++){ var a=i/n, b=j/n, e=1-a-b, x=Va.x*a+Vb.x*b+Vc.x*e, y=Va.y*a+Vb.y*b+Vc.y*e, z=Va.z*a+Vb.z*b+Vc.z*e;
+        var dy=y-hs(x,z), kk=Math.round(x*2)+','+Math.round(z*2); if(dy>-.3 && !(OC[kk]>=dy)) OC[kk]=dy; } } });      // quanto sale sopra il suolo, al più alto, cella per cella
+  var CASE=[[28.3,27.3,1.68,1.49,5.29],[37.8,41.1,2.05,1.5,.6],[36.1,28.7,2.49,2.43,3.74],[41.3,79.2,1.63,2.65,.5],[43.5,71.6,2.48,2.35,.52],[-24.2,74.6,2.58,2.45,.31],[-22.6,79.9,2.49,2.57,5],
+    [-18.9,72.9,2.17,2.42,1.89],[-17.2,78.3,2.58,2.54,.32],[27.2,70.4,2.22,2.33,.29],[-24.4,27.6,2.56,2.54,.6],[-17.9,36.7,2.06,1.97,5.33],[-11.4,45.8,.91,1.12,.6],[-23.1,19.8,2.54,2.55,3.74],
+    [-19.8,24.4,2.54,2.54,3.78],[-16.6,28.9,2.65,2.03,3.77],[-15.3,21.1,2.48,2.52,3.78]];      // le case vicine (RM.isolati del 6 dicembre 2026: centro, mezze misure, rotazione): se cambiano, il collaudo (ingombri.case) lo dice
+  var CHIESE_V=[[-9.9,47.8],[2.1,17.4],[-4.1,23.3],[-17.7,32],[43.9,77.8]];      // Sant'Anastasia, Santa Maria Antiqua, San Teodoro, San Giorgio al Velabro, San Gregorio (js/nuclei.js)
+  var ACQ=[[45,62],[36.5,60.3],[31.6,59.1],[26.4,54.3],[23.5,51.5]], CACO=[[-7.8,30.95],[-7.55,31.6],[-7.02,35.45],[-4.75,36.37],[-4.45,36.45]];      // gli archi neroniani verso il Palatino (js/mura.js), la scala di Caco (magnamater)
+  function libero(x,z,piano){ var oc=OC[Math.round(x*2)+','+Math.round(z*2)]; if(oc!=null && (piano || oc>.1)) return false;      // sul pianoro niente sopra nessun piano altrui
+    if(RM.distLinea(x,z,ACQ,false)<1.4 || RM.distLinea(x,z,CACO,false)<.42) return false;
+    for(var k=0;k<CHIESE_V.length;k++) if(Math.hypot(x-CHIESE_V[k][0],z-CHIESE_V[k][1])<3.6) return false;
+    for(k=0;k<CASE.length;k++){ var b=CASE[k], dx=x-b[0], dz=z-b[1], ca=Math.cos(b[4]), sa=Math.sin(b[4]); if(Math.abs(dx*ca-dz*sa)<b[2]+.7 && Math.abs(dx*sa+dz*ca)<b[3]+.7) return false; }
+    return true; }
+  /* le celle */
+  var CEL={}, lista=[], i, j, N=24, g2=G/2, PASSO=1.4;
+  for(i=-N;i<=N;i++) for(j=-N;j<=N;j++){ var lx=i*G, lz=j*G, w=mondo(lx,lz); if(Math.hypot(w[0]-14,w[1]-46)>33 || w[1]<19) continue;
+    var hq=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(q){ var p=mondo(lx+q[0]*g2,lz+q[1]*g2); return RM.hSuolo(p[0],p[1]); }), hmax=Math.max.apply(null,hq), hmin=Math.min.apply(null,hq);
+    var piano=hmax-hmin<.4;      // sul pianoro, dove non c'è nulla (l'angolo ovest fra Magna Mater, Tiberiana e Apollo era sabbia): un lastricato, e all'angolo ovest qualche casa
+    if(piano ? hmin<6.5 || w[0]>6 : hmin>6.95) continue;
+    if(w[0]>8 && w[1]<34) continue;      // il fianco nord-est, fra la Domus Flavia e il clivo Palatino, resta com'era: davanti all'area Palatina le fonti lette non dicono nulla
+    for(var a3=0;a3<=4;a3++) for(var b3=0;b3<=4;b3++){ var p3=mondo(lx-g2+G*a3/4,lz-g2+G*b3/4); hmax=Math.max(hmax,RM.hSuolo(p3[0],p3[1])); }      // la cima sopra tutto il suolo della cella, non solo sopra gli angoli
+    var ok=true, a, b2; for(a=0;a<=4&&ok;a++) for(b2=0;b2<=4&&ok;b2++){ var p=mondo(lx-g2+G*a/4,lz-g2+G*b2/4); if(!libero(p[0],p[1],piano)) ok=false; }
+    if(!ok) continue;
+    var dc=RM.distStrade(w[0],w[1]); if(dc<1.05) continue;      // la via più larga è 16 m più i marciapiedi: 9,2 m dall'asse
+    if(dc<G*.75+1.05){ for(a=0;a<=4&&ok;a++) for(b2=0;b2<=4&&ok;b2++){ if(a%4&&b2%4) continue; var p2=mondo(lx-g2+G*a/4,lz-g2+G*b2/4); if(RM.distStrade(p2[0],p2[1])<1.0) ok=false; } if(!ok) continue; }
+    var top=piano?hmax+.06:Math.ceil((hmax+.08)/PASSO)*PASSO; if(!piano&&top>6.95) top=Math.max(7.3,hmax+.05);      // Palatino bis: gradoni di 14 m (prima 10,5): meno fronti, terrazze più larghe; le terrazze vicine si ritrovano alla stessa quota e fanno fronti lunghi
+    var e={i:i,j:j,lx:lx,lz:lz,hq:hq,top:top,hmin:hmin,hmax:hmax,r:hh(i,j),piano:piano,w:w,sm:-1,giu:0}; CEL[i+','+j]=e; lista.push(e); }
+  function vicina(e,di,dj){ return CEL[(e.i+di)+','+(e.j+dj)]; }
+  var PAED=mondo(0,0), dP=1e9, eP=null;      // il Paedagogium: la cella libera più vicina al punto scelto a metà della discesa verso il Circo (palazzo locale circa -7, 11,7)
+  (function(){ var t=[.5,52.5]; lista.forEach(function(e){ var d=Math.hypot(e.w[0]-t[0],e.w[1]-t[1]); if(d<dP){ dP=d; eP=e; } }); })();
+  if(eP&&dP>3) eP=null;
+  /* Palatino bis (6 dicembre 2026, sera; la sessione principale: dall'alto «una scacchiera di cubetti», e sul banco da telefono 2-2,5 ms in più). Dalle celle alle terrazze lunghe:
+     (1) gradoni di 14 m, quindi meno fronti; (2) dove il fronte di una terrazza scende a scala lungo la griglia (due lati vicini verso il basso, gli altri due no) la cella è
+     tagliata in diagonale: il fronte corre obliquo e i gradini di 15 m diventano una linea sola che segue la curva di livello; il mezzo quadrato tolto sta alla quota della
+     terrazza di sotto (o è suolo, se di sotto non c'è terrazza); (3) le terrazze sono gruppi di celle alla stessa quota (TER): ogni terrazza ha un piano di un tono solo
+     (battuto sui fianchi, lastricato sul pianoro), qualcuna un giardino lungo col bordo di travertino, e al più due case lunghe (20-40 m, a due falde) sulle celle intere;
+     (4) dal 750 le terrazze restano in piedi (sono sostruzioni), le case perdono il tetto e hanno muri di altezze diverse, e qua e là un tratto di fronte è caduto (la cima
+     della cella scende di 2-3 m). Sui telefoni (RM.piccolo) i vani solo sui fronti lunghi almeno 45 m e alti almeno 6 m, un ordine; i triangoli dal basso verso l'alto,
+     e i vani prima del muro (la scheda grafica scarta i pixel del muro dietro il vano). Tutto SCHEMA (dove, quante, che forma): nessuna fonte letta descrive i fianchi. */
+  var SD=[[0,-1],[1,0],[0,1],[-1,0]], VC=[[-1,-1],[1,-1],[1,1],[-1,1]];      // i lati (z0, x1, z1, x0) e gli angoli (V0..V3); l'angolo k sta fra i lati (k+3)%4 e k
+  function pari(a,b){ return a.piano===b.piano && Math.abs(a.top-b.top)<(a.piano?.2:.01); }
+  function esposto(e,s){ var n=vicina(e,SD[s][0],SD[s][1]); return !n || n.top<e.top-.01; }
+  lista.forEach(function(e){ if(e.piano||e===eP) return; var ex=[0,1,2,3].map(function(s){ return esposto(e,s); }), n=ex.filter(Boolean).length, k, s1, n1, n2, fill=null;
+    if(n!==2) return; for(k=0;k<4;k++) if(ex[(k+3)%4]&&ex[k]) break; if(k>3) return; s1=(k+3)%4;
+    n1=vicina(e,SD[s1][0],SD[s1][1]); n2=vicina(e,SD[k][0],SD[k][1]);
+    if(n1&&n2){ if(n1.piano||n2.piano||Math.abs(n1.top-n2.top)>.01) return; fill=n1.top; } else if(n1||n2) return;
+    if(fill!=null){ var c=VC[k], pr=[[c[0],c[1]],[c[0],0],[0,c[1]],[c[0]*.5,c[1]*.5]];      // il mezzo quadrato tolto deve stare sopra il suolo
+      for(var t=0;t<pr.length;t++){ var p=mondo(e.lx+pr[t][0]*g2,e.lz+pr[t][1]*g2); if(RM.hSuolo(p[0],p[1])>fill-.02) return; } n1.sotto=n2.sotto=true; }
+    e.sm=k; e.fill=fill; });
+  /* le terrazze: gruppi di celle vicine alla stessa quota */
+  var TER=[]; lista.forEach(function(e){ if(e.ter) return; var t={celle:[],piano:e.piano,top:e.top,id:TER.length}; TER.push(t); e.ter=t; var pila=[e];
+    while(pila.length){ var f=pila.pop(); t.celle.push(f); for(var s=0;s<4;s++){ var n=vicina(f,SD[s][0],SD[s][1]); if(n&&!n.ter&&pari(n,e)){ n.ter=t; pila.push(n); } } } });
+  var CASE_T=[];
+  TER.forEach(function(t){ var C=t.celle, r=hh(t.id+.31,C.length+.77), mI=1e9, MI=-1e9, mJ=1e9, MJ=-1e9;
+    C.forEach(function(e){ mI=Math.min(mI,e.i); MI=Math.max(MI,e.i); mJ=Math.min(mJ,e.j); MJ=Math.max(MJ,e.j); });
+    var ai=MI-mI>=MJ-mJ; t.giardino=!t.piano && C.length>=5 && r<.3;      // pochi giardini (uno su tre fra le terrazze grandi)
+    var dove=function(e){ return t.piano ? e.w[0]<4 : (e.w[1]>50 || e.w[0]>27 || e.w[0]<-4); };      // le case sulle terrazze più basse (Platner: «Still lower down the hill is a private house»), e all'angolo ovest del pianoro
+    var nH=C.length>=12?2:(C.length>=3&&r>.25?1:0); if(!nH) return;
+    var file={}; C.forEach(function(e){ if(e.sm>=0||e===eP||!dove(e)) return; var k=ai?e.j:e.i; (file[k]=file[k]||[]).push(e); });
+    var corse=[]; Object.keys(file).forEach(function(k){ var L=file[k].sort(function(a,b){ return ai?a.i-b.i:a.j-b.j; }), cur=[L[0]];
+      for(var m=1;m<=L.length;m++){ var e=L[m]; if(e && (ai?e.i:e.j)===(ai?cur[cur.length-1].i:cur[cur.length-1].j)+1) cur.push(e); else { if(cur.length>=2) corse.push({k:+k,c:cur}); cur=[e]; } } });
+    corse.sort(function(a,b){ return b.c.length-a.c.length || hh(a.k,t.id)-hh(b.k,t.id); });
+    var usate=[]; for(var u=0;u<corse.length&&usate.length<nH;u++){ var co=corse[u]; if(usate.some(function(x){ return Math.abs(x-co.k)<2; })) continue; usate.push(co.k);
+      var rr=hh(co.k+.5,t.id+.25), n=Math.min(co.c.length,rr>.5?3:2), o0=Math.floor((co.c.length-n)*hh(t.id,co.k+.9)), cc=co.c.slice(o0,o0+n);
+      if(t.piano && Math.max.apply(null,cc.map(function(e){ return e.top; }))-Math.min.apply(null,cc.map(function(e){ return e.top; }))>.06){ usate.pop(); continue; }      // sul pianoro la cima segue il suolo: la casa solo dove è piana
+      cc.forEach(function(e){ e.casa=true; });
+      var cx=0, cz=0; cc.forEach(function(e){ cx+=e.lx/n; cz+=e.lz/n; });
+      CASE_T.push({x:cx,z:cz,L:n*G*.86,D:G*.5,ry:ai?0:Math.PI/2,off:(rr-.5)*G*.3,h:rr>.7?.95:.62,top:cc[0].top,r:rr}); } });
+  /* dal 750: qua e là un tratto di fronte caduto (la cima della cella scende), mai accanto a un taglio diagonale né sotto una casa */
+  lista.forEach(function(e){ if(e.piano||e===eP||e.sm>=0||e.casa||e.sotto||hh(e.i+.3,e.j+.7)>.16) return; if(![0,1,2,3].some(function(s){ return esposto(e,s); })) return;
+    var g=Math.min(.3,e.top-e.hmax-.05); if(g>=.1) e.giu=g; });
+  function cima(e,rov){ return e.top-(rov?e.giu:0); }
+  function corsa(e,s,rov){ var tg=s%2?[0,1]:[1,0], n=1;      // quante celle di fila hanno lo stesso fronte, alla stessa quota
+    [1,-1].forEach(function(v){ var f=e; for(var m=0;m<6;m++){ f=vicina(f,tg[0]*v,tg[1]*v); if(!f||Math.abs(cima(f,rov)-cima(e,rov))>.01||f.sm>=0||!(function(){ var nb=vicina(f,SD[s][0],SD[s][1]); return !nb||cima(nb,rov)<cima(f,rov)-.01; })()) break; n++; } }); return n; }
+  function corsaD(e){ var c=VC[e.sm], n=1; [1,-1].forEach(function(v){ var f=e; for(var m=0;m<6;m++){ f=vicina(f,c[0]*v,-c[1]*v); if(!f||f.sm!==e.sm||Math.abs(f.top-e.top)>.01) break; n++; } }); return n; }
+  function muro(B,a,b,ya,yb,T,H,lunga){ var file;      // un fronte da a a b (verso fuori a destra), coi vani prima del muro
+    if(RM.piccolo) file=0; else file=Math.min(2,Math.floor(H/.55));      // sui telefoni nessun vano: anche coi soli fronti lunghi (45 m, alti 6 m) l'800 costava ancora 1-1,5 ms sul banco (riserva 733)
+    for(var f=0;f<file;f++){ var yy=T-.08-(f+1)*.55+.1; B.aperture(b[0],b[1],a[0],a[1],2,yy,RM.piccolo?.3:.4,RM.piccolo?.36:.42,RM.piccolo); }      // due archi larghi per ordine; sui telefoni vani quadri, 2 triangoli invece di 8
+    B.quad([b[0],yb,b[1]],[a[0],ya,a[1]],[a[0],T,a[1]],[b[0],T,b[1]],P.mattone); }
+  function piatto(B,pts,T,col){ if(pts.length===4) B.quad([pts[3][0],T,pts[3][1]],[pts[2][0],T,pts[2][1]],[pts[1][0],T,pts[1][1]],[pts[0][0],T,pts[0][1]],col); else B.tri([pts[2][0],T,pts[2][1]],[pts[1][0],T,pts[1][1]],[pts[0][0],T,pts[0][1]],col); }
+  function costruisci(B,rovina){ var nC=0;
+    lista.slice().sort(function(a,b){ return a.top-b.top; }).forEach(function(e){ var lx=e.lx, lz=e.lz, x0=lx-g2, x1=lx+g2, z0=lz-g2, z1=lz+g2, E=cima(e,rovina), T=E-gy, q=e.hq.map(function(h){ return h-.06-gy; });
+      var V=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]], k=e.sm, mat=e.piano?P.travertino:P.tufo;      // il piano: lastricato di travertino sul pianoro, di tufo sui fianchi (P.terra, provata, è di tipo 2: niente patina né verde, e nell'800 restava una lastra arancione)
+      for(var s=0;s<4;s++){ if(k>=0&&(s===k||s===(k+3)%4)) continue;      // i due lati tagliati
+        var nb=vicina(e,SD[s][0],SD[s][1]), a=V[s], b=V[(s+1)%4], ya=q[s], yb=q[(s+1)%4];
+        if(nb && cima(nb,rovina)>=E-.001) continue;      // muro nascosto dalla terrazza accanto, più alta
+        var basso=Math.max(ya,yb,nb?cima(nb,rovina)-gy:-99)+.05; muro(B,a,b,ya,yb,T,T-.08-basso,corsa(e,s,rovina)); }
+      if(k>=0){ var A=V[(k+3)%4], Bq=V[(k+1)%4], F=e.fill!=null?e.fill-gy:null, yA=F!=null?F:q[(k+3)%4], yB=F!=null?F:q[(k+1)%4];
+        muro(B,A,Bq,yA,yB,T,T-.08-Math.max(yA,yB)-.05,corsaD(e)*1.41);      // il fronte obliquo
+        piatto(B,[V[(k+1)%4],V[(k+2)%4],V[(k+3)%4]],T,mat);
+        if(F!=null) piatto(B,[V[(k+3)%4],V[k],V[(k+1)%4]],F,P.tufo); }
+      else if(e.ter.giardino && !e.casa && e!==eP){ var ins=[0,1,2,3].map(function(s){ var n=vicina(e,SD[s][0],SD[s][1]); return n&&n.ter===e.ter&&n.sm<0&&!n.casa?0:.1; });      // il giardino lungo, col bordo di travertino dove la terrazza finisce
+        var gx0=x0+ins[3], gx1=x1-ins[1], gz0=z0+ins[0], gz1=z1-ins[2];
+        piatto(B,[[gx0,gz0],[gx1,gz0],[gx1,gz1],[gx0,gz1]],T,P.prato);
+        if(ins[0]) piatto(B,[[x0,z0],[x1,z0],[x1,gz0],[x0,gz0]],T,P.travertino); if(ins[2]) piatto(B,[[x0,gz1],[x1,gz1],[x1,z1],[x0,z1]],T,P.travertino);
+        if(ins[3]) piatto(B,[[x0,gz0],[gx0,gz0],[gx0,gz1],[x0,gz1]],T,P.travertino); if(ins[1]) piatto(B,[[gx1,gz0],[x1,gz0],[x1,gz1],[gx1,gz1]],T,P.travertino); }
+      else piatto(B,V,T,mat);
+      if(e===eP){ var hP=rovina?.32:.62;      // il Paedagogium: un corpo lungo con un portico di sei colonne verso il Circo (schema: la fonte dice solo dove sta)
+        B.scatola(1.3,hP,.75,lx,T,lz-.2,P.intonaco).aperture(lx-.55,lz+.18,lx+.55,lz+.18,4,T+.05,Math.min(.4,hP-.12),.18);
+        for(var m=0;m<6;m++) B.cilindro(.035,.42,lx-.6+m*.24,T,lz+.52,P.marmo,null,8);
+        if(!rovina){ B.scatola(1.45,.04,.45,lx,T+.42,lz+.45,P.travertino).falde(1.45,.22,1.25,lx,T+.46,lz+.1,P.coppi,0,P.intonaco); }
+        nC++; } });
+    CASE_T.forEach(function(c){ var T=c.top-gy, L=c.L, D=c.D, o=c.off, h=c.h; nC++;      // le case lunghe sulle terrazze
+      B.dentro(c.x,T,c.z,c.ry,function(B){
+        if(!rovina){ var nW=Math.round(L/.45);
+          if(!RM.piccolo) B.aperture(-L/2+.1,o+D/2,L/2-.1,o+D/2,nW,h-.32,.2,.16,true).aperture(L/2-.1,o-D/2,-L/2+.1,o-D/2,nW,h-.32,.2,.16,true);
+          B.scatola(L,h,D,0,0,o,P.intonaco).falde(L+.08,.2,D+.08,0,h,o,P.coppi,0,P.intonaco); }
+        else { var hw=function(u){ return h*(.3+.65*hh(c.x*7+u,c.z*7-u)); }, sp=.05;      // dal 750: senza tetto, muri di altezze diverse
+          B.scatola(L/2,hw(1),sp,-L/4,0,o+D/2-sp/2,P.intonaco).scatola(L/2,hw(2),sp,L/4,0,o+D/2-sp/2,P.intonaco);
+          B.scatola(L/2,hw(3),sp,-L/4,0,o-D/2+sp/2,P.intonaco).scatola(L/2,hw(4),sp,L/4,0,o-D/2+sp/2,P.intonaco);
+          B.scatola(sp,hw(5),D-2*sp,-L/2+sp/2,0,o,P.intonaco).scatola(sp,hw(6),D-2*sp,L/2-sp/2,0,o,P.intonaco); } }); });
+    return nC; }
+  if(!lista.length) return;
+  var gO=o.g.geometry;
+  function faGeo(rovina){ var B=new RM.Costruttore(); o.fa(B); costruisci(B,rovina); var g=B.geometria(), gx=o.g.position.x, gz=o.g.position.z;
+    g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*c+z*s, Z=gz-x*s+z*c; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
+  var gU=faGeo(false), gR=faGeo(true); gO.dispose(); o.g.geometry=gU; o.geoVerde=gR;
+  RM.palatinoFianchi={celle:lista.length, terrazze:TER.length, case:CASE_T.length, tagli:lista.filter(function(e){ return e.sm>=0; }).length, cadute:lista.filter(function(e){ return e.giu>0; }).length, giardini:TER.filter(function(t){ return t.giardino; }).length, uso:gU, rovina:gR, paedagogium:eP?eP.w:null};      // per le prove
+  RM.moduli.push(function(anno){ var g=anno>=750?gR:gU; if(o.g.geometry!==g){ o.g.geometry=g; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Apollo Palatino dopo l'incendio del 363 (si veda apolloPalatino, più sopra): stessa maglia, la geometria della rovina dal 363 */
+(function(){ var o=perId.apollopalatino; if(!o||!o.g) return;
+  var B=new RM.Costruttore(); apolloPalatino(B,true); var g=B.geometria(), gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=pianoCome(perId.palatino);
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  o.geoVerde=g;
+  RM.moduli.push(function(anno){ var q=anno>=363?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Domus Flavia e Domus Augustana dal 790: le sale grandi scoperte (SALE_GIU e sala(), più sopra). Stessa maglia, la geometria cambia nel 790; il verde dei ruderi cresce su questa */
+['domusflavia','domusaugustana'].forEach(function(id){ var o=perId[id]; if(!o||!o.g) return;
+  SALE_GIU=true; var B=new RM.Costruttore(); o.fa(B); SALE_GIU=false;
+  var g=B.geometria(), gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=pianoCome(perId.palatino);
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  o.geoVerde=g;
+  RM.moduli.push(function(anno){ var q=anno>=790?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); });
 /* Lo spaccato della basilica di Massenzio (29 novembre 2026; l'utente: «fai vedere il colosso con uno spaccato della basilica»). La basilica ha due geometrie fatte dalla
    stessa funzione (basilicaMassenzio): quella intera e quella aperta, senza tetti, volta della navata, volte e parte alta della navata sud, semicupola dell'abside ovest.
    Aprire scambia la geometria della stessa maglia: niente piani di taglio, niente shader nuovi, nessun disegno in più (a basilica chiusa la geometria aperta non si disegna).

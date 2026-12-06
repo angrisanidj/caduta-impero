@@ -53,3 +53,54 @@ Costi accettati in un lavoro e da recuperare in un lavoro sulla fluidità. Ogni 
 - **Da misurare**: quanto allunga l'apertura sul PC e sull'iPhone (`?misura=1`); che dopo non resti nessun fermo alla prima visita delle tappe; che sul telefono, dove il velo della città resta finché non si apre la scheda «Roma», la preparazione non rallenti la carta.
 - **Regola da ora per i giri**: il limite è il costo per fotogramma a pagina avviata; il tempo di compilazione può crescere se è scritto qui.
 - **Misura della sessione principale, giro 4b** (banco da telefono, gradino «telefono», quattro coppie alternate contro la versione pubblicata, tempo della scheda grafica in ms): 800 insieme prima 21,2-24,6, dopo 21,0-21,8; 800 Foro prima 17,2-19,5, dopo 16,8-18,6; 800 Suburra prima 12,8-13,6, dopo 13,3-13,7; il 300 uguale o meglio; disegni e triangoli uguali, salvo la Suburra dell'800 nella sequenza completa (90,2 disegni e 8.016 triangoli in più: causa non dimostrata, forse figure di passanti vicine alla camera in quel momento, dato che i disegni cambiano da un fotogramma all'altro; con la sola veduta della Suburra i numeri sono identici, 89 e 1.509.462).
+
+## Giro «Palatino» (6 dicembre 2026): i fianchi costruiti del colle
+
+- **Che cosa costa**:
+  - Triangoli: nella vista d'insieme al gradino «telefono» +0,33% nel 300 e +0,23% nell'800. Con il Palatino che riempie lo schermo +0,37% e +0,27%.
+  - Disegni e programmi uguali (229 / 93 / 102 nel 300; 243 / 101 / 100 nell'800).
+  - Il gruppo `palatino` passa a circa 10.100 triangoli (in uso) e 8.930 (dal 750).
+  - La costruzione dei fianchi all'apertura costa poco: calcolo sul PC una volta sola, non misurato a parte.
+- **Banco da telefono** (393 x 852, densità 3, processore 4x, gradino «telefono», mediana del tempo della scheda grafica in ms, quattro coppie alternate prima / dopo contro la versione pubblicata):
+
+  | Anno e vista | Prima | Dopo | Esito |
+  |---|---|---|---|
+  | 300 insieme | 22,3 / 29,2 / 20,4 / 22,7 | 22,4 / 20,6 / 20,1 / 20,4 | pari o meglio |
+  | 300 Foro | 17,9 / 17,2 / 16,3 / 18,6 | 16,8 / 16,2 / 17,0 / 16,7 | pari |
+  | 300 Palatino da vicino | 17,4 / 13,8 / 14,0 / 14,1 | 15,3 / 14,5 / 16,9 / 17,9 | peggio in tre coppie su quattro |
+  | 800 insieme | 29,3 / 26,4 / 21,0 / 22,7 | 27,0 / 23,0 / 20,7 / 21,0 | pari o meglio |
+  | 800 Foro | 18,0 / 20,6 / 16,7 / 22,8 | 20,4 / 16,6 / 23,1 / 14,7 | pari |
+  | 800 Palatino da vicino | 16,6 / 14,7 / 14,6 / 15,2 | 20,0 / 16,9 / 18,5 / 15,6 | peggio in tutte e quattro le coppie |
+
+  - Il Palatino da vicino è la vista dalla valle del Circo, 45 m d'altezza: nell'800 costa circa 2,5 ms in più, nel 300 circa 2.
+  - Prova di attribuzione, tre coppie col gruppo `palatino` nascosto nelle due versioni: le due versioni tornano pari (300: 16,2 / 15,0 / 16,1 contro 16,5 / 15,4 / 15,5; 800: 16,7 / 16,3 / 17,9 contro 17,3 / 17,7 / 17,2).
+  - Il costo sta quindi nei fianchi. Non sta nel numero dei triangoli (+0,3%): sta nei pixel che prima erano terreno e ora sono muri e terrazze col materiale dei monumenti, probabilmente coi vani degli archi disegnati sopra il muro, cioè un pixel disegnato due volte.
+- **Accettato**, perché:
+  - nella vista d'insieme e nel Foro non cambia nulla;
+  - senza i fianchi il colle resta un pendio di sabbia alto 60 m.
+  - DA CONFERMARE sull'iPhone con `?misura=1` guardando il Palatino dal Circo.
+- **Come recuperare, se l'iPhone lo mostra** (in ordine di danno all'immagine):
+  1. Sui telefoni togliere i vani degli archi dai muri dei fianchi (`RM.piccolo` in `costruisci`, `js/monumenti.js`, blocco «I fianchi costruiti del Palatino»): meno triangoli e niente pixel disegnati due volte, ma muri lisci.
+  2. Sui telefoni solo le celle col salto più alto.
+  3. Ordinare i triangoli dei fianchi dal basso verso l'alto del pendio, perché la scheda grafica scarti prima i pixel nascosti.
+  - Nessuna di queste è stata provata.
+- **Palatino bis (6 dicembre 2026, sera): fatti 1 e 3** insieme al rifacimento dei fianchi (gradoni di 14 m, tagli diagonali, case lunghe: meno fronti). Sui telefoni nessun vano sui fronti dei fianchi (prima provati i vani sui soli fronti lunghi almeno 45 m e alti 6 m: l'800 costava ancora 1-1,5 ms); triangoli dal basso verso l'alto e vani prima del muro anche sul PC. Banco, stessa vista, quattro coppie alternate contro la versione pubblicata (mediana del tempo della scheda grafica in ms; disegni 102 e 100 in tutte e due le versioni; triangoli della vista +1.700-2.000 nel 300 e +2.635 nell'800, cioè +0,2%):
+
+  | Anno | Pubblicata | Palatino bis | Differenza delle mediane |
+  |---|---|---|---|
+  | 300 Palatino da vicino | 15,2 / 15,6 / 16,0 / 14,6 | 16,0 / 16,0 / 16,4 / 15,5 | +0,6 |
+  | 800 Palatino da vicino | 16,3 / 16,2 / 17,6 / 15,4 | 16,5 / 16,8 / 15,9 / 16,4 | +0,2 |
+
+  - Prima (giro «Palatino») la stessa vista costava +2 ms nel 300 e +2,5 nell'800. Il 300 resta appena sopra il mezzo millesimo chiesto (la serie prima, con i vani sui fronti lunghi, dava -0,45 nel 300): al limite del rumore, da confermare sull'iPhone.
+  - Il gruppo `palatino` sul PC passa a 8.507 triangoli in uso e 8.695 dal 750 (prima 10.100 e 8.930); sul telefono 1.677 e 2.455.
+  - Collaudo completo, peso della vista d'insieme misurato nello stesso momento contro la versione pubblicata: disegni e programmi adoperati uguali in tutti gli anni, triangoli +0,6% nel 300 e +0,4% nell'800 (la maggior parte dal giro «Palatino» del pomeriggio, palazzi compresi).
+- **Banco della sessione principale dopo il Palatino bis** (6 dicembre 2026, sera; stessa vista, gradino «telefono», tre coppie alternate contro la versione pubblicata, mediana del tempo della scheda grafica in ms): 300 Palatino dal Circo 14,5 / 14,6 / 14,8 prima e 16,1 / 16,7 / 16,5 dopo (**+1,9**); 800 Palatino dal Circo 15,1 / 15,3 / 14,7 prima e 15,5 / 17,5 / 17,9 dopo (**+2,3** sulla mediana); vista d'insieme pari (300: 20,6 / 20,6 / 20,3 contro 20,4 / 20,6 / 21,1; 800: 24,9 / 21,0 / 21,7 contro 21,7 / 21,5 / 20,9); disegni uguali (101 e 100; 229 e 243), triangoli +0,1-0,2%. NON torna con le quattro coppie del subagente (+0,6 e +0,2): su questa macchina, in questo momento, il costo da vicino c'è ancora, circa 2 ms. Sta nei pixel (muri e terrazze col materiale dei monumenti dove prima c'era terreno), non nei triangoli né nei disegni. PUBBLICATO LO STESSO, per decisione della sessione principale: la vista d'insieme è pari, l'utente ha detto lo stesso giorno che l'ottimizzazione si fa tutta alla fine, e senza i fianchi il colle torna sabbia nuda. DA RIPRENDERE nel giro finale: misurare sull'iPhone con `?misura=1` guardando il Palatino dal Circo; rimedi da provare: un materiale più leggero per i fianchi ai gradini «bassa» e «telefono» (sono muri di sostruzione senza degrado proprio), oppure meno terrazze sui telefoni.
+
+## Obiettivi del giro di ottimizzazione finale, con le parole dell'utente (6 dicembre 2026)
+
+- **Quando**: alla fine di tutti i giri di forma («Fermati è inutile l'ottimizzazione la facciamo alla fine», «Facciamo prima tutto e poi cerchiamo di ottimizzare al massimo per pc e iPhone»). Prima di allora nessuna prova né strumento di ottimizzazione: solo le misure di ogni giro e i costi annotati in questo file.
+- **1. La pagina non deve più chiudersi sull'iPhone** («devi fare in modo che la pagina non vada più in crash su iPhone»; «Quando muovo con le dita per zoom o il contrario in qualità massima mi capita»). Prima uno strumento che dica sul telefono quanta memoria grafica, quante geometrie, trame e programmi sono vivi e in che momento cade; nessun rimedio su ipotesi non misurate. Sospetti, nessuno verificato: le copie per zona di `RM.riquadri` create arrivando su zone nuove, la pianta a celle di `js/camera.js`, la mappa delle ombre rifatta a fine gesto, il cambio del piano vicino, le tele a densità 3.
+- **2. «Automatica» non deve scegliere «bassa» sull'iPhone** («su iPhone ora automatica mi da Bassa. Quindi c'è qualche problema serio di ottimizzazione»). Da capire se il gradino «telefono» non tiene davvero il ritmo o se la misura d'avvio cade mentre si compilano i programmi (`misuraAvvio` in `js/base.js`); confronto fra le versioni col metodo del 28 novembre.
+- **3. Tutti i programmi della scheda grafica dietro il velo d'apertura** (voce più sopra).
+- **4. Fluidità** su PC e iPhone, partendo dall'elenco dei costi di questo file.
+- **Memoria aggiunta dai giri di forma, da rivedere al punto 1**: le geometrie seconde scambiate per anno (basilica di Massenzio aperta e col dorso delle volte, Apollo Palatino dal 363, Flavia e Augustana dal 790, fianchi del Palatino dal 750, Emilia in rovina), l'atlante delle fotografie degli archi (circa 5,6 MB in memoria grafica), la trama 3D dei rumori.
