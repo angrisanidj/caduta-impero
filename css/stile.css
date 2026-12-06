@@ -302,8 +302,12 @@ body.roma-grande .riquadro.roma.confronto-attivo .evento{bottom:calc(var(--tempo
 @media (min-width:701px){
   body.roma-grande .strumenti .apri{display:none}
   body.roma-grande .strumenti .voci{display:flex}
-  body.roma-grande .legenda-sapere{top:172px;right:12px}
+  /* 7 dicembre 2026: a tutto schermo il menu è sempre aperto e ha otto voci; la legenda stava a 172 punti dall'alto, misura di quando le voci erano quattro, e finiva sotto le ultime. Ora sta a sinistra del menu, largo quanto la sua voce più lunga (--str-w, misurata da js/pagina.js), e scorre se lo schermo è basso */
+  body.roma-grande .legenda-sapere{top:12px;right:calc(22px + var(--str-w,250px));width:clamp(170px,calc(65vw - var(--str-w,250px) - 34px),250px);max-height:calc(100vh - var(--tempo,92px) - 44px);overflow-y:auto}
 }
+/* dove il menu si apre e si chiude (telefoni, scena piccola), mentre è aperto la legenda gli cede il posto */
+@media (max-width:700px){ .riquadro.roma:has(.strumenti.aperto) .legenda-sapere{visibility:hidden} }
+@media (min-width:701px){ body:not(.roma-grande) .riquadro.roma:has(.strumenti.aperto) .legenda-sapere{visibility:hidden} }
 /* telefoni e schermi stretti */
 @media (max-width:700px){
   .conta{font-size:12px}.conta b{font-size:23px}

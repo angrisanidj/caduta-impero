@@ -488,6 +488,7 @@ function segnaStrumenti(){ var n=$('vociStrumenti').querySelectorAll('[aria-pres
 RM.segnaStrumenti=segnaStrumenti;      // js/regioni.js lo chiama quando uno strumento torna acceso dalla visita
 $('btnStrumenti').addEventListener('click',function(){ var a=!$('strumenti').classList.contains('aperto'); $('strumenti').classList.toggle('aperto',a); this.setAttribute('aria-expanded',a?'true':'false'); });
 $('vociStrumenti').addEventListener('click',function(){ setTimeout(function(){ segnaStrumenti(); if(compatto()) chiudiStrumenti(); },0); });
+(function(){ var s=$('strumenti'); function mis(){ var w=Math.round(s.getBoundingClientRect().width); if(w) document.body.style.setProperty('--str-w',w+'px'); } mis(); if(window.ResizeObserver) new ResizeObserver(mis).observe(s); })();      // la larghezza del menu: a tutto schermo la legenda «Che cosa sappiamo» gli sta a sinistra (css/stile.css)
 $('btnPiu').addEventListener('click',function(){ if(RM.zoom) RM.zoom(.62); });
 $('btnMeno').addEventListener('click',function(){ if(RM.zoom) RM.zoom(1.6); });
 $('btnInsieme').addEventListener('click',function(){ if(schedaDi) chiudiScheda(); else if(RM.vistaInsieme) RM.vistaInsieme(); });
