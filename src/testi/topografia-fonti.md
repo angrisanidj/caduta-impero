@@ -3328,3 +3328,85 @@ Prima i conci finti dei muri erano di 3,6 x 1,8 m su tutti i muri, mattone compr
 Prova del tremolio (due catture a mezzo grado di distanza, pixel cambiati di oltre 12 livelli, prima | dopo): Foro a 100 m 18,1 | 16,8%; Foro a 300 m 37,3 | 37,1%; Pantheon a 100 m 18,3 | 18,2%; Pantheon a 300 m 26,0 | 25,9%; mura a 100 m 10,2 | 10,2%; Colosseo a 100 m 53,4 | 53,3%; Laterano a 100 m 15,8 | 15,6%. Con una prima soglia più bassa (pieno sopra i 5 pixel) il Foro e il Laterano a 100 m salivano di 3 punti e si vedevano archi di moiré sui tetti: scartata.
 
 Compilazione (tutti i programmi della pagina ricompilati tre volte, coppie alternate, il minimo): prima 8,69 s e 8,00 s, dopo 9,24 s e 8,49 s (+6%); i programmi dei monumenti +9-14%. Collaudo completo: nessuna classe peggiorata, peso uguale in tutti gli anni (disegni, triangoli, programmi adoperati); costruzione della pagina 22,9 s (base 20,8, prima metà 19,6: il numero balla di qualche secondo da un giro all'altro).
+
+## Giro 4b: tetti da lontano, vani, pietra dell'800 (6 dicembre 2026)
+
+Giro di resa (shader e materiali; nessuna forma toccata). Consegna `src/prove/consegne/consegna-4b-tetti-lontano-rovine.md`. Le fotografie qui sotto sono state guardate e misurate per tinta e trama e restano fuori dalla pagina.
+
+### A. I tetti da lontano
+
+Fotografie guardate (Wikimedia Commons, miniature di 1280 punti; tetti di coppi vecchi visti dall'alto e da lontano):
+- «Church dome above the rooftops of central Rome seen from the Capitoline Hill.jpg», Wilfredo Rodríguez (Wilfredor), CC0;
+- «Dome of San Carlo ai Catinari over the rooftops of Rome.jpg», Wilfredo Rodríguez (Wilfredor), CC0;
+- «Rooftops and domes of Rome with a cypress, from the Capitoline Hill.jpg», Wilfredo Rodríguez (Wilfredor), CC0;
+- «Rooftops of Rome with three church domes from the Capitoline Hill.jpg», Wilfredo Rodríguez (Wilfredor), CC0;
+- «Tetti di Roma 102 2088.jpg», Zavijavah, CC BY-SA 3.0;
+- «Umbrella pine and old buildings near San Bonaventura al Palatino, Rome.jpg», Wilfredo Rodríguez (Wilfredor), CC0 (solo guardata: coppi vecchi con erba sulla gronda).
+
+Misure su ritagli di falda (sRGB medio; saturazione = (max-min)/max media per pixel; cv = scarto del tono diviso il tono medio, fra pixel e fra blocchi di 8 e 24 pixel):
+
+| ritaglio | rgb | saturazione | verde/rosso | blu/rosso | cv a 8 px | cv a 24 px |
+|---|---|---|---|---|---|---|
+| Capitolino, tetto a sinistra della cupola | 114 88 62 | 0,51 | 0,77 | 0,54 | 0,11 | 0,08 |
+| San Carlo ai Catinari, tetto a destra (in ombra) | 69 65 65 | 0,16 | 0,94 | 0,94 | 0,33 | 0,19 |
+| Tre cupole, tetto davanti | 94 76 65 | 0,38 | 0,81 | 0,70 | 0,19 | 0,14 |
+| Tetti di Roma, tetto della casa arancio | 119 93 81 | 0,37 | 0,78 | 0,68 | 0,38 | 0,31 |
+| Cipresso, tetto in basso | 124 102 88 | 0,37 | 0,82 | 0,70 | 0,24 | 0,21 |
+| (cupola di piombo, per confronto) | 120 110 99 | 0,23 | 0,91 | 0,83 | 0,37 | 0,33 |
+
+Che cosa dicono: il coppo vecchio di Roma è un bruno-rosato spento, non un arancio (saturazione 0,37-0,51); da un punto all'altro del tetto il tono cambia del 10-30% anche a scale di metri (partite di coppi, file rifatte, licheni, sporco), e lungo la pendenza ci sono strisce. Le foto sono di sera o col cielo coperto e i coppi sono di secoli: i coppi del III secolo, più nuovi, erano certo più rossi. Per questo la tinta è stata portata solo a metà strada.
+
+Il modello prima (catture a 1280 x 800, «media», maschera dei soli tetti dei monumenti, sRGB medio): al sole 226-235, 121-139, 54-64, saturazione 0,73-0,77, verde/rosso 0,53-0,59, blu/rosso 0,23-0,27; le case accanto (stessa veduta) 159-173, 86-97, 47-54, saturazione 0,65-0,72. Scelta nostra (`TEGOLE_T` in `js/costruttore.js`): il coppo si avvicina al grigio del suo tono per un 40% e scende a (0,84; 0,75; 0,68) della sua luce: in luce lineare da 0,43 0,12 0,05 a 0,29 0,11 0,08 (sRGB circa 146 95 77); il bronzo delle coperture si avvicina al grigio per un 18% e scurisce di poco (all'aria il bronzo si brunisce in pochi anni: fisica, non una fonte su Roma); l'oro (Venere e Roma, Giove) non cambia tinta.
+
+Trama da lontano (scelta nostra): tre scale di macchie di tono (circa 18, 6 e 2 metri, rumore liscio senza orli netti) e strisce lungo la falda (1,5 x 8 m); ogni scala piena sopra i sei pixel per passo e spenta sotto i quattro; sulle cupole spicchi e anelli; coi secoli (la dose della patina del tetto, zero fino al 400) le macchie crescono e prendono un velo di licheni grigio-giallastri, sul metallo un'ossidazione bruno-verdastra. Un tetto rifatto per un restauro letto torna a dose bassa (`RESTAURI`). Gronda più scura e colmo più chiaro non si fanno: lo shader non sa dove finisce la falda (riserva).
+
+### B. I vani
+
+Nessuna fonte: è resa. `C.prototype.vano` scrive nel colore dei vertici del vano, di pochissimo, il posto del vertice dentro l'apertura (attraverso e in altezza); lo shader (`VANO_T`) dipinge l'ombra dell'imbotte: dalla soglia (1,5 volte la tinta bruna di prima, la luce riflessa dal suolo) alla cima sotto l'arco (0,45 volte), e, se il sole batte sulla facciata, fino a metà più buio verso il lato da cui viene il sole, dove lo stipite fa ombra. Vale anche per i materiali con i conci (mura, porte, ponti, chiese minori, tombe lungo le vie), che prima avevano i vani neri pieni perché il loro shader non conosceva il vano. Le lastre scure fatte come scatole (una dozzina di casi in `js/monumenti.js`) restano di una tinta sola. Le «due fessure nere della tomba davanti a porta Appia» della riserva 699 non sono una tomba: col raggio risultano le finestre di una casa in rovina fuori porta (`js/citta.js`, shader delle rovine delle case), che questo giro non tocca.
+
+### Misure della prima metà (A e B)
+
+Tetti dei monumenti nelle catture (1280 x 800, «media», maschera dei soli tetti; sRGB medio, saturazione, verde/rosso; prima → dopo): Foro a 100 m 233 124 55, 0,77, 0,53 → 207 117 68, 0,68, 0,57; Foro a 200 m 0,77 → 0,66; Foro a 400 m 0,75 → 0,64; Castori 0,73 → 0,64; Caracalla 0,74 → 0,62; Laterano nell'800 0,77 → 0,63; San Pietro nell'800 0,64 → 0,52; il Pantheon dell'800 (piombo) uguale. Al telefono a «massima» lo stesso (Foro a 200 m 0,77 → 0,67). Lo scarto del tono fra blocchi di 8 pixel cresce poco (Foro a 200 m 0,19 → 0,20): le macchie sono larghe e morbide, e il grosso della varietà resta luce e geometria.
+
+Prova a mezzo grado (due catture con la camera girata di mezzo grado attorno al punto guardato; quota dei pixel del tetto che cambiano di oltre 12 livelli; fra parentesi i pixel che non ritrovano il loro valore entro due pixel, cioè tolto lo spostamento vero): Foro a 100 m 19,9% → 21,0% (0,46 → 0,42%); a 200 m 7,3 → 7,6 (1,28 → 1,26); a 400 m 17,3 → 17,7 (2,46 → 2,45); Pantheon a 200 m 6,6 → 6,3 (0,70 → 0,51); Caracalla a 300 m 17,5 → 17,8 (2,73 → 2,71); Laterano a 150 m 6,8 → 6,7 (0,31 → 0,34). Il tetto si muove di più perché ora ha una trama che si sposta con lui; il brulichio non cresce.
+
+Banco da telefono (393 x 852, densità 3, processore 4x, tempo della scheda grafica, mediana di 150 fotogrammi; coppie alternate contro la versione pubblicata). Gradino «telefono», con la trama da lontano accesa: Foro dell'800 da 13,25 a 14,10 ms (tre coppie, tutte e tre sopra): per questo al gradino «telefono» resta solo la tinta dei coppi. Dopo, quattordici coppie sulla veduta del Foro dell'800, metà con l'ordine invertito: da 14,0 a 14,6 ms di mediana (+4%, scritto in `src/design/da-recuperare.md`); Foro, Suburra e insieme del 300 e Suburra e insieme dell'800 dentro il rumore (per esempio Suburra dell'800 10,1 contro 10,0). Gradino «massima» con `?densita=fissa`, tre coppie: Foro dell'800 38,6 / 38,3 / 37,9 contro 38,5 / 39,1 / 37,6; insieme dell'800 40,9 / 37,9 / 34,8 contro 39,9 / 40,6 / 35,4; Suburra dell'800 18,8 / 19,6 / 18,5 contro 20,2 / 20,9 / 19,2 (al più un millesimo, dentro lo scarto fra due misure uguali); il 300 uguale o più basso. Disegni e triangoli uguali.
+
+Compilazione (tutti i programmi della pagina dopo 300, 800, 300; ricompilati tre volte, mediana; tre coppie alternate): il numero di programmi cambia da una prova all'altra (64-86, secondo quanti la pagina ne ha preparati), quindi si confronta per programma: quelli dei monumenti da 0,71-0,81 a 0,74-0,83 secondi l'uno (circa +2%), tutti da 12,4-13,1 a 11,4-13,5 secondi in tutto. Dentro il +8%.
+
+Collaudo (`node src/collaudo/gira.mjs`, dopo la prima metà): nessuna classe peggiorata; disegni +0, triangoli 0,0%, programmi adoperati +0 in ogni anno; costruzione 30,0 s contro 30,9 della base.
+
+### C. La pietra dell'800
+
+Fotografie guardate (Wikimedia Commons, miniature di 1280 punti; restano fuori dalla pagina):
+- «Arch of Septimius Severus Forum Romanum Rome.jpg», Jebulon, CC0 (l'arco al sole, la volta del fornice in ombra);
+- «Arch Septimius Severus detail forum romanum Rome Italy.jpg», Jebulon, CC0 (solo guardata);
+- «Temple of Saturn in Forum Romanum (11).jpg», Tournasol7, CC BY-SA 4.0 (colonne di granito e podio di travertino e tufo al sole);
+- «Temple Of Castor And Pollux Forum Romanum (127424587).jpeg», Marius Birkhoff, CC BY 3.0 (solo guardata: è contrastata a mano, non si misura);
+- «Piramide Cestia.jpg», Livioandronico2013, CC BY-SA 4.0, e «Pyramid of Cestius in 2018.05.jpg», CAPTAIN RAJU, CC BY-SA 4.0 (dopo il restauro del 2015: il marmo è stato pulito, quindi non dice com'era vecchio).
+
+Misure su ritagli (sRGB medio, come sopra):
+
+| ritaglio | rgb | luminanza | saturazione |
+|---|---|---|---|
+| Arco di Severo, pilone al sole | 226 206 186 | 208 | 0,20 |
+| Arco di Severo, pilone in ombra aperta | 111 85 64 | 89 | 0,45 |
+| Arco di Severo, volta del fornice centrale (ombra chiusa) | 60 40 23 | 44 | 0,67 |
+| Arco di Severo, fondo del fornice minore | 33 21 14 | 24 | 0,60 |
+| Saturno, colonna di granito chiaro al sole | 190 173 153 | 176 | 0,19 |
+| Saturno, colonna di granito scuro | 88 81 75 | 82 | 0,13 |
+| Saturno, podio di travertino e tufo al sole | 167 141 117 | 146 | 0,33 |
+
+Che cosa dicono: il marmo vecchio di diciotto secoli al sole resta chiaro (luminanza 200 circa) e grigio-avorio; all'ombra aperta scende a 40-45% del sole ma resta un bruno-grigio caldo (luminanza 85-90), non nero; sotto 30 vanno solo i fondi chiusi dei fornici. Il marmo vecchio è a chiazze: grigio scuro dove l'acqua non lava (sotto le cornici), più chiaro dove la pioggia batte; niente macchie rosse né verdi a orlo netto.
+
+Guardata anche «Pyramid of Gaius Cestius.jpg», Frank K., CC BY 2.0 (in bianco e nero, prima del restauro del 2015): la faccia al sole è a chiazze grigie blocco per blocco; scarto del tono fra blocchi di 8 pixel 0,15 e di 24 pixel 0,13, contro 0,03 e 0,02 della piramide pulita dopo il 2015. È la misura usata per le chiazze della pietra lasciata a sé (sotto). Guardata (non misurata) una fotografia dell'arco di Costantino dell'Ottocento con le piante in cima (Rijksmuseum, CC0).
+
+Che cosa cambia nel modello (tutto in `js/costruttore.js`, tutto resa nostra regolata sulle fotografie; nessuna fonte scritta descrive il colore delle pietre di Roma nell'800):
+- macchie dell'intonaco caduto (`DEGRADO`): erano di un mattone arancione (in luce lineare 0,95 0,5 0,34 del colore del muro) a orlo netto anche da lontano, e cadevano anche sulle colonne e sulla trabeazione dei templi di marmo: insieme al verde facevano la «tuta mimetica». Ora il mattone è meno rosso (0,84 0,58 0,46), sotto il marmo e il travertino si vede il nucleo di calcestruzzo grigio-bruno, le colonne (pietra piena) non perdono nulla, le chiazze sono più larghe e meno puntinate, e dalla mezza distanza l'orlo sfuma;
+- crepe (`COLORA` e `DEGRADO`): erano larghe almeno 30 cm (12 cm le grandi) e restavano fino a pixel di due metri: da lontano una rete di righe nere sui muri e sulla piramide. Ora sono larghe pochi centimetri, si spezzano in tratti da vicino e spariscono quando scendono sotto un terzo di pixel;
+- pietra chiara rimasta in piedi senza cura (`patina()`): archi, piramide, colonne, che erano «in uso» per tutto il periodo, prendevano solo la patina e restavano chiari accanto alle rovine (che hanno anche la tinta dello stato e il degrado). Ora dal 630 circa (dose della patina oltre 0,55), pieni nell'800, si fanno grigi a chiazze di una dozzina di metri e di tre (blocco per blocco, da «media» in su), più cupi in ombra: la piramide nell'800 da luminanza 166 a 148, scarto fra blocchi da 0,14 a 0,17 (la fotografia di prima del 2015: 0,15). Nessun restauro letto riguarda questi monumenti fra il 400 e l'852;
+- pietra vecchia in ombra (`PIETRA_V`): il colore proprio dei muri vecchi ha un pavimento morbido (7% della luce), solo dove c'è la patina (zero fino al 400) e solo di giorno (il numero nascosto nell'esposizione che la notte e la penombra dell'interno dell'800 mettono a zero).
+
+Misure (catture 1280 x 800, «media», maschera delle facce; quota dei pixel in ombra propria sotto 30 di luminanza, escluse le foglie; prima → dopo): Castori dall'alto (nuova veduta) 17% → 14%; fori a mezza distanza 32% → 7%; arco di Costantino 48% → 6%; terme di Caracalla 37% → 15%; Palatino dal Foro 9% → 3%; piazza del Pantheon 13% → 3%; arco di Severo 8% → 6%. Il 300 identico (Castori, Costantino, Severo, Piramide, fori: stessi numeri). La veduta dei Castori da terra del giro 4a (35%) ha solo circa 750 pixel d'ombra propria, quasi tutti le foglie d'edera e la fessura sotto la cornice: lì il numero non cambia (26% escluse le foglie) e non dice nulla della pietra. Di notte (tre vedute dell'800 con la luce della notte) la luminanza media resta la stessa (14,1 → 14,3; 4,4 → 4,3; 16,9 → 16,9). Sul gradino «telefono» il nero in ombra era già 0-5% e resta tale.
+
+Peso del giro intero (banco da telefono, 393 x 852, densità 3, processore 4x, tempo della scheda grafica in ms, medie di coppie alternate). Contro la versione pubblicata, tre coppie: «telefono» 800 insieme 18,7 → 19,5, Foro 13,4 → 14,4, Suburra 9,6 → 11,1; 300 insieme 17,0 → 16,7, Foro 11,6 → 11,3, Suburra 8,8 → 8,4. Seconda metà sola, contro la copia della prima metà, quattro coppie con l'ordine che si alterna: 800 insieme 18,7 → 19,2, Foro 15,4 → 14,6, Suburra 10,1 → 10,4; 300 Foro 11,2 → 12,0 (lo stesso codice nel 300 dà ±0,8: è il rumore). «Massima» con `&densita=fissa`, tre coppie: 800 insieme 37,3 → 35,6, Foro 39,7 → 39,7, Suburra 19,4 → 19,6. Disegni, triangoli e programmi uguali. Compilazione: da 11,0-13,8 s a 12,5-16,5 s per ricompilare tutti i programmi (circa +16% coi minimi, quasi tutto nei nove programmi dei monumenti): accettato dall'utente il 6 dicembre (costo pagato all'apertura), voce in `src/design/da-recuperare.md`.

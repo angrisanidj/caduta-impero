@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-06T05:34:11.971Z",
- "commit": "e5ed4e5",
- "costruzione_ms": 30869,
+ "quando": "2026-12-06T09:33:55.209Z",
+ "commit": "ec95437",
+ "costruzione_ms": 24167,
  "anni": {
   "235": {
    "anno": 235,
@@ -7457,16 +7457,16 @@
     }
    },
    "tempi": {
-    "prepara": 1751,
-    "strade": 673,
-    "piani": 160,
-    "acquedotti": 15,
-    "appoggio": 112,
-    "scale": 54,
-    "ingressi": 138,
-    "ingombri": 602,
-    "facce": 232,
-    "gente": 458
+    "prepara": 1417,
+    "strade": 494,
+    "piani": 120,
+    "acquedotti": 12,
+    "appoggio": 102,
+    "scale": 42,
+    "ingressi": 32,
+    "ingombri": 420,
+    "facce": 135,
+    "gente": 159
    },
    "dati": {
     "tappe": 59,
@@ -7482,12 +7482,12 @@
    "peso": {
     "disegni": 217,
     "triangoli": 1843526,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5089
+   "ms": 3420
   },
   "300": {
    "anno": 300,
@@ -14958,16 +14958,16 @@
     }
    },
    "tempi": {
-    "prepara": 1492,
-    "strade": 694,
-    "piani": 134,
-    "acquedotti": 10,
-    "appoggio": 99,
-    "scale": 65,
-    "ingressi": 35,
-    "ingombri": 568,
-    "facce": 208,
-    "gente": 336
+    "prepara": 936,
+    "strade": 482,
+    "piani": 139,
+    "acquedotti": 12,
+    "appoggio": 112,
+    "scale": 51,
+    "ingressi": 32,
+    "ingombri": 529,
+    "facce": 123,
+    "gente": 182
    },
    "dati": {
     "tappe": 59,
@@ -14983,12 +14983,12 @@
    "peso": {
     "disegni": 236,
     "triangoli": 2068471,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4287
+   "ms": 2951
   },
   "410": {
    "anno": 410,
@@ -19608,16 +19608,16 @@
     }
    },
    "tempi": {
-    "prepara": 1808,
-    "strade": 803,
-    "piani": 210,
-    "acquedotti": 14,
-    "appoggio": 139,
-    "scale": 129,
-    "ingressi": 95,
-    "ingombri": 774,
-    "facce": 269,
-    "gente": 327
+    "prepara": 1054,
+    "strade": 422,
+    "piani": 123,
+    "acquedotti": 8,
+    "appoggio": 102,
+    "scale": 75,
+    "ingressi": 45,
+    "ingombri": 414,
+    "facce": 137,
+    "gente": 230
    },
    "dati": {
     "tappe": 59,
@@ -19638,7 +19638,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 5537
+   "ms": 3186
   },
   "550": {
    "anno": 550,
@@ -24651,16 +24651,16 @@
     }
    },
    "tempi": {
-    "prepara": 1693,
-    "strade": 991,
-    "piani": 282,
-    "acquedotti": 18,
-    "appoggio": 147,
-    "scale": 77,
-    "ingressi": 61,
-    "ingombri": 515,
-    "facce": 176,
-    "gente": 16
+    "prepara": 1080,
+    "strade": 490,
+    "piani": 115,
+    "acquedotti": 9,
+    "appoggio": 94,
+    "scale": 61,
+    "ingressi": 50,
+    "ingombri": 424,
+    "facce": 126,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -24681,7 +24681,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4726
+   "ms": 2856
   },
   "800": {
    "anno": 800,
@@ -30072,16 +30072,16 @@
     }
    },
    "tempi": {
-    "prepara": 2040,
-    "strade": 666,
-    "piani": 190,
-    "acquedotti": 12,
-    "appoggio": 129,
-    "scale": 73,
-    "ingressi": 90,
-    "ingombri": 500,
-    "facce": 170,
-    "gente": 17
+    "prepara": 1176,
+    "strade": 570,
+    "piani": 126,
+    "acquedotti": 9,
+    "appoggio": 91,
+    "scale": 51,
+    "ingressi": 50,
+    "ingombri": 473,
+    "facce": 123,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -30102,7 +30102,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4767
+   "ms": 3385
   },
   "852": {
    "anno": 852,
@@ -35935,16 +35935,16 @@
     }
    },
    "tempi": {
-    "prepara": 1617,
-    "strade": 731,
-    "piani": 193,
-    "acquedotti": 14,
-    "appoggio": 152,
-    "scale": 81,
-    "ingressi": 107,
-    "ingombri": 597,
-    "facce": 183,
-    "gente": 41
+    "prepara": 1146,
+    "strade": 445,
+    "piani": 127,
+    "acquedotti": 10,
+    "appoggio": 92,
+    "scale": 56,
+    "ingressi": 58,
+    "ingombri": 436,
+    "facce": 139,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -35965,12 +35965,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4877
+   "ms": 3330
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 21854,
+  "ms": 14252,
   "errori": 0,
   "testi": []
  },
