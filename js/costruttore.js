@@ -292,14 +292,47 @@ var SAP_DICH='uniform float uSapQ; uniform vec3 uSapCol;', SAP_TINTA='diffuseCol
 /* Da vicino la muratura mostra i conci: filari sfalsati e una lieve differenza di tono fra un blocco e l'altro. Sfuma con la distanza (fwidth), così da lontano non sfarfalla. */
 /* 5 dicembre 2026 (archi da vicino): CK è la grandezza dei conci rispetto a quella di sempre (3,6 x 1,8 m): 1 dappertutto, uFotoP.z nei monumenti (gli archi hanno conci a misura
    d'uomo); KF toglie i conci finti dove c'è la fotografia (fwF, si veda FOTO), che ha i giunti veri */
+/* 6 dicembre 2026 (giro 4a, C): conci a misura d'uomo dappertutto. La grandezza di sempre (CK 1) era 3,6 x 1,8 m, blocchi da gigante; ora CK vale 1/3 di norma
+   (FOTO_P0 e conConci: blocchi di 1,2 x 0,6 m, una misura a occhio a misura d'uomo) e i giunti sono larghi 4 cm.
+   Il mattone (riconosciuto dal colore: P.mattone e le sue tinte delle mura, solo sulle facce verticali; mtC) non ha conci ma filari: corsi di 5,8 cm
+   (mattone di circa 4,5 cm e letto di malta), mattoni lunghi 42 cm sfalsati a caso da un corso all'altro, giunti di malta più chiari del mattone; si vedono solo
+   da pochi metri e poi sfumano, come i conci (prima i muri di mattone avevano i blocchi da 3,6 m); più lontano restano macchie di mattoni di tinta diversa.
+   Misure a occhio, scelta di resa (si veda il giro 4a nelle fonti). */
 var CONCI_T=[
   'if(vTipo<0.5 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);',
-  '  float fwC=max(fwidth(qC.x),fwidth(qC.y))/CK; float vicC=(1.0-smoothstep(0.012,0.05,fwC))*KF;',
-  '  if(vicC>0.0){ vec2 gC=qC/(vec2(0.36,0.18)*CK); gC.x+=0.5*floor(gC.y); vec2 fC=abs(fract(gC)-0.5);',
-  '    float dG=min((0.5-fC.x)*0.36,(0.5-fC.y)*0.18); float giunto=(1.0-smoothstep(0.006-fwC*0.5,0.006+fwC*0.5,dG))*min(1.0,0.012/fwC);',      // il giunto largo 12 cm, sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
+  '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);',      // il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
+  '  vec2 sC=mix(vec2(0.36,0.18)*CK,vec2(0.042,0.0058),mtC);',      // il concio o il mattone, in unità (10 m)
+  '  float fwC=mix(max(fwidth(qC.x),fwidth(qC.y)),fwidth(qC.y),mtC)*0.18/sC.y; float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.05,0.06,mtC),fwC))*KF;',      // pieno sopra i 15 pixel per filare, niente sotto i 3,6; i filari di mattoni (righe quasi orizzontali) contano solo il passo in verticale, pieni sopra i 6 pixel e spenti sotto i 3
+  '  if(vicC>0.0){ vec2 gC=qC/sC; gC.x+=mix(0.5*floor(gC.y),fract(sin(floor(gC.y)*78.233)*43758.5453),mtC); vec2 fC=abs(fract(gC)-0.5);',
+  '    float dG=min((0.5-fC.x)*sC.x,(0.5-fC.y)*sC.y)*0.18/sC.y; float jC=mix(0.006,0.022,mtC);',      // distanza dal giunto, in diciottesimi del filare; il giunto (metà): 2 cm fra i conci, 0,7 cm fra i mattoni
+  '    float giunto=(1.0-smoothstep(jC-fwC*0.5,jC+fwC*0.5,dG))*min(1.0,2.0*jC/fwC);',      // sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
   '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5;',
-  '    diffuseColor.rgb*=1.0+vicC*(0.09*tono-0.16*giunto); } }'].join(String.fromCharCode(10));
-var CONCI=CONCI_T.replace(/CK/g,'1.0').replace(/KF/g,'1.0');
+  '    diffuseColor.rgb*=1.0+vicC*(mix(0.09,0.14,mtC)*tono+mix(-0.16,0.1,mtC)*giunto); }',      // fra i mattoni la malta è più chiara
+  '  if(mtC>0.5 && uPatQ>0.75){ vec2 g2C=qC/vec2(0.08,0.035); g2C.x+=0.5*floor(g2C.y); float v2C=(1.0-smoothstep(0.012,0.05,max(fwidth(qC.x),fwidth(qC.y))*0.18/0.035))*KF*(1.0-vicC);',      // il mattone a mezza distanza: macchie di 80 x 35 cm di mattoni di tinta diversa (partite e recuperi), dove i filari non si vedono più
+  '    diffuseColor.rgb*=1.0+v2C*0.2*(fract(sin(dot(floor(g2C),vec2(41.3,289.1)))*43758.5453)-0.5); } }'].join(String.fromCharCode(10));
+var CONCI=CONCI_T.replace(/CK/g,'0.3333').replace(/KF/g,'1.0');
+/* Tegole e coppi (giro 4a, 6 dicembre 2026). Prima le coperture (tipo 1: coppi, bronzo, oro) erano un colore pieno: da vicino un tetto era una lastra liscia.
+   Ora da vicino si leggono le file del tetto romano: la tegola piana larga circa mezzo metro, il coppo che copre il giunto fra due tegole (un terzo del passo),
+   la gola d'ombra accanto al coppo e, ogni 55 cm lungo la falda, l'orlo della tegola di sopra; un poco di differenza di tono fra una tegola e l'altra.
+   Il coppo è tondo: più chiaro sul dorso, più scuro sui fianchi (nel colore; una prima versione piegava la normale, ma allungava troppo la compilazione degli shader).
+   Misure a occhio su fotografie di tetti di coppi e tegole (scelta di resa, detta nelle fonti del giro). Sulle falde piane le file seguono la pendenza; sulle cupole
+   (la normale cambia da un pixel all'altro) seguono gli anelli e gli spicchi: 160 file attorno e 60 corsi per un quarto di giro. Sfuma con la distanza (fwidth),
+   come i conci: quando un passo scende sotto i nove pixel cala, sotto i quattro resta il colore di prima, così da lontano non sfarfalla.
+   I piani orizzontali e le facce verticali non cambiano. rmMet: quanto la copertura è di metallo (bronzo, oro), per TEGOLE_M. */
+var TEGOLE_T=[
+  'float rmMet=0.0;',
+  'if(vTipo>0.5 && vTipo<1.5 && vFascia<0.5){ float tgM=smoothstep(0.4,0.5,vColor.g/max(vColor.r,0.001)); rmMet=tgM; }',
+  'if(uPatQ>0.75 && vTipo>0.5 && vTipo<1.5 && vFascia<0.5){ float tgM=rmMet;',      // uPatQ: ai gradini «bassa» e «telefono» niente file di tegole né macchie del mattone (sul banco da telefono costavano quasi 1 ms nella veduta del Foro); il riflesso del bronzo resta
+  '  vec3 tgN=normalize(vNor); vec3 tgF=fwidth(vNor); float tgK=step(0.002,tgF.x+tgF.y+tgF.z); vec3 tgH=normalize(vec3(-tgN.z,0.0,tgN.x)+vec3(0.0001,0.0,0.0));',
+  '  vec2 tgQ=tgK>0.5?vec2(atan(tgN.z,tgN.x)*25.5,asin(clamp(tgN.y,-1.0,1.0))*38.0):vec2(dot(vLoc,tgH)/0.05,dot(vLoc,cross(tgN,tgH))/0.055);',      // cupola: spicchi e anelli; falda piana: passo di 50 cm attraverso, corso di 55 cm lungo la pendenza
+  '  float tgW=max(fwidth(tgQ.x),fwidth(tgQ.y)); float tgV=(1.0-smoothstep(0.15,0.3,tgW))*step(0.06,abs(tgN.y))*step(abs(tgN.y),0.995);',      // tgW: passi per pixel; pieno sopra i nove pixel per passo, niente sotto i quattro (con 5 e 2 la prova a mezzo grado mostrava archi di moiré)
+  '  float tgX=fract(tgQ.x)-0.5, tgA=abs(tgX); float tgI=1.0-smoothstep(0.15,0.15+tgW,tgA);',      // il coppo, al centro del passo
+  '  float tgG=(1.0-tgI)*(1.0-smoothstep(0.15,0.25,tgA)); float tgL=1.0-smoothstep(0.0,0.07+tgW,fract(tgQ.y));',      // la gola accanto al coppo; l'orlo della tegola di sopra
+  '  float tgT=fract(sin(dot(floor(tgQ),vec2(127.1,311.7)))*43758.5453)-0.5;',
+  '  diffuseColor.rgb*=1.0+tgV*(1.0-0.55*tgK)*((0.12-0.06*tgM)*tgT-0.22*tgG-0.24*tgL*(1.0-0.5*tgI)+tgI*(1.0-0.55*tgM)*(0.12-0.3*tgX*tgX/0.0225)); }'].join(String.fromCharCode(10));      // il coppo: +12% sul dorso, -18% sui fianchi
+/* Il bronzo delle coperture (TEGOLE_M, solo nei monumenti): un poco di metallo e meno ruvido, così il sole ci fa un riflesso che si sposta con chi guarda invece di un giallo
+   pieno; il metallo si spegne col piombo (uPiombo) e col bronzo brunito dall'abbandono (uVerde). Scelta di resa. */
+var TEGOLE_M='if(rmMet>0.0){ float tgMm=rmMet*(1.0-uPiombo)*(1.0-0.7*min(1.0,uVerde*1.5)); metalnessFactor=0.22*tgMm; roughnessFactor=mix(roughnessFactor,0.76,tgMm); }';      // 0,22 e 0,76 (prima 0,35 e 0,62: a luce radente il tetto di San Pietro faceva una striscia quasi bianca, come plastica)
 /* colonne o fascia (si veda in testa): dichiarazioni, decodifica del tipo nel vertice, scelta e colore nel frammento */
 var LOD_VD=['attribute float tipo; attribute float fila; uniform vec3 uOcchio; uniform float uPxDis; varying float vScK;','varying float vTipo; varying vec3 vLoc; varying vec3 vNor; varying float vFascia; varying float vLodR; varying float vWf; varying float vFila; varying vec3 vMondo;'].join(String.fromCharCode(10));
 var LOD_V=['float tq=floor(tipo/10.0+0.0001); float tr=tipo-tq*10.0; vFascia=step(4.5,tr); vTipo=tr-5.0*vFascia;',
@@ -398,7 +431,7 @@ function conConci(mat){
   mat.onBeforeCompile=function(sh){
     lodUniformi(sh); lodVertice(sh); sh.uniforms.uPatina=uP; sh.uniforms.uPatTetto=PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ; if(PAT_FD3) sh.uniforms.tRum3P=RUM3;      // il rumore già pronto (si veda RUM3, più sotto)
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+(PAT_FD3||PAT_FD))
-      .replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,CONCI,patina()].join(A));
+      .replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,CONCI,TEGOLE_T,patina()].join(A));      // tegole e coppi (si veda TEGOLE_T)
   };
   return mat;
 }
@@ -628,7 +661,7 @@ if(RM.VESTE && THREE.DataTexture3D && !/[?&]rumore=calcolo/.test(location.search
 RM.fotoArchi={tex:{value:null}, g:{value:0}};
 var FOTO_MODO=/[?&]archifoto=0/.test(location.search)?0:2;      // ?archifoto=0 spegne le fotografie (per le prove). Al passo 0 si sono provati anche il colore della foto (modo 1) e un rilievo dalla foto (modo 3): scartati, si veda il file delle fonti
 RM.fotoArchi.modo=FOTO_MODO;
-var FOTO_P0={value:new THREE.Vector4(0,1,1,0)};      // spenta, conci di prima
+var FOTO_P0={value:new THREE.Vector4(0,1,.3333,0)};      // spenta; conci di 1,2 x 0,6 m (giro 4a: prima 1, cioè 3,6 x 1,8 m)
 var FOTO_D='uniform sampler2D tFoto; uniform float uFotoG; uniform vec4 uFotoP; uniform vec4 uFotoBox; uniform vec4 uFotoS; uniform vec4 uFotoN;';      // uFotoP: accesa, forza, conci
 var FOTO_W=['float fwF=0.0; vec2 uvF=vec2(0.0);',
   'if(uFotoP.x*uFotoG>0.5 && vFascia<0.5){ vec2 csF=vec2(cos(uFotoP.w),sin(uFotoP.w)); float nzF=csF.y*vNor.x+csF.x*vNor.z;',      // uFotoP.w: l'arco girato dentro il suo monumento (luogo in js/monumenti.js)
@@ -648,6 +681,12 @@ RM.rumore3=RM.rumorePronto?RUM3:null;      // anche per il degrado delle case (c
 /* lo stesso per ptN, il rumore piano della patina (mura, chiese, ponti e monumenti): la fetta z=0 della stessa trama */
 var PAT_FD3=RM.rumorePronto?PAT_FD.replace(/float ptN\(vec2 p\)\{[^}]*\}/,'uniform highp sampler3D tRum3P; float ptN(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f); return texture(tRum3P,vec3((i+f+0.5)*0.015625,0.0078125)).r; }'):PAT_FD;
 if(PAT_FD3===PAT_FD) PAT_FD3=null;
+/* I vani (6 dicembre 2026, giro 4a; la rassegna coi voti: «aperture nere senza nulla dentro»). Porte, finestre e archi disegnati come una lastra scura (P.ombra) erano di un
+   nero pieno, e quelle sulle facce al sole prendevano il sole come un muro. Un vano mostra l'interno, dove il sole non entra: qui la lastra non riceve la luce diretta (il sole),
+   solo quella del cielo e del suolo, ed è un bruno scuro (VANO) che resta più buio della faccia in ombra attorno ma non è un buco nero. Solo sulle facce verticali: la pietra nera
+   del Lapis Niger, che è un piano, resta com'era. Dove il vano è geometria vera (un fornice aperto) non cambia nulla. */
+var VANO=RM.col(0x6b5240), VANO_T='float rmVano=(1.0-step(0.004,abs(vColor.r-'+P.ombra.r.toFixed(5)+')+abs(vColor.g-'+P.ombra.g.toFixed(5)+')+abs(vColor.b-'+P.ombra.b.toFixed(5)+')))*(1.0-step(0.7,abs(vNor.y))); if(rmVano>0.5) diffuseColor.rgb=vec3('+VANO.r.toFixed(5)+','+VANO.g.toFixed(5)+','+VANO.b.toFixed(5)+');';
+var LUCI_VANO=THREE.ShaderChunk.lights_fragment_begin.split('RE_Direct( directLight, geometry, material, reflectedLight );').join('if( rmVano < 0.5 ) RE_Direct( directLight, geometry, material, reflectedLight );');
 function innesta(sh,u,colore){
   if(RM.rumorePronto) sh.uniforms.tRum3=RUM3;
   if(PAT_FD3) sh.uniforms.tRum3P=RUM3;
@@ -661,11 +700,12 @@ function innesta(sh,u,colore){
   sh.uniforms.uPatina=u.uPatina; sh.uniforms.uPatTetto=u.uPatTetto||PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ;      // la patina del tempo (si veda PATINA): RM.patinaMon in js/monumenti.js
   if(colore){ sh.uniforms.uFotoP=u.uFotoP||FOTO_P0; if(FOTO_MODO){ sh.uniforms.tFoto=RM.fotoArchi.tex; sh.uniforms.uFotoG=RM.fotoArchi.g; sh.uniforms.uFotoBox=u.uFotoBox; sh.uniforms.uFotoS=u.uFotoS; sh.uniforms.uFotoN=u.uFotoN; } }      // archi da vicino: si veda FOTO
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE+NL+(FOTO_MODO?FOTO_D:'uniform vec4 uFotoP;'):''));
-  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,patina({riduci:true,piede:true}),COLORA,DEGRADO,LEGNO,NUCLEO,MOLE,VIVA,SAP_TINTA].join(NL));
+  if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,TEGOLE_T,patina({riduci:true,piede:true}),COLORA,DEGRADO,LEGNO,NUCLEO,MOLE,VIVA,SAP_TINTA,VANO_T].join(NL)).replace('#include <lights_fragment_begin>',LUCI_VANO)
+    .replace('#include <lights_physical_fragment>',TEGOLE_M+NL+'#include <lights_physical_fragment>');      // VANO_T e LUCI_VANO: i vani non prendono il sole (si veda VANO); TEGOLE_T e TEGOLE_M: tegole, coppi e bronzo
   else sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>',[SCEGLI,LOD_OMBRA,taglio(false),'#include <clipping_planes_fragment>'].join(NL));
 }
 RM.matRovina=function(alt){
-  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1},uFotoP:{value:new THREE.Vector4(0,1,1,0)},uFotoBox:{value:new THREE.Vector4(0,0,1,1)},uFotoS:{value:new THREE.Vector4()},uFotoN:{value:new THREE.Vector4()}};      // uFotoP e seguenti: archi da vicino (si veda FOTO)      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
+  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1},uFotoP:{value:new THREE.Vector4(0,1,.3333,0)},uFotoBox:{value:new THREE.Vector4(0,0,1,1)},uFotoS:{value:new THREE.Vector4()},uFotoN:{value:new THREE.Vector4()}};      // uFotoP e seguenti: archi da vicino (si veda FOTO)      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
   var m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0,side:THREE.DoubleSide});
   m.onBeforeCompile=function(sh){ innesta(sh,u,true); };
   m.userData.u=u;

@@ -2232,8 +2232,8 @@ var M=[
        «tegulis aereis»): le toglie Costante II nel 663, Gregorio III (731-741) rifà il tetto «chartis plumbeis» (LP XCII 12). Il cambio di copertura sta nel modulo in fondo. */
     B.cilindro(2.8,3.05,0,0,0,P.intonaco,null,44);
     [1.22,2.2,3.02].forEach(function(y){ B.cilindro(2.87,.09,0,y,0,P.marmo,null,44); });
-    for(var gr=0;gr<7;gr++) B.cilindro(2.74-gr*.075,.09,0,3.05+gr*.08,0,gr?P.oro:P.marmo,null,40);                                // i sette gradoni
-    B.cupola(2.24,0,3.6,0,P.oro,.44,.2);                                                                                            // calotta con l'occhio di 9 m
+    for(var gr=0;gr<7;gr++) B.cilindro(2.74-gr*.075,.09,0,3.05+gr*.08,0,gr?P.bronzo:P.marmo,null,40);                                // i sette gradoni
+    B.cupola(2.24,0,3.6,0,P.bronzo,.44,.2);                                                                                            // calotta con l'occhio di 9 m; 6 dicembre 2026 (giro 4a): bronzo e non più oro, perché Platner e Ashby (Pantheon) e il Liber Pontificalis (LXXVIII 3) dicono tegole di bronzo, non dorate
     /* Avancorpo: il blocco fra pronao e rotonda, col secondo frontone più alto di quello del pronao; la punta arriva poco sotto la cima del tamburo (forma dalle foto, a memoria). */
     B.scatola(3.44,2.42,1.25,0,0,3,P.intonaco).scatola(3.5,.1,1.3,0,2.35,3,P.marmo).falde(1.3,.55,3.5,0,2.45,3,P.bronzo,PI/2,P.marmo);      // 27 novembre 2026: l'avancorpo alto 2,42 e non 2,45, sotto la cornice: le due facce di sopra stavano alla stessa quota
     /* Pronao, 34 x 13,6 m (Platner; 34,2 x 15,6 per Ziolkowski), rialzato di 1,3 m sulla piazza: otto colonne di granito grigio in fronte, quattro di granito rosa

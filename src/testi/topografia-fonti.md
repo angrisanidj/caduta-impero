@@ -3234,3 +3234,97 @@ Quindi: il passaggio verso il Colosseo era sotterraneo e non si disegna (una rig
 | Castrense dopo il 271 | — | (riserva 664 la dava ancora con la sabbia) | guardato: dentro le mura l'arena è il terreno del modello, la sabbia c'è solo fino al 271 | nulla da cambiare |
 | Horti di Domizia | Platner e Ashby, «Horti» (https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Horti.html, letta oggi): «on the right bank of the Tiber», «They contained within their limits the mausoleum of Hadrian», «as late as the time of Aurelian» | un viale con pini radi su un lato, uno di traverso che finiva nel prato; alberi che crescevano senza cura solo dal 537 | viale fra due filari di cipressi (passo 26 m, per il peso sul telefono); il viale di traverso arriva al recinto basso del mausoleo, con un varco di 4 m sul lato est; i viali (voce `hortidomitiaeviali`) dal 275 si coprono d'erba e nel 380 spariscono; gli alberi piantati crescono senza cura dal 275 e fra il 280 e il 360 nascono fichi e olmi | la fonte non descrive il giardino: tutto il disegno, il varco e gli anni sono schema, detti in scheda |
 | Allenamento | Smith, «Gladiatores» e «Palus», letti il 5 dicembre (src/testi/vita-roma-fonti.md) | scambio uguale ogni 2,6 s, verga uguale alla spada e orizzontale, nessuna ombra | per ogni coppia guardia, scambio (attacco e parata, le spade si incontrano) e, ogni tre-cinque scambi, la pausa col maestro che entra e corregge; tempi diversi per coppia; bastone sottile tenuto basso; il palo colpito da un altro lato ogni sei colpi; la macchia d'appoggio dei passanti | tutto il ritmo è schema; niente scudi (le fonti lette parlano solo della spada di legno) |
+
+## Giro 4a: luce, tetti, muri (6 dicembre 2026)
+
+Nasce dalla rassegna coi voti (`src/design/voti-monumenti.md`): facce in ombra quasi nere (circa 69 righe, soprattutto nell'800), superfici lisce (75), tetti lisci e bronzo giallo pieno (18 più le insulae), aperture nere (10). Questa sezione è scritta passo per passo.
+
+### A1. Che cosa è vero: le fotografie guardate (Wikimedia Commons, restano fuori dalla pagina)
+
+Misura: luminanza media (Rec. 709 sui valori sRGB a 8 bit) di un rettangolo scelto a mano su una faccia al sole e su una in ombra dello stesso materiale; rettangoli e script in `scratchpad/g4a/foto_misura.py` (fuori dal repository).
+
+| Fotografia | Autore, licenza | Sole | Ombra | Rapporto | Tinta dell'ombra |
+|---|---|---|---|---|---|
+| «L06 895 Aurelianische Mauer, Porta San Sebastiano.jpg» (mura, torre al sole e muro di mattone in ombra dentro un risvolto) | Falk2, CC BY-SA 4.0 | 203 | 59 | 0,29 | appena più fredda del sole (blu su rosso 0,80 contro 0,74) |
+| «Basilica of Maxentius.JPG» (pilone di mattone in ombra, fondo al sole) | Livioandronico2013, CC BY-SA 4.0 | 134 | 50 | 0,37 | appena più fredda (0,80 contro 0,75) |
+| «Basilica Maxentius Constantine Rome.jpg» (muro al sole, cassettoni della volta dentro l'arco, in ombra) | Jebulon, CC0 | 186 | 59 | 0,32 | calda (blu su rosso 0,28): il riflesso del mattone e del suolo |
+| «Roma, Piazza di Pietra - Tempio di Adriano~2017.jpg» (colonna al sole, fusti sotto il portico) | Broenberr, CC BY-SA 4.0 | 146 | 28 | 0,19 | grigio neutro: ombra profonda di portico, non ombra aperta |
+| «Pyramid of Cestius, Rome.jpg», «Piramide Cestia.jpg» (le due facce) | Stefano Costantini, CC BY-SA 2.0; Livioandronico2013, CC BY-SA 4.0 | 143 e 188 | 148 e 183 | circa 1 | tutte e due al sole: non servono per l'ombra |
+| «Colosseum in Rome, Italy - April 2007.jpg», «Colosseo 2020.jpg» | Diliff, CC BY-SA 2.5; CC BY-SA 4.0 | — | — | — | di sera o all'imbrunire: scartate |
+| «Castor and Pollux Temple Forum Romanum, Rome.jpg», «Temple of Castor and Pollux in Rome (1).jpg», «Tratto di Mura Aureliane vicino Porta San Sebastiano 050.jpg» | Jebulon, CC0; Tournasol7, CC BY-SA 4.0; nicolò musmeci, pubblico dominio | — | — | — | guardate; i rettangoli non stavano su facce dello stesso materiale: scartate |
+
+Conclusione: una faccia in ombra aperta sta fra il 29 e il 37% della stessa faccia al sole; un vano o un portico profondo fra il 19 e il 32%, di un bruno caldo dove c'è riflesso. Nessun nero pieno nelle ombre aperte.
+
+### A0-A3. Le 25 vedute fisse, prima e dopo
+
+Vedute in `scratchpad/g4a/viste-luce.json` (da terra a 1,7 m e a mezza distanza, 300, 400 e 800), catture a «media», 1280 x 800. Le facce non sono scelte a mano ma da una maschera calcolata nella pagina (`maschera.js`): la scena ridisegnata con un materiale bianco illuminato solo dal sole (dove la faccia è al sole) e con le normali (facce verticali, rivolte al sole o no); classe «sole» = faccia verticale rivolta al sole e illuminata, «ombra» = faccia verticale rivolta via dal sole, «portata» = rivolta al sole ma in ombra portata. La stessa maschera, fatta sulla versione di prima, serve al dopo (la forma non cambia). «Quasi nero» = quota dei pixel d'ombra sotto 30.
+
+| Veduta | sole prima | ombra prima | rapporto prima | quasi nero prima | sole dopo | ombra dopo | rapporto dopo | quasi nero dopo | sole p98 dopo |
+|---|---|---|---|---|---|---|---|---|---|
+| adriano-fronte-300 | 195 | 85 | 0.43 | 4% | 197 | 97 | 0.49 | 1% | 206 |
+| adriano-fronte-800 | 101 | 26 | 0.25 | 81% | 104 | 51 | 0.49 | 4% | 168 |
+| caracalla-mezza-300 | 150 | 60 | 0.40 | 21% | 153 | 73 | 0.48 | 5% | 221 |
+| castori-300 | 214 | 86 | 0.40 | 1% | 215 | 94 | 0.44 | 0% | 243 |
+| castori-800 | 121 | 18 | 0.15 | 89% | 124 | 38 | 0.30 | 35% | 197 |
+| circo-fuori-300 | 136 | 42 | 0.31 | 38% | 137 | 55 | 0.40 | 24% | 193 |
+| circo-fuori-800 | 134 | 54 | 0.40 | 63% | 134 | 71 | 0.53 | 18% | 169 |
+| colosseo-mezza-300 | 158 | 68 | 0.43 | 17% | 161 | 80 | 0.50 | 5% | 233 |
+| colosseo-terra-300 | 181 | 92 | 0.51 | 4% | 183 | 101 | 0.55 | 1% | 239 |
+| colosseo-terra-800 | 105 | 63 | 0.60 | 45% | 111 | 77 | 0.70 | 9% | 213 |
+| curia-300 | 165 | 81 | 0.49 | 17% | 168 | 89 | 0.53 | 8% | 240 |
+| fori-mezza-300 | 175 | 82 | 0.47 | 10% | 178 | 93 | 0.52 | 2% | 235 |
+| fori-mezza-800 | 96 | 27 | 0.28 | 73% | 100 | 46 | 0.46 | 29% | 218 |
+| laterano-sagrato-800 (solo facce in ombra) | — | 43 | — | 14% | — | 63 | — | 1% | — |
+| ludus-porta-300 | 128 | 39 | 0.31 | 30% | 132 | 63 | 0.48 | 0% | 213 |
+| palatino-foro-300 | 162 | 45 | 0.28 | 8% | 166 | 64 | 0.39 | 0% | 237 |
+| palatino-foro-800 | 88 | 9 | 0.11 | 100% | 94 | 40 | 0.42 | 9% | 179 |
+| pantheon-piazza-300 | 151 | 66 | 0.44 | 4% | 158 | 81 | 0.51 | 1% | 240 |
+| pantheon-piazza-800 | 102 | 23 | 0.22 | 81% | 111 | 47 | 0.43 | 12% | 207 |
+| pietro-sagrato-400 | 134 | 106 | 0.79 | 9% | 141 | 118 | 0.84 | 0% | 219 |
+| pietro-sagrato-800 | 121 | 81 | 0.66 | 40% | 126 | 96 | 0.76 | 2% | 193 |
+| ponteelio-300 | 122 | 88 | 0.72 | 2% | 124 | 98 | 0.79 | 0% | 174 |
+| portaappia-300 | 186 | 86 | 0.47 | 3% | 187 | 100 | 0.54 | 0% | 238 |
+| portaappia-800 | 140 | 53 | 0.38 | 50% | 142 | 72 | 0.51 | 1% | 208 |
+| suburra-via-300 | 141 | 44 | 0.31 | 37% | 149 | 60 | 0.40 | 14% | 230 |
+
+I rapporti sono medie su tutte le facce dell'inquadratura (materiali diversi insieme: a San Pietro e a ponte Elio la faccia al sole è soprattutto lastricato chiaro e l'ombra è marmo, per questo il rapporto supera 0,7). Il confronto vale riga per riga, prima e dopo.
+
+Perché nell'800 si faceva nero: la luce è la stessa del 300 (il sole un poco più forte), ma la pietra vecchia è più scura; la curva dei toni ACES ha un piede ripido, e sotto circa un decimo della luce di una faccia al sole porta tutto quasi al nero. Spegnere la patina (`?patina=0`) o l'occlusione d'ambiente (`?ao=0`) non cambiava quasi nulla (Castori 800: ombra 18, 19, 20).
+
+Che cosa è cambiato (`js/base.js`, `js/costruttore.js`), scelte nostre di resa:
+1. Il piede della curva dei toni (`rmPiede` nel pezzo di three `tonemapping_pars_fragment`): sotto circa un ottavo del bianco la curva si alza di poco, il nero vero resta nero, sopra la curva è quella di prima; il colore resta il suo (sei decimi in proporzione, quattro in grigio). Vale di giorno; di notte e nella penombra dell'interno dell'800 è spento (un numero nascosto nell'esposizione: con zero la curva è identica a quella di prima, provato: notte e interno con gli stessi valori di luce di prima).
+2. Il riflesso del suolo (il colore «di sotto» della luce dell'emisfero) da un bruno scuro (7c6b55) a uno più chiaro e caldo (9e8b6f): tocca solo le facce verticali e quelle rivolte in giù (sotto cornici, volte, architravi); suolo, tetti e ombra portata sul lastricato no. Non in «bassa», non di notte, non nell'interno dell'800.
+3. I vani disegnati (`P.ombra`: porte, finestre, archi chiusi da una lastra scura) non prendono più il sole e sono un bruno scuro (6b5240) al posto del nero: restano più bui della faccia in ombra attorno. Solo sulle facce verticali (la pietra nera del Lapis Niger resta com'era). I fornici aperti (geometria vera) non cambiano.
+`?tono=prima` rimette curva e riflesso di prima, per le prove.
+
+Telefono (393 x 852, densità 3, gradino «telefono»), stesse vedute e stessa maschera, prima | dopo:
+
+| Veduta | sole | ombra | rapporto | quasi nero | ombra portata | sole p98 |
+|---|---|---|---|---|---|---|
+| adriano-fronte-800 | — / — | 22 / 50 | — | 86% / 1% | — | — |
+| castori-300 | 216 / 218 | — | — | — | 88 / 99 | 244 / 244 |
+| castori-800 | 139 / 144 | 41 / 65 | 0,30 / 0,45 | 80% / 0% | 21 / 49 | 198 / 199 |
+| colosseo-terra-300 | 203 / 205 | 116 / 124 | 0,57 / 0,61 | 1% / 0% | 60 / 82 | 239 / 240 |
+| fori-mezza-800 | 132 / 135 | 42 / 62 | 0,32 / 0,46 | 61% / 5% | 22 / 49 | 227 / 227 |
+| palatino-foro-800 | 96 / 101 | 11 / 42 | 0,11 / 0,42 | 100% / 3% | 3 / 25 | 167 / 167 |
+| portaappia-800 | 141 / 144 | 64 / 79 | 0,45 / 0,55 | 39% / 2% | 67 / 85 | 186 / 187 |
+
+Controlli: notte (Castori e Colosseo col bottone «Notte»): media dell'immagine uguale, 0,1% e 1,3% dei pixel cambiati di poco; interno dell'800 (`?prova=scena&anno=800`, dentro la basilica): esposizione 0,9 e colore del suolo dell'emisfero identici a prima; Tevere dall'alto da 126,6 a 129,8 di media, Foro da terra da 140,6 a 145,2 (un poco più chiari, non slavati).
+
+Peso e compilazione: nessun disegno, triangolo o programma in più (collaudo del 6 dicembre: vista d'insieme uguale in tutti gli anni, «Nessuna classe peggiorata»); ricompilando tutti i programmi della pagina tre volte, alternando le due versioni: prima 64 programmi in 8,3-10,4 s (circa 130 ms l'uno), dopo 63 in 7,9-9,5 s (circa 127 ms l'uno): nessun aumento. Banco da telefono (393 x 852, densità 3, processore 4x, tempo della scheda grafica, mediana di 150 fotogrammi), tre coppie alternate, più quattro per la vista d'insieme col gradino «telefono»: disegni e triangoli uguali; Foro e Suburra entro 1 ms (per esempio Foro 800 «telefono» 19,7 / 18,9 / 18,0 prima e 18,7 / 18,4 / 18,1 dopo); vista d'insieme col gradino «telefono», sette coppie, mediana 19,9 prima e 20,2 dopo nel 300, 21,8 e 22,8 nell'800, con lo scarto fra misure uguali da 19 a 28 ms: entro il rumore; «massima» con `?densita=fissa` entro 1-2 ms in tutte le vedute.
+
+### B. Tetti e bronzo
+
+Fonti lette: Platner e Ashby, «Pantheon» (letta il 6 dicembre sul sito di LacusCurtius): «Constantius II removed the bronze tiles in 663 (LP LXXVIII.3)», poi il tetto di piombo di Gregorio III; la voce non dice che le tegole fossero dorate (dorato era il soffitto a cassettoni dentro: «originally gilded»). Per il tempio di Venere e Roma resta la frase già letta («covered with gilt tiles»), per Giove Capitolino Procopio (metà del tetto di bronzo dorato portato via nel 455). Quindi:
+- la cupola del Pantheon e i suoi sette gradoni passano da `P.oro` (giallo dorato) a `P.bronzo` (`js/monumenti.js`); la scheda lo dice alla data 663; la scheda del tempio del Sole («di bronzo dorato, come il tetto del Pantheon») ora dice «di bronzo»;
+- Venere e Roma e Giove restano dorati; Ulpia e San Pietro restano di bronzo.
+
+Resa (scelte nostre, dette nel piede): sulle coperture (tipo 1 dello shader dei monumenti e dei materiali con i conci: chiese minori, mura, ponti) le file del tetto romano, tegola piana e coppo sul giunto, passo di 50 cm attraverso la falda e corso di 55 cm lungo la pendenza, misure prese a occhio e non da una fonte letta; il coppo più chiaro sul dorso e più scuro ai fianchi, la gola d'ombra accanto, l'orlo della tegola di sopra, un poco di tono diverso da tegola a tegola; sulle cupole anelli e spicchi (160 file attorno). Si vede pieno sopra i 6,7 pixel per passo e sparisce sotto i 3,3: in pratica da meno di 40-60 m; più lontano il tetto è come prima. Il bronzo e l'oro delle coperture hanno un poco di metallo (0,35) e sono meno ruvidi (0,62), così il sole fa un riflesso che si sposta guardando; il metallo si spegne col piombo e col bronzo brunito. Le case (`js/citta.js`) hanno già la loro trama di coppi e non cambiano. Prima prova scartata: il coppo modellato piegando la normale (si vedeva meglio, ma la compilazione degli shader dei monumenti cresceva del 20-30%).
+
+### C. Conci e filari
+
+Prima i conci finti dei muri erano di 3,6 x 1,8 m su tutti i muri, mattone compreso (gli archi del 5 dicembre già 1,44 x 0,72). Ora (`CONCI_T` in `js/costruttore.js`): blocchi di 1,2 x 0,6 m (misura a occhio di un blocco a misura d'uomo, nessuna fonte letta per i singoli monumenti; scelta di resa) con giunti di 4 cm, su pietra, travertino, tufo, marmo e intonaco a finti blocchi; il mattone (riconosciuto dal colore) non ha più blocchi ma filari: corsi di 5,8 cm, mattoni di 42 cm sfalsati a caso (misure a occhio, nessuna fonte letta), malta più chiara, visibili solo da pochi metri (pieni sopra i 6 pixel per corso); più lontano, macchie di 80 x 35 cm di mattoni di tinta diversa. Le stesse regole valgono per mura, porte, ponti e acquedotti (`js/mura.js` usa lo stesso materiale con i conci). Archi con la fotografia: invariati.
+
+Prova del tremolio (due catture a mezzo grado di distanza, pixel cambiati di oltre 12 livelli, prima | dopo): Foro a 100 m 18,1 | 16,8%; Foro a 300 m 37,3 | 37,1%; Pantheon a 100 m 18,3 | 18,2%; Pantheon a 300 m 26,0 | 25,9%; mura a 100 m 10,2 | 10,2%; Colosseo a 100 m 53,4 | 53,3%; Laterano a 100 m 15,8 | 15,6%. Con una prima soglia più bassa (pieno sopra i 5 pixel) il Foro e il Laterano a 100 m salivano di 3 punti e si vedevano archi di moiré sui tetti: scartata.
+
+Compilazione (tutti i programmi della pagina ricompilati tre volte, coppie alternate, il minimo): prima 8,69 s e 8,00 s, dopo 9,24 s e 8,49 s (+6%); i programmi dei monumenti +9-14%. Collaudo completo: nessuna classe peggiorata, peso uguale in tutti gli anni (disegni, triangoli, programmi adoperati); costruzione della pagina 22,9 s (base 20,8, prima metà 19,6: il numero balla di qualche secondo da un giro all'altro).

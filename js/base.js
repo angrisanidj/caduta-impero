@@ -179,6 +179,17 @@ RM.VESTE=!!(renderer.capabilities && renderer.capabilities.isWebGL2) && !/[?&]ve
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,piccolo?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.07;
+/* Le ombre che non diventano nere (6 dicembre 2026, giro 4a; la rassegna coi voti: «facce in ombra quasi nere», circa 69 righe, soprattutto nell'800).
+   La curva dei toni ACES ha un piede ripido: sotto un decimo della luce di una faccia al sole tutto finisce quasi nero. Nel 300 le facce in ombra stavano al 30-50% della stessa
+   faccia al sole, come nelle fotografie di Roma in pieno sole (misure in src/testi/topografia-fonti.md, «Giro 4a»); nell'800, con la pietra più scura e sporca, cadevano nel piede
+   della curva e scendevano al 10-25%, con fino al 100% dei pixel quasi neri: Palatino, fori, porte, la fronte del tempio di Adriano. Qui il piede della curva si alza un poco
+   (rmPiede): solo la parte più scura (sotto circa un ottavo del bianco), il nero vero resta nero, il resto della curva non cambia. Il colore resta il suo (si alza per sei decimi
+   in proporzione, per quattro in grigio). Di notte e nella penombra dell'interno dell'800 no: quanto vale lo dice un numero nascosto dentro l'esposizione (rmT, sopra 8: si veda
+   tonoOmbre più sotto), perché three la passa da sé a tutti i programmi; con rmT a zero la curva è identica a quella di prima. ?tono=prima la spegne, per le prove. */
+THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment
+  .replace('color *= toneMappingExposure / 0.6;','float rmT = floor( toneMappingExposure / 8.0 ); color *= ( toneMappingExposure - 8.0 * rmT ) / 0.6;')
+  .replace(/color = ACESOutputMat \* color;\s*return saturate\( color \);/,'color = ACESOutputMat * color; if( rmT > 0.5 ){ float rmY = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0 ); float rmPiede = 0.03 * ( rmT / 64.0 ) * smoothstep( 0.0, 0.004, rmY ) * ( 1.0 - smoothstep( 0.012, 0.1, rmY ) ); color += rmPiede * mix( vec3( 1.0 ), clamp( max( color, 0.0 ) / max( rmY, 0.0001 ), 0.0, 3.0 ), 0.6 ); } return saturate( color );');
+RM.tonoPrima=/[?&]tono=prima/.test(location.search);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
 contenitore.appendChild(renderer.domElement);
 RM.col=function(hex){ return new THREE.Color(hex).convertSRGBToLinear(); };
@@ -1481,13 +1492,24 @@ var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(0xb4cbeb), 
 RM.hazeK={value:1}; RM.moduli.push(function(anno){ RM.hazeK.value=1-.45*RM.sfuma(560,760,anno); });      // 27 novembre 2026: quanta foschia della distanza (si veda VESTE_POST_C); una scelta di resa, non una notizia: il 300 non cambia
 RM.hazeU={value:new THREE.Color(0xc9d3da)}; var HAZE_G=new THREE.Color(0xc9d3da), HAZE_N=new THREE.Color(0x1a2236);      // colore della foschia, già in sRGB: si mescola nella passata dei contorni
 var SOLE_TARDO=RM.col(0xffbf80);      // il sole più caldo degli anni tardi
+/* il piede della curva dei toni (si veda rmPiede, in testa al file): pieno di giorno, zero di notte e nella penombra dell'interno dell'800 (LUMI800.uPen di js/scene-tappe.js, 0,3 dentro, 1 fuori) */
+/* Il riflesso del suolo (stesso giro): la luce che la terra e il lastricato al sole rimandano sulle facce verticali e sotto cornici, volte e architravi. Era un bruno scuro
+   (7c6b55), circa un settimo di ciò che rimanda un suolo chiaro colpito dal sole a 27 gradi; ora è un poco più chiaro (RIMB, 9e8b6f; una versione più chiara, e6cfae, appiattiva troppo il 300). Tocca solo le facce verticali (per metà) e quelle
+   rivolte in giù (per intero): il suolo, i tetti e l'ombra portata sul lastricato restano come prima. Solo con la veste (non in «bassa», che resta com'era), non di notte
+   (la notte ha il suo colore), non nella penombra dell'interno dell'800. ?tono=prima rimette il bruno di prima. */
+var ESPO=1.07, PIEDE_ORA=-1, PEN=1, RIMB=RM.col(0x9e8b6f);
+function suoloEmi(){ emi.groundColor.copy(G.emiGiu); if(G===G2 && !RM.tonoPrima) emi.groundColor.lerp(RIMB,PEN); emi.groundColor.lerp(N.emiGiu,RM.notte||0); }
+function tonoOmbre(daLuce){ var p=1, l8=RM.prova800&&RM.prova800.lumi; if(l8) p=Math.max(0,Math.min(1,(l8.uPen.value-.3)/.7));
+  if(p!==PEN){ PEN=p; if(!daLuce) suoloEmi(); }
+  var q=RM.tonoPrima?0:(1-(RM.notte||0))*p, k=Math.round(q*64); if(k===PIEDE_ORA && renderer.toneMappingExposure===ESPO+8*k) return; PIEDE_ORA=k; renderer.toneMappingExposure=ESPO+8*k; }
+RM.tonoOmbre=tonoOmbre;
 RM.applicaLuce=function(n){
-  G=RM.vesteU.value>.5?G2:G1; RM.hazeU.value.copy(HAZE_G).lerp(HAZE_N,n); renderer.toneMappingExposure=RM.vesteU.value>.5?G2.esp:1.07;
-  RM.notte=n; var v=RM.velo*(1-n);
+  G=RM.vesteU.value>.5?G2:G1; RM.hazeU.value.copy(HAZE_G).lerp(HAZE_N,n); ESPO=RM.vesteU.value>.5?G2.esp:1.07; RM.notte=n; tonoOmbre(true);
+  var v=RM.velo*(1-n);
   cielo.material.uniforms.alto.value.copy(G.alto).lerp(N.alto,n).lerp(VELO.alto,v*.85); cielo.material.uniforms.basso.value.copy(G.basso).lerp(N.basso,n).lerp(VELO.basso,v*.85);
   scene.fog.color.copy(cielo.material.uniforms.basso.value);
   var td=(RM.tardo||0)*(1-n);      // la luce degli anni tardi (si veda RM.tardo): zero fino al 550 e di notte
-  emi.color.copy(G.emiSu).lerp(N.emiSu,n); emi.groundColor.copy(G.emiGiu).lerp(N.emiGiu,n); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
+  emi.color.copy(G.emiSu).lerp(N.emiSu,n); suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
   sole.color.copy(G.sole).lerp(SOLE_TARDO,.35*td).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(G.iSole+(N.iSole-G.iSole)*n)*(1-.62*v)*(1+.15*td);
   if(FIUME_VAR) RM.notteFiume.value=n; else RM.matFiume.color.copy(fiumeG).lerp(fiumeN,n);      // le varianti in prova scuriscono l'acqua nello shader
   RM.stelle.material.opacity=n*.9;
@@ -2329,6 +2351,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     post.mat.uniforms.notte.value=RM.notte||0;
     post.mat.uniforms.sfoca.value=RM.sfuma(70,260,camera.position.distanceTo(controlli.target));      // l'effetto «plastico» sfoca i bordi solo da lontano: da vicino si vuole vedere nitido
     for(var ci=0;ci<avvio.carico;ci++){ renderer.setRenderTarget(post.tela); renderer.render(scene,camera); }      // la misura d'avvio: la scena disegnata una o due volte in più, di nascosto (la tela si ridisegna qui sotto)
+    tonoOmbre();      // il piede della curva dei toni segue la penombra dell'interno dell'800 (si veda tonoOmbre)
     var sAd=RM.scalaAdatta.scala(); RM.scalaAdatta.inizio();
     post.disegna(scene,camera,sAd); RM.scalaAdatta.fine();      // la scala adattiva (si veda RM.scalaAdatta): la parte della tela in cui si disegna questo fotogramma
   } else { RM.occhio(camera,renderer.domElement.height); renderer.render(scene,camera); }
