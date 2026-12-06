@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-06T17:05:41.363Z",
- "commit": "978585b",
- "costruzione_ms": 25279,
+ "quando": "2026-12-06T19:05:28.174Z",
+ "commit": "576ee77",
+ "costruzione_ms": 27422,
  "anni": {
   "235": {
    "anno": 235,
@@ -3185,6 +3185,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -3263,15 +3272,6 @@
        "quanto": 102,
        "dove": "San Giovanni in Laterano (31 m)",
        "monumento": "castranova",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
        "tipo": "sepolto"
       },
       {
@@ -3517,8 +3517,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -4773,7 +4773,7 @@
        "z": 906.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (156 m)"
+       "dove": "Settizodio (153 m)"
       },
       {
        "punti": 1,
@@ -4781,7 +4781,7 @@
        "z": 925.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (174 m)"
+       "dove": "Settizodio (172 m)"
       },
       {
        "punti": 1,
@@ -4789,7 +4789,7 @@
        "z": 908.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (156 m)"
+       "dove": "Settizodio (154 m)"
       },
       {
        "punti": 1,
@@ -4797,7 +4797,7 @@
        "z": 890.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (133 m)"
+       "dove": "Settizodio (131 m)"
       },
       {
        "punti": 2,
@@ -4805,7 +4805,7 @@
        "z": 877.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (120 m)"
+       "dove": "Settizodio (118 m)"
       },
       {
        "punti": 1,
@@ -4813,7 +4813,7 @@
        "z": 885.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (128 m)"
+       "dove": "Settizodio (126 m)"
       },
       {
        "punti": 1,
@@ -4829,7 +4829,7 @@
        "z": 871,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (109 m)"
+       "dove": "Settizodio (107 m)"
       },
       {
        "punti": 1,
@@ -4837,7 +4837,7 @@
        "z": 938.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (190 m)"
+       "dove": "Settizodio (188 m)"
       },
       {
        "punti": 1,
@@ -4885,7 +4885,7 @@
        "z": 894.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (133 m)"
+       "dove": "Settizodio (131 m)"
       },
       {
        "punti": 1,
@@ -4893,7 +4893,7 @@
        "z": 846.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (81 m)"
+       "dove": "Settizodio (78 m)"
       },
       {
        "punti": 1,
@@ -5925,7 +5925,7 @@
        "z": 816.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (61 m)"
+       "dove": "Settizodio (59 m)"
       },
       {
        "punti": 1,
@@ -6141,7 +6141,7 @@
        "z": 906.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (152 m)"
+       "dove": "Settizodio (150 m)"
       },
       {
        "punti": 1,
@@ -6165,7 +6165,7 @@
        "z": 683.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (92 m)"
+       "dove": "Settizodio (89 m)"
       },
       {
        "punti": 1,
@@ -6469,7 +6469,7 @@
        "z": 913.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (164 m)"
+       "dove": "Settizodio (161 m)"
       },
       {
        "punti": 1,
@@ -6573,7 +6573,7 @@
        "z": 852.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (94 m)"
+       "dove": "Settizodio (92 m)"
       },
       {
        "punti": 1,
@@ -6621,7 +6621,7 @@
        "z": 920.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (168 m)"
+       "dove": "Settizodio (166 m)"
       },
       {
        "punti": 1,
@@ -6661,7 +6661,7 @@
        "z": 757,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (41 m)"
+       "dove": "Settizodio (38 m)"
       },
       {
        "punti": 1,
@@ -6749,7 +6749,7 @@
        "z": 874.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (110 m)"
+       "dove": "Settizodio (108 m)"
       },
       {
        "punti": 1,
@@ -6877,7 +6877,7 @@
        "z": 921.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (166 m)"
+       "dove": "Settizodio (164 m)"
       },
       {
        "punti": 1,
@@ -7029,7 +7029,7 @@
        "z": 864.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (106 m)"
+       "dove": "Settizodio (104 m)"
       },
       {
        "punti": 1,
@@ -7173,7 +7173,7 @@
        "z": 899.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (146 m)"
+       "dove": "Settizodio (144 m)"
       },
       {
        "punti": 1,
@@ -7245,7 +7245,7 @@
        "z": 925,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (176 m)"
+       "dove": "Settizodio (174 m)"
       },
       {
        "punti": 1,
@@ -7441,16 +7441,16 @@
     }
    },
    "tempi": {
-    "prepara": 1502,
-    "strade": 583,
-    "piani": 150,
-    "acquedotti": 11,
-    "appoggio": 100,
-    "scale": 56,
-    "ingressi": 37,
-    "ingombri": 455,
-    "facce": 166,
-    "gente": 185
+    "prepara": 1426,
+    "strade": 600,
+    "piani": 159,
+    "acquedotti": 14,
+    "appoggio": 108,
+    "scale": 70,
+    "ingressi": 56,
+    "ingombri": 785,
+    "facce": 218,
+    "gente": 148
    },
    "dati": {
     "tappe": 59,
@@ -7465,13 +7465,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1861195,
+    "triangoli": 1866355,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3844
+   "ms": 4001
   },
   "300": {
    "anno": 300,
@@ -10655,6 +10655,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -10724,15 +10733,6 @@
        "quanto": 102,
        "dove": "San Giovanni in Laterano (31 m)",
        "monumento": "castranova",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
        "tipo": "sepolto"
       },
       {
@@ -10987,8 +10987,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -12226,7 +12226,7 @@
        "z": 906.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (156 m)"
+       "dove": "Settizodio (153 m)"
       },
       {
        "punti": 1,
@@ -12234,7 +12234,7 @@
        "z": 925.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (174 m)"
+       "dove": "Settizodio (172 m)"
       },
       {
        "punti": 1,
@@ -12242,7 +12242,7 @@
        "z": 908.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (156 m)"
+       "dove": "Settizodio (154 m)"
       },
       {
        "punti": 1,
@@ -12250,7 +12250,7 @@
        "z": 890.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (133 m)"
+       "dove": "Settizodio (131 m)"
       },
       {
        "punti": 2,
@@ -12258,7 +12258,7 @@
        "z": 877.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (120 m)"
+       "dove": "Settizodio (118 m)"
       },
       {
        "punti": 1,
@@ -12266,7 +12266,7 @@
        "z": 885.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (128 m)"
+       "dove": "Settizodio (126 m)"
       },
       {
        "punti": 1,
@@ -12282,7 +12282,7 @@
        "z": 871,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (109 m)"
+       "dove": "Settizodio (107 m)"
       },
       {
        "punti": 1,
@@ -12330,7 +12330,7 @@
        "z": 894.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (133 m)"
+       "dove": "Settizodio (131 m)"
       },
       {
        "punti": 1,
@@ -12338,7 +12338,7 @@
        "z": 846.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (81 m)"
+       "dove": "Settizodio (78 m)"
       },
       {
        "punti": 1,
@@ -13386,7 +13386,7 @@
        "z": 649,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (123 m)"
+       "dove": "Settizodio (121 m)"
       },
       {
        "punti": 1,
@@ -13530,7 +13530,7 @@
        "z": 906.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (152 m)"
+       "dove": "Settizodio (150 m)"
       },
       {
        "punti": 1,
@@ -13874,7 +13874,7 @@
        "z": 913.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (164 m)"
+       "dove": "Settizodio (161 m)"
       },
       {
        "punti": 1,
@@ -13962,7 +13962,7 @@
        "z": 852.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (94 m)"
+       "dove": "Settizodio (92 m)"
       },
       {
        "punti": 1,
@@ -14034,7 +14034,7 @@
        "z": 920.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (168 m)"
+       "dove": "Settizodio (166 m)"
       },
       {
        "punti": 1,
@@ -14074,7 +14074,7 @@
        "z": 757,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (41 m)"
+       "dove": "Settizodio (38 m)"
       },
       {
        "punti": 1,
@@ -14138,7 +14138,7 @@
        "z": 874.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (110 m)"
+       "dove": "Settizodio (108 m)"
       },
       {
        "punti": 1,
@@ -14274,7 +14274,7 @@
        "z": 921.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (166 m)"
+       "dove": "Settizodio (164 m)"
       },
       {
        "punti": 1,
@@ -14386,7 +14386,7 @@
        "z": 881,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (125 m)"
+       "dove": "Settizodio (123 m)"
       },
       {
        "punti": 1,
@@ -14926,16 +14926,16 @@
     }
    },
    "tempi": {
-    "prepara": 986,
-    "strade": 477,
-    "piani": 122,
-    "acquedotti": 10,
-    "appoggio": 112,
-    "scale": 41,
-    "ingressi": 29,
-    "ingombri": 399,
-    "facce": 138,
-    "gente": 141
+    "prepara": 1056,
+    "strade": 462,
+    "piani": 123,
+    "acquedotti": 11,
+    "appoggio": 110,
+    "scale": 80,
+    "ingressi": 43,
+    "ingombri": 499,
+    "facce": 137,
+    "gente": 171
    },
    "dati": {
     "tappe": 59,
@@ -14950,13 +14950,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2086140,
+    "triangoli": 2091300,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2826
+   "ms": 3068
   },
   "410": {
    "anno": 410,
@@ -18204,6 +18204,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -18273,15 +18282,6 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
        "tipo": "sepolto"
       },
       {
@@ -18561,8 +18561,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -19552,16 +19552,16 @@
     }
    },
    "tempi": {
-    "prepara": 1172,
-    "strade": 450,
-    "piani": 125,
-    "acquedotti": 8,
+    "prepara": 1103,
+    "strade": 488,
+    "piani": 170,
+    "acquedotti": 9,
     "appoggio": 94,
-    "scale": 54,
-    "ingressi": 44,
-    "ingombri": 549,
-    "facce": 157,
-    "gente": 151
+    "scale": 65,
+    "ingressi": 47,
+    "ingombri": 533,
+    "facce": 153,
+    "gente": 125
    },
    "dati": {
     "tappe": 59,
@@ -19576,13 +19576,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 2178373,
+    "triangoli": 2183533,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3264
+   "ms": 3260
   },
   "550": {
    "anno": 550,
@@ -22818,6 +22818,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -22887,15 +22896,6 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
        "tipo": "sepolto"
       },
       {
@@ -23193,8 +23193,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -23415,8 +23415,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -24053,7 +24053,7 @@
        "z": 848.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (90 m)"
+       "dove": "Settizodio (88 m)"
       },
       {
        "punti": 1,
@@ -24215,7 +24215,7 @@
        "z": 848.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (90 m)"
+       "dove": "Settizodio (88 m)"
       },
       {
        "punti": 1,
@@ -24579,16 +24579,16 @@
     }
    },
    "tempi": {
-    "prepara": 1428,
-    "strade": 672,
-    "piani": 173,
+    "prepara": 1221,
+    "strade": 711,
+    "piani": 157,
     "acquedotti": 10,
-    "appoggio": 327,
-    "scale": 118,
-    "ingressi": 132,
-    "ingombri": 684,
-    "facce": 238,
-    "gente": 21
+    "appoggio": 103,
+    "scale": 57,
+    "ingressi": 42,
+    "ingombri": 462,
+    "facce": 158,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
@@ -24603,13 +24603,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2806357,
+    "triangoli": 2811517,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4561
+   "ms": 3452
   },
   "800": {
    "anno": 800,
@@ -27872,6 +27872,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -27944,20 +27953,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
-       "tipo": "sepolto"
-      },
-      {
        "x": 231.6,
        "z": 863.8,
        "che": "fangocirco, senza nome a (0, 710), Circo Massimo (come: circo): sospeso di 85 cm",
        "quanto": 85,
-       "dove": "Settizodio (87 m)",
+       "dove": "Settizodio (85 m)",
        "monumento": "fangocirco, senza nome a (0, 710), Circo Massimo",
        "tipo": "sospeso"
       },
@@ -28314,8 +28314,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -28536,8 +28536,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -29170,7 +29170,7 @@
        "z": 925.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (175 m)"
+       "dove": "Settizodio (173 m)"
       },
       {
        "punti": 1,
@@ -29202,7 +29202,7 @@
        "z": 868.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (107 m)"
+       "dove": "Settizodio (105 m)"
       },
       {
        "punti": 1,
@@ -29332,7 +29332,7 @@
        "z": 925.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (175 m)"
+       "dove": "Settizodio (173 m)"
       },
       {
        "punti": 1,
@@ -29364,7 +29364,7 @@
        "z": 868.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (107 m)"
+       "dove": "Settizodio (105 m)"
       },
       {
        "punti": 1,
@@ -29984,16 +29984,16 @@
     }
    },
    "tempi": {
-    "prepara": 1674,
-    "strade": 778,
-    "piani": 276,
-    "acquedotti": 14,
-    "appoggio": 146,
-    "scale": 143,
-    "ingressi": 109,
-    "ingombri": 826,
-    "facce": 208,
-    "gente": 62
+    "prepara": 1492,
+    "strade": 478,
+    "piani": 145,
+    "acquedotti": 11,
+    "appoggio": 103,
+    "scale": 55,
+    "ingressi": 57,
+    "ingombri": 483,
+    "facce": 164,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -30008,13 +30008,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3148067,
+    "triangoli": 3151575,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5159
+   "ms": 3784
   },
   "852": {
    "anno": 852,
@@ -33321,6 +33321,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 325,
+       "z": 748.4,
+       "che": "Settizodio: sepolto di 264 cm",
+       "quanto": 164,
+       "dove": "Settizodio",
+       "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
        "x": -526.5,
        "z": -615.5,
        "che": "Obelisco di Dogali: sospeso di 153 cm",
@@ -33402,20 +33411,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 305.8,
-       "z": 728.6,
-       "che": "Settizodio: sepolto di 186 cm",
-       "quanto": 86,
-       "dove": "Settizodio",
-       "monumento": "settizodio",
-       "tipo": "sepolto"
-      },
-      {
        "x": 231.6,
        "z": 863.8,
        "che": "fangocirco, senza nome a (0, 710), Circo Massimo (come: circo): sospeso di 85 cm",
        "quanto": 85,
-       "dove": "Settizodio (87 m)",
+       "dove": "Settizodio (85 m)",
        "monumento": "fangocirco, senza nome a (0, 710), Circo Massimo",
        "tipo": "sospeso"
       },
@@ -33799,8 +33799,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -34021,8 +34021,8 @@
        ]
       },
       {
-       "x": 55,
-       "z": 400,
+       "x": 45,
+       "z": 410,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
        "quanto": 225,
        "dove": "Tempio di Apollo Palatino",
@@ -34673,7 +34673,7 @@
        "z": 925.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (175 m)"
+       "dove": "Settizodio (173 m)"
       },
       {
        "punti": 1,
@@ -34835,7 +34835,7 @@
        "z": 925.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (175 m)"
+       "dove": "Settizodio (173 m)"
       },
       {
        "punti": 1,
@@ -35831,16 +35831,16 @@
     }
    },
    "tempi": {
-    "prepara": 1290,
-    "strade": 554,
-    "piani": 171,
-    "acquedotti": 14,
-    "appoggio": 114,
-    "scale": 59,
-    "ingressi": 75,
-    "ingombri": 556,
-    "facce": 174,
-    "gente": 26
+    "prepara": 1079,
+    "strade": 447,
+    "piani": 160,
+    "acquedotti": 8,
+    "appoggio": 102,
+    "scale": 49,
+    "ingressi": 54,
+    "ingombri": 460,
+    "facce": 164,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -35855,18 +35855,18 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 3181757,
+    "triangoli": 3185617,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3949
+   "ms": 3339
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18583,
+  "ms": 16725,
   "errori": 0,
   "testi": []
  },
