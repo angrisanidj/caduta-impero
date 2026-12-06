@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-06T11:44:33.535Z",
- "commit": "1e4c6c6",
- "costruzione_ms": 25581,
+ "quando": "2026-12-06T14:09:12.779Z",
+ "commit": "e123820",
+ "costruzione_ms": 28081,
  "anni": {
   "235": {
    "anno": 235,
@@ -3548,6 +3548,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -3581,17 +3592,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
@@ -3600,17 +3600,6 @@
        "monumenti": [
         "forocesare",
         "curiaantica"
-       ]
-      },
-      {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
        ]
       },
       {
@@ -3633,6 +3622,17 @@
        "monumenti": [
         "circonerone",
         "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -3727,7 +3727,7 @@
      "casi": []
     },
     "facce.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -3793,13 +3793,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -3870,6 +3863,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
+      },
+      {
+       "x": -446.6,
+       "z": -86.4,
+       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (54 m)"
       }
      ],
      "tuttiCasi": [
@@ -3935,13 +3935,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -4065,7 +4058,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 93,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7304,6 +7297,14 @@
        "dove": "Fori"
       },
       {
+       "punti": 3,
+       "x": 3.9,
+       "z": -246.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Traiano e basilica Ulpia"
+      },
+      {
        "punti": 2,
        "x": 465.9,
        "z": 316.8,
@@ -7422,14 +7423,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Costantino"
-      },
-      {
-       "punti": 2,
-       "x": 665.5,
-       "z": 327.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (59 m)"
       }
      ],
      "perMille": {
@@ -7457,16 +7450,16 @@
     }
    },
    "tempi": {
-    "prepara": 1613,
-    "strade": 619,
-    "piani": 142,
+    "prepara": 1907,
+    "strade": 499,
+    "piani": 124,
     "acquedotti": 12,
-    "appoggio": 111,
-    "scale": 52,
-    "ingressi": 47,
-    "ingombri": 504,
-    "facce": 201,
-    "gente": 233
+    "appoggio": 100,
+    "scale": 57,
+    "ingressi": 39,
+    "ingombri": 421,
+    "facce": 122,
+    "gente": 149
    },
    "dati": {
     "tappe": 59,
@@ -7481,13 +7474,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1843526,
+    "triangoli": 1848552,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4281
+   "ms": 3816
   },
   "300": {
    "anno": 300,
@@ -11034,6 +11027,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -11067,17 +11071,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
@@ -11086,17 +11079,6 @@
        "monumenti": [
         "forocesare",
         "curia"
-       ]
-      },
-      {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
        ]
       },
       {
@@ -11119,6 +11101,17 @@
        "monumenti": [
         "circonerone",
         "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -11228,7 +11221,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -11294,13 +11287,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -11371,6 +11357,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
+      },
+      {
+       "x": -446.6,
+       "z": -86.4,
+       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (54 m)"
       }
      ],
      "tuttiCasi": [
@@ -11436,13 +11429,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -13198,14 +13184,6 @@
       },
       {
        "punti": 1,
-       "x": -79.7,
-       "z": 22.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tiberio"
-      },
-      {
-       "punti": 1,
        "x": 2649.6,
        "z": -3084.4,
        "che": "fuori",
@@ -13611,14 +13589,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte di Probo (88 m)"
-      },
-      {
-       "punti": 1,
-       "x": -83.8,
-       "z": 29.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Saturno"
       },
       {
        "punti": 1,
@@ -14510,6 +14480,14 @@
       },
       {
        "punti": 2,
+       "x": 3.9,
+       "z": -246.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Traiano e basilica Ulpia"
+      },
+      {
+       "punti": 2,
        "x": 465.9,
        "z": 316.8,
        "che": "fuori",
@@ -14931,6 +14909,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole"
+      },
+      {
+       "punti": 1,
+       "x": 471.4,
+       "z": 292.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Meta Sudans"
       }
      ],
      "perMille": {
@@ -14958,16 +14944,16 @@
     }
    },
    "tempi": {
-    "prepara": 1113,
-    "strade": 562,
-    "piani": 113,
+    "prepara": 1050,
+    "strade": 538,
+    "piani": 140,
     "acquedotti": 11,
-    "appoggio": 107,
-    "scale": 41,
-    "ingressi": 43,
-    "ingombri": 435,
-    "facce": 133,
-    "gente": 181
+    "appoggio": 99,
+    "scale": 55,
+    "ingressi": 37,
+    "ingombri": 433,
+    "facce": 134,
+    "gente": 124
    },
    "dati": {
     "tappe": 59,
@@ -14982,13 +14968,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2068471,
+    "triangoli": 2073497,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3472
+   "ms": 2929
   },
   "410": {
    "anno": 410,
@@ -17975,13 +17961,13 @@
        "tipo": "sepolto"
       },
       {
-       "x": 189.4,
-       "z": 83,
-       "che": "Basilica di Massenzio: sospeso di 504 cm",
-       "quanto": 504,
-       "dove": "Statua colossale di Costantino (31 m)",
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
-       "tipo": "sospeso"
+       "tipo": "sepolto"
       },
       {
        "x": 1149,
@@ -18613,6 +18599,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -18646,17 +18643,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
        "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
@@ -18679,17 +18665,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -18698,6 +18673,17 @@
        "monumenti": [
         "pace",
         "antonino"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -18818,23 +18804,23 @@
      ]
     },
     "facce.monumenti": {
-     "n": 31,
+     "n": 30,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
+      {
+       "x": 17.5,
+       "z": -26.6,
+       "che": "Basilica Emilia (dentro di sé): 89 punti",
+       "quanto": 89,
+       "dove": "Fori"
+      },
       {
        "x": -663.8,
        "z": 3754.1,
        "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
        "quanto": 24,
        "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": 26.7,
-       "z": -31.6,
-       "che": "Basilica Emilia (dentro di sé): 15 punti",
-       "quanto": 15,
-       "dove": "Fori"
       },
       {
        "x": 358.2,
@@ -18905,13 +18891,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -18961,22 +18940,29 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": -767.4,
+       "z": -846.4,
+       "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Nerone e di Alessandro (56 m)"
       }
      ],
      "tuttiCasi": [
+      {
+       "x": 17.5,
+       "z": -26.6,
+       "che": "Basilica Emilia (dentro di sé): 89 punti",
+       "quanto": 89,
+       "dove": "Fori"
+      },
       {
        "x": -663.8,
        "z": 3754.1,
        "che": "San Paolo fuori le mura (dentro di sé): 24 punti",
        "quanto": 24,
        "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": 26.7,
-       "z": -31.6,
-       "che": "Basilica Emilia (dentro di sé): 15 punti",
-       "quanto": 15,
-       "dove": "Fori"
       },
       {
        "x": 358.2,
@@ -19047,13 +19033,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -19184,7 +19163,7 @@
      ]
     },
     "gente": {
-     "n": 72,
+     "n": 69,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -19286,14 +19265,6 @@
       },
       {
        "punti": 1,
-       "x": -79.7,
-       "z": 22.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tiberio"
-      },
-      {
-       "punti": 1,
        "x": 495.8,
        "z": -896.4,
        "che": "fuori",
@@ -19347,6 +19318,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole (43 m)"
+      },
+      {
+       "punti": 1,
+       "x": 694,
+       "z": 301.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (73 m)"
       }
      ],
      "tuttiCasi": [
@@ -19445,14 +19424,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte di Probo (88 m)"
-      },
-      {
-       "punti": 1,
-       "x": -79.7,
-       "z": 22.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tiberio"
       },
       {
        "punti": 1,
@@ -19584,7 +19555,7 @@
       }
      ],
      "perMille": {
-      "fuori": 72,
+      "fuori": 69,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -19608,16 +19579,16 @@
     }
    },
    "tempi": {
-    "prepara": 1075,
-    "strade": 520,
-    "piani": 126,
-    "acquedotti": 8,
-    "appoggio": 96,
-    "scale": 56,
-    "ingressi": 69,
-    "ingombri": 588,
-    "facce": 166,
-    "gente": 130
+    "prepara": 1165,
+    "strade": 560,
+    "piani": 159,
+    "acquedotti": 11,
+    "appoggio": 113,
+    "scale": 64,
+    "ingressi": 52,
+    "ingombri": 488,
+    "facce": 126,
+    "gente": 122
    },
    "dati": {
     "tappe": 59,
@@ -19632,13 +19603,13 @@
    },
    "peso": {
     "disegni": 275,
-    "triangoli": 2155798,
+    "triangoli": 2163712,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3548
+   "ms": 3305
   },
   "550": {
    "anno": 550,
@@ -22613,13 +22584,13 @@
        "tipo": "sepolto"
       },
       {
-       "x": 189.4,
-       "z": 83,
-       "che": "Basilica di Massenzio: sospeso di 504 cm",
-       "quanto": 504,
-       "dove": "Statua colossale di Costantino (31 m)",
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
-       "tipo": "sospeso"
+       "tipo": "sepolto"
       },
       {
        "x": 1149,
@@ -23269,6 +23240,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -23302,17 +23284,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
        "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
@@ -23335,17 +23306,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -23354,6 +23314,17 @@
        "monumenti": [
         "pace",
         "antonino"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -23491,6 +23462,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -23524,17 +23506,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 460,
        "z": 285,
        "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
@@ -23557,17 +23528,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -23576,6 +23536,17 @@
        "monumenti": [
         "pace",
         "antonino"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -23707,7 +23678,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 29,
+     "n": 28,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -23789,13 +23760,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
-      },
-      {
        "x": -312.4,
        "z": -14.4,
        "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
@@ -23850,6 +23814,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
       }
      ],
      "tuttiCasi": [
@@ -23929,13 +23900,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -24651,16 +24615,16 @@
     }
    },
    "tempi": {
-    "prepara": 1207,
-    "strade": 612,
-    "piani": 165,
-    "acquedotti": 11,
-    "appoggio": 104,
-    "scale": 83,
-    "ingressi": 56,
-    "ingombri": 488,
-    "facce": 166,
-    "gente": 18
+    "prepara": 1098,
+    "strade": 501,
+    "piani": 124,
+    "acquedotti": 10,
+    "appoggio": 131,
+    "scale": 49,
+    "ingressi": 48,
+    "ingombri": 464,
+    "facce": 126,
+    "gente": 10
    },
    "dati": {
     "tappe": 59,
@@ -24675,13 +24639,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2786604,
+    "triangoli": 2793486,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3588
+   "ms": 2997
   },
   "800": {
    "anno": 800,
@@ -27665,13 +27629,13 @@
        "tipo": "sepolto"
       },
       {
-       "x": 189.4,
-       "z": 83,
-       "che": "Basilica di Massenzio: sospeso di 504 cm",
-       "quanto": 504,
-       "dove": "Statua colossale di Costantino (31 m)",
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
-       "tipo": "sospeso"
+       "tipo": "sepolto"
       },
       {
        "x": 1149,
@@ -28406,6 +28370,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -28436,17 +28411,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
        ]
       },
       {
@@ -28494,17 +28458,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -28524,6 +28477,17 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -28628,6 +28592,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -28658,17 +28633,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
        ]
       },
       {
@@ -28716,17 +28680,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -28746,6 +28699,17 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -28888,7 +28852,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 29,
+     "n": 28,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28970,13 +28934,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
-      },
-      {
        "x": -312.4,
        "z": -14.4,
        "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
@@ -29031,6 +28988,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino (33 m)"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
       }
      ],
      "tuttiCasi": [
@@ -29110,13 +29074,6 @@
        "che": "Terme di Nerone e di Alessandro / suolo: 4 punti",
        "quanto": 4,
        "dove": "Terme di Nerone e di Alessandro"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -30072,16 +30029,16 @@
     }
    },
    "tempi": {
-    "prepara": 1253,
-    "strade": 545,
-    "piani": 173,
-    "acquedotti": 9,
-    "appoggio": 94,
-    "scale": 70,
-    "ingressi": 72,
-    "ingombri": 518,
-    "facce": 128,
-    "gente": 26
+    "prepara": 1410,
+    "strade": 532,
+    "piani": 120,
+    "acquedotti": 12,
+    "appoggio": 102,
+    "scale": 51,
+    "ingressi": 55,
+    "ingombri": 440,
+    "facce": 144,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -30096,13 +30053,13 @@
    },
    "peso": {
     "disegni": 265,
-    "triangoli": 3114894,
+    "triangoli": 3122800,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3696
+   "ms": 3591
   },
   "852": {
    "anno": 852,
@@ -33103,13 +33060,13 @@
        "tipo": "sepolto"
       },
       {
-       "x": 189.4,
-       "z": 83,
-       "che": "Basilica di Massenzio: sospeso di 504 cm",
-       "quanto": 504,
-       "dove": "Statua colossale di Costantino (31 m)",
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
-       "tipo": "sospeso"
+       "tipo": "sepolto"
       },
       {
        "x": 1149,
@@ -33907,6 +33864,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -33948,17 +33916,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
        ]
       },
       {
@@ -34006,17 +33963,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -34036,6 +33982,17 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -34129,6 +34086,17 @@
        ]
       },
       {
+       "x": 15,
+       "z": -340,
+       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
+       "quanto": 200,
+       "dove": "Mercati di Traiano",
+       "monumenti": [
+        "mercatitraiano",
+        "forotraiano"
+       ]
+      },
+      {
        "x": 45,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
@@ -34170,17 +34138,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 175,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
        ]
       },
       {
@@ -34228,17 +34185,6 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 100,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -34258,6 +34204,17 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
+       ]
+      },
+      {
+       "x": -35,
+       "z": -215,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
+       "quanto": 75,
+       "dove": "Foro di Traiano e basilica Ulpia",
+       "monumenti": [
+        "forocesare",
+        "forotraiano"
        ]
       },
       {
@@ -34400,7 +34357,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 30,
+     "n": 29,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -34489,13 +34446,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
-      },
-      {
        "x": -312.4,
        "z": -14.4,
        "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
@@ -34543,6 +34493,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 270.3,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -34629,13 +34586,6 @@
        "che": "Mura leonine (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "San Pietro (446 m)"
-      },
-      {
-       "x": -137.6,
-       "z": -262.4,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Sepolcro di Bibulo (54 m)"
       },
       {
        "x": -312.4,
@@ -35935,16 +35885,16 @@
     }
    },
    "tempi": {
-    "prepara": 1222,
-    "strade": 637,
-    "piani": 165,
-    "acquedotti": 12,
-    "appoggio": 130,
-    "scale": 67,
-    "ingressi": 103,
-    "ingombri": 492,
-    "facce": 191,
-    "gente": 19
+    "prepara": 1145,
+    "strade": 450,
+    "piani": 144,
+    "acquedotti": 10,
+    "appoggio": 105,
+    "scale": 44,
+    "ingressi": 49,
+    "ingombri": 407,
+    "facce": 141,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -35959,18 +35909,18 @@
    },
    "peso": {
     "disegni": 249,
-    "triangoli": 3124826,
+    "triangoli": 3135710,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3883
+   "ms": 3372
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 13686,
+  "ms": 12121,
   "errori": 0,
   "testi": []
  },

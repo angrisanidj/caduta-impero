@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 06/12/26, 12:44 (commit 1e4c6c6). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 06/12/26, 15:09 (commit e123820). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -180,7 +180,7 @@ Casi per anno: 235 74, 300 74, 410 78, 550 77, 800 83, 852 87
 14. Tabularium (come: fori): sepolto di 744 cm — quanto 644 — x -143.6, z -90.9 — Tabularium — tutti gli anni
 15. Terme di Tito: sepolto di 1018 cm — quanto 918 — x 732.5, z 35 — Terme di Tito (50 m) — tutti gli anni
 16. Teatro e Crypta di Balbo: sospeso di 705 cm — quanto 705 — x -577, z -184.6 — Teatro e Crypta di Balbo — tutti gli anni
-17. Basilica di Massenzio: sospeso di 504 cm — quanto 504 — x 189.4, z 83 — Statua colossale di Costantino (31 m) — 410, 550, 800, 852
+17. Basilica di Massenzio: sepolto di 610 cm — quanto 510 — x 310.1, z 56.9 — Basilica di Massenzio (35 m) — 410, 550, 800, 852
 18. tegolepietro, senza nome a (-2594.5, -1080), San Pietro (come: pietro): sospeso di 1470 cm — quanto 1470 — x -2629.9, z -1112.4 — San Pietro — 800, 852
 19. Sbocco della Cloaca Massima: sepolto di 682 cm — quanto 582 — x -409.7, z 410.3 — Sbocco della Cloaca Massima — tutti gli anni
 20. Horti degli Acilii: sepolto di 1128 cm — quanto 1028 — x -310.2, z -1767.8 — Horti degli Acilii (95 m) — tutti gli anni
@@ -310,9 +310,9 @@ Casi per anno: 235 1, 300 1, 410 1, 550 1, 800 1, 852 1
 
 monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti
 
-Casi per anno: 235 27, 300 27, 410 31, 550 29, 800 29, 852 30
+Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 28, 852 29
 
-1. Basilica Emilia (dentro di sé): 15 punti — quanto 15 — x 26.7, z -31.6 — Fori — 410
+1. Basilica Emilia (dentro di sé): 89 punti — quanto 89 — x 17.5, z -26.6 — Fori — 410
 2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
 3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
 4. San Paolo fuori le mura (dentro di sé): 24 punti — quanto 24 — x -663.8, z 3754.1 — San Paolo fuori le mura — 410, 550, 800, 852
@@ -322,127 +322,126 @@ Casi per anno: 235 27, 300 27, 410 31, 550 29, 800 29, 852 30
 8. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
 9. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
 10. Terme di Tito (dentro di sé): 4 punti — quanto 4 — x 678.1, z 136.1 — Terme di Tito — tutti gli anni
-11. Foro di Traiano e basilica Ulpia (dentro di sé): 3 punti — quanto 3 — x -137.6, z -262.4 — Sepolcro di Bibulo (54 m) — tutti gli anni
-12. Tempio di Giove Capitolino (dentro di sé): 3 punti — quanto 3 — x -312.4, z -14.4 — Tempio di Giove Capitolino — tutti gli anni
-13. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
-14. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-15. Domus Tiberiana (dentro di sé): 2 punti — quanto 2 — x 57.2, z 247.1 — Domus Tiberiana — tutti gli anni
-16. Terme di Traiano (dentro di sé): 3 punti — quanto 3 — x 1044.7, z -23.7 — Terme di Traiano — tutti gli anni
-17. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-18. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
-19. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
-20. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
-21. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
-22. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
-23. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
-24. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
-25. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
-26. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
-27. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 270.3, z 525.9 — Domus Augustana e stadio palatino (33 m) — tutti gli anni
-28. Terme di Costantino (dentro di sé): 1 punti — quanto 1 — x 211.8, z -666.1 — Terme di Costantino — 410, 550, 800, 852
-29. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
-30. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
-31. Necropoli del Vaticano (dentro di sé): 2 punti — quanto 2 — x -2625, z -1079.3 — San Pietro — 235, 300
-32. Saepta Iulia (dentro di sé): 1 punti — quanto 1 — x -638.7, z -729 — Pantheon (57 m) — tutti gli anni
-33. Horti di Mecenate (dentro di sé): 1 punti — quanto 1 — x 1322.9, z -243.2 — Horti di Mecenate — tutti gli anni
-34. hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti — quanto 1 — x 1646.5, z -223.7 — Horti Lamiani (38 m) — 235, 300, 410, 550
-35. Horti di Cesare (dentro di sé): 1 punti — quanto 1 — x -1509.1, z 1219 — Horti di Cesare — tutti gli anni
-36. Horti degli Acilii (dentro di sé): 1 punti — quanto 1 — x -443.5, z -1930.9 — Horti degli Acilii — tutti gli anni
-37. Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti — quanto 1 — x -2505.9, z -1080 — Residenze di papa Simmaco — 800, 852
+11. Tempio di Giove Capitolino (dentro di sé): 3 punti — quanto 3 — x -312.4, z -14.4 — Tempio di Giove Capitolino — tutti gli anni
+12. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
+13. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+14. Domus Tiberiana (dentro di sé): 2 punti — quanto 2 — x 57.2, z 247.1 — Domus Tiberiana — tutti gli anni
+15. Terme di Traiano (dentro di sé): 3 punti — quanto 3 — x 1044.7, z -23.7 — Terme di Traiano — tutti gli anni
+16. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+17. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
+18. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
+19. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
+20. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
+21. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
+22. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
+23. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
+24. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
+25. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
+26. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 270.3, z 525.9 — Domus Augustana e stadio palatino (33 m) — tutti gli anni
+27. Terme di Costantino (dentro di sé): 1 punti — quanto 1 — x 211.8, z -666.1 — Terme di Costantino — 410, 550, 800, 852
+28. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
+29. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
+30. Necropoli del Vaticano (dentro di sé): 2 punti — quanto 2 — x -2625, z -1079.3 — San Pietro — 235, 300
+31. Saepta Iulia (dentro di sé): 1 punti — quanto 1 — x -638.7, z -729 — Pantheon (57 m) — tutti gli anni
+32. Horti di Mecenate (dentro di sé): 1 punti — quanto 1 — x 1322.9, z -243.2 — Horti di Mecenate — tutti gli anni
+33. hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti — quanto 1 — x 1646.5, z -223.7 — Horti Lamiani (38 m) — 235, 300, 410, 550
+34. Horti di Cesare (dentro di sé): 1 punti — quanto 1 — x -1509.1, z 1219 — Horti di Cesare — tutti gli anni
+35. Horti degli Acilii (dentro di sé): 1 punti — quanto 1 — x -443.5, z -1930.9 — Horti degli Acilii — tutti gli anni
+36. Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti — quanto 1 — x -2505.9, z -1080 — Residenze di papa Simmaco — 800, 852
 
 ## gente
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 92, 300 96, 410 72, 550 144, 800 415, 852 237
+Casi per anno: 235 93, 300 96, 410 69, 550 144, 800 415, 852 237
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.7, z -1.5 — Fori — 235, 300
 2. fuori — quanto 1 — x 29, z 2 — Fori — 235, 300
-3. fuori — quanto 1 — x -79.7, z 22.7 — Arco di Tiberio — 300, 410
-4. fuori — quanto 1 — x -40, z -77.1 — Fori — 300
-5. fuori — quanto 1 — x -83.8, z 29.5 — Tempio di Saturno — 300
-6. fuori — quanto 1 — x -42.9, z -85.5 — Fori — 235
-7. fuori — quanto 1 — x -49.6, z 222.9 — Magazzini di Agrippa (38 m) — 800, 852
-8. fuori — quanto 1 — x -42.8, z 226.1 — Magazzini di Agrippa (37 m) — 852
-9. fuori — quanto 1 — x -67.9, z 221.2 — Magazzini di Agrippa (49 m) — 800, 852
-10. fuori — quanto 1 — x -67.7, z 228.9 — Magazzini di Agrippa (54 m) — 800, 852
-11. fuori — quanto 1 — x -51.5, z 233.4 — Magazzini di Agrippa (48 m) — 800, 852
-12. fuori — quanto 1 — x -71.6, z 241.2 — Magazzini di Agrippa (66 m) — 800, 852
-13. fuori — quanto 1 — x -271.3, z 36.7 — Tempio di Giove Capitolino — 235, 300
-14. fuori — quanto 1 — x 236.9, z -201.2 — Foro di Augusto e tempio di Marte Ultore (89 m) — 300
-15. fuori — quanto 1 — x 251.3, z 193.3 — Arco di Tito — 235, 300
-16. fuori — quanto 1 — x 237.1, z -212.1 — Foro di Augusto e tempio di Marte Ultore (91 m) — 235
-17. fuori — quanto 1 — x 260.7, z 213.9 — Arco di Tito — 235
-18. fuori — quanto 1 — x 256.2, z 219.9 — Arco di Tito — 300, 300
-19. fuori — quanto 1 — x 238.5, z -241.2 — Foro di Augusto e tempio di Marte Ultore (101 m) — 235
-20. fuori — quanto 1 — x 248.9, z 231.5 — Arco di Tito (34 m) — 235, 300
-21. fuori — quanto 1 — x 234.9, z -258 — Foro di Augusto e tempio di Marte Ultore (105 m) — 235, 300
-22. fuori — quanto 1 — x 237.9, z -260.7 — Foro di Augusto e tempio di Marte Ultore (109 m) — 235, 852
-23. fuori — quanto 1 — x 232.5, z -272 — Foro di Augusto e tempio di Marte Ultore (111 m) — 300
-24. fuori — quanto 1 — x 236.2, z -276.9 — Foro di Augusto e tempio di Marte Ultore (117 m) — 235, 300, 300
-25. fuori — quanto 1 — x 234.2, z -283.5 — Foro di Augusto e tempio di Marte Ultore (119 m) — 235
-26. fuori — quanto 1 — x -179.6, z 332.2 — Arco degli Argentari — 800, 852, 852
-27. fuori — quanto 1 — x 237, z -296.8 — Foro di Augusto e tempio di Marte Ultore (130 m) — 410
-28. fuori — quanto 1 — x -169.8, z 340.5 — Arco degli Argentari — 800, 800, 852, 852
-29. fuori — quanto 1 — x 232, z -302 — Foro di Augusto e tempio di Marte Ultore (129 m) — 235
-30. fuori — quanto 1 — x -182.9, z 337.1 — Arco degli Argentari — 800, 852
-31. fuori — quanto 1 — x 234.7, z -306.5 — Foro di Augusto e tempio di Marte Ultore (135 m) — 235, 300
-32. fuori — quanto 1 — x -189.6, z 343 — Arco degli Argentari — 800, 852
-33. fuori — quanto 1 — x 228.5, z -322.3 — Foro di Augusto e tempio di Marte Ultore (142 m) — 235, 300, 300
-34. fuori — quanto 1 — x -214.6, z -339 — Sepolcro di Bibulo (52 m) — 300
-35. fuori — quanto 1 — x -217, z -341.7 — Sepolcro di Bibulo (56 m) — tutti gli anni
-36. fuori — quanto 1 — x -212.1, z -345.4 — Sepolcro di Bibulo (55 m) — 300
-37. fuori — quanto 1 — x -221.9, z -348.7 — Sepolcro di Bibulo (64 m) — 235, 300
-38. casa — quanto 1 — x 231.1, z -343.6 — Foro di Augusto e tempio di Marte Ultore (160 m) — 300
-39. fuori — quanto 1 — x 236.3, z -350.3 — Foro di Augusto e tempio di Marte Ultore (169 m) — 235
-40. fuori — quanto 1 — x -213.3, z -365.1 — Sepolcro di Bibulo (70 m) — 235, 300
-41. fuori — quanto 1 — x -218.7, z -362 — Sepolcro di Bibulo (71 m) — 235, 300
-42. fuori — quanto 1 — x 235.5, z -358.1 — Foro di Augusto e tempio di Marte Ultore (174 m) — 235
-43. fuori — quanto 1 — x -225.5, z -365.4 — Sepolcro di Bibulo (78 m) — 235
-44. fuori — quanto 1 — x 231.8, z -361.9 — Foro di Augusto e tempio di Marte Ultore (176 m) — 235, 235, 300
-45. fuori — quanto 1 — x 235.3, z -366.4 — Foro di Augusto e tempio di Marte Ultore (181 m) — 235, 300
-46. fuori — quanto 1 — x 234.6, z -374.2 — Foro di Augusto e tempio di Marte Ultore (187 m) — 235, 300, 410
-47. fuori — quanto 1 — x 228.6, z -382.6 — Mercati di Traiano (186 m) — 235, 300
-48. fuori — quanto 1 — x 230, z -386 — Mercati di Traiano (188 m) — 235, 300
-49. fuori — quanto 1 — x -237.4, z -391.3 — Sepolcro di Bibulo (106 m) — 235, 235, 300, 300
-50. fuori — quanto 1 — x 238, z -409.9 — Mercati di Traiano (205 m) — 300
-51. fuori — quanto 1 — x -339.9, z 331.8 — Foro Boario — 235, 300
-52. fuori — quanto 1 — x 234.8, z -413.4 — Mercati di Traiano (203 m) — 235, 300
-53. fuori — quanto 1 — x -335.5, z 338.5 — Foro Boario — 235
-54. fuori — quanto 1 — x 235.7, z -419.5 — Mercati di Traiano (207 m) — 235, 300, 300
-55. fuori — quanto 1 — x 232.1, z -422.4 — Mercati di Traiano (205 m) — 300
-56. fuori — quanto 1 — x 233.7, z -425.9 — Terme di Costantino (205 m) — 235, 300
-57. fuori — quanto 1 — x -249.3, z -418.9 — Sepolcro di Bibulo (135 m) — 235, 300
-58. fuori — quanto 1 — x 236.8, z -426.9 — Terme di Costantino (204 m) — 235
-59. fuori — quanto 1 — x 421, z 256.3 — Meta Sudans (38 m) — 235, 300
-60. fuori — quanto 1 — x 232.6, z -436.5 — Terme di Costantino (194 m) — 235, 300
-61. fuori — quanto 1 — x 442.3, z 235.4 — Meta Sudans (41 m) — 235, 300
-62. fuori — quanto 1 — x -165.5, z 473.3 — Foro Boario (103 m) — 300
-63. fuori — quanto 1 — x 240.5, z -442.3 — Terme di Costantino (189 m) — 235, 300
-64. fuori — quanto 1 — x 458.9, z 207.6 — Colosso del Sole — 300, 300
-65. fuori — quanto 1 — x 471.1, z 192.9 — Colosso del Sole — 235, 300
-66. fuori — quanto 1 — x 468.4, z 207.6 — Colosso del Sole — 235, 300
-67. fuori — quanto 1 — x 241.6, z -453.1 — Terme di Costantino (179 m) — 235
-68. fuori — quanto 1 — x 465.6, z 219.2 — Colosso del Sole (35 m) — 300
-69. fuori — quanto 1 — x 457.1, z 237.2 — Meta Sudans (37 m) — 300
-70. fuori — quanto 1 — x 484.3, z 176.8 — Colosso del Sole — 300
-71. fuori — quanto 1 — x 460.9, z 231.2 — Meta Sudans (44 m) — 300
-72. fuori — quanto 1 — x 439.8, z 271.9 — Meta Sudans — 300
-73. fuori — quanto 1 — x 480.2, z 195.4 — Colosso del Sole — 300
-74. fuori — quanto 1 — x 489.2, z 178.3 — Colosso del Sole — 300
-75. fuori — quanto 1 — x 243.8, z -460.3 — Terme di Costantino (172 m) — 235, 235, 235, 300, 300, 550, 800, 852
-76. fuori — quanto 1 — x 440.1, z 279.9 — Meta Sudans — 300
-77. fuori — quanto 1 — x 240.9, z -470.1 — Terme di Costantino (162 m) — 235
-78. fuori — quanto 1 — x 440.2, z 292 — Arco di Costantino — 300
-79. fuori — quanto 1 — x 245.8, z -472.3 — Terme di Costantino (160 m) — 235
-80. fuori — quanto 1 — x 242.3, z -476.3 — Terme di Costantino (156 m) — 235, 300
-81. fuori — quanto 1 — x 508.5, z 165.7 — Colosso del Sole (36 m) — 300
-82. fuori — quanto 1 — x 513.5, z 159.9 — Colosso del Sole (43 m) — tutti gli anni
-83. fuori — quanto 1 — x 245.7, z -485.3 — Terme di Costantino (147 m) — 235, 300, 300
-84. fuori — quanto 1 — x 463.6, z 298.2 — Arco di Costantino — 300
-85. fuori — quanto 1 — x 528.6, z 161.5 — Colosseo (49 m) — 235, 300
-86. fuori — quanto 1 — x -318.8, z 452.3 — Foro Boario — 235, 300
+3. fuori — quanto 1 — x -40, z -77.1 — Fori — 300
+4. fuori — quanto 1 — x -42.9, z -85.5 — Fori — 235
+5. fuori — quanto 1 — x -49.6, z 222.9 — Magazzini di Agrippa (38 m) — 800, 852
+6. fuori — quanto 1 — x -42.8, z 226.1 — Magazzini di Agrippa (37 m) — 852
+7. fuori — quanto 1 — x -67.9, z 221.2 — Magazzini di Agrippa (49 m) — 800, 852
+8. fuori — quanto 1 — x -67.7, z 228.9 — Magazzini di Agrippa (54 m) — 800, 852
+9. fuori — quanto 1 — x -51.5, z 233.4 — Magazzini di Agrippa (48 m) — 800, 852
+10. fuori — quanto 1 — x 3.9, z -246.7 — Foro di Traiano e basilica Ulpia — 235, 300
+11. fuori — quanto 1 — x -71.6, z 241.2 — Magazzini di Agrippa (66 m) — 800, 852
+12. fuori — quanto 1 — x -271.3, z 36.7 — Tempio di Giove Capitolino — 235, 300
+13. fuori — quanto 1 — x 236.9, z -201.2 — Foro di Augusto e tempio di Marte Ultore (89 m) — 300
+14. fuori — quanto 1 — x 251.3, z 193.3 — Arco di Tito — 235, 300
+15. fuori — quanto 1 — x 237.1, z -212.1 — Foro di Augusto e tempio di Marte Ultore (91 m) — 235
+16. fuori — quanto 1 — x 260.7, z 213.9 — Arco di Tito — 235
+17. fuori — quanto 1 — x 256.2, z 219.9 — Arco di Tito — 300, 300
+18. fuori — quanto 1 — x 238.5, z -241.2 — Foro di Augusto e tempio di Marte Ultore (101 m) — 235
+19. fuori — quanto 1 — x 248.9, z 231.5 — Arco di Tito (34 m) — 235, 300
+20. fuori — quanto 1 — x 234.9, z -258 — Foro di Augusto e tempio di Marte Ultore (105 m) — 235, 300
+21. fuori — quanto 1 — x 237.9, z -260.7 — Foro di Augusto e tempio di Marte Ultore (109 m) — 235, 852
+22. fuori — quanto 1 — x 232.5, z -272 — Foro di Augusto e tempio di Marte Ultore (111 m) — 300
+23. fuori — quanto 1 — x 236.2, z -276.9 — Foro di Augusto e tempio di Marte Ultore (117 m) — 235, 300, 300
+24. fuori — quanto 1 — x 234.2, z -283.5 — Foro di Augusto e tempio di Marte Ultore (119 m) — 235
+25. fuori — quanto 1 — x -179.6, z 332.2 — Arco degli Argentari — 800, 852, 852
+26. fuori — quanto 1 — x 237, z -296.8 — Foro di Augusto e tempio di Marte Ultore (130 m) — 410
+27. fuori — quanto 1 — x -169.8, z 340.5 — Arco degli Argentari — 800, 800, 852, 852
+28. fuori — quanto 1 — x 232, z -302 — Foro di Augusto e tempio di Marte Ultore (129 m) — 235
+29. fuori — quanto 1 — x -182.9, z 337.1 — Arco degli Argentari — 800, 852
+30. fuori — quanto 1 — x 234.7, z -306.5 — Foro di Augusto e tempio di Marte Ultore (135 m) — 235, 300
+31. fuori — quanto 1 — x -189.6, z 343 — Arco degli Argentari — 800, 852
+32. fuori — quanto 1 — x 228.5, z -322.3 — Foro di Augusto e tempio di Marte Ultore (142 m) — 235, 300, 300
+33. fuori — quanto 1 — x -214.6, z -339 — Sepolcro di Bibulo (52 m) — 300
+34. fuori — quanto 1 — x -217, z -341.7 — Sepolcro di Bibulo (56 m) — tutti gli anni
+35. fuori — quanto 1 — x -212.1, z -345.4 — Sepolcro di Bibulo (55 m) — 300
+36. fuori — quanto 1 — x -221.9, z -348.7 — Sepolcro di Bibulo (64 m) — 235, 300
+37. casa — quanto 1 — x 231.1, z -343.6 — Foro di Augusto e tempio di Marte Ultore (160 m) — 300
+38. fuori — quanto 1 — x 236.3, z -350.3 — Foro di Augusto e tempio di Marte Ultore (169 m) — 235
+39. fuori — quanto 1 — x -213.3, z -365.1 — Sepolcro di Bibulo (70 m) — 235, 300
+40. fuori — quanto 1 — x -218.7, z -362 — Sepolcro di Bibulo (71 m) — 235, 300
+41. fuori — quanto 1 — x 235.5, z -358.1 — Foro di Augusto e tempio di Marte Ultore (174 m) — 235
+42. fuori — quanto 1 — x -225.5, z -365.4 — Sepolcro di Bibulo (78 m) — 235
+43. fuori — quanto 1 — x 231.8, z -361.9 — Foro di Augusto e tempio di Marte Ultore (176 m) — 235, 235, 300
+44. fuori — quanto 1 — x 235.3, z -366.4 — Foro di Augusto e tempio di Marte Ultore (181 m) — 235, 300
+45. fuori — quanto 1 — x 234.6, z -374.2 — Foro di Augusto e tempio di Marte Ultore (187 m) — 235, 300, 410
+46. fuori — quanto 1 — x 228.6, z -382.6 — Mercati di Traiano (186 m) — 235, 300
+47. fuori — quanto 1 — x 230, z -386 — Mercati di Traiano (188 m) — 235, 300
+48. fuori — quanto 1 — x -237.4, z -391.3 — Sepolcro di Bibulo (106 m) — 235, 235, 300, 300
+49. fuori — quanto 1 — x 238, z -409.9 — Mercati di Traiano (205 m) — 300
+50. fuori — quanto 1 — x -339.9, z 331.8 — Foro Boario — 235, 300
+51. fuori — quanto 1 — x 234.8, z -413.4 — Mercati di Traiano (203 m) — 235, 300
+52. fuori — quanto 1 — x -335.5, z 338.5 — Foro Boario — 235
+53. fuori — quanto 1 — x 235.7, z -419.5 — Mercati di Traiano (207 m) — 235, 300, 300
+54. fuori — quanto 1 — x 232.1, z -422.4 — Mercati di Traiano (205 m) — 300
+55. fuori — quanto 1 — x 233.7, z -425.9 — Terme di Costantino (205 m) — 235, 300
+56. fuori — quanto 1 — x -249.3, z -418.9 — Sepolcro di Bibulo (135 m) — 235, 300
+57. fuori — quanto 1 — x 236.8, z -426.9 — Terme di Costantino (204 m) — 235
+58. fuori — quanto 1 — x 421, z 256.3 — Meta Sudans (38 m) — 235, 300
+59. fuori — quanto 1 — x 232.6, z -436.5 — Terme di Costantino (194 m) — 235, 300
+60. fuori — quanto 1 — x 442.3, z 235.4 — Meta Sudans (41 m) — 235, 300
+61. fuori — quanto 1 — x -165.5, z 473.3 — Foro Boario (103 m) — 300
+62. fuori — quanto 1 — x 240.5, z -442.3 — Terme di Costantino (189 m) — 235, 300
+63. fuori — quanto 1 — x 458.9, z 207.6 — Colosso del Sole — 300, 300
+64. fuori — quanto 1 — x 471.1, z 192.9 — Colosso del Sole — 235, 300
+65. fuori — quanto 1 — x 468.4, z 207.6 — Colosso del Sole — 235, 300
+66. fuori — quanto 1 — x 241.6, z -453.1 — Terme di Costantino (179 m) — 235
+67. fuori — quanto 1 — x 465.6, z 219.2 — Colosso del Sole (35 m) — 300
+68. fuori — quanto 1 — x 457.1, z 237.2 — Meta Sudans (37 m) — 300
+69. fuori — quanto 1 — x 484.3, z 176.8 — Colosso del Sole — 300
+70. fuori — quanto 1 — x 460.9, z 231.2 — Meta Sudans (44 m) — 300
+71. fuori — quanto 1 — x 439.8, z 271.9 — Meta Sudans — 300
+72. fuori — quanto 1 — x 480.2, z 195.4 — Colosso del Sole — 300
+73. fuori — quanto 1 — x 489.2, z 178.3 — Colosso del Sole — 300
+74. fuori — quanto 1 — x 243.8, z -460.3 — Terme di Costantino (172 m) — 235, 235, 235, 300, 300, 550, 800, 852
+75. fuori — quanto 1 — x 440.1, z 279.9 — Meta Sudans — 300
+76. fuori — quanto 1 — x 240.9, z -470.1 — Terme di Costantino (162 m) — 235
+77. fuori — quanto 1 — x 440.2, z 292 — Arco di Costantino — 300
+78. fuori — quanto 1 — x 245.8, z -472.3 — Terme di Costantino (160 m) — 235
+79. fuori — quanto 1 — x 242.3, z -476.3 — Terme di Costantino (156 m) — 235, 300
+80. fuori — quanto 1 — x 508.5, z 165.7 — Colosso del Sole (36 m) — 300
+81. fuori — quanto 1 — x 513.5, z 159.9 — Colosso del Sole (43 m) — tutti gli anni
+82. fuori — quanto 1 — x 245.7, z -485.3 — Terme di Costantino (147 m) — 235, 300, 300
+83. fuori — quanto 1 — x 463.6, z 298.2 — Arco di Costantino — 300
+84. fuori — quanto 1 — x 528.6, z 161.5 — Colosseo (49 m) — 235, 300
+85. fuori — quanto 1 — x -318.8, z 452.3 — Foro Boario — 235, 300
+86. fuori — quanto 1 — x 471.4, z 292.3 — Meta Sudans — 300
 87. fuori — quanto 1 — x 468.3, z 304.1 — Arco di Costantino — 300
 88. fuori — quanto 1 — x 467.7, z 306 — Arco di Costantino — 300
 89. fuori — quanto 1 — x 465.9, z 316.8 — Arco di Costantino — 235, 300, 300, 300, 410, 550, 800
@@ -497,7 +496,7 @@ Casi per anno: 235 92, 300 96, 410 72, 550 144, 800 415, 852 237
 138. fuori — quanto 1 — x -585.3, z 445.4 — Ponte Emilio (57 m) — 235, 300
 139. fuori — quanto 1 — x 331, z -656.9 — Terme di Costantino (87 m) — 235
 140. fuori — quanto 1 — x 687.4, z 267.5 — Colosseo (60 m) — 300, 300, 300
-141. fuori — quanto 1 — x 665.5, z 327.5 — Colosseo (59 m) — 235, 300
+141. fuori — quanto 1 — x 665.5, z 327.5 — Colosseo (59 m) — 300
 142. fuori — quanto 1 — x 340.2, z -659.8 — Terme di Costantino (96 m) — 235, 300
 143. fuori — quanto 1 — x 367.6, z 649 — Settizodio (123 m) — 300
 144. fuori — quanto 1 — x 703.9, z 252.2 — Ludus Magnus (65 m) — 300
@@ -919,14 +918,14 @@ Casi per anno: 235 19, 300 19, 410 19, 550 21, 800 25, 852 27
 6. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
 7. Domus Flavia e Tempio di Apollo Palatino — quanto 225 — x 55, z 400 — Tempio di Apollo Palatino — tutti gli anni
 8. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
-9. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 175 — x 15, z -340 — Mercati di Traiano — tutti gli anni
+9. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
 10. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 20, z -55 — Fori — 235, 300, 410, 550
 11. Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia) — quanto 100 — x 20, z -55 — Fori — 800, 852
 12. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
 13. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni
-14. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 100 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
-15. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
-16. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
+14. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
+15. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
+16. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
 17. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
 18. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
 19. Templi del Foro Olitorio e Teatro di Marcello — quanto 75 — x -455, z 145 — Templi del Foro Olitorio — tutti gli anni
