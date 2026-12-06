@@ -481,17 +481,39 @@ function conConci(mat){
 /* Il verde dei ruderi nell'ombra (giro 4b bis, 6 dicembre 2026): l'edera, i rovi e i cespugli secchi sui monumenti lasciati (js/monumenti.js, «il verde sui ruderi
    abbandonati») sono fatti con questo materiale; nell'ombra l'edera scendeva al nero (Castori da terra: la metà dei pixel d'edera in ombra sotto 30 di luminanza). Qui, solo per
    quei tre colori, lo stesso pavimento morbido di PIETRA_V (7% della luce, la tinta resta verde scura), solo di giorno e solo dove c'è la patina della città (uVerdeP, zero fino
-   al 400: il 300 identico). Resa nostra. */
+   al 400: il 300 identico). Resa nostra. Giro 4c (7 dicembre 2026): anche tutto ciò che porta il segno delle foglie (si veda FOGLIE_C, più sotto: alberi, rovi, ciuffi). */
 var VERDE_P={value:0};
 var VERDE_V=(function(){ var c=[0x3a4f2a,0x4c5a30,0x75744a].map(function(h){ var k=RM.col(h); return 'vec3('+k.r.toFixed(5)+','+k.g.toFixed(5)+','+k.b.toFixed(5)+')'; });      // edera, rovo, secco: i colori di js/monumenti.js
   return ['#ifdef TONE_MAPPING','{ float vdP=min(1.0,uVerdeP*1.6)*floor(toneMappingExposure/8.0)/64.0;',
-    '  if(vdP>0.001 && min(min(distance(vColor,'+c[0]+'),distance(vColor,'+c[1]+')),distance(vColor,'+c[2]+'))<0.004){ float vdL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float vdF=0.07*vdP;',
+    '  if(vdP>0.001 && (fgK>0.5 || min(min(distance(vColor,'+c[0]+'),distance(vColor,'+c[1]+')),distance(vColor,'+c[2]+'))<0.004)){ float vdL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float vdF=0.07*vdP;',
     '    diffuseColor.rgb*=min(3.0,(vdL+vdF*exp(-vdL/vdF))/max(vdL,0.0001)); } }','#endif'].join(String.fromCharCode(10)); })();
+/* Le foglie (giro 4c, 7 dicembre 2026; la rassegna dei voti: «alberi a poliedri e cipressi a cono»). Chiome degli alberi, cespugli, edera e rovi portano nell'attributo «tipo»
+   il segno 4 (B.lt in js/citta.js e js/monumenti.js). Qui, solo per loro: ciuffi di circa un metro e mezzo (un rumore nel mondo) che schiariscono e scuriscono la chioma, i vuoti
+   scuri fra un ciuffo e l'altro, la normale piegata dai ciuffi (rilievo dalle derivate dello schermo, come la mappa di rilievo di three) e una tinta propria per ogni albero
+   (dal punto dell'istanza). Da lontano, quando un ciuffo scende sotto i tre o quattro pixel, tutto sfuma nella tinta media: niente brulichio. Le fotografie guardate (pini,
+   cipressi, lecci di Roma, in coda a src/testi/vita-roma-fonti.md, «Giro 4c») danno chiome a masse, mai lisce; misure e tinte sono una resa. Nessuna geometria in più. */
+var FOGLIE_VD='varying float vAlb;';
+var FOGLIE_V=['#ifdef USE_INSTANCING','vAlb=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);','#else','vAlb=0.5;','#endif'].join(String.fromCharCode(10));
+var FOGLIE_FD=['varying float vAlb;','float fgH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
+  'float fgN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(fgH(i),fgH(i+vec3(1.0,0.0,0.0)),f.x),mix(fgH(i+vec3(0.0,1.0,0.0)),fgH(i+vec3(1.0,1.0,0.0)),f.x),f.y),mix(mix(fgH(i+vec3(0.0,0.0,1.0)),fgH(i+vec3(1.0,0.0,1.0)),f.x),mix(fgH(i+vec3(0.0,1.0,1.0)),fgH(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z); }'].join(String.fromCharCode(10));
+var FOGLIE_C=['float fgK=step(3.5,vTipo)*step(vTipo,4.5);',      // il segno delle foglie
+  'vec3 fgP=vMondo*3.6+vec3(vAlb*31.0,0.0,vAlb*17.0);',      // masse di circa tre metri, sfasate da un albero all'altro
+  'float fgD=1.0-smoothstep(0.07,0.24,length(fwidth(fgP)));',      // quanto una massa è grande sullo schermo: sotto i quattro-dieci pixel si spegne (prova a mezzo grado: con la soglia a due-quattro pixel, da 230 m le masse aggiungevano fino a 3 punti di pixel cambiati)
+  'float fgD2=1.0-smoothstep(0.07,0.24,2.6*length(fwidth(fgP)));',      // i ciuffi piccoli (un metro), che si spengono prima
+  'float fgN0=fgN(fgP); float fgF=fgN(fgP*2.6+9.1); float fgN1=mix(fgN0,0.7*fgN0+0.3*fgF,fgD2); float fgHx=dFdx(fgN1)*fgD; float fgHy=dFdy(fgN1)*fgD; vec3 fgSx=dFdx(-vViewPosition); vec3 fgSy=dFdy(-vViewPosition);',      // fuori dal ramo: le derivate vogliono un flusso uguale per tutti i pixel
+  'if(fgK>0.5){ float fgE=1.0-abs(dot(normalize(vNormal),normalize(vViewPosition)));',      // l'orlo della chioma vista: lì i ciuffi si staccano dal cielo (un contorno a frangia, non il poligono)
+  '  if(smoothstep(0.3,0.85,fgE)*fgD2>0.25+0.75*(0.55*fgF+0.45*fgN0)) discard;',      // i ciuffi di un metro sull'orlo; da lontano (ciuffo sotto i quattro pixel) niente buchi, che brulicherebbero
+  '  diffuseColor.rgb*=mix(vec3(0.9,0.96,0.86),vec3(1.08,1.03,1.12),vAlb);',      // la tinta di ogni albero
+  '  float fgB=mix(0.5,fgN1,fgD); diffuseColor.rgb*=0.74+0.52*fgB;',      // ciuffi più chiari e più scuri
+  '  diffuseColor.rgb*=1.0-0.42*fgD*(1.0-smoothstep(0.1,0.34,fgN1)); }'].join(String.fromCharCode(10));      // i vuoti fra i ciuffi
+var FOGLIE_N='if(fgK>0.5){ vec3 fgR1=cross(fgSy,normal); vec3 fgR2=cross(normal,fgSx); float fgDt=dot(fgSx,fgR1)*faceDirection; vec3 fgG=sign(fgDt)*(0.12*fgHx*fgR1+0.12*fgHy*fgR2); normal=normalize(abs(fgDt)*normal-fgG); }';      // la normale piegata dai ciuffi (alto un decimo di unità per il valore del rumore)
 function soloLod(mat){
   var A=String.fromCharCode(10);
   mat.onBeforeCompile=function(sh){
     lodUniformi(sh); lodVertice(sh); sh.uniforms.uVerdeP=VERDE_P;
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+'uniform float uVerdeP;').replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,VERDE_V].join(A));
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+FOGLIE_VD).replace('#include <begin_vertex>','#include <begin_vertex>'+A+FOGLIE_V);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+'uniform float uVerdeP;'+A+FOGLIE_FD).replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,FOGLIE_C,VERDE_V].join(A))
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>'+A+FOGLIE_N);
   };
   return mat;
 }
@@ -549,11 +571,12 @@ function taglio(colore){ return [
   'float rmLegno=0.0; vec3 rmLegnoC=vec3(0.0); float rmOrlo=0.0; float rmRotto=0.0;',
   /* cantiere (uCant da 0 a 1): la muratura c'è solo fino a una certa quota, diversa da un tratto all'altro (celle di venti metri in pianta); tetti e parti alte arrivano per ultimi */
   'if(uCant<0.999){ float cn=rmH(vec3(floor(vLoc.xz*0.5+0.21),3.0)); if(vLoc.y>uAlt*uCant*(0.7+0.6*cn)+0.04) discard; }',
-  'if(vTipo<1.5 && uRovina*2.0+uCrepe*uCrepe*0.2>0.0){',      // (24 novembre 2026) le prove si fanno solo se c'è degrado: su un edificio intatto il pixel non paga il rumore
+  'if(vTipo<1.5 && uRovina*2.0+uCrepe*uCrepe*0.2+uTetto>0.0){',      // (24 novembre 2026) le prove si fanno solo se c'è degrado: su un edificio intatto il pixel non paga il rumore
   '  float rq=clamp(vLoc.y/uAlt,0.0,1.0);',
   '  float zC=0.0; if(uRovina+uCrPeso.z>0.0){ zC=rmCrollo(vLoc.xz)*(vTipo<0.5?uCrPeso.w:1.0); if(rq>1.0-zC) discard; }',      // il taglio dei crolli: campo continuo, non più a celle
   colore?'  if(!gl_FrontFacing && vTipo<0.5 && zC>0.01 && uSud<0.001 && uCant>0.999) rmRotto=1.0;':'',      // la superficie di rottura: l'interno del solido che il taglio ha aperto
-  '  if(vTipo>0.5 && uCoppi>0.0){ float dC=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14)*uCoppi-(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5));',   // coppi caduti: chiazze irregolari (prima a quadretti di due metri, da tuta mimetica digitale); sui tetti abbandonati (uVerde) ne mancano di più
+  '  if(vTipo<0.5 && uTetto>0.0 && uCoppi>0.0 && rq>0.6 && normalize(vNor).y>0.9){ float dK=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5)); if(dK>0.36) discard; }',      // giro 4c: dove il tetto lasciato è caduto con tutte le travi (stesso campo dei coppi, qui sotto) cade anche il piano in cima al corpo dei muri, e dall\'alto si vede l\'aula scoperta, non un terrazzo
+  '  if(vTipo>0.5 && uCoppi>0.0){ float dC=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5));',   // coppi caduti: chiazze irregolari (prima a quadretti di due metri, da tuta mimetica digitale); sui tetti abbandonati (uVerde) ne mancano di più
   '    rmOrlo=1.0-smoothstep(0.0,0.03,-dC);',      // i coppi sull'orlo della chiazza, smossi e sporchi
   '    if(dC>0.0){',
   orditura(colore),
@@ -563,7 +586,7 @@ function taglio(colore){ return [
   'if(uSud>0.001){ vec2 qs=vLoc.xz/uSudR; float ro=length(qs); if(ro>0.94 || (ro>0.74 && vLoc.y>3.09)){ float an=acos(clamp(dot(qs/ro,uSudDir),-1.0,1.0)); if(an<3.1416*uSud*(0.9+0.2*rmH(vec3(floor(vLoc.xz*0.9),6.0)))) discard; } }'].join(NL); }
 /* quota del pixel coperta da strisce larghe w ogni p (integrale della fila di strisce su una finestra larga un pixel); solo nel colore, dove ci sono le derivate */
 var STRISCE='float rmStr(float x,float p,float w){ float f=max(fwidth(x),0.00001)/p; float y0=x/p+0.5*w/p-0.5*f; float y1=y0+f; float k=w/p; return clamp((floor(y1)*k+min(fract(y1),k)-floor(y0)*k-min(fract(y0),k))/f,0.0,1.0); }';
-var DICHIARA=[SAP_DICH,'uniform float uVesteR; uniform sampler2D tMacchieR; uniform float uTardoR; uniform float uMoleR;','uniform float uRovina; uniform float uCant; uniform float uSpoglio; uniform float uPiombo; uniform float uAlt; uniform float uCrepe; uniform float uSud; uniform vec2 uSudDir; uniform vec2 uSudR; uniform float uVerde; uniform float uIntonaco; uniform float uDegQ; uniform float uCoppi; uniform float uPulito; uniform vec4 uCrZona; uniform vec4 uCrPeso;',LOD_FD,
+var DICHIARA=[SAP_DICH,'uniform float uVesteR; uniform sampler2D tMacchieR; uniform float uTardoR; uniform float uMoleR;','uniform float uRovina; uniform float uTetto; uniform float uCant; uniform float uSpoglio; uniform float uPiombo; uniform float uAlt; uniform float uCrepe; uniform float uSud; uniform vec2 uSudDir; uniform vec2 uSudR; uniform float uVerde; uniform float uIntonaco; uniform float uDegQ; uniform float uCoppi; uniform float uPulito; uniform vec4 uCrZona; uniform vec4 uCrPeso;',LOD_FD,
   'float rmH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
   'vec2 rmH2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }',
   'float rmN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f);',
@@ -602,7 +625,7 @@ var COLORA=[
   '    if(rq2<0.4 && uVesteR>0.5){ vec4 mg=texture2D(tMacchieR,vLoc.xz/7.0+0.17); vec4 mg2=texture2D(tMacchieR,vLoc.xz/2.2+0.61); float mE=0.5*mg.r+0.3*mg2.g+0.2*mg2.b+0.25*riga;',      // veste del PC: chiazze morbide da una trama (prima il rumore a celle disegnava una tela mimetica a poligoni), erba verde e secca
   '      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.17,0.2,0.08),vec3(0.31,0.28,0.14),smoothstep(0.35,0.7,mg2.r))*(0.82+0.32*mg.b),uCrepe*0.8*(1.0-uPulito)*smoothstep(0.36,0.6,mE)); }',      // (25 novembre 2026) verde meno saturo e meno coprente: sul lastricato bianco le chiazze scure facevano una tuta mimetica
   '    else if(rq2<0.4) diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.27,0.3,0.14),vec3(0.19,0.25,0.08),uVesteR)*(0.85+0.3*mix(0.5,rmN(vec3(vLoc.xz*9.0,8.0)),kE)),uCrepe*0.85*(1.0-uPulito)*smoothstep(0.4,0.7,0.55*rmN(vec3(vLoc.xz*1.8,9.0))+0.3*rmN(vec3(vLoc.xz*5.3,9.5))+0.15*mix(0.5,rmN(vec3(vLoc.xz*14.0,9.7)),kE)+0.3*riga));',      // erba fra le lastre: chiazze a più grane, dal bordo sfrangiato (prima erano macchie larghe e nette, da tela mimetica)
-  '    else diffuseColor.rgb*=1.0-0.55*clamp((uRovina*2.0+uCrepe*uCrepe*0.2)*3.0,0.0,1.0);',                                                           // sotto i tetti sfondati si vede il buio
+  '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.34,0.29,0.23),0.6*clamp((uRovina*2.0+uCrepe*uCrepe*0.2+uTetto)*3.0,0.0,1.0));',      // sotto i tetti sfondati: il piano in cima al corpo dei muri prende il colore del calcestruzzo e delle macerie (giro 4c, riserva 731: prima si scuriva fino a metà e, in ombra sotto il tetto rimasto, diventava una chiazza nera)
   '  } else diffuseColor.rgb*=1.0-0.34*uCrepe*smoothstep(0.5,0.8,rmN(vec3(cp.x*4.0,vLoc.y*0.45,3.0)));',                                              // colature
   '}',
   'if(vTipo<1.5 && uRovina*2.4+uCrepe*0.5>0.0){ float rm=smoothstep(0.35,0.72,rmN(vLoc*2.3+0.11)); float kAb=step(0.001,uVerde)*step(0.5,uVesteR)*step(0.1,uDegQ);',      // sugli abbandonati (dove c'è lo shader DEGRADO) le macchie a caso sono deboli e grigie: il verde vero lo mette DEGRADO dove si ferma l'acqua (25 novembre 2026: queste macchie olivastre su tutte le superfici facevano la tuta mimetica)
@@ -784,12 +807,13 @@ var VANO=RM.col(0x6b5240), VANO_T=['vec3 vaD=vColor-vec3('+P.ombra.r.toFixed(5)+
   '  }',
   '  diffuseColor.rgb=vec3('+VANO.r.toFixed(5)+','+VANO.g.toFixed(5)+','+VANO.b.toFixed(5)+')*vaK; }'].join(String.fromCharCode(10));
 var LUCI_VANO=THREE.ShaderChunk.lights_fragment_begin.split('RE_Direct( directLight, geometry, material, reflectedLight );').join('if( rmVano < 0.5 ) RE_Direct( directLight, geometry, material, reflectedLight );');
+var TETTO0={value:0};      // giro 4c: il tetto di legno che nessuno ripara (uTetto, RM.rovina in js/monumenti.js); zero per chi non ce l'ha
 function innesta(sh,u,colore){
   if(RM.rumorePronto) sh.uniforms.tRum3=RUM3;
   if(PAT_FD3) sh.uniforms.tRum3P=RUM3;
   sh.uniforms.uTardoR=RM.tardoU||{value:0}; sh.uniforms.uMoleR=u.uMole||{value:1};      // la luce degli anni tardi (js/base.js, RM.tardo): si veda MOLE
   sh.uniforms.uSapQ=RM.sapere.q; sh.uniforms.uSapCol=u.uSapCol; sh.uniforms.uVesteR=RM.vesteU||{value:0}; sh.uniforms.tMacchieR={value:RM.VESTE?RM.trameVeste().macchie:null};      // veste del PC: l'erba fra le lastre prende il verde dell'erba del suolo
-  sh.uniforms.uRovina=u.uRovina; sh.uniforms.uCant=u.uCant; sh.uniforms.uSpoglio=u.uSpoglio; sh.uniforms.uPiombo=u.uPiombo; sh.uniforms.uAlt=u.uAlt; sh.uniforms.uCrepe=u.uCrepe; sh.uniforms.uSud=u.uSud; sh.uniforms.uSudDir=u.uSudDir; sh.uniforms.uSudR=u.uSudR;
+  sh.uniforms.uRovina=u.uRovina; sh.uniforms.uTetto=u.uTetto||TETTO0; sh.uniforms.uCant=u.uCant; sh.uniforms.uSpoglio=u.uSpoglio; sh.uniforms.uPiombo=u.uPiombo; sh.uniforms.uAlt=u.uAlt; sh.uniforms.uCrepe=u.uCrepe; sh.uniforms.uSud=u.uSud; sh.uniforms.uSudDir=u.uSudDir; sh.uniforms.uSudR=u.uSudR;
   sh.uniforms.uVerde=u.uVerde; sh.uniforms.uIntonaco=u.uIntonaco; sh.uniforms.uDegQ=RM.degradoQ; sh.uniforms.uCoppi=u.uCoppi; sh.uniforms.uPulito=u.uPulito; sh.uniforms.uCrZona=u.uCrZona; sh.uniforms.uCrPeso=u.uCrPeso;
   lodUniformi(sh); lodVertice(sh);
   var SCEGLI=LOD_SCEGLI.replace('dpxL<uSogliaCol','dpxL<uSogliaCol*(1.0-step(0.02,uRovina))');      // in rovina niente fascia: il portico è senza tetto e senza muri, e fra i monconi si vede il prato, non l'ombra
@@ -802,7 +826,7 @@ function innesta(sh,u,colore){
   else sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>',[SCEGLI,LOD_OMBRA,taglio(false),'#include <clipping_planes_fragment>'].join(NL));
 }
 RM.matRovina=function(alt){
-  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1},uFotoP:{value:new THREE.Vector4(0,1,.3333,0)},uFotoBox:{value:new THREE.Vector4(0,0,1,1)},uFotoS:{value:new THREE.Vector4()},uFotoN:{value:new THREE.Vector4()}};      // uFotoP e seguenti: archi da vicino (si veda FOTO)      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
+  var u={uSapCol:{value:RM.sapere.COL.C.clone()},uRovina:{value:0},uTetto:{value:0},uCant:{value:1},uSpoglio:{value:0},uPiombo:{value:0},uAlt:{value:alt||1},uCrepe:{value:0},uSud:{value:0},uSudDir:{value:new THREE.Vector2(0,1)},uSudR:{value:new THREE.Vector2(1,1)},uVerde:{value:0},uIntonaco:{value:0},uCoppi:{value:1},uPulito:{value:0},uCrZona:{value:new THREE.Vector4(0,0,-2,-1)},uCrPeso:{value:new THREE.Vector4(1,1,0,1)},uMole:{value:1},uPatina:{value:0},uPatTetto:{value:-1},uFotoP:{value:new THREE.Vector4(0,1,.3333,0)},uFotoBox:{value:new THREE.Vector4(0,0,1,1)},uFotoS:{value:new THREE.Vector4()},uFotoN:{value:new THREE.Vector4()}};      // uFotoP e seguenti: archi da vicino (si veda FOTO)      // uCrZona (0,0,-2,-1): tutto nella parte che cade, con peso 1
   var m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,metalness:0,side:THREE.DoubleSide});
   m.onBeforeCompile=function(sh){ innesta(sh,u,true); };
   m.userData.u=u;

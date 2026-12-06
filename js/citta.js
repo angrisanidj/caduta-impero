@@ -740,7 +740,7 @@ function macchiaGeo(fuori,det){ var B=new RM.Costruttore(), sg=det>1?[5,2]:[4,2]
          :[[-.36,-.36,.09,.2,'rovo'],[.36,.38,.08,.18,'lentisco'],[.36,-.34,.06,.1,'sambuco'],[-.38,.34,.07,.16,'rovo'],[.02,.36,.05,.07,'valeriana'],[.4,.02,.05,.14,'lentisco']];
   if(det<2) L=L.filter(function(p,i){ return i%2===0; });
   L.forEach(function(p,i){ var g=new THREE.SphereGeometry(1,sg[0],sg[1],0,6.283,0,1.75).scale(p[2],p[3],p[2]*(.8+.4*((i*7)%3)/2)).rotateY(i*1.3).translate(p[0],-.01,p[1]);
-    B.geo(g,PIANTE[p[4]]);
+    B.lt=4; B.geo(g,PIANTE[p[4]]); B.lt=0;      // giro 4c: il segno delle foglie (FOGLIE_C in js/costruttore.js), così rovi e lentisco sono a ciuffi e non cupole lisce
     if(p[4]==='sambuco' && det>1) B.geo(new THREE.CircleGeometry(p[2]*.8,5).rotateX(-Math.PI/2).translate(p[0],p[3]*.92,p[1]),PIANTE.fiori); });      // le ombrelle bianche del sambuco nano
   return B.geometria(); }
 var detIncolto=RM.QUALITA.incolto[RM.q]||0;
@@ -1629,33 +1629,40 @@ var matAlbero=RM.matPietra();
 var VERDI=[0x2f4a26,0x4a6330,0x7c8b5e,0x3d5631,0x6e8a4c,0x55743a,0x44602f].map(RM.col), CORTECCIA=RM.col(0x5e4e3e);
 function chioma(B,prof,lati,col,seme,irr,x,y,z){                                                    // un profilo girato, col contorno mosso e il colore che scurisce in basso
   var g=new THREE.LatheGeometry(prof.map(function(q){ return new THREE.Vector2(q[0],q[1]); }),lati), p=g.attributes.position, n=p.count, i, y0=1e9, y1=-1e9, c=[];
-  for(i=0;i<n;i++){ var px=p.getX(i), py=p.getY(i), pz=p.getZ(i), a=Math.atan2(pz,px), f=1+irr*(.13*Math.sin(a*3+seme)+.08*Math.sin(a*5+seme*2.3)+.06*Math.sin(py*9+seme)); p.setXYZ(i,px*f,py,pz*f); y0=Math.min(y0,py); y1=Math.max(y1,py); }
+  for(i=0;i<n;i++){ var px=p.getX(i), py=p.getY(i), pz=p.getZ(i), a=Math.atan2(pz,px), f=1+irr*(.13*Math.sin(a*3+seme+py*3)+.08*Math.sin(a*5+seme*2.3-py*4)+.06*Math.sin(py*9+seme)+.04*Math.sin(a*2-py*7+seme*1.7)); p.setXYZ(i,px*f,py,pz*f); y0=Math.min(y0,py); y1=Math.max(y1,py); }      // giro 4c: i lobi girano salendo e ogni anello ha i suoi, così il fianco non è più un tamburo a facce verticali
   g.computeVertexNormals();
-  for(i=0;i<n;i++){ var t=(p.getY(i)-y0)/Math.max(.01,y1-y0), a2=Math.atan2(p.getZ(i),p.getX(i)), k=.6+.48*t+.07*Math.sin(a2*7+seme*3+p.getY(i)*13); c.push(col.r*k,col.g*k,col.b*k); }
-  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); g.translate(x||0,y||0,z||0); return B.geo(g,col);
+  for(i=0;i<n;i++){ var t=(p.getY(i)-y0)/Math.max(.01,y1-y0), a2=Math.atan2(p.getZ(i),p.getX(i)), k=.56+.52*t+.03*Math.sin(a2*7+seme*3+p.getY(i)*13); c.push(col.r*k,col.g*k,col.b*k); }      // giro 4c: la variazione di faccia in faccia è più debole (dava le faccette): i ciuffi li fa lo shader delle foglie (FOGLIE_C in js/costruttore.js)
+  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); g.translate(x||0,y||0,z||0); B.lt=4; B.geo(g,col); B.lt=0; return B;      // il segno 4 delle foglie (il colore della chioma è del tipo 0)
 }
 function fusto(B,a,b,r0,r1,lati){ var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(), g=new THREE.CylinderGeometry(r1,r0,L,lati||5,1,true);
   g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()))); g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); return B.geo(g,CORTECCIA); }
 var SPECIE=['cipresso','pino','ulivo','leccio','pioppo','fico','olmo'];      // fico e olmo (26 novembre 2026): gli alberi che crescono da soli sulle rovine nella flora del Colosseo di Deakin (1855), confronto dichiarato
 function alberoGeo(sp,det){
   var B=new RM.Costruttore(), V=VERDI[sp], L=det>1?11:8;
-  if(det===0){                                                                                        // i solidi di prima
-    if(sp===0) return B.cilindro(.06,.3,0,0,0,P.tronco,.06,5).geo(new THREE.ConeGeometry(.3,2.1,7).translate(0,1.3,0),P.chioma).geometria();
-    return B.cilindro(.07,1.3,0,0,0,P.tronco,.05,5).geo(new THREE.SphereGeometry(.72,8,5).scale(1,.42,1).translate(0,1.5,0),P.chioma2).geometria(); }
-  if(sp===0){ fusto(B,[0,0,0],[0,.3,0],.05,.04); chioma(B,[[0,.18],[.15,.3],[.24,.7],[.24,1.2],[.18,1.7],[.09,2.1],[0,2.36]],det>1?9:7,V,1.3,.45); }      // cipresso: una fiamma stretta
-  else if(sp===1){ fusto(B,[0,0,0],[.1,1.38,.04],.065,.04); if(det>1) fusto(B,[.07,1.0,.03],[-.2,1.42,-.06],.03,.02);                                      // pino a ombrello: il fusto nudo e un po' storto, la chioma piatta in cima
-    chioma(B,[[0,1.36],[.42,1.4],[.66,1.5],[.7,1.58],[.55,1.68],[.3,1.74],[0,1.77]],L,V,2.1,1,.1,0,.04);
-    if(det>1){ chioma(B,[[0,1.34],[.25,1.38],[.33,1.46],[.24,1.55],[0,1.58]],7,V,4.4,1,-.34,0,-.1); chioma(B,[[0,1.4],[.22,1.44],[.3,1.52],[.2,1.6],[0,1.62]],7,V,5.2,1,.4,0,.32); } }
+  /* Giro 4c (7 dicembre 2026): le sagome rifatte sulle fotografie (in coda a src/testi/vita-roma-fonti.md, «Giro 4c»), a parità o meno di triangoli per specie e per dettaglio.
+     Il dettaglio 0 («bassa» e «telefono») non è più un cono e una palla (34 e 84 triangoli) ma la stessa sagoma della specie con meno lati (30 e 72); le chiome hanno tutte il segno
+     delle foglie (lo shader le fa a ciuffi). Il cipresso è un fuso, più largo a un terzo dell'altezza; il pino ha il fusto nudo e storto che si apre in due rami e un ombrello piatto,
+     largo quasi quanto l'albero è alto; il leccio è tondo, basso e scuro. */
+  if(det===0){
+    if(sp===0){ chioma(B,[[0,.14],[.21,.62],[.13,1.55],[0,2.3]],5,V,1.3,.5); return B.geometria(); }      // 30 triangoli (prima un cono, 34)
+    var P0=[[[0,1.36],[.66,1.42],[.76,1.56],[.42,1.72],[0,1.77]],[[0,.42],[.3,.5],[.33,.68],[.2,.82],[0,.86]],[[0,.46],[.55,.62],[.58,1.02],[.3,1.32],[0,1.4]],[[0,.4],[.3,.72],[.33,1.4],[.18,1.95],[0,2.12]],[[0,.2],[.48,.3],[.52,.52],[.28,.7],[0,.75]],[[0,.6],[.4,.78],[.44,1.12],[.24,1.48],[0,1.58]]][sp-1];
+    fusto(B,[0,0,0],[sp===1?.08:.03,P0[0][1]+.02,.02],.06,.04,4); chioma(B,P0,8,V,1.7+sp,sp===1?1:1.1); return B.geometria(); }      // 72 triangoli (prima 84)
+  /* le chiome grandi hanno tredici lati e cinque punti di profilo (prima undici e sei-sette): lo stesso numero di triangoli, ma il contorno visto da terra, che è ciò che fa il «poliedro», è più tondo */
+  if(det>1) L=13;
+  if(sp===0){ fusto(B,[0,0,0],[0,.3,0],.05,.04); chioma(B,[[0,.14],[.2,.5],[.18,1.22],[.085,1.9],[0,2.36]],det>1?13:7,V,1.3,.6); }      // cipresso: un fuso, più largo a un terzo, la punta che si assottiglia piano (114 triangoli, prima 118)
+  else if(sp===1){ fusto(B,[0,0,0],[.1,1.2,.04],.065,.045); fusto(B,[.1,1.2,.04],[.3,1.42,.12],.04,.03); if(det>1) fusto(B,[.1,1.2,.04],[-.22,1.4,-.08],.035,.025);      // pino a ombrello: il fusto nudo e un po' storto che in alto si apre in due rami
+    chioma(B,[[0,1.36],[.58,1.4],[.8,1.53],[.42,1.7],[0,1.76]],L,V,2.1,1.1,.12,0,.05);      // l'ombrello: piatto sotto, a cupola bassa sopra, largo 1,6 (prima 1,4); 246 triangoli, prima 264
+    if(det>1){ chioma(B,[[0,1.36],[.27,1.39],[.36,1.47],[.26,1.56],[0,1.59]],7,V,4.4,1.1,-.42,0,-.14); chioma(B,[[0,1.42],[.24,1.45],[.33,1.53],[.22,1.62],[0,1.64]],7,V,5.2,1.1,.5,0,.36); } }
   else if(sp===2){ fusto(B,[0,0,0],[.06,.32,.02],.07,.05); fusto(B,[.06,.32,.02],[-.02,.55,.04],.05,.035);                                                  // ulivo: tronco basso e contorto, chioma grigioverde a ciuffi
-    chioma(B,[[0,.42],[.24,.5],[.32,.64],[.26,.78],[0,.84]],7,V,.7,1.2,.1,0,0); chioma(B,[[0,.5],[.2,.56],[.26,.68],[.18,.8],[0,.86]],7,V,3.1,1.2,-.16,0,.08);
-    if(det>1) chioma(B,[[0,.48],[.18,.53],[.22,.63],[.16,.72],[0,.76]],6,V,5.5,1.2,.02,0,-.2); }
-  else if(sp===3){ fusto(B,[0,0,0],[.02,.6,0],.07,.05); chioma(B,[[0,.48],[.4,.6],[.56,.9],[.5,1.2],[.3,1.38],[0,1.42]],L,V,1.7,1.1);                       // leccio: chioma tonda e scura
-    if(det>1){ chioma(B,[[0,.8],[.22,.86],[.3,1.0],[.22,1.14],[0,1.18]],7,V,6.1,1,.42,0,.12); } }
-  else if(sp===4){ fusto(B,[0,0,0],[0,.55,0],.055,.04); chioma(B,[[0,.42],[.24,.7],[.33,1.2],[.28,1.7],[.15,2.0],[0,2.12]],L,V,2.7,.8); }                             // pioppo bianco: chioma alta e ovale, più chiara
+    chioma(B,[[0,.42],[.24,.5],[.32,.64],[.26,.78],[0,.84]],7,V,.7,1.3,.1,0,0); chioma(B,[[0,.5],[.2,.56],[.26,.68],[.18,.8],[0,.86]],7,V,3.1,1.3,-.16,0,.08);
+    if(det>1) chioma(B,[[0,.48],[.18,.53],[.22,.63],[.16,.72],[0,.76]],6,V,5.5,1.3,.02,0,-.2); }
+  else if(sp===3){ fusto(B,[0,0,0],[.03,.5,0],.08,.055); chioma(B,[[0,.46],[.5,.55],[.62,.86],[.38,1.24],[0,1.36]],L,V,1.7,1.25);                       // leccio: chioma tonda, bassa, larga e scura, il tronco corto
+    if(det>1){ chioma(B,[[0,.62],[.26,.68],[.36,.84],[.26,1.0],[0,1.04]],7,V,6.1,1.2,.5,0,.18); } }
+  else if(sp===4){ fusto(B,[0,0,0],[0,.55,0],.055,.04); chioma(B,[[0,.42],[.3,.78],[.33,1.4],[.17,1.95],[0,2.12]],L,V,2.7,.9); }                             // pioppo bianco: chioma alta e ovale, più chiara
   else if(sp===5){ fusto(B,[0,0,0],[.1,.34,.03],.055,.035); fusto(B,[0,0,0],[-.09,.3,-.06],.045,.03);                                                                 // fico: più fusti bassi da una ceppaia, chioma larga e bassa, verde chiaro
-    chioma(B,[[0,.22],[.36,.28],[.5,.42],[.46,.6],[.26,.72],[0,.75]],L,V,.9,1.2); }
+    chioma(B,[[0,.22],[.46,.3],[.52,.48],[.28,.69],[0,.75]],L,V,.9,1.3); }      // giro 4c: a cupola, non a tamburo
   else { fusto(B,[0,0,0],[.07,.5,.02],.06,.045); fusto(B,[.07,.5,.02],[-.03,.92,.04],.045,.03);                                                                     // olmo campestre: «the trunk mostly crooked» (Deakin), chioma ovale
-    chioma(B,[[0,.62],[.3,.74],[.42,1.02],[.38,1.32],[.22,1.52],[0,1.58]],L,V,3.3,1); }
+    chioma(B,[[0,.64],[.4,.8],[.43,1.14],[.23,1.48],[0,1.58]],L,V,3.3,1.1); }
   return B.geometria();
 }
 var alberi=[[],[]];
@@ -1842,13 +1849,23 @@ function scriviCasa(i,ctx){
   }
 }
 /* alberi delle case e degli horti: si riscrive l'albero la cui grandezza cambia (uguaglianza esatta: fino al 28 novembre 2026 sotto i due millesimi restava quella di prima) */
+/* Giro 4c (7 dicembre 2026): misure vere. La scala di un albero (s, crescita, 1,25) arrivava a fare cipressi di 41 m e pini di 31; ora oltre l'ottanta per cento del tetto della
+   specie la crescita rallenta piano fino al tetto: cipresso 25 m, pino 25, ulivo 9, leccio 16, pioppo 28, fico 10, olmo 24 (le misure della consegna e delle fotografie). Quali
+   alberi, dove e quanto crescono resta uguale: cambia solo la misura dei più grandi. */
+var TETTO_ALBERI=[2.5/2.36,2.5/1.76,.9/.86,1.6/1.36,2.8/2.12,1/.75,2.4/1.58];
+function misuraAlbero(s,k){ var c=TETTO_ALBERI[k]||9, a=.8*c; return s<=a?s:a+(c-a)*(1-Math.exp(-(s-a)/(c-a))); }
+/* Dove gli alberi coprono un rudere da tutte le vedute (la rassegna dei voti: Minerva Medica «sparisce sotto gli alberi», mentre oggi la cupola è in piedi): attorno al
+   rudere gli alberi restano, più bassi (metà misura entro 22 m dal centro, poi a poco a poco quella intera a 40 m). [x, z, r0, r1] in unità. Resa: nessuna fonte dice quanti alberi
+   c'erano. */
+var RADURE=[[220.3,-16.3,2.2,4]];
+function radura(al){ if(al.fR==null){ al.fR=1; RADURE.forEach(function(r){ var d=Math.hypot(al.x-r[0],al.z-r[1]); if(d<r[3]) al.fR=Math.min(al.fR,.5+.5*RM.sfuma(r[2],r[3],d)); }); } return al.fR; }
 function scriviAlberi(anno,k){
   var lista=alberi[k], mosso=false;
   lista.forEach(function(al,j){
     var qa=al.b===-3?RM.sfuma(al.dal,al.dal+70,anno):al.b===-4?1+.5*RM.sfuma(al.cresce,al.cresce+250,anno):al.b<0?1:isolati[al.b].alb;      // gli alberi selvatici degli horti crescono in settant'anni dall'abbandono; quelli piantati, lasciati a sé, continuano a crescere
     var bL=al.ys!=null?isolati[al.b]:null, yy=bL&&bL.lasciato!=null&&anno>=bL.lasciato?Math.min(al.y,al.ys):al.y;      // 4 dicembre 2026: nella domus lasciata sul suolo disegnato (prima restava sospeso sul piano del giardino, fino a 3,6 m nell'800)
     if(qa===al.q0 && yy===al.yq) return;
-    al.q0=qa; al.yq=yy; mosso=true; d.rotation.set(0,al.r,0); d.position.set(al.x,yy-.05,al.z); d.scale.setScalar(al.s*qa*1.25); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
+    al.q0=qa; al.yq=yy; mosso=true; d.rotation.set(0,al.r,0); d.position.set(al.x,yy-.05,al.z); d.scale.setScalar(misuraAlbero(al.s*qa*1.25,k)*radura(al)); d.updateMatrix(); magliaAlberi[k].setMatrixAt(j,d.matrix);
   });
   if(mosso) magliaAlberi[k].instanceMatrix.needsUpdate=true; }
 function PACCHI(){ return vivi.concat(ROVINE,[tettiRotti,macchiaD,macchiaF,vigne,incolti,orti,ortiCasa,portici,balconi,medRec,medPoz,vilRec],macerieV,MED,VIL); }

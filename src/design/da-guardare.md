@@ -924,6 +924,23 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Da sapere**: i portici laterali dell'atrio di San Pietro per Krautheimer sono del 500 circa, nel modello ci sono da subito (riserva 752); il corpo di porta di San Pietro resta basso per il vincolo; a San Paolo le colonne reggevano archi, nel modello si vede un architrave (753).
 - **Santa Sabina** (stesso giro): era girata al contrario. Ora l'abside guarda a nord-est, come la chiesa vera; davanti alla facciata non c'è più l'atrio (Krautheimer non lo crede esistito) ma il nartece, con le porte sui lati corti; misure e finestre di Krautheimer; un lastricato lungo il fianco verso il Tevere (il Vicus Altus, tracciato scelto da noi) porta alla via che arriva dietro l'abside (755). Da guardare dall'alto e dalla porta nord del nartece, nel 450 e nell'800.
 
+## 106. Giro 4c, prima metà: alberi e verde dei ruderi (7 dicembre, notte)
+
+- **Alberi** (città, horti, parco del Sessorio, Minerva Medica): non più solidi a facce piatte. Il pino ha il fusto nudo e l'ombrello piatto, il cipresso è un fuso, il leccio una palla scura e bassa, il fico basso e largo. Nessuno supera più l'altezza vera della sua specie (prima i cipressi degli horti arrivavano a 40 m e coprivano le rovine); attorno a Minerva Medica gli alberi sono a metà grandezza e la cupola si vede. Da guardare agli horti Sallustiani e al parco del Sessorio nell'800, da 60 m e da terra; sul telefono le stesse vedute.
+- **Foglie**: le chiome hanno masse chiare e scure e un orlo un poco sfrangiato, ogni albero con la sua tinta. Da guardare girando lentamente la camera attorno a un gruppo d'alberi: non devono brulicare.
+- **Verde dei ruderi**: niente più palline verdi né piastre esagonali d'edera. I cespugli sono ciuffi bassi e scuri lungo le creste e sulle cornici, l'edera una macchia che scende. Al Colosseo non ci sono più ciuffi sospesi nel vuoto del fronte sud caduto. Da guardare: Colosseo da terra e dall'alto, Foro da 60 m, mausoleo di Augusto.
+- **Arena del Ludus Magnus** nell'800: chiazze d'erba che sfumano nella terra, senza la riga a puntini.
+- **Giardini delle terrazze del Palatino** nel 300: un verde più scuro, non più lime.
+- Non a posto: da vicinissimo le chiome restano tornite (13 lati) e i contorni scuri dell'effetto a tutto schermo disegnano le pieghe; gli uliveti di Minerva Medica sono file di palline chiare; davanti alla basilica Emilia restano tre chiome che coprono parte della rovina.
+
+## 107. Giro 4c, seconda metà: tetti caduti e archi più tondi (7 dicembre, notte)
+
+- **Tetti degli edifici lasciati**: una regola unica, scelta da noi e detta nel piede (nessuna fonte letta dice quando caddero): un tetto di legno che nessuno ripara perde le prime tegole dopo 60-80 anni, metà in 150, dopo 250 anni non c'è più. Dove il tetto è caduto con tutte le travi, dall'alto si vede l'aula scoperta (prima un piano liscio, che sembrava un terrazzo). Da guardare: tempio dei Castori nel 500 (qualche buco, le travi), nel 650 e nell'800 (cella scoperta); basilica Giulia nell'800 (sala scoperta, portici in piedi); basilica Ulpia nell'800 (metà del tetto, perché il bronzo la protegge fino al 663); teatro di Pompeo nell'800. Non cambiano le terme, Minerva Medica, il Pantheon, la basilica di Massenzio, il Colosseo e le chiese in uso.
+- **Le chiazze nere** sul tetto basso della basilica Ulpia (riserva 731): una delle cause era un effetto che scuriva i piani alti sotto i tetti sfondati; ora sono color macerie. Ne restano alcune, più piccole: da guardare dall'alto.
+- **Archi più tondi** sul PC: Colosseo, teatri e stadio di Domiziano 10 tratti per arco (prima 6), basilica Giulia ed Emilia 8 (prima 5), Circo Massimo 6 (prima 4), ingressi degli atri delle basiliche e finestroni 12 (prima 6). Da guardare da terra, a 10-30 m: Circo Massimo dal lato dell'Aventino, basilica Giulia dal Foro, ingresso dell'atrio del Laterano. Sul telefono come prima.
+- Non a posto: gli archi dei ponti e delle mura restano a pochi tratti (file non toccato); il tetto color vinaccia del corpo d'ingresso degli atri; le colonne dei portici del foro di Traiano tutte in piedi nell'800; il tetto di Venere e Roma nell'800, visto da vicino dall'alto, ha buchi larghi a chiazze con le travi (una «tuta mimetica»): è la regola (bronzo tolto nel 663), ma la resa è grossolana.
+- Foglio prima e dopo: `src/prove/g4c/foglio-tetti-archi.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

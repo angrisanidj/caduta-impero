@@ -1217,3 +1217,54 @@ Richiesta dell'utente: «Nel Ludus Magnus fai vedere i gladiatori che combattono
 
 ### Anfiteatro Castrense: che cosa vi si dava
 Nessuna fonte antica letta lo dice. Smith scrive «probably» per i soldati della guardia che vi davano combattimenti di gladiatori; Platner lo dice dell'imperatore («belonging to the imperial court») e non dice che cosa vi si desse. Quindi il caso è il secondo della consegna: due coppie che si allenano, senza pubblico, fino al 270, e la scheda dice che è uno schema («un anfiteatro serve a questo; che cosa vi si desse le fonti lette non lo dicono»).
+
+## Giro 4c: alberi, verde, tetti caduti (7 dicembre 2026)
+
+Giro di resa (consegna `src/prove/consegne/consegna-4c-alberi-verde-tetti.md`). Le immagini guardate restano fuori dalla pagina; servono solo a chi disegna. Tutte da Wikimedia Commons.
+
+### Fotografie e quadri guardati
+| Che cosa | File su Commons | Autore | Licenza |
+|---|---|---|---|
+| Pino a ombrello sul Palatino (due vedute) | «Umbrella pine on Palatine Hill in Rome.jpg», «Umbrella pine on the palatine Hill in Rome.jpg» | Sally V | CC BY-SA 4.0 |
+| Pino a ombrello sul Palatino | «2002 Rome umbrella pine on Palatine.jpg» | Nicholas Hartmann | CC BY-SA 4.0 |
+| Pini nei giardini vaticani | «Umbrella Pines Vatican Gardens Rome Sep19 D72 11717.jpg» | Timothy A. Gonsalves | CC BY-SA 4.0 |
+| Pini in un paesaggio laziale (quadro) | «Hendrik Voogd - Italian landscape with Umbrella Pines.jpg» | Hendrik Voogd | pubblico dominio |
+| Cipresso in un cortile di Roma | «Palazzo Venezia cortile del Palazzetto 1050323.JPG» | Lalupa | CC BY-SA 3.0 |
+| Cipressi contro un muro di Roma (quadro) | «Vincenzo Cabianca Cipressi Romani.jpg» | Vincenzo Cabianca | pubblico dominio |
+| Lecci secolari a villa Borghese | «Quercus ilex, circa 200 anni che ombreggia il laghetto di Villa Borghese.jpg», «Leccio secolare, laghetto di Villa Borghese.jpg» | Albarubescens | CC BY-SA 4.0 |
+| Colosseo, interno, fotografie dell'Ottocento (dopo le pulizie degli anni Settanta) | «Interieur van het Colosseum in Rome, RP-F-00-5368-17.jpg» e altre quattro del Rijksmuseum (RP-F-F01143-U, RP-F-00-269, RP-F-00-5345-15, RP-F-F20187) | Rijksmuseum | CC0 |
+| Colosseo, archi del terzo ordine con l'erba (quadro, 1815) | «C.W. Eckersberg - A View through Three Arches of the Third Storey of the Colosseum - Google Art Project.jpg» | C. W. Eckersberg | pubblico dominio |
+| Terme di Caracalla, fotografie dell'Ottocento | «Rome-thermen van Caracalla, RP-F-F02057.jpg», «Ruïnes van de Thermen van Caracalla te Rome, RP-F-F01158-CK.jpg» e altre due del Rijksmuseum | Rijksmuseum | CC0 |
+| Terme di Caracalla, interno (quadro) | «Thorald Læssøe (1816-1878) - Inside the Baths of Caracalla - PD.4-2011 - Fitzwilliam Museum.jpg» | Thorald Læssøe | pubblico dominio |
+| Foro romano, «Campo Vaccino» (quadri) | «Vue du Campo Vaccino - Claude Gellée dit le Lorrain - Louvre - INV 4713 ; MR 1741.jpg»; «Joseph Mallord William Turner (British - Modern Rome-Campo Vaccino - Google Art Project.jpg» | Claude Lorrain; J. M. W. Turner | pubblico dominio |
+| Un arco in rovina con gli alberelli (acquerello) | «Jakob Wilhelm Hüber - 88a49f6b85.jpg» | Jakob Wilhelm Hüber | pubblico dominio |
+
+### Che cosa si vede (per chi disegna)
+- **Pino a ombrello**: fusto nudo, alto, spesso storto o inclinato, che si apre in alto in due o tre rami; la chioma è un ombrello piatto, largo una volta e mezza o due l'altezza della chioma stessa, spesso più largo che alto; sotto è scura e piana, sopra a cupole basse; l'orlo è fatto di ciuffi, non liscio. Da lontano si legge la sagoma: palo e disco.
+- **Cipresso**: un fuso stretto e scuro, più largo a un terzo dell'altezza, con la punta che si assottiglia piano; il contorno è a ciuffi e un poco storto, non un cono liscio; i quadri lo danno spesso in gruppi di altezze diverse.
+- **Leccio**: chioma tonda, bassa e larga, verde molto scuro, fitta, a grandi masse; il tronco è grosso e corto, si vede appena sotto la chioma.
+- **Verde sui ruderi** (Eckersberg al Colosseo, Læssøe e le fotografie di Caracalla): erba e ciuffi lungo le creste dei muri e sulle cornici, a frangia, più fitti negli angoli; arbusti e alberelli bassi ai piedi dei muri e nelle sale scoperte; qualche alberello sulle creste. Nessuna palla verde isolata: il verde segue la forma del muro. Le fotografie del Colosseo dopo il 1870 mostrano già il monumento ripulito (Deakin, 1855, descrive prima la flora: è il confronto già usato nel modello).
+- **Foro** (Lorrain, Turner): alberi isolati fra le colonne e ai piedi dei ruderi, chiome scure e irregolari, mai più alte delle colonne grandi.
+
+### Che cosa è cambiato (prima metà: alberi e verde)
+- **Alberi della città e degli horti** (`alberoGeo`, `chioma` in `js/citta.js`): contorni a 13 lati con l'orlo mosso (prima 8-10 facce piatte); pino con il fusto nudo, uno o due rami e un ombrello piatto più due masse minori; cipresso a fuso; leccio basso e tondo col tronco corto; pioppo e olmo alti, fico basso e largo. Triangoli per albero uguali o meno di prima (vicino: pino 246 invece di 264; lontano 72 invece di 84, cipresso 30 invece di 34). Altezza massima per specie (`TETTO_ALBERI`, `misuraAlbero`): pino 25 m, cipresso 25, leccio 15, ulivo 9, pioppo 28, fico 10, olmo 24 (misure delle schede del giro: pino 18-25, cipresso 15-25, leccio 10-15); prima, con la crescita senza cura, un cipresso degli horti arrivava a 40 m e copriva le rovine. Attorno a Minerva Medica una radura (`RADURE`: alberi a metà grandezza entro 22 m, piena a 40 m), perché gli ulivi e i fichi del modello nascondevano la cupola.
+- **Foglie** (`FOGLIE_*` in `js/costruttore.js`, nello shader di alberi, cespugli, edera e macchie, cioè di ciò che usa `soloLod`; segno nel tipo del vertice, 4): masse chiare e scure di circa tre metri e ciuffi di uno, un poco di rilievo nella luce, l'orlo della sagoma un po' sfrangiato, una tinta diversa per ogni albero; le masse si spengono quando sono più piccole di quattro-dieci pixel. Nessun materiale né programma nuovo.
+- **Verde dei ruderi** (`js/monumenti.js`, blocco del verde): i cespugli non sono più palle a facce (34 triangoli) ma ciuffi bassi a lobi (24 triangoli, 5 sul telefono); l'edera non è più una piastra esagonale ma una macchia sfrangiata che scende, più larga in alto (12 triangoli invece di 24); gli alberelli dei ruderi non sono più icosaedri ma una chioma tornita irregolare con un ramo e una seconda massa (114 triangoli invece di 120). Al Colosseo il verde e gli alberi non stanno più dove il fronte sud è caduto (`sudCaduto`: prima ciuffi e alberelli restavano sospesi nel vuoto del muro crollato); gli alberi a terra restano.
+- **Arena del Ludus Magnus** nell'800: le chiazze d'erba sfumano nella terra battuta (colori per vertice, l'orlo quasi del colore della terra e 4 cm più basso del cuore); prima erano poligoni verdi dall'orlo netto con una riga a puntini.
+- **Giardini delle terrazze del Palatino**: un prato più scuro e meno giallo (0x74854d invece di 0x879a58); al sole pieno facevano strisce color lime.
+- Tutto questo è una resa regolata sulle fotografie e sui quadri qui sopra, non su una fonte antica: quali alberi ci fossero e dove resta quello che era (nessun albero spostato, nessuna specie cambiata).
+
+### I tetti degli edifici lasciati: che cosa dicono le fonti lette
+Nessuna fonte letta dice quando caddero i tetti di un edificio antico lasciato. Le sole frasi sul legno dei tetti fra il IV e il IX secolo riguardano chiese in uso, cioè tetti curati, e dicono tutte la stessa cosa: anche curate, le travi dopo qualche secolo marciscono e il tetto sta per cadere (Liber Pontificalis, edizione Duchesne; frasi già trascritte in `src/testi/topografia-fonti.md`, «I restauri che ripuliscono la patina», terzo giro):
+- San Paolo, sotto Adriano I (772-795): «trabes per prisca tempora vetustas ad modicumque ruituras» (le travi, vecchie dei tempi antichi, sul punto di cadere); ne cambia 35 grandi.
+- Santa Maria Maggiore, stesso papa: la basilica «a priscis temporibus tota marcuerat» (era tutta marcita dai tempi antichi); 20 travi grandi nuove «in sarta tecta».
+- San Marco: «cuius tectum iam vetustate» … «depositis vetustissimis travibus»; Santa Susanna: il tetto «iam casurum erat et in ruinis positum»; Santi Quattro: «sarta tecta … quae in ruinis existebant».
+- Laterano: «in ruinis posita» con i portici, rifatta con 15 travi grandi; San Pietro: 14 travi nuove e «totum … tectum» rifatto.
+- San Paolo nell'801, terremoto: «omnia sarta tecta ruerunt» (vita di Leone III); gli Annali del regno dei Franchi: «tectum … magna ex parte cum suis trabibus decidit».
+- Procopio, Guerra gotica IV 22, 5-6 (verso il 550): i Romani più di ogni altro popolo hanno cura di conservare gli edifici della città.
+Da qui la regola del modello (scelta nostra, detta nel piede e nelle schede): un tetto di legno che nessuno ripara perde le prime tegole dopo 60-80 anni, metà della copertura in 150, dopo 250 anni restano solo travi spezzate e poi nulla. Gli anni si contano da quando il monumento esce dall'uso (qualunque stato che non sia «in uso»). Non vale: per ciò che è in uso (chiese, la Curia finché è aula, il mausoleo di Adriano fortezza); per le coperture di calcestruzzo, volte e cupole (terme, Minerva Medica, il Pantheon), che il modello non fa cadere senza una fonte; dove una fonte dice altro (i restauri di `RESTAURI`, i crolli di `CROLLI` e degli stati «crollato» e «bruciato»; le tegole di bronzo, che tengono asciutto il legno finché qualcuno non le porta via: per il foro di Traiano e per Venere e Roma gli anni si contano dallo spoglio).
+
+Nel codice (`js/monumenti.js`): la tabella `TETTO` dice le eccezioni (`k:0` per gli edifici a volta e quelli che il modello tiene in piedi: Colosseo, Circo Massimo, terme, Minerva Medica, basilica di Massenzio, Pantheon; `da:663` per foro di Traiano e Venere e Roma); `grezza()` calcola la quota del tetto caduto (`t`) e lo shader dei monumenti (`uTetto` in `js/costruttore.js`) toglie le tegole a chiazze, lascia l'orditura e poi buca anche le travi; il verde sotto un tetto caduto si dirada con la stessa quota (`senzaTetto`). Le chiazze dei buchi dell'Ulpia, che uscivano nere (riserva 731), sono ora in gran parte bruno-terra (era il colore che lo shader dava al tetto già sfondato); qualche macchia nera resta lungo l'orlo del tetto alto e nell'abside: la causa di quelle non è trovata.
+
+### Gli archi a più tratti (seconda metà, nessuna fonte nuova)
+È solo resa: gli archi disegnati con pochi tratti (quattro per il Circo Massimo, sei per la basilica Giulia, l'Emilia, le arcate del circo Variano) da vicino mostravano gli spigoli. Ora `campata()` usa dieci tratti dove la luce supera i 3 m, i fornici delle pareti dodici (`parete`), Giulia ed Emilia otto, il Circo Massimo sei e il circo Variano sei; sui telefoni (`RM.piccolo`) restano come prima. Le misure degli archi non cambiano.
