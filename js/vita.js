@@ -552,7 +552,8 @@ RM.figureVive={ uPasso:uPasso, mat:function(){ return matF||(matF=matFigure()); 
     var q=new THREE.BufferGeometry(); q.setAttribute('position',unisci('position',B.p,3)); q.setAttribute('normal',unisci('normal',B.n,3)); q.setAttribute('color',unisci('color',B.c,3));
     q.setAttribute('oscilla',unisci('oscilla',B.o,1)); q.setAttribute('fisso',unisci('fisso',B.f,1)); q.setAttribute('ombra',unisci('ombra',B.s,1)); g.dispose(); cuoci(q);
     q.setAttribute('fase',new THREE.InstancedBufferAttribute(new Float32Array(n),1)); q.setAttribute('moto',new THREE.InstancedBufferAttribute(new Float32Array(n),1)); q.setAttribute('posa',new THREE.InstancedBufferAttribute(new Float32Array(n*3),3));
-    return q; } };
+    return q; },
+  ombra:function(){ return ombraFig; } };      // la macchia d'appoggio dei passanti: chi la vuole ne prende geometria e materiale (nessun programma nuovo)
 function tabella(ep){ if(TAB[ep]) return TAB[ep]; var L=EPOCHE[ep], nomi=[], t=[], i, j;
   L.forEach(function(q){ if(nomi.indexOf(q[0])<0) nomi.push(q[0]); });
   for(i=0;i<L.length;i++) for(j=0;j<L[i][1];j++) t.push({f:nomi.indexOf(L[i][0]), s:L[i][2]||1, v:VESTI[L[i][0]]});

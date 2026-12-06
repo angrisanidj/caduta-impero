@@ -2166,53 +2166,90 @@ var giochi=(function(){
    come i gladiatori del Colosseo), non solo nelle tappe: costano solo da vicino (entro 250 m dalla camera, al più 12 figure, un disegno; nulla a «bassa», nulla di notte).
    Le figure sono quelle dei passanti (RM.figureVive di js/vita.js), in tunica corta dell'epoca, la spada di legno nella destra; i passi, il braccio alzato e il colpo sono
    le pose dei passanti (fase, moto, posa per istanza). Il ritmo dello scambio, le distanze, chi attacca, le vesti e il bastone del maestro sono uno schema, detto in scheda.
-   Con meno animazioni restano fermi in guardia. RM.senzaLudus e RM.senzaCastrense li spengono. */
+   Con meno animazioni restano fermi in guardia. RM.senzaLudus e RM.senzaCastrense li spengono.
+   6 dicembre 2026, giro B bis: ogni coppia ha un suo programma (guardia, scambio, e ogni tre-cinque scambi una pausa in cui il maestro entra e corregge), tempi diversi per
+   coppia; i maestri hanno un bastone sottile tenuto basso e non la spada (una seconda maglia, stesso materiale); chi colpisce il palo cambia lato ogni sei colpi; sotto ognuno
+   la macchia d'appoggio dei passanti. Niente scudi: le fonti lette parlano solo della spada di legno. */
 var allenamento=(function(){
   var FV=RM.figureVive, lud=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='ludusmagnus'; })[0], cas=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='castrense'; })[0];
   if(!FV || !lud || !lud.g || !cas || !cas.g) return null;
-  var N=12, PC=!LEGGERA, geos={}, mesh=null, attori=[], annoA=0, tempo=0, O=new THREE.Object3D(), rc=new THREE.Raycaster(), SU=new THREE.Vector3(0,-1,0), lana=RM.lanaGrezza||{};
+  var N=12, NM=2, PC=!LEGGERA, geos={}, geosM={}, mesh=null, meshM=null, ombre=null, attori=[], annoA=0, tempo=0, O=new THREE.Object3D(), rc=new THREE.Raycaster(), SU=new THREE.Vector3(0,-1,0), lana=RM.lanaGrezza||{};
   function spada(){ var M=RM.figuraMani['-1'], g1=new THREE.BoxGeometry(.034,.03,.62).translate(0,.02,.33), g2=new THREE.BoxGeometry(.11,.024,.024).translate(0,0,.03);      // la «rudis»: lunga 62 cm, in metri dalla mano destra in avanti (misura: schema)
     return [g1,g2].map(function(g){ g.rotateX(-.08); g.translate(M[0],M[1],M[2]); return [g,RM.col(0x7b6043),-2]; }); }
+  function verga(){ var M=RM.figuraMani['-1'], g=new THREE.CylinderGeometry(.009,.011,1.05,4).translate(0,-.525,0).rotateX(-.6).translate(M[0],M[1],M[2]);      // il bastone del maestro (6 dicembre 2026, giro B bis): sottile, lungo 1,05 m, scende dalla mano verso terra davanti ai piedi, più scuro della spada (schema: nessuna fonte letta lo descrive)
+    return [[g,RM.col(0x4a3826),-2]]; }
   function geo(ep){ if(!geos[ep]) geos[ep]=FV.geo(['tunica3','tunica4'][ep],1,PC?6:4,spada(),N); return geos[ep]; }
+  function geoM(ep){ if(!geosM[ep]) geosM[ep]=FV.geo(['tunica3','tunica4'][ep],2,PC?6:4,verga(),NM); return geosM[ep]; }
   function piano(o,x,z){ o.g.updateMatrixWorld(true); x+=.31; z+=.17; rc.set(new THREE.Vector3(x,o.g.position.y+3,z),SU); var h=rc.intersectObject(o.g,true)[0]; return h?h.point.y:Math.max(o.g.position.y,RM.hSuolo(x,z)); }      // la quota della sabbia, presa sulla maglia del monumento (un poco fuori dal centro: lì si toccano tutti i triangoli della sabbia e il raggio poteva passare fra loro)
   function mondo(o,lx,lz,dx,dz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); lx+=dx; lz+=dz; return [o.x+lx*c+lz*s, o.z-lx*s+lz*c]; }
   /* gli attori: tipo 'c' combattente (coppia p, lato ±1), 'm' maestro della coppia p, 'p' chi colpisce il palo; [x, z] nelle coordinate dell'arena */
+  /* numeri a caso fissi per coppia (6 dicembre 2026, giro B bis): ogni coppia ha i suoi tempi */
+  function rr(p,k){ var v=Math.sin(p*12.9898+k*78.233)*43758.5453; return v-Math.floor(v); }
+  /* il programma di una coppia: guardia (si girano attorno), scambio (uno attacca, l'altro para e arretra), e, dove c'è un maestro, ogni tre-cinque scambi una pausa in cui
+     il maestro entra fra i due e corregge col bastone. Durate e ordine diversi per coppia; il giro si ripete dopo circa un minuto e mezzo (schema, detto in scheda) */
+  function programma(p,pausa){ var L=[], k=0, t=0, dopo=pausa?3+Math.floor(rr(p,1)*3):1e9;
+    while(t<90){ var g=1.1+rr(p,k*3+2)*1.6; L.push({t:t,d:g,f:'g'}); t+=g;
+      var s=1.2+rr(p,k*3+3)*.7; L.push({t:t,d:s,f:'s',a:rr(p,k*3+4)<.5?1:-1}); t+=s;
+      if(--dopo<=0){ var q=2.8+rr(p,k*3+5)*1.6; L.push({t:t,d:q,f:'p'}); t+=q; dopo=3+Math.floor(rr(p,k*3+6)*3); } k++; }
+    L.T=t; return L; }
+  function fase(L,t){ var u=t%L.T, i; for(i=L.length-1;i>0;i--) if(L[i].t<=u) break; return [L[i],(u-L[i].t)/L[i].d]; }
+  /* gli attori: tipo 'c' combattente (coppia p, lato ±1), 'm' maestro della coppia p, 'p' chi colpisce il palo; [x, z] nelle coordinate dell'arena. La quota della sabbia
+     si prende al primo disegno: quando i moduli girano la prima volta la maglia del monumento non risponde ancora al raggio */
   function prepara(){
-    var Lc=PC?[[-1.05,-.3,.4],[.95,.35,-.7]]:[[-.9,-.2,.4],[.9,.3,-.7]], k=0, yl, yc;
-    function luogo(o,lx,lz,dx,dz){ return mondo(o,lx,lz,dx,dz); }
-    yl=yc=null;      // la quota della sabbia si prende al primo disegno (quota(), più sotto): quando i moduli girano la prima volta la maglia del monumento non risponde ancora al raggio
-    Lc.forEach(function(q,p){ [-1,1].forEach(function(s){ attori.push({dove:lud, tipo:'c', p:p, s:s, cx:q[0], cz:q[1], a0:q[2], y:yl, fz:p*1.7, col:[lana.crema,lana.grigio,lana.bianco,lana.bruno][k++%4]}); });
-      if(PC || p===0) attori.push({dove:lud, tipo:'m', p:p, cx:q[0], cz:q[1], a0:q[2], y:yl, col:lana.brunoS||lana.bruno}); });
-    if(PC) RM.ludusPali.forEach(function(q,i){ attori.push({dove:lud, tipo:'p', cx:q[0], cz:q[1], a0:i?2.4:-.7, y:yl, fz:i*.9, col:[lana.grigio,lana.crema][i]}); });
-    [[-.7,0,.3],[.7,.1,-1.2]].forEach(function(q,p){ [-1,1].forEach(function(s){ attori.push({dove:cas, tipo:'c', p:p+2, s:s, cx:q[0], cz:q[1], a0:q[2], y:yc, fz:p*2.3+.6, col:[lana.bianco,lana.bruno,lana.crema,lana.grigio][k++%4]}); }); });
-    attori.forEach(function(a){ a.dx=a.dove===lud?.233:0; a.dz=a.dove===lud?.765:0; });
-    mesh=new THREE.InstancedMesh(geo(0),FV.mat(),N); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);
-    attori.forEach(function(a,i){ var c=a.col||lana.crema; mesh.instanceColor.setXYZ(i,c.r,c.g,c.b); });
-    mesh.count=0; mesh.visible=false; mesh.frustumCulled=false; mesh.receiveShadow=true; mesh.castShadow=false; mesh.userData.gruppo='vita'; RM.scene.add(mesh); }
+    var Lc=PC?[[-1.05,-.3,.4],[.95,.35,-.7]]:[[-.9,-.2,.4],[.9,.3,-.7]], k=0, PR=[];
+    function c(dove,p,q,col){ [-1,1].forEach(function(s){ attori.push({dove:dove, tipo:'c', p:p, s:s, cx:q[0], cz:q[1], a0:q[2], y:null, fz:p*1.7, col:col[k++%4]}); }); }
+    Lc.forEach(function(q,p){ c(lud,p,q,[lana.crema,lana.grigio,lana.bianco,lana.bruno]); if(PC || p===0) attori.push({dove:lud, tipo:'m', p:p, cx:q[0], cz:q[1], a0:q[2], y:null, col:lana.brunoS||lana.bruno}); });
+    if(PC) RM.ludusPali.forEach(function(q,i){ attori.push({dove:lud, tipo:'p', cx:q[0], cz:q[1], a0:i?2.4:-.7, y:null, fz:i*.9, col:[lana.grigio,lana.crema][i]}); });
+    [[-.7,0,.3],[.7,.1,-1.2]].forEach(function(q,p){ c(cas,p+2,q,[lana.bianco,lana.bruno,lana.crema,lana.grigio]); });
+    for(var p=0;p<4;p++) PR[p]=programma(p,attori.some(function(a){ return a.tipo==='m'&&a.p===p; }));
+    attori.forEach(function(a){ a.dx=a.dove===lud?.233:0; a.dz=a.dove===lud?.765:0; if(a.p!=null) a.pr=PR[a.p]; });
+    function maglia(g,n){ var m=new THREE.InstancedMesh(g,FV.mat(),n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);
+      m.count=0; m.visible=false; m.frustumCulled=false; m.receiveShadow=true; m.castShadow=false; m.userData.gruppo='vita'; RM.scene.add(m); return m; }
+    mesh=maglia(geo(0),N); meshM=maglia(geoM(0),NM);      // i maestri a parte: hanno il bastone e non la spada (stesso materiale, stesso programma)
+    var OF=FV.ombra&&FV.ombra();      // la macchia d'appoggio dei passanti (js/vita.js): stessa geometria e stesso materiale, nessun programma nuovo
+    if(OF){ ombre=new THREE.InstancedMesh(OF.geometry,OF.material,N+NM); ombre.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ombre.count=0; ombre.visible=false; ombre.frustumCulled=false; ombre.userData.gruppo='vita'; RM.scene.add(ombre); } }
   function sm(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); }
-  /* uno scambio ogni 2,6 s: guardia e passi attorno al centro, poi chi attacca alza la spada e avanza, colpisce, l'altro arretra; poi si invertono. Il palo: un colpo ogni 1,5 s */
-  function posa(a,t,G,P,F,M){ var x, z, ry, br=-1, mo=.5, ang;
-    if(a.tipo==='c'){ var T=2.6, w=t/T+a.fz, u=w-Math.floor(w), att=(Math.floor(w)+(a.s>0?0:1))%2===0, giro=a.a0+.35*Math.sin(t*.23+a.fz)+.12*t, r=.08;
-      if(att){ r-=.03*sm(.3,.55,u)*(1-sm(.75,1,u)); br=(u>.3&&u<.55)?-3:-1; } else r+=.025*sm(.5,.7,u)*(1-sm(.8,1,u));
-      mo=u>.25&&u<.8?.75:.35; ang=giro+(a.s>0?0:Math.PI); x=a.cx+r*Math.cos(ang); z=a.cz+r*Math.sin(ang); ry=Math.atan2(a.cx-x,a.cz-z); }
-    else if(a.tipo==='m'){ var g2=a.a0+.35*Math.sin(t*.23+a.p*1.7)+.12*t+Math.PI/2; x=a.cx+.32*Math.cos(g2); z=a.cz+.32*Math.sin(g2); ry=Math.atan2(a.cx-x,a.cz-z); mo=0; br=0; }
-    else { var u2=t/1.5+a.fz, v2=u2-Math.floor(u2); x=a.cx-.095*Math.cos(a.a0); z=a.cz-.095*Math.sin(a.a0); ry=Math.atan2(a.cx-x,a.cz-z); br=v2<.45?-3:-1; mo=.25;
-      var av=.012*sm(.45,.6,v2)*(1-sm(.7,1,v2)); x+=av*Math.cos(a.a0); z+=av*Math.sin(a.a0); }
-    if(MENO){ br=a.tipo==='m'?0:-1; mo=0; }
-    var w2=mondo(a.dove,x,z,a.dx,a.dz); G[0]=w2[0]; G[1]=w2[1]; G[2]=ry+(a.dove.ry||0); P[0]=a.tipo==='m'?.25*Math.sin(t*.4):0; P[1]=br; P[2]=a.tipo==='m'?.003:0; F[0]=mo; }
+  /* br: -1 il braccio destro piegato in avanti (spada in guardia, bastone che indica), -3 alzato alla spalla (caricare il colpo), 0 giù; mo: quanto si muovono le gambe.
+     Scambio: chi attacca carica e affonda un passo; chi para tiene la spada avanti (le due spade si incontrano verso metà) e arretra. Pausa: spade giù, fermi, guardano il
+     maestro, che entra fra i due, indica col bastone, guarda l'uno e l'altro e torna al suo posto. Il palo: un colpo ogni 1,5 s, e ogni sei colpi si gira attorno al palo */
+  function posa(a,t,G,P,F){ var x, z, ry, br=-1, mo=.35, yaw=0, giro=a.a0+.35*Math.sin(t*.23+(a.fz||0))+.1*t, q, u;
+    if(a.tipo==='c' || a.tipo==='m'){ var ff=fase(a.pr,t); q=ff[0]; u=ff[1]; }
+    if(a.tipo==='c'){ var r=.085;
+      if(q.f==='s'){ var att=q.a===a.s;
+        if(att){ br=u<.32?-3:-1; r-=.04*sm(.25,.45,u)*(1-sm(.7,1,u)); }
+        else { br=-1; r+=.03*sm(.42,.62,u)*(1-sm(.8,1,u)); }
+        mo=u>.2&&u<.85?.75:.35; giro-=.1*u*q.d; }      // durante lo scambio non si gira
+      else if(q.f==='p'){ br=0; mo=u<.12||u>.9?.4:0; r=.1; }
+      var ang=giro+(a.s>0?0:Math.PI); x=a.cx+r*Math.cos(ang); z=a.cz+r*Math.sin(ang);
+      if(q.f==='p'){ var gp=giro+Math.PI/2, px=a.cx+.17*Math.cos(gp), pz=a.cz+.17*Math.sin(gp); ry=Math.atan2(px-x,pz-z); } else ry=Math.atan2(a.cx-x,a.cz-z); }
+    else if(a.tipo==='m'){ var rm=.3, gm=giro+Math.PI/2;
+      if(q.f==='p'){ var e=sm(0,.18,u)*(1-sm(.85,1,u)); rm=.3-.13*e; mo=(u<.18||u>.85)?.5:0; br=(u>.25&&u<.8)?-1:0; yaw=.5*Math.sin(t*1.3); }
+      else { mo=0; br=0; yaw=.35*Math.sin(t*.4+a.p); }
+      x=a.cx+rm*Math.cos(gm); z=a.cz+rm*Math.sin(gm); ry=Math.atan2(a.cx-x,a.cz-z); }
+    else { var u2=t/1.5+a.fz, n2=Math.floor(u2), v2=u2-n2, lato=Math.floor(n2/6), an=a.a0+lato*1.25, cambio=(n2%6===0);
+      if(cambio){ an=a.a0+(lato-1+sm(0,1,v2))*1.25; br=-1; mo=.5; } else { br=v2<.45?-3:-1; mo=.25; }
+      x=a.cx-.095*Math.cos(an); z=a.cz-.095*Math.sin(an); ry=Math.atan2(a.cx-x,a.cz-z);
+      if(!cambio){ var av=.012*sm(.45,.6,v2)*(1-sm(.7,1,v2)); x+=av*Math.cos(an); z+=av*Math.sin(an); } }
+    if(MENO){ br=a.tipo==='m'?0:-1; mo=0; yaw=0; }
+    var w2=mondo(a.dove,x,z,a.dx,a.dz); G[0]=w2[0]; G[1]=w2[1]; G[2]=ry+(a.dove.ry||0); P[0]=yaw; P[1]=br; P[2]=0; F[0]=mo; }
   var G=[0,0,0], Pz=[0,0,0], F=[0];
-  function disegna(){ var fa=mesh.geometry.attributes.fase, mo=mesh.geometry.attributes.moto, po=mesh.geometry.attributes.posa, n=0;
+  function disegna(){ var n=0, nm=0, no=0;
     attori.forEach(function(a,i){ if(!a.vivo) return; if(a.y==null){ var c0=mondo(a.dove,0,0,a.dx,a.dz); a.y=a.dove.yS!=null?a.dove.yS:(a.dove.yS=piano(a.dove,c0[0],c0[1])); }
-      posa(a,tempo,G,Pz,F); O.position.set(G[0],a.y,G[1]); O.rotation.set(0,G[2],0); O.updateMatrix(); mesh.setMatrixAt(n,O.matrix);
-      var c=a.col||lana.crema; mesh.instanceColor.setXYZ(n,c.r,c.g,c.b); fa.setX(n,i*1.3+(a.fz||0)); mo.setX(n,F[0]); po.setXYZ(n,Pz[0],Pz[1],Pz[2]); n++; });
-    mesh.count=n; mesh.instanceMatrix.needsUpdate=true; mesh.instanceColor.needsUpdate=true; fa.needsUpdate=mo.needsUpdate=po.needsUpdate=true; }
+      posa(a,tempo,G,Pz,F); O.position.set(G[0],a.y,G[1]); O.rotation.set(0,G[2],0); O.scale.set(1,1,1); O.updateMatrix();
+      var m=a.tipo==='m'?meshM:mesh, j=a.tipo==='m'?nm++:n++, g=m.geometry.attributes, c=a.col||lana.crema;
+      m.setMatrixAt(j,O.matrix); m.instanceColor.setXYZ(j,c.r,c.g,c.b); g.fase.setX(j,i*1.3+(a.fz||0)); g.moto.setX(j,F[0]); g.posa.setXYZ(j,Pz[0],Pz[1],Pz[2]);
+      if(ombre){ O.position.y=a.y+.003; O.scale.set(.075,1,.075); O.updateMatrix(); ombre.setMatrixAt(no++,O.matrix); } });
+    [[mesh,n],[meshM,nm]].forEach(function(q){ var m=q[0], g=m.geometry.attributes; m.count=q[1]; m.visible=q[1]>0; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; g.fase.needsUpdate=g.moto.needsUpdate=g.posa.needsUpdate=true; });
+    if(ombre){ ombre.count=no; ombre.visible=no>0; ombre.instanceMatrix.needsUpdate=true; } }
+  function spegni(){ mesh.visible=false; meshM.visible=false; if(ombre) ombre.visible=false; }
   RM.frame.push(function(dt){
     if(!mesh || !annoA) return;
     var cp=RM.camera.position, vicino=false, notte=(RM.notte||0)>.5, ok=RM.q!==0 && !notte;
     attori.forEach(function(a){ var on=ok && (a.dove===lud?(annoA>=235&&annoA<404&&!RM.senzaLudus):(annoA>=235&&annoA<271&&!RM.senzaCastrense)); a.vivo=on && Math.hypot(cp.x-a.dove.x,cp.z-a.dove.z)<25; if(a.vivo) vicino=true; });
-    mesh.visible=vicino; if(!vicino) return;
+    if(!vicino){ spegni(); return; }
     if(!MENO) tempo+=Math.min(dt,.25); disegna(); });
-  return {aggiorna:function(anno){ if(!mesh) prepara(); annoA=anno; var ep=RM.epocaVesti?Math.min(1,RM.epocaVesti(anno)):0; if(mesh.geometry!==geo(ep)) mesh.geometry=geo(ep); }};
+  return {aggiorna:function(anno){ if(!mesh) prepara(); annoA=anno; var ep=RM.epocaVesti?Math.min(1,RM.epocaVesti(anno)):0; if(mesh.geometry!==geo(ep)) mesh.geometry=geo(ep); if(meshM.geometry!==geoM(ep)) meshM.geometry=geoM(ep); },
+    prova:function(t){ tempo=t; attori.forEach(function(a){ a.vivo=true; }); disegna(); }};      // per le prove: tutti accesi al tempo t
 })();
 RM.allenamento=allenamento;      // per le prove
 

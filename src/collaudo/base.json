@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-05T22:47:34.681Z",
- "commit": "ac18191",
- "costruzione_ms": 19303,
+ "quando": "2026-12-06T01:42:48.646Z",
+ "commit": "ea0da77",
+ "costruzione_ms": 20836,
  "anni": {
   "235": {
    "anno": 235,
@@ -66,7 +66,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -1529,14 +1529,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -2575,7 +2575,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 77,
+     "n": 74,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -2641,15 +2641,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -2758,6 +2749,15 @@
        "dove": "Sbocco della Cloaca Massima",
        "monumento": "cloaca",
        "tipo": "sepolto"
+      },
+      {
+       "x": 1149,
+       "z": 239.9,
+       "che": "Castra Misenatium: sepolto di 574 cm",
+       "quanto": 474,
+       "dove": "Castra Misenatium",
+       "monumento": "castramisenatium",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -2823,15 +2823,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -2967,15 +2958,6 @@
        "dove": "Circo Massimo",
        "monumento": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
-       "tipo": "sepolto"
       },
       {
        "x": -2470.5,
@@ -3293,15 +3275,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -3383,6 +3356,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -3399,15 +3381,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -3801,13 +3774,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -3897,6 +3863,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 270.3,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -3941,13 +3914,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -4081,6 +4047,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       },
       {
        "x": -742.6,
@@ -6120,7 +6093,7 @@
        "z": 438.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (163 m)"
+       "dove": "Ludus Magnus (158 m)"
       },
       {
        "punti": 1,
@@ -6464,7 +6437,7 @@
        "z": 424.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (126 m)"
+       "dove": "Ludus Magnus (121 m)"
       },
       {
        "punti": 1,
@@ -6840,7 +6813,7 @@
        "z": 414.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (109 m)"
+       "dove": "Ludus Magnus (105 m)"
       },
       {
        "punti": 1,
@@ -7484,37 +7457,37 @@
     }
    },
    "tempi": {
-    "prepara": 1533,
-    "strade": 632,
-    "piani": 153,
-    "acquedotti": 13,
-    "appoggio": 125,
-    "scale": 55,
-    "ingressi": 47,
-    "ingombri": 493,
-    "facce": 155,
-    "gente": 279
+    "prepara": 1365,
+    "strade": 520,
+    "piani": 126,
+    "acquedotti": 11,
+    "appoggio": 101,
+    "scale": 46,
+    "ingressi": 39,
+    "ingombri": 501,
+    "facce": 135,
+    "gente": 159
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1827366,
+    "triangoli": 1843526,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4050
+   "ms": 3386
   },
   "300": {
    "anno": 300,
@@ -7579,7 +7552,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -9042,14 +9015,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -10088,7 +10061,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 77,
+     "n": 74,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10163,15 +10136,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -10271,6 +10235,15 @@
        "dove": "Tempio di Saturno",
        "monumento": "saturno",
        "tipo": "sepolto"
+      },
+      {
+       "x": -409.7,
+       "z": 410.3,
+       "che": "Sbocco della Cloaca Massima: sepolto di 682 cm",
+       "quanto": 582,
+       "dove": "Sbocco della Cloaca Massima",
+       "monumento": "cloaca",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -10345,15 +10318,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -10489,15 +10453,6 @@
        "dove": "Circo Massimo",
        "monumento": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
-       "tipo": "sepolto"
       },
       {
        "x": -2470.5,
@@ -10797,15 +10752,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -10896,6 +10842,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -10912,15 +10867,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -11329,13 +11275,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -11425,6 +11364,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 270.3,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -11469,13 +11415,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -11609,6 +11548,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       },
       {
        "x": -742.6,
@@ -13288,7 +13234,7 @@
        "z": 426.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (134 m)"
+       "dove": "Ludus Magnus (128 m)"
       },
       {
        "punti": 1,
@@ -13920,7 +13866,7 @@
        "z": 439.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (164 m)"
+       "dove": "Ludus Magnus (159 m)"
       },
       {
        "punti": 1,
@@ -14704,7 +14650,7 @@
        "z": 275,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (68 m)"
+       "dove": "Ludus Magnus (62 m)"
       },
       {
        "punti": 1,
@@ -14752,7 +14698,7 @@
        "z": 252.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (70 m)"
+       "dove": "Ludus Magnus (65 m)"
       },
       {
        "punti": 1,
@@ -15012,37 +14958,37 @@
     }
    },
    "tempi": {
-    "prepara": 1128,
-    "strade": 560,
-    "piani": 132,
-    "acquedotti": 12,
-    "appoggio": 94,
-    "scale": 41,
-    "ingressi": 32,
-    "ingombri": 380,
-    "facce": 113,
-    "gente": 152
+    "prepara": 952,
+    "strade": 454,
+    "piani": 116,
+    "acquedotti": 9,
+    "appoggio": 92,
+    "scale": 49,
+    "ingressi": 40,
+    "ingombri": 419,
+    "facce": 136,
+    "gente": 169
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2051989,
+    "triangoli": 2068471,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2997
+   "ms": 2812
   },
   "410": {
    "anno": 410,
@@ -15126,7 +15072,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -16596,14 +16542,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -17653,7 +17599,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 81,
+     "n": 78,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -17737,15 +17683,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -17836,6 +17773,15 @@
        "dove": "Tabularium",
        "monumento": "tabularium",
        "tipo": "sepolto"
+      },
+      {
+       "x": -123.7,
+       "z": 19.5,
+       "che": "Tempio di Saturno (come: fori): sepolto di 726 cm",
+       "quanto": 626,
+       "dove": "Tempio di Saturno",
+       "monumento": "saturno",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -17919,15 +17865,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -18081,15 +18018,6 @@
        "dove": "Circo Massimo",
        "monumento": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
-       "tipo": "sepolto"
       },
       {
        "x": -2470.5,
@@ -18389,15 +18317,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -18488,6 +18407,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -18504,15 +18432,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -18577,7 +18496,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 10,
+     "n": 9,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -18636,14 +18555,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": 1765,
-       "z": 630,
-       "che": "Patriarchio lateranense: il posto più vicino dove si cammina a 26 m",
-       "quanto": 26,
-       "dove": "Patriarchio lateranense",
-       "monumento": "patriarchio"
       },
       {
        "x": -290,
@@ -18982,13 +18893,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -19050,6 +18954,13 @@
        "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
       }
      ],
      "tuttiCasi": [
@@ -19122,13 +19033,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -19262,6 +19166,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       },
       {
        "x": -742.6,
@@ -19411,7 +19322,7 @@
        "z": 426.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (134 m)"
+       "dove": "Ludus Magnus (128 m)"
       },
       {
        "punti": 1,
@@ -19573,7 +19484,7 @@
        "z": 426.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (134 m)"
+       "dove": "Ludus Magnus (128 m)"
       },
       {
        "punti": 1,
@@ -19697,37 +19608,37 @@
     }
    },
    "tempi": {
-    "prepara": 1195,
-    "strade": 490,
-    "piani": 108,
-    "acquedotti": 7,
-    "appoggio": 98,
-    "scale": 44,
-    "ingressi": 40,
-    "ingombri": 419,
-    "facce": 130,
-    "gente": 141
+    "prepara": 1098,
+    "strade": 443,
+    "piani": 178,
+    "acquedotti": 10,
+    "appoggio": 95,
+    "scale": 58,
+    "ingressi": 58,
+    "ingombri": 453,
+    "facce": 138,
+    "gente": 184
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
-    "disegni": 277,
-    "triangoli": 2143168,
+    "disegni": 276,
+    "triangoli": 2158280,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3212
+   "ms": 3172
   },
   "550": {
    "anno": 550,
@@ -19811,7 +19722,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -21265,14 +21176,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -22326,7 +22237,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 80,
+     "n": 77,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -22401,15 +22312,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -22509,6 +22411,15 @@
        "dove": "Tempio di Saturno",
        "monumento": "saturno",
        "tipo": "sepolto"
+      },
+      {
+       "x": -409.7,
+       "z": 410.3,
+       "che": "Sbocco della Cloaca Massima: sepolto di 682 cm",
+       "quanto": 582,
+       "dove": "Sbocco della Cloaca Massima",
+       "monumento": "cloaca",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -22583,15 +22494,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -22745,15 +22647,6 @@
        "dove": "Circo Massimo",
        "monumento": "fiaccola357, senza nome a (27.8, 731.2), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
-       "tipo": "sepolto"
       },
       {
        "x": -2470.5,
@@ -23062,15 +22955,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -23152,6 +23036,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -23168,15 +23061,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -23241,7 +23125,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 12,
+     "n": 11,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -23308,14 +23192,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": 1765,
-       "z": 630,
-       "che": "Patriarchio lateranense: il posto più vicino dove si cammina a 26 m",
-       "quanto": 26,
-       "dove": "Patriarchio lateranense",
-       "monumento": "patriarchio"
       },
       {
        "x": 945,
@@ -23899,13 +23775,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -23974,6 +23843,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 270.3,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -24039,13 +23915,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -24172,6 +24041,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       },
       {
        "x": -742.6,
@@ -24776,36 +24652,36 @@
    },
    "tempi": {
     "prepara": 1144,
-    "strade": 777,
-    "piani": 179,
-    "acquedotti": 15,
-    "appoggio": 131,
-    "scale": 77,
-    "ingressi": 63,
-    "ingombri": 438,
-    "facce": 153,
-    "gente": 15
+    "strade": 512,
+    "piani": 141,
+    "acquedotti": 13,
+    "appoggio": 118,
+    "scale": 65,
+    "ingressi": 62,
+    "ingombri": 537,
+    "facce": 165,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2771438,
+    "triangoli": 2786604,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3562
+   "ms": 3138
   },
   "800": {
    "anno": 800,
@@ -24889,7 +24765,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -26343,14 +26219,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -27404,7 +27280,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 86,
+     "n": 83,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -27488,15 +27364,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -27587,6 +27454,15 @@
        "dove": "Tabularium",
        "monumento": "tabularium",
        "tipo": "sepolto"
+      },
+      {
+       "x": -123.7,
+       "z": 19.5,
+       "che": "Tempio di Saturno (come: fori): sepolto di 726 cm",
+       "quanto": 626,
+       "dove": "Tempio di Saturno",
+       "monumento": "saturno",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -27670,15 +27546,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -27822,15 +27689,6 @@
        "quanto": 459,
        "dove": "Sepolcro di Lucilio Peto",
        "monumento": "sepolcropeto",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
        "tipo": "sepolto"
       },
       {
@@ -28167,15 +28025,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -28275,6 +28124,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -28291,15 +28149,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -28373,7 +28222,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -28480,14 +28329,6 @@
        "quanto": 16,
        "dove": "Santo Stefano Rotondo",
        "monumento": "stefano"
-      },
-      {
-       "x": 1765,
-       "z": 630,
-       "che": "Patriarchio lateranense: il posto più vicino dove si cammina a 15 m",
-       "quanto": 15,
-       "dove": "Patriarchio lateranense",
-       "monumento": "patriarchio"
       },
       {
        "x": -290,
@@ -29115,13 +28956,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -29190,6 +29024,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 270.3,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino (33 m)"
       }
      ],
      "tuttiCasi": [
@@ -29255,13 +29096,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -29395,6 +29229,13 @@
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti di Mecenate"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       }
      ]
     },
@@ -30231,37 +30072,37 @@
     }
    },
    "tempi": {
-    "prepara": 1793,
-    "strade": 620,
-    "piani": 169,
-    "acquedotti": 11,
-    "appoggio": 144,
-    "scale": 94,
-    "ingressi": 98,
-    "ingombri": 710,
-    "facce": 207,
-    "gente": 36
+    "prepara": 1598,
+    "strade": 635,
+    "piani": 198,
+    "acquedotti": 13,
+    "appoggio": 106,
+    "scale": 66,
+    "ingressi": 67,
+    "ingombri": 694,
+    "facce": 253,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3110594,
+    "triangoli": 3127918,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4821
+   "ms": 4655
   },
   "852": {
    "anno": 852,
@@ -30354,7 +30195,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1269 m)",
+       "dove": "Circo Variano (1273 m)",
        "strada": 13
       },
       {
@@ -31808,14 +31649,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (824 m)"
+       "dove": "Circo Variano (827 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (832 m)"
+       "dove": "Circo Variano (835 m)"
       },
       {
        "x": 2371.5,
@@ -32877,7 +32718,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 90,
+     "n": 87,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -32961,15 +32802,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -33060,6 +32892,15 @@
        "dove": "Tabularium",
        "monumento": "tabularium",
        "tipo": "sepolto"
+      },
+      {
+       "x": -123.7,
+       "z": 19.5,
+       "che": "Tempio di Saturno (come: fori): sepolto di 726 cm",
+       "quanto": 626,
+       "dove": "Tempio di Saturno",
+       "monumento": "saturno",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -33143,15 +32984,6 @@
        "dove": "Domus Augustana e stadio palatino (35 m)",
        "monumento": "palatino",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2793.7,
-       "z": 505.1,
-       "che": "Circo Variano: sepolto di 1211 cm",
-       "quanto": 1111,
-       "dove": "Circo Variano (188 m)",
-       "monumento": "sessoriano",
-       "tipo": "sepolto"
       },
       {
        "x": -211.5,
@@ -33295,15 +33127,6 @@
        "quanto": 459,
        "dove": "Sepolcro di Lucilio Peto",
        "monumento": "sepolcropeto",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 833.7,
-       "z": 336.5,
-       "che": "Ludus Magnus: sepolto di 502 cm",
-       "quanto": 402,
-       "dove": "Ludus Magnus (44 m)",
-       "monumento": "ludusmagnus",
        "tipo": "sepolto"
       },
       {
@@ -33676,15 +33499,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 2886.4,
-       "z": 596.4,
-       "che": "Obelisco di Antinoo: sospeso di 90 cm",
-       "quanto": 90,
-       "dove": "Circo Variano (283 m)",
-       "monumento": "obeliscoantinoo",
-       "tipo": "sospeso"
-      },
-      {
        "x": 305.8,
        "z": 728.6,
        "che": "Settizodio: sepolto di 186 cm",
@@ -33784,6 +33598,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": 2409.8,
+       "z": 470.9,
+       "che": "Horti Spei Veteris: sospeso di 49 cm",
+       "quanto": 49,
+       "dove": "Circo Variano",
+       "monumento": "hortispeiveteris",
+       "tipo": "sospeso"
+      },
+      {
        "x": -763,
        "z": -767,
        "che": "Terme di Nerone e di Alessandro: sospeso di 47 cm",
@@ -33800,15 +33623,6 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)",
        "monumento": "obeliscomausoleo1",
        "tipo": "sepolto"
-      },
-      {
-       "x": 2409.8,
-       "z": 470.9,
-       "che": "Horti Spei Veteris: sospeso di 45 cm",
-       "quanto": 45,
-       "dove": "Circo Variano",
-       "monumento": "hortispeiveteris",
-       "tipo": "sospeso"
       },
       {
        "x": -54.2,
@@ -33882,7 +33696,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -33997,14 +33811,6 @@
        "quanto": 16,
        "dove": "Santo Stefano Rotondo",
        "monumento": "stefano"
-      },
-      {
-       "x": 1765,
-       "z": 630,
-       "che": "Patriarchio lateranense: il posto più vicino dove si cammina a 15 m",
-       "quanto": 15,
-       "dove": "Patriarchio lateranense",
-       "monumento": "patriarchio"
       },
       {
        "x": -290,
@@ -34662,13 +34468,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
-      },
-      {
        "x": 678.1,
        "z": 136.1,
        "che": "Terme di Tito (dentro di sé): 4 punti",
@@ -34737,6 +34536,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": -767.4,
+       "z": -846.4,
+       "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Nerone e di Alessandro (56 m)"
       }
      ],
      "tuttiCasi": [
@@ -34802,13 +34608,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": -1524.1,
-       "z": 1254,
-       "che": "Horti di Cesare (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Horti di Cesare"
       },
       {
        "x": 678.1,
@@ -34949,6 +34748,13 @@
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti di Mecenate"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       }
      ]
     },
@@ -35019,7 +34825,7 @@
        "z": 348,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (96 m)"
+       "dove": "Ludus Magnus (91 m)"
       },
       {
        "punti": 1,
@@ -35181,7 +34987,7 @@
        "z": 348,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (96 m)"
+       "dove": "Ludus Magnus (91 m)"
       },
       {
        "punti": 1,
@@ -36129,42 +35935,42 @@
     }
    },
    "tempi": {
-    "prepara": 1301,
-    "strade": 550,
-    "piani": 126,
-    "acquedotti": 8,
-    "appoggio": 94,
-    "scale": 67,
-    "ingressi": 53,
-    "ingombri": 468,
-    "facce": 149,
-    "gente": 21
+    "prepara": 1483,
+    "strade": 443,
+    "piani": 114,
+    "acquedotti": 9,
+    "appoggio": 97,
+    "scale": 48,
+    "ingressi": 56,
+    "ingombri": 535,
+    "facce": 170,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 220,
-    "schede": 262,
-    "certezza": 211,
+    "monumenti": 227,
+    "schede": 265,
+    "certezza": 215,
     "chiese": 45,
     "case": 2388,
     "strade": 44,
-    "monumentiScena": 210,
-    "monumentiConNome": 198
+    "monumentiScena": 217,
+    "monumentiConNome": 201
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 3140994,
+    "triangoli": 3158570,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3771
+   "ms": 3911
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15020,
+  "ms": 16925,
   "errori": 0,
   "testi": []
  },

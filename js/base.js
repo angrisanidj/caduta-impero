@@ -18,6 +18,8 @@ RM.MURA = TOPO.mura;
 RM.STRADE = TOPO.strade;
 /* giardini dei colli: verdi dal principio alla fine */
 RM.HORTI = [[80,-167,20],[-36,-194,19],[138,-22,12],[171,-28,11],[221,-11,12],[20,-170,13],[236,48,9],[-150,120,12]];   // Sallustiani, Pincio, Mecenate, Lamiani, Liciniani, Luculliani, Spes Vetus, Cesare
+RM.PRATI = [[249.5,31,10.5],[256,41.5,5.5],[247.5,46.5,3.2],[-139,-121,8.5]];   // 6 dicembre 2026 (giro B bis, riserve 666 e 670): il prato del parco del palazzo Sessoriano e quello degli horti di Domizia, solo nel suolo (niente case né alberi da qui: le zone libere stanno nelle voci)
+var NPRATI = RM.HORTI.length+RM.PRATI.length;
 /* dove la città resiste fino alla fine: ansa del Tevere, Trastevere, poli cristiani */
 RM.NUCLEI = [[-102,-56,1,30],[-77,-22,1,26],[-115,40,.97,26],[-35,35,.97,20],[169,73,.97,13],[-240,-108,.5,30]]      // [x, z, tenuta, raggio]: Campo Marzio, Circo Flaminio, Trastevere, Ripa e Velabro, Laterano, Vaticano
   .concat((D0.CHIESE||[]).map(function(c){ var p=RM.ll(c[1],c[2]); return [p[0],p[1],.97,11]; }));               // e un piccolo nucleo attorno a ogni chiesa: l'abitato «a isole» dell'alto medioevo
@@ -549,11 +551,11 @@ function posaSuolo(){
   matSuolo.onBeforeCompile=function(sh){
     sh.uniforms.uErba=RM.erba; sh.uniforms.uVerde={value:RM.col(0x8e9163)}; sh.uniforms.uPrato=RM.pratoU; sh.uniforms.uTardo=RM.tardoU;
     if(TV){ sh.uniforms.tErba={value:TV.erba}; sh.uniforms.tTerra={value:TV.terra}; sh.uniforms.tMacchie={value:TV.macchie}; sh.uniforms.uMediaE={value:TV.mediaE}; sh.uniforms.uMediaT={value:TV.mediaT}; sh.uniforms.uVeste=RM.vesteU;
-      sh.uniforms.uCampi={value:TV.campi}; sh.uniforms.uHorti={value:RM.HORTI.map(function(h){ return new THREE.Vector3(h[0],h[1],h[2]); })};
+      sh.uniforms.uCampi={value:TV.campi}; sh.uniforms.uHorti={value:RM.HORTI.concat(RM.PRATI).map(function(h){ return new THREE.Vector3(h[0],h[1],h[2]); })};      // 6 dicembre 2026 (giro B bis): ai cerchi degli horti si aggiungono i prati di RM.PRATI (un elenco a parte: RM.HORTI lo leggono anche case e alberi, per indice)
       sh.uniforms.tStatoV=RM.statoVie.tex; sh.uniforms.uBoxV=RM.statoVie.box; }      // il suolo fra le case (VESTE_SUOLO_V) legge lo stato delle case attorno, come le strade
-    sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute vec2 urb;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',TV?'uniform vec3 uHorti[8]; varying float vHo;':''].join(A))
+    sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute vec2 urb;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',TV?'uniform vec3 uHorti['+NPRATI+']; varying float vHo;':''].join(A))
       .replace('#include <begin_vertex>',['#include <begin_vertex>','vUrb=urb; vXZ=position.xz; vPend=1.0-normal.y;',
-        TV?'vHo=0.0; for(int k=0;k<8;k++){ vec3 hq=uHorti[k]; vHo=max(vHo,1.0-smoothstep(hq.z*0.7,hq.z*1.1,length(position.xz-hq.xy))); }':''].join(A));      // gli horti nel vertice: nel frammento il giro costava a ogni pixel
+        TV?'vHo=0.0; for(int k=0;k<'+NPRATI+';k++){ vec3 hq=uHorti[k]; vHo=max(vHo,1.0-smoothstep(hq.z*0.7,hq.z*1.1,length(position.xz-hq.xy))); }':''].join(A));      // gli horti nel vertice: nel frammento il giro costava a ogni pixel
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',['#include <common>','uniform float uErba; uniform vec3 uVerde; uniform float uPrato; uniform float uTardo;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',
         TV?'uniform sampler2D tErba; uniform sampler2D tTerra; uniform sampler2D tMacchie; uniform vec3 uMediaE; uniform vec3 uMediaT; uniform float uVeste; uniform vec3 uCampi[9]; varying float vHo; uniform sampler2D tStatoV; uniform vec4 uBoxV;':''].join(A))
       .replace('#include <color_fragment>',['#include <color_fragment>',
