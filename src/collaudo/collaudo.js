@@ -98,7 +98,7 @@ function strade(K){ var S=RM_TOPO.strade, NS=S.length;
       pts.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }); function cr(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); } var lo=[], up=[];
       pts.forEach(function(p){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }); for(var k=pts.length-1;k>=0;k--){ var p=pts[k]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
       return {mon:m.id, h:lo.slice(0,-1).concat(up.slice(0,-1))}; }).filter(function(q){ return q.h.length>2; });
-  var VIE_PASSANTI={castranova:[13], tiberiana:[39]};      // 5 dicembre 2026: la strada 13 (via del Laterano) attraversa i Castra Nova entrando e uscendo dai due varchi dei muri ovest ed est (js/monumenti.js); il recinto è disegnato attorno a lei
+  var VIE_PASSANTI={castranova:[13], tiberiana:[39,19]};      // 5 dicembre 2026: la strada 13 (via del Laterano) attraversa i Castra Nova entrando e uscendo dai due varchi dei muri ovest ed est (js/monumenti.js); il recinto è disegnato attorno a lei      // 7 dicembre 2026 (Palatino quater): la via 39 passa nella galleria sotto l'ampliamento di Adriano e la via Nova (19) sotto i cinque archi di contrasto e l'arco di Serlorenzi, che stanno nella voce tiberiana
   function dentroH(H,x,z){ for(var i=0;i<H.length;i++){ var a=H[i], b=H[(i+1)%H.length], L=Math.hypot(b[0]-a[0],b[1]-a[1])||1; if(((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))/L<.5) return false; } return true; }
   for(var i=0;i<NS;i++){ var l=S[i], w=larghe(i), cur4=null, cur6=null;
     for(var k=0;k<l.length-1;k++){ var A0=l[k], B0=l[k+1], L=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]); if(L<1e-6) continue; var n=Math.max(1,Math.ceil(L/.3)), ux=(B0[0]-A0[0])/L, uz=(B0[1]-A0[1])/L;

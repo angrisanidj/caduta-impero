@@ -1409,15 +1409,16 @@ var PIAZZE=[
   {nome:'Area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-46.5,3],[-49.5,-.5]]},
   {nome:'Foro Olitorio', at:-.6, p:[[-46.5,3],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13]]},      // 5 dicembre 2026: a lastre di travertino (Platner e Ashby, Forum Holitorium: «considerable fragments of its pavement of travertine have been found»); at -0,6 lo dice allo shader delle strade (js/base.js)
   {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]},
+  {nome:'Area Palatina', at:-.92, salta:{tiberiana:1,palatino:1}, p:[[8.72,32.49],[14.45,28.01],[17.97,31.42],[16.03,33.43],[13.62,31.1],[10.73,34.09]]},      // dicembre 2026, giro «Palatino quater» (src/testi/dossier/palatino.md, sezione 8): Platner e Ashby, Area Palatina, «between the domus Flavia and the domus Tiberiana, at the top of the street leading up … the clivus Palatinus»; fra il criptoportico della Tiberiana, il piano del palazzo e il portico della Domus Flavia; contorno e lastricato sono schema (detto nel piede). salta: le scatole di Tiberiana e del gruppo del colle la coprirebbero tutta (il contorno resta fuori dai loro solidi)
   {nome:'Campo Lateranense', dal:318, at:-.92, p:[[165.8,55.4],[179.5,52.8],[180.3,56.8],[166.6,59.4]]}];      // 7 dicembre 2026, giro «Basiliche ter»: contorno dalla ICHNOGRAPHIA di Rasponi (1656, n432), lo spazio fra la fronte nord del palazzo («Porticus Palatii», «Ambulatio») e l'acquedotto, riportato sulla scena (media delle due registrazioni, scarto 10-15 m); prima era un rettangolo di schema 5 unità più a est      // 7 dicembre 2026, giro «Basiliche bis»: Liber Pontificalis, vita di Stefano III (Duchesne I, p. 473), «iuxta transendam campi Lateranensis»; Duchesne, nota 25: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Una piazza battuta a nord del palazzo (at -0,92, come il Foro Boario: non sparisce dove attorno le case sono lasciate, e dopo il 560 si rovina a chiazze come le altre piazze); contorno e anno d'inizio (318, la basilica in uso) sono schema; la barriera non è disegnata; davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: resta il prato      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
   var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
   var ROTONDI={ercolevincitore:1};      // 5 dicembre 2026: per il tempio rotondo l'ingombro è il cerchio, non il quadrato che lo contiene (la piazza arriva al piede dei gradini)
   var OB=RM.MONUMENTI.filter(function(o){ return o.g && o.g.geometry; }).map(function(o){ var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox; o.g.updateMatrixWorld(true);
-    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {b:b, I:I, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
+    var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {id:o.id, b:b, I:I, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
   var v3=new THREE.Vector3();
-  function dentroMon(x,z){ for(var i=0;i<OB.length;i++){ var q=OB[i]; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
+  function dentroMon(x,z,salta){ for(var i=0;i<OB.length;i++){ var q=OB[i]; if(salta&&salta[q.id]) continue; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
       if(q.tondo){ if(Math.hypot(v3.x-q.cx,v3.z-q.cz)<q.r+.02) return true; continue; }
       if(v3.x>q.b.min.x-.03 && v3.x<q.b.max.x+.03 && v3.z>q.b.min.z-.03 && v3.z<q.b.max.z+.03) return true; } return false; }      // margine 30 cm (prima 1 m): la piazza arriva al piede, il monumento la copre
   function inCasa(x,z){ for(var i=0;i<isolati.length;i++){ var b=isolati[i], dx=x-b.x, dz=z-b.z; if(dx*dx+dz*dz>40) continue; var ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
@@ -1426,7 +1427,7 @@ RM.piazze=(function(){
      dell'orlo si tagliano dove il confine passa davvero (marching squares: il punto di passaggio su ogni lato si cerca dimezzando sei volte). Un disegno solo, come prima. */
   PIAZZE.forEach(function(Pz){ var x0=1e9, x1=-1e9, z0=1e9, z1=-1e9; Pz.p.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]); z0=Math.min(z0,q[1]); z1=Math.max(z1,q[1]); });
     var ni=Math.ceil((x1-x0)/C), nj=Math.ceil((z1-z0)/C), i, j, vi={}, sta={}, ATp=Pz.at||-1;
-    function libero(x,z){ return inPoli(Pz.p,x,z) && !(RM.campoStrade(x,z).e<.03 || RM.distFiume(x,z)<4.2 || inCasa(x,z) || dentroMon(x,z)); }
+    function libero(x,z){ return inPoli(Pz.p,x,z) && !(RM.campoStrade(x,z).e<.03 || RM.distFiume(x,z)<4.2 || inCasa(x,z) || dentroMon(x,z,Pz.salta)); }
     function dent(i,j){ var k=i+','+j; if(sta[k]==null) sta[k]=libero(x0+i*C,z0+j*C); return sta[k]; }
     function punto(k,x,z){ if(vi[k]!=null) return vi[k]; var y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(Pz.dal||-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(ATp); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
     function vert(i,j){ return punto(i+','+j,x0+i*C,z0+j*C); }

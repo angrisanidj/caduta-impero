@@ -993,6 +993,22 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Le macchie scure come fuliggine sotto gli archi del nartece di Santa Sabina sono l'ombra del sole, disegnata dalla mappa delle ombre a bassa risoluzione: si correggono solo nel giro della resa.
 - Foglio con le immagini antiche accanto: `src/prove/gcr3/foglio-maggiore-laterano.png`.
 
+## 114. Palatino quater, prima metà: la Domus Tiberiana dal fascicolo (dicembre)
+
+- **Basamento di Krause** sotto tutta la cima (il podio, 6 m sopra il colle del modello), **fronte verso il Foro** a ordini di archi veri, con gli archi di Adriano sopra il clivo della Vittoria all'angolo nord e la via 39 che passa sotto in una galleria con due fornici; la **fila di edifici bassi lungo la via Nova**, con l'arco sopra la via e gli archi di contrasto presso la casa delle Vestali; sulla cima la forma di Nerone (nucleo a croce, quattro giardini, peschiera ellittica) e il criptoportico con le diciotto bocche di luce, che ora arriva alla casa di Livia.
+- Da guardare da terra dal Foro, sotto gli archi sul clivo, camminando sulla via Nova, da 80 m e dall'alto, nel 300 e nell'800.
+- Non a posto: col rilievo accentuato le sostruzioni sono alte circa 65 m invece di 27 (riserva 795); la galleria e la fila della via Nova sono schema (796, 797); al piede del lato nord-ovest il terreno sale contro i primi archi (799).
+- Foglio: `src/prove/gpal/foglio-quater-tiberiana.png`.
+
+## 115. Palatino quater, seconda metà: Area Palatina, casa di Livia, Apollo, stadio (dicembre)
+
+- **Area Palatina**: lo spiazzo lastricato davanti alla Domus Flavia (contorno schema). **Casa di Livia**: incassata nel colle accanto alla Tiberiana, con atrio, tre archi verso il tablino, peristilio; abbandonata dal 480 (scelta). **Casa di Romolo**: la capanna di paglia presso la cima della scala di Caco, fino al 400.
+- **Apollo**: il tempio sulla pianta del Parco (otto colonne in fronte su quattro plinti, scalinata larga quanto la fronte), il portico delle Danaidi di giallo antico davanti, verso il Circo; dopo il 363 il tempio bruciato e il portico in piedi. **Biblioteche**: due aule con l'abside piatta a sud-ovest del triclinio della Flavia, con un balconcino a colonne di cipollino.
+- **Stadio**: prima del 500 un giardino (terra battuta, viale ad anello, quattro aiuole bordate di marmo, tre statue, le due fontane), mezze colonne rosate sotto e colonne di cipollino sopra; dal 500 il fondo sotto le macerie, il recinto ovale con la porta a sud fra due piedistalli, il portico e il muro di traverso.
+- Da guardare: dall'Area Palatina verso la Flavia, dalla terrazza davanti ad Apollo, dentro lo stadio, dall'alto, nel 300, nel 550 e nell'800.
+- Non a posto: dall'alto le aiuole sono un verde scuro e pieno; nell'800 il fondo dello stadio è quasi bruno; la casa di Livia ha meno stanze della pianta (riserva 800); il tempio sta 6 m fuori dal suo podio (804); l'ovale sta sull'asse dello stadio del modello, non al suo posto vero (803).
+- Foglio: `src/prove/gpal/foglio-quater-apollo-livia-stadio.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
