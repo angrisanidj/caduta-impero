@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-07T12:26:04.157Z",
- "commit": "c2005df",
- "costruzione_ms": 25568,
+ "quando": "2026-12-07T14:04:35.199Z",
+ "commit": "9d8740c",
+ "costruzione_ms": 25329,
  "anni": {
   "235": {
    "anno": 235,
@@ -467,7 +467,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -629,7 +629,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -717,7 +717,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -1514,7 +1514,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -2587,7 +2587,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -2769,7 +2769,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -3003,7 +3003,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -3491,6 +3491,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -3554,17 +3565,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -3722,13 +3722,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3755,6 +3748,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -3834,11 +3834,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": -446.6,
@@ -3864,13 +3864,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3897,6 +3890,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -3976,11 +3976,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": -446.6,
@@ -7426,16 +7426,16 @@
     }
    },
    "tempi": {
-    "prepara": 2098,
-    "strade": 737,
-    "piani": 223,
-    "acquedotti": 16,
-    "appoggio": 127,
-    "scale": 77,
-    "ingressi": 55,
-    "ingombri": 559,
-    "facce": 205,
-    "gente": 191
+    "prepara": 1571,
+    "strade": 606,
+    "piani": 245,
+    "acquedotti": 20,
+    "appoggio": 121,
+    "scale": 72,
+    "ingressi": 50,
+    "ingombri": 517,
+    "facce": 201,
+    "gente": 271
    },
    "dati": {
     "tappe": 59,
@@ -7450,13 +7450,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1860699,
+    "triangoli": 1865989,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4988
+   "ms": 4528
   },
   "300": {
    "anno": 300,
@@ -7922,7 +7922,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -8084,7 +8084,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -8172,7 +8172,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -8969,7 +8969,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -10042,7 +10042,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -10224,7 +10224,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -10467,7 +10467,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -10946,6 +10946,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -11009,17 +11020,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -11192,13 +11192,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11225,6 +11218,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -11304,11 +11304,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": -446.6,
@@ -11334,13 +11334,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11367,6 +11360,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -11446,11 +11446,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": -446.6,
@@ -14896,16 +14896,16 @@
     }
    },
    "tempi": {
-    "prepara": 1223,
-    "strade": 538,
-    "piani": 159,
-    "acquedotti": 11,
-    "appoggio": 107,
-    "scale": 53,
-    "ingressi": 41,
-    "ingombri": 434,
-    "facce": 156,
-    "gente": 130
+    "prepara": 1142,
+    "strade": 698,
+    "piani": 225,
+    "acquedotti": 12,
+    "appoggio": 108,
+    "scale": 65,
+    "ingressi": 60,
+    "ingombri": 508,
+    "facce": 178,
+    "gente": 176
    },
    "dati": {
     "tappe": 59,
@@ -14920,13 +14920,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2084404,
+    "triangoli": 2089694,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3222
+   "ms": 3675
   },
   "410": {
    "anno": 410,
@@ -15411,7 +15411,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -15573,7 +15573,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -15661,7 +15661,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -16465,7 +16465,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -17549,7 +17549,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -17731,7 +17731,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -18001,7 +18001,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -18505,6 +18505,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -18557,17 +18568,6 @@
        "monumenti": [
         "concordia",
         "vespasiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -18772,13 +18772,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18805,6 +18798,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -18870,11 +18870,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       }
      ],
      "tuttiCasi": [
@@ -18914,13 +18914,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18947,6 +18940,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -19012,11 +19012,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -19523,16 +19523,16 @@
     }
    },
    "tempi": {
-    "prepara": 1126,
-    "strade": 541,
-    "piani": 136,
-    "acquedotti": 10,
-    "appoggio": 116,
-    "scale": 62,
-    "ingressi": 41,
-    "ingombri": 456,
-    "facce": 158,
-    "gente": 130
+    "prepara": 1216,
+    "strade": 451,
+    "piani": 170,
+    "acquedotti": 12,
+    "appoggio": 111,
+    "scale": 72,
+    "ingressi": 61,
+    "ingombri": 552,
+    "facce": 155,
+    "gente": 125
    },
    "dati": {
     "tappe": 59,
@@ -19547,13 +19547,13 @@
    },
    "peso": {
     "disegni": 277,
-    "triangoli": 2172915,
+    "triangoli": 2175445,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3285
+   "ms": 3343
   },
   "550": {
    "anno": 550,
@@ -20022,7 +20022,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -20184,7 +20184,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -20272,7 +20272,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -21076,7 +21076,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -22164,7 +22164,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -22346,7 +22346,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -22607,7 +22607,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -23127,6 +23127,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -23190,17 +23201,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -23349,6 +23349,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -23412,17 +23423,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -23631,13 +23631,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23664,6 +23657,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -23722,11 +23722,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -23773,13 +23773,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23806,6 +23799,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -23864,11 +23864,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -24479,16 +24479,16 @@
     }
    },
    "tempi": {
-    "prepara": 1060,
-    "strade": 490,
-    "piani": 185,
-    "acquedotti": 10,
-    "appoggio": 124,
-    "scale": 97,
-    "ingressi": 51,
-    "ingombri": 684,
-    "facce": 169,
-    "gente": 15
+    "prepara": 1164,
+    "strade": 540,
+    "piani": 133,
+    "acquedotti": 7,
+    "appoggio": 94,
+    "scale": 71,
+    "ingressi": 56,
+    "ingombri": 449,
+    "facce": 158,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -24503,13 +24503,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2781116,
+    "triangoli": 2783498,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3317
+   "ms": 3046
   },
   "800": {
    "anno": 800,
@@ -24978,7 +24978,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -25140,7 +25140,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -25228,7 +25228,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -26032,7 +26032,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -27120,7 +27120,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -27302,7 +27302,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -27590,7 +27590,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -28177,6 +28177,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -28240,17 +28251,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -28399,6 +28399,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -28462,17 +28473,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -28725,13 +28725,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28758,6 +28751,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -28816,11 +28816,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -28867,13 +28867,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28900,6 +28893,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -28958,11 +28958,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -29877,16 +29877,16 @@
     }
    },
    "tempi": {
-    "prepara": 1282,
-    "strade": 555,
-    "piani": 153,
-    "acquedotti": 11,
-    "appoggio": 128,
-    "scale": 65,
-    "ingressi": 80,
-    "ingombri": 507,
-    "facce": 172,
-    "gente": 15
+    "prepara": 1405,
+    "strade": 493,
+    "piani": 150,
+    "acquedotti": 10,
+    "appoggio": 98,
+    "scale": 56,
+    "ingressi": 66,
+    "ingombri": 470,
+    "facce": 167,
+    "gente": 24
    },
    "dati": {
     "tappe": 59,
@@ -29901,13 +29901,13 @@
    },
    "peso": {
     "disegni": 267,
-    "triangoli": 3024994,
+    "triangoli": 3028788,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3716
+   "ms": 3695
   },
   "852": {
    "anno": 852,
@@ -30385,7 +30385,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -30547,7 +30547,7 @@
        "z": 547.3,
        "che": "via 1 inclinata di traverso",
        "quanto": 31,
-       "dove": "Domus Augustana e stadio palatino (163 m)"
+       "dove": "Domus Augustana e stadio palatino (159 m)"
       },
       {
        "punti": 3,
@@ -30635,7 +30635,7 @@
        "z": 524.6,
        "che": "via 1 inclinata di traverso",
        "quanto": 23,
-       "dove": "Domus Augustana e stadio palatino (166 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
@@ -31439,7 +31439,7 @@
        "z": 603,
        "che": "linea 5: pile alte fino a 62 m",
        "quanto": 62,
-       "dove": "Domus Augustana e stadio palatino (142 m)"
+       "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
        "x": 3413.5,
@@ -32535,7 +32535,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -32717,7 +32717,7 @@
        "z": 621,
        "che": "Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm",
        "quanto": 3512,
-       "dove": "Domus Augustana e stadio palatino (95 m)",
+       "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
        "tipo": "sepolto"
       },
@@ -33023,7 +33023,7 @@
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
        "quanto": 276,
-       "dove": "Domus Augustana e stadio palatino (59 m)",
+       "dove": "Domus Augustana e stadio palatino (55 m)",
        "monumento": "palatino",
        "tipo": "sepolto"
       },
@@ -33644,6 +33644,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -33729,17 +33740,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -33866,6 +33866,17 @@
        ]
       },
       {
+       "x": 25,
+       "z": 440,
+       "che": "Domus Flavia e Tempio di Apollo Palatino",
+       "quanto": 375,
+       "dove": "Tempio di Apollo Palatino",
+       "monumenti": [
+        "domusflavia",
+        "apollopalatino"
+       ]
+      },
+      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -33951,17 +33962,6 @@
        "monumenti": [
         "pace",
         "cosma"
-       ]
-      },
-      {
-       "x": 45,
-       "z": 410,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 150,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
        ]
       },
       {
@@ -34214,13 +34214,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34247,6 +34240,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -34312,11 +34312,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -34356,13 +34356,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34389,6 +34382,13 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 37.6,
+       "z": 166.9,
+       "che": "Domus Tiberiana (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Domus Tiberiana (44 m)"
       },
       {
        "x": 678.1,
@@ -34454,11 +34454,11 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 87.6,
-       "z": 525.9,
+       "x": 221.1,
+       "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Palazzi del Palatino"
+       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -35629,16 +35629,16 @@
     }
    },
    "tempi": {
-    "prepara": 1015,
-    "strade": 514,
-    "piani": 186,
-    "acquedotti": 10,
-    "appoggio": 109,
-    "scale": 46,
-    "ingressi": 48,
-    "ingombri": 476,
-    "facce": 168,
-    "gente": 18
+    "prepara": 1021,
+    "strade": 431,
+    "piani": 138,
+    "acquedotti": 8,
+    "appoggio": 102,
+    "scale": 52,
+    "ingressi": 85,
+    "ingombri": 568,
+    "facce": 184,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -35653,18 +35653,18 @@
    },
    "peso": {
     "disegni": 251,
-    "triangoli": 3035130,
+    "triangoli": 3038640,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3444
+   "ms": 3413
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 10604,
+  "ms": 12939,
   "errori": 0,
   "testi": []
  },

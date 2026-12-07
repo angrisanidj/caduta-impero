@@ -1028,6 +1028,23 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: le sostruzioni nord della Vigna sono alte 35-55 m per il rilievo accentuato (811); i muri del cortile basso salgono 29 m dal suo pavimento; il cortile grande e lo stadio dell'Augustana restano 33 e 18 m fuori posto rispetto alla pianta DAI (815, 816); Dombart dà al Settizodio una facciata più lunga (oltre 110 m contro 96: 818); la cima della Tiberiana di Krause non è rifatta (819); la Domus Severiana non è toccata (822).
 - Fogli: `src/prove/gpal/foglio-quinquies-2.png` e `foglio-quinquies-3.png`.
 
+## 118. Palatino sexies: Domus Augustana e stadio sulla pianta DAI (dicembre)
+
+- **Domus Augustana, piano alto**: il cortile grande, 44 m di lato con la vasca di 26 x 30, è al suo posto della pianta DAI (prima stava 33 m fuori); attorno le ali di stanze; sopra le tre sale del cortile basso un piano più basso. Le due cupole color crema non ci sono più (nessuna fonte ne dà forma o altezza).
+- **Facciata verso il Circo**: diritta, con due esedre a semicerchio ai lati del grande arco, come nella pianta (Platner la dice «leggermente curva»: in scheda); finestre al piano basso e due file sopra; porte e finestre anche sulle facce del cortile basso (prima muri ciechi di 29 m).
+- **Dislivello**: il piano basso sta 10 m sotto quello alto (Lugli 11, Deglane circa 12; più giù andrebbe sotto il terreno del modello).
+- **Stadio**: 18 m più a nord-ovest, sul suo contorno; le aiuole in due campi divisi da un vialetto.
+- Da guardare: l'Augustana dal Circo Massimo e dall'alto nel 300; il cortile basso dall'alto; lo stadio dall'alto nel 300 e nel 550.
+- Non a posto: nell'800 il palazzo è ancora quasi intero (826); il terreno sotto il piano basso andrebbe 1-2 m più giù (824); misure delle esedre e delle ali sono schema (825).
+- **Cima della Tiberiana** (Krause 1985, fig. 141, che lui stesso dice congetturale): non più il nucleo a croce ma una corte di 30 x 46 m con il colonnato, quattro ali col tetto e l'esedra verso il Foro, nella fascia di mezzo del podio fra due muri bassi; i giardini ai lati; alberi non più alti della corte; nell'800 più alberi selvatici.
+- **Apollo Palatino**: davanti al tempio, verso il Circo, la corte del portico delle Danaidi come nella ricostruzione di Iacopi e Tedone: 99 x 31 m, portici di giallo antico su tre lati, una statua fra le colonne verso il Circo, colonne ai lati della scalinata; sta su una terrazza di tufo.
+- Da guardare: la Tiberiana dall'alto nel 300 e nell'800; Apollo dall'alto e dalla corte (dal Circo la terrazza è un muro alto di tufo).
+- Non a posto: la corte della Tiberiana da lontano resta piccola sul podio (827); le due piante di Apollo e della Flavia non sono riportate insieme (829).
+- **Vigna Barberini**: fino al 390 nelle tre aiuole file di arbusti a cono e cespugli tondi (ricostruzione di Gassend e Veltri), solo sul PC.
+- Non fatti: la parte di Severo (830), la scala della Flavia (831), il tempietto accanto alla Magna Mater (832).
+- Fogli: `src/prove/gpal/foglio-sexies-piante.png` (le piante accanto al modello), `foglio-sexies-augustana.png` e `foglio-sexies-tiberiana-apollo.png` (prima e dopo nel 300, 550, 800, da terra, dall'alto, da lontano). Nelle vedute «vicino» il «prima» è spesso buio: la camera, messa dove oggi c'è lo spazio libero, prima stava dentro un muro.
+- Voti (fonti / vicino / lontano / rovina → voto), prima e dopo: Augustana 7/5/6/4 → 5 diventa 8/6/6/5 → 5; stadio 8/6/6/6 → 6 (prima era nell'Augustana); Tiberiana 5/5/5/5 → 5 diventa 6/5/5/5 → 5; Apollo 6/4/5/4 → 4 diventa 7/5/5/5 → 5. Nessuno arriva a 7 nel parziale più basso: l'Augustana nell'800 è ancora intera (regola dei tetti, 826), la Tiberiana da terra e da lontano resta la facciata ad archi uguali (827), Apollo da sotto è un muro di tufo con il tempio in cima.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

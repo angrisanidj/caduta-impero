@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 07/12/26, 13:26 (commit c2005df). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 07/12/26, 15:04 (commit 9d8740c). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -8,7 +8,7 @@ altezza massima delle pile per linea (solo registro: casi oltre 30 m)
 
 Casi per anno: 235 4, 300 4, 410 4, 550 4, 800 4, 852 4
 
-1. linea 5: pile alte fino a 62 m — quanto 62 — x 365, z 603 — Domus Augustana e stadio palatino (142 m) — tutti gli anni
+1. linea 5: pile alte fino a 62 m — quanto 62 — x 365, z 603 — Domus Augustana e stadio palatino (138 m) — tutti gli anni
 2. linea 6: pile alte fino a 36 m — quanto 36 — x 2371.5, z -148.6 — Horti Liciniani (116 m) — tutti gli anni
 3. linea 0: pile alte fino a 44 m — quanto 44 — x 3413.5, z 722.1 — Circo Variano (827 m) — tutti gli anni
 4. linea 1: pile alte fino a 41 m — quanto 41 — x 3423.5, z 710.1 — Circo Variano (835 m) — tutti gli anni
@@ -166,7 +166,7 @@ Casi per anno: 235 73, 300 73, 410 77, 550 76, 800 82, 852 86
 1. Domus Tiberiana (come: palatino): sepolto di 5188 cm — quanto 5088 — x 39.8, z 350.2 — Casa di Livia — tutti gli anni
 2. Terrazza e tempio della Vigna Barberini (come: palatino): sepolto di 4570 cm — quanto 4470 — x 234.3, z 336.1 — Terrazza e tempio della Vigna Barberini — tutti gli anni
 3. curiastatue, senza nome a (-1.5, -43.2), Fori (come: fori): sospeso di 2404 cm — quanto 2404 — x 4.9, z -36.4 — Fori — 300, 410
-4. Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm — quanto 3512 — x 301.9, z 621 — Domus Augustana e stadio palatino (95 m) — tutti gli anni
+4. Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm — quanto 3512 — x 301.9, z 621 — Domus Augustana e stadio palatino (91 m) — tutti gli anni
 5. Terme di Costantino: sepolto di 3560 cm — quanto 3460 — x 178.6, z -721.9 — Dioscuri del Quirinale (40 m) — 410, 550, 800, 852
 6. Terme di Traiano: sepolto di 3473 cm — quanto 3373 — x 1189.5, z -19.2 — Terme di Traiano (140 m) — tutti gli anni
 7. Tempio della Magna Mater (come: palatino): sepolto di 1857 cm — quanto 1757 — x -27.5, z 365 — Tempio della Magna Mater — tutti gli anni
@@ -189,7 +189,7 @@ Casi per anno: 235 73, 300 73, 410 77, 550 76, 800 82, 852 86
 24. Castra Misenatium: sepolto di 574 cm — quanto 474 — x 1149, z 239.9 — Castra Misenatium — tutti gli anni
 25. Portico d'Ottavia: sospeso di 294 cm — quanto 294 — x -507.2, z 30.7 — Tempio di Apollo Sosiano — tutti gli anni
 26. Teatro di Pompeo: sospeso di 331 cm — quanto 331 — x -742.3, z -375.5 — Area sacra di largo Argentina (50 m) — tutti gli anni
-27. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (59 m) — tutti gli anni
+27. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
 28. Colosseo: sepolto di 370 cm — quanto 270 — x 482.4, z 194.6 — Colosso del Sole — tutti gli anni
 29. pantheonchiesa, senza nome a (-700, -731.8), Pantheon (31 m) (come: pantheon): sospeso di 349 cm — quanto 349 — x -698.6, z -731.4 — Pantheon (30 m) — 800, 852
 30. Caserma della I coorte dei vigili: sepolto di 402 cm — quanto 302 — x -223.1, z -730.9 — Caserma della I coorte dei vigili (33 m) — tutti gli anni
@@ -311,9 +311,9 @@ monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una grigl
 Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 28, 852 29
 
 1. Basilica Emilia (dentro di sé): 89 punti — quanto 89 — x 17.5, z -26.6 — Fori — 410
-2. Domus Tiberiana (dentro di sé): 7 punti — quanto 7 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — tutti gli anni
-3. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
-4. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
+2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
+3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
+4. Domus Tiberiana (dentro di sé): 5 punti — quanto 5 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — tutti gli anni
 5. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — tutti gli anni
 6. Terme di Caracalla (dentro di sé): 9 punti — quanto 9 — x 358.2, z 1497.7 — Terme di Caracalla (130 m) — tutti gli anni
 7. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
@@ -334,7 +334,7 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 28, 852 29
 22. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
 23. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
 24. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
-25. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 87.6, z 525.9 — Palazzi del Palatino — tutti gli anni
+25. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — tutti gli anni
 26. Terme di Costantino (dentro di sé): 1 punti — quanto 1 — x 211.8, z -666.1 — Terme di Costantino — 410, 550, 800, 852
 27. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
 28. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
@@ -911,15 +911,15 @@ coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fas
 
 Casi per anno: 235 19, 300 19, 410 19, 550 21, 800 25, 852 27
 
-1. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 275 — x 105, z -120 — Fori — tutti gli anni
-2. Stadio di Domiziano e Terme di Nerone e di Alessandro — quanto 450 — x -955, z -750 — Stadio di Domiziano — tutti gli anni
-3. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 200 — x 45, z -70 — Fori — tutti gli anni
-4. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
-5. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
-6. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
-7. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
-8. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
-9. Domus Flavia e Tempio di Apollo Palatino — quanto 150 — x 45, z 410 — Tempio di Apollo Palatino — tutti gli anni
+1. Domus Flavia e Tempio di Apollo Palatino — quanto 375 — x 25, z 440 — Tempio di Apollo Palatino — tutti gli anni
+2. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 275 — x 105, z -120 — Fori — tutti gli anni
+3. Stadio di Domiziano e Terme di Nerone e di Alessandro — quanto 450 — x -955, z -750 — Stadio di Domiziano — tutti gli anni
+4. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 200 — x 45, z -70 — Fori — tutti gli anni
+5. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
+6. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
+7. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
+8. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
+9. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
 10. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 20, z -55 — Fori — 235, 300, 410, 550
 11. Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia) — quanto 100 — x 20, z -55 — Fori — 800, 852
 12. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
@@ -1161,7 +1161,7 @@ Casi per anno: 235 61, 300 61, 410 61, 550 61, 800 61, 852 61
 7. via 31 inclinata di traverso — quanto 41 — x 725.1, z 714.1 — Arco di Dolabella e Silano (110 m) — tutti gli anni
 8. via 20 inclinata di traverso — quanto 39 — x 638, z 697.5 — Tempio di Claudio (122 m) — tutti gli anni
 9. via 20 inclinata di traverso — quanto 39 — x 648.1, z 698.4 — Tempio di Claudio (123 m) — tutti gli anni
-10. via 1 inclinata di traverso — quanto 31 — x 398.5, z 547.3 — Domus Augustana e stadio palatino (163 m) — tutti gli anni
+10. via 1 inclinata di traverso — quanto 31 — x 398.5, z 547.3 — Domus Augustana e stadio palatino (159 m) — tutti gli anni
 11. via 17 inclinata di traverso — quanto 23 — x -256.2, z 133.4 — Tempio di Giove Capitolino (121 m) — tutti gli anni
 12. via 16 inclinata di traverso — quanto 24 — x -134.5, z 362.1 — Arco degli Argentari (61 m) — tutti gli anni
 13. via 20 inclinata di traverso — quanto 39 — x 1189.9, z 665.4 — Santo Stefano Rotondo (309 m) — tutti gli anni
@@ -1179,7 +1179,7 @@ Casi per anno: 235 61, 300 61, 410 61, 550 61, 800 61, 852 61
 25. via 31 inclinata di traverso — quanto 29 — x 718.4, z 695.9 — Arco di Dolabella e Silano (120 m) — tutti gli anni
 26. via 16 inclinata di traverso — quanto 20 — x -135.4, z 367.1 — Arco degli Argentari (62 m) — tutti gli anni
 27. via 6 inclinata di traverso — quanto 30 — x 462.5, z -1060.9 — Dioscuri del Quirinale (394 m) — tutti gli anni
-28. via 1 inclinata di traverso — quanto 23 — x 403.5, z 524.6 — Domus Augustana e stadio palatino (166 m) — tutti gli anni
+28. via 1 inclinata di traverso — quanto 23 — x 403.5, z 524.6 — Domus Augustana e stadio palatino (162 m) — tutti gli anni
 29. via 11 inclinata di traverso — quanto 41 — x -1875.2, z -764.5 — Mura leonine — tutti gli anni
 30. via 22 inclinata di traverso — quanto 20 — x -247.9, z 420.9 — Foro Boario — tutti gli anni
 31. via 22 inclinata di traverso — quanto 20 — x -265.4, z 416.3 — Foro Boario — tutti gli anni

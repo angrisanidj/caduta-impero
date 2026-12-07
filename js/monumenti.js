@@ -1726,17 +1726,44 @@ function tiberianaKrause(B,Y0,secca){
      vera; nessuna fonte dice quali piante ci fossero (Tomei 1992: il terrapieno «che possiamo supporre sistemato a giardino»): cipressi, pini e lecci sono una scelta, detta in scheda.
      Dal 750 (f 2: il palazzo è «chiuso») il giardino non è più curato: viali e siepi spariscono sotto l'erba e gli alberi crescono da sé, come negli horti lasciati. */
   B.lt=3; prismaN([[XO-.37,ZS+.37],[XE+.37,ZS+.37],[XE+.37,ZN],[XO-.37,ZN]],TT,TT+.03,secca>1?PRATO_LASCIATO:PRATO_TIB,true,null,false,secca>1?PRATO_LASCIATO:PRATO_TIB); B.lt=ltP;      // il terrapieno sopra le volte, «che possiamo supporre sistemato a giardino» (Tomei 1992)
-  if(secca<2) [[-4.6,-4.14,-4.9,4.9],[4.74,5.2,-4.9,4.9],[-4.14,4.74,-4.9,-4.44],[-4.14,4.74,4.44,4.9],[XO-.37,-4.6,-.3,.3],[5.2,XE+.37,-.3,.3],[0,.6,ZN,-4.9],[0,.6,4.9,ZS+.37]].forEach(function(r){      // i viali: attorno al nucleo e nell'asse dei bracci fino all'orlo (schema)
-    B.scatola(r[1]-r[0],.01,r[3]-r[2],(r[0]+r[1])/2,TT+.03,(r[2]+r[3])/2,P.terra); });
-  if(secca<2) [[-4.14,-1.3,-4.44,-2.3],[1.9,4.74,-4.44,-2.3],[-4.14,-1.3,2.3,4.44],[1.9,4.74,2.3,4.44]].forEach(function(g){      // i quattro giardini agli angoli del nucleo, chiusi da una siepe bassa di bosso (schema)
-    [[g[0],g[1],g[2],g[2]+.05],[g[0],g[1],g[3]-.05,g[3]],[g[0],g[0]+.05,g[2]+.05,g[3]-.05],[g[1]-.05,g[1],g[2]+.05,g[3]-.05]].forEach(function(s){ B.scatola(s[1]-s[0],.06,s[3]-s[2],(s[0]+s[1])/2,TT+.03,(s[2]+s[3])/2,P.chioma); }); });
-  [[-1.3,-.625,-2.3,2.3],[1.225,1.9,-2.3,2.3],[-.625,1.225,-2.3,-1.63],[-.625,1.225,1.63,2.3]].forEach(function(r){      // il nucleo a croce: nel mezzo il corpo alto attorno al cortile
-    B.scatola(r[1]-r[0],H1,r[3]-r[2],(r[0]+r[1])/2,TT+.03,(r[2]+r[3])/2,P.intonaco); });
-  [[-4.14,-1.3,-2.3,2.3,1],[1.9,4.74,-2.3,2.3,1],[-1.3,1.9,-4.44,-2.3,0],[-1.3,1.9,2.3,4.44,0]].forEach(function(r){ var w=r[1]-r[0], d=r[3]-r[2], x=(r[0]+r[1])/2, z=(r[2]+r[3])/2;      // le quattro ali, più basse
-    B.scatola(w,H2,d,x,TT+.03,z,P.intonaco); if(r[4]) B.falde(w,.3,d,x,TT+.03+H2,z,P.coppi,0,P.intonaco); else B.falde(d,.3,w,x,TT+.03+H2,z,P.coppi,PI/2,P.intonaco); });
-  B.aperture(-4.14,-2.3,-4.14,2.3,6,TT+.2,.4,.2,true).aperture(4.74,2.3,4.74,-2.3,6,TT+.2,.4,.2,true);      // le finestre delle ali
-  B.scatola(1.85,.03,3.26,.3,TT+.03,0,P.selce);                                                                     // il cortile
-  for(i=0;i<4;i++) B.scatola(.12,.012,.08,-.4+i*.47,TT+.061,i%2?-1.45:1.45,P.ombra);                                   // le bocche di luce del criptoportico centrale, sotto il nucleo (100 x 150 piedi): schema
+  /* Palatino sexies (7 dicembre 2026; Krause 1985, fig. 141, «Conjectural Restoration of the Ground Storey», guardata e misurata: barra 75 m = 450 pixel, cioè 6 pixel per metro;
+     il podio misura 719 x 795 pixel, 119,8 x 132,5 m, e torna coi 117,60 x 132,30 di Krause 1987; la figura ha il nord in basso a destra, quindi il Foro in basso). In cima Krause
+     disegna tre fasce lungo il lato lungo, divise da due muri sottili; in quella di mezzo, al centro, una corte di 30,3 x 45,7 m con un colonnato di 20,3 x 34,7 m (otto colonne sui
+     lati lunghi, cinque sui corti) e, sul lato corto verso il Foro, un'esedra ribassata larga 13 m; la corte sta sopra il criptoportico centrale (100 x 150 piedi, 29,6 x 44,4 m).
+     Qui: la corte riportata col centro del podio (scarto di lettura circa 1 m), un portico attorno al cortile e quattro ali a due falde alte 10 m, l'esedra con la mezza cupola; i
+     due muri delle fasce, alti 3 m, fino ai capi del podio; nelle due fasce laterali i giardini di prima (siepi, viali, alberi, peschiera); nei due terzi liberi della fascia di
+     mezzo due aiuole lunghe ai lati di un viale. Krause stesso la dice congetturale; altezze, tetti, finestre, il giardino nel cortile e le aiuole sono schema (detto in scheda).
+     Prima (giro Palatino quater A, da Tomei 1992) qui c'era un nucleo a croce con quattro ali basse, che dall'alto sembrava un padiglione bianco fra alberi più alti di lui. */
+  var KX0=-1.56, KX1=1.48, KZ0=-2.16, KZ1=2.41, CX0=-1.06, CX1=.98, CZ0=-1.59, CZ1=1.875, HW=1.0, yC=TT+.03;      // la corte: muri di fuori e colonnato, coordinate di Krause
+  if(secca<2) [[XO-.37,-4.6,-.3,.3],[5.2,XE+.37,-.3,.3],[-4.14,KX0-.04,-.3,.3],[KX1+.04,4.74,-.3,.3],[-4.6,-4.14,-4.9,4.9],[4.74,5.2,-4.9,4.9],[-.34,.26,ZN,KZ0-.42],[-.34,.26,KZ1+.04,ZS+.37]].forEach(function(r){      // i viali: il traverso fino ai muri delle fasce, i due lungo i giardini, quello sull'asse della fascia di mezzo (schema)
+    B.scatola(r[1]-r[0],.01,r[3]-r[2],(r[0]+r[1])/2,yC,(r[2]+r[3])/2,P.terra); });
+  if(secca<2) [[-4.14,-1.68,-4.44,-2.3],[1.9,4.74,-4.44,-2.3],[-4.14,-1.68,2.3,4.44],[1.9,4.74,2.3,4.44]].forEach(function(g){      // i quattro giardini delle fasce laterali, chiusi da una siepe bassa di bosso (schema)
+    [[g[0],g[1],g[2],g[2]+.05],[g[0],g[1],g[3]-.05,g[3]],[g[0],g[0]+.05,g[2]+.05,g[3]-.05],[g[1]-.05,g[1],g[2]+.05,g[3]-.05]].forEach(function(s){ B.scatola(s[1]-s[0],.06,s[3]-s[2],(s[0]+s[1])/2,yC,(s[2]+s[3])/2,P.chioma); }); });
+  [[KX0,ZN+.05,KZ0],[KX0,KZ1,ZS-.05],[KX1,ZN+.05,KZ0],[KX1,KZ1,ZS-.05]].forEach(function(m){ var L=m[2]-m[1];      // i due muri sottili fra le fasce, fuori dalla corte
+    B.scatola(.07,.3,L,m[0],yC,(m[1]+m[2])/2,P.intonaco).scatola(.11,.025,L,m[0],yC+.3,(m[1]+m[2])/2,P.travertino); });
+  if(secca<2) [[ZN+.12,KZ0-.5],[KZ1+.12,ZS-.12]].forEach(function(t){ [[KX0+.1,-.37],[.29,KX1-.1]].forEach(function(u){ var ltA=B.lt; B.lt=3;      // le due aiuole lunghe nei due terzi liberi della fascia di mezzo, bordate di bosso (schema)
+    B.scatola(u[1]-u[0]-.1,.04,t[1]-t[0]-.1,(u[0]+u[1])/2,yC,(t[0]+t[1])/2,PRATO_TIB); B.lt=ltA;      // dentro le siepi, senza toccarle (i fondi alla stessa quota, collaudo)
+    [[u[0],u[1],t[0],t[0]+.05],[u[0],u[1],t[1]-.05,t[1]],[u[0],u[0]+.05,t[0]+.05,t[1]-.05],[u[1]-.05,u[1],t[0]+.05,t[1]-.05]].forEach(function(s){ B.scatola(s[1]-s[0],.07,s[3]-s[2],(s[0]+s[1])/2,yC,(s[2]+s[3])/2,P.chioma); }); }); });
+  /* la corte: quattro ali attorno al cortile (le lunghe per tutta la lunghezza, le corte fra le lunghe), il portico, il cortile a giardino, l'esedra verso il Foro */
+  [[KX0,CX0],[CX1,KX1]].forEach(function(u){ var w=u[1]-u[0], d=KZ1-KZ0, x=(u[0]+u[1])/2, z=(KZ0+KZ1)/2;
+    B.scatola(w,HW,d,x,yC,z,P.intonaco).falde(d,.26,w+.08,x,yC+HW,z,P.coppi,PI/2,P.intonaco); });
+  [[CZ1,KZ1],[KZ0,CZ0]].forEach(function(t){ var w=CX1-CX0+.04, d=t[1]-t[0], x=(CX0+CX1)/2, z=(t[0]+t[1])/2;
+    B.scatola(w,HW-.02,d,x,yC,z,P.intonaco).falde(w,.26,d+.08,x,yC+HW-.02,z,P.coppi,0,P.intonaco); });
+  B.aperture(KX0,KZ0+.2,KX0,KZ1-.2,9,yC+.12,.3,.16,true).aperture(KX0,KZ0+.2,KX0,KZ1-.2,9,yC+.58,.24,.14,true);      // le finestre: lato nord-ovest
+  B.aperture(KX1,KZ1-.2,KX1,KZ0+.2,9,yC+.12,.3,.16,true).aperture(KX1,KZ1-.2,KX1,KZ0+.2,9,yC+.58,.24,.14,true);      // lato sud-est
+  B.aperture(KX0+.2,KZ1,KX1-.2,KZ1,6,yC+.12,.3,.16,true).aperture(KX0+.2,KZ1,KX1-.2,KZ1,6,yC+.58,.24,.14,true);      // lato sud-ovest
+  B.aperture(KX1-.2,KZ0,.56,KZ0,2,yC+.58,.24,.14,true).aperture(-.84,KZ0,KX0+.2,KZ0,2,yC+.58,.24,.14,true);          // lato verso il Foro, ai lati dell'esedra
+  (function(){ var q=.08, a0=CX0+q, a1=CX1-q, b0=CZ0+q, b1=CZ1-q, hc=.6, dx=(a1-a0)/4, dz=(b1-b0)/7;
+    B.colonne(a0,b0,a0,b1,8,hc,.032,yC).colonne(a1,b0,a1,b1,8,hc,.032,yC).colonne(a0+dx,b0,a1-dx,b0,3,hc,.032,yC).colonne(a0+dx,b1,a1-dx,b1,3,hc,.032,yC);      // il colonnato, otto colonne sui lati lunghi e cinque sui corti (Krause)
+    [[CX0,a0+.03,b0-.03,b1+.03],[a1-.03,CX1,b0-.03,b1+.03],[a0+.03,a1-.03,CZ0,b0+.03],[a0+.03,a1-.03,b1-.03,CZ1]].forEach(function(r){ B.scatola(r[1]-r[0],.035,r[3]-r[2],(r[0]+r[1])/2,yC+hc,(r[2]+r[3])/2,P.coppi); });      // il tetto del portico, fra il colonnato e le ali
+    var ltA=B.lt; B.lt=3; B.scatola(a1-a0-.1,.02,b1-b0-.1,(a0+a1)/2,yC,(b0+b1)/2,secca>1?PRATO_LASCIATO:PRATO_TIB); B.lt=ltA;      // il cortile a giardino (schema)
+    for(i=0;i<4;i++) B.scatola(.12,.012,.08,-.4+i*.42,yC+.021,i%2?-1.2:1.4,P.ombra); })();      // le bocche di luce del criptoportico centrale, che sta sotto la corte (100 x 150 piedi): schema
+  (function(){ var ex=-.14, rx=.67, rz=.38, pr=[], k;      // l'esedra ribassata sul lato verso il Foro, misurata sulla fig. 141 (larga 13 m, sporge 4 m); altezza e mezza cupola: schema
+    for(k=0;k<=12;k++){ var a=PI*k/12; pr.push([ex+rx*Math.cos(a),KZ0-rz*Math.sin(a)]); }
+    B.striscia(pr,yC,pr,yC+HW*.8,P.intonaco,false).striscia(pr.slice().reverse(),yC,pr.slice().reverse(),yC+HW*.8,P.intonaco,false);
+    for(k=0;k<4;k++){ var t0=PI/2*k/4, t1=PI/2*(k+1)/4, r0=Math.cos(t0), r1=Math.cos(t1);
+      var a0=pr.map(function(p){ return [ex+(p[0]-ex)*r0,KZ0+(p[1]-KZ0)*r0]; }), a1=pr.map(function(p){ return [ex+(p[0]-ex)*r1,KZ0+(p[1]-KZ0)*r1]; });
+      B.striscia(a0,yC+HW*.8+.3*Math.sin(t0),a1,yC+HW*.8+.3*Math.sin(t1),P.coppi,false).striscia(a0.slice().reverse(),yC+HW*.8+.3*Math.sin(t0),a1.slice().reverse(),yC+HW*.8+.3*Math.sin(t1),P.coppi,false); } })();
   /* la peschiera ellittica col canale, nell'angolo sud: orlo di marmo, acqua fino al 537 */
   (function(){ var cx=4.55, cz=5.3, ra=.42, rb=.78, N=18, y1=TT+.09, yA=TT+.065, o=[], q=[];
     for(i=0;i<N;i++){ var a=2*PI*i/N; o.push([cx+ra*Math.cos(a),cz+rb*Math.sin(a)]); q.push([cx+(ra-.06)*Math.cos(a),cz+(rb-.06)*Math.sin(a)]); }
@@ -1773,6 +1800,7 @@ function tempioTinta(B,w,d,h,opz,col){ var nf=opz.fronte||6, hp=opz.podio==null?
   B.scatola(w*.13,.216,d,-w*.435,hp+h,0,col).scatola(w*.13,.216,d,w*.435,hp+h,0,col).scatola(w*.74,.22,d*.3,0,hp+h,d*.35,col).scatola(w*.74,.22,d*.04,0,hp+h,-d*.48,col);
   B.falde(d+.2,w*.21,w+.2,0,hp+h+.22,0,P.coppi,Math.PI/2,col); }
 var CASA_ROMOLO=false;      // vero solo mentre si costruisce la geometria della Magna Mater con la capanna (fino al 400: più sotto)
+var VIGNA_ARBUSTI=false;      // Palatino sexies: vero solo mentre si costruisce la geometria della Vigna Barberini con gli arbusti nelle aiuole (fino al 390, quando la terrazza è spogliata: più sotto)
 /* Le sale grandi del palazzo nell'800 (giro «Palatino», 6 dicembre 2026; la consegna: «Tetti: nell'800, cinquant'anni dopo l'abbandono, non tutti interi né tutti caduti: scegli e
    dillo in scheda»). Nessuna fonte letta dice quando caddero i tetti. Scelta del modello: dal 790, quarant'anni dopo il 750, cedono per primi i tetti a grande luce (le travi più
    lunghe): Aula Regia, basilica e triclinio della Domus Flavia, le due cupole delle sale ottagonali della Domus Augustana; le sale restano coi quattro muri, scoperte. I tetti delle
@@ -1787,11 +1815,11 @@ var STADIO_TARDO=false;
    basso, mentre quello alto andava più a nord, e la sua sezione (fig. 27) mette l'Augustana un piano sotto la Flavia. Nel modello il cortile col portico, le ali, il lato delle tre
    sale e quello verso il Circo scendono di AUG_BASSO; le cime restano dov'erano. AUG_POSTO è il posto della Domus Augustana (lo stesso della sua voce in M: chi la sposta sposta
    anche questo, perché il buco nelle sostruzioni del gruppo palatino lo segue); AUG_CORTE il cortile nel disegno interno (dentro B.dentro(-6,1.1,0)): u da, u a, v da, v a */
-var AUG_POSTO={x:17.945,z:52.866,ry:-.777}, AUG_BASSO=.69, AUG_CORTE=[-.64,2.06,4.6,7.3];      // Palatino quater B (7 dicembre 2026): il cortile basso vero, a sud-ovest del peristilio alto (pianta DAI 2012 e fontana delle pelte su OpenStreetMap); prima [-.4,5.6,-3.65,3.65], il peristilio alto
+var AUG_POSTO={x:17.945,z:52.866,ry:-.777}, AUG_BASSO=1.0, AUG_CORTE=[-.64,2.06,4.6,7.3];      // Palatino quater B (7 dicembre 2026): il cortile basso vero, a sud-ovest del peristilio alto (pianta DAI 2012 e fontana delle pelte su OpenStreetMap); prima [-.4,5.6,-3.65,3.65], il peristilio alto
 /* Lo stadio (stesso giro): Lanciani segna «(42.10)» anche nello stadio, e Hülsen 1928 dice che la sua piattaforma alta stava al livello del primo piano del palazzo: quindi
    l'arena è nel piano basso, come il cortile, e il portico a due ordini sale fino al piano del colle. AUG_STADIO: il fuori dei muri dello stadio nel disegno interno
    (u da, u a, v del capo diritto, v dove comincia il capo curvo, centro u e raggio del fuori del capo curvo) */
-var AUG_STADIO=[7.1,12.4,-6.75,6.9,9.75,2.65];
+var AUG_STADIO=[5.27,10.57,-6.75,6.9,7.92,2.65];      // Palatino sexies (7 dicembre 2026): 18 m più a nord-ovest, sulla pianta DAI (prima [7.1,12.4,-6.75,6.9,9.75,2.65]). Il dislivello fra i due piani da 6,9 a 10 m (AUG_BASSO): Lugli 1958 dice 11 m, la sezione di Deglane circa 12 sopra il fondo dello stadio, le quote di Lanciani 6,9; più giù il pavimento basso finirebbe sotto il terreno del colle del modello, che qui sta 10,5 m sotto il piano alto e non si tocca
 function buchiAugustana(px,pz,pry){ var c=Math.cos(AUG_POSTO.ry), s=Math.sin(AUG_POSTO.ry), cp=Math.cos(pry), sp=Math.sin(pry), f=.05, A=AUG_CORTE, S=AUG_STADIO, k;      // i buchi del piano basso (cortile e stadio) nel disegno di un gruppo posato in (px, pz) col verso pry: poligoni convessi
   function porta(q){ var lx=q[0]-6, lz=q[1], dx=AUG_POSTO.x+lx*c+lz*s-px, dz=AUG_POSTO.z-lx*s+lz*c-pz; return [dx*cp-dz*sp, dx*sp+dz*cp]; }
   var corte=[[A[0]-f,A[2]-f],[A[1]+f,A[2]-f],[A[1]+f,A[3]+f],[A[0]-f,A[3]+f]], stadio=[[S[0],S[2]],[S[1],S[2]]];      // il cortile allargato di 50 cm, perché il suo orlo stia dentro le stanze attorno
@@ -1864,19 +1892,31 @@ function apolloPalatino(B,rov){ B.dentro(0,1.1,0,0,function(B){
   /* il podio, che scende fino al suolo dove il piano del palazzo non arriva (lato nord-ovest), e la scalinata larga quanto la fronte, profonda 6,5 m */
   B.scatola(w,hp+1.1,d,0,-1.1,0,P.travertino);
   B.gradinata(w/2-.005,hp,d/2,d/2+.65,P.travertino,null,.03);
-  /* la terrazza davanti, verso il Circo, e il portico delle Danaidi lungo il suo muro */
-  var T=[[-.892,2.62],[4.4,2.62],[5.674,5.051],[-.892,5.395]], W1=[-.892,5.395], W2=[5.674,5.051];
-  (function(){ var n=T.length, cx=0, cz=0; T.forEach(function(p){ cx+=p[0]; cz+=p[1]; }); cx/=n; cz/=n;
-    for(k=0;k<n;k++){ var p=T[k], q=T[(k+1)%n]; B.quad([q[0],-1.1,q[1]],[p[0],-1.1,p[1]],[p[0],.03,p[1]],[q[0],.03,q[1]],P.tufo); B.tri([cx,.03,cz],[q[0],.03,q[1]],[p[0],.03,p[1]],P.marmo); } })();
-  (function(){ var dx=W2[0]-W1[0], dz=W2[1]-W1[1], L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, ry=Math.atan2(-uz,ux), nx=uz, nz=-ux;      // n: verso il tempio
-    if(nx*(0-W1[0])+nz*(0-W1[1])<0){ nx=-nx; nz=-nz; }
-    B.dentro((W1[0]+W2[0])/2,0,(W1[1]+W2[1])/2,ry,function(B){ B.scatola(L+.1,2.0,.1,0,-1.1,.05,P.mattone); });      // il muro di fondo, verso il Circo, fino al suolo
-    var a=[W1[0]+nx*.55+ux*.15,W1[1]+nz*.55+uz*.15], b=[W2[0]+nx*.55-ux*.15,W2[1]+nz*.55-uz*.15], nc=PC?16:11, yT=.03+.7;
-    B.colonne(a[0],a[1],b[0],b[1],nc,.7,.04,.03,GIALLO);
-    B.dentro((a[0]+b[0])/2,yT,(a[1]+b[1])/2,ry,function(B){ var La=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      B.scatola(La+.1,.08,.1,0,0,0,P.marmo);                                                                          // l'architrave
-      var s=(nx*(-Math.sin(ry))+nz*(-Math.cos(ry)))>0?1:-1;      // il verso del tetto, dal colonnato al muro
-      B.quad([-La/2-.05,.08,0],[La/2+.05,.08,0],[La/2+.05,.25,-s*.55],[-La/2-.05,.25,-s*.55],P.coppi).quad([La/2+.05,.07,0],[-La/2-.05,.07,0],[-La/2-.05,.24,-s*.55],[La/2+.05,.24,-s*.55],P.intonaco); }); })();
+  /* Palatino sexies (7 dicembre 2026): davanti al tempio, verso il Circo, la corte del portico delle Danaidi come la ricostruisce Iacopi e Tedone (RM 112, 2005-2006, tav. 8;
+     resti nella tav. 3; in Mamoli 2014, figg. 3.15-3.16, guardate). La tavola è stata misurata col podio di 25 x 39 m (circa 8,7 pixel per metro, la barra di circa 40 m dà 9):
+     un colonnato di 98,7 x 30,9 m sull'asse del tempio, dal piede della scalinata verso il Circo, con un portico su tre lati (profondo 6-9 m) e, verso il tempio, una fila di
+     colonne ai lati della scalinata; fra le colonne del lato lungo piccoli basamenti, che leggiamo come le statue delle Danaidi (Platner e Ashby: «between the columns»). Qui:
+     portici di 8 m col muro di fuori e colonne di giallo antico (Platner), una statua di marmo fra le colonne del lato verso il Circo (solo sul PC), la corte lastricata di
+     travertino su una terrazza di tufo che scende fino al suolo. Prima c'era una terrazza di forma irregolare col portico su un lato solo. Le ricostruzioni non concordano
+     (Carafa 2023, fig. 9, mette a confronto nove ipotesi; Tomei fa girare il portico attorno al tempio): detto in scheda. Misura e numero delle colonne, altezze, tetti, il
+     lastricato: schema. Il corpo «A» al centro della tavola 8 non è disegnato (la tavola non dice che cosa fosse); la biblioteca augustea che la tavola mette al capo sud-est
+     non c'è: nel 235 c'erano le due aule rifatte da Domiziano (nella voce domusflavia, che lì comincia). Verso il capo sud-est i portici finiscono prima del triclinio della Flavia. */
+  var CX=5.67, CZ0=2.45, CZ1=6.475, CP=.8;      // la terrazza: x da -CX a CX, z da CZ0 al muro verso il Circo; CP: profondità dei portici
+  B.scatola(2*CX,1.085,CZ1-CZ0,0,-1.08,(CZ0+CZ1)/2,P.tufo);                                                              // la terrazza di tufo, fino al suolo (che qui sta 10 m sotto il piano del palazzo); la cima 5 cm sopra il piano del colle, che in parte la copre (alla stessa quota: due facce, collaudo)
+  (function(){ var Yf=RM.hGrezza(13,47)-.1+1.1, cA=Math.cos(-.838), sA=Math.sin(-.838), q;      // all'angolo ovest il suolo scende ancora: il muro di tufo scende con lui, a strisce di 2,5 m sul suolo disegnato
+    function gA(lx,lz){ return RM.hSuolo(2.747+lx*cA+lz*sA,40.722-lx*sA+lz*cA)-Yf; }
+    for(q=-CX+.05;q<-2.9;q+=.1){ var y=Math.min(gA(q-.05,CZ1+.02),gA(q+.05,CZ1+.02))-.03; if(y<-1.08) B.scatola(.1,-1.08-y,.03,q,y,CZ1-.015,P.tufo); }
+    for(q=CZ1-.08;q>3.9;q-=.1){ var y2=Math.min(gA(-CX-.02,q-.05),gA(-CX-.02,q+.05))-.03; if(y2<-1.08) B.scatola(.03,-1.08-y2,.1,-CX+.015,y2,q,P.tufo); } })();
+  B.scatola(2*(CX-.945),.03,5.525-2.62,0,0,(2.62+5.525)/2,P.travertino);                                                  // la corte lastricata
+  [[-4.725,-1.3],[1.3,4.725]].forEach(function(u){ B.scatola(u[1]-u[0],.03,.17,(u[0]+u[1])/2,0,2.535,P.travertino); });    // la striscia ai lati della scalinata
+  function portD(B,L,prof,h,n){ var a=.1, he=h*.18, hc=h-he, r=hc/20, X0=-L/2+.2, X1=L/2-.2, ht=he*.45, t=r*2.7, yl=a+hc+ht, yo=a+h+.17;      // un portico dritto come porticoDritto, ma col numero di colonne della tavola (là l'interasse è quello di Vitruvio, 2,3 m)
+    B.scatola(L,.1,prof+.15,0,0,-prof/2,P.selce).colonne(X0,0,X1,0,n,hc,r,a,GIALLO).scatola(L,h+.21,.14,0,.1,-prof,P.tufo).scatola(X1-X0+.1,ht,t,0,a+hc,0,P.marmo);
+    B.quad([L/2,yo,-prof-.07],[-L/2,yo,-prof-.07],[-L/2,yl,-t/2],[L/2,yl,-t/2],P.coppi); }      // il tetto parte dallo spigolo di dietro dell'architrave (non sopra di lei: due facce a 2 cm, collaudo)
+  B.dentro(0,0,5.6,PI,function(B){ portD(B,2*CX,CP,.85,PC?18:12); });                                                   // il portico verso il Circo: diciotto colonne, circa 6,4 m l'una dall'altra, come nella tavola
+  [[-4.8,PI/2],[4.8,-PI/2]].forEach(function(q){ B.dentro(q[0],0,(CZ0+5.525)/2,q[1],function(B){ portD(B,5.525-CZ0,CP,.85,PC?6:4); }); B.scatola(.14,1.06,.805,q[0]+(q[0]<0?-.8:.8),.1,5.9275,P.tufo); });      // i portici dei due lati corti, e il muro fino all'angolo
+  [[-4.6,-1.45],[1.45,4.6]].forEach(function(u){ B.colonne(u[0],CZ0+.05,u[1],CZ0+.05,PC?6:4,.62,.031,.03,GIALLO); B.scatola(u[1]-u[0]+.1,.07,.08,(u[0]+u[1])/2,.65,CZ0+.05,P.marmo); });      // verso il tempio, ai lati della scalinata, una fila di colonne con l'architrave
+  if(PC) for(i=0;i<17;i++){ var xs=-5.47+10.94*(i+.5)/17;      // le Danaidi fra le colonne del lato verso il Circo, sul pavimento del portico: un basamento e una figura per intercolumnio (schema)
+    B.scatola(.1,.06,.08,xs,.1,5.6,P.marmo).cilindro(.025,.17,xs,.16,5.6,P.marmo,.02,6); }
   if(!rov){
     var X=[]; for(i=0;i<8;i++) X.push(-1.107+2.214*i/7);
     for(k=0;k<4;k++) B.scatola(X[2*k+1]-X[2*k]+.13,yP,.14,(X[2*k]+X[2*k+1])/2,hp,zC,P.marmo);      // i quattro plinti, due basi ciascuno
@@ -2852,26 +2892,54 @@ var M=[
          (way 131924007, centro (9,90; 53,41)): qui in (0,71; 5,95) del disegno interno, 27 m di lato (Cossard-Martini, piano 40, da Wataghin Cantino), con le tre sale a monte (301-303)
          e le stanze ai lati. Prima il cortile alto era sceso di 6,9 m e quello basso non c'era. Misure dei pilastri e delle pelte, altezze: schema */
       var CB=AUG_CORTE, cu=(CB[0]+CB[1])/2, cv=(CB[2]+CB[3])/2, lb=CB[1]-CB[0];
-      B.scatola(9,2.2,3.6,2.6,0,-5.45,P.mattone);                                                 // il lato nord-est del peristilio alto
-      [cu-.85,cu+.85].forEach(function(x){ B.cilindro(.5,.35,x,2.2,(3.65+CB[2])/2,P.mattone,null,8); if(!SALE_GIU) B.cupola(.5,x,2.55,(3.65+CB[2])/2,P.intonaco,.7); });      // le due sale ottagonali con la cupola (dal 790 la cupola è caduta: SALE_GIU, più sopra); Palatino quater B: sopra le sale 302 e 303 del cortile basso, dove le mette la pianta di Wataghin Cantino (prima sul lato nord-est del cortile grande); che la cupola si vedesse da fuori è schema
-      B.scatola(9,hA,CB[2]-3.65,2.6,bA,(3.65+CB[2])/2,P.mattone).falde(9,.4,CB[2]-3.65,2.6,2.2,(3.65+CB[2])/2,P.coppi,0,P.intonaco);      // fra i due cortili: il piano alto e, sotto, verso il cortile basso, le tre sale (301 ottagona in mezzo, 302 e 303 ai lati)
-      [cu-.85,cu,cu+.85].forEach(function(x,j){ B.vano(x,bA+.1,CB[2],1,0,j===1?.5:.36,j===1?.55:.45); });
-      B.scatola(CB[0]+1.9,hA,6.25-CB[2],(CB[0]-1.9)/2,bA,(CB[2]+6.25)/2,P.mattone).falde(CB[0]+1.9,.3,6.25-CB[2],(CB[0]-1.9)/2,2.2,(CB[2]+6.25)/2,P.coppi,0,P.intonaco);      // a nord-ovest: le sale 336 e 337
-      B.scatola(7.1-CB[1],hA,6.25-CB[2],(CB[1]+7.1)/2,bA,(CB[2]+6.25)/2,P.mattone).falde(7.1-CB[1],.4,6.25-CB[2],(CB[1]+7.1)/2,2.2,(CB[2]+6.25)/2,P.coppi,0,P.intonaco);      // a sud-est, verso lo stadio
-      B.scatola(.25,-.05-bA,CB[3]+.25-6.25,CB[0]-.125,bA,(6.25+CB[3]+.25)/2,P.mattone).scatola(.25,-.05-bA,CB[3]+.25-6.25,CB[1]+.125,bA,(6.25+CB[3]+.25)/2,P.mattone);      // i muri del cortile basso fino al piano del colle (5 cm sotto)
-      B.scatola(lb,-.05-bA,.25,cu,bA,CB[3]+.125,P.mattone);
-      [-1.15,6.35].forEach(function(x){ B.scatola(1.5,2.2,7.3,x,0,0,P.mattone).falde(7.3,.4,1.5,x,2.2,0,P.coppi,PI/2,P.intonaco); });      // le ali del peristilio alto
-      portico(B,6,7.3,2.6,0,0,1.0,P.selce);                                                       // il peristilio alto, nel piano principale
-      [[0,-1.26,1.3,.04],[0,1.26,1.3,.04],[-1.26,0,.04,1.22],[1.26,0,.04,1.22]].forEach(function(q){ B.scatola(q[2]*2,.12,q[3]*2,2.6+q[0],.1,q[1],P.marmo); });      // la sua vasca, 26 m (pianta DAI: quasi tutto lo scoperto; misura schema); l'acqua è in ACQUA_FLAVIA
+      /* Palatino sexies (7 dicembre 2026; dossier, sezione 25; riserve 815, 816). La pianta DAI (Wulf-Rheidt 2015, fig. 6) riportata sulla scena coi tre punti del giro B
+         (src/testi/topografia-fonti.md, «Palatino sexies»): il peristilio alto ha il centro in (0,5; -2,85) del disegno interno, 44 m di lato fuori dei portici e la vasca di
+         26 x 30 m (prima 60 x 73 m, 33 m più a sud-est); fra lui e il cortile basso circa 50 m di sale; la facciata verso il Circo è DIRITTA (v 9,3, da u -3,6 a 5,3), con due
+         esedre a semicerchio e, sull'asse, il grande arco di Platner e Ashby; lo stadio 18 m più a nord-ovest (AUG_STADIO). Le due cupole delle sale ottagonali sono tolte:
+         Hülsen (1928) dice che il piano alto si estendeva sopra le tre sale a volta, quindi da fuori non si vedevano (prima mezze sfere sul tetto). Altezze, tetti, numero
+         delle finestre, la divisione delle sale e la profondità delle esedre: schema. */
+      var PU=.5, PV=-2.85, PL=4.4, PI0=PU-PL/2, PI1=PU+PL/2, PJ0=PV-PL/2, PJ1=PV+PL/2;      // il peristilio alto: u da -1,7 a 2,7, v da -5,05 a -0,65
+      function corpo(u0,u1,v0,v1,y0,yt,lungoV,fh){ var w=u1-u0, d=v1-v0, xm=(u0+u1)/2, zm=(v0+v1)/2;      // un corpo di sale col suo tetto a due falde
+        B.scatola(w,yt-y0,d,xm,y0,zm,P.mattone); if(lungoV) B.falde(d+.06,fh||.35,w+.06,xm,yt,zm,P.coppi,PI/2,P.intonaco); else B.falde(w+.06,fh||.35,d+.06,xm,yt,zm,P.coppi,0,P.intonaco); }
+      corpo(-2.25,PI1+.066,-6.6,PJ0-.066,0,2.2,false);                                                  // l'ala nord-est, verso il «Vestibulum» della pianta (finisce dove comincia il muro del portico: i fondi non si sovrappongono)
+      corpo(-2.25,PI0-.066,PJ0-.066,PJ1,0,2.0,true,.25);                                                   // l'ala nord-ovest, verso la Domus Flavia (5 m di distacco: il modello della Flavia è più largo del vero)
+      corpo(PI1+.066,5.27,-6.6,-2.05,0,2.2,true); corpo(PI1+.066,5.27,-1.45,4.6,0,2.05,true);             // l'ala sud-est, verso lo stadio, divisa da un cortiletto
+      if(SALE_GIU) sala(B,5.016,2.2,2.25,.258,.475,5.12,.4,2.35,0); else corpo(-2.25,PI1+.066,PJ1,1.6,0,2.2,false);      // le sale fra i due cortili; dal 790 scoperte come le altre sale grandi (SALE_GIU, più sopra)
+      corpo(-2.25,2.7,1.6,CB[2],bA,1.8,false,.3);                                                  // e, più basse, quelle sopra le tre sale del cortile basso (301-303), che hanno la volta
+      [cu-.85,cu,cu+.85].forEach(function(x,j){ B.vano(x,bA+.1,CB[2]+.02,1,0,j===1?.5:.36,j===1?.55:.45); });      // le porte delle tre sale sul cortile basso
+      B.aperture(CB[0]+.1,CB[2],CB[1]-.1,CB[2],4,.3,.45,.3);                                         // e le finestre del piano di sopra
+      corpo(-3.1,CB[0],CB[2],CB[3],bA,1.9,true,.3);                                           // a nord-ovest del cortile basso: le sale 336 e 337 (dove la Flavia finisce)
+      corpo(CB[1],5.27,4.6,CB[3],bA,2.0,true,.3);                                                  // a sud-est: il blocco che la pianta DAI chiama «Therme?»
+      corpo(-3.6,5.27,CB[3],9.3,0,2.2,false);                                                      // la fronte verso il Circo: sale lungo la facciata diritta, il piano alto
+      B.scatola(8.87,.08-bA,1.32,.835,bA,7.96,P.mattone);                                           // e il piano basso, dietro (la cima 8 cm dentro il piano alto: non alla quota del piano del colle)
+      [[-3.6,-2.49],[-1.19,1.69],[2.99,5.27]].forEach(function(q){ B.scatola(q[1]-q[0],.08-bA,.68,(q[0]+q[1])/2,bA,8.96,P.mattone); });      // davanti, fra le due esedre
+      [-1.84,2.34].forEach(function(ex){ var R=.65, pr=[], k;      // le due esedre a semicerchio della pianta DAI, al piano basso: muro curvo, mezza cupola, pavimento (profondità e altezza: schema)
+        for(k=0;k<=12;k++){ var a=PI*k/12; pr.push([ex+R*Math.cos(a),9.3-R*Math.sin(a)]); }
+        B.striscia(pr,bA,pr,bA+.45,P.mattone,false).striscia(pr.slice().reverse(),bA,pr.slice().reverse(),bA+.45,P.mattone,false);
+        for(k=0;k<4;k++){ var t0=PI/2*k/4, t1=PI/2*(k+1)/4, r0=Math.cos(t0), r1=Math.cos(t1);
+          var a0=pr.map(function(p){ return [ex+(p[0]-ex)*r0,9.3+(p[1]-9.3)*r0]; }), a1=pr.map(function(p){ return [ex+(p[0]-ex)*r1,9.3+(p[1]-9.3)*r1]; });
+          B.striscia(a0,bA+.45+R*.75*Math.sin(t0),a1,bA+.45+R*.75*Math.sin(t1),P.intonaco,false).striscia(a0.slice().reverse(),bA+.45+R*.75*Math.sin(t0),a1.slice().reverse(),bA+.45+R*.75*Math.sin(t1),P.intonaco,false); }      // la seconda faccia con l'ordine dei punti rovesciato una volta sola (rovesciando anche i due orli tornava uguale alla prima: facce doppie)
+        mezzoDisco(ex,bA+.06,9.3,R,-1,P.selce); B.vano(ex,bA+.07,9.3-R+.03,1,0,.3,.38); });
+      B.scatola(8.87,bA+3.2,.3,.835,-3.2,9.15,P.mattone);                                           // sotto la facciata, fino al pendio
+      /* le facce verso il cortile basso: porte al piano del cortile, finestre sopra (prima muri ciechi di 29 m) */
+      B.aperture(CB[0],CB[3]-.15,CB[0],CB[2]+.45,3,bA+.08,.48,.34).aperture(CB[0],CB[3]-.15,CB[0],CB[2]+.45,3,.3,.45,.3);
+      B.aperture(CB[1],CB[2]+.15,CB[1],CB[3]-.15,3,bA+.08,.48,.34).aperture(CB[1],CB[2]+.15,CB[1],CB[3]-.15,3,.3,.45,.3).aperture(CB[1],CB[2]+.15,CB[1],CB[3]-.15,3,1.2,.45,.3);
+      B.aperture(CB[1]-.1,CB[3],CB[0]+.1,CB[3],4,.3,.45,.3).aperture(CB[1]-.1,CB[3],CB[0]+.1,CB[3],4,1.2,.45,.3);
+      B.vano(.5,bA+.1,CB[3]-.02,-1,0,.65,.85);                                                     // il grande arco dal cortile verso la facciata («a large arched opening», Platner e Ashby)
+      /* la facciata verso il Circo (v 9,3): il grande arco sull'asse, le due esedre della pianta DAI, cinque finestre per parte (Lanciani 1897, dal rilievo di Mori del 1775), due file di finestre sopra */
+      B.vano(.5,bA+.05,9.31,1,0,.65,.85);
+      [-3.25,-2.75,-1.0,-.5,0,1.0,1.5,3.2,3.7,4.2].forEach(function(u){ B.vano(u,bA+.35,9.31,1,0,.22,.35); });
+      B.aperture(-3.5,9.3,5.1,9.3,15,.35,.5,.32).aperture(-3.5,9.3,5.1,9.3,15,1.3,.45,.3);
+      B.aperture(3.5,-6.6,-2.15,-6.6,10,.3,.6,.4).aperture(3.5,-6.6,-2.15,-6.6,10,1.25,.5,.4);       // la fronte nord-est
+      portico(B,PL,PL,PU,0,PV,1.0,P.selce);                                                       // il peristilio alto, nel piano principale
+      [[0,-1.5,1.32,.04],[0,1.5,1.32,.04],[-1.28,0,.04,1.46],[1.28,0,.04,1.46]].forEach(function(q){ B.scatola(q[2]*2,.12,q[3]*2,.53+q[0],.1,-2.6+q[1],P.marmo); });      // la sua vasca, 26 x 30 m sulla pianta DAI (prima 26 x 26 nel posto vecchio); l'acqua è in ACQUA_FLAVIA
       B.scatola(lb,.1,CB[3]-CB[2],cu,bA,cv,P.selce);                                              // il cortile basso: il pavimento
       [[CB[0]+.05,CB[2]+.05,CB[1]-.05,CB[2]+.05],[CB[0]+.05,CB[3]-.05,CB[1]-.05,CB[3]-.05],[CB[0]+.05,CB[2]+.3,CB[0]+.05,CB[3]-.3],[CB[1]-.05,CB[2]+.3,CB[1]-.05,CB[3]-.3]].forEach(function(q,j){ if(!RM.piccolo) B.colonne(q[0],q[1],q[2],q[3],j<2?5:4,.55,.045,bA+.1); });      // i pilastri a mezza colonna lungo i muri (numero: schema; la pianta ne ha circa dodici per lato: meno per il peso, collaudo del 7 dicembre)
       [[0,-.98,.98,.06],[0,.98,.98,.06],[-.98,0,.06,.92],[.98,0,.06,.92]].forEach(function(q){ B.scatola(q[2]*2,.12,q[3]*2,cu+q[0],bA+.1,cv+q[1],P.marmo); });      // la vasca della fontana, 19 m di lato
       [[0,-.92,-PI/2],[0,.92,PI/2],[-.92,0,0],[.92,0,PI]].forEach(function(q){ var g=new THREE.CylinderGeometry(.42,.42,.16,RM.piccolo?8:14,1,false,0,PI); g.rotateY(q[2]); g.translate(cu+q[0],bA+.18,cv+q[1]); B.geo(g,P.marmo); });      // le quattro pelte, mezzi dischi di marmo dentro la vasca
-      if(!RM.piccolo) [[-.1,-3.65,5.3,-3.65],[5.3,3.65,-.1,3.65],[-.4,3.35,-.4,-3.35],[5.6,-3.35,5.6,3.35]].forEach(function(q){ B.aperture(q[0],q[1],q[2],q[3],7,.1,.5,.3); });      // le porte sul peristilio alto, dietro il portico (numero e misura: schema)
-      [[.3,.6],[1.25,.5]].forEach(function(q){ B.aperture(-1.9,6.3,7.1,6.3,9,q[0],q[1],.45).aperture(7.1,-7.3,-1.9,-7.3,9,q[0],q[1],.45).aperture(-1.95,-7.25,-1.95,6.25,13,q[0],q[1],.4); });      // finestre e porte su due piani
-      var es=RM.ellisse(4.4,2.2,14,0,PI).map(function(p){ return [p[0]+2.6,p[1]+6.2]; }); B.striscia(es,-1.4,es,2.2,P.mattone,false).fornici(es,-1.1,.8,.5,1,false).fornici(es,.6,.8,.5,1,false);      // la facciata curva verso il Circo
+      if(!RM.piccolo) [[PI0+.1,PJ0,PI1-.1,PJ0],[PI0,PJ1-.1,PI0,PJ0+.1],[PI1,PJ0+.1,PI1,PJ1-.1]].forEach(function(q){ B.aperture(q[0],q[1],q[2],q[3],6,.1,.5,.3); });      // le porte sul peristilio alto, dietro il portico (numero e misura: schema)
       /* stadio: 160 x 50 m, il capo nord-est diritto, il sud-ovest curvo */
-      var xa=7.25, xb=12.25, xc=9.75, zn=-6.6, zs=6.9, sB=bA-.4;      // 6 dicembre 2026: l'arena nel piano basso (AUG_STADIO, più sopra); i muri di fuori scendono fino a sB, sotto il suolo che c'è attorno
+      var xa=5.42, xb=10.42, xc=7.92, zn=-6.6, zs=6.9, sB=bA-.4;      // Palatino sexies (7 dicembre 2026): 18 m più a nord-ovest, sulla pianta DAI riportata (centro 18,25; 55,29); prima xa 7,25, xb 12,25, xc 9,75. 6 dicembre 2026: l'arena nel piano basso (AUG_STADIO, più sopra); i muri di fuori scendono fino a sB, sotto il suolo che c'è attorno
       B.scatola(.3,1.6-sB,zs-zn,xa,sB,(zn+zs)/2,P.mattone).scatola(.3,1.6-sB,zs-zn,xb,sB,(zn+zs)/2,P.mattone).scatola(5.3,1.6-sB,.3,xc,sB,zn,P.mattone);      // i muri di fuori
       var cs=RM.ellisse(2.5,2.5,12,0,PI).map(function(p){ return [p[0]+xc,p[1]+zs]; }), cf=RM.ellisse(AUG_STADIO[5],AUG_STADIO[5],12,0,PI).map(function(p){ return [p[0]+xc,p[1]+zs]; });
       B.striscia(cs,sB,cs,1.6,P.mattone,false).striscia(cf.slice().reverse(),sB,cf.slice().reverse(),1.6,P.mattone,false).striscia(cs,1.6,cf,1.6,P.mattone,false);
@@ -2893,10 +2961,11 @@ var M=[
         B.scatola(.12,.06,zs-zn-.45,x+f*.1,.02,(zn+zs)/2+.22,P.travertino);                                              // la cornice fra i due ordini
         if(!STADIO_TARDO) B.scatola(.06,.06,zs-zn-.6,x+f*.13,bA+.1,(zn+zs)/2+.22,P.marmo); });                         // la gronda di marmo al piede delle arcate
       if(!STADIO_TARDO){ var nA=4, v0=zn+1.1, v1=zs-.75, la=(v1-v0-.3*(nA-1))/nA;      // quattro aiuole dentro il viale ad anello (39 m da arcata ad arcata, 5 m di viale), divise da tre vialetti di traverso
-        for(var ia=0;ia<nA;ia++){ var vm=v0+la/2+ia*(la+.3), um=xc, wa=2.9;
+        for(var ia=0;ia<nA;ia++){ var vm=v0+la/2+ia*(la+.3), wa=1.3;
+          [-1,1].forEach(function(sg){ var um=xc+sg*.76;      // Palatino sexies: due aiuole per campo, divise da un vialetto lungo l'asse (prima un'aiuola sola larga 29 m: dall'alto un rettangolo verde); il disegno resta uno schema
           var ltA=B.lt; B.lt=3; B.scatola(wa-.06,.095,la-.06,um,bA+.05,vm,PRATO_TIB); B.lt=ltA;                          // l'aiuola, un prato basso (Palatino quater B: erba d'estate con la grana del prato, non più il verde scuro pieno)
           B.scatola(wa,.14,.03,um,bA+.05,vm-la/2+.015,P.marmo).scatola(wa,.14,.03,um,bA+.05,vm+la/2-.015,P.marmo)
-           .scatola(.03,.14,la-.06,um-wa/2+.015,bA+.05,vm,P.marmo).scatola(.03,.14,la-.06,um+wa/2-.015,bA+.05,vm,P.marmo);      // il bordo di marmo bianco
+           .scatola(.03,.14,la-.06,um-wa/2+.015,bA+.05,vm,P.marmo).scatola(.03,.14,la-.06,um+wa/2-.015,bA+.05,vm,P.marmo); });      // il bordo di marmo bianco
           if(ia<nA-1){ var vs=vm+la/2+.15; B.scatola(.1,.12,.1,xc,bA+.05,vs,P.marmo).cilindro(.028,.17,xc,bA+.17,vs,P.marmo,.022,6); } } }      // le basi con le statue, in mezzo ai vialetti di traverso
       if(STADIO_TARDO){
         /* L'età di Teodorico e di Atalarico (Platner e Ashby, Domus Augustiana: bolli dei mattoni): «Another porticus was built across the hippodromus from the north end of the exedra,
@@ -2905,7 +2974,7 @@ var M=[
            tavola 23 di Deglane (riportata: centro a 16 m dall'asse dello stadio vero, qui sull'asse dello stadio del modello, che sta 14 m più a sud-est del vero); muri spessi 1 m e
            alti 1 m sopra le macerie (Lanciani); il portico di traverso a pilastri come la fila di Deglane. Dal 500 (scelta: Teodorico è a Roma nel 500); numero delle aperture,
            altezza del portico e del muro sono schema. La chiesa di San Cesario (inizio del IX secolo, Hülsen 1928) non è disegnata: nessuna fonte ne dà la forma (detto in scheda). */
-        var VO=4.8, oa=1.48, ob=2.83, NO=96, op=[], sl=[0], lt, kk;
+        var VO=5.0, oa=1.48, ob=2.83, NO=96, op=[], sl=[0], lt, kk;
         for(kk=0;kk<=NO;kk++){ var t=PI/2+2*PI*kk/NO; op.push([xc+oa*Math.cos(t),VO+ob*Math.sin(t)]); if(kk) sl.push(sl[kk-1]+Math.hypot(op[kk][0]-op[kk-1][0],op[kk][1]-op[kk-1][1])); }
         lt=sl[NO];
         for(kk=0;kk<NO;kk++){ var sm=(sl[kk]+sl[kk+1])/2, dS=Math.min(sm,lt-sm), sx=sm%(lt/20), dA=Math.min(sx,lt/20-sx);
@@ -2913,7 +2982,7 @@ var M=[
           var p0=op[kk], p1=op[kk+1], ddx=p1[0]-p0[0], ddz=p1[1]-p0[1], ls=Math.hypot(ddx,ddz);
           B.scatola(ls+.02,.13,.1,(p0[0]+p1[0])/2,yG-.03,(p0[1]+p1[1])/2,P.mattone,Math.atan2(-ddz,ddx)); }
         [-1,1].forEach(function(sg){ B.scatola(.07,.13,.07,xc+sg*.2,yG-.02,VO+ob-.02,P.marmo); });                     // i due piedistalli delle Vestali nella porta
-        for(kk=0;kk<9;kk++) B.scatola(.07,.33,.07,7.95+3.6*kk/8,yG-.02,-1.25,P.mattone);                                 // il portico di traverso, dal capo nord dell'esedra: pilastri
+        for(kk=0;kk<9;kk++) B.scatola(.07,.33,.07,xa+.7+3.6*kk/8,yG-.02,-1.25,P.mattone);                                 // il portico di traverso, dal capo nord dell'esedra: pilastri
         B.scatola(3.75,.06,.12,xc,yG+.31,-1.25,P.travertino).falde(3.85,.1,.5,xc,yG+.37,-1.25,P.coppi,0,P.intonaco);     // architrave e tetto
         B.scatola(3.9,.23,.08,xc,yG-.03,1.55,P.mattone); }                                                               // il muro di traverso, dal capo sud dell'esedra
       [[xa+.47,1],[xb-.47,-1]].forEach(function(q){ var x=q[0], f=q[1];                              // le arcate, dal piano basso al piano del colle, con la falda verso il muro di fuori
@@ -2926,8 +2995,8 @@ var M=[
       for(k=0;k<4;k++){ var t0=PI/2*k/4, t1=PI/2*(k+1)/4, r0=1.4*Math.cos(t0), r1=1.4*Math.cos(t1);
         B.striscia(ex.map(function(p){ return [xb+r0*p[0],.15+r0*p[1]]; }),2.4+.9*Math.sin(t0),ex.map(function(p){ return [xb+r1*p[0],.15+r1*p[1]]; }),2.4+.9*Math.sin(t1),P.intonaco,false); }
       /* la parte di Settimio Severo: piattaforma ad arcate a sud-est, alla quota del palazzo, e sopra le terme */
-      var sx0=13.8, sx1=21.2, sz0=-2, sz1=12, sz2=14.6, sy=-7.1, sm=-3.4;      // il corpo alto fino a sz1; davanti, verso il Circo, un ordine più basso (fino a sz2, quota sm): due gradoni
-      B.scatola(sx1-sx0,-sy,sz1-sz0,(sx0+sx1)/2,sy,(sz0+sz1)/2,P.mattone).scatola(sx1-sx0,sm-sy,sz2-sz1,(sx0+sx1)/2,sy,(sz1+sz2)/2,P.mattone);
+      var sx0=11.95, sx1=21.2, sz0=-2, sz1=12, sz2=14.6, sy=-7.1, sm=-3.4;      // il corpo alto fino a sz1; davanti, verso il Circo, un ordine più basso (fino a sz2, quota sm): due gradoni
+      B.scatola(sx1-13.8,-sy,sz1-sz0,(13.8+sx1)/2,sy,(sz0+sz1)/2,P.mattone).scatola(13.8-sx0,-sy-.05,sz1-sz0,(sx0+13.8)/2,sy,(sz0+sz1)/2,P.mattone).scatola(sx1-sx0,sm-sy,sz2-sz1,(sx0+sx1)/2,sy,(sz1+sz2)/2,P.mattone);      // Palatino sexies: il tratto aggiunto verso l'esedra dello stadio (da 13,8 a 11,95) ha la cima 50 cm sotto il piano del colle, che lo copre (prima: due facce alla stessa quota)
       for(var l=0;l<4;l++){ var yy=sy-sy*(l+.14)/4, hh=-sy/4*.6; B.aperture(sx1+.05,yy>sm?sz1:sz2,sx1+.05,sz0,yy>sm?14:17,yy,hh); }      // il fianco verso il Celio: le file di vani di prima
       /* giro «Palatino» (6 dicembre 2026; la rassegna: «verso il Circo una parete enorme di archi tutti uguali su sei ordini»). Le fotografie delle arcate di Severo dal Circo
          Massimo (Commons: Golik, Lil Herodotus, asw909) mostrano archi alti in basso, archi più piccoli sopra, piloni che sporgono. Qui, davanti ai due gradoni verso il Circo,
@@ -4808,6 +4877,9 @@ var M=[
     B.dentro(0,Ty+.09,0,0,function(B){ B.tempio(2.83,3.78,1.45,1.7,-.15,-Math.PI/2,{fronte:8,lati:PICC?7:10,podio:.35}); });
     B.scatola(1.18,.055,3.2,-.94,Ty,3.95,P.travertino);      // dentro l'erba, fino al pavimento del portico sud (due fondi alla stessa quota si contano solo se non uno dentro l'altro); 3,5 cm sopra l'erba
     B.lt=3; [3.285,3.935,4.585].forEach(function(z){ var y=Ty+.055; B.quad([-3.4,y,z+.225],[-1.6,y,z+.225],[-1.6,y,z-.225],[-3.4,y,z-.225],PRATO_LASCIATO); }); B.lt=lt;      // solo il piano delle aiuole, 3,5 cm sopra l'erba (una scatola dava due fondi alla stessa quota)
+    /* Palatino sexies (7 dicembre 2026): nelle aiuole file di arbusti, come nella ricostruzione del giardino del tempio di Gassend e Veltri (fig. 4, guardata): file alterne di
+       arbusti a cono e di cespugli tondi, alti poco più di un metro. Specie, numero e passo: schema. Solo fino al 390 (dopo la terrazza è spogliata: VIGNA_ARBUSTI), solo sul PC. */
+    if(VIGNA_ARBUSTI&&!PICC) [3.285,3.935,4.585].forEach(function(z){ var y=Ty+.055; for(var xa=-3.33;xa<-1.62;xa+=.12){ B.cilindro(.022,.13,xa,y,z-.13,P.chioma,0,6).cilindro(.03,.055,xa+.06,y,z,P.chioma,.018,6).cilindro(.022,.13,xa,y,z+.13,P.chioma,0,6); } });
  }}
 ];
 /* L'aula del concilio di Leone III (giro «Basiliche ter», 7 dicembre 2026) NON è nel modello: la «Aula Concilii» della ICHNOGRAPHIA di Rasponi (1656, n432), riportata sulla scena
@@ -4928,10 +5000,11 @@ function pianta(k,H,x,z,sp,s){ if(Math.hypot(x-H[0],z-H[1])>H[2]-.7 || !liberoH(
 var TIB_Y=7.88;      // 3 cm sopra il piano: js/citta.js posa l'albero 5 cm più giù, e i cipressi inclinati non devono restare sospesi (collaudo, appoggio.istanze)
 (function(){ var CX=4.0975, CZ=26.3425, R=-.7685, c=Math.cos(R), s=Math.sin(R), rnd=RM.casuale(7511);
   function w(x,z){ return [CX+x*c+z*s, CZ-x*s+z*c]; }
-  [[-4.14,-1.3,-4.44,-2.3],[1.9,4.74,-4.44,-2.3],[-4.14,-1.3,2.3,4.44],[1.9,4.74,2.3,4.44]].forEach(function(g){
-    [[g[0]+.38,g[2]+.38],[g[1]-.38,g[2]+.38],[g[0]+.38,g[3]-.38],[g[1]-.38,g[3]-.38]].forEach(function(q){ var p=w(q[0],q[1]); PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:0,s:.75+.2*rnd(),y:TIB_Y,cresce:750}); });
-    var m=w((g[0]+g[1])/2,(g[2]+g[3])/2); PIANTE_HORTI.push({k:7,x:m[0],z:m[1],sp:rnd()<.5?1:3,s:.8+.2*rnd(),y:TIB_Y,cresce:750}); });
-  [[-4.4,0],[5.1,1.5],[-.2,-5.6],[.9,5.6],[-2.6,3.3],[3.1,-3.0],[-4.5,-5.2],[4.8,-5.0]].forEach(function(q,i){ var p=w(q[0],q[1]); PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:i%2?6:5,s:.75+.4*rnd(),y:TIB_Y,dal:770+60*rnd()}); });      // i selvatici dopo l'abbandono, sul terrapieno
+  [[-4.14,-1.68,-4.44,-2.3],[1.9,4.74,-4.44,-2.3],[-4.14,-1.68,2.3,4.44],[1.9,4.74,2.3,4.44]].forEach(function(g){      // Palatino sexies: misure s più piccole, perché gli alberi non superino le ali della corte (10 m più il tetto): cipressi circa 11-13 m, pini 11-14
+    [[g[0]+.38,g[2]+.38],[g[1]-.38,g[2]+.38],[g[0]+.38,g[3]-.38],[g[1]-.38,g[3]-.38]].forEach(function(q){ var p=w(q[0],q[1]); PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:0,s:.44+.08*rnd(),y:TIB_Y,cresce:750}); });
+    var m=w((g[0]+g[1])/2,(g[2]+g[3])/2); PIANTE_HORTI.push({k:7,x:m[0],z:m[1],sp:rnd()<.5?1:3,s:.46+.1*rnd(),y:TIB_Y,cresce:750}); });
+  [[-4.4,0],[5.1,1.5],[-.2,-5.6],[.9,5.6],[-2.6,3.3],[3.1,-3.0],[-4.5,-5.2],[4.8,-5.0]].forEach(function(q,i){ var p=w(q[0],q[1]); PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:i%2?6:5,s:.5+.25*rnd(),y:TIB_Y,dal:770+60*rnd()}); });      // i selvatici dopo l'abbandono, sul terrapieno
+  [[-3.2,-.9],[-2.2,1.2],[2.6,.8],[3.8,-1.4],[-3.6,5.2],[2.4,5.4],[-3.0,-5.8],[2.9,-5.9],[-.9,3.6],[.7,-3.4],[-4.7,2.6],[5.3,-3.2]].forEach(function(q,i){ var p=w(q[0],q[1]); PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:[5,6,1,3][i%4],s:.4+.25*rnd(),y:TIB_Y,dal:765+50*rnd()}); });      // Palatino sexies: altri dodici selvatici, perché nell'800 il giardino lasciato da cinquant'anni non resti un prato pulito (numero e posti: schema, come negli horti lasciati)
 })();
 /* un filare lungo una fila di punti: lato 0, una fila sola sulla linea; altrimenti due file, a destra e a sinistra */
 function filare(k,H,pts,passo,lato,sp,s){ for(var i=0;i<pts.length-1;i++){ var a=pts[i], b=pts[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/passo)), nx=-(b[1]-a[1])/L, nz=(b[0]-a[0])/L;
@@ -5338,7 +5411,7 @@ M.forEach(function(o){
 (function(){ var o=perId.domusflavia; if(!o||!o.g) return; var B=new RM.Costruttore();
   B.dentro(0,1.1,0,0,function(B){ B.scatola(2.7,.03,3.4,-.31,.14,1.21,P.acqua); [-2.74,1.99].forEach(function(x){ var g=new THREE.CylinderGeometry(1,1,.02,20); g.scale(.39,1,.81); g.translate(x,.17,6.36); B.geo(g,P.acqua); });
     var au=7.302, av=3.872;      // Palatino quater B: le due vasche della Domus Augustana nella stessa maglia (stesso verso del gruppo; dal disegno interno dell'Augustana: u+7,302, v+3,872)
-    B.scatola(2.44,.02,2.44,2.6+au,.15,av,P.acqua); var CB=AUG_CORTE; B.scatola(1.84,.02,1.84,(CB[0]+CB[1])/2+au,.15-AUG_BASSO,(CB[2]+CB[3])/2+av,P.acqua); });      // 5 dicembre 2026: sulla pianta nuova della Flavia; giro 2 ter: i ninfei ovali
+    B.scatola(2.48,.02,2.88,.53+au,.15,-2.6+av,P.acqua); var CB=AUG_CORTE; B.scatola(1.84,.02,1.84,(CB[0]+CB[1])/2+au,.15-AUG_BASSO,(CB[2]+CB[3])/2+av,P.acqua); });      // 5 dicembre 2026: sulla pianta nuova della Flavia; giro 2 ter: i ninfei ovali; Palatino sexies: la vasca del peristilio alto al suo posto nuovo (26 x 30 m)
   var m=B.maglia(o.mat); m.customDepthMaterial=o.mat.userData.ombra; m.castShadow=false; m.receiveShadow=o.g.receiveShadow; o.g.add(m); o.vasca=m; })();
 /* I fianchi costruiti del Palatino (6 dicembre 2026, giro «Palatino»; l'utente: «mi guardi bene anche il palazzo imperiale sul Palatino e come è andato in rovina?»). Fino a oggi sotto
    le sostruzioni del gruppo 'palatino' i pendii del colle erano sabbia nuda alta fino a 60 m, verso il Circo, verso il Velabro e verso il Celio. Platner e Ashby, Domus Augustiana
@@ -5545,6 +5618,12 @@ M.forEach(function(o){
   var g=B.geometria(), gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=pianoCome(perId.palatino);
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();      // o.alza: lo stesso spostamento dei fondi della geometria di sempre
   RM.moduli.push(function(anno){ var q=anno<400?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* La Vigna Barberini fino al 390 (Palatino sexies): la stessa geometria con le file di arbusti nelle aiuole (VIGNA_ARBUSTI); dal 390, spogliata, quella di sempre, su cui cresce il verde */
+(function(){ var o=perId.vignabarberini; if(!o||!o.g||RM.piccolo) return;
+  VIGNA_ARBUSTI=true; var B=new RM.Costruttore(); o.fa(B); VIGNA_ARBUSTI=false;
+  var g=B.geometria(), gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=pianoCome(perId.palatino);
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015 || (par&&par(X,Z,y)); },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno<390?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Domus Flavia e Domus Augustana dal 790: le sale grandi scoperte (SALE_GIU e sala(), più sopra). Stessa maglia, la geometria cambia nel 790; il verde dei ruderi cresce su questa */
 ['domusflavia','domusaugustana'].forEach(function(id){ var o=perId[id]; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry), par=pianoCome(perId.palatino), tardo=id==='domusaugustana';
