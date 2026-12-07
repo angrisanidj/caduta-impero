@@ -171,11 +171,12 @@ C.prototype.tempio=function(w,d,h,x,z,ry,opz){
     B.scatola(w+.5,hp,d+.5,0,0,0,P.travertino);                                                               // podio
     if(!opz.senzaScala){ B.gradinata(w*.37,hp,d/2+.25,d/2+.97,P.travertino,null,opz.piede);      // opz.piede (giro A): la quota del suolo davanti alla scala, se la base del tempio sta sotto terra                                      // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
       B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+.25+.37,P.travertino); }   // guance della scala
-    B.scatola(w*.74,h,d*.66,0,hp,-d*.13,P.marmo);                                                              // cella
+    B.scatola(w*.74,h-.004,d*.66,0,hp,-d*.13,P.marmo);                                                         // cella (giro 4c bis: 4 cm più bassa della trabeazione, perché il suo piano non stia alla quota del fondo delle travi che la toccano)
     B.vano(0,hp,-d*.13+d*.33+.02,1,0,Math.min(w*.2,.9),h*.72,true);                                            // la porta
     B.colonne(-w/2+r,d/2-r,w/2-r,d/2-r,nf,h,r,hp); if(nf>4) B.colonne(-w/2+r,d/2-r*5,w/2-r,d/2-r*5,nf,h,r,hp);
     if(nl){ B.colonne(-w/2+r,d/2-r,-w/2+r,-d/2+r,nl,h,r,hp); B.colonne(w/2-r,d/2-r,w/2-r,-d/2+r,nl,h,r,hp); B.colonne(-w/2+r,-d/2+r,w/2-r,-d/2+r,nf,h,r,hp); }
-    B.scatola(w,.22,d,0,hp+h,0,P.marmo); B.falde(d+.2,w*.21,w+.2,0,hp+h+.22,0,tetto,Math.PI/2,P.marmo);       // trabeazione e tetto
+    B.scatola(w*.13,.216,d,-w*.435,hp+h,0,P.marmo).scatola(w*.13,.216,d,w*.435,hp+h,0,P.marmo).scatola(w*.74,.22,d*.3,0,hp+h,d*.35,P.marmo).scatola(w*.74,.22,d*.04,0,hp+h,-d*.48,P.marmo);      // la trabeazione: quattro travi attorno alla cella e il soffitto del pronao, non più una lastra piena (giro 4c bis: quando il tetto lasciato cade, si vede la cella scoperta e non un coperchio); le due laterali 4 cm più basse, perché dove si toccano non ci siano due facce alla stessa quota (sotto il tetto non si vede)
+    B.falde(d+.2,w*.21,w+.2,0,hp+h+.22,0,tetto,Math.PI/2,P.marmo);       // trabeazione e tetto
   });
 };
 /* striscia fra due profili (liste di punti [x,z]) a due quote: pareti curve, gradinate, corone */
@@ -493,20 +494,22 @@ var VERDE_V=(function(){ var c=[0x3a4f2a,0x4c5a30,0x75744a].map(function(h){ var
    (dal punto dell'istanza). Da lontano, quando un ciuffo scende sotto i tre o quattro pixel, tutto sfuma nella tinta media: niente brulichio. Le fotografie guardate (pini,
    cipressi, lecci di Roma, in coda a src/testi/vita-roma-fonti.md, «Giro 4c») danno chiome a masse, mai lisce; misure e tinte sono una resa. Nessuna geometria in più. */
 var FOGLIE_VD='varying float vAlb;';
-var FOGLIE_V=['#ifdef USE_INSTANCING','vAlb=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);','#else','vAlb=0.5;','#endif'].join(String.fromCharCode(10));
+var FOGLIE_V=['#ifdef USE_INSTANCING','vAlb=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);','vec4 fgW=instanceMatrix*vec4(transformed,1.0);','#else','vAlb=0.5;','vec4 fgW=vec4(transformed,1.0);','#endif',
+  '{ float fgTr=tipo-floor(tipo/10.0+0.0001)*10.0; if(fgTr>4.15 && fgTr<4.35) transformed+=objectNormal*0.15*smoothstep(4.0,22.0,-(modelViewMatrix*fgW).z); }'].join(String.fromCharCode(10));      // giro 4c bis: le masse degli alberi (segno 4,25, js/citta.js) da 40 a 220 m si gonfiano fino a circa un metro e mezzo di sagoma e si fondono: da vicino il cielo fra l'una e l'altra, da lontano una chioma sola, che non brulica (prova a mezzo grado)
 var FOGLIE_FD=['varying float vAlb;','float fgH(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
   'float fgN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(fgH(i),fgH(i+vec3(1.0,0.0,0.0)),f.x),mix(fgH(i+vec3(0.0,1.0,0.0)),fgH(i+vec3(1.0,1.0,0.0)),f.x),f.y),mix(mix(fgH(i+vec3(0.0,0.0,1.0)),fgH(i+vec3(1.0,0.0,1.0)),f.x),mix(fgH(i+vec3(0.0,1.0,1.0)),fgH(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z); }'].join(String.fromCharCode(10));
 var FOGLIE_C=['float fgK=step(3.5,vTipo)*step(vTipo,4.5);',      // il segno delle foglie
   'vec3 fgP=vMondo*3.6+vec3(vAlb*31.0,0.0,vAlb*17.0);',      // masse di circa tre metri, sfasate da un albero all'altro
   'float fgD=1.0-smoothstep(0.07,0.24,length(fwidth(fgP)));',      // quanto una massa è grande sullo schermo: sotto i quattro-dieci pixel si spegne (prova a mezzo grado: con la soglia a due-quattro pixel, da 230 m le masse aggiungevano fino a 3 punti di pixel cambiati)
   'float fgD2=1.0-smoothstep(0.07,0.24,2.6*length(fwidth(fgP)));',      // i ciuffi piccoli (un metro), che si spengono prima
+  'float fgD3=1.0-smoothstep(0.07,0.24,10.0*length(fwidth(fgP)));',      // giro 4c bis: «da vicino», entro una ventina di metri (a 1280 punti); a 50 m è già spento, perché la prova a mezzo grado non cresca
   'float fgN0=fgN(fgP); float fgF=fgN(fgP*2.6+9.1); float fgN1=mix(fgN0,0.7*fgN0+0.3*fgF,fgD2); float fgHx=dFdx(fgN1)*fgD; float fgHy=dFdy(fgN1)*fgD; vec3 fgSx=dFdx(-vViewPosition); vec3 fgSy=dFdy(-vViewPosition);',      // fuori dal ramo: le derivate vogliono un flusso uguale per tutti i pixel
   'if(fgK>0.5){ float fgE=1.0-abs(dot(normalize(vNormal),normalize(vViewPosition)));',      // l'orlo della chioma vista: lì i ciuffi si staccano dal cielo (un contorno a frangia, non il poligono)
-  '  if(smoothstep(0.3,0.85,fgE)*fgD2>0.25+0.75*(0.55*fgF+0.45*fgN0)) discard;',      // i ciuffi di un metro sull'orlo; da lontano (ciuffo sotto i quattro pixel) niente buchi, che brulicherebbero
+  '  if(smoothstep(0.3,0.85,fgE)*mix(fgD2,fgD3,0.6)>0.25+0.75*(0.55*fgF+0.45*fgN0)) discard;',      // i ciuffi di un metro sull'orlo; da lontano (ciuffo sotto i quattro pixel) niente buchi, che brulicherebbero; giro 4c bis: le masse separate hanno più orli, e i buchi a mezza distanza sono più deboli (sei decimi seguono fgD3)
   '  diffuseColor.rgb*=mix(vec3(0.9,0.96,0.86),vec3(1.08,1.03,1.12),vAlb);',      // la tinta di ogni albero
-  '  float fgB=mix(0.5,fgN1,fgD); diffuseColor.rgb*=0.74+0.52*fgB;',      // ciuffi più chiari e più scuri
-  '  diffuseColor.rgb*=1.0-0.42*fgD*(1.0-smoothstep(0.1,0.34,fgN1)); }'].join(String.fromCharCode(10));      // i vuoti fra i ciuffi
-var FOGLIE_N='if(fgK>0.5){ vec3 fgR1=cross(fgSy,normal); vec3 fgR2=cross(normal,fgSx); float fgDt=dot(fgSx,fgR1)*faceDirection; vec3 fgG=sign(fgDt)*(0.12*fgHx*fgR1+0.12*fgHy*fgR2); normal=normalize(abs(fgDt)*normal-fgG); }';      // la normale piegata dai ciuffi (alto un decimo di unità per il valore del rumore)
+  '  float fgB=mix(0.5,fgN1,fgD); diffuseColor.rgb*=0.74-0.14*fgD3+(0.52+0.28*fgD3)*fgB;',      // ciuffi più chiari e più scuri; giro 4c bis: entro una ventina di metri più forti (le masse da vicino sembravano sassi lisci)
+  '  diffuseColor.rgb*=1.0-(0.42*fgD+0.2*fgD3)*(1.0-smoothstep(0.1,0.34+0.08*fgD3,fgN1)); }'].join(String.fromCharCode(10));      // i vuoti fra i ciuffi; giro 4c bis: da vicino (entro una ventina di metri: fgD3) più profondi e più larghi, perché la massa non si legga come una superficie liscia
+var FOGLIE_N='if(fgK>0.5){ vec3 fgR1=cross(fgSy,normal); vec3 fgR2=cross(normal,fgSx); float fgDt=dot(fgSx,fgR1)*faceDirection; vec3 fgG=sign(fgDt)*(0.12+0.1*fgD3)*(fgHx*fgR1+fgHy*fgR2); normal=normalize(abs(fgDt)*normal-fgG); }';      // la normale piegata dai ciuffi (alto un decimo di unità per il valore del rumore; giro 4c bis: da vicino fino a 0,22)
 function soloLod(mat){
   var A=String.fromCharCode(10);
   mat.onBeforeCompile=function(sh){
@@ -567,6 +570,13 @@ function orditura(colore){
    pareti, col loro paramento; il fondo, che prima prendeva l'erba come una terrazza, si dipinge del colore del nucleo dei muri caduti (calcestruzzo con scaglie di tufo
    e di mattone): il pavimento coperto di macerie, e nei muri sottili la rottura. Provata e tolta lo stesso giorno: la rottura illuminata come un piano rivolto in alto
    (le sale senza volta diventavano lastre scure). Restano fuori il fronte sud del Colosseo (uSud) e i cantieri (uCant), che non cambiano. */
+/* Giro 4c bis (7 dicembre 2026, riserva 762): il campo dei coppi caduti era fatto di due ottave larghe (9 e 2,3 m) e sul tetto di Venere e Roma, nell'800, faceva chiazze
+   grandi a orlo liscio, una «tuta mimetica» che si leggeva da 250 m (riserva 762). Provati e tolti, e il campo è rimasto com'era (qui raccolto in una funzione sola):
+   tre ottave forti (sui tetti appena lasciati, Portuno e Castori nel 500, i buchi raddoppiavano); una terza ottava debole di 0,67 m che muoveva l'orlo a scala di tegola
+   (una lettura del rumore in più: sul banco da telefono circa un millesimo in più nell'800, in tre coppie su quattro); due ottave più strette, di 5,3 e 1,9 m (buchi più piccoli,
+   ma sui Castori del 500 i pixel che cambiano col mezzo grado salivano da 6,4 a 10,2 per cento: più orli, più movimento). Riserva 780. */
+function campoCoppi(colore){
+  return '(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5))'; }
 function taglio(colore){ return [
   'float rmLegno=0.0; vec3 rmLegnoC=vec3(0.0); float rmOrlo=0.0; float rmRotto=0.0;',
   /* cantiere (uCant da 0 a 1): la muratura c'è solo fino a una certa quota, diversa da un tratto all'altro (celle di venti metri in pianta); tetti e parti alte arrivano per ultimi */
@@ -575,8 +585,8 @@ function taglio(colore){ return [
   '  float rq=clamp(vLoc.y/uAlt,0.0,1.0);',
   '  float zC=0.0; if(uRovina+uCrPeso.z>0.0){ zC=rmCrollo(vLoc.xz)*(vTipo<0.5?uCrPeso.w:1.0); if(rq>1.0-zC) discard; }',      // il taglio dei crolli: campo continuo, non più a celle
   colore?'  if(!gl_FrontFacing && vTipo<0.5 && zC>0.01 && uSud<0.001 && uCant>0.999) rmRotto=1.0;':'',      // la superficie di rottura: l'interno del solido che il taglio ha aperto
-  '  if(vTipo<0.5 && uTetto>0.0 && uCoppi>0.0 && rq>0.6 && normalize(vNor).y>0.9){ float dK=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5)); if(dK>0.36) discard; }',      // giro 4c: dove il tetto lasciato è caduto con tutte le travi (stesso campo dei coppi, qui sotto) cade anche il piano in cima al corpo dei muri, e dall\'alto si vede l\'aula scoperta, non un terrazzo
-  '  if(vTipo>0.5 && uCoppi>0.0){ float dC=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-(0.5+1.35*(0.6*rmN(vec3(vLoc.xz*1.1,2.0))+0.4*rmN(vec3(vLoc.xz*4.3,2.5))-0.5));',   // coppi caduti: chiazze irregolari (prima a quadretti di due metri, da tuta mimetica digitale); sui tetti abbandonati (uVerde) ne mancano di più
+  '  if(vTipo<0.5 && uTetto>0.0 && uCoppi>0.0 && rq>0.6 && normalize(vNor).y>0.9){ float dK=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-'+campoCoppi(colore)+'; if(dK>0.36) discard; }',      // giro 4c: dove il tetto lasciato è caduto con tutte le travi (stesso campo dei coppi, qui sotto) cade anche il piano in cima al corpo dei muri, e dall\'alto si vede l\'aula scoperta, non un terrazzo
+  '  if(vTipo>0.5 && uCoppi>0.0){ float dC=(uRovina*2.0+uCrepe*uCrepe*0.2+uVerde*0.14+uTetto)*uCoppi-'+campoCoppi(colore)+';',   // coppi caduti: chiazze irregolari (prima a quadretti di due metri, da tuta mimetica digitale); sui tetti abbandonati (uVerde) ne mancano di più
   '    rmOrlo=1.0-smoothstep(0.0,0.03,-dC);',      // i coppi sull'orlo della chiazza, smossi e sporchi
   '    if(dC>0.0){',
   orditura(colore),
@@ -816,7 +826,7 @@ function innesta(sh,u,colore){
   sh.uniforms.uRovina=u.uRovina; sh.uniforms.uTetto=u.uTetto||TETTO0; sh.uniforms.uCant=u.uCant; sh.uniforms.uSpoglio=u.uSpoglio; sh.uniforms.uPiombo=u.uPiombo; sh.uniforms.uAlt=u.uAlt; sh.uniforms.uCrepe=u.uCrepe; sh.uniforms.uSud=u.uSud; sh.uniforms.uSudDir=u.uSudDir; sh.uniforms.uSudR=u.uSudR;
   sh.uniforms.uVerde=u.uVerde; sh.uniforms.uIntonaco=u.uIntonaco; sh.uniforms.uDegQ=RM.degradoQ; sh.uniforms.uCoppi=u.uCoppi; sh.uniforms.uPulito=u.uPulito; sh.uniforms.uCrZona=u.uCrZona; sh.uniforms.uCrPeso=u.uCrPeso;
   lodUniformi(sh); lodVertice(sh);
-  var SCEGLI=LOD_SCEGLI.replace('dpxL<uSogliaCol','dpxL<uSogliaCol*(1.0-step(0.02,uRovina))');      // in rovina niente fascia: il portico è senza tetto e senza muri, e fra i monconi si vede il prato, non l'ombra
+  var SCEGLI=LOD_SCEGLI.replace('dpxL<uSogliaCol','dpxL<uSogliaCol*(1.0-step(0.02,uRovina+uSpoglio*0.15))');      // in rovina niente fascia: il portico è senza tetto e senza muri, e fra i monconi si vede il prato, non l'ombra; giro 4c bis: anche dove le colonne mancano perché spogliate (MANCA qui sotto: prima la fascia, da lontano, le rimetteva tutte in piedi, foro di Traiano nell'800)
   SCEGLI+=NL+MANCA;      // le colonne che mancano, e i rocchi a terra
   sh.uniforms.uPatina=u.uPatina; sh.uniforms.uPatTetto=u.uPatTetto||PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ;      // la patina del tempo (si veda PATINA): RM.patinaMon in js/monumenti.js
   if(colore){ sh.uniforms.uFotoP=u.uFotoP||FOTO_P0; if(FOTO_MODO){ sh.uniforms.tFoto=RM.fotoArchi.tex; sh.uniforms.uFotoG=RM.fotoArchi.g; sh.uniforms.uFotoBox=u.uFotoBox; sh.uniforms.uFotoS=u.uFotoS; sh.uniforms.uFotoN=u.uFotoN; } }      // archi da vicino: si veda FOTO

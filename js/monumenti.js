@@ -2931,7 +2931,16 @@ var M=[
  }},
  {id:'augusto', nome:'Mausoleo di Augusto', x:-74,z:-151, ry:0, zone:[[0,0,7]], fa:function(B){                             // mausoleo di Augusto; nome, scheda e storia dal 26 novembre 2026 (Platner e Ashby, Mausoleum Augusti: tamburo di 87 m, ingresso a sud, obelischi davanti, statua di bronzo in cima)
     B.cilindro(4.4,1.2,0,0,0,P.travertino,null,40).cilindro(4,.3,0,1.2,0,P.prato,3.2,24).cilindro(2.6,1.1,0,1.4,0,P.travertino,null,30).cilindro(1,1.5,0,2.5,0,P.marmo,null,16).scatola(.3,.6,.3,0,4,0,P.bronzo);
-    for(var k=0;k<18;k++) B.cono(.22,1.2,3.6*Math.cos(k*.349),1.45,3.6*Math.sin(k*.349),P.chioma,6);
+    /* Giro 4c bis (7 dicembre 2026): Platner e Ashby, «Mausoleum Augusti»: «there were probably other tiers above, planted with evergreen trees» (Strabone). I cipressi
+       non sono più coni lisci: un fuso di sei lati, largo a un terzo dell'altezza, che si stringe verso terra e si assottiglia piano verso la punta, un po' storto (la sagoma
+       del cipresso di js/citta.js, alberoGeo), con 12 triangoli come i coni di prima (6 di fianco e 6 del fondo); altezza, larghezza e pendenza cambiano col posto.
+       Quali alberi, quanti e dove: schema. */
+    for(var k=0;k<18;k++){ var aC=k*.349+.06*Math.sin(k*2.3), rC=3.6+.1*Math.sin(k*1.7), hC=1.05+.3*(.5+.5*Math.sin(k*3.1)), wC=.17+.05*(.5+.5*Math.sin(k*4.3)), dxC=.06*Math.sin(k*5.9), dzC=.06*Math.cos(k*3.7);
+      var gC=new THREE.BufferGeometry(), pC=[0,0,0], iC=[], j; for(j=0;j<6;j++){ var aa=j/6*6.283+k; pC.push(Math.cos(aa)*wC*(.9+.2*Math.sin(j*7+k))+dxC*.3,hC*.3,Math.sin(aa)*wC*(.9+.2*Math.sin(j*7+k))+dzC*.3); } pC.push(dxC,hC,dzC);
+      for(j=0;j<6;j++){ var j1=(j+1)%6; iC.push(0,1+j,1+j1); iC.push(7,1+j1,1+j); }
+      for(j=0;j<iC.length;j+=3){ var A3=iC[j]*3, B3=iC[j+1]*3, C3=iC[j+2]*3, ux=pC[B3]-pC[A3], uy=pC[B3+1]-pC[A3+1], uz=pC[B3+2]-pC[A3+2], vx=pC[C3]-pC[A3], vy=pC[C3+1]-pC[A3+1], vz=pC[C3+2]-pC[A3+2], mx=(pC[A3]+pC[B3]+pC[C3])/3-dxC*.3, my=(pC[A3+1]+pC[B3+1]+pC[C3+1])/3-hC*.3, mz=(pC[A3+2]+pC[B3+2]+pC[C3+2])/3-dzC*.3;
+        if((uy*vz-uz*vy)*mx+(uz*vx-ux*vz)*my+(ux*vy-uy*vx)*mz<0){ var tq=iC[j+1]; iC[j+1]=iC[j+2]; iC[j+2]=tq; } }      // ogni faccia rivolta in fuori
+      gC.setAttribute('position',new THREE.Float32BufferAttribute(pC,3)); gC.setIndex(iC); gC.computeVertexNormals(); gC.translate(rC*Math.cos(aC),1.38,rC*Math.sin(aC)); B.geo(gC,P.chioma); }
     B.vano(0,0,4.42,1,0,.5,.85);                                                                                 // l'ingresso, a sud
     // i due obelischi ai lati dell'ingresso sono voci a sé dal 27 novembre 2026 (obeliscomausoleo1, obeliscomausoleo2)
  }},
@@ -3933,9 +3942,26 @@ var M=[
  /* Tempio di Minerva Medica: aula decagona di mattoni, larga circa 24 m e alta 33, con nove nicchie oltre all'ingresso e dieci finestre ad arco sopra; la cupola cade in parte nel 1828
     (Platner e Ashby, Nymphaeum); «presumibilmente» dell'inizio del IV secolo (it.wikipedia): il 320 è una scelta. Le sale aggiunte attorno non ci sono. OpenStreetMap, relazione 13471829. */
  {id:'minervamedica', nome:'Tempio di Minerva Medica', x:220.27,z:-16.27, ry:.873, zone:[[0,0,2.2]], fa:function(B){
-    B.cilindro(1.2,2.35,0,0,0,P.mattone,1.2,10).cupola(1.17,0,2.35,0,P.mattone,.8);
-    for(var k=0;k<10;k++){ var t=(k+.5)*PI/5, s=Math.sin(t), c=Math.cos(t), ap=1.2*Math.cos(PI/10)+.01;
-      B.vano(s*ap,1.45,c*ap,c,-s,.38,.6); if(k===0) B.vano(s*ap,0,c*ap,c,-s,.4,.9); }
+    /* Giro 4c bis (7 dicembre 2026), sulle fonti: Platner e Ashby, «Nymphaeum» (2): «a decagonal hall of opus latericium, which was covered with a domed roof until part
+       of it fell in 1828»; «In the interior of the hall are nine niches, besides the entrance; and above these are ten corresponding round-arched windows»; «The diameter
+       of the hall is about 24 metres, and the height was 33»; «The outside walls were covered with marble»; «surrounded on three sides with other chambers added at a
+       later date». Guardati su Commons: Piranesi, «Avanzo del Tempio di Minerva Medica» (prima del 1828: finestroni del tamburo fra pilastri d'angolo, nicchie che
+       sporgono in basso) e fotografie di oggi (Lalupa; Gustavo La Pizza): il tamburo ha un finestrone ad arco per lato fra due pilastri d'angolo, le nicchie del registro
+       basso escono dal muro come absidi con un'apertura ad arco, la cupola parte da due anelli a gradini. Nel modello: muri rivestiti di marmo (la fonte), cupola di
+       mattone (che cosa la coprisse nessuna fonte letta lo dice: scelta); il lato dell'ingresso, la misura delle absidi, dei pilastri e delle finestre e i due anelli
+       sono presi dalle immagini, a occhio; le sale aggiunte sui tre lati non sono disegnate (la fonte non dà forma né data). Tabella in src/testi/topografia-fonti.md. */
+    var MU=P.marmo, MT=P.mattone, R=1.22, ap=R*Math.cos(PI/10), k, t, s, c;
+    B.cilindro(R+.05,1.12,0,0,0,MU,null,10).cilindro(R,1.3,0,1.12,0,MU,null,10);                       // il registro basso, appena più largo, e il tamburo delle finestre
+    B.cilindro(R+.07,.06,0,1.1,0,MU,R+.05,10);                                                         // la cornice fra i due
+    for(k=0;k<10;k++){ t=k*PI/5; B.scatola(.17,2.44,.17,(R+.02)*Math.sin(t),0,(R+.02)*Math.cos(t),MU,t); }      // i pilastri d'angolo fino all'imposta della cupola
+    for(k=0;k<10;k++){ t=(k+.5)*PI/5; s=Math.sin(t); c=Math.cos(t);
+      B.vano(s*(ap+.012),1.3,c*(ap+.012),c,-s,.46,.8);                                                // il finestrone ad arco del tamburo, uno per lato
+      if(k===0){ B.vano(s*(ap+.06),0,c*(ap+.06),c,-s,.44,.92); continue; }                             // l'ingresso (lato scelto)
+      var ga=new THREE.CylinderGeometry(.32,.32,.86,7,1,false,t-PI/2,PI); ga.translate(s*ap,.43,c*ap); B.geo(ga,MU);      // la nicchia che esce dal muro: mezzo cilindro…
+      var gc=new THREE.SphereGeometry(.32,7,3,t,PI,0,PI/2); gc.scale(1,.8,1); gc.translate(s*ap,.86,c*ap); B.geo(gc,MT);      // …e il suo catino (nella sfera di three l'angolo parte da -x: il mezzo verso fuori comincia a t)
+      B.vano(s*(ap+.325),.26,c*(ap+.325),c,-s,.2,.44); }                                               // l'apertura ad arco della nicchia
+    B.cilindro(R+.03,.09,0,2.42,0,MT,R-.03,10).cilindro(R-.07,.08,0,2.51,0,MT,R-.11,20);              // i due anelli a gradini
+    B.cupola(R-.1,0,2.59,0,MT,.62);                                                                    // la cupola: in cima a 32 m
  }},
  /* Sessoriano. Anfiteatro Castrense: ellisse di 88,5 x 78 m (Platner e Ashby, Amphitheatrum Castrense), murato nella cinta Aureliana; centro da OpenStreetMap (nodo 1791417716), asse lungo
     est-ovest come il tratto di mura che lo chiude a sud; altezza e arena indicative. Circo Variano: i carceres stanno dentro le mura (OpenStreetMap, way 261041472, che dà l'orientamento) e la pista

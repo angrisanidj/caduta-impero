@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-07T01:30:38.850Z",
- "commit": "2e6ab91",
- "costruzione_ms": 27522,
+ "quando": "2026-12-07T04:48:13.217Z",
+ "commit": "58e12ae",
+ "costruzione_ms": 27810,
  "anni": {
   "235": {
    "anno": 235,
@@ -3778,13 +3778,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -3811,6 +3804,13 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -3920,13 +3920,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -3953,6 +3946,13 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -4637,7 +4637,7 @@
        "z": -545.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Minerva Medica (395 m)"
+       "dove": "Tempio di Minerva Medica (394 m)"
       },
       {
        "punti": 1,
@@ -7433,16 +7433,16 @@
     }
    },
    "tempi": {
-    "prepara": 1537,
-    "strade": 602,
-    "piani": 143,
+    "prepara": 1618,
+    "strade": 510,
+    "piani": 135,
     "acquedotti": 12,
-    "appoggio": 103,
+    "appoggio": 97,
     "scale": 53,
-    "ingressi": 40,
-    "ingombri": 445,
-    "facce": 276,
-    "gente": 175
+    "ingressi": 39,
+    "ingombri": 463,
+    "facce": 155,
+    "gente": 149
    },
    "dati": {
     "tappe": 59,
@@ -7457,13 +7457,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1860953,
+    "triangoli": 1844021,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3910
+   "ms": 3714
   },
   "300": {
    "anno": 300,
@@ -11255,13 +11255,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -11288,6 +11281,13 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -11397,13 +11397,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -11430,6 +11423,13 @@
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -12082,7 +12082,7 @@
        "z": -545.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Minerva Medica (395 m)"
+       "dove": "Tempio di Minerva Medica (394 m)"
       },
       {
        "punti": 1,
@@ -13434,7 +13434,7 @@
        "z": -646.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Minerva Medica (519 m)"
+       "dove": "Tempio di Minerva Medica (518 m)"
       },
       {
        "punti": 1,
@@ -14910,16 +14910,16 @@
     }
    },
    "tempi": {
-    "prepara": 1137,
-    "strade": 510,
-    "piani": 140,
-    "acquedotti": 14,
-    "appoggio": 120,
-    "scale": 57,
-    "ingressi": 40,
-    "ingombri": 445,
-    "facce": 137,
-    "gente": 167
+    "prepara": 1043,
+    "strade": 709,
+    "piani": 144,
+    "acquedotti": 12,
+    "appoggio": 102,
+    "scale": 56,
+    "ingressi": 36,
+    "ingombri": 440,
+    "facce": 139,
+    "gente": 172
    },
    "dati": {
     "tappe": 59,
@@ -14934,13 +14934,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2082886,
+    "triangoli": 2065954,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3196
+   "ms": 3356
   },
   "410": {
    "anno": 410,
@@ -18842,13 +18842,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -18868,6 +18861,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -18984,13 +18984,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -19010,6 +19003,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -19480,16 +19480,16 @@
     }
    },
    "tempi": {
-    "prepara": 1361,
-    "strade": 431,
-    "piani": 127,
-    "acquedotti": 9,
-    "appoggio": 92,
-    "scale": 51,
-    "ingressi": 39,
-    "ingombri": 467,
-    "facce": 149,
-    "gente": 130
+    "prepara": 1262,
+    "strade": 472,
+    "piani": 134,
+    "acquedotti": 11,
+    "appoggio": 96,
+    "scale": 62,
+    "ingressi": 41,
+    "ingombri": 522,
+    "facce": 226,
+    "gente": 214
    },
    "dati": {
     "tappe": 59,
@@ -19504,13 +19504,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 2180661,
+    "triangoli": 2163741,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3370
+   "ms": 3846
   },
   "550": {
    "anno": 550,
@@ -23644,13 +23644,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -23670,6 +23663,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -23786,13 +23786,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -23812,6 +23805,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -24587,16 +24587,16 @@
     }
    },
    "tempi": {
-    "prepara": 1177,
-    "strade": 436,
-    "piani": 123,
-    "acquedotti": 15,
-    "appoggio": 116,
-    "scale": 59,
-    "ingressi": 44,
-    "ingombri": 444,
-    "facce": 144,
-    "gente": 19
+    "prepara": 1290,
+    "strade": 617,
+    "piani": 204,
+    "acquedotti": 11,
+    "appoggio": 117,
+    "scale": 99,
+    "ingressi": 51,
+    "ingombri": 562,
+    "facce": 179,
+    "gente": 32
    },
    "dati": {
     "tappe": 59,
@@ -24611,13 +24611,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2786356,
+    "triangoli": 2769682,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2992
+   "ms": 3833
   },
   "800": {
    "anno": 800,
@@ -28889,13 +28889,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -28915,6 +28908,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -29031,13 +29031,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -29057,6 +29050,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -29944,16 +29944,16 @@
     }
    },
    "tempi": {
-    "prepara": 1816,
-    "strade": 508,
-    "piani": 144,
-    "acquedotti": 12,
+    "prepara": 1654,
+    "strade": 532,
+    "piani": 139,
+    "acquedotti": 9,
     "appoggio": 105,
-    "scale": 55,
-    "ingressi": 58,
-    "ingombri": 477,
-    "facce": 158,
-    "gente": 20
+    "scale": 80,
+    "ingressi": 61,
+    "ingombri": 549,
+    "facce": 172,
+    "gente": 30
    },
    "dati": {
     "tappe": 59,
@@ -29968,7 +29968,7 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3040267,
+    "triangoli": 3025591,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
@@ -34344,13 +34344,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -34370,6 +34363,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -34486,13 +34486,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": -312.4,
-       "z": -14.4,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
        "x": 55.1,
        "z": 245.3,
        "che": "Domus Tiberiana (dentro di sé): 3 punti",
@@ -34512,6 +34505,13 @@
        "che": "Terme di Caracalla / suolo: 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": -297.4,
+       "z": 30.6,
+       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Tempio di Giove Capitolino"
       },
       {
        "x": -1540.6,
@@ -35839,16 +35839,16 @@
     }
    },
    "tempi": {
-    "prepara": 1140,
-    "strade": 498,
-    "piani": 212,
-    "acquedotti": 14,
-    "appoggio": 117,
-    "scale": 73,
-    "ingressi": 52,
-    "ingombri": 543,
-    "facce": 223,
-    "gente": 22
+    "prepara": 1202,
+    "strade": 574,
+    "piani": 148,
+    "acquedotti": 9,
+    "appoggio": 95,
+    "scale": 49,
+    "ingressi": 53,
+    "ingombri": 445,
+    "facce": 164,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -35863,18 +35863,18 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 3070749,
+    "triangoli": 3056073,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3922
+   "ms": 3665
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18189,
+  "ms": 17139,
   "errori": 0,
   "testi": []
  },

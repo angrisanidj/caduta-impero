@@ -959,6 +959,22 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non cambiato: il tetto scuro color vinaccia dei corpi d'ingresso (è la falda dei coppi in ombra; la luce non era di questo giro). Il collaudo segna la classe «gente» del 550 (riserva 769).
 - Foglio prima e dopo: `src/prove/gcr2/foglio-sabina-laterano-croce.png`.
 
+## 110. Giro 4c bis, prima metà: gli alberi da vicino (7 dicembre)
+
+- **Le chiome**: ogni albero è fatto di tre-sei masse su rami che si vedono, non più un solido tornito. Da guardare da terra, a 8-30 m, negli horti Sallustiani e nel parco del Sessorio (300 e 800) e nell'uliveto degli horti Liciniani accanto a Minerva Medica: il pino ha il fusto nudo che si apre a candelabro sotto i cuscini; il cipresso arriva quasi a terra (prima cominciava con un taglio piano); l'ulivo ha il tronco corto che si divide basso, la chioma rada e grigio-argento, e ogni pianta del filare pende e si allarga a modo suo; il fico ha tre fusti dalla ceppaia; olmo e pioppo hanno masse che salgono. Stessi alberi, stessi posti; triangoli uguali o meno.
+- **Da lontano**: le masse si gonfiano un poco e si fondono in una chioma sola (da 40 m in su), perché non brulichino. Da guardare muovendo la camera sopra un bosco dell'800 (horti Sallustiani, da 200 m): se vedi tremolare le chiome, dillo.
+- Non a posto: viste da sotto, le masse sono cuscini lisci a facce; sulle sagome contro il cielo c'è un filo chiaro (c'era già); dall'alto l'ulivo sembra ancora un poco un sasso. Sul telefono, da terra sotto un albero, lo schermo è quasi tutto una massa scura.
+- Foglio prima e dopo con le fotografie: `src/prove/g4cb/foglio-alberi.png`.
+
+## 111. Giro 4c bis, seconda metà: Minerva Medica, mausoleo di Augusto, tetti lasciati (7 dicembre)
+
+- **Minerva Medica** (dal 330; Platner e Ashby, «Nymphaeum», e le immagini di Piranesi e di oggi): dieci lati, nove nicchie che escono dal muro come piccole absidi con la loro apertura, finestroni ad arco fra pilastri d'angolo, due anelli a gradini sotto la cupola, alta 33 m. Da guardare da 60-90 m, nel 400 e nell'800, dal lato degli acquedotti. Scelte nostre, dette in scheda: marmo in basso e sul tamburo (la fonte dice i muri esterni rivestiti di marmo), cupola di mattone, il lato dell'ingresso.
+- **Mausoleo di Augusto**: i diciotto cipressi del ripiano non sono più coni lisci ma fusi un po' storti, ognuno diverso (stessi triangoli). Da guardare da terra e dall'alto, nel 300 e nell'800.
+- **Castori nell'800**: dall'alto si vede la cella scoperta, coi suoi muri e il vuoto, non più un piano. Vale per tutti i templi «semplici».
+- **Foro di Traiano nell'800**: le colonne che mancano (una su sei o sette) ora mancano anche da lontano.
+- Non a posto: Minerva Medica, negli anni d'uso, è di un marmo bianco pieno che da lontano la fa sembrare una torre bianca; il tetto di Venere e Roma nell'800 resta a chiazze grandi di tre tinte (tre varianti provate e tolte: o il tetto del 500 sembrava più rovinato, o costava sul telefono, o i tetti tremolavano di più muovendo la camera); le chiazze nere dell'Ulpia non sono capite; il mausoleo di Augusto resta fatto di cilindri lisci.
+- Foglio prima e dopo con le immagini: `src/prove/g4cb/foglio-minerva-augusto-tetti.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

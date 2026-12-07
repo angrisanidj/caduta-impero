@@ -3772,3 +3772,59 @@ Frasi lette:
 | Corpo d'ingresso degli atri, tetto «color vinaccia» | — | coppi (`P.coppi`) | invariato | la tinta è già quella dei coppi: è la falda in ombra, rivolta a est; correggerla vuol dire toccare la luce (file fuori da questo giro) |
 
 Non guardato o non trovato: Platner «Clivus Publicius»; le tavole di Krautheimer per Santa Sabina, Santa Croce e Cosma (solo il testo OCR); vedute antiche del campo Lateranense.
+
+## Giro 4c bis: Minerva Medica e i cipressi del mausoleo di Augusto (7 dicembre 2026)
+
+Consegna `src/prove/consegne/consegna-4c-bis-alberi-da-vicino.md`, parti C, D ed E. Il centro dei due monumenti non si sposta; gli stati non cambiano.
+
+### Minerva Medica (`minervamedica` in `js/monumenti.js`)
+
+Letta per intero la voce di Platner e Ashby, «Nymphaeum» (2) (LacusCurtius, pagina `N.html`). Frasi:
+- «There is no mention of this structure in ancient literature or inscriptions, but it is without doubt a monumental nymphaeum».
+- «a decagonal hall of opus latericium, which was covered with a domed roof until part of it fell in 1828, surrounded on three sides with other chambers added at a later date».
+- «In the interior of the hall are nine niches, besides the entrance; and above these are ten corresponding round-arched windows».
+- «The diameter of the hall is about 24 metres, and the height was 33».
+- «especially for the meridian ribs in the dome».
+- «The outside walls were covered with marble and the interior richly decorated in a similar manner».
+- «It is now often attributed to the Horti Liciniani, but without adequate reason».
+
+La fonte non dà nessuna data: gli anni del modello (in uso dal 320, abbandonato dal 537) restano quelli di prima, che non vengono da questa voce (detto in scheda).
+
+Immagini guardate (Wikimedia Commons; restano fuori dalla pagina):
+
+| Che cosa | File su Commons | Autore | Licenza |
+|---|---|---|---|
+| Incisione, prima del 1828 | «Giovanni Battista Piranesi - Avanzo del Tempio di Minerva Medica - 1921.1155 - Cleveland Museum of Art.jpg» | Giovanni Battista Piranesi | CC0 |
+| Stessa tavola, altra copia | «A. Avanzo del Tempio di Minerva Medica - DPLA - 56466698850978398a21cac8bb8fb3d5.jpg» | Piranesi | pubblico dominio |
+| Stampa con la «fabbrica posteriore» attorno | «Avanzo del Tempio di Minerva Medica A. … B. Fabbrica posteriore al Tempio, la quale lo investiva all'intorno 1800-1850 …jpg» | ignoto | pubblico dominio |
+| Fotografie di oggi (tre) | «Esquilino - tempio di Minerva medica - Horti liciniani 2059.JPG», «… 2058.JPG», «… 2055.JPG» | Lalupa | pubblico dominio; CC BY-SA 3.0 |
+| Fotografie di oggi (due) | «Tempio di Minerva Medica 21-09-2019.jpg», «… (1).jpg» | Gustavo La Pizza | CC BY-SA 4.0 |
+
+Che cosa si vede: un tamburo a dieci lati con un finestrone ad arco per lato, fra pilastri d'angolo che salgono fino all'imposta della cupola; sotto, nicchie che escono dal muro come absidi, ognuna con un'apertura ad arco; la cupola parte da due anelli a gradini; il mattone è a vista oggi (il marmo della fonte non c'è più).
+
+| Fonte o immagine | Modello oggi | Modello dopo | Scarto |
+|---|---|---|---|
+| Diametro «about 24 metres» | 24 m (raggio 1,2) | 24,4 m al tamburo, 25,4 al registro basso | +0,4 m: dentro il «about» |
+| Altezza «was 33» | 32,9 m | 32,8 m in cima alla cupola | nessuno |
+| Dieci lati, opus latericium | dieci lati, mattone | dieci lati; il registro basso e il tamburo rivestiti di marmo («The outside walls were covered with marble»), anelli e cupola di mattone | che cosa coprisse la cupola nessuna fonte letta lo dice: scelta |
+| Nove nicchie più l'ingresso | nessuna nicchia | nove absidi che sporgono dal muro, col catino e un'apertura ad arco; l'ingresso sul decimo lato | lato dell'ingresso scelto; misura delle absidi dalle immagini, a occhio |
+| Dieci finestre ad arco sopra le nicchie | dieci vani dipinti | dieci finestroni dipinti, più grandi (dalle immagini) | misura a occhio |
+| Pilastri d'angolo (immagini) | nessuno | dieci pilastri fino all'imposta | misura a occhio |
+| Due anelli a gradini alla base della cupola (immagini) | nessuno | due anelli | misura a occhio |
+| Costole della cupola («meridian ribs») | nessuna | nessuna | le costole sono nello spessore della cupola: da fuori non si vedono |
+| Sale aggiunte sui tre lati, «at a later date» | nessuna | nessuna | la fonte non dà forma né data: non disegnate |
+| Cupola caduta in parte nel 1828 | intera | intera | dopo l'852: nulla da cambiare |
+
+Scelte (dette in scheda): marmo in basso e sul tamburo, mattone per anelli e cupola; il lato dell'ingresso; le misure prese a occhio. La certezza resta A per l'edificio; la lettura delle immagini è nostra.
+
+### Mausoleo di Augusto (`augusto`): i cipressi
+
+Riletta la voce di Platner e Ashby (sezione «Mausoleo di Augusto» più sopra): «there were probably other tiers above, planted with evergreen trees». Quali sempreverdi, quanti e dove non lo dice: diciotto cipressi sul ripiano erano già nel modello. Ora non sono più coni lisci: un fuso di sei lati, largo a un terzo dell'altezza, stretto verso terra e appuntito, un po' storto, con 12 triangoli come i coni di prima (nessun triangolo in più); altezza, larghezza e pendenza cambiano da un albero all'altro. Dopo il 500 (abbandonato) valgono le regole del verde dei ruderi come prima. Scelta detta in scheda: «I sempreverdi sul ripiano sono cipressi: quali alberi, quanti e dove è una nostra scelta».
+
+### Tetti lasciati (parte E della consegna)
+
+- **Venere e Roma, campo dei coppi caduti** (`campoCoppi` in `js/costruttore.js`): NON cambiato. Provate tre varianti e tolte tutte: tre ottave forti (sul tempio di Portuno nel 500 e sui Castori nel 500 i buchi raddoppiavano); una terza ottava debole di 0,67 m che muoveva l'orlo a scala di tegola (una lettura del rumore in più: sul banco da telefono circa un millesimo in più nell'800, in tre coppie su quattro); due ottave più strette, di 5,3 e 1,9 m invece di 9 e 2,3 (buchi più piccoli e più numerosi, ma sui Castori del 500 i pixel che cambiano col mezzo grado salivano da 6,4 a 10,2 per cento). Il campo è solo raccolto in una funzione, con la stessa espressione di prima.
+- **Castori nell'800**: il «coperchio» era la trabeazione di `B.tempio` (`js/costruttore.js`), una lastra piena sopra cella e pronao; il piano in cima alla cella e la lastra restavano anche dopo la caduta del tetto. Ora la trabeazione è fatta di quattro travi attorno alla cella più il soffitto del pronao: quando il tetto cade si vedono i muri della cella e il vuoto dentro. Vale per tutti i templi fatti con `B.tempio` (circa 36 triangoli in più per tempio); con il tetto intero nulla cambia. La cella è 4 cm più bassa della trabeazione, perché il suo piano non stia alla quota del fondo delle travi (il collaudo contava un punto di facce alla stessa quota nel tempio della Pace).
+- **Foro di Traiano nell'800**: la regola delle colonne che mancano (`MANCA`) valeva da vicino, ma da lontano la «fascia» del colonnato (`SCEGLI`) le disegnava tutte in piedi, perché si spegneva solo con `uRovina`, e il foro nell'800 è «spogliato» (rovina 0, spoglio 1: manca il 15% delle colonne). Ora la fascia si spegne anche dove le colonne mancano perché spogliate.
+- **Basilica Ulpia, chiazze nere** (riserva 731): causa non trovata nei trenta minuti. Esclusi: l'ombra dei coppi caduti (il materiale delle ombre ha gli stessi tagli del materiale vero, letto nel codice), l'occlusione d'ambiente e il tono «buio» fra le travi (esclusi il 6 dicembre). Il raggio di prova non serve, perché passa attraverso i coppi tagliati nello shader. Misura: la cima del corpo delle navate laterali sta a 0,38 dell'altezza del monumento (`uAlt` 4,12 unità), sotto la soglia 0,6 oltre cui il piano cade col tetto: resta un piano chiuso sotto il tetto basso, all'ombra del muro della navata alta. È un'ipotesi, non dimostrata.
+- **Horti Sallustiani, il padiglione di piazza Sallustio**: Platner lo nomina (il ninfeo con l'edificio di quattro piani) e il modello lo ha già (`js/monumenti.js`, «l'edificio di quattro piani accanto al ninfeo»): nessuna riserva nuova.

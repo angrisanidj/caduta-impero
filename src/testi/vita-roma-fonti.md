@@ -1268,3 +1268,42 @@ Nel codice (`js/monumenti.js`): la tabella `TETTO` dice le eccezioni (`k:0` per 
 
 ### Gli archi a più tratti (seconda metà, nessuna fonte nuova)
 È solo resa: gli archi disegnati con pochi tratti (quattro per il Circo Massimo, sei per la basilica Giulia, l'Emilia, le arcate del circo Variano) da vicino mostravano gli spigoli. Ora `campata()` usa dieci tratti dove la luce supera i 3 m, i fornici delle pareti dodici (`parete`), Giulia ed Emilia otto, il Circo Massimo sei e il circo Variano sei; sui telefoni (`RM.piccolo`) restano come prima. Le misure degli archi non cambiano.
+
+## Giro 4c bis: alberi da vicino (7 dicembre 2026)
+
+Giro di resa (consegna `src/prove/consegne/consegna-4c-bis-alberi-da-vicino.md`; riserva 757: «da vicinissimo le chiome sono ancora solidi torniti, e gli uliveti file di palline»). Le immagini guardate restano fuori dalla pagina; servono solo a chi disegna. Nessuna fonte antica nuova: quali alberi ci fossero e dove resta com'era (stessi semi, stesse specie, stessi posti).
+
+### Fotografie guardate
+Riguardate quelle del giro 4c (pini del Palatino e dei giardini vaticani, il quadro di Voogd, i cipressi di Lalupa e di Cabianca, i lecci di villa Borghese: tabella qui sopra). In più, da Wikimedia Commons:
+
+| Che cosa | File su Commons | Autore | Licenza |
+|---|---|---|---|
+| Uliveto in filari | «Olive Grove prunings in neat rows. Ostuni, Puglia.jpg» | Ian Alexander | CC BY-SA 4.0 |
+| Uliveto, tronchi da vicino (due vedute) | «Korfu (GR), Agii Douli, Olivenhain -- 2018 -- 1284-8.jpg», «… 1261.jpg» | Dietmar Rabich | CC BY-SA 4.0 |
+| Tronco d'ulivo | «Tronco ulivo.png» | Ermenegidio | CC BY-SA 4.0 |
+| Fico (fogliame da vicino, due vedute; una terza con i rami) | «Ficus carica. Santiago de Compostela.jpg», «Ficus carica. Santiago de Compostela. Galiza.jpg», «Ficus carica July 2026-1.jpg» | Luis Miguel Bugallo Sánchez; Alvesgaspar | CC BY-SA 4.0 |
+| Olmo campestre (d'inverno, senza foglie: si vede l'impalcatura dei rami) | «Nuevo Baztán (RPS 17-02-2018) Olmo centenario (Ulmus minor).png», «Ulmus minor Nuevo Baztan.JPG» | Raimundo Pastor; Miguelgalm | CC BY-SA 4.0; CC BY-SA 3.0 |
+
+Non trovati (le ricerche hanno dato libri scansionati o un rifiuto per troppe richieste): un pino domestico visto da sotto la chioma, un pioppo bianco intero, un fico intero visto da terra, un leccio da sotto la chioma.
+
+### Che cosa si vede (per chi disegna, in aggiunta al giro 4c)
+- **Ulivo**: tronco corto, contorto e cavo, che si divide basso (un metro o poco più) in due-quattro bracci; la chioma è larga, rada, a ciuffi separati da vuoti, grigio-verde sopra e più scura sotto; in un filare ogni pianta pende e si allarga a modo suo.
+- **Fico**: foglie grandi, chiare; la chioma è a masse e si apre presto in più fusti dalla ceppaia.
+- **Olmo**: dal tronco corto partono pochi rami grossi che salgono a ventaglio; la chioma sta in alto, a masse.
+- **Pino** (le fotografie del giro 4c): il fusto pende spesso di dieci gradi e più e in alto si divide in tre-cinque rami a candelabro; l'ombrello è fatto di più cuscini piatti, con il cielo fra l'uno e l'altro all'orlo.
+- **Cipresso**: la chioma arriva quasi a terra.
+
+### Che cosa è cambiato (prima metà)
+- **Le chiome** (`massa`, `grumo`, `alberoGeo` in `js/citta.js`): non più un solido girato attorno a un asse, ma tre-sei masse separate per albero, di misura diversa e sfalsate, attaccate a rami che si vedono; ogni massa è un ellissoide di poche facce col contorno mosso e le normali tonde; il colore scurisce verso il basso. Pino: sei cuscini piatti sotto e quattro rami a candelabro; leccio: cinque masse fitte; pioppo e olmo: masse che salgono; fico: tre fusti da terra e quattro masse basse; ulivo: tronco corto che si divide basso in tre bracci e quattro masse rade, argento sopra (un quinto: a metà, dall'alto, sembravano sassi); cipresso: un fuso un po' storto che arriva quasi a terra (prima cominciava con un taglio piano a 1,4 m di sagoma) con due ciuffi che sporgono. Le masse sono un poco più grandi della distanza fra i centri e si toccano: separate del tutto, da mezza distanza, gli alberi sembravano grappoli di palle.
+- **Triangoli per albero**, uguali o meno di prima (dettaglio di «media» e oltre / dettaglio di «bassa» e «telefono»): cipresso 114 → 110 / 30 → 30; pino 246 → 210 / 72 → 68; ulivo 180 → 146 / 72 → 68; leccio 170 → 166 / 72 → 68; pioppo 114 → 114 / 72 → 72; fico 124 → 122 / 72 → 68; olmo 124 → 122 / 72 → 68.
+- **Fusti e rami** più sottili di circa un terzo (un pino di 25 m aveva un fusto di quasi 2 m).
+- **Ogni pianta un po' diversa** (`scriviAlberi`, `PENDE`): inclinazione e larghezza dal posto (`RM.grana`, nessun numero a caso in più): l'ulivo pende fino a 8-9 gradi, il pino fino a 8, il cipresso quasi nulla; la chioma è larga fra 0,86 e 1,14 volte. L'ulivo è alto al più 8 m (prima 9).
+- **Da lontano** (`FOGLIE_V` in `js/costruttore.js`): le masse di un albero (segno 4,25) da 40 a 220 m si gonfiano fino a circa un metro e mezzo e si fondono in una chioma sola; senza questo, da mezza distanza, i vuoti fra le masse aggiungevano movimento (prova a mezzo grado).
+- **Foglie da vicino** (`FOGLIE_C`, `FOGLIE_N`): entro una ventina di metri (`fgD3`) i vuoti fra i ciuffi sono più scuri e il rilievo più forte; i buchi sull'orlo della chioma, a mezza distanza, sono più deboli.
+- Tutto è resa regolata sulle fotografie: misure, numero e posto delle masse sono una scelta.
+
+### Misure (prima metà)
+- Collaudo completo: nessuna classe peggiorata; vista d'insieme a «media» triangoli da -1,0% (235) a -0,6% (800, 852), disegni e programmi adoperati uguali.
+- Banco da telefono (393 x 852, densità 3, processore 4x, gradino «telefono», mediane della scheda grafica; cinque misure prima e sei dopo, alternate, contro la versione pubblicata): dentro il rumore in tutte e otto le viste (insieme, Foro, horti Sallustiani, Minerva Medica da 40 m; 300 e 800); triangoli da -0,2% a -0,7%; disegni uguali dopo aver tenuto il pioppo leggero a 72 triangoli (a 68 gli horti Sallustiani avevano un disegno in più: la soglia delle copie per zona di `RM.riquadri`).
+- Compilazione (90 programmi ricompilati tre volte, due giri alternati): gli otto programmi con le foglie, minimi 1.224 e 1.270 ms prima, 1.308 e 1.233 dopo; tutti i programmi 14,6-14,8 s prima, 13,9-14,4 dopo: nessuna differenza fuori dal rumore.
+- Mezzo grado sugli horti Sallustiani (pixel che cambiano di oltre 12 livelli fra due catture a mezzo grado, prima → dopo): 300 a 55 m 25,4 → 26,4; 300 a 230 m 34,4 → 34,6; 800 a 230 m 31,6 → 34,4. Spostando la camera di 0,04 gradi (il brulichio vero): 2,7 → 2,6; 4,6 → 4,4; 4,2 → 4,3. Nell'800 da lontano cambiano più pixel col mezzo grado perché le chiome hanno più contorno (più masse), non perché brulichino: con lo spostamento piccolo la differenza è entro un decimo.

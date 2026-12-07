@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 07/12/26, 02:30 (commit 2e6ab91). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 07/12/26, 05:48 (commit 58e12ae). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -322,9 +322,9 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 28, 852 29
 9. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
 10. Domus Tiberiana (dentro di sé): 3 punti — quanto 3 — x 55.1, z 245.3 — Domus Tiberiana — tutti gli anni
 11. Terme di Tito (dentro di sé): 4 punti — quanto 4 — x 678.1, z 136.1 — Terme di Tito — tutti gli anni
-12. Tempio di Giove Capitolino (dentro di sé): 3 punti — quanto 3 — x -312.4, z -14.4 — Tempio di Giove Capitolino — tutti gli anni
-13. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
-14. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+12. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
+13. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+14. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
 15. Terme di Traiano (dentro di sé): 3 punti — quanto 3 — x 1044.7, z -23.7 — Terme di Traiano — tutti gli anni
 16. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
 17. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
@@ -850,7 +850,7 @@ Casi per anno: 235 93, 300 96, 410 55, 550 175, 800 394, 852 246
 493. fuori — quanto 1 — x -1843.1, z -1084.1 — Portico dei pellegrini — 852
 494. fuori — quanto 1 — x 1249.6, z -1737.8 — Mura Aureliane (208 m) — 235, 300, 300
 495. fuori — quanto 1 — x 1255.1, z -1740 — Mura Aureliane (210 m) — 235, 235, 300
-496. fuori — quanto 1 — x 2081.5, z -545.3 — Tempio di Minerva Medica (395 m) — 235, 300
+496. fuori — quanto 1 — x 2081.5, z -545.3 — Tempio di Minerva Medica (394 m) — 235, 300
 497. fuori — quanto 1 — x -1860, z -1083.4 — Portico dei pellegrini — 550, 852
 498. fuori — quanto 1 — x 1271.6, z -1741.6 — Mura Aureliane (218 m) — 235
 499. fuori — quanto 1 — x 1259, z 1755.1 — Sepolcro degli Scipioni (71 m) — 235, 300
@@ -901,7 +901,7 @@ Casi per anno: 235 93, 300 96, 410 55, 550 175, 800 394, 852 246
 544. fuori — quanto 1 — x -2231, z -1069.9 — Mura leonine — 550, 852
 545. fuori — quanto 1 — x 1487.9, z -1993.7 — Mura Aureliane (289 m) — 235, 300
 546. fuori — quanto 1 — x -1494.3, z 1995.5 — Magazzini di Seio (562 m) — 235, 300
-547. fuori — quanto 1 — x 2408.4, z -646.1 — Tempio di Minerva Medica (519 m) — 300
+547. fuori — quanto 1 — x 2408.4, z -646.1 — Tempio di Minerva Medica (518 m) — 300
 548. fuori — quanto 1 — x 1495.3, z -2016.9 — Mura Aureliane (296 m) — 235, 300
 549. fuori — quanto 1 — x -2283.5, z -1065.9 — Mura leonine — 550, 852
 550. fuori — quanto 1 — x 1507.1, z -2026.1 — Mura Aureliane (307 m) — 235, 300
