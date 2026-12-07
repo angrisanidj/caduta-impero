@@ -2460,7 +2460,7 @@ if(corse) RM.moduli.push(function(anno){ corse.aggiorna(anno); });      // RM.se
 var TOMBE=[      // [x, z, raggio, numero, dal anno, nome]
   [51,37,1.1,7,410,'valle del Colosseo'],[51,37,2,18,537,'valle del Colosseo'],      // raggi ristretti il 24 novembre 2026: prima le tombe stavano sparse su 50-60 m e non si vedevano
   [-78,160,1,5,455,'via Marmorata e Porticus Aemilia'],[-78,160,1.7,12,568,'via Marmorata e Porticus Aemilia'],
-  [27,32,1.9,44,526,'Vigna Barberini, sul Palatino'],
+  [29.74,28.46,1.5,30,526,'Vigna Barberini, sul Palatino',7.386],      // Palatino quater B (dicembre 2026): sulla terrazza della Vigna Barberini (voce vignabarberini di js/monumenti.js), nel giardino fra il portico nord e il basamento del tempio, alla quota del suo piano (settimo valore); prima a (27, 32) sul terreno, che ora sta sotto la terrazza. Villedieu, CRAI 1995: «cet espace est utilisé comme nécropole»; il posto dentro la terrazza è schema
   [73,146,2.4,26,568,'recinto delle terme di Caracalla, lato est'],
   [10,11,1.2,6,593,'atrio di Santa Maria Antiqua e casa delle Vestali'],
   [166.15,-153.4,1.6,30,500,'cimitero nei Castra Praetoria']];      // 27 novembre 2026: «A Christian cemetery of the beginning of the sixth century was also found in the castra» (Platner e Ashby, Castra Praetoria, nota 3, da De Rossi, Roma Sotterranea I 218); dove, quanto grande e quante tombe non lo dice: qui a ovest, presso la vecchia porta (n 205 m, e 322 m nel campo, CASTRA_DENTRO), dal 500; schema detto nella scheda
@@ -2488,9 +2488,9 @@ function tomba(B,x,y,z,ry,tipo){
   });
 }
 var tombe=TOMBE.map(function(t,it){
-  var B=new RM.Costruttore(), hq=RM.hSuolo||RM.h, smossa=RM.col(0x75644d), dopo=TOMBE.slice(0,it).some(function(u){ return u[0]===t[0]&&u[1]===t[1]; }), alza=dopo?.022:.012;
+  var B=new RM.Costruttore(), hq=t[6]!=null?function(){ return t[6]; }:(RM.hSuolo||RM.h), smossa=RM.col(0x75644d), dopo=TOMBE.slice(0,it).some(function(u){ return u[0]===t[0]&&u[1]===t[1]; }), alza=dopo?.022:.012;      // t[6]: la quota fissa di un piano costruito (la terrazza della Vigna Barberini), dove il suolo disegnato sta sotto
   /* la chiazza: 48 spicchi, anelli a 0, 35, 65, 85 e 100 per cento del raggio; contorno con tre ondulazioni lente */
-  var R=t[2]+.35, NS=48, AN=[0,.35,.65,.85,1], f1=rT()*6.28, f2=rT()*6.28, f3=rT()*6.28, vic=coloreSuolo(t[0],t[1],R*1.3+1.5);
+  var R=t[2]+.35, NS=48, AN=[0,.35,.65,.85,1], f1=rT()*6.28, f2=rT()*6.28, f3=rT()*6.28, vic=t[6]!=null?[]:coloreSuolo(t[0],t[1],R*1.3+1.5);      // su un piano costruito il bordo non prende il colore del suolo che sta sotto
   function bordo(a){ return R*(1+.12*Math.sin(2*a+f1)+.08*Math.sin(3*a+f2)+.05*Math.sin(5*a+f3)); }
   function suolo(x,z){ if(!vic.length) return smossa; var m=1e9, c=null; vic.forEach(function(v){ var d=(v[0]-x)*(v[0]-x)+(v[1]-z)*(v[1]-z); if(d<m){ m=d; c=v; } }); return new THREE.Color(c[2],c[3],c[4]); }
   var G=[]; for(var r=0;r<AN.length;r++){ var riga=[]; for(var j=0;j<NS;j++){ var a=j/NS*6.283, rr=bordo(a)*AN[r], x=t[0]+Math.cos(a)*rr, z=t[1]+Math.sin(a)*rr, c;

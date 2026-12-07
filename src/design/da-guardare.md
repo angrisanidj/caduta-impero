@@ -1009,6 +1009,25 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: dall'alto le aiuole sono un verde scuro e pieno; nell'800 il fondo dello stadio è quasi bruno; la casa di Livia ha meno stanze della pianta (riserva 800); il tempio sta 6 m fuori dal suo podio (804); l'ovale sta sull'asse dello stadio del modello, non al suo posto vero (803).
 - Foglio: `src/prove/gpal/foglio-quater-apollo-livia-stadio.png`.
 
+## 116. Palatino quater B, prima parte: cima della Tiberiana, stadio, fronte della Domus Flavia (dicembre)
+
+- **Cima della Tiberiana**: niente più alberi «a pallina» e prato verde acceso: erba secca con la grana, viali di terra, siepi basse, venti alberi veri della città (cipressi agli angoli dei giardini, pini e lecci nel mezzo). Dal 750 viali e siepi spariscono, gli alberi crescono e nascono fichi e olmi.
+- **Stadio**: aiuole nella stessa erba secca; dal 500 fondo di terra e calcinacci a chiazze, non più bruno uniforme.
+- **Domus Flavia**: una scala stretta al capo nord-ovest della fronte sale dall'Area Palatina al portico (Hülsen: «modest steps at the side»); quella al capo sud-est è stata tolta, perché lì comincia la terrazza della Vigna Barberini.
+- Da guardare: la cima della Tiberiana da 80 m e dall'alto nel 300 e nell'800; lo stadio dall'alto nel 550; la fronte della Flavia dalla piazza.
+- Non a posto: la scala della Flavia sale 10 m perché il colle del modello è basso (riserva 809); l'erba del giardino lasciato è un piano liscio (808); la casa di Livia non è cambiata (800).
+- Foglio: `src/prove/gpal/foglio-quinquies-1.png`.
+
+## 117. Palatino quater B, seconda parte: Vigna Barberini, Paedagogium, cortile basso dell'Augustana, Settizodio (dicembre)
+
+- **Vigna Barberini** (nuova voce, «Terrazza e tempio della Vigna Barberini»): la terrazza di 150 x 110 m sopra la valle del Colosseo, con le sostruzioni ad archi ciechi, i portici nord e sud con le stanze, le ali a ovest, la scala e la porta a tre fornici nel rientro ovest, il tempio di 8 x 10 colonne rivolto a ovest, il viale e tre aiuole (Villedieu, CRAI 1995, pianta riportata sui resti). Spogliata dal 390; dal 526 le tombe in file.
+- **Paedagogium** al suo posto vero, a metà pendio sopra il Circo, con l'esedra, il cortile e sei colonne; sotto, la casa privata dei Severi su tre corpi.
+- **Domus Augustana**: il cortile grande torna al piano alto con la sua vasca; il cortile basso, 27 m di lato, sta 6,9 m più giù sulla fontana a quattro pelte che si vede oggi, con le tre sale a monte (pianta DAI 2012 e piano di Wataghin Cantino, mandate da te). Dal 537 le vasche sono asciutte.
+- **Settizodio**: pilastri, nicchie e ali finiscono alla terza cornice e sopra resta solo il muro di fondo (ma dall'alto la cima dei pilastri resta un piano color pesca: la lastra si vede ancora, riserva 747); vasca davanti lunga 88,5 m (Dombart); nell'800 i pezzi caduti sono cumuli storti, non blocchi.
+- Da guardare: la Vigna dall'alto e dal clivo Palatino nel 300 e nell'800; il cortile basso dall'alto (si vede solo da sopra o da dentro: da sud-ovest lo nasconde la facciata curva); il Settizodio da sud nel 300 e dall'alto nell'800.
+- Non a posto: le sostruzioni nord della Vigna sono alte 35-55 m per il rilievo accentuato (811); i muri del cortile basso salgono 29 m dal suo pavimento; il cortile grande e lo stadio dell'Augustana restano 33 e 18 m fuori posto rispetto alla pianta DAI (815, 816); Dombart dà al Settizodio una facciata più lunga (oltre 110 m contro 96: 818); la cima della Tiberiana di Krause non è rifatta (819); la Domus Severiana non è toccata (822).
+- Fogli: `src/prove/gpal/foglio-quinquies-2.png` e `foglio-quinquies-3.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
