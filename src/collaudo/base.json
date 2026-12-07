@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-07T14:04:35.199Z",
- "commit": "9d8740c",
- "costruzione_ms": 25329,
+ "quando": "2026-12-07T16:12:08.663Z",
+ "commit": "c57a80b",
+ "costruzione_ms": 24061,
  "anni": {
   "235": {
    "anno": 235,
@@ -7426,16 +7426,16 @@
     }
    },
    "tempi": {
-    "prepara": 1571,
-    "strade": 606,
-    "piani": 245,
-    "acquedotti": 20,
-    "appoggio": 121,
+    "prepara": 1809,
+    "strade": 717,
+    "piani": 196,
+    "acquedotti": 13,
+    "appoggio": 112,
     "scale": 72,
-    "ingressi": 50,
-    "ingombri": 517,
-    "facce": 201,
-    "gente": 271
+    "ingressi": 77,
+    "ingombri": 695,
+    "facce": 207,
+    "gente": 238
    },
    "dati": {
     "tappe": 59,
@@ -7450,13 +7450,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1865989,
+    "triangoli": 1867313,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4528
+   "ms": 4750
   },
   "300": {
    "anno": 300,
@@ -14896,16 +14896,16 @@
     }
    },
    "tempi": {
-    "prepara": 1142,
-    "strade": 698,
-    "piani": 225,
-    "acquedotti": 12,
-    "appoggio": 108,
-    "scale": 65,
-    "ingressi": 60,
-    "ingombri": 508,
-    "facce": 178,
-    "gente": 176
+    "prepara": 1292,
+    "strade": 601,
+    "piani": 154,
+    "acquedotti": 13,
+    "appoggio": 114,
+    "scale": 80,
+    "ingressi": 50,
+    "ingombri": 446,
+    "facce": 149,
+    "gente": 138
    },
    "dati": {
     "tappe": 59,
@@ -14920,13 +14920,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2089694,
+    "triangoli": 2091018,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3675
+   "ms": 3398
   },
   "410": {
    "anno": 410,
@@ -19523,16 +19523,16 @@
     }
    },
    "tempi": {
-    "prepara": 1216,
-    "strade": 451,
-    "piani": 170,
-    "acquedotti": 12,
-    "appoggio": 111,
+    "prepara": 1168,
+    "strade": 535,
+    "piani": 198,
+    "acquedotti": 13,
+    "appoggio": 106,
     "scale": 72,
-    "ingressi": 61,
-    "ingombri": 552,
-    "facce": 155,
-    "gente": 125
+    "ingressi": 67,
+    "ingombri": 476,
+    "facce": 167,
+    "gente": 110
    },
    "dati": {
     "tappe": 59,
@@ -19547,13 +19547,13 @@
    },
    "peso": {
     "disegni": 277,
-    "triangoli": 2175445,
+    "triangoli": 2176769,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3343
+   "ms": 3381
   },
   "550": {
    "anno": 550,
@@ -24479,16 +24479,16 @@
     }
    },
    "tempi": {
-    "prepara": 1164,
-    "strade": 540,
-    "piani": 133,
-    "acquedotti": 7,
-    "appoggio": 94,
-    "scale": 71,
-    "ingressi": 56,
-    "ingombri": 449,
-    "facce": 158,
-    "gente": 13
+    "prepara": 1091,
+    "strade": 750,
+    "piani": 158,
+    "acquedotti": 11,
+    "appoggio": 100,
+    "scale": 66,
+    "ingressi": 65,
+    "ingombri": 482,
+    "facce": 161,
+    "gente": 11
    },
    "dati": {
     "tappe": 59,
@@ -24503,13 +24503,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2783498,
+    "triangoli": 2785106,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3046
+   "ms": 3268
   },
   "800": {
    "anno": 800,
@@ -28180,7 +28180,7 @@
        "x": 25,
        "z": 440,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 375,
+       "quanto": 300,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -28402,7 +28402,7 @@
        "x": 25,
        "z": 440,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 375,
+       "quanto": 300,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -28692,7 +28692,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 28,
+     "n": 27,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28755,8 +28755,8 @@
       {
        "x": 37.6,
        "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
+       "che": "Domus Tiberiana (dentro di sé): 4 punti",
+       "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
       },
       {
@@ -28816,13 +28816,6 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 221.1,
-       "z": 479.1,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino"
-      },
-      {
        "x": 254.9,
        "z": 36.8,
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
@@ -28835,6 +28828,13 @@
        "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Fori"
+      },
+      {
+       "x": 211.8,
+       "z": -666.1,
+       "che": "Terme di Costantino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Costantino"
       }
      ],
      "tuttiCasi": [
@@ -28897,8 +28897,8 @@
       {
        "x": 37.6,
        "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
+       "che": "Domus Tiberiana (dentro di sé): 4 punti",
+       "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
       },
       {
@@ -28956,13 +28956,6 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
-      },
-      {
-       "x": 221.1,
-       "z": 479.1,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -29877,16 +29870,16 @@
     }
    },
    "tempi": {
-    "prepara": 1405,
-    "strade": 493,
-    "piani": 150,
-    "acquedotti": 10,
-    "appoggio": 98,
-    "scale": 56,
-    "ingressi": 66,
-    "ingombri": 470,
-    "facce": 167,
-    "gente": 24
+    "prepara": 1285,
+    "strade": 529,
+    "piani": 141,
+    "acquedotti": 9,
+    "appoggio": 103,
+    "scale": 53,
+    "ingressi": 59,
+    "ingombri": 480,
+    "facce": 161,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -29901,13 +29894,13 @@
    },
    "peso": {
     "disegni": 267,
-    "triangoli": 3028788,
+    "triangoli": 3031597,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3695
+   "ms": 3566
   },
   "852": {
    "anno": 852,
@@ -33647,7 +33640,7 @@
        "x": 25,
        "z": 440,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 375,
+       "quanto": 300,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -33869,7 +33862,7 @@
        "x": 25,
        "z": 440,
        "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 375,
+       "quanto": 300,
        "dove": "Tempio di Apollo Palatino",
        "monumenti": [
         "domusflavia",
@@ -34181,7 +34174,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 29,
+     "n": 28,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -34244,8 +34237,8 @@
       {
        "x": 37.6,
        "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
+       "che": "Domus Tiberiana (dentro di sé): 4 punti",
+       "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
       },
       {
@@ -34312,18 +34305,18 @@
        "dove": "Terme di Nerone e di Alessandro (56 m)"
       },
       {
-       "x": 221.1,
-       "z": 479.1,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino"
-      },
-      {
        "x": 254.9,
        "z": 36.8,
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": -1.2,
+       "z": -55,
+       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       }
      ],
      "tuttiCasi": [
@@ -34386,8 +34379,8 @@
       {
        "x": 37.6,
        "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
+       "che": "Domus Tiberiana (dentro di sé): 4 punti",
+       "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
       },
       {
@@ -34452,13 +34445,6 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
-      },
-      {
-       "x": 221.1,
-       "z": 479.1,
-       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino"
       },
       {
        "x": 254.9,
@@ -35629,15 +35615,15 @@
     }
    },
    "tempi": {
-    "prepara": 1021,
-    "strade": 431,
-    "piani": 138,
-    "acquedotti": 8,
-    "appoggio": 102,
-    "scale": 52,
-    "ingressi": 85,
-    "ingombri": 568,
-    "facce": 184,
+    "prepara": 1016,
+    "strade": 505,
+    "piani": 141,
+    "acquedotti": 9,
+    "appoggio": 141,
+    "scale": 73,
+    "ingressi": 57,
+    "ingombri": 494,
+    "facce": 173,
     "gente": 13
    },
    "dati": {
@@ -35653,18 +35639,18 @@
    },
    "peso": {
     "disegni": 251,
-    "triangoli": 3038640,
+    "triangoli": 3030595,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3413
+   "ms": 3446
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12939,
+  "ms": 11960,
   "errori": 0,
   "testi": []
  },

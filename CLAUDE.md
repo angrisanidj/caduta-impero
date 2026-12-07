@@ -63,5 +63,6 @@ Altri registri: `src/design/riserve.md` (difetti e buchi aperti, numerati), `src
 
 ## Stato (da aggiornare a ogni pubblicazione)
 
-- 7 dicembre 2026: versione 20261207-1504, commit 8b1d3be. Conteggi: `MONUMENTI` 229, `CHIESE` 45, `SCHEDE` 222, `CERTEZZA` 217, tappe 59, eventi 37; case 2.385; infografiche 19; ultima riserva 832; ultima scheda di `da-guardare.md` 118.
-- Coda: Palatino (rovina e facciate), Sessorio, terme (fascicolo `src/testi/dossier/terme-e-vie.md`, consegna `consegna-terme-e-vie.md`), teatri, vuoti della città, chiese minori, monumenti fermi a 5-6, periferie, rilievo (col livello del terreno nell'852), resa, scene, infografiche, carta e pagina, note aperte, ottimizzazione finale.
+- 7 dicembre 2026: versione 20261207-1711, giro «Palatino, rovina e facciate» (ultima voce di `src/design/storia.md`). Conteggi: `MONUMENTI` 229, `CHIESE` 45, `SCHEDE` 222, `CERTEZZA` 217, tappe 59, eventi 37; case 2.385; infografiche 19; ultima riserva 836; ultima scheda di `da-guardare.md` 119.
+- Voti del Palatino dopo il giro: Augustana e Flavia 6, stadio 6, Tiberiana 5, Apollo 5, Vigna Barberini 6. Sospetto aperto: nell'800, sopra il Palatino, al gradino «telefono» il banco dà circa +1,3 ms (in `da-recuperare.md`): da rimisurare sull'iPhone.
+- Coda: Sessorio, terme (fascicolo `src/testi/dossier/terme-e-vie.md`, consegna `consegna-terme-e-vie.md`), teatri, vuoti della città, chiese minori, monumenti fermi a 5-6, periferie, rilievo (col livello del terreno nell'852), resa, scene, infografiche, carta e pagina, note aperte, ottimizzazione finale.

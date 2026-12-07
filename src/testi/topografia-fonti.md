@@ -4016,3 +4016,53 @@ Costruito sul fascicolo `src/testi/dossier/palatino.md` (sezioni 1, 2, 9-12, 25,
 | 6. Restauri di Valente, Valentiniano e Graziano | Platner e Ashby, «Palatinus», riletta su LacusCurtius il 7 dicembre: «the Forum Palatinum (q.v.) which was given to the Roman people by Valentinian I and his colleagues in 374 A.D.»; «Constantius … was "in Palatium receptus" … in 356 A.D. (Amm. Marcell. XVI.10.13)» | — | due date nella scheda dei Palazzi del Palatino (356 e 374); nessun restauro in `RESTAURI` | la voce parla di un dono del Foro Palatino, non di restauri del palazzo: l'iscrizione «che ricorda restauri» del fascicolo (sezione 26) non è confermata da questa voce. Eraclio (629) non usato |
 
 Dipendenze riprovate per il punto 1: buco del piano del colle (`buchiAugustana`, cortile e stadio), `ACQUA_FLAVIA`, `STADIO_TARDO` e l'ovale, la parte di Severo attaccata all'esedra; collaudo svelto senza classi peggiorate (dopo tre correzioni: un blocco a nord-ovest del cortile basso entrava 4 m nella Flavia, due cime del piano basso stavano alla quota del piano del colle, la mezza cupola delle esedre era disegnata due volte con lo stesso verso).
+
+## Palatino, rovina e facciate (7 dicembre 2026, sera)
+
+Giro di sola costruzione, nessuna fonte nuova. Fonti: `src/testi/dossier/palatino.md` (parti «Rovina» delle sezioni 1, 2, 9, 10, 11; sezioni 25 e 26), Deglane 1885 (`src/prove/foto-utente/03-stadio-deglane-env76-07…` e `…09…`, guardate: nel 1885 le arcate lunghe dello stadio stanno in piedi a tratti, con le creste a gradini, l'esedra come una torre di circa 27 m, molto è sepolto), il prospetto della Tiberiana verso il Foro (Serlorenzi e altri 2016, fig. 2, `ricpal\img\aa-F2044.jpg`, guardata: in basso una fila di arcate larghe, sopra due ordini di archi alti e stretti, la cresta rotta). Le piante non sono toccate.
+
+### Prima di tutto: che cosa tiene giù i voti (vedute del 300, 600, 800, 852 sulla versione 8b1d3be)
+
+| Monumento | Parziali di partenza (fonti / vicino / lontano / rovina) | Il più basso | Che cosa lo tiene giù, guardando |
+|---|---|---|---|
+| Domus Augustana | 8 / 6 / 6 / 5 | rovina | nell'800 il palazzo è intero: ali coi tetti, creste diritte, solo le sale grandi scoperte; nell'852 il crollo dello shader fa denti triangolari («spine») su tutte le creste, senza una forma di rovina |
+| Stadio palatino | 8 / 6 / 6 / 6 | vicino, rovina | da dentro il capo curvo è un muro liscio e cieco alto 26 m; nell'800 le arcate sono intere fino alla falda; nell'852 denti triangolari |
+| Domus Tiberiana | 6 / 5 / 5 / 5 | vicino, lontano, rovina | da lontano tutte le facciate sono la stessa griglia di archi uguali su ordini uguali; nell'800 il palazzo è lo stesso del 300, più scuro: nessuna cresta rotta, nessun arco caduto |
+| Apollo Palatino | 7 / 5 / 5 / 5 | vicino, lontano, rovina | dal Circo la terrazza è un muro alto di tufo liscio; dal 363 il crollo dello shader fa del portico e del muro della corte una sagoma a denti, non una rovina di colonne |
+
+Note sulle vedute: la veduta «da terra dal Foro» verso la Tiberiana (camera in (13; 9)) e quella «dal Circo» verso Apollo finiscono dentro un muro: rifatte in altri punti per il foglio.
+
+### Punto 1: la rovina dei palazzi (Augustana, Flavia, stadio)
+
+- Fonti: nessuna dice quali sale caddero e quando. Augenti 1999 (la cesura della metà dell'VIII secolo), Hülsen 1928 (San Cesario nello stadio all'inizio del IX secolo), Jordan e Hülsen 1907 (la Flavia, «sembra» abbandonata), Deglane 1885 (le arcate dello stadio alte circa 20 m a tratti nel 1885, l'esedra in piedi), Lugli 1958 (i marmi tolti nel 1720-22). Fascicolo, sezioni 1, 2, 9, 10.
+- Scelte, dette in scheda e nel commento: gli anni dei tetti si contano dal 700 (`TETTO` `da:700` per domusflavia, domusaugustana, tiberiana), perché l'ultima cura nota è del 686 e la cesura di Augenti è progressiva; dall'800 circa due corpi su tre del piano alto dell'Augustana sono gusci senza tetto (cresta a gradini, un tramezzo più basso, macerie col prato dentro), le stanze a volta del piano basso restano intere, i corpi a due piani sopra di esse perdono il piano alto; le facciate con le finestre alte (oggi in piedi) restano alte; stadio: muri e arcate a circa due terzi, a tratti, senza tetto del portico; dall'847 tutti i corpi del piano alto sono gusci. Il taglio dello shader (`TENUTA` 0,35 Augustana, 0,4 Flavia, 0,5 Tiberiana, 0,3 Apollo) è ridotto, perché la rovina sta nella geometria e il taglio faceva denti triangolari.
+- Geometrie: una per stadio d'anni (fino al 500, 500-789, 790-799, 800-846, dall'847), scambiate; il verde cresce sulla geometria dell'847.
+
+### Punto 2: le facciate ad archi uguali (Tiberiana)
+
+- Fonti: Serlorenzi e altri 2016, fig. 2 (prospetto verso il Foro, guardato: in basso arcate larghe, sopra due ordini di archi alti e stretti, cresta rotta); Lugli 1958 nel fascicolo (tabella della sezione 26: «loggia a due piani su mensole di travertino» di Domiziano sulla fronte del clivo).
+- Fatto: negli ordini sopra il primo gli archi hanno la luce ridotta a 0,62 e l'altezza fino a tre volte la luce (lato nord-ovest, ampliamento verso il Velabro, fronte sulla via Nova); in cima al lato del clivo un secondo piano di loggia sopra il balcone che c'era, con le mensole di travertino sotto tutti e due (solo sul PC). Dall'800 l'ordine più alto è rotto a pezzi di uno-tre archi, ognuno con la sua cresta, e gli archi sopra la cresta mancano; la loggia è spezzata; la corte sul podio è un guscio.
+- Non fatto per mancanza di fonte sulla scena: tabernae a sé lungo la via Nova, finestre, archi murati, edera (resta quella del verde di sempre).
+
+### Punto 3: i muri ciechi (terrazza di Apollo, corte dopo il 363, capo curvo dello stadio)
+
+- Terrazza di Apollo verso il Circo: né il fascicolo né Iacopi e Tedone (tavv. 3 e 8, guardate nel giro sexies) danno arcate o contrafforti; fatti solo filari di tufo (otto filari più scuri di 60 cm, uno ogni due), una risega di travertino a metà, la cornice in cima. Schema.
+- Corte delle Danaidi: dal 600 in rovina (scelta): colonne in piedi (circa 4 su 10), spezzate a varie altezze, rocchi a terra, il muro di fondo basso e rotto; le statue tolte.
+- Capo curvo dello stadio: tre file di archi verso l'interno in tutti gli anni (Platner e Ashby: lo stadio «chiuso da arcate»); in rovina le creste scendono a segmenti.
+
+### Punto 4: la scala della Flavia verso l'arco di Tito
+
+Non fatta: la pianta DAI non la disegna (riserva 831); nessuna altra pianta letta nel fascicolo la colloca.
+
+### Archi tagliati dalla cresta e telefoni
+
+Dove la cresta rotta taglia un arco (arcate dello stadio, ordine più alto della Tiberiana) resta il vano diritto fra i due piloni, fino a 60 cm sotto la cresta: prima l'arco spariva e restava un muro liscio. Solo sul PC; sui telefoni l'arco tagliato non c'è, mancano il tramezzo dei gusci e i rocchi a terra di Apollo, e i fusti hanno sei facce (per stare sotto +0,1% di triangoli).
+
+### Voti: riga / prima / dopo / la veduta che lo prova (fonti / vicino / lontano / rovina → voto)
+
+| Monumento | Prima | Dopo | Veduta che prova ciò che è salito | Che cosa manca per il 7 |
+|---|---|---|---|---|
+| Domus Augustana (con la Flavia) | 8 / 6 / 6 / 5 → 5 | 8 / 6 / 6 / 6 → 6 | rovina: `aug-alto` 800 e 852 (gusci senza tetto, creste a gradini, niente denti) | vicino e lontano: muri lisci e scuri nell'800, creste a lastre diritte, macerie a scatola; da terra non inquadrabile; dal Circo la facciata è quasi intera |
+| Stadio palatino | 8 / 6 / 6 / 6 → 6 | 8 / 7 / 6 / 7 → 6 | vicino: `stadio-capo` 300 (tre file di archi dove c'era un muro cieco); rovina: `stadio-capo` 800 e 852, `aug-alto` 800 (arcate a due terzi a tratti, vani fra i piloni; Deglane accanto) — il 7 della rovina non è sicuro | lontano: dal Circo e da lontano cambia poco; il capo nord, da dentro, resta un muro alto e liscio |
+| Domus Tiberiana | 6 / 5 / 5 / 5 → 5 | 6 / 5 / 6 / 6 → 5 | lontano: `tib-ovest` 300 e `tib-lontano` 800 (ordini diversi, loggia su mensole, ordine in cima rotto); rovina: `tib-alto` 800 (corte a guscio), `tib-lontano` 800 | vicino: da terra (`tg1`, `tg2`) gli archi alti sono solo più stretti, la facciata resta piatta: mancano tabernae, finestre, archi murati (nessuna fonte sulla scena) |
+| Apollo Palatino | 7 / 5 / 5 / 5 → 5 | 7 / 5 / 5 / 6 → 5 | rovina: `apo-corte` 600 e 800 (colonne in piedi, spezzate e a terra; muro di fondo basso) | vicino e lontano: la terrazza da terra non si inquadra e da lontano i filari si leggono appena; il tempio bruciato ha un triangolo scuro (835) |
