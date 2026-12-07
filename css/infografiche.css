@@ -210,7 +210,7 @@
 .ig-icona{transform:scale(.3);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
 .ig-luogo.vis .ig-icona{transform:none}
 .ig-luogo-lab{transition:opacity .4s}
-.ig-luogo-lab.via{opacity:0}
+.ig-luogo-lab.via,.ig-luogo.fuori .ig-luogo-lab{opacity:0}
 .ig-luogo.tevere{opacity:1}
 .ig-n-nome{font-family:var(--ui);font-size:13px;font-weight:600;fill:#F6EBD6;paint-order:stroke;stroke:rgba(10,7,5,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ig-luogo.tevere .ig-n-nome{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;fill:#9CC0CF}
@@ -345,7 +345,7 @@
   .ig-palco{grid-column:1;grid-row:1/span 2;height:auto;min-height:0;align-self:stretch}
   .ig-testa{grid-column:2;grid-row:1;margin-bottom:2px}
   .ig-titolo{font-size:16px}
-  .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0}
+  .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0;overscroll-behavior:contain}
   .ig-lato>*{flex:none}      /* le frasi lunghe (ponte Milvio) non si schiacciano sotto i comandi: la colonna scorre */
   .ig-frase{flex-direction:column;gap:2px;min-height:6.2em;margin:4px 0 8px;font-size:16.5px}
   .ig-frase-anno{font-size:14px}
@@ -756,6 +756,9 @@
 .ig-c-statue.vis{opacity:1}
 .ig-c-croce{fill:none;stroke:#C9A14A;stroke-width:2.4;stroke-linecap:round;opacity:0;transition:opacity .8s}
 .ig-c-croce.vis{opacity:1}
+.ig-c-pianta{opacity:0;transition:opacity .8s;pointer-events:none}.ig-c-pianta.vis{opacity:1}
+.ig-c-pianta-f{fill:rgba(250,245,232,.94);stroke:#B9A67E;stroke-width:1}.ig-c-pianta-t{font-size:12px;fill:#5A4A32}
+.ig-c-pianta-m{fill:#E9DFC7;stroke:#6B5636;stroke-width:3}.ig-c-pianta-ab{fill:#E9DFC7;stroke:#C9A14A;stroke-width:3}.ig-c-pianta-p{stroke:#E9DFC7;stroke-width:4}
 .ig-c-ponteggio{opacity:0;transition:opacity .7s}
 .ig-c-ponteggio.vis{opacity:1}
 .ig-c-ponteggio path{fill:none;stroke:#8C6A44;stroke-width:1.1}
@@ -1256,6 +1259,15 @@
 .ig-aq-v-pala{stroke:#E9D7B0;stroke-width:1.6}
 .ig-aq-v-asse{stroke:#3a2614;stroke-width:2.4}
 @keyframes ig-aq-pale{to{transform:translateY(4.5px)}}
+/* i mulini sulle barche visti dall'alto, col fiume da sinistra (7 dicembre 2026) */
+@keyframes ig-aq-pale-x{to{transform:translateX(4.5px)}}
+@keyframes ig-aq-onda-x{to{transform:translateX(12px)}}
+.ig-aq-v-onda.x{animation-name:ig-aq-onda-x}
+.ig-aq-v-ruota.x{animation-name:ig-aq-pale-x}
+.ig-aq-v-riva{fill:#B9A67E}
+.ig-aq-v-filo{fill:none;stroke:rgba(232,246,251,.55);stroke-width:1.4;stroke-dasharray:6 5}
+.ig-aq-v-fune{fill:none;stroke:#3a2614;stroke-width:1.1;stroke-dasharray:3 2}
+.ig-aq-v-tit-f{fill:rgba(251,246,234,.94);stroke:rgba(31,78,99,.25);stroke-width:1}
 .ig-aq-v-t{font-family:var(--ui);font-size:10.5px;font-weight:600;fill:#F4F8F9;paint-order:stroke;stroke:rgba(30,60,72,.6);stroke-width:2.5px}
 .ig-aq-v-tit{font-family:var(--ui);font-size:12px;font-weight:700;fill:#1F4E63;paint-order:stroke;stroke:rgba(251,246,234,.95);stroke-width:3.5px;stroke-linejoin:round}
 .ig-aq-v-cornice{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;filter:drop-shadow(0 6px 14px rgba(20,40,50,.35))}

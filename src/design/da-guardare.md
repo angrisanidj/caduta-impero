@@ -1056,6 +1056,17 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Fogli: `src/prove/gpal/foglio-rovina-augustana.png` (con la sezione di Deglane accanto), `foglio-rovina-tiberiana.png`, `foglio-rovina-apollo.png` (prima e dopo nel 300, 600, 800, 852, dall'alto, da lontano e, dove si può, da terra).
 - Voti (fonti / vicino / lontano / rovina → voto), prima e dopo: Augustana 8/6/6/5 → 5 diventa 8/6/6/6 → 6; stadio 8/6/6/6 → 6 diventa 8/7/6/7 → 6 (il 7 della rovina non è sicuro); Tiberiana 6/5/5/5 → 5 diventa 6/5/6/6 → 5; Apollo 7/5/5/5 → 5 diventa 7/5/5/6 → 5. Sale il voto solo dell'Augustana; negli altri tre resta giù un parziale che questo giro non ha toccato (si veda `src/testi/topografia-fonti.md`, «Palatino, rovina e facciate»).
 
+## 120. Ritocchi alle infografiche: scritte, telefono coricato, mulini, abside della Curia (dicembre)
+
+- **Scritte che si toccavano**: sul telefono (393) e sul PC (1280) nessuna scritta esce più dal disegno, dal riquadro o finisce sopra un'altra, in tutte le 19. Da guardare: «I barbari» (il 406, «ancora lontani dal Reno»), «Il sacco del 410» (i nomi che non ci stanno ora si spengono), «Campi Catalaunici» (la zona del campo, «si ritira», «Attila» sul bordo), Adrianopoli («bagagli, tesoro, insegne» su due righe), «Roma si svuota» («mura di Aureliano»), il cielo (gli anni sotto i segni), Poitiers (il titolo della scheda, «in silenzio, nella notte»).
+- **Telefono coricato** (812 x 375): la carta del 235 nei «Barbari» e la pianta degli acquedotti un po' più grandi. Il guadagno è piccolo: dimmi se basta.
+- **«I barbari» sul PC**: la colonna di destra ora sta in mezzo all'altezza, non più tutta in alto con il vuoto sotto.
+- **I mulini di Belisario** (acquedotti, quadro «Belisario»): la lente è rifatta, vista dall'alto come la racconta Procopio: il fiume, le pile del ponte, le funi tese da riva a riva, coppie di barche con due mulini ciascuna e la ruota in mezzo che gira, altre coppie in fila verso valle. In basso: «funi, barche, mulini e ruota da Procopio; numero e misure: ipotesi».
+- **Curia, 625-638**: una piccola pianta dell'aula (25,2 x 17,6 m) con l'abside di Onorio I, scritta «abside: schema» (dove stesse e quanto grande fosse non lo dice la fonte). Il testo «chiesa fino al Novecento» è diventato «chiesa per più di mille anni».
+- Dove: apri ogni infografica dal bottone della sua tappa; sul telefono in piedi, coricato e sul PC.
+- Non a posto: nella lente dei mulini al telefono la scritta «numero e forma: ipotesi» è piccola (11 px) e ci passa sopra una fune; nel cielo, a Poitiers, al Pantheon e ad Adrianopoli restano scritte chiare su fondo chiaro (contrasto sotto 4,5) e segni che toccano le scritte; la parte B (malattia, monete, navi, rogo delle selle, morte di Valente) non è fatta (riserve 837-842).
+- Foglio: `src/prove/ginfo/foglio.png` (prima e dopo); la Curia in `src/prove/ginfo/f1280-curia-abside.png`, `f393-curia-abside2.png`, `f812-curia-abside.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

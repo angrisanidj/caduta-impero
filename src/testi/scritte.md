@@ -1,6 +1,6 @@
 # Come finisce un impero · tutte le scritte
 
-Generato da `src/testi.mjs` il 29/11/2026, 12:05:39.
+Generato da `src/testi.mjs` il 07/12/2026, 19:43:16.
 
 **Come correggere.** Ogni scritta sta su una riga e comincia con la sua sigla fra parentesi quadre. Cambia liberamente il testo dopo la sigla; non toccare la sigla e non unire due righe.
 Le citazioni («Voci di allora», citazioni degli storici) sono traduzioni da fonti lette: lì conviene ritoccare solo l'italiano, non il contenuto.
@@ -123,37 +123,47 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [pagina.54] La carta prende come punto di partenza le province romane intorno al 200 d.C. Per l'Italia usa le regioni istituite da Augusto. La base cartografica è il Digital Atlas of the Roman Empire di Johan Åhlfeldt (università di Lund e di Göteborg), con licenza Creative Commons Attribuzione - Condividi allo stesso modo (CC BY-SA). Coste, rilievi e fiumi provengono dai dati di pubblico dominio di Natural Earth. Quando i confini dei regni successivi si discostavano da quelli romani, li abbiamo ridisegnati seguendo i fiumi, i crinali e le città citati nelle fonti. Il tracciato è quindi approssimativo. Nel novembre 2026 abbiamo rivisto i confini, gli spostamenti dei popoli e l'attribuzione delle regioni ai diversi governi. Abbiamo consultato Bury, Ammiano, Zosimo ed Eugippio, oltre a Beda e, per i singoli regni, alle relative voci di Wikipedia. Alcune date sono riportate a memoria. Per la Corsica, i manuali ipotizzano un dominio longobardo dal 725 circa, ma manca una testimonianza diretta. Il dominio dei Franchi è documentato dall'806.
 
-[pagina.55] Per ricostruire Roma abbiamo ripreso da OpenStreetMap il corso del Tevere e il tracciato delle mura (© OpenStreetMap contributors). Partendo da un rilievo moderno del terreno (SRTM), abbiamo ridisegnato i colli alle quote antiche. Nel modello ne abbiamo poi quasi raddoppiato l'altezza. Gli edifici occupano la posizione ricostruita dalle fonti e hanno forme semplificate. Alcune strade moderne conservano percorsi antichi. È il caso di via del Corso, sul tracciato della via Lata, dell'Appia Antica e di via dei Coronari. Nel Foro restano visibili anche tratti dei pavimenti della via Sacra, dell'Argileto, del vico Tusco e del clivo Capitolino. Abbiamo disegnato a mano i tratti mancanti. Nel Foro romano e nei Fori imperiali i resti archeologici permettono di collocare gli edifici. Per gli acquedotti, percorsi e altezze sono ricostruzioni. Il modello genera gli isolati e propone una possibile successione nell'abbandono dei quartieri. Il colore del Tevere, grigio-verde scuro, è una scelta del modello: i poeti antichi lo chiamano «flavus», biondo per la sabbia che porta (Orazio, Odi I 2, 13; Virgilio, Eneide VII 31). Le chiatte che risalgono il fiume senza vele né remi, tirate da buoi con le corde legate al collo, vengono da Procopio (Guerra gotica I 26); il timoniere a poppa e i sacchi di grano da un affresco di Ostia (la nave Isis Geminiana, Musei Vaticani); le barche piccole a remi da Procopio (Guerra gotica II 7). L'uomo che cammina accanto ai buoi è un'ipotesi: Procopio non dice chi li guidava. Misure, forma degli scafi e dei buoi, colori e velocità sono uno schema. Finché l'Emporio è in uso, alla sua banchina stanno ormeggiate alcune chiatte, cariche di sacchi o di marmo oppure vuote, e sulla banchina c'è la merce: le fonti parlano di scale e rampe per scaricare, di anelli d'ormeggio e di marmo scaricato qui. Numero delle barche, carichi e mucchi sono uno schema. Nessuno scarica, perché nessun testo letto descrive il lavoro all'Emporio; e dopo il 271 non si vedono aperture nelle mura verso il fiume, perché le fonti lette non ne nominano.
+[pagina.55] Per ricostruire Roma abbiamo ripreso da OpenStreetMap il corso del Tevere e il tracciato delle mura (© OpenStreetMap contributors). Partendo da un rilievo moderno del terreno (SRTM), abbiamo ridisegnato i colli alle quote antiche. Nel modello ne abbiamo poi quasi raddoppiato l'altezza. Gli edifici occupano la posizione ricostruita dalle fonti e hanno forme semplificate. Alcune strade moderne conservano percorsi antichi. È il caso di via del Corso, sul tracciato della via Lata, dell'Appia Antica e di via dei Coronari. Nel Foro restano visibili anche tratti dei pavimenti della via Sacra, dell'Argileto, del vico Tusco e del clivo Capitolino. Abbiamo disegnato a mano i tratti mancanti. Nel Foro romano e nei Fori imperiali i resti archeologici permettono di collocare gli edifici. Per gli acquedotti, percorsi e altezze sono ricostruzioni. Il modello genera gli isolati e propone una possibile successione nell'abbandono dei quartieri. Il colore del Tevere, grigio-verde scuro, è una scelta del modello: i poeti antichi lo chiamano «flavus», biondo per la sabbia che porta (Orazio, Odi I 2, 13; Virgilio, Eneide VII 31). Le chiatte che risalgono il fiume senza vele né remi, tirate da buoi con le corde legate al collo, vengono da Procopio (Guerra gotica I 26); il timoniere a poppa e i sacchi di grano da un affresco di Ostia (la nave Isis Geminiana, Musei Vaticani); le barche piccole a remi da Procopio (Guerra gotica II 7). L'uomo che cammina accanto ai buoi è un'ipotesi: Procopio non dice chi li guidava. Misure, forma degli scafi e dei buoi, colori e velocità sono uno schema. Finché l'Emporio è in uso, alla sua banchina stanno ormeggiate alcune chiatte, cariche di sacchi o di marmo oppure vuote, e sulla banchina c'è la merce: le fonti parlano di scale e rampe per scaricare, di anelli d'ormeggio e di marmo scaricato qui. Numero delle barche, carichi e mucchi sono uno schema. Nessuno scarica, perché nessun testo letto descrive il lavoro all'Emporio; e dopo il 271 non si vedono aperture nelle mura verso il fiume, perché le fonti lette non ne nominano. Dietro l'Emporio ci sono i magazzini che le fonti collocano: quelli di Galba, di cui Platner e Ashby danno posto, misure e tre cortili con i colonnati, e quelli di Seio, di cui danno solo il posto; sulla riva destra le cantine del vino della Farnesina, sepolte nel 271 dal terrapieno delle mura. Altezze, celle, tetti e i magazzini di Seio interi sono uno schema. I cataloghi del IV secolo contano altri magazzini regione per regione, ma non dicono dove stavano né com'erano: per questo non li abbiamo disegnati. Dalla bocca della Cloaca Massima esce nel fiume una lingua d'acqua scura che la corrente porta a valle; dopo il 536, senza acquedotti, resta un filo: forma, colore e quantità sono uno schema. Sulle arcate degli acquedotti il canale era coperto (Vitruvio), e l'acqua non si vede; si vede dove usciva: nella vasca davanti ai trofei di Mario, nelle vasche dei quartieri, dove scorre e trabocca (Frontino), e nella fontana dell'atrio di San Pietro. Getto, increspature, velo che trabocca e misure delle vasche sono uno schema.
 
-[pagina.56] Per i ponti, posizioni, misure e date vengono da Platner e Ashby e da Procopio. Le strade che li raggiungono seguono le vie moderne che ne hanno preso il posto: sono ipotesi. Il ponte Fabricio sta dove il fiume del modello lo permette, circa 140 metri a sud della posizione vera. La posizione del ponte Sublicio è discussa. L'arco di Valentiniano stava all'ingresso del ponte Aurelio dalla parte del Campo Marzio: la sua forma è generica. Il ponte Aurelio fu rotto nel 772 o pochi anni dopo: le fonti non concordano. La piazza davanti al Pantheon ha le misure degli scavi dell'Ottocento. Il portico est è attestato, quello ovest è probabile. A nord non c'era un portico: la piazza finiva su una strada. Non sappiamo che cosa ne restasse quando il Pantheon divenne chiesa. L'arco detto «della Pietà», ricordato dalle guide medievali, non è disegnato: non si sa dove stesse. Il tempio di Claudio guarda a ovest, come nel disegno di un pezzo perduto della pianta marmorea; una lettura più vecchia lo voleva rivolto a nord. La scalinata verso il Colosseo è ricordata dai resti, ma non se ne conoscono misure e posizione. Anche le vie corte che portano al Pantheon, a Santa Maria Maggiore, a Santa Sabina e al tempio di Claudio sono ipotesi. Le grandi piattaforme (tempio di Claudio, tempio di Venere e Roma, terme di Traiano e di Costantino) sono attestate; i muri che le sostengono sono ricostruiti.
+[pagina.56] Per i ponti, posizioni, misure e date vengono da Platner e Ashby e da Procopio. Le strade che li raggiungono seguono le vie moderne che ne hanno preso il posto: sono ipotesi. Il ponte Fabricio sta dove il fiume del modello lo permette, circa 140 metri a sud della posizione vera. La posizione del ponte Sublicio è discussa. L'arco di Valentiniano stava all'ingresso del ponte Aurelio dalla parte del Campo Marzio: la sua forma è generica. Il ponte Aurelio fu rotto nel 772 o pochi anni dopo: le fonti non concordano. La piazza davanti al Pantheon ha le misure degli scavi dell'Ottocento. Il portico est è attestato, quello ovest è probabile. A nord non c'era un portico: la piazza finiva su una strada. Non sappiamo che cosa ne restasse quando il Pantheon divenne chiesa. L'arco detto «della Pietà», ricordato dalle guide medievali, non è disegnato: non si sa dove stesse. Il tempio di Claudio guarda a ovest, come nel disegno di un pezzo perduto della pianta marmorea; una lettura più vecchia lo voleva rivolto a nord. La scalinata verso il Colosseo è ricordata dai resti, ma non se ne conoscono misure e posizione. Anche le vie corte che portano al Pantheon, a Santa Maria Maggiore, a Santa Sabina e al tempio di Claudio sono ipotesi. Le grandi piattaforme (tempio di Claudio, tempio di Venere e Roma, terme di Traiano e di Costantino) sono attestate; i muri che le sostengono sono ricostruiti. Al Vaticano, prima della basilica, ci sono il circo di Gaio e Nerone, ormai in disuso, e la fila di tombe lungo la via a nord del circo. Il posto del circo viene da Platner e Ashby e da Lanciani, che fanno poggiare il fianco sud della basilica sui suoi muri; altri studiosi lo spostano più a sud. Altezze dei muri, numero e misure delle tombe sono uno schema. Dal 320 le tombe affondano sotto il cantiere di Costantino. Gli obelischi in piedi ancora oggi hanno la tinta che mostrano le fotografie: un granito rosato e spento.
 
 [pagina.57] Le persone in città cambiano veste con l'epoca. Abbiamo disegnato solo ciò che le fonti mostrano: capi, lunghezze, mantelli, copricapi. Per il III secolo seguiamo il fregio dell'arco di Costantino: tunica al ginocchio, mantello sulle spalle, toga per i senatori; i soldati hanno elmo con cresta, scudo tondo e lancia. Per il IV-VI secolo seguiamo il Codice Teodosiano (tunica e mantello chiuso, il cappuccio degli schiavi) e i mosaici romani datati (Santa Maria Maggiore, la vedova Turtura nella catacomba di Commodilla). Per il VII-IX secolo seguiamo gli affreschi e i mosaici di Roma (Santa Maria Antiqua, Santa Prassede, San Marco), la descrizione dei ritratti nella vita di Gregorio Magno e, per i Franchi, Eginardo. Sono ipotesi le vesti delle donne del III secolo, dei poveri, dei preti e dei soldati dopo il VI secolo: per loro usiamo forme semplici e i colori della lana non tinta. Anche gli altri colori sono di lana non tinta, tranne quelli che le fonti danno: le vesti scure delle donne nel IV-VI secolo, i mantelli castagna e rosso-bruno, il velo bianco e la dalmatica bianca dei secoli VII-IX. Pose e volti sono indicativi.
 
-[pagina.58] Anche la gente per strada segue le fonti. Il numero delle figure dipende dalla stima della popolazione: ogni figura vale molte persone, nella stessa proporzione in ogni secolo. Per questo nel III e nel IV secolo le strade sono piene e dal VI secolo quasi vuote. Le figure camminano sulle vie principali e vicino alle case abitate; dove le case sono abbandonate non passa quasi nessuno. Quante figure ci sono in ogni strada è un'ipotesi. Dalle fonti vengono i luoghi dove la gente si raccoglieva, e fino a quando: i fori; le terme, frequentate secondo Ammiano e il Digesto e chiuse quando i Goti tagliano gli acquedotti nel 537 (Procopio); l'Emporio sul Tevere, il mercato del vino, dell'olio e del grano, finché il modello lo tiene in uso; i mendicanti davanti a San Pietro, a cui Teodorico dava il grano (Procopio); i poveri e i pellegrini ai gradini di San Pietro al tempo di Leone III e l'ospizio di Belisario sulla via Lata (Liber Pontificalis). I banchi, le anfore e i sacchi dell'Emporio sono uno schema. Chi stava davanti alle diaconie è un'ipotesi. Altri mercati sono attestati, come il foro dei maiali e il mercato di Livia, ma non li disegniamo: nel modello al loro posto ci sono le case. Non disegniamo nemmeno il pane distribuito «dai gradini»: le leggi lo nominano, ma non dicono dove. Una legge della tarda Repubblica, la Tabula Heracleensis, vietava i carri in città di giorno, salvo quelli per i templi, le opere pubbliche, le macerie e il letame. Non sappiamo se valesse ancora nel III secolo. Per questo di giorno ci sono pochi carri, soprattutto accanto ai cantieri, e di notte qualcuno in più. Carri a buoi, muli col basto e banchi hanno forme generiche. Di notte la città è buia: nessuna fonte parla di luci per le strade. Le ronde dei vigili compaiono solo di notte e solo nel III secolo, perché le descrive il Digesto; dopo, le fonti lette non le nominano più. Una parte dalla caserma della prima coorte, sulla via Lata, e scende fino al Foro; l'altra parte dal posto di guardia di Trastevere, presso San Crisogono, e va verso il fiume. I due posti sono certi; il percorso è uno schema. Il Digesto dice che il prefetto gira tutta la notte con uncini e asce, e questi li portano. Il lume invece non lo nomina nessuna fonte letta: c'è solo perché di notte la ronda si veda. Negli anni degli assedi (408-410, 472, 537-538, 545-546, 593) la gente per strada si dirada; dopo il dicembre 546 Roma resta vuota per «quaranta giorni o più», come scrive Marcellino Conte. Se sul dispositivo sono ridotte le animazioni, la gente c'è ma sta ferma.
+[pagina.58] Anche la gente per strada segue le fonti. Il numero delle figure dipende dalla stima della popolazione: ogni figura vale molte persone, nella stessa proporzione in ogni secolo. Per questo nel III e nel IV secolo le strade sono piene e dal VI secolo quasi vuote. Le figure camminano sulle vie principali e vicino alle case abitate; dove le case sono abbandonate non passa quasi nessuno. Quante figure ci sono in ogni strada è un'ipotesi. Dalle fonti vengono i luoghi dove la gente si raccoglieva, e fino a quando: i fori; le terme, frequentate secondo Ammiano e il Digesto e chiuse quando i Goti tagliano gli acquedotti nel 537 (Procopio); l'Emporio sul Tevere, il mercato del vino, dell'olio e del grano, finché il modello lo tiene in uso; i mendicanti davanti a San Pietro, a cui Teodorico dava il grano (Procopio); i poveri e i pellegrini ai gradini di San Pietro al tempo di Leone III e l'ospizio di Belisario sulla via Lata (Liber Pontificalis). I banchi, le anfore e i sacchi dell'Emporio sono uno schema. Chi stava davanti alle diaconie è un'ipotesi. Altri mercati sono attestati, come il foro dei maiali e il mercato di Livia, ma non li disegniamo: nel modello al loro posto ci sono le case. Non disegniamo nemmeno il pane distribuito «dai gradini»: le leggi lo nominano, ma non dicono dove. Una legge della tarda Repubblica, la Tabula Heracleensis, vietava i carri in città di giorno, salvo quelli per i templi, le opere pubbliche, le macerie e il letame. Non sappiamo se valesse ancora nel III secolo. Per questo di giorno ci sono pochi carri, soprattutto accanto ai cantieri, e di notte qualcuno in più. Carri a buoi, muli col basto e banchi hanno forme generiche; il carro a due ruote piene somiglia a quello di un rilievo antico disegnato nel dizionario di Anthony Rich. Sotto archi e porte i carri passano nel fornice. Dal 350 al 400 per le vie passa anche qualche lettiga chiusa, portata a spalla da sei schiavi con un altro davanti che fa largo: Ammiano descrive matrone che corrono per tutta la città «col capo coperto e in lettighe chiuse», e il dizionario di Smith dà il tetto di cuoio, le tende, le stanghe sulle spalle e lo schiavo davanti. Quante sono, il colore delle tende, la traversa per il sesto portatore e gli anni di fine sono scelte nostre. Le fontane dei quartieri sono vasche di lastre di pietra di circa due metri per uno e mezzo con un pilastrino e la bocca, come quelle che restano a Pompei e a Ercolano: a Roma le misure non le conosciamo. Stanno accanto alle case, quasi sempre all'angolo, mai sulla via, sul marciapiede o in un vicolo; dove stessero davvero non si sa. In un'insula abitata su quattro, fino al 600, davanti a una delle botteghe c'è un bancone di muratura col piano di marmo e le bocche dei vasi, come quelli di Ostia e di Pompei; quante botteghe ne avessero non lo sappiamo. Sulla via non mettiamo banchi né merce: Marziale racconta che dopo un editto di Domiziano ogni bottegaio «sta sulla sua soglia». Di notte la città è buia: nessuna fonte parla di luci per le strade. Le ronde dei vigili compaiono solo di notte e solo nel III secolo, perché le descrive il Digesto; dopo, le fonti lette non le nominano più. Una parte dalla caserma della prima coorte, sulla via Lata, e scende fino al Foro; l'altra parte dal posto di guardia di Trastevere, presso San Crisogono, e va verso il fiume. I due posti sono certi; il percorso è uno schema. Il Digesto dice che il prefetto gira tutta la notte con uncini e asce, e questi li portano. Il lume invece non lo nomina nessuna fonte letta: c'è solo perché di notte la ronda si veda. Negli anni degli assedi (408-410, 472, 537-538, 545-546, 593) la gente per strada si dirada; dopo il dicembre 546 Roma resta vuota per «quaranta giorni o più», come scrive Marcellino Conte. Se sul dispositivo sono ridotte le animazioni, la gente c'è ma sta ferma.
 
 [pagina.59] In alcune tappe, una sì e una no fra il 235 e il 507, nel Circo Massimo si corre: quattro quadrighe, una per ciascuna delle quattro squadre (verde, rossa, azzurra, bianca), partono dai cancelli a ovest e fanno sette giri tenendo la spina a sinistra, come scrivono Cassiodoro e il dizionario di Smith. Velocità, sorpassi, chi vince, la forma dei carri, la polvere e quanta gente sta sulle gradinate sono uno schema. Dopo il 507 non mostriamo corse: l'ultima notizia, Totila che guarda le corse nel 549 o 550, non dice dove si corse. Nello stadio di Domiziano, solo nel 235, sei atleti nudi corrono a piedi: Svetonio dice che lì si facevano le corse dell'agone Capitolino, e Censorino che l'agone si teneva ancora nel 238; fino a quando si gareggiò non lo sappiamo.
 
-[pagina.60] L'indicatore «Occidente governato da Roma» mostra quanta parte del territorio occidentale era ancora sotto il controllo di Roma. Il totale di riferimento è la superficie dell'Occidente sulla nostra carta, circa 2,7 milioni di km². Come si confronta questo dato con quelli degli storici? Per l'intero impero le cifre sono vicine. Intorno al 200 le province dell'atlante di Åhlfeldt coprono 4,9 milioni di km², che scendono a 4,5 senza Mesopotamia, Dacia e Agri Decumates. Nel 1979 Rein Taagepera, usando l'atlante storico di Shepherd, calcolò 4,6 milioni di km² per il 138, 4,5 per il 275 e 4,4 per il 390. La differenza emerge quando si considerano separatamente Oriente e Occidente dopo la divisione del 395. Taagepera parla di «due parti pressoché uguali». Stima 2 milioni di km² per l'Occidente e 2,1 per l'Oriente, con un margine di 0,3 milioni per l'Oriente. Le sue cifre arrotondate danno un totale di 4,1 milioni, contro i 4,4 stimati per il 390. Sulla nostra carta l'Oriente misura 1,9 milioni e l'Occidente 2,7, circa un terzo in più della sua stima per l'Occidente.
+[pagina.60] Nell'arena del Ludus Magnus, di giorno e fino al 403, alcuni uomini si allenano: due coppie si battono con la spada di legno, col maestro accanto, e sul computer altri due colpiscono un palo piantato nella sabbia. Le spade di legno, i maestri e il palo vengono dal dizionario di Smith e da Giovenale; quanti erano, le vesti, il ritmo dei colpi e il bastone del maestro sono uno schema. Nell'anfiteatro Castrense, fino al 270, due coppie si allenano senza pubblico: le fonti lette non dicono che cosa vi si desse, e mostriamo soltanto ciò a cui un anfiteatro serviva. L'anfiteatro Castrense stava nel parco del palazzo imperiale del Sessorio, con il circo Variano, il palazzo e gli Horti Spei Veteris (Lanciani): i viali che li uniscono, il viale d'ingresso dalla via Labicana, i confini del parco e i suoi alberi sono uno schema, perché nessuna fonte letta li descrive. Lo stesso vale per i viali e gli alberi degli horti di Domizia, attorno al mausoleo di Adriano.
 
-[pagina.61] Nel grafico la linea continua indica i valori misurati, quella tratteggiata le stime. Nel novembre 2026 abbiamo confrontato con le fonti i testi delle tappe, le schede dei monumenti e le didascalie degli eventi. Le schede indicano anche i punti su cui mancano informazioni o gli studiosi sono divisi.
+[pagina.61] L'indicatore «Occidente governato da Roma» mostra quanta parte del territorio occidentale era ancora sotto il controllo di Roma. Il totale di riferimento è la superficie dell'Occidente sulla nostra carta, circa 2,7 milioni di km². Come si confronta questo dato con quelli degli storici? Per l'intero impero le cifre sono vicine. Intorno al 200 le province dell'atlante di Åhlfeldt coprono 4,9 milioni di km², che scendono a 4,5 senza Mesopotamia, Dacia e Agri Decumates. Nel 1979 Rein Taagepera, usando l'atlante storico di Shepherd, calcolò 4,6 milioni di km² per il 138, 4,5 per il 275 e 4,4 per il 390. La differenza emerge quando si considerano separatamente Oriente e Occidente dopo la divisione del 395. Taagepera parla di «due parti pressoché uguali». Stima 2 milioni di km² per l'Occidente e 2,1 per l'Oriente, con un margine di 0,3 milioni per l'Oriente. Le sue cifre arrotondate danno un totale di 4,1 milioni, contro i 4,4 stimati per il 390. Sulla nostra carta l'Oriente misura 1,9 milioni e l'Occidente 2,7, circa un terzo in più della sua stima per l'Occidente.
 
-[pagina.62] Le case lasciate non spariscono. Prima restano in piedi: cade l'intonaco, mancano le tegole, le finestre restano vuote, cresce l'erba. Poi crollano il tetto e i piani alti. Alla fine restano muri bassi e cumuli di macerie, coperti di rovi. Le fonti parlano di case e chiese «in rovina», di orti accanto alle case e di bestie al pascolo, non di una città tornata campagna. Gli orti e le vigne vengono dalle fonti in quattro luoghi: presso le terme di Agrippa (599), davanti a Santa Sabina (598-599), attorno a Santa Susanna, con un orto a vigna (al tempo di Sergio I, 687-701), e presso il portico di San Pietro (al tempo di Leone IV, 847-855). Nell'atrio di San Paolo, prima che Adriano I lo facesse lastricare, l'erba cresceva e ci pascolavano buoi e cavalli: lo mostriamo dal 715 al 771, perché le date esatte non si sanno. Gli altri orti sono ipotesi. Sono ipotesi anche quali quartieri si svuotano per primi, quanto restano in piedi le case, quanto si abbassano le rovine e quanto in fretta crescono le piante. Nessuna fonte antica dice quali piante crescessero sulle rovine: abbiamo preso fico, olmo, rovo, lentisco, sambuco nano, valeriana rossa ed edera da un elenco delle piante del Colosseo scritto nel 1855. Le rovine cambiano col quartiere: dove le insulae erano alte e fitte, come nella Suburra, restano più spesso alti gusci di mattoni con le macerie nei vicoli; le domus dei colli diventano cumuli bassi con qualche colonna; le case basse dei margini si riducono a tracce. È un'ipotesi del modello: nessuna fonte dice come caddero i singoli quartieri. Anche l’edera, i cespugli e l’erba cresciuti sui monumenti lasciati sono una resa: quanto verde, e in quanto tempo, nessuna fonte lo misura. Ciò che è ancora in piedi oggi, nel modello è in piedi anche nell’800. Nella veduta d’insieme dei secoli tardi i muri dei grandi monumenti sono un poco schiariti e la luce è più bassa, perché le rovine si leggano da lontano; per lo stesso motivo, solo da lontano, le case abitate, i loro orti e le chiese in uso hanno tinte un poco più chiare e vive, e il fumo e i lumi della notte sono più grandi: è una scelta di resa, non un dato. Le chiese minori sono fatte una per una con Armellini (Le chiese di Roma, 1891): una navata o tre, abside, portico, atrio, monastero accanto, e cambiano forma nell'anno in cui la fonte dice che furono rifatte (per esempio Santa Cecilia e Santa Prassede, titoli attestati nel 499 e rifatte da Pasquale I verso l'820). Posto, asse e misure vengono dalla chiesa di oggi su OpenStreetMap quando la fonte non dice che la chiesa antica era diversa; altezze, finestre, il lato del monastero, il corpo basso accanto alle diaconie e l'anno dentro un pontificato sono scelte nostre. Dodici chiese non hanno un contorno utile e stanno al loro punto con un asse scelto; per quindici la fonte letta non descrive l'edificio, e la forma (di solito una navata con un piccolo portico, o il tipo della diaconia o del monastero) è uno schema. Dal V secolo le pietre si scuriscono e si macchiano con gli anni, anche dove l’edificio è in uso: marmi, travertini, intonaci, mattoni e tufi, sui ponti, sulle mura, sugli archi, sull’isola Tiberina e nelle chiese. Tornano chiare solo dove una fonte dice che l’edificio fu restaurato, o dove è costruito nuovo; dove la fonte dice rifatti il tetto e le travi, come a San Pietro, San Paolo, al Laterano e a Santa Maria Maggiore sotto Adriano I, i coppi tornano nuovi anche se i muri restano vecchi. Il colore delle mura di Aureliano, un mattone rosso che cambia da un tratto all’altro, è una nostra scelta: la fonte dice solo che il paramento era di mattoni, in gran parte di recupero. Sulle creste delle mura mai rifatte cresce l’erba. Quanto e quando è una scelta di resa: nessuna fonte letta descrive il colore delle pietre. Procopio, verso il 550, scrive solo che i Romani avevano conservato gli edifici della città.
+[pagina.62] Nel grafico la linea continua indica i valori misurati, quella tratteggiata le stime. Nel novembre 2026 abbiamo confrontato con le fonti i testi delle tappe, le schede dei monumenti e le didascalie degli eventi. Le schede indicano anche i punti su cui mancano informazioni o gli studiosi sono divisi.
 
-[pagina.63] Le strade di Roma erano lastricate di selce, cioè di lava basaltica in pietre poligonali, con i marciapiedi ai lati: lo dicono Livio e i resti descritti da Platner e Ashby. La misura delle pietre e dei marciapiedi è uno schema. Le vie le teneva in ordine chi ci abitava: per questo, nel modello, una strada si guasta quando le case attorno vengono lasciate. Prima cresce l'erba fra le pietre, poi le pietre si smuovono e mancano, la terra e le macerie le coprono, e alla fine resta un sentiero in mezzo all'erba. Restano battute le vie dei percorsi da porta a porta dell'Itinerario di Einsiedeln, verso l'800. Come e in quanto tempo un lastricato si rovinasse nessuna fonte lo racconta: è uno schema.
+[pagina.63] Le case lasciate non spariscono. Prima restano in piedi: cade l'intonaco, mancano le tegole, le finestre restano vuote, cresce l'erba. Poi crollano il tetto e i piani alti. Alla fine restano muri bassi e cumuli di macerie, coperti di rovi. Le fonti parlano di case e chiese «in rovina», di orti accanto alle case e di bestie al pascolo, non di una città tornata campagna. Gli orti e le vigne vengono dalle fonti in quattro luoghi: presso le terme di Agrippa (599), davanti a Santa Sabina (598-599), attorno a Santa Susanna, con un orto a vigna (al tempo di Sergio I, 687-701), e presso il portico di San Pietro (al tempo di Leone IV, 847-855). Nell'atrio di San Paolo, prima che Adriano I lo facesse lastricare, l'erba cresceva e ci pascolavano buoi e cavalli: lo mostriamo dal 715 al 771, perché le date esatte non si sanno. Gli altri orti sono ipotesi. Sono ipotesi anche quali quartieri si svuotano per primi, quanto restano in piedi le case, quanto si abbassano le rovine e quanto in fretta crescono le piante. Nessuna fonte antica dice quali piante crescessero sulle rovine: abbiamo preso fico, olmo, rovo, lentisco, sambuco nano, valeriana rossa ed edera da un elenco delle piante del Colosseo scritto nel 1855. Le rovine cambiano col quartiere: dove le insulae erano alte e fitte, come nella Suburra, restano più spesso alti gusci di mattoni con le macerie nei vicoli; le domus dei colli diventano cumuli bassi con qualche colonna; le case basse dei margini si riducono a tracce. È un'ipotesi del modello: nessuna fonte dice come caddero i singoli quartieri. Le rovine delle case sono disegnate guardando quelle di Ostia e l'insula dell'Ara Coeli come si vedono oggi: muri spessi senza tetto né solai, file di finestre vuote, le porte delle botteghe che restano per ultime; nelle domus muri bassi, qualche colonna in piedi e i rocchi a terra. In che ordine e in quanto tempo cadessero le case di Roma nessuna fonte letta lo dice: è uno schema. Anche l’edera, i cespugli e l’erba cresciuti sui monumenti lasciati sono una resa: quanto verde, e in quanto tempo, nessuna fonte lo misura. Gli alberi hanno la sagoma della loro specie (il pino a ombrello, il cipresso a fuso, il leccio tondo e scuro) e non superano l’altezza che queste piante hanno oggi: forma e chioma sono una resa regolata su fotografie e quadri dell’Ottocento. I tetti di legno degli edifici lasciati cadono con una regola unica, scelta da noi: nessuna fonte letta dice quando caddero, e le fonti dicono solo che anche nelle chiese curate le travi, dopo secoli, stavano per cadere. Nel modello un tetto che nessuno ripara perde le prime tegole dopo 60-80 anni, metà in 150, e dopo 250 anni non c’è più; non cadono le volte di calcestruzzo, e un tetto di bronzo regge finché il bronzo non viene portato via. Ciò che è ancora in piedi oggi, nel modello è in piedi anche nell’800. Nella veduta d’insieme dei secoli tardi i muri dei grandi monumenti sono un poco schiariti e la luce è più bassa, perché le rovine si leggano da lontano; per lo stesso motivo, solo da lontano, le case abitate, i loro orti e le chiese in uso hanno tinte un poco più chiare e vive, e il fumo e i lumi della notte sono più grandi: è una scelta di resa, non un dato. Anche la luce nelle ombre è una resa: le facce che il sole non tocca prendono la luce del cielo e quella che rimanda il suolo, e la curva dei toni le tiene leggibili, come nelle fotografie di Roma in pieno sole (una faccia in ombra vale circa un terzo o metà della stessa faccia al sole); porte e finestre disegnate sono un bruno scuro, non un buco nero. Anche le file di tegole e coppi sui tetti, i conci dei muri di pietra (di 1,2 per 0,6 metri) e i filari dei muri di mattone, che si vedono solo da vicino, sono un disegno a misura d'uomo con misure prese a occhio, non il rilievo dei singoli monumenti. I tetti di bronzo, come quelli del Pantheon e della basilica Ulpia, hanno il bruno a macchie del bronzo rimasto all'aria: anche questo è una resa nostra. Negli anni tardi i giunti fra i blocchi si aprono e il sotto delle cornici si scurisce: anche questa è una resa nostra, regolata su fotografie dell'Ottocento dell'arco di Costantino e del tempio di Adriano. Le chiese minori sono fatte una per una con Armellini (Le chiese di Roma, 1891): una navata o tre, abside, portico, atrio, monastero accanto, e cambiano forma nell'anno in cui la fonte dice che furono rifatte (per esempio Santa Cecilia e Santa Prassede, titoli attestati nel 499 e rifatte da Pasquale I verso l'820). Posto, asse e misure vengono dalla chiesa di oggi su OpenStreetMap quando la fonte non dice che la chiesa antica era diversa; altezze, finestre, il lato del monastero, il corpo basso accanto alle diaconie e l'anno dentro un pontificato sono scelte nostre. Dodici chiese non hanno un contorno utile e stanno al loro punto con un asse scelto; per quindici la fonte letta non descrive l'edificio, e la forma (di solito una navata con un piccolo portico, o il tipo della diaconia o del monastero) è uno schema. Dal V secolo le pietre si scuriscono e si macchiano con gli anni, anche dove l’edificio è in uso: marmi, travertini, intonaci, mattoni e tufi, sui ponti, sulle mura, sugli archi, sull’isola Tiberina e nelle chiese. Tornano chiare solo dove una fonte dice che l’edificio fu restaurato, o dove è costruito nuovo; dove la fonte dice rifatti il tetto e le travi, come a San Pietro, San Paolo, al Laterano e a Santa Maria Maggiore sotto Adriano I, i coppi tornano nuovi anche se i muri restano vecchi. Le mura di Aureliano hanno il colore del mattone che si vede oggi nei tratti antichi, misurato su fotografie presso porta Ardeatina, porta San Sebastiano e porta Asinaria: un fulvo aranciato, non un rosso acceso. Cambia un poco da un tratto all’altro, perché la fonte dice che i mattoni erano in gran parte di recupero, quindi di cotture diverse. Che nel III secolo fossero della stessa tinta, solo più puliti, è una nostra scelta: il mattone di oggi ha più di diciassette secoli di patina. Sulle creste delle mura mai rifatte cresce l’erba. Il raddoppio dell’altezza delle mura, nel modello, è di Massenzio, fra il 307 e il 312, come per Richmond (1930) e Todd (1978), le sole opere sulle mura che abbiamo letto; studi più recenti lo danno a Onorio, nel 401-403, e la scheda delle mura lo dice. Sui danni di Totila nel 546 le fonti divergono: un terzo delle mura per Procopio, solo la faccia esterna per Richmond; il modello prende il numero di Procopio e il tipo di danno di Richmond. Quanto e quando è una scelta di resa: nessuna fonte letta descrive il colore delle pietre. Procopio, verso il 550, scrive solo che i Romani avevano conservato gli edifici della città.
 
-[pagina.64] Le case sono di tre specie. Le insulae, i caseggiati d'affitto, non superano i 60 piedi, circa 18 metri: è il limite di Traiano, che però conosciamo da una sola fonte, scritta tre secoli dopo. A terra hanno le botteghe con la finestrella del mezzanino, come negli scavi di Ostia; lungo le vie più larghe hanno un portico, come vuole Tacito dopo l'incendio del 64, ma quali vie lo avessero è un'ipotesi. Nelle insulae c'era molto legno. Vitruvio parla dei muri a graticcio, di travi e intonaco, che «bruciano come torce». Erodiano racconta che nell'incendio del 238 il fuoco corse per la città perché molte case erano in gran parte di legno, e molte avevano balconi di legno. Per questo una parte delle insulae, soprattutto le più alte, ha l'ultimo piano a graticcio, e alcune hanno un balcone di legno al primo piano, come quello trovato a Ostia. Quante fossero, dove stessero il graticcio e il balcone e che forma avessero è uno schema. Quando la casa è lasciata il legno cade per primo; nei muri in rovina restano i buchi delle travi. Le domus dei ricchi sono basse, chiuse verso la strada, con l'atrio e il giardino a colonne: il fronte cieco è quello delle case di Pompei. I cataloghi del IV secolo contano 1.790 domus e 46.602 insulae, ma un'insula era forse un appartamento e non un palazzo: per questo nel modello c'è una domus ogni venti case, più spesso sui colli e nelle regioni dove i cataloghi ne contano di più. Gli horti, i grandi giardini dei colli, hanno gli edifici e l'acqua che le fonti nominano per ciascuno; forme, misure e posti sono ricostruiti, e quando le fonti tacciono abbiamo supposto che fossero abbandonati nel 537.
+[pagina.64] Le strade di Roma erano lastricate di selce, cioè di lava basaltica in pietre poligonali, con i marciapiedi ai lati: lo dicono Livio e i resti descritti da Platner e Ashby. La misura delle pietre e dei marciapiedi è uno schema. Le vie le teneva in ordine chi ci abitava: per questo, nel modello, una strada si guasta quando le case attorno vengono lasciate. Prima cresce l'erba fra le pietre, poi le pietre si smuovono e mancano, la terra e le macerie le coprono, e alla fine resta un sentiero in mezzo all'erba. Restano battute le vie dei percorsi da porta a porta dell'Itinerario di Einsiedeln, verso l'800. Come e in quanto tempo un lastricato si rovinasse nessuna fonte lo racconta: è uno schema. Dove una via corre di traverso su un pendio, il modello le scava un ripiano nel terreno. Sotto l'Aventino la via per Ostia correva fra il colle e il fiume, dicono Platner e Ashby, ma larghezza, quota e fianchi del ripiano sono uno schema. Il clivo Capitolino saliva in media di un metro ogni otto, dicono Platner e Ashby. Nel modello i colli sono quasi due volte più alti del vero, e la salita è più ripida: una rampa continua che sale al più di un metro ogni quattro, tagliata nel colle o portata su un terrapieno con le scarpate ai lati. Così anche la salita del clivo Palatino verso l'arco di Tito. Rampe, tagli e terrapieni sono uno schema: delle sostruzioni vere le fonti lette non danno la forma. Anche le terrazze ad archi, i giardini e le case sui fianchi del Palatino sono uno schema: le fonti dicono che lì c'erano edifici fino al Circo, non quali né dove. Sulla cima sono uno schema il contorno lastricato dell'Area Palatina, la forma della casa di Livia e della capanna di Romolo, il numero delle colonne del portico delle Danaidi e il disegno delle aiuole del giardino nello stadio.
 
-[pagina.65] Dall'VIII secolo le case abitate non sono più insulae né domus: sono case semplici a uno o due piani, come quelle scavate nel Foro di Nerva (metà del IX secolo), nella Basilica Emilia e nel Foro di Cesare da Roberto Meneghini e Riccardo Santangeli Valenzani, con il piano terra di blocchi presi dai monumenti, il piano di sopra di mattoni e la scala esterna, oppure una stanza sola con i muri di argilla, e attorno l'orto e il pozzo. Quando le case romane siano state sostituite gli scavi non lo dicono: nel modello avviene casa per casa fra il 690 e l'805, e prima le case ancora abitate si abbassano e si rappezzano; misure, finestre, colori, il tetto di scandole (da una carta del 1012) o di paglia e le case costruite dentro i muri di case romane in rovina sono uno schema. Ogni gruppo di case attorno a un cortile sta per le famiglie di un isolato: quante case abbia è uno schema (la gente dell'anno divisa per gli isolati abitati, con otto persone per casa, nostra stima, finché c'è posto).
+[pagina.65] Fuori dalle porte le vie passavano fra le tombe: l'Appia, dicono Platner e Ashby, era fiancheggiata da tombe e colombari dentro e fuori le mura, e così la Latina, la Flaminia e la Salaria. Quali tombe fossero e dove stesse ognuna le fonti non lo dicono. Nel modello, lungo queste quattro vie, ci sono file di tombe senza nome di cinque specie, prese da fotografie delle tombe che restano sull'Appia (altari di pietra, edicole di mattone col tetto, tombe a torre, tamburi rotondi su un dado, recinti): posti, numero, misure e tinte sono uno schema, e così lo spoglio di una parte di esse dal VI secolo. Le tombe con un nome, come quella di Lucilio Peto sulla Salaria, stanno dove sono i resti.
 
-[pagina.66] Quanto è fitto ogni quartiere segue, con prudenza, i cataloghi del IV secolo: dove contano più insulae per ettaro le case sono più alte e vicine, dove ne contano poche ci sono più case basse. Ma quei numeri non possono contare palazzi, perché darebbero al Palatino, tutto occupato dal palazzo imperiale, più case che a ogni altra regione: lì abbiamo messo solo domus, e la Suburra è la più fitta perché le fonti la dicono affollata, non per un numero. Il fumo delle case, dei forni del pane (i cataloghi ne contano da 15 a 25 per regione), delle terme e delle calcare, le fontane dei quartieri (i cataloghi ne contano 1.352) e i lumi della notte sono uno schema: quanti e dove l'abbiamo deciso noi, ma seguono gli abitanti, e dove le case sono lasciate si spengono e le vasche restano asciutte.
+[pagina.66] Fra le vie principali passano i vicoli. Che ci fossero lo dicono le fonti: Tacito racconta che prima dell'incendio del 64 Roma aveva vie strette e piene di curve, e che dopo furono tracciate in file ordinate. Il dizionario delle antichità dello Smith spiega l'angiportus: un vicolo stretto fra due file di case, che poteva anche finire contro una casa. Secondo il giurista Gaio la legge delle Dodici Tavole voleva una via larga otto piedi in rettilineo, circa due metri e mezzo; secondo lo Smith la stessa legge lasciava cinque piedi liberi fra due case, circa un metro e mezzo, ma la regola non era sempre rispettata. Nel modello i vicoli sono larghi fra un metro e mezzo e quattro metri e mezzo, lastricati di selce come le vie, e corrono a metà fra due case vicine; alcuni non escono da nessuna parte. Il loro tracciato è uno schema: nessuna pianta antica ci dice dove passasse ogni vicolo. Anche il suolo battuto e grigio fra le case abitate è uno schema. Dove le case vengono lasciate, il vicolo diventa una traccia di terra e poi sparisce; verso l'800, accanto alle case nuove, ne resta qualcuno come sentiero di terra battuta. Alla qualità più bassa i vicoli non si disegnano: resta solo il suolo battuto. Chi abita una casa esce su un vicolo, lo percorre fino alla via, fa un tratto e torna; chi sta fermo davanti a casa sta sulla soglia della bottega, verso la strada, perché lo Smith dice che le botteghe si aprivano sulla via, tanto da ingombrarla. Le altre persone nelle case (nel cortile, nel peristilio, sull'orlo della vasca dell'atrio, sui balconi fino al 367, quando il prefetto Pretestato li fece togliere, e nel cortile, nell'orto e sulla scala delle case altomedievali) sono uno schema: quante sono, dove stanno, come si muovono e quale tratto di via percorrono nessuna fonte letta lo dice. Si vedono solo da vicino e di giorno. Il Foro Olitorio, fra il teatro di Marcello e il Campidoglio, l'area del Circo Flaminio davanti ai templi di Apollo e di Bellona e il Foro Boario sono piazze aperte, con le stesse pietre dei vicoli: le fonti dicono che erano spazi aperti e ne danno misure e confini, ma il loro contorno esatto è uno schema. Dove a un monumento non arriva una via disegnata, un tratto stretto lo collega alla via o al vicolo più vicini: i tratti d'accesso ai monumenti sono uno schema: le fonti lette non dicono per dove ci si arrivava. Lo stesso vale anche per le porte minori delle mura: il tracciato delle loro vie non è noto. Dopo il 560 piazze e tratti si rovinano come i vicoli.
 
-[pagina.67] Lo strumento «Regioni e quartieri» mostra le quattordici regioni di Augusto, con i nomi dei cataloghi del IV secolo (la Notitia e il Curiosum ), che danno di ogni regione solo l'elenco dei monumenti e qualche numero. Nessuna fonte antica traccia i confini: quelli degli atlanti sono di Hülsen. Noi abbiamo dato a ogni monumento del modello la sua regione, seguendo Platner e Ashby, e diviso la città fra i gruppi di monumenti. Sono linee vere, e continue, solo le mura, il Tevere e cinque strade che le voci danno come confine (via Lata, via Appia, clivo Suburano, vico Patricio, la strada dal Colosseo alla porta Asinaria); il resto è tratteggiato. I nomi dei quartieri sono antichi e attestati; il posto delle scritte è approssimato.
+[pagina.67] Le case sono di tre specie. Le insulae, i caseggiati d'affitto, non superano i 60 piedi, circa 18 metri: è il limite di Traiano, che però conosciamo da una sola fonte, scritta tre secoli dopo. A terra hanno le botteghe con la finestrella del mezzanino, come negli scavi di Ostia; lungo le vie più larghe hanno un portico, come vuole Tacito dopo l'incendio del 64, ma quali vie lo avessero è un'ipotesi. Nelle insulae c'era molto legno. Vitruvio parla dei muri a graticcio, di travi e intonaco, che «bruciano come torce». Erodiano racconta che nell'incendio del 238 il fuoco corse per la città perché molte case erano in gran parte di legno, e molte avevano balconi di legno. Per questo una parte delle insulae, soprattutto le più alte, ha l'ultimo piano a graticcio, e alcune hanno un balcone di legno al primo piano, come quello trovato a Ostia. Ammiano racconta che il prefetto della città Pretestato, nel 367-368, fece togliere tutti i balconi, che anche leggi antiche vietavano: da allora nel modello non ce ne sono più. Quante fossero, dove stessero il graticcio e il balcone e che forma avessero è uno schema. Quando la casa è lasciata il legno cade per primo; nei muri in rovina restano i buchi delle travi. Sui pendii le case sono addossate al colle, come l'insula sotto l'Aracoeli: verso valle la facciata continua per al più nove metri con altri piani di finestre e, dove il terreno lo permette, con le botteghe a terra; dove il pendio è più ripido la casa entra nel colle dal lato a monte, da cui esce con uno o più piani; solo dove neanche così ci sta, più in basso c'è una sostruzione di blocchi a filari. Fra una casa e l'altra il terreno sale in piccoli terrazzi. Quanti piani in più, quanto la casa entra nel colle, dove stanno le botteghe e la sostruzione sono uno schema nostro: le fonti lette dicono che le case di Roma erano alte e addossate ai colli, non come si costruiva sui pendii. Anche le casette altomedievali stanno col piede sul punto più basso e i muri salgono fino al lato a monte. Le domus dei ricchi sono basse, chiuse verso la strada, con l'atrio e il giardino a colonne: il fronte cieco è quello delle case di Pompei. I cataloghi del IV secolo contano 1.790 domus e 46.602 insulae, ma un'insula era forse un appartamento e non un palazzo: per questo nel modello c'è una domus ogni venti case, più spesso sui colli e nelle regioni dove i cataloghi ne contano di più. Gli horti, i grandi giardini dei colli, hanno gli edifici e l'acqua che le fonti nominano per ciascuno; forme, misure e posti sono ricostruiti, e quando le fonti tacciono abbiamo supposto che fossero abbandonati nel 537.
 
-[pagina.68] Licenze Come riutilizzare i materiali
+[pagina.68] Le forme delle case vengono da ciò che resta: i caseggiati di Ostia (la Casa di Diana, il Caseggiato degli Aurighi, la Casa dei Dipinti, le domus della Fortuna Annonaria e di Amore e Psiche), l'insula dell'Ara Coeli e la via Biberatica a Roma, i frammenti della pianta marmorea con le file di botteghe. Da lì vengono i caseggiati che riempiono l'isolato fino a pochi metri dal vicino, i blocchi a corte, quelli a L attorno a un cortile e le domus grandi con l'atrio davanti e il peristilio dietro. Ogni casa del modello sta per molte case vere: quale forma tocchi a quale lotto, quanto un caseggiato riempia il suo lotto e il colore del suolo battuto fra le case sono uno schema. Fino al VI secolo il suolo fra le case è un battuto grigio-bruno, non la terra chiara della campagna, fino a circa settanta metri dall'ultima casa; più lontano, negli spazi aperti e nelle periferie senza case, resta la terra.
 
-[pagina.69] Il codice si può riutilizzare secondo la licenza MIT. Per riutilizzare testi, schede, confini della carta e tabelle dei dati occorre citare la fonte e distribuire gli adattamenti con la stessa licenza (CC BY-SA 4.0). I dati topografici di Roma provengono da OpenStreetMap (© OpenStreetMap contributors, licenza ODbL). Accanto a ogni immagine tratta da Wikimedia Commons trovi il nome dell'autore e la licenza. La foto del rilievo dell'arco di Tito, nella tappa del 534, è di Gunnar Bach Pedersen, che l'ha rilasciata nel pubblico dominio ( Wikimedia Commons ). Le immagini con l'etichetta «Ricostruzione» sono state generate per questa pagina sulla base delle fonti. I volti sono immaginari. Le didascalie delle immagini di Commons riprendono le descrizioni dei file. Non le abbiamo confrontate con le schede dei musei. Per i dettagli consulta il file LICENZA.md .
+[pagina.69] Dall'VIII secolo le case abitate non sono più insulae né domus: sono case semplici a uno o due piani, come quelle scavate nel Foro di Nerva (metà del IX secolo), nella Basilica Emilia e nel Foro di Cesare da Roberto Meneghini e Riccardo Santangeli Valenzani, con il piano terra di blocchi presi dai monumenti, il piano di sopra di mattoni e la scala esterna, oppure una stanza sola con i muri di argilla, e attorno l'orto e il pozzo. Quando le case romane siano state sostituite gli scavi non lo dicono: nel modello avviene casa per casa fra il 690 e l'805, e prima le case ancora abitate si abbassano e si rappezzano; misure, finestre, colori, il tetto di scandole (da una carta del 1012) o di paglia e le case costruite dentro i muri di case romane in rovina sono uno schema. Ogni gruppo di case attorno a un cortile sta per le famiglie di un isolato: quante case abbia è uno schema (la gente dell'anno divisa per gli isolati abitati, con otto persone per casa, nostra stima, finché c'è posto).
 
-[pagina.70] Versione del 29/11/2026, ore 11:20
+[pagina.70] Quanto è fitto ogni quartiere segue, con prudenza, i cataloghi del IV secolo: dove contano più insulae per ettaro le case sono più alte e vicine, dove ne contano poche ci sono più case basse. Ma quei numeri non possono contare palazzi, perché darebbero al Palatino, tutto occupato dal palazzo imperiale, più case che a ogni altra regione: lì abbiamo messo solo domus, e la Suburra è la più fitta perché le fonti la dicono affollata, non per un numero. Il fumo delle case, dei forni del pane (i cataloghi ne contano da 15 a 25 per regione), delle terme e delle calcare, le fontane dei quartieri (i cataloghi ne contano 1.352) e i lumi della notte sono uno schema: quanti e dove l'abbiamo deciso noi, ma seguono gli abitanti, e dove le case sono lasciate si spengono e le vasche restano asciutte.
+
+[pagina.71] Lo strumento «Regioni e quartieri» mostra le quattordici regioni di Augusto, con i nomi dei cataloghi del IV secolo (la Notitia e il Curiosum ), che danno di ogni regione solo l'elenco dei monumenti e qualche numero. Nessuna fonte antica traccia i confini: quelli degli atlanti sono di Hülsen. Noi abbiamo dato a ogni monumento del modello la sua regione, seguendo Platner e Ashby, e diviso la città fra i gruppi di monumenti. Sono linee vere, e continue, solo le mura, il Tevere e cinque strade che le voci danno come confine (via Lata, via Appia, clivo Suburano, vico Patricio, la strada dal Colosseo alla porta Asinaria); il resto è tratteggiato. I nomi dei quartieri sono antichi e attestati; il posto delle scritte è approssimato.
+
+[pagina.72] Licenze Come riutilizzare i materiali
+
+[pagina.73] Il codice si può riutilizzare secondo la licenza MIT. Per riutilizzare testi, schede, confini della carta e tabelle dei dati occorre citare la fonte e distribuire gli adattamenti con la stessa licenza (CC BY-SA 4.0). I dati topografici di Roma provengono da OpenStreetMap (© OpenStreetMap contributors, licenza ODbL). Accanto a ogni immagine tratta da Wikimedia Commons trovi il nome dell'autore e la licenza. La foto del rilievo dell'arco di Tito, nella tappa del 534, è di Gunnar Bach Pedersen, che l'ha rilasciata nel pubblico dominio ( Wikimedia Commons ). Le immagini con l'etichetta «Ricostruzione» sono state generate per questa pagina sulla base delle fonti. I volti sono immaginari. Le didascalie delle immagini di Commons riprendono le descrizioni dei file. Non le abbiamo confrontate con le schede dei musei. Per i dettagli consulta il file LICENZA.md .
+
+[pagina.74] Archi della città in 3D. Sulle facciate degli archi che esistono ancora (Costantino, Settimio Severo, Tito, Giano, Gallieno, Argentari) si vedono rilievi, giunti e scritte presi da fotografie di oggi: solo il chiaroscuro e solo le parti antiche; la tinta resta quella del modello. Gli archi perduti non hanno immagini. Le fotografie, da Wikimedia Commons: arco di Costantino, lato sud, di NikonZ7II (Paris Orlando), CC BY-SA 4.0 ( file ); lato nord, di Hugo DK, CC BY 4.0 ( file ); arco di Settimio Severo, lato est, di Wknight94, CC BY-SA 3.0 ( file ); lato ovest, di Rita1234, CC BY-SA 3.0 ( file ); arco di Tito, di ThePhotografer, CC BY-SA 4.0 ( file ); arco di Giano, pubblico dominio ( file ); arco di Gallieno, di Tomk2ski, CC BY-SA 4.0 ( file ); arco degli Argentari, di MM (Massimo Baldi), CC BY-SA 3.0 ( file ). La trama che le raccoglie (img/archi/atlante.jpg) è un adattamento e ha le stesse licenze.
+
+[pagina.75] Versione del 7/12/2026, ore 17:46
 
 
 ## 2. Gli atti
@@ -753,7 +763,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [T18-402.titolo] La corte d'Occidente si trasferisce a Ravenna
 
-[T18-402.testo] Il generale romano Stilicone affronta i Goti di Alarico prima a Pollenzo e poi a Verona, costringendoli a lasciare l'Italia. Gli studiosi datano lo scontro di Verona al 402 o al 403. La corte d'Occidente si trasferisce da Milano a Ravenna, protetta dalle paludi. A Roma l'imperatore Onorio fa restaurare mura, porte e torri. Forse risale a questi lavori anche il raddoppio dell'altezza delle mura.
+[T18-402.testo] Il generale romano Stilicone affronta i Goti di Alarico prima a Pollenzo e poi a Verona, costringendoli a lasciare l'Italia. Gli studiosi datano lo scontro di Verona al 402 o al 403. La corte d'Occidente si trasferisce da Milano a Ravenna, protetta dalle paludi. A Roma l'imperatore Onorio fa restaurare mura, porte e torri. Per alcuni studiosi risale a questi lavori anche il raddoppio dell'altezza delle mura; per altri è di Massenzio, un secolo prima, ed è la lettura che segue la città in 3D.
 
 [T18-402.chi1.nome] Stilicone
 
@@ -775,7 +785,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [T18-402.voce1.testo] «Le mura nuove le aggiungevano un bel volto, appena compiute alla notizia dei Goti; la paura fu artefice di bellezza e, per una mirabile vicenda, la vecchiaia che la pace aveva portato, scossa via dalla guerra, innalzò torri improvvise e costrinse tutti e sette i colli a ringiovanire in un muro continuo.»
 
-[T18-402.voce1.chi] Nel gennaio 404 il poeta di corte Claudiano recita a Roma un poema in onore di Onorio, console per la sesta volta. Le mura di Aureliano che descrive sono state appena rialzate.
+[T18-402.voce1.chi] Nel gennaio 404 il poeta di corte Claudiano recita a Roma un poema in onore di Onorio, console per la sesta volta. Le mura di Aureliano che descrive sono state appena restaurate.
 
 [T18-402.luogo1.pollenzo] Stilicone affronta Alarico
 
@@ -1982,7 +1992,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [T53-791.titolo] La piena del Tevere travolge porta Flaminia
 
-[T53-791.testo] Nel dicembre 791, racconta il Liber Pontificalis, il Tevere strappa porta Flaminia dalle fondamenta e la trascina lungo la via Lata. Qui l'acqua supera il doppio dell'altezza di un uomo. Nei pressi dell'attuale ponte Sisto crolla un tratto delle mura. Per tre giorni il fiume scorre nelle strade come nel proprio letto. Papa Adriano fa portare viveri in barca agli abitanti rimasti bloccati nelle case.
+[T53-791.testo] Nel dicembre 791, racconta il Liber Pontificalis, il Tevere strappa porta Flaminia dalle fondamenta e la trascina lungo la via Lata. Un muro non si porta via così: forse furono i battenti, perché le torri della porta restarono in piedi per altri mille anni. Lungo la via Lata l'acqua supera il doppio dell'altezza di un uomo. Nei pressi dell'attuale ponte Sisto crolla un tratto delle mura. Per tre giorni il fiume scorre nelle strade come nel proprio letto. Papa Adriano fa portare viveri in barca agli abitanti rimasti bloccati nelle case.
 
 [T53-791.chi1.nome] Adriano I
 
@@ -2180,7 +2190,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 ## 5. Eventi sulla scena di Roma (didascalie)
 
-[evento.basiliche330] Verso il 330 · A Roma sorgono le grandi basiliche volute da Costantino. Al Laterano c'è la cattedrale, la chiesa del vescovo di Roma. Fuori dalle mura è ancora in costruzione San Pietro, sulla tomba dell'apostolo.
+[evento.basiliche330] Verso il 330 · Fuori dalle mura, sulla tomba dell'apostolo, si costruisce San Pietro: i muri salgono dentro i ponteggi. Per fare il piano le tombe lungo la via sono state tagliate e riempite di terra; il fianco sud poggia sui muri del vecchio circo di Nerone. Quando fu finita, gli studiosi non sono d'accordo: entro il 333 per alcuni, nel 357 per altri. La cattedrale del Laterano invece è già in uso: fu consacrata nel 318 o nel 324.
 
 [evento.trionfo274] 274 · Aureliano celebra a Roma il trionfo, la cerimonia pubblica della vittoria. Secondo lo storico Eutropio, Tetrico e Zenobia sfilano davanti al carro dell'imperatore. La Storia Augusta aggiunge altri particolari, ma è una fonte poco sicura: non li mostriamo. Dopo la vittoria su Palmira, Aureliano dedica a Roma il tempio del Sole.
 
@@ -2198,9 +2208,9 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [evento.leggi394] 391-394 · Teodosio vieta i sacrifici e le cerimonie religiose nei templi. A Roma gli edifici restano in piedi. Per ciascun tempio resta incerta la data in cui cessarono i riti.
 
-[evento.onorio402] 401-403 · L'imperatore Onorio fa restaurare le mura di Roma, le porte e le torri. Secondo alcuni studiosi risale a questi anni anche il rialzamento delle mura. Altri lo collocano prima, sotto l'imperatore Massenzio.
+[evento.onorio402] 401-403 · L'imperatore Onorio fa restaurare le mura di Roma, le porte e le torri: alle porte principali un fornice solo di pietra, torri quadrate di pietra. Il raddoppio dell'altezza delle mura, che alcuni studiosi danno a Onorio, nella ricostruzione è di Massenzio, fra il 307 e il 312, come per Richmond e Todd.
 
-[evento.teodorico493] Sotto Teodorico si restaurano le mura e il teatro di Pompeo. Al Colosseo il pubblico assiste ancora a spettacoli di caccia agli animali. Nella ricostruzione il ponteggio sul teatro, la gru e il tratto di mura in restauro lungo il Tevere sono ipotesi: le fonti non dicono dove si lavorasse.
+[evento.teodorico493] Sotto Teodorico si restaurano le mura e il teatro di Pompeo. Al Colosseo il pubblico assiste ancora a spettacoli di caccia agli animali. Nella ricostruzione il ponteggio sul teatro e la gru sono ipotesi. Il tratto di mura in restauro è dove Richmond ha visto i mattoni col nome di Teodorico: la sesta cortina a est di porta Asinaria, e accanto a porta Flaminia; l'anno, il 493, è quello della tappa.
 
 [evento.agilulfo593] 593 · I Longobardi di re Agilulfo arrivano alle mura di Roma. Papa Gregorio racconta di aver visto prigionieri romani portati via «legati al collo come cani» per essere venduti nella terra dei Franchi. Le fonti non indicano dove si accampò l'esercito longobardo. È Gregorio stesso a trattare con il re.
 
@@ -2226,7 +2236,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [evento.assedio537] Marzo 537 – marzo 538 · Il re goto Vitige assedia Roma, difesa da Belisario, per un anno e nove giorni. I Goti interrompono gli acquedotti e allestiscono sette accampamenti, sei davanti alle porte tra il nord e l'est della città e uno oltre il Tevere. Già dall'anno precedente il sole appare velato. Procopio paragona la sua luce a quella della luna. Cassiodoro racconta che in Italia a mezzogiorno i corpi non proiettavano ombra. Oggi il fenomeno è attribuito a grandi eruzioni vulcaniche.
 
-[evento.tetrarchia293] 293 · Gli imperatori non vivono più a Roma, ma vi fanno ancora costruire. Diocleziano fa rifare la Curia, bruciata nel 283. Dal 298 sorgeranno le sue terme, le più grandi della città.
+[evento.tetrarchia293] 293 · Gli imperatori non vivono più a Roma, ma vi fanno ancora costruire. Diocleziano fa rifare la Curia, bruciata al tempo di Carino (283-285). Dal 298 sorgeranno le sue terme, le più grandi della città.
 
 [evento.totila546] 17 dicembre 546 · Totila entra di notte da porta Asinaria. Fa abbattere alcuni tratti delle mura, brucia una parte di Trastevere e porta via gli abitanti. Secondo una cronaca, Roma rimane deserta per settimane.
 
@@ -2236,7 +2246,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [evento.piena589] Autunno 589 · Il Tevere allaga i quartieri più bassi di Roma e danneggia i granai della Chiesa. Gregorio di Tours scrive «nel nono mese», probabilmente novembre. La ricostruzione mostra una possibile estensione della piena, a partire dalle zone più basse vicine al fiume.
 
-[evento.piena791] Dicembre 791 · Secondo il Liber Pontificalis, il Tevere in piena travolge porta Flaminia e la trascina lungo la via Lata fino all'arco chiamato Tres Falciclas. In quel punto l'acqua raggiunge un'altezza superiore al doppio della statura di un uomo. La corrente torna poi verso il letto del Tevere e abbatte un tratto delle mura vicino all'attuale ponte Sisto. Nel modello, l'estensione dell'area allagata e la lunghezza del muro crollato sono approssimative.
+[evento.piena791] Dicembre 791 · Secondo il Liber Pontificalis, il Tevere in piena travolge porta Flaminia e la trascina lungo la via Lata fino all'arco chiamato Tres Falciclas. In quel punto l'acqua raggiunge un'altezza superiore al doppio della statura di un uomo. La corrente torna poi verso il letto del Tevere e abbatte un tratto delle mura vicino all'attuale ponte Sisto. Nel modello, l'estensione dell'area allagata e la lunghezza del muro crollato sono approssimative. La porta resta in piedi: un muro non si trascina per un chilometro, e noi leggiamo che la piena portò via i battenti (le torri erano ancora in piedi nel 1877, secondo Richmond).
 
 [evento.santadriano630] Verso il 630 · Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano: sul frontone ora c'è una croce. Per questo l'edificio è arrivato fino a noi. Lo stesso papa toglie le tegole di bronzo del «tempio di Roma» per coprire San Pietro: qui la basilica di Massenzio, come per Platner e Ashby.
 
@@ -2262,7 +2272,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.colosseo.nome] Colosseo
 
-[scheda.colosseo.cosa] Il Colosseo, chiamato anche Anfiteatro Flavio, poteva accogliere da 50.000 a 70.000 spettatori secondo le stime moderne.
+[scheda.colosseo.cosa] Il Colosseo, chiamato anche Anfiteatro Flavio, poteva accogliere da 50.000 a 70.000 spettatori secondo le stime moderne. Tutto attorno c'era un lastricato di travertino largo 17,5 metri, chiuso all'esterno da una fila di cippi di pietra (Platner e Ashby). Nel modello il numero dei cippi è uno schema. In cima, dietro il muro esterno, c'era un colonnato di granito e cipollino che reggeva con il muro un tetto piano; sotto stavano i sedili di legno per le donne, sopra il tetto la gente stava in piedi (Platner e Ashby). Nel modello il tetto è piano e del colore della pietra: di che cosa fosse fatto la fonte non lo dice. Quando sparirono i sedili di legno, le antenne di legno del velario, il tetto e le colonne nessuna fonte letta lo dice: nel modello, finiti gli spettacoli, sono le prime cose portate via, e dal 600 non ci sono più.
 
 [scheda.colosseo.data1-80] Inaugurato da Tito.
 
@@ -2296,7 +2306,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.colosseo.data11-1349] La data tradizionale del crollo è il 1349, anno di un terremoto. Secondo l'archeologa R. Rea, che ha condotto scavi nel Colosseo, gran parte delle perdite si spiega con ciò che avvenne dopo la fine degli spettacoli. L'anfiteatro fu smontato a più riprese per recuperarne i materiali.
 
-[scheda.colosseo.certezza-A] Secondo il Parco archeologico, sul lato nord restano 33 delle 80 arcate dell'anello esterno. Si conserva anche gran parte degli anelli interni. Questi resti permettono di ricostruire l'intera pianta del Colosseo. Sul lato sud, già in parte smontato, il crollo della porzione rimasta è attribuito a un terremoto. La data è discussa.
+[scheda.colosseo.certezza-A] Secondo il Parco archeologico, sul lato nord restano 33 delle 80 arcate dell'anello esterno. Si conserva anche gran parte degli anelli interni. Questi resti permettono di ricostruire l'intera pianta del Colosseo. Sul lato sud, già in parte smontato, il crollo della porzione rimasta è attribuito a un terremoto. La data è discussa. Il colonnato in cima e il suo tetto piano sono descritti da Platner e Ashby; la loro forma e l'anno in cui spariscono (600) sono ricostruiti.
 
 
 ### Colosso del Sole
@@ -2345,7 +2355,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.circo.nome] Circo Massimo
 
-[scheda.circo.cosa] Il più grande edificio per spettacoli di Roma ospitava le corse dei carri. In alcune tappe, fra il 235 e il 507, nel modello si corre: quattro quadrighe, una per squadra (verde, rossa, azzurra, bianca), escono dai cancelli a ovest e fanno sette giri con la spina a sinistra, come scrivono Cassiodoro e il dizionario di Smith. A ogni giro, sulla spina, si alza una delle sette «uova» che contano i giri, come dice Cassiodoro (secondo Varrone se ne toglieva una); la loro forma e il posto sulla spina sono uno schema. Velocità, sorpassi, chi vince, la forma dei carri, la polvere e il pubblico sono uno schema.
+[scheda.circo.cosa] Il più grande edificio per spettacoli di Roma ospitava le corse dei carri. In alcune tappe, fra il 235 e il 507, nel modello si corre: quattro quadrighe, una per squadra (verde, rossa, azzurra, bianca), escono dai cancelli a ovest e fanno sette giri con la spina a sinistra, come scrivono Cassiodoro e il dizionario di Smith. A ogni giro, sulla spina, si alza una delle sette «uova» che contano i giri, come dice Cassiodoro (secondo Varrone se ne toglieva una); la loro forma e il posto sulla spina sono uno schema. Velocità, sorpassi, chi vince, la forma dei carri, la polvere e il pubblico sono uno schema. Sulla spina c'erano vasche d'acqua (Platner e Ashby). Nel modello sono due vasche rotonde larghe 10 metri: il numero, la forma e la misura sono uno schema. Dal 537, quando i Goti tagliano gli acquedotti, nel modello le vasche restano asciutte, come la Meta Sudans: anche questa è una nostra scelta. Sul lato del Palatino c'era il pulvinar, il palco da cui l'imperatore e la sua famiglia guardavano le corse: Augusto scrive di averlo fatto, Platner e Ashby lo mettono su quel lato e Svetonio dice che stava davanti, in vista di tutti. Nel modello è un piccolo tempio di marmo con quattro colonne e il frontone verso la pista, che sale dalle prime file, come l'edificio sopra la gradinata di una moneta di Traiano col circo; che quell'edificio sia il pulvinar è una nostra lettura. Il punto lungo il lato, le misure e il tetto sono uno schema. Quando cadde nessuna fonte letta lo dice: nel modello resta chiuso dopo le ultime corse e verso il 600 perde il tetto, la cella e due delle quattro colonne. Fuori il circo aveva, secondo Platner e Ashby, «tre piani con archi e semicolonne, come il Colosseo, ma tutto rivestito di marmo»; dentro, tre fasce di sedili divise da corridoi. A ovest c'erano i dodici cancelli da cui partivano i carri (carceres), sopra il mezzo il palco del magistrato che dava il via, e ai due capi torri con i merli, come le mura di una città. Nel modello l'altezza (25 metri), quella dei tre piani, il passo delle arcate, la forma delle torri e del palco e la quota dei corridoi sono uno schema. Le mete sono tre coni di bronzo dorato a ogni capo della spina, come scrive Cassiodoro.
 
 [scheda.circo.data1-81] Il Senato fa erigere in onore di Tito un arco con tre passaggi al centro della curva orientale del circo. Nel modello l'altezza è ipotetica.
 
@@ -2367,7 +2377,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.circo.data7-1587] Entrambi gli obelischi sono ritrovati a circa sette metri di profondità, ciascuno spezzato in tre. Sisto V fa rialzare il maggiore al Laterano nel 1588 e l'altro in piazza del Popolo nel 1589.
 
-[scheda.circo.certezza-B] La forma della valle permette ancora di riconoscere il profilo del circo. Gli scavi hanno riportato alla luce la curva orientale della pista. Nel modello, le gradinate e il divisorio centrale sono ricostruiti. Dell'arco di Tito conosciamo la pianta e le misure alla base. L'aspetto e l'altezza della parte sopra la base restano ipotetici.
+[scheda.circo.certezza-B] La forma della valle permette ancora di riconoscere il profilo del circo. Gli scavi hanno riportato alla luce la curva orientale della pista. Nel modello, le gradinate e il divisorio centrale sono ricostruiti. Dell'arco di Tito conosciamo la pianta e le misure alla base. L'aspetto e l'altezza della parte sopra la base restano ipotetici. Del pulvinar le fonti danno il lato, non il punto né la forma. Che la facciata avesse tre piani di arcate rivestiti di marmo lo dicono Platner e Ashby; l'altezza, il passo delle arcate, le torri e il palco dei carceres sono ricostruiti.
 
 
 ### Obelisco di Costanzo II
@@ -2397,9 +2407,9 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.fori.nome] Fori
 
-[scheda.fori.cosa] Foro Romano e Fori imperiali: il centro politico e monumentale.
+[scheda.fori.cosa] Foro Romano e Fori imperiali: il centro politico e monumentale. Davanti alla Curia c'è il Comizio, la piazza delle antiche assemblee, lastricata (Platner e Ashby). L'ultimo lastricato comincia a circa 11 metri dalla facciata della Curia ed è di travertino, circa 20 centimetri più alto del lastricato di marmo del Foro; dentro ci sono le lastre di marmo nero, di circa 4 metri per 3, che gli studiosi chiamano la pietra nera (Lapis Niger), davanti alla Curia e girate come lei. Nel modello il Comizio segue l'asse della Curia; la sua larghezza e il verso delle lastre nere sono una scelta.
 
-[scheda.fori.data1-283] Un incendio devasta il Foro. Diocleziano fa ricostruire la Curia, la sede del Senato.
+[scheda.fori.data1-283] Al tempo di Carino (283-285) un incendio devasta il Foro. Diocleziano fa ricostruire la Curia, la sede del Senato.
 
 [scheda.fori.data2-357] Durante la sua visita a Roma, Costanzo II rimane colpito dal Foro di Traiano. Fa rimuovere l'altare della dea Vittoria dalla Curia, l'edificio in cui si riunisce il Senato.
 
@@ -2472,15 +2482,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.castori.data3] Il tempio è ancora in piedi (Platner e Ashby). Dopo, le fonti lette non ne dicono più nulla.
 
-[scheda.castori.data4-392] Nel modello il tempio è chiuso dal 392, dopo le leggi di Teodosio, come gli altri templi. Da qui resta abbandonato, ma in piedi: nessuna fonte letta dice quando cominciò a cadere.
+[scheda.castori.data4.quando] dal 392
 
-[scheda.castori.data5.quando] XV secolo
+[scheda.castori.data4] Nel modello il tempio chiuso resta in piedi; il tetto di legno, che nessuno ripara, segue la regola di tutti gli edifici lasciati (scelta nostra): perde le prime tegole verso il 460, metà verso il 540, e verso il 640 la cella è scoperta.
 
-[scheda.castori.data5] Restano solo tre colonne: la via che passa accanto si chiama via delle Tre Colonne.
+[scheda.castori.data5-392] Nel modello il tempio è chiuso dal 392, dopo le leggi di Teodosio, come gli altri templi. Da qui resta abbandonato, ma in piedi: nessuna fonte letta dice quando cominciò a cadere.
 
-[scheda.castori.data6.quando] oggi
+[scheda.castori.data6.quando] XV secolo
 
-[scheda.castori.data6] Restano il nucleo del podio e tre colonne del lato est con la loro trabeazione: di marmo bianco, scanalate, alte 12,50 metri.
+[scheda.castori.data6] Restano solo tre colonne: la via che passa accanto si chiama via delle Tre Colonne.
+
+[scheda.castori.data7.quando] oggi
+
+[scheda.castori.data7] Restano il nucleo del podio e tre colonne del lato est con la loro trabeazione: di marmo bianco, scanalate, alte 12,50 metri.
 
 [scheda.castori.certezza-B] Si conservano il podio e tre colonne con la trabeazione; le misure della pianta sono note (Platner e Ashby). Nel modello la forma del tempio è semplificata, e la data della chiusura e lo stato fra il V e il IX secolo sono una scelta, perché nessuna fonte letta li dice.
 
@@ -2572,7 +2586,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.giulia.nome] Basilica Giulia
 
-[scheda.giulia.cosa] La grande basilica sul lato sud del Foro, lunga 101 metri e larga 49, chiusa da strade su tutti i lati. Il cortile centrale, coperto da un tetto di legno, era circondato da due navate a due piani; fuori era tutta di marmo bianco, con un piano terra ad arcate aperte. Vi si teneva il tribunale dei centumviri. Sul pavimento si vedono ancora più di ottanta tavole da gioco incise.
+[scheda.giulia.cosa] La grande basilica sul lato sud del Foro, lunga 101 metri e larga 49, chiusa da strade su tutti i lati. Verso la via Sacra un portico a due piani di arcate: diciotto pilastri di marmo bianco sul lato lungo e otto sui lati corti, con mezze colonne doriche (Platner e Ashby). Dentro, la sala centrale lunga 82 metri e larga 18, circondata da gallerie a due piani su trentasei pilastri; sopra le gallerie terrazze piane, e la navata più alta, con le finestre sotto un grande tetto di legno (Hülsen). Dietro la sala, verso sud, una fila di stanze, le tabernae. Vi si teneva il tribunale dei centumviri. Nel modello sono una scelta le altezze (piano terra 8 metri, primo piano 7, navata al colmo circa 27), la profondità delle tabernae e le balaustre del primo piano, prese dal disegno ricostruttivo di Hülsen. Sul pavimento si vedono ancora più di ottanta tavole da gioco incise.
 
 [scheda.giulia.data1.quando] 46 a.C.
 
@@ -2584,19 +2598,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.giulia.data4-537] Nel modello, come il resto dei Fori, smette di servire dopo l'assedio dei Goti e resta abbandonata, ma in piedi: è una nostra scelta.
 
-[scheda.giulia.data5.quando] VII o VIII secolo
+[scheda.giulia.data5.quando] VII-IX secolo
 
-[scheda.giulia.data5] La navata esterna sul lato ovest diventa una chiesa (Platner e Ashby). Nel modello non è disegnata.
+[scheda.giulia.data5] Nel portico, sul lato ovest, nasce una piccola chiesa, Santa Maria in Cannapara: Platner e Ashby la datano al VII o VIII secolo, Hülsen al IX. Nel modello non è disegnata.
 
-[scheda.giulia.data6.quando] Medioevo
+[scheda.giulia.data6.quando] dopo il IX secolo
 
-[scheda.giulia.data6] I suoi marmi sono la preda preferita di chi fa la calce: sul pavimento è stata trovata una fornace. Quando, le fonti lette non lo dicono.
+[scheda.giulia.data6] Secondo Hülsen, le rovine coperte di terra servono da cava di pietre; nella sala centrale lavorano i funari, da cui il nome Cannapara. I suoi marmi sono la preda di chi fa la calce: sul pavimento è stata trovata una fornace. Nessuna fonte letta dice quando caddero tetto e volte: nel modello i muri e i portici restano in piedi fino all'852; il tetto di legno segue la regola di tutti gli edifici lasciati (le prime tegole cadono dopo 60-80 anni, metà in 150, dopo 250 anni nulla), una nostra scelta: nell'800 la sala è scoperta.
 
 [scheda.giulia.data7.quando] oggi
 
 [scheda.giulia.data7] Restano le fondazioni, pezzi del pavimento con le tavole da gioco, i gradini e, verso il vico Iugario, alcuni pilastri e archi di mattoni del restauro di Diocleziano. La colonna di travertino in piedi e molti pilastri di mattoni sono moderni.
 
-[scheda.giulia.certezza-B] Restano le fondazioni e parte del pavimento; la pianta è nota (Platner e Ashby). Nel modello l'alzato è semplificato; la fine dell'uso nel 537 e lo stato fino all'852 sono una nostra scelta.
+[scheda.giulia.certezza-B] Restano le fondazioni e parte del pavimento; la pianta è nota (Platner e Ashby, Hülsen). Il numero dei pilastri e la disposizione delle parti vengono dalle fonti; altezze, finestre della navata e balaustre sono ricostruite; la fine dell'uso nel 537 e lo stato fino all'852 sono una nostra scelta.
 
 
 ### Rostri
@@ -2752,7 +2766,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.forocesare.nome] Foro di Cesare e tempio di Venere Genitrice
 
-[scheda.forocesare.cosa] Il primo dei fori imperiali, voluto da Giulio Cesare come centro di affari: una piazza rettangolare di circa 115 metri per 30, chiusa da un portico e da un muro. Al centro, sull'asse, il tempio di Venere Genitrice, la dea da cui la famiglia di Cesare diceva di discendere, tutto di marmo, con dentro la statua della dea e opere d'arte famose. Davanti al tempio una fontana con le ninfe.
+[scheda.forocesare.cosa] Il primo dei fori imperiali, voluto da Giulio Cesare come centro di affari: una piazza rettangolare di circa 115 metri per 30, chiusa da un portico e da un muro. Al centro, sull'asse, il tempio di Venere Genitrice, la dea da cui la famiglia di Cesare diceva di discendere, tutto di marmo, con dentro la statua della dea e opere d'arte famose. Davanti al tempio una fontana con le ninfe. Nel modello il tempio sta sul contorno dei resti e il muro di fondo gli passa 3 metri dietro; nei resti il recinto arriva 10-14 metri dietro il tempio, ma nel modello lì c'è l'angolo del foro di Traiano, e come i due fori si toccassero non lo abbiamo trovato in una fonte letta.
 
 [scheda.forocesare.data1.quando] 46 a.C.
 
@@ -2781,7 +2795,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.forotraiano.nome] Foro di Traiano e basilica Ulpia
 
-[scheda.forotraiano.cosa] L'ultimo, il più grande e il più ricco dei fori imperiali, costruito da Traiano con l'architetto Apollodoro e dedicato verso il 113. Una piazza di 116 metri per 95, con grandi esedre ai lati e al centro la statua di bronzo di Traiano a cavallo; sul tetto dei portici, cavalli e insegne dorate. Sul fondo la basilica Ulpia, dietro di essa le due biblioteche, una greca e una latina, ai lati della colonna, e il tempio del Divo Traiano costruito da Adriano. Le due biblioteche erano due aule appoggiate al muro della basilica, attorno a un piccolo cortile largo 24 metri e profondo 16, con la colonna in mezzo; nel modello la loro larghezza, l'altezza e il tetto a due falde sono una nostra scelta, perché la fonte letta non li dà. Qui si tenevano processi, si liberavano gli schiavi e si affiggevano le leggi.
+[scheda.forotraiano.cosa] L'ultimo, il più grande e il più ricco dei fori imperiali, costruito da Traiano con l'architetto Apollodoro e dedicato verso il 113. Una piazza di 116 metri per 95, con grandi esedre ai lati e al centro la statua di bronzo di Traiano a cavallo; sul tetto dei portici, cavalli e insegne dorate. I portici di marmi diversi correvano su tre lati: semplice quello a sud-est, doppi quelli dei lati lunghi; l'ingresso era nel mezzo del lato verso il foro di Augusto, con un arco grande e due più piccoli, in linea con le tre porte della basilica (Platner e Ashby). Sul quarto lato non c'era portico: lì stava la facciata della basilica Ulpia. La basilica aveva il pavimento un metro più alto della piazza, gradini di giallo antico, una navata di 25 metri con due file di colonne per parte e la galleria sopra, absidi alle due testate, lunga circa 130 metri senza le absidi, muri rivestiti di marmo e un tetto di legno coperto di bronzo. La facciata verso la piazza, come la mostrano tre monete di Traiano, aveva dieci colonne sulla linea del muro e sei davanti, su tre avancorpi; sopra, attici con quadrighe e statue. Nel modello sono una nostra scelta le altezze, le finestre, la forma degli avancorpi, il colore del bronzo invecchiato e la misura degli archi d'ingresso; le 96 colonne dell'interno (probabilmente di marmo bianco o giallo, dice la fonte: le colonne di granito che si vedono oggi non sono di qui) non sono disegnate, perché da fuori non si vedono; quadrighe e statue non sono disegnate, perché non si sa quando sparirono. Dietro la basilica stavano le due biblioteche, una greca e una latina, ai lati della colonna, e il tempio del Divo Traiano costruito da Adriano. Le due biblioteche erano due aule appoggiate al muro della basilica, attorno a un piccolo cortile largo 24 metri e profondo 16, con la colonna in mezzo; nel modello la loro larghezza, l'altezza e il tetto a due falde sono una nostra scelta, perché la fonte letta non li dà. Nel modello la piazza è lunga 80 metri: il lato verso il foro di Augusto sta dove finisce il contorno dei resti dalla parte del foro di Cesare; è una scelta, e la fonte dà 95 metri. Qui si tenevano processi, si liberavano gli schiavi e si affiggevano le leggi.
 
 [scheda.forotraiano.data1.quando] verso il 113
 
@@ -2803,15 +2817,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.forotraiano.data6] Comincia a essere smontato: per tutto il Medioevo è una miniera di marmi per le chiese e i palazzi di Roma (Platner e Ashby).
 
-[scheda.forotraiano.data7-663] Se il tetto di bronzo della basilica Ulpia ci fosse ancora non si sa: nel modello da quest'anno i bronzi dei Fori non ci sono più, come dice la scheda dei Fori.
+[scheda.forotraiano.data7.quando] dopo il 663
 
-[scheda.forotraiano.data8-850] Solo verso la metà del IX secolo si tolgono in modo sistematico le lastre del pavimento, forse cotte per fare la calce delle mura di Leone IV (Liverani, in A Companion to Rome, 2026): nel modello da qui il foro è usato come cava.
+[scheda.forotraiano.data7] Nel modello il tetto della basilica Ulpia, di legno coperto di bronzo (Pausania, in Platner e Ashby), resta intero finché c'è il bronzo; tolto il bronzo, segue la regola di tutti gli edifici lasciati (scelta nostra): nell'800 ne manca circa metà e si vedono le travi.
 
-[scheda.forotraiano.data9.quando] oggi
+[scheda.forotraiano.data8-663] Se il tetto di bronzo della basilica Ulpia ci fosse ancora non si sa: nel modello da quest'anno i bronzi dei Fori non ci sono più, come dice la scheda dei Fori.
 
-[scheda.forotraiano.data9] Restano colonne della basilica Ulpia e, intera, la colonna Traiana.
+[scheda.forotraiano.data9-850] Solo verso la metà del IX secolo si tolgono in modo sistematico le lastre del pavimento, forse cotte per fare la calce delle mura di Leone IV (Liverani, in A Companion to Rome, 2026): nel modello da qui il foro è usato come cava.
 
-[scheda.forotraiano.certezza-B] La pianta della piazza e della basilica è nota (Platner e Ashby); il tempio del Divo Traiano, dietro le biblioteche, è meno noto. Nel modello tutto è semplificato; la fine dell'uso nel 537 e i bronzi via nel 663 sono nostre scelte; la cava dall'850 segue gli scavi (Liverani, 2026).
+[scheda.forotraiano.data10.quando] oggi
+
+[scheda.forotraiano.data10] Restano colonne della basilica Ulpia e, intera, la colonna Traiana.
+
+[scheda.forotraiano.certezza-B] La pianta della piazza e della basilica è nota (Platner e Ashby): portici su tre lati, la basilica sul quarto, con le absidi e la facciata a tre avancorpi delle monete; il tempio del Divo Traiano, dietro le biblioteche, è meno noto. Nel modello altezze, finestre e avancorpi sono semplificati; la fine dell'uso nel 537 e i bronzi via nel 663 sono nostre scelte; la cava dall'850 segue gli scavi (Liverani, 2026).
 
 
 ### Tempio della Pace
@@ -3015,7 +3033,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcoseveroforo.nome] Arco di Settimio Severo
 
-[scheda.arcoseveroforo.cosa] L'arco a tre fornici dedicato nel 203 a Settimio Severo e ai figli Caracalla e Geta, all'angolo nord-ovest del Foro, davanti al tempio della Concordia. È di marmo, alto 23 metri, largo 25 e profondo quasi 12. Su ogni fronte quattro colonne su piedistalli e grandi rilievi con le campagne di Severo in Oriente; nell'attico, alto 5,60 metri, l'iscrizione a lettere di bronzo. Sopra c'era, secondo le monete, un carro con Severo e la Vittoria fra statue a cavallo. Dal lato del Foro ci si arrivava per una scalinata: nessuna strada lo attraversava.
+[scheda.arcoseveroforo.cosa] L'arco a tre fornici dedicato nel 203 a Settimio Severo e ai figli Caracalla e Geta, all'angolo nord-ovest del Foro, davanti al tempio della Concordia. È di marmo, alto 23 metri, largo 25 e profondo quasi 12. Su ogni fronte quattro colonne su piedistalli e grandi rilievi con le campagne di Severo in Oriente; nell'attico, alto 5,60 metri, l'iscrizione a lettere di bronzo. Sopra c'era, secondo le monete, un carro con Severo e la Vittoria fra statue a cavallo. Dal lato del Foro ci si arrivava per una scalinata: nessuna strada lo attraversava. Proporzioni rifatte sulle fotografie (fornice di mezzo largo 7 metri), e da vicino, sulle due facciate, il chiaroscuro di due fotografie di oggi.
 
 [scheda.arcoseveroforo.data1-203] Dedicato dal Senato a Settimio Severo e ai figli.
 
@@ -3129,7 +3147,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.emilia.nome] Basilica Emilia
 
-[scheda.emilia.cosa] Grande edificio pubblico sul lato nord del Foro, destinato ad attività civili.
+[scheda.emilia.cosa] Grande edificio pubblico sul lato nord del Foro, destinato ad attività civili. L'aula era lunga circa 90 metri e larga 27, divisa in tre navate da colonne di marmo africano, con la navata centrale più alta e illuminata da finestre doppie. Fra l'aula e il Foro una fila di stanze di tufo, le tabernae, e davanti un portico a due piani di quindici arcate, con pilastri di marmo bianco e mezze colonne; dal portico tre gradini stretti scendevano a un ripiano, e altri quattro arrivavano al Foro (Platner e Ashby, Hülsen). Nel modello l'aula ha il centro e l'asse del contorno dei resti; tabernae e portico stanno davanti, come nei resti, ma il lato verso l'Argileto segue la strada del modello, che passa qualche metro più a est di quella vera. Sono una scelta le altezze, il numero delle tabernae e delle finestre, le balaustre del piano di sopra e il tetto del portico. Fra la basilica e la Curia passa l'Argileto, la strada che dalla Suburra entrava nel Foro.
 
 [scheda.emilia.data1.quando] inizio del V secolo
 
@@ -3137,16 +3155,22 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.emilia.data2.quando] dopo
 
-[scheda.emilia.data2] L'aula non viene ricostruita e serve da cava di materiali. Secondo alcuni studiosi fu rifatto il portico di facciata; altri lo negano.
+[scheda.emilia.data2] L'aula non viene ricostruita e serve da cava di materiali; non vengono rifatti né le tabernae né il portico, ma al posto del fondo delle tabernae sorge un muro di mattoni (Platner e Ashby). L'angolo nord-ovest della facciata, con la sua trabeazione, resta in piedi fino al Rinascimento.
 
-[scheda.emilia.certezza-B] Si conservano le fondazioni e il pavimento. La forma dell'edificio sopra il livello del suolo è ricostruita.
+[scheda.emilia.data3.quando] V-IX secolo
+
+[scheda.emilia.data3] Nella parte sud-est si stabilisce una grande casa privata; nelle tabernae si rifanno pavimenti di marmo fra il VII e il IX secolo. Le sedici colonne di granito rosso su alti piedistalli trovate qui forse erano del suo portico (Platner e Ashby). Hülsen parla, per l'VIII secolo, di «una specie di fortezza» nella parte orientale. Quando la casa fu fatta non si sa: nel modello c'è da subito dopo l'incendio, ed è una scelta come la sua forma.
+
+[scheda.emilia.data4-847] Il terremoto, secondo Platner e Ashby, fa cadere anche il muro di mattoni: la rovina è completa. Nel modello cade ciò che sta sul lato dell'aula; l'angolo della facciata e la casa restano.
+
+[scheda.emilia.certezza-B] Si conservano le fondazioni, il pavimento, parte delle tabernae e delle basi dei pilastri. La disposizione delle parti e il numero delle arcate vengono dalle fonti (Platner e Ashby, Hülsen); l'alzato e la casa privata dopo il 410 sono ricostruiti.
 
 
 ### Basilica Emilia
 
 [scheda.emiliarovina.nome] Basilica Emilia
 
-[scheda.emiliarovina.cosa] Grande edificio pubblico sul lato nord del Foro, destinato ad attività civili.
+[scheda.emiliarovina.cosa] Grande edificio pubblico sul lato nord del Foro, destinato ad attività civili. L'aula era lunga circa 90 metri e larga 27, divisa in tre navate da colonne di marmo africano, con la navata centrale più alta e illuminata da finestre doppie. Fra l'aula e il Foro una fila di stanze di tufo, le tabernae, e davanti un portico a due piani di quindici arcate, con pilastri di marmo bianco e mezze colonne; dal portico tre gradini stretti scendevano a un ripiano, e altri quattro arrivavano al Foro (Platner e Ashby, Hülsen). Nel modello l'aula ha il centro e l'asse del contorno dei resti; tabernae e portico stanno davanti, come nei resti, ma il lato verso l'Argileto segue la strada del modello, che passa qualche metro più a est di quella vera. Sono una scelta le altezze, il numero delle tabernae e delle finestre, le balaustre del piano di sopra e il tetto del portico. Fra la basilica e la Curia passa l'Argileto, la strada che dalla Suburra entrava nel Foro.
 
 [scheda.emiliarovina.data1.quando] inizio del V secolo
 
@@ -3154,9 +3178,15 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.emiliarovina.data2.quando] dopo
 
-[scheda.emiliarovina.data2] L'aula non viene ricostruita e serve da cava di materiali. Secondo alcuni studiosi fu rifatto il portico di facciata; altri lo negano.
+[scheda.emiliarovina.data2] L'aula non viene ricostruita e serve da cava di materiali; non vengono rifatti né le tabernae né il portico, ma al posto del fondo delle tabernae sorge un muro di mattoni (Platner e Ashby). L'angolo nord-ovest della facciata, con la sua trabeazione, resta in piedi fino al Rinascimento.
 
-[scheda.emiliarovina.certezza-B] Si conservano le fondazioni e il pavimento. La forma dell'edificio sopra il livello del suolo è ricostruita.
+[scheda.emiliarovina.data3.quando] V-IX secolo
+
+[scheda.emiliarovina.data3] Nella parte sud-est si stabilisce una grande casa privata; nelle tabernae si rifanno pavimenti di marmo fra il VII e il IX secolo. Le sedici colonne di granito rosso su alti piedistalli trovate qui forse erano del suo portico (Platner e Ashby). Hülsen parla, per l'VIII secolo, di «una specie di fortezza» nella parte orientale. Quando la casa fu fatta non si sa: nel modello c'è da subito dopo l'incendio, ed è una scelta come la sua forma.
+
+[scheda.emiliarovina.data4-847] Il terremoto, secondo Platner e Ashby, fa cadere anche il muro di mattoni: la rovina è completa. Nel modello cade ciò che sta sul lato dell'aula; l'angolo della facciata e la casa restano.
+
+[scheda.emiliarovina.certezza-B] Si conservano le fondazioni, il pavimento, parte delle tabernae e delle basi dei pilastri. La disposizione delle parti e il numero delle arcate vengono dalle fonti (Platner e Ashby, Hülsen); l'alzato e la casa privata dopo il 410 sono ricostruiti.
 
 [scheda.emiliarovina.nota-chiuso] in rovina dopo l’incendio
 
@@ -3186,25 +3216,29 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.palatino.nome] Palazzi del Palatino
 
-[scheda.palatino.cosa] Residenze degli imperatori romani sul colle Palatino. Questa voce è il piano del colle e le sostruzioni ad arcate che lo reggono; il palazzo vero ha schede sue: Domus Flavia, Domus Augustana con lo stadio, Domus Tiberiana, tempio di Apollo.
+[scheda.palatino.cosa] Residenze degli imperatori romani sul colle Palatino. Questa voce è il piano del colle e le sostruzioni ad arcate che lo reggono; il palazzo vero ha schede sue: Domus Flavia, Domus Augustana con lo stadio, Domus Tiberiana, tempio di Apollo. I fianchi del colle non erano terra nuda: Platner e Ashby ricordano a metà della discesa verso il Circo il Paedagogium, la scuola dei paggi del palazzo, più in basso una casa privata, e sul pendio verso il Celio resti di case; le sostruzioni di Severo arrivavano fino al Circo. Dal 6 dicembre 2026 nel modello i pendii verso il Circo, il Velabro e il Celio sono coperti da terrazze di sostruzione di mattone, a gradoni, con archi sui fronti verso valle, giardini, lastricati e qualche casa, e a metà della discesa verso il Circo c'è un edificio lungo col portico, il Paedagogium, nel punto dei resti di oggi, con le stanze verso il colle, l'esedra in mezzo e una fila di colonne davanti (Platner e Ashby; misure e forma restano uno schema). Più in basso, girata in un altro verso, la casa privata d'età severiana di cui parlano Platner e Ashby (Lanciani la credeva la Domus Gelotiana di Caligola, altri no): nel modello tre corpi sul pendio, nel posto e nella misura dei resti; altezze e tetti sono uno schema. Quante sono, dove stanno, quanto sono alte e come sono fatte le case è uno schema: le fonti lette dicono solo che c'erano. Sul pianoro, all'angolo ovest fra la Magna Mater, la Domus Tiberiana e il tempio di Apollo, dove il modello aveva sabbia, ora c'è un lastricato con qualche casa: anche questo è uno schema (lì stavano la casa di Augusto e la capanna di Romolo, che il modello non disegna perché le fonti lette non ne danno la forma).
 
 [scheda.palatino.data1.quando] dal III secolo
 
 [scheda.palatino.data1] Gli imperatori vi abitano sempre più di rado.
 
-[scheda.palatino.data2-455] I Vandali portano via bronzi e arredi.
+[scheda.palatino.data2-356] Costanzo II, in visita a Roma, è ricevuto nel palazzo (Ammiano XVI 10, 13, citato da Platner e Ashby).
 
-[scheda.palatino.data3-500] Durante la visita a Roma Teodorico destina duecento libbre all'anno ai lavori per il palazzo e le mura.
+[scheda.palatino.data3-374] Valentiniano I e i suoi colleghi donano al popolo romano il «Foro Palatino» (Platner e Ashby). Dove fosse e com'era non si sa: il modello non lo disegna. Platner e Ashby non parlano qui di restauri del palazzo.
 
-[scheda.palatino.data4-663] Costante II, l'ultimo imperatore a venire a Roma, resta in città dodici giorni; dove alloggi le fonti non lo dicono.
+[scheda.palatino.data4-455] I Vandali portano via bronzi e arredi.
 
-[scheda.palatino.data5-705] Papa Giovanni VII, figlio di un curatore del palazzo, si fa una residenza sopra Santa Maria Antiqua, ai piedi del colle.
+[scheda.palatino.data5-500] Durante la visita a Roma Teodorico destina duecento libbre all'anno ai lavori per il palazzo e le mura.
 
-[scheda.palatino.data6-713] Ultima menzione del palazzo: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
+[scheda.palatino.data6-663] Costante II, l'ultimo imperatore a venire a Roma, resta in città dodici giorni; dove alloggi le fonti non lo dicono.
 
-[scheda.palatino.data7-720] Nel modello da qui il palazzo non è più tenuto (scelta nostra). Il piano del colle e le sostruzioni ad arcate restano in piedi: le arcate di Settimio Severo dominano ancora oggi la valle del Circo Massimo.
+[scheda.palatino.data7-705] Papa Giovanni VII, figlio di un curatore del palazzo, si fa una residenza sopra Santa Maria Antiqua, ai piedi del colle.
 
-[scheda.palatino.data8-847] Un terremoto scuote Roma (Liber Pontificalis, vita di Leone IV). Secondo Platner e Ashby il centro del colle «dev'essere stato reso inaccessibile dai terremoti», soprattutto da questo; le guide medievali quasi non lo nominano.
+[scheda.palatino.data8-713] Ultima menzione del palazzo: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
+
+[scheda.palatino.data9-750] Nel modello da qui il palazzo non è più tenuto. Secondo Augenti (1999) verso la metà dell'VIII secolo la cima del colle comincia a restare senza edifici di rilievo; l'anno preciso è una nostra scelta. Il piano del colle e le sostruzioni ad arcate restano in piedi: le arcate di Settimio Severo dominano ancora oggi la valle del Circo Massimo. Sulle terrazze dei fianchi le case perdono i tetti e i muri si abbassano; le terrazze restano, salvo qualche tratto di fronte caduto (nel modello: una scelta).
+
+[scheda.palatino.data10-847] Un terremoto scuote Roma (Liber Pontificalis, vita di Leone IV). Secondo Platner e Ashby il centro del colle «dev'essere stato reso inaccessibile dai terremoti», soprattutto da questo; le guide medievali quasi non lo nominano.
 
 [scheda.palatino.certezza-B] Gli scavi hanno permesso di ricostruire la pianta dei palazzi imperiali, la Domus Flavia e la Domus Augustana, e quella dello stadio. Il modello propone un possibile aspetto delle strutture sopra il livello del suolo e del tempio di Apollo. Il Settizodio ha una scheda sua.
 
@@ -3213,7 +3247,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.domusflavia.nome] Domus Flavia
 
-[scheda.domusflavia.cosa] La parte di rappresentanza del palazzo di Domiziano sul Palatino. Le sale di Stato stavano attorno a un enorme cortile con colonne di marmo numidico e una vasca al centro: a nord-est tre grandi sale, la più grande, quasi quadrata e larga circa 30 metri, oggi detta Aula Regia, una a forma di basilica all'angolo nord e una molto più piccola detta larario; a sud il triclinio, la grandissima sala dei banchetti lodata dal poeta Stazio, con una fontana per lato. La facciata verso nord-est aveva un colonnato; Adriano la rinforzò con muri messi di traverso, che chiusero molte colonne. Si entrava da nord-ovest. Quello che si vede è quasi tutto opera dell'architetto di Domiziano, Rabirio (Platner e Ashby). Nel modello la pianta segue gli scavi; altezze, tetti, forma delle fontane e numero dei muri di Adriano sono uno schema.
+[scheda.domusflavia.cosa] La parte di rappresentanza del palazzo di Domiziano sul Palatino. Le sale di Stato stavano attorno a un enorme cortile con colonne di marmo numidico e una vasca al centro: a nord-est tre grandi sale, la più grande, quasi quadrata e larga circa 30 metri, oggi detta Aula Regia, una a forma di basilica all'angolo nord e una molto più piccola detta larario; a sud il triclinio, la grandissima sala dei banchetti lodata dal poeta Stazio, con una fontana per lato. La facciata verso nord-est aveva un colonnato; Adriano la rinforzò con muri messi di traverso, che chiusero molte colonne. Si entrava da nord-ovest. Quello che si vede è quasi tutto opera dell'architetto di Domiziano, Rabirio (Platner e Ashby). Nel modello la pianta segue gli scavi; altezze, tetti, forma delle fontane e numero dei muri di Adriano sono uno schema. Nella vasca c'è un'isola ottagonale di circa 20 metri, come nella pianta degli scavi; i suoi muretti oggi si vedono, ma il labirinto che vi si disegna è ricostruito, dice Platner e Ashby, «da indizi piuttosto scarsi»: nel modello è reso con gradoni bassi. Ai lati del cortile ci sono stanze da pranzo (triclinî), un'aula ottagonale e una sala più grande (oecus), con due piccoli cortili a fontana; ai lati del triclinio due cortili con colonne e una fontana ovale. Posto, asse e misure vengono dal contorno dei resti di oggi, 100 metri per 152, e le sale stanno dove le mette la pianta degli scavi (dal 5 dicembre 2026; prima il palazzo era 90 metri per 177). Il portico basso davanti alle sale sta fuori da quella misura; sotto di lui il modello mette un muro di sostruzioni, perché qui il suo colle è più basso del vero. Dal 6 dicembre 2026 l'Aula Regia ha tre finestroni ad arco in alto su ogni fianco (numero e misura: schema). Quando caddero i tetti nessuna fonte letta lo dice: nel modello dal 790, quarant'anni dopo l'abbandono, cedono per primi i tetti delle sale più larghe (Aula Regia, basilica, triclinio), che restano coi quattro muri, scoperte; le stanze piccole tengono il tetto, che il tempo consuma. È una nostra scelta. A sud-ovest del triclinio ci sono due aule con l'abside piatta, che Platner e Ashby, se l'identificazione è giusta, fanno le biblioteche greca e latina del tempio di Apollo, rifatte da Domiziano; davanti avevano un balcone stretto con un portico di colonne di cipollino (Hülsen, 1928). Nel modello stanno dove le mette la pianta del Parco archeologico; misure e altezze sono uno schema. Davanti alla facciata del palazzo si apre l'Area Palatina, lo spiazzo da cui si entrava: nel modello è lastricata, col contorno che è uno schema.
 
 [scheda.domusflavia.data1-92] Il palazzo è finito sotto Domiziano.
 
@@ -3237,26 +3271,28 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.domusflavia.data9-713] Ultima notizia del palazzo nelle fonti lette: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
 
-[scheda.domusflavia.data10-720] Nel modello da qui nessuno tiene più il palazzo: i tetti e le cime dei muri cominciano a cedere, l'erba e i cespugli salgono. L'anno e il modo sono una nostra scelta: nessuna fonte letta dice quando fu lasciato.
+[scheda.domusflavia.data10-750] Nel modello da qui nessuno tiene più il palazzo: i tetti e le cime dei muri cominciano a cedere, l'erba e i cespugli salgono. Secondo l'archeologo Andrea Augenti (1999), sul Palatino c'è una cesura netta verso la metà dell'VIII secolo: tornati i papi al Laterano, la cima del colle resta a poco a poco senza edifici di rilievo. L'anno preciso e il modo sono una nostra scelta.
 
-[scheda.domusflavia.data11-847] Un terremoto scuote Roma «tanto che tutti gli elementi sembravano scossi» (Liber Pontificalis, vita di Leone IV). Secondo Platner e Ashby forse fu questo terremoto a rovinare il centro del colle, che nel Medioevo resta quasi del tutto abbandonato. È un'ipotesi: nel modello qui cadono i tetti e parte dei muri alti.
+[scheda.domusflavia.data11-800] Scelta nostra (come per la Domus Augustana): dall'800 il larario, le stanze dietro, l'oecus e le sale grandi sono muri senza tetto, con la cresta rotta a gradini e le macerie dentro, e due tetti su tre delle stanze delle ali sono caduti. Gli anni dei tetti si contano dal 700, perché l'ultima cura del palazzo che conosciamo è del 686. Jordan e Hülsen (1907) pensano che i grandi edifici della Domus Flavia siano caduti presto, forse per un terremoto, lasciando un labirinto di rovine: lo dicono con un «sembra».
 
-[scheda.domusflavia.data12.quando] Medioevo
+[scheda.domusflavia.data12-847] Un terremoto scuote Roma «tanto che tutti gli elementi sembravano scossi» (Liber Pontificalis, vita di Leone IV). Secondo Platner e Ashby forse fu questo terremoto a rovinare il centro del colle, che nel Medioevo resta quasi del tutto abbandonato. È un'ipotesi: nel modello qui cadono i tetti e parte dei muri alti.
 
-[scheda.domusflavia.data12] Sul bordo del colle sorgono chiese, ma la parte centrale del palazzo «sembra lasciata quasi del tutto da parte» (Platner e Ashby); le guide medievali la nominano appena.
+[scheda.domusflavia.data13.quando] Medioevo
 
-[scheda.domusflavia.data13.quando] oggi
+[scheda.domusflavia.data13] Sul bordo del colle sorgono chiese, ma la parte centrale del palazzo «sembra lasciata quasi del tutto da parte» (Platner e Ashby); le guide medievali la nominano appena.
 
-[scheda.domusflavia.data13] Restano i muri del palazzo, parti del pavimento di marmo del triclinio e pezzi delle sue grandi colonne di granito grigio (Platner e Ashby).
+[scheda.domusflavia.data14.quando] oggi
 
-[scheda.domusflavia.certezza-B] La pianta è nota dagli scavi (Platner e Ashby); altezze, tetti e fontane sono uno schema. Che dal 720 nessuno tenga più il palazzo è una scelta; che il terremoto dell'847 l'abbia rovinato è un'ipotesi di Platner e Ashby («forse»).
+[scheda.domusflavia.data14] Restano i muri del palazzo, parti del pavimento di marmo del triclinio e pezzi delle sue grandi colonne di granito grigio (Platner e Ashby).
+
+[scheda.domusflavia.certezza-B] La pianta è nota dagli scavi (Platner e Ashby); altezze, tetti e fontane sono uno schema. Che dal 750 nessuno tenga più il palazzo è una scelta, vicina alla «metà dell'VIII secolo» di Augenti (1999); che il terremoto dell'847 l'abbia rovinato è un'ipotesi di Platner e Ashby («forse»).
 
 
 ### Domus Augustana e stadio palatino
 
 [scheda.domusaugustana.nome] Domus Augustana e stadio palatino
 
-[scheda.domusaugustana.cosa] La parte privata del palazzo imperiale, accanto alla Domus Flavia, dalla parte del Circo Massimo. Le stanze stavano attorno a un cortile chiuso da un colonnato; sul lato nord-est tre sale, quella di mezzo con una volta a botte e le due ai lati ottagonali, con la cupola; verso il Circo una facciata leggermente curva, da cui un grande arco portava nel cortile. Accanto c'è lo «stadio», un giardino lungo 160 metri e largo 50, a forma di circo, chiuso da arcate, con una fontana a mezzaluna a ogni capo e una grande esedra con mezza cupola sul lato sud-est. Più a sud-est Settimio Severo aggiunse terme ed enormi sostruzioni ad arcate, che ancora oggi dominano la valle del Circo Massimo; il Settizodio, ai loro piedi, era fatto per nasconderle (Platner e Ashby). Nel modello la pianta segue gli scavi; altezze, tetti, numero dei piani delle arcate di Severo e forma delle terme sono uno schema.
+[scheda.domusaugustana.cosa] La parte privata del palazzo imperiale, accanto alla Domus Flavia, dalla parte del Circo Massimo. Le stanze stavano attorno a un cortile chiuso da un colonnato; sul lato nord-est tre sale, quella di mezzo con una volta a botte e le due ai lati ottagonali, con la cupola; verso il Circo una facciata leggermente curva, da cui un grande arco portava nel cortile. Accanto c'è lo «stadio», un giardino lungo 160 metri e largo 50, a forma di circo, chiuso da arcate, con una fontana a mezzaluna a ogni capo e una grande esedra con mezza cupola sul lato sud-est. Più a sud-est Settimio Severo aggiunse terme ed enormi sostruzioni ad arcate, che ancora oggi dominano la valle del Circo Massimo; il Settizodio, ai loro piedi, era fatto per nasconderle (Platner e Ashby). Nel modello la pianta segue gli scavi; altezze, tetti, numero dei piani delle arcate di Severo e forma delle terme sono uno schema. Dal 4 dicembre 2026 il palazzo ha l'asse del contorno dei resti di oggi. Dal 6 dicembre 2026 le sostruzioni di Severo verso il Circo non sono più una parete di vani uguali: come nelle fotografie di oggi, archi alti negli ordini bassi, archi più piccoli in cima, cornici di travertino e piloni che sporgono ogni due archi (numero e misura: schema; sui telefoni gli archi sono solo disegnati sulla parete). Sotto il palazzo, sul pendio verso il Circo, ci sono le terrazze del colle (scheda «Palazzi del Palatino»). Dal 790, scelta nostra, le sale fra i due cortili perdono il tetto: cedono per prime le coperture più grandi. Il palazzo aveva due piani a quote diverse: il cortile, le stanze attorno e l'arena dello stadio stavano un piano più in basso della Domus Flavia (Hülsen). Sulla pianta di Lanciani le stanze accanto al cortile e lo stadio portano la quota 42,10 e le stanze più su 49,00: le leggiamo come quote sul mare, quindi un piano basso circa 7 metri sotto quello alto. I cortili erano due. Quello grande, con la vasca, stava al piano alto; il cortile basso («versenktes Peristyl» nella pianta dell'Istituto Archeologico Germanico, Wulf-Rheidt 2015) stava più a sud-ovest, verso la facciata curva: 27 metri di lato fra i pilastri, con al centro una fontana a quattro pelte, e sul lato a monte tre sale, quella di mezzo ottagona (pianta di Wataghin Cantino). Dal 7 dicembre 2026 il modello ha il cortile basso al suo posto, sulla fontana che si vede ancora oggi, sotto il piano alto, e il cortile grande al piano alto con la sua vasca; prima aveva fatto scendere il cortile grande. Forma delle pelte, numero dei pilastri e altezze sono uno schema. Dalla sera del 7 dicembre 2026 il palazzo segue la pianta dell'Istituto Archeologico Germanico, riportata sulla scena con tre punti dei resti (scarti di uno o due metri): il cortile grande, 44 metri di lato con la vasca di 26 per 30, sta al suo posto (prima era circa 33 metri fuori e più stretto), con le ali di stanze attorno; lo stadio è spostato di 18 metri verso nord-ovest, sul suo contorno. Sulla pianta la facciata verso il Circo è diritta, con due esedre a semicerchio ai lati del grande arco, e il modello la fa così; Platner e Ashby la dicono invece «leggermente curva»: le fonti non concordano. Quanto stava più in basso il piano basso: Lugli (1958) dice 11 metri, la sezione di Deglane circa 12 sopra il fondo dello stadio, le quote di Lanciani 6,9. Il modello tiene 10 metri: più giù il pavimento basso finirebbe sotto il terreno del colle del modello, che in questo lavoro non si tocca. Le due cupole sulle sale ottagonali sono tolte: nessuna fonte letta ne dà forma o altezza, e secondo Hülsen (1928) il piano di sopra si stendeva sopra le tre sale a volta. L'arena dello stadio sta allo stesso piano basso, e le arcate dello stadio salgono su tre ordini fino al piano del colle; la fronte curva dello stadio verso il Circo ha due file di archi e le aiuole sono divise da un vialetto: sono uno schema. Anche il capo curvo dello stadio ha, verso l'interno, tre file di archi: Platner e Ashby dicono lo stadio «chiuso da arcate», e il modello le gira anche sul capo; numero e file degli archi sono uno schema. Lo stadio non era un'arena di sabbia ma un giardino: Platner e Ashby vi trovano le tracce dei bordi dei vialetti, di marmo bianco, e di una gronda di marmo al piede delle arcate; gli scavi recenti (Morganti e Tomei, 1992) vi leggono un largo viale ad anello da cui partivano vialetti e aiuole, l'acqua portata fino al centro, nessun pavimento, basi di statue. Che piante ci fossero non si sa: nel modello le aiuole sono un prato basso. Le arcate basse posano su mezze colonne rivestite di marmo portasanta, rosato; il piano di sopra aveva colonne di cipollino (Lanciani, 1897). Disegno delle aiuole, numero delle statue e altezze sono uno schema.
 
 [scheda.domusaugustana.data1-92] Il palazzo è finito sotto Domiziano.
 
@@ -3270,26 +3306,32 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.domusaugustana.data5.quando] VI secolo
 
-[scheda.domusaugustana.data5] Teodorico e il nipote Atalarico fanno riparare lo stadio: lo dicono i bolli sui mattoni (Platner e Ashby). Forse allora lo stadio è diviso in tre parti da un portico e da un muro, e dentro si costruisce un recinto ellittico, forse per tenere animali: il modello non li disegna.
+[scheda.domusaugustana.data5] Teodorico e il nipote Atalarico fanno riparare lo stadio: lo dicono i bolli sui mattoni (Platner e Ashby). Lo stadio è diviso in tre parti da un portico, che parte dal capo nord dell'esedra, e da un muro, dal capo sud; nella parte sud si costruisce un recinto ellittico con l'unica porta a sud, dove sono murati due piedistalli presi dalla casa delle Vestali, e aperture di poco più di un metro a intervalli regolari: forse un vivarium, un recinto per animali (Platner e Ashby). Quando lo si costruisce il giardino è già sotto 60-90 centimetri di macerie, e le sue fondazioni sono fatte con pezzi delle colonne di cipollino del portico (Lanciani). Il modello mostra tutto questo dal 500, anno scelto perché Teodorico è a Roma: l'ovale (56,6 metri per 29,6, dalla pianta di Deglane del 1888) sta sull'asse dello stadio del modello; numero delle aperture e altezze sono uno schema.
 
-[scheda.domusaugustana.data6-713] Ultima notizia del palazzo nelle fonti lette: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
+[scheda.domusaugustana.data6.quando] inizio del IX secolo
 
-[scheda.domusaugustana.data7-720] Nel modello da qui nessuno tiene più il palazzo: tetti e cime dei muri cominciano a cedere, l'erba e i cespugli salgono. È una nostra scelta: nessuna fonte letta dice quando fu lasciato.
+[scheda.domusaugustana.data6] Al centro dello stadio sorge la chiesa di San Cesario, con un monastero di monaci greci (Hülsen, 1928). Nessuna fonte letta dice com'era: il modello non la disegna.
 
-[scheda.domusaugustana.data8-847] Il terremoto di Leone IV. Secondo Platner e Ashby forse fu lui a rovinare il centro del colle: è un'ipotesi. Nel modello cadono i tetti e parte dei muri alti del palazzo e dello stadio; le arcate di Severo reggono, perché sono in piedi ancora oggi.
+[scheda.domusaugustana.data7-713] Ultima notizia del palazzo nelle fonti lette: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
 
-[scheda.domusaugustana.data9.quando] oggi
+[scheda.domusaugustana.data8-750] Nel modello da qui nessuno tiene più il palazzo: tetti e cime dei muri cominciano a cedere, l'erba e i cespugli salgono. Secondo l'archeologo Andrea Augenti (1999), sul Palatino c'è una cesura netta verso la metà dell'VIII secolo. L'anno preciso è una nostra scelta.
 
-[scheda.domusaugustana.data9] Restano i muri del palazzo, lo stadio, dove si vedono ancora colonne di granito a terra, e le arcate di Severo sopra la valle del Circo Massimo (Platner e Ashby).
+[scheda.domusaugustana.data9-800] Nel modello il palazzo è già una rovina grande: nessuna fonte dice quali sale caddero e quando, e questa è una nostra scelta. Contiamo gli anni dei tetti dal 700 e non dal 750, perché l'ultima cura del palazzo che conosciamo è del 686 e la cima del colle si svuota «a poco a poco» (Augenti). Così nell'800 circa due corpi su tre del piano alto hanno perso i tetti e i piani di legno: restano i muri, con la cresta rotta a gradini, le macerie dentro e l'erba. Le facciate con le file di finestre restano alte, perché sono in piedi ancora oggi; le stanze a volta del piano basso restano intere. Le arcate dello stadio sono scese a circa due terzi, a tratti, senza il tetto del portico: nel 1885 Deglane le disegna così, alte circa 20 metri. I marmi in parte c'erano ancora: furono tolti negli scavi del 1720-22 (Lugli).
 
-[scheda.domusaugustana.certezza-B] La pianta del palazzo e dello stadio è nota dagli scavi; le misure dello stadio sono di Platner e Ashby. Altezze, coperture, il numero dei piani delle arcate di Severo e la forma delle terme sono uno schema. Il 720 è una scelta; i danni dell'847 un'ipotesi di Platner e Ashby.
+[scheda.domusaugustana.data10-847] Il terremoto di Leone IV. Secondo Platner e Ashby forse fu lui a rovinare il centro del colle: è un'ipotesi. Nel modello tutti i corpi del piano alto perdono il tetto e le creste scendono ancora; le arcate di Severo, la facciata verso il Circo e l'esedra dello stadio reggono, perché sono in piedi ancora oggi.
+
+[scheda.domusaugustana.data11.quando] oggi
+
+[scheda.domusaugustana.data11] Restano i muri del palazzo, lo stadio, dove si vedono ancora colonne di granito a terra, e le arcate di Severo sopra la valle del Circo Massimo (Platner e Ashby).
+
+[scheda.domusaugustana.certezza-B] La pianta del palazzo e dello stadio è nota dagli scavi; le misure dello stadio sono di Platner e Ashby. Il giardino dello stadio (viale, aiuole, bordi di marmo) viene dagli scavi, il suo disegno nel modello è uno schema; l'ovale tardo dalla pianta di Deglane, il 500 è una scelta. Palazzo alto e stadio seguono la pianta dell'Istituto Archeologico Germanico (Wulf-Rheidt 2015), riportata con tre punti. Il piano basso sta 10 metri sotto: fra Lanciani (6,9), Lugli (11) e Deglane (circa 12), scelta nostra per non toccare il terreno del colle. La facciata diritta viene dalla pianta, contro la «leggermente curva» di Platner e Ashby. Altezze, coperture, il numero dei piani delle arcate di Severo e la forma delle terme sono uno schema. Il 750 è una scelta, vicina alla «metà dell'VIII secolo» di Augenti (1999); i danni dell'847 un'ipotesi di Platner e Ashby.
 
 
 ### Tempio di Apollo Palatino
 
 [scheda.apollopalatino.nome] Tempio di Apollo Palatino
 
-[scheda.apollopalatino.cosa] Il tempio di Apollo che Augusto fece costruire sul Palatino, accanto alla sua casa. Era uno dei templi più ricchi di Roma, con biblioteche e opere d'arte. Dove fosse con esattezza è discusso: Platner e Ashby lo mettono sul podio che guarda a sud-ovest, ed è il posto scelto dal modello. Forme e misure del tempio sono uno schema.
+[scheda.apollopalatino.cosa] Il tempio di Apollo che Augusto fece costruire sul Palatino, accanto alla sua casa. Era uno dei templi più ricchi di Roma, con biblioteche e opere d'arte. Dove fosse con esattezza è discusso: Platner e Ashby lo mettono sul podio che guarda a sud-ovest, ed è il posto scelto dal modello. L'asse segue il podio che resta; dal 4 dicembre 2026, con il palazzo dei Flavi rimesso al suo posto, anche il tempio sta sul podio (il disegno, scalinata compresa, ne è spostato di circa 5 metri). Forme e misure del tempio sono uno schema. Era di marmo di Luni, «in blocchi pieni» (Platner e Ashby). Da dicembre 2026 il tempio segue la pianta del pannello del Parco archeologico (ridisegnata da Cassius Ahenobarbus, 2013): un podio di circa 25 metri per 39, una scalinata larga quanto la fronte e profonda 6,5 metri verso sud-ovest, otto colonne in fronte su quattro plinti, quattro colonne libere nel pronao e mezze colonne sui fianchi della cella. Platner e Ashby danno anche un'altra forma («a sei colonne in fronte, oppure circondato da otto colonne»): le fonti divergono. Il centro del modello sta circa 6 metri a nord-ovest di quello del podio di oggi, perché la Domus Flavia del modello è un po' più larga del vero e i due edifici non devono toccarsi. Davanti al tempio, verso il Circo Massimo, c'era il portico con le statue delle Danaidi, di colonne di marmo giallo antico (Platner e Ashby, che mettono le statue fra le colonne). Dalla sera del 7 dicembre 2026 il modello segue la ricostruzione di Iacopi e Tedone (2005-2006, tavola 8, sui resti della tavola 3): una corte larga circa 99 metri e profonda 31, sull'asse del tempio, dal piede della scalinata verso il Circo, con un portico su tre lati e, verso il tempio, una fila di colonne ai lati della scalinata; la corte sta su una terrazza di tufo, perché lì il piano del palazzo finisce. Il muro della terrazza verso il Circo, alto una decina di metri, ha nel modello filari di blocchi di tufo alti 60 centimetri, una risega di travertino a metà e una cornice in cima: né Iacopi e Tedone né le altre fonti lette danno arcate o contrafforti su quel lato, e passo e altezze sono uno schema. Fra le colonne del lato verso il Circo il modello mette una statua per intercolumnio. Le ricostruzioni non concordano: la pianta del pannello del Parco mette un muro più corto, verso il Circo; Tomei (2000) fa girare il portico attorno al tempio e dietro; Carafa (2023) mette a confronto nove ipotesi diverse. Numero, passo e misure delle colonne, altezze, tetti e lastricato sono uno schema; il corpo quadrato che la tavola disegna al centro della corte non è disegnato, perché la tavola non dice che cosa fosse. Iacopi e Tedone mettono al capo sud-est della corte la biblioteca di Augusto, una sola aula; Domiziano la rifece in due aule, e nel 235 il modello ha quelle. Le biblioteche greca e latina erano probabilmente le due aule con l'abside piatta a sud-ovest del triclinio della Domus Flavia (Platner e Ashby, «if correctly identified»; Hülsen 1928): nel modello sono due aule di intonaco con un balconcino a colonne di cipollino, nella scheda della Domus Flavia. L'arco di Ottavio, con la quadriga di Lisia, non è disegnato: le fonti lo mettono in tre posti diversi (sull'area del tempio, davanti al portico, sul pendio) e nessuno è sicuro. La casa di Augusto, accanto al tempio, non è disegnata come edificio a sé: fra il 235 e l'852 era in gran parte interrata o chiusa sotto il tempio, il suo portico e la Domus Flavia; le sue stanze scavate stanno a nord-ovest e a sud-ovest del tempio (pianta del Parco), e del suo alzato nessuna fonte letta dice nulla.
 
 [scheda.apollopalatino.data1.quando] 28 a.C.
 
@@ -3299,20 +3341,22 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.apollopalatino.data2] I Cataloghi delle regioni lo nominano.
 
-[scheda.apollopalatino.data3-363] Il 18 marzo il tempio brucia (Ammiano Marcellino, XXIII 3, 3). Le fonti lette non dicono che sia stato rifatto: nel modello resta un tempio bruciato fino all'852.
+[scheda.apollopalatino.data3-363] Il 18 marzo il tempio brucia (Ammiano Marcellino, XXIII 3, 3). Le fonti lette non dicono che sia stato rifatto: nel modello resta un tempio bruciato fino all'852. Dal 363 il modello mostra il podio con la scalinata, i monconi dei muri della cella a varie altezze, due colonne della fronte in piedi e una del pronao spezzata, rocchi caduti sul podio; il portico delle Danaidi e la sua corte restano in piedi: Ammiano parla del tempio, e che il fuoco sia arrivato al portico nessuna fonte letta lo dice (scelta nostra). Quante colonne restassero in piedi nessuna fonte lo dice: è uno schema.
 
-[scheda.apollopalatino.data4.quando] oggi
+[scheda.apollopalatino.data4-600] Scelta nostra: dal 600 nel modello anche il portico delle Danaidi è in rovina. Quando cadde nessuna fonte letta lo dice; il tempio non fu rifatto, e a fine VI secolo la città era molto più piccola. Restano in piedi circa quattro colonne su dieci, altre spezzate a varie altezze, qualche rocchio a terra; del muro di fondo restano tratti bassi e rotti. Quante e quali: uno schema.
 
-[scheda.apollopalatino.data4] Resta il podio di calcestruzzo, con una lunga scalinata.
+[scheda.apollopalatino.data5.quando] oggi
 
-[scheda.apollopalatino.certezza-C] Il posto del tempio è discusso; resta il podio. Forma e misure sono uno schema; l'incendio del 363 è detto da Ammiano.
+[scheda.apollopalatino.data5] Resta il podio di calcestruzzo, con una lunga scalinata.
+
+[scheda.apollopalatino.certezza-C] Il posto del tempio è discusso; resta il podio. La pianta del tempio (fronte a otto colonne, scalinata) viene dal pannello del Parco; la corte del portico delle Danaidi dalla ricostruzione di Iacopi e Tedone (2005-2006); Platner e Ashby danno un'altra forma del tempio, Tomei (2000) un altro giro del portico, e Carafa (2023) mostra nove ipotesi che non concordano. Altezze, trabeazione, numero delle colonne del portico sono uno schema; l'incendio del 363 è detto da Ammiano.
 
 
 ### Settizodio
 
 [scheda.settizodio.nome] Settizodio
 
-[scheda.settizodio.cosa] Una grande facciata di marmo all'angolo sud-est del Palatino, fatta costruire da Settimio Severo per colpire chi arrivava dall'Africa lungo la via Appia (Storia Augusta). Aveva tre grandi nicchie e tre ordini di colonne, come la scena di un teatro. Secondo Ammiano era un ninfeo, una grande fontana. Dietro non c'era nulla da usare: nel modello è una facciata sola.
+[scheda.settizodio.cosa] Una grande facciata di marmo all'angolo sud-est del Palatino, fatta costruire da Settimio Severo per colpire chi arrivava dall'Africa lungo la via Appia (Storia Augusta). Aveva tre grandi nicchie e tre ordini di colonne, come la scena di un teatro. Secondo Ammiano era un ninfeo, una grande fontana. Dietro non c'era nulla da usare: nel modello è una facciata sola. La pianta viene dalla pianta di marmo di Roma, come la riporta Lanciani nella Forma Urbis: lunga 96 metri (Hülsen), con tre nicchie quasi a semicerchio, una fila di colonne che ne segue la curva, una piccola vasca tonda in ogni nicchia e le due estremità sporgenti. Davanti c'era una grande vasca in cui l'acqua cadeva dalle nicchie (Hülsen); nel modello è lunga 300 piedi romani, 88,5 metri, come nella ricostruzione di Dombart (1922). Le misure non sono del tutto d'accordo: nel disegno di Dombart le nicchie stanno a 25-28 metri l'una dall'altra, come nel modello (26, dalla pianta di Lanciani), ma con le ali la facciata supera i 110 metri, contro i 96 di Hülsen. Il modello segue Lanciani e Hülsen. Sopra la terza cornice resta solo il muro di fondo, perché dietro non c'erano stanze. Le tre file di colonne arrivavano a 25,64 metri (Lanciani); le colonne stavano a 3 metri l'una dall'altra. Il muro dietro era di blocchi in basso e di mattone sopra, come in una stampa del 1546. Sono nostre scelte: quanto era profonda la facciata, l'altezza del secondo e del terzo ordine, la forma della vasca grande, e le colonne nelle nicchie anche ai piani alti.
 
 [scheda.settizodio.data1-203] Dedicato da Settimio Severo (iscrizione).
 
@@ -3320,24 +3364,28 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.settizodio.data3-537] Nel modello l'acqua si ferma nel 537, quando i Goti tagliano gli acquedotti, e la fontana resta abbandonata, ma in piedi. È una nostra scelta: nessuna fonte letta dice quando smise di funzionare.
 
-[scheda.settizodio.data4.quando] Medioevo
+[scheda.settizodio.data4.quando] VIII secolo
 
-[scheda.settizodio.data4] Il nome sopravvive storpiato: «Septem solia», «Septem viae», «scuola di Virgilio». La chiesa di Santa Lucia «de Septem solio», accanto, compare nell'Itinerario di Einsiedeln, una guida di Roma del Medioevo. Più tardi l'edificio diventa una fortezza.
+[scheda.settizodio.data4] Secondo Lanciani, alla fine dell'VIII secolo due quinti della facciata erano già caduti: il tratto di mezzo, fra l'estremità verso il Circo e quella verso l'arco di Costantino. Lo deduce dall'iscrizione copiata da un pellegrino, l'Anonimo di Einsiedeln, in due pezzi. Le fonti non sono d'accordo: Hülsen, nel 1886, pensa che fossero già cadute tutte e tre le nicchie; nel 1928 scrive invece che verso l'800 la facciata era ancora quasi intatta. Nel modello il mezzo cade nel 780, un anno scelto da noi, e restano le due estremità.
 
-[scheda.settizodio.data5-1588] Sisto V fa demolire la parte est, l'ultima rimasta, e ne riusa i marmi per i suoi cantieri.
+[scheda.settizodio.data5.quando] Medioevo
 
-[scheda.settizodio.data6.quando] oggi
+[scheda.settizodio.data5] Il nome sopravvive storpiato: «Septem solia», «Septem viae», «scuola di Virgilio». La chiesa di Santa Lucia «de Septem solio», accanto, compare nell'Itinerario di Einsiedeln, una guida di Roma del Medioevo. Più tardi l'edificio diventa una fortezza.
 
-[scheda.settizodio.data6] Non ne resta nulla in piedi.
+[scheda.settizodio.data6-1588] Sisto V fa demolire la parte est, l'ultima rimasta, e ne riusa i marmi per i suoi cantieri.
 
-[scheda.settizodio.certezza-B] Scomparso. La forma generale è nota dalla pianta di marmo di Roma e dai disegni del Rinascimento (Platner e Ashby); misure e altezza del modello sono indicativi. Il posto è quello di Wikidata, all'angolo sud-est del Palatino, dove lo mettono le fonti. Nel modello la facciata guarda verso porta Capena, da dove arrivava la via Appia: l'angolo esatto è una nostra scelta.
+[scheda.settizodio.data7.quando] oggi
+
+[scheda.settizodio.data7] Non ne resta nulla in piedi.
+
+[scheda.settizodio.certezza-B] Scomparso. La forma generale è nota dalla pianta di marmo di Roma e dai disegni del Rinascimento (Platner e Ashby). Lunghezza, nicchie, colonne e altezza delle tre file vengono da Hülsen e da Lanciani; profondità, ali, altezze dei singoli piani e vasca grande sono indicative. Sulla tavola di Lanciani il centro sta circa 26 metri più a est di quello del modello: non lo abbiamo spostato. Il posto è quello di Wikidata, all'angolo sud-est del Palatino, dove lo mettono le fonti. Nel modello la facciata guarda verso porta Capena, da dove arrivava la via Appia: l'angolo esatto è una nostra scelta.
 
 
 ### Tempio della Magna Mater
 
 [scheda.magnamater.nome] Tempio della Magna Mater
 
-[scheda.magnamater.cosa] Il tempio della Grande Madre, Cibele, all'angolo ovest del Palatino. Dentro si custodiva la pietra nera portata nel 204 a.C. da Pessinunte, in Asia Minore, che rappresentava la dea. Era corinzio, con sei colonne sulla fronte, lungo 33 metri e largo 17, su un podio massiccio, con una scalinata larga quanto la fronte. Davanti si tenevano i giochi in onore della dea.
+[scheda.magnamater.cosa] Il tempio della Grande Madre, Cibele, all'angolo ovest del Palatino. Dentro si custodiva la pietra nera portata nel 204 a.C. da Pessinunte, in Asia Minore, che rappresentava la dea. Era corinzio, con sei colonne sulla fronte, lungo 33 metri e largo 17, su un podio massiccio, con una scalinata larga quanto la fronte. Davanti si tenevano i giochi in onore della dea. Nel modello posto e asse vengono dal contorno dei resti di oggi; il verso della fronte, a sud-ovest, è una nostra scelta, perché la fonte letta non lo dice. Dove il colle del modello scende, il tempio poggia su un basamento di tufo: anche questo è uno schema. Accanto al tempio cominciavano le Scalae Caci, una scala antica che scendeva dal lato sud-ovest del colle verso la valle del Circo e forse portava al piede del clivo della Vittoria; in cima restano le fondazioni di travertino di una porta di età imperiale con un tratto di strada lastricata, e poco più in basso la scala girava ad angolo retto (Platner e Ashby). Nel modello ci sono la porta, la prima rampa, la svolta e la seconda rampa: tracciato, larghezza e forma della porta sono uno schema, e i gradini seguono il terreno del modello. La porta del modello è di tufo, larga 2,6 metri e alta 3,4, sopra una soglia di travertino: al tempio si arriva da lì. La scala arriva a un piazzale lastricato davanti alla fronte, sostenuto da un muro di tufo, e dal piazzale una scalinata con gradini di 20 centimetri sale al podio: il piazzale è uno schema, perché la fonte letta non dice com'era lo spazio davanti al tempio. Dal 6 dicembre 2026 il piazzale è più lungo, circa 16 metri per 16, per i giochi che si tenevano davanti al tempio (Platner e Ashby), e il basamento di tufo non è più un muro cieco: ha contrafforti sui lati che escono dal terreno, una risega a metà e una cornice di travertino (quanti, quanto sporgenti e a che quota è uno schema; il podio vero, dice la fonte, era di blocchi di tufo e peperino ricoperti di stucco). Sul pendio attorno ci sono le terrazze del colle (si veda la scheda «Palazzi del Palatino»). Colonne e trabeazione sono di peperino ricoperto di stucco, non di marmo (Platner e Ashby: «the remaining architectural fragments are of peperino»): nel modello, dal dicembre 2026, tutto il tempio ha la tinta dello stucco. In cima alle Scalae Caci c'era la capanna di Romolo, che i Cataloghi del IV secolo nominano ancora (Platner e Ashby, Casa Romuli): nel modello è una capanna col tetto di paglia accanto alla porta, fino al 400 (anno scelto); forma e misure sono uno schema. A est della Magna Mater gli scavi di Patrizio Pensabene hanno riconosciuto il tempio della Vittoria (Morganti e Tomei, 1991); la sua pianta non l'abbiamo letta, e il modello non lo disegna.
 
 [scheda.magnamater.data1.quando] 191 a.C.
 
@@ -3357,14 +3405,14 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.magnamater.data5] Resta il podio, fatto di pezzi di tufo e peperino legati con molta malta, con pezzi delle colonne e della trabeazione. Lì accanto sono state trovate iscrizioni dedicate alla dea e parte di una grande statua femminile in trono.
 
-[scheda.magnamater.certezza-B] Restano il podio e pezzi delle colonne; lunghezza, larghezza, ordine e numero delle colonne sono noti (Platner e Ashby). Altezze e orientamento sono una nostra scelta; il tempio sta sul ciglio del colle del modello, un poco più a est del punto vero, perché il modello ha il colle più stretto.
+[scheda.magnamater.certezza-B] Restano il podio e pezzi delle colonne; lunghezza, larghezza, ordine e numero delle colonne sono noti (Platner e Ashby). Posto e asse vengono dal contorno dei resti su OpenStreetMap (dal 4 dicembre 2026; prima il tempio stava 44 metri più a sud-est e girato). Altezze e verso della fronte sono una nostra scelta; il basamento di tufo sotto il podio è uno schema, perché il colle del modello lì scende più di quello vero. Delle Scalae Caci la fonte dà la porta in cima e la svolta ad angolo retto; il resto del tracciato è uno schema.
 
 
 ### Domus Tiberiana
 
 [scheda.tiberiana.nome] Domus Tiberiana
 
-[scheda.tiberiana.cosa] Il palazzo che Tiberio fece costruire sulla metà nord-ovest del Palatino, verso il Foro e il Campidoglio. Bruciò nell'80 e Domiziano lo ricostruì. Era un grande rettangolo, di circa 100 metri per 150, con un ampio cortile a pilastri nel mezzo; buona parte poggiava su alte sostruzioni ad arcate. Sopra il clivo della Vittoria, verso il Foro, correva un balcone a due ordini. Nel modello il pianoro del colle è più piccolo del vero: il palazzo è ridotto a 100 metri per 60 e le forme sono uno schema.
+[scheda.tiberiana.cosa] Il palazzo che Tiberio fece costruire sulla metà nord-ovest del Palatino, verso il Foro e il Campidoglio. Bruciò nell'80 e Domiziano lo ricostruì; Adriano lo allargò fino alla via Nova. Gli scavi del 1980-1985 sotto gli Orti Farnesiani (Christoph Krause, 1987) hanno trovato il suo basamento: un grande podio di 117,60 metri per 132,30, cioè 400 piedi per 450, alto 6 metri sul lato verso l'Area Palatina e 18 su quello verso il Velabro, fatto di volte coperte di terra. Nel modello il podio ha queste misure e questi spigoli; solo il lato verso il Velabro sta 6 metri più dentro, perché lì il clivo gli corre accanto. Il colle del modello ha il rilievo più alto del vero (1,8 volte): perciò verso il Foro le sostruzioni sono più alte che nella realtà, e la facciata sulla via Nova supera di molto i 28 metri dati dagli scavi. I lati sono muri di mattone ad archi, un ordine sopra l'altro; il numero degli ordini e degli archi è uno schema. Come nel prospetto verso il Foro pubblicato da Serlorenzi e altri (2016, figura 2), sopra la fila bassa di arcate larghe gli ordini alti hanno archi più stretti e più alti. In cima al lato del clivo il modello mette la loggia a due piani su mensole di travertino che Domiziano costruì dopo l'incendio dell'80 (Lugli 1958, una guida): altezze e passo sono uno schema. All'angolo nord la strada che sale dal Velabro gira e passa sotto il palazzo: sopra la svolta Adriano costruì un corpo che scavalca la via «con archi alti fino a 17 metri» e arriva alla via Nova, dove la sua facciata poggia su due edifici bassi lungo la strada (Serlorenzi e altri, 2016). Nel modello la via passa in una galleria con due fornici; la galleria è uno schema. Fra il palazzo e la strada, dopo la svolta, il dislivello era riempito di sostruzioni (Krause parla di una «rampa coperta a 4 piani»): nel modello è un cuneo con quattro ordini d'archi verso la via. Lungo la via Nova c'era una fila di edifici a due piani con porte ad arco, e presso la casa delle Vestali cinque archi di contrasto scavalcavano la strada; altezze, numero delle campate e degli archi sono misurati a occhio sulle piante degli scavi. Le tre rampe che da quella fila salivano verso il colle non sono disegnate: nel modello lì il terreno non sale. Sul podio il modello segue, dalla sera del 7 dicembre 2026, la ricostruzione del piano terra che Krause stesso dichiara congetturale (1985, fig. 141): il podio diviso in tre fasce da due muri sottili, e in quella di mezzo una corte di circa 30 per 46 metri, con un colonnato di circa 20 per 34 (otto colonne sui lati lunghi, cinque sui corti) e un'esedra ribassata sul lato corto verso il Foro; la corte sta sopra il criptoportico centrale. Attorno al terrapieno a giardino («che possiamo supporre sistemato a giardino», Tomei 1992) restano i quattro giardini con le siepi e, nell'angolo sud, la grande vasca ellittica col canale di scolo nel mezzo (Lugli; scavi di Rosa). Altezze, tetti e finestre della corte, il giardino nel cortile e le due aiuole lunghe nella fascia di mezzo sono uno schema. Prima il modello aveva qui un nucleo a croce, dalla forma del palazzo di Nerone pubblicata da Tomei (1992, da Krause). Quali piante ci fossero nessuno lo sa («non sappiamo», Tomei): nel modello un prato d'erba, un cipresso a ogni angolo dei quattro giardini e un pino o un leccio nel mezzo, non più alti della corte; è una scelta. Dal 750 nessuno cura più il giardino: viali e siepi spariscono sotto l'erba, gli alberi crescono da sé e nascono fichi e olmi, come negli altri giardini lasciati. Domiziano e Adriano cambiarono forma e posto dei giardini, e com'era l'alzato sopra il podio nessuno lo sa: è uno schema. Gli studiosi non sono d'accordo neanche sulla pianta: la forma di Nerone di Tomei e la ricostruzione di Krause sono due proposte diverse, e il modello segue la seconda.Quanto era alto il colle si sa dalla sezione di Monaco (2015): la via Nova a circa 22-23 metri sul mare, il clivo della Vittoria a 35, il piano degli Orti Farnesiani a 51,2; dal Foro alla cima del palazzo ci sono quindi circa 34 metri, mentre nel modello, col rilievo accentuato, sono circa 65. Lungo il lato verso l'Area Palatina corre il criptoportico di Nerone, una galleria coperta lunga 130 metri e larga 4,10, con diciotto bocche di lupo (Romanelli 1973; nel modello arriva fino alla casa di Livia, dove ha la sua porta, e misura 116 metri); il criptoportico sotto il centro del podio si vede solo dalle bocche di luce. All'angolo nord, sopra gli archi, un piccolo giardino col portico (Krause). Che la strada sotto il palazzo si chiamasse clivo della Vittoria non è sicuro: per Morganti e Tomei (1991) quel nome vale solo per il tratto dietro San Teodoro, e il tratto coperto fu chiamato così nell'Ottocento senza prove; sulla scena resta il nome di Platner e Ashby. La residenza del papa Giovanni VII sopra Santa Maria Antiqua non è disegnata: non ne conosciamo la forma. Dal 537 la vasca è asciutta: è una nostra scelta, come per le altre vasche della città.
 
 [scheda.tiberiana.data1-80] Brucia nell'incendio dell'80; Domiziano lo ricostruisce.
 
@@ -3378,13 +3426,15 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.tiberiana.data5-713] Ultima notizia del palazzo nelle fonti lette: si combatte sulla via Sacra «davanti al palazzo» (Liber Pontificalis).
 
-[scheda.tiberiana.data6-720] Nel modello da qui nessuno tiene più il palazzo: tetti e piani alti cedono piano, le sostruzioni restano. È una nostra scelta: nessuna fonte letta dice quando fu lasciato.
+[scheda.tiberiana.data6-750] Nel modello da qui nessuno tiene più il palazzo: tetti e piani alti cedono piano, le sostruzioni restano. Secondo l'archeologo Andrea Augenti (1999), sul Palatino c'è una cesura netta verso la metà dell'VIII secolo: tornati i papi al Laterano, la cima del colle resta a poco a poco senza edifici di rilievo. L'anno preciso è una nostra scelta.
 
-[scheda.tiberiana.data7.quando] oggi
+[scheda.tiberiana.data7-800] Scelta nostra: nel modello dall'800 la corte sul podio ha perso i tetti e il piano alto, e l'ordine più alto degli archi è rotto a tratti, con creste a gradini e archi caduti; anche la loggia è spezzata. Le sostruzioni restano intere, come oggi. Gli anni dei tetti si contano dal 700, perché l'ultima cura nota è del 686.
 
-[scheda.tiberiana.data7] Restano le grandi sostruzioni sul lato del Foro; sopra, dove stava il palazzo, c'è un giardino.
+[scheda.tiberiana.data8.quando] oggi
 
-[scheda.tiberiana.certezza-C] Del palazzo restano soprattutto le sostruzioni; la pianta sul colle è poco nota (Platner e Ashby). Nel modello è uno schema, ridotto di misura e un poco spostato per stare sul pianoro del colle. Che nel 686 ci abitasse il curatore del palazzo è un'ipotesi di Platner e Ashby; che dal 720 nessuno la tenga più è una nostra scelta.
+[scheda.tiberiana.data8] Restano le grandi sostruzioni sul lato del Foro; sopra, dove stava il palazzo, c'è un giardino.
+
+[scheda.tiberiana.certezza-C] Del palazzo restano soprattutto le sostruzioni. Il basamento ha le misure e gli spigoli degli scavi (Krause 1987, pianta riportata con un errore di qualche metro); la svolta della strada sotto il palazzo, la facciata sulla via Nova e la fila di edifici lungo la via vengono dagli scavi pubblicati nel 2016; sul podio la pianta è quella che Krause (1985) dice congetturale, l'alzato è uno schema, come il numero degli archi, la galleria della via e le altezze. Che nel 686 ci abitasse il curatore del palazzo è un'ipotesi di Platner e Ashby; che dal 750 nessuno la tenga più è una nostra scelta, vicina alla «metà dell'VIII secolo» di Augenti (1999).
 
 
 ### Pantheon
@@ -3399,7 +3449,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.pantheon.data3-609] Donato al papa dall'imperatore Foca, il 13 maggio è consacrato come Santa Maria ad Martyres: per questo è arrivato intero fino a noi. Le fonti lette non parlano di lavori. Nel modello viene ripulito in pochi anni, ma conserva i segni dell'abbandono, e il bronzo della cupola resta scurito fino al 663: è una scelta.
 
-[scheda.pantheon.data4-663] Costante II fa togliere le tegole di bronzo e le spedisce verso Costantinopoli.
+[scheda.pantheon.data4-663] Costante II fa togliere le tegole di bronzo e le spedisce verso Costantinopoli. Le fonti lette (Platner e Ashby, il Liber Pontificalis) le dicono di bronzo, non dorate: nel modello sono di bronzo, con le file delle tegole che si vedono da vicino; il disegno delle file è una nostra resa.
 
 [scheda.pantheon.data5.quando] 731-741
 
@@ -3437,7 +3487,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.domiziano.nome] Stadio di Domiziano
 
-[scheda.domiziano.cosa] Stadio per le gare atletiche; oggi è piazza Navona. Nella tappa del 235 sei atleti nudi corrono a piedi sulla pista: Svetonio scrive che nello stadio si correva, nei giochi capitolini voluti da Domiziano, e Censorino che quei giochi si tenevano ancora nel 238, ogni quattro anni. Quanti corrono, la distanza e il pubblico sono uno schema. Dopo il 235 non mostriamo gare, perché le fonti lette non dicono fino a quando si fecero.
+[scheda.domiziano.cosa] Stadio per le gare atletiche; oggi è piazza Navona. Nella tappa del 235 sei atleti nudi corrono a piedi sulla pista: Svetonio scrive che nello stadio si correva, nei giochi capitolini voluti da Domiziano, e Censorino che quei giochi si tenevano ancora nel 238, ogni quattro anni. Quanti corrono, la distanza e il pubblico sono uno schema. Dopo il 235 non mostriamo gare, perché le fonti lette non dicono fino a quando si fecero. Dello stadio restano, sotto la chiesa di Sant'Agnese, muri di mattoni e calcestruzzo, pilastri di travertino e i sedili della gradinata (Platner e Ashby): nel modello la facciata ha due ordini di arcate di travertino, e il numero degli ordini e l'altezza sono uno schema. Platner scrive anche che una chiesa in onore di sant'Agnese fu costruita nel IX secolo in mezzo alla gradinata ovest: non sapendo l'anno, nel modello non c'è.
 
 [scheda.domiziano.data1-86] Costruito da Domiziano per i giochi capitolini, istituiti in quest'anno.
 
@@ -3445,7 +3495,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.domiziano.data2] Nel 357 lo stadio è ancora tra i monumenti che stupiscono Costanzo II. Non sappiamo quando cessarono le gare. Nel modello lo stadio cade in disuso verso il 450. Più tardi, sotto le arcate sorgeranno case e botteghe.
 
-[scheda.domiziano.certezza-A] PiazzaNavona ne conserva esattamente la pianta; resti delle arcate sotto il lato nord. Il numero degli ordini di arcate e l'altezza della facciata sono ricostruiti.
+[scheda.domiziano.certezza-A] Piazza Navona ne conserva esattamente la pianta; resti delle arcate sotto il lato nord. Il numero degli ordini di arcate e l'altezza della facciata sono ricostruiti.
 
 
 ### Terme di Traiano
@@ -3465,7 +3515,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.tito.nome] Terme di Tito
 
-[scheda.tito.cosa] Le prime grandi terme imperiali, costruite in fretta da Tito per l'inaugurazione del Colosseo, sul bordo del colle Oppio sopra l'anfiteatro.
+[scheda.tito.cosa] Le prime grandi terme imperiali, costruite in fretta da Tito per l'inaugurazione del Colosseo, sul bordo del colle Oppio sopra l'anfiteatro. Occupavano un'area quasi rettangolare di circa 105 per 120 metri; la facciata e l'ingresso principale erano a nord, al centro c'era la grande sala con due cortili a colonne ai lati, e a sud sporgeva il caldarium; dal lato sud un'ampia scalinata scendeva alla piazza lastricata attorno al Colosseo, 18 metri più in basso (Platner e Ashby; pianta di Palladio, del Cinquecento). Nel modello la scala sta a ovest del caldarium, mentre Palladio ne disegna una sola nel mezzo: gradini di 18 centimetri e pianerottoli ogni dieci gradini, scelti a misura d'uomo. La fonte dà 18 metri di dislivello fino al piano del Colosseo; nel modello la scala ne scende circa 4, e a est del caldarium il terreno arriva quasi al piano delle terme e la scala non serve, perché lì il terreno del modello è più alto del vero. Si correggerà col lavoro sul rilievo.
 
 [scheda.tito.data1-80] Inaugurate con giochi magnifici, secondo Svetonio.
 
@@ -3480,7 +3530,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.caracalla.nome] Terme di Caracalla
 
-[scheda.caracalla.cosa] Terme sulla via Appia, per migliaia di bagnanti al giorno. Un recinto di circa 337 per 328 metri chiude un giardino; al centro sta l'edificio dei bagni, di 220 per 114 metri. Sulla fronte, verso la strada, ci sono botteghe su due piani. Sui fianchi si aprono due grandi esedre, con una sala ottagonale a cupola. Sul fondo c'è una gradinata, come in uno stadio, e dietro le cisterne. Nell'edificio, in fila: la piscina scoperta, la grande sala a tre volte a crociera, una sala tiepida e il caldarium rotondo, largo 35 metri, che sporge verso il sole. Ai due capi ci sono le palestre, cortili con portici. Nel modello le altezze e le sale minori sono indicative.
+[scheda.caracalla.cosa] Terme sulla via Appia, per migliaia di bagnanti al giorno. Un recinto di circa 337 per 328 metri chiude un giardino; al centro sta l'edificio dei bagni, di 220 per 114 metri. Sulla fronte, verso la strada, ci sono botteghe su due piani. Sui fianchi si aprono due grandi esedre, con una sala ottagonale a cupola. Sul fondo c'è una gradinata, come in uno stadio, e dietro le cisterne. Nell'edificio, in fila: la piscina scoperta, la grande sala a tre volte a crociera, una sala tiepida e il caldarium rotondo, largo 35 metri, che sporge verso il sole. Ai due capi ci sono le palestre, cortili con portici; il loro pavimento era a mosaico, e se ne vedono ancora dei tratti: nel modello è reso come una pietra chiara. Da fuori le tre volte a crociera della sala si vedono come tre lunette a semicerchio su ogni lato lungo, non come tetti di tegole: così le mostra Piranesi per le terme di Diocleziano, e la forma è uno schema. Il colmo delle volte sta a circa 40 metri, con le stesse proporzioni che la sezione di Paulin dà alla sala di Diocleziano: è una stima. Nel modello le altezze e le sale minori sono indicative.
 
 [scheda.caracalla.data1-216] Inaugurate.
 
@@ -3501,7 +3551,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.diocleziano.nome] Terme di Diocleziano
 
-[scheda.diocleziano.cosa] Le terme più grandi mai costruite a Roma. Il recinto misura circa 356 per 316 metri e la pianta somiglia a quella delle terme di Caracalla. Al centro del lato sud-ovest c'è una grande esedra con le gradinate, usata come teatro: la sua curva è oggi piazza della Repubblica. Agli angoli ovest e sud ci sono due sale rotonde; una è la chiesa di San Bernardo. Nell'edificio dei bagni ci sono la piscina scoperta, la grande sala a tre volte a crociera (oggi Santa Maria degli Angeli), una sala tiepida rotonda e un caldarium rettangolare. Nel modello le misure delle sale, le piccole esedre dei fianchi e le altezze sono indicative.
+[scheda.diocleziano.cosa] Le terme più grandi mai costruite a Roma. Il recinto misura circa 356 per 316 metri e la pianta somiglia a quella delle terme di Caracalla. Al centro del lato sud-ovest c'è una grande esedra con le gradinate, usata come teatro: la sua curva è oggi piazza della Repubblica. Agli angoli ovest e sud ci sono due sale rotonde; una è la chiesa di San Bernardo. Nell'edificio dei bagni ci sono la piscina scoperta, la grande sala a tre volte a crociera (oggi Santa Maria degli Angeli), una sala tiepida rotonda e un caldarium rettangolare. Da fuori le tre volte a crociera della grande sala si vedono come tre lunette a semicerchio su ogni lato lungo, come nella veduta di Piranesi («Veduta degli avanzi superiori delle Terme di Diocleziano»), non come tetti di tegole. Le volte della grande sala hanno il colmo a circa 44 metri, tutte alla stessa quota: la misura è letta a occhio sulla sezione disegnata da Paulin nel 1880, prendendo come metro le colonne di granito. Nel modello le misure delle sale, le piccole esedre dei fianchi e le altre altezze sono indicative.
 
 [scheda.diocleziano.data1-306] Inaugurate.
 
@@ -3516,7 +3566,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.massenzio.nome] Basilica di Massenzio
 
-[scheda.massenzio.cosa] È l'ultima grande basilica civile costruita a Roma. Per i Romani una basilica civile era un edificio pubblico, dove si poteva anche amministrare la giustizia. L'uso preciso di questa basilica resta incerto. Secondo l'archeologo Filippo Coarelli, il tribunale del prefetto di Roma si trovava nell'abside, lo spazio semicircolare aggiunto sul lato nord. La maggior parte degli studiosi colloca invece gli uffici del prefetto sul colle Oppio. La forma segue Platner e Ashby: una piattaforma di 100 metri per 65; una navata centrale lunga 80 metri, larga 25 e alta 35, coperta da tre volte a crociera con cassettoni esagonali e ottagonali, appoggiate su pilastri; davanti ai pilastri e agli angoli della navata otto colonne di marmo; due navate laterali larghe 16 metri e alte 24 e mezzo, divise in tre parti da muri con grandi archi; a est un vestibolo profondo 8 metri con cinque porte verso l'interno; a ovest un'abside larga 20 metri; il pavimento di lastre di marmo. Le volte a botte delle navate laterali hanno cassettoni ottagonali (it.wikipedia). Nel modello alcune cose sono uno schema: l'altezza della piattaforma, lo spessore dei muri, le finestre (la fonte letta non ne parla), le porte del vestibolo verso l'esterno, la forma dei tetti, i cassettoni disegnati quadrati, le colonne del portico sud, che Platner dice di porfido con un punto di domanda, e una scalinata più corta. Il bottone «Guarda dentro la basilica» toglie il tetto, la volta della navata e la parte alta del lato sud: si vedono l'interno e la statua di Costantino nell'abside.
+[scheda.massenzio.cosa] È l'ultima grande basilica civile costruita a Roma. Per i Romani una basilica civile era un edificio pubblico, dove si poteva anche amministrare la giustizia. L'uso preciso di questa basilica resta incerto. Secondo l'archeologo Filippo Coarelli, il tribunale del prefetto di Roma si trovava nell'abside, lo spazio semicircolare aggiunto sul lato nord. La maggior parte degli studiosi colloca invece gli uffici del prefetto sul colle Oppio. La forma segue Platner e Ashby: una piattaforma di 100 metri per 65; una navata centrale lunga 80 metri, larga 25 e alta 35, coperta da tre volte a crociera con cassettoni esagonali e ottagonali, appoggiate su pilastri; davanti ai pilastri e agli angoli della navata otto colonne di marmo; due navate laterali larghe 16 metri e alte 24 e mezzo, divise in tre parti da muri con grandi archi; a est un vestibolo profondo 8 metri con cinque porte verso l'interno; a ovest un'abside larga 20 metri; il pavimento di lastre di marmo. Le volte a botte delle navate laterali hanno cassettoni ottagonali (it.wikipedia). Nei muri esterni delle navate laterali, in ogni campata, tre finestroni ad arco in alto e finestre più piccole in basso: così si vedono oggi nel fianco nord che resta (fotografie). Fra una campata e l'altra i pilastri che reggono le volte sporgono dal muro e salgono sopra i tetti. Dove il terreno scende, verso ovest e verso nord, la piattaforma poggia su un basamento di mattoni. Nel modello alcune cose sono uno schema: l'altezza della piattaforma e del basamento, lo spessore dei muri, la misura delle finestre, le porte del vestibolo verso l'esterno, la forma dei tetti (un tetto a due falde su ogni campata delle navate laterali, perpendicolare alla navata), i cassettoni disegnati quadrati, le colonne del portico sud, che Platner dice di porfido con un punto di domanda, e una scalinata più corta. Dal lato della via Sacra, a est del portico sud, la via del modello sale più alta del pavimento della basilica, mentre Platner dice che dal portico la scalinata scendeva alla via: è un difetto del terreno del modello. Il bottone «Guarda dentro la basilica» toglie il tetto, la volta della navata e la parte alta del lato sud: si vedono l'interno e la statua di Costantino nell'abside.
 
 [scheda.massenzio.data1-312] Iniziata da Massenzio nel 308, finita da Costantino. Costantino aggiunge un secondo ingresso a metà del fianco sud, con un portico e una lunga scalinata verso la via Sacra. Di fronte, nel muro nord, aggiunge una seconda abside, grande come quella ovest ma più bassa. Ha sedici nicchie in due file ed è separata dalla sala da due colonne e da transenne di marmo: una specie di tribunale (Platner e Ashby).
 
@@ -3528,13 +3578,13 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.massenzio.data3] La basilica è chiamata «templum Romae» (Platner e Ashby). Non sappiamo quando l'edificio cessò di essere usato. Il modello colloca l'abbandono intorno al 600: è una scelta. Volte e muri reggono fino al terremoto dell'847.
 
-[scheda.massenzio.data4-630] Le tegole di bronzo del tetto. Il Liber Pontificalis dice che papa Onorio I (625-638) le tolse dal «tempio chiamato di Roma» per coprire San Pietro. Il nome è ambiguo: anche il vicino tempio di Venere e Roma era detto «tempio della città di Roma». Platner e Ashby, nella voce della basilica, lo intendono come questa basilica, che nel VI secolo si chiamava «templum Romae»: il modello segue loro. L'anno 630 è scelto dentro il pontificato.
+[scheda.massenzio.data4-630] Le tegole di bronzo del tetto. Il Liber Pontificalis dice che papa Onorio I (625-638) le tolse dal «tempio chiamato di Roma» per coprire San Pietro. Il nome è ambiguo: anche il vicino tempio di Venere e Roma era detto «tempio della città di Roma». Platner e Ashby, nella voce della basilica, lo intendono come questa basilica, che nel VI secolo si chiamava «templum Romae»: il modello segue loro. L'anno 630 è scelto dentro il pontificato. Nel modello, tolte le tegole, restano scoperti il dorso delle volte e i muri: come fosse coperto sotto le tegole non lo dicono le fonti lette, e il dorso delle volte è una nostra scelta.
 
 [scheda.massenzio.data5-847] Con il terremoto di Leone IV, in quest'anno, crollano probabilmente la navata sud e la volta centrale (Platner e Ashby: «probably»). Resta in piedi la navata nord con le sue tre volte, come oggi; della navata centrale oggi restano solo le basi dei grandi pilastri. Le macerie e l'altezza dei muri spezzati sono una ricostruzione.
 
 [scheda.massenzio.data6-1613] Delle otto colonne ne resta una sola: papa Paolo V la porta davanti a Santa Maria Maggiore (Platner e Ashby).
 
-[scheda.massenzio.certezza-A] In piedi la navata nord; la pianta è nota per intero (Platner e Ashby). Finestre, tetti, spessori dei muri e porte del vestibolo verso fuori sono uno schema.
+[scheda.massenzio.certezza-A] In piedi la navata nord; la pianta è nota per intero (Platner e Ashby). Le tre finestre per campata vengono dai resti di oggi; la loro misura, i tetti, il dorso delle volte dopo il 630, il basamento, gli spessori dei muri e le porte del vestibolo verso fuori sono uno schema.
 
 
 ### Statua colossale di Costantino
@@ -3560,13 +3610,13 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.venere.nome] Tempio di Venere e Roma
 
-[scheda.venere.cosa] Il tempio più grande di Roma, fra il Foro e il Colosseo. Stava su un podio di 145 per 100 metri, più alto verso il Colosseo per la pendenza del terreno, con una scalinata larga dalla parte del Foro e due scale piccole dalla parte del Colosseo. Nel modello le due scale scendono lungo il muro del podio: la loro forma è una ricostruzione.
+[scheda.venere.cosa] Il tempio più grande di Roma, fra il Foro e il Colosseo. Stava su un podio di 145 per 100 metri, più alto verso il Colosseo per la pendenza del terreno, con una scalinata larga dalla parte del Foro e due scale piccole dalla parte del Colosseo. Nel modello le due scale scendono lungo il muro del podio: la loro forma è una ricostruzione. Dalla parte del Foro il podio del modello sta circa 25 metri sopra il terreno, più del vero, perché il rilievo del modello è accentuato; la scalinata sale quindi per circa 55 metri, con gradini di 20 centimetri, e parte presso la via Sacra. È larga 6 metri e non quanto la fronte: lì il terreno del modello pende molto di traverso, e una scala più larga avrebbe avuto il primo gradino alto più di un metro. Larghezza, posto e lunghezza sono una nostra scelta: la fonte dice solo che la scalinata era larga.
 
 [scheda.venere.data1-307] Un incendio lo danneggia; Massenzio lo ricostruisce, e tutta la parte che si vede sopra il podio è del suo tempo (Platner e Ashby, dal Cronografo del 354 e da Aurelio Vittore). Nel modello è bruciato nel 307 e di nuovo in uso dal 312, anno della morte di Massenzio: la durata dei lavori è una scelta.
 
 [scheda.venere.data2-392] Nella ricostruzione, dal 392 il tempio di Venere e Roma è ancora in piedi, ma al suo interno non si celebrano più riti. La data in cui il culto cessò davvero è incerta.
 
-[scheda.venere.data3-663] Il tetto era coperto di tegole dorate (Platner e Ashby). Quando furono tolte non si sa: la storia della distruzione del tempio, scrivono Platner e Ashby, è ignota. Nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta. Le tegole che papa Onorio I tolse verso il 630 dal «tempio chiamato di Roma» il modello le prende dalla vicina basilica di Massenzio, come Platner e Ashby; il nome è ambiguo, perché anche questo tempio era detto «tempio della città di Roma».
+[scheda.venere.data3-663] Il tetto era coperto di tegole dorate (Platner e Ashby). Quando furono tolte non si sa: la storia della distruzione del tempio, scrivono Platner e Ashby, è ignota. Nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta. Le tegole che papa Onorio I tolse verso il 630 dal «tempio chiamato di Roma» il modello le prende dalla vicina basilica di Massenzio, come Platner e Ashby; il nome è ambiguo, perché anche questo tempio era detto «tempio della città di Roma». Finché c'è il bronzo il legno del tetto resta asciutto; tolto il bronzo, il tetto segue la regola di tutti gli edifici lasciati (scelta nostra): nell'800 è sfondato a chiazze.
 
 [scheda.venere.data4-847] Un forte terremoto scuote Roma (Liber Pontificalis). Per Platner e Ashby potrebbe aver causato molti danni nel Foro e attorno, ma la storia della distruzione del tempio è ignota. Nel modello il tempio, già spogliato, crolla in quest'anno: è un'ipotesi.
 
@@ -3579,7 +3629,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcotito.nome] Arco di Tito
 
-[scheda.arcotito.cosa] Arco con un solo passaggio sulla via Sacra, nel punto più alto tra il Foro e la valle del Colosseo. Viene eretto dopo la morte di Tito, avvenuta nell'81, per celebrare la sua vittoria in Giudea. È di marmo pentelico, largo 13,50 metri, alto 15,40 e profondo 4,75; il fornice è alto 8,30 e largo 5,36; sui fianchi ci sono nicchie simili a finestre (Platner e Ashby). Che cosa stesse in cima la fonte non lo dice: nel modello niente.
+[scheda.arcotito.cosa] Arco con un solo passaggio sulla via Sacra, nel punto più alto tra il Foro e la valle del Colosseo. Viene eretto dopo la morte di Tito, avvenuta nell'81, per celebrare la sua vittoria in Giudea. È di marmo pentelico, largo 13,50 metri, alto 15,40 e profondo 4,75; il fornice è alto 8,30 e largo 5,36; sui fianchi ci sono nicchie simili a finestre (Platner e Ashby). Che cosa stesse in cima la fonte non lo dice: nel modello niente. Proporzioni rifatte sulla fotografia; da vicino, sulla facciata est, il chiaroscuro della fotografia, ma solo la parte di mezzo: i fianchi di oggi sono di Valadier (1821).
 
 [scheda.arcotito.data1-800] L'Itinerario di Einsiedeln lo nomina come «Arcus Titi et Vespasiani»: è ancora un punto di riferimento per chi attraversa la città.
 
@@ -3607,7 +3657,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.adriano.nome] Mausoleo di Adriano
 
-[scheda.adriano.cosa] La tomba di Adriano e dei suoi successori aveva una base quadrata di circa 84 metri di lato e 10 di altezza. Sopra si innalzava una struttura cilindrica di 64 metri di diametro, con un giardino in cima. Lo storico Procopio descrive nella parte alta statue di marmo raffiguranti uomini e cavalli. Soltanto un autore più tardo, Giovanni di Antiochia, ricorda anche un carro trainato da quattro cavalli sulla sommità. Alcuni studiosi ne dubitano. Nel modello sia il carro sia l'aspetto dei gruppi di statue agli angoli sono ipotetici.
+[scheda.adriano.cosa] La tomba di Adriano e dei suoi successori aveva una base quadrata di circa 84 metri di lato e 10 di altezza. Sopra si innalzava una struttura cilindrica di 64 metri di diametro, con un giardino in cima. Lo storico Procopio descrive nella parte alta statue di marmo raffiguranti uomini e cavalli. Soltanto un autore più tardo, Giovanni di Antiochia, ricorda anche un carro trainato da quattro cavalli sulla sommità. Alcuni studiosi ne dubitano. Nel modello sia il carro sia l'aspetto dei gruppi di statue agli angoli sono ipotetici. Secondo Platner e Ashby tutto il monumento era chiuso da un muro basso; all'ingresso dal ponte c'erano quattro pilastri di travertino con sopra pavoni di bronzo, e fra i pilastri grate di bronzo. Nel modello il recinto sta a 8 metri dal basamento e un lastricato scende dalla porta al ponte: distanza, altezze, il varco di mezzo aperto e le grate nei due laterali sono uno schema; i pavoni non sono disegnati. Quando sparirono il recinto e i pavoni non si sa.
 
 [scheda.adriano.data1-139] Completato.
 
@@ -3624,7 +3674,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.augusto.nome] Mausoleo di Augusto
 
-[scheda.augusto.cosa] La tomba di Augusto e della sua famiglia, nella parte nord del Campo Marzio, fra la via Flaminia e il Tevere. Era un grande tamburo rotondo di 87 metri di diametro, rivestito di travertino o forse di marmo, con altri ripiani sopra piantati a sempreverdi e, in cima, una statua di bronzo di Augusto. L'ingresso era a sud; davanti stavano due obelischi e due tavole di bronzo con le imprese di Augusto. Attorno c'era un grande parco con viali aperto al popolo.
+[scheda.augusto.cosa] La tomba di Augusto e della sua famiglia, nella parte nord del Campo Marzio, fra la via Flaminia e il Tevere. Era un grande tamburo rotondo di 87 metri di diametro, rivestito di travertino o forse di marmo, con altri ripiani sopra piantati a sempreverdi e, in cima, una statua di bronzo di Augusto. L'ingresso era a sud; davanti stavano due obelischi e due tavole di bronzo con le imprese di Augusto. Attorno c'era un grande parco con viali aperto al popolo. Dove corressero i viali le fonti lette non lo dicono: nel modello un viale va dalla via Flaminia all'ingresso, fra i due obelischi. I sempreverdi sul ripiano sono cipressi: quali alberi, quanti e dove è una nostra scelta.
 
 [scheda.augusto.data1.quando] 28 a.C.
 
@@ -3678,7 +3728,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.marcello.nome] Teatro di Marcello
 
-[scheda.marcello.cosa] Teatro voluto da Augusto, fra il Campidoglio e il Tevere, con la scena verso il fiume. La facciata di travertino aveva 41 arcate su due ordini, dorico e ionico, e in cima un attico a muro pieno: in tutto circa 32 metri e mezzo. La scena era diritta, con un portico di sei colonne sul retro e una sala con l'abside a ciascun capo; dietro, un'esedra con due tempietti. Nel modello l'altezza degli archi, i sedili e la forma dell'esedra sono uno schema.
+[scheda.marcello.cosa] Teatro voluto da Augusto, fra il Campidoglio e il Tevere, con la scena verso il fiume. La facciata di travertino aveva 41 arcate su due ordini, dorico e ionico, e in cima un attico a muro pieno: in tutto circa 32 metri e mezzo. La scena era diritta, con un portico di sei colonne sul retro e una sala con l'abside a ciascun capo; dietro, un'esedra con due tempietti. Nel modello l'altezza degli archi, i sedili e la forma dell'esedra sono uno schema. Le misure lette non concordano: Platner e Ashby danno al teatro un diametro di circa 150 metri, il Lexicon Topographicum Urbis Romae, come lo riporta Wikipedia, dà alla cavea 129,80 metri, e la curva della facciata conservata, su OpenStreetMap, ha un raggio di circa 59 metri. Il modello tiene questa curva: un raggio di circa 60 metri.
 
 [scheda.marcello.data1-370] Alcuni blocchi di travertino del teatro servono a restaurare ponte Cestio. Si è quindi già cominciato a prelevare pietra dall'edificio quando il pubblico lo frequenta ancora.
 
@@ -3725,13 +3775,21 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.laterano.data1-312] La basilica sorge sul colle del Celio, dove si trovava la caserma della guardia imperiale a cavallo. La caserma fu demolita dopo la vittoria di Costantino. Gli archeologi ne hanno ritrovato i resti sotto la navata centrale della basilica. L'anno in cui cominciarono i lavori per costruire la chiesa resta incerto.
 
-[scheda.laterano.data2-318] Dedicata il 9 novembre secondo la tradizione liturgica; l'anno non è attestato: si propongono il 318 e il 324.
+[scheda.laterano.data2-318] Dedicata il 9 novembre secondo la tradizione liturgica. L'anno non è attestato: la basilica stessa dà il 324 «o 318». Nel modello è finita nel 318. Con l'una o l'altra data, nel 330 la cattedrale è già in uso: in quell'anno è in cantiere San Pietro, non il Laterano.
 
-[scheda.laterano.data3-410] Il Liber Pontificalis attribuisce ai «barbari», quasi certamente i Goti di Alarico, il furto del fastigio, la grande struttura ornamentale d'argento donata da Costantino. Valentiniano III lo farà rifare.
+[scheda.laterano.data3.quando] la pianta
 
-[scheda.laterano.data4-455] I Vandali asportano gli arredi; papa Leone I fa rifare i vasi sacri.
+[scheda.laterano.data3] Secondo le note storiche della basilica (vatican.va), la chiesa di Costantino aveva cinque navate e i muri esterni quasi dove stanno oggi. Quindici colonne per lato reggevano un architrave sopra la navata centrale; ventuno colonne con archi dividevano le navate laterali. L'abside stava a ovest. Le misure del modello vengono da Krautheimer, che ha ricostruito la basilica sugli scavi: navata larga quasi 19 metri e alta circa 27, con le finestre a 19 metri da terra; navate laterali interne alte circa 15 metri, esterne circa 9, con finestre ad arco di 1,60 per 2,95 metri; lunga quasi 100 metri con l'abside. In facciata «tre porte davano nella navata, ma nessuna nelle quattro navate laterali». Dalla porta di mezzo, aperta, si vedono le prime colonne di granito rosso con l'architrave. Il numero delle finestre, le finestre della facciata e l'altezza delle porte sono una scelta nostra.
 
-[scheda.laterano.certezza-B] La pianta costantiniana è nota dagli scavi sotto la chiesa attuale: cinque navate, digradanti in altezza, e in fondo una navatella trasversale bassa. Larghezze e alzato sono ricostruiti.
+[scheda.laterano.data4.quando] il portico
+
+[scheda.laterano.data4] Krautheimer scrive che nessun resto prova un atrio e che le fonti scritte sono vaghe. Il Liber Pontificalis dice la basilica, sotto Adriano I, «in rovina insieme ai suoi quadriportici e atri», e Leone III ne rifà i tetti «con i quadriportici», ma non dice dove fossero né come. La pianta della basilica e del palazzo pubblicata da Cesare Rasponi nel 1656, che ricostruisce lo stato medievale, mostra davanti alla facciata un portico semplice, profondo circa 11 metri, con le colonne a circa 7 metri e mezzo l'una dall'altra; la veduta di Giovanni Ciampini (1693) lo mostra a colonne con l'architrave, e sopra una facciata col timpano e cinque finestre ad arco. Tutte e due mostrano lo stato del XII secolo: per il periodo della pagina non c'è un'immagine più antica. Nel modello c'è quindi un portico semplice, e davanti un sagrato lastricato; altezze, numero delle colonne e sagrato sono una scelta nostra. Gli archi che Sergio II (844-847) fece costruire davanti alle porte non sono disegnati: la fonte non dice com'erano.
+
+[scheda.laterano.data5-410] Il Liber Pontificalis attribuisce ai «barbari», quasi certamente i Goti di Alarico, il furto del fastigio, la grande struttura ornamentale d'argento donata da Costantino. Valentiniano III lo farà rifare.
+
+[scheda.laterano.data6-455] I Vandali asportano gli arredi; papa Leone I fa rifare i vasi sacri.
+
+[scheda.laterano.certezza-B] La pianta costantiniana è nota dagli scavi sotto la chiesa attuale: cinque navate, digradanti in altezza, e in fondo una navatella trasversale bassa. Misure e alzato seguono la ricostruzione di Krautheimer; il numero delle finestre è una scelta. L'atrio lo nomina solo il Liber Pontificalis, nell'VIII secolo; il portico davanti e le cinque finestre della facciata vengono dalle tavole di Rasponi (1656) e Ciampini (1693), che mostrano lo stato del XII secolo.
 
 
 ### Patriarchio lateranense
@@ -3742,11 +3800,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.patriarchio.data1-324] Dal IV secolo è la residenza del vescovo accanto alla sua chiesa.
 
-[scheda.patriarchio.data2-745] Verso la metà dell'VIII secolo papa Zaccaria vi costruisce una grande sala da banchetto, decorata con marmi, mosaici e affreschi, secondo il Liber Pontificalis.
+[scheda.patriarchio.data2-745] Verso la metà dell'VIII secolo papa Zaccaria vi costruisce una grande sala da banchetto, decorata con marmi, mosaici e affreschi, secondo il Liber Pontificalis. Lo stesso testo dice che fece «dalle fondamenta, davanti all'archivio del Laterano, un portico e una torre», con porte di bronzo, e in cima alla torre, salendo per le scale, una sala da banchetto; e che rifece quasi tutto il palazzo. Nel modello la torre sta dove oggi è la Scala Santa: è una scelta nostra, la fonte non dice dove fosse. Anche l'anno è scelto dentro il suo pontificato (741-752).
 
-[scheda.patriarchio.data3.quando] IX-X secolo
+[scheda.patriarchio.data3.quando] la forma
 
-[scheda.patriarchio.data3] La Lupa? Due scrittori del X secolo, raccontando fatti dei tempi di Carlo Magno e di Ludovico il Pio, nominano davanti al Laterano un luogo dei giudizi chiamato «ad Lupam», «alla lupa», «quae mater vocabatur Romanorum» (citati da F. von Duhn, Studi Etruschi II, 1928). Non dicono che cosa ci fosse. La lupa di bronzo dei Musei Capitolini stava al Laterano nel Medioevo e fu data ai Romani da Sisto IV nel 1471 (Musei Capitolini), ma la sua età è discussa: per il catalogo dello Stato è «V sec. a.C. / età medievale». Per questo nel modello non c'è: non sappiamo se nell'VIII e nel IX secolo esistesse già, né dove stesse prima del Laterano.
+[scheda.patriarchio.data3] Le fonti nominano un portico, una torre, scale e sale, ma non la pianta. Nel modello il palazzo è fatto di tre corpi a due piani attorno a un cortile col portico: è uno schema. La scala della torre ha i gradini; alzata e pedata sono una scelta nostra.
+
+[scheda.patriarchio.data4.quando] 768-772
+
+[scheda.patriarchio.data4] Nella vita di Stefano III il Liber Pontificalis nomina «la barriera del campo Lateranense»: secondo Duchesne il campo era la piazza davanti al palazzo, chiusa da una barriera soprattutto dal lato nord. Nel modello a nord del palazzo c'è una piazza di terra battuta, dal 318: il contorno è quello dello spazio fra la fronte nord del palazzo e l'acquedotto nella pianta di Rasponi (1656), riportata sulla scena con uno scarto di 10-15 metri; l'anno è una scelta nostra e la barriera non è disegnata. Davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: lì resta il prato. Dopo il 560 la piazza, come le altre, si rovina a chiazze, e nell'800 quasi non si vede.
+
+[scheda.patriarchio.data5.quando] IX-X secolo
+
+[scheda.patriarchio.data5] La Lupa? Due scrittori del X secolo, raccontando fatti dei tempi di Carlo Magno e di Ludovico il Pio, nominano davanti al Laterano un luogo dei giudizi chiamato «ad Lupam», «alla lupa», «quae mater vocabatur Romanorum» (citati da F. von Duhn, Studi Etruschi II, 1928). Non dicono che cosa ci fosse. La lupa di bronzo dei Musei Capitolini stava al Laterano nel Medioevo e fu data ai Romani da Sisto IV nel 1471 (Musei Capitolini), ma la sua età è discussa: per il catalogo dello Stato è «V sec. a.C. / età medievale». Per questo nel modello non c'è: non sappiamo se nell'VIII e nel IX secolo esistesse già, né dove stesse prima del Laterano.
 
 [scheda.patriarchio.certezza-C] Il palazzo fu demolito alla fine del Cinquecento. Sappiamo che stava a nord della basilica, dove oggi sono il palazzo del Laterano e la Scala Santa. Nel modello forma e misure sono uno schema.
 
@@ -3759,16 +3825,22 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.triclinioleone.data1-800] Il Liber Pontificalis la descrive molto ampia, con un'abside a mosaico e altre dieci absidi dipinte con gli apostoli. Leone III è papa dal 795 all'816: nel modello la sala compare verso l'800, ma la data precisa non è nota.
 
-[scheda.triclinioleone.certezza-C] La sala è scomparsa con il palazzo. La conosciamo dalla descrizione del Liber Pontificalis. Nel modello posizione e forma sono indicative.
+[scheda.triclinioleone.data2.quando] la forma
+
+[scheda.triclinioleone.data2] La pianta pubblicata da Cesare Rasponi nel 1656, che ricostruisce il palazzo medievale prima delle demolizioni di Sisto V, chiama «Triclinio di san Leone III» una sala lunga circa 24 metri che a sud finisce in tre absidi attorno a una campata quadrata. Il modello ha questa forma; altezze e finestre sono una scelta nostra. Riportata sulla scena, la pianta mette la sala 30-40 metri più a ovest, dove nel modello sta il palazzo, che è uno schema: la sala resta nel posto di prima, vicino all'abside ricostruita nel Settecento che si vede oggi accanto alla Scala Santa. Le dieci absidi del Liber Pontificalis somigliano di più alle nicchie dell'aula lunga che Rasponi chiama «aula del concilio»: quale delle due sale sia quella descritta, le fonti lette non lo dicono. L'aula del concilio, lunga circa 48 metri, nel modello non c'è: riportata sulla scena cadrebbe sopra la strada che nel modello attraversa il Laterano, e che non ha ancora un anno in cui sparisce.
+
+[scheda.triclinioleone.certezza-C] La sala è scomparsa con il palazzo. La conosciamo dalla descrizione del Liber Pontificalis e dalla pianta di Rasponi (1656), che la ricostruisce con tre absidi. Nel modello la forma segue la pianta; la posizione è indicativa.
 
 
 ### Curia
 
 [scheda.curiaantica.nome] Curia
 
-[scheda.curiaantica.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
+[scheda.curiaantica.cosa] La Curia del Foro, dove si riuniva il Senato; dal 630 è la chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula. Anche i fianchi e il retro erano di mattoni coperti di stucco, come le terme di Diocleziano (Platner e Ashby). Diventata chiesa, nel modello la Curia tiene lo stucco e le lastre di marmo: secondo Hülsen molti pezzi dello stucco c'erano ancora nel Cinquecento, e un'incisione del 1616 mostra ancora file di finti blocchi sotto la cornice. Quando caddero le lastre di marmo le fonti lette non lo dicono: nel modello restano, invecchiate. L'abside di Onorio è di mattoni: se fosse intonacata non si sa.
 
-[scheda.curiaantica.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
+[scheda.curiaantica.data1-553] Finito il regno dei Goti, secondo Hülsen (1905) la Curia «rimase abbandonata». Secondo l'archeologo Andrea Augenti (1999) nel VI secolo era però ancora «sostanzialmente intatta». Nel modello, dal 553 al 630, l'aula resta in piedi e senza crolli, ma nessuno la cura più: compaiono crepe, umido ed erba. L'anno è la fine della guerra gotica: una nostra scelta.
+
+[scheda.curiaantica.data2-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
 [scheda.curiaantica.certezza-A] La Curia è ancora in piedi: fu chiesa fino al Novecento. Nel modello la croce sul frontone è indicativa.
 
@@ -3777,9 +3849,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.curia.nome] Curia
 
-[scheda.curia.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
+[scheda.curia.cosa] La Curia del Foro, dove si riuniva il Senato; dal 630 è la chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula. Anche i fianchi e il retro erano di mattoni coperti di stucco, come le terme di Diocleziano (Platner e Ashby). Diventata chiesa, nel modello la Curia tiene lo stucco e le lastre di marmo: secondo Hülsen molti pezzi dello stucco c'erano ancora nel Cinquecento, e un'incisione del 1616 mostra ancora file di finti blocchi sotto la cornice. Quando caddero le lastre di marmo le fonti lette non lo dicono: nel modello restano, invecchiate. L'abside di Onorio è di mattoni: se fosse intonacata non si sa.
 
-[scheda.curia.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
+[scheda.curia.data1-553] Finito il regno dei Goti, secondo Hülsen (1905) la Curia «rimase abbandonata». Secondo l'archeologo Andrea Augenti (1999) nel VI secolo era però ancora «sostanzialmente intatta». Nel modello, dal 553 al 630, l'aula resta in piedi e senza crolli, ma nessuno la cura più: compaiono crepe, umido ed erba. L'anno è la fine della guerra gotica: una nostra scelta.
+
+[scheda.curia.data2-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
 [scheda.curia.certezza-A] La Curia è ancora in piedi: fu chiesa fino al Novecento. Nel modello la croce sul frontone è indicativa.
 
@@ -3788,9 +3862,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.santadriano.nome] Sant'Adriano (la Curia)
 
-[scheda.santadriano.cosa] La Curia del Foro, dove si riuniva il Senato, trasformata in chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula.
+[scheda.santadriano.cosa] La Curia del Foro, dove si riuniva il Senato; dal 630 è la chiesa di Sant'Adriano. L'aula che si vede è quella rifatta da Diocleziano dopo l'incendio del 283: una sala di 25,20 per 17,61 metri, di calcestruzzo rivestito di mattoni, con un grande contrafforte a ogni angolo; in basso la facciata era rivestita di lastre di marmo, in alto lo stucco imitava blocchi di marmo bianco; una scala saliva alla porta, alta 5,90 metri, e sopra la porta c'erano tre grandi finestre (Platner e Ashby). Nel modello sono una scelta nostra l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre; il tetto è di coppi, perché nessuna fonte letta dice di che cosa fosse coperto. Il portichetto davanti alla porta, che il modello aveva prima, è tolto: la voce letta non lo nomina. Della Curia prima del 283 non si conosce la forma: nel modello è la stessa aula. Anche i fianchi e il retro erano di mattoni coperti di stucco, come le terme di Diocleziano (Platner e Ashby). Diventata chiesa, nel modello la Curia tiene lo stucco e le lastre di marmo: secondo Hülsen molti pezzi dello stucco c'erano ancora nel Cinquecento, e un'incisione del 1616 mostra ancora file di finti blocchi sotto la cornice. Quando caddero le lastre di marmo le fonti lette non lo dicono: nel modello restano, invecchiate. L'abside di Onorio è di mattoni: se fosse intonacata non si sa.
 
-[scheda.santadriano.data1-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
+[scheda.santadriano.data1-553] Finito il regno dei Goti, secondo Hülsen (1905) la Curia «rimase abbandonata». Secondo l'archeologo Andrea Augenti (1999) nel VI secolo era però ancora «sostanzialmente intatta». Nel modello, dal 553 al 630, l'aula resta in piedi e senza crolli, ma nessuno la cura più: compaiono crepe, umido ed erba. L'anno è la fine della guerra gotica: una nostra scelta.
+
+[scheda.santadriano.data2-630] Papa Onorio I (625-638) vi fa la chiesa del beato Adriano, secondo il Liber Pontificalis. L'anno preciso non è noto. Onorio aggiunge un'abside (Platner e Ashby). Le fonti non dicono su quale muro né quanto fosse grande: nel modello sta sul muro di fondo, di fronte alla porta, e le misure sono indicative.
 
 [scheda.santadriano.certezza-A] La Curia è ancora in piedi: fu chiesa fino al Novecento. Nel modello la croce sul frontone è indicativa.
 
@@ -3801,34 +3877,88 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.pietro.cosa] Basilica costantiniana sulla tomba dell'apostolo, fuori le mura.
 
-[scheda.pietro.data1-320] Inizio dei lavori verso il 319-322 secondo Krautheimer, dopo il 324 secondo altri; finita attorno alla metà del secolo.
+[scheda.pietro.data1-320] Il Liber Pontificalis dice che la fece Costantino, su richiesta di papa Silvestro, ma non dà anni. Sulla data gli studiosi non concordano. Per Krautheimer i lavori cominciarono fra il 319 e il 322 e finirono fra la fine degli anni Venti e il 333. Per Ruysschaert fu consacrata domenica 18 novembre 333, ma altri considerano questa data un'invenzione medievale. Per Bowersock e Logan la cominciò Costante, il figlio, e fu consacrata solo nel 357. Un'iscrizione dell'abside parla di un padre e di un figlio. Il modello segue le date più antiche: cantiere dal 320, basilica in uso dal 333. Così nel 330 i muri stanno ancora salendo.
 
-[scheda.pietro.data2-410] Alarico la rispetta, con San Paolo, come luogo d'asilo.
+[scheda.pietro.data2.quando] la pianta
 
-[scheda.pietro.data3-500] Papa Simmaco (498-514) costruisce residenze ai due lati dell'atrio, fontane e ospizi per i poveri.
+[scheda.pietro.data2] Si conosce dalla pianta di Tiberio Alfarano (1590) e dalle descrizioni. Secondo Frothingham si saliva una scala di trentacinque gradini e si passava un ingresso a colonne. Poi si entrava in un grande atrio chiuso da portici sui quattro lati, con una fontana al centro. La chiesa aveva cinque porte e cinque navate, divise da ottantotto colonne. Le navate laterali erano sempre più strette. Il transetto sporgeva oltre le navate. Lanciani aggiunge che il fianco sinistro poggiava sui muri del circo di Nerone. Nel modello la pianta segue questo schema; le misure sono indicative e le colonne non si vedono da fuori. Krautheimer descrive il lato d'ingresso dell'atrio come un corpo di porta più alto dei due corpi bassi ai suoi lati, con una cappella al piano di sopra (Santa Maria in Turri) e finestre piccole ad arco verso la piazza, e un nartece davanti alle porte della chiesa. I disegni di Giacomo Grimaldi (1620) mostrano il lato d'ingresso dell'atrio come un corpo solo, con tre porte fra colonne e la trabeazione: nel modello è così da subito, sulla stessa impronta di prima; l'altezza e le due finestre della cappella per lato sono una scelta nostra. Dentro, il portico lungo la facciata ha cinque archi davanti alle cinque porte. Le finestre alte della navata hanno le misure di Krautheimer, 4,91 per 3,23 metri, una ogni due campate.
 
-[scheda.pietro.data4-630] Papa Onorio I (625-638) copre tutta la basilica con le tegole di bronzo tolte al «tempio chiamato di Roma», col permesso dell'imperatore Eraclio (Liber Pontificalis). Il nome è ambiguo; seguiamo Platner e Ashby, che lo intendono come la basilica di Massenzio.
+[scheda.pietro.data3-410] Alarico la rispetta, con San Paolo, come luogo d'asilo.
 
-[scheda.pietro.data5-727] Una tradizione tarda colloca in questi anni la nascita della Schola Saxonum, la casa di accoglienza dei pellegrini anglosassoni. Sarebbe la prima organizzata per popolo d'origine. Le fonti permettono solo di datare la nascita di queste comunità all'VIII secolo.
+[scheda.pietro.data4-478] Secondo Krautheimer l'atrio all'inizio non aveva portici sui lati lunghi: li fece cominciare papa Simplicio (468-483), «con portici uniti che riparavano dalla pioggia il cammino» dei fedeli, e li finì papa Simmaco (498-514), che «chiuse l'atrio». Nel modello fino al 478 sui lati lunghi ci sono solo i muri del recinto; dal 478 al 500 il cantiere, con le colonne e gli architravi in piedi senza tetto, dentro un ponteggio di pali; dal 500 i portici finiti. I due anni e la forma del cantiere sono una scelta nostra dentro i due pontificati.
 
-[scheda.pietro.data6-800] Il giorno di Natale papa Leone III vi incorona imperatore Carlo Magno, davanti alla confessione, la tomba di Pietro sotto l'altare (Annali dei Franchi; Liber Pontificalis). Nella città, solo in quella tappa, la basilica si apre in uno spaccato: le cinque navate, le quattro file di colonne, l'arco trionfale, il transetto e l'abside seguono la pianta nota; altezze, altare e pergula sono indicativi.
+[scheda.pietro.data5-500] Papa Simmaco (498-514) costruisce residenze ai due lati dell'atrio, fontane e ospizi per i poveri. Nei disegni di Grimaldi i portici dell'atrio hanno archi sulle colonne: nel modello ci sono dal 500, quando i portici sono finiti. Gli archi restano stretti perché le colonne stanno dove erano; com'erano prima del Cinquecento i disegni non lo dicono.
 
-[scheda.pietro.data7-846] Saccheggiata dai Saraceni: pochi anni dopo sarà chiusa dentro le mura leonine.
+[scheda.pietro.data6-761] Papa Paolo I (757-767) fa il mosaico sulla fronte del corpo d'ingresso, sopra le tre porte: Grimaldi lo vede ancora nel Seicento e lo chiama «opera a mosaico di Paolo I». Nel modello è una fascia chiara con macchie appena più scure al posto delle figure: il disegno vero non è riprodotto. L'anno è una scelta dentro il pontificato. Il Liber Pontificalis dice anche che la fontana dell'atrio ebbe un tetto di bronzo su otto colonne di marmo: nel modello le colonne sono otto da questo anno, prima quattro (schema).
 
-[scheda.pietro.certezza-B] La basilica antica fu demolita tra il 1506 e il 1606. Ne conosciamo la pianta grazie ai disegni cinquecenteschi, tra cui quello di Alfarano, e agli scavi sotto l'edificio attuale. Sono documentati le cinque navate, il corpo trasversale e il cortile circondato da portici sui quattro lati. Le altezze sono indicative. La fontana dell'atrio segue una descrizione della fine del IV secolo.
+[scheda.pietro.data7-630] Papa Onorio I (625-638) copre tutta la basilica con le tegole di bronzo tolte al «tempio chiamato di Roma», col permesso dell'imperatore Eraclio (Liber Pontificalis). Il nome è ambiguo; seguiamo Platner e Ashby, che lo intendono come la basilica di Massenzio.
+
+[scheda.pietro.data8-727] Una tradizione tarda colloca in questi anni la nascita della Schola Saxonum, la casa di accoglienza dei pellegrini anglosassoni. Sarebbe la prima organizzata per popolo d'origine. Le fonti permettono solo di datare la nascita di queste comunità all'VIII secolo.
+
+[scheda.pietro.data9-780] Papa Adriano I (772-795) rifà la Sabbatina, l'antica Traiana, interrotta da vent'anni: in quegli anni l'acqua non scendeva più nell'atrio, e ora torna nella fontana (Liber Pontificalis). Nel modello l'acqua che corre e increspa la vasca c'è fino al 537 e di nuovo dal 776, come negli altri acquedotti; negli altri anni la vasca resta piena d'acqua ferma, ed è una nostra scelta. Quale acqua la servisse fra il 537 e il 756 la pagina non lo sa dire.
+
+[scheda.pietro.data10-800] Il giorno di Natale papa Leone III vi incorona imperatore Carlo Magno, davanti alla confessione, la tomba di Pietro sotto l'altare (Annali dei Franchi; Liber Pontificalis). Nella città, solo in quella tappa, la basilica si apre in uno spaccato: le cinque navate, le quattro file di colonne, l'arco trionfale, il transetto e l'abside seguono la pianta nota; altezze, altare e pergula sono indicativi.
+
+[scheda.pietro.data11-846] Saccheggiata dai Saraceni: pochi anni dopo sarà chiusa dentro le mura leonine.
+
+[scheda.pietro.certezza-B] La basilica antica fu demolita tra il 1506 e il 1606. Ne conosciamo la pianta grazie ai disegni cinquecenteschi, tra cui quello di Alfarano, e agli scavi sotto l'edificio attuale. Sono documentati le cinque navate, il corpo trasversale e il cortile circondato da portici sui quattro lati. Le altezze sono indicative. La fontana dell'atrio segue una descrizione della fine del IV secolo. La data è discussa: per alcuni studiosi fu finita entro il 333, per altri consacrata solo nel 357.
 
 
 ### Obelisco vaticano
 
 [scheda.obeliscovaticano.nome] Obelisco vaticano
 
-[scheda.obeliscovaticano.cosa] Obelisco egizio senza geroglifici. Caligola lo fece portare a Roma e sistemare sul divisorio centrale del suo circo, noto come circo di Nerone.
+[scheda.obeliscovaticano.cosa] Obelisco egizio senza geroglifici, di granito rosso, alto 25,36 metri (Platner e Ashby). Caligola lo fece portare a Roma e sistemare sul divisorio centrale del suo circo, noto come circo di Nerone. È l'unico obelisco di Roma rimasto sempre in piedi dall'antichità. Nel modello ha la tinta che mostrano le fotografie di oggi: un beige rosato e spento.
 
 [scheda.obeliscovaticano.data1-40] Caligola lo fa portare da Alessandria e lo colloca nel circo; in origine veniva da Eliopoli, secondo Plinio.
 
-[scheda.obeliscovaticano.data2-333] Il circo è ormai una necropoli; l'obelisco resta in piedi accanto alla basilica nuova, presso la rotonda di Sant'Andrea. Ci resterà fino al 1586, quando lo si porta al centro di piazza San Pietro.
+[scheda.obeliscovaticano.data2-235] Il circo non serve più alle corse e accanto alla sua spina cominciano le tombe; l'obelisco resta in piedi.
+
+[scheda.obeliscovaticano.data3-333] L'obelisco resta in piedi a sud della basilica nuova, accanto a una tomba rotonda che nel 500 diventerà la chiesa di Sant'Andrea. Ci resterà fino al 1586, quando lo si porta al centro di piazza San Pietro.
+
+[scheda.obeliscovaticano.data4.quando] Medioevo
+
+[scheda.obeliscovaticano.data4] Lo si crede la tomba di Giulio Cesare, con le ceneri nella palla dorata in cima (Mirabilia, citati da Platner e Ashby).
 
 [scheda.obeliscovaticano.certezza-A] È l'obelisco di piazza San Pietro. Il posto originale è segnato da una targa in piazza dei Protomartiri Romani.
+
+
+### Circo di Gaio e Nerone
+
+[scheda.circonerone.nome] Circo di Gaio e Nerone
+
+[scheda.circonerone.cosa] Il circo che Caligola si fece costruire negli horti di sua madre Agrippina, per correre coi carri in privato. Si chiamava circo di Gaio e Nerone, o circo Vaticano (Plinio). Claudio e Nerone lo usarono per i loro giochi. Dopo l'incendio del 64 Nerone fece uccidere molti cristiani nei suoi horti, forse proprio nel circo (Platner e Ashby, da Tacito; Lanciani). L'asse correva da est a ovest; i carceres, da dove partivano i carri, stavano a est verso il Tevere, fra due torri non uguali (Platner e Ashby). Lanciani, nella sua pianta, mette invece la curva a est: seguiamo Platner. Largo 90 metri per Grimaldi, 111 per Cerrati; nel modello 114, perché la spina passa per il posto vero dell'obelisco e i tre muri nord stanno sotto il fianco sud della basilica, come dicono Platner e Lanciani. Altri studiosi, sugli scavi del Novecento, spostano il circo più a sud: lo dice anche la voce di Wikipedia sulla via Cornelia. La lunghezza, 215 metri, viene dalla pianta di Lanciani; Grimaldi dava 161 metri, «probabilmente troppo pochi». Altezze, muri e torri sono uno schema. Attorno, secondo Platner e Ashby, c'erano gli horti di Agrippina, che arrivavano al Tevere; il Gaianum, uno spiazzo dove Caligola faceva correre i cavalli, fra la via Trionfale e la «naumachia vaticana», un edificio a nord-ovest del mausoleo di Adriano già abbandonato nel VI secolo; e il santuario della Gran Madre, vicino al circo. Di nessuno la fonte dà la forma o il posto preciso: nel modello non ci sono.
+
+[scheda.circonerone.data1-40] Costruito da Caligola, con l'obelisco sulla spina.
+
+[scheda.circonerone.data2-150] Nessuna fonte letta dice quando smise di servire. Nel modello è abbandonato dal 150 circa, anno scelto: nel III secolo lungo la via a nord si costruiscono altre tombe. Secondo Lanciani la Storia Augusta racconta corse di elefanti nel Vaticano sotto Elagabalo, con tombe abbattute per far posto: è una fonte poco sicura e il modello non le mostra.
+
+[scheda.circonerone.data3-320] Costantino appoggia il fianco sud della sua basilica sui tre muri nord del circo, che spariscono sotto la chiesa (Platner e Ashby; Lanciani). Nel modello resta la metà sud, in rovina, con la spina e l'obelisco.
+
+[scheda.circonerone.data4-400] Sulla spina sorgono due tombe rotonde: il mausoleo di Onorio e quello che diventerà Sant'Andrea (Platner e Ashby, che le danno tutte e due al V secolo).
+
+[scheda.circonerone.data5.quando] XV-XVI secolo
+
+[scheda.circonerone.data5] Se ne vedono ancora dei resti; Grimaldi li descrive nel Seicento, mentre si costruisce la basilica nuova.
+
+[scheda.circonerone.certezza-C] Asse, carceres a est e larghezza vengono da Platner e Ashby; la lunghezza dalla pianta di Lanciani. Studi più recenti, non letti, spostano il circo più a sud della basilica. Altezze e muri sono uno schema.
+
+
+### Necropoli del Vaticano
+
+[scheda.necropolivaticana.nome] Necropoli del Vaticano
+
+[scheda.necropolivaticana.cosa] Il cimitero all'aperto lungo la via che passava a nord del circo: tombe di famiglia in mattoni, una accanto all'altra, con la porta sulla via. Le più antiche, del II secolo, stanno sulla fila a nord; quelle della fila a sud sono del III secolo (Turismo Roma). Fra queste tombe, secondo la tradizione, c'era quella dell'apostolo Pietro. Lanciani elenca le tombe pagane trovate fra il Cinquecento e il Seicento, una «sotto il settimo gradino» davanti alla porta di mezzo. Nel modello numero, misure e altezze dei mausolei sono uno schema; la fila sud è più rada.
+
+[scheda.necropolivaticana.data1.quando] fine I secolo
+
+[scheda.necropolivaticana.data1] Le prime tombe lungo la via.
+
+[scheda.necropolivaticana.data2-320] Per fare il piano della basilica Costantino taglia la parte alta delle tombe e riempie di terra le stanze: la necropoli resta sotto il pavimento, circa dieci metri sotto l'attuale. Nel modello le tombe affondano nel terreno dal 320 al 326, mentre salgono i muri della chiesa.
+
+[scheda.necropolivaticana.data3-1940] Gli scavi sotto la basilica, dal 1940 al 1949, ne ritrovano una parte.
+
+[scheda.necropolivaticana.certezza-B] La necropoli è scavata e nota (Turismo Roma; Lanciani). Nel modello la fila di tombe sta sotto la navata centrale, come quella vera, ma numero, misure e altezze sono uno schema.
 
 
 ### Tempio del Sole
@@ -3845,7 +3975,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sole.data3] Otto colonne di porfido del tempio vengono mandate a Costantinopoli per la chiesa di Santa Sofia: lo racconta un testo bizantino citato da Platner e Ashby, l'ultima notizia antica del tempio. Nel modello lo spoglio comincia nel 532, l'anno in cui Giustiniano avvia la chiesa: la data è una scelta.
 
-[scheda.sole.data4-663] Di che cosa fosse coperta la cupola della rotonda non lo dice nessuna fonte letta: nel modello è di bronzo dorato, come il tetto del Pantheon, ed è un'ipotesi. Nel modello il bronzo va via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta.
+[scheda.sole.data4-663] Di che cosa fosse coperta la cupola della rotonda non lo dice nessuna fonte letta: nel modello è di bronzo, come il tetto del Pantheon, ed è un'ipotesi. Nel modello il bronzo va via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano): è una scelta.
 
 [scheda.sole.data5.quando] VI secolo?
 
@@ -3858,7 +3988,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcocostantino.nome] Arco di Costantino
 
-[scheda.arcocostantino.cosa] Arco trionfale a tre fornici accanto al Colosseo, di marmo bianco: alto 21 metri, largo 25,70 e profondo 7,40. Fra i fornici e agli angoli otto colonne di giallo antico; sopra ciascuna la statua di un Dace; nell'attico l'iscrizione e otto rilievi; sopra i fornici minori quattro tondi per lato (Platner e Ashby). Nel modello i rilievi sono solo riquadri.
+[scheda.arcocostantino.cosa] Arco trionfale a tre fornici accanto al Colosseo, di marmo bianco: alto 21 metri, largo 25,70 e profondo 7,40. Fra i fornici e agli angoli otto colonne di giallo antico; sopra ciascuna la statua di un Dace; nell'attico l'iscrizione e otto rilievi; sopra i fornici minori quattro tondi per lato (Platner e Ashby). Nel modello i rilievi sono riquadri; da vicino, sulle due facciate, si vede il chiaroscuro di due fotografie di oggi (rilievi, tondi, scritta), sopra i 3,8 metri.
 
 [scheda.arcocostantino.data1-315] Il Senato dedica l'arco a Costantino per celebrare la vittoria su Massenzio. La dedica risale probabilmente al 25 luglio 315, quando cominciano i festeggiamenti per i dieci anni di regno. L'iscrizione attribuisce la vittoria «all'ispirazione della divinità», senza dire di quale divinità si tratti. Molti rilievi provengono da monumenti di tre imperatori precedenti, Traiano, Adriano e Marco Aurelio. Gli studiosi discutono ancora su quali fossero gli edifici di origine. In cima all'arco, sopra le colonne, si vedono otto statue di marmo che raffigurano uomini della Dacia. Le statue provengono quasi certamente dal Foro di Traiano.
 
@@ -3903,11 +4033,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.croce.nome] Santa Croce in Gerusalemme
 
-[scheda.croce.cosa] Chiesa ricavata in un'aula del palazzo Sessoriano, residenza di Elena, madre di Costantino.
+[scheda.croce.cosa] Chiesa ricavata in un'aula del palazzo Sessoriano, residenza di Elena, madre di Costantino. L'aula, lunga 34 metri, larga 22 e alta 20, aveva cinque archi aperti su ogni lato e le finestre sopra: Costantino murò gli archi e aggiunse l'abside a est, e qui mise i frammenti della croce portati da Elena da Gerusalemme (Platner e Ashby). Prima del 330 nel modello c'è l'aula del palazzo, coi suoi archi aperti. Dal 330 gli archi murati si leggono come muro pieno con la ghiera dell'arco in vista; oggi i fianchi sono coperti dal monastero, quindi tinta e spessore del tamponamento sono una stima. Attorno restano le sale del palazzo (vestibolo, sala a ovest, stanza a nord-est: pianta di Lanciani). Secondo Krautheimer sulla facciata di oggi, a ovest, c'erano in alto cinque finestre larghe 2,65 metri e in basso cinque aperture strette, che nell'aula erano finestre e non porte; quale diventò la porta della chiesa non si sa: nel modello quella di mezzo, ed è una scelta nostra. L'abside ha un muro senza finestre alto 19 metri. Dentro l'aula, secondo Krautheimer verso il 350, furono alzati due muri di traverso, spessi 90 centimetri, ognuno su tre archi (uno grande in mezzo e due minori) retti da colonne, due affiancate dove gli archi s'incontrano; stavano a 12,85 metri dalle due testate. Nel modello ci sono dal 350: dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro, e più in là l'aula è buia. La larghezza degli archi minori e l'altezza delle colonne sono una scelta nostra; il vestibolo del palazzo, davanti alla facciata, copre quasi tutta la vista da fuori.
 
 [scheda.croce.data1-330] Trasformata in chiesa sotto Costantino, probabilmente dopo il ritorno di Elena dalla Terrasanta (326-328): l'anno non è noto.
 
-[scheda.croce.certezza-B] La chiesa attuale conserva al suo interno la grande sala antica, con la parete curva di fondo (l'abside) aggiunta al tempo di Costantino. Secondo i rilievi di Krautheimer, la sala misura 39,18 per 24,76 metri all'esterno e circa 36 per 22 all'interno. È alta 22 metri. Su ciascuna parete laterale si aprivano cinque archi al piano terreno e cinque finestre al livello superiore.
+[scheda.croce.data2-350] Verso quest'anno, secondo Krautheimer, i due muri di traverso su archi e colonne dividono l'aula in tre campate.
+
+[scheda.croce.data3.quando] VIII secolo
+
+[scheda.croce.data3] Le colonne che dividono l'aula in navate arrivano solo ora: Platner e Ashby dicono «nell'VIII secolo», Lanciani sotto Gregorio II (715-731). Krautheimer data invece verso il 350 i muri di traverso su colonne: le fonti non concordano, e il modello segue Krautheimer, che ha misurato i resti.
+
+[scheda.croce.data4-1744] Benedetto XIV rifà la chiesa nella forma di oggi.
+
+[scheda.croce.certezza-B] La chiesa attuale conserva al suo interno la grande sala antica, con la parete curva di fondo (l'abside) aggiunta al tempo di Costantino. Secondo i rilievi di Krautheimer, la sala misura 39,18 per 24,76 metri all'esterno e circa 36 per 22 all'interno. È alta 22 metri. Su ciascuna parete laterale si aprivano cinque archi al piano terreno e cinque finestre al livello superiore. I due muri di traverso su archi e colonne, dal 350, hanno spessore, posto e quota delle imposte di Krautheimer; la larghezza degli archi minori e l'altezza delle colonne sono una scelta.
 
 
 ### San Lorenzo, la basilica maggiore
@@ -3989,15 +4127,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.paolo.data2-390] Consacrata da papa Siricio, probabilmente nel 390 (la data è su una colonna); i lavori finiscono sotto Onorio, nei primi anni del V secolo.
 
-[scheda.paolo.data3.quando] 440-461
+[scheda.paolo.data3.quando] la forma
 
-[scheda.paolo.data3] Sotto papa Leone I il tetto, colpito da un fulmine, crolla; il papa lo fa rifare (Liber Pontificalis, «post ignem divinum»).
+[scheda.paolo.data3] Krautheimer conta ventuno finestre alte per lato nella navata e venti finestre ad arco nelle navate laterali; sulla testata del transetto tre grandi finestre ad arco. Davanti all'atrio c'era un ingresso sporgente «con la sua triplice porta e due colonne avanzate». Le misure del modello vengono dalla pianta, dalle sezioni e dalla veduta dell'atrio della ricostruzione di Nicola Camerlenghi (2018): navata lunga 300 piedi romani, larga 80, transetto profondo 80 e lungo 103 metri, abside di 14,5 metri; navatelle interne poco più alte delle esterne, ciascuna con il suo tetto e senza finestre sul muro interno; in facciata due file di tre finestre ad arco; atrio di 73 per 64,5 metri con portici profondi 11 metri e archi sulle colonne. Larghezza delle navate e porte sono rimaste quelle di prima; i tre occhi in alto sulle testate del transetto non sono disegnati. Dalla porta di mezzo si vedono le prime colonne della navata, che reggono archi di mattone, come nella veduta dell'interno disegnata da Piranesi nel 1746, prima dell'incendio; la misura degli archi è una scelta nostra.
 
-[scheda.paolo.data4-801] Il terremoto della notte fra il 29 e il 30 aprile fa crollare gran parte del tetto con le sue travi; papa Leone III lo ricostruisce. Il Liber Pontificalis scrive «pridie kalendas maias», cioè il 30.
+[scheda.paolo.data4.quando] 440-461
 
-[scheda.paolo.data5-846] Secondo il Liber Pontificalis i Saraceni saccheggiarono anche San Paolo. Gli Annali di San Bertino danno una versione diversa. Gli abitanti della campagna romana avrebbero fermato e ucciso gli assalitori diretti alla basilica.
+[scheda.paolo.data4] Sotto papa Leone I il tetto, colpito da un fulmine, crolla; il papa lo fa rifare (Liber Pontificalis, «post ignem divinum»).
 
-[scheda.paolo.certezza-A] Bruciata nel 1823 e ricostruita sulla stessa pianta, con le stesse misure. Nel modello le larghezze delle cinque navate sono indicative.
+[scheda.paolo.data5-801] Il terremoto della notte fra il 29 e il 30 aprile fa crollare gran parte del tetto con le sue travi; papa Leone III lo ricostruisce. Il Liber Pontificalis scrive «pridie kalendas maias», cioè il 30.
+
+[scheda.paolo.data6-846] Secondo il Liber Pontificalis i Saraceni saccheggiarono anche San Paolo. Gli Annali di San Bertino danno una versione diversa. Gli abitanti della campagna romana avrebbero fermato e ucciso gli assalitori diretti alla basilica.
+
+[scheda.paolo.certezza-A] Bruciata nel 1823 e ricostruita sulla stessa pianta, con le stesse misure. Nel modello pianta, altezze, finestre e atrio seguono la ricostruzione di Camerlenghi (2018); la larghezza delle cinque navate è indicativa.
 
 
 ### San Paolo di Costantino
@@ -4023,7 +4165,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sabina.data1-432] Fondata da Pietro d'Illiria sotto Celestino I (422-432) e finita sotto Sisto III. Le ventiquattro colonne vengono tutte da uno stesso edificio antico, non identificato.
 
-[scheda.sabina.certezza-A] La basilica conserva la struttura del V secolo. Nel modello ciascuna delle due navate laterali, gli spazi ai lati della sala centrale, è larga circa la metà della navata centrale. Per la ricostruzione abbiamo usato una proporzione comune nelle basiliche, senza disporre di una misura diretta.
+[scheda.sabina.data2.quando] la forma
+
+[scheda.sabina.data2] Le misure del modello vengono da Krautheimer, che ha misurato la chiesa: navata lunga 46,80 metri dalla porta all'abside, larga 14,30 fra i centri delle colonne, navate laterali di 5,25; tredici archi per lato su ventiquattro colonne; in alto finestre larghe 2,30 metri e alte 4,35; nell'abside tre finestre grandi. L'abside guarda a nord-est e le porte a sud-ovest, come nella chiesa di oggi: prima il modello la mostrava girata al contrario. Davanti alla facciata c'era un nartece profondo circa 7 metri, che si apriva solo sui lati corti, a nord e a sud; un atrio, per Krautheimer, non c'era, e nel modello non c'è più. Il muro del nartece verso ovest è il muro di un edificio più antico, tenuto dentro la chiesa: sette archi di tre metri su colonne di giallo antico, col vertice a otto metri dal pavimento; più tardi furono murati, ma non si sa quando, e nel modello restano aperti. Lungo il fianco nord-ovest, fra la chiesa e il ciglio del colle, secondo Krautheimer passava il Vicus Altus: nel modello è la via che sale dal fiume, gira dietro l'abside e arriva alla porta nord del nartece. Sulla facciata, sopra il tetto del nartece, Krautheimer descrive una finestra a cinque aperture divise in origine da colonne e non da pilastri: nel modello cinque vani ad arco vicini, con larghezza e altezza scelte da noi. Una tavola più antica disegnava davanti alla chiesa un atrio: Krautheimer non lo crede esistito e il modello lo segue. La stanza bassa accanto all'abside non è disegnata, perché la fonte letta non dice quando fu costruita. Le altezze, il passo degli archi e il tracciato della via sono una scelta nostra.
+
+[scheda.sabina.certezza-A] La basilica conserva la struttura del V secolo. Pianta, finestre e nartece seguono le misure di Krautheimer; la finestra a cinque aperture della facciata viene dalla sua descrizione, con misure scelte; le altezze e il lastricato lungo il fianco sono una scelta.
 
 
 ### Santa Maria Maggiore
@@ -4034,7 +4180,15 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.mariamaggiore.data1-434] La basilica viene costruita dopo il concilio di Efeso, durante il pontificato di Sisto III (432-440). La dedicazione si celebra il 5 agosto, ma l'anno è sconosciuto. Il 434 è una data convenzionale scelta per il modello.
 
-[scheda.mariamaggiore.certezza-A] Si conservano le navate del V secolo, cioè gli spazi longitudinali in cui è divisa la basilica. Per ricostruirne le proporzioni abbiamo seguito un rapporto comune in edifici simili. Nel modello ciascuna navata laterale è larga circa la metà di quella centrale. La larghezza indicata è una stima.
+[scheda.mariamaggiore.data2.quando] la forma
+
+[scheda.mariamaggiore.data2] La chiesa di Sisto III è ancora in piedi, sotto i rifacimenti più tardi. Le misure del modello vengono da Krautheimer: lunga 73 metri senza l'abside e larga circa 35, con la navata di quasi 18 metri da asse ad asse e nessun transetto. Venti colonne per lato con l'architrave, fusti di 6,5 metri; sopra, una finestra ad arco per ogni intercolunnio, ventuno per lato, larghe più di due metri. Più tardi una finestra su due fu murata; quando, non si sa, e nel modello sono aperte tutte. Le altezze, le finestre delle navate laterali, le tre porte e le cinque finestre della facciata sono una scelta nostra: Krautheimer lascia aperta la questione della facciata.
+
+[scheda.mariamaggiore.data3.quando] il portico
+
+[scheda.mariamaggiore.data3] Krautheimer scrive che quasi niente prova che ci fosse un atrio, tranne un «quadriportico» nominato nella vita di Leone III (795-816). La pianta della basilica antica pubblicata da Paolo De Angelis nel 1621 mostra davanti alla facciata solo un portico, «Porticus antiquae Basilicae», largo circa 26 metri e profondo circa 9, con quattro sostegni a coppie di colonne: è il portico del XII secolo, il più antico che un'immagine mostri. Nel modello c'è quindi un portico semplice, e davanti un sagrato lastricato; altezze e sagrato sono una scelta nostra. La facciata col mosaico e il campanile, che le tavole del 1621 mostrano, sono più tarde e non si disegnano.
+
+[scheda.mariamaggiore.certezza-A] Si conservano le navate del V secolo, cioè gli spazi longitudinali in cui è divisa la basilica. Misure, colonne e finestre alte seguono Krautheimer; il portico davanti segue la pianta di De Angelis (1621), che mostra lo stato del XII secolo; altezze e facciata sono una scelta.
 
 
 ### Santo Stefano Rotondo
@@ -4058,7 +4212,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.cosma.data1-527] Voluta da papa Felice IV (526-530) in edifici del tempio della Pace concessi, secondo la tradizione, dalla regina Amalasunta: è il primo luogo di culto cristiano nell'area del Foro.
 
-[scheda.cosma.certezza-A] L'aula e la rotonda sono in piedi.
+[scheda.cosma.data2.quando] la forma
+
+[scheda.cosma.data2] Secondo Krautheimer l'aula è un antico recinto del tempio della Pace coperto da un tetto. Sulla facciata, verso la rotonda che fa da vestibolo sulla via Sacra, si aprivano cinque grandi finestre di 2,43 per 3,70 metri; i muri dei fianchi furono rialzati e ciascuno ebbe cinque finestre, più in alto. In fondo un'abside di mattoni divideva il vecchio recinto in due: ai suoi lati due aperture strette e alte più di dieci metri, e fra queste due finestre. Secondo il rilievo di Whitehead, riportato da Krautheimer, il recinto era largo circa 19 metri e lungo 40,7 (nel modello 36), l'abside stava dentro il recinto e la rotonda toccava l'aula: i due muri curvi che le uniscono seguono la sua pianta. Le finestre dei fianchi e le aperture ai lati dell'abside vengono dal disegno di Pirro Ligorio. Nel modello il raggio e l'altezza dell'abside, l'altezza delle finestre e la forma esatta del passaggio fra la rotonda e l'aula sono una scelta nostra.
+
+[scheda.cosma.certezza-A] L'aula e la rotonda sono in piedi. Larghezza, finestre e muri curvi del passaggio seguono il rilievo di Whitehead e il disegno di Ligorio; la lunghezza del recinto nel modello è più corta di quasi 5 metri.
 
 
 ### Colonna dell'imperatore Foca
@@ -4106,15 +4264,30 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.andreapietro.nome] Rotonda di Sant'Andrea
 
-[scheda.andreapietro.cosa] Tomba circolare più antica della basilica di San Pietro. Sorgeva sul suo fianco sud, lungo il divisorio centrale del circo di Nerone.
+[scheda.andreapietro.cosa] Tomba rotonda sul fianco sud della basilica di San Pietro, sul divisorio centrale del circo di Nerone, accanto all'obelisco. Più tardi si chiamò Santa Maria della Febbre; fu demolita alla fine del Settecento. Quando fu costruita le fonti non lo dicono d'accordo: Platner e Ashby e Lanciani la danno al V secolo, uno studio del 2005 (letto solo nel titolo) e la voce di Wikipedia all'età dei Severi, che il modello segue. Fino al 500 nel modello si chiama solo «mausoleo rotondo».
 
 [scheda.andreapietro.data1.quando] III secolo
 
-[scheda.andreapietro.data1] Costruito, secondo la datazione corrente, all'epoca di Caracalla.
+[scheda.andreapietro.data1] Costruita, secondo la datazione più recente.
 
 [scheda.andreapietro.data2-500] Papa Simmaco (498-514) ne fa la chiesa di Sant'Andrea e vi costruisce una scala e una fontana per chi sale (Liber Pontificalis).
 
 [scheda.andreapietro.certezza-C] Demolita alla fine del Settecento per la nuova sagrestia; nota dai disegni. Diametro e posizione esatta sono indicativi.
+
+
+### Mausoleo rotondo
+
+[scheda.rotondavaticana.nome] Mausoleo rotondo
+
+[scheda.rotondavaticana.cosa] Una tomba rotonda di mattoni, sul divisorio centrale del circo di Nerone, accanto all'obelisco. Le fonti non concordano su quando fu costruita. Platner e Ashby e Lanciani la danno al V secolo, come il mausoleo di Onorio lì accanto. Uno studio del 2005, di cui abbiamo letto solo il titolo, la chiama «a severan monument», cioè dell'età dei Severi, e così la voce di Wikipedia sull'antica basilica. Il modello segue la datazione più recente e la mostra già nel 235, senza nome: non sappiamo per chi fu fatta. Forma e misure seguono il disegno di Maarten van Heemskerck (verso il 1532-1536): un tamburo basso e largo, con sopra un corpo rotondo con le nicchie e una cupola bassa.
+
+[scheda.rotondavaticana.data1.quando] III secolo
+
+[scheda.rotondavaticana.data1] Costruita, secondo la datazione più recente.
+
+[scheda.rotondavaticana.data2-500] Papa Simmaco (498-514) ne fa la chiesa di Sant'Andrea (Liber Pontificalis).
+
+[scheda.rotondavaticana.certezza-C] Demolita alla fine del Settecento; nota dai disegni (Heemskerck). La data è discussa: V secolo per Platner e Ashby e per Lanciani, età dei Severi per uno studio del 2005. Diametro e posizione sono indicativi.
 
 
 ### Mausoleo di Onorio (Santa Petronilla)
@@ -4192,7 +4365,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.scholae2.nome] Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae)
 
-[scheda.scholae2.cosa] Ciascuna comunità, chiamata schola, offriva ai pellegrini dello stesso popolo un alloggio, una chiesa e un cimitero.
+[scheda.scholae2.cosa] Le scholae dei pellegrini stranieri nel Borgo: ciascuna comunità offriva ai pellegrini dello stesso popolo un alloggio, una chiesa e un cimitero.
 
 [scheda.scholae2.data1-799] Prima notizia certa: Franchi, Frisoni e Longobardi, con i Sassoni, accolgono papa Leone III al suo ritorno. Quando siano nate non si sa. Il sito di quella dei Longobardi è discusso.
 
@@ -4256,7 +4429,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.balbo.nome] Teatro e Crypta di Balbo
 
-[scheda.balbo.cosa] Il teatro di Balbo, costruito nel 13 a.C., era il più piccolo dei tre teatri di pietra: 95 metri di diametro, per circa 7700 spettatori. Come fosse la sua facciata le fonti lette non lo dicono: nel modello due ordini di arcate di tufo sono uno schema. Il teatro aveva alle spalle del palcoscenico un ampio cortile circondato da un portico, chiamato crypta. A est si apriva uno spazio semicircolare, l'esedra. Dal 1981 gli archeologi hanno studiato gli strati accumulati qui fino al Medioevo. I ritrovamenti mostrano come cambiò l'uso di questo angolo di Roma. Dove si andava a teatro sorsero officine, si scavarono tombe e poi si costruirono edifici medievali. Nel modello le dimensioni del portico e la forma dell'esedra sono approssimative.
+[scheda.balbo.cosa] Il teatro di Balbo, costruito nel 13 a.C., era il più piccolo dei tre teatri di pietra: 95 metri di diametro, per circa 7700 spettatori. Come fosse la sua facciata le fonti lette non lo dicono: nel modello due ordini di arcate di tufo sono uno schema. Il teatro aveva alle spalle del palcoscenico un ampio cortile circondato da un portico, chiamato crypta. A est si apriva uno spazio semicircolare, l'esedra. Dal 1981 gli archeologi hanno studiato gli strati accumulati qui fino al Medioevo. I ritrovamenti mostrano come cambiò l'uso di questo angolo di Roma. Dove si andava a teatro sorsero officine, si scavarono tombe e poi si costruirono edifici medievali. Nel modello le dimensioni del portico e la forma dell'esedra sono approssimative. Qui accanto, secondo Platner e Ashby (1929), stava il circo Flaminio, lungo circa 260 metri, con i cancelli a est presso l'odierna piazza Margana; alla fine del XII secolo una parte, detta «castello d'oro», era ancora in piedi. Ma i resti che Platner gli attribuiva cadono dove il modello, seguendo gli scavi della Crypta Balbi, ha il portico del teatro di Balbo, e le due letture non si possono mettere insieme con le fonti lette: per questo il circo Flaminio nel modello non c'è.
 
 [scheda.balbo.data1.quando] prima metà del V secolo
 
@@ -4287,7 +4460,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.emporio.nome] Emporio e Porticus Aemilia
 
-[scheda.emporio.cosa] Ai piedi dell'Aventino si estendeva il porto fluviale di Roma. Dietro le banchine dell'Emporio sorgeva un edificio lungo 487 metri e largo 60, diviso in cinquanta navate. Di solito lo si identifica con il portico chiamato Porticus Aemilia. Per alcuni studiosi ospitava invece le navi della flotta. Più indietro si trovavano i magazzini di Galba. Nel modello la posizione dei magazzini e la lunghezza delle banchine sono approssimative. Finché il porto è in uso, alla banchina stanno ormeggiate alcune chiatte: quante e con quale carico è uno schema.
+[scheda.emporio.cosa] Ai piedi dell'Aventino si estendeva il porto fluviale di Roma. Dietro le banchine dell'Emporio sorgeva un edificio lungo 487 metri e largo 60, diviso in cinquanta navate. Di solito lo si identifica con il portico chiamato Porticus Aemilia. Per alcuni studiosi ospitava invece le navi della flotta. Più indietro si trovavano i magazzini di Galba, che hanno una scheda loro. Nel modello la lunghezza delle banchine è approssimativa. Finché il porto è in uso, alla banchina stanno ormeggiate alcune chiatte: quante e con quale carico è uno schema.
 
 [scheda.emporio.data1.quando] 193-174 a.C.
 
@@ -4312,6 +4485,67 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.emporio.data6] La riva prende il nome di Marmorata, dai marmi che vi si scaricavano.
 
 [scheda.emporio.certezza-B] Muri in piedi e pianta marmorea per il grande edificio (la cui identificazione è discussa); magazzini e banchine da scavi parziali.
+
+
+### Magazzini di Galba
+
+[scheda.horreagalbae.nome] Magazzini di Galba
+
+[scheda.horreagalbae.cosa] I grandi magazzini fra l'Aventino e il Tevere, dietro l'Emporio. Secondo Platner e Ashby occupavano un rettangolo di circa 200 metri per 155, ai due lati dell'attuale via Bodoni, chiuso da un muro. Dentro c'erano tre cortili circondati da colonnati di travertino, sui quali si aprivano le celle; i muri erano per lo più in opera reticolata. Vi si conservavano grano, vino, olio e merci di ogni tipo. Nel modello centro e asse vengono da via Bodoni e dalla pianta marmorea riportata sulle vie di oggi. Altezze, numero delle celle, tetti e il portale (copiato da un magazzino di Ostia) sono una nostra scelta. Il 430 per la fine dell'uso e il 600 per il crollo sono anni scelti.
+
+[scheda.horreagalbae.data1.quando] II-I secolo a.C.
+
+[scheda.horreagalbae.data1] Qui c'era la tomba di Servio Sulpicio Galba, console nel 144 o nel 108 a.C.; i magazzini sono costruiti in quel tempo o comunque prima della fine della repubblica (Platner e Ashby).
+
+[scheda.horreagalbae.data2.quando] I secolo
+
+[scheda.horreagalbae.data2] L'imperatore Galba li ingrandisce o li restaura.
+
+[scheda.horreagalbae.data3.quando] dopo il 268
+
+[scheda.horreagalbae.data3] Sul posto si è trovato un tesoretto di monete che arriva al 268.
+
+[scheda.horreagalbae.data4.quando] inizio del V secolo
+
+[scheda.horreagalbae.data4] Il loro curatore compare ancora nella Notitia dignitatum: i magazzini sono in uso.
+
+[scheda.horreagalbae.data5.quando] inizio del VI secolo
+
+[scheda.horreagalbae.data5] Teodorico scrive che alcuni magazzini di Roma cadono in rovina e non servono a nessuno, e lascia che il patrizio Paolino li restauri (Cassiodoro, Varie III 29). La lettera non dice quali.
+
+[scheda.horreagalbae.data6.quando] Medioevo
+
+[scheda.horreagalbae.data6] Le rovine danno il nome a una zona della città e a tre chiese dette «in horrea».
+
+[scheda.horreagalbae.certezza-B] Posto, misure e tre cortili da Platner e Ashby e dalla pianta marmorea; altezze, celle, tetti e portale sono schema; gli anni della fine sono scelti.
+
+
+### Magazzini di Seio
+
+[scheda.horreaseiana.nome] Magazzini di Seio
+
+[scheda.horreaseiana.cosa] Magazzini a sud dell'Emporio, vicino al fiume. Platner e Ashby ne danno i muri fra le attuali via Branca, via Franklin e il Tevere. La fonte letta non dà né le misure né la pianta: nel modello la grandezza (70 metri per 50), il cortile unico e l'asse, uguale a quello dei magazzini di Galba, sono una nostra scelta. Anche gli anni della fine (430 e 600) sono scelti, come per i magazzini di Galba.
+
+[scheda.horreaseiana.data1.quando] inizio del VI secolo
+
+[scheda.horreaseiana.data1] Teodorico scrive che alcuni magazzini di Roma cadono in rovina (Cassiodoro, Varie III 29). La lettera non dice quali.
+
+[scheda.horreaseiana.certezza-C] Della fonte letta resta solo il posto: misure, pianta e anni sono schema.
+
+
+### Cantine del vino
+
+[scheda.cellaevinariae.nome] Cantine del vino
+
+[scheda.cellaevinariae.cosa] Le cantine del vino trovate nel giardino della Farnesina, sulla riva destra del Tevere. Secondo Platner e Ashby stavano appena a nord della linea delle mura di Aureliano e finirono sepolte sotto il terrapieno delle mura. A pianterreno avevano magazzini a volta; sopra, cortili circondati da lunghi portici. Nel modello ci sono fino al 271, quando cominciano le mura. Misure (50 metri per 30), asse e lato delle aperture sono una nostra scelta.
+
+[scheda.cellaevinariae.data1-271] Il cantiere delle mura le copre col suo terrapieno. La fonte letta non dà la data della costruzione.
+
+[scheda.cellaevinariae.data2.quando] 1878-1880
+
+[scheda.cellaevinariae.data2] Tornano alla luce quando il giardino della Farnesina viene ridotto per i nuovi argini del Tevere.
+
+[scheda.cellaevinariae.certezza-C] Posto e forma generale (magazzini a volta sotto, cortili porticati sopra) da Platner e Ashby; misure e asse sono schema.
 
 
 ### Monte Testaccio
@@ -4372,17 +4606,21 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.marcoaurelio.data2] Secondo i Musei Capitolini è probabile che stia già al Laterano almeno da allora: Carlo Magno, che voleva copiare la piazza del Laterano, portò ad Aquisgrana una statua equestre presa a Ravenna. Nel modello passa al Laterano nel 790: l'anno è una nostra scelta.
 
-[scheda.marcoaurelio.data3.quando] X secolo
+[scheda.marcoaurelio.data3.quando] IX secolo
 
-[scheda.marcoaurelio.data3] Prima notizia sicura della statua al Laterano (Musei Capitolini). Nel Medioevo la chiamano «cavallo di Costantino»: credendola di Costantino, il primo imperatore cristiano, non la fusero, come accadde a quasi tutti gli altri bronzi (it.wikipedia). Un erudito del Settecento, in una nota a Winckelmann, la metteva invece nel Foro fino al XII secolo: le fonti non si accordano.
+[scheda.marcoaurelio.data3] L'Itinerario di Einsiedeln, scritto fra l'VIII e il IX secolo, nomina un «cavallus Constantini» nel Foro, presso l'arco di Severo. Nichols, nelle note ai Mirabilia (1889), pensa che sia la stessa statua passata poi al Laterano, ma ammette che non c'è nessuna prova. Per Platner e Ashby il cavallo del Foro è un'altra statua: quella equestre di Costantino, di cui resta forse la base vicino al capo est della piazza. Seguendo loro, il modello lascia Marco Aurelio al Laterano dal 790; se avesse ragione Nichols, la statua sarebbe arrivata al Laterano solo dopo il IX secolo.
 
-[scheda.marcoaurelio.data4-1538] Papa Paolo III la fa portare sul Campidoglio. Michelangelo le disegna il basamento ovale.
+[scheda.marcoaurelio.data4.quando] X secolo
 
-[scheda.marcoaurelio.data5.quando] oggi
+[scheda.marcoaurelio.data4] Prima notizia sicura della statua al Laterano (Musei Capitolini). Nel Medioevo la chiamano «cavallo di Costantino»: credendola di Costantino, il primo imperatore cristiano, non la fusero, come accadde a quasi tutti gli altri bronzi (it.wikipedia). Un erudito del Settecento, in una nota a Winckelmann, la metteva invece nel Foro fino al XII secolo: le fonti non si accordano.
 
-[scheda.marcoaurelio.data5] L'originale è nei Musei Capitolini, nel Palazzo dei Conservatori; in piazza del Campidoglio c'è una copia.
+[scheda.marcoaurelio.data5-1538] Papa Paolo III la fa portare sul Campidoglio. Michelangelo le disegna il basamento ovale.
 
-[scheda.marcoaurelio.certezza-C] La statua esiste ed è nota; le forme sono semplificate, viste su fotografie della statua di oggi. Il posto antico è incerto: le fonti propongono il Foro o piazza Colonna, e qui si è scelta la seconda; il punto, l'orientamento e il basamento sono nostre scelte. Al Laterano la statua è sicura dal X secolo e probabile dalla fine dell'VIII; l'anno del passaggio, il 790, è una scelta.
+[scheda.marcoaurelio.data6.quando] oggi
+
+[scheda.marcoaurelio.data6] L'originale è nei Musei Capitolini, nel Palazzo dei Conservatori; in piazza del Campidoglio c'è una copia.
+
+[scheda.marcoaurelio.certezza-C] La statua esiste ed è nota; le forme sono semplificate, viste su fotografie della statua di oggi. Il posto antico è incerto: le fonti propongono il Foro o piazza Colonna, e qui si è scelta la seconda; il punto, l'orientamento e il basamento sono nostre scelte. Al Laterano la statua è sicura dal X secolo e probabile dalla fine dell'VIII; l'anno del passaggio, il 790, è una scelta. Che il «cavallo di Costantino» del Foro nel IX secolo fosse questa statua lo suppone Nichols; Platner e Ashby lo danno per un'altra statua, di Costantino.
 
 
 ### Statua equestre di Marco Aurelio al Laterano
@@ -4399,17 +4637,21 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.marcoaureliolat.data2] Secondo i Musei Capitolini è probabile che stia già al Laterano almeno da allora: Carlo Magno, che voleva copiare la piazza del Laterano, portò ad Aquisgrana una statua equestre presa a Ravenna. Nel modello passa al Laterano nel 790: l'anno è una nostra scelta.
 
-[scheda.marcoaureliolat.data3.quando] X secolo
+[scheda.marcoaureliolat.data3.quando] IX secolo
 
-[scheda.marcoaureliolat.data3] Prima notizia sicura della statua al Laterano (Musei Capitolini). Nel Medioevo la chiamano «cavallo di Costantino»: credendola di Costantino, il primo imperatore cristiano, non la fusero, come accadde a quasi tutti gli altri bronzi (it.wikipedia). Un erudito del Settecento, in una nota a Winckelmann, la metteva invece nel Foro fino al XII secolo: le fonti non si accordano.
+[scheda.marcoaureliolat.data3] L'Itinerario di Einsiedeln, scritto fra l'VIII e il IX secolo, nomina un «cavallus Constantini» nel Foro, presso l'arco di Severo. Nichols, nelle note ai Mirabilia (1889), pensa che sia la stessa statua passata poi al Laterano, ma ammette che non c'è nessuna prova. Per Platner e Ashby il cavallo del Foro è un'altra statua: quella equestre di Costantino, di cui resta forse la base vicino al capo est della piazza. Seguendo loro, il modello lascia Marco Aurelio al Laterano dal 790; se avesse ragione Nichols, la statua sarebbe arrivata al Laterano solo dopo il IX secolo.
 
-[scheda.marcoaureliolat.data4-1538] Papa Paolo III la fa portare sul Campidoglio. Michelangelo le disegna il basamento ovale.
+[scheda.marcoaureliolat.data4.quando] X secolo
 
-[scheda.marcoaureliolat.data5.quando] oggi
+[scheda.marcoaureliolat.data4] Prima notizia sicura della statua al Laterano (Musei Capitolini). Nel Medioevo la chiamano «cavallo di Costantino»: credendola di Costantino, il primo imperatore cristiano, non la fusero, come accadde a quasi tutti gli altri bronzi (it.wikipedia). Un erudito del Settecento, in una nota a Winckelmann, la metteva invece nel Foro fino al XII secolo: le fonti non si accordano.
 
-[scheda.marcoaureliolat.data5] L'originale è nei Musei Capitolini, nel Palazzo dei Conservatori; in piazza del Campidoglio c'è una copia.
+[scheda.marcoaureliolat.data5-1538] Papa Paolo III la fa portare sul Campidoglio. Michelangelo le disegna il basamento ovale.
 
-[scheda.marcoaureliolat.certezza-C] La statua esiste ed è nota; le forme sono semplificate, viste su fotografie della statua di oggi. Il posto antico è incerto: le fonti propongono il Foro o piazza Colonna, e qui si è scelta la seconda; il punto, l'orientamento e il basamento sono nostre scelte. Al Laterano la statua è sicura dal X secolo e probabile dalla fine dell'VIII; l'anno del passaggio, il 790, è una scelta.
+[scheda.marcoaureliolat.data6.quando] oggi
+
+[scheda.marcoaureliolat.data6] L'originale è nei Musei Capitolini, nel Palazzo dei Conservatori; in piazza del Campidoglio c'è una copia.
+
+[scheda.marcoaureliolat.certezza-C] La statua esiste ed è nota; le forme sono semplificate, viste su fotografie della statua di oggi. Il posto antico è incerto: le fonti propongono il Foro o piazza Colonna, e qui si è scelta la seconda; il punto, l'orientamento e il basamento sono nostre scelte. Al Laterano la statua è sicura dal X secolo e probabile dalla fine dell'VIII; l'anno del passaggio, il 790, è una scelta. Che il «cavallo di Costantino» del Foro nel IX secolo fosse questa statua lo suppone Nichols; Platner e Ashby lo danno per un'altra statua, di Costantino.
 
 
 ### Pigna di bronzo
@@ -4553,7 +4795,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.piramide.data2.quando] 271-275
 
-[scheda.piramide.data2] Diventa un tratto delle mura Aureliane, accanto alla porta Ostiense.
+[scheda.piramide.data2] Diventa un tratto delle mura Aureliane, accanto alla porta Ostiense. Il muro arriva contro una faccia della piramide e riparte da quella opposta: la tomba resta in mezzo alla cinta, con un lato verso la città e uno verso la campagna, come si vede ancora oggi. Secondo Richmond (1930) è una delle tombe che il muro inghiottì. Nel modello, prima del 271, la piramide sta da sola accanto alla strada.
 
 [scheda.piramide.data3.quando] Medioevo
 
@@ -4641,7 +4883,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.termeagrippa.nome] Terme di Agrippa
 
-[scheda.termeagrippa.cosa] Agrippa fa costruire le prime terme pubbliche di Roma a sud del Pantheon, allineate con il tempio. Il complesso misura circa 110 per 90 metri. Un tratto della sala circolare, larga 25 metri, è ancora visibile ed è noto come «arco della Ciambella». Non hanno la pianta simmetrica delle grandi terme imperiali. La disposizione delle altre sale è incerta: il caldarium stava probabilmente subito a ovest della sala rotonda, e così è nel modello, con forma e misure indicative.
+[scheda.termeagrippa.cosa] Agrippa fa costruire le prime terme pubbliche di Roma a sud del Pantheon, allineate con il tempio. Il complesso misura circa 110 per 90 metri. Un tratto della sala circolare, larga 25 metri, è ancora visibile ed è noto come «arco della Ciambella». Non hanno la pianta simmetrica delle grandi terme imperiali. La disposizione delle altre sale è incerta: il caldarium stava probabilmente subito a ovest della sala rotonda, e così è nel modello, con forma e misure indicative. La cupola della sala rotonda aveva le costole lungo i meridiani, il più antico esempio conosciuto (Platner e Ashby): nel modello sono otto, un numero scelto. Il resto è diviso in due corpi di altezza diversa, a nord e a sud: anche questa è una scelta, perché la fonte non dice come stessero le sale.
 
 [scheda.termeagrippa.data1.quando] 25-19 a.C.
 
@@ -4685,7 +4927,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.tempioclaudio.nome] Tempio di Claudio
 
-[scheda.tempioclaudio.cosa] Il tempio dedicato all'imperatore Claudio dopo la sua morte sorgeva sul Celio, su una piattaforma di 180 per 200 metri, sostenuta da muri alti fino a 15 metri. La facciata aveva sei colonne ed era rivolta a ovest, verso il Palatino, come nel disegno di un pezzo perduto della pianta marmorea; quattro gradini salivano al podio. Sul lato orientale c'era una grande fontana monumentale ornata di nicchie. Nel modello si vedono i lati descritti da Platner e Ashby: due ordini di arcate a ovest, una fila di stanze a volta a nord, le nicchie della fontana a est. A ovest le arcate sono di travertino, con semicolonne e una trabeazione sopra ogni ordine e i blocchi lavorati a bugne (Platner e Ashby; Hülsen); a est le nicchie grandi, quadre e tonde alternate, sono separate da gruppi di tre nicchie strette (Platner e Ashby): nel modello sono dipinte sul muro. Numero e misura delle aperture sono indicativi. Un portico, la «porticus Claudia» di Marziale, forse circondava il tempio; la pianta marmorea non lo mostra e nel modello non c'è. Oggi restano le arcate del lato ovest, sotto il campanile dei Santi Giovanni e Paolo, e le nicchie del lato est lungo via Claudia. Una lettura più vecchia lo voleva rivolto a nord, ed è quella di Platner e Ashby: veniva da un modo di accostare i frammenti della pianta proposto nel 1903. Dal lato nord una scalinata scendeva verso il Colosseo: ne restavano tracce, ma non se ne conoscono misure e posizione esatta. Sul lato sud la pianta marmorea mostra una rampa a gradini. Nel modello le due scale stanno al centro dei due lati: è una stima.
+[scheda.tempioclaudio.cosa] Il tempio dedicato all'imperatore Claudio dopo la sua morte sorgeva sul Celio, su una piattaforma di 180 per 200 metri, sostenuta da muri alti fino a 15 metri. La facciata aveva sei colonne ed era rivolta a ovest, verso il Palatino, come nel disegno di un pezzo perduto della pianta marmorea; quattro gradini salivano al podio. Sul lato orientale c'era una grande fontana monumentale ornata di nicchie. Nel modello si vedono i lati descritti da Platner e Ashby: due ordini di arcate a ovest, una fila di stanze a volta a nord, le nicchie della fontana a est. A ovest le arcate sono di travertino, con semicolonne e una trabeazione sopra ogni ordine e i blocchi lavorati a bugne (Platner e Ashby; Hülsen); a est le nicchie grandi, quadre e tonde alternate, sono separate da gruppi di tre nicchie strette (Platner e Ashby): nel modello sono dipinte sul muro. Numero e misura delle aperture sono indicativi. Un portico, la «porticus Claudia» di Marziale, forse circondava il tempio; la pianta marmorea non lo mostra e nel modello non c'è. Sulla piattaforma, attorno al tempio, la pianta marmorea mostra strisce lunghe e strette, lette come siepi; davanti e dietro il tempio lo spazio è libero, e dei sentieri sull'asse nord-sud portano dai bordi al tempio. Nel modello le siepi sono sei file per lato, lunghe 60 metri: quante fossero, quanto lunghe e quanto distanti è una stima. Anche le misure del tempio, circa 22 per 38 metri, sono indicative: le fonti lette non le danno. Oggi restano le arcate del lato ovest, sotto il campanile dei Santi Giovanni e Paolo, e le nicchie del lato est lungo via Claudia. Una lettura più vecchia lo voleva rivolto a nord, ed è quella di Platner e Ashby: veniva da un modo di accostare i frammenti della pianta proposto nel 1903. Dal lato nord una scalinata scendeva verso il Colosseo: ne restavano tracce, ma non se ne conoscono misure e posizione esatta. Sul lato sud la pianta marmorea mostra una rampa a gradini. Nel modello le due scale stanno al centro dei due lati: è una stima. Il terreno del modello, davanti al lato ovest, saliva fino a coprire le arcate: davanti a loro c'è ora una striscia piana al livello del loro piede, larga sei metri, che risale al pendio in una ventina di metri. Anche questa è una stima: le arcate guardavano la valle verso il Palatino, e il colle del modello, davanti a loro, è ancora troppo alto.
 
 [scheda.tempioclaudio.data1-54] Agrippina avvia la costruzione del tempio dedicato al marito Claudio, onorato come un dio dopo la morte.
 
@@ -4737,24 +4979,28 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.ludusmagnus.nome] Ludus Magnus
 
-[scheda.ludusmagnus.cosa] La più grande caserma dei gladiatori, accanto al Colosseo: celle su tre piani attorno a un'arena ellittica per gli allenamenti.
+[scheda.ludusmagnus.cosa] La scuola dei gladiatori più grande di Roma, accanto al Colosseo. Qui i gladiatori vivevano e si allenavano, guidati dai maestri, i lanisti. La pianta marmorea la mostra come un cortile di circa 60 per 90 metri, con piccole celle tutto attorno e un'arena ellittica nel mezzo (Platner e Ashby). Nel modello la metà nord, le celle e la curva della cavea seguono i resti scavati. L'entrata principale è sul lato corto verso il Colosseo, dove la mette la Sovrintendenza; un'altra porta è sul lato verso la via Labicana. Verso il Colosseo i gladiatori passavano sotto terra, per una galleria che dai resti arriva all'angolo sud-ovest della scuola (en.wikipedia): la galleria non è disegnata. Sono invece uno schema i due piani delle celle, le altezze, il numero e la misura delle porte, i due tratti di strada davanti alle porte e le sette file della cavea. I due palchi sui lati lunghi dell'arena sono una nostra lettura di un riquadro del frammento della pianta. Fino al 403 nell'arena si vedono di giorno gli uomini che si allenano: spade di legno, il maestro accanto, il palo. Le fonti dicono che si allenavano così; quanti fossero, le pose e le vesti sono uno schema.
 
 [scheda.ludusmagnus.data1.quando] fine del I secolo
 
-[scheda.ludusmagnus.data1] Costruito da Domiziano, rifatto sotto Traiano.
+[scheda.ludusmagnus.data1] Probabilmente è una delle quattro scuole fondate da Domiziano vicino al Colosseo (Platner e Ashby, dal Cronografo del 354).
 
 [scheda.ludusmagnus.data2.quando] inizio del V secolo
 
-[scheda.ludusmagnus.data2] Con la fine dei combattimenti tra gladiatori, la caserma perde la sua funzione. La scheda del Colosseo illustra il dibattito sulla data degli ultimi spettacoli. L'anno scelto nel modello per la chiusura della caserma è indicativo.
+[scheda.ludusmagnus.data2] Con la fine dei combattimenti tra gladiatori la scuola perde la sua funzione. La scheda del Colosseo racconta il dibattito sulla data degli ultimi spettacoli. Nel modello i combattimenti finiscono nel 403 e la scuola chiude nel 410: sono anni scelti da noi.
 
-[scheda.ludusmagnus.certezza-B] La metà nord è scavata e visibile; larghezza e arena sono ricostruite.
+[scheda.ludusmagnus.data3.quando] VI secolo
+
+[scheda.ludusmagnus.data3] La scuola è abbandonata e vi nasce un piccolo cimitero (en.wikipedia). Nel modello, dal 450, l'arena è terra battuta con chiazze d'erba (anno e aspetto scelti da noi); il cimitero non è disegnato, perché nessuna fonte letta ne dà il posto.
+
+[scheda.ludusmagnus.certezza-B] La metà nord è scavata e visibile; la pianta intera viene dalla pianta marmorea. Altezze, piani e porte sono uno schema.
 
 
 ### Meta Romuli
 
 [scheda.metaromuli.nome] Meta Romuli
 
-[scheda.metaromuli.cosa] Grande tomba a piramide nel Vaticano, fra il mausoleo di Adriano e San Pietro, più grande della piramide Cestia. Nel medioevo la si credeva la tomba di Romolo, mentre quella di Cestio era di Remo.
+[scheda.metaromuli.cosa] Grande tomba a piramide nel Vaticano, fra il mausoleo di Adriano e San Pietro, più grande della piramide Cestia. Nel medioevo la si credeva la tomba di Romolo, mentre quella di Cestio era di Remo. Stava all'incrocio fra la via Cornelia e la via Trionfale, sul lato est di questa (Platner e Ashby). Quando fu costruita non lo sappiamo: nel modello c'è in tutti gli anni.
 
 [scheda.metaromuli.data1-1499] Alessandro VI ne toglie la parte sud per aprire Borgo Nuovo; i resti spariscono poco dopo.
 
@@ -4790,15 +5036,19 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.cloaca.nome] Sbocco della Cloaca Massima
 
-[scheda.cloaca.cosa] Lo sbocco nel Tevere della Cloaca Massima, la grande fogna che scendeva dal Foro passando per il Velabro. La bocca ha tre archi concentrici di pietra gabina e di tufo di Grotta Oscura, ed è datata al 100 a.C. o poco prima (Platner e Ashby). La bocca esiste ancora. Nel modello la luce dell'arco è larga 3,20 metri come il canale presso il Foro; altezze, spessori e il muro di sponda sono una nostra scelta, e il punto è portato sull'orlo dell'acqua del modello. Il condotto sotto terra non è disegnato.
+[scheda.cloaca.cosa] Lo sbocco nel Tevere della Cloaca Massima, la grande fogna che scendeva dal Foro passando per il Velabro. La bocca ha tre archi concentrici di pietra gabina e di tufo di Grotta Oscura, ed è datata al 100 a.C. o poco prima (Platner e Ashby). La bocca esiste ancora. Nel modello la luce dell'arco è larga 3,20 metri come il canale presso il Foro; altezze, spessori e il muro di sponda sono una nostra scelta, e il punto è portato sull'orlo dell'acqua del modello. Il condotto sotto terra non è disegnato. La Cloaca era fatta per prosciugare il Foro e le valli fra i colli; secondo Platner e Ashby le case private avevano per lo più pozzi neri. Nel modello dalla bocca esce una lingua d'acqua scura e torbida che la corrente porta a valle lungo la riva: forma, colore e lunghezza sono una nostra scelta. Fino al 536 è piena; dopo resta un filo, perché senza acquedotti le fontane e le terme non lavavano più i condotti: anche questa è una nostra scelta. Nelle piene la bocca è sott'acqua.
 
 [scheda.cloaca.data1.quando] 100 a.C. circa
 
 [scheda.cloaca.data1] Le tre ghiere della bocca.
 
-[scheda.cloaca.data2.quando] IX secolo
+[scheda.cloaca.data2.quando] inizio del VI secolo
 
-[scheda.cloaca.data2] Nessuna fonte letta dice che cosa ne fosse nell'alto Medioevo; la bocca è arrivata fino a noi, quindi nel modello resta.
+[scheda.cloaca.data2] Teodorico dice che le cloache di Roma sono una meraviglia e le fa restaurare (Cassiodoro, Varie III 30).
+
+[scheda.cloaca.data3.quando] IX secolo
+
+[scheda.cloaca.data3] Nessuna fonte letta dice che cosa ne fosse nell'alto Medioevo; la bocca è arrivata fino a noi, quindi nel modello resta.
 
 [scheda.cloaca.certezza-B] Lo sbocco con le tre ghiere esiste ancora; la voce letta non ne dà le misure. Luce dalla larghezza del canale, altezze e muro di sponda sono schema; il punto è portato sull'orlo dell'acqua del modello.
 
@@ -4845,7 +5095,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.giano.nome] Arco di Giano
 
-[scheda.giano.cosa] Un arco di marmo a quattro fronti, all'ingresso del Foro Boario dalla parte del Velabro, costruito proprio sopra la Cloaca Massima. Quattro piloni reggono una volta a crociera; è largo 12 metri per lato e alto 16. Sui quattro lati corrono due file di nicchie per statue, quarantotto in tutto, sedici delle quali mai finite (Platner e Ashby).
+[scheda.giano.cosa] Un arco di marmo a quattro fronti, all'ingresso del Foro Boario dalla parte del Velabro, costruito proprio sopra la Cloaca Massima. Quattro piloni reggono una volta a crociera; è largo 12 metri per lato e alto 16. Sui quattro lati corrono due file di nicchie per statue, quarantotto in tutto, sedici delle quali mai finite (Platner e Ashby). Da vicino, sulla fronte verso ovest-sud-ovest, si vede il chiaroscuro di una fotografia di oggi (solo fino a 11,8 m; le altre tre fronti no).
 
 [scheda.giano.data1.quando] III-IV secolo
 
@@ -4868,7 +5118,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.argentari.nome] Arco degli Argentari
 
-[scheda.argentari.cosa] Un piccolo arco di marmo accanto alla chiesa di San Giorgio in Velabro, all'ingresso del Foro Boario. Non è un vero arco: è un architrave piatto su due piloni, alto 6,15 metri, con un passaggio largo 3,30. È coperto di rilievi con sacrifici e con la famiglia dell'imperatore (Platner e Ashby).
+[scheda.argentari.cosa] Un piccolo arco di marmo accanto alla chiesa di San Giorgio in Velabro, all'ingresso del Foro Boario. Non è un vero arco: è un architrave piatto su due piloni, alto 6,15 metri, con un passaggio largo 3,30. È coperto di rilievi con sacrifici e con la famiglia dell'imperatore (Platner e Ashby). Da vicino, sulla fronte verso la piazza, si vede il chiaroscuro di una fotografia di oggi, sopra i 4 metri.
 
 [scheda.argentari.data1-204] I banchieri e i mercanti di buoi del posto lo dedicano a Settimio Severo e alla sua famiglia.
 
@@ -4969,7 +5219,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.saepta.data1-450] Lo si nomina ancora nel III secolo e su un collare di schiavo dell'età di Costantino o poco dopo. Nel Medioevo nessuna fonte ne parla. Nel modello chiude verso il 450: è un'ipotesi.
 
-[scheda.saepta.certezza-C] Le fonti non concordano su dove fosse. Gli studi di Guglielmo Gatti lo pongono fra il Pantheon e l'Iseo, ed è la posizione del modello. Platner e Ashby, nel 1929, lo collocavano invece lungo la via Lata. Misure e alzati sono indicativi.
+[scheda.saepta.certezza-C] Le fonti non concordano su dove fosse. Gli studi di Guglielmo Gatti lo pongono fra il Pantheon e l'Iseo, ed è la posizione del modello. Platner e Ashby, nel 1929, lo collocavano invece lungo la via Lata. Misure e alzati sono indicativi. Anche il varco nel muro est è uno schema: le fonti lette non dicono da dove si entrava.
 
 
 ### Auditorium di Mecenate
@@ -4991,7 +5241,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcogallieno.nome] Arco di Gallieno
 
-[scheda.arcogallieno.cosa] L'arco sull'Esquilino che segna il posto dell'antica porta Esquilina delle mura serviane (Platner e Ashby). Fu dedicato all'imperatore Gallieno. Il fornice che resta è di travertino, alto 8,80 metri, largo 7,30 e profondo 3,50. I piloni sono larghi 1,40 metri; fuori ci sono due lesene con capitelli corinzi e sopra una trabeazione alta 2 metri, con la dedica sull'architrave (Platner e Ashby). Un disegno del Quattrocento mostra ancora due piccoli archi ai lati, oggi spariti: nel modello ci sono, ma le loro misure sono nostre.
+[scheda.arcogallieno.cosa] L'arco sull'Esquilino che segna il posto dell'antica porta Esquilina delle mura serviane (Platner e Ashby). Fu dedicato all'imperatore Gallieno. Il fornice che resta è di travertino, alto 8,80 metri, largo 7,30 e profondo 3,50. I piloni sono larghi 1,40 metri; fuori ci sono due lesene con capitelli corinzi e sopra una trabeazione alta 2 metri, con la dedica sull'architrave (Platner e Ashby). Un disegno del Quattrocento mostra ancora due piccoli archi ai lati, oggi spariti: nel modello ci sono, ma le loro misure sono nostre. Il fornice è alto 8,80 metri e la cornice sta a 11 metri, come nella fotografia; da vicino, sulla facciata ovest, si vede il chiaroscuro della fotografia, sopra i 4 metri.
 
 [scheda.arcogallieno.data1-262] Un funzionario, Marco Aurelio Vittore, dedica l'arco a Gallieno e a Salonina. Non è lo storico Aurelio Vittore.
 
@@ -5010,13 +5260,13 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.trofeimario.nome] Trofei di Mario (ninfeo di Alessandro)
 
-[scheda.trofeimario.cosa] Una grande mostra d'acqua sull'Esquilino, oggi in piazza Vittorio. I Cataloghi del IV secolo nominano nella regione V un «ninfeo del divo Alessandro»; che sia questo è probabile, ma discusso. I muri di mattoni sono probabilmente dell'età di Alessandro Severo, sulle cui monete l'edificio sembra raffigurato (Platner e Ashby). Nelle aperture ai lati stavano due trofei di marmo.
+[scheda.trofeimario.cosa] Una grande mostra d'acqua sull'Esquilino, oggi in piazza Vittorio. I Cataloghi del IV secolo nominano nella regione V un «ninfeo del divo Alessandro»; che sia questo è probabile, ma discusso. I muri di mattoni sono probabilmente dell'età di Alessandro Severo, sulle cui monete l'edificio sembra raffigurato (Platner e Ashby). Nelle aperture ai lati stavano due trofei di marmo. Davanti, scrivono Platner e Ashby, c'era una vasca curva in cui l'acqua cadeva dall'edificio: nel modello è una vasca a semicerchio sul piano davanti alla nicchia, dove l'acqua scende a velo fino al 537. Raggio della vasca, altezza e forma del velo sono uno schema.
 
 [scheda.trofeimario.data1.quando] III secolo
 
 [scheda.trofeimario.data1] La fontana è costruita, probabilmente sotto Alessandro Severo (222-235).
 
-[scheda.trofeimario.data2-537] Quando i Goti tagliano gli acquedotti la fontana resta senz'acqua: nel modello da quest'anno è abbandonata, ma in piedi. È una nostra scelta.
+[scheda.trofeimario.data2-537] Quando i Goti tagliano gli acquedotti la fontana resta senz'acqua: nel modello da quest'anno è abbandonata, ma in piedi. È una nostra scelta. L'acqua le arrivava da un ramo dell'Aniene Nuovo, secondo Ashby (1935): prima lo si diceva della Giulia o dell'Alessandrina.
 
 [scheda.trofeimario.data3.quando] Medioevo
 
@@ -5035,7 +5285,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.minervamedica.nome] Tempio di Minerva Medica
 
-[scheda.minervamedica.cosa] Il cosiddetto «tempio di Minerva Medica» era una grande sala a dieci lati, larga 24 metri e alta 33. Aveva una cupola, dieci finestre e nove nicchie ricavate nelle pareti. Il nome moderno è fuorviante. Forse la sala ospitava una fontana monumentale, oppure faceva parte di un giardino. Viene spesso associata agli Horti Liciniani, antichi giardini romani. Secondo Platner e Ashby, le prove disponibili non bastano a confermare l'identificazione. Nel modello gli Horti Liciniani le stanno attorno.
+[scheda.minervamedica.cosa] Il cosiddetto «tempio di Minerva Medica» era una grande sala a dieci lati, larga 24 metri e alta 33. Aveva una cupola, dieci finestre e nove nicchie ricavate nelle pareti. Il nome moderno è fuorviante. Forse la sala ospitava una fontana monumentale, oppure faceva parte di un giardino. Viene spesso associata agli Horti Liciniani, antichi giardini romani. Secondo Platner e Ashby, le prove disponibili non bastano a confermare l'identificazione. Nel modello gli Horti Liciniani le stanno attorno. Fuori i muri erano rivestiti di marmo (Platner e Ashby): nel modello marmo in basso e sul tamburo delle finestre, mattone per gli anelli e la cupola, perché nessuna fonte letta dice come fosse coperta. Le nove nicchie escono dal muro come piccole absidi, fra pilastri d'angolo che salgono fino alla cupola, come nell'incisione di Piranesi e nelle fotografie di oggi; il lato dell'ingresso e le misure di nicchie, pilastri e finestre sono presi a occhio dalle immagini. Le sale aggiunte più tardi su tre lati non sono disegnate: la fonte non ne dà forma né data. Nessuna fonte antica nomina l'edificio: gli anni del modello sono indicativi.
 
 [scheda.minervamedica.data1.quando] inizio del IV secolo
 
@@ -5045,14 +5295,14 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.minervamedica.data3-1828] Cade una parte della cupola.
 
-[scheda.minervamedica.certezza-A] In piedi, senza la cupola caduta nel 1828; la data di costruzione è approssimata.
+[scheda.minervamedica.certezza-A] In piedi, senza la cupola caduta nel 1828; la data di costruzione è approssimata. Il rivestimento della cupola e le misure di nicchie, pilastri e finestre sono una nostra lettura delle immagini.
 
 
 ### Anfiteatro Castrense
 
 [scheda.castrense.nome] Anfiteatro Castrense
 
-[scheda.castrense.cosa] L'anfiteatro di corte del palazzo del Sessorio: un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema.
+[scheda.castrense.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva.
 
 [scheda.castrense.data1.quando] II-III secolo
 
@@ -5075,7 +5325,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.castrensemura.nome] Anfiteatro Castrense
 
-[scheda.castrensemura.cosa] L'anfiteatro di corte del palazzo del Sessorio: un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema.
+[scheda.castrensemura.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva.
 
 [scheda.castrensemura.data1.quando] II-III secolo
 
@@ -5100,19 +5350,23 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sessoriano.nome] Circo Variano
 
-[scheda.sessoriano.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Nel modello segue i resti: la testata dei carceres, da cui partivano i carri, sta dentro le mura presso Santa Croce, e la curva va verso est, all'altezza dell'attuale via Alcamo; il lato nord corre sotto le arcate dell'acquedotto, dove più tardi poggiò l'acqua Felice. La larghezza e la posizione esatta dell'asse sono una stima.
+[scheda.sessoriano.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
 
 [scheda.sessoriano.data1.quando] III secolo
 
-[scheda.sessoriano.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo.
+[scheda.sessoriano.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
 
 [scheda.sessoriano.data2.quando] 271-275
 
-[scheda.sessoriano.data2] Le mura Aureliane chiudono le arcate dell'anfiteatro e tagliano il circo. Da allora nel modello sono abbandonati, ma l'anfiteatro, murato nella cinta, resta in piedi.
+[scheda.sessoriano.data2] Le mura Aureliane chiudono le arcate dell'anfiteatro e tagliano il circo. La parte fuori dalle mura è lasciata; dentro i carceres diventano locali di servizio.
 
-[scheda.sessoriano.data3-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
+[scheda.sessoriano.data3.quando] 550
 
-[scheda.sessoriano.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres. La lunghezza della pista e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+[scheda.sessoriano.data3] Nel modello anche la parte dentro le mura è lasciata (anno scelto).
+
+[scheda.sessoriano.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
+
+[scheda.sessoriano.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
 
 
 ### Obelisco di Antinoo
@@ -5346,11 +5600,26 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.sepolcrosulpicio.certezza-C] Il posto è certo (dentro la torre est di porta Salaria). La forma è una nostra scelta: la fonte letta non la descrive.
 
 
+### Sepolcro di Lucilio Peto
+
+[scheda.sepolcropeto.nome] Sepolcro di Lucilio Peto
+
+[scheda.sepolcropeto.cosa] La tomba di Lucilio Peto, tribuno militare sotto Augusto, sulla via Salaria, qualche centinaio di metri fuori dalla porta. Platner e Ashby: era un mausoleo rotondo di 34 metri di diametro, su cui stava «probabilmente» un cono di terra alto circa 17 metri. Il tamburo di travertino si vede ancora oggi, più in basso della strada. Nel modello l'altezza del tamburo è presa a occhio da una fotografia, e il cono di terra è quello «probabile» della fonte. Dal 400 è lasciato a sé stesso, ma resta in piedi: l'anno è una nostra scelta, la fonte non dice quando smise di essere curato. Lungo le vie fuori dalle porte il modello mette anche file di tombe senza nome: le fonti dicono che le vie ne erano fiancheggiate, ma non quali fossero; forme e posti di quelle tombe sono uno schema.
+
+[scheda.sepolcropeto.data1--10] La tomba è costruita, in età augustea.
+
+[scheda.sepolcropeto.data2-400] Nel modello non è più curata, ma resta in piedi (anno scelto).
+
+[scheda.sepolcropeto.data3-1885] Ritrovata durante i lavori del nuovo quartiere.
+
+[scheda.sepolcropeto.certezza-B] Il posto e il diametro vengono dai resti (contorno di OpenStreetMap, 34 metri come nella fonte). L'altezza del tamburo è presa a occhio da una fotografia; il cono di terra sopra la fonte lo dice «probabile»; l'anno dell'abbandono è una scelta.
+
+
 ### Arco di Claudio
 
 [scheda.arcoclaudio.nome] Arco di Claudio
 
-[scheda.arcoclaudio.cosa] Un'arcata dell'acquedotto Vergine nel punto in cui passa sopra la via Lata, poco a nord dei Saepta, trasformata in arco trionfale per le vittorie di Claudio in Britannia (Platner e Ashby). La fonte non dice com'era fatto: nel modello un fornice di travertino con la lastra dell'iscrizione, misure nostre.
+[scheda.arcoclaudio.cosa] Un'arcata dell'acquedotto Vergine nel punto in cui passa sopra la via Lata, poco a nord dei Saepta, trasformata in arco trionfale per le vittorie di Claudio in Britannia (Platner e Ashby). La fonte non dice com'era fatto: nel modello un fornice di travertino con la lastra dell'iscrizione, misure nostre. Poiché la fonte dice che l'arcata passava sopra la via, l'arco è largo quanto la via del modello (16,6 m); anche quei 16 m della via sono una nostra misura.
 
 [scheda.arcoclaudio.data1.quando] 51-52
 
@@ -5375,7 +5644,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcoportogallo.nome] Arco di Portogallo
 
-[scheda.arcoportogallo.cosa] Un arco sulla via Lata, vicino all'Ara Pacis. I disegni del Cinque e del Seicento mostrano un solo fornice con due colonne per parte e una cornice tutt'attorno; due rilievi dell'età di Adriano che lo ornavano sono oggi ai Musei Capitolini (Platner e Ashby). Nel modello ha questa forma; le misure sono nostre.
+[scheda.arcoportogallo.cosa] Un arco sulla via Lata, vicino all'Ara Pacis. I disegni del Cinque e del Seicento mostrano un solo fornice con due colonne per parte e una cornice tutt'attorno; due rilievi dell'età di Adriano che lo ornavano sono oggi ai Musei Capitolini (Platner e Ashby). Nel modello ha questa forma; le misure sono nostre. Poiché la fonte lo dice «sopra la via Lata», è largo quanto la via del modello (16,6 m, con un fornice di 8): anche quei 16 m della via sono una nostra misura.
 
 [scheda.arcoportogallo.data1.quando] data incerta
 
@@ -5394,7 +5663,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcograziano.nome] Arco di Graziano, Valentiniano e Teodosio
 
-[scheda.arcograziano.cosa] L'arco che Graziano, Valentiniano II e Teodosio fecero costruire fra il 379 e il 383 in fondo ai loro grandi portici, vicino al ponte Elio. «Probabilmente» scavalcava la strada che arrivava al ponte da sud (Platner e Ashby). La fonte non dice com'era fatto: nel modello un fornice di marmo con l'iscrizione, misure nostre, poco oltre il piede della rampa del ponte.
+[scheda.arcograziano.cosa] L'arco che Graziano, Valentiniano II e Teodosio fecero costruire fra il 379 e il 383 in fondo ai loro grandi portici, vicino al ponte Elio. «Probabilmente» scavalcava la strada che arrivava al ponte da sud (Platner e Ashby). La fonte non dice com'era fatto: nel modello un fornice di marmo con l'iscrizione, misure nostre, poco oltre il piede della rampa del ponte. La via che arriva al ponte da sud gli passa sotto: negli ultimi 30 metri corre diritta sull'asse del ponte, e la curva prima dell'arco è uno schema.
 
 [scheda.arcograziano.data1.quando] 379-383
 
@@ -5434,7 +5703,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.arcusnovus.nome] Arcus Novus
 
-[scheda.arcusnovus.cosa] Arco di marmo «ornato di trofei» sulla via Lata, accanto all'angolo nord-est dell'attuale Santa Maria in Via Lata. I Cataloghi delle regioni lo nominano nella regione VII e il Cronografo del 354 lo dà a Diocleziano (Platner e Ashby). Com'era fatto non si sa: nel modello un fornice, misure nostre.
+[scheda.arcusnovus.cosa] Arco di marmo «ornato di trofei» sulla via Lata, accanto all'angolo nord-est dell'attuale Santa Maria in Via Lata. I Cataloghi delle regioni lo nominano nella regione VII e il Cronografo del 354 lo dà a Diocleziano (Platner e Ashby). Com'era fatto non si sa: nel modello un fornice di 7 m. La fonte dice che «scavalcava la via Lata»: per questo il modello lo fa largo quanto la via (16,6 m) e alto 16; anche quei 16 m della via sono una nostra misura. I trofei non sono disegnati: la fonte non dice dove fossero né come.
 
 [scheda.arcusnovus.data1-293] Nel modello compare in quest'anno, per i primi dieci anni di regno di Diocleziano e Massimiano (it.wikipedia). Per Platner e Ashby, se l'iscrizione VOTIS X VOTIS XX è sua, fu costruito nel 303-304.
 
@@ -5466,15 +5735,23 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.leonine.nome] Mura leonine
 
-[scheda.leonine.cosa] Cinta attorno a San Pietro e al Borgo: circa tre chilometri, con decine di torri, costruita in buona parte con blocchi tolti a edifici antichi.
+[scheda.leonine.cosa] Cinta attorno a San Pietro e al Borgo, da Castel Sant'Angelo su per il colle Vaticano e giù fino al Tevere. Il tratto in piano verso il castello aveva due gallerie, una sopra l'altra: quella bassa si apriva verso l'interno con arcate (Lanciani). Oggi è il Passetto, con le arcate murate nel Quattrocento. Sul colle il muro era semplice, con le torri tonde agli angoli più esposti; due ci sono ancora.
 
 [scheda.leonine.data1-846] Il sacco saraceno mostra che le basiliche fuori le mura sono indifese.
 
-[scheda.leonine.data2-848] Papa Leone IV avvia i lavori nel secondo anno di pontificato.
+[scheda.leonine.data2-848] Papa Leone IV avvia i lavori nel secondo anno di pontificato (vita di Leone IV nel Liber Pontificalis, c. 70). Secondo la stessa vita, li aveva già cominciati Leone III: aveva gettato le fondamenta in molti punti, poi portate via. L'imperatore Lotario e i suoi fratelli mandano molte libbre d'argento.
 
-[scheda.leonine.data3-852] Cerimonia conclusiva il 27 giugno: nasce la «città leonina».
+[scheda.leonine.data3.quando] chi la costruì
 
-[scheda.leonine.certezza-B] Nei Giardini Vaticani si conservano alcuni tratti delle mura e una torre. A nord il Passetto, costruito più tardi, segue la linea delle mura di Leone IV. A sud il tracciato è ricostruito collegando i punti conosciuti.
+[scheda.leonine.data3] Il Liber Pontificalis dice che il papa fece venire gli uomini a turno da ogni città, da tutte le grandi tenute pubbliche e dai monasteri. Due iscrizioni, ancora sull'arco di via Angelica, ricordano due di questi gruppi: le milizie delle tenute di Saltisina e di Capracorum. Ognuna costruì un tratto di muro con le sue torri, sotto la guida di un certo Agatone (Lanciani).
+
+[scheda.leonine.data4.quando] con che cosa
+
+[scheda.leonine.data4] Le fonti lette non dicono con quali pietre fu costruita. Non dicono nemmeno se si presero blocchi da monumenti antichi: per questo nel modello nessun monumento viene smontato per le mura. Liverani scrive soltanto che verso la metà del IX secolo le lastre del foro di Traiano furono tolte, «forse» per farne calce per queste mura. Il tufo del modello, lo spessore di circa tre metri e mezzo (dodici piedi, Lanciani) e l'altezza sono indicativi.
+
+[scheda.leonine.data5-852] Il 27 giugno, due giorni prima della festa di Pietro e Paolo, il clero gira le mura a piedi scalzi, con la cenere sul capo, e sparge acqua benedetta. Il papa recita tre preghiere: sulla porta che guarda a San Pellegrino, sulla postierla vicino a Castel Sant'Angelo e su quella che guarda alla scuola dei Sassoni. Sono le sole aperture che la fonte nomina. La città prende il nome dal papa: «Leoniana». Il lavoro era finito nel sesto anno di pontificato.
+
+[scheda.leonine.certezza-B] Nei Giardini Vaticani restano alcuni tratti delle mura e due torri tonde. A nord il Passetto è il muro di Leone IV, con le arcate della galleria bassa murate nel Quattrocento (Lanciani). A sud il tracciato è ricostruito collegando i punti conosciuti. Altezza, forma delle torri quadre, numero e misura delle arcate e posto preciso delle due postierle sono uno schema.
 
 
 ### Mura serviane (tratto di Termini)
@@ -5657,7 +5934,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.hortispeiveteris.nome] Horti Spei Veteris
 
-[scheda.hortispeiveteris.cosa] Giardini nominati una sola volta, nella vita di Elagabalo della Storia Augusta, fonte poco sicura. Stavano presso Spes Vetus, il punto più alto della città a est, dove entravano gli acquedotti, dentro la futura porta Prenestina. Nel modello sono un bosco fitto di lecci con una radura e un viale diritto verso la porta e gli acquedotti: posto preciso e aspetto sono uno schema.
+[scheda.hortispeiveteris.cosa] Giardini nominati una sola volta, nella vita di Elagabalo della Storia Augusta, fonte poco sicura. Stavano presso Spes Vetus, il punto più alto della città a est, dove entravano gli acquedotti, dentro la futura porta Prenestina. Lanciani li identifica con gli horti Variani, il parco della famiglia di Elagabalo attorno al palazzo Sessoriano, al circo Variano e all'anfiteatro Castrense; Platner e Ashby citano questa lettura senza farla propria. Nel modello sono la parte ovest di quel parco: un viale che arriva dal palazzo, un prato tondo cinto di cipressi, pini e lecci a gruppi. Posto preciso e aspetto sono uno schema.
 
 [scheda.hortispeiveteris.data1.quando] III secolo
 
@@ -5672,7 +5949,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.horticaesaris.nome] Horti di Cesare
 
-[scheda.horticaesaris.cosa] Giardini di Giulio Cesare sulla riva destra del Tevere, lungo la via Portuense. Più avanti, a un miglio dalla porta, c'era il tempio della Fors Fortuna, fuori dal modello. Andavano dalla porta Portuense verso sud, lungo la strada. Qui Cesare ospitò Cleopatra nel 44 a.C. Confini e aspetto non si conoscono: nel modello sono un giardino pubblico in lunghezza, con viali paralleli alla strada e al fiume, file di pini, cipressi e pioppi bianchi e una siepe sul lato della strada. Tutto il disegno è uno schema.
+[scheda.horticaesaris.cosa] Giardini di Giulio Cesare sulla riva destra del Tevere, lungo la via Portuense. Più avanti, a un miglio dalla porta, c'era il tempio della Fors Fortuna, fuori dal modello. Andavano dalla porta Portuense verso sud, lungo la strada. Qui Cesare ospitò Cleopatra nel 44 a.C. Confini e aspetto non si conoscono: nel modello sono un giardino pubblico in lunghezza, con viali paralleli alla strada e al fiume, file di pini, cipressi e pioppi bianchi e una siepe sul lato della strada. Tutto il disegno è uno schema. Sulla riva destra le fonti nominano anche altri giardini, che il modello non disegna: gli horti Antoniani, vicini a questi ma di posto ignoto; gli horti di Galba sulla via Aurelia; gli horti di Geta nella XIV regione, forse sul pendio del Gianicolo verso la Lungara («suggests that possibly», Platner e Ashby); gli horti di Agrippina, dove poi sorsero il circo di Gaio e San Pietro; gli horti di Domizia attorno al mausoleo di Adriano, chiamati così ancora sotto Aureliano, che il modello disegna a parte; la casa della Farnesina, dell'età di Augusto, trovata nel 1879 (Lanciani), di cui non sappiamo se ci fosse ancora nel 235.
 
 [scheda.horticaesaris.data1.quando] 44 a.C.
 
@@ -5683,43 +5960,451 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.horticaesaris.certezza-C] Luogo approssimato lungo la via Portuense; aspetto ignoto: il disegno del modello è uno schema.
 
 
+### Cavallo di Costantino
+
+[scheda.equusconstantini.nome] Cavallo di Costantino
+
+[scheda.equusconstantini.cosa] Una statua di Costantino a cavallo nel Foro. La nominano i Cataloghi delle regioni del IV secolo e, verso l'800, l'Itinerario di Einsiedeln; le appartiene forse un'iscrizione di dedica. Platner e Ashby pensano che stesse su un basamento basso che esiste ancora verso il capo est della piazza: poggia direttamente sul lastricato di travertino ed è fatto di mattoni, con sopra blocchi di travertino e pezzi di colonne di marmo, una costruzione «misera anche per il tempo di Costantino». Nel modello sta su quel basamento; misure del basamento, grandezza della statua, il bronzo e la posa sono uno schema, e l'anno 330 è una nostra scelta dentro il regno di Costantino.
+
+[scheda.equusconstantini.data1-330] Nel modello la statua è messa nel Foro (anno scelto dentro il regno di Costantino).
+
+[scheda.equusconstantini.data2.quando] IV secolo
+
+[scheda.equusconstantini.data2] I Cataloghi delle regioni la nominano nella regione VIII, il Foro.
+
+[scheda.equusconstantini.data3.quando] VIII-IX secolo
+
+[scheda.equusconstantini.data3] L'Itinerario di Einsiedeln la nomina ancora. Quando sia sparita non si sa: nel modello resta fino all'852.
+
+[scheda.equusconstantini.data4.quando] oggi
+
+[scheda.equusconstantini.data4] Resta forse il basamento di mattoni presso il capo est della piazza (Platner e Ashby).
+
+[scheda.equusconstantini.certezza-C] La statua è nominata dalle fonti, ma il posto è solo probabile («may have stood», Platner e Ashby) e della figura non resta nulla: forma, misura e materiale sono uno schema. Anno e fine sono scelte.
+
+
+### Tempio di Giunone Moneta
+
+[scheda.iunomoneta.nome] Tempio di Giunone Moneta
+
+[scheda.iunomoneta.cosa] Il tempio di Giunone Moneta sull'Arx, la cima nord del Campidoglio, dove oggi sta Santa Maria in Aracoeli. Fu dedicato nel 344 a.C.; nell'ultima età della repubblica vi stava la zecca, e il nome «moneta» viene da qui. Dopo la fine del I secolo le fonti non ne parlano più (Platner e Ashby). Dove fosse con esattezza non si sa: forse dove oggi c'è il transetto della chiesa (Hülsen). Nel modello sta sul margine sud della chiesa, dove il colle del modello è piano: lì il transetto cade su un fianco ripido. Misure, forma, verso e basamento sono una scelta. Sull'Arx stavano anche un tempio della Concordia del 217 a.C., forse quelli di Vediove e di Honos e Virtus, e l'Auguraculum, il prato da cui gli àuguri osservavano il cielo: la fonte non dice dove, e nel modello non ci sono.
+
+[scheda.iunomoneta.data1.quando] 344 a.C.
+
+[scheda.iunomoneta.data1] Camillo dedica il tempio, sul posto della casa di Manlio Capitolino.
+
+[scheda.iunomoneta.data2.quando] fine del I secolo
+
+[scheda.iunomoneta.data2] La zecca lascia il tempio; poi le fonti tacciono.
+
+[scheda.iunomoneta.data3-392] I templi pagani chiudono. Nel modello il tempio resta in piedi, abbandonato (scelta).
+
+[scheda.iunomoneta.data4.quando] IX secolo
+
+[scheda.iunomoneta.data4] Sull'Arx sorgono la chiesa e il chiostro di Santa Maria in Aracoeli, che cambiano tutto (Platner e Ashby): qui non sono disegnati.
+
+[scheda.iunomoneta.certezza-C] La fonte dice solo che il tempio era sull'Arx; il posto al transetto dell'Aracoeli è un «forse» di Hülsen. Misure, forma, verso e stato dopo il I secolo sono una nostra scelta.
+
+
+### Scale Gemonie
+
+[scheda.scalegemonie.nome] Scale Gemonie
+
+[scheda.scalegemonie.cosa] Le Scale Gemonie salivano al Campidoglio passando accanto al carcere. Sotto l'impero vi si gettavano i corpi dei condannati a morte. Correvano forse dove oggi c'è via di San Pietro in Carcere (Platner e Ashby). I Gradus Monetae, nominati solo da Ovidio, salivano dal tempio della Concordia all'Arx: non si sa se fossero le stesse scale, scale diverse o il loro proseguimento. Nel modello la seconda rampa, dall'avvallamento fra le due cime al tempio di Giunone Moneta, è il proseguimento: è una delle tre letture. Tracciato, larghezza e gradini sono una scelta: come la scala di via di San Pietro in Carcere di oggi, una scala larga circa 4 metri fra due parapetti di mattone coperti di travertino, con gradini di travertino; il ciglio dei parapetti sale inclinato, a tratti, da 1 metro a circa 1,4 sopra i gradini. In cima la seconda rampa arriva a un pianerottolo davanti al tempio di Giunone Moneta, alla quota del suo podio: anche questo è uno schema. Ogni gradino sale di 20 centimetri: dove il pendio è dolce i gradini si allungano in pianerottoli, dove è ripido si accorciano. Il pendio del modello è più ripido del vero (il rilievo è accentuato 1,8 volte), e nel tratto più alto i gradini sono più corti e la scala più erta di quanto fosse. I «cento gradini» di Tacito non hanno un posto: «non se ne sa altro».
+
+[scheda.scalegemonie.data1.quando] sotto Tiberio
+
+[scheda.scalegemonie.data1] Prima notizia delle Scale Gemonie.
+
+[scheda.scalegemonie.data2-69] Nella lotta per il Campidoglio Tacito nomina i cento gradini, vicino alla rupe Tarpea.
+
+[scheda.scalegemonie.certezza-C] Il tracciato è solo «probabile» (Platner e Ashby): qui segue via di San Pietro in Carcere. Il proseguimento fino all'Arx è una delle tre letture della fonte; larghezza e gradini sono una scelta.
+
+
+### Blocchi di marmo della Marmorata
+
+[scheda.marmorata.nome] Blocchi di marmo della Marmorata
+
+[scheda.marmorata.cosa] Il porto dei marmi. «Marmorata» è il nome moderno della riva dove si scaricava il marmo, a valle del lato ovest dell'Aventino; Platner e Ashby scrivono che fino a poco prima si vedevano ancora molti blocchi di marmo. Nel modello una trentina di blocchi stanno fermi sullo spiazzo dell'Emporio, fra il portico e la banchina: quanti, quanto grandi e dove, è uno schema.
+
+[scheda.marmorata.data1-430] L'Emporio non è più in uso nel modello: i blocchi restano dove sono.
+
+[scheda.marmorata.data2-1870] Molti blocchi si vedono ancora sulla riva.
+
+[scheda.marmorata.certezza-C] Che sulla riva ci fossero blocchi di marmo lo dice la fonte; numero, misure e posti sono schema.
+
+
+### Castra Nova degli equites singulares
+
+[scheda.castranova.nome] Castra Nova degli equites singulares
+
+[scheda.castranova.cosa] La caserma nuova della guardia a cavallo dell'imperatore, gli equites singulares, sul Celio, dove poi sorge la basilica del Laterano. Secondo lo studio di Liverani, Haynes e Bosman (2022) il recinto arrivava a sud fino alla linea delle future mura di Aureliano e a nord fino a un muro sotto il palazzo del Laterano; il limite est non è stato trovato. Dentro c'erano le strigae, corpi lunghi con un portico su cui si aprivano le porte e un piano di sopra (in uno, a est, un magazzino sotterraneo), e i principia, il comando, con un cortile e il sacrario. La via principale attraversava tutta la caserma e proseguiva a ovest. Nel modello il recinto ha l'ingombro della pianta di quello studio, misurata sull'immagine; la via del Laterano fa da via principale; le strigae sono tre coppie di corpi lunghi a due piani coi portici che si guardano, come nella ricostruzione dello stesso studio; il numero e le misure dei corpi, le altezze e il cortile dei principia (più stretto, perché la via passa più a nord) sono una nostra scelta.
+
+[scheda.castranova.data1.quando] 193-197
+
+[scheda.castranova.data1] Costruita sotto Settimio Severo (Liverani, Haynes, Bosman 2022).
+
+[scheda.castranova.data2-312] La guardia a cavallo combatte per Massenzio a ponte Milvio. Dopo la vittoria Costantino scioglie il corpo e rade al suolo la caserma.
+
+[scheda.castranova.data3-313] Sul posto si apre il cantiere della basilica del Laterano.
+
+[scheda.castranova.certezza-B] L'ingombro viene dalla pianta di Liverani, Haynes e Bosman (2022), misurata sull'immagine (il limite est è schema); corpi, altezze e cortile dei principia sono schema.
+
+
+### Caserma della I coorte dei vigili
+
+[scheda.statiovigilum1.nome] Caserma della I coorte dei vigili
+
+[scheda.statiovigilum1.cosa] La caserma della I coorte dei vigili, i pompieri e le guardie notturne di Roma, sul lato est della via Lata, di fronte ai Saepta, dove oggi sono San Marcello e il palazzo Muti-Balestra (Platner e Ashby; Lanciani). La pianta marmorea (frammento 36) la disegnava come un edificio rettangolare con l'asse da nord a sud, a 18 gradi dalla via Lata, in tre parti, ognuna con un cortile, un portico e file di stanze. Il frammento non l'abbiamo potuto leggere: nel modello ogni cortile ha le misure della caserma dei vigili di Ostia (21 per 40 metri, con il portico su pilastri di mattone), un confronto e non una misura. Anche l'ingresso viene da Ostia: un vestibolo sulla facciata, fra le porte di piccole botteghe. Le altre stazioni (II, III, IV, V, VI) e i Castra Priora e Ravennatium non sono nel modello: le fonti lette ne danno solo il posto.
+
+[scheda.statiovigilum1.data1.quando] II-III secolo
+
+[scheda.statiovigilum1.data1] Statue e dediche agli imperatori trovate nella caserma.
+
+[scheda.statiovigilum1.data2.quando] fino al 380 circa
+
+[scheda.statiovigilum1.data2] Le statue arrivano fino a Graziano (375-383): la caserma è in uso almeno fino ad allora.
+
+[scheda.statiovigilum1.data3-400] Anno scelto per la fine dell'uso nel modello.
+
+[scheda.statiovigilum1.data4-418] Sul posto sorge la chiesa di San Marcello: nel modello della caserma restano i ruderi bassi (scelta).
+
+[scheda.statiovigilum1.certezza-C] Posto e forma generale (tre cortili in fila, asse da nord a sud) da Platner e Ashby; le misure vengono dalla caserma dei vigili di Ostia, un confronto; gli anni della fine sono scelti.
+
+
+### Castra Peregrina
+
+[scheda.castraperegrina.nome] Castra Peregrina
+
+[scheda.castraperegrina.cosa] La caserma dei peregrini sul Celio: soldati staccati dagli eserciti delle province per servizi speciali a Roma, corrieri e polizia (i frumentarii). Ammiano scrive che nel 357 il re alamanno Cnodomario, preso a Strasburgo, morì «nei Castra Peregrina, che sono sul Celio». Lanciani, dai disegni di Ligorio e di Holstenius, la descrive con due recinti rettangolari: uno con le celle lungo i muri, torri e muri spessi 1,20 metri, e nel cortile un tempio rotondo con colonne di porfido e di granito. Dentro la caserma c'era un tempio di Giove Reduce (CIL VI 428): che sia il tempio rotondo è una nostra lettura. Il posto è fra l'acquedotto di Nerone, Santo Stefano Rotondo e la Navicella; nel modello sta a sud degli archi dell'acquedotto, fra le due chiese e un poco più a sud, dove il modello ha posto. Il punto preciso, le misure, le torri, le altezze, l'ingresso (un fornice di mattone fra due pilastri: le fonti non lo descrivono) e la fine dell'uso nel 400 sono una nostra scelta.
+
+[scheda.castraperegrina.data1.quando] II-III secolo
+
+[scheda.castraperegrina.data1] Iscrizioni della caserma trovate presso Santa Maria in Domnica e Santo Stefano Rotondo.
+
+[scheda.castraperegrina.data2-357] Vi muore Cnodomario, re degli Alamanni (Ammiano XVI 12, 66).
+
+[scheda.castraperegrina.data3-400] Anno scelto per la fine dell'uso nel modello.
+
+[scheda.castraperegrina.data4.quando] 1904-1909
+
+[scheda.castraperegrina.data4] Scavi fra Santa Maria in Domnica e Santo Stefano Rotondo.
+
+[scheda.castraperegrina.certezza-C] Che stesse sul Celio, fra l'acquedotto di Nerone e Santo Stefano Rotondo, lo dicono le fonti; il punto preciso, le misure, le torri e la fine sono schema.
+
+
+### Excubitorium della VII coorte dei vigili
+
+[scheda.excubitorium7.nome] Excubitorium della VII coorte dei vigili
+
+[scheda.excubitorium7.cosa] Il posto di guardia della VII coorte dei vigili, in Trastevere, quasi di fronte a San Crisogono (oggi in via della VII Coorte). Secondo Lanciani e Platner e Ashby era una grande casa privata adattata a caserma: un cortile con un mosaico bianco e nero e una fontana al centro, un larario di mattoni lavorati; i muri arrivano fino al secondo piano delle case moderne. Sui muri i vigili hanno lasciato graffiti dal 215 al 245. Nel modello ha una porta di casa; le misure sono una nostra scelta, come l'anno 330 per la fine dell'uso, lo stesso delle ronde dei vigili.
+
+[scheda.excubitorium7.data1.quando] 215-245
+
+[scheda.excubitorium7.data1] Graffiti dei vigili sui muri.
+
+[scheda.excubitorium7.data2-330] Anno scelto per la fine dell'uso nel modello.
+
+[scheda.excubitorium7.data3-1866] Scoperta e scavata.
+
+[scheda.excubitorium7.certezza-B] Il posto è certo (i resti ci sono, in via della VII Coorte); cortile, mosaico, fontana e larario dalla fonte; misure e fine dell'uso sono schema.
+
+
+### Castra Misenatium
+
+[scheda.castramisenatium.nome] Castra Misenatium
+
+[scheda.castramisenatium.cosa] La caserma dei marinai della flotta di Miseno, che a Roma manovravano il velario del Colosseo. Lanciani la mette fra le terme di Traiano e il Summum Choragium, i magazzini degli spettacoli: un quadrilatero, di cui nel 1888 si scoprì tutta la fila di celle del lato sud, lungo la via Labicana. La Notitia del IV secolo la elenca ancora nella regione III. Nel modello sta a nord della via Labicana, parallela alla via; le misure (70 per 50 metri), le altezze, l'ingresso (un fornice di mattone fra due pilastri) e l'anno 400 per la fine dell'uso sono una nostra scelta.
+
+[scheda.castramisenatium.data1.quando] IV secolo
+
+[scheda.castramisenatium.data1] La Notitia la elenca nella regione III.
+
+[scheda.castramisenatium.data2-400] Anno scelto per la fine dell'uso nel modello.
+
+[scheda.castramisenatium.data3-1888] Scoperta la fila di celle del lato sud, lungo la via Labicana.
+
+[scheda.castramisenatium.certezza-C] Il posto è dato solo come «fra le terme di Traiano e il Summum Choragium», lungo la via Labicana; misure, forma e fine sono schema.
+
+
+### Magazzini di Agrippa
+
+[scheda.horreaagrippiana.nome] Magazzini di Agrippa
+
+[scheda.horreaagrippiana.cosa] I magazzini di Agrippa, ai piedi del Palatino fra il clivo della Vittoria e il vico Tusco. Secondo Platner e Ashby la pianta marmorea ne disegna tre cortili; gli scavi cominciati nel 1904 hanno scoperto il più grande, riconosciuto con certezza da un altare trovato al suo posto, dedicato al Genio dei magazzini di Agrippa: un cortile a trapezio circondato da stanze di blocchi di tufo, con semicolonne corinzie dell'età di Augusto e piani di sopra di mattone, più tardi. Erano orientati come la Domus Tiberiana; Domiziano rifece in mattone il muro di fondo, verso nord-est. Nel modello c'è solo il cortile scavato, col posto e le misure del contorno dei resti (52 per 36 metri), senza la punta del trapezio; le celle sono alte due piani e tutte di tufo; il portico del cortile e il portale verso il vico Tusco sono una nostra scelta, come l'anno 450 per la fine dell'uso. Gli altri due cortili non sono disegnati.
+
+[scheda.horreaagrippiana.data1.quando] fine del I secolo a.C.
+
+[scheda.horreaagrippiana.data1] Costruiti, si pensa da Agrippa.
+
+[scheda.horreaagrippiana.data2.quando] fine del I secolo
+
+[scheda.horreaagrippiana.data2] Domiziano rifà in mattone il muro di fondo.
+
+[scheda.horreaagrippiana.data3.quando] IV secolo
+
+[scheda.horreaagrippiana.data3] La Notitia li elenca ancora nella regione VIII, insieme agli horrea Germaniciana.
+
+[scheda.horreaagrippiana.data4-450] Anno scelto per la fine dell'uso nel modello.
+
+[scheda.horreaagrippiana.data5-1904] Cominciano gli scavi.
+
+[scheda.horreaagrippiana.certezza-B] Posto e misure dal contorno dei resti scavati; forma del cortile da Platner e Ashby; altezze, portico, portale e anno della fine sono schema; mancano due dei tre cortili.
+
+
+### Torri di Leone IV sul Tevere
+
+[scheda.torrileone.nome] Torri di Leone IV sul Tevere
+
+[scheda.torrileone.cosa] Due torri che papa Leone IV fece costruire sulle due rive del Tevere presso porta Portuense, a guardia del fiume, dopo il sacco dei Saraceni dell'846. Secondo Richmond (1930) sono le due torri «oltre» la cinta della città leonina che, con le sue 44, fanno le 46 «torri merlate» dei cataloghi medievali delle mura: tutte con il parapetto sporgente. La vita di Leone IV nel Liber Pontificalis dice che il papa costruì due torri vicino a porta Portuense, proprio sulla riva del Tevere, perché prima da lì entravano facilmente navi e uomini; una nota dell'editore Vignoli parla di una catena fra le due torri. Nel modello le torri stanno dove la cinta di Aureliano arriva al fiume, una per riva; il posto preciso, la misura, il materiale e l'anno 849 sono una nostra scelta. Anche la catena è disegnata come una scelta nostra: abbassata, con la parte di mezzo sott'acqua, e si vede solo vicino alle rive.
+
+[scheda.torrileone.data1-846] I Saraceni risalgono il Tevere e saccheggiano San Pietro e San Paolo.
+
+[scheda.torrileone.data2-849] Anno scelto nel modello per le due torri, negli anni dei lavori di Leone IV alle mura.
+
+[scheda.torrileone.certezza-C] Che le torri fossero due, sulla riva presso porta Portuense, viene dal Liber Pontificalis (edizione Vignoli) e da Richmond; la catena viene da una nota di Vignoli; posto preciso, forma, misure, anno e la catena abbassata sono schema.
+
+
+### Aula del palazzo Sessoriano
+
+[scheda.sessorioaula.nome] Aula del palazzo Sessoriano
+
+[scheda.sessorioaula.cosa] La grande aula del palazzo imperiale del Sessorio, prima che Costantino ne facesse la chiesa di Santa Croce. Era lunga 34 metri, larga 22 e alta 20, con cinque archi aperti su ogni lato verso il giardino e le finestre sopra (Platner e Ashby; Lanciani). Quando sia stata costruita non si sa: il palazzo è più antico delle mura di Aureliano, e Lanciani lo dice residenza imperiale del III secolo. Nel modello c'è dal 235: è una scelta.
+
+[scheda.sessorioaula.data1.quando] III secolo
+
+[scheda.sessorioaula.data1] Il palazzo è residenza imperiale (Lanciani). Le mura di Aureliano, dal 271, lo tagliano: la parte fuori viene distrutta, quella dentro resta (Platner e Ashby).
+
+[scheda.sessorioaula.data2.quando] inizio del IV secolo
+
+[scheda.sessorioaula.data2] Vi abita Elena, la madre di Costantino.
+
+[scheda.sessorioaula.data3-330] L'aula diventa la chiesa di Santa Croce in Gerusalemme: si veda la sua scheda.
+
+[scheda.sessorioaula.certezza-B] L'aula si conserva dentro Santa Croce e le misure vengono da Platner e Ashby; l'anno in cui fu costruita non è noto.
+
+
+### Aula absidata del palazzo Sessoriano
+
+[scheda.sessorioaula2.nome] Aula absidata del palazzo Sessoriano
+
+[scheda.sessorioaula2.cosa] Una seconda aula del palazzo Sessoriano, a nord di Santa Croce, detta nel Medioevo «tempio di Venere e Cupido». Ne resta l'abside con i contrafforti esterni; Platner e Ashby la danno «probabilmente» al tempo di Massenzio, Lanciani ricorda le colonne di granito rosso, il portico e il vestibolo. Nel modello l'abside sta sul resto che si vede oggi; sono uno schema la lunghezza della navata (30 metri), l'altezza, le finestre e il portico di quattro colonne sulla fronte.
+
+[scheda.sessorioaula2.data1.quando] 306-312
+
+[scheda.sessorioaula2.data1] Costruita probabilmente sotto Massenzio (Platner e Ashby). Nel modello il cantiere dura dal 306 al 312.
+
+[scheda.sessorioaula2.data2.quando] inizio del VI secolo
+
+[scheda.sessorioaula2.data2] Il palazzo si chiama ancora «palatium Sessorium» (Excerpta Valesiana 69).
+
+[scheda.sessorioaula2.data3-550] Nel modello da qui l'aula è abbandonata ma resta in piedi: l'anno è una scelta. Le fonti lette dicono solo che era quasi intatta nel Cinquecento.
+
+[scheda.sessorioaula2.data4-1744] Benedetto XIV la fa abbattere per i mattoni: resta l'abside.
+
+[scheda.sessorioaula2.certezza-C] Resta solo l'abside, che nel modello sta sul resto. La navata, l'altezza, le finestre, il portico e gli anni sono uno schema.
+
+
+### Parco del palazzo Sessoriano
+
+[scheda.hortisessoriani.nome] Parco del palazzo Sessoriano
+
+[scheda.hortisessoriani.cosa] Il parco del palazzo imperiale del Sessorio. Secondo Lanciani gli horti Variani, il parco della famiglia di Elagabalo, occupavano l'angolo sud-est della città fra l'acquedotto Claudio, a nord, e l'anfiteatro Castrense, e comprendevano il circo, il palazzo e le terme; si chiamavano ufficialmente horti Spei Veteris. Dopo il 271 le mura li tagliano in due: la parte dentro resta giardino e residenza imperiale. Nel modello qui non ci sono case. I viali sono uno schema: uniscono il palazzo all'anfiteatro, al circo, all'aula absidata e al giardino degli Horti Spei Veteris, e un viale d'ingresso viene dalla via Labicana, dentro porta Maggiore, passando sotto un arco dell'acquedotto. Nessuna fonte letta descrive viali, ingressi o alberi: nel modello un doppio filare di cipressi accompagna l'ingresso, i pini stanno lungo i viali e in tre boschetti nei prati. Dopo l'abbandono i viali si coprono d'erba e verso il 640 spariscono; restano sentieri di terra verso Santa Croce, l'aula e i resti del circo. Anni e sentieri sono scelte. Le terme di Elena, fra la via di Santa Croce e via Eleniana, non sono disegnate: abbiamo visto la pianta di Palladio, ma non ne conosciamo l'orientamento né la misura.
+
+[scheda.hortisessoriani.data1.quando] inizio del III secolo
+
+[scheda.hortisessoriani.data1] Sesto Vario Marcello, padre di Elagabalo, ne fa un parco; Elagabalo lo ingrandisce e vi corre col carro (Lanciani, dalla Storia Augusta).
+
+[scheda.hortisessoriani.data2.quando] 271-275
+
+[scheda.hortisessoriani.data2] Le mura di Aureliano tagliano il parco e il circo.
+
+[scheda.hortisessoriani.data3-537] Nel modello da qui il parco è abbandonato, come gli altri horti: è un'ipotesi. Gli alberi crescono senza cura, e nei prati nascono fichi e olmi.
+
+[scheda.hortisessoriani.data4-640] Nel modello i viali sono spariti sotto l'erba: restano i sentieri (anno scelto).
+
+[scheda.hortisessoriani.certezza-C] Che il palazzo, il circo e l'anfiteatro stessero in un solo parco lo dice Lanciani; confini, viali, ingresso e alberi sono uno schema.
+
+
+### Horti di Domizia
+
+[scheda.hortidomitiae.nome] Horti di Domizia
+
+[scheda.hortidomitiae.cosa] I giardini di Domizia, moglie di Domiziano, sulla riva destra del Tevere. Secondo Platner e Ashby comprendevano il mausoleo di Adriano e arrivavano forse fino a metà dell'attuale Palazzo di Giustizia; si chiamavano ancora horti di Domizia al tempo di Aureliano. Nessuna fonte letta descrive il giardino. Nel modello sono uno schema il prato, il viale che parte dalla testata di ponte Elio, corre lungo la riva e sale verso nord-est fra due filari di cipressi, il viale di traverso che porta al recinto basso del mausoleo (il varco nel recinto è anch'esso uno schema) e due gruppi di pini e lecci.
+
+[scheda.hortidomitiae.data1.quando] fine del I secolo
+
+[scheda.hortidomitiae.data1] Giardini di Domizia Longina (Platner e Ashby).
+
+[scheda.hortidomitiae.data2.quando] II secolo
+
+[scheda.hortidomitiae.data2] Adriano vi costruisce il suo mausoleo.
+
+[scheda.hortidomitiae.data3-275] Ultima notizia: si chiamano ancora così sotto Aureliano. Nel modello da quest'anno sono abbandonati: è un'ipotesi. Gli alberi piantati crescono senza cura e fra il 280 e il 360 nascono da soli fichi e olmi.
+
+[scheda.hortidomitiae.data4-380] Nel modello i viali sono spariti sotto l'erba (anno scelto).
+
+[scheda.hortidomitiae.certezza-C] Posto e nome da Platner e Ashby; confini incerti («probably»); viali e alberi sono uno schema, e l'anno della fine è una scelta.
+
+
+### Circo Variano, la parte dentro le mura
+
+[scheda.varianodentro.nome] Circo Variano, la parte dentro le mura
+
+[scheda.varianodentro.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
+
+[scheda.varianodentro.data1.quando] III secolo
+
+[scheda.varianodentro.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
+
+[scheda.varianodentro.data2.quando] 271-275
+
+[scheda.varianodentro.data2] Le mura Aureliane chiudono le arcate dell'anfiteatro e tagliano il circo. La parte fuori dalle mura è lasciata; dentro i carceres diventano locali di servizio.
+
+[scheda.varianodentro.data3.quando] 550
+
+[scheda.varianodentro.data3] Nel modello anche la parte dentro le mura è lasciata (anno scelto).
+
+[scheda.varianodentro.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
+
+[scheda.varianodentro.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+
+
+### Circo Variano, la parte fuori dalle mura
+
+[scheda.varianofuori.nome] Circo Variano, la parte fuori dalle mura
+
+[scheda.varianofuori.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
+
+[scheda.varianofuori.data1.quando] III secolo
+
+[scheda.varianofuori.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
+
+[scheda.varianofuori.data2.quando] 271-275
+
+[scheda.varianofuori.data2] Le mura Aureliane chiudono le arcate dell'anfiteatro e tagliano il circo. La parte fuori dalle mura è lasciata; dentro i carceres diventano locali di servizio.
+
+[scheda.varianofuori.data3.quando] 550
+
+[scheda.varianofuori.data3] Nel modello anche la parte dentro le mura è lasciata (anno scelto).
+
+[scheda.varianofuori.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
+
+[scheda.varianofuori.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+
+
+### Corridoio e cisterna del palazzo Sessoriano
+
+[scheda.sessoriopalazzo.nome] Corridoio e cisterna del palazzo Sessoriano
+
+[scheda.sessoriopalazzo.cosa] Le sale del palazzo del Sessorio attorno alla grande aula, la residenza di Elena, madre di Costantino. Nella pianta di Lanciani (Forma Urbis, tavola 32) l'aula ha a ovest, fra gli stessi due muri lunghi, un vestibolo con una fila di colonne e una sala più grande; a nord-est una stanza lunga. Dall'angolo sud-est parte un corridoio coperto che va fino al circo Variano: il pannello della Soprintendenza lo chiama «un lungo corridoio carrabile», cioè largo abbastanza per i carri. Le mura di Aureliano lo tagliarono. Più a nord, accanto all'attuale via Eleniana, c'è la grande cisterna del palazzo, che si vede ancora: dodici camere a volta in due file. Le terme di Elena erano qui vicino, ma nessuna fonte letta dice dove con precisione; furono rase nel Cinquecento e nel modello non ci sono. Nel modello posti e misure vengono dalla pianta di Lanciani riportata sulla scena, con uno scarto di 10-20 metri; altezze, tetti, finestre, la porta a nord col portichetto, larghezza e tetto del corridoio e l'altezza della cisterna sono una stima. Intorno al 500 il palazzo si chiamava ancora «Sessorium». Nel modello resta in uso fino al 550, poi è lasciato: l'anno è una scelta.
+
+[scheda.sessoriopalazzo.data1.quando] III secolo
+
+[scheda.sessoriopalazzo.data1] Il palazzo è residenza imperiale (Lanciani).
+
+[scheda.sessoriopalazzo.data2.quando] 271-275
+
+[scheda.sessoriopalazzo.data2] Le mura di Aureliano tagliano il corridoio verso il circo.
+
+[scheda.sessoriopalazzo.data3.quando] inizio del IV secolo
+
+[scheda.sessoriopalazzo.data3] Vi abita Elena, la madre di Costantino.
+
+[scheda.sessoriopalazzo.data4.quando] verso il 500
+
+[scheda.sessoriopalazzo.data4] Il palazzo si chiama ancora «Sessorium» (Excerpta Valesiana, 69, come la cita Platner e Ashby).
+
+[scheda.sessoriopalazzo.data5-550] Nel modello il palazzo è lasciato (anno scelto).
+
+[scheda.sessoriopalazzo.certezza-C] La cisterna si conserva. Delle sale e del corridoio restano solo tratti; la pianta viene da Lanciani e nel modello è riportata con uno scarto di 10-20 metri. Altezze, tetti e porte sono una stima.
+
+
+### Casa di Livia
+
+[scheda.casalivia.nome] Casa di Livia
+
+[scheda.casalivia.cosa] Una casa d'età repubblicana sul Palatino, fra il palazzo di Tiberio, il tempio di Apollo e la Domus Flavia, più in basso del piano dei palazzi. La chiamano casa di Livia, la moglie di Augusto; Platner e Ashby ne parlano con la casa di Augusto, e dicono che restò com'era fino alla fine dell'età antica e che vi si entrava dal criptoportico del palazzo di Tiberio. Pietro Rosa la sterrò nel 1869: dal vestibolo si passa nell'atrio con la vasca, poi nel tablino, che si apre sull'atrio con tre archi di mattone fra le due ali, e dietro c'è il peristilio con le stanze attorno; sul lato sud-est una fila di stanze e una via. Nel modello pianta e posto vengono dai resti e dalla pianta di Rosa; altezze, tetti e quota del pavimento sono uno schema. Le pitture delle pareti non sono disegnate. Quando fu lasciata nessuna fonte letta lo dice: nel modello dal 480, una scelta.
+
+[scheda.casalivia.data1.quando] età repubblicana
+
+[scheda.casalivia.data1] Costruita (Deglane, 1888: «une habitation datant de la République»).
+
+[scheda.casalivia.data2.quando] fine dell'età antica
+
+[scheda.casalivia.data2] Platner e Ashby: conservata senza cambiamenti.
+
+[scheda.casalivia.data3-480] Nel modello è lasciata (anno scelto: nessuna fonte letta lo dice).
+
+[scheda.casalivia.data4-1869] Pietro Rosa la sterra e la fotografa.
+
+[scheda.casalivia.certezza-B] Il posto, la forma della pianta (vestibolo, atrio, tablino fra le due ali, peristilio, la via a est) e le tre aperture ad arco vengono dai resti e dalla pianta degli scavi del 1869. Altezze, tetti, quota del pavimento e l'anno dell'abbandono (480) sono una scelta.
+
+
+### Terrazza e tempio della Vigna Barberini
+
+[scheda.vignabarberini.nome] Terrazza e tempio della Vigna Barberini
+
+[scheda.vignabarberini.cosa] Una grande terrazza nell'angolo nord-est del Palatino, sopra la valle del Colosseo, di 150 per 110 metri, retta da muri di sostegno. Platner e Ashby la credevano un giardino di Domiziano. Gli scavi francesi degli anni Ottanta e Novanta (Françoise Villedieu) vi hanno trovato un complesso finito fra il 190 e il 240: portici sui lati nord e sud e poi anche a ovest, un ingresso monumentale con una scala nel rientro della facciata verso il clivo Palatino, al centro un tempio su un grande basamento, davanti aree lastricate, un viale verso la Domus Augustana e un giardino di tre aiuole. Sul lato est restano le fondazioni di un colonnato che non fu mai alzato: così scrive Villedieu, e così il modello; nell'assonometria di Veltri (in Gardens of the Roman Empire, fig. 1) i portici girano invece su tutti e quattro i lati. Il tempio potrebbe essere quello che Elagabalo dedicò al suo dio nel 221, che Severo Alessandro avrebbe dato a Giove Ultore: è un'ipotesi degli studiosi. Una moneta di Severo Alessandro mostra un tempio fra portici con una porta a tre fornici. Alla fine del IV secolo il complesso fu spogliato e diventò una cava; poi fu un cimitero, con molte tombe coperte di tegole. Lo stilobate e i muri restarono in piedi fino al Rinascimento. Nel modello pianta e posto vengono dalla pianta degli scavi riportata sui resti; sono una scelta le altezze, le colonne (otto per dieci), la porta, le finestre dei muri di sostegno, le tinte del giardino e l'anno della spoliazione (390). Sul lato nord i muri di sostegno sono più alti del vero, perché il modello ha il rilievo accentuato.
+
+[scheda.vignabarberini.data1.quando] 190-240
+
+[scheda.vignabarberini.data1] Si costruisce il complesso trovato dagli scavi (Villedieu).
+
+[scheda.vignabarberini.data2-221] Elagabalo dedica sul Palatino il tempio del suo dio (Storia Augusta; Platner e Ashby).
+
+[scheda.vignabarberini.data3-222] Secondo Chausson, Severo Alessandro lo dedica a Giove Ultore (ipotesi).
+
+[scheda.vignabarberini.data4-390] Nel modello comincia la spoliazione (la fonte dice: alla fine del IV secolo).
+
+[scheda.vignabarberini.data5-526] Nel modello le tombe, in file (la fonte: subito dopo la spoliazione; oggetti goti della prima metà del VI secolo).
+
+[scheda.vignabarberini.certezza-B] Il posto e la pianta (terrazza di 150 per 110 metri, portici a nord, a sud e a ovest, l'ingresso nel rientro della facciata ovest con la scala, il tempio su un grande basamento, il viale verso la Domus Augustana, le tre aiuole) vengono dalla pianta di chi l'ha scavata (Villedieu, 1995), riportata sui resti di OpenStreetMap con uno scarto di circa 3 metri. Altezze, numero delle colonne, la porta a tre fornici, le aperture delle sostruzioni e l'anno della spoliazione (390) sono una scelta. Che il tempio sia quello di Elagabalo, poi di Giove Ultore, è un'ipotesi degli studiosi.
+
+
 ### Mura Aureliane
 
 [scheda.mura.nome] Mura Aureliane
 
-[scheda.mura.cosa] Diciannove chilometri di cinta: Roma non aveva mura in uso da secoli.
+[scheda.mura.cosa] Diciannove chilometri di cinta: Roma non aveva mura in uso da secoli. Erano di calcestruzzo rivestito di mattoni, in gran parte mattoni vecchi di recupero (Platner e Ashby). Il tracciato del modello segue i tratti ancora in piedi, misurati su OpenStreetMap: lì sta in media a uno o due metri dal muro vero. Lungo il Tevere e a Trastevere il muro non c'è più, e il tracciato è ricostruito sulle piante antiche e sulle strade di oggi. Richmond (1930) dà alla cinta dodici miglia inglesi, circa diciannove chilometri e trecento metri; nel modello, senza i due passaggi sul fiume, sono circa diciannove chilometri e ottocento metri. Le misure vengono da Richmond: il muro di Aureliano è spesso dodici piedi, circa 3,7 metri, e alto circa sei metri; rialzato, arriva a circa quindici metri e mezzo, con una galleria coperta che ha arcate verso la città e feritoie verso fuori. Le torri sporgono di circa 3,4 metri e salgono fino al cammino di ronda. Richmond conta 381 torri. Nel modello ogni tratto di terra fra due porte ha il numero di torri che gli dà l'elenco di Einsiedeln (letto nell'appendice di Richmond; per il tratto fra porta Asinaria e porta Metronia, che nel testo letto manca, il numero viene dal totale), messe a passo regolare: 353 in tutto, perché il muro lungo il Tevere resta senza torri, come in Procopio, mentre l'elenco ne conta una trentina anche lì. In tre tratti, fra porta Chiusa e la Tiburtina, fra la Tiburtina e Santa Croce e a est di porta Ostiense, il rialzo è un muro pieno senza galleria (Richmond): dove comincino e finiscano è una nostra scelta. Nel modello il mattone ha la tinta che si misura oggi sulle fotografie dei tratti antichi, un fulvo aranciato, e cambia un poco da un tratto all'altro; che nel III secolo fosse della stessa tinta, solo più pulito, è una nostra scelta.
 
 [scheda.mura.data1-271] L'imperatore Aureliano avvia la costruzione delle mura. Secondo lo storico Zosimo, i lavori si concludono sotto Probo. La fonte non precisa l'anno. Il modello colloca la fine del cantiere nel 280 e propone un possibile ordine di costruzione dei vari tratti.
 
-[scheda.mura.data2-403] Le iscrizioni sulle porte documentano i restauri di mura, porte e torri sotto Onorio, tra il 401 e il 403. Alcuni studiosi ritengono che allora l'altezza delle mura sia raddoppiata. Altri attribuiscono l'intervento a Massenzio, circa un secolo prima. Il modello segue la prima interpretazione.
+[scheda.mura.data2-307] Massenzio comincia a rinforzare le mura. Le due opere moderne che abbiamo letto, di Richmond (1930) e di Todd (1978), gli danno il raddoppio dell'altezza: sopra il muro di Aureliano si costruisce una galleria coperta, con feritoie verso fuori e arcate verso la città, e sopra un nuovo cammino di ronda. Le loro ragioni: questo lavoro è più antico dei restauri di Onorio, che sono di un altro tipo; nel rialzo vicino a porta Ostiense ci sono tegole bollate dei primi anni del IV secolo; una cronaca del 354 dice che Massenzio scavò un fossato senza finirlo. Richmond ammette che per il rialzo non c'è una prova diretta. Studi più recenti, di Colini (1944) e di Dey (2011), lo danno invece a Onorio: le loro ragioni non le abbiamo lette. Il modello segue le opere lette.
 
-[scheda.mura.data3.quando] inizio del VI secolo
+[scheda.mura.data3-312] Alla morte di Massenzio il lavoro è rimasto a metà: molte torri non sono alzate e restano alte quanto il muro nuovo, e solo due porte sono rifatte in grande, l'Appia e l'Asinaria (Richmond). Il muro lungo il Tevere non fu mai alzato: Procopio lo descrive basso e senza torri (Richmond, Todd). Nel modello il muro sale a tratti dal 307 alla fine del 312, una torre su tre resta com'era, e il muro sul fiume resta basso e senza torri: tratti, anni e torri sono una nostra scelta.
 
-[scheda.mura.data3] Teodorico fa riparare le mura: lo dicono i bolli dei mattoni e Cassiodoro (Platner e Ashby).
+[scheda.mura.data4-402] Le iscrizioni sulle porte Tiburtina, Prenestina e Portuense dicono che Arcadio e Onorio rifanno mura, porte e torri, fra il 401 e il 403. Per Richmond e Todd sono riparazioni, non un'opera nuova: le porte a due fornici Appia, Flaminia e Ostiense diventano a un fornice, con un portale di pietra di recupero largo circa 4 metri; molte torri delle porte sono chiuse dentro torri quadrate di pietra, rivestite di marmo bianco all'Appia e alla Flaminia. Anche questo lavoro resta in parte a metà (Todd).
 
-[scheda.mura.data4-536] Belisario trova le mura «cadute in rovina in molti punti» e le ripara. A ogni merlo aggiunge un'ala sul lato sinistro, per riparare chi combatte; scava anche un fossato (Procopio). Nel modello i merli hanno l'ala da qui; il fossato non c'è.
+[scheda.mura.data5.quando] inizio del VI secolo
 
-[scheda.mura.data5-537] Fra porta Flaminia e porta Pinciana un tratto è spaccato da tempo, a metà altezza: una parte piega in fuori, l'altra in dentro. I Romani dicono che lo protegge san Pietro, e nessuno osa rifarlo (Procopio). Nel modello è all'angolo del Pincio: il punto è una scelta. Quando si fosse spaccato non è detto.
+[scheda.mura.data5] Teodorico fa riparare le mura: lo dicono Cassiodoro e i bolli dei mattoni col suo nome (Platner e Ashby). Secondo Richmond i bolli stanno nella sesta cortina a est di porta Asinaria e a porta Flaminia, a gruppi: piccoli rifacimenti dove servivano. Nel modello quei tratti sono rifatti nel 493, l'anno della tappa.
 
-[scheda.mura.data6-546] Totila abbatte le mura «in molti punti», circa un terzo secondo Procopio; per Platner e Ashby è un'esagerazione. Distrugge anche tutti i battenti delle porte. Quali tratti, la fonte non lo dice: nel modello un terzo della cinta, a tratti di 300 metri.
+[scheda.mura.data6-442] Un terremoto danneggia molti edifici di Roma. Secondo Richmond e Todd le mura si crepano fra porta Appia e porta Metronia; porta Appia è riparata con fasce di travertino e alzata di un piano, e a est delle porte Latina e Appia si costruiscono contrafforti. Nel modello porta Appia sale di un piano, e quattro torri (a est di porta Appia, a est di porta Latina, ai due lati di porta Metronia) diventano più larghe, più sporgenti e più chiare, con le fasce di travertino; quali torri siano è una nostra scelta, perché la fonte le indica con un numero che il modello non ha.
 
-[scheda.mura.data7-547] Belisario richiude le brecce in venticinque giorni. Non ha calce: ammucchia le pietre trovate lì vicino, una sull'altra, senza ordine, e cura solo che la faccia del muro sia diritta; fuori pianta molti pali (Procopio). Nel modello i rattoppi sono di pietre di colori diversi, senza merli, con i pali davanti fino al 553: quando i pali siano stati tolti non è scritto.
+[scheda.mura.data7-536] Belisario trova le mura «cadute in rovina in molti punti» e le ripara. A ogni merlo aggiunge un'ala sul lato sinistro, per riparare chi combatte; scava anche un fossato (Procopio). Nel modello i merli hanno l'ala da qui; il fossato non c'è.
 
-[scheda.mura.data8-708] Papa Sisinnio fa cuocere la calce per rifare le mura, ma muore dopo venti giorni (Liber Pontificalis).
+[scheda.mura.data8-537] Fra porta Flaminia e porta Pinciana un tratto è spaccato da tempo, a metà altezza: una parte piega in fuori, l'altra in dentro. I Romani dicono che lo protegge san Pietro, e nessuno osa rifarlo (Procopio). Nel modello è all'angolo del Pincio: il punto è una scelta. Quando si fosse spaccato non è detto.
 
-[scheda.mura.data9-715] Papa Gregorio II comincia dal portico di San Lorenzo, vicino a porta Tiburtina; ne rifà una parte e poi deve fermarsi (Liber Pontificalis). Nel modello sono 600 metri attorno alla porta: la lunghezza è una scelta.
+[scheda.mura.data9-546] Totila abbatte le mura «in molti punti», circa un terzo secondo Procopio, e distrugge tutti i battenti delle porte. Per Platner e Ashby è un'esagerazione. Richmond e Todd guardano i muri: dopo Totila nessun tratto lungo fu rifatto da capo, quindi il danno toccò soprattutto la faccia esterna e non andò lontano. Nel modello un terzo dei tratti, come dice Procopio, a tratti di 300 metri, ma i muri restano in piedi: senza merli, con la faccia squarciata. Quali tratti, la fonte non lo dice.
 
-[scheda.mura.data10-731] Sotto Gregorio III si rifà «la maggior parte» delle mura; il papa paga gli operai e la calce (Liber Pontificalis). Nel modello entro il 741.
+[scheda.mura.data10-547] Belisario richiude le brecce in venticinque giorni. Non ha calce: ammucchia le pietre trovate lì vicino, una sull'altra, senza ordine, e cura solo che la faccia del muro sia diritta; fuori pianta molti pali (Procopio). Secondo Todd i suoi rattoppi si vedono ancora: blocchi di pietra e di marmo di recupero cacciati negli squarci e, alle torri, appoggiati contro la faccia come contrafforti. Nel modello sono toppe di pietre sulla faccia esterna, con i pali davanti fino al 553; i contrafforti alle torri non ci sono. Quando i pali siano stati tolti non è scritto.
 
-[scheda.mura.data11-772] Adriano I trova le mura in rovina e «in più punti torri rovesciate fino a terra». Rifà mura e torri tutt'intorno e spende cento libbre d'oro (Liber Pontificalis). Nel modello i lavori stanno fra il 776 e il 790: gli anni sono una scelta. Ciò che i papi rifanno ha il colore del mattone di recupero.
+[scheda.mura.data11-708] Papa Sisinnio fa cuocere la calce per rifare le mura, ma muore dopo venti giorni (Liber Pontificalis). Richmond lo conta fra i restauri, ma la vita parla solo della calce: nel modello nessun tratto è rifatto.
 
-[scheda.mura.data12-791] A dicembre la piena del Tevere strappa porta Flaminia dalle fondamenta (Liber Pontificalis).
+[scheda.mura.data12-715] Papa Gregorio II comincia dal portico di San Lorenzo, vicino a porta Tiburtina; ne rifà una parte e poi deve fermarsi (Liber Pontificalis). Nel modello sono 600 metri attorno alla porta: la lunghezza è una scelta.
 
-[scheda.mura.data13-848] Leone IV fa rifare le mura, rovinate dagli anni, e anche le porte (Liber Pontificalis). Nel modello porta Flaminia torna in piedi: la fonte non la nomina.
+[scheda.mura.data13-731] Sotto Gregorio III si rifà «la maggior parte» delle mura; il papa paga gli operai e la calce (Liber Pontificalis). Nel modello entro il 741.
 
-[scheda.mura.data14.quando] fra un restauro e l'altro
+[scheda.mura.data14-772] Adriano I trova le mura in rovina e «in più punti torri rovesciate fino a terra». Rifà mura e torri tutt'intorno e spende cento libbre d'oro (Liber Pontificalis). Nel modello i lavori stanno fra il 776 e il 790: gli anni sono una scelta. Ciò che i papi rifanno ha il colore del mattone di recupero.
 
-[scheda.mura.data14] Che cosa cadesse fra un restauro e l'altro le fonti non lo dicono. Nel modello cadono merli, qualche torre e pochi tratti di muro fino alle fondamenta, scelti a caso; nessun tratto lungo crolla.
+[scheda.mura.data15-791] A dicembre la piena del Tevere entra da porta Flaminia. Secondo il Liber Pontificalis la strappa dalle fondamenta e la trascina fino all'arco detto Tres Falciclas, vicino a San Lorenzo in Lucina, a circa un chilometro. Un muro non si porta via così: noi leggiamo che la piena strappò i battenti. Le torri della porta, rivestite di marmo, erano ancora in piedi nel 1877 (Richmond). Nel modello la porta resta in piedi; i battenti non sono disegnati.
+
+[scheda.mura.data16-849] Leone IV trova le mura rovinate dagli anni e le rifà. Mette alle porte battenti nuovi di legno molto forte e ricostruisce da terra quindici torri crollate. Due torri nuove sorgono sul Tevere vicino a porta Portuense, perché prima da lì entravano navi e uomini (Liber Pontificalis). Nel modello le torri cadute fra l'800 e l'846 sono rifatte nel 849; le due torri sul fiume non sono disegnate.
+
+[scheda.mura.data17.quando] fra un restauro e l'altro
+
+[scheda.mura.data17] Che cosa cadesse fra un restauro e l'altro le fonti non lo dicono. Nel modello cadono merli, qualche torre e pochi tratti di muro fino alle fondamenta, scelti a caso; nessun tratto lungo crolla.
 
 [scheda.mura.certezza-A] In piedi per la maggior parte dei circa 19 chilometri del circuito; i tratti scomparsi, soprattutto lungo il Tevere, sono ricostruiti.
 
@@ -5757,11 +6442,17 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portaflaminia.data1-271] Aureliano la costruisce con due fornici di blocchi di travertino, divisi da un pilone, e due torri semicircolari di mattone. Le torri sono state ritrovate nel 1877 dentro i bastioni più tardi.
 
-[scheda.portaflaminia.data2-402] Probabilmente sotto Onorio le torri sono chiuse in bastioni quadrati, rivestiti di blocchi di marmo presi dalle tombe della via Flaminia, con dei tondi in rilievo (Platner e Ashby). La data è probabile, non certa.
+[scheda.portaflaminia.data2-312] Fra il 307 e il 312 la porta sale con le mura rialzate sotto Massenzio (Richmond, Todd).
 
-[scheda.portaflaminia.data3-791] A dicembre la piena del Tevere la strappa dalle fondamenta (Liber Pontificalis). Nel modello restano macerie basse e un varco nelle mura: è uno schema.
+[scheda.portaflaminia.data3-402] Probabilmente sotto Onorio le torri sono chiuse in bastioni quadrati, rivestiti di blocchi di marmo presi dalle tombe della via Flaminia, con dei tondi in rilievo (Platner e Ashby). Secondo Todd Onorio riduce i due fornici a uno solo, con un portale di pietra largo circa 4 metri. La data è probabile, non certa.
 
-[scheda.portaflaminia.data4-848] Leone IV fa rifare le mura e anche le porte. Nel modello porta Flaminia torna in piedi con la stessa pianta: la fonte non la nomina e non dice come fu rifatta.
+[scheda.portaflaminia.data4.quando] inizio del VI secolo
+
+[scheda.portaflaminia.data4] Secondo Richmond qui ci sono mattoni col nome di Teodorico: piccoli rifacimenti. Nel modello nel 493.
+
+[scheda.portaflaminia.data5-791] A dicembre la piena del Tevere entra da questa porta. Secondo il Liber Pontificalis la strappa dalle fondamenta e la porta fino all'arco detto Tres Falciclas, a circa un chilometro: si può portar via così un battente, non un muro. Noi leggiamo che la piena strappò i battenti; i bastioni rivestiti di marmo erano ancora in piedi nel 1877 (Richmond). Nel modello la porta resta in piedi. Prima, in questa pagina, la porta era abbattuta fino all'848.
+
+[scheda.portaflaminia.data6-849] Leone IV mette alle porte della città battenti nuovi di legno molto forte (Liber Pontificalis).
 
 [scheda.portaflaminia.certezza-B] Il posto è certo; la porta di oggi è del Quattrocento: torri e bastioni sono ricostruiti dalle voci di Platner e Ashby, le misure sono uno schema.
 
@@ -5772,11 +6463,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portaappia.data1-271] Aureliano la costruisce come la Flaminia: due fornici di blocchi di travertino, divisi da un pilone, e due torri semicircolari di mattone (Platner e Ashby).
 
-[scheda.portaappia.data2-402] Onorio la rifà: un fornice solo fra due torri quadrate rivestite di blocchi di marmo con tondi in rilievo; sopra il fornice due file di sette archetti; le torri salgono quasi tonde per due piani, con cinque finestre per piano, fino a circa 28 metri, con i merli. Prima di questi bastioni ci fu una fase con torri quasi semicircolari, di data ignota: nel modello non c'è. La fonte non separa le parti di Onorio da quelle più tarde: nel modello è tutto del 402.
+[scheda.portaappia.data2-309] Sotto Massenzio, secondo Richmond e Todd, la porta è rifatta in grande: ancora due fornici, ma fra due torri a fronte tonda di quattro piani, alte 24 metri; dietro un cortile, con l'arco di Druso come ingresso. Nel modello il cortile non c'è; l'anno dentro il 307-312 è una scelta.
 
-[scheda.portaappia.data3.quando] più tardi
+[scheda.portaappia.data3-402] Onorio la riduce a un fornice solo, con un portale di pietra di recupero, e chiude il piede delle torri dentro bastioni quadrati rivestiti di blocchi di marmo con tondi in rilievo (Platner e Ashby, Todd). Sopra il fornice due file di sette archetti; sopra i bastioni salgono ancora le torri tonde di Massenzio. Il lavoro resta a metà (Todd).
 
-[scheda.portaappia.data3] In un restauro più tardi l'arco di Druso diventa l'ingresso di un cortile davanti alla porta. Quando, la fonte non lo dice: nel modello il cortile non c'è.
+[scheda.portaappia.data4-442] Dopo il terremoto la porta, crepata, è riparata con fasce di travertino e alzata di un piano (Richmond, Todd): sono i circa 28 metri di oggi. Nel modello le torri salgono di un piano.
 
 [scheda.portaappia.certezza-A] In piedi, porta San Sebastiano; la forma di Aureliano è ricostruita dalle tracce.
 
@@ -5787,7 +6478,9 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portaostiense.data1-271] Secondo Platner e Ashby probabilmente aveva due fornici, come l'Appia e la Flaminia, e due torri semicircolari di mattone.
 
-[scheda.portaostiense.data2-402] Più tardi i due fornici esterni sono sostituiti da un fornice solo di travertino, con una cortina molto larga, e le torri sono rinforzate; dentro, due fornici di travertino affiancati formano un cortile. La fonte dice «in un anno ignoto»: nel modello il cambio è del 402, con i lavori di Onorio, ed è una scelta.
+[scheda.portaostiense.data2-309] Sotto Massenzio, secondo Todd, le fronti delle torri e i piani alti sono rifatti, e dietro la porta nasce un cortile con due passaggi. Nel modello dal 309: l'anno è una scelta.
+
+[scheda.portaostiense.data3-402] Onorio sostituisce i due fornici esterni con un fornice solo di travertino, con una cortina molto larga; riveste le torri tonde e le alza di un piano (Todd). Platner e Ashby dicono il cambio «in un anno ignoto»: nel modello è del 402, con i lavori di Onorio.
 
 [scheda.portaostiense.certezza-A] In piedi, porta San Paolo; l'anno del cambio di forma è una scelta.
 
@@ -5798,7 +6491,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portaportuense.data1-271] Due fornici e due torri semicircolari di mattone, come la forma originale dell'Appia, della Flaminia e dell'Ostiense (Platner e Ashby, da una veduta del 1666).
 
-[scheda.portaportuense.data2-403] Un'iscrizione dice che Arcadio e Onorio rifanno mura, porte e torri. In che cosa consistesse il restauro, qui non si vede: nel modello resta uguale, più alta, con la lastra dell'iscrizione.
+[scheda.portaportuense.data2-312] Fra il 307 e il 312 sale con le mura rialzate sotto Massenzio (Richmond, Todd).
+
+[scheda.portaportuense.data3-403] Un'iscrizione dice che Arcadio e Onorio rifanno mura, porte e torri. Secondo Todd, a differenza delle altre porte principali, resta a due fornici. Nel modello resta uguale, con la lastra dell'iscrizione.
+
+[scheda.portaportuense.data4-849] Leone IV costruisce vicino a questa porta, sulla riva del Tevere, due torri nuove, perché prima da lì entravano navi e uomini; la nota di Vignoli parla di una catena fra le due torri (Liber Pontificalis). Nel modello non ci sono.
 
 [scheda.portaportuense.certezza-B] Demolita nel Seicento; nota da una veduta del 1666.
 
@@ -5813,22 +6510,26 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portatiburtina.data2-271] Aureliano forse si limita ad affiancare l'arco con due torri (Platner e Ashby): nel modello due torri semicircolari.
 
-[scheda.portatiburtina.data3-402] Onorio la restaura: l'iscrizione sta sull'arco esterno di pietra. Fa anche un arco interno di pietra, che chiude un cortile. Le grandi torri quadrate fuori dalla porta sono probabilmente sue. Distanze e misure dei due archi sono uno schema.
+[scheda.portatiburtina.data3-402] Onorio la restaura: l'iscrizione sta sull'arco esterno di pietra, largo circa 4 metri (Todd). Fa anche un arco interno di pietra, che chiude un cortile. Le grandi torri quadrate fuori dalla porta sono probabilmente sue; la torre nord resta incompiuta (Todd). Distanze e misure dei due archi sono uno schema.
 
 [scheda.portatiburtina.certezza-A] In piedi, porta San Lorenzo; misure degli archi e delle torri schematiche.
 
 
 ### portaprenestina
 
-[scheda.portaprenestina.cosa] Oggi porta Maggiore. È il doppio arco di travertino dell'acqua Claudia e dell'Aniene Nuovo, costruito da Claudio sopra la via Prenestina e la via Labicana, e poi preso dentro le mura. È alto 32 metri e largo 24; i due fornici sono alti 14 metri e larghi 6,35. Nel modello è largo 30 metri, per stare sul tratto dell'acquedotto, e la sola strada del modello passa sotto i due fornici.
+[scheda.portaprenestina.cosa] Il doppio arco di travertino dell'acqua Claudia e dell'Aniene Nuovo, costruito da Claudio sopra la via Prenestina e la via Labicana e poi preso dentro le mura: oggi è porta Maggiore. È alto 32 metri e largo 24; i due fornici sono alti 14 metri e larghi 6,35. Nel modello è largo 30 metri, per stare sul tratto dell'acquedotto, e la sola strada del modello passa sotto i due fornici.
 
 [scheda.portaprenestina.data1.quando] età di Claudio
 
 [scheda.portaprenestina.data1] Claudio costruisce l'arco. L'attico è diviso in tre fasce, con le iscrizioni di Claudio, Vespasiano e Tito.
 
-[scheda.portaprenestina.data2-271] Aureliano prende l'arco dentro le mura.
+[scheda.portaprenestina.data2-271] Aureliano prende l'arco dentro le mura e davanti agli archi costruisce una porta di mattone con due aperture, per la Prenestina e la Labicana, e una torre a fronte tonda in mezzo, che usa come nucleo la tomba di Eurisace. Lo dicono Richmond e Todd («quasi di sicuro» di Aureliano). La voce della tomba in Platner e Ashby dà la torre a Onorio: seguiamo Richmond e Todd, che hanno studiato la porta da vicino.
 
-[scheda.portaprenestina.data3-402] Onorio la cambia molto: fuori dagli archi costruisce una cortina con due aperture, che chiude un cortile, con torri quadrate ai capi. La torre semicircolare in mezzo sta sopra la tomba di Eurisace. Per la voce della porta questa torre forse è di Aureliano; per la voce della tomba è di Onorio: le fonti non concordano. Nel modello c'è dal 402. Più tardi l'apertura di destra fu murata: quando non si sa, e nel modello è aperta. Distanze e misure della cortina sono uno schema.
+[scheda.portaprenestina.data3-309] Le due torri quadrate ai capi sono, secondo Todd, «molto probabilmente» del IV secolo: nel modello arrivano col rialzo delle mura sotto Massenzio. L'anno è una scelta.
+
+[scheda.portaprenestina.data4-402] Onorio riveste la porta di pietra e chiude la torre tonda dentro una torre quadrata di pietra (Richmond). La sua iscrizione stava qui.
+
+[scheda.portaprenestina.data5-537] L'apertura della Labicana viene murata «non molto dopo Onorio», e di sicuro prima del 966; Richmond pensa all'assedio dei Goti. Nel modello è murata dal 537: l'anno è una scelta.
 
 [scheda.portaprenestina.certezza-A] L'arco di Claudio è in piedi; le aggiunte di Onorio, tolte nel 1838, sono ricostruite.
 
@@ -5837,9 +6538,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portanomentana.cosa] La porta della via Nomentana, 75 metri a sud-est della porta Pia di oggi. È l'unica porta di Aureliano che non fu mai rivestita.
 
-[scheda.portanomentana.data1-271] Due torri semicircolari di mattone: la sinistra poggia su una tomba quadrata di mattone, la destra sulla tomba di un certo Quinto Haterio. Per analogia con la Salaria, sopra il fornice c'erano forse tre grandi finestre (Platner e Ashby).
+[scheda.portanomentana.data1-271] La torre semicircolare di sinistra, di mattone, attribuita ad Aureliano, poggia su una tomba quadrata di mattone. A destra c'è la tomba di un certo Quinto Haterio. Per analogia con la Salaria, sopra il fornice c'erano forse tre grandi finestre (Platner e Ashby). Se a destra ci fosse già una torre la fonte non lo dice: nel modello non c'è.
 
-[scheda.portanomentana.data2-402] Le mura sono rialzate. Come salisse la porta la fonte non lo dice: nel modello resta di mattone, con la stessa forma, più alta. Appena a sud-est c'era una piccola posterula, che nel modello non è disegnata.
+[scheda.portanomentana.data2-312] La porta sale con le mura rialzate sotto Massenzio (Richmond, Todd). Come salisse la fonte non lo dice: nel modello resta di mattone, con la stessa forma, più alta.
+
+[scheda.portanomentana.data3-402] Sulla tomba di Quinto Haterio sorge una torre di Onorio, secondo Platner e Ashby: è la torre di destra. Onorio non riveste la porta di pietra (Todd). Appena a sud-est c'era una piccola posterula, che nel modello non è disegnata.
 
 [scheda.portanomentana.certezza-B] Ne resta la torre sinistra; le finestre sono un'analogia della fonte.
 
@@ -5850,9 +6553,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portasalaria.data1-271] Due torri semicircolari di mattone; quella ovest è forse l'opera originale di Aureliano. Sotto le torri c'erano delle tombe rivestite di marmo. Il fornice era di pietra. Nel modello sopra il fornice ci sono tre finestre, per analogia con la Nomentana.
 
-[scheda.portasalaria.data2-402] Sopra il fornice c'era un'arcata di mattone, rifatta più tardi. Quando fu fatta la fonte non lo dice: nel modello dal 402, con il rialzo.
+[scheda.portasalaria.data2-312] La porta sale con le mura rialzate sotto Massenzio (Richmond, Todd).
 
-[scheda.portasalaria.data3-410] Secondo Procopio i Goti di Alarico entrano in città da questa porta.
+[scheda.portasalaria.data3-402] Onorio non la riveste di pietra, ma la alza di un piano (Todd): nel modello le torri salgono. Sopra il fornice c'era un'arcata di mattone, rifatta più tardi; quando fu fatta la fonte non lo dice: nel modello dal 402.
+
+[scheda.portasalaria.data4-410] Secondo Procopio i Goti di Alarico entrano in città da questa porta.
 
 [scheda.portasalaria.certezza-B] Gravemente danneggiata nel 1870, i resti tolti dopo; forma dalla voce di Platner e Ashby.
 
@@ -5863,7 +6568,9 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portalatina.data1-271] Come fosse la porta di Aureliano non si sa: nel modello è lo schema comune, un fornice fra due torri semicircolari.
 
-[scheda.portalatina.data2-402] Il grosso della porta è di Onorio: un fornice di blocchi irregolari di travertino; sopra, fuori, cinque finestre e una sesta di mattone, verso sud, e i merli di pietra; due torri semicircolari di mattone che non superano la parte centrale (Platner e Ashby).
+[scheda.portalatina.data2-309] Sotto Massenzio, secondo Todd, dietro la porta nasce un cortile interno; la porta sale con le mura. Nel modello dal 309: l'anno è una scelta, le misure del cortile uno schema.
+
+[scheda.portalatina.data3-402] Il grosso della porta è di Onorio: un fornice di blocchi irregolari di travertino; sopra, fuori, cinque finestre e una sesta di mattone, verso sud, e i merli di pietra; due torri semicircolari di mattone che non superano la parte centrale (Platner e Ashby). Secondo Todd il rivestimento delle torri resta in parte a metà.
 
 [scheda.portalatina.certezza-A] In piedi; la fase di Aureliano è uno schema.
 
@@ -5872,9 +6579,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portaasinaria.cosa] La porta della via Asinaria, sul Celio, accanto al Laterano: la via contava poco, e forse la porta è così massiccia per la vicinanza del palazzo. Procopio la nomina.
 
-[scheda.portaasinaria.data1-271] Come fosse la porta di Aureliano non si sa. Nel modello è uno schema: un fornice con un parapetto merlato, che la fonte ricorda sotto la camera più tarda, e due torri tonde piccole.
+[scheda.portaasinaria.data1-271] Sotto Aureliano è una piccola porta, larga 4,5 metri, fra due torri quadrate del muro distanti 30 metri (Todd); sopra il fornice un parapetto merlato, che Platner e Ashby ricordano sotto la camera più tarda.
 
-[scheda.portaasinaria.data2-402] La porta di oggi non è più tarda di Onorio: due lunghi bastioni a fronte semicircolare, con tre file di finestre, affiancati da torri quadrate per le scale; sopra il fornice una lunga camera con due file di finestre. Nel modello è del 402: la fonte dice «non più tarda», non quando.
+[scheda.portaasinaria.data2-309] Secondo Richmond e Todd è Massenzio a farne una grande porta: alle due torri quadrate aggiunge due lunghi bastioni a fronte tonda di quattro piani, alti 18,5 metri, con tre file di finestre; sopra il fornice una lunga camera con due file di finestre. Platner e Ashby dicevano solo che non è più tarda di Onorio. Nel modello dal 309: l'anno è una scelta.
+
+[scheda.portaasinaria.data3-402] Todd scrive che Onorio la murò per sempre, ma poche pagine dopo che Totila entrò di qui nel 546, come dice Procopio. Le due frasi non stanno insieme: il modello segue Procopio e la tiene aperta.
 
 [scheda.portaasinaria.certezza-A] In piedi; la fase di Aureliano è uno schema.
 
@@ -5885,11 +6594,13 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.portapinciana.data1-271] In origine era una posterula, una piccola porta senza torri sue.
 
-[scheda.portapinciana.data2-402] Onorio ne fa una porta: l'arco è di travertino, la torre quadrata di destra diventa semicircolare e a sinistra aggiunge una torre tonda. Nel modello le due torri sono uguali.
+[scheda.portapinciana.data2-309] Sotto Massenzio, secondo Todd, accanto alla posterula sorge una torre tonda, a ovest. Nel modello dal 309: l'anno è una scelta.
 
-[scheda.portapinciana.data3-537] Procopio racconta la sua difesa durante l'assedio dei Goti.
+[scheda.portapinciana.data3-402] Onorio ne fa una porta: l'arco è di travertino, la torre quadrata di destra diventa semicircolare e a sinistra c'è una torre tonda (Platner e Ashby). Todd aggiunge che la porta è alzata di un piano. Nel modello le due torri sono uguali.
 
-[scheda.portapinciana.data4-810] Ancora aperta nell'VIII secolo, viene chiusa nel IX. Nel modello il fornice è murato dal 810: l'anno è una scelta dentro il secolo.
+[scheda.portapinciana.data4-537] Procopio racconta la sua difesa durante l'assedio dei Goti. Richmond: la porta era ancora aperta.
+
+[scheda.portapinciana.data5-810] Ancora aperta nell'VIII secolo, viene chiusa nel IX. Nel modello il fornice è murato dal 810: l'anno è una scelta dentro il secolo.
 
 [scheda.portapinciana.certezza-A] In piedi; l'anno della chiusura è una scelta.
 
@@ -5907,13 +6618,63 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.portametronia.certezza-B] In piedi l'arco, murato e chiuso da una torre con un'iscrizione del 1157; la forma antica è uno schema.
 
 
+### portachiusa
+
+[scheda.portachiusa.cosa] Una porta senza nome antico, subito a sud dei Castra Praetoria. Oggi è murata e nascosta dentro un cantiere della caserma. Richmond (1930) dice che la porta più antica è sparita; quella che resta è dell'età di Onorio, tutta di travertino, con un arco largo poco più di 4 metri e sei finestre sopra, un poco più alta del muro. Da qui partiva una strada per Tivoli, forse la più antica. Il punto del modello è una scelta: dieci metri a sud dell'angolo della cinta sotto i Castra, dove la fonte la mette, «in un angolo». Nel modello non c'è la sua strada.
+
+[scheda.portachiusa.data1-271] Una piccola porta, una posterula: la forma è uno schema.
+
+[scheda.portachiusa.data2-402] Al tempo di Onorio la porta è rifatta tutta in travertino, con sei finestre sopra l'arco (Richmond).
+
+[scheda.portachiusa.data3-600] Quando sia stata murata non si sa. Todd (1978) la dice murata già da Onorio; Richmond la dice rifatta allora per molto traffico. L'elenco delle porte dell'Itinerario di Einsiedeln, verso l'800, non la nomina. Nel modello è murata dal 600: l'anno è una scelta.
+
+[scheda.portachiusa.certezza-B] In piedi, murata; la forma di Onorio viene da Richmond, il punto esatto e la posterula di prima sono scelte.
+
+
+### portaardeatina
+
+[scheda.portaardeatina.cosa] Una porta piccola fra porta Appia e porta Ostiense, sulla strada che oggi si chiama via Ardeatina; forse era la via Laurentina. Nessun testo antico o medievale la nomina. Sparì nel 1534 sotto il bastione del Sangallo, che ne lasciò uno schizzo. Richmond (1930) la mette fra la dodicesima e la tredicesima torre a ovest di porta Appia: non larga, con gli stipiti di travertino, fra due torri normali del muro. Nel modello sta sul punto di OpenStreetMap; larghezza e altezza sono uno schema, e la sua strada non c'è.
+
+[scheda.portaardeatina.data1-271] Una porta piccola fra due torri della cinta.
+
+[scheda.portaardeatina.data2-402] Fu murata presto, in un anno ignoto: nel 1431 era chiusa e l'elenco di Einsiedeln non la nomina. Nel modello è murata dal 402: l'anno è una scelta.
+
+[scheda.portaardeatina.certezza-C] Sparita nel 1534; il posto viene da uno schizzo del Sangallo, la forma è uno schema.
+
+
+### portaostienseovest
+
+[scheda.portaostienseovest.cosa] Una seconda porta Ostiense, piccola, a ovest della piramide di Cestio, demolita nel 1888. Lanciani la vide mentre la demolivano: l'apertura era larga 3,60 metri, con le spalle di blocchi di travertino. Richmond (1930) aggiunge che la porta era rientrata nel muro e aveva le cornici scolpite. Serviva la strada che veniva da porta Trigemina e i magazzini sul Tevere. Il punto del modello è una scelta: la fonte dice solo che stava accanto a un angolo del muro, a ovest della piramide.
+
+[scheda.portaostienseovest.data1-271] Una piccola porta, accanto alla piramide.
+
+[scheda.portaostienseovest.data2-309] Fu murata con un muro spesso più di due metri, fatto anche di mattoni con un bollo di dopo il 307: per Richmond al tempo di Massenzio. Nel modello dal 309.
+
+[scheda.portaostienseovest.certezza-C] Demolita nel 1888; misure di Lanciani, il punto esatto è una scelta.
+
+
+### posterulacasali
+
+[scheda.posterulacasali.cosa] Una porticina nelle mura fra porta Appia e porta Ardeatina, oggi nella vigna Casali. Richmond (1930) la mette nell'undicesimo tratto di muro a ovest di porta Appia. I costruttori delle mura la ricavarono dall'ingresso di una tomba più antica: una bella porta di mattoni fra due pilastri coi capitelli di terracotta, con un arco di tegole e una cornice sopra. La strinsero a un'apertura di circa 2,9 metri, con le spalle di travertino e l'architrave piatto, e le misero accanto una torre costruita sulla tomba. Dietro la porta restano i resti di una tomba alta rivestita di travertino, su cui passa il muro. Nel modello sono uno schema: il punto preciso, le altezze, il lato della torre, la forma della tomba. Non sono disegnate la tomba piccola a due piani davanti alla torre né la porticina della vigna Casali, due tratti più a ovest, di cui non si sa a che cosa servisse.
+
+[scheda.posterulacasali.data1-271] Una posterula nelle mura nuove, dentro l'ingresso di una tomba.
+
+[scheda.posterulacasali.data2-309] Murata «presto», dice Richmond, forse insieme a porta Ostiense Ovest: nel modello dal 309, come quella. L'anno è una scelta.
+
+[scheda.posterulacasali.certezza-C] In piedi, murata; la descrizione è di Richmond, il punto, le altezze e la tomba sono schema.
+
+
 ### portaaurelia
 
-[scheda.portaaurelia.cosa] La porta della via Aurelia, in cima al Gianicolo: oggi porta San Pancrazio. Nel VI secolo si chiamava già anche porta di San Pancrazio (Procopio). Fu rifatta da Urbano VIII nel 1644 e non se ne conosce nessun disegno preciso: la forma del modello è lo schema comune delle porte di Aureliano, un fornice fra due torri semicircolari.
+[scheda.portaaurelia.cosa] La porta della via Aurelia, in cima al Gianicolo: oggi porta San Pancrazio. Nel VI secolo si chiamava già anche porta di San Pancrazio (Procopio). Fu rifatta da Urbano VIII nel 1644 e non se ne conosce nessun disegno preciso: misure e particolari del modello sono uno schema.
 
-[scheda.portaaurelia.data1-271] Costruita con le mura.
+[scheda.portaaurelia.data1-271] Costruita con le mura: un fornice solo fra due torri quadrate di mattone, come quelle del muro (Todd). Prima, in questa pagina, le torri erano tonde.
 
-[scheda.portaaurelia.certezza-C] Posto certo, forma ignota: schema.
+[scheda.portaaurelia.data2-312] La porta sale con le mura rialzate sotto Massenzio (Richmond, Todd).
+
+[scheda.portaaurelia.data3-402] Secondo Richmond la porta esterna sembra del tipo dei lavori di Onorio, con una cortina di pietra e torri quadrate; dietro c'era un cortile, forse rifatto da Paolo III nel Cinquecento. Nel modello dal 402, senza il cortile: l'anno è una scelta.
+
+[scheda.portaaurelia.certezza-C] Posto certo; della forma antica si sa solo il tipo (Todd, Richmond): misure e particolari sono uno schema.
 
 
 ### portasanpietro
@@ -5938,7 +6699,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 ### acquedotti
 
-[scheda.acquedotti.cosa] Undici grandi acquedotti, costruiti dal 312 a.C. al III secolo, portavano l'acqua alle terme, alle fontane e ai mulini di Roma. Contando anche rami e diramazioni, un catalogo del IV secolo arriva a diciannove. Procopio, per il 537, ne conta quattordici: il perché non è spiegato nelle fonti che abbiamo letto. Nel modello si vedono i tratti su arcate dentro e attorno alle mura. La Claudia, che porta sopra di sé anche l'Aniene Nuovo, entra da porta Maggiore e finisce 250 metri più a nord, in una piscina dietro gli orti di Pallante. Marcia, Tepula e Giulia corrono sulle mura fino a porta Tiburtina e poi sotto terra fino alle terme di Diocleziano. Un ramo della Giulia, di cui restano arcate in piazza Guglielmo Pepe, porta l'acqua al ninfeo dei trofei di Mario. La Vergine arriva sotto terra fino al Pincio e da via di Capo le Case corre su arcate: passa l'arco di via del Nazareno, piega verso ovest, scavalca la via Lata sull'arco di Claudio e finisce davanti ai Saepta, presso l'odierna chiesa di Sant'Ignazio. Della Traiana, sul Gianicolo, restano poche tracce di un canale sepolto: qui è una traccia bassa. Tracciati e punti d'arrivo vengono da Platner e Ashby e dai resti. Sono invece una stima le misure delle arcate, prese da quelle degli archi neroniani, le sole che la fonte dà (luce di 7,75 metri, pile di 2,30), le altezze, le curve della Vergine fra un resto e l'altro, la forma dei castelli d'acqua e quali tratti crollano e quando.
+[scheda.acquedotti.cosa] Undici grandi acquedotti, costruiti dal 312 a.C. al III secolo, portavano l'acqua alle terme, alle fontane e ai mulini di Roma. Contando anche rami e diramazioni, un catalogo del IV secolo arriva a diciannove. Procopio, per il 537, ne conta quattordici: il perché non è spiegato nelle fonti che abbiamo letto. Nel modello si vedono i tratti su arcate dentro e attorno alle mura. La Claudia, che porta sopra di sé anche l'Aniene Nuovo, entra da porta Maggiore e finisce 250 metri più a nord, in una piscina dietro gli orti di Pallante. Marcia, Tepula e Giulia corrono sulle mura fino a porta Tiburtina e poi sotto terra fino alle terme di Diocleziano. Dalla piscina della Claudia un ramo, di cui restano arcate in piazza Guglielmo Pepe, porta l'acqua al ninfeo dei trofei di Mario. Lo si è detto ramo della Giulia o dell'Alessandrina; secondo Ashby (1935) le quote del canale, a 64,33 metri sul mare, mostrano che poteva portare solo l'acqua dell'Aniene Nuovo, che corre sulle arcate della Claudia. Dove si staccasse dalla linea principale la fonte non lo dice: nel modello parte dalla piscina. Ashby conta 34 pile su 365 metri, larghe 2,90 metri alla base: il modello usa queste misure. Il ramo resta senz'acqua dal 537, come il ninfeo: nessuna fonte letta dice che fu riparato. La Vergine arriva sotto terra fino al Pincio e da via di Capo le Case corre su arcate: passa l'arco di via del Nazareno, piega verso ovest, scavalca la via Lata sull'arco di Claudio e finisce davanti ai Saepta, presso l'odierna chiesa di Sant'Ignazio. Della Traiana, sul Gianicolo, restano poche tracce di un canale sepolto: qui corre tutta sotto terra e non si vede; resta solo il castello dove finisce, in un posto scelto da noi. Dove il canale esce da terra o ci rientra (la Vergine a Capo le Case, la Marcia dopo porta Tiburtina) l'ultima campata è un muro pieno: la forma è una scelta nostra, e dopo porta Tiburtina il muro è alto perché il terreno del modello lì è più basso del canale. Dove le arcate passano sopra una via l'arco è più largo, come dice Platner e Ashby per gli archi neroniani; dove la linea piega accanto a porta Maggiore c'è una pila sola per le tre arcate. Sulle arcate il canale era coperto, perché il sole non toccasse l'acqua (Vitruvio, VIII 6): da fuori l'acqua non si vedeva scorrere, e nel modello non si vede. Si vedeva dove usciva: nelle mostre, come quella dei trofei di Mario, e nelle vasche pubbliche dei quartieri, che Frontino conta a centinaia (591). Lì doveva correre giorno e notte, e quella che traboccava cadeva a terra (Frontino, 103 e 94). Nel modello l'acqua corre nelle vasche fino al 537; dal 776, dopo i restauri di Adriano I, solo in quelle vicine alle case abitate, e torna a scendere nella fontana dell'atrio di San Pietro. Getto, increspature, velo che trabocca e misure delle vasche sono uno schema. Tracciati e punti d'arrivo vengono da Platner e Ashby e dai resti. Sono invece una stima le misure delle arcate, prese da quelle degli archi neroniani, le sole che la fonte dà (luce di 7,75 metri, pile di 2,30; per il ramo dei trofei di Mario quelle di Ashby), le altezze, le curve della Vergine fra un resto e l'altro, la forma dei castelli d'acqua e quali tratti crollano e quando.
 
 [scheda.acquedotti.data1-537] Tagliati dai Goti durante l'assedio.
 
@@ -5946,12 +6707,12 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.acquedotti.data3-780] Secondo il Liber Pontificalis, papa Adriano I (772-795) fa riparare quattro acquedotti. La Sabbatina, l'antica Traiana, era interrotta da vent'anni e aveva cento arcate crollate. Dopo i lavori rifornisce di nuovo San Pietro e i mulini del Gianicolo. Anche la Iovia era ferma da vent'anni: per Platner e Ashby è l'acquedotto della Marcia, per altri il suo ramo per le terme di Caracalla. La Claudia riporta l'acqua al Laterano. L'acquedotto Vergine, che prima ne portava pochissima, torna a dissetare quasi tutta la città. La fonte non precisa gli anni dei lavori. La data del 776 circa è una stima degli studiosi.
 
-[scheda.acquedotti.certezza-B] Si conservano molte arcate dell'Acqua Claudia e del ramo costruito da Nerone. Sono in piedi anche l'arco della Vergine in via del Nazareno, le arcate del ramo della Giulia in piazza Guglielmo Pepe e l'arco di Druso sulla via Appia: nel modello questi tre non crollano mai. Degli acquedotti dell'Acqua Marcia, dell'Acqua Vergine e dell'Acqua Traiana conosciamo soltanto alcuni tratti. Gli altri percorsi, le misure delle arcate e tutte le altezze indicate in questa ricostruzione sono stime.
+[scheda.acquedotti.certezza-B] Si conservano molte arcate dell'Acqua Claudia e del ramo costruito da Nerone. Sono in piedi anche l'arco della Vergine in via del Nazareno, le arcate del ramo dell'Aniene Nuovo in piazza Guglielmo Pepe e l'arco di Druso sulla via Appia: nel modello questi tre non crollano mai. Degli acquedotti dell'Acqua Marcia, dell'Acqua Vergine e dell'Acqua Traiana conosciamo soltanto alcuni tratti. Gli altri percorsi, le misure delle arcate e tutte le altezze indicate in questa ricostruzione sono stime.
 
 
 ### ponteelio
 
-[scheda.ponteelio.cosa] Il ponte che Adriano costruì insieme al suo mausoleo, oggi ponte Sant'Angelo. Aveva tre grandi arcate di poco più di 18 metri e arcate minori ai due capi.
+[scheda.ponteelio.cosa] Il ponte che Adriano costruì insieme al suo mausoleo, oggi ponte Sant'Angelo. Aveva tre grandi arcate di poco più di 18 metri e arcate minori ai due capi. Verso il mausoleo la rampa scende in un piazzale chiuso dai quattro pilastri del recinto della tomba; da lì la strada piega a ovest verso San Pietro. Dove finisse di preciso la rampa è uno schema.
 
 [scheda.ponteelio.data1-134] Finito sotto Adriano.
 
@@ -6022,7 +6783,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 ### pontesublicio
 
-[scheda.pontesublicio.cosa] Un ponte di legno, costruito senza nessun pezzo di metallo. Dove fosse è discusso: secondo gli indizi più forti partiva dal Foro Boario, poco a valle del ponte Emilio. Il modello lo mette 150 metri più giù; forma e misure sono ricostruite.
+[scheda.pontesublicio.cosa] Un ponte di legno, costruito senza nessun pezzo di metallo. Dove fosse è discusso: secondo gli indizi più forti partiva dal Foro Boario, poco a valle del ponte Emilio. Il modello lo mette 150 metri più giù; forma e misure sono ricostruite. Platner e Ashby nominano una strada che andava «dal ponte Sublicio verso il Velabro»: nel modello dalla testata sinistra una via corta arriva alla via Ostiense, che porta al Foro Boario e al Velabro, e dalla testata destra un'altra arriva alla via Portuense. Il tracciato delle due vie è uno schema.
 
 [scheda.pontesublicio.data1.quando] età antichissima
 
@@ -6156,6 +6917,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 ### tegolepietro
 
 [scheda.tegolepietro.certezza-B] Le tegole di bronzo sono attestate dal Liber Pontificalis; il loro aspetto è ricostruito.
+
+
+### ludusmagnusterra
+
+[scheda.ludusmagnusterra.certezza-C] La scuola fu abbandonata nel VI secolo. Come fosse l'arena dopo non lo dice nessuna fonte letta: terra ed erba sono una scelta nostra.
 
 
 ### campidoglio
@@ -6730,79 +7496,83 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 [ui.pagina.16-r85] Mostra tutti i
 
-[ui.pagina.17-r141] Richiudi la basilica
+[ui.pagina.17-r169] Che cosa sappiamo
 
-[ui.pagina.18-r141] Guarda dentro la basilica
+[ui.pagina.18-r175] Richiudi la basilica
 
-[ui.pagina.19-r218] Vai alla fine:
+[ui.pagina.19-r175] Guarda dentro la basilica
 
-[ui.pagina.20-r218] Vai all’ultima tappa,
+[ui.pagina.20-r182] Leggi tutto
 
-[ui.pagina.21-r218] Vai alla prima tappa,
+[ui.pagina.21-r294] Vai alla fine:
 
-[ui.pagina.22-r218] Vai alla fine
+[ui.pagina.22-r294] Vai all’ultima tappa,
 
-[ui.pagina.23-r218] Vai all’ultima tappa
+[ui.pagina.23-r294] Vai alla prima tappa,
 
-[ui.pagina.24-r218] Vai alla prima tappa
+[ui.pagina.24-r294] Vai alla fine
 
-[ui.pagina.25-r275] · si legge sotto
+[ui.pagina.25-r294] Vai all’ultima tappa
 
-[ui.pagina.26-r315] Voci di allora
+[ui.pagina.26-r294] Vai alla prima tappa
 
-[ui.pagina.27-r315] Una voce di allora
+[ui.pagina.27-r351] · si legge sotto
 
-[ui.pagina.28-r400] Esci dallo schermo intero
+[ui.pagina.28-r391] Voci di allora
 
-[ui.pagina.29-r400] Scena a tutto schermo
+[ui.pagina.29-r391] Una voce di allora
 
-[ui.pagina.30-r400] Tutto schermo
+[ui.pagina.30-r476] Esci dallo schermo intero
 
-[ui.pagina.31-r477] Leggi la fine
+[ui.pagina.31-r476] Scena a tutto schermo
 
-[ui.pagina.32-r477] Leggi l’intermezzo
+[ui.pagina.32-r476] Tutto schermo
 
-[ui.pagina.33-r477] Leggi la tappa
+[ui.pagina.33-r554] Leggi la fine
 
-[ui.pagina.34-r477] Leggi la fine, «
+[ui.pagina.34-r554] Leggi l’intermezzo
 
-[ui.pagina.35-r477] Leggi il testo della tappa
+[ui.pagina.35-r554] Leggi la tappa
 
-[ui.pagina.36-r477] , sotto la linea del tempo
+[ui.pagina.36-r554] Leggi la fine, «
 
-[ui.pagina.37-r515] ↑ Torna alla carta e alla città
+[ui.pagina.37-r554] Leggi il testo della tappa
 
-[ui.pagina.38-r541] Riduci l’avviso e guarda la scena
+[ui.pagina.38-r554] , sotto la linea del tempo
 
-[ui.pagina.39-r553] La carta e la città restano
+[ui.pagina.39-r592] ↑ Torna alla carta e alla città
 
-[ui.pagina.40-r553] Si legge sotto.
+[ui.pagina.40-r618] Riduci l’avviso e guarda la scena
 
-[ui.pagina.41-r553] L’intermezzo si legge sotto.
+[ui.pagina.41-r630] La carta e la città restano
 
-[ui.pagina.42-r554] Esci e leggi ↓
+[ui.pagina.42-r630] Si legge sotto.
 
-[ui.pagina.43-r554] Leggi la fine ↓
+[ui.pagina.43-r630] L’intermezzo si legge sotto.
 
-[ui.pagina.44-r554] Leggi l’intermezzo ↓
+[ui.pagina.44-r631] Esci e leggi ↓
 
-[ui.pagina.45-r588] voci di allora
+[ui.pagina.45-r631] Leggi la fine ↓
 
-[ui.pagina.46-r589] Fra storia e leggenda
+[ui.pagina.46-r631] Leggi l’intermezzo ↓
 
-[ui.pagina.47-r590] Gli storici discutono
+[ui.pagina.47-r665] voci di allora
 
-[ui.pagina.48-r592] Letture di questa tappa
+[ui.pagina.48-r666] Fra storia e leggenda
 
-[ui.pagina.49-r613] Ingrandisci l’immagine e vedi fonte e licenza
+[ui.pagina.49-r667] Gli storici discutono
 
-[ui.pagina.50-r621] Immagine ingrandita
+[ui.pagina.50-r669] Letture di questa tappa
 
-[ui.pagina.51-r634] Il file su Wikimedia Commons
+[ui.pagina.51-r690] Ingrandisci l’immagine e vedi fonte e licenza
 
-[ui.pagina.52-r658] A Roma, in quest'anno
+[ui.pagina.52-r698] Immagine ingrandita
 
-[ui.pagina.53-r658] Guarda la città →
+[ui.pagina.53-r711] Il file su Wikimedia Commons
+
+[ui.pagina.54-r735] A Roma, in quest'anno
+
+[ui.pagina.55-r735] Guarda la città →
 
 
 ### js/mappa.js
@@ -6909,73 +7679,73 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 [ui.mappa.51-r152] Regno dei Bulgari
 
-[ui.mappa.52-r488] La scena passo per passo
+[ui.mappa.52-r495] La scena passo per passo
 
-[ui.mappa.53-r491] Passo per passo
+[ui.mappa.53-r498] Passo per passo
 
-[ui.mappa.54-r492] Rivedi la scena dall'inizio
+[ui.mappa.54-r499] Rivedi la scena dall'inizio
 
-[ui.mappa.55-r522] Chiudi la didascalia
+[ui.mappa.55-r529] Chiudi la didascalia
 
-[ui.mappa.56-r523] Mostra la didascalia
+[ui.mappa.56-r530] Mostra la didascalia
 
-[ui.mappa.57-r532] ▶ Guarda la scena
+[ui.mappa.57-r539] ▶ Guarda la scena
 
-[ui.mappa.58-r532] Guarda la scena di questa tappa sulla carta
+[ui.mappa.58-r539] Guarda la scena di questa tappa sulla carta
 
-[ui.mappa.59-r626] Regni dei Franchi
+[ui.mappa.59-r633] Regni dei Franchi
 
-[ui.mappa.60-r626] Impero dei Franchi
+[ui.mappa.60-r633] Impero dei Franchi
 
-[ui.mappa.61-r776] regno d'Italia di Odoacre
+[ui.mappa.61-r783] regno d'Italia di Odoacre
 
-[ui.mappa.62-r776] regno degli Ostrogoti
+[ui.mappa.62-r783] regno degli Ostrogoti
 
-[ui.mappa.63-r776] regno dei Franchi
+[ui.mappa.63-r783] regno dei Franchi
 
-[ui.mappa.64-r777] impero romano
+[ui.mappa.64-r784] impero romano
 
-[ui.mappa.65-r777] impero d'Occidente
+[ui.mappa.65-r784] impero d'Occidente
 
-[ui.mappa.66-r777] territorio con un imperatore rivale
+[ui.mappa.66-r784] territorio con un imperatore rivale
 
-[ui.mappa.67-r777] territorio romano che il governo di Ravenna non controlla più
+[ui.mappa.67-r784] territorio romano che il governo di Ravenna non controlla più
 
-[ui.mappa.68-r777] regione contesa in guerra
+[ui.mappa.68-r784] regione contesa in guerra
 
-[ui.mappa.69-r778] popoli insediati per trattato
+[ui.mappa.69-r785] popoli insediati per trattato
 
-[ui.mappa.70-r778] impero d'Oriente
+[ui.mappa.70-r785] impero d'Oriente
 
-[ui.mappa.71-r779] califfato ed emirati arabi
+[ui.mappa.71-r786] califfato ed emirati arabi
 
-[ui.mappa.72-r779] regni franchi dopo la divisione dell'843
+[ui.mappa.72-r786] regni franchi dopo la divisione dell'843
 
-[ui.mappa.73-r779] abbandonata da Roma
+[ui.mappa.73-r786] abbandonata da Roma
 
-[ui.mappa.74-r779] fuori dal controllo romano
+[ui.mappa.74-r786] fuori dal controllo romano
 
-[ui.mappa.75-r819] Mostra meno voci della legenda
+[ui.mappa.75-r826] Mostra meno voci della legenda
 
-[ui.mappa.76-r829] Mostra le altre
+[ui.mappa.76-r836] Mostra le altre
 
-[ui.mappa.77-r880] mai appartenuta all'impero
+[ui.mappa.77-r887] mai appartenuta all'impero
 
-[ui.mappa.78-r940] Carta a tutto schermo
+[ui.mappa.78-r947] Carta a tutto schermo
 
-[ui.mappa.79-r945] ⤢ Guarda la carta a tutto schermo
+[ui.mappa.79-r952] ⤢ Guarda la carta a tutto schermo
 
-[ui.mappa.80-r946] Non ora
+[ui.mappa.80-r953] Non ora
 
-[ui.mappa.81-r959] Tutto schermo
+[ui.mappa.81-r966] Tutto schermo
 
-[ui.mappa.82-r959] Esci dallo schermo intero
+[ui.mappa.82-r966] Esci dallo schermo intero
 
-[ui.mappa.83-r1057] Torna alla carta intera
+[ui.mappa.83-r1064] Torna alla carta intera
 
-[ui.mappa.84-r1059] La scena continua fuori dalla carta, verso
+[ui.mappa.84-r1066] La scena continua fuori dalla carta, verso
 
-[ui.mappa.85-r1059] : guardala tutta
+[ui.mappa.85-r1066] : guardala tutta
 
 
 ### js/atti.js
@@ -7049,11 +7819,11 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 ### js/base.js
 
-[ui.base.01-r1242] , piena definizione
+[ui.base.01-r1835] , piena definizione
 
-[ui.base.02-r1253] Qualità della città: automatica, bassa, telefono, media, alta, massima
+[ui.base.02-r1846] Qualità della città: automatica, bassa, telefono, media, alta, massima
 
-[ui.base.03-r1358] fine prova
+[ui.base.03-r1951] fine prova
 
 
 ### js/vita.js
@@ -7063,204 +7833,210 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 ### js/mura.js
 
-[ui.mura.01-r582] Ponte Elio
+[ui.mura.01-r881] Ponte Elio
 
-[ui.mura.02-r583] Ponte Aurelio
+[ui.mura.02-r882] Ponte Aurelio
 
-[ui.mura.03-r584] Ponte Emilio
+[ui.mura.03-r883] Ponte Emilio
 
-[ui.mura.04-r585] Ponte di Probo
+[ui.mura.04-r884] Ponte di Probo
 
-[ui.mura.05-r586] Ponte Milvio
+[ui.mura.05-r885] Ponte Milvio
 
-[ui.mura.06-r587] Ponte Neroniano
+[ui.mura.06-r886] Ponte Neroniano
 
-[ui.mura.07-r620] Ponte Fabricio
+[ui.mura.07-r925] Ponte Fabricio
 
-[ui.mura.08-r621] Ponte Cestio
+[ui.mura.08-r926] Ponte Cestio
 
-[ui.mura.09-r630] Ponte Sublicio
+[ui.mura.09-r935] Ponte Sublicio
 
-[ui.mura.10-r681] Obelisco dell'isola Tiberina
+[ui.mura.10-r986] Obelisco dell'isola Tiberina
 
-[ui.mura.11-r687] Isola Tiberina
+[ui.mura.11-r992] Isola Tiberina
 
-[ui.mura.12-r697] Tempio di Esculapio (isola Tiberina)
+[ui.mura.12-r1002] Tempio di Esculapio (isola Tiberina)
 
 
 ### js/nuclei.js
 
-[ui.nuclei.01-r62] San Marco
+[ui.nuclei.01-r64] San Marco
 
-[ui.nuclei.02-r63] Santa Maria in Trastevere
+[ui.nuclei.02-r65] Santa Maria in Trastevere
 
-[ui.nuclei.03-r64] San Lorenzo in Lucina
+[ui.nuclei.03-r66] San Lorenzo in Lucina
 
-[ui.nuclei.04-r65] Santi Nereo e Achilleo
+[ui.nuclei.04-r67] Santi Nereo e Achilleo
 
-[ui.nuclei.05-r67] San Lorenzo in Damaso
+[ui.nuclei.05-r69] San Lorenzo in Damaso
 
-[ui.nuclei.06-r68] Santa Susanna
+[ui.nuclei.06-r70] Santa Susanna
 
-[ui.nuclei.07-r69] San Crisogono
+[ui.nuclei.07-r71] San Crisogono
 
-[ui.nuclei.08-r70] San Clemente
+[ui.nuclei.08-r72] San Clemente
 
-[ui.nuclei.09-r71] Santa Pudenziana
+[ui.nuclei.09-r73] Santa Pudenziana
 
-[ui.nuclei.10-r72] Santi Giovanni e Paolo
+[ui.nuclei.10-r74] Santi Giovanni e Paolo
 
-[ui.nuclei.11-r73] Santa Balbina
+[ui.nuclei.11-r75] Santa Balbina
 
-[ui.nuclei.12-r74] San Vitale
+[ui.nuclei.12-r76] San Vitale
 
-[ui.nuclei.13-r75] San Pietro in Vincoli
+[ui.nuclei.13-r77] San Pietro in Vincoli
 
-[ui.nuclei.14-r76] Santa Cecilia
+[ui.nuclei.14-r78] Santa Cecilia
 
-[ui.nuclei.15-r77] Santi Quattro Coronati
+[ui.nuclei.15-r79] Santi Quattro Coronati
 
-[ui.nuclei.16-r78] Sant'Agata dei Goti
+[ui.nuclei.16-r80] Sant'Agata dei Goti
 
-[ui.nuclei.17-r79] Santa Bibiana
+[ui.nuclei.17-r81] Santa Bibiana
 
-[ui.nuclei.18-r80] Santa Prassede
+[ui.nuclei.18-r82] Santa Prassede
 
-[ui.nuclei.19-r81] San Martino ai Monti
+[ui.nuclei.19-r83] San Martino ai Monti
 
-[ui.nuclei.20-r82] Santa Maria in Cosmedin
+[ui.nuclei.20-r84] Santa Maria in Cosmedin
 
-[ui.nuclei.21-r83] Santa Maria Antiqua
+[ui.nuclei.21-r85] Santa Maria Antiqua
 
-[ui.nuclei.22-r84] Santi Apostoli
+[ui.nuclei.22-r86] Santi Apostoli
 
-[ui.nuclei.23-r85] San Gregorio al Celio
+[ui.nuclei.23-r87] San Gregorio al Celio
 
-[ui.nuclei.24-r86] San Teodoro
+[ui.nuclei.24-r88] San Teodoro
 
-[ui.nuclei.25-r87] Santa Lucia in Selci
+[ui.nuclei.25-r89] Santa Lucia in Selci
 
-[ui.nuclei.26-r88] San Saba
+[ui.nuclei.26-r90] San Saba
 
-[ui.nuclei.27-r89] Santa Maria in via Lata
+[ui.nuclei.27-r91] Santa Maria in via Lata
 
-[ui.nuclei.28-r90] Santa Maria in Domnica
+[ui.nuclei.28-r92] Santa Maria in Domnica
 
-[ui.nuclei.29-r92] Santa Maria in Aquiro
+[ui.nuclei.29-r94] Santa Maria in Aquiro
 
-[ui.nuclei.30-r93] San Giorgio al Velabro
+[ui.nuclei.30-r95] San Giorgio al Velabro
 
-[ui.nuclei.31-r94] Santa Maria in Campo Marzio
+[ui.nuclei.31-r96] Santa Maria in Campo Marzio
 
-[ui.nuclei.32-r95] Sant'Angelo in Pescheria
+[ui.nuclei.32-r97] Sant'Angelo in Pescheria
 
-[ui.nuclei.33-r96] San Silvestro in Capite
+[ui.nuclei.33-r98] San Silvestro in Capite
 
-[ui.nuclei.34-r98] San Vito
+[ui.nuclei.34-r100] San Vito
 
-[ui.nuclei.35-r99] San Bonifacio
+[ui.nuclei.35-r101] San Bonifacio
 
-[ui.nuclei.36-r100] Santa Maria Domine Rose
+[ui.nuclei.36-r102] Santa Maria Domine Rose
 
-[ui.nuclei.37-r101] Santa Prisca
+[ui.nuclei.37-r103] Santa Prisca
 
-[ui.nuclei.38-r102] San Sisto Vecchio
+[ui.nuclei.38-r104] San Sisto Vecchio
 
-[ui.nuclei.39-r103] San Marcello
+[ui.nuclei.39-r105] San Marcello
 
-[ui.nuclei.40-r105] San Giovanni a Porta Latina
+[ui.nuclei.40-r107] San Giovanni a Porta Latina
 
-[ui.nuclei.41-r106] Santa Martina
+[ui.nuclei.41-r108] Santa Martina
 
-[ui.nuclei.42-r112] Giulio I la edifica «dai fondamenti» verso il 340.
+[ui.nuclei.42-r114] Giulio I la edifica «dai fondamenti» verso il 340.
 
-[ui.nuclei.43-r113] «Era anticamente divisa in tre navi da trenta colonne» (Armellini).
+[ui.nuclei.43-r115] «Era anticamente divisa in tre navi da trenta colonne» (Armellini).
 
-[ui.nuclei.44-r114] Davanti alla facciata un doppio portico, dentro tre navate e una nave traversa dietro l'abside, «a modo di portico postico» (Armellini). La chiesa di oggi fu rifatta altrove nel Quattrocento: il posto antico non si sa, qui sta al posto di quella di oggi.
+[ui.nuclei.44-r116] Davanti alla facciata un doppio portico, dentro tre navate e una nave traversa dietro l'abside, «a modo di portico postico» (Armellini). La chiesa di oggi fu rifatta altrove nel Quattrocento: il posto antico non si sa, qui sta al posto di quella di oggi.
 
-[ui.nuclei.45-r115] Un'aula «angusta e buia», dice l'epigrafe di Leone III.
+[ui.nuclei.45-r117] Un'aula «angusta e buia», dice l'epigrafe di Leone III.
 
-[ui.nuclei.46-r115] Leone III la rifà dalle fondamenta verso l'800 (Armellini).
+[ui.nuclei.46-r117] Leone III la rifà dalle fondamenta verso l'800 (Armellini).
 
-[ui.nuclei.47-r118] Un'aula nelle terme di Novato, rifatta dai preti Ilicio e Leopardo alla fine del IV secolo, con accanto la cappella di San Pietro (Armellini).
+[ui.nuclei.47-r120] Un'aula nelle terme di Novato, rifatta dai preti Ilicio e Leopardo alla fine del IV secolo, con accanto la cappella di San Pietro (Armellini).
 
-[ui.nuclei.48-r120] La basilica di Eudossia, verso il 442, «nel sito dove tuttora sorge», a tre navate su due file di colonne (Armellini).
+[ui.nuclei.48-r122] La basilica di Eudossia, verso il 442, «nel sito dove tuttora sorge», a tre navate su due file di colonne (Armellini).
 
-[ui.nuclei.49-r121] Titolo attestato nel 499 (concilio di Simmaco, in Armellini): com'era la chiesa la fonte non lo dice.
+[ui.nuclei.49-r123] Titolo attestato nel 499 (concilio di Simmaco, in Armellini): com'era la chiesa la fonte non lo dice.
 
-[ui.nuclei.50-r122] La chiesa prima di Onorio I: forma non descritta.
+[ui.nuclei.50-r124] La chiesa prima di Onorio I: forma non descritta.
 
-[ui.nuclei.51-r122] Leone IV la ricostruisce: di lui resta «l'ambulacro dietro la tribuna» (Armellini). Anno scelto nel pontificato (847-855).
+[ui.nuclei.51-r124] Leone IV la ricostruisce: di lui resta «l'ambulacro dietro la tribuna» (Armellini). Anno scelto nel pontificato (847-855).
 
-[ui.nuclei.52-r123] Titolo attestato nel 499 (Armellini). Dove stesse non si sa: «non lungi» da quella di Pasquale.
+[ui.nuclei.52-r125] Titolo attestato nel 499 (Armellini). Dove stesse non si sa: «non lungi» da quella di Pasquale.
 
-[ui.nuclei.53-r124] Papa Simmaco la costruisce sopra un'aula più antica, al piano delle terme (Armellini).
+[ui.nuclei.53-r126] Papa Simmaco la costruisce sopra un'aula più antica, al piano delle terme (Armellini).
 
-[ui.nuclei.54-r125] Diaconia fra le rovine di un tempio antico, di cui restano colonne nei muri (Armellini): piccola e «angusta».
+[ui.nuclei.54-r127] Diaconia fra le rovine di un tempio antico, di cui restano colonne nei muri (Armellini): piccola e «angusta».
 
-[ui.nuclei.55-r125] Adriano I la riedifica più grande (Armellini). Anno scelto nel pontificato (772-795).
+[ui.nuclei.55-r127] Adriano I la riedifica più grande (Armellini). Anno scelto nel pontificato (772-795).
 
-[ui.nuclei.56-r126] «L'antica basilica era a tre navi sostenute da due file di colonne» (Armellini).
+[ui.nuclei.56-r128] «L'antica basilica era a tre navi sostenute da due file di colonne» (Armellini).
 
-[ui.nuclei.57-r129] Il monastero «Cella nuova» dei monaci greci, ricordato nella vita di Leone III (Armellini).
+[ui.nuclei.57-r131] Il monastero «Cella nuova» dei monaci greci, ricordato nella vita di Leone III (Armellini).
 
-[ui.nuclei.58-r130] Diaconia sulla via Lata, sopra un edificio romano del III secolo (Armellini).
+[ui.nuclei.58-r132] Diaconia sulla via Lata, sopra un edificio romano del III secolo (Armellini).
 
-[ui.nuclei.59-r131] «La prima tra le Diaconie» (Armellini).
+[ui.nuclei.59-r133] «La prima tra le Diaconie» (Armellini).
 
-[ui.nuclei.60-r133] Prima una diaconia e un piccolo oratorio.
+[ui.nuclei.60-r135] Prima una diaconia e un piccolo oratorio.
 
-[ui.nuclei.61-r133] Gregorio III la ricostruisce «dalle fondamenta più lunga e più larga» (Liber Pontificalis in Armellini). Anno scelto nel pontificato (731-741).
+[ui.nuclei.61-r135] Gregorio III la ricostruisce «dalle fondamenta più lunga e più larga» (Liber Pontificalis in Armellini). Anno scelto nel pontificato (731-741).
 
-[ui.nuclei.62-r136] Paolo I fa della sua casa un monastero, con un oratorio al piano alto e una chiesa dentro il recinto (Armellini).
+[ui.nuclei.62-r138] Paolo I fa della sua casa un monastero, con un oratorio al piano alto e una chiesa dentro il recinto (Armellini).
 
-[ui.nuclei.63-r137] Adriano I la costruisce verso il 780: «tre piccole navi da tre colonne per lato» e una nave traversa in fondo (Armellini).
+[ui.nuclei.63-r139] Adriano I la costruisce verso il 780: «tre piccole navi da tre colonne per lato» e una nave traversa in fondo (Armellini).
 
-[ui.nuclei.64-r138] Accanto, il «monasterium Corsarum» della vita di Leone IV (Armellini).
+[ui.nuclei.64-r140] Accanto, il «monasterium Corsarum» della vita di Leone IV (Armellini).
 
-[ui.nuclei.65-r139] Riedificata da Adriano I nel 772, a tre navate su dieci colonne (Armellini).
+[ui.nuclei.65-r141] La chiesa di Ricimero, del V secolo. Krautheimer la ricostruisce dagli scavi: una basilica a tre navate su sei colonne per lato, lunga circa 30 metri con l'abside e larga circa 20, con un atrio davanti. Il posto e il verso nel modello sono una scelta.
 
-[ui.nuclei.66-r140] Costruita sulle rovine del Secretarium Senatus (Armellini), che nel modello non c'è.
+[ui.nuclei.66-r142] La prima chiesa sorse fra il 380 e il 450 (Krautheimer, dai muri che restano). La sua pianta non si conosce: «probabilmente» era una basilica, e così è nel modello.
 
-[ui.nuclei.67-r142] aula a una navata
+[ui.nuclei.67-r143] Dedicata da papa Simplicio nel V secolo. La chiesa di oggi è una piccola basilica a tre navate, ma secondo Krautheimer i suoi muri sembrano del XII-XIII secolo: com'era quella del V secolo non si sa, e nel modello è un'aula.
 
-[ui.nuclei.68-r142] basilica a tre navate
+[ui.nuclei.68-r144] Riedificata da Adriano I nel 772, a tre navate su dieci colonne (Armellini).
 
-[ui.nuclei.69-r142] chiesa rotonda
+[ui.nuclei.69-r145] Costruita sulle rovine del Secretarium Senatus (Armellini), che nel modello non c'è.
 
-[ui.nuclei.70-r142] diaconia: aula e un corpo basso accanto
+[ui.nuclei.70-r147] aula a una navata
 
-[ui.nuclei.71-r142] monastero: chiesa e chiostro
+[ui.nuclei.71-r147] basilica a tre navate
 
-[ui.nuclei.72-r201] un portico in facciata
+[ui.nuclei.72-r147] chiesa rotonda
 
-[ui.nuclei.73-r201] un secondo portico
+[ui.nuclei.73-r147] diaconia: aula e un corpo basso accanto
 
-[ui.nuclei.74-r201] un atrio a quadriportico con la vasca nel mezzo
+[ui.nuclei.74-r147] monastero: chiesa e chiostro
 
-[ui.nuclei.75-r201] il monastero accanto, su un fianco (il lato è una scelta)
+[ui.nuclei.75-r207] un portico in facciata
 
-[ui.nuclei.76-r201] il monastero dietro l'abside
+[ui.nuclei.76-r207] un secondo portico
 
-[ui.nuclei.77-r202] due oratori ai lati
+[ui.nuclei.77-r207] un atrio a quadriportico con la vasca nel mezzo
 
-[ui.nuclei.78-r202] la cappella sul fianco
+[ui.nuclei.78-r207] il monastero accanto, su un fianco (il lato è una scelta)
 
-[ui.nuclei.79-r202] un corpo basso dietro l'abside
+[ui.nuclei.79-r207] il monastero dietro l'abside
 
-[ui.nuclei.80-r202] una nave traversa in fondo
+[ui.nuclei.80-r208] due oratori ai lati
 
-[ui.nuclei.81-r202] colonne antiche nei muri dei fianchi
+[ui.nuclei.81-r208] la cappella sul fianco
 
-[ui.nuclei.82-r202] l'oratorio al piano alto del monastero
+[ui.nuclei.82-r208] un corpo basso dietro l'abside
 
-[ui.nuclei.83-r202] una seconda chiesa accanto
+[ui.nuclei.83-r208] una nave traversa in fondo
 
-[ui.nuclei.84-r210] Nel modello:
+[ui.nuclei.84-r208] colonne antiche nei muri dei fianchi
 
-[ui.nuclei.85-r211] Le misure di questa fase sono una scelta: quelle di oggi sono
+[ui.nuclei.85-r208] l'oratorio al piano alto del monastero
 
-[ui.nuclei.86-r213] Nel modello qui la chiesa non c'è più.
+[ui.nuclei.86-r208] una seconda chiesa accanto
 
-[ui.nuclei.87-r216] Com'era nei secoli del racconto la fonte letta non lo dice: forma e misure sono uno schema.
+[ui.nuclei.87-r216] Nel modello:
+
+[ui.nuclei.88-r217] Le misure di questa fase sono una scelta: quelle di oggi sono
+
+[ui.nuclei.89-r219] Nel modello qui la chiesa non c'è più.
+
+[ui.nuclei.90-r222] Com'era nei secoli del racconto la fonte letta non lo dice: forma e misure sono uno schema.
 
