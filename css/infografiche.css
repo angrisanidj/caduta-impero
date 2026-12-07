@@ -929,6 +929,10 @@
 .ig-ad-carta g.via{opacity:0;transition:opacity 1.2s ease}
 .ig-ad-perso{opacity:0;transition:opacity 1.2s ease}
 .ig-ad-perso.vis{opacity:1}
+.ig-ad-punta-a{fill:none;stroke:#F1D99A;stroke-width:1.6;stroke-linecap:round}
+.ig-ad-alone{fill:rgba(231,198,224,.12);stroke:#E7C6E0;stroke-width:1.5;stroke-dasharray:4 3;opacity:0;transition:opacity .5s}.ig-ad-alone.vis{opacity:1}
+.ig-ad-valente .ig-gu-c{fill:#5E2450;stroke:#E7C6E0;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}.ig-ad-valente .ig-gu-mant{fill:#B04A9A}
+.ig-ad-porto{opacity:0;transition:opacity .4s}.ig-ad-porto.vis{opacity:1}
 .ig-ad-perso .ig-omino{fill:none;stroke:rgba(241,217,154,.7);stroke-dasharray:2 2}
 .ig-ad-c-nota-r{font-family:var(--serif);font-style:italic;font-size:13px;fill:#9AA3BB}
 .ig-ad-c-nota{font-family:var(--serif);font-style:italic;font-size:15.5px;fill:#F1D99A;opacity:0;transition:opacity .8s}
@@ -1267,8 +1271,10 @@
 .ig-aq-v-riva{fill:#B9A67E}
 .ig-aq-v-filo{fill:none;stroke:rgba(232,246,251,.55);stroke-width:1.4;stroke-dasharray:6 5}
 .ig-aq-v-fune{fill:none;stroke:#3a2614;stroke-width:1.1;stroke-dasharray:3 2}
+.ig-aq-v-catena-f{fill:none;stroke:#2A2522;stroke-width:4.4}
+.ig-aq-v-catena{fill:none;stroke:#C9C4B8;stroke-width:2.2;stroke-dasharray:3.4 1.8}
 .ig-aq-v-tit-f{fill:rgba(251,246,234,.94);stroke:rgba(31,78,99,.25);stroke-width:1}
-.ig-aq-v-t{font-family:var(--ui);font-size:10.5px;font-weight:600;fill:#F4F8F9;paint-order:stroke;stroke:rgba(30,60,72,.6);stroke-width:2.5px}
+.ig-aq-v-t{font-family:var(--ui);font-size:12px;font-weight:600;fill:#F4F8F9;paint-order:stroke;stroke:rgba(30,60,72,.6);stroke-width:2.5px}
 .ig-aq-v-tit{font-family:var(--ui);font-size:12px;font-weight:700;fill:#1F4E63;paint-order:stroke;stroke:rgba(251,246,234,.95);stroke-width:3.5px;stroke-linejoin:round}
 .ig-aq-v-cornice{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;filter:drop-shadow(0 6px 14px rgba(20,40,50,.35))}
 .ig-aq-q{opacity:0;transition:opacity .6s}

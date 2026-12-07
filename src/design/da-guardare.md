@@ -1067,6 +1067,18 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: nella lente dei mulini al telefono la scritta «numero e forma: ipotesi» è piccola (11 px) e ci passa sopra una fune; nel cielo, a Poitiers, al Pantheon e ad Adrianopoli restano scritte chiare su fondo chiaro (contrasto sotto 4,5) e segni che toccano le scritte; la parte B (malattia, monete, navi, rogo delle selle, morte di Valente) non è fatta (riserve 837-842).
 - Foglio: `src/prove/ginfo/foglio.png` (prima e dopo); la Curia in `src/prove/ginfo/f1280-curia-abside.png`, `f393-curia-abside2.png`, `f812-curia-abside.png`.
 
+## 121. Infografiche, parte B: rogo delle selle, morte di Valente, moneta, navi, malattia, mulini (dicembre)
+
+- **Campi Catalaunici, quadro «Si racconta»**: il rogo di selle è più grande, si forma in fretta e il cartellino «pronto, non acceso · «si racconta»» arriva subito; resta fino a Torismondo. Sul telefono in piedi Attila sta davanti al rogo.
+- **Adrianopoli, «Una versione»**: soldati e imperatore come sagome di guerrieri più grandi; Valente col mantello porpora dentro un alone tratteggiato; la freccia intera; i passi sono tre: «fra i soldati semplici», «una freccia, al buio», «il corpo non si trovò». **«Altri dicono»**: prima che arrivino i Goti, due uomini portano Valente ferito verso la casa (scritta «Valente, ferito»); il primo passo è «ferito, in una casa a due piani».
+- **La moneta perde l'argento**: la moneta di bassa lega ha il tondello appena irregolare, il busto è in proporzione (orecchio, occhio, ciocche, pieghe e fibula del mantello); tutto attorno una scritta consumata, fatta apposta di segni senza lettere; il solido d'oro è disegnato allo stesso modo, col diadema e il tondello liscio. La nota delle fonti lo dice.
+- **Le navi scompaiono**: le file davanti sono più grandi; scafo col riflesso, il cinto, il fasciame; vela con lume e ombra. Le forme sono quelle di prima: nessuna fonte del progetto le descrive (849).
+- **Il cielo, il fiume, la malattia**: il segno resta un punto con due cerchi spezzati, non un germe; ora è detto sotto le parole di Cipriano e di Procopio («la causa: un batterio, Yersinia pestis, riconosciuto nel DNA antico») e nella nota delle fonti.
+- **Mulini di Belisario**: la scritta della lente sta sulla riva bassa, a 12 px, senza funi sopra; una catena attraversa il ponte (Procopio).
+- Dove: ogni infografica dal bottone della sua tappa, sul telefono in piedi e sul PC; per il rogo e Valente conviene lasciar correre l'animazione (le catture sono a fotogrammi fermi).
+- Non a posto: il nome «Attila» sul telefono sta sopra le selle (contrasto da guardare); la carta rimpicciolita di «Una versione», mentre si guarda «Altri dicono», ha scritte chiare su fondo chiaro (voluto, ma la prova lo segnala); corona e diadema delle monete e forma delle navi senza fonte (848, 849); la diffusione della malattia per Roma non c'è (847).
+- Foglio: `src/prove/ginfo/foglio-B.png` (prima e dopo, 1280 e 393).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

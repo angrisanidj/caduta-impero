@@ -486,34 +486,40 @@ var MONETA={ titolo:"La moneta perde l'argento", sotto:"Quanto argento c'era nel
     [274,"Aureliano stabilisce che la moneta contenga almeno il 5% d'argento.","Aureliano: almeno il 5%"],[294,"Diocleziano introduce una moneta nuova, il nummo, con circa il 4%.","Diocleziano: il nummo"],
     [301,"Diocleziano raddoppia per legge il valore delle monete e fissa più di 1.200 prezzi massimi.","L'editto dei prezzi"]],
   solido:"Tra il 309 e il 312 compare il solido d'oro, stabile per secoli.",
-  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete disegnate sono uno schema, non la copia di una moneta precisa." };
+  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete disegnate sono uno schema, non la copia di una moneta precisa: la scritta attorno è resa illeggibile apposta." };
 var METALLI={ argento:[[247,248,250],[201,205,211],[125,131,140]], rame:[[242,180,138],[184,105,58],[94,46,20]], oro:[[255,241,184],[217,169,58],[122,86,23]] };
 function mescola(a,b,k){ return 'rgb('+a.map(function(c,i){ return Math.round(c+(b[i]-c)*k); }).join(',')+')'; }
 /* la moneta in un cerchio di raggio 100: bordo, perline, busto in rilievo, corona radiata o diadema */
 function moneta(p,id,corona){
-  var g=el('g',{'class':'ig-moneta'},p);
-  el('circle',{cx:0,cy:6,r:100,fill:'url(#'+id+'-o)'},g);      // lo spessore
-  el('circle',{cx:0,cy:0,r:100,fill:'url(#'+id+')'},g);
-  el('circle',{cx:0,cy:0,r:99,fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':1.5},g);
-  el('circle',{cx:0,cy:0,r:86,fill:'none',stroke:'rgba(0,0,0,.22)','stroke-width':2},g);
-  el('circle',{cx:0,cy:0,r:87.5,fill:'none',stroke:'rgba(255,255,255,.28)','stroke-width':1},g);
-  var pe=el('g',null,g); for(var i=0;i<60;i++){ var a=i/60*Math.PI*2, x=Math.cos(a)*93, y=Math.sin(a)*93; el('circle',{cx:r1(x+.7),cy:r1(y+.8),r:2.3,fill:'rgba(0,0,0,.25)'},pe); el('circle',{cx:r1(x),cy:r1(y),r:2.3,fill:'rgba(255,255,255,.38)'},pe); }
+  /* Ridisegnata il 7 dicembre 2026 (l'utente: «Migliorare l'immagine sulla "moneta" e del "solido d'oro"»): tondello un po' irregolare per la moneta di bassa lega, liscio per il
+     solido; busto più piccolo e in proporzione, con orecchio, occhio, ciocche a riccioli e pieghe del mantello; tutto intorno una scritta consumata e illeggibile apposta (nessuna
+     legenda vera è fra le fonti del progetto, quindi nessuna lettera); corona a raggi e diadema come prima: schema, detto nella nota delle fonti */
+  var g=el('g',{'class':'ig-moneta'},p), R=caso(corona?274:309), i;
+  var bordo=''; for(i=0;i<=90;i++){ var a0=i/90*Math.PI*2, rr=corona?100+1.1*Math.sin(3*a0+1)+.7*Math.sin(5*a0+2)+.35*Math.sin(9*a0):100; bordo+=(i?'L':'M')+r1(Math.cos(a0)*rr)+' '+r1(Math.sin(a0)*rr); }
+  bordo+='Z'; el('path',{d:bordo,transform:'translate(0,6)',fill:'url(#'+id+'-o)'},g); el('path',{d:bordo,fill:'url(#'+id+')'},g);      // lo spessore e la faccia
+  el('path',{d:bordo,transform:'scale(.985)',fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':1.5},g);
+  var pe=el('g',null,g); for(i=0;i<64;i++){ var a=i/64*Math.PI*2, x=Math.cos(a)*92, y=Math.sin(a)*92; el('circle',{cx:r1(x+.7),cy:r1(y+.8),r:2,fill:'rgba(0,0,0,.25)'},pe); el('circle',{cx:r1(x),cy:r1(y),r:2,fill:'rgba(255,255,255,.38)'},pe); }
+  var leg='', n0=0; for(var aa=142;aa<398;aa+=4.6){ if(R()<.16){ aa+=3; continue; } var b0=aa*Math.PI/180, h0=6+R()*2.2, tip=R(), ca=Math.cos(b0), sa=Math.sin(b0), rI=78, rE=rI+h0;      // segni consumati, senza lettere
+    leg+=tip<.6?'M'+r1(ca*rI)+' '+r1(sa*rI)+' L'+r1(ca*rE)+' '+r1(sa*rE):tip<.85?'M'+r1(ca*rI)+' '+r1(sa*rI)+' Q'+r1(ca*(rI+h0/2)-sa*3)+' '+r1(sa*(rI+h0/2)+ca*3)+' '+r1(ca*rE)+' '+r1(sa*rE):'M'+r1(ca*(rI+h0*.5)-sa*1.6)+' '+r1(sa*(rI+h0*.5)+ca*1.6)+' l'+r1(sa*3.2)+' '+r1(-ca*3.2); n0++; }
+  el('path',{d:leg,transform:'translate(.8,.9)',fill:'none',stroke:'rgba(0,0,0,.3)','stroke-width':1.9,'stroke-linecap':'round'},g); el('path',{d:leg,fill:'none',stroke:'rgba(255,255,255,.42)','stroke-width':1.3,'stroke-linecap':'round'},g);
   /* busto di profilo verso destra col mantello sulle spalle; barba corta solo sulla moneta del III secolo (schema, nessun imperatore preciso) */
-  var busto='M-16 22 C-34 14 -40 -8 -36 -26 C-32 -48 -12 -60 8 -56 C22 -53 30 -42 30 -30 C31 -26 33 -24 32 -21 L40 -8 C38 -5 35 -4 33 -4 C34 -1 34 1 32 2 C34 4 33 6 31 7 C32 14 26 20 16 21 C12 24 12 28 14 32 C18 36 26 40 34 44 C46 50 54 62 56 80 L-58 80 C-56 60 -46 46 -30 40 C-22 36 -18 30 -16 22 Z';
-  el('path',{d:busto,transform:'translate(2.2,2.6)',fill:'rgba(0,0,0,.3)'},g); el('path',{d:busto,transform:'translate(-1.4,-1.6)',fill:'rgba(255,255,255,.45)'},g);
-  el('path',{d:busto,fill:'url(#'+id+')'},g); el('path',{d:busto,fill:'rgba(0,0,0,.06)'},g);
-  var dett='M20 -23 q4 -2.4 7 0 M-12 -18 c-4 3 -4 9 0 12 M-28 -30 c4 -5 10 -6 15 -3 M-30 -14 c4 -5 10 -6 15 -3 M-22 0 c4 -4 9 -5 13 -2 M-4 -44 c4 -4 10 -5 15 -2 '+(corona?'M14 10 c2 3 6 4 10 2 M8 16 c2 3 6 4 10 2 M18 2 c2 2 5 3 8 2':'')+
-    ' M-40 58 C-20 50 0 52 22 60 M-34 72 C-12 63 14 65 38 76 M-6 40 C-2 46 4 50 12 50';
-  el('path',{d:dett,fill:'none',stroke:'rgba(0,0,0,.26)','stroke-width':2.2,'stroke-linecap':'round'},g);
-  el('path',{d:dett,transform:'translate(-.9,-.9)',fill:'none',stroke:'rgba(255,255,255,.32)','stroke-width':1.3,'stroke-linecap':'round'},g);
-  el('circle',{cx:-22,cy:50,r:4.2,fill:'none',stroke:'rgba(0,0,0,.28)','stroke-width':2},g);
-  if(corona){ var cr=el('g',null,g); for(var j=0;j<8;j++){ var b=(-162+j*16)*Math.PI/180, r0=37, r2=56, w=.1, cy0=-20;
+  var busto='M-18 26 C-31 18 -36 0 -34 -18 C-32 -40 -16 -52 2 -52 C16 -52 26 -45 27 -35 C28 -30 29 -27 32 -23 L37 -14 C35 -12 33 -11.5 32 -11.5 C33 -9.5 33 -8 31 -7 C33 -5 32 -3 30 -2.5 C31 3 28 7 21 8.5 C16 10 13 14 13 20 C15 27 23 31 33 35 C48 41 56 56 58 74 L-60 74 C-58 56 -47 43 -31 37 C-24 33 -19 30 -18 26 Z';
+  el('path',{d:busto,transform:'translate(2.2,2.6)',fill:'rgba(0,0,0,.32)'},g); el('path',{d:busto,transform:'translate(-1.4,-1.6)',fill:'rgba(255,255,255,.5)'},g);
+  el('path',{d:busto,fill:'url(#'+id+')'},g); el('path',{d:busto,fill:'rgba(0,0,0,.05)'},g);
+  var ricci=''; [11,17.5,24].forEach(function(rc,k){ for(var ag=150+k*7;ag<318;ag+=21){ var u=ag*Math.PI/180, v=(ag+13)*Math.PI/180; ricci+='M'+r1(-4+Math.cos(u)*rc)+' '+r1(-20+Math.sin(u)*rc)+' A'+rc+' '+rc+' 0 0 1 '+r1(-4+Math.cos(v)*rc)+' '+r1(-20+Math.sin(v)*rc)+' '; } });      // le ciocche: archi corti attorno alla nuca, nessun segno che somigli a una lettera
+  var dett=ricci+'M-6 -22 c-4.5 1 -5.5 8 -1 11 c2.5 1.5 4 -1 2.5 -3 M22 -26 q3.5 -1.6 6.5 .4 M21 -31 q4 -2 8 0 '+(corona?'M12 0 c2 3 6 4 10 2 M6 7 c2 3 6 4 9 2 M16 -6 c2 2 5 3 8 2 M-2 5 c2 3 5 4 8 3':'')+      // orecchio, occhio, sopracciglio; la barba corta col tondello di bassa lega
+    ' M-44 56 C-24 47 -2 49 22 57 M-38 68 C-14 59 14 61 40 70 M-8 37 C-3 44 4 47 13 47 M30 44 C36 52 40 60 42 72';      // le pieghe del mantello
+  el('path',{d:dett,fill:'none',stroke:'rgba(0,0,0,.28)','stroke-width':2,'stroke-linecap':'round'},g);
+  el('path',{d:dett,transform:'translate(-.9,-.9)',fill:'none',stroke:'rgba(255,255,255,.34)','stroke-width':1.2,'stroke-linecap':'round'},g);
+  el('circle',{cx:-24,cy:46,r:4,fill:'none',stroke:'rgba(0,0,0,.3)','stroke-width':2},g); el('circle',{cx:-24.8,cy:45.2,r:4,fill:'none',stroke:'rgba(255,255,255,.3)','stroke-width':1},g);      // la fibula del mantello
+  if(corona){ var cr=el('g',null,g); for(var j=0;j<9;j++){ var b=(-166+j*15)*Math.PI/180, r0=32, r2=50, w=.09, cy0=-20;
       var pts=[[Math.cos(b-w)*r0,Math.sin(b-w)*r0+cy0],[Math.cos(b)*r2,Math.sin(b)*r2+cy0],[Math.cos(b+w)*r0,Math.sin(b+w)*r0+cy0]].map(xy).join(' ');
-      el('polygon',{points:pts,transform:'translate(1.6,1.8)',fill:'rgba(0,0,0,.26)'},cr); el('polygon',{points:pts,fill:'url(#'+id+')',stroke:'rgba(255,255,255,.35)','stroke-width':.8},cr); }
-    el('path',{d:'M-36 -22 C-30 -44 -6 -56 16 -50 C22 -48 26 -44 28 -40',fill:'none',stroke:'rgba(0,0,0,.3)','stroke-width':4,'stroke-linecap':'round'},g); }
-  else { el('path',{d:'M-36 -20 C-30 -42 -6 -54 16 -48 C22 -46 26 -42 28 -38',fill:'none',stroke:'rgba(0,0,0,.25)','stroke-width':5,'stroke-linecap':'round'},g);
-    el('path',{d:'M-36 -20 C-30 -42 -6 -54 16 -48 C22 -46 26 -42 28 -38',fill:'none',stroke:'rgba(255,255,255,.5)','stroke-width':2.2,'stroke-dasharray':'2 5','stroke-linecap':'round'},g);
-    el('path',{d:'M-37 -20 c-6 4 -8 10 -6 16 M-37 -20 c-3 6 -2 12 1 17',fill:'none',stroke:'rgba(0,0,0,.25)','stroke-width':1.8,'stroke-linecap':'round'},g); }
+      el('polygon',{points:pts,transform:'translate(1.4,1.6)',fill:'rgba(0,0,0,.28)'},cr); el('polygon',{points:pts,fill:'url(#'+id+')',stroke:'rgba(255,255,255,.4)','stroke-width':.8},cr); }
+    el('path',{d:'M-33 -24 C-28 -42 -6 -51 14 -47 C20 -45 24 -41 26 -37',fill:'none',stroke:'rgba(0,0,0,.32)','stroke-width':3.6,'stroke-linecap':'round'},g);
+    el('path',{d:'M-34 -23 c-7 3 -11 9 -10 15 M-34 -23 c-4 5 -4 11 -1 15',fill:'none',stroke:'rgba(0,0,0,.26)','stroke-width':1.8,'stroke-linecap':'round'},g); }      // i nastri della corona dietro la nuca
+  else { el('path',{d:'M-34 -20 C-28 -40 -6 -49 14 -45 C20 -43 24 -39 26 -35',fill:'none',stroke:'rgba(0,0,0,.25)','stroke-width':5,'stroke-linecap':'round'},g);
+    el('path',{d:'M-34 -20 C-28 -40 -6 -49 14 -45 C20 -43 24 -39 26 -35',fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':2.4,'stroke-dasharray':'.1 4.6','stroke-linecap':'round'},g);      // il diadema (schema, come prima)
+    el('path',{d:'M-35 -20 c-6 4 -8 10 -6 16 M-35 -20 c-3 6 -2 12 1 17',fill:'none',stroke:'rgba(0,0,0,.25)','stroke-width':1.8,'stroke-linecap':'round'},g); }
   el('circle',{cx:0,cy:0,r:100,fill:'url(#ig-luccica)','class':'ig-luccica'},g);
   return g;
 }
@@ -724,6 +730,11 @@ function naviDefs(defs){
     el('path',{d:'M-21.5 -9.6 C-21 -3.6 -16 2.6 -7 3.2 L9 3.2 C15.5 3 19.6 -1.6 21.6 -8.3 L20 -8.7 C12 -6.6 -6 -6 -20 -10.1 Z',fill:c.scafo},g);
     el('path',{d:'M-20.4 -9.2 C-6 -5.6 12 -6.1 20.6 -8.1 L20.2 -6.5 C12 -4.5 -6 -3.9 -20 -7.3 Z',fill:c.fascia},g);
     el('path',{d:'M-19.4 -4.5 C-8 -1.5 9 -1.7 19.3 -4.3',fill:'none',stroke:c.filo,'stroke-width':.7,opacity:.85},g);
+    /* 7 dicembre 2026 (l'utente: «Migliora la qualità delle navi», poi «Puoi fare di meglio»): solo resa, nessuna forma nuova. Il riflesso dello scafo sull'acqua, il filo scuro sopra
+       il cinto, da vicino i comenti del fasciame e l'ombra lungo il lato della vela; la vela con un lume chiaro in alto */
+    if(det) el('path',{d:'M-21.5 -9.6 C-21 -3.6 -16 2.6 -7 3.2 L9 3.2 C15.5 3 19.6 -1.6 21.6 -8.3 L20 -8.7 C12 -6.6 -6 -6 -20 -10.1 Z',transform:'translate(0,6.6) scale(1,-.42)',fill:c.scafo,opacity:.2},g);
+    el('path',{d:'M-20.4 -9.2 C-6 -5.6 12 -6.1 20.6 -8.1',fill:'none',stroke:c.scuro,'stroke-width':.7,opacity:.8},g);
+    if(q==='v') el('path',{d:'M-19.6 -1.6 C-10 1.2 8 1.2 18.4 -1.4 M-15.6 1.4 C-8 2.6 6 2.6 14.2 1.6',fill:'none',stroke:c.scuro,'stroke-width':.45,opacity:.55},g);
     el('path',{d:'M-18.2 -9.7 L-18.2 -13.4 L-11.4 -12.4 L-11.4 -8.2 Z',fill:c.casa},g);
     el('path',{d:'M-18.8 -13.6 L-10.9 -12.4',stroke:c.scuro,'stroke-width':.8,'stroke-linecap':'round'},g);
     /* il collo di cigno a poppa e il timone di questo lato */
@@ -737,6 +748,8 @@ function naviDefs(defs){
     /* la vela quadra, gonfia, in due toni, con le cuciture verticali (dove corrono gli imbrogli) e, da vicino, i rinforzi orizzontali */
     el('path',{d:'M-14 -33 Q-1 -34.6 12 -33 Q14.2 -22 12 -11.4 Q-1 -9.9 -14 -11.4 Q-16.1 -22 -14 -33 Z',fill:c.vela},g);
     el('path',{d:'M-1 -34.2 Q5.5 -33.9 12 -33 Q14.2 -22 12 -11.4 Q5.5 -10.6 -1 -10.5 Z',fill:c.ombra},g);
+    el('path',{d:'M-13 -31.4 Q-1 -32.8 11 -31.4 Q11.6 -28.6 11.2 -26 Q-1 -27.6 -13.4 -26 Q-13.6 -28.8 -13 -31.4 Z',fill:'rgba(255,255,255,.28)'},g);
+    if(det) el('path',{d:'M12 -33 Q14.2 -22 12 -11.4',fill:'none',stroke:c.cuci,'stroke-width':1.4},g);
     if(det){ var cu='';
       [-9.5,-5,3.5,8].forEach(function(x){ cu+='M'+x+' -33.7 Q'+(x-.8)+' -22 '+x+' -10.9 '; });
       if(q==='v') [-27,-21.5,-16].forEach(function(y){ cu+='M-14.7 '+y+' Q-1 '+(y-1.3)+' 12.9 '+y+' '; });
@@ -762,7 +775,7 @@ function naviDefs(defs){
    a quello delle vicine, né nella fila né fra una fila e l'altra (provato a 369 x 477, 369 x 560, 860 x 520, 540 x 250). Le navi in più si tolgono dalle file più piene.
    Nei posti, x è il centro dell'ingombro spostato di 2 unità e y la linea d'acqua, 7 unità sopra il fondo dell'ingombro. */
 function postiFlotta(x0,y0,w,h,n){
-  var LW=58, LH=45, G=.7, best=null, R, k, s0, cnt, tot, sc;
+  var LW=58, LH=45, G=1.1, best=null, R, k, s0, cnt, tot, sc;      // G: quanto crescono le file davanti (7 dicembre 2026: da 0,7 a 1,1, navi vicine più grandi; l'ingombro resta controllato qui sotto)
   for(R=3;R<=16;R++){
     sc=[]; var sum=0; for(k=0;k<R;k++){ sc.push(1+G*(R>1?k/(R-1):1)); sum+=sc[k]; }
     s0=h/(LH*sum); cnt=sc.map(function(f){ return Math.floor(w/(LW*s0*f)); }); tot=cnt.reduce(function(a,b){ return a+b; },0);
@@ -1142,11 +1155,11 @@ function scenaRecinto(tav,defs,tv,oz,oriz2,ST){
   var brace=el('ellipse',{cx:r1(cx),cy:r1(cy+ry*.05),rx:r1(rx*.78),ry:r1(ry*.95),fill:'url(#ig-ca-brace)','class':'ig-ca-brace',opacity:ST?.85:0},tav);
   var NC=24, cDietro=[], cDavanti=[]; for(i=0;i<NC;i++){ var a=i/NC*Math.PI*2, p=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry], d=Math.sin(a)<0; (d?cDietro:cDavanti).push({p:p,s:(.72+.28*(Math.sin(a)+1)/2)*Math.max(.7,rx/220),y:p[1]}); }
   cDietro.sort(function(a,b){ return a.y-b.y; }).forEach(function(c){ carroLato(tav,c.p,c.s,true); });
-  var sS=Math.max(.7,rx/(oriz2?260:170)), sR=sS*(oriz2?1.55:1.4), yR=cy+(oriz2?14:12)*sS;      // il rogo grande, al centro del recinto (24 novembre 2026, l'utente: «il rogo delle selle deve essere visibile»)
+  var sS=Math.max(.7,rx/(oriz2?260:170)), sR=sS*(oriz2?1.9:1.7), yR=cy+(oriz2?14:12)*sS;      // il rogo grande, al centro del recinto (24 novembre 2026, l'utente: «il rogo delle selle deve essere visibile»; 7 dicembre 2026 ancora più grande, da 1,55 e 1,4)
   el('ellipse',{cx:r1(cx),cy:r1(yR+2*sR),rx:r1(62*sR),ry:r1(9*sR),'class':'ig-ca-rogo-ombra'},tav);
   var R=rogoSelle(tav,cx,yR,sR);
   /* Attila, a sinistra del rogo; il nome sopra la testa, dove nessuno lo copre */
-  var hA=Math.max(36,56*sS), xA=cx-52*sR-20*sS, attila=el('g',{'class':'ig-ca-attila'+(ST?' vis':''),transform:'translate('+r1(xA)+','+r1(yR)+')'},tav);
+  var hA=Math.max(36,56*sS), xA=oriz2?cx-52*sR-20*sS:cx-40*sR, yA=oriz2?yR:yR+22*sS, attila=el('g',{'class':'ig-ca-attila'+(ST?' vis':''),transform:'translate('+r1(xA)+','+r1(yA)+')'},tav);      // sul telefono in piedi, davanti al rogo: a sinistra toccava un carro e un arciere
   guerriero(attila,hA,{cl:'notte oro',mantello:true,elmo:false}); tx(attila,0,-hA-8,'ig-ca-et-n vis','Attila','middle');
   /* gli arcieri, lungo i carri e lontani dal centro: tirano verso fuori */
   var arcieri=[]; [[-.8,-.18],[.78,-.22],[-.66,.42],[.62,.46],[.9,.16],[.12,.7]].forEach(function(q,ii){ var p=[cx+q[0]*rx,cy+q[1]*ry], v=q[0]<0?-1:1, g=el('g',{transform:'translate('+xy(p)+')'},tav);
@@ -2411,20 +2424,22 @@ function disegnaAdrianopoli(svg,S,W,H){
     el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14,fill:primo?'url(#ig-ad-notte)':'url(#ig-ad-fiamme)','class':'ig-m-carta-fondo'},g);
     var cp=el('clipPath',{id:'ig-ad-cc'+tipo},defs); el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14},cp); var art=el('g',{'clip-path':'url(#ig-ad-cc'+tipo+')'},g);
     tx(g,x+16,y+26,'ig-m-c-tit',primo?'UNA VERSIONE':'ALTRI DICONO'); var so=tx(g,x+16,y+43,'ig-m-c-sot',primo?'Ammiano XXXI 13, 12':'Ammiano XXXI 13, 14-16');
-    var voci=primo?['una freccia, al buio','il corpo non si trovò']:['una casa a due piani','i Goti le danno fuoco','uno si salta giù e racconterà'];
-    voci=primo?voci:['una casa a due piani','i Goti le danno fuoco','uno salta giù: racconterà'];
+    var voci=primo?['fra i soldati semplici','una freccia, al buio','il corpo non si trovò']:['ferito, in una casa a due piani','i Goti le danno fuoco','uno salta giù: racconterà'];
     var impila=(w-32)/voci.length<175, foot=impila?voci.length*20+16:36, ax=x+16, ay=y+54, aw=w-32, ah=h-54-foot;
     o.passi=passi(g,x+16,y+h-foot+(impila?14:20),w-32,voci,true,impila);
     var suolo=ay+ah*.84;
     if(primo){
       el('path',{d:'M'+r1(x)+' '+r1(suolo)+' Q'+r1(x+w*.3)+' '+r1(suolo-ah*.05)+' '+r1(x+w*.55)+' '+r1(suolo+2)+' T'+r1(x+w)+' '+r1(suolo-3)+' V'+r1(y+h)+' H'+r1(x)+' Z','class':'ig-ad-c-suolo'},art);
-      var Rs=caso(9), hu=Math.max(16,ah*.2), sold=[];
-      for(var q=0;q<11;q++){ var sx=ax+aw*(.05+q*.09)+(Rs()-.5)*10; if(Math.abs(sx-(ax+aw*.58))<aw*.05) continue; var gi=Rs()<.35, om=omino(art,hu*(.75+Rs()*.3),'vis ig-ad-ombra');
+      /* 7 dicembre 2026 (l'utente: «migliora la parte della morte di Valente, puoi fare di meglio»): soldati e imperatore come sagome di guerrieri, più grandi; Valente col mantello
+         e un alone, «fra i soldati semplici» (Ammiano XXXI 13, 12); la freccia con l'asta e le penne. Nulla di più di ciò che Ammiano dice */
+      var Rs=caso(9), hu=Math.max(18,ah*.26), sold=[];
+      for(var q=0;q<11;q++){ var sx=ax+aw*(.05+q*.09)+(Rs()-.5)*10; if(Math.abs(sx-(ax+aw*.58))<aw*.07) continue; var gi=Rs()<.35, om=el('g',{'class':'ig-ad-sold'},art); guerriero(om,hu*(.8+Rs()*.25),{cl:'notte',verso:Rs()<.5?-1:1,elmo:true});
         om.setAttribute('transform','translate('+r1(sx)+','+r1(suolo+2+Rs()*6)+')'+(gi?' rotate('+r1(70+Rs()*25)+')':'')); sold.push(om); }
-      var vx=ax+aw*.58, vy=suolo+3; o.val=el('g',{transform:'translate('+r1(vx)+','+r1(vy)+')'},art); o.valI=el('g',{'class':'ig-ad-valente'},o.val); omino(o.valI,hu*1.05,'vis porpora');
-      o.vT=tx(art,vx,vy-hu*1.25,'ig-ad-c-et','Valente?','middle');
+      var vx=ax+aw*.58, vy=suolo+3; o.alone=el('ellipse',{cx:r1(vx),cy:r1(vy-hu*.5),rx:r1(hu*.62),ry:r1(hu*.72),'class':'ig-ad-alone'},art);
+      o.val=el('g',{transform:'translate('+r1(vx)+','+r1(vy)+')'},art); o.valI=el('g',{'class':'ig-ad-valente'},o.val); guerriero(o.valI,hu*1.1,{cl:'porpora',mantello:true,elmo:false});
+      o.vT=tx(art,vx,vy-hu*1.3,'ig-ad-c-et','Valente?','middle');
       var p0=[ax+aw*.04,ay+ah*.06], p1=[vx-hu*.05,vy-hu*.7]; o.fr=el('path',{d:'M'+xy(p0)+' Q'+xy([lerp(p0[0],p1[0],.55),p0[1]-ah*.02])+' '+xy(p1),'class':'ig-ad-scia'},art); scopri(o.fr);
-      o.fp=el('path',{d:'M3 0 L-6 -3.5 L-4 0 L-6 3.5 Z','class':'ig-ad-punta'},art);
+      o.fp=el('g',{'class':'ig-ad-punta'},art); el('path',{d:'M3 0 L-6 -3.5 L-4 0 L-6 3.5 Z'},o.fp); el('path',{d:'M-4 0 H-26 M-19 0 l-6 -4 M-19 0 l-6 4 M-23 0 l-6 -4 M-23 0 l-6 4','class':'ig-ad-punta-a'},o.fp);      // la freccia intera: punta, asta, penne
       o.perso=el('g',{'class':'ig-ad-perso',transform:'translate('+r1(vx)+','+r1(vy)+') rotate(-82)'},art); omino(o.perso,hu*1.05,'vis');
       for(q=0;q<16;q++){ var lx=ax+Rs()*aw, ly=suolo+4+Rs()*(y+h-foot-suolo-8), la=(Rs()<.5?-1:1)*(18+Rs()*30), ll=hu*(.45+Rs()*.5); el('line',{x1:r1(lx),y1:r1(ly),x2:r1(lx+Math.sin(la*Math.PI/180)*ll),y2:r1(ly-Math.cos(la*Math.PI/180)*ll),'class':'ig-ad-asta'},art); }
       if(w>=300) tx(art,x+w-16,y+26,'ig-ad-c-nota-r','notte senza luna','end');
@@ -2446,6 +2461,9 @@ function disegnaAdrianopoli(svg,S,W,H){
       o.fiamme=[]; for(var fi=0;fi<7;fi++){ var fg=el('g',{transform:'translate('+r1(hx+hw*(-.02+fi*.17))+','+r1(suolo)+')'},art), fl=el('g',null,fg); el('path',{d:FIAMMA,'class':'ig-ad-fiamma grande'},fl); el('path',{d:FIAMMA,'class':'ig-ad-fiamma cuore',transform:'translate(0,2) scale(.55)'},fl); o.fiamme.push({g:fl,s:hs/12*(fi%2?.5:.68)}); }
       var pj0=[hx+hw*.8,top+hs*.62], pj1=[hx+hw*1.32,suolo+2]; o.salto=el('path',{d:'M'+xy(pj0)+' Q'+xy([hx+hw*1.12,top-hs*.2])+' '+xy(pj1),'class':'ig-ad-traiett'},art); o.saltoL=lungo(o.salto);
       o.saltatore=omino(art,hu2,'porpora-chiaro');
+      o.porto=el('g',{'class':'ig-ad-porto'},art); omino(o.porto,hu2,'vis ig-ad-ombra'); var pv=omino(o.porto,hu2*1.05,'vis porpora'); pv.setAttribute('transform','translate('+r1(hu2*1.05)+','+r1(-hu2*.56)+') rotate(-90)');      // «Altri dicono»: Valente ferito portato alla casa (Ammiano XXXI 13, 14-16, nel commento di ADRIANOPOLI); chi lo porta e quanti sono, schema
+      var p2=omino(o.porto,hu2,'vis ig-ad-ombra'); p2.setAttribute('transform','translate('+r1(hu2*1.1)+',0)'); tx(o.porto,hu2*.55,-hu2*1.05,'ig-ad-c-et vis','Valente, ferito','middle');
+      o.portoX=[ax+aw*.04,hx+hw*.5-hu2*.55,suolo+2];
       o.nota=el('text',{x:r1(x+w-16),y:r1(ay+16),'class':'ig-ad-c-nota','text-anchor':'end'},art); avvolgi(o.nota,'preso, poi fuggì e tornò dai Romani',Math.min(aw*.42,220),16); [].forEach.call(o.nota.childNodes,function(c){ c.setAttribute('x',r1(x+w-16)); });
     }
     return o;
@@ -2515,7 +2533,8 @@ function disegnaAdrianopoli(svg,S,W,H){
     quote.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===quote.length-1||t<quote[ii+1].t)); });
     /* C */
     cls(gCm,'vis',t>=T.c1-300&&t<T.d1-300); cls(K1.g,'vis',t>=T.c1-300); cls(K2.g,'vis',t>=T.c2-300); cls(K1.g,'pieno',t<T.c2); cls(K2.g,'pieno',t>=T.c2);
-    K1.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c1+500+ii*2900); }); K2.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c2+500+ii*1700); });
+    K1.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c1+300+ii*1900); }); cls(K1.alone,'vis',t>=T.c1+300&&t<T.c1+2400);
+    var fpo=E.io(fase(t,T.c2+100,T.c2+1500)); fissa(K2.porto,'transform','translate('+r1(lerp(K2.portoX[0],K2.portoX[1],fpo))+','+r1(K2.portoX[2])+')'); cls(K2.porto,'vis',t>=T.c2-200&&t<T.c2+1700); K2.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c2+500+ii*1700); });      // Valente portato dentro, prima che arrivino i Goti
     var ff=E.io(fase(t,T.c1+1000,T.c1+2300)); traccia(K1.fr,ff); var fa=puntoA(K1.fr,Math.max(0,K1.fr._L*ff-4)), fb2=puntoA(K1.fr,Math.max(4,K1.fr._L*ff));
     fissa(K1.fp,'transform','translate('+xy(fb2)+') rotate('+r1(Math.atan2(fb2[1]-fa[1],fb2[0]-fa[0])*180/Math.PI)+')'); cls(K1.fp,'vis',ff>.03&&ff<1);
     var cad=E.io(fase(t,T.c1+2300,T.c1+3100)); fissa(K1.valI,'transform',cad>0?'rotate('+r1(-cad*82)+')':''); cls(K1.val,'via',t>=T.c1+3900); cls(K1.perso,'vis',t>=T.c1+3900); cls(K1.vT,'vis',t>=T.c1+300&&t<T.c1+3900); cls(K1.nota,'vis',t>=T.c1+4200);
@@ -2763,7 +2782,7 @@ function disegnaCatalaunici(svg,S,W,H){
     /* C */
     cls(gC,'vis',t>=T.c1-300&&t<T.d1-300);
     arcieri.forEach(function(a){ cls(a,'vis',t>=T.c1+600); }); trombe.forEach(function(a){ cls(a,'vis',t>=T.c1+300&&t<T.c3); });
-    sel.forEach(function(s,ii){ cls(s,'vis',t>=T.c2+600+ii*170); }); cls(tRogo,'vis',t>=T.c2+3200); cls(attila,'vis',t>=T.c1+200);
+    sel.forEach(function(s,ii){ cls(s,'vis',t>=T.c2+200+ii*90); }); cls(tRogo,'vis',t>=T.c2+1400); cls(attila,'vis',t>=T.c1+200);      // le selle si ammucchiano più in fretta e il cartellino arriva prima: il rogo resta in vista per tutto il quadro e per Torismondo
     fissa(brace,'opacity',r1((.45+.35*E.io(fase(t,T.c2+1200,T.c2+3400)))*100)/100);      // una luce ferma: il rogo non è acceso (Giordane: lo aveva preparato)
     var pc=E.io(fase(t,T.c3+400,T.c3+5000)); fissa(corteo,'transform',pc>0?'translate('+r1(-pc*tv[2]*.22)+',0)':''); cls(corteo,'vis',t>=T.c3+200);
     SQ.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===SQ.length-1||t<SQ[ii+1].t)); });
@@ -3242,19 +3261,20 @@ function disegnaAcquedotti(svg,S,W,H){
      (in src/testi/vita-roma-fonti.md): le funi da una riva all'altra; due barche legate affiancate, a due piedi l'una dall'altra, dove la corrente esce più forte
      dall'arcata del ponte; due mulini su ogni barca e la ruota appesa fra le due; altre coppie dietro, in fila verso valle (prima le coppie stavano una accanto all'altra).
      Schema: il numero delle coppie (tre), le misure, la forma dei mulini e delle ruote */
-  var rvH=vb[3]*.15, aq0=vb[1]+rvH, aq1=vb[1]+vb[3]-rvH, aqM=(aq0+aq1)/2, bs=Math.min(vb[2]/250,(aq1-aq0)/56), ptW=Math.max(12,vb[2]*.07), arc=(aq1-aq0)*.36;
+  var rvH=Math.max(17,vb[3]*.15), aq0=vb[1]+rvH, aq1=vb[1]+vb[3]-rvH, aqM=(aq0+aq1)/2, bs=Math.min(vb[2]/250,(aq1-aq0)/56), ptW=Math.max(12,vb[2]*.07), arc=(aq1-aq0)*.36;
   for(i=0;i<8;i++){ var ox2=vb[0]+ptW+i*vb[2]*.13, on=el('path',{d:'M'+r1(ox2)+' '+r1(aq0-20)+' q3 10 0 20 t0 20 t0 20 t0 20 t0 20 t0 20 t0 20 t0 20','class':'ig-aq-v-onda x'},vin); on.style.animationDelay=(-i*.35)+'s'; }
   [-1,1].forEach(function(sy){ el('path',{d:'M'+r1(vb[0]+ptW)+' '+r1(aqM+sy*arc*.5)+' L'+r1(vb[0]+vb[2])+' '+r1(aqM+sy*arc*1.1),'class':'ig-aq-v-filo'},vin); });      // la corrente dell'arcata, che si allarga verso valle
   el('rect',{x:r1(vb[0]),y:r1(vb[1]),width:r1(vb[2]),height:r1(rvH),'class':'ig-aq-v-riva'},vin); el('rect',{x:r1(vb[0]),y:r1(aq1),width:r1(vb[2]),height:r1(rvH),'class':'ig-aq-v-riva'},vin);
   [[aq0-2,aqM-arc/2],[aqM+arc/2,aq1+2]].forEach(function(p){ el('rect',{x:r1(vb[0]),y:r1(p[0]),width:r1(ptW),height:r1(p[1]-p[0]),'class':'ig-aq-v-ponte'},vin); });      // il ponte: le pile, e fra le due l'arcata
+  [['ig-aq-v-catena-f'],['ig-aq-v-catena']].forEach(function(k){ el('path',{d:'M'+r1(vb[0]+ptW*.45)+' '+r1(aq0-3)+' V'+r1(aq1+3),'class':k[0]},vin); });      // la catena di ferro tesa a monte del ponte contro alberi e cadaveri gettati dai Goti (Procopio V 19; riserva 846)
   tx(vin,vb[0]+4,vb[1]+rvH*.72,'ig-aq-v-ponte-t','il ponte');
   var coppie=[]; [.33,.6,.87].forEach(function(fx,j){ var cx2=vb[0]+ptW+(vb[2]-ptW)*fx-26*bs, g=el('g',{transform:'translate('+r1(cx2)+','+r1(aqM)+') scale('+Math.round(bs*100)/100+')'},vin);
-    el('path',{d:'M-30 '+r1(-(aq1-aq0)/2/bs-6)+' V'+r1((aq1-aq0)/2/bs+6),'class':'ig-aq-v-fune'},g);      // la fune da una riva all'altra, a cui la coppia è legata
+    el('path',{d:'M-30 '+r1(-(aq1-aq0)/2/bs)+' V'+r1((aq1-aq0)/2/bs),'class':'ig-aq-v-fune'},g);      // la fune da una riva all'altra, a cui la coppia è legata: si ferma sul bordo delle rive, così non passa sopra la scritta della riva bassa
     [-1,1].forEach(function(sy){ var y=sy*11; el('path',{d:'M-26 '+(y-6)+' Q-33 '+y+' -26 '+(y+6)+' L24 '+(y+6)+' Q30 '+y+' 24 '+(y-6)+' Z','class':'ig-aq-v-barca'},g);
       [-19,5].forEach(function(x){ el('rect',{x:x,y:y-4.5,width:12,height:9,rx:1.2,'class':'ig-aq-v-casa'},g); }); });      // due mulini per barca
     var rv=el('g',{'class':'ig-aq-v-ruota x'},g); el('rect',{x:-8,y:-5,width:16,height:10,rx:1.5,'class':'ig-aq-v-ruota-o'},rv); for(var q2=-6.75;q2<=6.75;q2+=4.5) el('line',{x1:q2,x2:q2,y1:-5,y2:5,'class':'ig-aq-v-pala'},rv); rv.style.animationDelay=(-j*.3)+'s';
     el('line',{x1:0,x2:0,y1:-14,y2:14,'class':'ig-aq-v-asse'},g); coppie.push(g); });
-  var vt=tx(gV,vb[0]+8,vb[1]+vb[3]-rvH*.3,'ig-aq-v-t','','start'); adatta(vt,'funi, barche, mulini e ruota da Procopio; numero e misure: ipotesi',vb[2]-16,{righe:1,min:10}); if(largo(vt)>vb[2]-16) adatta(vt,'numero e forma: ipotesi',vb[2]-16,{righe:1,min:10});
+  var vt=tx(gV,vb[0]+8,vb[1]+vb[3]-rvH*.3,'ig-aq-v-t','','start'); adatta(vt,'funi, barche, mulini, ruota e catena da Procopio; numero e misure: ipotesi',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero e forma: ipotesi',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero: ipotesi',vb[2]-16,{righe:1,min:12});
   el('rect',{x:r1(vb[0]),y:r1(vb[1]),width:r1(vb[2]),height:r1(vb[3]),rx:10,'class':'ig-aq-v-cornice'},gV);
   var vtitF=el('rect',{rx:8,'class':'ig-aq-v-tit-f'},gV), vtit=tx(gV,vb[0]+10,vb[1]-9,'ig-aq-v-tit','I mulini sulle barche di Belisario');
   if(largo(vtit)>vb[2]) vtit.textContent='Mulini sulle barche'; nelRiquadro(vtit,mb,8);
@@ -4078,7 +4098,7 @@ var CIELO={ titolo:"Il cielo, il fiume, la malattia", sotto:"Epidemie, piene del
     ["847","La scossa è avvertita con forza in città, ma il Liber Pontificalis non descrive danni. Il crollo del lato sud del Colosseo, già smontato in gran parte, gli viene attribuito: è un'ipotesi."]],
   copertina:function(cop){ var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 220 52'); sv.setAttribute('class','ig-ci-cop'); sv.setAttribute('aria-hidden','true');
     ['cielo','fiume','terra','malattia'].forEach(function(f,j){ var g=el('g',{transform:'translate('+(26+j*56)+',26)'},sv); el('circle',{r:21,'class':'ig-ci-ev-c '+f},g); glifo(g,f,13,true); }); cop.insertBefore(sv,cop.firstChild); },      // la copertina: i quattro segni
-  fonte:"Tappe del 251, 537, 542, 589 e 801 di questa pagina, con le loro voci (Cipriano, Cassiodoro, Procopio, Gregorio di Tours, Annali del regno dei Franchi) e il riquadro «Fra storia e leggenda» del 589; per la piena dell'844, il Liber Pontificalis, vita di Sergio II, 22; scheda del Colosseo; didascalie della città per il 536, il 589 e il 791. Il peso delle epidemie è discusso, e qui non si danno numeri di morti. Schema: i disegni del 251 e del 542 (il segno della malattia); il mezzogiorno del 536, cioè il profilo di Roma (solo edifici in piedi allora: Pantheon, colonna di Traiano, Colosseo, case), le figure, il posto del sole e il «prima», un mezzogiorno qualunque; Cassiodoro scrive dell'Italia, non solo di Roma, e le fonti descrivono il sole, non una causa; i sette cortei del 590, che la pagina non nomina, partono da punti indicativi e la meta è segnata su Santa Maria Maggiore; il fronte della piena che scende da monte è una resa, come nella città in 3D; l'estensione delle piene è quella indicativa del modello della città (le zone più basse e vicine al fiume, non una ricostruzione idraulica) ed è la stessa per tutte le piene; le posizioni dei segni sono indicative; la curva chiara è la stima degli abitanti di Roma di questa pagina, con la sua fascia di incertezza, e non dice che cosa li fece calare." };
+  fonte:"Tappe del 251, 537, 542, 589 e 801 di questa pagina, con le loro voci (Cipriano, Cassiodoro, Procopio, Gregorio di Tours, Annali del regno dei Franchi) e il riquadro «Fra storia e leggenda» del 589; per la piena dell'844, il Liber Pontificalis, vita di Sergio II, 22; scheda del Colosseo; didascalie della città per il 536, il 589 e il 791. Il peso delle epidemie è discusso, e qui non si danno numeri di morti. Il segno della malattia è uno solo e non disegna un germe: dice il contagio, non quale malattia fosse. Solo per il 542 la causa è accertata: un batterio, Yersinia pestis, riconosciuto nel DNA antico (Wagner e altri, 2014). Schema: i disegni del 251 e del 542 (il segno della malattia); il mezzogiorno del 536, cioè il profilo di Roma (solo edifici in piedi allora: Pantheon, colonna di Traiano, Colosseo, case), le figure, il posto del sole e il «prima», un mezzogiorno qualunque; Cassiodoro scrive dell'Italia, non solo di Roma, e le fonti descrivono il sole, non una causa; i sette cortei del 590, che la pagina non nomina, partono da punti indicativi e la meta è segnata su Santa Maria Maggiore; il fronte della piena che scende da monte è una resa, come nella città in 3D; l'estensione delle piene è quella indicativa del modello della città (le zone più basse e vicine al fiume, non una ricostruzione idraulica) ed è la stessa per tutte le piene; le posizioni dei segni sono indicative; la curva chiara è la stima degli abitanti di Roma di questa pagina, con la sua fascia di incertezza, e non dice che cosa li fece calare." };
 function disegnaCielo(svg,S,W,H){
   var TP=window.RM_TOPO, C=(D.CURVE||{}).popolazione; if(!TP||!TP.mura||!TP.fiume||!C) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, pad=oriz?14:8, defs=el('defs',null,svg), fasi=CIELO.fasi, i, RMx=window.RM;
@@ -4140,8 +4160,8 @@ function disegnaCielo(svg,S,W,H){
       if(alto<=pb[3]-2*my||fs<=12){ var y0=pb[1]+Math.max(my,(pb[3]-alto)/2); cg.setAttribute('transform','translate('+r1(x+sg*.7)+','+r1(y0+sg*.75)+')'); t.setAttribute('y',r1(y0+yT)); c.setAttribute('y',r1(y0+yC)); return; }
       fs-=1; } }
   /* 251 e 542: le parole della fonte, in grande, col segno della malattia sopra */
-  [[0,"«Che ora il ventre, sciolto in un flusso, svuoti le forze del corpo […]: tutto questo giova a dare prova della fede.»","Cipriano, La mortalità, 14 · Cartagine, verso il 252"],
-   [4,"«In quel tempo non era facile vedere qualcuno per le strade di Bisanzio: chi aveva la fortuna di essere sano stava in casa, a curare i malati o a piangere i morti.»","Procopio, Guerre II, 23 · Costantinopoli, 542"]].forEach(function(q){
+  [[0,"«Che ora il ventre, sciolto in un flusso, svuoti le forze del corpo […]: tutto questo giova a dare prova della fede.»","Cipriano, La mortalità, 14 · Cartagine, verso il 252 · il segno dice il contagio, non quale malattia fosse"],
+   [4,"«In quel tempo non era facile vedere qualcuno per le strade di Bisanzio: chi aveva la fortuna di essere sano stava in casa, a curare i malati o a piangere i morti.»","Procopio, Guerre II, 23 · Costantinopoli, 542 · la causa: un batterio, Yersinia pestis, riconosciuto nel DNA antico"]].forEach(function(q){
     var g=pannello('malattia'); parole(g,q[1],q[2]); DIS[q[0]]=g; });
   /* 536: lo stesso mezzogiorno su Roma, prima limpido e poi velato (scena536, più sotto); le parole delle fonti compaiono quando il velo è sceso, in un biglietto
      in alto a sinistra che si misura e non scende mai sugli edifici (24 novembre 2026, l'utente: «migliora anche la parte con il cielo oscurato») */

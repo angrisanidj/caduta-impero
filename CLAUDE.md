@@ -63,7 +63,7 @@ Altri registri: `src/design/riserve.md` (difetti e buchi aperti, numerati), `src
 
 ## Stato (da aggiornare a ogni pubblicazione)
 
-- 7 dicembre 2026: versione 20261207-1943, giro «Ritocchi alle infografiche che ci sono, parte A» (ultima voce di `src/design/storia.md`; la città non è toccata). Conteggi: `MONUMENTI` 229, `CHIESE` 45, `SCHEDE` 222, `CERTEZZA` 217, tappe 59, eventi 37; case 2.385; infografiche 19; ultima riserva 845; ultima scheda di `da-guardare.md` 120.
-- Infografiche: restano i disegni (riserve 838-842: malattia, moneta e solido, navi, rogo delle selle, morte di Valente) e le nuove; consegna `src/prove/consegne/consegna-infografiche-ritocchi.md`, parte B.
+- 7 dicembre 2026: versione 20261207-2024, giri «Ritocchi alle infografiche che ci sono», parti A e B (ultime due voci di `src/design/storia.md`; la città non è toccata). Conteggi: `MONUMENTI` 229, `CHIESE` 45, `SCHEDE` 222, `CERTEZZA` 217, tappe 59, eventi 37; case 2.385; infografiche 19; ultima riserva 850; ultima scheda di `da-guardare.md` 121.
+- Infografiche: delle esistenti restano aperte le riserve 843 (casi lievi delle scritte), 844 (carta del 235 a telefono coricato), 847 (diffusione della malattia), 848 (corona e diadema delle monete senza fonte), 849 (forma delle navi senza fonte); poi le nuove (ricerca e costruzione).
 - Voti del Palatino dopo il giro: Augustana e Flavia 6, stadio 6, Tiberiana 5, Apollo 5, Vigna Barberini 6. Sospetto aperto: nell'800, sopra il Palatino, al gradino «telefono» il banco dà circa +1,3 ms (in `da-recuperare.md`): da rimisurare sull'iPhone.
 - Coda: Sessorio, terme (fascicolo `src/testi/dossier/terme-e-vie.md`, consegna `consegna-terme-e-vie.md`), teatri, vuoti della città, chiese minori, monumenti fermi a 5-6, periferie, rilievo (col livello del terreno nell'852), resa, scene, infografiche, carta e pagina, note aperte, ottimizzazione finale.
