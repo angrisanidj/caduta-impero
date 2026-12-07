@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-07T04:48:13.217Z",
- "commit": "58e12ae",
- "costruzione_ms": 27810,
+ "quando": "2026-12-07T06:44:24.023Z",
+ "commit": "cfec73a",
+ "costruzione_ms": 30778,
  "anni": {
   "235": {
    "anno": 235,
@@ -74,7 +74,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 310,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -821,7 +821,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -1028,7 +1028,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -1132,7 +1132,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -1190,7 +1190,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -1294,7 +1294,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -1662,7 +1662,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -1725,7 +1725,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -1804,7 +1804,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -1867,7 +1867,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -1930,7 +1930,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -2014,7 +2014,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -2077,7 +2077,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -2238,7 +2238,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -4573,7 +4573,7 @@
        "z": -767.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (207 m)"
+       "dove": "Santa Maria Maggiore (208 m)"
       },
       {
        "punti": 1,
@@ -5437,7 +5437,7 @@
        "z": 782.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (193 m)"
+       "dove": "Triclinio di Leone III (197 m)"
       },
       {
        "punti": 2,
@@ -5709,7 +5709,7 @@
        "z": 738.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (129 m)"
+       "dove": "Triclinio di Leone III (133 m)"
       },
       {
        "punti": 1,
@@ -6005,7 +6005,7 @@
        "z": 754.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (150 m)"
+       "dove": "Triclinio di Leone III (154 m)"
       },
       {
        "punti": 1,
@@ -6525,7 +6525,7 @@
        "z": 773.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (176 m)"
+       "dove": "Triclinio di Leone III (180 m)"
       },
       {
        "punti": 1,
@@ -6821,7 +6821,7 @@
        "z": 746,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (136 m)"
+       "dove": "Triclinio di Leone III (140 m)"
       },
       {
        "punti": 1,
@@ -7077,7 +7077,7 @@
        "z": 736.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (152 m)"
+       "dove": "Triclinio di Leone III (156 m)"
       },
       {
        "punti": 1,
@@ -7433,16 +7433,16 @@
     }
    },
    "tempi": {
-    "prepara": 1618,
-    "strade": 510,
-    "piani": 135,
-    "acquedotti": 12,
-    "appoggio": 97,
-    "scale": 53,
-    "ingressi": 39,
-    "ingombri": 463,
-    "facce": 155,
-    "gente": 149
+    "prepara": 1385,
+    "strade": 599,
+    "piani": 186,
+    "acquedotti": 14,
+    "appoggio": 161,
+    "scale": 51,
+    "ingressi": 43,
+    "ingombri": 460,
+    "facce": 150,
+    "gente": 156
    },
    "dati": {
     "tappe": 59,
@@ -7457,13 +7457,13 @@
    },
    "peso": {
     "disegni": 217,
-    "triangoli": 1844021,
-    "programmi": 68,
+    "triangoli": 1843447,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3714
+   "ms": 3835
   },
   "300": {
    "anno": 300,
@@ -7536,7 +7536,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 310,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -8283,7 +8283,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -8490,7 +8490,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -8594,7 +8594,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -8652,7 +8652,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -8756,7 +8756,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -9124,7 +9124,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -9187,7 +9187,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -9266,7 +9266,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -9329,7 +9329,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -9392,7 +9392,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -9476,7 +9476,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -9539,7 +9539,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -9700,7 +9700,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -12042,7 +12042,7 @@
        "z": -767.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Maria Maggiore (207 m)"
+       "dove": "Santa Maria Maggiore (208 m)"
       },
       {
        "punti": 1,
@@ -13066,7 +13066,7 @@
        "z": 738.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (129 m)"
+       "dove": "Triclinio di Leone III (133 m)"
       },
       {
        "punti": 1,
@@ -13378,7 +13378,7 @@
        "z": 778.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (184 m)"
+       "dove": "Triclinio di Leone III (188 m)"
       },
       {
        "punti": 1,
@@ -13466,7 +13466,7 @@
        "z": 764.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (165 m)"
+       "dove": "Triclinio di Leone III (169 m)"
       },
       {
        "punti": 1,
@@ -13498,7 +13498,7 @@
        "z": 752.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (149 m)"
+       "dove": "Triclinio di Leone III (153 m)"
       },
       {
        "punti": 1,
@@ -13978,7 +13978,7 @@
        "z": 766.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (169 m)"
+       "dove": "Triclinio di Leone III (173 m)"
       },
       {
        "punti": 1,
@@ -14266,7 +14266,7 @@
        "z": 736.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (131 m)"
+       "dove": "Triclinio di Leone III (135 m)"
       },
       {
        "punti": 1,
@@ -14910,16 +14910,16 @@
     }
    },
    "tempi": {
-    "prepara": 1043,
-    "strade": 709,
-    "piani": 144,
-    "acquedotti": 12,
-    "appoggio": 102,
-    "scale": 56,
-    "ingressi": 36,
-    "ingombri": 440,
-    "facce": 139,
-    "gente": 172
+    "prepara": 976,
+    "strade": 473,
+    "piani": 153,
+    "acquedotti": 13,
+    "appoggio": 108,
+    "scale": 45,
+    "ingressi": 32,
+    "ingombri": 431,
+    "facce": 155,
+    "gente": 151
    },
    "dati": {
     "tappe": 59,
@@ -14934,13 +14934,13 @@
    },
    "peso": {
     "disegni": 236,
-    "triangoli": 2065954,
-    "programmi": 68,
+    "triangoli": 2065380,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3356
+   "ms": 2957
   },
   "410": {
    "anno": 410,
@@ -15032,7 +15032,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 176,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -15779,7 +15779,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -15986,7 +15986,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -16090,7 +16090,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -16148,7 +16148,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -16252,7 +16252,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -16620,7 +16620,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -16683,7 +16683,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -16762,7 +16762,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -16825,7 +16825,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -16888,7 +16888,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -16972,7 +16972,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -17035,7 +17035,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -17196,7 +17196,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -18400,7 +18400,7 @@
        "z": 3744.9,
        "che": "San Paolo fuori le mura: sepolto di 132 cm",
        "quanto": 32,
-       "dove": "San Paolo di Costantino",
+       "dove": "San Paolo fuori le mura",
        "monumento": "paolo",
        "tipo": "sepolto"
       },
@@ -18765,13 +18765,6 @@
        "dove": "Fori"
       },
       {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
-      {
        "x": 358.2,
        "z": 1497.7,
        "che": "Terme di Caracalla (dentro di sé): 9 punti",
@@ -18896,6 +18889,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 87.6,
+       "z": 525.9,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Palazzi del Palatino"
       }
      ],
      "tuttiCasi": [
@@ -18905,13 +18905,6 @@
        "che": "Basilica Emilia (dentro di sé): 89 punti",
        "quanto": 89,
        "dove": "Fori"
-      },
-      {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
       },
       {
        "x": 358.2,
@@ -19059,6 +19052,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       },
       {
        "x": -446.6,
@@ -19480,16 +19480,16 @@
     }
    },
    "tempi": {
-    "prepara": 1262,
-    "strade": 472,
-    "piani": 134,
-    "acquedotti": 11,
-    "appoggio": 96,
+    "prepara": 1360,
+    "strade": 470,
+    "piani": 131,
+    "acquedotti": 9,
+    "appoggio": 92,
     "scale": 62,
-    "ingressi": 41,
-    "ingombri": 522,
-    "facce": 226,
-    "gente": 214
+    "ingressi": 40,
+    "ingombri": 555,
+    "facce": 164,
+    "gente": 119
    },
    "dati": {
     "tappe": 59,
@@ -19504,13 +19504,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 2163741,
+    "triangoli": 2160185,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3846
+   "ms": 3497
   },
   "550": {
    "anno": 550,
@@ -19602,7 +19602,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 176,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -20333,7 +20333,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -20540,7 +20540,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -20644,7 +20644,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -20702,7 +20702,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -20806,7 +20806,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -21192,7 +21192,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -21248,7 +21248,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -21334,7 +21334,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -21390,7 +21390,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -21453,7 +21453,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -21537,7 +21537,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -21593,7 +21593,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -21754,7 +21754,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -22949,7 +22949,7 @@
        "z": 3744.9,
        "che": "San Paolo fuori le mura: sepolto di 132 cm",
        "quanto": 32,
-       "dove": "San Paolo di Costantino",
+       "dove": "San Paolo fuori le mura",
        "monumento": "paolo",
        "tipo": "sepolto"
       },
@@ -23091,17 +23091,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -23165,6 +23154,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -23313,17 +23313,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -23387,6 +23376,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -23567,13 +23567,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
-      {
        "x": 358.2,
        "z": 1497.7,
        "che": "Terme di Caracalla (dentro di sé): 9 punti",
@@ -23705,16 +23698,16 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": 211.8,
+       "z": -666.1,
+       "che": "Terme di Costantino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Costantino"
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
       {
        "x": 358.2,
        "z": 1497.7,
@@ -23854,6 +23847,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       },
       {
        "x": -446.6,
@@ -24587,16 +24587,16 @@
     }
    },
    "tempi": {
-    "prepara": 1290,
-    "strade": 617,
-    "piani": 204,
-    "acquedotti": 11,
-    "appoggio": 117,
-    "scale": 99,
-    "ingressi": 51,
-    "ingombri": 562,
-    "facce": 179,
-    "gente": 32
+    "prepara": 1099,
+    "strade": 446,
+    "piani": 121,
+    "acquedotti": 9,
+    "appoggio": 110,
+    "scale": 86,
+    "ingressi": 38,
+    "ingombri": 452,
+    "facce": 141,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -24611,13 +24611,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2769682,
+    "triangoli": 2763346,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3833
+   "ms": 2875
   },
   "800": {
    "anno": 800,
@@ -24709,7 +24709,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 176,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -25440,7 +25440,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -25647,7 +25647,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -25751,7 +25751,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -25809,7 +25809,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -25913,7 +25913,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -26299,7 +26299,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -26355,7 +26355,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -26441,7 +26441,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -26497,7 +26497,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -26560,7 +26560,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -26644,7 +26644,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -26700,7 +26700,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -26861,7 +26861,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -28101,7 +28101,7 @@
        "z": 3744.9,
        "che": "San Paolo fuori le mura: sepolto di 132 cm",
        "quanto": 32,
-       "dove": "San Paolo di Costantino",
+       "dove": "San Paolo fuori le mura",
        "monumento": "paolo",
        "tipo": "sepolto"
       },
@@ -28292,17 +28292,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -28366,6 +28355,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -28514,17 +28514,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -28588,6 +28577,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -28812,13 +28812,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
-      {
        "x": 358.2,
        "z": 1497.7,
        "che": "Terme di Caracalla (dentro di sé): 9 punti",
@@ -28950,16 +28943,16 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": -1.2,
+       "z": -55,
+       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
       {
        "x": 358.2,
        "z": 1497.7,
@@ -29106,6 +29099,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       },
       {
        "x": -2505.9,
@@ -29944,16 +29944,16 @@
     }
    },
    "tempi": {
-    "prepara": 1654,
-    "strade": 532,
-    "piani": 139,
+    "prepara": 1642,
+    "strade": 454,
+    "piani": 144,
     "acquedotti": 9,
-    "appoggio": 105,
-    "scale": 80,
-    "ingressi": 61,
-    "ingombri": 549,
-    "facce": 172,
-    "gente": 30
+    "appoggio": 108,
+    "scale": 54,
+    "ingressi": 58,
+    "ingombri": 496,
+    "facce": 168,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -29968,13 +29968,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3025591,
+    "triangoli": 3019255,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4130
+   "ms": 3899
   },
   "852": {
    "anno": 852,
@@ -30075,7 +30075,7 @@
        "z": -766,
        "che": "capo finale della via 15",
        "quanto": 176,
-       "dove": "Santa Maria Maggiore (205 m)",
+       "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
       {
@@ -30806,7 +30806,7 @@
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
        "quanto": 17,
-       "dove": "San Paolo fuori le mura (1512 m)"
+       "dove": "San Paolo fuori le mura (1506 m)"
       },
       {
        "punti": 2,
@@ -31013,7 +31013,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -31117,7 +31117,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -31175,7 +31175,7 @@
        "z": 5267.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 125,
-       "dove": "San Paolo fuori le mura (1555 m)"
+       "dove": "San Paolo fuori le mura (1550 m)"
       },
       {
        "punti": 1,
@@ -31279,7 +31279,7 @@
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
-       "dove": "San Paolo fuori le mura (1505 m)"
+       "dove": "San Paolo fuori le mura (1499 m)"
       },
       {
        "punti": 1,
@@ -31665,7 +31665,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -31721,7 +31721,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -31807,7 +31807,7 @@
        "z": 934.6,
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (335 m)"
+       "dove": "San Giovanni in Laterano (336 m)"
       },
       {
        "x": 86.2,
@@ -31863,7 +31863,7 @@
        "z": 711.7,
        "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
        "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (300 m)"
+       "dove": "San Giovanni in Laterano (301 m)"
       },
       {
        "x": -224.2,
@@ -31926,7 +31926,7 @@
        "z": 750.6,
        "che": "casa (tipo 0, forma 0) incassata di 6.4 m a monte",
        "quanto": 6.4,
-       "dove": "San Giovanni in Laterano (128 m)"
+       "dove": "San Giovanni in Laterano (129 m)"
       },
       {
        "x": 350.3,
@@ -32010,7 +32010,7 @@
        "z": 756.2,
        "che": "casa (tipo 1, forma 1) incassata di 5.3 m a monte",
        "quanto": 5.3,
-       "dove": "San Giovanni in Laterano (184 m)"
+       "dove": "San Giovanni in Laterano (185 m)"
       },
       {
        "x": 1471.8,
@@ -32066,7 +32066,7 @@
        "z": 700.5,
        "che": "casa (tipo 2, forma 2) incassata di 4.4 m a monte",
        "quanto": 4.4,
-       "dove": "San Giovanni in Laterano (190 m)"
+       "dove": "San Giovanni in Laterano (191 m)"
       },
       {
        "x": 1548.4,
@@ -32227,7 +32227,7 @@
        "z": 924,
        "che": "casa (tipo 2, forma 6) incassata di 2.7 m a monte",
        "quanto": 2.7,
-       "dove": "San Giovanni in Laterano (204 m)"
+       "dove": "San Giovanni in Laterano (205 m)"
       },
       {
        "x": -52.4,
@@ -33511,7 +33511,7 @@
        "z": 3744.9,
        "che": "San Paolo fuori le mura: sepolto di 132 cm",
        "quanto": 32,
-       "dove": "San Paolo di Costantino",
+       "dove": "San Paolo fuori le mura",
        "monumento": "paolo",
        "tipo": "sepolto"
       },
@@ -33718,17 +33718,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -33814,6 +33803,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -33940,17 +33940,6 @@
        ]
       },
       {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 300,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
        "x": 105,
        "z": -120,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -34036,6 +34025,17 @@
        "monumenti": [
         "concordia",
         "vespasiano"
+       ]
+      },
+      {
+       "x": 155,
+       "z": 35,
+       "che": "Tempio della Pace e Santi Cosma e Damiano",
+       "quanto": 175,
+       "dove": "Santi Cosma e Damiano",
+       "monumenti": [
+        "pace",
+        "cosma"
        ]
       },
       {
@@ -34260,13 +34260,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
-      {
        "x": 358.2,
        "z": 1497.7,
        "che": "Terme di Caracalla (dentro di sé): 9 punti",
@@ -34398,16 +34391,16 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Palazzi del Palatino"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -804.9,
-       "z": 3718.7,
-       "che": "San Paolo fuori le mura (dentro di sé): 23 punti",
-       "quanto": 23,
-       "dove": "San Paolo fuori le mura (64 m)"
-      },
       {
        "x": 358.2,
        "z": 1497.7,
@@ -34561,6 +34554,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       },
       {
        "x": -2505.9,
@@ -35839,16 +35839,16 @@
     }
    },
    "tempi": {
-    "prepara": 1202,
-    "strade": 574,
-    "piani": 148,
-    "acquedotti": 9,
-    "appoggio": 95,
-    "scale": 49,
-    "ingressi": 53,
-    "ingombri": 445,
-    "facce": 164,
-    "gente": 20
+    "prepara": 1098,
+    "strade": 419,
+    "piani": 124,
+    "acquedotti": 8,
+    "appoggio": 98,
+    "scale": 51,
+    "ingressi": 52,
+    "ingombri": 460,
+    "facce": 168,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -35863,18 +35863,18 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 3056073,
+    "triangoli": 3049737,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3665
+   "ms": 3318
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17139,
+  "ms": 18410,
   "errori": 0,
   "testi": []
  },

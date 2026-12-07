@@ -975,6 +975,24 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: Minerva Medica, negli anni d'uso, è di un marmo bianco pieno che da lontano la fa sembrare una torre bianca; il tetto di Venere e Roma nell'800 resta a chiazze grandi di tre tinte (tre varianti provate e tolte: o il tetto del 500 sembrava più rovinato, o costava sul telefono, o i tetti tremolavano di più muovendo la camera); le chiazze nere dell'Ulpia non sono capite; il mausoleo di Augusto resta fatto di cilindri lisci.
 - Foglio prima e dopo con le immagini: `src/prove/g4cb/foglio-minerva-augusto-tetti.png`.
 
+## 112. Basiliche ter, prima metà: San Paolo e San Pietro dalle immagini antiche (7 dicembre)
+
+- **San Paolo** (pianta, atrio e sezioni di Camerlenghi, 2018): transetto lungo 103 m che esce dalle navate, abside più grande, atrio di 73 m con portici profondi 11 m ad archi su colonne, facciata con due file di tre finestre, nessuna finestra sulla navatella interna, finestre dei fianchi e del transetto a misura. Da guardare nel 450 da ovest (dall'atrio) e da sud, e nell'801-806 (il tetto che cade e torna).
+- **San Pietro** (vedute di Grimaldi, 1620): il corpo d'ingresso dell'atrio è un corpo solo largo 34 m con tre porte fra quattro colonne e, dal 761, la fascia del mosaico di Paolo I sopra (solo una fascia chiara con macchie: le figure non sono disegnate); dal 500 i portici dell'atrio hanno un arco a ogni intercolumnio; dal 761 il baldacchino della Pigna ha otto colonne. Da guardare dal sagrato nel 600 e nell'800. Atrio, scala, sagrato e interno non cambiano: le scene dell'800, dell'846 e dell'852 sono state riguardate in movimento.
+- Non a posto: gli archi dei portici di San Pietro sono stretti (le colonne restano dov'erano); il mosaico si legge appena; il palazzo dell'arciprete della veduta di Grimaldi non c'è (fonte non riletta); a San Paolo mancano i tre occhi sopra i finestroni del transetto.
+- Foglio con le immagini antiche accanto: `src/prove/gcr3/foglio-paolo-pietro.png`.
+
+## 113. Basiliche ter, seconda metà: Santa Maria Maggiore, Laterano, Sabina, Croce, Cosma e Damiano (7 dicembre)
+
+- **Santa Maria Maggiore** e **Laterano**: niente più quadriportico (nessuna fonte lo dava); al suo posto il portico sulla facciata disegnato nel Seicento (De Angelis per Santa Maria Maggiore, Ciampini e Rasponi per il Laterano), con un sagrato lastricato. Il Laterano ha in facciata cinque finestre. Attenzione: quei portici sono del XII secolo, e nel modello stanno lì dalla fondazione; che cosa ci fosse prima non si sa (detto in scheda). Da guardare da est nel 450.
+- **Triclinio di Leone III** (dall'800): una sala con tre absidi, come nella pianta di Rasponi; il posto resta quello di prima (la pianta lo darebbe 30-40 m più a ovest, con un errore di 10-15 m). **Campo Lateranense**: il contorno viene dalla pianta.
+- **Santa Sabina**: in facciata, sopra il tetto del nartece, cinque aperture ad arco (Krautheimer); nessun atrio.
+- **Santa Croce**: dal 350 i due muri di traverso su archi e colonne (Krautheimer). Si vedono solo entrando dalla porta di mezzo nella prima campata, e sono molto scuri: da fuori il vestibolo del palazzo copre la porta.
+- **Santi Cosma e Damiano** (dal 527): aula larga 19 m, finestre dei fianchi, abside dentro il recinto, due muri curvi fra la rotonda e l'aula (rilievo di Whitehead). Da guardare dall'alto, sopra la via Sacra.
+- NON fatta: l'aula del concilio di Leone III al Laterano (sulla pianta cade sulla via del Laterano, che nel modello c'è in tutti gli anni).
+- Le macchie scure come fuliggine sotto gli archi del nartece di Santa Sabina sono l'ombra del sole, disegnata dalla mappa delle ombre a bassa risoluzione: si correggono solo nel giro della resa.
+- Foglio con le immagini antiche accanto: `src/prove/gcr3/foglio-maggiore-laterano.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

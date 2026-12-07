@@ -3828,3 +3828,106 @@ Riletta la voce di Platner e Ashby (sezione «Mausoleo di Augusto» più sopra):
 - **Foro di Traiano nell'800**: la regola delle colonne che mancano (`MANCA`) valeva da vicino, ma da lontano la «fascia» del colonnato (`SCEGLI`) le disegnava tutte in piedi, perché si spegneva solo con `uRovina`, e il foro nell'800 è «spogliato» (rovina 0, spoglio 1: manca il 15% delle colonne). Ora la fascia si spegne anche dove le colonne mancano perché spogliate.
 - **Basilica Ulpia, chiazze nere** (riserva 731): causa non trovata nei trenta minuti. Esclusi: l'ombra dei coppi caduti (il materiale delle ombre ha gli stessi tagli del materiale vero, letto nel codice), l'occlusione d'ambiente e il tono «buio» fra le travi (esclusi il 6 dicembre). Il raggio di prova non serve, perché passa attraverso i coppi tagliati nello shader. Misura: la cima del corpo delle navate laterali sta a 0,38 dell'altezza del monumento (`uAlt` 4,12 unità), sotto la soglia 0,6 oltre cui il piano cade col tetto: resta un piano chiuso sotto il tetto basso, all'ombra del muro della navata alta. È un'ipotesi, non dimostrata.
 - **Horti Sallustiani, il padiglione di piazza Sallustio**: Platner lo nomina (il ninfeo con l'edificio di quattro piani) e il modello lo ha già (`js/monumenti.js`, «l'edificio di quattro piani accanto al ninfeo»): nessuna riserva nuova.
+
+## Basiliche ter (dicembre 2026)
+
+Giro di costruzione sulle immagini antiche trovate dalla sessione principale il 7 dicembre (`src/testi/fonti-recuperate.md`, «Immagini antiche delle basiliche»), riaperte e guardate grandi. Consegna in `src/prove/consegne/consegna-basiliche-ter.md`. Le immagini restano nello scratchpad: nessuna entra nel progetto né in pagina.
+
+### Immagini guardate (parte 0)
+
+| Immagine | Dove | Stato che mostra | Che cosa vale per il 235-852 |
+| --- | --- | --- | --- |
+| N. Camerlenghi, St. Paul's Outside the Walls (2018), fig. 2.1, pianta «built circa 386-404», con la scala in metri | Dartmouth, pagina delle immagini scaricabili dell'autore (TIFF di 9.746 x 7.583 punti) | la basilica di Teodosio finita, verso il 404 (ricostruzione dello studioso) | tutto ciò che si vede da fuori: pianta, atrio, transetto, abside |
+| stessa opera, fig. 2.14, la pianta col modulo (piedi romani e metri) | come sopra | come sopra | le misure: navata 80 piedi, navata lunga 300, transetto profondo 80; atrio |
+| fig. 2.5, l'atrio verso il 404 | come sopra | come sopra | portici ad archi su colonne corinzie, tetti a una falda, facciata con due file di tre finestre ad arco, falda delle navatelle che scende in un pezzo solo, cinque porte dietro il portico |
+| fig. 2.23, sezione lungo la navata verso sud | come sopra | come sopra | altezze: archi sulle colonne (colonne 10 m, archi fino a 12), finestre alte da 22 a 26 m, una per campata, muro fino a circa 28,7 m, colmo a circa 37; transetto: muro a 28,5, tre finestroni da 14,3 a 22,7 m larghi 4,8, tre occhi a 25,5; abside alta circa 27 m. La barra della scala di questa figura è circa un decimo più lunga di quella della pianta (lunghezza totale 145 m contro 131): le altezze sono prese col rapporto della pianta (interasse delle colonne 4,1 m) |
+| fig. 2.16, spaccato | come sopra | come sopra | le navatelle interne poco più alte delle esterne, ognuna col suo tetto; nessuna finestra sul muro della navatella interna; finestre ad arco sul muro esterno a metà altezza |
+| fig. 2.24 (sezione verso nord) | come sopra | come sopra | guardata solo in miniatura: uguale alla 2.23 |
+| fig. 3.2 (verso il 461) e 4.11 (verso l'815) | come sopra | il transetto di Leone Magno, il presbiterio dell'815 | cambiano pavimenti e arredi DENTRO: da fuori nulla. Nessun cambiamento nel modello |
+| G. Grimaldi, Barb. lat. 2733, ff. 152v-153r, «Prospectiva ante gradus scalarum veteris Vaticanae Basilicae» (1620) | DigiVatLib, immagini IIIF a 1.400 punti (scritta di copyright della Biblioteca: si guardano, non si ripubblicano) | la fronte dell'atrio di San Pietro nel Cinque-Seicento | il corpo di porta: UN corpo con tre porte squadrate fra colonne corinzie con la trabeazione e, sopra tutte e tre, il mosaico («opus musivum Pauli primi», figure in piedi, un tondo nel mezzo, angeli in alto); a sinistra il «Palatium Archipresbyteri a Leone III», a destra la loggia di Alessandro VI e il palazzo di Paolo II: più tardi o non datati da una fonte letta, non si disegnano |
+| stesso codice, ff. 133v-134r, «Anterior facies musivea… Atrium, Pinea, Porticus» | come sopra | l'atrio nel Cinque-Seicento | il portico contro la facciata ad archi su colonne; la Pigna sotto un baldacchino di colonne con la copertura ad archi |
+
+### San Paolo: fonte, modello prima, modello dopo
+
+Scala presa dalla barra della pianta 2.14 (7,63 punti per metro sulla copia a 1.800 punti); la lunghezza totale che ne viene, 131 m, è quella della basilica di oggi (131,66 m). Un piede romano = 0,296 m.
+
+| Parte | Camerlenghi | Modello prima | Modello dopo | Scarto dopo |
+| --- | --- | --- | --- | --- |
+| Larghezza delle cinque navate | 67,5 m fuori tutto; navata 80 piedi (23,7 m) | 64 m; navata 24 | invariata | 3,5 m (5%): le navate restano dov'erano (il terremoto dell'801 cade lì) |
+| Navata, lunghezza | 300 piedi (88,9-89,8 m) | 96 m | 93 m | 3,5% |
+| Transetto | profondo 80 piedi (23,6 m dentro, 27,5 coi muri); lungo 103 m: i bracci sporgono 18 m oltre le navatelle | 24 x 72 m | 27 x 103 m | 0,5 m |
+| Abside | raggio fuori circa 14,7 m, sporge 13,8 | 12 m | 14,5 m | 0,7 m |
+| Navata, altezza | muro a circa 28,7 m, colmo a circa 37 | 28 e 34,5 | 29 e 36,5 | 0,5 m |
+| Navatelle | una falda sola da circa 22 m contro la navata a 11,4 sul muro esterno; la navatella interna poco più alta dell'esterna | interna 20 m (21,4 contro la navata), esterna 14 | interna 16,6 (21,9 contro la navata), esterna 11,4 (16,3) | 0,5 m |
+| Finestre alte | una per campata, da 22 a 26 m, larghe circa 2,4 | 21 da 22 a 26,5, larghe 2,6 | 21 da 22 a 26,1, larghe 2,4 | 0 |
+| Finestre della navatella interna | nessuna | 20 da 16 a 18,8 m | nessuna | — |
+| Finestre del muro esterno | ad arco, da circa 4,9 a 9,5 m, larghe 2,3 | 20 da 5,5 a 10,5 | 20 da 5 a 9,5, larghe 2,3 | 0 |
+| Facciata | due file di tre finestre ad arco, larghe circa 3,3 m: da 15,6 a 20,1 e da 22,5 a 26,6 | una fila di tre | due file di tre, come la figura | 0 |
+| Transetto, testate | tre finestroni da 14,3 a 22,7 m, larghi 4,8; tre occhi sopra | tre da 12 a 20,5, larghi 4,2 | tre da 14,3 a 22,7, larghi 4,8 | gli occhi non sono disegnati |
+| Atrio | 73 x 67,5 m coi muri; portici profondi circa 11 m; colonne a 3,76 m; archi su colonne; corpo d'ingresso a ponente con due colonne avanti | 53 x 53, portici di 5,5 m, colonne con l'architrave | 73 x 64,5 m, portici di 11,2 m, colonne di 7,2 m a 3,76 m con gli archi; muro dei portici alto 12 m | larghezza 3 m (l'atrio largo quanto le navate del modello) |
+
+Notato e non usato: il contorno della basilica di oggi su OpenStreetMap (way 23370510) è più largo e più lungo di 10-15 m e asimmetrico (prende edifici attaccati): non serve a misurare.
+
+### San Pietro: fonte, modello prima, modello dopo
+
+Vincolo della consegna rispettato: posto e misure di atrio, scala, sagrato e interno invariati; le tre porte del corpo d'ingresso negli stessi posti e della stessa luce (5 x 10 m); `js/scene-tappe.js` non toccato.
+
+| Parte | Fonte | Modello prima | Modello dopo | Scelta o scarto |
+| --- | --- | --- | --- | --- |
+| Corpo d'ingresso | Grimaldi ff. 152v-153r: un corpo con tre porte fra colonne e la trabeazione, sopra il mosaico; Krautheimer V: più alto dei corpi accanto, cappella al piano di sopra con finestre piccole | una torre larga 12 m e alta 26 con una porta, fra due corpi bassi con le altre due | un corpo solo largo 34 m e alto 22 sulla stessa impronta, tre porte squadrate, quattro colonne di 11,5 m con la trabeazione, due finestre piccole della cappella per lato | altezza e numero delle finestre: schema |
+| Mosaico di Paolo I | Grimaldi: «opus musivum Pauli primi», su tutta la larghezza delle tre porte | — | dal 761: una fascia chiara alta 7,5 m con sette macchie appena più scure al posto delle figure e del tondo | anno scelto nel pontificato (757-767); nessun disegno delle figure (schema) |
+| Portici dell'atrio | Grimaldi ff. 133v-134r: archi su colonne | colonne con l'architrave | dal 500 le stesse colonne con un muro e un arco a ogni intercolumnio | archi stretti (1,9 m) perché le colonne restano dov'erano; prima del 500 (nartece e lato d'ingresso del primo atrio) restano con l'architrave: la fonte mostra lo stato del Cinquecento |
+| Baldacchino della fontana | Liber Pontificalis (Duchesne I, Stefano II e Paolo I): «columnas marmoreas VIII» col tetto di bronzo; Grimaldi: colonne e coperture ad archi | quattro colonne in tutti gli anni | dal 761 otto colonne (tre per lato con gli angoli), prima quattro | gli archi della copertura non sono disegnati; prima del 761 la forma è schema |
+| Palazzo dell'arciprete «a Leone III» | solo la scritta di Grimaldi | — | non disegnato | la vita di Leone III nel Liber Pontificalis non è stata riletta in questo giro: senza conferma non si mette (riserva) |
+
+Scene dell'800, dell'846 e dell'852 guardate in movimento dopo i cambi (fotogrammi ogni 4 secondi per 60 secondi): corteo, gradini, sagrato e interno al loro posto, nessuna figura dentro i portici ad archi.
+
+### Santa Maria Maggiore: il portico
+
+| Immagine | Che cosa mostra | Che cosa si usa |
+| --- | --- | --- |
+| P. De Angelis, Basilicae S. Mariae Maioris… descriptio (1621), tav. II, pianta della basilica col portico | davanti alla facciata un portico di circa 26 x 9 m (scala presa dalla barra della tavola, 21,6 punti per metro sulla copia guardata), quattro sostegni con le colonne a coppie, nessun quadriportico | il portico, con le misure della tavola |
+
+Nessuna fonte letta in questo giro dà un quadriportico davanti a Santa Maria Maggiore (Krautheimer III: nessuna prova). Il portico della tavola è quello del XII secolo (Eugenio III), il più antico disegnato: prima non si sa che cosa ci fosse. Nel modello il portico c'è dal 434 (scelta, detta in scheda) al posto del quadriportico, che era senza fonte. Niente facciata a mosaico né campanile (più tardi).
+
+| Parte | Fonte | Modello prima | Modello dopo | Scarto |
+| --- | --- | --- | --- | --- |
+| Davanti alla facciata | De Angelis tav. II: portico di circa 26 x 9 m | quadriportico di circa 45 x 40 m | portico di 31,7 x 11 m (largo quanto la facciata del modello), quattro sostegni a coppie di colonne di 7,3 m, tetto a una falda; sagrato lastricato davanti | larghezza 5,7 m (la facciata del modello è più larga) |
+
+### Laterano: la pianta di Rasponi messa sulla scena
+
+Immagine: C. Rasponi, De Basilica et Patriarchio Lateranensi (1656), pianta n. 432 (copia di 2.740 x 1.984 punti); sulla pianta la facciata è a sinistra (est), il palazzo in basso (nord), l'abside a destra. Riportata sulla scena con tre punti sicuri:
+
+| Punto | Pianta (punti) | Scena (x; z) | Da dove |
+| --- | --- | --- | --- |
+| Facciata, al centro | 712; 554 | 174,09; 72,49 | il modello, controllato sulla basilica di oggi |
+| Fondo dell'abside | 1405; 554 | 164,05; 73,50 | il modello |
+| Battistero, centro | 1676; 938 | 156,9; 70,6 | OpenStreetMap, way 44132631 |
+
+Similitudine a tre punti: 0,159 m per punto, rotazione 164,8 gradi; errore residuo 6,4 m alla facciata, 9,5 m al battistero, 14,2 m all'abside. Con i soli due punti dell'asse il battistero sbaglia di 35 m: la pianta non è in scala esatta. Ogni posto letto sulla pianta ha quindi un errore di circa 10-15 m.
+
+| Pianta (Rasponi n. 432, n. 434; Ciampini n. 32, n. 47; disegni dell'utente) | Fonte che lo data | Modello oggi | Che cosa fare |
+| --- | --- | --- | --- |
+| Portico davanti alla facciata, a colonne con l'architrave (Ciampini n. 32) | Ciampini: il portico del XII secolo; Krautheimer V: dell'atrio «no archaeological evidence» | quadriportico (giro «Basiliche cristiane») | fatto: portico di 49 x 11 m su otto colonne di 7,2 m, tetto a una falda, sagrato lastricato; il quadriportico è tolto |
+| Facciata con cinque finestre (Ciampini n. 32) | come sopra: lo stato del XII secolo | tre finestre | fatto: cinque finestre, la mediana più alta |
+| Triclinio di Leone III con tre absidi | Liber Pontificalis, vita di Leone III (triclinio «maior»; non riletta qui per intero) e la forma di Rasponi | una sala con l'abside sul punto della ricostruzione di Fuga (1743, OpenStreetMap 181,9; 60,9) | fatto: sala con tre absidi (una in fondo, due ai lati); il posto resta quello di prima, mentre la pianta lo dà 30-40 m più a ovest (dentro l'errore della pianta non si può dire quale dei due: riserva) |
+| Aula del concilio di Leone III (verso l'802) | data dagli studi riportati con la pianta; la vita di Leone III non è stata riletta | — | NON fatta: sulla pianta riportata (circa 48 x 18,6 m, abside a sud, centro 166,7; 66,3, asse nord-sud) cade sulla via 13 del modello, che non ha un anno di fine; messa, il collaudo dava una via dentro un monumento e la sala sospesa di 1,4 m. Tolta; misure scritte in un commento in fondo a `M` (riserva) |
+| Torre e portico di Zaccaria (745) | Liber Pontificalis, vita di Zaccaria | torre dal 745 dove oggi è la Scala Santa | invariata: la pianta non ha una scritta che la riconosca |
+| Monastero | nessuna fonte letta lo data | — | non fatto |
+| Campo Lateranense | Liber Pontificalis, vita di Stefano III, e la pianta | rettangolo scelto | fatto: il contorno della piazza davanti al palazzo sulla pianta riportata (`PIAZZE` in `js/citta.js`) |
+| Statua di Marco Aurelio | Musei Capitolini, dal X secolo | a nord del Patriarchio | invariata: nei disegni 2 e 4 il posto non si può misurare (nessuna scala, nessun punto sicuro); niente base coi leoni |
+| Loggia di Bonifacio VIII, transetto gotico, campanili, torre degli Annibaldi, portico del XII secolo come forma tarda | più tardi dell'852 | — | non disegnati |
+
+### Santa Sabina, Santa Croce, Santi Cosma e Damiano: le figure di Krautheimer
+
+Guardate le pagine con le figure del Corpus (archive.org, `corpus-basilicarum`, caricato da utenti: solo frasi brevi):
+
+| Chiesa | Figure e pagine guardate | Che cosa dice | Che cosa si fa |
+| --- | --- | --- | --- |
+| Santa Sabina (vol. IV) | pianta e alzato della facciata, testo sulla facciata | la finestra della facciata: «its five openings were originally separated not by piers but by columns»; dodici colonne per fila: confermate (ventiquattro in tutto), porte nel muro di facciata come nel modello; la stanza bassa accanto all'abside non è datata al V secolo | cinque aperture ad arco vicine (larghezza e altezza schema); la stanza bassa no; nessun atrio (una riga in scheda sulla tavola più antica che lo disegnava) |
+| Santa Croce (vol. I, testo e fig. 117) | sezione e pianta dei muri di traverso | due muri spessi 0,90 m, alti fino a 18,25 m, a 12,85 m dalle due testate, tre archi ciascuno con le imposte a 10,35 m, colonne di 88 cm a coppie; «verso il 350» | fatto dal 350: muro sopra le imposte con un arco grande e due minori, sei colonne di granito; la porta di mezzo della facciata aperta sulla prima campata; più in là buio. Larghezza degli archi minori (3,54 m: lettura incerta dell'OCR) e altezza delle colonne: schema. Nessun cortile |
+| Santi Cosma e Damiano (vol. I, figg. 85-86, rilievo di Whitehead; disegno di Ligorio) | pianta del recinto e della rotonda | recinto largo circa 19 m e lungo 40,7; abside dentro il recinto; la rotonda tocca l'aula; finestre dei fianchi e aperture ai lati dell'abside nel disegno di Ligorio | aula larga 19 m (prima 22), finestre dei fianchi, abside esterna tolta, due muri curvi fra rotonda e aula; la lunghezza resta 36 m (riserva) |
+
+### La «fuliggine» sotto gli archi del nartece di Santa Sabina
+
+Cercata la causa con quattro catture uguali, una cosa spenta per volta: senza occlusione d'ambiente (`?ao=0`), senza patina (`?patina=0`), senza veste (`?veste=0`) le macchie restano; spegnendo l'ombra del sole (`castShadow` della luce) spariscono. Sono l'ombra del muro ad archi e del tetto del nartece sulla facciata, disegnata dalla mappa delle ombre a bassa risoluzione e filtrata: orli sfumati che sembrano fumo. La causa sta in `js/base.js` (grandezza e filtro della mappa delle ombre), che questo giro non può toccare: lasciata, riserva 794.

@@ -193,8 +193,13 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   function trave(P0,P1,y0,n,numero,ry){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), q, f0, f1;      // l'architrave, largo quanto l'abaco, a pezzi
     for(q=0;q<n;q++){ f0=q?(q-.5)/(n-1):-t/2/L; f1=q<n-1?(q+.5)/(n-1):1+t/2/L; B.fc=numero(q);
       B.scatola((f1-f0)*L,ht,t,P0[0]+(P1[0]-P0[0])*(f0+f1)/2,y0,P0[1]+(P1[1]-P0[1])*(f0+f1)/2,P.marmo,ry); } B.fc=0; }
+  var archi=porte&&porte.archi;      // giro «Basiliche ter» (7 dicembre 2026): al posto dell'architrave un muro con un arco a ogni intercolumnio (l'atrio di San Pietro, Grimaldi); stesse colonne
+  function arcate(P0,P1,n,lungoZ){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), p=L/(n-1), lw=p-2.2*r, H=[], q, e=lungoZ?-t/2:t/2;
+    for(q=0;q<n-1;q++) H.push([-L/2+p*(q+.5),lw,a+hc-lw*.3,a+hc+lw/2]);                                       // il buco scende sotto il piede del muro: l'arco nasce dal capitello
+    B.dentro((P0[0]+P1[0])/2,0,(P0[1]+P1[1])/2,lungoZ?PI/2:0,function(B){ parete(B,-L/2-e,L/2+e,t,a+hc,ya,H,P.mattone); }); }      // i muri lungo z si fermano dentro quelli lungo x: agli angoli le creste non stanno una sull'altra
   for(k=0;k<4;k++){ var j=(k+1)%4, n=LATI[k][0], nu=LATI[k][1], q;
-    trave(C4[k],C4[j],a+hc-(k%2?.005:0),n,nu,k%2?PI/2:0);      // 5 dicembre 2026: le travi dei lati corti 5 mm più in basso, perché negli angoli le due travi non abbiano la faccia di sopra alla stessa quota
+    if(archi) arcate(C4[k],C4[j],n,k%2===1);
+    else trave(C4[k],C4[j],a+hc-(k%2?.005:0),n,nu,k%2?PI/2:0);      // 5 dicembre 2026: le travi dei lati corti 5 mm più in basso, perché negli angoli le due travi non abbiano la faccia di sopra alla stessa quota
     for(q=0;q<n;q++){ var f0=q?(q-.5)/(n-1):0, f1=q<n-1?(q+.5)/(n-1):1; B.fc=nu(q);      // il tetto: falde che scendono dal muro (alto) all'architrave (basso), con un poco di gronda
       B.quad(lungo(O[k],O[j],f0),lungo(O[k],O[j],f1),lungo(I[k],I[j],f1),lungo(I[k],I[j],f0),P.coppi); }
     B.fc=0; }
@@ -738,7 +743,7 @@ function basilicaCristiana(B,o){
   var cl=o.cler, cx0=cl.x0==null?x0+.2:cl.x0;
   B.aperture(cx0,nz,xf-.2,nz,cl.n,cl.y,cl.h,cl.w).aperture(xf-.2,-nz,cx0,-nz,cl.n,cl.y,cl.h,cl.w);         // le finestre della navata, sopra i tetti delle navatelle
   var zi=nz;
-  o.nav.forEach(function(nv2,j){ var w=nv2[0], h=nv2[1], zo=zi+w, hIn=j===0?Math.min(h+.14,hn-.05):Math.min(h+.12,o.nav[j-1][1]-.03), xa=x0, xb=xf;
+  o.nav.forEach(function(nv2,j){ var w=nv2[0], h=nv2[1], zo=zi+w, hIn=nv2[2]!=null?nv2[2]:j===0?Math.min(h+.14,hn-.05):Math.min(h+.12,o.nav[j-1][1]-.03), xa=x0, xb=xf;      // nv2[2] (giro «Basiliche ter»): l'altezza del tetto della navatella contro il muro più alto, se la fonte la dà
     [1,-1].forEach(function(s){
       B.scatola(xb-xa,h,w,(xa+xb)/2,0,s*(zi+w/2),P.mattone);                                               // la navatella
       quadSu(B,[xa,hIn,s*zi],[xb,hIn,s*zi],[xb,h,s*(zo+.05)],[xa,h,s*(zo+.05)],P.coppi);                   // il tetto a una falda
@@ -771,13 +776,28 @@ function basilicaCristiana(B,o){
       else B.scatola(q,hn-hc-yp,.06,xf-q/2,hc+yp,s*(nz-.03),P.mattone).scatola(q,C.ht,.14,xf-q/2,C.h+yp,s*(nz-.08),P.marmo); });      // il muro sopra le colonne e la trabeazione
     B.quad([xq+.01,0,-nz],[xq+.01,0,nz],[xq+.01,hn,nz],[xq+.01,hn,-nz],P.ombra); }                         // più in là la navata è buia: il fondo della quinta
   if(o.atrio) atrioBasilica(B,xf+sp,o.atrio);
+  if(o.portico) porticoFacciata(B,xf+sp,o.portico);
+}
+/* Un portico semplice contro la facciata (giro «Basiliche ter», 7 dicembre 2026: Santa Maria Maggiore, De Angelis 1621, tav. II, «Porticus antiquae Basilicae»), al posto
+   del quadriportico: profondo d, largo w, n sostegni sul fronte (coppia: due colonne una dietro l'altra, come nella tavola), colonne alte hc con l'architrave, tetto a una
+   falda dalla facciata (quota h) al fronte, muri di testa; sagrato: [profondità, larghezza] di un lastricato davanti (schema). */
+function porticoFacciata(B,x0,a){
+  var d=a.d, w=a.w, zw=w/2, hc=a.hc, r=a.r, yp=.1, ht=.1, xc=x0+d-.12, z0=-zw+.3, z1=zw-.3, yf=yp+hc+ht+.12, h=a.h;
+  B.scatola(d,yp,w,x0+d/2,0,0,P.marmo);                                                                       // il pavimento
+  [1,-1].forEach(function(s){ B.scatola(d,yf,.12,x0+d/2,0,s*(zw-.06),P.mattone); B.tri([x0,yf,s*(zw-.06)],[x0,h,s*(zw-.06)],[x0+d,yf,s*(zw-.06)],P.mattone); });      // i muri di testa
+  B.colonne(xc,z0,xc,z1,a.n,hc,r,yp,P.marmo); if(a.coppia) B.colonne(xc-r*3.2,z0,xc-r*3.2,z1,a.n,hc,r,yp,P.marmo);      // le colonne, a coppie
+  B.scatola(.2,ht,w-.24,xc-(a.coppia?r*1.6:0),yp+hc,0,P.marmo).scatola(.06,yf-yp-hc-ht,w-.24,xc+.05,yp+hc+ht,0,P.mattone);      // l'architrave e la fascia sopra
+  quadSu(B,[x0,h,-zw],[x0,h,zw],[x0+d+.04,yf,zw],[x0+d+.04,yf,-zw],P.coppi);                                  // il tetto a una falda, appoggiato alla facciata
+  if(a.sagrato) B.scatola(a.sagrato[0],.1,a.sagrato[1],x0+d+a.sagrato[0]/2,0,0,P.selce);                    // il sagrato lastricato (schema), alto quanto il pavimento del portico e il cortile dei vecchi atri (sotto, il suolo usciva a chiazze)
 }
 /* Il quadriportico davanti alla facciata (atrio): da x0 (la facciata) verso +x, profondo d, largo w; i portici sui quattro lati, profondi m, colonne alte hc;
    il lato contro la facciata è il nartece (le colonne davanti alla facciata, il tetto appoggiato alla facciata); muri esterni alti hm; sul lato di fronte un ingresso
    a tre fornici aperti (ing: [[z, larghezza, altezza]…]) in un corpo un po' più alto col tetto a due falde (larghezza wi, altezza hi), per scelta (detto nelle schede,
    salvo San Paolo dove la fonte dà un propileo a tre porte). fontana: un bacino al centro. */
+/* a.ia (giro «Basiliche ter», 7 dicembre 2026): l'interasse delle colonne, se la fonte lo dà; a.archi: i portici ad archi sulle colonne invece dell'architrave
+   (San Paolo: Camerlenghi 2018, fig. 2.5, l'atrio verso il 404): sopra i capitelli un muro con un arco a ogni intercolumnio, fino al tetto */
 function atrioBasilica(B,x0,a){
-  var d=a.d, w=a.w, m=a.m||.5, hc=a.hc||.5, r=a.r||.03, ht=hc*.12, hm=a.hm||(hc+ht+.2), x1=x0+d, zw=w/2, ia=r*6.5*1.1, k;
+  var d=a.d, w=a.w, m=a.m||.5, hc=a.hc||.5, r=a.r||.03, ht=hc*.12, hm=a.hm||(hc+ht+.2), x1=x0+d, zw=w/2, ia=a.ia||r*6.5*1.1, k;
   var X0=x0+m, X1=x1-m, Z0=-zw+m, Z1=zw-m, ya=hc+ht, yr=hm+.06;
   function n(L){ return Math.max(3,Math.round(L/ia)+1); }
   var yp=.1;                                                                                                   // il lastricato alto un metro, come in portico()
@@ -786,7 +806,12 @@ function atrioBasilica(B,x0,a){
   B.colonne(X0,Z0,X0,Z1,n(Z1-Z0),hc,r,yp,a.colC).colonne(X1,Z0,X1,Z1,n(Z1-Z0),hc,r,yp,a.colC);              // i colonnati: nartece e lato d'ingresso
   B.colonne(X0,Z0,X1,Z0,n(X1-X0),hc,r,yp,a.colC).colonne(X0,Z1,X1,Z1,n(X1-X0),hc,r,yp,a.colC);              // i fianchi
   var y0=yp+hc, t=r*2.6;
-  [[X0,Z0,X0,Z1],[X1,Z0,X1,Z1],[X0,Z0,X1,Z0],[X0,Z1,X1,Z1]].forEach(function(l){ var lx=Math.abs(l[2]-l[0])+t, lz=Math.abs(l[3]-l[1])+t;
+  if(a.archi){ var lmax=0;
+    [[X0,Z0,X0,Z1],[X1,Z0,X1,Z1],[X0,Z0,X1,Z0],[X0,Z1,X1,Z1]].forEach(function(l){ var L=Math.hypot(l[2]-l[0],l[3]-l[1]), nn=n(L), p=L/(nn-1), lw=p-2.2*r; lmax=Math.max(lmax,lw); }); ht=lmax/2+.05;
+    [[X0,Z0,X0,Z1],[X1,Z0,X1,Z1],[X0,Z0,X1,Z0],[X0,Z1,X1,Z1]].forEach(function(l){ var L=Math.hypot(l[2]-l[0],l[3]-l[1]), nn=n(L), p=L/(nn-1), lw=p-2.2*r, H=[], j;
+      for(j=0;j<nn-1;j++) H.push([-L/2+p*(j+.5),lw,y0-lw*.3,y0+lw/2]);                                       // il buco scende sotto il piede del muro: l'arco nasce dal capitello
+      var gira=l[0]===l[2], e=gira?-t/2:t/2; B.dentro((l[0]+l[2])/2,0,(l[1]+l[3])/2,gira?PI/2:0,function(B){ parete(B,-L/2-e,L/2+e,t,y0,y0+ht,H,P.mattone); }); }); }      // il muro con gli archi, largo quanto l'abaco (giro: la x del muro va verso -z; gli archi sono simmetrici); i muri lungo z si fermano dentro quelli lungo x, perché agli angoli le creste non stiano una sull'altra
+  else [[X0,Z0,X0,Z1],[X1,Z0,X1,Z1],[X0,Z0,X1,Z0],[X0,Z1,X1,Z1]].forEach(function(l){ var lx=Math.abs(l[2]-l[0])+t, lz=Math.abs(l[3]-l[1])+t;
     B.scatola(Math.max(lx,t),ht,Math.max(lz,t),(l[0]+l[2])/2,y0,(l[1]+l[3])/2,P.marmo); });                // gli architravi
   var yA=y0+ht, E=.05;                                                                                         // i tetti a una falda, dal muro (o dalla facciata) all'architrave
   quadSu(B,[x0,yr,-zw],[x0,yr,zw],[X0+E,yA,Z1+E],[X0+E,yA,Z0-E],P.coppi);
@@ -922,13 +947,24 @@ function atrioPietroPrimo(B,fase){
    gatehouse was surmounted on the upper floor by a chapel» (Santa Maria in Turri), «small, round-arched windows on the upper chapel floor, overlooking the piazza» (Heemskerck), «The
    gatehouse, then, originally must have towered above the lower flanking buildings». Larghezza della torre (12 m), altezze (26 e 15 m), finestre e tetti: schema. La fonte non
    dice quando fu costruito nella forma finale («prior to Paul I», prima del 757): nel modello è così dal 333, scelta detta in scheda. */
-function portaPietro(B){
-  B.dentro(11.35,0,0,PI/2,function(B){ muroForato(B,1.2,2.6,.7,[[0,.5,1]],P.mattone); });                       // la torre col fornice di mezzo
-  [-1,1].forEach(function(s){ B.dentro(11.35,0,s*1.15,PI/2,function(B){ muroForato(B,1.1,1.5,.7,[[s*.15,.5,1]],P.mattone); });      // i due corpi bassi coi fornici di lato
-    B.falde(1.08,.2,.8,11.35,1.5,s*1.15,P.coppi,PI/2,P.mattone); });
-  B.falde(1.22,.3,.82,11.35,2.6,0,P.coppi,PI/2,P.mattone);                                                          // il tetto della torre
-  [-.34,0,.34].forEach(function(z){ B.vano(11.73,1.75,z,0,1,.17,.36).vano(10.97,1.75,z,0,-1,.17,.36); });           // le finestre della cappella al piano di sopra, verso la piazza e verso l'atrio
-  B.scatola(.74,.05,1.24,11.35,1.5,0,P.travertino);                                                                 // la cornice fra il piano dei fornici e la cappella
+/* Giro «Basiliche ter» (7 dicembre 2026), sul disegno di Giacomo Grimaldi (Barb. lat. 2733, ff. 152v-153r, «Prospectiva ante gradus scalarum veteris Vaticanae Basilicae», 1620),
+   guardato grande: il corpo di porta è UN corpo con le tre porte fra colonne con la trabeazione, e sopra, su tutta la larghezza delle tre porte, il mosaico («opus musivum Pauli
+   primi»); ai lati stanno edifici più tardi (il palazzo dell'arciprete «a Leone III», la loggia di Alessandro VI, il palazzo di Paolo II), che qui non si disegnano. Prima
+   (giro «Basiliche bis») il modello faceva una torre stretta con una porta sola fra due corpi bassi con le altre due: ora un corpo solo, sulla stessa impronta (x da 11,0 a
+   11,7, z da -1,7 a 1,7) e con le tre porte negli stessi posti e della stessa luce (5 x 10 m), squadrate come nel disegno; quattro colonne davanti con la trabeazione; sopra,
+   la cappella di Santa Maria in Turri con le finestre piccole che Krautheimer trova nei disegni del Cinquecento. Più alto dei portici dell'atrio («caeteris paulo eminentior»,
+   Alfarano in Krautheimer): 22 m (schema). Il mosaico di Paolo I (757-767; nel modello dal 761, anno scelto) è una fascia chiara con le figure solo accennate da macchie: nessun
+   disegno delle figure (schema, detto in scheda). mos: con il mosaico */
+function portaPietro(B,mos){
+  var H=2.2, xf=11.7;
+  B.dentro(11.35,0,0,PI/2,function(B){ muroForato(B,3.4,H,.7,[[-1,.5,1,true],[0,.5,1,true],[1,.5,1,true]],P.mattone); });      // il corpo con le tre porte
+  B.falde(3.42,.3,.82,11.35,H,0,P.coppi,PI/2,P.mattone);                                                            // il tetto
+  [-1.5,-.5,.5,1.5].forEach(function(z){ B.colonne(xf+.09,z,xf+.09,z,1,1.15,.055,0,P.marmo); });                     // le quattro colonne davanti alle porte
+  B.scatola(.2,.12,3.24,xf+.09,1.15,0,P.marmo);                                                                       // la trabeazione
+  [-.6,.6].forEach(function(z){ B.vano(xf+.02,1.72,z,0,1,.17,.3).vano(10.97,1.72,z,0,-1,.17,.3); });                 // le finestre della cappella al piano di sopra, verso la piazza e verso l'atrio (davanti alla fascia del mosaico)
+  if(mos){ B.scatola(.012,.75,3.0,xf+.006,1.3,0,P.intonaco);                                                          // la fascia del mosaico
+    [-1.25,-.95,-.3,.3,.95,1.25].forEach(function(z){ B.scatola(.006,.3,.09,xf+.015,1.36,z,P.sabbia); });           // macchie appena più scure al posto delle figure in piedi
+    B.scatola(.006,.22,.22,xf+.015,1.72,0,P.sabbia); }                                                               // e del tondo nel mezzo (Grimaldi): solo accennati
 }
 function sanPietro(B,fase){
   var Ln=9.7, xn=.9, xf=5.78;
@@ -948,10 +984,13 @@ function sanPietro(B,fase){
      stava sul piano della facciata e copriva le cinque porte; ora ha cinque archi davanti alle porte (il portico lungo la facciata fa da nartece, Krautheimer), e il muro d'ingresso
      tre archi in fila coi fornici del corpo di porta, aperti. Forma e misure degli archi: schema */
   if(fase===0||fase===1) atrioPietroPrimo(B,fase);      // prima del 500: senza i portici laterali, poi il loro cantiere (atrioPietroPrimo, più sopra)
-  else portico(B,5.28,6.2,8.39,0,0,1.1,null,{x0:[[0,.62,1.12],[.8,.44,.92],[-.8,.44,.92],[2.2,.42,.88],[-2.2,.42,.88]],x1:[[-1,.5,1],[0,.5,1],[1,.5,1]]});
+  else portico(B,5.28,6.2,8.39,0,0,1.1,null,{x0:[[0,.62,1.12],[.8,.44,.92],[-.8,.44,.92],[2.2,.42,.88],[-2.2,.42,.88]],x1:[[-1,.5,1],[0,.5,1],[1,.5,1]],archi:true});      // archi (giro «Basiliche ter»): i portici dell'atrio ad archi sulle colonne, come nel disegno di Grimaldi (ff. 133v-134r); stesse colonne, negli stessi posti
   B.scatola(5.28,1.45,.14,8.39,0,3.1,P.tufo);
-  B.cilindro(.36,.16,8.39,.1,0,P.marmo,null,10).cilindro(.33,.006,8.39,.2595,0,P.acqua,null,10).colonne(8.11,-.28,8.67,-.28,2,.7,.04,.1).colonne(8.11,.28,8.67,.28,2,.7,.04,.1).scatola(.78,.08,.78,8.39,.8,0,P.bronzo).cono(.5,.28,8.39,.88,0,P.bronzo,4);      // la fontana sotto il baldacchino di bronzo
-  portaPietro(B);      // l'ingresso a tre fornici, aperti: dal 7 dicembre 2026 alto e stretto nel mezzo fra due corpi bassi (portaPietro, più sopra); prima un blocco largo 34 m e alto 17 col tetto piano
+  var tardo=fase==null;      // dal 761 (fase non data: la geometria di sempre; in fondo al file, «San Pietro prima del 500», le altre)
+  B.cilindro(.36,.16,8.39,.1,0,P.marmo,null,10).cilindro(.33,.006,8.39,.2595,0,P.acqua,null,10).scatola(.78,.08,.78,8.39,.8,0,P.bronzo).cono(.5,.28,8.39,.88,0,P.bronzo,4);      // la fontana sotto il baldacchino di bronzo
+  if(tardo) B.colonne(8.11,-.28,8.67,-.28,3,.7,.04,.1).colonne(8.11,.28,8.67,.28,3,.7,.04,.1).colonne(8.11,0,8.11,0,1,.7,.04,.1).colonne(8.67,0,8.67,0,1,.7,.04,.1);      // dal 761: otto colonne, come il baldacchino rinnovato da Stefano II e Paolo I («columnas marmoreas VIII», Liber Pontificalis, Duchesne I; anno scelto nel pontificato di Paolo I)
+  else B.colonne(8.11,-.28,8.67,-.28,2,.7,.04,.1).colonne(8.11,.28,8.67,.28,2,.7,.04,.1);                         // prima: quattro (schema; la fonte non dice com'era)
+  portaPietro(B,tardo);      // l'ingresso: dal giro «Basiliche ter» un corpo solo con le tre porte fra colonne (Grimaldi) e, dal 761, il mosaico di Paolo I (portaPietro, più sopra)
   for(var g=0;g<3;g++) B.scatola(.3,.3-.1*g,5.4,11.87+.3*g,0,0,P.travertino);                                            // la gradinata
   B.scalaDritta(12.5,0,0,11.75,.3,0,3,2.7);                                                                                // giro A: la scala per il collaudo
 }
@@ -2992,10 +3031,10 @@ var M=[
        finestre della facciata, altezza delle porte e forma dell'atrio sono schema (l'atrio: «No archaeological evidence», ma il Liber Pontificalis lo nomina sotto Adriano I e Leone III).
        In fondo la navatella trasversale bassa («il primitivo transetto»). La facciata resta dov'era (+5), le navate cominciano 0,8 più in qua. */
     B.dentro(.4,0,0,0,function(B){ basilicaCristiana(B,{L:9.2,nv:1.87,hn:2.66,fr:.55,nav:[[.794,1.54],[.769,.886]],
-      cler:{n:15,w:.27,h:.4,y:1.92,x0:-4.6+1.5},finNav:[{n:15,w:.15,h:.22,y:1.13},{n:14,w:.16,h:.295,y:.415}],ra:.78,ha:1.6,fa:{n:5,w:.2,h:.42,y:.7},
-      porte:[[0,.3,.55],[.58,.18,.42],[-.58,.18,.42]],ff:[[0,1.55,.32,.6],[.6,1.65,.24,.45],[-.6,1.65,.24,.45]],
+      cler:{n:15,w:.27,h:.4,y:1.92,x0:-4.6+1.5},finNav:[{n:15,w:.15,h:.22,y:1.13},{n:14,w:.16,h:.295,y:.415}],ra:.78,ha:1.63,fa:{n:5,w:.2,h:.42,y:.7},
+      porte:[[0,.3,.55],[.58,.18,.42],[-.58,.18,.42]],ff:[[0,1.5,.3,.62],[.4,1.58,.2,.5],[-.4,1.58,.2,.5],[.74,1.58,.2,.5],[-.74,1.58,.2,.5]],
       col:{h:1.1,r:.055,ht:.25,n:3,q:1.35,c:P.granitoRosso},ali:{prof:1.4,h:1.6},
-      atrio:{d:4.68,w:4.8,m:.5,hc:.5,r:.03,hm:.72,wi:1.4,hi:.98}}); });
+      portico:{d:1.12,w:4.9,n:8,hc:.72,r:.045,h:1.42,sagrato:[3.56,4.8]}}); });      // giro «Basiliche ter» (7 dicembre 2026): Rasponi 1656, ICHNOGRAPHIA (n432), mostra davanti alla facciata un portico semplice («Porticus»), profondo circa 11 m, colonne a circa 7,5 m; Ciampini 1693 (n32) lo mostra a colonne con l'architrave e la facciata con cinque finestre ad arco: tutte e due sono lo stato del XII secolo; Krautheimer V non trova traccia dell'atrio («No archaeological evidence»), il Liber Pontificalis ne usa solo il nome. Altezze schema; il sagrato lastricato tiene il posto dell'atrio (schema)
     B.cilindro(1.2,1.6,-11.3,0,-3.5,P.mattone,null,8).cono(1.3,.7,-11.3,1.6,-3.5,P.coppi,8); }},      // il battistero ottagonale, dov'è oggi (OpenStreetMap): dietro l'abside, verso nord
  /* Il Patriarchio, la residenza del vescovo di Roma accanto alla basilica dal IV secolo (it.wikipedia, «Palazzo del Laterano», che riassume il Liber Pontificalis): verso la metà dell'VIII secolo
     papa Zaccaria vi costruisce un triclinio; Leone III (795-816) un altro, «di ampiezza impressionante», con un'abside a mosaico e altre dieci absidi. Demolito da Sisto V alla fine del Cinquecento.
@@ -3003,8 +3042,13 @@ var M=[
  {id:'patriarchio', nome:'Patriarchio lateranense', x:176.5,z:63, ry:.1, zone:[[0,0,4.2]], fa:function(B){
     patriarchioForma(B,false); }},      // giro «Basiliche cristiane»: corpi attorno al cortile; la torre di Zaccaria dal 745 si scambia per anno (in fondo al file, «Il Patriarchio dal 745»)
  {id:'triclinioleone', nome:'Triclinio di Leone III', x:183,z:61.5, ry:.1, come:'patriarchio', zone:[[0,0,2.4]], fa:function(B){
-    B.scatola(3.4,1.8,1.5,0,0,0,P.intonaco).falde(3.5,.45,1.6,0,1.8,0,P.coppi,0,P.intonaco);
-    B.cilindro(.62,1.5,1.7,0,0,P.intonaco,null,12).cono(.66,.35,1.7,1.5,0,P.coppi,12);                       // l'abside principale; le dieci absidi laterali non si disegnano
+    /* giro «Basiliche ter» (7 dicembre 2026): la forma della ICHNOGRAPHIA di Rasponi (1656, n432), «Triclinium S. Leonis III»: una sala lunga circa 24 m, larga 13,5, che a sud
+       (verso la basilica) finisce in tre absidi attorno a una campata quadrata, larga coi lobi circa 22 m. Riportata sulla scena, la tavola la mette 30-40 m più a ovest, dove sta il
+       palazzo schematico del modello: il posto resta quello di prima (detto in scheda). Altezze schema. Coordinate locali: x verso est, z verso sud. */
+    var I=P.intonaco, zb=.45;
+    B.scatola(1.35,1.6,1.9,0,0,0,I).falde(1.95,.4,1.45,0,1.6,0,P.coppi,PI/2,I);                              // la sala e, in fondo a sud, la campata quadrata
+    [[0,.95,.55],[.675,zb,.48],[-.675,zb,.48]].forEach(function(c){ B.cilindro(c[2],1.3,c[0],0,c[1],I,null,12).cono(c[2]+.04,.3,c[0],1.3,c[1],P.coppi,12); });      // le tre absidi, a sud, a est e a ovest
+    B.aperture(-.605,-.9,-.605,-.1,3,.85,.32,.15).aperture(.605,-.1,.605,-.9,3,.85,.32,.15);               // finestre dei fianchi (schema)
  }},
  /* La Curia (aula alta e stretta, 27 x 18 m, rifatta da Diocleziano dopo l'incendio del 283) e, dal 630 circa, la stessa aula come chiesa di Sant'Adriano (Liber Pontificalis, vita di Onorio I).
     Stessa posizione e orientamento che aveva dentro i Fori (inForo). Separate il 23 novembre 2026 perché si vedesse il cambio (l'utente: «la Curia falla più carina… non c'erano dei bronzi?»
@@ -3144,9 +3188,22 @@ var M=[
       uomo(B,x+q*.3,y+.28,-.05,2.95,P.statua,PI-q*.3);                                                                // il giovane accanto, verso il centro
     });
  }},
- {id:'croce', nome:'Santa Croce in Gerusalemme', x:253.3,z:47.6, ry:2.72, zone:[[0,0,4]], fa:function(B){
+ {id:'croce', nome:'Santa Croce in Gerusalemme', x:253.3,z:47.6, ry:2.72, zone:[[0,0,4]], fa:function(B,fase){
     var L=3.65, W=2.2, H=2.2;                                                                  // l'aula del palazzo Sessoriano: un vano solo di 36 x 22 m, alto quanto largo, non una basilica a navate
-    B.scatola(L,H,W,0,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);
+    /* giro «Basiliche ter» (7 dicembre 2026): i due muri di traverso dentro l'aula, Krautheimer, Corpus I (testo e fig. 117): spessi 0,90 m, alti fino a 18,25 m sul pavimento di
+       oggi, ognuno su tre archi, uno maggiore in mezzo e due minori ai fianchi, con le imposte a 10,35 m; sostegni a colonne di 88 cm, due affiancate dove l'arco di mezzo incontra
+       quelli dei lati e una contro il muro; i muri stanno a 12,85 m dalle due testate e lasciano in mezzo una campata più stretta. Krautheimer li data «verso il 350»: nel modello
+       dal 350 (prima l'aula è vuota). Dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro di traverso; più in là l'aula è buia (il fondo della quinta).
+       Larghezza degli archi minori (3,54 m: lettura incerta dell'OCR) e altezza delle colonne: schema. Coordinate: la facciata a +x (verso ovest-nord-ovest), l'abside a -x. */
+    var tardo=fase==null, q=1.33, xq=L/2-q, e=.1, zi=W/2-e;
+    B.scatola(L/2+xq,H,W,(xq-L/2)/2,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);              // l'aula piena oltre il primo muro di traverso, e il tetto
+    [1,-1].forEach(function(s){ B.scatola(q-e,H,e,xq+(q-e)/2,0,s*(zi+e/2),P.mattone); });                      // i muri lunghi della prima campata, fino alla facciata
+    B.scatola(q,.04,2*zi,xq+q/2,0,0,P.marmo).quad([xq,H-.01,-zi],[L/2-e,H-.01,-zi],[L/2-e,H-.01,zi],[xq,H-.01,zi],P.mattone);      // pavimento e soffitto
+    B.dentro(L/2-e/2,0,0,PI/2,function(B){ parete(B,-W/2,W/2,e,0,H,[[0,.2,0,.53]],P.mattone); });             // la facciata, con la porta di mezzo aperta (girato: la x del muro va verso -z)
+    B.quad([xq+.003,.04,-zi],[xq+.003,.04,zi],[xq+.003,H-.01,zi],[xq+.003,H-.01,-zi],P.ombra);                 // più in là l'aula è buia
+    if(tardo){ var xa=xq+.05, ys=1.035, m=.75, l=.354, AR=[[0,m,ys-m*.3,ys+m/2],[.732,l,ys-l*.3,ys+l/2],[-.732,l,ys-l*.3,ys+l/2]];
+      B.dentro(xa,0,0,PI/2,function(B){ parete(B,-zi,zi,.09,ys,1.825,AR,P.mattone); });                       // il muro di traverso sopra le imposte, coi tre archi
+      [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xa,z,xa,z,1,ys-.04,.044,.04,P.granito); }); }      // le colonne: due affiancate a ogni incontro, una contro il muro
     /* giro B bis (6 dicembre 2026, riserva 669): i cinque archi aperti dell'aula, che Costantino fece murare (Platner e Ashby, «Sessorium»), sono un muro pieno di mattone un poco
        arretrato, con la ghiera dell'arco in vista; sopra restano le cinque finestre. Guardate quattro fotografie di Wikimedia Commons (facciata e campanile): i fianchi della
        chiesa oggi sono coperti dal monastero e gli archi murati non si vedono; tinta del riempimento e della ghiera: schema */
@@ -3155,9 +3212,9 @@ var M=[
     /* la facciata (giro «Basiliche bis», 7 dicembre 2026), Krautheimer, Corpus I, pp. 174-175: in alto cinque finestre larghe 2,65 m, a 1,45 m l'una dall'altra, alte come quelle dei
        fianchi; in basso cinque aperture strette, larghe quasi 2 m con la piattabanda a 5,30 m, che nell'aula erano finestre e non porte. Quale diventò porta quando l'aula fu fatta
        chiesa la fonte non lo dice: nel modello quella di mezzo, abbassata fino a terra (scelta); le altre restano finestre da 2 m da terra. Prima c'erano una porta di 4,5 x 9 m e una
-       finestra, senza fonte. I muri di traverso con gli archi che Krautheimer trova dentro l'aula non si disegnano: l'interno non si vede. */
+       finestra, senza fonte. Dal giro «Basiliche ter» la porta di mezzo è aperta e dentro si vedono i muri di traverso (più sopra). */
     var kf;
-    for(kf=0;kf<5;kf++){ var zf=(kf-2)*.41; B.vano(L/2+.03,1.35,zf,0,1,.265,.62).vano(L/2+.03,kf===2?0:.2,zf,0,1,.2,kf===2?.53:.33,true); }
+    for(kf=0;kf<5;kf++){ var zf=(kf-2)*.41; B.vano(L/2+.03,1.35,zf,0,1,.265,.62); if(kf!==2) B.vano(L/2+.03,.2,zf,0,1,.2,.33,true); }
     B.dentro(0,0,0,SESS_AR-2.72,function(B){ saleSessorio(B,RM.hGrezza(253.3,47.6)-.1); });      // giro B bis: le sale del palazzo attorno all'aula, che restano con la chiesa
  }},
  /* San Lorenzo: la basilica di Costantino è un'aula cimiteriale a forma di circo, 99 x 35 m, 98,60 x 35,50 m per Krautheimer, parallela alla basilica attuale e circa 28 m a sud del suo fianco; la facciata, a est, cade all'altezza dell'ingresso sud della chiesa di Pelagio e il corpo si allunga verso ovest (Corpus Basilicarum II, pp. 116-117);
@@ -3207,11 +3264,18 @@ var M=[
        Krautheimer, Corpus V: ventuno finestre alte per lato, venti ad arco nelle navate laterali, tre grandi finestre ad arco sulla testata del transetto, un propileo che sporge
        dall'atrio «with its triple portal and two projecting columns». Misure delle finestre, porte, finestre della facciata e la trabeazione delle colonne nella prima campata
        (a San Paolo c'erano gli archi) sono schema. */
-    basilicaCristiana(B,{L:12,nv:2.4,hn:2.8,fr:.65,nav:[[1,2],[1,1.4]],cler:{n:21,w:.26,h:.45,y:2.2,x0:-3.5},
-      finNav:[{n:20,w:.15,h:.28,y:1.6,x0:-3.4},{n:20,w:.22,h:.5,y:.55,x0:-3.4}],ra:1.2,ha:2.24,fa:{n:5,w:.3,h:.6,y:.9},
-      porte:[[0,.4,.75]],porteNav:[.22,.5],ff:[[0,1.7,.4,.6],[.75,1.7,.32,.55],[-.75,1.7,.32,.55]],
-      col:{h:1.05,r:.055,ht:.12,n:3,q:1.35,c:P.marmo,archi:true},transetto:{prof:2.4,lung:7.2,h:2.8,fin:{n:3,w:.42,h:.85,y:1.2}},      // archi (7 dicembre 2026): le colonne della navata reggevano archi (Krautheimer; Piranesi, «Spaccato interno della Basilica di S. Paolo», 1746)
-      atrio:{d:5.3,w:5.3,m:.55,hc:.5,r:.03,hm:.74,wi:1.7,hi:1.15,colonneIng:2,ing:[[0,.4,.72],[.52,.26,.52],[-.52,.26,.52]]}});
+    /* Giro «Basiliche ter» (7 dicembre 2026), sulle figure di N. Camerlenghi, St. Paul's Outside the Walls (2018), guardate grandi: pianta e misure verso il 404 (figg. 2.1 e 2.14,
+       con la scala), sezioni lungo la navata (2.23, 2.24), spaccato (2.16), l'atrio (2.5). È una ricostruzione moderna di uno studioso: tabella in src/testi/topografia-fonti.md,
+       «Basiliche ter». Cambiati: transetto profondo 27 m e lungo 103 m (prima 24 x 72), abside di 14,5 m di raggio (prima 12), navata alta 29 m col tetto a 36,5, navatelle
+       col tetto che scende in una sola falda da 22 m contro la navata a 11,4 m sul muro esterno (prima 20 e 14 m), nessuna finestra sul muro della navatella interna (la
+       figura non ne ha), due file di tre finestre in facciata, finestroni del transetto da 14,3 a 22,7 m; atrio di 73 x 64,5 m (prima 53 x 53) coi portici ad archi su
+       colonne di 7,2 m. Restano dov'erano facciata, asse e navate: il terremoto dell'801 (js/scene-tappe.js) cade nelle navate. Gli occhi sopra i finestroni del transetto
+       non sono disegnati (un vano tondo non c'è nel costruttore). */
+    basilicaCristiana(B,{L:12,nv:2.4,hn:2.9,fr:.75,nav:[[1,1.66,2.19],[1,1.14,1.63]],cler:{n:21,w:.24,h:.41,y:2.2,x0:-3.3},
+      finNav:[null,{n:20,w:.23,h:.45,y:.5,x0:-3.2}],ra:1.45,ha:2.35,fa:{n:5,w:.3,h:.6,y:.9},
+      porte:[[0,.4,.75]],porteNav:[.22,.5],ff:[[0,1.56,.33,.45],[.72,1.56,.33,.45],[-.72,1.56,.33,.45],[0,2.25,.33,.41],[.72,2.25,.33,.41],[-.72,2.25,.33,.41]],
+      col:{h:1.0,r:.055,ht:.12,n:3,q:1.35,c:P.marmo,archi:true},transetto:{prof:2.7,lung:10.3,h:2.85,fin:{n:3,w:.48,h:.84,y:1.43}},      // archi (7 dicembre 2026): le colonne della navata reggevano archi (Krautheimer; Piranesi, «Spaccato interno della Basilica di S. Paolo», 1746)
+      atrio:{d:7.3,w:6.45,m:1.12,hc:.72,r:.035,ia:.376,archi:true,hm:1.2,wi:1.7,hi:1.5,colonneIng:2,ing:[[0,.4,.72],[.52,.26,.52],[-.52,.26,.52]]}});
  }},
  /* la prima chiesa, di Costantino: «fecit Augustus Constantinus basilicam beato Paulo apostolo» (Liber Pontificalis, Silvestro); «un piccolo edificio probabilmente a tre navate» con la tomba presso l'abside (it.wikipedia).
     Rivolta al contrario della basilica di Teodosio: abside a ovest, sulla tomba, ingresso dalla via Ostiense. Misure ipotetiche. */
@@ -3224,7 +3288,7 @@ var M=[
        sui lati corti, a nord e a sud; nessun atrio («we do not concur» con chi ne propone uno). Le finestre delle navate laterali di oggi sono del XII-XIII secolo: qui niente.
        Altezze della navata e delle navate laterali, colonne nella prima campata, finestre della facciata e altezza del nartece sono schema. Misure divise per la scala (0,62). */
     basilicaCristiana(B,{L:7.55,nv:2.31,hn:3.06,fr:.55,nav:[[.85,1.53]],cler:{n:13,w:.37,h:.7,y:2.08},finNav:null,ra:.89,ha:2.0,fa:{n:3,w:.42,h:.69,y:1.05},
-      porte:[[0,.5,.89]],porteNav:[.3,.55],ff:[[0,2.25,.42,.7],[.66,2.25,.36,.6],[-.66,2.25,.36,.6]],col:{h:1.3,r:.07,ht:.1,n:2,q:1.0,c:P.marmo}});
+      porte:[[0,.5,.89]],porteNav:[.3,.55],ff:[[0,2.25,.36,.7],[.43,2.25,.36,.7],[-.43,2.25,.36,.7],[.86,2.25,.36,.7],[-.86,2.25,.36,.7]],col:{h:1.3,r:.07,ht:.1,n:2,q:1.0,c:P.marmo}});      // giro «Basiliche ter» (7 dicembre 2026): cinque finestre ad arco in facciata, Krautheimer IV, «its five openings were originally separated not by piers but by columns», una finestra multipla a colonne; qui cinque vani vicini con un pilastrino sottile in mezzo (schema), larghezza e altezza schema
     var xn=7.55/2+.12, pn=1.13, wn=4.15, hn=1.5, xw=xn+pn;      // il nartece: dal muro di facciata a un muro parallelo 7 m più a ovest
     /* il muro verso ovest (giro «Basiliche bis», 7 dicembre 2026): Krautheimer, Corpus IV, è il muro dell'edificio più antico «with its seven colonnaded arcades high above floor
        level»: archi di 3 m di diametro col vertice a 8,15 m sul pavimento della chiesa, su colonne di giallo antico col fusto di 4,20 m e capitelli corinzi, sopra un muro; «blocked
@@ -3254,7 +3318,7 @@ var M=[
       cler:{n:21,w:.26,h:.46,y:1.5},finNav:[{n:10,w:.16,h:.3,y:.45}],ra:.9,ha:1.55,fa:{n:3,w:.22,h:.45,y:.6},
       porte:[[0,.3,.55],[.62,.2,.42],[-.62,.2,.42]],ff:[[0,1.55,.22,.4],[.42,1.55,.22,.4],[-.42,1.55,.22,.4],[.84,1.55,.22,.4],[-.84,1.55,.22,.4]],
       col:{h:.97,r:.052,ht:.15,n:3,q:1.1,c:P.marmo},
-      atrio:{d:4.68,w:4.26,m:.5,hc:.5,r:.03,hm:.72,wi:1.3,hi:.95}}); }); }},      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
+      portico:{d:1.1,w:3.17,n:4,hc:.73,r:.045,coppia:true,h:1.3,sagrato:[3.58,4.26]}}); }); }},      // giro «Basiliche ter» (7 dicembre 2026): al posto del quadriportico (solo il nome «quadriportica» nella vita di Leone III; Krautheimer III: «very little evidence») il portico semplice della tav. II di De Angelis (1621), 26 x 9 m coi muri, quattro sostegni a coppie di colonne; altezze schema; il sagrato lastricato tiene il posto dell'atrio (schema)      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
  {id:'stefano', nome:'Santo Stefano Rotondo', x:94.5,z:88, ry:0, zone:[[0,0,5.5]], fa:function(B){
     /* tre cerchi: tamburo (22 m di diametro e 22 di altezza), ambulacro (42 m), anello esterno (66 m). Nell'anello esterno quattro bracci più alti disegnano una croce:
        stanno sulle diagonali (quello di nord-est sopravvive, è la cappella dei Santi Primo e Feliciano); fra un braccio e l'altro, un corridoio basso lungo il muro e un cortile. */
@@ -3266,18 +3330,22 @@ var M=[
     for(k=0;k<22;k++) B.scatola(.12,.3,.06,1.145*Math.cos(k*.2856),1.75,1.145*Math.sin(k*.2856),P.ombra,-k*.2856+PI/2);
  }},
  {id:'cosma', nome:'Santi Cosma e Damiano', x:16.5,z:4, ry:-.35, come:'fori', fa:function(B){
-    B.scatola(2.2,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.4,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,.4,0,3.06,P.mattone,null,16).cupola(.9,.4,1.4,3.06,P.bronzo,.6);      // 4 dicembre 2026 (giro 2, riserva 567): la rotonda («tempio di Romolo») 6 m più in là, sul centro del contorno su OpenStreetMap (relazione 1841089, src/roma/grezzi/osm-q28.json)
+    B.scatola(1.9,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.1,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,.4,0,3.06,P.mattone,null,16).cupola(.9,.4,1.4,3.06,P.bronzo,.6);      // giro «Basiliche ter»: larga 19 m come nella pianta di Whitehead (Krautheimer I, fig. 86; prima 22)      // 4 dicembre 2026 (giro 2, riserva 567): la rotonda («tempio di Romolo») 6 m più in là, sul centro del contorno su OpenStreetMap (relazione 1841089, src/roma/grezzi/osm-q28.json)
     /* 7 dicembre 2026 (giro «Basiliche bis»), Krautheimer, Corpus I, pp. 139-141: l'aula è il recinto antico coperto da un tetto; sulla facciata cinque grandi finestre di 2,43 x 3,70 m
        a 1,14 m l'una dall'altra, sui fianchi rialzati cinque finestre per lato (circa 2,10 m), che «partono da un livello più alto»; in fondo un'abside di mattoni che divide il
        recinto in due parti, con «da ogni lato due aperture piuttosto strette ed alte», 2,65 x 10,25 m, e fra queste due finestre di 1,18 m; davanti, la rotonda fa da vestibolo.
        Raggio e altezza dell'abside, altezza delle finestre, il passaggio fra rotonda e aula: schema. */
     var kc, ac;
     for(kc=0;kc<5;kc++) B.vano((kc-2)*.357,1.42,1.81,1,0,.243,.37);                                            // le cinque finestre della facciata, sopra la rotonda
-    B.aperture(-1.11,-1.5,-1.11,1.5,5,1.5,.37,.21).aperture(1.11,1.5,1.11,-1.5,5,1.5,.37,.21);                    // cinque finestre per fianco, più in alto
-    B.cilindro(.72,1.5,0,0,-1.8,P.mattone,null,18).cono(.74,.3,0,1.5,-1.8,P.coppi,18);                          // l'abside, nel recinto dietro l'aula
-    [[-1.05,1,.265,1.025],[-.62,1,.265,1.025],[-.2,0,.118,.32],[.2,0,.118,.32],[.62,1,.265,1.025],[1.05,1,.265,1.025]].forEach(function(v){ ac=v[0];      // angolo dall'asse, alte o finestra, larghezza, altezza
-      B.vano(.73*Math.sin(ac),v[1]?0:.85,-1.8-.73*Math.cos(ac),-Math.cos(ac),-Math.sin(ac),v[2],v[3]); });      // (ux,uz): la faccia del vano guarda fuori dall'abside
+    B.aperture(-.88,-.1,-.88,1.6,5,1.5,.37,.21).aperture(.88,1.6,.88,-.1,5,1.5,.37,.21);                         // cinque finestre per fianco, più in alto, sulla parte dell'aula che fa da chiesa
+    /* giro «Basiliche ter» (7 dicembre 2026), pianta di Whitehead (Krautheimer I, fig. 86, con la scala): l'abside sta DENTRO il recinto antico, a circa 19 m dal muro verso la
+       rotonda, e lo divide in due (la chiesa davanti, una stanza dietro): da fuori non si vede (prima era disegnata fuori dal muro di fondo, con le sue aperture). Fra la rotonda e il
+       muro dell'aula, due muri curvi chiudono gli angoli e lasciano in mezzo il passaggio. Il recinto è lungo circa 40,7 m nella pianta, 36 nel modello (lasciato: allungarlo verso
+       nord lo porterebbe contro la via e la basilica di Massenzio). Altezza dei muri curvi: schema. */
     B.scatola(.62,1.05,.42,.4,0,1.98,P.mattone);                                                                   // il passaggio fra la rotonda e l'aula
+    [1,-1].forEach(function(s){ var P0=[.4+s*.8,1.8], C0=[.4+s*.42,2.18], P1=[.4+s*.84,2.73], prev=P0, k;          // un muro curvo per lato: dal muro dell'aula al fianco della rotonda, concavo verso fuori (bezier: schema)
+      for(k=1;k<=5;k++){ var t=k/5, u=1-t, x=u*u*P0[0]+2*u*t*C0[0]+t*t*P1[0], z=u*u*P0[1]+2*u*t*C0[1]+t*t*P1[1], dx=x-prev[0], dz=z-prev[1], Lg=Math.hypot(dx,dz);
+        B.scatola(Lg+.04,1.05,.09,(x+prev[0])/2,0,(z+prev[1])/2,P.mattone,Math.atan2(-dz,dx)); prev=[x,z]; } });
  }},
  {id:'foca', nome:'Colonna dell\'imperatore Foca', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){
     B.scatola(1.1,.22,1.1,0,0,0,P.mattone).scatola(.7,.28,.7,0,.22,0,P.marmo).cilindro(.07,1.36,0,.5,0,P.marmo,.065,10).scatola(.2,.1,.2,0,1.86,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high», con «the statue of Phocas in gilt bronze» (Platner e Ashby, Columna Phocae)
@@ -4439,6 +4507,9 @@ var M=[
  /* I viali degli horti di Domizia (giro B bis): voce a sé perché, lasciati gli horti nel 275, si coprano d'erba e nel 380 spariscano (anni scelti) */
  {id:'hortidomitiaeviali', x:-138,z:-123, ry:0, fa:function(B){ vialiSess(B,DOM_VIALI,1,P.sabbia,-138,-123,true); }}
 ];
+/* L'aula del concilio di Leone III (giro «Basiliche ter», 7 dicembre 2026) NON è nel modello: la «Aula Concilii» della ICHNOGRAPHIA di Rasponi (1656, n432), riportata sulla scena
+   (scarto 6-14 m), cade attraverso la via 13 (via del Laterano, il cardine dei Castra Nova), che in src/roma/genera.mjs non ha un anno di fine: una sala sopra la via peggiorava il
+   collaudo (strade.dentroMonumenti). Misure dalla tavola: circa 48 x 18,6 m, abside a sud, centro a (166,7; 66,3), asse nord-sud. Si mette quando la via avrà un anno di fine. */
 /* i viali degli horti di Domizia: [punti, larghezza, quota sopra il suolo]. Il viale dalla testata di ponte Elio, dove comincia la via 7, lungo la riva e poi a nord-est; il viale di
    traverso dal primo al recinto del mausoleo, al varco sul lato est (adriano). Tracciati: schema */
 var DOM_VIALI=[[[[-155.0,-112.5],[-150.6,-112.7],[-144,-117.4],[-137,-121.4],[-130.6,-124.3]],.36,.03], [[[-148.29,-114.35],[-151.3,-116.2]],.28,.034]];      // 30 cm sopra il suolo (a 20 il prato del suolo, fra un punto e l'altro del viale, arrivava a meno di 3 cm: collaudo)
@@ -5107,8 +5178,14 @@ M.forEach(function(o){
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
   function fa(f){ var B=new RM.Costruttore(); o.fa(B,f); var g=B.geometria();
     g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
-  var g0=fa(0), g1=fa(1);
-  RM.moduli.push(function(anno){ var q=anno<478?g0:anno<500?g1:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  var g0=fa(0), g1=fa(1), g2=fa(2);      // g2 (giro «Basiliche ter»): dal 500 al 761, l'atrio di sempre senza il mosaico di Paolo I e col baldacchino di quattro colonne
+  RM.moduli.push(function(anno){ var q=anno<478?g0:anno<500?g1:anno<761?g2:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Santa Croce prima del 350 (giro «Basiliche ter», 7 dicembre 2026): l'aula senza i muri di traverso, che Krautheimer data «verso il 350». Stessa maglia, la geometria cambia con l'anno. */
+(function(){ var o=perId.croce; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  var B=new RM.Costruttore(); o.fa(B,0); var g0=B.geometria();
+  g0=RM.togliFondiDoppi(g0,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g0.computeBoundingBox(); g0.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno<350?g0:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Il Settizodio senz'acqua dal 537 e caduto nel mezzo dal 780 (settizodioFacciata, più sopra): stessa maglia, tre geometrie; il verde dei ruderi cresce su quella del 780 */
 (function(){ var o=perId.settizodio; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
