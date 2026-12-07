@@ -229,9 +229,16 @@ function piazzaCitta(k,fissi,messi){
 function piazzaNomi(messi){
   var ost=messi.slice(), prove;
   nomiPos.forEach(function(np){
-    var a=.3*np.w; prove=[[0,0],[0,-13],[0,13],[0,-25],[0,25],[-a,0],[a,0],[-a,-13],[a,-13],[-a,13],[a,13],[0,-37],[0,37]];
-    var meglio=0, minimo=1e9, j, t;
-    for(j=0;j<prove.length;j++){ t=ingombro(rettoNome(np,prove[j]),ost); if(t<minimo){ minimo=t; meglio=j; if(!t) break; } }
+    var a=.3*np.w; prove=[[0,0],[0,-13],[0,13],[0,-25],[0,25],[-a,0],[a,0],[-a,-13],[a,-13],[-a,13],[a,13],[0,-37],[0,37],[-a,-25],[a,-25],[-a,25],[a,25],[-2*a,0],[2*a,0],[-2*a,-13],[2*a,-13],[-2*a,13],[2*a,13]];      // 7 dicembre 2026: dieci posti in più, in coda (chi trovava posto prima non si sposta): sul telefono «Italia» dall'843 restava sbiadita
+    var meglio=0, minimo=1e9, j, t, altri=null;
+    for(j=0;j<prove.length;j++){
+      t=ingombro(rettoNome(np,prove[j]),ost);
+      if(j>12){      // i posti in più valgono solo se sono liberi del tutto, anche dai nomi delle altre regioni (che fra loro di norma non si evitano); altrimenti resta il posto di prima, sbiadito
+        if(!altri) altri=nomiPos.filter(function(q){ return q!==np; }).map(function(q){ return rettoNome(q,[q.ox,q.oy]); });
+        if(t+ingombro(rettoNome(np,prove[j]),altri)>0) continue;
+      }
+      if(t<minimo){ minimo=t; meglio=j; if(!t) break; }
+    }
     var o=prove[meglio], n=nomi[np.id];
     if(o[0]!==np.ox||o[1]!==np.oy){ np.ox=o[0]; np.oy=o[1]; n.setAttribute('x',(np.x+o[0]).toFixed(1)); n.setAttribute('y',(np.y+o[1]).toFixed(1)); }
     n.style.opacity=minimo>0?'.3':'';
