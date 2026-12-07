@@ -3697,3 +3697,78 @@ Krautheimer, vol. IV (OCR guasto, letto a pezzi): la chiesa è orientata da sud-
 | Portico dei pellegrini | nessuna misura letta | colonne sotto una lastra di coppi, senza architrave | colonne, architrave e tetto a due falde | passo e altezza: schema |
 | Santa Sabina | abside a nord-est; nave 46,8 x 14,3 m, navate laterali 5,25; 13 finestre di 2,30 x 4,35; nartece di 7 m aperto a nord e a sud; nessun atrio | `chiesa()` generica, 62 x 37 m, abside a sud-ovest e quadriportico a nord-est | girata di mezzo giro; misure della fonte (scala 0,62); nartece senza porta sulla fronte, con le porte sui lati corti e due piccoli sagrati; lastricato lungo il fianco nord-ovest fino alla via 30 | altezze e lastricato: schema |
 | San Paolo | 21 finestre alte, 20 basse per lato; propileo a tre porte con due colonne; tre finestroni nel transetto | `cinqueNavate` generico: 13 finestre, quadriportico col muro cieco | 21 e 20 finestre; propileo a tre fornici aperti con due colonne; tre finestroni sulle testate del transetto; porta di mezzo aperta con la prima campata | misure delle finestre: schema |
+
+## Basiliche bis (7 dicembre 2026)
+
+Giro di un subagente, ripresa del giro «Basiliche cristiane» del 6 dicembre. Consegna in `src/prove/consegne/consegna-basiliche-bis.md`.
+
+### Frasi lette
+
+- Krautheimer, Corpus basilicarum christianarum Romae, vol. V (archive.org, OCR; numeri di pagina incerti, circa pp. 266-270), San Pietro, l'atrio: «The atrium, as it originally existed, had no lateral porticoes. They were added only in the later fifth or the early sixth centuries», quando papa Simplicio «through joined porticoes sheltered from the rain the path» dei fedeli, lavoro «apparently completed by Pope Symmachus», che «enclosed the atrium» («ipsum vero atrium … compaginavit»).
+- Stesso volume, il corpo di porta: «flanked by lower subsidiary structures»; sul passaggio d'ingresso, al piano di sopra, una cappella (Santa Maria in Turri); Alfarano lo dice «somewhat higher than the porticoes of the atrium» («caeteris paulo eminentior»), con tre porte e, sopra, finestre; i disegni del Cinquecento mostrano «small windows» nel mosaico di Paolo I; conclusione dell'autore: il corpo di porta «originally must have towered above the lower flanking buildings in the atrium». La forma finale è detta «prior to Paul I» (prima del 757): la fonte non dà l'anno della costruzione.
+- Liber Pontificalis (Duchesne I, p. 262 circa, e nota): vita di Simmaco, i portici dell'atrio di San Pietro.
+- Krautheimer, Corpus V, Laterano, «Reconstruction»: la navata aveva colonne con la trabeazione («the entablature of the nave colonnade», alta circa 2,5 m); il modello la ha già.
+- Krautheimer, Corpus V, San Paolo: le colonne della navata reggono archi (lo conferma la veduta di Piranesi qui sotto); nel modello la prima campata aperta aveva invece architrave e muro pieno.
+
+### Immagini guardate (Wikimedia Commons; restano fuori dalla pagina)
+
+| Immagine | Autore e data | Licenza | Che cosa dice al modello |
+| --- | --- | --- | --- |
+| File:Filippo gagliardi, antica basilica di san giovanni in laterano.JPG (fotografia dell'affresco in San Martino ai Monti) | Filippo Gagliardi, verso il 1650; fotografia di Sailko, 2013 | CC BY-SA 3.0 | l'interno del Laterano prima di Borromini: navata con archi su pilastri e colonne. È lo stato dopo i rifacimenti medievali; Krautheimer dà per la basilica antica la trabeazione: il modello resta com'è |
+| File:Lateran Palace medieval.jpg | Francesco Contini, 1630 | pubblico dominio | pianta di basilica e palazzo prima di Sisto V: conferma la basilica a cinque navate e il palazzo a corti a nord-est della facciata; nessuna correzione |
+| File:Laterano 1625.jpg | Alvaro de Alvariis (incisione di G. Maggi), 1625 | pubblico dominio | veduta della piazza del Laterano con la loggia delle benedizioni e il palazzo di Sisto V (troppo tarda per il modello); nessuna correzione |
+| File:Rom, Santa Maria Maggiore, Hauptschiff.JPG | Dguendel, 2015 | CC BY 3.0 | la navata di oggi: colonne ioniche con la trabeazione diritta, come nel modello; nessuna correzione |
+| File:Gagliardi-san pedro-prado.jpg | Filippo Gagliardi, 1640 | pubblico dominio | interno di San Pietro: colonne della navata con la trabeazione; nessuna correzione |
+| File:Engraving of the portico of Old St. Peter's Basilica.jpg | Giovanni Battista Falda, 1673 | pubblico dominio | il portico contro la facciata (nartece) a colonne, coperto a una falda: come nel modello |
+| File:Affresco dell'aspetto antico della basilica costantiniana di san pietro nel IV secolo.jpg | autore non indicato | pubblico dominio | atrio con portici su tutti i lati e corpo di porta più alto: è una ricostruzione tarda, non un documento |
+| File:Petersplatz-um-1600.jpg | autore non indicato, verso il 1600 | pubblico dominio | la piazza col corpo di porta più alto dei corpi accanto e il campanile a nord |
+| File:Maarten van Heemskerck 014.jpg | Maarten van Heemskerck, anni 1530 | pubblico dominio | la fronte dell'atrio verso la piazza, col corpo di porta |
+| File:Giacomo Grimaldi 002.jpg | Giacomo Grimaldi, XVI-XVII secolo | pubblico dominio | la controfacciata vista dall'interno; nessuna correzione |
+| File:Alfarano map.jpg | Tiberio Alfarano, verso il 1590 | pubblico dominio | pianta dell'atrio coi portici sui quattro lati (stato del Cinquecento); posto e misure del modello già presi da qui il 30 novembre; nessuna correzione |
+| File:Facade of the Church of S Maria in Turri.jpg | autore non indicato, 1904 | pubblico dominio | la facciata di Santa Maria in Turri come la descrivono le fonti: corpo alto con finestre piccole ad arco sopra le porte |
+| File:Old St Peter's Basilica, Rome, about the year 1450 restored from ancient authorities.jpg | Henry William Brewer, 1891 | pubblico dominio | ricostruzione ottocentesca: corpo di porta alto fra corpi bassi; non è un documento |
+| Piranesi, Vedute di Roma, «Spaccato interno della Basilica di S. Paolo fuori delle mura» (1746; file PDF dalla Biblioteca nazionale di Bielorussia) | Giovanni Battista Piranesi | pubblico dominio | la navata di San Paolo prima dell'incendio del 1823: archi sulle colonne, sopra le finestre alte; corretto il modello (prima campata ad archi) |
+| Piranesi, Vedute di Roma, veduta esterna di San Paolo (1746, stessa raccolta) | Giovanni Battista Piranesi | pubblico dominio | il fianco con le finestre; nessuna correzione nuova |
+
+Cercato e NON trovato su Commons (ricerche una per volta, 6 secondi fra l'una e l'altra): un disegno di Heemskerck del Laterano antico («Heemskerck Lateran», «Laterano Heemskerck», «Heemskerck Lateran sketchbook»); una veduta della facciata di Santa Maria Maggiore prima di Ferdinando Fuga (1743); una veduta del Patriarchio medievale («Patriarchio Laterano», «Lateran Palace history»); i disegni di Domenico Tasselli e di Grimaldi (codice Barb. lat. 2733) della facciata e dell'atrio di San Pietro (cercati per nome: nessun file); una veduta dell'interno di San Paolo diversa da Piranesi («San Paolo fuori le Mura before 1823»: solo categorie generiche).
+
+### Tabella
+
+| Parte | Fonte o immagine | Modello prima | Modello dopo | Scarto |
+| --- | --- | --- | --- | --- |
+| San Pietro, portici laterali dell'atrio | aggiunti fra la fine del V e l'inizio del VI secolo (Simplicio 468-483, Simmaco 498-514) | ci sono dal 333 | fino al 478 solo i muri del recinto sui lati lunghi; dal 478 al 500 il cantiere (colonne e architravi in piedi, senza tetto, dentro un ponteggio di pali); dal 500 l'atrio di sempre | gli anni 478 e 500 sono scelti dentro i due pontificati; la forma del cantiere è schema |
+| San Pietro, corpo di porta | più alto dei corpi accanto, cappella sopra il passaggio, finestre piccole ad arco verso la piazza | un muro di 17 m con tre fornici e una lastra di coppi in cima | stessa impronta e stessi tre fornici; nel mezzo una torre larga 12 m e alta 26 m con tre finestre piccole ad arco su ogni fronte e il tetto di coppi a due falde; ai lati due corpi alti 15 m col tetto di coppi | larghezza e altezze: schema; c'è dal 333 (la fonte dice solo «prima di Paolo I») |
+| San Paolo, prima campata aperta | archi sulle colonne (Piranesi 1746, Krautheimer) | colonne con architrave e muro pieno | colonne con archi di mattone e muro sopra | misure degli archi: schema |
+| Laterano, Santa Maria Maggiore | vedi le immagini | — | nessun cambiamento dalle immagini | — |
+
+### Scelte nostre
+
+- Gli anni del passaggio dell'atrio di San Pietro (478 e 500) e la forma del cantiere.
+- Il corpo di porta alto in tutti gli anni dal 333.
+- Le misure della torre del corpo di porta (12 x 7 m, 26 m) e dei corpi bassi (15 m).
+
+### Seconda metà: Santa Sabina, Laterano, Santa Croce, Santi Cosma e Damiano
+
+Frasi lette:
+
+- Krautheimer, Corpus IV, Santa Sabina, «General description»: fra il muro della basilica e il ciglio del colle «a level space only fifty meters wide»; nell'antichità lo attraversava il Vicus Altus, «running more or less parallel with the side of the church»; un'altra via, forse il Vicus Armilustri, a sud-est.
+- Stesso volume, il muro ovest del nartece: conserva i resti di «an arcaded colonnade» dell'edificio più antico; gli archi, sette, furono «blocked later» con mattoni e tufo; sono archi di tre metri di diametro col vertice a 8,15 m sul pavimento della chiesa, su colonne col fusto di giallo antico di 4,20 m e capitello corinzio; altrove: «the west wall with its seven colonnaded arcades high above floor level»; il nartece si apriva sui lati corti, a nord e a sud, per via delle due strade romane lungo i fianchi.
+- Platner e Ashby, «Clivus Publicius»: pagina non raggiunta (LacusCurtius risponde che non c'è con i nomi provati); il clivo Publicio non è entrato nel tracciato.
+- Liber Pontificalis, vita di Stefano III (768-772), Duchesne I, p. 473: «iuxta transendam campi Lateranensis»; nota 25 di Duchesne: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Duchesne, nota alla vita di Zaccaria: la basilica Giulia del palazzo era «tournée vers le campus Lateranensis, place actuelle de Saint-Jean-de-Latran».
+- Krautheimer, Corpus I, Santa Croce, pp. 174-180: la facciata di oggi (lato corto a ovest) aveva in alto cinque finestre larghe 2,65 m, a 1,45 m l'una dall'altra; in basso cinque aperture strette, larghe quasi 2 m con la piattabanda a 5,30 m, che «non siano state porte, ma finestre»; l'abside aggiunta per la chiesa ha il muro «senza finestre» alto 19 m, con l'imposta del catino a 11,20 m; dentro l'aula, nella prima trasformazione, due muri di traverso spessi circa 0,90 m, alti fino a circa 20 m, a 12,85 m dal muro dell'abside e a 13,20 m dalla facciata, con archi.
+- Krautheimer, Corpus I, Santi Cosma e Damiano, pp. 138-141: la chiesa di Felice IV (526-530) è un recinto antico coperto; sulla facciata cinque grandi finestre di 2,43 x 3,70 m, a 1,14 m l'una dall'altra; i muri dei fianchi rialzati di 2,65 m con cinque finestre per lato, larghe circa 2,10 m, che partono più in alto di quelle della facciata; l'abside di mattoni divide il recinto in due, ha i muri spessi 0,89 m e «da ogni lato due aperture piuttosto strette ed alte», 2,65 x 10,25 m, e fra queste due finestre di 1,18 m; la rotonda davanti fa da vestibolo.
+
+| Parte | Fonte | Modello prima | Modello dopo | Scarto |
+| --- | --- | --- | --- | --- |
+| Santa Sabina, muro ovest del nartece | sette archi su colonne, vertice a 8,15 m, poi murati (quando, non si sa) | muro di mattone cieco | sette archi aperti di 3 m su sei colonne di giallo antico, davanzale a 2 m, vertice a 8,15 m | passo e davanzale: schema; archi aperti fino all'852: scelta |
+| Santa Sabina, la via | Vicus Altus fra la chiesa e il ciglio, parallelo al fianco | via 30 che finiva dietro l'abside e un lastricato di ripiego lungo il fianco | via 30 prolungata dietro l'abside e lungo il fianco nord-ovest fino alla porta nord del nartece; lastricato tolto; un tratto d'accesso di 5 m | tracciato: schema; una casa in meno (quella addossata all'abside) e un vicolo in meno |
+| Laterano, campo Lateranense | una piazza davanti al palazzo chiusa da una barriera, soprattutto a nord | prato | piazza battuta a nord del palazzo, dal 318 | contorno e anno: schema; barriera non disegnata; dopo il 560 si rovina a chiazze e nell'800 quasi non si vede |
+| Laterano, davanti all'ingresso della basilica | nessuna fonte letta | prato | prato | — |
+| Patriarchio, scala della torre | in cima alla torre si saliva per le scale (vita di Zaccaria, come la riassume la scheda; il latino non è stato riletto in questo giro) | rampa liscia | 84 gradini di 25 x 27 cm, che da lontano diventano un piano | alzata e pedata: schema |
+| Santa Croce, facciata | cinque finestre in alto, cinque aperture strette in basso, nessuna porta nell'aula | una porta di 4,5 x 9 m e una finestra | cinque finestre in alto, quattro finestre e una porta (quella di mezzo) in basso | quale apertura sia diventata porta: scelta |
+| Santa Croce, abside | muro senza finestre alto 19 m | 17,5 m | 19 m | — |
+| Santa Croce, muri di traverso con archi | due muri dentro l'aula | — | non disegnati: l'interno non si vede | — |
+| Santi Cosma e Damiano | facciata a cinque finestre, fianchi a cinque finestre, abside con due aperture alte per lato e due finestre | scatola col tetto e la rotonda, staccate di 3,6 m | finestre della facciata sopra la rotonda, cinque finestre per fianco, abside nel recinto con le aperture, un passaggio fra rotonda e aula | raggio e altezza dell'abside, altezza delle finestre, il passaggio: schema |
+| Corpo d'ingresso degli atri, tetto «color vinaccia» | — | coppi (`P.coppi`) | invariato | la tinta è già quella dei coppi: è la falda in ombra, rivolta a est; correggerla vuol dire toccare la luce (file fuori da questo giro) |
+
+Non guardato o non trovato: Platner «Clivus Publicius»; le tavole di Krautheimer per Santa Sabina, Santa Croce e Cosma (solo il testo OCR); vedute antiche del campo Lateranense.

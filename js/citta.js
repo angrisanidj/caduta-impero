@@ -1408,7 +1408,8 @@ function nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX){ var G=RM.magliaStrade.geometry,
 var PIAZZE=[
   {nome:'Area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-46.5,3],[-49.5,-.5]]},
   {nome:'Foro Olitorio', at:-.6, p:[[-46.5,3],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13]]},      // 5 dicembre 2026: a lastre di travertino (Platner e Ashby, Forum Holitorium: «considerable fragments of its pavement of travertine have been found»); at -0,6 lo dice allo shader delle strade (js/base.js)
-  {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]}];      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
+  {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]},
+  {nome:'Campo Lateranense', dal:318, at:-.92, p:[[170.5,52.5],[186,52.5],[186,58],[170.5,58]]}];      // 7 dicembre 2026, giro «Basiliche bis»: Liber Pontificalis, vita di Stefano III (Duchesne I, p. 473), «iuxta transendam campi Lateranensis»; Duchesne, nota 25: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Una piazza battuta a nord del palazzo (at -0,92, come il Foro Boario: non sparisce dove attorno le case sono lasciate, e dopo il 560 si rovina a chiazze come le altre piazze); contorno e anno d'inizio (318, la basilica in uso) sono schema; la barriera non è disegnata; davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: resta il prato      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
   var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
@@ -1427,7 +1428,7 @@ RM.piazze=(function(){
     var ni=Math.ceil((x1-x0)/C), nj=Math.ceil((z1-z0)/C), i, j, vi={}, sta={}, ATp=Pz.at||-1;
     function libero(x,z){ return inPoli(Pz.p,x,z) && !(RM.campoStrade(x,z).e<.03 || RM.distFiume(x,z)<4.2 || inCasa(x,z) || dentroMon(x,z)); }
     function dent(i,j){ var k=i+','+j; if(sta[k]==null) sta[k]=libero(x0+i*C,z0+j*C); return sta[k]; }
-    function punto(k,x,z){ if(vi[k]!=null) return vi[k]; var y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(ATp); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
+    function punto(k,x,z){ if(vi[k]!=null) return vi[k]; var y=hq(x,z)+ALZA; vi[k]=V.length/3; V.push(x,y,z); AL.push(x,y-.3,z); TP.push(Pz.dal||-1e5,1e5); UV.push(.5,z*.5); NO.push(0,1,0); AT.push(ATp); return vi[k]; }      // u 0,5: il mezzo di un vicolo, senza orli
     function vert(i,j){ return punto(i+','+j,x0+i*C,z0+j*C); }
     function taglio(i1,j1,i2,j2){ var k=Math.min(i1,i2)+','+Math.min(j1,j2)+(i1!==i2?'h':'v'), a=0, b=1, s1=dent(i1,j1), n;      // il punto di passaggio sul lato fra due punti della griglia
       if(vi[k]!=null) return vi[k];
@@ -1503,6 +1504,7 @@ var ACCESSI=[["vespasiano",-12.08,-1.55,-11.21,-0.59],["domusaugustana",33.38,59
   ["pompeo",-81.27,-22.57,-80.75,-20.64],["lorenzo",291.15,-102.63,283.72,-110.05],["costanza",267.7,-333.32,273.85,-327.17],["cellaevinariae",-145.44,-1.8,-146.34,-0.72],
   ["giano",-21.68,34.01,-23.43,30.98],["minervamedica",219.61,-17.59,214.48,-31.68],["excubitorium7",-91,41.04,-91.77,40.83],
   ["patriarchio",180.22,62.04,183.86,65.02],      // 6 dicembre 2026, giro B bis (riserva 677): ricerca rifatta su tutti i monumenti con RM.accessiCerca(null,16); nuovo solo il Patriarchio, che il collaudo dava a 15 m dal primo posto dove si cammina; per gli altri senza ingresso (foro di Traiano, terme di Tito, magazzini di Galba e di Seio, Scale Gemonie, basiliche fuori le mura) nessun tratto libero entro 160 m
+  ["sabina",-49.01,90.09,-49.32,89.7],      // 7 dicembre 2026, giro «Basiliche bis»: RM.accessiCerca(['sabina']) dopo aver portato la via 30 lungo il fianco nord-ovest: dalla porta nord del nartece alla via, 5 m
   ["ludusmagnus",80.73,24.89,80.11,22.99],["ludusmagnus",72.69,26.49,70.95,26.62]];      // 6 dicembre 2026, giro B bis: le due porte del Ludus Magnus, a nord verso la via Labicana e a ovest, la principale (Sovrintendenza), verso il lastricato attorno al Colosseo; il secondo tratto a mano, dal piede della rampa davanti alla porta (js/monumenti.js) verso il Colosseo (la ricerca sceglieva la Labicana)      // seconda ricerca: fino a 160 m (RM.accessiCerca(ids,16))      // tolto il tratto del Castrense (5 dicembre 2026, giro B): attraversava diritto gli Horti Spei Veteris e ne usciva («la riga bianca» della cattura dell'utente); ora all'anfiteatro arriva il viale del parco dal palazzo (hortisessoriani in js/monumenti.js)
 /* Le porte minori senza via (giro A, 5 dicembre 2026; Pinciana, Metronia, Chiusa, Ardeatina, Ostiense Ovest): il tracciato delle loro vie non è noto (Platner e Ashby, Via
    Ardeatina: «Nothing is left of the course of the road just outside the gate»; riserva 614), quindi nessuna via in VIE: dentro, un tratto stretto fino alla via o al vicolo più

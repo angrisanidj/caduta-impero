@@ -941,6 +941,24 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: gli archi dei ponti e delle mura restano a pochi tratti (file non toccato); il tetto color vinaccia del corpo d'ingresso degli atri; le colonne dei portici del foro di Traiano tutte in piedi nell'800; il tetto di Venere e Roma nell'800, visto da vicino dall'alto, ha buchi larghi a chiazze con le travi (una «tuta mimetica»): è la regola (bronzo tolto nel 663), ma la resa è grossolana.
 - Foglio prima e dopo: `src/prove/g4c/foglio-tetti-archi.png`.
 
+## 108. Basiliche bis, prima metà: San Pietro e San Paolo (7 dicembre, notte)
+
+- **L'atrio di San Pietro nel tempo** (Krautheimer, Corpus V: all'inizio l'atrio non aveva portici sui lati lunghi; li cominciò Simplicio, 468-483, e li finì Simmaco, 498-514). Da guardare dall'alto: nel 340 e nel 450 i lati lunghi sono solo muri; nel 493 le colonne e gli architravi in piedi senza tetto, dentro un ponteggio di pali; dal 520 l'atrio di sempre. I due anni (478 e 500) e la forma del cantiere sono una scelta nostra, detta in scheda.
+- **Il corpo di porta**: stessa impronta e stessi tre fornici, ma nel mezzo una torre di 26 m con tre finestre piccole ad arco per lato e il tetto di coppi, fra due corpi bassi di 15 m (Krautheimer: più alto dei corpi accanto, con la cappella di Santa Maria in Turri sopra il passaggio). Da guardare dalla via del Borgo, da terra, in qualunque anno. Larghezza e altezze sono una scelta nostra.
+- **Le scene**: 800 (corteo sul sagrato e sui gradini, l'interno), 846 e 852 guardate in serie di fotogrammi contro la versione di prima: nessuna figura coperta o tagliata. Da guardare in movimento sul telefono.
+- **San Paolo**: entrando dalla porta di mezzo, le prime colonne della navata reggono archi (Piranesi, 1746). Si vedono solo facendo un passo dentro: dalla porta, la prima campata è in penombra e sembra buia.
+- Laterano e Santa Maria Maggiore: guardate le immagini che si trovano su Commons (l'affresco di Gagliardi, la pianta di Contini, la navata di oggi); nessuna correggeva il modello.
+- Foglio prima e dopo con le vedute antiche e le serie delle scene: `src/prove/gcr2/foglio-pietro-paolo-vedute.png`.
+
+## 109. Basiliche bis, seconda metà: Santa Sabina, Laterano, Santa Croce, Santi Cosma e Damiano (7 dicembre, notte)
+
+- **Santa Sabina**: il muro verso ovest del nartece non è più cieco: sette archi su colonne di giallo antico, come i resti dell'edificio più antico descritti da Krautheimer; da guardare da ovest, da terra. La via che sale dal fiume ora gira dietro l'abside e corre lungo il fianco nord-ovest fino alla porta del nartece (il Vicus Altus; tracciato nostro); il lastricato sottile di prima è tolto. Una casa addossata all'abside non c'è più.
+- **Laterano**: a nord del palazzo una piazza di terra battuta, il «campo Lateranense» del Liber Pontificalis (vita di Stefano III); si vede fino al VI secolo, poi si rovina a chiazze e nell'800 quasi non si vede. Davanti all'ingresso della basilica resta il prato: nessuna fonte letta dice che cosa ci fosse. La scala della torre del Patriarchio (dal 745) ha i gradini veri da vicino.
+- **Santa Croce**: la facciata a ovest ha cinque finestre in alto e cinque aperture in basso, la porta in mezzo (scelta nostra); l'abside è alta 19 m.
+- **Santi Cosma e Damiano** (dal 527): cinque finestre sulla facciata sopra la rotonda, cinque per fianco, l'abside dietro con le due aperture alte per lato e due finestre; rotonda e aula ora si toccano.
+- Non cambiato: il tetto scuro color vinaccia dei corpi d'ingresso (è la falda dei coppi in ombra; la luce non era di questo giro). Il collaudo segna la classe «gente» del 550 (riserva 769).
+- Foglio prima e dopo: `src/prove/gcr2/foglio-sabina-laterano-croce.png`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
