@@ -1079,6 +1079,17 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: il nome «Attila» sul telefono sta sopra le selle (contrasto da guardare); la carta rimpicciolita di «Una versione», mentre si guarda «Altri dicono», ha scritte chiare su fondo chiaro (voluto, ma la prova lo segnala); corona e diadema delle monete e forma delle navi senza fonte (848, 849); la diffusione della malattia per Roma non c'è (847).
 - Foglio: `src/prove/ginfo/foglio-B.png` (prima e dopo, 1280 e 393).
 
+## 122. Disegni delle infografiche: monete vere, navi del rilievo di Porto, Valente, i cortei del 590, scritte (dicembre)
+
+- **La moneta perde l'argento**: a ogni anno cambia la moneta, con un giro: il denario di Massimino laureato (236), gli antoniniani radiati di Gallieno (260), di Claudio II, storto, crepato e col conio fuori centro (268), di Aureliano corazzato e col velo d'argento (274), il nummo di Diocleziano, solo la testa e più grande (294); il solido di Costantino laureato. Le scritte attorno sono quelle vere. Guarda il giro della moneta mentre l'animazione corre, e se i volti ti sembrano romani: sono un disegno nostro (riserva 851).
+- **Le navi scompaiono**: la nave è quella da carico del rilievo Torlonia di Porto (poppa alta col collo d'oca, casotto, remo-timone, vela con le file d'anelli, vela triangolare sopra, artemone) coi colori della nave Isis di Ostia (ocra, rosso scuro, blu). Sul PC le navi sono piccole: dimmi se si legge (852).
+- **Adrianopoli**: in «Una versione» soldati con elmo a cresta, scudo ovale e lancia, e il posto vuoto del corpo; in «Altri dicono» la casa con due porte sprangate, i candidati che tirano dal piano alto, i Goti con fasci di paglia, Valente portato da due e il giovane che salta dalla finestra. Da guardare in movimento: nelle catture ferme Valente disteso sembra sospeso (853).
+- **Il cielo, il fiume, la malattia, 590**: i sette cortei hanno i nomi delle chiese di Gregorio di Tours; tre al loro posto (Santi Cosma e Damiano, Santi Giovanni e Paolo, San Clemente), quattro in corsivo, a un posto indicativo (854); la meta su Santa Maria Maggiore (855). La diffusione della malattia per Roma non è disegnata: nessuna fonte dice dove.
+- **Scritte**: più scure le didascalie scure sulle piante, «SCHEMA», «il cielo», i nomi delle rotte di Poitiers, le bande del Pantheon, «il ponte» e «numero e forma: ipotesi» negli acquedotti.
+- Dove: ogni infografica dal bottone della sua tappa, sul telefono in piedi e sul PC; lascia correre le animazioni.
+- Non a posto: ritratti delle monete disegnati da noi (851); navi piccole sul PC (852); Valente disteso e le animazioni non viste in movimento (853); quattro chiese a un posto indicativo (854); «schema» che tocca un soldato ad Adrianopoli il 9 agosto (856). Non provato: telefono coricato, iPhone vero.
+- Foglio: `src/prove/ginfo2/foglio.png` (prima e dopo, 1280 e 393, con le monete e le navi antiche accanto).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

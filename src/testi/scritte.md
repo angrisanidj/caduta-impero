@@ -1,6 +1,6 @@
 # Come finisce un impero · tutte le scritte
 
-Generato da `src/testi.mjs` il 07/12/2026, 20:24:16.
+Generato da `src/testi.mjs` il 07/12/2026, 22:08:37.
 
 **Come correggere.** Ogni scritta sta su una riga e comincia con la sua sigla fra parentesi quadre. Cambia liberamente il testo dopo la sigla; non toccare la sigla e non unire due righe.
 Le citazioni («Voci di allora», citazioni degli storici) sono traduzioni da fonti lette: lì conviene ritoccare solo l'italiano, non il contenuto.
@@ -163,7 +163,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [pagina.74] Archi della città in 3D. Sulle facciate degli archi che esistono ancora (Costantino, Settimio Severo, Tito, Giano, Gallieno, Argentari) si vedono rilievi, giunti e scritte presi da fotografie di oggi: solo il chiaroscuro e solo le parti antiche; la tinta resta quella del modello. Gli archi perduti non hanno immagini. Le fotografie, da Wikimedia Commons: arco di Costantino, lato sud, di NikonZ7II (Paris Orlando), CC BY-SA 4.0 ( file ); lato nord, di Hugo DK, CC BY 4.0 ( file ); arco di Settimio Severo, lato est, di Wknight94, CC BY-SA 3.0 ( file ); lato ovest, di Rita1234, CC BY-SA 3.0 ( file ); arco di Tito, di ThePhotografer, CC BY-SA 4.0 ( file ); arco di Giano, pubblico dominio ( file ); arco di Gallieno, di Tomk2ski, CC BY-SA 4.0 ( file ); arco degli Argentari, di MM (Massimo Baldi), CC BY-SA 3.0 ( file ). La trama che le raccoglie (img/archi/atlante.jpg) è un adattamento e ha le stesse licenze.
 
-[pagina.75] Versione del 7/12/2026, ore 19:43
+[pagina.75] Versione del 7/12/2026, ore 20:24
 
 
 ## 2. Gli atti

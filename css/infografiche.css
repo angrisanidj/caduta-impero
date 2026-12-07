@@ -548,7 +548,7 @@
 .ig-m-cielo{fill:#F4EEE2}
 .ig-m-riva{fill:#D8C9A8}
 .ig-m-erba{fill:none;stroke:#9DA874;stroke-width:3}
-.ig-m-schema{font-family:var(--ui);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:#8a7d6c}
+.ig-m-schema{font-family:var(--ui);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;fill:#6E6252}      /* più scuro (era #8a7d6c): contrasto 4,5 anche sull'acqua del 589 (7 dicembre 2026) */
 .ig-m-pila{fill:#8A7356}
 .ig-m-piano{fill:#7B5A3C;stroke:#4E3824;stroke-width:.8}
 .ig-m-piano.rotto{fill:#8C6646}
@@ -645,7 +645,7 @@
 .ig-p-dida.vis{opacity:1}
 .ig-p-dida-f{opacity:0;transition:opacity .6s}
 .ig-p-dida-f.vis{opacity:1}
-.ig-p-dida-fondo{fill:rgba(20,14,10,.55)}
+.ig-p-dida-fondo{fill:rgba(20,14,10,.64)}
 .ig-p-dida-t{font-family:var(--ui);font-size:11.5px;fill:#FBF3E2;letter-spacing:.02em}
 .ig-p-pianta{opacity:0;transition:opacity .8s ease}
 .ig-p-pianta.vis{opacity:1}
@@ -685,6 +685,7 @@
 .ig-p-b.piombo rect{fill:#7F8891}
 .ig-p-b-t{font-family:var(--ui);font-size:10.5px;font-weight:700;fill:#fff}
 .ig-p-b.senza .ig-p-b-t{fill:#5F554B}
+.ig-p-b.tempio .ig-p-b-t,.ig-p-b.bronzo .ig-p-b-t,.ig-p-b.piombo .ig-p-b-t{fill:#221A10}
 .ig-p-silenzio{opacity:0;transition:opacity .8s}
 .ig-p-silenzio.vis{opacity:1}
 .ig-p-sil-t{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:#3b322b;paint-order:stroke;stroke:#F2ECE0;stroke-width:3px}
@@ -820,7 +821,7 @@
 .ig-rt-maschera{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round}
 .ig-rt-p{fill:var(--c);opacity:0;transition:opacity .25s}
 .ig-rt-p.vis{opacity:1}
-.ig-rt-nome{font-family:var(--ui);font-size:12px;font-weight:700;fill:var(--c);paint-order:stroke;stroke:rgba(251,246,234,.94);stroke-width:3.5px;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.ig-rt-nome{font-family:var(--ui);font-size:12px;font-weight:700;fill:var(--cn,var(--c));paint-order:stroke;stroke:rgba(251,246,234,.94);stroke-width:3.5px;stroke-linejoin:round;opacity:0;transition:opacity .5s}
 .ig-rt-nome.vis{opacity:1}
 .ig-sg{opacity:0;transition:opacity .5s}
 .ig-sg.vis{opacity:1}
@@ -933,7 +934,12 @@
 .ig-ad-alone{fill:rgba(231,198,224,.12);stroke:#E7C6E0;stroke-width:1.5;stroke-dasharray:4 3;opacity:0;transition:opacity .5s}.ig-ad-alone.vis{opacity:1}
 .ig-ad-valente .ig-gu-c{fill:#5E2450;stroke:#E7C6E0;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}.ig-ad-valente .ig-gu-mant{fill:#B04A9A}
 .ig-ad-porto{opacity:0;transition:opacity .4s}.ig-ad-porto.vis{opacity:1}
-.ig-ad-perso .ig-omino{fill:none;stroke:rgba(241,217,154,.7);stroke-dasharray:2 2}
+.ig-ad-perso .ig-gu-c,.ig-ad-perso .ig-gu-mant{fill:none;stroke:rgba(241,217,154,.75);stroke-width:1.2;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+.ig-gu-torque{fill:none;stroke:#C9A04A;stroke-width:2.4;stroke-linecap:round}
+.ig-gu-fascio{fill:#C9A050;stroke:#5E4318;stroke-width:1.6;stroke-linejoin:round}
+.ig-gu.cand .ig-gu-c{fill:#F1D99A}
+.ig-ad-assal,.ig-ad-salt{opacity:0;transition:opacity .3s}.ig-ad-assal.vis,.ig-ad-salt.vis{opacity:1}
+.ig-ad-sbarra{stroke:#9A7840;stroke-width:2.4;stroke-linecap:round}
 .ig-ad-c-nota-r{font-family:var(--serif);font-style:italic;font-size:13px;fill:#9AA3BB}
 .ig-ad-c-nota{font-family:var(--serif);font-style:italic;font-size:15.5px;fill:#F1D99A;opacity:0;transition:opacity .8s}
 .ig-ad-c-nota.vis{opacity:1}
@@ -1255,7 +1261,7 @@
 .ig-aq-v-onda{fill:none;stroke:rgba(232,246,251,.45);stroke-width:1.2;animation:ig-aq-onda 2.6s linear infinite}
 @keyframes ig-aq-onda{to{transform:translateY(12px)}}
 .ig-aq-v-ponte{fill:#CDBB97}
-.ig-aq-v-ponte-t{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.08em;fill:#5b4f45}
+.ig-aq-v-ponte-t{font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.08em;fill:#2E2620}
 .ig-aq-v-barca{fill:#8A6232;stroke:#4E3518;stroke-width:1.4}
 .ig-aq-v-casa{fill:#E9D7B0;stroke:#4E3518;stroke-width:1}
 .ig-aq-v-ruota{animation:ig-aq-pale .9s linear infinite}
@@ -1274,7 +1280,7 @@
 .ig-aq-v-catena-f{fill:none;stroke:#2A2522;stroke-width:4.4}
 .ig-aq-v-catena{fill:none;stroke:#C9C4B8;stroke-width:2.2;stroke-dasharray:3.4 1.8}
 .ig-aq-v-tit-f{fill:rgba(251,246,234,.94);stroke:rgba(31,78,99,.25);stroke-width:1}
-.ig-aq-v-t{font-family:var(--ui);font-size:12px;font-weight:600;fill:#F4F8F9;paint-order:stroke;stroke:rgba(30,60,72,.6);stroke-width:2.5px}
+.ig-aq-v-t{font-family:var(--ui);font-size:12px;font-weight:600;fill:#2E2620}      /* sta sulla riva color sabbia, non sull'acqua: scura (era chiara con l'alone, contrasto 3,5) */
 .ig-aq-v-tit{font-family:var(--ui);font-size:12px;font-weight:700;fill:#1F4E63;paint-order:stroke;stroke:rgba(251,246,234,.95);stroke-width:3.5px;stroke-linejoin:round}
 .ig-aq-v-cornice{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;filter:drop-shadow(0 6px 14px rgba(20,40,50,.35))}
 .ig-aq-q{opacity:0;transition:opacity .6s}
@@ -1698,7 +1704,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ci-pop-t{font-family:var(--ui);font-size:10.5px;fill:#8E8270}
 .ig-ci-filo{stroke:#DCCFB8;stroke-width:1.2}
 .ig-ci-filo-t{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.ig-ci-filo-t.malattia{fill:#9A2F2A} .ig-ci-filo-t.fiume{fill:#3E6F86} .ig-ci-filo-t.terra{fill:#8A5A2B} .ig-ci-filo-t.cielo{fill:#8A7A2E}
+.ig-ci-filo-t.malattia{fill:#9A2F2A} .ig-ci-filo-t.fiume{fill:#3E6F86} .ig-ci-filo-t.terra{fill:#8A5A2B} .ig-ci-filo-t.cielo{fill:#74661F}
 .ig-ci-anno-p{font-family:var(--ui);font-size:10.5px;fill:#7B6E61}
 .ig-ci-ev{opacity:0;transition:opacity .5s}
 .ig-ci-ev.vis{opacity:1}
@@ -1721,6 +1727,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ci-corteo.vis{opacity:1}
 .ig-ci-corteo path{fill:none;stroke:#7A1F2B;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 0}
 .ig-ci-corteo-p{fill:#FFF8EA;stroke:#7A1F2B;stroke-width:1.5}
+.ig-ci-corteo-p.ind{stroke-dasharray:2 1.6}.ig-ci-chiesa{font-size:11.5px}.ig-ci-chiesa.ind{font-weight:400;font-style:italic;fill:#5b4f45}
 .ig-ci-mal{opacity:0;transition:opacity .8s,transform .8s}
 .ig-ci-mal.vis{opacity:.9}
 .ig-ci-mal.piccolo.vis{opacity:.35}
