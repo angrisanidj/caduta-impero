@@ -794,3 +794,13 @@ Stanno in `src/prove/foto-utente/` (fuori dal repository), con l'elenco delle fo
 ### Che cosa resta un buco dopo queste immagini
 
 Le tavole di Krause 1985; le schede grandi DAI su Arachne; la pieghevole e i capitoli di Augenti 1996 (la forma delle rovine nel 750 e nel 790 resta una scelta nostra); i volumi I e II della Vigna Barberini (misure del tempio e del portico); Lugli (prestito su archive.org: va attivato dall'utente, che deve accedere lui).
+
+### Aggiunta delle 13:30: tre immagini in più (in `src/prove/foto-utente/palatino-zip/`, con l'elenco delle fonti aggiornato)
+
+| File | Che cosa è | Scala e nord | Che cosa dà |
+|---|---|---|---|
+| `01-tiberiana-krause-1985-fig158-pianta-generale.jpg` | Krause 1985, fig. 158, in Richardson 1992, fig. 33: pianta generale coi settori scavati dall'Istituto Svizzero | barra 0-75 m, nord | la legenda dei settori: I rampa domizianea, II clivo della Vittoria (sale lungo il lato nord-est e gira all'angolo nord), III clivo di Vesta, IV via Nova, V scalinata farnesiana, VI facciata domizianea, VII belvedere, VIII bastione farnesiano, IX podio del palazzo, X nucleo del palazzo. Podio e nucleo sono due rettangoli uno dentro l'altro; più leggibile della riproduzione di Cecamore |
+| `01-tiberiana-krause-1985-fig141-ricostruzione-piano-terra.jpg` | Krause 1985, fig. 141, in Richardson 1992, fig. 34: ricostruzione congetturale del piano terra | barre in metri (0-75) e in piedi (0-200), nord | è lo stesso disegno di Cecamore, pulito: nucleo diviso in tre fasce, in quella di mezzo la corte a colonne con l'esedra sul lato corto verso sud-est; fronte domizianea sul lato sud-est; il tempio della Magna Mater a sud. È una ricostruzione congetturale: va detto in scheda |
+| `05-vigna-barberini-cnr-fig22-da-villedieu-2007-tav-i-v.jpg` | *Guida geologica del Palatino* (CNR), fig. 22, da Villedieu 2007, tav. I e V | barra 0-70 m; riquadro 1:2000 | crolli delle domus del primo impero e curve della superficie sepolta del tufo: stato precedente al 235, non serve alla forma. Nel riquadro 1:2000 si vede dove sta lo scavo nella terrazza e la pianta schematica del tempio: utile solo come controllo del posto |
+
+Dell'estratto di Augenti 1996 (indice e inizio del capitolo sul VI secolo, su Academia) l'utente ha dato l'indirizzo, non un'immagine: non letto. Academia chiede l'accesso: resta all'utente.
