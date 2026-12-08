@@ -1090,6 +1090,17 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: ritratti delle monete disegnati da noi (851); navi piccole sul PC (852); Valente disteso e le animazioni non viste in movimento (853); quattro chiese a un posto indicativo (854); «schema» che tocca un soldato ad Adrianopoli il 9 agosto (856). Non provato: telefono coricato, iPhone vero.
 - Foglio: `src/prove/ginfo2/foglio.png` (prima e dopo, 1280 e 393, con le monete e le navi antiche accanto).
 
+## 123. I cortei del 590 al posto vero, sulle fonti che hai indicato (8 dicembre)
+
+- **Che cosa è cambiato**: nell'infografica «Il cielo, il fiume, la malattia», quadro dei sette cortei del 590, tutte le chiese sono al loro posto: i Santi Protasio e Gervasio su San Vitale, i Santi Marcellino e Pietro sulla chiesa di via Merulana, Santo Stefano su Santo Stefano Rotondo, come nella pianta di Margaret Andrews (figura 10.3, guardata); Sant'Eufemia, che non esiste più, è una macchia tratteggiata col nome in corsivo accanto a Santa Pudenziana, nel vicus Patricius (Hülsen). I nomi sulla pianta sono quelli di Gregorio di Tours.
+- In quel quadro la pianta si avvicina alle chiese (sul telefono stavano in pochi millimetri) e torna com'era al quadro dopo.
+- La battuta del 590 dice che Gregorio scrive solo «la basilica di Maria» e che Andrews la identifica con Santa Maria Maggiore; la riga sotto la pianta dice che le vie non si conoscono e che i fili uniscono solo partenza e meta; la nota delle fonti dice chi sostiene ogni identificazione.
+- Tutte e cinque le tue indicazioni trovano riscontro nelle tre letture (fascicolo `src/testi/dossier/infografiche-disegni.md`, «Cortei del 590: le chiese»).
+- **Adrianopoli, 9 agosto**: «schema» guardata a 393 e a 1280: sta fuori dalla lente e non tocca nessun soldato visibile; non è stata spostata.
+- Dove: tappa del 589, bottone dell'infografica, quadro «590» dei cortei; sul telefono in piedi, coricato e sul PC; guarda anche il passaggio da un quadro all'altro (la pianta che si avvicina).
+- Non a posto: a 1280 «Marcellino e Pietro» tocca un filo; sul telefono coricato i nomi stanno in colonna con fili che si incrociano; ingrandita, a destra si vede il bordo dell'ombra dei colli (858). Il punto esatto di Sant'Eufemia non si conosce. Non provato: iPhone vero, il movimento dell'ingrandimento.
+- Foglio: `src/prove/ginfo3/foglio.png` (prima e dopo, 393, 1280 e 812 x 375, con la figura di Andrews accanto).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

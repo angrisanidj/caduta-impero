@@ -256,3 +256,55 @@ Latino di LacusCurtius (edizione Rolfe, Loeb 1939; https://penelope.uchicago.edu
 5. **I cortei del 590 «da punti indicativi», «la pagina non li nomina».** Gregorio di Tours X 1 nomina le **sette chiese di partenza** (Santi Cosma e Damiano, Santi Protasio e Gervasio, Santi Marcellino e Pietro, Santi Giovanni e Paolo, Santo Stefano, Sant'Eufemia, San Clemente) e chi partiva da ciascuna; la meta è la basilica di Maria. Inoltre per le navi: il collo d'oca e le forme di poppa ci sono, ma il disegno non ha la **vela di gabbia triangolare** né le **file d'anelli** degli imbrogli che si vedono nel rilievo Torlonia; e l'artemone con la vela è attestato (Althiburos, disegno di Gauckler) ma nel Torlonia è senza vela.
 
 Pulizia: tutto ciò che è scaricato sta in `src/prove/ricinfo/dl/` (fuori dal repository); nessun browser né server avviato; nessun file temporaneo fuori da quella cartella.
+
+## Cortei del 590: le chiese (8 dicembre 2026)
+
+Fonti indicate dall'utente, lette in questo giro (consegna `consegna-cortei-590.md`); copie in `src/prove/ginfo3/dl/` (fuori dal repository).
+
+### Gregorio di Tours, Storie X 1
+Letto su The Presbyters Project, scheda ER1933 (J. Szafranowski), https://presbytersproject.ihuw.pl/index.php?id=6&SourceID=1933: latino dall'edizione Krusch (la scheda cita «ed. Krusch 1937: 480-481»), traduzione inglese di Thorpe (1974) «slightly altered». Il discorso di Gregorio, prima dell'ordinazione:
+- «Clerus igitur egrediatur ab eclesia sanctorum martyrum Cosmae et Damiani cum praesbyteris regionis sextae» (il clero, dai Santi Cosma e Damiano, coi preti della sesta regione);
+- «Omnes vero abbatis cum monachis suis ab eclesia sanctorum martyrum Protasi et Gervasi cum praesbyteris regionis quartae» (abati e monaci, dai Santi Protasio e Gervasio, quarta regione);
+- «Omnes abbatissae cum congregationibus suis … ab eclesia sanctorum martyrum Marcellini et Petri cum praesbyteris regionis primae» (badesse e monache, dai Santi Marcellino e Pietro, prima regione);
+- «Omnes infantes ab eclesia sanctorum martyrum Iohannis et Pauli cum praesbyteris regionis secundae» (i bambini, dai Santi Giovanni e Paolo, seconda regione);
+- «Omnes vero laici ab eclesia sancti protomartyris Stephani cum praesbyteris regionis septimae» (i laici, da Santo Stefano protomartire, settima regione);
+- «Omnes mulieres viduae ab eclesia sanctae Eufimiae cum praesbyteris regionis quintae» (le vedove, da Sant'Eufemia, quinta regione);
+- «Omnes autem mulieres coniugatae … ab eclesia sancti martyris Clementis cum praesbyteris regionis tertiae» (le sposate, da San Clemente, terza regione);
+- la meta: «ad beatae Mariae semper virginis genetricis domini nostri Iesu Christi basilicam congregemur» (ci raduniamo alla basilica della beata Maria sempre vergine, madre di nostro Signore Gesù Cristo). **Il testo non dice quale basilica di Maria, né quale Santo Stefano o quale Sant'Eufemia, né per quali vie.**
+- Poi: «psallere iussit per triduum» (tre giorni di salmi); i cori «clamantes per plateas urbis Kyrie eleison» (gridando per le vie della città). La scheda nota che i preti sono divisi per le sette regioni, ma nessun diacono è nominato.
+
+### Margaret M. Andrews, «City and Soul: Marian Processions in Late Antique Constantinople and Early Medieval Rome»
+Nel volume *Pomp, Circumstance, and the Performance of Politics* (ISAC Seminars 16, Chicago 2024; convegno del 2019), pp. 235-262. L'indirizzo dato dall'utente porta alla pagina del volume; il PDF letto è quello del suo bottone «Download PDF» (isac-assets.s3.amazonaws.com, isacs16.pdf). Letti il testo delle pp. 235-241 e la bibliografia; la figura 10.3 (p. 239, pagina 248 del PDF) **guardata** a forte ingrandimento.
+- Testo, p. 238: Gregorio, nel 590 e nel 603, organizza una «seven-form litany» (laetania septiformis); «Each group gathered at one of seven chosen churches in the city, then processed from them to Santa Maria Maggiore (figs. 10.3 and 10.4)». P. 240: «In their use of Santa Maria Maggiore as the terminus…»; p. 241-242: Gregorio guida le processioni «to that city's premier Marian shrine, Santa Maria Maggiore, as he did in 590 and 603». Le note rimandano allo studio precedente: Andrews 2015, «The Laetaniae Septiformes of Gregory I, S. Maria Maggiore and Early Marian Cult in Rome», in *The Moving City* (Bloomsbury), 155-64 (non letto: pagina di vendita).
+- **Il testo non nomina le sette chiese**: le identificazioni stanno solo nella figura.
+- Didascalia della figura 10.3: «Plan of Rome showing **hypothesized routes** of Gregory I's laetania septiformis in 590. Image by M. M. Andrews.» I percorsi sono dunque dichiarati ipotetici.
+- Che cosa mostra la figura (guardata): una pianta di Roma antica con i colli, il Tevere e le vie; otto edifici in rosso coi nomi: **S. Maria Maggiore** (sull'Esquilino, la meta); **SS. Cos. e Dam.** (al Foro); **S. Vitale** (lettere sfocate nella resa, lettura quasi certa; sul fianco del Quirinale verso il Viminale, a nord-ovest della meta); **S. Euphemia** (piccola, poco a ovest della meta, fra il Viminale e il nome «CISPIAN», su una delle vie che salgono verso l'Esquilino); **SS. Marcellino e Pietro** (su una via diritta nord-sud a est del colle Oppio, a nord-est di San Clemente: la via Merulana); **S. Clemente**; **SS. Giovanni e Paolo** (sul Celio); **S. Stefano Rotondo** (sul Celio, il più a sud). I percorsi sono tratteggiati in rosso lungo le vie fino a Santa Maria Maggiore.
+- Per esclusione, la figura fa corrispondere i santi Protasio e Gervasio di Gregorio a San Vitale: è la sola chiesa della figura che non porta un nome della lista di Gregorio.
+
+### Christian Hülsen, Le chiese di Roma nel Medio Evo (1927), voce «S. Euphemiae» (E2)
+Letto su LacusCurtius (B. Thayer), https://penelope.uchicago.edu/Thayer/I/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/churches/_Texts/Huelsen/HUECHI*/2/DH.html:
+- «Chiesa antichissima restaurata già da papa Sergio I (687-701)»: il Liber Pontificalis dice «basilicam Sanctae Euphemiae, quae per multa tempora fuerat disiecta, cooperuit ac renovavit» (rifece il tetto e rinnovò la basilica, che era rimasta in rovina per molto tempo);
+- l'Anonimo di Einsiedeln la chiama «S. E. in vico Patricio»; sotto Leone III è «S. Euphemiae et Archangeli, qui ponitur **iuxta titulum Pudentis**» (accanto al titolo di Pudente, cioè Santa Pudenziana); una bolla del 1045 la mette «regione quarta in Suburra», accanto al monastero di San Sergio;
+- monastero ancora nel Cinquecento, «circa il 1580 fu dismesso»; gli edifici «furono demoliti» quando Sisto V raddrizzò la strada dei Monti (poi via Urbana); «rimasero vestigia sino dopo il 1650»; il sito è sulla pianta del Bufalini e sulla prospettiva del Dupérac.
+- **Hülsen non collega questa chiesa alla processione del 590** e la prima notizia che dà è di Sergio I (fine del VII secolo). Il luogo (vicus Patricius, accanto a Santa Pudenziana) è suo; che la Sant'Eufemia di Gregorio sia questa lo dice la figura di Andrews. Il punto esatto non si conosce: si segna una zona.
+
+### Le altre letture per le posizioni
+- Santi Marcellino e Pietro: it.wikipedia, «Chiesa dei Santi Marcellino e Pietro al Laterano» (letta l'8 dicembre 2026): «costruita nel IV secolo su via Merulana», da papa Siricio; coordinate della pagina 41,889047 N, 12,503128 E (41°53′20.57″ N, 12°30′11.26″ E). Sulla scena: x 147,7, z 38,4.
+- San Vitale: it.wikipedia, «Basilica di San Vitale (Roma)»: «Basilica dei Santi Martiri Vitale, Valeria, Gervasio e Protasio», consacrata nel 402, edificata «in onore del ritrovamento… dei corpi di Gervasio e Protasio»; nel concilio del 595 compare per la prima volta «Titulus Sancti Vitalis». La dedica ai santi di Gregorio sostiene la lettura della figura. **Diverge** da Gregorio di Tours: la pagina scrive che nella litania settiforme da questa chiesa partivano le vedove; Gregorio dice gli abati e i monaci (le vedove partono da Sant'Eufemia). Si segue Gregorio. Posizione: già nel progetto (`CHIESE` in `js/dati.js`, 41,8997 N, 12,4907 E; scena x 44,7, z -80,0).
+- Santo Stefano Rotondo: già nel progetto (`M` in `js/monumenti.js`, id `stefano`, scena 94,5, 88).
+- Santa Pudenziana (per la zona di Sant'Eufemia): già nel progetto (`CHIESE`, 41,8985 N, 12,4955 E; scena x 84,5, z -66,7), circa 250 m a ovest della meta.
+
+### Tabella: chiesa di Gregorio, identificazione, chi la sostiene
+| Gregorio di Tours | Identificazione | Chi la sostiene, con le parole lette | Certezza |
+|---|---|---|---|
+| beatae Mariae … basilica (meta) | Santa Maria Maggiore | Andrews 2024 (e 2015): «processed from them to Santa Maria Maggiore»; figura 10.3 | identificazione degli studiosi (Andrews), non scritta da Gregorio |
+| Santi Cosma e Damiano | la chiesa al Foro | figura 10.3 «SS. Cos. e Dam.»; già nel progetto | alta |
+| Santi Protasio e Gervasio | San Vitale | figura 10.3 «S. Vitale» (per esclusione); dedica a Vitale, Valeria, Gervasio e Protasio (it.wikipedia) | buona: identificazione di Andrews; nella figura il nome è sfocato |
+| Santi Marcellino e Pietro | la chiesa su via Merulana, detta al Laterano | figura 10.3 «SS. Marcellino e Pietro» su quella via; it.wikipedia: IV secolo, via Merulana | buona |
+| Santi Giovanni e Paolo | la chiesa sul Celio | figura 10.3; già nel progetto | alta |
+| Santo Stefano protomartire | Santo Stefano Rotondo | figura 10.3 «S. Stefano Rotondo» | buona: identificazione di Andrews |
+| Sant'Eufemia | la chiesa scomparsa in vico Patricio, accanto a Santa Pudenziana | Hülsen: «in vico Patricio», «iuxta titulum Pudentis»; figura 10.3 «S. Euphemia» poco a ovest della meta | luogo approssimato (zona, non punto); prima notizia in Hülsen alla fine del VII secolo |
+| San Clemente | la chiesa fra Colosseo e Laterano | figura 10.3; già nel progetto | alta |
+| i percorsi | non noti | Andrews: «hypothesized routes» | ipotesi |
+
+Tutte e cinque le indicazioni dell'utente trovano riscontro nelle letture; nessuna resta senza fonte. Ciò che la lettura NON dice: il punto esatto di Sant'Eufemia; perché Gregorio nomini «Protasio e Gervasio» e non Vitale (la figura usa il nome moderno); quale fosse nel 590 l'aspetto di queste chiese.
