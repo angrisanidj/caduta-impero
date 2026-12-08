@@ -376,3 +376,24 @@ Subagente di sola ricerca, 7 dicembre 2026 (consegna `src/prove/consegne/consegn
 - OpenStreetMap, interfaccia 0.6 (dati ODbL): way 358514852 (resti dell'aula absidata), relazione 5306590 (cisterna), relazione 13394476 (domus dei Ritratti), way 261041457.
 - Lanciani, Forma Urbis tav. 32, riguardata (copia già nel progetto): un solo muro lungo per il corridoio; il cortile quadrato a est dell'abside è il «CHIOSTRO DELLA CERTOSA», moderno.
 - Fonte debole, solo per piste: un blog su Goodreads sull'aula absidata («over 40 m», muro dell'abside di circa 1,45 m con cinque aperture, scavi del Giubileo 2000).
+
+## Teatri (ricerca)
+
+8 dicembre 2026, subagente di sola ricerca; fascicolo `src/testi/dossier/teatri.md`; scaricati in `src/prove/ricteatri/` (fuori dal repository).
+- Packer, «The Theater of Pompey in Rome: the Archeological Evidence, the Architecture and Destruction», *Acta ad archaeologiam et artium historiam pertinentia* 27 (2014), https://journals.uio.no/acta/article/view/5805: letto il riassunto (diametro 156,80 m, facciata a quattro piani, scena domizianea a tre piani).
+- Gagliardo e Packer, *AJA* 110 (2006): riassunto e galleria di quattro immagini sul sito dell'AJA; il testo intero sta su JSTOR (non aperto).
+- The Pompey Project (King's College London), pompey.cch.kcl.ac.uk: pagine degli scavi e dei documenti (Baltard 1835, scavi del 1865, giardino coi platani, fontana, tende); immagini excav04a, 05, 08, 09, doc01, 04, 06, 09 (doc11 e doc12 non scaricabili).
+- Cassiodoro, *Variae* IV 51, The Latin Library (`varia4.html`).
+- Lanciani, *L'itinerario di Einsiedeln e l'ordine di Benedetto canonico* (1891), archive.org, testo OCR: percorsi coi teatri, lo stadio («circus flamineus ibi s. Agnes»), il rettilineo dei Coronari, la lettura del «theatrum» come Marcello.
+- Gatti, «Il teatro e la Crypta di Balbo in Roma», *MEFRA* 91 (1979), Persée, `mefr_0223-5102_1979_num_91_1_1189`: testo letto pagina per pagina nel lettore; il PDF è dietro la verifica «altcha» e le figure non sono state prese (da aprire nel pannello).
+- Rovelli, «Roma e il Mediterraneo in età bizantina (VII-VIII secolo). Materiali dallo scavo della Crypta Balbi», Institut d'Estudis Catalans, https://publicacions.iec.cat/repository/pdf/00000453/00000010.pdf.
+- Ammiano Marcellino XVI 10, LacusCurtius (traduzione Rolfe).
+- Polemio Silvio, *Laterculus* IV «Quae sint Romae», in Mommsen, *Chronica minora* I (MGH AA IX), archive.org `chronicaminorasa09momm`, testo OCR.
+- Armellini, *Le chiese di Roma* (1891), LacusCurtius, rione Parione: Sant'Agnese in Agone.
+- it.wikipedia (API, testo intero): «Stadio di Domiziano», «Teatro di Marcello».
+- Lanciani, *Forma Urbis Romae* (1901, pubblico dominio): tavola 28 scaricata da Commons («Rodolfo Lanciani - Forma Urbis Romae - Tavola 28.jpg»); tavole 15 e 21 già nel progetto.
+- Commons, guardate: «Stadio di Domiziano-1.jpg» (Hugo DK, CC BY-SA 4.0); «Frammento di lastra con animale, 850 dc ca. (area archeologica teatro di marcello).jpg» (Francesco Bini, CC BY-SA 4.0); «Grundriss des Marcellustheaters.jpg» (autore ignoto, non usata); per Pompeo, Balbo e l'Odeon le immagini elencate nel fascicolo (Grotta Pinta, Piranesi, pianta di Balbo dopo Lanciani, Sear, Coarelli e Carandini, isola Mattei, pilastro ed esedra della Crypta, colonna di piazza dei Massimi, pianta dell'Odeon).
+- OpenStreetMap, interfaccia 0.6 (dati ODbL): teatro di Marcello (way 86217821, 123530465), portico d'Ottavia (123530471), Apollo Sosiano (182282759), Bellona (998844739), San Nicola in Carcere (52919045), via del Portico d'Ottavia (27312745, 125374931), piazza Navona (4247138), Sant'Agnese in Agone (52333460), Curia di Pompeo (1543173037), palazzo Massimo (125915788).
+- Vaudoyer, *Description du Théâtre de Marcellus, à Rome, rétabli dans son état primitif* (Parigi 1812), archive.org `descriptionduthe00vaud`, testo OCR: stato nel 1812, altezze dei due ordini misurate, proporzioni, diametri di Serlio, Nolli, Piranesi, Posi, Montfaucon.
+- Vaudoyer e Baltard, *Grands prix d'architecture* (Parigi 1818), archive.org `gri_33125012269128` (Getty Research Institute): tavole 25 (pianta con scala, diametro scritto 404 piedi e 6 pollici), 27 (elevazione restaurata), 29 (ordine dorico: colonna di 3 piedi, senza base), 30 (ordine ionico), pagine del lettore n60, n64, n68, n70.
+- Non raggiungibili, da aprire nel pannello: Monterroso, *Romula* 5 (2006), sul server dell'Universidad Pablo de Olavide («400 Server host not allowed»); il sito del Museo Nazionale Romano (nome non risolto).
