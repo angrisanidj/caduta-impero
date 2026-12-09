@@ -436,3 +436,15 @@ Fascicolo `src/testi/dossier/teatri.md`, sezione 15. Archivio dell'utente in `sr
 - R. Krautheimer, *Corpus Basilicarum* I, tav. XXVI (già sul disco): guardata e misurata. `sessorio.md`, «Letture del 9 dicembre».
 - Provata e non letta: Universitätsbibliothek Heidelberg, *Bullettino comunale* 1895 (`digi.ub.uni-heidelberg.de/diglit/bcom1895`): verifica «not a bot» (Anubis), non aggirata.
 - Provata e non letta: Kunstbibliothek di Berlino, fondo Hdz 4151 (Anonimo Destailleur): schede PDF su https://smb.museum-digital.de/ (per esempio `pdf/object/239113.pdf`) trovate con una ricerca in rete, non aperte.
+
+## Letture dal pannello del browser, 9 dicembre 2026 (consegna `consegna-letture-dal-pannello.md`)
+
+Lette nel pannello del browser dell'app (una sola scheda), dallo strato di testo delle pagine; figure guardate aprendo l'immagine che la pagina offre. Nessuno scarico, nessun file salvato, nessuna verifica incontrata.
+
+- D. Colli, «Il palazzo Sessoriano nell'area archeologica di S. Croce in Gerusalemme: ultima sede imperiale a Roma?», MEFRA 108-2 (1996), pp. 771-815, https://www.persee.fr/doc/mefr_0223-5102_1996_num_108_2_1960 : testo intero; figg. 1, 4, 6, 7, 15, 16, 17, 23 guardate. `sessorio.md`, «Letture dal pannello».
+- C. Paterna, «Il circo Variano a Roma», MEFRA 108-2 (1996), pp. 817-853, https://www.persee.fr/doc/mefr_0223-5102_1996_num_108_2_1961 : passi delle misure, delle fasi e della fine; fig. 3 guardata. `sessorio.md`, S6.
+- S. Palladino, «Le terme Eleniane a Roma», MEFRA 108-2 (1996), pp. 855-871, https://www.persee.fr/doc/mefr_0223-5102_1996_num_108_2_1962 : pp. 855-869; figg. 1 e 2 guardate. `terme-e-vie.md`, «Letture dal pannello».
+- P. Ciancio Rossetto, «Stadio di Domiziano. Analisi del monumento alla luce delle nuove acquisizioni», *Atlante tematico di topografia antica* 25 (2015), pp. 35-62, https://www.academia.edu/41129684/ : testo. `teatri.md` 17.1.
+- D. Fellague con B. Gauthiez, «Mise au point sur l'odéon de Domitien», EFR 493 (2014), pp. 117-134, https://www.persee.fr/doc/efr_0223-5099_2014_act_493_1_11010 : testo intero; fig. 5 guardata. `teatri.md` 17.2.
+- J.-F. Bernard e P. Ciancio Rossetto, «Lo stadio di Domiziano: nuovi dati sull'architettura del monumento», EFR 493 (2014), pp. 135-157, https://www.persee.fr/doc/efr_0223-5099_2014_act_493_1_11011 : pp. 141, 149-152, il resto per parole chiave; fig. 5 guardata. `teatri.md` 17.3.
+- G. Gatti, «Il teatro e la crypta di Balbo in Roma», MEFRA 91-1 (1979), pp. 237-313, https://www.persee.fr/doc/mefr_0223-5102_1979_num_91_1_1189 : passi delle misure; fig. 10 guardata e misurata. `teatri.md` 17.4.

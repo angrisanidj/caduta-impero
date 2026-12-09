@@ -886,3 +886,31 @@ Il 9 dicembre: `recherche.smb.museum` (ricerca «Hdz 4151») non risponde a un c
 ### E17, E4: non toccati (tempo)
 
 Fine delle letture del 9 dicembre per le terme.
+
+## Letture dal pannello del browser (9 dicembre 2026)
+
+### S6 (catalogo del Sessorio). S. Palladino, «Le terme Eleniane a Roma», MEFRA 108-2 (1996), pp. 855-871 (vale sopra la sezione 8 bis dove diverge)
+
+Indirizzo: https://www.persee.fr/doc/mefr_0223-5102_1996_num_108_2_1962 (dall'indice del fascicolo). Nessuna verifica. 17 pagine caricate; lette DAVVERO pp. 855-869 (testo intero fino alle conclusioni; non lette le pp. 870-871). Figure: **guardate la fig. 2** (pianta di Palladio, da Zorzi 1959: niente scala, niente nord, misure scritte a mano illeggibili, la stessa di Bertotti Scamozzi tav. XVII) e **la fig. 1** (pianta dell'area archeologica: scala 0-100 m = 205 pixel dell'immagine, cioè circa 2 pixel al metro; nord disegnato). NON guardate: fig. 3 (pianta della cisterna), 4-6 (fotografie).
+
+**Che cosa dice (L).**
+- Resta oggi solo la **cisterna**, all'incrocio di via Eleniana e via Sommeiller, circa 4,50 m sotto la strada (p. 857). Il corpo centrale delle terme fu distrutto all'inizio del Novecento (case dei ferrovieri); Ashby lo fotografò nel 1900-1901 dentro il casino della vigna Conti (nota 5).
+- **Iscrizione di Elena** (CIL VI 1136, fra il 323 e il 333): le terme rifatte dopo un incendio; il nome antico prima di Elena non è noto (pp. 859, 868). Per Palladino la fondazione è forse **severiana** (bolli, tipo di pianta, dedica a Giulia Domna), ma non sono le terme Severiane dei Cataloghi: ipotesi dell'autore (pp. 868-869).
+- **Pianta** (pp. 860-861, da Palladio e da un disegno di Antonio da Sangallo il Giovane, «l'unica testimonianza»): edificio **non simmetrico, orientato est-ovest**, in una valletta riparata; **ingresso a est**, davanti alla facciata della cisterna, che stava un po' più in alto; ingresso colonnato, due sale rettangolari (spogliatoi?), un **grande frigidario** ornato di colonne al centro; le sale calde **a sud**, su un altro asse, con il **calidario absidato** in fondo; a ovest giardini, a sud forse la palestra. Tipo «intermedio» (dalla fine del II secolo). I nomi delle sale sono ipotesi dell'autore. Lanciani posò la pianta di Palladio sul posto coi ruderi della vigna Conti (FUR tavv. 31-32: è ciò che fa la sezione 8 bis). Alò Giovannoli (1615) incise una parte dell'alzato: muri di mattoni con grandi archi (non guardata).
+- **Il muro lungo con le stanze** (quello della tav. 32 che la sezione 8 bis attribuiva per lettura nostra alle terme): Colini lo voleva recinto delle terme; **Palladino no**: segue l'orientamento del palazzo Sessoriano, non quello delle terme (p. 862). Corridoio largo 4,90 m, stanza absidata di 9 x 11,80 m (nota 16). **Dunque il muro lungo non va dato alle terme.**
+- **Cisterna** (pp. 862-867): rettangolare, in origine **dodici camere a volta** comunicanti con archi (larghi 2,00 m in un senso, 1,10 nell'altro), rivestite di cocciopesto; restano otto camere di circa **6,00 x 4,00 m**, muri divisori di 1,15 m; lato corto sud lungo **15,70 m** (spesso 1,15, alto circa 4 m, senza cortina perché contro terra); lato lungo ovest (la **facciata, verso le terme**) conservato per 22,10 m, spesso 2,40, alto circa 4 m, con **quattro nicchie** di rinforzo larghe 2,70 m, alte 2,90, profonde 1,15, a 1,80 m l'una dall'altra; cortina di mattoni fra Diocleziano e Costantino (restauro di Elena). Il lato est poggiava contro il pendio.
+- **Uso dopo**: nell'alto medioevo, in una camera della cisterna, la **cappella di Sant'Angelo** (attestata dai Mirabilia del 1375 in poi; affreschi visti nel 1594); **il corpo centrale delle terme fu abbandonato e lasciato andare in rovina** (p. 859); interrati in parte alla fine del Cinquecento per via Carlo Felice. Nessun anno della fine.
+
+**Fig. 1 (guardata; misure sulla cattura, ± 3 m).** Mostra in basso a sinistra «TERME» (la pianta di Palladio posata) fra via Eleniana e via di Santa Croce in Gerusalemme, e la cisterna a griglia accanto a via Eleniana; più in alto la piazza di Santa Croce, l'atrio, l'aula absidata, l'anfiteatro e il circo. **Il gruppo delle terme occupa un riquadro di circa 100 x 115 m** (girato rispetto alle vie). Non riportata sulla scena.
+
+**Per chi costruisce (terme di Elena).**
+| Voce | Sezione 8 bis | Dalla fonte | Certezza |
+|---|---|---|---|
+| Posto delle sale | gruppo della tav. 31 fra (233,0; 24,6) e (238,8; 33,7) | torna: Palladino conferma la posa di Lanciani; fig. 1 lo mette fra via Eleniana e via di Santa Croce | L, P |
+| Muro lungo della tav. 32 | dato alle terme per lettura nostra | **del palazzo Sessoriano** per Palladino (orientamento): togliere dalle terme | L |
+| Pianta | due gruppi di Palladio | asse est-ovest, ingresso a est verso la cisterna, frigidario al centro, sale calde a sud con calidario absidato, giardini a ovest | L (forma), P (nomi) |
+| Piscina | (239,5; 22,3)-(243,8; 24,5), camere a volta | cisterna di 12 camere (2 x 6?) di circa 6 x 4 m, lato corto 15,70 m; facciata a ovest con quattro nicchie; alta fuori circa 4 m sopra il fondo di oggi | L |
+| Anni | dal 235, abbandono dal 537 (scelta) | esistevano prima di Elena (forse severiane); rifatte fra 323 e 333; poi rovina senza anno; nella cisterna una cappella nel medioevo | L (fatti), S (anni) |
+| Alzato | — | muri di mattoni con grandi archi (Giovannoli 1615, non guardato) | C |
+
+**Buchi.** La fig. 3 (pianta della cisterna) e l'incisione di Giovannoli non guardate; la disposizione delle 12 camere (2 x 6 o 3 x 4: il testo non lo dice; 15,70 m di lato corto torna con due camere da 6 m più tre muri); le pp. 870-871.
