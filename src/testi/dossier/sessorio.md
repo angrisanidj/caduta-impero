@@ -461,7 +461,7 @@ Che cosa ne viene: (1) la «palatine hall (24.60 m)» di Rome Transformed è que
 | Domus del IV secolo («dei Ritratti») | casa schema? | 390 m², due piani, contro le mura e l'acquedotto, orientata come le sostruzioni nord del circo; secondo decennio del IV secolo; poi divisa in due | L |
 | Strada e piazza di basalto | — | da porta Maggiore alla piazza di Santa Croce, 1,4-6 m sotto il piano di oggi | L |
 
-**Buchi dopo Colli.** La lunghezza VERA della navata (solo un'analogia); il posto della sala piccola (schizzo di Gatti, fig. 14, non guardato); le quote del rilievo dell'abside (fig. 7, non lette); il riporto della fig. 23 sulla scena (da fare: ha scala e nord); la fine dell'uso del palazzo (Colli: «fino agli inizi del VI secolo» la rappresentanza; poi nulla).
+**Buchi dopo Colli.** La lunghezza VERA della navata (solo un'analogia); il posto della sala piccola (schizzo di Gatti, fig. 14, non guardato); le quote del rilievo dell'abside (fig. 7, non lette); il riporto della fig. 23 sulla scena (da fare: ha scala e nord; le due metà, pp. 810 e 811, sono state salvate da Persée il 9 dicembre col sì dell'utente in `src/prove/ricsess/dl/colli-fig23/`, fuori dal repository, 944 x 1666 e 896 x 1674 punti, e guardate dalla sessione principale: barra 0-50 m e freccia del nord nella metà destra, legenda «resti esistenti», «ipotesi documentata», «ipotesi per analogia»; punti di controllo buoni: le torri delle mura, l'anfiteatro Castrense, l'abside di Santa Croce, la cisterna delle terme Eleniane); la fine dell'uso del palazzo (Colli: «fino agli inizi del VI secolo» la rappresentanza; poi nulla).
 
 ### S6. C. Paterna, «Il circo Variano a Roma», MEFRA 108-2 (1996), pp. 817-853
 
