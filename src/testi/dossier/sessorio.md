@@ -851,6 +851,19 @@ Subagente di sola preparazione, dalle 16:33. Nessun dato nuovo dalle fonti: solo
 9. Domus di via Eleniana (ACEA e dei Mosaici): costruirle come case basse a cortile (posto P, forma S) o lasciarle a una riga di scheda. Stanno dove oggi ci sono case del modello e il viale d'ingresso: costo e case da contare.
 10. Anni «senza tetto» di Santa Croce (proposta 600-725) e «spogliato» del palazzo (proposta 600): scelte da dire in scheda.
 
+### DECISIONI DELLA SESSIONE PRINCIPALE (9 dicembre 2026, 17:20): valgono per chi costruisce
+Criterio: fra più letture vale la più recente e fondata; dove nessuna fonte dà una misura non la si inventa; ogni scelta che resta ipotesi va scritta in scheda.
+1. Terzo ordine del Castrense: cambia SOLO LA FORMA (paraste e finestre rettangolari sopra la fascia con le mensole); l'altezza resta quella di oggi (20,5 m), perché nessuna fonte letta dà un'altezza in metri e il rapporto di Lafreri viene da una restituzione. In scheda: forma «come lo disegnavano a metà Cinquecento», altezza ipotesi nostra.
+2. Metà nord del Castrense dopo il 271: l'ANELLO RESTA INTERO; la metà sud fa da bastione con le arcate murate, la metà nord resta in piedi dentro le mura (due testi letti la danno in uso nel IV-VI secolo). Negli anni tardi la metà nord è «spogliata» e più bassa della sud: l'anno d'inizio (dal 600) è ipotesi nostra e va detto in scheda. Oggi la metà nord non c'è più: nessun vincolo da «in piedi oggi».
+3. Capo circolare della porticus: centro a (248,97; 47,29), tangente al Castrense nel posto nuovo; in scheda il posto è «entro una decina di metri».
+4. Fine est della porticus: si ferma all'ULTIMO TRATTO VISTO, (278,8; 61,2), circa 344 m come la fig. 14 del FOLD&R 124. Il tratto fino al pulvinar del circo non ha fonte e si toglie; `COR_MURA` va ricalcolato e ciò che poggiava sul tratto tolto va riprovato.
+5. Arcate di Santa Croce dopo il 330: chiuse da PORTE (Colli, da Matthiae, lettura più recente), non murate; in scheda le due versioni (Platner: murate da Costantino).
+6. Speroni dell'aula absidata: dal 330, ipotesi nostra detta in scheda (la fonte dice solo «a costruzione finita»).
+7. Fronte dell'aula absidata: via il portico di granito rosso (per Colli è della sala piccola di Ligorio); fronte nuda con una porta; il portico solo in scheda.
+8. Circo Variano: in questo giro SOLO lunghezza (547 m dopo Elagabalo) e spina; la larghezza non si tocca: riserva 861.
+9. Domus di via Eleniana: NON si costruiscono (posto misurato, forma supposta); restano le case del modello e una riga in scheda.
+10. Santa Croce senza tetto: dal 650 al 725. La fine è letta (Gregorio II, 715-731, la ricopre dopo «molto tempo»); l'inizio è ipotesi nostra, messo dopo gli ultimi bolli di restauro del tetto (VI o VII secolo), e va detto in scheda. Palazzo «spogliato» dal 600: ipotesi nostra, detta in scheda (dalla fine del VI secolo l'area è «essenzialmente disabitata», FOLD&R 125).
+
 ### NON costruire senza altra fonte
 - Il cortile col portico (47 x 88 m) della pianta 1 (C, pianta senza fonte).
 - Il recinto quadrato arancio a ovest della basilica civile (B10: «ricostruzione ipotetica costantiniana», nessun testo).
