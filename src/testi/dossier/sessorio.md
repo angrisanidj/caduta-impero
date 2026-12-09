@@ -493,3 +493,18 @@ Indirizzo: https://www.persee.fr/doc/mefr_0223-5102_1996_num_108_2_1961 (raggiun
 
 **Buchi.** Le piante delle fasi 10 e 15 non guardate, la 4 solo in piccolo (la V fase non letta nel testo); il punto dei *carceres* sul terreno; la divergenza 132 contro 120 m (la mia misura sulla fig. 3 può aver preso due linee che non sono i muri esterni del circo: da rifare con calma).
 
+## FOLD&R 2008, n. 124 (catalogo S3): prima lettura dal file portato dall'utente (9 dicembre 2026, 12:40)
+
+E. Borgia, D. Colli, S. Palladino, C. Paterna, «Horti Spei Veteris e Palatium Sessorianum: nuove acquisizioni da interventi urbani 1996-2008. Parte I», FOLD&R 124 (2008), licenza CC BY-SA 4.0. L'utente ha aperto la pagina nel pannello e ha salvato il PDF (`src/prove/foto-utente/8437663c5adfb5bf303c49c45fde4c3be8f19c5a.pdf`, 3,8 MB, fuori dal repository); testo estratto con `pdftotext` in `src/prove/ricsess/dl/folder2008/folder124.txt` (1.160 righe). **Letti DAVVERO dalla sessione principale solo quattro passi**, cercati per le misure; il resto e TUTTE le figure (1, 6, 7, 14, 16, 17, 21: piante con possibile scala) restano da leggere e guardare. È più recente di Colli 1996 e di Paterna 1996: dove li contraddice, vale questo, dicendolo.
+
+| Voce | Che cosa dice il FOLD&R 124 | Rispetto a prima |
+|---|---|---|
+| Corridoio | «un edificio largo circa 14 metri ed alto 16, probabilmente coperto a tetto»; porte e finestre a intervalli non regolari; in alcuni punti nicchie sul prospetto esterno; è detto «corridoio carrabile coperto» e fiancheggia il grande atrio; i tratti più orientali visti presso piazza Camerino, circa 160 m oltre le mura Aureliane | conferma Colli 1996 (14,45 x 16 m); il modello ha 8 m |
+| Edificio circolare al capo ovest del corridoio | scavato fra il 1997 e il 1999, in opera laterizia; muro spesso 1,80 m, diametro esterno di circa 30 m, alto almeno 16 m «quanto il grande corridoio» di cui è la terminazione occidentale; sta nella parte sud della fronte occidentale della residenza, presso l'anfiteatro Castrense | NUOVO: non è nel modello né nel fascicolo |
+| Circo Variano, lunghezza | vani di sostruzione della fase di Caracalla spostano a ovest il margine: «almeno 620 metri» | DIVERGE da Paterna 1996 (circa 547 m dopo Elagabalo, oltre 577 prima) e da Colli 1996 (circa 550): vale il 2008, da dire in scheda |
+| Circo Variano, lato sud | un muro a sud dei vani di sostruzione è il limite meridionale; a sud di esso il piano era più basso | nuovo |
+| «Porticus Triumphi» | il confronto col Pecile di villa Adriana (214 m) per un portico da passeggio dentro la villa (fig. 14, pianta ricostruttiva) | da leggere: non usare finché la fig. 14 non è guardata |
+| Cisterna | pianta al livello degli estradossi (fig. 16), prospetto della facciata (fig. 17), pianta di Antonio da Sangallo (fig. 21); nicchie alte oltre 6 m | da leggere e guardare |
+
+Buchi: la lettura intera del testo; le figure; la «Parte II» (FOLD&R 125), di cui l'utente salva il file.
+
