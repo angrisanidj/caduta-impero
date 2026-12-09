@@ -1143,3 +1143,137 @@ Regola dell'utente: ciò che era in piedi nel 1560 sta in piedi almeno così nel
 - La scritta a mano del disegnatore sopra una chiesa a x circa 10 950 (forse «giesia del papa», cioè San Pietro: da V a 279,9°, la striscia dà circa 284°) è letta in modo incerto e non usata nella taratura.
 - Quale sala portasse i tre archi: non identificata (due candidati S). La rotonda col tetto conico: non identificata con certezza.
 - Né la striscia né Du Pérac danno altezze in metri; quelle in tabella vengono da Palladio (ricostruzione) e da Du Pérac (stima a occhio, sezione 12.8.3).
+
+## Archivio dell'utente del 9 dicembre 2026, sera: Canina CCI, Hülsen, Cozza
+
+Subagente di sola ricerca, dalle 16:10 (orologio della macchina). File dell'utente in `src/prove/foto-utente/roma-antica-canina-hulsen-cozza-zip/` (non copiati, non in pagina, non toccati). I PDF sono stati resi in PNG col motore PDF di Windows (`Windows.Data.Pdf`, script `src/prove/ricterme-w/k-pdfpng.ps1`; niente browser, niente rete), uscite in `src/prove/ricterme-w/img/k-*`; il testo di Hülsen con `pdftotext -layout` in `src/prove/ricterme-w/k-hulsen.txt`. Script e ritagli `src/prove/ricterme-w/k-*`. Certezze: L letto, F visto in figura, P misurato su una pianta (con lo scarto), C congettura degli autori, S nostra. **Vale sopra le sezioni precedenti dove le contraddice.** Scritto man mano.
+
+### A. Colle Oppio: Cozza 1985, figg. 40 e 41 (dal supplemento RIASA 1997), RIPORTATE sulla scena
+
+**Che cosa si è guardato (F).** Le due immagini metriche dell'utente intere e a pezzi (ritagli `k-c40-*.png`, `k-c41-*.png`) e le tre pagine del PDF 03 rese in PNG (`img/k-cozza/`). Fig. 40, «Carta archeologica del Colle Oppio»: la carta di oggi (isolati, vie coi nomi: via G. Lanza, via in Selci, via delle Sette Sale, viale del Monte Oppio, via delle Terme di Traiano, via Mecenate, via Merulana, via Labicana) coi resti antichi neri o punteggiati e le scritte delle chiese (S PRAXEDIS, S VITI IN MACELLO, S LUCIAE IN ORPHEA, SS SILVESTRI ET MARTINI IN MONTIBUS, S PETRI AD VINCULA, S IOHANNIS IN CARAPULLO, S SALVATORIS, S FELICITATIS IN THERMIS, SS QUADRAGINTA, S PASTORIS, S IACOBI DE COLISEO, S CLEMENTIS), PORTICVS LIVIAE, THERMAE TRAIANI, SETTE SALE, DOMVS AVREA, THERMAE TITI, LVDVS DACICVS, LVDVS MAGNVS, il Colosseo. **Nessuna freccia del nord** in nessuna delle due figure (cercata: non c'è). Fig. 41, «La viabilità del Colle Oppio secondo L. Cozza»: stessa zona, legenda «Topografia antica» (tratteggio) e «Funzioni pubbliche» (grigio retinato); il recinto delle terme di Traiano in grigio, le Sette Sale, le terme di Tito in grigio, le vie antiche ricostruite in nero puntinato.
+
+**Scala, verificata sulle barre (P).** Fig. 40: barra -50…200 m con tacche ogni 10 m, misurata col profilo dei pixel (`k-barra.py`): da 1127,5 a 2128,5 punti per 250 m, **4,004 punti per metro** (0 a 1328,5; 200 a 2128,5: 4,000). Fig. 41: barra -100…200 m (in alto) con tacche ogni 20 m: da 912,5 a 2111 per 300 m, **3,995 punti per metro**. La taratura dell'utente (1 punto = 0,25 m) è giusta entro lo 0,1 %. (La «1,675 punti per metro» della sezione del pomeriggio era sull'immagine ridotta.)
+
+**Rotazione e posto: registrazione sui contorni.** Senza freccia, la rotazione si è cercata insieme alla traslazione, con la scala fissa della barra, facendo combaciare cinque contorni OpenStreetMap già nel progetto (`src/roma/grezzi/osm-monumenti.json`, `osm-monumenti2.json`) coi tratti neri della figura (distanza ai pixel scuri, `k-chamfer.py`): San Pietro in Vincoli (way 201882369), San Clemente (relation 326080), e i tre contorni «Thermae Traianae» (way 201942840, esedra sud-ovest; relation 13162787, esedra nord-est e due sale; way 201944797, rovine del lato sud). Formula scena→pixel della fig. 40: pixel = (429; 1187,5) + R(-0,4°)·((X-68)·40; (Z+16,4)·40); fig. 41: (381; 1212) + R(+0,05°)·(…) (`k-p2s.py` fa il contrario). **Rotazione -0,4° (fig. 40) e +0,05° (fig. 41): il nord è in alto, entro mezzo grado.** Con la scala libera la fig. 40 dà 4,020 punti per metro (+0,5 %) e -0,6°: la barra torna.
+
+**Scarto, punto per punto (fig. 40, la base).**
+| Caposaldo | Fonte del valore di scena | Scarto | Come |
+|---|---|---|---|
+| San Pietro in Vincoli, contorno | OSM 201882369 (progetto) | **1,0 m** di media (90 % entro 2,2) | distanza del contorno dai tratti della figura |
+| San Clemente, contorno | OSM relation 326080 | **1,9 m** (90 % entro 4,8) | idem; la chiesa è tagliata dalla cornice in basso |
+| Esedra sud-ovest di Traiano | OSM 201942840 | 0,4 m | idem (usata nella registrazione) |
+| Esedra nord-est di Traiano e due sale | OSM 13162787 | 0,3 m | idem (usata) |
+| Rovine del lato sud di Traiano | OSM 201944797 | 0,6 m | idem (usata) |
+| Colosseo, centro | modello `colosseo` (57; 26) | **9 m** (figura: (57,9; 26,2)) | ellisse coi semiassi 94 x 78 m sul giro esterno disegnato (solo la metà est è nella figura: ± 4 m) (`k-ellisse-col.py`) |
+| San Martino ai Monti | OSM 52721562, centro (107,19; -23,39) | circa 8 m | centro OSM contro la croce disegnata (la croce è sull'incrocio, non sul baricentro) |
+| Santa Prassede | OSM 44448525, centro (110,99; -41,57) | circa 6 m | idem |
+| Santi Vito e Modesto | OSM 95930238, centro (134,69; -37,33) | circa 8 m | idem |
+| Via Merulana | OSM 22878481, 100304834… | 4-8 m | linea mediana OSM contro i due fili della via disegnata |
+Controllo indipendente (non usato nella registrazione): **Sette Sale**, contorno OSM 201950170 del fascicolo (centro (117,14; -1,95), sezione 8): sulla fig. 40 il centro del blocco cade a **(117,2; -2,3)**, scarto 3,5 m. **Scarto del riporto: 1-2 m sui contorni, 6-9 m sui centri delle chiese e del Colosseo.** La fig. 41 sulla stessa formula torna entro 0,3-0,6 m sui tre contorni di Traiano, ma si guasta lontano (San Pietro in Vincoli 3,9 m, San Clemente 8 m): la fig. 41 si usa solo per l'area delle terme; per il resto vale la 40.
+
+**Misure (P; scarto del riporto 2-5 m, lettura della linea 2-10 m; coordinate di scena).**
+| Parte | Cozza (scena) | Modello oggi | Lanciani (sezione 2) | Scarto del modello |
+|---|---|---|---|---|
+| Recinto, angolo ovest (esterno del muro) | **(68,3; 0,5)** (fig. 41, `k-c41-g-W.png`) | angolo SO (79,0; 7,6) | SO (70; 0) | 130 m |
+| Recinto, angolo nord (dove il muro esterno gira) | **(82,0; -18,0)** (`k-c41-g-N.png`) | NO (93,5; -17,5) | NO (83; -15,5) | 115 m |
+| Esedra nord (a semicerchio, sull'angolo nord, aperta verso sud-est) | centro **(84,9; -15,7)**, larga circa 55-60 m fuori | esedra a (93,5; -17,5)+… | — | — |
+| Esedra est (l'«esedra nord-est» di Platner: nera, a nicchie, con un secondo arco puntinato fuori) | centro **(104,5; -3,1)**; raggio circa 25 m (muro), 33 m (arco puntinato) | NE (117,7; -3,5) | NE (104; -3) | 130 m |
+| Esedra sud-ovest (lato nord-ovest, presso l'angolo ovest) | centro **(71,8; -1,7)** | — | (70; 0) | — |
+| Lato nord-ovest del recinto (muro esterno, angolo ovest → nord) | **230 m, rilevamento 36,6°** | 290 m (zN-zS) a 30° | 197-199 m | lato e verso |
+| Lato nord-est (angolo nord → centro dell'esedra est) | **270 m, rilevamento 123,4°** | 280 m a 120° | 289 m (lato SO-SE) | — |
+| Asse delle terme | **circa 33-37° dal nord** (due lati: 36,6° e 33,4°) | 30° (ry -0,524) | 30° (Platner, L); 30,1° (Lanciani, P) | 3-7°: dentro lo scarto della lettura; non cambiare l'asse per questa sola misura (S) |
+| Centro del recinto (metà fra angolo ovest e angolo est ricavato) | **circa (86,8; -0,1)** ± 1,5 | (97,4; 3,7) | (87,5; -1,3) | **circa 112 m verso est-sud-est** |
+| Lato sud | NON è un muro grigio: il grigio finisce contro i resti della domus Aurea (z circa 7,7 nel mezzo); sotto, a tratteggio, il semicerchio dell'esedra-teatro col fondo a **(82,5; 15,0)** | esedra-teatro a sud | fondo (83; 14,4) | posto del teatro: confermato |
+| Domus Aurea (padiglione ovest, nero) | da x 77,5 a 99,9 e da z 5,6 a 12,6 (circa 220 x 70 m), col cortile rettangolare a ovest | — | — | — |
+| **Sette Sale** | centro **(117,2; -2,3)**; **61 x 45 m**, lato lungo quasi sul meridiano (lato ovest diritto; lato est curvo nella fig. 41); a ovest, staccato, un corpo lungo e stretto da (112,7; -3,5) a (113,7; 0,3), circa 37 x 10 m | non c'è | OSM 201950170: 60,6 x 40,7 m, asse 179° | la cisterna è girata di circa 35° rispetto alle terme; dista **127 m** dal centro dell'esedra est e circa 305 m dal centro del recinto |
+| Collegamento terme → Sette Sale (fig. 41, fascia grigia) | da (106,5; -0,2) a (113,2; -5,5) | — | — | F (funzione non detta) |
+| **Terme di Tito** (fig. 41, grigio) | rettangolo da x **63,0 a 75,5** (125 m) e da z **4,6 a 15,7** (110 m), con un **avancorpo al centro del lato sud** largo circa 48 m (x 66,6-71,4) fino a z **17,9**; il lato ovest un poco obliquo | corpo z 3,25-13,75, x 62,75-73,25, caldarium tondo fino a 15,25 | x 62,5-74,1, z 5,0-15,6, scala fino a 18,7 | Cozza sta con Lanciani: il corpo del modello è **14-19 m troppo a nord**; a est Cozza arriva 20 m oltre il modello (bordo della fig. 41, scarto qui 5-10 m) |
+Lo stesso vale per la fig. 40: l'esedra-teatro e la domus Aurea cadono negli stessi punti (`k-c40-g-traiano.png`).
+
+**Le vie antiche della fig. 41 (Cozza, nero puntinato; P ± 10 m; C: sono la sua ricostruzione).**
+| Via | Punti (scena) | Nota |
+|---|---|---|
+| Lungo il lato nord, fino all'arco di Gallieno (il clivo Suburano, scritta di Lanciani; Cozza non scrive nomi) | (61,5; -25,7) → (90,7; -25,0) → (118,5; -39,6) → (135,0; -38,9) | passa a nord della Porticus Liviae |
+| Dall'arco di Gallieno verso sud (lungo le vie Merulana e Mecenate di oggi) | (135,0; -38,5) → (134,6; -18,3) → (128,2; -3,3) → (111,0; 29,0) fino alla Labicana | a est delle Sette Sale |
+| Labicana antica | (76,5; 23,0) → (99,8; 25,3) → (139,7; 31,2) | come la via Labicana del modello entro circa 10 m |
+| Via diritta da nord a sud a ovest della domus Aurea e del Ludus Dacicus | (76,5; 5,8) → (76,5; 23,0) | fra le terme di Tito e la domus; arriva alla Labicana |
+| Collegamento terme → Sette Sale | vedi sopra | |
+Nessuna via disegnata davanti alla facciata nord-est delle terme fra l'esedra nord e l'esedra est, salvo la fascia grigia verso le Sette Sale.
+
+**Per chi costruisce (Traiano, Tito, Sette Sale; vale sopra le sezioni 1, 2, 8).**
+- `traiano`: la **terza misura** c'è e conferma Lanciani: centro del recinto circa **(87; -0,5)** (Lanciani 87,5; -1,3), il modello a (97,4; 3,7) è circa **110 m** fuori verso est-sud-est; angoli e esedre come nella tabella; asse 30-37° (si tiene 30°, L). Lato lungo del recinto: 270-290 m (Cozza, Lanciani); lato corto 200-230 m. P, scarto 5-10 m.
+- `tito`: spostare il corpo verso sud (facciata nord a z circa 4,6-5,0), avancorpo al centro del lato sud (scala o caldarium: Cozza non dice quale). P.
+- `settesale` (nuovo): centro (117,2; -2,3), 61 x 45 m, lato lungo nord-sud; un corpo stretto a ovest. P (due fonti: OSM e Cozza, 3,5 m fra loro).
+- Interni: nessuno (1.0).
+
+**Buchi.** Le figure non hanno il nord: la rotazione viene dai contorni OSM (mezzo grado). L'angolo sud e l'angolo est del recinto non si leggono (sovrapposti alla domus Aurea e all'esedra est): il centro è ricavato. Il testo di Cozza 1985 (p. 472 e la tavola fuori testo) non è nell'archivio: le funzioni dei corpi e le date delle vie non sono lette.
+
+### B. Caracalla: Hülsen, «Erläuterungen zur Restauration» (Iwanoff, *Architektonische Studien* III, 1898, pp. 23-45)
+
+**Che cosa si è letto e guardato.** LETTO tutto il testo del capitolo III dallo strato di testo del PDF (`k-hulsen-u.txt`, 770 righe; tedesco con errori di riconoscimento: dove una cifra era dubbia la si è riscontrata sull'immagine della pagina). Le pagine 31-32 (piscina grande, prima parte) sono in parte coperte da una figura e il testo salta: non lette per intero. GUARDATE le 28 pagine rese in PNG (`img/k-hulsen/`, provini `k-hulsen-provini.png`), e a piena misura le tavole **A** (pianta, p025), **J** (pianta del caldario rilevata da G. Tognetti, p026), **K** (fotografia, p027: è stampata capovolta nel PDF), **L** (fotografia, p028).
+
+**Le misure delle tavole (P).**
+- **Tav. A**: barra verticale 0-100 m (le cifre si leggono male; la barra misura 740 punti fra le tacche estreme, **7,40 punti per metro**, tacche ogni 10 m a 74-75 punti). Controllo: il corpo centrale misura **222,5 x 113 m** (profili dei pixel, `k-hulsen` p025): torna coi 220 x 114 del modello e i 225 x 116 di OSM (sezione 3) entro il 2 %. **Recinto**: fronte (fila A delle botteghe, da angolo ad angolo) **313 m**; profondità dalla faccia esterna della fila A al muro di fondo delle cisterne O circa **345 m** (± 5 m); le esedre dei fianchi sporgono circa **37 m** oltre il lato (la loro corda è l'arco puntinato). Il caldario (rotonda CC) sporge circa **36 m** oltre la fronte posteriore delle sale FF-HH, vasca absidata compresa. È una pianta dello stato di fatto **con le parti restaurate da Iwanoff** (la legenda dice che le lettere sono quelle delle sue tavole I e II): non tutto ciò che è disegnato era in piedi.
+- **Tav. J** (Tognetti, dopo gli scavi dal 1878): barra 0-40 m, **23,55 punti per metro**. Il diametro della rotonda fra i piloni, scritto sul disegno, è **33,82 m** (misurato 33,7 m; fra i fondi delle nicchie 37,6 m); Platner 35 m. Si leggono le quattro vasche rettangolari nei piloni e la vasca grande con l'abside di fronte all'ingresso; le sale BB col doppio passaggio e il muro a schermo; i due cortili DD e LL.
+- **Tav. K** (F): il caldario nel 1898: **due piloni altissimi** in piedi ai lati, e fra loro muri più bassi con le finestre arcuate; niente cupola. (Nel PDF la tavola è capovolta: guardata girata.)
+- **Tav. L** (F): il retro del corpo nel 1898 (sale FF, GG, HH, «per lo stato attuale», L): una fila lunga di muri alti spezzati in cima, con arcate e nicchie, e prato davanti. Hülsen avverte in nota che la tavola unisce due fotografie e che l'inclinazione della linea alta dei muri è un effetto della prospettiva: in realtà è orizzontale. Per la regola «ciò che è in piedi oggi»: nell'852 il retro del corpo è una fila di muri alti senza volte.
+
+**Che cosa dice Hülsen (L; le frasi sono tradotte; V = visto sui resti o negli scavi, A = attribuito o ricostruito).**
+| Parte | Hülsen | V / A |
+|---|---|---|
+| Recinto, fronte | «portico a due piani verso la via Appia (via Nova)» con camere per bagni singoli e magazzini (A della pianta) | V (la fronte esiste), A (uso) |
+| Giardino fra corpo e recinto | «poggia su sostruzioni voltate», come mostrano i pozzi di luce ancora conservati | **V**: il giardino rialzato è su gallerie (chiude in parte il buco della sezione 3; la quota no) |
+| Esedre dei fianchi | E sala a cupola, F cortile aperto, G piscina profonda (**2,20 m**, la più profonda delle terme: un natatorio per gli atleti), H corridoio aperto, J portico curvo a pilastri con un ingresso diretto dalla strada; semicolonne di mattone stuccato con capitelli e basi di marmo; nella esedra sud «distrutte quasi fino al pavimento» | V |
+| Fondo | K scala dallo xysto all'altura (o grande sala); L grande sala con nicchie e colonne («senza motivo» detta palestra); M sala irregolare, forse ninfeo; N gradinata («cosiddetto stadio»); O **serbatoio a due piani** per l'Aqua Antoniniana | V (resti), A (nomi) |
+| Cisterne | l'acqua entrava nelle camere basse e usciva dalle alte; erano vasche di decantazione come le Sette Sale a Traiano; nel 1898 «di nuovo interamente interrate» | A (funzione, da Blouet), V (interrate) |
+| Stadio | rimesso in luce di recente ma molto distrutto dal Cinquecento; scale da un corridoio voltato interno (Iwanoff e l'Anonimo Destailleur), non solo dal basso (Blouet) | A |
+| Sala L sul fondo | quattro grandi monoliti di granito grigio sulla fronte verso lo xysto; due fusti di **1,10 m** di diametro trovati nel 1881 con un capitello ionico | V |
+| Corpo, ingressi | **quattro portali sulla fronte e due su ogni fianco** (a e b della tav. A); due danno nel vestibolo della piscina, gli altri nelle sale delle palestre | V |
+| Palestre | colonne del cortile di **59 cm**, granito grigio liscio o giallo antico e pavonazzetto scanalati, capitelli corinzi; colonne maggiori verso le sale S di **90 cm**, granito, capitelli compositi; sopra il portico una **terrazza** a mosaico per gli spettatori; pavimento a squame di marmo bianco, giallo, porfido, serpentino | V |
+| Piscina grande (natatio) | coperta o scoperta: controversia aperta. Blouet e Palladio: scoperta; Guattani (la «cella soliaris» della Vita di Caracalla), Canina e Iwanoff: coperta, Canina e Iwanoff con un soffitto piano su travi di metallo. Negli scavi 1872-73 sbarre di ferro di circa 1 m piegate a uncino; luce delle travi che servirebbero **22 m**. Hülsen non decide | divergenza: lo si dice |
+| Sala grande AA | **otto colonne colossali di granito, diametro 1,80 m**; quattro vasche nei piloni d'angolo dietro colonne di porfido; l'ultima colonna tolta nel 1564; un frammento d'iscrizione del IV secolo forse «praefectus urbi» | V |
+| Tepidario BB | piccola sala con due vasche calde; coperta «senza dubbio» da una cupola | V (vasche), A (cupola) |
+| Caldario CC | niente vasca tonda al centro (gli scavi lo escludono); **quattro vasche rettangolari nei piloni** e una vasca maggiore di fronte all'ingresso, con l'abside che sporge **circa 5 m** fuori; centro della rotonda **quasi 40 cm** fuori asse (Tognetti); rinforzi esterni della rotonda «di età molto tarda»; pavimento rappezzato tardi con pezzi di riuso (un monogramma del IV-VI secolo, il nome SIRICII) | V |
+| Finestre del caldario | **nessun finestrone nella zona bassa** (Blouet sbagliava); la luce entrava solo dalle finestre alte | V (resti), A |
+| **Cupola del caldario** | Blouet (con Palladio): cupola impostata sopra i finestroni più alti, a **29 m** dal pavimento, cima a **46 m**. Iwanoff (e prima l'Anonimo Destailleur, e Durm): sopra gli archi delle finestre restano le unghie delle volte («Stichkappen») murate con cura, dunque la cupola cominciava più in basso, all'imposta degli archi delle finestre, e la cima stava «circa sei metri più in basso»: **circa 40 m**. Cambia anche l'aspetto del retro | V (le unghie), A (la quota: 40 m è ricostruita) |
+| Cortili LL (cisterne del corpo) | cisterne a due piani: tre camere sotto, due sopra; una scala stretta fino al tetto delle cisterne, poi scale di legno; una porta a circa **20 m** dal suolo verso la sala FF con due mensole di travertino | V |
+| Sale del retro (FF, GG, HH) | quattro per parte del caldario, aperte con ingressi larghi verso lo xysto e il sole del pomeriggio; nessun riscaldamento; le sale d'angolo forse coperte da tetti di legno (non scoperte come per Blouet e Iwanoff); davanti alla metà nord del retro, nel 1826, colonne di **granito rosso** dei quattro ingressi, cadute in fila | V (colonne), A (tetti) |
+| Rivestimenti | dentro: zoccoli di marmo (africano, verde antico, giallo, bianco), sopra stucco rosso negli spogliatoi; pavimenti a mosaico e marmo. **Della fronte esterna Hülsen non dice nulla** (vale Blouet: intonaco, sezione 9) | V |
+| Sotterranei | gallerie per il combustibile; gli accessi ai forni solo da sotto | V |
+
+**Per chi costruisce (Caracalla; vale sopra le sezioni 3, 9 ed E1 dove le contraddice).**
+| Voce | Modello oggi (`termeCaracalla`, `corpoTerme`) | Fonti | Certezza |
+|---|---|---|---|
+| Cupola del caldario, cima | muro `h` 3,4 (34 m) più una cupola di 0,6 raggi: **circa 44 m** (lettura del codice, S) | Blouet **46 m**; DeLaine **45-46 m** (sezione E1, quattro sezioni); Iwanoff e Hülsen **circa 40 m** (imposta più bassa, dalle unghie viste) | divergenza: due contro uno; il modello sta in mezzo. Hülsen ha l'argomento visto sui resti, DeLaine è più recente e misura le sue tavole: **lasciare 44 m e dirlo**, o scendere a 40-42 se si segue Hülsen (S) |
+| Diametro del caldario | r 1,7 (34 m) | 33,82 m fra i piloni (Tognetti, tav. J); 35 m (Platner) | P, L: giusto |
+| Sporgenza del caldario | `sporge` 2,6 (26 m) | circa 36 m oltre il retro (tav. A, abside di 5 m compresa); Krencker circa 28 m | P: il modello è corto di circa 10 m (ma la tav. A misura fino all'abside) |
+| Finestre del caldario | due file di fornici (`fornici` a 0,14 e 0,58 dell'altezza) | **solo le finestre alte**: niente finestroni in basso | V (Hülsen): togliere la fila bassa |
+| Sala grande | crociere su 58 x 24 m | otto colonne di granito di 1,80 m (L, V); da fuori non si vedono | interni: no (1.0) |
+| Corpo | 220 x 114 m | 222,5 x 113 m (tav. A) | P: giusto |
+| Recinto | 337 x 328 m (it.wikipedia) | 313 m di fronte, circa 345 m di profondità fino al fondo delle cisterne (tav. A); Lanciani 320 x 325 | P: la fronte del modello è larga 24 m di troppo; la profondità dipende da dove si misura |
+| Esedre dei fianchi | raggio 3,45 x 5,4 unità | sporgono circa 37 m (tav. A); piscina G profonda 2,20 m; portico curvo J con ingresso dalla strada | P, V |
+| Ingressi del corpo | non letto nel codice in questo giro | quattro sulla fronte, due per fianco, nessuno sul retro (con Krencker) | V |
+| Giardino | piano | su sostruzioni voltate (V); la quota resta un buco | V |
+| Retro e caldario nell'852 | storia degli stati non letta nel codice in questo giro | tav. K e L: due piloni del caldario altissimi e la fila dei muri del retro in piedi nel 1898 | F: lasciare in piedi senza volte |
+| Interni | — | piscina coperta o no, terrazze sopra le palestre: interni, non per la 1.0 | — |
+
+**Divergenze.** Cupola: 46 m (Blouet, DeLaine) contro circa 40 m (Iwanoff, Hülsen). Piscina grande: scoperta (Palladio, Blouet; Platner «probably open to the air») contro coperta (Guattani, Canina, Iwanoff), Hülsen non decide. Recinto: 313 x 345 (tav. A, fino al fondo delle cisterne) contro 337 x 328 (it.wikipedia, nel modello) e 320 x 325 (Lanciani). Camere delle cisterne: Hülsen non le conta.
+**Buchi.** Le tavole d'atlante (I-XXVI, con III fronte verso la via Appia e IV retro) non sono nell'archivio: le altezze della fronte e del retro restano DeLaine (E1) e Blouet. La quota del giardino sopra la via Nova: non detta. Le pp. 31-32 lette a metà. Le cifre della barra della tav. A lette male (0-100 m dato per la lettura della sessione principale e per la misura del corpo).
+
+### C. Nerone: Canina, *Gli edifizj di Roma antica* IV (1851), tav. CCI, «Terme di Nerone ed Alessandrine»
+
+**Che cosa si è guardato (F).** La copia ruotata dell'utente (`01b-…-lettura.jpg`, 5000 x 3779) e la pagina del PDF resa in PNG (`img/k-canina/p001.png`). Nessuna scritta in pagina oltre le didascalie dei disegni.
+
+**Che cosa c'è.** In alto l'«Elevazione della parte anteriore»; sotto la «Sezione per il lungo»; in basso a sinistra «Colonne rinvenute nel luogo X», «Sezione per traverso, parte I», «Sezione per lungo de' frigidarii»; a destra «Angolo del frigidario X», «Sezione per traverso, parte II», «Sezione per traverso dei frigidarii»; al centro la **pianta**, con la scritta in basso «Parte delle terme posta verso quelle di Agrippa». Le lettere della pianta tornano con quelle del testo (vol. III, pp. 70-72, sezione «Canina, *Edifizj* III»): A esedra d'accesso a colonne (in basso, sporgente), B vestibolo, C sala centrale a crociera («cella calidaria»), D la grande vasca «OCEANO», E portici, F due grandi vasche nei cortili a colonne, G, H, I sale, M, N sale minori, O, P, Q, R la fila di sale sul lato dell'ingresso, T i portici curvi per gli spettatori (due esedre a colonne in alto), **S S S V S S S la cinta col sisto V in alto e i muri laterali: è la cinta che Canina aggiunge (L, dal testo)**. In nero pieno, a destra in alto, i resti visti («Angolo del frigidario X»).
+
+**Scale (P debole).** Due barre: a sinistra «Scala di metri … per le elevazioni di 1 a 300» con sotto i piedi romani antichi 0-100; a destra «Scala di metri … per la pianta» (il rapporto stampato non è leggibile con certezza) con i piedi romani 0-200. Dalle cifre della barra delle elevazioni: **17,5 punti per metro** (10 m ogni 175 punti, `k-can-barra-sx.png`); da quella della pianta circa **7,2 punti per metro** (± 5 %; tacche fitte e cifre piccole, `k-can-barra-dx.png`).
+
+**Misure (P debole, ricostruzione).** Pianta: il blocco delle terme largo circa **218 m** (senza la cinta), circa **242 m** con la cinta; Platner 190 m, Lanciani 191: o la scala della pianta è letta male, o Canina allarga (da dire). Alzati: corpo centrale nella elevazione anteriore circa **31 m**; ali circa **20 m**; cornice dei colonnati della fronte circa **10,6 m**; sala centrale nella sezione per il lungo circa **31 m**. **Tornano con Palladio** (sala centrale circa 30 m, portici 10,7-13 m; archivio del pomeriggio): Canina riprende le altezze di Palladio.
+
+**Che cosa copia e che cosa aggiunge.** Copia da Palladio (tavv. III e IV di Bertotti Scamozzi, archivio del pomeriggio) la pianta: la sala centrale a crociera, le palestre coi cortili a colonne, le esedre curve a colonne delle palestre, la fila delle sale sul lato opposto, il semicerchio di colonne staccato sull'asse. Aggiunge: la cinta col sisto (L, sua dichiarazione); i nomi delle sale (C «cella calidaria», D «Oceano»); le decorazioni degli alzati («la più probabile decorazione», L). **E gira il verso**: per Canina la fronte d'ingresso (A, col semicerchio di colonne) è il lato verso le terme di Agrippa, cioè il lato sud; per Platner le terme «fronted north» e quel semicerchio di Palladio è il caldario che sporge a sud. Divergenza da dire: il modello segue Platner (fronte a nord).
+
+**Per chi costruisce (Nerone).** Nulla di nuovo da costruire: la tavola è una restituzione ottocentesca su Palladio, con la cinta inventata da Canina (C). Le altezze confermano l'ordine di grandezza di Palladio (sala 30-31 m, ali 20 m, colonnati 10-11 m). Non aggiungere la cinta.
+**Buchi.** Il rapporto della scala della pianta (non leggibile con certezza); il confronto puntuale delle lettere con la tav. III di Palladio (fatto a vista, non sala per sala).
+
+### D. Richieste per la biblioteca (`05-Richieste-per-la-biblioteca.md`, letto)
+L'utente andrà a chiedere in biblioteca, per le terme: l'originale di Cozza 1985 (tavola fuori testo e p. 472, fig. 5), de Fine Licht 1974 e 1990 (Traiano e Sette Sale, con la fig. 107 del secondo), Ghini 1988 (terme Alessandrine, per controllare Canina) e Yegül 1992 (piante comparate con le scale); il resto della lista è per teatri, stadio, circo Flaminio e Sessorio.
