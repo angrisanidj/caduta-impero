@@ -1266,5 +1266,154 @@ Subagente di sola lettura, dalle 15:23. Immagini in `src/prove/foto-utente/roma-
 - Pompeo: Gismondi (tre registri) contro Monterroso (tre ordini più attico, non letto).
 - Buchi: Colini 1943 p. 104 e tav. B (non nell'archivio); i due articoli di Gatti 1960-61; Monterroso 2010 pp. 306-309 e fig. 253; Packer 2014 fig. 21; il testo dell'AJA 2006 pp. 93-122.
 
+## TABELLA UNICA PER CHI COSTRUISCE (9 dicembre 2026, sera): vale sopra tutto il resto
+
+Scritta da un subagente di sola preparazione (16:45-17:20); nessun dato nuovo: ogni riga viene dalle sezioni citate. Conti di sola aritmetica in `src/prove/ricteatri/z-conti-tabella.mjs`. Coordinate di scena: 1 unità = 10 m, x verso est, z verso sud. Sigle: **L** letto, **F** visto in figura, **P** misurato su una pianta (con lo scarto), **C** congettura degli autori, **S** supposizione nostra. «§16.1» = sezione 16.1 di questo fascicolo.
+
+**Convenzione di `ry`, verificata sul codice.** `js/monumenti.js` riga 5483: `o.g.rotation.y=o.ry`; `teatroVero()` (riga 346) mette la cavea verso +z locale. Il punto locale (x, z) va nel mondo in (cx + x·cos ry + z·sin ry, cz − x·sin ry + z·cos ry) (controllo: il propileo d'Ottavia, punto locale (0; 6) del portico con ry −0,488, cade in (−55,71; −0,26), come la voce `ottaviapropileo`). La cavea guarda dunque verso (sin ry; cos ry) in (est; sud): **angolo dal nord in senso orario = 180° − ry**. Marcello oggi `PI*.8` = 36,0° (conto); **19° → ry = 161° = 2,810 rad = PI*0,8944** (conto: 19,01°). Stadio (`stadio()`, riga 877): la curva sta a +x locale; con ry = PI/2 la curva va a nord; **2° a ovest del nord → ry = PI/2 + 0,0349 = 1,6057**. Odeon con la cavea a ovest: **ry = −PI/2** (conto: cavea verso (−1; 0)).
+
+### Teatro di Marcello (`marcello`, riga 3429)
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| M1 | asse della cavea | **19° dal nord in senso orario (forbice 17-21°), ry = PI*0,8944** | 36°, `ry: PI*.8` | gira di 17° in senso antiorario | §16.1 (quattro letture sulla tav. II di Ciancio Rossetto 2008, riporto a sei punti); utente 19° (§15) | P |
+| M2 | centro (dell'orchestra e dell'anello dei pilastri) | **(−50,6; 9,6) ± 1,5 m** | (−49,85; 9,0) | 9,5 m a ovest, 6 m a sud | §16.1 (−50,49; 9,66), §15.1 (−50,6; 9,55), Vitti (−50,8; 9,6) | P |
+| M3 | raggio della facciata (centri dei pilastri) | **65 m: `r: 6.5`** | 60 m (`r:6`) | +5 m | §15.3, §16.1 (64,9-65,0); Vitti 65,1-65,6; Lexicon 64,9 | P + L |
+| M4 | arcate e piloni | **41 arcate, 42 piloni; i piloni d'angolo stanno sul diametro** (l'anello finisce dove comincia la scena) | 41 (`archi:41`) | solo i capi dell'anello | §15.3 (Fidenzoni fig. 22) | P |
+| M5 | ordini e altezza | due ordini di arcate (dorico, ionico) e attico pieno con paraste: circa 32,60 m; i due ordini che restano circa 20 m | `ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26]` | nulla | §4 (it.wikipedia sul Lexicon), commento della voce | L |
+| M6 | materiale | travertino in facciata | travertino | nulla | §4 | L |
+| M7 | controllo dell'asse sul tempio di Apollo (nota 58: «il prolungamento dell'asse del teatro intercetta nel punto centrale la facciata del tempio») | **NON usarlo come controllo stretto**: a 19° dal centro M2 l'asse passa circa 4 m a ovest del punto medio del lato sud di Apollo (−47,78; 2,59); a 21° ci passa (conto). E il lato sud è il **retro** del tempio per Vitti (§10, fig. 7, «il retro (lato sud) del tempio di Apollo»; il modello ha la fronte a nord): la lettura 4 della §16.1 aveva supposto il contrario (S). Senza la lettura 4 restano 16,9-19,7°: 19° regge | — | nessun vincolo; dire in scheda la frase dell'autrice e la forbice | §16.1 nota 58; §10 | L / P |
+| M8 | distanze dopo lo spostamento (conto, centro M2, raggio 65) | spigolo del portico d'Ottavia (−50,9; 2,6): **5,1 m** dalla linea dei pilastri (Vitti: passaggio A «circa 2,5 m», misurato fra le facce: con le semicolonne e lo spessore del pilastro torna a 1-2 m); monoptero (−47,8; 3,4): 3,0 m; retro di Apollo: 7-15 m | — | da guardare in veduta: nessun muro dentro un altro | §11, §15.1, conto | P |
+| M9 | scena | ***scaenae frons* rettilinea, una sola parete, senza ambienti dietro**; ai capi due vani piccoli (parasceni) con aperture sui lati lunghi; dietro, parallela, la ***porticus post scaenam* col propileo esastilo** in mezzo, legata alle due aule «perpendicolarmente al terzo pilastro»; scena e portico su **una platea larga 14 m** | corpo pieno 85 x 20 m (`scena:[8.5,2,3]`), `porticato:6` | la scena diventa una parete col portico dietro | §16.1 (Ciancio Rossetto 2008 sulla Pianta Marmorea; Fidenzoni p. 40) | L / P |
+| M10 | palcoscenico e pulpito | palco **profondo circa 8 m** davanti alla fronte; la fronte del pulpito sta sul diametro (muro largo 1,03 m, alto 1,34 m, rivestito di marmo, con cornice); in pianta circa 17 m dal centro verso ovest-nord-ovest è il tratto scavato | palco `Ls*.92` x 6 m | posto del palco | §16.1, §15.3 | L / P |
+| M11 | lunghezza della scena | **più corta del diametro della cavea**; l'aula regia orientale a **meno di 2 m** dal tempio di Giano (Foro Olitorio, `olitorio`) | 85 m + due aule di 25 m = 135 m (più del diametro di 130) | accorciare: il capo est si ferma a 1-2 m da Giano | §16.1 (p. 17, nota 60) | L |
+| M12 | aule absidate ai capi | circa 25 x 15 m (Lexicon), abside verso il fiume; l'abside di circa 9 m di raggio è di Fidenzoni (disegno condizionato dall'edificio medievale: P debole) | `aule:[2.5,1.5]` | solo il posto, con la scena | §4, §15.3, §16.1 | L / P debole |
+| M13 | capo est della cavea | scavato: analemma, un lato dell'*aditus maximus* con un grande arco | testate piene (`quad`) | nessuna forma nuova sopra terra oltre la testata (interno) | §16.1 | L |
+| M14 | esedra e tempietti della Pietà e di Diana dietro la scena | **non trattati dalle fonti di questo fascicolo**; restano come sono, girati col teatro | `es`, due `tempio` | solo la rotazione; DA DECIDERE se toccano il fiume | commento della voce (it.wikipedia) | S |
+| M15 | piazza fra teatro e templi | lastre di travertino; accanto al teatro **seguono la curva**; sopra, prima del V secolo, un lastricato di reimpiego | `PIAZZE`: «Area davanti ad Apollo e Bellona» (z fino a 3) e «Foro Olitorio» | il contorno delle piazze attorno alla curva nuova | §16.2 (Vitti) | L |
+| M16 | anni: 235 | in uso | uso | — | §8 | L |
+| M17 | anni: dal 370 | blocchi del teatro nel ponte Cestio: segno di spoglio | — | nessuno stato nuovo (il teatro resta intero): una frase in scheda | §8 (Platner) | P |
+| M18 | anni: 421 | statue poste da Petronio Massimo: ancora curato | — | — | §8 | L |
+| M19 | anni: 537 | «abbandonato» (anno scelto, detto in scheda) | `[537,'abbandonato']` | nulla | §8 | S |
+| M20 | nell'800-852 | in piedi, «nel suo pieno splendore» per Lanciani sull'Itinerario; sul posto della scena un **edificio medievale** di grandi blocchi di reimpiego (data non letta) | abbandonato | nulla da costruire per l'edificio medievale (vedi elenco in fondo) | §8, §16.1 | L / P |
+| M21 | tempio di Apollo (vicino) | colonne della fronte **crollate sul lastricato tardoantico, «nell'ambito del V sec. d.C.»**; il lato sud è il retro (Vitti, fig. 7): la fronte del modello (a nord) resta | `apollo` `[392,'abbandonato']`, intero | DA DECIDERE (proposta: fronte crollata dal 450, anno S, detto in scheda) | §11 (Vitti), §10 | L / S (anno) |
+| M22 | portico dei templi di Apollo e Bellona | a nord e a est dei due templi, orientato come i templi; a sud forse finisce allo spigolo sud-est di Bellona (ipotesi di Vitti) | da verificare in `monumenti.js` | solo se manca e non pesa: altrimenti riserva | §16.2 | P |
+| M23 | strada a est di Bellona | carreggiata di almeno 9 m, NE-SO, basolato tardo, scende verso il Foro Olitorio (6 %) | strade da `js/roma-topo.js` (non si tocca) | nulla in questo giro: riserva se manca | §16.2 | L |
+
+### Portico d'Ottavia (`ottavia`, `ottaviapropileo`) e portico di Filippo
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| O1 | fronte sud dal 235 | **fase severiana: fronte chiusa da un muro**, ingresso dal propileo (due ante e quattro colonne su plinti per faccia, sporgente davanti e dietro) | fila aperta di 28 colonne di granito sulla fronte (`B.colonne(-5.3,5.4,5.3,5.4,28,…)`) | colonnato → muro (il propileo resta voce a sé) | §18 (scheda di Stanford 31cc, Ciancio Rossetto 1996) | L |
+| O2 | quota dei portici | 1,70 m sopra il cortile | portico a quota unica | DA DECIDERE (gradino lungo i portici o niente) | §18 | L |
+| O3 | posto e verso | invariati: fronte per (−55,71; −0,26), direzione 118° dal nord | `ry -.488` | nulla | §15.2 | P |
+| O4 | spigolo verso il teatro | (−50,9; 2,6), a circa 2,5 m dal teatro | (−50,78; 3,04) | nulla; si riprova dopo M1-M3 | §11 (Vitti) | P / L |
+| O5 | anni | uso; propileo con un arco di mattoni dopo il 442; `ottavia` chiuso dal 450 | `[450,'chiuso']`; propileo `[450,'abbandonato']` | nulla | voce in `dati.js` | L / S |
+| F1 | portico di Filippo | quadriportico accanto a quello d'Ottavia (a ovest), **muri e fronte in comune** verso il circo; fronte **chiusa da un muro**; portico esterno rialzato di almeno 3 m sul cortile; fra i due un passaggio stretto fra due muri | assente | **misure non lette**: vedi elenco «NON costruire» e DA DECIDERE | §18 | L (forma) / — (misure) |
+
+### Circo Flaminio
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| C1 | che cos'è | **una piazza aperta lastricata**, senza gradinate, spina, carceres (nessuna struttura stabile mai scavata; se c'erano, forse di legno) | la piazza «Area davanti ad Apollo e Bellona» in `PIAZZE` (riserva 641 la dice il circo) | piazza nuova in `PIAZZE`, a ovest del propileo | §18 | L |
+| C2 | lato nord-orientale | **retta a 118° dal nord**, la fronte comune dei portici prolungata, appena a sud-ovest di essa: per il conto passa a (−66,3; −5,9) e arriva a piazza Cairoli a (−88,8; −17,85); verso est corre a ridosso della facciata nord di Marcello (z 2,46 a x −50,6) | — | primo lato della piazza | §15.2, §18, conto | P (lato) / L |
+| C3 | lunghezza | circa 250 m, dal propileo a piazza Cairoli; «fino a via Arenula e forse oltre» (Gatti 1973), parallelo al Tevere | — | — | §11, §20.4 | P debole / L |
+| C4 | larghezza e lato sud | **non misurata**: nello schema di Gatti 1960 la scritta sta fra la linea a nord e via Catalana | — | DA DECIDERE (proposta: fino al filo di via Catalana, detto in scheda come ipotesi) | §15.2, §11 | P debole |
+| C5 | capo curvo verso Monte dei Cenci, capo ovest | ipotesi di Gatti 1961 | — | non costruire (vedi elenco) | §18 | C |
+| C6 | anni | piazza e mercato; giochi fino alla tarda antichità; il teatro di Marcello ne aveva invaso una parte | — | nell'852: nessuna fonte; proposta: resta piazza col degrado delle vie (S, detto nel piede) | §18 | L / S |
+
+### Teatro e Crypta di Balbo (`balbo`, riga 3866)
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| B1 | posto e verso | cavea a ovest (piazza Paganica), scena lungo via M. Caetani; **posto non riportato** sulla scena dalle figg. 10, 11, 34 | (−57,7; −21,5), ry −PI/2 | nulla nel posto (manca il riporto) | §17.4, §19.2 | F |
+| B2 | diametro | **82,2 m al cerchio delle testate dei cunei** (r 41,08, scritto); **circa 90 m con la facciata a pilastri** («non rilevabile ma ipoteticamente», Gatti): facciata a r 4,5 | 95 m (`r:4.75`) | −5 m di raggio; scheda: 82,2 misurati, 90 ipotesi di Gatti (Platner 95 superato) | §19.2 (fig. 11), §17.4 | L (82,2) / C (90) |
+| B3 | muro curvo interno e cunei | muro a r 30,60 (29,10 dentro), 1,50 m; cunei radiali lunghi circa 10,5 m (8,16 + testate di tufo di 2,40), voltati a volta rampante | cavea a gradini di `teatroVero` | nulla in alzato (interni) | §19.2 | L |
+| B4 | facciata e ordini | **nessuna fonte**: due ordini di tufo restano schema dichiarato | due ordini di tufo | nulla | §2, §17.4 | — |
+| B5 | in piedi | un pilastro di testata in alzato nel cortile di palazzo Paganica; il resto in cantina | — | nell'852 il rudere della cavea c'è (case attorno) | §19.2 | F |
+| B6 | Crypta, lati nord e sud | muri ciechi verso fuori, spessi 1,50 m, tufo con spigoli di travertino, poi laterizio; nicchie rettangolari 1,90 x 0,89 m sulla faccia interna; **92,5 m fra le facce interne** (94 da asse ad asse); muro nord circa 10 m a sud di via delle Botteghe Oscure | gallerie voltate chiuse verso fuori, aperte ad archi verso il cortile, con luci; `cw 9` (90 m, nord-sud) | lunghezza nord-sud 9,4 da asse ad asse | §19.2, §20.4 (Manacorda 1987) | L / P |
+| B7 | Crypta, est-ovest | **circa 65 m** dal muro presso via Caetani al muro con l'esedra | `cd 8.4` (84 m) | −19 m: quale lato resta fermo è DA DECIDERE (proposta: il lato ovest presso via Caetani, dove il modello mette la scena) | §19.2 (fig. 34) | P |
+| B8 | Crypta, portici | nord 12,4 m, sud 12,4 m, est circa 13 m; pilastri a circa 4,3 m; pilastri di mattoni rivestiti di stucco chiaro | gallerie di 8 m (`cs .8`) | portici più larghi; pilastri chiari | §20.4, §19.2, §11 | P / L |
+| B9 | esedra | sul lato est, sporgente verso est; **muro con raggio interno 11,95 m (scritto), spesso circa 1 m; sei sostegni su un anello di 7,35 m (scritto)**, tre trovati e tre ricostruiti; poco meno di un semicerchio (circa 164°); tre tratti pieni e due aperture di 1,1-1,3 m sul muro della corda | raggio 11 m, `fornici` | raggio e sostegni | §11 (Gatti fig. 36, cifre scritte); le misure a occhio della fig. 34 (8 / 11) e di Manacorda (7 / 12,9) sono gli stessi due cerchi presi a piccola scala: valgono le cifre scritte | L / P |
+| B10 | lato sud, fuori | una fila di vani di laterizio perpendicolari al muro («a pettine»), d'età classica | — | DA DECIDERE (proposta: sì, bassi, schema dichiarato nella misura) | §19.2 (p. 295, figg. 38, 39, 45) | L / F |
+| B11 | anni | uso; fine delle funzioni nella prima metà del V secolo; sepolture fine V-VI; discarica fine VII; esedra calcara nell'VIII-IX; Santa Maria Domine Rose dall'850 | `[430,'chiuso'],[750,'cava']`; chiesa 850 | nulla | §8, §11 | L / S (anni) |
+
+### Teatro di Pompeo (`pompeo`, riga 3409)
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| P1 | posto, verso, diametro | invariati: 160 m (156,80 Packer; 157,31 Madeleine; 164,9 Monterroso con le semicolonne) | (−94,3; −30,8), ry −PI/2, `r:8` | nulla | §11 | L |
+| P2 | facciata | tre ordini di arcate (dorico, ionico, corinzio); **in cima: le fonti divergono**: attico pieno (Monterroso 2010, letto nella recensione; Burge e Packer, veduta guardata), tre registri senza attico distinto (plastico di Gismondi, F debole), due livelli (Madeleine) | tre ordini, 30 m, nessun attico | DA DECIDERE (proposta: attico pieno, una lesena sopra ogni pilastro, piccole finestre a campate alterne, cornice, pali del velario uno per campata; alto circa 1,2 volte un ordine; in scheda: «come nella ricostruzione di Monterroso e di Burge e Packer; Gismondi e Madeleine no») | §11, §15.3, §16.3, §20.4 | L / F / S |
+| P3 | ambulacro sotto la cavea | largo 6 m | — | nulla (interno) | §16.3 | L |
+| P4 | struttura sporgente dietro la cavea | due muri paralleli in grande opera, spessi circa 2 m, con mezze colonne in facciata, a 16 m l'uno dall'altro, addossati al giro esterno | podio del tempio dentro il raggio | **non toccare** (riserva 633): tempio in alto (tradizione, Madeleine) o scala esterna (Monterroso) | §16.3 | L / C |
+| P5 | anni | uso; restauro di Simmaco sotto Teodorico (507-511); abbandonato 546 e spogliato 663 sono schema; nell'800 punto di riferimento dell'Itinerario, integro per secoli | `[546,'abbandonato'],[663,'spogliato']` | nulla | §8 | L / S |
+
+### Stadio di Domiziano (`domiziano`, riga 3250)
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| S1 | posto | **facciata sud a z −59,4 sull'asse, cima della curva a z −86,9: centro z −73,15**; x invariato (−101: nessuna misura dice altro) | centro (−101; −74): da −87,75 a −60,25 | **8,5 m verso sud** | §20.2 (tav. 5 di Buonomo riportata, scarti 1,3-5,2 m), riserva 860; §11 (tavola 05, z −59,5) | P |
+| S2 | asse | **2° a ovest del nord (± 1°): ry = 1,6057** | nord esatto (ry PI/2) | gira di 2°; DA DECIDERE se la piazza di OpenStreetMap (4-5°) vince: la proposta è 2°, e se l'arena esce dalla piazza di oggi di più di 3 m ai capi lo si riguarda | §20.2; §11 (piazza 4-5°) | P |
+| S3 | ingombro | **275,40 x 106,10 m** (Colini 1943 attraverso Ciancio Rossetto); in scheda anche 265 x 106 (Sovrintendenza) | 275 x 106 (`stadio(B,27.5,10.6,1.9)`) | `27.54, 10.61` | §15.3, §20.2 (275,5 x 105,3 sulla tav. 5) | L |
+| S4 | arena | **228,10 x 52,90 m**; dalla curva (z −84,2) al capo sud (z −61,4 sull'asse); la pista di terra battuta di Colini-Gismondi è 649,56 piedi (circa 192 m): è la pista, non l'arena | arena simmetrica di `stadio()` (circa 224 x 55) | arena più lunga e spostata a sud | §15.3 (scelta dell'utente), §19.1, §20.2 | L / P |
+| S5 | capo sud | lato diritto **leggermente obliquo**, sale verso est di circa 2,7° (linea di Colini sulla tav. 5); fine dell'arena circa 9-10 m a sud del centro della fontana del Moro (−100,71; −62,33) | testata curva simmetrica | testata diritta e obliqua | §17.1 (p. 56), §20.1, §20.2 | L / P / S (che la linea sia il capo) |
+| S6 | fascia sud (circa 20 m fra arena e facciata) | **le fonti divergono**: gradinate profonde 21 m (Colini 1943, tav. B, attraverso Ciancio Rossetto 2015); **solo pilastri e piccoli elementi, gradinate sui soli lati lunghi e sulla curva** (Bernard e Ciancio Rossetto 2014, fig. 8; tav. 5) | gradinate tutto attorno | DA DECIDERE (proposta: come il 2014, pianta a U, e in scheda le gradinate di Colini) | §17.1, §19.1, §20.2 | L / F |
+| S7 | cavea | due meniani; profonda circa 26,5 m sulla curva; rivestita di marmo; nessun resto | due settori | nulla (profondità) | §17.1, §19.1, §20.2 | L / P debole |
+| S8 | facciata | **due ordini di arcate su pilastri con semicolonne ioniche (sotto) e corinzie (sopra), tutta di blocchi di travertino**; sotto palazzo Pamphilj «opera quadrata di blocchi di travertino con semicolonne» | due ordini di arcate di travertino, senza semicolonne (`stadio()` non le disegna) | semicolonne ioniche e corinzie fra le arcate (sul PC; sui telefoni no) | §17.1, §19.1, §20.2 | L |
+| S9 | arcate | **interasse circa 4,65 m, tutte uguali salvo gli ingressi**; luce 3,30 m; più di 120 arcate, circa 150 pilastri | passo 5,5 m (`ricampiona(est,.55)`) | passo 4,65 m (peso: vedi consegna) | §17.1, §19.1 | L / P |
+| S10 | altezze | **primo piano a circa 8,4 m; imposta delle arcate di sopra a 11,90 m (quota scritta, il punto più alto conosciuto); sommità del muro circa 18,5 m**; ambulacro esterno alto 7,72 m | h 19 m, cornici a 0,46 e 0,91 di h | quote | §19.1 (fig. 9), §17.1 | L / P |
+| S11 | sommità | **cornice con una fila fitta di antenne del velario, circa 2-3 m sopra**; **attico: le fonti divergono** (Bernard e Ciancio Rossetto 2014, testo nota 90 e figg. 7, 8, 12: nessun attico; Ciancio Rossetto 2015: «un piccolo attico»); **niente portico o galleria in cima** (rifiutato dal 2014) | nessuna antenna | DA DECIDERE (proposta: senza attico, come il 2014 nel testo e nei disegni; in scheda il «piccolo attico» del 2015) | §17.1, §17.3, §19.1 | L / F |
+| S12 | ingressi | **quattro ingressi monumentali al centro dei lati**: curva nord, corridoio largo 4,25 m con avancorpo di marmo lunense e colonne di portasanta; lati lunghi, tre navate fra grandi pilastri di travertino, larghi 13 m; lato sud, fornice di circa 4 m. I pilastri dell'ingresso ovest stanno sotto Sant'Agnese (−104,76; −69,58 è il contorno della chiesa di oggi), che cade circa 35 m a sud del centro nuovo | avancorpi dei lati lunghi a 26,5 m a sud del centro (`xm=-W/4`), ingresso sulla curva, nessuno a sud | DA DECIDERE (proposta: gli ingressi dei lati lunghi all'altezza dei resti sotto Sant'Agnese, come oggi a −W/4, e lo si dice; avancorpo nord di marmo con colonne scure; fornice sud) | §17.1, §19.1, §20.1 | L / S (posto) |
+| S13 | suolo attorno | **piazza lastricata a grandi lastre di travertino attorno a stadio e odeon**, fino a una strada basolata a sud (palazzo Massimo); tre gradini fra i pilastri della facciata; ambulacro esterno a lastre di travertino | — | piazza nuova in `PIAZZE` (o lastricato) | §19.1 (p. 140), §17.1 | L |
+| S14 | podio | alto 3,00 m; porte sulla pista solo tre | podio a 0,45 di h | quota | §19.1 | L |
+| S15 | quota | terreno vergine a 9,60 m sul mare; incendio pre-domizianeo a 10,30-10,60; la pista sopra | — | nulla (riprovare piani fermi) | §19.1 | L |
+| S16 | anni: 235 | in uso (restauro di Alessandro Severo verso il 228, «sarebbe stato») | `[86,'uso']` | nulla | §17.1 | L |
+| S17 | anni: IV-V secolo | visitato da Costanzo II nel 357; forse gare per tutto il IV secolo e l'inizio del V | `[450,'chiuso']` (scelta) | nulla | §17.1 | L / S |
+| S18 | anni: VI-VII secolo | sedici tombe nelle aule a pilastri: ambienti sotto la cavea in disuso; cavea spogliata «in epoca postantica» (anno non letto) | chiuso | DA DECIDERE (proposta: `spogliato` dal 600, S detto in scheda) | §17.1, §19.1 | L / S |
+| S19 | Sant'Agnese | oratorio nel monastero «Duo furna» **al più tardi sotto Gregorio II (715-731)** (Duchesne, che lo crede del VII secolo, «probablement»); dono di Leone III verso l'806-807; per Ciancio Rossetto attestato nella seconda metà dell'VIII (Einsiedeln), per Guidobaldi primo impianto VII-VIII; **nell'ingresso monumentale ovest**, tre navate fra due file di pilastri di travertino ad arcate | assente (riserva 553) | voce nuova IN FONDO a `M` dal 715 (proposta), forma schema | §16.4, §17.1, §20.1 | F / L / S (anno e forma) |
+| S20 | nell'852 | arena sempre libera («Campus Agonis»); involucro in piedi; frequentazione in calo dall'VIII secolo | chiuso | stato «spogliato» (S18) | §17.1 | L |
+
+### Odeon di Domiziano (`odeon`, riga 3247): tutto è ipotesi di Fellague e Gauthiez 2014
+| n | Dato | Per il modello | Modello oggi | Che cosa cambia | Fonte | Cert. |
+|---|---|---|---|---|---|---|
+| D1 | centro | **(−96,15; −52,34)**, piazza dei Massimi | (−95,3; −52,4) | 8,5 m a ovest | §11 (fig. 5 riportata a 0,4 m), §17.2 (Gauthiez: a sud-est di piazza della Posta Vecchia) | P |
+| D2 | verso | **cavea a ovest, aperta a est; scena sul diametro nord-sud lungo via della Posta Vecchia: ry = −PI/2** | cavea a sud (ry 0) | gira di 90° | §17.2 (p. 127, «cavea tournée vers l'Est» nel senso dell'apertura) | L (ipotesi degli autori) |
+| D3 | diametro | **100 m (r 5)**, forbice 100-111 m in scheda; la curva di palazzo Massimo sta 5-10 m fuori dalla facciata antica | 126 m (`r:6.3`) | −13 m di raggio | §15.2, §15.3, §17.2 (nota 72) | L |
+| D4 | distanza dallo stadio | col centro D1 e r 5 il muro esterno arriva a z −57,34: **circa 20 m** dalla facciata sud nuova dello stadio (z −59,37) | — | via fra i due (oggi via dei Canestrari) | conto | P |
+| D5 | scena | fondazioni: platea di calcestruzzo coi limiti diritti a nord e a est e muratura a risalti del 1936-37 (risalti di 6,60 x 2,70 m ogni circa 12 m sul lato est); porta centrale sull'asse di via di San Giuseppe Calasanzio; dietro, a est, uno spazio di 5,50 m (*postscaenium* o galleria); a est un lastricato di travertino con una canaletta di marmo | scena a nord | scena lunga quanto il diametro, verso est | §15.2, §15.3, §17.2 | L / P |
+| D6 | facciata, altezze, copertura | **nessuna proposta nelle fonti**; «pouvait difficilement être couvert»: scoperto | due ordini di arcate (schema) | nulla: schema dichiarato | §17.2 | — / L |
+| D7 | anni | in uso nel 357 (Ammiano); fine non detta | `[537,'abbandonato']` (scelta) | nulla | §8, §17.2 | L / S |
+
+### Contraddizioni sciolte (che cosa si è scartato e perché)
+1. Asse di Marcello: 36° (modello e §11, scelta di allora) e 18° (§15) → **19°** (§16.1, quattro letture e riporto a sei punti; l'utente 19°).
+2. Controllo «entro 1 m» sul tempio di Apollo (§16.1): a 19° fallisce di circa 4 m, e la §10 (Vitti, fig. 7) chiama il lato sud «retro»: **scartato come controllo**, tenuto come frase in scheda (M7).
+3. Scena di Marcello: corpo profondo 20 m e largo 0,91 del diametro (Fidenzoni, §15.3) → **parete rettilinea con portico dietro su platea di 14 m** (§16.1): Ciancio Rossetto scrive che Fidenzoni è condizionato dal disegno Uffizi 626, che è un edificio medievale.
+4. Raggio di Marcello 59-60 (cerchio forzato sull'arco di OpenStreetMap, contorno di un palazzo) → **65 m** (§15.1 b).
+5. Facciata dello stadio: «un attico sopra ciascun ordine» e «galleria in cima» (tesi, §11) → **niente galleria** (§17.3); attico divergente fra 2014 e 2015 (S11).
+6. Altezza dello stadio: 16-18 m (fig. 8, scala ricavata) contro 18,6 (fig. 9, scala da una quota scritta) → **18,5 m** (fig. 9).
+7. Arena: 224 x 55 (modello), 228-243 (§11), 230 x 50 (1942) → **228,10 x 52,90** (scelta dell'utente con tre appoggi).
+8. Asse dello stadio: 4-5° (piazza di oggi, §11) contro 2° (tav. 5 riportata, §20) → **2°**, DA DECIDERE se le vedute lo smentiscono (S2).
+9. Facciata sud dello stadio: z −59,5 (§11) e −59,37 (§20) → **−59,4**.
+10. Gradinate del lato sud: 21 m (Colini) contro nessuna (2014): **divergenza vera** (S6).
+11. Diametro dell'Odeon: 110,9 m (cerchio della fig. 5) → **100 m** (testo, nota 72: la fig. 5 disegna il tetto della forbice).
+12. Verso dell'Odeon: cavea a sud (modello) → **a ovest** (testo, p. 127).
+13. Diametro di Balbo: 95 (Platner, modello), 90 (Gatti, testo), 83 (fig. 10), 80-81 (fig. 8) → **82,2 alle testate (scritto) e 90 con la facciata ipotetica**: le misure delle figure sono il cerchio delle testate.
+14. Esedra della Crypta: 11,95 / 7,35 (fig. 36, cifre scritte), 11 / 8 (fig. 34, a occhio), 12,9 / 7 (Manacorda, a occhio) → **le cifre scritte**.
+15. Crypta nord-sud: 96 (fig. 10, ingombro a occhio), 90 (testo), 92,5 (Manacorda, barra) → **92,5 fra le facce interne**.
+16. Crypta est-ovest: 84 (modello) → **65** (fig. 34).
+17. Portici della Crypta: 12 (pianta marmorea), 12,5 / 13 / 11,7 (Gatti), 12,4 / 12,4 / 13 (Manacorda) → **Manacorda** (barra misurata, scarto 1 m).
+18. Facciata di Pompeo: tre ordini e attico (Monterroso, Burge), tre registri (Gismondi), due livelli (Madeleine): **divergenza vera** (P2).
+19. Circo Flaminio: «piazza davanti ad Apollo e Bellona» (modello, riserva 641) → **piazza a sud-ovest della fronte dei portici, verso il fiume** (§15.2, §18; Gatti 1973).
+20. Fronte del portico d'Ottavia: colonnato aperto (pianta marmorea, fase augustea, e modello) → **muro col propileo** (fase severiana, §18).
+21. Fontana del Moro: (−101,52; −64,35) della consegna di allora → **(−100,71; −62,33)** (OpenStreetMap, §20).
+22. Pista dello stadio 192 m contro arena 228,10: non è una contraddizione (la pista è il tracciato di gara, l'arena lo spazio fra i podi): vale 228,10 per il disegno.
+
+### NON costruire senza altra fonte
+- Il **monoptero** davanti al tempio di Apollo: già smantellato quando si posò il lastricato tardoantico (Vitti); data di costruzione ignota: assente in tutti gli anni.
+- La **fondazione a plinti** davanti ad Apollo: alzato ignoto.
+- L'**edificio medievale** sul posto della scena di Marcello: data e forma non lette (solo una frase in scheda).
+- Il **tempio di Venere Vincitrice** di Pompeo e la struttura sporgente: due restituzioni opposte (riserva 633); l'abside viene da Baltard, che non la vide. Non toccare.
+- La **cavea di Balbo chiusa in un rettangolo** (Gatti, C) e il **limite cavea-scena sui due archi di via Caetani** (C).
+- L'**edificio a tre absidi** presso via Caetani (fig. 45): non spiegato.
+- Il **capo curvo** del circo Flaminio verso Monte dei Cenci, il capo ovest, gradinate, spina, carceres; l'arco di Germanico (frammento 31u non letto).
+- Le **misure del portico di Filippo** (non nelle schede): senza di esse, non costruirlo (DA DECIDERE nella consegna).
+- Dello stadio: **galleria o portico in cima**, **terzo ordine** (plastico di Bigot, rifiutato), porte del podio oltre le tre, la **loggia imperiale** («sembrerebbe»), le statue nelle arcate di sopra (aurei: L, ma nessuna misura; facoltative e solo se non pesano).
+- Dell'Odeon: **facciata, ordini, altezza** (nessuna proposta: solo schema dichiarato); **San Pantaleo** sull'asse (ipotesi di Gauthiez, chiesa documentata più tardi).
+- **Interni** di tutti (ambulacri, aule a pilastri, scale, cunei di Balbo, stucco): versione 1.2.
+
 
 
