@@ -1026,3 +1026,120 @@ Subagente di sola lettura, 9 dicembre dalle 15:23. Immagini in `src/prove/foto-u
 - Nerone: lunghezza delle sezioni di Palladio 165 m contro 190 m (Platner, Lanciani).
 - Diocleziano: altezza della sala 28 m (guida), 29 m (Perucchio, Wikipedia), 29-31 m alla volta e 32-34 al tetto (Paulin misurato).
 - Buchi: la cifra lunga della tav. XI di Palladio (non leggibile); la legenda e la scala di Paulin 70-01; il riporto della fig. 41 di Cozza.
+
+## Gli archi delle terme di Costantino sulla pianta (9 dicembre 2026)
+
+(Subagente di sola ricerca, dalle 15:42, orologio della macchina. Calcoli in `src/prove/ricterme-w/z-arch/` (`z-punto.mjs`, `z-taratura.mjs`, `z-pianta.mjs`, `z-vprimo.mjs`, note in `z-note.md`). Striscia guardata nel pannello del browser (Heidelberg, `bcom1895/0091/image`), nessuno scarico. Sigle: F visto, P misurato, C congettura di Lanciani, S supposizione nostra.)
+
+### 1. Il punto di vista
+
+**Capisaldi** (coordinate di scena, unità di 10 m; tutti dai file di OpenStreetMap già nel progetto, `src/roma/grezzi/osm-monumenti.json` e `osm-foro.json`, salvo dove detto). La domanda nuova a Overpass (una sola) ha avuto «502, server at capacity» e non è stata ripetuta: i file locali bastavano.
+
+| Caposaldo | Dove | Scena |
+|---|---|---|
+| colonna Traiana | OSM relazione 3376015 | (-8,51; -36,77) |
+| San Silvestro al Quirinale | OSM way 204998147 | (10,31; -53,20) |
+| torre dei Colonna alle Tre Cannelle | **non nei file locali** (non usata: due punti bastano a fare la retta) | — |
+| Castel Sant'Angelo (mausoleo di Adriano) | OSM relazione 2720817 | (-156,97; -117,14) |
+| Sant'Agostino | OSM way 798082894 | (-91,40; -95,17) |
+| tempio di Adriano (piazza di Pietra) | modello, `tempioadriano` | (-48,7; -80,9) |
+
+**Punto di vista V = (16,87; -58,93)** (P). Il tempio di Adriano cade a 0,4 m dalla retta Castel Sant'Angelo - Sant'Agostino: il traguardo (b) di Lanciani è esatto. Le tre combinazioni del traguardo (b) danno V entro 1 m. Le due rette si tagliano a 60° (azimut 48,9° e 108,5°): un incrocio ben condizionato. L'incertezza vera è quella dei centri presi (le chiese sono poligoni, il centro di San Silvestro può spostare la retta (a) di qualche metro): circa ± 5-10 m.
+
+**Rispetto alle terme.**
+- **Modello** (`termecostantino`: centro (21,5; -65,9), ry -0,2, piano di 96 x 115 m): V cade **fuori, 20 m a sud del lato sud del piano**, all'interno della sua larghezza (in coordinate dell'edificio: x -3,15, z +7,75 contro mezze misure 4,81 e 5,76), cioè sotto l'angolo sud-ovest, spostato verso il centro.
+- **Lanciani, FUR tav. 16** (riporto della sezione 7, x 12,1 … 23,7; z -69,5 … -56,6): V cade **dentro il corpo, 23 m dal capo sud e 10 m a ovest dell'asse**, a **10 m dal tondo che la tav. 16 taglia al suo bordo in basso** (centro (17,84; -58,99), il tondo che sulla tav. 22 si chiude nella rotonda con absidi a (18,3; -58,1)). Quel tondo corrisponde alla **rotonda B** di Palladio (66 piedi, tav. XIV, la sala tonda all'estremo sud, con C fra essa e il corpo). Lo scarto (10 m) sta dentro l'incertezza del riporto di Lanciani (12-15 m). **Dunque il disegnatore sedeva sulla rotonda sud (B di Palladio, il caldarium del modello) o sul suo ciglio** (P per la posizione, S per «sopra la rotonda»). Lanciani dice «l'angolo» delle terme dove i Rospigliosi fecero nel 1711 l'ala delle scuderie: dove fosse quell'ala non è stato cercato; il punto calcolato è all'estremo sud, non a un angolo del rettangolo.
+- Il centro del caldarium del modello, (20,6; -61,6) (sezione 7), sta a 44 m da V.
+
+### 2. La taratura della striscia
+
+Il visore di Heidelberg è OpenLayers; la vista è stata impostata a mano (centro e risoluzione) e le posizioni lette in **punti dell'immagine (lunga 18 587 punti, col piede di Heidelberg sotto)**; frazione = x / 18 587. Ogni posizione letta due volte in viste diverse dove possibile (NORD: 15 001 e 14 998; «Tutti Roma»: 9819 e 9767; Castel Sant'Angelo: didascalia di Lanciani a 11 296 e scritta a mano del disegnatore «castel sant angelo» sopra la mole a 11 280). Errore di lettura ± 30-50 punti (± 0,002-0,003).
+
+| Voce | x | frazione | Rilevamento vero da V |
+|---|---|---|---|
+| cornice sinistra | 112 | 0,006 | — |
+| scritta EST | 613 | 0,033 | (90) |
+| scritta SVD | 6513 | 0,350 | (180) |
+| torre delle Milizie (didascalia; la torre sopra a circa 7020) | 6979 | 0,375 | 194,6° (212 m) |
+| colonna Traiana / torre de' Colonnesi / S. Silvestro (traguardo a) | 8259 | 0,444 | 228,9° |
+| S. Pietro in Montorio | 8515 | 0,458 | 239,4° |
+| «Tutti Roma», titolo a mano | 9767-9819 | 0,53 | — |
+| scritta OVEST | 10 224 | 0,550 | (270) |
+| Pantheon (cupola proprio sopra la didascalia) | 10 277 | 0,553 | 276,0° |
+| Castel Sant'Angelo / S. Agostino / tempio di Nettuno (traguardo b) | 11 296 | 0,608 | 288,5° |
+| colonna di Marco Aurelio | 12 078 | 0,650 | 299,1° |
+| Santa Maria del Popolo | 13 264 | 0,714 | 329,5° |
+| Trinità dei Monti | 13 687 | 0,736 | 342,3° |
+| scritta NORD | 15 000 | 0,807 | (360) |
+
+**Legge.** Retta sugli otto capisaldi lontani: **rilevamento = 57,8° + 0,02058 · x** (3,8° per ogni 0,01 della lunghezza); **scarti fino a ± 7°** (Pantheon +6,7, Montorio +6,3, Milizie -6,8, M. Aurelio -7,3). La striscia non è lineare (P). Per i tratti si usa l'interpolazione a pezzi fra i capisaldi vicini (`z-pianta.mjs`); con essa la scritta OVEST cade a 275° (5° dal vero) e la SVD a circa 182° (2°): le scritte del disegnatore tornano entro 5° (P). Fra i traguardi (a) e (b), 59,6° stanno in 3037 punti (0,0196°/punto); fra (b) e Santa Maria del Popolo 41° in 1968 punti (0,0208°/punto); fra Popolo e Trinità 0,0303°/punto.
+
+**Il primo piano non segue la taratura dei lontani.** Due capisaldi vicini danno uno scarto sistematico:
+- il muro altissimo del «tempio del Sole» (sopra la didascalia, x 11 729) cade a circa 294° sulla striscia; il tempio di Lanciani (tav. 16) sta da V a 302,6° (capo ovest del recinto), 307,2° (cella) e 319,4° (fronte est), a 135-193 m: **8-25° in meno**;
+- il campanile di San Salvatore (x 12 768) cade a circa 317°; lo spigolo nord-ovest delle terme, dove Lanciani (p. 103) lo pianta, sta da V a 330-335° (98-117 m): **13-18° in meno**.
+Un punto che spiegasse i due vicini (W = (15,45; -63,75), 50 m a nord di V) rompe però il traguardo (a) di 7°: non lo si adotta. Più probabile che il disegnatore, a mano libera, abbia stretto il primo piano, o che i due capisaldi vicini (tutti e due solo dalle parole o dalla pianta di Lanciani) siano meno sicuri di quanto paia. **Per il primo piano dunque l'incertezza è ± 15°**, non ± 7° (P).
+
+### 3. Rilevamenti di ciò che si vede (da V)
+
+| Che cosa | x sulla striscia | frazione | Rilevamento (a pezzi) | Se si corregge lo scarto del primo piano (+13-16°) | Certezza |
+|---|---|---|---|---|---|
+| edificio rotondo col tetto conico (primissimo piano) | 11 168 - 11 856, apice 11 507 | 0,601-0,638 | 287-296°, centro 291° | 300-312° | F, P |
+| muro altissimo «tempio del Sole» | 11 729 | 0,631 | 294° | — | F, P |
+| torre quadrata alta | 12 578 | 0,677 | 312° | 325-328° | F, P |
+| campanile di San Salvatore de' Cornelii | 12 768 | 0,687 | 317° | (330-335 per Lanciani) | F, P, C |
+| **tre grandi archi** (dal pilastro accanto al campanile alla fine dell'ultimo) | 12 780 - 13 400 | 0,688-0,721 | **317-334°** | **330-350°** | F, P |
+| torre merlata (sopra la didascalia «Palazzo del card. di Vercelli») | 14 856 | 0,799 | circa 358-18° (oltre l'ultimo caposaldo: estrapolato) | — | F, P debole |
+
+**Visto da vicino (F):** gli archi stanno subito a destra del campanile; dal pilastro col campanile partono un arco più piccolo e scuro, poi un grande arco con l'intradosso visto di scorcio (si legge lo spessore del muro), un pilastro largo con una finestrella quadrata, un secondo grande arco, un terzo; il muro finisce in una cresta rotta poco sopra le chiavi degli archi, con piante; nessuna volta li copre; davanti, in basso a sinistra, una volta mezza interrata; dietro, case coi tetti a coppi. L'edificio rotondo ha un tetto conico basso di coppi a spicchi, con un orlo a graticcio sotto la gronda; sotto e a sinistra corpi a volta mezzo interrati con aperture ad arco; sopra di esso, sul poggio, il muro altissimo con due figure in piedi ai suoi piedi e una figura sdraiata sul pendio.
+
+### 4. Che cosa sono, sulla pianta
+
+Le piante: Lanciani tav. 16 riportata (sezione 7, `src/prove/da-scratchpad/ricterme/img/c16a.jpg` e `g16f.png`, GUARDATE oggi) e Palladio in Bertotti Scamozzi, tav. XIV (fogli 91 e 92, GUARDATI oggi; la pianta è girata di 90°: la piazza ellittica H, chiusa dal giro di pilastri, sta a nord; la rotonda B a sud; il «teatro» A staccato oltre B). Rilevamenti da V delle parti della tav. 16 (`z-pianta.mjs`; similitudine sui tre punti della sezione 7, resti 3,5-10 m):
+
+| Parte (Lanciani tav. 16) | Scena | Da V | Distanza | In Palladio (corrispondenza nostra, S) |
+|---|---|---|---|---|
+| tondo tagliato dal bordo (la rotonda sud) | (17,84; -58,99) | — | 10 m | B, «Rotonda ampia» |
+| sala tonda centrale con nicchie | (17,89; -61,21) | 24° | 25 m | C, «Apoditerio» |
+| rotonda ovest con la vasca azzurra | (12,13; -61,67) | 300° | 55 m | una delle E tonde agli angoli (41 piedi) |
+| lato ovest del corpo all'altezza di quella rotonda | (11,11; -61,69) | 296° | 64 m | — |
+| sala ovest fra la rotonda e la fila nord | (12,68; -63,82) | 319° | 64 m | E (crociera, 37) o F (35) del lato ovest, o L |
+| fila di sale nord, capo ovest | (12,17; -66,05) | 327° | 85 m | Q, O, N della metà ovest |
+| fila di sale nord, mezzo della metà ovest | (14,39; -66,00) | 341° | 75 m | idem |
+| angolo nord-ovest del corpo | (11,98; -67,44) | 330° | 98 m | blocco K-D ovest |
+| capo ovest della linea curva | (11,92; -69,52) | 335° | 117 m | capo della piazza H |
+| vertice della linea curva | (17,91; -74,93) | 4° | 160 m | piazza H, asse |
+| rotonda est con la vasca | (23,32; -62,20) | 63° | 72 m | E dell'altro lato |
+
+**Gli archi.** Nel settore 317-334° (o 330-350° col primo piano corretto), da 60 a 120 m, la pianta ha **il quarto nord-ovest del corpo: le sale del lato ovest a nord della rotonda ovest e la metà ovest della fila di sale lungo il lato nord, fino all'angolo nord-ovest** (P per il settore). Che stiano lì lo dicono tre cose indipendenti: il rilevamento; l'ordine sulla striscia (gli archi sono subito oltre il campanile, che Lanciani pianta sullo spigolo nord-ovest, C); e Lanciani, p. 103, che mette i «voltoni» proprio lì, fra le case e gli orti presso San Salvatore (C). **Che sala siano, non è identificato.** Due candidati (S, nessuno provato):
+- le sale a crociera del lato ovest (Palladio E 37 e F 35, alte 17 m nella sezione a della tav. XV, sezione 12.8.3), di cui resterebbero i muri d'ambito con i grandi archi di passaggio;
+- il blocco K-D all'angolo nord-ovest, che Palladio disegna con **tre aperture fra pilastri** sul lato verso l'asse (foglio 91). Tre aperture tornano col disegno, ma Palladio non dà l'altezza di K, e le aperture di K guardano verso l'asse: da V si vedrebbero di scorcio, come nel disegno. È una corrispondenza di numero, non di misura.
+Contro: la pianta di Lanciani è disegnata sopra il palazzo Rospigliosi e i resti degli scavi; quella di Palladio è una ricostruzione simmetrica (sezione E8: «la scala … rare volte corrisponde»); la striscia è a mano libera. **Nessuno dei due candidati regge da solo.**
+
+**L'edificio rotondo col tetto conico.** **Non è la rotonda sud (il caldarium, B di Palladio)**: quella sta sotto il punto di vista, a 10 m, e non può comparire a 291°, davanti al disegnatore verso ovest (P). Per direzione il candidato più vicino è **la rotonda ovest con la vasca della tav. 16 (una delle sale tonde E di Palladio, 41 piedi, circa 14,6 m)**, a 300° e 55 m: 9° dal centro misurato, meno se si corregge il primo piano (S). Il tetto conico di coppi è una copertura che la striscia non data: può essere un tetto nuovo su un vano antico (il modo dei «case et granari» di Du Pérac) o una costruzione nuova (S). Contro: a 55 m una sala di 14,6 m coprirebbe circa 15° di striscia; il disegno la stende su 9° (ma il primo piano è stretto, vedi sopra); e nessuna fonte letta nomina una rotonda coperta fra le rovine. **Resta non identificato con certezza.**
+
+**Torre quadrata e torre merlata.** La torre quadrata alta accanto al campanile (312°, corretta 325-328°) sta presso lo spigolo nord-ovest: è con buona probabilità la torre del «palazzo fortificato con torre merlata» che Lanciani (p. 103) mette dentro l'area delle terme, oltre il campanile verso la Consulta (C, P debole). La torre merlata sopra la didascalia di Lanciani «Palazzo del card. di Vercelli» (circa 0-18°, verso il fronte nord e la Consulta) è nella direzione del giardino del cardinale di Vercelli che Lanciani (tav. 16) scrive sopra la fila nord (C). Tutte e due sono del Medioevo o del Cinquecento: **non vanno nell'852**.
+
+**Du Pérac, tav. 32 (`perac33.jpg`, RIGUARDATA oggi).** Veduta dal lato che guarda a libeccio (sud-ovest), dunque verso nord-est: a sinistra della figura c'è il lato nord-ovest delle rovine, a destra il sud-est. A sinistra un corpo a muri dritti con **due grandi arcate e una terza minore**, finestre e porte, coperto da un **tetto a padiglione di coppi** (un tetto nuovo: Du Pérac lo disegna già lui); al centro il grande vano curvo alto (17-20 m), con due ordini di buche e un finestrone; a destra sale con volte a botte sfondate e un corpo con arcate. Il corpo di sinistra sta nello stesso quarto nord-ovest dove cadono gli archi di Wyngaerde: **compatibile**, ma non è dimostrato che sia lo stesso muro (i punti di vista sono diversi; nel 1560 gli archi sono senza tetto, nel 1575 il corpo ha un tetto) (S). Il grande vano curvo al centro di Du Pérac, se è la rotonda B, sarebbe la rovina su cui sedeva Wyngaerde (S).
+
+### 5. Per chi costruisce (`termecostantino`, nell'852)
+
+Regola dell'utente: ciò che era in piedi nel 1560 sta in piedi almeno così nell'852. Il modello oggi mette le terme 35-40 m troppo a est e il capo sud 30 m troppo a nord (sezione 7); le parti qui sotto vanno poste sulla pianta di Lanciani, non sul piano del modello.
+
+| Parte | Dove (scena, dalla tav. 16) | Nell'852 | Altezza | Fonte | Certezza |
+|---|---|---|---|---|---|
+| rotonda sud (B), su cui sedeva il disegnatore | centro circa (17,8-18,3; -58,1 … -59,0) | in piedi come rudere alto e praticabile in cima | non data dalla striscia; Palladio: 29-30 m alla cima della cupola (ricostruzione); Du Pérac: vano curvo alto 17-20 m nel 1575; **senza cupola** | Lanciani p. 88 (figura seduta), P (punto), 12.8.3 | P, C; altezza S |
+| muri del quarto nord-ovest con **tre grandi archi in fila**, spezzati poco sopra le chiavi, senza volte | fra (12,7; -63,8) e l'angolo (12,0; -67,4), forse fino alla fila nord a x 12-15 | in piedi fino a poco sopra l'imposta degli archi, **senza volte** | la striscia non dà metri; se sono sale laterali di Palladio, 17 m d'imposta-colmo (sezione a, tav. XV) come tetto massimo; Du Pérac: corpi laterali 9-14 m | F (striscia), P (settore), S (quale sala) | F, P, S |
+| massa di rovine fra il punto di vista e gli archi (superfici spezzate a più livelli) | il corpo fra z -59 e -66 | rovina alta, cigli rotti, piante | — | F (striscia 0,47-0,62, guardata il 9 dicembre mattina) | F |
+| rotonda ovest (vasca) | (12,1; -61,7) | probabilmente in piedi (se è l'edificio rotondo della striscia) **senza il tetto conico** | non data | S | S |
+| lato est, fronte nord, piazza curva, rotonda est | — | **non documentati dalla striscia** (fuori dal settore visto o non riconosciuti); restano le altezze della sezione 12.8.3 | — | — | — |
+| campanile, torre quadrata, palazzo con torre merlata, case e orti fra i voltoni, tetti conici e a padiglione | — | **no** (dopo l'852 o senza data) | — | Lanciani pp. 101-104 | L |
+
+### 6. Buchi
+
+- La torre dei Colonna alle Tre Cannelle non è nei file locali; il traguardo (a) è fatto con due soli punti (colonna Traiana, San Silvestro). Overpass non ha risposto (una domanda, 502).
+- L'ala delle scuderie Rospigliosi del 1711 non è stata cercata: il «angolo» di Lanciani non è verificato contro il punto calcolato (che sta all'estremo sud, presso la rotonda B).
+- Scarto sistematico del primo piano (8-25°) non spiegato; i due capisaldi vicini vengono solo da Lanciani (parola e pianta).
+- La striscia oltre la Trinità dei Monti (x > 13 687) è senza capisaldi lontani misurati: la torre merlata è estrapolata. EST (613) non tarata (fuori dai capisaldi).
+- La scritta a mano del disegnatore sopra una chiesa a x circa 10 950 (forse «giesia del papa», cioè San Pietro: da V a 279,9°, la striscia dà circa 284°) è letta in modo incerto e non usata nella taratura.
+- Quale sala portasse i tre archi: non identificata (due candidati S). La rotonda col tetto conico: non identificata con certezza.
+- Né la striscia né Du Pérac danno altezze in metri; quelle in tabella vengono da Palladio (ricostruzione) e da Du Pérac (stima a occhio, sezione 12.8.3).
