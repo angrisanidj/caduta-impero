@@ -380,26 +380,30 @@ function teatroVero(B,o){
   if(o.aule) [-1,1].forEach(function(s){ var al=o.aule, xa=s*(Ls/2+al[0]/2);                                                              // le aule absidate ai capi della scena
     B.scatola(al[0],Sh*.75,al[1],xa,0,zf-al[1]/2,col).falde(al[1],.3,al[0]+.1,xa,Sh*.75,zf-al[1]/2,P.coppi,PI/2,col).cilindro(al[0]*.36,Sh*.6,xa,0,zf-al[1],col,null,10); });
 }
-/* L'anfiteatro Castrense (voci castrense e castrensemura): tutto di mattoni, tre piani; murato: resta la metà sud (+z), con gli archi tamponati */
+/* L'anfiteatro Castrense (voci castrense e castrensemura): tutto di mattoni, tre piani. 9 dicembre 2026 (Sessorio, punto 1; fascicolo src/testi/dossier/sessorio.md, T0 e
+   tabella unica): centro e asse dall'arco di mura che su OpenStreetMap ricalca la facciata sud (via 998191565, rilevamenti 110-248 gradi dal centro) e da tre piante; l'asse lungo
+   va a 13 gradi dal nord (CAS.ry: la x locale guarda a nord-nord-est), l'arena è di circa 51 x 45 m. Dopo il 271 l'anello resta intero (decisione 2 della sessione principale):
+   la metà sud, sull'arco delle mura, fa da bastione con le arcate tamponate; la metà nord, dentro le mura, resta con le arcate aperte */
+var CAS={x:247.15, z:52.90, ry:1.344};      // centro e rotazione (90 - 13 gradi): con questi i vertici 86-90 delle mura del modello stanno sull'anello entro 1,5 m (prima 4,7-11,3 m dentro)
 function castrense(B,murato){
-  var n=40, MT=P.mattone, TAMP=RM.col(0x9c7f66), k, f;
-  function ell(s,q){ return RM.ellisse(2.4+(4.43-2.4)*s,1.9+(3.9-1.9)*s,q||n); }
-  function parte(l){ return murato?l.slice(0,n/2+1):l.concat([l[0]]); }                                                                  // dopo il 271 la metà sud, da est a ovest
-  var e=parte(RM.ellisse(4.43,3.9,n)), w=parte(RM.ellisse(3.9,3.37,n)), m=e.length-1, PIA=[[0,.8,.6],[.8,1.5,.5]];
-  for(k=0;k<m;k++) PIA.forEach(function(q,l){ campata(B,e[k],e[k+1],q[0],q[1],.3,q[2],.2,MT);
+  var n=40, MT=P.mattone, TAMP=RM.col(0x9c7f66), k, f, cR=Math.cos(CAS.ry), sR=Math.sin(CAS.ry);
+  function anello(rx,rz){ return RM.ellisse(rx,rz,n,PI/n,PI/n+2*PI); }                                                                 // n+1 punti, chiuso; un'arcata a cavallo dell'asse lungo a +x: la porta nord («ingresso nord sull'asse maggiore», FOLD&R 125)
+  function ell(s){ return anello(2.55+(4.43-2.55)*s,2.25+(3.9-2.25)*s); }
+  function bastione(p,q){ var mx=(p[0]+q[0])/2, mz=(p[1]+q[1])/2, b=(Math.atan2(mx*cR+mz*sR,mx*sR-mz*cR)*180/PI+360)%360; return b>110&&b<248; }      // l'arcata sta sull'arco delle mura (rilevamento dal centro, in gradi dal nord)
+  var e=anello(4.43,3.9), w=anello(3.9,3.37), PIA=[[0,.8,.6],[.8,1.5,.5]];
+  for(k=0;k<n;k++) PIA.forEach(function(q,l){ campata(B,e[k],e[k+1],q[0],q[1],.3,q[2],.2,MT);
     var a=[e[k][0]*.985,e[k][1]*.985], b=[e[k+1][0]*.985,e[k+1][1]*.985];
-    if(murato) B.quad([a[0],q[0],a[1]],[b[0],q[0],b[1]],[b[0],q[1]-.02,b[1]],[a[0],q[1]-.02,a[1]],TAMP);                                    // gli archi tamponati
+    if(murato&&bastione(e[k],e[k+1])) B.quad([a[0],q[0],a[1]],[b[0],q[0],b[1]],[b[0],q[1]-.02,b[1]],[a[0],q[1]-.02,a[1]],TAMP);           // gli archi tamponati della metà sud
     else if(l===1) B.quad([a[0],q[0],a[1]],[b[0],q[0],b[1]],[b[0],q[0]+.12,b[1]],[a[0],q[0]+.12,a[1]],MT); });                            // i parapetti del secondo piano
-  [.8,1.5,2.05].forEach(function(y){ var c=parte(RM.ellisse(4.48,3.95,n)); B.striscia(c,y-.05,c,y,MT,false).striscia(e,y-.05,c,y-.05,MT,false); });      // le cornici
+  [.8,1.5,2.05].forEach(function(y){ var c=anello(4.48,3.95); B.striscia(c,y-.05,c,y,MT,false).striscia(e,y-.05,c,y-.05,MT,false); });      // le cornici
   B.striscia(e,1.5,e,2.05,MT,false).fornici(e,1.62,.22,.3,2,false).striscia(e,2.05,w,2.05,MT,false);                                      // l'attico con le finestre
-  e.forEach(function(p){ var ang=Math.atan2(p[0],p[1]);                                                                                    // semicolonne e lesene, di mattoni
+  e.slice(0,n).forEach(function(p){ var ang=Math.atan2(p[0],p[1]);                                                                         // semicolonne e lesene, di mattoni
     PIA.forEach(function(q){ var hh=q[1]-q[0]-.06; B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.04,.045,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),MT); }); });
     B.scatola(.07,.5,.04,p[0]*1.006,1.52,p[1]*1.006,MT,ang); });
   B.striscia(w,0,w,2.05,MT,false); [.8,1.5].forEach(function(y){ B.striscia(e,y,w,y,MT,false); });                                         // l'ambulacro
-  for(f=0;f<7;f++){ var s0=.74-f*.105, s1=s0-.105; B.striscia(parte(ell(s0)),1.9-f*.23,parte(ell(s0)),1.67-f*.23,P.tufo,false).striscia(parte(ell(s0)),1.67-f*.23,parte(ell(s1)),1.67-f*.23,P.tufo,false); }      // la cavea
-  var ar=parte(RM.ellisse(2.4,1.9,n)); B.striscia(ar,0,ar,.3,MT,false);                                                                    // il muro dell'arena
-  if(!murato) B.striscia(ar,.165,ar.map(function(){ return [0,0]; }),.165,P.arena,false);      // 5 dicembre 2026 (giro B): la sabbia della pista (P.arena, come nel Circo e nel Ludus Magnus: con P.sabbia lo shader la disegnava a lastre), 45 cm più alta: nella metà est il suolo usciva fino a 3 cm sopra (un piano fermo lì sospendeva il bastione murato dopo il 271)
-  else [-1,1].forEach(function(s){ B.quad([s*2.4,0,0],[s*4.43,0,0],[s*4.43,2.05,0],[s*2.4,.3,0],MT).quad([s*2.4,.3,0],[s*4.43,2.05,0],[s*4.43,0,0],[s*2.4,0,0],MT); });      // le testate del taglio
+  for(f=0;f<7;f++){ var s0=.74-f*.105, s1=s0-.105; B.striscia(ell(s0),1.9-f*.23,ell(s0),1.67-f*.23,P.tufo,false).striscia(ell(s0),1.67-f*.23,ell(s1),1.67-f*.23,P.tufo,false); }      // la cavea
+  var ar=anello(2.55,2.25); B.striscia(ar,0,ar,.3,MT,false);                                                                               // il muro dell'arena: circa 51 x 45 m (Colini 1955, tabella unica)
+  if(!murato) B.striscia(ar,.19,ar.map(function(){ return [0,0]; }),.19,P.arena,false);      // 9 dicembre 2026 (Sessorio, punto 1): da .165 a .19: con l'arena più grande e girata il suolo usciva fino a 16 cm nel quarto nord-est      // 5 dicembre 2026 (giro B): la sabbia della pista (P.arena, come nel Circo e nel Ludus Magnus: con P.sabbia lo shader la disegnava a lastre), 45 cm più alta: nella metà est il suolo usciva fino a 3 cm sopra (un piano fermo lì sospendeva il bastione murato dopo il 271)
 }
 /* Il circo Variano (6 dicembre 2026, giro B bis; fonti in coda a src/testi/topografia-fonti.md, «Giro B bis: il Sessorio e il circo Variano»). Il pannello della Soprintendenza
    sul posto (fotografato su Wikimedia Commons, «Esquilino - mura aureliane verso v le Castrense - Circo Variano dida P1010963.JPG», Lalupa, CC BY-SA 3.0): «un enorme ippodromo
@@ -4444,18 +4448,19 @@ var M=[
     B.cilindro(R+.03,.09,0,2.42,0,MT,R-.03,10).cilindro(R-.07,.08,0,2.51,0,MT,R-.11,20);              // i due anelli a gradini
     B.cupola(R-.1,0,2.59,0,MT,.62);                                                                    // la cupola: in cima a 32 m
  }},
- /* Sessoriano. Anfiteatro Castrense: ellisse di 88,5 x 78 m (Platner e Ashby, Amphitheatrum Castrense), murato nella cinta Aureliana; centro da OpenStreetMap (nodo 1791417716), asse lungo
-    est-ovest come il tratto di mura che lo chiude a sud; altezza e arena indicative. Circo Variano: i carceres stanno dentro le mura (OpenStreetMap, way 261041472, che dà l'orientamento) e la pista
+ /* Sessoriano. Anfiteatro Castrense: ellisse di 88,5 x 78 m (Platner e Ashby, Amphitheatrum Castrense), murato nella cinta Aureliana; centro e asse: dal 9 dicembre 2026 quelli di CAS
+    (castrense(), sopra), non più il nodo OpenStreetMap 1791417716 con l'asse est-ovest; altezza indicativa. Circo Variano: i carceres stanno dentro le mura (OpenStreetMap, way 261041472, che dà l'orientamento) e la pista
     corre verso nord-nord-est fuori dalla cinta, che la taglia; lunghezza (circa 565 m) a memoria, larghezza dai carceres (91 m), indicativa. L'obelisco di Antinoo vi fu portato da Elagabalo
     (it.wikipedia «Obelisco del Pincio») e fu ritrovato in tre pezzi fuori porta Maggiore: il posto a metà della spina è un'ipotesi. Alto 9,24 m. */
  /* Anfiteatro Castrense, rifatto il 27 novembre 2026 e diviso in due voci, prima e dopo le mura (prima stava nel gruppo sessoriano, sempre intero). Platner e Ashby,
     Amphitheatrum Castrense: assi di 88,5 e 78 m, «constructed entirely of brick and brick-faced concrete»; fuori «three stories of open arcades, adorned with pilasters and
     Corinthian capitals»; it.wikipedia («Anfiteatro castrense»): al primo piano arcate fra semicolonne, al secondo arcate chiuse da bassi parapetti fra lesene, il terzo un attico
     con finestre. Con le mura di Aureliano il muro si attacca a metà dei lati est e ovest: la metà esterna diventa un bastione, «the open arcades of the exterior were walled up»,
-    e «the inner half was evidently pulled down». Qui le mura del modello (da OpenStreetMap) girano attorno al lato sud: il bastione è la metà sud. I disegni del Cinquecento
+    e «the inner half was evidently pulled down». Qui le mura del modello (da OpenStreetMap) girano attorno al lato sud: il bastione è la metà sud. Dal 9 dicembre 2026 la metà
+    nord resta in piedi (decisione 2 della sessione principale: due testi letti la danno in uso nel IV-VI secolo; fascicolo del Sessorio). I disegni del Cinquecento
     mostrano ancora i tre piani. Schema: altezze dei piani, numero delle arcate, gradinate. L'abbassamento del terreno attorno non è disegnato. */
- {id:'castrense', nome:'Anfiteatro Castrense', x:246.79,z:53.9, ry:0, fa:function(B){ luogo(B,246.79,53.9,246.79,53.9,0,3,function(B){ castrense(B,false); }); }},
- {id:'castrensemura', nome:'Anfiteatro Castrense', x:246.79,z:53.9, ry:0, note:{chiuso:'murato nelle mura, come bastione'}, fa:function(B){ luogo(B,246.79,53.9,246.79,53.9,0,3,function(B){ castrense(B,true); }); }},
+ {id:'castrense', nome:'Anfiteatro Castrense', x:CAS.x,z:CAS.z, ry:CAS.ry, fa:function(B){ luogo(B,CAS.x,CAS.z,CAS.x,CAS.z,0,3,function(B){ castrense(B,false); }); }},      // 9 dicembre 2026 (Sessorio, punto 1): centro da (246,79; 53,9), il nodo di OpenStreetMap, a CAS; asse da est-ovest a 13 gradi dal nord
+ {id:'castrensemura', nome:'Anfiteatro Castrense', x:CAS.x,z:CAS.z, ry:CAS.ry, note:{chiuso:'metà sud murata nelle mura, come bastione'}, fa:function(B){ luogo(B,CAS.x,CAS.z,CAS.x,CAS.z,0,3,function(B){ castrense(B,true); }); }},
  /* Sessoriano: resta il circo Variano (l'anfiteatro ha le sue due voci qui sopra) */
  {id:'sessoriano', nome:'Circo Variano', ex:VARIANO.x, ez:VARIANO.z, x:246.79,z:53.9, ry:0, zone:[[0,0,4.8]].concat([-24,-16,-8,0,8,16,24].map(function(t){ return [VARIANO0.x-246.79+Math.cos(VARIANO0.ry)*t, VARIANO0.z-53.9-Math.sin(VARIANO0.ry)*t, 6.2]; })), fa:function(B){
     var X=246.79, Z=53.9;      // 6 dicembre 2026 (giro B bis): il circo intero fino al 271 (circoVariano), poi le due voci varianodentro e varianofuori; col corridoio dal palazzo, dalle mura in là
@@ -4464,7 +4469,7 @@ var M=[
  }},
  /* Gli obelischi, ognuno una voce a sé (27 novembre 2026; fonti in coda a src/testi/topografia-fonti.md, «Gli obelischi»). Disegno e punto sono quelli che avevano dentro i
     loro gruppi; cambia solo l'altezza dove Platner e Ashby la danno. Per nessuno di questi le fonti lette danno l'anno della caduta: restano in piedi fino all'852. */
- {id:'obeliscoantinoo', nome:"Obelisco di Antinoo", x:246.79,z:53.9, ry:0, fa:function(B){      // «about 9 metres high» (Platner e Ashby, Obeliscus Antinoi); sulla spina del circo Variano (it.wikipedia, ipotesi già dichiarata)
+ {id:'obeliscoantinoo', nome:"Obelisco di Antinoo", ex:286.81, ez:56.06, x:246.79,z:53.9, ry:0, fa:function(B){      // ex, ez (9 dicembre 2026, Sessorio, punto 1): il nome sul suo posto nella spina (VARIANO e -1 sull'asse del circo); stava sul punto della voce, che col Castrense spostato cade nella sua arena      // «about 9 metres high» (Platner e Ashby, Obeliscus Antinoi); sulla spina del circo Variano (it.wikipedia, ipotesi già dichiarata)
     luogo(B,246.79,53.9,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ B.dentro(-1,.38,0,0,function(B){ obelisco(B,.924,0,.1,0,0,0,0,P.granitoVaticano); }); });
  }},
  {id:'obeliscoflaminio', nome:"Obelisco di Augusto nel Circo Massimo", etichetta:'Obelisco di Augusto', x:0,z:71, ry:-.651, come:'circo', fa:function(B){      // «23.70 metres» (Platner e Ashby, Obeliscus Augusti in Circo Maximo): fusto e cuspide 2,37 unità; prima 2,6
@@ -4989,7 +4994,7 @@ var SESS_AR=-.421;      // l'asse dell'aula del Sessorio (verso est-nord-est), c
 var SESS_VIALI=[
   [[[241.25,12.4],[241.4,16.75],[241.9,19.6],[245.0,28.0],[248.7,36.5],[250.6,42.6],[251.5,44.95]],.38,.02],
   [[[248.55,45.52],[246.9,46.2],[245.3,47.0],[244.12,47.0]],.38,.022],
-  [[[246.9,46.2],[247.4,47.9],[247.0,49.9]],.3,.024],
+  [[[246.9,46.2],[247.55,47.45],[248.16,48.52]],.3,.024],      // 9 dicembre 2026 (Sessorio, punto 1): finiva a (247,0; 49,9), sulla facciata nord di prima, che col Castrense girato sta 14 m dentro la cavea; ora arriva all'arcata dell'asse lungo, la porta nord (60 cm fuori dalla facciata)
   [[[251.5,44.95],[254.5,44.3],[258.0,43.2],[261.65,42.03]],.34,.026],
   [[[253.12,38.97],[252.55,39.0],[250.3,41.0]],.3,.028]];
 /* Le sale del palazzo attorno all'aula (giro B bis; Lanciani, Forma Urbis, tav. 32, pubblico dominio su Wikimedia Commons, riportata sulla scena con l'aula e la fila dei carceres:

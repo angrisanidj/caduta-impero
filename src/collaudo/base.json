@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-07T16:12:08.663Z",
- "commit": "c57a80b",
- "costruzione_ms": 24061,
+ "quando": "2026-12-09T16:42:36.806Z",
+ "commit": "4b9fdf7",
+ "costruzione_ms": 24532,
  "anni": {
   "235": {
    "anno": 235,
@@ -3188,6 +3188,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrense",
+       "tipo": "sepolto"
+      },
+      {
        "x": -494.4,
        "z": -724,
        "che": "Obelisco Macuteo: sospeso di 131 cm",
@@ -3203,15 +3212,6 @@
        "quanto": 130,
        "dove": "Magazzini di Agrippa",
        "monumento": "horreaagrippiana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 2488.5,
-       "z": 504.3,
-       "che": "Anfiteatro Castrense: sepolto di 225 cm",
-       "quanto": 125,
-       "dove": "Circo Variano",
-       "monumento": "castrense",
        "tipo": "sepolto"
       },
       {
@@ -7426,16 +7426,16 @@
     }
    },
    "tempi": {
-    "prepara": 1809,
-    "strade": 717,
-    "piani": 196,
-    "acquedotti": 13,
-    "appoggio": 112,
-    "scale": 72,
-    "ingressi": 77,
-    "ingombri": 695,
-    "facce": 207,
-    "gente": 238
+    "prepara": 2092,
+    "strade": 710,
+    "piani": 271,
+    "acquedotti": 18,
+    "appoggio": 132,
+    "scale": 85,
+    "ingressi": 78,
+    "ingombri": 583,
+    "facce": 212,
+    "gente": 233
    },
    "dati": {
     "tappe": 59,
@@ -7456,7 +7456,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4750
+   "ms": 5146
   },
   "300": {
    "anno": 300,
@@ -10643,6 +10643,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrensemura",
+       "tipo": "sepolto"
+      },
+      {
        "x": -494.4,
        "z": -724,
        "che": "Obelisco Macuteo: sospeso di 131 cm",
@@ -10703,15 +10712,6 @@
        "quanto": 102,
        "dove": "San Giovanni in Laterano (32 m)",
        "monumento": "castranova",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 2512.4,
-       "z": 539.5,
-       "che": "Anfiteatro Castrense: sepolto di 185 cm",
-       "quanto": 85,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
        "tipo": "sepolto"
       },
       {
@@ -14896,16 +14896,16 @@
     }
    },
    "tempi": {
-    "prepara": 1292,
-    "strade": 601,
-    "piani": 154,
-    "acquedotti": 13,
-    "appoggio": 114,
-    "scale": 80,
-    "ingressi": 50,
-    "ingombri": 446,
-    "facce": 149,
-    "gente": 138
+    "prepara": 1264,
+    "strade": 527,
+    "piani": 137,
+    "acquedotti": 10,
+    "appoggio": 107,
+    "scale": 52,
+    "ingressi": 44,
+    "ingombri": 470,
+    "facce": 258,
+    "gente": 147
    },
    "dati": {
     "tappe": 59,
@@ -14920,13 +14920,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2091018,
+    "triangoli": 2091042,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3398
+   "ms": 3383
   },
   "410": {
    "anno": 410,
@@ -18177,6 +18177,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrensemura",
+       "tipo": "sepolto"
+      },
+      {
        "x": -494.4,
        "z": -724,
        "che": "Obelisco Macuteo: sospeso di 131 cm",
@@ -18237,15 +18246,6 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 2512.4,
-       "z": 539.5,
-       "che": "Anfiteatro Castrense: sepolto di 185 cm",
-       "quanto": 85,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
        "tipo": "sepolto"
       },
       {
@@ -19523,16 +19523,16 @@
     }
    },
    "tempi": {
-    "prepara": 1168,
-    "strade": 535,
-    "piani": 198,
-    "acquedotti": 13,
-    "appoggio": 106,
-    "scale": 72,
-    "ingressi": 67,
-    "ingombri": 476,
-    "facce": 167,
-    "gente": 110
+    "prepara": 1257,
+    "strade": 543,
+    "piani": 150,
+    "acquedotti": 9,
+    "appoggio": 101,
+    "scale": 77,
+    "ingressi": 52,
+    "ingombri": 537,
+    "facce": 164,
+    "gente": 106
    },
    "dati": {
     "tappe": 59,
@@ -19553,7 +19553,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3381
+   "ms": 3457
   },
   "550": {
    "anno": 550,
@@ -22792,6 +22792,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrensemura",
+       "tipo": "sepolto"
+      },
+      {
        "x": -494.4,
        "z": -724,
        "che": "Obelisco Macuteo: sospeso di 131 cm",
@@ -22852,15 +22861,6 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 2512.4,
-       "z": 539.5,
-       "che": "Anfiteatro Castrense: sepolto di 185 cm",
-       "quanto": 85,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
        "tipo": "sepolto"
       },
       {
@@ -24479,16 +24479,16 @@
     }
    },
    "tempi": {
-    "prepara": 1091,
-    "strade": 750,
-    "piani": 158,
-    "acquedotti": 11,
-    "appoggio": 100,
-    "scale": 66,
-    "ingressi": 65,
-    "ingombri": 482,
-    "facce": 161,
-    "gente": 11
+    "prepara": 1113,
+    "strade": 490,
+    "piani": 132,
+    "acquedotti": 8,
+    "appoggio": 95,
+    "scale": 54,
+    "ingressi": 52,
+    "ingombri": 466,
+    "facce": 159,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -24509,7 +24509,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3268
+   "ms": 2875
   },
   "800": {
    "anno": 800,
@@ -27775,6 +27775,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrensemura",
+       "tipo": "sepolto"
+      },
+      {
        "x": -494.4,
        "z": -724,
        "che": "Obelisco Macuteo: sospeso di 131 cm",
@@ -27845,15 +27854,6 @@
        "dove": "Settizodio (85 m)",
        "monumento": "fangocirco, senza nome a (0, 710), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2512.4,
-       "z": 539.5,
-       "che": "Anfiteatro Castrense: sepolto di 185 cm",
-       "quanto": 85,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -642.8,
@@ -29870,16 +29870,16 @@
     }
    },
    "tempi": {
-    "prepara": 1285,
-    "strade": 529,
-    "piani": 141,
-    "acquedotti": 9,
-    "appoggio": 103,
-    "scale": 53,
-    "ingressi": 59,
-    "ingombri": 480,
-    "facce": 161,
-    "gente": 15
+    "prepara": 1308,
+    "strade": 447,
+    "piani": 166,
+    "acquedotti": 13,
+    "appoggio": 108,
+    "scale": 62,
+    "ingressi": 60,
+    "ingombri": 481,
+    "facce": 160,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -29900,7 +29900,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3566
+   "ms": 3572
   },
   "852": {
    "anno": 852,
@@ -33210,6 +33210,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": 2493.9,
+       "z": 491.6,
+       "che": "Anfiteatro Castrense: sepolto di 236 cm",
+       "quanto": 136,
+       "dove": "Circo Variano",
+       "monumento": "castrensemura",
+       "tipo": "sepolto"
+      },
+      {
        "x": 130.7,
        "z": -121.9,
        "che": "Case nel foro di Nerva (come: fori): sepolto di 233 cm",
@@ -33289,15 +33298,6 @@
        "dove": "Settizodio (85 m)",
        "monumento": "fangocirco, senza nome a (0, 710), Circo Massimo",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2512.4,
-       "z": 539.5,
-       "che": "Anfiteatro Castrense: sepolto di 185 cm",
-       "quanto": 85,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -642.8,
@@ -35615,16 +35615,16 @@
     }
    },
    "tempi": {
-    "prepara": 1016,
-    "strade": 505,
-    "piani": 141,
-    "acquedotti": 9,
-    "appoggio": 141,
-    "scale": 73,
-    "ingressi": 57,
-    "ingombri": 494,
-    "facce": 173,
-    "gente": 13
+    "prepara": 1417,
+    "strade": 548,
+    "piani": 147,
+    "acquedotti": 11,
+    "appoggio": 112,
+    "scale": 57,
+    "ingressi": 62,
+    "ingombri": 482,
+    "facce": 175,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -35645,12 +35645,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3446
+   "ms": 3863
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 11960,
+  "ms": 11598,
   "errori": 0,
   "testi": []
  },

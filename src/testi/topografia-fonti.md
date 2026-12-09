@@ -4066,3 +4066,22 @@ Dove la cresta rotta taglia un arco (arcate dello stadio, ordine più alto della
 | Stadio palatino | 8 / 6 / 6 / 6 → 6 | 8 / 7 / 6 / 7 → 6 | vicino: `stadio-capo` 300 (tre file di archi dove c'era un muro cieco); rovina: `stadio-capo` 800 e 852, `aug-alto` 800 (arcate a due terzi a tratti, vani fra i piloni; Deglane accanto) — il 7 della rovina non è sicuro | lontano: dal Circo e da lontano cambia poco; il capo nord, da dentro, resta un muro alto e liscio |
 | Domus Tiberiana | 6 / 5 / 5 / 5 → 5 | 6 / 5 / 6 / 6 → 5 | lontano: `tib-ovest` 300 e `tib-lontano` 800 (ordini diversi, loggia su mensole, ordine in cima rotto); rovina: `tib-alto` 800 (corte a guscio), `tib-lontano` 800 | vicino: da terra (`tg1`, `tg2`) gli archi alti sono solo più stretti, la facciata resta piatta: mancano tabernae, finestre, archi murati (nessuna fonte sulla scena) |
 | Apollo Palatino | 7 / 5 / 5 / 5 → 5 | 7 / 5 / 5 / 6 → 5 | rovina: `apo-corte` 600 e 800 (colonne in piedi, spezzate e a terra; muro di fondo basso) | vicino e lontano: la terrazza da terra non si inquadra e da lontano i filari si leggono appena; il tempio bruciato ha un triangolo scuro (835) |
+
+## Sessorio, costruzione (dicembre 2026)
+
+Consegna `src/prove/consegne/consegna-sessorio-costruzione.md`; fonti: fascicolo `src/testi/dossier/sessorio.md`, «TABELLA UNICA PER CHI COSTRUISCE» (T0 e righe del Castrense) e «DECISIONI DELLA SESSIONE PRINCIPALE». Giro del 9 dicembre 2026 sera: SOLO il punto 1 (Castrense, asse e centro); gli altri punti restano da fare.
+
+### Punto 1. Anfiteatro Castrense: asse e centro
+
+| Dato | Tabella unica | Modello prima | Modello dopo | Scarto |
+|---|---|---|---|---|
+| centro | (247,15; 52,90), P ± 2 m (arco delle mura OSM 998191565; T0) | (246,79; 53,9) (nodo OSM 1791417716) | (247,15; 52,90) (`CAS` in `js/monumenti.js`) | prima 10,6 m; dopo 0 |
+| asse lungo | 13° dal nord; ry +1,344 | ry 0 (est-ovest, 90°) | ry +1,344 (asse a 13°; la x locale guarda a nord-nord-est) | prima 77°; dopo 0° (fra le misure: 10,8° OSM, 13-15° tre piante) |
+| ingombro | 88,5 x 78 m | 88,6 x 78 m | 88,6 x 78 m | nulla |
+| arena | circa 51 x 45 m, stesso asse (P ± 2 m, Colini 1955) | 48 x 38 m | 51 x 45 m (`anello(2.55,2.25)`) | prima 3 e 7 m; dopo 0 |
+| vertici 86-90 delle mura del modello (RM_TOPO.mura) sull'anello | 38-44 m dal centro, sull'ellisse (T0) | 4,7-11,3 m DENTRO l'anello (v86 -5,6; v87 -5,2; v88 -4,7; v89 -6,4; v90 -11,3) | v86 -1,2; v87 +0,4; v88 +0,1; v89 0,0; v90 -1,5 m | entro 1,5 m (`src/prove/gsess/vertici.mjs`) |
+| dopo il 271 | anello intero (decisione 2); metà sud (rilevamenti 110-248°) bastione con le arcate murate; metà nord in piedi, arcate aperte | solo la metà sud (taglio lungo l'asse lungo), testate del taglio | anello intero; arcate tamponate dove il mezzo dell'arcata sta fra 110° e 248° dal centro; metà nord con le arcate aperte e i parapetti del secondo ordine | — |
+| porta nord | «ingresso nord sull'asse maggiore» (FOLD&R 125, FI) | un pilastro sull'asse | un'arcata a cavallo dell'asse (anello campionato mezzo passo più in là); il viale V2 del parco vi arriva (finiva a (247,0; 49,9), che ora è 14 m dentro la cavea) | — |
+| sabbia dell'arena (fino al 270) | — | 1,65 m sopra il piede (`.165`) | 1,90 m (`.19`): con l'arena girata il suolo usciva fino a 16 cm nel quarto nord-est; ora 9 cm sotto in ogni punto (437 punti, PC e telefono) | — |
+
+Non fatto in questo giro (resta al punto 8 e alla decisione 1): metà nord «spogliata» e più bassa negli anni tardi; terzo ordine a paraste e finestre rettangolari; muri pieni del lato sud dal IV-VI secolo distinti dai tamponamenti.
