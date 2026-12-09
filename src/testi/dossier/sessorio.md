@@ -366,3 +366,31 @@ Fuori dalle sei, ma utile: la pianta mandata dall'utente il 7 dicembre col titol
 - Nuovo: il corridoio va rivisto sulla pianta di Colini (Colli 1996 fig. 1) e sulla pianta 1, che concordano.
 - La provenienza della pianta 1 si dice così: «pianta ridisegnata, sulla base di A. M. Colini 1955 (ripubblicata da D. Colli, MEFRA 1996, fig. 1)».
 
+## Letture del 9 dicembre 2026 (fonti aperte)
+
+### S5. Krautheimer, Corpus I, tav. XXVI, «Sezione longitudinale» di Santa Croce (catalogo S5): GUARDATA e misurata
+
+**Fonte.** PDF libero di archive.org `corpus-basilicarum/CBCR-I.pdf`, immagine già estratta l'8 dicembre (`src/prove/ricsess/dl/ia/tif/c0251.tif`, 5904 x 3832); ritagli nuovi con la griglia: `img/w-c0251-v.png` (intera), `img/w-t26-barra.png` (scala), `img/w-t26-abside.png` (abside e cappella di Sant'Elena), `img/w-t26-aula.png` (navata). Rilievo di A. Todini, Ufficio tecnico del Vaticano; legenda: «Mattoni principio III sec.» (tratteggio obliquo), «Mattoni metà e seconda metà IV sec.» (quadrettato), «Mattoni XII sec.».
+
+**Scala.** Barra grafica da 0 a 15 (metri) lunga 895 punti: **59,7 punti per metro** (± 1 %). Controllo: il muro dell'abside, che Krautheimer nel testo dà alto 19 m, sul disegno sale 19,4 m sopra il pavimento della cappella di Sant'Elena. Un controllo che non torna: la figura umana disegnata a destra misura 2,2 m (le figure dei rilievi non sono misure).
+
+**Che cosa si vede e si misura** (altezze sopra il pavimento di oggi della navata, ± 0,5 m di lettura):
+- I muri dell'aula severiana (tratteggio del III secolo) sono tagliati dalla sezione a destra, sotto il campanile, fino a **circa 20 m**, e a sinistra, sopra l'arco dell'abside, fino a **circa 21,5 m**; il soffitto e il tetto del Settecento stanno più in alto, fino a **circa 26 m**. Torna col «20 high» di Platner e coi «circa 20 m» dei muri di traverso di Krautheimer.
+- L'abside del IV secolo (quadrettato): muro fino a 19,4 m e calotta col colmo a 18,9 m sopra il pavimento della cappella di Sant'Elena (che sta circa 1-1,5 m sotto quello della navata). L'imposta della calotta sul disegno cade a circa 13,6 m, contro gli 11,20 m del testo di Krautheimer: **non torna**, forse perché la sezione taglia la calotta fuori dal suo asse; vale il testo.
+- Il tetto dell'abside è a una falda, appoggiato al muro dell'aula; la cappella di Sant'Elena, più bassa, ha il suo tetto a una falda più in basso.
+- Le posizioni dei muri lungo la sezione NON tornano con le distanze del testo (muri di traverso a 12,85 m dall'abside e a 13,20 m dalla facciata): sul disegno il tratteggio del III secolo appare a circa 8,5 m, 16,8 m e 44 m dal muro dell'abside. Senza la pianta (tavv. XXII-XXIV, non nel PDF) non si capisce quali muri siano tagliati: **le distanze in pianta non si prendono da questa tavola**.
+
+| Voce | Oggi nel modello | Dalla fonte | Certezza |
+|---|---|---|---|
+| Altezza dei muri dell'aula di Santa Croce (III secolo) | 20 m (Platner) | **20-21,5 m** sopra il pavimento di oggi | L (rilievo con scala) |
+| Abside del IV secolo | (dalla consegna) | muro 19-19,4 m, colmo della calotta 18,9 m sopra il piano della cappella di Sant'Elena | L |
+| Tetto dell'abside | — | a una falda, appoggiato all'aula | L (oggi) |
+
+**Buchi.** Le piante (tavv. XXII-XXIV) restano in biblioteca; l'imposta della calotta (13,6 contro 11,2 m) non chiarita.
+
+### S11. Barbera in *Aurea Roma* (catalogo S11): provata, NON trovata in rete aperta
+
+Una ricerca in rete il 9 dicembre: il capitolo non è in rete aperta. Dati bibliografici dalla voce «Horti Spei Veteris» di en.wikipedia (non verificati su un catalogo di biblioteca): M. Barbera, in S. Ensoli, E. La Rocca (a cura di), *Aurea Roma. Dalla città pagana alla città cristiana*, L'Erma di Bretschneider, Roma 2000, **pp. 104-112** (catalogo della mostra del Palazzo delle Esposizioni, 22 dicembre 2000 - 22 aprile 2001). Resta: biblioteca.
+
+### S7: non toccato (tempo). Il Castrense nei disegni del Cinquecento era già stato guardato l'8 dicembre (Du Pérac, Millon 095-096, Rijksmuseum 1584: sezione 7).
+

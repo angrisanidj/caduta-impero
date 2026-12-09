@@ -764,3 +764,125 @@ archive.org `gri_33125011161524`, `https://archive.org/download/gri_331250111615
 - Lanciani 1895 e Palladio concordano sulla scala di Tito (17,5 e 16,7 m): torna con la sezione 12.2.
 - AVVERTENZA SUL TESTO DI HÜLSEN: le pagine `text_ocr` di Heidelberg hanno chiesto al subagente una verifica; il testo è stato letto dal servizio del testo che la biblioteca pubblica nel file METS del libro (un'interfaccia fatta per i programmi), senza risolvere alcuna verifica. Dal pannello del browser della sessione le stesse pagine si aprono senza verifica. Le misure di Hülsen qui sopra non sono state rilette dalla sessione principale: prima di costruire Agrippa va riletta almeno la pagina delle misure della sala A.
 - I punti 5 e 6 della consegna non sono stati fatti: restano le mezze tavole interne di DeLaine (sul disco), l'altezza letta di Santa Maria degli Angeli, la terza misura del recinto di Traiano, Stanford.
+
+## Letture del 9 dicembre 2026 (fonti aperte)
+
+Scritta il 9 dicembre 2026 da un subagente di sola lettura e misura (consegna `src/prove/consegne/consegna-letture-fonti-aperte.md`). Nessun file di codice toccato. File di lavoro: `src/prove/ricterme-w/` (ritagli `z562-*.png`, `c564-dd.png`, `c566-ff.png`). Valgono sopra le sezioni precedenti dove le contraddicono.
+
+### E1. Caracalla: le mezze tavole di DeLaine non ancora guardate (catalogo E1)
+
+**Fonte.** J. DeLaine, tesi di Adelaide (le tavole poi in *The Baths of Caracalla*, 1997), pp. 554-579 del PDF dell'utente: le immagini ridotte `src/prove/foto-utente/vedi/dlc-562.jpg` … `dlc-574.jpg` (ciascuna è un foglio intero, le due metà affiancate e in parte sovrapposte) e gli originali a piena risoluzione in `src/prove/foto-utente/tavole/DeLaine-sezioni/DeLaine-Caracalla-pdf-554.jpg` … `579.jpg`. **Guardate**: le due chiavi delle sezioni (pdf-554, «Section key. Sheets 2, 3, 4»; pdf-555, «Sheets 5, 6, 7»: pianta con i numeri delle sale e le tracce A-R), `dlc-564` (sezione DD e metà alta della successiva), `dlc-568` (foglio 4), `dlc-572` (foglio 5, sezione MM), le metà alte di `dlc-562` (sezione AA e la precedente), `dlc-566` (sezioni EE e FF), `dlc-570` (HH e JJ), `dlc-574` (LL e KK); a piena risoluzione la sezione FF (pdf-566) e il centro della DD (pdf-564).
+
+**Scala.** Sul foglio 3 a piena risoluzione (pdf-566) la barra porta le cifre «10 0 50 100»: 0 a 306 e 50 a 825 punti del ritaglio ridotto a 0,5204, cioè **19,93 px/m sull'originale** (le tacche ogni 10 m: 103,8 punti ridotti, scarto fra le tacche sotto l'1 %). Sulle immagini `dlc-*` (un foglio intero in 1568 punti) le tacche da 10 m misurano 51,6 punti (fogli 2-3, `dlc-562`, `566`: **5,16 px/m**) e 50,6 punti (fogli 4-6, `dlc-570`, `574`: **5,06 px/m**). Riscontro: la cupola del calidario risulta alta **45-46 m** in quattro sezioni diverse (DD 45,9; FF 45,5; MM 45,5; KK 44,9), come nella sezione RR letta il 7 dicembre (44,5 m): la scala torna. Misure a occhio sulle immagini, ± 3 punti, cioè **± 0,6 m** sulle `dlc`, ± 0,2 m sugli originali.
+
+**Le tracce delle sezioni sulla chiave** (pdf-554 e 555, guardate): FF corre per il lungo nella fila sud-ovest, attraverso le sale **19, 20, 21, 22** (E e W) e il calidario; DD corre per il lungo attraverso **11, 18 (la scala), 17, 16 e il tepidario**; MM è di traverso per **21W, 18W, 17W, 13W, 3W**; JJ è di traverso per la fila nord-est (6, 5, 4, le stanze **c** e **d** con le scale, 1, la natatio); OO di traverso per **20W, 12W, 5W**; KK è l'esterno del lato corto. Le scale disegnate in pianta sono **quattro**: due nelle stanze 18E e 18W (accanto a 17 e 21) e due nelle stanze **c** e **d**, contro la fronte nord-est, ai lati del gruppo 3.
+
+**Misure (altezze sopra il piano delle sale; ricostruzione di DeLaine, certezza S, misure lette).**
+
+| Parte | Sezione | Misura | Valore |
+|---|---|---|---|
+| **Tepidario** | DD, originale (18,44 punti a metro sul ritaglio) | estradosso della copertura (fascia tratteggiata in cima) | **24,3 m** |
+| | | chiave della volta all'interno | **22,9 m** |
+| | | colonne fino al capitello | **12,9 m** |
+| | | vasche: il pavimento scende di circa | **1,5 m** (gradini disegnati) |
+| Sale 16-17 accanto al tepidario | DD | cima del muro | 24,1 m |
+| Sala a ovest nella DD (11 o 18) | DD | volta, dentro / fuori | 20,5 / 22 m; un piano intermedio a circa 14,5 m |
+| **Sale 19, 20, 21, 22** (fila sud-ovest) | FF, originale (10,37 punti a metro sul ritaglio) | cima del muro (tetto) | **24,1 m** |
+| | | lunette delle sale 21 e 22: chiave dell'arco | 21,5-22 m (imposta a 13,3 m) |
+| | | finestre a tre luci delle sale 19 e 20 (sopra la trabeazione) | fino a 19,9 m |
+| | | colonnati sui lati lunghi: colonne | **8,5 m**, trabeazione a 12,5-13 m |
+| | | stato di oggi (linea tratteggiata) | 20,5-23 m: muri in piedi quasi interi |
+| **Sala 13** (esedra) e dintorni | MM, `dlc-572` (5,1 px/m) | estradosso della grande volta a botte | **26 m**; dietro, il frigidario in alzato a 34 m |
+| Sala 21W in MM | MM | cima | 25 m |
+| Fila nord-est (gruppo 3) | MM | cima | 24 m, con un piano intermedio |
+| **Scale nelle stanze c e d** | JJ, `dlc-570` (5,06 px/m) | quattro rampe dal piano fino al tetto | **22,3 m**; cima dei muri 23,3 m |
+| Fila sud-ovest | DD, `dlc-564` | cima delle ali | 24,2 m; un solaio a 13 m |
+| Calidario | DD, FF, MM, KK | cima della cupola / tamburo | 45-46 m / 34-40 m |
+| Lato corto (KK) | `dlc-574` | muro esterno | 24,1 m; dietro, un corpo a 33,4 m |
+
+**Che cosa NON c'è su queste tavole** (guardate tutte e sette): la **quota del giardino**, le **cisterne** (64 o 82 camere) e le **scale della fronte verso il recinto**: nessuna sezione le attraversa. Restano buco (servono le altre tavole del libro del 1997, non sul disco). Le scale «della fronte» che si vedono sono quelle interne c e d, che salgono al tetto.
+
+**Per chi costruisce (Caracalla).**
+
+| Voce | Oggi nel modello | Da DeLaine | Certezza |
+|---|---|---|---|
+| Tepidario | (non letto nel codice in questo giro) | copertura a **24,3 m**, volta interna 22,9 m, colonne 12,9 m | S (misura letta) |
+| Sale 19-22 (fila sud-ovest) | — | tetto a **24 m**; lunette fino a 22 m; nell'852 i muri in piedi fino a 20,5-23 m (stato di oggi disegnato) | S / F (stato di oggi) |
+| Sala 13 (esedre ai lati del frigidario) | — | volta a botte, estradosso **26 m** | S |
+| Scale | — | **quattro scale interne** (18E, 18W, c, d) fino al tetto a circa **22-23 m**: il tetto era praticabile | S |
+| Corpo, cornice generale | — | **24 m** su quasi tutto il perimetro; spuntano frigidario (34 m), calidario (45-46 m) e la grande volta della sala 13 (26 m) | S |
+
+### E5. Diocleziano: Paulin, Env 70-04, 70-05, 70-07 (catalogo E5)
+
+**Fonti.** E. Paulin, envoi del 1880 (archivio dell'utente, `src/prove/foto-utente/tavole/Paulin-Diocleziano-Env-70-04.jpg`, `70-05.jpg`, `70-07.jpg`, 2600 punti di larghezza; guardati interi, e ingranditi: `src/prove/ricterme-w/z707-centro.png`, `z705-sez.png`). Per la scala, UNA misura letta in rete aperta: it.wikipedia, «Basilica di Santa Maria degli Angeli e dei Martiri» (https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_degli_Angeli_e_dei_Martiri, letta il 9 dicembre, prime 100.000 lettere della pagina), sul transetto (la sala centrale delle terme): «l'altezza delle volte a crociera è di 29 metri»; e «le colonne, compresa la base del capitello e la trabeazione raggiungono i 17,14 metri» (diametro 1,62 m). Fonte di seconda mano, che non cita qui la sua origine: la si usa solo come taratura, e torna coi 29 m scritti nel diagramma di Perucchio (sezione 12.6).
+
+**Che cosa mostrano i fogli (guardati).**
+- **70-04**, stato del 1880: in alto il prospetto lungo (conventi e caserme moderne, la facciata di Santa Maria degli Angeli col vestibolo, la sala alta coi tre finestroni termali, a destra le rovine e la rotonda); in basso la sezione lunga dello stato: la sala centrale tagliata, coi tre finestroni nelle lunette, le sale vicine in rovina, a destra la rotonda a cupola (San Bernardo), e ai lati due riquadri con piante degli scavi «A» e «B» (scritte non leggibili a questa misura).
+- **70-05**, stato del 1880: in alto una sezione lunga col vestibolo rotondo e la sala, poi il giardino e le case; in basso tre riquadri: a sinistra una rotonda di mattoni in rovina e un'esedra, al centro **la sezione di traverso della sala centrale** (la chiesa: colonne con la trabeazione, balaustra, lunette coi finestroni, soffitto della volta, tetto piano sopra), a destra un muro alto in rovina con arcate.
+- **70-07**, restauro: in alto il **prospetto del corpo dal giardino** (agli estremi le esedre del recinto tagliate, con la mezza cupola a cassettoni; alberi; il corpo con tetti a falde e frontoni, al centro la sala coi tre finestroni termali e frontoni curvi), in basso la sezione lunga col frigidario dipinto, la natatio, le palestre a colonnato e a destra lo stadio-teatro del recinto.
+- **Le porte del recinto non stanno su questi tre fogli** (il recinto vi compare solo tagliato agli estremi): buco.
+
+**Misure.**
+- 70-05, sezione della sala (`z705-sez.png`, coordinate dell'originale): pavimento 1042,5; cima della trabeazione sopra le colonne 926 (116,5 punti); soffitto della volta 831,5 (211 punti); cima del tetto piano 810 (232,5 punti). Due tarature: con la volta a 29 m (6,8 % più alta di quanto dice l'altra) si ha 7,28 px/m, colonne con la trabeazione **16,0 m** (Wikipedia 17,14: 7 % in meno) e **tetto a 32,0 m**; con le colonne a 17,14 m si ha 6,80 px/m, volta **31,0 m** e **tetto a 34,2 m**. Le due misure scritte non stanno insieme sul disegno entro il 7 %: lo si dice.
+- 70-04, sezione dello stato: la cima della sala sta **1,12 volte** la cima dei finestroni termali; 70-07 (restauro, prospetto, `z707-centro.png`): il frontone centrale sta a 160 punti sopra il piano, la cima del finestrone a 143, la cornice del corpo basso a 95: la stessa proporzione (1,12). Con la chiave della volta a 29 m alla cima delle lunette: **frontone 32,5 m, cornice del corpo basso 19,3 m**; la mezza cupola delle esedre del recinto (70-07) sta a 148 punti, cioè circa **30 m** con la stessa taratura (25 m con quella di Platner qui sotto).
+- Taratura di riscontro su 70-07 col recinto di Platner (356 m sui circa 2120 punti fra le esedre estreme): 5,96 px/m, frontone 26,8 m. Non torna (20 %): o il recinto disegnato è più lungo dei 356 m (le esedre dei lati corti sporgono), o Platner misura altro. Non risolto.
+
+**Esito per chi costruisce (Diocleziano).**
+
+| Voce | Oggi nel modello | Da Paulin con la taratura letta | Certezza |
+|---|---|---|---|
+| Sala centrale, colmo | **44 m** (giro 2 bis) | **32-34 m** (tetto piano sopra la volta, stato del 1880); volta interna 29-31 m | F (stato di oggi, in piedi) per la sala; misure lette con 7 % di forbice |
+| Sala centrale, colonne con la trabeazione | — | 16-17 m | F |
+| Corpo basso intorno, cornice | — | circa 19 m | S (restauro di Paulin) |
+| Finestroni termali | — | tre per lato della sala, nelle lunette; la loro cima coincide (per ipotesi nostra) con la chiave della volta, 29 m | F (forma) / P (quota) |
+| Porte del recinto | — | non su questi fogli | — |
+
+Vale la conclusione del 7 dicembre (12.6): il colmo va abbassato di circa 10 m; ora con due fonti scritte (Perucchio 29 m, Wikipedia 29 m) e due fogli di Paulin che danno la stessa proporzione.
+
+### E8. Bertotti Scamozzi 1785 (Palladio): Caracalla, la fronte; Costantino, la legenda (catalogo E8)
+
+Le tavv. VI (Tito), VII e VIII (Traiano) erano già state guardate a 1500 punti il 7 dicembre (sezione 12.8.2): **il catalogo le dava per viste in miniatura, a torto**; non rifatte. Fatto oggi:
+- **Foglio 71** (archive.org `gri_33125011161524`, `https://archive.org/download/gri_33125011161524/page/n71_w1500.jpg`, 2149 x 3000, scaricato in `src/prove/ricterme-w/dl/n71.jpg`; GUARDATO, con la fila della fronte ingrandita `n71-fronte.png`) = metà sinistra della **tav. IX, «Terme di Antonino»** (Caracalla); la metà destra (foglio 72, guardata il 7 dicembre) riguardata accanto (`dl/n72.jpg`, copia dal lavoro del 7 dicembre). La fronte del recinto, in alto, è una **fila di botteghe (U)** con un colonnato davanti; dentro la fila, **sei vani di scala**: due doppi agli angoli e quattro semplici, due per parte dell'asse (uno, nel foglio 71, porta la scritta «N° 3»; uno, nel 72, «N° 1»). Gli intervalli, contati in campate di bottega (circa 75 punti l'una sull'originale): angolo, 6 campate, scala, 4 campate, scala, 4-5 campate (l'asse), scala, 4 campate, scala, 6 campate, angolo: la disposizione è simmetrica. **Non è un rilievo** (Palladio; nessuna scala grafica su questi fogli; la piegatura fra 71 e 72 fa contare le campate centrali con ± 1).
+- **Foglio 91** (`dl/n91.jpg`, GUARDATO): è la metà sinistra della **pianta** delle terme di Costantino (tav. XIV: la piazza ellittica ad arcate, la piscina H, i portici K, le esedre D, i bagni freddi Q, le sale N, le stanze O, il «sisto» G a croce), **non la legenda**. La legenda sta nel testo di Bertotti Scamozzi, dopo la «TAVOLA XV. Prospetto, e Spaccati» (OCR già scaricato il 7 dicembre, `…\505489822650\scratchpad\ricterme\dl\pal\testo.txt`, righe 1712-1745; **letta oggi**): «A. Teatro. B. Rotonda ampia, che conteneva i Bagni de' Lottatori. C. Apoditerio. D. D. Essedre de' Filosofi. E. E. Tepidario, Caldario, e Laconico. F. Frigidario. G. Sisto… H. H. Piazza, e Piscina. K. K. Portici… L. L. Luoghi aperti… M. M. Conisterio, ed Eleotesio. N. N. Sale… servivano anche per Biblioteche. O. O. Stanze… pei Lottatori. P. P. Stanze per quelli che custodivano i Bagni. Q. Q. Bagni freddi… R. R. Stanze…». Sono i nomi di Palladio e di Bertotti Scamozzi (con Chameron), non dell'archeologia di oggi. Dal testo, sulle proporzioni: gli archi della piazza semicircolare «alti una larghezza, e poco meno di due terzi»; colonne del sisto alte 10 e 9 diametri; la rotonda B alta «un diametro e un quarto»; e l'avvertenza: la scala dei piedi «rare volte corrisponde ai numeri medesimi».
+
+| Voce | Oggi nel modello | Dalla fonte | Certezza |
+|---|---|---|---|
+| Caracalla, fronte del recinto | (non letto nel codice) | fila di botteghe con colonnato e **sei scale** (due doppie agli angoli, quattro semplici, simmetriche) | S (Palladio) |
+| Costantino, nomi delle parti | — | legenda di Bertotti Scamozzi (sopra), da usare solo nelle schede come «secondo Palladio» | S |
+
+### E13. Van den Wyngaerde nel *Bullettino comunale* 1895 (catalogo E13): NON letto
+
+Provato il 9 dicembre, una richiesta: `https://digi.ub.uni-heidelberg.de/diglit/bcom1895` risponde con la pagina «Making sure you're not a bot!» (Anubis, prova di lavoro in JavaScript). Per regola **non aggirata** (né immagini dirette, né METS, né cache). Resta: l'utente apre il volume nel pannello del browser (tavv. VI-XIII).
+
+### E14. Platner e Ashby, «Clivus Salutis» e «Vicus Laci Fundani» (catalogo E14): LETTI
+
+LacusCurtius, `…/_Texts/PLATOP*/cliva.html#Salutis` e `…/lacus.html#Fundani` (penelope.uchicago.edu; copie in `src/prove/ricterme-w/dl/cliva.html`, `lacus.html`; la pagina `vici.html` del 7 dicembre rimanda a queste due).
+- **Clivus Salutis**: citato solo da Simmaco e dal Liber Pontificalis (vita di Innocenzo I); «probably identical with the vicus Salutis» di un'iscrizione trovata all'estremità sud-ovest di via del Quirinale; collegava «probably» l'Alta Semita col vicus Longus, «corresponding in general with the Via della Consulta»; il basolato antico trovato lungo questa linea, «in some places as deep as 18 metres below the present level» (BC 1889, 386; 1890, 11).
+- **Vicus laci Fundani**: dal *lacus Fundani*, sorgente sul pendio ovest del Quirinale, vicino al *Cati fons*; la via «probably corresponded in general with the Via del Quirinale from the Piazza del Quirinale southwards».
+
+| Voce | Oggi nel modello | Dalla fonte | Certezza |
+|---|---|---|---|
+| Via fra Alta Semita e vicus Longus, presso Costantino | (vie del Quirinale come oggi) | **clivus Salutis sul tracciato di via della Consulta**; basolato fino a 18 m sotto il piano di oggi (dove: non detto) | P («probably») |
+| Via a sud di piazza del Quirinale | — | **vicus laci Fundani sul tracciato di via del Quirinale** verso sud | P («probably») |
+
+### E9. Lanciani, *Ruins and Excavations*, figg. 206-208 (catalogo E9): GUARDATE
+
+archive.org `ruinsexcavations00lanc`, immagini delle pagine (`…/page/n601_w1500.jpg` fino a `n607`, in `src/prove/ricterme-w/dl/lr/`; foglio `lr-foglio.png`, `lr-foglio2.png`, ritaglio `lr-206-terme.png`; tutte GUARDATE).
+- **Fig. 206** non è una pianta delle terme ma la «Map of Regio XII "Piscina Publica"», a piccola scala, senza scala grafica. Sulle terme dice: il recinto con la **fila di celle sulla fronte nord-est, interrotta a metà** (l'ingresso); fra la fila e la via Appia corre la **via Nova**, parallela alla fronte; le **esedre curve sui due fianchi** del recinto; il corpo centrale con le due rotonde dietro; gli «Horti Asiniani» a est; San Nereo e San Cesareo davanti, sulla via Appia; la via Ardeatina più a sud, il vicus Piscinae Publicae a ovest.
+- **Fig. 207**: fotografia della casa scoperta da Guidi (1860-67) sotto l'angolo sud-est delle terme, con un pavimento a mosaico bianco e nero (mostri marini): sotto le terme, non visibile nel 235-852.
+- **Fig. 208**: un foglio di Palladio con un bacino di porfido («Queste vasi sono di porfido… e stanno ne le terme di antonino») e il contorno del muro est del frigidario.
+- **Testo** pp. 533-536 (letto sulle stesse immagini): corpo centrale **216 x 112 m**, recinto **353 x 335 m**; vasca del frigidario **53 x 24 m**; il frigidario «only 2.23 metres narrower than the great nave of S. Peter's»; otto colonne di granito di quasi 2 m di diametro sostenevano la volta del tepidario; all'inizio del Cinquecento due colonne erano ancora in piedi (Dosio, Uffizi 2563); una fu portata a Firenze nel 1564 (piazza Santa Trinita).
+
+| Voce | Oggi nel modello | Dalla fonte | Certezza |
+|---|---|---|---|
+| Via davanti alla fronte | (non letto nel codice) | via Nova parallela alla fronte nord-est, fra la fila di botteghe e la via Appia | P (Lanciani, carta schematica) |
+| Recinto e corpo centrale | (vedi 12.x) | 353 x 335 m; 216 x 112 m | L (Lanciani) |
+| Tepidario | — | due delle otto colonne di granito ancora in piedi all'inizio del Cinquecento: nell'852 almeno quelle | P |
+
+### E12. Anonimo Destailleur, Berlino, Kunstbibliothek, Hdz. 4151 (catalogo E12): provato, NON letto
+
+Il 9 dicembre: `recherche.smb.museum` (ricerca «Hdz 4151») non risponde a un client semplice (è un'applicazione JavaScript); una ricerca in rete trova schede PDF del gruppo Hdz 4151 su `smb.museum-digital.de` (per esempio `…/pdf/object/239113.pdf`): fogli delle terme di Tito (alzato e sezione), di Diocleziano (piante, sezioni, alzati; Hdz 4151,048r e 049v) e di Caracalla (Hdz 4151,024v, schizzi e conti di piante parziali), datati al Cinquecento. **Nessuno di questi fogli è stato aperto né guardato**; un foglio di Traiano non è comparso nei risultati; la ricerca interna di museum-digital («Trajans-Thermen Hdz 4151») ha risposto con un errore («too complicated»). Resta da fare: aprire le schede PDF elencate e cercare «Trajan» nel fondo Hdz 4151.
+
+### E17, E4: non toccati (tempo)
+
+Fine delle letture del 9 dicembre per le terme.

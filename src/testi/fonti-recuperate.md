@@ -419,3 +419,20 @@ Fascicolo `src/testi/dossier/teatri.md`, sezione 15. Archivio dell'utente in `sr
 - Stanford Digital Forma Urbis Romae, fotografie dei frammenti 31ii (scritta CIR… / FLAM…) e 31cc. Schede: non lette (certificato).
 - OpenStreetMap, relazione 1689647 «Palazzo Orsini» (dati già scaricati l'8 dicembre): muri a 19-20° e a 109-110°.
 - Detto dall'utente, non riletto: P. Ciancio Rossetto, «Stadio di Domiziano. Analisi del monumento alla luce delle nuove acquisizioni», *Atlante tematico di topografia antica* 25 (2015), p. 54, nota 144 (Colini 1943, p. 104: 228,10 x 52,90 e 275,40 x 106,10 m); Academia non aperta.
+
+## Letture del 9 dicembre 2026 (fonti aperte; consegna `consegna-letture-fonti-aperte.md`)
+
+- P. Ciancio Rossetto, «Teatro di Marcello: nuove acquisizioni…», *Studi Romani* LVI (2008), pp. 3-23: https://www.studiromani.it/wp-content/uploads/2019/01/STUDI-ROMANI-ANNO-LVI-NN-1-4-2008.pdf (PDF intero, solo immagini; pagine decodificate e guardate; pp. 11-17 lette, tavv. X-XI in piccolo). `teatri.md` 16.1.
+- M. Vitti, «Note di topografia sull'area del Teatro di Marcello» (già sul disco): il resto letto. `teatri.md` 16.2.
+- É. Letellier-Taillefer 2016, pp. 584-585 (già sul disco): letta dal testo vettoriale con le lacune sciolte. `teatri.md` 16.3.
+- Pompey Project, King's College London, https://pompey.cch.kcl.ac.uk/ : pagine «Burge», «New Excavation», «Archaeological Register», «Season 2002», «Season 2003», «Conclusion» (copie in `src/prove/ricteatri/dl/kcl/`). `teatri.md` 16.3.
+- L. Duchesne, *Le Liber pontificalis* II (1892), archive.org `duchesne02`: vita di Leone III (p. 24) e nota 91 (p. 45, immagine `page/n148_w1500.jpg`). `teatri.md` 16.4.
+- L. Bufalini, pianta di Roma 1551, ristampa di G. B. Nolli 1748, Wikimedia Commons (file «Silvio Valenti … Ichnographiam. A Leonardo Bufalino …11714000.jpg»): piazza Navona («Campus Agon»). `teatri.md` 16.5.
+- J. DeLaine, *The Baths of Caracalla* (1997), mezze tavole (già sul disco): guardate e misurate. `terme-e-vie.md`, E1.
+- E. Paulin, Env 70-04, 70-05, 70-07 (già sul disco) e it.wikipedia, «Basilica di Santa Maria degli Angeli e dei Martiri» (https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_degli_Angeli_e_dei_Martiri): volte a 29 m. `terme-e-vie.md`, E5.
+- O. Bertotti Scamozzi, *Le terme dei Romani disegnate da Andrea Palladio* (1785), archive.org `gri_33125011161524`, fogli 71, 72 e 91 (`page/n71_w1500.jpg`, `n91_w1500.jpg`), e la legenda delle tavv. XIV-XV nel testo OCR. `terme-e-vie.md`, E8.
+- Platner e Ashby, *A Topographical Dictionary of Ancient Rome*, LacusCurtius: «Clivus Salutis» (`…/_Texts/PLATOP*/cliva.html#Salutis`) e «Lacus Fundani» (`…/lacus.html#Fundani`), penelope.uchicago.edu. `terme-e-vie.md`, E14.
+- R. Lanciani, *The Ruins and Excavations of Ancient Rome* (1897), archive.org `ruinsexcavations00lanc`, pp. 532-536 e figg. 206-208 (immagini `page/n601`-`n607`). `terme-e-vie.md`, E9.
+- R. Krautheimer, *Corpus Basilicarum* I, tav. XXVI (già sul disco): guardata e misurata. `sessorio.md`, «Letture del 9 dicembre».
+- Provata e non letta: Universitätsbibliothek Heidelberg, *Bullettino comunale* 1895 (`digi.ub.uni-heidelberg.de/diglit/bcom1895`): verifica «not a bot» (Anubis), non aggirata.
+- Provata e non letta: Kunstbibliothek di Berlino, fondo Hdz 4151 (Anonimo Destailleur): schede PDF su https://smb.museum-digital.de/ (per esempio `pdf/object/239113.pdf`) trovate con una ricerca in rete, non aperte.
