@@ -5400,6 +5400,12 @@ RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: i
   posti.forEach(function(o){ if(o.id!=='portaprenestina') return; var c=Math.cos(o.ang), s=Math.sin(o.ang), lx=-.45, lz=-1.15; RM.strozzature.push([o.x+lx*c+lz*s,o.z-lx*s+lz*c,.9,.23,402,null,null,.15,9]); });      // porta Maggiore: anche l'apertura della cortina di Onorio, 11,5 m fuori dagli archi (js/mura.js)
 })();
 RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
+/* 9 dicembre 2026 (riserva 863): il terreno sotto l'anfiteatro Castrense. Il terreno grezzo sotto l'anello sale di 3,3 m da sud-sud-ovest a nord-nord-est e la maglia del suolo lì ha
+   un vertice ogni 52 x 45 m: il piede era sepolto fino a 2,4 m a nord e sospeso fino a 0,9 m a sud-ovest. Una zona non basta (cambia la quota dell'obelisco di Antinoo e la terrazza
+   dell'aula vi pesa quanto lei: prove A e B in src/design/riserve.md, 863). Qui un pezzo fine del suolo disegnato (ripianiVie in js/base.js): piano 20 cm sopra il piede dell'anello
+   fin 6 m oltre l'orlo, poi in 6 m torna al terreno (12 m in tutto: l'angolo più vicino dell'aula e di Santa Croce sta a 17,7 m dall'orlo, e con 16,5 m il fondo di un muro dell'aula scendeva di 5-13 mm, perché la maglia fine ha un punto ogni 5-7 m). RM.h non cambia: case, obelisco, aula e Santa Croce restano dove erano; ciò che poggia su RM.hSuolo segue il piano */
+RM.ripianiMon=[(function(){ var o=M.filter(function(p){ return p.id==='castrense'; })[0], b=o.quota-.05+piede(CAS.x,CAS.z,3)-quota(CAS.x,CAS.z)-.05;      // b: il piede dell'anello (stesso conto di luogo nella voce castrense)
+  return {ellisse:{x:CAS.x, z:CAS.z, a:4.43, b:3.9, ry:CAS.ry}, quota:b+.02, m:.6, D:.6, passi:10, x0:CAS.x-4.5, x1:CAS.x+4.5, z0:CAS.z-4.5, z1:CAS.z+4.5}; })()];
 RM.posa();
 var perId={};
 /* Il piano di un complesso (4 dicembre 2026): le facce orizzontali del complesso, in coordinate del mondo e per cella di 1 unità; dice se un punto (X, Z) alla quota y

@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-09T16:42:36.806Z",
- "commit": "4b9fdf7",
- "costruzione_ms": 24532,
+ "quando": "2026-12-09T19:20:58.405Z",
+ "commit": "d984387",
+ "costruzione_ms": 26654,
  "anni": {
   "235": {
    "anno": 235,
@@ -2560,7 +2560,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 73,
+     "n": 72,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -3186,15 +3186,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrense",
-       "tipo": "sepolto"
       },
       {
        "x": -494.4,
@@ -7426,16 +7417,16 @@
     }
    },
    "tempi": {
-    "prepara": 2092,
-    "strade": 710,
-    "piani": 271,
-    "acquedotti": 18,
-    "appoggio": 132,
-    "scale": 85,
-    "ingressi": 78,
-    "ingombri": 583,
-    "facce": 212,
-    "gente": 233
+    "prepara": 1911,
+    "strade": 973,
+    "piani": 311,
+    "acquedotti": 20,
+    "appoggio": 126,
+    "scale": 65,
+    "ingressi": 54,
+    "ingombri": 560,
+    "facce": 199,
+    "gente": 222
    },
    "dati": {
     "tappe": 59,
@@ -7450,13 +7441,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1867313,
-    "programmi": 68,
+    "triangoli": 1868897,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5146
+   "ms": 5060
   },
   "300": {
    "anno": 300,
@@ -10015,7 +10006,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 73,
+     "n": 72,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10641,15 +10632,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -494.4,
@@ -14896,16 +14878,16 @@
     }
    },
    "tempi": {
-    "prepara": 1264,
-    "strade": 527,
-    "piani": 137,
-    "acquedotti": 10,
-    "appoggio": 107,
-    "scale": 52,
-    "ingressi": 44,
-    "ingombri": 470,
-    "facce": 258,
-    "gente": 147
+    "prepara": 1044,
+    "strade": 608,
+    "piani": 141,
+    "acquedotti": 9,
+    "appoggio": 95,
+    "scale": 45,
+    "ingressi": 36,
+    "ingombri": 464,
+    "facce": 156,
+    "gente": 164
    },
    "dati": {
     "tappe": 59,
@@ -14920,13 +14902,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2091042,
-    "programmi": 68,
+    "triangoli": 2092626,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3383
+   "ms": 3200
   },
   "410": {
    "anno": 410,
@@ -17522,7 +17504,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 77,
+     "n": 76,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -18175,15 +18157,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -494.4,
@@ -19523,16 +19496,16 @@
     }
    },
    "tempi": {
-    "prepara": 1257,
-    "strade": 543,
-    "piani": 150,
-    "acquedotti": 9,
-    "appoggio": 101,
-    "scale": 77,
-    "ingressi": 52,
-    "ingombri": 537,
-    "facce": 164,
-    "gente": 106
+    "prepara": 1454,
+    "strade": 466,
+    "piani": 156,
+    "acquedotti": 10,
+    "appoggio": 100,
+    "scale": 96,
+    "ingressi": 88,
+    "ingombri": 496,
+    "facce": 163,
+    "gente": 114
    },
    "dati": {
     "tappe": 59,
@@ -19546,14 +19519,14 @@
     "monumentiConNome": 203
    },
    "peso": {
-    "disegni": 277,
-    "triangoli": 2176769,
+    "disegni": 278,
+    "triangoli": 2180835,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3457
+   "ms": 3779
   },
   "550": {
    "anno": 550,
@@ -22137,7 +22110,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 76,
+     "n": 75,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -22790,15 +22763,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -494.4,
@@ -24479,16 +24443,16 @@
     }
    },
    "tempi": {
-    "prepara": 1113,
-    "strade": 490,
-    "piani": 132,
-    "acquedotti": 8,
-    "appoggio": 95,
-    "scale": 54,
-    "ingressi": 52,
-    "ingombri": 466,
-    "facce": 159,
-    "gente": 12
+    "prepara": 962,
+    "strade": 679,
+    "piani": 195,
+    "acquedotti": 15,
+    "appoggio": 117,
+    "scale": 103,
+    "ingressi": 78,
+    "ingombri": 686,
+    "facce": 202,
+    "gente": 11
    },
    "dati": {
     "tappe": 59,
@@ -24503,13 +24467,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2785106,
+    "triangoli": 2786690,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2875
+   "ms": 3532
   },
   "800": {
    "anno": 800,
@@ -27093,7 +27057,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 82,
+     "n": 81,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -27773,15 +27737,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": -494.4,
@@ -29870,16 +29825,16 @@
     }
    },
    "tempi": {
-    "prepara": 1308,
-    "strade": 447,
-    "piani": 166,
-    "acquedotti": 13,
-    "appoggio": 108,
-    "scale": 62,
-    "ingressi": 60,
-    "ingombri": 481,
-    "facce": 160,
-    "gente": 14
+    "prepara": 1601,
+    "strade": 577,
+    "piani": 162,
+    "acquedotti": 11,
+    "appoggio": 101,
+    "scale": 92,
+    "ingressi": 83,
+    "ingombri": 509,
+    "facce": 212,
+    "gente": 31
    },
    "dati": {
     "tappe": 59,
@@ -29893,14 +29848,14 @@
     "monumentiConNome": 203
    },
    "peso": {
-    "disegni": 267,
-    "triangoli": 3031597,
+    "disegni": 278,
+    "triangoli": 3046205,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3572
+   "ms": 4148
   },
   "852": {
    "anno": 852,
@@ -32501,7 +32456,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 86,
+     "n": 85,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -33208,15 +33163,6 @@
        "dove": "Iseo Campense",
        "monumento": "obeliscodogali",
        "tipo": "sospeso"
-      },
-      {
-       "x": 2493.9,
-       "z": 491.6,
-       "che": "Anfiteatro Castrense: sepolto di 236 cm",
-       "quanto": 136,
-       "dove": "Circo Variano",
-       "monumento": "castrensemura",
-       "tipo": "sepolto"
       },
       {
        "x": 130.7,
@@ -35615,16 +35561,16 @@
     }
    },
    "tempi": {
-    "prepara": 1417,
-    "strade": 548,
-    "piani": 147,
-    "acquedotti": 11,
-    "appoggio": 112,
-    "scale": 57,
-    "ingressi": 62,
-    "ingombri": 482,
-    "facce": 175,
-    "gente": 21
+    "prepara": 1137,
+    "strade": 500,
+    "piani": 146,
+    "acquedotti": 8,
+    "appoggio": 97,
+    "scale": 51,
+    "ingressi": 52,
+    "ingombri": 507,
+    "facce": 224,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
@@ -35638,19 +35584,19 @@
     "monumentiConNome": 203
    },
    "peso": {
-    "disegni": 251,
-    "triangoli": 3030595,
+    "disegni": 256,
+    "triangoli": 3065923,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3863
+   "ms": 3637
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 11598,
+  "ms": 17619,
   "errori": 0,
   "testi": []
  },

@@ -1052,6 +1052,12 @@ function ripianiVie(LISTA){
         D=R.D; G=[]; for(u=-2;u<=2;u++) for(v=-2;v<=2;v++){ var lx=u/2*hw, lz=v/2*hd; G.push({x:b.x+lx*ca+lz*sa, z:b.z-lx*sa+lz*ca, g:1}); }
         peso=function(x,z){ var dx=x-b.x, dz=z-b.z, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dd=Math.hypot(Math.max(0,Math.abs(lx)-hw),Math.max(0,Math.abs(lz)-hd));
           var w=1-RM.sfuma(0,D,dd); if(w<=0) return [0,0,dd]; w*=R.maschera(x,z); return [w,RM.h(x,z),dd]; }; })(); }
+    else if(R.ellisse){ (function(){ var E=R.ellisse, ce=Math.cos(E.ry||0), se=Math.sin(E.ry||0), mg=R.m||0, Dr=R.D, i3, j3;      // 9 dicembre 2026 (riserva 863): un piano sotto l'ingombro ellittico di un monumento (l'anfiteatro Castrense, da js/monumenti.js, RM.ripianiMon): quota fissa R.quota fino a R.m oltre l'orlo, poi in R.D torna al terreno; RM.h non cambia
+        G=[]; for(i3=0;i3<48;i3++){ var th=i3/48*2*Math.PI, la=E.a*Math.cos(th), lb=E.b*Math.sin(th); G.push({x:E.x+la*ce+lb*se, z:E.z-la*se+lb*ce, g:1}); }
+        for(i3=-4;i3<=4;i3++) for(j3=-4;j3<=4;j3++){ var la2=i3/4*E.a, lb2=j3/4*E.b; if((i3*i3+j3*j3)<=16) G.push({x:E.x+la2*ce+lb2*se, z:E.z-la2*se+lb2*ce, g:1}); }      // anche punti dentro: un triangolo grande tutto dentro l'ingombro va preso
+        peso=function(x,z){ var dx=x-E.x, dz=z-E.z, lx=dx*ce-dz*se, lz=dx*se+dz*ce, rho=Math.hypot(lx/E.a,lz/E.b), dd=rho>1?Math.hypot(dx,dz)*(1-1/rho):0;      // dd: quanto il punto sta fuori dall'orlo, lungo il raggio
+          var w=1-RM.sfuma(mg,mg+Dr,dd); return w>0?[w,R.quota,dd]:[0,0,dd]; };
+        D=mg+Dr; })(); }
     else {
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
     var PERC=R.linea?[{l:R.linea, w:R.linea.map(function(){ return R.w; })}]:[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });      // R.linea: un ripiano su una linea sua (non una via), a quota fissa R.quota
@@ -1460,7 +1466,7 @@ RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=R
   return best; };
 RM.posa=function(){
   if(RM.suolo) return;
-  posaSuolo(); rivaMilvio(); ripianiVie();
+  posaSuolo(); rivaMilvio(); ripianiVie(RM.ripianiMon?RIPIANI.concat(RM.ripianiMon):null);      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
   /* Le strade si disegnano sul loro tracciato (24 novembre 2026). La curva che le liscia, dove un tratto corto confina con uno lungo, sbordava dalla linea dei dati fino a 38 m e faceva
      cappi: ma porte, case e passanti si calcolano sulla linea, e così la strada passava accanto all'arco di Gallieno invece che sotto. Con un punto ogni 30 m lo scarto resta sotto i 3. */
   function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); for(j=1;j<=n;j++) o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); } return o; }
