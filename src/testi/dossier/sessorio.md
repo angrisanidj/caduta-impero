@@ -506,5 +506,13 @@ E. Borgia, D. Colli, S. Palladino, C. Paterna, «Horti Spei Veteris e Palatium S
 | «Porticus Triumphi» | il confronto col Pecile di villa Adriana (214 m) per un portico da passeggio dentro la villa (fig. 14, pianta ricostruttiva) | da leggere: non usare finché la fig. 14 non è guardata |
 | Cisterna | pianta al livello degli estradossi (fig. 16), prospetto della facciata (fig. 17), pianta di Antonio da Sangallo (fig. 21); nicchie alte oltre 6 m | da leggere e guardare |
 
-Buchi: la lettura intera del testo; le figure; la «Parte II» (FOLD&R 125), di cui l'utente salva il file.
+Buchi: la lettura intera del testo; le figure.
+
+## FOLD&R 2008, n. 125 (catalogo S3): prima lettura dal file portato dall'utente (9 dicembre 2026, 12:50)
+
+Stessi autori, «Parte II», FOLD&R 125 (2008), CC BY-SA 4.0. File salvato dall'utente: `src/prove/foto-utente/b2ee3aab98b414c47ce18c341ac2fa3b5a90271d.pdf` (9,8 MB, fuori dal repository); testo in `src/prove/ricsess/dl/folder2008/folder125.txt` (1.568 righe). **Letto DAVVERO dalla sessione principale un solo passo** (le due domus) e l'elenco delle didascalie; tutto il resto da leggere.
+
+- **Le domus sono due case contemporanee, non una**: «Domus dei Ritratti» (vani a, b, c, n-s) e «Domus della Fontana» (vani d-i), di circa 278 e 176 m² (fig. 45, pianta con rilievo: DA GUARDARE e riportare). Addossate a nord-est alle mura Aureliane, che lì inglobano gli archi dell'acquedotto Claudio; tutte e due avevano un piano superiore (sedi dei travicelli del soffitto a 2,80 m sulle mura); al pianterreno solo ambienti di servizio. Per il modello: due case basse a due piani contro le mura, non un blocco solo. Diverge dai «390 m² su due piani» di Colli 1996 per la domus del IV secolo: da capire, leggendo, se è la stessa casa.
+- **Domus in proprietà ACEA** (scavi de' Spagnolis): corridoio D largo 2,30 m, vano A di 8,85 x 4,20 m con pareti conservate fino a 2 m.
+- **Figure da guardare** (piante): 24 (area fra via Eleniana e le mura), 29 (pianta generale degli scavi Colini 1953-57), 31 (scavi ACEA 1999), 45 (domus), 48 (aula tricliniare e corridoio di collegamento).
 
