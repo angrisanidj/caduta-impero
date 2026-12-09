@@ -1064,3 +1064,22 @@ Indirizzo: https://www.persee.fr/doc/mefr_0223-5102_1979_num_91_1_1189. Nessuna 
 
 **Buchi.** Il riporto della fig. 10 sulla scena (la base migliore per Balbo, con scala vera: da fare); le figure 11-45 non guardate; il diametro esatto (testo 90, pianta 83).
 
+## 18. Circo Flaminio e portici: le schede di Stanford 31cc e 31ii (catalogo T7; 9 dicembre 2026, ore 15:10)
+
+**Fonte.** Stanford Digital Forma Urbis Romae Project, schede dei frammenti 31cc (n. 137, lastra V-12, di T. Najbjerg) e 31ii (n. 146, di T. Najbjerg e J. Trimble). L'utente ha portato una sua sintesi in italiano (`Stanford-Forma-Urbis-31cc-e-31ii.md`, nella sua cartella degli scarichi, fuori dal progetto). **Controllo della sessione principale: le due schede sono state poi LETTE nel pannello** alle pagine statiche `http://formaurbis.stanford.edu/fragment_31cc.html` e `…/fragment_31ii.html` (queste si aprono senza verifica; è `fragment.php` che risponde 403): la sintesi dell'utente corrisponde al testo. Letta la parte «Analysis» delle due schede, non fino in fondo quella del 31cc; fotografie e modelli 3D non guardati.
+
+| Che cosa | Che cosa dice la scheda | Certezza |
+|---|---|---|
+| Due portici accostati | Ottavia e Filippo sono due quadriportici distinti, con muri in comune e **fronte comune** verso il circo; fra i due un passaggio stretto fra due muri paralleli, con una piccola apertura da ciascun lato; funzione incerta | L (dalla pianta marmorea) |
+| Fronte del portico d'Ottavia | sulla pianta marmorea è aperta con un colonnato; l'ingresso, al centro del lato sud, è una doppia fila di sei colonne su plinti. **Ma la pianta mostra la fase augustea, non la severiana**: gli scavi provano che in età severiana il portico sud fu chiuso da un muro e l'ingresso divenne il propileo monumentale ancora visibile, con due ante e quattro colonne su plinti per faccia, sporgente davanti e dietro (Ciancio Rossetto 1996, pp. 267-273, tramite la scheda) | L; per il modello (dal 235) vale la fase severiana |
+| Quota del portico d'Ottavia | i portici stavano 1,70 m sopra il cortile centrale (Ciancio Rossetto 1996, p. 267, tramite la scheda) | L |
+| Fronte del portico di Filippo | chiusa da un muro; portico esterno rialzato di almeno tre metri sul cortile interno (LTUR IV, p. 147, tramite la scheda) | L |
+| Margine del circo | la linea diritta parallela alla fronte comune dei portici è il **margine nord-orientale del circo Flaminio**; nella scheda del 31ii è detta «probabilmente» il bordo dell'area lastricata, non un muro | L; il lastricato è interpretazione |
+| Forma del circo | asse circa est-sud-est / ovest-nord-ovest, subito a sud dei portici e parallelo alla loro fronte; estensione e confini non noti; **nessuna struttura stabile mai scavata** (gradinate, cancelli, spina): se c'erano, forse di legno; la pianta marmorea mostra solo uno spazio aperto chiuso da una linea diritta | L |
+| Capo curvo | a nord-ovest, sotto Monte dei Cenci: proposta di Gatti 1961, che pensò anche a un circo ridotto a piazza e lastricato in età imperiale | C (Gatti) |
+| Dopo | il teatro di Marcello invase parte dell'area; sotto Tiberio un arco per Germanico (forse quello del frammento 31u); giochi fino alla tarda antichità | L |
+
+**Per chi costruisce (vale sopra le righe sul circo Flaminio delle sezioni 11 e 15.3).** Il circo si fa come una PIAZZA lastricata aperta, senza gradinate né spina, col lato nord-orientale diritto (retta a 118° per (-55,71; -0,26), sezione 15) parallelo alla fronte comune dei due portici; il capo curvo verso Monte dei Cenci e tutto il resto del contorno sono ipotesi di Gatti, da dire in scheda. Portico d'Ottavia dal 235 in poi: fronte sud CHIUSA da un muro col propileo a quattro colonne fra due ante (fase severiana), non il colonnato aperto della pianta marmorea; portici 1,70 m sopra il cortile. Portico di Filippo: fronte a muro, portico esterno alto almeno 3 m sul cortile. Da riprovare sul modello: come sono fatti oggi `porticoottavia` e il portico di Filippo.
+
+**Buchi.** Le misure dei portici (non nelle schede); la scheda del 31u (iscrizione, arco) e quelle di 31bb, 31vaa, 31hh non lette: si aprono allo stesso modo (`fragment_31u.html`…); le terme di Sura e la via Nova sulla pianta marmorea (catalogo) non cercate.
+
