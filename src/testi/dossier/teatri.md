@@ -812,6 +812,8 @@ Già riscontrato dalla sessione principale (non rifatto): nel codice Marcello ha
 
 ### 15.5 Riserva della sessione principale sull'asse di Marcello (9 dicembre, controllo a campione)
 
+**Sciolta lo stesso giorno dalla sezione 16.1**: rimisura con sei punti e quattro letture, esito 19° (17-21°). I «26°» a occhio qui sotto venivano da una corda fra punti a raggi diversi. Il testo resta per memoria.
+
 La tavola II è stata riguardata dalla sessione principale: nord e barra ci sono, la scala di 4,64 px/m torna. La direzione dell'esito è solida: i 36° del modello sono troppi e i 43-45° della rosa di Vaudoyer sono fuori. Il valore invece è meno stretto di «18° ± 3°»: a occhio la linea del pulpito dà circa 20°, ma la corda fra i capi interni dei muri radiali, ai due lati dell'orchestra, dà di più, fino a circa 26° (vicino ai 25-30° di Lanciani); il riporto ha tre soli punti di calcolo e il capo est dell'anello è un pilastro ricostruito. **Per chi costruisce: prima di muovere il teatro la misura si rifà** con almeno quattro punti di calcolo, con la corda dell'orchestra accanto al pulpito e al capo dell'anello, e leggendo il testo di Ciancio Rossetto 2008 (catalogo `src/testi/fonti-mancanti.md`, n. T9, in rete aperta). Se le tre letture non stanno dentro 5° fra loro, si prende il valore di mezzo e si scrive la forbice in scheda.
 
 ## 16. Letture del 9 dicembre 2026 (fonti aperte)
