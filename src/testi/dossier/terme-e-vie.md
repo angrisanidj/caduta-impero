@@ -1481,3 +1481,17 @@ Subagente di sola preparazione, dalle 16:56 (orologio della macchina). Nessun da
 ### Contraddizioni sciolte (29)
 Traiano: profondità 210 contro 230 (Cozza misura il giro esterno); asse 30° contro 33-37°; larghezza 280 fra 270 e 289; esedre dei fianchi (non costruite). Tito: asse 68,3 contro 69,0; lato est 74,1 contro 75,5 (bordo della figura); l'avancorpo di Cozza è la scala; palestre di Krencker scartate; stato «chiuso dal 537» superato da Lanciani 1895. Caracalla: fronte 320 (313-337); frigidario 33-34 (40 nel modello, 36 Blouet); sporgenza del caldario 30 (26-36); fronte NE di DeLaine contro le nicchie di Platner; «crollato dall'847» tolto; ingressi (Hülsen e Krencker concordano). Diocleziano: sala 32-34 al tetto (44 nel modello, 33 del 7 dicembre); natatio scoperta contro Krencker; intonaco anche sul recinto; il «33 m» della consegna vecchia superato da Perucchio e dalla guida. Costantino: niente scalinata ovest; due date della demolizione in scheda; «senza cupola nell'852» (era lo stato del 1560) rimesso alla regola C5; il tetto conico è dopo. Nerone: fronte a nord contro Canina; lunghezza 190 contro 165 e 218-242. Agrippa: centro OSM contro Lanciani; segno di `ry` corretto; le tavv. I-II di Palladio scartate (fantasia per Hülsen). Sette Sale: contorno OSM contro Cozza (3,5 m).
 
+## DECISIONI DELLA SESSIONE PRINCIPALE (10 dicembre 2026, 20:25): valgono per chi costruisce
+
+I «DA DECIDERE» della bozza `src/prove/consegne/consegna-terme-costruzione.md` sono sciolti così (criterio: una misura letta vale sopra una presa in prestito; ciò che è ipotesi va detto in scheda; nessuna volta cade senza fonte).
+
+- **T1** (esedra-teatro di Traiano): SÌ alla proposta: centro nel mezzo del lato sud, raggio di circa 60 m sulla rovina OSM 201933488; lo scarto si scrive.
+- **T2** (caldarium di Tito): SÌ alla proposta: piccolo, dal mezzo del lato sud dentro lo spiazzo, senza toccare la scala; le due versioni in scheda.
+- **C1** (cupola di Caracalla): SÌ: resta a 44 m; in scheda 45-46 (Blouet, DeLaine) e circa 40 (Iwanoff, Hülsen).
+- **C2** (finestre del caldario): SÌ: solo la fila alta (Hülsen, visto sui resti).
+- **C4** (natatio di Caracalla): SÌ: scoperta; la tesi della copertura in scheda.
+- **C5** (volte nell'852): SÌ: in piedi senza coppi dove nessuna fonte le fa cadere; crolli parziali solo per Tito (dal 500, Lanciani 1895).
+- **D1** (corpo di Diocleziano): SÌ: circa 230 x 141 m più 26 m di caldarium (Krencker e Paulin), controllato sui resti; Platner in scheda.
+- **A1** (Agrippa): NON ora: solo dopo la rilettura della pagina di Hülsen, in un giro a sé.
+- **Taglio**: il Giro 1 NON si lancia intero. Si spezza in consegne piccole, una per volta, ognuna pubblicata prima della successiva, come si è fatto per il Sessorio (modello `consegna-sessorio-9-terme.md`): (a) Traiano, posto e recinto (punto 1.1: lo spostamento di 116 m con tutte le dipendenze: terrazza, piani fermi, zone, case, vie, accessi); (b) Traiano, esedra-teatro e forma (1.2 e seguenti); (c) Sette Sale; (d) Tito, posto, spiazzo e scala; (e) Tito, caldarium, altezze e stati. Poi i Giri 2 e 3, spezzati allo stesso modo. Nel passo (a) le rovine tarde e le forme NON si toccano: prima il posto.
+
