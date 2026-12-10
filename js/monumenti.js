@@ -4805,17 +4805,28 @@ var M=[
     B.vano(L/2+.03,0,0,0,1,.45,.9).vano(L/2+.03,1.25,0,0,1,.5,.6);
     B.dentro(0,0,0,SESS_AR-2.72,function(B){ saleSessorio(B,RM.hGrezza(253.3,47.6)-.1); });      // giro B bis: le sale del palazzo attorno all'aula
  }},
- /* l'aula absidata a nord della chiesa (il cosiddetto tempio di Venere e Cupido): l'abside sta sul resto di OpenStreetMap (way 358514852, centro 256,6; 39,7, larga circa
-    17 m); la navata verso ovest è uno schema (larghezza, lunghezza 30 m, altezza 18 m, finestre), come il portico di quattro colonne di granito rosso sulla fronte e i tre
-    contrafforti. Dal 312 (Massenzio, «probably»; cantiere dal 306); in uso fino al 550, poi abbandonata ma in piedi (scelta: le fonti lette la dicono intatta nel Cinquecento). */
- {id:'sessorioaula2', nome:'Aula absidata del palazzo Sessoriano', etichetta:'Aula absidata', x:255.13,z:39.39, ry:2.934, zone:[[0,0,2.6]], fa:function(B){
-    var L=3.0, W=1.9, H=1.8;
-    B.scatola(L,H,W,0,0,0,P.mattone).falde(L,.36,W+.12,0,H,0,P.coppi,0,P.mattone);
-    [1,-1].forEach(function(q){ var a=-q*(L/2-.2), b=q*(L/2-.2); B.aperture(a,q*W/2,b,q*W/2,4,1.05,.55,.36); });      // quattro finestre ad arco per lato, in alto
-    B.cilindro(.9,1.55,-L/2,0,0,P.mattone,null,16).cono(.93,.38,-L/2,1.55,0,P.coppi,16);      // l'abside verso est
-    [-.85,0,.85].forEach(function(a){ B.scatola(.3,1.3,.2,-L/2-.98*Math.cos(a),0,.98*Math.sin(a),P.mattone,-a); });      // i contrafforti fuori dall'abside
-    B.scatola(.55,.06,W,L/2+.27,0,0,P.travertino).colonne(L/2+.45,-W/2+.12,L/2+.45,W/2-.12,4,1.0,.055,.06,P.granitoRosso).scatola(.6,.1,W+.06,L/2+.28,1.06,0,P.coppi);      // il portico sulla fronte
-    B.vano(L/2+.03,0,0,0,1,.4,.85);
+ /* l'aula absidata a nord della chiesa (il cosiddetto tempio di Venere e Cupido). 10 dicembre 2026 (Sessorio, punto 3; fascicolo src/testi/dossier/sessorio.md, tabella
+    unica, righe «Aula absidata»): misure di Colli 1996 (pp. 782-794, da Colini 1955). Navata UNICA larga 24,6 m dentro (26,7 fuori, pareti di 1,05 m), alta 24 m (Rome
+    Transformed 23,95), lunga circa 45 m (Colli, «almeno m 45», per analogia: ipotesi), tetto a due falde su capriate. Abside a U larga 17,25 m dentro e profonda 10,5 (muro
+    1,45 m), cinque finestroni di 3,50 x 4,90 m, catino col colmo a circa 21 m, cornicione di travertino (le mensole non sono disegnate). Asse: abside verso 119 gradi
+    (figg. 23 di Colli e 1 del FOLD&R 124); il semicerchio interno sta sul giro interno dell'abside di OpenStreetMap (way 358514852: cerchio di 8,61 m di raggio con centro
+    256,665; 39,70). Due speroni di 2,0 x 2,2 m (aggiunti a costruzione finita: nel modello ci sono già dal 312, perché la voce non cambia forma con gli anni; il posto fra
+    le finestre è nostro, OpenStreetMap li dà a circa 39 gradi dall'asse). Due rinforzi della parete di fondo spessi 2,40 m, 13 m a nord e 17,75 m a sud con tre arcate
+    (altezza non letta: 20 m, schema; OpenStreetMap li dà più lunghi a nord che a sud). Fronte nuda con una porta (misura nostra): il portico di granito rosso di Lanciani è per
+    Colli della sala piccola di Ligorio. Le quattro finestre per lato della navata sono uno schema. Dal 312 (cantiere dal 306); in uso fino al 550, poi abbandonata ma in piedi. */
+ {id:'sessorioaula2', nome:'Aula absidata del palazzo Sessoriano', etichetta:'Aula absidata', x:254.625,z:38.569, ry:2.6354, zone:[[0,0,[2.27,1.36],.5],[-2.37,-.2375,[.14,2.57],.5],[-2.3325,0,1.03,.5]], fa:function(B){      // zone sull'ingombro: navata, rinforzi, abside
+    var L=4.5, W=2.67, H=2.4, XA=-2.3325, RE=1.0075, YC=1.205, MT=P.mattone, PI=Math.PI;
+    B.scatola(L,H,W,0,0,0,MT).falde(L+.04,.45,W+.12,0,H,0,P.coppi,0,MT);      // la navata: 45 x 26,7 m fuori, muri alti 24 m, tetto a due falde
+    [1,-1].forEach(function(q){ var a=-q*(L/2-.3), b=q*(L/2-.3); B.aperture(a,q*W/2,b,q*W/2,4,1.4,.7,.38); });      // quattro finestre ad arco per lato, in alto (schema)
+    B.vano(L/2+.01,0,0,0,-1,.45,.75);      // la porta sulla fronte nuda (4,5 x 7,5 m: misura nostra); il vano guarda dove guarda u x y: qui +x
+    B.scatola(.13,YC,2*RE,XA+.045,0,0,MT).scatola(.11,.07,2*RE+.07,XA+.055,YC,0,P.travertino).volta(.13,RE,XA+.045,YC+.07,0,MT);      // l'abside: il tratto dritto della U (1,9 m) fra la parete di fondo e il semicerchio, col suo cornicione e la sua volta (chiude la fessura fra catino e parete)
+    B.geo(new THREE.CylinderGeometry(RE,RE,YC,14,1,true,PI,PI).translate(XA,YC/2,0),MT);      // il semicerchio, muro di 1,45 m: fuori 10,075 m di raggio
+    B.geo(new THREE.CylinderGeometry(RE+.035,RE+.035,.07,14,1,false,PI,PI).translate(XA,YC+.035,0),P.travertino);      // il cornicione di travertino
+    B.geo(new THREE.SphereGeometry(RE,14,5,-PI/2,PI,0,PI/2).translate(XA,YC+.07,0),MT);      // il catino: colmo dentro a circa 21 m (fuori 22,8); muratura, non coppi: lo shader dei coppi lo bucava negli anni tardi
+    [-2,-1,0,1,2].forEach(function(k){ var a=k*PI/5, r=RE+.006; B.vano(XA-r*Math.cos(a),.7,r*Math.sin(a),Math.sin(a),Math.cos(a),.35,.49); });      // i cinque finestroni (3,50 x 4,90 m, davanzale a 7 m)
+    [-1,1].forEach(function(q){ var a=q*.3*PI, r=RE+.11; B.scatola(.22,1.1,.2,XA-r*Math.cos(a),0,r*Math.sin(a),MT,a); });      // i due speroni, 2,0 x 2,2 m, fra le finestre
+    B.scatola(.24,2,1.3,-2.37,0,RE+.65,MT).scatola(.24,2,1.775,-2.37,0,-RE-.8875,MT);      // i rinforzi della parete di fondo, spessi 2,40 m: 13 m a nord (+z), 17,75 m a sud
+    [[-1.575,.36,.315],[-1.99,.33,.36],[-2.45,.45,.3]].forEach(function(r){ [[-2.25+.012,-1],[-2.49-.012,1]].forEach(function(f){ B.vano(f[0],0,r[0],0,f[1],r[1],r[2]); }); });      // le tre arcate del rinforzo sud
  }},
  /* il parco del palazzo: niente case fra l'acquedotto, il palazzo e l'anfiteatro (zone «libere», tarde: le altre case non si muovono); i viali che uniscono palazzo, aula
     absidata, horti Spei Veteris (il giro di RM.HORTI[6], disegnato da horti()), anfiteatro e circo, e il viale d'ingresso dalla via Labicana dentro porta Maggiore, sotto un
@@ -5009,7 +5020,7 @@ var SESS_VIALI=[
   [[[248.55,45.52],[246.9,46.2],[245.3,47.0],[244.12,47.0]],.38,.022],
   [[[246.9,46.2],[247.55,47.45],[248.16,48.52]],.3,.024],      // 9 dicembre 2026 (Sessorio, punto 1): finiva a (247,0; 49,9), sulla facciata nord di prima, che col Castrense girato sta 14 m dentro la cavea; ora arriva all'arcata dell'asse lungo, la porta nord (60 cm fuori dalla facciata)
   [[[251.5,44.95],[254.5,44.3],[258.0,43.2],[261.65,42.03]],.34,.026],
-  [[[253.12,38.97],[252.55,39.0],[250.3,41.0]],.3,.028]];
+  [[[252.57,37.43],[251.6,38.2],[250.3,41.0]],.3,.028]];      // 10 dicembre 2026 (Sessorio, punto 3): partiva da (253,12; 38,97), davanti al portico di prima; l'aula girata e allungata ha la porta a (252,66; 37,48) e il vecchio tracciato le correva a 50 cm dal fianco sud
 /* Le sale del palazzo attorno all'aula (giro B bis; Lanciani, Forma Urbis, tav. 32, pubblico dominio su Wikimedia Commons, riportata sulla scena con l'aula e la fila dei carceres:
    scarto di 10-20 m). Sulla tavola l'aula («Hierusalem, aula Sessoriani palatii») ha a ovest, fra gli stessi due muri lunghi, un vestibolo con una fila di colonne e una sala
    più grande; a nord-est una stanza lunga. Qui: la sala ovest, il vestibolo col portichetto sulla porta nord (dove arriva il viale dalla via Labicana: porta e portichetto sono
@@ -5837,7 +5848,7 @@ var TENUTA={colosseo:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollo
    k 0 per le coperture di calcestruzzo, volte e cupole, che il modello non fa cadere senza una fonte (i coppi sopra le volte restano dov'erano); da: per i tetti di bronzo gli
    anni si contano dallo spoglio, perché finché il bronzo c'è il legno resta asciutto (foro di Traiano: «its roof was of timber covered with bronze», Pausania in Platner e Ashby;
    Venere e Roma: «covered with gilt tiles», Platner e Ashby; tutte e due spogliate nel 663, anno del modello). Massenzio ha la sua geometria del dorso delle volte (dal 630). */
-var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0},
+var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0},
   forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
 /* Quale parte cade, dove una fonte letta lo dice (26 novembre 2026; lo shader in taglio e rmCrollo, js/costruttore.js). zona: [dx, dz, da, a] in coordinate del monumento,
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,

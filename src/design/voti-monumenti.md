@@ -59,6 +59,8 @@ Seguono: terreno nudo e pendii accentuati che tagliano o sollevano il monumento 
 
 Scala: 8 = un visitatore lo riconosce e non nota nulla di sbagliato né da terra né da lontano, in uso e in rovina; 7 = giusto e leggibile, con un difetto che si vede; 6 = giusto nel posto e nella mole, ma generico o con più difetti; 5 o meno = schema, scatola o errore evidente. Il voto complessivo lo tira giù il parziale più basso.
 
+**Nota del 10 dicembre 2026 (sessione principale).** Nella rassegna del 6 dicembre «tirare giù» non voleva dire «uguale al più basso»: in 33 righe il voto sta un punto sopra il parziale più basso (per esempio Colosseo 9 / 7 / 8 / 6 = 7, Caracalla 9 / 5 / 7 / 4 = 5, Marcello 9 / 5 / 7 / 6 = 6, Balbo e Traiano 7 / 4 / 6 / 5 = 5). Non sono quattro errori da correggere, è il modo in cui la rassegna è stata fatta, e le sue righe restano come sono, con la loro data. Dal 9 dicembre, nelle consegne di costruzione e nei rapporti, vale il metro più severo: il voto È il parziale più basso. Chi riscrive una riga dopo un giro la riscrive così e lo segna con la data; nel confronto «prima e dopo» di un giro si usa lo stesso metro severo per tutti e due (per i quattro detti sopra: Marcello 5, Balbo 4, Traiano 4, Caracalla 4).
+
 Nota sul metodo: le prime catture (Foro, Campidoglio, Palatino da terra) mostrano ancora i nomi e i comandi della pagina sopra la scena; da lì in poi sono nascosti. Le catture singole restano nello scratchpad della rassegna; nel progetto stanno solo i fogli.
 
 Sigle: **R** giro della resa; **F** lavoro di forma con le fonti già lette; **L** serve una fonte o una pianta che non abbiamo; **T** lavoro sul rilievo; **N** non può (detto se per le fonti o per la scala). Fatica: ore di un subagente.

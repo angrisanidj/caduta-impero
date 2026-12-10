@@ -1108,6 +1108,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: il terreno del modello lì è piano, mentre la strada a est stava circa 4,7 m più in alto della valle a ovest. La cisterna è posata sul lato ovest: dal viale si vede un muro cieco di 7 m dove le fonti danno circa 1,3 m sopra la strada (riserva 867). Il viale passa a 6 m dalla cisterna, non a 3. Nell'800 lo shader della rovina ne apre la cima: la rovina vera (crollo di gran parte, facciata ovest in piedi) è un punto successivo.
 - Non provato: iPhone vero; il banco dei tempi sul telefono.
 
+## 125. L'aula absidata del Sessorio girata e rifatta sulle misure (10 dicembre)
+
+- **Che cosa è cambiato**: l'aula absidata («tempio di Venere e Cupido») era girata di 17 gradi, lunga 30 m, larga 19 e alta 18, con tre contrafforti e un portico di granito rosso. Ora l'abside guarda a 119 gradi e sta sul resto vero; la navata è unica, larga 24,6 m dentro, alta 24, lunga 45 (questa è una stima di Colli); l'abside a U ha cinque finestroni, il cornicione di travertino e il catino; fuori due speroni e, ai lati, i due muri di rinforzo della parete di fondo (quello a sud con tre arcate). La fronte è nuda, con una porta, e il viale del parco arriva alla porta.
+- Dove: tappa di un anno qualsiasi fra il 312 e l'800, vista del Sessorio, a nord di Santa Croce; guardala da est (l'abside), da ovest (la fronte), dall'alto e da terra lungo i fianchi.
+- Non a posto: gli speroni ci sono già dal 312, non dal 330, e stanno fra le finestre invece che dove li mette OpenStreetMap (riserva 868); i rinforzi: Colli li dà più lunghi a sud, OpenStreetMap a nord, e l'altezza è nostra (riserva 869); il piede è sepolto fino a 1 m dietro l'abside e il tetto della navata resta dopo l'abbandono (riserva 870). Le aperture murate e i rappezzi altomedievali non ci sono ancora.
+- Non provato: iPhone vero; il banco dei tempi sul telefono.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
