@@ -443,6 +443,20 @@ var mura=(function(){
     if(p.rotto) ev.push({tipo:'totila',da:546.5,a:547.25},{tipo:'toppa',da:547.25,a:quando(547.3)});      // la breccia di Totila e il rattoppo di Belisario, finché un papa non lo rifà
     p.ev=ev; p.rifatto=9999; ev.forEach(function(e){ if(e.a<9999&&e.a>600&&e.a<p.rifatto) p.rifatto=e.a; });      // il primo restauro di un papa: da lì il mattone di recupero
   });
+  /* 10 dicembre 2026 (riserva 866): sull'arco dell'anfiteatro Castrense il muro della cinta è l'anello stesso (Colini 1955, in Paterna 1996, p. 825, fig. 2; FOLD&R 124, fig. 1):
+     i passi coi due capi sull'anello (corde dell'arco, che con lo spessore del muro uscivano dalla facciata come una scatola) non si disegnano (p.sullAnello, come p.taglio);
+     il passo d'attacco che corre di sbieco lungo l'anello si accorcia fino a dove il suo spigolo più esterno arriva 20 cm dentro la faccia esterna. Qui, dopo tutte le estrazioni
+     (danni, restauri, torri), perché i numeri degli altri passi non cambino. Ellisse di CAS in js/monumenti.js (orlo esterno 4,43 x 3,9). */
+  (function(){ var E={x:247.15, z:52.90, a:4.43, b:3.9, ry:1.344}, ce=Math.cos(E.ry), se=Math.sin(E.ry);
+    function dd(x,z){ var dx=x-E.x, dz=z-E.z, r=Math.hypot((dx*ce-dz*se)/E.a,(dx*se+dz*ce)/E.b); return Math.hypot(dx,dz)*(1-1/r); }      // distanza dall'orlo esterno dell'anello (unità; più di zero fuori)
+    passi.forEach(function(p){ var ca=Math.cos(p.ang), sa=Math.sin(p.ang), A=[p.x-ca*p.len/2, p.z+sa*p.len/2], B=[p.x+ca*p.len/2, p.z-sa*p.len/2], da=dd(A[0],A[1]), db=dd(B[0],B[1]);
+      if(da<.1&&db<.1){ p.sullAnello=true; return; } if(da>=0&&db>=0) return;
+      var nx=sa*SP/2, nz=ca*SP/2;      // mezzo spessore, di traverso al passo
+      function spig(t){ var x=A[0]+(B[0]-A[0])*t, z=A[1]+(B[1]-A[1])*t; return Math.max(dd(x,z),dd(x+nx,z+nz),dd(x-nx,z-nz)); }
+      var t=da<0?0:1, s=da<0?.0005:-.0005; while(t>=0&&t<=1&&spig(t)<-.02) t+=s;
+      var via=da<0?t:1-t; if(via*p.len<.1) return;      // l'attacco che entra quasi di squadra (217, est: 37 cm) resta com'è
+      var P0=da<0?[A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t]:A, P1=da<0?B:[A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t];
+      p.x=(P0[0]+P1[0])/2; p.z=(P0[1]+P1[1])/2; p.len=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]); p.accorciato=via*p.len/(1-via); }); })();      // p.accorciato: per le prove
   RM.muraPassi=passi;      // per le prove
   var S=new RM.Costruttore(); [-.42,-.14,.14,.42].forEach(function(x){ S.scatola(.014,1.14,.03,x,0,.3,P.tronco); }); [.3,.62,.94].forEach(function(y){ S.scatola(1,.02,.1,0,y,.27,P.tronco); });
   var ponteggi=istanze(S.geometria(),RM.matPietra(),passi.length); ponteggi.visible=false; ponteggi.receiveShadow=false;
@@ -511,10 +525,10 @@ var mura=(function(){
       tratti.setColorAt(j,tinta); torri.setColorAt(j,cf>1?CHIARA.copy(tinta).lerp(TRAV_TINTA,.35):tinta); merli.setColorAt(j,tinta); galleria.setColorAt(j,tinta); toppe.setColorAt(j,BIANCO); p.st.tinta=tinta.clone();      // le torri del 442: le fasce di travertino, rese come una tinta più chiara (schema)
       var rf=TEOD.indexOf(j)>=0&&anno>=493.5?493.5:0; p.ev.forEach(function(e){ if(e.a>530&&e.a<9999&&e.tipo!=='totila'&&anno>=e.a&&e.a>rf) rf=e.a; }); patI.array[j]=rf?pAn-PA(rf):pAn;      // patina: dall'ultimo restauro (Teodorico dove stanno i suoi bolli, Belisario nel 536, i papi); la fine della breccia di Totila non è un restauro: il rattoppo è di pietre vecchie
       var suPonteggio=rialzoP||(c>.1&&c<1)||(teod&&TEOD.indexOf(j)>=0)||lavori;
-      if(lavori||rialzoP) cantPapi=true;
+      if((lavori||rialzoP)&&!p.sullAnello) cantPapi=true;      // riserva 866: il ponteggio di un passo che non si disegna non accende la maglia
       if(suPonteggio){ d.position.set(p.x,y,p.z); d.rotation.set(0,p.ang,p.pend); d.scale.set(p.len/Math.cos(p.pend),(rialzoP?HR:altP)*Math.min(1,c+.2),1); } else d.scale.set(0,0,0);      // ponteggio sui tratti che stanno salendo, un poco più alto del muro
       d.updateMatrix(); ponteggi.setMatrixAt(j,d.matrix);
-      if(p.taglio){ zero(tratti,j); zero(merli,j); zero(galleria,j); zero(toppe,j); zero(pali,j); zero(ponteggi,j); }      // il passo che attraversa una porta: il muro accanto sono i PEZZI (qui sotto)
+      if(p.taglio||p.sullAnello){ zero(tratti,j); zero(merli,j); zero(galleria,j); zero(toppe,j); zero(pali,j); zero(ponteggi,j); }      // il passo che attraversa una porta: il muro accanto sono i PEZZI (qui sotto). Riserva 866: anche il passo sull'arco del Castrense, dove il muro è l'anello
       if(p.senzaTorre||p.fiume) zero(torri,j);      // nessuna torre sul muro del Tevere (si veda p.fiume)
     });
     /* i pezzi di cinta accanto alle porte: nella fase della porta dell'anno, con lo stato del passo tagliato da cui vengono */
