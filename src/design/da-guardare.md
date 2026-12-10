@@ -1180,6 +1180,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: dietro le terme di Tito la terrazza di Traiano scende con un muro di mattoni alto fino a 35 metri, perché nel modello Tito sta 38 metri più in basso di Traiano, mentre per Lanciani stavano quasi alla stessa quota (riserva 906, passo di Tito e rilievo); il teatro sta ancora 40 metri fuori dal posto letto (905); dentro il recinto le esedre d'angolo, la natatio e il corpo sono quelli di prima (904); davanti alla facciata nord ci sono case dove Lanciani disegna la Porticus Liviae, che il modello non ha (910); resta un tratto di via senza capo presso la Labicana (907) e la gente delle terme si raccoglie ancora attorno al posto vecchio (908): due file che questo passo non poteva toccare.
 - Non provato: iPhone vero; banco dei tempi a coppie alternate; le scene delle tappe una per una.
 
+## 135. Le terme di Tito alla loro quota, con una sola scala verso il Colosseo (10 dicembre)
+
+- **Che cosa è cambiato**: le terme di Tito stavano alla quota del terreno del modello, solo 8 metri sopra la piazza del Colosseo, con due scale ai lati. Ora stanno su un ripiano 31,5 metri sopra la piazza (i 17,5 metri veri di Lanciani, col rilievo del modello accentuato 1,8 volte), retto verso sud da un muro di mattoni. A nord il corpo coperto, spostato e adattato alla pianta di Palladio; a sud uno spiazzo lastricato chiaro fino al muro sul ciglio; dal mezzo una sola scala larga 12 metri, in due rampe fra due muraglioni, scende alla piazza. La casa che entrava nell'angolo nord-ovest (la tua cattura) non c'è più.
+- Dove: 330 e 800, dalla Velia verso il Colosseo; dalla piazza del Colosseo, al piede della scala, guardando in su; dall'alto sull'Oppio; dalla Labicana.
+- Non a posto: il muro di sostruzione è una parete liscia di mattoni, alta fino a 31 metri verso sud e scoperta per 20-23 metri anche a est, a ovest e a nord, perché il terreno attorno non si poteva alzare senza cambiare quello lontano (riserve 916 e 918); fra Tito e Traiano resta un fosso: il suolo lì sta 23 metri sotto il ripiano di Tito e 38 sotto la terrazza di Traiano (906, 916); il corpo ad archi a metà scala e i portici ai suoi piedi non ci sono (914); gradini più ripidi e piede 4 metri più a nord della fonte (915); le sale del corpo sono quelle comuni (passo e).
+- Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

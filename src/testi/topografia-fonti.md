@@ -4348,3 +4348,30 @@ I resti non fanno un rettangolo esatto: fra l'esedra nord-est e l'angolo sud-ove
 
 **Che cosa sta vicino.** San Pietro in Vincoli a 99 m dal rettangolo nuovo, Santa Lucia in Selci a 118 m, San Martino ai Monti a 185 m, San Clemente a 175 m: fuori. Nessuna via del modello passa entro 40 m dal rettangolo nuovo (il clivo Suburano compreso). La Porticus Liviae il modello non l'ha: le case davanti alla facciata nord stanno sul suo posto (riserva). La pianta delle regioni non cambia (96.100 celle uguali): il punto delle terme resta nella III.
 
+## Terme di Tito, posto e quota (dicembre 2026)
+
+Terme, giro del Colle Oppio, passo (d) (10 dicembre 2026; consegna `src/prove/consegne/consegna-terme-1d-tito-posto.md`). Fonti: fascicolo `src/testi/dossier/terme-e-vie.md`, tabella unica (Tito), §1 e §12.2; GUARDATA la tavola 30 di Lanciani riportata sulla scena (`fur30-tito-riportata.png`: palestre z 5,6-7,7, sale fino a z 10,5 circa, spiazzo fino a z 15,6, scala tratteggiata x 67-70, z 13,8-18). Forma del corpo, sale, altezze e rovina NON toccate (passo e).
+
+| | Prima (HEAD a2949f7) | Dopo | Fonte | Scarto dopo |
+|---|---|---|---|---|
+| Piazza del Colosseo, quota (RM.h a x 60-68, z 20) | 2,458 | 2,458 | — | — |
+| Ripiano di Tito, quota (base del gruppo) | 3,28 (terreno del modello; piano fermo 3,30) | **5,61** (campo nuovo `piano` 5,66) | 16,7 (Palladio), 17,5 (Lanciani 1895), 18 m (Platner) sopra il piano del Colosseo; x 1,8 = 30-32,4 m | dislivello 31,5 m di modello = 17,5 m veri: 0 dalla quota di Lanciani |
+| Terrazza di Traiano | 7,15 | 7,15 (non toccata) | per Lanciani le due terme sul ciglio quasi alla stessa quota | Traiano 15,4 m di modello sopra Tito (prima 38,7) |
+| Asse | x 68,0 | **x 68,3** | x 68,3 | 0 |
+| Corpo coperto | x 63,0-73,0, z 3,25-13,75 (caldarium fino a 15,25) | x 62,5-74,1, z 4,8-10,5 (caldarium fino a 12 circa) | x 62,5-74,1, z 4,8-10,5 | 0 (forma adattata nel modo più semplice: W 11,6, D 5,7, z0 -5,25 in `corpoTerme`) |
+| Spiazzo lastricato | — | fino al muro sul ciglio a z 15,6 (x 62,3-74,3) | z 15,6 | 0 |
+| Ingombro della maglia | x 62,68-73,33, z 3,00-16,55, y 2,28-6,78 | x 62,30-74,30, z 4,50-18,28, y 2,26-9,11 | x 62,3-74,3, z 4,5-19 | — |
+| Scala | due, ai lati del caldarium, larghe 22 m, scendono 4 m | UNA, al centro, larga 12 m, due rampe (71 gradini, ripiano di 5 m, poi fino al suolo), fra due muraglioni, da z 13,8 al piede a z 18,3 | una, 12 m (33¾ piedi), z 13,8-18,7 | piede 4 m più a nord della fonte |
+
+**Perché il piede sta a z 18,3.** Con il rilievo accentuato la scala deve scendere 31,5 m invece di 17,5: con i gradini di 20 x 30 cm il piede finiva a z 20,9, dentro la corona della spianata del Colosseo dove sta la gente (LUOGHI `colosseo` in `js/vita.js`, semiassi 13,5 x 12 attorno a (57; 26): a x 67,55 arriva a z 18,5). La scala comincia ora dentro lo spiazzo, a z 13,8 come nella tavola 30, e ha gradini di 22 x 28 cm (schema).
+
+**Il suolo.** Il ripiano ha il suo piano fermo nella voce (5,625 sull'ingombro). Dei tre piani fermi del 4 dicembre restano `tito` e `titoovest` (stanno sotto la sostruzione; tolti, il suolo saliva fino a 23 m anche a est, a 33-100 m dal ripiano); è tolto solo `titonord`, che teneva a 3,30 il suolo fra Tito e Traiano. Confronto punto per punto (griglia ogni 0,5 unità entro 300 m dal ripiano, 20.576 punti oltre 30 m): 406 punti diversi, tutti fra le due terme a nord-est (x 72-81, z -6..4: fino a +23 m, il suolo sale verso la terrazza di Traiano) e a nord-ovest (x 54-66, z -4..4: fino a +1,1 m, un vertice della maglia che `titonord` teneva basso). Un piano fermo piccolo su quel vertice peggiorava (768 punti, fino a -6 m) ed è stato tolto. Il suolo oltre 300 m: identico (somma di controllo). Fra Tito e Traiano a x 68 il suolo resta a 3,30: accorciando il piano `tito` sale solo a 3,95 e cambia la maglia di Traiano, perciò non lo si è fatto.
+
+**Maglie vicine (vertice per vertice, nel 300).** Traiano, Ludus Magnus, meta Sudans, Castra Misenatium, arco di Costantino, Venere e Roma: identiche. Colosseo: 132 vertici su 106.440 diversi, tutti del lastricato a x 59,8-62,2, z 16,9-17,9 (a 20-25 m dal ripiano), scesi al massimo di 6 cm perché il suolo lì è sceso.
+
+**Case.** 2.398 -> 2.397: tolta (65,30; 1,98), la casa dentro l'angolo nord-ovest del corpo (cattura dell'utente; riserva 911). Nessuna nata. (57,51; 0,52), a 54 m: 3,500 -> 3,516 di quota. Le 2.386 case a più di 150 m dall'ingombro: identiche (posto, misure, verso, tipo). `contaCase` [675,...] -> [674,...].
+
+**Vie.** La più vicina resta la Labicana (strada 5) a 30 m dall'ingombro, a (75; 21,9): non toccata (il suolo lì è quello di prima).
+
+**Collaudo.** A mano, HEAD contro albero nella stessa ora (235, 410, 550, 852): classi uguali di numero; scale nessun caso di Tito; ingressi «nessuna via entro 30 m» prima e dopo (riserva 639); gente che balla (riserva 921). Peso: disegni +3, +3, +5 in 300, 550, 800, tutti barche del Tevere a 2,6 km entrate nell'inquadratura (elenco disegno per disegno); Tito resta un disegno, 3.932 -> 4.290 triangoli. `gira.mjs --svelto` (22:20): nessuna classe peggiorata, disegni +0 contro la base.
+
