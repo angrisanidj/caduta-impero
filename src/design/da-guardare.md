@@ -1166,6 +1166,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: la scarpata di terra al posto delle file alte della cavea è un piano liscio (S, riserva 894); nel 599-600 e nel 749-750 il cambio è di colpo; la cisterna prende la tinta «abbandonato» nel 550 col palazzo e non nel 537 (riserva 895); sulle cime nuove non nasce verde nuovo (riserva 896); il parco non diventa campi né pascolo dopo il 590 come dice il fascicolo, perché il progetto non ha un modo di disegnarli (riserva 672); in una camera della cisterna nell'852 spunta un albero del parco (prima bucava la copertura).
 - Non provato: iPhone vero; banco dei tempi a coppie alternate; il clic dalla pagina pubblicata.
 
+## 133. Le terme Eleniane, nella valletta a ovest della cisterna (10 dicembre)
+
+- **Che cosa è cambiato**: le terme Eleniane, che mancavano, stanno ora nella parte ovest del parco del palazzo Sessoriano, a circa 21 metri dalla facciata a nicchie della cisterna. La pianta è quella di Palladio, posata da Lanciani sui ruderi: un frigidario a sei crociere (la sala più alta, circa 19 metri), una sala lunga, due sale a nord-ovest, una fila di sale calde verso sud-ovest con un colonnato e due absidi (la grande è il calidario). Ingresso con colonne verso la cisterna. Muri di mattoni con archi in basso, volte e catini. Dal 537 abbandonate, dal 600 spogliate: nell'800 rovina in piedi, con muri e volte, verde ed edera. Un clic apre la scheda.
+- Dove: 330 e 800, vista del Sessorio: dall'alto sulla cisterna e sul parco a ovest; da terra davanti alla facciata della cisterna, guardando l'ingresso con le colonne; da terra a sud-ovest, davanti all'abside grande; lungo il colonnato della fila.
+- Non a posto: il posto è giusto solo entro 12-20 metri (riserva 898); la forma viene da una pianta senza scala e le sale non sono disegnate dentro i corpi (899); altezze, volte, colonne e archi sono schema (900); nell'800 le terme sono intere, solo più scure e verdi: nessuna fonte letta dice come erano allora, e la regola del progetto per le terme tiene le volte (901); la strada a est della cisterna sta alla quota delle terme invece che 5 metri più in alto (867, 902); i muri sono gusci lisci con le facce a spicchi sulle absidi; nessun sentiero porta all'ingresso (903); dal viale, sulle cime dei muri negli anni tardi, ciuffi di verde visti da sotto sembrano lastre chiare.
+- Non provato: iPhone vero; banco dei tempi a coppie alternate; il clic dalla pagina pubblicata.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

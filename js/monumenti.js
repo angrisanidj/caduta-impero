@@ -4953,6 +4953,7 @@ var M=[
     function libero(x,z){ var i, q; if(RM.distStrade(x,z)<1.3 || RM.distLinea(x,z,RM.MURA,true)<1.2) return false;
       if(Math.hypot(x-RM.HORTI[6][0],z-RM.HORTI[6][1])<RM.HORTI[6][2]+.3) return false;      // dentro il giro degli Horti Spei Veteris pianta horti()
       if(RM.sessorioIngombro(x,z,.5)) return false;      // le sale del palazzo e la cisterna
+      if(termeElenaDentro(x,z,.2)) return false;      // 10 dicembre 2026 (punto 9): le terme Eleniane, e 2 m attorno
       for(i=0;i<VS.length;i++) if(dSeg(x,z,VS[i])<VS[i][4]/2+.35) return false;
       for(i=0;i<AQ.length;i++) if(Math.hypot(x-AQ[i].x,z-AQ[i].z)<1) return false;
       for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(q.h==null) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.3) return false; }
@@ -5158,8 +5159,74 @@ var M=[
     function vF2(u,y,w,h,q){ B.vano(u,y,VF-VC+.005,1,0,w,h,q); }
     [-.4,1.1].forEach(function(u){ vF2(u,g(u,VF),.13,.24); });      // una porta per casa
     [-1.6,-1.2,-.75,-.1,.15,.55,1.0,1.35,1.7].forEach(function(u){ vF2(u,g(u,VF)+.31,.08,.1,true); });      // le finestre del piano di sopra
- }}
+ }},
+ /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; termeElena, dopo l'elenco): nella valletta a ovest della cisterna, dentro il parco del palazzo (Lanciani). */
+ {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:237.826, z:28.884, ry:-.74360, fa:function(B){ termeElena(B); }}      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var)
 ];
+/* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; fascicoli src/testi/dossier/terme-e-vie.md, sezioni 8 bis e S6, e sessorio.md, tabella unica; tabella dei corpi in
+   src/testi/topografia-fonti.md, «Terme Eleniane, costruzione»). La pianta è quella di Palladio (Bertotti Scamozzi, tav. XVII, la pianta di sopra), che Lanciani posò sui ruderi
+   della vigna Conti (Forma Urbis, tavv. 31 e 32; Palladino 1996 conferma): riportata qui con sei punti sulle due tavole riportate (scarti 0,8-2,8 m; il riporto delle tavole
+   sbaglia di 12-20 m). Le coordinate dei corpi sono in pixel del ritaglio della pianta (src/prove/gsess/punto9/zpal.png): TEL_S unità per pixel, origine nel pixel (530, 430);
+   x locale = destra della pianta (42,6 gradi a sud di est), z locale = giù nella pianta (verso sud-ovest). Il «su» della pianta guarda a nord-est, verso la facciata della
+   cisterna: è l'ingresso a est di Palladino. Altezze, volte, aperture, colonne: schema (detto in scheda). I muri seguono il suolo a tratti di 5 m (il terreno non si tocca). */
+var TEL_X=237.826, TEL_Z=28.884, TEL_RY=-.74360, TEL_S=.0077331;
+var TEL_CORPI=[      // [x0, x1, y0, y1 in pixel della pianta; muri sopra il suolo più alto; volta: 'c' crociere, 'u' a botte lungo x, 'v' a botte lungo z, 'u2' due botti lungo x]
+  [165,525,55,355,1.45,'c'],      // il frigidario: la sala a sei crociere su pilastri e colonne (Palladino: «grande frigidario ornato di colonne»)
+  [165,525,356,499,1.0,'u'],      // la sala lunga fra il frigidario e le sale calde (nella pianta la volta di traverso «75 7»)
+  [15,163,90,400,.85,'v'],      // le due sale a nord-ovest (Palladino: «due sale rettangolari, spogliatoi?»)
+  [100,299,501,745,1.0,'v'],      // la sala absidata in capo alla fila (il calidario: nome ipotesi)
+  [301,549,501,790,.8,'u2'],      // le sale di mezzo della fila
+  [551,940,621,790,.95,'u'],      // la sala a nicchie e quella dopo
+  [551,940,501,619,.8,'u']];      // le sale verso il frigidario, con l'abside in fondo
+function telL(px,py){ return [(px-530)*TEL_S,(py-430)*TEL_S]; }      // pixel della pianta -> coordinate locali della voce
+function termeElenaDentro(x,z,m){ var c=Math.cos(TEL_RY), s=Math.sin(TEL_RY), dx=x-TEL_X, dz=z-TEL_Z, u=dx*c-dz*s, v=dx*s+dz*c, i, q, a, b;      // dentro i muri delle terme (più il margine m)? per gli alberi del parco
+  for(i=0;i<TEL_CORPI.length;i++){ q=TEL_CORPI[i]; a=telL(q[0],q[2]); b=telL(q[1],q[3]); if(u>a[0]-m&&u<b[0]+m&&v>a[1]-m&&v<b[1]+m) return true; }
+  a=telL(205,745); if(Math.hypot((u-a[0])/(.773+m),(v-a[1])/(.464+m))<1) return true;      // l'abside del calidario
+  a=telL(940,560); if(Math.hypot(u-a[0],v-a[1])<.464+m) return true;      // l'abside in fondo alla fila
+  a=telL(150,20); b=telL(540,55); if(u>a[0]-m&&u<b[0]+m&&v>a[1]-m&&v<b[1]+m) return true;      // il colonnato dell'ingresso
+  a=telL(335,790); b=telL(915,815); return u>a[0]-m&&u<b[0]+m&&v>a[1]-m&&v<b[1]+m; }      // il colonnato della fila
+function termeElena(B){
+  var X=TEL_X, Z=TEL_Z, c=Math.cos(TEL_RY), s=Math.sin(TEL_RY), Y0=RM.hGrezza(X,Z)-.1, PICC=!!RM.piccolo, MT=P.mattone, VT=P.cocci, PASSO=PICC?1:.5, PI=Math.PI;      // VT: il dorso delle volte, di cocciopesto (schema)
+  function g(u,v){ return RM.hSuolo(X+u*c+v*s,Z-u*s+v*c)-Y0; }      // il suolo sotto il punto locale (u, v), in quota locale
+  function gMax(u0,v0,u1,v1){ var m=-1e9, i, j; for(i=0;i<=4;i++) for(j=0;j<=4;j++) m=Math.max(m,g(u0+(u1-u0)*i/4,v0+(v1-v0)*j/4)); return m; }
+  function muro(u0,v0,u1,v1,yT,col){ var L=Math.hypot(u1-u0,v1-v0), n=Math.max(1,Math.ceil(L/PASSO)), k;      // una parete dal suolo (piede 2 cm sotto, a tratti) fino a yT; faccia a destra del verso (u0,v0) -> (u1,v1)
+    for(k=0;k<n;k++){ var ua=u0+(u1-u0)*k/n, va=v0+(v1-v0)*k/n, ub=u0+(u1-u0)*(k+1)/n, vb=v0+(v1-v0)*(k+1)/n;
+      B.quad([ua,g(ua,va)-.002,va],[ub,g(ub,vb)-.002,vb],[ub,yT,vb],[ua,yT,va],col||MT); } }
+  function archi(u0,v0,u1,v1,yb,quanti,h,w){ if(!PICC) B.aperture(u0,v0,u1,v1,quanti,yb,h,w); }      // i grandi archi dei muri (Giovannoli 1615, detto da Palladino: non guardato); posti e misure schema
+  function catino(r,sx,sy,sz,x,y,z,phi0){ var q=new THREE.SphereGeometry(1,PICC?6:10,PICC?3:5,phi0,PI,0,PI/2); q.scale(sx*r,sy*r,sz*r); q.translate(x,y,z); B.geo(q,VT); }      // mezza cupola (le absidi)
+  TEL_CORPI.forEach(function(q,i){ var a=telL(q[0],q[2]), b=telL(q[1],q[3]), u0=a[0], v0=a[1], u1=b[0], v1=b[1], w=u1-u0, d=v1-v0, um=(u0+u1)/2, vm=(v0+v1)/2;
+    var yb=gMax(u0,v0,u1,v1), yT=yb+q[4], rr=q[5]==='c'?w/6:q[5]==='u'?d/2:q[5]==='v'?w/2:d/4, yW=yT+.4*rr;      // yW: i muri salgono sopra l'imposta per i rinfianchi delle volte (piano di cocciopesto), e da fuori della volta si vede solo la parte alta (schema)
+    B.quad([u0,yW,v1],[u1,yW,v1],[u1,yW,v0],[u0,yW,v0],VT);      // il piano dei rinfianchi
+    if(i===3){ muro(u0,v0,u1,v0,yW); muro(u1,v1,u1,v0,yW); muro(u0,v0,u0,v1,yW);      // il calidario: tre lati dritti e l'abside a segmento sul lato sud-ovest (mezza ellisse: 15,5 m di corda, 4,6 di freccia)
+      var ap=telL(205,745), A=.773, Bv=.464, N=PICC?6:10, k; for(k=0;k<N;k++){ var t0=PI*k/N, t1=PI*(k+1)/N; muro(ap[0]+A*Math.cos(t1),ap[1]+Bv*Math.sin(t1),ap[0]+A*Math.cos(t0),ap[1]+Bv*Math.sin(t0),yW);
+        B.tri([ap[0],yW,ap[1]],[ap[0]+A*Math.cos(t1),yW,ap[1]+Bv*Math.sin(t1)],[ap[0]+A*Math.cos(t0),yW,ap[1]+Bv*Math.sin(t0)],VT); }      // il piano dei rinfianchi sull'abside
+      catino(1,A,.62,Bv,ap[0],yT,ap[1],0);
+      if(!PICC) B.dentro(ap[0],0,ap[1],0,function(B){ B.fornici(RM.ellisse(A,Bv,8,PI,0),g(ap[0],ap[1]+Bv)+.38,.36,.5,2,false); });      // i finestroni dell'abside, verso il sole (schema)
+    }
+    else { muro(u0,v1,u1,v1,yW); muro(u1,v1,u1,v0,yW); muro(u1,v0,u0,v0,yW); muro(u0,v0,u0,v1,yW); }
+    if(q[5]==='c'){ var r3=w/6; for(var j=-1;j<=1;j++) B.volta(d+.02,r3,um+j*w/3,yT,vm,VT,PI/2);      // tre crociere da fuori: tre botti di traverso e una lungo la sala, col colmo alla stessa quota (come corpoTerme)
+      B.volta(w+.02,d/2-.01,um,yT+r3-d/2+.01,vm,VT); }      // la botte lunga 1 cm dentro i muri: sotto l'imposta resta nascosta e non tocca la faccia dei muri
+    else if(q[5]==='u') B.volta(w+.02,d/2,um,yT,vm,VT);
+    else if(q[5]==='v') B.volta(d+.02,w/2,um,yT,vm,VT,PI/2);
+    else { B.volta(w+.02,d/4,um,yT,v0+d/4,VT); B.volta(w+.02,d/4,um,yT,v1-d/4,VT); }
+    var nU=Math.max(2,Math.round(w/.95)), nV=Math.max(2,Math.round(d/.95)), ya=yb+.12, ha=Math.min(.55,q[4]*.55);      // gli archi: in basso le porte e i passaggi, una fila per lato
+    if(i!==3) archi(u0,v1,u1,v1,ya,nU,ha,w/nU*.5);
+    archi(u1,v0,u0,v0,ya,nU,ha,w/nU*.5); archi(u1,v1,u1,v0,ya,nV,ha,d/nV*.5); archi(u0,v0,u0,v1,ya,nV,ha,d/nV*.5);
+    if(i===6){ var ab=telL(940,560), R=.464, M2=PICC?5:8, h; for(h=0;h<M2;h++){ var a0=-PI/2+PI*h/M2, a1=-PI/2+PI*(h+1)/M2;      // l'abside in fondo alla fila, verso sud-est (sulla tav. 32 di Lanciani)
+        muro(u1+R*Math.cos(a1),ab[1]+R*Math.sin(a1),u1+R*Math.cos(a0),ab[1]+R*Math.sin(a0),yW);
+        B.tri([u1,yW,ab[1]],[u1+R*Math.cos(a1),yW,ab[1]+R*Math.sin(a1)],[u1+R*Math.cos(a0),yW,ab[1]+R*Math.sin(a0)],VT); }
+      catino(R,1,.9,1,u1,yT,ab[1],PI/2); }
+  });
+  /* i due colonnati (schema): all'ingresso, davanti al frigidario verso la cisterna (Palladino: «ingresso colonnato»; nella pianta di Palladio lì ci sono pilastri), e lungo la fila
+     delle sale verso sud-ovest (i punti di Palladio e di Lanciani). Stilobate di travertino che segue il suolo, colonne alte 6-7 m, architrave */
+  function colonnato(px0,px1,py,py0,py1,quante,h,r){ var a=telL(px0,py0), b=telL(px1,py1), m=telL(0,py)[1], yb=gMax(a[0],a[1],b[0],b[1])+.03;
+    var TV=P.travertino; muro(a[0],b[1],b[0],b[1],yb,TV); muro(b[0],b[1],b[0],a[1],yb,TV); muro(b[0],a[1],a[0],a[1],yb,TV); muro(a[0],a[1],a[0],b[1],yb,TV);
+    B.scatola(b[0]-a[0],.004,b[1]-a[1],(a[0]+b[0])/2,yb-.004,(a[1]+b[1])/2,P.travertino);
+    var e=(b[0]-a[0])/(quante*2+2); B.colonne(a[0]+e*1.5,m,b[0]-e*1.5,m,quante,h,r,yb,P.marmo);
+    B.scatola(b[0]-a[0]-e,.07,.12,(a[0]+b[0])/2,yb+h,m,P.travertino); }
+  colonnato(150,540,37,20,54,PICC?4:8,.66,.05);
+  colonnato(335,915,803,791,815,PICC?6:14,.56,.045);
+}
 /* L'aula del concilio di Leone III (giro «Basiliche ter», 7 dicembre 2026) NON è nel modello: la «Aula Concilii» della ICHNOGRAPHIA di Rasponi (1656, n432), riportata sulla scena
    (scarto 6-14 m), cade attraverso la via 13 (via del Laterano, il cardine dei Castra Nova), che in src/roma/genera.mjs non ha un anno di fine: una sala sopra la via peggiorava il
    collaudo (strade.dentroMonumenti). Misure dalla tavola: circa 48 x 18,6 m, abside a sud, centro a (166,7; 66,3), asse nord-sud. Si mette quando la via avrà un anno di fine. */
@@ -5762,7 +5829,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
   hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
-  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null};      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)
+  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null};      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
 /* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto
@@ -6159,7 +6226,7 @@ var TENUTA={colosseo:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollo
    k 0 per le coperture di calcestruzzo, volte e cupole, che il modello non fa cadere senza una fonte (i coppi sopra le volte restano dov'erano); da: per i tetti di bronzo gli
    anni si contano dallo spoglio, perché finché il bronzo c'è il legno resta asciutto (foro di Traiano: «its roof was of timber covered with bronze», Pausania in Platner e Ashby;
    Venere e Roma: «covered with gilt tiles», Platner e Ashby; tutte e due spogliate nel 663, anno del modello). Massenzio ha la sua geometria del dorso delle volte (dal 630). */
-var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0},
+var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0}, termeelena:{k:0},
   forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
 /* Quale parte cade, dove una fonte letta lo dice (26 novembre 2026; lo shader in taglio e rmCrollo, js/costruttore.js). zona: [dx, dz, da, a] in coordinate del monumento,
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,

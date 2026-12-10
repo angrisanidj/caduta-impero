@@ -4292,3 +4292,30 @@ Consegna `src/prove/consegne/consegna-sessorio-8b-rovina.md`; passi in `src/prov
 | Parco (`hortisessoriani`) | dopo il 590 zona «essenzialmente disabitata», «a coltura e forse a pascolo» (Paterna, p. 818) | nulla di nuovo: prato e alberi inselvatichiti | non disegnato: manca un modo per disegnare campi dentro una voce (riserva 672) |
 | Circo e obelisco | obelisco «abbattuto dai Goti nel 547» (Paterna, senza la fonte antica): da non usare | nulla di nuovo: obelisco in piedi fino all'852 | riserva 897 |
 
+## Terme Eleniane, costruzione (dicembre 2026)
+
+Sessorio, punto 9 (10 dicembre 2026, subagente; consegna `src/prove/consegne/consegna-sessorio-9-terme.md`; passi T1-T… in `src/prove/gsess/passi.md`). Voce nuova `termeelena` in fondo a `M`.
+
+**Fonti guardate.** Lanciani, FUR tav. 31 (ritaglio `src/prove/da-scratchpad/ricterme/img/c31el.jpg`) e tav. 32 (`c32el.jpg`), riportate con i quattro punti di `dati/p32.json` (similitudine: 0,250 m per pixel della tavola, 1,6°, resti 6-14 m); la tav. 31 attaccata alla 32 sul bordo (x32 = x31 - 3465), controllata con via di Santa Croce, che sulle due tavole si incontra entro circa 2,5 m. Palladio, Bertotti Scamozzi tav. XVII (`dl/pal/n102.jpg`), la pianta di sopra (quella che Lanciani posò sul posto: le stesse sale, la croce, la sala curva, i due colonnati). NON su disco e quindi NON guardata: la fig. 1 di Palladino (riquadro di circa 100 x 115 m, girato rispetto alle vie). Non guardate: fig. 3 di Palladino, incisione di Giovannoli (1615).
+
+**Riporto della pianta di Palladio** sulla tav. 31-32 riportata, sei punti (pixel del ritaglio `src/prove/gsess/punto9/zpal.png` -> scena): croce al capo della fila (520, 515) -> (237,27; 29,45); fondo dell'arco della sala curva (205, 800) -> (234,05; 29,40); prima colonna della fila (345, 770) -> (234,94; 29,75); ultima colonna (905, 775) -> (238,00; 32,90); centro dell'abside in fondo, che Lanciani disegna sulla tav. 32 (955, 570) -> (239,68; 31,68); angolo nord della sala nord-ovest (15, 95) -> (236,73; 24,27). Similitudine: 0,0773 m per pixel, rotazione 42,6°; scarti 0,8-2,8 m (l'abside della tav. 32 2,8 m). A questi si somma l'errore del riporto delle tavole (12-20 m, sezione 8 bis del fascicolo). La pianta di Palladio orizzontale corre a 42,6° a sud di est; il suo «su» guarda a nord-est, verso la facciata della cisterna (che guarda a sud-ovest): è l'«ingresso a est» di Palladino.
+
+**Corpi (centro in coordinate di scena; misure dalla pianta riportata).** Gradi: L letto, P posto, F forma da pianta, S schema.
+
+| Corpo | Centro | Misure | Grado | Note |
+|---|---|---|---|---|
+| frigidario, sala a sei crociere su pilastri e colonne | (237,95; 26,63) | 27,8 x 23,2 m | P, F (pianta), L (Palladino: «grande frigidario ornato di colonne»), S (alto 14,5 m all'imposta, colmo 19,1 m; crociere da fuori come in `corpoTerme`) | la sala più alta |
+| sala lunga fra frigidario e sale calde | (236,79; 27,90) | 27,8 x 11,1 m | P, F; S (alta 10 m, botte) | nella pianta una volta di traverso con la scritta «75 7»; separarla dal frigidario è lettura nostra |
+| due sale a nord-ovest | (236,28; 25,52) | 11,4 x 24,0 m | P, F; L (Palladino: «due sale rettangolari (spogliatoi?)»); S (8,5 m, botte) | un corpo solo nel modello |
+| calidario, sala absidata in capo alla fila | (234,93; 28,25) | 15,4 x 18,9 m, abside a segmento di 15,5 m di corda e 4,6 di freccia | P, F; nome S (Palladino dice il calidario absidato «in fondo» alle sale calde: delle due absidi scegliamo la grande, verso sud-ovest); S (10 m, botte, catino) | |
+| sale di mezzo della fila | (236,10; 29,56) | 19,2 x 22,3 m | P, F; S (8 m, due botti) | |
+| sala a nicchie e la sala dopo | (237,61; 31,58) | 30,1 x 13,1 m | P, F; S (9,5 m, botte) | |
+| sale verso il frigidario, con l'abside verso sud-est | (238,37; 30,75); abside (239,48; 31,77) | 30,1 x 9,1 m; abside r 4,6 m | P, F (l'abside sta sulla tav. 32); S (8 m, botte, catino) | |
+| colonnato d'ingresso, verso la cisterna | (238,83; 25,68) | 30 m, 8 colonne alte 6,6 m | L (Palladino: «ingresso colonnato»), S (Palladio lì disegna pilastri: numero e altezza delle colonne nostri) | |
+| colonnato della fila, verso sud-ovest | (236,41; 31,50) | 45 m, 14 colonne alte 5,6 m | P, F (i punti di Palladio e di Lanciani), S (altezze) | |
+| muri | — | — | C (Giovannoli 1615, detto da Palladino: «muri di mattoni con grandi archi»; non guardato) | archi a schema, in basso su ogni lato |
+
+**Misure sul modello** (`src/prove/gsess/punto9/m-prima.txt`, `md-h.txt`, `md-w.txt`). Suolo su 231-242 x 22-36 da 5,96 a 5,76 (pendenza circa 1,7 cm per metro, nessun gradino); i muri seguono il suolo a tratti di 5 m: piede sepolto al più 2 cm, mai sospeso. Distanza minima fra le maglie delle terme e della cisterna: 21,35 m (fra la fronte del frigidario e la facciata a nicchie, 24-27 m). Nessuna casa, via, zona col piano o viale nel posto; case 2.385 identiche; alberi del parco 184, nessuno dentro le terme o a meno di 2 m (i cinque più vicini sono fichi e olmi nati dopo il 545 a est e a sud). Voce: 2.594 triangoli, 1.134 sui telefoni.
+
+**Quota.** Fonti (tabella unica del fascicolo `sessorio.md`): a est della cisterna la cresta (47,06-47,15 m) sta circa 1,3 m sopra la strada antica (45,68-45,78); la facciata ovest, verso le terme, è a vista per oltre 6 m. Le terme stavano quindi al piede di quella facciata, circa 40-41 m, cioè circa 5 m sotto la strada antica a est. Nel modello il suolo qui è piano: le terme stanno al piede della facciata della cisterna (giusto rispetto a lei), ma il viale a est sta alla stessa quota invece che circa 5 m più in alto (riserva 867, da fare col rilievo).
+
