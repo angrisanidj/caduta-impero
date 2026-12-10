@@ -313,6 +313,12 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
        Negli orti tutto va più in fretta (si sgombra). I tempi sono una resa: nessuna fonte letta dice quanto resta in piedi una casa lasciata. */
     var fr=b.fato===2?.65:1; b.t1=(12+22*b.sfasa)*fr; b.t2=b.t1+(22+30*b.tono)*fr;
     b.bassa0=1-.42*RM.sfuma(470,720,b.lasciato+b.sfasa*12);                   // l'altezza della casa quando fu lasciata: le case a più piani lasciano il posto a case basse (si veda aggiorna)
+    /* 10 dicembre 2026 (riserva 913): una casa incassata nel colle che dal 470 si abbassa come le altre finiva col pendio a monte a meno di 3 m dalla cima del muro, o sopra
+       (sette case in tutta la città; il collaudo ne contava una o due secondo l'anno d'abbandono, che si sposta di poco ogni volta che cambia il numero delle case).
+       b.kMonte: l'altezza sotto la quale la casa non scende, quella che tiene la cima del muro 3 m sopra il suolo a monte, come quando fu posata (si veda «Le case sui pendii»).
+       Vale da abitata (aggiorna) e da lasciata (bassa0). Dipende solo dal terreno e dall'altezza della casa. Schema. */
+    b.kMonte=0; if(b.incassata && b.yMonte!=null && b.alt>0) b.kMonte=Math.max(0,Math.min(1,((b.yMonte-b.y+(b.tipo===3?.02:.06)+.42)/.72-.15)/b.alt));      // .42: i 3 m, i 9 cm fra soglia e cima, 3 cm di margine sul conto del collaudo
+    if(b.bassa0<b.kMonte) b.bassa0=b.kMonte;
     b.anello=!sullaVia({x:b.x,z:b.z,ry:b.ry,w:b.w*1.24,d:b.d*1.24});          // c'è posto per i rovi fuori dai muri senza toccare una strada
   });
   /* Orti e vigne attestati dentro le mura, accanto alle case abitate (src/testi/vita-roma-fonti.md, «Orti, vigne, pascoli e rovine dentro le mura»): dall'anno della fonte,
@@ -1502,7 +1508,7 @@ RM.accessiCerca=function(ids,maxl,porte){      // porte (giro A): [{id,x,z,dx,dz
   return out; };
 /* La tabella (fatta con RM.accessiCerca il 5 dicembre 2026 sui monumenti che il collaudo dava senza ingresso): [monumento, x e z dell'ingresso, x e z dove il tratto arriva alla
    via o al vicolo]. DA RIFARE se cambiano vie, case, zone dei monumenti o ingressi (js/monumenti.js, INGRESSI). */
-var ACCESSI=[["vespasiano",-12.08,-1.55,-11.21,-0.59],["domusaugustana",33.38,59.25,37.83,60.4],["odeon",-88.78,-50.45,-85.78,-50.45],["traiano",102.07,25.47,102.07,27.77],
+var ACCESSI=[["vespasiano",-12.08,-1.55,-11.21,-0.59],["domusaugustana",33.38,59.25,37.83,60.4],["odeon",-88.78,-50.45,-85.78,-50.45],
   ["scholae",-196,-92.92,-190.46,-89.72],["balbo",-47.51,-26.47,-48.52,-30.24],["termeagrippa",-74.13,-53.13,-75.17,-57],["argentari",-19.35,33.1,-21.4,29.54],
   ["ottaviapropileo",-56.35,0.93,-62.18,2.72],["saepta",-54.85,-48.35,-53.22,-46.72],["esquilino",131.55,-16.25,125.85,-16.25],["statiovigilum1",-28.24,-68,-31.23,-66.61],
   ["castraperegrina",87.2,91.49,88.53,90.42],["castramisenatium",111.39,23.2,114.1,22.49],["horreaagrippiana",-0.6,16.63,-2.44,13.65],
@@ -1851,7 +1857,7 @@ function scriviCasa(i,ctx){
     var qF=b.ortoDal && anno>=b.ortoDal && eta>15?1:0;
     q=Math.max(b.orto?RM.sfuma(50,120,eta):0,qF)*v; b.q0=q;
     b.alb=b.orto?q:Math.max(.8*qF*v,RM.sfuma(15,30,eta)*(.15+.85*RM.sfuma(20,300,eta))*v);   // negli orti alberi coltivati; altrove fichi e olmi nati da soli, più alti quanto più vecchio è l'abbandono (ipotesi)
-    var Y=b.alt*(b.nasce?1:a>.5?bassa:b.bassa0)+.15, s1=0, s2=0, hT=1;
+    var Y=b.alt*(b.nasce?1:a>.5?Math.max(bassa,b.kMonte||0):b.bassa0)+.15, s1=0, s2=0, hT=1;
     if(inPiedi){ s1=RM.sfuma(0,b.t1,eta); s2=RM.sfuma(b.t1,b.t2,eta);
       var hFine=Math.min(1,altezzaMuri(b,b.t2,anno)*.85/Y);                                  // dove arrivano i muri spezzati alla fine: l'altezza della rovina che prende il suo posto
       hT=1-(1-hFine)*RM.sfuma(b.t1+.3*(b.t2-b.t1),b.t2,eta); }

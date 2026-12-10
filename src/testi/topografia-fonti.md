@@ -4319,3 +4319,32 @@ Sessorio, punto 9 (10 dicembre 2026, subagente; consegna `src/prove/consegne/con
 
 **Quota.** Fonti (tabella unica del fascicolo `sessorio.md`): a est della cisterna la cresta (47,06-47,15 m) sta circa 1,3 m sopra la strada antica (45,68-45,78); la facciata ovest, verso le terme, è a vista per oltre 6 m. Le terme stavano quindi al piede di quella facciata, circa 40-41 m, cioè circa 5 m sotto la strada antica a est. Nel modello il suolo qui è piano: le terme stanno al piede della facciata della cisterna (giusto rispetto a lei), ma il viale a est sta alla stessa quota invece che circa 5 m più in alto (riserva 867, da fare col rilievo).
 
+## Terme di Traiano, posto (dicembre 2026)
+
+Terme, giro del Colle Oppio, passo (a) (10 dicembre 2026; consegna `src/prove/consegne/consegna-terme-1a-traiano-posto.md`). Si sposta SOLO il posto e il recinto; forma, esedra-teatro, altezze e rovina sono dei passi dopo. Fonti: fascicolo `src/testi/dossier/terme-e-vie.md`, tabella unica (Traiano), §2 (Lanciani, Forma Urbis tavole 23 e 30 riportate, 3,5 e 5-7 m), parte A dell'archivio della sera del 9 dicembre (Cozza 1985, fig. 41 riportata, 1-2 m sui contorni). Misure: Platner e Ashby, «280 by 210 metres» senza le esedre, asse a 30° dal meridiano.
+
+**Il rettangolo nuovo.** 280 x 210 m, ry -0,524 (invariato). Centro adattato ai minimi quadrati con misure e verso fissi: l'esedra nord-est (104,5; -3,1) sull'angolo nord-est, l'angolo esterno sud-ovest (68,3; 0,5) e l'esedra sud-ovest (OSM 201942840, (71,4; 0,3)) sull'angolo sud-ovest, la natatio di Lanciani (mezzo fra (89; -10) e (97; -3), cioè (93; -6,5)) sull'asse (solo di traverso, peso un quarto). Risultato **(87,73; -1,15)**, 9 m dal punto della tabella unica (87,0; -0,5) e 3 m da quello di Lanciani (87,5; -1,3). L'esedra nord e la rovina sud-est sono controlli, non entrano nel conto. Angoli: NE (105,1; -3,2), NO (80,9; -17,2), SO (70,4; 0,9), SE (94,6; 14,9). Il punto della voce è ora il centro del recinto (prima stava 19 m a sud del mezzo del disegno).
+
+| Resto | Punto (scena) | Con che cosa del modello | Scarto prima | Scarto dopo |
+|---|---|---|---|---|
+| Esedra nord-est (Cozza = Lanciani = OSM 13162787) | (104,5; -3,1) | angolo NE del recinto | 132 m | **6 m** |
+| | | esedra NE del modello (centro sul fianco, 40 m dall'angolo) | 116 m | 36 m (forma: passo dopo) |
+| Angolo esterno sud-ovest (Cozza) | (68,3; 0,5) | angolo SO | 128 m | **21 m** |
+| Esedra sud-ovest (OSM 201942840) | (71,4; 0,3) | angolo SO / esedra SO del modello | 105 / 103 m | 12 / 28 m |
+| Esedra sud-ovest (Cozza) | (71,8; -1,7) | angolo SO / esedra SO del modello | 117 / 109 m | 30 / **8 m** |
+| Angolo nord (Cozza, dove il muro gira, esedra compresa) | (82,0; -18,0) | angolo NO | 115 m | 14 m |
+| Esedra nord (Cozza) | (84,9; -15,7) | angolo NO / esedra NO del modello | 87 / 68 m | 43 / 63 m (sta fuori dalla linea della facciata: forma) |
+| Rovina sud-est (OSM 201944797, debole) | (95; 14,5) | angolo SE | 109 m | **6 m** |
+| Natatio (Lanciani, mezzo) | (93; -6,5) | frigidarium del modello (15 m dietro la facciata) | 121 m | 26 m (19 m di traverso: la natatio vera è 80 x 60 m, quella del modello 64 x 30: forma) |
+| Fondo del teatro (Cozza; Lanciani e OSM 201933488) | (82,5; 15,0); (83; 14,4) | apice dell'esedra-teatro | 73; 71 m | 43; 40 m (riserva T1: il teatro va rifatto dal mezzo del lato sud, passo b) |
+
+I resti non fanno un rettangolo esatto: fra l'esedra nord-est e l'angolo sud-ovest la diagonale è 364 m contro i 350 di 280 x 210 (Lanciani misura il lato sud 289 m). Il recinto di Platner resta, e i 14 m si spartiscono fra i due angoli.
+
+**Che cosa si è spostato e come.** In `js/monumenti.js`: la voce `traiano` da (97,4; 3,7) a (87,73; -1,15) (9,7 unità verso ovest, 4,85 verso nord: 108 m); in `termeTraiano()` `zN` da -16,35 a -10,5 e `zS` da 12,6 a 10,5 (profondità da 290 a 210 m; i muri dei fianchi più corti di 80 m, le quattro esedre alla stessa distanza dai capi); il corpo centrale `D` da 19,5 a 17,5 (nel recinto più corto il caldarium sarebbe uscito 4 m oltre il muro sud; ora ne resta a 16 m); zone del piano `[0,.93,[12,7.57],3.5]` e `[0,14.9,2.4,1.5]` (il teatro), `libere` `[0,.93,[12,7.57],4.4]`; la terrazza di mattoni (`zoccolo`) da z -10,5 a 10,5 (prima fino al fondo del teatro su tutta la larghezza, 37 m oltre il muro: sarebbe entrata nelle terme di Tito); i muri curvi sotto il teatro su `zS`; `FERMI_TAB.traiano` `[0,1.76,16.6,12.5,0,-.06]` (da z -10,74 a 14,26: dalla facciata al fondo del teatro, come prima). La quota non cambia: il terreno grezzo è 7,20 sia al centro vecchio sia al nuovo (pianoro dell'Oppio), quota della voce 7,15.
+
+**Il terreno.** Il recinto nuovo prende il pianoro solo nella metà nord-est: verso sud-ovest il terreno grezzo del modello scende a 3,69 (la valle del Colosseo e il pendio sopra Tito). Lì la terrazza resta su muri di mattoni alti fino a 35 m, come prima sul lato sud. Le terme di Tito nel modello stanno a quota 3,30, 38 m sotto le terme di Traiano, e la loro facciata è 5-20 m dal muro sud: nella realtà erano tutte e due sul ciglio dell'Oppio, a pochi metri di differenza (scala di Tito di 16,7-18 m sul piano del Colosseo, 26,1). È il rilievo del modello (accentuato e moderno), non il posto: riserva nuova.
+
+**Case.** 2.385 -> 2.398: 6 tolte dove va il recinto (69,92; -1,19), (71,38; -8,97), (74,54; -4,35), (76,00; -12,13), (80,62; -15,29), (83,78; -10,67); 19 nate dove stava (93,03; -17,00), (99,32; -15,54), (101,24; -10,28), (106,50; -12,20), (108,42; -6,94), (113,68; -8,86), (115,60; -3,60), (109,40; 0,41), (114,97; -0,15), (109,96; 5,98), (115,53; 5,42), (104,94; 12,11), (110,51; 11,55), (105,50; 17,69), (111,07; 17,13), (99,93; 18,25), (88,79; 19,36), (100,49; 23,82), (104,93; 22,99); 5 cambiate di quota o misura (66,76; -5,81), (85,24; -18,46), (104,58; -17,46), (111,76; -14,12), (116,09; 11,00). Le 2.310 case a più di 200 m dai due rettangoli sono identiche (somma di controllo di posto, misure, verso, tipo, quota, tenuta, anno della via, nascita: uguale), e così il terreno oltre 250 m.
+
+**Che cosa sta vicino.** San Pietro in Vincoli a 99 m dal rettangolo nuovo, Santa Lucia in Selci a 118 m, San Martino ai Monti a 185 m, San Clemente a 175 m: fuori. Nessuna via del modello passa entro 40 m dal rettangolo nuovo (il clivo Suburano compreso). La Porticus Liviae il modello non l'ha: le case davanti alla facciata nord stanno sul suo posto (riserva). La pianta delle regioni non cambia (96.100 celle uguali): il punto delle terme resta nella III.
+

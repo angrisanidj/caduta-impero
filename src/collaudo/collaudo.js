@@ -296,7 +296,7 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
       var lx=(u/6-1)*w, lz=(v/6-1)*d; mx=Math.max(mx,RM.hSuolo(b.x+lx*c+lz*s,b.z-lx*s+lz*c)-so); }
     /* 4 dicembre 2026, sera (case incassate a monte, js/citta.js): sepolta se il suolo arriva a meno di 3 m dalla cima del muro (72% dell'altezza dell'istanza in quest'anno);
        col suolo più di 1 m sopra la soglia ma almeno 3 m di muro fuori è «incassata» (solo registro) */
-    var kA=b.nasce?1:(b.lasciato!=null && ANNO>=b.lasciato && b.bassa0!=null)?b.bassa0:1-.42*RM.sfuma(470,720,ANNO), cimaM=.72*(b.alt*kA+.15)-.15+.06, fuori=cimaM-mx;      // l'altezza della casa in quest'anno (lasciata: quella che aveva quando fu lasciata)
+    var kA=b.nasce?1:(b.lasciato!=null && ANNO>=b.lasciato && b.bassa0!=null)?b.bassa0:Math.max(b.kMonte||0,1-.42*RM.sfuma(470,720,ANNO)), cimaM=.72*(b.alt*kA+.15)-.15+.06, fuori=cimaM-mx;      // l'altezza della casa in quest'anno (lasciata: quella che aveva quando fu lasciata)
     var lasc=b.lasciato!=null && ANNO>=b.lasciato;      // una casa lasciata (rovina) è sepolta solo se il suolo supera la cima che aveva: il guscio incassato nel colle esce per la sua parte
     if(fuori<(lasc?0:.3) && mx>.1) caso(C6,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') sepolta: il suolo a '+mt(fuori)+' m dalla cima del muro',Math.round((.3-fuori)*U*10)/10);
     else if(mx>.1) caso(C8,b.x,b.z,'casa (tipo '+b.tipo+', forma '+b.fm+') incassata di '+mt(mx)+' m a monte',Math.round(mx*U*10)/10); });

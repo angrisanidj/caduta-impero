@@ -1173,6 +1173,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: il posto è giusto solo entro 12-20 metri (riserva 898); la forma viene da una pianta senza scala e le sale non sono disegnate dentro i corpi (899); altezze, volte, colonne e archi sono schema (900); nell'800 le terme sono intere, solo più scure e verdi: nessuna fonte letta dice come erano allora, e la regola del progetto per le terme tiene le volte (901); la strada a est della cisterna sta alla quota delle terme invece che 5 metri più in alto (867, 902); i muri sono gusci lisci con le facce a spicchi sulle absidi; nessun sentiero porta all'ingresso (903); dal viale, sulle cime dei muri negli anni tardi, ciuffi di verde visti da sotto sembrano lastre chiare.
 - Non provato: iPhone vero; banco dei tempi a coppie alternate; il clic dalla pagina pubblicata.
 
+## 134. Le terme di Traiano al posto giusto, sul colle Oppio (10 dicembre)
+
+- **Che cosa è cambiato**: le terme di Traiano stavano circa 110 metri troppo a est-sud-est, centrate sull'esedra nord-est invece che sul recinto, e il recinto era lungo 80 metri di troppo. Ora il recinto è di 280 per 210 metri, girato di 30 gradi, e i suoi angoli cadono sui resti riportati da due piante (Lanciani e Cozza): l'esedra nord-est a 6 metri dal suo angolo, l'angolo sud-ovest a 21. Dove stavano prima sono tornate le case (19 nuove); dove stanno ora ne sono sparite 6. Forma, teatro, altezze e rovina sono quelli di prima: si rifanno nei passi dopo.
+- Dove: 330 e 800, dalla Velia verso il Colosseo e le terme di Tito (la tua veduta); dall'alto sull'Oppio fra il Colosseo e San Martino ai Monti; da nord, davanti alla facciata con l'ingresso; dalla Labicana verso le case tornate a est.
+- Non a posto: dietro le terme di Tito la terrazza di Traiano scende con un muro di mattoni alto fino a 35 metri, perché nel modello Tito sta 38 metri più in basso di Traiano, mentre per Lanciani stavano quasi alla stessa quota (riserva 906, passo di Tito e rilievo); il teatro sta ancora 40 metri fuori dal posto letto (905); dentro il recinto le esedre d'angolo, la natatio e il corpo sono quelli di prima (904); davanti alla facciata nord ci sono case dove Lanciani disegna la Porticus Liviae, che il modello non ha (910); resta un tratto di via senza capo presso la Labicana (907) e la gente delle terme si raccoglie ancora attorno al posto vecchio (908): due file che questo passo non poteva toccare.
+- Non provato: iPhone vero; banco dei tempi a coppie alternate; le scene delle tappe una per una.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

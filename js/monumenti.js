@@ -775,7 +775,7 @@ function termeCaracalla(B){
    of the building with the main entrance in the middle»; dal centro del lato sud «a very large exedra projected outward which served as a theatre»; misure estreme 340 x 330 m
    (Platner e Ashby, Thermae Traiani). Il frigidarium coperto e le misure del corpo centrale e delle esedre d'angolo sono schema. */
 function termeTraiano(B){
-  var L=28, zN=-16.35, zS=12.6, a=1.5, s=.7, ex=4.65, ez=3.7;
+  var L=28, zN=-10.5, zS=10.5, a=1.5, s=.7, ex=4.65, ez=3.7;      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo
   B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
   muroTerme(B,-L/2,zS,-ex,zS,a,s); muroTerme(B,ex,zS,L/2,zS,a,s);
   esedraTerme(B,0,zS,ex,ez,0,PI,a+1,P.mattone,false); gradiTeatro(B,0,zS,ex-.4,ez-.35,0,PI,5,a*.9);                       // la grande esedra a teatro, sopra le sale della domus Aurea
@@ -783,7 +783,7 @@ function termeTraiano(B){
     muroTerme(B,X,zN+.6,X,zN+1.6,a,s); muroTerme(B,X,zN+6.4,X,zS-6.2,a,s); muroTerme(B,X,zS-1.4,X,zS,a,s);
     [zN+4,zS-3.8].forEach(function(z){ esedraTerme(B,X,z,2.6,2.4,a0,a1,a+.9,P.mattone,true);                            // le esedre agli angoli, con le nicchie (quella a nord-est ne ha undici)
       B.cupola(1,X+k*1.2,a+.9,z,P.intonaco,.5); }); });
-  corpoTerme(B,{W:19,D:19.5,z0:zN,hb:2,sala:[6,2.5,3.8],nat:[6.4,3],pal:[3.6,6],frig:'sala',ingresso:true,cald:{forma:'tondo',r:1.55,sporge:1.9,h:3.2},tep:{forma:'rett',w:1.8,d:2.6}});
+  corpoTerme(B,{W:19,D:17.5,z0:zN,hb:2,sala:[6,2.5,3.8],nat:[6.4,3],pal:[3.6,6],frig:'sala',ingresso:true,cald:{forma:'tondo',r:1.55,sporge:1.9,h:3.2},tep:{forma:'rett',w:1.8,d:2.6}});      // D da 19,5 a 17,5 (passo a): nel recinto più corto il caldarium sarebbe uscito dal muro sud; così ne resta a 16 m. La pianta del corpo è del passo dopo
 }
 function termeDiocleziano(B){
   var L=35.6, Pd=31.6, a=1.5, s=.7, ex=7.5, ez=4.2;
@@ -3354,12 +3354,17 @@ var M=[
     teatroVero(B,{r:6.3, archi:40, ordini:[[.05,1.1,.76],[1.1,2.2,.72]], rorc:1.9, scena:[9,1,2.2], frons:4, nc:22});
  }},
  {id:'domiziano', nome:'Stadio di Domiziano', x:-101,z:-74, ry:PI/2, lunga:[28,7.5], fa:function(B){ stadio(B,27.5,10.6,1.9); }},      // circa 275 x 106 m, la curva a nord: è piazza Navona. Ordini di arcate e altezza della facciata sono ricostruiti
- {id:'traiano', nome:'Terme di Traiano', x:97.4,z:3.7, ry:-.524, zone:[[0,0,[12,12.5],3.5],[0,17,2.4,1.5]], libere:[[0,0,[12,12.5],4.4]], fa:function(B){ termeTraiano(B);      /* libere (29 novembre 2026): due case toccavano con un angolo il muro della piattaforma, a nord davanti al corpo e a est; ora il centro di una casa resta a 6,8 unità dal rettangolo, circa 3 oltre il muro */      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby). Posizione: il centro della relazione OpenStreetMap 13162787 «Thermae Traianae» (Nominatim, 23 novembre 2026); prima stava circa 95 m più a ovest */
+ {id:'traiano', nome:'Terme di Traiano', x:87.73,z:-1.15, ry:-.524, zone:[[0,.93,[12,7.57],3.5],[0,14.9,2.4,1.5]], libere:[[0,.93,[12,7.57],4.4]], fa:function(B){ termeTraiano(B);      /* libere (29 novembre 2026): due case toccavano con un angolo il muro della piattaforma, a nord davanti al corpo e a est; ora il centro di una casa resta a 6,8 unità dal rettangolo, circa 3 oltre il muro */      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby) */
+    /* Posizione (10 dicembre 2026, terme, passo a): il punto della voce è il centro del recinto di 280 x 210 m, adattato ai minimi quadrati sui resti riportati da due piante (Lanciani,
+       Forma Urbis tavole 23 e 30; Cozza 1985, fig. 41): l'esedra nord-est (104,5; -3,1) sull'angolo nord-est, l'angolo esterno sud-ovest (68,3; 0,5) e l'esedra sud-ovest (OpenStreetMap 201942840)
+       sull'angolo sud-ovest, la natatio di Lanciani sull'asse (src/testi/topografia-fonti.md, «Terme di Traiano, posto»). Prima stava a (97,4; 3,7), sul centro della relazione OpenStreetMap
+       13162787, che è solo l'esedra nord-est: circa 110 m troppo a est-sud-est. Zone e piano fermo portati sul recinto nuovo; la zona del piano finisce sul lato sud 15 m oltre il muro
+       (come sui fianchi), non più 35: verso le terme di Tito, 5-20 m più in là e 38 m più in basso nel modello, la terrazza scende col muro di mattoni */
     /* La terrazza (25 novembre 2026): le terme stanno su un piano artificiale, fondato dentro le sale della domus Aurea riempite («This exedra was built over part of the domus Aurea»,
        muri aggiunti «to provide sufficiently strong foundations», Platner e Ashby, Thermae Traiani). Verso la valle del Colosseo (+z) il piano sta circa 35 m sopra il terreno: lì e sugli
        altri lati dove il colle scende si vedono muri di mattoni. Prima la zona sfumava su 70 m e la terrazza stava su un cumulo, staccata da terra fino a 15 m. Forma dei muri: una resa. */
-    zoccolo(B,-15.85,15.85,-16.35,16.35,-3.75,.02,P.mattone,.7);
-    var esT=RM.ellisse(4.65,3.7,16,0,PI).map(function(p){ return [p[0],p[1]+12.6]; }); B.striscia(esT,-3.75,esT,.02,P.mattone,false).striscia(esT.slice().reverse(),-3.75,esT.slice().reverse(),.02,P.mattone,false);      // sotto l'esedra del lato verso il Colosseo (27 novembre 2026: l'esedra sta al centro del lato sud del recinto, misure estreme 340 x 330 m)
+    zoccolo(B,-15.85,15.85,-10.5,10.5,-3.75,.02,P.mattone,.7);      // 10 dicembre 2026 (passo a): dalla facciata (z -10,5) al muro sud; prima arrivava largo quanto il recinto fino al fondo del teatro, 37 m oltre il muro, e ora sarebbe entrato nelle terme di Tito. Sotto il teatro restano i muri curvi (esT)
+    var esT=RM.ellisse(4.65,3.7,16,0,PI).map(function(p){ return [p[0],p[1]+10.5]; }); B.striscia(esT,-3.75,esT,.02,P.mattone,false).striscia(esT.slice().reverse(),-3.75,esT.slice().reverse(),.02,P.mattone,false);      // sotto l'esedra del lato verso il Colosseo (27 novembre 2026: l'esedra sta al centro del lato sud del recinto, misure estreme 340 x 330 m)
  }},
  /* Terme di Tito: «just west of the later thermae Traianae on the edge of the slope overhanging the Colosseum, with the same orientation as the domus Aurea … about 105 by 120 metres.
     The façade and principal entrance were on the north side … a caldarium projecting out from the south side» (Platner e Ashby, Thermae Titi). Oggi quasi nulla resta (it.wikipedia: fra via Nicola Salvi,
@@ -5659,7 +5664,7 @@ var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:
 ['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris','hortisessoriani','hortisessorianiviali','hortisessorianisentieri','hortidomitiae','hortidomitiaeviali'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
-var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,-.12,16.6,16.48,0,-.06]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2 (4 dicembre 2026: 6 cm sotto la quota, il cortile sta 3 cm sotto e il suolo ci usciva in 29 punti); massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
+var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[0,1.76,16.6,12.5,0,-.06]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2 (4 dicembre 2026: 6 cm sotto la quota, il cortile sta 3 cm sotto e il suolo ci usciva in 29 punti; 10 dicembre 2026, terme passo a: portato sul recinto nuovo, da z -10,74 a 14,26, cioè dalla facciata al fondo del teatro come prima); massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
   apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,.32,4.84,5.79]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3; mariamaggiore 0,3; tempioclaudio 0,6
   ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};
 /* Piani fermi in coordinate del mondo (28 novembre 2026; l'utente, sull'iPhone: «Il terreno dentro la Septa Iulia», e una macchia di terreno dentro la pista del circo Variano).
