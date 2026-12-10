@@ -507,6 +507,11 @@ function archiMurati(B,cx,zw,q,h,w){
    mura alla fine, dopo il 271), 'tutta' (dalle mura alla fine senza il vuoto delle mura, fino al 271). X, Z, GY: il punto e la quota della voce */
 var POR={cx:248.996, cz:47.211, vN0:1.138, vN1:1.238, vS0:2.638, vS1:2.738, vA:1.938, uE:28.831, R:1.5, r:1.32, H:1.6, F:.2, g:.44};      // u, v nel riferimento dell'aula; uE: la fine est (278,8; 61,2)
 function porMura(v){ return 10.96-(v-1.938)*1.4; }      // dove le mura del 271 tagliano la linea v (misurato sulla linea delle mura del modello: u 12,08 a v 1,138, 9,84 a v 2,738)
+/* POR_ROTTA (10 dicembre 2026, Sessorio, punto 8 a): vero solo mentre si costruisce la geometria della porticus spogliata (dal 750, in fondo al file, «La porticus senza tetto»):
+   niente tetto né cono, i muri e l'anello del capo in piedi per intero ma con la cima rotta, più bassa di 0-2,2 m a tratti di 5 m (forma S: nessuna fonte la descrive; il
+   massimo resta sopra le finestre, nessuna breccia fino a terra), e una cima di muratura inclinata di circa 30 gradi (sotto i 26 gradi lo shader del tetto lasciato la toglie) */
+var POR_ROTTA=false;
+function porCalo(u,v){ var f=semePal(u*3.7+v*1.3,v*5.1+u*.7); return .22*Math.pow(f,1.6); }      // quanto la cima è rotta in un punto (u del tratto, v della faccia): da 0 a 2,2 m, più spesso poco
 function porticusSess(B,X,Z,GY,parte){
   var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), MT=P.mattone, Ya=RM.hGrezza(253.3,47.6)-.1, piccolo=!!RM.piccolo;      // Ya: il piano dell'aula di Santa Croce (la quota della sua voce)
   var CX=(POR.cx-253.3)*c-(POR.cz-47.6)*s, CV=(POR.cx-253.3)*s+(POR.cz-47.6)*c;      // il centro del capo circolare nel riferimento dell'aula (u -4,085; v 1,437)
@@ -520,10 +525,13 @@ function porticusSess(B,X,Z,GY,parte){
   function capi(v,capoOvest){ return lo?[capoOvest,aMura(v)]:[parte==='tutta'?aMura(v):bMura(v),POR.uE]; }
   B.dentro(253.3-X,0,47.6-Z,SESS_AR,function(B){
     /* un muro fra v0 e v1, da ua a ub: le due facce col piede sul suolo, la cima a 16 m sul piano; fori: [u, quota sul piano, largo, alto, quadro, faccia(+1 sud, -1 nord)] */
-    function muro(v0,v1,ua,ub,fori,capoA,capoB){ var n=Math.max(1,Math.ceil((ub-ua)/.5)), k;
-      for(k=0;k<n;k++){ var u0=ua+(ub-ua)*k/n, u1=ua+(ub-ua)*(k+1)/n, t0=cima(u0), t1=cima(u1);
-        B.quad([u0,g(u0,v1)-.03,v1],[u1,g(u1,v1)-.03,v1],[u1,t1,v1],[u0,t0,v1],MT).quad([u1,g(u1,v0)-.03,v0],[u0,g(u0,v0)-.03,v0],[u0,t0,v0],[u1,t1,v0],MT); }
-      [[ua,capoA],[ub,capoB]].forEach(function(q,i){ if(!q[1]) return; var u=q[0], t=cima(u), sg=i?1:-1; B.quad([u,g(u,v0)-.03,sg>0?v1:v0],[u,g(u,v1)-.03,sg>0?v0:v1],[u,t,sg>0?v0:v1],[u,t,sg>0?v1:v0],MT); });      // la testa del muro
+    function muro(v0,v1,ua,ub,fori,capoA,capoB){ var n=Math.max(1,Math.ceil((ub-ua)/.5)), k, rt=POR_ROTTA, iz=v0<POR.vA?1:0;      // rt: la cima rotta (POR_ROTTA); iz: la faccia che scende, quella verso dentro la porticus
+      function cr(u){ return cima(u)-(rt?porCalo(u,v0):0); }      // la cima, rotta negli anni della rovina
+      for(k=0;k<n;k++){ var u0=ua+(ub-ua)*k/n, u1=ua+(ub-ua)*(k+1)/n, t0=cr(u0), t1=cr(u1), d=rt?.06:0;      // d: la cima rotta scende di 60 cm verso dentro
+        var a0=t0-(iz?d:0), a1=t1-(iz?d:0), b0=t0-(iz?0:d), b1=t1-(iz?0:d);      // a: la faccia in v1, b: quella in v0
+        B.quad([u0,g(u0,v1)-.03,v1],[u1,g(u1,v1)-.03,v1],[u1,a1,v1],[u0,a0,v1],MT).quad([u1,g(u1,v0)-.03,v0],[u0,g(u0,v0)-.03,v0],[u0,b0,v0],[u1,b1,v0],MT);
+        if(rt) B.quad([u0,a0,v1],[u1,a1,v1],[u1,b1,v0],[u0,b0,v0],MT); }      // la cima di muratura, inclinata
+      [[ua,capoA],[ub,capoB]].forEach(function(q,i){ if(!q[1]) return; var u=q[0], t=cr(u), sg=i?1:-1, d=rt?.06:0, ta=t-(iz?d:0), tb=t-(iz?0:d); B.quad([u,g(u,v0)-.03,sg>0?v1:v0],[u,g(u,v1)-.03,sg>0?v0:v1],[u,sg>0?tb:ta,sg>0?v0:v1],[u,sg>0?ta:tb,sg>0?v1:v0],MT); });      // la testa del muro
       fori.forEach(function(f){ if(f[0]<ua+.2||f[0]>ub-.2) return; var vv=f[5]>0?v1+.006:v0-.006; B.vano(f[0],(f[1]<.5?g(f[0],vv):Math.max(piano(f[0]),g(f[0],vv)))+f[1],vv,f[5]>0?1:-1,0,f[2],f[3],f[4]); }); }      // porte e nicchie dal suolo, finestre dal piano
     /* il tetto a due falde fra le gronde (30 cm fuori dai muri) e il colmo sull'asse, alto 2 m (S); capi obliqui: [nord, colmo, sud] per l'inizio e la fine */
     function tetto(A,Bf,timpA,timpB){ var vn=POR.vN0-.03, vs=POR.vS1+.03, n=Math.max(1,Math.ceil((Bf[1]-A[1])/.5)), k;
@@ -545,14 +553,14 @@ function porticusSess(B,X,Z,GY,parte){
       muro(POR.vN0,POR.vN1,AULA_L/2,cN[1],FN,false,true);      // e dopo l'aula, fino alle mura
       muro(POR.vS0,POR.vS1,cS[0],cS[1],FS,false,true);
       pavimento(uCapo(POR.vA,POR.r),porMura(POR.vA)-POR.g);
-      var u0=uCapo(POR.vS1+.03,POR.R); tetto([u0,u0,u0],[aMura(POR.vN0-.03),aMura(POR.vA),aMura(POR.vS1+.03)],false,true);      // verso il capo il tetto entra sotto il cono, senza timpano (il timpano obliquo restava nell'aria negli anni senza tetti)
+      var u0=uCapo(POR.vS1+.03,POR.R); if(!POR_ROTTA) tetto([u0,u0,u0],[aMura(POR.vN0-.03),aMura(POR.vA),aMura(POR.vS1+.03)],false,true);      // verso il capo il tetto entra sotto il cono, senza timpano (il timpano obliquo restava nell'aria negli anni senza tetti)
       /* il capo circolare: muro ad anello (aperto dove entra la porticus), nicchie, porta, tetto a cono */
-      var a0=Math.atan2(POR.vS0-CV,uCapo(POR.vS0,POR.R)-CX), a1=Math.atan2(POR.vN1-CV,uCapo(POR.vN1,POR.R)-CX)+2*Math.PI, NA=piccolo?20:30, k, tc=cima(CX), E=[], I=[];
-      for(k=0;k<=NA;k++){ var a=a0+(a1-a0)*k/NA; E.push([CX+POR.R*Math.cos(a),CV+POR.R*Math.sin(a)]); I.push([CX+POR.r*Math.cos(a),CV+POR.r*Math.sin(a)]); }
+      var a0=Math.atan2(POR.vS0-CV,uCapo(POR.vS0,POR.R)-CX), a1=Math.atan2(POR.vN1-CV,uCapo(POR.vN1,POR.R)-CX)+2*Math.PI, NA=piccolo?20:30, k, tc=cima(CX), E=[], I=[], TE=[], TI=[];
+      for(k=0;k<=NA;k++){ var a=a0+(a1-a0)*k/NA, cc=POR_ROTTA?porCalo(a*1.7,9.3):0; E.push([CX+POR.R*Math.cos(a),CV+POR.R*Math.sin(a)]); I.push([CX+POR.r*Math.cos(a),CV+POR.r*Math.sin(a)]); TE.push(tc-cc); TI.push(tc-cc-(POR_ROTTA?.1:0)); }      // TE, TI: la cima fuori e dentro (rotta e inclinata verso dentro dal 750, POR_ROTTA)
       for(k=0;k<NA;k++){ var e0=E[k], e1=E[k+1], i0=I[k], i1=I[k+1];
-        B.quad([e1[0],g(e1[0],e1[1])-.03,e1[1]],[e0[0],g(e0[0],e0[1])-.03,e0[1]],[e0[0],tc,e0[1]],[e1[0],tc,e1[1]],MT).quad([i0[0],g(i0[0],i0[1])-.03,i0[1]],[i1[0],g(i1[0],i1[1])-.03,i1[1]],[i1[0],tc,i1[1]],[i0[0],tc,i0[1]],MT).quad([e0[0],tc,e0[1]],[i0[0],tc,i0[1]],[i1[0],tc,i1[1]],[e1[0],tc,e1[1]],MT); }
-      [0,NA].forEach(function(k){ B.quad([E[k][0],g(E[k][0],E[k][1])-.03,E[k][1]],[I[k][0],g(I[k][0],I[k][1])-.03,I[k][1]],[I[k][0],tc,I[k][1]],[E[k][0],tc,E[k][1]],MT); });      // le teste dell'anello, contro i muri della porticus
-      B.cono(POR.R+.03,.4,CX,tc,CV,P.coppi,piccolo?16:30);
+        B.quad([e1[0],g(e1[0],e1[1])-.03,e1[1]],[e0[0],g(e0[0],e0[1])-.03,e0[1]],[e0[0],TE[k],e0[1]],[e1[0],TE[k+1],e1[1]],MT).quad([i0[0],g(i0[0],i0[1])-.03,i0[1]],[i1[0],g(i1[0],i1[1])-.03,i1[1]],[i1[0],TI[k+1],i1[1]],[i0[0],TI[k],i0[1]],MT).quad([e0[0],TE[k],e0[1]],[i0[0],TI[k],i0[1]],[i1[0],TI[k+1],i1[1]],[e1[0],TE[k+1],e1[1]],MT); }
+      [0,NA].forEach(function(k){ B.quad([E[k][0],g(E[k][0],E[k][1])-.03,E[k][1]],[I[k][0],g(I[k][0],I[k][1])-.03,I[k][1]],[I[k][0],TI[k],I[k][1]],[E[k][0],TE[k],E[k][1]],MT); });      // le teste dell'anello, contro i muri della porticus
+      if(!POR_ROTTA) B.cono(POR.R+.03,.4,CX,tc,CV,P.coppi,piccolo?16:30);
       var aP=Math.atan2(-.3564,-.9344);      // la porta: verso nord-ovest nel mondo
       function sulCerchio(a,rr,y,w,h,q){ var x=CX+rr*Math.cos(a), z=CV+rr*Math.sin(a), dir=rr>POR.R-.01?1:-1; B.vano(x,g(x,z)+y,z,dir*Math.sin(a),-dir*Math.cos(a),w,h,q); }
       sulCerchio(aP,POR.R+.008,0,.3,.5,false); sulCerchio(aP,POR.r-.008,0,.3,.5,false);
@@ -3683,17 +3691,22 @@ var M=[
        dal 350 (prima l'aula è vuota). Dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro di traverso; più in là l'aula è buia (il fondo della quinta).
        Larghezza degli archi minori (3,54 m: lettura incerta dell'OCR) e altezza delle colonne: schema. Coordinate: la facciata a +x (verso ovest-nord-ovest), l'abside a -x.
        10 dicembre 2026 (Sessorio, punto 5): muri spessi 1,48 m (prima 1 m) e dentro largo 21,8 m: posti delle colonne e degli archi minori allargati nella stessa proporzione. */
-    var tardo=fase==null, e=.148, zi=W/2-e, xa=L/2-e-1.32-.045, xq=xa-.05, q=L/2-xq, kz=zi;
-    B.scatola(L/2+xq,H,W,(xq-L/2)/2,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);              // l'aula piena oltre il primo muro di traverso, e il tetto
-    [1,-1].forEach(function(s){ B.scatola(q-e,H,e,xq+(q-e)/2,0,s*(zi+e/2),P.mattone); });                      // i muri lunghi della prima campata, fino alla facciata
-    B.scatola(q,.04,2*zi,xq+q/2,0,0,P.marmo).quad([xq,H-.01,-zi],[L/2-e,H-.01,-zi],[L/2-e,H-.01,zi],[xq,H-.01,zi],P.mattone);      // pavimento e soffitto
+    var aperta=fase===2, tardo=fase==null||aperta, e=.148, zi=W/2-e, xa=L/2-e-1.32-.045, xq=xa-.05, q=L/2-xq, kz=zi;      // aperta: senza tetto (650-725; in fondo al file, «Santa Croce senza tetto»)
+    if(!aperta){ B.scatola(L/2+xq,H,W,(xq-L/2)/2,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);              // l'aula piena oltre il primo muro di traverso, e il tetto
+      [1,-1].forEach(function(s){ B.scatola(q-e,H,e,xq+(q-e)/2,0,s*(zi+e/2),P.mattone); });                      // i muri lunghi della prima campata, fino alla facciata
+      B.scatola(q,.04,2*zi,xq+q/2,0,0,P.marmo).quad([xq,H-.01,-zi],[L/2-e,H-.01,-zi],[L/2-e,H-.01,zi],[xq,H-.01,zi],P.mattone); }      // pavimento e soffitto
+    else santaCroceAperta(B,L,H,e,zi,kz);      // senza tetto: i muri lunghi, il muro dell'abside con l'arco, il pavimento, il secondo muro di traverso, le finestre viste da dentro
     B.dentro(L/2-e/2,0,0,PI/2,function(B){ parete(B,-W/2,W/2,e,0,H,[[0,.2,0,.53]],P.mattone); });             // la facciata, con la porta di mezzo aperta (girato: la x del muro va verso -z)
-    B.quad([xq+.003,.04,-zi],[xq+.003,.04,zi],[xq+.003,H-.01,zi],[xq+.003,H-.01,-zi],P.ombra);                 // più in là l'aula è buia
+    if(!aperta) B.quad([xq+.003,.04,-zi],[xq+.003,.04,zi],[xq+.003,H-.01,zi],[xq+.003,H-.01,-zi],P.ombra);                 // più in là l'aula è buia
     if(tardo){ var ys=1.035, m=.75, l=.354, AR=[[0,m,ys-m*.3,ys+m/2],[.732*kz,l,ys-l*.3,ys+l/2],[-.732*kz,l,ys-l*.3,ys+l/2]];
       B.dentro(xa,0,0,PI/2,function(B){ parete(B,-zi,zi,.09,ys,1.825,AR,P.mattone); });                       // il muro di traverso sopra le imposte, coi tre archi
-      [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xa,z*kz,xa,z*kz,1,ys-.04,.044,.04,P.granito); }); }      // le colonne: due affiancate a ogni incontro, una contro il muro
+      [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xa,z*kz,xa,z*kz,1,ys-.04,.044,.04,P.granito); });      // le colonne: due affiancate a ogni incontro, una contro il muro
+      if(aperta){ var xb=-L/2+e+1.285+.045; B.dentro(xb,0,0,PI/2,function(B){ parete(B,-zi,zi,.09,ys,1.825,AR,P.mattone); });      // senza tetto si vede anche il secondo muro di traverso, a 12,85 m dall'abside (Krautheimer)
+        [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xb,z*kz,xb,z*kz,1,ys-.04,.044,.04,P.granito); }); } }
     aulaSess(B,true);      // i fianchi (archi chiusi da porte, finestre, cornice) e i due lati corti
-    B.cilindro(.748,1.9,-L/2,0,0,P.mattone,null,14).cono(.79,.45,-L/2,1.9,0,P.coppi,14);    // l'abside aggiunta quando l'aula diventa chiesa: muro «senza finestre» alto 19 m (Krautheimer, Corpus I, p. 177; prima 17,5); raggio 7,48 m come prima (W*.34 con la larghezza di prima)
+    if(!aperta) B.cilindro(.748,1.9,-L/2,0,0,P.mattone,null,14).cono(.79,.45,-L/2,1.9,0,P.coppi,14);    // l'abside aggiunta quando l'aula diventa chiesa: muro «senza finestre» alto 19 m (Krautheimer, Corpus I, p. 177; prima 17,5); raggio 7,48 m come prima (W*.34 con la larghezza di prima)
+    else { B.geo(new THREE.CylinderGeometry(.748,.748,1.9,14,1,true,PI,PI).translate(-L/2,.95,0),P.mattone);      // senza tetto: dell'abside solo la metà fuori dall'aula (la metà dentro era nascosta nell'aula piena)
+      B.geo(new THREE.SphereGeometry(.748,10,4,-PI/2,PI,0,PI/2).translate(-L/2,1.12,0),P.mattone).geo(new THREE.ConeGeometry(.79,.45,14,1,false,PI,PI).translate(-L/2,2.125,0),P.coppi).tri([-L/2,1.9,.79],[-L/2,1.9,-.79],[-L/2,2.35,0],P.mattone); }      // il catino dall'imposta a 11,20 m (Krautheimer), sotto il suo tetto, che resta: si appoggia sul catino di muratura (come per le volte, TETTO)
     /* la facciata (giro «Basiliche bis», 7 dicembre 2026), Krautheimer, Corpus I, pp. 174-175: in alto cinque finestre larghe 2,65 m, a 1,45 m l'una dall'altra, alte come quelle dei
        fianchi; in basso cinque aperture strette, larghe quasi 2 m con la piattabanda a 5,30 m, che nell'aula erano finestre e non porte. Quale diventò porta quando l'aula fu fatta
        chiesa la fonte non lo dice: nel modello quella di mezzo, abbassata fino a terra (scelta); le altre restano finestre da 2 m da terra. Prima c'erano una porta di 4,5 x 9 m e una
@@ -4882,16 +4895,21 @@ var M=[
     le finestre è nostro, OpenStreetMap li dà a circa 39 gradi dall'asse). Due rinforzi della parete di fondo spessi 2,40 m, 13 m a nord e 17,75 m a sud con tre arcate
     (altezza non letta: 20 m, schema; OpenStreetMap li dà più lunghi a nord che a sud). Fronte nuda con una porta (misura nostra): il portico di granito rosso di Lanciani è per
     Colli della sala piccola di Ligorio. Le quattro finestre per lato della navata sono uno schema. Dal 312 (cantiere dal 306); in uso fino al 550, poi abbandonata ma in piedi. */
- {id:'sessorioaula2', nome:'Aula absidata del palazzo Sessoriano', etichetta:'Aula absidata', x:254.625,z:38.569, ry:2.6354, zone:[[0,0,[2.27,1.36],.5],[-2.37,-.2375,[.14,2.57],.5],[-2.3325,0,1.03,.5]], fa:function(B){      // zone sull'ingombro: navata, rinforzi, abside
-    var L=4.5, W=2.67, H=2.4, XA=-2.3325, RE=1.0075, YC=1.205, MT=P.mattone, PI=Math.PI;
-    B.scatola(L,H,W,0,0,0,MT).falde(L+.04,.45,W+.12,0,H,0,P.coppi,0,MT);      // la navata: 45 x 26,7 m fuori, muri alti 24 m, tetto a due falde
+ {id:'sessorioaula2', nome:'Aula absidata del palazzo Sessoriano', etichetta:'Aula absidata', x:254.625,z:38.569, ry:2.6354, zone:[[0,0,[2.27,1.36],.5],[-2.37,-.2375,[.14,2.57],.5],[-2.3325,0,1.03,.5]], fa:function(B,fase){      // zone sull'ingombro: navata, rinforzi, abside
+    var L=4.5, W=2.67, H=2.4, XA=-2.3325, RE=1.0075, YC=1.205, MT=P.mattone, PI=Math.PI, rov=fase===1;      // rov: dal 700 (in fondo al file, «L'aula absidata senza tetto»)
+    if(!rov) B.scatola(L,H,W,0,0,0,MT).falde(L+.04,.45,W+.12,0,H,0,P.coppi,0,MT);      // la navata: 45 x 26,7 m fuori, muri alti 24 m, tetto a due falde
+    else aulaAbsidataAperta(B,L,W,H,XA,RE,YC);      // dal 700 senza il tetto di legno: i quattro muri interi, l'arcone verso l'abside, finestre e rappezzi
     [1,-1].forEach(function(q){ var a=-q*(L/2-.3), b=q*(L/2-.3); B.aperture(a,q*W/2,b,q*W/2,4,1.4,.7,.38); });      // quattro finestre ad arco per lato, in alto (schema)
     B.vano(L/2+.01,0,0,0,-1,.45,.75);      // la porta sulla fronte nuda (4,5 x 7,5 m: misura nostra); il vano guarda dove guarda u x y: qui +x
-    B.scatola(.13,YC,2*RE,XA+.045,0,0,MT).scatola(.11,.07,2*RE+.07,XA+.055,YC,0,P.travertino).volta(.13,RE,XA+.045,YC+.07,0,MT);      // l'abside: il tratto dritto della U (1,9 m) fra la parete di fondo e il semicerchio, col suo cornicione e la sua volta (chiude la fessura fra catino e parete)
+    if(!rov) B.scatola(.13,YC,2*RE,XA+.045,0,0,MT); else [1,-1].forEach(function(q){ B.scatola(.13,YC,.145,XA+.045,0,q*(RE-.0725),MT); });      // senza tetto l'abside si apre sulla navata: del tratto dritto della U restano i due muri di 1,45 m
+    if(!rov) B.scatola(.11,.07,2*RE+.07,XA+.055,YC,0,P.travertino); else [1,-1].forEach(function(q){ B.scatola(.11,.07,RE+.035-.8625,XA+.055,YC,q*(RE+.035+.8625)/2,P.travertino); });      // senza tetto il cornicione non attraversa l'arcone
+    B.volta(.13,RE,XA+.045,YC+.07,0,MT);      // l'abside: il tratto dritto della U (1,9 m) fra la parete di fondo e il semicerchio, col suo cornicione e la sua volta (chiude la fessura fra catino e parete)
     B.geo(new THREE.CylinderGeometry(RE,RE,YC,14,1,true,PI,PI).translate(XA,YC/2,0),MT);      // il semicerchio, muro di 1,45 m: fuori 10,075 m di raggio
-    B.geo(new THREE.CylinderGeometry(RE+.035,RE+.035,.07,14,1,false,PI,PI).translate(XA,YC+.035,0),P.travertino);      // il cornicione di travertino
+    B.geo(new THREE.CylinderGeometry(RE+.035,RE+.035,.07,14,1,rov,PI,PI).translate(XA,YC+.035,0),P.travertino);      // il cornicione di travertino (senza tetto aperto sopra e sotto: il fondo era un piano che attraversava l'abside)
     B.geo(new THREE.SphereGeometry(RE,14,5,-PI/2,PI,0,PI/2).translate(XA,YC+.07,0),MT);      // il catino: colmo dentro a circa 21 m (fuori 22,8); muratura, non coppi: lo shader dei coppi lo bucava negli anni tardi
-    [-2,-1,0,1,2].forEach(function(k){ var a=k*PI/5, r=RE+.006; B.vano(XA-r*Math.cos(a),.7,r*Math.sin(a),Math.sin(a),Math.cos(a),.35,.49); });      // i cinque finestroni (3,50 x 4,90 m, davanzale a 7 m)
+    [-2,-1,0,1,2].forEach(function(k){ var a=k*PI/5, r=RE+.006; B.vano(XA-r*Math.cos(a),.7,r*Math.sin(a),Math.sin(a),Math.cos(a),.35,.49);      // i cinque finestroni (3,50 x 4,90 m, davanzale a 7 m)
+      if(rov){ r=RE-.006; B.vano(XA-r*Math.cos(a),.7,r*Math.sin(a),-Math.sin(a),-Math.cos(a),.35,.49);      // senza tetto si vedono anche da dentro
+        if(k===-1||k===2) [RE+.012,RE-.012].forEach(function(rr){ tamponato(B,XA-rr*Math.cos(a),.7,rr*Math.sin(a),Math.sin(a),Math.cos(a),.35,.49,P.tufo); }); } });      // due murati in tufo (Rome Transformed, fase 4, «Early Medieval period?»: quali, scelta nostra)
     [-1,1].forEach(function(q){ var a=q*.3*PI, r=RE+.11; B.scatola(.22,1.1,.2,XA-r*Math.cos(a),0,r*Math.sin(a),MT,a); });      // i due speroni, 2,0 x 2,2 m, fra le finestre
     B.scatola(.24,2,1.3,-2.37,0,RE+.65,MT).scatola(.24,2,1.775,-2.37,0,-RE-.8875,MT);      // i rinforzi della parete di fondo, spessi 2,40 m: 13 m a nord (+z), 17,75 m a sud
     [[-1.575,.36,.315],[-1.99,.33,.36],[-2.45,.45,.3]].forEach(function(r){ [[-2.25+.012,-1],[-2.49-.012,1]].forEach(function(f){ B.vano(f[0],0,r[0],0,f[1],r[1],r[2]); }); });      // le tre arcate del rinforzo sud
@@ -5191,6 +5209,39 @@ function aulaSess(B,chiesa){
   B.scatola(.05,.04,W+.03,L/2,1.075,0,MT);      // la cornice sulla facciata
   [1,-1].forEach(function(s){ var xw=s*(L/2+.008);      // i lati corti: in alto cinque finestre larghe 2,65 m, in basso cinque aperture strette (finestre); dal 330 a est l'abside copre le tre di mezzo
     for(k=0;k<5;k++){ var zf=(k-2)*.41; if(chiesa&&s<0&&Math.abs(zf)<.75) continue; B.vano(xw,1.155,zf,0,s,.265,.51,true); if(!(chiesa&&s>0&&k===2)) B.vano(xw,.2,zf,0,s,.2,.33,true); } });
+}
+/* Santa Croce senza tetto (10 dicembre 2026, Sessorio, punto 8 a; fascicolo src/testi/dossier/sessorio.md, tabella unica, «anni della chiesa», e decisione 10). Liber
+   Pontificalis, vita di Gregorio II (715-731): la basilica era rimasta «multo … distecta tempore», a lungo senza tetto, e il papa la ricopre. Nel modello dal 650 al 725 (l'inizio
+   è scelta nostra, dopo gli ultimi restauri del tetto del VI o VII secolo; la fine dentro il pontificato). Si vede dentro: i muri lunghi interi (prima oltre la prima campata
+   l'aula era un blocco pieno), il muro dell'abside con l'arco (larghezza 13,2 m e imposta a 11,20 m come il catino: S), il pavimento, il secondo muro di traverso, le finestre
+   viste da dentro. La copertura di legno non c'è; l'abside tiene il suo catino di muratura e il suo tetto. Le porte di legno degli archi restano (dentro: muro pieno, S). */
+function santaCroceAperta(B,L,H,e,zi,kz){
+  var MT=P.mattone, AC=[-1.4875,-.7825,0,.7825,1.4875];
+  [1,-1].forEach(function(s){ B.scatola(L-e,H,e,-e/2,0,s*(zi+e/2),MT); });      // i muri lunghi, dalla parete dell'abside alla facciata
+  B.dentro(-L/2+e/2,0,0,PI/2,function(B){ parete(B,-zi,zi,e,0,H,[[0,1.32,0,1.12+.66]],MT); });      // la parete dell'abside con l'arco
+  B.scatola(L-2*e,.065,2*zi,0,0,0,P.marmo);      // il pavimento, 25 cm più alto che nella prima campata degli anni col tetto: il suolo del modello sale verso est fino a 18 cm sopra i 40 cm di quello (collaudo, piani.suoloSopra)
+  [1,-1].forEach(function(q){ var yw=q>0?1.155:1.62, hw=q>0?.51:.31;      // le finestre dei fianchi viste da dentro (aulaSess le disegna fuori)
+    AC.forEach(function(x){ var w=Math.abs(x)<.1?.411:.355; B.vano(x,yw,q*(zi-.008),q,0,w,hw,true); }); });
+  for(var k=0;k<5;k++){ var zf=(k-2)*.41; B.vano(L/2-e-.008,1.155,zf,0,-1,.265,.51,true); if(Math.abs(zf)>=.75) B.vano(-L/2+e+.008,1.155,zf,0,1,.265,.51,true); }      // e quelle dei lati corti
+}
+/* un vano chiuso da un muro (la stessa forma di B.vano, js/costruttore.js, in un altro colore): per le aperture murate */
+function tamponato(B,cx,y,cz,ux,uz,w,h,col){ var a=w/2, arco=h>w*.8, hr=arco?h-a:h, k, N=6;
+  function p(s,q){ return [cx+ux*s,y+q,cz+uz*s]; }
+  B.quad(p(-a,0),p(a,0),p(a,hr),p(-a,hr),col);
+  if(arco) for(k=0;k<N;k++){ var a0=Math.PI*k/N, a1=Math.PI*(k+1)/N; B.tri(p(0,hr),p(a*Math.cos(a0),hr+a*Math.sin(a0)),p(a*Math.cos(a1),hr+a*Math.sin(a1)),col); } }
+/* L'aula absidata senza il tetto di legno della navata (10 dicembre 2026, Sessorio, punto 8 a; fascicolo src/testi/dossier/sessorio.md, tabella unica, «Aula absidata», anni).
+   Platner e Ashby: l'abside «intact down to the sixteenth century»; Rome Transformed (SA3.4), fase 4: riparazioni in tufo e aperture murate, «Early Medieval period?».
+   DECISIONE della sessione principale, ipotesi detta in scheda: nessuna fonte letta dice quando cadde il tetto; un tetto di legno non curato per un secolo e mezzo in un'area
+   disabitata non regge, i muri sì: dal 700 la navata è senza tetto, coi quattro muri interi (1,05 m) e l'arcone verso l'abside (largo quanto l'abside dentro, 17,25 m;
+   imposta a 13,40 m: Colli), il catino in piedi. Rappezzi in tufo sull'abside e due finestroni murati: posti e misure nostri (la fonte non li dice). */
+function aulaAbsidataAperta(B,L,W,H,XA,RE,YC){
+  var MT=P.mattone, s=.105, PI=Math.PI;
+  [1,-1].forEach(function(q){ B.scatola(L,H,s,0,0,q*(W/2-s/2),MT); var a=-q*(L/2-.3), b=q*(L/2-.3); B.aperture(b,q*(W/2-s+.069),a,q*(W/2-s+.069),4,1.4,.7,.38); });      // i muri lunghi e le loro finestre viste da dentro (aperture sposta i vani di 0,075 dalla linea data, qui verso dentro: 6 cm davanti alla faccia)
+  B.scatola(s,H,W-2*s,L/2-s/2,0,0,MT).vano(L/2-s-.01,0,0,0,1,.45,.75);      // la fronte, con la porta vista da dentro
+  B.dentro(-L/2+s/2,0,0,PI/2,function(B){ parete(B,-(W/2-s),W/2-s,s,0,H,[[0,1.725,0,1.34+.8625]],MT); });      // la parete di fondo con l'arcone dell'abside
+  if(!RM.piccolo) [[1,.25,.18,.62],[5,.05,.12,.4],[9,.48,.2,.75],[12,.15,.1,.5]].forEach(function(r){ var j=r[0], a0=PI+j*PI/14, a1=PI+(j+1)*PI/14, rr=RE+.004;      // i rappezzi in tufo sul semicerchio: [faccia, piede, alto, larghezza della faccia]
+    function pt(a,y){ return [XA+rr*Math.sin(a),y,rr*Math.cos(a)]; } var am=(a0+a1)/2, w=(a1-a0)*r[3]/2;
+    B.quad(pt(am+w,r[1]),pt(am-w,r[1]),pt(am-w,r[1]+r[2]),pt(am+w,r[1]+r[2]),P.tufo); });
 }
 /* La cappella di Sant'Elena e il vano absidato a sud-est (10 dicembre 2026, Sessorio, punto 5): nel riferimento u, v delle sale (u verso l'abside, v verso SSO), Y0 la quota
    del gruppo. Krautheimer (Corpus I): verso est-sud-est vani minori, la cappella di Sant'Elena di 9,75 x 6,40 m e una sala absidata di circa 13,80 x 6,45 m sotto il chiostro;
@@ -5909,7 +5960,26 @@ M.forEach(function(o){
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
   var B=new RM.Costruttore(); o.fa(B,0); var g0=B.geometria();
   g0=RM.togliFondiDoppi(g0,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g0.computeBoundingBox(); g0.computeBoundingSphere();
-  RM.moduli.push(function(anno){ var q=anno<350?g0:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  B=new RM.Costruttore(); o.fa(B,2); var g2=B.geometria();      // Sessorio, punto 8 a: senza tetto dal 650 al 725 (santaCroceAperta, più sopra)
+  g2=RM.togliFondiDoppi(g2,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g2.computeBoundingBox(); g2.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno<350?g0:anno>=650&&anno<725?g2:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* La porticus senza tetto (10 dicembre 2026, Sessorio, punto 8 a; fascicolo src/testi/dossier/sessorio.md, tabella unica, «Porticus triumphi», anni, e decisione 10): dalla fine
+   del VI secolo l'area è «essenzialmente disabitata», edifici abbandonati e spogliati (FOLD&R 124, p. 3); nessuna data di crollo; oggi ne restano tratti nel convento e il capo
+   sepolto. Il tetto lo toglie la regola dei tetti lasciati (TETTO: dal 550, metà in 150 anni); dal 750 (scelta: quando la regola lo ha quasi tutto tolto) la geometria senza falde
+   né cono, coi muri e l'anello del capo in piedi per intero e la cima rotta (POR_ROTTA, più sopra). Stessa maglia: la cisterna, nella stessa voce, non cambia */
+(function(){ var o=perId.sessoriopalazzo; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0);
+  POR_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); POR_ROTTA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=750?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();      // il verde dei ruderi resta quello di prima (sulla geometria in uso): sulle cime alte lo toglie già la regola dei tetti (senzaTetto, più sotto), e la cisterna lo tiene uguale
+/* L'aula absidata senza il tetto della navata dal 700 (aulaAbsidataAperta, più sopra; riserva 870): stessa maglia, la geometria cambia con l'anno. TETTO resta k 0 (il catino è
+   muratura): il tetto di legno lo toglie la geometria. Il verde dei ruderi cresce su questa (sulla geometria in uso stava sul tetto piano dell'aula piena, e senza tetto resterebbe sospeso) */
+(function(){ var o=perId.sessorioaula2; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  var B=new RM.Costruttore(); o.fa(B,1); var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  o.geoVerde=g;
+  RM.moduli.push(function(anno){ var q=anno>=700?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Il Settizodio senz'acqua dal 537 e caduto nel mezzo dal 780 (settizodioFacciata, più sopra): stessa maglia, tre geometrie; il verde dei ruderi cresce su quella del 780 */
 (function(){ var o=perId.settizodio; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);

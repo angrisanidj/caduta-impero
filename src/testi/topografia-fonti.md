@@ -4270,3 +4270,13 @@ Consegna `src/prove/consegne/consegna-sessorio-7-domus.md` (aggiornamento delle 
 | anni | inizio del IV secolo (dopo il 275); rasate prima dei lavori di Onorio | — | `[[0,'assente'],[310,'uso'],[402,'assente']]`; nel 410 la maglia è nascosta e il terreno è libero | 310 e 402 scelte (S) |
 | peso | — | — | 326 triangoli sul PC (pareti, falde, cortili, fontana, 2 porte, 9 finestre), 194 sul telefono (`RM.piccolo`: senza porte né finestre e coi tratti di 5 m) | un disegno in più solo fra il 304 e il 401; niente ponteggio nel cantiere (304-310: entrerebbe nelle mura e nelle pile), le case crescono dal suolo |
 
+## Sessorio, costruzione (dicembre 2026): punto 8 a, la rovina fra il 550 e l'852 di porticus, Santa Croce e aula absidata
+
+Consegna `src/prove/consegne/consegna-sessorio-8a-rovina.md`; passi in `src/prove/gsess/passi.md` («Punto 8 a, rovina»); fonti tutte dal fascicolo `src/testi/dossier/sessorio.md` (tabella unica, righe «anni» dei tre corpi; decisione 10 della sessione principale); nessuna lettura nuova.
+
+| Corpo | Che cosa dice la fonte (dal fascicolo) | Che cosa fa il modello | Che cosa è scelta nostra |
+|---|---|---|---|
+| Porticus e capo rotondo (`sessoriopalazzo`) | dalla fine del VI secolo l'area è «essenzialmente disabitata», edifici abbandonati e spogliati; nessuna data di crollo; oggi tratti nel convento e il capo sepolto (FOLD&R 124, p. 3) | stato «spogliato» dal 600; il tetto si perde con la regola dei tetti lasciati (dal 550, come prima); dal 750 geometria senza falde né cono, muri e anello del capo in piedi per intero con la cima rotta | l'anno 600, l'anno 750, la forma delle cime (0-2,2 m più basse a tratti di 5 m, piano di cima inclinato di 30 gradi) |
+| Santa Croce (`croce`) | Liber Pontificalis, vita di Gregorio II (715-731): la basilica «multo … distecta tempore», coi portici scossi; il papa rifà tetto e portici | stato sempre «uso»; dal 650 al 725 una geometria senza la copertura di legno (muri, muri di traverso, abside col catino e il suo tetto in piedi) | gli anni 650 e 725; l'arco dell'abside (13,2 m, imposta a 11,20 come il catino); cappella e battistero col tetto (la fonte non ne parla) |
+| Aula absidata (`sessorioaula2`) | Platner e Ashby: «intact down to the sixteenth century»; Rome Transformed (SA3.4), fase 4: riparazioni in tufo e aperture murate, «Early Medieval period?»; area disabitata dalla fine del VI secolo | stato «spogliato» dal 600; dal 700 navata senza tetto di legno coi quattro muri interi, arcone verso l'abside (17,25 m, imposta 13,40: Colli), catino in piedi; due finestroni murati in tufo, quattro rappezzi in tufo sul semicerchio | il 600; il tetto che cade nel 700 (decisione della sessione principale: nessuna fonte lo dice); quali aperture murate e dove i rappezzi |
+

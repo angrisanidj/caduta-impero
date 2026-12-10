@@ -1152,6 +1152,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: tetti a una falda, porte, finestre, cortili e fontana sono uno schema; i muri hanno il colore del mattone, senza le fasce di tufo dell'opera vittata; le stanze fra le pile sono alte quanto il resto della casa (scelta). Le pile restano altissime sopra le case (il canale a circa 38 m: riserva 880). Le altre due domus della zona, lungo via Eleniana, non sono disegnate (una riga in scheda). Riserve 887 e 888.
 - Non provato: iPhone vero; banco dei tempi; il clic dalla pagina pubblicata.
 
+## 131. Porticus, Santa Croce e aula absidata negli anni tardi, dal 550 all'852 (10 dicembre)
+
+- **Che cosa è cambiato**: dal 600 il palazzo Sessoriano e l'aula absidata sono «spogliati» (zona disabitata: scavi del 2008; anno scelto). La porticus perde il tetto poco a poco come prima e dal 750 è un lungo edificio scoperto coi muri in piedi e la cima rotta a tratti, come l'anello del capo rotondo. Santa Croce, che resta chiesa, è senza tetto dal 650 al 725 (Liber Pontificalis: «per molto tempo» prima di Gregorio II; anni scelti): dentro si vedono i due muri di traverso, l'arco dell'abside e il catino. L'aula absidata dal 700 non ha più il tetto di legno della navata (ipotesi detta in scheda): muri interi, l'arcone e il catino in piedi, due finestroni murati e rappezzi in tufo.
+- Dove: un anno fra il 650 e il 725 (per esempio il 700) e l'800, vista del Sessorio: dall'alto sul complesso; da sud-ovest sopra il Castrense (porticus e Santa Croce); da nord sull'aula absidata; da terra dentro la porticus, dentro Santa Croce nel 700 e dentro l'aula absidata nell'800. Fino al 550 nulla cambia.
+- Non a posto: la cisterna, nella stessa voce della porticus, dal 600 prende la tinta più scura dello stato «spogliato» (riserva 890); il tratto della porticus fuori dalle mura ha ancora le cime dritte (punto 8 b); dentro Santa Croce senza tetto il pavimento sta sotto il suolo e si vede l'erba, gli archi chiusi da porte da dentro sono muro pieno, e sul catino visto da dentro la luce fa bande (riserva 892); murature e rappezzi in tufo dell'aula absidata si leggono poco da lontano (riserva 891); nel 750 le ultime falde della porticus spariscono di colpo (riserva 889).
+- Non provato: iPhone vero; banco dei tempi; il clic dalla pagina pubblicata.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
