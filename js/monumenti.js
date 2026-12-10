@@ -3606,33 +3606,30 @@ var M=[
     });
  }},
  {id:'croce', nome:'Santa Croce in Gerusalemme', x:253.3,z:47.6, ry:2.72, zone:[[0,0,4]], fa:function(B,fase){
-    var L=3.65, W=2.2, H=2.2;                                                                  // l'aula del palazzo Sessoriano: un vano solo di 36 x 22 m, alto quanto largo, non una basilica a navate
+    var L=AULA_L, W=AULA_W, H=AULA_H;                                                          // l'aula del palazzo Sessoriano (aulaSess, dopo saleSessorio): un vano solo, misure di fuori di Krautheimer, non una basilica a navate
     /* giro «Basiliche ter» (7 dicembre 2026): i due muri di traverso dentro l'aula, Krautheimer, Corpus I (testo e fig. 117): spessi 0,90 m, alti fino a 18,25 m sul pavimento di
        oggi, ognuno su tre archi, uno maggiore in mezzo e due minori ai fianchi, con le imposte a 10,35 m; sostegni a colonne di 88 cm, due affiancate dove l'arco di mezzo incontra
-       quelli dei lati e una contro il muro; i muri stanno a 12,85 m dalle due testate e lasciano in mezzo una campata più stretta. Krautheimer li data «verso il 350»: nel modello
+       quelli dei lati e una contro il muro; i muri stanno a 13,20 m dalla facciata e a 12,85 m dall'abside (Krautheimer, nel fascicolo src/testi/dossier/sessorio.md, sezione 4;
+       fino al 10 dicembre 2026 12,85 da tutte e due) e lasciano in mezzo una campata più stretta. Krautheimer li data «verso il 350»: nel modello
        dal 350 (prima l'aula è vuota). Dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro di traverso; più in là l'aula è buia (il fondo della quinta).
-       Larghezza degli archi minori (3,54 m: lettura incerta dell'OCR) e altezza delle colonne: schema. Coordinate: la facciata a +x (verso ovest-nord-ovest), l'abside a -x. */
-    var tardo=fase==null, q=1.33, xq=L/2-q, e=.1, zi=W/2-e;
+       Larghezza degli archi minori (3,54 m: lettura incerta dell'OCR) e altezza delle colonne: schema. Coordinate: la facciata a +x (verso ovest-nord-ovest), l'abside a -x.
+       10 dicembre 2026 (Sessorio, punto 5): muri spessi 1,48 m (prima 1 m) e dentro largo 21,8 m: posti delle colonne e degli archi minori allargati nella stessa proporzione. */
+    var tardo=fase==null, e=.148, zi=W/2-e, xa=L/2-e-1.32-.045, xq=xa-.05, q=L/2-xq, kz=zi;
     B.scatola(L/2+xq,H,W,(xq-L/2)/2,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);              // l'aula piena oltre il primo muro di traverso, e il tetto
     [1,-1].forEach(function(s){ B.scatola(q-e,H,e,xq+(q-e)/2,0,s*(zi+e/2),P.mattone); });                      // i muri lunghi della prima campata, fino alla facciata
     B.scatola(q,.04,2*zi,xq+q/2,0,0,P.marmo).quad([xq,H-.01,-zi],[L/2-e,H-.01,-zi],[L/2-e,H-.01,zi],[xq,H-.01,zi],P.mattone);      // pavimento e soffitto
     B.dentro(L/2-e/2,0,0,PI/2,function(B){ parete(B,-W/2,W/2,e,0,H,[[0,.2,0,.53]],P.mattone); });             // la facciata, con la porta di mezzo aperta (girato: la x del muro va verso -z)
     B.quad([xq+.003,.04,-zi],[xq+.003,.04,zi],[xq+.003,H-.01,zi],[xq+.003,H-.01,-zi],P.ombra);                 // più in là l'aula è buia
-    if(tardo){ var xa=xq+.05, ys=1.035, m=.75, l=.354, AR=[[0,m,ys-m*.3,ys+m/2],[.732,l,ys-l*.3,ys+l/2],[-.732,l,ys-l*.3,ys+l/2]];
+    if(tardo){ var ys=1.035, m=.75, l=.354, AR=[[0,m,ys-m*.3,ys+m/2],[.732*kz,l,ys-l*.3,ys+l/2],[-.732*kz,l,ys-l*.3,ys+l/2]];
       B.dentro(xa,0,0,PI/2,function(B){ parete(B,-zi,zi,.09,ys,1.825,AR,P.mattone); });                       // il muro di traverso sopra le imposte, coi tre archi
-      [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xa,z,xa,z,1,ys-.04,.044,.04,P.granito); }); }      // le colonne: due affiancate a ogni incontro, una contro il muro
-    /* giro B bis (6 dicembre 2026, riserva 669): i cinque archi aperti dell'aula, che Costantino fece murare (Platner e Ashby, «Sessorium»), sono un muro pieno di mattone un poco
-       arretrato, con la ghiera dell'arco in vista; sopra restano le cinque finestre. Guardate quattro fotografie di Wikimedia Commons (facciata e campanile): i fianchi della
-       chiesa oggi sono coperti dal monastero e gli archi murati non si vedono; tinta del riempimento e della ghiera: schema */
-    [1,-1].forEach(function(q){ var a=-q*(L/2-.15), b=q*(L/2-.15), d=(b-a)/5, i; for(i=0;i<5;i++) archiMurati(B,a+d*(i+.5),q*W/2,q,1.05,.5); B.aperture(a,q*W/2,b,q*W/2,5,1.35,.62,.4); });      // i cinque archi murati in basso e le cinque finestre sopra, per lato
-    B.cilindro(W*.34,1.9,-L/2,0,0,P.mattone,null,14).cono(W*.36,.45,-L/2,1.9,0,P.coppi,14);    // l'abside aggiunta quando l'aula diventa chiesa: muro «senza finestre» alto 19 m (Krautheimer, Corpus I, p. 177; prima 17,5)
+      [.42,.51,.955,-.42,-.51,-.955].forEach(function(z){ B.colonne(xa,z*kz,xa,z*kz,1,ys-.04,.044,.04,P.granito); }); }      // le colonne: due affiancate a ogni incontro, una contro il muro
+    aulaSess(B,true);      // i fianchi (archi chiusi da porte, finestre, cornice) e i due lati corti
+    B.cilindro(.748,1.9,-L/2,0,0,P.mattone,null,14).cono(.79,.45,-L/2,1.9,0,P.coppi,14);    // l'abside aggiunta quando l'aula diventa chiesa: muro «senza finestre» alto 19 m (Krautheimer, Corpus I, p. 177; prima 17,5); raggio 7,48 m come prima (W*.34 con la larghezza di prima)
     /* la facciata (giro «Basiliche bis», 7 dicembre 2026), Krautheimer, Corpus I, pp. 174-175: in alto cinque finestre larghe 2,65 m, a 1,45 m l'una dall'altra, alte come quelle dei
        fianchi; in basso cinque aperture strette, larghe quasi 2 m con la piattabanda a 5,30 m, che nell'aula erano finestre e non porte. Quale diventò porta quando l'aula fu fatta
        chiesa la fonte non lo dice: nel modello quella di mezzo, abbassata fino a terra (scelta); le altre restano finestre da 2 m da terra. Prima c'erano una porta di 4,5 x 9 m e una
-       finestra, senza fonte. Dal giro «Basiliche ter» la porta di mezzo è aperta e dentro si vedono i muri di traverso (più sopra). */
-    var kf;
-    for(kf=0;kf<5;kf++){ var zf=(kf-2)*.41; B.vano(L/2+.03,1.35,zf,0,1,.265,.62); if(kf!==2) B.vano(L/2+.03,.2,zf,0,1,.2,.33,true); }
-    B.dentro(0,0,0,SESS_AR-2.72,function(B){ saleSessorio(B,RM.hGrezza(253.3,47.6)-.1); });      // giro B bis: le sale del palazzo attorno all'aula, che restano con la chiesa
+       finestra, senza fonte. Dal giro «Basiliche ter» la porta di mezzo è aperta e dentro si vedono i muri di traverso (più sopra). Le finestre e le aperture basse le disegna aulaSess. */
+    B.dentro(0,0,0,SESS_AR-2.72,function(B){ var Y0=RM.hGrezza(253.3,47.6)-.1; saleSessorio(B,Y0); corpiSessSE(B,Y0); });      // giro B bis: le sale del palazzo attorno all'aula, che restano con la chiesa; dal 330 anche la cappella di Sant'Elena e il vano absidato
  }},
  /* San Lorenzo: la basilica di Costantino è un'aula cimiteriale a forma di circo, 99 x 35 m, 98,60 x 35,50 m per Krautheimer, parallela alla basilica attuale e circa 28 m a sud del suo fianco; la facciata, a est, cade all'altezza dell'ingresso sud della chiesa di Pelagio e il corpo si allunga verso ovest (Corpus Basilicarum II, pp. 116-117);
     nel 580 Pelagio II costruisce sopra la tomba una chiesa più piccola, a gallerie, con l'abside a ovest: è il presbiterio della basilica attuale. */
@@ -4799,10 +4796,12 @@ var M=[
  /* l'aula del palazzo prima della chiesa (fino al 330): la stessa di Santa Croce, coi cinque archi aperti in basso su ogni lato e le finestre sopra, senza l'abside.
     Quando fu costruita non si sa: c'è dal 235 (scelta; Lanciani la dà alla residenza del III secolo). */
  {id:'sessorioaula', nome:'Aula del palazzo Sessoriano', etichetta:'Palazzo Sessoriano', x:253.3,z:47.6, ry:2.72, zone:[[0,0,4]], fa:function(B){
-    var L=3.65, W=2.2, H=2.2;
-    B.scatola(L,H,W,0,0,0,P.mattone).falde(L,.42,W+.12,0,H,0,P.coppi,0,P.mattone);
-    [1,-1].forEach(function(q){ var a=-q*(L/2-.15), b=q*(L/2-.15); B.aperture(a,q*W/2,b,q*W/2,5,.02,1.05,.5).aperture(a,q*W/2,b,q*W/2,5,1.35,.62,.4); });      // cinque archi aperti in basso e cinque finestre sopra, per lato
-    B.vano(L/2+.03,0,0,0,1,.45,.9).vano(L/2+.03,1.25,0,0,1,.5,.6);
+    var L=AULA_L, W=AULA_W, H=AULA_H, h=.42, X=L/2+.06, Z=W/2+.06, r=X-Z;
+    B.scatola(L,H,W,0,0,0,P.mattone);
+    /* 10 dicembre 2026 (Sessorio, punto 5): il tetto a padiglione della ricostruzione di Colini (Colli 1996, fig. 4), sopra un soffitto piano; nessuna volta (Krautheimer).
+       La pendenza non è letta: la stessa delle due falde di prima (4,2 m). Prima le due falde e una porta di 4,5 x 9 m nel lato corto ovest, senza fonte */
+    B.quad([-X,H,Z],[X,H,Z],[r,H+h,0],[-r,H+h,0],P.coppi).quad([X,H,-Z],[-X,H,-Z],[-r,H+h,0],[r,H+h,0],P.coppi).tri([X,H,Z],[X,H,-Z],[r,H+h,0],P.coppi).tri([-X,H,-Z],[-X,H,Z],[-r,H+h,0],P.coppi);
+    aulaSess(B,false);      // gli archi aperti (la porta: quello di mezzo del lato NNE), le finestre, la cornice
     B.dentro(0,0,0,SESS_AR-2.72,function(B){ saleSessorio(B,RM.hGrezza(253.3,47.6)-.1); });      // giro B bis: le sale del palazzo attorno all'aula
  }},
  /* l'aula absidata a nord della chiesa (il cosiddetto tempio di Venere e Cupido). 10 dicembre 2026 (Sessorio, punto 3; fascicolo src/testi/dossier/sessorio.md, tabella
@@ -5014,13 +5013,15 @@ function vialiSess(B,lista,kw,col,X,Z,fiume){ X=X==null?253:X; Z=Z==null?38:Z; v
           var v=function(x,z){ return [x-X,hS(x,z)+dy-Y0,z-Z]; };
           B.quad(v(x0+nx,z0+nz),v(x1+nx,z1+nz),v(x1-nx,z1-nz),v(x0-nx,z0-nz),col); } } }); }      // la faccia guarda in su; i sentieri hanno la larghezza che cambia un poco
 var SESS_AR=-.421;      // l'asse dell'aula del Sessorio (verso est-nord-est), come ry: x lungo l'aula, z verso sud
+var AULA_L=3.918, AULA_W=2.476, AULA_H=2.215;      // 10 dicembre 2026 (Sessorio, punto 5): l'aula di Santa Croce di fuori, Krautheimer (39,18 x 24,76 m, alta 22,15); prima 3,65 x 2,2 x 2,2
 /* i viali del parco Sessoriano: [punti, larghezza, quota sopra il suolo]; E l'ingresso dalla Labicana al palazzo, V1 e V2 verso l'aula, V3 verso il circo, V4 di traverso (schema, detto in scheda) */
 var SESS_VIALI=[
   [[[241.25,12.4],[241.4,16.75],[241.9,19.6],[245.0,28.0],[248.7,36.5],[250.6,42.6],[251.5,44.95]],.38,.02],
   [[[248.55,45.52],[246.9,46.2],[245.3,47.0],[244.12,47.0]],.38,.022],
   [[[246.9,46.2],[247.55,47.45],[248.16,48.52]],.3,.024],      // 9 dicembre 2026 (Sessorio, punto 1): finiva a (247,0; 49,9), sulla facciata nord di prima, che col Castrense girato sta 14 m dentro la cavea; ora arriva all'arcata dell'asse lungo, la porta nord (60 cm fuori dalla facciata)
   [[[251.5,44.95],[254.5,44.3],[258.0,43.2],[261.65,42.03]],.34,.026],
-  [[[252.57,37.43],[251.6,38.2],[250.3,41.0]],.3,.028]];      // 10 dicembre 2026 (Sessorio, punto 3): partiva da (253,12; 38,97), davanti al portico di prima; l'aula girata e allungata ha la porta a (252,66; 37,48) e il vecchio tracciato le correva a 50 cm dal fianco sud
+  [[[252.57,37.43],[251.6,38.2],[250.3,41.0]],.3,.028],      // 10 dicembre 2026 (Sessorio, punto 3): partiva da (253,12; 38,97), davanti al portico di prima; l'aula girata e allungata ha la porta a (252,66; 37,48) e il vecchio tracciato le correva a 50 cm dal fianco sud
+  [[[254.5,44.3],[253.82,46.44]],.3,.03]];      // 10 dicembre 2026 (Sessorio, punto 5): dal viale V4 all'arco di mezzo del lato NNE dell'aula, la sua porta fino al 330 (Krautheimer: «probabilmente»; tracciato schema); dopo il 330 l'arco è chiuso da porte
 /* Le sale del palazzo attorno all'aula (giro B bis; Lanciani, Forma Urbis, tav. 32, pubblico dominio su Wikimedia Commons, riportata sulla scena con l'aula e la fila dei carceres:
    scarto di 10-20 m). Sulla tavola l'aula («Hierusalem, aula Sessoriani palatii») ha a ovest, fra gli stessi due muri lunghi, un vestibolo con una fila di colonne e una sala
    più grande; a nord-est una stanza lunga. Qui: la sala ovest, il vestibolo col portichetto sulla porta nord (dove arriva il viale dalla via Labicana: porta e portichetto sono
@@ -5033,19 +5034,75 @@ function saleSessorio(B,Y0){
     var L=u1-u0, W=v1-v0, cu=(u0+u1)/2, cv=(v0+v1)/2, y=hi, ya=lo-.02;
     B.scatola(L,y+H-ya,W,cu,ya,cv,MT).scatola(L+.06,.05,W+.06,cu,y+H-.05,cv,P.travertino).falde(L+.04,tetto,W+.12,cu,y+H,cv,P.coppi,0,MT);
     return y; }
-  var y=corpo(-5.1,-3.4,-1.1,1.1,1.7,.36);      // la sala ovest
-  B.aperture(-5.0,1.1,-3.5,1.1,2,y+.85,.55,.32).aperture(-3.5,-1.1,-5.0,-1.1,2,y+.85,.55,.32).vano(-5.13,y,0,0,1,.45,.8);
-  y=corpo(-3.4,-1.84,-1.1,1.1,1.25,.3);      // il vestibolo
-  B.vano(-2.62,y,-1.13,1,0,.45,.75);
-  var yp=Math.max(dy(-3.2,-1.45),dy(-2.05,-1.45),y);      // il portichetto sulla porta nord (schema)
-  B.scatola(1.36,.05,.42,-2.62,yp-.05,-1.32,P.travertino).colonne(-3.2,-1.45,-2.05,-1.45,4,.78,.045,yp,P.marmo).scatola(1.36,.06,.46,-2.62,yp+.78,-1.32,P.marmo);
+  var y=corpo(-5.219,-3.519,-1.1,1.1,1.7,.36);      // la sala ovest (10 dicembre 2026, Sessorio, punto 5: sala ovest e vestibolo 1,19 m più a ovest, a filo dell'aula lunga 39,18 m; misure uguali)
+  B.aperture(-5.119,1.1,-3.619,1.1,2,y+.85,.55,.32).aperture(-3.619,-1.1,-5.119,-1.1,2,y+.85,.55,.32).vano(-5.249,y,0,0,1,.45,.8);
+  y=corpo(-3.519,-1.959,-1.1,1.1,1.25,.3);      // il vestibolo
+  B.vano(-2.739,y,-1.13,1,0,.45,.75);
+  var yp=Math.max(dy(-3.319,-1.45),dy(-2.169,-1.45),y);      // il portichetto sulla porta nord (schema)
+  B.scatola(1.36,.05,.42,-2.739,yp-.05,-1.32,P.travertino).colonne(-3.319,-1.45,-2.169,-1.45,4,.78,.045,yp,P.marmo).scatola(1.36,.06,.46,-2.739,yp+.78,-1.32,P.marmo);
   y=corpo(1.1,3.8,-2.38,-1.46,1.1,.24);      // la stanza lunga a nord-est
   B.aperture(1.3,-2.38,3.6,-2.38,3,y+.5,.4,.25);
+}
+/* L'aula del palazzo (sessorioaula, fino al 330) e Santa Croce (croce, dopo): i fianchi e i lati corti (10 dicembre 2026, Sessorio, punto 5; fascicolo
+   src/testi/dossier/sessorio.md, tabella unica, righe «Aula di Santa Croce»). Misure di FUORI di Krautheimer (Corpus I, pp. 173-175, tav. XXV, guardata): 39,18 x 24,76 m, muri
+   di 1,48 m, alta 22,15 m dal piano antico al tetto; Colli 1996 dà quelle di dentro, 36,46 x 21,80 (prima il modello usava queste come misure di fuori). Coordinate della voce:
+   x lungo l'aula (facciata a +x, abside a -x), +z il lato lungo NNE, -z il lato SSO. Lati lunghi: cinque archi a segmento su pilastri larghi 2,65 m, alti 9,88 m in chiave,
+   quello di mezzo largo 5,95 e gli altri 4,40 m (la freccia dell'arco, 1,5 m, è presa dal disegno della tav. XXV: S); ghiera di mattoni. Lato NNE: cornice di mattoni con mensole
+   di marmo, cinque finestre di 5,10 x 3,55 m (quella di mezzo 4,11) con piattabanda e arco di scarico, e sopra ancora 5,50 m di muro: davanzale a 11,55 m (22,15 - 5,50 - 5,10;
+   conto S). Lato SSO: finestre più basse (3,10 m) e più in alto (lì si appoggiava un altro corpo): davanzale a 16,2 m (S). Lati corti: cinque finestre larghe 2,65 m a 1,45 m
+   l'una dall'altra (all'altezza di quelle del lato NNE: S) e in basso cinque aperture strette, larghe circa 2 m con la piattabanda a 5,30 m, che erano finestre; nessuna porta.
+   chiesa (dal 330): gli archi CHIUSI DA PORTE, non murati (decisione 5 del fascicolo: Colli, dalla ricostruzione di Matthiae; per Platner Costantino li murò): porte di legno
+   fino all'imposta e la lunetta scura sopra (forma S); la porta della chiesa è nella facciata (la disegna la voce croce); a est l'abside copre le aperture di mezzo.
+   Prima del 330: gli archi aperti; la porta dell'aula è quello di mezzo del lato NNE, sul cortile (Krautheimer: «probabilmente»). Fino al 10 dicembre 2026: 36,5 x 22 m, archi
+   e finestre uguali e tondi, porta nel lato corto ovest (schema). */
+function aulaSess(B,chiesa){
+  var L=AULA_L, W=AULA_W, MT=P.mattone, AC=[[-1.4875,.44],[-.7825,.44],[0,.595],[.7825,.44],[1.4875,.44]], yc=.988, f=.15, N=6, k, j;
+  [1,-1].forEach(function(q){ var zw=q*W/2, o0=q*.006, o1=q*.016;
+    AC.forEach(function(A){ var cx=A[0], a=A[1]/2, R=(a*a+f*f)/(2*f), yi=yc-f, f0=Math.acos(a/R), g=.075;      // l'arco a segmento: corda 2a, freccia f, chiave a yc
+      function p(s,y,o){ return [cx+s,y,zw+o]; }
+      function pa(t,r,o){ var fi=f0+(Math.PI-2*f0)*t; return p(r*Math.cos(fi),yc-R+r*Math.sin(fi),o); }
+      B.quad(p(-a,.02,o0),p(a,.02,o0),p(a,yi,o0),p(-a,yi,o0),chiesa?P.tronco:P.ombra);      // il vano fino all'imposta: aperto o chiuso dalle porte di legno
+      if(chiesa) B.quad(p(-.005,.02,o1),p(.005,.02,o1),p(.005,yi,o1),p(-.005,yi,o1),P.ombra);      // la commessura fra i due battenti
+      for(k=0;k<N;k++){ B.tri(p(0,yi,o0),pa(k/N,R,o0),pa((k+1)/N,R,o0),P.ombra);      // la lunetta sotto l'arco
+        B.quad(pa(k/N,R,o1),pa(k/N,R+g,o1),pa((k+1)/N,R+g,o1),pa((k+1)/N,R,o1),MURATO_G); } });      // la ghiera
+    var yw=q>0?1.155:1.62, hw=q>0?.51:.31;      // le finestre: grandi sul lato NNE, più basse e più alte sul lato SSO
+    AC.forEach(function(A){ var w=A[1]>.5?.411:.355; B.vano(A[0],yw,zw+q*.008,-q,0,w,hw,true);
+      if(q>0) for(j=0;j<N;j++){ var b0=Math.PI*j/N, b1=Math.PI*(j+1)/N, ra=w/2+.02, rb=ra+.06;      // l'arco di scarico sopra la piattabanda
+        B.quad([A[0]+ra*Math.cos(b0),yw+hw+ra*Math.sin(b0),zw+o1],[A[0]+rb*Math.cos(b0),yw+hw+rb*Math.sin(b0),zw+o1],[A[0]+rb*Math.cos(b1),yw+hw+rb*Math.sin(b1),zw+o1],[A[0]+ra*Math.cos(b1),yw+hw+ra*Math.sin(b1),zw+o1],MURATO_G); } });
+    if(q>0){ B.scatola(L+.03,.04,.05,0,1.075,zw,MT);      // la cornice fra i due piani, con le mensole di marmo (non sui telefoni)
+      if(!RM.piccolo) for(k=0;k<33;k++){ var xm=-L/2+.06+k*(L-.12)/32, zm=zw+.05;      // ogni mensola: la faccia davanti e quella sotto (4 triangoli; una scatola ne aveva 12)
+        B.quad([xm-.0175,1.045,zm],[xm+.0175,1.045,zm],[xm+.0175,1.075,zm],[xm-.0175,1.075,zm],P.marmo).quad([xm-.0175,1.045,zw],[xm+.0175,1.045,zw],[xm+.0175,1.045,zm],[xm-.0175,1.045,zm],P.marmo); } } });
+  B.scatola(.05,.04,W+.03,L/2,1.075,0,MT);      // la cornice sulla facciata
+  [1,-1].forEach(function(s){ var xw=s*(L/2+.008);      // i lati corti: in alto cinque finestre larghe 2,65 m, in basso cinque aperture strette (finestre); dal 330 a est l'abside copre le tre di mezzo
+    for(k=0;k<5;k++){ var zf=(k-2)*.41; if(chiesa&&s<0&&Math.abs(zf)<.75) continue; B.vano(xw,1.155,zf,0,s,.265,.51,true); if(!(chiesa&&s>0&&k===2)) B.vano(xw,.2,zf,0,s,.2,.33,true); } });
+}
+/* La cappella di Sant'Elena e il vano absidato a sud-est (10 dicembre 2026, Sessorio, punto 5): nel riferimento u, v delle sale (u verso l'abside, v verso SSO), Y0 la quota
+   del gruppo. Krautheimer (Corpus I): verso est-sud-est vani minori, la cappella di Sant'Elena di 9,75 x 6,40 m e una sala absidata di circa 13,80 x 6,45 m sotto il chiostro;
+   Colli 1996: la cappella era una stanza a crociera severiana (per Colini), il vano absidato il battistero, con una vasca tonda di 4 m sull'abside, chiuso a sud-ovest da un muro
+   del grande corridoio; fig. 6 di Colli (rilievo di S. Argentini, letta nel fascicolo): centro della vasca 22,6 m oltre la corda dell'abside, 5 m verso sud-ovest. Posa (P
+   debole, S): la cappella dietro l'abside della chiesa, 6,40 m lungo l'asse (come nella sezione della tav. XXVI di Krautheimer, guardata: fra i muri della cappella 6,4 m) e 9,75
+   di traverso, muri compresi 8 x 11,35 m; il vano absidato oltre la cappella, 6,45 m lungo l'asse e 13,80 di traverso, con l'abside verso est-sud-est e la vasca 22,6 m oltre
+   la corda; di traverso il vano si ferma al muro nord del corridoio di oggi (2,9 m a sud-ovest dell'asse invece di 5: riserva). Altezze NON lette (S): la cappella 10 m con
+   un tetto a una falda che sale a 13 m contro l'abside (nella tav. XXVI la cappella sta sotto il muro dell'abside, alto 19 m), il vano absidato 7,5 m. Disegnati dal 330, con
+   la chiesa: che la cappella fosse una stanza del palazzo già prima è di Colini, ma la sua forma prima della chiesa non è nota. */
+function corpiSessSE(B,Y0){
+  var MT=P.mattone;
+  function dy(u,v){ var p=sessW(u,v); return hS(p[0],p[1])-Y0; }
+  function spiovente(u0,u1,v0,v1,Ha,Hb){ var lo=1e9, hi=-1e9; [[u0,v0],[u1,v0],[u0,v1],[u1,v1]].forEach(function(q){ var d=dy(q[0],q[1]); lo=Math.min(lo,d); hi=Math.max(hi,d); });
+    var ya=lo-.04, y=hi, cu=(u0+u1)/2, cv=(v0+v1)/2, o=.04;      // muri fino a Hb, poi una falda che sale verso u0 fino a Ha
+    B.scatola(u1-u0,y+Hb-ya,v1-v0,cu,ya,cv,MT);
+    B.quad([u0,y+Hb,v0],[u0,y+Ha,v0],[u0,y+Ha,v1],[u0,y+Hb,v1],MT).tri([u0,y+Hb,v1],[u0,y+Ha,v1],[u1,y+Hb,v1],MT).tri([u1,y+Hb,v0],[u0,y+Ha,v0],[u0,y+Hb,v0],MT);
+    B.quad([u0-.01,y+Ha+.01,v0-o],[u1+o,y+Hb-.01,v0-o],[u1+o,y+Hb-.01,v1+o],[u0-.01,y+Ha+.01,v1+o],P.coppi);
+    return y; }
+  if(!RM.sessCorpiSE) return;      // 10 dicembre 2026 (sessione principale): cappella e battistero aspettano il punto 4 del Sessorio. Stanno accanto al muro del corridoio, che lì va rifatto e spostato (riserva 871: oggi il battistero cadrebbe 2,1 m fuori posto), e il collaudo conta la coppia con il corridoio come un ingombro in più (riserva 873)
+  spiovente(2.62,3.426,-.5675,.5675,1.3,1.0);      // la cappella di Sant'Elena
+  var ys=spiovente(3.426,4.071,-.40,.98,.85,.75);      // il vano absidato (battistero)
+  B.cilindro(.3,.75+ys+.04-dy(4.071,.29),4.071,dy(4.071,.29)-.04,.29,MT,null,10).cono(.33,.14,4.071,ys+.75,.29,P.coppi,10);      // l'abside del vano, verso est-sud-est (raggio S)
 }
 function sessW(u,v){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR); return [253.3+u*c+v*s, 47.6-u*s+v*c]; }      // dal riferimento dell'aula al mondo
 RM.sessorioIngombro=function(x,z,m){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), dx=x-253.3, dz=z-47.6, u=dx*c-dz*s, v=dx*s+dz*c;      // dentro una sala del palazzo (più il margine m)? per gli alberi e i viali del parco
   var cu=(x-241.31)*.66+(z-23.527)*.7512, cv=-(x-241.31)*.7512+(z-23.527)*.66; if(Math.abs(cu)<1.36+m&&Math.abs(cv)<.86+m) return true;      // la cisterna (10 dicembre 2026: sul resto di OpenStreetMap, 27,2 x 17,2 m; prima 41 x 18 m, 30 m più a sud)
-  return [[-5.1,1.84,-1.1,1.1],[-3.3,-1.95,-1.6,-1.1],[1.1,3.8,-2.38,-1.46]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };
+  return [[-5.219,-1.959,-1.1,1.1],[-1.959,1.959,-1.238,1.238],[-3.419,-2.069,-1.6,-1.1],[1.1,3.8,-2.38,-1.46],[1.959,4.371,-.6,.98]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };      // 10 dicembre 2026 (punto 5): l'aula di fuori di Krautheimer, le sale a ovest 1,19 m più in là, l'abside con la cappella e il vano absidato (prima l'aula 36,5 x 22 nello stesso rettangolo delle sale)
 
 /* ---------- gli horti: come si costruiscono ----------
    Ogni pezzo sta sul suo terreno (luogo, piede) e lontano da strade, mura, fiume, monumenti e dagli altri pezzi (liberoH); se il posto voluto non è libero si cerca il più vicino
@@ -5431,8 +5488,8 @@ RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
    10 dicembre 2026 (riserva 864): la riva di 6 m faceva pieghe fino a 22° fra i triangoli fini, che la passata dei contorni disegnava come righe scure. Ora piano fino a 5 m, poi un
    raccordo largo fino a 16 m dove c'è posto, chiuso una cella fine (5,5 m) prima dell'aula e di Santa Croce, degli horti Spei Veteris e delle mura e mai più corto di 7 m; 12 passi per lato */
 RM.ripianiMon=[(function(){ var o=M.filter(function(p){ return p.id==='castrense'; })[0], b=o.quota-.05+piede(CAS.x,CAS.z,3)-quota(CAS.x,CAS.z)-.05;      // b: il piede dell'anello (stesso conto di luogo nella voce castrense)
-  var ca=Math.cos(2.72), sa=Math.sin(2.72), Ho=RM.HORTI[6];      // l'aula e Santa Croce (253,3; 47,6; giro 2,72): il loro ingombro nel loro riferimento, dalle maglie costruite (x da -3,83 a 5,13; z da -1,18 a 2,44)
-  function fuori(x,z){ var dx=x-253.3, dz=z-47.6, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dA=Math.hypot(Math.max(0,-3.83-lx,lx-5.13),Math.max(0,-1.18-lz,lz-2.44));      // 10 dicembre 2026 (riserva 864): quanto il punto sta lontano dall'aula, dal giro degli horti Spei Veteris e dalle mura
+  var ca=Math.cos(2.72), sa=Math.sin(2.72), Ho=RM.HORTI[6];      // l'aula e Santa Croce (253,3; 47,6; giro 2,72): il loro ingombro nel loro riferimento, dalle maglie costruite (x da -4,40 a 5,25; z da -1,18 a 2,44; fino al punto 5 del 10 dicembre 2026 x da -3,83 a 5,13)
+  function fuori(x,z){ var dx=x-253.3, dz=z-47.6, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dA=Math.hypot(Math.max(0,-4.40-lx,lx-5.25),Math.max(0,-1.18-lz,lz-2.44));      // 10 dicembre 2026 (riserva 864): quanto il punto sta lontano dall'aula, dal giro degli horti Spei Veteris e dalle mura; (punto 5) le sale 1,19 m più a ovest, cappella e vano absidato: x da -4,40 a 5,25 (prima -3,83..5,13); z resta -1,18, la linea delle sale, che seguono il suolo: il muro SSO dell'aula di fuori sta a -1,238 ma non segue il suolo, e con -1,30 le pieghe del raccordo peggioravano (oltre 16 gradi: 3 invece di 2)
     return Math.min(dA,Math.max(0,Math.hypot(x-Ho[0],z-Ho[1])-Ho[2]),RM.distLinea(x,z,RM.MURA,true)); }
   return {ellisse:{x:CAS.x, z:CAS.z, a:4.43, b:3.9, ry:CAS.ry}, quota:b+.02, m:.5, D:1.6, Dmin:.7, fuori:fuori, cella:.55, passi:12, x0:CAS.x-4.5, x1:CAS.x+4.5, z0:CAS.z-4.5, z1:CAS.z+4.5}; })()];
 RM.posa();
@@ -5474,7 +5531,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   tiberiana:'giro', pantheon:'scala', odeon:'giro', domiziano:'giro', traiano:'giro', tito:'scala', caracalla:'giro', diocleziano:'giro', massenzio:'scala', colossocostantino:null,
   venere:'scala', arcotito:'giro', santamarianova:'scala', adriano:null, augusto:null, pompeo:'giro', marcello:'giro', apollo:'scala', bellona:'scala', laterano:'x+',
   patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null,
-  sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.62,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
+  sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.739,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
   paolo:'x+', paolocostantino:'x+', sabina:[[2.77,1.29],[2.77,-1.29]], mariamaggiore:'x+',      // sabina (giro «Basiliche cristiane»): le porte del nartece sui lati corti, nord e sud (Krautheimer), in coordinate della geometria scalata (0,62)
  stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',
   rotondavaticana:null, petronilla:'giro', campanilepietro:null, porticopietro:'giro', episcopiapietro:'giro', scholae:'giro', scholae2:'giro', ospizionaumachia:'giro', mulini:null,
@@ -5486,7 +5543,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   obeliscomausoleo1:null, obeliscomausoleo2:null, obeliscomacuteo:null, obeliscominerva:null, obeliscodogali:null, eurisace:null, sepolcrobibulo:null, sepolcroscipioni:null,
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
-  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[2.62,1.55]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
+  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
   statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala'};      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo

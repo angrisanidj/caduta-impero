@@ -1115,6 +1115,14 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: gli speroni ci sono già dal 312, non dal 330, e stanno fra le finestre invece che dove li mette OpenStreetMap (riserva 868); i rinforzi: Colli li dà più lunghi a sud, OpenStreetMap a nord, e l'altezza è nostra (riserva 869); il piede è sepolto fino a 1 m dietro l'abside e il tetto della navata resta dopo l'abbandono (riserva 870). Le aperture murate e i rappezzi altomedievali non ci sono ancora.
 - Non provato: iPhone vero; il banco dei tempi sul telefono.
 
+## 126. Santa Croce con le misure di fuori, gli archi a segmento e i due corpi a sud-est (10 dicembre)
+
+- **Che cosa è cambiato**: l'aula del palazzo Sessoriano e poi Santa Croce era 36,5 x 22 m (le misure di dentro usate come misure di fuori); ora è 39,18 x 24,76 m, alta 22,15, come nei rilievi di Krautheimer. Sui lati lunghi cinque archi bassi a segmento con la ghiera, quello di mezzo più largo; sopra, sul lato nord, una cornice con mensole di marmo e cinque finestre rettangolari con l'arco di scarico; sul lato sud finestre più basse e più alte; sui lati corti cinque finestre in alto e cinque strette in basso. Fino al 330 gli archi sono aperti, la porta è l'arco di mezzo del lato nord (un viale ci arriva) e il tetto è a padiglione; dal 330 gli archi sono chiusi da porte di legno (non più murati) e dietro l'abside ci sono la cappella di Sant'Elena e il battistero, bassi, a una falda. Le sale a ovest sono 1,2 m più in là, a filo dell'aula.
+- Dove: tappa del 300 e del 330, vista del Sessorio; da nord-nord-est (il lato degli archi, anche da terra sul viale), da est-sud-est in alto (abside, cappella, battistero), dal Castrense; nell'800 la chiesa è intera col tetto.
+- Non a posto: il battistero di traverso sta 2,9 m a sud-ovest dell'asse invece di 5, perché si ferma al corridoio di oggi (si sposta col punto 4, riserva 871); le altezze della cappella e del battistero, la freccia degli archi, la quota della risega del lato sud e la pendenza del padiglione sono nostre (riserva 872); la forma delle porte è nostra; le mensole da vicino sono dadi chiari; il collaudo conta un caso in più fra gli edifici che si toccano (battistero e corridoio, riserva 873).
+- Non provato: iPhone vero; il banco dei tempi sul telefono; gli interni (non si aprono).
+- CORREZIONE della sessione principale, stesso giorno: la cappella di Sant'Elena e il battistero NON sono in pagina. Sono scritti nel codice ma spenti fino al punto 4 (la porticus): col corridoio di oggi il battistero cade fuori posto e il collaudo contava un ingombro in più. Dietro l'abside quindi non c'è nulla di nuovo da guardare, e il collaudo non segna casi in più.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

@@ -4126,3 +4126,30 @@ Fonti: tabella unica del fascicolo `src/testi/dossier/sessorio.md` (righe «Aula
 | finestre della navata | nessuna fonte | quattro per lato | quattro per lato, 3,8 x 7 m, davanzale 14 m (schema) | — |
 | quota del suolo sotto l'ingombro nuovo | — | 5,852-5,912 (navata), 5,882-5,906 (abside) | 5,843-5,909; piede a 5,813: sospeso 0, sepolto 0,2-0,4 m davanti alla porta, fino a 0,96 m dietro l'abside (prima 0,82) | — |
 | zona | — | cerchio di 26 m (sfumatura 70 m) attorno al centro di prima | tre zone strette (navata, rinforzi, abside; sfumatura 5 m) | 7 vertici del suolo (griglia di 50 m) fra x 250-260 e z 35-45 da -3,8 a +11,5 cm |
+
+### Aula di Santa Croce, `sessorioaula` e `croce` (punto 5, 10 dicembre 2026)
+
+Consegna `src/prove/consegne/consegna-sessorio-5-croce.md`; tabella unica, righe «Aula di Santa Croce»; decisione 5 (arcate chiuse da porte). Immagini guardate: Krautheimer tav. XXV (fianco verso nord) e tav. XXVI (sezione longitudinale; ritagli `src/prove/ricsess/img/cbcr-tav25.png`, `w-c0251-v.png`, `w-t26-abside.png`). Riferimento u, v delle sale (u verso l'abside, v verso SSO; centro (253,3; 47,6), asse 114°). Passi in `src/prove/gsess/passi.md`, «Punto 5».
+
+| Dato | Tabella unica | Modello prima | Modello dopo | Scarto |
+|---|---|---|---|---|
+| centro e asse | (253,3; 47,6), ry 2,72 (114°) | uguale | uguale | 0 |
+| misure | 39,18 x 24,76 m FUORI, muri 1,48; dentro 36,2 x 21,8 | 36,5 x 22 m usati come misure di fuori, muri 1 m | 39,18 x 24,76 m fuori, muri 1,48 nella prima campata della chiesa | 0 |
+| altezza | 22,15 m al tetto | 22 m | 22,15 m; padiglione (aula) o falde (chiesa) alti 4,2 m sopra | colmo: schema |
+| archi dei lati lunghi | cinque a segmento su pilastri di 2,65 m, alti 9,88 m; mezzo 5,95 m, laterali 4,40 | cinque tondi uguali, 5 m x 10,5 | a segmento, chiave a 9,88 m, freccia 1,5 m (S, dal disegno della tav. XXV), centri a 0, ±7,825, ±14,875 m; pilastri d'angolo 2,515 m; ghiera più chiara 0,75 m | 0,27 m in tutto sulla lunghezza (pilastri d'angolo più stretti) |
+| cornice NNE | mattoni con mensole di marmo | — | fascia di 0,4 m a 10,75-11,15 m, 33 mensole (non sui telefoni); una fascia anche sulla facciata | altezza: conto S |
+| finestre NNE | 5,10 x 3,53-3,60 m (mezzo 4,11), piattabanda e arco di scarico; sopra 5,50 m di muro | cinque tonde 4 x 6,2 m a 13,5 m | rettangolari 3,55 x 5,10 (mezzo 4,11), davanzale a 11,55 m (22,15 - 5,50 - 5,10, S), arco di scarico in mattone chiaro | 0 sulle misure |
+| finestre SSO | più basse (3,10 m), 5,60 m sopra la risega | come NNE | 3,55 x 3,10 m (larghezza S), davanzale a 16,2 m (risega presa a 10,6 m: S) | risega non letta |
+| lati corti | cinque finestre larghe 2,65 m a 1,45 m; in basso aperture strette di circa 2 m (piattabanda a 5,30 m), finestre; nessuna porta | aula: una porta di 4,5 x 9 m e una finestra a ovest; chiesa: finestre a 13,5 m, porta di mezzo | cinque finestre 2,65 x 5,10 m a 11,55 m (altezza S) e cinque aperture basse 2 x 3,3 m da 2 m; chiesa: la porta di mezzo della facciata resta; a est dal 330 restano le due coppie laterali (l'abside copre le tre di mezzo) | 0 |
+| porta 235-330 | lato NNE, «probabilmente» | lato corto ovest (schema) | l'arco di mezzo del lato NNE; viale nuovo dal V4 (254,5; 44,3) a (253,82; 46,44) | tracciato S |
+| tetto 235-330 | padiglione su soffitto piano (C, Colini) | due falde | padiglione, alto 4,2 m (pendenza di prima: S) | pendenza S |
+| arcate dopo il 330 | chiuse da porte (Colli, Matthiae) o murate (Platner) | murate (riserva 669) | porte di legno fino all'imposta, commessura dei battenti, lunetta scura | forma S |
+| muri di traverso (350) | a 13,20 m dalla facciata e 12,85 dall'abside (§4) | 12,85 da tutte e due, aula di 36,5 | il primo a 13,20 m dalla faccia interna della facciata; colonne e archi minori allargati di 1,09 | 0 |
+| abside | (dal 330) alta 19 m, «nulla» | raggio 0,34 W = 7,48 m | raggio 7,48 m fisso, centro sulla testata nuova (1,34 m più a est) | — |
+| cappella di Sant'Elena | 9,75 x 6,40 m, a crociera, severiana per Colini; tetto a una falda più basso | — | dietro l'abside: 6,40 lungo l'asse (tav. XXVI: 6,4 m fra i muri) e 9,75 di traverso, muri compresi 8 x 11,35 m (u 2,62-3,426; v ±0,5675); muri 10 m, falda fino a 13 m contro l'abside (S); dal 330 | posto P debole |
+| vano absidato (battistero) | 13,80 x 6,45 m, vasca di 4 m sull'abside; fig. 6: centro della vasca 22,6 m oltre la corda, 5 m a SO | — | oltre la cappella: 6,45 lungo l'asse (u 3,426-4,071), 13,80 di traverso (v -0,40..0,98, fino al muro nord del corridoio di oggi), abside di 3 m di raggio (S) a (4,071; 0,29): 22,6 m oltre la corda interna, 2,9 m a SO; muri 7,5 m, falda fino a 8,5 (S) | 2,1 m di traverso (riserva) |
+| sale (`saleSessorio`) | come oggi | sala ovest u -5,1..-3,4, vestibolo -3,4..-1,84 | 1,19 m più a ovest, a filo dell'aula (-5,219..-3,519 e -3,519..-1,959); misure uguali; stanza a nord-est ferma (non tocca i corpi a sud-est) | — |
+| `RM.sessorioIngombro` | — | sale e aula in un rettangolo u -5,1..1,84, v ±1,1 | sale ovest, aula ±1,238, portichetto, stanza NE, abside e corpi a sud-est (u 1,959-4,371, v -0,6..0,98) | — |
+| suolo sotto l'ingombro nuovo | — | zona r 4 a 5,8071 | aula 5,806-5,820; corpi a sud-est 5,815-5,846; voce a 5,757 (zona non toccata) | piede dell'aula sepolto al più 0,64 m (prima 0,61), sospeso 0 |
+| raccordo del Castrense (`fuori()`) | — | x -3,83..5,13, z -1,18..2,44 | x -4,40..5,25, z resta -1,18 (con -1,30 le pieghe oltre 16° erano 3 invece di 2) | 8 vertici del suolo a (246,93-247,37; 46,52-47,66) +0,4..+5,9 cm; piede del Castrense +0,20 m in tutti i punti; pieghe oltre 8°: 28, oltre 16°: 2 (uguali) |
+| corridoio (`corridoioSess`) | (punto 4) | capo a u 1,953, muro nord a v 0,986 | uguale: parte dalla testata nuova (u 1,959) e il vano absidato si ferma al suo muro nord | — |
