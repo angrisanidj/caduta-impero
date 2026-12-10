@@ -415,9 +415,15 @@ function castrense(B,murato){
    pannello) danno l'asse; Lanciani, Forma Urbis tav. 32, mette il «locus circi» fuori le mura fra l'acquedotto e quella fila. SCHEMA, detto in scheda: altezze (facciata 8,5 m),
    passo delle arcate (7,5 m), profondità della cavea (10 m) e numero dei gradoni, forma delle torri e dei carceres (dodici, come al Circo Massimo), mete, posto del pulvinar.
    Coordinate: x lungo l'asse dai carceres (-L/2, a ovest) alla curva (+L/2, a est), z verso sud. parte: 0 tutto (fino al 271), 1 dentro le mura, 2 fuori dalle mura. */
-var VAR_L=56.5, VAR_W=12.5, VAR_WP=10.5, VAR_H=.85, VAR_TAGLIO=[-19.0,-17.65], VAR_ALZ=RM.col(0x8e765c);      // VAR_ALZ: le alzate dei gradoni, in ombra      // VAR_TAGLIO: dove le mura del 271 tagliano il circo (asse locale), coi monconi ai due lati
+/* 10 dicembre 2026 (Sessorio, punto 6; fascicolo src/testi/dossier/sessorio.md, tabella unica, righe «Circo Variano», e decisione 8): lunghezza da 565 a 547 m, la fase di
+   Elagabalo (Paterna 1996, p. 842: «circa 547 m» dai carceres con le due torri; prima, nella fase di Caracalla, oltre 620 m: FOLD&R 124, pp. 5-6). I carceres restano dove
+   erano (VAR_XC), la fine della curva viene 18 m più a ovest (VAR_XF, prima 28,25). La spina (Paterna, p. 839: larga circa 10 m, a 54 m dal lato sinistro e 68 dal destro, il
+   destro lungo l'acquedotto, cioè il nord) sta più vicina al lato sud: sulla pista del modello (105 m, più stretta delle piante: riserva 861) con la stessa proporzione 54:68
+   restano 42 m a sud e 53 a nord, cioè il mezzo della spina 5,45 m a sud dell'asse (VAR_SZ). La larghezza NON cambia (decisione 8, riserva 861). */
+var VAR_XC=-28.25, VAR_XF=26.45, VAR_L=VAR_XF-VAR_XC, VAR_W=12.5, VAR_WP=10.5, VAR_H=.85, VAR_TAGLIO=[-19.0,-17.65], VAR_ALZ=RM.col(0x8e765c);      // VAR_ALZ: le alzate dei gradoni, in ombra      // VAR_TAGLIO: dove le mura del 271 tagliano il circo (asse locale), coi monconi ai due lati
+var VAR_SW=1.0, VAR_SZ=(VAR_WP/2-VAR_SW/2)-(VAR_WP-VAR_SW)*54/122;      // la spina larga 10 m (zoccolo) e il suo mezzo verso sud: 5,25 - 0,5 - 4,205 = 0,545 unità
 function profVariano(w,xa,xb){      // il profilo del circo largo w, dai carceres (xa) fino a xb: una o due linee (lato sud verso est, curva, lato nord verso ovest)
-  var R=w/2, x1=VAR_L/2-VAR_W/2, o=[], i, n=10, NC=16;
+  var R=w/2, x1=VAR_XF-VAR_W/2, o=[], i, n=10, NC=16;
   var sA=xa, sB=Math.min(xb,x1), sud=[], nord=[], curva=[];
   for(i=0;i<=n;i++) sud.push([sA+(sB-sA)*i/n,R]);
   if(xb>x1){ for(i=1;i<NC;i++){ var t=Math.PI/2-Math.PI*i/NC; curva.push([x1+R*Math.cos(t),R*Math.sin(t)]); } }
@@ -426,7 +432,7 @@ function profVariano(w,xa,xb){      // il profilo del circo largo w, dai carcere
   return [sud,nord];
 }
 function circoVariano(B,parte){
-  var L=VAR_L, W=VAR_W, WP=VAR_WP, h=VAR_H, XT=-L/2, xa=XT, xb=L, leggero=!!RM.piccolo, MT=P.mattone, TR=P.travertino, ALZ=VAR_ALZ, k;
+  var L=VAR_L, W=VAR_W, WP=VAR_WP, h=VAR_H, XT=VAR_XC, xa=XT, xb=L, leggero=!!RM.piccolo, MT=P.mattone, TR=P.travertino, ALZ=VAR_ALZ, k;
   if(parte===1) xb=VAR_TAGLIO[0]; if(parte===2) xa=VAR_TAGLIO[1];
   var cR=Math.cos(VARIANO.ry), sR=Math.sin(VARIANO.ry), B0=piede(VARIANO.x,VARIANO.z,4)-.05;      // la base del circo (luogo), per il piede del muro
   function gl(p){ return hS(VARIANO.x+p[0]*cR+p[1]*sR, VARIANO.z-p[0]*sR+p[1]*cR)-B0; }
@@ -446,16 +452,18 @@ function circoVariano(B,parte){
     for(k=0;k<G;k++){ var pa=profVariano(ww(k/G),xa,xb)[q], pb=profVariano(ww((k+1)/G),xa,xb)[q], ya=yP+(h-yP)*k/G, yb=yP+(h-yP)*(k+1)/G;
       B.striscia(pa,ya,pa,yb,ALZ,false).striscia(pa,yb,pb,yb,P.tufo,false); }
     B.striscia(pis,.08,pis,yP,TR,false).striscia(pi2,.08,pis,.08,TR,false);
-    var asse=pi2.map(function(p){ return [Math.max(xa+.01,Math.min(L/2-W/2,p[0])),0]; });
+    var asse=pi2.map(function(p){ return [Math.max(xa+.01,Math.min(VAR_XF-W/2,p[0])),0]; });
     B.striscia(pi2,.08,asse,.08,parte?P.prato:P.terra,false); });      // dal 271, senza più corse, la pista diventa prato, dentro e fuori dalle mura (scelta)
   /* le testate dove la cavea finisce: ai carceres e, dopo il 271, ai due lati delle mura */
   function testata(x,verso){ [-1,1].forEach(function(s){ B.quad([x,0,s*WP/2],[x,0,s*W/2],[x,h,s*W/2],[x,.32,s*WP/2],MT).quad([x,.32,s*WP/2],[x,h,s*W/2],[x,0,s*W/2],[x,0,s*WP/2],MT); }); }
   if(parte!==2) testata(XT,-1); if(parte===1) testata(xb,1); if(parte===2) testata(xa,-1);
   if(parte!==1){      /* la spina col suo zoccolo e le mete (tre coni per capo, come al Circo Massimo: schema), fuori dalle mura; l'obelisco di Antinoo è una voce a sé (obeliscoantinoo) */
-    B.scatola(31,.29,.55,-1,.09,0,TR).scatola(31.3,.04,.7,-1,.075,0,TR);      // il corpo e lo zoccolo con i fondi a quote diverse (non due facce sullo stesso piano)
-    [-1,1].forEach(function(s){ for(k=0;k<3;k++) B.cono(.13,.6,-1+s*15.9,.08,(k-1)*.28,TR,8); });
-    /* il pulvinar (il pannello: «all'imperatore era riservato un palco speciale»), sul lato sud dove arriva il corridoio dal palazzo (punto e forma: schema) */
-    var xp=4.45, zp=(WP+W)/4+.1;
+    B.scatola(31,.29,VAR_SW-.15,-1,.09,VAR_SZ,TR).scatola(31.3,.04,VAR_SW,-1,.075,VAR_SZ,TR);      // il corpo e lo zoccolo con i fondi a quote diverse (non due facce sullo stesso piano)      // 10 dicembre 2026 (punto 6): larga 10 m (prima 7) e 5,45 m verso sud; lunghezza e posto lungo l'asse restano schema
+    [-1,1].forEach(function(s){ for(k=0;k<3;k++) B.cono(.13,.6,-1+s*15.9,.08,VAR_SZ+(k-1)*.28,TR,8); });
+    /* il pulvinar (il pannello: «all'imperatore era riservato un palco speciale»), sul lato sud di fronte a dove finisce la porticus che viene dal palazzo (punto e forma: schema).
+       10 dicembre 2026 (punto 6, riserva 877): prima a x 4,45, «dove arrivava il corridoio» a schema; la porticus ora si ferma all'ultimo tratto visto (278,8; 61,2), che nel
+       riferimento del circo sta a x -5,455 e 21,6 m a sud del lato sud: il palco va lì di fronte. Nessuna fonte letta dà il posto del palco */
+    var xp=-5.455, zp=(WP+W)/4+.1;
     B.scatola(1.5,.5,1.0,xp,.32,zp,P.marmo).colonne(xp-.62,WP/2+.08,xp+.62,WP/2+.08,4,.55,.045,.82).scatola(1.62,.08,1.12,xp,1.37,zp,P.marmo).falde(1.12,.22,1.66,xp,1.45,zp,P.coppi,Math.PI/2,P.marmo);
     B.vano(xp,.84,W/2+.005,1,0,.4,.5);
   }
@@ -4527,8 +4535,8 @@ var M=[
  }},
  /* Gli obelischi, ognuno una voce a sé (27 novembre 2026; fonti in coda a src/testi/topografia-fonti.md, «Gli obelischi»). Disegno e punto sono quelli che avevano dentro i
     loro gruppi; cambia solo l'altezza dove Platner e Ashby la danno. Per nessuno di questi le fonti lette danno l'anno della caduta: restano in piedi fino all'852. */
- {id:'obeliscoantinoo', nome:"Obelisco di Antinoo", ex:286.81, ez:56.06, x:246.79,z:53.9, ry:0, fa:function(B){      // ex, ez (9 dicembre 2026, Sessorio, punto 1): il nome sul suo posto nella spina (VARIANO e -1 sull'asse del circo); stava sul punto della voce, che col Castrense spostato cade nella sua arena      // «about 9 metres high» (Platner e Ashby, Obeliscus Antinoi); sulla spina del circo Variano (it.wikipedia, ipotesi già dichiarata)
-    luogo(B,246.79,53.9,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ B.dentro(-1,.38,0,0,function(B){ obelisco(B,.924,0,.1,0,0,0,0,P.granitoVaticano); }); });
+ {id:'obeliscoantinoo', nome:"Obelisco di Antinoo", ex:286.54, ez:56.53, x:246.79,z:53.9, ry:0, fa:function(B){      // ex, ez (9 dicembre 2026, Sessorio, punto 1): il nome sul suo posto nella spina (VARIANO e -1 sull'asse del circo); stava sul punto della voce, che col Castrense spostato cade nella sua arena      // «about 9 metres high» (Platner e Ashby, Obeliscus Antinoi); sulla spina del circo Variano (it.wikipedia, ipotesi già dichiarata)
+    luogo(B,246.79,53.9,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ B.dentro(-1,.38,VAR_SZ,0,function(B){ obelisco(B,.924,0,.1,0,0,0,0,P.granitoVaticano); }); });      // 10 dicembre 2026 (punto 6): segue la spina, 5,45 m a sud dell'asse
  }},
  {id:'obeliscoflaminio', nome:"Obelisco di Augusto nel Circo Massimo", etichetta:'Obelisco di Augusto', x:0,z:71, ry:-.651, come:'circo', fa:function(B){      // «23.70 metres» (Platner e Ashby, Obeliscus Augusti in Circo Maximo): fusto e cuspide 2,37 unità; prima 2,6
     B.scatola(.5,.3,.5,-1,.52,0,P.marmo).cilindro(.17,2.13,-1,.82,0,P.granitoVaticano,.1,4).cono(.1,.24,-1,2.95,0,P.granitoVaticano,4);      // 3 dicembre 2026: granito rosato dalle fotografie di piazza del Popolo, non più color sabbia
@@ -5457,7 +5465,7 @@ Object.keys(FERMI_MONDO).forEach(function(k){ var r=FERMI_MONDO[k]; (RM.pianiFer
 /* Circo Variano (4 dicembre 2026; l'utente, con una cattura: «un circo semi interrato?»). Il rettangolo di FERMI_MONDO era quello del 28 novembre mattina, diritto e sul posto vecchio:
    lo stesso giorno il circo è stato spostato e girato (VARIANO), e il rettangolo ne copriva solo un pezzo. Ora è girato col circo e lo copre tutto (35 x 13 unità); la pista sta a
    6,04 (raggi verticali su 385 punti: il suolo usciva di 1-3 cm in 34), il piano 40 cm sotto. Se il circo cambia posto o quota, va rifatto */
-(RM.pianiFermi||(RM.pianiFermi=[])).push([VARIANO.x-.7*Math.cos(VARIANO.ry),VARIANO.z+.7*Math.sin(VARIANO.ry),Math.cos(VARIANO.ry),Math.sin(VARIANO.ry),29.1,6.5,VARIANO_PF]);      // giro B bis (6 dicembre 2026): il circo nuovo, dai carceres (x -29,65) alla curva (28,25); la quota la misura il collaudo (VARIANO_PF, accanto a VARIANO)
+(RM.pianiFermi||(RM.pianiFermi=[])).push([VARIANO.x-1.6*Math.cos(VARIANO.ry),VARIANO.z+1.6*Math.sin(VARIANO.ry),Math.cos(VARIANO.ry),Math.sin(VARIANO.ry),28.2,6.5,VARIANO_PF]);      // 10 dicembre 2026 (Sessorio, punto 6): la curva 1,8 più a ovest (VAR_XF): da -29,8 a 26,6 lungo l'asse (prima centro -0,7 e metà 29,1)      // giro B bis (6 dicembre 2026): il circo nuovo, dai carceres (x -29,65) alla curva (28,25); la quota la misura il collaudo (VARIANO_PF, accanto a VARIANO)
 RM.pianiFermi.push([6.49,-1.39,Math.cos(-.569),Math.sin(-.569),4.97,1.35,.75]);      // basilica Emilia (giro 2 ter): il piano fermo anche sugli assi della basilica, che il rettangolo emilia4dic, fatto sugli assi del mondo, non copre agli angoli
 /* (FERMI_TAB, ultima riga) ottavia 2; piazza del Pantheon 0,5: qui il suolo scende 60 cm sotto il piano del Pantheon, perché il lastricato della piazza sta 30 cm sotto quel piano e il suolo lo copriva (raggi verticali: a meno di 2 mm in cinque punti) */
 M.forEach(function(o){

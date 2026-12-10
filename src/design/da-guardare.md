@@ -1131,6 +1131,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non provato: iPhone vero; gli interni (non si aprono); il banco dei tempi; la versione per i telefoni piccoli non è stata guardata.
 - Nota della sessione principale: il collaudo ora ha una tabella di coppie che per le fonti si toccano (porticus con Santa Croce, con l'aula, col Castrense), con un tetto di metri quadri: sotto il tetto non le conta come ingombri. Da guardare con occhio critico: il capo rotondo a 60 cm dal Castrense, davanti alla sua porta nord; nell'800 i muri della porticus alti 16 m e interi, senza tetto, anche fuori dalle mura (la rovina è il punto 8); dal 300 a piombo il raccordo del tetto fra il capo rotondo e l'aula, a ventaglio.
 
+## 128. Il circo Variano lungo 547 m, con la spina verso sud (10 dicembre)
+
+- **Che cosa è cambiato**: il circo è lungo 547 m invece di 565, la misura che gli diede Elagabalo arretrando i carceres (Paterna); prima, con Caracalla, era lungo oltre 620 m (scavi del 2001-2007): due fasi, dette in scheda. I carceres con le due torri restano dove erano; la curva viene 18 m più a ovest. La spina è larga 10 m (prima 7) e non sta più nel mezzo: è più vicina al lato sud, come nelle misure di Paterna (54 m da un lato, 68 dall'altro), con la stessa proporzione sulla pista più stretta del modello. Le mete e l'obelisco di Antinoo la seguono. Il palco dell'imperatore, il cui posto nessuna fonte dà, ora sta di fronte a dove finisce la porticus che viene dal palazzo.
+- Dove: tappe dal 235 al 270, vista del Sessorio o del circo; dall'alto (spina spostata verso la porticus, curva più corta); da terra sulla pista verso l'obelisco; fra la porticus e il circo (il palco sopra la cavea, di fronte alla testa della porticus); dalla curva, da fuori. Dal 271 la parte fuori dalle mura, abbandonata e a prato, con la spina e l'obelisco.
+- Non a posto: il circo resta largo 125 m, più stretto delle piante (140-146 m): allargato verso nord andrebbe sotto le arcate dell'acquedotto del modello, che non corre parallelo al circo e gli arriva a 7 m verso la curva (riserva 861, coi numeri). Quale sia il lato più vicino alla spina è una nostra lettura della pianta di Paterna. Lunghezza della spina, mete e palco restano schema. Fra la testa della porticus e il circo resta un tratto di prato largo 14 m.
+- Non provato: iPhone vero; banco dei tempi. Il collaudo completo l'ha fatto la sessione principale dopo (tutti gli anni, 235 compreso): nessuna classe peggiorata.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

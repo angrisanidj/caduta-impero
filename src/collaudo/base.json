@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-10T13:44:46.501Z",
- "commit": "ba2ab4f",
- "costruzione_ms": 22417,
+ "quando": "2026-12-10T14:18:12.808Z",
+ "commit": "f0059ef",
+ "costruzione_ms": 24229,
  "anni": {
   "235": {
    "anno": 235,
@@ -66,7 +66,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -1521,14 +1521,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -7417,16 +7417,16 @@
     }
    },
    "tempi": {
-    "prepara": 1354,
-    "strade": 583,
-    "piani": 146,
-    "acquedotti": 12,
-    "appoggio": 99,
-    "scale": 51,
-    "ingressi": 48,
-    "ingombri": 471,
-    "facce": 153,
-    "gente": 195
+    "prepara": 1591,
+    "strade": 573,
+    "piani": 232,
+    "acquedotti": 16,
+    "appoggio": 169,
+    "scale": 94,
+    "ingressi": 72,
+    "ingombri": 644,
+    "facce": 215,
+    "gente": 269
    },
    "dati": {
     "tappe": 59,
@@ -7447,7 +7447,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3553
+   "ms": 4596
   },
   "300": {
    "anno": 300,
@@ -7512,7 +7512,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -8967,14 +8967,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -14878,16 +14878,16 @@
     }
    },
    "tempi": {
-    "prepara": 967,
-    "strade": 555,
-    "piani": 187,
-    "acquedotti": 17,
-    "appoggio": 143,
-    "scale": 88,
-    "ingressi": 62,
-    "ingombri": 494,
-    "facce": 188,
-    "gente": 176
+    "prepara": 1178,
+    "strade": 553,
+    "piani": 170,
+    "acquedotti": 12,
+    "appoggio": 105,
+    "scale": 62,
+    "ingressi": 48,
+    "ingombri": 545,
+    "facce": 154,
+    "gente": 149
    },
    "dati": {
     "tappe": 59,
@@ -14902,13 +14902,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2093348,
+    "triangoli": 2093324,
     "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3481
+   "ms": 3338
   },
   "410": {
    "anno": 410,
@@ -14992,7 +14992,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -16454,14 +16454,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -19496,16 +19496,16 @@
     }
    },
    "tempi": {
-    "prepara": 1491,
-    "strade": 534,
-    "piani": 178,
+    "prepara": 1393,
+    "strade": 438,
+    "piani": 139,
     "acquedotti": 9,
-    "appoggio": 119,
-    "scale": 106,
-    "ingressi": 61,
-    "ingombri": 786,
-    "facce": 309,
-    "gente": 312
+    "appoggio": 100,
+    "scale": 63,
+    "ingressi": 53,
+    "ingombri": 562,
+    "facce": 210,
+    "gente": 116
    },
    "dati": {
     "tappe": 59,
@@ -19520,13 +19520,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2181641,
+    "triangoli": 2181665,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4710
+   "ms": 3677
   },
   "550": {
    "anno": 550,
@@ -19610,7 +19610,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -21056,14 +21056,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -24443,16 +24443,16 @@
     }
    },
    "tempi": {
-    "prepara": 1292,
-    "strade": 553,
-    "piani": 163,
-    "acquedotti": 9,
-    "appoggio": 96,
-    "scale": 106,
-    "ingressi": 74,
-    "ingombri": 575,
-    "facce": 174,
-    "gente": 10
+    "prepara": 1116,
+    "strade": 532,
+    "piani": 134,
+    "acquedotti": 8,
+    "appoggio": 108,
+    "scale": 93,
+    "ingressi": 86,
+    "ingombri": 669,
+    "facce": 220,
+    "gente": 29
    },
    "dati": {
     "tappe": 59,
@@ -24467,13 +24467,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2787760,
+    "triangoli": 2787772,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3478
+   "ms": 3466
   },
   "800": {
    "anno": 800,
@@ -24557,7 +24557,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -26003,14 +26003,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -29825,16 +29825,16 @@
     }
    },
    "tempi": {
-    "prepara": 1800,
-    "strade": 541,
-    "piani": 167,
-    "acquedotti": 14,
-    "appoggio": 101,
-    "scale": 64,
-    "ingressi": 59,
-    "ingombri": 540,
-    "facce": 179,
-    "gente": 18
+    "prepara": 1441,
+    "strade": 448,
+    "piani": 147,
+    "acquedotti": 10,
+    "appoggio": 94,
+    "scale": 62,
+    "ingressi": 56,
+    "ingombri": 485,
+    "facce": 168,
+    "gente": 37
    },
    "dati": {
     "tappe": 59,
@@ -29855,7 +29855,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4240
+   "ms": 3696
   },
   "852": {
    "anno": 852,
@@ -29948,7 +29948,7 @@
        "z": 1648,
        "che": "capo finale della via 13",
        "quanto": 913,
-       "dove": "Circo Variano (1273 m)",
+       "dove": "Circo Variano (1277 m)",
        "strada": 13
       },
       {
@@ -31394,14 +31394,14 @@
        "z": 722.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (827 m)"
+       "dove": "Circo Variano (831 m)"
       },
       {
        "x": 3423.5,
        "z": 710.1,
        "che": "linea 1: pile alte fino a 41 m",
        "quanto": 41,
-       "dove": "Circo Variano (835 m)"
+       "dove": "Circo Variano (839 m)"
       },
       {
        "x": 2371.5,
@@ -35561,16 +35561,16 @@
     }
    },
    "tempi": {
-    "prepara": 1180,
-    "strade": 533,
-    "piani": 145,
-    "acquedotti": 12,
-    "appoggio": 111,
-    "scale": 65,
-    "ingressi": 58,
-    "ingombri": 514,
-    "facce": 195,
-    "gente": 21
+    "prepara": 1130,
+    "strade": 443,
+    "piani": 131,
+    "acquedotti": 7,
+    "appoggio": 102,
+    "scale": 45,
+    "ingressi": 56,
+    "ingombri": 462,
+    "facce": 183,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -35591,12 +35591,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3700
+   "ms": 3408
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15478,
+  "ms": 15121,
   "errori": 0,
   "testi": []
  },

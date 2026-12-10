@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 10/12/26, 14:44 (commit ba2ab4f). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 10/12/26, 15:18 (commit f0059ef). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -10,8 +10,8 @@ Casi per anno: 235 4, 300 4, 410 4, 550 4, 800 4, 852 4
 
 1. linea 5: pile alte fino a 62 m — quanto 62 — x 365, z 603 — Domus Augustana e stadio palatino (138 m) — tutti gli anni
 2. linea 6: pile alte fino a 36 m — quanto 36 — x 2371.5, z -148.6 — Horti Liciniani (116 m) — tutti gli anni
-3. linea 0: pile alte fino a 44 m — quanto 44 — x 3413.5, z 722.1 — Circo Variano (827 m) — tutti gli anni
-4. linea 1: pile alte fino a 41 m — quanto 41 — x 3423.5, z 710.1 — Circo Variano (835 m) — tutti gli anni
+3. linea 0: pile alte fino a 44 m — quanto 44 — x 3413.5, z 722.1 — Circo Variano (831 m) — tutti gli anni
+4. linea 1: pile alte fino a 41 m — quanto 41 — x 3423.5, z 710.1 — Circo Variano (839 m) — tutti gli anni
 
 ## acquedotti.appoggio
 
@@ -1092,7 +1092,7 @@ capi di via a più di 12 m da un'altra via, a più di 30 m da porta e testa di p
 
 Casi per anno: 235 5, 300 5, 410 5, 550 3, 800 3, 852 3
 
-1. capo finale della via 13 — quanto 913 — x 3336, z 1648 — Circo Variano (1273 m) — tutti gli anni
+1. capo finale della via 13 — quanto 913 — x 3336, z 1648 — Circo Variano (1277 m) — tutti gli anni
 2. capo finale della via 15 — quanto 310 — x 959, z -766 — Santa Maria Maggiore (206 m) — tutti gli anni
 3. capo iniziale della via 6 — quanto 199 — x 221, z -836 — Dioscuri del Quirinale (126 m) — tutti gli anni
 4. capo iniziale della via 29 — quanto 172 — x 1166, z -529 — Santa Maria Maggiore (56 m) — 235, 300, 410

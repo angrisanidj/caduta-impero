@@ -4176,3 +4176,24 @@ Fascicolo `src/testi/dossier/sessorio.md`, tabella unica, righe «Porticus trium
 | cappella e battistero (`corpiSessSE`) | battistero chiuso a SO dal muro della porticus (Colli) | spenti | riaccesi; battistero 2,52 m più a SO, v -0,148..1,188 (metà spessore del muro della porticus), vasca 5 m a SO dell'asse | 0 |
 | viali | — | V2 alla porta nord del Castrense | V1 dalla porta ovest nuova della sala (248,70; 44,905); V2 alla soglia della porta del capo (247,90; 46,115); nessun viale entra in un muro (`src/prove/gsess/viali-porticus.mjs`) | — |
 | suolo lungo la linea (prima) | — | asse 5,70-5,91; muro nord 5,74-5,93; muro sud 5,586-5,879; al capo 5,586-5,807 (salto 2,2 m) | — | — |
+
+### Punto 6, circo Variano (10 dicembre 2026; consegna `src/prove/consegne/consegna-sessorio-6-circo.md`; misure con `src/prove/gsess/circo-misura.js`, uscite `m-prima-circo.txt` e `m-dopo-circo.txt`)
+Coordinate del circo: x lungo l'asse (verso la curva, est-sud-est), z verso il lato sud, in unità di 10 m, dal punto `VARIANO` (287,68; 56,55), ry -0,513 (rilevamento 119,4°). Fonti: Paterna 1996, pp. 839 e 842 (lette dal pannello dal subagente di ricerca: fascicolo `src/testi/dossier/sessorio.md`, sezione S6); FOLD&R 124, pp. 5-6 (fascicolo, «547, 550, 565, 577, 620»); tabella unica, righe «Circo Variano»; decisione 8. Immagini guardate in questo giro: fig. 1 del FOLD&R 124 (`src/prove/ricsess/img/x-f124c/o0299_2136x1076.png`) e Colini 1955 in Paterna fig. 2 (09b dell'archivio dell'utente): nessuna delle due disegna spina, mete o palco; Colini fa correre il corridoio lungo il lato sud del circo, sempre più vicino, oltre le mura. La fig. 4 di Paterna non è sul disco.
+
+| dato | tabella unica | modello prima | modello dopo | scarto |
+|---|---|---|---|---|
+| asse | 119,3-119,4° | ry -0,513 (119,4°) | uguale | 0 |
+| carceres | restano; torre del lato destro (nord) a (259,73; 48,00) per il riporto | faccia a x -28,25; angoli (266,13; 37,24) e (260,00; 48,13); torri (265,25; 37,49) e (259,75; 47,25) | uguali | torre 7 m dal riporto (come prima) |
+| lunghezza (235-271) | circa 547 m dai carceres (Elagabalo); prima oltre 620 (Caracalla) | 565 m: fine della curva a x 28,25 (312,29; 70,42) | 547 m: fine della curva a x 26,45 (310,73; 69,53), 18 m più a ovest | 0 |
+| larghezza | pista 132-133 m, fuori 140-146 m (decisione 8: non si tocca) | 125 m fuori, pista 105 m | uguale | -8 a -21 m (riserva 861) |
+| spina | larga circa 10 m; 54 m dal lato sud, 68 dal nord (Paterna, p. 839; «quale lato» P) | larga 7 m (corpo 5,5), al centro, lunga 310 m a x -1 | larga 10 m (corpo 8,5), mezzo a z 0,545: 42 m dal lato sud e 53 dal nord della pista del modello (105 m), proporzione 54:68; lunghezza e posto lungo l'asse uguali (schema) | proporzione 0; distanze assolute -12 e -15 m per la pista più stretta |
+| mete | (non lette) | tre coni per capo a x -1±15,9, z 0, ±0,28 | stessi, a z 0,545, 0,265, 0,825 | — |
+| obelisco | sulla spina (antiquari del Cinquecento, C) | (286,81; 56,06), piede 6,373 sulla cima della spina | (286,54; 56,53), piede 6,373 sulla cima della spina in tutti gli anni (235, 300, 800 misurati) | — |
+| palco (pulvinar) | non collocato da nessuna fonte; il corridoio andava «al pulvinar» (Colini tramite Colli) | x 4,45, z 5,85: (288,69; 63,83), 10 m oltre la fine della porticus | x -5,455, z 5,85: (280,06; 58,97), di fronte alla fine della porticus (278,8; 61,2: x -5,455, z 8,41) | schema (riserva 877) |
+| piano fermo | — | centro x -0,7, metà 29,1 (da -29,8 a 28,4), quota 5,94 | centro x -1,6, metà 28,2 (da -29,8 a 26,6), quota 5,94 | — |
+| suolo lungo l'asse | — | 5,94 (piano fermo) da x -25 a 5; poi scende col terreno: 5,836 a 21, 5,672 a 28; lato sud 5,526-5,94, lato nord 5,80-5,94 | identico in ogni punto (anche nel tratto lasciato libero, 5,539-5,891: il piano fermo lì non tagliava nulla) | 0 |
+| mura | tagliano il circo (271) | a x -17,94 sul lato nord, -18,54 sull'asse, -18,91 sul lato sud; `VAR_TAGLIO` [-19,0; -17,65] | uguali | — |
+| porticus (muro nord, faccia di fuori) dal lato sud del circo | Colini: corre accanto al lato sud | 43 m a u -4 (x -38,2, oltre i carceres), 30 m a x -24,3, 25 m a x -18,3, 21 m a x -14,3, 17,5 m a x -10,3, 13,9 m alla fine (x -6,36) | uguale (la porticus non si tocca) | — |
+| acquedotto (centro della campata più vicina, linea 0) dal lato nord | Paterna fig. 4: i vani del lato destro lungo l'acquedotto | 47 m a x -29, 36 a -25, 25 a -21, 18 a -17, 15 a -11, 12 a -1, 9 a 5, 7 a 11-13 (il più vicino), 12 a 17, 17 a 21, 21 a 25, 24 a 27 | uguale | riserva 861 |
+| maglie | — | `sessoriano` 8.285 triangoli, `varianofuori` 6.898, `varianodentro` 2.128, obelisco 40 | 8.125, 6.738, 2.128, 40 | -160, -160 |
+| case e alberi | — | 2.385 case, nessuna nella fascia del circo; 184 alberi del parco | uguali | 0 |
