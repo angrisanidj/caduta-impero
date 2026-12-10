@@ -1187,6 +1187,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: il muro di sostruzione è una parete liscia di mattoni, alta fino a 31 metri verso sud e scoperta per 20-23 metri anche a est, a ovest e a nord, perché il terreno attorno non si poteva alzare senza cambiare quello lontano (riserve 916 e 918); fra Tito e Traiano resta un fosso: il suolo lì sta 23 metri sotto il ripiano di Tito e 38 sotto la terrazza di Traiano (906, 916); il corpo ad archi a metà scala e i portici ai suoi piedi non ci sono (914); gradini più ripidi e piede 4 metri più a nord della fonte (915); le sale del corpo sono quelle comuni (passo e).
 - Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una.
 
+## 136. Il colle fra le terme di Tito e quelle di Traiano (10 dicembre)
+
+- **Che cosa è cambiato**: fra la facciata nord delle terme di Tito e l'angolo sud-ovest di quelle di Traiano c'era un fosso: il terreno del modello (quello di oggi, tagliato in età moderna) stava 23 metri sotto il ripiano di Tito, e da lì si vedevano 23 metri di muro liscio sotto Tito e 38 sotto la terrazza di Traiano. Ora il colle è ricostruito a schema: un piano di terra 60 centimetri sotto il ripiano di Tito, lungo tutta la sua facciata nord e fino all'angolo di Traiano, che scende con un pendio verso ovest e verso nord fino al terreno di prima. Il muro di Traiano all'angolo si vede alto 16 metri. Tre case che stavano nel fosso e sul suo orlo non ci sono più.
+- Dove: 330 e 800, dalla Velia verso il Colosseo; da nord-ovest, dalle case verso l'Oppio; a piedi davanti alla facciata nord di Tito; dall'alto.
+- Non a posto: nell'800 il colle nuovo è una chiazza chiara senza verde in mezzo al verde (riserva 924); fra Tito e il teatro di Traiano, a est, resta una fossa e il muro est di Tito si vede alto fino a 23 metri verso sud (923); il muro ovest di Traiano più a nord resta alto 16-23 metri (925); il pendio è liscio, senza muri né terrazze.
+- Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

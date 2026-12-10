@@ -4375,3 +4375,24 @@ Terme, giro del Colle Oppio, passo (d) (10 dicembre 2026; consegna `src/prove/co
 
 **Collaudo.** A mano, HEAD contro albero nella stessa ora (235, 410, 550, 852): classi uguali di numero; scale nessun caso di Tito; ingressi «nessuna via entro 30 m» prima e dopo (riserva 639); gente che balla (riserva 921). Peso: disegni +3, +3, +5 in 300, 550, 800, tutti barche del Tevere a 2,6 km entrate nell'inquadratura (elenco disegno per disegno); Tito resta un disegno, 3.932 -> 4.290 triangoli. `gira.mjs --svelto` (22:20): nessuna classe peggiorata, disegni +0 contro la base.
 
+## Il colle fra le terme di Tito e di Traiano (dicembre 2026)
+
+Terme, giro del Colle Oppio, passo (d bis) (10 dicembre 2026; consegna `src/prove/consegne/consegna-terme-1dbis-fosso.md`; passi B1-B.. in `src/prove/gterme/passi.md`). Nessuna fonte nuova: per Lanciani (fascicolo `src/testi/dossier/terme-e-vie.md`, §1 e tabella unica) le due terme stavano sul ciglio dell'Oppio quasi alla stessa quota, sullo stesso colle; il terreno del modello lì viene da quello di oggi, tagliato in età moderna (riserva 906). Quota e forma del terreno ricostruito sono una scelta nostra, detta nelle schede e nella certezza di `tito` e `traiano`.
+
+| | Prima (HEAD 8858de5) | Dopo | Scelta |
+|---|---|---|---|
+| Suolo a nord di Tito (x 62-72, z 0-4,5) | 3,30 (piani fermi; 23 m sotto il ripiano) | 5,55 | 60 cm sotto il ripiano di Tito (5,61): il terreno arriva al muro senza coprire porte e archi della facciata nord, che partono dal ripiano |
+| Muro nord di Tito scoperto | 22,4-23,4 m | 0,6 m (x 63,3-74,3); 1-3 m all'angolo nord-ovest | — |
+| Muro ovest di Tito scoperto (z 4,5-15,5) | 23-31,5 m | 2-4 m a nord, poi 6-20 m, 26-31,5 m verso sud (il ciglio, come prima) | a sud e a ovest verso il Colosseo resta la sostruzione |
+| Muro est di Tito scoperto | 23-25 m | 0,6 m fino a z 7,5, poi 2-23 m verso sud | la fossa fra Tito e il teatro di Traiano resta in parte (riserva 923) |
+| Muro ovest di Traiano scoperto | 38,5 m all'angolo sud-ovest, 27-31 m a z -2..-3 | 16 m all'angolo, 22-23 m a z -2..-4, come prima più a nord | — |
+| Pendio verso ovest e nord-ovest | — | al più 37° sulla griglia di 2,5 m (Celio nel modello: 90% sotto 22°, 98% sotto 37°) | limite: il fianco del Celio |
+
+**Il meccanismo.** Un secondo ripiano a ellisse in `RM.ripianiMon` (`js/monumenti.js`; il ramo `R.ellisse` di `ripianiVie`, `js/base.js`, non toccato): centro (70,3; 4,6), semiassi 6,3 x 3,3, quota 5,55 fino a 9 m oltre l'orlo, poi in 65 m torna al terreno; il raccordo si chiude prima di z 13,2 a ovest di x 74,6 (spianata del Colosseo, scala e sostruzione sud di Tito), lontano dalla Labicana e dai lotti di cinque case vicine. Una sola ellisse: due ripiani vicini non si fondono (il lato comune resta alla maglia grande). Sotto il corpo di Tito il nuovo suolo sta sotto il ripiano (la faccia più alta di Tito, vista dall'alto, sta sopra 5,6 ovunque salvo la scala). I piani fermi `tito` e `titoovest` restano: tolti, cambia la maglia grande fino a 100 m (passo d); dentro il ripiano nuovo non contano.
+
+**Case.** Tre case tolte (zone libere piccole nella voce `tito`): (62,13; -2,65) e (66,76; -5,81), nel fosso, e (57,51; 0,52), sul pendio a nord-ovest: tenendo i loro lotti al terreno di prima il pendio fra loro e il piano superava i 40-60° (prova A1). 2.397 -> 2.394. Le altre case del riquadro x 45-95, z -25..28: stesso posto, misure, verso, tipo e quota.
+
+**Che cosa non cambia.** Suolo fuori dal riquadro x 45-90, z -20..25: identico (36.240 punti ogni 5 m fino a 300 m); RM.h identico ovunque. Maglie di Tito (con scala e spianata), Colosseo, Ludus Magnus, meta Sudans, arco di Costantino, Venere e Roma: identiche vertice per vertice (300, 800). Traiano: 25.701 -> 25.707 vertici, solo per `togliFondiDoppi`: il fondo del muro sud (y 3,35) ora sta sotto il nuovo suolo e cade, e dieci punti di facce orizzontali dentro il recinto salgono di 8-12 mm.
+
+**Collaudo.** A mano, HEAD contro albero (235, 410, 550, 852): classi uguali di numero e di casi, salvo `appoggio.monumenti` (stesso numero: il caso di Tito all'angolo nord-est della facciata passa da «sepolto di 10,4 m» a «sepolto di 32,9 m»: è la sostruzione, ora dentro il colle) e `gente` (101 -> 98, 80 -> 77, 142 -> 143, 263 -> 267, casi lontani). Peso, vista d'insieme, coppie a ordine alternato: disegni -3, -3, -5 e triangoli -980, -672, -798 in 300, 550, 800 (le barche della riserva 921 escono dall'inquadratura). `gira.mjs --svelto` (23:07, contro la base a2949f7): nessuna classe peggiorata; gente 95 -> 96 (300), 434 -> 413 (800); disegni +0; triangoli +0,100 % (300) e +0,034 % (800), quasi tutti del passo d.
+
