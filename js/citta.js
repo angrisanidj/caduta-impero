@@ -69,8 +69,13 @@ function tenutaSparsa(x,z,rnd){
    quante casette ha ogni nucleo (quanteVilla), così i nuclei lontani non cambiano. Una zona tarda con l'anno del cantiere (dal) toglie il lotto da sempre: semplificazione. */
 var VIE_PRIME=43;
 function distPrime(x,z){ if(RM.STRADE.length<=VIE_PRIME) return RM.distStrade(x,z); var d=1e9; for(var i=0;i<VIE_PRIME;i++) d=Math.min(d,RM.distLinea(x,z,RM.STRADE[i],false)); return d; }
+/* 10 dicembre 2026 (Claudia lungo le mura, riserva 885): tre posti senza case attorno al Sessorio. Fino a oggi li teneva liberi, per caso, l'arcata della Claudia disegnata
+   fuori posto (sul tracciato della Felice e su una corda dentro la città). Portata l'arcata dietro le mura, lì nascevano tre case che nessuna fonte vuole: due nel terreno
+   del palazzo imperiale fra il circo e le mura, una dentro il lato nord del circo Variano. Qui si tiene libero ciò che era libero: [x, z, raggio]. */
+var SENZA_CASE=[[265.09,35.14,1],[271.69,39.52,1],[287.31,49.67,1]];
 function libero(x,z,margine,prime){      // prime: solo le vie e le zone che decidono dove nascono le case (si veda VIE_PRIME)
   if(RM.distFiume(x,z)<9.5 || (prime?distPrime(x,z):RM.distStrade(x,z))<2.5) return 0;
+  for(var s=0;s<SENZA_CASE.length;s++) if(Math.hypot(x-SENZA_CASE[s][0],z-SENZA_CASE[s][1])<SENZA_CASE[s][2]+margine) return 0;
   var i, q, fino=1;
   for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(prime && q.tardi) continue; if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+margine){ if(!(q.dal>0)) return 0; fino=fino>1?Math.min(fino,q.dal):q.dal; } }      // un rettangolo (RM.dZona, js/base.js) arriva fino al bordo della sua sfumatura, cioè al muro della piattaforma
   for(i=0;i<RM.HORTI.length;i++){ q=RM.HORTI[i]; if(Math.hypot(x-q[0],z-q[1])<q[2]+1) return 0; }

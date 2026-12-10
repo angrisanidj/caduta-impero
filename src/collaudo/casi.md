@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 10/12/26, 15:18 (commit f0059ef). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 10/12/26, 16:57 (commit 82661bd). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -10,7 +10,7 @@ Casi per anno: 235 4, 300 4, 410 4, 550 4, 800 4, 852 4
 
 1. linea 5: pile alte fino a 62 m — quanto 62 — x 365, z 603 — Domus Augustana e stadio palatino (138 m) — tutti gli anni
 2. linea 6: pile alte fino a 36 m — quanto 36 — x 2371.5, z -148.6 — Horti Liciniani (116 m) — tutti gli anni
-3. linea 0: pile alte fino a 44 m — quanto 44 — x 3413.5, z 722.1 — Circo Variano (831 m) — tutti gli anni
+3. linea 0: pile alte fino a 44 m — quanto 44 — x 3410.2, z 721.1 — Circo Variano (828 m) — tutti gli anni
 4. linea 1: pile alte fino a 41 m — quanto 41 — x 3423.5, z 710.1 — Circo Variano (839 m) — tutti gli anni
 
 ## acquedotti.appoggio

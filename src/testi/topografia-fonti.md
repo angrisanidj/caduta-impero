@@ -4211,3 +4211,44 @@ Riferimento: il tratto 78-79 di `RM_TOPO.mura` ((253,9; 22,2) -> (272,2; 34,1), 
 | circo (`varianodentro`) | le case stanno fra il circo dentro le mura e l'acquedotto | il punto del circo più vicino (fra u -3 e 3) sta a v 5,88: (266,16; 37,19), l'angolo nord dei carceres | 42 m dalla fronte sud delle case: nessun contatto |
 | suolo | — | sul rettangolo u -3,4..3,4, v -0,5..3,0: 5,94-6,035 (scende da ovest a est di circa 9 cm; dove sarebbe la casa della Fontana è 5,94, il piano fermo del circo); terreno grezzo 6,08-6,24 | piede delle mura (origine delle istanze dei passi) 5,79 a u -2,46, 5,89 a 0,63, 5,96 a 3,71: da 22 cm sotto il suolo accanto a 2 cm sopra (misura grossa, non vertice per vertice) |
 | case, alberi, vie, zone | — | nessuna casa del modello entro u -4,5..4,5, v -1..4,5 (abitate, abbandonate, rovine: 0 nel 300, 330, 400, 410); nessun lotto tolto lì; 2.385 case; 184 alberi del parco, nessuno vicino; via più vicina a 175 m; la zona `libere` del parco (rettangolo 17 x 28 unità attorno a (253,5; 38)) a 49 m; nessun piano fermo vicino | le case del modello non sono un problema |
+
+## Claudia lungo le mura, costruzione (dicembre 2026)
+
+Consegna `src/prove/consegne/consegna-claudia-mura-costruzione.md`; fascicolo `src/testi/dossier/claudia-mura.md` (sezioni 8 e 12); passi e strumenti in `src/prove/gclaudia/` (`passi.md`, `misura.js`, `pile-mura.js`, `tracciato.js`, `crolli.js`, `tabella.js`; tabelle intere `tab-prima.md` e `tab-dopo.md`). Misure sul modello nella pagina (copia di HEAD 82661bd su 8782, albero su 8780), 10 dicembre 2026, 16:08-16:35.
+
+### Prima (HEAD 82661bd)
+
+- Linea 0: 333 campate visibili in tutto; linea 1: 376. Passo 10 m (9,7-10,2 nel tratto), luce 0,775 della campata, pile di 2,1-2,3 m, spessore 2,3 m; canale a 9,76-9,81 (quota), piede a 5,43-5,74: circa 38-43 m di pila.
+- Il tratto fra x 240 e 320, una campata ogni cinque (stato negli anni 235, 300, 410, 550, 800, 852: p in piedi, c crollata, t rifatta; v = metri dentro la linea delle mura, col passo delle mura più vicino):
+
+| ord | centro x; z | lunga m | stato | v |
+|---|---|---|---|---|
+| 210 | 319,42; 63,97 | 10,2 | pppppp | fuori |
+| 220 | 310,05; 60,10 | 10,1 | pppppp | fuori (la Felice) |
+| 230 | 300,83; 56,02 | 9,9 | pppppp | fuori (la Felice) |
+| 240 | 292,38; 50,83 | 9,9 | pppppp | fuori (la Felice) |
+| 255 | 279,70; 43,04 | 9,9 | pppppp | fuori, a sud della torre d'angolo |
+| 260 | 275,56; 40,36 | 9,7 | pppppp | 7,5 (passo 207: entra nelle mura 40 m a sud dell'angolo) |
+| 265 | 272,12; 36,92 | 9,7 | pppppp | 25,9 (corda dentro la città) |
+| 270 | 268,68; 33,48 | 9,7 | pppppp | 14,0 |
+| 275 | 265,24; 30,04 | 9,7 | pppppp | 3,9 |
+| 280 | 260,99; 27,29 | 10,2 | pppctt | 4,1 |
+| 290 | 252,29; 21,95 | 10,2 | pppctt | 5,4 |
+| 300 | 245,59; 16,04 | 10,2 | pppcpp | 0,8 (tratto G 1) |
+
+- Crolli su TUTTA la linea 0 (ord): 540 e 550, 164 campate giù (0-38, 56-91, 130-168 e altre: tratti (436;228)-(418;194), (412;177)-(399;145), (381;111)-(336;71), una campata a (318;64), (264;29)-(250;20), (245;17)-(248;11)); 600, 82 giù; 780, 800, 852 nessuna (tutte rifatte da Adriano I, 141 col mattone del restauro). Linea 1: 540, 141 giù; 600, 40; dal 780 nessuna (164 rifatte).
+- Case: 2.385; nessuna casa entro 60 m dal centro di una campata delle linee 0 e 1 fra x 240 e 320. Alberi del parco Sessoriano 184.
+
+### Dopo
+
+- Punti nuovi della linea 0 (dal capo esterno verso porta Maggiore), calcolati sulle mura del MODELLO (passi 192-206 di `RM.muraPassi`), asse delle pile a 3,7 m dentro la linea delle mura: … (336; 70,6), (318; 63,4), (316,1; 62,1) gomito, (279,081; 37,960) prima pila fuori dalla torre d'angolo, (278,009; 37,421) ultima pila dentro, (273,855; 35,342), (271,132; 33,849), (255,586; 23,737), (252,973; 22,121), (244,812; 17,718) svolta, poi porta Maggiore come prima. Quote interpolate sulla lunghezza (da 9,8087 al gomito a 9,76 alla svolta). Tolti (302,1; 56,8), (275,9; 40,7), (264,9; 29,7), (244,9; 17,4).
+- Scarto dai punti del fascicolo: svolta (244,84; 17,72) a 0,1 m dalla linea nuova; (253,72; 22,51) a 0,6 m; (272,02; 34,41) a 0,7 m; (277,60; 37,40) e (278,0; 37,6) a 1,6 m. Il fascicolo misurava sul tratto fine 78-79 delle mura (verso -0,577); i passi del modello vicino all'angolo piegano (203: -0,502; 204-205: -0,464), e lì l'asse a 3,6 m dal tratto fine stava 5,35 m dentro i passi veri: valgono le mura del modello. La svolta sta sulla linea del passo 192 (0,3 m dentro: il tratto G 1, dove le pile fanno la faccia della cinta) e 3,7 m dentro il passo 193; la pila allo spigolo (`PILA_NODO`, 244,9; 17,4) e il ramo neroniano (linea 5) non si muovono: la pila del nodo tocca la pila d'angolo nuova (3,3 m più a sud).
+- Pile (linea 0, tutta): 4,02 m lungo la linea per 3,60 (3,64 col margine) di traverso, luci di 9,52 - 4,02 = 5,50 m dove la campata è di 9,52 (le campate di un tratto dividono la sua lunghezza: 9,3-10,2 m, luci 5,3-6,2); campata d'angolo 12,0 m, luce 8,0, sopra la torre d'angolo e la cortina del passo 206; due campate di 11,5 m (luce 7,5) fra il gomito e (318; 63,4).
+- Distanza fra la faccia delle pile e la faccia interna della cortina (`pile-mura.js`, pila per pila, 41 pile dalla svolta all'ultima pila dentro): 4-7 cm per 39 pile; 0 alla pila della piega 196/197 (255,59; 23,74); -6 cm (6 cm dentro la cortina) alla pila della piega 195/196 (252,97; 22,12), dove la pila segue il verso della campata e non la piega del muro. Torre d'angolo: l'ultima pila dentro sta 5 cm dalla cortina del passo 205 e dal passo 206; la prima fuori 56 cm dalla torre; nessuna pila nella torre né nella cortina. Nel tratto G 1 (svolta-porta Maggiore, 8 pile) le pile stanno nella cinta fino a 1,8 m e una (247,29; 12,71) dentro la torre del passo 191 (3,1 m): era così anche prima (la linea correva a 0,2-0,9 m dalla linea delle mura).
+- Linea 1 (Marcia): (277; 39,5) diventa (279,3; 35,5) e (303; 55,6) diventa (305; 52,1); il tratto che parte da (279,3; 35,5) ha 24 campate a mano, quante prima. Fra (305; 52,1) e (262; 21) sta da 20 a 29 m fuori dalla linea delle mura (passi 204-205) e 25 m a nord-est della prima pila fuori della Claudia; lì non tocca mura né torri. Oltre (262; 21), verso porta Maggiore, il tracciato è quello di prima (non riprovato in questo giro).
+- Campate: linea 0 da 333 a 346 (+13: passo 9,52 su tutta la linea e la campata d'angolo); linea 1 376 (uguale). Altre linee (2-6): identiche, campata per campata (posto, misure, numeri a caso, stato nel 300, 550, 800). Passi e torri delle mura: identici (somma di controllo uguale).
+- Crolli: la linea 0 ora pesca i numeri a caso per POSTO (rifà senza disegnarla la linea di prima e prende i numeri della campata di prima più vicina, `SORTE0` in `js/mura.js`): 540 e 550, 173 campate giù negli stessi tratti di prima ((436;228)-(418;194) 41, (412;177)-(399;145) 38, (381;110)-(336;71) 66, (318;64) 1, (264;29)-(249;20) 19, (245;17)-(248;11) 8); 600, 87 negli stessi tratti; dal 780 nessuna (149 rifatte). Il tratto lungo le mura fra (264; 29) e (249; 20) è giù nel 540-600 perché lì era giù la corda di prima. Linea 1: crolli identici campata per campata (il blocco dei numeri della linea 0 di prima, che la linea 1 usava con le stesse chiavi, resta), 164 rifatte come prima. Nell'852 tutto il tratto dietro le mura è in piedi.
+- Case: 2.388 (+3), in tutti gli anni (nascono nel 235, nessuna via): (265,09; 35,14) e (271,69; 39,52), dentro le mura, dove passava la corda di prima (44 e 47 m dalle arcate nuove, nel prato fra il palazzo Sessoriano e le mura), e (287,31; 49,67), fuori, dove passava la Felice. Nessuna casa sparisce. `js/citta.js` non è toccato. Alberi del parco 184 (uguali). La casa (287,31; 49,67) cade sul lato nord del circo Variano (collaudo `ingombri.case` 0 -> 1 nel 300 e nell'800): riserva 885.
+- Circo Variano: dalla faccia nord del circo all'asse delle arcate della linea 0, prima 7-47 m (7 a x 9-13 del circo), ora 29-56 m (riserva 861).
+- Collaudo `--svelto` (16:45): peggiora solo `ingombri.case` (la casa sul circo); `gente` 96 -> 94 nel 300, 417 -> 422 nell'800; `acquedotti.*` uguali (capi 0, incroci 0, pile sulla via 2 = 2). Peso: `src/design/da-recuperare.md`.
+

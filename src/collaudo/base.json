@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-10T14:18:12.808Z",
- "commit": "f0059ef",
- "costruzione_ms": 24229,
+ "quando": "2026-12-10T15:57:56.058Z",
+ "commit": "82661bd",
+ "costruzione_ms": 28029,
  "anni": {
   "235": {
    "anno": 235,
@@ -1517,11 +1517,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -7417,16 +7417,16 @@
     }
    },
    "tempi": {
-    "prepara": 1591,
-    "strade": 573,
-    "piani": 232,
-    "acquedotti": 16,
-    "appoggio": 169,
-    "scale": 94,
-    "ingressi": 72,
-    "ingombri": 644,
-    "facce": 215,
-    "gente": 269
+    "prepara": 1750,
+    "strade": 584,
+    "piani": 165,
+    "acquedotti": 12,
+    "appoggio": 123,
+    "scale": 60,
+    "ingressi": 49,
+    "ingombri": 646,
+    "facce": 194,
+    "gente": 197
    },
    "dati": {
     "tappe": 59,
@@ -7441,13 +7441,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1869667,
-    "programmi": 66,
+    "triangoli": 1874542,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4596
+   "ms": 4322
   },
   "300": {
    "anno": 300,
@@ -8963,11 +8963,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -14878,16 +14878,16 @@
     }
    },
    "tempi": {
-    "prepara": 1178,
-    "strade": 553,
-    "piani": 170,
-    "acquedotti": 12,
-    "appoggio": 105,
-    "scale": 62,
-    "ingressi": 48,
-    "ingombri": 545,
-    "facce": 154,
-    "gente": 149
+    "prepara": 1060,
+    "strade": 624,
+    "piani": 179,
+    "acquedotti": 10,
+    "appoggio": 94,
+    "scale": 52,
+    "ingressi": 44,
+    "ingombri": 435,
+    "facce": 164,
+    "gente": 139
    },
    "dati": {
     "tappe": 59,
@@ -14902,13 +14902,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2093324,
-    "programmi": 66,
+    "triangoli": 2098199,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3338
+   "ms": 3145
   },
   "410": {
    "anno": 410,
@@ -16450,11 +16450,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -19496,16 +19496,16 @@
     }
    },
    "tempi": {
-    "prepara": 1393,
-    "strade": 438,
-    "piani": 139,
+    "prepara": 1119,
+    "strade": 475,
+    "piani": 146,
     "acquedotti": 9,
-    "appoggio": 100,
-    "scale": 63,
-    "ingressi": 53,
-    "ingombri": 562,
-    "facce": 210,
-    "gente": 116
+    "appoggio": 104,
+    "scale": 65,
+    "ingressi": 55,
+    "ingombri": 547,
+    "facce": 159,
+    "gente": 166
    },
    "dati": {
     "tappe": 59,
@@ -19520,13 +19520,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2181665,
+    "triangoli": 2186540,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3677
+   "ms": 3302
   },
   "550": {
    "anno": 550,
@@ -21052,11 +21052,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -24443,16 +24443,16 @@
     }
    },
    "tempi": {
-    "prepara": 1116,
-    "strade": 532,
-    "piani": 134,
-    "acquedotti": 8,
-    "appoggio": 108,
-    "scale": 93,
-    "ingressi": 86,
-    "ingombri": 669,
-    "facce": 220,
-    "gente": 29
+    "prepara": 1105,
+    "strade": 483,
+    "piani": 143,
+    "acquedotti": 11,
+    "appoggio": 117,
+    "scale": 100,
+    "ingressi": 74,
+    "ingombri": 575,
+    "facce": 197,
+    "gente": 10
    },
    "dati": {
     "tappe": 59,
@@ -24467,13 +24467,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2787772,
+    "triangoli": 2792647,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3466
+   "ms": 3204
   },
   "800": {
    "anno": 800,
@@ -25999,11 +25999,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -29825,16 +29825,16 @@
     }
    },
    "tempi": {
-    "prepara": 1441,
-    "strade": 448,
-    "piani": 147,
-    "acquedotti": 10,
-    "appoggio": 94,
-    "scale": 62,
-    "ingressi": 56,
-    "ingombri": 485,
-    "facce": 168,
-    "gente": 37
+    "prepara": 1465,
+    "strade": 527,
+    "piani": 160,
+    "acquedotti": 15,
+    "appoggio": 98,
+    "scale": 57,
+    "ingressi": 63,
+    "ingombri": 480,
+    "facce": 178,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -29849,13 +29849,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 3048331,
+    "triangoli": 3053206,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3696
+   "ms": 3820
   },
   "852": {
    "anno": 852,
@@ -31390,11 +31390,11 @@
        "dove": "Domus Augustana e stadio palatino (138 m)"
       },
       {
-       "x": 3413.5,
-       "z": 722.1,
+       "x": 3410.2,
+       "z": 721.1,
        "che": "linea 0: pile alte fino a 44 m",
        "quanto": 44,
-       "dove": "Circo Variano (831 m)"
+       "dove": "Circo Variano (828 m)"
       },
       {
        "x": 3423.5,
@@ -35561,16 +35561,16 @@
     }
    },
    "tempi": {
-    "prepara": 1130,
-    "strade": 443,
-    "piani": 131,
+    "prepara": 1029,
+    "strade": 455,
+    "piani": 139,
     "acquedotti": 7,
-    "appoggio": 102,
-    "scale": 45,
-    "ingressi": 56,
-    "ingombri": 462,
-    "facce": 183,
-    "gente": 14
+    "appoggio": 88,
+    "scale": 58,
+    "ingressi": 70,
+    "ingombri": 501,
+    "facce": 177,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -35585,18 +35585,18 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 3068205,
+    "triangoli": 3073080,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3408
+   "ms": 3365
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15121,
+  "ms": 17876,
   "errori": 0,
   "testi": []
  },

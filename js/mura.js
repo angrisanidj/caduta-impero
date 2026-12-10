@@ -574,18 +574,32 @@ var acque=(function(){
        piscina of the two aqueducts was situated». Prima la linea finiva sopra porta Maggiore; ora prosegue 255 m verso nord, dentro le mura e a una quindicina di metri da loro, fino
        alla piscina (castello: forma e misure sono uno schema, come il punto esatto). Arcate: la voce non dà misure; si usano quelle degli archi neroniani, il ramo della stessa Claudia
        (luce 7,75 m, pila 2,30: passo di 10 m, spessore 2,3), dette in scheda; prima il passo era di 36 m e lo spessore di 8. Una sola fila: la voce non parla di due ordini. */
-    {passo:1, larga:.23, gruppo:3, min:.8, castello:true, p:[[436,228.2,9.9,'a'],[423.5,210.9,9.89,'a'],[412.2,177.7,9.88,'a'],[397.1,139.7,9.87,'a'],[389.3,127.2,9.86,'a'],[376.9,101.4,9.85,'a'],[350.6,75,9.83,'a'],
-      [336,70.6,9.82,'a'],[318,63.4,9.81,'a'],[302.1,56.8,9.8,'a'],[275.9,40.7,9.78,'a'],[264.9,29.7,9.77,'a'],[244.9,17.4,9.76,'a'],[248.12,11.04,9.75,'p'],[249.48,8.36,9.745,'a'],
+    /* 10 dicembre 2026 (fascicolo src/testi/dossier/claudia-mura.md, sezioni 8 e 12; misure in src/testi/topografia-fonti.md, «Claudia lungo le mura, costruzione»). Prima, dal gomito
+       (316,1; 62,1) a porta Maggiore, la linea seguiva l'acquedotto Felice del 1586 (OpenStreetMap, via 1000800331) e poi una corda dentro la città. Ora, come Lanciani (Forma Urbis,
+       tav. 32 e 38), Ashby 1935 (p. 241: dal punto in cui incontra le mura l'acquedotto fa da sostegno alle mura «on the inner side, being completely concealed on the outside») e
+       Richmond 1930 (pp. 13-14 e 64, fig. 11: il muro «just in front of the aqueduct, with its back touching the piers»): dal gomito in linea retta alla torre d'angolo delle mura, che
+       la campata d'angolo scavalca (una sola campata, da pila a pila 12 m), poi DIETRO la cortina, con l'asse delle pile 3,7 m dentro la linea delle mura del modello (passi 192-206 di
+       RM.muraPassi: la faccia della pila sta 7 cm dalla faccia interna della cortina), fino alla svolta presso porta Maggiore; da lì alla porta le pile fanno la faccia della cinta
+       (cortina G 1 di Richmond). Pile di 4,02 m lungo la linea e 3,60 di traverso, luci di 5,50, passo 9,52 (Ashby pp. 241-243, da Lanciani: misure «a standard»), su tutta la linea:
+       pila (pila) e larghezza (larga) qui sotto; l'arcata si disegna sulla luce e il pieno della pila fra due arcate è l'istanza dei muri pieni (più sotto). La quota del canale non
+       cambia (circa 38 m sul suolo del modello contro circa 18 delle fonti: riserva). */
+    {passo:.952, larga:.36, pila:.402, gruppo:3, min:.8, castello:true, p:[[436,228.2,9.9,'a'],[423.5,210.9,9.89,'a'],[412.2,177.7,9.88,'a'],[397.1,139.7,9.87,'a'],[389.3,127.2,9.86,'a'],[376.9,101.4,9.85,'a'],[350.6,75,9.83,'a'],
+      [336,70.6,9.82,'a'],[318,63.4,9.81,'a'],[316.1,62.1,9.8087,'a'],[279.081,37.96,9.7831,'a'],[278.009,37.421,9.7824,'a'],[273.855,35.342,9.7797,'a'],[271.132,33.849,9.7779,'a'],
+      [255.586,23.737,9.7671,'a'],[252.973,22.121,9.7654,'a'],[244.812,17.718,9.76,'a'],[248.12,11.04,9.75,'p'],[249.48,8.36,9.745,'a'],
       [246.6,4.4,9.742,'a'],[242.5,-4.5,9.74,'a'],[238.3,-14.4,9.735]]},
     /* 1. Marcia, Tepula, Giulia. Platner e Ashby, Aqua Marcia: i tre canali «are to be seen in section in the Aurelian wall, just to the right of the Porta Maior. From this point
        they have been made use of by it as far as the Porta Tiburtina», dove passano sull'arco di Augusto; poi «begin to run underground once more» fino al castello «at the north
        angle of the thermae Diocletiani» (OpenStreetMap, via 201568922). Fuori città è uno schema: lo stesso corridoio della Claudia, una quindicina di metri più a nord-est. */
+    /* 10 dicembre 2026 (fascicolo src/testi/dossier/claudia-mura.md, decisione D6): Lanciani (tav. 32) mette la Marcia 19 m fuori dalla torre d'angolo, 21-25 m a nord-est della
+       Claudia: (277; 39,5), che toccava le mura, diventa (279,3; 35,5) e (303; 55,6) diventa (305; 52,1) (posti a ± 10 m). Il gomito a squadra a est di porta Maggiore non si fa (riserva).
+       Il decimo valore del punto (279,3; 35,5), 24, è il numero delle campate del tratto che ne parte, quante erano prima: così i numeri a caso della linea non si spostano e i crolli
+       delle altre campate restano quelli di prima. */
     /* Misure (27 novembre 2026, notte): la voce non ne dà; quelle degli archi neroniani, come la Claudia (prima passo di 32 m e spessore di 8). Una sola fila. */
     /* 4 dicembre 2026 (riserva 482): dopo porta Tiburtina restavano tre campate e un muro pieno alto 18,7 m in un prato; la fonte dice che da qui i canali «begin to run underground
        once more». Ora il tratto dopo la porta va sotto terra subito (nono valore 'sotto': le campate restano nell'elenco, invisibili, perché le case non cambino posto) e la linea
        finisce sull'attico della porta. Il terreno del modello qui sta 18-20 m sotto il canale: dove la linea è sotto terra non si vede, ed è un limite del rilievo, non della fonte. */
     {passo:1, larga:.23, gruppo:3, min:.8, castello:true, p:[[436,224,9.65,'a'],[423,207,9.64,'a'],[413.5,176.5,9.63,'a'],[398.5,138.5,9.62,'a'],[390.5,126,9.61,'a'],[378,100.2,9.6,'a'],[351.6,73.8,9.58,'a'],
-      [337,69.4,9.57,'a'],[319,62.2,9.56,'a'],[303,55.6,9.55,'a'],[277,39.5,9.53,'a'],[262,21,9.5,'a'],[253.5,6.5,9.47,'a'],[247.55,2.85,9.46,'a'],[241.1,-12.3,9.45,'a'],
+      [337,69.4,9.57,'a'],[319,62.2,9.56,'a'],[305,52.1,9.55,'a'],[279.3,35.5,9.53,'a',null,null,null,null,null,24],[262,21,9.5,'a'],[253.5,6.5,9.47,'a'],[247.55,2.85,9.46,'a'],[241.1,-12.3,9.45,'a'],
       [209.8,-50.8,9.44,'a'],[208.34,-53.94,9.435,'p'],[207.06,-56.66,9.43,'a',null,null,null,null,'sotto'],[205.75,-59.46,9.42,'s'],[160,-95,9.3,'s'],[107,-140,9.2]]},
     /* 2. Vergine. Platner e Ashby, Aqua Virgo: sotto terra fino al Pincio, sulle arcate dalla curva presso via Capo le Case (posizione a memoria); un arco in via del Nazareno
        (OpenStreetMap, via 1390965274); passa la via Lata sull'arco di Claudio (js/monumenti.js: l'arco porta il canale, nessuna campata fra i suoi spigoli, a 0,7 unità dal centro
@@ -702,10 +716,23 @@ var acque=(function(){
     for(var i=-1;i<=1;i++) for(var j=-1;j<=1;j++){ if(RM.quotaStrada(x+ux*mL*i-uz*mW*j,z+uz*mL*i+ux*mW*j)!=null) return true; }
     return false;
   }
+  /* 10 dicembre 2026: la sorte della linea 0 per POSTO. Con le pile vere (passo 9,52 invece di 10) e il tratto nuovo lungo le mura il numero delle campate cambia, e i numeri a caso
+     pescati per indice avrebbero spostato i crolli del 537 e dell'incuria su tutta la linea (nel 540: 61 campate giù invece di 164). Qui si rifà, senza disegnarla, la linea 0 di prima
+     (vertici, passo 10 m, pile di 2,3 m, archi larghi sopra le vie) col suo generatore, e ogni campata nuova prende i numeri della campata di prima più vicina: fuori dal tratto toccato
+     i crolli restano dove erano. VECCHIA0: i vertici della linea 0 fino al 10 dicembre 2026. */
+  var VECCHIA0=[[436,228.2],[423.5,210.9],[412.2,177.7],[397.1,139.7],[389.3,127.2],[376.9,101.4],[350.6,75],[336,70.6],[318,63.4],[302.1,56.8],[275.9,40.7],[264.9,29.7],[244.9,17.4],[248.12,11.04,'p'],
+      [249.48,8.36],[246.6,4.4],[242.5,-4.5],[238.3,-14.4]], SORTE0=(function(){ var g=RM.casuale(537), V=[], S={}, i, kk, jj;
+    for(i=0;i<VECCHIA0.length-1;i++){ var a=VECCHIA0[i], b=VECCHIA0[i+1]; if(a[2]==='p') continue;
+      var L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L)), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L, lc=L/n, tagli=[0], s0=0;
+      var pv=function(q){ return suVia(a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n,ux,uz,.1425*lc,.145); };
+      for(kk=1;kk<=n;kk++){ if(RM.quotaStrada&&kk<n&&pv(kk)){ jj=kk; while(jj<n&&pv(jj)) jj++; if((jj-s0)*lc<=3.3){ tagli.push(jj); s0=jj; kk=jj; continue; } } tagli.push(kk); s0=kk; }
+      for(var q=0;q<tagli.length-1;q++){ var k=tagli[q], t=(k+(tagli[q+1]-k)/2)/n; V.push({x:a[0]+(b[0]-a[0])*t, z:a[1]+(b[1]-a[1])*t, rot:g(), bl:i*100+Math.floor(k/18), bc:i*100+Math.floor(k/9)}); } }
+    V.forEach(function(v){ v.b=S[v.bl]||(S[v.bl]=[g(),g(),g(),g()]); v.c=S['c'+v.bc]||(S['c'+v.bc]=[g(),g()]); });
+    var f=function(x,z){ var m=null, md=1e9; V.forEach(function(v){ var dd=Math.hypot(v.x-x,v.z-z); if(dd<md){ md=dd; m=v; } }); return m; }; f.S=S; return f; })();      // f.S: i numeri dei blocchi di prima, che la linea 1 condivideva (stesse chiavi), più sotto
   LINEE.forEach(function(l,li){
     var ord=0;
     for(var i=0;i<l.p.length-1;i++){
-      var a=l.p[i], b=l.p[i+1], tipo=a[3], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/l.passo)), ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L;
+      var a=l.p[i], b=l.p[i+1], tipo=a[3], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=a[9]||Math.max(1,Math.round(L/l.passo)), ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L;
       if(tipo==='p') attico(a,b,1.3,true);
       if(tipo==='q') attico(a,b,a[4],false);
       /* 4 dicembre 2026: sopra una porta che è un arco d'acquedotto (porta Maggiore, porta Tiburtina) il canale corre sull'attico; qui una campata finta, mai disegnata, che dice
@@ -717,7 +744,7 @@ var acque=(function(){
       /* 4 dicembre 2026: dove una pila cadrebbe sulla carreggiata di una via, le campate accanto si uniscono in un arco solo più largo, fino a 33 m (Platner e Ashby, Arcus Neroniani:
          «Where the aqueduct crossed streets, the arches were wider»). Solo dove serve: altrove le pile restano dov'erano. Se non basta, resta com'era (riserva). */
       var tagli=[0], kk, jj, s0=0, lc=L/n, mW=(a[4]||l.larga)/2+.03;
-      var pilaVia=function(q){ var t=q/n; return suVia(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,ux,uz,.1425*lc,mW); }
+      var pilaVia=function(q){ var t=q/n; return suVia(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,ux,uz,l.pila?l.pila/2+.03:.1425*lc,mW); }      // l.pila: la pila vera della linea 0 (4,02 m)
       for(kk=1;kk<=n;kk++){
         if(tipo==='a'&&!l.sotto&&RM.quotaStrada&&kk<n&&pilaVia(kk)){ jj=kk; while(jj<n&&pilaVia(jj)) jj++; if((jj-s0)*lc<=3.3){ tagli.push(jj); s0=jj; kk=jj; continue; } }
         tagli.push(kk); s0=kk;
@@ -731,7 +758,7 @@ var acque=(function(){
            (la Vergine dove esce dal colle a Capo le Case, la Marcia dopo porta Tiburtina); e le campate basse, che prima non si disegnavano (canale a meno di 3 m), sono un muretto pieno
            finché il canale sta sopra il suolo (l'Antoniniano a piazza Galeria): così la linea arriva a terra invece di cominciare a mezz'aria. Forma: uno schema. */
         var gmax=Math.max(hsD(x,z),hsD(x-ux*len/2,z-uz*len/2),hsD(x+ux*len/2,z+uz*len/2)), testa=!m&&((q===0&&i>0&&l.p[i-1][3]==='s')||(q===tagli.length-2&&b[3]==='s')), pieno=!m&&(testa||(cima-y<=.3&&cima-gmax>.02));
-        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,pieno:pieno,sotto:!!l.sotto||a[8]==='sotto',larga:a[4]||l.larga,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3||pieno,rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
+        el.push({li:li,ord:ord++,perso:morto,x:x,z:z,ang:ang,len:len,y:giu-.2,cima:cima,suolo:m,pieno:pieno,sotto:!!l.sotto||a[8]==='sotto',larga:a[4]||l.larga,pila:l.pila,fila2:l.fila2,fermo:fermo,pend:m?Math.atan2(yb-ya,len):0,vis:m||cima-y>.3||pieno,vec:li===0?SORTE0(x,z):null,rot:li===0?SORTE0(x,z).rot:cas(),blocco:li*1000+i*100+Math.floor(k/(6*gr)),blocchetto:li*1000+i*100+Math.floor(k/((morto?6:3)*gr))});
       }
     }
     if(l.castello) castello(l.p[l.p.length-1],l.p[l.p.length-2][3]);
@@ -741,10 +768,10 @@ var acque=(function(){
     PEZZI.dentro(nx,ny,nz,Math.atan2(12.3,-20),function(B){ B.scatola(.5,top-ny-.1,.5,0,0,0,P.tufo).scatola(.56,.1,.56,0,top-ny-.1,0,P.travertino); }); })();
   /* RIPARA e INCURIA, per linea: quota dei tagli riparati dopo il 554; quota dei tratti che cedono per incuria fra VI e VIII secolo. VENTI: le linee «rotte da vent'anni» del
      Liber Pontificalis, la Marcia (Iobia) e la Sabbatina, di nuovo rotte probabilmente nell'assedio di Astolfo. I tratti in rovina (perso) non si riparano e cedono di più. */
-  var sorte={}, RIPARA=[.5,.85,.4,1,0,.5,0], INCURIA=[.3,.2,.35,.1,.2,.3,.2], VENTI={1:1,3:1};
+  var sorte=Object.assign({},SORTE0.S), RIPARA=[.5,.85,.4,1,0,.5,0], INCURIA=[.3,.2,.35,.1,.2,.3,.2], VENTI={1:1,3:1};      // sorte: le chiavi dei blocchi della linea 0 di prima (1000-1699) coincidono con quelle della linea 1, che ne usava i numeri: restano
   el.forEach(function(e){
     if(e.porta){ e.taglio=e.ripara=e.cede=e.rotto756=e.rifatto=9999; return; }      // la campata finta sopra una porta non pesca numeri
-    var cas=GEN[e.li], b=sorte[e.blocco]||(sorte[e.blocco]=[cas(),cas(),cas(),cas()]), c=sorte['c'+e.blocchetto]||(sorte['c'+e.blocchetto]=[cas(),cas()]);
+    var cas=GEN[e.li], b=e.vec?e.vec.b:sorte[e.blocco]||(sorte[e.blocco]=[cas(),cas(),cas(),cas()]), c=e.vec?e.vec.c:sorte['c'+e.blocchetto]||(sorte['c'+e.blocchetto]=[cas(),cas()]);      // e.vec: la linea 0 pesca per posto (SORTE0)
     e.taglio=b[0]<.4?536.5+b[1]*.48:9999;
     e.ripara=e.taglio<9999&&!e.perso&&b[2]<RIPARA[e.li]?556+b[3]*50:9999;
     e.cede=c[0]<(e.perso?.45:INCURIA[e.li])?570+c[1]*190:9999;
@@ -789,6 +816,7 @@ var acque=(function(){
   function vicino(i,j){ return j>=0&&j<el.length&&el[j].li===el[i].li&&Math.abs(el[j].ord-el[i].ord)===1; }
   return function(anno){
     var passo=Math.round(anno*4); if(passo===ultimo) return; ultimo=passo;
+    var o0=d.rotation.order;      // l'ordine delle rotazioni di prima, rimesso dopo le pile capovolte della linea 0
     ATTICI_CADUTI.forEach(function(o){ o.m.visible=anno<o.fino; });
     var st=el.map(function(e){
       var riparato=e.ripara<9999, perIncuria=e.cede<9999&&!(riparato&&e.cede<e.ripara);        // un crollo precedente alla riparazione viene rimesso su con quella
@@ -805,7 +833,7 @@ var acque=(function(){
       i=j+1;
     }
     el.forEach(function(e,j){
-      var s=st[j], rotto=s.rotto, spenta=(e.perso&&anno>=537)||anno>=(e.spentaDa||9999), ar=spenta?spente:arcate, T=CIMA*e.len, larga=e.larga||(e.suolo?.6:.8), H=e.cima-e.y, Hp=H-T;
+      var s=st[j], rotto=s.rotto, spenta=(e.perso&&anno>=537)||anno>=(e.spentaDa||9999), ar=spenta?spente:arcate, X=e.pila?(e.len-e.pila)/(2*r):e.len, T=CIMA*X, larga=e.larga||(e.suolo?.6:.8), H=e.cima-e.y, Hp=H-T;      // X: l'arcata disegnata sulla luce (linea 0, pile vere); per le altre linee è la campata
       d.rotation.set(0,e.ang,0);
       if(e.porta||e.sotto){ [arcate,spente].forEach(function(m){ zero(m,j); zero(m,N+j); }); zero(pile,j); zero(monconi,j); zero(muri,j); return; }      // la campata finta sopra le porte; la Traiana sotto terra
       zero(spenta?arcate:spente,j); zero(spenta?arcate:spente,N+j);
@@ -813,10 +841,19 @@ var acque=(function(){
       if(rotto){ zero(ar,j); zero(ar,N+j); zero(pile,j); }
       else if(e.suolo||e.pieno){ d.rotation.z=e.pend; d.position.set(e.x,e.y,e.z); d.scale.set(e.len/Math.cos(e.pend)+.05,H,larga); d.updateMatrix(); muri.setMatrixAt(j,d.matrix); d.rotation.z=0; zero(ar,j); zero(ar,N+j); zero(pile,j); }
       else{
-        d.position.set(e.x,e.cima-T,e.z); d.scale.set(e.len,e.len,larga); d.updateMatrix(); ar.setMatrixAt(j,d.matrix);
-        if(Hp>.02){ d.position.y=e.y; d.scale.set(e.len,Hp,larga); d.updateMatrix(); pile.setMatrixAt(j,d.matrix); } else zero(pile,j);
+        d.position.set(e.x,e.cima-T,e.z); d.scale.set(X,X,larga); d.updateMatrix(); ar.setMatrixAt(j,d.matrix);
+        if(Hp>.02){ d.position.y=e.y; d.scale.set(X,Hp,larga); d.updateMatrix(); pile.setMatrixAt(j,d.matrix); } else zero(pile,j);
         if(e.fila2!=null&&Hp>Math.max(T*1.7,e.fila2)){ d.position.y=e.y+Hp*.5-T*.5; d.scale.set(e.len,e.len,larga); d.updateMatrix(); ar.setMatrixAt(N+j,d.matrix); } else zero(ar,N+j);
       }
+      /* 10 dicembre 2026, le pile vere della linea 0 (4,02 m; luce 5,50): la forma dell'arcata è una sola per tutte le linee (pile di 0,225 della campata), quindi qui l'arcata sta sulla
+         luce e il pieno della pila al capo della campata è l'istanza dei muri pieni (libera per le campate ad archi), capovolta perché la copertina finisca sotto terra, un poco più
+         profonda dell'arcata (le facce non si toccano); sopra, il pezzo di canale che manca fra due arcate è la seconda istanza d'arcata (libera: la linea 0 non ha fila2), il cui
+         vano resta dentro la pila. Nessuna maglia né triangolo in più. Al bordo di un crollo la pila resta se la campata dopo è in piedi. */
+      if(e.pila&&!e.suolo&&!e.pieno){ var dopoIn=vicino(j,j+1)&&!st[j+1].rotto, f=vicino(j,j+1)&&el[j+1].pila?el[j+1]:e, g0=(e.len-X)/2, g1=(f.len-(f.len-f.pila)/(2*r))/2;      // g0, g1: dal capo all'arcata, di qua e di là
+        if(!rotto||dopoIn){ var yb=e.cima-(CIMA-c)*X, bx=e.x+Math.cos(e.ang)*e.len/2, bz=e.z-Math.sin(e.ang)*e.len/2, sh=(g1-g0)/2;
+          d.rotation.set(PI,e.ang,0,'YXZ'); d.position.set(bx,yb,bz); d.scale.set(e.pila-.02,Math.max(.01,yb-e.y),larga*1.01); d.updateMatrix(); muri.setMatrixAt(j,d.matrix); d.rotation.set(0,e.ang,0,o0);
+          d.position.set(bx+Math.cos(e.ang)*sh,e.cima-T,bz-Math.sin(e.ang)*sh); d.scale.set(Math.max(.01,g0+g1),X,larga); d.updateMatrix(); arcate.setMatrixAt(N+j,d.matrix); }
+        else{ zero(muri,j); zero(arcate,N+j); } }
       if(rotto){ d.position.set(e.x-Math.cos(e.ang)*e.len/2,e.y,e.z+Math.sin(e.ang)*e.len/2); d.scale.set(e.len,H*(.25+.6*e.rot)*(1-.45*RM.sfuma(0,220,anno-s.da)),larga); d.updateMatrix(); monconi.setMatrixAt(j,d.matrix); }
       else zero(monconi,j);
       tinta.copy(s.toppa?MATTONE:BIANCO); arcate.setColorAt(j,tinta); arcate.setColorAt(N+j,tinta); spente.setColorAt(j,tinta); spente.setColorAt(N+j,tinta); pile.setColorAt(j,tinta); muri.setColorAt(j,tinta);
