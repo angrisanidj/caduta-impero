@@ -5066,6 +5066,53 @@ var M=[
     /* Palatino sexies (7 dicembre 2026): nelle aiuole file di arbusti, come nella ricostruzione del giardino del tempio di Gassend e Veltri (fig. 4, guardata): file alterne di
        arbusti a cono e di cespugli tondi, alti poco più di un metro. Specie, numero e passo: schema. Solo fino al 390 (dopo la terrazza è spogliata: VIGNA_ARBUSTI), solo sul PC. */
     if(VIGNA_ARBUSTI&&!PICC) [3.285,3.935,4.585].forEach(function(z){ var y=Ty+.055; for(var xa=-3.33;xa<-1.62;xa+=.12){ B.cilindro(.022,.13,xa,y,z-.13,P.chioma,0,6).cilindro(.03,.055,xa+.06,y,z,P.chioma,.018,6).cilindro(.022,.13,xa,y,z+.13,P.chioma,0,6); } });
+ }},
+ /* Le due case contro le mura presso il Sessorio (10 dicembre 2026, Sessorio, punto 7; fascicolo src/testi/dossier/sessorio.md, tabella unica, righe «Domus contro le mura»; FOLD&R 125,
+    pp. 28-31 e fig. 45, guardata). Due case nate insieme all'inizio del IV secolo, appoggiate alla faccia interna delle mura Aureliane, che lì hanno dietro la cortina le pile
+    dell'acquedotto Claudio: la casa dei Ritratti (22 m a ovest, col cortile s nell'angolo nord-ovest contro le mura, circa 8,8 x 4,8 m) e la casa della Fontana (16 m a est, col
+    cortile e e la fontana a mezzaluna sul suo lato est, a 27,5-33,3 m dal capo ovest e 4,3-7,5 m dalle mura); fronte 38 m, profonde 14,7; due piani (i travicelli del primo solaio
+    a 2,80 m sulle mura); opera vittata (qui il colore del mattone: le fasce di tufelli non sono disegnate). Rasate di proposito prima dei lavori di Onorio alle mura: dal 402 non ci
+    sono più. Posto: nel riferimento delle mura del tratto 78-79 (u lungo le mura verso est-sud-est, v verso l'interno, origine (266,914; 30,663), unità di 10 m) le case vanno da
+    u -1,9 a 1,9 e da v 0,187 (4 cm dalla faccia interna della cortina, a 0,183) a 1,657; il centro (266,41; 31,44) sta a 1,6 m dal punto delle piante (266,5; 31,3). Le pile
+    della Claudia (centri a u -1,56, -0,584, 0,392, 1,369; lunghe 4,02 m, da v 0,191 a 0,551) stanno DENTRO il lato nord-est delle case: il corpo comincia 4 cm davanti a loro
+    (v 0,556) e fra pila e pila, fino alla cortina, ci sono stanze basse alte quanto il corpo, a 4 cm dalle facce delle pile (Colli: una stanzetta ha per pareti le mura e un
+    pilone); la pila di u -1,56 sta nel cortile s. Schema (detto in scheda): tetti a una falda, più alti verso le mura; porte, finestre, cortili come vani scoperti senza
+    pavimento disegnato; la fontana è un bacino basso. Sul telefono niente finestre né porte */
+ {id:'domussessorio', nome:'Case dei Ritratti e della Fontana, contro le mura', etichetta:'Domus del Sessorio', x:266.412, z:31.436, ry:-.57681, fa:function(B){
+    var X=266.412, Z=31.436, c=Math.cos(-.57681), s=Math.sin(-.57681), Y0=RM.hGrezza(X,Z)-.1, VC=.922, PICC=!!RM.piccolo, MT=P.mattone, PASSO=PICC?.5:.25;      // Y0: la quota della voce (o.quota-.05 nel ciclo in fondo al file); x locale = u, z locale = v - VC
+    function g(u,v){ var lz=v-VC; return RM.hSuolo(X+u*c+lz*s,Z-u*s+lz*c)-Y0; }      // il suolo sotto il punto (u, v), in quota locale
+    var E=6.50-Y0, T=.22, VF=1.657, dE=0;      // gronda a quota 6,50 (da 4,9 a 5,6 m sul suolo, che scende verso est); la falda sale di 2,2 m verso le mura; dE: la casa della Fontana sta 40 cm più bassa, perché si leggano due case (schema)
+    function yR(v){ return E+dE+T*(VF-v)/1.47; }
+    function p3(u,y,v){ return [u,y,v-VC]; }
+    function muro(u0,v0,u1,v1){ var L=Math.hypot(u1-u0,v1-v0), n=Math.max(1,Math.ceil(L/PASSO)), k;      // una parete dal suolo (piede 2,5 cm sotto, a tratti) fino alla falda; faccia a destra del verso (u0,v0) -> (u1,v1)
+      for(k=0;k<n;k++){ var ua=u0+(u1-u0)*k/n, va=v0+(v1-v0)*k/n, ub=u0+(u1-u0)*(k+1)/n, vb=v0+(v1-v0)*(k+1)/n;
+        B.quad(p3(ua,g(ua,va)-.0025,va),p3(ub,g(ub,vb)-.0025,vb),p3(ub,yR(vb),vb),p3(ua,yR(va),va),MT); } }
+    function corpo(u0,u1,v0,v1,gronda){ muro(u0,v1,u1,v1); muro(u1,v1,u1,v0); muro(u1,v0,u0,v0); muro(u0,v0,u0,v1);      // un corpo: quattro pareti e la falda (gronda: sporge 30 cm sul lato sud, verso l'interno)
+      var w=gronda?.03:0; B.quad(p3(u0,yR(v1+w),v1+w),p3(u1,yR(v1+w),v1+w),p3(u1,yR(v0),v0),p3(u0,yR(v0),v0),P.coppi); }
+    /* i corpi davanti alle pile (da v 0,556) e i due cortili scoperti; Ritratti da u -1,9 a 0,3, Fontana da 0,3 a 1,9 */
+    corpo(-1.9,-1.02,.667,VF,1);      // Ritratti, a sud del cortile s
+    corpo(-1.02,.3,.556,VF,1);
+    corpo(-1.02,-.789,.187,.556,0); corpo(-.379,.187,.187,.556,0);      // le stanze dei Ritratti fra le pile (sotto)
+    dE=-.04;
+    corpo(.3,.85,.556,VF,1);      // Fontana, a ovest del cortile e
+    corpo(.85,1.43,.556,.617,0);      // il muro fra il cortile e e le pile
+    corpo(.85,1.43,.937,VF,1);
+    corpo(1.43,1.9,.556,VF,1);
+    /* le stanze fra pila e pila, dalla cortina (4 cm) al corpo; a 4 cm dalle facce delle pile */
+    corpo(.597,1.164,.187,.556,0); corpo(1.574,1.9,.187,.556,0);      // quelle della Fontana
+    dE=0;
+    /* il cortile s: chiuso a ovest da un muro alto 3 m e spesso 50 cm (schema) */
+    var gs=Math.min(g(-1.9,.187),g(-1.9,.667),g(-1.85,.427))-.0025; B.scatola(.05,.3+g(-1.9,.427)-gs,.48,-1.875,gs,.427-VC,MT);
+    /* la fontana a mezzaluna nel cortile e, contro il suo lato est: bacino basso (50 cm), raggio 1 m, schema */
+    var uF=1.426, vF=.777, rF=.1, yF=Math.min(g(uF,vF),g(uF-rF,vF),g(uF,vF-rF),g(uF,vF+rF))-.0025, k;
+    for(k=6;k>0;k--){ var a0=Math.PI*(.5+k/6), a1=Math.PI*(.5+(k-1)/6), q0=[uF+rF*Math.cos(a0),vF+rF*Math.sin(a0)], q1=[uF+rF*Math.cos(a1),vF+rF*Math.sin(a1)];
+      B.quad(p3(q0[0],yF,q0[1]),p3(q1[0],yF,q1[1]),p3(q1[0],yF+.05+(g(uF,vF)-yF),q1[1]),p3(q0[0],yF+.05+(g(uF,vF)-yF),q0[1]),MT);
+      B.tri(p3(uF,g(uF,vF)+.045,vF),p3(q0[0],g(uF,vF)+.045,q0[1]),p3(q1[0],g(uF,vF)+.045,q1[1]),P.acqua); }
+    if(PICC) return;
+    /* porte e finestre sulla fronte sud (verso l'interno della città): posti e misure schema */
+    function vF2(u,y,w,h,q){ B.vano(u,y,VF-VC+.005,1,0,w,h,q); }
+    [-.4,1.1].forEach(function(u){ vF2(u,g(u,VF),.13,.24); });      // una porta per casa
+    [-1.6,-1.2,-.75,-.1,.15,.55,1.0,1.35,1.7].forEach(function(u){ vF2(u,g(u,VF)+.31,.08,.1,true); });      // le finestre del piano di sopra
  }}
 ];
 /* L'aula del concilio di Leone III (giro «Basiliche ter», 7 dicembre 2026) NON è nel modello: la «Aula Concilii» della ICHNOGRAPHIA di Rasponi (1656, n432), riportata sulla scena
@@ -5613,7 +5660,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
   hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
-  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala'};      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)
+  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null};      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
 /* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto
@@ -5935,7 +5982,7 @@ RM.statoMonumento=function(id,anno){
   var st=D.MONUMENTI[id]||COMPARSA, i=0, k;
   for(k=0;k<st.length;k++) if(anno>=st[k][0]) i=k;
   var s0=anno<st[0][0]?'assente':st[i][1], prossimo=st[i+1];
-  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='hortisessorianiviali'||id==='hortidomitiaeviali')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
+  var brusco=prossimo&&(prossimo[1]==='bruciato'||prossimo[1]==='spogliato'||prossimo[1]==='crollato'||(prossimo[1]==='assente'&&(id==='adrianostatue'||id==='colosso'||id==='castrapretorio'||id==='curiaantica'||id==='curiastatue'||id==='focastatua'||id==='fiaccola357'||id==='colonnatraianastatua'||id==='rotondavaticana'||id==='circoneronenord'||id==='castranova'||id==='sessorioaula'||id==='sessoriano'||id==='hortisessorianiviali'||id==='hortidomitiaeviali'||id==='domussessorio')));      /* anche il Colosso sparisce di colpo: non si accorcia negli anni prima; i Castra Praetoria, smantellati dopo il 312, nel 312 sono ancora interi */      // le statue del mausoleo cadono in un giorno (537)
   var inizio=prossimo&&s0==='assente'&&D.CANTIERI&&D.CANTIERI[id];      // inizio dei lavori, dove la scheda lo dice (CANTIERI in js/dati.js)
   return {s0:s0, s1:prossimo?prossimo[1]:s0, t:prossimo?RM.sfuma(inizio||prossimo[0]-(brusco?.4:6),prossimo[0],anno):0};
 };
@@ -6113,7 +6160,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={croce:1,andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1};
+var SENZA_CANTIERE={croce:1,andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1,domussessorio:1};      // domussessorio (Sessorio, punto 7): il ponteggio, 2 m fuori dalla scatola, entrerebbe nelle mura e nelle pile dell'acquedotto
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){

@@ -4252,3 +4252,21 @@ Consegna `src/prove/consegne/consegna-claudia-mura-costruzione.md`; fascicolo `s
 - Circo Variano: dalla faccia nord del circo all'asse delle arcate della linea 0, prima 7-47 m (7 a x 9-13 del circo), ora 29-56 m (riserva 861).
 - Collaudo `--svelto` (16:45): peggiora solo `ingombri.case` (la casa sul circo); `gente` 96 -> 94 nel 300, 417 -> 422 nell'800; `acquedotti.*` uguali (capi 0, incroci 0, pile sulla via 2 = 2). Peso: `src/design/da-recuperare.md`.
 
+## Sessorio, costruzione (dicembre 2026): punto 7 bis, domus contro le mura, COSTRUITE (dopo la Claudia)
+
+Consegna `src/prove/consegne/consegna-sessorio-7-domus.md` (aggiornamento delle 17:05); passi in `src/prove/gsess/passi.md` («Punto 7 bis»); misure con `src/prove/gsess/domus2-misura.js` su una copia di HEAD 4e33fa3 (8782) e sull'albero (8780), anni 330 e 410, uscite `m-prima-domus2b.txt` e `m-dopo-domus2b.txt`. Riferimento come nella tabella del punto 7 qui sopra (tratto 78-79, origine (266,914; 30,663), u lungo le mura verso est-sud-est, v verso l'interno; unità di 10 m). Voce `domussessorio` (x 266,412, z 31,436, ry -0,57681: x locale = u, z locale = v - 0,922).
+
+| dato | fonte (tabella unica) | modello prima (HEAD 4e33fa3) | modello dopo | scarto / nota |
+|---|---|---|---|---|
+| posto | centro circa (266,4-266,7; 31,3) dalle piante; OSM (265,69; 31,32) (P, 6-10 m) | nessuna voce | centro (266,412; 31,436) = u 0, v 0,922 | 1,6 m da (266,5; 31,3), 1,8 m da (266,36; 31,26), 3,1 m da (266,71; 31,37), 7,3 m dal punto di OpenStreetMap |
+| misure | fronte circa 38 m (Ritratti 22 a ovest, Fontana 16 a est), profonde circa 14,7 (fig. 45, ± 0,5 m) | — | u -1,9..1,9 (38 m; Ritratti -1,9..0,3, Fontana 0,3..1,9), v 0,187..1,657 (14,7 m) | 0 |
+| appoggio alle mura | si appoggiano alle mura (L) | faccia interna della cortina a v 0,183 | lato nord a v 0,187 | 4 cm dalla cortina |
+| pile della Claudia | «che lì inglobano gli archi dell'acquedotto Claudio» (L); Colli: una stanzetta ha per pareti le mura e un pilone | pile a u -2,536, -1,560, -0,584, 0,392, 1,369, 2,345, lunghe 0,402, da v 0,191 a 0,551, alte fino a 9,39-9,78 (circa 34-38 m sul suolo) | il corpo comincia a v 0,556 (4 cm davanti alle pile); stanze fra pila e pila da v 0,187 a 0,556 in [-1,02; -0,789], [-0,379; 0,187], [0,597; 1,164], [1,574; 1,9] (4 cm dalle facce delle pile); la pila di u -1,56 sta nel cortile s; la pila di u 0,392 cade sul confine fra le due case | nessuna parete né falda taglia una pila; le pile escono dal tetto |
+| piani | due piani (travicelli a 2,80 m sulle mura) | — | gronda a quota 6,50 (da 4,9 a 5,6 m sul suolo), falda che sale di 2,2 m verso le mura (cima 6,72, 10,6 m sotto la cima della cortina del 330); la casa della Fontana 40 cm più bassa, perché da fuori si leggano due case e non una (scelta di resa, non letta) | tetti S |
+| cortili | s nell'angolo nord-ovest contro le mura, circa 8,8 x 4,8 m; e con la fontana a mezzaluna, a 27,5-33,3 m dal capo ovest e 4,3-7,5 m dalle mura (fig. 45, letta in `passi.md` D2) | — | s: u -1,9..-1,02, v 0,187..0,667 (8,8 x 4,8), chiuso a ovest da un muro alto 3 m; e: u 0,85..1,43, v 0,617..0,937 (5,8 x 3,2); fontana: mezzo bacino alto 50 cm, raggio 1 m, a (1,426; 0,777), contro il lato est del cortile | forma S |
+| suolo e piede | — | suolo 5,94-6,016 (scende verso est) | pareti dal suolo, 2,5 cm sotto, a tratti di 2,5 m (5 m sul telefono); muro del cortile s sul suolo più basso | piede sepolto al più circa 3 cm (lungo i tratti) |
+| circo (`varianodentro`) | le case stanno fra il circo e l'acquedotto | punto più vicino a v 5,88 (angolo nord dei carceres) | fronte sud a v 1,657 | 42 m |
+| case, alberi, vie, zone | — | case 2.385, nessuna entro u ±6, v -1,5..6; alberi 0; nessuna zona; via a 177 m | uguali (la voce non ha zone né `libere`: sul sito non ci sono case in nessun anno) | — |
+| anni | inizio del IV secolo (dopo il 275); rasate prima dei lavori di Onorio | — | `[[0,'assente'],[310,'uso'],[402,'assente']]`; nel 410 la maglia è nascosta e il terreno è libero | 310 e 402 scelte (S) |
+| peso | — | — | 326 triangoli sul PC (pareti, falde, cortili, fontana, 2 porte, 9 finestre), 194 sul telefono (`RM.piccolo`: senza porte né finestre e coi tratti di 5 m) | un disegno in più solo fra il 304 e il 401; niente ponteggio nel cantiere (304-310: entrerebbe nelle mura e nelle pile), le case crescono dal suolo |
+
