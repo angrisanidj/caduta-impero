@@ -9,7 +9,7 @@ import fs from 'fs';
 
 const RIQUADRO = [-11.5, 27.5, 39.5, 57];                // ovest, sud, est, nord: un grado oltre la carta
 const FORTI = /^(Danube|Donau|Borcea|Bratul|Rhein|Rhin|Rhine|Waal|Lek|Nederrijn)/;
-const GRANDI = /^(Nile|Damietta|Rosetta|Al Furat|Firat|Dnepre|Dnipro|IJssel|Oder|Seine|Ebro|Elbe|Loire|Tajo|Tejo|Vistula|Dniester|Don|Duero|Garonne|Jordan|Po|Rh.?ne|Thames|Tisa|Drau|Evros|Guadiana|Kiz.*|Morava|Mosel|Prut|Sava|Tevere|Weser|Adige|Dordogne|Drina|Ems|Guadalquivir|Haliacmon|Inn|Maas|Main|Mures|Olt|Sakarya|Sa.?ne|Schelde|Severn|Southern Bug|Ticino|Trent|Marne|Durance|Minho|Mi.?o|Vltava|B.*Menderes|Ceyhan|Strym.*|Oued Sebou|Moulouya|Oum Er Rbia|Ofanto|Mur|Mincio)$/;
+const GRANDI = /^(Nile|Damietta Branch|Rosetta Branch|Al Furat|Firat|Dnepre|Dnipro|IJssel|Oder|Seine|Ebro|Elbe|Loire|Tajo|Tejo|Vistula|Dniester|Don|Duero|Garonne|Jordan|Po|Rh.?ne|Thames|Tisa|Drau|Evros|Guadiana|Kiz.*|Morava|Mosel|Prut|Sava|Tevere|Weser|Adige|Dordogne|Drina|Ems|Guadalquivir|Haliacmon|Inn|Maas|Main|Mures|Olt|Sakarya|Sa.?ne|Schelde|Severn|Southern Bug|Ticino|Trent|Marne|Durance|Minho|Mi.?o|Vltava|B.*Menderes|Ceyhan|Strym.*|Oued Sebou|Moulouya|Oum Er Rbia|Ofanto|Mur|Mincio)$/;
 const MINORI = /^(Arno|Aare|Adda|Isar|Enns|Neckar|Lippe|Saale|Maritsa|Volturno|Piave|Allier|Neretva|Siret|Segura|Júcar|Lot|Charente|Somme|Adour|Salzach|Reno|Tanaro|Oglio)$/;
 
 const leggi = f => JSON.parse(fs.readFileSync(new URL('./grezzi/fiumi/' + f, import.meta.url), 'utf8')).features;
