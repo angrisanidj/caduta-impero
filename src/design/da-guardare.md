@@ -1159,6 +1159,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: la cisterna, nella stessa voce della porticus, dal 600 prende la tinta più scura dello stato «spogliato» (riserva 890); il tratto della porticus fuori dalle mura ha ancora le cime dritte (punto 8 b); dentro Santa Croce senza tetto il pavimento sta sotto il suolo e si vede l'erba, gli archi chiusi da porte da dentro sono muro pieno, e sul catino visto da dentro la luce fa bande (riserva 892); murature e rappezzi in tufo dell'aula absidata si leggono poco da lontano (riserva 891); nel 750 le ultime falde della porticus spariscono di colpo (riserva 889).
 - Non provato: iPhone vero; banco dei tempi; il clic dalla pagina pubblicata.
 
+## 132. Castrense, cisterna e porticus fuori dalle mura negli anni tardi, dal 600 all'852 (10 dicembre)
+
+- **Che cosa è cambiato**: dal 600 la metà nord dell'anfiteatro Castrense, quella dentro la città, è spogliata e più bassa: il primo ordine intero, del secondo restano i piloni e alcuni archi, rotti a quote diverse; l'attico non c'è più; le file alte della cavea se ne sono andate con l'anello, al loro posto una scarpata di terra. La metà sud, nelle mura, resta com'era, con gli archi murati. Dal 600 la cisterna delle terme di Elena è crollata in gran parte: la copertura non c'è più, le camere sono scoperte, la fila di nord-ovest è rasa; la facciata ovest resta in piedi con quattro nicchie, alta come oggi. Dal 750 anche il tratto della porticus fuori dalle mura è senza tetto, coi muri in piedi e la cima rotta. Anni e forme sono scelte nostre, dette nelle schede.
+- Dove: 550 e 600, poi 800, vista del Sessorio: dall'alto sul Castrense da nord-ovest (la metà nord davanti); da terra in città, davanti alla metà nord dell'anello; da terra dentro l'arena; da terra davanti alla facciata ovest della cisterna e dall'alto su di essa; da sud, fuori dalle mura, lungo il circo Variano nell'800. Fino al 599 nulla cambia.
+- Non a posto: la scarpata di terra al posto delle file alte della cavea è un piano liscio (S, riserva 894); nel 599-600 e nel 749-750 il cambio è di colpo; la cisterna prende la tinta «abbandonato» nel 550 col palazzo e non nel 537 (riserva 895); sulle cime nuove non nasce verde nuovo (riserva 896); il parco non diventa campi né pascolo dopo il 590 come dice il fascicolo, perché il progetto non ha un modo di disegnarli (riserva 672); in una camera della cisterna nell'852 spunta un albero del parco (prima bucava la copertura).
+- Non provato: iPhone vero; banco dei tempi a coppie alternate; il clic dalla pagina pubblicata.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

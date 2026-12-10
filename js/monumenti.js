@@ -385,23 +385,47 @@ function teatroVero(B,o){
    va a 13 gradi dal nord (CAS.ry: la x locale guarda a nord-nord-est), l'arena è di circa 51 x 45 m. Dopo il 271 l'anello resta intero (decisione 2 della sessione principale):
    la metà sud, sull'arco delle mura, fa da bastione con le arcate tamponate; la metà nord, dentro le mura, resta con le arcate aperte */
 var CAS={x:247.15, z:52.90, ry:1.344};      // centro e rotazione (90 - 13 gradi): con questi i vertici 86-90 delle mura del modello stanno sull'anello entro 1,5 m (prima 4,7-11,3 m dentro)
+/* CAS_ROTTA (10 dicembre 2026, Sessorio, punto 8 b; fascicolo src/testi/dossier/sessorio.md, tabella unica, «Anfiteatro Castrense», e decisione 2): vero solo mentre si costruisce
+   la geometria degli anni tardi (dal 600, in fondo al file, «Il Castrense dal 600»). La metà nord, dentro le mura, spogliata e più bassa: il primo ordine intero, del secondo
+   restano i piloni e una parte degli archi, rotti a quote diverse (da 10,8 a 14,4 m: forma e quote S; più alti accanto alla metà sud), l'attico non c'è più; con la cima
+   dell'anello se ne vanno le file alte della cavea, che ci stavano sopra (al loro posto una scarpata di terra: S); le file basse restano (nessuna fonte letta dice la cavea
+   spogliata). La metà sud, nelle mura, resta com'è. CAS_HB: la cima di ogni campata negli anni tardi (2,05 dove l'anello è intero), per il verde (VERDE_VIA) */
+var CAS_ROTTA=false, CAS_HB=null, CAS_DY=0;
+function casCalo(k,d){ return .06+.36*Math.min(1,d/3)*semePal(k*1.7+.3,4.1); }      // quanto scende la cima della campata k, a d campate dalla metà sud: da 0,6 a 4,2 m
 function castrense(B,murato){
-  var n=40, MT=P.mattone, TAMP=RM.col(0x9c7f66), k, f, cR=Math.cos(CAS.ry), sR=Math.sin(CAS.ry);
+  var n=40, MT=P.mattone, TAMP=RM.col(0x9c7f66), k, f, j, cR=Math.cos(CAS.ry), sR=Math.sin(CAS.ry);
   function anello(rx,rz){ return RM.ellisse(rx,rz,n,PI/n,PI/n+2*PI); }                                                                 // n+1 punti, chiuso; un'arcata a cavallo dell'asse lungo a +x: la porta nord («ingresso nord sull'asse maggiore», FOLD&R 125)
   function ell(s){ return anello(2.55+(4.43-2.55)*s,2.25+(3.9-2.25)*s); }
   function bastione(p,q){ var mx=(p[0]+q[0])/2, mz=(p[1]+q[1])/2, b=(Math.atan2(mx*cR+mz*sR,mx*sR-mz*cR)*180/PI+360)%360; return b>110&&b<248; }      // l'arcata sta sull'arco delle mura (rilevamento dal centro, in gradi dal nord)
   var e=anello(4.43,3.9), w=anello(3.9,3.37), PIA=[[0,.8,.6],[.8,1.5,.5]];
-  for(k=0;k<n;k++) PIA.forEach(function(q,l){ campata(B,e[k],e[k+1],q[0],q[1],.3,q[2],.2,MT);
+  var rot=murato&&CAS_ROTTA, NB=[], HB=[];      // NB: la campata della metà nord rotta (solo negli anni tardi); HB: la sua cima
+  for(k=0;k<n;k++) NB.push(rot&&!bastione(e[k],e[k+1]));
+  for(k=0;k<n;k++){ if(!NB[k]){ HB.push(2.05); continue; } var d=99; for(j=0;j<n;j++) if(!NB[j]) d=Math.min(d,Math.abs(j-k),n-Math.abs(j-k)); HB.push(1.5-casCalo(k,d)); }
+  if(rot) CAS_HB=HB;
+  function cap(p0,p1,p2,p3,col){ var ux=p1[0]-p0[0], uy=p1[1]-p0[1], uz=p1[2]-p0[2], vx=p2[0]-p0[0], vy=p2[1]-p0[1], vz=p2[2]-p0[2]; if(uz*vx-ux*vz>=0) B.quad(p0,p1,p2,p3,col); else B.quad(p3,p2,p1,p0,col); }      // un piano in cima, con la faccia verso l'alto
+  function secondoRotto(k){ var a=e[k], b=e[k+1], hb=HB[k], dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, mx=(a[0]+b[0])/2, mz=(a[1]+b[1])/2, m=Math.hypot(mx,mz), nx=mx/m, nz=mz/m, sl=L/2-.15;
+    function pt(q,y,dd){ return [a[0]+ux*q-nx*dd,y,a[1]+uz*q-nz*dd]; }
+    if(hb>=1.34){ campata(B,a,b,.8,hb,.3,.5,.2,MT); cap(pt(0,hb,0),pt(L,hb,0),pt(L,hb-.12,.2),pt(0,hb-.12,.2),MT); return; }      // l'arco in piedi, la cima rotta sopra (inclinata di 31 gradi: sotto i 26 lo shader del tetto lasciato toglie i piani in cima ai muri)
+    [[0,sl],[L-sl,L]].forEach(function(r){ B.quad(pt(r[0],.8,0),pt(r[1],.8,0),pt(r[1],hb,0),pt(r[0],hb,0),MT); cap(pt(r[0],hb,0),pt(r[1],hb,0),pt(r[1],hb-.12,.2),pt(r[0],hb-.12,.2),MT); });      // l'arco caduto: restano i due piloni
+    B.quad(pt(sl,.8,0),pt(sl,.8,.2),pt(sl,hb,.2),pt(sl,hb,0),MT).quad(pt(L-sl,.8,.2),pt(L-sl,.8,0),pt(L-sl,hb,0),pt(L-sl,hb,.2),MT); }      // i fianchi dei piloni
+  for(k=0;k<n;k++) PIA.forEach(function(q,l){ if(l===1&&NB[k]) secondoRotto(k); else campata(B,e[k],e[k+1],q[0],q[1],.3,q[2],.2,MT);
     var a=[e[k][0]*.985,e[k][1]*.985], b=[e[k+1][0]*.985,e[k+1][1]*.985];
     if(murato&&bastione(e[k],e[k+1])) B.quad([a[0],q[0],a[1]],[b[0],q[0],b[1]],[b[0],q[1]-.02,b[1]],[a[0],q[1]-.02,a[1]],TAMP);           // gli archi tamponati della metà sud
     else if(l===1) B.quad([a[0],q[0],a[1]],[b[0],q[0],b[1]],[b[0],q[0]+.12,b[1]],[a[0],q[0]+.12,a[1]],MT); });                            // i parapetti del secondo piano
-  [.8,1.5,2.05].forEach(function(y){ var c=anello(4.48,3.95); B.striscia(c,y-.05,c,y,MT,false).striscia(e,y-.05,c,y-.05,MT,false); });      // le cornici
-  B.striscia(e,1.5,e,2.05,MT,false).fornici(e,1.62,.22,.3,2,false).striscia(e,2.05,w,2.05,MT,false);                                      // l'attico con le finestre
-  e.slice(0,n).forEach(function(p){ var ang=Math.atan2(p[0],p[1]);                                                                         // semicolonne e lesene, di mattoni
-    PIA.forEach(function(q){ var hh=q[1]-q[0]-.06; B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.04,.045,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),MT); }); });
-    B.scatola(.07,.5,.04,p[0]*1.006,1.52,p[1]*1.006,MT,ang); });
-  B.striscia(w,0,w,2.05,MT,false); [.8,1.5].forEach(function(y){ B.striscia(e,y,w,y,MT,false); });                                         // l'ambulacro
-  for(f=0;f<7;f++){ var s0=.74-f*.105, s1=s0-.105; B.striscia(ell(s0),1.9-f*.23,ell(s0),1.67-f*.23,P.tufo,false).striscia(ell(s0),1.67-f*.23,ell(s1),1.67-f*.23,P.tufo,false); }      // la cavea
+  function tratto(P0,y0,P1,y1,col,salta){ for(var i=0;i<n;i++) if(!salta||!NB[i]) B.striscia([P0[i],P0[i+1]],y0,[P1[i],P1[i+1]],y1,col,false); }      // come B.striscia sull'anello, campata per campata (stesse facce, stesso ordine), senza quelle rotte se salta
+  [.8,1.5,2.05].forEach(function(y){ var c=anello(4.48,3.95); tratto(c,y-.05,c,y,MT,y>1); tratto(e,y-.05,c,y-.05,MT,y>1); });      // le cornici
+  tratto(e,1.5,e,2.05,MT,true); for(j=0;j<n;j+=2) if(!NB[j]) B.fornici([e[j],e[j+1]],1.62,.22,.3,1,false); tratto(e,2.05,w,2.05,MT,true);      // l'attico con le finestre
+  e.slice(0,n).forEach(function(p,i){ var ang=Math.atan2(p[0],p[1]), hp=Math.min(HB[i],HB[(i+n-1)%n]);                                     // semicolonne e lesene, di mattoni; hp: la cima delle campate accanto
+    PIA.forEach(function(q,l){ var hh=(l&&hp<2?hp:q[1])-q[0]-.06; B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.04,.045,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),MT); }); });
+    if(hp>2) B.scatola(.07,.5,.04,p[0]*1.006,1.52,p[1]*1.006,MT,ang); });
+  for(j=0;j<n;j++) B.striscia([w[j],w[j+1]],0,[w[j],w[j+1]],NB[j]?HB[j]-.04:2.05,MT,false); tratto(e,.8,w,.8,MT,false); tratto(e,1.5,w,1.5,MT,true);      // l'ambulacro
+  var wi=w.map(function(p){ return [p[0]*.975,p[1]*.975]; });
+  for(j=0;j<n;j++) if(NB[j]) cap([w[j][0],HB[j]-.04,w[j][1]],[w[j+1][0],HB[j]-.04,w[j+1][1]],[wi[j+1][0],HB[j]-.12,wi[j+1][1]],[wi[j][0],HB[j]-.12,wi[j][1]],MT);      // la cima rotta del muro dell'ambulacro
+  for(f=0;f<7;f++){ var s0=.74-f*.105, s1=s0-.105, E0=ell(s0), E1=ell(s1), yA=1.9-f*.23, yB=1.67-f*.23;      // la cavea (negli anni tardi, dalla parte nord, solo le file sotto la cima rotta)
+    for(j=0;j<n;j++) if(!NB[j]||yA<=HB[j]-.06) B.striscia([E0[j],E0[j+1]],yA,[E0[j],E0[j+1]],yB,P.tufo,false);
+    for(j=0;j<n;j++) if(!NB[j]||yA<=HB[j]-.06) B.striscia([E0[j],E0[j+1]],yB,[E1[j],E1[j+1]],yB,P.tufo,false); }
+  for(j=0;j<n;j++) if(NB[j]){ var fk=0; while(1.9-fk*.23>HB[j]-.06) fk++; var Ek=ell(.74-fk*.105), yk=1.9-fk*.23;      // dove le file alte sono cadute, una scarpata di terra dalla cima del muro alla prima fila rimasta
+    cap([wi[j][0],HB[j]-.12,wi[j][1]],[wi[j+1][0],HB[j]-.12,wi[j+1][1]],[Ek[j+1][0],yk,Ek[j+1][1]],[Ek[j][0],yk,Ek[j][1]],P.terra); }
   var ar=anello(2.55,2.25); B.striscia(ar,0,ar,.3,MT,false);                                                                               // il muro dell'arena: circa 51 x 45 m (Colini 1955, tabella unica)
   if(!murato) B.striscia(ar,.19,ar.map(function(){ return [0,0]; }),.19,P.arena,false);      // 9 dicembre 2026 (Sessorio, punto 1): da .165 a .19: con l'arena più grande e girata il suolo usciva fino a 16 cm nel quarto nord-est      // 5 dicembre 2026 (giro B): la sabbia della pista (P.arena, come nel Circo e nel Ludus Magnus: con P.sabbia lo shader la disegnava a lastre), 45 cm più alta: nella metà est il suolo usciva fino a 3 cm sopra (un piano fermo lì sospendeva il bastione murato dopo il 271)
 }
@@ -570,8 +594,9 @@ function porticusSess(B,X,Z,GY,parte){
       muro(POR.vS0,POR.vS1,cS[0],cS[1],FS,parte!=='tutta',true);
       pavimento(parte==='tutta'?aMura(POR.vA):bMura(POR.vA),POR.uE);
       var A=parte==='tutta'?[aMura(POR.vN0-.03),aMura(POR.vA),aMura(POR.vS1+.03)]:[bMura(POR.vN0-.03),bMura(POR.vA),bMura(POR.vS1+.03)];
-      tetto(A,[POR.uE,POR.uE,POR.uE],parte!=='tutta',true);
-      B.quad([POR.uE,g(POR.uE,POR.vN1)-.03,POR.vN1],[POR.uE,g(POR.uE,POR.vS0)-.03,POR.vS0],[POR.uE,cima(POR.uE),POR.vS0],[POR.uE,cima(POR.uE),POR.vN1],MT);      // il muro di testa a est (S: la fine non è trovata)
+      if(!POR_ROTTA) tetto(A,[POR.uE,POR.uE,POR.uE],parte!=='tutta',true);      // 10 dicembre 2026 (punto 8 b, riserva 889): dal 750 anche fuori dalle mura niente tetto né timpani
+      var rE=POR_ROTTA?.06:0, tN=cima(POR.uE)-(POR_ROTTA?porCalo(POR.uE,POR.vN0):0)-rE, tS=cima(POR.uE)-(POR_ROTTA?porCalo(POR.uE,POR.vS0):0)-rE;      // la testa rotta come le cime dei due muri che chiude
+      B.quad([POR.uE,g(POR.uE,POR.vN1)-.03,POR.vN1],[POR.uE,g(POR.uE,POR.vS0)-.03,POR.vS0],[POR.uE,tS,POR.vS0],[POR.uE,tN,POR.vN1],MT);      // il muro di testa a est (S: la fine non è trovata)
     } });
 }
 /* Il Ludus Magnus (5 dicembre 2026, giro B; fonti in coda a src/testi/vita-roma-fonti.md, «Il Ludus Magnus e l'allenamento dei gladiatori»). Platner e Ashby, «Ludi»: sulla pianta
@@ -4999,8 +5024,10 @@ var M=[
     var cx=241.31, cz=23.527, ca=-.8499, ux=Math.cos(ca), uz=-Math.sin(ca), vx=-uz, vz=ux, gW=-1e9, gB=1e9, q, t;
     for(q=-1;q<=1;q+=.25){ gW=Math.max(gW,hS(cx+ux*q*1.36+vx*.86,cz+uz*q*1.36+vz*.86)); for(t=-1;t<=1;t+=.5) gB=Math.min(gB,hS(cx+ux*q*1.36+vx*t*.86,cz+uz*q*1.36+vz*t*.86)); }      // gW: il suolo più alto lungo la facciata ovest; gB: il più basso sotto la cisterna
     var yT=gW+.69-Y0, yB=gB-.04-Y0, yN=gW-Y0, CATINO=RM.col(0x6a453b);      // CATINO: la fonte dice solo «intonacato di rosso»; la tinta, un rosso spento, è nostra
+    if(CIS_ROTTA) CIS_Q={yN:yN, yT:yT};
     B.dentro(cx-X,0,cz-Z,ca,function(B){
       var hM=yT-yB, hI=yT-.12-yB;      // muri di fuori fino alla cresta; muri di dentro sotto la copertura piana (le volte riempite fino alla cresta, fig. 16)
+      if(CIS_ROTTA){ cisternaRotta(B,yB,yN,yT,MT,CATINO); return; }      // dal 600 la rovina (cisternaRotta, dopo l'elenco M)
       B.scatola(2.72,hM,.115,0,yB,-.8025,MT).scatola(2.72,hM,.275,0,yB,.7225,MT).scatola(.12,hM,1.33,-1.3,yB,-.08,MT).scatola(.12,hM,1.33,1.3,yB,-.08,MT);      // i muri di fuori: nord-est 1,15 m, sud-ovest 2,75 m (le nicchie profonde 1,1), testate 1,2 m (misure prese sulle camere di OpenStreetMap)
       B.scatola(2.48,hI,.15,0,yB,-.08,MT);      // il muro lungo fra le due file
       [-.78,-.26,.26,.78].forEach(function(x){ B.scatola(.12,hI,.59,x,yB,-.45,MT).scatola(.12,hI,.59,x,yB,.29,MT); });      // i muri fra le cinque file, ai due lati del muro lungo (non lo attraversano): camere di 5,9 x 4,0 m
@@ -5209,6 +5236,30 @@ function aulaSess(B,chiesa){
   B.scatola(.05,.04,W+.03,L/2,1.075,0,MT);      // la cornice sulla facciata
   [1,-1].forEach(function(s){ var xw=s*(L/2+.008);      // i lati corti: in alto cinque finestre larghe 2,65 m, in basso cinque aperture strette (finestre); dal 330 a est l'abside copre le tre di mezzo
     for(k=0;k<5;k++){ var zf=(k-2)*.41; if(chiesa&&s<0&&Math.abs(zf)<.75) continue; B.vano(xw,1.155,zf,0,s,.265,.51,true); if(!(chiesa&&s>0&&k===2)) B.vano(xw,.2,zf,0,s,.2,.33,true); } });
+}
+/* La cisterna delle terme Eleniane dal 600 (10 dicembre 2026, Sessorio, punto 8 b; fascicolo src/testi/dossier/sessorio.md, tabella unica, «cisterna, anni», e FOLD&R 124,
+   pp. 12-17, figg. 16-17, come il fascicolo le riporta): fuori uso dal 537 (acquedotti tagliati), poi «crollo di gran parte dell'alzato», anno non letto: qui il 600 (S), con lo
+   spoglio dell'area («edifici abbandonati e spogliati» dalla fine del VI secolo, FOLD&R 125). Oggi restano otto camere, coperte solo la 1 e la 2, con volte non antiche; le creste
+   stanno a 46,50-47,15 m e le volte a 47,00-47,15: i muri sono in piedi quasi fino alla cima, le volte sono cadute. La facciata ovest resta per 21,8 m con quattro nicchie, il
+   capo nord rasato. Nel modello: niente copertura, le camere scoperte; le creste più basse di 0-65 cm a tratti (S, dentro le quote della fig. 16); la fila di nord-ovest rasa
+   a 1,5 m sopra il suolo a ovest (S: la fonte dice solo «rasata»), senza la sua nicchia; le altre quattro nicchie intere, coi catini rossi. Le due volte di oggi non sono
+   antiche: nel modello anche quelle camere sono scoperte (S). CIS_Q: le quote della facciata e della cresta, per il verde (VERDE_VIA) */
+var CIS_ROTTA=false, CIS_Q=null;
+function cisternaRotta(B,yB,yN,yT,MT,CATINO){
+  var hR=yN+.15, f, r, k;
+  function calo(i,s,m){ return m*semePal(i*2.3+s,s*1.7+.4); }      // quanto è più bassa la cresta di un tratto
+  function muro(xs,zc,th,tops){ var zf=zc+th/2, zb=zc-th/2, n=tops.length, i;      // un muro dritto lungo x, a tratti con la cresta a quote diverse: facce, cresta, gradini fra un tratto e l'altro, teste
+    for(i=0;i<n;i++){ var a=xs[i], b=xs[i+1], t=tops[i];
+      B.quad([a,yB,zf],[b,yB,zf],[b,t,zf],[a,t,zf],MT).quad([b,yB,zb],[a,yB,zb],[a,t,zb],[b,t,zb],MT).quad([a,t,zf],[b,t,zf],[b,t,zb],[a,t,zb],MT);
+      if(i<n-1){ var u=tops[i+1], lo=Math.min(t,u), hi=Math.max(t,u); if(hi-lo>.002){ if(t>u) B.quad([b,lo,zf],[b,lo,zb],[b,hi,zb],[b,hi,zf],MT); else B.quad([b,lo,zb],[b,lo,zf],[b,hi,zf],[b,hi,zb],MT); } } }
+    B.quad([xs[0],yB,zb],[xs[0],yB,zf],[xs[0],tops[0],zf],[xs[0],tops[0],zb],MT).quad([xs[n],yB,zf],[xs[n],yB,zb],[xs[n],tops[n-1],zb],[xs[n],tops[n-1],zf],MT); }
+  var X5=[-1.36,-.78,-.26,.26,.78,1.36], XI=[-1.24,-.78,-.26,.26,.78,1.24], tNE=[hR], tSW=[hR], tM=[hR];
+  for(f=1;f<5;f++){ tNE.push(yT-calo(f,1,.065)); tSW.push(yT-calo(f,2,.05)); tM.push(yT-.12-calo(f,3,.06)); }      // la facciata ovest scende al più 50 cm: resta sopra la chiave delle nicchie (6,0 m)
+  muro(X5,-.8025,.115,tNE); muro(X5,.7225,.275,tSW); muro(XI,-.08,.15,tM);      // i muri lunghi: nord-est, sud-ovest (la facciata), quello fra le due file
+  B.scatola(.12,hR-yB,1.33,-1.3,yB,-.08,MT).scatola(.12,yT-calo(9,4,.06)-yB,1.33,1.3,yB,-.08,MT);      // le testate: quella di nord-ovest rasa
+  [-.78,-.26,.26,.78].forEach(function(x,i){ B.scatola(.12,yT-.12-calo(i,5,.06)-yB,.59,x,yB,-.45,MT).scatola(.12,yT-.12-calo(i,6,.06)-yB,.59,x,yB,.29,MT); });      // i muri fra le file
+  for(r=-1;r<=2;r++){ B.vano(r*.52,yN,.866,1,0,.3,.61);      // le quattro nicchie rimaste della facciata ovest, coi catini rossi
+    for(k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.868],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.868],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.868],CATINO); } }
 }
 /* Santa Croce senza tetto (10 dicembre 2026, Sessorio, punto 8 a; fascicolo src/testi/dossier/sessorio.md, tabella unica, «anni della chiesa», e decisione 10). Liber
    Pontificalis, vita di Gregorio II (715-731): la basilica era rimasta «multo … distecta tempore», a lungo senza tetto, e il papa la ricopre. Nel modello dal 650 al 725 (l'inizio
@@ -5969,9 +6020,10 @@ M.forEach(function(o){
    né cono, coi muri e l'anello del capo in piedi per intero e la cima rotta (POR_ROTTA, più sopra). Stessa maglia: la cisterna, nella stessa voce, non cambia */
 (function(){ var o=perId.sessoriopalazzo; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0);
-  POR_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); POR_ROTTA=false; var g=B.geometria();
-  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
-  RM.moduli.push(function(anno){ var q=anno>=750?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();      // il verde dei ruderi resta quello di prima (sulla geometria in uso): sulle cime alte lo toglie già la regola dei tetti (senzaTetto, più sotto), e la cisterna lo tiene uguale
+  function fa(por){ POR_ROTTA=por; CIS_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); POR_ROTTA=false; CIS_ROTTA=false; var g=B.geometria();      // 10 dicembre 2026 (punto 8 b): in tutte e due la cisterna rotta (cisternaRotta, dal 600)
+    g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
+  var gC=fa(false), g=fa(true);      // gC: dal 600 la cisterna rotta, la porticus ancora col tetto; g: dal 750 anche la porticus senza tetto
+  RM.moduli.push(function(anno){ var q=anno>=750?g:anno>=600?gC:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();      // il verde dei ruderi resta quello di prima (sulla geometria in uso): sulle cime alte lo toglie già la regola dei tetti (senzaTetto, più sotto); sulla cisterna, dal 600, VERDE_VIA
 /* L'aula absidata senza il tetto della navata dal 700 (aulaAbsidataAperta, più sopra; riserva 870): stessa maglia, la geometria cambia con l'anno. TETTO resta k 0 (il catino è
    muratura): il tetto di legno lo toglie la geometria. Il verde dei ruderi cresce su questa (sulla geometria in uso stava sul tetto piano dell'aula piena, e senza tetto resterebbe sospeso) */
 (function(){ var o=perId.sessorioaula2; if(!o||!o.g) return;
@@ -5980,6 +6032,22 @@ M.forEach(function(o){
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=700?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Il Castrense dal 600 (10 dicembre 2026, Sessorio, punto 8 b; CAS_ROTTA, più sopra): la metà nord spogliata e più bassa. Anno scelto, come il palazzo «spogliato» (decisione 2:
+   «dal 600, S»). Lo stato resta «chiuso»: «spogliato» scurirebbe e farebbe crollare con lo shader anche la metà sud, che sta nelle mura. Stessa maglia, la geometria cambia con
+   l'anno; il verde resta quello di prima, tolto dove la cima è caduta (VERDE_VIA) */
+(function(){ var o=perId.castrensemura; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  CAS_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); CAS_ROTTA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  CAS_DY=piede(CAS.x,CAS.z,3)-quota(CAS.x,CAS.z)-.05;      // lo spostamento in quota di luogo(): la cima della campata nel riferimento della voce è CAS_HB + CAS_DY
+  RM.moduli.push(function(anno){ var q=anno>=600?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* La porticus fuori dalle mura senza tetto dal 750 (10 dicembre 2026, Sessorio, punto 8 b; riserva 889): come il tratto dentro (POR_ROTTA), coi muri in piedi e la cima rotta,
+   senza falde né timpani; circo, spina, palco e obelisco non cambiano (stessa voce, stessa geometria del circo). Il verde resta quello di prima */
+(function(){ var o=perId.varianofuori; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry||0), sr=Math.sin(o.ry||0);
+  POR_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); POR_ROTTA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=750?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Il Settizodio senz'acqua dal 537 e caduto nel mezzo dal 780 (settizodioFacciata, più sopra): stessa maglia, tre geometrie; il verde dei ruderi cresce su quella del 780 */
 (function(){ var o=perId.settizodio; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
@@ -6354,11 +6422,19 @@ function statoUno(o,anno){
   function posa(m,el,anno,alto,fr){
     var g={}, rc={}, j=0; el.forEach(function(e){
       var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
-      var v=Math.max(0,Math.min(1,(g[o.id]-e.soglia)*5)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || (!alto && senzaTetto(o,e,rc[o.id])) || sudCaduto(o,e,anno)) v=0; if(v<=0) return;      // sopra la quota del taglio dello shader la cima è caduta: lì niente verde
+      var v=Math.max(0,Math.min(1,(g[o.id]-e.soglia)*5)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || (!alto && senzaTetto(o,e,rc[o.id])) || sudCaduto(o,e,anno) || (VERDE_VIA[o.id]&&VERDE_VIA[o.id](e,anno))) v=0; if(v<=0) return;      // sopra la quota del taglio dello shader la cima è caduta: lì niente verde
       d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); var sc=(alto?e.h:e.sc)*(.35+.65*v); d.scale.set(sc*(e.fx||1),sc*(e.fy||1),sc); d.updateMatrix(); m.setMatrixAt(j++,d.matrix); });
     m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; }
   /* Giro 4c (7 dicembre 2026): il fronte sud del Colosseo cavato dal VI secolo (uSud, js/costruttore.js) si toglie nello shader; il verde che ci cresceva restava sospeso
      nel vuoto (nell'800, da terra, una nuvola di cespugli accanto al monumento). La stessa prova dello shader, con un poco di margine sul tremolio del taglio. */
+  /* VERDE_VIA (10 dicembre 2026, Sessorio, punto 8 b): il verde si sceglie una volta sulla geometria in uso; dove negli anni tardi una geometria nuova abbassa la cima
+     (la metà nord del Castrense dal 600, la cisterna dal 600) i cespugli e l'edera che stavano più in alto resterebbero sospesi: qui se ne vanno. e.h c'è solo per l'edera */
+  var VERDE_VIA={
+    castrensemura:function(e,anno){ if(anno<600||!CAS_HB) return false; var t=Math.atan2(e.l[1]/3.9,e.l[0]/4.43)-Math.PI/40, k=Math.floor((((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI/40))%40;
+      return CAS_HB[k]<2 && e.y>CAS_HB[k]+CAS_DY+.03; },
+    sessoriopalazzo:function(e,anno){ if(anno<600||!CIS_Q) return false; var x=e.l[0]+253.3-241.31, z=e.l[1]+47.6-23.527, cu=x*.66+z*.7512, cv=-x*.7512+z*.66;      // nel riferimento della cisterna (sessorioIngombro)
+      if(Math.abs(cu)>1.42||Math.abs(cv)>.92) return false; if(cu<-.78) return e.y>CIS_Q.yN+.18; return e.h==null && e.y>CIS_Q.yT-.2; }      // la fila rasa di nord-ovest: via tutto sopra il moncone; altrove via i cespugli sulla copertura caduta, l'edera dei muri resta
+  };
   function senzaTetto(o,e,rv){ var t=rv&&rv.t||0; if(t<.3 || e.y<o.alto*.6) return false;      // giro 4c: dove il tetto lasciato cade lo shader toglie anche il piano in cima ai muri (uTetto); il verde che ci stava sopra resterebbe sospeso: se ne va con la stessa misura
     var h=Math.abs(Math.sin(e.l[0]*12.9898+e.l[1]*78.233)*43758.5453)%1; return h<RM.sfuma(.3,1.5,t); }
   function sudCaduto(o,e,anno,alb){ if(o.id!=='colosseo' || (alb && e.y<.8)) return false; var uS=.2*RM.sfuma(523,800,anno)+.3*RM.sfuma(846.6,847,anno); if(uS<.001) return false;      // un albero a terra (alb) resta anche dove il fronte è caduto: cresce sulle macerie
