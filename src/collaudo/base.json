@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-10T22:11:35.858Z",
- "commit": "8858de5",
- "costruzione_ms": 25493,
+ "quando": "2026-12-10T23:04:45.325Z",
+ "commit": "8d00fca",
+ "costruzione_ms": 25846,
  "anni": {
   "235": {
    "anno": 235,
@@ -3713,6 +3713,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3788,13 +3795,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -3855,6 +3855,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3930,13 +3937,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -7398,7 +7398,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47760
+     "figure": 47736
     },
     "dati.monumenti": {
      "n": 1,
@@ -7417,16 +7417,16 @@
     }
    },
    "tempi": {
-    "prepara": 1916,
-    "strade": 674,
-    "piani": 179,
-    "acquedotti": 15,
-    "appoggio": 112,
-    "scale": 73,
-    "ingressi": 88,
-    "ingombri": 673,
-    "facce": 226,
-    "gente": 215
+    "prepara": 1592,
+    "strade": 621,
+    "piani": 180,
+    "acquedotti": 19,
+    "appoggio": 125,
+    "scale": 60,
+    "ingressi": 52,
+    "ingombri": 505,
+    "facce": 165,
+    "gente": 176
    },
    "dati": {
     "tappe": 59,
@@ -7441,13 +7441,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1878670,
-    "programmi": 68,
+    "triangoli": 1878700,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4880
+   "ms": 3987
   },
   "300": {
    "anno": 300,
@@ -11174,6 +11174,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11249,13 +11256,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -11316,6 +11316,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11391,13 +11398,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -11486,7 +11486,7 @@
      ]
     },
     "gente": {
-     "n": 96,
+     "n": 95,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -14859,7 +14859,7 @@
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42114
+     "figure": 42090
     },
     "dati.monumenti": {
      "n": 1,
@@ -14878,16 +14878,16 @@
     }
    },
    "tempi": {
-    "prepara": 1206,
-    "strade": 798,
-    "piani": 129,
-    "acquedotti": 9,
-    "appoggio": 103,
+    "prepara": 976,
+    "strade": 493,
+    "piani": 160,
+    "acquedotti": 10,
+    "appoggio": 96,
     "scale": 47,
-    "ingressi": 37,
-    "ingombri": 462,
-    "facce": 165,
-    "gente": 147
+    "ingressi": 43,
+    "ingombri": 477,
+    "facce": 153,
+    "gente": 150
    },
    "dati": {
     "tappe": 59,
@@ -14902,13 +14902,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2102477,
-    "programmi": 68,
+    "triangoli": 2102507,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3479
+   "ms": 2961
   },
   "410": {
    "anno": 410,
@@ -18745,6 +18745,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18806,13 +18813,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -18887,6 +18887,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18948,13 +18955,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -19472,15 +19472,15 @@
     }
    },
    "tempi": {
-    "prepara": 1104,
-    "strade": 480,
-    "piani": 158,
-    "acquedotti": 7,
-    "appoggio": 91,
-    "scale": 50,
-    "ingressi": 45,
-    "ingombri": 451,
-    "facce": 165,
+    "prepara": 1504,
+    "strade": 492,
+    "piani": 148,
+    "acquedotti": 8,
+    "appoggio": 95,
+    "scale": 62,
+    "ingressi": 42,
+    "ingombri": 604,
+    "facce": 161,
     "gente": 125
    },
    "dati": {
@@ -19496,13 +19496,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2190763,
+    "triangoli": 2190793,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3156
+   "ms": 3667
   },
   "550": {
    "anno": 550,
@@ -23570,6 +23570,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23631,13 +23638,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -23712,6 +23712,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23773,13 +23780,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -24482,16 +24482,16 @@
     }
    },
    "tempi": {
-    "prepara": 2108,
-    "strade": 507,
-    "piani": 127,
-    "acquedotti": 9,
-    "appoggio": 96,
-    "scale": 54,
-    "ingressi": 46,
-    "ingombri": 456,
-    "facce": 160,
-    "gente": 15
+    "prepara": 1119,
+    "strade": 470,
+    "piani": 149,
+    "acquedotti": 8,
+    "appoggio": 106,
+    "scale": 92,
+    "ingressi": 48,
+    "ingombri": 616,
+    "facce": 235,
+    "gente": 31
    },
    "dati": {
     "tappe": 59,
@@ -24506,13 +24506,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2798395,
+    "triangoli": 2798401,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4007
+   "ms": 3500
   },
   "800": {
    "anno": 800,
@@ -28718,6 +28718,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28779,13 +28786,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -28860,6 +28860,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28921,13 +28928,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -29855,16 +29855,16 @@
     }
    },
    "tempi": {
-    "prepara": 1735,
-    "strade": 547,
-    "piani": 161,
-    "acquedotti": 17,
-    "appoggio": 102,
-    "scale": 77,
-    "ingressi": 62,
-    "ingombri": 500,
-    "facce": 169,
-    "gente": 17
+    "prepara": 1546,
+    "strade": 533,
+    "piani": 151,
+    "acquedotti": 13,
+    "appoggio": 108,
+    "scale": 65,
+    "ingressi": 56,
+    "ingombri": 468,
+    "facce": 183,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -29879,13 +29879,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 3060477,
+    "triangoli": 3060495,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4118
+   "ms": 3917
   },
   "852": {
    "anno": 852,
@@ -34182,6 +34182,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34250,13 +34257,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -34324,6 +34324,13 @@
        "dove": "Terme di Diocleziano"
       },
       {
+       "x": 705.6,
+       "z": 8.5,
+       "che": "Terme di Traiano (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Tito (60 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34392,13 +34399,6 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 848.5,
-       "z": -141.5,
-       "che": "Terme di Traiano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Traiano (50 m)"
       },
       {
        "x": -1540.6,
@@ -35758,16 +35758,16 @@
     }
    },
    "tempi": {
-    "prepara": 1155,
-    "strade": 428,
-    "piani": 133,
-    "acquedotti": 9,
+    "prepara": 1046,
+    "strade": 439,
+    "piani": 136,
+    "acquedotti": 8,
     "appoggio": 98,
-    "scale": 46,
-    "ingressi": 53,
-    "ingombri": 470,
-    "facce": 170,
-    "gente": 15
+    "scale": 52,
+    "ingressi": 56,
+    "ingombri": 471,
+    "facce": 171,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -35782,18 +35782,18 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 3080137,
+    "triangoli": 3080167,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3502
+   "ms": 3355
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18564,
+  "ms": 16327,
   "errori": 0,
   "testi": []
  },

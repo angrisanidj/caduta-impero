@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 10/12/26, 23:11 (commit 8858de5). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 00:04 (commit 8d00fca). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -310,19 +310,19 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 27, 852 28
 2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
 3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
 4. Domus Tiberiana (dentro di sé): 5 punti — quanto 5 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 235, 300, 410, 550
-5. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — tutti gli anni
-6. Terme di Caracalla (dentro di sé): 9 punti — quanto 9 — x 358.2, z 1497.7 — Terme di Caracalla (130 m) — tutti gli anni
-7. Domus Tiberiana (dentro di sé): 4 punti — quanto 4 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 800, 852
-8. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
-9. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
-10. Terme di Tito (dentro di sé): 5 punti — quanto 5 — x 629.3, z 56.1 — Terme di Tito (35 m) — tutti gli anni
-11. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
-12. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
-13. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-14. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
-15. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-16. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
-17. Terme di Traiano (dentro di sé): 2 punti — quanto 2 — x 848.5, z -141.5 — Terme di Traiano (50 m) — tutti gli anni
+5. Terme di Traiano (dentro di sé): 7 punti — quanto 7 — x 705.6, z 8.5 — Terme di Tito (60 m) — tutti gli anni
+6. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — tutti gli anni
+7. Terme di Caracalla (dentro di sé): 9 punti — quanto 9 — x 358.2, z 1497.7 — Terme di Caracalla (130 m) — tutti gli anni
+8. Domus Tiberiana (dentro di sé): 4 punti — quanto 4 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 800, 852
+9. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
+10. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
+11. Terme di Tito (dentro di sé): 5 punti — quanto 5 — x 629.3, z 56.1 — Terme di Tito (35 m) — tutti gli anni
+12. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
+13. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
+14. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+15. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
+16. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+17. Terme di Caracalla / suolo: 3 punti — quanto 3 — x 588.2, z 1477.7 — Terme di Caracalla — tutti gli anni
 18. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
 19. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
 20. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
@@ -348,7 +348,7 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 27, 852 28
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 93, 300 96, 410 67, 550 149, 800 413, 852 254
+Casi per anno: 235 93, 300 95, 410 67, 550 149, 800 413, 852 254
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.7, z -1.3 — Fori — 235, 300

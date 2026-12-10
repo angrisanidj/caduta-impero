@@ -1194,6 +1194,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: nell'800 il colle nuovo è una chiazza chiara senza verde in mezzo al verde (riserva 924); fra Tito e il teatro di Traiano, a est, resta una fossa e il muro est di Tito si vede alto fino a 23 metri verso sud (923); il muro ovest di Traiano più a nord resta alto 16-23 metri (925); il pendio è liscio, senza muri né terrazze.
 - Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una.
 
+## 137. Il teatro delle terme di Traiano al suo posto (11 dicembre)
+
+- **Che cosa è cambiato**: la grande esedra a teatro sul lato sud delle terme di Traiano è ora un semicerchio di 63 metri di raggio col centro nel mezzo del lato sud, come dicono Platner e Ashby. Il raggio è scelto perché l'arco passi su un pezzo di muro curvo che resta sopra la Domus Aurea: il punto più a sud cade 5-8 metri dal fondo segnato da Lanciani e da Cozza (prima 40 metri). Dentro le gradinate c'è un prato; il muro che regge il teatro sopra la valle poggia sul terreno. Il cono di terra che stava davanti al teatro vecchio non c'è più. Fra le terme di Tito e il teatro il terreno scende meno di colpo: il muro est di Tito si vede per 6 metri invece di 10 a metà, per 15 invece di 22 più a sud.
+- Dove: 330 e 800, dall'alto sopra il teatro; da sud, dalla piazza del Colosseo; da sud-est, dalla via Labicana; dalla Velia; a piedi fra Tito e il teatro; dalla cima delle gradinate.
+- Non a posto: il pezzo di muro che resta guarda a sud, le terme sono girate di 30 gradi: il punto del teatro sull'asse delle terme sta 35-38 metri dal fondo letto (riserva 927); il muro sotto il teatro è un tamburo di mattoni liscio alto fino a 36 metri, con sopra 25 metri di arcate: da sud sembra una torre rotonda (928); fra Tito e il teatro resta una gola profonda verso sud (929); il teatro passa 3 metri sopra la linea di una via disegnata da Cozza, che il modello non ha (930: da decidere).
+- Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una; l'interno del teatro negli anni della rovina.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
