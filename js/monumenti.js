@@ -5403,9 +5403,14 @@ RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
 /* 9 dicembre 2026 (riserva 863): il terreno sotto l'anfiteatro Castrense. Il terreno grezzo sotto l'anello sale di 3,3 m da sud-sud-ovest a nord-nord-est e la maglia del suolo lì ha
    un vertice ogni 52 x 45 m: il piede era sepolto fino a 2,4 m a nord e sospeso fino a 0,9 m a sud-ovest. Una zona non basta (cambia la quota dell'obelisco di Antinoo e la terrazza
    dell'aula vi pesa quanto lei: prove A e B in src/design/riserve.md, 863). Qui un pezzo fine del suolo disegnato (ripianiVie in js/base.js): piano 20 cm sopra il piede dell'anello
-   fin 6 m oltre l'orlo, poi in 6 m torna al terreno (12 m in tutto: l'angolo più vicino dell'aula e di Santa Croce sta a 17,7 m dall'orlo, e con 16,5 m il fondo di un muro dell'aula scendeva di 5-13 mm, perché la maglia fine ha un punto ogni 5-7 m). RM.h non cambia: case, obelisco, aula e Santa Croce restano dove erano; ciò che poggia su RM.hSuolo segue il piano */
+   fin 6 m oltre l'orlo, poi in 6 m torna al terreno (12 m in tutto: l'angolo più vicino dell'aula e di Santa Croce sta a 17,7 m dall'orlo, e con 16,5 m il fondo di un muro dell'aula scendeva di 5-13 mm, perché la maglia fine ha un punto ogni 5-7 m). RM.h non cambia: case, obelisco, aula e Santa Croce restano dove erano; ciò che poggia su RM.hSuolo segue il piano.
+   10 dicembre 2026 (riserva 864): la riva di 6 m faceva pieghe fino a 22° fra i triangoli fini, che la passata dei contorni disegnava come righe scure. Ora piano fino a 5 m, poi un
+   raccordo largo fino a 16 m dove c'è posto, chiuso una cella fine (5,5 m) prima dell'aula e di Santa Croce, degli horti Spei Veteris e delle mura e mai più corto di 7 m; 12 passi per lato */
 RM.ripianiMon=[(function(){ var o=M.filter(function(p){ return p.id==='castrense'; })[0], b=o.quota-.05+piede(CAS.x,CAS.z,3)-quota(CAS.x,CAS.z)-.05;      // b: il piede dell'anello (stesso conto di luogo nella voce castrense)
-  return {ellisse:{x:CAS.x, z:CAS.z, a:4.43, b:3.9, ry:CAS.ry}, quota:b+.02, m:.6, D:.6, passi:10, x0:CAS.x-4.5, x1:CAS.x+4.5, z0:CAS.z-4.5, z1:CAS.z+4.5}; })()];
+  var ca=Math.cos(2.72), sa=Math.sin(2.72), Ho=RM.HORTI[6];      // l'aula e Santa Croce (253,3; 47,6; giro 2,72): il loro ingombro nel loro riferimento, dalle maglie costruite (x da -3,83 a 5,13; z da -1,18 a 2,44)
+  function fuori(x,z){ var dx=x-253.3, dz=z-47.6, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dA=Math.hypot(Math.max(0,-3.83-lx,lx-5.13),Math.max(0,-1.18-lz,lz-2.44));      // 10 dicembre 2026 (riserva 864): quanto il punto sta lontano dall'aula, dal giro degli horti Spei Veteris e dalle mura
+    return Math.min(dA,Math.max(0,Math.hypot(x-Ho[0],z-Ho[1])-Ho[2]),RM.distLinea(x,z,RM.MURA,true)); }
+  return {ellisse:{x:CAS.x, z:CAS.z, a:4.43, b:3.9, ry:CAS.ry}, quota:b+.02, m:.5, D:1.6, Dmin:.7, fuori:fuori, cella:.55, passi:12, x0:CAS.x-4.5, x1:CAS.x+4.5, z0:CAS.z-4.5, z1:CAS.z+4.5}; })()];
 RM.posa();
 var perId={};
 /* Il piano di un complesso (4 dicembre 2026): le facce orizzontali del complesso, in coordinate del mondo e per cella di 1 unità; dice se un punto (X, Z) alla quota y

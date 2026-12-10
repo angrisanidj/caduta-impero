@@ -1056,7 +1056,8 @@ function ripianiVie(LISTA){
         G=[]; for(i3=0;i3<48;i3++){ var th=i3/48*2*Math.PI, la=E.a*Math.cos(th), lb=E.b*Math.sin(th); G.push({x:E.x+la*ce+lb*se, z:E.z-la*se+lb*ce, g:1}); }
         for(i3=-4;i3<=4;i3++) for(j3=-4;j3<=4;j3++){ var la2=i3/4*E.a, lb2=j3/4*E.b; if((i3*i3+j3*j3)<=16) G.push({x:E.x+la2*ce+lb2*se, z:E.z-la2*se+lb2*ce, g:1}); }      // anche punti dentro: un triangolo grande tutto dentro l'ingombro va preso
         peso=function(x,z){ var dx=x-E.x, dz=z-E.z, lx=dx*ce-dz*se, lz=dx*se+dz*ce, rho=Math.hypot(lx/E.a,lz/E.b), dd=rho>1?Math.hypot(dx,dz)*(1-1/rho):0;      // dd: quanto il punto sta fuori dall'orlo, lungo il raggio
-          var w=1-RM.sfuma(mg,mg+Dr,dd); return w>0?[w,R.quota,dd]:[0,0,dd]; };
+          var sr=dd-mg, f=sr/Dr; if(sr>0 && R.fuori){ var ef=R.fuori(x,z)-(R.cella||.55), fm=sr/(R.Dmin||Dr); f=Math.max(f,ef<=0?fm:Math.min(fm,sr/(sr+ef))); }      // 10 dicembre 2026 (riserva 864): R.fuori, la distanza da ciò che non si deve muovere (l'aula, gli horti, le mura): il raccordo, largo fino a R.D, si chiude una cella fine prima, ma non è mai più corto di R.Dmin
+          var w=sr<=0?1:1-RM.sfuma(0,1,f); return w>0?[w,R.quota,dd]:[0,0,dd]; };
         D=mg+Dr; })(); }
     else {
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
