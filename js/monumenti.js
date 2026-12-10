@@ -4887,16 +4887,29 @@ var M=[
  /* Il corridoio e la cisterna del palazzo Sessoriano (giro B bis; Lanciani, Forma Urbis, tav. 32: dall'angolo sud-est dell'aula parte la linea lunga del corridoio verso il circo;
     le sale attorno all'aula: saleSessorio, dopo questo elenco). Il corridoio qui va fino alle mura; oltre è disegnato col circo.
     La cisterna (Lanciani, tav. 32: «PISCINA», dodici camere in due file accanto alla via moderna; Turismo Roma: «rimane attualmente la grande cisterna di Via Eleniana»;
-    en.wikipedia, «Horti Spei Veteris»: «twelve chambers arranged in two parallel rows»): posto dalla tavola, a 15-20 m; misure 41 x 18 m dalla tavola; altezza fuori terra schema.
+    en.wikipedia, «Horti Spei Veteris»: «twelve chambers arranged in two parallel rows»): dal 10 dicembre 2026 posto, misure e dieci camere dal FOLD&R 124 e da OpenStreetMap (sotto).
     Le terme di Elena (en.wikipedia: rase da Domenico Fontana) non hanno un posto sicuro nelle fonti lette: non disegnate, una riga in scheda. In uso fino al 550, poi lasciato (scelta). */
- {id:'sessoriopalazzo', nome:'Corridoio e cisterna del palazzo Sessoriano', etichetta:'Cisterna del Sessorio', ex:241.5, ez:25.8, x:253.3,z:47.6, ry:0, fa:function(B){      // le sale attorno all'aula le disegnano l'aula e Santa Croce (saleSessorio): sono attaccate all'aula, e una voce a sé si compenetrava con lei
+ {id:'sessoriopalazzo', nome:'Corridoio e cisterna del palazzo Sessoriano', etichetta:'Cisterna del Sessorio', ex:241.31, ez:23.53, x:253.3,z:47.6, ry:0, fa:function(B){      // le sale attorno all'aula le disegnano l'aula e Santa Croce (saleSessorio): sono attaccate all'aula, e una voce a sé si compenetrava con lei
     var X=253.3, Z=47.6, Y0=RM.hGrezza(X,Z)-.1, MT=P.mattone;
     corridoioSess(B,X,Z,Y0,.016,COR_MURA-.012);      // il corridoio, dall'angolo sud-est dell'aula (6 m più in là: la voce dell'aula è un'altra) fino alle mura (oltre va col circo)
-    /* la cisterna: dodici camere a volta in due file */
-    var cx=241.5, cz=25.8, ca=Math.atan2(-.81,.59), yc=Math.min(hS(cx,cz),hS(cx+1.2,cz+1.6),hS(cx-1.2,cz-1.6))-Y0;
-    B.dentro(cx-X,yc,cz-Z,ca,function(B){
-      B.scatola(4.1,.53,1.8,0,-.08,0,MT).scatola(4.16,.05,1.86,0,.4,0,P.travertino);
-      for(var r=0;r<2;r++) for(var k=0;k<6;k++) B.dentro((k-2.5)*.68,0,(r-.5)*.9,Math.PI/2,function(B){ B.volta(.84,.3,0,.45,0,MT); });
+    /* la cisterna (10 dicembre 2026, Sessorio punto 2; fascicolo src/testi/dossier/sessorio.md, FOLD&R 124 pp. 12-17 e figg. 16-17): sul resto vero, la relazione 5306590 di
+       OpenStreetMap (sei camere riportate coi nodi: 5,9 x 4,0 m, file a 5,2 m, asse a 139 gradi dal nord). Dieci camere (Sangallo) in cinque file di due: le quattro file di
+       sud-est restano, la quinta, a nord-ovest, è persa; 27,2 x 17,2 m. Sopra è piana: creste e volte stanno alla stessa quota (47,00-47,15 m, fig. 16). La facciata ovest,
+       verso le terme, ha cinque nicchie larghe 3 m, una per fila, alte oltre 6 m, col catino intonacato di rosso (fig. 17: interasse 5,1 m; Sangallo ne disegna sei).
+       Il terreno del modello qui è piano (5,78-5,83) e non ha il salto di circa 4,7 m fra la strada a est e la valle a ovest: la cisterna si posa sul lato ovest (facciata alta
+       6,9 m, cresta 0,8 m sopra la chiave delle nicchie) e a est sta circa 7 m sopra il viale invece di 1,3 (riserva 867). Le nicchie piccole del lato est (2,10 x 0,65 m) e quelle
+       dei lati corti non sono disegnate: posto e altezza non letti */
+    var cx=241.31, cz=23.527, ca=-.8499, ux=Math.cos(ca), uz=-Math.sin(ca), vx=-uz, vz=ux, gW=-1e9, gB=1e9, q, t;
+    for(q=-1;q<=1;q+=.25){ gW=Math.max(gW,hS(cx+ux*q*1.36+vx*.86,cz+uz*q*1.36+vz*.86)); for(t=-1;t<=1;t+=.5) gB=Math.min(gB,hS(cx+ux*q*1.36+vx*t*.86,cz+uz*q*1.36+vz*t*.86)); }      // gW: il suolo più alto lungo la facciata ovest; gB: il più basso sotto la cisterna
+    var yT=gW+.69-Y0, yB=gB-.04-Y0, yN=gW-Y0, CATINO=RM.col(0x6a453b);      // CATINO: la fonte dice solo «intonacato di rosso»; la tinta, un rosso spento, è nostra
+    B.dentro(cx-X,0,cz-Z,ca,function(B){
+      var hM=yT-yB, hI=yT-.12-yB;      // muri di fuori fino alla cresta; muri di dentro sotto la copertura piana (le volte riempite fino alla cresta, fig. 16)
+      B.scatola(2.72,hM,.115,0,yB,-.8025,MT).scatola(2.72,hM,.275,0,yB,.7225,MT).scatola(.12,hM,1.33,-1.3,yB,-.08,MT).scatola(.12,hM,1.33,1.3,yB,-.08,MT);      // i muri di fuori: nord-est 1,15 m, sud-ovest 2,75 m (le nicchie profonde 1,1), testate 1,2 m (misure prese sulle camere di OpenStreetMap)
+      B.scatola(2.48,hI,.15,0,yB,-.08,MT);      // il muro lungo fra le due file
+      [-.78,-.26,.26,.78].forEach(function(x){ B.scatola(.12,hI,.59,x,yB,-.45,MT).scatola(.12,hI,.59,x,yB,.29,MT); });      // i muri fra le cinque file, ai due lati del muro lungo (non lo attraversano): camere di 5,9 x 4,0 m
+      B.scatola(2.48,.12,1.33,0,yT-.12,-.08,MT);      // la copertura piana: quando la rovina la apre, si vedono le camere
+      for(var r=-2;r<=2;r++){ B.vano(r*.52,yN,.866,1,0,.3,.61);      // le nicchie della facciata ovest (z locale +: verso sud-ovest), alte 6,1 m dal suolo
+        for(var k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.868],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.868],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.868],CATINO); } }      // il catino rosso
     });
  }},
  /* I viali del parco Sessoriano (giro B bis): voce a sé perché, lasciato il parco, si coprano d'erba (abbandonato dal 537) e spariscano sotto il prato (640: anni scelti, come per gli altri horti) */
@@ -5020,7 +5033,7 @@ function saleSessorio(B,Y0){
 }
 function sessW(u,v){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR); return [253.3+u*c+v*s, 47.6-u*s+v*c]; }      // dal riferimento dell'aula al mondo
 RM.sessorioIngombro=function(x,z,m){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), dx=x-253.3, dz=z-47.6, u=dx*c-dz*s, v=dx*s+dz*c;      // dentro una sala del palazzo (più il margine m)? per gli alberi e i viali del parco
-  var cu=(x-241.5)*.59+(z-25.8)*.81, cv=-(x-241.5)*.81+(z-25.8)*.59; if(Math.abs(cu)<2.05+m&&Math.abs(cv)<.93+m) return true;      // la cisterna
+  var cu=(x-241.31)*.66+(z-23.527)*.7512, cv=-(x-241.31)*.7512+(z-23.527)*.66; if(Math.abs(cu)<1.36+m&&Math.abs(cv)<.86+m) return true;      // la cisterna (10 dicembre 2026: sul resto di OpenStreetMap, 27,2 x 17,2 m; prima 41 x 18 m, 30 m più a sud)
   return [[-5.1,1.84,-1.1,1.1],[-3.3,-1.95,-1.6,-1.1],[1.1,3.8,-2.38,-1.46]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };
 
 /* ---------- gli horti: come si costruiscono ----------

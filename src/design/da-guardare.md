@@ -1101,6 +1101,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: a 1280 «Marcellino e Pietro» tocca un filo; sul telefono coricato i nomi stanno in colonna con fili che si incrociano; ingrandita, a destra si vede il bordo dell'ombra dei colli (858). Il punto esatto di Sant'Eufemia non si conosce. Non provato: iPhone vero, il movimento dell'ingrandimento.
 - Foglio: `src/prove/ginfo3/foglio.png` (prima e dopo, 393, 1280 e 812 x 375, con la figura di Andrews accanto).
 
+## 124. La cisterna delle terme Eleniane al posto vero (10 dicembre)
+
+- **Che cosa è cambiato**: la cisterna del Sessorio stava circa 23 m troppo a sud, lunga 41 m, con dodici camere e i dorsi delle volte sopra. Ora sta sul resto vero (OpenStreetMap, le sei camere che si vedono oggi), lunga 27 m e larga 17, girata come il resto; sopra è piana; dieci camere (la pianta di Sangallo) in cinque file di due, l'ultima a nord-ovest perduta. Sulla facciata verso ovest cinque nicchie larghe 3 m e alte 6, col catino rosso.
+- Dove: tappa di un anno qualsiasi fino all'800, vista del Sessorio, a ovest di Santa Croce accanto al viale d'ingresso del parco; guardala da ovest (le nicchie), dall'alto e da terra dal viale.
+- Non a posto: il terreno del modello lì è piano, mentre la strada a est stava circa 4,7 m più in alto della valle a ovest. La cisterna è posata sul lato ovest: dal viale si vede un muro cieco di 7 m dove le fonti danno circa 1,3 m sopra la strada (riserva 867). Il viale passa a 6 m dalla cisterna, non a 3. Nell'800 lo shader della rovina ne apre la cima: la rovina vera (crollo di gran parte, facciata ovest in piedi) è un punto successivo.
+- Non provato: iPhone vero; il banco dei tempi sul telefono.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

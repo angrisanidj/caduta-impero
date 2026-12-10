@@ -4092,3 +4092,20 @@ Consegna `src/prove/consegne/consegna-sessorio-costruzione.md`; fonti: fascicolo
 | torri delle mura sull'arco del Castrense (riserva 862, 10 dicembre 2026) | Colini 1955 (in Paterna 1996, p. 825, fig. 2; archivio dell'utente, immagine 09b) e FOLD&R 124, fig. 1: GUARDATE; sull'arco dell'anfiteatro le mura sono l'anello stesso, senza torri; le torri (risalti rettangolari) stanno lungo i tratti di muro ai due fianchi, non all'attacco | due torri del passo regolare (passi 219 e 220 di `RM.muraPassi`) cadevano sull'arco: una davanti alla facciata sud (a 0,1 m dall'orlo), una a sud-ovest | tolte le due torri: un passo nuovo in `js/mura.js` dopo la scelta delle torri per tratto; tutte le altre torri restano dove erano (351 invece di 353) | — |
 
 Non fatto in questo giro (resta al punto 8 e alla decisione 1): metà nord «spogliata» e più bassa negli anni tardi; terzo ordine a paraste e finestre rettangolari; muri pieni del lato sud dal IV-VI secolo distinti dai tamponamenti.
+
+### Cisterna delle terme Eleniane (punto 2, 10 dicembre 2026)
+
+Fonti: fascicolo `src/testi/dossier/sessorio.md` (FOLD&R 124, pp. 12-17; fig. 16, pianta agli estradossi, e fig. 17, prospetto della facciata ovest, GUARDATE di nuovo); OpenStreetMap, relazione 5306590 (nodi in `src/prove/ricsess/dl/osm/api.xml`, riportati con `RM.ll`).
+
+| dato | fonte | modello prima | modello dopo | scarto |
+|---|---|---|---|---|
+| contorno OSM, angoli | W (240,09; 23,47), S (241,57; 25,07), E (242,83; 24,04), N (241,22; 22,03); lato nord-est frastagliato; sei camere interne di 5,9 x 4,0 m, file a 5,2 m | — | — | — |
+| verso del lato lungo | NW-SE (124); sulle camere OSM 138,7° dal nord | 144° (ry -0,941) | 138,7° (ry -0,8499) | prima 5°, dopo 0° |
+| misure | 124: camere 6 x 4 e 6 x 3,5 m; fig. 16: parte conservata 17,6 x 27 m; OSM: 16,3-18,3 x 21,8-25,8 m (i «27 x 30 m» del fascicolo sono l'ingombro in x e z del rettangolo girato) | 41 x 18 m | 27,2 x 17,2 m (cinque file di due) | lunghezza: prima +14 m |
+| camere | dieci (Sangallo, citato dal 124; restano otto); dodici per Lanciani e Nolli | dodici, in due file, coi dorsi delle volte sopra | dieci, in cinque file di due; la fila perduta a nord-ovest (fig. 16: i resti rasi stanno dal lato della strada, in basso nella pagina girata, che è il nord-ovest; la freccia del nord punta in basso a sinistra) | — |
+| centro | area del contorno OSM con la fila perduta: (241,31; 23,53); il «(241,71; 22,80)» del fascicolo è la media dei vertici, spostata verso il lato frastagliato; Lanciani «PISCINA» (241,65; 23,4) | (241,5; 25,8) | (241,31; 23,53) | prima 23 m (30 m dal centro del fascicolo); dopo 0 sulle camere OSM (le sei camere del modello cadono sulle sei di OSM) |
+| sopra | creste 46,50-47,15 e volte 47,00-47,15 (fig. 16): sopra è piana | dodici dorsi di volta e cappa di travertino | piana, di mattone | — |
+| facciata ovest | 5-6 nicchie larghe 3 m, profonde 1,10, la più alta oltre 6 m, catino intonacato di rosso; fig. 17: interasse circa 5,1 m, in piedi oggi 4,3-4,8 m | nessuna | cinque nicchie 3 x 6,1 m, una per fila (passo 5,2 m), catino rosso (tinta nostra); facciata 6,9 m | — |
+| lato est | cresta circa 1,3 m sopra la strada antica (45,68-45,78); nicchie piccole 2,10 x 0,65 m | blocco alto 4,5 m più i dorsi | 7,1-7,4 m sopra il viale; nicchie piccole non disegnate | +5,8-6,1 m (riserva 867) |
+| quota del suolo del modello | le fonti: dalla strada a est (45,7) alla valle a ovest (sotto 41) circa 4,7 m di salto | angoli 5,807 / 5,825 / 5,792 / 5,777 (unità): piano, il lato ovest 0,2 m più alto | invariato; la cisterna fuori terra 6,9-7,2 m a ovest, 7,1-7,4 a est, 6,9-7,1 a nord-ovest, 7,2-7,4 a sud-est; il piede 0,4-0,9 m sotto il suolo (mai sospesa) | manca il salto (riserva 867) |
+| viale d'ingresso (`SESS_VIALI`, primo) | la strada costeggiava la cisterna (125 § 5.1) | la attraversava? no: la vecchia stava a ovest del viale | a 6,2 m dal lato nord-est | il fascicolo dice circa 3 m |
