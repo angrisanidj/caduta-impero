@@ -451,7 +451,14 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
   Object.keys(CEL).forEach(function(k){ var L=CEL[k]; for(var a=0;a<L.length;a++) for(var b=a+1;b<L.length;b++){ var ra=IMP[L[a]][k], rb=IMP[L[b]][k]; if(Math.min(ra[1],rb[1])-Math.max(ra[0],rb[0])<.1) continue;
       var q=Math.min(L[a],L[b])+'+'+Math.max(L[a],L[b]); var p=k.split(','); (coppie[q]||(coppie[q]={n:0,x:p[0]/2,z:p[1]/2})).n++; } });
   var C=classe('coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)');
-  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
+  /* 10 dicembre 2026 (Sessorio, punto 4; riserva 873): coppie ACCOSTATE PER FONTE. Due voci che per le fonti si toccano o hanno un muro in comune stanno per forza nelle stesse celle di 5 m. Per ognuna c'è un tetto in m², che è l'impronta comune misurata con le maglie a contatto e senza compenetrazione (distanze vere nella riserva 873): sotto il tetto la coppia non conta, sopra conta. Chi sposta uno dei due corpi e fa crescere l'impronta comune se la ritrova segnata. Una coppia entra qui solo con la fonte e la distanza misurata scritte accanto */
+  var ACCOSTATI={
+    'croce+sessoriopalazzo':225,      // la porticus ha per muro nord il muro sud-sud-ovest di Santa Croce (Colli; FOLD&R 124, fig. 1); il battistero è chiuso dal muro della porticus. Distanza 0: muro in comune
+    'sessorioaula+sessoriopalazzo':175,      // lo stesso, prima del 330: le cinque arcate dell'aula danno dentro la porticus
+    'sessoriano+sessoriopalazzo':75,      // fino al 271 la porticus è una sola, disegnata da due voci (dentro e fuori dal posto delle future mura): i due tratti si toccano di testa a (263,5; 53,5), senza vuoto né doppioni
+    'castrensemura+sessoriopalazzo':100,      // l'anfiteatro dal 271, voce delle mura: come la riga sotto
+    'castrense+sessoriopalazzo':100 };      // il capo circolare della porticus è tangente all'anfiteatro (FOLD&R 124, fig. 1; decisione 3 del fascicolo): 0,56 m dal muro dell'anello, 5-7 cm dalla cornice
+  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; var tetto=ACCOSTATI[[A.id,B.id].sort().join('+')]; if(tetto && e.n*25<=tetto) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
   K['ingombri.monumenti']=chiudi(C,0);
   /* case dentro monumenti, sulle vie, nell'acqua, attraverso le mura */
   var C2=classe('case (isolati presenti) col centro dentro l\'impronta di un monumento, sopra una via, nell\'acqua o tagliate dalle mura');

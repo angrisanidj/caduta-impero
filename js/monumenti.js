@@ -483,19 +483,80 @@ function archiMurati(B,cx,zw,q,h,w){
     B.quad(p(a*Math.cos(a0),hr+a*Math.sin(a0),o1),p((a+g)*Math.cos(a0),hr+(a+g)*Math.sin(a0),o1),p((a+g)*Math.cos(a1),hr+(a+g)*Math.sin(a1),o1),p(a*Math.cos(a1),hr+a*Math.sin(a1),o1),MURATO_G); }
   [-1,1].forEach(function(s){ B.quad(p(s*a,.02,o1),p(s*(a+g*.6),.02,o1),p(s*(a+g*.6),hr,o1),p(s*a,hr,o1),MURATO_G); });
 }
-/* Il corridoio coperto dal palazzo al circo (il pannello: «un lungo corridoio carrabile»; en.wikipedia, «Horti Spei Veteris»: un corridoio coperto lungo 369 m). Tracciato:
-   la linea lunga che Lanciani (Forma Urbis tav. 32) disegna dall'angolo sud-est del palazzo verso est-sud-est, fino al pulvinar a metà del circo. Larghezza (8 m), altezza,
-   finestre e tetto sono schema. a, b: i capi in coordinate di scena; X, Z, Y0: l'origine della voce */
-var COR_A=[254.5,49.7], COR_B=[288.25,64.25], COR_MURA=.31;      // COR_MURA: la frazione del tracciato dove passano le mura del 271
-function corridoioSess(B,X,Z,Y0,f0,f1){
-  var dx=COR_B[0]-COR_A[0], dz=COR_B[1]-COR_A[1], Lt=Math.hypot(dx,dz), n=Math.max(1,Math.round(Lt*(f1-f0)/3.6)), ang=Math.atan2(-dz,dx), k;
-  for(k=0;k<n;k++){ var t0=f0+(f1-f0)*k/n, t1=f0+(f1-f0)*(k+1)/n, xm=COR_A[0]+dx*(t0+t1)/2, zm=COR_A[1]+dz*(t0+t1)/2, ls=Lt*(t1-t0), y=hS(xm,zm)-Y0-.03;
-    var NP=4, fy=[], j; for(j=0;j<=NP;j++) fy.push([-1,1].map(function(s){ var t=t0+(t1-t0)*j/NP, x=COR_A[0]+dx*t, z=COR_A[1]+dz*t, nx=-dz/Lt*.36*s, nz=dx/Lt*.36*s; return hS(x+nx,z+nz)-Y0-y+.02; }));      // il pavimento segue il suolo, 20 cm sopra, a passi di 9 m
-    B.dentro(xm-X,y,zm-Z,ang,function(B){
-      B.scatola(ls+.02,.64,.08,0,-.04,.4,P.mattone).scatola(ls+.02,.64,.08,0,-.04,-.4,P.mattone);
-      for(var i=0;i<NP;i++){ var xa=-ls/2+ls*i/NP, xb=-ls/2+ls*(i+1)/NP; B.quad([xa,fy[i][0],-.36],[xa,fy[i][1],.36],[xb,fy[i+1][1],.36],[xb,fy[i+1][0],-.36],P.selce); }      // il pavimento fra i muri, sopra il suolo (prima una lastra a filo del suolo: facce alla stessa quota)
-      B.falde(ls+.02,.16,.98,0,.6,0,P.coppi,0,P.mattone);
-      B.aperture(-ls/2+.3,.445,ls/2-.3,.445,3,.32,.2,.22).aperture(ls/2-.3,-.445,-ls/2+.3,-.445,3,.32,.2,.22); }); }
+/* La porticus triumphi del palazzo Sessoriano col suo capo circolare (10 dicembre 2026, Sessorio, punto 4; fascicolo src/testi/dossier/sessorio.md, tabella unica, righe
+   «Porticus triumphi», e decisioni 3 e 4; FOLD&R 124, pp. 2 e 7-12, figg. 1 e 14, guardate). Fino al 10 dicembre 2026 qui c'era un «corridoio» a schema largo 8 m dall'angolo
+   sud-est dell'aula fino al pulvinar del circo (COR_A, COR_B). Ora: un edificio lungo e coperto, largo circa 14 m DENTRO e alto 16 («probabilmente coperto a tetto»: due falde;
+   FOLD&R 124 p. 9, da Colini), SENZA muro di mezzo (non trovato: non si costruisce). Il muro NORD sta sul prolungamento del muro SSO dell'aula di Santa Croce, nel riferimento
+   dell'aula (u verso l'abside, v verso SSO; sessW): dentro da v 1,238 (la faccia di fuori dell'aula) a 2,638, asse a 19,38 m dall'asse dell'aula; lungo l'aula il muro nord è
+   l'aula stessa (le sue cinque arcate danno nella porticus: FOLD&R 124 p. 12; nessun muro doppio). Muri spessi 1 m (S: le piante danno 15,5-16 m fra le linee dei muri).
+   Capo ovest: un edificio CIRCOLARE di 30 m di diametro fuori, muro di 1,80 m (L), alto come la porticus (C: «almeno 16 m quanto il grande corridoio»), al centro
+   (248,996; 47,211), tangente all'anfiteatro Castrense (decisione 3: (248,97; 47,29), che col cerchio di 30 m entrava 0,28 m nell'anello e 0,78 nella cornice, che
+   sporge 50 cm; qui 0,83 m più in fuori, a 5 cm dalla cornice e 55 cm dal muro: posto entro una decina di metri); fuori nicchie alternate rettangolari e curve da 1,25 m sopra il piede (la curva
+   larga 2,50 m: L; altezze S), una porta a nord-ovest verso la piazza (L; larghezza e altezza S), il tetto a cono basso (S: la copertura non è letta). Fine est all'ultimo tratto
+   visto, (278,8; 61,2), circa 160 m oltre le mura (decisione 4): lì un muro di testa (S). Quote: muri dal suolo (RM.hSuolo) fino a 16 m sopra il piano della porticus, che è
+   quello dell'aula (FOLD&R 124: soglie dell'atrio e piano del corridoio alla stessa quota) o il suolo lungo l'asse dove questo sale: dove il suolo scende (verso il Castrense)
+   i muri sono più alti, fino a 18 m. Porte, finestre e nicchie lungo i muri: a intervalli non regolari (L), posti e misure S. parte: 'dentro' (dal capo alle mura), 'fuori' (dalle
+   mura alla fine, dopo il 271), 'tutta' (dalle mura alla fine senza il vuoto delle mura, fino al 271). X, Z, GY: il punto e la quota della voce */
+var POR={cx:248.996, cz:47.211, vN0:1.138, vN1:1.238, vS0:2.638, vS1:2.738, vA:1.938, uE:28.831, R:1.5, r:1.32, H:1.6, F:.2, g:.44};      // u, v nel riferimento dell'aula; uE: la fine est (278,8; 61,2)
+function porMura(v){ return 10.96-(v-1.938)*1.4; }      // dove le mura del 271 tagliano la linea v (misurato sulla linea delle mura del modello: u 12,08 a v 1,138, 9,84 a v 2,738)
+function porticusSess(B,X,Z,GY,parte){
+  var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), MT=P.mattone, Ya=RM.hGrezza(253.3,47.6)-.1, piccolo=!!RM.piccolo;      // Ya: il piano dell'aula di Santa Croce (la quota della sua voce)
+  var CX=(POR.cx-253.3)*c-(POR.cz-47.6)*s, CV=(POR.cx-253.3)*s+(POR.cz-47.6)*c;      // il centro del capo circolare nel riferimento dell'aula (u -4,085; v 1,437)
+  function W(u,v){ return [253.3+u*c+v*s, 47.6-u*s+v*c]; }
+  function g(u,v){ var p=W(u,v); return hS(p[0],p[1])-GY; }      // il suolo, in quota della voce
+  function piano(u){ var a=0, k; for(k=-1;k<=1;k++){ var p=W(u+k,POR.vA); a+=hS(p[0],p[1]); } var q=Math.max(Ya,a/3), y=Ya-POR.F*(POR.vN1-POR.vN0+.03)/(POR.vA-POR.vN0+.03), t=Math.min(1,Math.max(0,(Math.abs(u)-AULA_L/2-.3)/2));
+    return y+(q-y)*t-GY; }      // il piano della porticus: il suolo lungo l'asse (media su 20 m) dove sale sopra il piano dell'aula; lungo l'aula più basso, perché la falda tocchi la faccia dell'aula a 16 m, sotto il davanzale delle finestre (16,2), con un raccordo di 20 m
+  function cima(u){ return piano(u)+POR.H; }
+  function uCapo(v,rr){ var d=v-CV; return CX+Math.sqrt(Math.max(0,rr*rr-d*d)); }      // dove la linea v esce dal cerchio di raggio rr, verso est
+  var lo=parte==='dentro', aMura=function(v){ return porMura(v)-POR.g; }, bMura=function(v){ return porMura(v)+POR.g; };
+  function capi(v,capoOvest){ return lo?[capoOvest,aMura(v)]:[parte==='tutta'?aMura(v):bMura(v),POR.uE]; }
+  B.dentro(253.3-X,0,47.6-Z,SESS_AR,function(B){
+    /* un muro fra v0 e v1, da ua a ub: le due facce col piede sul suolo, la cima a 16 m sul piano; fori: [u, quota sul piano, largo, alto, quadro, faccia(+1 sud, -1 nord)] */
+    function muro(v0,v1,ua,ub,fori,capoA,capoB){ var n=Math.max(1,Math.ceil((ub-ua)/.5)), k;
+      for(k=0;k<n;k++){ var u0=ua+(ub-ua)*k/n, u1=ua+(ub-ua)*(k+1)/n, t0=cima(u0), t1=cima(u1);
+        B.quad([u0,g(u0,v1)-.03,v1],[u1,g(u1,v1)-.03,v1],[u1,t1,v1],[u0,t0,v1],MT).quad([u1,g(u1,v0)-.03,v0],[u0,g(u0,v0)-.03,v0],[u0,t0,v0],[u1,t1,v0],MT); }
+      [[ua,capoA],[ub,capoB]].forEach(function(q,i){ if(!q[1]) return; var u=q[0], t=cima(u), sg=i?1:-1; B.quad([u,g(u,v0)-.03,sg>0?v1:v0],[u,g(u,v1)-.03,sg>0?v0:v1],[u,t,sg>0?v0:v1],[u,t,sg>0?v1:v0],MT); });      // la testa del muro
+      fori.forEach(function(f){ if(f[0]<ua+.2||f[0]>ub-.2) return; var vv=f[5]>0?v1+.006:v0-.006; B.vano(f[0],(f[1]<.5?g(f[0],vv):Math.max(piano(f[0]),g(f[0],vv)))+f[1],vv,f[5]>0?1:-1,0,f[2],f[3],f[4]); }); }      // porte e nicchie dal suolo, finestre dal piano
+    /* il tetto a due falde fra le gronde (30 cm fuori dai muri) e il colmo sull'asse, alto 2 m (S); capi obliqui: [nord, colmo, sud] per l'inizio e la fine */
+    function tetto(A,Bf,timpA,timpB){ var vn=POR.vN0-.03, vs=POR.vS1+.03, n=Math.max(1,Math.ceil((Bf[1]-A[1])/.5)), k;
+      function pt(i,t){ return A[i]+(Bf[i]-A[i])*t; }
+      for(k=0;k<n;k++){ var a=k/n, b=(k+1)/n, n0=pt(0,a), n1=pt(0,b), r0=pt(1,a), r1=pt(1,b), s0=pt(2,a), s1=pt(2,b);
+        B.quad([n0,cima(n0),vn],[r0,cima(r0)+POR.F,POR.vA],[r1,cima(r1)+POR.F,POR.vA],[n1,cima(n1),vn],P.coppi).quad([s0,cima(s0),vs],[s1,cima(s1),vs],[r1,cima(r1)+POR.F,POR.vA],[r0,cima(r0)+POR.F,POR.vA],P.coppi); }
+      [[A,timpA],[Bf,timpB]].forEach(function(q){ if(!q[1]) return; var T=q[0]; B.tri([T[0],cima(T[0]),vn],[T[2],cima(T[2]),vs],[T[1],cima(T[1])+POR.F,POR.vA],MT); }); }      // i timpani
+    function gobba(u){ var a=g(u,POR.vN1), b=g(u,POR.vS0), j, m=0; for(j=1;j<4;j++){ var t=j/4; m=Math.max(m,g(u,POR.vN1+(POR.vS0-POR.vN1)*t)-(a+(b-a)*t)); } return m; }      // quanto il suolo sale sopra la retta fra i due muri
+    function pavimento(ua,ub){ var n=Math.max(1,Math.ceil((ub-ua)/.5)), k, j, V4=[POR.vN1,POR.vN1+.35,POR.vA,POR.vS0-.35,POR.vS0], V1=[POR.vN1,POR.vS0]; for(k=0;k<n;k++){ var u0=ua+(ub-ua)*k/n, u1=ua+(ub-ua)*(k+1)/n, V=Math.max(gobba(u0),gobba(u1))>.008?V4:V1;
+      for(j=0;j<V.length-1;j++) B.quad([u0,g(u0,V[j])+.02,V[j]],[u0,g(u0,V[j+1])+.02,V[j+1]],[u1,g(u1,V[j+1])+.02,V[j+1]],[u1,g(u1,V[j])+.02,V[j]],P.terra); } }      // il fondo di terra battuta, 20 cm sopra il suolo (carrabile: S), in quattro strisce dove di traverso il suolo sale più di 8 cm sopra la retta fra i due muri, altrove una sola (il collaudo, facce.monumenti, trovava 3 punti a meno di 3 cm dal suolo presso il capo)
+    /* porte, finestre e nicchie (S): finestre ad arco alte sul muro, porte al piede, nicchie fuori a tratti; intervalli non regolari, presi da un generatore fisso */
+    var rn=RM.casuale(4471), FS=[], FN=[], u=-2.2;
+    while(u<POR.uE-.6){ u+=.9+rn()*1.5; FS.push([u,1.0,.2,.34,false,1]); if(rn()<.5) FN.push([u+rn()*.4,1.0,.2,.34,false,-1]); }
+    [[-1.2,1],[3.8,1],[7.6,-1],[15.4,1],[19.6,-1],[24.8,1]].forEach(function(d){ (d[1]>0?FS:FN).push([d[0],0,.3,.45,false,d[1]]); });      // porte (verso l'anfiteatro e il circo: FOLD&R 124 p. 11, «accesso all'anfiteatro e forse al circo»)
+    if(!piccolo) [[4.6,7.0],[16.2,19.0]].forEach(function(t){ for(var w=t[0];w<t[1];w+=.7) FS.push([w,.12,.22,.4,false,1]); });      // nicchie sul muro sud, in due tratti
+    var cN=capi(POR.vN0,uCapo(POR.vN0,POR.R)-.06), cS=capi(POR.vS1,uCapo(POR.vS1,POR.R)-.06);
+    if(lo){
+      muro(POR.vN0,POR.vN1,cN[0],-AULA_L/2,FN,false,false);      // il muro nord fra il capo e l'aula
+      muro(POR.vN0,POR.vN1,AULA_L/2,cN[1],FN,false,true);      // e dopo l'aula, fino alle mura
+      muro(POR.vS0,POR.vS1,cS[0],cS[1],FS,false,true);
+      pavimento(uCapo(POR.vA,POR.r),porMura(POR.vA)-POR.g);
+      var u0=uCapo(POR.vS1+.03,POR.R); tetto([u0,u0,u0],[aMura(POR.vN0-.03),aMura(POR.vA),aMura(POR.vS1+.03)],false,true);      // verso il capo il tetto entra sotto il cono, senza timpano (il timpano obliquo restava nell'aria negli anni senza tetti)
+      /* il capo circolare: muro ad anello (aperto dove entra la porticus), nicchie, porta, tetto a cono */
+      var a0=Math.atan2(POR.vS0-CV,uCapo(POR.vS0,POR.R)-CX), a1=Math.atan2(POR.vN1-CV,uCapo(POR.vN1,POR.R)-CX)+2*Math.PI, NA=piccolo?20:30, k, tc=cima(CX), E=[], I=[];
+      for(k=0;k<=NA;k++){ var a=a0+(a1-a0)*k/NA; E.push([CX+POR.R*Math.cos(a),CV+POR.R*Math.sin(a)]); I.push([CX+POR.r*Math.cos(a),CV+POR.r*Math.sin(a)]); }
+      for(k=0;k<NA;k++){ var e0=E[k], e1=E[k+1], i0=I[k], i1=I[k+1];
+        B.quad([e1[0],g(e1[0],e1[1])-.03,e1[1]],[e0[0],g(e0[0],e0[1])-.03,e0[1]],[e0[0],tc,e0[1]],[e1[0],tc,e1[1]],MT).quad([i0[0],g(i0[0],i0[1])-.03,i0[1]],[i1[0],g(i1[0],i1[1])-.03,i1[1]],[i1[0],tc,i1[1]],[i0[0],tc,i0[1]],MT).quad([e0[0],tc,e0[1]],[i0[0],tc,i0[1]],[i1[0],tc,i1[1]],[e1[0],tc,e1[1]],MT); }
+      [0,NA].forEach(function(k){ B.quad([E[k][0],g(E[k][0],E[k][1])-.03,E[k][1]],[I[k][0],g(I[k][0],I[k][1])-.03,I[k][1]],[I[k][0],tc,I[k][1]],[E[k][0],tc,E[k][1]],MT); });      // le teste dell'anello, contro i muri della porticus
+      B.cono(POR.R+.03,.4,CX,tc,CV,P.coppi,piccolo?16:30);
+      var aP=Math.atan2(-.3564,-.9344);      // la porta: verso nord-ovest nel mondo
+      function sulCerchio(a,rr,y,w,h,q){ var x=CX+rr*Math.cos(a), z=CV+rr*Math.sin(a), dir=rr>POR.R-.01?1:-1; B.vano(x,g(x,z)+y,z,dir*Math.sin(a),-dir*Math.cos(a),w,h,q); }
+      sulCerchio(aP,POR.R+.008,0,.3,.5,false); sulCerchio(aP,POR.r-.008,0,.3,.5,false);
+      if(!piccolo) [110,130,150,170,230,250,270,290,310,330].forEach(function(d,i){ var a=d*Math.PI/180; sulCerchio(a,POR.R+.008,.125,.25,i%2?.35:.45,!!(i%2)); });      // nicchie alternate curve e rettangolari (via le direzioni della porticus, della porta e del Castrense, a 84 gradi)
+    } else {
+      muro(POR.vN0,POR.vN1,cN[0],cN[1],FN,parte!=='tutta',true);
+      muro(POR.vS0,POR.vS1,cS[0],cS[1],FS,parte!=='tutta',true);
+      pavimento(parte==='tutta'?aMura(POR.vA):bMura(POR.vA),POR.uE);
+      var A=parte==='tutta'?[aMura(POR.vN0-.03),aMura(POR.vA),aMura(POR.vS1+.03)]:[bMura(POR.vN0-.03),bMura(POR.vA),bMura(POR.vS1+.03)];
+      tetto(A,[POR.uE,POR.uE,POR.uE],parte!=='tutta',true);
+      B.quad([POR.uE,g(POR.uE,POR.vN1)-.03,POR.vN1],[POR.uE,g(POR.uE,POR.vS0)-.03,POR.vS0],[POR.uE,cima(POR.uE),POR.vS0],[POR.uE,cima(POR.uE),POR.vN1],MT);      // il muro di testa a est (S: la fine non è trovata)
+    } });
 }
 /* Il Ludus Magnus (5 dicembre 2026, giro B; fonti in coda a src/testi/vita-roma-fonti.md, «Il Ludus Magnus e l'allenamento dei gladiatori»). Platner e Ashby, «Ludi»: sulla pianta
    marmorea (frammento 4) «a rectangular court, about 60 by 90 metres in size, surrounded with small chambers and containing an elliptical enclosure». Dai resti su OpenStreetMap
@@ -4462,7 +4523,7 @@ var M=[
  {id:'sessoriano', nome:'Circo Variano', ex:VARIANO.x, ez:VARIANO.z, x:246.79,z:53.9, ry:0, zone:[[0,0,4.8]].concat([-24,-16,-8,0,8,16,24].map(function(t){ return [VARIANO0.x-246.79+Math.cos(VARIANO0.ry)*t, VARIANO0.z-53.9-Math.sin(VARIANO0.ry)*t, 6.2]; })), fa:function(B){
     var X=246.79, Z=53.9;      // 6 dicembre 2026 (giro B bis): il circo intero fino al 271 (circoVariano), poi le due voci varianodentro e varianofuori; col corridoio dal palazzo, dalle mura in là
     luogo(B,X,Z,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ circoVariano(B,0); });
-    corridoioSess(B,X,Z,quota(X,Z),COR_MURA,1);
+    porticusSess(B,X,Z,quota(X,Z),'tutta');      // 10 dicembre 2026 (Sessorio, punto 4): la porticus triumphi dalle mura (che ancora non ci sono) alla fine est
  }},
  /* Gli obelischi, ognuno una voce a sé (27 novembre 2026; fonti in coda a src/testi/topografia-fonti.md, «Gli obelischi»). Disegno e punto sono quelli che avevano dentro i
     loro gruppi; cambia solo l'altezza dove Platner e Ashby la danno. Per nessuno di questi le fonti lette danno l'anno della caduta: restano in piedi fino all'852. */
@@ -4892,7 +4953,7 @@ var M=[
  {id:'varianofuori', nome:'Circo Variano, la parte fuori dalle mura', etichetta:'Circo Variano', ex:292.0, ez:59.0, x:246.79,z:53.9, ry:0, fa:function(B){
     var X=246.79, Z=53.9;
     luogo(B,X,Z,VARIANO.x,VARIANO.z,VARIANO.ry,4,function(B){ circoVariano(B,2); });
-    corridoioSess(B,X,Z,quota(X,Z),COR_MURA+.012,1);
+    porticusSess(B,X,Z,quota(X,Z),'fuori');      // 10 dicembre 2026 (Sessorio, punto 4): la porticus triumphi fuori dalle mura
  }},
  /* Il corridoio e la cisterna del palazzo Sessoriano (giro B bis; Lanciani, Forma Urbis, tav. 32: dall'angolo sud-est dell'aula parte la linea lunga del corridoio verso il circo;
     le sale attorno all'aula: saleSessorio, dopo questo elenco). Il corridoio qui va fino alle mura; oltre è disegnato col circo.
@@ -4901,7 +4962,7 @@ var M=[
     Le terme di Elena (en.wikipedia: rase da Domenico Fontana) non hanno un posto sicuro nelle fonti lette: non disegnate, una riga in scheda. In uso fino al 550, poi lasciato (scelta). */
  {id:'sessoriopalazzo', nome:'Corridoio e cisterna del palazzo Sessoriano', etichetta:'Cisterna del Sessorio', ex:241.31, ez:23.53, x:253.3,z:47.6, ry:0, fa:function(B){      // le sale attorno all'aula le disegnano l'aula e Santa Croce (saleSessorio): sono attaccate all'aula, e una voce a sé si compenetrava con lei
     var X=253.3, Z=47.6, Y0=RM.hGrezza(X,Z)-.1, MT=P.mattone;
-    corridoioSess(B,X,Z,Y0,.016,COR_MURA-.012);      // il corridoio, dall'angolo sud-est dell'aula (6 m più in là: la voce dell'aula è un'altra) fino alle mura (oltre va col circo)
+    porticusSess(B,X,Z,Y0,'dentro');      // 10 dicembre 2026 (Sessorio, punto 4): la porticus triumphi col capo circolare, fino alle mura (oltre va col circo); prima un corridoio dall'angolo sud-est dell'aula
     /* la cisterna (10 dicembre 2026, Sessorio punto 2; fascicolo src/testi/dossier/sessorio.md, FOLD&R 124 pp. 12-17 e figg. 16-17): sul resto vero, la relazione 5306590 di
        OpenStreetMap (sei camere riportate coi nodi: 5,9 x 4,0 m, file a 5,2 m, asse a 139 gradi dal nord). Dieci camere (Sangallo) in cinque file di due: le quattro file di
        sud-est restano, la quinta, a nord-ovest, è persa; 27,2 x 17,2 m. Sopra è piana: creste e volte stanno alla stessa quota (47,00-47,15 m, fig. 16). La facciata ovest,
@@ -5017,8 +5078,8 @@ var AULA_L=3.918, AULA_W=2.476, AULA_H=2.215;      // 10 dicembre 2026 (Sessorio
 /* i viali del parco Sessoriano: [punti, larghezza, quota sopra il suolo]; E l'ingresso dalla Labicana al palazzo, V1 e V2 verso l'aula, V3 verso il circo, V4 di traverso (schema, detto in scheda) */
 var SESS_VIALI=[
   [[[241.25,12.4],[241.4,16.75],[241.9,19.6],[245.0,28.0],[248.7,36.5],[250.6,42.6],[251.5,44.95]],.38,.02],
-  [[[248.55,45.52],[246.9,46.2],[245.3,47.0],[244.12,47.0]],.38,.022],
-  [[[246.9,46.2],[247.55,47.45],[248.16,48.52]],.3,.024],      // 9 dicembre 2026 (Sessorio, punto 1): finiva a (247,0; 49,9), sulla facciata nord di prima, che col Castrense girato sta 14 m dentro la cavea; ora arriva all'arcata dell'asse lungo, la porta nord (60 cm fuori dalla facciata)
+  [[[248.70,44.905],[246.9,46.2],[245.3,47.0],[244.12,47.0]],.38,.022],      // 10 dicembre 2026 (Sessorio, punto 4): partiva da (248,55; 45,52), la porta ovest della sala, che con la sala accorciata sta 5,8 m più a nord-nord-est
+  [[[246.9,46.2],[247.90,46.115]],.3,.024],      // 9 dicembre 2026 (punto 1): andava alla porta nord del Castrense (248,16; 48,52); punto 4: lì ora c'è il capo circolare della porticus, il viale arriva alla sua porta a nord-ovest (247,94; 46,15)
   [[[251.5,44.95],[254.5,44.3],[258.0,43.2],[261.65,42.03]],.34,.026],
   [[[252.57,37.43],[251.6,38.2],[250.3,41.0]],.3,.028],      // 10 dicembre 2026 (Sessorio, punto 3): partiva da (253,12; 38,97), davanti al portico di prima; l'aula girata e allungata ha la porta a (252,66; 37,48) e il vecchio tracciato le correva a 50 cm dal fianco sud
   [[[254.5,44.3],[253.82,46.44]],.3,.03]];      // 10 dicembre 2026 (Sessorio, punto 5): dal viale V4 all'arco di mezzo del lato NNE dell'aula, la sua porta fino al 330 (Krautheimer: «probabilmente»; tracciato schema); dopo il 330 l'arco è chiuso da porte
@@ -5034,9 +5095,9 @@ function saleSessorio(B,Y0){
     var L=u1-u0, W=v1-v0, cu=(u0+u1)/2, cv=(v0+v1)/2, y=hi, ya=lo-.02;
     B.scatola(L,y+H-ya,W,cu,ya,cv,MT).scatola(L+.06,.05,W+.06,cu,y+H-.05,cv,P.travertino).falde(L+.04,tetto,W+.12,cu,y+H,cv,P.coppi,0,MT);
     return y; }
-  var y=corpo(-5.219,-3.519,-1.1,1.1,1.7,.36);      // la sala ovest (10 dicembre 2026, Sessorio, punto 5: sala ovest e vestibolo 1,19 m più a ovest, a filo dell'aula lunga 39,18 m; misure uguali)
-  B.aperture(-5.119,1.1,-3.619,1.1,2,y+.85,.55,.32).aperture(-3.619,-1.1,-5.119,-1.1,2,y+.85,.55,.32).vano(-5.249,y,0,0,1,.45,.8);
-  y=corpo(-3.519,-1.959,-1.1,1.1,1.25,.3);      // il vestibolo
+  var y=corpo(-5.219,-3.519,-1.1,-.15,1.7,.36);      // la sala ovest (10 dicembre 2026, Sessorio, punto 5: sala ovest e vestibolo 1,19 m più a ovest, a filo dell'aula lunga 39,18 m; misure uguali). Punto 4: sala ovest e vestibolo si fermano prima del capo circolare della porticus (scavato, FOLD&R 124), che prendeva 11 m della sala: verso SSO fino a v -0,15 e -0,05 invece di 1,1 (S), 54 e 60 cm dal capo
+  B.aperture(-5.119,-.15,-3.619,-.15,2,y+.85,.55,.32).aperture(-3.619,-1.1,-5.119,-1.1,2,y+.85,.55,.32).vano(-5.249,y,-.58,0,1,.45,.8);
+  y=corpo(-3.519,-1.959,-1.1,-.05,1.25,.3);      // il vestibolo
   B.vano(-2.739,y,-1.13,1,0,.45,.75);
   var yp=Math.max(dy(-3.319,-1.45),dy(-2.169,-1.45),y);      // il portichetto sulla porta nord (schema)
   B.scatola(1.36,.05,.42,-2.739,yp-.05,-1.32,P.travertino).colonne(-3.319,-1.45,-2.169,-1.45,4,.78,.045,yp,P.marmo).scatola(1.36,.06,.46,-2.739,yp+.78,-1.32,P.marmo);
@@ -5094,15 +5155,15 @@ function corpiSessSE(B,Y0){
     B.quad([u0,y+Hb,v0],[u0,y+Ha,v0],[u0,y+Ha,v1],[u0,y+Hb,v1],MT).tri([u0,y+Hb,v1],[u0,y+Ha,v1],[u1,y+Hb,v1],MT).tri([u1,y+Hb,v0],[u0,y+Ha,v0],[u0,y+Hb,v0],MT);
     B.quad([u0-.01,y+Ha+.01,v0-o],[u1+o,y+Hb-.01,v0-o],[u1+o,y+Hb-.01,v1+o],[u0-.01,y+Ha+.01,v1+o],P.coppi);
     return y; }
-  if(!RM.sessCorpiSE) return;      // 10 dicembre 2026 (sessione principale): cappella e battistero aspettano il punto 4 del Sessorio. Stanno accanto al muro del corridoio, che lì va rifatto e spostato (riserva 871: oggi il battistero cadrebbe 2,1 m fuori posto), e il collaudo conta la coppia con il corridoio come un ingombro in più (riserva 873)
-  spiovente(2.62,3.426,-.5675,.5675,1.3,1.0);      // la cappella di Sant'Elena
-  var ys=spiovente(3.426,4.071,-.40,.98,.85,.75);      // il vano absidato (battistero)
-  B.cilindro(.3,.75+ys+.04-dy(4.071,.29),4.071,dy(4.071,.29)-.04,.29,MT,null,10).cono(.33,.14,4.071,ys+.75,.29,P.coppi,10);      // l'abside del vano, verso est-sud-est (raggio S)
+  spiovente(2.62,3.426,-.5675,.5675,1.3,1.0);      // la cappella di Sant'Elena (10 dicembre 2026, punto 4: riaccesa; spenta dalla sessione principale col punto 5)
+  var ys=spiovente(3.426,4.071,-.148,1.188,.85,.75);      // il vano absidato (battistero). Punto 4 (riserva 871): 2,52 m più a sud-ovest, chiuso a sud-ovest dal muro nord della porticus, di cui prende metà spessore (v 1,188; prima -0,40..0,98): la vasca 5 m a sud-ovest dell'asse, come nella fig. 6 di Colli
+  B.cilindro(.3,.75+ys+.04-dy(4.071,.542),4.071,dy(4.071,.542)-.04,.542,MT,null,10).cono(.33,.14,4.071,ys+.75,.542,P.coppi,10);      // l'abside del vano, verso est-sud-est (raggio S)
 }
 function sessW(u,v){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR); return [253.3+u*c+v*s, 47.6-u*s+v*c]; }      // dal riferimento dell'aula al mondo
 RM.sessorioIngombro=function(x,z,m){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), dx=x-253.3, dz=z-47.6, u=dx*c-dz*s, v=dx*s+dz*c;      // dentro una sala del palazzo (più il margine m)? per gli alberi e i viali del parco
   var cu=(x-241.31)*.66+(z-23.527)*.7512, cv=-(x-241.31)*.7512+(z-23.527)*.66; if(Math.abs(cu)<1.36+m&&Math.abs(cv)<.86+m) return true;      // la cisterna (10 dicembre 2026: sul resto di OpenStreetMap, 27,2 x 17,2 m; prima 41 x 18 m, 30 m più a sud)
-  return [[-5.219,-1.959,-1.1,1.1],[-1.959,1.959,-1.238,1.238],[-3.419,-2.069,-1.6,-1.1],[1.1,3.8,-2.38,-1.46],[1.959,4.371,-.6,.98]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };      // 10 dicembre 2026 (punto 5): l'aula di fuori di Krautheimer, le sale a ovest 1,19 m più in là, l'abside con la cappella e il vano absidato (prima l'aula 36,5 x 22 nello stesso rettangolo delle sale)
+  if(Math.hypot(x-POR.cx,z-POR.cz)<1.5+m) return true;      // 10 dicembre 2026 (punto 4): il capo circolare della porticus
+  return [[-5.219,-1.959,-1.1,-.05],[-1.959,1.959,-1.238,1.238],[-3.419,-2.069,-1.6,-1.1],[1.1,3.8,-2.38,-1.46],[1.959,4.371,-.6,1.188],[-3.3,28.831,1.138,2.738]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };      // punto 4: le sale ovest più strette, il battistero fino al muro della porticus, la porticus      // 10 dicembre 2026 (punto 5): l'aula di fuori di Krautheimer, le sale a ovest 1,19 m più in là, l'abside con la cappella e il vano absidato (prima l'aula 36,5 x 22 nello stesso rettangolo delle sale)
 
 /* ---------- gli horti: come si costruiscono ----------
    Ogni pezzo sta sul suo terreno (luogo, piede) e lontano da strade, mura, fiume, monumenti e dagli altri pezzi (liberoH); se il posto voluto non è libero si cerca il più vicino
@@ -5490,7 +5551,7 @@ RM.muroForato=muroForato;      // per le porte delle mura (js/mura.js)
 RM.ripianiMon=[(function(){ var o=M.filter(function(p){ return p.id==='castrense'; })[0], b=o.quota-.05+piede(CAS.x,CAS.z,3)-quota(CAS.x,CAS.z)-.05;      // b: il piede dell'anello (stesso conto di luogo nella voce castrense)
   var ca=Math.cos(2.72), sa=Math.sin(2.72), Ho=RM.HORTI[6];      // l'aula e Santa Croce (253,3; 47,6; giro 2,72): il loro ingombro nel loro riferimento, dalle maglie costruite (x da -4,40 a 5,25; z da -1,18 a 2,44; fino al punto 5 del 10 dicembre 2026 x da -3,83 a 5,13)
   function fuori(x,z){ var dx=x-253.3, dz=z-47.6, lx=dx*ca-dz*sa, lz=dx*sa+dz*ca, dA=Math.hypot(Math.max(0,-4.40-lx,lx-5.25),Math.max(0,-1.18-lz,lz-2.44));      // 10 dicembre 2026 (riserva 864): quanto il punto sta lontano dall'aula, dal giro degli horti Spei Veteris e dalle mura; (punto 5) le sale 1,19 m più a ovest, cappella e vano absidato: x da -4,40 a 5,25 (prima -3,83..5,13); z resta -1,18, la linea delle sale, che seguono il suolo: il muro SSO dell'aula di fuori sta a -1,238 ma non segue il suolo, e con -1,30 le pieghe del raccordo peggioravano (oltre 16 gradi: 3 invece di 2)
-    return Math.min(dA,Math.max(0,Math.hypot(x-Ho[0],z-Ho[1])-Ho[2]),RM.distLinea(x,z,RM.MURA,true)); }
+    return Math.min(dA,Math.max(0,Math.hypot(x-Ho[0],z-Ho[1])-Ho[2]),RM.distLinea(x,z,RM.MURA,true)); }      // punto 4 (10 dicembre 2026): il capo circolare della porticus NON entra qui: posa il piede sul suolo, e con lui le pieghe oltre 8 gradi fuori dal capo e dalla porticus salivano da 8 a 11 (src/prove/gsess/m3-dopoA2.txt)
   return {ellisse:{x:CAS.x, z:CAS.z, a:4.43, b:3.9, ry:CAS.ry}, quota:b+.02, m:.5, D:1.6, Dmin:.7, fuori:fuori, cella:.55, passi:12, x0:CAS.x-4.5, x1:CAS.x+4.5, z0:CAS.z-4.5, z1:CAS.z+4.5}; })()];
 RM.posa();
 var perId={};
