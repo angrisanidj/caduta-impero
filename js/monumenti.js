@@ -1909,13 +1909,68 @@ function luogo(B,X,Z,x,z,ry,r,fn){ return B.dentro(x-X,piede(x,z,r)-quota(X,Z)-.
 /* un tratto di mura serviane a rudere (27 novembre 2026, voci 'servianetermini' e 'servianeaventino'): (X,Z) l'origine della voce, linee le linee di mezzo [[a,b],…] in coordinate
    di scena, ciascuna divisa in pezzi di circa 7 m che seguono il terreno, con la cresta di altezza diversa (fra hMin e hMax, più bassa ai capi) e qualche blocco caduto al piede.
    Spessore 3 m e altezze: schema. Il seme fa sì che ogni tratto abbia il suo profilo. */
-function muroServiano(B,X,Z,linee,seme,hMin,hMax){
-  var rnd=RM.casuale(seme), q0=quota(X,Z);
-  linee.forEach(function(l){ var a=l[0], b=l[1], dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz), ang=Math.atan2(-dz,dx), n=Math.max(2,Math.round(L/.7)), k;
-    for(k=0;k<n;k++){ var t=(k+.5)/n, mx=a[0]+dx*t, mz=a[1]+dz*t, yb=piede(mx,mz,.3)-q0-.05, h=hMin+(hMax-hMin)*(.35+.65*rnd())*(k===0||k===n-1?.55:1);
-      B.scatola(L/n+.02,h+.1,.3,mx-X,yb-.1,mz-Z,P.tufo,ang);                                                               // un tratto di filari, con la cresta che sale e scende
+function muroServiano(B,X,Z,linee,seme,hMin,hMax,interi,fondo){      // interi (11 dicembre 2026, porta Viminale): per ogni linea [capo iniziale, capo finale] da non abbassare (presso la porta e nei gomiti, dove dietro c'è il terrapieno); senza, come prima; fondo: quanto il piede scende sotto il punto più basso del suolo vicino meno 50 cm (senza, 1 m come prima; la porta usa -0,2 m: piede 30 cm sotto il suolo, sotto la soglia del collaudo per i sepolti)
+  var rnd=RM.casuale(seme), q0=quota(X,Z), fo=fondo==null?.1:fondo;
+  linee.forEach(function(l,li){ var a=l[0], b=l[1], dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz), ang=Math.atan2(-dz,dx), n=Math.max(2,Math.round(L/.7)), k, I=interi&&interi[li]||[];
+    for(k=0;k<n;k++){ var t=(k+.5)/n, mx=a[0]+dx*t, mz=a[1]+dz*t, yb=piede(mx,mz,.3)-q0-.05, h=hMin+(hMax-hMin)*(.35+.65*rnd())*((k===0&&!I[0])||(k===n-1&&!I[1])?.55:1);
+      B.scatola(L/n+.02,h+fo,.3,mx-X,yb-fo,mz-Z,P.tufo,ang);                                                              // un tratto di filari, con la cresta che sale e scende
       if(rnd()<.45) B.scatola(.12,.06,.09,mx-X+(rnd()-.5)*.3-Math.sin(ang)*.3,yb,mz-Z-Math.cos(ang)*.3+(rnd()-.5)*.2,P.tufo,rnd()*3); }      // un blocco caduto al piede
   });
+}
+/* Porta Viminale (11 dicembre 2026, terme, passo 2.4; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, porte del recinto, vie e porta Viminale», 5, 5 bis, P4 e tabella unica).
+   Coordinate «del recinto» (lx, lz): quelle della voce diocleziano, centro (99,485; -120,889), ry -0,871; lz negativo = fuori dalla città (nord-est). Si disegna solo ciò che le fonti
+   lette danno: (1) il muro esterno dell'agger in due tratti SFALSATI, coi capi del varco a (25,3; -18,9) e (26,2; -18,6) (Lanciani, Forma Urbis tav. 17, e la carta di Hülsen 1894: i
+   due capi non sono allineati), a ovest fino a (21; -19), a est fino a (30,5; -17,2) e poi al capo di servianetermini, con muroServiano come quel tratto (stesso materiale, spessore,
+   altezze a schema e rovina); il varco largo circa 9 m (lettura sulla tav. 17, ±5 m); (2) dietro il muro, verso la città, il terrapieno («a great mound … 50 feet thick», Dionigi in
+   Platner): 15 m, solo lungo questi due tratti; altezza NON letta (3,6 m, sotto la cima del muro: schema), cima piana per 9 m e scarpa verso la città, ai capi una scarpa (il resto
+   dell'agger manca); (3) il taglio della porta (Bullettino comunale 1876, p. 210): il terrapieno troncato da un'apertura larga 13 m al piede dal lato della città, con le terre
+   sostenute da due muri di grandi massi di peperino che si stringono verso la porta (qui fino ai 9 m del varco); in mezzo passa la via (strada 46 di RM_TOPO). NIENTE arco, torri,
+   spalle o soglia: non si conoscono. Il peperino è quello del foro di Nerva (0x948c7f). Il terreno (fossato, rilievo dell'agger) non si tocca: giro del rilievo */
+function portaViminale(B){
+  var X=130.41, Z=-113.27, q0=quota(X,Z), PEP=RM.col(0x948c7f), H=.36, cR=Math.cos(-.871), sR=Math.sin(-.871), CITTA=[sR,cR];      // X, Z: il mezzo del varco, origine della voce (ry 0: coordinate di scena spostate)
+  function sc(lx,lz){ return [99.485+lx*cR+lz*sR, -120.889-lx*sR+lz*cR]; }      // dal riferimento del recinto delle terme alla scena
+  function hs(x,z){ return RM.hSuolo(x,z)-q0; }
+  function faccia(p,col,ny){ var a=p[0], b=p[1], c=p[2], ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2], vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2], nx=uy*vz-uz*vy, nyy=uz*vx-ux*vz, nz=ux*vy-uy*vx;      // un quadrilatero (punti di scena con la y già relativa), girato verso ny (vettore voluto)
+    var d=nx*ny[0]+nyy*ny[1]+nz*ny[2], q=d<0?[p[3],p[2],p[1],p[0]]:p; B.quad(L(q[0]),L(q[1]),L(q[2]),L(q[3]),col); }
+  function L(p){ return [p[0]-X,p[1],p[2]-Z]; }
+  function normale(a,b){ var dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz), n=[dz/l,-dx/l]; return n[0]*CITTA[0]+n[1]*CITTA[1]<0?[-n[0],-n[1]]:n; }      // la perpendicolare verso la città
+  var W0=sc(21,-19), Wc=sc(25.3,-18.9), Ec=sc(26.2,-18.6), E1=[132.29,-108.64], S0=[133.8,-107.38];
+  function oltre(a,b,k){ var dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz); return [b[0]+dx/l*k,b[1]+dz/l*k]; }      // b allungato di k verso fuori: nei gomiti e sul capo di servianetermini i pezzi si accavallano di 40 cm, senza fessura sul lato esterno
+  /* (1) il muro esterno: tre linee; pieni i capi del varco e il gomito; il capo ovest e quello su servianetermini (che ha già il suo capo basso) restano bassi come negli altri tratti */
+  muroServiano(B,X,Z,[[W0,Wc],[Ec,oltre(Ec,E1,.04)],[oltre(S0,E1,.04),oltre(E1,S0,.04)]],397,.42,.6,[[0,1],[1,1],[1,0]],-.02);      // sul capo di servianetermini i due muri si accavallano di 40 cm (nel gomito di 24 gradi, di testa, resterebbe una tacca di mezzo metro sul lato esterno); le celle comuni sono due anche di testa (collaudo, ACCOSTATI)
+  /* (2) e (3): l'asse della via nel varco (dal mezzo del varco verso G di Lanciani, dentro) e i due muri di peperino, dal filo interno del muro esterno al piede del terrapieno */
+  var u=[128.5-X,-112-Z], lu=Math.hypot(u[0],u[1]); u=[u[0]/lu,u[1]/lu]; var pw=[-u[1],u[0]]; if((W0[0]-X)*pw[0]+(W0[1]-Z)*pw[1]<0) pw=[u[1],-u[0]];      // pw: di traverso, verso il tratto ovest
+  var nW=normale(W0,Wc), nE=normale(Ec,E1), F=.13, PR=1.5;      // F: il terrapieno comincia 2 cm dentro il muro (spesso 0,3); PR: 15 m di profondità
+  var GW=[Wc[0]+nW[0]*F,Wc[1]+nW[1]*F], GE=[Ec[0]+nE[0]*F,Ec[1]+nE[1]*F], PWf=[X+u[0]*(PR+.15)+pw[0]*.65,Z+u[1]*(PR+.15)+pw[1]*.65], PEf=[X+u[0]*(PR+.15)-pw[0]*.65,Z+u[1]*(PR+.15)-pw[1]*.65];      // al piede, 13 m fra i due muri
+  function profilo(v){ return v<=.9?H:H*Math.max(0,(PR-v)/(PR-.9)); }      // cima piana per 9 m, poi la scarpa verso la città
+  /* un terrapieno lungo una linea del muro (dal varco verso il capo lontano): v da 0 (filo interno del muro) a P; al varco il bordo segue il muro di peperino (taglio), al capo lontano una scarpa di 12 m */
+  function terrapieno(lin,taglio0,taglio1){
+    var MN=lin.map(function(p,i){ if(i===0) return normale(lin[0],lin[1]); if(i===lin.length-1) return normale(lin[i-1],lin[i]);
+      var a=normale(lin[i-1],lin[i]), b=normale(lin[i],lin[i+1]), m=[a[0]+b[0],a[1]+b[1]], l=Math.hypot(m[0],m[1]), k=(m[0]*a[0]+m[1]*a[1])/l; return [m[0]/l/k,m[1]/l/k]; });      // nei gomiti la perpendicolare «a mitra»
+    var S=[0], i, j, tot; for(i=1;i<lin.length;i++) S.push(S[i-1]+Math.hypot(lin[i][0]-lin[i-1][0],lin[i][1]-lin[i-1][1])); tot=S[S.length-1];
+    var pas=[]; for(i=0;i<lin.length-1;i++){ var n=Math.max(1,Math.ceil((S[i+1]-S[i])/.45)); for(j=0;j<n;j++) pas.push([i,j/n]); } pas.push([lin.length-2,1]);
+    var V=[0,.3,.6,.9,1.2,PR], righe=pas.map(function(q){ var i=q[0], t=q[1], a=lin[i], b=lin[i+1], s=S[i]+(S[i+1]-S[i])*t, m=[MN[i][0]+(MN[i+1][0]-MN[i][0])*t,MN[i][1]+(MN[i+1][1]-MN[i][1])*t];
+      var w=Math.max(0,1-s/1), fs=Math.min(1,(tot-s)/1.2);      // w: quanto pesa il taglio (vale al varco e sparisce in 10 m); fs: la scarpa del capo lontano
+      return V.map(function(v){ var x=a[0]+(b[0]-a[0])*t+m[0]*(F+v), z=a[1]+(b[1]-a[1])*t+m[1]*(F+v);
+        if(w>0){ var tx=taglio0[0]+(taglio1[0]-taglio0[0])*v/PR, tz=taglio0[1]+(taglio1[1]-taglio0[1])*v/PR, x0=lin[0][0]+MN[0][0]*(F+v), z0=lin[0][1]+MN[0][1]*(F+v); x+=(tx-x0)*w; z+=(tz-z0)*w; }
+        return [x,hs(x,z)+profilo(v)*fs+(v>=PR||fs<=0?.006:.015),z]; }); });      // l'orlo al piede e al capo 6 cm sopra il suolo (e sotto un orlo verticale che scende 30 cm dentro il suolo: nessuna faccia d'erba radente al suolo, collaudo facce e suoloSopra), il resto 15 cm sopra
+    var lt=B.lt; B.lt=3; for(i=0;i<righe.length-1;i++) for(j=0;j<V.length-1;j++) faccia([righe[i][j],righe[i+1][j],righe[i+1][j+1],righe[i][j+1]],PRATO_LASCIATO,[0,1,0]); B.lt=lt;      // l'erba non curata della Tiberiana lasciata (tipo 3: la grana del prato), non il verde acceso di P.prato
+    function giu(p){ return [p[0],hs(p[0],p[2])-.03,p[2]]; }
+    function orlo(a,b,c){ var d=[b[0]-c[0],0,b[2]-c[2]]; B.lt=3; faccia([a,b,giu(b),giu(a)],PRATO_LASCIATO,d); B.lt=lt; }      // c: un punto dentro il terrapieno (l'orlo guarda fuori)
+    var nv=V.length-1, nr=righe.length-1;
+    for(i=0;i<nr;i++) orlo(righe[i][nv],righe[i+1][nv],righe[i][nv-1]);      // l'orlo al piede, verso la città
+    for(j=0;j<nv;j++) orlo(righe[nr][j],righe[nr][j+1],righe[nr-1][j]);      // l'orlo al capo lontano
+  }
+  terrapieno([Wc,W0],GW,PWf);
+  terrapieno([Ec,E1,S0],GE,PEf);
+  /* i due muri di peperino del taglio: la faccia verso la via sulla linea dal varco al piede, spessi 1,2 m verso il terrapieno, alti 40 cm più della terra che sostengono */
+  [[GW,PWf,1],[GE,PEf,-1]].forEach(function(m){ var a=m[0], b=m[1], dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz), o=[-dz/l,dx/l], k, N=5, pts=[];
+    if((o[0]*pw[0]+o[1]*pw[1])*m[2]<0) o=[-o[0],-o[1]];      // o: dalla via verso il terrapieno
+    for(k=0;k<=N;k++){ var t=k/N, x=a[0]+dx*t, z=a[1]+dz*t, xi=x+o[0]*.12, zi=z+o[1]*.12, cima=Math.max(hs(x,z),hs(xi,zi))+Math.max(.08,profilo(t*PR)+.04), giu=Math.min(hs(x,z),hs(xi,zi))-.04;      // il piede 40 cm sotto il suolo (sotto la soglia dei sepolti)
+      pts.push([[x,giu,z],[x,cima,z],[xi,cima,zi],[xi,giu,zi]]); }
+    for(k=0;k<N;k++){ var p=pts[k], q=pts[k+1];
+      faccia([p[0],q[0],q[1],p[1]],PEP,[-o[0],0,-o[1]]); faccia([p[3],q[3],q[2],p[2]],PEP,[o[0],0,o[1]]); faccia([p[1],q[1],q[2],p[2]],PEP,[0,1,0]); }
+    var e=pts[N]; faccia([e[0],e[1],e[2],e[3]],PEP,[dx/l,0,dz/l]); });      // la testa del muro al piede del terrapieno
 }
 /* obelisco a sezione quadrata: alto h con la cuspide (un decimo dell'altezza), lato alla base l (se manca, un decimo di h), su un basamento alto hb e largo lb */
 function obelisco(B,h,l,hb,x,z,lb,cb,cg){      // cg (3 dicembre 2026, facoltativo): il colore del fusto; senza, il granito grigio di prima
@@ -5461,7 +5516,11 @@ var M=[
  /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; termeElena, dopo l'elenco): nella valletta a ovest della cisterna, dentro il parco del palazzo (Lanciani). */
  {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:238.431, z:27.967, ry:-.74360, fa:function(B){ termeElena(B); }},      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var); 11 dicembre 2026 (Eleniane 2): 11 m più a nord-est, sulla pianta di Colini (prima 237,826; 28,884)
  /* Le Sette Sale (11 dicembre 2026, terme, passo c; setteSale, dopo l'elenco): la cisterna delle terme di Traiano, a est del loro recinto. libere: il blocco e il corpo stretto a ovest */
- {id:'settesale', nome:'Sette Sale, la cisterna delle terme di Traiano', etichetta:'Sette Sale', x:117.14, z:-1.95, ry:.0175, tardi:true, libere:[[-.25,0,[1.785,3.03]],[1.79,0,[.245,2.3]],[-3.94,.35,[.5,1.9]]], fa:function(B){ setteSale(B); }}      // centro e verso del contorno di OpenStreetMap 201950170 (asse a 179 gradi: ry +1 grado, il capo sud un poco a est)
+ {id:'settesale', nome:'Sette Sale, la cisterna delle terme di Traiano', etichetta:'Sette Sale', x:117.14, z:-1.95, ry:.0175, tardi:true, libere:[[-.25,0,[1.785,3.03]],[1.79,0,[.245,2.3]],[-3.94,.35,[.5,1.9]]], fa:function(B){ setteSale(B); }},      // centro e verso del contorno di OpenStreetMap 201950170 (asse a 179 gradi: ry +1 grado, il capo sud un poco a est)
+ /* Porta Viminale (11 dicembre 2026, terme, passo 2.4; portaViminale, accanto a muroServiano): il varco del muro esterno dell'agger serviano, nel mezzo fra i due capi letti sulla tav. 17
+    di Lanciani, sui resti di OpenStreetMap presso la stazione Termini. Segue il pendio (PENDIO) come servianetermini; tardi: le case si tolgono dopo i ranghi. libere: un rettangolo per
+    tratto di muro, dal filo esterno al piede del terrapieno (girati come il tratto); il varco resta alla via 46 */
+ {id:'portaviminale', nome:'Porta Viminale', etichetta:'Porta Viminale', x:130.41, z:-113.27, ry:0, tardi:true, libere:[[-2.084,-1.661,[2.251,.925],0,-.8943],[.357,2.81,[2.36,.925],0,-1.1846],[2.171,5.817,[1.083,.925],0,-.6954]], fa:function(B){ portaViminale(B); }}
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -6002,7 +6061,7 @@ function globale(o,lx,lz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); return 
 var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:1,campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1};        // complessi che seguono il pendio: niente terrazza
 ['orologio','castrapretorio','castrapretoriorasa','foroboario','esquilino','sessoriano','varianodentro','varianofuori','campidoglio'].forEach(function(k){ PENDIO[k]=1; });
 ['magnamater','tiberiana','domusaugustana'].forEach(function(k){ PENDIO[k]=1; });      // domusaugustana (28 novembre 2026): la sua zona copre il pendio sotto le arcate di Severo e deve solo tenere lontane le case
-['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
+['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino','portaviminale'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
 ['casasallustio','hortilamianistatue','hortisallustiani','hortiacilii','hortimaecenatis','hortilamiani','hortiliciniani','hortiluculliani','hortispeiveteris','horticaesaris','hortisessoriani','hortisessorianiviali','hortisessorianisentieri','hortidomitiae','hortidomitiaeviali'].forEach(function(k){ PENDIO[k]=1; });      // gli horti (26 novembre 2026): ogni pezzo sul suo terreno, senza zona (le case stanno già fuori dal cerchio di RM.HORTI)      // i gruppi dell'inventario del 22 novembre 2026: pezzi lontani, ognuno sul suo terreno
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
@@ -6189,7 +6248,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
   hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
-  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
+  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null, portaviminale:null};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
 /* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto

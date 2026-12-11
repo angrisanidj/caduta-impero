@@ -1293,6 +1293,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: mancano il resto della via di traverso, il vicus Collis Viminalis e la porta Viminale (1007); le vie nuove ci sono anche prima delle terme, nel 235 (1008); la piega del vicus Longus è a schema e dall'alto lascia un piccolo dente senza cordolo (1009).
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; la carta del sacco del 410, che disegna tutte le vie.
 
+## 151. La porta Viminale e le sue vie (11 dicembre)
+
+- **Che cosa è cambiato**: c'è la porta Viminale delle mura serviane, a nord-est delle terme di Diocleziano, dove oggi stanno i resti presso la stazione Termini. È un varco nel muro di tufo in rovina, senza arco né torri (la loro forma non si conosce): i due tratti di muro ai lati non sono allineati, come nelle piante di Lanciani e di Hülsen. Dietro il muro, verso la città, il terrapieno d'erba largo 15 metri, solo accanto alla porta; nel terrapieno il taglio della porta, fra due muri di peperino, largo 13 metri dal lato della città e 9 alla porta, come lo trovarono gli scavi del 1876. Il muro della porta continua quello del tratto di piazza dei Cinquecento. Tornano le due vie che mancavano: la via di traverso davanti all'esedra, intera, e la via che dal suo capo sud corre lungo il lato sud-est delle terme fino alla porta e appena fuori.
+- Dove: dall'alto sulla porta, da dentro e da fuori (300, 550, 852); da terra lungo la via verso la porta, dentro il taglio, fuori guardando indietro, lungo il terrapieno, dove il muro nuovo incontra quello di Termini; la via di traverso davanti all'esedra; anche al telefono.
+- Non a posto: altezze del muro e del terrapieno, larghezza del varco e muri di peperino sono a schema (1013, 1015); il terrapieno c'è solo accanto alla porta e il fossato manca (1013); fuori dalla porta la via finisce dopo 12 metri (1017); il nome della via è incerto e non è scritto sulla scena (1017); un resto moderno passa di traverso sul varco e non è disegnato (1012); la via passa per il mezzo del varco letto sui capi del muro, 7 metri dal punto della tabella (1011); 10 case in meno (1019); una regola del collaudo messa dal subagente da confermare (1018).
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; la carta del sacco del 410; il clic sulla porta.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
