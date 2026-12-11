@@ -33,7 +33,7 @@ var REGIONI=[
   luoghi:'Il catalogo nomina anche il «caput Africae» e la «Mica Aurea»: della seconda le pagine lette non dicono dove fosse.'},
  {n:'III', it:'Iside e Serapide', la:'Isis et Serapis', cat:[2757,60,18,80,65,16], cur:{1:160,2:17},
   cosa:'La valle del Colosseo e l\'Oppio. Confinava con la regione II, con le mura serviane e con il clivo Suburano, dalla porta Esquilina fino alla Meta Sudans.',
-  mon:['*colosseo','colosseocima','*ludusmagnus','ludusmagnusterra','*tito','*traiano','castramisenatium'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
+  mon:['*colosseo','colosseocima','*ludusmagnus','ludusmagnusterra','*tito','*traiano','settesale','castramisenatium'], bordo:['esquilino','arcocostantino'], ancore:[[100,-6],[115,22]]},
  {n:'IV', it:'Tempio della Pace', la:'Templum Pacis', cat:[2757,88,18,65,71,15], cur:{3:75,4:78},
   cosa:'La via Sacra dall\'inizio all\'atrio di Vesta, la Suburra e il Cispio, con la parte nord del Foro. Confinava con le mura serviane, con il vico Patricio e con il passaggio fra il foro di Nerva e quello di Vespasiano.',
   mon:['*colosso','*metasudans','*metasudansvasca','*venere','*massenzio','colossocostantino','*emilia','*emiliarovina','*antonino','pace','arcotito','cosma','santamarianova','mariamaggiore'], bordo:['casenerva','esquilino','arcocostantino','foronerva'],

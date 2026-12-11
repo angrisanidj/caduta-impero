@@ -5358,8 +5358,41 @@ var M=[
     [-1.6,-1.2,-.75,-.1,.15,.55,1.0,1.35,1.7].forEach(function(u){ vF2(u,g(u,VF)+.31,.08,.1,true); });      // le finestre del piano di sopra
  }},
  /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; termeElena, dopo l'elenco): nella valletta a ovest della cisterna, dentro il parco del palazzo (Lanciani). */
- {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:238.431, z:27.967, ry:-.74360, fa:function(B){ termeElena(B); }}      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var); 11 dicembre 2026 (Eleniane 2): 11 m più a nord-est, sulla pianta di Colini (prima 237,826; 28,884)
+ {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:238.431, z:27.967, ry:-.74360, fa:function(B){ termeElena(B); }},      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var); 11 dicembre 2026 (Eleniane 2): 11 m più a nord-est, sulla pianta di Colini (prima 237,826; 28,884)
+ /* Le Sette Sale (11 dicembre 2026, terme, passo c; setteSale, dopo l'elenco): la cisterna delle terme di Traiano, a est del loro recinto. libere: il blocco e il corpo stretto a ovest */
+ {id:'settesale', nome:'Sette Sale, la cisterna delle terme di Traiano', etichetta:'Sette Sale', x:117.14, z:-1.95, ry:.0175, tardi:true, libere:[[-.25,0,[1.785,3.03]],[1.79,0,[.245,2.3]],[-3.94,.35,[.5,1.9]]], fa:function(B){ setteSale(B); }}      // centro e verso del contorno di OpenStreetMap 201950170 (asse a 179 gradi: ry +1 grado, il capo sud un poco a est)
 ];
+/* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
+   src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
+   fig. 40, riportata: 3,5 m più in là). Nove camere parallele su due livelli (Sovrintendenza): le camere qui non si disegnano (niente interni). Da fuori: la fronte ovest diritta
+   con nove arcate al livello di sotto, cinque vani con una finestrella in fondo e fra loro quattro nicchie (la veduta assonometrica della Sovrintendenza, guardata), la cima
+   piana (veduta e foto: muri a cima piana, sopra l'erba), il fondo curvo a est (veduta; Cozza). SCHEMA, detto in scheda: l'altezza, 8 m sopra il suolo della fronte (nessuna
+   fonte letta la dà); la curva del fondo (5 m di freccia); misure e quote delle arcate; il fondo e i fianchi senza aperture; il corpo stretto a ovest (Cozza, fig. 40, 37 x 10 m,
+   funzione ignota), qui un blocco basso di 4 m. Il collegamento verso le terme (Cozza, fig. 41) non si disegna. Il terreno non si tocca: i muri scendono al suolo a tratti */
+function setteSale(B){
+  var X=117.14, Z=-1.95, RY=.0175, c=Math.cos(RY), s=Math.sin(RY), Y0=RM.hGrezza(X,Z)-.1, PICC=!!RM.piccolo, MT=P.mattone, PASSO=PICC?1:.5;
+  function g(u,v){ return RM.hSuolo(X+u*c+v*s,Z-u*s+v*c)-Y0; }      // il suolo sotto il punto locale (u, v), in quota locale
+  var A=2.035, D=3.03, F=.5, yW=-1e9, k;      // mezza larghezza (est-ovest) e mezza lunghezza (nord-sud) del contorno; F: la freccia del fondo curvo
+  for(k=-6;k<=6;k++) yW=Math.max(yW,g(-A,D*k/6));      // il suolo più alto lungo la fronte ovest
+  var yT=yW+.8;      // la cima, piana: 8 m sopra il suolo della fronte (scelta nostra: nessuna fonte letta dà l'altezza)
+  function xE(v){ return A-F*(v/D)*(v/D); }      // il fondo curvo a est (schema: una parabola, 5 m di freccia sui 60 m del lato)
+  function muro(u0,v0,u1,v1){ var L=Math.hypot(u1-u0,v1-v0), n=Math.max(1,Math.ceil(L/PASSO)), j;      // una parete dal suolo (piede 2 cm sotto, a tratti) fino alla cima; faccia a destra del verso (u0,v0) -> (u1,v1)
+    for(j=0;j<n;j++){ var ua=u0+(u1-u0)*j/n, va=v0+(v1-v0)*j/n, ub=u0+(u1-u0)*(j+1)/n, vb=v0+(v1-v0)*(j+1)/n;
+      B.quad([ua,g(ua,va)-.002,va],[ub,g(ub,vb)-.002,vb],[ub,yT,vb],[ua,yT,va],MT); } }
+  var NC=PICC?6:12, bordo=[];      // il fondo curvo a tratti
+  for(k=0;k<=NC;k++){ var v=D-2*D*k/NC; bordo.push([xE(v),v]); }      // da sud a nord
+  muro(-A,-D,-A,D); muro(-A,D,xE(D),D);      // la fronte ovest (da nord a sud) e il fianco sud
+  for(k=0;k<NC;k++) muro(bordo[k][0],bordo[k][1],bordo[k+1][0],bordo[k+1][1]);      // il fondo, da sud a nord
+  muro(xE(-D),-D,-A,-D);      // il fianco nord
+  for(k=0;k<NC;k++){ var p0=bordo[NC-k], p1=bordo[NC-k-1]; B.quad([-A,yT,p0[1]],[-A,yT,p1[1]],[p1[0],yT,p1[1]],[p0[0],yT,p0[1]],P.cocci); }      // la cima piana, color cocciopesto (la tinta è una scelta nostra; sopra, negli anni tardi, l'erba come sugli altri ruderi)
+  /* le nove arcate della fronte, una per camera (passo 6,73 m): luce 3,4 m, alte 3,6 m dal suolo davanti (schema); i vani dispari con una finestrella in fondo, le nicchie fra loro */
+  for(k=0;k<9;k++){ var vk=-D+(k+.5)*2*D/9, yk=yW;      // tutte alla stessa quota, quella del suolo più alto della fronte: il piano di una cisterna è in piano (sessione principale, 11 dicembre 2026: prima seguivano il suolo, che verso sud scende di 2,4 m, e le ultime tre arcate scendevano a scala)
+    arcoCieco(B,-A-.006,yk,vk,0,1,.34,.36);
+    if(k%2===0 && !PICC) B.vano(-A-.009,yk+.12,vk,0,1,.07,.09,true); }      // la finestrella (70 x 90 cm, schema)
+  B.scatola(.04,.03,2*D,-A-.02,yW+.42,0,MT);      // sopra le arcate la riga del piano delle camere (la veduta: una linea fra il livello di sotto e quello di sopra); quota e sporto schema
+  /* il corpo stretto a ovest (Cozza, fig. 40: da (112,7; -3,5) a (113,7; 0,3), funzione ignota): un blocco basso, alto 4 m, a schema */
+  var gC=Math.max(g(-4.44,-1.55),g(-3.44,-1.55),g(-4.44,2.25),g(-3.44,2.25),g(-3.94,.35)), gB=Math.min(g(-4.44,-1.55),g(-3.44,-1.55),g(-4.44,2.25),g(-3.44,2.25),g(-3.94,.35))-.03;
+  B.scatola(1.0,gC+.4-gB,3.8,-3.94,gB,.35,MT); }
 /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; fascicoli src/testi/dossier/terme-e-vie.md, sezioni 8 bis e S6, e sessorio.md, tabella unica; tabella dei corpi in
    src/testi/topografia-fonti.md, «Terme Eleniane, costruzione»). La pianta è quella di Palladio (Bertotti Scamozzi, tav. XVII, la pianta di sopra), che Lanciani posò sui ruderi
    della vigna Conti (Forma Urbis, tavv. 31 e 32; Palladino 1996 conferma): riportata qui con sei punti sulle due tavole riportate (scarti 0,8-2,8 m; il riporto delle tavole
@@ -6055,7 +6088,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
   hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
-  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)
+  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
 /* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto
@@ -6470,7 +6503,7 @@ var TENUTA={colosseo:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollo
    k 0 per le coperture di calcestruzzo, volte e cupole, che il modello non fa cadere senza una fonte (i coppi sopra le volte restano dov'erano); da: per i tetti di bronzo gli
    anni si contano dallo spoglio, perché finché il bronzo c'è il legno resta asciutto (foro di Traiano: «its roof was of timber covered with bronze», Pausania in Platner e Ashby;
    Venere e Roma: «covered with gilt tiles», Platner e Ashby; tutte e due spogliate nel 663, anno del modello). Massenzio ha la sua geometria del dorso delle volte (dal 630). */
-var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0}, termeelena:{k:0},
+var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0}, termeelena:{k:0}, settesale:{k:0},
   forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
 /* Quale parte cade, dove una fonte letta lo dice (26 novembre 2026; lo shader in taglio e rmCrollo, js/costruttore.js). zona: [dx, dz, da, a] in coordinate del monumento,
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,

@@ -4491,3 +4491,22 @@ Passo e del giro delle terme (11 dicembre 2026; consegna `src/prove/consegne/con
 | portici al piede della scala | x 65,35-67,5 e 69,1-71,25, z 15,6-16,5 | alti fino a 3,65 (11 m sopra la piazza a ovest), cinque arcate per parte con le mezze colonne di mattone | Lanciani 1895 («portico basso», «mezza colonna di cortina», l'ordine del Colosseo); tav. 30 (x 66-72, z 16-19) | L forma, P posto, accorciati a sud per la gente del Colosseo |
 | sostruzione | facce ovest, est e sud ai lati della scala | archi ciechi su due ordini e contrafforti ogni 17 m | nessuna fonte letta: come il muro di Traiano (passo b2) | S |
 
+## Sette Sale, la cisterna delle terme di Traiano (dicembre 2026)
+
+Voce nuova `settesale` (terme, passo c, 11 dicembre 2026; fascicolo `src/testi/dossier/terme-e-vie.md`, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza). Coordinate di scena (unità di 10 m). Gradi: P pianta riportata, F figura o foto guardata senza scala, L testo letto, S schema nostro.
+
+| Parte | Posto | Misure | Fonte | Grado |
+|---|---|---|---|---|
+| contorno | centro (117,14; -1,95), x 115,1-119,2, z -4,98..1,08; asse a 179° (ry +0,0175) | 60,6 x 40,7 m | OpenStreetMap 201950170; Cozza, fig. 40 riportata: centro (117,2; -2,3), circa 60 x 41 m (letto sul ritaglio: x 114,9-119,0, z -5,4..0,6), 3,5 m dal centro OSM | P |
+| fronte ovest | x 115,1, diritta | 60,6 m | veduta della Sovrintendenza (lato diritto); Cozza fig. 40 | F, P |
+| fondo est | curvo | freccia 5 m (parabola) | veduta della Sovrintendenza e Cozza fig. 40 (lato arrotondato); la curva è nostra | F forma, S misura |
+| arcate della fronte | nove, una per camera, passo 6,73 m | luce 3,4 m, alte 3,6 m dal suolo | veduta della Sovrintendenza: nove arcate, cinque vani con una finestrella in fondo (1a, 3a, 5a, 7a, 9a) e quattro nicchie fra loro; misure nostre | F numero e alternanza, S misure |
+| finestrelle | in fondo ai cinque vani | 70 x 90 cm | veduta | F esistenza, S misure |
+| camere | nove, parallele, perpendicolari alla fronte (est-ovest), su due livelli | larghe oltre 5 m, lunghe 30-40 m | Sovrintendenza (testo letto); verso dalla veduta (muri lunghi perpendicolari alla fronte) e dalla misura del blocco | L, F; non disegnate (niente interni) |
+| cima | piana, color cocciopesto, a quota 7,96 | 8 m sopra il suolo più alto della fronte ovest (7,16); sopra il suolo a est 11,5 m, all'angolo sud-est 14,4 | veduta (muri a cima piana) e foto (cima piana coperta d'erba); ALTEZZA non letta in nessuna fonte: scelta nostra | F forma, S altezza e tinta |
+| corpo stretto a ovest | x 112,7-113,7, z -3,5..0,3 | 10 x 38 m, alto 4 m | Cozza fig. 40 (funzione ignota); altezza nostra | P posto, S alzato |
+| collegamento verso le terme | fascia da (106,5; -0,2) a (113,2; -5,5) | — | Cozza fig. 41 (funzione non detta): NON disegnato | — |
+| acquedotto | — | — | la Sovrintendenza dice «alimentata da un apposito ramo di acquedotto proveniente dall'Esquilino»; il tracciato non è letto: NON disegnato | L esistenza |
+| anni | in uso dal 109 con le terme; abbandonata dal 537; nessun crollo fino all'852 | — | oggi in piedi; Giovannoli 1616, foglio 82 (descritto nel fascicolo, §12.4; l'immagine non è stata riguardata in questo passo) | L, S anni |
+| suolo nel posto | scende da ovest (7,16) a est (6,81) e a sud-est (6,53) | 6,3 m nell'ingombro | modello (RM.hSuolo); il terreno non è toccato | — |
+
