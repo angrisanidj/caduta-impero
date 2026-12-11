@@ -5135,7 +5135,7 @@ var M=[
     La cisterna (Lanciani, tav. 32: «PISCINA», dodici camere in due file accanto alla via moderna; Turismo Roma: «rimane attualmente la grande cisterna di Via Eleniana»;
     en.wikipedia, «Horti Spei Veteris»: «twelve chambers arranged in two parallel rows»): dal 10 dicembre 2026 posto, misure e dieci camere dal FOLD&R 124 e da OpenStreetMap (sotto).
     Le terme di Elena (en.wikipedia: rase da Domenico Fontana) non hanno un posto sicuro nelle fonti lette: non disegnate, una riga in scheda. In uso fino al 550, poi lasciato (scelta). */
- {id:'sessoriopalazzo', nome:'Corridoio e cisterna del palazzo Sessoriano', etichetta:'Cisterna del Sessorio', ex:241.31, ez:23.53, x:253.3,z:47.6, ry:0, fa:function(B){      // le sale attorno all'aula le disegnano l'aula e Santa Croce (saleSessorio): sono attaccate all'aula, e una voce a sé si compenetrava con lei
+ {id:'sessoriopalazzo', nome:'Corridoio e cisterna del palazzo Sessoriano', etichetta:'Cisterna del Sessorio', ex:241.14, ez:23.33, x:253.3,z:47.6, ry:0, fa:function(B){      // le sale attorno all'aula le disegnano l'aula e Santa Croce (saleSessorio): sono attaccate all'aula, e una voce a sé si compenetrava con lei
     var X=253.3, Z=47.6, Y0=RM.hGrezza(X,Z)-.1, MT=P.mattone;
     porticusSess(B,X,Z,Y0,'dentro');      // 10 dicembre 2026 (Sessorio, punto 4): la porticus triumphi col capo circolare, fino alle mura (oltre va col circo); prima un corridoio dall'angolo sud-est dell'aula
     /* la cisterna (10 dicembre 2026, Sessorio punto 2; fascicolo src/testi/dossier/sessorio.md, FOLD&R 124 pp. 12-17 e figg. 16-17): sul resto vero, la relazione 5306590 di
@@ -5144,20 +5144,27 @@ var M=[
        verso le terme, ha cinque nicchie larghe 3 m, una per fila, alte oltre 6 m, col catino intonacato di rosso (fig. 17: interasse 5,1 m; Sangallo ne disegna sei).
        Il terreno del modello qui è piano (5,78-5,83) e non ha il salto di circa 4,7 m fra la strada a est e la valle a ovest: la cisterna si posa sul lato ovest (facciata alta
        6,9 m, cresta 0,8 m sopra la chiave delle nicchie) e a est sta circa 7 m sopra il viale invece di 1,3 (riserva 867). Le nicchie piccole del lato est (2,10 x 0,65 m) e quelle
-       dei lati corti non sono disegnate: posto e altezza non letti */
-    var cx=241.31, cz=23.527, ca=-.8499, ux=Math.cos(ca), uz=-Math.sin(ca), vx=-uz, vz=ux, gW=-1e9, gB=1e9, q, t;
-    for(q=-1;q<=1;q+=.25){ gW=Math.max(gW,hS(cx+ux*q*1.36+vx*.86,cz+uz*q*1.36+vz*.86)); for(t=-1;t<=1;t+=.5) gB=Math.min(gB,hS(cx+ux*q*1.36+vx*t*.86,cz+uz*q*1.36+vz*t*.86)); }      // gW: il suolo più alto lungo la facciata ovest; gB: il più basso sotto la cisterna
+       dei lati corti non sono disegnate: posto e altezza non letti.
+       11 dicembre 2026 (giro «Eleniane 2»; fascicolo terme-e-vie.md, S6): SEI file di due camere, dodici, come nella fig. 3 di Palladino 1996 (camere 1-12, le 1-8 superstiti
+       nelle quattro file a sud, le 9-12 a solo contorno) e nella pianta di Colini (32,7 x 15,1 m, cinque croci sul muro di mezzo); Sangallo ne disegna dieci. La fila in più sta
+       al capo nord-ovest: le quattro file a sud-est restano sulle camere di OpenStreetMap, il centro va 2,6 m verso nord-ovest (prima 241,31; 23,527). Lunga 32,4 m (sei file a
+       5,2 m: il passo di 5,17 m del prospetto 1:100). Larga 15,7 m (Palladino: lato corto sud 15,70 m; Colini 15,1): i 17,2 m di prima erano la media dei due lati corti del
+       contorno di OpenStreetMap (16,3 a sud-est, sul resto, e 18,3 a nord-ovest, sul capo raso e frastagliato) e i muri erano stati ingrossati per riempirla. Ora i muri di
+       Palladino: nord-est 1,15 m, di mezzo 1,15, facciata ovest 2,40; camere larghe 5,5 m (Palladino «circa 6,00», la sua fig. 3 circa 5,6; OpenStreetMap 5,9). Larghezza
+       tenuta in mezzo al lato sud-est di OpenStreetMap (le due facce 0,3 m dentro i suoi angoli). Sei nicchie sulla facciata, una per camera */
+    var cx=241.1384, cz=23.3317, ca=-.8499, ux=Math.cos(ca), uz=-Math.sin(ca), vx=-uz, vz=ux, gW=-1e9, gB=1e9, q, t;
+    for(q=-1;q<=1;q+=.25){ gW=Math.max(gW,hS(cx+ux*q*1.62+vx*.785,cz+uz*q*1.62+vz*.785)); for(t=-1;t<=1;t+=.5) gB=Math.min(gB,hS(cx+ux*q*1.62+vx*t*.785,cz+uz*q*1.62+vz*t*.785)); }      // gW: il suolo più alto lungo la facciata ovest; gB: il più basso sotto la cisterna
     var yT=gW+.69-Y0, yB=gB-.04-Y0, yN=gW-Y0, CATINO=RM.col(0x6a453b);      // CATINO: la fonte dice solo «intonacato di rosso»; la tinta, un rosso spento, è nostra
     if(CIS_ROTTA) CIS_Q={yN:yN, yT:yT};
     B.dentro(cx-X,0,cz-Z,ca,function(B){
       var hM=yT-yB, hI=yT-.12-yB;      // muri di fuori fino alla cresta; muri di dentro sotto la copertura piana (le volte riempite fino alla cresta, fig. 16)
       if(CIS_ROTTA){ cisternaRotta(B,yB,yN,yT,MT,CATINO); return; }      // dal 600 la rovina (cisternaRotta, dopo l'elenco M)
-      B.scatola(2.72,hM,.115,0,yB,-.8025,MT).scatola(2.72,hM,.275,0,yB,.7225,MT).scatola(.12,hM,1.33,-1.3,yB,-.08,MT).scatola(.12,hM,1.33,1.3,yB,-.08,MT);      // i muri di fuori: nord-est 1,15 m, sud-ovest 2,75 m (le nicchie profonde 1,1), testate 1,2 m (misure prese sulle camere di OpenStreetMap)
-      B.scatola(2.48,hI,.15,0,yB,-.08,MT);      // il muro lungo fra le due file
-      [-.78,-.26,.26,.78].forEach(function(x){ B.scatola(.12,hI,.59,x,yB,-.45,MT).scatola(.12,hI,.59,x,yB,.29,MT); });      // i muri fra le cinque file, ai due lati del muro lungo (non lo attraversano): camere di 5,9 x 4,0 m
-      B.scatola(2.48,.12,1.33,0,yT-.12,-.08,MT);      // la copertura piana: quando la rovina la apre, si vedono le camere
-      for(var r=-2;r<=2;r++){ B.vano(r*.52,yN,.866,1,0,.3,.61);      // le nicchie della facciata ovest (z locale +: verso sud-ovest), alte 6,1 m dal suolo
-        for(var k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.868],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.868],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.868],CATINO); } }      // il catino rosso
+      B.scatola(3.24,hM,.115,0,yB,-.7275,MT).scatola(3.24,hM,.24,0,yB,.665,MT).scatola(.12,hM,1.215,-1.56,yB,-.0625,MT).scatola(.12,hM,1.215,1.56,yB,-.0625,MT);      // i muri di fuori: nord-est 1,15 m, facciata ovest 2,40 m (Palladino), testate 1,2 m (OpenStreetMap). Prima nord-est 1,15 e ovest 2,75 su 17,2 m
+      B.scatola(3.0,hI,.115,0,yB,-.0625,MT);      // il muro lungo fra le due file, 1,15 m (Palladino; prima 1,5)
+      [-1.04,-.52,0,.52,1.04].forEach(function(x){ B.scatola(.12,hI,.55,x,yB,-.395,MT).scatola(.12,hI,.55,x,yB,.27,MT); });      // i muri fra le sei file, ai due lati del muro lungo (non lo attraversano): camere di 5,5 x 4,0 m (prima cinque file di 5,9 x 4,0)
+      B.scatola(3.0,.12,1.215,0,yT-.12,-.0625,MT);      // la copertura piana: quando la rovina la apre, si vedono le camere
+      for(var r=-2.5;r<=2.5;r++){ B.vano(r*.52,yN,.791,1,0,.3,.61);      // le sei nicchie della facciata ovest (z locale +: verso sud-ovest), alte 6,1 m dal suolo, una per camera (Palladino, fig. 3)
+        for(var k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.793],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.793],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.793],CATINO); } }      // il catino rosso
     });
  }},
  /* I viali del parco Sessoriano (giro B bis): voce a sé perché, lasciato il parco, si coprano d'erba (abbandonato dal 537) e spariscano sotto il prato (640: anni scelti, come per gli altri horti) */
@@ -5284,15 +5291,19 @@ var M=[
     [-1.6,-1.2,-.75,-.1,.15,.55,1.0,1.35,1.7].forEach(function(u){ vF2(u,g(u,VF)+.31,.08,.1,true); });      // le finestre del piano di sopra
  }},
  /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; termeElena, dopo l'elenco): nella valletta a ovest della cisterna, dentro il parco del palazzo (Lanciani). */
- {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:237.826, z:28.884, ry:-.74360, fa:function(B){ termeElena(B); }}      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var)
+ {id:'termeelena', nome:'Terme Eleniane', etichetta:'Terme Eleniane', x:238.431, z:27.967, ry:-.74360, fa:function(B){ termeElena(B); }}      // gli stessi numeri di TEL_X, TEL_Z, TEL_RY (qui l'elenco nasce prima di quelle var); 11 dicembre 2026 (Eleniane 2): 11 m più a nord-est, sulla pianta di Colini (prima 237,826; 28,884)
 ];
 /* Le terme Eleniane (10 dicembre 2026, Sessorio, punto 9; fascicoli src/testi/dossier/terme-e-vie.md, sezioni 8 bis e S6, e sessorio.md, tabella unica; tabella dei corpi in
    src/testi/topografia-fonti.md, «Terme Eleniane, costruzione»). La pianta è quella di Palladio (Bertotti Scamozzi, tav. XVII, la pianta di sopra), che Lanciani posò sui ruderi
    della vigna Conti (Forma Urbis, tavv. 31 e 32; Palladino 1996 conferma): riportata qui con sei punti sulle due tavole riportate (scarti 0,8-2,8 m; il riporto delle tavole
    sbaglia di 12-20 m). Le coordinate dei corpi sono in pixel del ritaglio della pianta (src/prove/gsess/punto9/zpal.png): TEL_S unità per pixel, origine nel pixel (530, 430);
    x locale = destra della pianta (42,6 gradi a sud di est), z locale = giù nella pianta (verso sud-ovest). Il «su» della pianta guarda a nord-est, verso la facciata della
-   cisterna: è l'ingresso a est di Palladino. Altezze, volte, aperture, colonne: schema (detto in scheda). I muri seguono il suolo a tratti di 5 m (il terreno non si tocca). */
-var TEL_X=237.826, TEL_Z=28.884, TEL_RY=-.74360, TEL_S=.0077331;
+   cisterna: è l'ingresso a est di Palladino. Altezze, volte, aperture, colonne: schema (detto in scheda). I muri seguono il suolo a tratti di 5 m (il terreno non si tocca).
+   11 dicembre 2026 (giro «Eleniane 2»; fascicolo terme-e-vie.md, S6, «Fig. 1 di Palladino», e src/testi/topografia-fonti.md, «Terme Eleniane, il posto sulla pianta di
+   Colini»): la pianta di Colini (1955, in Palladino 1996, fig. 1) ha scala e nord e porta terme e cisterna sullo stesso foglio; conferma verso e misure di questa posa (TEL_RY e
+   TEL_S non toccati) e dà il centro dell'ingombro dei muri 29,7 m a ovest e 43,2 a sud del centro della cisterna di sei file: (238,17; 27,65), errore circa 4 m. Il centro
+   (pixel 477,5; 422,5 della pianta) stava a (237,57; 28,57): spostato di 6,05 m a est e 9,17 a nord (prima TEL_X 237,826, TEL_Z 28,884) */
+var TEL_X=238.431, TEL_Z=27.967, TEL_RY=-.74360, TEL_S=.0077331;
 var TEL_CORPI=[      // [x0, x1, y0, y1 in pixel della pianta; muri sopra il suolo più alto; volta: 'c' crociere, 'u' a botte lungo x, 'v' a botte lungo z, 'u2' due botti lungo x]
   [165,525,55,355,1.45,'c'],      // il frigidario: la sala a sei crociere su pilastri e colonne (Palladino: «grande frigidario ornato di colonne»)
   [165,525,356,499,1.0,'u'],      // la sala lunga fra il frigidario e le sale calde (nella pianta la volta di traverso «75 7»)
@@ -5307,6 +5318,8 @@ function termeElenaDentro(x,z,m){ var c=Math.cos(TEL_RY), s=Math.sin(TEL_RY), dx
   a=telL(205,745); if(Math.hypot((u-a[0])/(.773+m),(v-a[1])/(.464+m))<1) return true;      // l'abside del calidario
   a=telL(940,560); if(Math.hypot(u-a[0],v-a[1])<.464+m) return true;      // l'abside in fondo alla fila
   a=telL(150,20); b=telL(540,55); if(u>a[0]-m&&u<b[0]+m&&v>a[1]-m&&v<b[1]+m) return true;      // il colonnato dell'ingresso
+  a=telL(525,55); b=telL(944,55); if(u>a[0]-m&&u<b[0]+m&&Math.abs(v-a[1])<.03+m) return true;      // 11 dicembre 2026: i due muri del recinto a est del frigidario (Colini)
+  a=telL(940,51); b=telL(940,501); if(v>a[1]-m&&v<b[1]+m&&Math.abs(u-a[0])<.03+m) return true;
   a=telL(335,790); b=telL(915,815); return u>a[0]-m&&u<b[0]+m&&v>a[1]-m&&v<b[1]+m; }      // il colonnato della fila
 function termeElena(B){
   var X=TEL_X, Z=TEL_Z, c=Math.cos(TEL_RY), s=Math.sin(TEL_RY), Y0=RM.hGrezza(X,Z)-.1, PICC=!!RM.piccolo, MT=P.mattone, VT=P.cocci, PASSO=PICC?1:.5, PI=Math.PI;      // VT: il dorso delle volte, di cocciopesto (schema)
@@ -5315,7 +5328,7 @@ function termeElena(B){
   function muro(u0,v0,u1,v1,yT,col){ var L=Math.hypot(u1-u0,v1-v0), n=Math.max(1,Math.ceil(L/PASSO)), k;      // una parete dal suolo (piede 2 cm sotto, a tratti) fino a yT; faccia a destra del verso (u0,v0) -> (u1,v1)
     for(k=0;k<n;k++){ var ua=u0+(u1-u0)*k/n, va=v0+(v1-v0)*k/n, ub=u0+(u1-u0)*(k+1)/n, vb=v0+(v1-v0)*(k+1)/n;
       B.quad([ua,g(ua,va)-.002,va],[ub,g(ub,vb)-.002,vb],[ub,yT,vb],[ua,yT,va],col||MT); } }
-  function archi(u0,v0,u1,v1,yb,quanti,h,w){ if(!PICC) B.aperture(u0,v0,u1,v1,quanti,yb,h,w); }      // i grandi archi dei muri (Giovannoli 1615, detto da Palladino: non guardato); posti e misure schema
+  function archi(u0,v0,u1,v1,yb,quanti,h,w){ if(!PICC) B.aperture(u0,v0,u1,v1,quanti,yb,h,w); }      // i grandi archi dei muri: schema, numero, posti e misure (11 dicembre 2026: per l'alzato nessuna fonte sicura; l'incisione di Giovannoli non si usa)
   function catino(r,sx,sy,sz,x,y,z,phi0){ var q=new THREE.SphereGeometry(1,PICC?6:10,PICC?3:5,phi0,PI,0,PI/2); q.scale(sx*r,sy*r,sz*r); q.translate(x,y,z); B.geo(q,VT); }      // mezza cupola (le absidi)
   TEL_CORPI.forEach(function(q,i){ var a=telL(q[0],q[2]), b=telL(q[1],q[3]), u0=a[0], v0=a[1], u1=b[0], v1=b[1], w=u1-u0, d=v1-v0, um=(u0+u1)/2, vm=(v0+v1)/2;
     var yb=gMax(u0,v0,u1,v1), yT=yb+q[4], rr=q[5]==='c'?w/6:q[5]==='u'?d/2:q[5]==='v'?w/2:d/4, yW=yT+.4*rr;      // yW: i muri salgono sopra l'imposta per i rinfianchi delle volte (piano di cocciopesto), e da fuori della volta si vede solo la parte alta (schema)
@@ -5349,6 +5362,13 @@ function termeElena(B){
     B.scatola(b[0]-a[0]-e,.07,.12,(a[0]+b[0])/2,yb+h,m,P.travertino); }
   colonnato(150,540,37,20,54,PICC?4:8,.66,.05);
   colonnato(335,915,803,791,815,PICC?6:14,.56,.045);
+  /* 11 dicembre 2026 (Eleniane 2): il recinto a est del frigidario, che la pianta di Colini (1955, in Palladino 1996, fig. 1) disegna a linea sottile, circa 30 x 30 m: riportato
+     sulla pianta di Palladio cade nell'angolo fra il frigidario e la fila (pixel 525-940 x 55-501), col lato nord-est sulla fronte del frigidario. Forse un cortile; che cosa fosse
+     le fonti lette non lo dicono. Qui due muri bassi, spessi 60 cm e alti 2,5 m sopra il suolo più alto: altezza, spessore e niente porte sono schema (detto in scheda) */
+  function recinto(px0,py0,px1,py1){ var a=telL(px0,py0), b=telL(px1,py1), L=Math.hypot(b[0]-a[0],b[1]-a[1]), nx=-(b[1]-a[1])/L*.03, nz=(b[0]-a[0])/L*.03, yT=gMax(a[0],a[1],b[0],b[1])+.25;
+    muro(a[0]+nx,a[1]+nz,b[0]+nx,b[1]+nz,yT); muro(b[0]-nx,b[1]-nz,a[0]-nx,a[1]-nz,yT);      // le due facce: muro() fa la faccia a destra del verso
+    B.quad([a[0]+nx,yT,a[1]+nz],[b[0]+nx,yT,b[1]+nz],[b[0]-nx,yT,b[1]-nz],[a[0]-nx,yT,a[1]-nz],MT); }      // la cresta
+  recinto(525,55,944,55); recinto(940,51,940,501);      // il lato nord-est e quello sud-est (4 pixel in più all'angolo: metà dello spessore)
 }
 /* L'aula del concilio di Leone III (giro «Basiliche ter», 7 dicembre 2026) NON è nel modello: la «Aula Concilii» della ICHNOGRAPHIA di Rasponi (1656, n432), riportata sulla scena
    (scarto 6-14 m), cade attraverso la via 13 (via del Laterano, il cardine dei Castra Nova), che in src/roma/genera.mjs non ha un anno di fine: una sala sopra la via peggiorava il
@@ -5433,7 +5453,9 @@ function aulaSess(B,chiesa){
    stanno a 46,50-47,15 m e le volte a 47,00-47,15: i muri sono in piedi quasi fino alla cima, le volte sono cadute. La facciata ovest resta per 21,8 m con quattro nicchie, il
    capo nord rasato. Nel modello: niente copertura, le camere scoperte; le creste più basse di 0-65 cm a tratti (S, dentro le quote della fig. 16); la fila di nord-ovest rasa
    a 1,5 m sopra il suolo a ovest (S: la fonte dice solo «rasata»), senza la sua nicchia; le altre quattro nicchie intere, coi catini rossi. Le due volte di oggi non sono
-   antiche: nel modello anche quelle camere sono scoperte (S). CIS_Q: le quote della facciata e della cresta, per il verde (VERDE_VIA) */
+   antiche: nel modello anche quelle camere sono scoperte (S). CIS_Q: le quote della facciata e della cresta, per il verde (VERDE_VIA).
+   11 dicembre 2026 (Eleniane 2): con sei file le rase sono DUE, le camere 9-12 di Palladino (fig. 3: a solo contorno), con le loro due nicchie; le quattro file di
+   sud-est e le quattro nicchie come prima */
 var CIS_ROTTA=false, CIS_Q=null;
 function cisternaRotta(B,yB,yN,yT,MT,CATINO){
   var hR=yN+.15, f, r, k;
@@ -5443,13 +5465,14 @@ function cisternaRotta(B,yB,yN,yT,MT,CATINO){
       B.quad([a,yB,zf],[b,yB,zf],[b,t,zf],[a,t,zf],MT).quad([b,yB,zb],[a,yB,zb],[a,t,zb],[b,t,zb],MT).quad([a,t,zf],[b,t,zf],[b,t,zb],[a,t,zb],MT);
       if(i<n-1){ var u=tops[i+1], lo=Math.min(t,u), hi=Math.max(t,u); if(hi-lo>.002){ if(t>u) B.quad([b,lo,zf],[b,lo,zb],[b,hi,zb],[b,hi,zf],MT); else B.quad([b,lo,zb],[b,lo,zf],[b,hi,zf],[b,hi,zb],MT); } } }
     B.quad([xs[0],yB,zb],[xs[0],yB,zf],[xs[0],tops[0],zf],[xs[0],tops[0],zb],MT).quad([xs[n],yB,zf],[xs[n],yB,zb],[xs[n],tops[n-1],zb],[xs[n],tops[n-1],zf],MT); }
-  var X5=[-1.36,-.78,-.26,.26,.78,1.36], XI=[-1.24,-.78,-.26,.26,.78,1.24], tNE=[hR], tSW=[hR], tM=[hR];
+  var X5=[-1.62,-1.04,-.52,0,.52,1.04,1.62], XI=[-1.5,-1.04,-.52,0,.52,1.04,1.5], tNE=[hR,hR], tSW=[hR,hR], tM=[hR,hR];      // 11 dicembre 2026 (Eleniane 2): sei file, le DUE di nord-ovest rase (le camere 9-12 di Palladino); le quattro di sud-est con le creste di prima
   for(f=1;f<5;f++){ tNE.push(yT-calo(f,1,.065)); tSW.push(yT-calo(f,2,.05)); tM.push(yT-.12-calo(f,3,.06)); }      // la facciata ovest scende al più 50 cm: resta sopra la chiave delle nicchie (6,0 m)
-  muro(X5,-.8025,.115,tNE); muro(X5,.7225,.275,tSW); muro(XI,-.08,.15,tM);      // i muri lunghi: nord-est, sud-ovest (la facciata), quello fra le due file
-  B.scatola(.12,hR-yB,1.33,-1.3,yB,-.08,MT).scatola(.12,yT-calo(9,4,.06)-yB,1.33,1.3,yB,-.08,MT);      // le testate: quella di nord-ovest rasa
-  [-.78,-.26,.26,.78].forEach(function(x,i){ B.scatola(.12,yT-.12-calo(i,5,.06)-yB,.59,x,yB,-.45,MT).scatola(.12,yT-.12-calo(i,6,.06)-yB,.59,x,yB,.29,MT); });      // i muri fra le file
-  for(r=-1;r<=2;r++){ B.vano(r*.52,yN,.866,1,0,.3,.61);      // le quattro nicchie rimaste della facciata ovest, coi catini rossi
-    for(k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.868],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.868],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.868],CATINO); } }
+  muro(X5,-.7275,.115,tNE); muro(X5,.665,.24,tSW); muro(XI,-.0625,.115,tM);      // i muri lunghi: nord-est, sud-ovest (la facciata), quello fra le due file
+  B.scatola(.12,hR-yB,1.215,-1.56,yB,-.0625,MT).scatola(.12,yT-calo(9,4,.06)-yB,1.215,1.56,yB,-.0625,MT);      // le testate: quella di nord-ovest rasa
+  B.scatola(.12,hR-yB,.55,-1.04,yB,-.395,MT).scatola(.12,hR-yB,.55,-1.04,yB,.27,MT);      // il muro fra le due file rase, raso anche lui
+  [-.52,0,.52,1.04].forEach(function(x,i){ B.scatola(.12,yT-.12-calo(i,5,.06)-yB,.55,x,yB,-.395,MT).scatola(.12,yT-.12-calo(i,6,.06)-yB,.55,x,yB,.27,MT); });      // i muri fra le file
+  for(r=-.5;r<=2.5;r++){ B.vano(r*.52,yN,.791,1,0,.3,.61);      // le quattro nicchie rimaste della facciata ovest, coi catini rossi
+    for(k=0;k<6;k++){ var a0=Math.PI*k/6, a1=Math.PI*(k+1)/6; B.tri([r*.52,yN+.46,.793],[r*.52+.138*Math.cos(a0),yN+.46+.138*Math.sin(a0),.793],[r*.52+.138*Math.cos(a1),yN+.46+.138*Math.sin(a1),.793],CATINO); } }
 }
 /* Santa Croce senza tetto (10 dicembre 2026, Sessorio, punto 8 a; fascicolo src/testi/dossier/sessorio.md, tabella unica, «anni della chiesa», e decisione 10). Liber
    Pontificalis, vita di Gregorio II (715-731): la basilica era rimasta «multo … distecta tempore», a lungo senza tetto, e il papa la ricopre. Nel modello dal 650 al 725 (l'inizio
@@ -5508,7 +5531,7 @@ function corpiSessSE(B,Y0){
 }
 function sessW(u,v){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR); return [253.3+u*c+v*s, 47.6-u*s+v*c]; }      // dal riferimento dell'aula al mondo
 RM.sessorioIngombro=function(x,z,m){ var c=Math.cos(SESS_AR), s=Math.sin(SESS_AR), dx=x-253.3, dz=z-47.6, u=dx*c-dz*s, v=dx*s+dz*c;      // dentro una sala del palazzo (più il margine m)? per gli alberi e i viali del parco
-  var cu=(x-241.31)*.66+(z-23.527)*.7512, cv=-(x-241.31)*.7512+(z-23.527)*.66; if(Math.abs(cu)<1.36+m&&Math.abs(cv)<.86+m) return true;      // la cisterna (10 dicembre 2026: sul resto di OpenStreetMap, 27,2 x 17,2 m; prima 41 x 18 m, 30 m più a sud)
+  var cu=(x-241.1384)*.66+(z-23.3317)*.7512, cv=-(x-241.1384)*.7512+(z-23.3317)*.66; if(Math.abs(cu)<1.62+m&&Math.abs(cv)<.785+m) return true;      // la cisterna (11 dicembre 2026, Eleniane 2: sei file, 32,4 x 15,7 m; il 10 dicembre sul resto di OpenStreetMap, 27,2 x 17,2 m; prima 41 x 18 m, 30 m più a sud)
   if(Math.hypot(x-POR.cx,z-POR.cz)<1.5+m) return true;      // 10 dicembre 2026 (punto 4): il capo circolare della porticus
   return [[-5.219,-1.959,-1.1,-.05],[-1.959,1.959,-1.238,1.238],[-3.419,-2.069,-1.6,-1.1],[1.1,3.8,-2.38,-1.46],[1.959,4.371,-.6,1.188],[-3.3,28.831,1.138,2.738]].some(function(r){ return u>r[0]-m&&u<r[1]+m&&v>r[2]-m&&v<r[3]+m; }); };      // punto 4: le sale ovest più strette, il battistero fino al muro della porticus, la porticus      // 10 dicembre 2026 (punto 5): l'aula di fuori di Krautheimer, le sale a ovest 1,19 m più in là, l'abside con la cappella e il vano absidato (prima l'aula 36,5 x 22 nello stesso rettangolo delle sale)
 
@@ -6642,8 +6665,8 @@ function statoUno(o,anno){
   var VERDE_VIA={
     castrensemura:function(e,anno){ if(anno<600||!CAS_HB) return false; var t=Math.atan2(e.l[1]/3.9,e.l[0]/4.43)-Math.PI/40, k=Math.floor((((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI/40))%40;
       return CAS_HB[k]<2 && e.y>CAS_HB[k]+CAS_DY+.03; },
-    sessoriopalazzo:function(e,anno){ if(anno<600||!CIS_Q) return false; var x=e.l[0]+253.3-241.31, z=e.l[1]+47.6-23.527, cu=x*.66+z*.7512, cv=-x*.7512+z*.66;      // nel riferimento della cisterna (sessorioIngombro)
-      if(Math.abs(cu)>1.42||Math.abs(cv)>.92) return false; if(cu<-.78) return e.y>CIS_Q.yN+.18; return e.h==null && e.y>CIS_Q.yT-.2; }      // la fila rasa di nord-ovest: via tutto sopra il moncone; altrove via i cespugli sulla copertura caduta, l'edera dei muri resta
+    sessoriopalazzo:function(e,anno){ if(anno<600||!CIS_Q) return false; var x=e.l[0]+253.3-241.1384, z=e.l[1]+47.6-23.3317, cu=x*.66+z*.7512, cv=-x*.7512+z*.66;      // nel riferimento della cisterna (sessorioIngombro; 11 dicembre 2026: sei file)
+      if(Math.abs(cu)>1.68||Math.abs(cv)>.845) return false; if(cu<-.52) return e.y>CIS_Q.yN+.18; return e.h==null && e.y>CIS_Q.yT-.2; }      // le due file rase di nord-ovest: via tutto sopra il moncone; altrove via i cespugli sulla copertura caduta, l'edera dei muri resta
   };
   function senzaTetto(o,e,rv){ var t=rv&&rv.t||0; if(t<.3 || e.y<o.alto*.6) return false;      // giro 4c: dove il tetto lasciato cade lo shader toglie anche il piano in cima ai muri (uTetto); il verde che ci stava sopra resterebbe sospeso: se ne va con la stessa misura
     var h=Math.abs(Math.sin(e.l[0]*12.9898+e.l[1]*78.233)*43758.5453)%1; return h<RM.sfuma(.3,1.5,t); }

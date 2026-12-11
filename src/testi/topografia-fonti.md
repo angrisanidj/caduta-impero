@@ -4450,3 +4450,25 @@ Passo b2 (11 dicembre 2026; consegna `src/prove/consegne/consegna-terme-1b2-trai
 
 **Prove (11 dicembre, 00:27-01:01).** Impronte delle maglie (vertici al millimetro) di Tito, Caracalla, Diocleziano, Nerone, Costantino, Agrippa, Eleniane, Colosseo, Ludus Magnus, Castra Misenatium e Sessorio identiche HEAD/albero in 300, 550, 800: `corpoTerme` non è toccata, il corpo nuovo è una funzione a parte (`corpoTraiano`). Suolo (punti ogni 5 m) e case (2.394, tutte le proprietà) identici. Teatro: nessun vertice di HEAD a sud del muro sud manca; mancano solo i vertici del recinto alto 15 m (ora 14,5) e la base del corpo vecchio. Facce sovrapposte della voce su griglia fissa (`facce-b1.js`): 101 -> 81 (12 fuori dal corpo, gli stessi di prima). Gente del luogo: 12 -> 22 figure, posate col raggio sulla maglia. Clic: da quattro lati e da terra il centro e quattro punti vicini aprono `traiano` (330, 800).
 
+## Terme Eleniane, il posto sulla pianta di Colini (dicembre 2026)
+
+Fonti: A. M. Colini (1955), pianta dell'area archeologica, in S. Palladino, MEFRA 108 (1996), fig. 1 (scala grafica 0-50-100 m e freccia del nord; immagine mandata dall'utente, fuori dal repository); Palladino 1996, fig. 3 (pianta della cisterna, camere 1-12) e pp. 862-867, 870-871; FOLD&R 124 (2008), fig. 17 (prospetto 1:100 della facciata, passo delle nicchie 5,17 m); OpenStreetMap, relazione 5306590 (angoli del resto, sezione «Cisterna delle terme Eleniane», punto 2). Letture nel fascicolo `src/testi/dossier/terme-e-vie.md`, S6. Riporto rifatto dal giro «Eleniane 2» (11 dicembre 2026), coi suoi punti: `src/prove/gsess/passi.md`, E2.
+
+| dato | fonte | modello prima | modello dopo | scarto |
+|---|---|---|---|---|
+| taratura della fig. 1 | scala: 0,4918 m per pixel; nord della freccia 29,9°, dei punti di controllo (Castrense, aula, cisterna) 28,8-29,3° | — | usati 29,9 e 29,3, media | 0,45 m sul risultato |
+| cisterna nella fig. 1 | angoli (190,8; 459,2), (253,3; 483), (242; 512,5), (180,3; 488,7); centro (216,6; 485,85); 32,9 x 15,4 m; asse a 140,8°; cinque croci, sei file; capo nord-ovest a sinistra in alto | — | — | fascicolo: centro (216,9; 485,6), 32,7 x 15,1 |
+| terme nella fig. 1 | quattro facce dei muri pieni (absidi e recinto esclusi), girate di 13,8°: 72,4 x 53,2 m; centro (207,73; 592,0) | 71,5 x 56,8 m (Palladio tarato su Lanciani) | invariato (TEL_S) | scala confermata |
+| dalla cisterna al centro delle terme | 52,4 m: 29,66 a ovest, 43,17 a sud (media dei due nord) | — | — | fascicolo 29,6 e 43,1 |
+| centro della cisterna di sei file | il centro delle cinque file spostato di una fila (2,6 m) a nord-ovest | (241,31; 23,527) | (241,1384; 23,3317) | — |
+| centro dell'ingombro delle terme | (238,17; 27,65) | (237,57; 28,57) | (238,171; 27,649) | prima 11,0 m; ora errore circa 4 m (riserva 898 chiusa) |
+| verso delle terme | asse lungo a 134° | 132,6° | invariato | 1,4° |
+| controllo | angoli del modello nuovo portati sulla fig. 1 (`src/prove/gsess/e2/sovrapposta.png`) | — | sui muri di Colini entro 0,5-1,5 m | — |
+| spazio fra cisterna e terme | 15-19,5 m dal frigidario (fig. 1, nel riferimento delle terme) | circa 22 m (fra le maglie) | 12,2-14,6 m al colonnato dell'ingresso (che Colini non disegna), 15-17 m al frigidario | — |
+| cisterna, file | dodici camere in due file di sei (fig. 3; fig. 1; Lanciani; Nolli); dieci per Sangallo; superstiti le 1-8, le quattro file a sud | cinque file | sei file; la nuova al capo nord-ovest; le quattro a sud-est sulle camere OSM di prima | — |
+| cisterna, lunghezza | 32,7 (fig. 1), 30,5 (fig. 3, scala piccola); passo 5,17 (prospetto 1:100) | 27,2 m | 32,4 m (sei file a 5,2) | — |
+| cisterna, larghezza | Palladino: lato sud 15,70 m, muri 1,15, facciata 2,40, camere «circa 6,00 x 4,00»; fig. 3 camere circa 5,6; Colini 15,1; OSM 16,3 (sud-est) e 18,3 (nord-ovest, capo raso) | 17,2 m (media dei due lati corti OSM; muri 1,15 / 1,5 / 2,75; camere 5,9) | 15,7 m; muri 1,15 / 1,15 / 2,40; camere 5,5 x 4,0; tenuta in mezzo al lato sud-est OSM | riserva 940 |
+| nicchie | una per camera (fig. 3), sei | cinque | sei (dal 600 quattro) | — |
+| recinto a est del frigidario | linea sottile, circa 30 x 30 m: angoli letti (242,63; 28,18) e (240,53; 30,39), cioè pixel (948; 83) e (942; 477) della pianta di Palladio | — | due muri bassi a schema sui pixel 525-944 x 55 e 940 x 51-501 | riserva 939 |
+| muro di cesura | da circa (248,0; 30,4) a circa (242,3; 41,9) (fig. 1; capo nord a 7 m dalla tav. 32 di Lanciani) | — | non disegnato: attraversa il viale d'ingresso | riserva 938 |
+

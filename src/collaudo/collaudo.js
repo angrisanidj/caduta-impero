@@ -380,7 +380,9 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
     var peg=0, dove=null, che='', gmin=Math.min.apply(null,cel.map(function(q){ return q.lo; })), soglia=gmin+Math.max(.3,(bb.max.y-bb.min.y)/3);      // una cella d'angolo che ha solo parti alte (il braccio di una statua, la cornice) non è un piede
     cel.forEach(function(q,j){ if(q.lo>1e8) return; var s=RM.hSuolo(q.x,q.z), su=sotto(q.x,q.z,q.lo);
       if(inAcqua(q.x,q.z)) return;      // nell'acqua (mulini, pile): il fondo non conta
-      if(j<4 && q.lo<=soglia && q.lo-su>.03 && q.lo-su>peg){ peg=q.lo-su; dove=q; che='sospeso'; }
+      if(j<4 && q.lo<=soglia && q.lo-su>.03 && q.lo-su>peg){      // 11 dicembre 2026 (riserva 943): il confine di una cella può tagliare una faccia e lasciarle solo vertici alti, col piede a pochi centimetri nella cella accanto (capo rotondo della porticus del Sessorio: piede a 1,6 cm, 3 cm sotto il suolo); non è sospeso se la stessa maglia ha un vertice entro 30 cm in pianta che tocca la superficie di sotto. Provato su HEAD nei sei anni: nessun caso di prima cambia
+        var tocca=false; for(var k2=0;k2<P.count && !tocca;k2+=st){ V.fromBufferAttribute(P,k2).applyMatrix4(W); if(V.y<=su+.03 && (V.x-q.x)*(V.x-q.x)+(V.z-q.z)*(V.z-q.z)<.0009) tocca=true; }
+        if(!tocca){ peg=q.lo-su; dove=q; che='sospeso'; } }
       else if(s-q.lo>.1 && s-q.lo-.1>peg){ peg=s-q.lo-.1; dove=q; che='sepolto'; } });
     if(dove) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
   K['appoggio.monumenti']=chiudi(CM,0);

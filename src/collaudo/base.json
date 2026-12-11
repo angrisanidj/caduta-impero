@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T00:06:05.150Z",
- "commit": "f265b11",
- "costruzione_ms": 23843,
+ "quando": "2026-12-11T00:59:22.450Z",
+ "commit": "e9d9e85",
+ "costruzione_ms": 24098,
  "anni": {
   "235": {
    "anno": 235,
@@ -2560,7 +2560,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 72,
+     "n": 71,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -3312,15 +3312,6 @@
        "dove": "Colonna di Marco Aurelio",
        "monumento": "colonnamarco",
        "tipo": "sepolto"
-      },
-      {
-       "x": 469.6,
-       "z": 180.7,
-       "che": "Colosso del Sole (come: colosseo): sospeso di 52 cm",
-       "quanto": 52,
-       "dove": "Colosso del Sole",
-       "monumento": "colosso",
-       "tipo": "sospeso"
       },
       {
        "x": 2409.8,
@@ -7417,16 +7408,16 @@
     }
    },
    "tempi": {
-    "prepara": 1410,
-    "strade": 590,
-    "piani": 217,
-    "acquedotti": 20,
-    "appoggio": 206,
-    "scale": 120,
-    "ingressi": 47,
-    "ingombri": 578,
-    "facce": 210,
-    "gente": 225
+    "prepara": 1663,
+    "strade": 596,
+    "piani": 164,
+    "acquedotti": 13,
+    "appoggio": 105,
+    "scale": 63,
+    "ingressi": 55,
+    "ingombri": 546,
+    "facce": 182,
+    "gente": 171
    },
    "dati": {
     "tappe": 59,
@@ -7441,13 +7432,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1881369,
-    "programmi": 68,
+    "triangoli": 1880991,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4291
+   "ms": 4080
   },
   "300": {
    "anno": 300,
@@ -10006,7 +9997,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 72,
+     "n": 71,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10758,15 +10749,6 @@
        "dove": "Colonna di Marco Aurelio",
        "monumento": "colonnamarco",
        "tipo": "sepolto"
-      },
-      {
-       "x": 469.6,
-       "z": 180.7,
-       "che": "Colosso del Sole (come: colosseo): sospeso di 52 cm",
-       "quanto": 52,
-       "dove": "Colosso del Sole",
-       "monumento": "colosso",
-       "tipo": "sospeso"
       },
       {
        "x": 2409.8,
@@ -14878,16 +14860,16 @@
     }
    },
    "tempi": {
-    "prepara": 1226,
-    "strade": 604,
-    "piani": 202,
-    "acquedotti": 13,
-    "appoggio": 119,
-    "scale": 55,
-    "ingressi": 42,
-    "ingombri": 511,
-    "facce": 185,
-    "gente": 231
+    "prepara": 1443,
+    "strade": 592,
+    "piani": 133,
+    "acquedotti": 11,
+    "appoggio": 107,
+    "scale": 61,
+    "ingressi": 44,
+    "ingombri": 494,
+    "facce": 170,
+    "gente": 224
    },
    "dati": {
     "tappe": 59,
@@ -14902,13 +14884,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2105176,
-    "programmi": 68,
+    "triangoli": 2104798,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3754
+   "ms": 3834
   },
   "410": {
    "anno": 410,
@@ -17504,7 +17486,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 76,
+     "n": 75,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -18283,15 +18265,6 @@
        "dove": "Colonna di Marco Aurelio",
        "monumento": "colonnamarco",
        "tipo": "sepolto"
-      },
-      {
-       "x": 469.6,
-       "z": 180.7,
-       "che": "Colosso del Sole (come: colosseo): sospeso di 52 cm",
-       "quanto": 52,
-       "dove": "Colosso del Sole",
-       "monumento": "colosso",
-       "tipo": "sospeso"
       },
       {
        "x": 2409.8,
@@ -19472,16 +19445,16 @@
     }
    },
    "tempi": {
-    "prepara": 1492,
-    "strade": 749,
-    "piani": 165,
-    "acquedotti": 13,
-    "appoggio": 101,
-    "scale": 67,
-    "ingressi": 48,
-    "ingombri": 491,
-    "facce": 172,
-    "gente": 154
+    "prepara": 1656,
+    "strade": 633,
+    "piani": 204,
+    "acquedotti": 10,
+    "appoggio": 98,
+    "scale": 68,
+    "ingressi": 46,
+    "ingombri": 462,
+    "facce": 166,
+    "gente": 124
    },
    "dati": {
     "tappe": 59,
@@ -19496,13 +19469,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2193462,
+    "triangoli": 2193084,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3922
+   "ms": 3958
   },
   "550": {
    "anno": 550,
@@ -24482,16 +24455,16 @@
     }
    },
    "tempi": {
-    "prepara": 1187,
-    "strade": 480,
-    "piani": 128,
-    "acquedotti": 8,
-    "appoggio": 105,
-    "scale": 75,
-    "ingressi": 73,
-    "ingombri": 627,
-    "facce": 223,
-    "gente": 22
+    "prepara": 1314,
+    "strade": 466,
+    "piani": 139,
+    "acquedotti": 9,
+    "appoggio": 103,
+    "scale": 89,
+    "ingressi": 48,
+    "ingombri": 468,
+    "facce": 170,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -24506,13 +24479,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2801142,
+    "triangoli": 2800764,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3387
+   "ms": 3209
   },
   "800": {
    "anno": 800,
@@ -29855,16 +29828,16 @@
     }
    },
    "tempi": {
-    "prepara": 1563,
-    "strade": 451,
-    "piani": 184,
-    "acquedotti": 12,
-    "appoggio": 98,
-    "scale": 70,
-    "ingressi": 60,
-    "ingombri": 479,
-    "facce": 168,
-    "gente": 16
+    "prepara": 1382,
+    "strade": 536,
+    "piani": 137,
+    "acquedotti": 10,
+    "appoggio": 94,
+    "scale": 57,
+    "ingressi": 50,
+    "ingombri": 463,
+    "facce": 163,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -29879,13 +29852,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 3063140,
+    "triangoli": 3062762,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3843
+   "ms": 3730
   },
   "852": {
    "anno": 852,
@@ -35758,16 +35731,16 @@
     }
    },
    "tempi": {
-    "prepara": 1391,
-    "strade": 525,
-    "piani": 149,
-    "acquedotti": 14,
-    "appoggio": 104,
-    "scale": 54,
-    "ingressi": 71,
-    "ingombri": 498,
-    "facce": 208,
-    "gente": 25
+    "prepara": 1436,
+    "strade": 489,
+    "piani": 146,
+    "acquedotti": 9,
+    "appoggio": 89,
+    "scale": 77,
+    "ingressi": 60,
+    "ingombri": 491,
+    "facce": 165,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -35782,18 +35755,18 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 3082824,
+    "triangoli": 3082422,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3972
+   "ms": 3816
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18283,
+  "ms": 18072,
   "errori": 0,
   "testi": []
  },

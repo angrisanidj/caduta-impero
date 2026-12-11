@@ -1208,6 +1208,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: nelle tavole il corpo e le esedre di nord stanno 10-19 metri più a est: forse il recinto è spostato (riserva 932); la natatio letta è 57 x 52 m contro «circa 80 x 60» (933); le esedre grandi dei fianchi e i corpi d'angolo non ci sono (934); le altezze sono di Palladio (935); la faccia dei muri di sostegno è uno schema e il muro curvo sotto il teatro, con le arcate, da sud-est ricorda un anfiteatro (936); nell'800 le facce in ombra restano brune scure come il resto della città (937).
 - Non provato: iPhone vero; banco dei tempi a coppie; le scene delle tappe una per una; il cruscotto e le viste di «Prima e dopo» sull'Oppio (non guardate una per una).
 
+## 139. Terme Eleniane e cisterna sulla pianta di Colini (11 dicembre)
+
+- **Che cosa è cambiato**: le terme Eleniane stanno 11 metri più a nord-est, verso la cisterna, dove le mette la pianta di Colini (1955), che ha la scala e il nord; forma, misure e verso non cambiano. La cisterna ha sei file di due camere (dodici) invece di cinque: la fila in più è al capo nord-ovest; è lunga 32 metri e larga 15,7 invece di 17,2, e la facciata verso le terme ha sei nicchie. Dal 600 sono rase le due file di nord-ovest; restano quattro nicchie. A est del frigidario, nell'angolo vuoto fra il frigidario e la fila delle sale calde, due muri bassi chiudono un recinto di circa 30 metri (Colini lo disegna a linea sottile: a schema). Le schede dicono quando furono fondate secondo Palladino (fra il 226 e il 235, con l'acqua dell'acquedotto Alessandrino) e le tre opinioni sul rapporto col palazzo.
+- Dove: 330 e 600 dall'alto sul parco; a piedi fra le terme e la cisterna, lungo la facciata con le nicchie (330: sei; 800: quattro); da est e da sud a 100 metri; la scheda delle terme e quella della cisterna.
+- Non a posto: il muro di cesura verso la piazza di Santa Croce non c'è, perché taglierebbe il viale (riserva 938); il recinto è uno schema (939); la cisterna è larga quanto dice Palladino, il contorno di OpenStreetMap dà 16,3-18,3 metri (940); le due file perse sono ricostruite dalle piante (941); da ovest le terme coprono la facciata della cisterna, e un clic lì apre le terme (942); il collaudo conta un caso in più, un falso «sospeso» sul capo rotondo della porticus, nato dal confine delle sue celle (943); il terreno resta piano (867, 902); l'alzato delle terme resta uno schema.
+- Non provato: iPhone vero; banco dei tempi a coppie; le scene delle tappe una per una.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
