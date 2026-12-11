@@ -63,7 +63,7 @@ async function apri(){ const pg=await collega(); ws=new WebSocket(pg.webSocketDe
   await new Promise(r=>ws.onopen=r);
   await manda('Runtime.enable'); await manda('Log.enable'); await manda('Page.enable');
   await manda('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
-  const t=Date.now(); await manda('Page.navigate',{url:'http://127.0.0.1:'+PORTA+'/?qualita=media&riquadri=0#300'});
+  const t=Date.now(); await manda('Page.navigate',{url:'http://127.0.0.1:'+PORTA+'/?qualita=media&riquadri=0&scene=sempre#300'});      // scene=sempre (11 dicembre 2026): le scene delle tappe si accendono da sole nel loro anno, come prima delle scene su richiesta
   for(let k=0;k<240;k++){ await new Promise(r=>setTimeout(r,500)); try{ if(await valuta('!!(window.RM&&RM.disegnata&&window.RM_pagina&&RM.frame&&RM.scene)',5000)) break; }catch(e){} if(k===239) throw new Error('La pagina non finisce di caricarsi'); }
   const costruzione=Date.now()-t;
   await valuta("new Promise(function(r,e){ var s=document.createElement('script'); s.src='src/collaudo/collaudo.js?'+Date.now(); s.onload=function(){ r(1); }; s.onerror=e; document.head.appendChild(s); })");

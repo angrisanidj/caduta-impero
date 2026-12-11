@@ -16,7 +16,9 @@
 var RM=window.RM, D=window.RM_DATI;
 if(!RM||RM.guasto||!RM.scene) return;
 var moduliPrima=RM.moduli.length;      // i moduli di questo file: alla fine si applicano all'anno d'apertura (più sotto, «la tappa d'apertura»)
-var P=RM.P, rnd=RM.casuale(312);
+/* rnd: la sequenza dei numeri a caso del file, la stessa di RM.casuale(312) (js/base.js), con lo stato leggibile e riscrivibile (rnd.stato): serve alle scene costruite quando servono (più sotto, «scene a richiesta») */
+function filo(seme){ var s=seme>>>0; function f(){ s=(s+0x6D2B79F5)>>>0; var t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; } f.stato=function(v){ if(v!=null) s=v>>>0; return s; }; return f; }
+var P=RM.P, rnd=filo(312);
 var C={ rosso:RM.col(0x9a2f2a), grigio:RM.col(0x7b7f86), ferro:RM.col(0xa9adb3), tunica:RM.col(0xd9cfbf), pelle:RM.col(0xb98a6a), oro:RM.col(0xd4ae55), porpora:RM.col(0x6b2a5a),
         bianco:RM.col(0xeee8dc), cavalloB:RM.col(0x6b4a33), cavalloC:RM.col(0x9c8a74), folla:[RM.col(0xb5543e),RM.col(0x8c7a5b),RM.col(0xc9b48a),RM.col(0x6f7f6a),RM.col(0x9c6a48),RM.col(0xd8cdb6)] };
 
@@ -44,8 +46,9 @@ var SAGOME={};
 function sagoma(o,col){
   var v=o&&o.v?(typeof o.v==='string'?RM.VESTI[o.v]:o.v):null, lunga=v?v.orlo<.2:(o&&(o.f===2||o.f===3)), mt=v&&v.manto&&v.manto.t, sopra=v?((v.manto&&v.manto.col)||(v.velo&&v.velo.col)||null):(o&&o.f===1?(o.sopra||V_LANA):o&&o.f===2?(o.velo||V_VELO):null);
   var tutto=mt==='paenula'||mt==='lungo'||mt==='planeta'||mt==='toga'||mt==='toga3', corpo=col, alto=sopra||col, basso=tutto&&sopra?sopra:corpo, sol=v&&v.lancia;
-  var ch=[lunga?1:0,hex(corpo),hex(alto),hex(basso),sol?hex(v.scudo.col||C.grigio):'',v&&v.elmo?1:0].join('|');
+  var ch=[lunga?1:0,esatto(corpo),esatto(alto),esatto(basso),sol?esatto(v.scudo.col||C.grigio):'',v&&v.elmo?1:0,v&&v.velo?esatto(v.velo.col):''].join('|');      // colori esatti (11 dicembre 2026, scene a richiesta): con hex due tinte a meno di 1/255 prendevano la sagoma di chi era venuto prima, e il risultato dipendeva dall'ordine in cui si costruiscono le scene
   if(SAGOME[ch]) return SAGOME[ch];
+  if(PARTE_DI) (PARTE_DI.sagome||(PARTE_DI.sagome=[])).push(ch);      // nata con una scena a richiesta: se ne va con lei
   var y0=lunga?.004:.045, gambe=C.pelle.clone().multiplyScalar(.8), pr=[[.0195,y0],[.0162,.095],[.0178,.13],[.0135,.143],[.005,.149]];
   var g=new THREE.LatheGeometry(pr.map(function(q){ return new THREE.Vector2(q[0],q[1]); }),5,Math.PI).toNonIndexed(); g.scale(1,1,.74); g.computeVertexNormals();
   var p=g.attributes.position, cc=new Float32Array(p.count*3), i;
@@ -127,7 +130,8 @@ function voce(B,x,y,z,d,s,peso){
   if(!VIC||VIC.B!==B){ s(B); return; }
   var m=B.pila[B.pila.length-1].clone(); VIC.voci.push({m:m, p:new THREE.Vector3(x,y,z).applyMatrix4(m), d:d, s:s, peso:peso||1});
 }
-function parte(nome,q){ var L=PARTI[nome]||(PARTI[nome]=[]); q.n=nParti++;
+var PARTE_DI=null;      // la scena a richiesta che si sta costruendo: le sue parti si tolgono quando la si lascia andare
+function parte(nome,q){ var L=PARTI[nome]||(PARTI[nome]=[]); q.n=nParti++; q.di=PARTE_DI;
   if(q.chiave){ var g=L.filter(function(u){ return u.chiave===q.chiave; })[0]; if(g){ g.coppie=g.coppie.concat(q.coppie); return g; } }
   L.push(q); L.sort(function(a,b){ return (a.pr-b.pr)||(a.n-b.n); }); return q; }
 /* raccoglie le figure di fn disegnate in B: centro [x, z] è il punto guardato dalla regia (le più vicine diventano persone per prime), pr la priorità della parte nella scena */
@@ -140,17 +144,32 @@ function vicine(B,nome,centro,fn,pr,tel){
 }
 function chiudi(r,g){
   var annoPrima=ANNO_SC; ANNO_SC=annoDi(r.nome)||ANNO_SC;      // le vesti dell'epoca della scena
-  try{ chiudi1(r,g); } finally { ANNO_SC=annoPrima; } }
-function chiudi1(r,g){
+  try{ corri(chiudi1(r,g)); } finally { ANNO_SC=annoPrima; } }
+function* chiudiG(r,g){      // la stessa, a pezzi (scene a richiesta, più sotto)
+  var annoPrima=ANNO_SC; ANNO_SC=annoDi(r.nome)||ANNO_SC;
+  try{ yield* chiudi1(r,g); } finally { ANNO_SC=annoPrima; } }
+/* scene a richiesta (più sotto): chi costruisce a pezzi cede il passo (yield) quando è scaduto il tempo del fotogramma (SCAD); fuori da lì SCAD è infinito e nulla cede */
+var SCAD=Infinity;
+function scaduto(){ return SCAD!==Infinity && performance.now()>SCAD; }
+function corri(it){ var x; do { x=it.next(); } while(!x.done); return x.value; }
+function* vicineG(B,nome,centro,fn,pr,tel){      // vicine, per le scene costruite a pezzi: fn è una funzione che può cedere il passo
+  if(annoDi(nome)) ANNO_SC=annoDi(nome);
+  if(!VERE || (LEGGERA && !tel)){ yield* fn(); return; }
+  var r={B:B, c:centro, voci:[], nome:nome, q:parte(nome,{tipo:'lista', pr:pr||0, tel:!!tel})}, prima=VIC; VIC=r; yield* fn(); VIC=prima;
+  (B.vicine||(B.vicine=[])).push(r);
+  if(!B.magliaSola){ B.magliaSola=B.maglia; B.maglia=function(mat){ var g=this.magliaSola(mat), self=this; self.vicine.forEach(function(r){ chiudi(r,g); }); self.vicine=[]; return g; }; }
+}
+function* magliaG(B,mat){ if(!B.magliaSola) return B.maglia(mat); var g=B.magliaSola(mat), L=B.vicine; B.vicine=[]; for(var i=0;i<L.length;i++) yield* chiudiG(L[i],g); return g; }      // B.maglia di vicine, a pezzi
+function* chiudi1(r,g){      // a pezzi solo dentro una scena a richiesta (scaduto); altrove corre tutta in una volta (corri)
   var tetto=LEGGERA?(TETTO_TEL[r.nome]||RM.QUALITA.figScena[0]):Math.max.apply(null,RM.QUALITA.figScena), S=new RM.Costruttore(), fS=[0], tri=[], somma=0, VAR={};      // sui telefoni si prepara solo ciò che serve a «bassa»
   r.voci.forEach(function(v){ v.d2=Math.hypot(v.p.x-r.c[0],v.p.z-r.c[1])*v.peso; });
   r.voci.sort(function(a,b){ return a.d2-b.d2; });
-  r.voci.forEach(function(v,i){
+  for(var i=0;i<r.voci.length;i++){ var v=r.voci[i];      // un ciclo e non forEach: deve poter cedere il passo
     S.pila=[v.m]; v.s(S); fS.push(S.pos.length/3);
-    if(somma>tetto) return;                                                                 // oltre il tetto più alto la persona non serve mai
+    if(somma>tetto){ if(scaduto()) yield; continue; }                                       // oltre il tetto più alto la persona non serve mai
     var Q={pezzi:[], m:v.m}, t=0; v.d(Q);
     Q.pezzi.forEach(function(z){ t+=base(z.k,z.fa).attributes.position.count/3; (VAR[z.k]||(VAR[z.k]={k:z.k, v:[]})).v.push({i:i, m:z.m, t:z.t}); });
-    tri.push(t); somma+=t; });
+    tri.push(t); somma+=t; if(scaduto()) yield; }
   var mS=new THREE.Mesh(S.geometria(),g.material); mS.castShadow=mS.receiveShadow=true; mS.userData.pedine=true; g.userData.scena=true; g.add(mS);
   r.q.mS=mS; r.q.fS=fS; r.q.tri=tri;
   r.q.vari=Object.keys(VAR).map(function(k){ var w=VAR[k], n=w.v.length, m=new THREE.InstancedMesh(base(k),matPersone(),n);
@@ -194,7 +213,7 @@ function matFolla(){
         'if(dondolo.z>-50.0) transformed.y+=max(0.0,sin((uTempo800-dondolo.z)*7.0))*0.0025;');
     conLumi(sh); };
   return (matFol=m); }
-function base(k,fa){ return BASI[k]||(BASI[k]=fa()); }
+function base(k,fa){ if(BASI[k]) return BASI[k]; if(PARTE_DI) (PARTE_DI.basi||(PARTE_DI.basi=[])).push(k); return (BASI[k]=fa()); }      // PARTE_DI: le forme nate con una scena a richiesta se ne vanno con lei
 function locale(x,y,z,ry){ var m=new THREE.Matrix4().makeRotationY(ry||0); m.setPosition(x,y,z); return m; }
 /* un pezzo di persona: in una raccolta diventa un'istanza, in un Costruttore (le maglie a istanze dei gruppi che si muovono) geometria con la veste già colorata */
 function emetti(dest,k,fa,m,tinta){
@@ -204,6 +223,7 @@ function emetti(dest,k,fa,m,tinta){
   dest.pila.push(dest.pila[dest.pila.length-1].clone().multiply(m)); dest.geo(g,P.statua); dest.pila.pop();      // P.statua: tipo 2, niente crepe né crolli dello shader
 }
 function hex(c){ return c?c.getHexString():'-'; }
+function esatto(c){ return c?c.r+','+c.g+','+c.b:'-'; }
 /* un'asta o una corda diritta fra due punti [x,y,z] (nel riferimento di dest), di sezione r: un cubo unitario stirato, colorato per istanza */
 function trave(dest,a,b,r,col){
   var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(); if(L<1e-6) return;
@@ -376,6 +396,7 @@ RM.frame.push(function(dt){
 function quadro(o){ if(o.attende){ o.disegna(0); giornoDiNuovo(); return; }      // aspetta il passo della carta (410, più sotto): la città prima del sacco, alla luce scelta da chi guarda
   o.disegna(FERMA!=null?Math.min(o.fine,FERMA):o.quadroT!=null?o.quadroT:o.fine); }      // la scena ferma, prima che parta o dopo (quadroT: un altro istante, se la fine non è il quadro giusto: l'800)
 RM.frame.push(function(dt){
+  if(!voluta() && !(corrente && corrente.citta)) return;      // le sequenze delle scene, a scena non chiesta, non lavorano (quella del teatro del 493, stato della città, sì)
   SEQ.forEach(function(o){
     if(o.t==null || FERMA!=null || o.t>=o.fine || !o.visibile()) return;
     o.t+=(RM.dtScena!=null?RM.dtScena:dt);      // il tempo vero (js/base.js, RM.dtScena): sul telefono lento la scena non si allunga
@@ -402,6 +423,82 @@ function istanze(fa,N,nome,chiave,pr,faD,tel){ if(annoDi(nome)) ANNO_SC=annoDi(n
   }
   RM.scene.add(g); return g; }
 function metti(g,k,x,y,z,ry,s){ O3.position.set(x,y,z); O3.rotation.set(0,ry||0,0); O3.scale.setScalar(s==null?1:s); O3.updateMatrix(); g.setMatrixAt(k,O3.matrix); }
+
+/* ---------- scene a richiesta (11 dicembre 2026, ottimizzazione, rimedio 1, passo a) ----------
+   Le scene più pesanti (le folle ferme: 312 ponte Milvio, 357, 472, 274, 852 le mura, 546, 552) non si costruiscono più all'apertura ma la prima volta che servono: all'arrivo
+   nel loro anno (o con RM_pagina.anno), prima ancora al cambio di tappa (nel fotogramma dopo il tocco, durante il volo), e a pagina ferma quelle delle tappe vicine.
+   Ciò che si vede è lo stesso: ogni scena riprende il filo dei numeri a caso (rnd), il contatore delle persone (contaP) e l'anno delle vesti (ANNO_SC) da dove li prendeva
+   all'apertura, scritti qui sotto in FILI per i tre modi della pagina (PC, tocco o finestra piccola, e col gradino «leggero»: la chiave è la stessa di sotto); saltandola
+   all'apertura, le scene che seguono ripartono da dove la scena li lasciava. In un modo che FILI non ha, o con ?scene=tutte, tutto si costruisce all'apertura come prima,
+   e RM.figureScene.fili dice gli stati da scrivere qui (src/prove/ottim/p1a/p1a.mjs, compito «fili»). Se una scena cambia, FILI va riscritto: la prova (filiDiversi) lo dice.
+   Nel volo fra due tappe una scena mai costruita non si accende di passaggio (prima lampeggiava per un fotogramma quando l'anno del volo ci passava sopra). */
+var CHIAVE_FILI=(LEGGERA?'L':'-')+(RM.leggero?'l':'-')+(VERE?'V':'-');
+var FILI={      // FILI[chiave][scena]=[[rnd, contaP, ANNO_SC] prima, [rnd, contaP, ANNO_SC] dopo] (per il 274 un terzo: rnd all'inizio della folla, vedi «la maschera del 274»); letti l'11 dicembre 2026 con ?scene=tutte sulla versione 20261211-2018 (PC e banco da telefono)
+  '--V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1303,312],[999018456,3730,357]], assedio472:[[999018456,3730,357],[1498726229,3970,472]], trionfo274:[[1498726229,4000,593],[2247209169,5347,274],2243291693],
+    leone852:[[2122657572,5597,663],[2122657572,6620,852]], totila546:[[2380838451,7348,846],[1732935475,7672,546]], fortino552:[[1454441787,7672,546],[2281431845,7941,552]]},
+  'L-V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1302,312],[999018456,3702,357]], assedio472:[[999018456,3702,357],[1498726229,3942,472]], trionfo274:[[1498726229,3972,593],[2247209169,5314,274],2243291693],
+    leone852:[[2122657572,5549,663],[2122657572,6572,852]], totila546:[[2380838451,7180,846],[1732935475,7504,546]], fortino552:[[1454441787,7504,546],[2281431845,7773,552]]}};
+var PIGRE=[], PIGRE_SI=!/[?&]scene=tutte/.test(location.search), FILI_LETTI={}, FILI_DIVERSI=[];
+function statoFilo(){ return [rnd.stato(),contaP,ANNO_SC]; }
+function riprendiFilo(q){ rnd.stato(q[0]); contaP=q[1]; ANNO_SC=q[2]; }
+/* fa costruisce la scena e rende {g, …}; da e a: gli anni in cui si vede (per le tappe vicine e per il volo) */
+function pigra(nome,da,a,fa){
+  var s={nome:nome, da:da, a:a, g:null, fatta:false, fa:fa}, F=PIGRE_SI&&FILI[CHIAVE_FILI]&&FILI[CHIAVE_FILI][nome];
+  PIGRE.push(s);
+  if(!F){ var p=statoFilo(), r=fa(), k; if(r && typeof r.next==='function') r=corri(r); for(k in r) s[k]=r[k]; s.fatta=true; FILI_LETTI[nome]=[p,statoFilo()]; return s; }
+  riprendiFilo(F[1]); return s;      // saltata: il filo come la scena lo lasciava
+}
+/* un passo della costruzione di s, al più ms millesimi (Infinity: fino alla fine). Le scene scritte come function* cedono il passo (scaduto) e riprendono da lì
+   col loro filo (s.st) e la loro raccolta di figure (s.vic): fra un passo e l'altro il resto della pagina ritrova i suoi. Rende true quando la scena c'è. */
+function passo(s,ms){
+  if(s.fatta) return true;
+  if(!puo(s)) return false;
+  var F=FILI[CHIAVE_FILI][s.nome], salva=statoFilo(), vic=VIC, scad0=SCAD, t0=performance.now(), r=null, k;
+  SCAD=ms===Infinity?Infinity:t0+ms; var di0=PARTE_DI; PARTE_DI=s;
+  try{
+    if(!s.it){ riprendiFilo(F[0]); VIC=null; r=s.fa(); if(r && typeof r.next==='function'){ s.it=r; r=null; } else r={done:true, value:r}; }
+    else { riprendiFilo(s.st); VIC=s.vic; }
+    if(s.it){ do { r=s.it.next(); } while(!r.done && !scaduto()); }
+    if(r.done){ for(k in r.value) s[k]=r.value[k]; s.fatta=true; s.it=null; var fine=statoFilo(); if(fine[0]!==F[1][0]||fine[1]!==F[1][1]||fine[2]!==F[1][2]) FILI_DIVERSI.push(s.nome); }
+    else { s.st=statoFilo(); s.vic=VIC; }
+  } finally { SCAD=scad0; VIC=vic; PARTE_DI=di0; riprendiFilo(salva); s.ms=(s.ms||0)+performance.now()-t0; s.passi=(s.passi||0)+1; }
+  if(s.fatta){ s.ms=Math.round(s.ms); assegna();      // le persone della scena secondo il gradino della qualità
+    if(RM.prepara && s.g) RM.prepara([s.g],'quieto',true); }      // i programmi (di norma già pronti: stessi materiali delle altre scene), a pagina ferma
+  return s.fatta;
+}
+/* s.finestra: gli anni in cui la città è come la scena la vuole quando la si costruisce (il 274 guarda col raggio quali monumenti ci sono: nell'852 ne trova altri).
+   L'anno è quello dato per ultimo ai moduli (RM.annoStrade, js/base.js): nel volo i monumenti lo seguono anche sul telefono */
+function puo(s){ if(!s.finestra) return true; var y=RM.annoStrade?RM.annoStrade.value:0; return y>=s.finestra[0] && y<=s.finestra[1]; }
+function costruisci(s){ passo(s,Infinity); return s; }
+var PEZZO=LEGGERA?6:8;      // millesimi per fotogramma per le scene costruite nel volo (sul tocco come l'arrivo a pezzi di js/pagina.js)
+function inAnno(s,anno){ return anno>=s.da&&anno<s.a; }
+/* accesa o spenta nell'anno: se serve e non c'è, si costruisce (non nel volo fra due tappe) */
+function accendi(s,v){ if(v && !s.fatta && !RM.inViaggio) costruisci(s); if(s.g) s.g.visible=v; }
+function vede(s){ return !!(s.g && s.g.visible); }
+/* prima del bisogno: le scene dell'anno della tappa scelta, una per fotogramma, dal fotogramma dopo il tocco (durante il volo) */
+var daCostruire=[];
+function preparaAnno(anno,soloAuto){ PIGRE.forEach(function(s){ if(!s.fatta && (!soloAuto||s.auto) && inAnno(s,anno) && daCostruire.indexOf(s)<0) daCostruire.push(s); }); }      // soloAuto: solo le scene che sono stato della città (s.auto: il forte del 552)
+/* SCENE SU RICHIESTA (11 dicembre 2026, sera; l'utente: «le scene tipo incoronazione etc di non farle partire assieme ma solo su scelta dell'utente»). Le figure delle scene
+   (cortei, trionfi, processioni, navi, l'incoronazione, i sacchi con chi li fa) non si mostrano più all'arrivo nella tappa: le accende il bottone «Guarda la scena» della didascalia,
+   e si spengono cambiando tappa. Restano automatici gli stati della città: il forte del 552, i casali bruciati del 756, il ponteggio del teatro di Pompeo, le macerie del Colosseo
+   dopo l'847, le tombe, i detriti dell'801, i giochi e gli allenamenti. ?scene=sempre (o RM_pagina.scene(true)) rimette tutto come prima: le scene si accendono da sole nel loro anno
+   (per il collaudo e le prove). */
+var SEMPRE=/[?&]scene=(sempre|tutte)/.test(location.search), chiesta=null;
+var CITTA_ANIMA={493:1,589:1,791:1,801:1};      // animazioni che sono eventi della città (il teatro in restauro, le due piene, il terremoto): partono all'arrivo come prima
+function voluta(){ return SEMPRE || (chiesta!=null && chiesta===tappaOra); }
+RM.frame.push(function(){ for(var i=0;i<daCostruire.length;i++){ var s=daCostruire[i]; if(s.fatta){ daCostruire.splice(i--,1); continue; } if(!puo(s)) continue; if(passo(s,PEZZO)) daCostruire.splice(i,1); return; } });      // una per fotogramma; chi è fuori dalla sua finestra aspetta
+/* a pagina ferma: le scene delle due tappe prima e delle due dopo (le frecce e «Riproduci» ci arrivano senza aspettare) */
+var ultimoCambio=0, vicineIn=false;
+function vicineTappe(){
+  if(!SEMPRE || vicineIn || !window.RM_pagina || !D.TAPPE) return; vicineIn=true;      // solo con le scene automatiche: su richiesta si costruiscono dietro il velo
+  (window.requestIdleCallback||function(f){ return setTimeout(function(){ f({timeRemaining:function(){ return 8; }}); },250); })(function(){ vicineIn=false;
+    var i=RM_pagina.tappa(), L=[], k, s;
+    for(k=Math.max(0,i-2);k<=Math.min(D.TAPPE.length-1,i+2);k++) PIGRE.forEach(function(q){ if(!q.fatta && puo(q) && inAnno(q,D.TAPPE[k].anno) && L.indexOf(q)<0) L.push(q); });
+    if(!L.length) return;
+    var fermo=performance.now()-ultimoCambio>1500 && !RM.inViaggio && !(RM.arrivoInCorso&&RM.arrivoInCorso()) && !(RM.caseLavoro&&RM.caseLavoro()) && !(RM.scenaInCorso&&RM.scenaInCorso()) && !daCostruire.length;
+    if(fermo){ L.sort(function(a,b){ return Math.abs(a.da-RM_pagina.annoOra())-Math.abs(b.da-RM_pagina.annoOra()); }); passo(L[0],PEZZO); }      // a pezzi anche qui: nessun compito lungo a pagina ferma
+    setTimeout(vicineTappe,fermo?60:1000); });
+}
 
 /* ---------- 312: la rotta al ponte Milvio ----------
    Il luogo: c è il centro del ponte di pietra (js/mura.js), u la direzione lungo il fiume verso valle (qui verso ovest), n quella verso nord, la riva dove l'esercito di Massenzio
@@ -439,16 +536,17 @@ var M312=(function(){
    interruptus erat»; il varco sta in js/mura.js, campo taglio di GENERICI) accanto al ponte di travi di Zosimo. Unire i due racconti è una ricostruzione: nessuna fonte parla di due
    ponti; punto e forma del taglio e posto del ponte di travi sono ipotesi, dette nella didascalia. Il taglio non si vede accadere: Lattanzio non dice come né chi. */
 ANNO_SC=312;      // le figure del 312 non stanno in una raccolta: le vesti del III secolo
-var milvio=(function(){
+var milvio=pigra('milvio',311.6,313,function*(){      // function*: costruita a pezzi (scene a richiesta)
   var B=new RM.Costruttore(), P2=M312.P, i, b, a, xz;
   for(i=0;i<1300;i++){
     b=11+Math.pow(rnd(),1.4)*7.5; rnd(); a=M312.AP+(rnd()-.5)*2*(1.5+(b-10)*1.1); xz=P2(a,b);      // tutti davanti al ponte di travi (prima metà davanti al ponte di pietra); il rnd() a vuoto tiene ferma la sequenza
     if(RM.distFiume(xz[0],xz[1])<6.4) continue;
     uomo(B,xz[0],xz[1],H(xz[0],xz[1]),rnd()<.75?C.tunica:C.grigio,C.grigio,M312.SUD+(rnd()-.5)*.8);
+    if(scaduto()) yield;
   }
   var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:311.6, a:313};
-})();
+});
 var fuga312=(function(){
   var P2=M312.P, AP=M312.AP, SUD=M312.SUD, n=M312.n, c=M312.c, TC=8, i;
   /* quote: una griglia locale (passo 10 m) con la sponda; costa meno di RM.h a ogni fotogramma */
@@ -581,17 +679,18 @@ var fuga312=(function(){
 ANIMA[312]=function(){ avvia(fuga312.seq); };
 
 /* ---------- 357: l'ingresso di Costanzo II lungo la via Lata ---------- */
-var corteo=(function(){
+var carro357=(function(){ var A=RM.ll(41.9110,12.4763), Z=RM.ll(41.8960,12.4823), L=Math.hypot(Z[0]-A[0],Z[1]-A[1]), d=[(Z[0]-A[0])/L,(Z[1]-A[1])/L]; return [A[0]+d[0]*.74*L+0, A[1]+d[1]*.74*L+0]; })();      // il carro (lungo(.74,0) qui sotto): la vista della regia e il nome servono anche prima che il corteo si costruisca
+var corteo=pigra('corteo',356.6,358,function*(){      // function*: costruita a pezzi (scene a richiesta)
   var A=RM.ll(41.9110,12.4763), Z=RM.ll(41.8960,12.4823), R=[-4,-2];                     // porta Flaminia, piazza Venezia, i Rostri
   var L=Math.hypot(Z[0]-A[0],Z[1]-A[1]), d=[(Z[0]-A[0])/L,(Z[1]-A[1])/L], nx=[-d[1],d[0]], rot=Math.atan2(d[0],d[1]);
   var B=new RM.Costruttore(), i, k;
   function lungo(t,lat){ var x=A[0]+d[0]*t*L+nx[0]*lat, z=A[1]+d[1]*t*L+nx[1]*lat; return [x,z,H(x,z)]; }
   var pc=lungo(.74,0);
-  vicine(B,'357',[pc[0],pc[1]],function(){      // persone attorno al carro, dove guarda la regia
+  yield* vicineG(B,'357',[pc[0],pc[1]],function*(){      // persone attorno al carro, dove guarda la regia
   // la doppia fila di armati con scudi e cimieri, da una parte e dall'altra, per tutto il tratto
-  for(k=0;k<2;k++) for(i=0;i<300;i++){ var t=.45+i/300*.55, p=lungo(t,(k?1:-1)*(.62+.12*(i%2))); uomo(B,p[0],p[1],p[2],C.ferro,C.rosso,rot+(k?-1:1)*Math.PI/2); }
+  for(k=0;k<2;k++) for(i=0;i<300;i++){ var t=.45+i/300*.55, p=lungo(t,(k?1:-1)*(.62+.12*(i%2))); uomo(B,p[0],p[1],p[2],C.ferro,C.rosso,rot+(k?-1:1)*Math.PI/2); if(scaduto()) yield; }
   // davanti, i reparti che lo precedono, quattro per fila
-  for(i=0;i<240;i++){ var p2=lungo(.80+(i>>2)/60*.2,((i&3)-1.5)*.13); uomo(B,p2[0],p2[1],p2[2],C.tunica,C.rosso,rot); }
+  for(i=0;i<240;i++){ var p2=lungo(.80+(i>>2)/60*.2,((i&3)-1.5)*.13); uomo(B,p2[0],p2[1],p2[2],C.tunica,C.rosso,rot); if(scaduto()) yield; }
   // il carro d'oro, tirato da quattro cavalli, con l'imperatore seduto solo; attorno i draghi di porpora sulle aste
   B.dentro(pc[0],pc[2],pc[1],rot,function(B){
     B.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);             // cassa e ruote
@@ -600,15 +699,15 @@ var corteo=(function(){
   for(i=0;i<4;i++){ var pcv=lungo(.74+.0016+.0005*(i>>1),((i&1)-.5)*.07); cavaliere(B,pcv[0],pcv[1],pcv[2],rot,C.bianco,C.bianco,true); }      // i quattro cavalli del carro (le persone: senza cavaliere)
   for(i=0;i<14;i++){ var pd=lungo(.70+i*.006,(i%2?1:-1)*.3); insegna(B,pd[0],pd[1],pd[2],C.porpora,.5); }
   // i clibanarii, cavalieri corazzati, sparsi dietro e ai lati del carro
-  for(i=0;i<90;i++){ var pk=lungo(.48+rnd()*.24,(rnd()-.5)*.8); cavaliere(B,pk[0],pk[1],pk[2],rot,C.cavalloB,C.ferro); }
+  for(i=0;i<90;i++){ var pk=lungo(.48+rnd()*.24,(rnd()-.5)*.8); cavaliere(B,pk[0],pk[1],pk[2],rot,C.cavalloB,C.ferro); if(scaduto()) yield; }
   // la folla della plebe, ai due lati, dietro gli armati
-  for(i=0;i<1400;i++){ var lat=(rnd()<.5?-1:1)*(.95+rnd()*.5), pf=lungo(.45+rnd()*.55,lat); uomo(B,pf[0],pf[1],pf[2],C.folla[(rnd()*C.folla.length)|0],null,rot+(lat>0?-1:1)*Math.PI/2+(rnd()-.5),'folla'); }
+  for(i=0;i<1400;i++){ var lat=(rnd()<.5?-1:1)*(.95+rnd()*.5), pf=lungo(.45+rnd()*.55,lat); uomo(B,pf[0],pf[1],pf[2],C.folla[(rnd()*C.folla.length)|0],null,rot+(lat>0?-1:1)*Math.PI/2+(rnd()-.5),'folla'); if(scaduto()) yield; }
   // ai Rostri, nel Foro: chi lo aspetta
-  for(i=0;i<160;i++){ var a=rnd()*6.283, r=1.5+rnd()*3, x=R[0]+Math.cos(a)*r, z=R[1]+Math.sin(a)*r; uomo(B,x,z,H(x,z),i<40?C.bianco:C.folla[(rnd()*C.folla.length)|0],null,Math.atan2(R[0]-x,R[1]-z),i<40?null:'folla'); }
+  for(i=0;i<160;i++){ var a=rnd()*6.283, r=1.5+rnd()*3, x=R[0]+Math.cos(a)*r, z=R[1]+Math.sin(a)*r; uomo(B,x,z,H(x,z),i<40?C.bianco:C.folla[(rnd()*C.folla.length)|0],null,Math.atan2(R[0]-x,R[1]-z),i<40?null:'folla'); if(scaduto()) yield; }
   });
-  var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
+  var g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:356.6, a:358, carro:[pc[0],pc[1]]};
-})();
+});
 
 /* ---------- 472: Ricimero assedia Antemio ----------
    Fonti (src/testi/scene-roma-fonti.md, sezione 1): Paolo Diacono, Historia Romana XV 3, il campo «apud Anicionis pontem» (ponte non identificato: ponte Milvio è un'ipotesi
@@ -620,7 +719,7 @@ function campo(B,cx,cz,ry,nx,nz){
   B.dentro(cx,H(cx,cz),cz,ry,function(B){ B.scatola(W,.4,.12,0,0,-L/2,P.tronco).scatola(W,.4,.12,0,0,L/2,P.tronco).scatola(.12,.4,L,-W/2,0,0,P.tronco).scatola(.12,.4,L,W/2,0,0,P.tronco); });
   for(var i=0;i<nx;i++) for(var j=0;j<nz;j++){ if(rnd()<.2) continue; var lx=(i-(nx-1)/2)*1.6, lz=(j-(nz-1)/2)*1.6, x=cx+lx*ca+lz*sa, z=cz-lx*sa+lz*ca; B.cono(.4+.18*rnd(),.48+.2*rnd(),x,H(x,z),z,tela[(rnd()*3)|0],4); }
 }
-var assedio472=(function(){
+var assedio472=pigra('assedio472',471.6,473,function(){
   var B=new RM.Costruttore(), i;
   campo(B,-206,-97,.1,8,4); campo(B,-150,-494,.3,4,3);      // il campo principale fra il portico di San Pietro e il fiume, a valle del mausoleo
   // sbarramento: barche legate di traverso al fiume sotto l'Aventino
@@ -644,7 +743,7 @@ var assedio472=(function(){
   })();
   var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:471.6, a:473};
-})();
+});
 
 /* ---------- 593: i Longobardi di Agilulfo sotto Roma ----------
    Le fonti non dicono dove fosse il loro campo (Gregorio, Omelie su Ezechiele, prefazione al libro II e II 10, 24; Paolo Diacono IV 8): niente accampamento.
@@ -730,30 +829,42 @@ function maglia(B){ var g=B.maglia(RM.matPietra()); g.visible=false; g.castShado
    ai lati. I soldati portano ciò che la tabella «Per chi disegna» di src/testi/vita-roma-fonti.md dà per il 274 (fregio del ponte Milvio, 312-315, e Vegezio I 20): elmo con cresta,
    scudo tondo con umbone, tunica corta stretta in vita, mantello corto, lancia; i colori non sono noti (lana non tinta, scudi color legno). Il percorso, l'ultimo tratto della
    via Sacra dall'arco di Tito verso il Campidoglio, è uno schema: Eutropio non lo dà. */
-var trionfo274=(function(){
-  var B=new RM.Costruttore(), i, p, via=spezzata([[42,25.9],[26.1,19.7],[24.6,17.2],[24.1,14.6],[22,12.4],[18.2,10.1],[12.6,7.5],[8.9,4.6],[5.4,2.5],[4.5,2.7],[3.1,5.2],[1.9,5.5],[-7.7,1.8],[-7.8,.8],[-7,-1],[-8.6,-2.1],[-9.4,-1.9],[-14.5,3.6],[-17,5.3],[-18.1,5.3],[-23,3.6],[-25,2]]);      // la via Sacra di js/roma-topo.js (rifatta il 27 novembre 2026, notte, su Platner e Ashby, Sacra Via: fra Regia e Antonino, a nord del Divo Giulio, giù verso i Castori, lungo la basilica Giulia, a sud dell'arco di Tiberio e su per il clivo), poi verso il tempio
+var T274=(function(){      // la via e il raggio sugli edifici, fuori dalla scena: la folla dipende da quali edifici ci sono quando la si fa (vedi sotto la «maschera»)
+  var via=spezzata([[42,25.9],[26.1,19.7],[24.6,17.2],[24.1,14.6],[22,12.4],[18.2,10.1],[12.6,7.5],[8.9,4.6],[5.4,2.5],[4.5,2.7],[3.1,5.2],[1.9,5.5],[-7.7,1.8],[-7.8,.8],[-7,-1],[-8.6,-2.1],[-9.4,-1.9],[-14.5,3.6],[-17,5.3],[-18.1,5.3],[-23,3.6],[-25,2]]);      // la via Sacra di js/roma-topo.js (rifatta il 27 novembre 2026, notte, su Platner e Ashby, Sacra Via: fra Regia e Antonino, a nord del Divo Giulio, giù verso i Castori, lungo la basilica Giulia, a sud dell'arco di Tiberio e su per il clivo), poi verso il tempio
   /* la folla non sta dentro gli edifici (27 novembre 2026, sera; prima una parte entrava nel Divo Giulio, in Saturno e nei Rostri): un raggio dall'alto sui monumenti che nel 274
      ci sono; chi cadrebbe sopra un edificio non si disegna (circa 200 su 900, metà sulla piattaforma di Venere e Roma). I numeri a caso si consumano lo stesso, così le scene che seguono restano uguali */
   var RAG=new THREE.Raycaster(), GIU=new THREE.Vector3(0,-1,0), SU=new THREE.Vector3(), EDIF=(RM.MONUMENTI||[]).filter(function(o){
     if(!o.g||o.x==null||o.x<-40||o.x>60||o.z<-25||o.z>40) return false; var s=RM.statoMonumento?RM.statoMonumento(o.id,274):null; return !s||s.s0!=='assente'; }).map(function(o){ o.g.updateMatrixWorld(true); return o.g; });
   function sopraEdificio(x,z){ var y=H(x,z); SU.set(x,y+40,z); RAG.set(SU,GIU); var c=RAG.intersectObjects(EDIF,true); return c.length>0&&c[0].point.y>y+.12; }
+  return {via:via, sopra:sopraEdificio, maschera:null, inizio:null};
+})();
+var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: costruita a pezzi (scene a richiesta)
+  var B=new RM.Costruttore(), i, p, via=T274.via;
   var pc=via(.64,0), pe=via(.47,0), LG=RM.lanaGrezza||{crema:C.tunica,bruno:C.grigio,grigio:C.grigio}, SCUDO=RM.col(0x7d6446);
-  vicine(B,'274',[pc.x,pc.z],function(){      // Tetrico, Zenobia e Aureliano: prima di tutto
+  yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // Tetrico, Zenobia e Aureliano: prima di tutto
   p=via(.665,-.08); uomo(B,p.x,p.z,p.y,LG.bruno,null,p.ry); p=via(.665,.08); uomo(B,p.x,p.z,p.y,LG.crema,null,p.ry,'donna');                      // Tetrico e Zenobia, a piedi davanti al carro (Eutropio); le vesti non sono dette (lana non tinta)
   p=pc; B.dentro(p.x,p.y,p.z,p.ry,function(B){ B.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);
     voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); }); });      // Aureliano sul carro
   for(i=0;i<4;i++){ p=via(.648+.002*(i>>1),((i&1)-.5)*.07); cavaliere(B,p.x,p.z,p.y,p.ry,C.bianco,C.bianco,true); }      // i cavalli del carro
   },0);
-  vicine(B,'274',[pe.x,pe.z],function(){      // i soldati dietro il carro, quattro per fila: persone a partire dal centro della colonna
-  for(i=0;i<440;i++){ p=via(.33+(i>>2)/110*.29,((i&3)-1.5)*.13); uomo(B,p.x,p.z,p.y,[LG.bruno,LG.grigioS||LG.grigio,LG.grigio][i%3],SCUDO,p.ry); }      // i toni più scuri della lana non tinta: sul selciato chiaro della via Sacra la colonna si legge anche dalla vista della regia
+  yield* vicineG(B,'274',[pe.x,pe.z],function*(){      // i soldati dietro il carro, quattro per fila: persone a partire dal centro della colonna
+  for(i=0;i<440;i++){ p=via(.33+(i>>2)/110*.29,((i&3)-1.5)*.13); uomo(B,p.x,p.z,p.y,[LG.bruno,LG.grigioS||LG.grigio,LG.grigio][i%3],SCUDO,p.ry); if(scaduto()) yield; }      // i toni più scuri della lana non tinta: sul selciato chiaro della via Sacra la colonna si legge anche dalla vista della regia
   },1);
   for(i=0;i<120;i++) rnd();      // i numeri a caso dei cavalieri corazzati tolti: le scene che seguono restano uguali
-  vicine(B,'274',[pc.x,pc.z],function(){      // la folla ai lati
-  for(i=0;i<900;i++){ var lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); p=via(rnd(),lat); var tinta=C.folla[(rnd()*C.folla.length)|0], giro=p.ry+(lat>0?-1:1)*Math.PI/2+(rnd()-.5); if(!sopraEdificio(p.x,p.z)) uomo(B,p.x,p.z,p.y,tinta,null,giro,'folla'); else contaP++; }      // contaP: come se la figura ci fosse, le vesti delle scene dopo non cambiano
+  yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // la folla ai lati
+  T274.inizio=rnd.stato();
+  for(i=0;i<900;i++){ var lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); p=via(rnd(),lat); var tinta=C.folla[(rnd()*C.folla.length)|0], giro=p.ry+(lat>0?-1:1)*Math.PI/2+(rnd()-.5); if(!(T274.maschera?T274.maschera[i]:T274.sopra(p.x,p.z))) uomo(B,p.x,p.z,p.y,tinta,null,giro,'folla'); else contaP++; if(scaduto()) yield; }      // contaP: come se la figura ci fosse, le vesti delle scene dopo non cambiano
   },2);
-  var pT=via(.665,-.08), pZ=via(.665,.08);
-  return {g:maglia(B), da:273.6, a:275, capi:{aureliano:[pc.x,pc.y+.07,pc.z], tetrico:[pT.x,pT.y,pT.z], zenobia:[pZ.x,pZ.y,pZ.z]}};
-})();
+  var pT=via(.665,-.08), pZ=via(.665,.08), g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);      // come maglia(B), a pezzi
+  return {g:g, da:273.6, a:275, capi:{aureliano:[pc.x,pc.y+.07,pc.z], tetrico:[pT.x,pT.y,pT.z], zenobia:[pZ.x,pZ.y,pZ.z]}};
+});
+/* La maschera del 274: chi della folla cade sopra un edificio si decide col raggio sui monumenti come sono ALL'APERTURA (così era prima: la folla cambia un poco con l'anno in cui
+   si apre la pagina, 3.399.660 vertici aprendo nel 274, 3.418.860 nel 300). Costruita più tardi, la scena troverebbe la città dell'anno di quel momento: per restare identica,
+   all'apertura si ripercorrono i 900 punti della folla col filo dei numeri a caso salvato in FILI (terzo stato) e si scrive chi salta. Costa circa 900 raggi all'apertura. */
+if(FILI_LETTI.trionfo274) FILI_LETTI.trionfo274.push(T274.inizio);
+else if(!trionfo274.fatta){ (function(){ var F=FILI[CHIAVE_FILI].trionfo274, sv=statoFilo(), i, lat, p; rnd.stato(F[2]); T274.maschera=new Uint8Array(900);
+  for(i=0;i<900;i++){ lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); p=T274.via(rnd(),lat); rnd(); rnd(); T274.maschera[i]=T274.sopra(p.x,p.z)?1:0; }      // gli stessi cinque numeri a caso per figura della scena: tinta e giro
+  riprendiFilo(sv); })(); }
 
 /* ---------- 410: i Goti entrano da porta Salaria, in tre tempi ----------
    Fonti (src/testi/scene-roma-fonti.md, sezione 5): Procopio, Guerre III 2, 14-27 (Dewing): un lungo assedio; Alarico «had encamped there at the beginning of the siege», presso
@@ -905,6 +1016,7 @@ var teatro493=(function(){
   return {g:g, da:492.6, a:494, vista:VT, seq:o};
 })();
 ANIMA[493]=function(){ avvia(teatro493.seq); };
+teatro493.seq.citta=true;      // il ponteggio del teatro è stato della città: la sua sequenza parte all'arrivo anche senza «Guarda la scena»
 
 /* 455, il palazzo spogliato (24 novembre 2026, l'utente: «non si vede il bronzo trafugato dal palazzo imperiale»). Procopio, Guerre III 5, 1-5 (Dewing, letto il 24 novembre):
    Genserico «took possession of the palace», carica sulle navi «an exceedingly great amount of gold and other imperial treasure», «having spared neither bronze nor anything
@@ -961,7 +1073,7 @@ var costante663=(function(){
    della porta, mentre il muro è spesso 4,5 m: metà del cerchio stava nel vuoto. E la quota delle figure era quella del terreno «come è disegnato» (H), che sulle strade sta un metro
    più su. Ora tutti stanno sul cammino di ronda: la cima del muro di js/monumenti.js (RM.h + 1,05), in fila, uno dietro l'altro come in una processione; dove c'è una torre
    (una ogni quattro tratti, più alta) la fila si interrompe. Sopra porta San Pellegrino il papa con la croce e il suo seguito, in fila lungo il muro. */
-var leone852=(function(){
+var leone852=pigra('leone852',851.6,853,function(){
   var B=new RM.Costruttore(), L=[[-163,-120],[-233.3,-121],[-250,-124],[-272,-127],[-294,-124.5],[-300,-119],[-307,-111],[-313,-100.5],[-304,-96.5],[-285,-89],[-262,-87],[-240.2,-87.7],[-212,-86.5],[-196.5,-86.7],[-187,-84]],
       via=spezzata(L), lung=via(0).lung, n=Math.round(lung/.36), i, p, PP=RM_TOPO.porte['Porta San Pellegrino'], torri=[], r2=RM.casuale(852);
   for(i=0;i<L.length-1;i++){ var a=L[i], b=L[i+1], len=Math.hypot(b[0]-a[0],b[1]-a[1]), m=Math.max(1,Math.round(len/3.2)); for(var k=0;k<m;k++) torri.push([a[0]+(b[0]-a[0])*(k+.5)/m, a[1]+(b[1]-a[1])*(k+.5)/m]); }
@@ -981,7 +1093,7 @@ var leone852=(function(){
   },1);
   var vp=via(tp/n,0);
   return {g:maglia(B), da:851.6, a:853, porta:[vp.x,vp.z]};
-})();
+});
 
 /* ---------- 852 in due tempi (24 novembre 2026, l'utente: prima il terremoto sul Colosseo, poi San Pietro e le mura che si costruiscono fino a chiudersi) ----------
    (a) Il terremoto dell'847. Il Liber Pontificalis (vita di Leone IV) lo ricorda; che abbia fatto cadere ciò che restava del lato sud del Colosseo lo scrivono Platner e Ashby (1929,
@@ -1021,11 +1133,11 @@ var S852=(function(){
     var km=Math.max(.02,RM.sfuma(MURA0,MURA1,t)); leo.mat.userData.u.uCant.value=km>=1?1:km; leo.g.scale.y=1; leo.g.visible=true;
     if(anni){ var su=t>MURA0-.6&&t<PROC+.6&&FERMA==null, dis=su?'block':'none'; if(anni.style.display!==dis) anni.style.display=dis;      // si scrive solo quando cambia (sesto giro: a ogni fotogramma la pagina rifaceva lo stile)
       var an=848+Math.min(4,Math.floor(4.999*RM.sfuma(MURA0,MURA1,t))); if(su && anni.__a!==an){ anni.__a=an; anni.innerHTML=an+'<div style="font:500 12px/1.3 system-ui,sans-serif;margin-top:2px">le mura leonine salgono: quattro anni in pochi secondi</div>'; } }
-    leone852.g.visible=t>=PROC;
+    if(leone852.g) leone852.g.visible=t>=PROC;      // la processione: una scena a richiesta, che può non esserci ancora (si costruisce nel fotogramma dopo il cambio di tappa)
   }
   var VC=mira(W(9.4*1.05*Math.cos(dir),7.8*1.05*Math.sin(dir))[0],W(9.4*1.05*Math.cos(dir),7.8*1.05*Math.sin(dir))[1],(function(){ var c=W(9.4*4.3*Math.cos(dir-.5),7.8*4.3*Math.sin(dir-.5)); return [c[0],y0+13,c[1]]; })());
   var VB=mira(-246,-106,[-196,34,-50]);      // il Borgo da sud-est, alto: tutto il giro delle mura attorno a San Pietro
-  var o=sequenza({fine:25.4, attesa:1.8, disegna:disegna, visibile:function(){ return leone852.g.visible||t852; },
+  var o=sequenza({fine:25.4, attesa:1.8, disegna:disegna, visibile:function(){ return vede(leone852)||t852; },
     righe:[[0,'1 · 847: il terremoto, e il Colosseo (un’ipotesi)'],[SMN,'2 · Santa Maria Nova fra le rovine del tempio'],[BORGO,'3 · 848-852: si costruiscono le mura leonine'],[PROC,'4 · 27 giugno 852: il clero percorre le mura in processione']],
     azioni:[[TC,function(){ scuoti(0,3,.22); }],[SMN,function(){ var v=inquadra(VS); RM.volaA(v.t,v.c,2.2); }],[BORGO,function(){ var v=inquadra(VB); RM.volaA(v.t,v.c,2.4); }],[PROC,function(){ var v=inquadra(VISTE.leonina852); RM.volaA(v.t,v.c,2.4); }]]});
   return {seq:o, vista:MENO?null:VC, macerie:macerie, anni:anni, col:col, leo:leo};
@@ -2004,7 +2116,7 @@ ANIMA[846]=function(){ avvia(seq846); };
    Procopio VII 20: di notte quattro Isauri della guardia aprono la porta Asinaria e i Goti entrano; VII 22 e il continuatore di Marcellino Comes (a. 547): la città svuotata, incendi soprattutto
    oltre il Tevere (i fuochi stanno in EVENTI). Qui una colonna di Goti, alcuni con le fiaccole, che passa la porta e scende verso il Laterano; dopo qualche secondo la vista va su Trastevere
    che brucia (23 novembre 2026, l'utente: «fai vedere che entra da qui e l'incendio in Trastevere»). Numero e ordine della colonna sono uno schema. */
-var totila546=(function(){
+var totila546=pigra('totila546',545.6,547,function(){
   var B=new RM.Costruttore(), G=[193.8,75.8], d=[.93,.36], n=[-.36,.93], i, f, x, z, fiamma=RM.col(0xffa040);
   var poA=(RM.porte||[]).filter(function(q){ return q.id==='portaasinaria'; })[0]; if(poA) G=[poA.x,poA.z];      // 28 novembre 2026: dal centro del fornice di porta Asinaria (js/mura.js), largo 4,2 m: prima la colonna, larga 9 m, passava per il blocco comune
   vicine(B,'546',G,function(){
@@ -2016,9 +2128,9 @@ var totila546=(function(){
   for(i=0;i<4;i++){ x=G[0]-d[0]*1.2+n[0]*(i-1.5)*.4; z=G[1]-d[1]*1.2+n[1]*(i-1.5)*.4; uomo(B,x,z,H(x,z),C.tunica,null,Math.atan2(d[0],d[1])); }      // i quattro Isauri che hanno aperto
   });
   return {g:maglia(B), da:545.6, a:547};
-})();
+});
 /* da porta Asinaria a Trastevere, che brucia: sette secondi dopo l'arrivo (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
-var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return totila546.g.visible; }, disegna:function(){}, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
+var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(){}, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
   azioni:[[7,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c); }]]});
 ANIMA[546]=function(){ if(!document.body.classList.contains('roma-grande')) avvia(seq546); };
 
@@ -2082,7 +2194,7 @@ if(terremoto801){
    with the earlier wall, he made a kind of fortress»; poi si arrendono a Narsete, che avanza «against the fortress with his whole army». Qui: un muro basso attorno al mausoleo, interrotto
    dove c'è il fiume (il tracciato è nostro), dal 550, quando Totila riprende Roma (la data della costruzione non è detta: ipotesi), e lo schieramento di Narsete sul lato di terra nel 552.
    Dove fosse entrato Dagisteo con le scale non si sa: non si disegna. */
-var fortino552=(function(){
+var fortino552=pigra('fortino552',550,556,function(){
   var B=new RM.Costruttore(), cx=-157, cz=-118, R=7.2, n=44, i;
   for(i=0;i<n;i++){ var a=i/n*6.283, x=cx+Math.cos(a)*R, z=cz+Math.sin(a)*R; if(RM.distFiume(x,z)<6.4) continue;
     B.scatola(1.1,.72,.24,x,H(x,z)-.1,z,P.tufo,-a+Math.PI/2); if(i%6===0) B.scatola(.5,.96,.5,x,H(x,z)-.1,z,P.tufo,-a); }
@@ -2107,7 +2219,8 @@ var fortino552=(function(){
   });
   var g2=B2.maglia(RM.matPietra()); g2.visible=false; g2.castShadow=true; RM.scene.add(g2);
   return {g:g, g2:g2, da:550, a:556, da2:551.6, a2:553};
-})();
+});
+fortino552.auto=true;      // il forte è stato della città: si costruisce da sé nel volo verso il suo anno (lo schieramento di Narsete, nella stessa maglia a parte, si mostra su richiesta)
 
 /* ---------- i giochi nel Colosseo, finché è in uso (24 novembre 2026, l'utente: «tutte le volte che il Colosseo è ancora in funzione mostra dentro i giochi») ----------
    Che cosa: Platner e Ashby, «Amphitheatrum Flavium»: «the last gladiatorial combats occurred in 404» (Teodoreto V 26), «the last recorded venationes … took place in 523»
@@ -2572,9 +2685,12 @@ var inverno800=(function(){
     col.needsUpdate=true;
   };
 })();
-RM.moduli.push(function(anno){
-  [milvio,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,teatro493,vandali455,costante663,leone852,carlo800,saraceni846,totila546,casali756].forEach(function(s){ s.g.visible=anno>=s.da&&anno<s.a; });
-  [fuga312,carlo800,S410].forEach(function(s){ var v=anno>=s.da&&anno<s.a; if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
+var modScena=function(anno){
+  if(chiesta && Math.abs(anno-chiesta.anno)>1.5) chiudiScena(true);      // un salto d'anno («Prima e dopo», itinerario, linea del tempo) chiude la scena chiesta
+  var vu=voluta();      // le figure solo se chieste (vedi «scene su richiesta»)
+  [milvio,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(s.fa) accendi(s,v); else s.g.visible=v; });      // s.fa: una scena costruita quando serve (si veda «scene a richiesta»)
+  [teatro493,casali756].forEach(function(s){ s.g.visible=anno>=s.da&&anno<s.a; });      // stati della città: il ponteggio del teatro, i casali bruciati (automatici)
+  [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
   if(interno800 && !carlo800.acceso){ interno800.mostra(false); interno800.taglio(0); meno800=null; breve(null); }      // fuori dall'800 San Pietro torna intera (e la didascalia torna intera)
   macchie756(RM.sfuma(755.6,756,anno)*(1-RM.sfuma(757,760,anno)));
   tombe.forEach(function(s){ s.g.visible=anno>=s.da; });
@@ -2583,10 +2699,11 @@ RM.moduli.push(function(anno){
   if(giochi) giochi.aggiorna(anno);      // RM.senzaGiochi=true li spegne (per le prove di peso)
   if(allenamento) allenamento.aggiorna(anno);      // l'allenamento nel Ludus Magnus e nel Castrense (RM.senzaLudus, RM.senzaCastrense)
   if(terremoto801){ terremoto801.detriti.visible=anno>=801&&anno<806; applicaScossa(); }
-  if(S852){ t852=anno>=851.6&&anno<853; if(!t852) S852.macerie.visible=anno>=846.95; if(S852.anni&&!t852) S852.anni.style.display='none';
+  if(S852){ t852=vu&&anno>=851.6&&anno<853; if(!t852) S852.macerie.visible=anno>=846.95; if(S852.anni&&!t852) S852.anni.style.display='none';
     if(!t852 && S852.attiva){ S852.leo.mat.userData.u.uCant.value=1; S852.attiva=false; } if(t852 && !S852.attiva){ S852.attiva=true; if(S852.seq.t==null) quadro(S852.seq); } }      // le macerie del Colosseo restano dopo l'847      // le travi restano a terra fino ai restauri; durante la sequenza la scossa comanda
-  fortino552.g.visible=anno>=fortino552.da&&anno<fortino552.a; fortino552.g2.visible=anno>=fortino552.da2&&anno<fortino552.a2;
-});
+  accendi(fortino552,anno>=fortino552.da&&anno<fortino552.a); if(fortino552.g2) fortino552.g2.visible=vu&&anno>=fortino552.da2&&anno<fortino552.a2;      // il forte dal 550 al 556 (stato della città, automatico), lo schieramento di Narsete nel 552 (figure: su richiesta)
+};
+RM.moduli.push(modScena);
 
 /* ---------- i nomi dei protagonisti sulla scena (25 novembre 2026, l'utente: «rendere riconoscibili i capi tipo Carlo Magno») ----------
    A quella scala il volto non si vede: chi è lo dicono il nome, il posto e ciò che la fonte gli mette attorno (il carro, la scorta, la croce, il seguito). Un cartellino segue la figura,
@@ -2597,23 +2714,23 @@ RM.moduli.push(function(anno){
 var quotaLeone3=null;
 function dentro800(){ return !!(interno800 && interno800.attivo() && interno800.k()>.85); }
 var CAPI=[
-  {nome:'Aureliano', riga:'Sul carro del trionfo; davanti al carro sfilano Tetrico e Zenobia (Eutropio IX 13).', vis:function(){ return trionfo274.g.visible; }, p:function(){ return trionfo274.capi.aureliano; }, su:.2},
-  {nome:'Zenobia', riga:'La regina di Palmira, prigioniera davanti al carro (Eutropio IX 13).', vis:function(){ return trionfo274.g.visible; }, p:function(){ return trionfo274.capi.zenobia; }},
-  {nome:'Tetrico', riga:'L’imperatore delle Gallie, prigioniero davanti al carro (Eutropio IX 13).', vis:function(){ return trionfo274.g.visible; }, p:function(){ return trionfo274.capi.tetrico; }},
+  {nome:'Aureliano', riga:'Sul carro del trionfo; davanti al carro sfilano Tetrico e Zenobia (Eutropio IX 13).', vis:function(){ return vede(trionfo274); }, p:function(){ return trionfo274.capi.aureliano; }, su:.2},
+  {nome:'Zenobia', riga:'La regina di Palmira, prigioniera davanti al carro (Eutropio IX 13).', vis:function(){ return vede(trionfo274); }, p:function(){ return trionfo274.capi.zenobia; }},
+  {nome:'Tetrico', riga:'L’imperatore delle Gallie, prigioniero davanti al carro (Eutropio IX 13).', vis:function(){ return vede(trionfo274); }, p:function(){ return trionfo274.capi.tetrico; }},
   {nome:'Massenzio', riga:'Fugge sul ponte di travi; le travi cedono e la corrente lo porta via (Zosimo II 16). Che fosse a cavallo è una scelta della ricostruzione.', vis:function(){ return !!fuga312.acceso; }, p:function(){ return fuga312.massenzio(); }},
   {nome:'Cavalieri di Costantino', corto:'Costantino', gruppo:true, riga:'Incalzano da nord; Costantino stesso non si vede. Il rosso è un colore di comodo.', vis:function(){ return !!fuga312.acceso; }, p:function(){ return fuga312.cavalieri(); }},
-  {nome:'Costanzo II', riga:'Seduto solo sul carro d’oro, fra i draghi di porpora sulle aste e la doppia fila di armati (Ammiano XVI 10).', vis:function(){ return corteo.g.visible; }, p:function(){ return [corteo.carro[0],H(corteo.carro[0],corteo.carro[1])+.07,corteo.carro[1]]; }, su:.22},
+  {nome:'Costanzo II', riga:'Seduto solo sul carro d’oro, fra i draghi di porpora sulle aste e la doppia fila di armati (Ammiano XVI 10).', vis:function(){ return vede(corteo); }, p:function(){ return [carro357[0],H(carro357[0],carro357[1])+.07,carro357[1]]; }, su:.22},
   {nome:'Campo di Alarico', corto:'Alarico', gruppo:true, riga:'Procopio: Alarico si era accampato qui, davanti a porta Salaria, all’inizio dell’assedio. Forma e misure del campo sono uno schema.', vis:function(){ return !!S410.acceso; }, p:function(){ return S410.campo; }, su:.5},
   {nome:'Eudossia', riga:'L’imperatrice, portata via prigioniera con le figlie Eudocia e Placidia (Procopio III 5).', vis:function(){ return palazzo455.g.visible; }, p:function(){ return palazzo455.eudossia; }},
-  {nome:'Goti di Totila', corto:'Totila', gruppo:true, riga:'Entrano di notte da porta Asinaria, aperta da quattro soldati isauri (Procopio VII 20).', vis:function(){ return totila546.g.visible; }, p:function(){ var x=193.8-.93*6, z=75.8-.36*6; return [x,H(x,z),z]; }, su:.35},
-  {nome:'Esercito di Narsete', corto:'Narsete', gruppo:true, riga:'Davanti al forte dei Goti attorno al mausoleo di Adriano (Procopio VIII 33). Lo schieramento è uno schema.', vis:function(){ return fortino552.g2.visible; }, p:function(){ var x=-164.5, z=-127.3; return [x,H(x,z),z]; }, su:.4},
+  {nome:'Goti di Totila', corto:'Totila', gruppo:true, riga:'Entrano di notte da porta Asinaria, aperta da quattro soldati isauri (Procopio VII 20).', vis:function(){ return vede(totila546); }, p:function(){ var x=193.8-.93*6, z=75.8-.36*6; return [x,H(x,z),z]; }, su:.35},
+  {nome:'Esercito di Narsete', corto:'Narsete', gruppo:true, riga:'Davanti al forte dei Goti attorno al mausoleo di Adriano (Procopio VIII 33). Lo schieramento è uno schema.', vis:function(){ return !!(fortino552.g2&&fortino552.g2.visible); }, p:function(){ var x=-164.5, z=-127.3; return [x,H(x,z),z]; }, su:.4},
   {nome:'Carlo, re dei Franchi', corto:'Carlo', riga:'24 novembre: arriva a cavallo, scende e sale i gradini; il papa lo accoglie col clero (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && carlo800.g.visible; }, p:function(){ return carlo800.carlo(); }, su:.26},
   {nome:'Leone III', corto:'Leone III', riga:'Il papa, sui gradini di San Pietro con il clero e i vescovi (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && carlo800.g.visible; },
     p:function(){ if(quotaLeone3==null) quotaLeone3=quotaSu('pietro',-247.1,-108.1); return [-247.1,quotaLeone3,-108.1]; }},
   {nome:'Carlo', riga:'25 dicembre: davanti alla confessione di Pietro si alza dalla preghiera, e Leone III gli posa la corona sul capo (Annali dei Franchi, 801).', vis:dentro800, p:function(){ return interno800.pos.carlo; }, lontano:30, vicino:1.1, su:.2},
   {nome:'Leone III', riga:'Lo incorona «con le sue mani» (Liber Pontificalis), poi gli rende omaggio come agli antichi imperatori (Annali dei Franchi).', vis:dentro800, p:function(){ return interno800.pos.papa; }, lontano:30, vicino:1.1, su:.2},
   {nome:'Carlo il Giovane', corto:'Il figlio', riga:'Il figlio di Carlo: quel giorno il papa lo unge re (Liber Pontificalis, vita di Leone III).', vis:dentro800, p:function(){ return [interno800.pos.figlio[0],interno800.Y,interno800.pos.figlio[2]]; }, lontano:30, vicino:1.1, su:.2},
-  {nome:'Leone IV', riga:'Sopra la porta che guarda a San Pellegrino recita la prima preghiera; il clero gira le mura scalzo (vita di Leone IV, 72-73).', vis:function(){ return leone852.g.visible; }, p:function(){ var q=leone852.porta; return [q[0],RM.h(q[0],q[1])+1.05,q[1]]; }}
+  {nome:'Leone IV', riga:'Sopra la porta che guarda a San Pellegrino recita la prima preghiera; il clero gira le mura scalzo (vita di Leone IV, 72-73).', vis:function(){ return vede(leone852); }, p:function(){ var q=leone852.porta; return [q[0],RM.h(q[0],q[1])+1.05,q[1]]; }}
 ];
 var capiEl=null, capiW=-1, capiH=-1, vC=new THREE.Vector3(), contaF=0, rettM=[];
 function capiPrepara(){
@@ -2651,6 +2768,7 @@ function leggiRett(){ rettM=[]; var rq=capiEl.getBoundingClientRect();      // i
   for(i=0;i<sopra.length;i++){ var s2=getComputedStyle(sopra[i]); if(s2.display==='none'||+s2.opacity<.05) continue; var b2=sopra[i].getBoundingClientRect(); if(b2.width) rettM.push([b2.left-rq.left-4,b2.top-rq.top-4,b2.right-rq.left+4,b2.bottom-rq.top+4].concat([1])); } }
 RM.frame.unshift(function(){ if(capiEl && capiVivi && (contaF%6)===0) leggiRett(); });
 RM.frame.push(function(){
+  if(!capiVivi && !voluta()) return;      // nessuna scena chiesta e nessun nome da spegnere: niente lavoro
   if(!capiEl && !capiPrepara()) return;
   var w=capiW>=0?capiW:capiEl.clientWidth, h=capiH>=0?capiH:capiEl.clientHeight, tel=(RM.largW||window.innerWidth)<700, messi=[], quanti=0; if(!w||!h) return;
   var qualcuno=false; CAPI.forEach(function(c){ var p=null; try{ p=c.vis()&&c.p(); }catch(e){ p=null; } c.__p=p; if(p || c.el.style.display!=='none') qualcuno=true; });      // 28 novembre 2026, notte: senza nomi da mostrare né da spegnere non si legge l'impaginazione (sul banco da telefono un terzo di millesimo a fotogramma a 4x); al primo nome si rilegge subito
@@ -2694,7 +2812,7 @@ var perId={}; (RM.MONUMENTI||[]).forEach(function(m){ perId[m.id]=m; });
 /* 24 novembre 2026: al ponte Milvio da nord, dietro la cavalleria di Costantino, verso i ponti e la città (prima da sud verso nord: dietro la scena c'era il bordo del disegno);
    il corteo dell'800 parte dalla testata di ponte Elio sulla riva sinistra, e la vista lo segue (RM.segui); il 756 da sopra le mura del Castro Pretorio verso nord-est (dal 24 novembre 2026 più vicino ai casali);
    l'846 (24 novembre 2026) da est, oltre il fiume: le navi in primo piano, i cavalieri verso San Pietro, la basilica dietro (prima le navi restavano sotto l'inquadratura) */
-var VISTE={ milvio:fuga312.vista, carlo800:carlo800.vista, assedio756:{t:[158,-284],c:[124,36,-196]}, fortino552:{t:[-163,-126],c:[-131,30,-90]}, corteo:{t:corteo.carro,c:[corteo.carro[0]+20,24,corteo.carro[1]+24]},
+var VISTE={ milvio:fuga312.vista, carlo800:carlo800.vista, assedio756:{t:[158,-284],c:[124,36,-196]}, fortino552:{t:[-163,-126],c:[-131,30,-90]}, corteo:{t:carro357,c:[carro357[0]+20,24,carro357[1]+24]},
   assedio472:{t:[-158,-109],c:[-122,44,-62]},      /* centrata sul mausoleo di Adriano e su ponte Elio, dove avviene lo scontro (23 novembre 2026, richiesta dell'utente); il campo resta a sinistra */
   prigionieri593:null, trionfo274:{t:[8,8],c:[44,26,44]}, saraceni846:{t:[-188,-93],c:[-147,26,-117]}, totila546:{t:[190,74],c:[218,16,96]} };      // il trionfo: dal Palatino verso il Campidoglio      // il campo vaticano e ponte Elio; la Flaminia fuori porta
 /* Inquadrature aggiunte il 24 novembre 2026 (l'utente: la camera non deve finire addosso a un muro, e la cosa raccontata deve stare al centro e abbastanza grande).
@@ -2757,7 +2875,7 @@ function aspettaCarta(t){
 }
 function parti(){ var t=inAttesa&&inAttesa.t; attesa(null); if(!t) return; if(document.body.classList.contains('roma-grande')) anima(t); else regia(t); }      // a tutto schermo, come al cambio di tappa: la vista resta dov'è, la scena parte
 RM.suPassoCarta && RM.suPassoCarta.push(function(y){
-  var t=tappaOra; if(!t || t.intermezzo || !ASPETTA[t.anno]) return;
+  var t=tappaOra; if(!t || t.intermezzo || !ASPETTA[t.anno] || !SEMPRE) return;      // su richiesta la scena del 410 parte col bottone, senza aspettare la carta
   if(inAttesa){
     if(y!=null && y>=t.anno) parti();
     else if(y==null) setTimeout(function(){ if(inAttesa && !(window.RM_mappa && RM_mappa.inRegia && RM_mappa.inRegia())) parti(); },80);      // null anche all'avvio della regia: si guarda un attimo dopo
@@ -2766,8 +2884,10 @@ RM.suPassoCarta && RM.suPassoCarta.push(function(y){
   if(y!=null && y<t.anno && cartaGuida()) attesa(t);                                     // la carta ricomincia dal 408 (il ▶ o un passo della barra): la scena torna ad aspettare
 });
 if(window.RM_pagina) RM_pagina.quando(function(i,t){
-  attesa(null); tappaOra=t;
-  fermaTutte();                                                                          // le scene animate della tappa di prima tornano al loro quadro
+  attesa(null); tappaOra=t; if(chiesta) chiudiScena(true);      // cambiando tappa la scena chiesta si spegne e lascia andare ciò che è suo
+  ultimoCambio=performance.now(); preparaAnno(t.anno,!SEMPRE); vicineTappe();      // scene a richiesta: quelle dell'anno nel volo (su richiesta solo gli stati della città), poi a pagina ferma quelle delle tappe vicine
+  fermaTutte(); segna();                                                                // le scene animate della tappa di prima tornano al loro quadro; il bottone della didascalia
+  if(!SEMPRE){ if(document.body.classList.contains('roma-grande')){ if(CITTA_ANIMA[t.anno]) anima(t); return; } var tel0=window.innerWidth<=1000; if(tel0 && scena()!=='roma') return; regia(t,false); return; }      // la vista va sul luogo come prima, la scena aspetta il bottone
   if(document.body.classList.contains('roma-grande')){ anima(t); return; }               // a tutto schermo decide chi guarda: la vista resta dov'è, la scena parte
   var telefono=window.innerWidth<=1000; if(telefono && scena()!=='roma') return;         // sul telefono la città non si apre da sola
   regia(t);
@@ -2777,15 +2897,16 @@ if(window.RM_pagina) RM_pagina.quando(function(i,t){
 /* (26 novembre 2026) js/pagina.js applica l'anno d'apertura prima che questo file ci sia: le scene dell'anno restavano nascoste finché l'anno non cambiava
    (con l'indirizzo #410 la porta Salaria era vuota). Qui si applicano una volta i moduli di questo file all'anno in cui la pagina si apre. */
 if(window.RM_pagina && RM_pagina.annoOra){ var annoApertura=RM_pagina.annoOra(); RM.moduli.slice(moduliPrima).forEach(function(f){ f(annoApertura); }); }
-if(window.RM_pagina && D.TAPPE){ tappaOra=D.TAPPE[RM_pagina.tappa()]||null; aspettaCarta(tappaOra); }
+if(window.RM_pagina && D.TAPPE){ tappaOra=D.TAPPE[RM_pagina.tappa()]||null; if(SEMPRE) aspettaCarta(tappaOra); }
 /* chiamata anche dalla riga «A Roma, in quest'anno» del telefono (js/pagina.js), dopo aver aperto la città */
-RM.regiaTappa=function(t){ regia(t); };
-function regia(t){
-  if(aspettaCarta(t)) return;                                                            // 410: volo e scena aspettano il passo della carta
+RM.regiaTappa=function(t){ regia(t,SEMPRE?undefined:voluta()?'subito':false); };
+/* modo: come prima se manca; false: solo la vista (la scena non è chiesta); 'subito': vista e scena, senza aspettare la carta (il bottone) */
+function regia(t,modo){
+  if(modo==null && aspettaCarta(t)) return;                                              // 410: volo e scena aspettano il passo della carta
   var ev=null; (D.EVENTI||[]).forEach(function(e){ if(!ev && Math.floor(e.da)===t.anno && !t.intermezzo) ev=e; });
   var v=ev?vista(ev.vista):null;
   if(v&&v.t) v=inquadra(v);                                                              // sul telefono in piedi la camera si allontana, e guarda un poco più in basso
-  anima(t);                                                                              // la scena animata parte con la regia: il suo tempo comincia dopo il volo
+  if(modo!==false || CITTA_ANIMA[t.anno]) anima(t);                                      // la scena animata parte con la regia: il suo tempo comincia dopo il volo (gli eventi della città anche senza scena)
   /* La distanza minima dei controlli (16 unità, 160 m: js/base.js) riportava indietro, lungo la stessa linea, ogni camera più vicina: nel 593 la regia chiedeva 90 m
      e la camera finiva dentro la torre di porta Flaminia (24 novembre 2026). Per un'inquadratura più vicina la distanza minima scende finché si resta in quella tappa. */
   var MIN=16;
@@ -2793,7 +2914,64 @@ function regia(t){
   else if(v){ RM.vola(v[0],v[1],v[2]); portata=true; }
   else if(portata && RM.vistaInsieme){ if(RM.controlli) RM.controlli.minDistance=MIN; RM.vistaInsieme(); portata=false; }
 }
+/* ---------- il bottone «Guarda la scena», il velo e il lasciar andare (11 dicembre 2026, sera; vedi «scene su richiesta») ----------
+   Al tocco: le scene costruite quando servono dell'anno della tappa si fanno dietro un velo piccolo, a pezzi di 30 millesimi (il velo resta vivo), poi si preparano i loro
+   programmi; tolto il velo la scena è intera e parte la regia di prima (a tutto schermo la vista resta dov'è). «Chiudi la scena», un'altra tappa o un salto d'anno la spengono:
+   le scene costruite quando servono si tolgono dalla città e lasciano andare le loro geometrie (non le forme comuni delle persone, BASI, né i materiali, che sono della città);
+   rifatte, sono identiche (stesso filo, FILI). Le scene scritte nel file come prima (vedi l'elenco nel rapporto in src/design/da-recuperare.md) restano costruite e spente. */
+var SCENE_T=[milvio,fuga312,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546,S410,{da:851.6,a:853},{da:551.6,a:553}];      // le ultime due: la processione e la sequenza dell'852, lo schieramento di Narsete
+var costruendo=null, ultimaAttesa=null, btnScena=null, btnRivedi=null, veloEl=null;
+function sceneDi(t){ if(!t||t.intermezzo) return []; return SCENE_T.filter(function(s){ return inAnno(s,t.anno); }); }
+function lascia(s){      // la scena torna da costruire: via dalla città, geometrie liberate, parti delle persone tolte
+  if(s.auto) return; var forme=new Set(Object.keys(BASI).map(function(k){ return BASI[k]; }));
+  [s.g,s.g2].forEach(function(g){ if(!g) return; if(g.parent) g.parent.remove(g); g.traverse(function(o){ if(o.geometry && !forme.has(o.geometry)) o.geometry.dispose(); }); });
+  Object.keys(PARTI).forEach(function(k){ PARTI[k]=PARTI[k].filter(function(q){ return q.di!==s; }); if(!PARTI[k].length) delete PARTI[k]; });
+  var i=daCostruire.indexOf(s); if(i>=0) daCostruire.splice(i,1);
+  (s.basi||[]).forEach(function(k){ if(BASI[k]){ BASI[k].dispose(); delete BASI[k]; } }); (s.sagome||[]).forEach(function(k){ if(SAGOME[k]){ SAGOME[k].dispose(); delete SAGOME[k]; } });      // le forme nate con lei
+  var tieni={nome:1,da:1,a:1,fa:1,auto:1,finestra:1}; for(var k in s) if(!tieni[k]) delete s[k]; s.g=null; s.fatta=false; }
+function chiudiScena(cambio){
+  chiesta=null; fermaTutte(); if(!cambio && window.RM_pagina) modScena(RM_pagina.annoOra());
+  PIGRE.forEach(function(s){ if(!s.auto && (s.fatta||s.it)) lascia(s); });
+  assegna(); segna(); }
+function chiedi(){
+  var t=tappaOra; if(!t || costruendo || chiesta===t || !sceneDi(t).length) return;
+  var L=PIGRE.filter(function(s){ return !s.auto && inAnno(s,t.anno) && !s.fatta; }), t0=performance.now();
+  costruendo=t; segna(); if(L.length) mostraVelo(true);
+  function giro(){
+    if(tappaOra!==t){ costruendo=null; mostraVelo(false); L.forEach(function(s){ if(!s.fatta) lascia(s); }); segna(); return; }      // cambiata tappa a metà: si lascia tutto
+    for(var i=0;i<L.length;i++) if(!L[i].fatta){ passo(L[i],30); requestAnimationFrame(giro); return; }
+    L.forEach(function(q){ [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // i programmi, prima di togliere il velo
+    ultimaAttesa=Math.round(performance.now()-t0); costruendo=null; chiesta=t; modScena(RM_pagina.annoOra()); mostraVelo(false); segna();
+    fermaTutte(); if(document.body.classList.contains('roma-grande')) anima(t); else regia(t,'subito'); }
+  if(L.length) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro
+}
+function mostraVelo(si){ var r=document.querySelector('.riquadro.roma'); if(!r) return;
+  if(!veloEl){ veloEl=document.createElement('div'); veloEl.className='velo-scena'; veloEl.setAttribute('role','status'); veloEl.textContent='Preparo la scena…'; r.appendChild(veloEl); }
+  veloEl.classList.toggle('su',!!si); }
+function prepBottone(){ if(btnScena) return true; var d=document.getElementById('evento'); if(!d) return false;
+  var w=document.createElement('span'); w.className='ev-scena';
+  btnScena=document.createElement('button'); btnScena.type='button'; btnScena.className='ev-scena-b';
+  btnRivedi=document.createElement('button'); btnRivedi.type='button'; btnRivedi.className='ev-scena-b ev-rivedi'; btnRivedi.textContent='↺ Rivedi'; btnRivedi.setAttribute('aria-label','Rivedi la scena dall\'inizio');
+  w.appendChild(btnScena); w.appendChild(btnRivedi); d.insertBefore(w,d.firstChild);
+  btnScena.addEventListener('click',function(e){ e.stopPropagation(); if(chiesta) chiudiScena(false); else chiedi(); });
+  btnRivedi.addEventListener('click',function(e){ e.stopPropagation(); if(!chiesta) return; fermaTutte(); if(document.body.classList.contains('roma-grande')) anima(chiesta); else regia(chiesta,'subito'); });
+  [btnScena,btnRivedi].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); });
+  return true; }
+function segna(){ if(!prepBottone()) return; var ha=!SEMPRE && sceneDi(tappaOra).length>0;
+  btnScena.parentNode.style.display=ha?'':'none'; if(!ha) return;
+  var tx=costruendo?'Preparo la scena…':chiesta?'Chiudi la scena':'▶ Guarda la scena'; if(btnScena.textContent!==tx) btnScena.textContent=tx;
+  btnScena.disabled=!!costruendo; btnRivedi.style.display=chiesta?'':'none'; }
+if(window.RM_pagina){      // per il collaudo e le prove: le scene senza tocco
+  RM_pagina.scene=function(si){ SEMPRE=!!si; if(chiesta) chiudiScena(true); modScena(RM_pagina.annoOra()); segna(); };
+  RM_pagina.chiediScena=chiedi; RM_pagina.chiudiScena=function(){ if(chiesta) chiudiScena(false); };
+  RM_pagina.statoScena=function(){ return {chiesta:chiesta?chiesta.anno:null, costruendo:!!costruendo, attesa:ultimaAttesa, costruite:PIGRE.filter(function(s){ return s.fatta; }).map(function(s){ return s.nome; })}; };
+}
+['btnConfronto','btnPellegrino'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(chiesta||costruendo){ costruendo=null; mostraVelo(false); chiudiScena(false); } }); });      // «Prima e dopo» e il percorso del pellegrino chiudono la scena chiesta
+segna();
+
 /* persone o pedine, secondo il gradino della qualità (vedi «persone vere» in testa al file) */
 assegna();
+RM.figureScene.fili={chiave:CHIAVE_FILI, letti:FILI_LETTI, diversi:FILI_DIVERSI, pigre:PIGRE.map(function(s){ return s.nome; }), scene:PIGRE, costruite:function(){ return PIGRE.filter(function(s){ return s.fatta; }).map(function(s){ return [s.nome,s.ms==null?'apertura':s.ms]; }); }};      // per le prove: gli stati da scrivere in FILI (?scene=tutte), quali scene ci sono e quanto è costata ciascuna
+vicineTappe();
 if(RM.qualita && RM.qualita.quando) RM.qualita.quando(assegna);
 })();

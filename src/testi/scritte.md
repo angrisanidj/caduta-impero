@@ -1,6 +1,6 @@
 # Come finisce un impero · tutte le scritte
 
-Generato da `src/testi.mjs` il 08/12/2026, 12:55:54.
+Generato da `src/testi.mjs` il 11/12/2026, 23:05:12.
 
 **Come correggere.** Ogni scritta sta su una riga e comincia con la sua sigla fra parentesi quadre. Cambia liberamente il testo dopo la sigla; non toccare la sigla e non unire due righe.
 Le citazioni («Voci di allora», citazioni degli storici) sono traduzioni da fonti lette: lì conviene ritoccare solo l'italiano, non il contenuto.
@@ -163,7 +163,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [pagina.74] Archi della città in 3D. Sulle facciate degli archi che esistono ancora (Costantino, Settimio Severo, Tito, Giano, Gallieno, Argentari) si vedono rilievi, giunti e scritte presi da fotografie di oggi: solo il chiaroscuro e solo le parti antiche; la tinta resta quella del modello. Gli archi perduti non hanno immagini. Le fotografie, da Wikimedia Commons: arco di Costantino, lato sud, di NikonZ7II (Paris Orlando), CC BY-SA 4.0 ( file ); lato nord, di Hugo DK, CC BY 4.0 ( file ); arco di Settimio Severo, lato est, di Wknight94, CC BY-SA 3.0 ( file ); lato ovest, di Rita1234, CC BY-SA 3.0 ( file ); arco di Tito, di ThePhotografer, CC BY-SA 4.0 ( file ); arco di Giano, pubblico dominio ( file ); arco di Gallieno, di Tomk2ski, CC BY-SA 4.0 ( file ); arco degli Argentari, di MM (Massimo Baldi), CC BY-SA 3.0 ( file ). La trama che le raccoglie (img/archi/atlante.jpg) è un adattamento e ha le stesse licenze.
 
-[pagina.75] Versione del 7/12/2026, ore 22:16
+[pagina.75] Versione del 11/12/2026, ore 20:18
 
 
 ## 2. Gli atti
@@ -3502,35 +3502,37 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.traiano.nome] Terme di Traiano
 
-[scheda.traiano.cosa] Terme sul colle Oppio, costruite su un piano artificiale: le sale della Domus Aurea sotto di loro furono riempite e usate come fondamenta. Il recinto chiude il giardino solo a est, a ovest e a sud. A nord c'è la facciata dell'edificio, con l'ingresso al centro. Al centro del lato sud una grande esedra fa da teatro; altre esedre stanno agli angoli. Le terme sono girate di 30 gradi rispetto al nord e misurano al massimo circa 340 per 330 metri (Platner e Ashby). Nel modello i muri che reggono il piano verso la valle del Colosseo, l'interno dell'edificio e le altezze sono ricostruiti. Le Sette Sale, la cisterna delle terme, non sono disegnate.
+[scheda.traiano.cosa] Terme sul colle Oppio, costruite su un piano artificiale: le sale della Domus Aurea sotto di loro furono riempite e usate come fondamenta. Il recinto chiude il giardino solo a est, a ovest e a sud. A nord c'è la facciata dell'edificio, con l'ingresso al centro. Al centro del lato sud una grande esedra fa da teatro; altre esedre stanno agli angoli. Le terme sono girate di 30 gradi rispetto al nord e misurano al massimo circa 340 per 330 metri; senza le esedre, 280 per 210 (Platner e Ashby). Il posto e il verso vengono dai resti in piedi: le due grandi esedre di nord, le due esedre dei fianchi e un tratto dell'arco del teatro, riportati su una carta con le piante di Lanciani e del colle Oppio di Lucos Cozza. I punti di mezzo fra le esedre gemelle e il centro dell'arco stanno su una sola retta, l'asse delle terme, girato di circa 32 gradi e mezzo rispetto al nord; sulla stessa retta cade la natatio della pianta di Lanciani. Nel modello i resti cadono in media 5 metri dai punti corrispondenti, al massimo circa 10. Il recinto è largo 289 metri e profondo 218. Platner e Ashby danno 280 per 210, ma fra le due esedre dei fianchi che restano ci sono 299 metri, e i resti da soli chiederebbero un recinto largo 294-299 metri: le fonti non concordano, e per deciderlo servirebbe un rilievo moderno. Dentro, il corpo segue le piante di Lanciani. A nord, subito dietro la facciata, c'è la natatio, una grande vasca scoperta di circa 57 per 52 metri. Ai suoi lati due sale rotonde di quasi 26 metri di diametro, con la cupola. Poi la sala centrale, coperta da tre volte a crociera e alta circa 33 metri. Ai fianchi le due palestre, cortili a colonne con un'esedra. A sud le sale calde e il caldarium, che sporge verso il sole con tre absidi. Le altezze vengono dai disegni di Palladio, che sono una ricostruzione del Cinquecento. Il muro del recinto è un portico ad arcate alto circa 14,5 metri. A nord, ai lati della facciata, due grandi esedre coperte da una mezza cupola, alte 24 metri all'imposta e 29 in cima: quella di nord-est resta in piedi. Sui fianchi, verso il teatro, due esedre più piccole, di 29 per 15 metri, con due file di nicchie e un colonnato: forse biblioteche, ma non è sicuro. Nelle piante corpo e recinto hanno lo stesso asse, e così nel modello: la natatio cade a circa un metro da quella della pianta di Lanciani. La facciata del corpo sta 4 metri dietro la linea delle esedre di nord: è una scelta nostra, che tiene la natatio al suo posto. Sono uno schema le stanze minori, le finestre, il numero delle colonne e la faccia dei muri che reggono la terrazza, con contrafforti e archi ciechi. L'esedra-teatro è un semicerchio di circa 54 metri di raggio, col centro nel mezzo del lato sud, come dicono Platner e Ashby. Il raggio viene da un pezzo di muro curvo che resta sopra la Domus Aurea: è un tratto dell'arco del teatro, il suo centro cade 4 metri dal mezzo del lato sud, e nel modello l'arco gli passa in media a 2 metri. Il fondo del teatro segnato da Lanciani e da Cozza è il punto più a sud di quel tratto, non il punto sull'asse, perché le terme sono girate. Le gradinate, il muro curvo che regge il teatro sopra la valle e il prato al centro sono uno schema. Per le quote di Lanciani le due terme erano sul ciglio del colle quasi alla stessa altezza. Nel modello il ripiano delle terme di Tito sta 15 metri più in basso. Il terreno fra le due terme, che nel modello viene da quello di oggi, tagliato in età moderna, è ricostruito a schema alla quota del ripiano di Tito: lì il muro della terrazza si vede alto 16 metri all'angolo sud-ovest e fino a 26 metri poco più a nord, dove il terreno scende; all'angolo sud-est, dove il colle scende verso la valle del Colosseo, fino a 29 metri. Le Sette Sale, la cisterna delle terme, stanno circa 90 metri a est del muro del recinto (meno di 60 dall'esedra di nord-est) e hanno una scheda loro.
 
 [scheda.traiano.data1-109] Inaugurate.
 
-[scheda.traiano.data2-537] Nel V secolo un prefetto, il magistrato che amministrava Roma, fa ancora collocare statue nelle terme di Traiano. Nel 537 il taglio degli acquedotti le lascia senz'acqua. Più tardi, in altre terme abbandonate, come quelle di Caracalla e Diocleziano e le terme Alessandrine, si cominciano a seppellire i morti. Per le terme di Traiano non sono note sepolture. Alcune tombe sono state trovate poco lontano, nel portico di Livia sul colle Oppio. Nel modello da qui le terme sono abbandonate ma in piedi: per Platner e Ashby il loro nome resta legato a rovine che si riducono poco a poco, fino al Cinquecento.
+[scheda.traiano.data2-537] Nel V secolo un prefetto, il magistrato che amministrava Roma, fa ancora collocare statue nelle terme di Traiano. Nel 537 il taglio degli acquedotti le lascia senz'acqua. Più tardi, in altre terme abbandonate, come quelle di Caracalla e Diocleziano e le terme Alessandrine, si cominciano a seppellire i morti. Per le terme di Traiano non sono note sepolture. Alcune tombe sono state trovate poco lontano, nel portico di Livia sul colle Oppio. Nel modello da qui le terme sono abbandonate ma in piedi: per Platner e Ashby il loro nome resta legato a rovine che si riducono poco a poco, fino al Cinquecento. La natatio resta senz'acqua. Le volte e le cupole restano in piedi, senza tegole: nessuna fonte letta ne data la caduta, e nel Cinquecento ne restava abbastanza perché Palladio ne disegnasse la pianta. Nel 1616 Giovannoli vede ancora muri altissimi e una mezza cupola a cassettoni. Nel modello nulla crolla prima dell'852; l'intonaco cade e si vede il mattone.
 
-[scheda.traiano.certezza-B] Restano in piedi alcune sale semicircolari e la grande cisterna delle Sette Sale. Per la parte centrale delle terme le principali testimonianze sono i disegni del Cinquecento. Nel modello il recinto aperto a nord, le esedre e l'orientamento seguono Platner e Ashby; l'interno dell'edificio è uno schema.
+[scheda.traiano.certezza-B] Restano in piedi alcune sale semicircolari e la grande cisterna delle Sette Sale. Per la parte centrale delle terme le principali testimonianze sono i disegni del Cinquecento. Nel modello il recinto aperto a nord e le esedre seguono Platner e Ashby. Posto e verso vengono dai resti in piedi (quattro esedre e un tratto dell'arco del teatro), riportati con le piante di Lanciani e di Cozza: i punti di mezzo delle esedre gemelle, il centro dell'arco e la natatio di Lanciani stanno su una retta entro 2 metri, e i resti cadono sul modello in media 5 metri, al massimo circa 10. Le misure, 289 per 218 metri, stanno fra quelle di Platner e Ashby (280 per 210) e quelle che chiederebbero i resti da soli (294-299 metri di larghezza): le fonti non concordano e manca un rilievo moderno. Il teatro parte dal mezzo del lato sud (Platner e Ashby); il raggio, circa 54 metri, è quello del tratto d'arco che resta. La pianta del corpo (natatio, sale rotonde, sala centrale, palestre, caldarium) viene dalle tavole di Lanciani riportate sulla carta e dalla sua pianta ricostruita; le altezze dai disegni di Palladio, che sono una ricostruzione. Il corpo sta sull'asse del recinto, come nelle tavole. Le stanze minori, le finestre, le colonne, la forma del teatro e la faccia dei muri di sostegno sono uno schema; che le esedre dei fianchi fossero biblioteche non è sicuro. Il terreno davanti all'angolo sud-ovest, verso le terme di Tito, è ricostruito a schema alla quota del ripiano di Tito (scelta nostra).
 
 
 ### Terme di Tito
 
 [scheda.tito.nome] Terme di Tito
 
-[scheda.tito.cosa] Le prime grandi terme imperiali, costruite in fretta da Tito per l'inaugurazione del Colosseo, sul bordo del colle Oppio sopra l'anfiteatro. Occupavano un'area quasi rettangolare di circa 105 per 120 metri; la facciata e l'ingresso principale erano a nord, al centro c'era la grande sala con due cortili a colonne ai lati, e a sud sporgeva il caldarium; dal lato sud un'ampia scalinata scendeva alla piazza lastricata attorno al Colosseo, 18 metri più in basso (Platner e Ashby; pianta di Palladio, del Cinquecento). Nel modello la scala sta a ovest del caldarium, mentre Palladio ne disegna una sola nel mezzo: gradini di 18 centimetri e pianerottoli ogni dieci gradini, scelti a misura d'uomo. La fonte dà 18 metri di dislivello fino al piano del Colosseo; nel modello la scala ne scende circa 4, e a est del caldarium il terreno arriva quasi al piano delle terme e la scala non serve, perché lì il terreno del modello è più alto del vero. Si correggerà col lavoro sul rilievo.
+[scheda.tito.cosa] Le prime grandi terme imperiali, costruite in fretta da Tito per l'inaugurazione del Colosseo, sul bordo del colle Oppio sopra l'anfiteatro. Stavano su un ripiano largo circa 120 metri. A nord c'era il corpo coperto, con la facciata e l'ingresso principale. La pianta la conosciamo da Palladio, che nel Cinquecento ne vide ancora i ruderi e la disegnò: al centro la sala maggiore, alta circa 25 metri, fra due cortili per gli esercizi; Platner e Ashby li dicono a colonne, Palladio li disegna chiusi da arcate su pilastri, e così sono nel modello; verso sud due sale con le esedre, alte 16-19 metri, e corpi più bassi. Il caldarium sporgeva dal lato sud, secondo Platner e Ashby; Palladio non lo disegna. Nel modello è piccolo, nel mezzo del lato sud, dove Lanciani vide resti curvi nel 1884: è una scelta fra le due versioni. A sud del corpo c'era uno spiazzo scoperto e lastricato, chiuso da un muro sul ciglio del colle. Dal mezzo dello spiazzo un'unica scala larga 12 metri scendeva, in due rampe fra due muraglioni, alla piazza lastricata attorno al Colosseo, circa 17 metri e mezzo più in basso: così Lanciani, che nel 1895 ne vide i resti; Palladio dà 16,7 metri, Platner e Ashby 18. Il posto viene dalla pianta di Palladio, del Cinquecento, riportata da Lanciani sulla sua carta di Roma. Nel modello il rilievo è accentuato 1,8 volte, come in tutta la città: il ripiano sta 31 metri e mezzo sopra la piazza, e per scenderli la scala ha gradini più alti e più stretti del vero. A metà scala un corpo ad archi copriva il ripiano fra le due rampe (Palladio); ai piedi, ai due lati, c'erano portici bassi ad arcate con mezze colonne di mattone, con le stesse misure dell'ordine del Colosseo (Lanciani). Nel modello i portici sono più corti verso sud: lì sta la gente attorno al Colosseo. Sono a schema le misure del corpo ad archi, la forma delle singole stanze, finestre e tetti, l'intonaco chiaro di fuori, come nelle altre terme del modello (nessuna fonte letta dice com'era la faccia esterna), e il muro di mattoni che regge il ripiano, alto fino a 31 metri verso il Colosseo, con archi ciechi e contrafforti: com'era fatto non lo dice nessuna fonte. Dove stesse l'abside della sala maggiore non è detto: nel modello è sul lato sud della sala. Dal V secolo le terme sono abbandonate; nel VI, scrive Lanciani, erano già in parte rovinate e coperte, con la piazza, da uno strato di rottami alto parecchi piedi, e nella piazza si costruirono grandi ambienti nuovi, di forma ignota: nel modello non ci sono. Nel modello dal 500 cadono il tetto e la cima dei muri della sala maggiore e una delle due sale con le esedre (quale, è una scelta), e i tetti di legno dei portici; restano le volte minori, i muri e l'abside. Nel 1395 una carta nomina ancora muri e volte antiche («parietibus et griptis antiquis»); nel 1895 l'abside della sala maggiore era in piedi. A nord, fra le terme di Tito e quelle di Traiano, il terreno del modello viene da quello di oggi, tagliato in età moderna, e stava 23 metri sotto il ripiano: lì il colle è ricostruito a schema, con un piano di terra 60 centimetri sotto il ripiano lungo la facciata nord, fino all'angolo delle terme di Traiano, che poi scende verso ovest e verso nord. Altrove il terreno attorno al ripiano è ancora quello del modello, più basso del vero: a est, verso sud, il muro si vede alto fino a 23 metri. Si correggerà col lavoro sul rilievo.
 
 [scheda.tito.data1-80] Inaugurate con giochi magnifici, secondo Svetonio.
 
 [scheda.tito.data2-238] Si pensa a un restauro, secondo la Storia Augusta.
 
-[scheda.tito.data3-537] Nel modello chiudono con il taglio degli acquedotti, come le altre terme. Una data precisa non è nota.
+[scheda.tito.data3-400] Nel modello sono fuori uso e abbandonate. Una data precisa non è nota: è una scelta.
 
-[scheda.tito.certezza-C] Oggi non ne resta quasi nulla. Si conoscono la pianta disegnata da Palladio nel Cinquecento e le misure, circa 105 per 120 metri. Nel modello centro e orientamento sono stimati.
+[scheda.tito.data4-500] Già in parte crollate e coperte di rottami, secondo Lanciani; nel VI secolo nella piazza sorgono ambienti nuovi. L'anno è una scelta.
+
+[scheda.tito.certezza-C] Oggi non ne resta quasi nulla. Si conoscono la pianta disegnata da Palladio nel Cinquecento e i resti visti da Lanciani nel 1895. Il posto viene dalla pianta di Palladio riportata da Lanciani sulla carta di Roma; la quota del ripiano dai dislivelli di Palladio, Lanciani e Platner, da 16,7 a 18 metri sopra la piazza del Colosseo, moltiplicati per 1,8 come tutto il rilievo del modello. La pianta del corpo è quella di Palladio: sala maggiore fra due cortili ad arcate su pilastri, sale con le esedre, corpi bassi; le altezze vengono dalle cifre dei suoi disegni, che sono una ricostruzione. Il caldarium piccolo nel mezzo del lato sud è una scelta fra Platner e Ashby, che lo dicono sporgente, e Palladio, che non lo disegna. Corpo ad archi sul ripiano della scala e portici al piede vengono da Palladio e da Lanciani; le loro misure sono a schema, e i portici sono più corti del vero verso sud. Sono a schema anche la forma delle stanze, l'intonaco chiaro di fuori, il posto dell'abside, gli archi ciechi e i contrafforti del muro che regge il ripiano e i gradini; larghezza e rampe della scala vengono dalle fonti. La rovina: abbandono dal 400 e crolli dal 500 sono anni scelti sulla frase di Lanciani (nel VI secolo già in parte rovinate e coperte di rottami); quali coperture cadono è una scelta (le più larghe e le più alte); l'abside resta in piedi, come nel 1895. Gli ambienti nuovi del VI secolo nella piazza non sono disegnati. Il terreno a nord, fra le terme di Tito e quelle di Traiano, è ricostruito a schema (scelta nostra): un piano 60 centimetri sotto il ripiano, poi un pendio verso ovest e verso nord.
 
 
 ### Terme di Caracalla
 
 [scheda.caracalla.nome] Terme di Caracalla
 
-[scheda.caracalla.cosa] Terme sulla via Appia, per migliaia di bagnanti al giorno. Un recinto di circa 337 per 328 metri chiude un giardino; al centro sta l'edificio dei bagni, di 220 per 114 metri. Sulla fronte, verso la strada, ci sono botteghe su due piani. Sui fianchi si aprono due grandi esedre, con una sala ottagonale a cupola. Sul fondo c'è una gradinata, come in uno stadio, e dietro le cisterne. Nell'edificio, in fila: la piscina scoperta, la grande sala a tre volte a crociera, una sala tiepida e il caldarium rotondo, largo 35 metri, che sporge verso il sole. Ai due capi ci sono le palestre, cortili con portici; il loro pavimento era a mosaico, e se ne vedono ancora dei tratti: nel modello è reso come una pietra chiara. Da fuori le tre volte a crociera della sala si vedono come tre lunette a semicerchio su ogni lato lungo, non come tetti di tegole: così le mostra Piranesi per le terme di Diocleziano, e la forma è uno schema. Il colmo delle volte sta a circa 40 metri, con le stesse proporzioni che la sezione di Paulin dà alla sala di Diocleziano: è una stima. Nel modello le altezze e le sale minori sono indicative.
+[scheda.caracalla.cosa] Terme sulla via Appia, per migliaia di bagnanti al giorno. Un recinto di circa 329 per 328 metri chiude un giardino; al centro sta l'edificio dei bagni, di 220 per 114 metri. Sulla fronte, verso la strada, ci sono botteghe su due piani. Sui fianchi si aprono due grandi esedre: un muro curvo lungo 145 metri, che sporge 44 metri dal fianco, chiude un portico a pilastri e un corridoio; dentro, dalla fronte verso il fondo, stanno tre sale. La prima ha la cupola, quadrata fuori e ottagona o tonda dentro (le piante non concordano); la seconda è una grande sala aperta verso il giardino; la terza ha il fondo curvo. Davanti a ogni esedra un portico guarda il giardino (Platner). A che cosa servisse la sala col fondo curvo non si sa: per Hülsen era una piscina profonda 2,20 metri, per Platner una sala riscaldata; la Soprintendenza ha riconosciuto di recente una latrina nell'esedra di ovest, ma non dice in quale sala. La sala aperta per Hülsen era un cortile scoperto; nel modello ha un tetto a due falde, come nel pannello della Soprintendenza sul posto. Sul fondo c'è una gradinata lunga circa 180 metri, il cosiddetto stadio: a che cosa servisse è discusso. Dietro, fuori dal muro di fondo e più in alto, stanno le cisterne: due file di camere a volta su due piani, divise da un corridoio sull'asse. Per Platner le camere sono 64, per Krencker 82. Dietro le cisterne, sull'asse, c'è una camera quadrata, forse un castello d'acqua. Nei due angoli del fondo ci sono le biblioteche: sale di 40 per 23 metri aperte sul giardino, con una grande nicchia nel muro di fondo. Accanto a ciascuna una scala sale al terreno più alto dietro il recinto. Nell'edificio, in fila: la piscina scoperta, la grande sala a tre volte a crociera, una sala tiepida e il caldarium rotondo, largo 35 metri, che sporge verso il sole. Ai due capi ci sono le palestre, cortili con portici; il loro pavimento era a mosaico, e se ne vedono ancora dei tratti: nel modello è reso come una pietra chiara. Da fuori le tre volte a crociera della sala si vedono come tre lunette a semicerchio su ogni lato lungo, non come tetti di tegole: così le mostra Piranesi per le terme di Diocleziano, e la forma è uno schema. Il colmo delle volte sta a circa 40 metri, con le stesse proporzioni che la sezione di Paulin dà alla sala di Diocleziano: è una stima. Nel modello le altezze e le sale minori sono indicative. Il posto: l'edificio dei bagni e il caldarium stanno sui loro resti entro circa 2 metri, letti su due contorni di OpenStreetMap presi uno indipendente dall'altro; la pianta di Lanciani mette il caldarium nello stesso punto, entro 12 metri. Quanto fosse largo il recinto: la pianta di Hülsen riportata sui resti dà 329 metri fra le facce esterne dei fianchi, e così è nel modello; Lanciani ne dava 341, le voci correnti 337. Per deciderlo serve un rilievo moderno, che non abbiamo letto. I fianchi e le esedre seguono la pianta di Hülsen e i muri che stanno in piedi oggi; il portico curvo dell'esedra di sud-est è distrutto, e nel modello è a specchio di quello di nord-ovest. Le altezze delle sale delle esedre (fino a 27 metri) e del portico sul giardino (11 metri) vengono dal restauro disegnato da Blouet nel 1828, che è una ricostruzione e non un rilievo. Sono nostre le altre: il muro curvo 15 metri come il recinto, la sala col fondo curvo 16 metri più la volta, la copertura piana del portico curvo; nostri anche il numero delle arcate, dei pilastri e delle colonne. La fronte e i fianchi: per Platner lungo la fronte e lungo i fianchi correva una fila di botteghe su due piani; nella pianta di Hülsen la fila dei fianchi arriva fino alle esedre, e verso la strada, la via Nova, c'era un portico a due piani. Nel modello la fila della fronte è larga 13 metri e sta sul suo resto (un tratto di muri che si vede ancora, letto su OpenStreetMap); davanti c'è il portico, profondo 9 metri, fino alla linea del colonnato di Lanciani. L'ingresso è al centro della fronte, dove la fila si interrompe (Lanciani). Fra le botteghe ci sono sei scale verso il piano alto: due doppie agli angoli e quattro semplici, due per parte, come nella pianta di Palladio, che è del Cinquecento: il posto delle scale è incerto. Sono scelte nostre: l'altezza, 15 metri come il recinto, in due piani di 7,5; una bottega ogni 7 metri, con una porta sotto e un'apertura sopra; i pilastri del portico e il suo tetto piano; l'ingresso largo 10 metri e alto 8 e mezzo; le finestrelle nel muro verso il giardino. Sui fianchi le botteghe si aprono verso fuori e verso il giardino c'è un muro continuo, come nella pianta di Lanciani. Come fosse il piano alto le fonti lette non lo dicono. Il lato di fondo segue la pianta di Hülsen del 1898, che riportata sui resti di OpenStreetMap cade entro un metro e mezzo, e quella di Lanciani. La biblioteca di nord-ovest e i due capi della gradinata sono resti che si vedono ancora. Sono invece scelte nostre le altezze: il muro di fondo 15 metri, le cisterne 17 e mezzo, le biblioteche 18 più il tetto, la gradinata 5 metri in tre gradoni, la scala 8 metri. Nostri sono anche il numero dei gradini e gli archi ciechi che segnano le camere sulle facce delle cisterne. Le quattro colonne di granito grigio sulla fronte della biblioteca sono di Hülsen; la loro altezza è nostra. La biblioteca e la scala dell'angolo di sud-est non si sono conservate: nel modello sono uguali, a specchio, a quelle di nord-ovest. Dove arrivasse l'acquedotto Antoniniano nessuna fonte letta lo dice: nel modello corre dietro il recinto e finisce in cima alla testa est delle cisterne. È un'ipotesi. Dopo l'abbandono le terme restano in piedi a lungo. Per Platner e Ashby nel Medioevo le rovine soffrirono meno di molti altri edifici; la distruzione vera venne nel Cinquecento, con papa Paolo III. Nel 1898 Hülsen trova l'esedra di sud-est distrutta quasi fino al pavimento e la gradinata molto rovinata dal Cinquecento: nell'852 erano dunque ancora in piedi. Oggi restano i muri del corpo fino a grande altezza, senza volte, le sale dell'esedra di nord-ovest e la biblioteca di nord-ovest. Nel modello le terme sono senz'acqua dal 537 e senza i tetti di legno dal 700 (l'anno è nostro): col tetto del portico della fronte cadono anche i suoi solai di legno, e restano i pilastri e i muri delle botteghe; nell'847 il terremoto fa cadere due colonne nel giardino. Le volte e le cupole di muratura restano in piedi fino all'852, recinto ed esedre compresi: quando caddero le volte della sala centrale e la cupola del caldarium nessuna fonte letta lo dice.
 
 [scheda.caracalla.data1-216] Inaugurate.
 
@@ -3538,28 +3540,32 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.caracalla.data2] I marchi impressi sui mattoni permettono di datare un restauro al regno di Teodorico.
 
-[scheda.caracalla.data3-537] Senz'acqua dopo il taglio degli acquedotti; non riapriranno. Nel modello da qui sono abbandonate ma in piedi: per Platner e Ashby le rovine soffrirono meno di molti altri edifici, e nel Medioevo il nome resta (palatium Antonianum).
+[scheda.caracalla.data3-537] Senz'acqua dopo il taglio degli acquedotti; non riapriranno. La grande piscina resta secca. Nel modello da qui sono abbandonate ma in piedi: per Platner e Ashby le rovine soffrirono meno di molti altri edifici, e nel Medioevo il nome resta (palatium Antonianum).
 
 [scheda.caracalla.data4-663] Quando si tolgano marmi e bronzi non lo dice la fonte letta: nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano). È una scelta.
 
-[scheda.caracalla.data5-847] Negli scavi si sono trovati i segni dei danni del terremoto dell'847: una colonna del cortile poggia su un cumulo di macerie (Platner e Ashby). Nel modello qui cede una parte delle coperture.
+[scheda.caracalla.data5-700] Nel modello qui non ci sono più i tetti di legno: le falde delle sale, delle biblioteche e dei portici. Quando caddero nessuna fonte lo dice: l'anno è una scelta nostra, dopo circa un secolo e mezzo senza riparazioni. I muri restano interi; le volte e le cupole di muratura restano in piedi.
 
-[scheda.caracalla.certezza-A] In piedi, con la pianta completa. Nel modello le misure del recinto e dell'edificio dei bagni sono quelle vere; altezze e sale minori sono indicative.
+[scheda.caracalla.data6-847] Il terremoto. Negli scavi se ne sono trovati i segni: una colonna nel giardino poggia su un cumulo di macerie (Platner e Ashby). Nel modello cadono due colonne del portico davanti all'esedra di sud-est: quali, la fonte non lo dice. Le volte della grande sala centrale e la cupola del caldarium oggi non ci sono più, ma nessuna fonte letta dice quando caddero: nel modello restano in piedi fino all'852, come i muri, il recinto e le esedre.
+
+[scheda.caracalla.certezza-A] In piedi, con la pianta completa. Nel modello l'edificio dei bagni e il caldarium stanno sui resti entro circa 2 metri (due contorni di OpenStreetMap; Lanciani entro 12). Il recinto è largo 329 metri, dalla pianta di Hülsen riportata sui resti; Lanciani ne dava 341, le voci correnti 337: serve un rilievo moderno. Il lato di fondo (muro, cisterne, gradinata, biblioteche, scala), i fianchi e le due esedre (muro curvo, tre sale, portico sul giardino) seguono Hülsen e Lanciani riportati sui resti, entro pochi metri. Le botteghe su due piani della fronte e dei fianchi (Platner, Hülsen), il portico verso la strada e l'ingresso sull'asse (Lanciani) stanno sui resti e sulle piante; il posto delle sei scale viene da una pianta del Cinquecento (Palladio), l'altezza e la forma delle botteghe sono nostre. Altezze e sale minori sono indicative: quelle delle esedre vengono da un restauro disegnato nell'Ottocento (Blouet). La biblioteca, la scala e il portico curvo di sud-est sono a specchio di quelli di nord-ovest; l'arrivo dell'acquedotto è un'ipotesi. La rovina: senz'acqua dal 537 (Platner); poco toccate nel Medioevo e distrutte nel Cinquecento (Platner, Hülsen); dell'847 si conosce solo una colonna caduta nel giardino su un cumulo di macerie (Platner). È un'ipotesi nostra l'anno dei tetti di legno (700). Le volte della sala centrale e la cupola del caldarium, che oggi mancano, nel modello restano in piedi fino all'852: nessuna fonte letta ne data la caduta.
 
 
 ### Terme di Diocleziano
 
 [scheda.diocleziano.nome] Terme di Diocleziano
 
-[scheda.diocleziano.cosa] Le terme più grandi mai costruite a Roma. Il recinto misura circa 356 per 316 metri e la pianta somiglia a quella delle terme di Caracalla. Al centro del lato sud-ovest c'è una grande esedra con le gradinate, usata come teatro: la sua curva è oggi piazza della Repubblica. Agli angoli ovest e sud ci sono due sale rotonde; una è la chiesa di San Bernardo. Nell'edificio dei bagni ci sono la piscina scoperta, la grande sala a tre volte a crociera (oggi Santa Maria degli Angeli), una sala tiepida rotonda e un caldarium rettangolare. Da fuori le tre volte a crociera della grande sala si vedono come tre lunette a semicerchio su ogni lato lungo, come nella veduta di Piranesi («Veduta degli avanzi superiori delle Terme di Diocleziano»), non come tetti di tegole. Le volte della grande sala hanno il colmo a circa 44 metri, tutte alla stessa quota: la misura è letta a occhio sulla sezione disegnata da Paulin nel 1880, prendendo come metro le colonne di granito. Nel modello le misure delle sale, le piccole esedre dei fianchi e le altre altezze sono indicative.
+[scheda.diocleziano.cosa] Le terme più grandi mai costruite a Roma. La pianta somiglia a quella delle terme di Caracalla. Il posto e il verso si conoscono dai resti in piedi. Le due sale rotonde agli angoli ovest e sud del recinto sono la chiesa di San Bernardo e la rotonda di via del Viminale. Il transetto di Santa Maria degli Angeli è la grande sala centrale. L'aula ottagona è una sala d'angolo dell'edificio dei bagni. La curva di piazza della Repubblica ricalca la grande esedra del lato sud-ovest, con le gradinate, usata come teatro; la fontana delle Naiadi però non ne segna il centro. Il recinto misura circa 342 per 316 metri, senza le esedre e le sale che sporgono dai fianchi: così lo danno i resti riportati sulle piante di Lanciani e di Paulin. Platner dice 356 per 316. L'edificio dei bagni misura circa 244 per 140 metri, più il caldarium, largo 69 metri, che sporge di 28. La larghezza viene dalla faccia esterna dell'aula ottagona; Krencker dà 225 metri, Paulin 236. Le sale dell'edificio dei bagni seguono la pianta di Paulin (1890), riportata sui resti con 1-3 metri di scarto. Paulin vide la grande sala con le otto colonne di granito, le vasche basse ai suoi fianchi trovate negli scavi, la sala tiepida rotonda (oggi l'ingresso della chiesa), la faccia nord-est coi grandi archi, l'aula ottagona, le sale di via Cernaia e pezzi del caldarium. Il resto lo rifece per simmetria e coi disegni del Rinascimento. Sull'asse, da nord-est: la piscina scoperta, la grande sala a tre volte a crociera (oggi Santa Maria degli Angeli), la sala tiepida rotonda con la cupola e l'oculo, il caldarium con tre absidi. Ai lati della grande sala ci sono le due palestre, cortili scoperti con portici di colonne sui quattro lati. Verso nord-est stanno l'ingresso, gli spogliatoi e una sala ovale; verso il giardino le sale calde e, agli angoli, due sale ottagone (una è l'aula ottagona); sui lati una fila di sale con un'abside al centro. Le altezze vengono dalle sezioni di Paulin, con la loro scala. La grande sala ha le volte a 29 metri e il tetto a 31-33, come oggi la chiesa; i suoi finestroni a mezzaluna stanno sopra i tetti vicini. Le sale ai capi della grande sala arrivano a 23 metri, i muri della piscina a 23,5 con due piloni agli angoli a 30, la sala rotonda a 22, il caldarium a 29, i portici delle palestre a 12, le altre sale a 19-23. Per Paulin le tegole erano posate direttamente sulla muratura delle volte, oppure c'erano terrazze. Nelle sue sezioni si leggono le tegole sulla grande sala, con un frontone basso, sulle sale ai suoi capi e sulla sala fra la grande sala e il caldarium; sui due lati lunghi della piscina, sopra i tre finestroni, ci sono tre frontoni a 23 metri. Il caldarium e i portici delle palestre hanno invece terrazze con statue. Sulle altre sale le tavole guardate non mostrano il tetto: le falde basse di tegole sono una scelta nostra, come il colore delle terrazze, di cocciopesto. Non essendoci travi da far marcire, nel modello le tegole restano fino all'852; la loro età la dicono il muschio e l'erba. Il muro nord-est della piscina è un'ipotesi di Paulin. Sono a schema: le sale della fronte nord-est e di quella verso il giardino, disegnate come blocchi coi tetti di tegole perché le loro volte non sono lette; la cupola bassa delle sale ottagone; il numero delle colonne e delle finestre. Alcune sale stanno fino a 4,5 metri dai posti della pianta, per restare dentro il filo esterno letto sui resti. Nel modello recinto, rotonde ed edificio dei bagni stanno al loro posto e alle loro misure. Tutti e quattro i lati del recinto seguono la pianta di Paulin. La grande esedra del lato sud-ovest sta su un arco di cerchio di 71 metri di raggio, col centro 20 metri dentro il recinto: i due tratti del muro curvo che Paulin vide ai capi stanno sul cerchio, e la piazza di oggi ne ricalca la forma. Per Paulin era un teatro. Il muro è alto 13 metri, più basso del resto del recinto: così lo mostra una sua sezione, con una fila di edicole con statue sulla faccia di dentro (nel modello sono nicchie ad arco). Dentro salgono sette giri di gradini, fino a 5 metri. Le gradinate però le ha restituite Paulin: dice di non averne trovato le fondazioni. La «scena mobile» che mette davanti, un palco di legno, e il velario sui pali non sono disegnati. Ai lati dell'esedra stanno le due biblioteche, sale di 45 per 30 metri con un giro di colonne dentro; fra ogni biblioteca e la rotonda, un vestibolo, una dipendenza della biblioteca, due cortili scoperti e un passaggio. Di queste sale non resta quasi nulla: si conoscono dalla pianta restituita. Nessuna tavola ne mostra l'altezza e il tetto: i muri di 20 metri, come il resto del recinto, i tetti di tegole a falde basse e le colonne alte 9,5 metri sono una scelta nostra; così la cornice sulla faccia esterna dell'esedra e il prato dentro le gradinate. Gli ingressi secondari fra biblioteche ed esedra non sono disegnati, come le altre porte. Sul lato nord-est Paulin vide la traccia del muro nel chiostro grande e le esedre ancora in piedi: il muro diritto corre 22 metri più dentro di quanto il modello lo metteva prima, e fuori sporgono, per parte, un cortile con un portico curvo e un'esedra, coi dorsi sui resti di oggi. Dentro corre un portico di colonne. Sui lati sud-est e nord-ovest ci sono due esedre per parte, larghe 31 metri e aperte verso il giardino dietro una fila di colonne, e quattro sale rettangolari che sporgono dal muro. Del lato sud-est restano pezzi: un tratto curvo di un'esedra, angoli di sale nella villa Massimo. Il lato nord-ovest non si conosce: è disegnato a specchio. Nella legenda di Paulin le esedre sono sale di riunione all'aperto, con i sedili; il cortile del lato nord-est è riservato ai filosofi; le sale rettangolari sono sale da gioco, rivendite, botteghe. Per questo le esedre sono scoperte. Una sezione di Paulin però mostra al capo nord-est un corpo con la mezza cupola: le due tavole non concordano. Il muro è alto 20 metri, come nelle sezioni di Paulin (la lettura vale entro 2 metri); la rovina di oggi arriva a 17-19. Il portico ha una terrazza a 10,5 metri, le sale una copertura piana. Le facce esterne dei lati non le mostra nessuna tavola guardata: nel modello sono muri lisci con due cornici, come il dorso dell'esedra in rovina disegnato da Paulin. Le porte del recinto non sono disegnate: il muro è continuo, perché nessuno scavo le ha trovate (quelle di Paulin sono una sua proposta). Sono a schema il numero delle colonne, le aperture verso il giardino, i sedili, il colore delle terrazze. Fuori dal lato sud-est stava la cisterna delle terme, la «Botte di Termini», che prendeva l'acqua dell'acquedotto Marcio. Per Paulin era separata dal recinto da una via lastricata; fu demolita nel 1742. La sua pianta viene da Lanciani (Forma Urbis, tavola 17, con gli scavi del 1880): un trapezio lungo 90 metri, largo 28,5 metri alla testa nord-est e 10 a quella sud-ovest, con dentro una cinquantina di pilastri e le volte. Platner dà 91 metri per 16 di larghezza media; la carta di Hülsen la mette 5-9 metri più in là. Pilastri e volte stavano dentro e non si vedono: nel modello la cisterna è un blocco di muri lisci, perché Lanciani non disegna sulla faccia di fuori né contrafforti né aperture. L'altezza non la dà nessuna fonte letta: i 7 metri sono una scelta nostra, come la cima piana di cocciopesto e i mattoni. La via lastricata fra il recinto e la cisterna non è ancora disegnata. Per far posto alle terme fu soppresso l'ultimo tratto del vicus Longus, la via che saliva dalla valle fra Quirinale e Viminale fino all'Alta Semita, e una via nuova di traverso unì l'Alta Semita al vicus Collis Viminalis (Platner). La pianta di Lanciani (tavola 17) disegna questa via con tre tratti di selciato trovati negli scavi: parte dall'Alta Semita davanti a Santa Susanna, passa accanto a San Bernardo e davanti all'esedra, e il vicus Longus finisce su di essa. Fuori dal lato sud-est una via va verso la porta Viminale delle mura serviane: Hülsen e Lanciani la disegnano lungo il recinto, Lanciani con quattro selciati trovati. Il suo nome è incerto: Platner la chiama vicus Collis Viminalis; Lanciani, con un punto di domanda, «vicus portae Viminalis»; Hülsen lascia la domanda aperta; e nel 1874 Lanciani aveva dato il nome di vicus Collis Viminalis a un'altra via, lungo il lato interno dell'aggere. Lanciani e Hülsen la fanno passare fuori dalla cisterna, parallela al suo lato obliquo, e Lanciani lo scrive nel 1876. Nel modello corre 14-15 metri fuori dal muro della cisterna: Lanciani la mette a 9 metri, Hülsen a 18. Nel modello la via di traverso è intera, dall'Alta Semita fino a questa via, e la via del lato sud-est arriva alla porta Viminale; oltre la porta, verso porta Chiusa, non è ancora disegnata. Nel modello le vie attorno alle terme sono quelle di dopo il cantiere in tutti gli anni, anche prima del 298: è un limite. Prima il vicus Longus correva diritto dove poi sorse l'angolo ovest. L'ultimo tratto del vicus Longus, fino alla via di traverso, è disegnato a schema. Delle vie che portavano agli ingressi del recinto non si è trovata una fonte.
 
 [scheda.diocleziano.data1-306] Inaugurate.
 
-[scheda.diocleziano.data2-537] Senz'acqua dopo il taglio degli acquedotti, che le rendono inutilizzabili (Platner e Ashby). Nel modello da qui sono abbandonate ma in piedi: l'aula centrale conserva le sue volte finché diventa la chiesa di Santa Maria degli Angeli, nel Cinquecento, e nel 625 un registro della Chiesa nomina ancora le terme.
+[scheda.diocleziano.data2-537] Senz'acqua dopo il taglio degli acquedotti, che le rendono inutilizzabili (Platner e Ashby): per Paulin furono abbandonate quando Vitige tagliò gli acquedotti. La piscina scoperta resta asciutta. Nel modello da qui sono abbandonate ma in piedi, con tutte le volte: l'aula centrale conserva le sue volte finché diventa la chiesa di Santa Maria degli Angeli, nel Cinquecento, e nel 625 un registro della Chiesa nomina ancora le terme.
 
-[scheda.diocleziano.data3-663] Quando si tolgano marmi e bronzi non lo dice la fonte letta: nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano). È una scelta. Le grandi demolizioni vengono molto dopo, con Sisto V.
+[scheda.diocleziano.data3-663] Quando si tolgano marmi e bronzi non lo dice la fonte letta: nel modello vanno via nel 663, quando Costante II porta via da Roma «tutto ciò che era di bronzo a ornamento della città» (Liber Pontificalis, vita di Vitaliano). È una scelta. Con le colonne tolte cade anche il pezzo di terrazza dei portici che portavano. Le grandi demolizioni vengono molto dopo, con Sisto V.
 
-[scheda.diocleziano.certezza-A] In buona parte in piedi (Santa Maria degli Angeli, l'aula ottagona, l'esedra della piazza). Nel modello le misure del recinto e dell'edificio dei bagni sono quelle date da Platner e Ashby; altezze, sale minori ed esedre piccole sono indicative.
+[scheda.diocleziano.data4-700] Nessuna fonte letta dice quando cadono i tetti di legno dei portici delle palestre e del recinto: nel modello cadono ora, lo stesso anno scelto per le terme di Caracalla, e restano le colonne con l'architrave (largo 1,4 metri: misura nostra). Il resto nel modello non cade, ma il dato sicuro è uno solo: nel 1561 le volte della grande sala, il frigidario, erano ancora «ben conservate» (Paulin, p. 10). Per le altre coperture (tepidario, caldario, ottagoni, sale del recinto, biblioteca, di cui non si sa nemmeno com'era coperta) lo stato nell'852 non è noto: tenerle in piedi è una scelta nostra, perché nessuna fonte letta ne dà il crollo. Anche lo spoglio dal 663 è una data nostra, l'anno in cui Costante II portò via i bronzi di Roma: per queste terme non c'è una fonte. Paulin nel 1890 vide ancora resti di stucco di una cornice sulla facciata di sud-est e i fori dei ganci di bronzo strappati insieme ai marmi (p. 14), ma quando caddero stucchi e marmi non si sa: per questo il modello non lo mostra anno per anno. Nessuna fonte letta dà colonne cadute qui col terremoto dell'847. Accanto alle terme la vita continuava: il Liber Pontificalis ricorda il titolo di San Ciriaco restaurato da Adriano I (772-795) e i veli donati da Pasquale I (817-824) alla chiesa «in Thermas». Dove stesse la chiesa rispetto al recinto non è sicuro, e non è disegnata. I finestroni sono già vuoti nel modello. Nei cortili delle palestre cresce l'erba; alberi e cespugli crescono solo a cielo aperto: nel giardino, nelle palestre, nelle esedre scoperte, nella piscina asciutta. Quanti e dove è una resa, non una misura.
+
+[scheda.diocleziano.certezza-A] In buona parte in piedi (Santa Maria degli Angeli, l'aula ottagona, San Bernardo, l'esedra della piazza). Posto, verso e misure del recinto e dell'edificio dei bagni vengono dai resti di oggi e dalla pianta di Lanciani riportata su di loro, con uno scarto medio di circa 5 metri. Le sale dentro l'edificio dei bagni e le loro altezze vengono dalla pianta e dalle sezioni restituite da Paulin (1890), riportate sui resti con 1-3 metri di scarto; le coperture delle sale minori, le cupole delle sale ottagone e il numero di colonne e finestre sono a schema. I lati nord-est, sud-est e nord-ovest del recinto seguono la pianta di Paulin: il lato nord-est sui resti (muro ed esedre entro 1-2 metri), il sud-est sulla sua restituzione e su pochi pezzi, il nord-ovest a specchio; altezza del muro letta sulle sezioni entro 2 metri; facce esterne, colonne e sedili a schema. Il lato sud-ovest segue la pianta di Paulin: l'esedra sul cerchio dei resti, alta come nella sua sezione (13 metri), con le gradinate che lui stesso restituì senza averne trovato le fondazioni; biblioteche e sale vicine dalla sua pianta restituita, con altezze e tetti a schema. La cisterna fuori dal lato sud-est segue la pianta di Lanciani (il riporto vale 10-15 metri; Hülsen concorda entro 5-9); altezza e cima sono a schema. Le vie attorno vengono da Platner e dalla pianta di Lanciani, coi selciati trovati: il tracciato vale entro 5-8 metri; nel modello ci sono anche prima delle terme. Negli anni tardi l'edificio resta intero e abbandonato: senz'acqua dal 537 (Paulin), con le volte in piedi fino all'852 (nessuna fonte ne dà il crollo prima del Cinquecento); l'anno in cui cadono i tetti di legno dei portici (700), l'architrave che resta e l'erba nelle palestre sono scelte nostre.
 
 
 ### Basilica di Massenzio
@@ -3999,7 +4005,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.termecostantino.nome] Terme di Costantino
 
-[scheda.termecostantino.cosa] Le ultime grandi terme costruite a Roma sorgevano sul Quirinale. Più piccole degli altri grandi stabilimenti, occupavano tutto lo spazio tra due strade. A nord si apriva uno spiazzo con un lato curvo. Mancava il grande recinto tipico delle altre terme. Il terreno era in pendenza e fu necessario un piano artificiale (Platner e Ashby): nel modello è un basamento di mattoni. L'edificio era stretto: dietro un frigidario allungato da nord a sud c'erano una sala tiepida e il caldarium, tutti e due rotondi, e ai lati del caldarium mancavano le solite sale. L'ingresso principale stava al centro del lato nord. Le misure e le altezze del modello sono indicative; la grande scalinata che scendeva a ovest verso il Campo Marzio non è disegnata.
+[scheda.termecostantino.cosa] Le ultime grandi terme costruite a Roma sorgevano sul Quirinale. Più piccole degli altri grandi stabilimenti, occupavano tutto lo spazio tra due strade, senza il grande recinto delle altre terme. Posto, verso e misure vengono dalla pianta di Lanciani (Forma Urbis, tavole 16 e 22), riportata sulla città di oggi con uno scarto di un metro e mezzo: il corpo era lungo 131 metri e largo da 100 a 125, girato di tre gradi e mezzo rispetto al nord. Dove stessero davvero, lo sappiamo entro 5-8 metri a nord e 6-10 a sud. A nord l'ingresso principale, al centro del lato (Platner e Ashby), e uno spiazzo chiuso da un semicerchio di 50 metri di raggio: Lanciani lo disegna tratteggiato, cioè è una sua ricostruzione; le arcate alte 8 metri vengono dai disegni di Palladio. In capo al corpo, a sud, la grande rotonda a tre absidi con la cupola, la «B» di Palladio; più a nord una sala tonda con nicchie e due rotonde con le vasche. Il terreno era in pendenza e fu necessario un piano artificiale (Platner e Ashby): nel modello è un ripiano di terra alla quota della cima del colle, che a sud e a est scende con una scarpata; forma e larghezza della scarpata sono una scelta nostra. Sono indicative anche le altezze, prese dai disegni di Palladio, che sono una ricostruzione (cupola della rotonda 29-30 metri, sala centrale 24 metri alla cornice, sale laterali 17); la sala centrale lunga da nord a sud (Platner dice così il frigidario) e la sala tonda alta circa 26 metri; i tetti piani delle sale laterali; finestre e porte. Dove finissero i fianchi a sud nessuna fonte lo dice: nel modello si chiudono all'altezza della rotonda. La grande scalinata che per Platner scendeva a ovest verso il Campo Marzio non è disegnata: le sole grandi scale viste nel Cinquecento su quel fianco erano quelle del tempio del Sole.
 
 [scheda.termecostantino.data1-315] Costruite sotto Costantino, probabilmente prima del 315.
 
@@ -4009,7 +4015,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.termecostantino.data3] Non sappiamo quando chiusero queste terme. Nel modello smettono di funzionare nel 537, al momento del taglio degli acquedotti, come gli altri grandi stabilimenti, e da allora restano abbandonate ma in piedi. Furono abbandonate all'inizio del Medioevo, e nel Cinquecento ne restava ancora abbastanza per disegnarne la pianta.
 
-[scheda.termecostantino.certezza-B] Distrutte fra Seicento e Ottocento; la pianta è nota dai disegni di Palladio e di altri.
+[scheda.termecostantino.certezza-B] Demolite fra il 1605 e il 1621 per il palazzo Rospigliosi (Platner; Lanciani dice 1615-1616). Posto e pianta dalla Forma Urbis di Lanciani, riportata sulla città di oggi: entro 5-10 metri. Le altezze dai disegni di Palladio, che sono una ricostruzione; il semicerchio davanti è una ricostruzione di Lanciani.
 
 
 ### Dioscuri del Quirinale
@@ -4033,19 +4039,23 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.croce.nome] Santa Croce in Gerusalemme
 
-[scheda.croce.cosa] Chiesa ricavata in un'aula del palazzo Sessoriano, residenza di Elena, madre di Costantino. L'aula, lunga 34 metri, larga 22 e alta 20, aveva cinque archi aperti su ogni lato e le finestre sopra: Costantino murò gli archi e aggiunse l'abside a est, e qui mise i frammenti della croce portati da Elena da Gerusalemme (Platner e Ashby). Prima del 330 nel modello c'è l'aula del palazzo, coi suoi archi aperti. Dal 330 gli archi murati si leggono come muro pieno con la ghiera dell'arco in vista; oggi i fianchi sono coperti dal monastero, quindi tinta e spessore del tamponamento sono una stima. Attorno restano le sale del palazzo (vestibolo, sala a ovest, stanza a nord-est: pianta di Lanciani). Secondo Krautheimer sulla facciata di oggi, a ovest, c'erano in alto cinque finestre larghe 2,65 metri e in basso cinque aperture strette, che nell'aula erano finestre e non porte; quale diventò la porta della chiesa non si sa: nel modello quella di mezzo, ed è una scelta nostra. L'abside ha un muro senza finestre alto 19 metri. Dentro l'aula, secondo Krautheimer verso il 350, furono alzati due muri di traverso, spessi 90 centimetri, ognuno su tre archi (uno grande in mezzo e due minori) retti da colonne, due affiancate dove gli archi s'incontrano; stavano a 12,85 metri dalle due testate. Nel modello ci sono dal 350: dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro, e più in là l'aula è buia. La larghezza degli archi minori e l'altezza delle colonne sono una scelta nostra; il vestibolo del palazzo, davanti alla facciata, copre quasi tutta la vista da fuori.
+[scheda.croce.cosa] Chiesa ricavata nella grande aula del palazzo Sessoriano, residenza di Elena, madre di Costantino. Qui furono messi i frammenti della croce portati da Elena da Gerusalemme (Platner e Ashby). Quando l'aula diventò chiesa non è sicuro: secondo Krautheimer fra il 313 e il 361; nel modello nel 330, ed è una scelta. Secondo i rilievi di Krautheimer l'aula misura 39,18 per 24,76 metri all'esterno, con muri spessi 1,48 metri; Colli, da Colini, dà 36,46 per 21,80 metri, che sono le misure interne. È alta 22,15 metri. Su ogni lato lungo ha cinque archi bassi a segmento, alti quasi 10 metri; quello di mezzo è più largo, 5,95 metri contro 4,40. Sopra ci sono cinque finestre. Sul lato nord, fra i due piani, corre una cornice di mattoni con mensole di marmo. Costantino aggiunse l'abside a est, con un muro senza finestre alto 19 metri. Che cosa fece degli archi le fonti non lo dicono allo stesso modo. Per Platner e Ashby li murò. Per Colli, che segue la ricostruzione di Matthiae, restarono chiusi solo da porte fino al Medioevo. Il modello segue Colli: porte di legno, la cui forma è una scelta nostra. Secondo Krautheimer sulla facciata, a ovest, c'erano in alto cinque finestre larghe 2,65 metri e in basso cinque aperture strette, che nell'aula erano finestre e non porte; quale diventò la porta della chiesa non si sa: nel modello quella di mezzo, ed è una scelta nostra. Dietro l'abside, a sud-est, ci sono due corpi bassi: la cappella di Sant'Elena, di 9,75 per 6,40 metri, che per Colini era una stanza del palazzo severiano, e oltre una sala con un'abside, di 13,80 per 6,45 metri, che Colli dice il battistero, con una vasca tonda di 4 metri. Le misure sono di Krautheimer; il posto viene da una pianta ricostruttiva (di S. Argentini, in Colli) ed è approssimato; le altezze sono una stima nostra. Il battistero era chiuso a sud-ovest dal muro della porticus triumphi, il lungo corridoio coperto che correva lungo il fianco sud della chiesa: gli archi di quel lato davano dentro la porticus. Attorno restano le sale del palazzo (vestibolo, sala a ovest, stanza a nord-est: pianta di Lanciani). Dentro l'aula, secondo Krautheimer verso il 350, furono alzati due muri di traverso, spessi 90 centimetri, ognuno su tre archi (uno grande in mezzo e due minori) retti da colonne, due affiancate dove gli archi s'incontrano; stavano a 13,20 metri dalla facciata e a 12,85 dall'abside. Nel modello ci sono dal 350: dalla porta di mezzo, aperta, si vede la prima campata fino al primo muro, e più in là l'aula è buia. La larghezza degli archi minori e l'altezza delle colonne sono una scelta nostra; il vestibolo del palazzo, davanti alla facciata, copre quasi tutta la vista da fuori. Il Liber Pontificalis, nella vita di Gregorio II (715-731), racconta che la basilica era rimasta a lungo senza tetto («multo … distecta tempore»), coi portici attorno scossi, e che il papa la ricoprì e riparò i portici. Nel modello è senza tetto dal 650 al 725: muri, archi di traverso e abside restano in piedi, manca solo la copertura di legno, e la chiesa resta una chiesa. Gli anni sono una scelta nostra: la fine cade dentro il pontificato di Gregorio II, l'inizio dopo gli ultimi restauri del tetto, del VI o del VII secolo. La cappella di Sant'Elena e il battistero tengono il loro tetto: la fonte non ne parla.
 
-[scheda.croce.data1-330] Trasformata in chiesa sotto Costantino, probabilmente dopo il ritorno di Elena dalla Terrasanta (326-328): l'anno non è noto.
+[scheda.croce.data1-330] Trasformata in chiesa sotto Costantino, probabilmente dopo il ritorno di Elena dalla Terrasanta (326-328): l'anno non è noto. Krautheimer lascia aperta la forbice fra il 313 e il 361 e pensa più ai figli di Costantino.
 
 [scheda.croce.data2-350] Verso quest'anno, secondo Krautheimer, i due muri di traverso su archi e colonne dividono l'aula in tre campate.
 
-[scheda.croce.data3.quando] VIII secolo
+[scheda.croce.data3-650] Nel modello la chiesa resta senza tetto: il Liber Pontificalis dice solo che lo fu «per molto tempo» prima di Gregorio II. L'anno è una scelta.
 
-[scheda.croce.data3] Le colonne che dividono l'aula in navate arrivano solo ora: Platner e Ashby dicono «nell'VIII secolo», Lanciani sotto Gregorio II (715-731). Krautheimer data invece verso il 350 i muri di traverso su colonne: le fonti non concordano, e il modello segue Krautheimer, che ha misurato i resti.
+[scheda.croce.data4-725] Gregorio II (715-731) rifà il tetto e ripara i portici (Liber Pontificalis). Nel modello nel 725, anno scelto dentro il pontificato.
 
-[scheda.croce.data4-1744] Benedetto XIV rifà la chiesa nella forma di oggi.
+[scheda.croce.data5.quando] VIII secolo
 
-[scheda.croce.certezza-B] La chiesa attuale conserva al suo interno la grande sala antica, con la parete curva di fondo (l'abside) aggiunta al tempo di Costantino. Secondo i rilievi di Krautheimer, la sala misura 39,18 per 24,76 metri all'esterno e circa 36 per 22 all'interno. È alta 22 metri. Su ciascuna parete laterale si aprivano cinque archi al piano terreno e cinque finestre al livello superiore. I due muri di traverso su archi e colonne, dal 350, hanno spessore, posto e quota delle imposte di Krautheimer; la larghezza degli archi minori e l'altezza delle colonne sono una scelta.
+[scheda.croce.data5] Le colonne che dividono l'aula in navate arrivano solo ora: Platner e Ashby dicono «nell'VIII secolo», Lanciani sotto Gregorio II (715-731). Krautheimer data invece verso il 350 i muri di traverso su colonne: le fonti non concordano, e il modello segue Krautheimer, che ha misurato i resti.
+
+[scheda.croce.data6-1744] Benedetto XIV rifà la chiesa nella forma di oggi.
+
+[scheda.croce.certezza-B] La chiesa attuale conserva al suo interno la grande sala antica, con la parete curva di fondo (l'abside) aggiunta al tempo di Costantino. Secondo i rilievi di Krautheimer, la sala misura 39,18 per 24,76 metri all'esterno e circa 36 per 22 all'interno, e il modello usa le misure esterne. È alta 22 metri. Su ciascuna parete laterale si aprivano cinque archi al piano terreno e cinque finestre al livello superiore. Le fonti non concordano sugli archi della chiesa: murati per Platner e Ashby, chiusi da porte per Colli; il modello segue Colli. I due muri di traverso su archi e colonne, dal 350, hanno spessore, posto e quota delle imposte di Krautheimer; la larghezza degli archi minori e l'altezza delle colonne sono una scelta. La cappella di Sant'Elena e il battistero hanno le misure di Krautheimer; il loro posto è approssimato e le altezze sono stimate. Che la chiesa restasse a lungo senza tetto prima di Gregorio II è del Liber Pontificalis; gli anni, dal 650 al 725, sono scelti.
 
 
 ### San Lorenzo, la basilica maggiore
@@ -5302,7 +5312,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.castrense.nome] Anfiteatro Castrense
 
-[scheda.castrense.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva.
+[scheda.castrense.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici; l'arena misurava circa 51 per 45 metri. L'asse lungo va da nord-nord-est a sud-sud-ovest: lo dicono il tratto delle mura che ne ricalca la facciata sud, come lo disegna OpenStreetMap, e tre piante (Colini 1955, gli scavi del 2008 e del 2015). Nel modello centro e asse vengono da lì, con uno scarto di circa 2 metri. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva. Dalla fine del VI secolo la zona attorno è disabitata e gli edifici sono spogliati (scavi del 2008). Nel modello, dal 600, la metà nord, dentro la città, perde l'attico e gran parte del secondo piano: restano il primo piano intero e, del secondo, i piloni e alcuni archi, rotti ad altezze diverse. Con la cima dell'anello se ne vanno le file alte della cavea, che vi poggiavano: al loro posto un pendio di terra. L'anno, la forma della cima e il pendio sono scelte nostre. Che i gradini della cavea venissero portati via nessuna fonte letta lo dice: quelli bassi restano. La metà sud, nelle mura, resta com'era.
 
 [scheda.castrense.data1.quando] II-III secolo
 
@@ -5310,22 +5320,26 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.castrense.data2.quando] 271-275
 
-[scheda.castrense.data2] Le mura di Aureliano si attaccano a metà dei suoi lati est e ovest. La metà fuori città diventa un bastione e le sue arcate vengono murate; quella dentro viene demolita. Da qui l'anfiteatro non serve più agli spettacoli.
+[scheda.castrense.data2] Le mura di Aureliano si attaccano ai suoi lati est e ovest e ne usano la facciata sud. La metà sud diventa un bastione e le sue arcate vengono murate: da Aureliano secondo Piranesi, nel IV secolo secondo Rome Transformed (le fonti divergono). La metà nord, dentro le mura, nel modello resta in piedi: Platner e Ashby la dicono demolita, ma due studi più recenti (Rome Transformed e gli scavi del 2008) vi trovano lavori fra il IV e il VI secolo. È una scelta nostra. Da qui l'anfiteatro non serve più agli spettacoli.
 
 [scheda.castrense.data3-537] Durante l'assedio i Goti di Vitige attaccano le mura in questo tratto e vengono respinti (it.wikipedia).
 
-[scheda.castrense.data4.quando] metà del XVI secolo
+[scheda.castrense.data4.quando] fine del VI secolo
 
-[scheda.castrense.data4] Paolo IV fa abbattere i due piani superiori per ragioni di difesa: resta il piano più basso, con gli archi murati.
+[scheda.castrense.data4] La zona è disabitata, gli edifici sono spogliati (scavi del 2008). Nel modello la metà nord è spogliata e più bassa dal 600 (anno scelto).
 
-[scheda.castrense.certezza-A] Resta il piano più basso della metà murata nelle mura; la pianta e i tre piani della facciata sono noti dai resti e dai disegni del Cinquecento (Platner e Ashby). Nel modello altezze e numero delle arcate sono uno schema.
+[scheda.castrense.data5.quando] metà del XVI secolo
+
+[scheda.castrense.data5] Paolo IV fa abbattere i due piani superiori per ragioni di difesa: resta il piano più basso, con gli archi murati.
+
+[scheda.castrense.certezza-A] Resta il piano più basso della metà murata nelle mura; la pianta e i tre piani della facciata sono noti dai resti e dai disegni del Cinquecento (Platner e Ashby). Centro e asse vengono dal tratto delle mura che ne ricalca la facciata sud e da tre piante, con uno scarto di circa 2 metri. Dopo il 271 la metà nord in piedi è una scelta nostra, sostenuta da due studi che vi trovano lavori fra il IV e il VI secolo. Nel modello altezze e numero delle arcate sono uno schema. La rovina della metà nord dal 600 (anno, altezze, archi rimasti, pendio di terra al posto delle file alte della cavea) è una scelta nostra.
 
 
 ### Anfiteatro Castrense
 
 [scheda.castrensemura.nome] Anfiteatro Castrense
 
-[scheda.castrensemura.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva.
+[scheda.castrensemura.cosa] L'anfiteatro di corte del palazzo del Sessorio. Secondo Lanciani stava, col palazzo e il circo Variano, nel parco dei Varii, la famiglia di Elagabalo, poi degli imperatori; nel IV secolo nel palazzo abitò Elena, madre di Costantino. È un'ellisse di 88 per 78 metri, tutta di mattoni, cosa rara per questi edifici; l'arena misurava circa 51 per 45 metri. L'asse lungo va da nord-nord-est a sud-sud-ovest: lo dicono il tratto delle mura che ne ricalca la facciata sud, come lo disegna OpenStreetMap, e tre piante (Colini 1955, gli scavi del 2008 e del 2015). Nel modello centro e asse vengono da lì, con uno scarto di circa 2 metri. Fuori aveva tre piani: arcate fra semicolonne, poi arcate chiuse da bassi parapetti, in cima un attico con le finestre. Nel modello le altezze dei piani e il numero delle arcate sono uno schema. Fino al 270, di giorno, nell'arena due coppie si allenano con la spada di legno, senza pubblico. Che cosa vi si desse le fonti lette non lo dicono: Smith scrive che «probabilmente» vi combattevano i gladiatori per i soldati della guardia. Mostriamo soltanto ciò a cui un anfiteatro serviva. Dalla fine del VI secolo la zona attorno è disabitata e gli edifici sono spogliati (scavi del 2008). Nel modello, dal 600, la metà nord, dentro la città, perde l'attico e gran parte del secondo piano: restano il primo piano intero e, del secondo, i piloni e alcuni archi, rotti ad altezze diverse. Con la cima dell'anello se ne vanno le file alte della cavea, che vi poggiavano: al loro posto un pendio di terra. L'anno, la forma della cima e il pendio sono scelte nostre. Che i gradini della cavea venissero portati via nessuna fonte letta lo dice: quelli bassi restano. La metà sud, nelle mura, resta com'era.
 
 [scheda.castrensemura.data1.quando] II-III secolo
 
@@ -5333,28 +5347,32 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.castrensemura.data2.quando] 271-275
 
-[scheda.castrensemura.data2] Le mura di Aureliano si attaccano a metà dei suoi lati est e ovest. La metà fuori città diventa un bastione e le sue arcate vengono murate; quella dentro viene demolita. Da qui l'anfiteatro non serve più agli spettacoli.
+[scheda.castrensemura.data2] Le mura di Aureliano si attaccano ai suoi lati est e ovest e ne usano la facciata sud. La metà sud diventa un bastione e le sue arcate vengono murate: da Aureliano secondo Piranesi, nel IV secolo secondo Rome Transformed (le fonti divergono). La metà nord, dentro le mura, nel modello resta in piedi: Platner e Ashby la dicono demolita, ma due studi più recenti (Rome Transformed e gli scavi del 2008) vi trovano lavori fra il IV e il VI secolo. È una scelta nostra. Da qui l'anfiteatro non serve più agli spettacoli.
 
 [scheda.castrensemura.data3-537] Durante l'assedio i Goti di Vitige attaccano le mura in questo tratto e vengono respinti (it.wikipedia).
 
-[scheda.castrensemura.data4.quando] metà del XVI secolo
+[scheda.castrensemura.data4.quando] fine del VI secolo
 
-[scheda.castrensemura.data4] Paolo IV fa abbattere i due piani superiori per ragioni di difesa: resta il piano più basso, con gli archi murati.
+[scheda.castrensemura.data4] La zona è disabitata, gli edifici sono spogliati (scavi del 2008). Nel modello la metà nord è spogliata e più bassa dal 600 (anno scelto).
 
-[scheda.castrensemura.certezza-A] Resta il piano più basso della metà murata nelle mura; la pianta e i tre piani della facciata sono noti dai resti e dai disegni del Cinquecento (Platner e Ashby). Nel modello altezze e numero delle arcate sono uno schema.
+[scheda.castrensemura.data5.quando] metà del XVI secolo
 
-[scheda.castrensemura.nota-chiuso] murato nelle mura, come bastione
+[scheda.castrensemura.data5] Paolo IV fa abbattere i due piani superiori per ragioni di difesa: resta il piano più basso, con gli archi murati.
+
+[scheda.castrensemura.certezza-A] Resta il piano più basso della metà murata nelle mura; la pianta e i tre piani della facciata sono noti dai resti e dai disegni del Cinquecento (Platner e Ashby). Centro e asse vengono dal tratto delle mura che ne ricalca la facciata sud e da tre piante, con uno scarto di circa 2 metri. Dopo il 271 la metà nord in piedi è una scelta nostra, sostenuta da due studi che vi trovano lavori fra il IV e il VI secolo. Nel modello altezze e numero delle arcate sono uno schema. La rovina della metà nord dal 600 (anno, altezze, archi rimasti, pendio di terra al posto delle file alte della cavea) è una scelta nostra.
+
+[scheda.castrensemura.nota-chiuso] metà sud murata nelle mura, come bastione
 
 
 ### Circo Variano
 
 [scheda.sessoriano.nome] Circo Variano
 
-[scheda.sessoriano.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
+[scheda.sessoriano.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro; gli antiquari del Cinquecento mettevano l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Il circo ebbe due fasi. Con Caracalla era lungo oltre 620 metri (scavi del 2001-2007). Elagabalo arretrò i carceres e lo portò a circa 547 metri (Paterna): nel modello vale questa misura, dai carceres alla curva. Il divisorio centrale, la spina, era largo circa 10 metri e non stava nel mezzo: 54 metri da un lato e 68 dall'altro (Paterna). Il lato più lontano è forse quello lungo l'acquedotto, a nord: è una nostra lettura della pianta. Nel modello la spina sta quindi più vicina al lato sud, con la stessa proporzione. Le piante degli scavi danno una pista di circa 132 metri e un edificio largo 140-146 metri. Il modello è largo 125 metri, più stretto: allargato verso nord finirebbe sotto l'acquedotto, e non è ancora chiaro se sia fuori posto l'acquedotto del modello o l'asse del circo. Sono una stima: la larghezza, l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, la lunghezza della spina e la forma delle torri. Anche il posto del palco è una scelta nostra: nessuna fonte letta dice dove fosse. Nel modello sta sul lato sud, di fronte a dove finisce il tratto visto della porticus che veniva dal palazzo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
 
 [scheda.sessoriano.data1.quando] III secolo
 
-[scheda.sessoriano.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
+[scheda.sessoriano.data1] Nella fase di Caracalla il circo è lungo oltre 620 metri. Elagabalo (218-222) arretra i carceres, ci mette due torri ai capi e lo porta a circa 547 metri.
 
 [scheda.sessoriano.data2.quando] 271-275
 
@@ -5366,14 +5384,14 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sessoriano.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
 
-[scheda.sessoriano.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+[scheda.sessoriano.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La lunghezza, circa 547 metri dopo Elagabalo, e la spina, larga circa 10 metri e più vicina a un lato, vengono dagli scavi (Paterna); quale lato sia è una nostra lettura della pianta. Il modello è più stretto delle piante: 125 metri contro 140-146. La larghezza, le altezze, la forma delle torri e del palco restano ipotetiche; il posto del palco è una scelta nostra. L'obelisco sulla spina viene dagli antiquari del Cinquecento: è un'ipotesi.
 
 
 ### Obelisco di Antinoo
 
 [scheda.obeliscoantinoo.nome] Obelisco di Antinoo
 
-[scheda.obeliscoantinoo.cosa] Obelisco alto circa 9 metri, portato a Roma da Adriano; i geroglifici, incisi forse a Roma, dicono che fu innalzato dove era sepolto Antinoo, il giovane amato dall'imperatore. Nel modello sta sulla spina del circo Variano, dove lo pone una fonte moderna (ipotesi). Oggi sta sul Pincio.
+[scheda.obeliscoantinoo.cosa] Obelisco alto circa 9 metri, portato a Roma da Adriano; i geroglifici, incisi forse a Roma, dicono che fu innalzato dove era sepolto Antinoo, il giovane amato dall'imperatore. Nel modello sta sulla spina del circo Variano, dove lo mettevano gli antiquari del Cinquecento (ipotesi). Oggi sta sul Pincio.
 
 [scheda.obeliscoantinoo.data1.quando] II secolo
 
@@ -5385,7 +5403,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.obeliscoantinoo.data3-1570] I pezzi sono rialzati nella vigna Saccoccia, fuori porta Maggiore; nel 1822 Pio VII lo mette sul Pincio.
 
-[scheda.obeliscoantinoo.certezza-C] L'obelisco si conserva (Pincio). Il posto sulla spina del circo Variano è un'ipotesi di una fonte moderna; Platner e Ashby lo mettono vicino a dove fu ritrovato, fuori porta Maggiore. Quando cadde non si sa: resta in piedi fino all'852.
+[scheda.obeliscoantinoo.certezza-C] L'obelisco si conserva (Pincio). Il posto sulla spina del circo Variano è un'ipotesi degli antiquari del Cinquecento; Platner e Ashby lo mettono vicino a dove fu ritrovato, fuori porta Maggiore. Quando cadde non si sa: resta in piedi fino all'852.
 
 
 ### Obelisco di Augusto nel Circo Massimo
@@ -5758,7 +5776,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.servianetermini.nome] Mura serviane (tratto di Termini)
 
-[scheda.servianetermini.cosa] Un tratto delle mura serviane, la cinta più antica di Roma, in piazza dei Cinquecento, davanti alla stazione Termini. Qui le mura attraversavano l'altopiano fra Quirinale, Viminale ed Esquilino e, dove mancava la difesa dei colli, erano rinforzate da un grande terrapieno, l'aggere, con un fossato davanti. Questo tratto era il muro di sostegno sul retro dell'aggere (Platner e Ashby). I blocchi sono di tufo di Grotta Oscura, in filari di circa 60 centimetri. Nel modello altezza, spessore e profilo del rudere sono uno schema.
+[scheda.servianetermini.cosa] Un tratto delle mura serviane, la cinta più antica di Roma, in piazza dei Cinquecento, davanti alla stazione Termini. Qui le mura attraversavano l'altopiano fra Quirinale, Viminale ed Esquilino e, dove mancava la difesa dei colli, erano rinforzate da un grande terrapieno, l'aggere, con un fossato davanti. Questo tratto era il muro di sostegno sul retro dell'aggere (Platner e Ashby). Per Lanciani, nella sua pianta (tavola 17), è invece la faccia esterna, sulla stessa linea del muro presso la porta Viminale: le fonti divergono. Nel modello il muro della voce «Porta Viminale» lo raggiunge, come nella pianta di Lanciani. I blocchi sono di tufo di Grotta Oscura, in filari di circa 60 centimetri. Nel modello altezza, spessore e profilo del rudere sono uno schema.
 
 [scheda.servianetermini.data1.quando] IV secolo a.C.
 
@@ -6169,11 +6187,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sessorioaula.nome] Aula del palazzo Sessoriano
 
-[scheda.sessorioaula.cosa] La grande aula del palazzo imperiale del Sessorio, prima che Costantino ne facesse la chiesa di Santa Croce. Era lunga 34 metri, larga 22 e alta 20, con cinque archi aperti su ogni lato verso il giardino e le finestre sopra (Platner e Ashby; Lanciani). Quando sia stata costruita non si sa: il palazzo è più antico delle mura di Aureliano, e Lanciani lo dice residenza imperiale del III secolo. Nel modello c'è dal 235: è una scelta.
+[scheda.sessorioaula.cosa] La grande aula del palazzo imperiale del Sessorio, prima che Costantino ne facesse la chiesa di Santa Croce. Misura 39,18 per 24,76 metri all'esterno (Krautheimer) e 36,46 per 21,80 all'interno (Colli, da Colini), con muri spessi 1,48 metri; è alta 22,15 metri. Dentro non aveva volte né muri. Su ogni lato lungo si aprivano cinque archi bassi a segmento, quello di mezzo più largo; sopra c'erano cinque finestre. Sul lato nord, fra i due piani, correva una cornice di mattoni con mensole di marmo, e le finestre erano grandi, 5,10 per 3,55 metri. Sul lato sud le finestre stavano più in alto ed erano più basse, perché lì si appoggiava un altro edificio. Sui lati corti c'erano cinque finestre in alto e in basso aperture strette, anche queste finestre: nessuna porta. Secondo Krautheimer si entrava «probabilmente» dal lato nord, l'unico che dava su un cortile: nel modello la porta è l'arco di mezzo di quel lato, e un viale del parco ci arriva (il suo tracciato è una scelta nostra). Il tetto è a padiglione sopra un soffitto piano, come nella ricostruzione di Colini; la pendenza è una stima nostra. Quando sia stata costruita non si sa con precisione: i bolli dei mattoni del tetto portano i nomi di Commodo e di Settimio Severo (Krautheimer). Nel modello c'è dal 235.
 
-[scheda.sessorioaula.data1.quando] III secolo
+[scheda.sessorioaula.data1.quando] fine del II - inizio del III secolo
 
-[scheda.sessorioaula.data1] Il palazzo è residenza imperiale (Lanciani). Le mura di Aureliano, dal 271, lo tagliano: la parte fuori viene distrutta, quella dentro resta (Platner e Ashby).
+[scheda.sessorioaula.data1] I bolli dei mattoni datano il complesso fra il 180 e il 211 circa (Krautheimer). Il palazzo è residenza imperiale (Lanciani). Le mura di Aureliano, dal 271, lo tagliano: la parte fuori viene distrutta, quella dentro resta (Platner e Ashby).
 
 [scheda.sessorioaula.data2.quando] inizio del IV secolo
 
@@ -6181,35 +6199,43 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.sessorioaula.data3-330] L'aula diventa la chiesa di Santa Croce in Gerusalemme: si veda la sua scheda.
 
-[scheda.sessorioaula.certezza-B] L'aula si conserva dentro Santa Croce e le misure vengono da Platner e Ashby; l'anno in cui fu costruita non è noto.
+[scheda.sessorioaula.certezza-B] L'aula si conserva dentro Santa Croce: le misure esterne sono di Krautheimer, quelle interne di Colli. Che la porta fosse sul lato nord è «probabile» per Krautheimer; il tetto a padiglione viene da una ricostruzione di Colini. L'anno in cui fu costruita non è noto con precisione.
 
 
 ### Aula absidata del palazzo Sessoriano
 
 [scheda.sessorioaula2.nome] Aula absidata del palazzo Sessoriano
 
-[scheda.sessorioaula2.cosa] Una seconda aula del palazzo Sessoriano, a nord di Santa Croce, detta nel Medioevo «tempio di Venere e Cupido». Ne resta l'abside con i contrafforti esterni; Platner e Ashby la danno «probabilmente» al tempo di Massenzio, Lanciani ricorda le colonne di granito rosso, il portico e il vestibolo. Nel modello l'abside sta sul resto che si vede oggi; sono uno schema la lunghezza della navata (30 metri), l'altezza, le finestre e il portico di quattro colonne sulla fronte.
+[scheda.sessorioaula2.cosa] Una seconda grande aula del palazzo Sessoriano, a nord di Santa Croce, detta nel Medioevo «tempio di Venere e Cupido». Oggi ne restano l'abside e un tratto del muro di fondo. Era una sala unica, larga 24,6 metri all'interno e alta circa 24 (Colli; Rome Transformed). La lunghezza non si conosce: Colli la stima «almeno» 45 metri, per analogia con altre aule, e il modello usa 45 metri. L'abside, larga 17,25 metri e profonda 10,5, aveva cinque grandi finestre e il catino col colmo a circa 21 metri; fuori correva un cornicione di travertino. Due speroni la reggono da fuori: furono aggiunti a costruzione finita, dopo alcune crepe (Rome Transformed). Quando, non si sa: nel modello ci sono già dal 312. Ai lati dell'abside due muri spessi 2,4 metri rinforzano la parete di fondo, 13 metri verso nord e 17,75 verso sud, con tre arcate; la loro altezza non è nota e nel modello è di 20 metri. Lanciani parla di colonne di granito rosso, di un portico e di un vestibolo; per Colli quelle colonne erano di una sala più piccola, disegnata da Ligorio. Qui la fronte è nuda, con una porta: la porta e le quattro finestre per lato della navata sono nostre. Platner e Ashby la dicono intatta fino al Cinquecento. Dalla fine del VI secolo la zona è disabitata e gli edifici sono spogliati: nel modello dal 600. Rome Transformed ricorda riparazioni in tufo e aperture murate, e le data all'alto Medioevo con un punto di domanda: nel modello ci sono dal 700, e quali aperture e dove stanno i rappezzi è una scelta nostra. Nessuna fonte letta dice quando cadde il tetto di legno della navata. Un tetto non curato per un secolo e mezzo, in una zona disabitata, non regge, mentre i muri sì: nel modello dal 700 la navata è senza tetto, coi muri interi, e l'abside tiene il suo catino di muratura. È un'ipotesi.
 
 [scheda.sessorioaula2.data1.quando] 306-312
 
-[scheda.sessorioaula2.data1] Costruita probabilmente sotto Massenzio (Platner e Ashby). Nel modello il cantiere dura dal 306 al 312.
+[scheda.sessorioaula2.data1] Costruita dopo il 310 secondo Colli e Rome Transformed; «probabilmente» al tempo di Massenzio per Platner e Ashby; all'inizio del IV secolo per Lugli. Per Krautheimer è più antica, di età severiana. Nel modello il cantiere dura dal 306 al 312.
 
-[scheda.sessorioaula2.data2.quando] inizio del VI secolo
+[scheda.sessorioaula2.data2.quando] dopo la costruzione
 
-[scheda.sessorioaula2.data2] Il palazzo si chiama ancora «palatium Sessorium» (Excerpta Valesiana 69).
+[scheda.sessorioaula2.data2] La finestra sud dell'abside si crepa e viene riparata; poi si aggiungono i due speroni (Rome Transformed). L'anno non è noto.
 
-[scheda.sessorioaula2.data3-550] Nel modello da qui l'aula è abbandonata ma resta in piedi: l'anno è una scelta. Le fonti lette dicono solo che era quasi intatta nel Cinquecento.
+[scheda.sessorioaula2.data3.quando] inizio del VI secolo
 
-[scheda.sessorioaula2.data4-1744] Benedetto XIV la fa abbattere per i mattoni: resta l'abside.
+[scheda.sessorioaula2.data3] Il palazzo si chiama ancora «palatium Sessorium» (Excerpta Valesiana 69).
 
-[scheda.sessorioaula2.certezza-C] Resta solo l'abside, che nel modello sta sul resto. La navata, l'altezza, le finestre, il portico e gli anni sono uno schema.
+[scheda.sessorioaula2.data4-550] Nel modello da qui l'aula è abbandonata ma resta in piedi: l'anno è una scelta. Le fonti lette dicono solo che era quasi intatta nel Cinquecento.
+
+[scheda.sessorioaula2.data5-600] Nel modello l'aula è spogliata: la zona è ormai disabitata (FOLD&R 124). L'anno è una scelta.
+
+[scheda.sessorioaula2.data6-700] Nel modello la navata perde il tetto di legno e due finestroni dell'abside sono murati in tufo: tutte e due le cose sono ipotesi. Rome Transformed data le riparazioni in tufo all'alto Medioevo, col punto di domanda.
+
+[scheda.sessorioaula2.data7-1744] Benedetto XIV la fa abbattere per i mattoni: resta l'abside.
+
+[scheda.sessorioaula2.certezza-B] Restano l'abside e un tratto del muro di fondo: il modello mette l'abside sul resto di oggi e prende le misure da Colli (1996). La lunghezza della navata è una stima per analogia; l'altezza dei rinforzi, la porta, le finestre della navata e l'anno degli speroni sono nostri. Che l'aula fosse quasi intatta nel Cinquecento è di Platner e Ashby; gli anni della rovina, la navata senza tetto dal 700, quali aperture sono murate e dove stanno i rappezzi in tufo sono scelte nostre.
 
 
 ### Parco del palazzo Sessoriano
 
 [scheda.hortisessoriani.nome] Parco del palazzo Sessoriano
 
-[scheda.hortisessoriani.cosa] Il parco del palazzo imperiale del Sessorio. Secondo Lanciani gli horti Variani, il parco della famiglia di Elagabalo, occupavano l'angolo sud-est della città fra l'acquedotto Claudio, a nord, e l'anfiteatro Castrense, e comprendevano il circo, il palazzo e le terme; si chiamavano ufficialmente horti Spei Veteris. Dopo il 271 le mura li tagliano in due: la parte dentro resta giardino e residenza imperiale. Nel modello qui non ci sono case. I viali sono uno schema: uniscono il palazzo all'anfiteatro, al circo, all'aula absidata e al giardino degli Horti Spei Veteris, e un viale d'ingresso viene dalla via Labicana, dentro porta Maggiore, passando sotto un arco dell'acquedotto. Nessuna fonte letta descrive viali, ingressi o alberi: nel modello un doppio filare di cipressi accompagna l'ingresso, i pini stanno lungo i viali e in tre boschetti nei prati. Dopo l'abbandono i viali si coprono d'erba e verso il 640 spariscono; restano sentieri di terra verso Santa Croce, l'aula e i resti del circo. Anni e sentieri sono scelte. Le terme di Elena, fra la via di Santa Croce e via Eleniana, non sono disegnate: abbiamo visto la pianta di Palladio, ma non ne conosciamo l'orientamento né la misura.
+[scheda.hortisessoriani.cosa] Il parco del palazzo imperiale del Sessorio. Secondo Lanciani gli horti Variani, il parco della famiglia di Elagabalo, occupavano l'angolo sud-est della città fra l'acquedotto Claudio, a nord, e l'anfiteatro Castrense, e comprendevano il circo, il palazzo e le terme; si chiamavano ufficialmente horti Spei Veteris. Dopo il 271 le mura li tagliano in due: la parte dentro resta giardino e residenza imperiale. Nel modello qui non ci sono case. I viali sono uno schema: uniscono il palazzo all'anfiteatro, al circo, all'aula absidata e al giardino degli Horti Spei Veteris, e un viale d'ingresso viene dalla via Labicana, dentro porta Maggiore, passando sotto un arco dell'acquedotto. Nessuna fonte letta descrive viali, ingressi o alberi: nel modello un doppio filare di cipressi accompagna l'ingresso, i pini stanno lungo i viali e in tre boschetti nei prati. Dopo l'abbandono i viali si coprono d'erba e verso il 640 spariscono; restano sentieri di terra verso Santa Croce, l'aula e i resti del circo. Anni e sentieri sono scelte. Dopo la peste del 590, secondo Paterna, la zona è «essenzialmente disabitata», a coltura e forse a pascolo: nel modello campi e pascoli non sono disegnati, e il parco resta un prato con gli alberi inselvatichiti. Le terme di Elena, fra la via di Santa Croce e via Eleniana, stanno nella parte ovest del parco e hanno una scheda loro: la forma viene dalla pianta di Palladio, che non ha scala, posata sul posto da Lanciani; il posto dalla pianta di Colini. Che fossero dentro il parco lo dice Lanciani; per Palladino erano terme pubbliche, sempre separate dal palazzo.
 
 [scheda.hortisessoriani.data1.quando] inizio del III secolo
 
@@ -6223,7 +6249,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.hortisessoriani.data4-640] Nel modello i viali sono spariti sotto l'erba: restano i sentieri (anno scelto).
 
-[scheda.hortisessoriani.certezza-C] Che il palazzo, il circo e l'anfiteatro stessero in un solo parco lo dice Lanciani; confini, viali, ingresso e alberi sono uno schema.
+[scheda.hortisessoriani.certezza-C] Che il palazzo, il circo e l'anfiteatro stessero in un solo parco lo dice Lanciani; confini, viali, ingresso e alberi sono uno schema. Dopo il 590 il parco era forse a coltura e a pascolo: nel modello non lo è.
 
 
 ### Horti di Domizia
@@ -6251,11 +6277,11 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.varianodentro.nome] Circo Variano, la parte dentro le mura
 
-[scheda.varianodentro.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
+[scheda.varianodentro.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro; gli antiquari del Cinquecento mettevano l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Il circo ebbe due fasi. Con Caracalla era lungo oltre 620 metri (scavi del 2001-2007). Elagabalo arretrò i carceres e lo portò a circa 547 metri (Paterna): nel modello vale questa misura, dai carceres alla curva. Il divisorio centrale, la spina, era largo circa 10 metri e non stava nel mezzo: 54 metri da un lato e 68 dall'altro (Paterna). Il lato più lontano è forse quello lungo l'acquedotto, a nord: è una nostra lettura della pianta. Nel modello la spina sta quindi più vicina al lato sud, con la stessa proporzione. Le piante degli scavi danno una pista di circa 132 metri e un edificio largo 140-146 metri. Il modello è largo 125 metri, più stretto: allargato verso nord finirebbe sotto l'acquedotto, e non è ancora chiaro se sia fuori posto l'acquedotto del modello o l'asse del circo. Sono una stima: la larghezza, l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, la lunghezza della spina e la forma delle torri. Anche il posto del palco è una scelta nostra: nessuna fonte letta dice dove fosse. Nel modello sta sul lato sud, di fronte a dove finisce il tratto visto della porticus che veniva dal palazzo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
 
 [scheda.varianodentro.data1.quando] III secolo
 
-[scheda.varianodentro.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
+[scheda.varianodentro.data1] Nella fase di Caracalla il circo è lungo oltre 620 metri. Elagabalo (218-222) arretra i carceres, ci mette due torri ai capi e lo porta a circa 547 metri.
 
 [scheda.varianodentro.data2.quando] 271-275
 
@@ -6267,18 +6293,18 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.varianodentro.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
 
-[scheda.varianodentro.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+[scheda.varianodentro.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La lunghezza, circa 547 metri dopo Elagabalo, e la spina, larga circa 10 metri e più vicina a un lato, vengono dagli scavi (Paterna); quale lato sia è una nostra lettura della pianta. Il modello è più stretto delle piante: 125 metri contro 140-146. La larghezza, le altezze, la forma delle torri e del palco restano ipotetiche; il posto del palco è una scelta nostra. L'obelisco sulla spina viene dagli antiquari del Cinquecento: è un'ipotesi.
 
 
 ### Circo Variano, la parte fuori dalle mura
 
 [scheda.varianofuori.nome] Circo Variano, la parte fuori dalle mura
 
-[scheda.varianofuori.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro e aveva l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Sono una stima: la larghezza (125 metri), l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, il posto del palco (dove arriva il corridoio) e la forma delle torri. Nel modello il circo è lungo 565 metri, la misura che Elagabalo gli lasciò; prima era più lungo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
+[scheda.varianofuori.cosa] Nel complesso del palazzo imperiale del Sessorio, residenza di Elena, madre di Costantino, sorgevano due edifici per spettacoli. L'anfiteatro di corte aveva una pianta ellittica di 88 per 78 metri. Il circo Variano era lungo più di mezzo chilometro; gli antiquari del Cinquecento mettevano l'obelisco di Antinoo sul divisorio centrale della pista. Il pannello della Soprintendenza sul posto lo descrive così: un enorme ippodromo di mattoni, collegato al palazzo da un lungo corridoio dove passavano i carri; un lato corto curvo e l'altro diritto, con i cancelli di partenza (i carceres); la pista di terra battuta, il divisorio, le gradinate e il palco dell'imperatore; sotto le gradinate, stanze rettangolari. Elagabalo spostò indietro i carceres e ci mise due torri ai capi. Nel modello la fila dei carceres sta sul resto scavato presso Santa Croce e l'asse segue quel resto verso est; il lato nord passa poco a sud dell'acquedotto. Il circo ebbe due fasi. Con Caracalla era lungo oltre 620 metri (scavi del 2001-2007). Elagabalo arretrò i carceres e lo portò a circa 547 metri (Paterna): nel modello vale questa misura, dai carceres alla curva. Il divisorio centrale, la spina, era largo circa 10 metri e non stava nel mezzo: 54 metri da un lato e 68 dall'altro (Paterna). Il lato più lontano è forse quello lungo l'acquedotto, a nord: è una nostra lettura della pianta. Nel modello la spina sta quindi più vicina al lato sud, con la stessa proporzione. Le piante degli scavi danno una pista di circa 132 metri e un edificio largo 140-146 metri. Il modello è largo 125 metri, più stretto: allargato verso nord finirebbe sotto l'acquedotto, e non è ancora chiaro se sia fuori posto l'acquedotto del modello o l'asse del circo. Sono una stima: la larghezza, l'altezza della facciata (8,5 metri), il passo delle arcate, le quattro file di gradoni, le dodici porte dei carceres, le mete, la lunghezza della spina e la forma delle torri. Anche il posto del palco è una scelta nostra: nessuna fonte letta dice dove fosse. Nel modello sta sul lato sud, di fronte a dove finisce il tratto visto della porticus che veniva dal palazzo. Le mura di Aureliano tagliarono il circo: la parte dentro, coi carceres, divenne nel IV secolo un insieme di locali di servizio (lo dice il pannello); la parte fuori fu lasciata. Lanciani mette il circo, il palazzo e le terme nello stesso parco degli horti Variani: nel modello un viale del parco arriva alla porta dei carceres. Il viale è uno schema.
 
 [scheda.varianofuori.data1.quando] III secolo
 
-[scheda.varianofuori.data1] Elagabalo porta nel circo l'obelisco che Adriano aveva fatto per Antinoo, arretra i carceres e ci mette due torri.
+[scheda.varianofuori.data1] Nella fase di Caracalla il circo è lungo oltre 620 metri. Elagabalo (218-222) arretra i carceres, ci mette due torri ai capi e lo porta a circa 547 metri.
 
 [scheda.varianofuori.data2.quando] 271-275
 
@@ -6290,34 +6316,44 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.varianofuori.data4-1570] L'obelisco, rotto in tre pezzi, viene trovato fuori porta Maggiore; dal 1822 sta sul Pincio.
 
-[scheda.varianofuori.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La larghezza, le altezze, la forma delle torri e del palco e la posizione dell'obelisco sul divisorio centrale restano ipotetiche.
+[scheda.varianofuori.certezza-B] L'anfiteatro si conserva nelle mura. Del circo sono stati scavati i vani da cui partivano i carri, chiamati carceres, e tratti della cavea. La lunghezza, circa 547 metri dopo Elagabalo, e la spina, larga circa 10 metri e più vicina a un lato, vengono dagli scavi (Paterna); quale lato sia è una nostra lettura della pianta. Il modello è più stretto delle piante: 125 metri contro 140-146. La larghezza, le altezze, la forma delle torri e del palco restano ipotetiche; il posto del palco è una scelta nostra. L'obelisco sulla spina viene dagli antiquari del Cinquecento: è un'ipotesi.
 
 
 ### Corridoio e cisterna del palazzo Sessoriano
 
 [scheda.sessoriopalazzo.nome] Corridoio e cisterna del palazzo Sessoriano
 
-[scheda.sessoriopalazzo.cosa] Le sale del palazzo del Sessorio attorno alla grande aula, la residenza di Elena, madre di Costantino. Nella pianta di Lanciani (Forma Urbis, tavola 32) l'aula ha a ovest, fra gli stessi due muri lunghi, un vestibolo con una fila di colonne e una sala più grande; a nord-est una stanza lunga. Dall'angolo sud-est parte un corridoio coperto che va fino al circo Variano: il pannello della Soprintendenza lo chiama «un lungo corridoio carrabile», cioè largo abbastanza per i carri. Le mura di Aureliano lo tagliarono. Più a nord, accanto all'attuale via Eleniana, c'è la grande cisterna del palazzo, che si vede ancora: dodici camere a volta in due file. Le terme di Elena erano qui vicino, ma nessuna fonte letta dice dove con precisione; furono rase nel Cinquecento e nel modello non ci sono. Nel modello posti e misure vengono dalla pianta di Lanciani riportata sulla scena, con uno scarto di 10-20 metri; altezze, tetti, finestre, la porta a nord col portichetto, larghezza e tetto del corridoio e l'altezza della cisterna sono una stima. Intorno al 500 il palazzo si chiamava ancora «Sessorium». Nel modello resta in uso fino al 550, poi è lasciato: l'anno è una scelta.
+[scheda.sessoriopalazzo.cosa] Le sale del palazzo del Sessorio attorno alla grande aula, la residenza di Elena, madre di Costantino. Nella pianta di Lanciani (Forma Urbis, tavola 32) l'aula ha a ovest, fra gli stessi due muri lunghi, un vestibolo con una fila di colonne e una sala più grande; a nord-est una stanza lunga. Lungo il fianco sud dell'aula correva la porticus triumphi, un corridoio coperto per i carri che portava verso il circo Variano (il pannello della Soprintendenza: «un lungo corridoio carrabile»). Non era un portico a colonne: era un edificio lungo, chiuso da muri con porte e finestre a intervalli non regolari e, in alcuni tratti, nicchie all'esterno. Era largo circa 14 metri all'interno e alto 16, probabilmente coperto da un tetto (FOLD&R 124, dagli scavi e da Colini). Il suo muro nord prolunga il muro sud dell'aula: le cinque grandi arcate di quel lato davano dentro la porticus. Il muro o il colonnato che, secondo un'ipotesi, la divideva in due corsie non è stato trovato, e nel modello non c'è. A ovest finiva in un edificio rotondo, scavato fra il 1995 e il 1999 sotto la piazza di Santa Croce: 30 metri di diametro, muro spesso 1,80 metri, fuori nicchie ora rettangolari ora curve, una porta a nord-ovest verso la piazza. Era alto almeno quanto la porticus: è una deduzione degli archeologi. Toccava l'anfiteatro Castrense, costruito subito dopo nello stesso cantiere di Elagabalo. Nel modello il suo posto è giusto entro una decina di metri; il tetto a cono è una scelta nostra, perché la copertura non è nota. La porta fu murata, forse sotto Costantino: nel modello resta aperta. Quanto fosse lunga la porticus non è sicuro: circa 300 metri per Colini, 369,5 (un quarto di miglio) nella ricostruzione del 2008. Se ne sono visti tratti fino a circa 160 metri oltre le mura; la fine verso est non è stata trovata, e il modello si ferma all'ultimo tratto visto: in tutto circa 344 metri, col capo rotondo. Le mura di Aureliano la tagliarono. Più a nord, accanto all'attuale via Eleniana, c'è la grande cisterna delle terme di Elena, che si vede ancora. È un blocco di mattoni di circa 32 metri per 16, col lato lungo da nord-ovest a sud-est. Dentro aveva dodici camere a volta, in due file di sei, che comunicavano con archi: così le disegnano Palladino (1996) e la pianta di Colini (1955), e così Lanciani e Nolli. Nella pianta di Antonio da Sangallo, citata dallo studio del 2008 (FOLD&R 124), sono dieci. Oggi ne restano otto, quelle delle quattro file a sud. Nel modello sono dodici, e le quattro file a sud stanno sul resto in piedi. La larghezza è quella misurata da Palladino sul lato sud, 15,70 metri, con i suoi muri: 1,15 metri quello a est e quelli di dentro, 2,40 la facciata. Così le camere vengono larghe 5,5 metri; Palladino scrive «circa 6». L'acqua arrivava da un ramo dell'acquedotto Alessandrino (Palladino): il ramo non è disegnato. Verso ovest, verso le terme, la facciata aveva una nicchia per camera, sei in tutto, larghe circa 3 metri, la più alta oltre 6 metri, col catino dipinto di rosso: nel modello sei. Verso est la cisterna era in parte sotto terra: la cima stava poco più di un metro sopra la strada. Qui il terreno del modello è piano e non ha questo dislivello: la cisterna è posata dal lato ovest, e dalla strada sembra più alta del vero. Sopra la cisterna forse c'era un piano che faceva da ingresso alle terme: lo pensano gli autori dello studio del 2008, da una veduta di Du Pérac del 1577, che mostra muri alti subito dietro le nicchie. È un'ipotesi, e nel modello non è disegnato. La cisterna rimase senz'acqua al più tardi nel 537, quando durante l'assedio gli acquedotti furono tagliati; poi crollò in gran parte, ma quando non si sa. Oggi restano otto camere, due coperte da volte rifatte, e la facciata ovest per 21,8 metri con quattro nicchie, alta 4,3-4,8 metri sopra il terreno di oggi; la parte nord è rasa. Nel modello, dal 600 (anno scelto), la copertura non c'è più e le camere sono scoperte, anche le due coperte oggi; le due file di nord-ovest sono rase quasi a terra; la facciata ovest resta alta quasi come in origine, con quattro nicchie. La cisterna fa parte di questa voce: prende il colore del palazzo lasciato nel 550, non nel 537. Le terme di Elena stavano subito a ovest della cisterna, nella valletta: nel modello hanno una scheda loro. Nel modello posti e misure delle sale vengono dalla pianta di Lanciani riportata sulla scena, con uno scarto di 10-20 metri; altezze, tetti, finestre e la porta a nord col portichetto sono una stima. La sala a ovest e il vestibolo sono più stretti che nella pianta di Lanciani: dove lui li disegna, gli scavi hanno trovato l'edificio rotondo. Della porticus sono una stima lo spessore dei muri (1 metro), il posto e la misura di porte, finestre e nicchie, il tetto a due falde e il muro che la chiude a est; dove il terreno del modello scende verso l'anfiteatro, i muri arrivano a 18 metri. Intorno al 500 il palazzo si chiamava ancora «Sessorium». Nel modello resta in uso fino al 550, poi è lasciato: l'anno è una scelta. Dalla fine del VI secolo la zona è «essenzialmente disabitata», con gli edifici abbandonati e spogliati (FOLD&R 124): nel modello il palazzo è spogliato dal 600, anno scelto. Nessuna fonte dice quando cadde il tetto della porticus: nel modello si perde poco a poco, come quello degli altri edifici lasciati, e dal 750 non c'è più. I muri della porticus e del capo rotondo restano in piedi per intero, con la cima rotta a tratti, anche nel tratto fuori dalle mura: la forma della cima è nostra.
 
 [scheda.sessoriopalazzo.data1.quando] III secolo
 
 [scheda.sessoriopalazzo.data1] Il palazzo è residenza imperiale (Lanciani).
 
-[scheda.sessoriopalazzo.data2.quando] 271-275
+[scheda.sessoriopalazzo.data2.quando] 218-222
 
-[scheda.sessoriopalazzo.data2] Le mura di Aureliano tagliano il corridoio verso il circo.
+[scheda.sessoriopalazzo.data2] Nel cantiere di Elagabalo si costruiscono la porticus col suo capo rotondo e poi, accanto, l'anfiteatro Castrense (FOLD&R 124).
 
-[scheda.sessoriopalazzo.data3.quando] inizio del IV secolo
+[scheda.sessoriopalazzo.data3.quando] 271-275
 
-[scheda.sessoriopalazzo.data3] Vi abita Elena, la madre di Costantino.
+[scheda.sessoriopalazzo.data3] Le mura di Aureliano tagliano la porticus verso il circo.
 
-[scheda.sessoriopalazzo.data4.quando] verso il 500
+[scheda.sessoriopalazzo.data4.quando] inizio del IV secolo
 
-[scheda.sessoriopalazzo.data4] Il palazzo si chiama ancora «Sessorium» (Excerpta Valesiana, 69, come la cita Platner e Ashby).
+[scheda.sessoriopalazzo.data4] Vi abita Elena, la madre di Costantino.
 
-[scheda.sessoriopalazzo.data5-550] Nel modello il palazzo è lasciato (anno scelto).
+[scheda.sessoriopalazzo.data5.quando] verso il 500
 
-[scheda.sessoriopalazzo.certezza-C] La cisterna si conserva. Delle sale e del corridoio restano solo tratti; la pianta viene da Lanciani e nel modello è riportata con uno scarto di 10-20 metri. Altezze, tetti e porte sono una stima.
+[scheda.sessoriopalazzo.data5] Il palazzo si chiama ancora «Sessorium» (Excerpta Valesiana, 69, come la cita Platner e Ashby).
+
+[scheda.sessoriopalazzo.data6-550] Nel modello il palazzo è lasciato (anno scelto).
+
+[scheda.sessoriopalazzo.data7.quando] fine del VI secolo
+
+[scheda.sessoriopalazzo.data7] La zona è ormai disabitata: gli edifici sono abbandonati e spogliati (FOLD&R 124). Nel modello il palazzo è spogliato dal 600 (anno scelto), e la cisterna è ormai crollata in gran parte.
+
+[scheda.sessoriopalazzo.data8-750] Nel modello la porticus è ormai senza tetto, coi muri in piedi, dentro e fuori dalle mura (anno scelto).
+
+[scheda.sessoriopalazzo.certezza-C] La cisterna si conserva: il posto viene dal resto in piedi. Le camere erano dodici secondo Palladino, la pianta di Colini, Lanciani e Nolli, dieci secondo Sangallo: nel modello dodici. Le due file di nord-ovest sono perse: la loro forma viene dalle piante. La larghezza è quella di Palladino (15,70 metri); il contorno del resto in OpenStreetMap dà 16,3-18,3 metri. L'altezza verso la strada è sbagliata, perché il terreno del modello qui non ha il dislivello vero. Della porticus restano tratti dei due muri, nel convento di Santa Croce e oltre le mura; il capo rotondo è sepolto sotto la piazza. Larghezza e altezza vengono dagli scavi; la lunghezza e la fine verso est no, e il posto del capo è giusto entro una decina di metri. La pianta delle sale viene da Lanciani e nel modello è riportata con uno scarto di 10-20 metri. Altezze, tetti, porte e finestre sono una stima. Che la zona fosse disabitata e gli edifici spogliati dalla fine del VI secolo viene dagli scavi; gli anni (spogliato dal 600, porticus senza tetto dal 750) e la forma delle cime rotte sono scelte nostre. Che la cisterna sia crollata in gran parte lo dicono gli scavi, ma non quando: l'anno 600, l'altezza delle file rase e le creste sono scelte nostre.
 
 
 ### Casa di Livia
@@ -6362,11 +6398,95 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 [scheda.vignabarberini.certezza-B] Il posto e la pianta (terrazza di 150 per 110 metri, portici a nord, a sud e a ovest, l'ingresso nel rientro della facciata ovest con la scala, il tempio su un grande basamento, il viale verso la Domus Augustana, le tre aiuole) vengono dalla pianta di chi l'ha scavata (Villedieu, 1995), riportata sui resti di OpenStreetMap con uno scarto di circa 3 metri. Altezze, numero delle colonne, la porta a tre fornici, le aperture delle sostruzioni e l'anno della spoliazione (390) sono una scelta. Che il tempio sia quello di Elagabalo, poi di Giove Ultore, è un'ipotesi degli studiosi.
 
 
+### Case dei Ritratti e della Fontana, contro le mura
+
+[scheda.domussessorio.nome] Case dei Ritratti e della Fontana, contro le mura
+
+[scheda.domussessorio.cosa] Due case private dell'inizio del IV secolo, accanto al palazzo Sessoriano, appoggiate alla faccia interna delle mura Aureliane. Lì, dietro la cortina delle mura, corrono le arcate dell'acquedotto Claudio. Gli scavi le chiamano casa dei Ritratti (a ovest, circa 278 metri quadrati) e casa della Fontana (a est, circa 176), dai mosaici e da una fontana a mezzaluna nel cortile. Insieme hanno una fronte di circa 38 metri (22 e 16) e sono profonde circa 14,7. Avevano due piani: sulle mura restano le sedi delle travi del primo solaio, a 2,80 metri. Al pianterreno c'erano servizi, come le cucine, e sale con mosaici bianchi e neri; ogni casa aveva un cortile scoperto. I muri sono in opera vittata, a filari di mattoni arancio e di blocchetti di tufo, con una malta rosso-violacea. Restarono in uso poco e non furono mai restaurate: prima dei lavori di Onorio alle mura, all'inizio del V secolo, i muri furono rasati di proposito e l'area livellata. Nel 1996 Colli le leggeva come una casa sola di 390 metri quadrati, poi divisa in due; dopo gli scavi del 1999, la pubblicazione del 2008 le legge come due case nate insieme, e il modello segue questa. Nel modello il posto è giusto entro 6-10 metri; le pile dell'acquedotto stanno dentro il lato delle case verso le mura, con stanze fra pila e pila (Colli: una stanzetta ha per pareti le mura e un pilone). Sono uno schema i tetti, le porte, le finestre, i cortili e la fontana; i muri hanno il colore del mattone, senza le fasce di tufo. Gli anni del modello, 310 e 402, sono scelte dentro le date degli scavi. Lungo via Eleniana c'erano altre due case, la domus in proprietà ACEA e la domus dei Mosaici, del II secolo, rasate anch'esse ai primi del V secolo: nel modello non sono disegnate.
+
+[scheda.domussessorio.data1.quando] inizio del IV secolo
+
+[scheda.domussessorio.data1] Si costruiscono le due case contro le mura (dopo il 275; secondo Colli nel secondo decennio). Nel modello dal 310.
+
+[scheda.domussessorio.data2.quando] inizio del V secolo
+
+[scheda.domussessorio.data2] I muri sono rasati di proposito, prima dei lavori di Onorio alle mura. Nel modello dal 402 non ci sono più.
+
+[scheda.domussessorio.certezza-B] Le misure (fronte di 38 metri, profondità di 14,7), i due piani, i cortili, l'appoggio alle mura e la fine (rasate prima dei lavori di Onorio) vengono dalla pianta e dal testo degli scavi (2008); il posto, dalle piante generali, è giusto entro 6-10 metri. Tetti, porte, finestre, la forma dei cortili e della fontana, le stanze fra le pile dell'acquedotto e gli anni (310 e 402) sono una scelta.
+
+
+### Terme Eleniane
+
+[scheda.termeelena.nome] Terme Eleniane
+
+[scheda.termeelena.cosa] Le terme accanto al palazzo Sessoriano, in una valletta riparata fra le attuali via Eleniana e via di Santa Croce in Gerusalemme. Il nome viene da un'iscrizione: Elena, madre di Costantino, le fece rifare dopo un incendio, fra il 323 e il 333 (CIL VI 1136). Esistevano quindi già prima, ma il loro nome antico non si conosce. Secondo Palladino (1996) furono costruite fra il 226 e il 235, sotto Alessandro Severo: le alimentava un ramo dell'acquedotto Alessandrino, che questo imperatore fece costruire verso il 226. È una sua deduzione. Quando Elena le restaurò, dunque, funzionavano da circa cento anni. Il ramo dell'acquedotto non è disegnato: il suo percorso non è noto. Di chi fossero, gli studiosi non sono d'accordo. Per Palladino erano terme pubbliche, in un quartiere pieno di case e di caserme, e restarono sempre separate dal palazzo, anche dopo il restauro di Elena. Per Colini, Coarelli e Staccioli dopo il restauro furono unite alla villa imperiale. Per Lanciani stavano dentro il parco, con il palazzo e il circo. Che fossero girate in un altro verso rispetto al palazzo non decide nulla: le terme si orientavano per prendere meglio il sole (Palladino). Sappiamo dove stavano perché Lanciani posò sui ruderi della vigna Conti la pianta disegnata da Palladio nel Cinquecento, e Palladino conferma quella posa. La pianta dell'area di Colini (1955), che ha la scala e il nord e mette sullo stesso foglio le terme e la cisterna, conferma la forma, le misure e il verso, e sposta il posto di circa 11 metri verso nord-est, verso la cisterna: nel modello le terme stanno lì. Fra la facciata della cisterna e le terme restano 12-15 metri, col colonnato dell'ingresso; in Colini dal frigidario sono 15-19 metri. L'edificio non era simmetrico ed era orientato da est a ovest. Si entrava da est, da un ingresso con colonne davanti alla facciata della grande cisterna, che stava un po' più in alto. Al centro c'era un grande frigidario ornato di colonne, coperto da sei volte a crociera; accanto, due sale rettangolari, forse spogliatoi. Le sale calde stavano a sud, su un altro asse, in una fila con un colonnato verso sud-ovest; in fondo c'era il calidario con l'abside. A ovest c'erano giardini, a sud forse la palestra. I nomi delle sale sono ipotesi di Palladino. Colini disegna a est del frigidario, con una linea sottile, un recinto di circa 30 metri per lato, forse un cortile; che cosa fosse non si sa. Nel modello sono due muri bassi, alti 2,5 metri: altezza e forma sono uno schema. Secondo Palladino un muro lungo separava la valle delle terme dalla piazza di Santa Croce, chiunque l'avesse costruito. Nel modello non c'è, perché passerebbe sopra un viale del parco, che è a sua volta uno schema. Di come fossero in alto le terme non c'è nessuna fonte sicura. Dopo la fine dell'impero il corpo centrale fu abbandonato e lasciato andare in rovina; nell'alto Medioevo, in una camera della cisterna, ci fu una cappella di Sant'Angelo, ricordata però solo dal 1375 (nel modello non è disegnata). Alla fine del Cinquecento furono in parte interrate per la strada nuova (oggi via Carlo Felice). Il corpo centrale restò dentro il casino della vigna Conti, dove Ashby lo fotografò nel 1900-1901, e fu distrutto all'inizio del Novecento per le case dei ferrovieri. Oggi resta solo la cisterna. Nel modello il posto viene dalla pianta di Colini, misurato a partire dalla cisterna, ed è giusto entro circa 5 metri; la forma segue la pianta di Palladio, che non ha scala: le misure vengono dalla pianta posata da Lanciani, e quella di Colini le conferma. Sono uno schema le altezze (il frigidario è la sala più alta, circa 19 metri), le volte, le absidi, gli archi, le colonne e l'architrave dei due colonnati; il dorso delle volte è color cocciopesto. Gli anni del modello sono scelte: in uso dal 235, abbandonate dal 537, quando i Goti tagliano gli acquedotti, e spogliate dal 600, come il palazzo; nell'800 sono una rovina in piedi, con muri e volte. Il terreno del modello qui è piano: le terme stanno al piede della facciata ovest della cisterna, come nelle fonti, ma la strada a est della cisterna dovrebbe stare circa 5 metri più in alto.
+
+[scheda.termeelena.data1.quando] fra il 226 e il 235
+
+[scheda.termeelena.data1] Forse si costruiscono le terme, sotto Alessandro Severo: le alimenta un ramo dell'acquedotto Alessandrino, fatto verso il 226 (deduzione di Palladino).
+
+[scheda.termeelena.data2.quando] fra il 323 e il 333
+
+[scheda.termeelena.data2] Elena le fa rifare dopo un incendio (CIL VI 1136). Quando bruciarono non si sa: nel modello non è disegnato.
+
+[scheda.termeelena.data3.quando] 537
+
+[scheda.termeelena.data3] I Goti tagliano gli acquedotti. Nel modello da qui le terme sono abbandonate (scelta).
+
+[scheda.termeelena.data4.quando] fine del Cinquecento
+
+[scheda.termeelena.data4] Le terme sono in parte interrate per la strada nuova.
+
+[scheda.termeelena.data5.quando] inizio del Novecento
+
+[scheda.termeelena.data5] Il corpo centrale è distrutto; resta la cisterna.
+
+[scheda.termeelena.certezza-C] Il posto viene dalla pianta dell'area di Colini (1955), che ha la scala e il nord, misurato a partire dalla cisterna: è giusto entro circa 5 metri. La forma viene dalla pianta di Palladio, senza scala, che Lanciani posò sui ruderi della vigna Conti; Palladino (1996) conferma la posa e Colini le misure e il verso. Gli anni della fondazione (fra il 226 e il 235) sono una deduzione di Palladino. Se fossero terme pubbliche o del palazzo, gli studiosi non sono d'accordo. Di come fossero in alto non c'è nessuna fonte sicura: i nomi delle sale, le altezze, le volte, le colonne, gli archi, i muri bassi del recinto a est e gli anni 537 e 600 sono una scelta. Il terreno del modello qui è piano: le terme stanno al piede della facciata della cisterna, come nelle fonti, ma la strada a est sta alla loro quota invece che circa 5 metri più in alto.
+
+
+### Sette Sale, la cisterna delle terme di Traiano
+
+[scheda.settesale.nome] Sette Sale, la cisterna delle terme di Traiano
+
+[scheda.settesale.cosa] La cisterna delle terme di Traiano, sul colle Oppio, circa 130 metri a est del loro recinto. Il nome Sette Sale è medievale: le camere in realtà sono nove. Raccoglieva l'acqua per le terme. Secondo la Sovrintendenza capitolina la portava un ramo di acquedotto che veniva dall'Esquilino: il suo percorso non è noto, e nel modello non è disegnato. La cisterna è un blocco di circa 61 per 41 metri, col lato lungo quasi da nord a sud. Dentro ci sono nove camere parallele, larghe più di 5 metri e lunghe da 30 a 40, coperte da volte a botte, su due livelli; le porte fra una camera e l'altra sono sfalsate (Sovrintendenza). Il lato ovest è diritto: in basso ha nove arcate, cinque vani con una finestrella in fondo e, fra l'uno e l'altro, quattro nicchie. Il lato est, il fondo, è curvo. La cima è piana. Oggi è in piedi, e nel 1616 Giovannoli la disegna: una camera con la volta a botte e, sopra, terra e cespugli. Il posto viene dal contorno di OpenStreetMap e dalla carta del colle Oppio di Lucos Cozza, che concordano entro 3,5 metri; la forma dalla veduta e dalla foto della Sovrintendenza. Nel modello le camere non si vedono: si vedono la fronte ovest con le arcate, la cima piana e il fondo curvo. Sono uno schema l'altezza, la curva del fondo, le misure delle arcate e il colore della cima. L'altezza non la dà nessuna fonte letta: è scelta bassa, 8 metri sopra il suolo davanti alla fronte. Il terreno del modello qui scende verso est e verso sud, e il fondo curvo arriva così a 11-14 metri. Che le camere vadano da est a ovest lo leggiamo dalla veduta e dalla misura del blocco. A ovest la carta di Cozza disegna un corpo lungo e stretto, di 37 per 10 metri: a che cosa servisse non si sa. Nel modello è un blocco basso, alto 4 metri. Cozza segna anche una fascia che collega la cisterna alle terme, senza dire che cosa fosse: non è disegnata. Nel modello la cisterna è in uso con le terme. Dal 537, quando i Goti tagliano gli acquedotti, resta senz'acqua e abbandonata, ma in piedi; sulla cima cresce l'erba.
+
+[scheda.settesale.data1-109] Si inaugurano le terme di Traiano, e con loro la cisterna che le serve. Quando fu costruita di preciso non è letto.
+
+[scheda.settesale.data2-537] I Goti tagliano gli acquedotti: la cisterna resta senz'acqua. Nel modello da qui è abbandonata, ma in piedi (scelta).
+
+[scheda.settesale.data3-1616] Giovannoli disegna una camera con la volta a botte, coperta sopra di terra e cespugli.
+
+[scheda.settesale.certezza-A] In piedi oggi in buona parte. Il posto viene dal contorno di OpenStreetMap e dalla carta di Cozza, che concordano entro 3,5 metri; la pianta (nove camere, la fronte diritta a ovest con nove arcate, il fondo curvo a est) dalla veduta, dalla foto e dal testo della Sovrintendenza. Sono uno schema l'altezza (8 metri sopra il suolo della fronte: nessuna fonte letta la dà), la curva del fondo, le misure delle arcate, il colore della cima, il verso delle camere (letto dalla veduta) e il corpo stretto a ovest, di cui non si sa la funzione. Il collegamento verso le terme e il ramo dell'acquedotto non sono disegnati. Il 537 è un anno scelto.
+
+
+### Porta Viminale
+
+[scheda.portaviminale.nome] Porta Viminale
+
+[scheda.portaviminale.cosa] Era l'unica porta nell'aggere, il grande terrapieno delle mura serviane fra porta Collina e porta Esquilina: stava «nel mezzo dell'aggere» (Platner e Ashby). Il posto viene dai resti, ancora in vista presso la stazione Termini, e dalle piante di Lanciani (Forma Urbis, tavola 17) e di Hülsen (1894), che concordano entro 7 metri. Su tutte e due il muro esterno dell'aggere è interrotto da un varco, e i due tratti di muro ai lati non sono allineati: qui sono disegnati così. Il varco è largo circa 9 metri: è una lettura sulla pianta di Lanciani, con un'incertezza di qualche metro. Gli scavi del 1876 trovarono il taglio della porta nel terrapieno: largo 13 metri al piede, dal lato della città, fra due muri di grossi blocchi di peperino che sostenevano le terre e si stringevano verso la porta; in mezzo, il selciato della via (Lanciani, Bullettino comunale 1876). L'arco, le torri, le spalle, la soglia e le altezze non si conoscono: qui la porta è solo un varco nel muro in rovina, senza arco. Il muro esterno è disegnato come il tratto di piazza dei Cinquecento, che ora raggiunge: blocchi di tufo, con altezza e spessore a schema. Dietro il muro, verso la città, c'è il terrapieno, largo 15 metri, come lo dà Dionigi di Alicarnasso (in Platner e Ashby). La sua altezza non la scrive nessuna fonte letta: qui è di 3,6 metri, sotto la cima del muro, con l'erba sopra e una scarpa verso la città; anche questa forma è uno schema. Il terrapieno è disegnato solo lungo i due tratti accanto alla porta: il resto dell'aggere, verso porta Collina e dietro il tratto di piazza dei Cinquecento, manca ancora, e manca il fossato davanti al muro. Il grigio del peperino è quello che il modello usa per il foro di Nerva. Dal tempo delle mura di Aureliano la porta stava dentro la città e non serviva più da porta. La sua via, ormai di minore importanza, usciva dalle mura nuove per una porta piccola, quella detta oggi porta Chiusa (Platner e Ashby): nel modello, oltre la porta Viminale, quella via non è ancora disegnata. Fuori dal muro, accanto alla porta, Lanciani segna un serbatoio d'acqua: non è disegnato. La via che arriva alla porta dalle terme di Diocleziano ha un nome incerto: per Platner è il vicus Collis Viminalis, per Lanciani, con un punto di domanda, il «vicus portae Viminalis».
+
+[scheda.portaviminale.data1.quando] 271-275
+
+[scheda.portaviminale.data1] Le mura di Aureliano chiudono una città molto più grande: la porta Viminale resta dentro e non serve più da porta. La sua via passa le mura nuove dalla posterula detta oggi porta Chiusa (Platner e Ashby).
+
+[scheda.portaviminale.data2.quando] Medioevo
+
+[scheda.portaviminale.data2] Il varco resta un passaggio fra le vigne sull'aggere, che i documenti di Santa Maria in Cosmedin chiamano «vigne ad aggerem» (Lanciani). Nel modello è aperto in tutti gli anni.
+
+[scheda.portaviminale.data3.quando] fine del Cinquecento
+
+[scheda.portaviminale.data3] Sisto V fa passare nel varco un ramo dell'acqua Felice, e poi lo fa riempire (Lanciani).
+
+[scheda.portaviminale.data4-1876] Gli scavi presso la stazione trovano il taglio della porta: largo 13 metri al piede, fra due muri di peperino, col selciato della via in mezzo.
+
+[scheda.portaviminale.certezza-B] Il posto viene dai resti presso la stazione Termini e da due piante (Lanciani, Hülsen) che concordano entro 7 metri: vale entro una decina di metri. Il taglio nel terrapieno coi due muri di peperino viene da una nota di scavo del 1876. Sono uno schema la larghezza del varco (letta sulla pianta), le altezze del muro e del terrapieno e la forma della scarpa. Arco, torri e soglia non si conoscono e non sono disegnati. Il terrapieno c'è solo accanto alla porta; il fossato non c'è.
+
+
 ### Mura Aureliane
 
 [scheda.mura.nome] Mura Aureliane
 
-[scheda.mura.cosa] Diciannove chilometri di cinta: Roma non aveva mura in uso da secoli. Erano di calcestruzzo rivestito di mattoni, in gran parte mattoni vecchi di recupero (Platner e Ashby). Il tracciato del modello segue i tratti ancora in piedi, misurati su OpenStreetMap: lì sta in media a uno o due metri dal muro vero. Lungo il Tevere e a Trastevere il muro non c'è più, e il tracciato è ricostruito sulle piante antiche e sulle strade di oggi. Richmond (1930) dà alla cinta dodici miglia inglesi, circa diciannove chilometri e trecento metri; nel modello, senza i due passaggi sul fiume, sono circa diciannove chilometri e ottocento metri. Le misure vengono da Richmond: il muro di Aureliano è spesso dodici piedi, circa 3,7 metri, e alto circa sei metri; rialzato, arriva a circa quindici metri e mezzo, con una galleria coperta che ha arcate verso la città e feritoie verso fuori. Le torri sporgono di circa 3,4 metri e salgono fino al cammino di ronda. Richmond conta 381 torri. Nel modello ogni tratto di terra fra due porte ha il numero di torri che gli dà l'elenco di Einsiedeln (letto nell'appendice di Richmond; per il tratto fra porta Asinaria e porta Metronia, che nel testo letto manca, il numero viene dal totale), messe a passo regolare: 353 in tutto, perché il muro lungo il Tevere resta senza torri, come in Procopio, mentre l'elenco ne conta una trentina anche lì. In tre tratti, fra porta Chiusa e la Tiburtina, fra la Tiburtina e Santa Croce e a est di porta Ostiense, il rialzo è un muro pieno senza galleria (Richmond): dove comincino e finiscano è una nostra scelta. Nel modello il mattone ha la tinta che si misura oggi sulle fotografie dei tratti antichi, un fulvo aranciato, e cambia un poco da un tratto all'altro; che nel III secolo fosse della stessa tinta, solo più pulito, è una nostra scelta.
+[scheda.mura.cosa] Diciannove chilometri di cinta: Roma non aveva mura in uso da secoli. Erano di calcestruzzo rivestito di mattoni, in gran parte mattoni vecchi di recupero (Platner e Ashby). Il tracciato del modello segue i tratti ancora in piedi, misurati su OpenStreetMap: lì sta in media a uno o due metri dal muro vero. Lungo il Tevere e a Trastevere il muro non c'è più, e il tracciato è ricostruito sulle piante antiche e sulle strade di oggi. Richmond (1930) dà alla cinta dodici miglia inglesi, circa diciannove chilometri e trecento metri; nel modello, senza i due passaggi sul fiume, sono circa diciannove chilometri e ottocento metri. Le misure vengono da Richmond: il muro di Aureliano è spesso dodici piedi, circa 3,7 metri, e alto circa sei metri; rialzato, arriva a circa quindici metri e mezzo, con una galleria coperta che ha arcate verso la città e feritoie verso fuori. Le torri sporgono di circa 3,4 metri e salgono fino al cammino di ronda. Richmond conta 381 torri. Nel modello ogni tratto di terra fra due porte ha il numero di torri che gli dà l'elenco di Einsiedeln (letto nell'appendice di Richmond; per il tratto fra porta Asinaria e porta Metronia, che nel testo letto manca, il numero viene dal totale), messe a passo regolare: 351 in tutto, perché il muro lungo il Tevere resta senza torri, come in Procopio, mentre l'elenco ne conta una trentina anche lì. Due le abbiamo tolte sull'arco dell'anfiteatro Castrense: lì il muro è l'anfiteatro stesso e le piante (Colini 1955) non ne disegnano. In tre tratti, fra porta Chiusa e la Tiburtina, fra la Tiburtina e Santa Croce e a est di porta Ostiense, il rialzo è un muro pieno senza galleria (Richmond): dove comincino e finiscano è una nostra scelta. Nel modello il mattone ha la tinta che si misura oggi sulle fotografie dei tratti antichi, un fulvo aranciato, e cambia un poco da un tratto all'altro; che nel III secolo fosse della stessa tinta, solo più pulito, è una nostra scelta.
 
 [scheda.mura.data1-271] L'imperatore Aureliano avvia la costruzione delle mura. Secondo lo storico Zosimo, i lavori si concludono sotto Probo. La fonte non precisa l'anno. Il modello colloca la fine del cantiere nel 280 e propone un possibile ordine di costruzione dei vari tratti.
 
@@ -6699,7 +6819,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 ### acquedotti
 
-[scheda.acquedotti.cosa] Undici grandi acquedotti, costruiti dal 312 a.C. al III secolo, portavano l'acqua alle terme, alle fontane e ai mulini di Roma. Contando anche rami e diramazioni, un catalogo del IV secolo arriva a diciannove. Procopio, per il 537, ne conta quattordici: il perché non è spiegato nelle fonti che abbiamo letto. Nel modello si vedono i tratti su arcate dentro e attorno alle mura. La Claudia, che porta sopra di sé anche l'Aniene Nuovo, entra da porta Maggiore e finisce 250 metri più a nord, in una piscina dietro gli orti di Pallante. Marcia, Tepula e Giulia corrono sulle mura fino a porta Tiburtina e poi sotto terra fino alle terme di Diocleziano. Dalla piscina della Claudia un ramo, di cui restano arcate in piazza Guglielmo Pepe, porta l'acqua al ninfeo dei trofei di Mario. Lo si è detto ramo della Giulia o dell'Alessandrina; secondo Ashby (1935) le quote del canale, a 64,33 metri sul mare, mostrano che poteva portare solo l'acqua dell'Aniene Nuovo, che corre sulle arcate della Claudia. Dove si staccasse dalla linea principale la fonte non lo dice: nel modello parte dalla piscina. Ashby conta 34 pile su 365 metri, larghe 2,90 metri alla base: il modello usa queste misure. Il ramo resta senz'acqua dal 537, come il ninfeo: nessuna fonte letta dice che fu riparato. La Vergine arriva sotto terra fino al Pincio e da via di Capo le Case corre su arcate: passa l'arco di via del Nazareno, piega verso ovest, scavalca la via Lata sull'arco di Claudio e finisce davanti ai Saepta, presso l'odierna chiesa di Sant'Ignazio. Della Traiana, sul Gianicolo, restano poche tracce di un canale sepolto: qui corre tutta sotto terra e non si vede; resta solo il castello dove finisce, in un posto scelto da noi. Dove il canale esce da terra o ci rientra (la Vergine a Capo le Case, la Marcia dopo porta Tiburtina) l'ultima campata è un muro pieno: la forma è una scelta nostra, e dopo porta Tiburtina il muro è alto perché il terreno del modello lì è più basso del canale. Dove le arcate passano sopra una via l'arco è più largo, come dice Platner e Ashby per gli archi neroniani; dove la linea piega accanto a porta Maggiore c'è una pila sola per le tre arcate. Sulle arcate il canale era coperto, perché il sole non toccasse l'acqua (Vitruvio, VIII 6): da fuori l'acqua non si vedeva scorrere, e nel modello non si vede. Si vedeva dove usciva: nelle mostre, come quella dei trofei di Mario, e nelle vasche pubbliche dei quartieri, che Frontino conta a centinaia (591). Lì doveva correre giorno e notte, e quella che traboccava cadeva a terra (Frontino, 103 e 94). Nel modello l'acqua corre nelle vasche fino al 537; dal 776, dopo i restauri di Adriano I, solo in quelle vicine alle case abitate, e torna a scendere nella fontana dell'atrio di San Pietro. Getto, increspature, velo che trabocca e misure delle vasche sono uno schema. Tracciati e punti d'arrivo vengono da Platner e Ashby e dai resti. Sono invece una stima le misure delle arcate, prese da quelle degli archi neroniani, le sole che la fonte dà (luce di 7,75 metri, pile di 2,30; per il ramo dei trofei di Mario quelle di Ashby), le altezze, le curve della Vergine fra un resto e l'altro, la forma dei castelli d'acqua e quali tratti crollano e quando.
+[scheda.acquedotti.cosa] Undici grandi acquedotti, costruiti dal 312 a.C. al III secolo, portavano l'acqua alle terme, alle fontane e ai mulini di Roma. Contando anche rami e diramazioni, un catalogo del IV secolo arriva a diciannove. Procopio, per il 537, ne conta quattordici: il perché non è spiegato nelle fonti che abbiamo letto. Nel modello si vedono i tratti su arcate dentro e attorno alle mura. La Claudia, che porta sopra di sé anche l'Aniene Nuovo, entra da porta Maggiore e finisce 250 metri più a nord, in una piscina dietro gli orti di Pallante. Prima della porta corre per circa 400 metri lungo le mura, dalla torre d'angolo a sud-est: dal 271 le sue arcate stanno subito dietro la cortina, che vi si appoggia (Ashby, Richmond). Nel modello il suo canale, qui come altrove, sta molto più in alto del vero: per Richmond, accanto alle mura, circa 18 metri sopra il suolo. Lungo le mura non sono disegnati il muro che Onorio alzò fino al canale, il castello di ripartizione e i due contrafforti che Ashby descrive. Marcia, Tepula e Giulia corrono sulle mura fino a porta Tiburtina e poi sotto terra fino alle terme di Diocleziano. Dalla piscina della Claudia un ramo, di cui restano arcate in piazza Guglielmo Pepe, porta l'acqua al ninfeo dei trofei di Mario. Lo si è detto ramo della Giulia o dell'Alessandrina; secondo Ashby (1935) le quote del canale, a 64,33 metri sul mare, mostrano che poteva portare solo l'acqua dell'Aniene Nuovo, che corre sulle arcate della Claudia. Dove si staccasse dalla linea principale la fonte non lo dice: nel modello parte dalla piscina. Ashby conta 34 pile su 365 metri, larghe 2,90 metri alla base: il modello usa queste misure. Il ramo resta senz'acqua dal 537, come il ninfeo: nessuna fonte letta dice che fu riparato. La Vergine arriva sotto terra fino al Pincio e da via di Capo le Case corre su arcate: passa l'arco di via del Nazareno, piega verso ovest, scavalca la via Lata sull'arco di Claudio e finisce davanti ai Saepta, presso l'odierna chiesa di Sant'Ignazio. Della Traiana, sul Gianicolo, restano poche tracce di un canale sepolto: qui corre tutta sotto terra e non si vede; resta solo il castello dove finisce, in un posto scelto da noi. Dove il canale esce da terra o ci rientra (la Vergine a Capo le Case, la Marcia dopo porta Tiburtina) l'ultima campata è un muro pieno: la forma è una scelta nostra, e dopo porta Tiburtina il muro è alto perché il terreno del modello lì è più basso del canale. Dove le arcate passano sopra una via l'arco è più largo, come dice Platner e Ashby per gli archi neroniani; dove la linea piega accanto a porta Maggiore c'è una pila sola per le tre arcate. Sulle arcate il canale era coperto, perché il sole non toccasse l'acqua (Vitruvio, VIII 6): da fuori l'acqua non si vedeva scorrere, e nel modello non si vede. Si vedeva dove usciva: nelle mostre, come quella dei trofei di Mario, e nelle vasche pubbliche dei quartieri, che Frontino conta a centinaia (591). Lì doveva correre giorno e notte, e quella che traboccava cadeva a terra (Frontino, 103 e 94). Nel modello l'acqua corre nelle vasche fino al 537; dal 776, dopo i restauri di Adriano I, solo in quelle vicine alle case abitate, e torna a scendere nella fontana dell'atrio di San Pietro. Getto, increspature, velo che trabocca e misure delle vasche sono uno schema. Tracciati e punti d'arrivo vengono da Platner e Ashby e dai resti. Sono invece una stima le misure delle arcate, prese da quelle degli archi neroniani, le sole che la fonte dà (luce di 7,75 metri, pile di 2,30; per il ramo dei trofei di Mario quelle di Ashby; per la Claudia le pile di 4 metri per 3,60 e le luci di 5,50 che Ashby misura lungo le mura, usate su tutta la linea), le altezze, le curve della Vergine fra un resto e l'altro, la forma dei castelli d'acqua e quali tratti crollano e quando.
 
 [scheda.acquedotti.data1-537] Tagliati dai Goti durante l'assedio.
 
@@ -6707,7 +6827,7 @@ Se una riga va tolta del tutto, lascia la sigla e scrivi `TOGLIERE`. Per un dubb
 
 [scheda.acquedotti.data3-780] Secondo il Liber Pontificalis, papa Adriano I (772-795) fa riparare quattro acquedotti. La Sabbatina, l'antica Traiana, era interrotta da vent'anni e aveva cento arcate crollate. Dopo i lavori rifornisce di nuovo San Pietro e i mulini del Gianicolo. Anche la Iovia era ferma da vent'anni: per Platner e Ashby è l'acquedotto della Marcia, per altri il suo ramo per le terme di Caracalla. La Claudia riporta l'acqua al Laterano. L'acquedotto Vergine, che prima ne portava pochissima, torna a dissetare quasi tutta la città. La fonte non precisa gli anni dei lavori. La data del 776 circa è una stima degli studiosi.
 
-[scheda.acquedotti.certezza-B] Si conservano molte arcate dell'Acqua Claudia e del ramo costruito da Nerone. Sono in piedi anche l'arco della Vergine in via del Nazareno, le arcate del ramo dell'Aniene Nuovo in piazza Guglielmo Pepe e l'arco di Druso sulla via Appia: nel modello questi tre non crollano mai. Degli acquedotti dell'Acqua Marcia, dell'Acqua Vergine e dell'Acqua Traiana conosciamo soltanto alcuni tratti. Gli altri percorsi, le misure delle arcate e tutte le altezze indicate in questa ricostruzione sono stime.
+[scheda.acquedotti.certezza-B] Si conservano molte arcate dell'Acqua Claudia e del ramo costruito da Nerone. Sono in piedi anche l'arco della Vergine in via del Nazareno, le arcate del ramo dell'Aniene Nuovo in piazza Guglielmo Pepe e l'arco di Druso sulla via Appia: nel modello questi tre non crollano mai. Degli acquedotti dell'Acqua Marcia, dell'Acqua Vergine e dell'Acqua Traiana conosciamo soltanto alcuni tratti. Gli altri percorsi, le misure delle arcate (salvo quelle della Claudia, misurate da Ashby lungo le mura) e tutte le altezze indicate in questa ricostruzione sono stime.
 
 
 ### ponteelio
@@ -7819,11 +7939,11 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 ### js/base.js
 
-[ui.base.01-r1835] , piena definizione
+[ui.base.01-r1843] , piena definizione
 
-[ui.base.02-r1846] Qualità della città: automatica, bassa, telefono, media, alta, massima
+[ui.base.02-r1854] Qualità della città: automatica, bassa, telefono, media, alta, massima
 
-[ui.base.03-r1951] fine prova
+[ui.base.03-r1959] fine prova
 
 
 ### js/vita.js
@@ -7833,29 +7953,29 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 
 ### js/mura.js
 
-[ui.mura.01-r881] Ponte Elio
+[ui.mura.01-r933] Ponte Elio
 
-[ui.mura.02-r882] Ponte Aurelio
+[ui.mura.02-r934] Ponte Aurelio
 
-[ui.mura.03-r883] Ponte Emilio
+[ui.mura.03-r935] Ponte Emilio
 
-[ui.mura.04-r884] Ponte di Probo
+[ui.mura.04-r936] Ponte di Probo
 
-[ui.mura.05-r885] Ponte Milvio
+[ui.mura.05-r937] Ponte Milvio
 
-[ui.mura.06-r886] Ponte Neroniano
+[ui.mura.06-r938] Ponte Neroniano
 
-[ui.mura.07-r925] Ponte Fabricio
+[ui.mura.07-r977] Ponte Fabricio
 
-[ui.mura.08-r926] Ponte Cestio
+[ui.mura.08-r978] Ponte Cestio
 
-[ui.mura.09-r935] Ponte Sublicio
+[ui.mura.09-r987] Ponte Sublicio
 
-[ui.mura.10-r986] Obelisco dell'isola Tiberina
+[ui.mura.10-r1038] Obelisco dell'isola Tiberina
 
-[ui.mura.11-r992] Isola Tiberina
+[ui.mura.11-r1044] Isola Tiberina
 
-[ui.mura.12-r1002] Tempio di Esculapio (isola Tiberina)
+[ui.mura.12-r1054] Tempio di Esculapio (isola Tiberina)
 
 
 ### js/nuclei.js
@@ -8039,4 +8159,177 @@ Bottoni, legende, etichette, messaggi. L'estrazione è automatica: se una riga n
 [ui.nuclei.89-r219] Nel modello qui la chiesa non c'è più.
 
 [ui.nuclei.90-r222] Com'era nei secoli del racconto la fonte letta non lo dice: forma e misure sono uno schema.
+
+
+### js/scene-tappe.js
+
+[ui.scene-tappe.01-r669] 1 · I soldati di Massenzio fuggono verso il ponte di travi
+
+[ui.scene-tappe.02-r669] 1 · La fuga verso il ponte di travi
+
+[ui.scene-tappe.03-r669] 2 · La folla è troppo pesante: le travi si flettono (Zosimo)
+
+[ui.scene-tappe.04-r669] 2 · Le travi si flettono (Zosimo)
+
+[ui.scene-tappe.05-r670] 3 · Le travi cedono: chi era sopra cade nel Tevere
+
+[ui.scene-tappe.06-r670] 3 · Le travi cedono
+
+[ui.scene-tappe.07-r670] 4 · La corrente porta via Massenzio con gli altri (Zosimo)
+
+[ui.scene-tappe.08-r670] 4 · La corrente porta via Massenzio
+
+[ui.scene-tappe.09-r763] Porta del Popolo
+
+[ui.scene-tappe.10-r882] Porta Salaria
+
+[ui.scene-tappe.11-r940] 1 · Il campo dei Goti davanti a porta Salaria
+
+[ui.scene-tappe.12-r940] 2 · Di notte la porta si apre da dentro
+
+[ui.scene-tappe.13-r940] 3 · I Goti entrano, le case bruciano
+
+[ui.scene-tappe.14-r967] Porta Portese
+
+[ui.scene-tappe.15-r1014] 1 · Il teatro di Pompeo si restaura
+
+[ui.scene-tappe.16-r1014] 2 · Si riparano le mura: qui, presso porta Asinaria, stanno i mattoni col suo nome (Richmond)
+
+[ui.scene-tappe.17-r1014] 3 · Al Colosseo, la caccia agli orsi
+
+[ui.scene-tappe.18-r1043] 1 · Il palazzo imperiale spogliato
+
+[ui.scene-tappe.19-r1043] 2 · Il tetto di Giove Capitolino
+
+[ui.scene-tappe.20-r1043] 3 · Il bottino scende alle navi
+
+[ui.scene-tappe.21-r1078] Porta San Pellegrino
+
+[ui.scene-tappe.22-r1141] 1 · 847: il terremoto, e il Colosseo (un’ipotesi)
+
+[ui.scene-tappe.23-r1141] 2 · Santa Maria Nova fra le rovine del tempio
+
+[ui.scene-tappe.24-r1141] 3 · 848-852: si costruiscono le mura leonine
+
+[ui.scene-tappe.25-r1141] 4 · 27 giugno 852: il clero percorre le mura in processione
+
+[ui.scene-tappe.26-r1803] «A Carlo augusto, incoronato da Dio… vita e vittoria!»
+
+[ui.scene-tappe.27-r1803] «A Carlo augusto, incoronato da Dio, grande e pacifico imperatore dei Romani, vita e vittoria!»
+
+[ui.scene-tappe.28-r1804] «…vita e vittoria!» — tre volte
+
+[ui.scene-tappe.29-r2015] L’interno è uno spaccato: navate, colonne, arco e abside seguono la pianta nota, altezze e luci sono ipotetiche.
+
+[ui.scene-tappe.30-r2018] 1 · 24 novembre: il papa lo accoglie sui gradini di San Pietro
+
+[ui.scene-tappe.31-r2018] 1 · 24 novembre: il papa lo accoglie
+
+[ui.scene-tappe.32-r2018] Annali dei Franchi, 800: il papa sui gradini con il clero e i vescovi, le bandiere della città, i gruppi di pellegrini e di cittadini. Posti e numeri sono nostri.
+
+[ui.scene-tappe.33-r2019] Natale, a San Pietro
+
+[ui.scene-tappe.34-r2020] la messa, dentro la basilica
+
+[ui.scene-tappe.35-r2020] 2 · Dentro la basilica
+
+[ui.scene-tappe.36-r2020] Vita di Adriano I (Liber Pontificalis): il faro a croce con 1365 lumi, acceso a Natale, e le tende di porpora fra le colonne. Forme e misure sono ipotetiche, come lampade e candele.
+
+[ui.scene-tappe.37-r2021] Carlo prega davanti alla confessione
+
+[ui.scene-tappe.38-r2021] 2 · Carlo prega
+
+[ui.scene-tappe.39-r2021] Annali dei Franchi, 801: davanti alla confessione di san Pietro, «mentre si alzava dalla preghiera». In ginocchio: la posa è ipotetica.
+
+[ui.scene-tappe.40-r2022] Carlo si alza dalla preghiera
+
+[ui.scene-tappe.41-r2022] 2 · Carlo si alza
+
+[ui.scene-tappe.42-r2023] Leone III gli posa la corona sul capo
+
+[ui.scene-tappe.43-r2023] 2 · Leone III lo incorona
+
+[ui.scene-tappe.44-r2023] Liber Pontificalis: «con le sue mani, una corona preziosissima». La forma della corona non è nota.
+
+[ui.scene-tappe.45-r2024] Liber Pontificalis: i Romani gridano tre volte, davanti alla confessione. Il gesto delle braccia e il numero delle persone sono ipotetici.
+
+[ui.scene-tappe.46-r2025] il papa gli rende omaggio, come agli antichi imperatori
+
+[ui.scene-tappe.47-r2025] 2 · L’omaggio del papa
+
+[ui.scene-tappe.48-r2025] Annali dei Franchi, 801: «more antiquorum principum adoratus est». Il gesto non è descritto: qui il papa si inginocchia (ipotesi).
+
+[ui.scene-tappe.49-r2026] il papa unge re il figlio Carlo
+
+[ui.scene-tappe.50-r2026] 2 · Il papa unge re il figlio
+
+[ui.scene-tappe.51-r2026] Liber Pontificalis: subito dopo il papa unge re con l’olio santo il figlio Carlo. Le pose sono ipotetiche.
+
+[ui.scene-tappe.52-r2109] 1 · Le navi saracene risalgono il Tevere
+
+[ui.scene-tappe.53-r2109] 2 · I cavalieri sbarcano e assalgono San Pietro
+
+[ui.scene-tappe.54-r2133] 1 · Di notte Totila entra da porta Asinaria
+
+[ui.scene-tappe.55-r2133] 2 · Trastevere brucia
+
+[ui.scene-tappe.56-r2133] 3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio
+
+[ui.scene-tappe.57-r2574] valle del Colosseo
+
+[ui.scene-tappe.58-r2575] via Marmorata e Porticus Aemilia
+
+[ui.scene-tappe.59-r2576] Vigna Barberini, sul Palatino
+
+[ui.scene-tappe.60-r2577] recinto delle terme di Caracalla, lato est
+
+[ui.scene-tappe.61-r2578] atrio di Santa Maria Antiqua e casa delle Vestali
+
+[ui.scene-tappe.62-r2579] cimitero nei Castra Praetoria
+
+[ui.scene-tappe.63-r2718] La regina di Palmira, prigioniera davanti al carro (Eutropio IX 13).
+
+[ui.scene-tappe.64-r2719] L’imperatore delle Gallie, prigioniero davanti al carro (Eutropio IX 13).
+
+[ui.scene-tappe.65-r2721] Cavalieri di Costantino
+
+[ui.scene-tappe.66-r2722] Seduto solo sul carro d’oro, fra i draghi di porpora sulle aste e la doppia fila di armati (Ammiano XVI 10).
+
+[ui.scene-tappe.67-r2723] Campo di Alarico
+
+[ui.scene-tappe.68-r2723] Procopio: Alarico si era accampato qui, davanti a porta Salaria, all’inizio dell’assedio. Forma e misure del campo sono uno schema.
+
+[ui.scene-tappe.69-r2724] L’imperatrice, portata via prigioniera con le figlie Eudocia e Placidia (Procopio III 5).
+
+[ui.scene-tappe.70-r2725] Goti di Totila
+
+[ui.scene-tappe.71-r2725] Entrano di notte da porta Asinaria, aperta da quattro soldati isauri (Procopio VII 20).
+
+[ui.scene-tappe.72-r2726] Esercito di Narsete
+
+[ui.scene-tappe.73-r2726] Davanti al forte dei Goti attorno al mausoleo di Adriano (Procopio VIII 33). Lo schieramento è uno schema.
+
+[ui.scene-tappe.74-r2727] Carlo, re dei Franchi
+
+[ui.scene-tappe.75-r2728] Leone III
+
+[ui.scene-tappe.76-r2728] Il papa, sui gradini di San Pietro con il clero e i vescovi (Annali dei Franchi, 800).
+
+[ui.scene-tappe.77-r2730] 25 dicembre: davanti alla confessione di Pietro si alza dalla preghiera, e Leone III gli posa la corona sul capo (Annali dei Franchi, 801).
+
+[ui.scene-tappe.78-r2731] Lo incorona «con le sue mani» (Liber Pontificalis), poi gli rende omaggio come agli antichi imperatori (Annali dei Franchi).
+
+[ui.scene-tappe.79-r2732] Carlo il Giovane
+
+[ui.scene-tappe.80-r2732] Il figlio di Carlo: quel giorno il papa lo unge re (Liber Pontificalis, vita di Leone III).
+
+[ui.scene-tappe.81-r2859] La scena di Roma parte quando la carta arriva al 410
+
+[ui.scene-tappe.82-r2949] Preparo la scena…
+
+[ui.scene-tappe.83-r2954] Rivedi la scena dall'inizio
+
+[ui.scene-tappe.84-r2962] Chiudi la scena
+
+[ui.scene-tappe.85-r2962] ▶ Guarda la scena
 

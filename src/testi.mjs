@@ -87,7 +87,7 @@ if(G.verdun) voce('carta.verdun',G.verdun.nomi.map(n=>n[2]).join(' · '));
 /* ---- 8. interfaccia, dal codice ---- */
 titolo(2,'10. Scritte dell\'interfaccia, estratte in automatico dal codice');
 out.push('Bottoni, legende, etichette, messaggi. L\'estrazione è automatica: se una riga non è una scritta che si legge in pagina, ignorala.','');
-['pagina','mappa','atti','cause','itinerario','confronto','condividi','eventi','base','vita','mura','nuclei'].forEach(f=>{
+['pagina','mappa','atti','cause','itinerario','confronto','condividi','eventi','base','vita','mura','nuclei','scene-tappe'].forEach(f=>{
   let c; try{ c=leggi('js/'+f+'.js'); }catch(e){ return; }
   if(f==='cause'){ const da=c.indexOf('var TESI=['), a=c.indexOf('\n];',da); c=c.slice(0,da)+c.slice(a); }
   c=c.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/(^|[\s;{}),])\/\/[^\n]*/g,'$1');
