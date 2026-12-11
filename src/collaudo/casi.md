@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 00:04 (commit 8d00fca). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 01:06 (commit f265b11). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -76,7 +76,7 @@ Casi per anno: 235 92, 300 92, 410 91, 550 90, 800 90, 852 90
 18. casa (tipo 0, forma 0) incassata di 7.8 m a monte — quanto 7.8 — x 190.7, z 1198.2 — Circo Massimo (369 m) — tutti gli anni
 19. casa (tipo 2, forma 2) incassata di 6.5 m a monte — quanto 6.5 — x 510.9, z 738.2 — Tempio di Claudio (200 m) — tutti gli anni
 20. casa (tipo 0, forma 6) incassata di 4.9 m a monte — quanto 4.9 — x 57, z -454.6 — Mercati di Traiano (120 m) — tutti gli anni
-21. casa (tipo 1, forma 1) incassata di 7 m a monte — quanto 7 — x 1099.6, z 59.8 — Terme di Traiano (150 m) — tutti gli anni
+21. casa (tipo 1, forma 1) incassata di 7 m a monte — quanto 7 — x 1099.6, z 59.8 — Terme di Traiano (153 m) — tutti gli anni
 22. casa (tipo 0, forma 6) incassata di 5.9 m a monte — quanto 5.9 — x 120.1, z -778.2 — Dioscuri del Quirinale (120 m) — tutti gli anni
 23. casa (tipo 2, forma 2) incassata di 8.3 m a monte — quanto 8.3 — x 1356.2, z 934.6 — San Giovanni in Laterano (336 m) — tutti gli anni
 24. casa (tipo 1, forma 1) incassata di 4.4 m a monte — quanto 4.4 — x 88.6, z -408.4 — Mercati di Traiano (88 m) — tutti gli anni
@@ -169,7 +169,7 @@ Casi per anno: 235 72, 300 72, 410 76, 550 75, 800 81, 852 85
 4. Domus Augustana e stadio palatino (come: palatino): sepolto di 3612 cm — quanto 3512 — x 301.9, z 621 — Domus Augustana e stadio palatino (91 m) — tutti gli anni
 5. Terme di Costantino: sepolto di 3560 cm — quanto 3460 — x 178.6, z -721.9 — Dioscuri del Quirinale (40 m) — 410, 550, 800, 852
 6. Terme di Tito: sepolto di 3290 cm — quanto 3190 — x 743, z 48 — Terme di Tito (45 m) — tutti gli anni
-7. Terme di Traiano: sepolto di 3740 cm — quanto 3640 — x 1063.6, z -17 — Terme di Traiano (103 m) — tutti gli anni
+7. Terme di Traiano: sepolto di 3740 cm — quanto 3640 — x 1063.6, z -17 — Terme di Traiano (106 m) — tutti gli anni
 8. Tempio della Magna Mater (come: palatino): sepolto di 1857 cm — quanto 1757 — x -27.5, z 365 — Tempio della Magna Mater — tutti gli anni
 9. Tempio di Claudio: sepolto di 2453 cm — quanto 2353 — x 766.7, z 567.5 — Tempio di Claudio (65 m) — tutti gli anni
 10. Tempio di Venere e Roma: sepolto di 1513 cm — quanto 1413 — x 276.4, z 194.1 — Arco di Tito — tutti gli anni
@@ -310,14 +310,14 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 27, 852 28
 2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
 3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
 4. Domus Tiberiana (dentro di sé): 5 punti — quanto 5 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 235, 300, 410, 550
-5. Terme di Traiano (dentro di sé): 7 punti — quanto 7 — x 705.6, z 8.5 — Terme di Tito (60 m) — tutti gli anni
-6. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — tutti gli anni
-7. Terme di Caracalla (dentro di sé): 9 punti — quanto 9 — x 358.2, z 1497.7 — Terme di Caracalla (130 m) — tutti gli anni
-8. Domus Tiberiana (dentro di sé): 4 punti — quanto 4 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 800, 852
-9. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
-10. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
-11. Terme di Tito (dentro di sé): 5 punti — quanto 5 — x 629.3, z 56.1 — Terme di Tito (35 m) — tutti gli anni
-12. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
+5. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — tutti gli anni
+6. Terme di Caracalla (dentro di sé): 9 punti — quanto 9 — x 358.2, z 1497.7 — Terme di Caracalla (130 m) — tutti gli anni
+7. Domus Tiberiana (dentro di sé): 4 punti — quanto 4 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 800, 852
+8. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
+9. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
+10. Terme di Tito (dentro di sé): 5 punti — quanto 5 — x 629.3, z 56.1 — Terme di Tito (35 m) — tutti gli anni
+11. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
+12. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 704.9, z 9.4 — Terme di Tito (59 m) — tutti gli anni
 13. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
 14. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
 15. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
@@ -348,7 +348,7 @@ Casi per anno: 235 26, 300 26, 410 30, 550 28, 800 27, 852 28
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 93, 300 95, 410 67, 550 149, 800 413, 852 254
+Casi per anno: 235 92, 300 95, 410 67, 550 149, 800 413, 852 254
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.7, z -1.3 — Fori — 235, 300
@@ -524,11 +524,11 @@ Casi per anno: 235 93, 300 95, 410 67, 550 149, 800 413, 852 254
 171. fuori — quanto 1 — x 761.8, z 403.3 — Tempio di Claudio (84 m) — 300
 172. fuori — quanto 1 — x 765.3, z 403.6 — Tempio di Claudio (87 m) — 235, 300, 410
 173. fuori — quanto 1 — x -403.3, z 768.7 — Santa Sabina (118 m) — 235, 300, 410
-174. fuori — quanto 1 — x 839.2, z -229.8 — Terme di Traiano (139 m) — 235, 300, 550
+174. fuori — quanto 1 — x 839.2, z -229.8 — Terme di Traiano (141 m) — 235, 300, 550
 175. fuori — quanto 1 — x 409.9, z -771.1 — Dioscuri del Quirinale (190 m) — 235, 300, 300
 176. fuori — quanto 1 — x 416.9, z -773.6 — Dioscuri del Quirinale (197 m) — 235
 177. fuori — quanto 1 — x 348.9, z 811.7 — Settizodio (56 m) — 852
-178. fuori — quanto 1 — x 853.3, z -231.5 — Terme di Traiano (138 m) — 300
+178. fuori — quanto 1 — x 853.3, z -231.5 — Terme di Traiano (141 m) — 300
 179. fuori — quanto 1 — x 415.2, z -784.4 — Dioscuri del Quirinale (200 m) — 235, 235, 300, 300
 180. fuori — quanto 1 — x 420.6, z -785.1 — Dioscuri del Quirinale (205 m) — 300
 181. fuori — quanto 1 — x -831.5, z 336.9 — Isola Tiberina (96 m) — 300
@@ -561,7 +561,7 @@ Casi per anno: 235 93, 300 95, 410 67, 550 149, 800 413, 852 254
 208. fuori — quanto 1 — x 371.4, z 880.4 — Settizodio (120 m) — 235, 235, 300
 209. fuori — quanto 1 — x 855.8, z 429.5 — Ludus Magnus (132 m) — 235
 210. fuori — quanto 1 — x 458, z -844 — Dioscuri del Quirinale (265 m) — 235, 235, 300, 300
-211. fuori — quanto 1 — x 938.4, z -235.2 — Terme di Traiano (149 m) — 800, 852
+211. fuori — quanto 1 — x 938.4, z -235.2 — Terme di Traiano (152 m) — 800, 852
 212. fuori — quanto 1 — x -911.3, z 328.1 — Excubitorium della VII coorte dei vigili (89 m) — 852
 213. fuori — quanto 1 — x 371.5, z 894.6 — Settizodio (132 m) — 235, 300
 214. fuori — quanto 1 — x 377.7, z 893.2 — Settizodio (134 m) — 235
@@ -569,15 +569,15 @@ Casi per anno: 235 93, 300 95, 410 67, 550 149, 800 413, 852 254
 216. fuori — quanto 1 — x 461.6, z -853.9 — Dioscuri del Quirinale (274 m) — 300
 217. fuori — quanto 1 — x 873.9, z 431.7 — Ludus Magnus (141 m) — 300, 410
 218. fuori — quanto 1 — x -920.4, z 322.3 — Excubitorium della VII coorte dei vigili (95 m) — 235
-219. fuori — quanto 1 — x 945.5, z -253.6 — Terme di Traiano (169 m) — 800, 800, 852, 852
+219. fuori — quanto 1 — x 945.5, z -253.6 — Terme di Traiano (171 m) — 800, 800, 852, 852
 220. fuori — quanto 1 — x -923.4, z 326.2 — Excubitorium della VII coorte dei vigili (92 m) — 300, 300
 221. fuori — quanto 1 — x 378.5, z 905.2 — Settizodio (144 m) — 235, 300
 222. fuori — quanto 1 — x 467.6, z -863.8 — Dioscuri del Quirinale (284 m) — 235, 300, 300
 223. fuori — quanto 1 — x 386.7, z 906.6 — Settizodio (150 m) — 235, 300, 300
 224. fuori — quanto 1 — x -931.4, z 323 — Excubitorium della VII coorte dei vigili (96 m) — 235, 300
 225. fuori — quanto 1 — x -932.1, z 325.7 — Excubitorium della VII coorte dei vigili (94 m) — 235, 550
-226. fuori — quanto 1 — x 960, z -237.1 — Terme di Traiano (157 m) — 800, 852
-227. fuori — quanto 1 — x 960.6, z -253.1 — Terme di Traiano (173 m) — 800, 852
+226. fuori — quanto 1 — x 960, z -237.1 — Terme di Traiano (160 m) — 800, 852
+227. fuori — quanto 1 — x 960.6, z -253.1 — Terme di Traiano (175 m) — 800, 852
 228. fuori — quanto 1 — x -938.8, z 326 — Excubitorium della VII coorte dei vigili (95 m) — 235, 300, 300
 229. fuori — quanto 1 — x 696.3, z 710.1 — Arco di Dolabella e Silano (132 m) — 235, 300
 230. fuori — quanto 1 — x 396.5, z 913.3 — Settizodio (161 m) — 235, 300

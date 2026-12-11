@@ -780,17 +780,95 @@ function termeCaracalla(B){
    5 e 8 m dai fondi letti (83; 14,4) e (82,5; 15,0), e il suo punto più a ovest a x 76,2, sul muro di sostegno «Scavi 1812» (x 76-76,5). Il punto sull'asse delle terme resta
    a (79,3; 13,4), 38 m dal fondo letto: la rovina guarda a sud, non lungo l'asse. Gradinate, altezze e piano interno sono schema */
 var TRA_TEATRO=6.3;
+/* La forma di Traiano (11 dicembre 2026, terme, passo b2; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, righe di Traiano; src/testi/topografia-fonti.md, «Terme di
+   Traiano, forma»). Recinto: muro e portico ad arcate alti 14,5 m (Palladio, tav. VIII, «40-41» piedi); sui lati est e ovest, presso gli angoli verso il teatro, le due esedre di
+   29 x 15 m con due ordini di nicchie e un colonnato verso il giardino (Nicholls in §12.6: che fossero biblioteche non è sicuro), sul posto dell'esedra sud-ovest che resta
+   (OpenStreetMap 201942840, Cozza (71,8; -1,7), locale z 7,5); a nord, sulla linea della facciata, le due grandi esedre a mezza cupola, 24 m all'imposta e 29 in cima (Palladio),
+   aperte verso il giardino e sporgenti a nord (Lanciani, Ruins, fig. 138; tav. 23; Cozza: l'esedra nord e quella nord-est, che resta, OpenStreetMap 13162787), raggio 22 m (Cozza:
+   25 al muro). Le due esedre nord stanno sulle tavole a lx -9,7 e +13,5: simmetriche attorno a lx +1,9, come la natatio; qui stanno simmetriche attorno all'asse del recinto
+   pubblicato (lx ±11,4), 19 m a ovest dei resti (riserva). Le esedre d'angolo del modello di prima, sui fianchi a nord, sono tolte: le fonti ne danno quattro, due per lato corto.
+   NON costruite: le esedre grandi dei fianchi (fig. 138 senza scala) e i corpi a tre piani agli angoli verso il teatro. Muri del recinto di mattone (resti); che fossero intonacati
+   non lo dice nessuna fonte letta per Traiano. */
+var TRA_SECCA=false;      // vero solo mentre si costruisce la geometria senz'acqua (dal 537: in fondo al file, «Le terme di Traiano senz'acqua»)
+var MATT_CIECO=RM.col(0x8a6c55);      // passo b2: il fondo di un arco cieco è mattone in ombra, non un vano buio (P.mattone scurito di un quarto: resa nostra)
+function arcoCieco(B,cx,y,cz,ux,uz,w,h){      // un arco cieco sulla parete: la forma del vano (js/costruttore.js) ma col fondo di mattone; (ux,uz) è la direzione della parete
+  var a=w/2, hr=h-a, N=6, k, a0, a1; function p(s,q){ return [cx+ux*s,y+q,cz+uz*s]; }
+  B.quad(p(-a,0),p(a,0),p(a,hr),p(-a,hr),MATT_CIECO);
+  for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N; B.tri(p(0,hr),p(a*Math.cos(a0),hr+a*Math.sin(a0)),p(a*Math.cos(a1),hr+a*Math.sin(a1)),MATT_CIECO); }
+  return B; }
+function archiCiechi(B,x0,z0,x1,z1,quante,y,h,larga){      // una fila di archi ciechi, come B.aperture: sulla faccia a sinistra del verso da (x0,z0) a (x1,z1)
+  var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), nx=-dz/L, nz=dx/L, i, t;
+  for(i=0;i<quante;i++){ t=(i+.5)/quante; arcoCieco(B,x0+dx*t+nx*.075,y,z0+dz*t+nz*.075,dx/L,dz/L,larga,h); }
+  return B; }
+function mezzaCupola(B,r,ry,x,y,z,col,dir){      // un quarto di sfera sopra un'esedra: dir 0 verso +z, 1 verso +x, 2 verso -z, 3 verso -x; ry: quanto sale
+  var tel=RM.piccolo, f=[0,PI/2,PI,-PI/2][dir], g=new THREE.SphereGeometry(r,tel?8:12,tel?3:5,f,PI,0,PI/2); g.scale(1,ry/r,1); g.translate(x,y,z); return B.geo(g,col);
+}
+function mezzoTamburo(B,r,h,x,z,col,dir){      // la parete curva di un'abside, aperta dal lato del corpo: dir come mezzaCupola
+  var tel=RM.piccolo, t=[-PI/2,0,PI/2,PI][dir], g=new THREE.CylinderGeometry(r,r,h,tel?6:10,1,true,t,PI); g.translate(x,h/2,z); return B.geo(g,col);
+}
+/* Il corpo delle terme di Traiano (passo b2). Coordinate del recinto (x lungo la facciata, +z verso il teatro, facciata a z -10,5). Dalle tavole 23 e 30 di Lanciani
+   riportate sulla scena (src/testi/topografia-fonti.md, «Terme di Traiano, forma»): natatio scoperta 57 x 52 m (la vasca grigia della tav. 23; il fascicolo scrive «circa 80 x 60»
+   col portico) da z -9,25 a -4,05; le due sale rotonde di 25,7 m di diametro (Palladio) a z -5,1, a 49 m dall'asse; sala centrale a tre crociere col centro a z -0,9 (tav. 30:
+   z 0 ± 1), 50 x 32 m, colmo 33,5 m (Palladio, tav. VIII); palestre ai lati, con il cortile a colonne di 20 x 39 m e l'esedra sul lato esterno (fig. 138, tav. 30, «esedra U» di
+   Palladio); a sud la fila delle sale calde, il tepidarium e il caldarium che sporge con tre absidi (fig. 138; Hülsen in Platner e Ashby: verso il sole). Le tavole hanno l'asse
+   del corpo 10-19 m a est dell'asse del recinto adattato: qui il corpo sta sull'asse del recinto (riserva). Largo 168 m, sei decimi del recinto (Palladio); fondo del corpo a
+   z 2,8, caldarium fino a 4,8 (fig. 138). Altezze delle sale minori, forme delle stanze, finestre, numero delle colonne: schema. Nessun tetto di coppi sulle volte: le volte
+   restano in piedi anche nell'852 (decisione C5), con l'estradosso a vista; i coppi stanno solo sui portici delle palestre. */
+function corpoTraiano(B){
+  var I=P.intonaco, tel=RM.piccolo, hb=1.8, i, s;
+  function cupolaT(r,x,y,z,col){ var g=new THREE.SphereGeometry(r,tel?12:18,tel?4:6,0,PI*2,0,PI/2); g.translate(x,y,z); B.geo(g,col); }
+  function tamburo(r,h,x,z,col){ B.geo(new THREE.CylinderGeometry(r,r,h,tel?12:20,1,true).translate(x,h/2,z),col); }
+  function giro(x,z,r,n,y,h,w){ for(var k=0;k<n;k++){ var t=(k+.5)/n*2*PI, ox=Math.cos(t), oz=Math.sin(t); B.vano(x+ox*(r+.03),y,z+oz*(r+.03),oz,-ox,w,h); } }      // vani attorno a un tamburo, rivolti fuori
+  B.scatola(6.2,.1,6.3,0,0,-7.05,P.travertino).scatola(5.7,.02,5.2,0,.1,-6.65,TRA_SECCA?P.selce:P.acqua);      // la natatio scoperta e il suo lastrico; senz'acqua dal 537 (fondo di pietra)
+  B.scatola(16.8,2,.3,0,0,-10.35,I);      // la facciata nord, che è anche il muro nord della natatio
+  [-1,1].forEach(function(k){ B.aperture(k>0?8.3:-1.7,-10.5,k>0?1.7:-8.3,-10.5,5,.25,.75).aperture(k>0?8.3:-1.7,-10.5,k>0?1.7:-8.3,-10.5,5,1.2,.55); });      // due file di arcate sulla facciata
+  B.aperture(-2.85,-10.2,2.85,-10.2,7,.2,.6); if(!tel) B.aperture(-2.85,-10.2,2.85,-10.2,7,1.05,.5);      // le nicchie su due ordini verso la natatio
+  B.scatola(2.8,2.6,.9,0,0,-10.75,I).scatola(3,.1,1.05,0,2.6,-10.75,P.marmo).vano(0,0,-11.21,-1,0,1.1,1.9);      // il portale al centro della facciata (Platner e Ashby: «the main entrance in the middle»)
+  [-1,1].forEach(function(k){ B.vano(k*1.05,1.05,-11.21,-1,0,.35,.9); });
+  B.scatola(6.5,2.2,.3,0,0,-3.75,I).aperture(2.85,-3.9,-2.85,-3.9,7,.2,.65); if(!tel) B.aperture(2.85,-3.9,-2.85,-3.9,7,1.1,.55);      // il fondo della natatio verso il frigidarium, a nicchie
+  B.colonne(-2.7,-3.98,2.7,-3.98,tel?6:10,.95,.06,.1);      // il colonnato davanti al fondo, fra la vasca e il muro (fig. 138; quante colonne: schema)
+  B.scatola(6.5,2,1.1,0,0,-3.05,I).volta(6.5,.55,0,2,-3.05,I);      // il vestibolo fra la natatio e la sala centrale
+  var sw=5, sd=3.2, sh=3.35, zs=-.9;      // la sala centrale a tre crociere (colmo 33,5 m)
+  B.scatola(sw,sh-sw/6,sd,0,0,zs,I); for(i=-1;i<=1;i++) B.volta(sd+.08,sw/6,i*sw/3,sh-sw/6,zs,I,PI/2);
+  B.volta(sw+.04,sd/2+.02,0,sh-sd/2,zs,I);
+  B.aperture(-sw/2,zs+sd/2,sw/2,zs+sd/2,3,sh*.62,sh*.3,sw/3*.62).aperture(sw/2,zs-sd/2,-sw/2,zs-sd/2,3,sh*.62,sh*.3,sw/3*.62);
+  B.scatola(2,2.3,1.2,0,0,1.3,I).volta(2,.6,0,2.3,1.3,I).scatola(2,1.6,.9,0,0,2.35,I);      // il tepidarium e il passaggio verso il caldarium
+  B.scatola(4.9,2.3,2,0,0,3.8,I).volta(4.9,1,0,2.3,3.8,I);      // il caldarium, che sporge a sud con tre absidi
+  [[2.45,3.8,1],[-2.45,3.8,3],[0,4.8,0]].forEach(function(q){ var r=q[2]===0?.9:.8; mezzoTamburo(B,r,1.9,q[0],q[1],I,q[2]); mezzaCupola(B,r,r*.8,q[0],1.9,q[1],I,q[2]); });
+  B.aperture(-2.35,4.8,-.95,4.8,2,.85,1,.4).aperture(.95,4.8,2.35,4.8,2,.85,1,.4);
+  for(s=-1;s<=1;s+=2){
+    B.scatola(5.15,hb,3.7,s*5.825,0,-8.35,I); [-9.6,-8.35,-7.1].forEach(function(z){ B.volta(5.15,.6,s*5.825,hb,z,I); });      // gli spogliatoi accanto alla natatio
+    B.aperture(s*8.4,s>0?-6.7:-10,s*8.4,s>0?-10:-6.7,3,.3,.6);
+    B.scatola(.3,1.9,6.3,s*3.1,0,-7.05,I).aperture(s*2.95,s>0?-9.9:-4.2,s*2.95,s>0?-4.2:-9.9,6,.2,.6);      // i fianchi della natatio, a nicchie
+    tamburo(1.285,1.92,s*4.9,-5.1,I); cupolaT(1.285,s*4.9,1.92,-5.1,I); giro(s*4.9,-5.1,1.285,tel?6:8,1.05,.6,.42);      // le sale rotonde: 25,7 m, cupola alta 32 m (Palladio)
+    B.scatola(2.2,hb,2.7,s*7.3,0,-5.15,I);      // le sale fra la rotonda e il fianco
+    B.scatola(1.2,hb,4.3,s*3.1,0,-1.45,I).volta(4.3,.55,s*3.1,hb,-1.45,I,PI/2);      // le sale fra la sala centrale e la palestra
+    var xp=s*6.05, zp=-1.55;      // la palestra: cortile a colonne (portici di 8-9 m), esedra sul lato esterno
+    B.scatola(4.7,.095,4.5,xp,-.005,zp,P.sabbia).scatola(.25,hb*.85,4.5,s*8.275,0,zp,I).aperture(s*8.4,s>0?.4:-3.5,s*8.4,s>0?-3.5:.4,4,.3,.5);
+    var qx0=s*4.0, qx1=s*5.7, n1=tel?5:8, n2=tel?3:4;
+    B.colonne(qx0,-3.5,qx0,.4,n1,.85,.05,.06).colonne(qx1,-3.5,qx1,.4,n1,.85,.05,.06).colonne(qx0,-3.5,qx1,-3.5,n2,.85,.05,.06).colonne(qx0,.4,qx1,.4,n2,.85,.05,.06);
+    B.scatola(.45,.06,4.3,s*3.85,.9,zp,P.coppi).scatola(.45,.06,4.3,s*5.85,.9,zp,P.coppi).scatola(1.5,.06,.45,s*4.85,.9,-3.65,P.coppi).scatola(1.5,.06,.45,s*4.85,.9,.55,P.coppi);
+    var pe=RM.ellisse(1.15,1.15,10,s>0?-PI/2:PI/2,s>0?PI/2:PI*1.5).map(function(p){ return [s*7+p[0],zp+p[1]]; });
+    B.striscia(pe,0,pe,1.3,I,false); vaniVerso(B,pe,s*7,zp,.2,.55,.45); mezzaCupola(B,1.15,.6,s*7,1.3,zp,I,s>0?1:3);      // l'esedra della palestra («U» di Palladio)
+    for(i=0;i<4;i++){ var lw=7.4/4, cx=s*(1+lw*(i+.5)), hx=i%2?1.7:2;      // la fila delle sale calde verso sud
+      B.scatola(lw-.08,hx,2.1,cx,0,1.75,I).volta(2.1,Math.min(lw/2-.06,.85),cx,hx,1.75,I,PI/2).aperture(cx-lw/2+.1,2.8,cx+lw/2-.1,2.8,2,.5,.9,lw*.25); }
+  }
+}
 function termeTraiano(B){
-  var L=28, zN=-10.5, zS=10.5, a=1.5, s=.7, ex=TRA_TEATRO, ez=TRA_TEATRO;      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo      // ex, ez: passo b1 (11 dicembre 2026), il teatro è un semicerchio di 63 m di raggio (prima 46,5 x 37)
+  var L=28, zN=-10.5, zS=10.5, a=1.45, s=.7, ex=TRA_TEATRO, ez=TRA_TEATRO, zB=7.5, tel=RM.piccolo;      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo      // ex, ez: passo b1 (11 dicembre 2026), il teatro è un semicerchio di 63 m di raggio (prima 46,5 x 37)      // a: passo b2, il muro del recinto alto 14,5 m (Palladio), prima 15; zB: le esedre-biblioteche
   B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
   muroTerme(B,-L/2,zS,-ex,zS,a,s); muroTerme(B,ex,zS,L/2,zS,a,s);
-  esedraTerme(B,0,zS,ex,ez,0,PI,a+1,P.mattone,false); gradiTeatro(B,0,zS,ex-.4,ez-.4,0,PI,5,a*.9);                       // la grande esedra a teatro, sopra le sale della domus Aurea
+  esedraTerme(B,0,zS,ex,ez,0,PI,2.5,P.mattone,false); gradiTeatro(B,0,zS,ex-.4,ez-.4,0,PI,5,1.35);                       // la grande esedra a teatro, sopra le sale della domus Aurea (alta 25 m e gradinate fino a 13,5: come nel passo b1)
   var pO=RM.ellisse((ex-.4)*.45,(ez-.4)*.45,14,0,PI).map(function(p){ return [p[0],zS+p[1]]; }); for(var iO=0;iO<pO.length-1;iO++) B.tri([0,.075,zS],[pO[iO+1][0],.075,pO[iO+1][1]],[pO[iO][0],.075,pO[iO][1]],P.prato);      // passo b1: il piano dentro le gradinate, 5 mm sotto il prato del giardino, che finisce a zS (alla stessa quota il collaudo conta facce sovrapposte lungo l'orlo; 2 cm sotto si vede una riga scura); prima non c'era e si vedeva il terreno sotto; che fosse prato è schema
-  [-1,1].forEach(function(k){ var X=k*L/2, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5;
-    muroTerme(B,X,zN+.6,X,zN+1.6,a,s); muroTerme(B,X,zN+6.4,X,zS-6.2,a,s); muroTerme(B,X,zS-1.4,X,zS,a,s);
-    [zN+4,zS-3.8].forEach(function(z){ esedraTerme(B,X,z,2.6,2.4,a0,a1,a+.9,P.mattone,true);                            // le esedre agli angoli, con le nicchie (quella a nord-est ne ha undici)
-      B.cupola(1,X+k*1.2,a+.9,z,P.intonaco,.5); }); });
-  corpoTerme(B,{W:19,D:17.5,z0:zN,hb:2,sala:[6,2.5,3.8],nat:[6.4,3],pal:[3.6,6],frig:'sala',ingresso:true,cald:{forma:'tondo',r:1.55,sporge:1.9,h:3.2},tep:{forma:'rett',w:1.8,d:2.6}});      // D da 19,5 a 17,5 (passo a): nel recinto più corto il caldarium sarebbe uscito dal muro sud; così ne resta a 16 m. La pianta del corpo è del passo dopo
+  [-1,1].forEach(function(k){ var X=k*L/2, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5, XN=k*11.4, RN=2.2;
+    muroTerme(B,X,zN,X,zB-1.45,a,s); muroTerme(B,X,zB+1.45,X,zS,a,s);      // i fianchi del recinto, portico ad arcate
+    muroTerme(B,k*8.4,zN,XN-k*RN,zN,a,s); B.scatola(.75,a,.75,k*13.82,0,zN,P.mattone);      // a nord, dalla facciata all'esedra, e il pilone d'angolo
+    var pn=RM.ellisse(RN,RN,14,PI,2*PI).map(function(p){ return [XN+p[0],zN+p[1]]; });      // la grande esedra nord, sporgente verso nord e aperta verso il giardino
+    B.striscia(pn,0,pn,2.4,P.mattone,false); vaniVerso(B,pn,XN,zN,.3,1,.5); if(!tel) vaniVerso(B,pn,XN,zN,1.5,.55,.4); mezzaCupola(B,RN,.5,XN,2.4,zN,P.mattone,2);
+    var pb=RM.ellisse(1.5,1.45,10,a0,a1).map(function(p){ return [X+p[0],zB+p[1]]; });      // l'esedra-biblioteca: 29 x 15 m, nicchie su due ordini (sotto alte 4,5 m su un podio di 1,15-1,4; sopra 3,4), colonnato verso il giardino
+    B.striscia(pb,0,pb,2,P.mattone,false); vaniVerso(B,pb,X,zB,.12,.45,.55); if(!tel) vaniVerso(B,pb,X,zB,.68,.34,.55); mezzaCupola(B,1.45,.9,X,2,zB,P.mattone,k>0?1:3);
+    B.colonne(X-k*.4,zB-1.35,X-k*.4,zB+1.35,tel?4:6,.9,.06,0); });
+  corpoTraiano(B);
 }
 function termeDiocleziano(B){
   var L=35.6, Pd=31.6, a=1.5, s=.7, ex=7.5, ez=4.2;
@@ -3374,7 +3452,17 @@ var M=[
     var esT=RM.ellisse(TRA_TEATRO,TRA_TEATRO,14,0,PI).map(function(p){ return [p[0],p[1]+10.5]; }), hsT=suSuolo(87.73,-1.15,-.524), pT=[], iT;      // sotto l'esedra del lato verso il Colosseo (27 novembre 2026: l'esedra sta al centro del lato sud del recinto, misure estreme 340 x 330 m)      // passo b1 (11 dicembre 2026): il muro curvo segue il teatro (stessi 14 lati del muro di sopra, ognuno in due) e il suo piede segue il suolo disegnato, 3 cm sotto (prima tutto a -3,75)
     esT.forEach(function(p,i){ if(i) pT.push([(p[0]+esT[i-1][0])/2,(p[1]+esT[i-1][1])/2]); pT.push(p); });
     for(iT=0;iT<pT.length-1;iT++){ var q0=pT[iT], q1=pT[iT+1], y0=Math.min(-.05,hsT(q0[0],q0[1])-.03), y1=Math.min(-.05,hsT(q1[0],q1[1])-.03);
-      B.quad([q0[0],y0,q0[1]],[q1[0],y1,q1[1]],[q1[0],.02,q1[1]],[q0[0],.02,q0[1]],P.mattone).quad([q1[0],y1,q1[1]],[q0[0],y0,q0[1]],[q0[0],.02,q0[1]],[q1[0],.02,q1[1]],P.mattone); }
+      B.quad([q0[0],y0,q0[1]],[q1[0],y1,q1[1]],[q1[0],.02,q1[1]],[q0[0],.02,q0[1]],P.mattone).quad([q1[0],y1,q1[1]],[q0[0],y0,q0[1]],[q0[0],.02,q0[1]],[q1[0],.02,q1[1]],P.mattone);
+      var mx=(q0[0]+q1[0])/2, mz=(q0[1]+q1[1])/2, om=Math.hypot(mx,mz-10.5), ox=mx/om, oz=(mz-10.5)/om, lT=Math.hypot(q1[0]-q0[0],q1[1]-q0[1]), yT=Math.max(y0,y1), tT;      // passo b2 (riserva 928): sul muro curvo sotto il teatro, archi ciechi su più ordini fra lesene, dove il muro è scoperto (le gradinate poggiano su muri radiali sopra le sale della domus Aurea, Platner e Ashby: da fuori una fila di arcate; forma e misure schema)
+      for(tT=0;tT<3;tT++){ var yA=-.3-tT*1.2-1.0; if(yA<yT+.1) break; arcoCieco(B,mx+ox*.03,yA,mz+oz*.03,oz,-ox,lT*.6,1.0); }
+      if(!RM.piccolo && iT%2===0) B.scatola(.24,.02-Math.min(y0,y1),.16,q0[0]+ox*.08,Math.min(y0,y1),q0[1]+oz*.08,P.mattone,Math.atan2(ox,oz)); }
+    /* Il muro di sostegno della terrazza (passo b2, riserva 925): dove resta scoperto (a ovest 17-23 m, a sud ai lati del teatro) prima era una parete liscia di mattoni alta
+       fino a 38 m. Ora contrafforti ogni 17 m e, fra loro, archi ciechi su due ordini (il più basso finisce sotto terra dove il terreno sale). Nessuna fonte letta dice com'era
+       fatta la faccia di questi muri: schema, come le altre terrazze del modello; detto nella scheda */
+    var lati=[[-15.85,-10.5,-15.85,10.5],[15.85,10.5,15.85,-10.5],[15.85,-10.5,-15.85,-10.5,1,1],[-15.85,10.5,-6.6,10.5,1,0],[6.6,10.5,15.85,10.5,0,1]];      // ovest, est, nord, sud ai due lati del teatro: punti nel verso che lascia la faccia esterna a sinistra; gli ultimi due: niente contrafforte al capo (c'è già quello del lato accanto)
+    lati.forEach(function(l){ var dx=l[2]-l[0], dz=l[3]-l[1], Ls=Math.hypot(dx,dz), nb=Math.max(1,Math.round(Ls/1.7)), nx=-dz/Ls, nz=dx/Ls, b;
+      archiCiechi(B,l[0],l[1],l[2],l[3],nb,-1.6,1.25,Ls/nb*.62); archiCiechi(B,l[0],l[1],l[2],l[3],nb,-3.3,1.4,Ls/nb*.62);
+      if(!RM.piccolo) for(b=l[4]?1:0;b<=(l[5]?nb-1:nb);b++){ var t=b/nb; B.scatola(.3,3.77,.18,l[0]+dx*t+nx*.09,-3.75,l[1]+dz*t+nz*.09,P.mattone,Math.atan2(-dz,dx)); } });
  }},
  /* Terme di Tito: «just west of the later thermae Traianae on the edge of the slope overhanging the Colosseum, with the same orientation as the domus Aurea … about 105 by 120 metres.
     The façade and principal entrance were on the north side … a caldarium projecting out from the south side» (Platner e Ashby, Thermae Titi). Oggi quasi nulla resta (it.wikipedia: fra via Nicola Salvi,
@@ -6170,6 +6258,13 @@ M.forEach(function(o){
     g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
   var gS=fa(1), gR=fa(2); o.geoVerde=gR;
   RM.moduli.push(function(anno){ var q=anno>=780?gR:anno>=537?gS:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le terme di Traiano senz'acqua dal 537 (11 dicembre 2026, terme, passo b2; TRA_SECCA in corpoTraiano): la natatio scoperta resta col fondo di pietra quando gli acquedotti
+   sono tagliati (537, per tutte le terme: fascicolo, §2 «Rovina»; prima del passo b2 la natatio era una sala coperta). Stessa maglia, due geometrie; il verde resta quello di prima */
+(function(){ var o=perId.traiano; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  TRA_SECCA=true; var B=new RM.Costruttore(); o.fa(B); TRA_SECCA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* La Magna Mater con la casa di Romolo fino al 400 (Palatino quater; CASA_ROMOLO e la capanna nella voce magnamater): stessa maglia, due geometrie */
 (function(){ var o=perId.magnamater; if(!o||!o.g) return;
   CASA_ROMOLO=true; var B=new RM.Costruttore(); o.fa(B); CASA_ROMOLO=false;

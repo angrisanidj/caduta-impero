@@ -1201,6 +1201,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: il pezzo di muro che resta guarda a sud, le terme sono girate di 30 gradi: il punto del teatro sull'asse delle terme sta 35-38 metri dal fondo letto (riserva 927); il muro sotto il teatro è un tamburo di mattoni liscio alto fino a 36 metri, con sopra 25 metri di arcate: da sud sembra una torre rotonda (928); fra Tito e il teatro resta una gola profonda verso sud (929); il teatro passa 3 metri sopra la linea di una via disegnata da Cozza, che il modello non ha (930: da decidere).
 - Non provato: iPhone vero; telefono a 375 x 812; banco dei tempi a coppie alternate; le scene delle tappe una per una; l'interno del teatro negli anni della rovina.
 
+## 138. La forma delle terme di Traiano (11 dicembre)
+
+- **Che cosa è cambiato**: dentro il recinto c'è ora il corpo delle terme come nelle piante di Lanciani. A nord, dietro la facciata col portale, la natatio: una vasca scoperta di 57 per 52 metri, che dal 537 resta senz'acqua. Ai lati due sale rotonde con la cupola, al centro la sala con tre volte a crociera, ai fianchi le due palestre a colonne con un'esedra, a sud le sale calde e il caldarium con tre absidi. Il recinto è un portico ad arcate di 14,5 metri; a nord, ai lati della facciata, due grandi esedre con la mezza cupola; sui fianchi, verso il teatro, due esedre più piccole con due file di nicchie (forse biblioteche). I muri che reggono la terrazza hanno contrafforti e archi ciechi; il muro curvo sotto il teatro ha lesene e tre file di archi ciechi. Nel 800 e nell'852 volte e cupole stanno in piedi senza tegole.
+- Dove: 330 e 800, dall'alto; dalla Velia; da nord sulla facciata; a piedi davanti al portale, lungo il muro ovest, nel giardino davanti alle sale calde; da sud e da sud-est sul teatro.
+- Non a posto: nelle tavole il corpo e le esedre di nord stanno 10-19 metri più a est: forse il recinto è spostato (riserva 932); la natatio letta è 57 x 52 m contro «circa 80 x 60» (933); le esedre grandi dei fianchi e i corpi d'angolo non ci sono (934); le altezze sono di Palladio (935); la faccia dei muri di sostegno è uno schema e il muro curvo sotto il teatro, con le arcate, da sud-est ricorda un anfiteatro (936); nell'800 le facce in ombra restano brune scure come il resto della città (937).
+- Non provato: iPhone vero; banco dei tempi a coppie; le scene delle tappe una per una; il cruscotto e le viste di «Prima e dopo» sull'Oppio (non guardate una per una).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

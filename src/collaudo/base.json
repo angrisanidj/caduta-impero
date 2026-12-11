@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-10T23:04:45.325Z",
- "commit": "8d00fca",
- "costruzione_ms": 25846,
+ "quando": "2026-12-11T00:06:05.150Z",
+ "commit": "f265b11",
+ "costruzione_ms": 23843,
  "anni": {
   "235": {
    "anno": 235,
@@ -1739,7 +1739,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -1881,7 +1881,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -2587,7 +2587,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -2769,7 +2769,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -3713,13 +3713,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3760,6 +3753,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": 1560.5,
@@ -3855,13 +3855,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -3902,6 +3895,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": 1560.5,
@@ -4025,7 +4025,7 @@
      ]
     },
     "gente": {
-     "n": 93,
+     "n": 92,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -4413,7 +4413,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (139 m)"
+       "dove": "Terme di Traiano (141 m)"
       },
       {
        "punti": 1,
@@ -7398,7 +7398,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47736
+     "figure": 47796
     },
     "dati.monumenti": {
      "n": 1,
@@ -7417,16 +7417,16 @@
     }
    },
    "tempi": {
-    "prepara": 1592,
-    "strade": 621,
-    "piani": 180,
-    "acquedotti": 19,
-    "appoggio": 125,
-    "scale": 60,
-    "ingressi": 52,
-    "ingombri": 505,
-    "facce": 165,
-    "gente": 176
+    "prepara": 1410,
+    "strade": 590,
+    "piani": 217,
+    "acquedotti": 20,
+    "appoggio": 206,
+    "scale": 120,
+    "ingressi": 47,
+    "ingombri": 578,
+    "facce": 210,
+    "gente": 225
    },
    "dati": {
     "tappe": 59,
@@ -7441,13 +7441,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1878700,
-    "programmi": 66,
+    "triangoli": 1881369,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3987
+   "ms": 4291
   },
   "300": {
    "anno": 300,
@@ -9185,7 +9185,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -9327,7 +9327,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -10033,7 +10033,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -10215,7 +10215,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -11174,13 +11174,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11221,6 +11214,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": 1560.5,
@@ -11316,13 +11316,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -11363,6 +11356,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": 1560.5,
@@ -11858,7 +11858,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (139 m)"
+       "dove": "Terme di Traiano (141 m)"
       },
       {
        "punti": 1,
@@ -13666,7 +13666,7 @@
        "z": -231.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (138 m)"
+       "dove": "Terme di Traiano (141 m)"
       },
       {
        "punti": 1,
@@ -14854,12 +14854,12 @@
       }
      ],
      "perMille": {
-      "fuori": 95,
+      "fuori": 94,
       "sotto": 0,
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42090
+     "figure": 42150
     },
     "dati.monumenti": {
      "n": 1,
@@ -14878,16 +14878,16 @@
     }
    },
    "tempi": {
-    "prepara": 976,
-    "strade": 493,
-    "piani": 160,
-    "acquedotti": 10,
-    "appoggio": 96,
-    "scale": 47,
-    "ingressi": 43,
-    "ingombri": 477,
-    "facce": 153,
-    "gente": 150
+    "prepara": 1226,
+    "strade": 604,
+    "piani": 202,
+    "acquedotti": 13,
+    "appoggio": 119,
+    "scale": 55,
+    "ingressi": 42,
+    "ingombri": 511,
+    "facce": 185,
+    "gente": 231
    },
    "dati": {
     "tappe": 59,
@@ -14902,13 +14902,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2102507,
-    "programmi": 66,
+    "triangoli": 2105176,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2961
+   "ms": 3754
   },
   "410": {
    "anno": 410,
@@ -16665,7 +16665,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -16807,7 +16807,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -17531,7 +17531,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -17713,7 +17713,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -18745,13 +18745,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18792,6 +18785,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -18887,13 +18887,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18934,6 +18927,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -19472,16 +19472,16 @@
     }
    },
    "tempi": {
-    "prepara": 1504,
-    "strade": 492,
-    "piani": 148,
-    "acquedotti": 8,
-    "appoggio": 95,
-    "scale": 62,
-    "ingressi": 42,
-    "ingombri": 604,
-    "facce": 161,
-    "gente": 125
+    "prepara": 1492,
+    "strade": 749,
+    "piani": 165,
+    "acquedotti": 13,
+    "appoggio": 101,
+    "scale": 67,
+    "ingressi": 48,
+    "ingombri": 491,
+    "facce": 172,
+    "gente": 154
    },
    "dati": {
     "tappe": 59,
@@ -19496,13 +19496,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2190793,
+    "triangoli": 2193462,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3667
+   "ms": 3922
   },
   "550": {
    "anno": 550,
@@ -21253,7 +21253,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -21395,7 +21395,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -22112,7 +22112,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -22294,7 +22294,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -23570,13 +23570,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23617,6 +23610,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -23712,13 +23712,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23759,6 +23752,13 @@
        "che": "Terme di Tito (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Tito (35 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -23892,7 +23892,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (139 m)"
+       "dove": "Terme di Traiano (141 m)"
       },
       {
        "punti": 1,
@@ -24054,7 +24054,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (139 m)"
+       "dove": "Terme di Traiano (141 m)"
       },
       {
        "punti": 1,
@@ -24482,16 +24482,16 @@
     }
    },
    "tempi": {
-    "prepara": 1119,
-    "strade": 470,
-    "piani": 149,
+    "prepara": 1187,
+    "strade": 480,
+    "piani": 128,
     "acquedotti": 8,
-    "appoggio": 106,
-    "scale": 92,
-    "ingressi": 48,
-    "ingombri": 616,
-    "facce": 235,
-    "gente": 31
+    "appoggio": 105,
+    "scale": 75,
+    "ingressi": 73,
+    "ingombri": 627,
+    "facce": 223,
+    "gente": 22
    },
    "dati": {
     "tappe": 59,
@@ -24506,13 +24506,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2798401,
+    "triangoli": 2801142,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3500
+   "ms": 3387
   },
   "800": {
    "anno": 800,
@@ -26263,7 +26263,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -26405,7 +26405,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -27122,7 +27122,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -27304,7 +27304,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -28718,13 +28718,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28765,6 +28758,13 @@
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -28860,13 +28860,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28907,6 +28900,13 @@
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -29499,7 +29499,7 @@
        "z": -235.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (149 m)"
+       "dove": "Terme di Traiano (152 m)"
       },
       {
        "punti": 1,
@@ -29507,7 +29507,7 @@
        "z": -237.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (157 m)"
+       "dove": "Terme di Traiano (160 m)"
       },
       {
        "punti": 1,
@@ -29515,7 +29515,7 @@
        "z": -253.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (169 m)"
+       "dove": "Terme di Traiano (171 m)"
       },
       {
        "punti": 1,
@@ -29523,7 +29523,7 @@
        "z": -251.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (168 m)"
+       "dove": "Terme di Traiano (170 m)"
       },
       {
        "punti": 1,
@@ -29531,7 +29531,7 @@
        "z": -253.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (173 m)"
+       "dove": "Terme di Traiano (175 m)"
       },
       {
        "punti": 1,
@@ -29855,16 +29855,16 @@
     }
    },
    "tempi": {
-    "prepara": 1546,
-    "strade": 533,
-    "piani": 151,
-    "acquedotti": 13,
-    "appoggio": 108,
-    "scale": 65,
-    "ingressi": 56,
-    "ingombri": 468,
-    "facce": 183,
-    "gente": 14
+    "prepara": 1563,
+    "strade": 451,
+    "piani": 184,
+    "acquedotti": 12,
+    "appoggio": 98,
+    "scale": 70,
+    "ingressi": 60,
+    "ingombri": 479,
+    "facce": 168,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -29879,13 +29879,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 3060495,
+    "triangoli": 3063140,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3917
+   "ms": 3843
   },
   "852": {
    "anno": 852,
@@ -31645,7 +31645,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -31787,7 +31787,7 @@
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
-       "dove": "Terme di Traiano (150 m)"
+       "dove": "Terme di Traiano (153 m)"
       },
       {
        "x": 1168,
@@ -32512,7 +32512,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -32694,7 +32694,7 @@
        "z": -17,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Terme di Traiano (103 m)",
+       "dove": "Terme di Traiano (106 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -34182,13 +34182,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34229,6 +34222,13 @@
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -34324,13 +34324,6 @@
        "dove": "Terme di Diocleziano"
       },
       {
-       "x": 705.6,
-       "z": 8.5,
-       "che": "Terme di Traiano (dentro di sé): 7 punti",
-       "quanto": 7,
-       "dove": "Terme di Tito (60 m)"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34371,6 +34364,13 @@
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Domus Tiberiana (44 m)"
+      },
+      {
+       "x": 704.9,
+       "z": 9.4,
+       "che": "Terme di Traiano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Terme di Tito (59 m)"
       },
       {
        "x": -872.4,
@@ -34994,7 +34994,7 @@
        "z": -235.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (149 m)"
+       "dove": "Terme di Traiano (152 m)"
       },
       {
        "punti": 1,
@@ -35002,7 +35002,7 @@
        "z": -237.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (157 m)"
+       "dove": "Terme di Traiano (160 m)"
       },
       {
        "punti": 1,
@@ -35010,7 +35010,7 @@
        "z": -253.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (169 m)"
+       "dove": "Terme di Traiano (171 m)"
       },
       {
        "punti": 1,
@@ -35018,7 +35018,7 @@
        "z": -251.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (168 m)"
+       "dove": "Terme di Traiano (170 m)"
       },
       {
        "punti": 1,
@@ -35026,7 +35026,7 @@
        "z": -253.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (173 m)"
+       "dove": "Terme di Traiano (175 m)"
       },
       {
        "punti": 1,
@@ -35758,16 +35758,16 @@
     }
    },
    "tempi": {
-    "prepara": 1046,
-    "strade": 439,
-    "piani": 136,
-    "acquedotti": 8,
-    "appoggio": 98,
-    "scale": 52,
-    "ingressi": 56,
-    "ingombri": 471,
-    "facce": 171,
-    "gente": 14
+    "prepara": 1391,
+    "strade": 525,
+    "piani": 149,
+    "acquedotti": 14,
+    "appoggio": 104,
+    "scale": 54,
+    "ingressi": 71,
+    "ingombri": 498,
+    "facce": 208,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
@@ -35782,18 +35782,18 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 3080167,
+    "triangoli": 3082824,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3355
+   "ms": 3972
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 16327,
+  "ms": 18283,
   "errori": 0,
   "testi": []
  },
