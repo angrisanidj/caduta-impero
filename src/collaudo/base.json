@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T16:01:10.698Z",
- "commit": "bd43c1d",
- "costruzione_ms": 28181,
+ "quando": "2026-12-11T16:33:53.555Z",
+ "commit": "4b2e69b",
+ "costruzione_ms": 27259,
  "anni": {
   "235": {
    "anno": 235,
@@ -985,7 +985,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -1147,7 +1147,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -4466,7 +4466,7 @@
        "z": -1430,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (166 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -4482,7 +4482,7 @@
        "z": -1382.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (171 m)"
+       "dove": "Terme di Diocleziano (161 m)"
       },
       {
        "punti": 1,
@@ -5594,7 +5594,7 @@
        "z": -1189.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (315 m)"
+       "dove": "Terme di Diocleziano (305 m)"
       },
       {
        "punti": 1,
@@ -5602,7 +5602,7 @@
        "z": -1296,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (214 m)"
+       "dove": "Terme di Diocleziano (203 m)"
       },
       {
        "punti": 1,
@@ -5618,7 +5618,7 @@
        "z": -1335.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (188 m)"
+       "dove": "Terme di Diocleziano (178 m)"
       },
       {
        "punti": 1,
@@ -5954,7 +5954,7 @@
        "z": -1022.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (361 m)"
+       "dove": "Terme di Diocleziano (350 m)"
       },
       {
        "punti": 1,
@@ -6034,7 +6034,7 @@
        "z": -1400.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (173 m)"
+       "dove": "Terme di Diocleziano (162 m)"
       },
       {
        "punti": 1,
@@ -6202,7 +6202,7 @@
        "z": -1427.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (168 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -6226,7 +6226,7 @@
        "z": -1109.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (410 m)"
+       "dove": "Terme di Diocleziano (399 m)"
       },
       {
        "punti": 1,
@@ -6282,7 +6282,7 @@
        "z": -1171.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (335 m)"
+       "dove": "Terme di Diocleziano (325 m)"
       },
       {
        "punti": 1,
@@ -6546,7 +6546,7 @@
        "z": -1144.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (367 m)"
+       "dove": "Terme di Diocleziano (357 m)"
       },
       {
        "punti": 1,
@@ -6922,7 +6922,7 @@
        "z": -1408.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (172 m)"
+       "dove": "Terme di Diocleziano (161 m)"
       },
       {
        "punti": 1,
@@ -7363,7 +7363,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47678
+     "figure": 47668
     },
     "dati.monumenti": {
      "n": 1,
@@ -7382,16 +7382,16 @@
     }
    },
    "tempi": {
-    "prepara": 2290,
-    "strade": 842,
-    "piani": 248,
-    "acquedotti": 21,
-    "appoggio": 138,
-    "scale": 106,
-    "ingressi": 91,
-    "ingombri": 622,
-    "facce": 200,
-    "gente": 322
+    "prepara": 1857,
+    "strade": 768,
+    "piani": 240,
+    "acquedotti": 15,
+    "appoggio": 139,
+    "scale": 96,
+    "ingressi": 61,
+    "ingombri": 683,
+    "facce": 249,
+    "gente": 317
    },
    "dati": {
     "tappe": 59,
@@ -7407,12 +7407,12 @@
    "peso": {
     "disegni": 221,
     "triangoli": 1872345,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5436
+   "ms": 5091
   },
   "300": {
    "anno": 300,
@@ -8396,7 +8396,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -8558,7 +8558,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -12860,7 +12860,7 @@
        "z": -1189.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (315 m)"
+       "dove": "Terme di Diocleziano (305 m)"
       },
       {
        "punti": 1,
@@ -12868,7 +12868,7 @@
        "z": -1296,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (214 m)"
+       "dove": "Terme di Diocleziano (203 m)"
       },
       {
        "punti": 1,
@@ -12884,7 +12884,7 @@
        "z": -1335.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (188 m)"
+       "dove": "Terme di Diocleziano (178 m)"
       },
       {
        "punti": 1,
@@ -13180,7 +13180,7 @@
        "z": -1055.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (327 m)"
+       "dove": "Terme di Diocleziano (316 m)"
       },
       {
        "punti": 1,
@@ -13244,7 +13244,7 @@
        "z": -1331.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (192 m)"
+       "dove": "Terme di Diocleziano (182 m)"
       },
       {
        "punti": 1,
@@ -13428,7 +13428,7 @@
        "z": -1359.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (177 m)"
+       "dove": "Terme di Diocleziano (167 m)"
       },
       {
        "punti": 1,
@@ -13492,7 +13492,7 @@
        "z": -1116.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (400 m)"
+       "dove": "Terme di Diocleziano (390 m)"
       },
       {
        "punti": 1,
@@ -13764,7 +13764,7 @@
        "z": -1089.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (434 m)"
+       "dove": "Terme di Diocleziano (424 m)"
       },
       {
        "punti": 1,
@@ -13996,7 +13996,7 @@
        "z": -974.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (410 m)"
+       "dove": "Terme di Diocleziano (399 m)"
       },
       {
        "punti": 1,
@@ -14808,16 +14808,16 @@
     }
    },
    "tempi": {
-    "prepara": 1167,
-    "strade": 624,
-    "piani": 152,
-    "acquedotti": 10,
-    "appoggio": 102,
-    "scale": 72,
-    "ingressi": 48,
-    "ingombri": 509,
-    "facce": 190,
-    "gente": 204
+    "prepara": 1606,
+    "strade": 845,
+    "piani": 184,
+    "acquedotti": 14,
+    "appoggio": 131,
+    "scale": 76,
+    "ingressi": 53,
+    "ingombri": 864,
+    "facce": 290,
+    "gente": 376
    },
    "dati": {
     "tappe": 59,
@@ -14833,12 +14833,12 @@
    "peso": {
     "disegni": 240,
     "triangoli": 2101735,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3692
+   "ms": 5238
   },
   "410": {
    "anno": 410,
@@ -14937,7 +14937,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 149,
+       "quanto": 136,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -15841,7 +15841,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -16003,7 +16003,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -18700,7 +18700,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -18842,7 +18842,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -19328,16 +19328,16 @@
     }
    },
    "tempi": {
-    "prepara": 1375,
-    "strade": 643,
-    "piani": 168,
-    "acquedotti": 10,
-    "appoggio": 97,
-    "scale": 130,
-    "ingressi": 52,
-    "ingombri": 548,
-    "facce": 186,
-    "gente": 232
+    "prepara": 1474,
+    "strade": 727,
+    "piani": 161,
+    "acquedotti": 11,
+    "appoggio": 105,
+    "scale": 111,
+    "ingressi": 39,
+    "ingombri": 546,
+    "facce": 178,
+    "gente": 199
    },
    "dati": {
     "tappe": 59,
@@ -19352,13 +19352,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2199050,
+    "triangoli": 2199060,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4028
+   "ms": 4267
   },
   "550": {
    "anno": 550,
@@ -19449,7 +19449,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 149,
+       "quanto": 136,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -20345,7 +20345,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -20507,7 +20507,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -23460,7 +23460,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -23602,7 +23602,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -24305,16 +24305,16 @@
     }
    },
    "tempi": {
-    "prepara": 1255,
-    "strade": 609,
+    "prepara": 1039,
+    "strade": 536,
     "piani": 138,
     "acquedotti": 9,
-    "appoggio": 112,
-    "scale": 66,
-    "ingressi": 58,
-    "ingombri": 488,
-    "facce": 201,
-    "gente": 16
+    "appoggio": 102,
+    "scale": 57,
+    "ingressi": 46,
+    "ingombri": 712,
+    "facce": 172,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -24329,13 +24329,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2809625,
+    "triangoli": 2809635,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3552
+   "ms": 3476
   },
   "800": {
    "anno": 800,
@@ -24426,7 +24426,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 149,
+       "quanto": 136,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -25322,7 +25322,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -25484,7 +25484,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -28568,7 +28568,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -28710,7 +28710,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -29597,16 +29597,16 @@
     }
    },
    "tempi": {
-    "prepara": 1649,
-    "strade": 978,
-    "piani": 157,
-    "acquedotti": 14,
-    "appoggio": 120,
-    "scale": 89,
-    "ingressi": 78,
-    "ingombri": 532,
-    "facce": 198,
-    "gente": 17
+    "prepara": 1435,
+    "strade": 578,
+    "piani": 141,
+    "acquedotti": 9,
+    "appoggio": 110,
+    "scale": 68,
+    "ingressi": 48,
+    "ingombri": 538,
+    "facce": 209,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -29621,13 +29621,13 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3059927,
+    "triangoli": 3059937,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4682
+   "ms": 4013
   },
   "852": {
    "anno": 852,
@@ -29727,7 +29727,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 149,
+       "quanto": 136,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -30623,7 +30623,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -30785,7 +30785,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (437 m)"
+       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
@@ -33958,7 +33958,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -34100,7 +34100,7 @@
        "z": -1046.8,
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Terme di Diocleziano (78 m)"
+       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -35331,16 +35331,16 @@
     }
    },
    "tempi": {
-    "prepara": 1387,
-    "strade": 509,
-    "piani": 213,
-    "acquedotti": 11,
-    "appoggio": 109,
-    "scale": 71,
-    "ingressi": 65,
-    "ingombri": 698,
-    "facce": 213,
-    "gente": 31
+    "prepara": 1579,
+    "strade": 605,
+    "piani": 173,
+    "acquedotti": 13,
+    "appoggio": 117,
+    "scale": 95,
+    "ingressi": 62,
+    "ingombri": 576,
+    "facce": 230,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
@@ -35355,18 +35355,18 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 3055965,
+    "triangoli": 3055975,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4302
+   "ms": 4471
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12110,
+  "ms": 12629,
   "errori": 0,
   "testi": []
  },

@@ -1198,6 +1198,17 @@ function latoSudOvestDiocleziano(B){
     fila(c0,15.2,c1,15.2,tel?5:9); fila(c0,17.0,c1,17.0,tel?5:9);
     if(tel){ fila(c0,15.8,c0,16.4,2,.6,.6); fila(c1,15.8,c1,16.4,2,.6,.6); } else { fila(c0,15.65,c0,16.55,3,.45,.45); fila(c1,15.65,c1,16.55,3,.45,.45); } }
 }
+/* La CISTERNA delle terme di Diocleziano, la «Botte di Termini» (11 dicembre 2026, terme, giro 2, passo 2.9; fascicolo src/testi/dossier/terme-e-vie.md, sezione di Paulin,
+   punti 4 e 11). Fuori dal lato sud-est del recinto, separata da una via lastricata (Paulin p. 9), sul trapezio della «PISCINA» di Lanciani, Forma Urbis tav. 17 (riportata nel
+   locale: riporto incerto 10-15 m; la carta di Hülsen 1894 la mette entro 5-9 m): lato verso il recinto a lx 20,0 da lz -10,85 a -1,85 (90 m), testa nord-est larga 28,5 m, testa
+   sud-ovest larga 10 m, lato verso fuori obliquo, lungo la via di porta Viminale (via 46, che le corre parallela). Platner: 91 x 16 m in media. Dentro, una cinquantina di
+   pilastri a passo di 5 m e le diagonali delle volte a crociera: non si vedono da fuori e non si fanno. SCHEMA, detto in scheda: l'ALTEZZA (7 m; nessuna fonte letta la dà),
+   la cima piana di cocciopesto, i muri lisci di mattoni (Lanciani non disegna né contrafforti né nicchie né aperture sulla faccia di fuori). In piedi fino all'852 (demolita
+   nel 1742): nessun cambio di forma negli anni tardi */
+function cisternaDiocleziano(B){
+  var H=.7, A=[20,-10.85], D=[20,-1.85], C=[21,-1.85], E=[22.85,-10.85], giro=[A,D,C,E];      // il giro dei muri con la faccia di fuori a destra del verso: lato verso il recinto, testa sud-ovest, lato obliquo, testa nord-est
+  B.striscia(giro,0,giro,H,P.mattone,true);      // i quattro muri, dal piano della voce (il suolo lì è 5 cm più su: il piede entra appena)
+  B.quad([A[0],H,A[1]],[D[0],H,D[1]],[C[0],H,C[1]],[E[0],H,E[1]],P.cocci); }      // la cima piana sopra le volte, color cocciopesto (la tinta è una scelta nostra, come sulle terrazze del corpo)
 function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2 (posto e sagoma; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, posto del corpo e del recinto», tabella per chi costruisce): recinto fra gli assi dei muri 339,6 x 309,6 m (prima 356 x 316, Platner), rotonde d'angolo sui resti (San Bernardo e via del Viminale), corpo 244 x 140,5 m col caldario di 69 x 34 m che sporge 28 m (prima 280 x 160), spostato verso la piazza. Le sale dentro il corpo, la forma delle esedre e la cisterna NON sono ancora rifatte (passi 2 e 3) */
   var L=33.96, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
   B.scatola(L-1,.08,28.04,0,0,.5,P.prato);      // passo 2.7: il prato comincia dentro il muro del lato nord-est (lz -13,52; prima -14,98, e passava fuori dal muro nuovo); passo 2.8: finisce al muro verso il giardino del lato sud-ovest (lz 14,52; prima 14,985)
@@ -1206,6 +1217,7 @@ function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2
   [-1,1].forEach(function(k){
     var ro=RO[(k+1)/2]; B.cilindro(ro,1.9,k*16.6,0,16.11,P.intonaco,null,16).cupola(ro,k*16.6,1.9,16.11,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud, coi centri locali (±16,6; 16,11) dei cerchi adattati ai resti (passo 2.2): sporgono dal recinto come oggi San Bernardo; altezza a schema
   corpoDiocleziano(B);      // passo 2.6: il corpo sala per sala sulla pianta di Paulin (prima corpoTerme, con la sala 26 m e le palestre 41 m fuori posto)
+  cisternaDiocleziano(B);      // passo 2.9: la cisterna fuori dal lato sud-est (Lanciani tav. 17); prima non c'era
 }
 /* opz (facoltativo): strette = navatelle larghe circa metà della navata, il rapporto delle basiliche a tre navate di Roma (senza opz restano larghe come prima);
    finestre = finestre per lato della navata; atrio:false = niente quadriportico */

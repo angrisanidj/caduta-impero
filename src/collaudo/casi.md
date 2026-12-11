@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 17:01 (commit bd43c1d). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 17:33 (commit 4b2e69b). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -321,7 +321,7 @@ Casi per anno: 235 25, 300 25, 410 28, 550 26, 800 25, 852 26
 14. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
 15. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
 16. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
-17. Terme di Diocleziano (dentro di sé): 2 punti — quanto 2 — x 939.1, z -1046.8 — Terme di Diocleziano (78 m) — 410, 550, 800, 852
+17. Terme di Diocleziano (dentro di sé): 2 punti — quanto 2 — x 939.1, z -1046.8 — Terme di Diocleziano (68 m) — 410, 550, 800, 852
 18. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
 19. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
 20. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
@@ -615,7 +615,7 @@ Casi per anno: 235 90, 300 91, 410 55, 550 147, 800 395, 852 226
 264. fuori — quanto 1 — x -596.4, z 943.5 — Santa Sabina (131 m) — 235, 300
 265. fuori — quanto 1 — x -662.1, z -898.8 — Terme di Nerone e di Alessandro (174 m) — 300
 266. fuori — quanto 1 — x -1115.4, z -86.5 — Arco di Valentiniano — 235, 300
-267. fuori — quanto 1 — x 550, z -974.3 — Terme di Diocleziano (410 m) — 300
+267. fuori — quanto 1 — x 550, z -974.3 — Terme di Diocleziano (399 m) — 300
 268. fuori — quanto 1 — x -675.9, z -895.5 — Terme di Nerone e di Alessandro (160 m) — 550
 269. fuori — quanto 1 — x -604.1, z 946.4 — Santa Sabina (139 m) — 235, 300
 270. fuori — quanto 1 — x -1079.4, z 312.4 — Excubitorium della VII coorte dei vigili (196 m) — tutti gli anni
@@ -632,36 +632,36 @@ Casi per anno: 235 90, 300 91, 410 55, 550 147, 800 395, 852 226
 281. fuori — quanto 1 — x 452.2, z -1060.3 — Dioscuri del Quirinale (417 m) — 235
 282. fuori — quanto 1 — x -824.1, z 814.4 — Ponte di Probo (143 m) — 235, 300
 283. fuori — quanto 1 — x -1121.2, z 307.6 — Mulini sul Tevere (227 m) — 235, 300
-284. fuori — quanto 1 — x 580.9, z -1022.6 — Terme di Diocleziano (361 m) — 235
+284. fuori — quanto 1 — x 580.9, z -1022.6 — Terme di Diocleziano (350 m) — 235
 285. fuori — quanto 1 — x -1137.9, z 308.2 — Mulini sul Tevere (228 m) — 235
 286. fuori — quanto 1 — x -1127.8, z -353.9 — Teatro di Pompeo (120 m) — 235
-287. fuori — quanto 1 — x 481, z -1089.8 — Terme di Diocleziano (434 m) — 300
+287. fuori — quanto 1 — x 481, z -1089.8 — Terme di Diocleziano (424 m) — 300
 288. fuori — quanto 1 — x -1160.5, z 306.7 — Mulini sul Tevere (229 m) — 235
 289. fuori — quanto 1 — x 867.2, z 848.2 — Castra Peregrina (66 m) — 800, 852
 290. fuori — quanto 1 — x 862.2, z 855.3 — Castra Peregrina (59 m) — 800, 852, 852
-291. fuori — quanto 1 — x 603.9, z -1055.8 — Terme di Diocleziano (327 m) — 300
+291. fuori — quanto 1 — x 603.9, z -1055.8 — Terme di Diocleziano (316 m) — 300
 292. fuori — quanto 1 — x 544, z 1088.4 — Terme di Caracalla (310 m) — 300
-293. fuori — quanto 1 — x 501.8, z -1109.1 — Terme di Diocleziano (410 m) — 235
+293. fuori — quanto 1 — x 501.8, z -1109.1 — Terme di Diocleziano (399 m) — 235
 294. fuori — quanto 1 — x 858.3, z 867.6 — Castra Peregrina (47 m) — 800, 852
 295. fuori — quanto 1 — x 957.3, z -767.2 — Santa Maria Maggiore (208 m) — 235, 300
-296. fuori — quanto 1 — x 510, z -1116.7 — Terme di Diocleziano (400 m) — 300
+296. fuori — quanto 1 — x 510, z -1116.7 — Terme di Diocleziano (390 m) — 300
 297. fuori — quanto 1 — x 885.5, z 851.3 — Santo Stefano Rotondo (49 m) — 800, 852
 298. fuori — quanto 1 — x 876.8, z 871 — Castra Peregrina (45 m) — 800, 852
-299. fuori — quanto 1 — x 539, z -1144.8 — Terme di Diocleziano (367 m) — 235
+299. fuori — quanto 1 — x 539, z -1144.8 — Terme di Diocleziano (357 m) — 235
 300. fuori — quanto 1 — x -1240.3, z 321.9 — Mulini sul Tevere (267 m) — 235, 300
 301. fuori — quanto 1 — x 1166.8, z -532 — Santa Maria Maggiore (56 m) — 235, 300
 302. fuori — quanto 1 — x 1231.3, z -367.1 — Arco di Gallieno (94 m) — 235
 303. fuori — quanto 1 — x -1245.8, z 322.8 — Mulini sul Tevere (270 m) — 235
 304. fuori — quanto 1 — x -714.4, z 1072.6 — Ponte di Probo (82 m) — 235
 305. fuori — quanto 1 — x -715.3, z 1079.2 — Ponte di Probo (86 m) — 300
-306. fuori — quanto 1 — x 568.2, z -1171.9 — Terme di Diocleziano (335 m) — 235
+306. fuori — quanto 1 — x 568.2, z -1171.9 — Terme di Diocleziano (325 m) — 235
 307. fuori — quanto 1 — x -1300.6, z 94.4 — Ponte Aurelio (84 m) — 235, 300
 308. fuori — quanto 1 — x -722.9, z 1085.5 — Ponte di Probo (85 m) — 235, 300, 300, 300
 309. fuori — quanto 1 — x 614, z 1160.3 — Terme di Caracalla (233 m) — 235
 310. fuori — quanto 1 — x -918.7, z 954.7 — Ponte di Probo (76 m) — 300
 311. fuori — quanto 1 — x -724.2, z 1109.7 — Ponte di Probo (102 m) — 235
 312. fuori — quanto 1 — x -735.4, z 1103.2 — Ponte di Probo (90 m) — 300
-313. fuori — quanto 1 — x 586.7, z -1189.7 — Terme di Diocleziano (315 m) — 235, 300
+313. fuori — quanto 1 — x 586.7, z -1189.7 — Terme di Diocleziano (305 m) — 235, 300
 314. fuori — quanto 1 — x -726.4, z 1112 — Ponte di Probo (102 m) — 235
 315. fuori — quanto 1 — x -730.4, z 1119.7 — Ponte di Probo (106 m) — 235, 235, 300, 410
 316. fuori — quanto 1 — x -1299.1, z 335.7 — Ponte Aurelio (299 m) — 235
@@ -711,7 +711,7 @@ Casi per anno: 235 90, 300 91, 410 55, 550 147, 800 395, 852 226
 360. fuori — quanto 1 — x -1409.9, z 366.7 — Ponte Aurelio (370 m) — 300
 361. fuori — quanto 1 — x -632, z 1322.5 — Emporio e Porticus Aemilia (142 m) — 235, 300
 362. fuori — quanto 1 — x -1419.7, z 367.8 — Ponte Aurelio (376 m) — 235
-363. fuori — quanto 1 — x 700.3, z -1296 — Terme di Diocleziano (214 m) — 235, 300
+363. fuori — quanto 1 — x 700.3, z -1296 — Terme di Diocleziano (203 m) — 235, 300
 364. fuori — quanto 1 — x -1431.1, z 374 — Ponte Aurelio (387 m) — 235, 300
 365. fuori — quanto 1 — x -1438.2, z 371.7 — Ponte Aurelio (389 m) — 300
 366. fuori — quanto 1 — x -1443.3, z 376.2 — Ponte Aurelio (395 m) — 235
@@ -719,35 +719,35 @@ Casi per anno: 235 90, 300 91, 410 55, 550 147, 800 395, 852 226
 368. fuori — quanto 1 — x -601.8, z 1378.9 — Emporio e Porticus Aemilia (176 m) — 235
 369. fuori — quanto 1 — x -1468.4, z 382.8 — Ponte Aurelio (414 m) — 235
 370. fuori — quanto 1 — x -1422.7, z -533.1 — Stadio di Domiziano (391 m) — 235, 300
-371. fuori — quanto 1 — x 737, z -1331.6 — Terme di Diocleziano (192 m) — 300
+371. fuori — quanto 1 — x 737, z -1331.6 — Terme di Diocleziano (182 m) — 300
 372. fuori — quanto 1 — x -1426.9, z -535.4 — Stadio di Domiziano (394 m) — 235
 373. fuori — quanto 1 — x -1477.8, z 383.8 — Cantine del vino (418 m) — 300
-374. fuori — quanto 1 — x 743.5, z -1335.9 — Terme di Diocleziano (188 m) — 235, 300
+374. fuori — quanto 1 — x 743.5, z -1335.9 — Terme di Diocleziano (178 m) — 235, 300
 375. fuori — quanto 1 — x -1479.6, z 385.6 — Cantine del vino (420 m) — 300
 376. fuori — quanto 1 — x -1435.7, z -539.4 — Stadio di Domiziano (400 m) — 300
 377. fuori — quanto 1 — x -1495.8, z 387.7 — Cantine del vino (424 m) — 235, 300
 378. fuori — quanto 1 — x -1505.7, z 393.7 — Cantine del vino (431 m) — 235
 379. fuori — quanto 1 — x -944.3, z 1243.3 — Emporio e Porticus Aemilia — 410
-380. fuori — quanto 1 — x 770.3, z -1359.4 — Terme di Diocleziano (177 m) — 300
+380. fuori — quanto 1 — x 770.3, z -1359.4 — Terme di Diocleziano (167 m) — 300
 381. fuori — quanto 1 — x -1461.7, z -559.6 — Arco di Graziano, Valentiniano e Teodosio (390 m) — 235, 300
 382. fuori — quanto 1 — x -1516.8, z 395.1 — Cantine del vino (434 m) — 300
 383. fuori — quanto 1 — x -1471.5, z -573 — Arco di Graziano, Valentiniano e Teodosio (375 m) — 235, 300, 300
 384. fuori — quanto 1 — x -1537.6, z 402 — Cantine del vino (445 m) — 235
-385. fuori — quanto 1 — x 795.8, z -1382.9 — Terme di Diocleziano (171 m) — 235
+385. fuori — quanto 1 — x 795.8, z -1382.9 — Terme di Diocleziano (161 m) — 235
 386. fuori — quanto 1 — x -1546.4, z 404 — Cantine del vino (449 m) — 235, 300, 410
 387. fuori — quanto 1 — x -1488.3, z -591.1 — Arco di Graziano, Valentiniano e Teodosio (353 m) — 300
 388. fuori — quanto 1 — x -1556.9, z 404.8 — Cantine del vino (452 m) — 235
 389. fuori — quanto 1 — x -738.6, z -1436.3 — Obelisco del Mausoleo di Augusto (a est dell'ingresso) — 235, 300
-390. fuori — quanto 1 — x 810.2, z -1400.3 — Terme di Diocleziano (173 m) — 235
+390. fuori — quanto 1 — x 810.2, z -1400.3 — Terme di Diocleziano (162 m) — 235
 391. fuori — quanto 1 — x -746.3, z -1446 — Obelisco del Mausoleo di Augusto (a ovest dell'ingresso) — 300
 392. fuori — quanto 1 — x -1575.2, z 411.7 — Cantine del vino (463 m) — 235, 300
-393. fuori — quanto 1 — x 820.7, z -1408.4 — Terme di Diocleziano (172 m) — 235
+393. fuori — quanto 1 — x 820.7, z -1408.4 — Terme di Diocleziano (161 m) — 235
 394. fuori — quanto 1 — x -742.7, z -1463.5 — Obelisco del Mausoleo di Augusto (a ovest dell'ingresso) — 235, 300
 395. fuori — quanto 1 — x -1590.3, z 414.4 — Cantine del vino (471 m) — 235, 300
 396. fuori — quanto 1 — x -1592.2, z 416.4 — Cantine del vino (473 m) — 235
 397. fuori — quanto 1 — x -1604.2, z 419.9 — Cantine del vino (480 m) — 235
-398. fuori — quanto 1 — x 843.5, z -1427.9 — Horti Sallustiani (168 m) — 235
-399. fuori — quanto 1 — x 845.5, z -1430 — Horti Sallustiani (166 m) — 235
+398. fuori — quanto 1 — x 843.5, z -1427.9 — Terme di Diocleziano (163 m) — 235
+399. fuori — quanto 1 — x 845.5, z -1430 — Terme di Diocleziano (163 m) — 235
 400. fuori — quanto 1 — x -1529.7, z -648.5 — Arco di Graziano, Valentiniano e Teodosio (291 m) — 235
 401. fuori — quanto 1 — x -1533.9, z -657.5 — Arco di Graziano, Valentiniano e Teodosio (282 m) — 300
 402. fuori — quanto 1 — x -1617, z 423.7 — Cantine del vino (488 m) — 235
@@ -1211,7 +1211,7 @@ Casi per anno: 235 27, 300 27, 410 27, 550 27, 800 27, 852 27
 
 1. orlo della via 6 sospeso — quanto 190 — x 457.3, z -1045.2 — Dioscuri del Quirinale (407 m) — tutti gli anni
 2. orlo della via 14 sospeso — quanto 97 — x -177.3, z 57.8 — Tempio di Saturno (73 m) — tutti gli anni
-3. orlo della via 6 sospeso — quanto 149 — x 478.9, z -1087.2 — Terme di Diocleziano (437 m) — tutti gli anni
+3. orlo della via 6 sospeso — quanto 149 — x 478.9, z -1087.2 — Terme di Diocleziano (426 m) — tutti gli anni
 4. orlo della via 6 sospeso — quanto 143 — x 467.9, z -1055.1 — Dioscuri del Quirinale (421 m) — tutti gli anni
 5. orlo della via 0 sospeso — quanto 90 — x -230.7, z -383 — Sepolcro di Bibulo (95 m) — tutti gli anni
 6. orlo della via 0 sospeso — quanto 80 — x -222.9, z -399 — Sepolcro di Bibulo (104 m) — tutti gli anni

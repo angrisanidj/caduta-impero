@@ -1322,6 +1322,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: altezza e tetti delle biblioteche non li mostra nessuna tavola (muri di 20 metri e tegole a schema, 1038); le edicole con le statue sono nicchie scure, la cornice di fuori è nostra (1037); nell'852 un albero della rovina cresce dentro la biblioteca coperta (1038); da terra, presso San Bernardo, il muro dei corpi è più alto della rotonda di un metro (1038). Restano da fare la cisterna e le porte.
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle parti nuove (1040).
 
+## 155. Le terme di Diocleziano: la cisterna (11 dicembre)
+
+- **Che cosa è cambiato**: fuori dal lato sud-est, fra il recinto e la via che va a porta Viminale, c'è la cisterna delle terme, la «Botte di Termini»: un trapezio lungo 90 metri, largo 28,5 alla testa verso la porta e 10 all'altra, sulla pianta di Lanciani (scavi del 1880). La via non si è spostata: le piante la mettono lungo il lato obliquo della cisterna, parallela, ed è già lì (Lanciani un po' più vicina, Hülsen un po' più lontana).
+- Dove: a piombo sul lato sud-est; dall'alto da est, da sud e da nord (330, 550, 800, 852); da terra lungo la via nei due versi, fino a porta Viminale; dal corridoio fra recinto e cisterna; da lontano da est; al telefono.
+- Non a posto: l'altezza (7 metri) non la dà nessuna fonte, come la cima piana (1041); da fuori è un blocco liscio, perché la pianta non mostra nulla sulla faccia di fuori (1042); la via lastricata fra recinto e cisterna, che Lanciani e Paulin danno, non è disegnata (1043).
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulla cisterna (1045).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
