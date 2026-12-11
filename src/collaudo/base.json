@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T05:03:17.288Z",
- "commit": "75401ba",
- "costruzione_ms": 29821,
+ "quando": "2026-12-11T06:14:39.202Z",
+ "commit": "35edbba",
+ "costruzione_ms": 26210,
  "anni": {
   "235": {
    "anno": 235,
@@ -3718,11 +3718,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -3774,7 +3774,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -3860,11 +3860,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -3916,7 +3916,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -7382,7 +7382,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47676
+     "figure": 47652
     },
     "dati.monumenti": {
      "n": 1,
@@ -7401,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1792,
-    "strade": 720,
-    "piani": 184,
-    "acquedotti": 13,
-    "appoggio": 125,
-    "scale": 70,
-    "ingressi": 44,
-    "ingombri": 709,
-    "facce": 222,
-    "gente": 274
+    "prepara": 1801,
+    "strade": 717,
+    "piani": 204,
+    "acquedotti": 15,
+    "appoggio": 117,
+    "scale": 87,
+    "ingressi": 41,
+    "ingombri": 542,
+    "facce": 218,
+    "gente": 224
    },
    "dati": {
     "tappe": 59,
@@ -7425,13 +7425,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1877505,
-    "programmi": 68,
+    "triangoli": 1878082,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4758
+   "ms": 4819
   },
   "300": {
    "anno": 300,
@@ -11163,11 +11163,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -11219,7 +11219,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -11305,11 +11305,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -11361,7 +11361,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -14822,12 +14822,12 @@
       }
      ],
      "perMille": {
-      "fuori": 95,
+      "fuori": 94,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 42072
+     "figure": 42060
     },
     "dati.monumenti": {
      "n": 1,
@@ -14846,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 1169,
-    "strade": 646,
-    "piani": 141,
+    "prepara": 1290,
+    "strade": 631,
+    "piani": 167,
     "acquedotti": 10,
-    "appoggio": 101,
-    "scale": 56,
-    "ingressi": 36,
-    "ingombri": 435,
-    "facce": 164,
-    "gente": 197
+    "appoggio": 103,
+    "scale": 101,
+    "ingressi": 48,
+    "ingombri": 527,
+    "facce": 154,
+    "gente": 165
    },
    "dati": {
     "tappe": 59,
@@ -14870,13 +14870,13 @@
    },
    "peso": {
     "disegni": 239,
-    "triangoli": 2103058,
-    "programmi": 68,
+    "triangoli": 2103635,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3345
+   "ms": 3579
   },
   "410": {
    "anno": 410,
@@ -18718,11 +18718,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -18760,7 +18760,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -18860,11 +18860,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -18902,7 +18902,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -19384,16 +19384,16 @@
     }
    },
    "tempi": {
-    "prepara": 1404,
-    "strade": 631,
-    "piani": 145,
-    "acquedotti": 9,
-    "appoggio": 103,
-    "scale": 95,
-    "ingressi": 57,
-    "ingombri": 679,
-    "facce": 289,
-    "gente": 361
+    "prepara": 1500,
+    "strade": 593,
+    "piani": 136,
+    "acquedotti": 10,
+    "appoggio": 99,
+    "scale": 77,
+    "ingressi": 40,
+    "ingombri": 528,
+    "facce": 169,
+    "gente": 168
    },
    "dati": {
     "tappe": 59,
@@ -19408,13 +19408,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191248,
+    "triangoli": 2191945,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4746
+   "ms": 4097
   },
   "550": {
    "anno": 550,
@@ -23496,11 +23496,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -23538,7 +23538,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -23638,11 +23638,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -23680,7 +23680,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -24363,16 +24363,16 @@
     }
    },
    "tempi": {
-    "prepara": 1718,
-    "strade": 606,
-    "piani": 148,
-    "acquedotti": 14,
-    "appoggio": 119,
-    "scale": 92,
-    "ingressi": 50,
-    "ingombri": 692,
-    "facce": 215,
-    "gente": 19
+    "prepara": 1243,
+    "strade": 512,
+    "piani": 136,
+    "acquedotti": 12,
+    "appoggio": 103,
+    "scale": 96,
+    "ingressi": 57,
+    "ingombri": 495,
+    "facce": 165,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -24387,13 +24387,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2800813,
+    "triangoli": 2801838,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4103
+   "ms": 3177
   },
   "800": {
    "anno": 800,
@@ -28613,11 +28613,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -28655,7 +28655,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -28755,11 +28755,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -28797,7 +28797,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -29769,16 +29769,16 @@
     }
    },
    "tempi": {
-    "prepara": 2105,
-    "strade": 511,
-    "piani": 161,
-    "acquedotti": 12,
-    "appoggio": 106,
-    "scale": 79,
-    "ingressi": 55,
-    "ingombri": 504,
-    "facce": 177,
-    "gente": 18
+    "prepara": 1512,
+    "strade": 506,
+    "piani": 156,
+    "acquedotti": 10,
+    "appoggio": 92,
+    "scale": 57,
+    "ingressi": 57,
+    "ingombri": 472,
+    "facce": 344,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29793,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3064386,
+    "triangoli": 3064992,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4589
+   "ms": 4308
   },
   "852": {
    "anno": 852,
@@ -34110,11 +34110,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -34159,7 +34159,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -34252,11 +34252,11 @@
        "dove": "Fori"
       },
       {
-       "x": 574,
-       "z": 1380.5,
+       "x": 386.6,
+       "z": 1490.5,
        "che": "Terme di Caracalla (dentro di sé): 6 punti",
        "quanto": 6,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (123 m)"
       },
       {
        "x": 2350.3,
@@ -34301,7 +34301,7 @@
        "dove": "Tempio di Giove Capitolino"
       },
       {
-       "x": 609,
+       "x": 611.6,
        "z": 1475.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
@@ -35585,16 +35585,16 @@
     }
    },
    "tempi": {
-    "prepara": 1269,
-    "strade": 497,
-    "piani": 209,
-    "acquedotti": 13,
+    "prepara": 1555,
+    "strade": 541,
+    "piani": 166,
+    "acquedotti": 12,
     "appoggio": 105,
     "scale": 87,
-    "ingressi": 52,
-    "ingombri": 581,
-    "facce": 188,
-    "gente": 36
+    "ingressi": 74,
+    "ingombri": 585,
+    "facce": 191,
+    "gente": 24
    },
    "dati": {
     "tappe": 59,
@@ -35609,18 +35609,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3084326,
+    "triangoli": 3084816,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4049
+   "ms": 4298
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 19542,
+  "ms": 19047,
   "errori": 0,
   "testi": []
  },

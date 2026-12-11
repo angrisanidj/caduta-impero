@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 06:03 (commit 75401ba). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 07:14 (commit 35edbba). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -314,7 +314,7 @@ Casi per anno: 235 25, 300 25, 410 29, 550 27, 800 26, 852 27
 7. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
 8. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
 9. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
-10. Terme di Caracalla (dentro di sé): 6 punti — quanto 6 — x 574, z 1380.5 — Terme di Caracalla — tutti gli anni
+10. Terme di Caracalla (dentro di sé): 6 punti — quanto 6 — x 386.6, z 1490.5 — Terme di Caracalla (123 m) — tutti gli anni
 11. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
 12. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
 13. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
@@ -325,7 +325,7 @@ Casi per anno: 235 25, 300 25, 410 29, 550 27, 800 26, 852 27
 18. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
 19. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
 20. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
-21. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 609, z 1475.5 — Terme di Caracalla — tutti gli anni
+21. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 611.6, z 1475.5 — Terme di Caracalla — tutti gli anni
 22. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
 23. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
 24. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410

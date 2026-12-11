@@ -746,25 +746,51 @@ function corpoTerme(B,o){
 /* Caracalla: recinto di 337 x 328 m (406 con le esedre), corpo centrale di 220 x 114 m spinto verso la fronte (le esedre cominciano «almost as far as the back of the central
    building»), caldarium tondo di 34-35 m che sporge di 26 m al centro del lato sud-ovest; sulla fronte botteghe e uffici su due piani; sui fianchi le due grandi esedre con la sala
    ottagona a cupola, una sala rettangolare aperta e una sala riscaldata, e il portico verso il giardino; agli angoli di fondo le biblioteche; al centro del fondo lo stadio
-   e, più in alto, le cisterne di 64 camere su due piani (Platner e Ashby; misure da it.wikipedia). */
+   e, più in alto, le cisterne di 64 camere su due piani (Platner e Ashby; misure da it.wikipedia).
+   Il lato di fondo (11 dicembre 2026, terme, giro 2, passo 2.1 bis (a)) segue la tabella per chi costruisce in coda a src/testi/dossier/terme-e-vie.md, «Caracalla, forma dentro
+   il recinto», sezione 7 (Hülsen 1898 riportato sui contorni di OpenStreetMap entro 1,5 m; Lanciani, tav. 41; Platner): muro di fondo 13 m più avanti, cisterne fuori dal muro,
+   stadio al suo posto e lungo 182 m, biblioteche negli angoli, scala K. Esedre, fianchi (a ±17,2 invece di ±16,45), fronte e corpo: passi dopo. */
 function termeCaracalla(B){
-  var L=33.7, Pd=32.8, a=1.5, s=.7, ws=L*.42, zf=Pd/2-Pd*.07-.2, ze=6.4, rz=5.4, rx=3.45, g;
-  B.scatola(L-1,.08,Pd-1,0,0,0,P.prato);
+  var L=33.7, Pd=32.8, a=1.5, s=.7, ze=6.4, rz=5.4, rx=3.45, ZF=15.1, ZR=15.45, zp=-Pd/2+.5;      // ZF, ZR: le facce del muro di fondo (passo 2.1 bis (a): Hülsen riportato, OSM 202938757, Lanciani)
+  B.scatola(L-1,.08,ZF-zp,0,0,(ZF+zp)/2,P.prato);      // il prato finisce sul muro di fondo (prima arrivava a lz 15,9)
   arcato(B,L,a*1.45,s*1.8,0,0,-Pd/2+.2,P.mattone,2,Math.round(L/1.1));                                           // la fronte: botteghe e uffici su due piani sotto il giardino rialzato
-  arcato(B,L,a,s,0,0,Pd/2,P.mattone,1,Math.round(L/1.6));
-  [-1,1].forEach(function(k){ var X=k*L/2, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5, xi=k*(L/2+rx*.5);
-    muroTerme(B,X,-Pd/2,X,ze-rz,a,s); muroTerme(B,X,ze+rz,X,Pd/2,a,s);
+  [[-L/2-s/2,-8.2],[7.8,L/2+s/2]].forEach(function(t){ var w=t[1]-t[0];      // il muro di fondo, alto 15 m come prima (altezza non letta), fra i fianchi di oggi; al mezzo fa da muro la faccia delle cisterne; archi ciechi solo sulla faccia di fuori (dentro stanno biblioteca, scala e stadio)
+    B.scatola(w,a,ZR-ZF,(t[0]+t[1])/2,0,(ZF+ZR)/2,P.mattone).aperture(t[0],ZR,t[1],ZR,Math.round(w/1.6),a*.14,a*.6); });
+  [-1,1].forEach(function(k){ var X=k*L/2, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5, xi=k*(L/2+rx*.5), zg=ze+rz;
+    muroTerme(B,X,-Pd/2,X,ze-rz,a,s);
+    B.scatola(s,a,ZR-zg,X,0,(zg+ZR)/2,P.mattone).aperture(X+k*s/2,k>0?ZR:zg,X+k*s/2,k>0?zg:ZR,Math.round((ZR-zg)/1.6),a*.14,a*.6);      // il fianco dopo l'esedra, ora fino al muro di fondo nuovo; archi solo di fuori (dentro c'è la scala K)
     esedraTerme(B,X,ze,rx,rz,a0,a1,a+.7,P.mattone,false);                                                          // la grande esedra sul fianco
     B.cilindro(1,2.5,xi,0,ze-2.4,P.intonaco,null,8).cupola(1,xi,2.5,ze-2.4,P.intonaco,.62);                       // la sala ottagona a cupola
     B.scatola(1.7,2.1,1.8,xi,0,ze,P.intonaco).scatola(1.75,.08,1.85,xi,2.1,ze,P.coppi).vano(X-k*.02,0,ze,0,1,1.1,1.5);      // la sala rettangolare aperta verso il giardino
     B.scatola(1.7,2,1.8,xi,0,ze+2.4,P.intonaco).volta(1.8,.82,xi,2,ze+2.4,P.intonaco,PI/2);                         // la sala riscaldata
-    B.colonne(X-k*.35,ze-rz+.3,X-k*.35,ze+rz-.3,14,1.1,.06,.05).scatola(.55,.07,2*rz-.4,X-k*.3,1.15,ze,P.coppi);       // il portico verso il giardino
-    var xb=k*(L/2-2.2), zb=Pd/2-1.75;                                                                             // la biblioteca nell'angolo di fondo, aperta verso il giardino
-    B.scatola(3.6,2.2,2.6,xb,0,zb,P.intonaco).falde(3.7,.45,2.7,xb,2.2,zb,P.coppi,0,P.intonaco).vano(xb,0,zb-1.31,-1,0,2.2,1.6); });
-  B.scatola(ws,2.2,Pd*.07,0,0,Pd/2-Pd*.035-.2,P.mattone);                                                          // le cisterne: due file di camere su due piani
-  [.2,1.25].forEach(function(y){ B.aperture(ws/2,zf,-ws/2,zf,16,y,.75); });
-  for(g=0;g<4;g++) B.scatola(ws*.86,.9-.22*g,.42,0,0,zf-.21-.42*g,P.travertino);                                  // lo stadio: le file di sedili verso il giardino
-  [-1,1].forEach(function(k){ var cu=RM.ellisse(1.7,1.7,8,0,PI).map(function(q){ return [k*(ws*.43+q[1]*.8),zf-.84+q[0]*-.5]; }); B.striscia(cu,0,cu,.5,P.travertino,false); });
+    B.colonne(X-k*.35,ze-rz+.3,X-k*.35,ze+rz-.3,14,1.1,.06,.05).scatola(.55,.07,2*rz-.4,X-k*.3,1.15,ze,P.coppi); });       // il portico verso il giardino
+  var HC=1.75, ZC=17.7, CM=[-.35,-.05], ya=HC*.5+.08, ha=HC*.5-.2;      // le cisterne FUORI dal muro di fondo (Lanciani tav. 41, Hülsen, Platner: due file di 16 camere su due piani, corridoio sull'asse, camera quadrata dietro); alte 17,5 m, la cima al fondo del canale dell'Antoniniano: scelta nostra
+  [[-8.2,CM[0]],[CM[1],7.8]].forEach(function(t){ var w=t[1]-t[0], n=8, lw=w/n*.6;      // le due metà, otto camere per fila; gli archi ciechi segnano le camere (a schema: le facce di fuori nessuna fonte letta le descrive)
+    B.scatola(w,HC,ZC-ZF,(t[0]+t[1])/2,0,(ZF+ZC)/2,P.mattone);
+    archiCiechi(B,t[1],ZF,t[0],ZF,n,ya,ha,lw); archiCiechi(B,t[0],ZC,t[1],ZC,n,ya,ha,lw);      // sul giardino il piano di sopra, sopra la gradinata; sul retro i due piani
+    if(!RM.piccolo) archiCiechi(B,t[0],ZC,t[1],ZC,n,.1,ha,lw); });
+  B.scatola(CM[1]-CM[0],HC,ZR-ZF,(CM[0]+CM[1])/2,0,(ZF+ZR)/2,P.mattone).scatola(CM[1]-CM[0],HC-.25,ZC-ZR,(CM[0]+CM[1])/2,0,(ZR+ZC)/2,P.mattone);      // il corridoio sull'asse, dietro la faccia sul giardino 2,5 m sotto la cima delle camere (scelta nostra: la quota non è letta; la faccia resta intera, perché da terra un taglio nella cima sembrava un crollo)
+  archiCiechi(B,-8.2,ZF,-8.2,ZC,2,ya,ha,.7); archiCiechi(B,7.8,ZC,7.8,ZF,2,ya,ha,.7);      // le due teste, una camera per fila
+  B.scatola(.9,HC,.9,-.15,0,18.15,P.mattone);      // la camera quadrata dietro, sull'asse (lx -0,6..0,3; forse un castello d'acqua: detto in scheda)
+  (function(){ var n=RM.piccolo?2:3, hS=.48, D=ZF-14.3, K=RM.piccolo?3:5, NI=[-.9,-.15], TR=P.travertino, k;      // il «cosiddetto stadio» (Hülsen; OSM 202937173 e 202938759, Lanciani): la gradinata fra lz 14,3 e il muro di fondo, diritta da lx -7,4 a 7,4, coi capi a quarto d'ellisse (centro (±7,4; 12,5)) fino a (±8,97; 12,5); aperta verso il giardino (Platner). Tre gradoni alti 4,8 m in tutto: numero e altezza a scelta
+    function linea(d,l){ var p=[], j, t; for(j=0;j<=K;j++){ t=PI/2*j/K; p.push([l*(7.4+(1.57+d)*Math.cos(t)),12.5+(1.8+d)*Math.sin(t)]); } p.push([l<0?NI[0]:NI[1],14.3+d]); return p; }      // il ciglio a distanza d dal fronte, dal capo alla nicchia
+    function sez(p0,p1,y){ B.quad([p0[0],0,p0[1]],[p1[0],0,p1[1]],[p1[0],y,p1[1]],[p0[0],y,p0[1]],TR); }
+    [-1,1].forEach(function(l){ var j;
+      for(k=0;k<n;k++){ var A=linea(D*k/n,l), Z=linea(D*(k+1)/n,l), y0=hS*k/n, y1=hS*(k+1)/n;
+        B.striscia(A,y0,A,y1,TR,false).striscia(A,y1,Z,y1,TR,false);      // l'alzata e la pedata
+        sez(A[0],Z[0],y1); sez(A[K+1],Z[K+1],y1); }      // le sezioni sul capo e sul taglio della nicchia
+      var E=linea(D,l).slice(0,K+1); B.striscia(E,0,E,hS,TR,false); });      // il dorso dei capi curvi (nel tratto diritto sta contro il muro)
+    mezzoTamburo(B,.375,hS,-.525,14.5,TR,0); B.scatola(.75,hS,ZF-14.875,-.525,0,(ZF+14.875)/2,TR);      // la nicchia sull'asse (OSM 202937173: lx -0,9..-0,15, lz 14,5..14,9), alta quanto la gradinata: scelta nostra
+  })();
+  [-1,1].forEach(function(k){ var HB=1.8, hc=1, z0=12.2, zm=(z0+ZF)/2, zn=14.55, I=P.intonaco, nK=RM.piccolo?4:8, hK=.8, xa=k*16.5, xb=k*15.39, i;      // le biblioteche negli angoli di fondo (Platner: «must be a library»): la nord-ovest sul resto OSM 202938757 (sala di 39,7 x 23 m, muri a lx 15,39..15,22 e 11,25..10,83, stanze dietro fino al muro di fondo); la sud-est a specchio, non conservata. Alte 18 m più il tetto: scelta nostra
+    B.scatola(.17,HB,ZF-z0,k*15.305,0,zm,I).scatola(.42,HB,ZF-z0,k*11.04,0,zm,I);      // i muri dei lati
+    B.scatola(1.79,HB,ZF-zn,k*14.325,0,(zn+ZF)/2,I).scatola(1.27,HB,ZF-zn,k*11.885,0,(zn+ZF)/2,I);      // le stanze dietro la sala, ai lati della nicchia
+    mezzoTamburo(B,.455,HB,k*12.975,zn,I,0);      // la nicchia grande al centro del fondo (lx 13,43..12,52, fino a lz 15,2)
+    B.scatola(3.97,.09,zn-z0,k*13.235,0,(z0+zn)/2,P.travertino);      // il pavimento della sala (materiale non letto: schema)
+    B.colonne(k*14.426,z0+.06,k*12.044,z0+.06,4,hc,.055,0,P.granito).scatola(4.56,HB-hc,.17,k*13.11,hc,z0+.085,I);      // la fronte aperta sul giardino: «four large monoliths of grey granite» (Hülsen, sala L), fusti di 1,10 m, qui alti 10 m sotto un attico (a scelta)
+    B.falde(4.66,.45,ZF-z0+.1,k*13.11,HB,zm,P.coppi,0,I);      // il tetto a due falde, come nel pannello della Soprintendenza (biblioteca F)
+    for(i=0;i<nK;i++){ var za=z0+(ZF-z0)*i/nK, zb=z0+(ZF-z0)*(i+1)/nK, y0=hK*i/nK, y1=hK*(i+1)/nK;      // la scala K (Hülsen: «Treppe vom Xystus zur Anhöhe») fra il fianco e la biblioteca, fino a 8 m (il dislivello del terreno naturale dietro il recinto); la sud-est a specchio, per simmetria
+      B.quad([xa,y0,za],[xb,y0,za],[xb,y1,za],[xa,y1,za],P.travertino).quad([xa,y1,za],[xb,y1,za],[xb,y1,zb],[xa,y1,zb],P.travertino); } });
   corpoTerme(B,{W:22,D:11.4,z0:-11,hb:2,sala:[5.8,2.4,4],nat:[5.4,3.2],pal:[4.4,4.8],frig:'scoperto',crociere:true,palPav:P.marmo,cald:{forma:'tondo',r:1.7,sporge:2.6,h:3.4},tep:{forma:'rett',w:1.9,d:1.5}});
 }
 /* Diocleziano: recinto di 356 x 316 m, corpo centrale «280 by 160 metres» (Platner e Ashby), più grande rispetto al recinto che a Caracalla; sala centrale a tre crociere;

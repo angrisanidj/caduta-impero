@@ -72,7 +72,7 @@ function distPrime(x,z){ if(RM.STRADE.length<=VIE_PRIME) return RM.distStrade(x,
 /* 10 dicembre 2026 (Claudia lungo le mura, riserva 885): tre posti senza case attorno al Sessorio. Fino a oggi li teneva liberi, per caso, l'arcata della Claudia disegnata
    fuori posto (sul tracciato della Felice e su una corda dentro la città). Portata l'arcata dietro le mura, lì nascevano tre case che nessuna fonte vuole: due nel terreno
    del palazzo imperiale fra il circo e le mura, una dentro il lato nord del circo Variano. Qui si tiene libero ciò che era libero: [x, z, raggio]. */
-var SENZA_CASE=[[265.09,35.14,1],[271.69,39.52,1],[287.31,49.67,1]];
+var SENZA_CASE=[[265.09,35.14,1],[271.69,39.52,1],[287.31,49.67,1],[64.171,169.439,1]];      // il quarto (11 dicembre 2026, terme di Caracalla, passo 2.1 bis (a)): dentro il recinto, presso l'angolo di fondo est, dove una casa (vissuta solo fino al cantiere del 208) è nata quando l'ultimo tratto dell'Antoniniano è passato dietro il muro di fondo; il modello non vi ha mai avuto case: si tiene libero ciò che era libero, perché il numero delle case resti 2.393
 function libero(x,z,margine,prime){      // prime: solo le vie e le zone che decidono dove nascono le case (si veda VIE_PRIME)
   if(RM.distFiume(x,z)<9.5 || (prime?distPrime(x,z):RM.distStrade(x,z))<2.5) return 0;
   for(var s=0;s<SENZA_CASE.length;s++) if(Math.hypot(x-SENZA_CASE[s][0],z-SENZA_CASE[s][1])<SENZA_CASE[s][2]+margine) return 0;
