@@ -435,9 +435,15 @@ function metti(g,k,x,y,z,ry,s){ O3.position.set(x,y,z); O3.rotation.set(0,ry||0,
 var CHIAVE_FILI=(LEGGERA?'L':'-')+(RM.leggero?'l':'-')+(VERE?'V':'-');
 var FILI={      // FILI[chiave][scena]=[[rnd, contaP, ANNO_SC] prima, [rnd, contaP, ANNO_SC] dopo] (per il 274 un terzo: rnd all'inizio della folla, vedi «la maschera del 274»); letti l'11 dicembre 2026 con ?scene=tutte sulla versione 20261211-2018 (PC e banco da telefono)
   '--V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1303,312],[999018456,3730,357]], assedio472:[[999018456,3730,357],[1498726229,3970,472]], trionfo274:[[1498726229,4000,593],[2247209169,5347,274],2243291693],
-    leone852:[[2122657572,5597,663],[2122657572,6620,852]], totila546:[[2380838451,7348,846],[1732935475,7672,546]], fortino552:[[1454441787,7672,546],[2281431845,7941,552]]},
+    leone852:[[2122657572,5597,663],[2122657572,6620,852]], totila546:[[2380838451,7348,846],[1732935475,7672,546]], fortino552:[[1454441787,7672,546],[2281431845,7941,552]],
+    fuga312:[[3823407596,1300,312],[3111235396,1303,312]], prigionieri593:[[1498726229,3970,472],[1498726229,4000,593]], S410:[[2247209169,5347,274],[904444032,5365,410]],      // passo b, letti l'11 dicembre 2026, notte, con ?scene=tutte (src/prove/ottim/p1b/p1b.mjs fili)
+    vandali455:[[904444032,5365,410],[3153293024,5487,455]], palazzo455:[[3153293024,5501,493],[3153293024,5530,455]], costante663:[[3153293024,5530,455],[2122657572,5597,663]],
+    carlo800:[[2122657572,6691,800],[3592390397,7058,800]], saraceni846:[[3592390397,7058,800],[2380838451,7348,846]], sepoltura476:[[2281431845,7955,552],[2281431845,7957,476]]},
   'L-V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1302,312],[999018456,3702,357]], assedio472:[[999018456,3702,357],[1498726229,3942,472]], trionfo274:[[1498726229,3972,593],[2247209169,5314,274],2243291693],
-    leone852:[[2122657572,5549,663],[2122657572,6572,852]], totila546:[[2380838451,7180,846],[1732935475,7504,546]], fortino552:[[1454441787,7504,546],[2281431845,7773,552]]}};
+    leone852:[[2122657572,5549,663],[2122657572,6572,852]], totila546:[[2380838451,7180,846],[1732935475,7504,546]], fortino552:[[1454441787,7504,546],[2281431845,7773,552]],
+    fuga312:[[3823407596,1300,312],[3111235396,1302,312]], prigionieri593:[[1498726229,3942,472],[1498726229,3972,593]], S410:[[2247209169,5314,274],[904444032,5329,410]],
+    vandali455:[[904444032,5329,410],[3153293024,5439,455]], palazzo455:[[3153293024,5453,493],[3153293024,5482,455]], costante663:[[3153293024,5482,455],[2122657572,5549,663]],
+    carlo800:[[2122657572,6643,800],[3592390397,7010,800]], saraceni846:[[3592390397,7010,800],[2380838451,7180,846]], sepoltura476:[[2281431845,7787,552],[2281431845,7789,476]]}};
 var PIGRE=[], PIGRE_SI=!/[?&]scene=tutte/.test(location.search), FILI_LETTI={}, FILI_DIVERSI=[];
 function statoFilo(){ return [rnd.stato(),contaP,ANNO_SC]; }
 function riprendiFilo(q){ rnd.stato(q[0]); contaP=q[1]; ANNO_SC=q[2]; }
@@ -448,6 +454,11 @@ function pigra(nome,da,a,fa){
   if(!F){ var p=statoFilo(), r=fa(), k; if(r && typeof r.next==='function') r=corri(r); for(k in r) s[k]=r[k]; s.fatta=true; FILI_LETTI[nome]=[p,statoFilo()]; return s; }
   riprendiFilo(F[1]); return s;      // saltata: il filo come la scena lo lasciava
 }
+/* Passo b (11 dicembre 2026, notte): anche le scene scritte come blocco (function(){ … })() si costruiscono quando servono. pigraV tiene nota delle sequenze (SEQ) e degli oggetti
+   aggiunti alla scena che nascono con la scena, per toglierli quando la si lascia andare (lascia, più sotto); pronta(s) la costruisce subito se manca (la regia con ?scene=sempre, le prove) */
+function pigraV(nome,da,a,fa){ return pigra(nome,da,a,function(){ var n0=SEQ.length, c0=RM.scene.children.length, rm0={}, k; for(k in RM) rm0[k]=RM[k];
+  var r=fa(); r.seqs=SEQ.slice(n0); r.figli=RM.scene.children.slice(c0); r.rm=[]; for(k in RM) if(RM[k]!==rm0[k]) r.rm.push([k,rm0[k],k in rm0]); return r; }); }      // r.rm: ciò che la scena scrive in RM (RM.prova312), da rimettere com'era
+function pronta(s){ if(s && s.fa && !s.fatta){ for(var i=0;i<PIGRE.length && PIGRE[i]!==s;i++){ var q=PIGRE[i]; if(!q.fatta && !q.auto && q.da<s.a && q.a>s.da) costruisci(q); } costruisci(s); } return s; }      // nell'ordine del file, come all'apertura: le scene dello stesso anno si dividono le parti delle persone (PARTI) in quest'ordine
 /* un passo della costruzione di s, al più ms millesimi (Infinity: fino alla fine). Le scene scritte come function* cedono il passo (scaduto) e riprendono da lì
    col loro filo (s.st) e la loro raccolta di figure (s.vic): fra un passo e l'altro il resto della pagina ritrova i suoi. Rende true quando la scena c'è. */
 function passo(s,ms){
@@ -463,7 +474,7 @@ function passo(s,ms){
     else { s.st=statoFilo(); s.vic=VIC; }
   } finally { SCAD=scad0; VIC=vic; PARTE_DI=di0; riprendiFilo(salva); s.ms=(s.ms||0)+performance.now()-t0; s.passi=(s.passi||0)+1; }
   if(s.fatta){ s.ms=Math.round(s.ms); assegna();      // le persone della scena secondo il gradino della qualità
-    if(RM.prepara && s.g) RM.prepara([s.g],'quieto',true); }      // i programmi (di norma già pronti: stessi materiali delle altre scene), a pagina ferma
+    if(RM.prepara && (s.figli||s.g)) RM.prepara(s.figli||[s.g],'quieto',true); }      // i programmi (di norma già pronti: stessi materiali delle altre scene), a pagina ferma
   return s.fatta;
 }
 /* s.finestra: gli anni in cui la città è come la scena la vuole quando la si costruisce (il 274 guarda col raggio quali monumenti ci sono: nell'852 ne trova altri).
@@ -547,7 +558,7 @@ var milvio=pigra('milvio',311.6,313,function*(){      // function*: costruita a 
   var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:311.6, a:313};
 });
-var fuga312=(function(){
+var fuga312=pigraV('fuga312',311.6,313,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var P2=M312.P, AP=M312.AP, SUD=M312.SUD, n=M312.n, c=M312.c, TC=8, i;
   /* quote: una griglia locale (passo 10 m) con la sponda; costa meno di RM.h a ogni fotogramma */
   var X0=Math.floor(c.x-44), Z0=Math.floor(c.z-46), NX=90, NZ=96, G=new Float32Array(NX*NZ);
@@ -675,8 +686,9 @@ var fuga312=(function(){
   var vt=P2(AP+5.5,4.5), vc=P2(AP-3,-31);
   RM.prova312={seq:o, TC:TC, disegna:disegna};      // per le prove senza finestra: ?scena=<secondi> ferma la scena, RM.prova312.disegna(t) la porta a un istante
   return {seq:o, tutte:tutte, da:311.6, a:313, vista:{t:vt,c:[vc[0],38,vc[1]]}, massenzio:function(){ return posM; }, cavalieri:function(){ return posK; }};
-})();
-ANIMA[312]=function(){ avvia(fuga312.seq); };
+});
+var VISTA312=(function(){ var vt=M312.P(M312.AP+5.5,4.5), vc=M312.P(M312.AP-3,-31); return {t:vt,c:[vc[0],38,vc[1]]}; })();      // la vista di sopra, all'apertura (la regia la vuole prima della scena)
+ANIMA[312]=function(){ avvia(pronta(fuga312).seq); };
 
 /* ---------- 357: l'ingresso di Costanzo II lungo la via Lata ---------- */
 var carro357=(function(){ var A=RM.ll(41.9110,12.4763), Z=RM.ll(41.8960,12.4823), L=Math.hypot(Z[0]-A[0],Z[1]-A[1]), d=[(Z[0]-A[0])/L,(Z[1]-A[1])/L]; return [A[0]+d[0]*.74*L+0, A[1]+d[1]*.74*L+0]; })();      // il carro (lungo(.74,0) qui sotto): la vista della regia e il nome servono anche prima che il corteo si costruisca
@@ -759,7 +771,7 @@ function fune(B,a,b,r,col){      // una corda diritta fra due punti [x,y,z], di 
   g.applyMatrix4(new THREE.Matrix4().lookAt(new THREE.Vector3(0,0,0),new THREE.Vector3(dx,dy,dz),new THREE.Vector3(0,1,0)));
   g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); B.geo(g,col);
 }
-var prigionieri593=(function(){
+var prigionieri593=pigraV('prigionieri593',592.6,594,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var r5=RM.casuale(593), B=new RM.Costruttore(), S=RM_TOPO.strade[0], PG=RM_TOPO.porte['Porta del Popolo']||[-77.1,-211.4], i, j, k, p, q;
   var via=spezzata([PG,S[2],S[3]]), corda=RM.col(0x3a2a1a), lancia=P.tronco, VESTI=[C.folla[0],C.folla[1],C.folla[3],C.folla[4],RM.col(0x56677a),RM.col(0x7a4a5a),RM.col(0x8a6f3e)];      // vesti scure o colorate: le chiare si perdevano sulla strada
   var COLLO=.142, PASSO=.17, s0=3.5, gruppi=8, prima=[];
@@ -805,7 +817,10 @@ var prigionieri593=(function(){
      di tre quarti; la porta e le mura restano sullo sfondo */
   var vt=via(8.6/lunghezza,0), vc=via(12.1/lunghezza,-1.5);
   return {g:g, da:592.6, a:594, vista:{g:[vt.x,vt.z], c:[vc.x,Math.max(vc.y,vt.y)+1.35,vc.z]}};      // g: il punto a terra da mettere al centro (mira, più sotto)
-})();
+});
+/* la stessa vista, all'apertura (la scena si costruisce quando serve, la regia la vuole prima): gli stessi conti di sopra */
+var VISTA593=(function(){ var S=RM_TOPO.strade[0], PG=RM_TOPO.porte['Porta del Popolo']||[-77.1,-211.4], via=spezzata([PG,S[2],S[3]]), L=via(0).lung, vt=via(8.6/L,0), vc=via(12.1/L,-1.5);
+  return {g:[vt.x,vt.z], c:[vc.x,Math.max(vc.y,vt.y)+1.35,vc.z]}; })();
 
 /* ---------- aiuti per le cinque scene aggiunte il 23 novembre 2026 (274, 410, 455, 663, 852) ---------- */
 function spezzata(L){      // un punto lungo una linea spezzata: t da 0 a 1, lat di lato (a sinistra positivo); ry rivolto nel verso di marcia
@@ -878,7 +893,7 @@ else if(!trionfo274.fatta){ (function(){ var F=FILI[CHIAVE_FILI].trionfo274, sv=
        il fuoco nel Foro (la basilica Emilia, «probabilmente»): i quarti valori dei fuochi in EVENTI (js/eventi.js, RM.tempoFuochi).
    La luce resta quella del giorno: Procopio dà due versioni e solo quella di Proba dice «di notte». Campo, numeri, colori, tempi e percorso dentro la città sono uno schema.
    Con meno animazioni la scena sta ferma all'ultimo tempo. */
-var S410=(function(){
+var S410=pigraV('S410',409.6,411,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var r4=RM.casuale(410), B=new RM.Costruttore(), G=RM_TOPO.porte['Porta Salaria'], i, s, w, x, z;
   var fuori=[-.164,-.986], verso=[-.331,.944], laF=[-fuori[1],fuori[0]], laV=[-verso[1],verso[0]];      // la via Salaria di js/roma-topo.js: fuori porta verso nord, dentro verso il Quirinale
   campo(B,G[0]+fuori[0]*17+5,G[1]+fuori[1]*17,Math.atan2(fuori[0],fuori[1]),9,5);
@@ -941,20 +956,22 @@ var S410=(function(){
     azioni:[[3.6,function(){ var v=inquadra(VB); RM.volaA(v.t,v.c,1.6); }],[8.4,function(){ var v=inquadra(VC); RM.volaA(v.t,v.c,2.4); }]]});
   var cC=[G[0]+fuori[0]*17+5,G[1]+fuori[1]*17];
   return {seq:o, tutte:tutte, da:409.6, a:411, vista:VA, g:fisso, campo:[cC[0],H(cC[0],cC[1]),cC[1]]};
-})();
+});
+var VISTA410=(function(){ var G=RM_TOPO.porte['Porta Salaria'], fuori=[-.164,-.986], verso=[-.331,.944], laV=[-verso[1],verso[0]], yG=H(G[0],G[1]);      // VA di sopra, all'apertura (la regia la vuole prima della scena)
+  return mira(G[0]+fuori[0]*7,G[1]+fuori[1]*7,[G[0]+verso[0]*17+laV[0]*8,yG+11,G[1]+verso[1]*17+laV[1]*8]); })();
 /* la luce della notte: quella del comando «Notte» (RM.applicaLuce di js/base.js), solo mentre la scena del 410 è in vista; uscendo torna quella scelta da chi guarda */
 var notteScena=false;
 function notteUtente(){ var b=document.getElementById('btnNotte'); return b&&b.getAttribute('aria-pressed')==='true'?1:0; }
 function notte(n){ if(!RM.applicaLuce) return; var u=notteUtente(); RM.applicaLuce(Math.max(u,n)); notteScena=true; }
 function giornoDiNuovo(){ if(notteScena&&RM.applicaLuce){ RM.applicaLuce(notteUtente()); notteScena=false; } }
-ANIMA[410]=function(){ avvia(S410.seq); };
+ANIMA[410]=function(){ avvia(pronta(S410).seq); };
 
 /* ---------- 455: i Vandali portano via il bottino ----------
    Procopio, Guerre III 5, 3-5 (Dewing, LacusCurtius, letto il 23 novembre 2026): Genserico carica sulle navi l'oro e il tesoro imperiale, «having spared neither bronze nor anything else
    whatsoever in the palace»; «He plundered also the temple of Jupiter Capitolinus, and tore off half of the roof», di bronzo coperto d'oro; prende prigioniere Eudossia e le figlie.
    Qui: uomini sul tetto del tempio di Giove che ne smontano metà, le tegole dorate ammucchiate a terra, e una fila di carri e di prigionieri che esce da porta Portese verso Porto
    (Procopio dice solo che salpò con le navi: la strada e la fila sono uno schema). */
-var vandali455=(function(){
+var vandali455=pigraV('vandali455',454.6,456,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), cx=-29, cz=0, ry=.5, c=Math.cos(ry), sn=Math.sin(ry), y0=H(cx,cz)+.2, i, lx, lz, x, z;
   function mondo(lx,lz){ return [cx+lx*c+lz*sn, cz-lx*sn+lz*c]; }
   vicine(B,'455',[cx,cz],function(){      // le tre scene del 455 (palazzo, tetto di Giove, fila verso il fiume) si dividono un tetto solo: si vedono nella stessa tappa
@@ -979,7 +996,7 @@ var vandali455=(function(){
   },2);
   var VR=mira(riva[0]-nr[0]*.5,riva[1]-nr[1]*.5,[F.x-nr[0]*13+tg.x*9,H(riva[0],riva[1])+9,F.z-nr[1]*13+tg.z*9]);
   return {g:maglia(B), da:454.6, a:456, vista:VR};
-})();
+});
 
 /* 493, il teatro di Pompeo in restauro (24 novembre 2026, l'utente: «metti in costruzione il teatro»). Cassiodoro, Variae IV 51 (Teodorico a Simmaco, The Latin Library): il teatro
    «magna se mole solventem», le volte come «cryptas … excelsi montis»; va «roboranda», e il re paga «de nostro cubiculo». È il rinforzo di un edificio in piedi, non un cantiere da zero:
@@ -1024,7 +1041,7 @@ teatro493.seq.citta=true;      // il ponteggio del teatro è stato della città:
    Qui, sul Palatino davanti al palazzo: carri carichi di bronzo e d'oro, uomini che portano fuori pezzi di bronzo, un mucchio di bottino a terra, le tre prigioniere fra le guardie.
    Che cosa fosse il bronzo Procopio non lo dice: statue, porte, arredi, tegole sono possibili, e le forme qui sono generiche; posto, numeri e colori sono uno schema.
    La regia va dal palazzo al Campidoglio (il mezzo tetto di Giove) e poi alla fila verso Porto. */
-var palazzo455=(function(){
+var palazzo455=pigraV('palazzo455',454.6,456,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var r5=RM.casuale(455), B=new RM.Costruttore(), cx=20.18, cz=33.79, i, x, z, VAND=C.grigio;      // 4 dicembre 2026 (giro 2): spostata con la Domus Flavia rimessa sui resti, 30 m davanti alla sua fronte nord-est (prima 18,5; 35,5, che ora cadeva dentro il palazzo)
   for(i=0;i<10;i++){ x=cx-2.2+i*.75; z=cz+(i%2)*.5-(i>5?(i-5)*.5:0); carro(B,x,z,H(x,z),2.4+(r5()-.5)*.3,i%3===1?C.oro:P.bronzo); }      // i carri, in fila verso la discesa al Foro
   for(i=0;i<16;i++){ x=cx-2.6+r5()*5; z=cz-1.6+r5()*.9; B.scatola(.12+r5()*.12,.05+r5()*.12,.1+r5()*.14,x,H(x,z),z,r5()<.3?C.oro:P.bronzo,r5()*3); }      // il mucchio del bottino: pezzi di bronzo e d'oro, di forma generica
@@ -1041,16 +1058,17 @@ var palazzo455=(function(){
   var stretto=window.innerWidth<700, VP=stretto?mira(cx+1.2,cz+2.7,[cx+14.2,H(cx,cz)+8,cz-10.3]):mira(cx+3.2,cz+3.4,[cx+16.2,H(cx,cz)+8,cz-9.6]), VG=mira(-29,0,[-13,22,-15]);      // più larghe (24 novembre 2026): il palazzo intero, il tempio intero; VP spostata il 25 novembre di 4 unità perché Eudossia e le figlie non finiscano sotto la didascalia
   var o=sequenza({fine:16, attesa:1.8, disegna:function(){}, visibile:function(){ return g.visible; },
     righe:[[0,'1 · Il palazzo imperiale spogliato'],[4.5,'2 · Il tetto di Giove Capitolino'],[10,'3 · Il bottino scende alle navi']],
-    azioni:[[4.5,function(){ var v=inquadra(VG); RM.volaA(v.t,v.c,2.4); }],[10,function(){ var v=inquadra(vandali455.vista); RM.volaA(v.t,v.c,2.6); }]]});
+    azioni:[[4.5,function(){ var v=inquadra(VG); RM.volaA(v.t,v.c,2.4); }],[10,function(){ var v=inquadra(pronta(vandali455).vista); RM.volaA(v.t,v.c,2.6); }]]});
   return {g:g, da:454.6, a:456, seq:o, vista:VP, eudossia:[pz[0],H(pz[0],pz[1]),pz[1]]};
-})();
-ANIMA[455]=function(){ avvia(palazzo455.seq); };
+});
+var VISTA455=(function(){ var cx=20.18, cz=33.79; return window.innerWidth<700?mira(cx+1.2,cz+2.7,[cx+14.2,H(cx,cz)+8,cz-10.3]):mira(cx+3.2,cz+3.4,[cx+16.2,H(cx,cz)+8,cz-9.6]); })();      // VP di sopra, all'apertura (la regia la vuole prima della scena)
+ANIMA[455]=function(){ avvia(pronta(palazzo455).seq); };
 
 /* ---------- 663: Costante II porta via il bronzo ----------
    Liber Pontificalis, vita di Vitaliano (Duchesne I p. 343, letto sul testo il 23 novembre 2026): «Omnia quae erant in aere ad ornatum civitatis deposuit, sed et ecclesiam beatae Mariae
    ad Martyres, quae de tegulis aereis erat, discooperuit et in regia urbe cum alia diversa quas deposuerat direxit». Qui: uomini sulla cupola del Pantheon che tolgono le tegole,
    le tegole a terra davanti al portico e i carri verso il Tevere, dove le aspetta una barca (la strada e la barca sono uno schema: la fonte dice solo che le mandò a Costantinopoli). */
-var costante663=(function(){
+var costante663=pigraV('costante663',662.6,664,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), cx=-70, cz=-68, y0=H(cx,cz), i, a, r, x, z;
   vicine(B,'663',[cx,cz-3],function(){
   for(i=0;i<40;i++){ a=rnd()*6.283; r=.7+rnd()*1.45; x=cx+Math.cos(a)*r; z=cz+Math.sin(a)*r; uomo(B,x,z,y0+3.6+2.24*.44*Math.sqrt(1-r*r/(2.24*2.24))-.03,C.tunica,null,a); }
@@ -1062,7 +1080,7 @@ var costante663=(function(){
   for(i=0;i<6;i++) uomo(B,F.x-d[0]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,F.z-d[1]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,H(F.x-d[0]*6.8,F.z-d[1]*6.8),C.tunica,null,rv);
   });
   return {g:maglia(B), da:662.6, a:664};
-})();
+});
 
 /* ---------- 852: Leone IV benedice le mura nuove ----------
    Liber Pontificalis, vita di Leone IV, 72-73 (Duchesne II pp. 123-124, letto sul testo il 23 novembre 2026): vescovi, sacerdoti e tutti gli ordini del clero «per totum murorum
@@ -1506,6 +1524,7 @@ function corona800(){
     q.push({g:palla3(.012,Math.sin(a+.39)*.1,.04,Math.cos(a+.39)*.1,1,1.4,1,8,6),col:oroC}); }
   var m=new THREE.Mesh(fondi(q),matR('oro')); m.castShadow=true; g.add(m); return g;
 }
+var FIGLI800_0=RM.scene.children.length;      // da qui gli oggetti dell'interno: chiusa la scena, la scheda grafica li lascia (si veda chiudiScena)
 var interno800=(function(){
   var pie=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='pietro'; })[0]; if(!pie||!pie.g||!pie.mat) return null;
   var gy=pie.g.position.y, X0=pie.x, Z0=pie.z, teg=null, i, j;
@@ -1892,9 +1911,9 @@ var interno800=(function(){
     L.forEach(function(m){ m.visible=true; });
     try{ if(RM.prepara) RM.prepara(conTaglio.concat(L,pf.map(function(q){ return q[0]; })),true); else RM.renderer.compile(RM.scene,RM.camera); }catch(e){}      // 27 novembre 2026, notte: renderer.compile preparava i programmi di tutta la scena con chiavi diverse da quelle del disegno (sul banco 1,2 secondi di compilazioni che poi non servivano, e quelle vere arrivavano lo stesso dentro la scena): ora si disegnano davvero, una volta, solo queste cose (RM.prepara in js/base.js)
     L.forEach(function(m,i){ m.visible=prima[i]; }); pf.forEach(function(q){ q[0].visible=q[1]; }); }
-  return {mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
+  return {figli:RM.scene.children.slice(FIGLI800_0), mostra:mostra, taglio:taglio, posa:posa, VE:VE, regia:regia, compila:compila, pos:pos, Y:Y, X0:X0, Z0:Z0, chiave:chiave, ritratti:{carlo:rC, papa:rP, figlio:rF}, corona:corona, attivo:function(){ return acceso; }, k:function(){ return kT; }};
 })();
-var carlo800=(function(){
+var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV); l'interno di San Pietro (interno800) resta costruito all'apertura
   var B=new RM.Costruttore(), i, x, z, e=Math.PI/2, Z=-108.1, franco=RM.col(0x3e5f7a), zA=V800.zAsse, CO=V800.CORSIA;      // e: rivolti a est, verso chi arriva
   INVERNO=true;      // 24 novembre: la folla col mantello
   /* le persone (24 novembre 2026): prima il papa e il clero sui gradini, poi Carlo, le bandiere e i capi, poi il seguito, poi i gruppi lungo il portico.
@@ -2033,7 +2052,12 @@ var carlo800=(function(){
   INVERNO=false;
   var v0=inquadra(0);
   return {g:g, tutte:tutte, seq:o, da:799.6, a:801, vista:{t:[v0.t[0],v0.t[2]],c:v0.c}, carlo:function(){ return posC; }, T2:T2, FINE:ARR};      // FINE: la fine del primo tempo, Carlo in cima ai gradini
-})();
+});
+carlo800.T2=24+3; carlo800.FINE=24+2.6;      // FINE+3 e FINE+2,6 di sopra (FINE=24): servono prima della scena (le ombre e le viste ferme dell'800); la scena li riscrive uguali
+/* la vista dell'arrivo, all'apertura (la regia la vuole prima della scena): inquadra(0) di sopra, con gli stessi conti (la prova p1b la confronta con quella della scena) */
+var VISTA800=(function(){ var via=spezzata(V800.L), LUN=via(0).lung, SAG=quotaSu('pietro',-244,-108), p=via(Math.max(0,53.2-.7)/LUN,0), d=RM.distFiume(p.x,p.z);
+  var sul=(p.x>-248 && p.x<-242.6 && Math.abs(p.z+108)<3.6)?SAG:-1e9, y0=(d<7.5?.66:Math.max(p.y,.66-(d-7.5)*.33,sul))+.06, f=RM.fattoreVista(), o=[5.0,2.1,1.3];
+  return {t:[p.x,p.z], c:[p.x+o[0]*f,y0+o[1]*f,p.z+o[2]*f]}; })();
 /* Con meno animazioni (24 novembre 2026, poi 25 per il secondo tempo): tre viste ferme, l'arrivo, dopo otto secondi la corona in primo piano, dopo sedici la navata */
 /* Le ombre dell'800 (25 novembre 2026; l'utente, sull'iPhone: «evitando che l'ombra faccia effetto flash»). Mentre la scena gira il riquadro della mappa delle ombre
    sta fermo (RM.ombraFissa, js/base.js) e la mappa si rifà una volta per tempo: attorno a tutta la strada del corteo, da ponte Elio ai gradini, finché la vista è larga;
@@ -2051,13 +2075,14 @@ RM.frame.push(function(){
   else RM.ombraFissa(null);
 });
 var meno800=null;
-RM.prova800={seq:carlo800.seq, T2:carlo800.T2, FINE:carlo800.FINE, interno:interno800, lumi:LUMI800};      // per le prove senza finestra (catture della sequenza): a che punto è la scena
+RM.prova800={get seq(){ return pronta(carlo800).seq; }, T2:carlo800.T2, FINE:carlo800.FINE, interno:interno800, lumi:LUMI800};      // per le prove senza finestra (catture della sequenza): a che punto è la scena (la scena si costruisce se manca)
 /* per la prova delle scene sul telefono (js/prova-scena.js, ?prova=scena&anno=800): fa partire la scena animata di un anno come la regia, e dice a che punto è */
 RM.scenaProva={ avvia:function(anno){ fermaTutte(); var f=ANIMA[anno]; if(!f) return false; f(); return true; }, finisci:fermaTutte,      // finisci: tutte le scene al loro quadro (js/prova-cause.js)
   corrente:function(){ return corrente || SEQ.filter(function(o){ return o.t!=null && o.t<o.fine; })[0] || null; }, anni:function(){ return Object.keys(ANIMA).map(Number); } };
 /* una scena animata è in corso (e si vede): js/base.js tiene ferma la qualità finché dura (si veda giudica) */
 RM.scenaInCorso=function(){ for(var i=0;i<SEQ.length;i++){ var o=SEQ[i]; if(o.t!=null && o.t<o.fine && o.visibile()) return true; } return false; };
 ANIMA[800]=function(){
+  pronta(carlo800);
   if(MENO && interno800){ fermaTutte(); carlo800.seq.disegna(carlo800.FINE); meno800={t:0}; return; }
   if(interno800) interno800.compila();
   avvia(carlo800.seq);
@@ -2078,7 +2103,7 @@ if(S852) ANIMA[852]=function(){ avvia(S852.seq); };
    ubi constituerant; ibique ex navibus examinantes equestres ecclesiam beati Petri … invaserunt»; i Romani, «sine capite positi», li affrontano armati «campo qui dicitur Neronis»
    (il testo si interrompe qui). Qui: una ventina di navi ormeggiate sulla riva destra, sotto il Borgo (il punto d'approdo non è detto: schema), i cavalieri sbarcati e quelli
    attorno alla basilica, e la milizia romana schierata nel campo di Nerone, a nord del Vaticano. I fuochi stanno in EVENTI. */
-var saraceni846=(function(){
+var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), curva=RM.curvaFiume, i, k, q, tg, n, x, z, scuro=RM.col(0x3b3632), vela=RM.col(0xd9d0bd);
   var t0=0, m=1e9; for(k=0;k<=2400;k++){ q=curva.getPoint(k/2400); var d0=Math.hypot(q.x+176,q.z+86); if(d0<m){ m=d0; t0=k/2400; } }
   /* le navi: ognuna una maglia a sé, perché all'arrivo della tappa risalgono il Tevere da valle fino all'ormeggio (23 novembre 2026, l'utente: «fai vedere prima la flotta saracena che
@@ -2100,17 +2125,17 @@ var saraceni846=(function(){
   });
   for(i=0;i<5;i++) insegna(B,-243+i*3.5,-130.6,H(-243+i*3.5,-130.6),C.rosso,.42);
   var g=maglia(B); navi.forEach(function(nv){ g.add(nv.m); });      // le navi seguono la scena: visibili solo nell'anno della tappa
-  return {g:g, da:845.6, a:847, navi:navi, posa:posa};
-})();
-/* l'arrivo: la vista vola sul Borgo (circa due secondi), poi le navi risalgono il fiume in nove secondi; la scena (cavalieri, milizia) compare quando sono ormeggiate.
-   Con meno animazioni niente viaggio: le navi sono già all'ormeggio */
+  /* l'arrivo: la vista vola sul Borgo (circa due secondi), poi le navi risalgono il fiume in nove secondi; la scena (cavalieri, milizia) compare quando sono ormeggiate.
+     Con meno animazioni niente viaggio: le navi sono già all'ormeggio. Dal 24 novembre 2026 è una sequenza (in testa al file): parte con la regia e il suo tempo si ferma quando la scena non si vede;
+     dall'11 dicembre 2026 nasce con la scena (pigraV) */
+  var seq846=sequenza({fine:9, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']], disegna:function(t){
+    var k=t/9, e=1-Math.pow(1-k,3);
+    navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); });
+    g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
+  return {g:g, da:845.6, a:847, navi:navi, posa:posa, seq:seq846};
+});
 var VIAGGIO=.05;      // quanto più a valle partono, in frazione del fiume (circa 70 m)
-/* dal 24 novembre 2026 è una sequenza (in testa al file): parte con la regia e il suo tempo si ferma quando la scena non si vede */
-var seq846=sequenza({fine:9, attesa:1.8, visibile:function(){ return saraceni846.g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']], disegna:function(t){
-  var k=t/9, e=1-Math.pow(1-k,3);
-  saraceni846.navi.forEach(function(nv,j){ saraceni846.posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); });
-  saraceni846.g.material.visible=k>=1; saraceni846.g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
-ANIMA[846]=function(){ avvia(seq846); };
+ANIMA[846]=function(){ avvia(pronta(saraceni846).seq); };
 
 /* ---------- 546: Totila entra da porta Asinaria ----------
    Procopio VII 20: di notte quattro Isauri della guardia aprono la porta Asinaria e i Goti entrano; VII 22 e il continuatore di Marcellino Comes (a. 547): la città svuotata, incendi soprattutto
@@ -2625,7 +2650,7 @@ var tombe=TOMBE.map(function(t,it){
 });
 /* 476: una sepoltura in corso nella valle del Colosseo (l'utente: «magari una fossa aperta con due persone»): la fossa scura, la terra ammucchiata accanto, il morto avvolto
    nel lenzuolo e due uomini, uno con la pala. Solo nell'anno della tappa; è uno schema: le fonti dicono che si seppelliva lì, non come. */
-var sepoltura476=(function(){
+var sepoltura476=pigraV('sepoltura476',475.6,477,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), x=SEP[0], z=SEP[1], ry=.35, y=(RM.hSuolo||RM.h)(x,z)+.02, buio=RM.col(0x2a2219), terra=RM.col(0x6a5a46);
   B.dentro(x,y,z,ry,function(B){
     B.scatola(.22,.006,.08,0,0,0,buio);                                                       // la fossa aperta
@@ -2636,7 +2661,7 @@ var sepoltura476=(function(){
   B.scatola(.01,.17,.01,x-.12,y,z+.04,P.tronco);                                            // la pala
   var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:475.6, a:477};
-})();
+});
 
 /* ---------- 756: i dintorni devastati ----------
    La didascalia (EVENTI assedio756 in js/dati.js) dice che i Longobardi di Astolfo «devastano i dintorni»; le fonti lette non dicono dove né come (24 novembre 2026, l'utente:
@@ -2688,9 +2713,10 @@ var inverno800=(function(){
 var modScena=function(anno){
   if(chiesta && Math.abs(anno-chiesta.anno)>1.5) chiudiScena(true);      // un salto d'anno («Prima e dopo», itinerario, linea del tempo) chiude la scena chiesta
   var vu=voluta();      // le figure solo se chieste (vedi «scene su richiesta»)
+  if(vu && !RM.inViaggio) PIGRE.forEach(function(s){ if(!s.auto && !s.fatta && anno>=s.da && anno<s.a) costruisci(s); });      // quelle che mancano, nell'ordine del file (si veda pronta)
   [milvio,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(s.fa) accendi(s,v); else s.g.visible=v; });      // s.fa: una scena costruita quando serve (si veda «scene a richiesta»)
   [teatro493,casali756].forEach(function(s){ s.g.visible=anno>=s.da&&anno<s.a; });      // stati della città: il ponteggio del teatro, i casali bruciati (automatici)
-  [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
+  [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(!s.fatta){ s.acceso=false; return; } if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
   if(interno800 && !carlo800.acceso){ interno800.mostra(false); interno800.taglio(0); meno800=null; breve(null); }      // fuori dall'800 San Pietro torna intera (e la didascalia torna intera)
   macchie756(RM.sfuma(755.6,756,anno)*(1-RM.sfuma(757,760,anno)));
   tombe.forEach(function(s){ s.g.visible=anno>=s.da; });
@@ -2721,11 +2747,11 @@ var CAPI=[
   {nome:'Cavalieri di Costantino', corto:'Costantino', gruppo:true, riga:'Incalzano da nord; Costantino stesso non si vede. Il rosso è un colore di comodo.', vis:function(){ return !!fuga312.acceso; }, p:function(){ return fuga312.cavalieri(); }},
   {nome:'Costanzo II', riga:'Seduto solo sul carro d’oro, fra i draghi di porpora sulle aste e la doppia fila di armati (Ammiano XVI 10).', vis:function(){ return vede(corteo); }, p:function(){ return [carro357[0],H(carro357[0],carro357[1])+.07,carro357[1]]; }, su:.22},
   {nome:'Campo di Alarico', corto:'Alarico', gruppo:true, riga:'Procopio: Alarico si era accampato qui, davanti a porta Salaria, all’inizio dell’assedio. Forma e misure del campo sono uno schema.', vis:function(){ return !!S410.acceso; }, p:function(){ return S410.campo; }, su:.5},
-  {nome:'Eudossia', riga:'L’imperatrice, portata via prigioniera con le figlie Eudocia e Placidia (Procopio III 5).', vis:function(){ return palazzo455.g.visible; }, p:function(){ return palazzo455.eudossia; }},
+  {nome:'Eudossia', riga:'L’imperatrice, portata via prigioniera con le figlie Eudocia e Placidia (Procopio III 5).', vis:function(){ return !!(palazzo455.g&&palazzo455.g.visible); }, p:function(){ return palazzo455.eudossia; }},
   {nome:'Goti di Totila', corto:'Totila', gruppo:true, riga:'Entrano di notte da porta Asinaria, aperta da quattro soldati isauri (Procopio VII 20).', vis:function(){ return vede(totila546); }, p:function(){ var x=193.8-.93*6, z=75.8-.36*6; return [x,H(x,z),z]; }, su:.35},
   {nome:'Esercito di Narsete', corto:'Narsete', gruppo:true, riga:'Davanti al forte dei Goti attorno al mausoleo di Adriano (Procopio VIII 33). Lo schieramento è uno schema.', vis:function(){ return !!(fortino552.g2&&fortino552.g2.visible); }, p:function(){ var x=-164.5, z=-127.3; return [x,H(x,z),z]; }, su:.4},
-  {nome:'Carlo, re dei Franchi', corto:'Carlo', riga:'24 novembre: arriva a cavallo, scende e sale i gradini; il papa lo accoglie col clero (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && carlo800.g.visible; }, p:function(){ return carlo800.carlo(); }, su:.26},
-  {nome:'Leone III', corto:'Leone III', riga:'Il papa, sui gradini di San Pietro con il clero e i vescovi (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && carlo800.g.visible; },
+  {nome:'Carlo, re dei Franchi', corto:'Carlo', riga:'24 novembre: arriva a cavallo, scende e sale i gradini; il papa lo accoglie col clero (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && !!carlo800.g && carlo800.g.visible; }, p:function(){ return carlo800.carlo(); }, su:.26},
+  {nome:'Leone III', corto:'Leone III', riga:'Il papa, sui gradini di San Pietro con il clero e i vescovi (Annali dei Franchi, 800).', vis:function(){ return !!carlo800.acceso && !!carlo800.g && carlo800.g.visible; },
     p:function(){ if(quotaLeone3==null) quotaLeone3=quotaSu('pietro',-247.1,-108.1); return [-247.1,quotaLeone3,-108.1]; }},
   {nome:'Carlo', riga:'25 dicembre: davanti alla confessione di Pietro si alza dalla preghiera, e Leone III gli posa la corona sul capo (Annali dei Franchi, 801).', vis:dentro800, p:function(){ return interno800.pos.carlo; }, lontano:30, vicino:1.1, su:.2},
   {nome:'Leone III', riga:'Lo incorona «con le sue mani» (Liber Pontificalis), poi gli rende omaggio come agli antichi imperatori (Annali dei Franchi).', vis:dentro800, p:function(){ return interno800.pos.papa; }, lontano:30, vicino:1.1, su:.2},
@@ -2812,7 +2838,7 @@ var perId={}; (RM.MONUMENTI||[]).forEach(function(m){ perId[m.id]=m; });
 /* 24 novembre 2026: al ponte Milvio da nord, dietro la cavalleria di Costantino, verso i ponti e la città (prima da sud verso nord: dietro la scena c'era il bordo del disegno);
    il corteo dell'800 parte dalla testata di ponte Elio sulla riva sinistra, e la vista lo segue (RM.segui); il 756 da sopra le mura del Castro Pretorio verso nord-est (dal 24 novembre 2026 più vicino ai casali);
    l'846 (24 novembre 2026) da est, oltre il fiume: le navi in primo piano, i cavalieri verso San Pietro, la basilica dietro (prima le navi restavano sotto l'inquadratura) */
-var VISTE={ milvio:fuga312.vista, carlo800:carlo800.vista, assedio756:{t:[158,-284],c:[124,36,-196]}, fortino552:{t:[-163,-126],c:[-131,30,-90]}, corteo:{t:carro357,c:[carro357[0]+20,24,carro357[1]+24]},
+var VISTE={ milvio:VISTA312, carlo800:VISTA800, assedio756:{t:[158,-284],c:[124,36,-196]}, fortino552:{t:[-163,-126],c:[-131,30,-90]}, corteo:{t:carro357,c:[carro357[0]+20,24,carro357[1]+24]},
   assedio472:{t:[-158,-109],c:[-122,44,-62]},      /* centrata sul mausoleo di Adriano e su ponte Elio, dove avviene lo scontro (23 novembre 2026, richiesta dell'utente); il campo resta a sinistra */
   prigionieri593:null, trionfo274:{t:[8,8],c:[44,26,44]}, saraceni846:{t:[-188,-93],c:[-147,26,-117]}, totila546:{t:[190,74],c:[218,16,96]} };      // il trionfo: dal Palatino verso il Campidoglio      // il campo vaticano e ponte Elio; la Flaminia fuori porta
 /* Inquadrature aggiunte il 24 novembre 2026 (l'utente: la camera non deve finire addosso a un muro, e la cosa raccontata deve stare al centro e abbastanza grande).
@@ -2829,10 +2855,10 @@ function mira(gx,gz,c){
   return {t:[x,z], c:c};
 }
 function aTerra(gx,gz,dx,dy,dz){ return mira(gx,gz,[gx+dx, H(gx,gz)+dy, gz+dz]); }      // camera spostata di dx, dz e alta dy sopra il suolo del punto a terra
-VISTE.sacco410=S410.vista;
-VISTE.sacco455=palazzo455.vista;
+VISTE.sacco410=VISTA410;
+VISTE.sacco455=VISTA455;
 VISTE.teodorico493=teatro493.vista;
-VISTE.prigionieri593=mira(prigionieri593.vista.g[0],prigionieri593.vista.g[1],prigionieri593.vista.c);
+VISTE.prigionieri593=mira(VISTA593.g[0],VISTA593.g[1],VISTA593.c);
 VISTE.tombe476=aTerra(51.1,37.2,2.4,1.6,3.3);
 VISTE.pantheon609=vicino(-70,-72.5,5.6,6.2,-11.4);
 VISTE.leonina852=mira(-236,-117,[-224,RM.h(-233,-121)+6.2,-134.5]);      // da fuori, a nord-est: il cammino delle mura con la processione, porta San Pellegrino, San Pietro dietro
@@ -2842,6 +2868,11 @@ VISTE.colosseo852=S852&&S852.vista||VISTE.leonina852;      // 852: prima il Colo
    elemento ('n', 'ne', 'e', 'se', 's', 'so', 'o', 'no': il lato da cui si guarda); quota e distanza sono quelle di prima. */
 var LATI={n:[0,-1],s:[0,1],e:[1,0],o:[-1,0],ne:[.6,-.8],no:[-.6,-.8],se:[.6,.8],so:[-.6,.8]}, LATO0=[-.395,.919];
 function fissa(x,z,d,lato){ var u=LATI[lato]||LATO0, y=RM.h(x,z)+1; return {t:[x,z], c:[x+u[0]*d*.82, y+d*.56, z+u[1]*d*.82]}; }
+/* Scena non chiesta (11 dicembre 2026, notte, riserva 1068): nel 593 la vista delle figure guardava da 15 m un tratto vuoto della Flaminia, nell'800 da 54 m i gradini di San Pietro
+   senza il corteo. Senza la scena la vista va sullo stesso luogo dallo stesso lato, ma da lontano (distanza in unità, alta come quelle di fissa); col bottone torna quella stretta. */
+var LARGHE={prigionieri593:30, carlo800:'pietro'};      // 800: la vista delle figure parte da ponte Elio, dove il corteo comincia; senza la scena si va su San Pietro, il luogo della tappa (la vista del 330 e del 727)
+function largo(v,d){ if(typeof d==='string') return vista(d)||v; var t=v.t, dx=v.c[0]-t[0], dz=v.c[2]-t[1], l=Math.hypot(dx,dz)||1, y=RM.h(t[0],t[1])+1;
+  if(Math.hypot(dx,v.c[1]-y,dz)>=d) return v; return {t:t, c:[t[0]+dx/l*d*.82, y+d*.56, t[1]+dz/l*d*.82]}; }
 var portata=false;                                                                      // la vista ce l'ha portata la regia
 function scena(){ var s=document.getElementById('scene'); return s?s.getAttribute('data-vista'):null; }
 function vista(v){
@@ -2856,14 +2887,14 @@ function vista(v){
    e la scena, come prima all'arrivo. Il segnale è quello dei fuochi: RM.passoCarta (js/eventi.js), chiamato da js/mappa.js. Se la regia della carta si ferma prima
    (un tocco sulla carta) la scena parte subito; un passo della barra «Passo per passo» la rimette in attesa (408, 409) o la fa ripartire (410).
    Non aspetta: con meno animazioni, a tutto schermo, sul telefono (la carta non si vede accanto alla città), con l'attesa del via della carta (la regia non gira) e nelle prove ferme. */
-var ASPETTA={410:S410.seq}, RIGA_ATTESA='La scena di Roma parte quando la carta arriva al 410', inAttesa=null, tappaOra=null;
+var ASPETTA={410:function(){ return pronta(S410).seq; }}, RIGA_ATTESA='La scena di Roma parte quando la carta arriva al 410', inAttesa=null, tappaOra=null;
 function cartaGuida(){
   if(MENO || FERMA!=null || document.body.classList.contains('roma-grande') || window.innerWidth<=1000) return false;
   var m=document.getElementById('mappa'); return !!(m && m.offsetWidth>0);
 }
 function attesa(t){
   if(inAttesa) inAttesa.seq.attende=false; inAttesa=null; if(!t) return;
-  var o=ASPETTA[t.anno]; o.attende=true; inAttesa={t:t,seq:o};
+  var o=ASPETTA[t.anno](); o.attende=true; inAttesa={t:t,seq:o};      // la scena si costruisce se manca (pigraV)
   fermaTutte(); quadro(o);                                                               // anche una scena già partita torna al quadro di prima del sacco
   if(portata && RM.vistaInsieme){ if(RM.controlli) RM.controlli.minDistance=16; RM.vistaInsieme(); portata=false; }
 }
@@ -2905,7 +2936,8 @@ function regia(t,modo){
   if(modo==null && aspettaCarta(t)) return;                                              // 410: volo e scena aspettano il passo della carta
   var ev=null; (D.EVENTI||[]).forEach(function(e){ if(!ev && Math.floor(e.da)===t.anno && !t.intermezzo) ev=e; });
   var v=ev?vista(ev.vista):null;
-  if(v&&v.t) v=inquadra(v);                                                              // sul telefono in piedi la camera si allontana, e guarda un poco più in basso
+  if(modo===false && v && v.t && ev && LARGHE[ev.vista]) v=largo(v,LARGHE[ev.vista]);      // scena non chiesta: dove la vista stretta guarda le figure, quella larga del luogo (riserva 1068)
+  if(v&&v.t) v=inquadra(v);                                                             // sul telefono in piedi la camera si allontana, e guarda un poco più in basso
   if(modo!==false || CITTA_ANIMA[t.anno]) anima(t);                                      // la scena animata parte con la regia: il suo tempo comincia dopo il volo (gli eventi della città anche senza scena)
   /* La distanza minima dei controlli (16 unità, 160 m: js/base.js) riportava indietro, lungo la stessa linea, ogni camera più vicina: nel 593 la regia chiedeva 90 m
      e la camera finiva dentro la torre di porta Flaminia (24 novembre 2026). Per un'inquadratura più vicina la distanza minima scende finché si resta in quella tappa. */
@@ -2924,14 +2956,19 @@ var costruendo=null, ultimaAttesa=null, btnScena=null, btnRivedi=null, veloEl=nu
 function sceneDi(t){ if(!t||t.intermezzo) return []; return SCENE_T.filter(function(s){ return inAnno(s,t.anno); }); }
 function lascia(s){      // la scena torna da costruire: via dalla città, geometrie liberate, parti delle persone tolte
   if(s.auto) return; var forme=new Set(Object.keys(BASI).map(function(k){ return BASI[k]; }));
-  [s.g,s.g2].forEach(function(g){ if(!g) return; if(g.parent) g.parent.remove(g); g.traverse(function(o){ if(o.geometry && !forme.has(o.geometry)) o.geometry.dispose(); }); });
+  (s.figli||[]).concat([s.g,s.g2]).forEach(function(g){ if(!g) return; if(g.parent) g.parent.remove(g); g.traverse(function(o){ if(o.geometry && !forme.has(o.geometry)) o.geometry.dispose();
+    [].concat(o.material||[]).forEach(function(m){ if(m.map && m.map.isDataTexture && m.map!==TEX_APPOGGIO) m.map.dispose(); }); }); });      // pigraV: tutto ciò che è nato con lei; le trame fatte a mano (la schiuma del 312), non quella comune dell'appoggio
+  (s.seqs||[]).forEach(function(o){ var i=SEQ.indexOf(o); if(i>=0) SEQ.splice(i,1); if(corrente===o) corrente=null; });      // le sue sequenze escono dalla regia
+  (s.rm||[]).forEach(function(q){ if(q[2]) RM[q[0]]=q[1]; else delete RM[q[0]]; });      // RM com'era prima di lei
+  if(RM.riquadri && RM.riquadri.lascia) (s.figli||[]).concat([s.g,s.g2]).forEach(function(g){ if(g) RM.riquadri.lascia(g); });      // le copie per zona delle sue maglie a istanze (js/base.js) restavano nella città
   Object.keys(PARTI).forEach(function(k){ PARTI[k]=PARTI[k].filter(function(q){ return q.di!==s; }); if(!PARTI[k].length) delete PARTI[k]; });
   var i=daCostruire.indexOf(s); if(i>=0) daCostruire.splice(i,1);
   (s.basi||[]).forEach(function(k){ if(BASI[k]){ BASI[k].dispose(); delete BASI[k]; } }); (s.sagome||[]).forEach(function(k){ if(SAGOME[k]){ SAGOME[k].dispose(); delete SAGOME[k]; } });      // le forme nate con lei
-  var tieni={nome:1,da:1,a:1,fa:1,auto:1,finestra:1}; for(var k in s) if(!tieni[k]) delete s[k]; s.g=null; s.fatta=false; }
+  var tieni={nome:1,da:1,a:1,fa:1,auto:1,finestra:1,T2:1,FINE:1}; for(var k in s) if(!tieni[k]) delete s[k]; s.g=null; s.fatta=false; }
 function chiudiScena(cambio){
-  chiesta=null; fermaTutte(); if(!cambio && window.RM_pagina) modScena(RM_pagina.annoOra());
+  var era=chiesta; chiesta=null; fermaTutte(); if(!cambio && window.RM_pagina) modScena(RM_pagina.annoOra());
   PIGRE.forEach(function(s){ if(!s.auto && (s.fatta||s.it)) lascia(s); });
+  if(era && era.anno===800 && interno800 && !interno800.attivo()) { interno800.figli.forEach(function(o){ o.traverse(function(m){ if(m.geometry) m.geometry.dispose(); }); }); interno800.liberato=true; }      // l'interno di San Pietro resta costruito (riserva 1066), ma la scheda grafica lo lascia: lo ricarica three quando si rivede
   assegna(); segna(); }
 function chiedi(){
   var t=tappaOra; if(!t || costruendo || chiesta===t || !sceneDi(t).length) return;
@@ -2940,7 +2977,8 @@ function chiedi(){
   function giro(){
     if(tappaOra!==t){ costruendo=null; mostraVelo(false); L.forEach(function(s){ if(!s.fatta) lascia(s); }); segna(); return; }      // cambiata tappa a metà: si lascia tutto
     for(var i=0;i<L.length;i++) if(!L[i].fatta){ passo(L[i],30); requestAnimationFrame(giro); return; }
-    L.forEach(function(q){ [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // i programmi, prima di togliere il velo
+    if(t.anno===800 && interno800 && interno800.liberato && RM.prepara){ RM.prepara(interno800.figli,null,true); interno800.liberato=false; }      // l'interno di San Pietro, lasciato dalla scheda grafica alla chiusura di prima: torna su dietro il velo
+    L.forEach(function(q){ if(q.figli){ if(RM.prepara) RM.prepara(q.figli,null,true); return; } [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // pigraV: tutte le sue parti in un disegno di prova solo      // i programmi, prima di togliere il velo
     ultimaAttesa=Math.round(performance.now()-t0); costruendo=null; chiesta=t; modScena(RM_pagina.annoOra()); mostraVelo(false); segna();
     fermaTutte(); if(document.body.classList.contains('roma-grande')) anima(t); else regia(t,'subito'); }
   if(L.length) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro

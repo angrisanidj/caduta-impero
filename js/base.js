@@ -2139,7 +2139,9 @@ RM.riquadri=(function(){
   };
   var vecchioDopo=scene.onAfterRender;
   scene.onAfterRender=function(){ for(var i=0;i<salvati.length;i++) salvati[i].visible=true; salvati.length=0; if(vecchioDopo) vecchioDopo.apply(this,arguments); };
-  return { stato:function(){ return {maglie:cand.length, copie:conta.copie, usate:conta.usate, spento:SPENTO}; }, spegni:function(si){ SPENTO=!!si; if(si) cand.forEach(function(c){ c.copie.forEach(function(q){ if(q) q.visible=false; }); }); },
+  /* lascia(o): la maglia o esce dalla città (una scena delle tappe lasciata andare, js/scene-tappe.js): via le sue copie, come quando si rifanno più grandi (11 dicembre 2026, notte) */
+  function lascia(o){ for(var i=cand.length-1;i>=0;i--){ if(cand[i].o!==o) continue; cand[i].copie.forEach(function(q){ if(!q) return; scene.remove(q); var gv=q.geometry, nome; gv.index=null; for(nome in gv.attributes) if(!gv.attributes[nome].isInstancedBufferAttribute) delete gv.attributes[nome]; gv.dispose(); q.dispose(); }); cand.splice(i,1); } visti.delete(o); }
+  return { lascia:lascia, stato:function(){ return {maglie:cand.length, copie:conta.copie, usate:conta.usate, spento:SPENTO}; }, spegni:function(si){ SPENTO=!!si; if(si) cand.forEach(function(c){ c.copie.forEach(function(q){ if(q) q.visible=false; }); }); },
     /* spegni(true): per le prove prima e dopo nella stessa pagina */
     maglie:function(){ return cand.map(function(c){ return {gruppo:c.o.userData.gruppo, istanze:c.o.count, fermo:c.fermo, usa:!!c.usa, quota:c.quota, vis:c.o.visible, copie:c.copie.filter(function(q){ return q&&q.count; }).length}; }); } };
 })();

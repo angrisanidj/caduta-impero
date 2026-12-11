@@ -1350,6 +1350,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: senza richiesta la vista vola comunque sul luogo della scena, che è vuoto (1068); se chiudi la didascalia con la × il bottone sparisce con lei; sul telefono il bottone c'è solo a tutto schermo, come la didascalia; nell'800 senza scena la luce d'inverno non c'è più, e nel 410 non c'è la notte: da decidere se sono stato della città (1067); alcune pedine scure hanno colori diversi da prima per meno di 1/255, invisibili (1064).
 - Non provato: iPhone vero; Safari; il banco da telefono coi tempi veri (solo la configurazione «telefono» sul PC); il dito vero sul bottone.
 
+## 159. Altre scene su richiesta, e la memoria che torna (12 dicembre, notte)
+
+- **Che cosa è cambiato**: anche il ponte Milvio del 312, il sacco del 410, i Vandali del 455 e il palazzo di Eudossia, i prigionieri del 593, Costante II nel 663, il corteo dell'800, i Saraceni dell'846 e la sepoltura del 476 si costruiscono solo quando tocchi «Guarda la scena», dietro il velo, e chiudendo si liberano. All'apertura la pagina tiene in memoria 185 MB di geometrie invece di 198. Se chiudi la didascalia con la ×, il bottone «Guarda la scena» resta, piccolo, sopra la «i». Senza la scena, nel 593 la vista non si ferma più a 15 m da un tratto vuoto della Flaminia ma guarda la Flaminia con porta Flaminia e le mura da 300 m; nell'800 va su San Pietro invece che sul ponte Elio vuoto. Con la scena le viste sono quelle di prima.
+- **Dove guardare**: sul PC, 800: senza toccare nulla, la vista di San Pietro; poi «Guarda la scena»: il velo, poi la scena intera come prima (ponte Elio, gradini, interno); chiudi e riapri due volte. Lo stesso nel 312, 410, 455, 593, 846. Chiudi la didascalia con la × e tocca il bottone rimasto. Sull'iPhone: apri la pagina, 800 e 312 a tutto schermo, «Guarda la scena»: quanto dura il velo, e se dopo la scena la pagina resta in piedi.
+- **Non a posto**: col processore rallentato 4 volte il velo dell'800 dura 1,2 s e quello del 312 1,3 s, fermo (le scene si costruiscono in un pezzo, 1070); l'interno di San Pietro resta costruito all'apertura (1071); il file delle scene si scarica ancora tutto (1072); nell'800 con `scene=sempre` la camminata del corteo parte qualche decimo dopo HEAD (1073); 357 sul telefono arriva sulla piazza del Colosseo con poche persone, lasciato com'era.
+- **Non provato**: iPhone vero; Safari; il dito vero; il banco da telefono coi tempi veri.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
