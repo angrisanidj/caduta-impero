@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T00:59:22.450Z",
- "commit": "e9d9e85",
- "costruzione_ms": 24098,
+ "quando": "2026-12-11T01:48:57.960Z",
+ "commit": "e9288cb",
+ "costruzione_ms": 25825,
  "anni": {
   "235": {
    "anno": 235,
@@ -3685,7 +3685,7 @@
      "casi": []
     },
     "facce.monumenti": {
-     "n": 26,
+     "n": 25,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -3737,13 +3737,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -3828,6 +3821,13 @@
        "che": "Portico d'Ottavia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Portico d'Ottavia (54 m)"
+      },
+      {
+       "x": -638.7,
+       "z": -729,
+       "che": "Saepta Iulia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Pantheon (57 m)"
       }
      ],
      "tuttiCasi": [
@@ -3879,13 +3879,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -7408,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1663,
-    "strade": 596,
-    "piani": 164,
+    "prepara": 2253,
+    "strade": 753,
+    "piani": 283,
     "acquedotti": 13,
-    "appoggio": 105,
-    "scale": 63,
-    "ingressi": 55,
-    "ingombri": 546,
-    "facce": 182,
-    "gente": 171
+    "appoggio": 114,
+    "scale": 71,
+    "ingressi": 45,
+    "ingombri": 699,
+    "facce": 260,
+    "gente": 267
    },
    "dati": {
     "tappe": 59,
@@ -7432,13 +7425,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1880991,
-    "programmi": 66,
+    "triangoli": 1879457,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4080
+   "ms": 5563
   },
   "300": {
    "anno": 300,
@@ -11137,7 +11130,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 26,
+     "n": 25,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -11189,13 +11182,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -11280,6 +11266,13 @@
        "che": "Portico d'Ottavia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Portico d'Ottavia (54 m)"
+      },
+      {
+       "x": -638.7,
+       "z": -729,
+       "che": "Saepta Iulia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Pantheon (57 m)"
       }
      ],
      "tuttiCasi": [
@@ -11331,13 +11324,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -14860,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 1443,
-    "strade": 592,
-    "piani": 133,
+    "prepara": 1067,
+    "strade": 622,
+    "piani": 145,
     "acquedotti": 11,
-    "appoggio": 107,
-    "scale": 61,
-    "ingressi": 44,
-    "ingombri": 494,
-    "facce": 170,
-    "gente": 224
+    "appoggio": 115,
+    "scale": 66,
+    "ingressi": 42,
+    "ingombri": 504,
+    "facce": 183,
+    "gente": 218
    },
    "dati": {
     "tappe": 59,
@@ -14884,13 +14870,13 @@
    },
    "peso": {
     "disegni": 238,
-    "triangoli": 2104798,
-    "programmi": 66,
+    "triangoli": 2103264,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3834
+   "ms": 3544
   },
   "410": {
    "anno": 410,
@@ -18678,7 +18664,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 30,
+     "n": 29,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -18753,13 +18739,6 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
-      },
-      {
        "x": 704.9,
        "z": 9.4,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -18821,6 +18800,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
       }
      ],
      "tuttiCasi": [
@@ -18893,13 +18879,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -19445,16 +19424,16 @@
     }
    },
    "tempi": {
-    "prepara": 1656,
-    "strade": 633,
-    "piani": 204,
-    "acquedotti": 10,
-    "appoggio": 98,
-    "scale": 68,
-    "ingressi": 46,
-    "ingombri": 462,
-    "facce": 166,
-    "gente": 124
+    "prepara": 1581,
+    "strade": 626,
+    "piani": 173,
+    "acquedotti": 11,
+    "appoggio": 118,
+    "scale": 92,
+    "ingressi": 39,
+    "ingombri": 482,
+    "facce": 168,
+    "gente": 153
    },
    "dati": {
     "tappe": 59,
@@ -19469,13 +19448,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2193084,
+    "triangoli": 2191634,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3958
+   "ms": 3942
   },
   "550": {
    "anno": 550,
@@ -23510,7 +23489,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 28,
+     "n": 27,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -23576,13 +23555,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -23653,6 +23625,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       }
      ],
      "tuttiCasi": [
@@ -23718,13 +23697,6 @@
        "che": "Domus Tiberiana (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 704.9,
@@ -24455,16 +24427,16 @@
     }
    },
    "tempi": {
-    "prepara": 1314,
-    "strade": 466,
-    "piani": 139,
-    "acquedotti": 9,
-    "appoggio": 103,
-    "scale": 89,
-    "ingressi": 48,
-    "ingombri": 468,
-    "facce": 170,
-    "gente": 13
+    "prepara": 1152,
+    "strade": 430,
+    "piani": 199,
+    "acquedotti": 11,
+    "appoggio": 118,
+    "scale": 84,
+    "ingressi": 46,
+    "ingombri": 455,
+    "facce": 158,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -24479,13 +24451,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2800764,
+    "triangoli": 2800464,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3209
+   "ms": 3088
   },
   "800": {
    "anno": 800,
@@ -28658,7 +28630,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28717,13 +28689,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 37.6,
@@ -28801,6 +28766,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       }
      ],
      "tuttiCasi": [
@@ -28859,13 +28831,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 37.6,
@@ -29828,16 +29793,16 @@
     }
    },
    "tempi": {
-    "prepara": 1382,
-    "strade": 536,
-    "piani": 137,
-    "acquedotti": 10,
-    "appoggio": 94,
-    "scale": 57,
-    "ingressi": 50,
-    "ingombri": 463,
-    "facce": 163,
-    "gente": 15
+    "prepara": 1687,
+    "strade": 514,
+    "piani": 154,
+    "acquedotti": 11,
+    "appoggio": 114,
+    "scale": 95,
+    "ingressi": 83,
+    "ingombri": 482,
+    "facce": 175,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -29852,13 +29817,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 3062762,
+    "triangoli": 3062186,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3730
+   "ms": 4129
   },
   "852": {
    "anno": 852,
@@ -34122,7 +34087,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 28,
+     "n": 27,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -34181,13 +34146,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 37.6,
@@ -34265,6 +34223,13 @@
        "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Fori"
+      },
+      {
+       "x": 211.8,
+       "z": -666.1,
+       "che": "Terme di Costantino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Costantino"
       }
      ],
      "tuttiCasi": [
@@ -34323,13 +34288,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 629.3,
-       "z": 56.1,
-       "che": "Terme di Tito (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Tito (35 m)"
       },
       {
        "x": 37.6,
@@ -35731,16 +35689,16 @@
     }
    },
    "tempi": {
-    "prepara": 1436,
-    "strade": 489,
-    "piani": 146,
-    "acquedotti": 9,
-    "appoggio": 89,
-    "scale": 77,
-    "ingressi": 60,
-    "ingombri": 491,
-    "facce": 165,
-    "gente": 20
+    "prepara": 1268,
+    "strade": 518,
+    "piani": 136,
+    "acquedotti": 8,
+    "appoggio": 170,
+    "scale": 70,
+    "ingressi": 65,
+    "ingombri": 498,
+    "facce": 170,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
@@ -35755,18 +35713,18 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 3082422,
+    "triangoli": 3081738,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3816
+   "ms": 3863
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18072,
+  "ms": 17773,
   "errori": 0,
   "testi": []
  },

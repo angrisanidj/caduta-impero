@@ -854,6 +854,46 @@ function corpoTraiano(B){
       B.scatola(lw-.08,hx,2.1,cx,0,1.75,I).volta(2.1,Math.min(lw/2-.06,.85),cx,hx,1.75,I,PI/2).aperture(cx-lw/2+.1,2.8,cx+lw/2-.1,2.8,2,.5,.9,lw*.25); }
   }
 }
+/* Il corpo delle terme di Tito (11 dicembre 2026, terme, passo e; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, righe di Tito, §1, §12.2, §12.8.2; src/testi/topografia-fonti.md,
+   «Terme di Tito, forma»). Coordinate della voce (asse x 68,3; facciata nord a z -5,25, fine delle sale a 0,45; y 0 il ripiano). Pianta di Palladio (tavola V di Bertotti Scamozzi;
+   la stessa riportata da Lanciani sulla tavola 30): a nord le due palestre, cortili chiusi da ARCATE SU PILASTRI («non sono ornati con Colonne, ma circondati da Archi, la proporzione
+   dei quali è due larghezze e ½»), portici alti 7,8 m (tav. VI, sez. b, «P. 22 4»); fra loro la sala centrale, col colmo a 25 m (sez. b, «P. 68»: 24-26 m) e il tetto a due falde
+   della sez. c; a sud le due sale con le esedre (16-19 m, sez. a), i corpi bassi ai lati (8-11 m), il corpo verso la scala (12-13 m, sez. c) e il caldarium PICCOLO che sporge dal
+   mezzo del lato sud nello spiazzo, sui resti curvi «Scavi 1884» (decisione T2). Il fronte d'ingresso a nord, basso (circa 9 m, sez. c), col portale (Platner e Ashby). L'abside
+   della sala maggiore (Lanciani 1895: «sta ancora in piedi») è messa sul lato sud della sala centrale, sull'asse: il posto non è letto (scelta). Posti e misure delle sale entro
+   l'ingombro letto (x ±5,8; da P a S nella tabella); forme delle stanze, finestre e falde: schema. Intonaco chiaro di fuori (S, come le altre terme del modello): la sola faccia letta è la «mezza colonna di cortina» del
+   portico della scala (Lanciani 1895), che resta di mattone; intonaco o marmi di fuori nessuna fonte letta li dice. TITO_ROTTA: la geometria dal 500 (in fondo al file, «Le terme di Tito in parte
+   crollate»): cadono le coperture più larghe e più alte, cioè la sala centrale (26 m di luce: restano i muri rotti e, intera, la parete sud con l'abside) e la sala con le esedre
+   a ovest (quale delle due: scelta); i portici delle palestre perdono il tetto di legno; dentro, i rottami; restano le volte minori (corpi bassi, tepidario, caldarium) e l'altra
+   sala con le esedre («parietibus et griptis antiquis», 1395). */
+var TITO_ROTTA=false;
+function corpoTito(B){
+  var M=P.intonaco, C=P.coppi, tel=RM.piccolo, rot=TITO_ROTTA, s, i;      // intonaco chiaro come il corpo delle terme di Traiano accanto e delle altre terme del modello (sessione principale, 11 dicembre 2026: col mattone a vista del primo giro il corpo, da sud nel 330, era una massa scura come la sostruzione, più buia di prima); la faccia di fuori nessuna fonte letta la dice: schema, detto in scheda
+  B.scatola(2.6,1,.8,0,0,-4.85,M).vano(0,0,-5.26,-1,0,.75,.75);      // il fronte d'ingresso, basso (circa 9 m), col portale al centro della facciata nord (Platner e Ashby: «The façade and principal entrance were on the north side»)
+  B.falde(2.62,.2,.82,0,1,-4.85,C,0,M);
+  if(rot) guscio(B,2.6,2.1,2.2,0,0,-3.35,M,.5);      // dal 500: la sala centrale senza tetto, i muri rotti, i rottami dentro; la parete sud con l'abside resta intera (qui sotto)
+  else { B.scatola(2.6,2.1,2.2,0,0,-3.35,M).falde(2.62,.42,2.22,0,2.1,-3.35,C,0,M).scatola(2.7,.08,2.3,0,1.97,-3.35,P.travertino);      // la sala centrale: colmo a 25 m, tetto a due falde (sez. c); la cornice di travertino sotto la gronda (schema)
+    B.aperture(-1.3,-4.3,-1.3,-2.4,2,1.15,.7,.55).aperture(1.3,-2.4,1.3,-4.3,2,1.15,.7,.55); }      // i finestroni sopra i portici delle palestre
+  if(rot) B.scatola(2.62,2.1,.18,0,0,-2.33,M);      // la parete sud della sala, in piedi, con l'abside
+  mezzoTamburo(B,.75,1.7,0,-2.25,M,0); mezzaCupola(B,.75,.55,0,1.7,-2.25,M,0);      // l'abside della sala maggiore («sta ancora in piedi», Lanciani 1895): in piedi in ogni anno
+  for(s=-1;s<=1;s+=2){
+    var X0=1.35, X1=5.1, Z0=-4.85, Z1=-2.37, p=.5, xa=s>0?X0+p:-(X1-p), xb=s>0?X1-p:-(X0+p), za=Z0+p, zb=Z1-p, xc=s*(X0+X1)/2, nb=tel?4:6, nz=tel?2:3;
+    B.scatola(X1-X0,.08,Z1-Z0,xc,0,(Z0+Z1)/2,rot?MACERIE_STADIO:P.sabbia);      // il cortile della palestra (dal 500 coperto di rottami, Lanciani 1895)
+    B.scatola(xb-xa,.78,.08,(xa+xb)/2,0,za,M).scatola(xb-xa,.78,.08,(xa+xb)/2,0,zb,M).scatola(.08,.78,zb-za-.08,xa,0,(za+zb)/2,M).scatola(.08,.78,zb-za-.08,xb,0,(za+zb)/2,M);      // le arcate su pilastri attorno al cortile, alte 7,8 m
+    B.aperture(xa,za+.04,xb,za+.04,nb,.08,.62,.3).aperture(xb,zb-.04,xa,zb-.04,nb,.08,.62,.3).aperture(xa+.04,zb,xa+.04,za,nz,.08,.62,.3).aperture(xb-.04,za,xb-.04,zb,nz,.08,.62,.3);      // luce per due volte e mezza d'altezza (Palladio)
+    if(!rot){ B.scatola(X1-X0,.05,p,xc,.79,Z0+p/2,C).scatola(X1-X0,.05,p,xc,.79,Z1-p/2,C).scatola(p,.05,Z1-Z0-2*p,s>0?X0+p/2:-X0-p/2,.79,(Z0+Z1)/2,C).scatola(p,.05,Z1-Z0-2*p,s>0?X1-p/2:-X1+p/2,.79,(Z0+Z1)/2,C); }      // i tetti dei portici (di legno: dal 500 caduti)
+    B.scatola(5.8-X0,.9,.4,s*(X0+5.8)/2,0,-5.05,M).falde(5.82-X0,.18,.42,s*(X0+5.8)/2,.9,-5.05,C,0,M).aperture(s>0?5.8:-X0,-5.25,s>0?X0:-5.8,-5.25,tel?3:5,.25,.42,.3);      // le sale sul lato nord, basse
+    B.scatola(.7,.88,2.48,s*5.45,0,-3.61,M).falde(2.5,.18,.72,s*5.45,.88,-3.61,C,PI/2,M).aperture(s*5.8,s>0?-2.45:-4.8,s*5.8,s>0?-4.8:-2.45,tel?2:3,.25,.42,.3);      // le sale sui fianchi delle palestre (esedre H e scale I di Palladio)
+    if(rot&&s<0) guscio(B,2.15,1.6,2.8,s*2.425,0,-.95,M,.45);      // dal 500 la sala con le esedre a ovest senza volta, coi muri rotti
+    else B.scatola(2.15,1.6,2.8,s*2.425,0,-.95,M).falde(2.82,.32,2.17,s*2.425,1.6,-.95,C,PI/2,M).scatola(2.23,.07,2.88,s*2.425,1.48,-.95,P.travertino).aperture(s>0?1.45:-3.4,.45,s>0?3.4:-1.45,.45,2,.35,.8,.5);      // le sale con le esedre, 16-19 m
+    B.scatola(2.28,.95,2.8,s*4.66,0,-.95,M).falde(2.3,.22,1.38,s*4.66,.95,-1.65,C,0,M).falde(2.3,.22,1.38,s*4.66,.95,-.25,C,0,M);      // i corpi bassi ai lati, 8-11 m
+    B.aperture(s*5.8,s>0?.4:-2.3,s*5.8,s>0?-2.3:.4,tel?2:3,.2,.45,.35).aperture(s>0?3.6:-5.7,.45,s>0?5.7:-3.6,.45,tel?1:2,.2,.45,.35);
+  }
+  B.scatola(2.6,1.25,1.9,0,0,-.5,M).falde(1.92,.3,2.62,0,1.25,-.5,C,PI/2,M).scatola(2.66,.07,1.96,0,1.14,-.5,P.travertino);      // il corpo verso la scala (tepidario), 12-13 m (sez. c)
+  B.scatola(1.6,1.15,.8,0,0,.85,M).falde(.82,.22,1.62,0,1.15,.85,C,PI/2,M).aperture(-.8,.5,-.8,1.2,1,.3,.5,.3).aperture(.8,1.2,.8,.5,1,.3,.5,.3);      // il caldarium, piccolo, che sporge dal mezzo del lato sud (T2)
+  mezzoTamburo(B,.6,1,0,1.25,M,0); mezzaCupola(B,.6,.45,0,1,1.25,M,0);
+  return B;
+}
 function termeTraiano(B){
   var L=28, zN=-10.5, zS=10.5, a=1.45, s=.7, ex=TRA_TEATRO, ez=TRA_TEATRO, zB=7.5, tel=RM.piccolo;      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo      // ex, ez: passo b1 (11 dicembre 2026), il teatro è un semicerchio di 63 m di raggio (prima 46,5 x 37)      // a: passo b2, il muro del recinto alto 14,5 m (Palladio), prima 15; zB: le esedre-biblioteche
   B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
@@ -3482,8 +3522,9 @@ var M=[
     centro, larga 12 m (33¾ piedi, Palladio), in due rampe con un ripiano di 5 m, fra due muraglioni, da z 13,8 dentro lo spiazzo (come nella tavola 30) fino al lastricato attorno
     al Colosseo, col piede a z 18,3 circa (la fonte 18,7; più giù la scala entrerebbe nella spianata dove sta la gente del Colosseo, LUOGHI di js/vita.js): per scendere i 31,5 m
     del modello in così poco i gradini sono di 22 x 28 cm (schema). Il corpo ad archi sopra il ripiano e i portici al piede NON ci sono (riserva). */
- {id:'tito', nome:'Terme di Tito', x:68.3,z:10.05, ry:0, piano:5.66, zone:[[0,-2.35,[6,3.2],2.5]], libere:[[0,.45,[6.2,10.5]],[-6.166,-12.697,.1],[-1.544,-15.859,.1],[-10.788,-9.535,.1]], fermo:[[0,0,6,5.55,0,-.035]], fa:function(B){ corpoTerme(B,{W:11.6,D:5.7,z0:-5.25,hb:1.6,sala:[3.2,1.8,2.8],nat:[3.4,1.8],frig:'sala',ingresso:true,pal:[2.4,3.4],cald:{forma:'tondo',r:.9,sporge:1.5,h:2.2},tep:{forma:'rett',w:1.1,d:.9}});      // 27 novembre 2026: lo stesso corpo delle terme imperiali (corpoTerme), senza recinto, ingresso a nord e caldarium che sporge a sud (Platner e Ashby); le sale interne sono schema. 10 dicembre 2026 (passo d): W e D sull'ingombro letto, z0 alla facciata nord (z 4,8)      // piano: la quota del ripiano (il gruppo sta a piano-0,05), al posto di RM.hGrezza del centro; zone sul ripiano (z 4,5-10,9, poi la sfumatura: a 13,4 il terreno è quello di prima, perché il vertice della maglia del suolo a z 13,7 non salga e il suolo disegnato davanti al muro sud resti quello di prima), libere fino al recinto di Traiano a nord e al piede della scala a sud; fermo: il suolo disegnato non sale sopra il ripiano
-    B.scatola(11.96,.05,9.28,0,0,-.89,P.travertino).scatola(5.23,.05,1.78,-3.365,0,4.64,P.travertino).scatola(5.23,.05,1.78,3.365,0,4.64,P.travertino);      // la piazza attorno al corpo e lo spiazzo a sud, lastricati (Lanciani 1895: «coperta di mosaico grossolano bianco e nero»): una tinta chiara a grana fine; aperta nel mezzo, da z 13,8, dove comincia la scala
+ {id:'tito', nome:'Terme di Tito', x:68.3,z:10.05, ry:0, piano:5.66, zone:[[0,-2.35,[6,3.2],2.5]], libere:[[0,.45,[6.2,10.5]],[-6.166,-12.697,.1],[-1.544,-15.859,.1],[-10.788,-9.535,.1]], fermo:[[0,0,6,5.55,0,-.035]], fa:function(B){ corpoTito(B);      // 11 dicembre 2026 (passo e): il corpo sulla pianta di Palladio (corpoTito, più sopra); prima lo stesso corpo delle altre terme (corpoTerme), adattato all'ingombro      // piano: la quota del ripiano (il gruppo sta a piano-0,05), al posto di RM.hGrezza del centro; zone sul ripiano (z 4,5-10,9, poi la sfumatura: a 13,4 il terreno è quello di prima, perché il vertice della maglia del suolo a z 13,7 non salga e il suolo disegnato davanti al muro sud resti quello di prima), libere fino al recinto di Traiano a nord e al piede della scala a sud; fermo: il suolo disegnato non sale sopra il ripiano
+    var LAS=TITO_ROTTA?MACERIE_STADIO:P.travertino;      // passo e: dal 500 «la piazza e le terme erano già coperte da uno strato di rottami alto parecchi piedi» (Lanciani 1895, nota a p. 114): la tinta della terra e dei calcinacci
+    B.scatola(11.96,.05,9.28,0,0,-.89,LAS).scatola(5.23,.05,1.78,-3.365,0,4.64,LAS).scatola(5.23,.05,1.78,3.365,0,4.64,LAS);      // la piazza attorno al corpo e lo spiazzo a sud, lastricati (Lanciani 1895: «coperta di mosaico grossolano bianco e nero»): una tinta chiara a grana fine; aperta nel mezzo, da z 13,8, dove comincia la scala
     B.scatola(12,3.37,.3,0,-3.35,-5.4,P.mattone).scatola(.3,3.37,10.5,-5.85,-3.35,0,P.mattone).scatola(.3,3.37,10.5,5.85,-3.35,0,P.mattone).scatola(5.25,3.37,.3,-3.375,-3.35,5.4,P.mattone).scatola(5.25,3.37,.3,3.375,-3.35,5.4,P.mattone);      // la sostruzione del ripiano, di mattoni (forma a schema; come zoccolo(), col lato sud aperto per la scala): verso sud alta fino a 31 m, sugli altri lati per lo più nel terreno
     B.scatola(5.25,.38,.15,-3.375,.02,5.475,P.mattone).scatola(5.25,.38,.15,3.375,.02,5.475,P.mattone);      // il muro sul ciglio (Palladio, tav. V; Lanciani, tav. 30), aperto nel mezzo per la scala
     /* La scala (Lanciani 1895: «i due muraglioni che chiudono una delle rampe, con avanzi degli scalini», «un ripiano pavimentato a spiga»; Palladio, tav. V, «L Scala principale»;
@@ -3507,6 +3548,32 @@ var M=[
         B.quad([x0,bot,zf],[x1,bot,zf],[x1,yE+.13,zf],[x0,yE+.13,zf],P.mattone).quad([x0,yM+.13,ZM],[x1,yM+.13,ZM],[x1,.05,ZM],[x0,.05,ZM],P.mattone); });      // la testata verso il Colosseo; il gradino del ciglio dove il muraglione esce dalla sostruzione
       B.quad([-hw,T-A,Z0],[hw,T-A,Z0],[hw,T,Z0],[-hw,T,Z0],P.travertino);      // il primo gradino, dall'orlo del lastricato
       sp=[[0,yF,zf+.03]]; for(i=st.length-1;i>=0;i--) sp.push([0,st[i][2],(st[i][0]+st[i][1])/2]); sp.push([0,T,Z0-.06]); B.scala(sp,hw);      // la scala per il collaudo, dal piede al capo
+      /* Passo e (11 dicembre 2026, riserva 914). Il corpo ad archi sopra il ripiano fra le due rampe (Palladio, tav. VI, sez. c: «un ripiano coperto da un corpo ad archi», circa 10 m;
+         qui alto 10 m sopra il ripiano, largo quanto scala e muraglioni, lungo quanto il ripiano: schema) e, ai suoi lati, i due portici bassi ad arcate con le mezze colonne di
+         mattone (Lanciani 1895: «il pilastro angolare del portico basso della scala con la sua mezza colonna di cortina»; tavola 30 riportata: x 66-72, z 16-19). Qui da x 65,35 a
+         71,25 e da z 15,6 a 16,5: verso sud non vanno oltre, perché a ovest entrerebbero nella spianata dove sta la gente del Colosseo (LUOGHI di js/vita.js); alti fino a 3,65,
+         circa 11 m sopra la piazza a ovest (l'ordine del Colosseo, Marchetti in Lanciani 1895), meno a est dove il terreno del modello sale */
+      var M=P.mattone, tel=RM.piccolo, zA=zLs-.05, zB=zLe+.05, zc=(zA+zB)/2, yT=yL+1, r=.61, yI=yT-.28-r, N=tel?5:8, yP=-1.96, zP0=5.55, zP1=6.45;
+      [-1,1].forEach(function(sg){ B.scatola(.18,yT-.28-yL,zB-zA,sg*.7,yL,zc,M); if(!tel) arcoCieco(B,sg*.8,yL+.15,zc,0,-sg,.3,.55); });      // i piloni sopra i muraglioni, con un arco cieco verso i portici
+      B.scatola(1.58,.28,zB-zA,0,yT-.28,zc,M);      // l'attico sopra l'arco
+      function triV(a,b,c,zf,v){ if(((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))*v<0){ var t=b; b=c; c=t; } B.tri([a[0],a[1],zf],[b[0],b[1],zf],[c[0],c[1],zf],M); }
+      for(k=0;k<N;k++){ var a0=PI*k/N, a1=PI*(k+1)/N, q0=[r*Math.cos(a0),yI+r*Math.sin(a0)], q1=[r*Math.cos(a1),yI+r*Math.sin(a1)], cn=[(a0+a1)/2<PI/2?r:-r,yI+r];
+        triV(cn,q0,q1,zA,-1); triV(cn,q0,q1,zB,1);      // i pennacchi dell'arco, sulle due fronti
+        B.quad([q1[0],q1[1],zA],[q0[0],q0[1],zA],[q0[0],q0[1],zB],[q1[0],q1[1],zB],M); }      // l'intradosso, visto da sotto
+      [-1,1].forEach(function(sg){ var xa=sg<0?-2.95:.79, xb=sg<0?-.79:2.95, xm=(xa+xb)/2, xe=sg*2.95, nb=tel?3:5, bw=(xb-xa)/nb, j, g, h;
+        var yb=Math.min(hs(xa,zP1),hs(xb,zP1),hs(xm,zP1),hs(xa,zP0),hs(xb,zP0))-.15; B.scatola(xb-xa,yP-yb,zP1-zP0,xm,yb,(zP0+zP1)/2,M);      // il portico, pieno a schema dietro le arcate
+        for(j=0;j<nb;j++){ var cx=xa+bw*(j+.5); g=hs(cx,zP1+.1); h=yP-.12-g; if(h>.3) B.vano(cx,g,zP1+.075,1,0,bw*.58,h); }      // le arcate verso il Colosseo
+        g=hs(xe+sg*.1,(zP0+zP1)/2); h=yP-.12-g; if(h>.3) B.vano(xe+sg*.075,g,(zP0+zP1)/2,0,-sg,.5,h);      // l'arcata sul capo
+        if(!tel) for(j=0;j<=nb;j++){ var px=xa+bw*j; if(Math.abs(px)<.8) continue; g=hs(px,zP1+.1); B.cilindro(.045,yP-.06-g,px,g-.02,zP1+.01,M,null,6); } });      // le mezze colonne di mattone fra le arcate
+    })();
+    /* Passo e (riserva 918): la sostruzione non è più una parete liscia. Sulle facce scoperte (ovest, est, sud ai lati della scala) archi ciechi su due ordini e contrafforti ogni
+       17 m, come il muro di sostegno di Traiano (passo b2): nessuna fonte letta dice com'era fatta, schema detto in scheda. Gli archi interamente sotto il suolo disegnato non ci sono;
+       dietro i portici della scala niente ordine basso né contrafforti */
+    (function(){ var hs=function(lx,lz){ return RM.hSuolo(68.3+lx,10.05+lz)-5.61; }, lati=[[-6,-5.55,-6,5.55,1,1],[6,5.55,6,-5.55,1,1],[-6,5.55,-.75,5.55,0,0],[.75,5.55,6,5.55,0,0]];      // punti nel verso che lascia la faccia esterna a sinistra; gli ultimi due: contrafforti solo dentro il tratto
+      lati.forEach(function(l,il){ var dx=l[2]-l[0], dz=l[3]-l[1], Ls=Math.hypot(dx,dz), nb=Math.max(1,Math.round(Ls/1.7)), nx=-dz/Ls, nz=dx/Ls, b;
+        for(b=0;b<nb;b++){ var t=(b+.5)/nb, cx=l[0]+dx*t, cz=l[1]+dz*t, g=hs(cx+nx*.4,cz+nz*.4), w=Ls/nb*.62;
+          [[-1.55,1.25],[-3.25,1.4]].forEach(function(q,k){ if(q[0]+q[1]<g+.15) return; if(il>=2&&k===1&&Math.abs(cx)<2.95) return; arcoCieco(B,cx+nx*.075,q[0],cz+nz*.075,dx/Ls,dz/Ls,w,q[1]); }); }
+        if(!RM.piccolo) for(b=l[4]?0:1;b<=(l[5]?nb:nb-1);b++){ var t2=b/nb, x2=l[0]+dx*t2, z2=l[1]+dz*t2; if(hs(x2+nx*.3,z2+nz*.3)>-.3||(il>=2&&Math.abs(x2)<3)) continue; B.scatola(.3,3.37,.18,x2+nx*.09,-3.35,z2+nz*.09,P.mattone,Math.atan2(-dz,dx)); } });
     })();
  }},      // corpo centrale di circa 190 x 212 m, verso il lato nord del recinto (it.wikipedia, da Caruso e Volpe); il caldarium tondo è schematico
  {id:'caracalla', nome:'Terme di Caracalla', x:59,z:150, ry:-.78, zone:[[0,0,25]], et:1, fa:function(B){ termeCaracalla(B); }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner)
@@ -6288,6 +6355,17 @@ M.forEach(function(o){
   TRA_SECCA=true; var B=new RM.Costruttore(); o.fa(B); TRA_SECCA=false; var g=B.geometria();
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le terme di Tito in parte crollate dal 500 (11 dicembre 2026, terme, passo e; TITO_ROTTA in corpoTito e nella voce). Lanciani 1895 (nota a p. 114): nel VI secolo nella piazza
+   e «nel sito di qualche aula già rovinata» si costruiscono ambienti nuovi (forma ignota: non disegnati), e «la piazza e le terme erano già coperte da uno strato di rottami alto
+   parecchi piedi»; nel 1395 l'edificio ha ancora «parietibus et griptis antiquis»; nel 1895 l'abside della sala maggiore è in piedi. L'anno 500 è scelto. Lo stato resta
+   «abbandonato» dal 400: un «crollato» farebbe tagliare dallo shader le cime di tutto, abside compresa; i crolli stanno qui, nella geometria. Stessa maglia, due geometrie; il verde
+   dei ruderi cresce su quella dal 500 */
+(function(){ var o=perId.tito; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  TITO_ROTTA=true; var B=new RM.Costruttore(); o.fa(B); TITO_ROTTA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  o.geoVerde=g;
+  RM.moduli.push(function(anno){ var q=anno>=500?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* La Magna Mater con la casa di Romolo fino al 400 (Palatino quater; CASA_ROMOLO e la capanna nella voce magnamater): stessa maglia, due geometrie */
 (function(){ var o=perId.magnamater; if(!o||!o.g) return;
   CASA_ROMOLO=true; var B=new RM.Costruttore(); o.fa(B); CASA_ROMOLO=false;
