@@ -1544,3 +1544,79 @@ I «DA DECIDERE» della bozza `src/prove/consegne/consegna-terme-costruzione.md`
 - **A1** (Agrippa): NON ora: solo dopo la rilettura della pagina di Hülsen, in un giro a sé.
 - **Taglio**: il Giro 1 NON si lancia intero. Si spezza in consegne piccole, una per volta, ognuna pubblicata prima della successiva, come si è fatto per il Sessorio (modello `consegna-sessorio-9-terme.md`): (a) Traiano, posto e recinto (punto 1.1: lo spostamento di 116 m con tutte le dipendenze: terrazza, piani fermi, zone, case, vie, accessi); (b) Traiano, esedra-teatro e forma (1.2 e seguenti); (c) Sette Sale; (d) Tito, posto, spiazzo e scala; (e) Tito, caldarium, altezze e stati. Poi i Giri 2 e 3, spezzati allo stesso modo. Nel passo (a) le rovine tarde e le forme NON si toccano: prima il posto.
 
+## Traiano, riserva 932: asse del recinto (misura dell'11 dicembre 2026)
+
+Subagente di sola misura (consegna `src/prove/consegne/consegna-terme-1abis-traiano-asse-misura.md`), dalle 03:54 alle 04:10 circa (orologio della macchina); HEAD `e75bc92`. Nessun file servito toccato, nessuna pagina aperta, nessuna richiesta in rete. Strumenti e uscite in `src/prove/gterme/abis/` (`osm-abis.py`, `rende.py`, `fit.py`, `movimento.py`, `vicine.py`, `quote.js`; uscite `*-uscita.txt`, `proposte.json`, `punti-fermi.json`; immagini rese nelle coordinate locali del recinto: `t23-loc.png`, `t30c-loc.png`, `t30b-loc.png`, `z23-ovest.png`, `z30-est.png`, `z30-ovest.png`, `z30-corpo.png`, tutte GUARDATE, e la fig. 138 di *Ruins*, GUARDATA). Contorni OSM dal file grezzo della ricerca (`ricterme/dl/osm/z1.json`); tavole riportate con le trasformazioni della ricerca (`g23f`: scala fissa, 3,5 m sui punti di controllo; `g30c`: libera, 4,8 m). «Locale di oggi» = coordinate del recinto pubblicato (centro (87,73; -1,15), ry -0,524; lx lungo la facciata verso est-sud-est, lz verso il teatro; il recinto va da lx -14 a 14 e da lz -10,5 a 10,5). Certezze come sopra (L, F, P, S).
+
+### 1. I punti fermi
+
+| Punto | Scena | Locale di oggi | Fonte | Errore | A quale parte corrisponde | Sicurezza |
+|---|---|---|---|---|---|---|
+| Esedra nord (la NO) | (84,90; -15,70) | (-9,73; -11,18) | Cozza fig. 41, centro (SA); la tav. 23, riportata su tre chiese a nord-est (indipendente da Cozza), disegna la sua esedra NO nello stesso punto (`t23-loc.png`) | ± 5 m | la grande esedra della facciata nord, lato ovest. NON è d'angolo: sulla tav. 23 sta 2,8 unità dentro il muro ovest disegnato (lx -12,5, `z23-ovest.png`); Cozza stesso mette il suo angolo NO 4,3 unità più a ovest; la fig. 138 la disegna dentro dall'angolo | alta (tre fonti) |
+| Esedra NE (resto in piedi) | (104,59; -2,91) | (13,72; -9,96) | cerchio adattato al semicerchio di OSM relazione 13162787 (raggi 17,9 e 14,1 m, resto 1,5 m); Cozza (104,5; -3,1) a 2 m | ± 2 m | la gemella della NO sulla facciata (vedi «le due letture») | alta per il posto |
+| Esedra SO (resto in piedi) | (71,87; -1,50) | (-13,90; 7,63) | cerchio su OSM 201942840 (17,2 e 14,3 m); Cozza (71,8; -1,7) a 2 m | ± 2 m | l'esedra-biblioteca del fianco ovest presso l'angolo sud (29 x 15 m, Nicholls in §12.6; fig. 138) | alta |
+| Esedra SE (resto) | (97,11; 14,77) | (16,09; 9,09) | cerchio su OSM 201944797 (16,9 e 12,9 m). Il fascicolo usava il baricentro (95; 14,5) del contorno, che comprende anche un tratto di muro: il centro dell'arco è 22 m più a est | ± 2 m | l'esedra-biblioteca del fianco est: stessa forma e misura della SO, aperta verso dentro; la tav. 30 la disegna (11 m più a ovest: riporto, `z30-est.png`) | alta |
+| Muro sud | (89,15; 12,73)-(95,64; 16,94) e (70,44; 0,88)-(72,57; 2,06) | lz 11,3-11,7 (lx 8-16) e 10,4 (lx -14..-11,5) | tratti diritti di OSM 201944797 e 201942840 | ± 1 m | il muro del lato sud ai due lati del teatro (lettura nostra: muro lungo e diritto sulla linea del lato) | media |
+| Arco del teatro | 7 punti (passi.md, T2) | centro del cerchio (1,32; 10,93) | cerchio adattato ai 7 punti dell'arco di OSM 201933488: centro (83,41; 8,97), raggio **53,9 m**, resto 0,3 m | ± 1 m | l'esedra-teatro, col centro nel mezzo del lato sud (Platner, L): il centro dell'arco cade proprio sulla linea del muro sud dei resti | alta per l'arco |
+| Angolo NO | (82,0; -18,0) | (-13,39; -11,72) | Cozza fig. 41, «dove il muro esterno gira» | ± 5-10 m | angolo NO del recinto | media |
+| Angolo SO | (68,3; 0,5) | (-16,00; 11,15) | Cozza fig. 41, angolo esterno | ± 5-10 m | cade 2 unità fuori dalla linea del fianco ovest e resta a 15-25 m da OGNI adattamento: la fig. 138 disegna agli angoli sud blocchi che sporgono oltre i fianchi; è probabilmente l'angolo di quel blocco (F). Tolto dalla proposta | bassa come angolo del muro |
+| Controllo: Sette Sale | (117,2; -2,3) Cozza; OSM 201950170 | — | §8, SA | 3,5 m fra le due | non è del recinto: dice che il riporto di Cozza tiene a 2-4 m | — |
+
+Non usati: OSM 201947214 (rovina piccola a lx 7,7-9,5, lz -12,3..-10,9, presso il corpo absidato della «CVRIA ATHLETARVM» della tav. 23: non è del recinto) e 767575372 (una linea «historic» da lx -13,5 a 2,8, funzione non detta).
+
+**Il dato più forte.** I punti medi delle coppie stanno su una retta: esedre nord (1,99; -10,57), biblioteche (1,09; 8,36), centro dell'arco del teatro (1,32; 10,93), più la natatio della tav. 23 (1,85; -6,4). Retta ai minimi quadrati: **lx = 1,586 - 0,038·lz**, resti 0,0 / 1,7 / 1,5 / 0,2 m. L'asse vero sta **19,9 m a est del nostro alla facciata, 15,9 m al centro, 11,9 m al lato sud**, ed è girato di **2,2°** (asse a circa 32° dal nord invece di 30). Tre di questi punti vengono da resti in piedi misurati da OSM, uno da Cozza e uno dalla tav. 23: fonti diverse.
+
+### 2. Gli adattamenti ai minimi quadrati
+
+Disegno del recinto usato per i confronti (quello del modello): esedre nord a lx ±(W/2 - 2,6) sulla linea della facciata; biblioteche sui fianchi a lz D/2 - 3; teatro col centro nel mezzo del lato sud. Liberi: centro e angolo; in (B2) anche W (270-289 m) e D (210-230 m); (B3), solo per sapere, misure senza limiti. Lettura «angolo»: l'esedra NE va sull'angolo NE (lx W/2); lettura «gemella»: sulla simmetrica della NO attorno all'asse del recinto. Scarti in metri (medio / massimo dei punti; uscita intera in `abis/fit-uscita.txt`).
+
+| Punti usati | (A) oggi | (B) angolo | (B) gemella | (B2) angolo | (B2) gemella | (B3) gemella |
+|---|---|---|---|---|---|---|
+| quattro esedre | 17,4 / 26,3 | 11,5 / 16,7 | 8,5 / 11,3 | 10,5 / 14,8 (280 x 220) | **3,4 / 5,8** (289 x 220) | 3,4 / 3,6 (294 x 220) |
+| + angoli di Cozza | 17,4 / 26,3 | 13,1 / 22,1 | 12,8 / 23,7 | 11,2 / 16,3 | 7,6 / 20,3 | 7,1 / 14,7 (301 m) |
+| + muro sud | 17,4 / 26,3 (muro 5,6 / 12,0) | 13,1 / 22,0 | 12,8 / 23,8 | 11,3 / 17,0 | 7,9 / 21,9 | 7,0 / 16,4 |
+| + arco del teatro | 17,4 / 26,3 | 13,1 / 22,6 | 12,7 / 25,2 | 11,9 / 18,9 | 9,2 / 22,7 | 8,2 / 18,2 |
+| **proposta**: quattro esedre, angolo NO, muro sud, centro dell'arco (senza l'angolo SO) | **16,2 / 26,3** (muro 5,6) | — | 9,1 / 15,1 (muro 1,7) | — | **5,1 / 9,5** (muro 0,9) | 4,5 / 6,2 (296 x 218) |
+
+Punto per punto, quattro esedre: (A) N 18,0, NE 23,8, SO 1,6, SE 26,3. (B) angolo: 9,4, 14,2, 5,8, 16,7; (B) gemella: 6,2, 5,5, 11,1, 11,3. (B2) angolo: 6,2, 14,7, 6,3, 14,8; (B2) gemella: 1,0, 1,3, 5,5, 5,8. Proposta: (A) N 18,0, NE 23,8, SO 1,6, SE 26,3, angolo NO 13,7, centro del teatro 13,9; (B) 5,4, 6,5, 9,8, 13,0, 15,1, 5,0; (B2) 1,9, 2,4, 5,8, 6,7, 9,5, 4,0.
+
+**Quale lettura.** La «gemella», in ogni insieme di punti e in ogni variante (fino a 7 m di media in meno). Le tavole la sostengono: la fig. 138 disegna le due esedre nord dentro dagli angoli e simmetriche sull'asse del corpo; la tav. 23, sola, mette l'esedra NO 28 m dentro il suo muro ovest; la distanza fra le due esedre nord dei resti, 233 m, sta a quella fra le biblioteche, 299 m, come 0,78 (fig. 138: circa 0,75; il modello: 0,81). L'esedra NE NON è d'angolo: è la gemella della NO.
+
+**La larghezza.** Fra i centri delle due biblioteche 299 m; sulle tavole, il muro ovest (tav. 23) sta 143,5 m dall'asse del corpo, il muro est (tav. 30) 147-148 m: 287-296 m. Platner: 280 x 210 «excluding the exedral projections» (L); il riporto di Lanciani del fascicolo: 289. La profondità dalle esedre nord al muro sud: circa 215 m, con Platner.
+
+### 3. Le tavole da sole
+
+- **Fig. 138** (senza scala, GUARDATA): natatio, rotonde, sala a crociere, esedre nord, biblioteche dei fianchi e teatro su UN solo asse, entro circa mezzo per cento della larghezza.
+- **Tav. 23** (riporto a scala fissa, 3,5 m sui tre punti di controllo, Sette Sale entro 2-3 m, esedra NE sul contorno OSM entro 3-5 m): esedra NO -9,7, esedra NE +13,5, natatio col centro a +1,85, rotonda ovest a 5,65 dall'asse della natatio, muro ovest a -12,5. Corpo ed esedre nord hanno lo stesso asse (+1,85 / +1,9), e il muro ovest gli sta a 14,35 unità.
+- **Tav. 30** (riporto libero, 4,8 m sui suoi tre punti, tutti a sud-est; sull'esedra est 11 m a ovest del contorno OSM; sul bordo ovest l'esedra SO disegnata cade 30 m a sud del contorno: lì la tavola NON vale): sala a crociere col mezzo a +0,2..+0,35, rotonda est a 5,7 dal mezzo, muro est a lx 15,0: il muro sta 14,7 unità dall'asse del corpo. Anche qui corpo e recinto hanno lo stesso asse; la posizione assoluta della tavola, in quel punto, è fuori di circa 1,1-1,6 unità (fra la tav. 30 e la tav. 23 lo scarto nel corpo è di circa 1,6 unità).
+- **Conclusione:** nelle tavole corpo e recinto hanno lo STESSO asse. Il problema è il posto (e l'angolo, e un poco la larghezza) del NOSTRO recinto, non un corpo fuori asse.
+
+### 4. Che cosa si muoverebbe e che cosa incontra (proposta B2; misura, nulla toccato)
+
+Proposta (B2): centro **(88,887; -0,271)** (14,5 m verso 127°: dx +11,6, dz +8,8 m), **ry -0,5688** (asse a 32,6° dal nord, +2,56°), **289 x 218 m**. Con 280 x 210 (B): centro (88,682; -0,202), ry -0,5685. (`abis/movimento-uscita.txt`)
+
+| Parte | Oggi | B2 | Spostamento |
+|---|---|---|---|
+| centro | (87,73; -1,15) | (88,89; -0,27) | 14,5 m verso 127° |
+| mezzo del lato sud (centro del teatro) | (82,48; 7,94) | (83,00; 8,93) | 11,2 m verso 152° |
+| esedra NO / NE | (83,11; -15,95) / (102,85; -4,54) | (84,78; -15,86) / (104,75; -3,09) | 16,7 / 23,9 m |
+| biblioteca O / E | (71,86; -1,66) / (96,10; 12,35) | (72,44; -1,38) / (96,80; 14,19) | 6,5 / 19,7 m |
+| angoli NO, NE, SO, SE | (80,86; -17,25), (105,11; -3,24), (70,35; 0,94), (94,60; 14,95) | (82,59; -17,26), (106,94; -1,69), (70,83; 1,15), (95,18; 16,71) | 17,3, 24,0, 5,2, 18,6 m |
+| corpo: natatio, sala, caldarium, portale | (91,06; -6,91) … (93,11; -10,46) | (92,47; -5,87) … (94,68; -9,33) | 12,8-19,3 m |
+
+- **Teatro**: col centro nel mezzo del lato sud nuovo e il raggio dell'arco dei resti, **5,4** invece di `TRA_TEATRO` 6,3, l'arco passa sui 7 punti di OSM 201933488 a **2,0 m** di media (oggi 4,3); il punto più a ovest va a x 77,61 (la via di Cozza e il muro «Scavi 1812» a x 76-76,5 restano fuori: riserva 930 sciolta); il teatro sta 33 m dall'ingombro di Tito (oggi 19: la gola della riserva 929 si allarga). La riserva 927 si scioglie: la rovina è l'arco del teatro, simmetrico sull'asse vero; i «fondi» letti erano il suo punto più a sud, non il punto sull'asse.
+- **Corpo**: si muove col recinto; la natatio nuova cade a 1,2 m dal centro della natatio della tav. 23, le esedre nord a 1,9 e 2,4 m dai resti (oggi 18 e 24).
+- **Case** (le 2.393 di HEAD, lette dal passo c, `kc-dopo.txt`): nessuna col centro nella fascia libera nuova (recinto più 4,4 unità, teatro r 8,1) né dentro il muro. La casa (85,24; -18,46), lotto 46 x 44 m, passa da 11 a 4 m (centro) dal muro dell'esedra NO: da guardare, probabilmente da togliere o stringere. Restano scoperti circa 2.700 m² della fascia di oggi (2.300 sul lato ovest, dove il muro si sposta di 6-17 m verso est): lì possono nascere case (non misurato: serve la pagina). Con B (280 x 210) le scoperte sono 4.600 m².
+- **Vie** (`RM_TOPO.strade`, 44): nessuna entro 60 m, né oggi né dopo; clivo Suburano compreso.
+- **Vicini**: Tito 10 m dal recinto (oggi 11); Sette Sale 57 m (oggi 75); colle del passo d bis, centro (70,3; 4,6), a 32 m come oggi (la sua funzione `fuori` non dipende dal recinto; l'angolo SO si sposta di 5 m); porticus Liviae (riquadro grezzo di Lanciani x 85-97, z -27..-14, non nel modello): tocca il recinto oggi e dopo (il riquadro è grezzo).
+- **Terreno naturale** (RM.hGrezza ricopiata in `quote.js`, senza le zone): sotto centro e angoli uguale entro 0,1 unità (centro 7,20; SO 3,97 -> 3,99; SE 4,32 -> 4,25; NE 7,20); l'esedra NO va più dentro il pianoro (5,64 -> 6,37). I muri di sostegno non diventano più alti per lo spostamento.
+- Da rifare con lo spostamento (non misurati qui): zone, `libere`, `FERMI_TAB.traiano`, muro curvo sotto il teatro, maglia e peso, case nate nella fascia scoperta, il luogo della gente in `js/vita.js` (riserva 908), `REGIONI_DOMUS` (909), `ACCESSI` (907).
+
+### 5. Giudizio
+
+**Spostare: sì.** Di quanto: verso est-sud-est, **circa 15 m al centro** (20 alla facciata, 12 al lato sud), **girando l'asse di 2,2-2,6°** (da 30° a circa 32,5°), con le misure portate a **289 x 218 m** e il teatro a **raggio 54 m** col centro nel mezzo del lato sud. Guadagno: scarto medio dei resti da 16 a 5 m, massimo da 26 a 9,5 m; esedre nord da 18-24 a 2 m; teatro sull'arco da 4,3 a 2,0 m; corpo sulla tav. 23 entro 1,2 m. Sicurezza: **alta** per la direzione e l'ordine di grandezza (quattro punti medi da fonti diverse su una retta entro 1,7 m; lo spostamento è 3-5 volte l'errore dei punti, 2-5 m); **media** per la rotazione (2,2° dalla retta, 2,6° dall'adattamento) e per la larghezza (Platner 280, misurati 287-299: con 280 x 210 lo scarto medio resta 9 m, massimo 15, e le biblioteche stanno 10-13 m fuori). Rischio: l'angolo SO di Cozza resta a 15-25 m da ogni recinto (letto come blocco d'angolo sporgente, non provato); il teatro più piccolo cambia gradinate e muro curvo; il lato ovest lascia una striscia scoperta dove possono nascere case. I numeri decidono: (A) e (B2) non sono simili entro l'errore.
+
+### 6. Che cosa non si è potuto misurare
+
+La quota del suolo con le zone (RM.h), le maglie, il peso, le case che nascerebbero nella striscia scoperta e la casa (85,24; -18,46) contro l'esedra NO (serve la pagina col codice spostato); la porticus Liviae (non nel modello); un rilievo moderno del recinto (de Fine Licht, Caruso: non liberi, coda (b)), che deciderebbe la larghezza fra 280 e 299 m; la tav. 30 sul bordo ovest (fuori dai suoi punti di controllo); il frammento 109 della pianta marmorea.
+

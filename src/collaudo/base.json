@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T02:52:11.950Z",
- "commit": "b3b62d4",
- "costruzione_ms": 25407,
+ "quando": "2026-12-11T03:59:04.857Z",
+ "commit": "e75bc92",
+ "costruzione_ms": 26379,
  "anni": {
   "235": {
    "anno": 235,
@@ -2583,11 +2583,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -2765,11 +2765,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -3739,11 +3739,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": 1560.5,
@@ -3881,11 +3881,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": 1560.5,
@@ -4336,7 +4336,7 @@
        "dove": "Terme di Costantino (111 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 302.3,
        "z": -607.6,
        "che": "fuori",
@@ -4361,35 +4361,43 @@
       },
       {
        "punti": 1,
-       "x": 372.5,
-       "z": -719.3,
+       "x": 315,
+       "z": -620.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (140 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
-       "x": 458,
-       "z": -844,
+       "x": 378,
+       "z": -716,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (265 m)"
-      },
-      {
-       "punti": 2,
-       "x": 347.3,
-       "z": -671.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (104 m)"
+       "dove": "Terme di Costantino (144 m)"
       },
       {
        "punti": 1,
-       "x": 409.9,
-       "z": -771.1,
+       "x": 349.8,
+       "z": -675.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (190 m)"
+       "dove": "Terme di Costantino (107 m)"
+      },
+      {
+       "punti": 1,
+       "x": 346.7,
+       "z": -670.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (103 m)"
+      },
+      {
+       "punti": 1,
+       "x": 419.4,
+       "z": -777.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (201 m)"
       },
       {
        "punti": 1,
@@ -4397,7 +4405,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (141 m)"
+       "dove": "Terme di Traiano (150 m)"
       },
       {
        "punti": 1,
@@ -4968,7 +4976,7 @@
        "dove": "Ponte Aurelio (373 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1372.3,
        "z": 355.1,
        "che": "fuori",
@@ -5897,11 +5905,11 @@
       },
       {
        "punti": 1,
-       "x": 689.6,
-       "z": 357.5,
+       "x": 693.7,
+       "z": 377.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (85 m)"
+       "dove": "Tempio di Claudio (67 m)"
       },
       {
        "punti": 1,
@@ -5977,11 +5985,11 @@
       },
       {
        "punti": 1,
-       "x": 1294,
-       "z": -359.7,
+       "x": 1312.7,
+       "z": -349,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Gallieno (31 m)"
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
@@ -5993,11 +6001,11 @@
       },
       {
        "punti": 1,
-       "x": -1578.3,
-       "z": 412.7,
+       "x": -1558.8,
+       "z": 407.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (465 m)"
+       "dove": "Cantine del vino (455 m)"
       },
       {
        "punti": 1,
@@ -6137,19 +6145,19 @@
       },
       {
        "punti": 1,
-       "x": 2633.2,
-       "z": 2264.6,
+       "x": 2925.7,
+       "z": 2475.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1327 m)"
+       "dove": "Acquedotto Antoniniano (1660 m)"
       },
       {
        "punti": 1,
-       "x": 371.4,
-       "z": 880.4,
+       "x": 362,
+       "z": 863.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (120 m)"
+       "dove": "Settizodio (101 m)"
       },
       {
        "punti": 1,
@@ -6169,14 +6177,6 @@
       },
       {
        "punti": 1,
-       "x": 1333.6,
-       "z": -352,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Gallieno"
-      },
-      {
-       "punti": 1,
        "x": 245.1,
        "z": -490.3,
        "che": "fuori",
@@ -6193,11 +6193,11 @@
       },
       {
        "punti": 1,
-       "x": 1248.1,
-       "z": -1734.5,
+       "x": 1267.1,
+       "z": -1741.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (210 m)"
+       "dove": "Mura Aureliane (215 m)"
       },
       {
        "punti": 1,
@@ -6225,11 +6225,11 @@
       },
       {
        "punti": 1,
-       "x": -945.9,
-       "z": 971.2,
+       "x": -962.6,
+       "z": 980,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (98 m)"
+       "dove": "Ponte di Probo (113 m)"
       },
       {
        "punti": 1,
@@ -6281,11 +6281,11 @@
       },
       {
        "punti": 1,
-       "x": 572.7,
-       "z": -1011.7,
+       "x": 584.1,
+       "z": -1028.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (388 m)"
+       "dove": "Terme di Diocleziano (371 m)"
       },
       {
        "punti": 2,
@@ -6385,11 +6385,11 @@
       },
       {
        "punti": 1,
-       "x": 480.9,
-       "z": -1089.1,
+       "x": 495.6,
+       "z": -1103.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (449 m)"
+       "dove": "Terme di Diocleziano (431 m)"
       },
       {
        "punti": 1,
@@ -6449,6 +6449,14 @@
       },
       {
        "punti": 1,
+       "x": -480.9,
+       "z": 2772.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Monte Testaccio (927 m)"
+      },
+      {
+       "punti": 1,
        "x": 355.4,
        "z": 834.7,
        "che": "fuori",
@@ -6457,11 +6465,11 @@
       },
       {
        "punti": 1,
-       "x": 1439.6,
-       "z": -1872,
+       "x": 1441.6,
+       "z": -1891.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (271 m)"
+       "dove": "Mura Aureliane (266 m)"
       },
       {
        "punti": 1,
@@ -6577,11 +6585,11 @@
       },
       {
        "punti": 1,
-       "x": 532.7,
-       "z": -957,
+       "x": 544.1,
+       "z": -973.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (411 m)"
       },
       {
        "punti": 1,
@@ -6825,19 +6833,19 @@
       },
       {
        "punti": 1,
+       "x": -1507.4,
+       "z": -5038.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Milvio (203 m)"
+      },
+      {
+       "punti": 1,
        "x": 1939.2,
        "z": 775,
        "che": "fuori",
        "quanto": 1,
        "dove": "Triclinio di Leone III (187 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1564.6,
-       "z": -1077.7,
-       "che": "acqua",
-       "quanto": 1,
-       "dove": "Ponte Elio"
       },
       {
        "punti": 1,
@@ -6862,6 +6870,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (94 m)"
+      },
+      {
+       "punti": 1,
+       "x": 2518.4,
+       "z": 88.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotti"
       },
       {
        "punti": 1,
@@ -6918,6 +6934,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Piramide Cestia (205 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1263,
+       "z": 1317.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Horti di Cesare (209 m)"
       },
       {
        "punti": 1,
@@ -7081,19 +7105,11 @@
       },
       {
        "punti": 1,
-       "x": 718.6,
-       "z": -1312.5,
+       "x": 733,
+       "z": -1326.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (209 m)"
-      },
-      {
-       "punti": 1,
-       "x": 401.2,
-       "z": 921.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (170 m)"
+       "dove": "Terme di Diocleziano (200 m)"
       },
       {
        "punti": 1,
@@ -7249,11 +7265,19 @@
       },
       {
        "punti": 1,
-       "x": 499.9,
-       "z": -899.7,
+       "x": 511.3,
+       "z": -916.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (331 m)"
+       "dove": "Dioscuri del Quirinale (350 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1390.2,
+       "z": 360,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (355 m)"
       },
       {
        "punti": 1,
@@ -7350,39 +7374,15 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (59 m)"
-      },
-      {
-       "punti": 2,
-       "x": 470.8,
-       "z": 193.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 2,
-       "x": 571.5,
-       "z": 378.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (61 m)"
-      },
-      {
-       "punti": 1,
-       "x": 670.8,
-       "z": 202.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (58 m)"
       }
      ],
      "perMille": {
-      "fuori": 92,
+      "fuori": 93,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47718
+     "figure": 47742
     },
     "dati.monumenti": {
      "n": 1,
@@ -7401,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1319,
-    "strade": 563,
-    "piani": 189,
-    "acquedotti": 11,
-    "appoggio": 100,
-    "scale": 74,
-    "ingressi": 43,
-    "ingombri": 578,
-    "facce": 169,
-    "gente": 306
+    "prepara": 1924,
+    "strade": 660,
+    "piani": 186,
+    "acquedotti": 18,
+    "appoggio": 119,
+    "scale": 63,
+    "ingressi": 59,
+    "ingombri": 564,
+    "facce": 251,
+    "gente": 231
    },
    "dati": {
     "tappe": 59,
@@ -7425,13 +7425,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1879609,
+    "triangoli": 1879561,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4051
+   "ms": 4836
   },
   "300": {
    "anno": 300,
@@ -10013,11 +10013,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -10195,11 +10195,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -11184,11 +11184,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": 1560.5,
@@ -11326,11 +11326,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": 1560.5,
@@ -11603,7 +11603,7 @@
        "dove": "Terme di Costantino (111 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": 302.3,
        "z": -607.6,
        "che": "fuori",
@@ -11765,7 +11765,7 @@
        "dove": "Terme di Costantino (111 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": 302.3,
        "z": -607.6,
        "che": "fuori",
@@ -11790,35 +11790,43 @@
       },
       {
        "punti": 1,
-       "x": 372.5,
-       "z": -719.3,
+       "x": 315,
+       "z": -620.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (140 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
-       "x": 458,
-       "z": -844,
+       "x": 378,
+       "z": -716,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (265 m)"
-      },
-      {
-       "punti": 2,
-       "x": 347.3,
-       "z": -671.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (104 m)"
+       "dove": "Terme di Costantino (144 m)"
       },
       {
        "punti": 1,
-       "x": 409.9,
-       "z": -771.1,
+       "x": 349.8,
+       "z": -675.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (190 m)"
+       "dove": "Terme di Costantino (107 m)"
+      },
+      {
+       "punti": 1,
+       "x": 346.7,
+       "z": -670.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (103 m)"
+      },
+      {
+       "punti": 1,
+       "x": 419.4,
+       "z": -777.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (201 m)"
       },
       {
        "punti": 1,
@@ -11826,7 +11834,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (141 m)"
+       "dove": "Terme di Traiano (150 m)"
       },
       {
        "punti": 1,
@@ -11957,7 +11965,7 @@
        "dove": "Terme di Diocleziano (344 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 1307.8,
        "z": -358.4,
        "che": "fuori",
@@ -12493,7 +12501,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (131 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1088.9,
        "z": 311.4,
        "che": "fuori",
@@ -13190,11 +13198,11 @@
       },
       {
        "punti": 1,
-       "x": 1324.4,
-       "z": 1766.2,
+       "x": 1344.2,
+       "z": 1769.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (86 m)"
+       "dove": "Sepolcro degli Scipioni (98 m)"
       },
       {
        "punti": 1,
@@ -13326,19 +13334,19 @@
       },
       {
        "punti": 1,
-       "x": 824.6,
-       "z": 231.3,
+       "x": 841.9,
+       "z": 242.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus"
       },
       {
        "punti": 1,
-       "x": 612,
-       "z": -1071.9,
+       "x": 623.6,
+       "z": -1088.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (328 m)"
+       "dove": "Terme di Diocleziano (312 m)"
       },
       {
        "punti": 1,
@@ -13350,11 +13358,11 @@
       },
       {
        "punti": 1,
-       "x": 677.5,
-       "z": 331.1,
+       "x": 697.9,
+       "z": 327.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Colosseo (71 m)"
+       "dove": "Ludus Magnus (79 m)"
       },
       {
        "punti": 1,
@@ -13534,14 +13542,6 @@
       },
       {
        "punti": 1,
-       "x": 2592.6,
-       "z": 90.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Acquedotti"
-      },
-      {
-       "punti": 1,
        "x": 1930.9,
        "z": 774.3,
        "che": "fuori",
@@ -13622,11 +13622,11 @@
       },
       {
        "punti": 1,
-       "x": -1494.9,
-       "z": 2092.2,
+       "x": -1494,
+       "z": 2112,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (635 m)"
+       "dove": "Monte Testaccio (647 m)"
       },
       {
        "punti": 1,
@@ -13635,6 +13635,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane (209 m)"
+      },
+      {
+       "punti": 1,
+       "x": 2397,
+       "z": -637,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio di Minerva Medica (505 m)"
       },
       {
        "punti": 1,
@@ -13654,11 +13662,19 @@
       },
       {
        "punti": 1,
-       "x": 595.6,
-       "z": -1044.6,
+       "x": 607.1,
+       "z": -1061,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (354 m)"
+       "dove": "Terme di Diocleziano (337 m)"
+      },
+      {
+       "punti": 1,
+       "x": -2232.5,
+       "z": 560.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Horti di Cesare (917 m)"
       },
       {
        "punti": 1,
@@ -13690,7 +13706,7 @@
        "z": -231.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (141 m)"
+       "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
@@ -13715,14 +13731,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Castra Misenatium (230 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1569.5,
-       "z": -5010.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Milvio (180 m)"
       },
       {
        "punti": 1,
@@ -13958,11 +13966,11 @@
       },
       {
        "punti": 1,
-       "x": 555.5,
-       "z": -990,
+       "x": 566.9,
+       "z": -1006.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (413 m)"
+       "dove": "Terme di Diocleziano (395 m)"
       },
       {
        "punti": 1,
@@ -13982,11 +13990,19 @@
       },
       {
        "punti": 1,
-       "x": -1561.6,
-       "z": -966.8,
+       "x": 1285.6,
+       "z": 364.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio"
+       "dove": "Castra Misenatium (188 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1562.8,
+       "z": -1006.9,
+       "che": "acqua",
+       "quanto": 1,
+       "dove": "Ponte Elio"
       },
       {
        "punti": 1,
@@ -14083,14 +14099,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro degli Scipioni (159 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1508.5,
-       "z": -2024.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (309 m)"
       },
       {
        "punti": 1,
@@ -14334,27 +14342,11 @@
       },
       {
        "punti": 1,
-       "x": -1109.4,
-       "z": 311.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (222 m)"
-      },
-      {
-       "punti": 1,
        "x": -217.6,
        "z": -340,
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (55 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1352.7,
-       "z": 374.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (252 m)"
       },
       {
        "punti": 1,
@@ -14379,14 +14371,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane"
-      },
-      {
-       "punti": 1,
-       "x": 1361.9,
-       "z": -353.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
@@ -14819,6 +14803,22 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Meta Sudans"
+      },
+      {
+       "punti": 1,
+       "x": 694.8,
+       "z": 272.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (67 m)"
+      },
+      {
+       "punti": 1,
+       "x": 467.9,
+       "z": 304.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
       }
      ],
      "perMille": {
@@ -14827,7 +14827,7 @@
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42096
+     "figure": 42120
     },
     "dati.monumenti": {
      "n": 1,
@@ -14846,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 1092,
-    "strade": 639,
-    "piani": 167,
-    "acquedotti": 11,
-    "appoggio": 126,
-    "scale": 97,
-    "ingressi": 57,
-    "ingombri": 513,
-    "facce": 178,
-    "gente": 205
+    "prepara": 1487,
+    "strade": 523,
+    "piani": 129,
+    "acquedotti": 10,
+    "appoggio": 100,
+    "scale": 54,
+    "ingressi": 36,
+    "ingombri": 471,
+    "facce": 167,
+    "gente": 187
    },
    "dati": {
     "tappe": 59,
@@ -14870,13 +14870,13 @@
    },
    "peso": {
     "disegni": 239,
-    "triangoli": 2103416,
+    "triangoli": 2103368,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3767
+   "ms": 3649
   },
   "410": {
    "anno": 410,
@@ -17495,11 +17495,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -17677,11 +17677,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -18739,11 +18739,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -18881,11 +18881,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -19070,11 +19070,11 @@
       },
       {
        "punti": 1,
-       "x": 1256.7,
-       "z": -1737.9,
+       "x": 1275.7,
+       "z": -1744.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (212 m)"
+       "dove": "Mura Aureliane (218 m)"
       },
       {
        "punti": 1,
@@ -19232,11 +19232,11 @@
       },
       {
        "punti": 1,
-       "x": 1256.7,
-       "z": -1737.9,
+       "x": 1275.7,
+       "z": -1744.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (212 m)"
+       "dove": "Mura Aureliane (218 m)"
       },
       {
        "punti": 1,
@@ -19357,7 +19357,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2436
+     "figure": 2430
     },
     "dati.monumenti": {
      "n": 1,
@@ -19376,16 +19376,16 @@
     }
    },
    "tempi": {
-    "prepara": 1214,
-    "strade": 563,
-    "piani": 148,
+    "prepara": 1770,
+    "strade": 605,
+    "piani": 147,
     "acquedotti": 10,
     "appoggio": 100,
-    "scale": 73,
-    "ingressi": 53,
-    "ingombri": 561,
-    "facce": 198,
-    "gente": 208
+    "scale": 95,
+    "ingressi": 48,
+    "ingombri": 518,
+    "facce": 186,
+    "gente": 141
    },
    "dati": {
     "tappe": 59,
@@ -19400,13 +19400,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191846,
+    "triangoli": 2191918,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3892
+   "ms": 4135
   },
   "550": {
    "anno": 550,
@@ -22012,11 +22012,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -22194,11 +22194,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -23509,11 +23509,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -23651,11 +23651,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -23789,7 +23789,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (141 m)"
+       "dove": "Terme di Traiano (150 m)"
       },
       {
        "punti": 1,
@@ -23951,7 +23951,7 @@
        "z": -229.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (141 m)"
+       "dove": "Terme di Traiano (150 m)"
       },
       {
        "punti": 1,
@@ -24355,16 +24355,16 @@
     }
    },
    "tempi": {
-    "prepara": 1320,
-    "strade": 613,
-    "piani": 169,
-    "acquedotti": 9,
-    "appoggio": 117,
-    "scale": 84,
-    "ingressi": 51,
-    "ingombri": 554,
-    "facce": 196,
-    "gente": 20
+    "prepara": 1154,
+    "strade": 460,
+    "piani": 149,
+    "acquedotti": 8,
+    "appoggio": 94,
+    "scale": 54,
+    "ingressi": 42,
+    "ingombri": 520,
+    "facce": 173,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -24379,13 +24379,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2800398,
+    "triangoli": 2800530,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3841
+   "ms": 3195
   },
   "800": {
    "anno": 800,
@@ -26991,11 +26991,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -27173,11 +27173,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -28626,11 +28626,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -28768,11 +28768,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -29373,7 +29373,7 @@
        "z": -234.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (152 m)"
+       "dove": "Terme di Traiano (155 m)"
       },
       {
        "punti": 1,
@@ -29381,7 +29381,7 @@
        "z": -237.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (160 m)"
+       "dove": "Terme di Traiano (163 m)"
       },
       {
        "punti": 1,
@@ -29389,7 +29389,7 @@
        "z": -247.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (166 m)"
+       "dove": "Terme di Traiano (169 m)"
       },
       {
        "punti": 1,
@@ -29397,7 +29397,7 @@
        "z": -252.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (175 m)"
+       "dove": "Terme di Traiano (178 m)"
       },
       {
        "punti": 1,
@@ -29769,16 +29769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1877,
-    "strade": 608,
-    "piani": 175,
+    "prepara": 1462,
+    "strade": 592,
+    "piani": 204,
     "acquedotti": 12,
-    "appoggio": 106,
-    "scale": 77,
-    "ingressi": 64,
-    "ingombri": 513,
-    "facce": 177,
-    "gente": 16
+    "appoggio": 107,
+    "scale": 68,
+    "ingressi": 56,
+    "ingombri": 502,
+    "facce": 168,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29793,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3062948,
+    "triangoli": 3063062,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4396
+   "ms": 4034
   },
   "852": {
    "anno": 852,
@@ -32422,11 +32422,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -32604,11 +32604,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 1063.6,
-       "z": -17,
+       "x": 1081.1,
+       "z": -0.9,
        "che": "Terme di Traiano: sepolto di 3740 cm",
        "quanto": 3640,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (92 m)",
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (76 m)",
        "monumento": "traiano",
        "tipo": "sepolto"
       },
@@ -34131,11 +34131,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -34273,11 +34273,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 704.9,
-       "z": 9.4,
+       "x": 822.6,
+       "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Terme di Traiano (98 m)"
       },
       {
        "x": -872.4,
@@ -34917,7 +34917,7 @@
        "z": -234.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (152 m)"
+       "dove": "Terme di Traiano (155 m)"
       },
       {
        "punti": 1,
@@ -34925,7 +34925,7 @@
        "z": -237.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (160 m)"
+       "dove": "Terme di Traiano (163 m)"
       },
       {
        "punti": 1,
@@ -34933,7 +34933,7 @@
        "z": -247.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (166 m)"
+       "dove": "Terme di Traiano (169 m)"
       },
       {
        "punti": 1,
@@ -34941,7 +34941,7 @@
        "z": -252.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (175 m)"
+       "dove": "Terme di Traiano (178 m)"
       },
       {
        "punti": 1,
@@ -35593,16 +35593,16 @@
     }
    },
    "tempi": {
-    "prepara": 1255,
-    "strade": 439,
-    "piani": 163,
-    "acquedotti": 12,
-    "appoggio": 116,
-    "scale": 56,
-    "ingressi": 51,
-    "ingombri": 487,
-    "facce": 173,
-    "gente": 15
+    "prepara": 1528,
+    "strade": 617,
+    "piani": 157,
+    "acquedotti": 9,
+    "appoggio": 105,
+    "scale": 54,
+    "ingressi": 258,
+    "ingombri": 528,
+    "facce": 178,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
@@ -35617,18 +35617,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3082572,
+    "triangoli": 3082650,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3660
+   "ms": 4416
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18605,
+  "ms": 17593,
   "errori": 0,
   "testi": []
  },

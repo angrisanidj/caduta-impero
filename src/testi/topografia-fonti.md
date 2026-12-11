@@ -4510,3 +4510,23 @@ Voce nuova `settesale` (terme, passo c, 11 dicembre 2026; fascicolo `src/testi/d
 | anni | in uso dal 109 con le terme; abbandonata dal 537; nessun crollo fino all'852 | — | oggi in piedi; Giovannoli 1616, foglio 82 (descritto nel fascicolo, §12.4; l'immagine non è stata riguardata in questo passo) | L, S anni |
 | suolo nel posto | scende da ovest (7,16) a est (6,81) e a sud-est (6,53) | 6,3 m nell'ingombro | modello (RM.hSuolo); il terreno non è toccato | — |
 
+## Terme di Traiano, asse del recinto (dicembre 2026, passo a bis)
+
+Costruzione della proposta «B2» della misura (`src/testi/dossier/terme-e-vie.md`, in coda, «Traiano, riserva 932: asse del recinto»; decisione della sessione principale). Voce `traiano` da (87,73; -1,15), ry -0,524, recinto 280 x 210 m, teatro r 63 m, a (88,887; -0,271), ry -0,5688 (asse a 32,6° dal nord), 289 x 218 m, teatro r 54 m col centro nel mezzo del lato sud; esedre nord gemelle attorno all'asse a lx ±11,85; biblioteche a lz 7,9; il corpo non si muove nel riferimento della voce (facciata del corpo a lz -10,5, 4 m dietro la linea delle esedre nord: scelta, perché la natatio resti sulla tav. 23). Scarti misurati sul codice di HEAD e dell'albero (`src/prove/gterme/fermi-ab.mjs`):
+
+| punto fermo (fonte) | resto (scena) | HEAD | albero |
+|---|---|---|---|
+| esedra nord-ovest (Cozza fig. 41; tav. 23) | (84,90; -15,70) | 18,0 m | 1,9 m |
+| esedra nord-est (OSM 13162787) | (104,59; -2,91) | 23,8 m | 2,2 m |
+| esedra sud-ovest, biblioteca O (OSM 201942840) | (71,87; -1,50) | 1,6 m | 5,9 m |
+| esedra sud-est, biblioteca E (OSM 201944797) | (97,11; 14,77) | 26,3 m | 6,8 m |
+| centro dell'arco del teatro (OSM 201933488, r 53,9 m) | (83,41; 8,97) | 13,9 m | 4,0 m |
+| angolo nord-ovest (Cozza) | (82,0; -18,0) | 13,7 m | 9,6 m |
+| medio / massimo dei sei | — | 16,2 / 26,3 m | 5,1 / 9,6 m |
+| muro sud (4 punti dei tratti diritti di OSM) | — | 5,6 m | 0,7 m |
+| natatio della tav. 23 | (92,53; -5,77) | 18,7 m | 1,3 m |
+| arco del teatro: scarto medio dei 7 punti della rovina | — | 4,1 m | 1,8 m |
+| angolo sud-ovest di Cozza (non usato: blocco d'angolo sporgente?) | (68,3; 0,5) | 21,0 m | 26,2 m |
+
+Il punto più a ovest del teatro passa da x 76,18 a 77,62: la via ricostruita da Cozza e il muro «Scavi 1812» (x 76-76,5) restano fuori, a 11 m. I fondi del teatro letti in Lanciani (83; 14,4) e Cozza (82,5; 15,0) cadono a 0,9 e 7,1 m dall'arco (prima 1,8 e 7,6). La larghezza resta divergente: Platner 280 m «excluding the exedral projections», i resti 294-299 m; il modello 289 (riserva).
+
