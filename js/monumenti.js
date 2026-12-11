@@ -743,6 +743,39 @@ function corpoTerme(B,o){
     B.cilindro(c.w*.17,c.h*.78,0,0,zq+c.d/2,I,null,12).cupola(c.w*.17,0,c.h*.78,zq+c.d/2,I,.6);
     B.aperture(-c.w/2+.2,zq+c.d/2,c.w/2-.2,zq+c.d/2,4,c.h*.45,c.h*.42,c.w*.11); }
 }
+/* La rovina di Caracalla negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.1 bis (d); in fondo al file, «Le terme di Caracalla negli anni tardi»). CAR_ROV vale 0 per
+   la geometria di sempre; 1 dal 537 (senz'acqua: la natatio col fondo di pietra, come Traiano); 2 dal 700 (cadute le falde di legno e coppi del corpo, delle biblioteche, della
+   sala F e dei portici: anno scelto, metà del tempo della regola dei tetti lasciati, TETTO); 3 dall'847 (il terremoto: cadute le crociere della sala centrale e la cupola del
+   caldario, due colonne del portico sul giardino a terra: scelte, dette in scheda; Platner: «a column in the xystus resting on a mass of debris»). corpoTerme NON si tocca:
+   corpoCaracalla le passa un involucro del costruttore che negli anni tardi cambia o salta i pezzi; il costruttore vero riceve tutto il resto così com'è */
+var CAR_ROV=0, CAR_VOLTE_GIU=false;      // CAR_VOLTE_GIU (sessione principale, 11 dicembre 2026): spento. La decisione C5 del fascicolo delle terme («volte in piedi nell'852 dove nessuna fonte le fa cadere») vale anche qui: dell'847 la fonte letta dà una colonna caduta nel giardino, non volte; le crociere della sala centrale e la cupola del caldario restano in piedi fino all'852. Il codice dei muri rotti e del tamburo rotto resta, spento, per quando una fonte datasse la caduta
+function corpoCaracalla(B,o){
+  if(!CAR_ROV){ corpoTerme(B,o); return; }
+  var X={}, k, sw=o.sala[0], sd=o.sala[1], sh=o.sala[2], zs=o.z0+o.nat[1]+sd/2, c=o.cald, cr={};
+  for(k in B) if(typeof B[k]==='function') X[k]=(function(f){ return function(){ var r=f.apply(B,arguments); return r===B?X:r; }; })(B[k]);
+  function salaRotta(w,h,d,x,z,col){ var t=.25, hl=sh*.92, lt=B.lt;      // la sala centrale senza le crociere: i muri lunghi fino a 37 m (sotto le lunette), i corti fino a 30, con la cima rotta a tratti; dentro i rottami
+    cr.s=muroRotto(B,x-w/2,z+d/2-t/2,x+w/2,z+d/2-t/2,t,0,hl,.78,col); cr.n=muroRotto(B,x-w/2,z-d/2+t/2,x+w/2,z-d/2+t/2,t,0,hl,.78,col);
+    muroRotto(B,x-w/2+t/2,z-d/2+t,x-w/2+t/2,z+d/2-t,t,0,h,.75,col,false); muroRotto(B,x+w/2-t/2,z-d/2+t,x+w/2-t/2,z+d/2-t,t,0,h,.75,col,false);
+    B.lt=3; B.scatola(w-2*t-.012,.12,d-2*t-.012,x,.012,z,MACERIE_STADIO); B.lt=lt; }
+  function tamburoRotto(r,h,x,z,col,n){ var t=.25, rn=RM.casuale(8470), lt=B.lt, i;      // il caldario senza la cupola: il tamburo a tratti, alto dall'88 al 100 % (le finestre alte restano tutte sotto la cima); dentro i rottami
+    for(i=0;i<n;i++){ var a=(i+.5)/n*2*PI, f=.88+.12*rn(), l=2*r*Math.sin(PI/n)+.01;
+      B.scatola(l,h*f,t,x+Math.cos(a)*(r-t/2),0,z+Math.sin(a)*(r-t/2),col,-a-PI/2); }
+    B.lt=3; B.cilindro(r-t-.01,.14,x,.012,z,MACERIE_STADIO,null,n); B.lt=lt; }
+  X.scatola=function(w,h,d,x,y,z,col,ry){
+    if(col===P.acqua) col=P.selce;      // dal 537: la natatio senz'acqua, col fondo di pietra
+    if(CAR_ROV>=2&&col===P.coppi) return X;      // dal 700: le falde piane di coppi dei portici delle palestre
+    if(CAR_VOLTE_GIU&&CAR_ROV>=3&&w===sw&&d===sd&&Math.abs(z-zs)<1e-6){ salaRotta(w,h,d,x,z,col); return X; }
+    B.scatola(w,h,d,x,y,z,col,ry); return X; };
+  X.falde=function(){ if(CAR_ROV<2) B.falde.apply(B,arguments); return X; };      // dal 700: le falde delle sale e del tepidario
+  X.volta=function(l,r,x,y,z){ if(!(CAR_VOLTE_GIU&&CAR_ROV>=3&&Math.abs(z-zs)<1e-6&&y>sh*.5)) B.volta.apply(B,arguments); return X; };      // dall'847: via le crociere della sala centrale
+  X.cilindro=function(r,h,x,y,z,col,r2,lati){ if(CAR_VOLTE_GIU&&CAR_ROV>=3&&r===c.r&&h===c.h) tamburoRotto(r,h,x,z,col,lati); else B.cilindro.apply(B,arguments); return X; };
+  X.cupola=function(r){ if(!(CAR_VOLTE_GIU&&CAR_ROV>=3&&r===c.r)) B.cupola.apply(B,arguments); return X; };      // dall'847: via la cupola del caldario
+  X.aperture=function(x0,z0,x1,z1,n,y,h,larga,quadra){      // dall'847 i finestroni della sala centrale restano solo sotto la cima rotta
+    if(CAR_VOLTE_GIU&&CAR_ROV>=3&&cr.s&&Math.abs(y-sh*.62)<1e-6){ var L=Math.abs(x1-x0); vaniSotto(B,x0,z0,x1,z1,n,y,h,larga,z0>zs?cr.s:cr.n,x1<x0?function(t){ return L*(1-t); }:null); }
+    else B.aperture(x0,z0,x1,z1,n,y,h,larga,quadra);
+    return X; };
+  corpoTerme(X,o);
+}
 /* Caracalla: recinto di 337 x 328 m (406 con le esedre), corpo centrale di 220 x 114 m spinto verso la fronte (le esedre cominciano «almost as far as the back of the central
    building»), caldarium tondo di 34-35 m che sporge di 26 m al centro del lato sud-ovest; sulla fronte botteghe e uffici su due piani; sui fianchi le due grandi esedre con la sala
    ottagona a cupola, una sala rettangolare aperta e una sala riscaldata, e il portico verso il giardino; agli angoli di fondo le biblioteche; al centro del fondo lo stadio
@@ -775,10 +808,16 @@ function termeCaracalla(B){
     B.striscia(pf,0,pf,2.7,I,false).scatola(2.45,2.7,.15,k*17.525,0,2.025,I).scatola(2.6,2.7,.15,k*17.6,0,6.475,I);      // il muro di fondo curvo (|lx| 18,7..19,2) e i due muri dei lati
     for(i=0;i<4;i++) B.scatola(.3,1.25,.25,X,0,2.225+i*(4.05/3),I);      // la fronte sul giardino: quattro pilastri (numero: schema)
     for(i=1;i<6;i+=2){ t=fa+(fb-fa)*i/6; B.vano(k*(EX+(RI-.02)*Math.cos(t)),0,EZ+(RI-.02)*Math.sin(t),Math.sin(t),-k*Math.cos(t),.6,1); }      // sul fondo di F tre porte verso il corridoio H (schema): dal giardino, fra i pilastri, si legge che la sala è aperta
-    B.scatola(.3,1.45,4.45,X,1.25,4.25,I).falde(4.55,.5,2.75,k*17.6,2.7,4.25,P.coppi,PI/2,I);      // la fascia sopra le aperture e il tetto
+    B.scatola(.3,1.45,4.45,X,1.25,4.25,I); if(CAR_ROV<2) B.falde(4.55,.5,2.75,k*17.6,2.7,4.25,P.coppi,PI/2,I);      // la fascia sopra le aperture e il tetto (dal 700 caduto: CAR_ROV)
     B.scatola(2.2,1.6,2.8,k*17.4,0,7.8,I).volta(2.8,1.1,k*17.4,1.6,7.8,I,PI/2);      // la sala G (OSM 202937172; Hülsen), lz 6,4..10,3, col capo curvo verso il fondo; muri 16 m e volta (scelta)
     mezzoTamburo(B,1.1,1.6,k*17.4,9.2,I,0); mezzaCupola(B,1.1,1.1,k*17.4,1.6,9.2,I,0); B.vano(k*(16.3-.01),0,7.8,0,1,.6,1);
-    B.colonne(k*16.05,ZA+.3,k*16.05,ZB-.3,tel?12:16,1.1,.06,.05).scatola(.45,.07,ZB-ZA,k*16.205,1.15,(ZA+ZB)/2,P.coppi); });       // il portico verso il giardino sulla linea del fianco (Platner), colonne alte 11 m (Blouet)
+    var nC=tel?12:16, zc0=ZA+.3, zc1=ZB-.3, dC=(zc1-zc0)/(nC-1), iA, iB;
+    if(CAR_ROV>=3&&k>0){ iA=Math.floor((5.5-zc0)/dC); iB=Math.ceil((7.1-zc0)/dC);      // dall'847 nel giardino davanti all'esedra sud-est mancano le colonne fra lz 5,5 e 7,1 (due; una al telefono): Platner, «a column in the xystus resting on a mass of debris»; quale portico e quante colonne: scelta
+      B.colonne(16.05,zc0,16.05,zc0+iA*dC,iA+1,1.1,.06,.05).colonne(16.05,zc0+iB*dC,16.05,zc1,nC-iB,1.1,.06,.05);
+      var lt=B.lt; B.lt=2; B.geo(new THREE.SphereGeometry(1,8,3,0,PI*2,0,PI/2).scale(.38,.16,.75).translate(15.62,0,6.3),MACERIE_STADIO); B.lt=lt;      // il mucchio di rottami davanti al portico (tipo 2: niente verde né crolli dello shader)
+      B.geo(new THREE.CylinderGeometry(.055,.06,.75,8).rotateX(PI/2).translate(15.6,.21,6.2),P.marmo).geo(new THREE.CylinderGeometry(.06,.06,.32,8).rotateZ(PI/2).rotateY(.6).translate(15.3,.14,7.05),P.marmo); }      // una colonna stesa sul mucchio e un rocchio sul prato
+    else B.colonne(k*16.05,zc0,k*16.05,zc1,nC,1.1,.06,.05);
+    if(CAR_ROV<2) B.scatola(.45,.07,ZB-ZA,k*16.205,1.15,(ZA+ZB)/2,P.coppi); });       // il portico verso il giardino sulla linea del fianco (Platner), colonne alte 11 m (Blouet); la falda di coppi cade nel 700 (CAR_ROV)
   var HC=1.75, ZC=17.7, CM=[-.35,-.05], ya=HC*.5+.08, ha=HC*.5-.2;      // le cisterne FUORI dal muro di fondo (Lanciani tav. 41, Hülsen, Platner: due file di 16 camere su due piani, corridoio sull'asse, camera quadrata dietro); alte 17,5 m, la cima al fondo del canale dell'Antoniniano: scelta nostra
   [[-8.2,CM[0]],[CM[1],7.8]].forEach(function(t){ var w=t[1]-t[0], n=8, lw=w/n*.6;      // le due metà, otto camere per fila; gli archi ciechi segnano le camere (a schema: le facce di fuori nessuna fonte letta le descrive)
     B.scatola(w,HC,ZC-ZF,(t[0]+t[1])/2,0,(ZF+ZC)/2,P.mattone);
@@ -803,10 +842,10 @@ function termeCaracalla(B){
     mezzoTamburo(B,.455,HB,k*12.975,zn,I,0);      // la nicchia grande al centro del fondo (lx 13,43..12,52, fino a lz 15,2)
     B.scatola(3.97,.09,zn-z0,k*13.235,0,(z0+zn)/2,P.travertino);      // il pavimento della sala (materiale non letto: schema)
     B.colonne(k*14.426,z0+.06,k*12.044,z0+.06,4,hc,.055,0,P.granito).scatola(4.56,HB-hc,.17,k*13.11,hc,z0+.085,I);      // la fronte aperta sul giardino: «four large monoliths of grey granite» (Hülsen, sala L), fusti di 1,10 m, qui alti 10 m sotto un attico (a scelta)
-    B.falde(4.66,.45,ZF-z0+.1,k*13.11,HB,zm,P.coppi,0,I);      // il tetto a due falde, come nel pannello della Soprintendenza (biblioteca F)
+    if(CAR_ROV<2) B.falde(4.66,.45,ZF-z0+.1,k*13.11,HB,zm,P.coppi,0,I);      // il tetto a due falde, come nel pannello della Soprintendenza (biblioteca F); cade nel 700 (CAR_ROV)
     for(i=0;i<nK;i++){ var za=z0+(ZF-z0)*i/nK, zb=z0+(ZF-z0)*(i+1)/nK, y0=hK*i/nK, y1=hK*(i+1)/nK;      // la scala K (Hülsen: «Treppe vom Xystus zur Anhöhe») fra il fianco e la biblioteca, fino a 8 m (il dislivello del terreno naturale dietro il recinto); la sud-est a specchio, per simmetria
       B.quad([xa,y0,za],[xb,y0,za],[xb,y1,za],[xa,y1,za],P.travertino).quad([xa,y1,za],[xb,y1,za],[xb,y1,zb],[xa,y1,zb],P.travertino); } });
-  corpoTerme(B,{W:22,D:11.4,z0:-11,hb:2,sala:[5.8,2.4,4],nat:[5.4,3.2],pal:[4.4,4.8],frig:'scoperto',crociere:true,palPav:P.marmo,cald:{forma:'tondo',r:1.7,sporge:2.6,h:3.4},tep:{forma:'rett',w:1.9,d:1.5}});
+  corpoCaracalla(B,{W:22,D:11.4,z0:-11,hb:2,sala:[5.8,2.4,4],nat:[5.4,3.2],pal:[4.4,4.8],frig:'scoperto',crociere:true,palPav:P.marmo,cald:{forma:'tondo',r:1.7,sporge:2.6,h:3.4},tep:{forma:'rett',w:1.9,d:1.5}});      // corpoTerme attraverso l'involucro degli anni tardi (CAR_ROV, passo d)
 }
 /* Diocleziano: recinto di 356 x 316 m, corpo centrale «280 by 160 metres» (Platner e Ashby), più grande rispetto al recinto che a Caracalla; sala centrale a tre crociere;
    natatio scoperta con il muro nord a nicchie; tepidarium tondo e caldarium rettangolare che sporge a sud-ovest; al centro del lato sud-ovest la grande esedra con le gradinate,
@@ -6443,6 +6482,16 @@ M.forEach(function(o){
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=500?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le terme di Caracalla negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.1 bis (d); CAR_ROV in corpoCaracalla e in termeCaracalla). Quattro geometrie nella stessa
+   maglia: quella di sempre fino al 536; dal 537 senz'acqua; dal 700 senza i tetti di legno; dall'847 coi crolli del terremoto. Lo stato resta «spogliato» dal 663 e non è più
+   «crollato» dall'847: lo shader taglierebbe le cime di tutto, recinto ed esedre compresi, che le fonti danno in piedi fino al Cinquecento. Il verde dei ruderi resta scelto
+   sulla geometria di sempre (VERDE_VIA.caracalla toglie quello sopra le volte cadute); i cumuli dello shader non ci sono più (VECCHI, «I cumuli dei crolli») */
+(function(){ var o=perId.caracalla; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  function fa(f){ CAR_ROV=f; var B=new RM.Costruttore(); o.fa(B); CAR_ROV=0; var g=B.geometria();
+    g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
+  var g1=fa(1), g2=fa(2), g3=fa(3);      // il verde resta scelto sulla geometria di sempre (stessi cespugli e alberi di prima fino all'846); dall'847 VERDE_VIA.caracalla toglie quello sopra le volte cadute
+  RM.moduli.push(function(anno){ var q=anno>=847?g3:anno>=700?g2:anno>=537?g1:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* La Magna Mater con la casa di Romolo fino al 400 (Palatino quater; CASA_ROMOLO e la capanna nella voce magnamater): stessa maglia, due geometrie */
 (function(){ var o=perId.magnamater; if(!o||!o.g) return;
   CASA_ROMOLO=true; var B=new RM.Costruttore(); o.fa(B); CASA_ROMOLO=false;
@@ -6821,7 +6870,9 @@ function statoUno(o,anno){
     castrensemura:function(e,anno){ if(anno<600||!CAS_HB) return false; var t=Math.atan2(e.l[1]/3.9,e.l[0]/4.43)-Math.PI/40, k=Math.floor((((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI/40))%40;
       return CAS_HB[k]<2 && e.y>CAS_HB[k]+CAS_DY+.03; },
     sessoriopalazzo:function(e,anno){ if(anno<600||!CIS_Q) return false; var x=e.l[0]+253.3-241.1384, z=e.l[1]+47.6-23.3317, cu=x*.66+z*.7512, cv=-x*.7512+z*.66;      // nel riferimento della cisterna (sessorioIngombro; 11 dicembre 2026: sei file)
-      if(Math.abs(cu)>1.68||Math.abs(cv)>.845) return false; if(cu<-.52) return e.y>CIS_Q.yN+.18; return e.h==null && e.y>CIS_Q.yT-.2; }      // le due file rase di nord-ovest: via tutto sopra il moncone; altrove via i cespugli sulla copertura caduta, l'edera dei muri resta
+      if(Math.abs(cu)>1.68||Math.abs(cv)>.845) return false; if(cu<-.52) return e.y>CIS_Q.yN+.18; return e.h==null && e.y>CIS_Q.yT-.2; },      // le due file rase di nord-ovest: via tutto sopra il moncone; altrove via i cespugli sulla copertura caduta, l'edera dei muri resta
+    caracalla:function(e,anno){ if(!CAR_VOLTE_GIU||anno<847||e.y<.3) return false; var x=e.l[0], z=e.l[1];      // 11 dicembre 2026 (terme, passo 2.1 bis d): dall'847 via il verde sulla sala centrale (crociere cadute) e sul caldario (cupola caduta): i numeri sono quelli di termeCaracalla e corpoTerme
+      return (Math.abs(x)<=2.95&&Math.abs(z+6.6)<=1.25) || Math.hypot(x,z-1.3)<=1.75; }
   };
   function senzaTetto(o,e,rv){ var t=rv&&rv.t||0; if(t<.3 || e.y<o.alto*.6) return false;      // giro 4c: dove il tetto lasciato cade lo shader toglie anche il piano in cima ai muri (uTetto); il verde che ci stava sopra resterebbe sospeso: se ne va con la stessa misura
     var h=Math.abs(Math.sin(e.l[0]*12.9898+e.l[1]*78.233)*43758.5453)%1; return h<RM.sfuma(.3,1.5,t); }
@@ -6892,11 +6943,12 @@ function statoUno(o,anno){
    che poggia su un cumulo di macerie dell'847; per gli altri è la conseguenza del crollo, non una notizia. Forma, numero e grandezza dei cumuli sono una resa.
    San Paolo no: nell'801 cade il tetto e le sue travi stanno nella scena della tappa (js/scene-tappe.js). Poche decine di istanze per monumento, una sola maglia. */
 (function(){
-  var cad=M.filter(function(o){ var st=D.MONUMENTI[o.id], cr=CROLLI[o.id]; return o.g&&st&&!(cr&&cr.muri===0)&&st.some(function(q){ return q[1]==='crollato'; }); });
+  var VECCHI={caracalla:[[0,'assente'],[216,'uso'],[537,'abbandonato'],[663,'spogliato'],[847,'crollato']]};      // 11 dicembre 2026 (terme, passo 2.1 bis d): Caracalla non è più «crollato» e non ha cumuli qui (i suoi rottami stanno nella geometria); i numeri a caso sono un filo solo per tutti, e toglierla spostava i cumuli degli altri: la si conta ancora con gli stati di prima e i suoi cumuli si buttano
+  var cad=M.filter(function(o){ var st=VECCHI[o.id]||D.MONUMENTI[o.id], cr=CROLLI[o.id]; return o.g&&st&&!(cr&&cr.muri===0)&&st.some(function(q){ return q[1]==='crollato'; }); });
   if(!cad.length) return;
   var tel=RM.piccolo, el=[], seme=11;
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
-  cad.forEach(function(o){    var st=D.MONUMENTI[o.id], yc=st.filter(function(q){ return q[1]==='crollato'; })[0][0], rv=RM.rovina(o.id,yc+1), g=o.g.geometry, P0=g.attributes.position.array, bb=g.boundingBox, piani=[], i;
+  cad.forEach(function(o){    var sv=D.MONUMENTI[o.id], st=VECCHI[o.id]||sv; D.MONUMENTI[o.id]=st; var yc=st.filter(function(q){ return q[1]==='crollato'; })[0][0], rv=RM.rovina(o.id,yc+1); D.MONUMENTI[o.id]=sv; var g=o.g.geometry, P0=g.attributes.position.array, bb=g.boundingBox, piani=[], i;
     for(i=0;i<P0.length;i+=9){ var ux=P0[i+3]-P0[i],uy=P0[i+4]-P0[i+1],uz=P0[i+5]-P0[i+2],vx=P0[i+6]-P0[i],vy=P0[i+7]-P0[i+1],vz=P0[i+8]-P0[i+2], nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, a2=Math.hypot(nx,ny,nz);
       if(a2>1e-6 && Math.abs(ny)/a2>.9) piani.push(i); }      // i piani orizzontali, dove un cumulo può posarsi
     function suolo(x,z,sopra){ var y=-1, j; for(j=0;j<piani.length;j++){ var i=piani[j], ax=P0[i],az=P0[i+2],bx=P0[i+3],bz=P0[i+5],cx=P0[i+6],cz=P0[i+8], yy=(P0[i+1]+P0[i+4]+P0[i+7])/3; if(yy<=y||yy>sopra) continue;
@@ -6907,7 +6959,7 @@ function statoUno(o,anno){
     cand.sort(function(a,b){ return b[0]-a[0]; });
     var n=tel?30:70, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), presi=0;
     for(i=0;i<cand.length&&presi<n&&i<n*4;i++){ var q=cand[i], y=suolo(q[1],q[2],o.alto*(1-q[3])-.05), w=passo*(1.3+.9*rnd())*(.7+q[3]); if(y<0) continue; presi++;      // solo sopra i piani del monumento (fuori, sulla strada, no); al più quattro prove per cumulo, perché suolo scorre tutti i piani
-      el.push({o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}); }
+      var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
   });
   if(!el.length) return;
   var B=new RM.Costruttore(), ico=new THREE.IcosahedronGeometry(.5,1), pa=ico.attributes.position, k, r2=RM.casuale?RM.casuale(5):rnd;
@@ -6917,7 +6969,7 @@ function statoUno(o,anno){
   var NUC=RM.col(0xc9bca6), MAT=RM.col(0xc49478), cc=new THREE.Color(), d=new THREE.Object3D(), ultimo=-1;
   el.forEach(function(e,j){ e.col=new THREE.Color().copy(NUC).lerp(MAT,e.t*.6); m.setColorAt(j,e.col); });      // calcestruzzo e mattone: il nucleo e il paramento dei muri caduti (i colori ci sono prima del primo disegno: three r128 non rifà il programma se arrivano dopo)
   var modMacerie=function(anno){ if(anno===ultimo || (RM.inViaggio && Math.abs(anno-ultimo)<.05)) return; ultimo=anno; var j=0;      // all'arrivo l'anno esatto
-    el.forEach(function(e){ var v=e.o.g.visible?RM.sfuma(e.yc-.4,e.yc+.1,anno):0; if(v<=0) return;      // arrivano con il crollo
+    el.forEach(function(e){ var v=e.o.g.visible&&!e.via?RM.sfuma(e.yc-.4,e.yc+.1,anno):0; if(v<=0) return;      // arrivano con il crollo (e.via: si veda VECCHI)
       d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(e.w*v,e.h*v,e.w*.8*v); d.updateMatrix(); m.setColorAt(j,cc.copy(e.col).multiply(e.o.mat.color)); m.setMatrixAt(j++,d.matrix); });
     m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; if(m.instanceColor) m.instanceColor.needsUpdate=true; };
   modMacerie.arrivo=0; RM.moduli.push(modMacerie);      // sul telefono nel viaggio non lavora (js/pagina.js)

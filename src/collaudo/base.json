@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T06:49:13.963Z",
- "commit": "12649bf",
- "costruzione_ms": 28200,
+ "quando": "2026-12-11T07:50:22.087Z",
+ "commit": "56674c0",
+ "costruzione_ms": 26157,
  "anni": {
   "235": {
    "anno": 235,
@@ -7401,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1489,
-    "strade": 570,
-    "piani": 162,
+    "prepara": 1656,
+    "strade": 604,
+    "piani": 203,
     "acquedotti": 14,
-    "appoggio": 109,
-    "scale": 60,
-    "ingressi": 43,
-    "ingombri": 491,
-    "facce": 321,
-    "gente": 162
+    "appoggio": 120,
+    "scale": 86,
+    "ingressi": 60,
+    "ingombri": 637,
+    "facce": 243,
+    "gente": 289
    },
    "dati": {
     "tappe": 59,
@@ -7426,12 +7426,12 @@
    "peso": {
     "disegni": 220,
     "triangoli": 1877986,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4034
+   "ms": 4574
   },
   "300": {
    "anno": 300,
@@ -14846,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 974,
-    "strade": 555,
-    "piani": 159,
+    "prepara": 1094,
+    "strade": 685,
+    "piani": 187,
     "acquedotti": 10,
-    "appoggio": 94,
-    "scale": 79,
+    "appoggio": 111,
+    "scale": 58,
     "ingressi": 36,
-    "ingombri": 444,
-    "facce": 154,
-    "gente": 172
+    "ingombri": 459,
+    "facce": 161,
+    "gente": 170
    },
    "dati": {
     "tappe": 59,
@@ -14871,12 +14871,12 @@
    "peso": {
     "disegni": 239,
     "triangoli": 2103539,
-    "programmi": 66,
+    "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3227
+   "ms": 3387
   },
   "410": {
    "anno": 410,
@@ -19384,16 +19384,16 @@
     }
    },
    "tempi": {
-    "prepara": 1595,
-    "strade": 689,
-    "piani": 142,
-    "acquedotti": 10,
-    "appoggio": 106,
-    "scale": 78,
-    "ingressi": 52,
-    "ingombri": 522,
-    "facce": 196,
-    "gente": 130
+    "prepara": 1115,
+    "strade": 493,
+    "piani": 231,
+    "acquedotti": 12,
+    "appoggio": 123,
+    "scale": 88,
+    "ingressi": 45,
+    "ingombri": 498,
+    "facce": 172,
+    "gente": 136
    },
    "dati": {
     "tappe": 59,
@@ -19414,7 +19414,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4038
+   "ms": 3421
   },
   "550": {
    "anno": 550,
@@ -24363,16 +24363,16 @@
     }
    },
    "tempi": {
-    "prepara": 1169,
-    "strade": 503,
-    "piani": 161,
+    "prepara": 1257,
+    "strade": 482,
+    "piani": 173,
     "acquedotti": 10,
-    "appoggio": 93,
-    "scale": 67,
-    "ingressi": 48,
-    "ingombri": 461,
-    "facce": 166,
-    "gente": 13
+    "appoggio": 103,
+    "scale": 109,
+    "ingressi": 52,
+    "ingombri": 494,
+    "facce": 170,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -24393,7 +24393,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3097
+   "ms": 3236
   },
   "800": {
    "anno": 800,
@@ -28620,13 +28620,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
-       "che": "Terme di Caracalla (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -28660,6 +28653,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 622.4,
+       "z": 1721.4,
+       "che": "Terme di Caracalla (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -1540.6,
@@ -28762,13 +28762,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
-       "che": "Terme di Caracalla (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -28802,6 +28795,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 622.4,
+       "z": 1721.4,
+       "che": "Terme di Caracalla (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -1540.6,
@@ -29769,16 +29769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1690,
-    "strade": 574,
-    "piani": 148,
-    "acquedotti": 11,
-    "appoggio": 98,
-    "scale": 74,
-    "ingressi": 56,
-    "ingombri": 519,
-    "facce": 191,
-    "gente": 21
+    "prepara": 1453,
+    "strade": 520,
+    "piani": 180,
+    "acquedotti": 9,
+    "appoggio": 92,
+    "scale": 69,
+    "ingressi": 48,
+    "ingombri": 480,
+    "facce": 162,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29793,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3065320,
+    "triangoli": 3065146,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4300
+   "ms": 3766
   },
   "852": {
    "anno": 852,
@@ -34117,13 +34117,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
-       "che": "Terme di Caracalla (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -34150,6 +34143,13 @@
        "che": "Mura leonine (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "San Pietro (446 m)"
+      },
+      {
+       "x": 622.4,
+       "z": 1721.4,
+       "che": "Terme di Caracalla (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -297.4,
@@ -34259,13 +34259,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
-       "che": "Terme di Caracalla (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -34292,6 +34285,13 @@
        "che": "Mura leonine (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "San Pietro (446 m)"
+      },
+      {
+       "x": 622.4,
+       "z": 1721.4,
+       "che": "Terme di Caracalla (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -297.4,
@@ -35585,16 +35585,16 @@
     }
    },
    "tempi": {
-    "prepara": 1194,
-    "strade": 502,
-    "piani": 142,
-    "acquedotti": 8,
-    "appoggio": 95,
-    "scale": 74,
-    "ingressi": 45,
-    "ingombri": 487,
-    "facce": 182,
-    "gente": 16
+    "prepara": 1353,
+    "strade": 492,
+    "piani": 171,
+    "acquedotti": 10,
+    "appoggio": 98,
+    "scale": 64,
+    "ingressi": 59,
+    "ingombri": 510,
+    "facce": 203,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -35609,18 +35609,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3085960,
+    "triangoli": 3081696,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3757
+   "ms": 3835
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 20089,
+  "ms": 19079,
   "errori": 0,
   "testi": []
  },
