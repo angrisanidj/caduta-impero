@@ -3259,7 +3259,7 @@ function disegnaAcquedotti(svg,S,W,H){
     {n:'Vergine',p:[[-5.5,-126],[-12.65,-113.2],[-13.7,-111.55],[-13.5,-106.5],[-11.4,-99],[-10.6,-94],[-11.5,-88.5],[-17,-83.5],[-24,-79.5],[-32.7,-76.41],[-34.138,-75.987],[-35.482,-75.593],[-36.92,-75.17],[-48.6,-73.9]],r:14,taglio:[-9.1,-119.6]},
     /* 4 dicembre 2026: nella città in 3D la Traiana corre tutta sotto terra e non si vede (js/mura.js); qui resta il suo percorso, perché la storia del 537 passa per i mulini */
     {n:'Traiana',p:[[-382,40.2],[-356.4,40.6],[-348.3,38.3],[-327.1,38.4],[-305.4,39.4],[-288.4,40.1],[-266.4,38.4],[-251,44.2],[-242.7,50.7],[-236.7,56],[-229.9,57.6],[-222,55.1],[-206,51.5],[-195.3,48.7],[-183,38],[-160,33]],r:7,taglio:[-356.4,40.6]},
-    {n:'Antoniniano',p:[[175.4,200.9],[134.3,207.9],[133.1,208.15],[68,175],[53.5,165.7]],r:0,taglio:[154.5,204.5]}];
+    {n:'Antoniniano',p:[[175.4,200.9],[134.3,207.9],[133.1,208.15],[70.33,174.664],[55.743,165.501]],r:0,taglio:[154.5,204.5]}];      // gli ultimi due punti dell'Antoniniano come in js/mura.js (11 dicembre 2026: prima (68; 175) e (53,5; 165,7), spostati con le terme di Caracalla)
   var gL=el('g',null,carta);
   LINEE.forEach(function(l,j){ var tr=function(r){ return r?' M'+r.p.map(B).map(xy).join(' L'):''; }, dR=tr(l.ramo), pts=l.p.map(B), d='M'+pts.map(xy).join(' L')+dR+tr(l.ramo2);      // il ramo è un secondo tratto dello stesso disegno; ramo2 un terzo, che non torna (1° dicembre 2026)
     l.g=el('g',{'class':'ig-aq-linea'},gL); el('path',{d:d,'class':'ig-aq-condotto'},l.g);
@@ -3273,7 +3273,7 @@ function disegnaAcquedotti(svg,S,W,H){
   /* le terme, la fontana, i mulini, San Pietro e il Laterano */
   function terme(p,nome){ var q=B(p), g=el('g',{'class':'ig-aq-terme',transform:'translate('+xy(q)+')'},carta); el('rect',{x:-6,y:-4,width:12,height:8,rx:1.5,'class':'ig-aq-terme-r'},g);
     var vap=el('g',{'class':'ig-aq-vapore'},g); [-3,1,5].forEach(function(x,j){ var v=el('path',{d:'M'+x+' -6 q-2 -3 0 -6 t0 -6','class':'ig-aq-vap'},vap); v.style.animationDelay=(-j*.5)+'s'; }); g.nome=nome; return g; }
-  var TERME=[terme([97.4,3.7],'Traiano'),terme([68,10],'Tito'),terme([59,150],'Caracalla'),terme([101,-122],'Diocleziano'),terme([21.5,-65.9],'Costantino')];
+  var TERME=[terme([97.4,3.7],'Traiano'),terme([68,10],'Tito'),terme([61.1,149.75],'Caracalla'),terme([101,-122],'Diocleziano'),terme([21.5,-65.9],'Costantino')];
   var meta=el('g',{'class':'ig-aq-fontana',transform:'translate('+xy(B([45.6,27.8]))+')'},carta); el('circle',{r:4.4,'class':'ig-aq-fontana-c'},meta); var zam=el('g',{'class':'ig-aq-zampillo'},meta); [-1,0,1].forEach(function(a){ el('path',{d:'M0 -3 Q'+(a*4)+' -10 '+(a*6)+' -3'},zam); });
   var mulG=el('g',{'class':'ig-aq-mulino',transform:'translate('+xy(B([-160,33]))+')'},carta), ruota=el('g',{'class':'ig-aq-ruota'},mulG); el('circle',{r:6,'class':'ig-aq-ruota-c'},ruota); for(i=0;i<4;i++) el('path',{d:'M0 0 L'+r1(Math.cos(i*Math.PI/4)*6)+' '+r1(Math.sin(i*Math.PI/4)*6)+' M0 0 L'+r1(-Math.cos(i*Math.PI/4)*6)+' '+r1(-Math.sin(i*Math.PI/4)*6),'class':'ig-aq-ruota-r'},ruota);
   var etMul=tx(carta,B([-160,33])[0],B([-160,33])[1]+18,'ig-aq-et','mulini del Gianicolo','middle');

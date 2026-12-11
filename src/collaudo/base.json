@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T03:59:04.857Z",
- "commit": "e75bc92",
- "costruzione_ms": 26379,
+ "quando": "2026-12-11T05:03:17.288Z",
+ "commit": "75401ba",
+ "costruzione_ms": 29821,
  "anni": {
   "235": {
    "anno": 235,
@@ -1704,7 +1704,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -1735,18 +1735,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -1846,7 +1846,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -1877,6 +1877,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -1902,14 +1909,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -1937,7 +1937,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -2252,7 +2252,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -2346,18 +2346,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -2365,6 +2358,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -3690,13 +3690,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -3723,6 +3716,13 @@
        "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Fori"
+      },
+      {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": 2350.3,
@@ -3760,13 +3760,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -2512.4,
        "z": -1068.4,
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
@@ -3779,6 +3772,13 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -3832,13 +3832,6 @@
      ],
      "tuttiCasi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -3865,6 +3858,13 @@
        "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Fori"
+      },
+      {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": 2350.3,
@@ -3902,13 +3902,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -2512.4,
        "z": -1068.4,
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
@@ -3921,6 +3914,13 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -4009,7 +4009,7 @@
      ]
     },
     "gente": {
-     "n": 93,
+     "n": 94,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -4038,7 +4038,7 @@
        "dove": "Arco di Costantino (82 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 238.6,
        "z": -270.7,
        "che": "fuori",
@@ -4200,7 +4200,7 @@
        "dove": "Arco di Costantino (82 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 238.6,
        "z": -270.7,
        "che": "fuori",
@@ -4512,7 +4512,7 @@
        "dove": "Terme di Diocleziano (366 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 557.5,
        "z": -986.6,
        "che": "fuori",
@@ -4528,7 +4528,7 @@
        "dove": "Santa Maria Maggiore (208 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 600.8,
        "z": -1056.1,
        "che": "fuori",
@@ -4657,227 +4657,195 @@
       },
       {
        "punti": 1,
-       "x": 394.7,
-       "z": 909.5,
+       "x": 362.1,
+       "z": 866.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (157 m)"
+       "dove": "Settizodio (103 m)"
       },
       {
        "punti": 1,
-       "x": 397.7,
-       "z": 918,
+       "x": 416.4,
+       "z": 952.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (166 m)"
+       "dove": "Settizodio (205 m)"
       },
       {
        "punti": 1,
-       "x": 396.1,
-       "z": 913.8,
+       "x": 362.4,
+       "z": 878,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (162 m)"
+       "dove": "Settizodio (113 m)"
       },
       {
        "punti": 1,
-       "x": 347.1,
-       "z": 840.4,
+       "x": 402.8,
+       "z": 926.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (74 m)"
-      },
-      {
-       "punti": 2,
-       "x": 378.5,
-       "z": 894.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (136 m)"
+       "dove": "Settizodio (176 m)"
       },
       {
        "punti": 1,
-       "x": 399.6,
-       "z": 922.9,
+       "x": 675.9,
+       "z": 1223.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (171 m)"
+       "dove": "Terme di Caracalla (179 m)"
       },
       {
        "punti": 1,
-       "x": 349.9,
-       "z": 842.7,
+       "x": 354.4,
+       "z": 836.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (77 m)"
+       "dove": "Settizodio (76 m)"
       },
       {
        "punti": 1,
-       "x": 408.5,
-       "z": 942.4,
+       "x": 345.7,
+       "z": 802.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (192 m)"
+       "dove": "Settizodio (49 m)"
       },
       {
        "punti": 1,
-       "x": 577,
-       "z": 1123.3,
+       "x": 389.6,
+       "z": 918.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (275 m)"
+       "dove": "Settizodio (161 m)"
       },
       {
        "punti": 1,
-       "x": 647.4,
-       "z": 1194.9,
+       "x": 386.5,
+       "z": 899.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (209 m)"
+       "dove": "Settizodio (144 m)"
       },
       {
        "punti": 1,
-       "x": 356.1,
-       "z": 868,
+       "x": 344,
+       "z": 832.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (101 m)"
+       "dove": "Settizodio (66 m)"
       },
       {
        "punti": 1,
-       "x": 358,
-       "z": 848.6,
+       "x": 824,
+       "z": 766.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (87 m)"
+       "dove": "Arco di Dolabella e Silano"
       },
       {
        "punti": 1,
-       "x": 382,
-       "z": 897.8,
+       "x": 822,
+       "z": 767.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (140 m)"
+       "dove": "Arco di Dolabella e Silano"
       },
       {
        "punti": 1,
-       "x": 604.3,
-       "z": 689.1,
+       "x": -407.9,
+       "z": 764.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (119 m)"
+       "dove": "Santa Sabina (120 m)"
+      },
+      {
+       "punti": 3,
+       "x": -495.7,
+       "z": 893.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Santa Sabina"
       },
       {
        "punti": 1,
-       "x": -813.4,
-       "z": 799.1,
+       "x": 344.7,
+       "z": 749.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (158 m)"
+       "dove": "Settizodio (40 m)"
       },
       {
        "punti": 1,
-       "x": 357.7,
-       "z": 692.5,
+       "x": -1430.7,
+       "z": 1660.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (82 m)"
+       "dove": "Magazzini di Seio (332 m)"
       },
       {
        "punti": 1,
-       "x": 353.8,
-       "z": 824.9,
+       "x": -1476,
+       "z": 1780,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (68 m)"
+       "dove": "Magazzini di Seio (417 m)"
       },
       {
        "punti": 1,
-       "x": -1394,
-       "z": 1561,
+       "x": -1309.4,
+       "z": 1394.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (287 m)"
+       "dove": "Horti di Cesare (216 m)"
       },
       {
        "punti": 1,
-       "x": -1409.1,
-       "z": 1605.5,
+       "x": -722.6,
+       "z": 1106.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (302 m)"
+       "dove": "Ponte di Probo (101 m)"
       },
       {
        "punti": 1,
-       "x": -1309.1,
-       "z": 1389.5,
+       "x": -713.9,
+       "z": 1074.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti di Cesare (213 m)"
-      },
-      {
-       "punti": 2,
-       "x": -910,
-       "z": 1781.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (33 m)"
+       "dove": "Ponte di Probo (84 m)"
       },
       {
        "punti": 1,
-       "x": -944.6,
-       "z": 1936.8,
+       "x": -577.3,
+       "z": 1425.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (79 m)"
+       "dove": "Emporio e Porticus Aemilia (211 m)"
       },
       {
        "punti": 1,
-       "x": -732,
-       "z": 1094.5,
+       "x": -362.7,
+       "z": 1841.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (85 m)"
+       "dove": "Piramide Cestia (50 m)"
       },
       {
        "punti": 1,
-       "x": -724.9,
-       "z": 1090.2,
+       "x": -385.5,
+       "z": 1894.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (87 m)"
+       "dove": "Piramide Cestia (104 m)"
       },
       {
        "punti": 1,
-       "x": -596.2,
-       "z": 1389.7,
+       "x": -316.7,
+       "z": 1738.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (184 m)"
-      },
-      {
-       "punti": 1,
-       "x": -456.5,
-       "z": 1633.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (167 m)"
-      },
-      {
-       "punti": 1,
-       "x": -455.2,
-       "z": 1636.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (163 m)"
-      },
-      {
-       "punti": 1,
-       "x": -378.3,
-       "z": 1864.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (74 m)"
+       "dove": "Piramide Cestia (61 m)"
       },
       {
        "punti": 1,
@@ -4976,7 +4944,7 @@
        "dove": "Ponte Aurelio (373 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1372.3,
        "z": 355.1,
        "che": "fuori",
@@ -5128,7 +5096,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (125 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1006.3,
        "z": 314.5,
        "che": "fuori",
@@ -5825,11 +5793,11 @@
       },
       {
        "punti": 1,
-       "x": 945.3,
-       "z": -1524.5,
+       "x": 930.6,
+       "z": -1511.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (127 m)"
+       "dove": "Horti Sallustiani (128 m)"
       },
       {
        "punti": 1,
@@ -5849,6 +5817,14 @@
       },
       {
        "punti": 1,
+       "x": 1377.4,
+       "z": 380.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (277 m)"
+      },
+      {
+       "punti": 1,
        "x": 598.7,
        "z": -1049.9,
        "che": "fuori",
@@ -5857,11 +5833,11 @@
       },
       {
        "punti": 1,
-       "x": -920.4,
-       "z": 322.3,
+       "x": -900.5,
+       "z": 325.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (95 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
       },
       {
        "punti": 1,
@@ -5873,27 +5849,19 @@
       },
       {
        "punti": 1,
-       "x": -727.9,
-       "z": 1082.4,
+       "x": -1612.4,
+       "z": 420.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (79 m)"
+       "dove": "Cantine del vino (484 m)"
       },
       {
        "punti": 1,
-       "x": -1631.4,
-       "z": 426.1,
+       "x": -463,
+       "z": 1629.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (496 m)"
-      },
-      {
-       "punti": 1,
-       "x": -447.3,
-       "z": 1643.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (153 m)"
+       "dove": "Piramide Cestia (173 m)"
       },
       {
        "punti": 1,
@@ -5905,11 +5873,19 @@
       },
       {
        "punti": 1,
-       "x": 693.7,
-       "z": 377.8,
+       "x": 1174.4,
+       "z": 1723.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (67 m)"
+       "dove": "Sepolcro degli Scipioni (133 m)"
+      },
+      {
+       "punti": 1,
+       "x": 689.6,
+       "z": 357.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio di Claudio (85 m)"
       },
       {
        "punti": 1,
@@ -5921,11 +5897,11 @@
       },
       {
        "punti": 1,
-       "x": -1438.2,
-       "z": 371.7,
+       "x": -1418.3,
+       "z": 366.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (389 m)"
+       "dove": "Ponte Aurelio (374 m)"
       },
       {
        "punti": 1,
@@ -5969,8 +5945,8 @@
       },
       {
        "punti": 1,
-       "x": -682.2,
-       "z": 1225.9,
+       "x": -691,
+       "z": 1208.6,
        "che": "fuori",
        "quanto": 1,
        "dove": "Emporio e Porticus Aemilia (116 m)"
@@ -5985,11 +5961,19 @@
       },
       {
        "punti": 1,
-       "x": 1312.7,
-       "z": -349,
+       "x": 589.1,
+       "z": -1039.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Gallieno"
+       "dove": "Terme di Diocleziano (362 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1294,
+       "z": -359.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Gallieno (31 m)"
       },
       {
        "punti": 1,
@@ -6009,27 +5993,35 @@
       },
       {
        "punti": 1,
-       "x": 1936,
-       "z": 778.2,
+       "x": 1919.5,
+       "z": 766.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (188 m)"
+       "dove": "Triclinio di Leone III (170 m)"
       },
       {
        "punti": 1,
-       "x": 439.2,
-       "z": -820.6,
+       "x": 428,
+       "z": -804,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (237 m)"
+       "dove": "Dioscuri del Quirinale (220 m)"
       },
       {
        "punti": 1,
-       "x": -627.8,
-       "z": 1.4,
+       "x": -632.1,
+       "z": -18,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia (66 m)"
+       "dove": "Propileo del portico d'Ottavia (71 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1932.2,
+       "z": 769.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (179 m)"
       },
       {
        "punti": 1,
@@ -6041,11 +6033,11 @@
       },
       {
        "punti": 1,
-       "x": -1409.9,
-       "z": 366.7,
+       "x": -1390.2,
+       "z": 361.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (370 m)"
+       "dove": "Ponte Aurelio (356 m)"
       },
       {
        "punti": 1,
@@ -6057,19 +6049,35 @@
       },
       {
        "punti": 1,
-       "x": 290.9,
-       "z": -584.4,
+       "x": 281,
+       "z": -567,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (78 m)"
+       "dove": "Terme di Costantino (84 m)"
       },
       {
        "punti": 1,
-       "x": -999.4,
-       "z": 316.8,
+       "x": -979.3,
+       "z": 319,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (133 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (119 m)"
+      },
+      {
+       "punti": 1,
+       "x": 2524.2,
+       "z": 88.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotti"
+      },
+      {
+       "punti": 1,
+       "x": -726.1,
+       "z": 1099.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (93 m)"
       },
       {
        "punti": 1,
@@ -6089,11 +6097,19 @@
       },
       {
        "punti": 1,
-       "x": -312.3,
-       "z": 1738.2,
+       "x": -324.9,
+       "z": 1722,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (65 m)"
+       "dove": "Piramide Cestia (68 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1315.9,
+       "z": -1761.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (231 m)"
       },
       {
        "punti": 1,
@@ -6105,11 +6121,27 @@
       },
       {
        "punti": 1,
-       "x": 1910.6,
-       "z": 752.3,
+       "x": -907.7,
+       "z": 1782,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (153 m)"
+       "dove": "Monte Testaccio (31 m)"
+      },
+      {
+       "punti": 1,
+       "x": 789.5,
+       "z": -1292.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (136 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1896.7,
+       "z": 742.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (137 m)"
       },
       {
        "punti": 1,
@@ -6145,19 +6177,11 @@
       },
       {
        "punti": 1,
-       "x": 2925.7,
-       "z": 2475.6,
+       "x": 371.4,
+       "z": 880.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1660 m)"
-      },
-      {
-       "punti": 1,
-       "x": 362,
-       "z": 863.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (101 m)"
+       "dove": "Settizodio (120 m)"
       },
       {
        "punti": 1,
@@ -6177,11 +6201,19 @@
       },
       {
        "punti": 1,
-       "x": 245.1,
-       "z": -490.3,
+       "x": 1333.6,
+       "z": -352,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (142 m)"
+       "dove": "Arco di Gallieno"
+      },
+      {
+       "punti": 1,
+       "x": 240,
+       "z": -470.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (161 m)"
       },
       {
        "punti": 1,
@@ -6193,11 +6225,11 @@
       },
       {
        "punti": 1,
-       "x": 1267.1,
-       "z": -1741.1,
+       "x": 1248.1,
+       "z": -1734.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (215 m)"
+       "dove": "Mura Aureliane (210 m)"
       },
       {
        "punti": 1,
@@ -6206,6 +6238,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (62 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1164.3,
+       "z": 1712.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro degli Scipioni (148 m)"
       },
       {
        "punti": 1,
@@ -6225,19 +6265,11 @@
       },
       {
        "punti": 1,
-       "x": -962.6,
-       "z": 980,
+       "x": -945.9,
+       "z": 971.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (113 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1116,
-       "z": -1670.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (224 m)"
+       "dove": "Ponte di Probo (98 m)"
       },
       {
        "punti": 1,
@@ -6248,12 +6280,12 @@
        "dove": "Terme di Costantino (84 m)"
       },
       {
-       "punti": 1,
-       "x": -983.1,
-       "z": 318.5,
+       "punti": 2,
+       "x": -963.2,
+       "z": 320.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (121 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (109 m)"
       },
       {
        "punti": 1,
@@ -6265,8 +6297,8 @@
       },
       {
        "punti": 1,
-       "x": -739.8,
-       "z": 351,
+       "x": -719,
+       "z": 356.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Cestio"
@@ -6281,11 +6313,11 @@
       },
       {
        "punti": 1,
-       "x": 584.1,
-       "z": -1028.2,
+       "x": 572.7,
+       "z": -1011.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (371 m)"
+       "dove": "Terme di Diocleziano (388 m)"
       },
       {
        "punti": 2,
@@ -6345,11 +6377,11 @@
       },
       {
        "punti": 1,
-       "x": 416.9,
-       "z": -773.6,
+       "x": 405.8,
+       "z": -756.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (197 m)"
+       "dove": "Dioscuri del Quirinale (181 m)"
       },
       {
        "punti": 1,
@@ -6369,11 +6401,11 @@
       },
       {
        "punti": 1,
-       "x": 1914.4,
-       "z": 760.5,
+       "x": 1899,
+       "z": 747.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (162 m)"
+       "dove": "Triclinio di Leone III (143 m)"
       },
       {
        "punti": 1,
@@ -6385,19 +6417,35 @@
       },
       {
        "punti": 1,
-       "x": 495.6,
-       "z": -1103.1,
+       "x": 480.9,
+       "z": -1089.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (431 m)"
+       "dove": "Terme di Diocleziano (449 m)"
       },
       {
        "punti": 1,
-       "x": -914.8,
-       "z": 323.2,
+       "x": -895.1,
+       "z": 326.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (94 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
+      },
+      {
+       "punti": 1,
+       "x": -726.7,
+       "z": 1102.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (95 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1305.6,
+       "z": -1756.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (228 m)"
       },
       {
        "punti": 1,
@@ -6409,11 +6457,19 @@
       },
       {
        "punti": 1,
-       "x": -1479.6,
-       "z": 385.6,
+       "x": -1460.4,
+       "z": 380.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (420 m)"
+       "dove": "Ponte Aurelio (408 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1122.6,
+       "z": -1678,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (217 m)"
       },
       {
        "punti": 1,
@@ -6425,11 +6481,11 @@
       },
       {
        "punti": 1,
-       "x": -1021.4,
-       "z": 317.1,
+       "x": -1001.4,
+       "z": 319,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (147 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (132 m)"
       },
       {
        "punti": 1,
@@ -6441,19 +6497,11 @@
       },
       {
        "punti": 1,
-       "x": 1486.6,
-       "z": 1806.9,
+       "x": 1429.9,
+       "z": 1785.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (216 m)"
-      },
-      {
-       "punti": 1,
-       "x": -480.9,
-       "z": 2772.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (927 m)"
+       "dove": "Sepolcro degli Scipioni (169 m)"
       },
       {
        "punti": 1,
@@ -6465,27 +6513,35 @@
       },
       {
        "punti": 1,
-       "x": 1441.6,
-       "z": -1891.9,
+       "x": -107,
+       "z": -207.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (266 m)"
+       "dove": "Fori (58 m)"
       },
       {
        "punti": 1,
-       "x": 1016.6,
-       "z": -1588.7,
+       "x": 839.7,
+       "z": 241.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (153 m)"
+       "dove": "Ludus Magnus"
       },
       {
        "punti": 1,
-       "x": 234.7,
-       "z": -438.4,
+       "x": 1002.1,
+       "z": -1575.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (193 m)"
+       "dove": "Horti Sallustiani (145 m)"
+      },
+      {
+       "punti": 1,
+       "x": 232.3,
+       "z": -418.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mercati di Traiano (203 m)"
       },
       {
        "punti": 1,
@@ -6561,19 +6617,19 @@
       },
       {
        "punti": 1,
-       "x": -978.7,
-       "z": 319.1,
+       "x": -958.8,
+       "z": 321.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (118 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (107 m)"
       },
       {
-       "punti": 2,
-       "x": -495.1,
-       "z": 893.9,
+       "punti": 1,
+       "x": -1661.1,
+       "z": 435.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina"
+       "dove": "Cantine del vino (516 m)"
       },
       {
        "punti": 1,
@@ -6585,19 +6641,19 @@
       },
       {
        "punti": 1,
-       "x": 544.1,
-       "z": -973.5,
+       "x": 532.7,
+       "z": -957,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (411 m)"
+       "dove": "Dioscuri del Quirinale (392 m)"
       },
       {
        "punti": 1,
-       "x": -1242.5,
-       "z": 322.1,
+       "x": -1220.5,
+       "z": 317.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (268 m)"
+       "dove": "Mulini sul Tevere (256 m)"
       },
       {
        "punti": 1,
@@ -6633,11 +6689,19 @@
       },
       {
        "punti": 1,
-       "x": 403.6,
-       "z": -753.2,
+       "x": 392.6,
+       "z": -736.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (178 m)"
+       "dove": "Dioscuri del Quirinale (163 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1052.1,
+       "z": 311.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (174 m)"
       },
       {
        "punti": 1,
@@ -6665,11 +6729,11 @@
       },
       {
        "punti": 1,
-       "x": 1042.5,
-       "z": -1612.7,
+       "x": 1026.9,
+       "z": -1599,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (171 m)"
+       "dove": "Horti Sallustiani (160 m)"
       },
       {
        "punti": 1,
@@ -6721,14 +6785,6 @@
       },
       {
        "punti": 1,
-       "x": -1913.6,
-       "z": 506.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (714 m)"
-      },
-      {
-       "punti": 1,
        "x": 238,
        "z": -222,
        "che": "fuori",
@@ -6737,19 +6793,11 @@
       },
       {
        "punti": 1,
-       "x": 820.7,
-       "z": 419.8,
+       "x": 801.1,
+       "z": 414.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (113 m)"
-      },
-      {
-       "punti": 1,
-       "x": 748.3,
-       "z": -1248.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (167 m)"
+       "dove": "Ludus Magnus (105 m)"
       },
       {
        "punti": 1,
@@ -6761,11 +6809,27 @@
       },
       {
        "punti": 1,
-       "x": 1323.3,
-       "z": 381.9,
+       "x": -984.2,
+       "z": 317.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (229 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (123 m)"
+      },
+      {
+       "punti": 1,
+       "x": 5724.9,
+       "z": -155.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "San Lorenzo, la basilica maggiore (2879 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1305.5,
+       "z": 378.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (212 m)"
       },
       {
        "punti": 1,
@@ -6785,19 +6849,19 @@
       },
       {
        "punti": 1,
-       "x": 988.8,
-       "z": -1564.1,
+       "x": 973.3,
+       "z": -1550.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (138 m)"
+       "dove": "Horti Sallustiani (133 m)"
       },
       {
        "punti": 1,
-       "x": 237.5,
-       "z": -428.4,
+       "x": 235.6,
+       "z": -408.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (203 m)"
+       "dove": "Mercati di Traiano (202 m)"
       },
       {
        "punti": 1,
@@ -6817,11 +6881,11 @@
       },
       {
        "punti": 1,
-       "x": -1099.8,
-       "z": 304.6,
+       "x": -1079.6,
+       "z": 305.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (217 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (200 m)"
       },
       {
        "punti": 1,
@@ -6833,19 +6897,19 @@
       },
       {
        "punti": 1,
-       "x": -1507.4,
-       "z": -5038.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Milvio (203 m)"
-      },
-      {
-       "punti": 1,
        "x": 1939.2,
        "z": 775,
        "che": "fuori",
        "quanto": 1,
        "dove": "Triclinio di Leone III (187 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1560.1,
+       "z": -957.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Graziano, Valentiniano e Teodosio"
       },
       {
        "punti": 1,
@@ -6873,11 +6937,11 @@
       },
       {
        "punti": 1,
-       "x": 2518.4,
-       "z": 88.4,
+       "x": -724.1,
+       "z": 1110.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotti"
+       "dove": "Ponte di Probo (102 m)"
       },
       {
        "punti": 1,
@@ -6897,11 +6961,11 @@
       },
       {
        "punti": 1,
-       "x": 544,
-       "z": 1088.4,
+       "x": 529.7,
+       "z": 1073.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (312 m)"
+       "dove": "Terme di Caracalla (330 m)"
       },
       {
        "punti": 1,
@@ -6921,11 +6985,11 @@
       },
       {
        "punti": 1,
-       "x": -1498.7,
-       "z": 388.4,
+       "x": -1479.4,
+       "z": 382.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (424 m)"
+       "dove": "Cantine del vino (417 m)"
       },
       {
        "punti": 1,
@@ -6937,22 +7001,6 @@
       },
       {
        "punti": 1,
-       "x": -1263,
-       "z": 1317.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Horti di Cesare (209 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1166.1,
-       "z": -1703.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (203 m)"
-      },
-      {
-       "punti": 1,
        "x": -219.1,
        "z": -347.3,
        "che": "fuori",
@@ -6961,19 +7009,19 @@
       },
       {
        "punti": 1,
-       "x": 387.3,
-       "z": -738.6,
+       "x": 376.3,
+       "z": -721.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (159 m)"
+       "dove": "Terme di Costantino (144 m)"
       },
       {
        "punti": 1,
-       "x": -1047.1,
-       "z": 317.9,
+       "x": -1027.2,
+       "z": 319.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (166 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (150 m)"
       },
       {
        "punti": 1,
@@ -6985,11 +7033,19 @@
       },
       {
        "punti": 1,
-       "x": -688.4,
-       "z": 1213.6,
+       "x": -697.7,
+       "z": 1195,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (116 m)"
+       "dove": "Emporio e Porticus Aemilia (118 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1939.1,
+       "z": 738.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (159 m)"
       },
       {
        "punti": 1,
@@ -7000,7 +7056,7 @@
        "dove": "Settizodio (104 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1602.4,
        "z": 419,
        "che": "fuori",
@@ -7025,19 +7081,19 @@
       },
       {
        "punti": 1,
-       "x": 249.1,
-       "z": -479,
+       "x": 244.6,
+       "z": -459.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (154 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
-       "x": -871.2,
-       "z": 330.3,
+       "x": -851.1,
+       "z": 333.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (95 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (101 m)"
       },
       {
        "punti": 1,
@@ -7057,30 +7113,6 @@
       },
       {
        "punti": 1,
-       "x": 1163.9,
-       "z": 1711.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (148 m)"
-      },
-      {
-       "punti": 1,
-       "x": 690.4,
-       "z": 362.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Claudio (80 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1101.5,
-       "z": -1844.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (50 m)"
-      },
-      {
-       "punti": 1,
        "x": -320.7,
        "z": 462.8,
        "che": "fuori",
@@ -7097,27 +7129,43 @@
       },
       {
        "punti": 1,
-       "x": -963.2,
-       "z": 321.7,
+       "x": 718.6,
+       "z": -1312.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (108 m)"
+       "dove": "Terme di Diocleziano (209 m)"
       },
       {
        "punti": 1,
-       "x": 733,
-       "z": -1326.1,
+       "x": 401.2,
+       "z": 921.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (200 m)"
+       "dove": "Settizodio (170 m)"
       },
       {
        "punti": 1,
-       "x": -1473.5,
-       "z": 385.2,
+       "x": -314.7,
+       "z": 1744,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (419 m)"
+       "dove": "Piramide Cestia (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 547.4,
+       "z": -971.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (413 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1454.4,
+       "z": 379.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (404 m)"
       },
       {
        "punti": 1,
@@ -7126,14 +7174,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Propileo del portico d'Ottavia (64 m)"
-      },
-      {
-       "punti": 1,
-       "x": 417.5,
-       "z": -1028,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Dioscuri del Quirinale (371 m)"
       },
       {
        "punti": 1,
@@ -7153,43 +7193,43 @@
       },
       {
        "punti": 1,
-       "x": 230.8,
-       "z": -390.4,
+       "x": 230.3,
+       "z": -370.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (190 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (182 m)"
       },
       {
        "punti": 1,
-       "x": -1533.8,
-       "z": 399.7,
+       "x": -1514.4,
+       "z": 394.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (442 m)"
+       "dove": "Cantine del vino (433 m)"
       },
       {
        "punti": 1,
-       "x": 622.1,
-       "z": 691.2,
+       "x": 1179.5,
+       "z": -1703.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (118 m)"
+       "dove": "Mura Aureliane (208 m)"
       },
       {
        "punti": 1,
-       "x": 1197.3,
-       "z": -1712.6,
+       "x": 1340.9,
+       "z": 2077.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (206 m)"
+       "dove": "Acquedotto Antoniniano (31 m)"
       },
       {
        "punti": 1,
-       "x": -1091.2,
-       "z": 307.3,
+       "x": 1356.6,
+       "z": 377.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (208 m)"
+       "dove": "Castra Misenatium (257 m)"
       },
       {
        "punti": 1,
@@ -7225,11 +7265,11 @@
       },
       {
        "punti": 1,
-       "x": -901.5,
-       "z": 326.1,
+       "x": -882.2,
+       "z": 329.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (91 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
       },
       {
        "punti": 1,
@@ -7249,35 +7289,27 @@
       },
       {
        "punti": 1,
-       "x": -1621.1,
-       "z": 424.5,
+       "x": 377.7,
+       "z": 893.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (490 m)"
+       "dove": "Settizodio (134 m)"
       },
       {
        "punti": 1,
-       "x": -333,
-       "z": 503,
+       "x": -322.2,
+       "z": 464,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro Boario (81 m)"
+       "dove": "Foro Boario (41 m)"
       },
       {
        "punti": 1,
-       "x": 511.3,
-       "z": -916.2,
+       "x": 499.9,
+       "z": -899.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (350 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1390.2,
-       "z": 360,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (355 m)"
+       "dove": "Dioscuri del Quirinale (331 m)"
       },
       {
        "punti": 1,
@@ -7289,11 +7321,11 @@
       },
       {
        "punti": 1,
-       "x": -620.9,
-       "z": 1342.8,
+       "x": -630.3,
+       "z": 1324.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (154 m)"
+       "dove": "Emporio e Porticus Aemilia (144 m)"
       },
       {
        "punti": 1,
@@ -7342,47 +7374,15 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (73 m)"
-      },
-      {
-       "punti": 2,
-       "x": 571.9,
-       "z": 146.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (55 m)"
-      },
-      {
-       "punti": 1,
-       "x": 442.8,
-       "z": 235.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Meta Sudans (41 m)"
-      },
-      {
-       "punti": 2,
-       "x": 599.9,
-       "z": 148,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (58 m)"
-      },
-      {
-       "punti": 2,
-       "x": 627.6,
-       "z": 361.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (59 m)"
       }
      ],
      "perMille": {
-      "fuori": 93,
+      "fuori": 94,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47742
+     "figure": 47676
     },
     "dati.monumenti": {
      "n": 1,
@@ -7401,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1924,
-    "strade": 660,
-    "piani": 186,
-    "acquedotti": 18,
-    "appoggio": 119,
-    "scale": 63,
-    "ingressi": 59,
-    "ingombri": 564,
-    "facce": 251,
-    "gente": 231
+    "prepara": 1792,
+    "strade": 720,
+    "piani": 184,
+    "acquedotti": 13,
+    "appoggio": 125,
+    "scale": 70,
+    "ingressi": 44,
+    "ingombri": 709,
+    "facce": 222,
+    "gente": 274
    },
    "dati": {
     "tappe": 59,
@@ -7425,13 +7425,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1879561,
+    "triangoli": 1877505,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4836
+   "ms": 4758
   },
   "300": {
    "anno": 300,
@@ -9134,7 +9134,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -9165,18 +9165,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -9276,7 +9276,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -9307,6 +9307,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -9332,14 +9339,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -9367,7 +9367,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -9682,7 +9682,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -9776,18 +9776,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -9795,6 +9788,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -11135,13 +11135,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -11168,6 +11161,13 @@
        "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Fori"
+      },
+      {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": 2350.3,
@@ -11205,13 +11205,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -2512.4,
        "z": -1068.4,
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
@@ -11224,6 +11217,13 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -11277,13 +11277,6 @@
      ],
      "tuttiCasi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -11310,6 +11303,13 @@
        "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Fori"
+      },
+      {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": 2350.3,
@@ -11347,13 +11347,6 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -2512.4,
        "z": -1068.4,
        "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
@@ -11366,6 +11359,13 @@
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -11454,7 +11454,7 @@
      ]
     },
     "gente": {
-     "n": 97,
+     "n": 95,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -11603,7 +11603,7 @@
        "dove": "Terme di Costantino (111 m)"
       },
       {
-       "punti": 3,
+       "punti": 2,
        "x": 302.3,
        "z": -607.6,
        "che": "fuori",
@@ -11765,7 +11765,7 @@
        "dove": "Terme di Costantino (111 m)"
       },
       {
-       "punti": 3,
+       "punti": 2,
        "x": 302.3,
        "z": -607.6,
        "che": "fuori",
@@ -11965,7 +11965,7 @@
        "dove": "Terme di Diocleziano (344 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 1307.8,
        "z": -358.4,
        "che": "fuori",
@@ -12029,7 +12029,7 @@
        "dove": "Castra Misenatium (200 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 1376.9,
        "z": 377.2,
        "che": "fuori",
@@ -12054,219 +12054,179 @@
       },
       {
        "punti": 1,
-       "x": 394.7,
-       "z": 909.5,
+       "x": 362.1,
+       "z": 866.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (157 m)"
+       "dove": "Settizodio (103 m)"
       },
       {
        "punti": 1,
-       "x": 397.7,
-       "z": 918,
+       "x": 416.4,
+       "z": 952.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (166 m)"
+       "dove": "Settizodio (205 m)"
       },
       {
        "punti": 1,
-       "x": 396.1,
-       "z": 913.8,
+       "x": 362.4,
+       "z": 878,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (162 m)"
+       "dove": "Settizodio (113 m)"
       },
       {
        "punti": 1,
-       "x": 347.1,
-       "z": 840.4,
+       "x": 402.8,
+       "z": 926.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (74 m)"
+       "dove": "Settizodio (176 m)"
       },
       {
        "punti": 1,
-       "x": 378.5,
-       "z": 894.8,
+       "x": 675.9,
+       "z": 1223.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (136 m)"
+       "dove": "Terme di Caracalla (179 m)"
       },
       {
        "punti": 1,
-       "x": 399.6,
-       "z": 922.9,
+       "x": 354.4,
+       "z": 836.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (171 m)"
+       "dove": "Settizodio (76 m)"
       },
       {
        "punti": 1,
-       "x": 349.9,
-       "z": 842.7,
+       "x": 345.7,
+       "z": 802.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (77 m)"
+       "dove": "Settizodio (49 m)"
       },
       {
        "punti": 1,
-       "x": 408.5,
-       "z": 942.4,
+       "x": 389.6,
+       "z": 918.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (192 m)"
+       "dove": "Settizodio (161 m)"
       },
       {
        "punti": 1,
-       "x": 577,
-       "z": 1123.3,
+       "x": 386.5,
+       "z": 899.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (275 m)"
+       "dove": "Settizodio (144 m)"
       },
       {
        "punti": 1,
-       "x": 647.4,
-       "z": 1194.9,
+       "x": 344,
+       "z": 832.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (209 m)"
+       "dove": "Settizodio (66 m)"
       },
       {
        "punti": 1,
-       "x": 356.1,
-       "z": 868,
+       "x": 824,
+       "z": 766.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (101 m)"
+       "dove": "Arco di Dolabella e Silano"
       },
       {
        "punti": 1,
-       "x": 358,
-       "z": 848.6,
+       "x": 822,
+       "z": 767.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (87 m)"
+       "dove": "Arco di Dolabella e Silano"
+      },
+      {
+       "punti": 3,
+       "x": -495.7,
+       "z": 893.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Santa Sabina"
       },
       {
        "punti": 1,
-       "x": 382,
-       "z": 897.8,
+       "x": 344.7,
+       "z": 749.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (140 m)"
+       "dove": "Settizodio (40 m)"
       },
       {
        "punti": 1,
-       "x": 604.3,
-       "z": 689.1,
+       "x": -1430.7,
+       "z": 1660.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (119 m)"
+       "dove": "Magazzini di Seio (332 m)"
       },
       {
        "punti": 1,
-       "x": -813.4,
-       "z": 799.1,
+       "x": -1309.4,
+       "z": 1394.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (158 m)"
+       "dove": "Horti di Cesare (216 m)"
       },
       {
        "punti": 1,
-       "x": 357.7,
-       "z": 692.5,
+       "x": -722.6,
+       "z": 1106.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (82 m)"
+       "dove": "Ponte di Probo (101 m)"
       },
       {
        "punti": 1,
-       "x": 353.8,
-       "z": 824.9,
+       "x": -713.9,
+       "z": 1074.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (68 m)"
+       "dove": "Ponte di Probo (84 m)"
       },
       {
        "punti": 1,
-       "x": -1394,
-       "z": 1561,
+       "x": -577.3,
+       "z": 1425.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (287 m)"
+       "dove": "Emporio e Porticus Aemilia (211 m)"
       },
       {
        "punti": 1,
-       "x": -1409.1,
-       "z": 1605.5,
+       "x": -362.7,
+       "z": 1841.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (302 m)"
+       "dove": "Piramide Cestia (50 m)"
       },
       {
        "punti": 1,
-       "x": -1309.1,
-       "z": 1389.5,
+       "x": -385.5,
+       "z": 1894.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti di Cesare (213 m)"
-      },
-      {
-       "punti": 2,
-       "x": -910,
-       "z": 1781.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (33 m)"
+       "dove": "Piramide Cestia (104 m)"
       },
       {
        "punti": 1,
-       "x": -944.6,
-       "z": 1936.8,
+       "x": -316.7,
+       "z": 1738.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (79 m)"
-      },
-      {
-       "punti": 1,
-       "x": -732,
-       "z": 1094.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (85 m)"
-      },
-      {
-       "punti": 1,
-       "x": -724.9,
-       "z": 1090.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (87 m)"
-      },
-      {
-       "punti": 1,
-       "x": -596.2,
-       "z": 1389.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (184 m)"
-      },
-      {
-       "punti": 1,
-       "x": -455.2,
-       "z": 1636.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (163 m)"
-      },
-      {
-       "punti": 1,
-       "x": -378.3,
-       "z": 1864.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (74 m)"
+       "dove": "Piramide Cestia (61 m)"
       },
       {
        "punti": 1,
@@ -12661,7 +12621,7 @@
        "dove": "Mura Aureliane (202 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 1226.4,
        "z": -1728.3,
        "che": "fuori",
@@ -12877,7 +12837,7 @@
        "dove": "Dioscuri del Quirinale (220 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 392.8,
        "z": -749.2,
        "che": "fuori",
@@ -13101,7 +13061,7 @@
        "dove": "Arco di Valentiniano"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1016.3,
        "z": 312.8,
        "che": "fuori",
@@ -13110,19 +13070,19 @@
       },
       {
        "punti": 1,
-       "x": 945.3,
-       "z": -1524.5,
+       "x": 930.6,
+       "z": -1511.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (127 m)"
+       "dove": "Horti Sallustiani (128 m)"
       },
       {
        "punti": 1,
-       "x": 239.1,
-       "z": -436.3,
+       "x": 236.8,
+       "z": -416.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (195 m)"
+       "dove": "Mercati di Traiano (206 m)"
       },
       {
        "punti": 1,
@@ -13134,19 +13094,19 @@
       },
       {
        "punti": 1,
-       "x": 426.9,
-       "z": -791.4,
+       "x": 415.8,
+       "z": -774.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (213 m)"
+       "dove": "Dioscuri del Quirinale (197 m)"
       },
       {
        "punti": 1,
-       "x": -1245.2,
-       "z": 323.1,
+       "x": -1224,
+       "z": 318.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (270 m)"
+       "dove": "Mulini sul Tevere (258 m)"
       },
       {
        "punti": 2,
@@ -13158,11 +13118,11 @@
       },
       {
        "punti": 1,
-       "x": 1315.1,
-       "z": -352.2,
+       "x": -467.5,
+       "z": 2509.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Gallieno"
+       "dove": "Monte Testaccio (693 m)"
       },
       {
        "punti": 1,
@@ -13198,19 +13158,19 @@
       },
       {
        "punti": 1,
-       "x": 1344.2,
-       "z": 1769.4,
+       "x": 1324.4,
+       "z": 1766.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (98 m)"
+       "dove": "Sepolcro degli Scipioni (86 m)"
       },
       {
        "punti": 1,
-       "x": -1573.6,
-       "z": 409.6,
+       "x": -1554,
+       "z": 404,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (461 m)"
+       "dove": "Cantine del vino (450 m)"
       },
       {
        "punti": 1,
@@ -13254,27 +13214,27 @@
       },
       {
        "punti": 1,
-       "x": 1174.4,
-       "z": 1723.3,
+       "x": 1162.1,
+       "z": 1706.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (133 m)"
+       "dove": "Sepolcro degli Scipioni (154 m)"
       },
       {
        "punti": 1,
-       "x": 236.8,
-       "z": -330.3,
+       "x": 237.8,
+       "z": -310.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (153 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (140 m)"
       },
       {
        "punti": 1,
-       "x": 750.7,
-       "z": 400.4,
+       "x": 731.2,
+       "z": 394.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (78 m)"
+       "dove": "Tempio di Claudio (70 m)"
       },
       {
        "punti": 1,
@@ -13286,19 +13246,19 @@
       },
       {
        "punti": 1,
-       "x": -1378.9,
-       "z": 355.6,
+       "x": -1359.8,
+       "z": 350.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (346 m)"
+       "dove": "Ponte Aurelio (333 m)"
       },
       {
        "punti": 1,
-       "x": 366.9,
-       "z": -708.4,
+       "x": 356,
+       "z": -691.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (131 m)"
+       "dove": "Terme di Costantino (116 m)"
       },
       {
        "punti": 1,
@@ -13310,14 +13270,6 @@
       },
       {
        "punti": 1,
-       "x": -700.5,
-       "z": 1189.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (119 m)"
-      },
-      {
-       "punti": 1,
        "x": -1494.3,
        "z": 1995.5,
        "che": "fuori",
@@ -13326,27 +13278,19 @@
       },
       {
        "punti": 1,
-       "x": -313.5,
-       "z": 1746.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (59 m)"
-      },
-      {
-       "punti": 1,
-       "x": 841.9,
-       "z": 242.9,
+       "x": 824.6,
+       "z": 231.3,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus"
       },
       {
        "punti": 1,
-       "x": 623.6,
-       "z": -1088.3,
+       "x": 612,
+       "z": -1071.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (312 m)"
+       "dove": "Terme di Diocleziano (328 m)"
       },
       {
        "punti": 1,
@@ -13358,11 +13302,19 @@
       },
       {
        "punti": 1,
-       "x": 697.9,
-       "z": 327.6,
+       "x": 677.5,
+       "z": 331.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (79 m)"
+       "dove": "Colosseo (71 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1541.3,
+       "z": -672.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Graziano, Valentiniano e Teodosio (266 m)"
       },
       {
        "punti": 1,
@@ -13374,11 +13326,19 @@
       },
       {
        "punti": 1,
-       "x": 1919.5,
-       "z": 766.7,
+       "x": 1903.5,
+       "z": 754.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (170 m)"
+       "dove": "Triclinio di Leone III (151 m)"
+      },
+      {
+       "punti": 1,
+       "x": -446.1,
+       "z": 1643.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Piramide Cestia (153 m)"
       },
       {
        "punti": 1,
@@ -13390,19 +13350,19 @@
       },
       {
        "punti": 1,
-       "x": 461.6,
-       "z": -853.9,
+       "x": 450.4,
+       "z": -837.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (274 m)"
+       "dove": "Dioscuri del Quirinale (255 m)"
       },
       {
        "punti": 1,
-       "x": -1064.9,
-       "z": 315,
+       "x": -1045.1,
+       "z": 316.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (182 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (166 m)"
       },
       {
        "punti": 1,
@@ -13430,11 +13390,11 @@
       },
       {
        "punti": 1,
-       "x": -1351.8,
-       "z": 351.2,
+       "x": -1333,
+       "z": 346.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (331 m)"
+       "dove": "Ponte Aurelio (319 m)"
       },
       {
        "punti": 1,
@@ -13453,7 +13413,7 @@
        "dove": "Terme di Costantino (76 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1039.4,
        "z": 313.1,
        "che": "fuori",
@@ -13462,27 +13422,27 @@
       },
       {
        "punti": 1,
-       "x": -726.1,
-       "z": 1099.7,
+       "x": -718.5,
+       "z": 1085.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (93 m)"
+       "dove": "Ponte di Probo (88 m)"
       },
       {
        "punti": 1,
-       "x": -1620.2,
-       "z": 424.1,
+       "x": -1601,
+       "z": 418.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (490 m)"
+       "dove": "Cantine del vino (478 m)"
       },
       {
        "punti": 1,
-       "x": 649.6,
-       "z": -1249.1,
+       "x": 635,
+       "z": -1235.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (265 m)"
+       "dove": "Terme di Diocleziano (279 m)"
       },
       {
        "punti": 1,
@@ -13494,11 +13454,27 @@
       },
       {
        "punti": 1,
+       "x": -335.3,
+       "z": 511.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro Boario (90 m)"
+      },
+      {
+       "punti": 1,
        "x": -237.4,
        "z": -387.2,
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (103 m)"
+      },
+      {
+       "punti": 1,
+       "x": -907.7,
+       "z": 1782,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Monte Testaccio (31 m)"
       },
       {
        "punti": 1,
@@ -13526,35 +13502,35 @@
       },
       {
        "punti": 1,
-       "x": 420.6,
-       "z": -785.1,
+       "x": 409.5,
+       "z": -768.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (205 m)"
+       "dove": "Dioscuri del Quirinale (189 m)"
       },
       {
        "punti": 1,
-       "x": -1018.5,
-       "z": 316.5,
+       "x": -998.5,
+       "z": 318.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (146 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (131 m)"
       },
       {
        "punti": 1,
-       "x": 1930.9,
-       "z": 774.3,
+       "x": 1914.6,
+       "z": 762.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (182 m)"
+       "dove": "Triclinio di Leone III (164 m)"
       },
       {
        "punti": 1,
-       "x": -1551.2,
-       "z": -962,
+       "x": -370.1,
+       "z": 1860.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio"
+       "dove": "Piramide Cestia (69 m)"
       },
       {
        "punti": 1,
@@ -13622,35 +13598,35 @@
       },
       {
        "punti": 1,
-       "x": -1494,
-       "z": 2112,
+       "x": -1497.3,
+       "z": 1870.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (647 m)"
+       "dove": "Magazzini di Seio (483 m)"
       },
       {
        "punti": 1,
-       "x": 1149.5,
-       "z": -1692.6,
+       "x": 1132.7,
+       "z": -1681.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (209 m)"
+       "dove": "Mura Aureliane (216 m)"
       },
       {
        "punti": 1,
-       "x": 2397,
-       "z": -637,
+       "x": 2101.4,
+       "z": -553.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Minerva Medica (505 m)"
+       "dove": "Tempio di Minerva Medica (396 m)"
       },
       {
        "punti": 1,
-       "x": 359.8,
-       "z": -701.7,
+       "x": 349,
+       "z": -684.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (122 m)"
+       "dove": "Terme di Costantino (108 m)"
       },
       {
        "punti": 1,
@@ -13662,19 +13638,11 @@
       },
       {
        "punti": 1,
-       "x": 607.1,
-       "z": -1061,
+       "x": 595.6,
+       "z": -1044.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (337 m)"
-      },
-      {
-       "punti": 1,
-       "x": -2232.5,
-       "z": 560.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Horti di Cesare (917 m)"
+       "dove": "Terme di Diocleziano (354 m)"
       },
       {
        "punti": 1,
@@ -13694,27 +13662,19 @@
       },
       {
        "punti": 1,
-       "x": 934.8,
-       "z": 449.8,
+       "x": 915,
+       "z": 444.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (190 m)"
+       "dove": "Ludus Magnus (174 m)"
       },
       {
        "punti": 1,
-       "x": 853.3,
-       "z": -231.5,
+       "x": -1439.9,
+       "z": 373.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Traiano (149 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1459,
-       "z": 378.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (406 m)"
+       "dove": "Ponte Aurelio (391 m)"
       },
       {
        "punti": 1,
@@ -13725,12 +13685,12 @@
        "dove": "Dioscuri del Quirinale (231 m)"
       },
       {
-       "punti": 1,
-       "x": 1326,
-       "z": 378,
+       "punti": 2,
+       "x": 1310,
+       "z": 377.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (230 m)"
+       "dove": "Castra Misenatium (216 m)"
       },
       {
        "punti": 1,
@@ -13766,27 +13726,11 @@
       },
       {
        "punti": 1,
-       "x": -855.1,
-       "z": 332.6,
+       "x": -835.5,
+       "z": 336,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (100 m)"
-      },
-      {
-       "punti": 1,
-       "x": -720.7,
-       "z": 1087.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (87 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1360.3,
-       "z": 1774.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (109 m)"
+       "dove": "Isola Tiberina (99 m)"
       },
       {
        "punti": 1,
@@ -13798,35 +13742,51 @@
       },
       {
        "punti": 1,
-       "x": -1127.3,
-       "z": 305.5,
+       "x": -1107.2,
+       "z": 305.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (225 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (223 m)"
       },
       {
        "punti": 1,
-       "x": 235.9,
-       "z": -338.1,
+       "x": 236.7,
+       "z": -318.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (159 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (144 m)"
       },
       {
        "punti": 1,
-       "x": -1421.6,
-       "z": 369.6,
+       "x": -724.7,
+       "z": 355.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (378 m)"
+       "dove": "Ponte Cestio"
       },
       {
        "punti": 1,
-       "x": 1174.4,
-       "z": -1709.6,
+       "x": -1401.7,
+       "z": 364.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (200 m)"
+       "dove": "Ponte Aurelio (364 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1156.7,
+       "z": -1699.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (204 m)"
+      },
+      {
+       "punti": 1,
+       "x": 380.9,
+       "z": -732.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (151 m)"
       },
       {
        "punti": 1,
@@ -13838,11 +13798,11 @@
       },
       {
        "punti": 1,
-       "x": 1912.9,
-       "z": 761.4,
+       "x": 1897.4,
+       "z": 748.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (162 m)"
+       "dove": "Triclinio di Leone III (143 m)"
       },
       {
        "punti": 1,
@@ -13851,6 +13811,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Settizodio (75 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1031.5,
+       "z": -1602,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Horti Sallustiani (163 m)"
       },
       {
        "punti": 1,
@@ -13878,27 +13846,19 @@
       },
       {
        "punti": 1,
-       "x": -1069.8,
-       "z": 311.5,
+       "x": 1358.1,
+       "z": 382.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (188 m)"
+       "dove": "Castra Misenatium (260 m)"
       },
       {
        "punti": 1,
-       "x": 1331,
-       "z": 378.1,
+       "x": -1049.8,
+       "z": 312.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (234 m)"
-      },
-      {
-       "punti": 1,
-       "x": 239.5,
-       "z": -240.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (102 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (172 m)"
       },
       {
        "punti": 1,
@@ -13926,11 +13886,11 @@
       },
       {
        "punti": 1,
-       "x": 320.3,
-       "z": -639.9,
+       "x": 309.8,
+       "z": -622.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (78 m)"
+       "dove": "Terme di Costantino (73 m)"
       },
       {
        "punti": 1,
@@ -13949,14 +13909,6 @@
        "dove": "Cantine del vino (479 m)"
       },
       {
-       "punti": 2,
-       "x": -495.1,
-       "z": 893.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Santa Sabina"
-      },
-      {
        "punti": 1,
        "x": 344,
        "z": 757,
@@ -13966,11 +13918,11 @@
       },
       {
        "punti": 1,
-       "x": 566.9,
-       "z": -1006.5,
+       "x": 555.5,
+       "z": -990,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (395 m)"
+       "dove": "Terme di Diocleziano (413 m)"
       },
       {
        "punti": 1,
@@ -13982,27 +13934,19 @@
       },
       {
        "punti": 1,
+       "x": 1208.2,
+       "z": -1719,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (204 m)"
+      },
+      {
+       "punti": 1,
        "x": 425.8,
        "z": -786.6,
        "che": "fuori",
        "quanto": 1,
        "dove": "Dioscuri del Quirinale (210 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1285.6,
-       "z": 364.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (188 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1562.8,
-       "z": -1006.9,
-       "che": "acqua",
-       "quanto": 1,
-       "dove": "Ponte Elio"
       },
       {
        "punti": 1,
@@ -14014,14 +13958,6 @@
       },
       {
        "punti": 1,
-       "x": 256.5,
-       "z": 217.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
        "x": -220.7,
        "z": -366.2,
        "che": "fuori",
@@ -14030,11 +13966,11 @@
       },
       {
        "punti": 1,
-       "x": -1111.2,
-       "z": 310.2,
+       "x": -1091.4,
+       "z": 310.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (224 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (207 m)"
       },
       {
        "punti": 1,
@@ -14054,35 +13990,27 @@
       },
       {
        "punti": 1,
-       "x": 233.3,
-       "z": -281.9,
+       "x": 234.8,
+       "z": -262,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (117 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (107 m)"
       },
       {
        "punti": 1,
-       "x": 761.8,
-       "z": 403.3,
+       "x": 742.3,
+       "z": 397.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (84 m)"
+       "dove": "Tempio di Claudio (75 m)"
       },
       {
        "punti": 1,
-       "x": 1161.4,
-       "z": -1690.3,
+       "x": 347.4,
+       "z": -677.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (215 m)"
-      },
-      {
-       "punti": 1,
-       "x": 358.3,
-       "z": -694.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (119 m)"
+       "dove": "Terme di Costantino (105 m)"
       },
       {
        "punti": 1,
@@ -14102,6 +14030,14 @@
       },
       {
        "punti": 1,
+       "x": 1455.9,
+       "z": -1941.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (266 m)"
+      },
+      {
+       "punti": 1,
        "x": 1018.2,
        "z": -1590.5,
        "che": "fuori",
@@ -14118,11 +14054,19 @@
       },
       {
        "punti": 1,
-       "x": 1252.5,
-       "z": -1732.1,
+       "x": -462.6,
+       "z": 1625.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (215 m)"
+       "dove": "Piramide Cestia (177 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1233.8,
+       "z": -1725.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (211 m)"
       },
       {
        "punti": 1,
@@ -14174,19 +14118,11 @@
       },
       {
        "punti": 1,
-       "x": -892.4,
-       "z": 331.6,
+       "x": 293.7,
+       "z": -591.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (87 m)"
-      },
-      {
-       "punti": 1,
-       "x": -723,
-       "z": 1094.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (91 m)"
+       "dove": "Terme di Costantino (75 m)"
       },
       {
        "punti": 2,
@@ -14230,27 +14166,19 @@
       },
       {
        "punti": 1,
-       "x": -1441.1,
-       "z": 372.3,
+       "x": -1421.3,
+       "z": 366.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (391 m)"
+       "dove": "Ponte Aurelio (376 m)"
       },
       {
        "punti": 1,
-       "x": 615.1,
-       "z": 690.2,
+       "x": 1183.8,
+       "z": -1713,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (118 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1202,
-       "z": -1721.8,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (199 m)"
+       "dove": "Mura Aureliane (200 m)"
       },
       {
        "punti": 1,
@@ -14267,14 +14195,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -697.7,
-       "z": 1195,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (118 m)"
       },
       {
        "punti": 1,
@@ -14302,11 +14222,11 @@
       },
       {
        "punti": 1,
-       "x": -1640.5,
-       "z": 429.9,
+       "x": -1621.6,
+       "z": 424.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (503 m)"
+       "dove": "Cantine del vino (491 m)"
       },
       {
        "punti": 1,
@@ -14318,27 +14238,11 @@
       },
       {
        "punti": 1,
-       "x": -831.5,
-       "z": 336.9,
+       "x": 1030.6,
+       "z": 462.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Isola Tiberina (96 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1041.2,
-       "z": 452.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (187 m)"
-      },
-      {
-       "punti": 1,
-       "x": 767.1,
-       "z": -1268.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (151 m)"
+       "dove": "Castra Misenatium (200 m)"
       },
       {
        "punti": 1,
@@ -14350,11 +14254,19 @@
       },
       {
        "punti": 1,
-       "x": 235.7,
-       "z": -263.5,
+       "x": 1352.7,
+       "z": 374.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (109 m)"
+       "dove": "Castra Misenatium (252 m)"
+      },
+      {
+       "punti": 1,
+       "x": 237.3,
+       "z": -243.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (101 m)"
       },
       {
        "punti": 1,
@@ -14371,6 +14283,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane"
+      },
+      {
+       "punti": 1,
+       "x": 1361.9,
+       "z": -353.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
@@ -14819,15 +14739,95 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 438.2,
+       "z": 268.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Meta Sudans"
+      },
+      {
+       "punti": 3,
+       "x": 489.3,
+       "z": 345,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino (54 m)"
+      },
+      {
+       "punti": 1,
+       "x": 480.1,
+       "z": 195.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole"
+      },
+      {
+       "punti": 1,
+       "x": 471.1,
+       "z": 231.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (45 m)"
+      },
+      {
+       "punti": 1,
+       "x": 695.8,
+       "z": 252.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (68 m)"
+      },
+      {
+       "punti": 1,
+       "x": 647.4,
+       "z": 349.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": 488.5,
+       "z": 182.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole"
+      },
+      {
+       "punti": 1,
+       "x": 520.4,
+       "z": 164.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (48 m)"
+      },
+      {
+       "punti": 1,
+       "x": 675.1,
+       "z": 207.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": 461,
+       "z": 208.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole"
       }
      ],
      "perMille": {
-      "fuori": 96,
+      "fuori": 95,
       "sotto": 0,
-      "casa": 1,
+      "casa": 0,
       "acqua": 0
      },
-     "figure": 42120
+     "figure": 42072
     },
     "dati.monumenti": {
      "n": 1,
@@ -14846,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 1487,
-    "strade": 523,
-    "piani": 129,
+    "prepara": 1169,
+    "strade": 646,
+    "piani": 141,
     "acquedotti": 10,
-    "appoggio": 100,
-    "scale": 54,
+    "appoggio": 101,
+    "scale": 56,
     "ingressi": 36,
-    "ingombri": 471,
-    "facce": 167,
-    "gente": 187
+    "ingombri": 435,
+    "facce": 164,
+    "gente": 197
    },
    "dati": {
     "tappe": 59,
@@ -14870,13 +14870,13 @@
    },
    "peso": {
     "disegni": 239,
-    "triangoli": 2103368,
+    "triangoli": 2103058,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3649
+   "ms": 3345
   },
   "410": {
    "anno": 410,
@@ -16598,7 +16598,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -16629,18 +16629,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -16740,7 +16740,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -16771,6 +16771,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -16796,14 +16803,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -16831,7 +16831,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -17146,7 +17146,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -17240,18 +17240,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -17259,6 +17252,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -18676,13 +18676,6 @@
        "dove": "Fori"
       },
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -18725,6 +18718,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -18753,18 +18753,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -18818,13 +18818,6 @@
        "dove": "Fori"
       },
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -18867,6 +18860,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -18895,18 +18895,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -19016,33 +19016,25 @@
      ]
     },
     "gente": {
-     "n": 52,
+     "n": 55,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
       {
        "punti": 1,
-       "x": 347.1,
-       "z": 840.4,
+       "x": 362.4,
+       "z": 878,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (74 m)"
+       "dove": "Settizodio (113 m)"
       },
       {
        "punti": 1,
-       "x": 357.7,
-       "z": 692.5,
+       "x": -495.7,
+       "z": 893.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (82 m)"
-      },
-      {
-       "punti": 1,
-       "x": -910,
-       "z": 1781.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (33 m)"
+       "dove": "Santa Sabina"
       },
       {
        "punti": 1,
@@ -19070,11 +19062,19 @@
       },
       {
        "punti": 1,
-       "x": 1275.7,
-       "z": -1744.1,
+       "x": -728.4,
+       "z": 1118.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (218 m)"
+       "dove": "Ponte di Probo (106 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1256.7,
+       "z": -1737.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (212 m)"
       },
       {
        "punti": 1,
@@ -19099,6 +19099,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus (141 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1424.3,
+       "z": 372.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (382 m)"
       },
       {
        "punti": 1,
@@ -19171,40 +19179,24 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Emporio e Porticus Aemilia"
-      },
-      {
-       "punti": 1,
-       "x": -943.8,
-       "z": 1243.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia"
       }
      ],
      "tuttiCasi": [
       {
        "punti": 1,
-       "x": 347.1,
-       "z": 840.4,
+       "x": 362.4,
+       "z": 878,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (74 m)"
+       "dove": "Settizodio (113 m)"
       },
       {
        "punti": 1,
-       "x": 357.7,
-       "z": 692.5,
+       "x": -495.7,
+       "z": 893.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (82 m)"
-      },
-      {
-       "punti": 1,
-       "x": -910,
-       "z": 1781.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (33 m)"
+       "dove": "Santa Sabina"
       },
       {
        "punti": 1,
@@ -19232,11 +19224,19 @@
       },
       {
        "punti": 1,
-       "x": 1275.7,
-       "z": -1744.1,
+       "x": -728.4,
+       "z": 1118.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (218 m)"
+       "dove": "Ponte di Probo (106 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1256.7,
+       "z": -1737.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (212 m)"
       },
       {
        "punti": 1,
@@ -19261,6 +19261,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus (141 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1424.3,
+       "z": 372.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (382 m)"
       },
       {
        "punti": 1,
@@ -19352,12 +19360,12 @@
       }
      ],
      "perMille": {
-      "fuori": 52,
+      "fuori": 55,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2430
+     "figure": 2412
     },
     "dati.monumenti": {
      "n": 1,
@@ -19376,16 +19384,16 @@
     }
    },
    "tempi": {
-    "prepara": 1770,
-    "strade": 605,
-    "piani": 147,
-    "acquedotti": 10,
-    "appoggio": 100,
+    "prepara": 1404,
+    "strade": 631,
+    "piani": 145,
+    "acquedotti": 9,
+    "appoggio": 103,
     "scale": 95,
-    "ingressi": 48,
-    "ingombri": 518,
-    "facce": 186,
-    "gente": 141
+    "ingressi": 57,
+    "ingombri": 679,
+    "facce": 289,
+    "gente": 361
    },
    "dati": {
     "tappe": 59,
@@ -19400,13 +19408,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191918,
+    "triangoli": 2191248,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4135
+   "ms": 4746
   },
   "550": {
    "anno": 550,
@@ -21122,7 +21130,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -21153,18 +21161,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -21264,7 +21272,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -21295,6 +21303,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -21320,14 +21335,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -21355,7 +21363,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -21663,7 +21671,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -21757,18 +21765,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -21776,6 +21777,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -23446,13 +23454,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -23495,6 +23496,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -23523,18 +23531,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -23588,13 +23596,6 @@
      ],
      "tuttiCasi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -23637,6 +23638,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -23665,18 +23673,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -23779,7 +23787,7 @@
      ]
     },
     "gente": {
-     "n": 140,
+     "n": 139,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -24331,12 +24339,12 @@
       }
      ],
      "perMille": {
-      "fuori": 140,
+      "fuori": 139,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2064
+     "figure": 2070
     },
     "dati.monumenti": {
      "n": 1,
@@ -24355,16 +24363,16 @@
     }
    },
    "tempi": {
-    "prepara": 1154,
-    "strade": 460,
-    "piani": 149,
-    "acquedotti": 8,
-    "appoggio": 94,
-    "scale": 54,
-    "ingressi": 42,
-    "ingombri": 520,
-    "facce": 173,
-    "gente": 16
+    "prepara": 1718,
+    "strade": 606,
+    "piani": 148,
+    "acquedotti": 14,
+    "appoggio": 119,
+    "scale": 92,
+    "ingressi": 50,
+    "ingombri": 692,
+    "facce": 215,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -24379,13 +24387,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2800530,
+    "triangoli": 2800813,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3195
+   "ms": 4103
   },
   "800": {
    "anno": 800,
@@ -26101,7 +26109,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -26132,18 +26140,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -26243,7 +26251,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -26274,6 +26282,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -26299,14 +26314,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -26334,7 +26342,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -26642,7 +26650,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -26736,18 +26744,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -26755,6 +26756,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -28563,13 +28571,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -28612,6 +28613,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -28640,18 +28648,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -28705,13 +28713,6 @@
      ],
      "tuttiCasi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -28754,6 +28755,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -28782,18 +28790,18 @@
        "dove": "Terme di Nerone e di Alessandro"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -28889,7 +28897,7 @@
      ]
     },
     "gente": {
-     "n": 419,
+     "n": 414,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -28900,14 +28908,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Dioscuri del Quirinale (154 m)"
-      },
-      {
-       "punti": 1,
-       "x": 359.1,
-       "z": 866.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (102 m)"
       },
       {
        "punti": 1,
@@ -29052,6 +29052,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Pantheon (75 m)"
+      },
+      {
+       "punti": 1,
+       "x": -2409.3,
+       "z": -1119.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -29062,14 +29070,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Dioscuri del Quirinale (154 m)"
-      },
-      {
-       "punti": 1,
-       "x": 359.1,
-       "z": 866.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (102 m)"
       },
       {
        "punti": 1,
@@ -29745,7 +29745,7 @@
       }
      ],
      "perMille": {
-      "fuori": 419,
+      "fuori": 414,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -29769,16 +29769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1462,
-    "strade": 592,
-    "piani": 204,
+    "prepara": 2105,
+    "strade": 511,
+    "piani": 161,
     "acquedotti": 12,
-    "appoggio": 107,
-    "scale": 68,
-    "ingressi": 56,
-    "ingombri": 502,
-    "facce": 168,
-    "gente": 17
+    "appoggio": 106,
+    "scale": 79,
+    "ingressi": 55,
+    "ingombri": 504,
+    "facce": 177,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29793,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3063062,
+    "triangoli": 3064386,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4034
+   "ms": 4589
   },
   "852": {
    "anno": 852,
@@ -31524,7 +31524,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -31555,18 +31555,18 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      },
-      {
-       "x": 1168,
-       "z": 889.8,
-       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Santo Stefano Rotondo (207 m)"
       }
      ],
      "tuttiCasi": [
@@ -31666,7 +31666,7 @@
        "z": 1181.6,
        "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Terme di Caracalla (368 m)"
+       "dove": "Circo Massimo (376 m)"
       },
       {
        "x": 170.5,
@@ -31697,6 +31697,13 @@
        "dove": "Circo Massimo (120 m)"
       },
       {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (262 m)"
+      },
+      {
        "x": 1099.6,
        "z": 59.8,
        "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
@@ -31722,14 +31729,7 @@
        "z": 1216.5,
        "che": "casa (tipo 0, forma 0) incassata di 6.7 m a monte",
        "quanto": 6.7,
-       "dove": "Terme di Caracalla (213 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 6.7 m a monte",
-       "quanto": 6.7,
-       "dove": "Terme di Caracalla (243 m)"
+       "dove": "Terme di Caracalla (220 m)"
       },
       {
        "x": 510.9,
@@ -31757,7 +31757,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (326 m)"
+       "dove": "Terme di Caracalla (337 m)"
       },
       {
        "x": 1585.3,
@@ -32065,7 +32065,7 @@
        "z": 1321.7,
        "che": "casa (tipo 0, forma 6) incassata di 2.3 m a monte",
        "quanto": 2.3,
-       "dove": "Terme di Caracalla (354 m)"
+       "dove": "Mura serviane (tratto dell'Aventino) (367 m)"
       },
       {
        "x": 1914.5,
@@ -32159,18 +32159,11 @@
        "dove": "Horti Lamiani (325 m)"
       },
       {
-       "x": 354.9,
-       "z": 1270.2,
-       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
-       "quanto": 1.3,
-       "dove": "Terme di Caracalla (227 m)"
-      },
-      {
        "x": 203.4,
        "z": 1428.7,
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Caracalla (291 m)"
+       "dove": "Terme di Caracalla (312 m)"
       },
       {
        "x": 1044,
@@ -32178,6 +32171,13 @@
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Santo Stefano Rotondo (254 m)"
+      },
+      {
+       "x": 559.8,
+       "z": 1770.7,
+       "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
+       "quanto": 1.2,
+       "dove": "Terme di Caracalla (176 m)"
       },
       {
        "x": -1847.1,
@@ -34068,13 +34068,6 @@
      "tolleranza": 0,
      "casi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -34117,6 +34110,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -34152,18 +34152,18 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -34210,13 +34210,6 @@
      ],
      "tuttiCasi": [
       {
-       "x": 358.2,
-       "z": 1497.7,
-       "che": "Terme di Caracalla (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Terme di Caracalla (130 m)"
-      },
-      {
        "x": 757.2,
        "z": -1572.6,
        "che": "Horti Sallustiani (dentro di sé): 9 punti",
@@ -34259,6 +34252,13 @@
        "dove": "Fori"
       },
       {
+       "x": 574,
+       "z": 1380.5,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla"
+      },
+      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -34294,18 +34294,18 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": 588.2,
-       "z": 1477.7,
-       "che": "Terme di Caracalla / suolo: 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Tempio di Giove Capitolino"
+      },
+      {
+       "x": 609,
+       "z": 1475.5,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
       },
       {
        "x": -1540.6,
@@ -34401,7 +34401,7 @@
      ]
     },
     "gente": {
-     "n": 233,
+     "n": 231,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -34412,14 +34412,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Dioscuri del Quirinale (154 m)"
-      },
-      {
-       "punti": 1,
-       "x": 359.1,
-       "z": 866.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (102 m)"
       },
       {
        "punti": 1,
@@ -34564,6 +34556,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (55 m)"
+      },
+      {
+       "punti": 1,
+       "x": -689.3,
+       "z": -775.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Pantheon (75 m)"
       }
      ],
      "tuttiCasi": [
@@ -34574,14 +34574,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Dioscuri del Quirinale (154 m)"
-      },
-      {
-       "punti": 1,
-       "x": 359.1,
-       "z": 866.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (102 m)"
       },
       {
        "punti": 1,
@@ -35569,7 +35561,7 @@
       }
      ],
      "perMille": {
-      "fuori": 233,
+      "fuori": 231,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -35593,16 +35585,16 @@
     }
    },
    "tempi": {
-    "prepara": 1528,
-    "strade": 617,
-    "piani": 157,
-    "acquedotti": 9,
+    "prepara": 1269,
+    "strade": 497,
+    "piani": 209,
+    "acquedotti": 13,
     "appoggio": 105,
-    "scale": 54,
-    "ingressi": 258,
-    "ingombri": 528,
-    "facce": 178,
-    "gente": 27
+    "scale": 87,
+    "ingressi": 52,
+    "ingombri": 581,
+    "facce": 188,
+    "gente": 36
    },
    "dati": {
     "tappe": 59,
@@ -35617,18 +35609,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3082650,
+    "triangoli": 3084326,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4416
+   "ms": 4049
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17593,
+  "ms": 19542,
   "errori": 0,
   "testi": []
  },

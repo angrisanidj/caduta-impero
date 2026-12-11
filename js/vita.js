@@ -217,7 +217,7 @@ var LUOGHI=[
   {id:'foroTraiano', x:-1.3,z:-27.8,ax:4.5,az:3.5, n:150, fidato:true},                // il foro di Traiano
   {id:'colosseo', x:57,z:26,ax:13.5,az:12, anello:.82, n:200, fidato:true},             // la spianata attorno al Colosseo
   {id:'pantheon', x:-70,z:-77,ax:4,az:3, n:80, fidato:true},                           // la piazza davanti al Pantheon
-  {id:'caracalla', x:59,z:150,ax:18,az:18, anello:.4, n:70, mon:'caracalla', a:537},    // terme: i nobili «con circa cinquanta servi» (Ammiano XXVIII 4, 9); i ladri di vesti nelle terme (Digesto I 15, 3, 5); chiuse dal 537 (Procopio V 19, 27)
+  {id:'caracalla', x:61.1,z:149.75,ax:18,az:18, anello:.4, n:70, mon:'caracalla', a:537},    // terme: i nobili «con circa cinquanta servi» (Ammiano XXVIII 4, 9); i ladri di vesti nelle terme (Digesto I 15, 3, 5); chiuse dal 537 (Procopio V 19, 27); centro della voce caracalla di js/monumenti.js (11 dicembre 2026: prima (59; 150))
   {id:'diocleziano', x:101,z:-122,ax:19,az:19, anello:.4, n:70, mon:'diocleziano', a:537},
   {id:'termeTraiano', x:88.9,z:-.3,ax:14,az:12, anello:.4, n:60, mon:'traiano', a:537},      // 10 dicembre 2026: segue le terme portate al loro posto (riserva 908); 11 dicembre (passo a bis): il centro nuovo del recinto, 14,5 m più a est-sud-est (prima 87,7; -1,2)
   {id:'emporio', x:-102,z:131,ax:15,az:15, porto:true, n:110, mon:'emporio'},            // «mercati sul fiume»: banchine, magazzini di Galba «vino et oleo» (Platner, Emporium e Horrea Galbae); in uso finché il modello lo tiene (430)

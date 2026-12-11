@@ -1620,3 +1620,133 @@ Proposta (B2): centro **(88,887; -0,271)** (14,5 m verso 127°: dx +11,6, dz +8,
 
 La quota del suolo con le zone (RM.h), le maglie, il peso, le case che nascerebbero nella striscia scoperta e la casa (85,24; -18,46) contro l'esedra NO (serve la pagina col codice spostato); la porticus Liviae (non nel modello); un rilievo moderno del recinto (de Fine Licht, Caruso: non liberi, coda (b)), che deciderebbe la larghezza fra 280 e 299 m; la tav. 30 sul bordo ovest (fuori dai suoi punti di controllo); il frammento 109 della pianta marmorea.
 
+## Caracalla, posto del corpo e del recinto (misura dell'11 dicembre 2026)
+
+Subagente di sola misura (consegna `src/prove/consegne/consegna-terme-2-1-caracalla-posto-misura.md`), dalle 05:01 alle 05:17 (orologio della macchina); HEAD `75401ba`. Nessun file servito toccato, nessuna pagina aperta, nessuna richiesta in rete. Strumenti e uscite in `src/prove/gterme/g2/` (`osm-g2.py` e `osm-zona.json`, `rende.py`, `fermi.py` e `fermi-osm.json`, `fit.py` e `fit-uscita.txt`, `tabella-corpo.py`, `tabella-a.py`, `topo.js`, `movimento.js` e `movimento-uscita.txt`, `case-dentro.js`, `t-uscita.txt`). Contorni OSM dal file grezzo della ricerca (`ricterme/dl/osm/z2.json`, scaricato il 7 dicembre). Tavole 41 e 42 di Lanciani con le trasformazioni della ricerca (`g42f`, `g41z`; resto 7,5 m, incertezza 8-12 m; ATTENZIONE: uno dei tre punti di controllo della tav. 42 è l'angolo est del corpo OSM 2723446, dunque la tavola non è indipendente da OSM per il posto del corpo; la 41 è la 42 spostata di una tavola, senza punti suoi). Immagini GUARDATE: `car-loc.png` (le due tavole nel riferimento di HEAD, col modello in rosso, OSM in verde, il recinto del sito in viola), `z-ovest.png`, `z-est.png`, `z-fondo.png`, `z-fronte.png`, `z-cald.png`, `zz-lati.png`; la tav. A di Hülsen (`ricterme-w/img/k-hulsen/p025.png`: provino `h-a-prov.png`, ritagli `h-ang-n.png`, `h-ang-s.png`, `h-barra.png`). «Locale di HEAD» = riferimento della voce pubblicata (centro (59; 150), ry -0,78; lx lungo la fronte verso sud-est, lz dalla fronte verso il fondo; il recinto va da lx -17,2 a 17,2 e da lz -16,83 a 16,75 alle facce esterne). «Riferimento del corpo» = lo stesso, dopo aver messo il corpo della sagoma sul corpo OSM (adattamento C qui sotto).
+
+### 1. I punti fermi
+
+| Punto | Scena | Locale di HEAD | Fonte | Errore | A quale parte corrisponde | Sicurezza |
+|---|---|---|---|---|---|---|
+| Corpo, centro e verso | (64,80; 145,91); ry **-0,772** | (1,24; -6,98) | OSM relazione 2723446 (anello esterno, 238 punti), rettangolo minimo: **224,7 x 115,6 m** (Hülsen tav. A 222,5 x 113) | ± 2 m; verso ± 1° | il corpo intero (natatio, palestre, sale del retro); il contorno copre tutto il corpo, non il caldario rotondo | alta |
+| Corpo, quattro angoli | fronte O (60,77; 133,93), fronte E (76,88; 149,61), retro O (52,71; 142,22), retro E (68,82; 157,89) | lx -10,0 / 12,5, lz -12,85 / -1,18 | idem | ± 3 m | angoli del corpo | alta |
+| Caldario | (60,16; 150,78), raggio 17,1 m | (1,37; -0,26) | OSM 202943222 (rovine), cerchio sui 31 punti dell'anello dei piloni (resto 2,1 m); Tognetti (tav. J di Hülsen) 33,82 m di diametro | ± 2 m | la rotonda del caldario | alta |
+| Esedra NO, colmo | punto più esterno (42,79; 138,76); mezzo dell'arco a lz 2,8 | (-19,43; 3,41); cerchio esterno (-14,63; 2,81) r 5,2 | OSM 202943217 (rovine, 109 punti: fila del fianco presso l'esedra, arco, sale); Lanciani tav. 41 lo disegna nello stesso posto (arco esterno a lx -19,8) | ± 5 m (lungo l'arco più) | l'arco esterno (il portico curvo J di Hülsen). L'arco è più piatto di un mezzo cerchio: corda di circa 155 m (lz da -5 a 10,5), sporge circa 38 m (Hülsen 37) | alta per la sporgenza, media per il mezzo |
+| Sala rotonda E (sala «ottagona» dell'esedra SE) | (72,68; 162,34), raggio 14,9 m | (18,41; -0,85) | OSM relazione 2723372 (cerchio, resto 1,1 m); Lanciani tav. 42 la disegna a (18,4; -1,0) | ± 2 m | la sala a cupola E di Hülsen nell'esedra SE, sul suo capo verso la fronte | alta |
+| Stadio, capo curvo E | (57,42; 164,39), raggio 13,2 m | (8,99; 11,34) | OSM 202937173 (rovine: il fronte della gradinata e il suo capo curvo, da lx 0,6 a 10,4) | ± 3 m | il capo E della gradinata N («cosiddetto stadio») | media-alta |
+| Fronte, fila delle botteghe | baricentro (63,15; 130,05) | lx -12,5..-9,0, lz -17,8..-16,6 | OSM 202943220 (rovine) | ± 5 m | un pezzo della fila A della fronte, metà interna (su Lanciani la fila va da lz -18,9 a -17,0) | media |
+| Fondo, sala d'angolo O | baricentro (41,70; 151,24) | lx -14,0..-9,2, lz 10,7..13,9 | OSM 202938757 (e 359870868, 202938759 accanto) | ± 5 m | una sala del fondo presso l'angolo O (biblioteca, o la sala L di Hülsen: corrispondenza DEBOLE); la sua faccia di fondo coincide col lato di fondo di Lanciani | bassa come «biblioteca» |
+| Fronte, faccia esterna | lz -19,0 (Lanciani, fra -18,9 e -19,1) | — | Lanciani tav. 42 (`z-fronte.png`, `zz-lati.png`): colonnato a -19,3, fila delle botteghe da -18,9 a -17,0 | ± 10 m | faccia della fila A verso la via Nova | media |
+| Fianchi, facce | NO: esterna lx -16,1, interna -14,3; SE: interna 16,1, esterna **18,0** | — | Lanciani tavv. 41 e 42 (`zz-lati.png`) | ± 10 m (la 41 forse di più) | le file delle botteghe dei fianchi, fra la fronte e le esedre | media |
+| Lato di fondo | lz 13,3-13,7 ai due angoli | — | Lanciani tav. 41 (`z-fondo.png`): faccia esterna delle sale degli angoli | ± 10 m | il lato di fondo del recinto | media |
+| Cisterne | blocco da lx -6,6 a 8,3 e da lz 12,8 a **16,3**; scaletta al mezzo del retro a lx 1,2 | — | Lanciani tav. 41 («PISCINA (Botte) THERMARVM», in azzurro) | ± 10 m | le cisterne (O di Hülsen), che **sporgono circa 30 m dietro il lato di fondo** | media |
+| Sala ottagona O | (-16,0; -2,45) locale | — | Lanciani tav. 41 (nessun contorno OSM proprio) | ± 10-15 m | la sala a cupola dell'esedra NO | media-bassa |
+| Controlli | — | — | il recinto del sito (OSM relazione 13476232, recinzione 27591419) segue il giro esterno a 5-15 m: è la recinzione di oggi, non un muro; lo specchio d'acqua del 2024 (OSM 1269119336) non è un resto | — | non usati | — |
+
+**Il dato più forte.** Gli assi: il corpo OSM ha l'asse a lx 1,24 (locale di HEAD), il caldario OSM a 1,37, le cisterne di Lanciani a 1,2 (scaletta), i due capi dello stadio (Lanciani -6,5 e 9,3) a 1,4, le due sale rotonde (Lanciani -16,0, OSM 18,41) a 1,2, i due colmi delle esedre (OSM -19,43, Lanciani 21,85) a 1,2. Corpo e recinto hanno LO STESSO asse, 12 m a sud-est di quello del modello. Il corpo OSM sta poi 17 m più verso la fronte di quello del modello (lz -6,98 contro -5,3).
+
+**La larghezza del recinto («fronte»).** L'angolo E del fascicolo (83,3; 148,2), da cui viene il «320 m» della tabella unica e della bozza, sta sulla faccia INTERNA della fila del fianco SE (lx 16,0, `zz-lati.png`); la faccia esterna è a 18,0. Fra le facce esterne dei fianchi Lanciani dà **341 m**, fra le interne **304 m**. La tav. A di Hülsen (barra di 100 m = 738 px) dà 300 m fra le linee dei fianchi agli angoli della fronte e 318-322 m fra le linee tratteggiate più indietro: la «fronte di 313 m» della lettura precedente sta fra queste due. Il modello ha 337 m fra gli assi dei muri e 344 m fra le facce esterne. Le fonti non dicono quale faccia misuri ogni cifra: **i numeri non decidono la larghezza fra 304 e 341 m**; dicono però che 320 non viene dagli angoli di Lanciani.
+
+### 2. Dove sta oggi il modello (A)
+
+Parti della sagoma lette dal codice (`termeCaracalla`, `corpoTerme`: corpo lx ±11, lz -11..0,4; caldario (0; 1,3) r 1,7; esedre semiellissi col centro (±16,85; 6,4), 3,45 x 5,4; sale ottagone (±18,58; 4,0); cisterne lx ±7,07, lz 13,9..16,2; capi dello stadio (±6,08; 13,06); biblioteche (±14,65; 14,65); fronte, faccia esterna a -16,83; fondo a 16,75; facce esterne dei fianchi a ±17,2). Le linee (fronte, fianchi, fondo, facce delle cisterne) contano solo di traverso. Uscita intera in `g2/tabella-a.txt`.
+
+| Parte | Modello oggi (scena) | Punto fermo (scena) | Scarto |
+|---|---|---|---|
+| corpo, centro | (62,73; 146,23) | (64,80; 145,91) | **21,0 m** |
+| corpo, angoli | fronte O (58,92; 134,44), fronte E (74,56; 149,92), retro O (50,90; 142,55), retro E (66,54; 158,02) | vedi sopra | 19,2 / 23,4 / 18,4 / 22,8 m |
+| caldario | (58,09; 150,92) | (60,16; 150,78) | **20,8 m** |
+| esedra NO, colmo | (40,07; 140,27) | (42,89; 138,42) | 33,7 m |
+| esedra SE, colmo | (68,93; 168,83) | (73,41; 166,50) (Lanciani) | 50,4 m |
+| sala rotonda E | (69,39; 165,91) | (72,68; 162,34) | **48,5 m** |
+| sala ottagona O | (42,98; 139,78) | (49,35; 137,01) (Lanciani) | 69,5 m |
+| stadio, capo E | (54,13; 163,56) | (57,42; 164,39) | 33,9 m |
+| fronte, fila (OSM) | lz -16,2 | lz -17,1 | 9,0 m |
+| fronte, faccia esterna | lz -16,83 | lz -19,0 (Lanciani) | 21,7 m |
+| fianco O / E, faccia esterna | lx -17,2 / 17,2 | -16,1 / 18,0 (Lanciani) | 11,0 / 8,0 m |
+| lato di fondo agli angoli | lz 16,75 | lz 13,4 (Lanciani) | 33,5 m |
+| cisterne, faccia di fondo / centro | lz 16,2 / (48,41; 160,70) | lz 16,3 / (49,41; 160,91) (Lanciani) | 1,0 / 10,1 m |
+| sala d'angolo O del fondo (biblioteca?) | (38,28; 150,11) | (41,70; 151,24) | 36,0 m |
+| **medio / massimo** | | | corpo 21,0 / 23,4; OSM 25,1 / 48,5; Lanciani 25,7 / 69,5; tutti 25,3 / 69,5 m |
+
+### 3. Gli adattamenti ai minimi quadrati
+
+Sagoma del codice con le sue proporzioni (in B2 e B3 fronte e profondità libere come nel codice: fianchi, esedre e biblioteche seguono la fronte, fronte, fondo, cisterne e stadio la profondità; corpo ed esedre fermi rispetto al centro). Pesi: 1 / errore. Scarti in m, medio / massimo (uscita intera `g2/fit-uscita.txt`; il Levenberg-Marquardt è scritto a mano: scipy non c'è sulla macchina).
+
+| Adattamento | Centro della voce, ry, misure | corpo (6) | recinto OSM (4) | Lanciani (8) | tutti (18) |
+|---|---|---|---|---|---|
+| (A) HEAD | (59; 150), -0,78, 337 x 328 | 21,0 / 23,4 | 31,3 / 48,5 | 25,7 / 69,5 | 25,3 / 69,5 |
+| (B) rigido, punti OSM, misure di oggi | (61,29; 149,34), **-0,718**, 337 x 328 | 7,1 / 13,2 | 16,3 / 26,3 | 17,9 / 56,3 | 14,0 / 56,3 |
+| (B) rigido, tutti i punti | (61,33; 149,30), -0,724 | 6,9 / 12,6 | 16,4 / 24,5 | 17,5 / 54,7 | 13,7 / 54,7 |
+| (B2) fronte 320-337, profondità 320-345, OSM | (61,40; 149,42), -0,713, **320** x 339 | 7,2 / 13,1 | 16,7 / 31,5 | 18,8 / 55,3 | 14,5 / 55,3 |
+| (B2) idem, tutti | (61,44; 149,38), -0,720, 320 x 338 | 6,9 / 12,5 | 16,8 / 29,6 | 18,6 / 53,5 | 14,3 / 53,5 |
+| (B3) misure senza limiti, tutti | (61,47; 149,41), -0,719, 314 x 338 | 6,9 / 12,3 | 17,0 / 32,1 | 19,6 / 53,5 | 14,8 / 53,5 |
+| **(C) corpo e caldario soli** | **(61,095; 149,750), -0,7706**, 337 x 328 | **1,9 / 2,8** | 18,6 / 33,8 | 17,5 / 51,2 | 12,6 / 51,2 |
+| (T) sola traslazione, ry di oggi | (61,073; 149,678), -0,78 | 2,1 / 2,9 | 19,1 / 34,7 | 17,3 / 49,4 | 12,6 / 49,4 |
+| (C) recinto solo, punti OSM | (60,91; 148,27), **-0,677** | 19,4 / 30,7 | 15,6 / 27,9 | 22,7 / 60,8 | 20,0 / 60,8 |
+| (C) recinto solo, OSM e Lanciani | (61,26; 148,26), -0,699 | 17,5 / 27,0 | 15,8 / 22,2 | 20,7 / 54,2 | 18,5 / 54,2 |
+| (D1) bozza: centro del recinto (61,3; 148,5), -0,80, fronte 320 | | 12,3 / 14,8 | 19,8 / 27,3 | 17,6 / 36,2 | 16,3 / 36,2 |
+| (D2) bozza: corpo sul centro OSM, -0,80, fronte 320 | (61,00; 149,60) | 3,4 / 4,7 | 20,8 / 35,3 | 18,0 / 44,6 | 13,7 / 44,6 |
+
+Punto per punto in (C): corpo 0,4 / 2,8 / 2,5 / 2,6 / 2,2, caldario 1,0; esedra NO 19,6, sala rotonda E 33,8, stadio 14,8, fila della fronte (OSM) 6,3, faccia della fronte 5,3, fianchi 1,1 e 4,2, lato di fondo 18,3, esedra SE 29,6, sala ottagona O 51,2, cisterne 17,5 (fondo) e 12,6 (centro). In (D2) i fianchi passano a 10,9 e 3,0: accorciare la fronte a 320 peggiora il fianco NO e non aiuta il SE.
+
+**Che cosa dicono.** Ogni adattamento rigido che usa anche i punti del recinto gira la voce di 3,5-6° (ry da -0,68 a -0,72) e porta il corpo a 7-13 m senza portare il recinto sotto i 16 m: la rotazione è un compromesso, non un dato (il corpo OSM dice -0,772 e la retta degli assi, sezione 1, non mostra rotazione). Il recinto adattato da solo mette il corpo a (1,2-1,6; -4,0..-4,2) nel suo riferimento invece che a (0; -5,3) e girato di 4-5°: anche questo è un effetto delle parti sbagliate DENTRO la sagoma, non un corpo fuori asse. Le misure libere (B2, B3) non guadagnano nulla (14,0-14,8 m contro 14,0). Il difetto è nella sagoma, non nel suo posto.
+
+**Le parti nel riferimento del corpo** (`g2/tabella-corpo.txt`; reale e sagoma in unità, d = sagoma meno reale):
+
+| Parte | Reale | Sagoma | d lx | d lz | m |
+|---|---|---|---|---|---|
+| fronte, faccia esterna (Lanciani) | lz -17,36 | -16,83 | | +0,53 | 5 |
+| fila della fronte (OSM) | lz -15,57 | -16,20 | | -0,63 | 6 |
+| fianchi, facce esterne (Lanciani) | -17,32 / 16,78 | ±17,2 | | | 1 / 4 |
+| esedre, colmo | NO (-20,96; 4,55), SE (20,50; 3,44) | (±20,3; 6,4) | | +1,85 / +2,96 | 20 / 30 |
+| sale rotonde | E (17,08; 0,96) OSM, O (-17,31; -0,96) Lanciani | (±18,58; 4,0) | 1,3-1,5 | +3,0 / +5,0 | 34 / 51 |
+| stadio, capo E | (7,56; 13,06) | (6,08; 13,06) | -1,48 | 0 | 15 |
+| lato di fondo agli angoli | lz 14,92 | 16,75 | | +1,83 | 18 |
+| cisterne, faccia di fondo | lz 17,95 | 16,2 | | -1,75 | 17,5 |
+| cisterne, centro | (-0,62; 16,15) | (0; 15,05) | | -1,09 | 13 |
+| sala d'angolo O (OSM 202938757) | (-12,88; 14,58) | biblioteca (-14,65; 14,65) | -1,77 | | 18 |
+
+Col corpo al suo posto, dunque: fronte e fianchi del recinto stanno entro 1-6 m (la larghezza di oggi va bene); il lato di fondo è 18 m troppo indietro (profondità reale fino al lato di fondo circa **323 m**, fino al fondo delle cisterne circa **353 m**; Hülsen 345 ± 5); le cisterne nel modello stanno dentro il recinto, nella realtà sporgono circa 30 m dietro il lato di fondo; le esedre sono 20-30 m e le sale rotonde 34-51 m troppo verso il fondo (le sale rotonde reali stanno sulla linea dei fianchi, al capo dell'esedra verso la fronte); l'esedra reale è più lunga (corda circa 155 m contro 108) e sporge un poco di più (circa 38 m contro 34,5); lo stadio è più lungo di circa 30 m (capi a ±8,9 contro ±7,4).
+
+### 4. Che cosa si muoverebbe e che cosa incontra (proposta C; misura, nulla toccato)
+
+Proposta (C): centro della voce **(61,095; 149,750)**, **ry -0,7706**, misure di oggi: 21 m verso est (bearing circa 83°), +0,54°. Con ry -0,78 (T): (61,073; 149,678), 21,0 m ovunque, corpo 2,1 / 2,9 m invece di 1,9 / 2,8: la rotazione non conta. (`g2/movimento-uscita.txt`)
+
+| Parte | Oggi | C | Spostamento |
+|---|---|---|---|
+| centro della voce | (59,00; 150,00) | (61,09; 149,75) | 21,1 m |
+| corpo / caldario | (62,73; 146,23) / (58,09; 150,92) | (64,79; 145,95) / (60,19; 150,68) | 20,8 / 21,2 m |
+| ingresso al mezzo della fronte | (70,84; 138,04) | (72,82; 137,67) | 20,1 m |
+| angoli N, E, O, S | (58,61; 125,94), (83,06; 150,13), (34,99; 149,81), (59,45; 174,00) | (60,48; 125,69), (85,16; 149,66), (37,09; 149,79), (61,77; 173,75) | 18,8 / 21,5 / 20,9 / 23,3 m |
+| esedre NO / SE, colmo | (40,07; 140,27) / (68,93; 168,83) | (42,07; 140,20) / (71,20; 168,48) | 20,1 / 23,0 m |
+| cisterne, centro / capo E | (48,42; 160,70) / (53,44; 165,67) | (50,61; 160,55) / (55,68; 165,47) | 22,0 / 22,5 m |
+
+- **Terreno** (RM.hGrezza ricopiata in `abis/quote.js`, senza le zone): sotto centro, corpo, angoli ed esedre cambia di 0,01-0,09 unità (centro 2,38 -> 2,33; angolo O 3,19 -> 3,10; angolo S 3,25 -> 3,20). La quota della terrazza (zona [[0,0,25]], h = hGrezza del centro - 0,05) scende di 5 cm. Il colle di `COLLI` (26; 128) tocca l'angolo O come oggi. Piani fermi, `libere`, `ACCESSI` per Caracalla: nessuno (Grep nel codice).
+- **Case** (le 2.393 di `kc-dopo.txt`, lette su HEAD nel passo c; nella zona nessun passo dopo le ha toccate): 29 case hanno il centro dentro l'ingombro sia oggi sia dopo, 5 entrerebbero, 1 uscirebbe (37,17; 148,67): sono tutte case che vivono solo fino al cantiere (la zona ha `dal` 208, perché la storia comincia con «assente»), dunque invisibili dal 235. Ciò che conta è il cerchio della zona (raggio 25 unità): con la stessa regola del centro una sola casa ci entra, (84,66; 150,35), 4,6 x 3,4 unità; l'area lasciata a ovest è di circa 10.500 m², dove possono nascere case (non misurato: serve la pagina, e il conto di js/citta.js ha margini che qui non si rifanno).
+- **Vie** (`RM_TOPO.strade`, 44): solo la strada 1 (via Appia) entro 120 m: dal bordo 92 m oggi, 74 m dopo. La via Nova non è nel modello. **Mura**: da 176 a 192 m.
+- **Acquedotto Antoniniano** (js/mura.js, linea 4: ultimi punti (68; 175) e (53,5; 165,7)): GIÀ OGGI l'ultimo tratto entra nel recinto dal fianco SE dietro l'esedra (locale (17,07; 12,91)) e corre dentro il giardino fino al capo E delle cisterne (a 0,6 m). Dopo lo spostamento finirebbe in locale (5,66; 16,73), sul muro di fondo, a 22 m dal capo E delle cisterne nuove (55,68; 165,47): l'ultimo punto va spostato con la voce, e il tracciato va ripensato quando le cisterne usciranno dietro il lato di fondo (Platner: verso il «great reservoir to the south-west of the thermae»; dove arrivasse sul blocco, nessuna fonte letta lo dice).
+- **Monumenti entro 400 m**: nessuna voce di `M` col centro entro 400 m (ricerca di tutte le coordinate nei file js); le chiese di `js/nuclei.js` Santi Nereo e Achilleo (78,46; 136,95) dal bordo 61 -> 45 m, Santa Balbina (36,22; 133,08) 109 -> 123 m; San Sisto Vecchio (solo OSM, (86,24; 131,68)) 154 -> 137 m.
+- **Scena della tappa 568** (js/scene-tappe.js, `TOMBE`: (73; 146), raggio 2,4, «recinto delle terme di Caracalla, lato est»): oggi nel giardino 17 m davanti al corpo (locale (7,14; -12,69)); dopo cadrebbe in (5,93; -10,98), **sul muro di fronte del corpo**: va spostata con la voce (circa (75,1; 145,8)).
+- **Gente** (js/vita.js, riga 220: `x:59, z:150, ax:18, az:18`, scritti a mano, non letti dalla voce): dopo starebbe 21 m dal centro: va aggiornata. Il fumo (js/vita.js, riga 1097) e i conti di `QUANTI` e `ALBERI` seguono la voce da soli. La carta degli acquedotti (js/infografiche.js, `terme([59,150],'Caracalla')`) ha il posto scritto a mano.
+
+### 5. Giudizio
+
+**Spostare il corpo: sì**, di **21 m verso est** (centro della voce (61,1; 149,7)), lasciando il verso (ry -0,78 o -0,77: la differenza vale 2 m agli angoli). Guadagno: corpo da 21 a 2 m, caldario da 21 a 1-2 m. Sicurezza **alta**: due contorni OSM indipendenti (corpo e caldario) concordano entro 1 m sul posto relativo, lo spostamento vale dieci volte l'errore, e Lanciani mette il caldario entro 12 m. Il verso -0,80 della bozza NON è sostenuto: il rettangolo minimo del corpo dà -0,772 e con -0,80 gli angoli del corpo restano a 4-5 m.
+
+**Spostare il recinto con il corpo, come un blocco: sì**; da solo, no. Con lo stesso spostamento la fronte e i fianchi cadono entro 1-6 m da Lanciani e da OSM. Un adattamento del recinto per conto suo gira la voce di 4-6° ed è un artefatto delle parti sbagliate dentro la sagoma.
+
+**Accorciare la fronte a 320 m: no.** Il 320 viene da un angolo letto sulla faccia interna della fila del fianco SE; fra le facce esterne Lanciani dà 341 m, il modello 344; accorciando, il fianco NO va a 11 m dai resti. La larghezza vera, fra 304 e 341 m secondo la faccia, i numeri non la decidono: serve un rilievo moderno.
+
+**Che cosa resta sbagliato dopo lo spostamento (passo di costruzione, non di posto):** esedre 20-30 m e sale rotonde 34-51 m troppo verso il fondo; lato di fondo 18 m troppo profondo; cisterne da portare fuori, circa 30 m dietro il lato di fondo; stadio circa 30 m più lungo. Sicurezza media-alta per esedre e sale rotonde (OSM e Lanciani concordano), media per fondo e cisterne (solo Lanciani, ± 10 m, e Hülsen che dà 345 m fino al fondo delle cisterne).
+
+**Che cosa si rischia:** la tomba della tappa 568 sul muro del corpo e l'Antoniniano che finisce nel nulla se non si spostano insieme; il luogo della gente e la carta degli acquedotti fuori posto di 21 m; una casa nel cerchio della zona; un ettaro scoperto a ovest dove nasceranno case.
+
+### 6. Buchi
+
+- Un rilievo moderno del recinto (de Fine Licht, DeLaine fig. del recinto): non nell'archivio; deciderebbe la larghezza e la profondità.
+- Contorni OSM che mancano nel file grezzo `z2.json`: la fila della fronte fuori dal pezzo 202943220, le file dei fianchi, il fondo, le cisterne e l'esedra SE (salvo la sala rotonda 2723372 e i pezzi 202937172, 202937174, 202944034). Cercati in `ricterme/dl/osm/z2.json` (elenco `ricterme/dati/osm-z2.txt`, tutti i contorni con «ruins», «historic», «archaeolog», «thermae», «caracalla»); non cercati altrove in rete (regola). Se esistono, la sessione principale li può scaricare per la zona x 30-90, z 120-180.
+- La tav. 41 non ha punti di controllo suoi: le letture del lato NO, del fondo e delle cisterne ne portano l'errore.
+- Quota del suolo con le zone (RM.h), case nate a ovest, maglie e peso: servono la pagina e il codice spostato.
+- Dove l'Antoniniano entrasse nelle cisterne: non letto.
+
