@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T12:51:23.840Z",
- "commit": "5249307",
- "costruzione_ms": 27613,
+ "quando": "2026-12-11T14:28:26.886Z",
+ "commit": "35677eb",
+ "costruzione_ms": 29847,
  "anni": {
   "235": {
    "anno": 235,
@@ -7358,7 +7358,7 @@
       }
      ],
      "perMille": {
-      "fuori": 89,
+      "fuori": 90,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -7382,16 +7382,16 @@
     }
    },
    "tempi": {
-    "prepara": 1400,
-    "strade": 555,
-    "piani": 179,
-    "acquedotti": 15,
-    "appoggio": 182,
-    "scale": 73,
-    "ingressi": 47,
-    "ingombri": 563,
-    "facce": 174,
-    "gente": 204
+    "prepara": 2604,
+    "strade": 794,
+    "piani": 219,
+    "acquedotti": 17,
+    "appoggio": 142,
+    "scale": 112,
+    "ingressi": 89,
+    "ingombri": 814,
+    "facce": 267,
+    "gente": 356
    },
    "dati": {
     "tappe": 59,
@@ -7406,13 +7406,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1874371,
+    "triangoli": 1872345,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3910
+   "ms": 6191
   },
   "300": {
    "anno": 300,
@@ -14808,16 +14808,16 @@
     }
    },
    "tempi": {
-    "prepara": 997,
-    "strade": 465,
-    "piani": 127,
-    "acquedotti": 11,
-    "appoggio": 102,
-    "scale": 67,
-    "ingressi": 40,
-    "ingombri": 431,
-    "facce": 156,
-    "gente": 184
+    "prepara": 1299,
+    "strade": 715,
+    "piani": 145,
+    "acquedotti": 10,
+    "appoggio": 105,
+    "scale": 121,
+    "ingressi": 52,
+    "ingombri": 642,
+    "facce": 268,
+    "gente": 241
    },
    "dati": {
     "tappe": 59,
@@ -14838,7 +14838,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 2977
+   "ms": 4084
   },
   "410": {
    "anno": 410,
@@ -18607,7 +18607,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 29,
+     "n": 28,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -18668,20 +18668,6 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -18708,6 +18694,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -18750,6 +18743,13 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": 211.8,
+       "z": -666.1,
+       "che": "Terme di Costantino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Costantino"
       }
      ],
      "tuttiCasi": [
@@ -18810,20 +18810,6 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -18850,6 +18836,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -19343,16 +19336,16 @@
     }
    },
    "tempi": {
-    "prepara": 1106,
-    "strade": 430,
-    "piani": 136,
-    "acquedotti": 9,
-    "appoggio": 105,
-    "scale": 80,
-    "ingressi": 37,
-    "ingombri": 559,
-    "facce": 238,
-    "gente": 141
+    "prepara": 1443,
+    "strade": 899,
+    "piani": 284,
+    "acquedotti": 13,
+    "appoggio": 119,
+    "scale": 111,
+    "ingressi": 71,
+    "ingombri": 709,
+    "facce": 194,
+    "gente": 161
    },
    "dati": {
     "tappe": 59,
@@ -19366,14 +19359,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 280,
-    "triangoli": 2194419,
+    "disegni": 279,
+    "triangoli": 2191081,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3301
+   "ms": 4673
   },
   "550": {
    "anno": 550,
@@ -23389,7 +23382,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -23443,20 +23436,6 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -23483,6 +23462,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -23532,6 +23518,13 @@
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "San Paolo fuori le mura"
+      },
+      {
+       "x": -446.6,
+       "z": -86.4,
+       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (54 m)"
       }
      ],
      "tuttiCasi": [
@@ -23585,20 +23578,6 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -23625,6 +23604,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -24327,16 +24313,16 @@
     }
    },
    "tempi": {
-    "prepara": 1073,
-    "strade": 480,
-    "piani": 141,
-    "acquedotti": 11,
-    "appoggio": 106,
-    "scale": 105,
-    "ingressi": 62,
-    "ingombri": 602,
-    "facce": 177,
-    "gente": 11
+    "prepara": 1201,
+    "strade": 554,
+    "piani": 173,
+    "acquedotti": 10,
+    "appoggio": 108,
+    "scale": 85,
+    "ingressi": 66,
+    "ingombri": 527,
+    "facce": 196,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -24351,13 +24337,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2802560,
+    "triangoli": 2801644,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3165
+   "ms": 3535
   },
   "800": {
    "anno": 800,
@@ -28511,7 +28497,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 26,
+     "n": 25,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28551,20 +28537,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -28598,6 +28570,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -28654,6 +28633,13 @@
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "San Paolo fuori le mura"
+      },
+      {
+       "x": -2505.9,
+       "z": -1080,
+       "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
+       "quanto": 1,
+       "dove": "Residenze di papa Simmaco"
       }
      ],
      "tuttiCasi": [
@@ -28693,20 +28679,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 37.6,
        "z": 166.9,
        "che": "Domus Tiberiana (dentro di sé): 4 punti",
@@ -28740,6 +28712,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -29626,16 +29605,16 @@
     }
    },
    "tempi": {
-    "prepara": 1475,
-    "strade": 543,
-    "piani": 171,
-    "acquedotti": 10,
-    "appoggio": 99,
-    "scale": 73,
-    "ingressi": 49,
-    "ingombri": 491,
-    "facce": 164,
-    "gente": 19
+    "prepara": 1334,
+    "strade": 618,
+    "piani": 178,
+    "acquedotti": 9,
+    "appoggio": 107,
+    "scale": 84,
+    "ingressi": 63,
+    "ingombri": 595,
+    "facce": 246,
+    "gente": 29
    },
    "dati": {
     "tappe": 59,
@@ -29649,14 +29628,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 280,
-    "triangoli": 3065874,
+    "disegni": 269,
+    "triangoli": 3051982,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3847
+   "ms": 4042
   },
   "852": {
    "anno": 852,
@@ -33901,7 +33880,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -33939,20 +33918,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -33995,6 +33960,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -34044,6 +34016,13 @@
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
+      },
+      {
+       "x": -667.2,
+       "z": 3755.2,
+       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Paolo fuori le mura"
       }
      ],
      "tuttiCasi": [
@@ -34081,20 +34060,6 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 926.3,
-       "z": -1306.4,
-       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 951.3,
-       "z": -1196.4,
-       "che": "Terme di Diocleziano / suolo: 5 punti",
-       "quanto": 5,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -34137,6 +34102,13 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 966.3,
+       "z": -1286.4,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -35367,16 +35339,16 @@
     }
    },
    "tempi": {
-    "prepara": 1102,
-    "strade": 449,
-    "piani": 127,
-    "acquedotti": 7,
-    "appoggio": 103,
-    "scale": 62,
-    "ingressi": 47,
-    "ingombri": 462,
-    "facce": 169,
-    "gente": 15
+    "prepara": 1385,
+    "strade": 586,
+    "piani": 164,
+    "acquedotti": 12,
+    "appoggio": 124,
+    "scale": 57,
+    "ingressi": 53,
+    "ingombri": 701,
+    "facce": 206,
+    "gente": 22
    },
    "dati": {
     "tappe": 59,
@@ -35390,19 +35362,19 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 258,
-    "triangoli": 3082596,
+    "disegni": 253,
+    "triangoli": 3047984,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3369
+   "ms": 4187
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15525,
+  "ms": 12761,
   "errori": 0,
   "testi": []
  },

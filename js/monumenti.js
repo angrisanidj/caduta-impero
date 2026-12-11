@@ -1011,6 +1011,91 @@ function termeTraiano(B){
     B.colonne(X-k*.4,zB-1.35,X-k*.4,zB+1.35,tel?4:6,.9,.06,0); });
   corpoTraiano(B);
 }
+/* Il corpo delle terme di Diocleziano sala per sala (11 dicembre 2026, terme, giro 2, passo 2.6; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, interno e recinto
+   sulla pianta di Paulin», punti 3 e 5 e tabella A). Coordinate del recinto (lx verso sud-est, lz verso sud-ovest; 1 = 10 m). La pianta delle sale è quella restituita da Paulin
+   (1890, tav. VIII-IX), riportata sui resti con 1-3 m di scarto; il FILO ESTERNO resta quello del passo 2.2, sui resti (lx ±12,2; lz -7,73..6,32), più il caldario e le absidi
+   dei lati. Altezze dalle sezioni di Paulin con la scala (±1 m): sala centrale 29 m alla chiave e tetto a terrazza a 31-32 (come oggi Santa Maria degli Angeli), sale ai suoi
+   capi 23, muri della natatio 23,5 coi piloni d'angolo a 30, tepidario 22 con l'oculo, caldario 29 con le absidi a 19, portici delle palestre 12 con la terrazza, fronte nord-est
+   22-24, sale dei lati 20. Coperture a terrazza (Paulin p. 13: tegole posate sulla muratura e terrazze): niente falde di legno, niente coppi. Schema, detto in scheda: le sale della
+   fronte nord-est e della fila sud-ovest come blocchi a terrazza alti 19-22 m (le loro volte non sono lette), la cupola dell'ottagono d'angolo, il numero delle colonne e delle
+   finestre, la parete nord-est della natatio (ipotesi di Paulin). DIO_SECCA: la natatio senz'acqua dal 537 (in fondo al file, «Le terme di Diocleziano senz'acqua»). */
+var DIO_SECCA=false;
+function corpoDiocleziano(B){
+  var I=P.intonaco, T=P.travertino, tel=RM.piccolo, ZN=-7.73, ZS=6.32, XE=12.2, i, s;
+  function bx(s,a,b,z0,z1,h,col,y){ return B.scatola(b-a,h,z1-z0,s*(a+b)/2,y||0,(z0+z1)/2,col||I); }      // un blocco fra |lx| a..b dal lato s
+  function lunette(x0,z0,x1,z1,n,y,w){      // i finestroni termali: mezzi dischi scuri con due montanti, sulla faccia a sinistra del verso da (x0,z0) a (x1,z1), come B.aperture
+    var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, nx=-uz, nz=ux, a=w/2, N=tel?6:8, k, j;
+    for(var q=0;q<n;q++){ var t=(q+.5)/n, cx=x0+dx*t+nx*.075, cz=z0+dz*t+nz*.075, n0=B.col.length, S=[];
+      for(k=0;k<N;k++){ var a0=PI*k/N, a1=PI*(k+1)/N; B.tri([cx,y,cz],[cx+ux*a*Math.cos(a0),y+a*Math.sin(a0),cz+uz*a*Math.cos(a0)],[cx+ux*a*Math.cos(a1),y+a*Math.sin(a1),cz+uz*a*Math.cos(a1)],P.ombra); S.push([0,0],[a*Math.cos(a0),a*Math.sin(a0)],[a*Math.cos(a1),a*Math.sin(a1)]); }
+      for(k=0;k<S.length;k++){ j=n0+3*k; B.col[j]=P.ombra.r+.012*(S[k][0]+a)/(2*a); B.col[j+2]=P.ombra.b+.003+.012*S[k][1]/a; }      // il posto nel vano scritto nel colore, come in B.vano (.012, .003, .012: VANO_DR, VANO_B0, VANO_DB di js/costruttore.js, che non sono globali)
+      if(!tel) [-1,1].forEach(function(m){ B.scatola(.05,a*.94,.05,cx+ux*m*a/3+nx*.03,y,cz+uz*m*a/3+nz*.03,I); }); }      // i due montanti
+  }
+  function cupolaD(r,x,y,z,alta,ocu,lati){ var g=new THREE.SphereGeometry(r,lati||(tel?12:18),tel?4:6,0,PI*2,ocu||0,PI/2-(ocu||0)); g.scale(1,alta/r,1); g.translate(x,y,z); B.geo(g,I); }      // cupola, con l'oculo se ocu (l'angolo del buco)
+  function tamburoD(r,h,x,y,z,lati){ B.geo(new THREE.CylinderGeometry(r,r,h,lati||(tel?12:18),1,true).translate(x,y+h/2,z),I); }      // tamburo aperto in cima e in fondo
+  function tetto(s,a,b,z0,z1,y,h){ var w=b-a, d=z1-z0, cx=s*(a+b)/2, cz=(z0+z1)/2; y+=.004; if(w>=d) B.falde(w,h,d,cx,y,cz,P.coppi,0,I); else B.falde(d,h,w,cx,y,cz,P.coppi,PI/2,I); }      // tetto di tegole a due falde, col colmo sul lato lungo (Paulin p. 13: tegole posate sulla muratura)
+  function terrazza(w,d,x,y,z){ B.scatola(w,.02,d,x,y,z,P.cocci); }      // terrazza di cocciopesto (la tinta è una scelta nostra)
+  function vaniAbside(cx,cz,r,dir,y,h,w){ var f=[PI/2,0,-PI/2,PI][dir]; [-.9,0,.9].forEach(function(d){ var a=f+d, ox=Math.cos(a), oz=Math.sin(a); B.vano(cx+ox*(r+.03),y,cz+oz*(r+.03),-oz,ox,w,h); }); }      // tre finestre sul giro di un'abside (dir come mezzoTamburo)
+  /* 1. L'ASSE. La sala centrale (VII): interno 58 x 24 m, centro lz -0,13; muri fino a 31 m e terrazza con la cornice; tre finestroni termali per lato lungo e uno per capo */
+  B.scatola(5.8,3.1,2.35,0,0,-.125,I).scatola(5.96,.09,2.51,0,3.08,-.125,T).falde(5.96,.15,2.51,0,3.174,-.125,P.coppi,0,I);      // tetto di tegole basso sopra la cornice (Paulin, tav. XV-XVII e XXIV-XXV: falde rigate a tegole, frontone basso sui capi), colmo a 33 m
+  lunette(2.9,-1.3,-2.9,-1.3,3,2.25,1.5); lunette(-2.9,1.05,2.9,1.05,3,2.25,1.5);
+  lunette(-2.9,-1.3,-2.9,1.05,1,2.35,1.4); lunette(2.9,1.05,2.9,-1.3,1,2.35,1.4);
+  for(s=-1;s<=1;s+=2){
+    bx(s,2.9,7.0,-1.3,1.05,2.3); tetto(s,2.9,7.0,-1.3,1.05,2.3,.12);      // le sale ai capi (XXII), a crociera, volta 20 m e tetto 23, di tegole a falde basse (tav. XIII-XIV)
+    if(s>0){ lunette(7.0,1.0,7.0,-1.25,1,1.3,1.6); B.aperture(7.0,1.0,7.0,-1.25,3,.1,.9,.42); } else { lunette(-7.0,-1.25,-7.0,1.0,1,1.3,1.6); B.aperture(-7.0,-1.25,-7.0,1.0,3,.1,.9,.42); }      // verso la palestra: un finestrone sopra tre arcate
+    bx(s,5.0,7.0,-3.1,-1.3,2.2); tetto(s,5.0,7.0,-3.1,-1.3,2.2,.15);      // fra la natatio e la sala: le sale piccole (XXIII) e le vasche basse (VIII); tetto di tegole a schema (non si vede nelle tavole)
+    bx(s,.75,7.0,1.05,2.45,1.9); tetto(s,.75,7.0,1.05,2.45,1.9,.45);      // fra la sala e il tepidario, dal lato del caldario: tetto di tegole col frontone verso l'asse, colmo a 23,5 m (tav. XV-XVII, dietro il tepidario)
+  }
+  B.scatola(10,2.2,1.2,0,0,-1.9,I).falde(10,.15,1.2,0,2.204,-1.9,P.coppi,0,I);      // la fascia fra la parete della natatio e la sala; tetto di tegole a schema (le falde partono 4 cm sopra la cima del muro: alla gronda le due facce non si toccano)
+  /* La natatio (VI), scoperta: vasca lx ±4,55; lati a colonne coi finestroni (23,5 m), piloni d'angolo a 30, parete verso la sala con due esedre; parete nord-est supposta (Paulin p. 17) */
+  B.scatola(10,.1,4.63,0,0,-5.415,T).scatola(9.1,.05,4.25,0,.1,-5.35,DIO_SECCA?P.selce:P.acqua);
+  B.scatola(10,2.35,.2,0,0,-7.63,I).aperture(5,ZN,-5,ZN,7,.15,.8,.6).aperture(5,ZN,-5,ZN,7,1.25,.7,.5);      // la parete nord-est, a due file di nicchie verso fuori
+  [[-5,-2],[-.9,.9],[2,5]].forEach(function(q){ B.scatola(q[1]-q[0],2.35,.6,(q[0]+q[1])/2,0,-2.8,I).aperture(q[1],-3.1,q[0],-3.1,q[1]-q[0]>2?2:1,1.3,.85,.6); });      // la parete verso la sala, coi finestroni sopra le colonne
+  for(s=-1;s<=1;s+=2){
+    mezzoTamburo(B,.55,1.1,s*1.45,-3.1,I,0); mezzaCupola(B,.55,.45,s*1.45,1.1,-3.1,I,0); bx(s,.9,2.0,-3.1,-2.5,.8,I,1.55);      // le due esedre nella parete
+    for(i=0;i<6;i++){ var e0=PI*i/6, e1=PI*(i+1)/6, ex=s*1.45, cc=i<3?[ex+.55,1.55,-3.1]:[ex-.55,1.55,-3.1]; B.tri(cc,[ex+.55*Math.cos(e0),1.1+.45*Math.sin(e0),-3.1],[ex+.55*Math.cos(e1),1.1+.45*Math.sin(e1),-3.1],I); }      // i pennacchi fra l'arco dell'esedra e il muro di sopra
+    B.colonne(s*4.8,-3.22,s*2.1,-3.22,tel?3:5,1.05,.06).scatola(2.9,.1,.26,s*3.45,1.05,-3.22,P.marmo);      // colonne e trabeazione davanti alla parete (10-12 m)
+    bx(s,5.0,7.0,ZN,-3.1,2.0);      // il vestibolo (IV): tre crociere; la sua faccia verso la natatio è il lato della vasca, alta 20 m alla cornice (tav. XV-XVII)
+    for(i=0;i<3;i++) B.falde(2.0,.35,(-3.1-ZN)/3,s*6.0,2.004,ZN+(-3.1-ZN)*(i+.5)/3,P.coppi,0,I);      // tre tetti di tegole, uno per crociera, coi tre frontoni sopra i finestroni verso la natatio, colmo a 23,5 m (tav. XV-XVII)
+    if(s>0) lunette(5,-7.73+.03,5,-3.13,3,1.3,1.3); else lunette(-5,-3.13,-5,-7.73+.03,3,1.3,1.3);      // i tre finestroni termali del lato, fra 13 e 19,5 m (tav. XV-XVII)
+    B.colonne(s*4.88,-7.4,s*4.88,-3.35,tel?5:9,1.05,.06);
+    bx(s,4.85,5.55,-3.45,-2.75,3.0);      // il pilone d'angolo (30 m)
+  }
+  /* Il tepidario (IX), tondo: raggio esterno 10 m, cupola a 22 m con l'oculo, due vasche ai lati; i passaggi verso la sala e verso il caldario */
+  tamburoD(1.0,1.5,0,0,3.34); cupolaD(1.0,0,1.5,3.34,.7,.2);
+  B.scatola(1.5,1.8,1.35,0,0,1.725,I).scatola(1.4,1.8,1.4,0,0,4.95,I);
+  for(s=-1;s<=1;s+=2) bx(s,.85,1.65,2.85,3.85,1.5);
+  /* Il caldario (X): sala di tre crociere lx ±2,28 (dentro), volta 25,5 m, tetto 28-29 a terrazza; absidi tonde sui fianchi a mezza cupola (19 m fuori); abside centrale
+     verso sud-ovest (centro lz 8,25: Paulin 8,15) col filo esterno a lz 9,3; ai suoi lati le due vasche rettangolari */
+  B.scatola(4.9,2.85,2.15,0,0,6.65,I).scatola(5.06,.09,2.31,0,2.8,6.65,T); terrazza(4.9,2.15,0,2.89,6.65);      // il tetto del caldario è una terrazza con le statue (tav. XVIII-XX)
+  lunette(-2.45,7.725,2.45,7.725,3,1.98,1.25); lunette(2.45,5.575,-2.45,5.575,3,1.98,1.25);
+  for(s=-1;s<=1;s+=2){ var dA=s>0?1:3;
+    mezzoTamburo(B,.65,1.7,s*2.45,6.65,I,dA); mezzaCupola(B,.65,.22,s*2.45,1.7,6.65,I,dA); vaniAbside(s*2.45,6.65,.65,dA,.55,.8,.3);
+    bx(s,1.05,2.6,7.725,8.45,1.6).aperture(s>0?1.2:-2.45,8.45,s>0?2.45:-1.2,8.45,1,.3,.85,.5); terrazza(1.55,.725,s*1.825,1.6,8.0875); }      // le parti basse ai lati dell'abside, a terrazza con le statue (tav. XVIII-XX)
+  B.scatola(2.1,1.75,.525,0,0,7.9875,I); mezzoTamburo(B,1.05,1.75,0,8.25,I,0); mezzaCupola(B,1.05,.22,0,1.75,8.25,I,0); vaniAbside(0,8.25,1.05,0,.45,.95,.4);
+  /* 2. LE PALESTRE (XVI): cortili scoperti fra lx ±7,0 e ±10,8, lz -3,75..3,45; portici di colonne sui quattro lati, alti 12 m con la terrazza sopra (Paulin, sezione) */
+  for(s=-1;s<=1;s+=2){ var xi=s*7.67, xo=s*10.2, za=-3.1, zb=2.98, nL=tel?7:13, nC=tel?2:4, dC=(10.2-7.67)/(nC+1);
+    bx(s,7.0,10.8,-3.75,3.45,.105,P.sabbia,-.005);      // la sabbia parte 5 cm sotto il piede delle colonne (due fondi alla stessa quota lampeggiano)
+    B.colonne(xi,za,xi,zb,nL,1.13,.06).colonne(xo,za,xo,zb,nL,1.13,.06);
+    B.colonne(s*(7.67+dC),za,s*(10.2-dC),za,nC,1.13,.06).colonne(s*(7.67+dC),zb,s*(10.2-dC),zb,nC,1.13,.06);
+    bx(s,10.14,10.8,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.0,7.73,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.73,10.14,-3.75,-3.04,.08,P.cocci,1.13); bx(s,7.73,10.14,2.92,3.45,.08,P.cocci,1.13);      // la terrazza sui portici (tav. XV-XVII, con le statue), di cocciopesto: la tinta è una scelta nostra
+    /* 3. LA FRONTE NORD-EST ai lati del vestibolo: sale d'angolo (XIX, XX), apodyterium (V), sala ovale (XXI); a terrazza, alte 20-22 m (le volte non sono lette) */
+    bx(s,11.1,XE,ZN,-3.75,2.0); bx(s,7.0,11.1,ZN,-6.5,2.2); bx(s,7.0,11.1,-6.5,-3.75,2.0);
+    tetto(s,11.1,XE,ZN,-3.75,2.0,.15); tetto(s,7.0,11.1,ZN,-6.5,2.2,.15); tetto(s,7.0,11.1,-6.5,-3.75,2.0,.15);      // tetti di tegole a falde basse, a schema (nelle tavole non si vedono)
+    if(s>0){ B.aperture(XE,ZN,5,ZN,6,.15,1.2,.75).aperture(XE,ZN,5,ZN,6,1.45,.5,.45); } else { B.aperture(-5,ZN,-XE,ZN,6,.15,1.2,.75).aperture(-5,ZN,-XE,ZN,6,1.45,.5,.45); }      // i grandi archi della faccia nord-est (Paulin, tav. III-IV)
+    /* 4. LA FILA SUD-OVEST ai lati del caldario: ottagono d'angolo (XIV, sull'Aula Ottagona), destrictarium (XIII), tepidarium (XII), sudatorium (XI); i cortili di servizio (XV) */
+    bx(s,9.75,XE,3.45,ZS,1.8); tamburoD(.95,.25,s*10.95,1.8,4.98,8); cupolaD(.95,s*10.95,2.05,4.98,.33,.22,8);      // l'ottagono: cupola bassa con l'oculo, a schema
+    bx(s,7.0,9.75,3.45,ZS,2.0); bx(s,4.6,7.0,3.45,ZS,1.9); bx(s,2.45,4.6,3.45,ZS,1.9);
+    tetto(s,7.0,9.75,3.45,ZS,2.0,.15); tetto(s,4.6,7.0,3.45,ZS,1.9,.15); tetto(s,2.45,4.6,3.45,ZS,1.9,.15); terrazza(2.45,2.87,s*10.975,1.8,4.885);      // tegole a falde basse a schema; attorno alla cupola dell'ottagono una terrazza (schema)
+    bx(s,1.65,2.45,3.45,5.575,1.7); bx(s,.98,1.65,3.85,5.575,1.7); bx(s,.7,.98,4.3,5.575,1.7);
+    tetto(s,1.65,2.45,3.45,5.575,1.7,.1); tetto(s,.98,1.65,3.85,5.575,1.7,.1); tetto(s,.7,.98,4.3,5.575,1.7,.1);
+    bx(s,1.65,6.9,2.45,3.45,.1,P.selce); bx(s,6.9,7.0,2.45,3.45,1.3);      // i cortili di servizio, scoperti, e il muro verso la palestra
+    if(s>0){ B.aperture(2.45,ZS,XE,ZS,9,.2,.9,.5).aperture(2.45,ZS,XE,ZS,9,1.25,.4,.35); } else { B.aperture(-XE,ZS,-2.45,ZS,9,.2,.9,.5).aperture(-XE,ZS,-2.45,ZS,9,1.25,.4,.35); }
+    /* 5. LE FILE DEI LATI nord-ovest e sud-est (XVII, XVIII), alte 20 m, con l'abside al centro verso fuori (fino a lx ±12,7: le rovine di via Cernaia) */
+    bx(s,10.8,XE,-3.75,3.45,2.0); tetto(s,10.8,XE,-3.75,3.45,2.0,.15);      // tegole a falde basse (tav. XV-XVII: falda dietro la sala esterna, a tratteggio), colmo a 21,5 m
+    var dL=s>0?1:3; mezzoTamburo(B,.5,1.6,s*XE,.3,I,dL); mezzaCupola(B,.5,.3,s*XE,1.6,.3,I,dL); vaniAbside(s*XE,.3,.5,dL,.3,.8,.28);
+    if(s>0){ B.aperture(XE,-.3,XE,-3.6,3,.2,.9,.5).aperture(XE,3.3,XE,.9,2,.2,.9,.5).aperture(XE,-.3,XE,-3.6,3,1.3,.45,.35).aperture(XE,3.3,XE,.9,2,1.3,.45,.35); }
+    else { B.aperture(-XE,-3.6,-XE,-.3,3,.2,.9,.5).aperture(-XE,.9,-XE,3.3,2,.2,.9,.5).aperture(-XE,-3.6,-XE,-.3,3,1.3,.45,.35).aperture(-XE,.9,-XE,3.3,2,1.3,.45,.35); } }
+}
 function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2 (posto e sagoma; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, posto del corpo e del recinto», tabella per chi costruisce): recinto fra gli assi dei muri 339,6 x 309,6 m (prima 356 x 316, Platner), rotonde d'angolo sui resti (San Bernardo e via del Viminale), corpo 244 x 140,5 m col caldario di 69 x 34 m che sporge 28 m (prima 280 x 160), spostato verso la piazza. Le sale dentro il corpo, la forma delle esedre e la cisterna NON sono ancora rifatte (passi 2 e 3) */
   var L=33.96, Pd=30.96, a=1.5, s=.7, ex=7.5, ez=4.2, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
   B.scatola(L-1,.08,Pd-1,0,0,0,P.prato);
@@ -1021,7 +1106,7 @@ function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2
     muroTerme(B,X,-Pd/2,X,-6,a,s); muroTerme(B,X,-2,X,Pd/2,a,s);
     esedraTerme(B,X,-4,1.4,2,k>0?-PI/2:PI/2,k>0?PI/2:PI*1.5,a+.3,P.mattone,false);                                 // un'esedra piccola sul fianco (schema)
     var ro=RO[(k+1)/2]; B.cilindro(ro,1.9,k*16.6,0,16.11,P.intonaco,null,16).cupola(ro,k*16.6,1.9,16.11,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud, coi centri locali (±16,6; 16,11) dei cerchi adattati ai resti (passo 2.2): sporgono dal recinto come oggi San Bernardo; altezza a schema
-  corpoTerme(B,{W:24.4,D:14.05,z0:-7.73,hb:2.1,sala:[9,2.7,4.4],nat:[10,3.6],pal:[6,6.4],frig:'scoperto',crociere:true,cald:{forma:'rett',w:6.9,d:3.4,sporge:2.8,h:3.6},tep:{forma:'tondo',r:1.15}});      // passo 2.2: W, D, z0 e caldario dalla misura (faccia ovest dell'Aula Ottagona, Lanciani riportato); sala, natatio e palestre come prima: dove le dispone corpoTerme non è dove stavano (passo 2)
+  corpoDiocleziano(B);      // passo 2.6: il corpo sala per sala sulla pianta di Paulin (prima corpoTerme, con la sala 26 m e le palestre 41 m fuori posto)
 }
 /* opz (facoltativo): strette = navatelle larghe circa metà della navata, il rapporto delle basiliche a tre navate di Roma (senza opz restano larghe come prima);
    finestre = finestre per lato della navata; atrio:false = niente quadriportico */
@@ -6548,6 +6633,13 @@ M.forEach(function(o){
   TRA_SECCA=true; var B=new RM.Costruttore(); o.fa(B); TRA_SECCA=false; var g=B.geometria();
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le terme di Diocleziano senz'acqua dal 537 (11 dicembre 2026, terme, giro 2, passo 2.6; DIO_SECCA in corpoDiocleziano): Paulin p. 10, abbandonate quando Vitige taglia gli
+   acquedotti nel 537; la natatio scoperta resta col fondo di pietra. Come Traiano: stessa maglia, due geometrie; il verde resta quello di prima */
+(function(){ var o=perId.diocleziano; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  DIO_SECCA=true; var B=new RM.Costruttore(); o.fa(B); DIO_SECCA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Tito in parte crollate dal 500 (11 dicembre 2026, terme, passo e; TITO_ROTTA in corpoTito e nella voce). Lanciani 1895 (nota a p. 114): nel VI secolo nella piazza
    e «nel sito di qualche aula già rovinata» si costruiscono ambienti nuovi (forma ignota: non disegnati), e «la piazza e le terme erano già coperte da uno strato di rottami alto
    parecchi piedi»; nel 1395 l'edificio ha ancora «parietibus et griptis antiquis»; nel 1895 l'abside della sala maggiore è in piedi. L'anno 500 è scelto. Lo stato resta
@@ -6849,6 +6941,7 @@ function statoUno(o,anno){
     if(o.id==='pompeo' && anno>=493){ var tPo=1-RM.sfuma(546,640,anno); o.mat.userData.u.uCrepe.value*=1-.45*tPo; o.mat.userData.u.uRovina.value*=1-.5*tPo; }      // restaurato sotto Teodorico (Cassiodoro, Variae IV 51: «roboranda», a spese del re): crepe e crolli arretrano; di quanto è una resa. Abbandonato dal 546 (25 novembre 2026): l'effetto del restauro svanisce in un secolo
     if(o.vasca) o.vasca.visible=anno<537;      // ACQUA_FLAVIA
     if(o.id==='pantheon'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uSpoglio.value=RM.sfuma(662.6,663.3,anno)*(1-RM.sfuma(734,736,anno)); o.mat.userData.u.uPiombo.value=RM.sfuma(734,736,anno); }   // la chiesa resta in uso: cambia solo il tetto. Bronzo tolto da Costante II (LP LXXVIII 3), piombo di Gregorio III (LP XCII 12)
+    if(o.id==='diocleziano'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uPatTetto.value=Math.min(o.mat.userData.u.uPatTetto.value,RM.patinaTetto(o.id,330)); }      // la patina dei coppi ferma alla dose del 330: piena, nell'852 le falde in ombra andavano al nero lucido (provato dalla pagina: a 1,05, 0,7 e 0,5 nere, a 0 brune); l'età delle tegole la dà il verde (uVerde)      // passo 2.6: le tegole del corpo sono posate sulla muratura delle volte, senza travi (Paulin 1890, p. 13): non cadono a chiazze come i tetti di legno; le volte restano fino all'852 (decisione C5)
     if(o.id==='colosseo'){ var us=o.mat.userData.u; us.uSudDir.value.set(-Math.sin(o.ry),Math.cos(o.ry)); us.uSudR.value.set(9.4,7.8);
       us.uSud.value=.2*RM.sfuma(523,800,anno)+.3*RM.sfuma(846.6,847,anno); us.uRovina.value*=.4; }      // il fronte sud: cava dal VI secolo; nell'847, secondo il Parco del Colosseo, cade quel che ne resta
   }

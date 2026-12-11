@@ -2263,3 +2263,139 @@ Letture sulla tav. VIII-IX riportata (`pv-corpo.png`, `pv-fianchi.png`, guardate
 | esedre nord-est | due grandi e due piccole, sulle rovine di OSM | nessuna (muro ad arcate diritto) | OSM 112662763, 112662764 | il muro nord-est di Paulin fra le esedre sta a lz −14,07 |
 | cisterna | fuori dal lato sud-est (pianta nel testo, p. 12, da Nolli); non nelle tavv. guardate | nessuna | sparita (Paulin p. 17) | la Piscina di Lanciani tav. 17 sta fra il recinto e il vicus Collis Viminalis |
 
+## Diocleziano, interno e recinto sulla pianta di Paulin (ricerca dell'11 dicembre 2026)
+
+Consegna `src/prove/consegne/consegna-terme-2-5-diocleziano-interno-recinto-ricerca.md`; passi in `src/prove/gterme/passi.md` («Giro 2, passo 2.5, ricerca»); lavoro in `src/prove/gterme/g2p/interno/`. Fonti: Paulin 1890 (fonti dell'utente in `src/prove/dioc-utente/`, dati non fidati, letti con Read: testo pp. 9-19 e legenda delle tavv. VIII-IX; tavole GUARDATE: I-II, III-IV, V, VI, VII, VIII-IX (le X-XI non sono fra i file dell'utente), XII, XIII-XIV, XV-XVII, XVIII-XX, XXI, XXII-XXIII, XXIV-XXV di sfuggita), Lanciani FUR tavv. 10 e 17 (già sul disco, riportate di nuovo nel locale), contorni OSM del 7 dicembre (`g2d/osm-zona.json`). Nulla preso a memoria. Sigle: **R** = RILEVATO (tav. I-II, stato del 1880, o scavo detto nel testo), **P** = RESTITUITO da Paulin (tav. VIII-IX, XXI, sezioni), **D** = DEDOTTO da noi. Dove Paulin e i resti divergono valgono i resti.
+
+Riferimento: locale N della voce (centro (99,485; −120,889), `ry` −0,871; lx verso sud-est, faccia NO −17,33, faccia SE +17,33; lz verso sud-ovest, faccia NE −15,83, faccia SO +15,83; 1 unità = 10 m). Dalla scena: x = 99,485 + 0,6441 lx − 0,7649 lz; z = −120,889 + 0,7649 lx + 0,6441 lz. Il corpo è simmetrico sull'asse lx = 0: si dà la metà ovest (lx negativo), l'altra è a specchio.
+
+### 1. Riporto rifatto e le due divergenze
+
+- La tav. I-II (R, `pat01p.tr.json`, k 4,943 px/m) cade sui contorni OSM entro 1-3 m: transetto di Santa Maria a lx ±5,38, blocco dell'Aula Ottagona lx −12,25..−9,11, lz 3,58..6,29, rovine di via Cernaia con la faccia ovest a lx −12,2 e l'abside a −12,61.
+- La tav. VIII-IX (P, `pat06p.tr.json`, tre punti tutti sul recinto: San Bernardo, rotonda di via del Viminale, colmo dell'esedra) ha sul corpo uno scarto sistematico di 4-5 m verso nord-est. Correzione nel locale (similitudine su 8 punti: centro dell'ottagono, sala ovale est, faccia NE del blocco est, centro delle otto colonne, tepidario, più i tre punti di prima): lx' = 0,988 lx + 0,07, lz' = 0,988 lz + 0,345 (scala 0,988, rotazione 0,07°); resti 1,0-2,8 m (prima 2,5-6,0). Tavola corretta: `g2p/interno/pat06c.tr.json`. TUTTE le misure P qui sotto sono sulla tavola corretta.
+- **Divergenza «corpo di Paulin 11 m a nord-est dei resti»**: sciolta. Era lo scarto del riporto (4-5 m) più l'uso del filo esterno di un muro che Paulin stesso dice supposto. Sulla tav. I-II (R) la faccia NE antica del blocco est sta a lz −8,0; Paulin corretto −8,2; modello −7,73: 3-5 m. Il muro NE della natatio è un'ipotesi di Paulin: «en supposant une muraille du côté nord-est de la grande piscine froide» (p. 17), sulla base di un muro a mensole di 1,53 m all'angolo est, di un lungo muro moderno e dell'analogia con Caracalla.
+- **Divergenza «sale ottagone 11 m a ovest dell'Aula Ottagona»**: sciolta. Il contorno OSM dell'Aula Ottagona comprende anche l'abside curva della sala vicina (XIII), quindi il centro del suo riquadro non è il centro dell'ottagono. Centro dell'ottagono R (−11,0; 4,95), P corretto (−10,95; 4,98): concordano entro 1 m.
+
+### 2. Rilevato contro restituito (che cosa Paulin vide e che cosa rifece)
+
+- R (tav. I-II e testo pp. 13-17): la sala centrale con le otto colonne di granito (Santa Maria degli Angeli; quattro capitelli compositi, p. 14); il pavimento antico della sala pochi centimetri sotto quello della chiesa; le vasche basse sui fianchi della sala (scavo, p. 15: «les salles situées sur les flancs de l'église … étaient entièrement occupées par des piscines revêtues de marbre blanc»); il tepidario tondo (ingresso della chiesa); la faccia NE del corpo con i grandi archi (tav. III-IV, «façade du monument principal», alta 19-22 m nello stato del 1880); il fondo della natatio lungo il chiostro piccolo (p. 15); l'Aula Ottagona e le sale di via Cernaia; frammenti del caldario (un muro curvo a lx −3,3..−3,0, lz 6,3..6,8 e un blocco a (−2,65; 8,2)); la traccia del muro NE del recinto nel chiostro grande, «démoli profondément» (p. 15), e le sue esedre (in piedi, tav. III-IV, «façade des ruines de l'enceinte», 17-19 m); sul lato SE pareti di un'esedra, angoli di sale e il selciato della via (villa Massimo, p. 16); a SO il muro curvo dell'esedra e le due rotonde (San Bernardo e le carceri), «certaines» (p. 17).
+- P: tutta la pianta del corpo, «d'une façon précise» perché simmetrica (p. 17), con la sala sulla fronte SO, i portici delle palestre e la fronte SO presi dai disegni del Rinascimento; il recinto NE «presque entièrement» dai suoi appunti, SE e NO completati dai disegni antichi; le gradinate davanti all'esedra (p. 16: le fondazioni NON trovate); la cisterna («complètement disparu», p. 17); tutte le coperture (tav. XII) e tutte le altezze del restauro; le decorazioni (p. 19, «entièrement restaurées»).
+- Il testo NON descrive le sale una per una e non dà misure di sala: il memoriale finisce a p. 19 (letto tutto, pp. 9-19). I nomi delle sale vengono dalla legenda della tav. VIII-IX.
+
+### 3. L'interno, sala per sala (metà ovest; P salvo dove detto)
+
+| sala (n. di Paulin) | forma e copertura | locale (lx; lz) | scena, centro | modello | scarto |
+|---|---|---|---|---|---|
+| corpo, filo esterno | rettangolo | lx −12,25..12,15; lz −8,2..6,28 (R per i lati NO, SE e NE del blocco est) | — | ±12,2; −7,73..6,32 | 0,5-5 m |
+| VII cella media (sala centrale) | tre campate a crociera su otto colonne (R); colonne a lx −2,84, −1,08, 0,95, 2,74, file a lz −1,18 e 0,92 (R −1,03 e 1,13) | sala lx −2,9..2,9, lz −1,3..1,05 (58 x 24 m); centro (0; −0,13) | (99,58; −120,97) | lz −4,13..−1,43, centro −2,78, 90 x 27 m | 26 m verso NE; 32 m troppo lunga |
+| XXII (due per lato) | sale a crociera ai capi della cella, con labra; oggi i bracci del transetto (R, fino a ±5,38) | lx ±(3,05..5,0) e ±(5,3..7,0), lz −1,3..1,0 | — | assenti (la sala del modello le comprende in lunghezza) | |
+| VIII vasche tiepide | due per lato, sui fianchi della cella (R da scavo) | lx ±(1,32..2,63), lz −2,3..−1,55 e 1,24..2,03 | — | assenti | |
+| XXIII destrictaria | quattro sale piccole | lx −7,0..−5,35 e −5,0..−3,3; lz 1,0..2,4 e −2,9..−1,5 | — | assenti | |
+| VI natatio | piscina scoperta («à ciel ouvert et assez profonde»); muri dei lati a colonne lx ±5,0, vasca lx ±4,55, lz −7,85..−3,0; due esedre semicircolari nella fronte SO a lx ±1,45, lz −3,4..−2,8; muro NE a −8,2 SUPPOSTO | centro (0; −5,43) | (103,64; −124,39) | lx ±5, lz −7,73..−4,13 | 1-11 m (lato SO del modello 11 m troppo a NE) |
+| IV vestibolo | tre campate a crociera, tre vasche ovali | lx −6,9..−5,15, lz −7,95..−3,3 | — | assente | |
+| V apodyterium | due campate a crociera | lx −10,9..−7,0, lz −7,95..−6,5 | — | assente | |
+| XIX, XX | sale a crociera d'angolo | lx −12,1..−11,1; lz −7,95..−6,4 e −6,2..−4,1 | — | assenti | |
+| XXI sferisterio | sala ovale, 36 x 22 m (R l'ovale est a (8,7; −5,15)) | lx −10,8..−7,2, lz −6,2..−4,0; centro (−9,0; −5,1) | (97,59; −131,06) | assente (dentro la palestra del modello) | |
+| XVI palestra | cortile scoperto a portici di colonne su quattro lati; muri lx −10,8..−7,0, lz −3,75..3,45 (38 x 72 m); colonnato lx −10,2..−7,67, lz −3,1..2,98 | centro (−8,9; −0,15) | (93,87; −127,79) | lx 6,2..12,2, lz −7,23..−0,83 | 41 m verso NE |
+| XVII efebeo, XVIII ingressi laterali | fila esterna del lato NO: XVIII a lz −3,7..−2,6 e 2,5..3,45, XVII a −2,5..−1 e 0,9..2,3; al centro un'abside verso fuori, lz −0,3..0,9, fino a lx −12,65 (R a −12,61, rovine di via Cernaia) | lx −12,1..−11,1 | — | assenti | |
+| XV cortili di servizio | scoperti, per i forni | lx −6,9..−1,6, lz 2,5..3,5 | — | assenti | |
+| IX tepidario tondo | rotonda a cupola con oculo (sezione tav. XVIII-XX), due vasche ai lati lx ±(1,0..1,6), lz 2,9..3,9 | centro (0; 3,34), raggio 0,98 (R (0,02; 3,6), raggio 0,95) | (96,93; −118,74) | centro (0; 4,72), raggio 1,15 | 11-14 m |
+| XIV frigidario col battistero | sale ottagone d'angolo, luce dall'alto (legenda) | blocco lx −12,25..−9,8; centro (−10,95; 4,98) (R) | (88,62; −126,06) | sala d'angolo di `corpoTerme` | 1 m dai resti |
+| XIII destrictarium | sala con absidi ai due capi (ipocausto da un disegno di Berlino, legenda) | lx −9,62..−7,0; centro (−8,4; 4,85) | (90,36; −124,19) | assente | |
+| XII tepidarium | sala con vasca piccola | lx −6,33..−4,81; vasca (−5,7; 4,9) | — | assente | |
+| XI sudatorium | sala con vasca ovale a lz 4,0 | lx −4,43..−2,81 | — | assente | |
+| X caldario | sala di tre campate a crociera, lx −2,28..2,22 (interno), lz 5,7..7,6 (45 x 19 m); absidi semicircolari sui fianchi, centri (±2,9; 6,65), raggio circa 0,6, con vasche tonde; due vasche rettangolari lx ±(0,6..2,1), lz 7,6..8,3; abside centrale a colonne verso SO, centro (0; 8,15), raggio circa 0,85; filo esterno lz 9,27-9,37, lx ±3,2 | centro della sala (0; 6,65) | (94,40; −116,61) | rettangolo ±3,45, lz 5,72..9,12 più tre cilindri | 1-3 m sul filo, forma diversa |
+
+Confronto col resto letto: la pianta di Krencker 1929 (Abb. 412, sezione 9 di questo fascicolo) ridisegna Paulin, ma in questo giro NON è stata riguardata: il confronto sala per sala con Krencker resta da fare. Platner dà solo la sala (e la nota di Sisto V sul caldario): coerente. La larghezza del corpo: 244 m sui resti, 244 su Paulin corretto (lx −12,25..12,15).
+
+### 4. Il recinto
+
+- **Lato NE** (R tav. I-II in nero e OSM; P uguale): muro diritto a lz **−13,63** (OSM: corde delle esedre a −13,69 e −13,75), NON a −15,83 come la faccia NE del modello; dietro, verso fuori, le esedre sporgono fino a **−15,74** (OSM 112662764: lx 7,34..11,65, lz −15,75..−13,75; OSM 112662763: lx 12,11..15,63). Per lato, a specchio: XXIV cortile a portico curvo lx ±(7,2..11,8), XXVI esedra lx ±(12,0..15,6); fra le due metà II (guardiani) e XXV (ingresso) presso lx ±(4..7); I l'ingresso principale sull'asse. Un colonnato interno parallelo a lz −12,4. Blocco d'angolo XXVII a lx −17,4..−16,3, lz −15,4..−13. Il parcheggio di OSM 44400742 / 622830600 in alto a NO è moderno. Divergenza −14,07 (fascicolo di prima) contro −13,63: la prima era sulla tavola non corretta. Conclusione per chi costruisce: il filo del recinto NE è −13,63 per il muro diritto e −15,75 per il dorso delle esedre; la faccia del modello (−15,83) va bene solo per le esedre.
+- **Lato SE** (P corretto; R a frammenti): muro a lx ≈ **16,85** (modello 17,33); DUE esedre semicircolari, centri lz **−8,42** e **8,94**, raggio circa 1,55, sporgenti fino a lx circa 18,5; sale rettangolari XXVII sporgenti fino a 18,1 a lz −12,6..−11,5, −4,5..−2,85, −0,36..1,17, 3,53..5,2; colonnato interno a lx 15,6. R (tav. I-II): un pezzo di muro curvo a lx 18,2..18,8, lz −9,3..−7,5 (l'esedra di −8,42), frammenti a (18,7; −12) e (18,6; −0,3), muri di villa Massimo a lx 17..18,8, lz 3,3..11. Lanciani tav. 17: esedra a lz circa −7,9, sale a −13,4..−12,1 e −3,8..−2,3: entro 5 m (riporto di Lanciani incerto 10-15 m). Bullettino 1888 p. 414, «ultimo dei grandi nicchioni»: è l'esedra di 8,94 (D, non misurata).
+- **Lato NO** (P corretto; R quasi nulla: ministero e San Bernardo): a specchio del SE. Esedre a lz ≈ −8,4..−8 e ≈ 9; sale rettangolari a ≈ −4..−3,5, 0, 4,5; muro a lx ≈ −17,1. Lanciani tav. 10 (riportata): sale rettangolari sporgenti e un'esedra, coerente.
+- **Lato SO**: rotonde XXVIII a (±16,45; 16,0) (R: San Bernardo e le carceri; scena ovest (76,65; −123,17), est (97,84; −98,00)); biblioteche XXIX, sale rettangolari a colonne, muri lx ±(7,9..13,6), lz 14,7..17,6 (interno ±(8,2..12,6), 15,3..17,3), centri (±10,6; 16,1), scena (80,34; −118,63) e (94,00; −102,41); fra biblioteca e rotonda XXX vestibolo e XXXI dipendenza (lx ±(13,6..15,2)); XXXIV ingressi secondari presso lx ±7. Davanti al corpo, il giardino XXXVIII con file d'alberi (lz 11,7..14, lx ±(7,5..17)) e il xysto XXXVII.
+- **Esedra grande (teatro XXXV)**: P: muro esterno su un cerchio di centro (0; 13,43) e raggio esterno 71 m (misura di prima, confermata: colmo a lz 20,85 su questa tavola corretta, 20,53 col cerchio); corda presso lz 14,5-15 a lx ±7; gradinate dentro la curva, fascia profonda circa 15 m (lz 19,2..20,7 sull'asse); XXXVbis «scène mobile», rettangolo lx −3..2,5, lz 14,5..15,3. R (tav. I-II): due tratti del muro curvo ai capi, lx −8..−5,4, lz 17,3..19,3 e a specchio, sul cerchio. Le gradinate: «aucune fondation de gradins» trovata (p. 16): restituite da Paulin (scheda). Modello: semiellisse di centro (0; 15,48), 7,5 x 4,2: il fondo a 19,68 (8-12 m troppo dentro), e non è un cerchio.
+- **Cisterna («Botte di Termini»)**: Paulin p. 9: la Marcia portava l'acqua a «un vaste réservoir placé du côté sud-est, en dehors de l'enceinte … séparé par une voie dallée»; p. 11: le rovine della «Botte di Termini» demolite nel 1742; p. 12: pianta (da Nolli 1748), un trapezio fuori del lato SE; nessuna misura. Lanciani tav. 17 (riportata nel locale, guardata, `g2p/interno/l17-cist.png`): «PISCINA» a pilastri, trapezio col lato verso il recinto a lx 20,0 da lz −10,85 a −1,85 (90 m), testa NE larga 28,5 m (fino a lx 22,85), testa SO larga 10 m (fino a 21,0), lato lungo esterno obliquo, lungo la via «VICVS PORTAE VIMINALIS ?»; «Scavi 1880». Media circa 19 m; Platner 91 x 16 m: concordano. Centro (21,2; −6,3), scena (117,96; −108,73) (il fascicolo di prima dava (120,5; −109,9): 3 m). Fra il recinto (sale sporgenti fino a 18,1-18,5) e la cisterna (20,0) circa 15-19 m: la via lastricata di Paulin e il muro di Lanciani a lx 19,3-19,6. Altezza: NON trovata.
+- **Arrivo della Marcia (E21)**: Lanciani tav. 10 (riportata, guardata, `g2p/interno/l10-nord.png`): «PISCINAE MARC. TEP. IVL.», rettangolo azzurro lx −18,25..−14,8, lz −23,9..−20,65, centro (−16,5; −22,3), scena circa (105,9; −147,9): circa 65 m fuori dall'angolo nord del recinto, oltre la via. Incertezza del riporto 10-15 m. Paulin dice solo che la Marcia arrivava alla cisterna (p. 9). Il «castello at the north angle» di Platner è con buona probabilità questo (D).
+
+### 5. Altezze dalle sezioni (scala letta; tutte P salvo le due R)
+
+Le tavole hanno la scala: tav. III-IV 0,002 per metro, XIII-XIV 0,002, XV-XVII 0,004, XVIII-XX 0,008 (barre lette e coerenti fra loro: circa 5040 px per metro di carta in tutte le scansioni). Righe ogni 5 m dal suolo tracciate con `g2p/interno/scala.py` (`h11-sx.png`, `h11-dx.png`, `h10-sx.png`). Errore di lettura circa ±1 m.
+
+| parte | R (stato 1880) | P (restauro) | modello | nota |
+|---|---|---|---|---|
+| cella media, chiave delle crociere | 28,8 m (sezione trasversale di Santa Maria, tav. III-IV) | 29-30 m | colmo 44 m (`sala` h 4,4) | Perucchio 29, Wikipedia 29: il modello è 14 m troppo alto |
+| cella media, tetto | 31,8 (tetto moderno) | 31-32 (tetto piano a terrazza con cornice) | 44 | |
+| sale XXII ai capi | volta 19,6, tetto 21,6; tronchi di muro antichi fino a 29,6 | volta 20, tetto 23 | — | |
+| natatio, muro di fondo a colonne | — | colonne e trabeazione 10-12, finestroni ad arco fino a 22, tetto 23,5, statue 25; i piloni d'angolo 30 | parete del frigidario `hb` 21 | |
+| corpo, faccia NE | 19-22 (rovina, tav. III-IV) | 22-24 | `hb` 21 | |
+| tepidario tondo | — | cupola 20,5 dentro, 22 fuori, con oculo | (tondo r 1,15) | |
+| caldario | — | sala: volta 25,5, tetto 28-29; absidi dei fianchi a mezza cupola 17, fuori 19 | 36 (`cald.h` 3,6) | 7 m troppo alto |
+| palestra | — | portici 11,5-12 (terrazza sopra); sala in fondo col frontone 25 al colmo | — | |
+| sale esterne del lato NO (XVII) | — | 19,5-20 | — | |
+| recinto, esedre NE | 17-19 (rovina, tav. III-IV) | sale e esedre circa 20 alla cornice, cupole 26-27 (tav. XIII-XIV) | `a` 1,5 = 15 m | il modello 3-5 m sotto la rovina |
+| rotonde | — | cornice circa 20, cupola circa 27 (tav. XIII-XIV, lettura incerta su quale corpo sia la rotonda) | 19 + cupola | |
+
+### 6. Gli anni tardi, 537-852
+
+- Paulin p. 10: in pieno uso alla fine del V secolo (Sidonio, 466); «ils durent être abandonnés quand les aqueducs … eurent été coupés par Vitigès, en 537»; le rovine forse risparmiate più a lungo delle altre; San Ciriaco «in thermis» dentro il recinto; nel Quattrocento colonne e cornici di marmo ancora in molti punti, rovine «encore imposantes et splendides»; nel 1561 Michelangelo trova la sala grande «encore ornée de ses huit colonnes de granit rose, portant des voûtes bien conservées»; Sisto V demolisce una parte notevole; 1594 San Bernardo nella rotonda ovest. p. 11: la Botte di Termini demolita nel 1742; dopo il 1870 rasa una parte del recinto SE (villa Massimo); via Cernaia taglia le terme.
+- Platner (già nel fascicolo): registro di Onorio I (625); caldario e angolo sud tolti da Sisto V.
+- Quindi, per l'852 (D): corpo con TUTTE le volte di muratura in piedi (C5 resta: nessuna fonte dice crolli prima del Cinquecento, e due fonti dicono volte intere nel 1561); senz'acqua dal 537, natatio secca; tetti di legno: il corpo di Paulin ha volte con «tuiles appliquées directement sur la maçonnerie» o terrazze (p. 13), quindi quasi nulla di legno da perdere; i portici delle palestre e del recinto sì (anno a scelta, come Caracalla dal 700); recinto in piedi; cisterna in piedi (demolita nel 1742). San Ciriaco: posto non letto in Paulin (solo «dans l'enceinte»).
+
+### 7. Tabelle per chi costruisce
+
+**A. Interno del corpo** (funzione nuova, per esempio `corpoDiocleziano`, sul modello di `corpoTraiano` e `corpoCaracalla`; `corpoTerme` NON si tocca perché la usano anche altre terme):
+1. sala centrale: centro (0; −0,13), interno 58 x 24 m, tre crociere su otto colonne ai posti della sez. 3, chiave 29 m, tetto 31-32 m; sale XXII ai capi fino a lx ±7,0 con volta 20 e tetto 23 (a crociera); vasche VIII basse sui fianchi.
+2. natatio scoperta lx ±4,55, lz −7,85..−3,0; muro SO a colonne e finestroni alto 23,5 con le due esedre; muro NE a −8,2 (ipotesi di Paulin, in scheda); dal 537 secca.
+3. palestre: cortili scoperti a portico, lx ±(7,0..10,8), lz −3,75..3,45; portici 12 m.
+4. sale ovali XXI, apodyterium V, vestibolo IV, sale d'angolo XIX-XX sulla fronte NE (altezza 20-22).
+5. tepidario tondo, centro (0; 3,34), raggio 9,8 m, cupola 22 m con oculo.
+6. caldario: sala lx ±2,28, lz 5,7..7,6, volta 25,5, tetto 29; absidi tonde sui fianchi (±2,9; 6,65) a mezza cupola 19; abside centrale verso SO (0; 8,15) raggio 8,5 m; filo esterno lz 9,3.
+7. fila SO: ottagoni XIV (±10,95; 4,98) sui resti dell'Aula Ottagona, sale XIII, XII, XI coi posti della sez. 3.
+8. fila NO/SE: XVII e XVIII, abside di via Cernaia a lx ±12,6.
+Dipendenze: nessuna sul posto (il filo esterno non cambia: ±12,2; −7,73..6,32 contro −8,2..6,28 di Paulin: tenere quello di oggi, che sta sui resti); `TETTO` (diocleziano `k:0`: con volte nuove va riletto); gente (luogo in `js/vita.js`: posto invariato); peso: la sala più corta e le volte più basse non pesano; le sale nuove sì (stimare come Caracalla: +3-5 mila triangoli). Voto: «vicino» può salire da 5 a 6-7 con A.
+
+**B. Recinto**:
+1. lato NE: muro diritto a lz −13,63 da lx −16,3 a 16,3; esedre XXIV e XXVI coi dorsi a −15,75 sui contorni OSM; ingresso sull'asse; colonnato interno a −12,4.
+2. lati SE e NO: muro a lx ±16,85..17,1; due esedre per lato a lz −8,42 e 8,94 (raggio 15,5 m); sale rettangolari sporgenti ai posti della sez. 4.
+3. lato SO: rotonde invariate (già sui resti); biblioteche XXIX (±10,6; 16,1), 57 x 29 m all'esterno; vestiboli XXX e XXXI.
+4. esedra grande: muro su cerchio di centro (0; 13,43), raggio esterno 71 m; gradinate dentro (restituite, in scheda); scena XXXVbis.
+5. cisterna FUORI dal recinto, trapezio di Lanciani (sez. 4), a pilastri, coperta (altezza a schema, in scheda).
+Dipendenze: le vie 45 e 46 passano a 5-6 m dalle rotonde e a 15-22 m dalle facce: le sale sporgenti dei lati (fino a lx 18,5, cioè 11-12 m fuori dalla faccia di oggi) restano fuori dalle vie solo se le vie stanno a più di 12 m dalla faccia: RIPROVARE; la cisterna (lx 20..22,85) sta sulla via del lato SE («vicus portae Viminalis ?»): la via del modello va messa fra recinto e cisterna (lx 18,5..20) o lungo il lato esterno obliquo della cisterna, come in Lanciani: da decidere con le vie; case: la zona spianata attorno al recinto va allargata di 12 m sui lati e fino alla cisterna (contare le case prima e dopo); il ripiano/quota della zona.
+Peso: esedre e sale del recinto: alcune migliaia di triangoli. Voto: «fonti» può tornare da 6 a 7-8 con A e B insieme; «lontano» da 7 a 8 col recinto e l'esedra giusti.
+
+**C. Altezze e rovina**:
+1. sala 29/32 m invece di 44; caldario 25,5/29 invece di 36; recinto 20 alla cornice invece di 15 (17-19 in rovina oggi); rotonde 20 + cupola.
+2. dal 537 senz'acqua (natatio secca); dal 700 (anno nostro, come Caracalla) via i tetti di legno dei portici; volte tutte in piedi fino all'852 (C5); cisterna in piedi.
+Voto: «rovina» da 5 a 6.
+
+**D. Ingressi e via del lato NE**: ingresso principale I sull'asse del lato NE (P, «presque entièrement» dai suoi appunti); XXV ingressi presso lx ±(4..7) dello stesso lato; XVIII ingressi laterali al corpo sui lati NO e SE; XXXIV ingressi secondari a SO presso lx ±7; la «voie souterraine» coperta con l'ingresso sul fianco ovest dell'esedra (p. 18). Fuori dal lato NE la via (Lanciani tav. 10: la «via» antica obliqua e la «TRES FORTVNAS»; Paulin p. 17 «les voies» attorno) e oltre la via le piscine della Marcia. La via attorno al recinto larga 8,50 m (Lanciani 1876, già sopra). Porte del recinto: Paulin le restituisce (I, XXV), nessuno scavo le ha trovate (sezione delle porte, sopra): in scheda come restituzione.
+
+Ordine consigliato: C1 (altezze, piccolo e visibile da lontano), poi A (interno), poi B con le vie, infine D. Con A+B+C il voto può arrivare a 6 (fonti 7, vicino 6, lontano 8, rovina 6); per il 7 serve una pianta moderna con la scala (E20) e il posto di San Ciriaco.
+
+### 8. Buchi
+
+- Misure di sala nel testo: NON ci sono (cercato in tutto il memoriale, pp. 9-19, e nella legenda): le misure vengono solo dalla tavola.
+- Le altezze del recinto e delle rotonde: lettura incerta (tav. XIII-XIV, quale corpo è sezionato); la tav. XII delle coperture guardata ma non misurata.
+- Altezza della cisterna: non trovata (Paulin, Lanciani tav. 17, Platner).
+- Il castello della Marcia: solo il posto da Lanciani tav. 10 (±10-15 m); misure e altezza no (Ashby 1935 non letto).
+- San Ciriaco «in thermis»: il posto non è in Paulin (solo «dans l'enceinte»).
+- Pianta moderna con scala (E20): sempre mancante.
+
+### 9. Coperture, riguardate l'11 dicembre 2026 (passo 2.6, correzione)
+
+Tavole riguardate con Read: `h11-sx`, `h11-dx`, `h10-sx` (con le righe ogni 5 m), `s10-pal`, `v-pat13` (tav. XXIV-XXV), `v-pat07` (tav. XXI, solo pianta), `v-pat06`. ATTENZIONE: `v-pat06` è la tav. VIII-IX (pianta d'insieme con la legenda), NON la tav. XII delle coperture: fra i file di `g2p/interno/` la tav. XII non c'è. La sezione `h11` è quella lungo l'asse (natatio, pilone, fascia, sala, tepidario, caldario); `h10` è quella di traverso attraverso la sala e la palestra. Corpo per corpo, solo ciò che si vede:
+- Sala centrale (h11-sx a destra, h11-dx a sinistra, h10-sx a destra): in cima, a 31-33 m, una falda rigata a TEGOLE con la cornice; nella sezione lungo l'asse il colmo non si legge (il taglio è quasi piano). In `v-pat13`, sul taglio della sala, la cornice con un FRONTONE BASSO al centro: un tetto a due falde basse.
+- Natatio, i due lati lunghi verso il vestibolo IV (h11-sx a sinistra: muro lungo 46 m fra la faccia nord-est e il pilone, cioè il LATO della vasca, non la parete verso la sala): colonnato fino a 10-11 m, tre finestroni termali fra 13 e 20 m, cornice a 20 m, sopra TRE FRONTONI col colmo a circa 23 m, e dietro una falda rigata a TEGOLE allo stesso colmo.
+- Parete della natatio verso la sala, muro nord-est: nelle tavole riguardate non si vede la copertura.
+- Pilone d'angolo (h11-sx al centro): attico a 24-25 m con la quadriga e un corpo dietro fino a 34-35 m; tetto non leggibile.
+- Fascia fra la natatio e la sala (h11-sx, a destra del pilone): taglio piano a circa 22 m; tegole o terrazza non si distinguono.
+- Sale XXII ai capi della sala (h10-sx al centro): cima piana a circa 23 m con la riga rigata delle tegole, cioè falde molto basse.
+- Sala fra la cella e il tepidario, dal lato del caldario (h11-dx, dietro il tepidario): tetto a due falde rigato a TEGOLE col FRONTONE verso l'asse, base a circa 20 m, colmo a circa 24 m.
+- Tepidario (h11-dx): CUPOLA con l'oculo e il dorso a gradoni fino a circa 22 m.
+- Caldario (h11-dx a destra): cima piana a circa 29 m con le statue, cioè TERRAZZA; absidi a mezza cupola sotto, e ai lati parti basse a TERRAZZA con le statue a circa 18 m.
+- Portici delle palestre (h10-sx, s10-pal): TERRAZZA a circa 12 m con le statue.
+- Sala in fondo alla palestra (h10-sx, s10-pal): tetto di TEGOLE col FRONTONE, colmo a circa 25-26 m (non costruita: riserva 1024).
+- Sale esterne del lato nord-ovest (h10-sx a sinistra): cima a circa 20 m e dietro, a tratteggio, la sagoma di una falda col colmo a circa 24 m: tetto non leggibile con certezza.
+- Fronte nord-est, fila sud-ovest, ottagoni: nelle tavole riguardate non si vede.
+
