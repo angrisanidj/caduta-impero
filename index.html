@@ -22,12 +22,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/stile.css?v=20261211-1102">
-<link rel="stylesheet" href="css/carta.css?v=20261211-1102">
-<link rel="stylesheet" href="css/cause.css?v=20261211-1102">
-<link rel="stylesheet" href="css/atti.css?v=20261211-1102">
-<link rel="stylesheet" href="css/ritratti.css?v=20261211-1102">
-<link rel="stylesheet" href="css/infografiche.css?v=20261211-1102">
+<link rel="stylesheet" href="css/stile.css?v=20261211-1222">
+<link rel="stylesheet" href="css/carta.css?v=20261211-1222">
+<link rel="stylesheet" href="css/cause.css?v=20261211-1222">
+<link rel="stylesheet" href="css/atti.css?v=20261211-1222">
+<link rel="stylesheet" href="css/ritratti.css?v=20261211-1222">
+<link rel="stylesheet" href="css/infografiche.css?v=20261211-1222">
 </head>
 <body class="tempo-attesa"><!-- tempo-attesa già qui: la linea del tempo resta nascosta mentre la pagina si carica (dal 26 novembre 2026 la carta si vede prima che js/pagina.js sia arrivato, e la linea compariva sopra la carta, vuota); poi la governa js/pagina.js -->
 <header class="testata">
@@ -210,17 +210,17 @@
       <p class="licenze">Archi della città in 3D. Sulle facciate degli archi che esistono ancora (Costantino, Settimio Severo, Tito, Giano, Gallieno, Argentari) si vedono rilievi, giunti e scritte presi da fotografie di oggi: solo il chiaroscuro e solo le parti antiche; la tinta resta quella del modello. Gli archi perduti non hanno immagini. Le fotografie, da Wikimedia Commons: arco di Costantino, lato sud, di NikonZ7II (Paris Orlando), CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg">file</a>); lato nord, di Hugo DK, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Arco_di_Costantino_lato_nord.jpg">file</a>); arco di Settimio Severo, lato est, di Wknight94, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_(Rome).jpg">file</a>); lato ovest, di Rita1234, CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Rome_Forum_Romanum_Arch_Septimius_Severus.JPG">file</a>); arco di Tito, di ThePhotografer, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Arch_of_Titus_(Roma).jpg">file</a>); arco di Giano, pubblico dominio (<a href="https://commons.wikimedia.org/wiki/File:RomaArcoGianoCostantino1.JPG">file</a>); arco di Gallieno, di Tomk2ski, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:ArchofGallienus.jpg">file</a>); arco degli Argentari, di MM (Massimo Baldi), CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:RomaArcoArgentari.jpg">file</a>). La trama che le raccoglie (img/archi/atlante.jpg) è un adattamento e ha le stesse licenze.</p>
     </div>
   </details>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p class="versione">Versione del 11/12/2026, ore 11:02</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p class="versione">Versione del 11/12/2026, ore 12:22</p>
 </footer>
 
 <script>/* attesa delle due scene (css/stile.css, «Attesa delle due scene»): le fasi le scrivono i piccoli script qui sotto, fra un file e l'altro; la carta si scopre appena disegnata, prima dei file della città (qui sotto, dopo js/mappa.js), la città dopo il suo primo disegno (js/base.js) */
 window.RM_carica=(function(){ function el(id){ return document.getElementById(id); } function scrivi(id,t){ var e=el(id), p=e&&e.querySelector('.carica-fase'); if(p) p.textContent=t; }
   function via(id){ var e=el(id); if(!e||e.classList.contains('via')) return; e.classList.add('via'); setTimeout(function(){ e.hidden=true; },420); }
   return { citta:function(t){ scrivi('caricaRoma',t); }, carta:function(t){ scrivi('caricaCarta',t); }, cartaPronta:function(){ via('caricaCarta'); }, cittaPronta:function(){ via('caricaRoma'); } }; })();</script>
-<script src="js/dati.js?v=20261211-1102"></script>
-<script src="js/mappa-dati.js?v=20261211-1102"></script>
+<script src="js/dati.js?v=20261211-1222"></script>
+<script src="js/mappa-dati.js?v=20261211-1222"></script>
 <script>RM_carica.carta('La carta'); RM_carica.citta('In attesa della carta');</script>
-<script src="js/mappa.js?v=20261211-1102"></script>
+<script src="js/mappa.js?v=20261211-1222"></script>
 <script>/* La carta prima della città (26 novembre 2026). I file della città, qui sotto, tengono occupato il browser per qualche secondo: la carta della tappa d'apertura si disegna prima,
    appena caricato js/mappa.js, così è sullo schermo mentre la città si costruisce. Che il browser ridisegni qui, prima di js/base.js, non è una regola: Chrome ed Edge lo fanno dopo uno script lungo
    come questo (misurato il 26 novembre 2026 in tutte le aperture provate); Safari non si è potuto provare, e nel caso peggiore la carta compare quando compariva prima.
@@ -246,33 +246,33 @@ window.RM_indirizzi=(function(){ var T=window.RM_DATI.TAPPE;
 RM_carica.citta('Il terreno e la luce');</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/roma-topo.js?v=20261211-1102"></script>
-<script src="js/base.js?v=20261211-1102"></script>
-<script src="js/costruttore.js?v=20261211-1102"></script>
+<script src="js/roma-topo.js?v=20261211-1222"></script>
+<script src="js/base.js?v=20261211-1222"></script>
+<script src="js/costruttore.js?v=20261211-1222"></script>
 <script>RM_carica.citta('I monumenti');</script>
-<script src="js/monumenti.js?v=20261211-1102"></script>
-<script src="js/nuclei.js?v=20261211-1102"></script>
+<script src="js/monumenti.js?v=20261211-1222"></script>
+<script src="js/nuclei.js?v=20261211-1222"></script>
 <script>RM_carica.citta('Le mura e i ponti');</script>
-<script src="js/mura.js?v=20261211-1102"></script>
+<script src="js/mura.js?v=20261211-1222"></script>
 <script>RM_carica.citta('Le case');</script>
-<script src="js/citta.js?v=20261211-1102"></script>
+<script src="js/citta.js?v=20261211-1222"></script>
 <script>RM_carica.citta('La gente e le barche');</script>
-<script src="js/vita.js?v=20261211-1102"></script>
-<script src="js/eventi.js?v=20261211-1102"></script>
-<script src="js/ritratti.js?v=20261211-1102"></script>
-<script src="js/protagonisti.js?v=20261211-1102"></script>
-<script src="js/pagina.js?v=20261211-1102"></script>
+<script src="js/vita.js?v=20261211-1222"></script>
+<script src="js/eventi.js?v=20261211-1222"></script>
+<script src="js/ritratti.js?v=20261211-1222"></script>
+<script src="js/protagonisti.js?v=20261211-1222"></script>
+<script src="js/pagina.js?v=20261211-1222"></script>
 <script>RM_carica.cartaPronta(); RM_carica.citta('Le scene delle tappe');      /* cartaPronta qui non fa nulla se la carta è già scoperta: serve solo se il disegno anticipato non è riuscito */</script>
-<script src="js/scene-tappe.js?v=20261211-1102"></script>
+<script src="js/scene-tappe.js?v=20261211-1222"></script>
 <script>RM_carica.citta('Il primo disegno');</script>
-<script src="js/strade-nomi.js?v=20261211-1102"></script>
-<script src="js/camera.js?v=20261211-1102"></script>
-<script src="js/regioni.js?v=20261211-1102"></script>
-<script src="js/infografiche.js?v=20261211-1102"></script>
-<script src="js/atti.js?v=20261211-1102"></script>
-<script src="js/itinerario.js?v=20261211-1102"></script>
-<script src="js/confronto.js?v=20261211-1102"></script>
-<script src="js/cause.js?v=20261211-1102"></script>
-<script src="js/condividi.js?v=20261211-1102"></script>
+<script src="js/strade-nomi.js?v=20261211-1222"></script>
+<script src="js/camera.js?v=20261211-1222"></script>
+<script src="js/regioni.js?v=20261211-1222"></script>
+<script src="js/infografiche.js?v=20261211-1222"></script>
+<script src="js/atti.js?v=20261211-1222"></script>
+<script src="js/itinerario.js?v=20261211-1222"></script>
+<script src="js/confronto.js?v=20261211-1222"></script>
+<script src="js/cause.js?v=20261211-1222"></script>
+<script src="js/condividi.js?v=20261211-1222"></script>
 </body>
 </html>

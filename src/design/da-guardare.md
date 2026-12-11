@@ -1286,6 +1286,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: all'angolo ovest la rotonda copre il margine del vicus Longus, e da terra il lastricato entra nel suo piede (1001: la via si sposta nel passo delle vie); dentro l'edificio la grande sala sta ancora 26 metri troppo verso nord-est e le palestre 40 (1002); la grande esedra, le esedre dei fianchi e la cisterna hanno ancora la forma vecchia (1003); a est e a nord-est sette case, 50-80 metri fuori dai muri, ora restano in piedi (1004).
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle rotonde; la carta degli acquedotti in pagina.
 
+## 150. Le vie attorno alle terme di Diocleziano (11 dicembre)
+
+- **Che cosa è cambiato**: il vicus Longus non passa più lungo il lato nord-ovest delle terme né dentro il piede di San Bernardo: finisce prima, con un ultimo tratto che piega e arriva su una via nuova. È la via nuova di traverso che, per le fonti, sostituì il tratto soppresso dalle terme: nel modello PER ORA c'è solo il suo primo tratto, dall'Alta Semita (davanti a Santa Susanna) fino alla fine del vicus Longus, accanto a San Bernardo. Il resto, davanti all'esedra, e il vicus Collis Viminalis lungo il lato sud-est erano stati costruiti dal subagente, ma la via finiva nel nulla dove manca la porta Viminale: la sessione principale li ha tolti prima di pubblicare; tornano con la porta. Una casa sul percorso della via nuova non c'è più e ne nasce una, fino al cantiere del 298, fra il lato nord-ovest e l'Alta Semita: le case restano 2.393. La scheda delle terme lo racconta.
+- Dove: dall'alto sulle terme (330, 800); da terra davanti a San Bernardo, nei due versi; l'incrocio con l'Alta Semita; la piega del vicus Longus; nel 235, prima delle terme.
+- Non a posto: mancano il resto della via di traverso, il vicus Collis Viminalis e la porta Viminale (1007); le vie nuove ci sono anche prima delle terme, nel 235 (1008); la piega del vicus Longus è a schema e dall'alto lascia un piccolo dente senza cordolo (1009).
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; la carta del sacco del 410, che disegna tutte le vie.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
