@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 07:14 (commit 35edbba). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 11/12/26, 07:49 (commit 12649bf). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -82,10 +82,10 @@ Casi per anno: 235 92, 300 92, 410 91, 550 90, 800 90, 852 90
 24. casa (tipo 1, forma 1) incassata di 4.4 m a monte — quanto 4.4 — x 88.6, z -408.4 — Mercati di Traiano (88 m) — tutti gli anni
 25. casa (tipo 2, forma 2) incassata di 6.5 m a monte — quanto 6.5 — x -427, z 1096.1 — Santa Sabina (193 m) — tutti gli anni
 26. casa (tipo 2, forma 2) incassata di 7.5 m a monte — quanto 7.5 — x 1333.8, z 711.7 — San Giovanni in Laterano (301 m) — tutti gli anni
-27. casa (tipo 1, forma 1) incassata di 7.2 m a monte — quanto 7.2 — x 256.9, z 1412.1 — Terme di Caracalla (262 m) — tutti gli anni
-28. casa (tipo 0, forma 0) incassata di 6.7 m a monte — quanto 6.7 — x 453.1, z 1216.5 — Terme di Caracalla (220 m) — tutti gli anni
+27. casa (tipo 1, forma 1) incassata di 7.2 m a monte — quanto 7.2 — x 256.9, z 1412.1 — Terme di Caracalla (259 m) — tutti gli anni
+28. casa (tipo 0, forma 0) incassata di 6.7 m a monte — quanto 6.7 — x 453.1, z 1216.5 — Terme di Caracalla (218 m) — tutti gli anni
 29. casa (tipo 2, forma 2) incassata di 3.8 m a monte — quanto 3.8 — x 310, z -84.9 — Tempio della Pace (119 m) — tutti gli anni
-30. casa (tipo 2, forma 2) incassata di 6.3 m a monte — quanto 6.3 — x 350.3, z 1145.1 — Terme di Caracalla (337 m) — tutti gli anni
+30. casa (tipo 2, forma 2) incassata di 6.3 m a monte — quanto 6.3 — x 350.3, z 1145.1 — Terme di Caracalla (334 m) — tutti gli anni
 31. casa (tipo 2, forma 6) incassata di 4.2 m a monte — quanto 4.2 — x -198.1, z -422.5 — Sepolcro di Bibulo (117 m) — tutti gli anni
 32. casa (tipo 2, forma 2) incassata di 7 m a monte — quanto 7 — x 1168, z 889.8 — Santo Stefano Rotondo (207 m) — tutti gli anni
 33. casa (tipo 0, forma 0) incassata di 5.5 m a monte — quanto 5.5 — x -176.1, z 959.9 — Circo Massimo (151 m) — tutti gli anni
@@ -140,13 +140,13 @@ Casi per anno: 235 92, 300 92, 410 91, 550 90, 800 90, 852 90
 82. casa (tipo 5, forma 5) incassata di 1.6 m a monte — quanto 1.6 — x -1855.2, z 254.2 — Cantine del vino (499 m) — tutti gli anni
 83. casa (tipo 2, forma 2) incassata di 1.1 m a monte — quanto 1.1 — x -934.4, z 284.8 — Excubitorium della VII coorte dei vigili (135 m) — tutti gli anni
 84. casa (tipo 1, forma 1) incassata di 1.2 m a monte — quanto 1.2 — x 1044, z 628.2 — Santo Stefano Rotondo (254 m) — tutti gli anni
-85. casa (tipo 0, forma 6) incassata di 1.3 m a monte — quanto 1.3 — x 203.4, z 1428.7 — Terme di Caracalla (312 m) — tutti gli anni
+85. casa (tipo 0, forma 6) incassata di 1.3 m a monte — quanto 1.3 — x 203.4, z 1428.7 — Terme di Caracalla (309 m) — tutti gli anni
 86. casa (tipo 5, forma 5) incassata di 1.6 m a monte — quanto 1.6 — x -2031.7, z 268 — Cantine del vino (657 m) — tutti gli anni
 87. casa (tipo 4, forma 4) incassata di 1.4 m a monte — quanto 1.4 — x 1683.8, z 90.4 — Horti Lamiani (325 m) — tutti gli anni
 88. casa (tipo 1, forma 1) incassata di 1.4 m a monte — quanto 1.4 — x -1685, z 678 — Horti di Cesare (498 m) — tutti gli anni
 89. casa (tipo 2, forma 6) incassata di 1.1 m a monte — quanto 1.1 — x -1221.6, z 151.2 — Ponte Aurelio (103 m) — tutti gli anni
 90. casa (tipo 4, forma 4) incassata di 1.4 m a monte — quanto 1.4 — x -1694.2, z 979.5 — Horti di Cesare (238 m) — tutti gli anni
-91. casa (tipo 5, forma 5) incassata di 1.2 m a monte — quanto 1.2 — x 559.8, z 1770.7 — Terme di Caracalla (176 m) — tutti gli anni
+91. casa (tipo 5, forma 5) incassata di 1.2 m a monte — quanto 1.2 — x 559.8, z 1770.7 — Terme di Caracalla (173 m) — tutti gli anni
 92. casa (tipo 5, forma 5) incassata di 1.2 m a monte — quanto 1.2 — x -1847.1, z 1214.1 — Horti di Cesare (291 m) — tutti gli anni
 
 ## appoggio.istanze
@@ -314,8 +314,8 @@ Casi per anno: 235 25, 300 25, 410 29, 550 27, 800 26, 852 27
 7. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
 8. Terme di Diocleziano / suolo: 8 punti — quanto 8 — x 993.2, z -1229.8 — Terme di Diocleziano — 410, 550, 800, 852
 9. Terme di Diocleziano (dentro di sé): 8 punti — quanto 8 — x 958.2, z -1364.8 — Terme di Diocleziano (57 m) — 410, 550, 800, 852
-10. Terme di Caracalla (dentro di sé): 6 punti — quanto 6 — x 386.6, z 1490.5 — Terme di Caracalla (123 m) — tutti gli anni
-11. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
+10. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
+11. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 577.4, z 1381.4 — Terme di Caracalla — tutti gli anni
 12. Terme di Nerone e di Alessandro / suolo: 4 punti — quanto 4 — x -872.4, z -771.4 — Terme di Nerone e di Alessandro — tutti gli anni
 13. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
 14. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
@@ -325,7 +325,7 @@ Casi per anno: 235 25, 300 25, 410 29, 550 27, 800 26, 852 27
 18. Terme di Nerone e di Alessandro (dentro di sé): 2 punti — quanto 2 — x -767.4, z -846.4 — Terme di Nerone e di Alessandro (56 m) — tutti gli anni
 19. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
 20. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
-21. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 611.6, z 1475.5 — Terme di Caracalla — tutti gli anni
+21. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1476.4 — Terme di Caracalla — tutti gli anni
 22. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
 23. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
 24. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
@@ -657,7 +657,7 @@ Casi per anno: 235 94, 300 95, 410 55, 550 139, 800 414, 852 231
 306. fuori — quanto 1 — x 588.1, z -1031.7 — Terme di Diocleziano (366 m) — 235, 300
 307. fuori — quanto 1 — x 480.9, z -1089.1 — Terme di Diocleziano (449 m) — 235
 308. fuori — quanto 1 — x 589.1, z -1039.1 — Terme di Diocleziano (362 m) — 235
-309. fuori — quanto 1 — x 529.7, z 1073.7 — Terme di Caracalla (330 m) — 235
+309. fuori — quanto 1 — x 529.7, z 1073.7 — Terme di Caracalla (327 m) — 235
 310. fuori — quanto 1 — x 595.6, z -1044.6 — Terme di Diocleziano (354 m) — 300
 311. fuori — quanto 1 — x 598.7, z -1049.9 — Terme di Diocleziano (349 m) — 235
 312. fuori — quanto 1 — x 862.7, z 855.1 — Castra Peregrina (59 m) — 800, 852, 852
@@ -710,7 +710,7 @@ Casi per anno: 235 94, 300 95, 410 55, 550 139, 800 414, 852 231
 359. fuori — quanto 1 — x 635, z -1235.4 — Terme di Diocleziano (279 m) — 300
 360. fuori — quanto 1 — x -691, z 1208.6 — Emporio e Porticus Aemilia (116 m) — 235
 361. fuori — quanto 1 — x 1338.8, z 385.8 — Castra Misenatium (245 m) — 235
-362. fuori — quanto 1 — x 675.9, z 1223.9 — Terme di Caracalla (179 m) — 235, 300
+362. fuori — quanto 1 — x 675.9, z 1223.9 — Terme di Caracalla (176 m) — 235, 300
 363. fuori — quanto 1 — x 1352.7, z 374.5 — Castra Misenatium (252 m) — 300
 364. fuori — quanto 1 — x -1359.8, z 350.5 — Ponte Aurelio (333 m) — 300
 365. fuori — quanto 1 — x 1361.9, z -353.7 — Arco di Gallieno — 300
