@@ -1329,6 +1329,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: l'altezza (7 metri) non la dà nessuna fonte, come la cima piana (1041); da fuori è un blocco liscio, perché la pianta non mostra nulla sulla faccia di fuori (1042); la via lastricata fra recinto e cisterna, che Lanciani e Paulin danno, non è disegnata (1043).
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulla cisterna (1045).
 
+## 156. Le terme di Diocleziano negli anni tardi (11 dicembre)
+
+- **Che cosa è cambiato**: dopo il 537 le terme restano intere e abbandonate: nessuna volta cade. Dal 663, quando lo spoglio toglie alcune colonne, cade anche il pezzo di terrazza che portavano (prima restava sospeso). Dal 700 i portici delle palestre e del recinto perdono il tetto di legno: restano colonne e architrave; nelle palestre cresce l'erba. Alberi e cespugli non crescono più sotto i tetti e le volte (prima uno stava sotto il portico nord-est e uno dentro la biblioteca): stanno nel giardino, nelle palestre, nelle esedre scoperte, nella piscina asciutta.
+- Dove: dall'alto dai quattro lati (550, 700, 800, 852); da terra dentro una palestra (680 e 852), sotto il portico nord-est, nella biblioteca, nella piscina, davanti all'esedra grande e a un'esedra del lato sud-est.
+- Non a posto: l'anno 700, il tetto di legno sotto la terrazza e l'architrave sono scelte nostre (1046); tetti e terrazze nell'800 sono di un verde-ocra uguale dappertutto, una resa dello shader comune (1047, 1028); fino al 536 qualche figura della gente può stare sull'acqua della piscina (1048); gli alberi si affollano nel giardino nord-est (1047).
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulla voce negli anni tardi; al telefono la veduta dall'alto da nord-est del 330 ha 250-470 triangoli in meno della copia di HEAD, che non sappiamo spiegare (1049).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

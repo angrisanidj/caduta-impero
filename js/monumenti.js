@@ -1019,7 +1019,7 @@ function termeTraiano(B){
    22-24, sale dei lati 20. Coperture a terrazza (Paulin p. 13: tegole posate sulla muratura e terrazze): niente falde di legno, niente coppi. Schema, detto in scheda: le sale della
    fronte nord-est e della fila sud-ovest come blocchi a terrazza alti 19-22 m (le loro volte non sono lette), la cupola dell'ottagono d'angolo, il numero delle colonne e delle
    finestre, la parete nord-est della natatio (ipotesi di Paulin). DIO_SECCA: la natatio senz'acqua dal 537 (in fondo al file, «Le terme di Diocleziano senz'acqua»). */
-var DIO_SECCA=false;
+var DIO_SECCA=false, DIO_ROV=0;      // DIO_ROV (passo 2.10, in fondo al file, «Le terme di Diocleziano negli anni tardi»): 0 la forma di sempre; 1 dal 537 (terrazze dei portici a pezzi, uno per colonna); 2 dal 700 (senza i tetti di legno dei portici, fondo delle palestre a erba)
 function corpoDiocleziano(B){
   var I=P.intonaco, T=P.travertino, tel=RM.piccolo, ZN=-7.73, ZS=6.32, XE=12.2, i, s;
   function bx(s,a,b,z0,z1,h,col,y){ return B.scatola(b-a,h,z1-z0,s*(a+b)/2,y||0,(z0+z1)/2,col||I); }      // un blocco fra |lx| a..b dal lato s
@@ -1034,6 +1034,18 @@ function corpoDiocleziano(B){
   function tamburoD(r,h,x,y,z,lati){ B.geo(new THREE.CylinderGeometry(r,r,h,lati||(tel?12:18),1,true).translate(x,y+h/2,z),I); }      // tamburo aperto in cima e in fondo
   function tetto(s,a,b,z0,z1,y,h){ var w=b-a, d=z1-z0, cx=s*(a+b)/2, cz=(z0+z1)/2; y+=.004; if(w>=d) B.falde(w,h,d,cx,y,cz,P.coppi,0,I); else B.falde(d,h,w,cx,y,cz,P.coppi,PI/2,I); }      // tetto di tegole a due falde, col colmo sul lato lungo (Paulin p. 13: tegole posate sulla muratura)
   function terrazza(w,d,x,y,z){ B.scatola(w,.02,d,x,y,z,P.cocci); }      // terrazza di cocciopesto (la tinta è una scelta nostra)
+  /* passo 2.10: i portici di una palestra negli anni tardi (DIO_ROV). Le colonne sono le stesse e nello stesso ordine (stessi numeri di fila: lo shader toglie le stesse); la terrazza,
+     che nel 330 è fatta di quattro lastre, è tagliata in pezzi, uno per colonna (B.fc), che cadono con la loro colonna (dal 663, «spogliato», lo shader ne toglie una parte); i pezzi
+     ai capi arrivano ai muri. Dal 700 (DIO_ROV 2) i tetti di legno dei portici cadono (fascicolo, sezione di Paulin, §6 e §7 C2: anno nostro, come Caracalla): di ogni pezzo resta
+     l'architrave di pietra sulla fila, largo 1,4 m (scelta nostra, detta in scheda) */
+  function porticiTardi(s,xi,xo,za,zb,nL,nC,dC){ var id=[], q, st=(zb-za)/(nL-1), ar=DIO_ROV>=2, z0, z1, x0, x1;
+    B.colonne(xi,za,xi,zb,nL,1.13,.06); id.push(B.ultimaFila); B.colonne(xo,za,xo,zb,nL,1.13,.06); id.push(B.ultimaFila);
+    B.colonne(s*(7.67+dC),za,s*(10.2-dC),za,nC,1.13,.06); id.push(B.ultimaFila); B.colonne(s*(7.67+dC),zb,s*(10.2-dC),zb,nC,1.13,.06); id.push(B.ultimaFila);
+    function lungo(f,q,a,b,xc,z0,z1){ B.fc=f?f+q+1:0; if(ar) B.scatola(.14,.08,z1-z0,s*xc,1.13,(z0+z1)/2,T); else bx(s,a,b,z0,z1,.08,P.cocci,1.13); }      // un pezzo sopra una colonna delle file lunghe
+    function corto(f,q,x0,x1,zc,z0,z1){ B.fc=f?f+q+1:0; if(ar) B.scatola(x1-x0,.08,.14,s*(x0+x1)/2,1.13,zc,T); else bx(s,x0,x1,z0,z1,.08,P.cocci,1.13); }      // e delle file corte
+    for(q=0;q<nL;q++){ z0=q?za+st*(q-.5):-3.75; z1=q<nL-1?za+st*(q+.5):3.45; lungo(id[0],q,7.0,7.73,7.67,z0,z1); lungo(id[1],q,10.14,10.8,10.2,z0,z1); }
+    for(q=0;q<nC;q++){ x0=q?7.67+dC*(q+.5):7.73; x1=q<nC-1?7.67+dC*(q+1.5):10.14; corto(id[2],q,x0,x1,za,-3.75,-3.04); corto(id[3],q,x0,x1,zb,2.92,3.45); }
+    B.fc=0; }
   function vaniAbside(cx,cz,r,dir,y,h,w){ var f=[PI/2,0,-PI/2,PI][dir]; [-.9,0,.9].forEach(function(d){ var a=f+d, ox=Math.cos(a), oz=Math.sin(a); B.vano(cx+ox*(r+.03),y,cz+oz*(r+.03),-oz,ox,w,h); }); }      // tre finestre sul giro di un'abside (dir come mezzoTamburo)
   /* 1. L'ASSE. La sala centrale (VII): interno 58 x 24 m, centro lz -0,13; muri fino a 31 m e terrazza con la cornice; tre finestroni termali per lato lungo e uno per capo */
   B.scatola(5.8,3.1,2.35,0,0,-.125,I).scatola(5.96,.09,2.51,0,3.08,-.125,T).falde(5.96,.15,2.51,0,3.174,-.125,P.coppi,0,I);      // tetto di tegole basso sopra la cornice (Paulin, tav. XV-XVII e XXIV-XXV: falde rigate a tegole, frontone basso sui capi), colmo a 33 m
@@ -1074,10 +1086,11 @@ function corpoDiocleziano(B){
   B.scatola(2.1,1.75,.525,0,0,7.9875,I); mezzoTamburo(B,1.05,1.75,0,8.25,I,0); mezzaCupola(B,1.05,.22,0,1.75,8.25,I,0); vaniAbside(0,8.25,1.05,0,.45,.95,.4);
   /* 2. LE PALESTRE (XVI): cortili scoperti fra lx ±7,0 e ±10,8, lz -3,75..3,45; portici di colonne sui quattro lati, alti 12 m con la terrazza sopra (Paulin, sezione) */
   for(s=-1;s<=1;s+=2){ var xi=s*7.67, xo=s*10.2, za=-3.1, zb=2.98, nL=tel?7:13, nC=tel?2:4, dC=(10.2-7.67)/(nC+1);
-    bx(s,7.0,10.8,-3.75,3.45,.105,P.sabbia,-.005);      // la sabbia parte 5 cm sotto il piede delle colonne (due fondi alla stessa quota lampeggiano)
-    B.colonne(xi,za,xi,zb,nL,1.13,.06).colonne(xo,za,xo,zb,nL,1.13,.06);
+    bx(s,7.0,10.8,-3.75,3.45,.105,DIO_ROV>=2?P.prato:P.sabbia,-.005);      // la sabbia parte 5 cm sotto il piede delle colonne (due fondi alla stessa quota lampeggiano); passo 2.10: dal 700 il fondo è a erba (scelta nostra: un cortile lasciato da 160 anni), e lì possono crescere gli alberi della rovina
+    if(DIO_ROV) porticiTardi(s,xi,xo,za,zb,nL,nC,dC);      // passo 2.10: negli anni tardi la terrazza a pezzi, uno per colonna (dal 700 solo l'architrave)
+    else { B.colonne(xi,za,xi,zb,nL,1.13,.06).colonne(xo,za,xo,zb,nL,1.13,.06);
     B.colonne(s*(7.67+dC),za,s*(10.2-dC),za,nC,1.13,.06).colonne(s*(7.67+dC),zb,s*(10.2-dC),zb,nC,1.13,.06);
-    bx(s,10.14,10.8,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.0,7.73,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.73,10.14,-3.75,-3.04,.08,P.cocci,1.13); bx(s,7.73,10.14,2.92,3.45,.08,P.cocci,1.13);      // la terrazza sui portici (tav. XV-XVII, con le statue), di cocciopesto: la tinta è una scelta nostra
+    bx(s,10.14,10.8,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.0,7.73,-3.75,3.45,.08,P.cocci,1.13); bx(s,7.73,10.14,-3.75,-3.04,.08,P.cocci,1.13); bx(s,7.73,10.14,2.92,3.45,.08,P.cocci,1.13); }      // la terrazza sui portici (tav. XV-XVII, con le statue), di cocciopesto: la tinta è una scelta nostra
     /* 3. LA FRONTE NORD-EST ai lati del vestibolo: sale d'angolo (XIX, XX), apodyterium (V), sala ovale (XXI); a terrazza, alte 20-22 m (le volte non sono lette) */
     bx(s,11.1,XE,ZN,-3.75,2.0); bx(s,7.0,11.1,ZN,-6.5,2.2); bx(s,7.0,11.1,-6.5,-3.75,2.0);
     tetto(s,11.1,XE,ZN,-3.75,2.0,.15); tetto(s,7.0,11.1,ZN,-6.5,2.2,.15); tetto(s,7.0,11.1,-6.5,-3.75,2.0,.15);      // tetti di tegole a falde basse, a schema (nelle tavole non si vedono)
@@ -1129,7 +1142,9 @@ function recintoDiocleziano(B){
     var pc=RM.ellisse(1.55,1.35,tel?4:6,PI*1.08,PI*1.92).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });      // il portico curvo: colonne su un giro più stretto del muro (posto e numero: schema)
     pc.forEach(function(p){ B.colonne(p[0],p[1],p[0],p[1],1,.95,.06); });
     var pr1=RM.ellisse(2.05,1.87,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; }), pr0=RM.ellisse(1.45,1.25,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });
-    B.striscia(pr0,.95,pr1,.95,P.cocci,false).striscia(pr0,.88,pr0,.95,P.cocci,false);      // la terrazza del portico curvo, a 9,5 m (altezza: schema, come il portico del lato)
+    if(DIO_ROV>=2){ var pa=RM.ellisse(1.48,1.28,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; }), pb=RM.ellisse(1.62,1.42,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });      // passo 2.10: dal 700 la terrazza (su legno) è caduta; resta l'architrave curvo sulle colonne
+      B.striscia(pa,.95,pb,.95,T,false).striscia(pa,.87,pb,.87,T,false).striscia(pa,.87,pa,.95,T,false).striscia(pb,.87,pb,.95,T,false); }
+    else B.striscia(pr0,.95,pr1,.95,P.cocci,false).striscia(pr0,.88,pr0,.95,P.cocci,false);      // la terrazza del portico curvo, a 9,5 m (altezza: schema, come il portico del lato)
     var p26=muroCurvo(k*13.8,ZW,1.675,1.995,PI,2*PI,HS,true);      // XXVI, l'esedra scoperta: muro sul dorso a lz -15,75 (OSM 112662763)
     pavimento(p26,.07,P.prato);
     var ps=RM.ellisse(1.42,1.74,tel?8:12,PI,2*PI).map(function(p){ return [k*13.8+p[0],ZW+p[1]]; });
@@ -1140,7 +1155,7 @@ function recintoDiocleziano(B){
      colonna, e cade con la sua colonna quando il degrado la toglie */
   (function(){ var n=tel?20:38, x0=-16.5, x1=16.5, hc=1.05, q, xa, xb; B.colonne(x0,-12.4,x1,-12.4,n,hc,.06); var id=B.ultimaFila;
     for(q=0;q<n;q++){ xa=q?x0+(x1-x0)*(q-.5)/(n-1):-16.9; xb=q<n-1?x0+(x1-x0)*(q+.5)/(n-1):16.9; B.fc=id?id+q+1:0;
-      B.scatola(xb-xa,.08,1.3,(xa+xb)/2,hc,-12.95,P.cocci); } B.fc=0; })();      // da lz -13,6 (dentro il muro) a -12,3
+      if(DIO_ROV>=2) B.scatola(xb-xa,.08,.14,(xa+xb)/2,hc,-12.4,T); else B.scatola(xb-xa,.08,1.3,(xa+xb)/2,hc,-12.95,P.cocci); } B.fc=0; })();      // da lz -13,6 (dentro il muro) a -12,3; passo 2.10: dal 700 (DIO_ROV 2) il tetto di legno del portico è caduto e resta l'architrave sulla fila (come nelle palestre)
   /* 2. I LATI SUD-EST (k 1) E NORD-OVEST (k -1): muro a lx ±16,95, due esedre aperte, quattro sale sporgenti */
   for(k=-1;k<=1;k+=2){ var X=k*XW, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5;
     var tratti=[[-13.2,EZ[0]-RE],[EZ[0]+RE,EZ[1]-RE],[EZ[1]+RE,14.75]];      // dall'angolo nord-est alla rotonda dell'angolo sud (o ovest), interrotto dalle due esedre
@@ -6744,13 +6759,28 @@ M.forEach(function(o){
   TRA_SECCA=true; var B=new RM.Costruttore(); o.fa(B); TRA_SECCA=false; var g=B.geometria();
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
-/* Le terme di Diocleziano senz'acqua dal 537 (11 dicembre 2026, terme, giro 2, passo 2.6; DIO_SECCA in corpoDiocleziano): Paulin p. 10, abbandonate quando Vitige taglia gli
-   acquedotti nel 537; la natatio scoperta resta col fondo di pietra. Come Traiano: stessa maglia, due geometrie; il verde resta quello di prima */
+/* Le terme di Diocleziano negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.6, DIO_SECCA, e passo 2.10, DIO_ROV, in corpoDiocleziano e recintoDiocleziano). Un edificio
+   INTERO e ABBANDONATO, non crollato (fascicolo, sezione di Paulin, §6: volte «bien conservées» nel 1561; decisione C5: nessuna volta cade senza una fonte). Tre geometrie nella
+   stessa maglia: quella di sempre fino al 536; dal 537 senz'acqua (Paulin p. 10: abbandonate quando Vitige taglia gli acquedotti) e con le terrazze dei portici a pezzi, uno per
+   colonna, che cadono con la loro colonna (dal 663 lo shader toglie una parte delle colonne: prima la terrazza restava sospesa sui vuoti); dal 700 (anno nostro, come Caracalla)
+   senza i tetti di legno dei portici delle palestre e del recinto (resta l'architrave), col fondo delle palestre a erba. Le volte, le tegole posate sulle volte, le terrazze di
+   muratura, i tetti della biblioteca e delle sale del lato sud-ovest (copertura non letta), le rotonde e la cisterna restano. Il verde dei ruderi si sceglie sulla geometria dal 700
+   (geoVerde); verdeLibero dice dove una cosa che cresce ha sopra di sé un tetto o una volta (sulla geometria dal 537, la più coperta): lì niente alberi né cespugli */
 (function(){ var o=perId.diocleziano; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
-  DIO_SECCA=true; var B=new RM.Costruttore(); o.fa(B); DIO_SECCA=false; var g=B.geometria();
-  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
-  RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  function fa(f){ DIO_SECCA=true; DIO_ROV=f; var B=new RM.Costruttore(); o.fa(B); DIO_SECCA=false; DIO_ROV=0; var g=B.geometria();
+    g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
+  var g1=fa(1), g2=fa(2); o.geoVerde=g2;
+  /* la cima più alta delle facce coperte (tetti, volte, terrazze, cime dei muri: facce non verticali sopra i 3 m) su una griglia di un metro nel riferimento della voce */
+  var X0=-21, Z0=-18, CS=.1, NX=460, NZ=400, top=new Float32Array(NX*NZ).fill(-1), A=g1.attributes.position.array, i, ii, kk;
+  for(i=0;i<A.length;i+=9){ var ax=A[i], ay=A[i+1], az=A[i+2], ux=A[i+3]-ax, uy=A[i+4]-ay, uz=A[i+5]-az, vx=A[i+6]-ax, vy=A[i+7]-ay, vz=A[i+8]-az, ym=Math.max(ay,ay+uy,ay+vy);
+    if(ym<.3) continue; var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, l=Math.hypot(nx,ny,nz), d=ux*vz-uz*vx; if(l<1e-9||Math.abs(ny)/l<.3||Math.abs(d)<1e-9) continue;
+    var i0=Math.max(0,Math.floor((Math.min(ax,ax+ux,ax+vx)-X0)/CS)), i1=Math.min(NX-1,Math.floor((Math.max(ax,ax+ux,ax+vx)-X0)/CS)), k0=Math.max(0,Math.floor((Math.min(az,az+uz,az+vz)-Z0)/CS)), k1=Math.min(NZ-1,Math.floor((Math.max(az,az+uz,az+vz)-Z0)/CS));
+    for(kk=k0;kk<=k1;kk++) for(ii=i0;ii<=i1;ii++){ var px=X0+(ii+.5)*CS-ax, pz=Z0+(kk+.5)*CS-az, s=(px*vz-pz*vx)/d, t=(ux*pz-uz*px)/d; if(s<0||t<0||s+t>1) continue; var c=kk*NX+ii; if(ym>top[c]) top[c]=ym; } }
+  o.verdeLibero=function(p,r){ var n=Math.ceil(r/CS), ci=Math.floor((p[0]-X0)/CS), ck=Math.floor((p[2]-Z0)/CS), a, b;      // p nel riferimento della voce; r: il raggio che deve restare scoperto (la chioma di un albero)
+    for(b=-n;b<=n;b++) for(a=-n;a<=n;a++){ if((a*a+b*b)*CS*CS>r*r+1e-9) continue; var I=ci+a, K=ck+b; if(I<0||K<0||I>=NX||K>=NZ) continue; if(top[K*NX+I]>p[1]+.25) return false; }
+    return true; };
+  RM.moduli.push(function(anno){ var q=anno>=700?g2:anno>=537?g1:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Tito in parte crollate dal 500 (11 dicembre 2026, terme, passo e; TITO_ROTTA in corpoTito e nella voce). Lanciani 1895 (nota a p. 114): nel VI secolo nella piazza
    e «nel sito di qualche aula già rovinata» si costruiscono ambienti nuovi (forma ignota: non disegnati), e «la piazza e le terme erano già coperte da uno strato di rottami alto
    parecchi piedi»; nel 1395 l'edificio ha ancora «parietibus et griptis antiquis»; nel 1895 l'abside della sala maggiore è in piedi. L'anno 500 è scelto. Lo stato resta
@@ -7097,8 +7127,10 @@ function statoUno(o,anno){
     var n=Math.round((QUANTI[o.id]||40)*quota), k, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y);
     function mondo(p){ return [o.g.position.x+p[0]*c+p[2]*s, o.g.position.y+p[1], o.g.position.z-p[0]*s+p[2]*c]; }
     var kS=Math.min(1,.5+(o.raggio||5)/10);      // sui monumenti piccoli (Minerva Medica) arbusti più piccoli: prima facevano un cappello di palle
-    if(alti.length) for(k=0;k<n;k++){ var p=punto(pesca(alti,at)[1]); cespi.push({o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}); }
-    if(corti.length) for(k=0;k<Math.round(n*.3);k++){ var pc=punto(pesca(corti,ac)[1]); cespi.push({o:o, p:mondo(pc), l:[pc[0],pc[2]], y:pc[1], soglia:rnd(), sc:1+rnd()*1.4, ry:rnd()*6.28, q:rnd()}); }      // nei cortili gli arbusti si fanno più grandi
+    var lib=o.verdeLibero;      // passo 2.10 (terme di Diocleziano): dove la voce lo dice, un posto coperto da un tetto o da una volta si scarta e se ne pesca un altro (fino a trenta volte, poi niente); senza, la sequenza dei numeri a caso è quella di prima
+    function prendi(l,tot,r){ var p=punto(pesca(l,tot)[1]), t; if(lib){ for(t=0;t<30&&!lib(p,r);t++) p=punto(pesca(l,tot)[1]); if(t>=30) return null; } return p; }
+    if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p) cespi.push({o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}); }
+    if(corti.length) for(k=0;k<Math.round(n*.3);k++){ var pc=prendi(corti,ac,.15); if(pc) cespi.push({o:o, p:mondo(pc), l:[pc[0],pc[2]], y:pc[1], soglia:rnd(), sc:1+rnd()*1.4, ry:rnd()*6.28, q:rnd()}); }      // nei cortili gli arbusti si fanno più grandi
     /* edera (27 novembre 2026): metà scende dalle creste dei muri, lunga, metà sale dal piede, più larga; più spessa sui muri che guardano a nord, dove il sole non asciuga
        (la normale del muro nel mondo: z va a sud). Prima le macchie stavano a quota a caso, tutte uguali. Le proporzioni sono una resa. */
     if(muri.length) for(k=0;k<Math.round(n*.5);k++){ var w=pesca(muri,am), t2;
@@ -7107,7 +7139,7 @@ function statoUno(o,anno){
       q[1]=appesa?top-mezzo*.92:Math.min(bot+mezzo*.95,top-mezzo); viti.push({o:o, p:mondo([q[0]+w[2]*.012,q[1],q[2]+w[3]*.012]), l:[q[0],q[2]], y:q[1]+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}); }
     /* alberi (27 novembre 2026): nei cortili, nelle arene, sulle piste e sui pavimenti delle aule, pochi e grandi, ognuno al suo posto (seme del monumento) */
     var na=Math.round((ALBERI[o.id]||0)*(tel?.5:1)), lb=corti.length?corti:bassi, tb=corti.length?ac:ab;
-    if(lb.length) for(k=0;k<na;k++){ var pa=punto(pesca(lb,tb)[1]); alberi.push({o:o, p:mondo(pa), l:[pa[0],pa[2]], y:pa[1], soglia:rnd(), sc:(1.2+rnd()*.6)*(ALBERI_K[o.id]||1), fx:.8+rnd()*.5, fz:.8+rnd()*.5, ry:rnd()*6.28, q:rnd()}); }
+    if(lb.length) for(k=0;k<na;k++){ var pa=prendi(lb,tb,.7); if(pa) alberi.push({o:o, p:mondo(pa), l:[pa[0],pa[2]], y:pa[1], soglia:rnd(), sc:(1.2+rnd()*.6)*(ALBERI_K[o.id]||1), fx:.8+rnd()*.5, fz:.8+rnd()*.5, ry:rnd()*6.28, q:rnd()}); }      // passo 2.10: per un albero restano scoperti 7 m attorno al tronco (la chioma è larga da 9 a 20 m)
   });
   if(!cespi.length&&!viti.length) return;
   var Bc=new RM.Costruttore(), Bv=new RM.Costruttore(), rovo=RM.col(0x4c5a30), secco=RM.col(0x75744a), edera=RM.col(0x3a4f2a);
