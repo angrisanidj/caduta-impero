@@ -789,11 +789,28 @@ function corpoCaracalla(B,o){
 function termeCaracalla(B){
   var XF=16.3, XO=16.45, XI=16.15, SF=.3, Pd=32.8, a=1.5, s=.7, ZF=15.1, ZR=15.45, zp=-Pd/2+.5, ZA=-2.8, ZB=11.7;      // ZF, ZR: le facce del muro di fondo (passo 2.1 bis (a)); XF, XO, XI: asse, faccia di fuori e faccia di dentro dei fianchi, ZA e ZB: dove le esedre si attaccano ai fianchi (passo 2.1 bis (b): Hülsen riportato, OSM 202938756, 202937174, 202943217, 202944034)
   B.scatola(2*XI,.08,ZF-zp,0,0,(ZF+zp)/2,P.prato);      // il prato fra le facce di dentro dei fianchi e fino al muro di fondo
-  arcato(B,2*XO,a*1.45,s*1.8,0,0,-Pd/2+.2,P.mattone,2,31);                                           // la fronte: botteghe e uffici su due piani sotto il giardino rialzato; dal passo 2.1 bis (b) lunga 329 m, fra le facce dei fianchi (31 arcate come prima)
+  (function(){ var Z0=-16.4, Z1=-15.1, ZP=-17.3, XB=15.2, H1=.75, M=P.mattone, tel=RM.piccolo, ST=[2.78,7.85], SD=[13.8,15.2], NP=47, dP=(2*XO-.12)/NP, s, i;      // passo 2.1 bis (c): la fila delle botteghe su due piani della fronte (lz -16,4..-15,1: OSM 202943220, Hülsen, Lanciani) e dei fianchi fino alle esedre (|lx| 15,2..16,45: Hülsen; Platner), il portico verso la via Nova (fino a lz -17,3: Lanciani, Hülsen «a due piani»), l'ingresso sull'asse (il salto della fila: Lanciani) e le sei scale (Palladio: due doppie agli angoli, quattro semplici; posto da una pianta del Cinquecento). Alta 15 m come il recinto, due piani di 7,5 m: scelta nostra
+    function pila(x,zc,wx,wz,y1){ B.quad([x-wx,0,zc+wz],[x+wx,0,zc+wz],[x+wx,y1,zc+wz],[x-wx,y1,zc+wz],M).quad([x+wx,0,zc-wz],[x-wx,0,zc-wz],[x-wx,y1,zc-wz],[x+wx,y1,zc-wz],M).quad([x+wx,0,zc+wz],[x+wx,0,zc-wz],[x+wx,y1,zc-wz],[x+wx,y1,zc+wz],M).quad([x-wx,0,zc-wz],[x-wx,0,zc+wz],[x-wx,y1,zc+wz],[x-wx,y1,zc-wz],M); }      // un pilastro del portico, senza cima né fondo
+    function vani(x0,z0,x1,z1,giardino){ var n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/.7));      // una campata di bottega ogni 7 m circa (il passo è una scelta nostra: le fonti lette non danno la misura delle celle): sulla faccia di fuori la porta e, sopra, una porta o finestra del piano alto; verso il giardino solo due file di finestrelle, una per piano, e niente al telefono (scelta nostra: le fonti lette non dicono come fosse quella faccia)
+      if(giardino){ if(!tel) B.aperture(x0,z0,x1,z1,n,1.02,.2,.14,true).aperture(x0,z0,x1,z1,n,.46,.16,.12,true); return; }
+      B.aperture(x0,z0,x1,z1,n,0,.42,.34,true).aperture(x0,z0,x1,z1,n,H1+.06,.3,.26,true); }
+    for(s=-1;s<=1;s+=2){ var IV=[[.5,ST[0]-.35],[ST[0]+.35,ST[1]-.35],[ST[1]+.35,SD[0]]];
+      B.scatola(XO-.5,a,Z1-Z0,s*(XO+.5)/2,0,(Z0+Z1)/2,M);      // la mezza fila della fronte, dall'ingresso all'angolo
+      IV.forEach(function(q){ var xa=Math.max(s*q[0],s*q[1]), xb=Math.min(s*q[0],s*q[1]); vani(xa,Z0,xb,Z0); vani(xb,Z1,xa,Z1,true); });      // le botteghe: porte sotto il portico, finestrelle verso il giardino
+      ST.forEach(function(c){ B.aperture(s*c+.2,Z0,s*c-.2,Z0,1,0,.62,.4); });      // le quattro scale semplici: un vano ad arco più alto delle porte delle botteghe
+      B.aperture(Math.max(s*SD[0],s*SD[1]),Z0,Math.min(s*SD[0],s*SD[1]),Z0,2,0,.62,.4);      // la scala doppia dell'angolo: due vani ad arco
+      var za=s>0?ZA:Z1, zb=s>0?Z1:ZA;
+      B.scatola(XO-XB,a,ZA-Z1,s*(XO+XB)/2,0,(Z1+ZA)/2,M);      // la fila del fianco, dalla fronte all'attacco dell'esedra
+      vani(s*XO,za,s*XO,zb); vani(s*XB,zb,s*XB,za,true);      // aperta verso fuori, verso il giardino un muro continuo (Lanciani, tavola guardata in g2/zz-lati.png; così anche la pianta tedesca Caracalla-Grundriss); le finestrelle verso il giardino sono una scelta nostra
+      B.scatola(.15,a,Z0-ZP,s*(XO-.075),0,(ZP+Z0)/2,M); }      // la testata del portico all'angolo
+    B.scatola(1,a-.85,Z1-Z0,0,.85,(Z0+Z1)/2,M);      // sopra l'ingresso (largo 10 m, alto 8,5: scelta nostra) il piano alto passa
+    for(i=1;i<NP;i++) pila(-XO+.06+i*dP,ZP+.075,.06,.075,a);      // i pilastri del portico, alti fino al tetto (l'asse cade fra due pilastri, davanti all'ingresso)
+    B.scatola(2*XO,.1,.15,0,H1-.1,ZP+.075,M).scatola(2*XO,.12,.15,0,a-.12,ZP+.075,M);      // le fasce di muratura sopra le aperture dei due piani
+    if(CAR_ROV<2) B.scatola(2*XO-.3,.04,Z0-ZP-.15,0,H1-.04,(ZP+.15+Z0)/2,P.tronco).scatola(2*XO-.3,.04,Z0-ZP-.15,0,a-.14,(ZP+.15+Z0)/2,P.tronco).scatola(2*XO,.04,Z0-ZP,0,a-.01,(ZP+Z0)/2,P.coppi);      // il pavimento di legno della galleria alta, il soffitto di legno e il tetto piano di coppi: cadono nel 700 coi tetti di legno (CAR_ROV)
+  })();
   [[-XO,-8.2],[7.8,XO]].forEach(function(t){ var w=t[1]-t[0];      // il muro di fondo, alto 15 m come prima (altezza non letta), fra i fianchi; al mezzo fa da muro la faccia delle cisterne; archi ciechi solo sulla faccia di fuori (dentro stanno biblioteca, scala e stadio)
     B.scatola(w,a,ZR-ZF,(t[0]+t[1])/2,0,(ZF+ZR)/2,P.mattone).aperture(t[0],ZR,t[1],ZR,Math.round(w/1.6),a*.14,a*.6); });
   [-1,1].forEach(function(k){ var X=k*XF, I=P.intonaco, tel=RM.piccolo, EX=12.74, EZ=4.43, R=8.14, RI=6.45, T0=-1.0965, T1=1.0993, n=tel?14:20, HJ=a, pr=[], pi=[], i, t, q, c, sn;
-    muroTerme(B,X,-Pd/2,X,ZA,a,SF);      // il fianco fra la fronte e l'esedra (le botteghe su due piani del fianco: passo dopo)
     B.scatola(SF,a,ZR-ZB,X,0,(ZB+ZR)/2,P.mattone).aperture(X+k*SF/2,k>0?ZR:ZB,X+k*SF/2,k>0?ZB:ZR,Math.round((ZR-ZB)/1.6),a*.14,a*.6);      // il fianco dopo l'esedra fino al muro di fondo (OSM 202937174); archi solo di fuori (dentro c'è la scala K)
     for(i=0;i<=n;i++){ t=T0+(T1-T0)*i/n; c=Math.cos(t); sn=Math.sin(t); q=Math.min(R,Math.max(RI,(XO-EX)/c));      // l'esedra (Hülsen riportato, OSM 202943217): il muro curvo sul cerchio di centro (±12,74; 4,43), raggio 81 m, dal fianco a lz -2,8 al fianco a lz 11,7
       pr.push([k*(EX+R*c),EZ+R*sn]); pi.push([k*(EX+q*c),EZ+q*sn]); }
@@ -804,11 +821,12 @@ function termeCaracalla(B){
     var gE=new THREE.SphereGeometry(1,tel?10:16,tel?3:5,0,PI*2,0,PI/2); gE.scale(1,.8,1); gE.translate(k*17.3,1.9,.8); B.geo(gE,I);      // la cupola della sala E fino a 27 m (Blouet, restauro: «sala dell'esedra circa 27 m»; dentro ottagona o tonda: non si vede da fuori)
     B.vano(k*(16.2-.01),0,.8,0,1,.7,1.15);      // la porta della sala E verso il portico (posto e misura: schema)
     var fa=Math.asin((1.95-EZ)/RI), fb=Math.asin((6.55-EZ)/RI), pf=[];      // la sala F, lz 2,1..6,4, aperta verso il giardino; muri alti 27 m (Blouet) e tetto a due falde (pannello della Soprintendenza; per Hülsen un cortile scoperto: detto in scheda)
-    for(i=0;i<=6;i++){ t=fa+(fb-fa)*i/6; pf.push([k*(EX+RI*Math.cos(t)),EZ+RI*Math.sin(t)]); }
-    B.striscia(pf,0,pf,2.7,I,false).scatola(2.45,2.7,.15,k*17.525,0,2.025,I).scatola(2.6,2.7,.15,k*17.6,0,6.475,I);      // il muro di fondo curvo (|lx| 18,7..19,2) e i due muri dei lati
+    var po=[]; for(i=0;i<=6;i++){ t=fa+(fb-fa)*i/6; pf.push([k*(EX+RI*Math.cos(t)),EZ+RI*Math.sin(t)]); po.push([k*(EX+(RI+.15)*Math.cos(t)),EZ+(RI+.15)*Math.sin(t)]); }
+    B.striscia(po,0,po,2.74,I,false).striscia(pf,2.74,po,2.74,I,false);      // passo 2.1 bis (c), riserva 985: il muro curvo di F ha ora uno spessore (1,5 m: scelta). Era una superficie sola: nell'angolo col muro di lato l'ombra non teneva e il sole accendeva il fondo di F (la lama di luce vista dal giardino fra la sala E e il primo pilastro)
+    B.striscia(pf,0,pf,2.74,I,false).scatola(2.75,2.7,.15,k*17.525,0,2.025,I).scatola(2.83,2.7,.15,k*17.565,0,6.475,I);      // il muro di fondo curvo (|lx| 18,7..19,2) e i due muri dei lati; passo 2.1 bis (c), riserva 985: i due muri arrivano fino alla fronte di F (|lx| 16,15), prima cominciavano a 16,3 e fra E (o G) e il primo pilastro restava un vano stretto da cui passava il sole (la lama di luce)
     for(i=0;i<4;i++) B.scatola(.3,1.25,.25,X,0,2.225+i*(4.05/3),I);      // la fronte sul giardino: quattro pilastri (numero: schema)
     for(i=1;i<6;i+=2){ t=fa+(fb-fa)*i/6; B.vano(k*(EX+(RI-.02)*Math.cos(t)),0,EZ+(RI-.02)*Math.sin(t),Math.sin(t),-k*Math.cos(t),.6,1); }      // sul fondo di F tre porte verso il corridoio H (schema): dal giardino, fra i pilastri, si legge che la sala è aperta
-    B.scatola(.3,1.45,4.45,X,1.25,4.25,I); if(CAR_ROV<2) B.falde(4.55,.5,2.75,k*17.6,2.7,4.25,P.coppi,PI/2,I);      // la fascia sopra le aperture e il tetto (dal 700 caduto: CAR_ROV)
+    B.scatola(.3,1.45,4.45,X,1.25,4.25,I); if(CAR_ROV<2) B.falde(4.55,.5,2.75,k*17.6,2.7,4.25,P.coppi,PI/2,I).striscia(pf.map(function(p){ return [k*Math.min(Math.abs(p[0]),18.975),p[1]]; }),2.7,pf,2.7,P.coppi,false);      // la fascia sopra le aperture e il tetto (dal 700 caduto: CAR_ROV); passo 2.1 bis (c), riserva 985: la falda finisce a |lx| 18,975, il muro curvo arriva a 19,19 al mezzo: la striscia chiude la fessura del tetto da cui il sole entrava in F e accendeva i fianchi dei pilastri (la lama di luce vista dal giardino)
     B.scatola(2.2,1.6,2.8,k*17.4,0,7.8,I).volta(2.8,1.1,k*17.4,1.6,7.8,I,PI/2);      // la sala G (OSM 202937172; Hülsen), lz 6,4..10,3, col capo curvo verso il fondo; muri 16 m e volta (scelta)
     mezzoTamburo(B,1.1,1.6,k*17.4,9.2,I,0); mezzaCupola(B,1.1,1.1,k*17.4,1.6,9.2,I,0); B.vano(k*(16.3-.01),0,7.8,0,1,.6,1);
     var nC=tel?12:16, zc0=ZA+.3, zc1=ZB-.3, dC=(zc1-zc0)/(nC-1), iA, iB;

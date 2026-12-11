@@ -1264,6 +1264,21 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: i tetti cadono tutti in un anno, di colpo, e con la falda piana se ne va anche la trabeazione dei portici (989); quali volte cadano nell'847 è un'ipotesi, e i muri rotti e il tamburo sono a schema (990); quali colonne siano cadute la fonte non lo dice (991); le cime del recinto, delle esedre e delle cisterne restano nette fino all'852 (992); l'acquedotto Antoniniano resta chiaro e intero accanto ai ruderi (979).
 - Non provato: iPhone vero; banco dei tempi a coppie; «Prima e dopo»; il viaggio fra due tappe che passa per il 700 e l'847 (lo scambio della geometria è di colpo).
 
+## 147. Terme di Caracalla: le botteghe, il portico della fronte e l'ingresso (11 dicembre)
+
+- **Che cosa è cambiato**: la fronte non è più un muro ad arcate. Ora c'è una fila di botteghe su due piani, alta 15 metri, sul suo resto; davanti, verso la strada, un portico profondo 9 metri, a pilastri, col tetto piano; al centro l'ingresso, un vano largo 10 metri, da cui si vede il giardino; fra le botteghe sei vani più alti per le scale (due doppi agli angoli). Sui fianchi, fra la fronte e le esedre, la stessa fila, con le botteghe aperte verso fuori e verso il giardino un muro con finestrelle. Dal 700 il portico perde tetto e solai e restano i pilastri. Nelle esedre la lama di luce fra la sala a cupola e la sala aperta è quasi chiusa. La scheda dice che cosa è delle fonti e che cosa è nostro.
+- Dove: dalla strada davanti alla fronte, da terra (330 e 800) e dall'alto; da terra lungo i due fianchi; dal giardino verso la fronte; davanti all'ingresso; all'angolo nord-ovest (la scala doppia); dal giardino verso le esedre nel 330 (la lama); al telefono dalla strada; scheda e «Che cosa sappiamo». Un clic su botteghe e portico apre le terme.
+- Non a posto: la forma delle botteghe è nostra (altezza, passo, porte, finestrelle) e da vicino la fila è un volume con vani scuri (993); le scale sono solo vani più alti, al posto di una pianta del Cinquecento (994); pilastri invece del colonnato di Lanciani, e l'ingresso senza un avancorpo (995); da terra, da est, lame di luce sui fianchi dei pilastri del piano alto del portico (996); resta una lama stretta nell'esedra di nord-ovest (985); dal 700 un disegno in più nella veduta larga, per gli alberi (997); le cime delle file restano nette fino all'852 (998); la gente non usa l'ingresso (999).
+- Non provato: iPhone vero; banco dei tempi a coppie; «Prima e dopo»; la camera della tappa del 568 sulle tombe del giardino.
+- Aggiornamento della sessione principale: le lame di luce delle riserve 996 e 985 sono CHIUSE prima di pubblicare (vedi la scheda 148).
+
+## 148. Le ombre da vicino, in tutta la città (11 dicembre)
+
+- **Che cosa è cambiato**: avvicinandosi, le ombre ora toccano ciò che le fa. Prima, da vicino, tutto ciò che stava entro circa 4 metri sotto un tetto sottile, o entro una decina di metri dal piede di un muro in ombra, prendeva il sole per errore: strisce di suolo acceso ai piedi dei muri, lame di luce sotto i portici, archi del Colosseo chiari dentro. Era un margine di sicurezza delle ombre che restava quello della veduta larga anche da vicino. Ora segue la distanza, come già faceva l'altro margine. La veduta larga è identica a prima.
+- Dove: da terra lungo una via stretta fra le case, nel 235 e nell'800; al piede di un grande muro in ombra (teatro di Pompeo, mura); sotto i portici (Caracalla, la fronte da est; il Foro); il Colosseo da 100-200 metri (gli archi sono più scuri dentro); al telefono le stesse vedute.
+- Non a posto: nulla di visto; ma le vie strette da terra ora sono più in ombra di prima (è giusto col sole a 27 gradi, ma cambia l'aspetto: dimmi se ti pare troppo scuro).
+- Non provato: iPhone vero; la qualità «alta»; la notte; le scene delle tappe una per una (lì il riquadro delle ombre è fisso e stretto, e il margine nuovo è più piccolo); il gesto col dito sul telefono (durante il gesto il riquadro è più largo). Se da vicino compaiono righe o puntini scuri su muri e suolo, è questo: si toglie con una riga (`sole.shadow.bias` in `js/base.js`, due posti).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

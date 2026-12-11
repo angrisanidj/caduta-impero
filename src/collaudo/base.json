@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T07:50:22.087Z",
- "commit": "56674c0",
- "costruzione_ms": 26157,
+ "quando": "2026-12-11T09:00:02.507Z",
+ "commit": "e279bd6",
+ "costruzione_ms": 24706,
  "anni": {
   "235": {
    "anno": 235,
@@ -3732,11 +3732,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -3775,7 +3775,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -3874,11 +3874,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -3917,7 +3917,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -7377,12 +7377,12 @@
       }
      ],
      "perMille": {
-      "fuori": 93,
+      "fuori": 94,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47646
+     "figure": 47616
     },
     "dati.monumenti": {
      "n": 1,
@@ -7401,16 +7401,16 @@
     }
    },
    "tempi": {
-    "prepara": 1656,
-    "strade": 604,
-    "piani": 203,
-    "acquedotti": 14,
-    "appoggio": 120,
-    "scale": 86,
-    "ingressi": 60,
-    "ingombri": 637,
-    "facce": 243,
-    "gente": 289
+    "prepara": 1766,
+    "strade": 685,
+    "piani": 327,
+    "acquedotti": 21,
+    "appoggio": 227,
+    "scale": 100,
+    "ingressi": 50,
+    "ingombri": 616,
+    "facce": 236,
+    "gente": 282
    },
    "dati": {
     "tappe": 59,
@@ -7425,13 +7425,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1877986,
+    "triangoli": 1877904,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4574
+   "ms": 5068
   },
   "300": {
    "anno": 300,
@@ -11177,11 +11177,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -11220,7 +11220,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -11319,11 +11319,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -11362,7 +11362,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -14822,12 +14822,12 @@
       }
      ],
      "perMille": {
-      "fuori": 94,
+      "fuori": 95,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 42054
+     "figure": 42024
     },
     "dati.monumenti": {
      "n": 1,
@@ -14846,16 +14846,16 @@
     }
    },
    "tempi": {
-    "prepara": 1094,
-    "strade": 685,
-    "piani": 187,
-    "acquedotti": 10,
-    "appoggio": 111,
-    "scale": 58,
-    "ingressi": 36,
-    "ingombri": 459,
-    "facce": 161,
-    "gente": 170
+    "prepara": 1095,
+    "strade": 551,
+    "piani": 164,
+    "acquedotti": 12,
+    "appoggio": 114,
+    "scale": 66,
+    "ingressi": 44,
+    "ingombri": 558,
+    "facce": 261,
+    "gente": 452
    },
    "dati": {
     "tappe": 59,
@@ -14870,13 +14870,13 @@
    },
    "peso": {
     "disegni": 239,
-    "triangoli": 2103539,
+    "triangoli": 2103457,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3387
+   "ms": 3983
   },
   "410": {
    "anno": 410,
@@ -18732,11 +18732,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -18761,7 +18761,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -18874,11 +18874,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -18903,7 +18903,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -19384,16 +19384,16 @@
     }
    },
    "tempi": {
-    "prepara": 1115,
-    "strade": 493,
-    "piani": 231,
-    "acquedotti": 12,
-    "appoggio": 123,
-    "scale": 88,
-    "ingressi": 45,
-    "ingombri": 498,
-    "facce": 172,
-    "gente": 136
+    "prepara": 1178,
+    "strade": 438,
+    "piani": 143,
+    "acquedotti": 9,
+    "appoggio": 100,
+    "scale": 73,
+    "ingressi": 43,
+    "ingombri": 457,
+    "facce": 167,
+    "gente": 157
    },
    "dati": {
     "tappe": 59,
@@ -19408,13 +19408,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191849,
+    "triangoli": 2191767,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3421
+   "ms": 3534
   },
   "550": {
    "anno": 550,
@@ -23510,11 +23510,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -23539,7 +23539,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -23652,11 +23652,11 @@
        "dove": "Domus Tiberiana (44 m)"
       },
       {
-       "x": 577.4,
-       "z": 1381.4,
+       "x": 387.4,
+       "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
-       "dove": "Terme di Caracalla"
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 822.6,
@@ -23681,7 +23681,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -24363,15 +24363,15 @@
     }
    },
    "tempi": {
-    "prepara": 1257,
-    "strade": 482,
-    "piani": 173,
-    "acquedotti": 10,
-    "appoggio": 103,
-    "scale": 109,
-    "ingressi": 52,
-    "ingombri": 494,
-    "facce": 170,
+    "prepara": 1070,
+    "strade": 527,
+    "piani": 150,
+    "acquedotti": 8,
+    "appoggio": 101,
+    "scale": 79,
+    "ingressi": 47,
+    "ingombri": 467,
+    "facce": 161,
     "gente": 12
    },
    "dati": {
@@ -24387,13 +24387,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2801754,
+    "triangoli": 2801744,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3236
+   "ms": 2995
   },
   "800": {
    "anno": 800,
@@ -28649,17 +28649,10 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 622.4,
-       "z": 1721.4,
-       "che": "Terme di Caracalla (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -1540.6,
@@ -28681,6 +28674,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 387.4,
+       "z": 1493.5,
+       "che": "Terme di Caracalla (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 254.9,
@@ -28791,17 +28791,10 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 622.4,
-       "z": 1721.4,
-       "che": "Terme di Caracalla (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -1540.6,
@@ -28823,6 +28816,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 387.4,
+       "z": 1493.5,
+       "che": "Terme di Caracalla (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 254.9,
@@ -29769,16 +29769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1453,
-    "strade": 520,
-    "piani": 180,
-    "acquedotti": 9,
-    "appoggio": 92,
-    "scale": 69,
-    "ingressi": 48,
-    "ingombri": 480,
-    "facce": 162,
-    "gente": 16
+    "prepara": 1553,
+    "strade": 509,
+    "piani": 162,
+    "acquedotti": 11,
+    "appoggio": 113,
+    "scale": 66,
+    "ingressi": 53,
+    "ingombri": 484,
+    "facce": 170,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29793,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3065146,
+    "triangoli": 3064844,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3766
+   "ms": 3909
   },
   "852": {
    "anno": 852,
@@ -34145,13 +34145,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": 622.4,
-       "z": 1721.4,
-       "che": "Terme di Caracalla (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla (119 m)"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -34160,7 +34153,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -34185,6 +34178,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 387.4,
+       "z": 1493.5,
+       "che": "Terme di Caracalla (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 254.9,
@@ -34287,13 +34287,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": 622.4,
-       "z": 1721.4,
-       "che": "Terme di Caracalla (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla (119 m)"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -34302,7 +34295,7 @@
       },
       {
        "x": 612.4,
-       "z": 1476.4,
+       "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -34327,6 +34320,13 @@
        "che": "Terme di Nerone e di Alessandro (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Nerone e di Alessandro (56 m)"
+      },
+      {
+       "x": 387.4,
+       "z": 1493.5,
+       "che": "Terme di Caracalla (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 254.9,
@@ -35585,16 +35585,16 @@
     }
    },
    "tempi": {
-    "prepara": 1353,
-    "strade": 492,
-    "piani": 171,
-    "acquedotti": 10,
-    "appoggio": 98,
-    "scale": 64,
-    "ingressi": 59,
-    "ingombri": 510,
-    "facce": 203,
-    "gente": 21
+    "prepara": 1058,
+    "strade": 455,
+    "piani": 136,
+    "acquedotti": 8,
+    "appoggio": 104,
+    "scale": 50,
+    "ingressi": 49,
+    "ingombri": 463,
+    "facce": 166,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -35609,18 +35609,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3081696,
+    "triangoli": 3081554,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3835
+   "ms": 3345
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 19079,
+  "ms": 17350,
   "errori": 0,
   "testi": []
  },

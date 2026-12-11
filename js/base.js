@@ -371,7 +371,7 @@ RM.ombraFissa=function(o){
   var L=o.s||o.L||(o.L=Math.max(o.t||7,sole.shadow.mapSize.x*.005));      // o.L: il lato scelto alla prima chiamata resta quello anche se il gradino della qualità cambia la grandezza della mappa a metà scena (27 novembre 2026)
   ombra.x=o.x; ombra.z=o.z; ombra.s=L;
   ombraIn(o.x,o.z,L);
-  oc.left=-L; oc.right=L; oc.top=L; oc.bottom=-L; oc.updateProjectionMatrix(); sole.shadow.normalBias=o.s?Math.max(.14,.5*L/420):Math.max(.012,5*L/sole.shadow.mapSize.x);      // un riquadro grande come quello che segue la camera; uno stretto: due pixel e mezzo della mappa
+  oc.left=-L; oc.right=L; oc.top=L; oc.bottom=-L; oc.updateProjectionMatrix(); sole.shadow.normalBias=o.s?Math.max(.14,.5*L/420):Math.max(.012,5*L/sole.shadow.mapSize.x); sole.shadow.bias=-.0007*Math.min(1,L/420);      // un riquadro grande come quello che segue la camera; uno stretto: due pixel e mezzo della mappa
   renderer.shadowMap.needsUpdate=true; };
 /* La camera che si muove (28 novembre 2026, quarto giro della fluidità sul telefono; l'utente: «Va troppo a scatti»). Trascinando, pizzicando o nei voli il riquadro si rifaceva
    a ogni quinto del suo lato: ogni volta la città intera disegnata una seconda volta nello stesso fotogramma (sul banco da telefono 13-18 millesimi di processore a 4x, più la scheda
@@ -393,7 +393,7 @@ RM.frame.push(function(){
   lato=passo>=99?420:Math.min(420,70*Math.pow(1.25,passo));
   ombra.x=x; ombra.z=z; ombra.s=lato;
   ombraIn(x,z,lato);
-  oc.left=-lato; oc.right=lato; oc.top=lato; oc.bottom=-lato; oc.updateProjectionMatrix(); sole.shadow.normalBias=Math.max(.14,.5*lato/420);
+  oc.left=-lato; oc.right=lato; oc.top=lato; oc.bottom=-lato; oc.updateProjectionMatrix(); sole.shadow.normalBias=Math.max(.14,.5*lato/420); sole.shadow.bias=-.0007*lato/420;      // 11 dicembre 2026 (sessione principale, col portico di Caracalla): il margine di profondità delle ombre segue il lato del riquadro, come normalBias. Prima restava -0,0007 su 1.350 unità di profondità, cioè 9,45 m lungo il raggio anche col riquadro stretto: sotto un tetto sottile tutto ciò che stava entro 4,4 m dalla cima prendeva il sole (lame di luce sui pilastri del portico, riserva 996). A riquadro largo (420) è identico a prima
   renderer.shadowMap.needsUpdate=true;
 });
 /* Mentre il tempo scorre fra due tappe l'anno cambia a ogni fotogramma: rifare ogni volta la mappa delle ombre (tutta la città, una seconda volta) era la voce più cara
