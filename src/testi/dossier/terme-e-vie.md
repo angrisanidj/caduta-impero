@@ -2424,3 +2424,130 @@ Guardati con Read: `g2p/interno/l17-cist.png` (Lanciani tav. 17 riportata nel lo
 - LA VIA 46 DEL MODELLO, misurata (`js/roma-topo.js`, `strade[46]`, mezza larghezza 0,45): K (16,37; 28,67), (20,92; 8,05), (24,62; −10,01), G (25,49; −16,47), porta (25,75; −18,75), capo (25,89; −19,94). Fra lz −11 e −2 è parallela al lato obliquo di Lanciani entro 0,1° (pendenza −0,205 contro −0,206); il suo asse sta a lx 24,0 a lz −7, 23,6 a lz −5, 23,0 a lz −2: 5-6 m a est della via di Lanciani e 5 m a ovest di quella di Hülsen. Dall'orlo della via alla faccia del lato obliquo della cisterna di Lanciani: 14-15 m (Lanciani 9, Hülsen 18). La via NON passa sulla cisterna: il centro della cisterna (117,96; −108,73) sta 26 m dall'asse. Dalle parti più sporgenti del recinto (esedra di 8,94 fino a lx 18,65; sala 3,53..5,2 fino a 18,1) l'orlo sta a 16-29 m.
 - DECISIONE per chi costruisce: la via 46 RESTA COM'È (sta già lungo il lato esterno obliquo, fra le due piante, dentro l'errore di tutte e due): nessun cambio a `src/roma/genera.mjs` né a `js/roma-topo.js`, case e capi fermi. La cisterna sul trapezio di Lanciani (lx 20,0..22,85, lz −10,85..−1,85, testa sud-ovest fino a 21,0). La via lastricata fra recinto e cisterna (lx 19,0-19,6) NON si fa in questo passo (riserva). Altezza della cisterna: NON trovata (Paulin, Lanciani tav. 17, Hülsen, Platner): a schema.
 
+### 12. Diocleziano, anni tardi: le note dell'utente controllate (11 dicembre 2026, sera; sessione principale)
+
+L'utente ha portato quattro note con gli indirizzi delle fonti. Che cosa è stato LETTO e che cosa no:
+
+- **Paulin 1890, p. 14** (file dell'utente; ritaglio `src/prove/gterme/g2p/interno/t-14-a.png`, GUARDATO): «Les corniches extérieures étaient composées de longues pierres dont l'extrémité formait modillon, et de briques recouvertes d'enduits; on voit encore les restes des ornements en stuc d'une de ces corniches dans une partie de la façade sud-est». «Les revêtements de marbre étaient fixés sur les faces verticales des murs par des crampons de bronze; ils reposaient sur un enduit épais souvent de plus de 0,10 m … les trous laissés par les crampons qui ont été arrachés m'ont permis parfois de dessiner les dispositions générales». Sulla facciata di sud-est anche resti di mosaico di pasta di vetro. NESSUNA DATA per la caduta di stucchi e marmi.
+- **Paulin p. 10** (già letto al punto 6): le volte «bien conservées» del 1561 sono quelle della grande sala (il frigidario). Per le altre coperture NESSUNA fonte letta dice lo stato nell'852.
+- **San Ciriaco**: Acta Sanctorum, Novembris II pars posterior, p. 228 (commento al Martirologio Geronimiano), LETTA dal pannello del browser su ancientlibrary.net: «Titulus enim Cyriaci thermis Diocletianeis proximus erat» (rimanda a Duchesne, Mélanges XXXVI p. 33; Kirsch, Titelkirchen pp. 75-77; Lanzoni pp. 34-40: NON letti); preti del titolo ai sinodi del 499 e del 595; Adriano I (772-795) restaura il titolo di Santa Susanna «situm iuxta sanctum Quiriacum» e «simili modo et titulum beati Cyriaci martyris» (LP, Duchesne I p. 507); Leone III «in titulo S. Quiriaci uestem de stauraci» (LP II p. 11); Pasquale I (817-824) «in ecclesia beati Cyriaci martyris in Thermas obtulit saepedictus praesul uela de fundato» (LP II p. 60). È il Liber Pontificalis di SECONDA MANO: Duchesne non è stato aperto. «Proximus» e «in Thermas» non dicono se dentro o fuori dal recinto: il posto resta NON letto (Lanciani tav. 10 lo scrive all'angolo nord, punto 4).
+- **NON LETTA**: la relazione del Museo Nazionale Romano (All. 9, giugno 2023, p. 13, indirizzo dato dall'utente): il nome del sito non si risolve né dallo strumento di lettura né dal pannello del browser (provato due volte l'11 dicembre). Non si cita in pagina finché non è letta. NON riaperto Procopio dall'indirizzo dato: il 537 resta da Paulin p. 10.
+- **847**: nessuna fonte letta dà colonne cadute a Diocleziano; il confronto è la colonna dello xystus di Caracalla in Platner e Ashby (già nel fascicolo).
+
+**Per chi costruisce**: nulla di nuovo da costruire. In scheda (fatto, versione 20261211-1823): sicuro solo il frigidario nel 1561; altre coperture in piedi nell'852, 663 e 700 sono scelte nostre; stucchi e ganci senza data; San Ciriaco accanto alle terme fra il 772 e l'824, non disegnato.
+
+## Costantino, posto del corpo e del recinto (misura dell'11 dicembre 2026)
+
+Giro 3, passo 3.1, SOLA MISURA (consegna `src/prove/consegne/consegna-terme-3-1-costantino-posto-misura.md`; HEAD acf4681; nessun file servito toccato). Strumenti, uscite e immagini in `src/prove/gterme/g3c/` (`osm-zona.py` e `osm-zona.json` contorni OSM; `riporta.py` riporto e sovrapposizioni; `ritaglio.py` ritagli; `p2s.py` letture → scena; `misura.js` e `misura-uscita.txt` modello, scarti, adattamenti, case, vie; `case-entro-60.txt`; `locale-P.txt`). Passi in `src/prove/gterme/passi.md`, «Giro 3, passo 3.1». Coordinate di scena in unità (10 m). Nessuna richiesta in rete: i contorni di OpenStreetMap sono quelli scaricati dall'interfaccia 0.6 il 7 dicembre (`src/prove/da-scratchpad/ricterme/dl/osm/z4.json`, che copre x 5…38, z −80…−52). Sigle: L letto, F visto, P misurato su una pianta riportata (con lo scarto), C congettura degli autori, S scelta nostra.
+
+### 1. Fonti e piante: che cosa ha una scala
+
+| Fonte | Che cosa dà | Scala | Uso qui |
+|---|---|---|---|
+| Lanciani, *Forma Urbis* tav. 16 (`t16.jpg`, 3840 px), GUARDATA oggi (ritagli `g3c/r-consulta.png`, `r-ovest.png`, `r-corpo.png`, `r-est.png`, `r-arco.png`, `r16-sud.png`) | corpo dalla fila nord alle due rotonde con le vasche e alla sala tonda C; semicerchio tratteggiato davanti, sotto la Consulta; vicus Corneliorum e il recinto del «T. SOLIS» a ovest; due linee tratteggiate (una via) lungo il lato est | SÌ (1:1000; riportata a 3,890 px/m) | posto, verso, misure |
+| Lanciani tav. 22 (`t22.jpg`), GUARDATA oggi (`r22.png`, `r22-nord.png`) | la metà sud della rotonda sud: sala tonda con tre absidi a colonne (ovest, sud, est); sui fianchi a sud dell'orlo della tav. 16 NIENTE di antico | SÌ, ma portata sulla 16 con lo scarto delle cornici (x −7 px, y +2280 px), non riportata da sola | capo sud |
+| Platner e Ashby (§7, letta il 7 dicembre, non riletta oggi) | «oriented north and south (see LF 16)», ingresso nord, curva a nord sotto la Consulta, scalinata ovest | — | la frase sul verso RIMANDA ALLA TAV. 16: non è una seconda misura |
+| Palladio in Bertotti Scamozzi, tav. XIV (§12.8.3, E8; non riguardata oggi) | pianta ricostruita, simmetrica, girata di 90° | NO (nessuna scala grafica; «la scala … rare volte corrisponde») | non usata per il posto |
+| Du Pérac tav. 32, van den Wyngaerde (§12.8.3, PAN, ARC) | vedute | NO | solo controllo: il punto di vista V di Wyngaerde (ARC §1, da due traguardi) |
+| Resti di oggi su OSM | nessuno: nel file non c'è alcun contorno di resti delle terme (cercati «Terme», «Costantin», «ruins», «historic», «archaeolog») | — | — |
+
+### 2. Riporto della tav. 16 (rifatto) e punti di controllo
+
+Similitudine ai minimi quadrati su cinque punti moderni che Lanciani disegna in rosso: scala 3,890 px/m (1,4 % sotto la nominale 3,947), rotazione 0,05° (il nord della tavola è il nord vero). Sovrapposizione `g3c/ov-a.png`, GUARDATA.
+
+| Punto | Pianta (px) | Scena (OSM) | Resto | Lasciato fuori |
+|---|---|---|---|---|
+| Consulta, angolo N (relazione 2737120) | (1845; 1762) | (16,521; −76,981) | 0,8 m | 1,2 m |
+| Consulta, angolo E | (2063,5; 1946) | (22,164; −72,341) | 1,5 m | 2,6 m |
+| Consulta, angolo SE | (2040; 2024) | (21,356; −70,198) | 1,2 m | 2,0 m |
+| Consulta, angolo SO | (1739; 2001) | (13,522; −70,724) | 2,3 m | 3,4 m |
+| vasca della fontana dei Dioscuri (way 112795345), centro | (1651; 1894) | (11,64; −73,49) | 1,8 m | 3,4 m |
+
+Medio 1,5 m, massimo 2,3. Il riporto della sezione 7 (tre punti, col cerchio di Lanciani preso per l'obelisco, che su OSM sta 7 m più in là del centro della vasca, e San Silvestro portato dalla tav. 22) aveva 11,4 m di resto medio: i numeri di qui SOSTITUISCONO quelli della sezione 7 e della tabella unica («corpo x 12,1-23,7, z −69,5…−56,6», «vertice (17,1; −74,3)», «rotonda sud (17,8-18,3; −58,1…−59,0)»). Controllo indipendente: la linea sottile «Scavi 10.V.1890» sopra il corpo cade a 0,2 m da vicolo Mazzarino di OSM: è il muro moderno lungo il vicolo, NON il muro nord delle terme. Tav. 22: con lo scarto delle cornici, via Mazzarino di OSM corre fra i due orli rossi di Lanciani e via XXIV Maggio lungo la sua fila d'alberi; il San Silvestro di Lanciani sta 5-8 m dal contorno OSM (sovrapposizioni `ov-22.png`, `ov-22z.png`, GUARDATE): incertezza del capo sud 3-6 m in più.
+
+### 3. Letture sulla pianta (scena, e locale P: origine (18,21; −64,60), ry +0,06)
+
+| Parte | Scena | Locale P | Certezza |
+|---|---|---|---|
+| corpo, angolo NO (cima del muro ovest) | (12,75; −69,38) | (−5,17; −5,10) | P |
+| corpo, angolo NE | (22,79; −70,01) | (4,90; −5,13) | P |
+| faccia ovest, parte nord / presso la rotonda ovest | x 12,80 a z −68,1 / x 12,00 a z −63,1 | lx −5,19 / −6,29 | P |
+| faccia est, parte nord / presso la rotonda est | x 22,84 a z −68,1 / x 24,45 a z −63,1 | lx 4,83 / 6,14 | P (la faccia est presso la rotonda tocca le linee tratteggiate della via est, x 24,12-24,94: ± 4 m) |
+| fila di sale nord, suo muro nord (lato ovest); le sale arrivano a circa lz −1,3; fra la faccia nord e questo muro uno spazio con pilastri a T disegnati solo a contorno | (12,73; −67,46) | (−5,29; −3,18) | P (i contorni senza nero: ricostruzione, C) |
+| rotonda ovest con la vasca, centro | (13,09; −62,32) | (−5,25; 1,97) | P |
+| rotonda est con la vasca, centro | (23,43; −62,94) | (5,11; 1,97) | P |
+| sala tonda C con nicchie, centro (raggio interno circa 11 m) | (18,29; −61,99) | (−0,07; 2,61) | P |
+| rotonda sud a tre absidi, centro (tav. 22 portata) | (18,66; −58,80) | (0,10; 5,82) | P (± 3-6 m in più) |
+| rotonda sud, estremi di fuori: ovest, est, sud | x 16,42 e 20,89 a z −59,2; punta (18,94; −56,64) | lx −2,11 e 2,35; punta lz 7,99 | P |
+| orlo basso del disegno dei fianchi (tav. 16; sulla 22 i fianchi non continuano) | z −59,59 | lz 4,67 | P (fine del disegno, non per forza fine del muro) |
+| semicerchio tratteggiato davanti: cerchio su 11 punti | centro (17,86; −69,78), raggio 50,1 m (resti 0,5 / 0,9 m); colmo (17,93; −74,75); capi (12,80; −69,41) e (22,78; −69,91) | centro (−0,04; −5,19), colmo lz −10,15 | P, C (tratteggio = ricostruzione di Lanciani) |
+| via tratteggiata est | x 24,12-24,94 (larga circa 8 m), da z −70 verso sud | lx 6,0-6,8 | P, C |
+| vicus Corneliorum (scritta) e muro est del recinto del «T. SOLIS» | x 11,2; muro a x 10,62 | lx −7,0 / −7,6 | P, C (nome di Lanciani) |
+| punto di vista V di Wyngaerde (ARC §1, da due traguardi: indipendente da Lanciani) | (16,87; −58,93) | (−1,68; 5,58) | cade sull'ABSIDE OVEST della rotonda sud, a 2 m dal suo centro: conferma il capo sud entro l'errore di V (5-10 m) |
+
+Misure che ne vengono: corpo dalla faccia nord (z −69,70) alla punta della rotonda sud (−56,64) **130,6 m**; fianchi fino ad almeno z −59,6 (**101 m**); largo **100 m** nella parte nord (lx −5,17…4,90) e **124,5 m** alle due rotonde (lx −6,29…6,14); col semicerchio davanti la sagoma va dal colmo (−74,75) alla punta (−56,64): **181 m**. La rotonda sud da fuori è larga 45 m.
+
+### 4. Dove sta oggi il modello (A) e gli adattamenti (`misura-uscita.txt`)
+
+Voce `termecostantino` (`js/monumenti.js` r. 4228): x 21,5, z −65,9, ry −0,2 (11,5° verso est), `sc` 0,45; piano murato 96,3 x 115,2 m con dentro la curva; nel mondo il piano va da (17,86; −72,19) NO, (27,30; −70,28) NE, (25,01; −58,99) SE, (15,57; −60,90) SO.
+
+| Parte del modello → fonte | Modello (scena) | Fonte (scena) | Scarto (A) | (B) rigido libero | (B0) rigido, ry 0 |
+|---|---|---|---|---|---|
+| colmo della curva → colmo del semicerchio | (22,57; −71,19) | (17,86; −74,80) | **59,3 m** | 31,4 | 31,5 |
+| capo ovest della curva → capo ovest | (17,63; −69,44) | (12,85; −69,78) | **47,9 m** | 12,0 | 10,9 |
+| capo est della curva → capo est | (26,45; −67,65) | (22,88; −69,78) | **41,6 m** | 7,5 | 8,8 |
+| fronte dell'ingresso → mezzo della faccia nord | (22,10; −68,86) | (17,86; −69,78) | **43,4 m** | 5,2 | 5,4 |
+| tepidarium tondo → sala tonda C | (21,10; −63,92) | (18,29; −61,99) | **34,0 m** | 22,5 | 22,6 |
+| caldarium tondo → rotonda sud | (20,62; −61,58) | (18,66; −58,80) | **34,0 m** | 30,7 | 31,0 |
+| medio / massimo | | | **43,4 / 59,3 m** | 18,2 / 31,4 | 18,4 / 31,5 |
+
+(B): posa x 18,11, z −66,26, ry +0,038. Facce del piano di oggi contro le facce lette: ovest 40-45 m troppo a est (x 16,0-17,3 contro 12,0-12,8), est 14 m (presso le rotonde) e 45 m (all'angolo NE) troppo a est; la punta del caldarium 37 m troppo a nord (−60,08 contro −56,64). Nessuna posa rigida porta la sagoma di oggi sotto i 18 m: LE PROPORZIONI SONO SBAGLIATE: la curva è una mezza ellisse di 90 x 27 m contro un semicerchio di 100 x 50; il corpo dall'ingresso alla punta è lungo 90 m contro 131; fra tepidarium e caldarium 24 m contro 31-32 fra C e la rotonda sud. Posto e forma vanno insieme (come per Diocleziano).
+
+### 5. Il verso
+
+Quattro indizi indipendenti fra loro sulla tavola dicono che il capo nord piega a OVEST di 3-4°: la retta per il centro del semicerchio, C e la rotonda sud (4,0°), la retta delle due rotonde con le vasche (3,5°), la corda dei capi del semicerchio (2,9°), quella degli angoli NO e NE del corpo (3,6°). Nel locale P (ry +0,06) le due rotonde cadono alla stessa lz (1,97) e quasi simmetriche (−5,25 e +5,11). Platner dice «north and south», ma cita proprio la tav. 16: non è una misura diversa. **Verso proposto: ry +0,06 (± 0,03)**, cioè 3,5° col capo nord verso ovest; il modello di oggi (−0,2, 11,5° verso est) sbaglia di 15°. Con ry 0 i capi della sagoma si spostano di circa 5 m: dentro l'errore di Lanciani, ma tutti nello stesso senso (DA DECIDERE, sotto).
+
+### 6. Che cosa dipende dal posto (misurato, nulla toccato)
+
+- **Case** (dump del passo 2.10, albero = HEAD acf4681, 2.383; NON riletto dalla pagina; la sagoma proposta è presa a filo degli assi, senza i 3,5°: ± 4 m agli angoli): col centro dentro la sagoma oggi 2, nella proposta 3. Le due di oggi, (17,87; −67,35) e (22,49; −70,52), stanno anche nella proposta: sono case del sito fino all'apertura del cantiere (zona con `dal`, `js/citta.js` r. 80). Ne entra UNA: (13,24; −64,19), 4,6 x 4,1 m, lasciata nel 458. Una quarta, (19,49; −75,22), lasciata nel 473, resta a 6,6 m fuori dal colmo del semicerchio. Entro 60 m dal bordo: oggi 5, proposta 10 (`g3c/case-entro-60.txt`). Il numero delle case CAMBIEREBBE (una in meno se la zona nuova la copre): regola dell'11 dicembre, contare prima e provare con `SENZA_CASE`.
+- **Vie** (`RM_TOPO.strade`): nessuna via del modello a meno di 39 m. Via 8 (vicus Longus, mezza larghezza 6 m): orlo a 39,6 m dal piano di oggi, 47,8 m dalla proposta (presso (28,2; −55,7)). Via 6 (Alta Semita) comincia a (22,1; −83,6), più di 80 m dal colmo del semicerchio. Le voci 44 e 45 stanno presso Diocleziano (x 69-88): lontane. NEL MODELLO MANCANO le vie che Lanciani disegna attorno alle terme: il vicus Corneliorum a ovest (x 11,2, fra il corpo, x 12,0, e il recinto del tempio, x 10,6) e la via tratteggiata a est (x 24,1-24,9); e l'Alta Semita del modello non passa davanti alla curva (Lanciani la scrive a nord-est della piazza del Quirinale).
+- **Tempio a ovest («T. SOLIS» di Lanciani, la consegna lo chiama di Serapide) e la sua scala**: NON è nel modello (cercati in `js/monumenti.js` e `js/dati.js` «Serapi», «sole»: la voce `sole` è un altro tempio, a (−30; −106), 550 m più in là). Sulla tav. 16 il muro est del suo recinto sta a x 10,62, 14 m a ovest della faccia ovest proposta: chi lo costruirà dopo ha il posto.
+- **Dioscuri** (voce a sé, `come:'termecostantino'`, (22,35; −70,09), ry −0,2): oggi nello spiazzo; con la sagoma proposta cadrebbero sulla corda del semicerchio presso il capo est (locale P (4,46; −5,23), a 45 m dal centro di un cerchio di 50): vanno rimessi nello spiazzo, per esempio sull'asse (scelta, la fonte non dice dove; e `ry` con la voce).
+- **Zone e piani fermi** (in unità di SCENA, non scalate: `globale` non usa `sc`; il «attenzione» della bozza non serve): `zone:[[0,.33,[2,2.9],2.8]]`, `libere:[[0,.33,[2,2.9],3.4]]` (rettangolo di 40 x 58 m più 28 m di sfumatura) e `FERMI_TAB.termecostantino` `[[0,.32,4.84,5.79]]` (96,8 x 115,8 m: è il piano di oggi); con la sagoma proposta (corpo, semicerchio e rotonda: lx −6,3…6,2, lz −10,15…7,99, cioè 125 x 181 m) vanno rifatti tutti e tre.
+- **Punti a mano**: `js/citta.js` r. 110 peso della regione VI (21,5; −65,9) e `js/infografiche.js` r. 3276 `terme([21.5,-65.9],'Costantino')`: dentro anche la sagoma proposta (da aggiornare al centro nuovo per pulizia); `js/regioni.js` r. 49 ancora (20; −70): dentro le due sagome; `js/vita.js` r. 1097 (il fumo a (x+1,5; z+1,5) della voce): segue da sé. `PIAZZE` e `ACCESSI` (`js/citta.js`): nessuna voce entro x 0…35, z −90…−45. `INGRESSI.termecostantino` 'giro', `TETTO`, `RESTAURI` 443, `QUANTI`, `ALBERI`: non dipendono dal posto. Nessuna scena di tappa, itinerario o «Prima e dopo» con punti in quella zona (cercato nei file per coppie di coordinate x 4…34, z −86…−46).
+- **Terreno**: NON misurato (nessuna pagina aperta): Platner dice il piano artificiale sul fianco del colle; con una sagoma di 125 x 181 m invece di 96 x 115, e 40-60 m più a ovest e a sud, il dislivello sotto il piano cambia: va misurato con `RM.h` prima di costruire.
+
+### 7. Giudizio e TABELLA PER CHI COSTRUISCE
+
+- SPOSTARE: sì, e insieme alla forma (passi 3.1 e 3.2 della bozza vanno fatti insieme, o il 3.1 con la sagoma nuova del corpo e del semicerchio). Scarto di oggi 43 m in media, 59 al massimo; nessuna posa rigida della sagoma di oggi scende sotto i 18 m.
+- SICUREZZA: alta per la metà nord (riporto 1,5 m su cinque punti, letture ± 0,5 m; resta l'errore di Lanciani stesso, che per Diocleziano era 5-8 m contro OSM): ± 5-8 m; media per il capo sud (tav. 22 portata: ± 6-10 m), confermata dal punto di vista di Wyngaerde a 2 m. Il semicerchio è tratteggiato: è la lettura di Lanciani, che Platner ripete; la forma (semicerchio di 50 m) è sua (C).
+- Che cosa si rischia: il numero delle case (una entra); il terreno sotto un piano più grande; i Dioscuri da rimettere; due vie che Lanciani disegna e il modello non ha.
+
+| Grandezza | Oggi | Proposta | Fonte | Certezza |
+|---|---|---|---|---|
+| `x`, `z` della voce | 21,5, −65,9 | **18,21, −64,60** (origine del locale P: asse, a metà fra la faccia nord e l'orlo dei fianchi) | Lanciani tav. 16 riportata | P |
+| `ry` | −0,2 | **+0,06** (o 0: DA DECIDERE) | quattro indizi sulla tavola; Platner «north and south» | P |
+| faccia nord del corpo | — | lz **−5,15** (z −69,70) | tav. 16 | P |
+| facce ovest ed est | piano ± 4,81 (scalato) | lx **−5,2 / +4,9** nella parte nord; **−6,3 / +6,15** presso le rotonde (da lz circa 0 a 4,7) | tav. 16 | P |
+| capo sud dei fianchi | — | almeno lz **4,7** (orlo della tav. 16; sulla 22 i fianchi non ci sono: Platner, «the ordinary arrangement of the anterooms on each side of the caldarium was not carried out») | tav. 16 e 22, Platner | P, L |
+| rotonda sud a tre absidi | caldarium tondo r 15,3 m a (20,62; −61,58) | centro lz **5,82** (lx 0,1); fuori larga 45 m (lx −2,1…2,35), punta lz **8,0** | tav. 22 portata; V di Wyngaerde | P |
+| sala tonda C con nicchie | tepidarium r 10,8 m | centro lz **2,6-2,9** sull'asse, raggio interno circa **11 m** | tav. 16 | P |
+| rotonde con le vasche | — | **(−5,25; 1,97)** e **(5,11; 1,97)** | tav. 16 | P |
+| fila di sale nord | ali di sale | fra lz circa −3,2 e −1,3; davanti, fino alla faccia nord (−5,15), uno spazio con pilastri a T a contorno | tav. 16 | P, C |
+| spazio curvo davanti | mezza ellisse 90 x 27 m dentro il piano | **semicerchio di raggio 50,1 m**, centro (−0,04; −5,19) sulla faccia nord, colmo lz −10,15 | tav. 16 (tratteggio: C) | P, C |
+| ingresso nord | al mezzo del lato nord | al mezzo della faccia nord (lz −5,15) | Platner | L |
+| piano artificiale (zona, `FERMI_TAB`) | 96,8 x 115,8 m | almeno lx −6,3…6,2, lz −10,15…8,0 (125 x 181 m) se il piano porta anche lo spazio curvo; quote da misurare | Platner (il fatto), S (l'estensione) | L, S |
+| Dioscuri | (22,35; −70,09) | nello spiazzo, per esempio sull'asse a lz −7…−8 | S (la fonte non dice dove) | S |
+| tutto il resto della forma (altezze, sale) | | passo 3.2 | | |
+
+In scena, la sagoma proposta (ry +0,06): angolo NO del corpo (12,75; −69,38), NE (22,79; −70,01), faccia ovest a x 12,0 e faccia est a x 24,45 presso le rotonde, orlo sud dei fianchi z −59,6, punta (18,94; −56,64), colmo del semicerchio (17,93; −74,75).
+
+### 8. Buchi, e che cosa NON si è potuto misurare
+
+- **La tav. 22 non è riportata da sola**: è portata sulla 16 con lo scarto delle cornici del riporto di allora; i suoi punti moderni (San Silvestro, via Mazzarino, via XXIV Maggio) tornano entro 5-8 m. Un riporto proprio, con gli angoli di San Silvestro e i capi di via Mazzarino su OSM, toglierebbe 3-5 m al capo sud.
+- **Quale sala sia la rotonda di Palladio** (la B, 66 piedi, circa 23,6 m): la sala C della tav. 16 ha un raggio interno di circa 11 m (22 m di diametro), proprio la misura della B; la rotonda sud della tav. 22 è una sala a tre absidi larga 45 m da fuori. La corrispondenza del fascicolo (C = «Apoditerio», rotonda sud = B; ARC §4) va RIGUARDATA sulla tav. XIV di Palladio prima del passo 3.2. Non fatto qui (Palladio non riguardato oggi).
+- Il capo sud dei FIANCHI: Lanciani disegna i fianchi fino all'orlo della tav. 16 e sulla 22 non disegna nulla: dove finissero, non si sa (né Lanciani né Platner lo dicono; Palladio senza scala).
+- Il terreno (quote sotto la sagoma), il numero delle case sulla pagina, le vedute: NON provati (nessuna pagina aperta, nessun Edge).
+- Clivus Salutis e vicus laci Fundani (Platner): NON letti (le voci non sono state aperte, come nella sezione 7); dove corrano rispetto alla sagoma nuova, non si sa.
+- La pianta di Palladio (tav. XIV) e le vedute (Du Pérac, Wyngaerde) non hanno scala: per il posto non servono; NON sono state riportate sulla sagoma nuova.
+
