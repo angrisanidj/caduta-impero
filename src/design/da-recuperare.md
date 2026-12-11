@@ -2,6 +2,165 @@
 
 Costi accettati in un lavoro e da recuperare in un lavoro sulla fluidità. Ogni riga: che cosa, quanto, misurato come, perché accettato, come si potrebbe recuperare.
 
+## PIANO DELL'OTTIMIZZAZIONE (misura dell'11-12 dicembre 2026)
+
+Passo 0, di sola misura (subagente, consegna `src/prove/consegne/consegna-ottimizzazione-0-misura-piano.md`, inizio 20:21). Albero di lavoro = HEAD 964b861, versione 20261211-2018; nessun file servito toccato. Strumenti in `src/prove/ottim/` (`misura.mjs`, `banco.js`): Edge senza finestra comandato col protocollo di debug, server statico su 8780, scheda grafica vera; PC = 1280 x 800 a densità 1; telefono = 393 x 852 a densità 3 col tocco (lo stesso banco del 27-28 novembre). three.js viene dalla rete come nella pagina (cdnjs, poi dalla cache del profilo; è l'unica richiesta in rete, la stessa del collaudo). Altri strumenti: `profilo.mjs` (profilo del processore durante il caricamento), `tabella.mjs` (tabelle dai file di `out/`), `coda.sh` (le misure in fila). Il primo tentativo delle 20:21-20:45 è andato perso (sessione chiusa; e un commento `//` a metà riga in `registra.js` spegneva il registratore: corretto); misure vere dalle 20:46 alle 21:20.
+
+Metri usati (tutti nella stessa pagina, camera ferma con `MIS.fissa`, `&densita=fissa` cioè scala adattiva spenta e scena a tutta la tela): «scheda grafica» = mediana di 16 disegni completi (scena + occlusione + contorni + passata finale) con `EXT_disjoint_timer_query_webgl2`, il migliore di due serie; «con le ombre rifatte» = lo stesso con `shadowMap.needsUpdate` a ogni disegno (è il fotogramma dei voli, degli arrivi e dei cambi d'anno: a camera ferma la mappa delle ombre NON si rifà, `js/base.js` righe 383-397 e 2355); «processore» = tempo del processore per un disegno a coda vuota (`gl.finish` prima), mediana di 15, il migliore di tre serie (al telefono anche col processore rallentato 4 volte: STIMA, non un iPhone); «RM.frame» = somma dei `RM.frame` per fotogramma a camera ferma; disegni e triangoli da `renderer.info` (senza la passata delle ombre); pixel = pixel della tela degli effetti. Sul PC la tela della città, accanto al testo, è 339.184 pixel (circa 712 x 476), non 1280 x 800.
+
+### A0. Peso dei file (misurato sul disco, gzip livello 6)
+
+- Script e fogli di stile della pagina: 4,74 MB, 1,66 MB compressi (più three.js r128 dalla rete, circa 0,6 MB, 0,15 compressi). I più grandi: `monumenti.js` 1.101 kB (388 compressi), `dati.js` 734 (253), `infografiche.js` 626 (227), `scene-tappe.js` 334 (125), `base.js` 303 (108), `citta.js` 267 (98), `mappa-dati.js` 228 (83), `vita.js` 199 (74), `mura.js` 166 (62). Immagini: `img/protagonisti` 5,1 MB, `img/archi` 0,76 MB, `img/infografiche` 0,72 MB.
+
+### I TRE NUMERI CHE CONTANO (questa macchina; il telefono è il banco, non un iPhone)
+
+- CARICAMENTO: città sullo schermo in 11,7-13,1 s al PC, 9,1 s al banco da telefono a 1x, circa 39 s col processore rallentato 4 volte (STIMA per un telefono lento); la carta c'è dopo 0,6 s (4,3 s a 4x).
+- FOTOGRAMMA a camera ferma, caso peggiore (800, vista d'insieme): PC «media» 14,1-14,3 ms di scheda grafica; gradino «telefono» 8,4-9,9 ms di scheda grafica e 13-23 ms di processore per il solo disegno a 4x (stima). Quando la mappa delle ombre si rifà (voli, arrivi, cambi d'anno): PC 20,5-31,8 ms, telefono 13,1-18,7 ms.
+- MEMORIA: 210-280 MB di geometrie vive nel JavaScript (più la copia nella scheda grafica), 330-510 MB di memoria del JavaScript dopo la pulizia; 120 MB sono le scene delle tappe, tenute anche quando non si guardano.
+
+### FILA DEI RIMEDI (dal più conveniente; nessuno è stato fatto)
+
+Regola ferma: nessun rimedio che peggiori la resa al PC o al telefono; dove un rimedio cambia ciò che si vede è scritto. «Misurato» = numero preso spegnendo la cosa dalla console in questo passo; «stimato» = calcolato da misure parziali. Ogni passo si prova col collaudo completo (classi uguali, case uguali), con coppie a ordine alternato contro una copia di HEAD (PC e banco da telefono, disegni e triangoli accanto ai tempi) e, per ciò che tocca l'immagine, con `gira.mjs --foto` (pixel diversi) e vedute da vicino nell'852.
+
+1. SCENE DELLE TAPPE COSTRUITE QUANDO SERVONO, e lasciate andare dopo (`js/scene-tappe.js`). Memoria: −120 MB di geometrie nel JavaScript (MISURATO: 596 geometrie in scena, spente a scena ferma), più la loro copia nella scheda grafica se già caricata; caricamento: una parte degli 1,2-1,6 s di `scene-tappe.js` (STIMATO 0,5-1 s al PC, 2-4 s a 4x). È il rimedio più diretto per l'obiettivo 1 dell'utente (la pagina che si chiude sull'iPhone). Rischio per la resa: nessuno se la scena si costruisce durante il volo verso la tappa (lì sul tocco le case già aspettano); da provare che la prima apertura di ogni tappa con scena non abbia un fermo (banco, `arrivo` di `misura.mjs`, fotogrammi oltre 50 ms) e che le 59 tappe avanti e indietro diano le stesse figure (`tappeto.mjs` del banco di novembre: istanze disegnate nelle scene). Lavoro: due passi (costruire a richiesta; poi liberare).
+2. INTERROGAZIONI DI LUOGO AL CARICAMENTO (`js/vita.js` `suVicolo`, `zonaFino`; `js/base.js` `RM.dZona`, `inv` di `RM.hSuolo`, `distAcqua`, `RM.distLinea`, `RM.dentroMura`, `RM.h`; `js/citta.js` `inCasa`). MISURATO: 2,4 s di tempo proprio su 11,6 al PC (profilo); STIMATO 1,5-2 s di guadagno al PC e 6-8 s a 4x con griglie e tabelle precalcolate (per `inv` una tabella di partenza e due passi di Newton). Rischio per la resa: nessuno se i risultati sono IDENTICI al bit; ogni cambiamento di un numero sposta case, gente e verde: si prova con il collaudo identico (case 2.383, classi uguali) e con l'impronta dello stato di `arrivi.mjs`. Lavoro: un passo per funzione, cominciando da `suVicolo` e `inv`.
+3. TUTTI I PROGRAMMI DIETRO IL VELO D'APERTURA (già deciso con l'utente il 6 dicembre, voce più sotto). MISURATO: al primo disegno 47-62 programmi in 0,6-1,2 s, poi la pagina arriva a 87-91 programmi (altri 0,5-3 s di compilazione, spezzati a pagina ferma da `RM.preparaTutto`, che su Safari per iPhone è spento: lì i programmi nuovi si compilano alla prima visita di una tappa, con un fermo). Guadagno: niente fermi dopo l'apertura; costo: 1-3 s di velo in più (STIMATO dal PC). Rischio per la resa: nessuno. Un passo, da misurare sull'iPhone.
+4. MAPPA DELLE OMBRE MENO CARA QUANDO SI RIFÀ (`js/base.js` righe 383-397 e 2355). Costo MISURATO di ogni rifacimento: +6/+17 ms di scheda grafica al PC, +4/+8 al telefono (vista d'insieme 800: 2,1 milioni di triangoli in più nella passata delle ombre al PC, 1,0 al telefono). Quante volte si rifà, MISURATO (`moto` di `misura.mjs`, 800, vista del Foro a 900 m, 4 s per caso): camera ferma 0; spostamento di 1 m a fotogramma 0; spostamento di 5 m a fotogramma (300 m al secondo) 4 volte al PC e 2 al telefono; e a ogni arrivo e cambio d'anno. È quindi un fotogramma lungo ogni tanto, non un costo continuo: per questo sta dopo i rimedi del caricamento. Rimedi in ordine di rischio: (a) sul PC la regola del tocco (riquadro di prima finché copre, quello giusto a camera ferma da 180 ms): guadagno STIMATO 6-17 ms su 2-4 fotogrammi ogni 4 s di spostamento veloce; si vede: durante il gesto le ombre restano quelle di prima o più morbide, come già sul telefono; (b) togliere dalla passata delle ombre ciò che da lontano non fa un'ombra leggibile (gente, figure, case oltre una distanza): MISURATO con le ombre rifatte, spegnere le case toglie 0,9 ms e i monumenti 2,4 ms in più rispetto alla scena ferma; si vede: ombre mancanti solo dove sono sotto il pixel, da provare con `--foto`. Un passo per (a), uno per (b). NOTA: nello spostamento veloce al PC 42 fotogrammi su 200 hanno superato i 20 ms con solo 4 rifacimenti delle ombre (al telefono nessuno): c'è un altro costo del moto al PC, NON cercato in questo passo (candidati: copie di `RM.riquadri`, nomi, `RM.frame`).
+5. MENO GEOMETRIA DA LONTANO PER CASE E MONUMENTI (`js/citta.js`, `js/costruttore.js`, `js/monumenti.js`). MISURATO nella vista d'insieme dell'800: case 5,3 ms e monumenti 5,7 ms dei 14,1 al PC (2,4 e 0,9 dei 8,9 al telefono); da vicino al Foro i monumenti valgono 4,4 dei 9,4 ms al telefono. Rimedi: un secondo dettaglio per le case lontane (meno facce, niente tetti a falde sotto i 3-4 pixel), per le colonne e i colonnati sotto pochi pixel (in parte già fatto con la fascia a strisce), meno spicchi nelle cupole lontane. Guadagno STIMATO 2-4 ms al PC nelle viste larghe. Rischio: è il rimedio che PUÒ cambiare l'immagine (sagome da lontano): ogni passo va confrontato con `--foto` e a occhio sulle viste larghe a «media» e «massima»; se un cambio si vede, non si fa. Più passi.
+6. GEOMETRIE DELLA ROVINA COSTRUITE QUANDO L'ANNO LE CHIEDE (`CAR_ROV`, `DIO_ROV`, `TITO_ROTTA`, Palatino, Sessorio, Settizodio, Massenzio…). MISURATO: 453-456 geometrie fuori scena, 30-52 MB; caricamento STIMATO 0,1-0,3 s al PC (Caracalla: tre geometrie, circa 60 ms). Rischio per la resa: nessuno se si costruiscono nel volo; un fermo di 20-60 ms al primo arrivo nell'anno, da nascondere come al punto 1. Un passo.
+7. COPIE DEL JAVASCRIPT DELLE GEOMETRIE GIÀ SULLA SCHEDA GRAFICA (dopo il caricamento, `onUploadCallback` che lascia andare l'array). STIMATO: fino a −150 MB di memoria del JavaScript. Rischio ALTO non per l'immagine ma per il codice: clic sui monumenti, posa a terra, collaudo e chi rilegge le posizioni dopo il caricamento smetterebbero di funzionare; si fa solo maglia per maglia dove nessuno rilegge (per esempio le maglie dei monumenti fuse, non le istanze). Ultimo, e solo se l'iPhone continua a chiudersi dopo 1 e 6.
+8. Arrivo alle tappe: il modulo delle case costa 23-48 ms a 1x e 100-196 ms a 4x per arrivo (MISURATO), già spezzato sul tocco in pezzi da 6 ms. Da toccare solo se l'iPhone mostra fotogrammi lunghi dopo gli arrivi (`?misura=1`, colonna «oltre 100 ms»).
+
+Che cosa NON conviene fare adesso, sulle misure: abbassare i pixel o spegnere effetti, occlusione e veste al PC (su questa scheda pesano meno di 1,3 ms in tutto); toccare i gradini della qualità prima della misura sull'iPhone (lì, a novembre, il tempo seguiva i pixel: le decisioni sui pixel si prendono lì).
+
+### Costi già annotati qui sotto che NON vale la pena recuperare (per ora)
+
+- I mezzi millisecondi degli shader per pixel dei giri 4a, 4b, 4b bis, 4c (conci, tegole, giunti, croste, foglie col `discard`): su questa scheda tutti gli effetti per pixel insieme (veste, occlusione, effetti a tutto schermo, metà dei pixel) muovono 0,1-1,5 ms; la differenza dei singoli giri sta nel rumore. Si riprendono SOLO se l'iPhone, dove conta il pixel, li mostra con `?prova=cause` (righe «senza patina», «senza veste»).
+- Le crescite di triangoli dei giri di forma (+0,1/+0,5% l'una, terme, Sessorio, Palatino, basiliche): la geometria pesa, ma per massa (case e monumenti interi), non per i singoli giri; si recuperano col punto 5, non voce per voce.
+- I disegni in più di una unità (`RM.riquadri`, riserve 778, 997; una maglia per voce nuova): il processore del disegno costa 1-5 ms a 1x per 100-300 disegni; un disegno vale circa 0,02 ms. Non si inseguono uno per uno.
+- La compilazione dei programmi cresciuta del 6-16% (giri 4b, 4b bis): finisce dietro il velo col punto 4.
+- Il «+1,3 ms sopra il Palatino nell'800» al gradino «telefono»: qui non si separa dal rumore (scarto fra i giri fino a 1,5 ms); resta da guardare SOLO sull'iPhone.
+
+### Che cosa NON è stato misurato, e che cosa provare sull'iPhone
+
+- NON misurati: l'iPhone vero (tutto il banco è Edge su questo PC: la sua scheda grafica paga la geometria, l'iPhone a novembre pagava i pixel; il processore rallentato 4 volte è una stima, probabilmente troppo severa per un iPhone recente); la memoria grafica vera (WebGL non la dice: qui solo i byte delle geometrie nel JavaScript); la memoria di Safari e il punto in cui la pagina si chiude; l'«automatica» (Edge senza finestra si presenta con uno schermo di 800 x 600 e la pagina usa la regola dei telefoni); la carta dell'Impero e lo scorrimento della pagina (E: nessun indizio che pesino, non misurati); il caricamento in rete (qui file locali: in rete si aggiungono 1,8 MB compressi di script, circa 1-3 s su una buona linea mobile, STIMA); i gradini «alta» e «massima» a densità 2 e 3 al telefono; le scene animate (figure, corse) oltre l'800 fermo; il PC con la città a tutto schermo (qui la tela era di 308-339 mila pixel). Ogni numero è di una macchina sola, nella stessa sera, e i giri ripetuti mostrano scarti di 1-2 ms a camera ferma e fino a 11 ms con le ombre rifatte.
+- DA PROVARE SULL'IPHONE (l'utente), in quest'ordine, con Safari, telefono in carica e nessun'altra app aperta:
+  1. Aprire `https://angrisanidj.github.io/caduta-impero/?misura=1&qualita=telefono#800`, toccare la scheda «Roma», aspettare che sparisca il velo; toccare il bottone dello schermo intero (in basso a destra), poi quello della vista d'insieme, e NON toccare la città per 20 secondi; poi trascinare e pizzicare la città per 10 secondi; poi andare alla tappa del 330 con la linea del tempo e ripetere (20 secondi fermi, 10 di gesti). Toccare «Copia» nella riga in alto a sinistra e incollare il testo in chat.
+  2. Lo stesso con `?misura=1&qualita=massima#800` e poi con `?misura=1#800` (automatica): dice quanto costano i pixel della densità 3 e che cosa sceglie l'automatica.
+  3. Aprire `https://angrisanidj.github.io/caduta-impero/?prova=cause&qualita=telefono#800`, lasciare spuntati i casi proposti, avviare e non toccare il telefono fino alla tabella (alcuni minuti); «Copia» e incollare. Poi `?prova=cause&qualita=massima#800`.
+  4. Annotare se e quando la pagina si ricarica da sola o mostra «Si è verificato un problema» (dopo quante tappe, a quale qualità, con quali gesti): è la misura della memoria che qui non si può prendere.
+ `out/carica-*.json`, `out/log-A-*.txt`)
+
+Pagina aperta da zero in una scheda nuova (file locali senza cache, three.js dalla cache del profilo); i tempi sono i segni che la pagina stessa scrive fra un file e l'altro (`RM_carica.citta(...)` in `index.html`, intercettati da `registra.js`), in ms dall'inizio della navigazione. «Compilazione» = tempo passato dentro `linkProgram`/`getProgramParameter`/registri dei programmi (dove il browser aspetta la compilazione). PC due aperture, telefono una a 1x e una col processore rallentato 4 volte (STIMA per un telefono, non un iPhone).
+
+| tratto (file eseguiti) | PC 1x (due aperture) | telefono 1x | telefono 4x (stima) |
+|---|---|---|---|
+| carta disegnata (`dati.js`, `mappa-dati.js`, `mappa.js`) | 0,66 / 0,61 s | 0,63 s | 4,3 s |
+| terreno e luce (`roma-topo.js`, `base.js`, `costruttore.js`) | 0,23 / 0,29 | 0,25 | 1,1 |
+| MONUMENTI (`monumenti.js`, `nuclei.js`) | 5,20 / 6,09 | 3,10 | 12,9 |
+| mura e ponti (`mura.js`) | 0,34 / 0,47 | 0,11 | 0,5 |
+| CASE (`citta.js`) | 1,98 / 2,24 | 1,65 | 7,6 |
+| gente, eventi, ritratti, regia (`vita.js` … `pagina.js`) | 1,47 / 1,48 | 1,10 | 5,4 |
+| scene delle tappe (`scene-tappe.js`) | 1,58 / 1,58 | 1,22 | 5,5 |
+| resto e primo disegno della città | 0,24 / 0,31 | 1,05 | 1,8 |
+| CITTÀ SULLO SCHERMO | 11,7 / 13,1 s | 9,1 s | 39,1 s |
+| programmi al primo disegno, e il loro tempo di compilazione | 62 in 1,1 s / 60 in 1,2 s | 47 in 0,6 s | 54 in 0,6 s |
+| dieci secondi dopo: programmi, compilazione totale | 91, 1,6 s / 89, 4,4 s | 88, 1,7 s | 87, 1,4 s |
+| memoria del JavaScript (`usedJSHeapSize`) | 585-611 MB | 490-494 MB | 324-568 MB |
+
+Lettura: (1) la città si costruisce QUASI TUTTA nell'esecuzione degli script, prima del primo disegno: `monumenti.js` da solo è il 45% (5-6 s al PC, 3 s al telefono a 1x, circa 13 s stimati a 4x), poi le case (2 s), le scene delle tappe (1,2-1,6 s) e i moduli della gente e della regia (1,1-1,5 s). (2) La compilazione dei programmi al primo disegno pesa poco qui (0,6-1,2 s); il resto (fino a 88-91 programmi) si fa dopo, a pagina ferma (`RM.preparaTutto`, spento su Safari per iPhone). (3) Il collaudo dice «costruzione della pagina 26-35 s»: misura altro (Edge appena avviato, profilo nuovo, più il caricamento del suo `collaudo.js`); a macchina quieta e con three.js in cache la città è sullo schermo in 9-13 s. (4) La carta è sullo schermo dopo 0,6 s (4,3 s a 4x): chi apre la pagina vede subito qualcosa; è la città che si fa attendere. (5) La MEMORIA del JavaScript dopo il caricamento è di circa mezzo gigabyte: è il primo sospetto per le chiusure della pagina sull'iPhone (obiettivo 1 dell'utente), più dei tempi.
+
+### B. Fotogramma a pagina avviata (20:50-20:54; `out/fotogrammi-pc-media.json`, `out/fotogrammi-tel-telefono.json`)
+
+Due giri per configurazione, il secondo con anni e viste in ordine inverso; nei due numeri di ogni casella il primo è il giro 0, il secondo il giro 1. Viste: insieme = `MIS.cam([0,0,5,-200,255,470])` (quella del banco di novembre); Foro = 900 m a sud-sud-ovest, 32°; Palatino = dal Circo, 400 m a sud, 12°; terra = da via Sacra a 1,7 m d'altezza verso il Colosseo (18; 8) → (58; 30). Disegni e triangoli identici fra i giri (salvo un disegno): le differenze di tempo fra i giri sono il rumore della macchina (fino a 1,5 ms a camera ferma, fino a 11 ms con le ombre rifatte nell'800 insieme del PC).
+
+PC, «media», 308.125 pixel, 90 programmi:
+
+| anno e vista | scheda grafica ms | con la mappa delle ombre rifatta | processore del disegno ms | RM.frame ms | disegni | triangoli (migliaia) |
+|---|---|---|---|---|---|---|
+| 330 insieme | 11,2 / 10,2 | 18,4 / 16,9 | 5,3 / 2,6 | 3,7 / 4,0 | 300 / 301 | 2.040 |
+| 330 Foro | 6,7 / 6,7 | 15,6 / 15,6 | 1,9 / 1,4 | 3,0 / 3,0 | 160 / 161 | 1.189 |
+| 330 Palatino | 5,6 / 4,9 | 13,3 / 13,0 | 1,7 / 1,3 | 2,9 / 3,2 | 140 / 139 | 992 |
+| 330 terra | 7,0 / 7,4 | 15,3 / 15,9 | 1,1 / 1,6 | 3,2 / 3,4 | 127 / 128 | 1.320 |
+| 800 insieme | 14,3 / 14,1 | 31,8 / 20,5 | 4,9 / 4,5 | 2,3 / 2,5 | 289 | 2.833 |
+| 800 Foro | 13,0 / 11,0 | 22,0 / 18,4 | 5,7 / 1,7 | 2,9 / 2,1 | 210 | 1.775 |
+| 800 Palatino | 7,2 / 6,5 | 16,5 / 14,0 | 1,5 / 2,7 | 1,7 / 1,7 | 188 | 1.104 |
+| 800 terra | 9,1 / 8,6 | 17,2 / 19,3 | 1,5 / 1,7 | 1,9 / 1,8 | 173 | 1.789 |
+
+Telefono (393 x 852, densità 3, tocco, gradino «telefono»: tela a 1,5 pixel per punto, 752.742 pixel), 88 programmi; processore a 1x e, dopo la barra, col processore rallentato 4 volte (STIMA):
+
+| anno e vista | scheda grafica ms | con la mappa delle ombre rifatta | processore 1x / 4x, giro 0 ; giro 1 | RM.frame ms | disegni | triangoli (migliaia) |
+|---|---|---|---|---|---|---|
+| 330 insieme | 9,2 / 7,7 | 18,7 / 12,2 | 4,8 / 19,3 ; 2,0 / 11,7 | 1,6 / 1,3 | 179 / 180 | 1.163 |
+| 330 Foro | 8,0 / 6,5 | 15,0 / 13,5 | 1,7 / 15,8 ; 1,0 / 7,5 | 1,3 / 1,2 | 108 / 109 | 817 |
+| 330 Palatino | 6,7 / 6,0 | 14,3 / 13,0 | 1,0 / 12,2 ; 0,9 / 7,3 | 1,4 / 1,3 | 101 / 102 | 973 |
+| 330 terra | 7,6 / 6,9 | 15,0 / 14,4 | 0,9 / 6,9 ; 0,9 / 9,4 | 1,4 / 1,4 | 110 / 111 | 1.199 |
+| 800 insieme | 9,9 / 8,4 | 17,5 / 13,1 | 4,6 / 22,6 ; 1,4 / 13,3 | 1,3 / 1,0 | 177 | 1.504 |
+| 800 Foro | 9,3 / 8,6 | 16,1 / 14,8 | 1,1 / 7,2 ; 1,2 / 6,6 | 1,1 / 1,1 | 122 | 1.196 |
+| 800 Palatino | 8,5 / 7,2 | 18,0 / 13,5 | 0,9 / 15,4 ; 0,9 / 9,1 | 1,4 / 0,9 | 103 | 1.320 |
+| 800 terra | 9,4 / 8,9 | 17,1 / 15,2 | 0,9 / 6,0 ; 1,0 / 6,7 | 1,2 / 1,0 | 97 | 1.672 |
+
+Lettura: a camera ferma, su questa scheda grafica, nessuna vista supera i 16,7 ms (60 al secondo) né al PC né al gradino «telefono»: il caso peggiore è l'800 insieme (PC 14,1-14,3 ms, telefono 8,4-9,9). Il costo che rompe i 60 è la MAPPA DELLE OMBRE rifatta: +6 / +17 ms di scheda grafica (800 insieme al PC 20,5-31,8 ms), che si paga nei voli, negli arrivi e nei cambi d'anno (sul tocco al più una volta ogni 200 ms e solo a camera ferma da 180 ms; sul PC fino a 15 volte al secondo mentre la camera si muove). Il processore pesa nelle viste larghe (molti disegni): col processore rallentato 4 volte la vista d'insieme costa 12-23 ms per il solo disegno, più `RM.frame`. Il primo giro è quasi sempre più lento del secondo (riscaldamento: programmi, trame, cache).
+
+### C. A chi va il costo, 800, vista d'insieme (20:55-20:57; `out/cause-*.json`)
+
+Un gruppo alla volta nascosto SOLO durante il disegno (`scene.onBeforeRender`, come `js/prova-cause.js`), dalla console della pagina; stessa camera, un giro, con «tutto acceso» misurato in testa e in fondo. Differenze contro il più basso dei due «tutto»; lo scarto fra i due «tutto» (0,8 ms al PC, 1,9 al telefono) è il rumore: sotto 1 ms nulla è provato. «Senza gruppo» divisi per il file che li aggiunge alla scena (dalla pila al momento di `scene.add`): `mura.js` = mura, acquedotti, ponti; `scene-tappe.js` = figure e oggetti delle scene (quasi tutti spenti a scena ferma); `base.js` = alberi, verde, acqua e pezzi del suolo aggiunti dagli aiuti comuni.
+
+| che cosa si spegne | PC «media»: scheda grafica / con ombre rifatte, ms | PC disegni, triangoli (migliaia) | telefono: scheda grafica / con ombre rifatte, ms | telefono disegni, triangoli |
+|---|---|---|---|---|
+| nulla (tutto acceso) | 14,1 / 19,9 | 283, 2.799 | 8,9 / 13,2 | 177, 1.504 |
+| case e rovine (`citta`) | −5,3 / −6,2 | 218, 1.636 | −2,4 / −2,1 | 113, 774 |
+| monumenti | −5,7 / −8,1 | 132, 2.089 | −0,9 / −0,7 | 112, 1.297 |
+| mura, acquedotti, ponti (`mura.js`) | −1,3 / −2,4 | 260, 2.265 | −1,4 / −2,4 | 162, 1.219 |
+| tutto ciò che non ha gruppo | −1,5 / −2,9 | 230, 2.200 | −0,7 / −2,1 | 143, 1.170 |
+| gente, fumo, barche (`vita`) | +0,2 / +0,7 | 278, 2.788 | −0,4 / 0,0 | 171, 1.493 |
+| suolo | +0,1 / +1,1 | 281, 2.584 | −2,3 / −1,7 | 175, 1.384 |
+| strade e fiume | +2,0 / +7,1 (rumore) | 280, 2.753 | −1,0 / −1,1 | 174, 1.458 |
+| ombre spente (la luce non proietta) | −1,8 / −7,0 | uguali | −1,4 / −5,4 | uguali |
+| occlusione a 0 | −0,1 / +1,5 | uguali | −0,7 / −0,3 | uguali |
+| veste a 0 | −0,2 / −0,3 | uguali | −1,2 / −1,5 | uguali |
+| effetti a tutto schermo spenti | −0,5 / −0,6 | uguali | −1,3 / −1,3 | uguali |
+| metà dei pixel (scala 0,707) | +0,2 / −1,1 | uguali | −0,8 / −2,6 | uguali |
+| mappa delle ombre a metà lato | −0,1 / +1,3 | uguali | −0,8 / −1,1 | uguali |
+
+Gradini della qualità al PC, 800 insieme, stessa tela di 308.125 pixel della pagina (`RM.qualita.forza`, un giro; `out/gradini-pc-800-insieme.json`): scheda grafica bassa 11,0 ms, telefono 11,8, media 14,2, alta 16,6, massima 19,0; con le ombre rifatte 15,9 / 17,0 / 19,7 / 23,7 / 26,9; disegni 270-283, triangoli da 2,07 a 2,97 milioni. L'«automatica» non si è potuta misurare in modo utile qui: Edge senza finestra dà uno schermo di 800 x 600, quindi la pagina applica la regola dei telefoni anche al PC (`regola: "telefono"` in `RM.qualita.stato()`), e sul banco la scheda grafica è quella del PC.
+
+Gli altri anni al gradino «telefono» (un giro, `out/log-B2-tel.txt`): scheda grafica / con ombre rifatte / processore 4x, ms: 235 insieme 7,1 / 11,7 / 10,2; 235 Foro 6,0 / 13,1 / 5,5; 410 insieme 7,0 / 11,7 / 9,5; 410 Foro 7,2 / 14,4 / 7,7; 550 insieme 8,0 / 11,5 / 11,1; 550 Foro 8,0 / 13,5 / 8,6; 852 insieme 8,2 / 12,1 / 8,8; 852 Foro 8,2 / 14,1 / 12,7. Il caso peggiore resta l'800 (1,5 milioni di triangoli nell'insieme).
+
+Lettura (MISURATO su questa macchina, una scheda grafica da PC): la scheda grafica qui paga la GEOMETRIA, non i pixel: case e monumenti valgono insieme circa 11 ms dei 14 al PC; al telefono le case 2,4 ms e il suolo 2,3; metà dei pixel, occlusione, veste ed effetti spostano meno di 1,3 ms. La mappa delle ombre rifatta costa 5,4-7 ms da sola. ATTENZIONE: sull'iPhone vero (28 novembre, tabelle dell'utente) il tempo seguiva i PIXEL (circa 9 ms fissi più 10 ms per milione di pixel): lì l'ordine può essere un altro, e qui non si può misurare.
+
+SECONDO GIRO, 21:13-21:17, due passate a ordine rovesciato (`out/cause-*-800-insieme.json`; il primo giro è in `out/giro1/`): al PC si ripete tutto entro mezzo millisecondo: case −5,1 / −5,1 (con ombre rifatte −5,4 / −5,4), monumenti −4,9 / −4,9 (−6,4 / −7,8), mura e acquedotti −1,3 / −1,9, ombre spente −1,0 / −1,6 (−6,2 / −7,0); scene delle tappe, eventi, verde, occlusione, veste, effetti, pixel e lato della mappa delle ombre entro ±1 (una lettura isolata di +9 ms con la gente spenta è rumore: alla seconda passata −0,1). Al telefono il rumore è più largo (il primo «tutto» 12,2 ms contro 8,3 alla fine): case −0,9 / −1,9 (−2,4 / −2,5), monumenti −0,8 / −2,1 (−3,6 / −5,4), mura −0,9, suolo −0,4 / −0,7, ombre spente −3,4 / −5,1 con le ombre rifatte; il resto entro ±1. Si confermano quindi tre voci: CASE e MONUMENTI per la geometria, la MAPPA DELLE OMBRE quando si rifà; gli effetti per pixel su questa scheda non si separano dal rumore.
+
+Al telefono, 800 Foro (dove i monumenti riempiono lo schermo; «tutto» 9,4-10,6 ms): monumenti −4,4 / −7,7 con le ombre rifatte (86 disegni invece di 122); case −1,2 / −3,3; mura −1,3; ombre spente −1,8 / −6,3; effetti spenti −1,5; metà dei pixel −0,9 / −2,7; il resto entro il rumore. Da vicino al Foro il costo è dello shader dei monumenti (degrado, patina, conci), da lontano della quantità di case e monumenti.
+
+### D. Memoria (21:01-21:02; `out/memoria-*.json`)
+
+Dopo `gc()` (Edge avviato con `--expose-gc`), nella pagina avviata: geometrie tenute vive dal programma (agganciate con `WeakRef` a ogni `BufferGeometry` creata, `registra.js`), quelle che stanno in una maglia della scena e quelle no, byte dei loro attributi e indici (memoria del JavaScript; la scheda grafica ne tiene una seconda copia per quelle disegnate almeno una volta).
+
+| | PC «media», 330 | PC, 800 | telefono, 330 | telefono, 800 |
+|---|---|---|---|---|
+| geometrie create durante il caricamento | 89.830 | 90.401 | 73.094 | 73.339 |
+| geometrie vive | 1.640 (273 MB) | 1.963 (278 MB) | 1.359 (210 MB) | 1.452 (211 MB) |
+| di cui nella scena | 1.187 (221 MB) | 1.508 (227 MB) | 905 (180 MB) | 996 (181 MB) |
+| vive ma fuori dalla scena (scambi per anno, rovine, scene) | 453 (52 MB) | 455 (52 MB) | 454 (30 MB) | 456 (30 MB) |
+| matrici delle istanze | 10 MB | 11 MB | 10 MB | 10 MB |
+| monumenti (gruppo `monumenti`, in scena) | 94 MB | 95 MB | 66 MB | 67 MB |
+| suolo / strade / case / gente | 8,5 / 2,7 / 4,2 / 4,1 MB | 8,5 / 2,7 / 9,0 / 4,1 MB | 4,3 / 2,7 / 2,0 / 4,6 MB | 4,3 / 2,7 / 2,9 / 4,6 MB |
+| `renderer.info`: geometrie, trame, programmi | 763, 45, 91 | 783, 45, 91 | 612, 43, 88 | 627, 43, 88 |
+| memoria del JavaScript dopo `gc()` | 507 MB (622 riservati) | 391 MB (484) | 431 MB (536) | 327 MB (411) |
+
+Divisione per file al PC nell'800 (`out/log-D2-pc.txt`, una lettura): `scene-tappe.js` 596 geometrie, 120 MB (le figure e gli oggetti delle scene delle tappe, costruiti all'apertura e tenuti in scena spenti); monumenti 95 MB; case 9; suolo 8,5; mura, acquedotti e ponti 5,8; gente 4,1; strade 2,7; eventi 1,1; verde e aiuti di `base.js` 0,7.
+
+Lettura: (1) le 73-90 mila geometrie create durante il caricamento (il `Costruttore` ne crea una per pezzo e poi le fonde) diventano spazzatura, ma il raccoglitore pesa poco (0,3 s su 11,6 nel profilo qui sotto): il tempo sta altrove. (2) Le geometrie vive pesano 210-280 MB nel JavaScript, più la copia nella scheda grafica: sull'iPhone vuol dire circa mezzo gigabyte fra le due copie, al limite di ciò che Safari concede a una scheda; i monumenti ne sono un terzo e più. (3) Le geometrie per altri anni (scambi `CAR_ROV`, `DIO_ROV`, `TITO_ROTTA`, rovine del Palatino e del Sessorio, scene) valgono 30-52 MB, il 15-19%: non sono la parte grossa. (4) La voce più grossa NON si vede a scena ferma: le scene delle tappe (120 MB, più dei monumenti) stanno in memoria tutta la visita, anche quando la tappa non è quella aperta.
+
+### A bis. Dove va il processore nel caricamento (profilo del processore, PC 1x, campioni ogni 0,5 ms, una apertura; `profilo.mjs`, `out/profilo-pc-1x.json`)
+
+Tempo proprio per file, 11,6 s in tutto: three.js 3,0 s (seconda apertura, con il sorgente letto dal protocollo di debug: «Jr» = la costruzione dei programmi della scheda grafica, `WebGLProgram`, 0,93 s, cioè la compilazione dei ~60 programmi del primo disegno; `Float32BufferAttribute` da liste di numeri 0,39 s; `toNonIndexed` 0,18 s; `Vector3.applyMatrix4` 0,07 s), `base.js` 2,6 s, `costruttore.js` 1,3, `citta.js` 1,1, `vita.js` 1,0, `monumenti.js` 0,8, `mappa.js` 0,5, compilazione e altro del browser 0,35, raccolta della spazzatura 0,3, `scene-tappe.js` 0,3. Le funzioni più care sono INTERROGAZIONI DI LUOGO ripetute centinaia di migliaia di volte: `suVicolo` (`vita.js`) 0,47 s, `RM.dZona` 0,41, `inv` (dodici passi di Newton in `RM.hSuolo`, `base.js` riga 620) 0,41, `distAcqua` 0,30, `inCasa` (`citta.js`) 0,21, `zonaFino` 0,13, `RM.distLinea` 0,12, `RM.dentroMura` 0,12, `RM.h` 0,10, `distSeg` 0,09: circa 2,4 s, un quinto del caricamento. Poi `C.geo` del `Costruttore` 0,52 s, `C.tri` 0,16, `RM.togliFondiDoppi` 0,10. Il «monumenti 5-6 s» della tabella A è quindi soprattutto lavoro di three.js e di `base.js` chiamato da `monumenti.js` (posare a terra, quote, fondere), non il codice di `monumenti.js`.
+
+### A ter. Arrivo a una tappa (cambio d'anno; `out/arrivo-tel-*.json`)
+
+Al telefono, `RM_pagina.anno(y)` chiamato dalla console (tutto in una volta: nella pagina vera, sul tocco, l'arrivo si spezza in pezzi da 6 ms per fotogramma con `avanzaArrivo`): 300→800 73 ms (4x: 290), 800→330 59 (220), 330→852 50 (176), 852→410 39 (248), 410→800 36 (197). Il modulo più caro è quello delle case (`citta.js` riga 1981): 23-48 ms a 1x, 100-196 a 4x; poi `modVita` 3-7 (17-36), `modMura` 2-8 (13-23), `modVerde`, `modStato`. Sul tocco questo costo diventa 6-30 fotogrammi di lavoro dopo ogni arrivo, non un fermo.
+
 ## Giro B, seconda metà (5 dicembre 2026): parco del Sessorio e horti di Domizia
 
 - **Che cosa**: sul banco da telefono (393 x 852, densità 3, gradino «telefono», anno 300) la vista d'insieme disegna 1.365.122 triangoli contro 1.313.681 di prima (+3,9%), con gli stessi 176 disegni.
