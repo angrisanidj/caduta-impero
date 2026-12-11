@@ -1308,6 +1308,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: le sale della fronte nord-est e della fila sud-ovest sono blocchi coi tetti a schema, la sala ovale non si vede ovale (1021); dove i tetti sono letti e dove no, e la tavola delle coperture di Paulin non ancora trovata (1028); la cupola delle sale ottagone è a schema (1022); alcune sale stanno da 1 a 4,5 metri dai posti della pianta, il muro nord-est della piscina è un'ipotesi di Paulin (1023); mancano la sala col frontone in fondo alla palestra, le statue, i forni (1024); negli anni tardi le terrazze si coprono di verde e i portici non perdono il tetto (1025); un caso del collaudo da capire (1026). Il recinto, le esedre, la cisterna e gli ingressi sono ancora quelli di prima.
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle sale nuove (1027).
 
+## 153. Le terme di Diocleziano: il recinto sui lati nord-est, sud-est e nord-ovest (11 dicembre)
+
+- **Che cosa è cambiato**: tre lati del recinto seguono la pianta di Paulin. Sul lato nord-est il muro diritto è 22 metri più dentro, sulla traccia vista da Paulin; fuori sporgono quattro esedre (per parte un cortile con un portico curvo e un'esedra coi sedili), coi dorsi sui resti di oggi; dentro corre un portico di colonne con la terrazza. Sui fianchi ci sono due esedre per parte, aperte verso il giardino dietro una fila di colonne, e quattro sale che sporgono dal muro; il fianco nord-ovest è a specchio del sud-est. Il muro è alto 20 metri. Le esedre sono scoperte, come dice la legenda di Paulin.
+- Dove: dall'alto dai lati nord-est, sud-est e nord-ovest (330, 550, 800, 852); a piombo; da terra lungo la via del lato sud-est (verso porta Viminale), da fuori del lato nord-est e del lato nord-ovest; dentro il giardino lungo il portico nord-est e davanti a un'esedra del fianco; al telefono.
+- Non a posto: una sezione di Paulin mostra una mezza cupola dove la legenda dice cortile all'aperto (1030); il fianco nord-ovest è a specchio e il colonnato lungo i fianchi non è fatto (1031); le facce di fuori sono muri lisci con due cornici, perché nessuna tavola le mostra, e da terra lungo la via i fianchi sembrano più spogli di prima (1032); il muro del lato nord-est è continuo, senza aperture verso le esedre, e il portico ha la metà delle colonne della pianta (1029); negli anni tardi gli alberi stanno in posti diversi da prima e uno cresce sotto il portico (1033). Restano da fare la grande esedra, la cisterna e le porte.
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle parti nuove (1035).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

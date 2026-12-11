@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T14:28:26.886Z",
- "commit": "35677eb",
- "costruzione_ms": 29847,
+ "quando": "2026-12-11T15:19:26.933Z",
+ "commit": "244e585",
+ "costruzione_ms": 26498,
  "anni": {
   "235": {
    "anno": 235,
@@ -985,7 +985,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -1147,7 +1147,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -4482,7 +4482,7 @@
        "z": -1382.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (172 m)"
+       "dove": "Terme di Diocleziano (171 m)"
       },
       {
        "punti": 1,
@@ -5594,7 +5594,7 @@
        "z": -1189.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (316 m)"
+       "dove": "Terme di Diocleziano (315 m)"
       },
       {
        "punti": 1,
@@ -5602,7 +5602,7 @@
        "z": -1296,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (215 m)"
+       "dove": "Terme di Diocleziano (214 m)"
       },
       {
        "punti": 1,
@@ -5618,7 +5618,7 @@
        "z": -1335.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (189 m)"
+       "dove": "Terme di Diocleziano (188 m)"
       },
       {
        "punti": 1,
@@ -5954,7 +5954,7 @@
        "z": -1022.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (362 m)"
+       "dove": "Terme di Diocleziano (361 m)"
       },
       {
        "punti": 1,
@@ -6034,7 +6034,7 @@
        "z": -1400.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (174 m)"
+       "dove": "Terme di Diocleziano (173 m)"
       },
       {
        "punti": 1,
@@ -6226,7 +6226,7 @@
        "z": -1109.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (411 m)"
+       "dove": "Terme di Diocleziano (410 m)"
       },
       {
        "punti": 1,
@@ -6282,7 +6282,7 @@
        "z": -1171.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (336 m)"
+       "dove": "Terme di Diocleziano (335 m)"
       },
       {
        "punti": 1,
@@ -6546,7 +6546,7 @@
        "z": -1144.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (368 m)"
+       "dove": "Terme di Diocleziano (367 m)"
       },
       {
        "punti": 1,
@@ -6922,7 +6922,7 @@
        "z": -1408.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (173 m)"
+       "dove": "Terme di Diocleziano (172 m)"
       },
       {
        "punti": 1,
@@ -7358,12 +7358,12 @@
       }
      ],
      "perMille": {
-      "fuori": 90,
+      "fuori": 89,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47658
+     "figure": 47668
     },
     "dati.monumenti": {
      "n": 1,
@@ -7382,16 +7382,16 @@
     }
    },
    "tempi": {
-    "prepara": 2604,
-    "strade": 794,
-    "piani": 219,
+    "prepara": 1895,
+    "strade": 822,
+    "piani": 255,
     "acquedotti": 17,
-    "appoggio": 142,
-    "scale": 112,
-    "ingressi": 89,
-    "ingombri": 814,
-    "facce": 267,
-    "gente": 356
+    "appoggio": 139,
+    "scale": 104,
+    "ingressi": 91,
+    "ingombri": 767,
+    "facce": 255,
+    "gente": 273
    },
    "dati": {
     "tappe": 59,
@@ -7412,7 +7412,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 6191
+   "ms": 5322
   },
   "300": {
    "anno": 300,
@@ -8396,7 +8396,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -8558,7 +8558,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -12860,7 +12860,7 @@
        "z": -1189.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (316 m)"
+       "dove": "Terme di Diocleziano (315 m)"
       },
       {
        "punti": 1,
@@ -12868,7 +12868,7 @@
        "z": -1296,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (215 m)"
+       "dove": "Terme di Diocleziano (214 m)"
       },
       {
        "punti": 1,
@@ -12884,7 +12884,7 @@
        "z": -1335.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (189 m)"
+       "dove": "Terme di Diocleziano (188 m)"
       },
       {
        "punti": 1,
@@ -13180,7 +13180,7 @@
        "z": -1055.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (328 m)"
+       "dove": "Terme di Diocleziano (327 m)"
       },
       {
        "punti": 1,
@@ -13244,7 +13244,7 @@
        "z": -1331.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (193 m)"
+       "dove": "Terme di Diocleziano (192 m)"
       },
       {
        "punti": 1,
@@ -13428,7 +13428,7 @@
        "z": -1359.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (178 m)"
+       "dove": "Terme di Diocleziano (177 m)"
       },
       {
        "punti": 1,
@@ -13492,7 +13492,7 @@
        "z": -1116.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (401 m)"
+       "dove": "Terme di Diocleziano (400 m)"
       },
       {
        "punti": 1,
@@ -13764,7 +13764,7 @@
        "z": -1089.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (435 m)"
+       "dove": "Terme di Diocleziano (434 m)"
       },
       {
        "punti": 1,
@@ -13996,7 +13996,7 @@
        "z": -974.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (411 m)"
+       "dove": "Terme di Diocleziano (410 m)"
       },
       {
        "punti": 1,
@@ -14808,16 +14808,16 @@
     }
    },
    "tempi": {
-    "prepara": 1299,
-    "strade": 715,
-    "piani": 145,
-    "acquedotti": 10,
-    "appoggio": 105,
-    "scale": 121,
-    "ingressi": 52,
-    "ingombri": 642,
-    "facce": 268,
-    "gente": 241
+    "prepara": 1644,
+    "strade": 914,
+    "piani": 285,
+    "acquedotti": 16,
+    "appoggio": 138,
+    "scale": 167,
+    "ingressi": 59,
+    "ingombri": 635,
+    "facce": 253,
+    "gente": 164
    },
    "dati": {
     "tappe": 59,
@@ -14838,7 +14838,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4084
+   "ms": 4965
   },
   "410": {
    "anno": 410,
@@ -15841,7 +15841,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -16003,7 +16003,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -18696,13 +18696,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -18736,6 +18729,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -18838,13 +18838,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -18878,6 +18871,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -18952,7 +18952,7 @@
      ]
     },
     "gente": {
-     "n": 58,
+     "n": 55,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -19102,19 +19102,19 @@
       },
       {
        "punti": 1,
-       "x": 845.7,
-       "z": -1313.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (90 m)"
-      },
-      {
-       "punti": 1,
        "x": -1071.4,
        "z": 1361.7,
        "che": "fuori",
        "quanto": 1,
        "dove": "Emporio e Porticus Aemilia (57 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1052.7,
+       "z": 1330.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Emporio e Porticus Aemilia (35 m)"
       }
      ],
      "tuttiCasi": [
@@ -19264,14 +19264,6 @@
       },
       {
        "punti": 1,
-       "x": 845.7,
-       "z": -1313.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (90 m)"
-      },
-      {
-       "punti": 1,
        "x": -1071.4,
        "z": 1361.7,
        "che": "fuori",
@@ -19312,7 +19304,7 @@
       }
      ],
      "perMille": {
-      "fuori": 58,
+      "fuori": 55,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -19336,16 +19328,16 @@
     }
    },
    "tempi": {
-    "prepara": 1443,
-    "strade": 899,
-    "piani": 284,
-    "acquedotti": 13,
-    "appoggio": 119,
-    "scale": 111,
-    "ingressi": 71,
-    "ingombri": 709,
-    "facce": 194,
-    "gente": 161
+    "prepara": 1438,
+    "strade": 576,
+    "piani": 232,
+    "acquedotti": 12,
+    "appoggio": 114,
+    "scale": 105,
+    "ingressi": 52,
+    "ingombri": 529,
+    "facce": 234,
+    "gente": 171
    },
    "dati": {
     "tappe": 59,
@@ -19360,13 +19352,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191081,
+    "triangoli": 2195661,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4673
+   "ms": 4121
   },
   "550": {
    "anno": 550,
@@ -20353,7 +20345,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -20515,7 +20507,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -23464,13 +23456,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -23497,6 +23482,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -23606,13 +23598,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -23639,6 +23624,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -24313,16 +24305,16 @@
     }
    },
    "tempi": {
-    "prepara": 1201,
-    "strade": 554,
-    "piani": 173,
+    "prepara": 1117,
+    "strade": 655,
+    "piani": 161,
     "acquedotti": 10,
-    "appoggio": 108,
-    "scale": 85,
-    "ingressi": 66,
-    "ingombri": 527,
-    "facce": 196,
-    "gente": 16
+    "appoggio": 98,
+    "scale": 54,
+    "ingressi": 84,
+    "ingombri": 496,
+    "facce": 242,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -24337,13 +24329,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2801644,
+    "triangoli": 2806236,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3535
+   "ms": 3474
   },
   "800": {
    "anno": 800,
@@ -25330,7 +25322,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -25492,7 +25484,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -28572,13 +28564,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -28605,6 +28590,13 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -28714,13 +28706,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -28747,6 +28732,13 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -29605,16 +29597,16 @@
     }
    },
    "tempi": {
-    "prepara": 1334,
-    "strade": 618,
+    "prepara": 1828,
+    "strade": 676,
     "piani": 178,
-    "acquedotti": 9,
-    "appoggio": 107,
-    "scale": 84,
-    "ingressi": 63,
-    "ingombri": 595,
-    "facce": 246,
-    "gente": 29
+    "acquedotti": 15,
+    "appoggio": 119,
+    "scale": 89,
+    "ingressi": 84,
+    "ingombri": 624,
+    "facce": 206,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -29629,13 +29621,13 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3051982,
+    "triangoli": 3056526,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4042
+   "ms": 4680
   },
   "852": {
    "anno": 852,
@@ -30631,7 +30623,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -30793,7 +30785,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (438 m)"
+       "dove": "Terme di Diocleziano (437 m)"
       },
       {
        "punti": 1,
@@ -33962,13 +33954,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -33995,6 +33980,13 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -34104,13 +34096,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 966.3,
-       "z": -1286.4,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -34137,6 +34122,13 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 1010.2,
+       "z": -1286.8,
+       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -35339,16 +35331,16 @@
     }
    },
    "tempi": {
-    "prepara": 1385,
-    "strade": 586,
-    "piani": 164,
+    "prepara": 1299,
+    "strade": 604,
+    "piani": 153,
     "acquedotti": 12,
-    "appoggio": 124,
-    "scale": 57,
-    "ingressi": 53,
-    "ingombri": 701,
-    "facce": 206,
-    "gente": 22
+    "appoggio": 105,
+    "scale": 59,
+    "ingressi": 70,
+    "ingombri": 523,
+    "facce": 232,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -35363,18 +35355,18 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 3047984,
+    "triangoli": 3052576,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4187
+   "ms": 4033
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12761,
+  "ms": 12460,
   "errori": 0,
   "testi": []
  },

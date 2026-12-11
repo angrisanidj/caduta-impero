@@ -1096,15 +1096,72 @@ function corpoDiocleziano(B){
     if(s>0){ B.aperture(XE,-.3,XE,-3.6,3,.2,.9,.5).aperture(XE,3.3,XE,.9,2,.2,.9,.5).aperture(XE,-.3,XE,-3.6,3,1.3,.45,.35).aperture(XE,3.3,XE,.9,2,1.3,.45,.35); }
     else { B.aperture(-XE,-3.6,-XE,-.3,3,.2,.9,.5).aperture(-XE,.9,-XE,3.3,2,.2,.9,.5).aperture(-XE,-3.6,-XE,-.3,3,1.3,.45,.35).aperture(-XE,.9,-XE,3.3,2,1.3,.45,.35); } }
 }
+/* Il recinto delle terme di Diocleziano sui lati nord-est, sud-est e nord-ovest (11 dicembre 2026, terme, giro 2, passo 2.7; fascicolo src/testi/dossier/terme-e-vie.md,
+   «Diocleziano, interno e recinto sulla pianta di Paulin», punti 4 e 5, tabella B 1-2). Coordinate del recinto (lx verso sud-est, lz verso sud-ovest; 1 = 10 m).
+   LATO NORD-EST (Paulin tav. I-II, rilevato, e i contorni di OpenStreetMap 112662763 e 112662764): il muro diritto sta a lz -13,63, non sulla faccia di prima (-15,83);
+   fuori sporgono, a specchio sull'asse, il cortile a portico curvo XXIV (lx ±7,2..11,8) e l'esedra XXVI (lx ±12,0..15,6), coi dorsi a -15,75; le stanze II e XXV a lx ±5,2..7,2;
+   i blocchi d'angolo XXVII; dentro, il portico di colonne a lz -12,4 (Paulin, restituito). LATI SUD-EST E NORD-OVEST (Paulin restituito; rilevato a pezzi sul lato sud-est):
+   muro a lx ±16,95 (Paulin 16,85 a sud-est e 17,1 a nord-ovest: le due letture sono le facce di un muro di 2,5 m); due esedre per lato coi centri a lz -8,42 e 8,94 e raggio
+   15,5 m, aperte verso il giardino dietro una fila di colonne; quattro sale rettangolari XXVII sporgenti fino a lx ±18,1. Il lato nord-ovest è a specchio del sud-est.
+   Legenda di Paulin: XXIV «cour bordée d'un portique», XXVI «exedra, salle de réunion en plein air et garnie de bancs», XXVII «salles de jeux, buvettes, boutiques»: le
+   esedre sono scoperte, coi sedili lungo il muro. ALTEZZE (tav. XIII-XIV, scala letta, ±2 m; la rovina di oggi arriva a 17-19 m): muro 20 m, esedre e stanze 19,5, sale
+   sporgenti 19,5 con la copertura piana (la sala tagliata ai capi della sezione di mezzo), portico 10,5 m con la terrazza (sezione in basso). Schema, detto in scheda: le due
+   cornici del muro di fuori prese dal dorso dell'esedra in rovina (tav. III-IV), il numero delle colonne, le aperture verso il giardino, il tetto piano dei blocchi.
+   Le porte NON ci sono: muro continuo (le porte di Paulin, I e XXV, nessuno scavo le ha trovate: passo dopo). */
+function recintoDiocleziano(B){
+  var M=P.mattone, T=P.travertino, tel=RM.piccolo, ZW=-13.63, XW=16.95, SW=.25, H=2.0, HS=1.95, ZI=ZW+SW/2, ZO=ZW-SW/2, XI=XW-SW/2, XO=XW+SW/2, EZ=[-8.42,8.94], RE=1.55, k, i;
+  var SALE=[[-12.6,-11.5],[-4.5,-2.85],[-.36,1.17],[3.53,5.2]], FASCE=[.95,1.35];      // le quattro sale sporgenti per lato (Paulin corretto, punto 4); le due cornici del muro di fuori (dorso dell'esedra in rovina, tav. III-IV: a circa metà e tre quarti dell'altezza)
+  function pavimento(pr,y,col){ var cx=0, cz=0, j; pr.forEach(function(p){ cx+=p[0]; cz+=p[1]; }); cx/=pr.length; cz/=pr.length;      // un ventaglio piano sotto un profilo convesso, chiuso dalla corda
+    for(j=0;j<pr.length;j++){ var p=pr[j], q=pr[(j+1)%pr.length]; B.tri([cx,y,cz],[p[0],y,p[1]],[q[0],y,q[1]],col); } }
+  function muroCurvo(cx,cz,rx,rz,a0,a1,h,fasce){ var n=tel?8:12, t=SW/2, sp=function(dx,dz){ return RM.ellisse(rx+dx,rz+dz,n,a0,a1).map(function(p){ return [cx+p[0],cz+p[1]]; }); };      // muro curvo spesso 2,5 m, con le cornici sulla faccia di fuori
+    var po=sp(t,t), pi=sp(-t,-t); B.striscia(po,0,po,h,M,false).striscia(pi,0,pi,h,M,false).striscia(pi,h,po,h,M,false);
+    if(fasce) FASCE.forEach(function(y){ var pf=sp(t+.005,t+.005); B.striscia(pf,y,pf,y+.04,T,false); });      // la cornice: una fascia 5 cm fuori dal muro (solo la faccia davanti: il peso)
+    return pi; }
+  function muroDritto(x0,z0,x1,z1,h,fuori){ var lx=Math.abs(x1-x0), lz=Math.abs(z1-z0), cx=(x0+x1)/2, cz=(z0+z1)/2;      // un tratto di muro diritto lungo x (lz 0) o lungo z, con le cornici sulla faccia di fuori (fuori: verso di essa, ±1)
+    if(lz<.01){ B.scatola(lx,h,SW,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(lx,.04,.06,cx,y,cz+fuori*SW/2,T); }); }
+    else { B.scatola(SW,h,lz,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(.06,.04,lz,cx+fuori*SW/2,y,cz,T); }); } }
+  function blocco(x0,x1,z0,z1,h){ B.scatola(x1-x0,h,z1-z0,(x0+x1)/2,0,(z0+z1)/2,M).scatola(x1-x0,.02,z1-z0,(x0+x1)/2,h,(z0+z1)/2,P.cocci); }      // un corpo murato col tetto piano di cocciopesto (la tinta è una scelta nostra)
+  /* 1. IL LATO NORD-EST: muro continuo da un blocco d'angolo all'altro, alto 20 m */
+  muroDritto(-16.9,ZW,16.9,ZW,H,-1);
+  for(k=-1;k<=1;k+=2){
+    var p24=muroCurvo(k*9.5,ZW,2.175,1.995,PI,2*PI,HS,true);      // XXIV, il cortile a portico curvo: muro sul dorso a lz -15,75 (OSM 112662764)
+    pavimento(p24,.07,P.prato);      // il fondo a 70 cm, come il prato del giardino (a 20 cm il collaudo lo leggeva come una faccia sul suolo)
+    var pc=RM.ellisse(1.55,1.35,tel?4:6,PI*1.08,PI*1.92).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });      // il portico curvo: colonne su un giro più stretto del muro (posto e numero: schema)
+    pc.forEach(function(p){ B.colonne(p[0],p[1],p[0],p[1],1,.95,.06); });
+    var pr1=RM.ellisse(2.05,1.87,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; }), pr0=RM.ellisse(1.45,1.25,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });
+    B.striscia(pr0,.95,pr1,.95,P.cocci,false).striscia(pr0,.88,pr0,.95,P.cocci,false);      // la terrazza del portico curvo, a 9,5 m (altezza: schema, come il portico del lato)
+    var p26=muroCurvo(k*13.8,ZW,1.675,1.995,PI,2*PI,HS,true);      // XXVI, l'esedra scoperta: muro sul dorso a lz -15,75 (OSM 112662763)
+    pavimento(p26,.07,P.prato);
+    var ps=RM.ellisse(1.42,1.74,tel?8:12,PI,2*PI).map(function(p){ return [k*13.8+p[0],ZW+p[1]]; });
+    B.striscia(ps,.12,p26,.12,T,false).striscia(ps,0,ps,.12,T,false);      // il sedile lungo il muro curvo («garnie de bancs»: misure nostre)
+    blocco(k>0?5.2:-7.2,k>0?7.2:-5.2,-14.6,ZW,1.9);      // le stanze II e XXV (guardiani, ingresso del cortile), sporgenti fino a lz -14,6
+    blocco(k>0?16.3:-17.4,k>0?17.4:-16.3,-15.4,-13.0,2.05); }      // i blocchi d'angolo XXVII
+  /* il portico lungo il lato, dentro: colonne a lz -12,4 (Paulin, restituito), alto 10,5 m con la terrazza (tav. XIII-XIV, sezione in basso); la terrazza è a pezzi, uno per
+     colonna, e cade con la sua colonna quando il degrado la toglie */
+  (function(){ var n=tel?20:38, x0=-16.5, x1=16.5, hc=1.05, q, xa, xb; B.colonne(x0,-12.4,x1,-12.4,n,hc,.06); var id=B.ultimaFila;
+    for(q=0;q<n;q++){ xa=q?x0+(x1-x0)*(q-.5)/(n-1):-16.9; xb=q<n-1?x0+(x1-x0)*(q+.5)/(n-1):16.9; B.fc=id?id+q+1:0;
+      B.scatola(xb-xa,.08,1.3,(xa+xb)/2,hc,-12.95,P.cocci); } B.fc=0; })();      // da lz -13,6 (dentro il muro) a -12,3
+  /* 2. I LATI SUD-EST (k 1) E NORD-OVEST (k -1): muro a lx ±16,95, due esedre aperte, quattro sale sporgenti */
+  for(k=-1;k<=1;k+=2){ var X=k*XW, a0=k>0?-PI/2:PI/2, a1=k>0?PI/2:PI*1.5;
+    var tratti=[[-13.2,EZ[0]-RE],[EZ[0]+RE,EZ[1]-RE],[EZ[1]+RE,14.75]];      // dall'angolo nord-est alla rotonda dell'angolo sud (o ovest), interrotto dalle due esedre
+    tratti.forEach(function(t){ muroDritto(X,t[0],X,t[1],H,k);
+      var n=Math.max(1,Math.round((t[1]-t[0])/1.6)); if(k>0) B.aperture(XI,t[0],XI,t[1],n,.2,.8,.5); else B.aperture(-XI,t[1],-XI,t[0],n,.2,.8,.5); });      // verso il giardino, vani ad arco (a schema, come prima)
+    SALE.forEach(function(q){ blocco(k>0?XW:-18.1,k>0?18.1:-XW,q[0],q[1],HS); });      // le sale XXVII sporgenti, col tetto piano (la sala tagliata ai capi della sezione di mezzo, tav. XIII-XIV)
+    EZ.forEach(function(c){ var pe=muroCurvo(X,c,RE,RE,a0,a1,HS,true);      // le esedre XXVI, scoperte
+      pavimento(pe,.07,P.prato); B.quad([X,0,c-RE+.13],[X,0,c+RE-.13],[X,.07,c+RE-.13],[X,.07,c-RE+.13],P.prato);      // il fondo e il suo orlo sulla corda
+      var ps=RM.ellisse(RE-.25,RE-.25,tel?8:12,a0,a1).map(function(p){ return [X+p[0],c+p[1]]; });
+      B.striscia(ps,.12,pe,.12,T,false).striscia(ps,0,ps,.12,T,false);      // il sedile lungo il muro curvo
+      B.colonne(X,c-1.3,X,c+1.3,tel?3:5,1.0,.06);      // la fila di colonne sulla corda (i punti della pianta di Paulin; numero: schema)
+      var id=B.ultimaFila, nq=tel?3:5;
+      for(var q=0;q<nq;q++){ var z0=q?c-1.3+2.6*(q-.5)/(nq-1):c-1.6, z1=q<nq-1?c-1.3+2.6*(q+.5)/(nq-1):c+1.6; B.fc=id?id+q+1:0; B.scatola(.14,.1,z1-z0,X,1.0,(z0+z1)/2,P.marmo); } B.fc=0; }); }      // l'architrave sopra le colonne, a pezzi; i due capi entrano nel muro
+}
 function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2 (posto e sagoma; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, posto del corpo e del recinto», tabella per chi costruisce): recinto fra gli assi dei muri 339,6 x 309,6 m (prima 356 x 316, Platner), rotonde d'angolo sui resti (San Bernardo e via del Viminale), corpo 244 x 140,5 m col caldario di 69 x 34 m che sporge 28 m (prima 280 x 160), spostato verso la piazza. Le sale dentro il corpo, la forma delle esedre e la cisterna NON sono ancora rifatte (passi 2 e 3) */
   var L=33.96, Pd=30.96, a=1.5, s=.7, ex=7.5, ez=4.2, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
-  B.scatola(L-1,.08,Pd-1,0,0,0,P.prato);
-  arcato(B,L,a,s,0,0,-Pd/2,P.mattone,1,Math.round(L/1.6));
+  B.scatola(L-1,.08,28.505,0,0,.7325,P.prato);      // passo 2.7: il prato comincia dentro il muro del lato nord-est (lz -13,52; prima -14,98, e passava fuori dal muro nuovo)
+  recintoDiocleziano(B);      // passo 2.7: i lati nord-est, sud-est e nord-ovest sulla pianta di Paulin (prima un muro ad arcate sulla faccia di -15,83 e un'esedra piccola per fianco)
   muroTerme(B,-L/2,Pd/2,-ex,Pd/2,a,s); muroTerme(B,ex,Pd/2,L/2,Pd/2,a,s);
   esedraTerme(B,0,Pd/2,ex,ez,0,PI,a+1,P.mattone,false); gradiTeatro(B,0,Pd/2,ex-.5,ez-.4,0,PI,5,a*.9);                 // la grande esedra a teatro (oggi piazza della Repubblica)
-  [-1,1].forEach(function(k){ var X=k*L/2;
-    muroTerme(B,X,-Pd/2,X,-6,a,s); muroTerme(B,X,-2,X,Pd/2,a,s);
-    esedraTerme(B,X,-4,1.4,2,k>0?-PI/2:PI/2,k>0?PI/2:PI*1.5,a+.3,P.mattone,false);                                 // un'esedra piccola sul fianco (schema)
+  [-1,1].forEach(function(k){
     var ro=RO[(k+1)/2]; B.cilindro(ro,1.9,k*16.6,0,16.11,P.intonaco,null,16).cupola(ro,k*16.6,1.9,16.11,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud, coi centri locali (±16,6; 16,11) dei cerchi adattati ai resti (passo 2.2): sporgono dal recinto come oggi San Bernardo; altezza a schema
   corpoDiocleziano(B);      // passo 2.6: il corpo sala per sala sulla pianta di Paulin (prima corpoTerme, con la sala 26 m e le palestre 41 m fuori posto)
 }
