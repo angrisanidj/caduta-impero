@@ -1279,6 +1279,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: nulla di visto; ma le vie strette da terra ora sono più in ombra di prima (è giusto col sole a 27 gradi, ma cambia l'aspetto: dimmi se ti pare troppo scuro).
 - Non provato: iPhone vero; la qualità «alta»; la notte; le scene delle tappe una per una (lì il riquadro delle ombre è fisso e stretto, e il margine nuovo è più piccolo); il gesto col dito sul telefono (durante il gesto il riquadro è più largo). Se da vicino compaiono righe o puntini scuri su muri e suolo, è questo: si toglie con una riga (`sole.shadow.bias` in `js/base.js`, due posti).
 
+## 149. Terme di Diocleziano al loro posto (11 dicembre)
+
+- **Che cosa è cambiato**: le terme stanno dove dicono i resti di oggi. Il recinto è girato di cinque gradi e spostato di una ventina di metri; misura circa 347 per 317 metri (prima 363 per 323). Le due sale rotonde degli angoli ovest e sud stanno su San Bernardo e sulla rotonda di via del Viminale, più grandi di prima, e sporgono dal recinto. L'edificio dei bagni è più piccolo (244 per 140 metri, prima 280 per 160) e si è spostato di circa 60 metri verso piazza della Repubblica: fra lui e il lato nord-est del recinto ora c'è un giardino largo; il caldarium, largo 69 metri, sporge di 28. La scheda dice come si conosce il posto, le misure delle fonti e ciò che dentro non è ancora a posto.
+- Dove: dall'alto da nord e da sud (330 e 800); lungo il vicus Longus, da terra, all'angolo ovest (San Bernardo); la rotonda sud da vicino; davanti all'esedra; al telefono da nord; scheda e «Che cosa sappiamo».
+- Non a posto: all'angolo ovest la rotonda copre il margine del vicus Longus, e da terra il lastricato entra nel suo piede (1001: la via si sposta nel passo delle vie); dentro l'edificio la grande sala sta ancora 26 metri troppo verso nord-est e le palestre 40 (1002); la grande esedra, le esedre dei fianchi e la cisterna hanno ancora la forma vecchia (1003); a est e a nord-est sette case, 50-80 metri fuori dai muri, ora restano in piedi (1004).
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle rotonde; la carta degli acquedotti in pagina.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

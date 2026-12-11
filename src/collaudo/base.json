@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T09:00:02.507Z",
- "commit": "e279bd6",
- "costruzione_ms": 24706,
+ "quando": "2026-12-11T10:02:27.935Z",
+ "commit": "8ec3eed",
+ "costruzione_ms": 25401,
  "anni": {
   "235": {
    "anno": 235,
@@ -124,7 +124,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -321,7 +321,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -896,14 +896,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -1004,7 +996,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -1037,14 +1029,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -1085,6 +1069,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -1166,7 +1158,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -1199,14 +1191,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -1247,6 +1231,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -4493,7 +4485,7 @@
        "z": -1108.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (292 m)"
+       "dove": "Terme di Diocleziano (278 m)"
       },
       {
        "punti": 2,
@@ -4509,7 +4501,7 @@
        "z": -1031.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (366 m)"
+       "dove": "Terme di Diocleziano (351 m)"
       },
       {
        "punti": 1,
@@ -4517,7 +4509,7 @@
        "z": -986.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (413 m)"
+       "dove": "Terme di Diocleziano (398 m)"
       },
       {
        "punti": 2,
@@ -4533,7 +4525,7 @@
        "z": -1056.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (344 m)"
+       "dove": "Terme di Diocleziano (330 m)"
       },
       {
        "punti": 1,
@@ -4541,7 +4533,7 @@
        "z": -1246.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (173 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -4549,7 +4541,7 @@
        "z": -1267.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (152 m)"
+       "dove": "Terme di Diocleziano (144 m)"
       },
       {
        "punti": 1,
@@ -4557,7 +4549,7 @@
        "z": -1364.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (114 m)"
+       "dove": "Terme di Diocleziano (115 m)"
       },
       {
        "punti": 1,
@@ -5573,7 +5565,7 @@
        "z": -983.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (418 m)"
+       "dove": "Terme di Diocleziano (404 m)"
       },
       {
        "punti": 1,
@@ -5589,7 +5581,7 @@
        "z": -982.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (421 m)"
+       "dove": "Terme di Diocleziano (406 m)"
       },
       {
        "punti": 1,
@@ -5605,7 +5597,7 @@
        "z": -1124.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (277 m)"
+       "dove": "Terme di Diocleziano (264 m)"
       },
       {
        "punti": 1,
@@ -5613,7 +5605,7 @@
        "z": -1328.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (199 m)"
+       "dove": "Terme di Diocleziano (193 m)"
       },
       {
        "punti": 1,
@@ -5621,7 +5613,7 @@
        "z": -1385.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (175 m)"
+       "dove": "Terme di Diocleziano (174 m)"
       },
       {
        "punti": 1,
@@ -5629,7 +5621,7 @@
        "z": -1311.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (210 m)"
+       "dove": "Terme di Diocleziano (203 m)"
       },
       {
        "punti": 1,
@@ -5789,7 +5781,7 @@
        "z": -979,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (421 m)"
+       "dove": "Terme di Diocleziano (406 m)"
       },
       {
        "punti": 1,
@@ -5829,7 +5821,7 @@
        "z": -1049.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (349 m)"
+       "dove": "Terme di Diocleziano (335 m)"
       },
       {
        "punti": 1,
@@ -5965,7 +5957,7 @@
        "z": -1039.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (362 m)"
+       "dove": "Terme di Diocleziano (348 m)"
       },
       {
        "punti": 1,
@@ -5981,7 +5973,7 @@
        "z": -989,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (410 m)"
+       "dove": "Terme di Diocleziano (396 m)"
       },
       {
        "punti": 1,
@@ -6085,7 +6077,7 @@
        "z": -1318,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (207 m)"
+       "dove": "Terme di Diocleziano (201 m)"
       },
       {
        "punti": 1,
@@ -6133,7 +6125,7 @@
        "z": -1292.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (136 m)"
+       "dove": "Terme di Diocleziano (129 m)"
       },
       {
        "punti": 1,
@@ -6261,7 +6253,7 @@
        "z": -1238.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (182 m)"
+       "dove": "Terme di Diocleziano (172 m)"
       },
       {
        "punti": 1,
@@ -6309,7 +6301,7 @@
        "z": -1345.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (187 m)"
+       "dove": "Terme di Diocleziano (183 m)"
       },
       {
        "punti": 1,
@@ -6317,7 +6309,7 @@
        "z": -1011.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (388 m)"
+       "dove": "Terme di Diocleziano (374 m)"
       },
       {
        "punti": 2,
@@ -6421,7 +6413,7 @@
        "z": -1089.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (449 m)"
+       "dove": "Terme di Diocleziano (435 m)"
       },
       {
        "punti": 1,
@@ -7101,7 +7093,7 @@
        "z": -1268.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (151 m)"
+       "dove": "Terme di Diocleziano (143 m)"
       },
       {
        "punti": 1,
@@ -7133,7 +7125,7 @@
        "z": -1312.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (209 m)"
+       "dove": "Terme di Diocleziano (203 m)"
       },
       {
        "punti": 1,
@@ -7237,7 +7229,7 @@
        "z": -1408.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (170 m)"
+       "dove": "Terme di Diocleziano (172 m)"
       },
       {
        "punti": 1,
@@ -7382,7 +7374,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47616
+     "figure": 47642
     },
     "dati.monumenti": {
      "n": 1,
@@ -7401,16 +7393,16 @@
     }
    },
    "tempi": {
-    "prepara": 1766,
-    "strade": 685,
-    "piani": 327,
-    "acquedotti": 21,
-    "appoggio": 227,
-    "scale": 100,
-    "ingressi": 50,
-    "ingombri": 616,
-    "facce": 236,
-    "gente": 282
+    "prepara": 1320,
+    "strade": 576,
+    "piani": 203,
+    "acquedotti": 29,
+    "appoggio": 162,
+    "scale": 183,
+    "ingressi": 96,
+    "ingombri": 607,
+    "facce": 227,
+    "gente": 218
    },
    "dati": {
     "tappe": 59,
@@ -7425,13 +7417,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1877904,
+    "triangoli": 1877910,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5068
+   "ms": 4273
   },
   "300": {
    "anno": 300,
@@ -7554,7 +7546,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -7751,7 +7743,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -8326,14 +8318,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -8434,7 +8418,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -8467,14 +8451,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -8515,6 +8491,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -8596,7 +8580,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -8629,14 +8613,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -8677,6 +8653,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -11454,7 +11438,7 @@
      ]
     },
     "gente": {
-     "n": 95,
+     "n": 96,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -11563,7 +11547,7 @@
        "dove": "Terme di Costantino (205 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 243.1,
        "z": -453.8,
        "che": "fuori",
@@ -11725,7 +11709,7 @@
        "dove": "Terme di Costantino (205 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 243.1,
        "z": -453.8,
        "che": "fuori",
@@ -11922,7 +11906,7 @@
        "z": -1108.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (292 m)"
+       "dove": "Terme di Diocleziano (278 m)"
       },
       {
        "punti": 1,
@@ -11938,7 +11922,7 @@
        "z": -1031.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (366 m)"
+       "dove": "Terme di Diocleziano (351 m)"
       },
       {
        "punti": 1,
@@ -11946,7 +11930,7 @@
        "z": -986.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (413 m)"
+       "dove": "Terme di Diocleziano (398 m)"
       },
       {
        "punti": 2,
@@ -11955,14 +11939,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Santa Maria Maggiore (208 m)"
-      },
-      {
-       "punti": 1,
-       "x": 600.8,
-       "z": -1056.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (344 m)"
       },
       {
        "punti": 1,
@@ -12029,7 +12005,7 @@
        "dove": "Castra Misenatium (200 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 1376.9,
        "z": 377.2,
        "che": "fuori",
@@ -12445,7 +12421,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (96 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1121.5,
        "z": 304.9,
        "che": "fuori",
@@ -12613,7 +12589,7 @@
        "dove": "Mura Aureliane (218 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 1186.5,
        "z": -1712.1,
        "che": "fuori",
@@ -12898,7 +12874,7 @@
        "z": -983.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (418 m)"
+       "dove": "Terme di Diocleziano (404 m)"
       },
       {
        "punti": 1,
@@ -12914,7 +12890,7 @@
        "z": -982.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (421 m)"
+       "dove": "Terme di Diocleziano (406 m)"
       },
       {
        "punti": 1,
@@ -12930,7 +12906,7 @@
        "z": -1124.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (277 m)"
+       "dove": "Terme di Diocleziano (264 m)"
       },
       {
        "punti": 1,
@@ -12938,7 +12914,7 @@
        "z": -1328.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (199 m)"
+       "dove": "Terme di Diocleziano (193 m)"
       },
       {
        "punti": 1,
@@ -12946,15 +12922,15 @@
        "z": -1385.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (175 m)"
+       "dove": "Terme di Diocleziano (174 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 717.8,
        "z": -1311.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (210 m)"
+       "dove": "Terme di Diocleziano (203 m)"
       },
       {
        "punti": 1,
@@ -13061,6 +13037,14 @@
        "dove": "Arco di Valentiniano"
       },
       {
+       "punti": 1,
+       "x": 564.1,
+       "z": -995.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (388 m)"
+      },
+      {
        "punti": 2,
        "x": -1016.3,
        "z": 312.8,
@@ -13070,11 +13054,11 @@
       },
       {
        "punti": 1,
-       "x": 930.6,
-       "z": -1511.1,
+       "x": 915.5,
+       "z": -1497.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (128 m)"
+       "dove": "Horti Sallustiani (130 m)"
       },
       {
        "punti": 1,
@@ -13109,20 +13093,28 @@
        "dove": "Mulini sul Tevere (258 m)"
       },
       {
-       "punti": 2,
-       "x": 1297.5,
-       "z": 380.2,
+       "punti": 1,
+       "x": 1284.6,
+       "z": 366.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (206 m)"
+       "dove": "Castra Misenatium (188 m)"
       },
       {
        "punti": 1,
-       "x": -467.5,
-       "z": 2509.6,
+       "x": -1555.4,
+       "z": -954.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (693 m)"
+       "dove": "Arco di Graziano, Valentiniano e Teodosio"
+      },
+      {
+       "punti": 1,
+       "x": -443,
+       "z": 2309.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Piramide Cestia (524 m)"
       },
       {
        "punti": 1,
@@ -13146,7 +13138,7 @@
        "z": -1066.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (332 m)"
+       "dove": "Terme di Diocleziano (318 m)"
       },
       {
        "punti": 1,
@@ -13174,19 +13166,19 @@
       },
       {
        "punti": 1,
-       "x": 526.8,
-       "z": -945.2,
+       "x": -1101.2,
+       "z": 305.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (380 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (218 m)"
       },
       {
        "punti": 1,
-       "x": -630.1,
-       "z": -2,
+       "x": -634.7,
+       "z": -21,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia (68 m)"
+       "dove": "Propileo del portico d'Ottavia (75 m)"
       },
       {
        "punti": 1,
@@ -13254,11 +13246,19 @@
       },
       {
        "punti": 1,
-       "x": 356,
-       "z": -691.6,
+       "x": 345.2,
+       "z": -674.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (116 m)"
+       "dove": "Terme di Costantino (102 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1104.6,
+       "z": 311.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (217 m)"
       },
       {
        "punti": 1,
@@ -13278,6 +13278,14 @@
       },
       {
        "punti": 1,
+       "x": 1461.9,
+       "z": -1956.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (269 m)"
+      },
+      {
+       "punti": 1,
        "x": 824.6,
        "z": 231.3,
        "che": "fuori",
@@ -13286,11 +13294,11 @@
       },
       {
        "punti": 1,
-       "x": 612,
-       "z": -1071.9,
+       "x": 600.5,
+       "z": -1055.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (328 m)"
+       "dove": "Terme di Diocleziano (331 m)"
       },
       {
        "punti": 1,
@@ -13298,7 +13306,7 @@
        "z": -1005.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (393 m)"
+       "dove": "Terme di Diocleziano (378 m)"
       },
       {
        "punti": 1,
@@ -13307,14 +13315,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (71 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1541.3,
-       "z": -672.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (266 m)"
       },
       {
        "punti": 1,
@@ -13366,11 +13366,11 @@
       },
       {
        "punti": 1,
-       "x": 1316.6,
-       "z": 380,
+       "x": 1302.7,
+       "z": 373.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (222 m)"
+       "dove": "Castra Misenatium (207 m)"
       },
       {
        "punti": 1,
@@ -13406,19 +13406,19 @@
       },
       {
        "punti": 1,
-       "x": 311.4,
-       "z": -618.9,
+       "x": 301.1,
+       "z": -601.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (76 m)"
+       "dove": "Terme di Costantino (75 m)"
       },
       {
        "punti": 1,
-       "x": -1039.4,
-       "z": 313.1,
+       "x": -1019.4,
+       "z": 314.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (163 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (147 m)"
       },
       {
        "punti": 1,
@@ -13442,7 +13442,7 @@
        "z": -1235.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (279 m)"
+       "dove": "Terme di Diocleziano (269 m)"
       },
       {
        "punti": 1,
@@ -13494,14 +13494,6 @@
       },
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -1722.2,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (201 m)"
-      },
-      {
-       "punti": 1,
        "x": 409.5,
        "z": -768.4,
        "che": "fuori",
@@ -13526,11 +13518,11 @@
       },
       {
        "punti": 1,
-       "x": -370.1,
-       "z": 1860.3,
+       "x": -356.1,
+       "z": 1823.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (69 m)"
+       "dove": "Piramide Cestia (34 m)"
       },
       {
        "punti": 1,
@@ -13550,11 +13542,19 @@
       },
       {
        "punti": 1,
-       "x": -935.7,
-       "z": 326.6,
+       "x": 251.5,
+       "z": -509.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (94 m)"
+       "dove": "Terme di Costantino (125 m)"
+      },
+      {
+       "punti": 1,
+       "x": -915.6,
+       "z": 329.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
       },
       {
        "punti": 1,
@@ -13566,11 +13566,11 @@
       },
       {
        "punti": 1,
-       "x": 499.1,
-       "z": -909.3,
+       "x": 487.7,
+       "z": -892.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (336 m)"
+       "dove": "Dioscuri del Quirinale (317 m)"
       },
       {
        "punti": 1,
@@ -13582,6 +13582,14 @@
       },
       {
        "punti": 1,
+       "x": 1344.7,
+       "z": 374.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (245 m)"
+      },
+      {
+       "punti": 1,
        "x": 691.7,
        "z": 375.3,
        "che": "fuori",
@@ -13590,19 +13598,19 @@
       },
       {
        "punti": 1,
-       "x": 760.5,
-       "z": -1267.7,
+       "x": 746.3,
+       "z": -1253.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (158 m)"
+       "dove": "Terme di Diocleziano (160 m)"
       },
       {
        "punti": 1,
-       "x": -1497.3,
-       "z": 1870.5,
+       "x": -1497.4,
+       "z": 2031.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (483 m)"
+       "dove": "Magazzini di Seio (591 m)"
       },
       {
        "punti": 1,
@@ -13614,19 +13622,11 @@
       },
       {
        "punti": 1,
-       "x": 2101.4,
-       "z": -553.6,
+       "x": 338.2,
+       "z": -667.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Minerva Medica (396 m)"
-      },
-      {
-       "punti": 1,
-       "x": 349,
-       "z": -684.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (108 m)"
+       "dove": "Terme di Costantino (95 m)"
       },
       {
        "punti": 1,
@@ -13638,11 +13638,11 @@
       },
       {
        "punti": 1,
-       "x": 595.6,
-       "z": -1044.6,
+       "x": 584.1,
+       "z": -1028.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (354 m)"
+       "dove": "Terme di Diocleziano (356 m)"
       },
       {
        "punti": 1,
@@ -13654,19 +13654,27 @@
       },
       {
        "punti": 1,
-       "x": -857.5,
-       "z": 331.4,
+       "x": 238.8,
+       "z": -433.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (100 m)"
+       "dove": "Terme di Costantino (198 m)"
       },
       {
        "punti": 1,
-       "x": 915,
-       "z": 444.9,
+       "x": -837.8,
+       "z": 334.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (174 m)"
+       "dove": "Isola Tiberina (101 m)"
+      },
+      {
+       "punti": 1,
+       "x": 934.8,
+       "z": 449.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (190 m)"
       },
       {
        "punti": 1,
@@ -13678,11 +13686,19 @@
       },
       {
        "punti": 1,
-       "x": 439.1,
-       "z": -806.9,
+       "x": 1219.5,
+       "z": -1724.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (231 m)"
+       "dove": "Mura Aureliane (204 m)"
+      },
+      {
+       "punti": 1,
+       "x": 428,
+       "z": -790.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (214 m)"
       },
       {
        "punti": 2,
@@ -13691,22 +13707,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Castra Misenatium (216 m)"
-      },
-      {
-       "punti": 1,
-       "x": 730.6,
-       "z": -1324.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (202 m)"
-      },
-      {
-       "punti": 1,
-       "x": 472.6,
-       "z": -858.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Dioscuri del Quirinale (285 m)"
       },
       {
        "punti": 1,
@@ -13734,11 +13734,19 @@
       },
       {
        "punti": 1,
-       "x": 537.5,
-       "z": -963.3,
+       "x": 1360.3,
+       "z": 1774.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (400 m)"
+       "dove": "Sepolcro degli Scipioni (109 m)"
+      },
+      {
+       "punti": 1,
+       "x": 526.2,
+       "z": -946.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (381 m)"
       },
       {
        "punti": 1,
@@ -13822,11 +13830,11 @@
       },
       {
        "punti": 1,
-       "x": 242.3,
-       "z": -478,
+       "x": 237.9,
+       "z": -458.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (154 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -13838,19 +13846,19 @@
       },
       {
        "punti": 1,
-       "x": 1281.1,
-       "z": -1745.3,
+       "x": 1262.1,
+       "z": -1739.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (220 m)"
+       "dove": "Mura Aureliane (214 m)"
       },
       {
        "punti": 1,
-       "x": 1358.1,
-       "z": 382.8,
+       "x": 466.8,
+       "z": -855.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (260 m)"
+       "dove": "Dioscuri del Quirinale (279 m)"
       },
       {
        "punti": 1,
@@ -13886,19 +13894,19 @@
       },
       {
        "punti": 1,
-       "x": 309.8,
-       "z": -622.8,
+       "x": 299.4,
+       "z": -605.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (71 m)"
       },
       {
        "punti": 1,
-       "x": -918.9,
-       "z": 327,
+       "x": -899.1,
+       "z": 330,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (91 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
       },
       {
        "punti": 1,
@@ -13918,19 +13926,19 @@
       },
       {
        "punti": 1,
-       "x": 555.5,
-       "z": -990,
+       "x": 544.1,
+       "z": -973.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (413 m)"
+       "dove": "Dioscuri del Quirinale (411 m)"
       },
       {
        "punti": 1,
-       "x": 234.9,
-       "z": -407,
+       "x": 233.8,
+       "z": -387.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (201 m)"
+       "dove": "Mercati di Traiano (192 m)"
       },
       {
        "punti": 1,
@@ -13942,11 +13950,19 @@
       },
       {
        "punti": 1,
-       "x": 425.8,
-       "z": -786.6,
+       "x": 1300.2,
+       "z": 380.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (210 m)"
+       "dove": "Castra Misenatium (209 m)"
+      },
+      {
+       "punti": 1,
+       "x": 414.7,
+       "z": -769.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (194 m)"
       },
       {
        "punti": 1,
@@ -13958,11 +13974,27 @@
       },
       {
        "punti": 1,
+       "x": 256.5,
+       "z": 217.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Tito"
+      },
+      {
+       "punti": 1,
        "x": -220.7,
        "z": -366.2,
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (76 m)"
+      },
+      {
+       "punti": 1,
+       "x": 499.7,
+       "z": -897.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Dioscuri del Quirinale (330 m)"
       },
       {
        "punti": 1,
@@ -13982,11 +14014,11 @@
       },
       {
        "punti": 1,
-       "x": -973.2,
-       "z": -878.9,
+       "x": -953.2,
+       "z": -879,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (73 m)"
+       "dove": "Terme di Nerone e di Alessandro (79 m)"
       },
       {
        "punti": 1,
@@ -14014,43 +14046,43 @@
       },
       {
        "punti": 1,
-       "x": -944.5,
-       "z": 322,
+       "x": -924.4,
+       "z": 324.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (101 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (93 m)"
       },
       {
        "punti": 1,
-       "x": 1158.2,
-       "z": 1702.5,
+       "x": 1144.8,
+       "z": 1687.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (159 m)"
+       "dove": "Sepolcro degli Scipioni (179 m)"
       },
       {
        "punti": 1,
-       "x": 1455.9,
-       "z": -1941.4,
+       "x": -2235.6,
+       "z": 561,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (266 m)"
+       "dove": "Horti di Cesare (918 m)"
       },
       {
        "punti": 1,
-       "x": 1018.2,
-       "z": -1590.5,
+       "x": 1003.8,
+       "z": -1577.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (154 m)"
+       "dove": "Horti Sallustiani (146 m)"
       },
       {
        "punti": 1,
-       "x": 244.1,
-       "z": -467.7,
+       "x": 240.3,
+       "z": -448.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (165 m)"
+       "dove": "Terme di Costantino (183 m)"
       },
       {
        "punti": 1,
@@ -14078,11 +14110,11 @@
       },
       {
        "punti": 1,
-       "x": 459,
-       "z": -839.1,
+       "x": 447.8,
+       "z": -822.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (264 m)"
+       "dove": "Dioscuri del Quirinale (246 m)"
       },
       {
        "punti": 1,
@@ -14118,11 +14150,11 @@
       },
       {
        "punti": 1,
-       "x": 293.7,
-       "z": -591.8,
+       "x": 283.7,
+       "z": -574.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (75 m)"
+       "dove": "Terme di Costantino (80 m)"
       },
       {
        "punti": 2,
@@ -14150,11 +14182,11 @@
       },
       {
        "punti": 1,
-       "x": 229.5,
-       "z": -342,
-       "che": "casa",
+       "x": 230.2,
+       "z": -321.9,
+       "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (158 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (143 m)"
       },
       {
        "punti": 1,
@@ -14182,19 +14214,11 @@
       },
       {
        "punti": 1,
-       "x": 409.4,
-       "z": -772,
+       "x": 398.3,
+       "z": -755.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (190 m)"
-      },
-      {
-       "punti": 1,
-       "x": -987.3,
-       "z": 323.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (120 m)"
+       "dove": "Dioscuri del Quirinale (174 m)"
       },
       {
        "punti": 1,
@@ -14246,6 +14270,14 @@
       },
       {
        "punti": 1,
+       "x": 767.1,
+       "z": -1268.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (143 m)"
+      },
+      {
+       "punti": 1,
        "x": -217.6,
        "z": -340,
        "che": "fuori",
@@ -14283,6 +14315,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane"
+      },
+      {
+       "punti": 1,
+       "x": -331.3,
+       "z": 501.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro Boario (80 m)"
       },
       {
        "punti": 1,
@@ -14763,71 +14803,15 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 1,
-       "x": 471.1,
-       "z": 231.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (45 m)"
-      },
-      {
-       "punti": 1,
-       "x": 695.8,
-       "z": 252.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (68 m)"
-      },
-      {
-       "punti": 1,
-       "x": 647.4,
-       "z": 349.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (60 m)"
-      },
-      {
-       "punti": 1,
-       "x": 488.5,
-       "z": 182.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 1,
-       "x": 520.4,
-       "z": 164.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (48 m)"
-      },
-      {
-       "punti": 1,
-       "x": 675.1,
-       "z": 207.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (60 m)"
-      },
-      {
-       "punti": 1,
-       "x": 461,
-       "z": 208.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole"
       }
      ],
      "perMille": {
-      "fuori": 95,
+      "fuori": 96,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 42024
+     "figure": 42036
     },
     "dati.monumenti": {
      "n": 1,
@@ -14846,16 +14830,16 @@
     }
    },
    "tempi": {
-    "prepara": 1095,
-    "strade": 551,
-    "piani": 164,
+    "prepara": 1576,
+    "strade": 589,
+    "piani": 175,
     "acquedotti": 12,
-    "appoggio": 114,
-    "scale": 66,
-    "ingressi": 44,
-    "ingombri": 558,
-    "facce": 261,
-    "gente": 452
+    "appoggio": 104,
+    "scale": 68,
+    "ingressi": 40,
+    "ingombri": 530,
+    "facce": 197,
+    "gente": 237
    },
    "dati": {
     "tappe": 59,
@@ -14870,13 +14854,13 @@
    },
    "peso": {
     "disegni": 239,
-    "triangoli": 2103457,
+    "triangoli": 2103679,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3983
+   "ms": 4122
   },
   "410": {
    "anno": 410,
@@ -14967,7 +14951,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 176,
+       "quanto": 175,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -15018,7 +15002,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -15215,7 +15199,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -15790,14 +15774,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -15898,7 +15874,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -15931,14 +15907,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -15979,6 +15947,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -16060,7 +16036,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -16093,14 +16069,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -16141,6 +16109,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -18683,20 +18659,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18737,6 +18699,20 @@
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 822.6,
@@ -18825,20 +18801,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -18879,6 +18841,20 @@
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 822.6,
@@ -19078,19 +19054,19 @@
       },
       {
        "punti": 1,
-       "x": 450.8,
-       "z": -830.1,
+       "x": 439.6,
+       "z": -813.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (252 m)"
+       "dove": "Dioscuri del Quirinale (234 m)"
       },
       {
        "punti": 1,
-       "x": 798,
-       "z": -1387.9,
+       "x": 783.4,
+       "z": -1374.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (174 m)"
+       "dove": "Terme di Diocleziano (176 m)"
       },
       {
        "punti": 1,
@@ -19240,19 +19216,19 @@
       },
       {
        "punti": 1,
-       "x": 450.8,
-       "z": -830.1,
+       "x": 439.6,
+       "z": -813.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (252 m)"
+       "dove": "Dioscuri del Quirinale (234 m)"
       },
       {
        "punti": 1,
-       "x": 798,
-       "z": -1387.9,
+       "x": 783.4,
+       "z": -1374.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (174 m)"
+       "dove": "Terme di Diocleziano (176 m)"
       },
       {
        "punti": 1,
@@ -19365,7 +19341,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2412
+     "figure": 2406
     },
     "dati.monumenti": {
      "n": 1,
@@ -19384,16 +19360,16 @@
     }
    },
    "tempi": {
-    "prepara": 1178,
-    "strade": 438,
-    "piani": 143,
-    "acquedotti": 9,
-    "appoggio": 100,
-    "scale": 73,
-    "ingressi": 43,
-    "ingombri": 457,
-    "facce": 167,
-    "gente": 157
+    "prepara": 1377,
+    "strade": 535,
+    "piani": 209,
+    "acquedotti": 15,
+    "appoggio": 136,
+    "scale": 71,
+    "ingressi": 47,
+    "ingombri": 524,
+    "facce": 207,
+    "gente": 166
    },
    "dati": {
     "tappe": 59,
@@ -19408,13 +19384,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2191767,
+    "triangoli": 2191941,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3534
+   "ms": 4088
   },
   "550": {
    "anno": 550,
@@ -19505,7 +19481,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 176,
+       "quanto": 175,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -19540,7 +19516,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -19737,7 +19713,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -20312,14 +20288,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -20420,7 +20388,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -20453,14 +20421,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -20501,6 +20461,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -20582,7 +20550,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -20615,14 +20583,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -20663,6 +20623,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -23461,20 +23429,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23515,6 +23469,20 @@
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 822.6,
@@ -23603,20 +23571,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -23657,6 +23611,20 @@
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
        "quanto": 5,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 822.6,
@@ -24363,16 +24331,16 @@
     }
    },
    "tempi": {
-    "prepara": 1070,
-    "strade": 527,
-    "piani": 150,
-    "acquedotti": 8,
-    "appoggio": 101,
-    "scale": 79,
-    "ingressi": 47,
-    "ingombri": 467,
-    "facce": 161,
-    "gente": 12
+    "prepara": 1121,
+    "strade": 531,
+    "piani": 177,
+    "acquedotti": 11,
+    "appoggio": 97,
+    "scale": 84,
+    "ingressi": 50,
+    "ingombri": 439,
+    "facce": 164,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -24387,13 +24355,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2801744,
+    "triangoli": 2803397,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2995
+   "ms": 3142
   },
   "800": {
    "anno": 800,
@@ -24484,7 +24452,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 176,
+       "quanto": 175,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -24519,7 +24487,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -24716,7 +24684,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -25291,14 +25259,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -25399,7 +25359,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -25432,14 +25392,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -25480,6 +25432,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -25561,7 +25521,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -25594,14 +25554,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -25642,6 +25594,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -28578,20 +28538,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28618,6 +28564,20 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -28720,20 +28680,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -28760,6 +28706,20 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -29769,16 +29729,16 @@
     }
    },
    "tempi": {
-    "prepara": 1553,
-    "strade": 509,
-    "piani": 162,
-    "acquedotti": 11,
-    "appoggio": 113,
-    "scale": 66,
-    "ingressi": 53,
-    "ingombri": 484,
-    "facce": 170,
-    "gente": 14
+    "prepara": 1745,
+    "strade": 522,
+    "piani": 149,
+    "acquedotti": 10,
+    "appoggio": 104,
+    "scale": 78,
+    "ingressi": 55,
+    "ingombri": 531,
+    "facce": 182,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -29793,13 +29753,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 3064844,
+    "triangoli": 3066537,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3909
+   "ms": 4172
   },
   "852": {
    "anno": 852,
@@ -29899,7 +29859,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 176,
+       "quanto": 175,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -29934,7 +29894,7 @@
        "z": -1410.6,
        "che": "vie 6 e 8 affiancate per 70 m (a 1-25 m)",
        "quanto": 70,
-       "dove": "Terme di Diocleziano (160 m)",
+       "dove": "Terme di Diocleziano (163 m)",
        "strade": [
         6,
         8
@@ -30131,7 +30091,7 @@
      ]
     },
     "strade.inclinate": {
-     "n": 61,
+     "n": 60,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -30706,14 +30666,6 @@
        "dove": "Dioscuri del Quirinale (365 m)"
       },
       {
-       "punti": 2,
-       "x": 999.7,
-       "z": -1561.3,
-       "che": "via 6 inclinata di traverso",
-       "quanto": 16,
-       "dove": "Horti Sallustiani (145 m)"
-      },
-      {
        "punti": 1,
        "x": -1601.5,
        "z": -238.8,
@@ -30814,7 +30766,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -30847,14 +30799,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -30895,6 +30839,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -30976,7 +30928,7 @@
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 149,
-       "dove": "Terme di Diocleziano (451 m)"
+       "dove": "Terme di Diocleziano (438 m)"
       },
       {
        "punti": 1,
@@ -31009,14 +30961,6 @@
        "che": "orlo della via 20 sospeso",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 111,
-       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -31057,6 +31001,14 @@
        "che": "orlo della via 0 sospeso",
        "quanto": 86,
        "dove": "Ponte Milvio"
+      },
+      {
+       "punti": 1,
+       "x": 994.2,
+       "z": -1567.2,
+       "che": "orlo della via 6 sospeso",
+       "quanto": 86,
+       "dove": "Horti Sallustiani (142 m)"
       },
       {
        "punti": 1,
@@ -34075,20 +34027,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34115,6 +34053,20 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -34217,20 +34169,6 @@
        "dove": "Horti Sallustiani"
       },
       {
-       "x": 958.2,
-       "z": -1364.8,
-       "che": "Terme di Diocleziano (dentro di sé): 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano (57 m)"
-      },
-      {
-       "x": 993.2,
-       "z": -1229.8,
-       "che": "Terme di Diocleziano / suolo: 8 punti",
-       "quanto": 8,
-       "dove": "Terme di Diocleziano"
-      },
-      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -34257,6 +34195,20 @@
        "che": "Horti Spei Veteris / suolo: 6 punti",
        "quanto": 6,
        "dove": "Horti Spei Veteris"
+      },
+      {
+       "x": 926.3,
+       "z": -1306.4,
+       "che": "Terme di Diocleziano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": 951.3,
+       "z": -1196.4,
+       "che": "Terme di Diocleziano / suolo: 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": 37.6,
@@ -35585,16 +35537,16 @@
     }
    },
    "tempi": {
-    "prepara": 1058,
-    "strade": 455,
-    "piani": 136,
+    "prepara": 1149,
+    "strade": 492,
+    "piani": 145,
     "acquedotti": 8,
-    "appoggio": 104,
-    "scale": 50,
-    "ingressi": 49,
-    "ingombri": 463,
-    "facce": 166,
-    "gente": 14
+    "appoggio": 90,
+    "scale": 56,
+    "ingressi": 50,
+    "ingombri": 474,
+    "facce": 200,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
@@ -35609,18 +35561,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3081554,
+    "triangoli": 3083259,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3345
+   "ms": 3648
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17350,
+  "ms": 18134,
   "errori": 0,
   "testi": []
  },

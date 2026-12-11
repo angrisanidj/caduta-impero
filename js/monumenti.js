@@ -1011,8 +1011,8 @@ function termeTraiano(B){
     B.colonne(X-k*.4,zB-1.35,X-k*.4,zB+1.35,tel?4:6,.9,.06,0); });
   corpoTraiano(B);
 }
-function termeDiocleziano(B){
-  var L=35.6, Pd=31.6, a=1.5, s=.7, ex=7.5, ez=4.2;
+function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2 (posto e sagoma; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, posto del corpo e del recinto», tabella per chi costruisce): recinto fra gli assi dei muri 339,6 x 309,6 m (prima 356 x 316, Platner), rotonde d'angolo sui resti (San Bernardo e via del Viminale), corpo 244 x 140,5 m col caldario di 69 x 34 m che sporge 28 m (prima 280 x 160), spostato verso la piazza. Le sale dentro il corpo, la forma delle esedre e la cisterna NON sono ancora rifatte (passi 2 e 3) */
+  var L=33.96, Pd=30.96, a=1.5, s=.7, ex=7.5, ez=4.2, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
   B.scatola(L-1,.08,Pd-1,0,0,0,P.prato);
   arcato(B,L,a,s,0,0,-Pd/2,P.mattone,1,Math.round(L/1.6));
   muroTerme(B,-L/2,Pd/2,-ex,Pd/2,a,s); muroTerme(B,ex,Pd/2,L/2,Pd/2,a,s);
@@ -1020,8 +1020,8 @@ function termeDiocleziano(B){
   [-1,1].forEach(function(k){ var X=k*L/2;
     muroTerme(B,X,-Pd/2,X,-6,a,s); muroTerme(B,X,-2,X,Pd/2,a,s);
     esedraTerme(B,X,-4,1.4,2,k>0?-PI/2:PI/2,k>0?PI/2:PI*1.5,a+.3,P.mattone,false);                                 // un'esedra piccola sul fianco (schema)
-    B.cilindro(1.15,1.9,k*(L/2-.6),0,Pd/2-.6,P.intonaco,null,16).cupola(1.15,k*(L/2-.6),1.9,Pd/2-.6,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud
-  corpoTerme(B,{W:28,D:16,z0:-13.4,hb:2.1,sala:[9,2.7,4.4],nat:[10,3.6],pal:[6,6.4],frig:'scoperto',crociere:true,cald:{forma:'rett',w:5.4,d:3.2,sporge:2.2,h:3.6},tep:{forma:'tondo',r:1.15}});
+    var ro=RO[(k+1)/2]; B.cilindro(ro,1.9,k*16.6,0,16.11,P.intonaco,null,16).cupola(ro,k*16.6,1.9,16.11,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud, coi centri locali (±16,6; 16,11) dei cerchi adattati ai resti (passo 2.2): sporgono dal recinto come oggi San Bernardo; altezza a schema
+  corpoTerme(B,{W:24.4,D:14.05,z0:-7.73,hb:2.1,sala:[9,2.7,4.4],nat:[10,3.6],pal:[6,6.4],frig:'scoperto',crociere:true,cald:{forma:'rett',w:6.9,d:3.4,sporge:2.8,h:3.6},tep:{forma:'tondo',r:1.15}});      // passo 2.2: W, D, z0 e caldario dalla misura (faccia ovest dell'Aula Ottagona, Lanciani riportato); sala, natatio e palestre come prima: dove le dispone corpoTerme non è dove stavano (passo 2)
 }
 /* opz (facoltativo): strette = navatelle larghe circa metà della navata, il rapporto delle basiliche a tre navate di Roma (senza opz restano larghe come prima);
    finestre = finestre per lato della navata; atrio:false = niente quadriportico */
@@ -3678,7 +3678,7 @@ var M=[
     })();
  }},      // corpo centrale di circa 190 x 212 m, verso il lato nord del recinto (it.wikipedia, da Caruso e Volpe); il caldarium tondo è schematico
  {id:'caracalla', nome:'Terme di Caracalla', x:61.095,z:149.75, ry:-.7706, zone:[[0,0,25]], et:1, fa:function(B){ termeCaracalla(B); }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner). 11 dicembre 2026 (giro 2, passo 2.1): da (59; 150), ry -0,78, a qui, 21 m verso est: corpo e caldario sui due contorni di OpenStreetMap (relazione 2723446 e via 202943222) entro 1,9 m di media, 2,8 al più; misura in coda a src/testi/dossier/terme-e-vie.md, «Caracalla, posto del corpo e del recinto»
- {id:'diocleziano', nome:'Terme di Diocleziano', x:101,z:-122, ry:-.78, zone:[[0,0,27.5]], et:1, fa:function(B){ termeDiocleziano(B); }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner)
+ {id:'diocleziano', nome:'Terme di Diocleziano', x:99.485,z:-120.889, ry:-.871, zone:[[0,0,27.5]], et:1, fa:function(B){ termeDiocleziano(B); }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner). 11 dicembre 2026, terme, giro 2, passo 2.2: la voce al posto misurato sui resti, (101; -122) ry -0,78 -> (99,485; -120,889) ry -0,871 (cinque direzioni dei lati in OpenStreetMap; rotonde, lati e transetto di Santa Maria degli Angeli; fascicolo terme-e-vie.md, misura dell'11 dicembre)
  {id:'massenzio', nome:'Basilica di Massenzio', x:25,z:7, ry:-.35, zone:[[0,0,7.5]], fa:function(B){ basilicaMassenzio(B,false); }},      // 29 novembre 2026: rifatta sulla voce letta, con l'interno (basilicaMassenzio, più sopra); prima un blocco pieno di 82 x 26 m con le campate laterali a scatole. Lo spaccato: RM.spaccato, più sotto
  {id:'colossocostantino', nome:'Statua colossale di Costantino', etichetta:'Colosso di Costantino', x:20.6601,z:5.4158, ry:-.35, come:'massenzio', zone:[], fa:function(B){ colossoCostantino(B); }},      // 28 novembre 2026: seduta nell'abside ovest della basilica, girata come lei, rivolta verso la navata; fino all'847 la si vede solo da dentro (o con lo spaccato). 29 novembre 2026: x -4,62 nel riferimento della basilica (l'abside nuova, di 20 m, ha il centro a x -4,2)
 

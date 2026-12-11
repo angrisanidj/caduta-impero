@@ -1855,3 +1855,113 @@ Coordinate locali della voce (quelle della sagoma in `termeCaracalla`). «Scheda
 
 **Buchi per l'utente (fonti da biblioteca)**: J. DeLaine, *The Baths of Caracalla* (JRA Suppl. 25, 1997), la pianta del recinto e le sezioni delle cisterne (altezze, camere); M. Piranomonte (a cura di), *Le Terme di Caracalla* (1998), o Lombardi e Corazza, *Le Terme di Caracalla* (1995), per la pianta moderna con la scala, le altezze delle biblioteche e della fronte; l'atlante di Iwanoff 1898 (tavv. XX-XXVI, recinto, stadio, esedra: non su Heidelberg); NS 1912, p. 310 (le tombe nel peribolo); il rapporto della Soprintendenza sulla latrina occidentale (per dire quale sala).
 
+## Diocleziano, posto del corpo e del recinto (misura dell'11 dicembre 2026)
+
+Giro 2, passo 2.2, sola misura (consegna `src/prove/consegne/consegna-terme-2-2-diocleziano-posto-misura.md`; HEAD 8ec3eed; nessun file servito toccato). Strumenti, uscite e immagini in `src/prove/gterme/g2d/` (`fermi.py` e `fermi-osm.json` punti fermi; `fit-l.py`, `pti-l.json`, `l10.tr.json` Lanciani riportato; `tab.py`, `tab-uscita.txt`, `fit-uscita.json` tabella e adattamenti; `proposta.py`, `proposta-uscita.txt` la posa proposta; `movimento-d.js`, `movimento-uscita.txt` che cosa si muove; `rende.py` le sovrapposizioni). Passi in `src/prove/gterme/passi.md`, «Giro 2, passo 2.2, misura».
+
+Coordinate: scena in unità (10 m), `RM.ll`. «Locale N» è il riferimento proposto: centro (99,485; −120,889), ry −0,871, lx verso sud-est, lz verso la piazza della Repubblica (sud-ovest). Contorni di OpenStreetMap: quelli scaricati dall'interfaccia 0.6 il 7 dicembre per la ricerca (`ricterme/dl/osm/z3.json` nella cartella temporanea della sessione di allora; estratto in `g2d/osm-zona.json`, 486 elementi): nessuno scaricato oggi. Lanciani: *Forma Urbis* tavv. 10 e 17 (Commons, 3840 px), riportate di nuovo (sotto).
+
+### 1. Punti fermi
+
+| Punto | Scena | Locale N | Fonte | Errore | Parte | Sicurezza |
+|---|---|---|---|---|---|---|
+| San Bernardo, rotonda ovest del recinto | (76,43; −123,19), raggio 14,9 m | (−16,61; 16,15) | OSM, cerchio adattato al contorno (resto medio 0,16 m, massimo 1,0) | 1-2 m | tutta la rotonda (faccia esterna) | alta |
+| Rotonda sud, via del Viminale | (97,89; −97,80), raggio 14,5 m (arco interno 12,8) | (16,63; 16,09) | OSM 112413513: SOLO un arco, faccia esterna | 2-3 m | metà della rotonda | media-alta |
+| Transetto di Santa Maria degli Angeli = sala centrale (frigidario) | centro (99,61; −120,98); esterno 107,6 x 27,5 m | (0,01; −0,15) | OSM 201482365 | 1-2 m | il contorno della chiesa contiene la sala e le aggiunte del 1561 e del 1749: il centro vale, i bordi no | alta |
+| Aula Ottagona, sala d'angolo ovest del corpo | centro (88,71; −126,01) ±2 m | (−10,86; 4,95); contorno lx −12,26..−9,11, lz 3,58..6,29 | OSM 112383672 | 2 m | la faccia ovest è la faccia ovest del corpo | alta |
+| Rovine di via Cernaia (ala della palestra ovest) | lx −12,61..−9,72, lz −4,83..3,60 | | OSM 201566015, 201566016, 201566020 | 2-3 m | faccia esterna dell'ala ovest | media-alta |
+| Esedre del lato NE del recinto | corde a (116,13; −122,48) e (118,94; −119,10) | lx 7,34..11,65 e 12,11..15,63, lz −15,75..−13,69 | OSM 112662764, 112662763 | 2-3 m | due esedre su quattro (le altre sotto il museo e la stazione) | media-alta |
+| Mura Serviane presso il lato NE | | lx 13,1..15,7, lz −19,4..−18,4 | OSM 427415216, 1223826661 | 2 m | 30-40 m fuori dal lato NE | alta |
+| Fontana delle Naiadi | (90,68; −113,43) | (0,03; 11,54) | OSM | 1 m | NON è il centro dell'esedra: sta 20 m a nord-est del centro del cerchio (la bozza la usava come centro: sbaglio) | alta (che non è il centro) |
+| Direzione dei lati | ry −0,871 | | OSM: Santa Maria degli Angeli 5,26° dall'asse di oggi, Aula Ottagona 5,40°, edificio 112378887 5,26°, via Cernaia 4,67°, linea delle due rotonde 5,07° | ±0,3° | tutto | alta |
+
+Le misure dentro il recinto vengono da Lanciani riportato di nuovo sui punti di OSM: similitudine libera su sei punti (San Bernardo, rotonda del Viminale, Aula Ottagona, tepidario, due esedre NE): 4,093 px/m (3,7 per cento sopra la scala nominale 3,947), rotazione −0,37°; resti 2,1 / 7,2 / 6,9 / 6,0 / 8,6 / 1,1 m, medio 5,3, massimo 8,6; lasciando fuori un punto per volta 1,7-13,1 m. A scala nominale fissa il resto medio sale a 8,3 m. Immagini guardate: `n-tutto.png`, `n-corpo.png`, `n-ne.png`, `n-so.png`, `n-no.png`, `n-se.png`, `n-cald.png`, `p-proposta.png`, `p-head-in-N.png` (e prima `d-loc.png`, `z-corpo.png`, `z-ne.png`, `c10-*.png`, `c17-vim.png`).
+
+### 2. Letture (locale N, Lanciani riportato e OSM)
+
+| Parte | Vero (locale N) | Modello di oggi riportato nel locale N | Nota |
+|---|---|---|---|
+| Corpo, ingombro | lx −12,2..12,2 (OSM −12,27; Lanciani 11,95), lz −7,73..6,33: 244 x 140,5 m | 280 x 160 m, lz −13,4..2,6 nel locale di oggi (asse diverso) | D1 dice circa 230 x 141 (Krencker 225, Paulin 236): la larghezza letta è 12-19 m più grande; la profondità torna |
+| Caldario | lx −3,45..3,45, lz 6,33..9,13: sporge 28 m, largo 69 | rettangolo 54 x 32 m, sporge 22 | |
+| Sala centrale | (0; −0,155) | 41 m verso il lato NE rispetto al corpo (z0 + natatio + mezza sala) | |
+| Tepidario | (0; 4,03) | | |
+| Natatio | piscina lx ±3,25, lz −6,52..−5,12; sala lx −5,5..5,6, lz −7,73..−3,28 | | |
+| Palestre | centri (±9,8; 0,08), cortile lx 7,78..11,8, lz −2,62..2,78 | angoli verso il lato NE (`zp0=z0+.5`) | |
+| Recinto, facce esterne | NE −15,83, SO 15,83, NO −17,33, SE 17,33: 346,5 x 316,5 m | 363 x 323 m fra le facce (L 35,6, Pd 31,6 fra gli assi, muri di 7 m) | Platner 356 x 316 |
+| Rotonde d'angolo | (±16,6; 16,1), raggio 14,5-14,9 m, 0,7 dentro le facce lunghe | cilindri di 11,5 m a (±17,2; 15,2) | |
+| Esedra grande | cerchio col centro (0; 13,43) sulla faccia interna del lato SO, raggio esterno 71 m, colmo a 20,53 | semiellisse 75 x 42 m col centro sul muro | la forma va rifatta |
+| Esedre dei lati lunghi | due per lato, verso fuori fino a |lx| 19,0: NO a lz −8,6 e 8,9, SE a −8 e 8,5 | una per lato a lz −4 | |
+| Esedre del lato NE | almeno tre: lx ≈ −13,2 (Lanciani), 9,5 e 13,9 (OSM) | nessuna | |
+| Cisterna («piscina» di Lanciani, tav. 17) | FUORI dal lato SE, lx 19,9..oltre 22, lz −12,4..−2,4 (lettura sommaria) | nessuna | da leggere meglio |
+
+### 3. Tabella di oggi (A) e adattamenti
+
+Scarto in metri fra la sagoma del modello (`termeDiocleziano` e `corpoTerme`) e i punti fermi; medio / massimo; corpo 10 punti, recinto 8.
+
+| Posa | Centro, ry | Corpo | Recinto | Tutti |
+|---|---|---|---|---|
+| (A) HEAD | (101; −122), −0,78 | 80,3 / 126,2 | 21,0 / 48,3 | 53,9 / 126,2 |
+| (B) insieme, misure di oggi | (97,753; −119,127), −0,8624 | 38,8 / 75,3 | 20,9 / 48,5 | 30,9 / 75,3 |
+| (C) solo recinto | (99,090; −120,619), −0,8681 | 57,3 / 94,0 | 8,7 / 28,5 | 35,7 / 94,0 |
+| (C) solo corpo | (95,722; −117,006), −0,9156 | 25,8 / 48,8 | 42,6 / 77,4 | 33,3 / 77,4 |
+| (D) solo recinto a −0,78 | (98,241; −121,517) | 59,9 / 102,4 | 12,3 / 28,6 | 38,8 / 102,4 |
+| (D) tutti a −0,78 | (97,510; −119,662) | 41,9 / 84,3 | 22,2 / 47,4 | 33,1 / 84,3 |
+| (D) tutti a −0,87 | (97,774; −119,080) | 38,7 / 74,6 | 21,0 / 48,6 | 30,8 / 74,6 |
+| (B2) misure del recinto libere fra Lanciani e Platner, corpo spostato | (99,217; −120,474), −0,8817; recinto 343,3 x 316,1 fra gli assi; corpo (+0,54; +4,72) | 25,4 / 48,6 | 6,7 / 28,5 | 17,0 |
+| (N) proposta, sagoma di oggi, corpo fermo | (99,485; −120,889), −0,871 | 61,9 / 98,5 | 9,2 / 23,7 | 38,5 / 98,5 |
+| (N) corpo +5,67 (faccia NE sul resto) | idem | 24,2 / 42,8 | 9,2 / 23,7 | 17,6 / 42,8 |
+| (N) corpo +5,67, recinto 339 x 310 fra gli assi | idem | 24,2 / 42,8 | 7,2 / 20,5 | 16,6 / 42,8 |
+
+Punto per punto in (A): sala 101,6, tepidario 53,1, caldario 61,3, natatio 80,1, angoli del corpo 68,4 / 87,9 / 44,8 / 72,0, palestre 107,8 e 126,2; San Bernardo 16,5, rotonda del Viminale 48,3, centro dell'esedra 16,2, suo colmo 31,5, lati NE 22,5, NO 4,7, SE 13,3, SO 14,7. In (N) col corpo +5,67: sala 26,3, tepidario 22,4, caldario 14,4, natatio 4,6, angoli 18,0 / 18,0 / 26,4 / 26,5, palestre 42,8; rotonde 11,2 e 10,6, centro dell'esedra 23,7 (la forma: la semiellisse ha il centro sul muro), colmo 5,3, lati 3,3 / 7,0 / 9,5 / 3,2.
+
+Che cosa dicono: (1) l'asse: −0,78 è sbagliato di 5,2° (alta sicurezza; a −0,78 il recinto da solo resta a 12,3 / 28,6 invece di 8,7 / 28,5, e i capi del lato lungo si spostano di circa 16 m); (2) il recinto va spostato di circa 19-24 m e girato; (3) il corpo è sbagliato di posto, di misure e di disposizione: nessuna posa rigida lo porta sotto i 25 m, perché nel modello sala e palestre stanno verso il lato NE e nel vero stanno a metà del corpo; il corpo intero va 57 m verso la piazza (la sua faccia NE da −13,4 a −7,73 nel locale N) e la sala centrale 101 m; (4) spostare solo la posa col corpo di oggi (D 16, sporgenza 2,2) e la sala sul transetto della chiesa manderebbe il caldario a lz 13,1, sul centro dell'esedra: posto e misure del corpo vanno insieme.
+
+### 4. Forma dentro il recinto
+
+Vedi la tabella della sezione 2: il corpo è 244 x 140,5 m (oggi 280 x 160); la sala centrale va al centro del corpo, non verso il lato NE; le palestre a metà profondità; la natatio occupa la fascia verso il lato NE (sala lz −7,73..−3,28); il caldario sporge 28 m; l'Aula Ottagona è la sala dell'angolo ovest del corpo (e la sua gemella all'angolo sud). Nel recinto: esedra grande su un cerchio di 71 m col centro sulla faccia interna del lato SO; due esedre per lato lungo, non una; almeno tre esedre sul lato NE; rotonde di 14,5-14,9 m di raggio; la cisterna fuori dal lato SE. Scarto medio della pianta riportata: 5,3 m (massimo 8,6).
+
+### 5. Che cosa si muoverebbe e che cosa incontra (`movimento-uscita.txt`)
+
+- Spostamenti (A → N, sagoma di oggi): centro della voce 18,8 m; angolo N 12,5; angolo E 37,0; angolo O (San Bernardo) 16,7; angolo S (via del Viminale) 38,6; colmo dell'esedra 27,6; centro del corpo 65,6 (con le misure lette); sala centrale 101,5.
+- Case (le 2.393 di `src/prove/gterme/g2/case-pen.txt`, lette alle 05:37 su HEAD 75401ba; da allora nessun passo ha toccato le case di questa zona, ma va riprovato sulla pagina): col centro entro la zona `[[0,0,27.5]]` 51 oggi, 53 in N; col centro dentro l'ingombro 25 e 25. Entrerebbero nel cerchio della zona 3 case (lasciate nel 414, 416, 485), a 57-74 m fuori dal bordo; ne uscirebbe 1 (lasciata nel 490). Il numero delle case cambierebbe quasi certamente (riserva 913 e la regola dell'11 dicembre: contare prima). Area del cerchio lasciata 10.219 m², presa 10.475 m².
+- Vie (`RM_TOPO.strade`): Vicus Longus (strada 8) dal bordo 18,8 m oggi, 1,8 m in N (il suo tratto (70; −119)-(84; −133,5) corre lungo il lato NO: il commento in `src/roma/genera.mjs` del 4 dicembre lo voleva a 35-60 m dall'angolo ovest; il tratto è schema); Alta Semita e Nomentana (strada 6) 69,3 → 65,3 m. Mura aureliane a 500 m.
+- Marcia (`js/mura.js`, linea 1, ultimo punto (107; −140), il castello «at the north angle of the thermae»): oggi 8,7 m fuori dal bordo, in N 19,1 m; dall'angolo nord del recinto 94,8 → 83,3 m (il castello non è sull'angolo né oggi né dopo: da rifare col recinto).
+- Mura Serviane: i resti di OSM stanno 30-40 m fuori dal lato NE (locale N lz −19,4..−18,4); la voce `servianetermini` (135,9; −103,1) dal bordo 199,5 → 189,1 m. L'agger e la porta Viminale non sono toccati (la porta non è fra le voci entro 400 m).
+- Monumenti entro 400 m: solo `servianetermini`. Chiese vicine: Santa Susanna (68,82; −131,41) in `js/nuclei.js`, fuori.
+- Punti a mano che seguono la voce: luogo della gente `js/vita.js` r. 221 (101; −122), in N a (0,13; −1,87) del locale; `js/infografiche.js` r. 3276 `terme([101,-122],'Diocleziano')`; peso della regione in `js/citta.js` r. 110 (101; −122); ancore della regione in `js/regioni.js` r. 49 ((95; −95) e (66; −121): fuori dal recinto in tutte e due le pose).
+- Terreno (`RM.hGrezza`, senza zone; unità): centro 8,65 → 8,65; angoli 9,40 / 8,66 / 8,68 / 8,30 → 9,36 / 8,54 / 8,70 / 8,29; colmo dell'esedra 8,45 → 8,45; angoli del corpo 9,21 / 8,63 / 8,35 / 8,78 → 8,93 / 8,42 / 8,41 / 8,72. Dislivello sotto il recinto 11 m in tutte e due le pose: nessun ripiano nuovo serve per il posto. `RM.ripianiMon` e piani fermi: nessuno qui (non cercato oltre `js/citta.js` e `js/monumenti.js`).
+
+### 6. Giudizio
+
+- SPOSTARE: sì. Asse a −0,871 (alta sicurezza: cinque direzioni indipendenti di OSM entro mezzo grado). Recinto: centro a (99,485; −120,889) (alta: rotonde, lati NE e SO, colmo dell'esedra entro 3-10 m). Corpo: 57 m verso la piazza e alle misure lette (media-alta: Aula Ottagona e transetto su OSM, il resto da Lanciani riportato con 5,3 m di scarto medio). Guadagno: scarto medio da 53,9 a 16,6 m; dopo la forma (passi 2 e 3) i punti del corpo dovrebbero scendere sotto 5-8 m, quanto vale Lanciani.
+- Rischi: il numero delle case cambia (collaudo, `gente`); il vicus Longus a 1,8 m dal lato NO (va scostato o tenuto, è schema); il castello della Marcia resta lontano dall'angolo nord; tutto ciò che è nel corpo di `corpoTerme` (che serve anche ad altre terme: non toccarla, come per Traiano e Tito, una funzione propria).
+- DA DECIDERE (per la sessione principale): la larghezza del corpo, 230 m (D1) o 244 m (OSM e Lanciani riportato: la faccia ovest dell'Aula Ottagona sta a lx −12,27, 122,7 m dall'asse; con 230 il corpo starebbe 7 m dentro il resto). Questa misura dice 244 e la scheda deve dire la divergenza con Krencker (225) e Paulin (236).
+- Passi proposti (piccoli, ciascuno col collaudo):
+  1. POSTO e INGOMBRO: voce a (99,485; −120,889), ry −0,871; recinto alle facce lette; corpo spostato e alle misure esterne (con una funzione `corpoDiocleziano` propria, che all'inizio può chiamare `corpoTerme` coi numeri nuovi); luogo della gente, carta, peso della regione; contare le case.
+  2. CORPO dentro: sala centrale al centro, natatio, palestre a metà, tepidario, caldario, sale d'angolo (Aula Ottagona e gemella).
+  3. RECINTO forma: esedra su cerchio di 71 m, due esedre per lato lungo, esedre del lato NE, rotonde di 14,5-14,9 m, cisterna fuori dal lato SE, castello della Marcia sull'angolo nord.
+  4. VIE: vicus Longus e accessi.
+  5. ALTEZZE e ROVINA (C5: volte in piedi dove nessuna fonte le fa cadere; Santa Maria degli Angeli è del 1561, fuori dagli anni del modello).
+
+TABELLA PER CHI COSTRUISCE, passo 1 (posto):
+
+| Grandezza | Oggi | Proposta | Fonte |
+|---|---|---|---|
+| `x`, `z` della voce | 101, −122 | 99.485, −120.889 | adattamento del recinto (C) e lettura dei lati |
+| `ry` | −0.78 | −0.871 | cinque direzioni di OSM |
+| Recinto fra gli assi dei muri (muri di 0,7) | L 35.6, Pd 31.6 | L 33.96, Pd 30.96 (facce 34,66 x 31,66); in alternativa (B2) 34.33 x 31.61 | Lanciani riportato e OSM; Platner 35,6 x 31,6 |
+| Rotonde | centro (±(L/2−.6); Pd/2−.6), r 1,15 | centro (±16.6; 16.11), r 1,45-1,49 | OSM |
+| Corpo, locale | W 28, D 16, z0 −13.4 | W 24.4 (o 23 con D1), D 14.05, z0 −7.73 | OSM (Aula Ottagona), Lanciani riportato |
+| Caldario | rett 5,4 x 3,2, sporge 2,2 | rett 6.9 x 3.4, sporge 2.8 (fino a lz 9.13) | Lanciani riportato |
+| Sala centrale (passo 2) | (0; −8.45) | (0; −0.155) | OSM, transetto |
+| Tepidario (passo 2) | (0; 0.6) | (0; 4.03) | Lanciani riportato |
+| Palestre (passo 2) | centri (±11; −9.7) | centri (±9.8; 0.08) | Lanciani riportato |
+| Esedra grande (passo 3) | semiellisse 7,5 x 4,2 col centro (0; 15.8) | cerchio col centro (0; 13.43), raggio esterno 7.1, colmo 20.53 | Lanciani riportato e OSM |
+| Luogo della gente, carta, peso della regione | (101; −122) | (99.485; −120.889) o il centro del corpo (100,02; −121,34) | |
+
+In scena, angoli del recinto proposti (facce, sagoma di oggi a ±17,8 e ±15,8): N (100,11; −144,68), E (123,04; −117,45), O (75,93; −124,33), S (98,86; −97,10); angoli del corpo: (97,54; −135,20), (113,26; −116,53), (102,50; −107,48), (86,79; −126,14).
+
+Decisioni del fascicolo riportate (10 dicembre, 20:25): D1 «SÌ: circa 230 x 141 m più 26 m di caldarium (Krencker e Paulin), controllato sui resti; Platner in scheda» (il controllo sui resti dà 244 x 140,5 più 28: vedi DA DECIDERE); C5 volte in piedi senza coppi dove nessuna fonte le fa cadere; il giro tagliato in passi piccoli, ciascuno con la misura prima.
+
+Buchi: un rilievo moderno con la scala del corpo e del recinto (Paulin 1890, tavv. 70-01 e 70-02, con la scala leggibile; la pianta della Soprintendenza del Museo Nazionale Romano); Lanciani a piena risoluzione (le tavole di Commons a 3840 px danno 1 px ≈ 25 cm, ma la carta è del 1893-1901 e il suo errore è quello del resto, 5-8 m); Hülsen o Krencker con la scala per la larghezza del corpo; la cisterna (posto e misure); il castello della Marcia. NON provato: la pagina (nessuna veduta, nessun Edge), le case sulla pagina, le quote con le zone (`RM.h`), il punto esatto del vicus Longus, la cisterna letta con cura.
+
