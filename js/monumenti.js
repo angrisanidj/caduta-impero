@@ -995,6 +995,48 @@ function corpoTito(B){
   mezzoTamburo(B,.6,1,0,1.25,M,0); mezzaCupola(B,.6,.45,0,1,1.25,M,0);
   return B;
 }
+/* Il corpo delle terme di Costantino (11 dicembre 2026, terme, passo 3.2). Coordinate della voce (unità di 10 m, sc 1): origine sull'asse a metà fra la faccia nord e la fine dei
+   fianchi, x verso est, z verso sud; la voce è girata di 3,5° (ry 0,06) come la tavola. Posto e misure da Lanciani, Forma Urbis tav. 16 (e 22 per il capo sud), riportata su
+   cinque punti di oggi con 1,5 m di scarto (src/testi/dossier/terme-e-vie.md, «Costantino, posto del corpo e del recinto», sezione 7): faccia nord a z -5,15; fianchi a ±5,05
+   nella parte nord e a ±6,2 presso le due rotonde con le vasche (centri a ±5,18; 1,97), fino a z 4,7; sala tonda con nicchie sull'asse a z 2,6 (raggio di dentro circa 11 m);
+   rotonda sud a tre absidi (ovest, sud, est) col centro a z 5,82 e la punta a z 8,0, larga 45 m di fuori; davanti alla faccia nord il semicerchio tratteggiato di Lanciani,
+   raggio 50 m, col centro sulla faccia nord (una sua ricostruzione). La rotonda sud è la «B» di Palladio (tav. XIV di Bertotti Scamozzi, riguardata l'11 dicembre: B è la
+   rotonda di 66 piedi in capo al corpo, con le nicchie a colonne sui tre lati di fuori e la piccola sala C fra essa e il corpo, come la rotonda a tre absidi di Lanciani in capo
+   alle terme). Altezze dalla tav. XV di Palladio (una ricostruzione con misure scritte): cupola della rotonda B a 29-30 m, nicchie 12,5-13 m; sala centrale a crociera 24 m alla
+   cornice e 29 al colmo; sale laterali 17 m; arcate del semicerchio 7,5-8 m, luce 4,5 m. A schema (dette in scheda): la sala centrale lunga da nord a sud (Platner: «The
+   frigidarium seems to have had its longer axis north and south») fra la fila di sale nord e la sala tonda, la fascia davanti alla fila nord (Lanciani la disegna solo a contorno),
+   le coperture piane delle sale laterali, le altezze della sala tonda e delle rotonde con le vasche, finestre e porte salvo l'ingresso al mezzo del lato nord (Platner). */
+var COS_NF=-5.15, COS_SF=4.7, COS_WN=5.05, COS_WS=6.2, COS_RS=5.01;      // faccia nord, fine dei fianchi, mezze larghezze nord e presso le rotonde, raggio del semicerchio (tabella della sezione 7)
+function corpoCostantino(B){
+  var M=P.intonaco, C=P.coppi, T=P.cocci, tel=RM.piccolo, NF=COS_NF, SF=COS_SF, WN=COS_WN, WS=COS_WS, H=1.6, s, i;
+  function corpo(x0,x1,z0,z1,h){ B.scatola(x1-x0,h+.4,z1-z0,(x0+x1)/2,-.4,(z0+z1)/2,M).scatola(x1-x0-.06,.02,z1-z0-.06,(x0+x1)/2,h,(z0+z1)/2,T); }      // un corpo di sale col piede 40 cm sotto la base e la terrazza di cocciopesto in cima (coperture piane: schema)
+  corpo(-WN,WN,NF,-3.2,.9);      // la fascia davanti alla fila di sale nord, bassa (Lanciani: pilastri a T disegnati solo a contorno; altezza a schema, 9 m)
+  B.vano(0,0,NF-.075,-1,0,.8,.8);      // l'ingresso principale al mezzo del lato nord (Platner e Ashby: «one principal entrance in the middle of the north side»)
+  B.aperture(WN,NF,.6,NF,tel?2:4,.12,.55,.38).aperture(-.6,NF,-WN,NF,tel?2:4,.12,.55,.38);
+  for(s=-1;s<=1;s+=2){
+    corpo(s>0?1.7:-WN,s>0?WN:-1.7,-3.2,0,H);      // la fila di sale nord e le sale fino alle rotonde, 17 m (Palladio, sale laterali)
+    corpo(s>0?1.7:-WS,s>0?WS:-1.7,0,1.3,H);
+    B.cilindro(.95,1.95,s*5.18,0,1.97,M,null,tel?16:24).cupola(.95,s*5.18,1.95,1.97,M,.45);      // le rotonde con le vasche (Lanciani: le vasche azzurre), 41 piedi (Palladio); il tamburo sopra le terrazze e la cupola bassa: altezza a schema
+    if(s>0){ B.aperture(WN,-.1,WN,-3.1,tel?2:4,.25,.7,.4).aperture(WS,4.6,WS,.1,tel?3:5,.25,.7,.4); B.aperture(1.7,1.25,1.7,-3.1,tel?2:3,1.72,.5,.45); }      // finestre del fianco est e, sopra le terrazze, della sala centrale
+    else { B.aperture(-WN,-3.1,-WN,-.1,tel?2:4,.25,.7,.4).aperture(-WS,.1,-WS,4.6,tel?3:5,.25,.7,.4); B.aperture(-1.7,-3.1,-1.7,1.25,tel?2:3,1.72,.5,.45); }
+  }
+  corpo(-WS,WS,1.3,SF,H);      // la parte sud fra le due rotonde con le vasche, attorno alla sala tonda
+  B.aperture(-WS,SF,-1.6,SF,tel?2:4,.25,.7,.4).aperture(1.6,SF,WS,SF,tel?2:4,.25,.7,.4);      // il lato sud dei fianchi (dove finiscano davvero, nessuna fonte lo dice: chiusi qui, schema)
+  B.scatola(3.4,2.8,4.5,0,-.4,-.95,M).falde(4.54,.5,3.44,0,2.4,-.95,C,PI/2,M).scatola(3.52,.07,4.62,0,2.33,-.95,P.travertino);      // la sala centrale, lunga da nord a sud (Platner): 24 m alla cornice e 29 al colmo (Palladio)
+  B.cilindro(1.3,2.1,0,0,2.6,M,null,tel?18:28).cupola(1.3,0,2.1,2.6,M,.42);      // la sala tonda con le nicchie (Lanciani), circa 26 m (schema)
+  B.cilindro(1.5,2.3,0,0,5.82,M,null,tel?20:28).cupola(1.5,0,2.3,5.82,M,.43);      // la rotonda B (Palladio): cupola a 29-30 m
+  [[3,-1.5,5.82],[0,0,7.32],[1,1.5,5.82]].forEach(function(q){ mezzoTamburo(B,.7,1.3,q[1],q[2],M,q[0]); mezzaCupola(B,.7,.5,q[1],1.3,q[2],M,q[0]); });      // le tre absidi a colonne (Lanciani tav. 22), nicchie alte 12,5-13 m (Palladio)
+  B.dentro(0,0,5.82,0,function(b){ b.fornici(RM.ellisse(1.46,1.46,16),1.85,.35,.5,2); });      // le finestre in alto nel tamburo (schema)
+  /* Il semicerchio davanti (Lanciani lo tratteggia: è una sua ricostruzione; Platner: «an enclosure that extended across the front and was bounded on the north by a curved
+     line»): un giro di arcate fra pilastri alto 7,8 m, luci di 4,5 m (Palladio, tav. XV, sez. d), spesso 2,5 m; dentro un lastricato. Le sale ai capi di Palladio non ci sono */
+  var N=22, Ro=COS_RS+.125, Ri=COS_RS-.125, po=RM.ellisse(Ro,Ro,N,PI,2*PI), pi_=RM.ellisse(Ri,Ri,N,PI,2*PI), por=po.slice().reverse(), cz=NF-.02;
+  B.dentro(0,0,cz,0,function(b){
+    b.striscia(por,-.4,por,.78,M,false).striscia(pi_,-.4,pi_,.78,M,false).striscia(pi_,.78,po,.78,M,false);      // facce di fuori e di dentro, la cima
+    for(i=0;i<N;i+=(tel?2:1)){ b.aperture(po[i+1][0],po[i+1][1],po[i][0],po[i][1],1,0,.68,.42).aperture(pi_[i][0],pi_[i][1],pi_[i+1][0],pi_[i+1][1],1,0,.68,.42); }      // le arcate, viste da fuori e dal lastricato
+    for(i=0;i<N;i++) b.tri([0,.06,0],[pi_[i+1][0],.06,pi_[i+1][1]],[pi_[i][0],.06,pi_[i][1]],P.travertino);      // il lastricato dello spiazzo
+  });
+  return B;
+}
 function termeTraiano(B){
   var L=28.9, zN=-10.9, zS=10.9, a=1.45, s=.7, ex=TRA_TEATRO, ez=TRA_TEATRO, zB=7.9, tel=RM.piccolo;      // passo a bis (11 dicembre 2026, riserva 932): recinto di 289 x 218 m sull'asse dei resti (prima 280 x 210, L 28, zN -10,5, zS 10,5, zB 7,5); il corpo NON si sposta nel riferimento della voce (la natatio resta a 1,2 m da quella della tav. 23): i 9 m in più vanno al giardino e ai portici, e la facciata del corpo resta a z -10,5, 4 m dentro la linea delle esedre nord      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo      // ex, ez: passo b1 (11 dicembre 2026), il teatro è un semicerchio di 63 m di raggio (prima 46,5 x 37)      // a: passo b2, il muro del recinto alto 14,5 m (Palladio), prima 15; zB: le esedre-biblioteche
   B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
@@ -4225,36 +4267,18 @@ var M=[
       [-.9,-.7,.7,.9].forEach(function(x){ disco(B,.085,.02,x,.98,z,ry,P.travertino); });                                                         // i tondi
       B.scatola(.5,.1,.02,-.8,1.16,z,P.travertino).scatola(.5,.1,.02,.8,1.16,z,P.travertino); });                                                 // il fregio basso sopra i fornici laterali
  }},
- {id:'termecostantino', nome:'Terme di Costantino', x:21.5,z:-65.9, ry:-.2, sc:.45, zone:[[0,.33,[2,2.9],2.8]], libere:[[0,.33,[2,2.9],3.4]], fa:function(B){      /* libere (29 novembre 2026): una casa a nord toccava con un angolo il piano murato; ora il centro di una casa resta circa 3 unità oltre il muro */      // senza peribolo: il corpo occupa tutto lo spazio fra le strade, davanti si apre un'area chiusa a nord da una linea curva (Platner). Misure schematiche
-    /* «Because the baths were built on a side-hill, it was necessary to make an artificial level» (Platner e Ashby, Thermae Constantinianae, letta il 25 novembre 2026): qui un piano
-       murato che scende fino al pendio a est e a sud; prima la zona sfumava su 70 m e le terme stavano su un cumulo. La scala che dal lato ovest scendeva verso il Campo Marzio
-       («a magnificent flight of steps») non c'è: nel modello il lato ovest sta alla quota della cima del colle. Le misure del piano sono quelle dell'edificio (qui si conta in unità
-       scalate di 1/0,45). */
-    B.scatola(21.4,7.94,25.6,0,-7.8,.7,P.mattone).scatola(21.5,.111,25.7,0,.06,.7,P.selce);      // 4 dicembre 2026: il muro finisce dentro il lastricato, non più alla sua quota; il lastricato sta 5 cm sopra il suolo spianato al suo piano
-    /* 27 novembre 2026, pianta propria (prima la stessa delle altre terme in piccolo): «The frigidarium seems to have had its longer axis north and south instead of east and west,
-       and behind it were tepidarium and caldarium both circular in shape. Because of the comparative narrowness of the building, the ordinary arrangement of the anterooms on each
-       side of the caldarium was not carried out» (Platner e Ashby, Thermae Constantinianae). Qui in fila da nord a sud: frigidarium lungo, tepidarium e caldarium tondi; ai lati
-       del frigidarium due ali di sale, nessuna sala ai lati del caldarium; l'ingresso al centro del lato nord. Misure e altezze: schema (unità della maglia, scalate di 0,45). */
-    var I=P.intonaco, k, z;
-    B.scatola(6,7.5,8,0,0,-2,I); for(k=0;k<3;k++) B.falde(6.1,1.2,8/3,0,7.5,-2-8/3+k*8/3,P.coppi,0,I);                     // il frigidarium, lungo da nord a sud, a tre crociere
-    B.falde(8.1,1,6.1,0,7.5,-2,P.coppi,PI/2,I);
-    B.aperture(3,2,3,-6,3,4.6,2.2,1.6).aperture(-3,-6,-3,2,3,4.6,2.2,1.6);                                                    // i finestroni sopra le ali
-    B.scatola(3.2,5.2,1,0,0,-6.2,I).vano(0,0,-6.72,-1,0,1.8,3.6).falde(3.3,.9,1.1,0,5.2,-6.2,P.coppi,0,I);                   // l'ingresso al centro del lato nord
-    B.cilindro(2.4,6,0,0,4.5,I,null,18).cupola(2.4,0,6,4.5,I,.6);                                                             // il tepidarium tondo
-    B.cilindro(3.4,7,0,0,9.8,I,null,24).cupola(3.4,0,7,9.8,I,.6);                                                             // il caldarium tondo, a sud
-    var cal=RM.ellisse(3.4,3.4,14,0,PI).map(function(p){ return [p[0],p[1]+9.8]; }); B.fornici(cal,1,2.3,.5,1,false).fornici(cal,4,2,.5,1,false);
-    [-1,1].forEach(function(s){ B.scatola(6.3,4.4,10,s*6.15,0,-1,I);                                                           // le due ali di sale ai lati del frigidarium
-      for(z=-6;z<4;z+=2.5) B.falde(6.4,.9,2.46,s*6.15,4.4,z+1.25,P.coppi,0,I);
-      B.aperture(s*9.3,s>0?4:-6,s*9.3,s>0?-6:4,5,1,1.8,.9); B.aperture(s>0?9.3:-3,-6.01,s>0?3:-9.3,-6.01,3,1,1.8,.9); });
-    var cv=RM.ellisse(10,6,16,PI,2*PI).map(function(p){ return [p[0],p[1]-6]; });
-    B.striscia(cv,.16,cv,1.2,P.mattone,false);
+ {id:'termecostantino', nome:'Terme di Costantino', x:18.21,z:-64.6, ry:.06, piano:7.92, zone:[[0,-1.1,[5,8],.5]], libere:[[0,1.43,[6.4,6.62]],[0,-5.15,5.4],[3.2,-7.075,[3.2,1.925]]], lasciaTerrazzi:true, fa:function(B){ corpoCostantino(B);      // 11 dicembre 2026 (terme, passo 3.2): al posto della Forma Urbis di Lanciani, tav. 16, riportata (prima a (21,5; -65,9), girate di -0,2 e in scala 0,45: 43 m fuori posto in media, 15° fuori verso); corpo e semicerchio in corpoCostantino, più sopra; piano: la quota del pianoro del Quirinale nel modello (7,92: il gruppo sta 5 cm sotto); il suolo disegnato è il ripiano «Costantino» di RM.ripianiMon, in fondo al file; zone: RM.h piano sul corpo (stretta, perché le case attorno restino dov'erano); libere: niente case su corpo e semicerchio dopo l'apertura del cantiere
+    /* «Because the baths were built on a side-hill, it was necessary to make an artificial level» (Platner e Ashby, Thermae Constantinianae): fino all'11 dicembre 2026 qui un
+       piano murato di 96 x 115 m che scendeva fino al pendio, alto quanto le terme a sud-est (il «cuneo nero»); ora il piano è di terra, un ripiano del colle (RM.ripianiMon). La
+       scala che dal lato ovest scendeva verso il Campo Marzio («a magnificent flight of steps») non c'è: le sole scale grandi viste nel Cinquecento su quel fianco sono quelle del
+       tempio del Sole (Du Pérac, tav. 31; fascicolo, 12.8.3). */
  }},
  /* I Dioscuri del Quirinale (27 novembre 2026): i due gruppi colossali di marmo, ciascuno un giovane accanto a un cavallo che s'impenna. Platner e Ashby, Thermae Constantinianae: nel
     restauro del 443 «it is probable that the colossal statues of the Dioscuri and horses, now in the Piazza del Quirinale, were set up within the thermae». Dal 443 quindi, con la
     riserva della fonte; dove, dentro le terme, la fonte non lo dice: qui nello spiazzo chiuso dalla linea curva davanti all'ingresso nord (scelta). Misure: la fonte dice solo
     «colossal»; qui figure alte circa 5,5 m (schema). Le figure sono quelle delle statue del modello (uomo, cavallo), non copie dei gruppi veri. Stessa quota delle terme (come). */
- {id:'dioscuri', nome:'Dioscuri del Quirinale', etichetta:'Dioscuri', x:22.349,z:-70.09, ry:-.2, come:'termecostantino', zone:[], fa:function(B){
-    var y=.072, M=P.marmo, B0=B;                                                                                      // il piano delle terme (0,16 x 0,45)
+ {id:'dioscuri', nome:'Dioscuri del Quirinale', etichetta:'Dioscuri', x:17.76,z:-72.087, ry:.06, come:'termecostantino', zone:[], fa:function(B){      // 11 dicembre 2026 (terme, passo 3.2): con le terme spostate, sull'asse dello spiazzo a 23 m dalla faccia nord (coordinate della voce delle terme (0; -7,5)); prima a (22,349; -70,09), che col semicerchio nuovo cadeva sul giro delle arcate. Il punto resta una scelta: nessuna fonte letta dice dove stessero
+    var y=.06, M=P.marmo, B0=B;                                                                                      // il lastricato dello spiazzo (corpoCostantino)
     B=Object.create(B0); B.geo=function(g,c){      // marmo bianco col tipo delle statue (P.statua), come il Marforio
       if(!g.attributes.color){ var n=g.attributes.position.count, a=new Float32Array(n*3); for(var i=0;i<n;i++){ a[i*3]=M.r; a[i*3+1]=M.g; a[i*3+2]=M.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); }
       return B0.geo.call(this,g,P.statua); };
@@ -6277,7 +6301,7 @@ var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:
 /* Piani fermi trovati dalla prova a tappeto del 27 novembre 2026 (notte): dove il suolo disegnato usciva sopra un pavimento, una gradinata o un podio. Il rettangolo è l'ingombro
    del monumento nelle sue coordinate [x, z, mezza lunghezza, mezza larghezza]; quanto usciva, in metri, nel commento */
 var FERMI_TAB={pace:[[.06,.19,5.63,6.41]], olitorio:[[.05,.37,2.03,2.12]], vesta:[[3.6,1.39,4.37,2.15]], traiano:[[-1.3695,1.6408,16.6,12.5,.0448,-.06]], massenzio:[[0,-.45,5.4,3.85]],      // pace 3,5; olitorio 0,1; vesta 0,1; traiano 0,2 (4 dicembre 2026: 6 cm sotto la quota, il cortile sta 3 cm sotto e il suolo ci usciva in 29 punti; 10 dicembre 2026, terme passo a: portato sul recinto nuovo, da z -10,74 a 14,26, cioè dalla facciata al fondo del teatro come prima; 11 dicembre 2026, passo a bis: il rettangolo resta dov'era NEL MONDO, scritto nel riferimento nuovo della voce (centro e giro di prima): la maglia del suolo ha un vertice ogni 45 m e tiene fermo ogni vertice entro una diagonale di cella, e il rettangolo spostato e allargato coi margini di prima ne prendeva due sotto le Sette Sale (fino a 1 m più basse) e cinque fino a 60 m dal recinto; così la maglia del suolo resta identica, e dentro il recinto nuovo il terreno è già piano per la zona); massenzio 0,9 (29 novembre 2026: rifatto sulla pianta nuova, da x -5,4 a 5,4 e da z -4,3 a 3,4, con l'abside nord)
-  apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,.32,4.84,5.79]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3; mariamaggiore 0,3; tempioclaudio 0,6
+  apollo:[[0,.37,1.25,2.28]], bellona:[[0,.37,1.05,2.57]], termecostantino:[[0,-1.1,6.4,9.15]], mariamaggiore:[[1.61,0,6.57,2.02]], tempioclaudio:[[-1.54,.09,12.74,9.16]],      // apollo 1,4; bellona 0,4; termecostantino 0,3 (11 dicembre 2026, passo 3.2: rifatto sul corpo e sul semicerchio nuovi, alla quota del pianoro); mariamaggiore 0,3; tempioclaudio 0,6
   ottavia:[[.04,-.02,6,6.66]], pantheonpiazza:[[0,6.5,3.4,11.25,0,-.06]]};
 /* Piani fermi in coordinate del mondo (28 novembre 2026; l'utente, sull'iPhone: «Il terreno dentro la Septa Iulia», e una macchia di terreno dentro la pista del circo Variano).
    Prova a tappeto con raggi dall'alto su tutti i monumenti negli anni 235, 412 e 800 (src/prove/difetti-28nov/piani.js): il terreno disegnato usciva sopra la superficie più alta
@@ -6407,6 +6431,18 @@ RM.ripianiMon.push((function(){ var CASE=[[56.052,8.299,5.038,3.615,2.190],[58.9
     CASE.forEach(function(b){ var c=Math.cos(b[4]), s=Math.sin(b[4]), dx=x-b[0], dz=z-b[1], lx=dx*c-dz*s, lz=dx*s+dz*c; m=Math.min(m,Math.hypot(Math.max(0,Math.abs(lx)-b[2]/2),Math.max(0,Math.abs(lz)-b[3]/2))); });
     return m; }
   return {ellisse:{x:70.3, z:4.6, a:6.3, b:3.3, ry:0}, quota:5.55, m:.9, D:6.5, Dmin:2, fuori:fuori, cella:.55, x0:64, x1:76.6, z0:1.3, z1:7.9}; })());
+/* 11 dicembre 2026 (terme, passo 3.2): il piano delle terme di Costantino. «As this was on a side-hill, it was necessary to make an artificial level» (Platner e Ashby). Nel
+   modello il pianoro del Quirinale (COLLI in js/base.js, 7,92) copre la metà nord delle terme; a sud e a sud-est, sotto la rotonda e i fianchi, il colle scende fino a 4,5-5,
+   e il vecchio piano murato faceva lì un muro alto come le terme. Qui un ripiano di terra alla quota del pianoro (3 cm sotto la base dei muri) sotto corpo e semicerchio, con un
+   raccordo largo fino a 50 m che torna al terreno del modello. Lanciani (tav. 16 e 22) scrive le quote d'oggi fra 44,4 e 47,4 m su tutta l'area, a nord come a sud: il piano
+   c'era ed è largo. Forma e larghezza del raccordo sono uno schema (detto in scheda). I lotti delle case vicine (centro, misure, giro: da js/citta.js; se le case cambiano posto
+   va rifatto) e le vie 6 e 8 restano al loro terreno. */
+RM.ripianiMon.push((function(){ var CASE=[[14.946,-51.785,4.626,4.507,5.295],[26.967,-72.608,4.516,3.666,5.174],[12.01,-77.822,4.629,4.744,.427],[24.531,-77.651,4.517,4.573,2.035],[10.324,-48.623,4.67,4.776,2.177],[17.052,-80.258,4.596,4.645,5.152],[32.009,-75.044,4.333,3.553,5.18]];      // i lotti alle misure di HEAD (prima che il raccordo li stringesse)
+  function fuori(x,z){ var m=1e9;
+    [6,8].forEach(function(k){ if(RM.STRADE&&RM.STRADE[k]) m=Math.min(m,Math.max(0,RM.distLinea(x,z,RM.STRADE[k])-.7)); });      // l'Alta Semita e il vicus Longus
+    CASE.forEach(function(b){ var c=Math.cos(b[4]), s=Math.sin(b[4]), dx=x-b[0], dz=z-b[1], lx=dx*c-dz*s, lz=dx*s+dz*c; m=Math.min(m,Math.hypot(Math.max(0,Math.abs(lx)-b[2]/2),Math.max(0,Math.abs(lz)-b[3]/2))); });
+    return m; }
+  return {ellisse:{x:18.144, z:-65.698, a:6.7, b:9.4, ry:.06}, quota:7.9, m:1.1, D:5, Dmin:.3, fuori:fuori, soloUtili:true, cella:.55, x0:8.6, x1:27.7, z0:-76.3, z1:-55.1}; })());      // centro: (0; -1,1) nella voce; l'ellisse e il suo margine di 11 m coprono corpo, rotonda sud e semicerchio
 RM.posa();
 var perId={};
 /* Il piano di un complesso (4 dicembre 2026): le facce orizzontali del complesso, in coordinate del mondo e per cella di 1 unità; dice se un punto (X, Z) alla quota y

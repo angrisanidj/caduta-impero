@@ -1110,10 +1110,11 @@ function ripianiVie(LISTA){
         if((d0>=0&&d1>=0&&d2>=0)||(d0<=0&&d1<=0&&d2<=0)) return true;
         for(var e=0;e<3;e++){ var ax=xs[e], az=zs[e], bx=xs[(e+1)%3], bz=zs[(e+1)%3], dx=bx-ax, dz=bz-az, l2=dx*dx+dz*dz||1e-12, tt=Math.max(0,Math.min(1,((px-ax)*dx+(pz-az)*dz)/l2)); if(Math.hypot(ax+dx*tt-px,az+dz*tt-pz)<soglia) return true; } }
       return false; }
+    function utile(xs,zs){ for(var a1=0;a1<=8;a1++) for(var b1=0;b1<=8-a1;b1++){ var u1=a1/8, v1=b1/8, r1=1-u1-v1; if(peso(r1*xs[0]+u1*xs[1]+v1*xs[2],r1*zs[0]+u1*zs[1]+v1*zs[2])[0]>0) return true; } return false; }      // il raccordo tocca il triangolo (45 punti)
     var TR=triIn(R.x0-D-6,R.x1+D+6,R.z0-D-6,R.z1+D+6);
     for(var it=0;it<TR.length;it++){ var t=TR[it]; if(BB[t*4+1]<R.x0-D-6||BB[t*4]>R.x1+D+6||BB[t*4+3]<R.z0-D-6||BB[t*4+2]>R.z1+D+6) continue;
       var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
-      if(vicinoA(xs,zs,D+.05)) SCELTI[t]=1; }
+      if(vicinoA(xs,zs,D+.05) && !(R.soloUtili && !utile(xs,zs))) SCELTI[t]=1; }      // R.soloUtili (11 dicembre 2026, terme di Costantino): un triangolo dove il raccordo non arriva resta libero per il terrazzo delle case
     /* lo stesso numero di passi per tutti i triangoli (due triangoli vicini campionano il lato comune negli stessi punti: nessuna fessura), un passo ogni 50 cm
        o meno fitto, al più PASSI_RIPIANO per lato (il peso: triangoli entro l'1% della scena) */
     var latoMax=0, nS=0; for(t in SCELTI){ nS++; var t3=+t*3; for(var e2=0;e2<3;e2++){ var pa=IX[t3+e2], pb=IX[t3+(e2+1)%3]; latoMax=Math.max(latoMax,Math.hypot(P.getX(pa)-P.getX(pb),P.getZ(pa)-P.getZ(pb))); } }
@@ -1211,7 +1212,7 @@ RM.ripianiCase=function(isolati){
   var LOTTI=isolati.map(function(b){ return {b:b, c:Math.cos(b.ry||0), s:Math.sin(b.ry||0), r:Math.hypot(b.w,b.d)/2}; });
   function fuoriLotti(x,z,b0,VL,cel){ var f=1; for(var k=0;k<VL.length&&f>0;k++){ var q=VL[k], b=q.b; if(b===b0) continue; var dx=x-b.x, dz=z-b.z; if(Math.abs(dx)>q.r+cel*2||Math.abs(dz)>q.r+cel*2) continue;      // le altre case: il loro lotto e 5-7 m attorno non si alzano (con un margine di una cella intera, 16 m, gli zoccoli oltre 5 m restavano 22: dentro un lotto vicino il terreno sale al più fino al piede di questa casa, e il collaudo delle case sepolte non peggiora)
       var lx=dx*q.c-dz*q.s, lz=dx*q.s+dz*q.c; f*=RM.sfuma(0,cel*1.45,Math.hypot(Math.max(0,Math.abs(lx)-b.w/2),Math.max(0,Math.abs(lz)-b.d/2))); } return f; }
-  (RM.MONUMENTI||[]).forEach(function(o){ if(!o.g || o.x==null || !cand.some(function(q){ return Math.hypot(q[0].x-o.x,q[0].z-o.z)<(o.raggio||3)+12; })) return;
+  (RM.MONUMENTI||[]).forEach(function(o){ if(!o.g || o.x==null || o.lasciaTerrazzi || !cand.some(function(q){ return Math.hypot(q[0].x-o.x,q[0].z-o.z)<(o.raggio||3)+12; })) return;      // o.lasciaTerrazzi (11 dicembre 2026, terme di Costantino): il riquadro sugli assi del mondo di una voce girata, col semicerchio, arriva sui lotti vicini; il suo suolo lo tiene già il ripiano
     var bb=new THREE.Box3().setFromObject(o.g); if(!bb.isEmpty()) BOX.push(bb); });
   function maschera(x,z,salta){ var f=1, k, e, bb;
     if(RM.campoStrade){ e=RM.campoStrade(x,z).e; f*=RM.sfuma(.2,1.2,e); }      // le vie (il nastro, marciapiede compreso)

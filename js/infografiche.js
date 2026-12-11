@@ -3273,7 +3273,7 @@ function disegnaAcquedotti(svg,S,W,H){
   /* le terme, la fontana, i mulini, San Pietro e il Laterano */
   function terme(p,nome){ var q=B(p), g=el('g',{'class':'ig-aq-terme',transform:'translate('+xy(q)+')'},carta); el('rect',{x:-6,y:-4,width:12,height:8,rx:1.5,'class':'ig-aq-terme-r'},g);
     var vap=el('g',{'class':'ig-aq-vapore'},g); [-3,1,5].forEach(function(x,j){ var v=el('path',{d:'M'+x+' -6 q-2 -3 0 -6 t0 -6','class':'ig-aq-vap'},vap); v.style.animationDelay=(-j*.5)+'s'; }); g.nome=nome; return g; }
-  var TERME=[terme([97.4,3.7],'Traiano'),terme([68,10],'Tito'),terme([61.1,149.75],'Caracalla'),terme([99.5,-120.9],'Diocleziano'),terme([21.5,-65.9],'Costantino')];
+  var TERME=[terme([97.4,3.7],'Traiano'),terme([68,10],'Tito'),terme([61.1,149.75],'Caracalla'),terme([99.5,-120.9],'Diocleziano'),terme([18.21,-64.6],'Costantino')];      // Costantino al posto nuovo dall'11 dicembre 2026 (terme, passo 3.2): prima stava a 21,5 e -65,9
   var meta=el('g',{'class':'ig-aq-fontana',transform:'translate('+xy(B([45.6,27.8]))+')'},carta); el('circle',{r:4.4,'class':'ig-aq-fontana-c'},meta); var zam=el('g',{'class':'ig-aq-zampillo'},meta); [-1,0,1].forEach(function(a){ el('path',{d:'M0 -3 Q'+(a*4)+' -10 '+(a*6)+' -3'},zam); });
   var mulG=el('g',{'class':'ig-aq-mulino',transform:'translate('+xy(B([-160,33]))+')'},carta), ruota=el('g',{'class':'ig-aq-ruota'},mulG); el('circle',{r:6,'class':'ig-aq-ruota-c'},ruota); for(i=0;i<4;i++) el('path',{d:'M0 0 L'+r1(Math.cos(i*Math.PI/4)*6)+' '+r1(Math.sin(i*Math.PI/4)*6)+' M0 0 L'+r1(-Math.cos(i*Math.PI/4)*6)+' '+r1(-Math.sin(i*Math.PI/4)*6),'class':'ig-aq-ruota-r'},ruota);
   var etMul=tx(carta,B([-160,33])[0],B([-160,33])[1]+18,'ig-aq-et','mulini del Gianicolo','middle');

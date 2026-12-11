@@ -1336,6 +1336,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: l'anno 700, il tetto di legno sotto la terrazza e l'architrave sono scelte nostre (1046); tetti e terrazze nell'800 sono di un verde-ocra uguale dappertutto, una resa dello shader comune (1047, 1028); fino al 536 qualche figura della gente può stare sull'acqua della piscina (1048); gli alberi si affollano nel giardino nord-est (1047).
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulla voce negli anni tardi; al telefono la veduta dall'alto da nord-est del 330 ha 250-470 triangoli in meno della copia di HEAD, che non sappiamo spiegare (1049).
 
+## 157. Le terme di Costantino al loro posto (11 dicembre)
+
+- **Che cosa è cambiato**: le terme sul Quirinale stanno 40 m più a ovest e 20 m più a sud, girate col nord della pianta di Lanciani, e hanno la forma della sua pianta: corpo lungo 131 m, più largo presso le due rotonde con le vasche, la grande rotonda a tre absidi con la cupola in capo a sud, una sala tonda con la cupola sull'asse, la sala centrale col tetto a due falde; davanti, a nord, lo spiazzo chiuso da un semicerchio di arcate di 50 m di raggio, coi Dioscuri sull'asse. Il muro di mattoni alto quanto le terme sotto il piano non c'è più: le terme poggiano su un ripiano di terra alla quota del colle, che a sud e a est scende con una scarpata.
+- Dove: dall'alto da sud, da est, da ovest e da nord (330 e 852); da terra dal vicus Longus (la scarpata verde) e dall'Alta Semita; da lontano dal Campo Marzio (sud-ovest).
+- Non a posto: la scarpata a sud e a est è ripida e alta (fino a 30 m del modello) e verde scuro: è una scelta nostra, in attesa del giro del rilievo (1057); il semicerchio è un giro di arcate senza portico né sale ai capi (1058); sale, terrazze, finestre e altezze sono a schema, le tre absidi senza colonne (1059); niente crolli fino all'852 (1062); la casa a ovest delle terme sta 1,9 m più alta di prima, con 8,9 m di muro sotto la soglia invece di 7,1, e una casa a nord-est, ora in vita fino al 495, nell'800 è una rovina incassata nel colle (1060); la scarpata a est, in ombra nel pomeriggio, fa una macchia scura vista dall'alto.
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle parti nuove; le vedute del 550 e dell'800 da terra.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T17:11:51.804Z",
- "commit": "79daea4",
- "costruzione_ms": 28442,
+ "quando": "2026-12-11T19:19:10.829Z",
+ "commit": "77589d6",
+ "costruzione_ms": 33504,
  "anni": {
   "235": {
    "anno": 235,
@@ -74,7 +74,7 @@
        "z": -836,
        "che": "capo iniziale della via 6",
        "quanto": 199,
-       "dove": "Dioscuri del Quirinale (126 m)",
+       "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       },
       {
@@ -642,7 +642,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -882,7 +882,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -969,7 +969,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -993,7 +993,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -1025,7 +1025,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -1097,7 +1097,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -1131,7 +1131,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -1155,7 +1155,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -1187,7 +1187,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -1259,7 +1259,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -1627,9 +1627,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -1637,13 +1637,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -1692,149 +1685,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -1877,6 +1728,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -1928,6 +1928,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -1947,13 +1954,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -2226,7 +2226,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -2334,6 +2334,13 @@
        "dove": "Terme di Caracalla (309 m)"
       },
       {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
+      },
+      {
        "x": 1044,
        "z": 628.2,
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
@@ -2353,13 +2360,6 @@
        "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Horti di Cesare (291 m)"
-      },
-      {
-       "x": 269.7,
-       "z": -726.1,
-       "che": "casa (tipo 2, forma 2) incassata di 1.2 m a monte",
-       "quanto": 1.2,
-       "dove": "Dioscuri del Quirinale (43 m)"
       },
       {
        "x": -1221.6,
@@ -4032,7 +4032,7 @@
        "z": -432.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (199 m)"
+       "dove": "Terme di Costantino (174 m)"
       },
       {
        "punti": 1,
@@ -4040,7 +4040,7 @@
        "z": -452.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (179 m)"
+       "dove": "Terme di Costantino (155 m)"
       },
       {
        "punti": 1,
@@ -4080,7 +4080,7 @@
        "z": -458.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (173 m)"
+       "dove": "Terme di Costantino (150 m)"
       },
       {
        "punti": 1,
@@ -4088,7 +4088,7 @@
        "z": -411.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (202 m)"
+       "dove": "Terme di Costantino (194 m)"
       },
       {
        "punti": 1,
@@ -4096,7 +4096,7 @@
        "z": -417.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (205 m)"
+       "dove": "Terme di Costantino (189 m)"
       },
       {
        "punti": 1,
@@ -4112,7 +4112,7 @@
        "z": -427.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (204 m)"
+       "dove": "Terme di Costantino (179 m)"
       },
       {
        "punti": 1,
@@ -4120,7 +4120,7 @@
        "z": -455.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (176 m)"
+       "dove": "Terme di Costantino (154 m)"
       },
       {
        "punti": 1,
@@ -4136,7 +4136,7 @@
        "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (168 m)"
+       "dove": "Terme di Costantino (146 m)"
       },
       {
        "punti": 1,
@@ -4144,7 +4144,7 @@
        "z": -554.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (89 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4152,7 +4152,7 @@
        "z": -691.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (114 m)"
+       "dove": "Terme di Costantino (132 m)"
       }
      ],
      "tuttiCasi": [
@@ -4194,7 +4194,7 @@
        "z": -432.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (199 m)"
+       "dove": "Terme di Costantino (174 m)"
       },
       {
        "punti": 1,
@@ -4202,7 +4202,7 @@
        "z": -452.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (179 m)"
+       "dove": "Terme di Costantino (155 m)"
       },
       {
        "punti": 1,
@@ -4242,7 +4242,7 @@
        "z": -458.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (173 m)"
+       "dove": "Terme di Costantino (150 m)"
       },
       {
        "punti": 1,
@@ -4250,7 +4250,7 @@
        "z": -411.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (202 m)"
+       "dove": "Terme di Costantino (194 m)"
       },
       {
        "punti": 1,
@@ -4258,7 +4258,7 @@
        "z": -417.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (205 m)"
+       "dove": "Terme di Costantino (189 m)"
       },
       {
        "punti": 1,
@@ -4274,7 +4274,7 @@
        "z": -427.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (204 m)"
+       "dove": "Terme di Costantino (179 m)"
       },
       {
        "punti": 1,
@@ -4282,7 +4282,7 @@
        "z": -455.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (176 m)"
+       "dove": "Terme di Costantino (154 m)"
       },
       {
        "punti": 1,
@@ -4298,7 +4298,7 @@
        "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (168 m)"
+       "dove": "Terme di Costantino (146 m)"
       },
       {
        "punti": 1,
@@ -4306,7 +4306,7 @@
        "z": -554.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (89 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4314,7 +4314,7 @@
        "z": -691.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (114 m)"
+       "dove": "Terme di Costantino (132 m)"
       },
       {
        "punti": 1,
@@ -4322,7 +4322,7 @@
        "z": -610.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4330,7 +4330,7 @@
        "z": -563.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (86 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4338,7 +4338,7 @@
        "z": -623.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (79 m)"
+       "dove": "Terme di Costantino (91 m)"
       },
       {
        "punti": 1,
@@ -4346,7 +4346,7 @@
        "z": -718.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (147 m)"
+       "dove": "Terme di Costantino (166 m)"
       },
       {
        "punti": 1,
@@ -4354,7 +4354,7 @@
        "z": -612.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (72 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4362,7 +4362,7 @@
        "z": -677.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (110 m)"
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "punti": 1,
@@ -4370,7 +4370,7 @@
        "z": -673.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (106 m)"
+       "dove": "Terme di Costantino (123 m)"
       },
       {
        "punti": 1,
@@ -4386,7 +4386,7 @@
        "z": -731.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (160 m)"
+       "dove": "Terme di Costantino (178 m)"
       },
       {
        "punti": 1,
@@ -4394,7 +4394,7 @@
        "z": -787.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (204 m)"
+       "dove": "Terme di Costantino (230 m)"
       },
       {
        "punti": 1,
@@ -4402,7 +4402,7 @@
        "z": -834.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (257 m)"
+       "dove": "Terme di Costantino (285 m)"
       },
       {
        "punti": 1,
@@ -4410,7 +4410,7 @@
        "z": -810.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (230 m)"
+       "dove": "Terme di Costantino (257 m)"
       },
       {
        "punti": 3,
@@ -4418,7 +4418,7 @@
        "z": -906.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (339 m)"
+       "dove": "Dioscuri del Quirinale (367 m)"
       },
       {
        "punti": 2,
@@ -4426,7 +4426,7 @@
        "z": -833.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (258 m)"
+       "dove": "Terme di Costantino (285 m)"
       },
       {
        "punti": 2,
@@ -4434,7 +4434,7 @@
        "z": -850.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (271 m)"
+       "dove": "Terme di Costantino (299 m)"
       },
       {
        "punti": 1,
@@ -4442,7 +4442,7 @@
        "z": -946.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (384 m)"
+       "dove": "Dioscuri del Quirinale (410 m)"
       },
       {
        "punti": 2,
@@ -5498,7 +5498,7 @@
        "z": -836.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (126 m)"
+       "dove": "Dioscuri del Quirinale (114 m)"
       },
       {
        "punti": 1,
@@ -5506,7 +5506,7 @@
        "z": -673.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (104 m)"
+       "dove": "Terme di Costantino (121 m)"
       },
       {
        "punti": 1,
@@ -5514,7 +5514,7 @@
        "z": -619.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (78 m)"
+       "dove": "Terme di Costantino (89 m)"
       },
       {
        "punti": 1,
@@ -5522,7 +5522,7 @@
        "z": -836.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (126 m)"
+       "dove": "Dioscuri del Quirinale (114 m)"
       },
       {
        "punti": 1,
@@ -5530,7 +5530,7 @@
        "z": -700.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (128 m)"
+       "dove": "Terme di Costantino (147 m)"
       },
       {
        "punti": 1,
@@ -5538,7 +5538,7 @@
        "z": -759.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (179 m)"
+       "dove": "Terme di Costantino (202 m)"
       },
       {
        "punti": 1,
@@ -5546,7 +5546,7 @@
        "z": -745.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (170 m)"
+       "dove": "Terme di Costantino (191 m)"
       },
       {
        "punti": 1,
@@ -5554,7 +5554,7 @@
        "z": -725.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (155 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -5562,7 +5562,7 @@
        "z": -799.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (217 m)"
+       "dove": "Terme di Costantino (243 m)"
       },
       {
        "punti": 1,
@@ -5570,7 +5570,7 @@
        "z": -745.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (170 m)"
+       "dove": "Terme di Costantino (191 m)"
       },
       {
        "punti": 1,
@@ -5578,7 +5578,7 @@
        "z": -877.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (307 m)"
+       "dove": "Terme di Costantino (336 m)"
       },
       {
        "punti": 1,
@@ -5586,7 +5586,7 @@
        "z": -959.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (398 m)"
+       "dove": "Terme di Diocleziano (416 m)"
       },
       {
        "punti": 1,
@@ -5898,7 +5898,7 @@
        "z": -861.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (286 m)"
+       "dove": "Terme di Costantino (315 m)"
       },
       {
        "punti": 1,
@@ -6010,7 +6010,7 @@
        "z": -790.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (210 m)"
+       "dove": "Terme di Costantino (235 m)"
       },
       {
        "punti": 1,
@@ -6066,7 +6066,7 @@
        "z": -944.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (382 m)"
+       "dove": "Dioscuri del Quirinale (408 m)"
       },
       {
        "punti": 1,
@@ -6114,7 +6114,7 @@
        "z": -686.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (112 m)"
+       "dove": "Terme di Costantino (130 m)"
       },
       {
        "punti": 1,
@@ -6178,7 +6178,7 @@
        "z": -855,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (276 m)"
+       "dove": "Terme di Costantino (305 m)"
       },
       {
        "punti": 2,
@@ -6322,7 +6322,7 @@
        "z": -1060.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (417 m)"
+       "dove": "Dioscuri del Quirinale (427 m)"
       },
       {
        "punti": 1,
@@ -6370,7 +6370,7 @@
        "z": -901.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (330 m)"
+       "dove": "Dioscuri del Quirinale (358 m)"
       },
       {
        "punti": 1,
@@ -6378,7 +6378,7 @@
        "z": -793.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (217 m)"
+       "dove": "Terme di Costantino (242 m)"
       },
       {
        "punti": 1,
@@ -6410,7 +6410,7 @@
        "z": -641.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (82 m)"
+       "dove": "Terme di Costantino (97 m)"
       },
       {
        "punti": 1,
@@ -6466,7 +6466,7 @@
        "z": -794.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (210 m)"
+       "dove": "Terme di Costantino (236 m)"
       },
       {
        "punti": 1,
@@ -6562,7 +6562,7 @@
        "z": -730.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (158 m)"
+       "dove": "Terme di Costantino (177 m)"
       },
       {
        "punti": 1,
@@ -6610,7 +6610,7 @@
        "z": -464.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (167 m)"
+       "dove": "Terme di Costantino (145 m)"
       },
       {
        "punti": 1,
@@ -6642,7 +6642,7 @@
        "z": -631.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (83 m)"
+       "dove": "Terme di Costantino (96 m)"
       },
       {
        "punti": 1,
@@ -6730,7 +6730,7 @@
        "z": -764.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (182 m)"
+       "dove": "Terme di Costantino (206 m)"
       },
       {
        "punti": 1,
@@ -6786,7 +6786,7 @@
        "z": -941.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (378 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -6866,7 +6866,7 @@
        "z": -445.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (186 m)"
+       "dove": "Terme di Costantino (162 m)"
       },
       {
        "punti": 1,
@@ -6906,7 +6906,7 @@
        "z": -823.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (245 m)"
+       "dove": "Terme di Costantino (272 m)"
       },
       {
        "punti": 1,
@@ -6938,7 +6938,7 @@
        "z": -600.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (74 m)"
+       "dove": "Terme di Costantino (80 m)"
       },
       {
        "punti": 1,
@@ -7010,7 +7010,7 @@
        "z": -749.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (169 m)"
+       "dove": "Terme di Costantino (191 m)"
       },
       {
        "punti": 1,
@@ -7358,7 +7358,7 @@
       }
      ],
      "perMille": {
-      "fuori": 90,
+      "fuori": 89,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -7382,16 +7382,16 @@
     }
    },
    "tempi": {
-    "prepara": 2066,
-    "strade": 789,
-    "piani": 267,
-    "acquedotti": 17,
-    "appoggio": 107,
-    "scale": 90,
-    "ingressi": 55,
-    "ingombri": 539,
-    "facce": 212,
-    "gente": 225
+    "prepara": 1615,
+    "strade": 681,
+    "piani": 213,
+    "acquedotti": 14,
+    "appoggio": 164,
+    "scale": 68,
+    "ingressi": 53,
+    "ingombri": 559,
+    "facce": 241,
+    "gente": 232
    },
    "dati": {
     "tappe": 59,
@@ -7406,13 +7406,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1874371,
+    "triangoli": 1876529,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5005
+   "ms": 4497
   },
   "300": {
    "anno": 300,
@@ -7485,7 +7485,7 @@
        "z": -836,
        "che": "capo iniziale della via 6",
        "quanto": 199,
-       "dove": "Dioscuri del Quirinale (126 m)",
+       "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       },
       {
@@ -8053,7 +8053,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -8293,7 +8293,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -8380,7 +8380,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -8404,7 +8404,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -8436,7 +8436,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -8508,7 +8508,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -8542,7 +8542,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -8566,7 +8566,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -8598,7 +8598,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -8670,7 +8670,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -9038,9 +9038,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -9048,13 +9048,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -9103,149 +9096,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -9288,6 +9139,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -9339,6 +9339,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -9358,13 +9365,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -9637,7 +9637,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -9745,6 +9745,13 @@
        "dove": "Terme di Caracalla (309 m)"
       },
       {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
+      },
+      {
        "x": 1044,
        "z": 628.2,
        "che": "casa (tipo 1, forma 1) incassata di 1.2 m a monte",
@@ -9764,13 +9771,6 @@
        "che": "casa (tipo 5, forma 5) incassata di 1.2 m a monte",
        "quanto": 1.2,
        "dove": "Horti di Cesare (291 m)"
-      },
-      {
-       "x": 269.7,
-       "z": -726.1,
-       "che": "casa (tipo 2, forma 2) incassata di 1.2 m a monte",
-       "quanto": 1.2,
-       "dove": "Dioscuri del Quirinale (43 m)"
       },
       {
        "x": -1221.6,
@@ -11450,7 +11450,7 @@
        "z": -432.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (199 m)"
+       "dove": "Terme di Costantino (174 m)"
       },
       {
        "punti": 1,
@@ -11458,7 +11458,7 @@
        "z": -452.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (179 m)"
+       "dove": "Terme di Costantino (155 m)"
       },
       {
        "punti": 1,
@@ -11490,7 +11490,7 @@
        "z": -458.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (173 m)"
+       "dove": "Terme di Costantino (150 m)"
       },
       {
        "punti": 1,
@@ -11498,7 +11498,7 @@
        "z": -411.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (202 m)"
+       "dove": "Terme di Costantino (194 m)"
       },
       {
        "punti": 1,
@@ -11506,7 +11506,7 @@
        "z": -417.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (205 m)"
+       "dove": "Terme di Costantino (189 m)"
       },
       {
        "punti": 1,
@@ -11522,7 +11522,7 @@
        "z": -427.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (204 m)"
+       "dove": "Terme di Costantino (179 m)"
       },
       {
        "punti": 1,
@@ -11530,7 +11530,7 @@
        "z": -455.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (176 m)"
+       "dove": "Terme di Costantino (154 m)"
       },
       {
        "punti": 1,
@@ -11546,7 +11546,7 @@
        "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (168 m)"
+       "dove": "Terme di Costantino (146 m)"
       },
       {
        "punti": 1,
@@ -11554,7 +11554,7 @@
        "z": -554.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (89 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11562,7 +11562,7 @@
        "z": -691.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (114 m)"
+       "dove": "Terme di Costantino (132 m)"
       },
       {
        "punti": 1,
@@ -11570,7 +11570,7 @@
        "z": -610.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11578,7 +11578,7 @@
        "z": -563.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (86 m)"
+       "dove": "Terme di Costantino (81 m)"
       }
      ],
      "tuttiCasi": [
@@ -11612,7 +11612,7 @@
        "z": -432.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (199 m)"
+       "dove": "Terme di Costantino (174 m)"
       },
       {
        "punti": 1,
@@ -11620,7 +11620,7 @@
        "z": -452.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (179 m)"
+       "dove": "Terme di Costantino (155 m)"
       },
       {
        "punti": 1,
@@ -11652,7 +11652,7 @@
        "z": -458.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (173 m)"
+       "dove": "Terme di Costantino (150 m)"
       },
       {
        "punti": 1,
@@ -11660,7 +11660,7 @@
        "z": -411.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (202 m)"
+       "dove": "Terme di Costantino (194 m)"
       },
       {
        "punti": 1,
@@ -11668,7 +11668,7 @@
        "z": -417.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (205 m)"
+       "dove": "Terme di Costantino (189 m)"
       },
       {
        "punti": 1,
@@ -11684,7 +11684,7 @@
        "z": -427.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (204 m)"
+       "dove": "Terme di Costantino (179 m)"
       },
       {
        "punti": 1,
@@ -11692,7 +11692,7 @@
        "z": -455.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (176 m)"
+       "dove": "Terme di Costantino (154 m)"
       },
       {
        "punti": 1,
@@ -11708,7 +11708,7 @@
        "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (168 m)"
+       "dove": "Terme di Costantino (146 m)"
       },
       {
        "punti": 1,
@@ -11716,7 +11716,7 @@
        "z": -554.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (89 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11724,7 +11724,7 @@
        "z": -691.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (114 m)"
+       "dove": "Terme di Costantino (132 m)"
       },
       {
        "punti": 1,
@@ -11732,7 +11732,7 @@
        "z": -610.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11740,7 +11740,7 @@
        "z": -563.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (86 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11748,7 +11748,7 @@
        "z": -623.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (79 m)"
+       "dove": "Terme di Costantino (91 m)"
       },
       {
        "punti": 1,
@@ -11756,7 +11756,7 @@
        "z": -718.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (147 m)"
+       "dove": "Terme di Costantino (166 m)"
       },
       {
        "punti": 1,
@@ -11764,7 +11764,7 @@
        "z": -612.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (72 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11772,7 +11772,7 @@
        "z": -677.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (110 m)"
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "punti": 1,
@@ -11780,7 +11780,7 @@
        "z": -673.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (106 m)"
+       "dove": "Terme di Costantino (123 m)"
       },
       {
        "punti": 1,
@@ -11796,7 +11796,7 @@
        "z": -731.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (160 m)"
+       "dove": "Terme di Costantino (178 m)"
       },
       {
        "punti": 1,
@@ -11804,7 +11804,7 @@
        "z": -787.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (204 m)"
+       "dove": "Terme di Costantino (230 m)"
       },
       {
        "punti": 1,
@@ -11812,7 +11812,7 @@
        "z": -834.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (257 m)"
+       "dove": "Terme di Costantino (285 m)"
       },
       {
        "punti": 1,
@@ -11820,7 +11820,7 @@
        "z": -810.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (230 m)"
+       "dove": "Terme di Costantino (257 m)"
       },
       {
        "punti": 3,
@@ -11828,7 +11828,7 @@
        "z": -906.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (339 m)"
+       "dove": "Dioscuri del Quirinale (367 m)"
       },
       {
        "punti": 1,
@@ -11836,7 +11836,7 @@
        "z": -833.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (258 m)"
+       "dove": "Terme di Costantino (285 m)"
       },
       {
        "punti": 1,
@@ -11844,7 +11844,7 @@
        "z": -850.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (271 m)"
+       "dove": "Terme di Costantino (299 m)"
       },
       {
        "punti": 1,
@@ -11852,7 +11852,7 @@
        "z": -946.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (384 m)"
+       "dove": "Dioscuri del Quirinale (410 m)"
       },
       {
        "punti": 2,
@@ -12764,7 +12764,7 @@
        "z": -836.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (126 m)"
+       "dove": "Dioscuri del Quirinale (114 m)"
       },
       {
        "punti": 1,
@@ -12772,7 +12772,7 @@
        "z": -673.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (104 m)"
+       "dove": "Terme di Costantino (121 m)"
       },
       {
        "punti": 1,
@@ -12780,7 +12780,7 @@
        "z": -619.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (78 m)"
+       "dove": "Terme di Costantino (89 m)"
       },
       {
        "punti": 1,
@@ -12788,7 +12788,7 @@
        "z": -836.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (126 m)"
+       "dove": "Dioscuri del Quirinale (114 m)"
       },
       {
        "punti": 1,
@@ -12796,7 +12796,7 @@
        "z": -700.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (128 m)"
+       "dove": "Terme di Costantino (147 m)"
       },
       {
        "punti": 1,
@@ -12804,7 +12804,7 @@
        "z": -759.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (179 m)"
+       "dove": "Terme di Costantino (202 m)"
       },
       {
        "punti": 1,
@@ -12812,7 +12812,7 @@
        "z": -745.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (170 m)"
+       "dove": "Terme di Costantino (191 m)"
       },
       {
        "punti": 1,
@@ -12820,7 +12820,7 @@
        "z": -725.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (155 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -12828,7 +12828,7 @@
        "z": -799.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (217 m)"
+       "dove": "Terme di Costantino (243 m)"
       },
       {
        "punti": 1,
@@ -12836,7 +12836,7 @@
        "z": -745.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (170 m)"
+       "dove": "Terme di Costantino (191 m)"
       },
       {
        "punti": 1,
@@ -12844,7 +12844,7 @@
        "z": -877.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (307 m)"
+       "dove": "Terme di Costantino (336 m)"
       },
       {
        "punti": 2,
@@ -12852,7 +12852,7 @@
        "z": -959.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (398 m)"
+       "dove": "Terme di Diocleziano (416 m)"
       },
       {
        "punti": 1,
@@ -12988,7 +12988,7 @@
        "z": -654.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (95 m)"
+       "dove": "Terme di Costantino (111 m)"
       },
       {
        "punti": 1,
@@ -13100,7 +13100,7 @@
        "z": -911.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (343 m)"
+       "dove": "Dioscuri del Quirinale (370 m)"
       },
       {
        "punti": 1,
@@ -13196,7 +13196,7 @@
        "z": -442.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (188 m)"
+       "dove": "Terme di Costantino (165 m)"
       },
       {
        "punti": 1,
@@ -13228,7 +13228,7 @@
        "z": -840.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (263 m)"
+       "dove": "Terme di Costantino (291 m)"
       },
       {
        "punti": 1,
@@ -13332,7 +13332,7 @@
        "z": -737.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (157 m)"
+       "dove": "Terme di Costantino (178 m)"
       },
       {
        "punti": 1,
@@ -13388,7 +13388,7 @@
        "z": -904.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (333 m)"
+       "dove": "Dioscuri del Quirinale (360 m)"
       },
       {
        "punti": 1,
@@ -13452,7 +13452,7 @@
        "z": -669.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (104 m)"
+       "dove": "Terme di Costantino (122 m)"
       },
       {
        "punti": 1,
@@ -13564,7 +13564,7 @@
        "z": -951.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (388 m)"
+       "dove": "Dioscuri del Quirinale (413 m)"
       },
       {
        "punti": 1,
@@ -13588,7 +13588,7 @@
        "z": -810.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (234 m)"
+       "dove": "Terme di Costantino (261 m)"
       },
       {
        "punti": 1,
@@ -13612,7 +13612,7 @@
        "z": -692.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (118 m)"
+       "dove": "Terme di Costantino (136 m)"
       },
       {
        "punti": 1,
@@ -13628,7 +13628,7 @@
        "z": -481.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (151 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 1,
@@ -13660,7 +13660,7 @@
        "z": -844.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (264 m)"
+       "dove": "Terme di Costantino (292 m)"
       },
       {
        "punti": 1,
@@ -13676,7 +13676,7 @@
        "z": -752.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (177 m)"
+       "dove": "Terme di Costantino (199 m)"
       },
       {
        "punti": 1,
@@ -13708,7 +13708,7 @@
        "z": -630.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (82 m)"
+       "dove": "Terme di Costantino (95 m)"
       },
       {
        "punti": 1,
@@ -13780,7 +13780,7 @@
        "z": -780.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (204 m)"
+       "dove": "Terme di Costantino (229 m)"
       },
       {
        "punti": 1,
@@ -13812,7 +13812,7 @@
        "z": -897.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (327 m)"
+       "dove": "Dioscuri del Quirinale (355 m)"
       },
       {
        "punti": 1,
@@ -13868,7 +13868,7 @@
        "z": -682.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (114 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 1,
@@ -13900,7 +13900,7 @@
        "z": -434.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (196 m)"
+       "dove": "Terme di Costantino (172 m)"
       },
       {
        "punti": 1,
@@ -13924,7 +13924,7 @@
        "z": -814.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (233 m)"
+       "dove": "Terme di Costantino (261 m)"
       },
       {
        "punti": 1,
@@ -13948,7 +13948,7 @@
        "z": -576.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (79 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
@@ -14116,7 +14116,7 @@
        "z": -504.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (130 m)"
+       "dove": "Terme di Costantino (112 m)"
       },
       {
        "punti": 1,
@@ -14808,16 +14808,16 @@
     }
    },
    "tempi": {
-    "prepara": 1106,
-    "strade": 736,
-    "piani": 140,
+    "prepara": 994,
+    "strade": 687,
+    "piani": 207,
     "acquedotti": 10,
-    "appoggio": 115,
-    "scale": 58,
-    "ingressi": 53,
-    "ingombri": 541,
-    "facce": 178,
-    "gente": 248
+    "appoggio": 99,
+    "scale": 85,
+    "ingressi": 50,
+    "ingombri": 473,
+    "facce": 162,
+    "gente": 191
    },
    "dati": {
     "tappe": 59,
@@ -14832,13 +14832,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2101735,
+    "triangoli": 2103893,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3698
+   "ms": 3437
   },
   "410": {
    "anno": 410,
@@ -14942,20 +14942,20 @@
        "strada": 15
       },
       {
-       "x": 221,
-       "z": -836,
-       "che": "capo iniziale della via 6",
-       "quanto": 114,
-       "dove": "Dioscuri del Quirinale (126 m)",
-       "strada": 6
-      },
-      {
        "x": -494,
        "z": 895,
        "che": "capo finale della via 30",
        "quanto": 87,
        "dove": "Santa Sabina",
        "strada": 30
+      },
+      {
+       "x": 221,
+       "z": -836,
+       "che": "capo iniziale della via 6",
+       "quanto": 83,
+       "dove": "Dioscuri del Quirinale (114 m)",
+       "strada": 6
       }
      ]
     },
@@ -15498,7 +15498,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -15738,7 +15738,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -15825,7 +15825,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -15849,7 +15849,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -15881,7 +15881,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -15953,7 +15953,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -15987,7 +15987,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -16011,7 +16011,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -16043,7 +16043,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -16115,7 +16115,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -16441,7 +16441,7 @@
      "casi": []
     },
     "appoggio.incassate": {
-     "n": 91,
+     "n": 92,
      "soglia": "case incassate a monte (solo registro, non è un difetto): il suolo sta più di 1 m sopra la soglia, ma almeno 3 m di muro restano fuori; quanto = metri sopra la soglia",
      "tolleranza": 0,
      "casi": [
@@ -16483,9 +16483,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -16493,13 +16493,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -16548,149 +16541,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -16733,6 +16584,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -16784,6 +16784,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -16803,13 +16810,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -17082,7 +17082,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -17188,6 +17188,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
        "dove": "Terme di Caracalla (309 m)"
+      },
+      {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
       },
       {
        "x": 1044,
@@ -17456,15 +17463,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
-       "tipo": "sepolto"
-      },
-      {
        "x": 743,
        "z": 48,
        "che": "Terme di Tito: sepolto di 3290 cm",
@@ -17598,6 +17596,15 @@
        "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
        "tipo": "sepolto"
+      },
+      {
+       "x": 1149,
+       "z": 239.9,
+       "che": "Castra Misenatium: sepolto di 574 cm",
+       "quanto": 474,
+       "dove": "Castra Misenatium",
+       "monumento": "castramisenatium",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -17635,15 +17642,6 @@
        "quanto": 3512,
        "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
        "tipo": "sepolto"
       },
       {
@@ -17834,6 +17832,15 @@
        "dove": "Area sacra di largo Argentina (50 m)",
        "monumento": "pompeo",
        "tipo": "sospeso"
+      },
+      {
+       "x": 154.9,
+       "z": -743,
+       "che": "Terme di Costantino: sepolto di 430 cm",
+       "quanto": 330,
+       "dove": "Dioscuri del Quirinale",
+       "monumento": "termecostantino",
+       "tipo": "sepolto"
       },
       {
        "x": 778.1,
@@ -18745,8 +18752,8 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -18887,8 +18894,8 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -19328,16 +19335,16 @@
     }
    },
    "tempi": {
-    "prepara": 1267,
-    "strade": 649,
-    "piani": 141,
-    "acquedotti": 8,
-    "appoggio": 103,
-    "scale": 176,
-    "ingressi": 51,
-    "ingombri": 606,
-    "facce": 187,
-    "gente": 196
+    "prepara": 1179,
+    "strade": 580,
+    "piani": 166,
+    "acquedotti": 9,
+    "appoggio": 108,
+    "scale": 74,
+    "ingressi": 43,
+    "ingombri": 569,
+    "facce": 267,
+    "gente": 263
    },
    "dati": {
     "tappe": 59,
@@ -19351,14 +19358,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 279,
-    "triangoli": 2199060,
+    "disegni": 280,
+    "triangoli": 2205593,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3929
+   "ms": 4005
   },
   "550": {
    "anno": 550,
@@ -19457,8 +19464,8 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 114,
-       "dove": "Dioscuri del Quirinale (126 m)",
+       "quanto": 83,
+       "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
      ]
@@ -20002,7 +20009,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -20242,7 +20249,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -20329,7 +20336,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -20353,7 +20360,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -20385,7 +20392,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -20457,7 +20464,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -20491,7 +20498,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -20515,7 +20522,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -20547,7 +20554,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -20619,7 +20626,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -20955,7 +20962,7 @@
      "casi": []
     },
     "appoggio.incassate": {
-     "n": 90,
+     "n": 91,
      "soglia": "case incassate a monte (solo registro, non è un difetto): il suolo sta più di 1 m sopra la soglia, ma almeno 3 m di muro restano fuori; quanto = metri sopra la soglia",
      "tolleranza": 0,
      "casi": [
@@ -20997,9 +21004,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -21007,13 +21014,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -21062,149 +21062,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -21247,6 +21105,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -21298,6 +21305,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -21317,13 +21331,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -21589,7 +21596,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -21695,6 +21702,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
        "dove": "Terme di Caracalla (309 m)"
+      },
+      {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
       },
       {
        "x": 1044,
@@ -21963,15 +21977,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
-       "tipo": "sepolto"
-      },
-      {
        "x": 743,
        "z": 48,
        "che": "Terme di Tito: sepolto di 3290 cm",
@@ -22105,6 +22110,15 @@
        "dove": "Basilica di Massenzio (35 m)",
        "monumento": "massenzio",
        "tipo": "sepolto"
+      },
+      {
+       "x": 1149,
+       "z": 239.9,
+       "che": "Castra Misenatium: sepolto di 574 cm",
+       "quanto": 474,
+       "dove": "Castra Misenatium",
+       "monumento": "castramisenatium",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -22142,15 +22156,6 @@
        "quanto": 3512,
        "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
        "tipo": "sepolto"
       },
       {
@@ -22332,6 +22337,15 @@
        "dove": "Area sacra di largo Argentina (50 m)",
        "monumento": "pompeo",
        "tipo": "sospeso"
+      },
+      {
+       "x": 154.9,
+       "z": -743,
+       "che": "Terme di Costantino: sepolto di 430 cm",
+       "quanto": 330,
+       "dove": "Dioscuri del Quirinale",
+       "monumento": "termecostantino",
+       "tipo": "sepolto"
       },
       {
        "x": 778.1,
@@ -23498,8 +23512,8 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -23640,8 +23654,8 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -24305,16 +24319,16 @@
     }
    },
    "tempi": {
-    "prepara": 1248,
-    "strade": 557,
-    "piani": 149,
-    "acquedotti": 12,
-    "appoggio": 105,
-    "scale": 108,
-    "ingressi": 39,
-    "ingombri": 505,
-    "facce": 183,
-    "gente": 13
+    "prepara": 1147,
+    "strade": 527,
+    "piani": 155,
+    "acquedotti": 9,
+    "appoggio": 92,
+    "scale": 116,
+    "ingressi": 37,
+    "ingombri": 481,
+    "facce": 173,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -24329,13 +24343,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2810319,
+    "triangoli": 2814299,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3445
+   "ms": 3264
   },
   "800": {
    "anno": 800,
@@ -24434,8 +24448,8 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 114,
-       "dove": "Dioscuri del Quirinale (126 m)",
+       "quanto": 83,
+       "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
      ]
@@ -24979,7 +24993,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -25219,7 +25233,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -25306,7 +25320,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -25330,7 +25344,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -25362,7 +25376,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -25434,7 +25448,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -25468,7 +25482,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -25492,7 +25506,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -25524,7 +25538,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -25596,7 +25610,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -25932,7 +25946,7 @@
      "casi": []
     },
     "appoggio.incassate": {
-     "n": 90,
+     "n": 91,
      "soglia": "case incassate a monte (solo registro, non è un difetto): il suolo sta più di 1 m sopra la soglia, ma almeno 3 m di muro restano fuori; quanto = metri sopra la soglia",
      "tolleranza": 0,
      "casi": [
@@ -25974,9 +25988,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -25984,13 +25998,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -26039,149 +26046,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -26224,6 +26089,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -26275,6 +26289,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -26294,13 +26315,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -26566,7 +26580,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -26672,6 +26686,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
        "dove": "Terme di Caracalla (309 m)"
+      },
+      {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
       },
       {
        "x": 1044,
@@ -26940,15 +26961,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
-       "tipo": "sepolto"
-      },
-      {
        "x": 743,
        "z": 48,
        "che": "Terme di Tito: sepolto di 3290 cm",
@@ -27082,6 +27094,15 @@
        "dove": "San Pietro (73 m)",
        "monumento": "monasteripietro",
        "tipo": "sepolto"
+      },
+      {
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
+       "monumento": "massenzio",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -27119,15 +27140,6 @@
        "quanto": 3512,
        "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
        "tipo": "sepolto"
       },
       {
@@ -27327,6 +27339,15 @@
        "dove": "Area sacra di largo Argentina (50 m)",
        "monumento": "pompeo",
        "tipo": "sospeso"
+      },
+      {
+       "x": 154.9,
+       "z": -743,
+       "che": "Terme di Costantino: sepolto di 430 cm",
+       "quanto": 330,
+       "dove": "Dioscuri del Quirinale",
+       "monumento": "termecostantino",
+       "tipo": "sepolto"
       },
       {
        "x": -2025,
@@ -28613,8 +28634,8 @@
        "dove": "Fori"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -28755,8 +28776,8 @@
        "dove": "Fori"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -28823,7 +28844,7 @@
        "z": -732.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (158 m)"
+       "dove": "Terme di Costantino (177 m)"
       },
       {
        "punti": 1,
@@ -28855,7 +28876,7 @@
        "z": -744.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (167 m)"
+       "dove": "Terme di Costantino (188 m)"
       },
       {
        "punti": 1,
@@ -28985,7 +29006,7 @@
        "z": -732.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (158 m)"
+       "dove": "Terme di Costantino (177 m)"
       },
       {
        "punti": 1,
@@ -29017,7 +29038,7 @@
        "z": -744.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (167 m)"
+       "dove": "Terme di Costantino (188 m)"
       },
       {
        "punti": 1,
@@ -29597,16 +29618,16 @@
     }
    },
    "tempi": {
-    "prepara": 1466,
-    "strade": 675,
-    "piani": 168,
-    "acquedotti": 9,
-    "appoggio": 104,
-    "scale": 63,
-    "ingressi": 49,
-    "ingombri": 543,
-    "facce": 250,
-    "gente": 15
+    "prepara": 2099,
+    "strade": 643,
+    "piani": 167,
+    "acquedotti": 14,
+    "appoggio": 94,
+    "scale": 99,
+    "ingressi": 82,
+    "ingombri": 631,
+    "facce": 213,
+    "gente": 30
    },
    "dati": {
     "tappe": 59,
@@ -29620,14 +29641,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 269,
-    "triangoli": 3060649,
+    "disegni": 280,
+    "triangoli": 3077717,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4253
+   "ms": 4920
   },
   "852": {
    "anno": 852,
@@ -29735,8 +29756,8 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 114,
-       "dove": "Dioscuri del Quirinale (126 m)",
+       "quanto": 83,
+       "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
      ]
@@ -30280,7 +30301,7 @@
        "z": -1060.9,
        "che": "via 6 inclinata di traverso",
        "quanto": 30,
-       "dove": "Dioscuri del Quirinale (394 m)"
+       "dove": "Dioscuri del Quirinale (405 m)"
       },
       {
        "punti": 2,
@@ -30520,7 +30541,7 @@
        "z": -1020.2,
        "che": "via 6 inclinata di traverso",
        "quanto": 16,
-       "dove": "Dioscuri del Quirinale (365 m)"
+       "dove": "Dioscuri del Quirinale (375 m)"
       },
       {
        "punti": 1,
@@ -30607,7 +30628,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -30631,7 +30652,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -30663,7 +30684,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -30735,7 +30756,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -30769,7 +30790,7 @@
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
        "quanto": 190,
-       "dove": "Dioscuri del Quirinale (407 m)"
+       "dove": "Dioscuri del Quirinale (419 m)"
       },
       {
        "punti": 1,
@@ -30793,7 +30814,7 @@
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
        "quanto": 143,
-       "dove": "Dioscuri del Quirinale (421 m)"
+       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
@@ -30825,7 +30846,7 @@
        "z": -1034.7,
        "che": "orlo della via 6 sospeso",
        "quanto": 110,
-       "dove": "Dioscuri del Quirinale (392 m)"
+       "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
        "punti": 1,
@@ -30897,7 +30918,7 @@
        "z": -1014.3,
        "che": "orlo della via 6 sospeso",
        "quanto": 78,
-       "dove": "Dioscuri del Quirinale (363 m)"
+       "dove": "Dioscuri del Quirinale (374 m)"
       },
       {
        "punti": 2,
@@ -31233,7 +31254,7 @@
      "casi": []
     },
     "appoggio.incassate": {
-     "n": 90,
+     "n": 91,
      "soglia": "case incassate a monte (solo registro, non è un difetto): il suolo sta più di 1 m sopra la soglia, ma almeno 3 m di muro restano fuori; quanto = metri sopra la soglia",
      "tolleranza": 0,
      "casi": [
@@ -31275,9 +31296,9 @@
       {
        "x": 320.1,
        "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "x": 1356.2,
@@ -31285,13 +31306,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
        "quanto": 8.3,
        "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
       },
       {
        "x": 765.4,
@@ -31340,149 +31354,7 @@
        "z": -802.6,
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
-      },
-      {
-       "x": 1333.8,
-       "z": 711.7,
-       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
-       "quanto": 7.5,
-       "dove": "San Giovanni in Laterano (301 m)"
-      },
-      {
-       "x": -224.2,
-       "z": -82,
-       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
-       "quanto": 7.3,
-       "dove": "Tempio di Giunone Moneta (49 m)"
-      },
-      {
-       "x": -192.6,
-       "z": 906.4,
-       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Circo Massimo (120 m)"
-      },
-      {
-       "x": 256.9,
-       "z": 1412.1,
-       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
-       "quanto": 7.2,
-       "dove": "Terme di Caracalla (259 m)"
-      },
-      {
-       "x": 1099.6,
-       "z": 59.8,
-       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
-       "quanto": 7,
-       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 404.8,
-       "z": 53.8,
-       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Venere e Roma (79 m)"
-      },
-      {
-       "x": 174.1,
-       "z": 1144.7,
-       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
-       "quanto": 8.9,
-       "dove": "Circo Massimo (313 m)"
-      },
-      {
-       "x": 436.5,
-       "z": 100,
-       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Venere e Roma (55 m)"
-      },
-      {
-       "x": -165.5,
-       "z": -192.6,
-       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
-       "quanto": 8.8,
-       "dove": "Tempio di Giunone Moneta (59 m)"
-      },
-      {
-       "x": 1092,
-       "z": 867.5,
-       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
-       "quanto": 8.7,
-       "dove": "Santo Stefano Rotondo (131 m)"
-      },
-      {
-       "x": 320.1,
-       "z": -750.4,
-       "che": "casa (tipo 1, forma 1) incassata di 8.6 m a monte",
-       "quanto": 8.6,
-       "dove": "Dioscuri del Quirinale (99 m)"
-      },
-      {
-       "x": 1356.2,
-       "z": 934.6,
-       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
-       "quanto": 8.3,
-       "dove": "San Giovanni in Laterano (336 m)"
-      },
-      {
-       "x": 86.2,
-       "z": -610.3,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Terme di Costantino (109 m)"
-      },
-      {
-       "x": 765.4,
-       "z": 656.2,
-       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
-       "quanto": 8.2,
-       "dove": "Arco di Dolabella e Silano (120 m)"
-      },
-      {
-       "x": -196.5,
-       "z": 1083.5,
-       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
-      },
-      {
-       "x": 83.7,
-       "z": 1231.2,
-       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
-       "quanto": 7.9,
-       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
-      },
-      {
-       "x": 738.9,
-       "z": 805.1,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Arco di Dolabella e Silano (87 m)"
-      },
-      {
-       "x": 190.7,
-       "z": 1198.2,
-       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (369 m)"
-      },
-      {
-       "x": 244.2,
-       "z": 1181.6,
-       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Circo Massimo (376 m)"
-      },
-      {
-       "x": 170.5,
-       "z": -802.6,
-       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
-       "quanto": 7.8,
-       "dove": "Dioscuri del Quirinale (105 m)"
+       "dove": "Dioscuri del Quirinale (73 m)"
       },
       {
        "x": 1333.8,
@@ -31525,6 +31397,155 @@
        "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
        "quanto": 7,
        "dove": "Santo Stefano Rotondo (207 m)"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 404.8,
+       "z": 53.8,
+       "che": "casa (tipo 2, forma 2) incassata di 9 m a monte",
+       "quanto": 9,
+       "dove": "Tempio di Venere e Roma (79 m)"
+      },
+      {
+       "x": 174.1,
+       "z": 1144.7,
+       "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
+       "quanto": 8.9,
+       "dove": "Circo Massimo (313 m)"
+      },
+      {
+       "x": 436.5,
+       "z": 100,
+       "che": "casa (tipo 2, forma 2) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Venere e Roma (55 m)"
+      },
+      {
+       "x": -165.5,
+       "z": -192.6,
+       "che": "casa (tipo 0, forma 0) incassata di 8.8 m a monte",
+       "quanto": 8.8,
+       "dove": "Tempio di Giunone Moneta (59 m)"
+      },
+      {
+       "x": 1092,
+       "z": 867.5,
+       "che": "casa (tipo 0, forma 6) incassata di 8.7 m a monte",
+       "quanto": 8.7,
+       "dove": "Santo Stefano Rotondo (131 m)"
+      },
+      {
+       "x": 320.1,
+       "z": -750.4,
+       "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
+       "quanto": 8.5,
+       "dove": "Terme di Costantino (127 m)"
+      },
+      {
+       "x": 1356.2,
+       "z": 934.6,
+       "che": "casa (tipo 2, forma 2) incassata di 8.3 m a monte",
+       "quanto": 8.3,
+       "dove": "San Giovanni in Laterano (336 m)"
+      },
+      {
+       "x": 765.4,
+       "z": 656.2,
+       "che": "casa (tipo 2, forma 2) incassata di 8.2 m a monte",
+       "quanto": 8.2,
+       "dove": "Arco di Dolabella e Silano (120 m)"
+      },
+      {
+       "x": -196.5,
+       "z": 1083.5,
+       "che": "casa (tipo 2, forma 2) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (248 m)"
+      },
+      {
+       "x": 83.7,
+       "z": 1231.2,
+       "che": "casa (tipo 2, forma 6) incassata di 7.9 m a monte",
+       "quanto": 7.9,
+       "dove": "Mura serviane (tratto dell'Aventino) (303 m)"
+      },
+      {
+       "x": 738.9,
+       "z": 805.1,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Arco di Dolabella e Silano (87 m)"
+      },
+      {
+       "x": 190.7,
+       "z": 1198.2,
+       "che": "casa (tipo 0, forma 0) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (369 m)"
+      },
+      {
+       "x": 244.2,
+       "z": 1181.6,
+       "che": "casa (tipo 2, forma 2) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Circo Massimo (376 m)"
+      },
+      {
+       "x": 170.5,
+       "z": -802.6,
+       "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
+       "quanto": 7.8,
+       "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": 1333.8,
+       "z": 711.7,
+       "che": "casa (tipo 2, forma 2) incassata di 7.5 m a monte",
+       "quanto": 7.5,
+       "dove": "San Giovanni in Laterano (301 m)"
+      },
+      {
+       "x": -224.2,
+       "z": -82,
+       "che": "casa (tipo 2, forma 6) incassata di 7.3 m a monte",
+       "quanto": 7.3,
+       "dove": "Tempio di Giunone Moneta (49 m)"
+      },
+      {
+       "x": -192.6,
+       "z": 906.4,
+       "che": "casa (tipo 2, forma 2) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Circo Massimo (120 m)"
+      },
+      {
+       "x": 256.9,
+       "z": 1412.1,
+       "che": "casa (tipo 1, forma 1) incassata di 7.2 m a monte",
+       "quanto": 7.2,
+       "dove": "Terme di Caracalla (259 m)"
+      },
+      {
+       "x": 1099.6,
+       "z": 59.8,
+       "che": "casa (tipo 1, forma 1) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Sette Sale, la cisterna delle terme di Traiano (91 m)"
+      },
+      {
+       "x": 1168,
+       "z": 889.8,
+       "che": "casa (tipo 2, forma 2) incassata di 7 m a monte",
+       "quanto": 7,
+       "dove": "Santo Stefano Rotondo (207 m)"
+      },
+      {
+       "x": 86.2,
+       "z": -610.3,
+       "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
+       "quanto": 6.9,
+       "dove": "Terme di Costantino (56 m)"
       },
       {
        "x": 1411.9,
@@ -31576,6 +31597,13 @@
        "dove": "San Giovanni in Laterano (93 m)"
       },
       {
+       "x": 120.1,
+       "z": -778.2,
+       "che": "casa (tipo 0, forma 6) incassata di 6.3 m a monte",
+       "quanto": 6.3,
+       "dove": "Dioscuri del Quirinale (72 m)"
+      },
+      {
        "x": 1194.9,
        "z": 938.9,
        "che": "casa (tipo 0, forma 6) incassata di 6.2 m a monte",
@@ -31595,13 +31623,6 @@
        "che": "casa (tipo 2, forma 2) incassata di 5.9 m a monte",
        "quanto": 5.9,
        "dove": "Colonna Traiana (118 m)"
-      },
-      {
-       "x": 120.1,
-       "z": -778.2,
-       "che": "casa (tipo 0, forma 6) incassata di 5.9 m a monte",
-       "quanto": 5.9,
-       "dove": "Dioscuri del Quirinale (120 m)"
       },
       {
        "x": 1270.9,
@@ -31867,7 +31888,7 @@
        "z": -800.9,
        "che": "casa (tipo 0, forma 0) incassata di 2.5 m a monte",
        "quanto": 2.5,
-       "dove": "Dioscuri del Quirinale (114 m)"
+       "dove": "Dioscuri del Quirinale (133 m)"
       },
       {
        "x": 170.3,
@@ -31973,6 +31994,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 1.3 m a monte",
        "quanto": 1.3,
        "dove": "Terme di Caracalla (309 m)"
+      },
+      {
+       "x": 269.7,
+       "z": -726.1,
+       "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
+       "quanto": 1.3,
+       "dove": "Terme di Costantino (73 m)"
       },
       {
        "x": 1044,
@@ -32249,15 +32277,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
-       "tipo": "sepolto"
-      },
-      {
        "x": 743,
        "z": 48,
        "che": "Terme di Tito: sepolto di 3290 cm",
@@ -32391,6 +32410,15 @@
        "dove": "San Pietro (73 m)",
        "monumento": "monasteripietro",
        "tipo": "sepolto"
+      },
+      {
+       "x": 310.1,
+       "z": 56.9,
+       "che": "Basilica di Massenzio: sepolto di 610 cm",
+       "quanto": 510,
+       "dove": "Basilica di Massenzio (35 m)",
+       "monumento": "massenzio",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -32428,15 +32456,6 @@
        "quanto": 3512,
        "dove": "Domus Augustana e stadio palatino (91 m)",
        "monumento": "domusaugustana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": 178.6,
-       "z": -721.9,
-       "che": "Terme di Costantino: sepolto di 3560 cm",
-       "quanto": 3460,
-       "dove": "Dioscuri del Quirinale (40 m)",
-       "monumento": "termecostantino",
        "tipo": "sepolto"
       },
       {
@@ -32636,6 +32655,15 @@
        "dove": "Area sacra di largo Argentina (50 m)",
        "monumento": "pompeo",
        "tipo": "sospeso"
+      },
+      {
+       "x": 154.9,
+       "z": -743,
+       "che": "Terme di Costantino: sepolto di 430 cm",
+       "quanto": 330,
+       "dove": "Dioscuri del Quirinale",
+       "monumento": "termecostantino",
+       "tipo": "sepolto"
       },
       {
        "x": -2025,
@@ -34003,8 +34031,8 @@
        "dove": "Fori"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -34145,8 +34173,8 @@
        "dove": "Fori"
       },
       {
-       "x": 211.8,
-       "z": -666.1,
+       "x": 164.5,
+       "z": -652.2,
        "che": "Terme di Costantino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Costantino"
@@ -34213,7 +34241,7 @@
        "z": -732.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (158 m)"
+       "dove": "Terme di Costantino (177 m)"
       },
       {
        "punti": 1,
@@ -34375,7 +34403,7 @@
        "z": -732.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (158 m)"
+       "dove": "Terme di Costantino (177 m)"
       },
       {
        "punti": 1,
@@ -35331,16 +35359,16 @@
     }
    },
    "tempi": {
-    "prepara": 1268,
-    "strade": 707,
-    "piani": 177,
-    "acquedotti": 10,
-    "appoggio": 97,
-    "scale": 59,
-    "ingressi": 48,
-    "ingombri": 553,
-    "facce": 210,
-    "gente": 23
+    "prepara": 1238,
+    "strade": 580,
+    "piani": 128,
+    "acquedotti": 8,
+    "appoggio": 106,
+    "scale": 62,
+    "ingressi": 45,
+    "ingombri": 587,
+    "facce": 214,
+    "gente": 63
    },
    "dati": {
     "tappe": 59,
@@ -35354,19 +35382,19 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 253,
-    "triangoli": 3056795,
+    "disegni": 258,
+    "triangoli": 3094595,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4143
+   "ms": 3898
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12426,
+  "ms": 20227,
   "errori": 0,
   "testi": []
  },
