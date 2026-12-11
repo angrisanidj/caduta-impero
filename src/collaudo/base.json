@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-11T15:19:26.933Z",
- "commit": "244e585",
- "costruzione_ms": 26498,
+ "quando": "2026-12-11T16:01:10.698Z",
+ "commit": "bd43c1d",
+ "costruzione_ms": 28181,
  "anni": {
   "235": {
    "anno": 235,
@@ -7363,7 +7363,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47668
+     "figure": 47678
     },
     "dati.monumenti": {
      "n": 1,
@@ -7382,16 +7382,16 @@
     }
    },
    "tempi": {
-    "prepara": 1895,
-    "strade": 822,
-    "piani": 255,
-    "acquedotti": 17,
-    "appoggio": 139,
-    "scale": 104,
+    "prepara": 2290,
+    "strade": 842,
+    "piani": 248,
+    "acquedotti": 21,
+    "appoggio": 138,
+    "scale": 106,
     "ingressi": 91,
-    "ingombri": 767,
-    "facce": 255,
-    "gente": 273
+    "ingombri": 622,
+    "facce": 200,
+    "gente": 322
    },
    "dati": {
     "tappe": 59,
@@ -7407,12 +7407,12 @@
    "peso": {
     "disegni": 221,
     "triangoli": 1872345,
-    "programmi": 68,
+    "programmi": 66,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5322
+   "ms": 5436
   },
   "300": {
    "anno": 300,
@@ -14808,16 +14808,16 @@
     }
    },
    "tempi": {
-    "prepara": 1644,
-    "strade": 914,
-    "piani": 285,
-    "acquedotti": 16,
-    "appoggio": 138,
-    "scale": 167,
-    "ingressi": 59,
-    "ingombri": 635,
-    "facce": 253,
-    "gente": 164
+    "prepara": 1167,
+    "strade": 624,
+    "piani": 152,
+    "acquedotti": 10,
+    "appoggio": 102,
+    "scale": 72,
+    "ingressi": 48,
+    "ingombri": 509,
+    "facce": 190,
+    "gente": 204
    },
    "dati": {
     "tappe": 59,
@@ -14833,12 +14833,12 @@
    "peso": {
     "disegni": 240,
     "triangoli": 2101735,
-    "programmi": 68,
+    "programmi": 66,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4965
+   "ms": 3692
   },
   "410": {
    "anno": 410,
@@ -18696,6 +18696,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -18729,13 +18736,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -18838,6 +18838,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -18871,13 +18878,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -19328,16 +19328,16 @@
     }
    },
    "tempi": {
-    "prepara": 1438,
-    "strade": 576,
-    "piani": 232,
-    "acquedotti": 12,
-    "appoggio": 114,
-    "scale": 105,
+    "prepara": 1375,
+    "strade": 643,
+    "piani": 168,
+    "acquedotti": 10,
+    "appoggio": 97,
+    "scale": 130,
     "ingressi": 52,
-    "ingombri": 529,
-    "facce": 234,
-    "gente": 171
+    "ingombri": 548,
+    "facce": 186,
+    "gente": 232
    },
    "dati": {
     "tappe": 59,
@@ -19352,13 +19352,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2195661,
+    "triangoli": 2199050,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4121
+   "ms": 4028
   },
   "550": {
    "anno": 550,
@@ -23456,6 +23456,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -23482,13 +23489,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -23598,6 +23598,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -23624,13 +23631,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -24305,16 +24305,16 @@
     }
    },
    "tempi": {
-    "prepara": 1117,
-    "strade": 655,
-    "piani": 161,
-    "acquedotti": 10,
-    "appoggio": 98,
-    "scale": 54,
-    "ingressi": 84,
-    "ingombri": 496,
-    "facce": 242,
-    "gente": 19
+    "prepara": 1255,
+    "strade": 609,
+    "piani": 138,
+    "acquedotti": 9,
+    "appoggio": 112,
+    "scale": 66,
+    "ingressi": 58,
+    "ingombri": 488,
+    "facce": 201,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -24329,13 +24329,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2806236,
+    "triangoli": 2809625,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3474
+   "ms": 3552
   },
   "800": {
    "anno": 800,
@@ -28564,6 +28564,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -28590,13 +28597,6 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -28706,6 +28706,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -28732,13 +28739,6 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -29597,16 +29597,16 @@
     }
    },
    "tempi": {
-    "prepara": 1828,
-    "strade": 676,
-    "piani": 178,
-    "acquedotti": 15,
-    "appoggio": 119,
+    "prepara": 1649,
+    "strade": 978,
+    "piani": 157,
+    "acquedotti": 14,
+    "appoggio": 120,
     "scale": 89,
-    "ingressi": 84,
-    "ingombri": 624,
-    "facce": 206,
-    "gente": 20
+    "ingressi": 78,
+    "ingombri": 532,
+    "facce": 198,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -29621,13 +29621,13 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3056526,
+    "triangoli": 3059927,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4680
+   "ms": 4682
   },
   "852": {
    "anno": 852,
@@ -33954,6 +33954,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -33980,13 +33987,6 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -34096,6 +34096,13 @@
        "dove": "Terme di Caracalla"
       },
       {
+       "x": 939.1,
+       "z": -1046.8,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano (78 m)"
+      },
+      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -34122,13 +34129,6 @@
        "che": "Terme di Caracalla (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 1010.2,
-       "z": -1286.8,
-       "che": "Terme di Diocleziano (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano"
       },
       {
        "x": 254.9,
@@ -35331,16 +35331,16 @@
     }
    },
    "tempi": {
-    "prepara": 1299,
-    "strade": 604,
-    "piani": 153,
-    "acquedotti": 12,
-    "appoggio": 105,
-    "scale": 59,
-    "ingressi": 70,
-    "ingombri": 523,
-    "facce": 232,
-    "gente": 16
+    "prepara": 1387,
+    "strade": 509,
+    "piani": 213,
+    "acquedotti": 11,
+    "appoggio": 109,
+    "scale": 71,
+    "ingressi": 65,
+    "ingombri": 698,
+    "facce": 213,
+    "gente": 31
    },
    "dati": {
     "tappe": 59,
@@ -35355,18 +35355,18 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 3052576,
+    "triangoli": 3055965,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4033
+   "ms": 4302
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12460,
+  "ms": 12110,
   "errori": 0,
   "testi": []
  },

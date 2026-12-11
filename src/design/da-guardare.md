@@ -1315,6 +1315,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - Non a posto: una sezione di Paulin mostra una mezza cupola dove la legenda dice cortile all'aperto (1030); il fianco nord-ovest è a specchio e il colonnato lungo i fianchi non è fatto (1031); le facce di fuori sono muri lisci con due cornici, perché nessuna tavola le mostra, e da terra lungo la via i fianchi sembrano più spogli di prima (1032); il muro del lato nord-est è continuo, senza aperture verso le esedre, e il portico ha la metà delle colonne della pianta (1029); negli anni tardi gli alberi stanno in posti diversi da prima e uno cresce sotto il portico (1033). Restano da fare la grande esedra, la cisterna e le porte.
 - Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle parti nuove (1035).
 
+## 154. Le terme di Diocleziano: la grande esedra e le biblioteche (11 dicembre)
+
+- **Che cosa è cambiato**: il lato verso piazza della Repubblica segue la pianta di Paulin. La grande esedra non è più una mezza ellisse: è un arco di cerchio di 71 metri di raggio, che arriva 8,5 metri più in fuori, sulla forma della piazza di oggi. Il muro è alto 13 metri, come nella sezione di Paulin, con nicchie sulla faccia di dentro; dentro salgono sette giri di gradini (restituiti da Paulin). Ai lati stanno le due biblioteche, con un giro di colonne dentro, e fra biblioteca e rotonda un vestibolo, una dipendenza, due cortili e un passaggio.
+- Dove: dall'alto da sud-ovest, da ovest e da sud (330, 550, 800, 852); a piombo; da terra dal giardino verso l'esedra, dalla via davanti all'esedra, presso San Bernardo; dentro una biblioteca; al telefono.
+- Non a posto: altezza e tetti delle biblioteche non li mostra nessuna tavola (muri di 20 metri e tegole a schema, 1038); le edicole con le statue sono nicchie scure, la cornice di fuori è nostra (1037); nell'852 un albero della rovina cresce dentro la biblioteca coperta (1038); da terra, presso San Bernardo, il muro dei corpi è più alto della rotonda di un metro (1038). Restano da fare la cisterna e le porte.
+- Non provato: iPhone vero; banco dei tempi; «Prima e dopo»; il clic sulle parti nuove (1040).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

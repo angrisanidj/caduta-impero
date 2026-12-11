@@ -1155,12 +1155,54 @@ function recintoDiocleziano(B){
       var id=B.ultimaFila, nq=tel?3:5;
       for(var q=0;q<nq;q++){ var z0=q?c-1.3+2.6*(q-.5)/(nq-1):c-1.6, z1=q<nq-1?c-1.3+2.6*(q+.5)/(nq-1):c+1.6; B.fc=id?id+q+1:0; B.scatola(.14,.1,z1-z0,X,1.0,(z0+z1)/2,P.marmo); } B.fc=0; }); }      // l'architrave sopra le colonne, a pezzi; i due capi entrano nel muro
 }
+/* Il LATO SUD-OVEST del recinto di Diocleziano (11 dicembre 2026, terme, giro 2, passo 2.8; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, interno e recinto
+   sulla pianta di Paulin», punti 4 e 10). Coordinate del recinto (lx verso sud-est, lz verso sud-ovest; 1 = 10 m). Pianta di Paulin (1890, tav. VIII-IX, restauro) riportata
+   sui resti. ESEDRA GRANDE, il teatro XXXV (oggi la forma di piazza della Repubblica): muro su un arco di cerchio di centro (0; 13,43) e raggio 71 m alla faccia di fuori (i due
+   tratti rilevati ai capi stanno sul cerchio; prima una mezza ellisse col centro sul muro e il fondo 8-12 m troppo dentro), spesso 2,2 m, alto 13 m (tav. XIII-XIV, sezione in
+   basso: il teatro visto da dentro, cornice a 12,5-13 m; prima 25); sulla faccia di dentro diciannove nicchie al posto delle edicole con la statua (fra 5,5 e 11 m: forma a
+   schema); dentro, sette giri di gradini fino a 5 m, dal muro fino a lz 19,2 sull'asse: RESTITUITI da Paulin, che non ne trovò le fondazioni (p. 16); il piano dentro i
+   gradini a prato, a schema. Non costruiti: la «scène mobile» XXXVbis (un palco di legno, nella pianta un contorno a filo sottile) e il velario sui pali. BIBLIOTECHE XXIX:
+   corpo murato lx ±(8,85..13,35), lz 14,62..17,55, con un giro di colonne dentro (nove per lato lungo, cinque per lato corto); altezza e copertura NON lette (nessuna tavola le
+   taglia): muri di 20 m come il resto del recinto e tegole a falde basse, a schema, come le colonne alte 9,5 m con l'architrave. Fra biblioteca e rotonda: vestibolo XXX e
+   dipendenza XXXI coperti, due cortili XXXII scoperti («Cour»), nel mezzo il passaggio dalla rotonda alla biblioteca, coperto (coperture a schema). Le stanze XXXIV fra
+   biblioteca ed esedra sono l'ingresso secondario: le porte NON si fanno, e lì il muro verso il giardino è continuo. Le rotonde non si spostano (stanno sui resti). */
+function latoSudOvestDiocleziano(B){
+  var M=P.mattone, T=P.travertino, tel=RM.piccolo, CZ=13.43, RO=7.1, RI=6.88, HE=1.3, ZG=14.62, ZP=14.52, ZF=17.55, H=2.0, SW=.2, HC=.95, n=tel?14:24, k, i;
+  function arco(r,zc){ var b=Math.asin((zc-CZ)/r); return RM.ellisse(r,r,n,b,PI-b).map(function(p){ return [p[0],CZ+p[1]]; }); }      // un arco del cerchio dell'esedra, coi capi sulla linea lz zc
+  /* 1. L'ESEDRA: muro, cornice in cima fuori (schema), nicchie dentro, gradini, piano */
+  var po=arco(RO,ZG), pi=arco(RI,ZG);
+  B.striscia(po,0,po,HE,M,false).striscia(pi,0,pi,HE,M,false).striscia(pi,HE,po,HE,M,false);
+  var pf=arco(RO+.005,ZG); B.striscia(pf,HE-.08,pf,HE-.04,T,false);      // la cornice di fuori: una fascia 5 cm fuori dal muro, sotto la cima (la sezione la mostra solo dentro: fuori è un'estensione nostra)
+  var pn=RM.ellisse(RI,RI,tel?10:19,Math.asin((ZG+.6-CZ)/RI),PI-Math.asin((ZG+.6-CZ)/RI)).map(function(p){ return [p[0],CZ+p[1]]; }); vaniVerso(B,pn,0,CZ,.56,.52,.35);      // le nicchie delle edicole, una per tratto
+  var NG=tel?4:7, RG=5.77;
+  for(i=0;i<NG;i++){ var r0=RG+(RI-RG)*i/NG, r1=RG+(RI-RG)*(i+1)/NG, y0=.5*i/NG, y1=.5*(i+1)/NG, g0=arco(r0,ZP), g1=arco(r1,ZP);      // un giro di gradini: alzata e pedata; i capi chiusi
+    B.striscia(g0,y0,g0,y1,T,false).striscia(g0,y1,g1,y1,T,false);
+    [0,g0.length-1].forEach(function(j){ B.quad([g0[j][0],0,g0[j][1]],[g1[j][0],0,g1[j][1]],[g1[j][0],y1,g1[j][1]],[g0[j][0],y1,g0[j][1]],T); }); }
+  var gp=arco(RG,ZP); for(i=0;i<gp.length-1;i++) B.tri([0,.075,16.9],[gp[i+1][0],.075,gp[i+1][1]],[gp[i][0],.075,gp[i][1]],P.prato);
+  B.tri([0,.075,16.9],[gp[0][0],.075,gp[0][1]],[gp[gp.length-1][0],.075,gp[gp.length-1][1]],P.prato);      // il piano dentro i gradini, 5 mm sotto il prato del giardino, che finisce a lz 14,52 (come a Traiano)
+  /* 2. PER PARTE (k -1 ovest, verso San Bernardo; 1 sud, verso la rotonda di via del Viminale) */
+  function muroX(a,b,z,h,fuori){ var x0=Math.min(a,b), x1=Math.max(a,b); B.scatola(x1-x0,h,SW,(x0+x1)/2,0,z,M); if(fuori) [.95,1.35].forEach(function(y){ B.scatola(x1-x0,.04,.06,(x0+x1)/2,y,z+SW/2,T); }); }      // muro lungo x; fuori: le due cornici del recinto sulla faccia verso +z (come nel passo 2.7)
+  function muroZ(x,a,b,h){ B.scatola(SW,h,b-a,x,0,(a+b)/2,M); }
+  function tetto(a,b,z0,z1,h){ var w=Math.abs(b-a), d=z1-z0, cx=(a+b)/2, cz=(z0+z1)/2; if(w>=d) B.falde(w+.06,h,d+.06,cx,H+.004,cz,P.coppi,0,M); else B.falde(d+.06,h,w+.06,cx,H+.004,cz,P.coppi,PI/2,M); }      // tegole a falde basse sopra i muri (schema: le tavole non le mostrano)
+  function fila(x0,z0,x1,z1,nq,e0,e1){ B.colonne(x0,z0,x1,z1,nq,HC,.05); var id=B.ultimaFila, L=Math.hypot(x1-x0,z1-z0), ux=(x1-x0)/L, uz=(z1-z0)/L, st=nq>1?L/(nq-1):0;      // una fila di colonne con l'architrave a pezzi, uno per colonna (cade con la sua colonna, come nel passo 2.7); e0, e1: quanto il primo e l'ultimo pezzo si allungano verso i capi
+    for(var q=0;q<nq;q++){ var s0=q?(q-.5)*st:-(e0||st/2), s1=q<nq-1?(q+.5)*st:(nq-1)*st+(e1||st/2), sm=(s0+s1)/2; B.fc=id?id+q+1:0;
+      B.scatola(Math.abs(ux)>.5?s1-s0:.12,.08,Math.abs(ux)>.5?.12:s1-s0,x0+ux*sm,HC,z0+uz*sm,T); } B.fc=0; }
+  for(k=-1;k<=1;k+=2){ var xa=k*8.85, xb=k*13.35, xc=k*14.12, xr=k*15.3;
+    muroX(k*6.75,k*17.07,ZG,H,false);      // il muro verso il giardino, dal capo dell'esedra fino dentro la rotonda e al muro del fianco
+    var n2=tel?4:6; if(k>0) B.aperture(17.0,ZP,6.8,ZP,n2,.2,.8,.5); else B.aperture(-6.8,ZP,-17.0,ZP,n2,.2,.8,.5);      // verso il giardino vani ad arco, a schema, come sugli altri lati (le tre porte della biblioteca e le stanze XXXIV non si fanno)
+    muroX(xa,k*16.5,ZF,H,true);      // il muro di fuori, dalla biblioteca alla rotonda
+    muroZ(xa,ZG,ZF,H); muroZ(xb,ZG,ZF,H);      // i muri di testa della biblioteca
+    muroX(xb,xr,15.45,H,false); muroX(xb,xr,16.65,H,false); muroZ(xc,ZG,15.45,H); muroZ(xc,16.65,ZF,H);      // il vestibolo XXX, la dipendenza XXXI, i due cortili XXXII e il passaggio
+    tetto(xa,xb,ZG,ZF,.15); tetto(xb,xc,ZG,15.45,.06); tetto(xb,xc,16.65,ZF,.06); tetto(xb,xr,15.45,16.65,.08);      // biblioteca, XXX, XXXI, passaggio; i cortili XXXII scoperti
+    var c0=k*9.55, c1=k*12.7;      // il giro di colonne dentro la biblioteca (Paulin): nove per lato lungo, tre fra gli angoli sui lati corti (al telefono cinque e due)
+    fila(c0,15.2,c1,15.2,tel?5:9); fila(c0,17.0,c1,17.0,tel?5:9);
+    if(tel){ fila(c0,15.8,c0,16.4,2,.6,.6); fila(c1,15.8,c1,16.4,2,.6,.6); } else { fila(c0,15.65,c0,16.55,3,.45,.45); fila(c1,15.65,c1,16.55,3,.45,.45); } }
+}
 function termeDiocleziano(B){      /* 11 dicembre 2026, terme, giro 2, passo 2.2 (posto e sagoma; fascicolo src/testi/dossier/terme-e-vie.md, «Diocleziano, posto del corpo e del recinto», tabella per chi costruisce): recinto fra gli assi dei muri 339,6 x 309,6 m (prima 356 x 316, Platner), rotonde d'angolo sui resti (San Bernardo e via del Viminale), corpo 244 x 140,5 m col caldario di 69 x 34 m che sporge 28 m (prima 280 x 160), spostato verso la piazza. Le sale dentro il corpo, la forma delle esedre e la cisterna NON sono ancora rifatte (passi 2 e 3) */
-  var L=33.96, Pd=30.96, a=1.5, s=.7, ex=7.5, ez=4.2, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
-  B.scatola(L-1,.08,28.505,0,0,.7325,P.prato);      // passo 2.7: il prato comincia dentro il muro del lato nord-est (lz -13,52; prima -14,98, e passava fuori dal muro nuovo)
+  var L=33.96, RO=[1.49,1.45];      // RO: raggi delle rotonde d'angolo, ovest (San Bernardo, 14,9 m) e sud (via del Viminale, 14,5 m), dai contorni di OpenStreetMap
+  B.scatola(L-1,.08,28.04,0,0,.5,P.prato);      // passo 2.7: il prato comincia dentro il muro del lato nord-est (lz -13,52; prima -14,98, e passava fuori dal muro nuovo); passo 2.8: finisce al muro verso il giardino del lato sud-ovest (lz 14,52; prima 14,985)
   recintoDiocleziano(B);      // passo 2.7: i lati nord-est, sud-est e nord-ovest sulla pianta di Paulin (prima un muro ad arcate sulla faccia di -15,83 e un'esedra piccola per fianco)
-  muroTerme(B,-L/2,Pd/2,-ex,Pd/2,a,s); muroTerme(B,ex,Pd/2,L/2,Pd/2,a,s);
-  esedraTerme(B,0,Pd/2,ex,ez,0,PI,a+1,P.mattone,false); gradiTeatro(B,0,Pd/2,ex-.5,ez-.4,0,PI,5,a*.9);                 // la grande esedra a teatro (oggi piazza della Repubblica)
+  latoSudOvestDiocleziano(B);      // passo 2.8: il lato sud-ovest, esedra grande a cerchio, biblioteche e corpi (prima un muro ad arcate a lz 15,48 e una mezza ellisse col centro sul muro)
   [-1,1].forEach(function(k){
     var ro=RO[(k+1)/2]; B.cilindro(ro,1.9,k*16.6,0,16.11,P.intonaco,null,16).cupola(ro,k*16.6,1.9,16.11,P.intonaco,.55); });      // le aule rotonde agli angoli ovest e sud, coi centri locali (±16,6; 16,11) dei cerchi adattati ai resti (passo 2.2): sporgono dal recinto come oggi San Bernardo; altezza a schema
   corpoDiocleziano(B);      // passo 2.6: il corpo sala per sala sulla pianta di Paulin (prima corpoTerme, con la sala 26 m e le palestre 41 m fuori posto)
