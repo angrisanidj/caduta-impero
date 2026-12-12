@@ -1375,8 +1375,8 @@ function latoSudOvestDiocleziano(B){
     muroX(k*6.75,k*17.07,ZG,H,false);      // il muro verso il giardino, dal capo dell'esedra fino dentro la rotonda e al muro del fianco
     var n2=tel?4:6; if(k>0) B.aperture(17.0,ZP,6.8,ZP,n2,.2,.8,.5); else B.aperture(-6.8,ZP,-17.0,ZP,n2,.2,.8,.5);      // verso il giardino vani ad arco, a schema, come sugli altri lati (le tre porte della biblioteca e le stanze XXXIV non si fanno)
     muroX(xa,k*16.5,ZF,H,true);      // il muro di fuori, dalla biblioteca alla rotonda
-    muroZ(xa,ZG,ZF,H); muroZ(xb,ZG,ZF,H);      // i muri di testa della biblioteca
-    muroX(xb,xr,15.45,H,false); muroX(xb,xr,16.65,H,false); muroZ(xc,ZG,15.45,H); muroZ(xc,16.65,ZF,H);      // il vestibolo XXX, la dipendenza XXXI, i due cortili XXXII e il passaggio
+    muroZ(xa,ZG+SW/2,ZF,H); muroZ(xb,ZG+SW/2,ZF,H);      // i muri di testa della biblioteca; vuoti, passo 3 (12 dicembre 2026): partono dalla faccia di dentro del muro verso il giardino e non più dal suo asse, dove le due cime alla stessa quota si coprivano per 1 m (il caso «dentro di sé» di facce.monumenti dal 306)
+    muroX(xb,xr,15.45,H,false); muroX(xb,xr,16.65,H,false); muroZ(xc,ZG+SW/2,15.45,H); muroZ(xc,16.65,ZF,H);      // il vestibolo XXX, la dipendenza XXXI, i due cortili XXXII e il passaggio; vuoti, passo 3: anche qui dalla faccia di dentro del muro verso il giardino
     tetto(xa,xb,ZG,ZF,.15); tetto(xb,xc,ZG,15.45,.06); tetto(xb,xc,16.65,ZF,.06); tetto(xb,xr,15.45,16.65,.08);      // biblioteca, XXX, XXXI, passaggio; i cortili XXXII scoperti
     var c0=k*9.55, c1=k*12.7;      // il giro di colonne dentro la biblioteca (Paulin): nove per lato lungo, tre fra gli angoli sui lati corti (al telefono cinque e due)
     fila(c0,15.2,c1,15.2,tel?5:9); fila(c0,17.0,c1,17.0,tel?5:9);
@@ -7005,7 +7005,20 @@ M.forEach(function(o){
   o.verdeLibero=function(p,r){ var n=Math.ceil(r/CS), ci=Math.floor((p[0]-X0)/CS), ck=Math.floor((p[2]-Z0)/CS), a, b;      // p nel riferimento della voce; r: il raggio che deve restare scoperto (la chioma di un albero)
     for(b=-n;b<=n;b++) for(a=-n;a<=n;a++){ if((a*a+b*b)*CS*CS>r*r+1e-9) continue; var I=ci+a, K=ck+b; if(I<0||K<0||I>=NX||K>=NZ) continue; if(top[K*NX+I]>p[1]+.25) return false; }
     return true; };
-  RM.moduli.push(function(anno){ var q=anno>=700?g2:anno>=537?g1:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  /* Il cantiere (vuoti, passo 3, 12 dicembre 2026): lavori dall'autunno del 298 (CANTIERI in js/dati.js, CIL VI 1130), apertura nel 306. Durante il cantiere niente prato né
+     acqua: la stessa geometria di sempre (posizioni e normali in comune, nessuna copia) coi colori e il tipo cambiati, terra battuta (P.terra) dove c'è il prato e il fondo di
+     selce di DIO_SECCA dove c'è l'acqua della natatio. Si fa la prima volta che serve, fra il 298 e il 306 (prima del 298,8 le terme non si vedono). Che aspetto avesse il
+     cantiere nessuna fonte lo dice: schema, come per tutti i cantieri */
+  var gC=null;
+  function cantiere(){ if(gC) return gC; var col=gU.attributes.color.array.slice(), tip=gU.attributes.tipo.array.slice(), j, a;
+    var pr=[Math.fround(P.prato.r),Math.fround(P.prato.g),Math.fround(P.prato.b)], aq=[Math.fround(P.acqua.r),Math.fround(P.acqua.g),Math.fround(P.acqua.b)], TB=RM.col(0x6a5f59);      // TB: la terra battuta del cantiere, del tono del suolo della città accanto (campionato nelle vedute dall'alto del 300: con P.terra la spianata veniva molto più chiara del suolo attorno)
+    function e(c,j){ return Math.abs(col[j]-c[0])<1e-6&&Math.abs(col[j+1]-c[1])<1e-6&&Math.abs(col[j+2]-c[2])<1e-6; }
+    for(j=0;j<col.length;j+=3){ var v=j/3;
+      if(e(pr,j)){ col[j]=TB.r; col[j+1]=TB.g; col[j+2]=TB.b; tip[v]-=1; }      // prato (tipo 3) in terra battuta (tipo 2, come P.terra nel costruttore: niente grana d'erba né degrado)
+      else if(e(aq,j)){ col[j]=P.selce.r; col[j+1]=P.selce.g; col[j+2]=P.selce.b; tip[v]-=2; } }      // acqua (tipo 2) nel fondo di selce (tipo 0), come DIO_SECCA
+    gC=new THREE.BufferGeometry(); for(a in gU.attributes) gC.setAttribute(a,a==='color'?new THREE.Float32BufferAttribute(col,3):a==='tipo'?new THREE.Float32BufferAttribute(tip,1):gU.attributes[a]);
+    gC.boundingBox=gU.boundingBox; gC.boundingSphere=gU.boundingSphere; return gC; }
+  RM.moduli.push(function(anno){ var q=anno>=700?g2:anno>=537?g1:anno>=298&&anno<306?cantiere():gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Tito in parte crollate dal 500 (11 dicembre 2026, terme, passo e; TITO_ROTTA in corpoTito e nella voce). Lanciani 1895 (nota a p. 114): nel VI secolo nella piazza
    e «nel sito di qualche aula già rovinata» si costruiscono ambienti nuovi (forma ignota: non disegnati), e «la piazza e le terme erano già coperte da uno strato di rottami alto
    parecchi piedi»; nel 1395 l'edificio ha ancora «parietibus et griptis antiquis»; nel 1895 l'abside della sala maggiore è in piedi. L'anno 500 è scelto. Lo stato resta

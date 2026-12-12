@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T20:55:27.248Z",
- "commit": "45fa199",
- "costruzione_ms": 26559,
+ "quando": "2026-12-12T22:39:24.915Z",
+ "commit": "5bae303",
+ "costruzione_ms": 30985,
  "anni": {
   "235": {
    "anno": 235,
@@ -7316,16 +7316,16 @@
     }
    },
    "tempi": {
-    "prepara": 1428,
-    "strade": 926,
-    "piani": 348,
-    "acquedotti": 19,
-    "appoggio": 50,
-    "scale": 109,
-    "ingressi": 51,
-    "ingombri": 606,
-    "facce": 213,
-    "gente": 264
+    "prepara": 1250,
+    "strade": 910,
+    "piani": 228,
+    "acquedotti": 14,
+    "appoggio": 40,
+    "scale": 81,
+    "ingressi": 63,
+    "ingombri": 717,
+    "facce": 279,
+    "gente": 333
    },
    "dati": {
     "tappe": 59,
@@ -7346,7 +7346,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4697
+   "ms": 4601
   },
   "300": {
    "anno": 300,
@@ -7434,7 +7434,7 @@
        "x": 959,
        "z": -766,
        "che": "capo finale della via 15",
-       "quanto": 149,
+       "quanto": 136,
        "dove": "Santa Maria Maggiore (206 m)",
        "strada": 15
       },
@@ -11284,7 +11284,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 93,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -14657,7 +14657,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 42612
+     "figure": 42342
     },
     "dati.monumenti": {
      "n": 1,
@@ -14676,16 +14676,16 @@
     }
    },
    "tempi": {
-    "prepara": 1177,
-    "strade": 618,
-    "piani": 154,
-    "acquedotti": 9,
-    "appoggio": 42,
-    "scale": 112,
-    "ingressi": 72,
-    "ingombri": 570,
-    "facce": 162,
-    "gente": 250
+    "prepara": 1329,
+    "strade": 765,
+    "piani": 206,
+    "acquedotti": 7,
+    "appoggio": 36,
+    "scale": 99,
+    "ingressi": 62,
+    "ingombri": 771,
+    "facce": 249,
+    "gente": 339
    },
    "dati": {
     "tappe": 59,
@@ -14699,14 +14699,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 239,
-    "triangoli": 2083714,
+    "disegni": 241,
+    "triangoli": 2099181,
     "programmi": 88,
-    "programmiUsati": 31,
+    "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3696
+   "ms": 4525
   },
   "410": {
    "anno": 410,
@@ -18430,7 +18430,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 26,
+     "n": 25,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -18512,13 +18512,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -18573,6 +18566,13 @@
        "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
        "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "x": -638.7,
+       "z": -729,
+       "che": "Saepta Iulia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Pantheon (57 m)"
       }
      ],
      "tuttiCasi": [
@@ -18652,13 +18652,6 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -19145,16 +19138,16 @@
     }
    },
    "tempi": {
-    "prepara": 1265,
-    "strade": 565,
-    "piani": 165,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 128,
-    "ingressi": 51,
-    "ingombri": 579,
-    "facce": 229,
-    "gente": 238
+    "prepara": 1433,
+    "strade": 808,
+    "piani": 210,
+    "acquedotti": 8,
+    "appoggio": 29,
+    "scale": 145,
+    "ingressi": 71,
+    "ingombri": 844,
+    "facce": 259,
+    "gente": 338
    },
    "dati": {
     "tappe": 59,
@@ -19175,7 +19168,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3856
+   "ms": 5014
   },
   "550": {
    "anno": 550,
@@ -22924,7 +22917,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 24,
+     "n": 23,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -22999,13 +22992,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -23067,6 +23053,13 @@
        "che": "Horti degli Acilii (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
       }
      ],
      "tuttiCasi": [
@@ -23139,13 +23132,6 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -23857,15 +23843,15 @@
     }
    },
    "tempi": {
-    "prepara": 1076,
-    "strade": 538,
-    "piani": 214,
-    "acquedotti": 5,
-    "appoggio": 31,
-    "scale": 67,
-    "ingressi": 52,
-    "ingombri": 504,
-    "facce": 190,
+    "prepara": 1150,
+    "strade": 670,
+    "piani": 180,
+    "acquedotti": 9,
+    "appoggio": 37,
+    "scale": 92,
+    "ingressi": 62,
+    "ingombri": 659,
+    "facce": 264,
     "gente": 19
    },
    "dati": {
@@ -23881,13 +23867,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2807817,
+    "triangoli": 2807877,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3265
+   "ms": 3916
   },
   "800": {
    "anno": 800,
@@ -27996,7 +27982,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28062,13 +28048,6 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -28139,6 +28118,13 @@
        "che": "Saepta Iulia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Pantheon (57 m)"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
       }
      ],
      "tuttiCasi": [
@@ -28204,13 +28190,6 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -29122,16 +29101,16 @@
     }
    },
    "tempi": {
-    "prepara": 1600,
-    "strade": 612,
-    "piani": 175,
-    "acquedotti": 7,
-    "appoggio": 27,
-    "scale": 87,
-    "ingressi": 59,
-    "ingombri": 539,
-    "facce": 238,
-    "gente": 33
+    "prepara": 1770,
+    "strade": 704,
+    "piani": 239,
+    "acquedotti": 10,
+    "appoggio": 34,
+    "scale": 99,
+    "ingressi": 76,
+    "ingombri": 740,
+    "facce": 250,
+    "gente": 26
    },
    "dati": {
     "tappe": 59,
@@ -29146,13 +29125,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3063515,
+    "triangoli": 3063503,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4250
+   "ms": 4865
   },
   "852": {
    "anno": 852,
@@ -33352,7 +33331,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 24,
+     "n": 23,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -33427,13 +33406,6 @@
        "dove": "Terme di Caracalla"
       },
       {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
-      },
-      {
        "x": -1540.6,
        "z": -1186.1,
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
@@ -33495,6 +33467,13 @@
        "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
        "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "x": -638.7,
+       "z": -729,
+       "che": "Saepta Iulia (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Pantheon (57 m)"
       }
      ],
      "tuttiCasi": [
@@ -33567,13 +33546,6 @@
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
-      },
-      {
-       "x": 939.1,
-       "z": -1046.8,
-       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Diocleziano (68 m)"
       },
       {
        "x": -1540.6,
@@ -34885,16 +34857,16 @@
     }
    },
    "tempi": {
-    "prepara": 1429,
-    "strade": 532,
-    "piani": 159,
-    "acquedotti": 4,
-    "appoggio": 29,
-    "scale": 89,
-    "ingressi": 50,
-    "ingombri": 526,
-    "facce": 235,
-    "gente": 24
+    "prepara": 1590,
+    "strade": 641,
+    "piani": 185,
+    "acquedotti": 5,
+    "appoggio": 26,
+    "scale": 80,
+    "ingressi": 71,
+    "ingombri": 735,
+    "facce": 297,
+    "gente": 28
    },
    "dati": {
     "tappe": 59,
@@ -34915,12 +34887,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3924
+   "ms": 4556
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17366,
+  "ms": 19551,
   "errori": 0,
   "testi": []
  },

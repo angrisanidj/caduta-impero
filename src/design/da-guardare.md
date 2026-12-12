@@ -1455,6 +1455,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: i tratti vuoti dei luoghi monumentali sono vuoti per dubbio, non per fonte (riserve 1131, 1132); dove restano accese, molte vie hanno la fonte generale e non una del luogo (1133); il caso della via alla stessa quota del vicolo è tolto con una voce di tabella (1134). Il peso non è stato toccato: è ancora una prova.
 - **Non provato**: telefono vero; gli anni di mezzo (solo 300 e 800 guardati); ogni incrocio fra due vie accese da vicino.
 
+## 174. Il cantiere delle terme di Diocleziano, 298-306 (12 dicembre, notte)
+
+- **Che cosa è cambiato**: il cantiere comincia nell'autunno del 298 (dedica fra il 305 e il 306, iscrizione CIL VI 1130 in Platner e Ashby), non più nel 300. Fino al 306 dentro il recinto c'è terra battuta, non il prato verde, e la piscina scoperta è vuota, col fondo di pietra. La scheda delle terme ha una riga nuova per il 298. In più, dal 306 in poi, due muri del lato sud-ovest non si sovrappongono più in cima (non si vede: lo conta il collaudo).
+- **Dove guardare**: le terme dall'alto nel 299, 300, 301, 303, 305 e 306 (nel 306 il prato e l'acqua tornano); da terra dentro il recinto nel 300 e nel 303.
+- **Non a posto**: la terra è liscia, di un bruno uniforme, senza grana; niente scavi, mucchi o materiali; fra la terra e il ponteggio resta un anello di sabbia chiara (riserva 1136). Altri incroci di muri dello stesso tipo nel lato sud-ovest restano (1137). Le vie attorno sono già quelle di dopo il cantiere (1138).
+- **Non provato**: telefono vero; i tempi; la tappa del 301 guardata come tappa (solo le vedute fisse).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
