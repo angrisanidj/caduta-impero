@@ -1,0 +1,252 @@
+# I vuoti della città, passo 1: la carta dei vuoti (sola misura)
+
+12 dicembre 2026, sera. Consegna `src/prove/consegne/consegna-vuoti-1-carta-misura.md`. Nessun file servito toccato, nessun file di `src/collaudo/` toccato. Strumenti, esiti, carte e vedute in `src/prove/gvuoti/` (fuori dal repository).
+
+## Stato trovato
+
+- Commit `df576ba`, albero pulito all'inizio. Nella pagina: `RM.isolati` 2.382 case (`RM.contaCase` 670 + 294 + 626 + 98 + 289 + 405), 23 lotti tolti dalle esclusioni tarde (`RM.isolatiTolti`), 543 zone in `RM.zone` (261 con `dal`, 44 tarde), 47 vie in `RM.STRADE`.
+- Ultima scheda di `da-guardare.md`: 170 (confermata). Ultima riserva (1123) e conteggi di `js/dati.js` NON ricontati: non servivano alla misura.
+- La ripresa del ciclo dei lotti (sotto) ridà esattamente le case della pagina: 2.405 lotti riusciti = 2.382 case + 23 tolti, nessun lotto riuscito senza casa.
+
+## Metodo
+
+1. **Griglia**: celle di 10 m (1 unità) da x −200 a 280 e z −228 a 220; si tengono quelle col centro dentro `RM.dentroMura` (anche nel 235: il tracciato aureliano). 126.331 celle, 1.263 ha.
+2. **Classi**, in quest'ordine di precedenza, sul centro della cella:
+   - fiume: `RM.distFiume` < 5,6 (la mezza larghezza scritta in `js/base.js`, riga 831); riva: < 9,5 (la soglia di `libero()`);
+   - monumento: una ripresa dall'alto ortografica della scena (2 pixel per cella, cella piena se almeno metà dei pixel) di tutti gli oggetti che non sono suolo, vie, case, vita, scene: monumenti, mura, acquedotti, ponti, chiese, ciascuno con la visibilità e il `drawRange` dell'anno (`RM_pagina.anno`), materiale bianco senza nebbia;
+   - casa: il rettangolo di ogni `RM.isolati` presente nell'anno (stessa regola di `RM.caseIn`: demolita se `via` è passato, il Borgo solo dopo `nasce`); «abitata» o «lasciata o in rovina» col rango e la soglia di `RM.caseIn`;
+   - via: `RM.campoStrade(x,z).e < .01`; vicolo: le linee `RM.vicoliLinee` (stessa prova di `RM.accessiCerca`); piazza: `RM.piazze.dentro`;
+   - horti: i cerchi di `RM.HORTI`; prato: `RM.PRATI`;
+   - **terreno nudo**: tutto il resto. Se la cella sta nella zona (`RM.zone`, `dZona <= r`) di un monumento che nell'anno deve ancora sorgere (in `RM_DATI.MONUMENTI` tutte le voci fino all'anno sono `assente` e ne segue una che non lo è), la classe è «zona di monumento futuro senza case» (K); un monumento raso (Castra Praetoria dopo il 312) NON fa K.
+3. **Il perché di ogni lotto**: il ciclo che genera i lotti (`js/citta.js` righe 128-155) è riletto dalla pagina e rifatto identico, con un registro al posto dei `continue`: per ogni punto della griglia di ogni quartiere si sa se è nato (`ok`), o perché no: bordo delle mura (`bordo<3.5`, riga 138), densità (`rnd()>dens`, riga 138), `libero()` (riga 76: fiume < 9,5, via prima < 2,5, `SENZA_CASE`, zona senza `dal`, horti, acquedotto), pendio (riga 140), casa sulla via anche stretta (riga 152), esclusione tarda (`TOLTI`, righe 213-240). Ogni cella nuda prende il motivo del lotto in cui cade (quartiere più vicino, coordinate della sua griglia girata, passo 5,6).
+4. **Causa della cella nuda**: (a) zona di un monumento costruito più larga del suo ingombro (lotto scartato da una zona senza `dal`, o case tolte per un monumento poi costruito); (b) cantiere: zona di monumento futuro, o case tolte da `via` prima che il monumento sorga; (c) scartato da mura, fiume, via, acquedotto, pendio, `SENZA_CASE`, casa sulla via, esclusione tarda; (d) densità (lotto scartato a caso) o nessun lotto; (e) margine degli horti; «spazio fra le case» (g): la cella sta in un lotto riuscito, la casa c'è ma non arriva fin lì; (f) non capito.
+5. **Macchie**: del terreno nudo (N e K) si tiene ciò che regge un quadrato di 50 x 50 m tutto vuoto, poi lo si riallarga di 20 m (apertura); le parti unite da otto vicini con almeno 50 celle (0,5 ha) sono i «vuoti». Così le strisce fra le case (10-40 m) non uniscono tutta la città in una macchia sola; restano fuori e si contano a parte.
+6. Numeri: nel 300 per superficie; nel 235 e nel 410 una macchia prende il numero del 300 con cui si sovrappone almeno per il 30%, altrimenti «235-k», «410-k» (`esiti/numeri.json`).
+
+### Dove il metodo può sbagliare
+
+- La ripresa dall'alto disegna la geometria senza gli shader: ciò che uno shader abbassa o fa crollare (rovina dei monumenti, `RM.matRovina`) conta intero. Per 235, 300 e 410 conta poco; nel 550 e nell'800 i monumenti sono sovrastimati.
+- Muri sottili (mura aureliane, recinti, acquedotti larghi meno di 5 m) cadono spesso sotto la metà della cella e restano «nudi» o «via»: lungo le mura qualche ettaro di «nudo» è in realtà muro.
+- Le case contano solo nel loro rettangolo: portici, balconi, cortili dentro la casa sono «casa». Gli alberi non contano (un prato alberato resta nudo).
+- La regione viene dalla pianta di `js/citta.js` (`PIANTA_REG`, celle di 40 m): 34 ha dentro le mura restano senza regione (bordi).
+- Il terrapieno dei monumenti (`RM.ripianiMon`) e i piani fermi sono suolo: contano come nudi se il monumento non li copre.
+- La soglia 50 x 50 m sceglie che cosa è «macchia»: con 30 m le macchie sarebbero di più e più grandi; il nudo totale non cambia.
+
+## Le cifre
+
+### Classi per anno (ettari dentro le mura)
+
+| anno | case abitate | case lasciate o in rovina | monumenti | vie, vicoli, piazze | horti e prati | fiume e riva | zona di monumento futuro senza case | terreno nudo | di cui nelle macchie |
+|---|---|---|---|---|---|---|---|---|---|
+| 235 | 403 | 0 | 117 | 82 | 42 | 43 | 24 | 552 | 211 |
+| 300 | 392 | 0 | 122 | 82 | 42 | 43 | 30 | 552 | 222 |
+| 410 | 385 | 3 | 131 | 81 | 42 | 43 | 2 | 576 | 225 |
+| 550 | 31 | 352 | 132 | 81 | 42 | 43 | 0 | 583 | 237 |
+| 800 | 25 | 355 | 130 | 81 | 43 | 43 | 0 | 586 | 241 |
+
+Il dato che conta di più: **dentro le mura il terreno nudo è il 46% della superficie, le case il 31%**. Solo 222 ha del nudo stanno in macchie di mezzo ettaro; gli altri 330 sono strisce larghe 10-30 m fra le case e lungo le vie (nel 300: 271 ha toccano subito una casa, una via o un monumento, 42 ha stanno in strisce di circa 30 m). Di quelle strisce: 134 ha sono spazio attorno alle case dei lotti riusciti, 100 ha margini scartati (soprattutto i 25 m dall'asse delle vie prime, il bordo delle mura, il fiume), 52 ha lotti scartati dalla densità, 27 ha bordi delle zone dei monumenti.
+
+### Lotti dentro le mura (i punti della griglia dei quartieri)
+
+4.021 punti: 2.013 case nate (più 23 tolte dalle esclusioni tarde); scartati: 581 densità, 419 zone di monumenti (molte giuste: sotto l'ingombro), 347 via prima a meno di 25 m, 213 bordo delle mura (35 m), 116 horti, 90 acquedotti, 87 fiume, 76 casa sulla via anche stretta, 47 pendio, 9 `SENZA_CASE`. Le zone che scartano più lotti: zone «libere» senza nome 91, fori 48, castrapretorio 32, traiano 30, pompeo 22, colosseo 22, palatino 18, horreagalbae 13, tempioclaudio 12, testaccio 12, pantheon 10, balbo 10.
+
+### Per regione
+
+| regione | ettari | costruito 235 / 300 / 410 / 800 | nudo 235 / 300 / 410 / 800 | nudo nelle macchie 300 (ha) | case 300 | case per ha 300 | insulae per ha (Cataloghi) | insulae per casa |
+|---|---|---|---|---|---|---|---|---|
+| (nessuna) | 34 | 4% / 11% / 11% / 11% | 35% / 29% / 29% / 29% | 2,9 | 0 | 0,0 |  |  |
+| I | 36 | 53% / 53% / 53% / 51% | 38% / 37% / 37% / 39% | 0,9 | 83 | 2,3 | 84 | 37 |
+| II | 62 | 43% / 43% / 41% / 41% | 48% / 48% / 50% / 51% | 8,3 | 113 | 1,8 | 55 | 30 |
+| III | 64 | 56% / 56% / 56% / 54% | 37% / 37% / 37% / 39% | 5,4 | 90 | 1,4 | 43 | 30 |
+| IV | 56 | 54% / 54% / 53% / 51% | 36% / 36% / 36% / 39% | 2,1 | 117 | 2,1 | 46 | 22 |
+| V | 164 | 37% / 37% / 37% / 36% | 47% / 47% / 47% / 48% | 25,8 | 287 | 1,8 | 24 | 14 |
+| VI | 215 | 35% / 31% / 35% / 35% | 52% / 55% / 52% / 52% | 63,1 | 294 | 1,4 | 15 | 11 |
+| VII | 79 | 51% / 50% / 50% / 49% | 32% / 33% / 33% / 34% | 2,8 | 167 | 2,1 | 52 | 25 |
+| VIII | 40 | 42% / 42% / 41% / 41% | 52% / 52% / 52% / 52% | 9,0 | 33 | 0,8 | 89 | 109 |
+| IX | 165 | 39% / 39% / 39% / 38% | 49% / 49% / 50% / 50% | 35,3 | 209 | 1,3 | 16 | 13 |
+| X | 28 | 59% / 59% / 59% / 58% | 36% / 36% / 36% / 37% | 1,7 | 9 | 0,3 | 99 | 304 |
+| XI | 42 | 54% / 54% / 54% / 54% | 33% / 33% / 33% / 34% | 4,7 | 56 | 1,3 | 63 | 47 |
+| XII | 80 | 44% / 44% / 44% / 43% | 51% / 51% / 51% / 52% | 19,5 | 116 | 1,4 | 30 | 21 |
+| XIII | 112 | 36% / 36% / 36% / 35% | 54% / 54% / 54% / 55% | 31,6 | 164 | 1,5 | 22 | 15 |
+| XIV | 85 | 42% / 42% / 41% / 42% | 41% / 40% / 41% / 41% | 8,6 | 162 | 1,9 | 49 | 26 |
+| tutte | 1263 | 41% / 41% / 41% / 40% | 46% / 46% / 46% / 46% | 222,0 | 1.900 | 1,5 | 37 | 25 |
+
+«Costruito» = case + monumenti; «nudo» = terreno nudo + zona di monumento futuro senza case. Le insulae per ettaro sono quelle già scritte nel commento di `FITTEZZA` (`js/citta.js` riga 127; tabella e riserve in `src/testi/regioni-fonti.md`, sezione 6): i numeri dei Cataloghi non contano palazzi (forse unità d'affitto) e VIII e X non reggono il confronto. Letto con quella riserva: il modello segue l'ordine dei Cataloghi (più case per ettaro in I, IV, VII, XIV; meno in VI, IX, XIII), ma il nudo più alto sta proprio nelle regioni a bassa densità (VI, XIII, VIII, XII, IX, II, V: 47-55%), dove la densità scarta più lotti. La VI nel 300 sale dal 52 al 55% di nudo per il cantiere di Diocleziano.
+
+### Ettari delle macchie per causa (cella per cella)
+
+| anno | (a) zona più larga | (b) cantiere o case tolte | (c) scartati da libero, pendio, mura | (d) densità o nessun lotto | (e) aperto noto | spazio fra le case | (f) non capito |
+|---|---|---|---|---|---|---|---|
+| 235 | 36,9 | 1,2 | 74,4 | 81,3 | 1,7 | 15,6 | 0,0 |
+| 300 | 36,9 | 14,1 | 71,0 | 83,0 | 1,7 | 15,4 | 0,0 |
+| 410 | 52,5 | 0,0 | 72,8 | 82,6 | 1,7 | 15,5 | 0,0 |
+| 550 | 54,0 | 0,0 | 79,3 | 85,4 | 1,7 | 16,3 | 0,0 |
+| 800 | 56,8 | 0,0 | 80,1 | 86,6 | 1,7 | 16,2 | 0,0 |
+
+Nel 300, le voci più grandi dentro le macchie (ettari): densità 77,2; bordo delle mura 18,9; acquedotto 17,5; via a meno di 25 m 16,8; spazio fra le case 14,9; case tolte per il cantiere di Diocleziano 13,8; pendio 9,2; nessun lotto 5,7; casa sulla via 4,7; zone dei fori 2,9, di Caracalla (case tolte) 2,7, di Pompeo 2,5, dei Castra 2,2, del Colosseo 2,0, di Giove 2,0; esclusione tarda 1,8; `SENZA_CASE` 1,8.
+
+## Cause nel codice
+
+- (d) **densità**, `js/citta.js` riga 137-138: `dens=min(1,(.95-.28*sfuma(150,290,centro))*(.55+.45*F)+.3*sub)` (sul Palatino ×0,55), poi `rnd()>dens` scarta il lotto. Con `F` di `FITTEZZA` a 0,6 (VI, IX) e lontano dal centro `dens` scende verso 0,55-0,6: quasi metà dei lotti non nasce. 581 lotti dentro le mura.
+- (c) **via**, riga 77: `distPrime(x,z)<2.5` scarta il lotto il cui CENTRO sta a meno di 25 m dall'asse di una via prima; la griglia dei quartieri non è allineata alle vie, quindi la prima fila di case sta fra 25 e 81 m dall'asse e fra la via e la casa resta una striscia nuda fino a circa 35 m (347 lotti). Più la riga 152: la casa che tocca la via anche ristretta a 0,78 non nasce (76).
+- (c) **bordo delle mura**, riga 138: `bordo<3.5` (35 m dalla linea delle mura) scarta 213 lotti; l'allargamento si ferma a 2 unità dalle mura (riga 174).
+- (c) **acquedotti**, riga 82: `abs(x-q.x)<6 && hypot(x-q.x,z-q.z)<3.5+q.len*.25` attorno a ogni campata di `RM.campateAcquedotti`: una fascia di circa 35-50 m per parte (90 lotti), più `len*.5+.8` nell'allargamento (riga 177).
+- (c) **fiume**, riga 77: `distFiume<9.5` (95 m dall'asse, cioè circa 40 m oltre la riva disegnata); allargamento a 7,5 (riga 174).
+- (c) **pendio**, riga 140: più di 2,2 unità (22 m) di dislivello fra cinque punti a 19 m dal centro.
+- (c) **`SENZA_CASE`**, riga 75; **esclusioni tarde** (`TOLTI`), righe 213-240.
+- (a) **zone**, riga 80: ogni zona senza `dal` scarta i lotti col centro entro `r + t + 2,4`; le zone nascono in `js/monumenti.js` righe 6493-6503 (campi `zone`, `libere`, `lunga` delle voci di `M`); `libere` non ha `mon` (le ho attribuite al monumento più vicino); le chiese le aggiungono in `js/nuclei.js` righe 196-198.
+- (b) **cantiere**, `js/monumenti.js` riga 6494: `dal` = anno di `CANTIERI` − 1 o otto anni prima della costruzione; fino a `dal` sul sito ci sono case (`libero()` restituisce l'anno), poi la casa ha `via` e sparisce (`RM.caseIn`, riga 2022).
+- (e) **horti**, riga 81: `q[2]+1` attorno ai cerchi di `RM.HORTI`.
+- Nessuna cella «non capito» e nessuna «nessun quartiere» vero: le 21 griglie (`QUARTIERI`, riga 43) coprono tutta la città; «nessun lotto» (5,7 ha) sono celle a mezza strada fra due griglie girate.
+
+## L'elenco dei vuoti
+
+### Nel 300, macchie di almeno 1 ha (64 su 142; le altre 78, fra 0,5 e 1 ha, in `src/prove/gvuoti/tabelle.md`)
+
+Centro in coordinate di scena (1 = 10 m). Cause: quota delle celle (sopra il 10%). «Via»: celle del bordo che toccano una via. Vicini: monumenti col centro entro il raggio della macchia più 200 m, distanza dal centro della macchia.
+
+| n | centro x, z | ha | regione | cause | dettagli | via | vicini |
+|---|---|---|---|---|---|---|---|
+| 1 | 101, -120 | 25,2 | VI | b 55%, d 32%, c 12% | case tolte, cantiere: diocleziano; densità | 114 | diocleziano 21m, portaviminale 299m, servianetermini 384m |
+| 2 | 204, 39 | 8,0 | V | c 67%, d 28% | acquedotto; densità | 18 | marcoaureliolat 304m, triclinioleone 310m, hortispeiveteris 332m |
+| 3 | 14, -61 | 6,4 | VI | d 50%, c 40% | densità; pendio | 18 | termecostantino 53m, dioscuri 112m, mercatitraiano 320m |
+| 4 | -53, 115 | 5,7 | XIII | d 69%, g 16%, c 15% | densità; spazio fra le case | 18 | sabina 271m, ponteprobo 319m, servianeaventino 372m |
+| 5 | -26, -4 | 5,7 | VIII | a 47%, c 44% | zona: giove; pendio | 31 | giove 48m, iunomoneta 114m, tabularium 115m |
+| 6 | -92, -39 | 4,5 | IX | a 57%, d 35% | zona: pompeo; densità | 15 | pompeo 89m, odeon 135m, argentina 232m |
+| 7 | 119, 202 | 4,3 | XII | c 73%, d 21% | acquedotto; densità | 15 | antoniniano 25m, sepolcroscipioni 202m |
+| 8 | 80, 182 | 3,9 | XII | c 62%, d 25%, g 10% | acquedotto; densità | 0 | caracalla 378m |
+| 9 | -54, -83 | 3,8 | IX | d 45%, c 25%, a 24% | densità; casa sulla via | 31 | tempioadriano 57m, obeliscomacuteo 119m, marcoaurelio 120m |
+| 10 | -160, 36 | 3,6 | XIV | c 89% | acquedotto; via (2,5) | 31 |  |
+| 11 | -82, -62 | 3,4 | IX | a 71%, d 26% | zona: pantheon; densità | 0 | pantheon 133m, odeon 165m, termenerone 172m |
+| 12 | 41, 134 | 3,3 | XII | c 35%, a 34%, d 28% | pendio; zona (case tolte): caracalla | 0 | caracalla 256m |
+| 13 | -102, 161 | 3,3 | XIII | a 57%, d 30% | zona: horreaseiana; densità | 9 | horreaseiana 73m, horreagalbae 199m, testaccio 301m |
+| 14 | -29, 90 | 3,2 | XIII | d 49%, c 43% | densità; pendio | 7 | sabina 172m, circo 342m, obeliscoflaminio 342m |
+| 15 | -57, 160 | 2,9 | XIII | d 64%, c 20%, g 16% | densità; spazio fra le case | 14 | piramide 272m, horreagalbae 314m |
+| 16 | -55, -26 | 2,9 | IX | a 71%, d 26% | zona: balbo; densità | 0 | balbo 74m, argentina 163m, ottavia 201m |
+| 17 | 237, 1 | 2,8 | V | d 47%, c 40% | densità; acquedotto | 13 | eurisace 161m, hortiliciniani 200m, minervamedica 240m |
+| 18 | 145, -163 | 2,7 | VI | d 67%, c 15% | densità; bordo delle mura | 0 |  |
+| 19 | 167, -124 | 2,5 | VI | d 65%, a 14%, g 12% | densità; zona: castrapretorio | 0 | castrapretorio 347m |
+| 20 | -75, 132 | 2,4 | XIII | d 56%, a 34% | densità; zona: emporio | 6 | emporio 142m, marmorata 142m, horreagalbae 207m |
+| 21 | -17, 171 | 2,4 | XIII | d 50%, c 35%, g 15% | densità; bordo delle mura | 0 | piramide 212m |
+| 22 | -56, -99 | 2,4 | IX | d 62%, a 14%, c 13%, g 11% | densità; zona: orologio | 33 | orologio 100m, colonnamarco 131m, marcoaurelio 145m |
+| 23 | 106, -172 | 2,3 | VI | d 68%, c 18%, e 11% | densità; via (2,5) | 23 | hortisallustiani 263m, sepolcrosulpicio 307m |
+| 24 | -189, 42 | 2,3 | XIV | c 99% | acquedotto; bordo delle mura | 16 |  |
+| 25 | 7, -155 | 2,3 | VI | d 69%, c 14%, g 14% | densità; bordo delle mura | 0 | hortiluculliani 195m |
+| 26 | -106, -94 | 2,3 | IX | d 63%, g 13%, c 13%, a 11% | densità; spazio fra le case | 23 | domiziano 218m, termenerone 273m |
+| 27 | 123, -160 | 2,3 | VI | d 73%, g 16%, c 11% | densità; spazio fra le case | 6 |  |
+| 28 | 27, 91 | 2,1 | XI | a 72%, d 17% | zona: settizodio; densità | 5 | settizodio 139m, obelisco357 295m, circo 330m |
+| 29 | -77, 159 | 1,9 | XIII | d 46%, a 23%, g 21%, c 10% | densità; zona: horreagalbae | 3 | horreagalbae 129m, testaccio 266m, emporio 284m |
+| 30 | 63, -198 | 1,9 | VI | d 52%, c 41% | densità; bordo delle mura | 0 | obeliscosallustiano 192m |
+| 31 | -91, -17 | 1,8 | IX | d 49%, a 33%, c 14% | densità; zona: pompeo | 17 | pompeo 142m, arcovalentiniano 217m, argentina 247m |
+| 32 | -70, -171 | 1,7 | IX | d 65%, c 30% | densità; via (2,5) | 16 | augusto 201m, obeliscomausoleo2 250m |
+| 33 | 63, -1 | 1,7 | III | a 95% | zona: tito; zona: traiano | 0 | tito 119m, colosso 248m, traiano 256m |
+| 34 | -15, -178 | 1,7 | VI | c 75%, d 18% | bordo delle mura; pendio | 0 | hortiacilii 263m |
+| 35 | 55, -182 | 1,6 | VI | d 70%, a 15%, g 12% | densità; nessun lotto | 0 | obeliscosallustiano 37m, hortisallustiani 293m |
+| 36 | 50, -136 | 1,6 | VI | d 88%, g 12% | densità; spazio fra le case | 0 |  |
+| 37 | -148, -79 | 1,6 | IX | d 80%, c 10% | densità; nessun lotto | 21 | arcograziano 170m, ponteelio 268m |
+| 38 | -28, 50 | 1,6 | XI | c 50%, a 49% | via (2,5); zona: foroboario | 21 | ercolevincitore 122m, foroboario 129m, portuno 159m |
+| 39 | -77, 202 | 1,6 | XIII | d 41%, c 32%, a 19% | densità; bordo delle mura | 0 | testaccio 184m |
+| 40 | 52, 56 | 1,5 | IV | c 39%, d 35%, a 24% | zona: tempioclaudio; densità | 0 | tempioclaudio 143m, arcocostantino 267m |
+| 41 | -64, -150 | 1,5 | IX | a 47%, c 39%, d 13% | zona: augusto; via (2,5) | 25 | obeliscomausoleo2 97m, augusto 99m |
+| 42 | 195, -142 | 1,4 | VI | c 50%, a 45% | bordo delle mura; zona: castrapretorio | 0 | castrapretorio 212m |
+| 43 | 162, 25 | 1,4 | V | d 65%, c 18%, g 17% | densità; nessun lotto | 8 |  |
+| 44 | 48, -115 | 1,3 | VI | d 68%, c 25% | densità; via (2,5) | 10 |  |
+| 45 | 217, -28 | 1,3 | V | c 68%, d 25% | acquedotto; densità | 0 | minervamedica 125m, hortiliciniani 178m |
+| 46 | 50, 38 | 1,3 | IV | a 78%, c 12% | zona: colosseo; via (2,5) | 8 | arcocostantino 92m, metasudans 108m, colosseo 133m |
+| 47 | 96, 79 | 1,3 | II | c 72%, d 20% | via (2,5); nessun lotto | 14 | stefano 89m, dolabella 146m, castraperegrina 179m |
+| 48 | -18, 153 | 1,3 | XIII | d 84%, g 16% | densità; nessun lotto | 0 | servianeaventino 182m |
+| 49 | 53, 189 | 1,3 | XII | c 74%, d 17% | bordo delle mura; densità | 0 |  |
+| 50 | -94, -201 | 1,2 | IX | c 67%, d 27% | bordo delle mura; densità | 0 |  |
+| 51 | 53, 13 | 1,2 | III | a 95% | zona: colosseo; spazio fra le case | 0 | colosso 74m, colosseo 132m, tito 157m |
+| 52 | -53, -114 | 1,1 | IX | c 37%, d 30%, a 24% | via (2,5); densità | 10 | arcoportogallo 59m, orologio 68m, arapacis 69m |
+| 53 | 163, -168 | 1,1 | VI | d 55%, a 30%, c 15% | densità; zona: castrapretorio | 0 | castrapretorio 199m |
+| 54 | -100, 134 | 1,1 | XIII | a 74%, c 19% | zona: emporio; zona: horreaseiana | 0 | emporio 100m, marmorata 100m |
+| 55 | 80, 63 | 1,1 | II | c 66%, a 27% | pendio; zona: tempioclaudio | 2 | dolabella 135m, tempioclaudio 198m |
+| 56 | 114, -194 | 1,1 | VI | d 58%, c 40% | densità; bordo delle mura | 9 | sepolcrosulpicio 119m |
+| 57 | -105, 190 | 1,1 | XIII | d 78%, g 16% | densità; spazio fra le case | 0 | testaccio 227m |
+| 58 | 86, -190 | 1,1 | VI | d 68%, e 20%, g 12% | densità; margine degli horti | 0 | hortisallustiani 235m |
+| 59 | 20, -24 | 1,1 | VIII | a 67%, c 31% | zona: fori; via (2,5) | 16 | foroaugusto 102m, foronerva 178m |
+| 60 | 79, 17 | 1,1 | III | c 48%, d 35%, a 17% | via (2,5); densità | 8 | ludusmagnus 106m, tito 127m |
+| 61 | 201, -63 | 1,1 | V | c 89%, g 11% | bordo delle mura; acquedotto | 3 |  |
+| 62 | 54, -153 | 1,1 | VI | d 80%, g 20% | densità; spazio fra le case | 0 |  |
+| 63 | 36, 171 | 1,1 | XII | c 92% | bordo delle mura; spazio fra le case | 0 |  |
+| 64 | -92, 210 | 1,1 | XIII | c 55%, d 27%, g 18% | bordo delle mura; densità | 0 | testaccio 275m |
+
+### Del 235 e del 410, che nel 300 non ci sono
+
+| n | centro x, z | ha | causa | dettagli |
+|---|---|---|---|---|
+| 235-1 | 103, 211 | 1,2 | c | bordo delle mura (lato sud, presso porta Appia) |
+| 235-2 | 26, -186 | 0,6 | c | bordo delle mura |
+| 235-3 | -185, 55 | 0,6 | c | bordo delle mura, via |
+| 235-4 | 189, -86 | 0,6 | d, c | densità, bordo delle mura |
+| 410-1 | 174, -153 | 20,7 | a, d | zona dei Castra Praetoria rasi (897 celle) più i lotti scartati a caso attorno; vi confluiscono le macchie 18, 19, 42, 53, 85, 87 del 300 |
+| 410-2 | 174, 78 | 2,4 | c, a | bordo delle mura; case tolte per il Laterano |
+| 410-3 | 104, 37 | 0,9 | c, a | case tolte per i Castra Misenatium; casa sulla via |
+| 410-4 | -11, 48 | 0,7 | a | case tolte per l'arco di Giano; zona del circo |
+| 410-5 | -114, -51 | 0,6 | a | case tolte per l'odeon |
+| 410-6 | 35, 7 | 0,6 | c, a | pendio; case tolte per Massenzio |
+
+Nel 235 le macchie del 300 ci sono tutte (la 1, Diocleziano, è a pezzi: lì nel 235 ci sono case con lotti scartati dalla densità). Nel 410 la 1 si spezza in strisce rosse attorno alle terme: la zona del monumento è più larga del suo ingombro.
+
+**Il progetto ha già una fonte che dice**: per la 1, che sul sito di Diocleziano le case furono comprate e abbattute (iscrizione dedicatoria, commento di `js/citta.js` righe 61-62): il cantiere nel 300 è vero, il terreno nudo e piatto no; per la 410-1, `src/testi/topografia-fonti.md` righe 891-949 (Castra Praetoria, dentro: caserme, edifici scavati 1960-66; LTUR, «In età bizantina (VI sec.) il recinto fu in parte restaurato»): che cosa ci fosse dentro dopo il 312 non è scritto; per la 5, `topografia-fonti.md` riga 2137 (area Capitolina, ingresso a sud-est). Per le altre non ho trovato nulla di scritto nel progetto (cercato: `topografia-fonti.md` per Castra, area Capitolina, Campo Marzio; commenti di `js/citta.js`).
+
+## Le carte
+
+`src/prove/gvuoti/carta-235.png`, `carta-300.png`, `carta-410.png` (in più `carta-550.png` e `carta-800.png`, per confronto). Guardate tutte e tre. Colori pieni per classe; dentro le macchie ogni cella ha il colore della sua causa (rosso a, arancio b, viola c, rosa d, verde e, azzurro spazio fra le case); fuori dalle macchie il nudo è appena tinto della sua causa; linee nere sottili: regioni; numeri delle macchie.
+
+Si legge a colpo d'occhio: il rosa (densità) sparso nella VI, V, IX, XIII, XII; il viola lungo le mura, lungo gli acquedotti (Claudia nella V, Antoniniano nella XII, l'acquedotto di Trastevere nella XIV) e lungo le vie; il rosso attorno a Pompeo, Balbo, Pantheon, Capitolium, horrea dell'Aventino, Settizodio, Colosseo, Tito; l'arancio del cantiere di Diocleziano nel 300; il rosso dei Castra rasi nel 410.
+
+## Le vedute (guardate tutte; fogli 2 x 2 in `src/prove/gvuoti/fogli/`, immagini intere in `vedute/`)
+
+Punteggio di visibilità per scegliere i dieci: ettari × (1 + 2·e^(−distanza dal Foro / 1.200 m)) + celle di bordo su via / 20 (`esiti/visibilita.json`). I dieci: 1, 5, 3, 2, 4, 6, 9, 10, 14, 11. Camera dall'alto: da 260 a 1.200 m sopra, a sud della macchia. Camera da terra: 4 m sopra il suolo; prima prova sulla via più vicina (`v*-terra`), seconda su una cella di via o vicolo senza case o monumenti attorno e con la vista libera fino alla macchia (`t*`).
+
+- **1** (Diocleziano, 25 ha). 300 dall'alto (`v1-alto-300`): un ovale di terra battuta senza nulla, fra case fitte; nessun segno di cantiere. 300 da terra (`t1-300`, `v1-terra-300`): una piana di sabbia larga centinaia di metri fino agli horti Sallustiani all'orizzonte. 800: le terme in piedi; da terra (`t1-800`) prato verde fino al recinto. (`v1-terra-800`: camera dentro il muro del recinto, non vale.)
+- **5** (Capitolium, 5,7 ha). Dall'alto: la cima del Campidoglio attorno al tempio di Giove è terra nuda, come il pendio verso il Foro; 800 uguale, più case in rovina. Da terra (`v5-terra-300`): via lastricata e a destra il fianco del colle nudo. (`t5-300`, `t5-800`: camera dentro una forma scura, non valgono.)
+- **3** (sotto le terme di Costantino, 6,4 ha). Dall'alto: un catino di terra con una sola casetta, fra case fitte. Da terra (`t3-300`): un dosso di terra nuda alto quanto le case, dietro un portico; 800: lo stesso dosso a prato con le terme in cima. (`v3-terra`: camera dentro il pendio.)
+- **2** (Claudia presso il Sessorio, 8 ha). Dall'alto: una fascia di terra larga quanto un isolato lungo i due lati dell'acquedotto, case rade. Da terra (`t2-300`): sotto le arcate terra battuta, case basse lontane a 100-200 m; 800 a prato. (`v2-terra-300`: dentro una casa; `v2-terra-800`: l'acquedotto e cumuli, vale per l'800.)
+- **4** (Aventino, 5,7 ha). Dall'alto: case sparse su terra nuda, larghe radure. Da terra (`t4-300`): una piazza di terra di 100 m prima delle case; 800 a prato con ruderi.
+- **6** (presso Pompeo, 4,5 ha). Dall'alto: case rade fra Pompeo, l'odeon e Agrippa, molta terra fra l'una e l'altra. Da terra (`t6-300`): la cavea di Pompeo a destra e davanti un grande spiazzo di terra fino alle case.
+- **9** (tempio di Adriano, 3,8 ha). Dall'alto: attorno al tempio di Adriano e alla colonna di Marco tre o quattro case su un campo di terra fra vie larghe. Da terra (`t9-300`): il tempio su uno spiazzo nudo, le case a 100 m.
+- **10** (Trastevere, 3,6 ha). Dall'alto: una striscia di terra lungo l'acquedotto con poche case. Da terra (`t10-300`): la via sale verso porta Aurelia fra un pendio nudo a sinistra e case a destra, tutte arretrate.
+- **14** (Aventino nord, 3,2 ha). Dall'alto: terra con case sparse fra le vie. Da terra (`t14-300`): uno spiazzo di terra in salita, case a 100 m.
+- **11** (fra Pantheon, odeon e stadio, 3,4 ha). Dall'alto: case isolate su terra fra i grandi monumenti del Campo Marzio. Da terra: nessuna via libera trovata dalla seconda prova; `v11-terra-300` è dentro il portico dei Saepta (vale solo a dire che lì le vie corrono fra monumenti).
+
+## Le sei vie da terra (300 e 800)
+
+- **Via Lata** (`via-vialata`): 300, a destra un portico continuo e caseggiati, a sinistra case arretrate con uno spiazzo; buona. 800: l'arco, a destra case altomedievali in fila, a sinistra ruderi; la via si legge.
+- **Clivo Suburano, Suburra** (`via2-suburra`; la prima prova `via-suburra` è a ridosso di una casa): 300, a destra case quasi continue, a sinistra una striscia di terra di 30-50 m prima delle case; per il quartiere più fitto di Roma è largo. 800: ruderi e prato su tutti e due i lati.
+- **Alta Semita** (`via2-altasemita`, `via-altasemita`): 300, caseggiati staccati con terra fra l'uno e l'altro e davanti alla via; 800: ruderi isolati su prato, cumuli.
+- **Vico Patrizio** (`via-patricius`): 300, case continue sui due lati ma arretrate di 20-30 m: la via corre fra due fasce di terra; 800: sentiero nel prato fra ruderi.
+- **Via Appia dentro porta** (`via-appia`): 300, a sinistra case in fila, a destra un lungo muro di monumento (Caracalla); fra via e case una fascia di terra. 800: prato, chiese, ruderi.
+- **Via Aurelia in Trastevere** (`via-aurelia`): 300, case su tutti e due i lati con fasce di terra; la via sale a porta Aurelia. 800: camera dentro un edificio, non vale (la seconda prova non ha trovato una cella libera nel 300 e nell'800 insieme).
+
+In comune: lungo le vie le case non arrivano al ciglio; resta quasi sempre una fascia di terra di 20-40 m. È l'effetto della soglia di 25 m dall'asse delle vie prime (riga 77) sommato alla griglia girata dei quartieri.
+
+## La proposta dei passi
+
+Ordinata per quanto si vede (dalla vista d'insieme, dal centro, da terra). Le stime delle case sono grossolane (superficie / 0,3 ha per lotto, o conto dei lotti scartati) e da rifare nella consegna.
+
+| ord. | vuoto | causa | che cosa servirebbe | case in più (stima) | rischi |
+|---|---|---|---|---|---|
+| 1 | Le fasce di terra lungo TUTTE le vie (da terra si vede ovunque; 347 + 76 lotti scartati) | c, riga 77 e 152 | case o botteghe a filo della via nella fascia fra la via e il primo lotto: lotti nuovi aggiunti DOPO i ranghi, come le esclusioni tarde ma al contrario, col rango preso da un vicino; oppure soglia più bassa con la casa girata sulla via. Prima: fonte sulle fronti continue (pianta marmorea, Ostia: già in `vita-roma-fonti.md`, «Le case, riviste sulle fonti») | 200-350 | rango d'abbandono (riserva 913) se i lotti entrano nel ciclo; `gente` del collaudo; vicoli e piazze da rifare; portici delle case |
+| 2 | Densità: 1 (in parte), 3, 4, 9, 14, 15, 18-27, 29-32, 35-37, 43, 44, 48, 56-58, 62 (77 ha nelle macchie, 581 lotti) | d, righe 137-138 | rivedere la soglia `dens` nelle regioni a bassa `FITTEZZA`, oppure riempire i lotti scartati con case basse, orti murati o giardini di domus (non case a rango); prima: che cosa c'era nelle regioni VI, V, IX, XIII (horti, domus, campi) | 150-300 | come sopra (913); il peso delle regioni dichiarato in `regioni-fonti.md` |
+| 3 | 1 Diocleziano nel 300 (25 ha, la macchia più grande e visibile) | b | il cantiere visibile dal 298 al 305 (recinto e corpo che salgono, impalcature, terra smossa) invece della piana nuda; oppure le case fino a un anno più tardo | 0 (scena di cantiere) | scene sul percorso; `CANTIERI`; anni d'abbandono se cambia `dal` |
+| 4 | Zone più larghe dell'ingombro: 5 Capitolium, 6 e 31 Pompeo, 11 Pantheon e odeon, 16 Balbo, 13, 20, 29, 54 horrea dell'Aventino, 28 Settizodio, 33 Tito, 46 e 51 Colosseo, 38 foro Boario, 41 Augusto, 59 fori (37 ha) | a, `js/monumenti.js` 6493-6503 | stringere monumento per monumento `zone` e `libere` al loro ingombro (le zone con `h` spianano il terreno: per quelle va usato `fermo`, non stretta la zona); per il Capitolium prima la fonte (area Capitolina, pendii) | 60-100 | `RM.h` e tenuta delle case vicine se una zona con `h` cambia; ranghi (913); `PIANTA_REG` no |
+| 5 | Acquedotti: 2, 7, 8, 10, 17, 24, 45 (17,5 ha; 90 lotti) | c, riga 82 | fascia più stretta (oggi 35-50 m per parte); prima: fonte su case addossate agli archi in città | 40-80 | ranghi (913) |
+| 6 | Bordo delle mura: 18, 21, 25, 30, 34, 39, 42, 49, 50, 56, 61, 63, 64, 235-1…3, 410-2 (19 ha; 213 lotti) | c, riga 138 | soglia da 35 a circa 20 m; prima: fonte sulla fascia libera interna alle mura (via di ronda) | 60-120 | ranghi (913); casette contro le mura negli anni tardi |
+| 7 | 410-1 Castra Praetoria rasi (21 ha dal 312) | a (zona di un monumento raso) | leggere che cosa c'era dentro dopo il 312 (caserme in piedi? spogliate?) e decidere fra ruderi delle caserme e case | da decidere | zona del monumento; `castrapretoriorasa` |
+| 8 | Pendio: 3, 12, 14, 34, 55 (9 ha) | c, riga 140 | case a terrazza sui pendii dove le fonti le danno; il resto è rupe vera | 20-40 | case sui pendii (`kMonte`, «Le case sui pendii» in `storia.md`) |
+| 9 | Spazio fra le case dentro i lotti (134 ha fuori dalle macchie) | g, righe 157-198 | allargamento più spinto nei quartieri fitti, vicoli e cortili invece della terra | 0 (case più grandi) | triangoli uguali, disegni uguali; ombre |
+
+## Che cosa non ho capito
+
+- Niente rimasto «non capito» nel codice (zero celle f). Non ho capito invece perché in alcune vedute da terra la camera finisca dentro una forma scura (`t5-300`, `t5-800`, `v3-terra-300`): la cella è «via» nella griglia, ma la camera è dentro qualcosa (forse una scala o un terrapieno del Campidoglio e delle terme di Costantino); non indagato.
+
+## Che cosa NON è a posto, che cosa non è stato provato
+
+- Il metodo conta i monumenti interi anche quando lo shader li fa crollare: le cifre del 550 e dell'800 vanno prese come confronto grossolano.
+- Otto vedute da terra non valgono (camera dentro un muro o una forma: `v1-terra-800`, `t5-300`, `t5-800`, `v3-terra-300/800`, `v2-terra-300`, `v11-terra-300`, `via-aurelia-800`); per la 11 manca la veduta da terra buona.
+- Non provato al gradino «telefono» né ad altre qualità: tutto a `qualita=media`.
+- Le stime delle case sono grossolane; nessuna prova di ciò che succede ai ranghi.
+- Le fonti non sono state lette in questo passo (era escluso): «che cosa c'era davvero» resta tutto da fare.
