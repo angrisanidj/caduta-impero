@@ -1413,6 +1413,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: altezze, colonne, misure dei vani e dell'ingresso sono schema (riserva 1109); il posto delle sale lungo il diametro è un compromesso (1110); esedra e tempietti senza fonte e spostati (1111); tre alberi crescono sopra i tempietti (1112); negli anni tardi nessuna geometria propria (1113).
 - **Non provato**: iPhone vero; banco dei tempi (disegni uguali; la voce da 9.610 a 10.628 triangoli al PC e da 7.532 a 8.104 al telefono; Pompeo e Balbo identici); collaudo completo (solo `--svelto`, nessuna classe cambiata).
 
+## 168. Il verde dei ruderi: l'edera e gli alberi fuori posto (12 dicembre, pomeriggio)
+
+- **Che cosa è cambiato**: l'edera sui ruderi degli anni tardi non è più una macchia a punta, verde scura, che usciva sopra la cresta dei muri come un cipresso: è una frangia appesa sotto la cresta, larga lungo il muro, con lingue che scendono di lunghezza diversa; quella che sale dal piede è la stessa, capovolta, e non arriva in cima. Stesse macchie, stessi muri, stesso costo. Gli alberi: nel teatro di Marcello non crescono più sopra i due tempietti ma nell'orchestra; nel Circo Massimo quattordici alberi stavano uno dentro l'altro in cima all'arco di Tito, ora sono sparsi sulla pista; dove un albero aveva la chioma dentro quella di un altro (terme di Nerone, Colosseo, Fori, Palatino e altri) è stato rimesso poco lontano.
+- **Dove guardare**: nell'852 e nell'800 le terme di Caracalla da mezza altezza (le frange sulle creste), le terme di Nerone da terra davanti al portico sud, la scena del teatro di Marcello dalla riva e l'esedra dei tempietti; il Circo dalla pista verso l'arco di Tito; il 600 per la crescita; il 300 deve essere identico.
+- **Non a posto**: dove un muro è fatto di fasce sovrapposte la frangia pende dalla cima della fascia, a mezza parete (riserva 1114); davanti a porte e archi la frangia passa sospesa sul vano, come prima (1115); al sole l'edera ora si legge più chiara (1115); alberi coperti o su piattaforme alte non controllati, e chiome che si toccano lasciate (1116); un albero rimesso ora sta sul lastricato davanti alla facciata del Colosseo, a ovest (1116).
+- **Non provato**: iPhone vero; banco dei tempi (istanze accese, disegni e triangoli identici al PC e nel modo telefono); collaudo completo (solo `--svelto`).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
