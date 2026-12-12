@@ -1673,3 +1673,60 @@ Le aule stanno a 47 m (ovest) e 52 m (est) dall'asse: la differenza (5 m) sta de
 | edificio medievale sulla scena (anni tardi) | NON si costruisce; detto in scheda | L / M20 |
 
 **Buchi.** Il testo delle pp. 18-21 di Ciancio Rossetto (che commenta la tav. X) e le pp. 3-10 non lette; che cosa sia il grande arco dietro la scena; il numero delle colonne del portico e la forma del propileo (la Forma Urbis della tav. X è troppo piccola alla risoluzione su disco); l'altezza della parete e i suoi ordini; la frase «perpendicolarmente al terzo pilastro» non tradotta in misura.
+
+
+
+
+## Portico d'Ottavia, i lati (misura del 12 dicembre 2026)
+
+Scritta dal subagente del passo 6 dei teatri (consegna `src/prove/consegne/consegna-teatri-6-ottavia-lati.md`) PRIMA di toccare il codice. Lavoro in `src/prove/gteatri/t6/`: `rip.py` (tav. II di Ciancio Rossetto 2008 col riporto a sei punti di `w-asse.py`, §16.1: resti medi 0,5 m), `ripv.py` (Vitti fig. 7 coi due spigoli del tempio di Apollo di `u-p09.json`, §10: incertezza 2-3 m), `voce.py` (ritaglio di una tavola girato nelle coordinate della voce, con sopra OpenStreetMap in rosso e il recinto del modello in blu; ritagli `v21*.png`, `vcr*.png`, `vvi*.png`). Nessuna richiesta in rete. Coordinate della voce `ottavia`: centro (−52,9; −5,56), `ry −0,488`; lx lungo la fronte (positivo verso est-sud-est, cioè verso il teatro), lz verso la fronte (positivo verso sud-sud-ovest); unità di 10 m.
+
+**Le tavole guardate.**
+- **Ciancio Rossetto 2008, tav. II** (`src/prove/ricteatri/img/v/cr-tav2.png`). Del portico disegna solo la fronte con il propileo e l'angolo sud-est: dall'angolo parte verso nord-nord-est una linea tratteggiata lunga circa 16 m, poi il foglio finisce. A ovest il disegno si ferma a lz 4 circa: nessun lato ovest, nessun lato nord.
+- **Vitti, fig. 7** (`img/u-vitti-p10.jpg`, `u-vitti-nord.png`). Disegna l'angolo sud-est con due pilastri d'angolo e il lato est come una linea doppia larga circa 0,6 m (a tratti divisa come da blocchi, poi tratteggiata) che corre verso nord-nord-est per circa 40 m, con la scritta «Portico di Ottavia» lungo di essa. Niente lato ovest né lato nord. La didascalia dice «elaborazione da Viscogliosi 1996».
+- **Lanciani, Forma Urbis tav. 21** (`src/prove/da-scratchpad/ricterme/dl/fur/t21/t21.jpg`, già su disco), riportata con `georef.py` e i tre punti di `p21b.json` (tempio B, Sant'Andrea della Valle, San Carlo ai Catinari: resti 2,7-3,2 m, tutti a 200-350 m dal portico; riporto in `l21.png.tr.json`). La tavola disegna «OPERA OCTAVIAE» intera fino a lz 1 (più a sud c'è il bordo del foglio): a ovest, a est e a nord un muro tratteggiato con due file di colonne dentro; dentro, «AED·IVNON» e «AED·IOVIS». È una ricostruzione di fine Ottocento, non un rilievo: incertezza del riporto circa 3 m, più l'errore del disegno.
+- **OpenStreetMap** (`src/prove/ricteatri/dl/osm/balbo.json`): del portico c'è solo il propileo (via 123530471); Sant'Angelo in Pescheria (via 123530591) sta fra lx −0,71 e 1,36 e fra lz 3,07 e 5,44, attaccata al lato interno del propileo; nessun contorno dei lati, dei templi o di resti del recinto.
+
+**Letture, lato per lato** (lx o lz nelle coordinate della voce; «muro» = asse del muro disegnato).
+
+| Lato | Tav. II (Ciancio Rossetto) | Vitti fig. 7 | Lanciani tav. 21 | Modello oggi | Scarto fra le letture |
+|---|---|---|---|---|---|
+| EST, linea esterna | linea tratteggiata a **5,62** (5,54-5,70, presa da lz 4,4 a 5,7), base d'angolo a 5,66 | linea doppia a **5,59** (5,57 e 5,63, presa da lz 4,4 a 5,6); i due pilastri d'angolo da 5,62 a **5,74** | muro a **5,75** a lz −3 e 5,83 a lz 1 (pende circa 1° rispetto alla voce: a lz 6 verrebbe 5,94, se la pendenza è del disegno e non del riporto); fila esterna 5,62-5,70; fila interna 5,04-5,16 | muro 5,90, faccia esterna **5,97**; fila del portico 5,25 | 5,59-5,83 (0,25 m) fra le tre; 5,59-5,94 (0,35 m) con la pendenza di Lanciani |
+| EST, direzione | parallela a lx entro la lettura | parallela a lx (5,57 a lz 4,4 e 5,57 a lz 5,6) | circa 1° | — | conferma il verso della voce (28° dal nord) |
+| OVEST | non arriva | non arriva | muro **−5,95..−5,85** (asse −5,90), file −5,70 e −5,14 | muro −5,90, faccia −5,97 | una lettura sola |
+| NORD | non arriva | non arriva | muro fino a lz **−6,67**; colonne d'angolo a −6,57 e −5,96 | faccia esterna −6,67 | una lettura sola |
+| Larghezza (facce esterne) | — | — | circa 117 m (−5,95..5,80) | 119,4 m | Platner e Ashby: «118 metres in width» (sezione 4) |
+| Tempio di Giunone | — | — | lx −2,69..−0,81, lz −2,25..2,13 (19 x 44 m), fronte verso sud | lx ±2,6 ± 0,75, lz −1,9..0,7 (15 x 26 m) | una lettura sola |
+| Tempio di Giove | — | — | lx 0,81..2,94, lz −2,31..2,13 (21 x 44 m), periptero | come sopra, a est | una lettura sola |
+
+**Controlli.**
+- *Spigolo di Vitti* (§11): (5,59; 6,27). È il punto della linea est sulla fila esterna della fronte: torna con la linea est di tutte e due le tavole moderne (5,59-5,62) entro 0,1 m.
+- *Simmetria attorno al propileo* (asse a lx −0,03): con il lato est a 5,72 (faccia esterna) il lato ovest simmetrico verrebbe a −5,78; Lanciani lo disegna a −5,95 e il modello lo ha a −5,97. La sezione 4 aveva già notato che su Lanciani la metà est (54 m) è più corta della metà di 118 m: il propileo potrebbe non stare nel mezzo. La simmetria non è una lettura e non si usa per spostare il lato ovest.
+- *Larghezza scritta*: 118 m (Platner e Ashby, sezione 4). Col lato est a 5,72 e l'ovest fermo a −5,97 il recinto è largo **116,9 m**: 1,1 m meno della misura scritta, dentro la precisione delle letture. Una larghezza di 119 x 132 m «in letteratura» NON è scritta nel fascicolo: non si usa.
+- *Indipendenza*. Le due tavole moderne si somigliano molto all'angolo (stessa linea che prosegue a est oltre lo spigolo a lz 5,72, stessa fila esterna a lz 6,32-6,38): probabilmente vengono dallo stesso rilievo di base (Vitti cita Viscogliosi 1996; la base della tav. II non è detta nelle pagine lette). I riporti sono indipendenti (sei punti contro due). Lanciani è una fonte del tutto indipendente (1893-1901) e dà la linea esterna est fra 5,62 (fila esterna) e 5,83 (muro): concorda entro 0,3 m.
+
+**Che cosa è la linea est delle tavole moderne.** Nessuna delle pagine lette lo scrive. Parte dal pilastro d'angolo della fila esterna e corre lungo il lato: è il limite esterno del lato est, muro o stilobate esterno. In Lanciani allo stesso posto (5,62-5,83) stanno la fila esterna e il muro. Nel modello il muro esterno è l'unica cosa del lato, con la sola fila di colonne 6,5 m più dentro: si porta il muro sulla linea.
+
+**Una cosa vista e NON di questo passo (la fronte).** Tav. II e Vitti disegnano lungo la fronte una linea a **lz 5,72** (che prosegue a est oltre lo spigolo fino a lx 6,4) e la fila esterna, con colonne e il pilastro d'angolo, a **lz 6,32-6,38**; il propileo di OpenStreetMap va da 5,37 a 6,67 e il muro del modello sta a 6,0, in mezzo. Il passaggio A di Vitti (2,5 m) si misura dal pilastro d'angolo a lz 6,37, che il modello non ha. La fronte non si tocca (consegna): riserva.
+
+**Proposta (regola della consegna: almeno due letture indipendenti entro 2 m, e il valore nuovo a più di 1,5 m da quello di oggi).**
+
+| Lato | Letture che concordano | Valore nuovo | Scarto da oggi | Decisione |
+|---|---|---|---|---|
+| EST | tre (tav. II 5,62; Vitti 5,59-5,74; Lanciani 5,75-5,83): entro 0,25 m | muro con l'asse a **lx 5,65**, faccia esterna **5,72** (fra la linea delle tavole moderne, 5,59-5,62, i pilastri d'angolo di Vitti, 5,74, e il muro di Lanciani, 5,75-5,83) | 2,5 m | **SI COSTRUISCE** |
+| OVEST | una (Lanciani, uguale al modello entro 0,2 m) | resta −5,90 | — | resta com'è |
+| NORD | una (Lanciani, uguale al modello) | resta −6,67 | — | resta com'è |
+| Templi | una (Lanciani: 8 m più vicini all'asse e lunghi 44 m invece di 26) | restano | — | restano; riserva |
+
+**Per chi costruisce.**
+
+| Che cosa | Oggi | Dopo | Certezza |
+|---|---|---|---|
+| muro est | asse lx 5,90 (`portico(B,11.8,…,0,…)`) | asse **5,65**: larghezza 11,55, centro della chiamata a lx −0,125 | P (tre letture, due fonti indipendenti) |
+| muro ovest, muro nord, fronte | −5,90; −6,6; 6,0 | fermi | ovest e nord: una lettura sola; fronte: passo 4 |
+| fila di colonne est | 5,25 | 5,00 (il portico resta profondo 6,5 m: Lanciani ha la fila interna a 5,04-5,16) | P |
+| fila di granito dietro il muro della fronte | da −5,3 a 5,3 | da −5,3 a 5,05 (resta 5 cm oltre la fila del portico, come a ovest) | S |
+| muro della fronte | a tratti fino a ±5,97 | fino a −5,97 e 5,72 (facce esterne dei muri laterali) | — |
+| templi, propileo, centro, zone, `altoFisso`, `raggioFisso`, `FERMI_TAB` | — | fermi | — |
+
+**Buchi.** Il lato ovest e il lato nord hanno una lettura sola (Lanciani, ricostruzione): serve una pianta moderna con la scala che arrivi al portico di Filippo e a via di Sant'Angelo in Pescheria (per esempio la pianta del Lexicon o di Viscogliosi 1996, non aperte); i templi di Giunone e di Giove hanno una lettura sola e sono molto lontani dal modello; che cosa sia la linea est delle tavole moderne (muro o stilobate) non è scritto nelle pagine lette; la fila esterna della fronte a lz 6,35.

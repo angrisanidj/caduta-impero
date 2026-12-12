@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T14:41:32.910Z",
- "commit": "5490711",
- "costruzione_ms": 27656,
+ "quando": "2026-12-12T15:26:40.156Z",
+ "commit": "b00b732",
+ "costruzione_ms": 27804,
  "anni": {
   "235": {
    "anno": 235,
@@ -2980,10 +2980,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -3375,7 +3375,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 7,
+     "n": 6,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -3426,19 +3426,11 @@
        "quanto": 13,
        "dove": "Tempio di Giove Capitolino",
        "monumento": "giove"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 16,
+     "n": 15,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -3539,17 +3531,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -7335,16 +7316,16 @@
     }
    },
    "tempi": {
-    "prepara": 1083,
-    "strade": 759,
-    "piani": 267,
+    "prepara": 1224,
+    "strade": 798,
+    "piani": 314,
     "acquedotti": 17,
-    "appoggio": 31,
-    "scale": 82,
-    "ingressi": 61,
-    "ingombri": 516,
-    "facce": 215,
-    "gente": 232
+    "appoggio": 43,
+    "scale": 70,
+    "ingressi": 50,
+    "ingombri": 538,
+    "facce": 209,
+    "gente": 242
    },
    "dati": {
     "tappe": 59,
@@ -7359,13 +7340,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1878191,
+    "triangoli": 1878119,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3814
+   "ms": 4114
   },
   "300": {
    "anno": 300,
@@ -10353,10 +10334,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -10739,7 +10720,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 7,
+     "n": 6,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -10790,19 +10771,11 @@
        "quanto": 13,
        "dove": "Tempio di Giove Capitolino",
        "monumento": "giove"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 16,
+     "n": 15,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -10903,17 +10876,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -14714,16 +14676,16 @@
     }
    },
    "tempi": {
-    "prepara": 1092,
-    "strade": 726,
-    "piani": 164,
+    "prepara": 943,
+    "strade": 550,
+    "piani": 154,
     "acquedotti": 6,
-    "appoggio": 31,
-    "scale": 62,
-    "ingressi": 49,
-    "ingombri": 649,
-    "facce": 261,
-    "gente": 227
+    "appoggio": 35,
+    "scale": 69,
+    "ingressi": 43,
+    "ingombri": 784,
+    "facce": 182,
+    "gente": 229
    },
    "dati": {
     "tappe": 59,
@@ -14738,13 +14700,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2105555,
+    "triangoli": 2105483,
     "programmi": 89,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3726
+   "ms": 3514
   },
   "410": {
    "anno": 410,
@@ -17803,10 +17765,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -18198,7 +18160,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 9,
+     "n": 8,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -18265,19 +18227,11 @@
        "quanto": 13,
        "dove": "Tempio di Giove Capitolino",
        "monumento": "giove"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 16,
+     "n": 15,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -18378,17 +18332,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -19210,16 +19153,16 @@
     }
    },
    "tempi": {
-    "prepara": 1161,
-    "strade": 558,
-    "piani": 146,
-    "acquedotti": 6,
-    "appoggio": 22,
-    "scale": 70,
-    "ingressi": 69,
-    "ingombri": 508,
-    "facce": 183,
-    "gente": 194
+    "prepara": 1119,
+    "strade": 477,
+    "piani": 149,
+    "acquedotti": 8,
+    "appoggio": 27,
+    "scale": 68,
+    "ingressi": 67,
+    "ingombri": 520,
+    "facce": 217,
+    "gente": 278
    },
    "dati": {
     "tappe": 59,
@@ -19234,13 +19177,13 @@
    },
    "peso": {
     "disegni": 280,
-    "triangoli": 2207255,
+    "triangoli": 2207183,
     "programmi": 89,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3575
+   "ms": 3836
   },
   "550": {
    "anno": 550,
@@ -22277,10 +22220,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -22681,7 +22624,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 11,
+     "n": 10,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -22764,19 +22707,11 @@
        "quanto": 13,
        "dove": "Tempio di Giove Capitolino",
        "monumento": "giove"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 18,
+     "n": 17,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -22888,17 +22823,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -23901,16 +23825,16 @@
     }
    },
    "tempi": {
-    "prepara": 1089,
-    "strade": 517,
-    "piani": 157,
-    "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 132,
-    "ingressi": 53,
-    "ingombri": 628,
-    "facce": 173,
-    "gente": 17
+    "prepara": 1209,
+    "strade": 623,
+    "piani": 168,
+    "acquedotti": 7,
+    "appoggio": 27,
+    "scale": 124,
+    "ingressi": 68,
+    "ingombri": 579,
+    "facce": 196,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -23925,13 +23849,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2815837,
+    "triangoli": 2815819,
     "programmi": 89,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3408
+   "ms": 3622
   },
   "800": {
    "anno": 800,
@@ -26995,10 +26919,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -27426,7 +27350,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 16,
+     "n": 15,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -27549,19 +27473,11 @@
        "quanto": 0,
        "dove": "Tempio di Antonino e Faustina",
        "monumento": "antonino"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -27698,17 +27614,6 @@
        ]
       },
       {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -27783,6 +27688,17 @@
        "monumenti": [
         "divogiulio",
         "regia"
+       ]
+      },
+      {
+       "x": 210,
+       "z": 20,
+       "che": "Tempio della Pace e Basilica di Massenzio",
+       "quanto": 50,
+       "dove": "Tempio della Pace",
+       "monumenti": [
+        "pace",
+        "massenzio"
        ]
       }
      ],
@@ -27917,17 +27833,6 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -29217,16 +29122,16 @@
     }
    },
    "tempi": {
-    "prepara": 1581,
-    "strade": 686,
-    "piani": 268,
-    "acquedotti": 5,
-    "appoggio": 38,
-    "scale": 67,
-    "ingressi": 51,
-    "ingombri": 635,
-    "facce": 188,
-    "gente": 15
+    "prepara": 1705,
+    "strade": 837,
+    "piani": 225,
+    "acquedotti": 10,
+    "appoggio": 32,
+    "scale": 83,
+    "ingressi": 78,
+    "ingombri": 658,
+    "facce": 194,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
@@ -29241,13 +29146,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3067289,
+    "triangoli": 3067193,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4353
+   "ms": 4648
   },
   "852": {
    "anno": 852,
@@ -32346,10 +32251,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -504.7,
-       "z": 26,
-       "che": "Portico d'Ottavia: sospeso di 283 cm",
-       "quanto": 283,
+       "x": -506.9,
+       "z": 24.8,
+       "che": "Portico d'Ottavia: sospeso di 284 cm",
+       "quanto": 284,
        "dove": "Tempio di Apollo Sosiano",
        "monumento": "ottavia",
        "tipo": "sospeso"
@@ -32795,7 +32700,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 18,
+     "n": 17,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -32934,19 +32839,11 @@
        "quanto": 0,
        "dove": "Tempio di Antonino e Faustina",
        "monumento": "antonino"
-      },
-      {
-       "x": -478,
-       "z": 8,
-       "che": "Tempio di Apollo Sosiano: chiuso davanti (1 ingressi chiusi davanti)",
-       "quanto": 0,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "apollo"
       }
      ]
     },
     "ingombri.monumenti": {
-     "n": 24,
+     "n": 23,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -33105,17 +33002,6 @@
        ]
       },
       {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -33168,6 +33054,17 @@
        "monumenti": [
         "sepolcrobibulo",
         "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
        ]
       }
      ],
@@ -33324,17 +33221,6 @@
        "monumenti": [
         "regia",
         "regiacasa, senza nome a (97.9, 57.3), Regia"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 100,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -34999,16 +34885,16 @@
     }
    },
    "tempi": {
-    "prepara": 1734,
-    "strade": 654,
-    "piani": 192,
-    "acquedotti": 8,
-    "appoggio": 29,
-    "scale": 83,
-    "ingressi": 74,
-    "ingombri": 589,
-    "facce": 193,
-    "gente": 15
+    "prepara": 1860,
+    "strade": 820,
+    "piani": 232,
+    "acquedotti": 10,
+    "appoggio": 36,
+    "scale": 105,
+    "ingressi": 84,
+    "ingombri": 783,
+    "facce": 317,
+    "gente": 56
    },
    "dati": {
     "tappe": 59,
@@ -35023,18 +34909,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3096803,
+    "triangoli": 3096707,
     "programmi": 89,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4418
+   "ms": 5184
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 16561,
+  "ms": 17718,
   "errori": 0,
   "testi": []
  },

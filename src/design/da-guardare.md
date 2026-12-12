@@ -1420,6 +1420,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: dove un muro è fatto di fasce sovrapposte la frangia pende dalla cima della fascia, a mezza parete (riserva 1114); davanti a porte e archi la frangia passa sospesa sul vano, come prima (1115); al sole l'edera ora si legge più chiara (1115); alberi coperti o su piattaforme alte non controllati, e chiome che si toccano lasciate (1116); un albero rimesso ora sta sul lastricato davanti alla facciata del Colosseo, a ovest (1116).
 - **Non provato**: iPhone vero; banco dei tempi (istanze accese, disegni e triangoli identici al PC e nel modo telefono); collaudo completo (solo `--svelto`).
 
+## 169. Portico d'Ottavia: il lato est al suo posto (12 dicembre, pomeriggio)
+
+- **Che cosa è cambiato**: il muro est del portico d'Ottavia, quello verso i templi di Apollo e di Bellona, sta 2,5 m più a ovest, dove lo mettono tre piante (Ciancio Rossetto 2008, Vitti, Lanciani). Il portico ora è largo circa 117 m. Fronte, propileo, lato ovest, lato nord e templi interni non si sono mossi. Fra lo spigolo del portico e il teatro di Marcello ora ci sono circa 4 m. Negli anni tardi gli alberi dentro il recinto hanno cambiato posto, e nessuno cresce accanto a Sant'Angelo in Pescheria.
+- **Dove guardare**: nel 300 dall'alto, sopra i templi di Apollo e di Bellona; da terra fra il portico e la fronte di Apollo; il passaggio fra lo spigolo e il teatro; nell'800 e nell'852 la chiesa di Sant'Angelo e gli alberi nel cortile.
+- **Non a posto**: la scala del tempio di Apollo attraversa ancora il muro est (riserva 1119); lo scavo dà un passaggio di 2,5 m dallo spigolo al teatro, misurato da un pilastro che il modello non disegna (1117); i templi interni, per Lanciani, sono più vicini al centro e lunghi quasi il doppio (1118); lato ovest e lato nord hanno una sola pianta (1101).
+- **Non provato**: iPhone vero; banco dei tempi; collaudo completo (solo `--svelto`); tabella `FILI` delle scene (la rilegge la sessione principale).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
