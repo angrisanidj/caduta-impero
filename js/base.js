@@ -2312,7 +2312,7 @@ if(renderer.capabilities.isWebGL2) (function(){
    non l'ha compilato (three ne legge subito l'esito), e in fila sono tanti piccoli intoppi invece di un fermo lungo (sul banco 0,8 secondi tutti insieme). */
 var daPreparare=[], quieti=[], quietiVisti={};
 RM.frame.push(function(){ if(!daPreparare.length) return; var o=daPreparare.shift(); if(o && o.parent) RM.prepara([o]); });
-function chiaveMat(m){ return (Array.isArray(m.material)?m.material.map(function(x){ return x.uuid; }).join(','):m.material.uuid)+(m.isInstancedMesh?'i':'s'); }
+function chiaveMat(m){ return (Array.isArray(m.material)?m.material.map(function(x){ return x.uuid; }).join(','):m.material.uuid)+(m.isInstancedMesh?(preparaAllAvvio && m.instanceColor?'ic':'i'):'s'); }
 /* A PAGINA FERMA (28 novembre 2026, terzo giro della fluidità sul telefono). RM.prepara(oggetti,'quieto') mette le maglie in una fila che si prepara solo quando la pagina è ferma:
    nessun tocco, rotella, tasto o scorrimento da mezzo secondo, nessun cambio d'anno, nessuna regia della carta, nessun arrivo a pezzi, nessuna scena in corso; una maglia per volta
    in un momento d'ozio del navigatore (requestIdleCallback), e al primo tocco la fila aspetta. Una maglia il cui programma c'è già costa un disegno di una cosa sola: in un
@@ -2325,7 +2325,7 @@ function ferma(){ var t=performance.now();
   return !RM.preparaPausa && !document.hidden && t-ultimoTocco>500 && t-ultimoAnno>500 && !volo && !(window.RM_mappa && RM_mappa.inRegia && RM_mappa.inRegia()) &&
     !(RM.arrivoInCorso && RM.arrivoInCorso()) && !(RM.caseLavoro && RM.caseLavoro()) && !(RM.scenaInCorso && RM.scenaInCorso()) && !daPreparare.length; }
 var ozio=window.requestIdleCallback||function(f){ return setTimeout(function(){ var fine=performance.now()+8; f({timeRemaining:function(){ return Math.max(0,fine-performance.now()); }}); },60); };      // senza requestIdleCallback (Safari): otto millesimi veri per giro (28 novembre 2026, sesto giro: prima il tempo restante era sempre 10 e un giro poteva preparare decine di maglie in fila, sul banco fino a 35 disegni di prova in un fotogramma)
-function giroQuieto(scad){ quietoInCorso=false; if(!quieti.length) return;
+function giroQuieto(scad){ quietoInCorso=false; if(RM.preparaAlVelo || !quieti.length) return;
   if(!ferma()){ quietoInCorso=true; setTimeout(function(){ ozio(giroQuieto); },250); return; }
   var p0=(renderer.info.programs||[]).length, n=0;
   while(quieti.length && (n===0 || scad.timeRemaining()>6)){ var e=quieti.shift(); n++; if(!e.m.parent) continue;
@@ -2333,18 +2333,61 @@ function giroQuieto(scad){ quietoInCorso=false; if(!quieti.length) return;
     if((renderer.info.programs||[]).length!==p0) break; }      // ne è nato uno: si cede il passo
   if(!quieti.length && quietoOmbre){ quietoOmbre=false; RM.chiediOmbra(); }
   if(quieti.length){ quietoInCorso=true; ozio(giroQuieto); } }
-/* tutto ciò che sta nella scena, anche ciò che si accende solo in altri anni o nelle scene delle tappe: una maglia per materiale, a pagina ferma (js/pagina.js lo chiede
-   dopo l'apertura). Sul telefono, finché la città sta sotto il velo, anche le ombre. */
 /* 28 novembre 2026, sera: su Safari per iPhone (al tocco e senza requestIdleCallback) la preparazione di tutti i programmi NON parte più: nel confronto fra le versioni fatto
    dall'utente, la pagina di oggi «com'è in rete» faceva 11 fotogrammi al secondo con fermi oltre il secondo per decine di secondi dopo il caricamento (89 programmi
    contro 54, la scena disegnata una volta e mezza per fotogramma), peggio che con tutti i pixel e senza preparazione (20). ?prepara=1 la riaccende lì. */
-RM.preparaTutto=function(){ if(/[?&]prepara=0/.test(location.search) || (TOCCO_Q && !window.requestIdleCallback && !/[?&]prepara=1/.test(location.search))) return;RM.prepara(scene.children.filter(function(o){ return !o.isLight && !(o.userData && o.userData.copiaDi); }),'quieto',true); };
+function preparaConsentita(){
+  return !(/[?&]prepara=0/.test(location.search) || (TOCCO_Q && !window.requestIdleCallback && !/[?&]prepara=1/.test(location.search)));
+}
+var preparaAllAvvio=preparaConsentita();
+RM.preparaAlVelo=preparaAllAvvio;
+RM.preparaTutto=function(){
+  if(!preparaConsentita()) return;
+  RM.prepara(scene.children.filter(function(o){ return !o.isLight && !(o.userData && o.userData.copiaDi); }),'quieto',true);
+};
+/* Dietro il velo si cede il passo alla carta dopo ogni programma nuovo o dopo 6 ms di lavoro.
+   Le ombre hanno una sola passata di prova. Il primo disegno della città intera rifà la mappa. */
+if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
+  var ombre=[], iniziato=false;
+  function fine(){
+    RM.preparaAlVelo=false; quietoOmbre=false;
+    ombre.length=0; ombraSporca=ombraChiesta=true;
+    if(window.RM_carica) RM_carica.citta('Il primo disegno');
+  }
+  function passo(){
+    try{
+      var scadenza=performance.now()+6, n=renderer.info.programs.length;
+      if(!iniziato){
+        iniziato=true;
+        if(RM.preparaPiena) RM.preparaPiena();
+        scene.updateMatrixWorld(true);
+        RM.preparaTutto();
+        var profondita=new Set();
+        scene.traverse(function(m){
+          if(!m.castShadow || !m.material || (m.userData && m.userData.copiaDi)) return;
+          var k=(m.customDepthMaterial?m.customDepthMaterial.uuid:'base')+(m.isInstancedMesh?(m.instanceColor?'ic':'i'):'s');
+          if(!profondita.has(k)){ profondita.add(k); ombre.push(m); }
+        });
+        if(performance.now()>=scadenza){ requestAnimationFrame(passo); return; }
+      }
+      while(quieti.length){
+        var m=quieti.shift().m; if(!m.parent) continue;
+        RM.prepara([m]);
+        if(renderer.info.programs.length!==n || performance.now()>=scadenza){ requestAnimationFrame(passo); return; }
+      }
+      if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
+    }catch(e){ console.warn('Preparazione grafica interrotta',e); quieti.length=0; }
+    fine();
+  }
+  if(window.RM_carica) RM_carica.citta('Preparo la grafica');
+  requestAnimationFrame(passo);
+},{once:true});
 RM.preparaAffretta=function(){ while(quieti.length){ var e=quieti.shift(); if(e.m.parent) daPreparare.push(e.m); } };
 RM.preparaQuieti=function(){ return quieti.length; };      // per le prove
 RM.prepara=function(oggetti,poco,ombre){
   if(poco==='quieto'){ oggetti.forEach(function(o){ if(o) o.traverse(function(m){ if(!(m.isMesh||m.isPoints||m.isLine) || !m.material) return; var k=chiaveMat(m)+(ombre?'o':'');
       if(!quietiVisti[k]){ quietiVisti[k]=1; quieti.push({m:m, ombre:!!ombre}); if(ombre) quietoOmbre=true; } }); });
-    if(!quietoInCorso && quieti.length){ quietoInCorso=true; ozio(giroQuieto); } return; }
+    if(!RM.preparaAlVelo && !quietoInCorso && quieti.length){ quietoInCorso=true; ozio(giroQuieto); } return; }
   if(poco){ var visti={}; oggetti.forEach(function(o){ if(o) o.traverse(function(m){ if(!(m.isMesh||m.isPoints||m.isLine) || !m.material) return;      // una maglia per materiale (e per tipo: con istanze o no), una per fotogramma
       var k=chiaveMat(m); if(!visti[k]){ visti[k]=1; daPreparare.push(m); } }); }); return; }
   var dentro=new Set(), antenati=new Set(), salv=[], cull=[];
@@ -2367,6 +2410,7 @@ var tsPrima=0;
 RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per le prove (js/prova-cause.js e ?ritmo=30): la città si disegna al più ogni 25 millesimi, cioè un battito sì e uno no su uno schermo a 60; spento di norma
 (function ciclo(ts){
   requestAnimationFrame(ciclo);
+  if(RM.preparaAlVelo){ orologio.getDelta(); return; }
   if(RM.ritmo30 && ts && tsPrima && ts-tsPrima<25) return;
   var iv=(ts && tsPrima)?(ts-tsPrima)/1000:0; tsPrima=ts||0;      // l'intervallo vero fra due fotogrammi, dal tempo che dà requestAnimationFrame (più fedele dell'orologio, che legge l'ora a metà del lavoro)
   if(RM.fuoriVista || document.body.classList.contains('impero-grande')){ orologio.getDelta();      // sotto la carta a tutto schermo la città è coperta: disegnarla costava 6 ms a fotogramma (misura del 24 novembre 2026)

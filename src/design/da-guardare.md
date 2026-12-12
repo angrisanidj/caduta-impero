@@ -1385,6 +1385,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: Pompeo: dietro l'attico la faccia interna è liscia e il tempio di Venere da fuori si vede appena (1093). Balbo: fra la scena del teatro e la Crypta restano 16 m dove Gatti mette il fondo della scena (1094); facciata e scena del teatro a schema (1095); alzato e tetti dei portici a schema, interi fino all'852 (1096); il lato ovest della Crypta non si conosce (1097); la chiesa e la calcara spostate per far posto (1098); il viottolo d'accesso parte da lontano (1099).
 - **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; Pompeo da 30.444 a 32.520 triangoli al PC e da 21.054 a 22.266 al telefono; Balbo da 6.308 a 6.464 e da 5.920 a 6.106).
 
+## 164. I programmi della scheda grafica preparati dietro il velo (12 dicembre, mezzogiorno)
+
+- **Che cosa è cambiato**: all'apertura la città resta sotto il velo finché TUTTI i programmi della scheda grafica sono pronti (sul velo si legge «Preparo la grafica»); prima se ne preparavano circa 60 e gli altri 30 nei momenti di quiete o alla prima visita di una tappa, con un piccolo fermo. Il riavvolgimento dal 550 al 235 aspetta il velo. Su Safari per iPhone NON cambia nulla: lì la protezione del 28 novembre resta.
+- **Dove guardare**: sul PC, aprire la pagina e passare subito alle tappe 312, 410, 455, 589, 727, 852: non devono esserci fermi al cambio di data. SULL'IPHONE, la prova che conta: aprire la pagina con `?prepara=1` in fondo all'indirizzo (accende lì la preparazione dietro il velo) e dire se dopo il velo la città va meglio o peggio di oggi, e quanto dura il velo. Se va meglio si toglie la protezione.
+- **Non a posto**: il velo dura di più: circa 2 secondi al PC, 4 alla prima visita (cache dei programmi vuota: da 24-26 a 29 s), 1,5 nel profilo telefono col processore 4 volte più lento (riserva 1100).
+- **Non provato**: iPhone vero, un telefono Android vero (lì la strada nuova è accesa), Safari su Mac.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

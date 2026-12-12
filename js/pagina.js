@@ -376,6 +376,7 @@ function tornaImpero(){
   if(sopra && tit) window.scrollBy(0,tit.getBoundingClientRect().top-y0);
 }
 function vai(i,subito){
+  riavvolgimento=false;
   var cambia=Math.max(0,Math.min(T.length-1,i))!==idx;
   idx=Math.max(0,Math.min(T.length-1,i));
   var t=T[idx], a=D.ATTI[Math.min(t.atto,D.ATTI.length-1)];
@@ -508,11 +509,11 @@ window.addEventListener('resize',function(){ vistaCitta(); });      // telefono 
 vistaCitta();
 
 /* ---------- ciclo ---------- */
-var ultimo=performance.now(), contaGiri=0;
+var ultimo=performance.now(), contaGiri=0, riavvolgimento=false;
 (function ciclo(ora){
   requestAnimationFrame(ciclo);
   var dt=Math.min(((ora||performance.now())-ultimo)/1000,.25), mosso=false; ultimo=ora||performance.now();
-  if(anno!==meta){ var p=vel*dt; anno=Math.abs(meta-anno)<=p?meta:anno+Math.sign(meta-anno)*p; mosso=true; }
+  if(anno!==meta && !(riavvolgimento && RM.preparaAlVelo)){ var p=vel*dt; anno=Math.abs(meta-anno)<=p?meta:anno+Math.sign(meta-anno)*p; mosso=true; }
   if(notte!==metaNotte){ var pn=dt/1.6; notte=Math.abs(metaNotte-notte)<=pn?metaNotte:notte+Math.sign(metaNotte-notte)*pn; if(RM.applicaLuce) RM.applicaLuce(notte); mosso=true; }
   if(sapere!==metaSapere && RM.sapere){ var ps=dt/.5; sapere=Math.abs(metaSapere-sapere)<=ps?metaSapere:sapere+Math.sign(metaSapere-sapere)*ps; RM.sapere.q.value=sapere*sapere*(3-2*sapere); }
   if(RM.inVistaInsieme && (contaGiri=(contaGiri+1)%12)===0){ var via=!RM.inVistaInsieme(); if($('btnInsieme').hidden===via) $('btnInsieme').hidden=!via; }      // il pulsante per tornare alla vista d'insieme c'è solo quando serve
@@ -524,10 +525,10 @@ var ultimo=performance.now(), contaGiri=0;
 /* Gli indirizzi delle tappe (chiaveTappa, tappaDaIndirizzo, con i vecchi #tappa-N) stanno in index.html (RM_indirizzi) dal 26 novembre 2026: lì si disegna la carta d'apertura, prima della città.
    Qui MAPPA.mostra trova quella carta già disegnata per la stessa tappa e non la rifà (js/mappa.js, anticipo). */
 var daIndirizzo=tappaDaIndirizzo(location.hash);
-setTimeout(function(){ if(RM.preparaTutto) RM.preparaTutto(); },2500);      // i programmi della scheda grafica di tutta la città, a pagina ferma (js/base.js, 28 novembre 2026): sul telefono mentre la città sta sotto il velo, così la prima apertura di «Roma» e le scene delle tappe non li compilano tutti insieme
+if(!RM.preparaAlVelo) setTimeout(function(){ if(RM.preparaTutto) RM.preparaTutto(); },2500);      // i programmi della scheda grafica di tutta la città, a pagina ferma (js/base.js, 28 novembre 2026): sul telefono mentre la città sta sotto il velo, così la prima apertura di «Roma» e le scene delle tappe non li compilano tutti insieme
 if(daIndirizzo>=0){ vai(daIndirizzo,true); }
 else{                                   // apertura dalla fine: la città del 550, poi il riavvolgimento
-  anno=550; vai(0); vel=(550-T[0].anno)/4.5; applica();
+  anno=550; vai(0); riavvolgimento=true; vel=(550-T[0].anno)/4.5; applica();      // il riavvolgimento non si consuma dietro il velo dei programmi; una tappa scelta sulla carta ha subito la precedenza
 }
 avvio=false;
 window.addEventListener('hashchange',function(){ var i=tappaDaIndirizzo(location.hash); if(i>=0 && i!==idx) vai(i,true); });      // un indirizzo scritto a mano, o un link interno
