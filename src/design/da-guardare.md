@@ -1427,6 +1427,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: la scala del tempio di Apollo attraversa ancora il muro est (riserva 1119); lo scavo dà un passaggio di 2,5 m dallo spigolo al teatro, misurato da un pilastro che il modello non disegna (1117); i templi interni, per Lanciani, sono più vicini al centro e lunghi quasi il doppio (1118); lato ovest e lato nord hanno una sola pianta (1101).
 - **Non provato**: iPhone vero; banco dei tempi; collaudo completo (solo `--svelto`); tabella `FILI` delle scene (la rilegge la sessione principale).
 
+## 170. Teatro di Pompeo: il portico in cima alla cavea (12 dicembre, sera)
+
+- **Che cosa è cambiato**: sopra l'ultima fila dei sedili non c'è più il muro liscio alto 13 m (la faccia interna dell'attico). Ora c'è un portico a colonne aperto verso l'orchestra, con il muro dell'attico per fondo e un tetto piano di pietra, come nella ricostruzione di Burge pubblicata da Packer; lo disegnano anche Baltard, Canina e Gismondi, e Vitruvio lo dà come regola del teatro. Dietro il tempio di Venere il muro resta pieno. I due capi della cavea seguono ora il profilo delle file, e un muro pieno chiude il capo del portico. Misure tutte a schema, dette in scheda.
+- **Dove guardare**: nel 300 dall'orchestra verso la cavea e dall'alto; dal capo sud della cavea; davanti al tempio; nell'852 le stesse vedute.
+- **Non a posto**: in ombra le colonne si leggono come pilastri fra riquadri scuri (riserva 1122); dietro il tempio il muro pieno è più largo del podio (1122); la quota del tetto non è quella della scena come vorrebbe Vitruvio (1121); nell'852 il verde ha cambiato posto e in lontananza, verso sud-ovest, compare un'asta verdastra non identificata (1123).
+- **Non provato**: iPhone vero; banco dei tempi; collaudo completo (solo `--svelto`); tabella `FILI` delle scene; `--foto`.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

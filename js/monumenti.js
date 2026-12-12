@@ -366,12 +366,14 @@ function teatroVero(B,o){
     var lp=o.atticoLesene||2; e.forEach(function(p,q){ if(q%lp===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });      // lp (Pompeo): 1, una lesena sopra ogni pilastro; Marcello una ogni due, come prima
     var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,P.marmo,false);
     if(o.atticoFin) B.fornici(e,o.atticoFin[0],o.atticoFin[1],o.atticoFin[2],2,false,true); }      // o.atticoFin [quota, altezza, larghezza]: finestrelle quadre a campate alterne (Pompeo)
-  B.striscia(w,0,w,top,col,false);                                                                                                        // il muro di fondo dell'ambulacro
+  if(o.summa) summaCavea(B,o,w,ri,top,col); else B.striscia(w,0,w,top,col,false);                                                          // il muro di fondo dell'ambulacro, e con o.summa (Pompeo, teatri passo 7) il portico in summa cavea sopra le file
   for(k=0;k<14;k++){ var ra=ro+(ri-ro)*k/14, rb=ro+(ri-ro)*(k+1)/14, ya=.3+(hc-.3)*k/14, yb=.3+(hc-.3)*(k+1)/14;                         // la cavea, a gradini
     B.striscia(an(ra),ya,an(ra),yb,sed,false).striscia(an(ra),yb,an(rb),yb,sed,false); }
   var pr=ro+(ri-ro)*.5, yp=.3+(hc-.3)*.5; B.striscia(an(pr),yp,an(pr),yp+.12,col,false);                                                  // il muretto fra la parte bassa e quella alta della cavea
   B.striscia(an(ro),.15,an(ro),.3,P.marmo,false).striscia(an(ro),.15,an(ro).map(function(){ return [0,0]; }),.15,P.marmo,false);           // l'orchestra
-  [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*r,0,0],[s*r,top,0],[s*ro,.4,0],col).quad([s*ro,.4,0],[s*r,top,0],[s*r,0,0],[s*ro,0,0],col); });      // le testate della cavea
+  if(o.summa){ var ys=o.summa.y+.06; [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*ri,0,0],[s*ri,ys,0],[s*ro,.6,0],col).quad([s*ro,.6,0],[s*ri,ys,0],[s*ri,0,0],[s*ro,0,0],col)      // le testate sul profilo delle file (Pompeo, teatri passo 7)
+      .quad([s*ri,0,0],[s*r,0,0],[s*r,top,0],[s*ri,top,0],col).quad([s*ri,top,0],[s*r,top,0],[s*r,0,0],[s*ri,0,0],col); }); }      // e il muro pieno che chiude il capo del portico e dell'ambulacro
+  else [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*r,0,0],[s*r,top,0],[s*ro,.4,0],col).quad([s*ro,.4,0],[s*r,top,0],[s*r,0,0],[s*ro,0,0],col); });      // le testate della cavea
   var S=o.scena, Ls=S[0], Sd=S[1], Sh=S[2], zf=-.6;
   if(o.scenaCR) return scenaMarcello(B,o,col,Sh);      // Marcello (12 dicembre 2026, teatri passo 5): la scena di Ciancio Rossetto 2008; Pompeo e Balbo come prima
   B.scatola(Ls*.92,.15,.6,0,0,-.3,P.marmo);                                                                                             // il palco
@@ -420,6 +422,24 @@ function velario(B,r,n,y,h,passo,col,pali){
   var e=RM.ellisse(r,r,n,0,PI), k;
   for(k=0;k<n;k+=passo){ var vm=[(e[k][0]+e[k+1][0])/2,(e[k][1]+e[k+1][1])/2], va=Math.atan2(vm[0],vm[1]);
     if(pali) B.scatola(.035,h,.035,vm[0]*1.008,y+.07,vm[1]*1.008,P.tronco,va); else B.scatola(.06,.07,.07,vm[0]*1.006,y,vm[1]*1.006,col,va); }
+}
+/* Il portico in summa cavea del teatro di Pompeo (12 dicembre 2026, teatri passo 7; src/testi/dossier/teatri.md, «Pompeo, la summa cavea»; riserva 1093). Sopra l'ultima fila,
+   al posto della faccia interna liscia del muro dell'attico, un portico a colonne aperto verso l'orchestra, come nelle ricostruzioni di Burge (pubblicata da Packer), Baltard,
+   Canina e Gismondi, guardate; Vitruvio V 6, 4 (letto) dà il portico in cima alle gradinate come regola del teatro. Il muro di fondo dell'ambulacro (raggio ri) sale fino al
+   piano del terzo ordine (o.summa.y) e fa da podio; sopra, una colonna per ogni punto del giro (sui telefoni una ogni due), poco fuori dal muro perché poggi tutta sul piano;
+   in cima la trabeazione fino alla lastra dell'attico, che fa da tetto piano (come in Burge; Baltard e Canina lo fanno a falda di tegole). Fondo del portico: la faccia interna
+   dell'attico. Dietro il tempio (dove |x| < o.summa.tempio) il muro resta pieno fino in cima: tempio, podio e scala (riserva 633) non si toccano. Tutte le misure sono schema */
+function summaCavea(B,o,w,ri,top,col){
+  var S=o.summa, y=S.y, yt=top-S.trab, rc=ri+S.rc*1.4, n=w.length-1, k, pv=RM.piccolo?2:1;
+  function vicino(p){ return Math.abs(p[0])<S.tempio; }
+  B.striscia(w,0,w,y,col,false);                                                                                                           // il muro di fondo dell'ambulacro, fino al podio
+  for(k=0;k<n;k++) if(vicino(w[k])||vicino(w[k+1])) B.quad([w[k][0],y,w[k][1]],[w[k+1][0],y,w[k+1][1]],[w[k+1][0],top,w[k+1][1]],[w[k][0],top,w[k][1]],col);      // dietro il tempio il muro sale pieno
+  var wt=w.map(function(p){ return vicino(p)?null:p; }), wf=RM.ellisse(ri+S.rc*2.6,ri+S.rc*2.6,n,0,PI), wl=RM.ellisse(o.r-.03,o.r-.03,n,0,PI), scuro=col.clone().multiplyScalar(.6);
+  for(k=0;k<n;k++) if(wt[k]&&wt[k+1]){ B.quad([w[k][0],yt,w[k][1]],[w[k+1][0],yt,w[k+1][1]],[w[k+1][0],top,w[k+1][1]],[w[k][0],top,w[k][1]],col)      // la trabeazione, verso l'orchestra
+    .quad([w[k][0],yt,w[k][1]],[wf[k][0],yt,wf[k][1]],[wf[k+1][0],yt,wf[k+1][1]],[w[k+1][0],yt,w[k+1][1]],col)                       // e il suo fondo, sopra le colonne
+    .quad([wl[k][0],y,wl[k][1]],[wl[k+1][0],y,wl[k+1][1]],[wl[k+1][0],top,wl[k+1][1]],[wl[k][0],top,wl[k][1]],scuro); }               // il fondo del portico, più scuro: la penombra sotto il tetto (resa, non un dato)
+  for(k=0;k<=n;k++){ if(!wt[k] || (k%pv && k!==0 && k!==n)) continue;
+    var f=rc/ri; B.colonne(w[k][0]*f,w[k][1]*f,w[k][0]*f,w[k][1]*f,1,yt-y,S.rc,y,S.colore||P.marmo); }                                       // le colonne
 }
 /* L'anfiteatro Castrense (voci castrense e castrensemura): tutto di mattoni, tre piani. 9 dicembre 2026 (Sessorio, punto 1; fascicolo src/testi/dossier/sessorio.md, T0 e
    tabella unica): centro e asse dall'arco di mura che su OpenStreetMap ricalca la facciata sud (via 998191565, rilevamenti 110-248 gradi dal centro) e da tre piante; l'asse lungo
@@ -4232,7 +4252,7 @@ var M=[
        ordine; la cima della facciata sale da 30 a 41,8 m. Il plastico di Gismondi ha tre registri senza attico, Madeleine due livelli: lo dice la scheda. La cavea resta alta
        com'era (caveaFino), sotto la cima dell'attico: il tempio, il suo podio e la scala (riserva 633) non si toccano. Sui telefoni una lesena, una mensola e un palo ogni due campate */
     var tel=RM.piccolo, pv=tel?2:1;
-    teatroVero(B,{r:8, archi:48, ordini:[[.05,1.05,.76],[1.05,2.05,.72],[2.05,3,.66]], attico:[3,4.18], caveaFino:3, atticoLesene:pv, atticoFin:[3.4,.3,.3], col:PEP, semi:[GRR,PEP,PEP], sedili:P.marmo, rorc:2.3, scena:[9.5,1.4,2.9], frons:3, tettoia:true});
+    teatroVero(B,{r:8, archi:48, ordini:[[.05,1.05,.76],[1.05,2.05,.72],[2.05,3,.66]], attico:[3,4.18], caveaFino:3, atticoLesene:pv, atticoFin:[3.4,.3,.3], summa:{y:3, trab:.14, rc:.05, tempio:1.6, colore:PEP}, col:PEP, semi:[GRR,PEP,PEP], sedili:P.marmo, rorc:2.3, scena:[9.5,1.4,2.9], frons:3, tettoia:true});
     velario(B,8,48,3.85,.85,pv,PEP,false);                                                                                               // le mensole di pietra; i pali di legno in fondo alla voce
     B.scatola(2.5,2.85,2.3,0,0,6.3,PEP);                                                                                                  // il podio del tempio, che sale dalla cavea dietro l'ultima fila
     B.dentro(0,2.85,6.4,PI,function(B){ B.tempio(2,2,1.3,0,0,0,{fronte:6,podio:.15,senzaScala:true}); });                                 // Venere Vincitrice, rivolta alla scena
