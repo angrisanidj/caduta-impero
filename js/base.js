@@ -2277,12 +2277,22 @@ if(renderer.capabilities.isWebGL2) (function(){
     for(k in u){ v=u[k].value; if(typeof v==='number') uc[k].value=v; else uc[k].value.copy(v); if(pu) pu.setValue(gl,k,uc[k].value); }
     if(m.color){ c.color.copy(m.color); if(pu) pu.setValue(gl,'diffuse',c.color); } }
   renderer.renderBufferDirect=function(camera,sc,geometry,material,object,group){
+    if(group && group.ombraCasa!==undefined && material===object.customDepthMaterial && material.isMeshDepthMaterial){
+      if(!group.ombraCasa) return;
+      group=group.ombraCasa;
+    }
     if(object.isInstancedMesh!==true && material && material.userData && material.userData.rovina){ var cm=comune(material);
       if(cm){ copia(material,cm); ultimo=null; ORIG.call(this,camera,sc,geometry,cm,object,group); ultimo=cm; return; } }
     ultimo=null;
     if(object.isInstancedMesh===true && RM.fluido.istanze && material && !material.isShaderMaterial && geometry && !geometry.isInstancedBufferGeometry){
       var prof=material.isMeshDepthMaterial||material.isMeshDistanceMaterial, col=object.instanceColor!==null;
       if(!col || prof || material.vertexColors===true){
+        if(col && material.isMeshDepthMaterial && !object.customDepthMaterial && !material.vertexColors &&
+           material.onBeforeCompile===THREE.Material.prototype.onBeforeCompile && !(material.defines && 'USE_INSTANCING_COLOR' in material.defines)) col=false;      // profondità standard: il colore delle istanze non entra né nella posizione né nella profondità
+        /* Il vertice riduce già a un punto i portici delle case oltre 160 unità. Se basta
+           la quota per escluderli tutti, si salta il disegno a colori. Primo invio e ombre invariati. */
+        if(object===RM.porticiCase && !prof && !preparando && camera===RM.camera &&
+           camera.matrixWorld.elements[13]>object.userData.quotaPortici && renderer.properties.get(variante(material,col)).currentProgram) return;
         var p=gemella(object,geometry); p.instanceCount=object.count;
         object.isInstancedMesh=false;
         try{ ORIG.call(this,camera,sc,p,variante(material,col),object,group); } finally{ object.isInstancedMesh=true; }

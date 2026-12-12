@@ -1033,9 +1033,22 @@ RM.veduta(matTetti,{luce:.3,muro:0xc4683f,quanta:.38,vivo:VIVA_CASA});
 var conta=[0,0,0,0,0,0], contaF=[0,0,0,0,0,0,0,0]; isolati.forEach(function(b){ conta[b.tipo]++; b.ti=contaF[b.fm]++; }); RM.contaCase=conta; RM.contaForme=contaF;      // contaCase per tipo, come prima; l'indice nel pacco è per forma (b.fm)
 var MAT_INS=[matMuri,matTetti,matCorte], MAT_BAS=[matBasse,matTetti,matCorte], MAT_DOM=[matDomus,matTetti,matAtrio,matGiardino,matVasca,matColonne,matArbusti], MATERIALI=[MAT_INS,MAT_INS,MAT_INS,MAT_DOM,MAT_BAS,MAT_BAS,MAT_INS,MAT_DOM];
 FORME[4]=FORME[0].clone(); FORME[5]=FORME[2].clone();      // le case basse prendono una copia delle forme delle insulae: l'attributo del degrado sta sulla geometria, una per pacco
-var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]),true); p.maglia.customDepthMaterial=ombraC; return p; });
+/* Per le ombre le otto forme delle case usano lo stesso materiale di profondità. I gruppi
+   contigui con lo stesso lato si possono disegnare insieme, mantenendo l'ordine dei triangoli. */
+function gruppiOmbra(g,materiali){
+  var ultimo=null, lato=null;
+  g.groups.forEach(function(q){
+    var m=materiali[q.materialIndex], s=m.shadowSide==null?m.side:m.shadowSide;
+    if(ultimo && lato===s && ultimo.start+ultimo.count===q.start){
+      ultimo.count+=q.count; q.ombraCasa=false;
+    }else{
+      ultimo=q.ombraCasa={start:q.start,count:q.count,materialIndex:q.materialIndex}; lato=s;
+    }
+  });
+}
+var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]),true); p.maglia.customDepthMaterial=ombraC; gruppiOmbra(g,MATERIALI[k]); return p; });
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.peristilio[g]?1:0; if(d===detPeristilio) return; detPeristilio=d;      // al cambio di gradino cambia solo la forma della domus; il degrado (aDeg) passa alla forma nuova
-  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); kUv(n); m.geometry=n; v.dispose(); });
+  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); gruppiOmbra(n,m.material); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); kUv(n); m.geometry=n; v.dispose(); });
 /* I portici delle insulae lungo le vie larghe (b.por, più sopra): pilastri, architrave e un tetto a una falda appoggiato al muro, alti circa 4,5 m. Misure e passo dei pilastri
    sono una resa. Dettaglio per gradino (RM.QUALITA.portici): 0 nessuno («bassa»), 1 cinque pilastri per lato, 2 dieci; oltre 1,6 km dalla camera non si disegnano
    (il vertice li riduce a un punto: da lì un portico profondo tre metri è meno di un pixel). Meno di duemila triangoli in tutto per cento portici col dettaglio 1. */
@@ -1054,6 +1067,8 @@ var matPortici=RM.matPietra(), lontanoPor={value:160};
   matPortici.customProgramCacheKey=function(){ return 'portici-case'; }; })();
 RM.tingi(matPortici,'C');
 var portici=pacco(porticoGeo(detPortici),matPortici,Math.max(1,listaPor.length)); listaPor.forEach(function(b,i){ b.pi=i; b.pq=-1; }); RM.porticiCase=portici.maglia;      // per le prove
+var cimaPor=listaPor.reduce(function(h,b){ return Math.max(h,b.porY-.15); },-Infinity);
+portici.maglia.userData.quotaPortici=cimaPor+lontanoPor.value+1;      // un'unità di margine per gli arrotondamenti delle matrici e dello shader
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.portici[g]||0; if(d===detPortici) return; detPortici=d; var v=portici.maglia.geometry; portici.maglia.geometry=porticoGeo(d); v.dispose(); });
 /* I balconi di legno (27 novembre 2026; fonti in coda a src/testi/vita-roma-fonti.md, «Il legno delle case»). Erodiano VII 12, 5, per il 238: i pretoriani appiccano il fuoco
    alle «houses that had wooden balconies (and there were many of this type in the city)»; a Ostia, nel Caseggiato di Diana, «a narrow balcony» al primo piano, trovato
@@ -1775,7 +1790,11 @@ RM.QUALITA.canne=[0,1,1,1,0];      // bassa, media, alta, massima, telefono
 var canne=null, listaCanne=[];
 {      // dal 24 novembre 2026, sera, anche sui telefoni (spente finché il gradino non arriva a «media»)
   (function(){ var B=new RM.Costruttore(), CANNA=RM.col(0x9a9a5c), CANNA2=RM.col(0x7d8a4e);
-    [[0,0,.26,.05,CANNA],[.05,.03,.2,.04,CANNA2],[-.04,.04,.17,.035,CANNA]].forEach(function(q){ B.geo(new THREE.ConeGeometry(q[3],q[2],5,1,true).translate(q[0],q[2]/2,q[1]),q[4]); });
+    [[0,0,.26,.05,CANNA],[.05,.03,.2,.04,CANNA2],[-.04,.04,.17,.035,CANNA]].forEach(function(q){
+      var cono=new THREE.ConeGeometry(q[3],q[2],5,1,true), ind=cono.index.array, facce=[];
+      for(var j=3;j<ind.length;j+=6) facce.push(ind[j],ind[j+1],ind[j+2]);      // r128: il primo triangolo di ogni spicchio ha due vertici in punta, nello stesso posto
+      cono.clearGroups(); cono.setIndex(facce);
+      B.geo(cono.translate(q[0],q[2]/2,q[1]),q[4]); });
     var L=RM.curvaFiume.getLength(), n=Math.round(L/3), k, s;
     for(k=0;k<n;k++) for(s=-1;s<=1;s+=2){ var u=(k+.5*(s+1)*.5)/n, p=RM.curvaFiume.getPointAt(u), tg=RM.curvaFiume.getTangentAt(u), g=RM.grana(k,s+7), off=5.6, hq=RM.hSuolo||RM.h;
       if(g<.25) continue;                                                                                                   // qualche tratto di riva nuda
