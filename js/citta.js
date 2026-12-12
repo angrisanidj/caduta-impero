@@ -285,6 +285,8 @@ RM.caseConPezzo=RM.ripianiCase?RM.ripianiCase(isolati):0;
    da zone dei monumenti (anche future e tarde), horti, fiume, mura, acquedotti, SENZA_CASE e pendii oltre 10 m; non contano nei lotti abitati da cui si ricava quante casette
    ha un nucleo (CASE_BASE in quanteVilla), non hanno regione per forni e fontane (reg -1; la vera in regF). FRONTI_ACCESE false: la pagina è quella di prima. */
 var FRONTI_ACCESE=true, FRONTI_VIE=[6];      // la costante che le spegne tutte; le vie accese, indici di RM.STRADE: 6 Alta Semita. Provate e spente per il peso (src/design/audit-vuoti.md, passo 2): 3 Aurelia in Trastevere, 1 Appia dentro porta
+(function(){ var q=new URLSearchParams(location.search).get('fronti');      // PROVA, non collaudata: ?fronti=tutte accende tutte le vie, ?fronti=tre le tre della prova, ?fronti=no le spegne; senza il parametro nulla cambia
+  if(q==='tutte') FRONTI_VIE=RM.STRADE.map(function(s,i){ return i; }); else if(q==='tre') FRONTI_VIE=[6,3,1]; else if(q==='no') FRONTI_ACCESE=false; })();
 var CASE_BASE=isolati.slice();      // le case di prima (per quanteVilla)
 RM.caseFronte=0;
 if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){

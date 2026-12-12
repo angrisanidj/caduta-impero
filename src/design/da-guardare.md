@@ -1441,6 +1441,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: dove fra la via e le case di prima restano 6-15 m la fascia resta nuda (riserva 1125); dall'alto la fila è regolare, un po' a stampino (1126); qualche vicolo ora si ferma contro una casa nuova (1129); sull'Aurelia e sull'Appia i ruderi lunghi d'edera si leggevano come siepi (1127, vie spente).
 - **Non provato**: iPhone vero; banco dei tempi; `--foto`; il tempo d'apertura sul telefono (al PC 114 ms in più).
 
+## 172. Le case a filo su TUTTE le vie, prova dietro parametro (12 dicembre, notte)
+
+- **Che cosa è**: aggiungendo `?fronti=tutte` all'indirizzo le case a filo nascono lungo tutte le vie dentro le mura (628 case nuove su 41 vie); `?fronti=tre` accende Alta Semita, Aurelia e Appia; `?fronti=no` le spegne tutte. Senza parametro la pagina è quella pubblicata (solo Alta Semita).
+- **Dove guardare**: da terra via Lata verso l'arco (nel 300 prima era una spianata attorno alla colonna di Marco Aurelio) e la Suburra; dall'alto il Campo Marzio. Sul telefono: confrontare la fluidità con e senza il parametro, nel 300 e nell'800 (sull'iPhone con `?misura=1&fronti=tutte`).
+- **Non a posto, per questo è solo una prova**: triangoli +1,9% nel 300 e +4,6% nell'800, due disegni in più nell'800; due classi del collaudo peggiorano (`appoggio.incassate` +4, `strade.stessaQuota` +1); all'apertura 0,8 s in più al PC; le vie non sono state guardate una per una (su via Lata una casa nuova sta fra la via e la colonna di Marco Aurelio, dove le fonti non sono state lette).
+- **Non provato**: telefono vero; le altre 39 vie da terra; gli anni di mezzo.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
