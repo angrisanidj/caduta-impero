@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 13:18 (commit 5b8c1da). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 13:52 (commit 60601b3). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -186,7 +186,7 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 21. vaschecirco, senza nome a (-8, 703.9), Circo Massimo (come: circo): sospeso di 440 cm — quanto 440 — x -109.3, z 632.4 — Circo Massimo — 235, 300, 410
 22. fiaccola357, senza nome a (27.8, 731.2), Circo Massimo (come: circo): sospeso di 450 cm — quanto 450 — x 28.3, z 731.3 — Circo Massimo — 410, 550
 23. Castra Misenatium: sepolto di 574 cm — quanto 474 — x 1149, z 239.9 — Castra Misenatium — tutti gli anni
-24. Portico d'Ottavia: sospeso di 294 cm — quanto 294 — x -507.2, z 30.7 — Tempio di Apollo Sosiano — tutti gli anni
+24. Portico d'Ottavia: sospeso di 283 cm — quanto 283 — x -504.7, z 26 — Tempio di Apollo Sosiano — tutti gli anni
 25. Terme di Costantino: sepolto di 430 cm — quanto 330 — x 154.9, z -743 — Dioscuri del Quirinale — 410, 550, 800, 852
 26. Teatro di Pompeo: sospeso di 331 cm — quanto 331 — x -742.3, z -375.5 — Area sacra di largo Argentina (50 m) — tutti gli anni
 27. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
@@ -323,10 +323,10 @@ Casi per anno: 235 23, 300 23, 410 26, 550 24, 800 23, 852 24
 16. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti — quanto 3 — x -2512.4, z -1068.4 — Residenze di papa Simmaco — 235, 300
 17. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
 18. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
-19. Portico d'Ottavia (dentro di sé): 1 punti — quanto 1 — x -446.6, z -86.4 — Portico d'Ottavia (54 m) — tutti gli anni
-20. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
-21. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
-22. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — 235, 300, 410, 550
+19. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
+20. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
+21. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — 235, 300, 410, 550
+22. Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti — quanto 1 — x -551, z -2 — Propileo del portico d'Ottavia — tutti gli anni
 23. Terme di Costantino (dentro di sé): 1 punti — quanto 1 — x 164.5, z -652.2 — Terme di Costantino — 410, 550, 800, 852
 24. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
 25. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
@@ -924,7 +924,7 @@ Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
 coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)
 
-Casi per anno: 235 17, 300 17, 410 17, 550 19, 800 23, 852 25
+Casi per anno: 235 16, 300 16, 410 16, 550 18, 800 22, 852 24
 
 1. Domus Flavia e Tempio di Apollo Palatino — quanto 375 — x 25, z 440 — Tempio di Apollo Palatino — tutti gli anni
 2. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 275 — x 105, z -120 — Fori — tutti gli anni
@@ -940,20 +940,19 @@ Casi per anno: 235 17, 300 17, 410 17, 550 19, 800 23, 852 25
 12. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni
 13. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
 14. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
-15. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
-16. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
-17. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
-18. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 75 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
+15. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 100 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
+16. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
+17. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
+18. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
 19. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
 20. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
 21. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
 22. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
-23. Teatro di Marcello e Portico d'Ottavia — quanto 50 — x -510, z 30 — Tempio di Apollo Sosiano — tutti gli anni
-24. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
-25. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
-26. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
-27. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
-28. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
+23. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
+24. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
+25. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
+26. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
+27. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
 
 ## ingombri.portaStrada
 

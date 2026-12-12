@@ -1594,5 +1594,37 @@ Oggi il centro del teatro sta su via Caetani, dove la fig. 10 mette la scena, e 
 
 **Buchi.** La fig. 10 è del 1963, prima dello scavo della Crypta: il muro sud di Gatti è 5 m più a nord. Nessuna figura dà l'asse del teatro indipendentemente dalla Crypta (1,5° è una scelta). Il raccordo fra scena e Crypta sotto via Caetani non è noto. La fig. 11 da sola poggia su un punto solo.
 
+## Portico d'Ottavia, la fronte (misura del 12 dicembre 2026)
+
+Scritta dal subagente del passo 4 dei teatri (consegna `src/prove/consegne/consegna-teatri-4-ottavia-fronte.md`). Lavoro e script in `src/prove/gteatri/t4/` (`misura.mjs`, `via.mjs`, `via-modello.mjs`; distanze sulle maglie con `distanze.js`, lo strumento del passo 1). Nessuna richiesta in rete: il contorno del propileo è quello già su disco (`src/prove/gteatri/t1/contorni.json`, tratto dallo scarico dell'8 dicembre `src/prove/ricteatri/dl/osm/balbo.json`), come le due vie del punto 5. Conversione con la formula di `RM.ll`; coordinate della voce `ottavia`: centro (−52,9; −5,56), `ry −0,488` (lx lungo la fronte, lz verso la fronte, cioè verso sud-ovest). La misura è stata fatta alle 13:23, prima del codice; scritta qui dopo.
+
+**1. Il propileo su OpenStreetMap (via 123530471, 10 vertici).** Nelle coordinate della voce: lato verso il cortile (vertici 3-6) a lz **5,37-5,42**; lato verso fuori (vertici 9 e 0) a lz **6,62-6,67**; fianchi a lx −0,94..−1,02 e +0,95..+0,97. I due lati lunghi non sono del tutto paralleli (120,4° e 116,7° dal nord: 3,7°), quindi il mezzo si prende lungo l'asse: a lx 0 il lato interno sta a 5,40 e quello esterno a 6,64, il **mezzo a lz 6,02**; ai due fianchi 6,02 e 6,03. Centro del propileo a lx −0,03. La voce `ottaviapropileo` sta al punto (0; 6,0) della voce: **entro 0,3 m** dal contorno, non si tocca. Il muro di fronte, nel mezzo di un propileo «a double pronaos, projecting inward and outward» (Platner), va dunque a **lz 6,02**: **conferma i 6,0 della sezione 4 entro 0,2 m** (la precisione del contorno di OpenStreetMap è di mezzo metro o un metro). Si usa 6,0.
+
+**2. Gli spigoli.**
+
+| Che cosa | Mondo | Coordinate della voce | Dal centro di Marcello (−50,455; 9,595) | Dalla faccia esterna del teatro (67,0 m) |
+|---|---|---|---|---|
+| spigolo di Vitti (fig. 7, sezione 11; incertezza 2-3 m) | (−50,9; 2,6) | (5,59; 6,27) | 70,1 m | 3,1 m |
+| spigolo della maglia di prima (punto più vicino al teatro, passo 1) | (−50,84; 2,99) | (5,83; 6,59) | 66,2 m | dentro di 0,8 m |
+| angolo di prima, facce esterne dei muri (lx 5,97; lz 6,67) | (−50,75; 3,13) | | 64,7 m | dentro |
+| angolo nuovo, facce esterne dei muri (lx 5,97; lz 6,07) | (−50,47; 2,60) | | 69,9 m | **2,9 m** |
+
+Lo spigolo di Vitti cade fra l'angolo di prima e quello nuovo: 2,7 m più a sud della fronte nuova (lz 6,27 contro 6,0) e 3,8 m più a ovest del lato est del modello (lx 5,59 contro 5,97). Lo scarto in lz sta dentro l'incertezza del riporto della fig. 7 (2-3 m); lo scarto in lx tocca il lato est, che **non è misurato** in questo passo e non si sposta (consegna). Errore di prima: la fronte 6 m troppo a sud (lz 6,6 invece di 6,0), quindi l'angolo sud-est 5,2 m dentro la linea della fronte vera e la facciata del teatro toccata.
+
+**3. Distanze sulle maglie** (`distanze.js`, punti dei triangoli oltre 1 m dal suolo, anno 300): portico-teatro **0 → 2,93 m** (punto del portico (−50,47; 2,60), punto del teatro (−50,49; 2,89)); Vitti scrive circa 2,5 m (passaggio A), La Rocca poco più di 3 m senza l'anello esterno. Gli altri vicini del teatro non cambiano (Apollo 3,36 m, Bellona 10,6, Foro Olitorio 1,21).
+
+**4. Che cosa NON è misurato.** Il lato est (lx 5,9) e il lato nord (lz −6,6) del portico, e quindi la lunghezza vera e la larghezza vera: restano quelli del modello («118 metres in width», Platner; la lunghezza era indicativa: ora 126 m invece di 132). Il lato ovest (verso il portico di Filippo, tavola 21 di Lanciani) non è stato guardato. La fronte sud resta parallela a quella di prima (il propileo è a 26,6° e la via di oggi a 27-28°; Lanciani disegna circa 24°): non si gira.
+
+**5. La fronte chiusa (sezione 18).** Le schede di Stanford 31cc e 31ii (lette nel pannello dalla sessione principale il 9 dicembre) dicono, da Ciancio Rossetto 1996, pp. 267-273, che in età severiana il portico sud «fu chiuso da un muro» e l'ingresso divenne il propileo con due ante e quattro colonne su plinti per faccia. **Regge** la decisione O1: dal 235 la fronte è un muro, che si ferma dentro la cella del propileo. Che cosa non dicono: materiale, altezza e coronamento del muro, se dietro il muro le due file di colonne della fase augustea restino tutte e due. Nel modello: muro alto come gli altri tre del recinto (11,2 m), dello stesso tufo, senza coronamento (schema); dietro, la fila del portico a 6,5 m dal muro e la fila di granito altri 5,5 m più dentro, come stavano prima rispetto alla fronte (schema).
+
+**6. La via del Portico d'Ottavia (punto 5 della consegna; SOLA MISURA, nulla costruito).** Vie 27312745 e 125374931 (dallo stesso scarico, `via-osm.json`), asse della via nelle coordinate della voce:
+- dal capo ovest (−69,94; −7,13) fino al gomito presso il propileo corre a **lz 6,47-6,60** per circa 135 m (lx da −15,8 a −2,4); con la fronte a 6,0 l'asse sta **4,7-6 m fuori dal muro** (faccia esterna a 6,07): con una via larga 4,5 m resta 2-3 m di margine davanti al muro. Per lx < −5,97 corre davanti al portico di Filippo, che nel modello non c'è;
+- al gomito (−58,15; −0,77), 1,4 m a ovest del fianco del propileo (lx −2,4 contro −1,0), gira verso sud e scende lungo il fianco ovest del propileo, poi fra il propileo e la faccia ovest di Marcello, e dal vertice 13 (−56,35; 5,41) **entra nell'impronta del teatro antico** (al vertice 14 sta 47 m dal centro, cioè 20 m dentro la facciata): quel tratto è moderno, sopra la parte del teatro che non c'è più, e non si può prendere per una via antica;
+- capi nel modello: a ovest si attacca alla **via 23** del modello (1,5 m dal capo ovest, punto (−69,87; −7,26)); a est, nessuna via del modello entro 12 m dal gomito né dal tratto lungo il propileo: la via 23 passa a 53-57 m; il viottolo d'accesso del propileo (`ACCESSI`, da (−56,35; 0,93) a (−62,18; 2,72)) arriva alla via 23 a 5 m;
+- case: **nessuna** delle 2.382 case ha un angolo o il centro entro 3 m dall'asse, dal capo ovest fino alla facciata del teatro.
+- **Proposta per la riserva 463 (passo successivo):** una via stretta lungo la fronte, dall'attacco con la via 23 a ovest fino al gomito presso il propileo (lz 6,5), e da lì non verso sud dentro il teatro ma per il viottolo d'accesso già esistente fino alla via 23; oppure, a est, fino al passaggio fra portico e teatro (2,9 m: troppo stretto per una via del modello larga 4,5 m, va bene solo per un vicolo) e poi alla piazza davanti ad Apollo e Bellona. Così la via non finisce nel nulla. Da riprovare: `strade.capi`, `strade.dentroMonumenti`, case (nessuna toccata a 3 m), la scala del propileo (`scale.isolate`, riserva 631).
+
+**Buchi.** Il lato est del portico (lo spigolo di Vitti lo vorrebbe 3,8 m più a ovest); la scheda di Stanford 31cc letta non fino in fondo; Ciancio Rossetto 1996 non letta di prima mano (materiale e altezza del muro severiano); la tavola 21 di Lanciani (lato ovest) non guardata.
+
 
 

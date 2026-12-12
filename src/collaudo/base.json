@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T11:50:38.600Z",
- "commit": "c2ce715",
- "costruzione_ms": 28573,
+ "quando": "2026-12-12T12:52:16.881Z",
+ "commit": "60601b3",
+ "costruzione_ms": 29437,
  "anni": {
   "235": {
    "anno": 235,
@@ -2971,15 +2971,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -2987,6 +2978,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -3438,7 +3438,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -3542,6 +3542,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -2680,
        "z": -1010,
        "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
@@ -3561,17 +3572,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -3616,17 +3616,6 @@
        "monumenti": [
         "divogiulio",
         "regia"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       }
      ]
@@ -3761,11 +3750,11 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -3903,11 +3892,11 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -7346,16 +7335,16 @@
     }
    },
    "tempi": {
-    "prepara": 1310,
-    "strade": 720,
-    "piani": 222,
-    "acquedotti": 9,
-    "appoggio": 41,
-    "scale": 70,
-    "ingressi": 48,
-    "ingombri": 518,
-    "facce": 206,
-    "gente": 269
+    "prepara": 1177,
+    "strade": 770,
+    "piani": 166,
+    "acquedotti": 11,
+    "appoggio": 31,
+    "scale": 68,
+    "ingressi": 77,
+    "ingombri": 535,
+    "facce": 211,
+    "gente": 324
    },
    "dati": {
     "tappe": 59,
@@ -7370,13 +7359,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1880281,
+    "triangoli": 1875147,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3967
+   "ms": 3887
   },
   "300": {
    "anno": 300,
@@ -10355,15 +10344,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -10371,6 +10351,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -10813,7 +10802,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -10917,6 +10906,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -2680,
        "z": -1010,
        "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
@@ -10936,17 +10936,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -10991,17 +10980,6 @@
        "monumenti": [
         "divogiulio",
         "regia"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       }
      ]
@@ -11151,11 +11129,11 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -11293,11 +11271,11 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -14736,16 +14714,16 @@
     }
    },
    "tempi": {
-    "prepara": 1120,
-    "strade": 649,
-    "piani": 183,
-    "acquedotti": 8,
+    "prepara": 1014,
+    "strade": 581,
+    "piani": 160,
+    "acquedotti": 6,
     "appoggio": 30,
-    "scale": 74,
-    "ingressi": 51,
-    "ingombri": 497,
-    "facce": 203,
-    "gente": 246
+    "scale": 66,
+    "ingressi": 69,
+    "ingombri": 832,
+    "facce": 180,
+    "gente": 236
    },
    "dati": {
     "tappe": 59,
@@ -14760,13 +14738,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2107645,
+    "triangoli": 2104537,
     "programmi": 89,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3571
+   "ms": 3718
   },
   "410": {
    "anno": 410,
@@ -17816,15 +17794,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -17832,6 +17801,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -18299,7 +18277,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -18403,6 +18381,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -18411,17 +18400,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -18477,17 +18455,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       }
      ]
@@ -18658,11 +18625,11 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       }
      ],
      "tuttiCasi": [
@@ -18800,11 +18767,11 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -19243,16 +19210,16 @@
     }
    },
    "tempi": {
-    "prepara": 1172,
-    "strade": 550,
-    "piani": 284,
-    "acquedotti": 13,
-    "appoggio": 37,
-    "scale": 66,
-    "ingressi": 47,
-    "ingombri": 526,
-    "facce": 170,
-    "gente": 203
+    "prepara": 1150,
+    "strade": 544,
+    "piani": 150,
+    "acquedotti": 11,
+    "appoggio": 33,
+    "scale": 102,
+    "ingressi": 83,
+    "ingombri": 570,
+    "facce": 198,
+    "gente": 179
    },
    "dati": {
     "tappe": 59,
@@ -19267,13 +19234,13 @@
    },
    "peso": {
     "disegni": 280,
-    "triangoli": 2209345,
+    "triangoli": 2206237,
     "programmi": 89,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3881
+   "ms": 3696
   },
   "550": {
    "anno": 550,
@@ -22301,15 +22268,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -22317,6 +22275,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -22809,7 +22776,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -22924,6 +22891,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -22932,17 +22910,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -23009,17 +22976,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       }
      ]
@@ -23176,11 +23132,11 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -23318,11 +23274,11 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -23945,16 +23901,16 @@
     }
    },
    "tempi": {
-    "prepara": 1187,
-    "strade": 550,
-    "piani": 156,
-    "acquedotti": 7,
-    "appoggio": 30,
-    "scale": 139,
-    "ingressi": 93,
-    "ingombri": 727,
-    "facce": 177,
-    "gente": 18
+    "prepara": 1026,
+    "strade": 504,
+    "piani": 135,
+    "acquedotti": 5,
+    "appoggio": 24,
+    "scale": 61,
+    "ingressi": 48,
+    "ingombri": 546,
+    "facce": 258,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -23969,13 +23925,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2818101,
+    "triangoli": 2814927,
     "programmi": 89,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3787
+   "ms": 3215
   },
   "800": {
    "anno": 800,
@@ -27030,15 +26986,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -27046,6 +26993,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -27605,7 +27561,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -27742,6 +27698,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -27750,17 +27717,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -27964,6 +27920,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -27972,17 +27939,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -28060,17 +28016,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       },
       {
@@ -28245,11 +28190,11 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -28387,11 +28332,11 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -29272,16 +29217,16 @@
     }
    },
    "tempi": {
-    "prepara": 1486,
-    "strade": 561,
-    "piani": 157,
-    "acquedotti": 7,
-    "appoggio": 30,
-    "scale": 119,
-    "ingressi": 89,
-    "ingombri": 944,
-    "facce": 167,
-    "gente": 22
+    "prepara": 1541,
+    "strade": 492,
+    "piani": 146,
+    "acquedotti": 6,
+    "appoggio": 23,
+    "scale": 77,
+    "ingressi": 61,
+    "ingombri": 499,
+    "facce": 175,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -29296,13 +29241,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3068445,
+    "triangoli": 3065253,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4384
+   "ms": 3762
   },
   "852": {
    "anno": 852,
@@ -32392,15 +32337,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -507.2,
-       "z": 30.7,
-       "che": "Portico d'Ottavia: sospeso di 294 cm",
-       "quanto": 294,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 888,
        "z": -1581.3,
        "che": "Horti Sallustiani: sepolto di 392 cm",
@@ -32408,6 +32344,15 @@
        "dove": "Horti Sallustiani (47 m)",
        "monumento": "hortisallustiani",
        "tipo": "sepolto"
+      },
+      {
+       "x": -504.7,
+       "z": 26,
+       "che": "Portico d'Ottavia: sospeso di 283 cm",
+       "quanto": 283,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumento": "ottavia",
+       "tipo": "sospeso"
       },
       {
        "x": 275.9,
@@ -33001,7 +32946,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 25,
+     "n": 24,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -33160,6 +33105,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -33168,17 +33124,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -33382,6 +33327,17 @@
        ]
       },
       {
+       "x": -490,
+       "z": 0,
+       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
+       "quanto": 100,
+       "dove": "Tempio di Apollo Sosiano",
+       "monumenti": [
+        "apollo",
+        "ottavia"
+       ]
+      },
+      {
        "x": -35,
        "z": -215,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -33390,17 +33346,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
        ]
       },
       {
@@ -33478,17 +33423,6 @@
        "monumenti": [
         "pace",
         "massenzio"
-       ]
-      },
-      {
-       "x": -510,
-       "z": 30,
-       "che": "Teatro di Marcello e Portico d'Ottavia",
-       "quanto": 50,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "marcello",
-        "ottavia"
        ]
       },
       {
@@ -33670,11 +33604,11 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       }
      ],
      "tuttiCasi": [
@@ -33812,11 +33746,11 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
-       "x": -446.6,
-       "z": -86.4,
-       "che": "Portico d'Ottavia (dentro di sé): 1 punti",
+       "x": -551,
+       "z": -2,
+       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (54 m)"
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -35065,16 +34999,16 @@
     }
    },
    "tempi": {
-    "prepara": 1708,
-    "strade": 744,
-    "piani": 245,
-    "acquedotti": 11,
-    "appoggio": 34,
-    "scale": 105,
-    "ingressi": 86,
-    "ingombri": 541,
-    "facce": 205,
-    "gente": 25
+    "prepara": 1299,
+    "strade": 427,
+    "piani": 135,
+    "acquedotti": 4,
+    "appoggio": 22,
+    "scale": 53,
+    "ingressi": 45,
+    "ingombri": 463,
+    "facce": 216,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -35089,18 +35023,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3097947,
+    "triangoli": 3094755,
     "programmi": 89,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4465
+   "ms": 3414
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17237,
+  "ms": 17116,
   "errori": 0,
   "testi": []
  },

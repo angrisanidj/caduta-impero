@@ -179,10 +179,13 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   function quante(L){ return Math.max(3,Math.round(L/ia)+1); }
   var nx=quante(X1-X0), nz=quante(Z1-Z0), sz=(Z1-Z0)/(nz-1);
   B.scatola(w,.1,d,x,y,z,suolo||P.selce);
-  var xe0=x-w/2+r*1.4, xe1=x+w/2-r*1.4, ze=z+d/2-r*1.4, nE=quante(xe1-xe0), id=[];      // la fila esterna sul lato aperto
+  var xe0=x-w/2+r*1.4, xe1=x+w/2-r*1.4, ze=z+d/2-r*1.4, nE=quante(xe1-xe0), id=[], fronte=porte&&porte.fronte;      // la fila esterna sul lato aperto
   B.colonne(X0,Z0,X1,Z0,nx,hc,r,a); id[0]=B.ultimaFila; B.colonne(X0,Z1,X1,Z1,nx,hc,r,a); id[1]=B.ultimaFila;
   B.colonne(X0,Z0+sz,X0,Z1-sz,nz-2,hc,r,a); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc,r,a); id[3]=B.ultimaFila;
-  B.colonne(xe0,ze,xe1,ze,nE,yo-he-a,r,a); id[4]=B.ultimaFila;
+  /* porte.fronte (12 dicembre 2026, portico d'Ottavia): il lato +z chiuso da un muro invece della fila esterna, a tratti [[x0,x1]…] (fra un tratto e l'altro l'ingresso, che disegna chi chiama);
+     il numero della fila che non si fa resta preso, perché le file che vengono dopo (anche quelle di chi chiama) tengano i loro numeri e nella rovina manchino le stesse colonne */
+  if(fronte){ fronte.forEach(function(s){ B.scatola(s[1]-s[0],h+.27,.14,x+(s[0]+s[1])/2,y,z+d/2,P.tufo); }); if(nE>=3) B.nFile++; }
+  else { B.colonne(xe0,ze,xe1,ze,nE,yo-he-a,r,a); id[4]=B.ultimaFila; }
   /* Architrave e tetto sono fatti a pezzi, uno per colonna (da mezzo interasse prima a mezzo dopo), e ogni pezzo porta il numero della sua colonna:
      in rovina, dove la colonna manca cadono anche l'architrave e il tetto sopra di lei (si veda «Colonne che mancano» in js/costruttore.js) */
   function num(f,i){ return id[f]?id[f]+i+1:0; }
@@ -203,7 +206,7 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
     for(q=0;q<n;q++){ var f0=q?(q-.5)/(n-1):0, f1=q<n-1?(q+.5)/(n-1):1; B.fc=nu(q);      // il tetto: falde che scendono dal muro (alto) all'architrave (basso), con un poco di gronda
       B.quad(lungo(O[k],O[j],f0),lungo(O[k],O[j],f1),lungo(I[k],I[j],f1),lungo(I[k],I[j],f0),P.coppi); }
     B.fc=0; }
-  trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
+  if(!fronte) trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
   B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo);
   /* porte (28 novembre 2026, foro di Nerva): i muri di testa a x-w/2 (porte.x0) e a x+w/2 (porte.x1) possono avere archi aperti, [[z del centro, larghezza, altezza]…] */
   [[-1,(porte||{}).x0],[1,(porte||{}).x1]].forEach(function(q){ var xm=x+q[0]*w/2;
@@ -5130,7 +5133,7 @@ var M=[
     ventotto per fila sulla fronte (Platner e Ashby, Porticus Octaviae); la lunghezza (132 m) è indicativa. Il propileo, che resta come ingresso di Sant'Angelo in Pescheria (dal 755, a memoria),
     è il centro della fronte sud (OpenStreetMap, way 123530471, che dà anche l'orientamento). Dentro, i templi di Giunone Regina e di Giove Statore: misure e posti indicativi. */
  {id:'ottavia', nome:"Portico d'Ottavia", x:-52.9,z:-5.56, ry:-.488, altoFisso:1.985, raggioFisso:6.8075, zone:[[0,-3.3,5.2],[0,3.3,5.2],[0,6.3,1.4],[-4.6,-5.3,2.2],[4.6,-5.3,2.2],[-4.6,5.3,2.2],[4.6,5.3,2.2]], fa:function(B){      // altoFisso, raggioFisso: le misure di prima che il propileo ne uscisse (27 novembre 2026)
-    portico(B,11.8,13.2,0,0,0,.85,P.prato); B.colonne(-5.3,5.4,5.3,5.4,28,.85,.06,.1,P.granito);
+    portico(B,11.8,12.6,0,0,-.3,.85,P.prato,{fronte:[[-5.97,-.85],[.85,5.97]]}); B.colonne(-5.3,4.8,5.3,4.8,28,.85,.06,.1,P.granito);      // 12 dicembre 2026 (teatri, passo 4): la fronte sud a lz 6,0, nel mezzo del propileo di OpenStreetMap (misurato 6,02; prima 6,6), lato nord e lati lunghi fermi: il portico è lungo 126 m invece di 132; la fronte è un muro (fase severiana: scheda di Stanford 31cc, da Ciancio Rossetto 1996) che si ferma dentro la cella del propileo; la fila di granito resta 5,5 m dentro la fila del portico, come prima; altezza del muro come gli altri tre, a schema
     /* il propileo è un monumento a sé dal 27 novembre 2026 (id 'ottaviapropileo', qui sotto): resta in piedi mentre il portico cade */
     B.dentro(0,.1,0,0,function(B){ B.tempio(1.5,2.6,1.1,-2.6,-.6,0,{fronte:6,lati:9,podio:.35}).tempio(1.5,2.6,1.1,2.6,-.6,0,{fronte:6,lati:9,podio:.35}); });      // giro A (5 dicembre 2026): i due templi poggiano sul pavimento del portico (prima 10 cm dentro, con la scala che ci finiva sotto)
  }},

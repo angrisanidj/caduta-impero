@@ -1392,6 +1392,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: il velo dura di più: circa 2 secondi al PC, 4 alla prima visita (cache dei programmi vuota: da 24-26 a 29 s), 1,5 nel profilo telefono col processore 4 volte più lento (riserva 1100).
 - **Non provato**: iPhone vero, un telefono Android vero (lì la strada nuova è accesa), Safari su Mac.
 
+## 165. Il portico d'Ottavia: la fronte al suo posto e chiusa da un muro (12 dicembre, primo pomeriggio)
+
+- **Che cosa è cambiato**: la fronte del portico d'Ottavia verso il circo Flaminio stava 6 m troppo a sud e il suo spigolo entrava nella facciata del teatro di Marcello. Ora passa nel mezzo del propileo, come lo dà OpenStreetMap (misura entro 0,2 m), e fra lo spigolo e il teatro c'è un passaggio di circa 3 m (lo scavo, per Vitti, ne dà circa 2,5). La fronte non è più un colonnato aperto ma un muro, che si ferma nel propileo: è la fase di Settimio Severo, che gli scavi documentano (la pianta marmorea mostra la fase di Augusto, aperta). Lato nord, lati lunghi, templi e propileo non si sono mossi; il portico è più corto di 6 m.
+- **Dove guardare**: da terra nel passaggio fra lo spigolo del portico e il teatro, nel 300 e nell'852; dalla piazza davanti al propileo (il muro a destra e a sinistra); dall'alto nel 300; nell'800 Sant'Angelo in Pescheria dentro il portico.
+- **Non a posto**: lato est e lato nord del portico non misurati (lo spigolo di Vitti starebbe 3,8 m più a ovest; riserva 1101); il propileo da dentro è una cella chiusa, senza il pronao verso il cortile (1102); altezza, materiale e cima del muro sono scelte, e il muro resta intero fino all'852 (1103); le colonne del portico stanno dentro la chiesa di Sant'Angelo (non se ne vedono uscire), e gli alberi della rovina nel cortile hanno cambiato posto (1104); la via del Portico d'Ottavia non c'è ancora (463: misurata, non costruita).
+- **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; la voce pesa meno: da 18.320 a 15.204 triangoli al PC e da 10.914 a 9.032 al telefono).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
