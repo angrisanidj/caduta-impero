@@ -106,13 +106,32 @@ function rotta(j,b){      // il percorso della persona j, che abita b: [x, z, y,
    REF_LOTTO), scelte dal posto (RM.grana, mai rnd); stato funzione del solo anno. Numero, posti e pose sono uno schema, detto nel piede. */
 var CC=false, CG={n:0, p:new Float32Array(0), g:{}}, CGC=6, REF_LOTTO=380, SOGLIA=[.055,.1,.16,.23,.31,.4];      // SOGLIA: quanto fuori dal muro si cerca il lastricato davanti a una bottega (unità)
 function suVicolo(x,z,marg){ var mg=marg==null?-.03:marg, cx=Math.floor(x/CVL), cz=Math.floor(z/CVL), a, c, k, q, L, i, e, best=null, bd=1e9;      // la quota del vicolo disegnato in un punto, o null; marg: quanto oltre l'orlo (le fontane, 4 dicembre 2026; di norma 3 cm dentro)
-  for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=gVL[(cx+a)+','+(cz+c)]; if(!q) continue;
+  for(a=-1;a<=1;a++) for(c=-1;c<=1;c++){ q=trattiVL.get((cx+a)*4096+cz+c); if(!q) continue;
     for(k=0;k<q.length;k+=2){ L=VLI[q[k]]; i=q[k+1]; if(i>=L.n-1) continue; e=i+1;
-      var ax=L.p[i*4], az=L.p[i*4+1], ux=L.p[e*4]-ax, uz=L.p[e*4+1]-az, l2=ux*ux+uz*uz||1e-9, t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/l2)), d=Math.hypot(x-ax-ux*t,z-az-uz*t), hw=L.p[i*4+3]+(L.p[e*4+3]-L.p[i*4+3])*t;
+      var ax=L.p[i*4], az=L.p[i*4+1], bx=L.p[e*4], bz=L.p[e*4+1], fascia=Math.max(L.p[i*4+3],L.p[e*4+3])+mg+1e-9;
+      if(x<Math.min(ax,bx)-fascia || x>Math.max(ax,bx)+fascia || z<Math.min(az,bz)-fascia || z>Math.max(az,bz)+fascia) continue;
+      var ux=bx-ax, uz=bz-az, l2=ux*ux+uz*uz||1e-9, t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/l2)), d=Math.hypot(x-ax-ux*t,z-az-uz*t), hw=L.p[i*4+3]+(L.p[e*4+3]-L.p[i*4+3])*t;
       if(d<hw+mg && d<bd){ bd=d; best=L.p[i*4+2]+(L.p[e*4+2]-L.p[i*4+2])*t; } } }
   return best; }
 function dentroBox(o,x,z,m){ var c2=Math.cos(o.ry), s2=Math.sin(o.ry), dx=x-o.x, dz=z-o.z; return Math.abs(dx*c2-dz*s2)<o.w/2+m && Math.abs(dx*s2+dz*c2)<o.d/2+m; }
-function zonaFino(x,z){ var fino=9999, i, q; for(i=0;i<RM.zone.length;i++){ q=RM.zone[i]; if(Math.abs(x-q.x)>45 || Math.abs(z-q.z)>45) continue;      // -1: dentro un monumento; se no fino a quale anno il posto è libero (un cantiere che arriva)
+/* Stesse nove celle e stesso ordine di visita, anche a pari distanza. La città è entro ±3400 unità, ben meno di 4096 celle per lato.
+   Le zone qui comprendono anche quelle senza quota. Si conserva la finestra originale di 45 unità, inclusi i bordi. */
+var trattiVL=new Map(), zoneVita=new Map(), nZoneVita=-1;
+Object.keys(gVL).forEach(function(k){ var p=k.split(','); trattiVL.set(+p[0]*4096+Number(p[1]),gVL[k]); });
+function indicizzaZoneVita(){
+  zoneVita.clear(); nZoneVita=RM.zone.length;
+  RM.zone.forEach(function(q){
+    for(var a=Math.floor((q.x-45)/20)-1;a<=Math.floor((q.x+45)/20)+1;a++)
+      for(var b=Math.floor((q.z-45)/20)-1;b<=Math.floor((q.z+45)/20)+1;b++){
+        var k=a*4096+b, L=zoneVita.get(k); if(!L) zoneVita.set(k,L=[]); L.push(q);
+      }
+  });
+}
+function zonaFino(x,z){
+  if(nZoneVita!==RM.zone.length) indicizzaZoneVita();
+  var L=zoneVita.get(Math.floor(x/20)*4096+Math.floor(z/20)), fino=9999, i, q;
+  if(!L) return fino;
+  for(i=0;i<L.length;i++){ q=L[i]; if(Math.abs(x-q.x)>45 || Math.abs(z-q.z)>45) continue;
     if(RM.dZona(q,x,z)<q.r+(q.a?q.t||0:0)+.05){ if(!(q.dal>0)) return -1; fino=Math.min(fino,q.dal-6); } } return fino; }
 function fuoriAperto(x,z){ return RM.distFiume(x,z)<2.6 || (RM.MURA && RM.distLinea(x,z,RM.MURA,true)<.5); }
 function scalaEsterna(o){ var xa=o.t===0?.5:.2, x1=Math.min(xa,.5)-.06, u=.7, lx=(x1-.4*u)*o.w, lz=-.5375*o.d, c2=Math.cos(o.ry), s2=Math.sin(o.ry);      // a metà della scala di geoSolarata (js/citta.js), salendo

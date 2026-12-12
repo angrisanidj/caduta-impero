@@ -1432,7 +1432,17 @@ RM.piazze=(function(){
   function dentroMon(x,z,salta){ for(var i=0;i<OB.length;i++){ var q=OB[i]; if(salta&&salta[q.id]) continue; v3.set(x,q.b.min.y+.01,z).applyMatrix4(q.I);
       if(q.tondo){ if(Math.hypot(v3.x-q.cx,v3.z-q.cz)<q.r+.02) return true; continue; }
       if(v3.x>q.b.min.x-.03 && v3.x<q.b.max.x+.03 && v3.z>q.b.min.z-.03 && v3.z<q.b.max.z+.03) return true; } return false; }      // margine 30 cm (prima 1 m): la piazza arriva al piede, il monumento la copre
-  function inCasa(x,z){ for(var i=0;i<isolati.length;i++){ var b=isolati[i], dx=x-b.x, dz=z-b.z; if(dx*dx+dz*dz>40) continue; var ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
+  /* Piazza libera: il filtro originale ammette solo centri entro radice di 40. Una cella di lato 7 con le otto vicine basta. */
+  var casePiazza=new Map();
+  isolati.forEach(function(b){
+    var cx=Math.floor(b.x/7), cz=Math.floor(b.z/7);
+    for(var a=cx-1;a<=cx+1;a++) for(var c=cz-1;c<=cz+1;c++){
+      var k=a*4096+c, L=casePiazza.get(k); if(!L) casePiazza.set(k,L=[]); L.push(b);
+    }
+  });
+  function inCasa(x,z){
+    var L=casePiazza.get(Math.floor(x/7)*4096+Math.floor(z/7)); if(!L) return false;
+    for(var i=0;i<L.length;i++){ var b=L[i], dx=x-b.x, dz=z-b.z; if(dx*dx+dz*dz>40) continue; var ca=Math.cos(b.ry||0), sa=Math.sin(b.ry||0); if(Math.abs(dx*ca-dz*sa)<b.w/2+.1 && Math.abs(dx*sa+dz*ca)<b.d/2+.1) return true; } return false; }
   function inPoli(p,x,z){ var d=false, i, j; for(i=0,j=p.length-1;i<p.length;j=i++){ if(((p[i][1]>z)!==(p[j][1]>z)) && x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) d=!d; } return d; }
   /* 5 dicembre 2026 (archi da vicino, parte 0; l'orlo a denti di sega del giro A): la stessa griglia di 3 m, ma ogni punto della griglia dice se sta dentro o fuori, e le celle a cavallo
      dell'orlo si tagliano dove il confine passa davvero (marching squares: il punto di passaggio su ogni lato si cerca dimezzando sei volte). Un disegno solo, come prima. */

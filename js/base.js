@@ -50,7 +50,7 @@ RM.distLinea = function(px,pz,linea,chiusa){
   if(c.nulla){ for(i=0;i<fine;i++) d=Math.min(d,distSeg(px,pz,linea[i],linea[(i+1)%n])); return d; }
   for(j=-1;j<np;j++){
     p=j<0?P[c.ultimo]:P[j]; if(j===c.ultimo) continue;
-    if(d<1e9){ ex=Math.max(p.x0-px,0,px-p.x1); ez=Math.max(p.z0-pz,0,pz-p.z1); lb=Math.sqrt(ex*ex+ez*ez); if(lb*(1-1e-9)-1e-9>=d) continue; }
+    if(d<1e9){ ex=Math.max(p.x0-px,0,px-p.x1); ez=Math.max(p.z0-pz,0,pz-p.z1); lb=d*(1+2e-9)+2e-9; if(ex*ex+ez*ez>=lb*lb) continue; }
     prima=d; for(i=p.da;i<p.a;i++) d=Math.min(d,distSeg(px,pz,linea[i],linea[(i+1)%n]));
     if(d<prima) vinto=j<0?c.ultimo:j;
   }
@@ -59,9 +59,20 @@ RM.distLinea = function(px,pz,linea,chiusa){
 };
 RM.distFiume = function(x,z){ return RM.distLinea(x,z,RM.FIUME,false); };
 RM.distStrade = function(x,z){ var d=1e9; for(var i=0;i<RM.STRADE.length;i++) d=Math.min(d,RM.distLinea(x,z,RM.STRADE[i],false)); return d; };
+/* Il raggio orizzontale può incontrare solo i lati della sua fascia. Stesso test sui vertici, compresa la chiusura. */
+var fasceMura=new Map(), cintaIndicizzata, latiCinta;
 RM.dentroMura = function(x,z){
-  var p=RM.MURA, dentro=false;
-  for(var i=0,j=p.length-1;i<p.length;j=i++){
+  var p=RM.MURA, dentro=false, i,j,k,L;
+  if(p!==cintaIndicizzata || p.length!==latiCinta){
+    fasceMura.clear(); cintaIndicizzata=p; latiCinta=p.length;
+    for(i=0,j=p.length-1;i<p.length;j=i++){
+      for(k=Math.floor(Math.min(p[i][1],p[j][1])/10);k<=Math.floor(Math.max(p[i][1],p[j][1])/10);k++){
+        L=fasceMura.get(k); if(!L) fasceMura.set(k,L=[]); L.push(i);
+      }
+    }
+  }
+  L=fasceMura.get(Math.floor(z/10)); if(!L) return false;
+  for(k=0;k<L.length;k++){ i=L[k]; j=i?i-1:p.length-1;
     if((p[i][1]>z)!==(p[j][1]>z) && x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) dentro=!dentro;
   }
   return dentro;
@@ -519,9 +530,9 @@ function posaSuolo(){
     for(kk=1;kk<=10;kk++) post.push([fz[0]+(fz[0]-fz1[0])/lz*250*kk,fz[1]+(fz[1]-fz1[1])/lz*250*kk]);
     var cvF=new THREE.CatmullRomCurve3(pre.concat(Lf,post).map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), nF=Math.round(cvF.getLength());
     cvF.arcLengthDivisions=nF*2; cvF.updateArcLengths();
-    for(kk=0;kk<=nF;kk++){ var pF=cvF.getPointAt(kk/nF), chF=Math.floor(pF.x/10)+','+Math.floor(pF.z/10); (SECCHI[chF]||(SECCHI[chF]=[])).push(pF.x,pF.z); } }
+    for(kk=0;kk<=nF;kk++){ var pF=cvF.getPointAt(kk/nF), chF=Math.floor(pF.x/10)*4096+Math.floor(pF.z/10); (SECCHI[chF]||(SECCHI[chF]=[])).push(pF.x,pF.z); } }
   function distAcqua(x,z){ var cx=Math.floor(x/10), cz=Math.floor(z/10), m=1e18, a, b, s, q;
-    for(a=-2;a<=2;a++) for(b=-2;b<=2;b++){ s=SECCHI[(cx+a)+','+(cz+b)]; if(!s) continue; for(q=0;q<s.length;q+=2) m=Math.min(m,(s[q]-x)*(s[q]-x)+(s[q+1]-z)*(s[q+1]-z)); }
+    for(a=-2;a<=2;a++) for(b=-2;b<=2;b++){ s=SECCHI[(cx+a)*4096+cz+b]; if(!s) continue; for(q=0;q<s.length;q+=2) m=Math.min(m,(s[q]-x)*(s[q]-x)+(s[q+1]-z)*(s[q+1]-z)); }
     return m>400?1e9:Math.sqrt(m); }
   for(i=0;i<pos.count;i++){
     x=curva(pos.getX(i)); z=curva(pos.getZ(i));
@@ -618,15 +629,31 @@ function posaSuolo(){
   /* la quota del terreno come è disegnato (triangolo per triangolo): fra un vertice e l'altro della maglia RM.h, più fine, può uscirne di qualche metro sui bordi delle terrazze.
      Le strade la seguono, così non galleggiano e non affondano (23 novembre 2026) */
   var N=S+1, inv=function(v){ var s=v<0?-1:1, a=Math.min(1,Math.abs(v)/3400), t=a; for(var k=0;k<12;k++){ var t2=t*t, t6=t2*t2*t2; t-=(.2*t+.05*t2*t+.75*t6*t-a)/(.2+.15*t2+5.25*t6); if(t>1) t=1; } return s*t; };      // (25 novembre 2026) il ciclo non aveva le graffe e faceva un passo solo: oltre 1,5 km dal Foro la cella cercata era sbagliata (fino a 130 celle) e strade, rampe dei ponti e figure prendevano la quota di un altro punto (Flaminia a ponte Milvio 105 m sotto terra); col tetto a 1 dodici passi bastano ovunque (scarto sotto un milionesimo di cella)
+  /* L'inversa serve solo a scegliere la cella. In una unità cade al massimo un bordo (passo minimo 1360/S).
+     Vicino al bordo manteniamo i dodici passi storici, anche per gli arrotondamenti esattamente sul vertice. */
+  var bordi=new Float64Array(N), celleSuolo=new Uint16Array(6800);
+  for(i=0;i<N;i++) bordi[i]=curva(i*2/S-1);
+  for(var u=0,ic=0;u<celleSuolo.length;u++){
+    while(ic<S-1 && bordi[ic+1]<=u-3400) ic++;
+    celleSuolo[u]=ic;
+  }
+  function cellaSuolo(v){
+    if(v<=-3400) return 0;
+    if(v>=3400) return S-1;
+    var j=celleSuolo[Math.floor(v)+3400];
+    if(v>bordi[j+1]) j++;
+    if(v-bordi[j]>1e-4 && bordi[j+1]-v>1e-4) return j;
+    return Math.max(0,Math.min(S-1,Math.floor((inv(v)+1)*S/2)));
+  }
   RM.hSuolo=function(x,z){
-    var tx=(inv(x)+1)*S/2, tz=(inv(z)+1)*S/2, ix=Math.max(0,Math.min(S-1,Math.floor(tx))), iz=Math.max(0,Math.min(S-1,Math.floor(tz)));
-    var x0=curva(ix*2/S-1), x1=curva((ix+1)*2/S-1), z0=curva(iz*2/S-1), z1=curva((iz+1)*2/S-1), fx=(x-x0)/(x1-x0), fz=(z-z0)/(z1-z0);
+    var ix=cellaSuolo(x), iz=cellaSuolo(z);
+    var x0=bordi[ix], x1=bordi[ix+1], z0=bordi[iz], z1=bordi[iz+1], fx=(x-x0)/(x1-x0), fz=(z-z0)/(z1-z0);
     var a=pos.getY(iz*N+ix), b=pos.getY((iz+1)*N+ix), c=pos.getY((iz+1)*N+ix+1), d=pos.getY(iz*N+ix+1);      // i due triangoli della cella: (a,b,d) e (b,c,d), come in PlaneGeometry
     return fx+fz<=1 ? a+(d-a)*fx+(b-a)*fz : c+(b-c)*(1-fx)+(d-c)*(1-fz);
   };
   RM.suoloTri=function(x,z){      // il triangolo della maglia del suolo (posizione nell'indice) sotto un punto: lo usa ripianiVie (4 dicembre 2026)
-    var tx=(inv(x)+1)*S/2, tz=(inv(z)+1)*S/2, ix=Math.max(0,Math.min(S-1,Math.floor(tx))), iz=Math.max(0,Math.min(S-1,Math.floor(tz)));
-    var x0=curva(ix*2/S-1), x1=curva((ix+1)*2/S-1), z0=curva(iz*2/S-1), z1=curva((iz+1)*2/S-1);
+    var ix=cellaSuolo(x), iz=cellaSuolo(z);
+    var x0=bordi[ix], x1=bordi[ix+1], z0=bordi[iz], z1=bordi[iz+1];
     return 2*(iz*S+ix)+((x-x0)/(x1-x0)+(z-z0)/(z1-z0)<=1?0:1);
   };
 }
