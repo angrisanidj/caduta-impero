@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 10:22 (commit 95cdb9a). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 11:36 (commit 09fd5ce). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -175,7 +175,7 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 10. Tempio di Giunone Moneta: sepolto di 1208 cm — quanto 1108 — x -211.5, z -121.5 — Tempio di Giunone Moneta — tutti gli anni
 11. Tempio di Saturno (come: fori): sepolto di 726 cm — quanto 626 — x -123.7, z 19.5 — Tempio di Saturno — tutti gli anni
 12. Tabularium (come: fori): sepolto di 744 cm — quanto 644 — x -143.6, z -90.9 — Tabularium — tutti gli anni
-13. Teatro e Crypta di Balbo: sospeso di 705 cm — quanto 705 — x -577, z -184.6 — Teatro e Crypta di Balbo — tutti gli anni
+13. Teatro e Crypta di Balbo: sospeso di 761 cm — quanto 761 — x -519.1, z -169.2 — Teatro e Crypta di Balbo (51 m) — tutti gli anni
 14. Basilica di Massenzio: sepolto di 610 cm — quanto 510 — x 310.1, z 56.9 — Basilica di Massenzio (35 m) — 410, 550, 800, 852
 15. tegolepietro, senza nome a (-2594.5, -1080), San Pietro (come: pietro): sospeso di 1470 cm — quanto 1470 — x -2629.9, z -1112.4 — San Pietro — 800, 852
 16. Sbocco della Cloaca Massima: sepolto di 682 cm — quanto 582 — x -409.7, z 410.3 — Sbocco della Cloaca Massima — tutti gli anni
@@ -462,7 +462,7 @@ Casi per anno: 235 88, 300 91, 410 62, 550 141, 800 414, 852 243
 113. fuori — quanto 1 — x 561.3, z 377.2 — Colosseo (60 m) — 235, 300
 114. fuori — quanto 1 — x -677.8, z -68.6 — Portico d'Ottavia (115 m) — 235
 115. fuori — quanto 1 — x 572.1, z 379.2 — Colosseo (61 m) — 235, 300, 300
-116. fuori — quanto 1 — x -686, z -71.3 — Portico d'Ottavia (124 m) — 550
+116. fuori — quanto 1 — x -686, z -71.3 — Teatro e Crypta di Balbo (118 m) — 550
 117. fuori — quanto 1 — x 310.2, z -617.6 — Terme di Costantino (85 m) — 235
 118. fuori — quanto 1 — x -296.8, z -627.9 — Arcus Novus — 800, 852
 119. fuori — quanto 1 — x 668.3, z 193.3 — Terme di Tito (59 m) — 300
@@ -483,7 +483,7 @@ Casi per anno: 235 88, 300 91, 410 62, 550 141, 800 414, 852 243
 134. fuori — quanto 1 — x -585.3, z 445.4 — Ponte Emilio (57 m) — 235, 300
 135. fuori — quanto 1 — x 338.8, z -654.9 — Terme di Costantino (111 m) — 300
 136. fuori — quanto 1 — x 687, z 268.7 — Colosseo (59 m) — 235, 235, 300, 300
-137. fuori — quanto 1 — x -732.3, z -96.9 — Teatro e Crypta di Balbo (156 m) — 235, 300
+137. fuori — quanto 1 — x -732.3, z -96.9 — Teatro e Crypta di Balbo (130 m) — 235, 300
 138. fuori — quanto 1 — x 670.1, z 314.9 — Colosseo (56 m) — 235, 300
 139. fuori — quanto 1 — x 693.5, z 261.7 — Colosseo (66 m) — 235, 300
 140. fuori — quanto 1 — x 665.6, z 327.8 — Colosseo (59 m) — 235, 300

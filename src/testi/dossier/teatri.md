@@ -1523,5 +1523,76 @@ Scritta dal subagente del passo 2 dei teatri (consegna `src/prove/consegne/conse
 
 **7. Costruito (stesso giorno).** Voce `domiziano`: `x:-101.267, z:-73.186, ry:1.63101`, `stadio(B,27.54,10.61,1.9,ARENA_DOMIZIANO)` con l'arena `[22.81,5.29,2.65]` (`RM.arenaStadio` in `js/monumenti.js`, usata anche dal pubblico delle corse in `js/scene-tappe.js`). Lo scarto dell'arena costruita dal contorno è quello della riga «misura» del punto 4; guardato dall'alto col contorno disegnato in rosso (`src/prove/gteatri/t2/f-zoom-300.jpg`, `f-alto-300.jpg`, `f-alto-852.jpg`). L'ingresso ovest (26,5 m a sud del centro, non toccato) cade ora a z circa −70,2, contro −71,35 di prima; il contorno di Sant'Agnese va da z −66,3 a −72,3. Terme di Nerone a 7,2 m dalla facciata est (prima 2,5); Odeon oltre 10 m; nessuna via a meno di 10 m; case 2.383 identiche.
 
+## Pompeo, controllo del posto sugli isolati di oggi (12 dicembre 2026)
+
+Scritta dal subagente del passo 3 dei teatri (consegna `src/prove/consegne/consegna-teatri-3-pompeo-balbo-forma.md`) PRIMA di toccare il codice. Script `src/prove/gteatri/t3/pompeo-posto.mjs`, punti in `pompeo-posto.json`. Nessuna richiesta in rete: contorni dell'interfaccia 0.6 di OpenStreetMap già su disco (`src/prove/ricteatri/dl/osm/pompeo.json`, scaricato l'8 dicembre). Conversione con la formula di `RM.ll`. Centro della voce: (−94,3; −30,8), facciata (facce degli archi) a 80 m, orchestra (`rorc`) 23 m.
+
+**1. Il giro interno: via di Grotta Pinta** (via 210665004, 16 vertici, da 166° a 307° visti dal centro). Dal centro della voce ogni vertice sta fra **22,5 e 24,5 m** (medio 23,7). Cerchio libero sui 16 vertici: centro **(−94,35; −30,72)**, raggio **23,1 m**, scarto medio 0,5 m, massimo 1,1. Il centro della curva sta **0,95 m** dal centro della voce, e il raggio è quello dell'orchestra del modello (23 m; Lanciani tav. 21: circa 22 m, §1). La via segue dunque il giro dell'orchestra e il centro della voce sta sul suo centro entro un metro.
+
+**2. Il giro esterno: le facciate delle case sul lato di piazza del Biscione, piazza Pollarola e piazza del Paradiso** (case 127586137, 127586156, 128570580, 128570590, 128570593, 128570595, 128570598, 128570600, 128570605; 15 vertici fra 250° e 342°). Distanza dal centro della voce, punto per punto (m):
+
+| gradi dal nord | 250 | 254 | 261 | 270 | 296 | 301 | 303 | 310 | 312 | 317 | 322 | 326 | 330 | 337 | 342 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| distanza | 80,7 | 81,1 | 82,4 | 82,8 | 83,5 | 82,2 | 82,2 | 82,8 | 83,4 | 84,4 | 85,1 | 85,2 | 84,2 | 81,5 | 79,4 |
+| fuori dalla facciata del modello (80,7 con la cornice) | 0,0 | 0,4 | 1,7 | 2,1 | 2,8 | 1,5 | 1,5 | 2,1 | 2,7 | 3,7 | 4,4 | 4,5 | 3,5 | 0,8 | −1,3 |
+
+Medio **82,7 m**, cioè le case stanno in media **2,0 m fuori** dalla cornice della facciata del modello (fra −1,3 e 4,5). È ciò che ci si aspetta da case costruite sopra e davanti alla facciata (Gauthiez per l'Odeon: le case sopra gli edifici da spettacolo avanzano spesso di 5-10 m, §17.2) e torna col raggio di Lanciani (83,9 m alla faccia dei pilastri, §1). Un cerchio libero su queste facciate (centro (−95,05; −31,24), 75 m) non vale: case irregolari su 92° di arco, il raggio non si separa dal centro (come per Marcello, sezione «Marcello, posto e asse», punto 2). Il palazzo Orsini Pio Righetti (via 127586144) sta fra 57 e 96 m dal centro, a 269-283°: è il blocco sopra il tempio, non un giro.
+
+**3. Esito.** Il giro interno dà il centro entro 1 m; il giro esterno sta a 2 m in media fuori dalla facciata, mai più di 4,5. Lo scarto medio è sotto i 3 m della consegna: **P1 confermata, posto, verso e raggio restano** (`x:-94.3, z:-30.8, ry:-PI/2, r:8`). Nessuna riserva sul posto.
+
+## Balbo, posto del teatro e della Crypta (misura del 12 dicembre 2026)
+
+Teatri, passo 3, punto 2.1 (riga B1 della tabella unica: «posto non riportato»). Lavoro in `src/prove/gteatri/t3/` (`riporto-gatti10.py`, `riporto-gatti34.py`, `riporto-manacorda.py`, i `.json` accanto; contorni di OpenStreetMap già scaricati in `balbo-osm.json`). Coordinate di scena in unità di 10 m (x verso est, z verso sud). Le tre figure di Gatti 1979 sono state guardate nel pannello del browser su Persée (immagini delle illustrazioni, non salvate): fig. 10 `T1_0260_0001_1.png` (2578 x 1728, tavola fuori testo «Pianta del Teatro e della Crypta di Balbo», G. Gatti 1963), fig. 11 `T1_0261_0000_1.png` (824 x 1080, «I cunei del Teatro di Balbo nel palazzo Paganica»), fig. 34 `T1_0287_0000_1.png` (922 x 732, «Complesso dei resti della Crypta Balbi in via delle Botteghe Oscure…»). Pixel letti su ritagli ingranditi due volte con un righello in pixel. La pianta di Manacorda 1987 (p. 604, già su disco, `16b`) è riportata allo stesso modo come controllo.
+
+**1. Fig. 10 (teatro e Crypta, scala 0-100 m: 7,88 px/m sulla barra).** Similitudine (scala, giro, spostamento) ai minimi quadrati su sei spigoli di case e due fili di oggi, tutti su OpenStreetMap:
+
+| punto di oggi | pixel | OSM (scena) | scarto |
+|---|---|---|---|
+| A spigolo nord-est di palazzo Caetani (via Caetani / Botteghe Oscure) | 841,5; 423,5 | (−58,12; −25,98) | 0,26 m |
+| B spigolo nord-ovest dell'isolato del museo (via Caetani / Botteghe Oscure) | 910,5; 418,5 | (−57,305; −26,02) | 0,86 m |
+| C spigolo sud-ovest di Santa Caterina dei Funari (via Caetani / via dei Funari) | 895; 1275 | (−56,565; −14,844) | 2,23 m |
+| D spigolo sud-est di palazzo Mattei di Giove (via Caetani / via dei Funari) | 834; 1300 | (−57,60; −14,80) | 2,10 m |
+| E gomito della faccia ovest di palazzo Mattei di Paganica | 327,5; 476 | (−64,68; −24,73) | 1,42 m |
+| F spigolo nord-ovest di palazzo Mattei di Paganica | 360; 425 | (−64,39; −25,67) | 1,30 m |
+| G faccia ovest di palazzo Paganica (filo) | 277,5; 855 | via 125375053 | 0,36 m |
+| H faccia ovest di palazzo Giacomo Mattei (filo) | 249; 1145 | via 125374958 | 0,55 m |
+
+Scala trovata 7,71 px/m (la barra dice 7,88: la tavola è stampata il 2 % più piccola o il disegno delle case di oggi è un po' largo), giro −3,70°. **Scarto medio 1,13 m, massimo 2,23 m** (i due spigoli su via dei Funari, che nella tavola stanno 3 m più a sud l'uno dell'altro e su OpenStreetMap alla stessa altezza). Riportati sulla scena:
+
+- **centro della cavea** (cerchio dei 18 pilastri esterni disegnati, scarto medio dal cerchio 0,10 m): **(−60,20; −20,25)**; raggio di quei pilastri 46,6 m;
+- linea del diametro (dove finiscono i giri): x −60,21; fronte del palco −59,52 (6,8 m dal centro); fronte della scena coi pilastri a croce −58,45 (17,5 m); muro di fondo della scena, disegnato a tratti sotto la facciata di palazzo Caetani, **−57,88 (23,2 m dal centro)**;
+- Crypta: muro nord z −25,28 (a x −54,09); muro sud z −16,13; muro est x −50,75 (a z −24,15) e −50,29 (a z −17,03); centro della corda dell'esedra **(−50,48; −20,76)**; fila dei pilastri del portico nord z −24,00, del portico sud −17,47, del portico est x −51,83; il lato ovest della Crypta non è disegnato da sé: la fila dei pilastri del portico nord arriva al filo est di via Caetani (x −56,89).
+- Fuori dal muro sud, fra x −54,0 e −51,4, sette muri corti perpendicolari al muro, lunghi circa 5 m (la fila «a pettine», riga B10).
+
+**2. Fig. 11 (cunei in palazzo Paganica, scala 0-50 m: 7,82 px/m; freccia del nord girata di 23,4° a sinistra).** Sulla figura di oggi c'è solo piazza Paganica coi suoi due fronti: il riporto poggia su UN punto (il gomito della faccia ovest di palazzo Paganica, (192,5; 112,5) px → (−64,68; −24,73)) più il filo della stessa faccia e la freccia del nord. Il filo dà il giro indipendentemente dalla freccia: 25,5° contro 23,4°. Centro dei due raggi scritti (41,08 e 30,60): **(−60,13; −20,36)** con la freccia, **(−60,29; −20,20)** col filo; il punto sud della faccia cade a 0,9 m e a 0,0 m dal filo di OpenStreetMap. Il centro della fig. 11 sta **a 1,1-1,3 m da quello della fig. 10**: le due figure, riportate con punti diversi, si confermano. (Meno di tre punti di oggi: vale come controllo, non da sola.) Le testate misurate sulla figura stanno a 41,7 m dal centro, il muro curvo a 30,1 m: entro 0,6 m dalle cifre scritte.
+
+**3. Fig. 34 (resti della Crypta, scala 0-50 m: 7,82 px/m, nord in alto).** Uno spigolo e quattro tratti di filo di oggi: spigolo nord-ovest dell'isolato del museo (135; 154,4 px), filo est di via Caetani in due punti (vie 125241600 e 125241566), filo sud di via delle Botteghe Oscure in due punti (vie 125241576 e 125241588). Scala della barra, giro −0,75°. **Scarti 0,04-0,19 m.** Riportati: muro nord z −25,17 (a x −55,17) e −25,22 (a x −51,33); fila dei pilastri del portico nord z −23,88, e il suo capo ovest a x −57,81, sotto via Caetani; muro est x −50,49; centro della corda dell'esedra **(−50,79; −20,75)**; pilastri del portico est x −52,15. La figura finisce a z −19 circa: il muro sud non c'è.
+
+**4. Manacorda 1987 (controllo, scala libera 9,80 px/m, giro −1,70°; nove punti su cinque fili di oggi, scarto medio 0,09 m, massimo 0,25 m).** Muro nord z −25,03 (capo ovest, x −57,52) e −25,24 (a x −50,58); **muro sud z −15,61 / −15,66** (scavato dopo il 1981); muro est x −50,82 (a z −23,62) e −50,63 (a z −15,97); centro dell'esedra sul muro est (−50,74; −20,46); pilastri del portico nord z −23,77, sud −17,00, est x −52,11; i fili tratteggiati dei portici arrivano a ovest fino a x −57,5.
+
+**5. Che cosa dicono insieme.** Muro nord: −25,03…−25,28 nelle tre piante (entro 0,25 m fra loro). Muro est: −50,3…−50,8 (entro 0,5 m). Corda dell'esedra: (−50,48…−50,79; −20,46…−20,76), entro 0,4 m. Pilastri dei portici nord ed est entro 0,3 m. **Il muro sud diverge**: Gatti 1963 lo disegna a −16,13, Manacorda dopo lo scavo a −15,6: 5 m. Vale Manacorda (scavo; e la tabella, riga B6: 94 m da asse ad asse, che è quanto dà il suo riporto, 94,2). **Giro**: la Crypta di Manacorda e della fig. 34 è girata di 0,75-1,7° (muro nord) e 1,4° (muro est) rispetto al nord della scena; la fig. 10 disegna Crypta e teatro paralleli a via Caetani, girati di 3,7°: è il giro di tutta la tavola, e la sua Crypta esce perciò 2° più girata di quella scavata. Si prende **1,5° per tutta la voce** (teatro e Crypta paralleli, come nella fig. 10): sul capo della cavea, a 45 m dal centro, la differenza col 3,7° della fig. 10 è di 1,7 m. **Lato ovest della Crypta**: con 65 m (riga B7) dal muro est (−50,65) cade a −57,15, cioè sul filo est di via Caetani (−57,3…−57,1), dove arrivano i portici di Manacorda; la fila nord della fig. 34 va 6 m oltre, verso il muro di fondo della scena (−57,88 nella fig. 10): fra Crypta e scena, sotto via Caetani, il raccordo non è noto.
+
+**6. Quanto sbaglia la voce di oggi** (`x:-57.7, z:-21.5, ry:-PI/2`, `r:4.75`, Crypta `cw 9, cd 8.4, cz -5.6`):
+
+| elemento | voce di oggi | misura | scarto |
+|---|---|---|---|
+| centro del teatro | (−57,7; −21,5) | (−60,2; −20,27) (fig. 10 e 11) | **27,9 m** (25 m troppo a est, 12 m troppo a sud) |
+| facciata della cavea, sull'asse | x −62,45 (r 47,5) | x −64,7 (r 45 dal centro nuovo; faccia ovest di palazzo Paganica −64,7…−65,1) | 22,5 m |
+| centro della Crypta | (−52,1; −21,5) | (−53,9; −20,38) | 21 m |
+| muro est della Crypta (con l'esedra) | x −47,9 | −50,65 | **27,5 m** troppo a est |
+| lato ovest della Crypta | x −56,3 | −57,15 | 8,5 m troppo a est |
+| muri nord e sud | −26,0 e −17,0 | −25,13 e −15,63 | 8,7 m e 13,7 m |
+| esedra | (−47,9; −21,5) | (−50,67; −20,66) | 29 m |
+
+Oggi il centro del teatro sta su via Caetani, dove la fig. 10 mette la scena, e l'esedra cade sotto Santo Stanislao dei Polacchi, 28 m fuori dal muro est vero.
+
+**7. Decisione.** Il riporto regge entro 1,1 m in media (fig. 10, massimo 2,2), le tre piante della Crypta si accordano entro 0,5 m su muro nord, muro est ed esedra, e la fig. 11 conferma il centro della fig. 10 entro 1,3 m: **sotto i 3-4 m della consegna, la voce si sposta**. Valori per la costruzione:
+
+- voce: centro **(−60,2; −20,27)** (media delle figg. 10 e 11), `ry: -PI/2 + 0,0262` (1,5°: cavea verso ovest, 1,5° a sud dell'ovest); facciata a r 4,5 (riga B2);
+- Crypta in coordinate locali della voce (x locale verso sud, z locale verso ovest): centro (0,055; −6,30); muri nord e sud a x −4,645 e 4,755 (94 m da asse ad asse); lato ovest a z −3,05, muro est a z −9,55 (65 m); esedra col centro sul muro est a (−0,14; −9,54); fila a pettine fuori dal muro sud, fra z −6,1 e −8,75, sette muri lunghi 0,49 (dalla fig. 10, portati sul muro sud di Manacorda);
+- le zone delle case restano dove sono nel mondo (scritte nel riferimento nuovo) e la quota resta quella di prima (`piano`), perché case e terreno restino identici: nessuna casa e nessuna via cadono nell'impronta nuova (`b0-balbo-dati.txt`: 2.382 case, nessuna entro mezza diagonale dall'impronta).
+
+**Buchi.** La fig. 10 è del 1963, prima dello scavo della Crypta: il muro sud di Gatti è 5 m più a nord. Nessuna figura dà l'asse del teatro indipendentemente dalla Crypta (1,5° è una scelta). Il raccordo fra scena e Crypta sotto via Caetani non è noto. La fig. 11 da sola poggia su un punto solo.
+
 
 

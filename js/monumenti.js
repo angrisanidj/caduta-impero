@@ -350,7 +350,7 @@ function teatro(B,r,h,tre){                              // cavea a semicerchio 
    Altezze degli archi, numero dei sedili e delle colonne della scena sono uno schema dove la fonte non li dà: lo dicono le schede. */
 function teatroVero(B,o){
   var r=o.r, n=o.archi, col=o.col||P.travertino, sem=o.semi||col, sed=o.sedili||P.tufo, H=o.ordini, top=o.attico?o.attico[1]:H[H.length-1][1], k;
-  var e=RM.ellisse(r,r,n,0,PI), ri=r-.55, w=RM.ellisse(ri,ri,n,0,PI), passo=PI*r/n, ro=o.rorc||r*.25, hc=top-.12, NS=28;
+  var e=RM.ellisse(r,r,n,0,PI), ri=r-.55, w=RM.ellisse(ri,ri,n,0,PI), passo=PI*r/n, ro=o.rorc||r*.25, hc=(o.caveaFino||top)-.12, NS=28;      // o.caveaFino (Pompeo, 12 dicembre 2026): la cima della cavea sotto un attico più alto; gli altri teatri come prima
   function an(q){ return RM.ellisse(q,q,NS,0,PI); }
   for(k=0;k<n;k++) H.forEach(function(q){ campata(B,e[k],e[k+1],q[0],q[1],passo*.58,q[2],.24,col); });                                  // la facciata: arcate aperte
   H.forEach(function(q,l){ var c=RM.ellisse(r+.07,r+.07,n,0,PI); B.striscia(c,q[1]-.09,c,q[1],P.marmo,false).striscia(e,q[1]-.09,c,q[1]-.09,P.marmo,false);      // cornice in cima a ogni ordine
@@ -360,8 +360,9 @@ function teatroVero(B,o){
       B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.045,.05,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),sc); }); }); });
   if(o.attico){ var a0=o.attico[0], a1=o.attico[1];                                                                                       // l'attico: muro pieno, lesene, cornicione
     B.striscia(e,a0,e,a1,col,false).striscia(e,a1,w,a1,col,false);
-    e.forEach(function(p,q){ if(q%2===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });
-    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,P.marmo,false); }
+    var lp=o.atticoLesene||2; e.forEach(function(p,q){ if(q%lp===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });      // lp (Pompeo): 1, una lesena sopra ogni pilastro; Marcello una ogni due, come prima
+    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,P.marmo,false);
+    if(o.atticoFin) B.fornici(e,o.atticoFin[0],o.atticoFin[1],o.atticoFin[2],2,false,true); }      // o.atticoFin [quota, altezza, larghezza]: finestrelle quadre a campate alterne (Pompeo)
   B.striscia(w,0,w,top,col,false);                                                                                                        // il muro di fondo dell'ambulacro
   for(k=0;k<14;k++){ var ra=ro+(ri-ro)*k/14, rb=ro+(ri-ro)*(k+1)/14, ya=.3+(hc-.3)*k/14, yb=.3+(hc-.3)*(k+1)/14;                         // la cavea, a gradini
     B.striscia(an(ra),ya,an(ra),yb,sed,false).striscia(an(ra),yb,an(rb),yb,sed,false); }
@@ -379,6 +380,13 @@ function teatroVero(B,o){
   if(o.tettoia) B.quad([-Ls/2,Sh,zf],[Ls/2,Sh,zf],[Ls/2,Sh-.25,.05],[-Ls/2,Sh-.25,.05],P.coppi);                                          // il tetto sporgente sopra il palco
   if(o.aule) [-1,1].forEach(function(s){ var al=o.aule, xa=s*(Ls/2+al[0]/2);                                                              // le aule absidate ai capi della scena
     B.scatola(al[0],Sh*.75,al[1],xa,0,zf-al[1]/2,col).falde(al[1],.3,al[0]+.1,xa,Sh*.75,zf-al[1]/2,P.coppi,PI/2,col).cilindro(al[0]*.36,Sh*.6,xa,0,zf-al[1],col,null,10); });
+}
+/* Il velario sulla facciata di un teatro (Pompeo, 12 dicembre 2026): sulla mezza facciata di raggio r e n campate di teatroVero, al mezzo di ogni passo-esima campata, una mensola
+   di pietra (mensole) o un palo di legno ritto sulla mensola (pali). I pali si fanno per ultimi nella voce: dal 546 la geometria si ferma prima di loro (in fondo al file) */
+function velario(B,r,n,y,h,passo,col,pali){
+  var e=RM.ellisse(r,r,n,0,PI), k;
+  for(k=0;k<n;k+=passo){ var vm=[(e[k][0]+e[k+1][0])/2,(e[k][1]+e[k+1][1])/2], va=Math.atan2(vm[0],vm[1]);
+    if(pali) B.scatola(.035,h,.035,vm[0]*1.008,y+.07,vm[1]*1.008,P.tronco,va); else B.scatola(.06,.07,.07,vm[0]*1.006,y,vm[1]*1.006,col,va); }
 }
 /* L'anfiteatro Castrense (voci castrense e castrensemura): tutto di mattoni, tre piani. 9 dicembre 2026 (Sessorio, punto 1; fascicolo src/testi/dossier/sessorio.md, T0 e
    tabella unica): centro e asse dall'arco di mura che su OpenStreetMap ricalca la facciata sud (via 998191565, rilevamenti 110-248 gradi dal centro) e da tre piante; l'asse lungo
@@ -4184,7 +4192,14 @@ var M=[
     ordini di colonne della scena sono di it.wikipedia («Teatro di Pompeo»). Schema: altezze (30 m), numero degli archi, profondità della scena, misure del tempio. */
  {id:'pompeo', nome:'Teatro di Pompeo', x:-94.3,z:-30.8, ry:-PI/2, zone:[[0,0,10],[0,-14,10]], fa:function(B){
     var PEP=RM.col(0xb3ab9a), GRR=RM.col(0x9a6253);                                                                                      // peperino e granito rosso
-    teatroVero(B,{r:8, archi:48, ordini:[[.05,1.05,.76],[1.05,2.05,.72],[2.05,3,.66]], col:PEP, semi:[GRR,PEP,PEP], sedili:P.marmo, rorc:2.3, scena:[9.5,1.4,2.9], frons:3, tettoia:true});
+    /* 12 dicembre 2026 (teatri, passo 3; fascicolo src/testi/dossier/teatri.md, tabella unica, riga P2, decisione della sessione principale): in cima ai tre ordini un ATTICO pieno,
+       come nella ricostruzione di Monterroso (2010, letta nella recensione di Letellier-Taillefer, p. 584) e in quella di Burge pubblicata da Packer (veduta guardata, §15.3): muro
+       pieno con una lesena sopra ogni pilastro, finestrelle quadre a campate alterne, cornice, un palo del velario per campata su una mensola. Alto 11,8 m, circa 1,2 volte un
+       ordine; la cima della facciata sale da 30 a 41,8 m. Il plastico di Gismondi ha tre registri senza attico, Madeleine due livelli: lo dice la scheda. La cavea resta alta
+       com'era (caveaFino), sotto la cima dell'attico: il tempio, il suo podio e la scala (riserva 633) non si toccano. Sui telefoni una lesena, una mensola e un palo ogni due campate */
+    var tel=RM.piccolo, pv=tel?2:1;
+    teatroVero(B,{r:8, archi:48, ordini:[[.05,1.05,.76],[1.05,2.05,.72],[2.05,3,.66]], attico:[3,4.18], caveaFino:3, atticoLesene:pv, atticoFin:[3.4,.3,.3], col:PEP, semi:[GRR,PEP,PEP], sedili:P.marmo, rorc:2.3, scena:[9.5,1.4,2.9], frons:3, tettoia:true});
+    velario(B,8,48,3.85,.85,pv,PEP,false);                                                                                               // le mensole di pietra; i pali di legno in fondo alla voce
     B.scatola(2.5,2.85,2.3,0,0,6.3,PEP);                                                                                                  // il podio del tempio, che sale dalla cavea dietro l'ultima fila
     B.dentro(0,2.85,6.4,PI,function(B){ B.tempio(2,2,1.3,0,0,0,{fronte:6,podio:.15,senzaScala:true}); });                                 // Venere Vincitrice, rivolta alla scena
     /* Giro A (5 dicembre 2026): prima la scala del tempio finiva 12 m sopra i sedili, nel vuoto. Ora scende sulle file della cavea («con le file dei sedili come gradini»):
@@ -4196,6 +4211,7 @@ var M=[
     [-1,1].forEach(function(s){ B.colonne(s*3.4,-3.4,s*3.4,-18.6,20,.9,.045,.1);                                                          // le due file di colonne interne
       for(var k=0;k<9;k++) [2.2,4.6].forEach(function(x){ B.cilindro(.03,.25,s*x,.1,-4.2-k*1.7,P.tronco,null,4).cono(.38,.75,s*x,.3,-4.2-k*1.7,P.chioma,7); }); });      // i viali d'alberi
     B.scatola(2.4,1.5,1.5,0,0,-19.05,P.tufo).falde(1.6,.4,2.5,0,1.5,-19.05,P.coppi,PI/2,P.tufo);                                         // la Curia di Pompeo, murata
+    velario(B,8,48,3.85,.85,pv,PEP,true);                                                                                                // i pali del velario: PER ULTIMI (dal 546 la geometria si ferma prima di loro: «Il teatro di Pompeo senza i pali», in fondo al file)
  }},
  /* Rifatto il 27 novembre 2026 (Platner e Ashby, Theatrum Marcelli; it.wikipedia «Teatro di Marcello», che segue il Lexicon Topographicum): di travertino, «three series of open
     arcades», doriche e ioniche, e in cima un attico a muro pieno con paraste corinzie; 41 arcate e 42 semicolonne; alto circa 32,60 m, e i due ordini che restano ne misurano circa 20;
@@ -4627,23 +4643,42 @@ var M=[
  }},
  /* Teatro e Crypta di Balbo. Posizioni reali (OpenStreetMap): l'isolato del museo fra via Caetani, via delle Botteghe Oscure, via dei Polacchi e via dei Delfini è la crypta;
     la cavea (95 m di diametro) sta a ovest, sotto palazzo Mattei. Misure del portico e forma dell'esedra sono indicative. */
- {id:'balbo', nome:'Teatro e Crypta di Balbo', x:-57.7,z:-21.5, ry:-PI/2, zone:[[0,2.4,5.6],[0,-5.6,6.8]], et:1, fa:function(B){
-    /* 27 novembre 2026: il più piccolo dei tre, 95 m di diametro e circa 7700 spettatori (Platner e Ashby, Theatrum Balbi; it.wikipedia); delle sue arcate le fonti lette non dicono
+ /* 12 dicembre 2026 (teatri, passo 3; fascicolo src/testi/dossier/teatri.md, «Balbo, posto del teatro e della Crypta», e tabella unica, righe B1-B11): posto e verso dalla pianta
+    di Gatti 1963 (fig. 10 di Gatti 1979) riportata su otto punti di oggi con 1,1 m di scarto medio, confermata dalla fig. 11 (centro entro 1,3 m), dalla fig. 34 e da Manacorda 1987
+    per la Crypta (muro nord, muro est ed esedra entro 0,5 m fra le tre piante). Prima la voce stava 28 m fuori: centro su via Caetani, esedra sotto Santo Stanislao. Giro di 1,5 gradi
+    per teatro e Crypta insieme (la Crypta scavata; la fig. 10 li disegna paralleli). Zone e quota sono quelle di prima, tenute ferme nel mondo e scritte nel riferimento nuovo
+    (piano: la quota del centro vecchio), perché case e terreno restino identici. */
+ {id:'balbo', nome:'Teatro e Crypta di Balbo', x:-60.2,z:-20.27, ry:-PI/2+.0262, piano:1.2940889220231406, zone:[[-1.226958,-.132188,5.6],[-1.017382,-8.129442,6.8]], et:1, fa:function(B){
+    /* 27 novembre 2026: il più piccolo dei tre, circa 7700 spettatori (Platner e Ashby, Theatrum Balbi; it.wikipedia); delle sue arcate le fonti lette non dicono
        nulla: due ordini, come schema. Restano tracce in opera quadrata e reticolata della parte bassa della cavea. Il posto e l'asse di Platner (sotto palazzo Cenci) sono superati
-       dagli scavi della Crypta, dal 1981: il teatro sta a ovest del portico. */
-    teatroVero(B,{r:4.75, archi:30, ordini:[[.05,.95,.68],[.95,1.9,.64]], col:P.tufo, rorc:1.4, scena:[6.6,.8,1.9], frons:2});      // cavea verso ovest, scena lungo l'odierna via Caetani
-    /* la crypta: un cortile dietro la scena chiuso da gallerie coperte. Platner e Ashby, Crypta Balbi: il nome indica «a vaulted passage lighted from above»; perciò qui le gallerie
-       sono a volta, chiuse verso fuori, aperte ad archi verso il cortile, con le luci sul tetto (27 novembre 2026; prima era un portico a colonne come quello di Pompeo).
-       Larghezza e altezza delle gallerie, numero degli archi e delle luci sono uno schema. */
-    var cw=9, cd=8.4, cz=-5.6, cs=.8, ch=.85, z0=cz-cd/2, z1=cz+cd/2;
-    B.scatola(cw-2*cs,.06,cd-2*cs,0,0,cz,P.selce);                                                                                 // il cortile
-    B.scatola(cw,ch,cs,0,0,z0+cs/2,P.tufo).scatola(cw,ch,cs,0,0,z1-cs/2,P.tufo).scatola(cs,ch,cd-2*cs,-cw/2+cs/2,0,cz,P.tufo).scatola(cs,ch,cd-2*cs,cw/2-cs/2,0,cz,P.tufo);
-    B.aperture(-cw/2+cs,z0+cs+.01,cw/2-cs,z0+cs+.01,9,.06,.55).aperture(cw/2-cs,z1-cs-.01,-cw/2+cs,z1-cs-.01,9,.06,.55)                 // gli archi verso il cortile
-     .aperture(cw/2-cs-.01,z0+cs,cw/2-cs-.01,z1-cs,8,.06,.55).aperture(-cw/2+cs+.01,z1-cs,-cw/2+cs+.01,z0+cs,8,.06,.55);
-    for(var lk=0;lk<6;lk++){ var lx=-cw/2+cs+(lk+.5)*(cw-2*cs)/6, lz=z0+cs+(lk+.5)*(cd-2*cs)/6;                                     // le luci nella volta
-      B.scatola(.3,.02,.12,lx,ch,z0+cs/2,P.ombra).scatola(.3,.02,.12,lx,ch,z1-cs/2,P.ombra).scatola(.12,.02,.3,-cw/2+cs/2,ch,lz,P.ombra).scatola(.12,.02,.3,cw/2-cs/2,ch,lz,P.ombra); }
-    var es=RM.ellisse(1.1,1.1,12,PI,2*PI).map(function(p){ return [p[0],p[1]-9.8]; });             // l'esedra sul lato est: tombe nel VI secolo, scarico nel VII, calcara nell'VIII
-    B.striscia(es,0,es,1.5,P.mattone,false).fornici(es,.2,.8,.5,1,false);
+       dagli scavi della Crypta, dal 1981: il teatro sta a ovest del portico. 12 dicembre 2026: facciata a 45 m dal centro (riga B2: le testate dei cunei sono a 41,08 m, scritto da
+       Gatti; la facciata a pilastri, «non rilevabile ma ipoteticamente», porta il diametro a circa 90 m); prima 47,5. Scena com'era, solo spostata (schema). */
+    teatroVero(B,{r:4.5, archi:30, ordini:[[.05,.95,.68],[.95,1.9,.64]], col:P.tufo, rorc:1.4, scena:[6.6,.8,1.9], frons:2});      // cavea verso ovest, sotto palazzo Mattei di Paganica; scena verso via Caetani
+    /* La Crypta (12 dicembre 2026, righe B6-B10), in coordinate della voce (x verso sud, z verso ovest): muri nord e sud a 94 m da asse ad asse, spessi 1,5 m, ciechi verso fuori,
+       di tufo con gli spigoli di travertino (B6); lato ovest presso via Caetani, muro est con l'esedra 65 m più in là (B7); portici nord e sud profondi 12,4 m, est 13 m, pilastri
+       ogni 4,3 m circa, di mattoni coperti di stucco chiaro (B8). Il lato ovest, verso la scena, non è noto: qui un muro. Altezza (8,5 m), copertura piana, fascia sopra i pilastri,
+       sezione dei pilastri sono uno schema; le nicchie della faccia interna dei muri non sono disegnate. */
+    var CN=-4.645, CS=4.755, CW=-3.05, CE=-9.55, CT=.15, CH=.85, PN=CN+1.24, PS=CS-1.24, PE=CE+1.3, k;
+    B.scatola(PS-PN-.1,.06,CW-PE-.175,(PN+PS)/2,0,(PE+.05+CW-.075)/2,P.selce);                                                    // il cortile
+    B.scatola(CT,CH,CW-CE+CT,CN,0,(CW+CE)/2,P.tufo).scatola(CT,CH,CW-CE+CT,CS,0,(CW+CE)/2,P.tufo).scatola(CS-CN-CT,CH,CT,(CN+CS)/2,0,CW,P.tufo);      // muri nord, sud e ovest
+    var EX=-.14, ER=1.195, EA=.1396, EZ=CE+ER*Math.sin(EA), hc=ER*Math.cos(EA);                                                  // l'esedra: centro sul lato del cortile, corda sul muro est (B9)
+    [[CN+CT/2,EX-hc],[EX-hc,EX-.474],[EX-.354,EX+.355],[EX+.475,EX+hc],[EX+hc,CS-CT/2]].forEach(function(s){ B.scatola(s[1]-s[0],CH,CT,(s[0]+s[1])/2,0,CE,P.tufo); });      // muro est: sulla corda tre tratti pieni e due aperture di 1,2 m
+    [[CN,CW],[CN,CE],[CS,CW],[CS,CE]].forEach(function(p){ B.scatola(CT+.03,CH-.01,CT+.03,p[0],0,p[1],P.travertino); });        // gli spigoli di travertino (un dito sotto la cima del muro: niente facce sovrapposte)
+    B.scatola(PN+.05-CN-.08,.06,CW-CE-CT,(CN+.08+PN+.05)/2,CH-.06,(CW+CE)/2,P.tufo).scatola(CS-.08-PS+.05,.06,CW-CE-CT,(PS-.05+CS-.08)/2,CH-.06,(CW+CE)/2,P.tufo)      // le coperture dei portici, fra muro e pilastri
+     .scatola(PS-PN-.1,.06,PE+.05-CE-.08,(PN+PS)/2,CH-.06,(PE+.05+CE+.08)/2,P.tufo);
+    var nl=12, ne=16, zl=function(k){ return PE+k*(CW-.075-PE)/nl; }, xe=function(k){ return PN+k*(PS-PN)/ne; };
+    for(k=0;k<nl;k++){ B.scatola(.1,CH-.19,.1,PN,0,zl(k),P.intonaco).scatola(.1,CH-.19,.1,PS,0,zl(k),P.intonaco); }              // pilastri dei portici nord e sud
+    for(k=1;k<ne;k++) B.scatola(.1,CH-.19,.1,xe(k),0,PE,P.intonaco);                                                             // pilastri del portico est
+    B.scatola(.1,.13,CW-.075-PE+.05,PN,CH-.2,(PE+CW-.075)/2,P.intonaco).scatola(.1,.13,CW-.075-PE+.05,PS,CH-.2,(PE+CW-.075)/2,P.intonaco).scatola(PS-PN-.1,.13,.1,(PN+PS)/2,CH-.2,PE,P.intonaco);      // la fascia sopra i pilastri
+    /* l'esedra (B9): muro di raggio interno 11,95 m, spesso 1 m, poco meno di un semicerchio (164 gradi), sei sostegni su un giro di 7,35 m (tre trovati, tre ricostruiti: Gatti).
+       Altezza (7 m) e sostegni a schema; copertura non nota: qui scoperta. Tombe nel VI secolo, scarico nel VII, calcara nell'VIII-IX */
+    var ei=RM.ellisse(ER,ER,14,PI+EA,2*PI-EA).map(function(p){ return [EX+p[0],EZ+p[1]]; }), eo=RM.ellisse(ER+.1,ER+.1,14,PI+EA,2*PI-EA).map(function(p){ return [EX+p[0],EZ+p[1]]; });
+    B.striscia(ei,0,ei,.7,P.mattone,false).striscia(eo,0,eo,.7,P.mattone,false).striscia(ei,.7,eo,.7,P.mattone,false);
+    for(k=0;k<6;k++){ var ta=PI+EA+(k+.5)*(PI-2*EA)/6; B.scatola(.08,.55,.08,EX+.735*Math.cos(ta),0,EZ+.735*Math.sin(ta),P.intonaco); }      // i sei sostegni
+    /* fuori dal muro sud, fra x -54 e -51,4 del mondo, una fila di vani di mattoni perpendicolari al muro, «a pettine», d'età classica (B10; fig. 10 di Gatti, sette muri lunghi
+       circa 5 m, portati sul muro sud dello scavo). Bassi: altezza (4 m) e tetto a una falda sono uno schema */
+    [-6.11,-6.667,-6.978,-7.341,-7.859,-8.209,-8.741].forEach(function(z){ B.scatola(.495,.4,.05,CS+.07+.2475,0,z,P.mattone); });
+    B.quad([CS+.075,.45,-6.08],[CS+.075,.45,-8.77],[CS+.6,.36,-8.77],[CS+.6,.36,-6.08],P.coppi);
  }},
  /* Emporio. La Porticus Aemilia è posta sul muro superstite fra via Rubattino e via Florio (OpenStreetMap, relazione 17192321), che ne dà l'orientamento, e va da via Marmorata
     a via Franklin: 487 x 60 m, cinquanta navate a gradoni verso il fiume (ricostruzione di G. Gatti sulla Forma Urbis). Che il muro sia al centro dell'edificio è una nostra scelta.
@@ -6910,6 +6945,16 @@ M.forEach(function(o){
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=500?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Il teatro di Pompeo senza i pali (12 dicembre 2026, teatri, passo 3; velario() nella voce pompeo). I pali del velario sono di legno e si fanno per ultimi nella voce: dal 546,
+   abbandonato, la stessa maglia disegna la stessa geometria fermandosi prima di loro (stessi attributi, nessuna copia in memoria); le mensole di pietra restano. L'anno è quello
+   dell'abbandono, già scelto (detto in scheda): nessuna fonte letta dice quando il legno se ne andò */
+(function(){ var o=perId.pompeo; if(!o||!o.g) return;
+  var g=o.g.geometry, p=g.attributes.position, k=p.count, a;
+  while(k>0 && Math.hypot(p.getX(k-1),p.getZ(k-1))>7.9 && p.getY(k-1)>3.8) k--;      // i vertici dei pali, in coda: fuori dalla facciata (raggio 8) e sopra la mensola
+  k-=k%3; if(k===p.count) return;
+  var g2=new THREE.BufferGeometry(); for(a in g.attributes) g2.setAttribute(a,g.attributes[a]); g2.setDrawRange(0,k); g2.boundingBox=g.boundingBox; g2.boundingSphere=g.boundingSphere;
+  RM.paliPompeo=[p.count-k,k];      // per le prove: vertici tolti e tenuti
+  RM.moduli.push(function(anno){ var q=anno>=546?g2:g; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Caracalla negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.1 bis (d); CAR_ROV in corpoCaracalla e in termeCaracalla). Quattro geometrie nella stessa
    maglia: quella di sempre fino al 536; dal 537 senz'acqua; dal 700 senza i tetti di legno; dall'847 coi crolli del terremoto. Lo stato resta «spogliato» dal 663 e non è più
    «crollato» dall'847: lo shader taglierebbe le cime di tutto, recinto ed esedre compresi, che le fonti danno in piedi fino al Cinquecento. Il verde dei ruderi resta scelto

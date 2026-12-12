@@ -1101,10 +1101,11 @@ RM.QUALITA.fumo=[.5,1,1,1,.7];      // la parte delle colonne delle case e dei f
 var FONTI=[], i, rndF=RM.casuale(9127), VENTO=[.92,.38];
 var PISTRINA=[20,15,16,15,15,16,15,20,20,20,16,25,20,24];      // regioni I-XIV, Notitia
 /* calcare: accanto a ogni monumento usato come cava, un forno da calce che fuma finché dura lo smontaggio */
-var forni=[];
+var forni=[], FORNO_POSTO={balbo:[-48.6,-18.3]};      // balbo (12 dicembre 2026, teatri passo 3): con la voce al suo posto il forno cadeva nel cortile e nel portico sud della Crypta; ora sta fuori, a est dell'esedra, nel vuoto lasciato dalle zone vecchie (il museo della Crypta mette la calcara dell'VIII-IX secolo nell'esedra stessa: posto vicino, non lo stesso)
 (RM.MONUMENTI||[]).forEach(function(m){
   var st=D.MONUMENTI[m.id]||[]; if(m.x==null || !st.some(function(q){ return q[1]==='cava'; })) return;
-  var x=m.x+(m.raggio||6)*.95+1.6, z=m.z+(m.raggio||6)*.45, f={x:x,y:RM.h(x,z)+.9,z:z,id:m.id,stato:'cava',n:18,alto:17,larg:1.2,forza:1.3,vivo:0,q:0};
+  var x=m.x+(m.raggio||6)*.95+1.6, z=m.z+(m.raggio||6)*.45, fp=FORNO_POSTO[m.id]; if(fp){ x=fp[0]; z=fp[1]; }
+  var f={x:x,y:RM.h(x,z)+.9,z:z,id:m.id,stato:'cava',n:18,alto:17,larg:1.2,forza:1.3,vivo:0,q:0};
   FONTI.push(f); forni.push(f);
 });
 for(i=0;i<130+130*4+3*16+forni.length*8;i++) rnd();      // i numeri a caso che il fumo di prima prendeva da rnd: consumati lo stesso, così le barche (che vengono dopo) restano dove erano

@@ -1378,6 +1378,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: le file di sale in mezzo vengono da una pianta senza scala (1086); altezze e coperture in buona parte nostre (1088); nessun crollo negli anni tardi, i tetti dei portici restano interi fino all'852 e da sotto il portico sud, nell'852, si vede una macchia nera sul tetto (1091); una casa in meno, sotto i corpi staccati (1087).
 - **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; la voce passa da 5.278 a 6.482 triangoli al PC e da 3.752 a 3.272 al telefono).
 
+## 163. Pompeo con l'attico; Balbo al suo posto, la Crypta sulle misure di Gatti (12 dicembre, mattina)
+
+- **Che cosa è cambiato**: POMPEO: in cima alla facciata un attico pieno con lesene e mensole, e pali di legno per le tende (il velario), che se ne vanno dal 546; la facciata sale da 30 a 42 m; la scheda dice le tre letture della cima. Il posto non cambia: la via di Grotta Pinta segue l'orchestra entro un metro. BALBO: teatro e Crypta erano 28 m fuori posto; ora stanno dove li mettono le piante di Gatti (1979) e di Manacorda, riportate su punti di oggi (scarto medio 1,1 m e 0,1 m). La Crypta è un cortile di 94 x 65 m con portici di pilastri a stucco chiaro su tre lati, l'esedra a est (raggio 12 m, sei sostegni, due varchi nel muro) e una fila di vani bassi a pettine fuori dal lato sud. Il teatro ha 82 m di diametro alle testate. Santa Maria Domine Rose è spostata nel cortile (stava nel portico est) e la calcara fuori, a est dell'esedra.
+- **Dove guardare**: dall'alto nel 300 (Crypta, teatro, vie attorno); da terra dalla via a sud-est della Crypta, verso il muro lungo; dentro il cortile nel 300 e nell'852, verso il portico est; Pompeo da terra a ovest e dall'alto nel 300 e nell'852 (l'attico, i pali che non ci sono più).
+- **Non a posto**: Pompeo: dietro l'attico la faccia interna è liscia e il tempio di Venere da fuori si vede appena (1093). Balbo: fra la scena del teatro e la Crypta restano 16 m dove Gatti mette il fondo della scena (1094); facciata e scena del teatro a schema (1095); alzato e tetti dei portici a schema, interi fino all'852 (1096); il lato ovest della Crypta non si conosce (1097); la chiesa e la calcara spostate per far posto (1098); il viottolo d'accesso parte da lontano (1099).
+- **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; Pompeo da 30.444 a 32.520 triangoli al PC e da 21.054 a 22.266 al telefono; Balbo da 6.308 a 6.464 e da 5.920 a 6.106).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

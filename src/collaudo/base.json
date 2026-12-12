@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T09:22:24.863Z",
- "commit": "95cdb9a",
- "costruzione_ms": 24501,
+ "quando": "2026-12-12T10:36:15.432Z",
+ "commit": "09fd5ce",
+ "costruzione_ms": 23577,
  "anni": {
   "235": {
    "anno": 235,
@@ -2645,6 +2645,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -2652,15 +2661,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -2827,6 +2827,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -2834,15 +2843,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -5254,7 +5254,7 @@
        "z": -96.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (156 m)"
+       "dove": "Teatro e Crypta di Balbo (130 m)"
       },
       {
        "punti": 1,
@@ -7327,7 +7327,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47610
+     "figure": 47614
     },
     "dati.monumenti": {
      "n": 1,
@@ -7346,16 +7346,16 @@
     }
    },
    "tempi": {
-    "prepara": 1696,
-    "strade": 862,
-    "piani": 181,
+    "prepara": 1951,
+    "strade": 813,
+    "piani": 238,
     "acquedotti": 10,
-    "appoggio": 31,
-    "scale": 78,
-    "ingressi": 50,
-    "ingombri": 533,
-    "facce": 194,
-    "gente": 234
+    "appoggio": 39,
+    "scale": 91,
+    "ingressi": 63,
+    "ingombri": 737,
+    "facce": 297,
+    "gente": 358
    },
    "dati": {
     "tappe": 59,
@@ -7370,13 +7370,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1878039,
+    "triangoli": 1878255,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4488
+   "ms": 5379
   },
   "300": {
    "anno": 300,
@@ -10029,6 +10029,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -10036,15 +10045,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -10211,6 +10211,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -10218,15 +10227,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -12532,7 +12532,7 @@
        "z": -96.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (156 m)"
+       "dove": "Teatro e Crypta di Balbo (130 m)"
       },
       {
        "punti": 1,
@@ -14736,16 +14736,16 @@
     }
    },
    "tempi": {
-    "prepara": 1082,
-    "strade": 548,
-    "piani": 199,
-    "acquedotti": 8,
-    "appoggio": 31,
-    "scale": 55,
-    "ingressi": 53,
-    "ingombri": 483,
-    "facce": 178,
-    "gente": 261
+    "prepara": 1272,
+    "strade": 790,
+    "piani": 222,
+    "acquedotti": 10,
+    "appoggio": 34,
+    "scale": 86,
+    "ingressi": 77,
+    "ingombri": 843,
+    "facce": 274,
+    "gente": 334
    },
    "dati": {
     "tappe": 59,
@@ -14760,13 +14760,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2105403,
+    "triangoli": 2107645,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3419
+   "ms": 4420
   },
   "410": {
    "anno": 410,
@@ -17463,6 +17463,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -17470,15 +17479,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -17645,6 +17645,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -17652,15 +17661,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -19243,16 +19243,16 @@
     }
    },
    "tempi": {
-    "prepara": 1215,
-    "strade": 760,
-    "piani": 155,
-    "acquedotti": 7,
-    "appoggio": 34,
-    "scale": 101,
-    "ingressi": 51,
-    "ingombri": 559,
-    "facce": 221,
-    "gente": 200
+    "prepara": 1412,
+    "strade": 564,
+    "piani": 201,
+    "acquedotti": 9,
+    "appoggio": 36,
+    "scale": 130,
+    "ingressi": 75,
+    "ingombri": 583,
+    "facce": 184,
+    "gente": 210
    },
    "dati": {
     "tappe": 59,
@@ -19267,13 +19267,13 @@
    },
    "peso": {
     "disegni": 280,
-    "triangoli": 2207103,
+    "triangoli": 2209345,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3983
+   "ms": 4127
   },
   "550": {
    "anno": 550,
@@ -21948,6 +21948,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -21955,15 +21964,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -22130,6 +22130,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -22137,15 +22146,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -23419,7 +23419,7 @@
        "z": -71.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (124 m)"
+       "dove": "Teatro e Crypta di Balbo (118 m)"
       },
       {
        "punti": 1,
@@ -23581,7 +23581,7 @@
        "z": -71.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Portico d'Ottavia (124 m)"
+       "dove": "Teatro e Crypta di Balbo (118 m)"
       },
       {
        "punti": 1,
@@ -23945,16 +23945,16 @@
     }
    },
    "tempi": {
-    "prepara": 1069,
-    "strade": 506,
-    "piani": 143,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 80,
-    "ingressi": 60,
-    "ingombri": 507,
-    "facce": 178,
-    "gente": 14
+    "prepara": 1252,
+    "strade": 553,
+    "piani": 154,
+    "acquedotti": 8,
+    "appoggio": 29,
+    "scale": 128,
+    "ingressi": 53,
+    "ingombri": 587,
+    "facce": 237,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -23969,13 +23969,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2816513,
+    "triangoli": 2818101,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3223
+   "ms": 3705
   },
   "800": {
    "anno": 800,
@@ -26659,6 +26659,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -26666,15 +26675,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -26841,6 +26841,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -26848,15 +26857,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -29272,16 +29272,16 @@
     }
    },
    "tempi": {
-    "prepara": 1454,
-    "strade": 601,
-    "piani": 144,
-    "acquedotti": 6,
-    "appoggio": 33,
-    "scale": 89,
-    "ingressi": 44,
-    "ingombri": 683,
-    "facce": 180,
-    "gente": 17
+    "prepara": 1499,
+    "strade": 564,
+    "piani": 181,
+    "acquedotti": 5,
+    "appoggio": 24,
+    "scale": 57,
+    "ingressi": 64,
+    "ingombri": 569,
+    "facce": 200,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -29296,13 +29296,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3066839,
+    "triangoli": 3068445,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4062
+   "ms": 4006
   },
   "852": {
    "anno": 852,
@@ -32003,6 +32003,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -32010,15 +32019,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -32185,6 +32185,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -519.1,
+       "z": -169.2,
+       "che": "Teatro e Crypta di Balbo: sospeso di 761 cm",
+       "quanto": 761,
+       "dove": "Teatro e Crypta di Balbo (51 m)",
+       "monumento": "balbo",
+       "tipo": "sospeso"
+      },
+      {
        "x": 917.1,
        "z": 939.4,
        "che": "Castra Peregrina: sepolto di 807 cm",
@@ -32192,15 +32201,6 @@
        "dove": "Castra Peregrina (31 m)",
        "monumento": "castraperegrina",
        "tipo": "sepolto"
-      },
-      {
-       "x": -577,
-       "z": -184.6,
-       "che": "Teatro e Crypta di Balbo: sospeso di 705 cm",
-       "quanto": 705,
-       "dove": "Teatro e Crypta di Balbo",
-       "monumento": "balbo",
-       "tipo": "sospeso"
       },
       {
        "x": -810.7,
@@ -35065,16 +35065,16 @@
     }
    },
    "tempi": {
-    "prepara": 1414,
-    "strade": 492,
-    "piani": 155,
-    "acquedotti": 6,
-    "appoggio": 29,
-    "scale": 80,
-    "ingressi": 50,
-    "ingombri": 627,
-    "facce": 287,
-    "gente": 23
+    "prepara": 1386,
+    "strade": 568,
+    "piani": 136,
+    "acquedotti": 5,
+    "appoggio": 23,
+    "scale": 67,
+    "ingressi": 48,
+    "ingombri": 551,
+    "facce": 250,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -35089,18 +35089,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3096413,
+    "triangoli": 3097947,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4257
+   "ms": 4028
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 19790,
+  "ms": 19759,
   "errori": 0,
   "testi": []
  },
