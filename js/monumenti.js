@@ -373,7 +373,8 @@ function teatroVero(B,o){
   B.striscia(an(ro),.15,an(ro),.3,P.marmo,false).striscia(an(ro),.15,an(ro).map(function(){ return [0,0]; }),.15,P.marmo,false);           // l'orchestra
   [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*r,0,0],[s*r,top,0],[s*ro,.4,0],col).quad([s*ro,.4,0],[s*r,top,0],[s*r,0,0],[s*ro,0,0],col); });      // le testate della cavea
   var S=o.scena, Ls=S[0], Sd=S[1], Sh=S[2], zf=-.6;
-  B.scatola(Ls*.92,.15,.6,0,0,-.3,P.marmo);                                                                                               // il palco
+  if(o.scenaCR) return scenaMarcello(B,o,col,Sh);      // Marcello (12 dicembre 2026, teatri passo 5): la scena di Ciancio Rossetto 2008; Pompeo e Balbo come prima
+  B.scatola(Ls*.92,.15,.6,0,0,-.3,P.marmo);                                                                                             // il palco
   B.scatola(Ls,Sh,Sd,0,0,zf-Sd/2,col).scatola(Ls+.06,.1,Sd+.06,0,Sh,zf-Sd/2,P.marmo);                                                     // l'edificio della scena
   var nf=o.frons||2, hf=(Sh-.2)/nf, nc=o.nc||Math.max(6,Math.round(Ls/.75));
   for(k=0;k<nf;k++){ var yf=.15+k*hf; B.colonne(-Ls/2+.25,zf+.12,Ls/2-.25,zf+.12,nc,hf*.8,Math.min(.06,hf*.05),yf).scatola(Ls-.3,hf*.12,.18,0,yf+hf*.8,zf+.08,P.marmo); }      // la fronte: colonne su più ordini
@@ -383,6 +384,35 @@ function teatroVero(B,o){
   if(o.tettoia) B.quad([-Ls/2,Sh,zf],[Ls/2,Sh,zf],[Ls/2,Sh-.25,.05],[-Ls/2,Sh-.25,.05],P.coppi);                                          // il tetto sporgente sopra il palco
   if(o.aule) [-1,1].forEach(function(s){ var al=o.aule, xa=s*(Ls/2+al[0]/2);                                                              // le aule absidate ai capi della scena
     B.scatola(al[0],Sh*.75,al[1],xa,0,zf-al[1]/2,col).falde(al[1],.3,al[0]+.1,xa,Sh*.75,zf-al[1]/2,P.coppi,PI/2,col).cilindro(al[0]*.36,Sh*.6,xa,0,zf-al[1],col,null,10); });
+}
+/* La scena del teatro di Marcello (12 dicembre 2026, teatri passo 5; src/testi/dossier/teatri.md, tabella unica righe M9-M12 e «Marcello, la scena (misura del 12 dicembre 2026)»).
+   Ciancio Rossetto 2008 sulla Forma Urbis: la fronte della scena è UNA parete rettilinea senza ambienti dietro, con due vani piccoli ai capi (parasceni) aperti sui lati lunghi;
+   dietro, parallela, la porticus post scaenam col propileo esastilo in mezzo, legata alle due aule; scena e portico su una platea di 14 m; palco di circa 8 m, la fronte del
+   pulpito sul diametro (muro alto 1,34 m, rivestito di marmo, con cornice); aule di circa 25 x 15 m con l'abside verso il fiume, l'orientale a meno di 2 m dal tempio di Giano.
+   Dalla sua tav. X (guardata, misurata): le aule hanno il lato lungo parallelo all'asse del teatro. Schema: altezze, spessori, ordini della fronte, colonne del portico,
+   misure dei parasceni e del propileo. Coordinate della voce: x lungo il diametro (+x verso ovest), z verso la cavea; la scena sta a z negativo. q = o.scenaCR */
+function scenaMarcello(B,o,col,Sh){
+  var q=o.scenaCR, h=q.L/2, zf=q.fronte, zb=zf-q.spessore, zp=q.platea, hp=.285, k;
+  var pa=q.par, hl=h+pa, nf=o.frons||2, hf=(Sh-hp-.05)/nf, hc=q.hPortico;
+  B.scatola(2*hl,hp,-zf,0,0,zf/2,P.marmo).scatola(2*hl+.02,.03,.04,0,hp-.03,.01,P.marmo);                                            // il palco, e la cornice in cima alla fronte del pulpito, sul diametro
+  B.scatola(q.L,Sh,q.spessore,0,0,zf-q.spessore/2,col).scatola(q.L+.06,.1,q.spessore+.06,0,Sh,zf-q.spessore/2,P.marmo);                 // la parete della scena: una sola, rettilinea
+  for(k=0;k<nf;k++){ var yf=hp+k*hf; B.colonne(-h+.25,zf+.12,h-.25,zf+.12,o.nc,hf*.8,Math.min(.06,hf*.05),yf).scatola(q.L-.3,hf*.12,.18,0,yf+hf*.8,zf+.08,P.marmo); }      // la fronte: colonne su due ordini (schema)
+  [-1,0,1].forEach(function(s){ B.vano(s*q.L*.22,hp,zf+.01,1,0,s?.4:.55,hf*.7,true); });                                                // le tre porte della fronte
+  [-.6,-.3,0,.3,.6].forEach(function(s){ B.vano(s*h,0,zb-.01,-1,0,.4,.8,false); });                                                     // dietro, solo porte verso il portico
+  [-1,1].forEach(function(s){ var xp=s*(h+pa/2), dp=zf-zp, zm=(zf+zp)/2;                                                                // i parasceni, con una porta su ciascun lato lungo
+    B.scatola(pa,Sh*.7,dp,xp,0,zm,col).scatola(pa+.04,.08,dp+.04,xp,Sh*.7,zm,P.marmo);
+    B.vano(xp,hp,zf+.01,1,0,.32,.9,false); B.vano(xp,0,zp-.01,-1,0,.32,.9,false); });
+  var zc=zp+.1, yt=hc+.12;                                                                                                              // la porticus post scaenam: colonne sul filo della platea, architrave, tetto a una falda verso la parete
+  B.colonne(-h+.15,zc,h-.15,zc,q.nPortico,hc,.05,0).scatola(q.L-.2,.12,.2,0,hc,zc,P.marmo);
+  var t0=[-h,yt,zc-.12], t1=[h,yt,zc-.12], t2=[h,yt+.35,zb], t3=[-h,yt+.35,zb]; B.quad(t0,t1,t2,t3,P.coppi).quad(t3,t2,t1,t0,P.coppi);
+  var pw=q.prop[0], pz=q.prop[1], hq=hc*1.15, pm=(zp+pz)/2, pd=zp-pz;                                                                   // il propileo esastilo, in mezzo al portico
+  B.colonne(-pw/2+.1,pz+.05,pw/2-.1,pz+.05,6,hq,.06,0);
+  [-1,1].forEach(function(s){ B.scatola(.1,hq,pd,s*pw/2,0,pm,col); });
+  B.scatola(pw+.1,.14,pd+.1,0,hq,pm,P.marmo).falde(pd+.15,.3,pw+.15,0,hq+.14,pm,P.coppi,PI/2,P.marmo);
+  var A=q.aule, wa=A[1], la=A[2]-A[3], zm=(A[2]+A[3])/2, ha=Sh*.73;                                                                     // le aule: lato lungo parallelo all'asse, abside verso il fiume (a -z)
+  [-1,1].forEach(function(s){ var xa=s*A[0];
+    B.scatola(wa,ha,la,xa,0,zm,col).falde(la+.1,.3,wa+.1,xa,ha,zm,P.coppi,PI/2,col).cilindro(wa/2,ha*.8,xa,0,A[3],col,null,12);
+    B.vano(xa,0,A[2]+.01,1,0,.45,1.1,false); });                                                                                        // la porta verso la cavea
 }
 /* Il velario sulla facciata di un teatro (Pompeo, 12 dicembre 2026): sulla mezza facciata di raggio r e n campate di teatroVero, al mezzo di ogni passo-esima campata, una mensola
    di pietra (mensole) o un palo di legno ritto sulla mensola (pali). I pali si fanno per ultimi nella voce: dal 546 la geometria si ferma prima di loro (in fondo al file) */
@@ -4227,10 +4257,10 @@ var M=[
     (a 0,65 m dal suo centro libero) scelto perché l'arco in piedi di OpenStreetMap (via 86217821) cada sulla faccia esterna entro 1 m; raggio r 6,624: archi a 66,2 m, mezzo dei
     piloni (profondi 2,4 m) a 65,0 m come i pilastri della tavola, semicolonne e cornice a 67,0. Prima (-49,85; 9), 36 gradi, raggio 60 m. */
  {id:'marcello', nome:'Teatro di Marcello', x:-50.455,z:9.595, ry:PI*.8944, zone:[[0,0,7.5]], fa:function(B){
-    teatroVero(B,{r:6.624, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[7.7,2,3], nc:11, frons:2, aule:[2.5,1.5], porticato:6});      // scena 77 m invece di 85 (12 dicembre 2026, col centro e il raggio nuovi): con le due aule 127 m, più corta del diametro della facciata (132 m) come in Ciancio Rossetto 2008, e l'aula est a circa 1,2 m dal primo tempio del Foro Olitorio (fascicolo dei teatri, riga M11: meno di 2 m dal tempio di Giano); nc 11, le colonne della fronte di prima
-    var es=RM.ellisse(2,1.6,14,PI,2*PI).map(function(p){ return [p[0],p[1]-2.6]; });                                                      // l'esedra dietro la scena
+    teatroVero(B,{r:6.624, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[7.7,2,3], nc:11, frons:2, scenaCR:{L:7.5, fronte:-.85, spessore:.2, platea:-2.25, par:.5, hPortico:1.1, nPortico:21, prop:[1.5,-2.6], aule:[5,1.5,-1.4,-3.2]}});      // 12 dicembre 2026 (teatri, passo 5): la scena di Ciancio Rossetto 2008 (funzione scenaMarcello); aule [centro, larghezza, capo nord, centro dell'abside]: l'abside arriva a -3,95. Prima: scena 77 m invece di 85 (12 dicembre 2026, col centro e il raggio nuovi): con le due aule 127 m, più corta del diametro della facciata (132 m) come in Ciancio Rossetto 2008, e l'aula est a circa 1,2 m dal primo tempio del Foro Olitorio (fascicolo dei teatri, riga M11: meno di 2 m dal tempio di Giano); nc 11, le colonne della fronte di prima
+    var es=RM.ellisse(2,1.6,14,PI,2*PI).map(function(p){ return [p[0],p[1]-3.5]; });                                                      // l'esedra dietro la scena (12 dicembre 2026: 9 m più a sud, dietro il propileo; prima il centro a -2,6)
     B.striscia(es,0,es,.9,P.travertino,false);
-    [-.8,.8].forEach(function(x){ B.tempio(.55,.8,.5,x,-3.5,0,{fronte:4,podio:.2}); });                                                   // i tempietti della Pietà e di Diana
+    [-.65,.65].forEach(function(x){ B.tempio(.55,.8,.5,x,-4.1,0,{fronte:4,podio:.2}); });      // 12 dicembre 2026: da (±0,8; -3,5): la scala non entra nel propileo e i podi stanno dentro il muro dell'esedra; i tempietti della Pietà e di Diana
  }},      /* fino all'11 dicembre 2026 centro e raggio venivano dal cerchio libero della facciata curva conservata (OpenStreetMap, via 86217821: raggio di circa 59 m, su 82 gradi di arco: non concorda con le fonti); prima ancora il teatro stava circa 45 m più a nord-est e copriva i due templi */
  /* I due templi a nord del teatro, sui contorni di OpenStreetMap (vie 182282759 e 998844739): Apollo «in circo», detto Sosiano (it.wikipedia) e quello che gli studi successivi a Platner e Ashby
     identificano con Bellona (per loro, nel 1929, il sito di Bellona «is not known with certainty»; it.wikipedia lo pone accanto al tempio di Apollo). Fronte verso nord, verso il circo Flaminio:

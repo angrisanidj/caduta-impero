@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T13:31:24.560Z",
- "commit": "ee19855",
- "costruzione_ms": 27279,
+ "quando": "2026-12-12T14:05:02.035Z",
+ "commit": "c7ce97b",
+ "costruzione_ms": 30449,
  "anni": {
   "235": {
    "anno": 235,
@@ -2439,16 +2439,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -7335,16 +7335,16 @@
     }
    },
    "tempi": {
-    "prepara": 1526,
-    "strade": 923,
-    "piani": 227,
-    "acquedotti": 11,
-    "appoggio": 34,
-    "scale": 87,
-    "ingressi": 56,
-    "ingombri": 527,
-    "facce": 206,
-    "gente": 314
+    "prepara": 1071,
+    "strade": 833,
+    "piani": 165,
+    "acquedotti": 13,
+    "appoggio": 29,
+    "scale": 66,
+    "ingressi": 50,
+    "ingombri": 587,
+    "facce": 204,
+    "gente": 251
    },
    "dati": {
     "tappe": 59,
@@ -7359,13 +7359,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1877173,
+    "triangoli": 1878191,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4681
+   "ms": 3862
   },
   "300": {
    "anno": 300,
@@ -9803,16 +9803,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -14714,16 +14714,16 @@
     }
    },
    "tempi": {
-    "prepara": 1066,
-    "strade": 622,
-    "piani": 148,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 59,
-    "ingressi": 39,
-    "ingombri": 524,
-    "facce": 162,
-    "gente": 227
+    "prepara": 1048,
+    "strade": 617,
+    "piani": 252,
+    "acquedotti": 7,
+    "appoggio": 34,
+    "scale": 80,
+    "ingressi": 53,
+    "ingombri": 537,
+    "facce": 163,
+    "gente": 215
    },
    "dati": {
     "tappe": 59,
@@ -14738,13 +14738,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2104537,
+    "triangoli": 2105555,
     "programmi": 89,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3438
+   "ms": 3511
   },
   "410": {
    "anno": 410,
@@ -17201,16 +17201,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -19210,16 +19210,16 @@
     }
    },
    "tempi": {
-    "prepara": 1247,
-    "strade": 588,
-    "piani": 163,
-    "acquedotti": 10,
-    "appoggio": 27,
-    "scale": 100,
-    "ingressi": 69,
-    "ingombri": 575,
-    "facce": 197,
-    "gente": 190
+    "prepara": 1176,
+    "strade": 547,
+    "piani": 173,
+    "acquedotti": 7,
+    "appoggio": 25,
+    "scale": 131,
+    "ingressi": 48,
+    "ingombri": 565,
+    "facce": 179,
+    "gente": 187
    },
    "dati": {
     "tappe": 59,
@@ -19234,13 +19234,13 @@
    },
    "peso": {
     "disegni": 280,
-    "triangoli": 2206237,
+    "triangoli": 2207255,
     "programmi": 89,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3836
+   "ms": 3739
   },
   "550": {
    "anno": 550,
@@ -21684,16 +21684,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -23901,16 +23901,16 @@
     }
    },
    "tempi": {
-    "prepara": 975,
-    "strade": 565,
-    "piani": 145,
+    "prepara": 1008,
+    "strade": 559,
+    "piani": 125,
     "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 66,
-    "ingressi": 64,
-    "ingombri": 529,
-    "facce": 170,
-    "gente": 15
+    "appoggio": 39,
+    "scale": 77,
+    "ingressi": 44,
+    "ingombri": 557,
+    "facce": 159,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -23925,13 +23925,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2814831,
+    "triangoli": 2815837,
     "programmi": 89,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3197
+   "ms": 3231
   },
   "800": {
    "anno": 800,
@@ -26375,16 +26375,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -29217,16 +29217,16 @@
     }
    },
    "tempi": {
-    "prepara": 1559,
-    "strade": 583,
-    "piani": 177,
+    "prepara": 1494,
+    "strade": 613,
+    "piani": 210,
     "acquedotti": 7,
-    "appoggio": 26,
-    "scale": 106,
-    "ingressi": 60,
-    "ingombri": 588,
-    "facce": 184,
-    "gente": 21
+    "appoggio": 25,
+    "scale": 105,
+    "ingressi": 72,
+    "ingombri": 566,
+    "facce": 233,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -29241,13 +29241,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3065899,
+    "triangoli": 3067289,
     "programmi": 89,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4148
+   "ms": 4173
   },
   "852": {
    "anno": 852,
@@ -31700,16 +31700,16 @@
        "monumento": "giove"
       },
       {
-       "x": -503.9,
-       "z": 118.5,
+       "x": -507.2,
+       "z": 123.7,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -519,
-       "z": 113.3,
+       "x": -519.5,
+       "z": 119.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -34999,15 +34999,15 @@
     }
    },
    "tempi": {
-    "prepara": 1415,
-    "strade": 531,
-    "piani": 156,
-    "acquedotti": 4,
-    "appoggio": 21,
-    "scale": 66,
-    "ingressi": 57,
-    "ingombri": 620,
-    "facce": 193,
+    "prepara": 1324,
+    "strade": 593,
+    "piani": 169,
+    "acquedotti": 5,
+    "appoggio": 19,
+    "scale": 56,
+    "ingressi": 66,
+    "ingombri": 727,
+    "facce": 250,
     "gente": 19
    },
    "dati": {
@@ -35023,18 +35023,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3095425,
+    "triangoli": 3096803,
     "programmi": 89,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3896
+   "ms": 4141
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17389,
+  "ms": 18212,
   "errori": 0,
   "testi": []
  },

@@ -1406,6 +1406,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: l'anno 700, l'architrave e il fatto che tutte le volte reggano fino all'852 sono scelte (riserva 1105); tre alberi della palestra ovest stanno vicini e le chiome si toccano (1106); l'edera appesa alle creste delle sale alte si legge da terra come punte verdi a cipresso sopra i muri (1107: resa comune a tutti i ruderi, non toccata); terrazze, pavimenti e cortili tutti dello stesso verde-ocra (1108, shader comune); fra il 537 e il 699 la faccia di sotto dei tetti ha ancora il colore delle tegole (1091).
 - **Non provato**: iPhone vero; banco dei tempi (disegni uguali nelle vedute; la voce da 6.482 a 6.582 triangoli al PC dal 700 e da 3.272 a 3.372 al telefono; una geometria in più, 0,8 MB e 25 ms all'apertura); collaudo completo (solo `--svelto`).
 
+## 167. La scena del teatro di Marcello (12 dicembre, pomeriggio)
+
+- **Che cosa è cambiato**: dietro il palco non c'è più il corpo pieno di 77 x 20 m ma, come nella Pianta Marmorea letta da Paola Ciancio Rossetto, una sola parete diritta con le tre porte e due ordini di colonne, due piccoli vani ai capi, un palco di circa 8 metri col muretto di marmo sul diametro, e dietro un portico a colonne con un ingresso a sei colonne nel mezzo. Le due sale con l'abside ora hanno il lato lungo verso il fiume, come nella pianta della stessa autrice; quella verso il Foro Olitorio sta a meno di 2 m dal primo tempio. Esedra e tempietti sono 9 m più a sud, dietro l'ingresso.
+- **Dove guardare**: dall'alto nel 300; dalla riva, a sud della scena; dalle gradinate verso la scena; dal Foro Olitorio, fra la sala est e il tempio; nell'852 il portico senza tetto e gli alberi dentro l'esedra.
+- **Non a posto**: altezze, colonne, misure dei vani e dell'ingresso sono schema (riserva 1109); il posto delle sale lungo il diametro è un compromesso (1110); esedra e tempietti senza fonte e spostati (1111); tre alberi crescono sopra i tempietti (1112); negli anni tardi nessuna geometria propria (1113).
+- **Non provato**: iPhone vero; banco dei tempi (disegni uguali; la voce da 9.610 a 10.628 triangoli al PC e da 7.532 a 8.104 al telefono; Pompeo e Balbo identici); collaudo completo (solo `--svelto`, nessuna classe cambiata).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

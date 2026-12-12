@@ -1628,3 +1628,48 @@ Lo spigolo di Vitti cade fra l'angolo di prima e quello nuovo: 2,7 m più a sud 
 
 
 
+
+## Marcello, la scena (misura del 12 dicembre 2026, teatri passo 5)
+
+Scritta dal subagente del passo 5 (consegna `src/prove/consegne/consegna-teatri-5-marcello-scena.md`) PRIMA di toccare il codice. Lavoro in `src/prove/gteatri/t5/` (`raggi.py`, `cornice.py`, ritagli `tx-*.png`). Nessuna richiesta in rete.
+
+**1. Una tavola guardata oggi.** La tav. X di Ciancio Rossetto 2008 (pagina 38 del lettore del fascicolo di *Studi Romani* già su disco, `src/prove/ricteatri/dl/u-cr2008/sr2008.pdf`; immagine nativa 1298 x 1888, la stessa di `src/prove/ricteatri/img/w/p38.png`) era data qui sopra (§16.1, «Buchi») come «vista solo in miniatura». Oggi è stata guardata da vicino. In alto: i frammenti della Forma Urbis col tratteggio della ricostruzione (orientati come la lastra, senza nord né scala). In basso: «ricostruzione parziale della planimetria in base ai dati archeologici», con la freccia del nord e una barra di 100 m (436 px: **4,36 px/m**). Il testo che la commenta (pp. 18-21) NON è stato letto: si usa solo il disegno, per le misure, come P.
+
+**2. Che cosa disegna la pianta in basso (guardato).**
+- La linea punteggiata lunga sotto la scritta «PULPITO» e, sopra la scritta, un piccolo segno nero (il cavo del 1956) circa 16 m a ovest del centro: fra i due c'è il palco. La linea punteggiata è dunque la fronte della scena, il segno nero la fronte del pulpito.
+- Ai capi, **due aule a U con l'abside verso sud-sud-ovest** (verso il fiume), col lato lungo **perpendicolare alla scena**, cioè parallelo all'asse del teatro (non in fila con la scena, come nel modello): quella ovest è scritta «AULA REGIA»; quella est si vede solo a punti, presso i resti scavati del capo est.
+- Dietro la scena, nell'«AREA POST SCAENAM», un **grande arco punteggiato** (circa 30 m di raggio, a 45-56 m dal diametro). Che cosa sia la pianta non lo dice; il testo non è stato letto (forse il «muraglione absidato» delle pp. 3-10, non lette): **non si costruisce**.
+- Nella pianta in alto (Forma Urbis): il rettangolo della scena coi due vani piccoli, file di colonne parallele dietro (il portico) e le due absidi ai capi, aperte dalla stessa parte: torna con le aule perpendicolari.
+
+**3. Misure riportate nel riferimento del teatro** (`cornice.py`; u lungo il diametro, positivo verso est; v dal diametro verso la scena). Centro dell'anello a raggio fisso della faccia esterna dei pilastri (78 punti presi lungo i raggi su 90° di arco; scarto mediano 0,3-0,4 m per 65, 66,5 e 67 m; con 90° di arco il centro sta solo entro circa ± 3 m). Valori con 66,5 m:
+
+| Che cosa | u (m) | v (m) | Nota |
+|---|---|---|---|
+| fronte della scena (linea punteggiata) | — | 7,6 dal centro (7,0-9,1 coi tre raggi) | pende 18,8° sotto l'est sulla tavola: col nord della tavola girato di circa 2° (§16.1) l'asse torna a circa 19° |
+| fronte del pulpito (segno nero) | −15,7 | −3,9 | la distanza fronte del pulpito - fronte della scena è dunque circa 8-11 m (8 m calpestabili per la nota 52) |
+| aula ovest: lati lunghi | −54,5 e −39,5 | da 11,5-13,7 a 28-30 | larga **15,0 m** |
+| aula ovest: fondo dell'abside | −46,0 | 35,1 | lunga circa **23-24 m** dal capo nord |
+| aula est: lati lunghi (visibili solo in basso) | 43,7 e 60,2 | 28-29 | larga circa 16,5 m |
+| aula est: fondo dell'abside | 52,6 | 36,0 | |
+| arco grande dietro la scena | da −20 a 10 | 45-56 | non si costruisce |
+
+Le aule stanno a 47 m (ovest) e 52 m (est) dall'asse: la differenza (5 m) sta dentro l'incertezza del centro lungo il diametro.
+
+**4. Il modello oggi** (coordinate della voce: x lungo il diametro, +x verso ovest; z positivo verso la cavea; unità 10 m). Palco da z 0 a −0,6 (6 m); corpo pieno della scena da −0,6 a −2,6, largo 77 m; aule di 25 x 15 m IN FILA con la scena (x da ±3,85 a ±6,35, z da −0,6 a −2,1) con un cilindro di 9 m di raggio a −2,1; sei colonne a −2,95; esedra di 20 x 16 m col centro a −2,6 (fino a −4,2); tempietti a x ±0,8, z −3,5, fronte verso la scena: la loro scala arriva a z −2,13 e il podio, agli spigoli, passa 3,5 m oltre il muro dell'esedra. Templi del Foro Olitorio: il lato verso il teatro sta a x −5,68 (z −4), −6,15 (−3,5), −6,23 (−3), −6,49 (−2,5), −6,68 (−2). Nessuna casa entro 95 m dal centro (zona della voce: 75 m). Fiume a 170 m e più.
+
+**5. La pianta nuova (per chi costruisce).** L = letto nel fascicolo (§16.1), P = misurato sulla tav. X, S = schema.
+
+| Parte | Coordinate della voce | Certezza |
+|---|---|---|
+| fronte del pulpito | sul diametro (z 0), muro alto 1,35 m sull'orchestra, rivestito di marmo, con cornice | L |
+| palco | da z 0 a −0,85 (8 m calpestabili dietro il muro del pulpito; sulla tav. X 8-11 m), largo quanto scena e parasceni (89 m) | L / P |
+| parete della scena | UNA parete, da z −0,85 a −1,05 (spessore 2 m: S), lunga 75 m (x ±3,75), alta 30 m come prima (S, sotto la cima della cavea a 32,6); tre porte; due ordini di colonne davanti come prima (S: il fascicolo non dà gli ordini; dà solo le colonne di marmo africano dell'inaugurazione); dietro, nessun ambiente, solo porte verso il portico | L (una parete, rettilinea) / S (alzato) |
+| parasceni | due vani di 7 x 14 m ai capi (x da ±3,75 a ±4,45, z da −0,85 a −2,25), alti 21 m, con una porta su ciascun lato lungo | L (vani con aperture sui lati lunghi) / S (misure) |
+| platea | da z −0,85 a −2,25: 14 m | L |
+| porticus post scaenam | fra la parete e z −2,25: colonne a z −2,15 lungo tutta la scena, alte circa 11 m, architrave, tetto a una falda verso la parete | L (portico parallelo, sulla platea) / S (alzato, numero delle colonne) |
+| propileo esastilo | in mezzo, sei colonne a z −2,55, largo 15 m, sporge di 3,5 m dalla platea, frontone | L (esastilo, in mezzo) / S (misure) |
+| aule | 15 x 25 m, lato lungo parallelo all'asse, abside a sud (verso il fiume); centri a x ±5,2, dal capo nord a z −1,4 al fondo dell'abside a −3,95; alte 22 m come prima, tetto a due falde, abside più bassa; l'est a meno di 2 m dal primo tempio del Foro Olitorio | L (misure, abside verso il fiume, Giano) / P (verso e posto, tav. X; il centro est sta dove la tav. X lo mette, quello ovest 5 m più fuori per tenere il complesso simmetrico) |
+| esedra e tempietti | restano, spostati 9 m verso sud (centro dell'esedra a z −3,5, tempietti a x ±0,65, z −4,1) perché la scala dei tempietti non entri nel propileo e i podi stiano dentro il muro dell'esedra | S (nessuna fonte del fascicolo; riga M14) |
+| edificio medievale sulla scena (anni tardi) | NON si costruisce; detto in scheda | L / M20 |
+
+**Buchi.** Il testo delle pp. 18-21 di Ciancio Rossetto (che commenta la tav. X) e le pp. 3-10 non lette; che cosa sia il grande arco dietro la scena; il numero delle colonne del portico e la forma del propileo (la Forma Urbis della tav. X è troppo piccola alla risoluzione su disco); l'altezza della parete e i suoi ordini; la frase «perpendicolarmente al terzo pilastro» non tradotta in misura.

@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 14:31 (commit ee19855). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 15:05 (commit c7ce97b). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -1051,8 +1051,8 @@ Casi per anno: 235 13, 300 13, 410 14, 550 14, 800 14, 852 14
 7. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -421.8, z 138 — Templi del Foro Olitorio — tutti gli anni
 8. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -431.9, z 129 — Templi del Foro Olitorio — tutti gli anni
 9. Tempio di Apollo Sosiano: gradino 50 cm sotto il suolo — quanto 50 — x -478, z -18.4 — Tempio di Apollo Sosiano — tutti gli anni
-10. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -503.9, z 118.5 — Teatro di Marcello — tutti gli anni
-11. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -519, z 113.3 — Teatro di Marcello — tutti gli anni
+10. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -507.2, z 123.7 — Teatro di Marcello — tutti gli anni
+11. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -519.5, z 119.5 — Teatro di Marcello — tutti gli anni
 12. Tempio della Concordia: gradino 27 cm sotto il suolo — quanto 27 — x -68.2, z -34.7 — Fori — tutti gli anni
 13. Horti Sallustiani: gradino 41 cm sotto il suolo — quanto 41 — x 692.6, z -1762.6 — Horti Sallustiani (64 m) — tutti gli anni
 14. San Pietro: gradino 50 cm sotto il suolo — quanto 50 — x -2465, z -1080 — Residenze di papa Simmaco — 410, 550, 800, 852
