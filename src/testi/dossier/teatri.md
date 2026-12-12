@@ -1477,5 +1477,51 @@ Dieci vertici su undici entro 1 m, il settimo a 1,04 m. (Nella HEAD il tratto in
 
 Ciò che il raggio ha portato con sé: **arcate** 41, già così (riga M4: 41 arcate e 42 piloni, quelli d'angolo sul diametro: `teatroVero` lo fa da sé); il passo cresce da 4,6 a 5,08 m con le arcate. **Cavea e orchestra**: `teatroVero` le fa dal raggio (sedili da `rorc` 18,5 m fino al muro dell'ambulacro a `r − 5,5 m`): crescono da sole, nulla resta staccato. **Scena**: era larga 85 m, più le aule di 25 m: col centro nuovo l'aula est entrava nel primo tempio del Foro Olitorio. Accorciata a 77 m con le stesse 11 colonne (`scena:[7.7,2,3], nc:11`): scena e aule fanno 127 m, meno del diametro della facciata (132 m), come nella tav. II, dove la scena sta dentro i capi dell'anello; l'aula est sta ora a 1,2 m dal tempio (riga M11: scena più corta del diametro, aula regia orientale a meno di 2 m dal tempio di Giano; così la riga M11 è fatta anche lei, nella sola lunghezza). Altezze, ordini, attico, profondità della scena, esedra e tempietti: non toccati.
 
+## Stadio di Domiziano, posto e asse (misura del 12 dicembre 2026)
+
+Scritta dal subagente del passo 2 dei teatri (consegna `src/prove/consegne/consegna-teatri-2-domiziano-asse.md`) PRIMA di toccare il codice. Script e dati in `src/prove/gteatri/t2/` (`misura.mjs` riporta il contorno, `piazza.json`; `conti.mjs` asse, larghezza, capi, `misura.json`; `scarti.mjs` lo scarto lato per lato dell'arena). Conversione con la formula di `RM.ll` (`js/base.js` riga 9). Nessuna richiesta in rete: il contorno è quello già scaricato l'8 dicembre dall'interfaccia 0.6 di OpenStreetMap (`src/prove/ricteatri/dl/osm/navona.json`, riquadro 41,8960-41,9012 N, 12,4700-12,4760 E), non riscaricato.
+
+**1. Che cosa copre il contorno.** La via 4247138 («Piazza Navona», `place=square`, `old_name=Stadio di Domiziano`) ha 109 vertici: è il filo delle facciate che chiudono la piazza. Lati lunghi: est, vertici 0-38 (da (−97,77; −59,23) a (−99,05; −80,86)); ovest, vertici 68-100 (da (−104,45; −81,19) a (−103,08; −58,36)). Curva nord: vertici 39-67, cima a (−99,91; −84,45). Lato sud: vertici 100-107, da (−103,08; −58,36) a (−97,77; −59,10), dove cominciano via di Pasquino a ovest e via dei Canestrari a est. Tolti dal conto i vertici 85-90: sono la scalinata e la facciata di Sant'Agnese in Agone, che entrano nella piazza di 4-5 m (il contorno della chiesa, via 52333460, ha gli stessi punti). In questo riquadro OpenStreetMap NON ha un contorno dei resti dello stadio (cercati i tag `historic`, `archaeological_site`, `ruins` e i nomi con «stadio» o «Domiziano»: nessuno; l'area scavata di piazza di Tor Sanguigna non è disegnata come resto), quindi la faccia esterna NON si controlla qui; la curva esterna resta quella della pianta di Colini letta sulla 04b (§20.1, scala S).
+
+**2. Che cosa NON è il contorno.** La piazza di oggi non è l'arena al centimetro. (a) Il capo sud: per Ciancio Rossetto 2015 (p. 56, §17.1) nel Medioevo lo spazio libero era più corto, perché il limite della pista stava «a sud della fontana del Moro» e la fascia fino alle vie dei Canestrari e di Pasquino era occupata dai muri del lato sud, con sopra case demolite nel 1647 (anche Buonomo 2012, p. 49, §20.1): la piazza di oggi si allunga dunque sopra la fascia sud dello stadio, e il suo lato sud NON è il capo dell'arena. (b) I lati lunghi e la curva sono facciate di case e palazzi costruiti sulla cavea: possono avanzare o arretrare di qualche metro sul podio antico (Gauthiez nota per l'Odeon che le case sopra gli edifici da spettacolo avanzano spesso di 5-10 m oltre la facciata esterna: §17.2; per il filo interno nessuna fonte letta dà una misura). La prova che qui il filo segue l'arena è la larghezza (punto 3): 53,1 m contro i 52,90 di Colini.
+
+**3. Misura.**
+
+| Voce | Misura sul contorno | Scarto del conto |
+|---|---|---|
+| Asse | **3,45° a ovest del nord** (minimi quadrati sui due lati lunghi insieme, 27 + 26 vertici); lato est da solo 3,47°, lato ovest da solo 3,44° | scarto medio dei vertici dalle due rette 0,23 m, massimo 0,67 m; con l'asse a 2° lo scarto medio sale a 1,85 m (massimo 3,03), a 3° 0,62, a 4° 0,73, a 5° 1,96: l'asse sta fra 3° e 4°, incertezza circa ± 0,5° |
+| Larghezza dell'arena | **53,1 m** fra le due rette (Colini 52,90: 0,2 m) | — |
+| Linea di mezzo | passa per la fontana dei Quattro Fiumi a 0,12 m (centro (−101,17; −71,77), via 52332687) e per la fontana del Moro a 0,97 m | — |
+| Cima della curva (arena) | cerchio col raggio di metà larghezza (26,6 m) e centro sulla linea di mezzo: centro (−101,78; −81,63), **cima (−101,94; −84,29)**; il vertice più a nord sta 0,45 m oltre | la curva della piazza non è un semicerchio: scarto medio 1,9 m, massimo 7,3 m all'angolo est (−99,91; −84,45), che è quasi a squadra |
+| Capo sud dell'arena (228,10 m di Colini dalla cima) | **(−100,56; −61,52)**, 8,2 m a sud del centro della fontana del Moro lungo l'asse | (tabella S5: 9-10 m) |
+| Lunghezza della piazza sull'asse | 258,1 m dalla cima della curva al lato sud (−100,38; −58,53) | il lato sud della piazza sale verso est di 7,9° sull'est-ovest (la tav. 05 dà 6,6° alla fila dei pilastri della facciata sud) |
+| Centro dell'arena | **(−101,250; −72,901)** | — |
+| Edificio (275,40 x 106,10, Colini; cavea della curva 26,5 m) | cima della facciata nord (−102,10; −86,93), facciata sud sull'asse (−100,44; −59,44), **centro (−101,267; −73,186)** | la facciata sud sull'asse cade 0,9 m a nord del lato sud della piazza di oggi |
+
+**4. Confronto con la voce di oggi e con la tabella unica.**
+
+| | Voce di oggi | Tabella unica (S1-S4) | Questa misura | Misura meno tabella |
+|---|---|---|---|---|
+| centro dell'edificio | (−101; −74) | (−101; −73,15): «x invariato, nessuna misura dice altro» | (−101,267; −73,186) | 2,7 m a ovest, 0,4 m a sud |
+| asse | nord esatto | 2° (± 1°) dalla tav. 5 riportata (rotazione del riporto −0,8°, scarti 1,3-5,2 m) | 3,45° (± 0,5°) | 1,45° |
+| arena | 224,1 x 55,1 m, simmetrica (cavea di 25,4 m tutto attorno) | 228,10 x 52,90, cima a z −84,2, capo sud a z −61,4 | larga 53,1; cima (−101,94; −84,29), capo sud (−100,56; −61,52) | 0,2 m; cima e capo entro 1 m |
+| edificio | 275 x 106 | 275,40 x 106,10 | (non si misura sul contorno) | — |
+
+**Errore della voce di oggi**: centro 8,6 m (2,7 m a est e 8,1 m a nord del centro misurato), asse 3,45°, arena 4 m più corta e 2,2 m più larga, capo sud dell'arena 13 m troppo a nord ((−101; −62,79) contro (−100,56; −61,52): 5,5 m dalla fontana del Moro invece di 8,2), fascia sud 25,4 m invece di 20,8, cima della curva 9,6 m troppo a nord ((−101; −85,21) contro (−101,94; −84,29)).
+
+**Scarto dell'arena dal contorno, lato per lato** (metri; positivo = il contorno sta fuori dall'arena; sui lati lunghi solo i vertici fra la cima e il capo sud dell'arena):
+
+| | lato est: medio (da … a …) | lato ovest | curva nord: medio (da … a …) |
+|---|---|---|---|
+| voce di oggi | −3,15 (−8,11 … 2,45) | 3,10 (−3,00 … 6,78) | −2,48 (−11,18 … 6,90) |
+| tabella (x −101, 2°, arena 228,10 x 52,90) | −2,15 (−4,32 … 0,22) | **3,17 (−0,08 … 5,11)** | 1,30 (−5,85 … 5,23) |
+| misura (centro (−101,267; −73,186), 3,45°, arena 228,10 x 52,90) | 0,13 (−0,26 … 0,77) | 0,05 (−0,54 … 0,43) | 0,07 (−2,09 … 7,32: l'angolo est della piazza) |
+
+**5. Esito.** Presi uno per uno, centro e asse stanno dentro le soglie della consegna (2,7 m e 1,45°), ma insieme NON confermano la tabella: con i valori della tabella l'arena esce dalla piazza di 3,2 m in media sul lato ovest (5,1 al massimo) e rientra di 2,2 sul lato est, cioè è spostata e girata rispetto al vuoto della piazza. La decisione S2 della sessione principale dice che vince la misura se dice altro, e la x della tabella non era misurata («nessuna misura dice altro»). **Si usa la misura: centro (−101,267; −73,186), asse 3,45° a ovest del nord, `ry = 1,63101`** (90° + 3,45°). Si scrivono tutte e due: tav. 5 riportata 2° ± 1° (P, pianta senza scala né nord, scala e verso dal riporto su tre punti), facciate della piazza 3,45° ± 0,5° (P, 53 vertici su 230 m di lati diritti). Misure in pianta: edificio 275,40 x 106,10 (S3, L), arena 228,10 x 52,90 (S4), con la cima dell'arena a 26,5 m dalla cima della facciata nord (§20.1, 04b) e quindi la fascia sud di 20,8 m (§20.1: «circa 20 m», come le gradinate di 21 m di Colini).
+
+**6. Che cosa resta fuori da questo passo.** Il capo sud obliquo (S5: la tav. 05 e la piazza danno la facciata sud inclinata di 6,6-7,9° sull'est-ovest, cioè 3-4,5° rispetto alla perpendicolare dell'asse misurato; il modello la tiene perpendicolare), la fascia sud (S6), gli ingressi (S12), le semicolonne (S8), il passo delle arcate (S9), le quote (S10, S14), la sommità (S11), Sant'Agnese (S19).
+
+**7. Costruito (stesso giorno).** Voce `domiziano`: `x:-101.267, z:-73.186, ry:1.63101`, `stadio(B,27.54,10.61,1.9,ARENA_DOMIZIANO)` con l'arena `[22.81,5.29,2.65]` (`RM.arenaStadio` in `js/monumenti.js`, usata anche dal pubblico delle corse in `js/scene-tappe.js`). Lo scarto dell'arena costruita dal contorno è quello della riga «misura» del punto 4; guardato dall'alto col contorno disegnato in rosso (`src/prove/gteatri/t2/f-zoom-300.jpg`, `f-alto-300.jpg`, `f-alto-852.jpg`). L'ingresso ovest (26,5 m a sud del centro, non toccato) cade ora a z circa −70,2, contro −71,35 di prima; il contorno di Sant'Agnese va da z −66,3 a −72,3. Terme di Nerone a 7,2 m dalla facciata est (prima 2,5); Odeon oltre 10 m; nessuna via a meno di 10 m; case 2.383 identiche.
+
 
 

@@ -2534,10 +2534,10 @@ var corse=(function(){
     carri.instanceMatrix.needsUpdate=ruote.instanceMatrix.needsUpdate=polv.instanceMatrix.needsUpdate=true;
     cav.forEach(function(g){ g.instanceMatrix.needsUpdate=true; g.userData.passo.needsUpdate=true; });
   }
-  /* ---- lo stadio di Domiziano: misure di stadio(B,27.5,10.6,1.9) in js/monumenti.js; la pista larga W*.52, il fondo a 0,12; x verso la curva (nord) ---- */
-  var gS=gruppo(mS), LS=27.5, WS=10.6, HS=1.9;
-  var prS=function(w){ return RM.stadio(LS-(WS-w),w,26,14); };
-  var pubS=pubblico(gS,prS,[[WS*.52,.45,WS-2.7,HS*.55-.3],[WS-2.7,HS*.55,WS-1.1,HS-.25]],86,LEGGERA?100:300);
+  /* ---- lo stadio di Domiziano: misure di stadio(B,27.54,10.61,1.9,ARENA_DOMIZIANO) in js/monumenti.js; la pista è l'arena di RM.arenaStadio, il fondo a 0,12; x verso la curva (nord) ---- */
+  var gS=gruppo(mS), LS=27.54, WS=10.61, HS=1.9;      // teatri, passo 2 (12 dicembre 2026): le misure nuove di stadio(); la prima fila parte dall'orlo dell'arena di RM.arenaStadio (prima pr(W*.52))
+  var prS=function(w){ return w<0?RM.arenaStadio(LS,[22.81,5.29,2.65]):RM.stadio(LS-(WS-w),w,26,14); };      // w negativo: l'arena (ARENA_DOMIZIANO in js/monumenti.js)
+  var pubS=pubblico(gS,prS,[[-1,.45,WS-2.7,HS*.55-.3],[WS-2.7,HS*.55,WS-1.1,HS-.25]],86,LEGGERA?100:300);
   /* i corridori: la figura comune senza veste (la pelle al posto della tunica, a piedi nudi); la parte di sotto della tunica, divisa in due, segue le cosce.
      La corsa nello shader dei vertici: gambe e braccia (piegate al gomito) oscillano, il ginocchio si piega, il corpo è inclinato in avanti e sobbalza a ogni passo */
   function corridoreGeo(k){ var g=RM.figuraGeo({orlo:.7, maniche:'corte'},k,LEGGERA?3:5), pa=g.attributes.position.array, ca=g.attributes.color.array, fa=g.attributes.fisso.array, oa=g.attributes.oscilla.array, sa=g.attributes.ombra?g.attributes.ombra.array:null, n=pa.length/3, i, t;

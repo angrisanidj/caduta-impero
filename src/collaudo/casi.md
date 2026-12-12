@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 08:44 (commit 7387fc3). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 09:20 (commit 3ccc114). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -715,16 +715,16 @@ Casi per anno: 235 90, 300 91, 410 55, 550 147, 800 395, 852 226
 364. fuori — quanto 1 — x -1431.1, z 374 — Ponte Aurelio (387 m) — 235, 300
 365. fuori — quanto 1 — x -1438.2, z 371.7 — Ponte Aurelio (389 m) — 300
 366. fuori — quanto 1 — x -1443.3, z 376.2 — Ponte Aurelio (395 m) — 235
-367. fuori — quanto 1 — x -1397.7, z -528 — Stadio di Domiziano (371 m) — 235
+367. fuori — quanto 1 — x -1397.7, z -528 — Stadio di Domiziano (365 m) — 235
 368. fuori — quanto 1 — x -601.8, z 1378.9 — Emporio e Porticus Aemilia (176 m) — 235
 369. fuori — quanto 1 — x -1468.4, z 382.8 — Ponte Aurelio (414 m) — 235
-370. fuori — quanto 1 — x -1422.7, z -533.1 — Stadio di Domiziano (391 m) — 235, 300
+370. fuori — quanto 1 — x -1422.7, z -533.1 — Stadio di Domiziano (385 m) — 235, 300
 371. fuori — quanto 1 — x 737, z -1331.6 — Terme di Diocleziano (182 m) — 300
-372. fuori — quanto 1 — x -1426.9, z -535.4 — Stadio di Domiziano (394 m) — 235
+372. fuori — quanto 1 — x -1426.9, z -535.4 — Stadio di Domiziano (388 m) — 235
 373. fuori — quanto 1 — x -1477.8, z 383.8 — Cantine del vino (418 m) — 300
 374. fuori — quanto 1 — x 743.5, z -1335.9 — Terme di Diocleziano (178 m) — 235, 300
 375. fuori — quanto 1 — x -1479.6, z 385.6 — Cantine del vino (420 m) — 300
-376. fuori — quanto 1 — x -1435.7, z -539.4 — Stadio di Domiziano (400 m) — 300
+376. fuori — quanto 1 — x -1435.7, z -539.4 — Stadio di Domiziano (394 m) — 300
 377. fuori — quanto 1 — x -1495.8, z 387.7 — Cantine del vino (424 m) — 235, 300
 378. fuori — quanto 1 — x -1505.7, z 393.7 — Cantine del vino (431 m) — 235
 379. fuori — quanto 1 — x -944.3, z 1243.3 — Emporio e Porticus Aemilia — 410
@@ -900,37 +900,36 @@ Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
 coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)
 
-Casi per anno: 235 18, 300 18, 410 18, 550 20, 800 24, 852 26
+Casi per anno: 235 17, 300 17, 410 17, 550 19, 800 23, 852 25
 
 1. Domus Flavia e Tempio di Apollo Palatino — quanto 375 — x 25, z 440 — Tempio di Apollo Palatino — tutti gli anni
 2. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 275 — x 105, z -120 — Fori — tutti gli anni
-3. Stadio di Domiziano e Terme di Nerone e di Alessandro — quanto 450 — x -955, z -750 — Stadio di Domiziano — tutti gli anni
-4. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 200 — x 45, z -70 — Fori — tutti gli anni
-5. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
-6. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
-7. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
-8. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
-9. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
-10. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 20, z -55 — Fori — 235, 300, 410, 550
-11. Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia) — quanto 100 — x 20, z -55 — Fori — 800, 852
-12. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
-13. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni
-14. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
-15. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
-16. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
-17. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
-18. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
-19. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 75 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
-20. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
-21. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
-22. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
-23. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
-24. Teatro di Marcello e Portico d'Ottavia — quanto 50 — x -510, z 30 — Tempio di Apollo Sosiano — tutti gli anni
-25. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
-26. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
-27. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
-28. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
-29. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
+3. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 200 — x 45, z -70 — Fori — tutti gli anni
+4. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
+5. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
+6. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
+7. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
+8. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
+9. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 20, z -55 — Fori — 235, 300, 410, 550
+10. Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia) — quanto 100 — x 20, z -55 — Fori — 800, 852
+11. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
+12. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni
+13. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
+14. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
+15. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
+16. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
+17. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
+18. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 75 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
+19. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
+20. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
+21. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
+22. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
+23. Teatro di Marcello e Portico d'Ottavia — quanto 50 — x -510, z 30 — Tempio di Apollo Sosiano — tutti gli anni
+24. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
+25. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
+26. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
+27. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
+28. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
 
 ## ingombri.portaStrada
 
@@ -1068,7 +1067,7 @@ Casi per anno: 235 13, 300 13, 410 13, 550 13, 800 13, 852 13
 10. via 0: angolo di 96 gradi — quanto 24 — x -1579, z -4995 — Ponte Milvio (168 m) — tutti gli anni
 11. via 14: angolo di 117 gradi — quanto 3 — x -77, z 18 — Arco di Tiberio — tutti gli anni
 12. via 30: angolo di 115 gradi — quanto 5 — x -382, z 784 — Santa Sabina (116 m) — tutti gli anni
-13. via 40: angolo di 119 gradi — quanto 1 — x -1290, z -516 — Stadio di Domiziano (288 m) — tutti gli anni
+13. via 40: angolo di 119 gradi — quanto 1 — x -1290, z -516 — Stadio di Domiziano (281 m) — tutti gli anni
 
 ## strade.attraversoMura
 

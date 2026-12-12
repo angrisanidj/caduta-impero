@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T07:44:07.988Z",
- "commit": "7387fc3",
- "costruzione_ms": 24125,
+ "quando": "2026-12-12T08:20:27.467Z",
+ "commit": "3ccc114",
+ "costruzione_ms": 24854,
  "anni": {
   "235": {
    "anno": 235,
@@ -281,7 +281,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -3438,21 +3438,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 18,
+     "n": 17,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -5711,7 +5700,7 @@
        "z": -533.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (391 m)"
+       "dove": "Stadio di Domiziano (385 m)"
       },
       {
        "punti": 1,
@@ -6151,7 +6140,7 @@
        "z": -528,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (371 m)"
+       "dove": "Stadio di Domiziano (365 m)"
       },
       {
        "punti": 1,
@@ -6343,7 +6332,7 @@
        "z": -535.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (394 m)"
+       "dove": "Stadio di Domiziano (388 m)"
       },
       {
        "punti": 1,
@@ -7352,7 +7341,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 47658
+     "figure": 47706
     },
     "dati.monumenti": {
      "n": 1,
@@ -7371,16 +7360,16 @@
     }
    },
    "tempi": {
-    "prepara": 1748,
-    "strade": 821,
-    "piani": 249,
-    "acquedotti": 13,
-    "appoggio": 51,
-    "scale": 111,
-    "ingressi": 71,
-    "ingombri": 553,
-    "facce": 205,
-    "gente": 215
+    "prepara": 1737,
+    "strade": 762,
+    "piani": 165,
+    "acquedotti": 20,
+    "appoggio": 37,
+    "scale": 70,
+    "ingressi": 62,
+    "ingombri": 603,
+    "facce": 213,
+    "gente": 307
    },
    "dati": {
     "tappe": 59,
@@ -7401,7 +7390,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4798
+   "ms": 4709
   },
   "300": {
    "anno": 300,
@@ -7681,7 +7670,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -10838,21 +10827,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 18,
+     "n": 17,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -12926,7 +12904,7 @@
        "z": -533.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (391 m)"
+       "dove": "Stadio di Domiziano (385 m)"
       },
       {
        "punti": 1,
@@ -13246,7 +13224,7 @@
        "z": -539.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (400 m)"
+       "dove": "Stadio di Domiziano (394 m)"
       },
       {
        "punti": 1,
@@ -14786,16 +14764,16 @@
     }
    },
    "tempi": {
-    "prepara": 1197,
-    "strade": 540,
-    "piani": 142,
-    "acquedotti": 6,
-    "appoggio": 32,
-    "scale": 81,
-    "ingressi": 37,
-    "ingombri": 463,
-    "facce": 177,
-    "gente": 264
+    "prepara": 1184,
+    "strade": 600,
+    "piani": 144,
+    "acquedotti": 9,
+    "appoggio": 33,
+    "scale": 63,
+    "ingressi": 48,
+    "ingombri": 518,
+    "facce": 172,
+    "gente": 185
    },
    "dati": {
     "tappe": 59,
@@ -14816,7 +14794,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3436
+   "ms": 3397
   },
   "410": {
    "anno": 410,
@@ -15115,7 +15093,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -18349,21 +18327,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 18,
+     "n": 17,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -19302,16 +19269,16 @@
     }
    },
    "tempi": {
-    "prepara": 1192,
-    "strade": 538,
-    "piani": 156,
-    "acquedotti": 7,
-    "appoggio": 27,
-    "scale": 109,
-    "ingressi": 45,
-    "ingombri": 540,
-    "facce": 185,
-    "gente": 192
+    "prepara": 1066,
+    "strade": 513,
+    "piani": 159,
+    "acquedotti": 5,
+    "appoggio": 20,
+    "scale": 60,
+    "ingressi": 63,
+    "ingombri": 520,
+    "facce": 176,
+    "gente": 173
    },
    "dati": {
     "tappe": 59,
@@ -19332,7 +19299,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3648
+   "ms": 3683
   },
   "550": {
    "anno": 550,
@@ -19615,7 +19582,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -22868,21 +22835,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 20,
+     "n": 19,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -24053,16 +24009,16 @@
     }
    },
    "tempi": {
-    "prepara": 1242,
-    "strade": 729,
-    "piani": 216,
-    "acquedotti": 6,
-    "appoggio": 29,
-    "scale": 87,
-    "ingressi": 77,
-    "ingombri": 705,
-    "facce": 183,
-    "gente": 14
+    "prepara": 962,
+    "strade": 626,
+    "piani": 168,
+    "acquedotti": 7,
+    "appoggio": 28,
+    "scale": 141,
+    "ingressi": 58,
+    "ingombri": 716,
+    "facce": 187,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -24077,13 +24033,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2815667,
+    "triangoli": 2815643,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4015
+   "ms": 3523
   },
   "800": {
    "anno": 800,
@@ -24366,7 +24322,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -27713,21 +27669,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 24,
+     "n": 23,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -27936,20 +27881,20 @@
         "castori",
         "arcoaugusto"
        ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 50,
+       "dove": "Tempio del Divo Giulio",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -29341,16 +29286,16 @@
     }
    },
    "tempi": {
-    "prepara": 1939,
-    "strade": 561,
-    "piani": 203,
-    "acquedotti": 10,
-    "appoggio": 28,
-    "scale": 114,
-    "ingressi": 62,
-    "ingombri": 635,
-    "facce": 194,
-    "gente": 29
+    "prepara": 1614,
+    "strade": 572,
+    "piani": 215,
+    "acquedotti": 8,
+    "appoggio": 31,
+    "scale": 103,
+    "ingressi": 95,
+    "ingombri": 1012,
+    "facce": 177,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
@@ -29365,13 +29310,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3065879,
+    "triangoli": 3065855,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4542
+   "ms": 4666
   },
   "852": {
    "anno": 852,
@@ -29663,7 +29608,7 @@
        "z": -516,
        "che": "via 40: angolo di 119 gradi",
        "quanto": 1,
-       "dove": "Stadio di Domiziano (288 m)",
+       "dove": "Stadio di Domiziano (281 m)",
        "strada": 40
       }
      ]
@@ -33070,21 +33015,10 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 26,
+     "n": 25,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -33293,20 +33227,20 @@
         "iseo",
         "saepta"
        ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)",
+       "quanto": 75,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)"
+       ]
       }
      ],
      "tuttiCasi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
       {
        "x": 25,
        "z": 440,
@@ -35071,16 +35005,16 @@
     }
    },
    "tempi": {
-    "prepara": 1292,
-    "strade": 515,
-    "piani": 131,
-    "acquedotti": 4,
-    "appoggio": 16,
-    "scale": 87,
-    "ingressi": 52,
-    "ingombri": 562,
-    "facce": 193,
-    "gente": 15
+    "prepara": 1454,
+    "strade": 567,
+    "piani": 177,
+    "acquedotti": 10,
+    "appoggio": 28,
+    "scale": 95,
+    "ingressi": 79,
+    "ingombri": 631,
+    "facce": 222,
+    "gente": 39
    },
    "dati": {
     "tappe": 59,
@@ -35095,18 +35029,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3095927,
+    "triangoli": 3095903,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3882
+   "ms": 4366
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17633,
+  "ms": 18007,
   "errori": 0,
   "testi": []
  },

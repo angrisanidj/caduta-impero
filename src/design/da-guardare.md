@@ -1364,6 +1364,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: lo spigolo sud-est del portico d'Ottavia tocca il teatro ed entra di circa 0,8 m fra semicolonne e cornice (era così anche prima di oggi): lo spigolo del portico nel modello sta 3,9 m più a sud di quello degli scavi; si sistema spostando il portico (1078). Fra la facciata e i templi resta battuto, non lastricato (1079). La scena è ancora quella vecchia, girata e accorciata (1081). L'asse passa circa 2 m a ovest del mezzo della fronte di Apollo, dove la pianta lo fa passare nel mezzo (1080).
 - **Non provato**: telefono (al collaudo disegni uguali, triangoli +1.232 in ogni anno: i sedili della cavea più larga); iPhone vero.
 
+## 161. Lo stadio di Domiziano al suo posto e sul suo asse (12 dicembre, mattina)
+
+- **Che cosa è cambiato**: lo stadio è spostato di circa 9 m verso sud-ovest e girato di 3 gradi e mezzo verso ovest: ora l'arena cade sul vuoto di piazza Navona, con i due lati lunghi sulle facciate della piazza entro 80 cm (prima uscivano fino a 8 m da una parte e rientravano fino a 7 dall'altra). L'arena è quella di Colini, 228 x 53 m (prima 224 x 55), con la cima della curva dove finisce la piazza e il capo sud circa 8 m a sud della fontana del Moro; fra il capo sud e la facciata restano 21 m di gradinate. L'edificio è 275 x 106 m come prima. Facciata, arcate, ingressi e altezze sono quelli di prima. La pianta degli scavi riportata il 9 dicembre dava 2 gradi: le facciate della piazza, misurate su 230 m, danno 3,45, e il modello segue la piazza (lo dice la scheda).
+- **Dove guardare**: dall'alto sopra piazza Navona (300 e 852): l'arena più a sud e girata, le terme di Nerone ora a 7 m dalla facciata est (prima a 2,5); da terra dentro l'arena verso la curva e da piazza di Tor Sanguigna, dove l'ingresso nord ora sta nell'asse della piazza; nel 235 il pubblico delle corse sulle gradinate nuove.
+- **Non a posto**: il capo sud è ancora perpendicolare all'asse, mentre per Colini è obliquo (1083); la curva della piazza è più squadrata del semicerchio del modello (1084); l'asse viene da una misura sola, quella della piazza (1082).
+- **Non provato**: telefono e iPhone (al collaudo disegni uguali; le maglie dello stadio e delle corse hanno gli stessi triangoli; il registro segna −24 triangoli dal 550, 1085).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
