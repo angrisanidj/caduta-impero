@@ -2350,6 +2350,92 @@ function preparaConsentita(){
   return !(/[?&]prepara=0/.test(location.search) || (TOCCO_Q && !window.requestIdleCallback && !/[?&]prepara=1/.test(location.search)));
 }
 var preparaAllAvvio=preparaConsentita();
+/* Prova con la sola copia locale di r128. Il giro di raccolta non consuma la coda della 03.
+   La cache di three tiene un riferimento in più per chiave fino al primo disegno completo. */
+var chiudiParallelo=null;
+function avviaParallelo(){
+  if(!preparaConsentita() || new URLSearchParams(location.search).get('parallelo')!=='1') return null;
+  var gl=renderer.getContext(), ext, link=0, velo=false, ultimo=0;
+  var dati=RM.parallelo={stato:'03', motivo:'', inviatiPrimaLettura:0, attesaMs:null, bloccoMs:0, programmiAlVelo:0, nuoviDopoVelo:0, linkAlVelo:0};
+  var lotto={chiavi:new Map(), errore:null, inviato:function(p,verifica,scarta){
+    ultimo=performance.now(); lavori.push({p:p,verifica:verifica,scarta:scarta});
+  }}, lavori=[], controllati=0;
+  function blocco(t){ dati.bloccoMs=Math.max(dati.bloccoMs,performance.now()-t); }
+  function libera(){
+    lotto.chiavi.forEach(function(rilascia){ rilascia(); }); lotto.chiavi.clear();
+    lavori.length=0;
+  }
+  chiudiParallelo=function(t){
+    libera(); blocco(t); velo=true;
+    dati.programmiAlVelo=renderer.info.programs.length; dati.linkAlVelo=link;
+    chiudiParallelo=null;
+  };
+  if(!THREE.rmLotti){ dati.motivo='copia locale assente'; return null; }
+  renderer.rmContaLink=function(){ if(velo) dati.nuoviDopoVelo++; else link++; };
+  try{ ext=gl.getExtension('KHR_parallel_shader_compile'); }
+  catch(e){ dati.motivo=String(e); return null; }
+  if(!ext){ dati.motivo='estensione assente'; return null; }
+  function raccogli(fila,ombre,ripeti){
+    var pronto=false, finito=false, limite=performance.now()+30000, maglie=[];
+    fila.forEach(function(e){ if(e.m.parent) maglie.push(e.m); });
+    dati.stato='invio';
+    function riprendi(err){
+      if(finito) return;
+      finito=true; renderer.rmLotto=null;
+      try{
+        if(err){
+          dati.stato='03'; dati.motivo=String(err);
+          for(var j=controllati;j<lavori.length;j++) lavori[j].scarta();
+          libera();
+        }else dati.stato='parallelo';
+      }finally{ requestAnimationFrame(ripeti); }
+    }
+    function giro(){
+      var t=performance.now(), rt=renderer.getRenderTarget();
+      try{
+        if(gl.isContextLost() || t>limite) throw Error('contesto perso o attesa oltre 30 s');
+        if(!pronto){
+          renderer.rmLotto=lotto;
+          /* Una visita per tutte le maglie. La raccolta si arresta prima del disegno,
+             poi la verifica asincrona lascia il controllo alla pagina. */
+          RM.prepara(maglie);
+          if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
+          if(post && post.attivo) post.disegna(new THREE.Scene(),camera,1);
+          if(lotto.errore || !lavori.length) throw lotto.errore||Error('nessun programma');
+          pronto=true; dati.stato='attesa'; limite=ultimo+30000;
+          gl.flush();
+        }else{
+          if(!controllati){
+            for(var k=0;k<lavori.length;k++) if(!gl.getProgramParameter(lavori[k].p,ext.COMPLETION_STATUS_KHR)){
+              requestAnimationFrame(giro); return;
+            }
+            dati.attesaMs=performance.now()-ultimo;
+            dati.inviatiPrimaLettura=lavori.length; dati.stato='verifica';
+          }
+          while(controllati<lavori.length){
+            var l=lavori[controllati];
+            if(!gl.getProgramParameter(l.p,gl.LINK_STATUS)) throw Error('collegamento fallito');
+            controllati++; l.verifica();
+            if(performance.now()-t>=6 && controllati<lavori.length){ requestAnimationFrame(giro); return; }
+          }
+          /* Materiali e buffer pronti sotto il velo. La 03 conserva le eventuali nuove
+             richieste arrivate durante l'attesa, e l'intera fila in caso di errore. */
+          RM.prepara(maglie.filter(function(m){ return !!m.parent; }));
+          if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
+          ombre.length=0;
+          var preparati=new Set(fila);
+          for(var j=quieti.length-1;j>=0;j--) if(preparati.has(quieti[j])) quieti.splice(j,1);
+          riprendi(); return;
+        }
+        requestAnimationFrame(giro);
+      }catch(e){ riprendi(e); }
+      finally{ renderer.rmLotto=null; renderer.setRenderTarget(rt); blocco(t); }
+    }
+    requestAnimationFrame(giro);
+  }
+  return {raccogli:raccogli,blocco:blocco};
+}
+
 RM.preparaAlVelo=preparaAllAvvio;
 RM.preparaTutto=function(){
   if(!preparaConsentita()) return;
@@ -2358,15 +2444,16 @@ RM.preparaTutto=function(){
 /* Dietro il velo si cede il passo alla carta dopo ogni programma nuovo o dopo 6 ms di lavoro.
    Le ombre hanno una sola passata di prova. Il primo disegno della città intera rifà la mappa. */
 if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
-  var ombre=[], iniziato=false;
+  var ombre=[], iniziato=false, prova=avviaParallelo();
   function fine(){
     RM.preparaAlVelo=false; quietoOmbre=false;
     ombre.length=0; ombraSporca=ombraChiesta=true;
     if(window.RM_carica) RM_carica.citta('Il primo disegno');
   }
   function passo(){
+    var inizio=performance.now();
     try{
-      var scadenza=performance.now()+6, n=renderer.info.programs.length;
+      var scadenza=inizio+6, n=renderer.info.programs.length;
       if(!iniziato){
         iniziato=true;
         if(RM.preparaPiena) RM.preparaPiena();
@@ -2378,6 +2465,7 @@ if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
           var k=(m.customDepthMaterial?m.customDepthMaterial.uuid:'base')+(m.isInstancedMesh?(m.instanceColor?'ic':'i'):'s');
           if(!profondita.has(k)){ profondita.add(k); ombre.push(m); }
         });
+        if(prova){ prova.raccogli(quieti.slice(),ombre,passo); return; }
         if(performance.now()>=scadenza){ requestAnimationFrame(passo); return; }
       }
       while(quieti.length){
@@ -2387,6 +2475,7 @@ if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
       }
       if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
     }catch(e){ console.warn('Preparazione grafica interrotta',e); quieti.length=0; }
+    finally{ if(prova) prova.blocco(inizio); }
     fine();
   }
   if(window.RM_carica) RM_carica.citta('Preparo la grafica');
@@ -2453,7 +2542,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     passoAlta(iv>0&&iv<.4?iv:grezzo,lavF,ora,calmoF);
     RM.scalaAdatta.passo(iv,lavF,ora,calmoF);
   }
-  if(!RM.disegnata && document.readyState!=='loading' && contenitore.clientWidth>40 && contenitore.clientHeight>40){ RM.disegnata=true; if(window.RM_carica) RM_carica.cittaPronta(); }      // il primo disegno della città intera (tutti i file eseguiti): si toglie il velo dell'attesa (index.html). Sul telefono con la scheda della carta aperta la città non si disegna: il velo resta finché non la si apre
+  if(!RM.disegnata && document.readyState!=='loading' && contenitore.clientWidth>40 && contenitore.clientHeight>40){ RM.disegnata=true; if(chiudiParallelo) chiudiParallelo(ora); if(window.RM_carica) RM_carica.cittaPronta(); }      // il primo disegno della città intera (tutti i file eseguiti): si toglie il velo dell'attesa (index.html). Sul telefono con la scheda della carta aperta la città non si disegna: il velo resta finché non la si apre
   RM.lavoro=performance.now()-ora;      // millesimi di lavoro del processore in questo fotogramma (per la prova della qualità)
 })();
 /* ?prova=qualita: la prova dei gradini sul telefono (js/prova-qualita.js), caricata solo a richiesta, con la versione di questo file */
