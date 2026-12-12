@@ -287,6 +287,23 @@ RM.caseConPezzo=RM.ripianiCase?RM.ripianiCase(isolati):0;
 var FRONTI_ACCESE=true, FRONTI_VIE=[6];      // la costante che le spegne tutte; le vie accese, indici di RM.STRADE: 6 Alta Semita. Provate e spente per il peso (src/design/audit-vuoti.md, passo 2): 3 Aurelia in Trastevere, 1 Appia dentro porta
 (function(){ var q=new URLSearchParams(location.search).get('fronti');      // PROVA, non collaudata: ?fronti=tutte accende tutte le vie, ?fronti=tre le tre della prova, ?fronti=no le spegne; senza il parametro nulla cambia
   if(q==='tutte') FRONTI_VIE=RM.STRADE.map(function(s,i){ return i; }); else if(q==='tre') FRONTI_VIE=[6,3,1]; else if(q==='no') FRONTI_ACCESE=false; })();
+/* Dove le case a filo NON nascono (12 dicembre 2026, notte, «I vuoti della città», passo 2 bis; src/design/audit-vuoti.md, «Passo 2 bis»). La fonte delle case a filo è generale
+   (pianta marmorea, Ostia): vale lungo le vie fra i quartieri d'abitazione. Nei luoghi monumentali le fonti lette o dicono spazio aperto (piazze delle fonti, PIAZZE più sotto;
+   il parco del mausoleo di Augusto) o non dicono nulla: lì il tratto resta vuoto (regola dell'utente: una fonte poco sicura non aggiunge particolari) e lo dice una riserva.
+   FRONTI_NO_VIE: le vie tutte dentro un luogo monumentale; FRONTI_NO: [via (-1 tutte), x, z, raggio, perché], i tratti monumentali delle vie lunghe. */
+var FRONTI_NO_VIE={14:'via Sacra e clivo Capitolino: Foro, Velia, Campidoglio', 16:'vico Tusco: fra Foro, horrea Agrippiana e Palatino; delle sue botteghe nessuna fonte letta', 17:'vico Iugario: Foro Olitorio (piazza delle fonti) e piede del Campidoglio', 18:'clivo Argentario: fra il foro di Cesare e il Campidoglio', 19:'via Nova: la fila di edifici lungo la via è già nella voce del Palatino (Serlorenzi)', 22:'Foro Boario: «this large open space» (Platner e Ashby)', 31:'rampa del tempio di Claudio', 37:'viale del mausoleo di Augusto: «a spacious park planted with trees and laid out with walks» (Platner e Ashby)', 38:'clivo Palatino: palazzi del Palatino', 39:'clivo della Vittoria: palazzi del Palatino', 41:'clivo Capitolino: Campidoglio', 42:'accesso al tempio di Adriano'};
+FRONTI_NO_VIE[25]='ponte di Probo, riva sinistra: banchina dell\'Emporio'; FRONTI_NO_VIE[35]='stradella del monte Testaccio: il monte dei cocci e i magazzini (horrea Galbae)';
+var FRONTI_NO=[[-1,-44,-92.8,6,'colonna di Marco Aurelio e statua equestre: monumenti in uno spazio aperto (piazza Colonna, ipotesi già in scheda); di case lì nessuna fonte letta'],
+  [0,-34.91,-75.76,3,'arco di Claudio (acquedotto Vergine sulla via Lata): spazio attorno ai piloni'],[0,-30.99,-63.2,3,'Arcus Novus: spazio attorno ai piloni'],
+  [1,126.07,183.36,4.5,'sepolcro degli Scipioni: sepolcreto fra Appia e Latina, nessuna fonte su case'],
+  [40,-133.3,-53.7,1.2,'bocca di un vicolo sulla via Tecta: la casa spostava il vicolo e la sua soglia cadeva alla quota della via (collaudo, strade.stessaQuota)']];
+/* FRONTI_NO_TRATTI: [via, lato (-1 sinistra, 1 destra di chi va dal primo all'ultimo punto, 0 tutti e due), x e z di dove comincia, x e z di dove finisce, perché]: i tratti si misurano sulla via */
+var FRONTI_NO_TRATTI=[[0,-1,-41,-86,-80,-212,'lato ovest della via Lata dalla colonna di Marco Aurelio a porta Flaminia: orologio di Augusto, Ara Pacis, il parco del mausoleo («a spacious park planted with trees», Platner e Ashby)'],
+  [1,0,42,25.9,34,86,'via di San Gregorio fra il Colosseo e il Settizodio: sostruzioni del Palatino, facciata del Settizodio sulla via, tempio di Claudio sul Celio; di case lì nessuna fonte letta'],
+  [1,1,57,111,97,154,'davanti alla fronte delle terme di Caracalla: il recinto ha le sue botteghe sulla via (Platner e Ashby, Thermae Antoninianae)'],
+  [2,1,-71,103,-67,127,'banchina dell\'Emporio e Porticus Aemilia'],
+  [7,-1,-71,-87,-95,-87,'fronte nord delle terme di Nerone'],
+  [23,0,-66,-7.5,-47,22,'circo Flaminio («also a market-place», Platner e Ashby), portico d\'Ottavia e teatro di Marcello']];
 var CASE_BASE=isolati.slice();      // le case di prima (per quanteVilla)
 RM.caseFronte=0;
 if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
@@ -342,9 +359,15 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
   function suMonumento(r){ var ca=Math.cos(r.ry), sa=Math.sin(r.ry), u, v, nu=Math.max(2,Math.ceil(r.w/.5)), nv=Math.max(1,Math.ceil(r.d/.5));      // un punto ogni 5 m dentro il corpo e sul bordo, con 2,5 m di margine
     for(u=0;u<=nu;u++) for(v=0;v<=nv;v++){ var lx=(u/nu-.5)*(r.w+.5), lz=(v/nv-.5)*(r.d+.5), px=r.x+lx*ca+lz*sa, pz=r.z-lx*sa+lz*ca; if(IMPF[Math.round(px*2)+','+Math.round(pz*2)]) return true; }
     return false; }
-  FRONTI_VIE.forEach(function(iv){ var S=RM.STRADE[iv]; if(!S) return; var lw=LW[iv]||.6, cum=[0], k;
+  var PZF=piazzeFonti();      // le piazze delle fonti (Foro Olitorio, Foro Boario…): una casa a filo non vi entra, con 5 m di margine
+  function inPiazza(x,z){ for(var i=0;i<PZF.length;i++){ var p=PZF[i].p, c=false, a, b, j, k2; for(a=0,b=p.length-1;a<p.length;b=a++){ if(((p[a][1]>z)!=(p[b][1]>z)) && (x<(p[b][0]-p[a][0])*(z-p[a][1])/(p[b][1]-p[a][1])+p[a][0])) c=!c; } if(c) return true;
+      for(j=0;j<p.length;j++){ k2=(j+1)%p.length; if(RM.distLinea(x,z,[p[j],p[k2]],false)<.5) return true; } } return false; }
+  FRONTI_VIE.forEach(function(iv){ var S=RM.STRADE[iv]; if(!S || FRONTI_NO_VIE[iv]) return; var lw=LW[iv]||.6, cum=[0], k;
     for(k=1;k<S.length;k++) cum.push(cum[k-1]+Math.hypot(S[k][0]-S[k-1][0],S[k][1]-S[k-1][1]));
     function punto(t){ for(var k=1;k<S.length;k++) if(t<=cum[k] || k===S.length-1){ var f=(t-cum[k-1])/Math.max(1e-6,cum[k]-cum[k-1]); return [S[k-1][0]+(S[k][0]-S[k-1][0])*f, S[k-1][1]+(S[k][1]-S[k-1][1])*f]; } }
+    function lungo(x,z){ var bd=1e9, bt=0, k, L, f, px, pz, d; for(k=1;k<S.length;k++){ L=cum[k]-cum[k-1]; if(L<1e-6) continue; f=Math.max(0,Math.min(1,((x-S[k-1][0])*(S[k][0]-S[k-1][0])+(z-S[k-1][1])*(S[k][1]-S[k-1][1]))/(L*L)));      // dove cade un punto lungo la via (per FRONTI_NO_TRATTI)
+      px=S[k-1][0]+(S[k][0]-S[k-1][0])*f; pz=S[k-1][1]+(S[k][1]-S[k-1][1])*f; d=Math.hypot(x-px,z-pz); if(d<bd){ bd=d; bt=cum[k-1]+f*L; } } return bt; }
+    var NT=FRONTI_NO_TRATTI.filter(function(q){ return q[0]===iv; }).map(function(q){ var a=lungo(q[2],q[3]), b=lungo(q[4],q[5]); return [q[1],Math.min(a,b),Math.max(a,b)]; });
     /* zone, horti, campate e posti senza case abbastanza vicini alla via da contare */
     var ZV=RM.zone.filter(function(q){ for(var t=0;t<=cum[cum.length-1];t+=2){ var p=punto(t); if(RM.dZona(q,p[0],p[1])<q.r+(q.a?q.t||0:0)+4) return true; } return false; });
     var HV=RM.HORTI.filter(function(q){ return RM.distLinea(q[0],q[1],S,false)<q[2]+4; }), CV=RM.campateAcquedotti.filter(function(q){ return RM.distLinea(q.x,q.z,S,false)<q.len*.5+4; });
@@ -355,13 +378,15 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
       for(i=0;i<HV.length;i++){ q=HV[i]; if(Math.hypot(px-q[0],pz-q[1])<q[2]+.6) return false; }
       for(i=0;i<CV.length;i++){ q=CV[i]; if(Math.hypot(px-q.x,pz-q.z)<q.len*.5+.8) return false; }
       for(i=0;i<SENZA_CASE.length;i++){ q=SENZA_CASE[i]; if(Math.hypot(px-q[0],pz-q[1])<q[2]+.4) return false; }
+      for(i=0;i<FRONTI_NO.length;i++){ q=FRONTI_NO[i]; if((q[0]<0 || q[0]===iv) && Math.hypot(px-q[1],pz-q[2])<q[3]) return false; }      // i tratti monumentali (FRONTI_NO, in testa al blocco)
+      if(inPiazza(px,pz)) return false;
       return true; }
     [-1,1].forEach(function(sd){ var t=0, T=cum[cum.length-1], n=0;      // sd: -1 a sinistra di chi va dal primo all'ultimo punto della via, 1 a destra
       while(t<T-2){ var p0=punto(t), presa=null, a, b2, i, j;
         if(!RM.dentroMura(p0[0],p0[1])){ t+=.5; continue; }
         var rnd=RM.casuale(semePosto(7001+iv*2+(sd>0?1:0),Math.round(p0[0]*10),Math.round(p0[1]*10),0x46524F)), g1=rnd(), g2=rnd(), g3=rnd(), g4=rnd(), g5=rnd();      // il filo delle case a filo della via: dal posto e dalla via, nessun numero tolto alla città
         var gap=.25+.1*g5;      // il vicolo fra due case nuove: da 2,5 a 3,5 m («almeno un vicolo di 2,5 m» fra due case, Tacito XV 43, in src/testi/vita-roma-fonti.md)
-        function prova(L,D){ if(t+L>T) return null; var a=punto(t), b2=punto(t+L), tx=b2[0]-a[0], tz=b2[1]-a[1], cl=Math.hypot(tx,tz); if(cl<L*.9) return null; tx/=cl; tz/=cl;
+        function prova(L,D){ if(t+L>T) return null; for(var q=0;q<NT.length;q++) if((!NT[q][0] || NT[q][0]===sd) && t<NT[q][2] && t+L>NT[q][1]) return null; var a=punto(t), b2=punto(t+L), tx=b2[0]-a[0], tz=b2[1]-a[1], cl=Math.hypot(tx,tz); if(cl<L*.9) return null; tx/=cl; tz/=cl;
           var nx=-tz*sd, nz=tx*sd, ry=Math.atan2(-tz,tx), r={x:(a[0]+b2[0])/2+nx*(lw+MARG+D/2), z:(a[1]+b2[1])/2+nz*(lw+MARG+D/2), ry:ry, w:cl, d:D, g:gap};
           if(sullaVia(r) || vicine(r,Math.max(.25,gap)) || suMonumento(r)) return null;
           var ok=true, hMin=1e9, hMax=-1e9, ca=Math.cos(ry), sa=Math.sin(ry), u, v;
@@ -381,7 +406,7 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
           k:vic.k,k1:vic.k1,p1:vic.p1,p2:vic.p2,rudere:vic.rudere,sorte:vic.sorte,tono:g4,sfasa:vic.sfasa,dentro:true,via:0,a0:-1,q0:0,e0:-1,alb:0,nasce:0,seme:seme,reg:-1,regF:regioneDi(presa.x,presa.z),sub:sub,
           gq:null,w0:presa.w,d0:presa.d,vuoto:gap,fronte:iv,lato:sd,daCasa:CASE_BASE.indexOf(vic)};
         posaPendio(nb);
-        if(nb.ridotta || nb.y-.15-presa.hMin>.85){ t+=.5; continue; }      // sul pendio forte niente: né case ristrette né più di 9 m di muro sotto la soglia (lì non c'è il terrazzo di ripianiCase)
+        if(nb.ridotta || nb.y-.15-presa.hMin>.85 || nb.yMonte-(nb.y-.06)>.1){ t+=.5; continue; }      // sul pendio forte niente: né case ristrette né più di 9 m di muro sotto la soglia (lì non c'è il terrazzo di ripianiCase); né incassate nel pendio (12 dicembre 2026, notte: il suolo sul perimetro più di 1 m sopra la soglia, come conta il collaudo, appoggio.incassate)
         var s, Lb=[1.27,1.15,1.06]; nb.lib=1; for(s=0;s<Lb.length;s++){ if(!sullaVia({x:nb.x,z:nb.z,ry:nb.ry,w:nb.w*Lb[s],d:nb.d*Lb[s]})){ nb.lib=Lb[s]; break; } } nb.lib=Math.max(1,Math.min(nb.lib,1+nb.vuoto/Math.max(nb.w,nb.d)));      // quanto le macerie escono dalla pianta, come per le altre
         nuove.push(nb); metti(presa); n++;
         t+=presa.w+gap; } }); });
@@ -1549,12 +1574,12 @@ function nellaMagliaStrade(V,UV,NO,AT,AL,TP,IX){ var G=RM.magliaStrade.geometry,
    era «a market-place» e luogo di assemblee, e su quell'area davano i templi di Apollo e di Bellona; Forum Boarium: «this large open space», «this narrow level space between the
    hills and the river», proprietà pubblica difesa dai cippi. Nel modello: un piano battuto come i vicoli (stessa maglia, stesso degrado), a celle di 3 m, che si ferma dove ci sono
    case, monumenti, vie, il fiume. Il contorno è uno schema (la fonte dà misure e confini, non la forma esatta): detto nel piede. */
-var PIAZZE=[
+var PIAZZE=piazzeFonti(); function piazzeFonti(){ return [      // 12 dicembre 2026, notte: la tabella sta in una funzione perché le case a filo delle vie (più sopra, FRONTI_VIE) la leggono prima di qui
   {nome:'Area davanti ad Apollo e Bellona', p:[[-49.5,-9.5],[-40,-9.5],[-39.2,3],[-46.5,3],[-49.5,-.5]]},
   {nome:'Foro Olitorio', at:-.6, p:[[-46.5,3],[-39.2,3],[-35.5,9],[-35.5,18.6],[-42,18.8],[-46,13]]},      // 5 dicembre 2026: a lastre di travertino (Platner e Ashby, Forum Holitorium: «considerable fragments of its pavement of travertine have been found»); at -0,6 lo dice allo shader delle strade (js/base.js)
   {nome:'Foro Boario', at:-.92, p:[[-39.5,32.5],[-34,33.2],[-32.4,38.5],[-33.5,45],[-36,46.8],[-39.8,46.5],[-41.8,43],[-41.5,38]]},
   {nome:'Area Palatina', at:-.92, salta:{tiberiana:1,palatino:1}, p:[[8.72,32.49],[14.45,28.01],[17.97,31.42],[16.03,33.43],[13.62,31.1],[10.73,34.09]]},      // dicembre 2026, giro «Palatino quater» (src/testi/dossier/palatino.md, sezione 8): Platner e Ashby, Area Palatina, «between the domus Flavia and the domus Tiberiana, at the top of the street leading up … the clivus Palatinus»; fra il criptoportico della Tiberiana, il piano del palazzo e il portico della Domus Flavia; contorno e lastricato sono schema (detto nel piede). salta: le scatole di Tiberiana e del gruppo del colle la coprirebbero tutta (il contorno resta fuori dai loro solidi)
-  {nome:'Campo Lateranense', dal:318, at:-.92, p:[[165.8,55.4],[179.5,52.8],[180.3,56.8],[166.6,59.4]]}];      // 7 dicembre 2026, giro «Basiliche ter»: contorno dalla ICHNOGRAPHIA di Rasponi (1656, n432), lo spazio fra la fronte nord del palazzo («Porticus Palatii», «Ambulatio») e l'acquedotto, riportato sulla scena (media delle due registrazioni, scarto 10-15 m); prima era un rettangolo di schema 5 unità più a est      // 7 dicembre 2026, giro «Basiliche bis»: Liber Pontificalis, vita di Stefano III (Duchesne I, p. 473), «iuxta transendam campi Lateranensis»; Duchesne, nota 25: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Una piazza battuta a nord del palazzo (at -0,92, come il Foro Boario: non sparisce dove attorno le case sono lasciate, e dopo il 560 si rovina a chiazze come le altre piazze); contorno e anno d'inizio (318, la basilica in uso) sono schema; la barriera non è disegnata; davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: resta il prato      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
+  {nome:'Campo Lateranense', dal:318, at:-.92, p:[[165.8,55.4],[179.5,52.8],[180.3,56.8],[166.6,59.4]]}]; }      // 7 dicembre 2026, giro «Basiliche ter»: contorno dalla ICHNOGRAPHIA di Rasponi (1656, n432), lo spazio fra la fronte nord del palazzo («Porticus Palatii», «Ambulatio») e l'acquedotto, riportato sulla scena (media delle due registrazioni, scarto 10-15 m); prima era un rettangolo di schema 5 unità più a est      // 7 dicembre 2026, giro «Basiliche bis»: Liber Pontificalis, vita di Stefano III (Duchesne I, p. 473), «iuxta transendam campi Lateranensis»; Duchesne, nota 25: una barriera «qui limitait la place devant le palais de Latran, principalement du côté du nord». Una piazza battuta a nord del palazzo (at -0,92, come il Foro Boario: non sparisce dove attorno le case sono lasciate, e dopo il 560 si rovina a chiazze come le altre piazze); contorno e anno d'inizio (318, la basilica in uso) sono schema; la barriera non è disegnata; davanti all'ingresso della basilica, a est, nessuna fonte letta dice che cosa ci fosse: resta il prato      // 5 dicembre 2026: allargato attorno al tempio rotondo, perché il lastricato arrivi al suo piede da tutti i lati
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
   var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;

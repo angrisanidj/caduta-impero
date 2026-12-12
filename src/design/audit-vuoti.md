@@ -354,3 +354,78 @@ Il piede della pagina dice già che il modello genera gli isolati e che le singo
 
 - Acceso: `FRONTI_ACCESE=true`, `FRONTI_VIE=[6]`: 39 case nuove lungo l'Alta Semita (21 a sinistra, 18 a destra), case 2.421; le 2.382 di prima identiche riga per riga. Fronte con una casa entro 6 m dal ciglio, dove nulla lo impedisce: sinistra da 4% a 76%, destra da 4% a 67%. Nel 300 il nudo dentro le mura scende da 551,9 a 549,5 ha (fascia da 11 a 40 m dall'asse: da 6,6 a 4,3 ha); nell'800 da 585,7 a 583,3 ha (fascia: 7,7 a 5,3).
 - Provate e spente per il peso: Aurelia in Trastevere e Appia dentro porta (37 e 55 case con le stesse regole). Per accenderle bisogna prima togliere i due disegni dell'800 (la casetta altomedievale di tipo nuovo) e stare entro il mezzo punto di triangoli nell'800.
+
+# Passo 2 bis: le case a filo su TUTTE le vie, correttezza (ancora dietro `?fronti=tutte`)
+
+12 dicembre 2026, notte. Consegna `src/prove/consegne/consegna-vuoti-2bis-fronti-tutte-correttezza.md`. Strumenti ed esiti in `src/prove/gvuoti/p3/` (fuori dal repository). Partenza: commit `ffb7012`, albero pulito; pagina ordinaria 2.421 case, con `?fronti=tutte` 3.010 (628 nuove su 41 vie). Il peso non si tocca (non è compito di questo passo).
+
+## 1. I due difetti di collaudo (scritto subito, prima di toccare il codice)
+
+- `appoggio.incassate` +4: letti nella pagina con `?fronti=tutte` (`p3/diag1.js`, stessa formula del collaudo: suolo sul perimetro più di 1 m sopra la soglia). Quattro case NUOVE: via 2 Ostiense (-46,9; 72,7), via 17 vico Iugario (-28,8; 13,6), via 20 clivo di Scauro (43,5; 64,8), via 38 clivo Palatino (22,1; 24,7). Causa: il corpo nuovo si accetta se il suolo sotto sale al più di 10 m (`hMax-hMin>1` su 15 punti) e poi `posaPendio` lo posa; sul perimetro (13 x 13 punti, più fitti dei 15) il suolo a monte resta 1,1-1,4 m sopra la soglia. Due di queste hanno `b.incassata`, due no (sotto la soglia del flag ma sopra quella del collaudo). Rimedio (regola): una casa a filo non nasce se dopo la posa il suolo sul suo perimetro sta più di 1 m sopra il piano della soglia (`nb.yMonte-(nb.y-.06)>.1`, la condizione del collaudo, in unità di 10 m).
+- `strade.stessaQuota` +1, via/vicolo a (-131,1; -52,5), sulla via Tecta (40). È la bocca del vicolo 18 di `RM.vicoliLinee` sulla via 40: la casa nuova (-133,3; -53,7) sta a 7 m dalla linea del vicolo (fuori dai 4,5 m che `suVicolo` tiene liberi) ma dentro i 9 m dove il vicolo cerca il centro dello spazio libero (`raggio` in `RM.vicoli`); il vicolo si sposta di 40 cm e la sua soglia sul marciapiede cade a meno di 3 cm dal nastro della via. Non è un errore del meccanismo delle case, è una coincidenza di quote nella soglia del vicolo; cambiare `RM.vicoli` cambierebbe anche i vicoli della pagina ordinaria (lungo l'Alta Semita), quindi non si tocca.
+
+Esito: con `?fronti=tutte` le case incassate nuove sono zero (`p3/esiti-v3/diag1.json`); il vicolo 18 torna identico a quello della pagina ordinaria dopo la voce di `FRONTI_NO` attorno alla casa (-133,3; -53,7) (riserva 1134: è una voce di tabella, non una regola).
+
+## 2. Le 41 vie una per una
+
+Vedute: `src/prove/gvuoti/p3/vedute-senza/` (senza parametro), `vedute-prima-tutte/` (prima di questo passo, con `?fronti=tutte`), `vedute-dopo-tutte/` (dopo); 152 vedute per anno, 300 e 800, una o più dall'alto per via (tratti di 400 m) e due da terra; fogli di confronto in `p3/fogli-cfr/` e `p3/contatto-*.jpg`. Regole nuove in `js/citta.js`, tutte dentro il blocco delle case a filo (la pagina ordinaria non le vede: case identiche): niente case nelle `PIAZZE` (lette ora da `piazzeFonti()`, la tabella spostata in una funzione), `FRONTI_NO_VIE` (vie intere), `FRONTI_NO_TRATTI` (tratti di via per lato, in lunghezza lungo l'asse), `FRONTI_NO` (cerchi attorno a un monumento piccolo), la regola delle incassate.
+
+| via | nome (`VIE`) | case prima → dopo | che cosa si è visto | che cosa si è tolto e perché |
+|---|---|---|---|---|
+| 0 | via Lata e Flaminia | 36 → 11 | nel 300 una casa fra la via e la colonna di Marco Aurelio, case lungo il parco del mausoleo e davanti all'Ara Pacis | tutto il lato ovest dalla colonna a porta Flaminia (orologio, Ara Pacis, parco del mausoleo: luogo monumentale, nessuna fonte su case), 60 m attorno alla colonna, 30 m attorno all'arco di Claudio e all'Arcus Novus (1132) |
+| 1 | Appia | 55 → 33 | nella valle fra Palatino e Celio case contro le sostruzioni e il Settizodio; case davanti alla fronte di Caracalla; una sul sepolcro degli Scipioni | via di San Gregorio fra Colosseo e Settizodio, i due lati; fronte di Caracalla; 45 m attorno agli Scipioni (1132). Resta il tratto da porta Capena a porta Appia: botteghe e portici, buono da terra |
+| 2 | Ostiense | 38 → 34 | case sulla banchina dell'Emporio | banchina dell'Emporio, lato fiume (1132); una casa incassata (regola) |
+| 3 | Aurelia | 37 → 37 | Trastevere, via fra due file; nulla di monumentale | niente |
+| 4 | Argileto, clivo Suburano e Tiburtina | 53 → 53 | Suburra: la via diventa una via di città, come nelle fonti generali | niente |
+| 5 | Labicana e Prenestina | 48 → 48 | Esquilino; nell'800 le case cadono come le vicine | niente |
+| 6 | Alta Semita e Nomentana | 39 → 39 | la prova già pubblicata: identica | niente (case identiche alla pagina ordinaria) |
+| 7 | via Recta, ponte Elio | 25 → 20 | case contro la fronte nord delle terme di Nerone | fronte nord di Nerone (1132); il lato dello stadio resta (1133) |
+| 8 | Vicus Longus | 31 → 31 | via fra case, Viminale | niente |
+| 9 | Latina | 7 → 7 | ultimo tratto verso porta Latina, portici | niente |
+| 10 | Portuense | 16 → 16 | Trastevere basso | niente |
+| 11 | via Settimiana | 11 → 11 | niente da segnalare | niente |
+| 12 | Salaria | 12 → 12 | verso porta Salaria | niente |
+| 13 | verso il Laterano e porta Asinaria | 32 → 32 | Celio, case private | niente |
+| 14 | via Sacra e clivo Capitolino | 3 → 0 | case nel Foro | via intera (1131) |
+| 15 | vico Patrizio | 18 → 18 | via fra case, Esquilino | niente |
+| 16 | vico Tusco | 10 → 0 | case fra Foro e Velabro, contro i monumenti | via intera (1131: le botteghe del vico Tusco sono nelle fonti non lette) |
+| 17 | vico Iugario | 8 → 0 | idem, una incassata | via intera (1131) |
+| 18 | clivo Argentario | 6 → 0 | case sotto il Campidoglio | via intera (1131) |
+| 19 | via Nova | 1 → 0 | una casa contro il Palatino | via intera (1131) |
+| 20 | clivo di Scauro e via Celimontana | 23 → 24 | case sul Celio; una incassata tolta, una nata più avanti | niente per regola di tabella; da dire: fonte del luogo non nel progetto (1133) |
+| 21 | vico Capo d'Africa | 10 → 10 | Celio, case | niente |
+| 22 | foro Boario | 9 → 0 | case nella piazza | via intera (piazza delle fonti) |
+| 23 | dal ponte Aurelio al ponte Fabricio e al vico Iugario | 28 → 12 | case contro circo Flaminio, portico d'Ottavia e Marcello | tratto da circo Flaminio a Marcello (1132) |
+| 24 | dal ponte Aurelio a porta Settimiana | 4 → 4 | Trastevere | niente |
+| 25 | ponte di Probo, riva sinistra | 1 → 0 | banchina | via intera (1131) |
+| 26 | ponte di Probo, riva destra | 1 → 1 | testa di ponte | niente (1133) |
+| 27 | ponte Sublicio, riva destra | 2 → 2 | testa di ponte | niente (1133) |
+| 29 | dal clivo Suburano a Santa Maria Maggiore | 6 → 6 | Esquilino | niente |
+| 30 | dalla via Ostiense a Santa Sabina | 3 → 3 | Aventino, pendio | niente |
+| 31 | dal clivo di Scauro al tempio di Claudio | 2 → 0 | rampa del tempio | via intera (1131) |
+| 32 | ponte Neroniano, riva sinistra | 6 → 6 | testa di ponte | niente (1133) |
+| 35 | stradella del monte Testaccio | 4 → 0 | horrea Galbae, Testaccio | via intera (1131) |
+| 37 | viale del mausoleo di Augusto | 4 → 0 | parco del mausoleo | via intera (il parco è nella fonte) |
+| 38 | clivo Palatino | 1 → 0 | una incassata, sul Palatino | via intera (1131) |
+| 39 | clivo della Vittoria | 2 → 0 | Palatino | via intera (1131) |
+| 40 | via Tecta | 30 → 29 | Campo Marzio; una casa a 25 m da Pompeo | 12 m alla bocca di un vicolo (1134); il resto acceso (1133) |
+| 41 | clivo Capitolino, ultimo tratto | 1 → 0 | Campidoglio | via intera (1131) |
+| 42 | davanti al tempio di Adriano | 2 → 0 | accesso al tempio | via intera (1131) |
+| 43 | ponte Sublicio, riva sinistra | 0 → 1 | nata dopo che le case vicine sono sparite | niente |
+| 45 | via nuova di traverso | 2 → 2 | presso Diocleziano | niente |
+| 46 | via di porta Viminale | 1 → 1 | presso la porta | niente |
+
+Le vie 28, 33, 34, 36 e 44 non avevano case nuove nemmeno prima. Totale con `?fronti=tutte`: case nuove da 628 a 503, case in tutto 2.885 (erano 3.010); senza il parametro 2.421 (identiche campo per campo a una copia di HEAD: `p3/confronta.mjs`, 0 righe diverse).
+
+Viste da terra nell'800 (via Lata, Appia, Ostiense, Aurelia, Suburra, Labicana, Alta Semita, via Recta, Vicus Longus, verso il Laterano, clivo di Scauro, via 23, via Tecta): le case nuove cadono come le vicine, nessun guscio sospeso visto. Non guardate da vicino nell'800: le vie piccole (9-12, 15, 21, 24, 26-32, 43-46).
+
+## 3. Collaudo e peso
+
+- Pagina ordinaria (albero di lavoro, senza parametro, giro completo): nessuna classe cambiata, `gente` identica, disegni e programmi uguali alla base; triangoli identici in tutti gli anni salvo il 235 (−2.026, −0,1%), che dà lo stesso numero anche una copia di HEAD nella stessa ora: è il registro che balla (riserva 865), non questo passo. Un secondo giro completo, senza toccare nulla, ha dato triangoli identici anche nel 235 e `gente` 235 a 92 invece di 91 (stesse case: balla da sola). FILI al PC e nel modo telefono: `"diversi":[]`, errori 0.
+- Con tutte le vie (copia `p3/copia`, `FRONTI_VIE` su tutte le vie, giro completo, `p3/collaudo-tutte-v3.log`): «Nessuna classe peggiorata»; `appoggio.incassate` e `strade.stessaQuota` tornano quelle della base. `gente` balla come previsto col numero delle case (+2, +3, +7, +3, −56, −12). Peso, contro la base: triangoli +1,8% (235), +1,5% (300), +1,0% (410), +3,1% (550), +3,6% (800), +3,6% (852); disegni +2 nell'800, uguali altrove; programmi uguali, uno adoperato in più nell'800. Il peso non è stato toccato (non era il compito): resta sopra la soglia per accenderlo a tutti.
+
+## 4. Che cosa non è a posto
+
+- I vuoti dei luoghi monumentali sono vuoti per dubbio, non per fonte (1131, 1132); nelle vie rimaste accese vale la fonte generale (1133).
+- Lo `stessaQuota` è tolto con una voce di tabella (1134).
+- Non provato: telefono vero, anni di mezzo, ogni incrocio da vicino; vie piccole nell'800.

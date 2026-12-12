@@ -1448,6 +1448,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto, per questo è solo una prova**: triangoli +1,9% nel 300 e +4,6% nell'800, due disegni in più nell'800; due classi del collaudo peggiorano (`appoggio.incassate` +4, `strade.stessaQuota` +1); all'apertura 0,8 s in più al PC; le vie non sono state guardate una per una (su via Lata una casa nuova sta fra la via e la colonna di Marco Aurelio, dove le fonti non sono state lette).
 - **Non provato**: telefono vero; le altre 39 vie da terra; gli anni di mezzo.
 
+## 173. Le case a filo su tutte le vie, corrette (ancora dietro `?fronti=tutte`, 12 dicembre, notte)
+
+- **Che cosa è cambiato**: solo con `?fronti=tutte` (senza il parametro la pagina è identica). Le case nuove sono 503 invece di 628. Non nascono più: nelle piazze delle fonti (Foro Boario, Foro Olitorio…); lungo dodici vie strette del centro monumentale (via Sacra, vico Tusco, vico Iugario, clivo Argentario, via Nova, clivi del Palatino e del Campidoglio, tempio di Adriano, rampa del tempio di Claudio, monte Testaccio, banchina dell'Emporio); sul lato ovest della via Lata dalla colonna di Marco Aurelio a porta Flaminia; nella via di San Gregorio fra Colosseo e Settizodio; davanti alle terme di Caracalla e di Nerone; attorno al circo Flaminio, al portico d'Ottavia e al teatro di Marcello; attorno alla colonna di Marco Aurelio, agli archi della via Lata e al sepolcro degli Scipioni; dove resterebbero incassate nel pendio. Le due classi del collaudo che peggioravano ora no.
+- **Dove guardare** (con `?fronti=tutte`): nel 300 da terra la via Lata dalla colonna verso nord (a destra case, a sinistra spazio aperto), la Suburra e l'Argileto, l'Appia da porta Capena a porta Appia, la Labicana, la via Recta; dall'alto il Campo Marzio e il Celio; nell'800 le stesse.
+- **Non a posto**: i tratti vuoti dei luoghi monumentali sono vuoti per dubbio, non per fonte (riserve 1131, 1132); dove restano accese, molte vie hanno la fonte generale e non una del luogo (1133); il caso della via alla stessa quota del vicolo è tolto con una voce di tabella (1134). Il peso non è stato toccato: è ancora una prova.
+- **Non provato**: telefono vero; gli anni di mezzo (solo 300 e 800 guardati); ogni incrocio fra due vie accese da vicino.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
