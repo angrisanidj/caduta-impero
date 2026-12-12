@@ -2557,3 +2557,96 @@ In scena, la sagoma proposta (ry +0,06): angolo NO del corpo (12,75; −69,38), 
 - **Il semicerchio A di Palladio** è a SUD, oltre B: non è lo spazio curvo davanti all'ingresso nord (che in Palladio è la piazza H chiusa dal giro di pilastri, §12.8.3, tav. XV sez. d). Lo spazio curvo nord si costruisce come arcate fra pilastri alte 7,5-8 m.
 - **Quote del modello sotto la sagoma** (pagina aperta, `src/prove/gterme/g3k/v-prima.txt`, riga «suolo»): il pianoro del Quirinale del modello (`COLLI` in `js/base.js`, quota 7,92, cioè il rilievo vero di 44 m accentuato 1,8 volte) copre la metà nord e il semicerchio; a sud della linea lz 4 (rotonda sud, capi dei fianchi) e a est presso le rotonde il suolo scende a 4,5-5,5; a ovest oltre lx −7 e a nord-ovest del semicerchio a 4,2-4,5. Le quote d'oggi che Lanciani scrive sulle tavv. 16 e 22 attorno e dentro l'area (45,98; 46,58; 46,90 presso la Consulta; 47,04; 47,38; 44,42 verso via Mazzarino) stanno tutte fra 44,4 e 47,4 m: l'area era ed è un piano; nel modello il colle cade troppo presto a sud. Scelta (S): un ripiano di terra alla quota del pianoro sotto corpo e semicerchio, con una scarpata che torna al terreno del modello.
 
+## Nerone, posto del corpo (misura del 12 dicembre 2026)
+
+Giro 3, passo 3.4 (consegna `src/prove/consegne/consegna-terme-3-4-nerone-posto-forma.md`; HEAD 95cdb9a). Misura PRIMA del codice. Strumenti e uscite in `src/prove/gterme/g3n/` (`osm-zona.py` e `osm-zona.json` contorni OSM; `punti-15.json` e `riporta.py` riporto e sovrapposizione `ov-15.png`; `p2s.py` letture → scena; `raddrizza.py` e `loc-tutto.png`, `loc-nord.png`, `loc-sud.png`: la tavola raddrizzata nel riferimento locale proposto, con la griglia ogni 10 m). Nessuna richiesta in rete: i contorni sono quelli dell'interfaccia 0.6 del 7 dicembre (`src/prove/da-scratchpad/ricterme/dl/osm/z5.json`). Sigle come sopra (L, F, P, C, S). Coordinate di scena in unità di 10 m.
+
+### 1. Riporto della tav. 15 di Lanciani, rifatto
+
+Il riporto della sezione 5 aveva quattro centri di chiese (8,6 m di resto medio; Sant'Eustachio è la chiesa vecchia, nera, non quella di oggi). Rifatto qui con similitudine ai minimi quadrati su otto punti moderni che Lanciani disegna in rosso (o, per il Pantheon, che stanno in piedi oggi) e che OpenStreetMap ha (ritagli `g3n/r-pantheon.png`, `r-sapienza.png`, `r-sapienza2.png`, `r-madama.png`, `r-agostino.png`, GUARDATI; sovrapposizione `ov-15.png`, GUARDATA). Scala 3,993 px/m (1,2 % sopra la nominale), rotazione −0,30°.
+
+| Punto | Tav. 15 (px) | Scena (OSM) | Resto | Lasciato fuori |
+|---|---|---|---|---|
+| Pantheon, centro della rotonda (cerchio sul contorno, r. 3374342) | (1909; 2141) | (−70,14; −66,78) | 2,7 m | 3,9 |
+| Pantheon, mezzo della fronte del pronao (cornice rossa; OSM fra (−72,297; −72,120) e (−68,641; −72,346)) | (1899; 1932) | (−70,469; −72,233) | 1,0 | 1,4 |
+| Sapienza, angolo NO (w. 25610565) | (998,5; 2211) | (−93,04; −65,54) | 1,5 | 1,8 |
+| Sapienza, angolo NE | (1311; 2184) | (−85,095; −66,118) | 0,8 | 0,9 |
+| Sapienza, angolo SO (orlo della tavola) | (999; 2423) | (−92,647; −60,159) | 3,4 | 4,7 |
+| San Luigi dei Francesi, angolo SO del fianco sud (w. 52335646) | (1120; 1750) | (−89,855; −76,930) | 0,1 | 0,2 |
+| San Luigi dei Francesi, angolo SE del fianco sud | (1250; 1750) | (−86,712; −76,861) | 1,2 | 1,4 |
+| Sant'Agostino, mezzo della facciata (w. 798082894) | (1055; 1149) | (−91,539; −92,148) | 1,9 | 3,6 |
+
+Medio **1,6 m**, massimo 3,4. Controlli: la via del Salvatore di OSM (z −76,6) cade fra le due righe rosse che Lanciani disegna a sud di San Luigi; la salita de' Crescenzi (z −72,2…−72,4) sulla «Via d. Crescenzi» della tavola. Il riporto vecchio (`img/g15f.png.tr.json`) dava gli stessi lati del blocco entro 2-3 m: il posto della tabella unica regge, il riporto nuovo toglie soprattutto l'errore di verso.
+
+### 2. Il blocco sulla tavola (letture lungo le facce di fuori, `p2s.py`)
+
+Le facce di fuori lette con una scansione dei pixel scuri (8 punti sulla faccia ovest, 8 sull'est, 6 sulla sud, 4 sulla nord), ognuna adattata con una retta (scarti massimi 0,1-0,6 m):
+
+| Lato | Pendenza in scena | Angolo |
+|---|---|---|
+| ovest | andando a sud va a est di 0,035 | 2,0° |
+| est | 0,041 | 2,4° |
+| sud | andando a est va a nord di 0,038 | 2,2° |
+| nord | 0,045 | 2,6° |
+
+Angoli del blocco (senza le sale che sporgono): NO (−93,61; −84,21), NE (−74,74; −85,06), SE (−74,24; −73,07), SO (−93,19; −72,35). **Largo 189,3 m, profondo 119,3 m** (Platner: «about 190 by 120 metres»; tornano entro un metro). **Centro (−83,94; −78,67).** **Verso: 2,3° (± 0,3) col capo nord verso ovest**, cioè `ry` +0,040 con la regola del verso (come Costantino, +0,06 per 3,5°). È il verso dell'isolato: la facciata ovest di palazzo Madama su OSM gira di 4,3° nello stesso senso, l'asse di piazza Navona di 3,45° (fascicolo dei teatri). La tabella unica diceva «ry 0»: la misura la corregge di 2,3°.
+
+Altre letture (scena): sale che sporgono a nord (il «Sangallo 949» di Lanciani, coi due muri lunghi di Palladio chiusi da tre stanze in cima) fino a z −86,8 (ovest) e −87,5 (est), larghe 25 m; centri delle esedre a colonne C (−90,83; −83,58) e (−77,50; −84,14); natatio (azzurra) fra (−86,90; −82,76) e (−81,53; −80,20); colonne del lato sud, sulla faccia, da (−92,14; −72,52) a (−75,36; −73,19); i due corpi staccati a sud (i «due piccoli corpi con scale» di Palladio; Lanciani li disegna neri, senza il semicerchio di colonne fra loro) fra (−85,91; −72,04) e (−84,29; −70,25) e fra (−82,95; −72,17) e (−81,33; −70,34).
+
+### 3. Riferimento locale proposto (origine (−83,94; −78,67), ry +0,040; tav. 15 raddrizzata in `loc-*.png`)
+
+| Parte | Locale (lx, lz) | Fonte | Certezza |
+|---|---|---|---|
+| blocco | lx ±9,47; lz −5,97…5,95 | tav. 15 riportata | P |
+| sale a nord delle esedre (corte con tre stanze in cima) | lx ±5,4…±7,9; lz −8,42…−5,97 | tav. 15 («Sangallo 949»); Palladio tav. III: solo i due muri lunghi | P, F |
+| esedre C a colonne | centro (±6,6; −5,3), raggio 12 m (66 piedi di Palladio: 23,6 m di luce) | tav. 15; Palladio | P |
+| palestre: colonnato attorno al cortile | lx ±4,27…±9,0; lz −4,64…−1,2 (cortile scoperto ±4,8…±8,5, −4,0…−1,5) | tav. 15 | P |
+| parte di mezzo, muro nord arretrato | lx ±3,05; lz −5,15 (davanti, fino a −5,97, uno spazio aperto) | tav. 15 | P |
+| natatio | lx ±2,65; lz −4,04…−2,04 | tav. 15 | P |
+| due sale con l'abside e le vasche (G di Palladio) | lx ±0,6…±3,05; lz −1,5…−0,2 | tav. 15 | P |
+| fila W M M M T (Palladio), sotto le palestre | lz −0,88…0,6 | Palladio portato sul blocco | P debole |
+| sala centrale a crociera I e sale K | lx ±1,9 (I), ±1,9…±3,05 (K); lz 0,2…2,55 | Palladio portato sul blocco; Lanciani lì disegna solo pezzi | P debole, F |
+| sale H (crociere, 118 piedi) e U | lx ±3,05…±9,47; lz 0,6…2,55 | Palladio portato | P debole |
+| seconda coppia di sale con le vasche | lx ±0,7…±3,1; lz 2,6…3,9 | tav. 15 | P |
+| fila S | lz 2,55…3,4 | Palladio portato | P debole |
+| fila Q, aperta a colonne verso sud | lx ±2,8…±9,47; lz 3,4…5,95; colonne sulla faccia a lz 5,66 | tav. 15 (colonne), Palladio (sale Q) | P, F |
+| corpi staccati a sud | lx ±0,67…±2,33; lz 6,6…8,1 | tav. 15 (Palladio: ±1,0…±2,1, 6,65…8,2: tornano) | P |
+| semicerchio di colonne R fra i due corpi (il caldarium di Platner: identità S) | sull'asse, chiuso verso sud a circa lz 8,8 | Palladio (Lanciani non lo disegna) | F, S |
+
+Per portare la pianta di Palladio (senza scala) sul blocco: lz = −5,95 + (y − 290)/345 × 11,9 e lx = (x − 739)/251 × 9,47 nella ridotta `g3n/p3-ridotta.png` (1375 px; facce delle palestre a nord, fondo della fila Q a sud, facce di fuori). La sua pianta è più profonda in proporzione (1,46 contro 1,59): le file di mezzo hanno ± 0,5 unità.
+
+### 4. Dove sta oggi il modello e lo scarto
+
+Voce `termenerone` a (−85,8; −79,5), ry 0, `corpoTerme` con W 19 e D 10,6 da z0 −6: blocco x −95,3…−76,3, z −85,5…−74,9, centro (−85,8; −80,2), più il caldarium tondo fino a −73,3. Scarto del centro: **24 m** (18,6 a est, 15,3 a sud); angoli: NO 22 m, NE 17 m, SE 26 m, SO 31 m; verso 2,3°. La tabella unica proponeva 27 m (20 a est, 17 a sud): torna entro 3 m.
+
+### 5. Che cosa incontra (misurato su una copia di HEAD, `g3n/sonda-head.txt`)
+
+- **Sant'Eustachio** (`js/nuclei.js`, dal 720, chiesa di 34 x 18 m col centro a (−79,34; −68,42)): il suo capo nord sta a z −70,1, cioè lz 8,75 a lx 4,25; la faccia sud del blocco nuovo a lz 5,95: 28 m; il corpo staccato est a lx 2,33: 19 m. FUORI.
+- **`pantheonpiazza`** (lastricato e portici fra x −73,3 e −66,7, da z −72,4 a −85,65): la faccia est del blocco nuovo sta a x −74,24 (sud) e −74,74 (nord): 9-14 m. FUORI. Pronao del Pantheon, angolo NO (−72,30; −72,12): 19 m a est e 9,5 a nord dell'angolo SE del blocco (Platner: «from the north-west corner of the Pantheon»).
+- **Stadio di Domiziano** (spostato oggi: centro (−101,267; −73,186), ry 1,63101, largo 106,1 m): la sua facciata est corre da x −96,62 (a z −84,21) a −95,90 (a z −72,35); la faccia ovest del blocco nuovo da −93,61 a −93,19: **27-30 m** (oggi 6-7 m). FUORI.
+- **Strada 7** (la via lastricata di Lanciani a nord): a x −84 sta a z −88,9; le sale a nord delle esedre arrivano a −86,8/−87,5. Si avvicina di 18-20 m e resta fuori.
+- **Case** (HEAD, 2.383): nel riquadro x −100…−66, z −93…−64 ce ne sono quattro. Due toccano la sagoma nuova: (−84,418; −70,448), vissuta fino al 499, sta col capo nord a lz 5,87, cioè 7-9 cm dentro la faccia sud e tutta sotto i due corpi staccati; (−90,000; −70,000), vissuta fino al 487, arriva con un angolo a lz 5,95, a filo della faccia sud (± 1 cm). Le altre due (−91,79; −92,33) e (−89,55; −64,42) restano lontane.
+- **Suolo**: piano (`RM.hGrezza` fra 1,97 e 2,33 sotto la sagoma; quota della voce oggi 2,093); il piano fermo e le zone di oggi coprono il blocco vecchio, non gli angoli NE e SE né le sale a nord e i corpi a sud, dove il suolo disegnato sta 0-10 cm sotto la quota della voce.
+
+### 6. Giudizio
+
+- SPOSTARE: sì. Il posto della tabella unica regge (3 m), il riporto nuovo ha un resto di 1,6 m su otto punti; l'errore che resta è quello di Lanciani stesso, che sul blocco mette la pianta di Palladio adattata ai resti (per Diocleziano, 5-8 m dai resti di oggi): **± 5-8 m**. Lo spostamento (24 m) è tre volte l'incertezza. La condizione della tabella è soddisfatta: Sant'Eustachio e `pantheonpiazza` restano fuori.
+- VERSO: +0,040 (2,3°), dalla tavola; la tabella diceva 0. Si scrivono tutte e due in scheda.
+- Esposito (fig. 9, scala 0-15 m, GUARDATA oggi: `src/prove/foto-utente/tavole/Esposito-Palazzo-Madama-p58-fig9.jpg`, nord a sinistra, ovest in basso): i muri tratteggiati «derivato dalle terme (Lanciani)» sono paralleli alle facciate del palazzo (che gira di circa 4°). NON è una seconda misura: ridisegna i muri di Lanciani sul rilievo del palazzo; non è stata riportata sulla scena (resta un buco).
+
+| Grandezza | Oggi | Proposta | Fonte | Certezza |
+|---|---|---|---|---|
+| `x`, `z` della voce | −85,8, −79,5 | **−83,94, −78,67** (centro del blocco) | tav. 15 riportata (1,6 m su 8 punti) | P |
+| `ry` | 0 | **+0,040** | quattro lati letti sulla tavola; isolato di palazzo Madama, piazza Navona | P |
+| blocco | 190 x 106 m | **189,3 x 119,3 m** (lx ±9,47; lz −5,97…5,95) | tav. 15; Platner 190 x 120 | P, L |
+| tutto il resto | | tabella del punto 3 | | |
+
+### 7. Che cosa è stato costruito (stesso giorno, `corpoNerone` in `js/monumenti.js`)
+
+- Voce a (−83,94; −78,67), `ry` 0,04, quota di prima (`piano`); zone e piano fermo di prima tenuti fermi nel mondo; zone libere sul blocco (fino a lz 5,5, perché la casa a (−90; −70) resti com'era), sulle corti a nord e sui corpi staccati.
+- Dalla tav. 15: blocco, esedre (centri lx ±6,6, lz −5,3, raggio di fuori 12,5 m, catino a 23,5 m da Palladio), corti a nord fino a lz −8,42, palestre (cortile lx ±4,8…8,5, lz −4,0…−1,5; colonne sull'orlo del cortile, tetto di tegole fino al filo lx ±4,3…9,0, lz −4,64…−1,2; 10,7 m alla cornice da Palladio), natatio scoperta (lx ±2,65, lz −4,04…−2,04), sale G con le vasche (lz −1,5…−0,2), seconda coppia (lz 2,55…3,9), colonne del lato sud (lz 5,8, qui 12,2 m con la cornice a 13), corpi staccati (lx ±0,67…2,33, lz 6,6…8,1).
+- Da Palladio portato sul blocco (± 5 m): file W M T (lz −0,88…0,53, 13 m), sale H (lz 0,53…2,55, 19,5 m) con U ai capi (10 m), K (15 m), sala centrale I (lx ±1,9, 30 m, terrazza), file S (13 m) e Q (19,5 m, aperte a sud con arcate), corpo di mezzo verso sud (lx ±2,1, 26,5 m), semicerchio di colonne fra i corpi staccati (centro lz 7,8, raggio 6,9 m).
+- A schema: le coperture (terrazze di cocciopesto, tegole sui portici), la corte dietro le esedre con tre stanze in cima, il portico d'ingresso a nord, porte e finestre, le altezze dei corpi staccati e del semicerchio.
+- Natatio senz'acqua dal 537 (`NER_SECCA`). Nessun'altra rovina tarda (fuori dal compito).
+- Case: 2.382 (riserva 1087). Collaudo completo: nessuna classe peggiorata.
+

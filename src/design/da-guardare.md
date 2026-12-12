@@ -1371,6 +1371,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: il capo sud è ancora perpendicolare all'asse, mentre per Colini è obliquo (1083); la curva della piazza è più squadrata del semicerchio del modello (1084); l'asse viene da una misura sola, quella della piazza (1082).
 - **Non provato**: telefono e iPhone (al collaudo disegni uguali; le maglie dello stadio e delle corse hanno gli stessi triangoli; il registro segna −24 triangoli dal 550, 1085).
 
+## 162. Le terme di Nerone al loro posto e rifatte sala per sala (12 dicembre, mattina)
+
+- **Che cosa è cambiato**: le terme sono spostate di 24 m (19 verso est, 15 verso sud) e girate di poco più di 2 gradi, sulla pianta di Lanciani riportata su otto punti di oggi (Pantheon, Sapienza, San Luigi, Sant'Agostino). Il blocco è 189 x 119 m; fra le terme e lo stadio di Domiziano ora ci sono 27-30 m (prima 6-7). Dentro, al posto della pianta generica, le sale di Lanciani e di Palladio: a nord due esedre col catino a 23 m e una corte dietro ciascuna; due palestre con il cortile a sabbia e il portico di colonne; al centro la piscina scoperta, poi due sale con le vasche, la sala centrale alta 30 m, le file di sale ai lati; a sud un lungo portico di colonne davanti a sale aperte con grandi arcate; staccati, due piccoli corpi con le scale e fra loro un semicerchio di colonne. Dal 537 la piscina resta senz'acqua. La scheda dice che cosa viene da chi e che cosa è nostro.
+- **Dove guardare**: dall'alto, da nord e da ovest, nel 300 e nell'852: le esedre a nord, le palestre, la piscina, lo spazio fino allo stadio; da terra dalla via a nord, verso il portico d'ingresso; da terra presso l'angolo del pronao del Pantheon, verso il portico sud; da Sant'Eustachio verso i corpi staccati.
+- **Non a posto**: le file di sale in mezzo vengono da una pianta senza scala (1086); altezze e coperture in buona parte nostre (1088); nessun crollo negli anni tardi, i tetti dei portici restano interi fino all'852 e da sotto il portico sud, nell'852, si vede una macchia nera sul tetto (1091); una casa in meno, sotto i corpi staccati (1087).
+- **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; la voce passa da 5.278 a 6.482 triangoli al PC e da 3.752 a 3.272 al telefono).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

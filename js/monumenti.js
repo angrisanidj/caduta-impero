@@ -1037,6 +1037,71 @@ function corpoCostantino(B){
   });
   return B;
 }
+/* Il corpo delle terme di Nerone e di Alessandro sala per sala (12 dicembre 2026, terme, giro 3, passo 3.4; fascicolo src/testi/dossier/terme-e-vie.md, «Nerone, posto del corpo
+   (misura del 12 dicembre 2026)», punto 3). Coordinate della voce (lx verso est, lz verso sud; 1 = 10 m; fronte a nord). Dalla tav. 15 di Lanciani riportata su otto punti d'oggi
+   (1,6 m di resto): il blocco (lx ±9,47; lz -5,97..5,95: 189 x 119 m), le esedre a nord coi centri a lx ±6,6 e la corte con tre stanze dietro, le palestre col portico, la natatio
+   scoperta, le due coppie di sale con le vasche sull'asse, le colonne del lato sud, i due corpi staccati a sud. Le file di mezzo (W M T, H U K, S, Q) e la sala centrale I sono la
+   pianta di Palladio (Bertotti Scamozzi, tav. III, senza scala) portata sul blocco: ±5 m. Altezze dalla tav. IV di Palladio (una ricostruzione): portici delle palestre 10,7 m
+   alla cornice, esedre 23,5, sala centrale 30, corpo di mezzo del prospetto sud circa 27, sale H 19-20, sale minori 13-15, portici del lato sud 13. A schema, detto in scheda: le
+   coperture (terrazze di cocciopesto sulle volte, tegole sui portici), la corte dietro le esedre, porte e finestre, il semicerchio di colonne fra i due corpi staccati (Palladio lo
+   disegna, Lanciani no) e l'altezza dei corpi staccati. NER_SECCA: la natatio senz'acqua dal 537 (in fondo al file, «Le terme di Nerone senz'acqua»). */
+var NER_SECCA=false;
+function corpoNerone(B){
+  var M=P.intonaco, T=P.cocci, C=P.coppi, V=P.travertino, tel=RM.piccolo, X=9.47, ZN=-5.97, s, i;
+  function corpo(x0,x1,z0,z1,h){ B.scatola(x1-x0,h+.4,z1-z0,(x0+x1)/2,-.4,(z0+z1)/2,M).scatola(x1-x0-.06,.02,z1-z0-.06,(x0+x1)/2,h,(z0+z1)/2,T); }      // un corpo di sale col piede 40 cm sotto la base e la terrazza di cocciopesto sulle volte
+  function lati(s,a,b){ return s>0?[a,b]:[-b,-a]; }      // da lx s*a..s*b a [x0, x1]
+  function cS(s,a,b,z0,z1,h){ var q=lati(s,a,b); corpo(q[0],q[1],z0,z1,h); }
+  function piano(x0,x1,z0,z1,col){ B.scatola(x1-x0,.1,z1-z0,(x0+x1)/2,-.02,(z0+z1)/2,col||V); }      // un lastricato col piano a 80 cm, come i pavimenti di corpoTerme (più in basso il suolo disegnato ci usciva sopra fino a 50 cm: collaudo, piani.suoloSopra)
+  function anello(ix0,ix1,iz0,iz1,ox0,ox1,oz0,oz1,hi,ho){      // il tetto di tegole di un portico attorno a un cortile: dal filo delle colonne (hi) al muro di fondo (ho)
+    B.quad([ix0,hi,iz0],[ix1,hi,iz0],[ox1,ho,oz0],[ox0,ho,oz0],C).quad([ix1,hi,iz1],[ix0,hi,iz1],[ox0,ho,oz1],[ox1,ho,oz1],C);
+    B.quad([ix1,hi,iz0],[ix1,hi,iz1],[ox1,ho,oz1],[ox1,ho,oz0],C).quad([ix0,hi,iz1],[ix0,hi,iz0],[ox0,ho,oz0],[ox0,ho,oz1],C); }
+  for(s=-1;s<=1;s+=2){ var ex=s*6.6, ez=-5.3, q;
+    /* a nord: la corte dietro l'esedra, chiusa da due muri e da tre stanze in cima (Lanciani, «Sangallo 949»; Palladio disegna solo i due muri lunghi): altezze a schema, 10 m */
+    cS(s,5.4,5.7,-8.42,ZN,1); cS(s,7.55,7.85,-8.42,ZN,1); cS(s,5.7,7.55,-8.42,-7.75,1);
+    q=lati(s,5.7,7.55); B.aperture(q[0],-7.75,q[1],-7.75,3,0,.55,.4).aperture(q[1],-8.42,q[0],-8.42,tel?2:3,.45,.3,.3);
+    /* l'esedra C: mezzo cerchio di 25 m di fuori verso nord, col catino a 23,5 m (Palladio), aperta sul portico della palestra; le colonne attorno al dorso (Palladio) */
+    var po=RM.ellisse(1.25,1.25,12,PI,2*PI).map(function(p){ return [ex+p[0],ez+p[1]]; }), pi_=RM.ellisse(1,1,12,PI,2*PI).map(function(p){ return [ex+p[0],ez+p[1]]; });
+    B.striscia(po,-.4,po,1.6,M,false).striscia(pi_,-.4,pi_,1.6,M,false).striscia(pi_,1.6,po,1.6,M,false);
+    mezzaCupola(B,1.25,.75,ex,1.6,ez,M,2); vaniVerso(B,pi_,ex,ez,.15,.75,.45); if(!tel) vaniVerso(B,pi_,ex,ez,1.05,.4,.4);
+    var pc=RM.ellisse(1.42,1.42,6,PI+.35,2*PI-.35); for(i=0;i<pc.length;i++) B.colonne(ex+pc[i][0],ez+pc[i][1],ex+pc[i][0],ez+pc[i][1],1,.8,.045,0);
+    /* la palestra: corpi di sale attorno (13-14 m, schema), portico a colonne alto 10,7 m alla cornice (Palladio) attorno al cortile scoperto (Lanciani) */
+    cS(s,3.05,5.35,ZN,-4.64,1.3); cS(s,7.85,X,ZN,-4.64,1.3);      // la fila nord, ai due lati dell'esedra
+    cS(s,3.05,4.3,-4.64,-1.2,1.4); cS(s,9,X,-4.64,-1.2,1.3); cS(s,3.05,X,-1.2,-.88,1.3);      // le sale verso la natatio (F di Palladio), quelle di fuori e la fila sud
+    var c=lati(s,4.8,8.5), o=lati(s,4.3,9);
+    B.scatola(c[1]-c[0],.07,2.5,(c[0]+c[1])/2,-.01,-2.75,P.sabbia);      // il cortile scoperto, a sabbia, 2 cm sotto il pavimento del portico
+    piano(o[0],o[1],-4.64,-4,V); piano(o[0],o[1],-1.5,-1.2,V); piano(o[0],c[0],-4,-1.5,V); piano(c[1],o[1],-4,-1.5,V);      // il pavimento del portico
+    B.colonne(c[0],-4,c[1],-4,tel?4:7,.98,.045,0).colonne(c[1],-1.5,c[0],-1.5,tel?4:7,.98,.045,0);
+    B.colonne(c[0],-3.5,c[0],-2,tel?2:4,.98,.045,0).colonne(c[1],-2,c[1],-3.5,tel?2:4,.98,.045,0);
+    anello(c[0],c[1],-4,-1.5,o[0],o[1],-4.64,-1.2,1.02,1.18);
+    q=lati(s,9.47,9.47); B.aperture(q[0],s>0?-1:-5.8,q[0],s>0?-5.8:-1,tel?3:5,.3,.6,.4);      // finestre dei fianchi delle palestre
+    /* le file di mezzo, sulla pianta di Palladio: W M M M T (13 m), le sale H a crociera di 118 piedi (19,5 m, con le finestre alte), U, K (15 m), S, Q */
+    cS(s,3.05,X,-.88,.53,1.3); cS(s,3.05,8.6,.53,2.55,1.95); cS(s,8.6,X,.53,2.55,1); cS(s,1.9,3.05,-.2,2.55,1.5);
+    q=lati(s,3.3,8.4); B.aperture(q[1],.53,q[0],.53,tel?2:4,1.42,.4,.5);      // le finestre alte delle sale H, sopra la fila W M T
+    cS(s,3.1,X,2.55,3.36,1.3); cS(s,.7,3.1,2.55,3.9,1.9); cS(s,3.1,X,3.36,5,1.95); cS(s,2.1,3.1,3.9,5,1.95);
+    q=lati(s,2.3,9.3); B.aperture(q[0],5,q[1],5,tel?3:6,.05,1.15,.75);      // le sale Q aperte verso sud con grandi arcate (Palladio)
+    cS(s,.6,3.05,-1.5,-.2,1.5);      // le sale G con le vasche, dietro la natatio (Lanciani)
+    cS(s,.67,2.33,6.6,8.1,1.2); q=lati(s,.67,2.33); B.vano((q[0]+q[1])/2,0,8.175,1,0,.4,.6).aperture(q[0],8.1,q[1],8.1,2,.75,.3,.25);      // i due corpi staccati a sud, con le scale (Palladio, Lanciani): altezza, porta e finestre a schema
+  }
+  /* l'asse: davanti a nord un portico d'ingresso (Platner e Lanciani: fronte a nord; colonne a schema), la natatio scoperta fra le sale F (muri con le nicchie alti 13 m), le sale G,
+     la sala centrale I a 30 m con le finestre alte, il corpo di mezzo verso sud (circa 27 m) */
+  piano(-3.05,3.05,ZN,-5.15,V); B.colonne(-2.9,-5.85,2.9,-5.85,tel?5:9,.98,.045,0);
+  B.quad([-3.05,1.02,-5.9],[3.05,1.02,-5.9],[3.05,1.18,-5.15],[-3.05,1.18,-5.15],C);
+  corpo(-3.05,3.05,-5.15,-4.9,1.3); B.vano(0,0,-5.225,-1,0,.6,.75); B.aperture(-.7,-5.15,-2.6,-5.15,2,.1,.55,.35).aperture(2.6,-5.15,.7,-5.15,2,.1,.55,.35);
+  B.aperture(-3.05,-1.6,-3.05,-4.8,tel?2:4,.25,.7,.45).aperture(3.05,-4.8,3.05,-1.6,tel?2:4,.25,.7,.45);      // le nicchie dei muri della natatio
+  piano(-3.05,3.05,-4.9,-4.04,V); piano(-3.05,3.05,-2.04,-1.5,V); piano(-3.05,-2.65,-4.04,-2.04,V); piano(2.65,3.05,-4.04,-2.04,V);
+  B.scatola(5.3,.09,2,0,-.02,-3.04,NER_SECCA?P.selce:P.acqua);      // la vasca della natatio, 53 x 20 m (Lanciani, azzurra); senz'acqua dal 537
+  corpo(-.6,.6,-1.5,-.2,1.2);
+  corpo(-1.9,1.9,-.2,2.55,3); B.aperture(-1.9,-.05,-1.9,2.4,tel?2:3,1.75,.85,.5).aperture(1.9,2.4,1.9,-.05,tel?2:3,1.75,.85,.5).aperture(1.75,-.2,-1.75,-.2,tel?2:3,1.75,.85,.5);
+  corpo(-.7,.7,2.55,3.9,2); corpo(-2.1,2.1,3.9,5,2.65); B.vano(0,0,5.075,1,0,.7,1.3); B.aperture(-1.9,5,1.9,5,2,1.6,.6,.45);
+  /* il lato sud: portico di colonne alto 13 m alla cornice (Palladio; le colonne sono anche in Lanciani, a lz 5,66) davanti alle sale Q e al corpo di mezzo */
+  piano(-X,X,5,5.92,V); B.colonne(-9.35,5.8,9.35,5.8,tel?13:25,1.22,.055,0);
+  B.quad([-X,1.27,5.92],[X,1.27,5.92],[X,1.42,5],[-X,1.42,5],C);
+  /* il semicerchio di colonne fra i due corpi staccati (Palladio; Lanciani non lo disegna; il calidarium di Platner, ipotesi), con l'architrave: a schema */
+  var pr=RM.ellisse(.69,.69,6,0,PI); for(i=0;i<pr.length;i++) B.colonne(pr[i][0],7.8+pr[i][1],pr[i][0],7.8+pr[i][1],1,.8,.045,0);
+  var ao=RM.ellisse(.75,.75,12,0,PI).map(function(p){ return [p[0],7.8+p[1]]; }), ai=RM.ellisse(.63,.63,12,0,PI).map(function(p){ return [p[0],7.8+p[1]]; });
+  B.striscia(ao,.8,ao,.9,V,false).striscia(ai,.8,ai,.9,V,false).striscia(ai,.9,ao,.9,V,false).striscia(ao,.8,ai,.8,V,false);
+  return B;
+}
 function termeTraiano(B){
   var L=28.9, zN=-10.9, zS=10.9, a=1.45, s=.7, ex=TRA_TEATRO, ez=TRA_TEATRO, zB=7.9, tel=RM.piccolo;      // passo a bis (11 dicembre 2026, riserva 932): recinto di 289 x 218 m sull'asse dei resti (prima 280 x 210, L 28, zN -10,5, zS 10,5, zB 7,5); il corpo NON si sposta nel riferimento della voce (la natatio resta a 1,2 m da quella della tav. 23): i 9 m in più vanno al giardino e ai portici, e la facciata del corpo resta a z -10,5, 4 m dentro la linea delle esedre nord      // 10 dicembre 2026 (terme, passo a): recinto di 280 x 210 m senza le esedre (Platner e Ashby), col centro nel punto della voce; prima zN -16,35 e zS 12,6, 80 m troppo profondo      // ex, ez: passo b1 (11 dicembre 2026), il teatro è un semicerchio di 63 m di raggio (prima 46,5 x 37)      // a: passo b2, il muro del recinto alto 14,5 m (Palladio), prima 15; zB: le esedre-biblioteche
   B.scatola(L-1,.09,zS-zN-.6,0,-.01,(zN+zS)/2+.3,P.prato);      // 4 dicembre 2026: il fondo del prato 10 cm sotto quello delle sale, che sporgono a nord, e 5 sotto la sabbia dei cortili (prima alla stessa quota: lampeggiavano)
@@ -4876,9 +4941,9 @@ var M=[
  /* Terme di Nerone (62 o 64), rifatte da Alessandro Severo nel 227 e da allora dette Alessandrine: «a rectangular area extending from the north-west corner of the Pantheon to the stadium
     of Domitian, an area of about 190 by 120 metres, and fronted north», con il caldarium che sporge dal centro del lato sud (Platner e Ashby, Thermae Neronianae). Il riquadro sta fra lo stadio
     del modello e il Pantheon, alla latitudine di palazzo Madama, dove ne restano muri (Nominatim, relazione 76432). La pianta interna è quella schematica delle altre terme. */
- {id:'termenerone', nome:'Terme di Nerone e di Alessandro', x:-85.8,z:-79.5, ry:0,      // giro 3 (riserva 267): 75 m più a nord (prima z -72), perché l'angolo sud-est del riquadro stia all'angolo nord-ovest del Pantheon come dice Platner; Sant'Eustachio resta fuori, a sud
- zone:[[-5,0,6.2],[5,0,6.2]], fermo:[[0,-.7,9.7,5.5]], fa:function(B){      // giro 3: nel posto nuovo il terreno all'angolo nord-ovest stava alla quota del pavimento delle palestre (41 punti alla stessa quota nel collaudo): il piano fermo lo tiene sotto. 27 novembre 2026, pianta propria: frigidarium al centro del lato nord, tepidarium, caldarium che sporge dal centro del lato sud, grandi cortili a colonne a est e a ovest della sala centrale, quattro sale per parte del caldarium (Platner e Ashby). Misure delle sale e altezze: schema
-    corpoTerme(B,{W:19,D:10.6,z0:-6,hb:1.8,sala:[5,2.2,3.2],nat:[4.4,2.4],frig:'sala',ingresso:true,pal:[5,6.4],cald:{forma:'tondo',r:1.4,sporge:1.6,h:2.8},tep:{forma:'rett',w:1.6,d:1.4}}); }},
+ {id:'termenerone', nome:'Terme di Nerone e di Alessandro', x:-83.94,z:-78.67, ry:.04, piano:2.0930433273839766,      // 12 dicembre 2026 (terme, passo 3.4): al centro del blocco della tav. 15 di Lanciani riportata su otto punti d'oggi (1,6 m), girata di 2,3 gradi col capo nord a ovest come l'isolato di palazzo Madama; prima stava 24 m fuori posto e senza giro (fascicolo, «Nerone, posto del corpo»). La quota è quella di prima, perché il terreno resti identico; zone e piano fermo sono quelli di prima NEL MONDO, scritti nel riferimento nuovo; le zone libere coprono il blocco nuovo, le corti a nord delle esedre e i corpi staccati a sud, dove non nasce più la casa vissuta fino al 499 che stava sotto i corpi staccati      // giro 3 (riserva 267): 75 m più a nord (prima z -72), perché l'angolo sud-est del riquadro stia all'angolo nord-ovest del Pantheon come dice Platner; Sant'Eustachio resta fuori, a sud
+ zone:[[-6.8213,-1.1037,6.2],[3.1707,-.7038,6.2]], fermo:[[-1.7973,-1.6032,9.7,5.5,-.04]], libere:[[0,-.2,[9.5,5.7]],[-6.625,-7.2,[1.25,1.25]],[6.625,-7.2,[1.25,1.25]],[0,7.55,[2.4,1]]], fa:function(B){      // giro 3: nel posto nuovo il terreno all'angolo nord-ovest stava alla quota del pavimento delle palestre (41 punti alla stessa quota nel collaudo): il piano fermo lo tiene sotto. 27 novembre 2026, pianta propria: frigidarium al centro del lato nord, tepidarium, caldarium che sporge dal centro del lato sud, grandi cortili a colonne a est e a ovest della sala centrale, quattro sale per parte del caldarium (Platner e Ashby). Misure delle sale e altezze: schema
+    corpoNerone(B); }},      // 12 dicembre 2026 (passo 3.4): la pianta di Lanciani e di Palladio sala per sala (corpoNerone); prima corpoTerme(B,{W:19,D:10.6,z0:-6,hb:1.8,sala:[5,2.2,3.2],nat:[4.4,2.4],frig:'sala',ingresso:true,pal:[5,6.4],cald:{forma:'tondo',r:1.4,sporge:1.6,h:2.8},tep:{forma:'rett',w:1.6,d:1.4}})
  /* Terme di Agrippa (25-19 a.C.): orientate nord-sud sull'asse del Pantheon, circa 100-120 m da nord a sud e 80-100 da est a ovest; appena a nord del centro una sala rotonda di circa 25 m,
     di un rifacimento non anteriore ad Alessandro Severo, l'«arco della Ciambella» (Platner e Ashby, Thermae Agrippae). Centro: OpenStreetMap, relazione 6596512. Altezze indicative. */
  {id:'termeagrippa', nome:'Terme di Agrippa', x:-68.78,z:-49.23, ry:0, zone:[[0,-2.5,5],[0,2.5,5]], fa:function(B){
@@ -6803,6 +6868,13 @@ M.forEach(function(o){
 (function(){ var o=perId.traiano; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
   TRA_SECCA=true; var B=new RM.Costruttore(); o.fa(B); TRA_SECCA=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Le terme di Nerone senz'acqua dal 537 (12 dicembre 2026, terme, passo 3.4; NER_SECCA in corpoNerone): come Traiano, la natatio scoperta resta col fondo di pietra quando gli
+   acquedotti sono tagliati (537, per tutte le terme: fascicolo, §2 «Rovina»). Stessa maglia, due geometrie; nient'altro cambia */
+(function(){ var o=perId.termenerone; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  NER_SECCA=true; var B=new RM.Costruttore(); o.fa(B); NER_SECCA=false; var g=B.geometria();
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Diocleziano negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.6, DIO_SECCA, e passo 2.10, DIO_ROV, in corpoDiocleziano e recintoDiocleziano). Un edificio
