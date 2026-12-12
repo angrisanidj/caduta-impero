@@ -1399,6 +1399,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: lato est e lato nord del portico non misurati (lo spigolo di Vitti starebbe 3,8 m più a ovest; riserva 1101); il propileo da dentro è una cella chiusa, senza il pronao verso il cortile (1102); altezza, materiale e cima del muro sono scelte, e il muro resta intero fino all'852 (1103); le colonne del portico stanno dentro la chiesa di Sant'Angelo (non se ne vedono uscire), e gli alberi della rovina nel cortile hanno cambiato posto (1104); la via del Portico d'Ottavia non c'è ancora (463: misurata, non costruita).
 - **Non provato**: iPhone vero; banco dei tempi (al collaudo disegni uguali; la voce pesa meno: da 18.320 a 15.204 triangoli al PC e da 10.914 a 9.032 al telefono).
 
+## 166. Le terme di Nerone negli anni tardi (12 dicembre, pomeriggio)
+
+- **Che cosa è cambiato**: le terme di Nerone e di Alessandro, abbandonate dal 537, restano in piedi fino all'852, ma dal 700 i tetti di legno dei tre portici (le due palestre, l'ingresso a nord, il lato sud verso il Pantheon) non ci sono più: restano le colonne con l'architrave di pietra. Prima i tetti restavano fino all'852 come un graticcio di travi nere, e da sotto il portico sud si vedeva una macchia nera ellittica sul tetto: ora non c'è più. Nei cortili delle palestre e nella piscina asciutta crescono cinque alberi (prima nessuno). La scheda dice che l'anno 700 e gli alberi sono scelte nostre e che nel 946 un documento chiama il blocco «templum Alexandrini».
+- **Dove guardare**: da terra davanti al portico sud, dalla piazza del Pantheon, nel 650 (tetto con le travi) e nell'852 (colonne e architrave, cielo sopra); dentro la palestra est e sotto il suo portico nell'852; dall'alto da ovest nell'852 (gli alberi nelle palestre); il 300 deve essere identico a prima.
+- **Non a posto**: l'anno 700, l'architrave e il fatto che tutte le volte reggano fino all'852 sono scelte (riserva 1105); tre alberi della palestra ovest stanno vicini e le chiome si toccano (1106); l'edera appesa alle creste delle sale alte si legge da terra come punte verdi a cipresso sopra i muri (1107: resa comune a tutti i ruderi, non toccata); terrazze, pavimenti e cortili tutti dello stesso verde-ocra (1108, shader comune); fra il 537 e il 699 la faccia di sotto dei tetti ha ancora il colore delle tegole (1091).
+- **Non provato**: iPhone vero; banco dei tempi (disegni uguali nelle vedute; la voce da 6.482 a 6.582 triangoli al PC dal 700 e da 3.272 a 3.372 al telefono; una geometria in più, 0,8 MB e 25 ms all'apertura); collaudo completo (solo `--svelto`).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

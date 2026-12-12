@@ -1056,7 +1056,7 @@ function corpoCostantino(B){
    alla cornice, esedre 23,5, sala centrale 30, corpo di mezzo del prospetto sud circa 27, sale H 19-20, sale minori 13-15, portici del lato sud 13. A schema, detto in scheda: le
    coperture (terrazze di cocciopesto sulle volte, tegole sui portici), la corte dietro le esedre, porte e finestre, il semicerchio di colonne fra i due corpi staccati (Palladio lo
    disegna, Lanciani no) e l'altezza dei corpi staccati. NER_SECCA: la natatio senz'acqua dal 537 (in fondo al file, «Le terme di Nerone senz'acqua»). */
-var NER_SECCA=false;
+var NER_SECCA=false, NER_ROV=0;      // NER_ROV (passo 3.5, in fondo al file, «Le terme di Nerone negli anni tardi»): 0 la forma di sempre; 2 dal 700, senza i tetti di legno dei tre portici (resta l'architrave sulle colonne)
 function corpoNerone(B){
   var M=P.intonaco, T=P.cocci, C=P.coppi, V=P.travertino, tel=RM.piccolo, X=9.47, ZN=-5.97, s, i;
   function corpo(x0,x1,z0,z1,h){ B.scatola(x1-x0,h+.4,z1-z0,(x0+x1)/2,-.4,(z0+z1)/2,M).scatola(x1-x0-.06,.02,z1-z0-.06,(x0+x1)/2,h,(z0+z1)/2,T); }      // un corpo di sale col piede 40 cm sotto la base e la terrazza di cocciopesto sulle volte
@@ -1064,6 +1064,7 @@ function corpoNerone(B){
   function cS(s,a,b,z0,z1,h){ var q=lati(s,a,b); corpo(q[0],q[1],z0,z1,h); }
   function piano(x0,x1,z0,z1,col){ B.scatola(x1-x0,.1,z1-z0,(x0+x1)/2,-.02,(z0+z1)/2,col||V); }      // un lastricato col piano a 80 cm, come i pavimenti di corpoTerme (più in basso il suolo disegnato ci usciva sopra fino a 50 cm: collaudo, piani.suoloSopra)
   function anello(ix0,ix1,iz0,iz1,ox0,ox1,oz0,oz1,hi,ho){      // il tetto di tegole di un portico attorno a un cortile: dal filo delle colonne (hi) al muro di fondo (ho)
+    if(NER_ROV>=2){ B.scatola(ix1-ix0+.14,.08,.14,(ix0+ix1)/2,.98,iz0,V).scatola(ix1-ix0+.14,.08,.14,(ix0+ix1)/2,.98,iz1,V).scatola(.14,.08,iz1-iz0-.14,ix0,.98,(iz0+iz1)/2,V).scatola(.14,.08,iz1-iz0-.14,ix1,.98,(iz0+iz1)/2,V); return; }      // passo 3.5: dal 700 il tetto di legno è caduto; resta l'architrave di pietra sulle colonne (alte 9,8 m), come a Diocleziano
     B.quad([ix0,hi,iz0],[ix1,hi,iz0],[ox1,ho,oz0],[ox0,ho,oz0],C).quad([ix1,hi,iz1],[ix0,hi,iz1],[ox0,ho,oz1],[ox1,ho,oz1],C);
     B.quad([ix1,hi,iz0],[ix1,hi,iz1],[ox1,ho,oz1],[ox1,ho,oz0],C).quad([ix0,hi,iz1],[ix0,hi,iz0],[ox0,ho,oz0],[ox0,ho,oz1],C); }
   for(s=-1;s<=1;s+=2){ var ex=s*6.6, ez=-5.3, q;
@@ -1096,7 +1097,7 @@ function corpoNerone(B){
   /* l'asse: davanti a nord un portico d'ingresso (Platner e Lanciani: fronte a nord; colonne a schema), la natatio scoperta fra le sale F (muri con le nicchie alti 13 m), le sale G,
      la sala centrale I a 30 m con le finestre alte, il corpo di mezzo verso sud (circa 27 m) */
   piano(-3.05,3.05,ZN,-5.15,V); B.colonne(-2.9,-5.85,2.9,-5.85,tel?5:9,.98,.045,0);
-  B.quad([-3.05,1.02,-5.9],[3.05,1.02,-5.9],[3.05,1.18,-5.15],[-3.05,1.18,-5.15],C);
+  if(NER_ROV>=2) B.scatola(6.1,.08,.14,0,.98,-5.85,V); else B.quad([-3.05,1.02,-5.9],[3.05,1.02,-5.9],[3.05,1.18,-5.15],[-3.05,1.18,-5.15],C);      // passo 3.5: dal 700 il tetto di legno del portico d'ingresso è caduto; resta l'architrave
   corpo(-3.05,3.05,-5.15,-4.9,1.3); B.vano(0,0,-5.225,-1,0,.6,.75); B.aperture(-.7,-5.15,-2.6,-5.15,2,.1,.55,.35).aperture(2.6,-5.15,.7,-5.15,2,.1,.55,.35);
   B.aperture(-3.05,-1.6,-3.05,-4.8,tel?2:4,.25,.7,.45).aperture(3.05,-4.8,3.05,-1.6,tel?2:4,.25,.7,.45);      // le nicchie dei muri della natatio
   piano(-3.05,3.05,-4.9,-4.04,V); piano(-3.05,3.05,-2.04,-1.5,V); piano(-3.05,-2.65,-4.04,-2.04,V); piano(2.65,3.05,-4.04,-2.04,V);
@@ -1106,7 +1107,7 @@ function corpoNerone(B){
   corpo(-.7,.7,2.55,3.9,2); corpo(-2.1,2.1,3.9,5,2.65); B.vano(0,0,5.075,1,0,.7,1.3); B.aperture(-1.9,5,1.9,5,2,1.6,.6,.45);
   /* il lato sud: portico di colonne alto 13 m alla cornice (Palladio; le colonne sono anche in Lanciani, a lz 5,66) davanti alle sale Q e al corpo di mezzo */
   piano(-X,X,5,5.92,V); B.colonne(-9.35,5.8,9.35,5.8,tel?13:25,1.22,.055,0);
-  B.quad([-X,1.27,5.92],[X,1.27,5.92],[X,1.42,5],[-X,1.42,5],C);
+  if(NER_ROV>=2) B.scatola(2*X,.08,.14,0,1.22,5.8,V); else B.quad([-X,1.27,5.92],[X,1.27,5.92],[X,1.42,5],[-X,1.42,5],C);      // passo 3.5: dal 700 il tetto di legno del portico sud è caduto; resta l'architrave sulle colonne (alte 12,2 m)
   /* il semicerchio di colonne fra i due corpi staccati (Palladio; Lanciani non lo disegna; il calidarium di Platner, ipotesi), con l'architrave: a schema */
   var pr=RM.ellisse(.69,.69,6,0,PI); for(i=0;i<pr.length;i++) B.colonne(pr[i][0],7.8+pr[i][1],pr[i][0],7.8+pr[i][1],1,.8,.045,0);
   var ao=RM.ellisse(.75,.75,12,0,PI).map(function(p){ return [p[0],7.8+p[1]]; }), ai=RM.ellisse(.63,.63,12,0,PI).map(function(p){ return [p[0],7.8+p[1]]; });
@@ -6910,11 +6911,29 @@ M.forEach(function(o){
   RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Nerone senz'acqua dal 537 (12 dicembre 2026, terme, passo 3.4; NER_SECCA in corpoNerone): come Traiano, la natatio scoperta resta col fondo di pietra quando gli
    acquedotti sono tagliati (537, per tutte le terme: fascicolo, §2 «Rovina»). Stessa maglia, due geometrie; nient'altro cambia */
+/* Le terme di Nerone negli anni tardi (12 dicembre 2026, terme, giro 3, passo 3.5, NER_ROV in corpoNerone). Un edificio IN PIEDI e ABBANDONATO, non crollato (fascicolo, §5 «Come
+   andò in rovina»: alzati ancora disegnati da Palladio e da Sangallo nel Cinquecento; «templum Alexandrini» nel 946; nessuna fonte letta su crolli prima dell'852; decisione C5:
+   nessuna volta cade senza una fonte). Tre geometrie nella stessa maglia: quella di sempre fino al 536; dal 537 senz'acqua; dal 700 (anno nostro, come Caracalla e Diocleziano)
+   senza i tetti di legno dei tre portici (palestre, ingresso nord, lato sud): restano colonne e architrave. Volte, catini delle esedre, terrazze di cocciopesto sulle volte, corpi
+   staccati e semicerchio a sud restano fino all'852. Il verde dei ruderi si sceglie sulla geometria dal 537 (geoVerde: niente verde sull'architrave, che prima del 700 non c'è);
+   verdeLibero tiene alberi e cespugli fuori da dove c'è sopra un tetto o una volta (sulla stessa geometria, la più coperta); viteSi tiene l'edera fuori dai fusti delle colonne
+   (prima, da terra, punte verdi a cipresso sopra il tetto del portico sud) */
 (function(){ var o=perId.termenerone; if(!o||!o.g) return;
   var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
-  NER_SECCA=true; var B=new RM.Costruttore(); o.fa(B); NER_SECCA=false; var g=B.geometria();
-  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
-  RM.moduli.push(function(anno){ var q=anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  function fa(f){ NER_SECCA=true; NER_ROV=f; var B=new RM.Costruttore(); o.fa(B); NER_SECCA=false; NER_ROV=0; var g=B.geometria();
+    g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
+  var g=fa(0), g2=fa(2); o.geoVerde=g;
+  var X0=-10, Z0=-9, CS=.1, NX=200, NZ=180, top=new Float32Array(NX*NZ).fill(-1), A=g.attributes.position.array, i, ii, kk;      // come per Diocleziano: la cima più alta delle facce coperte (non verticali, sopra i 3 m) su una griglia di un metro nel riferimento della voce
+  for(i=0;i<A.length;i+=9){ var ax=A[i], ay=A[i+1], az=A[i+2], ux=A[i+3]-ax, uy=A[i+4]-ay, uz=A[i+5]-az, vx=A[i+6]-ax, vy=A[i+7]-ay, vz=A[i+8]-az, ym=Math.max(ay,ay+uy,ay+vy);
+    if(ym<.3) continue; var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, l=Math.hypot(nx,ny,nz), d=ux*vz-uz*vx; if(l<1e-9||Math.abs(ny)/l<.3||Math.abs(d)<1e-9) continue;
+    var i0=Math.max(0,Math.floor((Math.min(ax,ax+ux,ax+vx)-X0)/CS)), i1=Math.min(NX-1,Math.floor((Math.max(ax,ax+ux,ax+vx)-X0)/CS)), k0=Math.max(0,Math.floor((Math.min(az,az+uz,az+vz)-Z0)/CS)), k1=Math.min(NZ-1,Math.floor((Math.max(az,az+uz,az+vz)-Z0)/CS));
+    for(kk=k0;kk<=k1;kk++) for(ii=i0;ii<=i1;ii++){ var px=X0+(ii+.5)*CS-ax, pz=Z0+(kk+.5)*CS-az, s=(px*vz-pz*vx)/d, t=(ux*pz-uz*px)/d; if(s<0||t<0||s+t>1) continue; var c=kk*NX+ii; if(ym>top[c]) top[c]=ym; } }
+  o.verdeLibero=function(p,r){ var n=Math.ceil(r/CS), ci=Math.floor((p[0]-X0)/CS), ck=Math.floor((p[2]-Z0)/CS), a, b;
+    if(r>=.5 && Math.abs(p[0])<2.7 && p[2]>-4.1 && p[2]<-2 && p[0]>-1.4) return false;      // gli alberi nella natatio asciutta con misura: solo nel suo terzo ovest (scelta: senza, quattro dei sei alberi cadevano nella vasca)
+    for(b=-n;b<=n;b++) for(a=-n;a<=n;a++){ if((a*a+b*b)*CS*CS>r*r+1e-9) continue; var I=ci+a, K=ck+b; if(I<0||K<0||I>=NX||K>=NZ) continue; if(top[K*NX+I]>p[1]+.25) return false; }
+    return true; };
+  o.viteSi=function(j){ var dx=Math.max(Math.abs(A[j]-A[j+3]),Math.abs(A[j]-A[j+6]),Math.abs(A[j+3]-A[j+6])), dz=Math.max(Math.abs(A[j+2]-A[j+5]),Math.abs(A[j+2]-A[j+8]),Math.abs(A[j+5]-A[j+8])); return Math.max(dx,dz)>.15; };      // j: il triangolo di geoVerde scelto per l'edera; le facce dei fusti sono larghe pochi decimetri, quelle dei muri più di un metro e mezzo
+  RM.moduli.push(function(anno){ var q=anno>=700?g2:anno>=537?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Diocleziano negli anni tardi (11 dicembre 2026, terme, giro 2, passo 2.6, DIO_SECCA, e passo 2.10, DIO_ROV, in corpoDiocleziano e recintoDiocleziano). Un edificio
    INTERO e ABBANDONATO, non crollato (fascicolo, sezione di Paulin, §6: volte «bien conservées» nel 1561; decisione C5: nessuna volta cade senza una fonte). Tre geometrie nella
    stessa maglia: quella di sempre fino al 536; dal 537 senz'acqua (Paulin p. 10: abbandonate quando Vitige taglia gli acquedotti) e con le terrazze dei portici a pezzi, uno per
@@ -7272,7 +7291,7 @@ function statoUno(o,anno){
      sono puntini e il verde si leggeva a macchie uguali. Quanti per monumento: pochi e grandi, a misura della mole e dello spazio scoperto (cortili delle terme, arene,
      piste, fori). Che specie fossero e quanti, nessuna fonte letta lo dice: è una resa dell'abbandono, come i cespugli; crescono dopo una cinquantina d'anni fuori uso. */
   var ALBERI={caracalla:26, diocleziano:24, traiano:16, termecostantino:7, colosseo:12, circo:14, domiziano:9, fori:10, forotraiano:8, foroaugusto:5, forocesare:5, pace:8, palatino:14,
-    marcello:5, pompeo:10, balbo:5, ottavia:5, saepta:8, ludusmagnus:4, venere:5, emiliarovina:4, sessoriano:6, varianofuori:6, varianodentro:1, tiberiana:5, emporio:6, domusflavia:5, domusaugustana:8};      // domusflavia, domusaugustana (28 novembre 2026): il peristilio, il cortile e il giardino dello stadio
+    marcello:5, pompeo:10, balbo:5, ottavia:5, saepta:8, ludusmagnus:4, venere:5, emiliarovina:4, sessoriano:6, varianofuori:6, varianodentro:1, tiberiana:5, emporio:6, domusflavia:5, domusaugustana:8, termenerone:5};      // termenerone (passo 3.5, 12 dicembre 2026): nei cortili delle palestre, nella natatio asciutta e fra i corpi staccati a sud, mai sotto un tetto o una volta (verdeLibero); quanti, come per le altre terme, è una resa      // domusflavia, domusaugustana (28 novembre 2026): il peristilio, il cortile e il giardino dello stadio
   var ALBERI_K={emiliarovina:.55};      // 6 dicembre 2026 (giro delle basiliche civili): alberi più piccoli dove la rovina è bassa (nell'Emilia erano più alti dei muri rimasti); stessi numeri a caso, solo la misura
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
   function semeDi(id){ var h=2166136261, k; for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619)>>>0; } return 1+h%2147483645; }      // ogni monumento il suo seme (27 novembre 2026): prima un solo filo di numeri per tutti, e aggiungere un monumento spostava il verde di tutti gli altri
@@ -7301,6 +7320,7 @@ function statoUno(o,anno){
        (la normale del muro nel mondo: z va a sud). Prima le macchie stavano a quota a caso, tutte uguali. Le proporzioni sono una resa. */
     if(muri.length) for(k=0;k<Math.round(n*.5);k++){ var w=pesca(muri,am), t2;
       for(t2=0;t2<3;t2++){ if(rnd()<.35+.65*Math.max(0,w[2]*s-w[3]*c)) break; w=pesca(muri,am); }
+      if(o.viteSi){ for(t2=0;t2<30&&!o.viteSi(w[1]);t2++) w=pesca(muri,am); if(t2>=30) continue; }      // passo 3.5 (terme di Nerone): dove la voce lo dice, una faccia che non regge l'edera (il fusto di una colonna) si scarta e se ne pesca un'altra; senza, la sequenza dei numeri a caso è quella di prima
       var j=w[1], top=Math.max(P0[j+1],P0[j+4],P0[j+7]), bot=Math.min(P0[j+1],P0[j+4],P0[j+7]), q=punto(j), h=.3+rnd()*.6, appesa=rnd()<.55, fx=appesa?.8+rnd()*.4:1.1+rnd()*.5, fy=appesa?1.4+rnd()*.9:.8+rnd()*.5, mezzo=h*fy*.5;
       q[1]=appesa?top-mezzo*.92:Math.min(bot+mezzo*.95,top-mezzo); viti.push({o:o, p:mondo([q[0]+w[2]*.012,q[1],q[2]+w[3]*.012]), l:[q[0],q[2]], y:q[1]+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}); }
     /* alberi (27 novembre 2026): nei cortili, nelle arene, sulle piste e sui pavimenti delle aule, pochi e grandi, ognuno al suo posto (seme del monumento) */
