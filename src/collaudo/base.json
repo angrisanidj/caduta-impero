@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-12T06:44:07.675Z",
- "commit": "4553a8f",
- "costruzione_ms": 22758,
+ "quando": "2026-12-12T07:44:07.988Z",
+ "commit": "7387fc3",
+ "costruzione_ms": 24125,
  "anni": {
   "235": {
    "anno": 235,
@@ -2439,16 +2439,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -3196,15 +3196,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -3265,6 +3256,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -3438,7 +3438,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -3575,17 +3575,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -3645,7 +3634,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -7382,16 +7371,16 @@
     }
    },
    "tempi": {
-    "prepara": 1582,
-    "strade": 671,
-    "piani": 180,
-    "acquedotti": 10,
-    "appoggio": 33,
-    "scale": 70,
-    "ingressi": 53,
-    "ingombri": 562,
-    "facce": 278,
-    "gente": 267
+    "prepara": 1748,
+    "strade": 821,
+    "piani": 249,
+    "acquedotti": 13,
+    "appoggio": 51,
+    "scale": 111,
+    "ingressi": 71,
+    "ingombri": 553,
+    "facce": 205,
+    "gente": 215
    },
    "dati": {
     "tappe": 59,
@@ -7406,13 +7395,13 @@
    },
    "peso": {
     "disegni": 221,
-    "triangoli": 1876529,
+    "triangoli": 1877897,
     "programmi": 68,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4296
+   "ms": 4798
   },
   "300": {
    "anno": 300,
@@ -9850,16 +9839,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -10607,15 +10596,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -10676,6 +10656,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -10849,7 +10838,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -10986,17 +10975,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -11056,7 +11034,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -14808,16 +14786,16 @@
     }
    },
    "tempi": {
-    "prepara": 927,
-    "strade": 560,
-    "piani": 153,
+    "prepara": 1197,
+    "strade": 540,
+    "piani": 142,
     "acquedotti": 6,
-    "appoggio": 30,
-    "scale": 82,
-    "ingressi": 46,
-    "ingombri": 638,
-    "facce": 161,
-    "gente": 206
+    "appoggio": 32,
+    "scale": 81,
+    "ingressi": 37,
+    "ingombri": 463,
+    "facce": 177,
+    "gente": 264
    },
    "dati": {
     "tappe": 59,
@@ -14832,13 +14810,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2103893,
+    "triangoli": 2105261,
     "programmi": 68,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3302
+   "ms": 3436
   },
   "410": {
    "anno": 410,
@@ -17295,16 +17273,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -18104,15 +18082,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -18173,6 +18142,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -18371,7 +18349,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -18497,17 +18475,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -18578,7 +18545,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -19335,16 +19302,16 @@
     }
    },
    "tempi": {
-    "prepara": 1029,
-    "strade": 487,
-    "piani": 149,
-    "acquedotti": 4,
-    "appoggio": 19,
-    "scale": 65,
-    "ingressi": 62,
-    "ingombri": 516,
-    "facce": 163,
-    "gente": 205
+    "prepara": 1192,
+    "strade": 538,
+    "piani": 156,
+    "acquedotti": 7,
+    "appoggio": 27,
+    "scale": 109,
+    "ingressi": 45,
+    "ingombri": 540,
+    "facce": 185,
+    "gente": 192
    },
    "dati": {
     "tappe": 59,
@@ -19359,13 +19326,13 @@
    },
    "peso": {
     "disegni": 280,
-    "triangoli": 2205593,
+    "triangoli": 2206961,
     "programmi": 69,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3329
+   "ms": 3648
   },
   "550": {
    "anno": 550,
@@ -21809,16 +21776,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -22618,15 +22585,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -22687,6 +22645,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -22901,7 +22868,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 21,
+     "n": 20,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -23038,239 +23005,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
-       "x": -490,
-       "z": 0,
-       "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
-       "quanto": 75,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumenti": [
-        "apollo",
-        "ottavia"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)"
-       ]
-      },
-      {
-       "x": 50,
-       "z": 75,
-       "che": "Tempio dei Castori e Arco di Augusto",
-       "quanto": 50,
-       "dove": "Arco di Augusto",
-       "monumenti": [
-        "castori",
-        "arcoaugusto"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 50,
-       "dove": "Tempio del Divo Giulio",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 210,
-       "z": 20,
-       "che": "Tempio della Pace e Basilica di Massenzio",
-       "quanto": 50,
-       "dove": "Tempio della Pace",
-       "monumenti": [
-        "pace",
-        "massenzio"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": -955,
-       "z": -750,
-       "che": "Stadio di Domiziano e Terme di Nerone e di Alessandro",
-       "quanto": 450,
-       "dove": "Stadio di Domiziano",
-       "monumenti": [
-        "domiziano",
-        "termenerone"
-       ]
-      },
-      {
-       "x": 25,
-       "z": 440,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 375,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": 105,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 200,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": 125,
-       "z": -80,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 175,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
-       "x": 460,
-       "z": 285,
-       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
-       "quanto": 125,
-       "dove": "Meta Sudans",
-       "monumenti": [
-        "metasudans",
-        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 100,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "curia"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 100,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -23352,7 +23086,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -24319,16 +24053,16 @@
     }
    },
    "tempi": {
-    "prepara": 1329,
-    "strade": 704,
-    "piani": 275,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 368,
-    "ingressi": 107,
-    "ingombri": 943,
-    "facce": 199,
-    "gente": 24
+    "prepara": 1242,
+    "strade": 729,
+    "piani": 216,
+    "acquedotti": 6,
+    "appoggio": 29,
+    "scale": 87,
+    "ingressi": 77,
+    "ingombri": 705,
+    "facce": 183,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -24343,13 +24077,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2814299,
+    "triangoli": 2815667,
     "programmi": 69,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4626
+   "ms": 4015
   },
   "800": {
    "anno": 800,
@@ -26793,16 +26527,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -27629,15 +27363,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -27707,6 +27432,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -27979,7 +27713,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 25,
+     "n": 24,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -28138,17 +27872,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -28201,6 +27924,17 @@
        "monumenti": [
         "sepolcrobibulo",
         "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)"
+       ]
+      },
+      {
+       "x": 50,
+       "z": 75,
+       "che": "Tempio dei Castori e Arco di Augusto",
+       "quanto": 50,
+       "dove": "Arco di Augusto",
+       "monumenti": [
+        "castori",
+        "arcoaugusto"
        ]
       }
      ],
@@ -28360,17 +28094,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -28463,7 +28186,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -29618,16 +29341,16 @@
     }
    },
    "tempi": {
-    "prepara": 1803,
-    "strade": 585,
-    "piani": 145,
-    "acquedotti": 13,
-    "appoggio": 43,
-    "scale": 89,
-    "ingressi": 79,
-    "ingombri": 557,
-    "facce": 213,
-    "gente": 20
+    "prepara": 1939,
+    "strade": 561,
+    "piani": 203,
+    "acquedotti": 10,
+    "appoggio": 28,
+    "scale": 114,
+    "ingressi": 62,
+    "ingombri": 635,
+    "facce": 194,
+    "gente": 29
    },
    "dati": {
     "tappe": 59,
@@ -29642,13 +29365,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3064559,
+    "triangoli": 3065879,
     "programmi": 69,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4399
+   "ms": 4542
   },
   "852": {
    "anno": 852,
@@ -32101,16 +31824,16 @@
        "monumento": "giove"
       },
       {
-       "x": -504.4,
-       "z": 111.8,
+       "x": -503.9,
+       "z": 118.5,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
        "monumento": "marcello"
       },
       {
-       "x": -517.4,
-       "z": 102.4,
+       "x": -519,
+       "z": 113.3,
        "che": "Teatro di Marcello: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Teatro di Marcello",
@@ -32981,15 +32704,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -520,
-       "z": 39.9,
-       "che": "Teatro di Marcello: sepolto di 207 cm",
-       "quanto": 107,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
-       "tipo": "sepolto"
-      },
-      {
        "x": -458.5,
        "z": 33.5,
        "che": "Tempio di Bellona: sospeso di 106 cm",
@@ -33059,6 +32773,15 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -463,
+       "z": 51.6,
+       "che": "Teatro di Marcello: sepolto di 167 cm",
+       "quanto": 67,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -33347,7 +33070,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 27,
+     "n": 26,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -33528,17 +33251,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -33569,6 +33281,17 @@
        "monumenti": [
         "circonerone",
         "episcopiapietro"
+       ]
+      },
+      {
+       "x": -550,
+       "z": -730,
+       "che": "Iseo Campense e Saepta Iulia",
+       "quanto": 75,
+       "dove": "Obelisco Macuteo (56 m)",
+       "monumenti": [
+        "iseo",
+        "saepta"
        ]
       }
      ],
@@ -33750,17 +33473,6 @@
        ]
       },
       {
-       "x": -455,
-       "z": 145,
-       "che": "Templi del Foro Olitorio e Teatro di Marcello",
-       "quanto": 75,
-       "dove": "Templi del Foro Olitorio",
-       "monumenti": [
-        "olitorio",
-        "marcello"
-       ]
-      },
-      {
        "x": -490,
        "z": 0,
        "che": "Tempio di Apollo Sosiano e Portico d'Ottavia",
@@ -33853,7 +33565,7 @@
        "z": 30,
        "che": "Teatro di Marcello e Portico d'Ottavia",
        "quanto": 50,
-       "dove": "Teatro di Marcello",
+       "dove": "Tempio di Apollo Sosiano",
        "monumenti": [
         "marcello",
         "ottavia"
@@ -35359,15 +35071,15 @@
     }
    },
    "tempi": {
-    "prepara": 1361,
-    "strade": 504,
-    "piani": 234,
-    "acquedotti": 7,
-    "appoggio": 17,
-    "scale": 53,
-    "ingressi": 43,
-    "ingombri": 594,
-    "facce": 275,
+    "prepara": 1292,
+    "strade": 515,
+    "piani": 131,
+    "acquedotti": 4,
+    "appoggio": 16,
+    "scale": 87,
+    "ingressi": 52,
+    "ingombri": 562,
+    "facce": 193,
     "gente": 15
    },
    "dati": {
@@ -35383,18 +35095,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3094595,
+    "triangoli": 3095927,
     "programmi": 70,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4043
+   "ms": 3882
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18423,
+  "ms": 17633,
   "errori": 0,
   "testi": []
  },

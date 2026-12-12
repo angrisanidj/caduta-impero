@@ -1357,6 +1357,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: col processore rallentato 4 volte il velo dell'800 dura 1,2 s e quello del 312 1,3 s, fermo (le scene si costruiscono in un pezzo, 1070); l'interno di San Pietro resta costruito all'apertura (1071); il file delle scene si scarica ancora tutto (1072); nell'800 con `scene=sempre` la camminata del corteo parte qualche decimo dopo HEAD (1073); 357 sul telefono arriva sulla piazza del Colosseo con poche persone, lasciato com'era.
 - **Non provato**: iPhone vero; Safari; il dito vero; il banco da telefono coi tempi veri.
 
+## 160. Il teatro di Marcello al suo posto e sul suo asse (12 dicembre, mattina)
+
+- **Che cosa è cambiato**: il teatro è spostato di circa 9 m (6 verso ovest, 6 verso sud) e girato di 17 gradi: la cavea ora guarda a 19 gradi a est del nord, come sulla pianta degli scavi di Ciancio Rossetto (2008) e come avevi misurato tu su Digital Augustan Rome; prima guardava a 36. Ed è più grande: i pilastri della facciata a 65 m dal centro, la faccia esterna a 67 (prima circa 61), così il tratto ad arcate in piedi oggi cade sul suo contorno di OpenStreetMap entro un metro (dieci punti su undici; il peggiore a 1,04 m). Cavea e orchestra crescono col raggio; la scena è accorciata da 85 a 77 m, perché sia più corta del diametro come nella pianta e non entri nel primo tempio del Foro Olitorio. Altezze, ordini, attico, forma della scena: non cambiati. La scheda lo dice.
+- **Dove guardare**: dall'alto sopra il teatro (300 e 852): la cavea più verso nord e più larga, la scena meno di traverso e più corta, l'aula est a poco più di un metro dal primo tempio del Foro Olitorio; da terra dal portico d'Ottavia e dal passaggio dietro il tempio di Apollo, lungo la facciata, che ora passa a 3,4 m dal retro del tempio.
+- **Non a posto**: lo spigolo sud-est del portico d'Ottavia tocca il teatro ed entra di circa 0,8 m fra semicolonne e cornice (era così anche prima di oggi): lo spigolo del portico nel modello sta 3,9 m più a sud di quello degli scavi; si sistema spostando il portico (1078). Fra la facciata e i templi resta battuto, non lastricato (1079). La scena è ancora quella vecchia, girata e accorciata (1081). L'asse passa circa 2 m a ovest del mezzo della fronte di Apollo, dove la pianta lo fa passare nel mezzo (1080).
+- **Non provato**: telefono (al collaudo disegni uguali, triangoli +1.232 in ogni anno: i sedili della cavea più larga); iPhone vero.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

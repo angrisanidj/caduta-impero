@@ -4129,14 +4129,18 @@ var M=[
  /* Rifatto il 27 novembre 2026 (Platner e Ashby, Theatrum Marcelli; it.wikipedia «Teatro di Marcello», che segue il Lexicon Topographicum): di travertino, «three series of open
     arcades», doriche e ioniche, e in cima un attico a muro pieno con paraste corinzie; 41 arcate e 42 semicolonne; alto circa 32,60 m, e i due ordini che restano ne misurano circa 20;
     la scena rettilinea, lunga 80-90 m e profonda 20, con «un portico di sei colonne verso l'esterno» (Forma Urbis) e alle due estremità un'aula absidata di circa 25 x 15 m; dietro,
-    una grande esedra con i due tempietti ricostruiti della Pietà e di Diana; dentro, stucco e marmo; la scena verso il fiume, l'asse da nord-nord-est a sud-sud-ovest. Il raggio resta
-    quello della facciata conservata (59 m): Platner dà un diametro di 150 m, il Lexicon 129,80. Schema: altezza degli archi, sedili, colonne della scena, forma dell'esedra e dei tempietti. */
- {id:'marcello', nome:'Teatro di Marcello', x:-49.85,z:9, ry:PI*.8, zone:[[0,0,7.5]], fa:function(B){
-    teatroVero(B,{r:6, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[8.5,2,3], frons:2, aule:[2.5,1.5], porticato:6});
+    una grande esedra con i due tempietti ricostruiti della Pietà e di Diana; dentro, stucco e marmo; la scena verso il fiume. Il raggio resta per ora 60 m (le fonti: Platner un
+    diametro di 150 m, il Lexicon 129,80, i pilastri a 65 m in Vitti e in Ciancio Rossetto 2008). Schema: altezza degli archi, sedili, colonne della scena, forma dell'esedra e dei tempietti.
+    12 dicembre 2026 (teatri, passo 1; src/testi/dossier/teatri.md, «Marcello, posto e asse (misura del 12 dicembre 2026)» e tabella unica, righe M1-M3): asse della cavea a 19 gradi
+    dal nord in senso orario (letture fra 17 e 21 sulla tav. II di Ciancio Rossetto 2008 riportata sulla scena; ry = 180 - 19 gradi); centro sul cerchio dei pilastri di quella tavola
+    (a 0,65 m dal suo centro libero) scelto perché l'arco in piedi di OpenStreetMap (via 86217821) cada sulla faccia esterna entro 1 m; raggio r 6,624: archi a 66,2 m, mezzo dei
+    piloni (profondi 2,4 m) a 65,0 m come i pilastri della tavola, semicolonne e cornice a 67,0. Prima (-49,85; 9), 36 gradi, raggio 60 m. */
+ {id:'marcello', nome:'Teatro di Marcello', x:-50.455,z:9.595, ry:PI*.8944, zone:[[0,0,7.5]], fa:function(B){
+    teatroVero(B,{r:6.624, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[7.7,2,3], nc:11, frons:2, aule:[2.5,1.5], porticato:6});      // scena 77 m invece di 85 (12 dicembre 2026, col centro e il raggio nuovi): con le due aule 127 m, più corta del diametro della facciata (132 m) come in Ciancio Rossetto 2008, e l'aula est a circa 1,2 m dal primo tempio del Foro Olitorio (fascicolo dei teatri, riga M11: meno di 2 m dal tempio di Giano); nc 11, le colonne della fronte di prima
     var es=RM.ellisse(2,1.6,14,PI,2*PI).map(function(p){ return [p[0],p[1]-2.6]; });                                                      // l'esedra dietro la scena
     B.striscia(es,0,es,.9,P.travertino,false);
     [-.8,.8].forEach(function(x){ B.tempio(.55,.8,.5,x,-3.5,0,{fronte:4,podio:.2}); });                                                   // i tempietti della Pietà e di Diana
- }},      /* centro e raggio ricavati dal cerchio della facciata curva conservata (OpenStreetMap, via 86217821: raggio di circa 59 m); prima il teatro stava circa 45 m più a nord-est e copriva i due templi */
+ }},      /* fino all'11 dicembre 2026 centro e raggio venivano dal cerchio libero della facciata curva conservata (OpenStreetMap, via 86217821: raggio di circa 59 m, su 82 gradi di arco: non concorda con le fonti); prima ancora il teatro stava circa 45 m più a nord-est e copriva i due templi */
  /* I due templi a nord del teatro, sui contorni di OpenStreetMap (vie 182282759 e 998844739): Apollo «in circo», detto Sosiano (it.wikipedia) e quello che gli studi successivi a Platner e Ashby
     identificano con Bellona (per loro, nel 1929, il sito di Bellona «is not known with certainty»; it.wikipedia lo pone accanto al tempio di Apollo). Fronte verso nord, verso il circo Flaminio:
     orientamento e alzati sono indicativi. Chiusi come gli altri templi dopo le leggi di Teodosio. */

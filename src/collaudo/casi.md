@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 07:44 (commit 4553a8f). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 12/12/26, 08:44 (commit 7387fc3). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -230,14 +230,14 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 65. Horti Lamiani: sepolto di 300 cm — quanto 200 — x 1725.2, z -279.2 — Horti Lamiani — tutti gli anni
 66. Ospizio della Naumachia (Leone III): sepolto di 373 cm — quanto 273 — x -2373, z -1396 — Ospizio della Naumachia (Leone III) — 852
 67. Tempio di Bellona: sospeso di 106 cm — quanto 106 — x -458.5, z 33.5 — Tempio di Bellona — tutti gli anni
-68. Teatro di Marcello: sepolto di 207 cm — quanto 107 — x -520, z 39.9 — Teatro di Marcello — tutti gli anni
-69. Obelisco Macuteo: sospeso di 131 cm — quanto 131 — x -494.4, z -724 — Obelisco Macuteo — tutti gli anni
-70. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): sepolto di 326 cm — quanto 226 — x -2184, z -978 — Mura leonine — 800, 852
-71. Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm — quanto 213 — x -2643.3, z -1007.5 — Mausoleo di Onorio (Santa Petronilla) — 410, 550, 800, 852
-72. Mausoleo rotondo: sepolto di 305 cm — quanto 205 — x -2617.3, z -1007.5 — Circo di Gaio e Nerone — 235, 300, 410
-73. Rotonda di Sant'Andrea: sepolto di 305 cm — quanto 205 — x -2617.3, z -1007.5 — Circo di Gaio e Nerone — 550, 800, 852
-74. Necropoli del Vaticano: sepolto di 300 cm — quanto 200 — x -2526.3, z -1083.3 — Necropoli del Vaticano — 235, 300
-75. Residenze di papa Simmaco: sepolto di 293 cm — quanto 193 — x -2490.6, z -1030.5 — Mura leonine — 550, 800, 852
+68. Obelisco Macuteo: sospeso di 131 cm — quanto 131 — x -494.4, z -724 — Obelisco Macuteo — tutti gli anni
+69. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): sepolto di 326 cm — quanto 226 — x -2184, z -978 — Mura leonine — 800, 852
+70. Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm — quanto 213 — x -2643.3, z -1007.5 — Mausoleo di Onorio (Santa Petronilla) — 410, 550, 800, 852
+71. Mausoleo rotondo: sepolto di 305 cm — quanto 205 — x -2617.3, z -1007.5 — Circo di Gaio e Nerone — 235, 300, 410
+72. Rotonda di Sant'Andrea: sepolto di 305 cm — quanto 205 — x -2617.3, z -1007.5 — Circo di Gaio e Nerone — 550, 800, 852
+73. Necropoli del Vaticano: sepolto di 300 cm — quanto 200 — x -2526.3, z -1083.3 — Necropoli del Vaticano — 235, 300
+74. Residenze di papa Simmaco: sepolto di 293 cm — quanto 193 — x -2490.6, z -1030.5 — Mura leonine — 550, 800, 852
+75. Teatro di Marcello: sepolto di 167 cm — quanto 67 — x -463, z 51.6 — Teatro di Marcello — tutti gli anni
 76. Tempio di Ercole Vincitore: sepolto di 170 cm — quanto 70 — x -367.7, z 413 — Tempio di Ercole Vincitore — tutti gli anni
 77. fangocirco, senza nome a (0, 710), Circo Massimo (come: circo): sospeso di 85 cm — quanto 85 — x 231.6, z 863.8 — Settizodio (85 m) — 800, 852
 78. Terme di Agrippa: sepolto di 177 cm — quanto 77 — x -642.8, z -547.3 — Saepta Iulia — tutti gli anni
@@ -900,7 +900,7 @@ Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
 coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)
 
-Casi per anno: 235 19, 300 19, 410 19, 550 21, 800 25, 852 27
+Casi per anno: 235 18, 300 18, 410 18, 550 20, 800 24, 852 26
 
 1. Domus Flavia e Tempio di Apollo Palatino — quanto 375 — x 25, z 440 — Tempio di Apollo Palatino — tutti gli anni
 2. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 275 — x 105, z -120 — Fori — tutti gli anni
@@ -920,18 +920,17 @@ Casi per anno: 235 19, 300 19, 410 19, 550 21, 800 25, 852 27
 16. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
 17. circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano — quanto 225 — x -2590, z -1070 — San Pietro — 235, 300
 18. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
-19. Templi del Foro Olitorio e Teatro di Marcello — quanto 75 — x -455, z 145 — Templi del Foro Olitorio — tutti gli anni
-20. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 75 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
-21. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
-22. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
-23. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
-24. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
-25. Teatro di Marcello e Portico d'Ottavia — quanto 50 — x -510, z 30 — Teatro di Marcello — tutti gli anni
-26. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
-27. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
-28. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
-29. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
-30. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
+19. Tempio di Apollo Sosiano e Portico d'Ottavia — quanto 75 — x -490, z 0 — Tempio di Apollo Sosiano — tutti gli anni
+20. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
+21. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
+22. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
+23. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
+24. Teatro di Marcello e Portico d'Ottavia — quanto 50 — x -510, z 30 — Tempio di Apollo Sosiano — tutti gli anni
+25. Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) — quanto 125 — x -2635, z -965 — Circo di Gaio e Nerone — 800, 852
+26. Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone — quanto 100 — x -2680, z -1010 — Mausoleo di Onorio (Santa Petronilla) (41 m) — 235, 300
+27. Circo di Gaio e Nerone e Residenze di papa Simmaco — quanto 75 — x -2470, z -1000 — Mura leonine — 550, 800, 852
+28. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
+29. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
 
 ## ingombri.portaStrada
 
@@ -1030,8 +1029,8 @@ Casi per anno: 235 13, 300 13, 410 14, 550 14, 800 14, 852 14
 7. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -421.8, z 138 — Templi del Foro Olitorio — tutti gli anni
 8. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -431.9, z 129 — Templi del Foro Olitorio — tutti gli anni
 9. Tempio di Apollo Sosiano: gradino 50 cm sotto il suolo — quanto 50 — x -478, z -18.4 — Tempio di Apollo Sosiano — tutti gli anni
-10. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -504.4, z 111.8 — Teatro di Marcello — tutti gli anni
-11. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -517.4, z 102.4 — Teatro di Marcello — tutti gli anni
+10. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -503.9, z 118.5 — Teatro di Marcello — tutti gli anni
+11. Teatro di Marcello: gradino 50 cm sotto il suolo — quanto 50 — x -519, z 113.3 — Teatro di Marcello — tutti gli anni
 12. Tempio della Concordia: gradino 27 cm sotto il suolo — quanto 27 — x -68.2, z -34.7 — Fori — tutti gli anni
 13. Horti Sallustiani: gradino 41 cm sotto il suolo — quanto 41 — x 692.6, z -1762.6 — Horti Sallustiani (64 m) — tutti gli anni
 14. San Pietro: gradino 50 cm sotto il suolo — quanto 50 — x -2465, z -1080 — Residenze di papa Simmaco — 410, 550, 800, 852

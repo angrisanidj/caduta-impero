@@ -1415,5 +1415,67 @@ Scritta da un subagente di sola preparazione (16:45-17:20); nessun dato nuovo: o
 - Dell'Odeon: **facciata, ordini, altezza** (nessuna proposta: solo schema dichiarato); **San Pantaleo** sull'asse (ipotesi di Gauthiez, chiesa documentata più tardi).
 - **Interni** di tutti (ambulacri, aule a pilastri, scale, cunei di Balbo, stucco): versione 1.2.
 
+## Marcello, posto e asse (misura del 12 dicembre 2026)
+
+Scritta dal subagente del passo 1 dei teatri (consegna `src/prove/consegne/consegna-teatri-1-marcello-posto-asse.md`) PRIMA di toccare il codice. Lavoro e script in `src/prove/gteatri/t1/` (`misura.mjs`, `conti.mjs`, `conti2.mjs`, `tav2.mjs`; contorni riportati in `contorni.json`). Conversione con la formula di `RM.ll` (`js/base.js` riga 9). Nessuna richiesta in rete: i contorni di OpenStreetMap sono quelli già scaricati l'8 dicembre (`src/prove/ricteatri/dl/osm/balbo.json`, formato dell'interfaccia 0.6, con i nodi), non riscaricati.
+
+**1. Che cosa copre OpenStreetMap.** La via 86217821 («Teatro di Marcello», `building`, `historic=theatre`) ha 26 vertici: 11 stanno sull'arco esterno (vertici 3-13, da (−43,88; 9,00) a (−49,04; 3,15)), gli altri su un lato interno spezzato e irregolare. Copre **solo il tratto in piedi a nord-est**, circa 82° di arco; palazzo Orsini è un contorno a parte (relazione 1689647). La via 123530465 («Area archeologica del Teatro di Marcello», 124 vertici) gira attorno a tutto il recinto; il suo tratto a ovest della parte in piedi (vertici 69-81, da 323° a 353° visti dal centro) segue a zig-zag i resti dell'anello. Nessuno dei due contorni ha un lato sul diametro: da OpenStreetMap l'asse non si legge direttamente.
+
+**2. Cerchio dell'arco in piedi (vertici 3-13), minimi quadrati.**
+
+| Cerchio | Centro | Raggio | Scarto medio | Massimo |
+|---|---|---|---|---|
+| libero | (−49,81; 9,01) | 59,2 m | 0,11 m | 0,17 m |
+| raggio fisso 65 m (centri dei pilastri) | (−50,28; 9,42) | 65 | 0,51 | 0,99 |
+| raggio fisso 66,5 m (faccia esterna, pilastri più semicolonne) | (−50,40; 9,53) | 66,5 | 0,62 | 1,20 |
+| raggio fisso 68 m | (−50,53; 9,64) | 68 | 0,73 | 1,39 |
+
+Su 82° di arco e con un contorno di palazzo (gronde, aggiunte) centro e raggio non si separano: il cerchio libero dà 59 m, che contraddice tutte le misure lette (diametro 129,80 m nel Lexicon, 131 in Vaudoyer 1812, pilastri a 65 m in Vitti e in Ciancio Rossetto). Col raggio delle fonti lo stesso arco dà un centro a **(−50,4..−50,5; 9,5..9,6)**, a 1-2 m dal centro della tav. II, con uno scarto medio di 0,6 m. La voce di oggi (−49,85; 9) era stata messa sul cerchio libero (commento della voce).
+
+**3. Il tratto ovest dell'area archeologica (vertici 69-81).** Visto dal centro della tav. II (−50,6; 9,6) sta a 59,7-66,4 m, senza andamento (l'anello dei pilastri esterni è a 65, quello interno a 57-61); visto dal centro della voce di oggi sta a 53,9-65,8 m, con un andamento di 12 m su 30°: è concentrico al centro della tav. II, non a quello di oggi.
+
+**4. Il cerchio dei pilastri della tav. II di Ciancio Rossetto 2008, rifatto da me** (stessi 25 centri presi a mano il 9 dicembre, `src/prove/ricteatri/dati/v-tav2-gruppi.json`; riporto ricalcolato sui tre spigoli del podio di Apollo, via 182282759: 4,655 px/m, rotazione −1,6°, resti 0,10-0,19 m): 25 pilastri da 352° a 109°, centro **(−50,52; 9,59)**, raggio 64,8 m, scarto medio 0,23 m, massimo 0,88; con nord e barra fissi (−50,76; 9,53), 65,0 m; i soli 16 pilastri pieni (−50,42..−50,66; 9,47..9,53), 63,7-63,9 m, scarto medio 0,11. Torna con la §16.1.
+
+**5. Asse.** OpenStreetMap non dà l'asse: l'arco in piedi è simmetrico rispetto a qualunque retta per il centro, e nessun contorno ha un lato sul diametro. Dai muri di palazzo Orsini (relazione 1689647, giro esterno via 123530506 e cortile via 123530554), ricalcolati da me: 415 m di muro, di cui 302 m con direzione fra 10° e 28° (ridotta a 0-90°), **media pesata 19,9°, scarto tipo 3,8°**; il cortile 18,7°. È un **indizio** (F): nessuna pianta letta dice che il palazzo segua la scena. Le misure vere restano quelle della tav. II (§16.1: pulpito 16,9°, capo est dell'anello 18,6°, letture fra 17 e 21°) e quella dell'utente su Digital Augustan Rome (19°).
+
+**6. Esito e confronto con la voce.**
+
+| | Voce di oggi | Tabella unica (M1, M2) | Questa misura | Scarto misura-tabella |
+|---|---|---|---|---|
+| centro | (−49,85; 9,00) | (−50,6; 9,6) ± 1,5 m | (−50,4..−50,8; 9,5..9,6): arco di OpenStreetMap col raggio delle fonti, tav. II rifatta, area archeologica concentrica | entro 2,1 m |
+| asse | 36,0° | 19° (17-21°) | non misurabile su OpenStreetMap; indizio di palazzo Orsini 19,9° ± 3,8° | 0,9° |
+
+La misura **conferma la tabella entro 3 m e 2°**: si usano i valori della tabella, **centro (−50,6; 9,6), asse 19°, `ry = PI*.8944`** (decisione M7 della sessione principale). **Errore della voce di oggi: 7,5 m a est e 6 m a nord del centro, 9,6 m in tutto** (la riga M2 della tabella dice «9,5 m a ovest»: sono 7,5 m), **e 17° di asse** (36° contro 19°).
+
+**7. Che cosa resta fuori da questo passo e pesa sulla vista.** Il raggio non si tocca qui (consegna: la forma resta): la voce tiene `r:6`, cioè la facciata a 60 m dal centro nuovo, **5 m dentro la linea dei pilastri (65 m)** e, sul tratto in piedi, **6-9 m dentro il contorno di OpenStreetMap** (prima ci stava sopra, perché la voce era posata sul cerchio libero a 59 m). Col raggio a 65 m (riga M3) la facciata tornerebbe sul tratto in piedi entro 1-4 m. Riserva scritta.
+
+**8. Il raggio (seguito dello stesso giorno, riserva 1077).** Che cosa misura `r` nel modello: in `teatroVero` è il piano delle facce degli archi; i piloni (campate profonde 0,24 unità) vanno da `r` a `r − 2,4 m` verso dentro, le semicolonne sporgono fino a `r·1,004 + 0,5 m` e la cornice sta a `r + 0,7 m`. La faccia esterna che si vede, quella che il contorno di OpenStreetMap disegna, è quindi a circa `r + 0,8 m`.
+
+Che cosa si chiede: il tratto in piedi (via 86217821, gli 11 vertici dell'arco, dal 3 al 13 di `contorni.json`) sulla faccia esterna entro 1 m, e la linea dei pilastri a 65 m (64,8 sulla tav. II).
+
+Misura (minimax: il più grande dei 11 scarti, il più piccolo possibile):
+
+| faccia esterna | centro migliore | scarto massimo | pilastri della tav. II attorno a quel centro | centro dal cerchio libero della tav. II |
+|---|---|---|---|---|
+| 66,6 m | (−50,425; 9,560) | 0,97 m | 64,05 ± 0,33 m | 1,0 m |
+| 66,8 m | (−50,440; 9,575) | 0,99 m | 64,22 ± 0,33 m | 0,8 m |
+| **67,0 m** | **(−50,455; 9,595)** | **1,01 m** | **64,43 ± 0,34 m** | **0,65 m** |
+| 67,2 m | (−50,470; 9,610) | 1,02 m | 64,60 ± 0,34 m | 0,5 m |
+| 66,7 m col centro della tabella (−50,6; 9,6) | — | 2,54 m | — | — |
+
+Col centro della tabella nessun raggio mette il tratto in piedi entro 1 m: il contorno di OpenStreetMap è un poco più curvo del cerchio dei pilastri (è il filo del palazzo Orsini sopra gli archi, non solo quello dei piloni). Spostando il centro di 1,5 m (a 0,65 m dal centro libero della tav. II, dentro la tolleranza di ±1,5 m della riga M1) lo scarto massimo scende a 1 m. **Scelta: faccia esterna a 67,0 m, centro (−50,455; 9,595), `r: 6.624`** (archi a 66,2 m; mezzo dei piloni a 65,0 m, quanto la riga M3; semicolonne e cornice a 67,0). Un'altra soluzione, faccia a 65 m col centro a (−50,27; 9,50), mette il tratto in piedi entro 0,94 m e lascia 0,3 m dallo spigolo del portico d'Ottavia del modello, ma porta il centro 2,7 m fuori dal cerchio dei pilastri della tav. II e i piloni a 63 m: scartata.
+
+Scarti punto per punto (m; positivo = il contorno sta fuori dalla faccia del modello):
+
+| vertice | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | max | medio |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HEAD: (−49,85; 9), r 6, faccia 60,7 | −1,04 | −1,20 | −1,21 | −1,09 | −1,05 | −1,32 | −1,41 | −1,47 | −1,23 | −1,34 | −1,63 | 1,63 | 1,27 |
+| passo 1: (−50,6; 9,6), r 6, faccia 60,7 | 6,73 | 7,30 | 7,80 | 8,27 | 8,50 | 8,28 | 8,01 | 7,68 | 7,46 | 6,75 | 5,68 | 8,50 | 7,50 |
+| **ora: (−50,455; 9,595), r 6,624, faccia 67,0** | −0,95 | −0,35 | 0,20 | 0,73 | **1,04** | 0,93 | 0,81 | 0,59 | 0,53 | −0,03 | −0,92 | **1,04** | **0,64** |
+
+Dieci vertici su undici entro 1 m, il settimo a 1,04 m. (Nella HEAD il tratto in piedi stava già a 1-1,6 m perché la voce era posata sul cerchio libero di 59 m; ma centro e asse erano sbagliati di 9,6 m e 17°.) Sulla tav. II rifatta (`src/prove/gteatri/t1/sovrapposta2-zoom.png`) l'arco del modello corre appena fuori dai piloni esterni, il cerchio a 65 m nel mezzo dei piloni, e il capo est del diametro arriva dove finisce l'anello dei pilastri presso il tempio di Giano.
+
+Ciò che il raggio ha portato con sé: **arcate** 41, già così (riga M4: 41 arcate e 42 piloni, quelli d'angolo sul diametro: `teatroVero` lo fa da sé); il passo cresce da 4,6 a 5,08 m con le arcate. **Cavea e orchestra**: `teatroVero` le fa dal raggio (sedili da `rorc` 18,5 m fino al muro dell'ambulacro a `r − 5,5 m`): crescono da sole, nulla resta staccato. **Scena**: era larga 85 m, più le aule di 25 m: col centro nuovo l'aula est entrava nel primo tempio del Foro Olitorio. Accorciata a 77 m con le stesse 11 colonne (`scena:[7.7,2,3], nc:11`): scena e aule fanno 127 m, meno del diametro della facciata (132 m), come nella tav. II, dove la scena sta dentro i capi dell'anello; l'aula est sta ora a 1,2 m dal tempio (riga M11: scena più corta del diametro, aula regia orientale a meno di 2 m dal tempio di Giano; così la riga M11 è fatta anche lei, nella sola lunghezza). Altezze, ordini, attico, profondità della scena, esedra e tempietti: non toccati.
+
 
 
