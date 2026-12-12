@@ -250,3 +250,107 @@ Ordinata per quanto si vede (dalla vista d'insieme, dal centro, da terra). Le st
 - Non provato al gradino «telefono» né ad altre qualità: tutto a `qualita=media`.
 - Le stime delle case sono grossolane; nessuna prova di ciò che succede ai ranghi.
 - Le fonti non sono state lette in questo passo (era escluso): «che cosa c'era davvero» resta tutto da fare.
+
+# Passo 2: case a filo delle vie (prova su tre vie)
+
+12 dicembre 2026, sera. Consegna `src/prove/consegne/consegna-vuoti-2-case-a-filo-delle-vie.md`. Strumenti ed esiti in `src/prove/gvuoti/p2/` (fuori dal repository).
+
+## Stato trovato
+
+- Commit `45fa199`, albero pulito. Nella pagina: `RM.isolati` 2.382 case (`RM.contaCase` 670 + 294 + 626 + 98 + 289 + 405), 23 lotti tolti, 47 vie, 1.026 tratti di vicolo, 193 vasche, 4 case col pezzo di terreno (`RM.caseConPezzo`). Ultima riserva 1123, ultima scheda 170 (riletti in coda ai file). Conteggi di `js/dati.js` non ricontati: il file non si tocca.
+- Termine di confronto: `src/prove/gvuoti/p2/case-prima.json`, le 2.382 case con x, z, w, d, ry, tipo, fm, anno d'abbandono, y (più p1, p2, tipo altomedievale, fato, nucleo, portico, balcone, piede, cumulo, indici nei pacchi).
+
+## La fonte
+
+`src/testi/vita-roma-fonti.md`, «Le case, riviste sulle fonti e sulle fotografie (3 dicembre 2026)»: «nella pianta marmorea le botteghe stanno in file fitte, un vano accanto all'altro, e i blocchi arrivano fino alla via» (Forma Urbis, frammenti della Crypta Balbi e del Macellum Liviae); nella tabella «Pianta: isolato pieno fino alla via, vicoli stretti fra i blocchi», probabile per la pianta, schema per le misure; Ostia, Caseggiato di Diana: «botteghe con retrobottega lungo le vie»; Smith, «Taberna»: dopo l'editto di Domiziano le botteghe stanno dentro il filo delle case; Tacito, Annali XV 43 (già nel commento di `js/citta.js`): portici sul fronte dei caseggiati. La sezione sostiene la casa a filo della via con le botteghe sulla fronte; NON dice la profondità dei corpi né la loro altezza: schema.
+
+## 1. Misura prima (anno 300, ogni 5 m, sui due lati)
+
+Dal ciglio della via (mezza larghezza del nastro, 8 m dall'asse, marciapiede compreso) verso fuori, fino alla prima cosa che si incontra (casa presente, portico di casa, vicolo, altra via, piazza, zona di monumento presente, horti, acquedotto, fiume, mura). «Sinistra» e «destra» per chi va dal primo punto della via (dal centro verso la porta per Alta Semita e Appia, dal Tevere verso porta Aurelia per l'Aurelia). Pendio: metri di via dove dentro la fascia il suolo sale o scende di oltre 10 m. Esito: `p2/esiti/misura-vie.json`, riassunto con `p2/riassunto.mjs`.
+
+| via (strada) | tratto dentro le mura | lato | fascia mediana | 0-5 m | 5-15 | 15-30 | 30-50 | oltre 50 | prima cosa incontrata (metri di via) | pendio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Alta Semita (6) | 1.530 m | sinistra (sud-ovest) | 36 m | 255 | 215 | 220 | 245 | 595 | casa 420, nulla entro 80 m 355, horti 245, vicolo 170, zona di Diocleziano 165, portico di casa 125, altra via 25, mura 25 | 120 m |
+| Alta Semita (6) | | destra (nord-est) | 32 m | 325 | 175 | 215 | 280 | 535 | casa 590, zona di Diocleziano 405, nulla 190, portico 135, vicolo 105, altra via 100, mura 5 | 35 m |
+| Aurelia in Trastevere (3) | 1.475 m | sinistra (sud) | 26 m | 220 | 245 | 365 | 340 | 305 | casa 675, portico 305, vicolo 275, nulla 85, mura 70, fuori le mura 55, altra via 10 | 0 |
+| Aurelia in Trastevere (3) | | destra (nord) | 47 m | 100 | 80 | 265 | 320 | 710 | fiume 345, casa 330, nulla 310, acquedotto 240, portico 135, vicolo 80, altra via 35 | 220 m |
+| Appia dentro porta (1) | 2.250 m | sinistra (est) | 33 m | 325 | 300 | 320 | 700 | 605 | casa 1.205, portico 275, vicolo 255, nulla 215, zona del Colosseo 125, altra via 100, acquedotto 50, zona del sepolcro degli Scipioni 20, mura 5 | 75 m |
+| Appia dentro porta (1) | | destra (ovest) | 39 m | 350 | 300 | 340 | 270 | 990 | casa 660, nulla 445, zona di Caracalla 360, portico 230, vicolo 145, acquedotto 140, zone del Palatino, del Settizodio, della Domus Augustana e libere 260, altra via 5, mura 5 | 225 m |
+
+Che cosa c'è nella fascia: quasi sempre terra nuda; dove la prima cosa è un vicolo, il vicolo attraversa la fascia e arriva alla via (va lasciato passare); dove è un portico, la casa ha già il portico verso la via (la fascia è di 0-5 m e non si tocca). Nessuna delle tre vie ha impedimenti che la escludano; le parti che non si possono riempire sono note prima: Alta Semita lungo gli horti Sallustiani e il cantiere di Diocleziano (che nel 300 è zona di monumento), Aurelia lungo il fiume e sotto l'acquedotto di Trastevere, Appia lungo Caracalla, il Palatino e il Settizodio.
+
+## 2. Il meccanismo (in `js/citta.js`)
+
+- In testa al blocco, subito dopo `RM.caseConPezzo=RM.ripianiCase(...)`: `FRONTI_ACCESE` (la costante che spegne tutto: a `false` nessuna riga nuova gira e la pagina è quella di prima) e `FRONTI_VIE=[6,3,1]` (indici di `RM.STRADE`). `CASE_BASE` tiene le case di prima; `RM.caseFronte` dice quante ne sono nate.
+- Per ogni via e lato si cammina lungo l'asse: a ogni passo si prova un corpo con la fronte parallela alla via, la faccia a 3,6 m dal ciglio (lo stesso margine minimo delle case di prima, così il portico, quando c'è, si ferma a 0,6 m dal marciapiede come per le altre), fronte da 45 a 20 m e profondità da 20 a 8 m, il più grande che entra; poi un vicolo di 2,5-3,5 m (la fonte: almeno 2,5 m fra due case) e il corpo dopo. Se non entra niente si va avanti di 5 m.
+- Un corpo non nasce se: tocca la carreggiata di una via qualunque (`sullaVia`); sta a meno di 2,5 m da una casa di prima (col suo portico) o da un'altra nuova (`vicine`, `tocca`); copre la corsa di un vicolo che dalle case di prima va alla via (`suVicolo`: le stesse corse di `RM.vicoli`, con i tratti tolti, allungate di un lotto e mezzo ai capi, 4,5 m per parte); un suo punto cade fuori dalle mura o a meno di 20 m dalle mura, a meno di 75 m dal fiume, a meno di 7 m dalla zona di un monumento (anche futuro o tardo: davanti agli ingressi resta la via), negli horti, sotto un acquedotto o su un posto di `SENZA_CASE` (`puntoOk`); il suolo sotto sale di più di 10 m; dopo la posa sul pendio (`posaPendio`, il conto delle case di prima messo in una funzione con nome) la casa sarebbe ristretta o avrebbe più di 8,5 m di muro sotto la soglia (lì non c'è il terrazzo di `ripianiCase`).
+- Specie: le forme 0 e 2 (insula a due corpi, a padiglione) se alte 10,5-14 m, le forme basse 4 e 5 sotto; con le botteghe della trama sulla fronte come le altre. Numeri a caso da un filo loro (`semePosto` col posto e la via). Rango (p1, p2, k, k1), tenuta (sfasa, sorte) e rudere dalla casa di prima più vicina (`daCasa`): sono lasciate nello stesso anno e cadono allo stesso modo; poi passano per gli stessi conti delle altre (portici, incendi, orti, cave, rinascita altomedievale e nuclei, balconi, macerie), entrano negli stessi pacchi (nessun disegno in più) e non hanno regione per forni e fontane (`reg:-1`, `regF` vera).
+- Ritocchi a valle, solo per loro: `quanteVilla` conta i lotti abitati su `CASE_BASE` (i nuclei lontani non cambiano); `RM.vicoli` le conosce come ostacolo (un vicolo si ferma contro di loro) ma non fa vicoli fra loro; gli alberi delle case si danno anche a loro in coda alle liste (gli alberi di prima restano al loro posto nei pacchi); il piano dell'incolto e dell'orto è grande quanto il loro corpo e non il lotto quadrato di 56 m, che usciva sulla via (visto nelle vedute da terra dell'800 alla prima prova e corretto).
+
+## 3. Acceso: case nate e terreno coperto
+
+- Case nate: 135 (Alta Semita 21 a sinistra e 18 a destra, Aurelia 15 e 22, Appia 29 e 30); le case sono 2.517. Forme: 0 e 2 per tre quarti, 4 e 5 il resto; un centinaio col portico.
+- Le 2.382 di prima: confrontate riga per riga con `src/prove/gvuoti/p2/case-prima.json` (x, z, w, d, ry, tipo, forma, anno d'abbandono, y, p1, p2, anno altomedievale, rinascita, fato, nucleo, portico, balcone, piede, cumulo, indici nei pacchi): 0 righe diverse. Uguali anche lotti tolti (23), case col pezzo di terreno (4), tratti di vicolo (1.026), celle delle piazze (3.336), vasche (193, stesse per regione), casette dei nuclei per l'800 (`quanteVilla`), vie (47). I triangoli dei vicoli salgono da 14.996 a 15.050: alcuni vicoli si fermano contro una casa nuova.
+- Lungo le vie, dove la fascia arriva a una casa o al nulla (non dove la ferma un monumento, gli horti, il fiume, un acquedotto o un vicolo che arriva alla via), metri di via con una casa entro 6 m dal ciglio: Alta Semita sinistra da 4% a 76%, destra da 4% a 67%; Aurelia sinistra da 9% a 56%, destra da 6% a 64%; Appia sinistra da 8% a 65%, destra da 9% a 69%; in tutto 66%. Il resto: strisce di 6-15 m fra la via e le case di prima (troppo strette per un corpo di 8 m col vicolo dietro), i vicoli lasciati liberi e i pendii.
+- Ettari (griglia del passo 1, dentro le mura): nel 300 il terreno nudo scende da 551,9 a 544,5 ha, le case abitate salgono da 392,4 a 399,8 ha; le macchie nude da mezzo ettaro in su da 222,0 a 215,5 ha. Nell'800 il nudo da 585,7 a 578,3 ha, le case lasciate da 355,5 a 362,0 ha. Nessun'altra classe cambia. Nella fascia da 11 a 40 m dall'asse, nel 300: Alta Semita nudo da 6,6 a 4,3 ha, Aurelia da 6,1 a 4,2, Appia da 10,2 a 7,0; nell'800: 7,7 a 5,3, 6,2 a 4,3, 10,3 a 7,1. Per regione non si dà: la tabella del passo 1 si divide per regione col centro della cella e il cambio sta tutto in strisce di 10-20 m lungo tre vie (esiti in `p2/esiti-dopo/misura.json`).
+
+Nota ai punti 2 e 3: le cifre sopra sono della prova con tutte e tre le vie accese. Dopo il punto 6 (collaudo) e il punto 7 (peso) sono stati aggiunti tre ritocchi e restano accese SOLO l'Alta Semita (si veda «Esito» in fondo): `suMonumento` (le case nuove stanno fuori dall'impronta vera dei monumenti, misurata sulle loro maglie come fa il collaudo: tre case dell'Appia stavano sulle sostruzioni del Palatino verso la via di San Gregorio); `fato` e `fuoco` presi dalla casa di prima più vicina (prima una casa nuova lasciata nel 359 restava guscio alto e nel 410 accendeva un tipo di rovina che la veduta d'insieme non disegnava: un disegno in più); il conto è stato reso più svelto (prova del corpo più piccolo prima degli altri, punti provati una volta sola).
+
+## 4. Vedute (prima: copia di `45fa199` sulla porta 8782; dopo: albero di lavoro sulla 8780; stesse camere; fogli affiancati in `src/prove/gvuoti/p2/fogli/`, una riga per immagine, tutte aperte e guardate)
+
+Con le tre vie accese:
+- `as-terra-300` (Alta Semita da terra, verso nord-est): prima una fascia di sabbia di 20-30 m a sinistra e a destra fino alle insulae arretrate; dopo le case a filo, col portico a destra e a sinistra, la via si legge come una strada fra due fronti continue; a sinistra un vicolo fra due corpi.
+- `as-alto-300` (dall'alto): una fila di corpi lunghi lungo i due lati, girati sulla via e non sulla griglia; la fila è regolare (stessa altezza e stesso passo in vista: «stampino» leggero).
+- `as-terra-800`: prima prato e sterrato; dopo ruderi bassi e muri verdi d'edera ai due lati, come le rovine vicine; un albero nuovo a sinistra. Nella stesura finale (fato della casa vicina) i ruderi sono più bassi.
+- `as-alto-800`: dopo, la fila dei ruderi lungo la via, bassi, con orti e una vigna fra i monconi, come i lotti vicini.
+- `au-terra-300` (Aurelia dal ponte verso porta Settimiana): prima una piazza di sabbia; dopo un'insula col frontone sull'angolo della via e una fronte di portici a destra.
+- `au-alto-300`: le case nuove riempiono la riva sud della via; a nord il fiume e l'acquedotto restano liberi.
+- `au-terra-800`: alla prima prova il piano dell'incolto (quadrato di 56 m) usciva sulla via come una lastra più chiara: corretto; resta un rudere lungo e basso coperto d'edera che da terra si legge come una siepe verde scura (riserva 1127).
+- `au-alto-800`: i ruderi nuovi si confondono con le rovine vicine.
+- `ap-terra-300` (Appia sotto l'arco dell'Antoniniano verso nord): prima a sinistra sabbia e un muro; dopo due fronti d'insula a filo, col portico, fino al Settizodio.
+- `ap-alto-300` e `ap-alto2-300`: file di corpi lungo i due lati; davanti a Caracalla, al Palatino e al Settizodio niente (zone e impronte).
+- `ap-terra-800`: due ruderi lunghi d'edera ai lati della via, verde scuro uniforme (riserva 1127).
+- `ap-alto-800`, `ap-alto2-800`: ruderi bassi e una casa altomedievale con recinto presso San Sisto Vecchio.
+- `insieme-300`, `insieme-800`: da lontano l'Appia dal Circo Massimo verso sud ora è orlata di case; nell'800 il cambio si vede appena.
+Cercati e non trovati: case sulla carreggiata o sul marciapiede, sospese o sepolte sul pendio, dentro monumenti o portici, tetti storti. Visto e corretto: il piano dell'orto e dell'incolto sulla via. Non guardati da vicino: ogni capo di vicolo tagliato (i triangoli dei vicoli crescono di 14 con la sola Alta Semita: qualche vicolo si ferma contro una casa nuova).
+
+Stesura finale (solo Alta Semita): rifatte `as-terra-300`, `as-alto-300`, `as-terra-800`, `as-alto-800`, `insieme-300`, `insieme-800`: come sopra; nell'800 i ruderi nuovi sono bassi, con orti e una vigna, e si leggono come quelli dei lotti vicini.
+
+## 5. Dipendenze
+
+- Vicoli: 1.026 tratti come prima; triangoli da 14.996 a 15.010 (solo Alta Semita; 15.050 con tre vie).
+- Piazze: 3.336 celle, uguali. Vasche: 193, uguali per regione. Forni e fontane di `js/vita.js` scelgono per regione (`b.reg`): le case nuove hanno `reg:-1` e non entrano; `js/vita.js` non è stato toccato.
+- Portici: 32 case nuove col portico (lungo l'Alta Semita, larga 16 m, come le altre). Balconi: 4. Ombre: le case nuove stanno nei pacchi di sempre.
+- Nuclei: `quanteVilla` conta su `CASE_BASE`: le casette dei nuclei per anno restano quelle di prima; nessuna casa nuova dell'Alta Semita ha un nucleo.
+- Gente: la classe `gente` del collaudo cambia di +4, +1, −3, +14, −3, +7 negli anni 235, 300, 410, 550, 800, 852.
+- Scene delle tappe: tabella `FILI` riletta (`p1a.mjs fili pc` e `fili tel`): identica. Nessuna figura delle undici scene accese (dal 274 all'852) cade dentro una casa nuova (controllato per posizione; le scene fatte di una maglia sola, come quella del 410, solo per il centro).
+- Fumo e luci: `pPos` è grande quanto le case; nessuna prova a parte.
+- Palatino (`CASE_PAL`, `PIANTA_REG`): l'Alta Semita non vi passa; per l'Appia è servita `suMonumento`.
+
+## 6. Collaudo (`node src/collaudo/gira.mjs`, completo)
+
+- Costante spenta (rifatto alla fine, col codice finale): nessuna classe cambiata; disegni e triangoli identici alla base in tutti e sei gli anni (es. 300: 239 disegni, 2.081.872 triangoli; 800: 270 e 3.054.068); 2.382 case identiche riga per riga.
+- Tre vie accese, prima stesura: `ingombri.case` +3 in tutti gli anni (le tre case sulle sostruzioni del Palatino: corrette con `suMonumento`); poi nessuna classe peggiorata salvo `gente`.
+- Solo Alta Semita, stesura finale: nessuna classe peggiorata; `gente` come al punto 5; `appoggio.*`, `ingombri.*`, `strade.*`, `ingressi.*` uguali alla base.
+
+## 7. Peso (veduta d'insieme del collaudo)
+
+| vie accese | 235 | 300 | 410 | 550 | 800 | 852 |
+|---|---|---|---|---|---|---|
+| tre (prima stesura) | +0,7% | +0,5% | +0,3%, +1 disegno | +0,9% | +1,1% | +1,1% |
+| tre (con `suMonumento`) | +0,6% | +0,5% | +0,3%, +1 disegno | +0,9% | +1,0%, +2 disegni, +1 programma adoperato | +1,0% |
+| Alta Semita e Aurelia (fato e fuoco della vicina) | +0,3% | +0,2% | +0,2% | +0,5% | +0,6%, +2 disegni, +1 programma adoperato | +0,6% |
+| sola Aurelia | +0,1% | +0,1% | +0,1% | +0,2% | +0,3%, +2 disegni, +1 programma adoperato | +0,3% |
+| **sola Alta Semita (finale)** | +0,1% (+2.402) | +0,1% (+1.842) | +0,1% (+2.154) | +0,3% (+8.511) | +0,3% (+9.447) | +0,3% (+9.447) |
+
+Disegni e programmi: con la sola Alta Semita +0 in tutti gli anni (programmi 88). I due disegni dell'800 vengono da una casetta altomedievale nata su una casa nuova dell'Aurelia, di un tipo che nella veduta d'insieme dell'800 non c'era (tre materiali: due disegni e un programma). Triangoli delle case al gradino «telefono» (tutte le istanze della città, senza camera), sola Alta Semita: 300 da 316.514 a 320.590 (+4.076), 800 da 729.987 a 737.088 (+7.101); a «media» +6.676 e +9.433. All'apertura il meccanismo costa 114 ms al PC con la sola Alta Semita (di cui 70 per le impronte dei monumenti), circa 260 ms con tre vie.
+Asticella: triangoli +1% nel 300 e +0,5% nell'800, disegni e programmi +0. Con tre vie l'800 sta a +1,0% e ha due disegni in più; con due vie +0,6% e due disegni; la sola Alta Semita la rispetta. Per la regola della consegna («fermati alla via che lo rispetta») restano accese solo le case dell'Alta Semita; Aurelia e Appia sono provate e spente (`FRONTI_VIE=[6]`).
+
+## 8. Testi
+
+Il piede della pagina dice già che il modello genera gli isolati e che le singole case sono un'ipotesi («delle singole case che il modello mostra nei quartieri abitati o in rovina»; «Il modello genera gli isolati…»). Non serve una frase nuova; se si vuole dire il passo, una frase proposta (non scritta): «Lungo l'Alta Semita le case arrivano fino alla via, come nei frammenti della pianta marmorea; misure, altezze e passo dei vicoli sono uno schema.»
+
+## Esito
+
+- Acceso: `FRONTI_ACCESE=true`, `FRONTI_VIE=[6]`: 39 case nuove lungo l'Alta Semita (21 a sinistra, 18 a destra), case 2.421; le 2.382 di prima identiche riga per riga. Fronte con una casa entro 6 m dal ciglio, dove nulla lo impedisce: sinistra da 4% a 76%, destra da 4% a 67%. Nel 300 il nudo dentro le mura scende da 551,9 a 549,5 ha (fascia da 11 a 40 m dall'asse: da 6,6 a 4,3 ha); nell'800 da 585,7 a 583,3 ha (fascia: 7,7 a 5,3).
+- Provate e spente per il peso: Aurelia in Trastevere e Appia dentro porta (37 e 55 case con le stesse regole). Per accenderle bisogna prima togliere i due disegni dell'800 (la casetta altomedievale di tipo nuovo) e stare entro il mezzo punto di triangoli nell'800.

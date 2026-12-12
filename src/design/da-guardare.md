@@ -1434,6 +1434,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: in ombra le colonne si leggono come pilastri fra riquadri scuri (riserva 1122); dietro il tempio il muro pieno è più largo del podio (1122); la quota del tetto non è quella della scena come vorrebbe Vitruvio (1121); nell'852 il verde ha cambiato posto e in lontananza, verso sud-ovest, compare un'asta verdastra non identificata (1123).
 - **Non provato**: iPhone vero; banco dei tempi; collaudo completo (solo `--svelto`); tabella `FILI` delle scene; `--foto`.
 
+## 171. Le case a filo delle vie, prova sull'Alta Semita (12 dicembre, sera)
+
+- **Che cosa è cambiato**: lungo l'Alta Semita, dentro le mura, fra la via e le case c'era una fascia di sabbia di 20-40 m. Ora 39 case nuove, lunghe e strette, stanno a filo della via, girate su di lei, con le botteghe sulla fronte e, quasi tutte, il portico; fra l'una e l'altra un vicolo di 2,5-3,5 m. La fonte (la pianta marmorea, Ostia) dice che i blocchi arrivavano fino alla via; misure e altezze sono uno schema. Negli anni tardi diventano ruderi bassi come le case vicine. Le altre case della città non sono cambiate. Aurelia in Trastevere e Appia sono state provate e spente: costavano troppo nella veduta dell'800.
+- **Dove guardare**: nel 300 da terra lungo l'Alta Semita, dal Quirinale verso porta Collina, e dall'alto; nell'800 le stesse vedute (ruderi, orti, una vigna); l'incrocio presso Santa Susanna e il tratto lungo gli horti Sallustiani (lì la fascia resta nuda, apposta).
+- **Non a posto**: dove fra la via e le case di prima restano 6-15 m la fascia resta nuda (riserva 1125); dall'alto la fila è regolare, un po' a stampino (1126); qualche vicolo ora si ferma contro una casa nuova (1129); sull'Aurelia e sull'Appia i ruderi lunghi d'edera si leggevano come siepi (1127, vie spente).
+- **Non provato**: iPhone vero; banco dei tempi; `--foto`; il tempo d'apertura sul telefono (al PC 114 ms in più).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
