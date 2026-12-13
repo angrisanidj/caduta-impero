@@ -456,7 +456,7 @@ Controlli della sessione principale: diff letto riga per riga; case identiche a 
 
 Voto di Pompeo fermo a 4 (7 / 4 / 7 / 4): alzato, tetto, larghezza e boschetto sono uno schema senza fonte. Non a posto: riserve 1142-1147 (alzato a schema; posto sul portico del modello e non su Lanciani; colonne a cinque facce; zoccolo alto 3,8 m verso est; boschetto a schema con un vuoto di 70 m presso la casa n. 52, senza prato né belve; l'incendio del 247 non si vede e alcune macchie d'edera di Pompeo hanno cambiato posto). Non provato: telefono vero, tempi per fotogramma, notte, anni di mezzo. REGOLA confermata: dopo un cambio a un monumento la tabella delle case a filo si ricalcola e si confronta; se è uguale si cambia solo la firma.
 
-## 13 dicembre 2026, ore 03:20: VUOTI, passo 5a: l'AREA CAPITOLINA, sola ricerca (nessun file della pagina toccato)
+## 13 dicembre 2026, ore 02:55: VUOTI, passo 5a: l'AREA CAPITOLINA, sola ricerca (nessun file della pagina toccato)
 
 L'utente: «cercala per bene». Fascicolo nuovo `src/testi/dossier/area-capitolina.md` (sezioni nell'ordine 1, 3, 2, 4, 5, 6, 7), consegna `src/prove/consegne/consegna-vuoti-5a-area-capitolina-ricerca.md`, lavoro in `src/prove/gvuoti/p7/` (fonti scaricate, script, carte).
 
@@ -467,3 +467,20 @@ L'utente: «cercala per bene». Fascicolo nuovo `src/testi/dossier/area-capitoli
 - BUCHI (riserve 1149-1154; la 1140 resta aperta, «da costruire»): del recinto ha un resto solo il lato est; dei portici non si conoscono posto, misure, ordine, copertura; nessuna fonte letta parla del recinto dopo il 69-80 d.C. (gli stati tardi sarebbero scelte nostre); Fides divergente; la parte sud di Richardson contraddice Jordan e non si costruisce. DA FAR APRIRE ALL'UTENTE (elenco in coda al fascicolo): frammento 499 della pianta marmorea (Stanford), Mura Sommella 2009 (Academia), Coarelli in prestito, LTUR, il piano di Matzat (Heidelberg), *BullCom* 1875 pp. 184-187.
 
 La costruzione NON è lanciata: prima l'utente vede i buchi.
+
+## 13 dicembre 2026, ore 03:30: TERME, GIRO 3, passo 3.6: COSTANTINO DA VICINO (versione 20261213-0330)
+
+Costruito da un subagente su consegna (`src/prove/consegne/consegna-terme-3-6-costantino-vicino.md`), passi e ritagli in `src/prove/gterme/g3z/`, sezione nuova in coda a `src/testi/dossier/terme-e-vie.md`. Riserve 1058 e 1059 aggiornate, nuove 1155-1160; scheda 176.
+
+Fonti GUARDATE dal subagente: Palladio (Bertotti Scamozzi), tav. XV intera e la sezione d ingrandita, tarata sulla luce «12½» piedi; tav. XIV, fogli 91 e 92; Lanciani tavole 16 e 22. Ne esce: il semicerchio è un giro di arcate NUDO (un muro solo, cima piana, nessun portico dietro), con 22 pilastri e 23 luci e la luce di mezzo sull'asse; la chiave degli archi a 6,9 m e la cima a 8,6 (il fascicolo diceva 7,5-8: rimisurato); le «sale ai capi» sono le sale D e K agli angoli del corpo, con K aperta verso l'asse da tre luci fra quattro colonne, e un cortile in mezzo; la stanza in fondo è una U fuori dalle arcate con la porta verso fuori; ogni abside della rotonda B ha cinque colonne sull'orlo.
+
+Tutto in `corpoCostantino` (`js/monumenti.js`), posti e misure in pianta della tabella non toccati:
+- il giro di arcate: 22 pilastri (`B.scatola` girate) e 23 archi con la luce aperta, intradosso e pennacchi (funzione locale `sulGiro`; le cifre di Palladio sul raggio di 50 m tornano entro l'1%); lo spessore, 1,5 m, è a occhio; la stanza a U in fondo, 11,6 x 10,4 m, alta 11,8;
+- la fronte nord: via la fascia bassa; due sale d'angolo alte 16 m (`XK` 3,8: il muro interno dal gambo dei pilastri a T di Lanciani, a occhio), tre archi e quattro colonne di 12,4 m con la trabeazione e tre frontoncini verso l'asse, cortile lastricato in mezzo e ingresso sul fondo;
+- la rotonda B: per ogni abside muro curvo, cinque colonne, trabeazione curva, mezza cupola fino a 16,2 m; quattro piloni fra le absidi (schema);
+- il corpo: sale laterali a 17 m (`H` 1,7); sala centrale con tre tetti, uno per crociera, e finestroni a mezzaluna (funzione locale `lunette`, come in `corpoDiocleziano`), tre per lato e uno sulla testata nord.
+Scheda e `CERTEZZA` riscritte (che cosa è di Palladio, che cosa di Lanciani, che cosa è schema; i tre archi di Wyngaerde «potrebbero essere questi, ma non è sicuro»). `js/citta.js`: firma attesa della tabella delle case a filo ora 3275700283 (tabella ricalcolata identica).
+
+Controlli della sessione principale: diff letto riga per riga; `node --check`, commenti 7; case identiche per impronta (2.421, e 2.885 con tutte le vie); `FILI` identica al PC e nel modo telefono; vedute mie nel 320 e nell'852 (dall'alto da nord e da sud: arcate aperte, sale d'angolo, absidi a colonne; nell'852 in piedi, nulla di nero né di sospeso) e i confronti affiancati del subagente; collaudo completo: nessuna classe peggiorata, `facce.monumenti` −1 nell'800 e nell'852, disegni +0, programmi 88, triangoli +0,0-0,1%. Voce: da 3.882 a 6.118 triangoli al PC, da 3.232 a 4.574 nel modo telefono (in `da-recuperare.md`). Base rifatta.
+
+Voto: fonti 6 / vicino 5 (era 4) / lontano 6 (era 5) / rovina 4: resta 4, lo tiene «rovina» (riserva 1062: per far cadere qualcosa prima dell'852 serve una fonte con una data). Non a posto: la stanza a U esce 10 m oltre il semicerchio di Lanciani (1157); spessori e muro interno delle sale d'angolo a occhio (1155, 1156); le colonne delle absidi non hanno il numero di fila e negli anni tardi non ne cade nessuna (1158); mancano il colonnato sud di Palladio, le colonne sui piloni e il dorso a gradoni (1159, 1160); nell'852 un albero cresce nel cortile davanti alle colonne della sala K est; sala tonda, rotonde e fianchi restano blocchi. Non provato: telefono vero, tempi per fotogramma, notte, la tappa guardata come tappa. LEZIONE: due vedute «da terra» a sud delle terme finiscono dentro la scarpata del ripiano: lì si guarda a quota fissa, non a metri dal suolo.

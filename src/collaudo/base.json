@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T01:17:40.851Z",
- "commit": "0f6b869",
- "costruzione_ms": 28756,
+ "quando": "2026-12-13T02:30:48.121Z",
+ "commit": "81defeb",
+ "costruzione_ms": 28899,
  "anni": {
   "235": {
    "anno": 235,
@@ -1629,7 +1629,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -1771,7 +1771,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -1876,7 +1876,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -2338,7 +2338,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -3974,7 +3974,7 @@
        "z": -446.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (161 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -3982,7 +3982,7 @@
        "z": -476.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (134 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 2,
@@ -4030,7 +4030,7 @@
        "z": -467.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (141 m)"
+       "dove": "Terme di Costantino (139 m)"
       },
       {
        "punti": 1,
@@ -4062,7 +4062,7 @@
        "z": -466.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (143 m)"
+       "dove": "Terme di Costantino (141 m)"
       },
       {
        "punti": 1,
@@ -4070,7 +4070,7 @@
        "z": -587.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (80 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
@@ -4078,7 +4078,7 @@
        "z": -602.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (83 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4086,7 +4086,7 @@
        "z": -674.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (118 m)"
+       "dove": "Terme di Costantino (115 m)"
       }
      ],
      "tuttiCasi": [
@@ -4136,7 +4136,7 @@
        "z": -446.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (161 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -4144,7 +4144,7 @@
        "z": -476.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (134 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 2,
@@ -4192,7 +4192,7 @@
        "z": -467.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (141 m)"
+       "dove": "Terme di Costantino (139 m)"
       },
       {
        "punti": 1,
@@ -4224,7 +4224,7 @@
        "z": -466.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (143 m)"
+       "dove": "Terme di Costantino (141 m)"
       },
       {
        "punti": 1,
@@ -4232,7 +4232,7 @@
        "z": -587.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (80 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
@@ -4240,7 +4240,7 @@
        "z": -602.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (83 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -4248,7 +4248,7 @@
        "z": -674.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (118 m)"
+       "dove": "Terme di Costantino (115 m)"
       },
       {
        "punti": 1,
@@ -4256,7 +4256,7 @@
        "z": -722.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (162 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -4264,7 +4264,7 @@
        "z": -846.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (299 m)"
+       "dove": "Terme di Costantino (296 m)"
       },
       {
        "punti": 2,
@@ -4272,7 +4272,7 @@
        "z": -674.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (124 m)"
+       "dove": "Terme di Costantino (121 m)"
       },
       {
        "punti": 1,
@@ -4280,7 +4280,7 @@
        "z": -773.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (218 m)"
+       "dove": "Terme di Costantino (216 m)"
       },
       {
        "punti": 1,
@@ -4288,7 +4288,7 @@
        "z": -791.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (239 m)"
+       "dove": "Terme di Costantino (237 m)"
       },
       {
        "punti": 1,
@@ -4296,7 +4296,7 @@
        "z": -731.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (178 m)"
+       "dove": "Terme di Costantino (176 m)"
       },
       {
        "punti": 1,
@@ -4304,7 +4304,7 @@
        "z": -787.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (230 m)"
+       "dove": "Terme di Costantino (227 m)"
       },
       {
        "punti": 1,
@@ -4312,7 +4312,7 @@
        "z": -882,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (336 m)"
+       "dove": "Terme di Costantino (334 m)"
       },
       {
        "punti": 1,
@@ -4320,7 +4320,7 @@
        "z": -742.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (188 m)"
+       "dove": "Terme di Costantino (186 m)"
       },
       {
        "punti": 1,
@@ -5280,7 +5280,7 @@
        "z": -682.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (126 m)"
+       "dove": "Terme di Costantino (123 m)"
       },
       {
        "punti": 1,
@@ -5288,7 +5288,7 @@
        "z": -690.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (139 m)"
+       "dove": "Terme di Costantino (137 m)"
       },
       {
        "punti": 1,
@@ -5296,7 +5296,7 @@
        "z": -663.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (113 m)"
+       "dove": "Terme di Costantino (110 m)"
       },
       {
        "punti": 1,
@@ -5304,7 +5304,7 @@
        "z": -651,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (100 m)"
+       "dove": "Terme di Costantino (98 m)"
       },
       {
        "punti": 1,
@@ -5312,7 +5312,7 @@
        "z": -780.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (223 m)"
+       "dove": "Terme di Costantino (220 m)"
       },
       {
        "punti": 1,
@@ -5320,7 +5320,7 @@
        "z": -854.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (308 m)"
+       "dove": "Terme di Costantino (305 m)"
       },
       {
        "punti": 1,
@@ -5328,7 +5328,7 @@
        "z": -729,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (174 m)"
+       "dove": "Terme di Costantino (171 m)"
       },
       {
        "punti": 1,
@@ -5336,7 +5336,7 @@
        "z": -878.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (336 m)"
+       "dove": "Terme di Costantino (333 m)"
       },
       {
        "punti": 2,
@@ -5344,7 +5344,7 @@
        "z": -808.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (254 m)"
+       "dove": "Terme di Costantino (251 m)"
       },
       {
        "punti": 1,
@@ -5352,7 +5352,7 @@
        "z": -896.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (354 m)"
+       "dove": "Terme di Costantino (353 m)"
       },
       {
        "punti": 1,
@@ -5360,7 +5360,7 @@
        "z": -809,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (256 m)"
+       "dove": "Terme di Costantino (254 m)"
       },
       {
        "punti": 1,
@@ -5888,7 +5888,7 @@
        "z": -845,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (296 m)"
+       "dove": "Terme di Costantino (293 m)"
       },
       {
        "punti": 1,
@@ -6000,7 +6000,7 @@
        "z": -773.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (217 m)"
+       "dove": "Terme di Costantino (215 m)"
       },
       {
        "punti": 1,
@@ -6112,7 +6112,7 @@
        "z": -669.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (116 m)"
+       "dove": "Terme di Costantino (113 m)"
       },
       {
        "punti": 1,
@@ -6192,7 +6192,7 @@
        "z": -838.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (286 m)"
+       "dove": "Terme di Costantino (283 m)"
       },
       {
        "punti": 1,
@@ -6376,7 +6376,7 @@
        "z": -885.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (340 m)"
+       "dove": "Terme di Costantino (338 m)"
       },
       {
        "punti": 1,
@@ -6392,7 +6392,7 @@
        "z": -793.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (242 m)"
+       "dove": "Terme di Costantino (240 m)"
       },
       {
        "punti": 1,
@@ -6400,7 +6400,7 @@
        "z": -624.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (88 m)"
+       "dove": "Terme di Costantino (85 m)"
       },
       {
        "punti": 1,
@@ -6464,7 +6464,7 @@
        "z": -777.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (218 m)"
+       "dove": "Terme di Costantino (215 m)"
       },
       {
        "punti": 1,
@@ -6576,7 +6576,7 @@
        "z": -713.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (160 m)"
+       "dove": "Terme di Costantino (158 m)"
       },
       {
        "punti": 1,
@@ -6624,7 +6624,7 @@
        "z": -444.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (163 m)"
+       "dove": "Terme di Costantino (160 m)"
       },
       {
        "punti": 1,
@@ -6648,7 +6648,7 @@
        "z": -831.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (280 m)"
+       "dove": "Terme di Costantino (278 m)"
       },
       {
        "punti": 1,
@@ -6760,7 +6760,7 @@
        "z": -747.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (188 m)"
+       "dove": "Terme di Costantino (186 m)"
       },
       {
        "punti": 1,
@@ -6808,7 +6808,7 @@
        "z": -503.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (112 m)"
+       "dove": "Terme di Costantino (109 m)"
       },
       {
        "punti": 1,
@@ -6880,7 +6880,7 @@
        "z": -425.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (181 m)"
+       "dove": "Terme di Costantino (178 m)"
       },
       {
        "punti": 1,
@@ -6960,7 +6960,7 @@
        "z": -583,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (79 m)"
+       "dove": "Terme di Costantino (76 m)"
       },
       {
        "punti": 1,
@@ -7032,7 +7032,7 @@
        "z": -733,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (174 m)"
+       "dove": "Terme di Costantino (171 m)"
       },
       {
        "punti": 1,
@@ -7316,16 +7316,16 @@
     }
    },
    "tempi": {
-    "prepara": 1174,
-    "strade": 644,
-    "piani": 212,
-    "acquedotti": 18,
-    "appoggio": 47,
-    "scale": 90,
-    "ingressi": 51,
-    "ingombri": 537,
-    "facce": 207,
-    "gente": 246
+    "prepara": 1226,
+    "strade": 676,
+    "piani": 174,
+    "acquedotti": 19,
+    "appoggio": 37,
+    "scale": 86,
+    "ingressi": 46,
+    "ingombri": 513,
+    "facce": 206,
+    "gente": 316
    },
    "dati": {
     "tappe": 59,
@@ -7346,7 +7346,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3748
+   "ms": 3853
   },
   "300": {
    "anno": 300,
@@ -8974,7 +8974,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -9116,7 +9116,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -9221,7 +9221,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -9683,7 +9683,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -11334,7 +11334,7 @@
        "z": -446.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (161 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -11342,7 +11342,7 @@
        "z": -476.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (134 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 1,
@@ -11390,7 +11390,7 @@
        "z": -467.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (141 m)"
+       "dove": "Terme di Costantino (139 m)"
       },
       {
        "punti": 1,
@@ -11422,7 +11422,7 @@
        "z": -466.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (143 m)"
+       "dove": "Terme di Costantino (141 m)"
       },
       {
        "punti": 1,
@@ -11430,7 +11430,7 @@
        "z": -587.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (80 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
@@ -11438,7 +11438,7 @@
        "z": -602.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (83 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11446,7 +11446,7 @@
        "z": -674.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (118 m)"
+       "dove": "Terme di Costantino (115 m)"
       }
      ],
      "tuttiCasi": [
@@ -11496,7 +11496,7 @@
        "z": -446.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (161 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -11504,7 +11504,7 @@
        "z": -476.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (134 m)"
+       "dove": "Terme di Costantino (131 m)"
       },
       {
        "punti": 1,
@@ -11552,7 +11552,7 @@
        "z": -467.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (141 m)"
+       "dove": "Terme di Costantino (139 m)"
       },
       {
        "punti": 1,
@@ -11584,7 +11584,7 @@
        "z": -466.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (143 m)"
+       "dove": "Terme di Costantino (141 m)"
       },
       {
        "punti": 1,
@@ -11592,7 +11592,7 @@
        "z": -587.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (80 m)"
+       "dove": "Terme di Costantino (78 m)"
       },
       {
        "punti": 1,
@@ -11600,7 +11600,7 @@
        "z": -602.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (83 m)"
+       "dove": "Terme di Costantino (81 m)"
       },
       {
        "punti": 1,
@@ -11608,7 +11608,7 @@
        "z": -674.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (118 m)"
+       "dove": "Terme di Costantino (115 m)"
       },
       {
        "punti": 1,
@@ -11616,7 +11616,7 @@
        "z": -722.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (162 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -11624,7 +11624,7 @@
        "z": -846.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (299 m)"
+       "dove": "Terme di Costantino (296 m)"
       },
       {
        "punti": 2,
@@ -11632,7 +11632,7 @@
        "z": -674.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (124 m)"
+       "dove": "Terme di Costantino (121 m)"
       },
       {
        "punti": 1,
@@ -11640,7 +11640,7 @@
        "z": -773.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (218 m)"
+       "dove": "Terme di Costantino (216 m)"
       },
       {
        "punti": 1,
@@ -11648,7 +11648,7 @@
        "z": -791.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (239 m)"
+       "dove": "Terme di Costantino (237 m)"
       },
       {
        "punti": 1,
@@ -11656,7 +11656,7 @@
        "z": -731.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (178 m)"
+       "dove": "Terme di Costantino (176 m)"
       },
       {
        "punti": 1,
@@ -11664,7 +11664,7 @@
        "z": -787.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (230 m)"
+       "dove": "Terme di Costantino (227 m)"
       },
       {
        "punti": 1,
@@ -11672,7 +11672,7 @@
        "z": -882,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (336 m)"
+       "dove": "Terme di Costantino (334 m)"
       },
       {
        "punti": 1,
@@ -11680,7 +11680,7 @@
        "z": -742.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (188 m)"
+       "dove": "Terme di Costantino (186 m)"
       },
       {
        "punti": 1,
@@ -12520,7 +12520,7 @@
        "z": -682.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (126 m)"
+       "dove": "Terme di Costantino (123 m)"
       },
       {
        "punti": 1,
@@ -12528,7 +12528,7 @@
        "z": -690.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (139 m)"
+       "dove": "Terme di Costantino (137 m)"
       },
       {
        "punti": 1,
@@ -12536,7 +12536,7 @@
        "z": -663.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (113 m)"
+       "dove": "Terme di Costantino (110 m)"
       },
       {
        "punti": 1,
@@ -12544,7 +12544,7 @@
        "z": -651,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (100 m)"
+       "dove": "Terme di Costantino (98 m)"
       },
       {
        "punti": 1,
@@ -12552,7 +12552,7 @@
        "z": -780.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (223 m)"
+       "dove": "Terme di Costantino (220 m)"
       },
       {
        "punti": 1,
@@ -12560,7 +12560,7 @@
        "z": -854.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (308 m)"
+       "dove": "Terme di Costantino (305 m)"
       },
       {
        "punti": 2,
@@ -12568,7 +12568,7 @@
        "z": -729,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (174 m)"
+       "dove": "Terme di Costantino (171 m)"
       },
       {
        "punti": 1,
@@ -12576,7 +12576,7 @@
        "z": -878.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (336 m)"
+       "dove": "Terme di Costantino (333 m)"
       },
       {
        "punti": 1,
@@ -12584,7 +12584,7 @@
        "z": -808.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (254 m)"
+       "dove": "Terme di Costantino (251 m)"
       },
       {
        "punti": 1,
@@ -12592,7 +12592,7 @@
        "z": -896.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (354 m)"
+       "dove": "Terme di Costantino (353 m)"
       },
       {
        "punti": 1,
@@ -12600,7 +12600,7 @@
        "z": -809,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (256 m)"
+       "dove": "Terme di Costantino (254 m)"
       },
       {
        "punti": 1,
@@ -13096,7 +13096,7 @@
        "z": -878.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (334 m)"
+       "dove": "Terme di Costantino (331 m)"
       },
       {
        "punti": 1,
@@ -13184,7 +13184,7 @@
        "z": -790.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (235 m)"
+       "dove": "Terme di Costantino (233 m)"
       },
       {
        "punti": 1,
@@ -13272,7 +13272,7 @@
        "z": -703.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (145 m)"
+       "dove": "Terme di Costantino (142 m)"
       },
       {
        "punti": 1,
@@ -13312,7 +13312,7 @@
        "z": -871.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (324 m)"
+       "dove": "Terme di Costantino (322 m)"
       },
       {
        "punti": 1,
@@ -13512,7 +13512,7 @@
        "z": -827.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (279 m)"
+       "dove": "Terme di Costantino (277 m)"
       },
       {
        "punti": 1,
@@ -13544,7 +13544,7 @@
        "z": -658.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (108 m)"
+       "dove": "Terme di Costantino (106 m)"
       },
       {
        "punti": 1,
@@ -13576,7 +13576,7 @@
        "z": -422.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (184 m)"
+       "dove": "Terme di Costantino (182 m)"
       },
       {
        "punti": 1,
@@ -13608,7 +13608,7 @@
        "z": -794.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (236 m)"
+       "dove": "Terme di Costantino (234 m)"
       },
       {
        "punti": 1,
@@ -13760,7 +13760,7 @@
        "z": -464.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (145 m)"
+       "dove": "Terme di Costantino (142 m)"
       },
       {
        "punti": 1,
@@ -13784,7 +13784,7 @@
        "z": -864.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (318 m)"
+       "dove": "Terme di Costantino (316 m)"
       },
       {
        "punti": 1,
@@ -13816,7 +13816,7 @@
        "z": -648.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (106 m)"
+       "dove": "Terme di Costantino (103 m)"
       },
       {
        "punti": 1,
@@ -13880,7 +13880,7 @@
        "z": -764.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (206 m)"
+       "dove": "Terme di Costantino (203 m)"
       },
       {
        "punti": 1,
@@ -14000,7 +14000,7 @@
        "z": -445.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (162 m)"
+       "dove": "Terme di Costantino (159 m)"
       },
       {
        "punti": 1,
@@ -14676,16 +14676,16 @@
     }
    },
    "tempi": {
-    "prepara": 1147,
-    "strade": 617,
-    "piani": 191,
-    "acquedotti": 8,
-    "appoggio": 33,
-    "scale": 98,
-    "ingressi": 55,
-    "ingombri": 529,
-    "facce": 229,
-    "gente": 272
+    "prepara": 1125,
+    "strade": 630,
+    "piani": 239,
+    "acquedotti": 10,
+    "appoggio": 35,
+    "scale": 68,
+    "ingressi": 61,
+    "ingombri": 616,
+    "facce": 199,
+    "gente": 232
    },
    "dati": {
     "tappe": 59,
@@ -14706,7 +14706,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3798
+   "ms": 3869
   },
   "410": {
    "anno": 410,
@@ -14821,7 +14821,7 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 83,
+       "quanto": 73,
        "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
@@ -16353,7 +16353,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -16495,7 +16495,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -16600,7 +16600,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -17062,7 +17062,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -17702,11 +17702,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 154.9,
-       "z": -743,
+       "x": 141.1,
+       "z": -695.1,
        "che": "Terme di Costantino: sepolto di 430 cm",
        "quanto": 330,
-       "dove": "Dioscuri del Quirinale",
+       "dove": "Terme di Costantino",
        "monumento": "termecostantino",
        "tipo": "sepolto"
       },
@@ -18430,7 +18430,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 25,
+     "n": 24,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -18547,13 +18547,6 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -18573,6 +18566,13 @@
        "che": "Saepta Iulia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Pantheon (57 m)"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
       }
      ],
      "tuttiCasi": [
@@ -18689,13 +18689,6 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -18796,7 +18789,7 @@
        "z": -690.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (139 m)"
+       "dove": "Terme di Costantino (137 m)"
       },
       {
        "punti": 1,
@@ -18958,7 +18951,7 @@
        "z": -690.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (139 m)"
+       "dove": "Terme di Costantino (137 m)"
       },
       {
        "punti": 1,
@@ -19138,16 +19131,16 @@
     }
    },
    "tempi": {
-    "prepara": 1511,
-    "strade": 836,
-    "piani": 250,
-    "acquedotti": 11,
-    "appoggio": 35,
-    "scale": 83,
-    "ingressi": 68,
-    "ingombri": 995,
-    "facce": 232,
-    "gente": 209
+    "prepara": 1276,
+    "strade": 551,
+    "piani": 184,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 133,
+    "ingressi": 53,
+    "ingombri": 541,
+    "facce": 187,
+    "gente": 225
    },
    "dati": {
     "tappe": 59,
@@ -19162,13 +19155,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2187776,
+    "triangoli": 2190012,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5074
+   "ms": 3947
   },
   "550": {
    "anno": 550,
@@ -19267,7 +19260,7 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 83,
+       "quanto": 73,
        "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
@@ -20809,7 +20802,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -20951,7 +20944,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -21056,7 +21049,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -21511,7 +21504,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -22142,11 +22135,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 154.9,
-       "z": -743,
+       "x": 141.1,
+       "z": -695.1,
        "che": "Terme di Costantino: sepolto di 430 cm",
        "quanto": 330,
-       "dove": "Dioscuri del Quirinale",
+       "dove": "Terme di Costantino",
        "monumento": "termecostantino",
        "tipo": "sepolto"
       },
@@ -22917,7 +22910,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -23020,13 +23013,6 @@
        "dove": "Basilica di Massenzio"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -23060,6 +23046,13 @@
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1646.5,
+       "z": -223.7,
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti Lamiani (38 m)"
       }
      ],
      "tuttiCasi": [
@@ -23160,13 +23153,6 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
-      },
-      {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
       },
       {
        "x": -667.2,
@@ -23843,16 +23829,16 @@
     }
    },
    "tempi": {
-    "prepara": 1340,
-    "strade": 604,
-    "piani": 155,
-    "acquedotti": 11,
-    "appoggio": 34,
-    "scale": 75,
-    "ingressi": 47,
-    "ingombri": 840,
-    "facce": 358,
-    "gente": 20
+    "prepara": 1085,
+    "strade": 565,
+    "piani": 291,
+    "acquedotti": 6,
+    "appoggio": 44,
+    "scale": 85,
+    "ingressi": 50,
+    "ingombri": 558,
+    "facce": 201,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -23867,13 +23853,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2793011,
+    "triangoli": 2795283,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4174
+   "ms": 3573
   },
   "800": {
    "anno": 800,
@@ -23972,7 +23958,7 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 83,
+       "quanto": 73,
        "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
@@ -25514,7 +25500,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -25656,7 +25642,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -25761,7 +25747,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -26216,7 +26202,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -26865,11 +26851,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 154.9,
-       "z": -743,
+       "x": 141.1,
+       "z": -695.1,
        "che": "Terme di Costantino: sepolto di 430 cm",
        "quanto": 330,
-       "dove": "Dioscuri del Quirinale",
+       "dove": "Terme di Costantino",
        "monumento": "termecostantino",
        "tipo": "sepolto"
       },
@@ -27982,7 +27968,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28085,13 +28071,6 @@
        "dove": "Fori"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -28125,6 +28104,13 @@
        "che": "Horti degli Acilii (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
       }
      ],
      "tuttiCasi": [
@@ -28227,13 +28213,6 @@
        "dove": "Fori"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -28295,7 +28274,7 @@
        "z": -431.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (175 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -28311,7 +28290,7 @@
        "z": -861,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (316 m)"
+       "dove": "Terme di Costantino (314 m)"
       },
       {
        "punti": 1,
@@ -28457,7 +28436,7 @@
        "z": -431.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (175 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -28473,7 +28452,7 @@
        "z": -861,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (316 m)"
+       "dove": "Terme di Costantino (314 m)"
       },
       {
        "punti": 1,
@@ -29101,16 +29080,16 @@
     }
    },
    "tempi": {
-    "prepara": 1572,
-    "strade": 704,
-    "piani": 214,
-    "acquedotti": 7,
-    "appoggio": 29,
-    "scale": 59,
-    "ingressi": 64,
-    "ingombri": 527,
-    "facce": 185,
-    "gente": 23
+    "prepara": 1706,
+    "strade": 562,
+    "piani": 166,
+    "acquedotti": 9,
+    "appoggio": 38,
+    "scale": 125,
+    "ingressi": 89,
+    "ingombri": 547,
+    "facce": 210,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -29125,13 +29104,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3041133,
+    "triangoli": 3043381,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4162
+   "ms": 4330
   },
   "852": {
    "anno": 852,
@@ -29239,7 +29218,7 @@
        "x": 221,
        "z": -836,
        "che": "capo iniziale della via 6",
-       "quanto": 83,
+       "quanto": 73,
        "dove": "Dioscuri del Quirinale (114 m)",
        "strada": 6
       }
@@ -30781,7 +30760,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -30923,7 +30902,7 @@
        "z": -750.4,
        "che": "casa (tipo 1, forma 1) incassata di 8.5 m a monte",
        "quanto": 8.5,
-       "dove": "Terme di Costantino (127 m)"
+       "dove": "Terme di Costantino (125 m)"
       },
       {
        "x": 1356.2,
@@ -31028,7 +31007,7 @@
        "z": -610.3,
        "che": "casa (tipo 2, forma 2) incassata di 6.9 m a monte",
        "quanto": 6.9,
-       "dove": "Terme di Costantino (56 m)"
+       "dove": "Terme di Costantino (54 m)"
       },
       {
        "x": 1411.9,
@@ -31483,7 +31462,7 @@
        "z": -726.1,
        "che": "casa (tipo 2, forma 2) incassata di 1.3 m a monte",
        "quanto": 1.3,
-       "dove": "Terme di Costantino (73 m)"
+       "dove": "Terme di Costantino (70 m)"
       },
       {
        "x": 1044,
@@ -32140,11 +32119,11 @@
        "tipo": "sepolto"
       },
       {
-       "x": 154.9,
-       "z": -743,
+       "x": 141.1,
+       "z": -695.1,
        "che": "Terme di Costantino: sepolto di 430 cm",
        "quanto": 330,
-       "dove": "Dioscuri del Quirinale",
+       "dove": "Terme di Costantino",
        "monumento": "termecostantino",
        "tipo": "sepolto"
       },
@@ -33331,7 +33310,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -33441,13 +33420,6 @@
        "dove": "Fori"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -33474,6 +33446,13 @@
        "che": "Saepta Iulia (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Pantheon (57 m)"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
       }
      ],
      "tuttiCasi": [
@@ -33583,13 +33562,6 @@
        "dove": "Fori"
       },
       {
-       "x": 164.5,
-       "z": -652.2,
-       "che": "Terme di Costantino (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Costantino"
-      },
-      {
        "x": -667.2,
        "z": 3755.2,
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
@@ -33651,7 +33623,7 @@
        "z": -431.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (175 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -33813,7 +33785,7 @@
        "z": -431.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (175 m)"
+       "dove": "Terme di Costantino (173 m)"
       },
       {
        "punti": 1,
@@ -34857,16 +34829,16 @@
     }
    },
    "tempi": {
-    "prepara": 1848,
-    "strade": 622,
-    "piani": 179,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 96,
-    "ingressi": 67,
-    "ingombri": 551,
-    "facce": 231,
-    "gente": 20
+    "prepara": 1368,
+    "strade": 577,
+    "piani": 163,
+    "acquedotti": 8,
+    "appoggio": 31,
+    "scale": 62,
+    "ingressi": 50,
+    "ingombri": 529,
+    "facce": 179,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -34881,18 +34853,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3070691,
+    "triangoli": 3072927,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4459
+   "ms": 3785
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17610,
+  "ms": 17898,
   "errori": 0,
   "testi": []
  },

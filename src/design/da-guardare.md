@@ -1469,6 +1469,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: altezza, tetto e larghezza sono uno schema (riserva 1142); il portico segue il portico del modello, 17 m più a ovest di Lanciani (1143); sul PC le colonne sono prismi a cinque facce e sul telefono sono la metà (1144); verso il capo est il basamento si vede alto come uno zoccolo, perché lì il terreno scende (1145); nel boschetto c'è un vuoto di 70 m dove sta una casa, niente prato né arbusti sotto gli alberi, niente statue (1146); qualche macchia d'edera di Pompeo ha cambiato posto (1147).
 - **Non provato**: telefono vero; i tempi per fotogramma; la tappa del teatro di Pompeo guardata come tappa (solo vedute fisse); la notte.
 
+## 176. Le terme di Costantino da vicino (13 dicembre)
+
+- **Che cosa è cambiato**: il semicerchio davanti è un giro di arcate vero, con 23 archi aperti fra 22 pilastri (Palladio), alto 8,6 m, e in fondo sull'asse una stanzetta con la porta verso fuori. Al posto della fascia bassa della fronte, due sale agli angoli alte 16 m che verso l'asse si aprono con tre archi fra quattro colonne e tre piccoli frontoni in cima, e fra loro un cortile lastricato con l'ingresso in fondo. La sala centrale ha tre tetti, uno per crociera, coi frontoni sui fianchi e i finestroni a mezzaluna; le sale laterali sono a 17 m. Le tre absidi della rotonda sud hanno davanti una fila curva di cinque colonne e la mezza cupola, e fra le absidi ci sono quattro piloni. Scheda riscritta in parte.
+- **Dove guardare**: da terra nello spiazzo, guardando l'ingresso e le sale d'angolo, nel 320; da fuori del semicerchio, sulla piazza del Quirinale, nel 320 e nell'852; da sud-ovest e da sud la rotonda con le colonne; dall'alto da ovest, per i tre tetti della sala centrale; nell'852 lo spiazzo e il cortile.
+- **Non a posto**: la stanza in fondo esce 10 m oltre il semicerchio di Lanciani (riserva 1157); spessore del giro di arcate e misure delle sale d'angolo prese a occhio da piante senza scala (1155, 1156); che i tre archi visti da Wyngaerde nel 1560 siano quelli della sala d'angolo è solo una corrispondenza di numero (1156); le colonne delle absidi non cadono negli anni tardi (1158); tetti e finestroni della sala centrale sono uno schema (1159); non fatti il colonnato del lato sud che Palladio disegna accanto alla rotonda e il giro di colonne sui piloni (1160); nell'852 nel cortile crescono alberi davanti alle colonne.
+- **Non provato**: telefono vero; i tempi per fotogramma; la notte; la tappa delle terme guardata come tappa (solo vedute fisse).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

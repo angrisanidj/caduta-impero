@@ -1087,38 +1087,86 @@ function corpoTito(B){
    raggio 50 m, col centro sulla faccia nord (una sua ricostruzione). La rotonda sud è la «B» di Palladio (tav. XIV di Bertotti Scamozzi, riguardata l'11 dicembre: B è la
    rotonda di 66 piedi in capo al corpo, con le nicchie a colonne sui tre lati di fuori e la piccola sala C fra essa e il corpo, come la rotonda a tre absidi di Lanciani in capo
    alle terme). Altezze dalla tav. XV di Palladio (una ricostruzione con misure scritte): cupola della rotonda B a 29-30 m, nicchie 12,5-13 m; sala centrale a crociera 24 m alla
-   cornice e 29 al colmo; sale laterali 17 m; arcate del semicerchio 7,5-8 m, luce 4,5 m. A schema (dette in scheda): la sala centrale lunga da nord a sud (Platner: «The
-   frigidarium seems to have had its longer axis north and south») fra la fila di sale nord e la sala tonda, la fascia davanti alla fila nord (Lanciani la disegna solo a contorno),
-   le coperture piane delle sale laterali, le altezze della sala tonda e delle rotonde con le vasche, finestre e porte salvo l'ingresso al mezzo del lato nord (Platner). */
+   cornice e 29 al colmo; sale laterali 17 m; arcate del semicerchio 8,6 m alla cima e 6,9 alla chiave, luce 4,46 m (rimisurate nel passo 3.6). A schema (dette in scheda): la
+   sala centrale lunga da nord a sud (Platner: «The frigidarium seems to have had its longer axis north and south») fra la fila di sale nord e la sala tonda, e i suoi tetti, uno
+   per crociera; le coperture piane delle sale laterali, le altezze della sala tonda e delle rotonde con le vasche, finestre e porte salvo l'ingresso al mezzo del lato nord (Platner).
+   PASSO 3.6 (13 dicembre 2026, «da vicino»; riserve 1058, 1059, 1155-1160): dalla tav. XIV (fogli 91 e 92) e dalla sez. d della tav. XV di Palladio, guardate, le sale d'angolo
+   D e K con i tre archi a colonne verso l'asse e il cortile in mezzo (al posto della fascia bassa), il giro di arcate con le luci aperte e la stanza a U in fondo, le colonne
+   delle tre absidi della rotonda B (anche in Lanciani, tav. 22) e i quattro piloni fra le absidi; posti e misure in pianta della tabella non cambiano. */
 var COS_NF=-5.15, COS_SF=4.7, COS_WN=5.05, COS_WS=6.2, COS_RS=5.01;      // faccia nord, fine dei fianchi, mezze larghezze nord e presso le rotonde, raggio del semicerchio (tabella della sezione 7)
 function corpoCostantino(B){
-  var M=P.intonaco, C=P.coppi, T=P.cocci, tel=RM.piccolo, NF=COS_NF, SF=COS_SF, WN=COS_WN, WS=COS_WS, H=1.6, s, i;
+  var M=P.intonaco, C=P.coppi, T=P.cocci, V=P.travertino, tel=RM.piccolo, NF=COS_NF, SF=COS_SF, WN=COS_WN, WS=COS_WS, H=1.7, XK=3.8, s, i, k;      // H: passo 3.6, le sale laterali a 17 m (Palladio, sez. a), prima 16; XK: il muro interno delle sale d'angolo (Lanciani, gambo dei pilastri a T)
   function corpo(x0,x1,z0,z1,h){ B.scatola(x1-x0,h+.4,z1-z0,(x0+x1)/2,-.4,(z0+z1)/2,M).scatola(x1-x0-.06,.02,z1-z0-.06,(x0+x1)/2,h,(z0+z1)/2,T); }      // un corpo di sale col piede 40 cm sotto la base e la terrazza di cocciopesto in cima (coperture piane: schema)
-  corpo(-WN,WN,NF,-3.2,.9);      // la fascia davanti alla fila di sale nord, bassa (Lanciani: pilastri a T disegnati solo a contorno; altezza a schema, 9 m)
-  B.vano(0,0,NF-.075,-1,0,.8,.8);      // l'ingresso principale al mezzo del lato nord (Platner e Ashby: «one principal entrance in the middle of the north side»)
-  B.aperture(WN,NF,.6,NF,tel?2:4,.12,.55,.38).aperture(-.6,NF,-WN,NF,tel?2:4,.12,.55,.38);
+  function lunette(x0,z0,x1,z1,n,y,w){      // i finestroni a mezzaluna delle crociere (come in corpoDiocleziano): mezzi dischi scuri con due montanti, sulla faccia a sinistra del verso da (x0,z0) a (x1,z1)
+    var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, nx=-uz, nz=ux, a=w/2, N=tel?6:8, q, j, kk;
+    for(q=0;q<n;q++){ var t=(q+.5)/n, cx=x0+dx*t+nx*.075, cz=z0+dz*t+nz*.075, n0=B.col.length, S=[];
+      for(kk=0;kk<N;kk++){ var a0=PI*kk/N, a1=PI*(kk+1)/N; B.tri([cx,y,cz],[cx+ux*a*Math.cos(a0),y+a*Math.sin(a0),cz+uz*a*Math.cos(a0)],[cx+ux*a*Math.cos(a1),y+a*Math.sin(a1),cz+uz*a*Math.cos(a1)],P.ombra); S.push([0,0],[a*Math.cos(a0),a*Math.sin(a0)],[a*Math.cos(a1),a*Math.sin(a1)]); }
+      for(kk=0;kk<S.length;kk++){ j=n0+3*kk; B.col[j]=P.ombra.r+.012*(S[kk][0]+a)/(2*a); B.col[j+2]=P.ombra.b+.003+.012*S[kk][1]/a; }      // il posto nel vano scritto nel colore (VANO_DR, VANO_B0, VANO_DB di js/costruttore.js)
+      if(!tel) [-1,1].forEach(function(m){ B.scatola(.05,a*.94,.05,cx+ux*m*a/3+nx*.03,y,cz+uz*m*a/3+nz*.03,M); }); }
+  }
+  /* 1. LA FRONTE NORD (passo 3.6). Palladio (tav. XIV, foglio 91): agli angoli nord del corpo, dove finisce il giro di arcate, le sale D e K a tre crociere; K è aperta verso
+     l'asse con tre luci fra quattro pilastri con la colonna davanti, D verso nord con un giro di colonnine; fra le due K la piazza continua fino al corpo. Lanciani (tav. 16):
+     fra la faccia nord e la fila di sale, pilastri a T solo a contorno, col gambo a circa lx ±3,8. Qui: due sale d'angolo da lx ±3,8 al fianco, alte 16 m (Palladio, sez. d);
+     sul lato verso l'asse tre archi fra quattro colonne alte 12,4 m e tre frontoncini in cima (sez. d); in mezzo il cortile lastricato e l'ingresso nella fila nord */
+  for(s=-1;s<=1;s+=2){ var xa=s*XK, xm=s*(XK+WN)/2, dK=-3.2-NF;
+    corpo(s>0?XK:-WN,s>0?WN:-XK,NF,-3.2,1.6);
+    if(s>0) B.aperture(XK,NF,XK,-3.2,3,0,1.15,.45); else B.aperture(-XK,-3.2,-XK,NF,3,0,1.15,.45);      // i tre archi della sala K verso l'asse (sez. d: la chiave a circa 11,8 m)
+    B.colonne(xa-s*.09,NF+.06,xa-s*.09,-3.26,4,1.18,.055,0,P.marmo,tel);      // le quattro colonne davanti ai pilastri (sez. d: circa 12,4 m con la trabeazione)
+    B.scatola(.17,.07,dK+.1,xa-s*.085,1.18,(NF-3.2)/2,V);      // la trabeazione sulle colonne, attaccata al muro
+    for(k=0;k<3;k++){ var zc=NF+dK*(k+.5)/3, xf=xa-s*.005, w=.28; B.tri([xf,1.6,zc-w],[xf,1.6,zc+w],[xf,1.73,zc],V); }      // i tre frontoncini sopra gli archi (sez. d)
+    B.vano(xm,0,NF-.075,-s,0,.55,.9);      // la sala D aperta verso nord (Palladio: un giro di colonnine sulla fronte)
+    if(!tel) B.colonne(xm-.22,NF-.12,xm+.22,NF-.12,4,.82,.035,0,P.marmo,true);
+  }
+  B.quad([-XK,.06,-3.2],[XK,.06,-3.2],[XK,.06,NF],[-XK,.06,NF],V);      // il cortile fra le due sale d'angolo, lastricato come lo spiazzo
+  B.vano(0,0,-3.275,-1,0,.8,.95);      // l'ingresso principale al mezzo del lato nord (Platner e Ashby: «one principal entrance in the middle of the north side»), sul fondo del cortile
+  B.aperture(XK,-3.2,1.75,-3.2,tel?1:2,.12,.55,.38).aperture(-1.75,-3.2,-XK,-3.2,tel?1:2,.12,.55,.38);      // le porte della fila nord sul cortile (schema, come prima sulla fascia)
   for(s=-1;s<=1;s+=2){
     corpo(s>0?1.7:-WN,s>0?WN:-1.7,-3.2,0,H);      // la fila di sale nord e le sale fino alle rotonde, 17 m (Palladio, sale laterali)
     corpo(s>0?1.7:-WS,s>0?WS:-1.7,0,1.3,H);
     B.cilindro(.95,1.95,s*5.18,0,1.97,M,null,tel?16:24).cupola(.95,s*5.18,1.95,1.97,M,.45);      // le rotonde con le vasche (Lanciani: le vasche azzurre), 41 piedi (Palladio); il tamburo sopra le terrazze e la cupola bassa: altezza a schema
-    if(s>0){ B.aperture(WN,-.1,WN,-3.1,tel?2:4,.25,.7,.4).aperture(WS,4.6,WS,.1,tel?3:5,.25,.7,.4); B.aperture(1.7,1.25,1.7,-3.1,tel?2:3,1.72,.5,.45); }      // finestre del fianco est e, sopra le terrazze, della sala centrale
-    else { B.aperture(-WN,-3.1,-WN,-.1,tel?2:4,.25,.7,.4).aperture(-WS,.1,-WS,4.6,tel?3:5,.25,.7,.4); B.aperture(-1.7,-3.1,-1.7,1.25,tel?2:3,1.72,.5,.45); }
+    if(s>0){ B.aperture(WN,-.1,WN,-3.1,tel?2:4,.25,.7,.4).aperture(WS,4.6,WS,.1,tel?3:5,.25,.7,.4); lunette(1.7,1.3,1.7,-3.2,3,1.84,1.0); }      // finestre del fianco est e, sopra le terrazze, i finestroni della sala centrale
+    else { B.aperture(-WN,-3.1,-WN,-.1,tel?2:4,.25,.7,.4).aperture(-WS,.1,-WS,4.6,tel?3:5,.25,.7,.4); lunette(-1.7,-3.2,-1.7,1.3,3,1.84,1.0); }
   }
   corpo(-WS,WS,1.3,SF,H);      // la parte sud fra le due rotonde con le vasche, attorno alla sala tonda
   B.aperture(-WS,SF,-1.6,SF,tel?2:4,.25,.7,.4).aperture(1.6,SF,WS,SF,tel?2:4,.25,.7,.4);      // il lato sud dei fianchi (dove finiscano davvero, nessuna fonte lo dice: chiusi qui, schema)
-  B.scatola(3.4,2.8,4.5,0,-.4,-.95,M).falde(4.54,.5,3.44,0,2.4,-.95,C,PI/2,M).scatola(3.52,.07,4.62,0,2.33,-.95,P.travertino);      // la sala centrale, lunga da nord a sud (Platner): 24 m alla cornice e 29 al colmo (Palladio)
+  /* 2. LA SALA CENTRALE a tre crociere (Palladio, sez. a e d: 24 m alla cornice e circa 29 al colmo), lunga da nord a sud (Platner): da fuori tre finestroni a mezzaluna per lato
+     sopra le terrazze delle sale laterali e un tetto di tegole per crociera, coi frontoni sopra i finestroni (come al vestibolo di Diocleziano; i tetti sono schema) */
+  B.scatola(3.4,2.8,4.5,0,-.4,-.95,M).scatola(3.52,.07,4.62,0,2.33,-.95,V);
+  for(k=0;k<3;k++) B.falde(3.44,.5,1.5,0,2.4,-3.2+1.5*(k+.5),C,0,M);
+  lunette(1.6,-3.2,-1.6,-3.2,1,1.73,1.18);      // il finestrone della testata nord, sopra la fila di sale (come i capi della sala di Diocleziano: schema)
   B.cilindro(1.3,2.1,0,0,2.6,M,null,tel?18:28).cupola(1.3,0,2.1,2.6,M,.42);      // la sala tonda con le nicchie (Lanciani), circa 26 m (schema)
   B.cilindro(1.5,2.3,0,0,5.82,M,null,tel?20:28).cupola(1.5,0,2.3,5.82,M,.43);      // la rotonda B (Palladio): cupola a 29-30 m
-  [[3,-1.5,5.82],[0,0,7.32],[1,1.5,5.82]].forEach(function(q){ mezzoTamburo(B,.7,1.3,q[1],q[2],M,q[0]); mezzaCupola(B,.7,.5,q[1],1.3,q[2],M,q[0]); });      // le tre absidi a colonne (Lanciani tav. 22), nicchie alte 12,5-13 m (Palladio)
+  /* 3. LE TRE ABSIDI DELLA ROTONDA B (passo 3.6). Lanciani, tav. 22: ogni abside ha sull'orlo di fuori una fila curva di cinque colonne; Palladio (tav. XIV): un giro di colonne
+     fuori, cinque per nicchia; sez. d: colonne con la trabeazione a 35-36 piedi (12,5-12,9 m) e la mezza cupola fino a 45½ (16,2 m). Qui: il muro curvo dell'abside, cinque
+     colonne davanti, la trabeazione curva e la mezza cupola che copre le colonne. Lo spessore e il posto delle colonne sull'orlo sono letti a occhio sulle due piante */
+  [[3,-1.5,5.82,PI],[0,0,7.32,PI/2],[1,1.5,5.82,0]].forEach(function(q){ var cx=q[1], cz=q[2], f=q[3], ri=RM.ellisse(.64,.64,tel?6:10,f-PI/2,f+PI/2), ro=RM.ellisse(.75,.75,tel?6:10,f-PI/2,f+PI/2);
+    mezzoTamburo(B,.62,1.25,cx,cz,M,q[0]);
+    for(k=-2;k<=2;k++){ var a=f+k*PI/5.6; B.colonne(cx+.7*Math.cos(a),cz+.7*Math.sin(a),cx+.7*Math.cos(a),cz+.7*Math.sin(a),1,1.18,.05,0,P.marmo,tel); }
+    B.dentro(cx,0,cz,0,function(b){ b.striscia(ro,1.18,ro,1.25,V,false).striscia(ri,1.25,ro,1.25,V,false).striscia(ri,1.18,ro,1.18,V,false); });      // la trabeazione curva sulle colonne
+    mezzaCupola(B,.76,.37,cx,1.25,cz,M,q[0]); });
+  [PI/4,PI*.75,PI*1.25,PI*1.75].forEach(function(a){ var px=1.6*Math.cos(a), pz=5.82+1.6*Math.sin(a); B.scatola(.6,1.65,.6,px,-.4,pz,M,PI/4).scatola(.56,.02,.56,px,1.25,pz,T,PI/4); });      // i quattro piloni fra le absidi (Lanciani, tav. 22, e Palladio: piloni pieni con la scala a chiocciola dentro), alti come le absidi (schema)
   B.dentro(0,0,5.82,0,function(b){ b.fornici(RM.ellisse(1.46,1.46,16),1.85,.35,.5,2); });      // le finestre in alto nel tamburo (schema)
-  /* Il semicerchio davanti (Lanciani lo tratteggia: è una sua ricostruzione; Platner: «an enclosure that extended across the front and was bounded on the north by a curved
-     line»): un giro di arcate fra pilastri alto 7,8 m, luci di 4,5 m (Palladio, tav. XV, sez. d), spesso 2,5 m; dentro un lastricato. Le sale ai capi di Palladio non ci sono */
-  var N=22, Ro=COS_RS+.125, Ri=COS_RS-.125, po=RM.ellisse(Ro,Ro,N,PI,2*PI), pi_=RM.ellisse(Ri,Ri,N,PI,2*PI), por=po.slice().reverse(), cz=NF-.02;
-  B.dentro(0,0,cz,0,function(b){
-    b.striscia(por,-.4,por,.78,M,false).striscia(pi_,-.4,pi_,.78,M,false).striscia(pi_,.78,po,.78,M,false);      // facce di fuori e di dentro, la cima
-    for(i=0;i<N;i+=(tel?2:1)){ b.aperture(po[i+1][0],po[i+1][1],po[i][0],po[i][1],1,0,.68,.42).aperture(pi_[i][0],pi_[i][1],pi_[i+1][0],pi_[i+1][1],1,0,.68,.42); }      // le arcate, viste da fuori e dal lastricato
-    for(i=0;i<N;i++) b.tri([0,.06,0],[pi_[i+1][0],.06,pi_[i+1][1]],[pi_[i][0],.06,pi_[i][1]],P.travertino);      // il lastricato dello spiazzo
-  });
+  /* 4. IL GIRO DI ARCATE DAVANTI (passo 3.6). Lanciani lo tratteggia (una sua ricostruzione): semicerchio di 50 m col centro sulla faccia nord; Platner: «an enclosure that
+     extended across the front and was bounded on the north by a curved line». Palladio (tav. XIV, foglio 91; tav. XV, sez. d): un giro di arcate NUDO, un muro solo con le luci
+     aperte e la cima piana; luce «12½» piedi (4,46 m) e pilastro «7.2» (2,56 m); 23 luci e 22 pilastri, con la luce di mezzo sull'asse fra due pilastri a croce. Sul giro di 50 m
+     23 luci e 22 pilastri tornano entro l'1 % (qui scalati di 0,99). Alto 8,6 m alla cima, chiave a 6,9 m (sez. d, misurata col «12½»). Lo spessore (1,5 m) è letto a occhio
+     sulla pianta di Palladio, che non ha scala. In fondo, sull'asse e fuori dal giro, la stanza a U con la porta verso fuori (Palladio: 11,6 x 10 m, alta 11,8 m fuori: sez. d) */
+  var R=COS_RS, ts=.075, Ri=R-ts, Ro=R+ts, cz=NF-.02, NL=23, S=PI*R, kk0=S/(NL*.446+(NL-1)*.256), LL=.446*kk0, WW=.256*kk0, yT=.86, yC=.69, NA=tel?4:6;
+  function sulGiro(s,r){ var a=PI+s/R; return [r*Math.cos(a),cz+r*Math.sin(a)]; }      // il punto del giro a distanza s lungo il centro del muro, sul raggio r
+  for(i=0;i<NL-1;i++){ var sp=(i+1)*LL+i*WW+WW/2, ap=PI+sp/R, pp=sulGiro(sp,R);      // i 22 pilastri
+    B.scatola(WW,yT+.4,ts*2,pp[0],-.4,pp[1],M,Math.atan2(-Math.cos(ap),-Math.sin(ap))); }
+  for(i=0;i<NL;i++){ var s0=i*(LL+WW), s1=s0+LL, A=[sulGiro(s0,Ri),sulGiro(s1,Ri)], O=[sulGiro(s0,Ro),sulGiro(s1,Ro)], ha=LL/2, ys=yC-ha;      // le 23 luci: archi con la luce aperta, pennacchi sulle due facce, intradosso, cima
+    var pa=[], po_=[];
+    for(k=0;k<=NA;k++){ var ph=PI*k/NA, u=(1-Math.cos(ph))/2, y=ys+ha*Math.sin(ph);
+      pa.push([A[0][0]+(A[1][0]-A[0][0])*u,y,A[0][1]+(A[1][1]-A[0][1])*u]); po_.push([O[0][0]+(O[1][0]-O[0][0])*u,y,O[0][1]+(O[1][1]-O[0][1])*u]); }
+    for(k=0;k<NA;k++){ B.quad(pa[k],pa[k+1],[pa[k+1][0],yT,pa[k+1][2]],[pa[k][0],yT,pa[k][2]],M).quad(po_[k+1],po_[k],[po_[k][0],yT,po_[k][2]],[po_[k+1][0],yT,po_[k+1][2]],M).quad(pa[k+1],pa[k],po_[k],po_[k+1],M); }
+    B.quad([A[0][0],yT,A[0][1]],[A[1][0],yT,A[1][1]],[O[1][0],yT,O[1][1]],[O[0][0],yT,O[0][1]],M);
+    if(i===0||i===NL-1){ var e=i===0?0:NA; B.quad([pa[e][0],-.4,pa[e][2]],[po_[e][0],-.4,po_[e][2]],[po_[e][0],yT,po_[e][2]],[pa[e][0],yT,pa[e][2]],M); }      // ai due capi il muro si appoggia alla sala d'angolo: chiuso fino a terra
+  }
+  var pl=RM.ellisse(Ri,Ri,22,PI,2*PI); for(i=0;i<22;i++) B.tri([0,.06,cz],[pl[i+1][0],.06,cz+pl[i+1][1]],[pl[i][0],.06,cz+pl[i][1]],V);      // il lastricato dello spiazzo
+  (function(){ var z0=cz-Ro+.04, z1=z0-1.04, xw=.58, t=.12, hS=1.18;      // la stanza in fondo, a U, aperta verso la piazza, con la porta verso fuori (Palladio)
+    B.scatola(t,hS+.4,z0-z1,-xw+t/2,-.4,(z0+z1)/2,M).scatola(t,hS+.4,z0-z1,xw-t/2,-.4,(z0+z1)/2,M).scatola(2*xw,hS+.4,t,0,-.4,z1+t/2,M).scatola(2*xw+.04,.06,z0-z1+.04,0,hS,(z0+z1)/2,V);
+    B.vano(0,0,z1-.075,-1,0,.27,.36,true); })();      // la porta (sez. d: 2,7 x 3,6 m)
   return B;
 }
 /* Il corpo delle terme di Nerone e di Alessandro sala per sala (12 dicembre 2026, terme, giro 3, passo 3.4; fascicolo src/testi/dossier/terme-e-vie.md, «Nerone, posto del corpo
