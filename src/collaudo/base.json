@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T15:59:20.221Z",
- "commit": "21f6a4d",
- "costruzione_ms": 32206,
+ "quando": "2026-12-13T17:27:46.645Z",
+ "commit": "51ff928",
+ "costruzione_ms": 32434,
  "anni": {
   "235": {
    "anno": 235,
@@ -722,7 +722,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -778,7 +778,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -1386,7 +1386,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -2149,7 +2149,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -2435,7 +2435,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -3416,7 +3416,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       }
      ]
@@ -3685,7 +3685,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -3827,7 +3827,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -3909,7 +3909,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 91,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -6833,7 +6833,7 @@
        "z": 84.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Giove Capitolino (84 m)"
+       "dove": "Area Capitolina (69 m)"
       },
       {
        "punti": 1,
@@ -7301,37 +7301,37 @@
     }
    },
    "tempi": {
-    "prepara": 1270,
-    "strade": 669,
-    "piani": 199,
-    "acquedotti": 10,
-    "appoggio": 30,
-    "scale": 97,
-    "ingressi": 51,
-    "ingombri": 557,
-    "facce": 197,
-    "gente": 276
+    "prepara": 1312,
+    "strade": 670,
+    "piani": 210,
+    "acquedotti": 8,
+    "appoggio": 35,
+    "scale": 83,
+    "ingressi": 56,
+    "ingombri": 564,
+    "facce": 207,
+    "gente": 298
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 219,
-    "triangoli": 1857185,
+    "disegni": 220,
+    "triangoli": 1858913,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4040
+   "ms": 4128
   },
   "300": {
    "anno": 300,
@@ -8052,7 +8052,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -8108,7 +8108,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -8716,7 +8716,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -9479,7 +9479,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -9765,7 +9765,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -10746,7 +10746,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       }
      ]
@@ -11030,7 +11030,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -11172,7 +11172,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -14646,37 +14646,37 @@
     }
    },
    "tempi": {
-    "prepara": 1335,
-    "strade": 699,
-    "piani": 166,
+    "prepara": 1223,
+    "strade": 656,
+    "piani": 192,
     "acquedotti": 8,
-    "appoggio": 31,
-    "scale": 108,
+    "appoggio": 27,
+    "scale": 77,
     "ingressi": 47,
-    "ingombri": 688,
-    "facce": 199,
-    "gente": 250
+    "ingombri": 535,
+    "facce": 204,
+    "gente": 396
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 240,
-    "triangoli": 2099586,
+    "disegni": 241,
+    "triangoli": 2101314,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4140
+   "ms": 4018
   },
   "410": {
    "anno": 410,
@@ -15416,7 +15416,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -15472,7 +15472,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -16080,7 +16080,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -16843,7 +16843,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -17129,7 +17129,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -18187,7 +18187,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       }
      ]
@@ -18464,7 +18464,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -18606,7 +18606,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -19086,37 +19086,37 @@
     }
    },
    "tempi": {
-    "prepara": 1417,
-    "strade": 538,
-    "piani": 172,
-    "acquedotti": 5,
-    "appoggio": 24,
-    "scale": 94,
-    "ingressi": 48,
-    "ingombri": 545,
-    "facce": 224,
-    "gente": 219
+    "prepara": 1419,
+    "strade": 690,
+    "piani": 187,
+    "acquedotti": 6,
+    "appoggio": 38,
+    "scale": 126,
+    "ingressi": 53,
+    "ingombri": 613,
+    "facce": 218,
+    "gente": 248
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 278,
-    "triangoli": 2187190,
+    "disegni": 279,
+    "triangoli": 2189074,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3940
+   "ms": 4373
   },
   "550": {
    "anno": 550,
@@ -19840,7 +19840,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -19896,7 +19896,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -20504,7 +20504,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -21270,7 +21270,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -21556,7 +21556,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -22630,7 +22630,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       }
      ]
@@ -22922,7 +22922,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -23064,7 +23064,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -23761,37 +23761,37 @@
     }
    },
    "tempi": {
-    "prepara": 1401,
-    "strade": 533,
-    "piani": 162,
-    "acquedotti": 5,
-    "appoggio": 24,
-    "scale": 105,
-    "ingressi": 67,
-    "ingombri": 587,
-    "facce": 210,
+    "prepara": 1335,
+    "strade": 571,
+    "piani": 165,
+    "acquedotti": 37,
+    "appoggio": 22,
+    "scale": 68,
+    "ingressi": 49,
+    "ingombri": 708,
+    "facce": 219,
     "gente": 14
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 252,
-    "triangoli": 2792098,
+    "disegni": 253,
+    "triangoli": 2794378,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3799
+   "ms": 3849
   },
   "800": {
    "anno": 800,
@@ -24515,7 +24515,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -24571,7 +24571,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -25179,7 +25179,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -25945,7 +25945,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -26231,7 +26231,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -27391,7 +27391,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -27950,7 +27950,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -28887,37 +28887,37 @@
     }
    },
    "tempi": {
-    "prepara": 2072,
-    "strade": 788,
-    "piani": 281,
-    "acquedotti": 10,
-    "appoggio": 48,
-    "scale": 117,
-    "ingressi": 109,
-    "ingombri": 647,
-    "facce": 202,
-    "gente": 16
+    "prepara": 2129,
+    "strade": 844,
+    "piani": 211,
+    "acquedotti": 8,
+    "appoggio": 60,
+    "scale": 119,
+    "ingressi": 74,
+    "ingombri": 646,
+    "facce": 226,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 269,
-    "triangoli": 3041010,
+    "disegni": 270,
+    "triangoli": 3043124,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5241
+   "ms": 5262
   },
   "852": {
    "anno": 852,
@@ -29650,7 +29650,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Tempio di Giove Capitolino (121 m)"
+       "dove": "Area Capitolina (105 m)"
       },
       {
        "punti": 1,
@@ -29706,7 +29706,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Tempio di Giove Capitolino (117 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -30314,7 +30314,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Tempio di Giove Capitolino (81 m)"
+       "dove": "Area Capitolina (65 m)"
       }
      ]
     },
@@ -31080,7 +31080,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Tempio di Giove Capitolino (136 m)"
+       "dove": "Area Capitolina (120 m)"
       },
       {
        "x": 1476.6,
@@ -31366,7 +31366,7 @@
        "z": 32.2,
        "che": "Tempio di Giove Capitolino: gradino 50 cm sotto il suolo",
        "quanto": 50,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -32578,7 +32578,7 @@
        "z": 0,
        "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m",
        "quanto": 13,
-       "dove": "Tempio di Giove Capitolino",
+       "dove": "Area Capitolina",
        "monumento": "giove"
       },
       {
@@ -33174,7 +33174,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -33316,7 +33316,7 @@
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
        "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
+       "dove": "Area Capitolina"
       },
       {
        "x": 612.4,
@@ -34629,42 +34629,42 @@
     }
    },
    "tempi": {
-    "prepara": 1780,
-    "strade": 609,
-    "piani": 197,
-    "acquedotti": 7,
-    "appoggio": 24,
-    "scale": 129,
-    "ingressi": 75,
-    "ingombri": 602,
-    "facce": 214,
-    "gente": 19
+    "prepara": 1559,
+    "strade": 521,
+    "piani": 163,
+    "acquedotti": 5,
+    "appoggio": 21,
+    "scale": 111,
+    "ingressi": 49,
+    "ingombri": 513,
+    "facce": 232,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 233,
-    "schede": 271,
-    "certezza": 221,
+    "monumenti": 234,
+    "schede": 272,
+    "certezza": 222,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 223,
-    "monumentiConNome": 207
+    "monumentiScena": 224,
+    "monumentiConNome": 208
    },
    "peso": {
-    "disegni": 257,
-    "triangoli": 3069472,
+    "disegni": 258,
+    "triangoli": 3071586,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4608
+   "ms": 4166
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 22178,
+  "ms": 23833,
   "errori": 0,
   "testi": []
  },

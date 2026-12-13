@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 16:59 (commit 21f6a4d). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 18:27 (commit 51ff928). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -98,7 +98,7 @@ Casi per anno: 235 92, 300 92, 410 92, 550 91, 800 91, 852 91
 40. casa (tipo 0, forma 6) incassata di 6.2 m a monte — quanto 6.2 — x 1194.9, z 938.9 — Santo Stefano Rotondo (240 m) — tutti gli anni
 41. casa (tipo 0, forma 0) incassata di 6.4 m a monte — quanto 6.4 — x 1506.6, z 750.6 — San Giovanni in Laterano (129 m) — tutti gli anni
 42. casa (tipo 0, forma 0) incassata di 6 m a monte — quanto 6 — x 1389.5, z 706.1 — San Giovanni in Laterano (245 m) — tutti gli anni
-43. casa (tipo 0, forma 0) incassata di 3.2 m a monte — quanto 3.2 — x -345.9, z -142.3 — Tempio di Giove Capitolino (136 m) — tutti gli anni
+43. casa (tipo 0, forma 0) incassata di 3.2 m a monte — quanto 3.2 — x -345.9, z -142.3 — Area Capitolina (120 m) — tutti gli anni
 44. casa (tipo 2, forma 6) incassata di 6.3 m a monte — quanto 6.3 — x 1585.3, z 836.2 — San Giovanni in Laterano (93 m) — tutti gli anni
 45. casa (tipo 2, forma 2) incassata di 5.7 m a monte — quanto 5.7 — x 1270.9, z 961.2 — Santo Stefano Rotondo (319 m) — tutti gli anni
 46. casa (tipo 2, forma 2) incassata di 4.6 m a monte — quanto 4.6 — x 932.6, z 639.4 — Arco di Dolabella e Silano (168 m) — tutti gli anni
@@ -315,7 +315,7 @@ Casi per anno: 235 22, 300 22, 410 23, 550 21, 800 20, 852 21
 8. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
 9. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 235, 300, 410, 550
 10. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-11. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Tempio di Giove Capitolino — tutti gli anni
+11. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Area Capitolina — tutti gli anni
 12. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
 13. Sant'Adriano (la Curia) (dentro di sé): 1 punti — quanto 1 — x -1.2, z -55 — Fori — 800, 852
 14. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
@@ -341,7 +341,7 @@ Casi per anno: 235 22, 300 22, 410 23, 550 21, 800 20, 852 21
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 92, 300 93, 410 59, 550 152, 800 418, 852 252
+Casi per anno: 235 91, 300 93, 410 59, 550 152, 800 418, 852 252
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 16.7, z -1.3 — Fori — 235, 300
@@ -354,7 +354,7 @@ Casi per anno: 235 92, 300 93, 410 59, 550 152, 800 418, 852 252
 8. fuori — quanto 1 — x -73.8, z 223.5 — Magazzini di Agrippa (55 m) — 800, 852
 9. fuori — quanto 1 — x 4, z -246.5 — Foro di Traiano e basilica Ulpia — 235, 300
 10. fuori — quanto 1 — x -78.2, z 235.8 — Magazzini di Agrippa (67 m) — 800, 852
-11. fuori — quanto 1 — x -234.5, z 84.9 — Tempio di Giove Capitolino (84 m) — 235
+11. fuori — quanto 1 — x -234.5, z 84.9 — Area Capitolina (69 m) — 235
 12. fuori — quanto 1 — x 236.7, z -216.3 — Foro di Augusto e tempio di Marte Ultore (92 m) — 235, 300
 13. fuori — quanto 1 — x 234.7, z -241.8 — Foro di Augusto e tempio di Marte Ultore (98 m) — 235
 14. fuori — quanto 1 — x 259.8, z 215.4 — Arco di Tito — 235
@@ -962,7 +962,7 @@ Casi per anno: 235 6, 300 6, 410 8, 550 10, 800 15, 852 17
 9. San Paolo fuori le mura: nessuna via entro 30 m — quanto 99 — x -701, z 3757 — San Paolo fuori le mura — 410, 550, 800, 852
 10. Sant'Agnese, la basilica di Costantina: nessuna via entro 30 m — quanto 99 — x 2656, z -3403 — Sant'Agnese, la basilica di Costantina — 410, 550, 800, 852
 11. Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m — quanto 99 — x 2782.5, z -3385 — Sant'Agnese, la chiesa di Onorio I — 800, 852
-12. Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m — quanto 13 — x -290, z 0 — Tempio di Giove Capitolino — tutti gli anni
+12. Tempio di Giove Capitolino: il posto più vicino dove si cammina a 13 m — quanto 13 — x -290, z 0 — Area Capitolina — tutti gli anni
 13. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (3 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 800
 14. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (11 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 852
 15. Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m — quanto 16 — x 945, z 880 — Santo Stefano Rotondo — 550, 800, 852
@@ -1026,7 +1026,7 @@ Casi per anno: 235 13, 300 13, 410 14, 550 14, 800 14, 852 14
 2. Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo — quanto 50 — x -20.5, z -162.6 — Fori — tutti gli anni
 3. Tempio di Saturno: gradino 45 cm sotto il suolo — quanto 45 — x -89.2, z -5.5 — Fori — tutti gli anni
 4. Foro di Augusto e tempio di Marte Ultore: gradino 50 cm sotto il suolo — quanto 50 — x 106.8, z -182.4 — Foro di Augusto e tempio di Marte Ultore — tutti gli anni
-5. Tempio di Giove Capitolino: gradino 50 cm sotto il suolo — quanto 50 — x -272.4, z 32.2 — Tempio di Giove Capitolino — tutti gli anni
+5. Tempio di Giove Capitolino: gradino 50 cm sotto il suolo — quanto 50 — x -272.4, z 32.2 — Area Capitolina — tutti gli anni
 6. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -412.8, z 147.3 — Templi del Foro Olitorio — tutti gli anni
 7. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -421.8, z 138 — Templi del Foro Olitorio — tutti gli anni
 8. Templi del Foro Olitorio: gradino 50 cm sotto il suolo — quanto 50 — x -431.9, z 129 — Templi del Foro Olitorio — tutti gli anni
@@ -1128,7 +1128,7 @@ Casi per anno: 235 5, 300 5, 410 5, 550 5, 800 5, 852 5
 2. gradino lungo la via 20 — quanto 114 — x 1156.7, z 676.9 — Santo Stefano Rotondo (277 m) — tutti gli anni
 3. gradino lungo la via 14 — quanto 48 — x 261.4, z 190.6 — Arco di Tito — tutti gli anni
 4. gradino lungo la via 30 — quanto 47 — x -389.9, z 818.5 — Santa Sabina (94 m) — tutti gli anni
-5. gradino lungo la via 41 — quanto 30 — x -238.7, z 83.4 — Tempio di Giove Capitolino (81 m) — tutti gli anni
+5. gradino lungo la via 41 — quanto 30 — x -238.7, z 83.4 — Area Capitolina (65 m) — tutti gli anni
 
 ## strade.inHortiRecinti
 
@@ -1153,7 +1153,7 @@ Casi per anno: 235 60, 300 60, 410 60, 550 60, 800 60, 852 60
 8. via 20 inclinata di traverso — quanto 39 — x 638, z 697.5 — Tempio di Claudio (122 m) — tutti gli anni
 9. via 20 inclinata di traverso — quanto 39 — x 648.1, z 698.4 — Tempio di Claudio (123 m) — tutti gli anni
 10. via 1 inclinata di traverso — quanto 31 — x 398.5, z 547.3 — Domus Augustana e stadio palatino (159 m) — tutti gli anni
-11. via 17 inclinata di traverso — quanto 23 — x -256.2, z 133.4 — Tempio di Giove Capitolino (121 m) — tutti gli anni
+11. via 17 inclinata di traverso — quanto 23 — x -256.2, z 133.4 — Area Capitolina (105 m) — tutti gli anni
 12. via 16 inclinata di traverso — quanto 24 — x -134.5, z 362.1 — Arco degli Argentari (61 m) — tutti gli anni
 13. via 20 inclinata di traverso — quanto 39 — x 1189.9, z 665.4 — Santo Stefano Rotondo (309 m) — tutti gli anni
 14. via 20 inclinata di traverso — quanto 38 — x 1163.1, z 678.7 — Santo Stefano Rotondo (280 m) — tutti gli anni
@@ -1165,7 +1165,7 @@ Casi per anno: 235 60, 300 60, 410 60, 550 60, 800 60, 852 60
 20. via 8 inclinata di traverso — quanto 21 — x 244.8, z -214.3 — Foro di Augusto e tempio di Marte Ultore (99 m) — tutti gli anni
 21. via 20 inclinata di traverso — quanto 38 — x 1244.9, z 641.6 — Santo Stefano Rotondo (366 m) — tutti gli anni
 22. via 8 inclinata di traverso — quanto 20 — x 240.2, z -166.4 — Foro di Augusto e tempio di Marte Ultore (94 m) — tutti gli anni
-23. via 17 inclinata di traverso — quanto 19 — x -240.4, z 124.3 — Tempio di Giove Capitolino (117 m) — tutti gli anni
+23. via 17 inclinata di traverso — quanto 19 — x -240.4, z 124.3 — Area Capitolina (101 m) — tutti gli anni
 24. via 20 inclinata di traverso — quanto 28 — x 608.3, z 694.2 — Tempio di Claudio (126 m) — tutti gli anni
 25. via 31 inclinata di traverso — quanto 29 — x 718.4, z 695.9 — Arco di Dolabella e Silano (120 m) — tutti gli anni
 26. via 16 inclinata di traverso — quanto 20 — x -135.4, z 367.1 — Arco degli Argentari (62 m) — tutti gli anni
