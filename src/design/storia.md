@@ -609,3 +609,10 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - `js/dati.js`: una frase in coda al testo dell'evento dell'800 (vesti e pose di Carlo e del papa sono uno schema).
 - MISURE (`src/prove/ottim/altro/prova-scene/clic3-*.log`): 274, 455, 800, 852 triangoli da +0,5% a +1% al PC, da −0,4% a +0,9% nel modo telefono; maglie da 0 a −2; velo, memoria, programmi uguali. `FILI` identica. COLLAUDO COMPLETO: nessuna classe peggiorata, triangoli 0,0%.
 - VEDUTE mie: gradini di San Pietro nell'800 da 5 e da 20 m, base e patch (guardate). NON A POSTO (1239): miglioramento modesto; le altre figure non guardate da me; dichiarato in pagina solo l'800. NON PROVATO: telefono vero, notte, le scene del 274, 455 e 852 da vicino.
+
+## 13 dicembre 2026, ore 12:50: versione 20261213-1247: SCENE, patch 04 dell'ALTRO AGENTE: FOLLA E INSEGNE
+
+- `js/scene-tappe.js`: in `uomo` il campo nuovo `o.fuori` (persone all'aperto, senza scudo, con una posa, non Carlo): chiave `via|` per `emetti` e per `SAGOME`, posa più marcata e spalle più larghe in `personaGeo`, sagoma lontana con le spalle larghe in `sagoma`; funzione nuova `drappo(B,x,z,y,col,l,h,coda)` (sei pieghe al posto della scatola; il materiale della scena ha già due facce), usata da `insegna` e dalla `bandiera` di `carlo800`. Applicata senza ritocchi.
+- MISURE (`src/prove/ottim/altro/prova-scene/clic4-*.log`, `clic4r`, `clic4s`): tredici scene, PC e modo telefono: triangoli uguali, 800 −0,3% e −0,5%; maglie, memoria, programmi uguali; velo dell'800 e dell'852 ripetuto cinque volte per parte, ordine alternato: 283-425 contro 294-415 ms, 252-356 contro 266-423 ms.
+- CONTROLLI: diff letto; `node --check`, commenti 7; `FILI` identica al PC e nel modo telefono; vedute mie dell'800 (gradini e piazza), base e patch, guardate; COLLAUDO COMPLETO: nessuna classe peggiorata, peso uguale; base rifatta.
+- NON A POSTO (1240): la folla cambia appena; guardato solo l'800. NON PROVATO: telefono vero, notte, le altre scene da vicino.

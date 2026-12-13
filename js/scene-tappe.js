@@ -47,6 +47,7 @@ function sagoma(o,col){
   var v=o&&o.v?(typeof o.v==='string'?RM.VESTI[o.v]:o.v):null, lunga=v?v.orlo<.2:(o&&(o.f===2||o.f===3)), mt=v&&v.manto&&v.manto.t, sopra=v?((v.manto&&v.manto.col)||(v.velo&&v.velo.col)||null):(o&&o.f===1?(o.sopra||V_LANA):o&&o.f===2?(o.velo||V_VELO):null);
   var tutto=mt==='paenula'||mt==='lungo'||mt==='planeta'||mt==='toga'||mt==='toga3', corpo=col, alto=sopra||col, basso=tutto&&sopra?sopra:corpo, sol=v&&v.lancia;
   var ch=[lunga?1:0,esatto(corpo),esatto(alto),esatto(basso),sol?esatto(v.scudo.col||C.grigio):'',v&&v.elmo?1:0,v&&v.velo?esatto(v.velo.col):''].join('|');      // colori esatti (11 dicembre 2026, scene a richiesta): con hex due tinte a meno di 1/255 prendevano la sagoma di chi era venuto prima, e il risultato dipendeva dall'ordine in cui si costruiscono le scene
+  if(o && o.fuori) ch='via|'+ch;
   if(SAGOME[ch]) return SAGOME[ch];
   if(PARTE_DI) (PARTE_DI.sagome||(PARTE_DI.sagome=[])).push(ch);      // nata con una scena a richiesta: se ne va con lei
   var y0=lunga?.004:.045, gambe=C.pelle.clone().multiplyScalar(.8), pr=[[.0195,y0],[.0162,.095],[.0178,.13],[.0135,.143],[.005,.149]];
@@ -60,6 +61,14 @@ function sagoma(o,col){
     parti.push(colora(new THREE.BoxGeometry(.0018,.23,.0018).translate(-.024,.115,.011).toNonIndexed(),P.tronco));
     if(v.elmo) parti.push(colora(new THREE.BoxGeometry(.0022,v.elmo.cresta*.1,.018).translate(0,.174+v.elmo.cresta*.05,0).toNonIndexed(),RM.col(0x3a2f27))); }
   var tot=fondi(parti.map(function(q){ return {g:q}; })); parti.forEach(function(q){ q.dispose(); });
+  if(o && o.fuori && !sol){
+    var vert=tot.attributes.position, lato=corpo.r>corpo.g?1:-1;
+    for(i=0;i<vert.count;i++){
+      var h=vert.getY(i), spalla=Math.max(0,1-Math.abs(h-.126)/.035);
+      vert.setX(i,vert.getX(i)*(1+.23*spalla)+lato*.003*Math.min(1,h/.08));
+      vert.setZ(i,vert.getZ(i)+.004*Math.max(0,(h-.105)/.07));
+    }
+  }
   return (SAGOME[ch]=tot);
 }
 function colora(g,c,f){ var n=g.attributes.position.count, a=new Float32Array(n*3); for(var i=0;i<n;i++){ var q=(f&&f(g.attributes.position.getY(i)))||c; a[i*3]=q.r; a[i*3+1]=q.g; a[i*3+2]=q.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); return g; }      // f(y): un altro colore a quella quota
@@ -153,7 +162,8 @@ var V_BIANCO=RM.col(0xefe9da), V_LANA=RM.col(0x6b5a44), V_VELO=RM.col(0xe2d6bc),
 function uomo(B,x,z,y,col,scudo,ry,ruolo){
   if(DETT){ persona(B,x,z,y,col,scudo,ry,ruolo); return; }
   var o=opzioni(col,scudo,ruolo,contaP++);      // una volta sola: persona e sagoma hanno la stessa veste (e l'inverno dell'800 vale anche qui)
-  voce(B,x,y,z,function(Q){ emetti(Q,chiaveP(o),function(){ return personaGeo(o); },locale(x,y,z,ry),o.veste); },function(Q){ pedina(Q,x,z,y,col,scudo,ry,o); },ruolo==='folla'?1.6:1);
+  if(!PIENA && !scudo && o.posa && ruolo!=='carlo') o.fuori=true;
+  voce(B,x,y,z,function(Q){ emetti(Q,(o.fuori?'via|':'')+chiaveP(o),function(){ return personaGeo(o); },locale(x,y,z,ry),o.veste); },function(Q){ pedina(Q,x,z,y,col,scudo,ry,o); },ruolo==='folla'?1.6:1);
 }
 function cavaliere(B,x,z,y,ry,colC,colU,solo,ruolo){
   if(DETT){ cavaliereVero(B,x,z,y,ry,colC,colU,solo,ruolo); return; }
@@ -394,6 +404,10 @@ function personaGeo(o){
   function braccio(p,nn,s){ var a=-.3*s, b=-.45; p.copy(ruota(ruota(p,Z,a,.138,0,s*.02),X,b,.138,0,0)); if(nn){ nn.applyAxisAngle(Z,a).applyAxisAngle(X,b); } }
   function testa(p,nn){ p.copy(ruota(p,X,o.chino,.143,0,0)); if(nn) nn.applyAxisAngle(X,o.chino); }
   function alza(p,nn,s){ var up=o.braccia===1||o.braccia===3, a=(up?.3:-.06)*s, b=up?-2.6:-1.4; p.copy(ruota(ruota(p,Z,a,.138,0,s*.02),X,b,.138,0,0)); if(nn){ nn.applyAxisAngle(Z,a).applyAxisAngle(X,b); } }
+  if(o.fuori){
+    var lato=o.k===3?1:-1, gesto=o.posa.braccio;
+    o.posa={yaw:o.posa.yaw*1.32+.09*lato,braccio:gesto||((o.k && o.posa.anca)?1:0),anca:o.posa.anca*1.28};
+  }
   var MN=RM.figuraMani||{'-1':[-.21,.81,.095],'1':[.206,.815,.135]};
   function mano(i){ var j=i*3, M=MN[pa[j]>0?1:-1]; return Math.hypot(pa[j]-M[0]*.1,pa[j+1]-M[1]*.1,pa[j+2]-M[2]*.1)<.0047; }      // un vertice della mano (js/vita.js, RM.figuraMani, in metri)
   for(i=0;i<n;i++){
@@ -409,6 +423,12 @@ function personaGeo(o){
     else if(o.legato && Math.abs(os)>1.5) braccio(v,w,os>0?1:-1);
     else if(o.chino && Math.abs(os)<.5 && v.y>.143 && Math.abs(v.x)<.13) testa(v,w);
     if(o.posa && !o.legato && !o.braccia && !o.chino && !o.ginocchio) RM.figuraPosa(v,w,os,o.posa);      // la posa (js/vita.js): testa girata, un braccio piegato, il peso su una gamba
+    if(o.fuori){
+      var spalla=Math.max(0,1-Math.abs(v.y-.13)/.03);
+      v.x*=1+spalla*(lato>0?.16:.045);
+      if(v.y>.148 && Math.abs(os)<.5){ v.x*=.96; v.z+=.0022*(v.y-.148)/.024; }
+      if(Math.abs(os)>1.5 && v.y<.103) v.z+=.003*(.103-v.y)/.024;
+    }
     if(o.ginocchio){ if(v.y<GIN){ v.copy(ruota(v,X,Math.PI/2,GIN,0,0)); w.applyAxisAngle(X,Math.PI/2); } v.y-=GIN-.008; }      // in ginocchio (800): le gambe sotto il ginocchio piegate all'indietro, il corpo abbassato
     var om=sa?sa[i]:1; Pp.push(v.x,v.y,v.z); Nn.push(w.x,w.y,w.z); Cc.push(c[0]*om,c[1]*om,c[2]*om); Ff.push(fis?1:0);      // l'ombra delle pieghe (js/vita.js) moltiplica il colore, anche quello della veste data dall'istanza
   }
@@ -446,7 +466,17 @@ function assegna(){
 }
 RM.figureScene={ parti:PARTI, assegna:assegna, tettoTel:TETTO_TEL, triangoli:function(nome){ var t=0; (PARTI[nome]||[]).forEach(function(q){      // per le prove: triangoli di persone accesi in una scena
   if(q.tipo==='blocco') q.coppie.forEach(function(c){ if(c.gd.visible) t+=c.tri*c.g.count; }); else if(q.vari) q.vari.forEach(function(w){ t+=w.m.count*w.m.geometry.attributes.position.count/3; }); }); return t; } };
-function insegna(B,x,z,y,col,alta){ B.scatola(.012,alta,.012,x,y,z,P.tronco).scatola(.11,.08,.008,x+.055,y+alta-.09,z,col); }
+/* Le due facce sono già visibili nel materiale della scena. Le dodici facce della scatola diventano sei pieghe. */
+function drappo(B,x,z,y,col,l,h,coda){
+  var fase=1.3*x+.94*z;
+  function lembo(i,t){
+    var u=i/6, a=7*u+fase+.65*t;
+    return [x+l*u,y-h*t-h*u*(.14-.1*Math.sin(a)),z+l*u*(.12+.22*Math.sin(a))];
+  }
+  for(var i=0;i<6;i++) B.quad(lembo(i,0),lembo(i,1),lembo(i+1,1),lembo(i+1,0),col);
+  if(coda) for(i=0;i<2;i++) B.quad(lembo(i,1),lembo(i,1.42),lembo(i+1,1.42),lembo(i+1,1),col);
+}
+function insegna(B,x,z,y,col,alta){ B.scatola(.012,alta,.012,x,y,z,P.tronco); drappo(B,x,z,y+alta-.01,col,.11,.08,false); }
 
 /* ---------- scene animate (24 novembre 2026) ----------
    Prima le animazioni partivano al cambio di tappa e contavano il tempo con l'orologio del computer: sul telefono, a città chiusa, la regia non parte, e quando la scena
@@ -2022,7 +2052,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
   function salita(x){ var k=Math.round((-245.6-x)/.05); return k<0?SAG:GRAD[Math.min(28,k)]; }
   /* le bandiere della città («vexilla», Annali dei Franchi, 800): più grandi e più numerose (23 novembre 2026, l'utente: «metti delle bandiere»), lungo il lato nord della corsia
      e fra le colonne del portico; colori e forma sono uno schema */
-  function bandiera(B,x,z,y,col,alta){ B.scatola(.016,alta,.016,x,y,z,P.tronco).scatola(.17,.12,.01,x+.085,y+alta-.13,z,col).scatola(.06,.05,.01,x+.03,y+alta-.18,z,col); }
+  function bandiera(B,x,z,y,col,alta){ B.scatola(.016,alta,.016,x,y,z,P.tronco); drappo(B,x,z,y+alta-.01,col,.17,.12,true); }
   for(i=0;i<26;i++){ x=-242+i*1.75; z=zA(x)-(i%2?CO+.5:.66); bandiera(B,x,z,H(x,z),[C.rosso,C.oro,C.bianco,C.porpora][i%4],.55); }
   vicine(B,'800',[-247,-108],function(){
   [-239,-231,-223,-214,-205,-196,-187].forEach(function(cx,k){                                                                            // i gruppi di pellegrini e di cittadini, «per congrua loca»
