@@ -218,3 +218,14 @@ Da far aprire all'utente o che non si leggono da qui:
 - C. Holleran, *Shopping in Ancient Rome* (Oxford 2012): la fonte moderna più vicina al tema (botteghe di Roma, vici dei mestieri); citata dalla pagina di Ostia. Libro: prestito.
 - M. Schoevaert, *Les boutiques d'Ostie* (2018): numeri e tipi delle botteghe di Ostia. Libro: prestito.
 - Pianta marmorea: frammenti con file di botteghe (Stanford, Forma Urbis): non aperti; Stanford era rifiutato dal pannello in un giro precedente.
+
+## 9. Clienti seduti nelle osterie (aggiunta del 13 dicembre 2026 sera, sessione principale)
+
+L'utente: «Mostra anche dei clienti seduti nelle tabernae». Letto e guardato:
+
+- **Roma, testo**: Marziale V 70 (The Latin Library, testo latino letto): Sirisco ha speso tutto «in sellariolis uagus popinis / circa balnea quattuor», e il poeta chiude «nec accubare!» (traduzione mia: girando per le osterie con le sedie, attorno ai quattro bagni; e senza nemmeno sdraiarsi). Dice: a Roma, a fine I secolo, ci sono *popinae* in cui si mangia SEDUTI su sedie (non sdraiati come a cena), e stanno attorno alle terme. Per il IV secolo nessun passo letto.
+- **Pompei, immagine guardata**: pannello dipinto dall'osteria di Salvio, VI 14, 35-36, oggi a Napoli, Museo Archeologico, inv. 111482 (fotografie di ArchaiOptix su Wikimedia Commons, CC BY-SA 4.0: «Wall painting - scenes around the pub - Pompeii (VI 14 35-36) - Napoli MAN 111482 - 01» e «- 04»). Quattro scene in fila. Seconda scena: due uomini seduti fianco a fianco su un sedile basso (uno in tunica rosso scuro, uno in verde), tendono la mano verso una donna in piedi in veste lunga chiara che porta una coppa e una brocca. Terza scena: due uomini seduti uno di fronte all'altro su sgabelli leggeri a quattro gambe sottili, senza schienale; fra loro una tavola da gioco poggiata sulle ginocchia, non su un tavolo; uno tiene il bussolotto; tuniche rosso scuro e giallo chiaro. Nessun tavolo a gambe, nessun bancone nel dipinto.
+- **Ostia, già letto** (`src/testi/vita-roma-fonti.md`, Caseggiato del Termopolio): panche di muratura addossate ai muri ai lati degli ingressi sulla via di Diana.
+- **Non guardati**: i dipinti dell'osteria di via di Mercurio (Pompei VI 10, 1), dove la letteratura dice quattro clienti a un tavolo.
+
+Per chi disegna: due uomini seduti su sgabelli senza schienale dentro il vano o subito accanto alla soglia, uno di fronte all'altro o fianco a fianco; una donna in piedi con coppa e brocca; niente tavolo a gambe (non è nell'immagine guardata). Certezza B per l'esistenza a Roma (Marziale), C per l'aspetto (Pompei, tre secoli prima del 300). In pagina: «clienti seduti su sgabelli, come nei dipinti di un'osteria di Pompei; Marziale ricorda a Roma le osterie con le sedie attorno alle terme».
