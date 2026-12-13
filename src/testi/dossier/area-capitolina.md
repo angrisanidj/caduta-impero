@@ -552,6 +552,22 @@ Riferito dall'altro agente e NON riletto: scheda 64A (muro di 16 m nella carta d
 
 Per il modello: confermato il punto 1 qui sopra (muro massiccio in opera quadrata a secco, di grande spessore); nulla di nuovo per i punti 2-4. L'elenco di ciò che resta sta nelle righe K1-K7 di `src/testi/fonti-mancanti.md`.
 
+### Anni tardi: terzo archivio dell'altro agente e controllo a campione (13 dicembre 2026, notte)
+
+Archivio `src/prove/fonti-altro-agente-capitolina-rovine-20261213/` (una scheda con dodici rimandi). Rilette da me due fonti, sul testo:
+
+- **Platner e Ashby, voce del tempio di Giove** (pp. 297-302), LETTA la parte tarda: la rovina comincia nel V secolo, quando Stilicone porta via le lamine d'oro delle porte (Zosimo V 38); Genserico toglie metà delle tegole dorate (Procopio, *Guerra vandalica* I 5; la voce non dà l'anno); nel VI secolo il tempio è ancora fra le meraviglie (Cassiodoro); nel 571 Narsete «pare» aver tolto le statue, o molte (Chronica Minora I 336: il latino parla di una statua «del palazzo e del Campidoglio»); la nota 6 dice che lo spoglio delle tegole da parte di Costante II nel 665, ripetuto da molti moderni, NON è nel Liber Pontificalis; una bolla di Anacleto II (1130-1138) nomina ancora il «templum maius»; poi poco si sa fino al Cinquecento. Sull'AREA, sul muro e sui portici in età tarda la voce non dice nulla.
+- **Cassiodoro, *Variae* VII 6** (formula del conte degli acquedotti), LETTA la frase: «Capitolia celsa conscendere hoc est humana ingenia superata vidisse». È un paragone d'apertura (le meraviglie sono belle, gli acquedotti anche utili): dice che ai primi del VI secolo il Campidoglio era ancora uno spettacolo, non in che stato fosse ogni edificio.
+
+Riferito dall'altro agente e NON riletto: Dey (bolli di Teodorico sul Campidoglio, restauro possibile, incerto perfino il luogo); Luciani (paesaggio antico riconoscibile fra VI e VIII secolo); la relazione dell'Istituto Archeologico Germanico del 2020 sugli scavi dell'ex Ospedale Teutonico, cioè della Casa Tarpea (pianta e sezione con scala alla figura 9: è il lato sud dell'area, utile anche per la fronte); Aglietti e altri 2023 (sette sepolture fra VIII e XII secolo presso la Casa Tarpea); Parisi Presicce e Danti 2016 (un podio minore e i pavimenti spogliati nel XIV-XV secolo); smottamenti del banco di tufo in età moderna.
+
+Per il modello:
+
+1. **Il criterio di oggi regge**: muro in piedi fino all'852, colonne dei portici che mancano poco per volta dal 720, nessun crollo legato al 455 o alla guerra gotica. Resta una scelta nostra per date e quote, ma ora ha un fondamento generale: il colle è ancora una meraviglia ai primi del VI secolo, e i pavimenti di un podio vengono spogliati solo nel Trecento.
+2. **Da ricontrollare** (riserva 1278): i tetti dei portici cominciano a cadere dal 392 con la regola dei tetti lasciati. Con Cassiodoro è forse presto: da guardare negli anni 410-550.
+3. **Per l'800 e l'852**: sepolture presso la Casa Tarpea fra VIII e XII secolo. Una fonte per mettere tombe sul lato sud dell'area, se la relazione letta dà il posto.
+4. **«Rovina» resta 4**: nessuna fonte dice come stessero muro e portici.
+
 ### Da leggere ancora (in ordine)
 
 Mazzei 2019: le schede su Fides e sui resti di Sant'Omobono, la 64A e la 64B, la Tavola 1; Häuber 2005 capitolo III e le carte 2-5; Reusser 1993 figure 3, 4, 6 (la 3 è riprodotta in Mazzei); Ammerman e Terrenato 1996 (Torrossa: forse a pagamento).
