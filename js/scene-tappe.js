@@ -1163,13 +1163,43 @@ teatro493.seq.citta=true;      // il ponteggio del teatro è stato della città:
    Qui, sul Palatino davanti al palazzo: carri carichi di bronzo e d'oro, uomini che portano fuori pezzi di bronzo, un mucchio di bottino a terra, le tre prigioniere fra le guardie.
    Che cosa fosse il bronzo Procopio non lo dice: statue, porte, arredi, tegole sono possibili, e le forme qui sono generiche; posto, numeri e colori sono uno schema.
    La regia va dal palazzo al Campidoglio (il mezzo tetto di Giove) e poi alla fila verso Porto. */
+/* Figure al lavoro. Piegamento generico del busto, attorno alle anche, senza spostare i piedi. */
+function fatica(B,x,z,y,col,ry,tetto,porta){
+  var o=opzioni(col,null,null,contaP++), ang=tetto?(o.k?.7:.32)+(o.f?.24:0):0;
+  o.posa=null;
+  if(porta) o.braccia=2;
+  function piega(g){
+    if(!ang) return g;
+    var p=g.attributes.position, n=g.attributes.normal;
+    for(var i=0;i<p.count;i++){
+      var h=p.getY(i)-.084;
+      if(h<=0) continue;
+      var a=ang*Math.min(1,h/.033), c=Math.cos(a), s=Math.sin(a);
+      p.setXYZ(i,p.getX(i),.084+c*h-s*p.getZ(i),s*h+c*p.getZ(i));
+      n.setXYZ(i,n.getX(i),c*n.getY(i)-s*n.getZ(i),s*n.getY(i)+c*n.getZ(i));
+    }
+    return g;
+  }
+  voce(B,x,y,z,function(Q){
+    emetti(Q,'lavoro'+ang+'|'+chiaveP(o),function(){ return piega(personaGeo(o)); },locale(x,y,z,ry),o.veste);
+  },function(Q){
+    Q.dentro(x,y,z,ry,function(A){
+      A.geo(piega(sagoma(o,col).clone()),col);
+      if(porta) [-1,1].forEach(function(s){ A.scatola(.012,.012,.057,s*.018,.126,.024,col); });
+    });
+  },1);
+}
 var palazzo455=pigraV('palazzo455',454.6,456,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var r5=RM.casuale(455), B=new RM.Costruttore(), cx=20.18, cz=33.79, i, x, z, VAND=C.grigio;      // 4 dicembre 2026 (giro 2): spostata con la Domus Flavia rimessa sui resti, 30 m davanti alla sua fronte nord-est (prima 18,5; 35,5, che ora cadeva dentro il palazzo)
   for(i=0;i<10;i++){ x=cx-2.2+i*.75; z=cz+(i%2)*.5-(i>5?(i-5)*.5:0); carro(B,x,z,H(x,z),2.4+(r5()-.5)*.3,i%3===1?C.oro:P.bronzo); }      // i carri, in fila verso la discesa al Foro
   for(i=0;i<16;i++){ x=cx-2.6+r5()*5; z=cz-1.6+r5()*.9; B.scatola(.12+r5()*.12,.05+r5()*.12,.1+r5()*.14,x,H(x,z),z,r5()<.3?C.oro:P.bronzo,r5()*3); }      // il mucchio del bottino: pezzi di bronzo e d'oro, di forma generica
   vicine(B,'455',[cx,cz],function(){
   for(i=0;i<22;i++){ x=cx-3+r5()*6; z=cz-2.4+r5()*3.4; var y=H(x,z), ry=r5()*6.28, porta=i%2===0;
-    uomo(B,x,z,y,VAND,null,ry); if(porta) B.scatola(.09,.05,.07,x,y+.19,z,r5()<.25?C.oro:P.bronzo,ry); }      // chi porta fuori e chi carica: un pezzo sulle spalle
+    fatica(B,x,z,y,VAND,ry,false,porta);
+    if(porta) B.dentro(x,y,z,ry,function(A){
+      var col=r5()<.25?C.oro:P.bronzo;
+      A.scatola(.08,.042,.054,0,.138,.049,col);      // il carico sulle braccia, forma generica
+    }); }
   },0);
   var pz=[cx+2.6,cz+1.4], prig=[[0,0,C.porpora],[.12,.06,C.bianco],[-.12,.06,C.bianco]];      // Eudossia e le figlie, fra quattro guardie (l'imperatrice in porpora)
   vicine(B,'455',pz,function(){ prig.forEach(function(q){ var xx=pz[0]+q[0], zz=pz[1]+q[1]; if(q[0]===0) inPrimo(B,xx,zz,H(xx,zz),q[2],2.4,'donna','eudossia'); else uomo(B,xx,zz,H(xx,zz),q[2],null,2.4,'donna'); }); },-1,true);      // le prigioniere prima di tutto, anche in «bassa»
@@ -1193,13 +1223,13 @@ ANIMA[455]=function(){ avvia(pronta(palazzo455).seq); };
 var costante663=pigraV('costante663',662.6,664,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), cx=-70, cz=-68, y0=H(cx,cz), i, a, r, x, z;
   vicine(B,'663',[cx,cz-3],function(){
-  for(i=0;i<40;i++){ a=rnd()*6.283; r=.7+rnd()*1.45; x=cx+Math.cos(a)*r; z=cz+Math.sin(a)*r; uomo(B,x,z,y0+3.6+2.24*.44*Math.sqrt(1-r*r/(2.24*2.24))-.03,C.tunica,null,a); }
-  for(i=0;i<12;i++){ a=rnd()*6.283; x=cx+Math.cos(a)*2.55; z=cz+Math.sin(a)*2.55; uomo(B,x,z,y0+3.12+(2.74-2.55)*.6,C.tunica,null,a); }
+  for(i=0;i<40;i++){ a=rnd()*6.283; r=.7+rnd()*1.45; x=cx+Math.cos(a)*r; z=cz+Math.sin(a)*r; fatica(B,x,z,y0+3.6+2.24*.44*Math.sqrt(1-r*r/(2.24*2.24))-.03,C.tunica,a,true,false); }
+  for(i=0;i<12;i++){ a=rnd()*6.283; x=cx+Math.cos(a)*2.55; z=cz+Math.sin(a)*2.55; fatica(B,x,z,y0+3.12+(2.74-2.55)*.6,C.tunica,a,true,false); }
   for(i=0;i<16;i++){ x=cx+(rnd()-.5)*4; z=cz-5.4-rnd()*2.2; B.scatola(.24,.05+rnd()*.1,.3,x,H(x,z),z,P.bronzo,rnd()); }      // davanti al portico, che guarda a nord
   var F=vicinoAlFiume(cx,cz-6), A=[cx,cz-7], v=[F.x-A[0],F.z-A[1]], L=Math.hypot(v[0],v[1]), d=[v[0]/L,v[1]/L], rv=Math.atan2(d[0],d[1]);
-  for(i=0;i<9;i++){ var s=1+i*(L-9)/9; x=A[0]+d[0]*s; z=A[1]+d[1]*s; if(RM.distFiume(x,z)<6.3) continue; carro(B,x,z,H(x,z),rv,P.bronzo); uomo(B,x-d[1]*.2,z+d[0]*.2,H(x,z),C.tunica,null,rv); }
+  for(i=0;i<9;i++){ var s=1+i*(L-9)/9; x=A[0]+d[0]*s; z=A[1]+d[1]*s; if(RM.distFiume(x,z)<6.3) continue; carro(B,x,z,H(x,z),rv,P.bronzo); fatica(B,x-d[1]*.2,z+d[0]*.2,H(x,z),C.tunica,rv,false,false); }
   var bx=F.x-d[0]*4.6, bz=F.z-d[1]*4.6; B.dentro(bx,-.55,bz,rv+Math.PI/2,function(B){ B.scatola(.5,.18,2.2,0,0,0,P.tronco).scatola(.04,1.1,.04,0,.18,0,P.tronco).scatola(.4,.08,.6,0,.18,.3,P.bronzo); });
-  for(i=0;i<6;i++) uomo(B,F.x-d[0]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,F.z-d[1]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,H(F.x-d[0]*6.8,F.z-d[1]*6.8),C.tunica,null,rv);
+  for(i=0;i<6;i++) fatica(B,F.x-d[0]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,F.z-d[1]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,H(F.x-d[0]*6.8,F.z-d[1]*6.8),C.tunica,rv,false,false);
   });
   return {g:maglia(B), da:662.6, a:664};
 });

@@ -1532,6 +1532,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: sul telefono, da vicino, le zampe del cavallo sono a tre lati e di fianco possono sembrare tavole; la gamba del cavaliere è sottile (riserva 1238). Dimmi se ti sembra meglio o peggio di prima: è l'unico punto che non ho potuto guardare bene sul PC.
 - **Non provato**: telefono vero; la sequenza dell'800 in movimento; la notte.
 
+## 185. Protagonisti, folla, bandiere e gente al lavoro (13 dicembre, patch 03, 04 e 05 dell'altro agente)
+
+- **Che cosa è cambiato**: Carlo e Leone III sui gradini (800), Leone IV (852), Eudossia (455), Tetrico e Zenobia (274) hanno vesti più ampie con le pieghe e una posa loro; la folla all'aperto ha pose un po' più varie; insegne e bandiere sono drappi piegati; nel 455 chi porta via il bottino lo tiene sulle braccia; nel 663 gli uomini sul tetto del Pantheon sono chini. Costo: triangoli al più +2% nella scena, il resto uguale.
+- **Dove guardare**: 800, «Guarda la scena»: i gradini di San Pietro e le bandiere davanti; 455: il cortile del palazzo sul Palatino; 663: la cupola del Pantheon, avvicinandosi; 274 e 852 per gli altri protagonisti.
+- **Non a posto**: il miglioramento di protagonisti e folla è modesto, da lontano quasi nullo; ho tolto dalla patch la statura diversa di Carlo e del papa (nessuna fonte letta); solo per l'800 la pagina dice che vesti e pose sono uno schema (riserve 1239-1241).
+- **Non provato**: telefono vero; notte; 274, 852 e la cupola del 663 da vicino.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

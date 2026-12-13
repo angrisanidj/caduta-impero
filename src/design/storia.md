@@ -616,3 +616,10 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - MISURE (`src/prove/ottim/altro/prova-scene/clic4-*.log`, `clic4r`, `clic4s`): tredici scene, PC e modo telefono: triangoli uguali, 800 −0,3% e −0,5%; maglie, memoria, programmi uguali; velo dell'800 e dell'852 ripetuto cinque volte per parte, ordine alternato: 283-425 contro 294-415 ms, 252-356 contro 266-423 ms.
 - CONTROLLI: diff letto; `node --check`, commenti 7; `FILI` identica al PC e nel modo telefono; vedute mie dell'800 (gradini e piazza), base e patch, guardate; COLLAUDO COMPLETO: nessuna classe peggiorata, peso uguale; base rifatta.
 - NON A POSTO (1240): la folla cambia appena; guardato solo l'800. NON PROVATO: telefono vero, notte, le altre scene da vicino.
+
+## 13 dicembre 2026, ore 13:05: versione 20261213-1303: SCENE, patch 05 dell'ALTRO AGENTE: GENTE AL LAVORO (455 e 663)
+
+- `js/scene-tappe.js`: funzione nuova `fatica(B,x,z,y,col,ry,tetto,porta)` prima di `palazzo455` (figura senza posa; con `tetto` il busto piegato attorno alle anche, chiave `lavoro<angolo>|`; con `porta` le braccia avanti, `o.braccia=2`); in `palazzo455` il carico è una scatola davanti al petto dentro `B.dentro`; in `costante663` gli uomini sul tetto e sull'anello sono chini, quelli ai carri e alla barca dritti. Applicata senza ritocchi.
+- MISURE (`src/prove/ottim/altro/prova-scene/clic5-*.log`), 455 cinque volte per parte: velo uguale al PC e nel modo telefono; triangoli +0,4% e +1,9% nel 455, uguali nel 663; memoria e programmi uguali. `FILI` identica. COLLAUDO COMPLETO: nessuna classe peggiorata, peso uguale; base rifatta.
+- VEDUTE mie: palazzo del 455 da 7 e 14 m (guardate: il carico non è più sospeso sopra la testa); cupola del 663 da quattro punti, sempre troppo lontano. LEZIONE: per guardare figure su un tetto con `vedi-v.mjs` non basta alzare `alt`: la camera punta al suolo e le figure restano piccole.
+- NON A POSTO (1241): nessuna frase in pagina per queste pose; cupola non guardata da vicino. NON PROVATO: telefono vero, notte.
