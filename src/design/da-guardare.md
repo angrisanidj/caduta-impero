@@ -1525,6 +1525,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: tutto a schema (forma, armamento, equipaggio, disposizione); gli uomini a bordo sono fermi e fanno parte dello scafo; le vele sono tutte uguali e tutte spiegate anche all'ormeggio (riserva 1235).
 - **Non provato**: telefono vero; la scena guardata da me nel modo telefono con la geometria ridotta; la notte; il viaggio delle navi fotogramma per fotogramma (misurato solo il ritmo: uguale a prima).
 
+## 184. Cavalli e cavalieri delle scene rifatti (13 dicembre, patch dell'altro agente)
+
+- **Che cosa è cambiato**: i cavalli lontani e quelli del telefono non sono più scatole: hanno collo, testa con le orecchie, zampe, coda; i cavalieri stanno in sella con le gambe sui fianchi. Stesso numero di triangoli di prima. Tutto a schema.
+- **Dove guardare**: 846, «Guarda la scena»: i cavalieri fra le navi e San Pietro e attorno all'atrio, dal PC e dal telefono; 800, «Guarda la scena»: il seguito di Carlo a cavallo mentre passa il ponte (si vede solo durante la sequenza); 312, 472, 546, 852 per gli altri cavalieri.
+- **Non a posto**: sul telefono, da vicino, le zampe del cavallo sono a tre lati e di fianco possono sembrare tavole; la gamba del cavaliere è sottile (riserva 1238). Dimmi se ti sembra meglio o peggio di prima: è l'unico punto che non ho potuto guardare bene sul PC.
+- **Non provato**: telefono vero; la sequenza dell'800 in movimento; la notte.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

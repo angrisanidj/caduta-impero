@@ -70,12 +70,42 @@ function pedina(B,x,z,y,col,scudo,ry,o){
     if(scudo) B.scatola(.012,.075,.06,.032,.05,0,scudo);                                  // scudo tondo visto di taglio: una lastra
   });
 }
-function pedinaCav(B,x,z,y,ry,colC,colU){
-  B.dentro(x,y,z,ry,function(B){
-    B.scatola(.055,.085,.025,0,0,.08,colC).scatola(.055,.085,.025,0,0,-.08,colC).scatola(.06,.07,.22,0,.08,0,colC).scatola(.04,.1,.05,0,.13,.095,colC).scatola(.035,.04,.09,0,.2,.135,colC);
-    B.scatola(.045,.11,.035,0,.15,-.01,colU).scatola(.03,.035,.03,0,.26,-.01,C.pelle);
+function sagomaCavallo(B,col){
+  function sezione(z,r,y,h){ return [[-r,y-h,z],[-r,y+h,z],[r,y+h,z],[r,y-h,z]]; }
+  function unisci(a,b){
+    for(var i=0;i<a.length;i++){ var k=(i+1)%a.length; B.quad(a[i],a[k],b[k],b[i],col); }
+  }
+  var a=sezione(-.094,.018,.122,.019), b=sezione(-.057,.032,.12,.038), c=sezione(.052,.031,.119,.036), d=sezione(.089,.018,.127,.022);
+  unisci(a,b); unisci(b,c); unisci(c,d); B.quad(a[0],a[1],a[2],a[3],col).quad(d[3],d[2],d[1],d[0],col);
+  var nuca=[[-.017,.196,.091],[0,.204,.063],[.017,.196,.091]];
+  unisci([[-.025,.127,.084],[0,.143,.019],[.025,.127,.084]],nuca);
+  var muso=[[-.01,.161,.128],[0,.182,.137],[.01,.161,.128]];
+  unisci(nuca,muso); B.tri(muso[0],muso[1],muso[2],col);
+  [-1,1].forEach(function(s){
+    var x=s*.021;
+    B.tri([x*.33,.198,.082],[x*.75,.195,.089],[x*.66,.22,.077],col);
+    if(s>0) B.tri([-.013,.141,-.086],[.012,.121,-.101],[0,.047,-.117],P.tronco);
+    [-1,1].forEach(function(f){
+      var z=f*.069, p=z+.012*s, j=z+(f>0?.004:-.013);
+      var u=[x-.006,.053,j-.007], v=[x+.006,.053,j+.007];
+      B.quad([x-.012,.116,z-.019],u,v,[x+.012,.116,z+.019],col).quad(u,[x+.006,0,p-.006],[x-.006,0,p+.009],v,col);
+    });
   });
 }
+function pedinaCav(B,x,z,y,ry,colC,colU){
+  B.dentro(x,y,z,ry,function(B){
+    sagomaCavallo(B,colC);
+    var a=[0,.225,-.004], b=[0,.258,.003];
+    function giro(s,l){ return [s*.014,.241,.001+l*.014]; }
+    [-1,1].forEach(function(s){
+      var g=giro(s,s), h=giro(-s,s), k=giro(s,-s), u=[s*.018,.148,-.024], v=[s*.018,.148,.012];
+      B.tri(g,h,a,C.pelle).tri(g,b,h,C.pelle).tri(k,g,a,C.pelle).tri(k,b,g,C.pelle);
+      B.quad(u,v,[s*.025,.226,.018],[s*.025,.226,-.016],colU).quad(s>0?v:u,[-s*.018,.148,s>0?.012:-.024],[-s*.025,.226,s>0?.018:-.016],[s*.025,.226,s>0?.018:-.016],colU);
+      B.quad(u,v,[s*.037,.144,.034],[s*.037,.136,.013],colU).quad([s*.037,.144,.034],[s*.034,.105,.024],[s*.034,.105,.01],[s*.037,.136,.013],C.pelle);
+    });
+  });
+}
+
 
 /* ---------- persone vere nelle messe in scena (24 novembre 2026) ----------
    L'utente, sull'iPhone, davanti ai prigionieri del 593: «sembrano omini lego, non puoi riprodurli meglio?», «puoi fare molto di meglio». Le figure delle scene diventano persone
@@ -269,20 +299,65 @@ function cavaliereVero(dest,x,z,y,ry,colC,colU,solo,ruolo){
   emetti(dest,(leg?'cavL|':'cav|')+hex(cc),function(){ return cavalloGeo(cc,leg); },m,null);
   if(solo) return;
   var o=opzioni(colU,null,ruolo,k); o.f=4; o.sopra=null; o.velo=null; o.s=1; o.v=null; o.posa=null; if(leg){ o.leggero=true; o.pieno=false; }      // a cavallo: la foggia seduta, senza posa (col cavallo leggero anche il cavaliere è leggero)
-  emetti(dest,chiaveP(o),function(){ return personaGeo(o); },m.clone().multiply(locale(0,.068,-.01,0)),o.veste);      // seduto in sella, come RM.figura.cavaliere di js/vita.js
+  if(ANNO_SC===357 || ANNO_SC===274){ emetti(dest,chiaveP(o),function(){ return personaGeo(o); },m.clone().multiply(locale(0,.068,-.01,0)),o.veste); return; }      // stessa figura dei seduti sul carro
+  o.posa={yaw:0,braccio:2,anca:0};
+  emetti(dest,'sella|'+chiaveP(o),function(){
+    var g=personaGeo(o), p=g.attributes.position;
+    for(var i=0;i<p.count;i++){
+      var y=p.getY(i), x=p.getX(i), z=p.getZ(i), s=x<0?-1:1;
+      if(y<.099 && (z>.012||y<.082)){
+        var apre=Math.min(1,Math.max(0,(.095-y)*70+z*13));
+        p.setXYZ(i,x+s*.019*apre,y-.006*apre,z-.009*apre);
+      } else if(y>.099) p.setZ(i,z+.115*(y-.099));
+    }
+    return g;
+  },m.clone().multiply(locale(0,.068,-.01,0)),o.veste);      // seduto in sella, come RM.figura.cavaliere di js/vita.js
 }
 function seduto(dest,x,y,z,ry,col){ var o=opzioni(col,null,null,contaP++); o.f=4; o.sopra=null; o.v=null; o.posa=null; emetti(dest,chiaveP(o),function(){ return personaGeo(o); },locale(x,y,z,ry),o.veste); }      // l'imperatore sul carro
-/* il cavallo leggero dei telefoni: le stesse misure di cavallo() in js/monumenti.js (un centimetro di statua = .0001), con meno lati e senza giunti: circa 200 triangoli invece di 900 */
-function cavalloLeggero(T,col){ var u=.01;
-  function palla(r,x,y,z,sx,sy,sz){ T.geo(new THREE.SphereGeometry(r,6,4).scale(sx,sy,sz).translate(x,y,z),col); }
-  function arto(a,b,r0,r1){ var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(), g=new THREE.CylinderGeometry(r1,r0,L,4,1);
-    g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()))); g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); T.geo(g,col); }
-  palla(3.6*u,0,12.3*u,0,.95,1,2.25); palla(3.2*u,0,12.9*u,-4.6*u,1,1.05,1.1); palla(3.1*u,0,12.6*u,4.6*u,1,1.05,1.1);
-  arto([0,13.5*u,5.5*u],[0,19.4*u,8.6*u],3*u,1.9*u); arto([0,19.6*u,8.4*u],[0,16.6*u,13*u],2*u,1.15*u);
-  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(function(q,n){ var zx=q[1]*5.2*u, xx=q[0]*2.1*u, gin=zx+(q[1]<0?-.9*u:.3*u);
-    if(n===0){ arto([xx,11*u,zx],[xx,7*u,zx+2.6*u],1.5*u,1.05*u); arto([xx,7*u,zx+2.6*u],[xx,3.4*u,zx+1.2*u],1*u,.8*u); }
-    else { arto([xx,11*u,zx],[xx,5.6*u,gin],1.6*u,1*u); arto([xx,5.6*u,gin],[xx,.2*u,zx],.95*u,.85*u); } });
-  arto([0,13.4*u,-7.6*u],[0,6.5*u,-9.6*u],1.1*u,.5*u);
+/* Cavallo leggero, in centimetri di statua. Le sezioni condividono il bordo fra due tratti.
+   Il passo usa ancora il segno di x e di z per distinguere le quattro zampe. */
+function cavalloLeggero(T,col){
+  var crine=col.clone().multiplyScalar(.45), zoccolo=col.clone().multiplyScalar(.29);
+  function punto(x,y,z){ return [x*.01,y*.01,z*.01]; }
+  function tubo(lati,sezioni,diLungo,tinta){
+    var prima, verso=diLungo || sezioni[0][1]>sezioni[1][1]?-1:1;
+    sezioni.forEach(function(q,j){
+      var anello=[], i, a, r, s;
+      for(i=0;i<lati;i++){
+        a=verso*i*2*Math.PI/lati; r=q[3]*Math.sin(a); s=q[4]*Math.cos(a);
+        anello.push(punto(q[0]+r,q[1]+(diLungo?s:0),q[2]+(diLungo?0:s)));
+      }
+      if(prima) for(i=0;i<lati;i++){
+        var k=(i+1)%lati;
+        T.quad(prima[i],prima[k],anello[k],anello[i],q[5]||tinta);
+        if(lati>=5){
+          for(var l=0;l<6;l++){
+            var u=T.nor.length-18+l*3, t=verso*(l===1||l===2||l===4?k:i)*2*Math.PI/lati;
+            T.nor[u]=.4*T.nor[u]+.6*Math.sin(t);
+            T.nor[u+1]=.4*T.nor[u+1]+(diLungo?.6*Math.cos(t):0);
+            T.nor[u+2]=.4*T.nor[u+2]+(diLungo?0:.6*Math.cos(t));
+          }
+        }
+      }
+      prima=anello;
+    });
+  }
+  tubo(6,[[0,13,-8,.1,.1],[0,12.9,-6.4,2.95,2.9],[0,12.5,-4,3.55,3.6],[0,12,0,3.48,3.42],[0,12.4,4,3.55,3.7],[0,12.9,6.6,2.78,2.84],[0,13.2,8,.1,.1]],true,col);
+  tubo(6,[[0,12,5,2.8,2.6],[0,15,5.5,2.63,3.05],[0,17,6.45,2,2.34],[0,19.5,7.6,1.43,1.74],[0,20.2,8.35,1.08,1.1]],false,col);
+  tubo(5,[[0,20.3,8.5,.4,.42],[0,19.1,9.12,1.68,1.86],[0,17.1,11.38,1.02,1.12],[0,16.3,12.4,.15,.23,crine]],true,col);
+  [-1,1].forEach(function(s){
+    T.tri(punto(0,20.3,8.5),punto(s*1.17,19.7,8.34),punto(s*.77,20.64,8.16),col);
+    var a=punto(s*.32,20,7.83), b=punto(s*1.1,20,8.25), c=punto(s*.7,20.38,9), d=punto(s*1.19,22,8.4);
+    T.tri(a,b,d,col).tri(b,c,d,col).tri(c,a,d,crine);
+    T.quad(punto(0,20.9,7.8),punto(s*.62,19.4,7.1),punto(s*.69,16.2,3.3),punto(0,16.3,2.55),crine);
+    T.quad(punto(s*.69,16.2,3.3),punto(s*.62,19.4,7.1),punto(s*.35,19.2,6.14),punto(s*.39,16.1,2.7),crine);
+    [-1,1].forEach(function(f){
+      var x=s*2.08, z=f*5.2, davanti=f>0, piede=z+s*f*.94, ginocchio=z+(davanti?.32:-1.26), g=davanti?6.35:5.38;
+      tubo(3,[[x,12,z,1.71,2.58],[x,9.18,z+(davanti?-.4:1.04),1.44,1.71],[x,g,ginocchio,.88,.87],[x,.99,piede-.26,.65,.59],[x,.05,piede,.92,1.05,zoccolo]],false,col);
+      T.tri(punto(x-.77,.05,piede-.52),punto(x+.77,.05,piede-.52),punto(x,.05,piede+1.05),zoccolo);
+    });
+  });
+  tubo(3,[[0,14.4,-7,.89,1.1],[0,12.2,-8.7,1.05,.95],[.42,8.6,-9.6,.94,.71],[.88,5.48,-9.22,.19,.3]],false,crine);
 }
 var CAV_LEGGERO=false;      // mentre si costruisce il seguito dell'800: il cavallo leggero anche sul PC (70 cavalieri visti da 50 m: con il cavallo delle statue non stavano nel tetto di «media» e restavano pedine)
 function cavalloGeo(col,leg){ var T=new RM.Costruttore(); if(LEGGERA||leg) cavalloLeggero(T,col); else RM.cavalloStatua(T,0,0,0,0,1,col); var g=T.geometria(); g.deleteAttribute('tipo');
@@ -1948,7 +2023,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
   CAV_LEGGERO=false;      // qualche cavaliere dei Franchi in blu, come prima
   var band=[C.rosso,C.oro,C.bianco,C.porpora].map(function(col){ return istanze(function(B){ uomo(B,0,0,0,C.tunica,null,0); bandiera(B,.03,0,0,col,.55); },2,'800','bandiere',1,null,true); });
   var re=istanze(function(B){ cavaliere(B,0,0,0,0,C.bianco,franco); },1,'800','carlo',1,null,true), cavallo=istanze(function(B){      // il cavallo, senza cavaliere
-    B.scatola(.055,.085,.025,0,0,.08,C.bianco).scatola(.055,.085,.025,0,0,-.08,C.bianco).scatola(.06,.07,.22,0,.08,0,C.bianco).scatola(.04,.1,.05,0,.13,.095,C.bianco).scatola(.035,.04,.09,0,.2,.135,C.bianco); },1,'800','carlo',1,
+    sagomaCavallo(B,C.bianco); },1,'800','carlo',1,
     function(B){ cavaliere(B,0,0,0,0,C.bianco,null,true); },true);
   var aPiedi=istanze(function(B){ uomo(B,0,0,0,franco,null,0,'carlo'); },1,'800','carlo',1,null,true);
   cav.concat([capi,re,cavallo]).forEach(function(m){ senzaOmbra(m); appoggioIstanze(m,.035,.13); }); band.concat([aPiedi]).forEach(function(m){ senzaOmbra(m); appoggioIstanze(m,.028,.028); });      // il corteo si muove: niente ombra nella mappa del sole (si veda ombre800, più sotto), la macchia d'appoggio
