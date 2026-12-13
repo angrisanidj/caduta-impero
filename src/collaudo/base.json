@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T07:11:32.610Z",
- "commit": "0e64e73",
- "costruzione_ms": 27747,
+ "quando": "2026-12-13T08:01:08.426Z",
+ "commit": "94c1455",
+ "costruzione_ms": 29742,
  "anni": {
   "235": {
    "anno": 235,
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1271,
-    "strade": 732,
-    "piani": 180,
-    "acquedotti": 10,
-    "appoggio": 32,
-    "scale": 125,
-    "ingressi": 91,
-    "ingombri": 597,
-    "facce": 210,
-    "gente": 255
+    "prepara": 1065,
+    "strade": 639,
+    "piani": 195,
+    "acquedotti": 9,
+    "appoggio": 35,
+    "scale": 78,
+    "ingressi": 57,
+    "ingombri": 524,
+    "facce": 184,
+    "gente": 239
    },
    "dati": {
     "tappe": 59,
@@ -7324,14 +7324,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 220,
-    "triangoli": 1857314,
+    "disegni": 219,
+    "triangoli": 1856750,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4078
+   "ms": 3517
   },
   "300": {
    "anno": 300,
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1117,
-    "strade": 670,
-    "piani": 175,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 118,
-    "ingressi": 58,
-    "ingombri": 512,
-    "facce": 192,
-    "gente": 230
+    "prepara": 1264,
+    "strade": 579,
+    "piani": 156,
+    "acquedotti": 6,
+    "appoggio": 27,
+    "scale": 59,
+    "ingressi": 44,
+    "ingombri": 488,
+    "facce": 174,
+    "gente": 205
    },
    "dati": {
     "tappe": 59,
@@ -14669,14 +14669,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 241,
-    "triangoli": 2099723,
+    "disegni": 240,
+    "triangoli": 2099159,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3617
+   "ms": 3496
   },
   "410": {
    "anno": 410,
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1058,
-    "strade": 461,
-    "piani": 161,
-    "acquedotti": 6,
-    "appoggio": 22,
-    "scale": 56,
-    "ingressi": 61,
-    "ingombri": 507,
-    "facce": 182,
-    "gente": 204
+    "prepara": 1456,
+    "strade": 584,
+    "piani": 172,
+    "acquedotti": 7,
+    "appoggio": 27,
+    "scale": 110,
+    "ingressi": 55,
+    "ingombri": 529,
+    "facce": 231,
+    "gente": 190
    },
    "dati": {
     "tappe": 59,
@@ -19109,14 +19109,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 279,
-    "triangoli": 2187320,
+    "disegni": 278,
+    "triangoli": 2186756,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3477
+   "ms": 4052
   },
   "550": {
    "anno": 550,
@@ -23769,15 +23769,15 @@
     }
    },
    "tempi": {
-    "prepara": 974,
-    "strade": 593,
-    "piani": 167,
-    "acquedotti": 9,
-    "appoggio": 37,
-    "scale": 74,
-    "ingressi": 61,
-    "ingombri": 621,
-    "facce": 203,
+    "prepara": 1043,
+    "strade": 488,
+    "piani": 145,
+    "acquedotti": 6,
+    "appoggio": 32,
+    "scale": 80,
+    "ingressi": 60,
+    "ingombri": 516,
+    "facce": 163,
     "gente": 16
    },
    "dati": {
@@ -23792,14 +23792,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 253,
-    "triangoli": 2792638,
+    "disegni": 252,
+    "triangoli": 2792074,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3416
+   "ms": 3227
   },
   "800": {
    "anno": 800,
@@ -28047,7 +28047,7 @@
      ]
     },
     "gente": {
-     "n": 411,
+     "n": 406,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -28398,36 +28398,36 @@
        "dove": "Foro Boario (61 m)"
       },
       {
-       "punti": 2,
-       "x": -49.4,
-       "z": 227.7,
+       "punti": 1,
+       "x": -55.8,
+       "z": 222.8,
        "che": "fuori",
        "quanto": 1,
        "dove": "Magazzini di Agrippa (42 m)"
       },
       {
        "punti": 1,
-       "x": -67.4,
-       "z": 228.4,
+       "x": -73.8,
+       "z": 223.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (54 m)"
+       "dove": "Magazzini di Agrippa (55 m)"
       },
       {
        "punti": 1,
-       "x": -68.2,
-       "z": 221.3,
+       "x": -55.3,
+       "z": 223.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (49 m)"
+       "dove": "Magazzini di Agrippa (42 m)"
       },
       {
        "punti": 1,
-       "x": -71.8,
-       "z": 240.7,
+       "x": -78.2,
+       "z": 235.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (66 m)"
+       "dove": "Magazzini di Agrippa (67 m)"
       },
       {
        "punti": 1,
@@ -28503,43 +28503,43 @@
       },
       {
        "punti": 1,
-       "x": 858.7,
-       "z": 867.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Peregrina (47 m)"
-      },
-      {
-       "punti": 1,
-       "x": 876.8,
-       "z": 871.3,
+       "x": 855,
+       "z": 869,
        "che": "fuori",
        "quanto": 1,
        "dove": "Castra Peregrina (45 m)"
       },
       {
        "punti": 1,
-       "x": 862.6,
-       "z": 855.1,
+       "x": 873.1,
+       "z": 872.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Peregrina (59 m)"
+       "dove": "Castra Peregrina (43 m)"
       },
       {
        "punti": 1,
-       "x": 867,
-       "z": 848.1,
+       "x": 859,
+       "z": 856.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Peregrina (67 m)"
+       "dove": "Castra Peregrina (58 m)"
       },
       {
        "punti": 1,
-       "x": 885.9,
-       "z": 851.8,
+       "x": 863.4,
+       "z": 849.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santo Stefano Rotondo (49 m)"
+       "dove": "Castra Peregrina (65 m)"
+      },
+      {
+       "punti": 1,
+       "x": 882.3,
+       "z": 853.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Santo Stefano Rotondo (51 m)"
       },
       {
        "punti": 1,
@@ -28615,40 +28615,32 @@
       },
       {
        "punti": 1,
-       "x": -169.3,
-       "z": 340.9,
+       "x": -184.7,
+       "z": 334.6,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
       },
       {
        "punti": 1,
-       "x": -189.3,
-       "z": 343.3,
+       "x": -166.5,
+       "z": 331.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco degli Argentari"
+      },
+      {
+       "punti": 2,
+       "x": -188.2,
+       "z": 339.3,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
       },
       {
        "punti": 1,
-       "x": -166.7,
-       "z": 336.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -179.5,
-       "z": 332.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -182.9,
-       "z": 336.6,
+       "x": -172,
+       "z": 331.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
@@ -28855,7 +28847,7 @@
       }
      ],
      "perMille": {
-      "fuori": 411,
+      "fuori": 406,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -28879,16 +28871,16 @@
     }
    },
    "tempi": {
-    "prepara": 1725,
-    "strade": 648,
-    "piani": 189,
+    "prepara": 1678,
+    "strade": 537,
+    "piani": 161,
     "acquedotti": 8,
-    "appoggio": 29,
-    "scale": 60,
-    "ingressi": 82,
-    "ingombri": 564,
-    "facce": 184,
-    "gente": 17
+    "appoggio": 37,
+    "scale": 90,
+    "ingressi": 67,
+    "ingombri": 584,
+    "facce": 183,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -28902,14 +28894,14 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 270,
-    "triangoli": 3041300,
+    "disegni": 269,
+    "triangoli": 3040682,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4324
+   "ms": 4280
   },
   "852": {
    "anno": 852,
@@ -33397,7 +33389,7 @@
      ]
     },
     "gente": {
-     "n": 250,
+     "n": 249,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -33764,41 +33756,41 @@
        "dove": "Foro Boario (47 m)"
       },
       {
-       "punti": 2,
-       "x": -49.4,
-       "z": 227.7,
+       "punti": 1,
+       "x": -55.8,
+       "z": 222.8,
        "che": "fuori",
        "quanto": 1,
        "dove": "Magazzini di Agrippa (42 m)"
       },
       {
        "punti": 1,
-       "x": -67.4,
-       "z": 228.4,
+       "x": -73.8,
+       "z": 223.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (54 m)"
+       "dove": "Magazzini di Agrippa (55 m)"
       },
       {
        "punti": 1,
-       "x": -68.2,
-       "z": 221.3,
+       "x": -55.3,
+       "z": 223.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (49 m)"
+       "dove": "Magazzini di Agrippa (42 m)"
       },
       {
        "punti": 1,
-       "x": -71.8,
-       "z": 240.7,
+       "x": -78.2,
+       "z": 235.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Agrippa (66 m)"
+       "dove": "Magazzini di Agrippa (67 m)"
       },
       {
        "punti": 1,
-       "x": -42.9,
-       "z": 226.3,
+       "x": -49.3,
+       "z": 221.4,
        "che": "fuori",
        "quanto": 1,
        "dove": "Magazzini di Agrippa (37 m)"
@@ -33877,51 +33869,51 @@
       },
       {
        "punti": 1,
-       "x": 858.7,
-       "z": 867.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Peregrina (47 m)"
-      },
-      {
-       "punti": 1,
-       "x": 876.8,
-       "z": 871.3,
+       "x": 855,
+       "z": 869,
        "che": "fuori",
        "quanto": 1,
        "dove": "Castra Peregrina (45 m)"
       },
       {
        "punti": 1,
-       "x": 862.6,
-       "z": 855.1,
+       "x": 873.1,
+       "z": 872.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Peregrina (59 m)"
+       "dove": "Castra Peregrina (43 m)"
       },
       {
        "punti": 1,
-       "x": 867,
-       "z": 848.1,
+       "x": 859,
+       "z": 856.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Peregrina (67 m)"
+       "dove": "Castra Peregrina (58 m)"
       },
       {
        "punti": 1,
-       "x": 885.9,
-       "z": 851.8,
+       "x": 863.4,
+       "z": 849.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santo Stefano Rotondo (49 m)"
+       "dove": "Castra Peregrina (65 m)"
       },
       {
        "punti": 1,
-       "x": 863.1,
-       "z": 862,
+       "x": 882.3,
+       "z": 853.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Peregrina (52 m)"
+       "dove": "Santo Stefano Rotondo (51 m)"
+      },
+      {
+       "punti": 1,
+       "x": 859.5,
+       "z": 863.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Peregrina (51 m)"
       },
       {
        "punti": 1,
@@ -34013,48 +34005,32 @@
       },
       {
        "punti": 1,
-       "x": -169.3,
-       "z": 340.9,
+       "x": -184.7,
+       "z": 334.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco degli Argentari"
+      },
+      {
+       "punti": 2,
+       "x": -166.5,
+       "z": 331.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco degli Argentari"
+      },
+      {
+       "punti": 2,
+       "x": -188.2,
+       "z": 339.3,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
       },
       {
        "punti": 1,
-       "x": -189.3,
-       "z": 343.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -166.7,
-       "z": 336.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -179.5,
-       "z": 332.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -182.9,
-       "z": 336.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -179,
-       "z": 330.8,
+       "x": -172,
+       "z": 331.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
@@ -34605,7 +34581,7 @@
       }
      ],
      "perMille": {
-      "fuori": 250,
+      "fuori": 249,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -34629,16 +34605,16 @@
     }
    },
    "tempi": {
-    "prepara": 2036,
-    "strade": 718,
-    "piani": 254,
-    "acquedotti": 8,
-    "appoggio": 30,
-    "scale": 98,
-    "ingressi": 89,
-    "ingombri": 821,
-    "facce": 185,
-    "gente": 27
+    "prepara": 1334,
+    "strade": 502,
+    "piani": 172,
+    "acquedotti": 5,
+    "appoggio": 22,
+    "scale": 56,
+    "ingressi": 51,
+    "ingombri": 591,
+    "facce": 177,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -34652,19 +34628,19 @@
     "monumentiConNome": 207
    },
    "peso": {
-    "disegni": 258,
-    "triangoli": 3070504,
+    "disegni": 257,
+    "triangoli": 3069886,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5075
+   "ms": 3664
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17511,
+  "ms": 18089,
   "errori": 0,
   "testi": []
  },
