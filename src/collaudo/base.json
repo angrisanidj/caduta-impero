@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T17:27:46.645Z",
- "commit": "51ff928",
- "costruzione_ms": 32434,
+ "quando": "2026-12-13T19:08:07.854Z",
+ "commit": "3d830a9",
+ "costruzione_ms": 24417,
  "anni": {
   "235": {
    "anno": 235,
@@ -722,7 +722,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -778,7 +778,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -1386,7 +1386,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -2149,7 +2149,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -6833,7 +6833,7 @@
        "z": 84.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Area Capitolina (65 m)"
       },
       {
        "punti": 1,
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1312,
-    "strade": 670,
-    "piani": 210,
-    "acquedotti": 8,
-    "appoggio": 35,
-    "scale": 83,
-    "ingressi": 56,
-    "ingombri": 564,
-    "facce": 207,
-    "gente": 298
+    "prepara": 994,
+    "strade": 581,
+    "piani": 192,
+    "acquedotti": 9,
+    "appoggio": 25,
+    "scale": 64,
+    "ingressi": 43,
+    "ingombri": 454,
+    "facce": 173,
+    "gente": 187
    },
    "dati": {
     "tappe": 59,
@@ -7325,13 +7325,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1858913,
+    "triangoli": 1858975,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4128
+   "ms": 3155
   },
   "300": {
    "anno": 300,
@@ -8052,7 +8052,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -8108,7 +8108,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -8716,7 +8716,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -9479,7 +9479,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1223,
-    "strade": 656,
-    "piani": 192,
-    "acquedotti": 8,
-    "appoggio": 27,
-    "scale": 77,
-    "ingressi": 47,
-    "ingombri": 535,
-    "facce": 204,
-    "gente": 396
+    "prepara": 1150,
+    "strade": 516,
+    "piani": 143,
+    "acquedotti": 6,
+    "appoggio": 25,
+    "scale": 82,
+    "ingressi": 41,
+    "ingombri": 530,
+    "facce": 155,
+    "gente": 154
    },
    "dati": {
     "tappe": 59,
@@ -14670,13 +14670,13 @@
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2101314,
+    "triangoli": 2101376,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4018
+   "ms": 3157
   },
   "410": {
    "anno": 410,
@@ -15416,7 +15416,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -15472,7 +15472,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -16080,7 +16080,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -16843,7 +16843,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1419,
-    "strade": 690,
-    "piani": 187,
-    "acquedotti": 6,
-    "appoggio": 38,
-    "scale": 126,
-    "ingressi": 53,
-    "ingombri": 613,
-    "facce": 218,
-    "gente": 248
+    "prepara": 1083,
+    "strade": 441,
+    "piani": 130,
+    "acquedotti": 5,
+    "appoggio": 20,
+    "scale": 59,
+    "ingressi": 38,
+    "ingombri": 458,
+    "facce": 159,
+    "gente": 152
    },
    "dati": {
     "tappe": 59,
@@ -19110,13 +19110,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2189074,
+    "triangoli": 2189112,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4373
+   "ms": 2903
   },
   "550": {
    "anno": 550,
@@ -19840,7 +19840,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -19896,7 +19896,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -20504,7 +20504,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -21270,7 +21270,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -23761,16 +23761,16 @@
     }
    },
    "tempi": {
-    "prepara": 1335,
-    "strade": 571,
-    "piani": 165,
-    "acquedotti": 37,
+    "prepara": 1148,
+    "strade": 539,
+    "piani": 181,
+    "acquedotti": 4,
     "appoggio": 22,
-    "scale": 68,
-    "ingressi": 49,
-    "ingombri": 708,
-    "facce": 219,
-    "gente": 14
+    "scale": 58,
+    "ingressi": 42,
+    "ingombri": 492,
+    "facce": 173,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -23785,13 +23785,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2794378,
+    "triangoli": 2794464,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3849
+   "ms": 3020
   },
   "800": {
    "anno": 800,
@@ -24515,7 +24515,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -24571,7 +24571,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -25179,7 +25179,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -25945,7 +25945,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -28887,16 +28887,16 @@
     }
    },
    "tempi": {
-    "prepara": 2129,
-    "strade": 844,
-    "piani": 211,
-    "acquedotti": 8,
-    "appoggio": 60,
-    "scale": 119,
+    "prepara": 1559,
+    "strade": 636,
+    "piani": 227,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 71,
     "ingressi": 74,
-    "ingombri": 646,
-    "facce": 226,
-    "gente": 19
+    "ingombri": 499,
+    "facce": 158,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -28911,13 +28911,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3043124,
+    "triangoli": 3043282,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5262
+   "ms": 4041
   },
   "852": {
    "anno": 852,
@@ -29650,7 +29650,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 23,
-       "dove": "Area Capitolina (105 m)"
+       "dove": "Area Capitolina (101 m)"
       },
       {
        "punti": 1,
@@ -29706,7 +29706,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 19,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Area Capitolina (98 m)"
       },
       {
        "punti": 1,
@@ -30314,7 +30314,7 @@
        "z": 83.4,
        "che": "gradino lungo la via 41",
        "quanto": 30,
-       "dove": "Area Capitolina (65 m)"
+       "dove": "Area Capitolina (62 m)"
       }
      ]
     },
@@ -31080,7 +31080,7 @@
        "z": -142.3,
        "che": "casa (tipo 0, forma 0) incassata di 3.2 m a monte",
        "quanto": 3.2,
-       "dove": "Area Capitolina (120 m)"
+       "dove": "Area Capitolina (117 m)"
       },
       {
        "x": 1476.6,
@@ -34629,16 +34629,16 @@
     }
    },
    "tempi": {
-    "prepara": 1559,
-    "strade": 521,
-    "piani": 163,
-    "acquedotti": 5,
-    "appoggio": 21,
-    "scale": 111,
-    "ingressi": 49,
-    "ingombri": 513,
-    "facce": 232,
-    "gente": 16
+    "prepara": 1311,
+    "strade": 469,
+    "piani": 140,
+    "acquedotti": 8,
+    "appoggio": 23,
+    "scale": 77,
+    "ingressi": 59,
+    "ingombri": 507,
+    "facce": 201,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -34653,18 +34653,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3071586,
+    "triangoli": 3071744,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4166
+   "ms": 3658
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 23833,
+  "ms": 14999,
   "errori": 0,
   "testi": []
  },

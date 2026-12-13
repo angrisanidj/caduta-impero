@@ -2580,20 +2580,32 @@ function portaViminale(B){
 /* L'AREA CAPITOLINA (13 dicembre 2026, vuoti, passo 5d; fascicolo src/testi/dossier/area-capitolina.md: sezione 6 e, sopra di lei, le sezioni in coda, «6 bis», voce del LTUR,
    figure 8, 9, 14 e 20). VERSIONE PRUDENTE: il terreno non si tocca (niente ripiani, niente zone: RM.h e le case restano quelli di prima). Coordinate della voce giove, centro
    (-29; 0), ry 0,5: lx verso est, lz verso la fronte del tempio. Il tracciato (AC_POL) parte dal poligono della 6 bis e si ritira verso il tempio dove RM.h scende sotto 5,59, cioè
-   30 cm di modello sotto il ripiano della zona (5,89): la fronte da lz 8,2 a 8,0, i due angoli della fronte smussati lungo il ciglio, il lato ovest fermo a lz 6,2; il lato est
+   30 cm di modello sotto il ripiano della zona (5,89): la fronte da lz 8,2 a 8,0 (passo 5f: ora a 9,2, sotto), i due angoli della fronte smussati lungo il ciglio, il lato ovest fermo a lz 6,2; il lato est
    resta a lx 7,0 (il muro visto da Jordan e la «linea interna» della figura 19 di Mura Sommella) fino a lz 4,3; ovest e retro come nella 6 bis. Circa 1,38 ettari (le fonti:
-   1,5-2, Reusser nel LTUR): più piccolo perché si ferma sul ciglio del colle del modello. SCHEMA, detto in scheda: muro di tufo spesso 1,2 m, posato sul suolo disegnato
+   1,5-2, Reusser nel LTUR): più piccolo perché si ferma sul ciglio del colle del modello. SCHEMA, detto in scheda: muro di tufo spesso 1,2 m (passo 5f: cappellaccio spesso 2 m, a scarpa, sotto), posato sul suolo disegnato
    (RM.hSuolo), con la cima orizzontale 1 m sopra il piano dell'area (sezione 6: muro di sostegno a filo del piano più un parapetto); dove gli si appoggiano i portici la cima sale
    sopra il loro tetto. La porta sull'asse, dove passa il clivo (via 41, non toccata): un varco fra due pilastri di travertino, senza arco né battenti (forma ignota). I portici
    solo su alcuni tratti del lato interno, dietro e accanto al tempio (LTUR, da Tacito e Diodoro): due tratti sul retro (interrotti dietro lo spigolo del basamento, che lì sta a
    7 m dal muro) e il primo tratto del lato est; profondi 4,5 m (la sezione 6 dice 6: con 6 il tetto toccava il basamento), colonne di 6 m a 3 m l'una dall'altra, tetto a una
-   falda di tegole. ROVINA: lo stato è quello del tempio («abbandonato» dal 392); i tetti dei portici cadono con la regola dei tetti lasciati (TETTO, dal 392); le colonne restano
+   falda di tegole. ROVINA: lo stato è quello del tempio («abbandonato» dal 392); i tetti dei portici cadono con la regola dei tetti lasciati (TETTO; passo 5f: dal 537); le colonne restano
    in piedi fino al 719; dal 720 ne manca una su cinque e dall'800 due su cinque, con l'architrave sopra (AC_TOLTE: geometrie in fondo al file); il muro resta in piedi
-   fino all'852 (i muri di sostegno reggono la terra; il muro di tufo visto da Jordan è arrivato all'Ottocento). Nessuna fonte letta dice che cosa restasse dopo il 455 (riserva 1153). */
-var AC_POL=[[7,-2.5],[7,4.3],[5,7],[3.1,8],[-2.9,8],[-4.8,7],[-5.5,6.2],[-5.5,-1],[-3.6,-4],[-1,-4.9]];      // vertici nel riferimento del tempio, in senso antiorario (l'interno a sinistra)
-var AC_VIA=-.06, AC_LUCE=.8, AC_TOLTE=0;      // AC_VIA: l'asse del clivo dove taglia la fronte (lz 8); AC_LUCE: mezza luce della porta (il nastro del clivo va da -0,66 a 0,54); AC_TOLTE: quota delle colonne dei portici che mancano (0 in uso)
+   fino all'852 (i muri di sostegno reggono la terra; il muro di tufo visto da Jordan è arrivato all'Ottocento). Nessuna fonte letta dice che cosa restasse dopo il 455 (riserva 1153).
+   SECONDA COSTRUZIONE (13 dicembre 2026, vuoti, passo 5f; fascicolo, sezione «Lato sud, muro di contenimento e anni tardi»). (1) La FRONTE fra lx -2,6 e +1,0 sta a lz 9,2 e non
+   più a 8,0: gli scavi tedeschi nel giardino dell'ex Ospedale Teutonico (relazione del DAI 2020, figura 9 riportata sulla scena con 0,6 m di scarto ai controlli) danno una platea
+   di calcestruzzo al piano dell'area fra lz 7,47 e 8,52 e strati antichi fino a lz 8,75: lì l'area continuava. Il muro sta 3,5 m oltre lo scavo; due raccordi obliqui ai vertici
+   di prima, senza denti. Platea e zoccoli NON si disegnano (fondazione a filo del piano, funzione ignota; zoccoli senza data). Il suolo disegnato sotto la fronte nuova sta 9-12 m
+   sotto il piano dell'area (misurato ogni 2 m): il terreno non si tocca, il muro scende fino a lui. La porta sta dove il clivo (via 41, non toccata) taglia la fronte nuova.
+   (2) Il MURO è in opera quadrata di cappellaccio, come i due resti veri della carta archeologica di Mazzei 2019 (schede 65E, Casa Tarpea, e 64B, Palazzo Caffarelli): spesso
+   2 m (64B: «più di due metri»), grigio (il peperino grigio già usato nel modello, 0x948c7f: il cappellaccio è un tufo grigio cenere, tinta non misurata; sul lato est resta il tufo giallastro del muraglione del 1886, BullCom XIV), coi filari dei conci
+   dello shader (0,6 m: la fonte dà 0,29; resa comune a tutta la città). La faccia ESTERNA è a SCARPA dove il muro è di sostegno (suolo fuori più di 1 m sotto il piano
+   dell'area), verticale dove è solo recinto: la scarpa c'è nella 65E, quanto pende NO: 1 su 8, schema. Faccia interna verticale. Niente archi né contrafforti: nessuna fonte.
+   (3) I tetti dei portici si contano dal 537 (TETTO), non dal 392: interi fino alla fine del VI secolo, a metà verso il 700, spariti verso la fine dell'VIII (scelta nostra, detta
+   in scheda: Cassiodoro dice il Campidoglio ancora una meraviglia ai primi del VI secolo). */
+var AC_POL=[[7,-2.5],[7,4.3],[5,7],[3.1,8],[1,9.2],[-2.6,9.2],[-4.8,7],[-5.5,6.2],[-5.5,-1],[-3.6,-4],[-1,-4.9]];      // vertici nel riferimento del tempio, in senso antiorario (l'interno a sinistra); passo 5f: la fronte (1; 9,2)-(-2,6; 9,2) sulla platea degli scavi, al posto del vertice (-2,9; 8)
+var AC_ZF=9.2, AC_FR=4, AC_RE=10;      // AC_ZF: lz della fronte; AC_FR: il lato della fronte (con la porta); AC_RE: il lato del retro (portici)
+var AC_VIA=-.04, AC_LUCE=.8, AC_TOLTE=0;      // AC_VIA: l'asse del clivo dove taglia la fronte (lz 9,2, misurato su RM.STRADE[41]); AC_LUCE: mezza luce della porta (il nastro del clivo, largo circa 12 m, va da circa -0,64 a 0,56); AC_TOLTE: quota delle colonne dei portici che mancano (0 in uso)
 function areaCapitolina(B){
-  var c0=Math.cos(.5), s0=Math.sin(.5), Y0=baseGruppo(-29,0), A0=5.89-Y0, T=.12, D=.45, HC=.6, RC=.03, IA=.3, TUFO=P.tufo, TRAV=P.travertino;
+  var c0=Math.cos(.5), s0=Math.sin(.5), Y0=baseGruppo(-29,0), A0=5.89-Y0, T=.2, D=.45, HC=.6, RC=.03, IA=.3, TUFO=RM.col(0x948c7f), TRAV=P.travertino, SCA=1/8;      // T: 2 m (Mazzei 64B); TUFO: il cappellaccio, grigio; SCA: la scarpa, 1 su 8 (schema)
   function hs(lx,lz){ var x=-29+lx*c0+lz*s0, z=-lx*s0+lz*c0; return (RM.hSuolo?RM.hSuolo(x,z):RM.h(x,z))-Y0; }      // il suolo disegnato, in quota locale
   function F(p,col,nv){ var a=p[0], b=p[1], c=p[2], nx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]), ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]), nz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
     var q=nx*nv[0]+ny*nv[1]+nz*nv[2]<0?[p[3],p[2],p[1],p[0]]:p; B.quad(q[0],q[1],q[2],q[3],col); }      // un quadrilatero girato verso nv
@@ -2602,37 +2614,42 @@ function areaCapitolina(B){
   var LT=[]; for(i=0;i<N;i++) LT.push(lato(i));
   function mitra(j,d){ var p=LT[(j+N-1)%N].n, q=LT[j].n, m=[p[0]+q[0],p[1]+q[1]], l=Math.hypot(m[0],m[1]); m=[m[0]/l,m[1]/l]; var k2=d/(m[0]*q[0]+m[1]*q[1]); return [AC_POL[j][0]+m[0]*k2, AC_POL[j][1]+m[1]*k2]; }      // il punto del vertice j spostato di d verso l'interno, sulle due rette parallele ai lati
   /* i portici: la quota del pavimento sopra il suolo più alto sotto di loro (5 cm: nessuna faccia a meno di 3 cm dal suolo) */
-  var t0=LT[0], t9=LT[9], CS=1.55;      // CS: dove finisce sul lato est il tratto alto del muro (lz)
+  var t0=LT[0], CS=1.55, RE=AC_RE;      // CS: dove finisce sul lato est il tratto alto del muro (lz); RE: il lato del retro
   function sulLato(j,lx){ var l=LT[j]; return (lx-l.a[0])/(l.b[0]-l.a[0]); }      // il parametro del lato j dove passa lx
   function punto(j,t,d){ var l=LT[j]; return [l.a[0]+(l.b[0]-l.a[0])*t+l.n[0]*d, l.a[1]+(l.b[1]-l.a[1])*t+l.n[1]*d]; }      // sul lato j, spostato di d verso l'interno
   var MI0=mitra(0,T/2), PC=mitra(0,T/2+D);      // l'angolo nord-est: il filo interno del muro e la linea delle colonne
-  var RUN=[ [{w0:punto(9,sulLato(9,-.7),T/2), w1:punto(9,sulLato(9,1.6),T/2), c0:punto(9,sulLato(9,-.7),T/2+D), c1:punto(9,sulLato(9,1.6),T/2+D)}],
-    [{w0:punto(9,sulLato(9,3.5),T/2), w1:MI0, c0:punto(9,sulLato(9,3.5),T/2+D), c1:PC}, {w0:MI0, w1:[7-T/2,1.4], c0:PC, c1:[7-T/2-D,1.4]}] ];      // due tratti sul retro (il basamento del tempio sta a 7 m dal muro dietro il suo spigolo nord-est: lì niente portico) e il secondo che gira sul lato est fino a lz 1,4
+  var RUN=[ [{w0:punto(RE,sulLato(RE,-.7),T/2), w1:punto(RE,sulLato(RE,1.6),T/2), c0:punto(RE,sulLato(RE,-.7),T/2+D), c1:punto(RE,sulLato(RE,1.6),T/2+D)}],
+    [{w0:punto(RE,sulLato(RE,3.5),T/2), w1:MI0, c0:punto(RE,sulLato(RE,3.5),T/2+D), c1:PC}, {w0:MI0, w1:[7-T/2,1.4], c0:PC, c1:[7-T/2-D,1.4]}] ];      // due tratti sul retro (il basamento del tempio sta a 7 m dal muro dietro il suo spigolo nord-est: lì niente portico) e il secondo che gira sul lato est fino a lz 1,4
   var yS=-1e9; RUN.forEach(function(r){ r.forEach(function(s){ for(var a=0;a<=10;a++) for(var b=0;b<=3;b++){ var t=a/10, v=b/3, x=s.w0[0]+(s.w1[0]-s.w0[0])*t, z=s.w0[1]+(s.w1[1]-s.w0[1])*t, x2=s.c0[0]+(s.c1[0]-s.c0[0])*t, z2=s.c0[1]+(s.c1[1]-s.c0[1])*t;
     yS=Math.max(yS,hs(x+(x2-x)*v*1.2,z+(z2-z)*v*1.2)); } }); }); yS+=.05;
   var yA=yS+HC, yT=yA+.08, HP=yT+.26, HB=A0+.1, HG=HB+.15;      // yA: piede dell'architrave; yT: sua cima; HP: cima del muro dietro i portici; HB: cima del muro (1 m sopra il piano dell'area); HG: cima dei pilastri della porta
   /* il muro: stazioni lungo i lati (al più ogni 5 m, più i punti dove cambia l'altezza e i capi della porta); per ogni tratto fra due stazioni la cima (null: il varco) */
-  var ST=[], TOP=[], g0=sulLato(3,AC_VIA+AC_LUCE), g1=sulLato(3,AC_VIA-AC_LUCE), cS=(CS-t0.a[1])/(t0.b[1]-t0.a[1]);
-  for(i=0;i<N;i++){ var br=[0,1]; if(i===0) br.push(cS); if(i===3) br.push(g0,g1); br.sort(function(x,y){ return x-y; });
+  var ST=[], TOP=[], g0=sulLato(AC_FR,AC_VIA+AC_LUCE), g1=sulLato(AC_FR,AC_VIA-AC_LUCE), cS=(CS-t0.a[1])/(t0.b[1]-t0.a[1]);
+  for(i=0;i<N;i++){ var br=[0,1]; if(i===0) br.push(cS); if(i===AC_FR) br.push(g0,g1); br.sort(function(x,y){ return x-y; });
     var A=mitra(i,T/2), Bm=mitra((i+1)%N,T/2), A2=mitra(i,-T/2), B2=mitra((i+1)%N,-T/2);
     for(k=0;k<br.length-1;k++){ var n=Math.max(1,Math.ceil((br[k+1]-br[k])*LT[i].L/.5)), tm=(br[k]+br[k+1])/2;
-      var h=i===9?HP:i===0&&tm<cS?HP:i===3&&tm>g0&&tm<g1?null:HB;
-      for(var q=0;q<n;q++){ var t=br[k]+(br[k+1]-br[k])*q/n; ST.push({i:[A[0]+(Bm[0]-A[0])*t,A[1]+(Bm[1]-A[1])*t], o:[A2[0]+(B2[0]-A2[0])*t,A2[1]+(B2[1]-A2[1])*t], u:LT[i].u, n:LT[i].n}); TOP.push(h); } } }
+      var h=i===RE?HP:i===0&&tm<cS?HP:i===AC_FR&&tm>g0&&tm<g1?null:HB;
+      for(var q=0;q<n;q++){ var t=br[k]+(br[k+1]-br[k])*q/n; ST.push({i:[A[0]+(Bm[0]-A[0])*t,A[1]+(Bm[1]-A[1])*t], o:[A2[0]+(B2[0]-A2[0])*t,A2[1]+(B2[1]-A2[1])*t], u:LT[i].u, n:LT[i].n, v:k===0&&q===0?i:-1, s:i}); TOP.push(h); } } }      // v: il vertice del poligono, se la stazione ci sta sopra; s: il lato
   var NS=ST.length; ST.push(ST[0]);
-  function piedi(f){ var r=[]; for(var j=0;j<=NS;j++){ var p=ST[j][f], pa=ST[(j+NS-1)%NS][f], pb=ST[(j+1)%NS][f]; r.push(Math.min(hs(p[0],p[1]),hs((p[0]+pa[0])/2,(p[1]+pa[1])/2),hs((p[0]+pb[0])/2,(p[1]+pb[1])/2))-.05); } return r; }      // il piede di ogni faccia 5 cm sotto il suolo più basso fra la stazione e le due vicine
-  var BI=piedi('i'), BO=piedi('o');
+  function piedeF(f,j){ var p=ST[j][f], pa=ST[(j+NS-1)%NS][f], pb=ST[(j+1)%NS][f]; return Math.min(hs(p[0],p[1]),hs((p[0]+pa[0])/2,(p[1]+pa[1])/2),hs((p[0]+pb[0])/2,(p[1]+pb[1])/2))-.05; }      // il piede di una faccia 5 cm sotto il suolo più basso fra la stazione e le due vicine
+  /* la scarpa (passo 5f): dove il suolo fuori sta più di 1 m sotto il piano dell'area (piena da 3 m) il piede esterno (b) va in fuori di un ottavo dell'altezza fra piede e HB; nei vertici sulla mitra */
+  for(k=0;k<NS;k++){ var sk=ST[k], wk=Math.max(0,Math.min(1,(A0-.1-hs(sk.o[0],sk.o[1]))/.2)), dk=wk*SCA*Math.max(0,HB-piedeF('o',k));
+    sk.b=sk.v>=0?mitra(sk.v,-T/2-dk):[sk.o[0]-sk.n[0]*dk,sk.o[1]-sk.n[1]*dk]; }
+  var BI=[], BO=[]; for(k=0;k<NS;k++){ BI.push(piedeF('i',k)); BO.push(Math.min(piedeF('o',k),piedeF('b',k))); } BI.push(BI[0]); BO.push(BO[0]);
+  function testa(s,bi,bo,h,nv){ F([[s.i[0],bi,s.i[1]],[s.b[0],bo,s.b[1]],[s.o[0],HB,s.o[1]],[s.i[0],HB,s.i[1]]],TUFO,nv); if(h>HB) F([[s.i[0],HB,s.i[1]],[s.o[0],HB,s.o[1]],[s.o[0],h,s.o[1]],[s.i[0],h,s.i[1]]],TUFO,nv); }      // la testa del muro sul varco, col profilo della scarpa
   for(k=0;k<NS;k++){ var h=TOP[k], a=ST[k], b=ST[k+1]; if(h==null) continue;
-    var ia=[a.i[0],0,a.i[1]], ib=[b.i[0],0,b.i[1]], oa=[a.o[0],0,a.o[1]], ob=[b.o[0],0,b.o[1]], ni=[a.n[0],0,a.n[1]], no=[-a.n[0],0,-a.n[1]];
-    F([[oa[0],BO[k],oa[2]],[ob[0],BO[k+1],ob[2]],[ob[0],h,ob[2]],[oa[0],h,oa[2]]],TUFO,no);      // la faccia di fuori
-    F([[ia[0],BI[k],ia[2]],[ib[0],BI[k+1],ib[2]],[ib[0],h,ib[2]],[ia[0],h,ia[2]]],TUFO,ni);      // la faccia di dentro
-    F([[oa[0],h,oa[2]],[ob[0],h,ob[2]],[ib[0],h,ib[2]],[ia[0],h,ia[2]]],TUFO,[0,1,0]);      // la cima
+    var ni=[a.n[0],0,a.n[1]], no=[-a.n[0],0,-a.n[1]], M=a.s===0?P.tufo:TUFO;      // M: sul lato est il tufo giallastro del muraglione visto nel 1886 davanti alla scala del Vignola (BullCom XIV; per Jordan è il muro est dell'area), altrove il cappellaccio grigio
+    F([[a.b[0],BO[k],a.b[1]],[b.b[0],BO[k+1],b.b[1]],[b.o[0],HB,b.o[1]],[a.o[0],HB,a.o[1]]],M,no);      // la faccia di fuori fino alla cima del recinto: a scarpa dove il muro è di sostegno
+    if(h>HB) F([[a.o[0],HB,a.o[1]],[b.o[0],HB,b.o[1]],[b.o[0],h,b.o[1]],[a.o[0],h,a.o[1]]],M,no);      // sopra, dove si appoggiano i portici, verticale
+    F([[a.i[0],BI[k],a.i[1]],[b.i[0],BI[k+1],b.i[1]],[b.i[0],h,b.i[1]],[a.i[0],h,a.i[1]]],M,ni);      // la faccia di dentro, verticale
+    F([[a.o[0],h,a.o[1]],[b.o[0],h,b.o[1]],[b.i[0],h,b.i[1]],[a.i[0],h,a.i[1]]],M,[0,1,0]);      // la cima
     var hp=TOP[(k+NS-1)%NS], hn=TOP[(k+1)%NS];
-    if(hp==null) F([[a.i[0],BI[k],a.i[1]],[a.o[0],BO[k],a.o[1]],[a.o[0],h,a.o[1]],[a.i[0],h,a.i[1]]],TUFO,[-a.u[0],0,-a.u[1]]);      // la testa del muro sul varco
-    else if(hp<h) F([[a.i[0],hp,a.i[1]],[a.o[0],hp,a.o[1]],[a.o[0],h,a.o[1]],[a.i[0],h,a.i[1]]],TUFO,[-a.u[0],0,-a.u[1]]);      // il salto della cima, verso il tratto più basso
-    if(hn==null) F([[b.i[0],BI[k+1],b.i[1]],[b.o[0],BO[k+1],b.o[1]],[b.o[0],h,b.o[1]],[b.i[0],h,b.i[1]]],TUFO,[a.u[0],0,a.u[1]]);
-    else if(hn<h) F([[b.i[0],hn,b.i[1]],[b.o[0],hn,b.o[1]],[b.o[0],h,b.o[1]],[b.i[0],h,b.i[1]]],TUFO,[a.u[0],0,a.u[1]]); }
+    if(hp==null) testa(a,BI[k],BO[k],h,[-a.u[0],0,-a.u[1]]);
+    else if(hp<h) F([[a.i[0],hp,a.i[1]],[a.o[0],hp,a.o[1]],[a.o[0],h,a.o[1]],[a.i[0],h,a.i[1]]],M,[-a.u[0],0,-a.u[1]]);      // il salto della cima, verso il tratto più basso
+    if(hn==null) testa(b,BI[k+1],BO[k+1],h,[a.u[0],0,a.u[1]]);
+    else if(hn<h) F([[b.i[0],hn,b.i[1]],[b.o[0],hn,b.o[1]],[b.o[0],h,b.o[1]],[b.i[0],h,b.i[1]]],M,[a.u[0],0,a.u[1]]); }
   /* la porta: due pilastri di travertino ai capi del varco, alti 1,5 m più del muro */
-  [[AC_VIA+AC_LUCE,1],[AC_VIA-AC_LUCE,-1]].forEach(function(g){ var x=g[0]+g[1]*.11, z=8, m=Math.min(hs(x-.13,z-.15),hs(x+.13,z-.15),hs(x-.13,z+.15),hs(x+.13,z+.15))-.05;
+  [[AC_VIA+AC_LUCE,1],[AC_VIA-AC_LUCE,-1]].forEach(function(g){ var x=g[0]+g[1]*.11, z=AC_ZF, m=Math.min(hs(x-.13,z-.15),hs(x+.13,z-.15),hs(x-.13,z+.15),hs(x+.13,z+.15))-.05;
     B.scatola(.22,HG-m,.28,x,m,z,TRAV); });
   /* i portici: colonne, architrave, tetto a una falda, pavimento col gradino verso l'area */
   var nCol=0, ultima=true;
@@ -6967,7 +6984,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
   hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
-  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null, portaviminale:null, areacapitolina:[[AC_VIA,8]]};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
+  statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null, portaviminale:null, areacapitolina:[[AC_VIA,AC_ZF]]};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
 /* Archi da vicino (5 dicembre 2026): le facciate fotografate degli archi che esistono ancora (FOTO in js/costruttore.js). Per arco: box = riquadro del disegno coperto dalla foto
@@ -7471,9 +7488,12 @@ var TENUTA={colosseo:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollo
    nello shader dei coppi in js/costruttore.js). Gli anni si contano dal primo stato che non è più l'uso. Ciò che torna in uso ha il tetto rifatto (RM.rovina). Qui le eccezioni:
    k 0 per le coperture di calcestruzzo, volte e cupole, che il modello non fa cadere senza una fonte (i coppi sopra le volte restano dov'erano); da: per i tetti di bronzo gli
    anni si contano dallo spoglio, perché finché il bronzo c'è il legno resta asciutto (foro di Traiano: «its roof was of timber covered with bronze», Pausania in Platner e Ashby;
-   Venere e Roma: «covered with gilt tiles», Platner e Ashby; tutte e due spogliate nel 663, anno del modello). Massenzio ha la sua geometria del dorso delle volte (dal 630). */
+   Venere e Roma: «covered with gilt tiles», Platner e Ashby; tutte e due spogliate nel 663, anno del modello). Massenzio ha la sua geometria del dorso delle volte (dal 630).
+   areacapitolina (13 dicembre 2026, vuoti, passo 5f): i tetti dei portici dal 537, inizio della guerra gotica (l'anno che il modello usa per la fine della cura pubblica), non dal
+   392: interi fino alla fine del VI secolo, a metà verso il 700, spariti verso la fine dell'VIII; Cassiodoro (Variae VII 6) dice il Campidoglio ancora una meraviglia ai primi
+   del VI secolo; anno scelto, detto in scheda. */
 var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0}, termeelena:{k:0}, settesale:{k:0},
-  forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
+  forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}, areacapitolina:{da:537}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
 /* Quale parte cade, dove una fonte letta lo dice (26 novembre 2026; lo shader in taglio e rmCrollo, js/costruttore.js). zona: [dx, dz, da, a] in coordinate del monumento,
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,
    in frazioni dell'altezza, che arriva col crollo; muri: 0 se cadde solo il tetto. Gli altri monumenti crollano col campo continuo, uguale ovunque. */
