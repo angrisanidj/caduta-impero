@@ -2119,7 +2119,7 @@ RM.riquadri=(function(){
       if(!quanti[k]){ if(q){ q.count=0; q.visible=false; } continue; }
       if(!q || q.instanceMatrix.count<quanti[k] || q.userData.geoDi!==g.id || q.userData.ist!==ist.join(',')){      // una copia nuova (o più grande, o di una geometria cambiata)
         if(q){ scene.remove(q); var gv=q.geometry; gv.index=null; for(nome in gv.attributes) if(!gv.attributes[nome].isInstancedBufferAttribute) delete gv.attributes[nome]; gv.dispose(); q.dispose(); }      // si liberano solo le istanze della copia: posizioni, normali e indici sono dell'originale e restano
-        var cap=Math.max(quanti[k],q?Math.ceil(q.instanceMatrix.count*1.3):0), gq=new THREE.BufferGeometry(); gq.index=g.index; for(nome in a) if(!a[nome].isInstancedBufferAttribute) gq.setAttribute(nome,a[nome]);
+        var cap=Math.max(quanti[k],q?(q.instanceMatrix.count<quanti[k]?Math.ceil(q.instanceMatrix.count*1.3):q.instanceMatrix.count):0), gq=new THREE.BufferGeometry(); gq.index=g.index; for(nome in a) if(!a[nome].isInstancedBufferAttribute) gq.setAttribute(nome,a[nome]);      // la capienza cresce solo se manca posto: prima cresceva di 1,3 volte a ogni cambio di geometria dell'originale, cioè a ogni cambio d'anno (riserva 1244)
         ist.forEach(function(s){ gq.setAttribute(s,new THREE.InstancedBufferAttribute(new Float32Array(cap*a[s].itemSize),a[s].itemSize)); });
         gq.groups=g.groups; gq.drawRange=g.drawRange; gq.boundingSphere=new THREE.Sphere();
         q=new THREE.InstancedMesh(gq,o.material,cap); if(o.instanceColor) q.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);

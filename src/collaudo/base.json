@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T13:24:00.695Z",
- "commit": "4aaedc7",
- "costruzione_ms": 28260,
+ "quando": "2026-12-13T13:38:32.432Z",
+ "commit": "632db8d",
+ "costruzione_ms": 26091,
  "anni": {
   "235": {
    "anno": 235,
@@ -3909,7 +3909,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 91,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1299,
-    "strade": 684,
-    "piani": 162,
-    "acquedotti": 10,
-    "appoggio": 33,
-    "scale": 76,
-    "ingressi": 56,
-    "ingombri": 611,
-    "facce": 203,
-    "gente": 245
+    "prepara": 1385,
+    "strade": 833,
+    "piani": 250,
+    "acquedotti": 15,
+    "appoggio": 42,
+    "scale": 94,
+    "ingressi": 66,
+    "ingombri": 748,
+    "facce": 255,
+    "gente": 354
    },
    "dati": {
     "tappe": 59,
@@ -7325,13 +7325,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1856737,
+    "triangoli": 1854711,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3968
+   "ms": 4758
   },
   "300": {
    "anno": 300,
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1162,
-    "strade": 798,
-    "piani": 175,
-    "acquedotti": 7,
-    "appoggio": 29,
-    "scale": 82,
-    "ingressi": 44,
-    "ingombri": 687,
-    "facce": 189,
-    "gente": 253
+    "prepara": 1355,
+    "strade": 912,
+    "piani": 252,
+    "acquedotti": 13,
+    "appoggio": 46,
+    "scale": 90,
+    "ingressi": 66,
+    "ingombri": 721,
+    "facce": 207,
+    "gente": 345
    },
    "dati": {
     "tappe": 59,
@@ -14676,7 +14676,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4007
+   "ms": 4612
   },
   "410": {
    "anno": 410,
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1264,
-    "strade": 672,
-    "piani": 174,
-    "acquedotti": 8,
-    "appoggio": 25,
-    "scale": 104,
-    "ingressi": 63,
-    "ingombri": 618,
-    "facce": 221,
-    "gente": 236
+    "prepara": 1283,
+    "strade": 524,
+    "piani": 205,
+    "acquedotti": 7,
+    "appoggio": 22,
+    "scale": 63,
+    "ingressi": 74,
+    "ingombri": 473,
+    "facce": 162,
+    "gente": 201
    },
    "dati": {
     "tappe": 59,
@@ -19116,7 +19116,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4176
+   "ms": 3537
   },
   "550": {
    "anno": 550,
@@ -23761,16 +23761,16 @@
     }
    },
    "tempi": {
-    "prepara": 1021,
-    "strade": 580,
-    "piani": 136,
-    "acquedotti": 9,
-    "appoggio": 36,
-    "scale": 64,
-    "ingressi": 45,
-    "ingombri": 538,
-    "facce": 162,
-    "gente": 17
+    "prepara": 1221,
+    "strade": 607,
+    "piani": 151,
+    "acquedotti": 8,
+    "appoggio": 27,
+    "scale": 134,
+    "ingressi": 53,
+    "ingombri": 521,
+    "facce": 172,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -23791,7 +23791,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3377
+   "ms": 3490
   },
   "800": {
    "anno": 800,
@@ -28887,16 +28887,16 @@
     }
    },
    "tempi": {
-    "prepara": 2044,
-    "strade": 522,
-    "piani": 194,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 84,
-    "ingressi": 75,
-    "ingombri": 597,
-    "facce": 226,
-    "gente": 18
+    "prepara": 1551,
+    "strade": 616,
+    "piani": 132,
+    "acquedotti": 5,
+    "appoggio": 28,
+    "scale": 82,
+    "ingressi": 56,
+    "ingombri": 515,
+    "facce": 178,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -28917,7 +28917,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4634
+   "ms": 3951
   },
   "852": {
    "anno": 852,
@@ -34629,16 +34629,16 @@
     }
    },
    "tempi": {
-    "prepara": 1620,
-    "strade": 581,
-    "piani": 187,
-    "acquedotti": 7,
+    "prepara": 1629,
+    "strade": 528,
+    "piani": 155,
+    "acquedotti": 9,
     "appoggio": 24,
-    "scale": 82,
-    "ingressi": 65,
-    "ingombri": 572,
-    "facce": 228,
-    "gente": 35
+    "scale": 86,
+    "ingressi": 67,
+    "ingombri": 541,
+    "facce": 183,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -34659,12 +34659,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4285
+   "ms": 4019
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18352,
+  "ms": 18734,
   "errori": 0,
   "testi": []
  },
