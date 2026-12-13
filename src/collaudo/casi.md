@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 01:05 (commit c0717f5). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 02:17 (commit 0f6b869). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -188,22 +188,22 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 23. Castra Misenatium: sepolto di 574 cm — quanto 474 — x 1149, z 239.9 — Castra Misenatium — tutti gli anni
 24. Portico d'Ottavia: sospeso di 284 cm — quanto 284 — x -506.9, z 24.8 — Tempio di Apollo Sosiano — tutti gli anni
 25. Terme di Costantino: sepolto di 430 cm — quanto 330 — x 154.9, z -743 — Dioscuri del Quirinale — 410, 550, 800, 852
-26. Teatro di Pompeo: sospeso di 331 cm — quanto 331 — x -742.3, z -375.5 — Area sacra di largo Argentina (50 m) — tutti gli anni
-27. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
-28. Colosseo: sepolto di 370 cm — quanto 270 — x 482.4, z 194.6 — Colosso del Sole — tutti gli anni
-29. pantheonchiesa, senza nome a (-700, -731.8), Pantheon (31 m) (come: pantheon): sospeso di 349 cm — quanto 349 — x -698.6, z -731.4 — Pantheon (30 m) — 800, 852
-30. Caserma della I coorte dei vigili: sepolto di 402 cm — quanto 302 — x -223.1, z -730.9 — Caserma della I coorte dei vigili (33 m) — tutti gli anni
-31. Meta Sudans (come: colosseo): sospeso di 250 cm — quanto 250 — x 450.3, z 281.3 — Meta Sudans — tutti gli anni
-32. Terme di Nerone e di Alessandro: sepolto di 450 cm — quanto 350 — x -869, z -751.9 — Terme di Nerone e di Alessandro — tutti gli anni
-33. metasudansvasca, senza nome a (456, 278), Meta Sudans (come: colosseo): sospeso di 249 cm — quanto 249 — x 451.4, z 287.5 — Meta Sudans — 410, 550, 800, 852
-34. pulvinar, senza nome a (-0.1, 644.1), Circo Massimo (come: circo): sospeso di 250 cm — quanto 250 — x -1.2, z 632.2 — Circo Massimo — 235, 300, 410, 550
-35. pulvinarrovina, senza nome a (0.1, 643.8), Circo Massimo (come: circo): sospeso di 250 cm — quanto 250 — x -1.2, z 632.2 — Circo Massimo — 800, 852
-36. Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm — quanto 225 — x -545.3, z -3.6 — Propileo del portico d'Ottavia — tutti gli anni
-37. Monastero dei Santi Giovanni e Paolo: sepolto di 620 cm — quanto 520 — x -2663, z -1189 — San Pietro (73 m) — 550, 800, 852
-38. Torri di Leone IV sul Tevere: sepolto di 428 cm — quanto 328 — x -1001.4, z 1261.6 — Emporio e Porticus Aemilia — 852
-39. Sepolcro di Lucilio Peto: sepolto di 559 cm — quanto 459 — x 927.5, z -2514.6 — Sepolcro di Lucilio Peto — tutti gli anni
-40. Case nel foro di Nerva (come: fori): sepolto di 233 cm — quanto 133 — x 130.7, z -121.9 — Fori — 852
-41. casasallustio, senza nome a (761.2, -1722.5), Horti Sallustiani: sepolto di 420 cm — quanto 320 — x 778.1, z -1739.2 — Horti Sallustiani — tutti gli anni
+26. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
+27. Colosseo: sepolto di 370 cm — quanto 270 — x 482.4, z 194.6 — Colosso del Sole — tutti gli anni
+28. pantheonchiesa, senza nome a (-700, -731.8), Pantheon (31 m) (come: pantheon): sospeso di 349 cm — quanto 349 — x -698.6, z -731.4 — Pantheon (30 m) — 800, 852
+29. Caserma della I coorte dei vigili: sepolto di 402 cm — quanto 302 — x -223.1, z -730.9 — Caserma della I coorte dei vigili (33 m) — tutti gli anni
+30. Meta Sudans (come: colosseo): sospeso di 250 cm — quanto 250 — x 450.3, z 281.3 — Meta Sudans — tutti gli anni
+31. Terme di Nerone e di Alessandro: sepolto di 450 cm — quanto 350 — x -869, z -751.9 — Terme di Nerone e di Alessandro — tutti gli anni
+32. metasudansvasca, senza nome a (456, 278), Meta Sudans (come: colosseo): sospeso di 249 cm — quanto 249 — x 451.4, z 287.5 — Meta Sudans — 410, 550, 800, 852
+33. pulvinar, senza nome a (-0.1, 644.1), Circo Massimo (come: circo): sospeso di 250 cm — quanto 250 — x -1.2, z 632.2 — Circo Massimo — 235, 300, 410, 550
+34. pulvinarrovina, senza nome a (0.1, 643.8), Circo Massimo (come: circo): sospeso di 250 cm — quanto 250 — x -1.2, z 632.2 — Circo Massimo — 800, 852
+35. Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm — quanto 225 — x -545.3, z -3.6 — Propileo del portico d'Ottavia — tutti gli anni
+36. Monastero dei Santi Giovanni e Paolo: sepolto di 620 cm — quanto 520 — x -2663, z -1189 — San Pietro (73 m) — 550, 800, 852
+37. Torri di Leone IV sul Tevere: sepolto di 428 cm — quanto 328 — x -1001.4, z 1261.6 — Emporio e Porticus Aemilia — 852
+38. Sepolcro di Lucilio Peto: sepolto di 559 cm — quanto 459 — x 927.5, z -2514.6 — Sepolcro di Lucilio Peto — tutti gli anni
+39. Case nel foro di Nerva (come: fori): sepolto di 233 cm — quanto 133 — x 130.7, z -121.9 — Fori — 852
+40. casasallustio, senza nome a (761.2, -1722.5), Horti Sallustiani: sepolto di 420 cm — quanto 320 — x 778.1, z -1739.2 — Horti Sallustiani — tutti gli anni
+41. Teatro di Pompeo: sospeso di 195 cm — quanto 195 — x -743.7, z -240.5 — Area sacra di largo Argentina (55 m) — tutti gli anni
 42. Magazzini di Agrippa: sepolto di 230 cm — quanto 130 — x -13, z 213.1 — Magazzini di Agrippa — tutti gli anni
 43. Horti di Cesare: sepolto di 403 cm — quanto 303 — x -1544.3, z 1115.2 — Horti di Cesare (40 m) — tutti gli anni
 44. Horti Sallustiani: sepolto di 392 cm — quanto 292 — x 888, z -1581.3 — Horti Sallustiani (47 m) — tutti gli anni

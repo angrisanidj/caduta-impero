@@ -441,6 +441,29 @@ function summaCavea(B,o,w,ri,top,col){
   for(k=0;k<=n;k++){ if(!wt[k] || (k%pv && k!==0 && k!==n)) continue;
     var f=rc/ri; B.colonne(w[k][0]*f,w[k][1]*f,w[k][0]*f,w[k][1]*f,1,yt-y,S.rc,y,S.colore||P.marmo); }                                       // le colonne
 }
+/* L'Hecatostylum, il portico delle cento colonne (13 dicembre 2026, vuoti, passo 4b; misura in src/prove/gvuoti/p6/misura.md; fonti in src/testi/dossier/vuoti-zone.md, B2 3 e 5).
+   Platner e Ashby, «Hecatostylon»: portico di cento colonne (Marziale II 14, 9; III 19, 1), sulla pianta marmorea (frammento 31) «a row of columns on each side of a long wall», lungo
+   il lato nord del portico di Pompeo; bruciato nel 247 (Girolamo). Lanciani, tav. 21: una galleria a due file di colonne attaccata a tutto il lato nord, profonda circa 14 m col muro.
+   Qui, nel riferimento della voce pompeo (lx verso sud, lz lungo il portico): attaccato al muro nord DEL MODELLO (faccia esterna a lx -6,82), da lz -2 a -20 come il lato; il muro
+   lungo nel mezzo, una fila di colonne per parte, tetto di tegole a due falde col colmo sul muro; l'orlo nord a lx -8,15 (z -38,95 nel mondo, 1,5 m a nord di Lanciani; il capo ovest
+   17 m più a ovest del suo, perché il portico del modello è più lungo verso la scena). Cinquanta colonne per fila a 3,6 m (circa quattro diametri: il diastilo di Vitruvio III 3, 4):
+   le cento della fonte. SCHEMA, detto in scheda: altezza e colonne come il portico accanto (portico()), larghezza delle due navate, tetto, muro di tufo, basamento. Le colonne sono
+   quelle leggere del telefono anche sul PC (B.colonne, leggere) e sul telefono una ogni due: il peso. Architrave e falde a pezzi col numero della colonna, come in portico(): in
+   rovina cadono con lei. Il basamento scende a -0,45: a est il suolo disegnato sta fino a 3,3 m sotto il piano della voce (il piano fermo di largo Argentina) */
+function hecatostylum(B){
+  var tel=RM.piccolo, a=.1, h=1.1, hc=h-h*.18, r=hc/20, ya=a+h, ht=ya-a-hc, t=r*2.7, n=tel?25:50, k, q;
+  var XS=-6.98, XM=-7.52, XN=-8.06, XE=-8.15, XW=-6.83, YR=1.365, YE=ya-(XN-XE)*.306, YW=ya-(XS-XW)*.306, R0=-2, R1=-20, ZA=-2.1, ZB=-19.9;      // file sud e nord, muro, orli; colmo e gronde con la pendenza dei tetti di coppi di portico() (circa 17 gradi); la falda sud finisce contro il muro del portico, sotto la sua cima (1,37)
+  B.scatola(-6.8-XE+.005,a+.45,R0-R1,(-6.8+XE-.005)/2,-.45,(R0+R1)/2,P.travertino);                                                       // il basamento, da 2 cm dentro il muro del portico (la sua faccia sud non si vede) all'orlo nord
+  B.scatola(.12,1.34-a,R0-R1-.04,XM,a,(R0+R1)/2,P.tufo);                                                                                // il muro lungo nel mezzo, fino sotto il colmo; 2 cm più corto a ogni capo, perché le sue testate non stiano nel piano dei timpani
+  var id=[]; [XN,XS].forEach(function(x,f){ B.colonne(x,ZA,x,ZB,n,hc,r,a,P.marmo,true); id[f]=B.ultimaFila; });                          // le due file di colonne
+  function zq(i){ return ZA+(ZB-ZA)*i/(n-1); }
+  for(q=0;q<n;q++){ var zb=q?(zq(q-1)+zq(q))/2:R0, ze=q<n-1?(zq(q)+zq(q+1))/2:R1;                                                         // un pezzo per colonna, da mezzo interasse prima a mezzo dopo
+    [[0,XN,XE,YE,-1],[1,XS,XW,YW,1]].forEach(function(s){ B.fc=id[s[0]]?id[s[0]]+q+1:0;
+      B.quad([XM,YR,zb],[XM,YR,ze],[s[2],s[3],ze],[s[2],s[3],zb],P.coppi);                                                               // la falda, dal colmo alla gronda (a sud fino al muro del portico)
+      if(!tel){ var xa=s[1]+s[4]*t/2; B.quad([xa,ya-ht,zb],[xa,ya-ht,ze],[xa,ya,ze],[xa,ya,zb],P.marmo); } }); }                         // l'architrave, la faccia verso fuori (sul telefono no)
+  B.fc=0;
+  [R0,R1].forEach(function(z){ B.tri([XE,YE,z],[XM,YR,z],[XW,YW,z],P.marmo); });                                                         // i due timpani
+}
 /* L'anfiteatro Castrense (voci castrense e castrensemura): tutto di mattoni, tre piani. 9 dicembre 2026 (Sessorio, punto 1; fascicolo src/testi/dossier/sessorio.md, T0 e
    tabella unica): centro e asse dall'arco di mura che su OpenStreetMap ricalca la facciata sud (via 998191565, rilevamenti 110-248 gradi dal centro) e da tre piante; l'asse lungo
    va a 13 gradi dal nord (CAS.ry: la x locale guarda a nord-nord-est), l'arena è di circa 51 x 45 m. Dopo il 271 l'anello resta intero (decisione 2 della sessione principale):
@@ -4265,7 +4288,8 @@ var M=[
     [-1,1].forEach(function(s){ B.colonne(s*3.4,-3.4,s*3.4,-18.6,20,.9,.045,.1);                                                          // le due file di colonne interne
       for(var k=0;k<9;k++) [2.2,4.6].forEach(function(x){ B.cilindro(.03,.25,s*x,.1,-4.2-k*1.7,P.tronco,null,4).cono(.38,.75,s*x,.3,-4.2-k*1.7,P.chioma,7); }); });      // i viali d'alberi
     B.scatola(2.4,1.5,1.5,0,0,-19.05,P.tufo).falde(1.6,.4,2.5,0,1.5,-19.05,P.coppi,PI/2,P.tufo);                                         // la Curia di Pompeo, murata
-    velario(B,8,48,3.85,.85,pv,PEP,true);                                                                                                // i pali del velario: PER ULTIMI (dal 546 la geometria si ferma prima di loro: «Il teatro di Pompeo senza i pali», in fondo al file)
+    hecatostylum(B);                                                                                                                     // 13 dicembre 2026 (vuoti, passo 4b): il portico delle cento colonne sul lato nord del portico
+    velario(B,8,48,3.85,.85,pv,PEP,true);                                                                                               // i pali del velario: PER ULTIMI (dal 546 la geometria si ferma prima di loro: «Il teatro di Pompeo senza i pali», in fondo al file)
  }},
  /* Rifatto il 27 novembre 2026 (Platner e Ashby, Theatrum Marcelli; it.wikipedia «Teatro di Marcello», che segue il Lexicon Topographicum): di travertino, «three series of open
     arcades», doriche e ioniche, e in cima un attico a muro pieno con paraste corinzie; 41 arcate e 42 semicolonne; alto circa 32,60 m, e i due ordini che restano ne misurano circa 20;
@@ -7787,4 +7811,15 @@ RM.frame.push(function(){
   });
   RM.etichetteMesse=messi.slice((RM.postiRiservati||[]).length);      // i nomi delle strade (js/strade-nomi.js) li scansano: i monumenti hanno la precedenza
 });
+/* Il boschetto di platani attorno all'Hecatostylum (13 dicembre 2026, vuoti, passo 4b; hecatostylum(), più sopra; misura in src/prove/gvuoti/p6/misura.md). Platner e Ashby, «Hecatostylon»:
+   «the plane grove which surrounded it was adorned with bronze statues of wild beasts». Larghezza, posti e numero degli alberi: schema, detto in scheda. Due file sfalsate a nord del portico
+   nuovo, nella fascia senza case della zona di Pompeo, più due alberi a ogni testa (a ovest fra il portico e la testata della cavea, a est verso largo Argentina); nessun tronco a meno di
+   13 m dalla casa n. 52 (centro -87,76; -42,09), che sta nella fascia. Sono gli alberi della città (RM.hortiPiante, piantati da js/citta.js): nessun disegno in più. Il platano non è
+   fra le specie del modello: qui l'olmo (6), la più vicina per mole e chioma, detto in scheda. Abbandonato il teatro (546) crescono come negli horti lasciati. Le statue delle belve
+   non si fanno: troppo piccole, posto ignoto. In coda alla lista apposta: la lista k 7 (quella degli horti di Cesare, come gli horti di Domizia e la Tiberiana) prende i numeri a caso
+   nell'ordine, e gli alberi di prima restano come erano */
+(function(){
+  var A=[-92,-83.6,-82.2,-80.8,-79.4,-78,-76.6,-75.2].map(function(x){ return [x,-39.95]; }), Bf=[-91.3,-84.3,-82.9,-81.5,-80.1,-78.7,-77.3,-75.9,-74.5].map(function(x){ return [x,-41.15]; });      // la fila vicina al portico e quella dietro, a 14 m
+  A.concat(Bf,[[-93.3,-38.4],[-93.4,-39.9],[-73.4,-38.3],[-72.9,-39.7]]).forEach(function(p,i){ PIANTE_HORTI.push({k:7,x:p[0],z:p[1],sp:6,s:1.05+.2*semePal(i*1.3+.7,2.9),cresce:546}); });      // altezza 16-20 m (schema)
+})();
 })();

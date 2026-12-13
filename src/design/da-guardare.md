@@ -1462,6 +1462,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: la terra è liscia, di un bruno uniforme, senza grana; niente scavi, mucchi o materiali; fra la terra e il ponteggio resta un anello di sabbia chiara (riserva 1136). Altri incroci di muri dello stesso tipo nel lato sud-ovest restano (1137). Le vie attorno sono già quelle di dopo il cantiere (1138).
 - **Non provato**: telefono vero; i tempi; la tappa del 301 guardata come tappa (solo le vedute fisse).
 
+## 175. Il portico delle cento colonne e il boschetto di platani, a nord del portico di Pompeo (13 dicembre)
+
+- **Che cosa è cambiato**: lungo tutto il lato nord del portico di Pompeo c'è l'Hecatostylum: un muro lungo nel mezzo, una fila di colonne per parte (cento in tutto sul PC), tetto di tegole a due falde, profondo 13 m, su un basamento di travertino. A nord e alle due teste un boschetto di 21 alberi (olmi al posto dei platani) in due file sfalsate. La scheda del teatro di Pompeo ha una frase nuova e la riga del 247 dice che bruciò anche questo portico.
+- **Dove guardare**: dall'alto, da nord, nel 300 e nell'800; da terra fra il boschetto e le colonne nel 300 (dalla via a nord, presso le terme di Nerone); lungo il colonnato, da ovest; la testa est verso largo Argentina; nell'852 dal giardino del portico, per vedere che gli alberi di dentro sono rimasti.
+- **Non a posto**: altezza, tetto e larghezza sono uno schema (riserva 1142); il portico segue il portico del modello, 17 m più a ovest di Lanciani (1143); sul PC le colonne sono prismi a cinque facce e sul telefono sono la metà (1144); verso il capo est il basamento si vede alto come uno zoccolo, perché lì il terreno scende (1145); nel boschetto c'è un vuoto di 70 m dove sta una casa, niente prato né arbusti sotto gli alberi, niente statue (1146); qualche macchia d'edera di Pompeo ha cambiato posto (1147).
+- **Non provato**: telefono vero; i tempi per fotogramma; la tappa del teatro di Pompeo guardata come tappa (solo vedute fisse); la notte.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

@@ -109,9 +109,9 @@ C.prototype.coclide=function(r0,r1,h,x,y,z,giri,colore){
   return this;
 };
 /* fila di colonne fra due punti */
-C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore){
-  var c=colore||P.marmo, ang=Math.atan2(-(z1-z0),x1-x0), yy=y||0, L=Math.hypot(x1-x0,z1-z0), ia=quante>1?L/(quante-1):0, fascia=quante>=3&&ia>2.2*r, prima=this.lt, k=0, wf=0, i;
-  var ha=Math.min(.09,r*.7), hb=r>=.1?Math.min(.07,r*.5):0, piena=r>=.1&&!RM.piccolo, prof=null, lati=RM.piccolo?5:6;
+C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // leggere (13 dicembre 2026, Hecatostylum): le colonne del telefono anche sul PC (cinque lati, niente base, niente rocchi a terra); senza, tutto come prima
+  var c=colore||P.marmo, ang=Math.atan2(-(z1-z0),x1-x0), yy=y||0, L=Math.hypot(x1-x0,z1-z0), ia=quante>1?L/(quante-1):0, fascia=quante>=3&&ia>2.2*r, prima=this.lt, k=0, wf=0, i, pic=RM.piccolo||!!leggere;
+  var ha=Math.min(.09,r*.7), hb=r>=.1?Math.min(.07,r*.5):0, piena=r>=.1&&!pic, prof=null, lati=pic?5:6;
   RM.contaColonne=(RM.contaColonne||0)+quante;
   if(fascia){ k=Math.max(1,Math.min(999,Math.round(r*1000))); wf=Math.max(1,Math.min(99,Math.round(200*r/ia))); this.lt=10*(k+1000*wf); }
   /* Rovina (24 novembre 2026): ogni colonna di una fila ha un numero suo («fila» = numero della fila × 1000 + posto + 1), e lo shader del degrado ne toglie una parte
@@ -124,7 +124,7 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore){
      Ora sono un profilo girato a sei lati, di tre tratti: la base che si stringe sul plinto, il fusto rastremato, il capitello che si allarga fino all'abaco (36 triangoli). Proporzioni di Vitruvio: base alta mezzo diametro (III 5, 1),
      capitello corinzio alto un diametro (IV 1, 11); sui telefoni cinque lati e niente base. Plinto e abaco tondi invece che quadrati: a questa scala non si distingue. */
   if(!piena){ ha=Math.min(h*.2,2*r); hb=Math.min(h*.08,r);
-    prof=(RM.piccolo?[[r,0],[r*.88,h-ha],[r*1.32,h]]:[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]).map(function(q){ return new THREE.Vector2(q[0],q[1]); }); }
+    prof=(pic?[[r,0],[r*.88,h-ha],[r*1.32,h]]:[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]).map(function(q){ return new THREE.Vector2(q[0],q[1]); }); }
   for(i=0;i<quante;i++){
     var t=quante>1?i/(quante-1):.5, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
     if(piena){      /* le colonne grandi (templi, pronai) hanno una base a due tori sul plinto e un capitello che si allarga sotto l'abaco: prima erano un fusto fra due dadi (23 novembre 2026) */
@@ -133,7 +133,7 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore){
       this.cilindro(r*.9,ha*.62,x,yy+h-ha,z,c,r*1.3,12).scatola(r*2.75,ha*.38,r*2.75,x,yy+h-ha*.38,z,c,ang);
       this.scatola(r*2.7,hb*.4,r*2.7,x,yy,z,c,ang).cilindro(r*1.3,hb*.35,x,yy+hb*.4,z,c,r*1.22,12).cilindro(r*1.15,hb*.25,x,yy+hb*.75,z,c,r*1.05,12);
     } else { if(id0) this.fc=id0+i+1; this.geo(new THREE.LatheGeometry(prof,lati).translate(x,yy,z),c); }
-    if(id0 && i%2===0 && !RM.piccolo){ this.fc=-(id0+i+1);      // il rocchio caduto: un pezzo di fusto lungo poco più di un quinto della colonna, steso accanto al suo posto
+    if(id0 && i%2===0 && !pic){ this.fc=-(id0+i+1);      // il rocchio caduto: un pezzo di fusto lungo poco più di un quinto della colonna, steso accanto al suo posto
       this.geo(new THREE.CylinderGeometry(r*.92,r*.92,h*.22,5,1,true).rotateZ(Math.PI/2).rotateY(ang).translate(x+uxR*ia*.42-uzR*r*1.6,yy+r*.92,z+uzR*ia*.42+uxR*r*1.6),c); }
     this.fc=fcPrima;
   }
