@@ -476,3 +476,36 @@ Peso: un muro di circa 470 m invece di 430; il resto come nella sezione 6. Prima
 
 **Buchi.** Le figure del LTUR I (62-66, 129, 150-151); le figure 3, 4 e 6 di Reusser, *Der Fidestempel* (1993), su Academia solo con un conto: le apre l'utente; i frammenti 31 abc e 31 ii della pianta marmorea (Stanford è rifiutato dal pannello); il Codice Teodosiano 14, 9, 3.
 
+## Figure 8, 9, 14 e 20 di Mura Sommella GUARDATE, e la proposta 6 bis provata sul modello (13 dicembre 2026, sera, sessione principale)
+
+Chiesto dall'utente prima di costruire («Meglio guardare no?»). Immagini in `src/prove/fonti-utente/capitolina-mura-sommella/figure/` (fuori dal repository); le didascalie lette nel testo estratto. La numerazione delle immagini NON è spostata sempre di uno, come supponeva il buco 6 qui sopra: la figura 20 è `img-22`, non `img-21` (che è la moneta di Volteio, figura 21).
+
+### Che cosa mostrano
+
+- **Figure 8 e 9** (`img-09`, `img-10`): due fotografie del «muro romano» nel percorso del museo, i due lati: grandi blocchi di tufo a filari, con mattoni moderni in cima nella 8 e una porticina con cancello nella 9. Sono le FONDAZIONI DEL TEMPIO, non il recinto: per l'area non danno nulla. Nessuna misura.
+- **Figura 14** (`img-15`): la platea «nella nuova redazione grafica con le indicazioni del sistema metrologico» (disegno di Foglia), con le quote in PIEDI romani, due barre di scala (metri, fino a 30; piedi, fino a 100) e la freccia del nord. Si leggono: fondazione **182 x 251 piedi**; pavimento del tempio **170 x 230 piedi** (il perimetro di 800 piedi di Dionigi, come dice il testo dove cita la figura); interassi della fronte **27, 30, 42, 30, 27 piedi**; interasse sui fianchi **27 piedi**; larghezze delle celle 16, 28, 16 piedi con muri di 14 e 13. Sei colonne sulla fronte su tre file, colonne sui due fianchi e SEI COLONNE ANCHE SUL RETRO (è la tesi dell'autrice: tempio con colonne sui quattro lati). La freccia del nord sta a circa 25-30° dall'asse lungo, in senso orario: letta a occhio, non misurata.
+  - In metri, col piede di 0,296 m (valore nostro, il disegno non lo scrive): fondazione 53,9 x 74,3 m, pavimento 50,3 x 68,1 m. Torna con la misura del riporto (54-56 x 75-76 m) entro il 2-3%: la scala del riporto è confermata da una seconda via.
+  - Il modello ha un basamento di 54 x 62 m e l'asse a 28,6° (`ry:.5`): la larghezza coincide, la lunghezza no (12 m). La scheda del modello dice già che le stime vanno da 50 a 74 m. NON si cambia il tempio in questo giro: è un lavoro a parte, e la pianta lunga è la tesi di una studiosa contro altre (Kaderka e Tucci 2021, sezione 1.2).
+- **Figura 20** (`img-22`): sezione stratigrafica NE-SW lungo le fondazioni del lato est, con la scala delle quote in metri sul mare (da 37 a 50) e una barra di 2 m. Si legge: fondazione del tempio da circa 37 a circa 45,5 m; «Quota cantiere Tempio» a circa 45,2; «Quota sistemazione area» a circa **45,4**; «Livello Giardino Romano» (oggi) a circa 45,8; «Quota preparazione pavimento Tempio di Giove» a circa **49,7**. Il pavimento del tempio sta quindi circa **4,3 m** sopra il piano dell'area (lette sulla scala del disegno, ±0,2 m).
+  - Tre fonti ora danno il podio: figura 20 circa 4,3 m da uno scavo; Reusser 4-5 m; Jordan circa 5 m. Reusser mette l'area a 46-47 m «senza misura esatta»: la figura 20 la dà un metro più in basso, da uno scavo.
+
+### La 6 bis provata sul modello (pagina aperta nel pannello, anno 300, 1280 x 800)
+
+Poligono provato, nel riferimento del tempio del modello (centro (−29; 0), `ry` 0,5; lx verso est, lz verso la fronte, unità di 10 m): (7,0; −2,5), (7,0; 8,2), (−5,5; 8,2), (−5,5; −1,0), (−3,6; −4,0), (−1,0; −4,9).
+
+- **Case**: NESSUNA dentro e nessuna entro 15 m dal muro. La più vicina delle 2.421 sta a 31 m dal muro, a (−22,4; −8,2), fuori dall'angolo nord-est. Il timore della riserva 1254 cade.
+- **Monumenti**: dentro c'è solo `giove`; nessun'altra voce di `M` entro 40 m dal muro (lette 206 voci su 233: quelle con `x` e `z` scritti nella riga; le altre stanno nei Fori, in coordinate di scena, lontano).
+- **Strade**: una sola via attraversa il perimetro, la 41 («clivo Capitolino, ultimo tratto»), e lo fa sulla fronte a lx −0,03, cioè SULL'ASSE. Il clivo del modello corre sull'asse del tempio da lz 10 a lz 4,1: passa quindi dalla porta nuova senza toccarlo. La porta va a **(0; 8,2)**, non a (0,5; 8,2): la parte della 1254 sul clivo cade. La «svolta stretta» di Reusser nel modello c'è già, a lz 10-11, fuori dalla porta.
+- **Terreno** (`RM.h`, col rilievo accentuato 1,8 volte): il ripiano della zona di `giove` sta a 5,89 e copre quasi tutto il perimetro. NON lo copre a sud: all'angolo sud-est (7,0; 8,2) il suolo è a 1,30, cioè 46 m di modello sotto il ripiano; a (7,0; 5,5) è a 4,98; all'angolo sud-ovest (−5,5; 8,2) è a 4,47; lungo la fronte fra lx −2,4 e 3,9 sta fra 5,27 e 5,78. È ciò che dicono le fonti: l'area era allargata con muri di sostegno sui fianchi ripidi.
+
+### Che cosa cambia per chi costruisce
+
+- I due angoli della fronte cadono sul pendio. Tre strade: (a) un RIPIANO di terra con muro di sostegno sotto i due angoli (`RM.ripianiMon`, come al Castrense e fra Tito e Traiano): è la più fedele alle fonti, ma cambia `RM.h` e va provato che le case restino identiche (la più vicina è a 31 m); (b) muro di cinta che scende fino al suolo senza ripiano, con l'area interna che resta in pendio agli angoli: più semplice, meno fedele; (c) smussare gli angoli sul ciglio del ripiano di oggi: nessun rischio, ma il recinto torna vicino a 1,3 ettari, sotto la forchetta delle fonti. PROPOSTA: (a) per l'angolo sud-ovest, dove mancano 14 m; per l'angolo sud-est, dove ne mancano 46, smusso lungo il ciglio più un tratto di sostruzione a schema: una terrazza alta 46 m di modello sarebbe un'invenzione vistosa.
+- Podio: 4,3 m dalla figura 20. Il modello ha 5 m in tutto (basamento di tufo di 2 m più podio di 3 m nella voce `giove`, dal «4-5 metri» di Platner e Ashby): sta dentro la forchetta delle tre fonti e NON si tocca.
+- Porta sull'asse, a (0; 8,2); il clivo non si tocca.
+- Il tempio resta com'è.
+
+### Buchi rimasti
+
+Le figure di Reusser 1993 (3, 4, 6) e del LTUR; quali tratti del muro avessero i portici; lo stato dopo il 455 (riserva 1153). Per la freccia del nord della figura 14: letta a occhio.
+
