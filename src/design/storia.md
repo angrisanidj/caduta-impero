@@ -623,3 +623,10 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - MISURE (`src/prove/ottim/altro/prova-scene/clic5-*.log`), 455 cinque volte per parte: velo uguale al PC e nel modo telefono; triangoli +0,4% e +1,9% nel 455, uguali nel 663; memoria e programmi uguali. `FILI` identica. COLLAUDO COMPLETO: nessuna classe peggiorata, peso uguale; base rifatta.
 - VEDUTE mie: palazzo del 455 da 7 e 14 m (guardate: il carico non è più sospeso sopra la testa); cupola del 663 da quattro punti, sempre troppo lontano. LEZIONE: per guardare figure su un tetto con `vedi-v.mjs` non basta alzare `alt`: la camera punta al suolo e le figure restano piccole.
 - NON A POSTO (1241): nessuna frase in pagina per queste pose; cupola non guardata da vicino. NON PROVATO: telefono vero, notte.
+
+## 13 dicembre 2026, ore 13:15: versione 20261213-1312: VERDE, patch 06 dell'ALTRO AGENTE: le CHIOME DEGLI ALBERI
+
+- `js/citta.js`, funzione `massa` (le chiome di tutte le specie della città): polo di sopra più fuori asse e anelli ondulati con ampiezza `amp` (0,46 per le masse a due anelli, 0,18 per le altre, così le punte dei cipressi restano sul fuso); colore per vertice con più contrasto (`kk`) e tinta che vira con l'altezza. Nessun vertice in più. Applicata senza ritocchi.
+- CONTROLLI: diff letto; `node --check`, commenti 7; vedute mie degli Horti Sallustiani (centro (80; −167)) dall'alto nel 300 e nell'800 e da terra nel 300, base e patch (guardate); COLLAUDO COMPLETO: nessuna classe peggiorata, disegni e triangoli identici; base rifatta. `FILI` non riletta (`js/scene-tappe.js` non toccato, `massa` non usa il filo dei numeri a caso).
+- LEZIONE: per le vedute del verde il posto sicuro sono gli horti di `RM.HORTI` in `js/base.js`; le coordinate prese dagli script dell'altro agente non inquadravano alberi.
+- NON A POSTO (1242): miglioramento modesto; tinta senza fonte. NON PROVATO: telefono vero, ulivi e filari da vicino, giro fotografico.

@@ -1946,8 +1946,15 @@ function massa(B,x,y,z,anelli,lati,seme,col,opz){      // anelli: [[dy, rx, rz],
   opz=opz||{}; var irr=opz.irr==null?.2:opz.irr, t0=opz.t0||0, t1=opz.t1==null?1:opz.t1, arg=opz.argento||0, su=opz.su, giu=opz.giu, pos=[], idx=[], i, j, k;
   var h=function(q){ var s=Math.sin(seme*12.9898+q*78.233)*43758.5453; return s-Math.floor(s); };
   var Rx=0, Rz=0; anelli.forEach(function(a){ Rx=Math.max(Rx,a[1]); Rz=Math.max(Rz,a[2]); });
-  pos.push(x+(h(1)-.5)*.2*Rx,y+su*(1+irr*.4*(h(2)-.5)),z+(h(3)-.5)*.2*Rz);      // il polo di sopra, un po' fuori asse
-  anelli.forEach(function(a,ia){ for(k=0;k<lati;k++){ var an=(k+(ia%2)*.5)/lati*6.2832+seme, f=1+irr*2*(h(10+ia*31+k)-.5); pos.push(x+(a[3]||0)+Math.cos(an)*a[1]*f,y+a[0]+irr*.35*Math.min(a[1],a[2])*(h(60+ia*31+k)-.5),z+(a[4]||0)+Math.sin(an)*a[2]*f); } });      // a[3], a[4]: l'anello spostato di lato (il cipresso un po' storto)
+  /* Il profilo di ogni ciuffo varia fra i due anelli. Le punte dei cipressi restano sul fuso. */
+  var amp=anelli.length===2?.46:.18;
+  pos.push(x+(h(1)-.5)*amp*Rx,y+su*(1+irr*.4*(h(2)-.5)),z+(h(3)-.5)*amp*Rz);
+  anelli.forEach(function(a,ia){ for(k=0;k<lati;k++){
+    var an=(k+(ia%2)*.5)/lati*6.2832+seme, punta=h(10+ia*31+k)-.5;
+    var f=1+irr*1.7*punta+amp*.34*Math.sin(3*an+ia+seme);
+    var ondula=amp*(h(60+ia*31+k)-.5)*Math.min(su,giu);
+    pos.push(x+(a[3]||0)+Math.cos(an)*a[1]*f,y+a[0]+ondula,z+(a[4]||0)+Math.sin(an)*a[2]*f);
+  } });
   pos.push(x+(h(4)-.5)*.15*Rx,y-giu,z+(h(5)-.5)*.15*Rz);
   var nA=anelli.length, ult=1+nA*lati;
   for(k=0;k<lati;k++){ var k1=(k+1)%lati; idx.push(0,1+k,1+k1); }
@@ -1961,7 +1968,7 @@ function massa(B,x,y,z,anelli,lati,seme,col,opz){      // anelli: [[dy, rx, rz],
     var ux=P.getX(Bv)-P.getX(A), uy=P.getY(Bv)-P.getY(A), uz=P.getZ(Bv)-P.getZ(A), vx=P.getX(Cv)-P.getX(A), vy=P.getY(Cv)-P.getY(A), vz=P.getZ(Cv)-P.getZ(A);
     var cx=uy*vz-uz*vy, cy=uz*vx-ux*vz, cz=ux*vy-uy*vx, sx=nor[A*3]+nor[Bv*3]+nor[Cv*3], sy=nor[A*3+1]+nor[Bv*3+1]+nor[Cv*3+1], sz=nor[A*3+2]+nor[Bv*3+2]+nor[Cv*3+2];
     if(cx*sx+cy*sy+cz*sz<0){ idx[j+1]=Cv; idx[j+2]=Bv; } }
-  for(i=0;i<P.count;i++){ var ny=nor[i*3+1], tg=t0+(t1-t0)*Math.max(0,Math.min(1,(P.getY(i)-(y-giu))/(su+giu))), kk=.5+.32*tg+.26*(.5+.5*ny)+.08*(h(90+i)-.5), r=col.r*kk, gg=col.g*kk, b=col.b*kk;
+  for(i=0;i<P.count;i++){ var ny=nor[i*3+1], tg=t0+(t1-t0)*Math.max(0,Math.min(1,(P.getY(i)-(y-giu))/(su+giu))), kk=.45+.46*tg+.34*(.5+.5*ny)+.19*(h(90+i)-.5), r=col.r*kk*(.91+.2*tg), gg=col.g*kk, b=col.b*kk*(1.12-.21*tg);
     if(arg){ var aa=arg*Math.max(0,ny); r+=(ARGENTO.r-r)*aa; gg+=(ARGENTO.g-gg)*aa; b+=(ARGENTO.b-b)*aa; } c.push(r,gg,b); }      // sopra più chiaro, sotto e dentro più scuro; l'ulivo argento sopra
   g.setIndex(idx); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
   B.lt=4.25; B.geo(g,col); B.lt=0; return B;      // il segno 4 delle foglie (FOGLIE_C in js/costruttore.js); 4,25: una massa di un albero, che da lontano si gonfia un poco (FOGLIE_V) e si fonde con le vicine

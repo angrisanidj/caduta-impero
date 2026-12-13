@@ -64,6 +64,8 @@ Altri registri: `src/design/riserve.md` (difetti e buchi aperti, numerati), `src
 
 ## Stato (da aggiornare a ogni pubblicazione)
 
+- 13 dicembre 2026, ore 13:15: versione 20261213-1312: VERDE, PATCH 06 DELL'ALTRO AGENTE APPLICATA: chiome degli alberi meno regolari (`massa` in `js/citta.js`), a vertici e triangoli identici; collaudo senza classi peggiorate, peso identico. Miglioramento modesto (riserva 1242). RESTA la 07 piante (`macchiaGeo`). Ultima riserva 1242, ultima scheda 185.
+
 - 13 dicembre 2026, ore 13:05: versione 20261213-1303: SCENE, PATCH 05 DELL'ALTRO AGENTE APPLICATA: GENTE AL LAVORO (`fatica` in `js/scene-tappe.js`: nel 455 il carico sulle braccia, nel 663 gli uomini chini sul tetto del Pantheon). Velo del 455 uguale alla base sul PC vero; collaudo senza classi peggiorate, `FILI` identica. LE CINQUE PATCH DELLE SCENE (01-05) SONO TUTTE IN RETE. RESTANO 06 alberi e 07 piante, che toccano `js/citta.js` e sono sempre sullo schermo: chiedono case identiche, `?fronti=tutte`, il giro fotografico e vedute da terra (riserva 1237); tetto del consumo 60%. Ultima riserva 1241, ultima scheda 185.
 
 - 13 dicembre 2026, ore 12:50: versione 20261213-1247: SCENE, PATCH 04 DELL'ALTRO AGENTE APPLICATA: FOLLA E INSEGNE (`o.fuori` in `uomo`, `sagoma`, `personaGeo`: pose più marcate all'aperto; `drappo`: insegne e bandiere a pieghe). Triangoli uguali (800 −0,3%), velo uguale; collaudo senza classi peggiorate, `FILI` identica. Le bandiere migliorano, la folla appena (riserva 1240). RESTANO: 05 455 e 663, 06 alberi, 07 piante (riserva 1237); tetto del consumo 60%. Ultima riserva 1240, ultima scheda 184.
