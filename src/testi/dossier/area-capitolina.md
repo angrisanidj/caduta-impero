@@ -1,0 +1,253 @@
+# I vuoti della città, passo 5a: l'AREA CAPITOLINA (sola ricerca)
+
+13 dicembre 2026, notte (inizio 02:22). Consegna `src/prove/consegne/consegna-vuoti-5a-area-capitolina-ricerca.md`. Commit di partenza `6e21fc9`, albero pulito. Nessun file servito toccato. Cartella di lavoro `src/prove/gvuoti/p7/` (fuori dal repository): `fonti/` (ciò che è scaricato, dati non fidati), `script/`, `img/` (ritagli e carte).
+
+Parte dal passo 4a (`vuoti-zone.md`, B1 e C1): Platner e Ashby *Area Capitolina*, *Capitolinus Mons*, *Aedes Iovis Capitolini*, *Asylum* sono già letti e non si rileggono, salvo per incrociare.
+
+**Fatto / resta da fare** (aggiornato a ogni sezione): 02:22 scheletro; 02:30 Lanciani tavv. 21, 22, 28, 29 guardate (sezione 1.1); Kaderka e Tucci, Jordan (1.2, 1.3); 02:45 Richardson con la FIGURA 19 (prima pianta col perimetro dell'area), Platner voci minori, BullCom 1886, Musei Capitolini, altri, non letti (1.4-1.9). 02:55 riporto della figura 19 (3.1) e recinto di Jordan (3.2); sezioni 2, 4, 5, 6, 7 scritte; riserva 1140 aggiornata, nuove 1149-1154; catalogo A10, A11 aggiornati, A14 nuovo. FATTO. Ordine delle sezioni nel file: 1, 3, 2, 4, 5, 6, 7.
+
+## 1. Fonti lette e immagini guardate
+
+### 1.1 Lanciani, *Forma Urbis Romae* (1893-1901), tavole già nel progetto
+
+Immagini di Commons (pubblico dominio) a 3840 px, scaricate in giri precedenti: tav. 28 `src/prove/ricteatri/dl/c-t28/img.jpg`, tavv. 21 e 22 `src/prove/da-scratchpad/ricterme/dl/fur/t21|t22/`, tav. 29 `src/prove/da-scratchpad/ricpal/img/t29-tutta.jpg` (questa solo a 1400 px). Ritagli di questo passo in `p7/img/` (`t28-cap.jpg`, `t22-cap.jpg`, `t2x-tutta.jpg`). GUARDATE tutte e quattro.
+
+- **Tav. 28, angolo in alto a destra** (`t28-cap.jpg`): il basamento del tempio di Giove sotto PALAZZO CAFFARELLI, tratteggiato (fondazioni di cappellaccio, in rosso scuro: i resti visti), con la scritta «CAPITOLIVM» e i rimandi «Venuti I. 119», «Bartoli m. III»; a sud e a ovest le rupi del colle in nero (roccia), una rete di gallerie e cave in rosso fra il tempio e la rupe ovest (sopra il «Vicolo dei Saponari»), la «Salita di Monte Caprino», «DOMVS CORSORVM saec. XI», «Casa Marescotti», «Biblioteca vecchia», «Giardino superiore» e «Giardino inferiore». **Nessun muro del recinto dell'area, nessun portico, nessun tempietto, nessuna porta.**
+- **Tav. 22, angolo in basso a sinistra** (`t22-cap.jpg`): l'ARX con Santa Maria d'Aracoeli e il «MVSEO» (palazzo Nuovo), l'ovale «ASYLVM INTER DVOS LVCOS» (la piazza di Michelangelo) con quote 36,58, il PALAZZO DEL SENATORE sopra le sostruzioni del Tabularium, il CARCER, la Concordia, Vespasiano; lungo il lato est dell'ovale la scritta **«AREA CAPITOLINA»** in grande, inclinata verso sud-ovest (cioè verso il tempio, che sta sulla tav. 28). È l'unica traccia dell'area sulla Forma: un NOME, senza linee.
+- **Tav. 21, angolo in basso a destra**: solo la rupe nord-ovest del colle e le vie di oggi. **Tav. 29, bordo sinistro**: il Foro, il clivo e il Tabularium; nulla della cima.
+- Esito: **Lanciani non disegna l'area Capitolina** (né il muro, né il portico). Utile solo come base per i punti di controllo del tempio (sezione 3).
+- Lanciani, *Ruins and Excavations of Ancient Rome* (1897; testo di archive.org già nel progetto, `src/prove/da-scratchpad/ricpal/dl/ia/lanciani-rae.txt`, cercato per «Capitolin», «area», «Centum Gradus»): nessun capitolo sull'area; solo che il cappellaccio fu usato per «the platform of the temple of Jupiter Capitolinus, in the gardens of the German Embassy» (Book I, cave di tufo) e che resti delle mura del colle si vedono «on the edge of the rock which supports the Caffarelli palace» (Book I, mura di Servio: sono le mura della città, non il recinto dell'area).
+
+### 1.2 Kaderka e Tucci 2021 (LETTO, testo e figure)
+
+K. Kaderka, P. L. Tucci, *The Capitoline Temple of Jupiter. The Best, the Greatest, but not Colossal*, RM 127, 2021, pp. 146-187 (DOI 10.34780/a20j-2hj9). PDF ad accesso aperto da iDAI.publications (`https://publications.dainst.org/journals/rm/article/view/3668/7359`), salvato in `p7/fonti/kaderka-tucci/rm127.pdf`, testo estratto con pdftotext (`p7/testo-rm127.txt`), figure estratte (`p7/fonti/kaderka-tucci/img/`, copie guardabili `p7/img/kt-*.jpg`). GUARDATE le figure 3, 4, 5, 6 e 11 (le altre sono fotografie e il frontespizio).
+
+Che cosa dà:
+- La piattaforma di cappellaccio misura «53.50 by 62.25m according to Gjerstad 1960» (n. 20); è una griglia di muri, non un pieno. La sola parte conservata a tutta altezza è il «Muro Romano»; un blocco quadrato di travertino del 1876 ha la cima a «43.10m asl, around 7m below the top of the Muro Romano» (§ 4): quindi la cima della piattaforma sta a circa 50 m sul mare (deduzione nostra dalle due cifre).
+- Le fondazioni stanno «underneath the Palazzo/Villa Caffarelli (or Museo Nuovo) and the nearby open area, not under the Palazzo dei Conservatori» (n. 144).
+- **La loro tesi (ipotesi, non certezza):** un tempio tuscanico più piccolo nella parte di fondo della piattaforma, e sui tre lati liberi della piattaforma PORTICI a colonne: «a smaller, yet still huge, Capitoline temple that occupied one sector of the platform and was eventually framed by a colonnaded portico» (abstract). Figure 3 e 6 (piante con scala di 20 m e nord): portici a due navate sui fianchi, portico a tre file di colonne sul lato sud, ingresso nel mezzo del lato sud; tutto DENTRO il rettangolo di 53,5 x 62,25 m. Divergono da tutti gli altri (Mura Sommella, Hopkins, Cifani: tempio grande su tutta la piattaforma).
+- Portici attorno al tempio nelle fonti antiche, con le loro letture: Velleio II 1, 2 «Scipio Nasica in Capitolio porticus» (159 a.C.); Tacito, *Historiae* III 71, l'incendio del 69 passa «in porticus adpositas aedibus»; Reusser 1993 metteva il portico di Nasica «at the edge of the area Capitolina» (n. 159); Wiseman 1978 «the porticoes around the Iuppiter temple» (n. 159). Gli autori stessi: l'identificazione dei loro portici con quelli di Nasica «is hypothetical because their location in Capitolio is ambiguous» (§ 38).
+- Un edificio dentro l'area con un posto noto: la grande fondazione di calcestruzzo «visible in Via del Tempio di Giove», che Lugli e Coarelli (1974, pianta a p. 40) dicono AEDES THENSARUM e che Reusser 1996 tratta forse come il tempio di Giove Custode / Conservatore (n. 162). Sul rilievo di Marco Aurelio (Musei Capitolini, Palazzo dei Conservatori, M.C. 807, fig. 9) accanto al tempio un edificio a pilastri quadri con un muro di blocchi dietro, «perhaps a portico that surrounded or flanked the Temple» (Cafiero, citata al § 36).
+- Stato tardo: «In Late Antiquity the Capitolium was constantly pillaged and later its spoliation was so radical that only the skeleton of the platform has survived» (§ 2); Ammiano, visita di Costanzo nel 357 (§ 39). Nient'altro sullo stato fra IV e IX secolo.
+- NON dà: il muro esterno dell'area, le sue porte, il posto dei tempietti (tranne il rimando a Reusser per Fides e per la fondazione di via del Tempio di Giove).
+
+### 1.3 Jordan 1885, *Topographie der Stadt Rom im Alterthum*, I 2 (LETTO: è la fonte delle misure di Platner)
+
+H. Jordan, *Topographie der Stadt Rom im Alterthum*, Band I, Abtheilung 2, Berlin 1885, § 1 «Der capitolinische Burghügel», pp. 1-154. Testo OCR di archive.org (copia del Getty, `https://archive.org/details/topographiederst12jord`, file `_djvu.txt`), salvato in `p7/fonti/jordan/i2.txt`; righe citate di quel file fra parentesi quadre. Il PIANO DI MATZAT (Plan I, «Plan des Capitolium, Forum und der Sacra via», fuori testo) nella copia digitale è una tavola ripiegata fotografata chiusa (fogli 237 e 511 dello `scandata.xml`: «Foldout», immagini GUARDATE, bianche): **non visto**.
+
+È la pagina che cercava il passo 4a: la sola descrizione del perimetro dell'area con resti veri.
+- **Lato est (resti)**: pp. 75-76 [3700-3716]. La parte alta di via di Monte Tarpeo, «ziemlich genau von Süden nach Norden gerichtet», ha a ovest un muro di giardino «welche auf einer alten Tufquadermauer ruht, von welcher Reste von drei Lagen sichtbar sind»; un altro pezzo della stessa muratura fu trovato «unter dem Bogen des Vignola», a cui si sale per scale dalla piazza del Campidoglio. «Dies scheint die östliche Substruction der Area zu sein. Sie ist von dem Stylobaten 40 M. entfernt.» Nota 71 [3772-3780]: riconosciuti per primo da Lanciani, *Bull. mun.* 1875, 184; il pezzo sotto l'arco del Vignola «ist nicht mehr sichtbar»; tutti e due sono segnati sul piano di Matzat.
+- **Lato ovest**: con la stessa larghezza a ovest si arriva alla salita nuova fra il giardino Caffarelli e il nuovo edificio dell'Istituto (archeologico germanico), dove le fondazioni mostrano che il colle «jäh in die Tiefe abstürzt»: quindi l'area arrivava probabilmente fino all'orlo del colle (p. 75 e nota 71, «die Westgrenze der Area, welche offenbar bis an den Hügelrand reichte»).
+- **Dietro il tempio (nord)**: il tempio si poteva girare attorno e dietro c'erano appesi diplomi militari, «dass also die Area den Tempel auch an seiner Rückseite umlief» (p. 74 [3681-3684]); una striscia stretta (p. 76). Le pietre più a nord della piattaforma stanno sopra la rupe: la rupe sarebbe arretrata dopo, per frane (p. 74-75).
+- **Davanti (sud)**: con il basamento alto 5 m la scala ha circa 16 gradini e 6 m di fondo; se l'area davanti era larga quanto ai lati, davanti alla scala restavano circa 25 m; «Viel weiter südlich kann man sie aber auch nicht ausdehnen» (Casa Lelli, Casa Tarpea) (p. 76 [3742-3758]). Muri di mattone nel giardino alto della Casa Tarpea seguono l'asse del tempio ma cadono a sud dell'area (p. 76-77).
+- **Superfici**: tempio con la scala «reichlich 5400» m², area «etwa 14400», libero «etwa 9000» (p. 76 [3767-3771]). È il «more than one hectare» di Platner.
+- **Templi minori**: per Jordan quelli detti «sul Campidoglio» probabilmente NON stavano sull'area ma le si appoggiavano attorno; Giove Tonante «am Eingang zur Area», forse i grandi muri di mattone della Casa Tarpea e un pezzo di muro di blocchi sotto la scala dell'Ospedale; «Ueberreste irgend welcher Art, die einem oder dem andern sicher angehörten, sind bis jetzt ebensowenig zum Vorschein gekommen» (p. 77 [3796-3812], nota 72).
+- **Quote**: il piano del tempio a circa 50 m sul mare, l'area, con un basamento di 5 m, a circa 45 m; il clivo, salendo dritto da Vespasiano con la sua pendenza (1:25), arriva a 45 m «vor den Eingang des Tempelhofs gegenüber der Mitte des Tempels» (p. 78 [3840-3864]). È un calcolo di Jordan, non una quota misurata dell'area.
+- **Portici**: Velleio II 3, 1 e II 1, 2 (*porticus in Capitolio*, 159 a.C.), «am Natürlichsten von den die area umgebenden Hallen, deren Existenz ausser Zweifel ist»; i portici ci sono ancora in età imperiale (Tacito, *Historiae* III 72) (nota 14 [1060-1065]). Nessuna misura, nessun lato.
+- **Il basamento per Jordan**: «Die Mauerreste gehören einem Rechteck von 51 X 74 M. an» (p. 69 [3438-3439]); le misure di oggi sono 53,5 x 62,25 m (Gjerstad 1960, in Kaderka e Tucci) e «m 62 x 54» (Musei Capitolini): la distanza di 40 m va letta dal basamento di Jordan; il suo lato est è il muro che sporge ancora sul lato est del giardino Caffarelli (p. 69 [3428-3432]), cioè lo stesso lato di oggi (lettura nostra: Jordan sbaglia la lunghezza, verso nord, non la fronte).
+- **Stato tardo** (pp. 30-32 e nota 32-33 [1579-1700]): Stilicone toglie le porte di bronzo dorato (Zosimo V 38), Genserico nel 455 metà delle tegole (Procopio, *Bellum Vandalicum* I 5), «aber das Gebäude steht aufrecht noch im 6. Jahrhundert»; Cassiodoro, *Variae* VII 6; la distruzione vera, secondo Jordan «das Wahrscheinliche», comincia quando la rovina diventa la fortezza dei Corsi, presa d'assalto alla fine dell'XI e all'inizio del XII secolo; nel XII secolo la rovina si chiama «templum maius»; a metà del XV secolo il luogo si chiama Monte Caprino. Sulla CHIESA dell'Arx: «Die Kirche stand bereits zu Ende des 9. Jahrhunderts und führt bis ins 13. den Namen S. Mariae in Capitolio» (p. 112 [5455-5458]); la sua origine resta oscura. Nulla sull'area fra il VI e il IX secolo.
+
+### 1.4 Richardson 1992, *A New Topographical Dictionary of Ancient Rome* (LETTO, con la FIGURA 19 GUARDATA)
+
+L. Richardson jr., *A New Topographical Dictionary of Ancient Rome*, Baltimore-London 1992. Copia di archive.org (`https://archive.org/details/new-topographical-dictionary-of-ancient-rome-a-richardson-jr-l.`, testo `_djvu.txt` salvato in `p7/fonti/richardson/ntdar.txt`, pagine in `p7/fonti/richardson/pag/`). Righe del file fra parentesi quadre.
+
+- **Area Capitolina** (pp. 31-32 [7213-7262]): il recinto «seems to have surrounded the temple and to have been irregular, created by the construction of retaining walls following the configuration of the hill and by leveling the area inside these»; davanti e ai lati «about 30-40 m, perhaps more in front», dietro stretta ma sufficiente per una via di processione (Plinio, *NH* VIII 161); ingresso principale «in the middle of the southeast side», capo del clivo Capitolino davanti alla facciata; porta Pandana entrata secondaria, «perhaps at the top of the Centum Gradus»; muro, chiusa di notte, cani; favissae sotto il piano; «Porticoes lined part of the edge of the area on the interior, at least toward the front» (Scipione Nasica 159 a.C.). Dentro: Casa Romuli, Aedes Tensarum, tribunale di Vespasiano, Tito e Domiziano, una biblioteca, un *atrium publicum*, i templi di Fides, Giove Feretrio, Giove Custode, Giove Tonante, Ops, forse Marte Ultore, Fortuna Primigenia, Mens, Venere Ericina; «The Temple of Fides was probably near the southwest corner of the precinct»; molti altari e statue (colosso di Giove di Carvilio, Ercole di Lisippo, statue dei re).
+- **FIGURA 19**, «Mons Capitolinus and Adjacencies, Plan Showing Remains of Antiquity in Relation to Modern Streets and Buildings» (p. 69, foglio n108; ritaglio `p7/img/rich-f19-pianta.jpg`), GUARDATA: scala grafica 0-50-100 m, nord in basso a sinistra. **È LA PRIMA PIANTA CON IL PERIMETRO DELL'AREA**: un poligono irregolare a sette lati attorno al tempio (*Aedes Iovis Optimi Maximi* col colonnato e la scala verso sud-est), con dentro, a sud-sud-ovest della fronte, un quadrato «Tensarium», un tempietto «Aedes Opis» e, nell'angolo sud-ovest, «Aedes Fidei»; fuori dal poligono, a sud-ovest, «Centum Gradus»; sopra (est) via di Monte Tarpeo, via del Campidoglio, Museo dei Conservatori; sotto (ovest) piazzale Caffarelli, via di Villa Caffarelli, via di Monte Caprino. Nessun portico disegnato, nessuna porta, nessuna quota. Il poligono NON è un rilievo: è il recinto immaginato da Richardson sui muri di sostegno e sull'orlo del colle (il testo dice «seems», e nessun resto del recinto è disegnato come resto). La riporto sulla scena nella sezione 3.
+- **Aedes Tensarum** (p. 3 [3571-3579]): rimessa dei carri delle processioni; solo epigrafi (diplomi militari); nessun resto.
+- **Fides, Aedes** (p. 151 [21596-21626]): «probably stood on the southwest part of the hill west of the square in front of the Temple of Iuppiter Capitolinus»; «Nothing is known of its architecture or later history».
+- **Iuppiter Tonans, Aedes** (pp. 226-227 [30595-30693]): vicino all'ingresso dell'area, «on the southeastern brow of the hill overlooking the Forum Romanum»; esastilo corinzio sulle monete, mura di marmo (Plinio); e il RESTO VERO: «A large square mass of concrete, evidently the core of a temple podium, about 20 m southeast of the Temple of Iuppiter Capitolinus, came to light in 1896 during the construction of Via di Monte Tarpeio (Via del Tempio di Giove) and was cut through for the street»; di solito detto Giove Custode, per Richardson più probabilmente Giove Tonante. Il pannello dell'arco di Marco Aurelio sulla scala dei Conservatori mostrerebbe un fianco a bugnato con cinque pilastri e tetto piano: per Richardson (con Ryberg) «part of the porticoes with which we know the Area Capitolina was framed».
+- **Iuppiter Conservator / Custos** (p. 218 [29585-29612]): la stessa piattaforma «through which the Via del Tempio di Giove, formerly Via di Monte Tarpeio, was cut in 1896», identificazione «rather improbably» con Giove Custode.
+- **Centum Gradus** (p. 81 [12905-12912]): scala all'area «near the Tarpeian Rock at the southwest corner of the hill»; forse sulla pianta marmorea (FUR tav. 29 fr. 31abc; Rodríguez tav. 23), in due rampe con un arco.
+
+### 1.5 Platner e Ashby 1929, voci minori (LETTE su LacusCurtius)
+
+S. B. Platner, Th. Ashby, *A Topographical Dictionary of Ancient Rome*, Oxford 1929 (`https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/`).
+- *Area Capitolina* (pp. 47-49, già letta nel passo 4a; qui solo ciò che serve): «The principal entrance was in the middle of the south-east side, opposite the front of the great temple»; porta Pandana «a little south of this entrance, near the corner of the area».
+- **DIVERGENZA su Fides**: *Area Capitolina* p. 49, «The temple of Fides probably stood at the south-west corner of the area»; *Aedes Fidei* p. 209, «probably inside the area Capitolina, at its south-east corner near the porta Pandana». Lo stesso libro dà due angoli. Richardson sta col sud-ovest.
+- *Porta Pandana* (pp. 411-412, `portae.html`): «In historical times it can hardly have been anything else than a gate in the enclosure of the area Capitolina»; «presumably near the south corner and the Tarpeian rock».
+- *Iuppiter Conservator, sacellum* (p. 292, `sacella_Jovis.html`): «the concrete foundation in the Via di Monte Tarpeo may belong to it».
+- *Aedes Jovis Tonantis* (pp. 305-306): «must have stood quite close to the entrance of the area Capitolina, and therefore on the south-east edge of the hill overlooking the forum»; «Perhaps the foundation found in 1896 belongs to it».
+- *Aedes Opis* (p. 372): «probably in the area Capitolina»; nessun resto. *Iuppiter Feretrius* (pp. 293-294): «probably within the later limits of the area Capitolina», piccolissimo, lati lunghi «not more than 15 feet». *Aedes Tensarum* (p. 1): solo epigrafi. *Tropaea Germanici* (p. 541): «near the temple of Fides».
+- Nessuna delle voci dà misure dell'area, del portico o dei tempietti, né il loro stato dopo il IV secolo.
+
+### 1.6 Bullettino della Commissione archeologica comunale 1886 (LETTO)
+
+*BullCom* XIV (1886), «Scoperte recentissime», pp. 300-301 (archive.org `bullettinodella01munigoog`, testo in `p7/fonti/bullcom/`). In piazza del Campidoglio, 0,50 m sotto il lastricato, davanti alla scala del «portico del Vignola», un «muraglione costruito a grandi parallelepipedi di tufa giallastro», dall'angolo destro della scala verso il cancello grande degli uffici capitolini, visto per 9,30 m; due blocchi uguali in via del Campidoglio sotto il lastricato, contro la casa al civico 6 (lettura incerta dell'OCR), a 10 m dall'angolo di via di Monte Tarpeo; due muri di mattone (fine I-inizio II secolo) fra la statua di Marco Aurelio e l'angolo est del Palazzo Nuovo; frammenti di colonne scanalate di pentelico (diametro circa 1,20) lungo il Palazzo dei Conservatori; rimando a Lanciani e Bruzza, *BullCom* 1875, pp. 185-187, e a Jordan, *Annali* 1876, p. 151. È lo stesso muro di tufo che Jordan chiama sostruzione est dell'area, ritrovato undici anni dopo: CONFERMA il lato est, non ne dà la quota.
+
+### 1.7 Musei Capitolini, pagine del sito (LETTE)
+
+`museicapitolini.org`, schede «Area del tempio di Giove Capitolino» e «Giardino Romano»: basamento «m 62 x 54»; il «Muro Romano» è la sola parte del podio conservata fino in cima; trincea di fondazione di circa 8 m; «il pavimento era all'incirca all'altezza della terrazza Caffarelli»; scavo finito nel 2000 nel Giardino Romano, dall'ottobre 1998; tempio «sistematicamente distrutto in età post-antica ed utilizzato come cava»; NESSUNA fase tarda o medievale documentata, nessuna pianta dell'area pubblicata in quelle pagine.
+
+### 1.8 Altri testi letti
+
+- N. Purcell, «Connected spaces…», in un volume dell'École française de Rome, 2022, pp. 151-164 (`books.openedition.org/efr/30385`): l'area è «even less known archaeologically, mainly because of its exceptional architectural history from the middle ages through the Renaissance»; «the southern hilltop of the Capitoline was a great piazza itself». Nessuna pianta, nessuno stato tardo.
+- M. Manuello, «Capitolium fulgens», *OTIVM* 9, 2020, art. 4 (DOI 10.5281/zenodo.5516208): riporta Arata sul basamento «d'oltre 3300 mq»; il colle diventa cava e «Monte Caprino»; la leggenda della *Salvatio civium* «almeno dall'VIII secolo» (Nardella 2011): è leggenda, nessun dato su ciò che stava in piedi.
+- E. Haghighi, «Lanciani e la redenzione del Campidoglio», *FuturoClassico* 5, 2019, pp. 209-241 (`ojs.cimedoc.uniba.it/index.php/fc/article/download/1095/909`): basamento «62x53,30 m», «circondato da un portico su tre lati» (detto del TEMPIO, non dell'area; da Lugli 1946); il *Laterculus Malalianus* (fine VII-inizio VIII secolo) «riflette probabilmente la realtà storica del momento, in cui il Capitolium era stato seriamente danneggiato e in rovina» (p. 215): è un'interpretazione di un testo profetico, non una descrizione.
+
+### 1.9 Non letto, e perché
+
+- **Pianta marmorea, frammento 499** (`formaurbis.stanford.edu/fragment_499.html`): il certificato del sito è rifiutato, non aggirato. Dal solo estratto del motore di ricerca (NON letto): orlo sud-ovest del Campidoglio, identificazione «aedes Fidei? centum gradus?». Va all'utente.
+- **Reusser 1993**, *Der Fidestempel auf dem Kapitol in Rom und seine Ausstattung* (supplemento del *BullCom*, scavi di via del Mare 1926-1943) e **Reusser in LTUR I**, «Capitolium», pp. 232-234, e LTUR III «Iuppiter Custos»: non in rete.
+- **Mura Sommella 2009**, «Il tempio di Giove Capitolino. Una nuova proposta di lettura» (Academia, `https://www.academia.edu/28846856/`): si legge solo dal pannello del browser: all'utente.
+- **Albertoni e Damiani 2008**, *Il tempio di Giove e le origini del colle Capitolino*; **Lugli 1946**, *Roma antica. Il centro monumentale*; **Coarelli**, *Guida archeologica di Roma* (archive.org `guidaarcheologic0000unse`, solo in prestito) e *Rome and environs* (`romeenvirons00fili`, `romeenvironsarch0000coar`, in prestito): libri in prestito, li apre l'utente.
+- **Lanciani, *BullCom* 1875, pp. 184-187** (prima notizia del muro est): il volume 1875 non è stato identificato fra le copie di archive.org scorse (dieci annate guardate per titolo e anno).
+- **Piano di Matzat** in Jordan I 2: tavola ripiegata fotografata chiusa.
+- **Digital Augustan Rome** e la pianta del Piranesi (ricostruzione del Settecento, non una fonte): non usati.
+
+## 3. Piante riportate sulla scena
+
+(La sezione 2 viene dopo: si appoggia su queste misure.)
+
+### 3.1 Richardson, figura 19: riportata con quattro punti, scarto medio 1,7 m
+
+Strumenti: `src/prove/ricteatri/script/georef.py` (similitudine ai minimi quadrati), `p7/script/ovl.py` (pianta raddrizzata con OSM e il tempio del modello), `p7/script/riporta.py` (punti della pianta in coordinate di scena e nel riferimento del tempio del modello). OSM: estratto dell'interfaccia 0.6 (`p7/fonti/osm/cap.xml`, riquadro 12,4808-12,4848 E, 41,8912-41,8946 N), centri degli involucri convessi con `p7/script/centri.py`. Punti in `p7/punti-r19.json`, pianta in `p7/pianta-r19.json`, risultato in `p7/pianta-r19-scena.json`, carta `p7/img/r19-giove.png` (GUARDATA).
+
+| punto di controllo | pianta (px del foglio n108) | OSM (scena) | resto |
+|---|---|---|---|
+| arco di Settimio Severo, centro | (460; 304) | (−4,65; −3,71) | 2,1 m |
+| tempio di Saturno, centro del podio | (651,5; 346,5) | (−10,02; 0,99) | 1,4 m |
+| tempio di Vespasiano, centro | (591,5; 440) | (−11,43; −2,56) | 0,5 m |
+| tempio della Concordia, centro dell'involucro | (492,8; 429,1) | (−9,05; −4,88) | 2,8 m |
+
+Resto medio **1,7 m**, massimo 2,8 m. Scala trovata 2,836 px/m; la scala grafica della figura dà 2,89 px/m (0 a 687 px, 100 m a 976): il 2% di differenza, cioè la figura è disegnata in scala e il riporto la rispetta. LIMITE: i quattro punti stanno tutti nel Foro, a 80-200 m dall'area, in un gruppo largo 70 m: la rotazione è meno sicura della posizione. Due prove indipendenti, che NON sono punti di controllo:
+- il **tempio di Giove della figura** cade sul basamento del modello: angoli della fronte in scena (−24,73; 2,51) e (−29,54; 4,67), del retro (−32,39; −1,62) e (−27,34; −3,93); nel riferimento del modello (−2,72…3,34; −3,05…4,25) contro ±2,7 e ±3,1 del basamento; fronte larga 52,7 m (modello 54), lunghezza 69 m (modello 62: Richardson disegna il podio più lungo, verso la fronte); la figura è girata di circa 4-5° rispetto al modello. Il retro coincide entro 1-5 m, la fronte della figura sta 7-11 m più avanti.
+- il **Palazzo dei Conservatori** e la **piazza del Campidoglio** (ovale) di OSM cadono sotto le loro scritte nella figura.
+- in più: OSM ha una vetrina con «antique wall or foundation remains» (via 1101821448, nota della mappa) a (−25,08…−24,36; 1,22…1,86), cioè nel riferimento del modello a (2,55…3,32; 3,20…3,59), proprio sull'ANGOLO SUD-EST del basamento del modello (2,7; 3,1). Che sia l'angolo del podio lo dice solo la posizione: la nota non lo dice.
+
+**Il recinto dell'area nella figura** (undici vertici, nell'ordine del disegno):
+
+| vertice | pianta (px) | scena | riferimento del tempio del modello (lx verso est, lz verso la fronte) |
+|---|---|---|---|
+| V1 | (905; 492) | (−19,27; 5,42) | (5,94; 9,42) |
+| V2 | (1032; 522) | (−22,72; 8,46) | (1,45; 10,44) |
+| V3 | (1100; 440) | (−21,75; 12,09) | (0,57; 14,09) |
+| V4 | (1225; 500) | (−26,02; 14,47) | (−4,32; 14,12) |
+| V5 | (1342; 602) | (−31,34; 15,75) | (−9,61; 12,70) |
+| V6 | (1285; 700) | (−33,00; 12,12) | (−9,32; 8,71) |
+| V7 | (1193; 715) | (−31,56; 9,16) | (−6,64; 6,81) |
+| V8 | (1060; 890) | (−33,88; 1,77) | (−5,13; −0,79) |
+| V9 | (940; 948) | (−33,11; −2,87) | (−2,23; −4,48) |
+| V10 | (765; 845) | (−26,57; −5,80) | (4,91; −3,93) |
+| V11 | (797; 622) | (−20,81; −0,34) | (7,35; 3,63) |
+
+(V1 è il vertice a est della fronte, dove nella figura arriva via di Monte Tarpeo; V2 è un angolo rientrante che cade a 6 m dal clivo Capitolino del modello, (−22,4; 9), riferimento (1,48; 11,06): lì Richardson sembra far entrare il clivo; V3-V5 sono la punta sud verso la Consolazione e il vico Iugario; V8-V9 il lato ovest sull'orlo, V9-V10 il retro, V10-V11 il lato est.) Area **2,14 ha**; va da 45 m dietro il basamento a 140 m davanti al centro del tempio. Dentro, a sud-est della fronte, il quadrato «Tensarium» (centro (−22,68; 3,52), circa 15 x 15 m, riferimento (3,1…4,7; 5,3…6,9)); a sud, «Aedes Opis» (centro (−29,30; 9,33), circa 22 x 20 m) e, nell'angolo sud-ovest, «Aedes Fidei» (centro (−30,18; 13,89), circa 25 x 20 m). Il quadrato del Tensarium cade dove via del Tempio di Giove taglia il pendio (la via di OSM passa per la sua metà nord, a 8 m dal centro): è con ogni probabilità la piattaforma di calcestruzzo del 1896, che nel testo Richardson attribuisce piuttosto a Giove Tonante (sezione 1.4): la figura e il testo non dicono la stessa cosa.
+
+QUANTO VALE: il riporto è buono (scarto 1,7 m sui punti, tempio coerente), ma il recinto disegnato è un'IPOTESI di Richardson, non un rilievo: nessun lato è disegnato come resto, e la parte sud (V2-V7, con Ops e Fides) contraddice Jordan («Viel weiter südlich kann man sie aber auch nicht ausdehnen», sezione 1.3). Il lato est della figura (V10-V11-V1, lx da 4,9 a 7,4) sta invece dove Jordan mette la sostruzione di tufo (40 m dal fianco, lx circa 6,7: sezione 3.2).
+
+### 3.2 Jordan: il recinto dalle misure (non è una pianta: è un calcolo sul riferimento del modello)
+
+Jordan non dà una pianta leggibile (il piano di Matzat non è stato visto), ma dà distanze dal basamento. Le porto sul riferimento del tempio del modello (basamento ±2,7 x ±3,1; 1 unità = 10 m), con le sue misure:
+- lato est a 40 m dal fianco (resti di tufo): lx = 2,7 + 4,0 = **6,7**;
+- lato ovest «con la stessa larghezza» fino all'orlo del colle: lx = **−6,7** (l'orlo vero non è misurato);
+- fronte: scala di circa 6 m più 25 m liberi: lz = 3,1 + 0,6 + 2,5 = **6,2**;
+- retro: una striscia stretta per girare attorno al tempio; Richardson: abbastanza per una via di processione. Nessuna misura: **10 m a scelta**, lz = **−4,1**.
+
+| punto | riferimento (lx; lz) | scena (x; z) | distanza dal centro della zona |
+|---|---|---|---|
+| angolo nord-est (retro, est) | (6,7; −4,1) | (−25,09; −6,81) | 78,5 m |
+| angolo sud-est (fronte, est) | (6,7; 6,2) | (−20,15; 2,23) | 91,3 m |
+| angolo sud-ovest (fronte, ovest) | (−6,7; 6,2) | (−31,91; 8,65) | 91,3 m |
+| angolo nord-ovest (retro, ovest) | (−6,7; −4,1) | (−36,85; −0,39) | 78,5 m |
+| porta principale, sull'asse della fronte | (0; 6,2) | (−26,03; 5,44) | 62,0 m |
+| metà del lato est | (6,7; 1,05) | (−22,62; −2,29) | 67,8 m |
+
+Rettangolo di 134 x 103 m, **1,38 ha** (Jordan: «etwa 14400» m², 1,44 ha). Prove:
+- il clivo Capitolino del modello (via 41 di `src/roma/genera.mjs`) sale sull'asse del tempio e passa per (−26,06; 5,35): attraversa la fronte proprio sulla porta (0; 6,2), a meno di 1 m; la porta di Platner e Richardson («in the middle of the south-east side») e il clivo del modello coincidono.
+- la parte alta di via di Monte Tarpeo di oggi (vie OSM 535670470 e 123817480) passa a lx 6,5-6,7 davanti al tempio (lz 9-10): a 38-40 m dal fianco del basamento, come il muro di Jordan; il lato est cade anche sulla facciata ovest del Palazzo dei Conservatori (lx 5,6-6,8). Ma Jordan dice che anche il pezzo «sotto l'arco del Vignola» è della stessa muratura, e il *BullCom* 1886 trova il muro «davanti alla scala del portico del Vignola» verso il cancello degli uffici capitolini: se quell'arco è quello fra Conservatori e Senatorio (vie OSM 123817478-9 a (−17,4…−18,1; −3,1…−3,8), lx circa 11,5), il muro est non è parallelo al tempio ma va di sbieco verso nord-est, fino a 85 m dal fianco. Quale sia l'arco del Vignola NON l'ho trovato scritto in una fonte letta (riserva nuova).
+- Gli angoli stanno a 78-91 m dal centro: fuori dal ripiano di 75 m, nei primi 4-16 m della sfumatura (il cono). È proprio ciò che le fonti descrivono: un recinto fatto di muri di sostegno sull'orlo del colle (Livio XXV 3, 14 e Velleio II 3, 2 citati da Richardson). Il recinto si può fare come muro di sostruzione che sale dal pendio fino al piano della cima, SENZA toccare la zona.
+- Stanno tutti dentro la corona senza case della zona (99 m dal centro, `vuoti-zone.md` A2): non dovrebbero toccare case. Da riprovare in costruzione.
+
+Carta dei due recinti sulla scena: `p7/img/r19-recinti.png` (GUARDATA): pianta di Richardson raddrizzata, OSM (edifici rossi, vie arancio), basamento del modello (blu), cerchio della zona (verde, 75 m), recinto di Richardson (magenta), rettangolo di Jordan (ciano, col punto della porta). Il lato est dei due coincide entro 5-10 m; a ovest il rettangolo di Jordan esce di 10-15 m oltre l'orlo che Richardson disegna (le rovine lungo piazzale Caffarelli); davanti Richardson va 80 m più a sud.
+
+## 2. Che cosa è certo, probabile, ipotesi
+
+**Certo (fonti antiche lette di seconda mano e resti):**
+- c'era un recinto, l'*area Capitolina*, murato, chiuso la notte e guardato da cani (Cicerone, Gellio, Tacito, in Platner e Richardson); allargato nel 388 a.C. (Livio VI 4, 12); fatto con muri di sostegno e livellamento (Livio XXV 3, 14; Velleio II 3, 2; Gellio II 10, 2, in Richardson);
+- c'erano portici (*porticus in Capitolio*, Scipione Nasica, 159 a.C.: Velleio II 1, 2; ancora nel 69 d.C.: Tacito, *Historiae* III 71-72), di cui NESSUNA fonte letta dà posto, misure o forma;
+- l'ingresso principale era sul lato rivolto al Foro, di fronte alla facciata, dove finiva il clivo Capitolino (Svetonio, *Augusto* 94, 9; Tacito, *Historiae* III 71, in Richardson e Platner);
+- c'erano molti tempietti, altari e statue (elenchi in Platner e Richardson), di cui NESSUNO ha resti sicuri dentro l'area (Jordan p. 77; Platner e Richardson voce per voce);
+- un muro di blocchi di tufo corre a est, sotto via di Monte Tarpeo di allora e davanti alla scala del Vignola (Jordan pp. 75-76, da Lanciani 1875; *BullCom* 1886, pp. 300-301): è il solo resto del recinto riconosciuto da qualcuno;
+- una piattaforma quadrata di calcestruzzo, nucleo di un podio, circa 20 m a sud-est del tempio, tagliata dalla via nel 1896 (Richardson, Platner).
+
+**Probabile:**
+- il lato est del recinto a circa 40 m dal fianco del tempio (Jordan); l'area attorno al tempio di 30-40 m davanti e ai lati, stretta dietro (Richardson, Platner da Jordan);
+- l'area arrivava fino all'orlo del colle a ovest (Jordan);
+- la piattaforma del 1896 è un tempio dell'area: Giove Custode (Platner, «may belong»), Giove Tonante (Richardson, «likelier»), Tensarium (la figura 19 di Richardson): DIVERGONO;
+- i portici stavano dentro il recinto, lungo l'orlo, «at least toward the front» (Richardson).
+
+**Ipotesi degli studiosi (da dire come tali):**
+- il recinto a undici lati della figura 19 di Richardson, lungo fino alla Consolazione (2,14 ha);
+- Kaderka e Tucci 2021: un tempio più piccolo sul fondo del basamento, incorniciato da un portico a colonne SUL BASAMENTO stesso (portici laterali a due navate, fronte a tre file): se fosse così, il portico di Nasica non starebbe sull'orlo dell'area ma attorno al tempio, sul podio;
+- Fides nell'angolo sud-ovest (Platner p. 49, Richardson) o sud-est (Platner p. 209): DIVERGONO;
+- il pannello dell'arco di Marco Aurelio (scala dei Conservatori) con un fianco a blocchi, cinque pilastri e tetto piano: per Richardson e Ryberg un pezzo dei portici dell'area (immagine NON guardata);
+- la porta Pandana come porta del recinto, presso l'angolo sud e la rupe Tarpea (Platner), forse in cima ai Centum Gradus (Richardson).
+
+**Quote:** nessuna misurata per l'area. Jordan calcola il piano dell'area a circa 45 m sul mare e il pavimento del tempio a circa 50; Kaderka e Tucci danno la cima di un blocco di travertino a 43,10 m, circa 7 m sotto la cima del Muro Romano (cioè il podio arriva a circa 50 m: deduzione nostra); i Musei Capitolini: il pavimento del tempio «all'incirca all'altezza della terrazza Caffarelli». Il modello ha il rilievo accentuato 1,8 volte: le quote vere non si possono portare tali e quali, si porta il dislivello fra area e podio (circa 5 m, Jordan), cioè il podio di 5 m del modello sopra il ripiano della zona. Coerente.
+
+## 4. Confronto col modello
+
+- **Il tempio del modello è al suo posto**: la figura 19 riportata col Foro lo mette sul basamento del modello (retro entro 1-5 m, rotazione 4-5°), e la vetrina di OSM coi resti sta sull'angolo sud-est del basamento (sezione 3.1). Non si sposta.
+- **La zona di `giove` NON va stretta né allargata** (lo dice anche la consegna: cambierebbe `RM.h` e i ranghi di tutte le case, riserva 913): ripiano di 75 m a quota 5,89, sfumatura di 70 m.
+- **Quanto piano serve**: il recinto proposto (sezione 6, 1,21 ha) sta dentro il ripiano per tre quarti; escono gli angoli della fronte (SE a 91 m, SW a 83 m) e l'angolo nord-est (78,5 m): 4-16 m nella sfumatura, cioè sul cono. Lì il recinto va fatto come MURO DI SOSTRUZIONE che parte dal suolo del pendio (`RM.hSuolo`) e arriva in cima al piano dell'area: è ciò che dicono le fonti (muri di sostegno) e non tocca il terreno.
+- **Che cosa impedisce il cono**: la figura 19 intera (punta sud a 140-160 m dal centro, Ops e Fides a 95-140 m) cade sul fianco liscio, oltre la corona senza case (99 m): servirebbero un ripiano più largo e la sorte delle case cambierebbe. Va col GIRO DEL RILIEVO, se mai la si sceglie. Anche il lato ovest «fino all'orlo del colle» si può fare bene solo col rilievo: il modello non ha rupi, ha un cono; l'orlo di Richardson sta a lx −5…−5,5, dentro il ripiano, e lì il muro starebbe in piano, senza la rupe sotto.
+- **Clivo e porta**: il clivo del modello già entra sull'asse alla porta di Jordan (sezione 3.2). Niente da toccare.
+- **Ciò che c'è vicino**: Tabularium, Giunone Moneta, scale Gemonie, il gruppo `campidoglio` stanno fuori dal recinto proposto (il più vicino, il Tabularium, a lx circa 15). Il recinto non tocca altri monumenti; il lato est passa dove oggi c'è il retro del Palazzo dei Conservatori (non nel modello).
+- **Che cosa si può costruire SUBITO, senza toccare la zona**: muro del recinto (sostruzione dove esce dal ripiano), porta sull'asse della fronte, portico lungo l'interno della fronte (e, ipotesi, dei fianchi), la piattaforma del 1896 con un tempietto a schema, il lastricato dell'area (ipotesi: nessuna fonte letta dice com'era il piano), qualche base di statua. Tutto dentro la voce `giove` (nessun disegno in più, come per l'Hecatostylum).
+- **Che cosa va col rilievo**: rupi e orlo ovest, la rupe Tarpea, i Centum Gradus, l'eventuale parte sud di Richardson, la quota vera del piano rispetto al Foro.
+
+## 5. Stato negli anni (fonti e scelte nostre)
+
+Nessuna fonte letta parla del RECINTO o dei PORTICI dopo il 69-80 d.C. Le notizie tarde riguardano il tempio (Jordan pp. 30-32): Stilicone toglie l'oro delle porte (prima del 408, Zosimo V 38); Genserico nel 455 porta via metà delle tegole di bronzo dorato (Procopio, *Bellum Vandalicum* I 5); «steht aufrecht noch im 6. Jahrhundert» (Cassiodoro, *Variae* VII 6); poi nulla fino alla fortezza dei Corsi (fine XI-inizio XII secolo). La chiesa di Santa Maria «in Capitolio» sull'Arx c'è alla fine del IX secolo (Jordan p. 112): fuori dall'area, e forse dopo l'852. Le date del modello per la voce `giove` (`[0,'uso'],[392,'abbandonato'],[455,'spogliato']`) restano.
+
+| anno | che cosa dicono le fonti | scelta nostra per recinto, porta e portico (da dire in scheda) |
+|---|---|---|
+| 300 | area in uso (nessuna fonte specifica sul 300) | recinto intero, portico coperto, porta aperta, statue sulle basi |
+| 410 | templi chiusi dal 392 (date del modello); Stilicone ha spogliato le porte del tempio | recinto intero, portico coperto ma senza cura; statue in parte tolte (scelta) |
+| 455 | Vandali: metà delle tegole del tempio | portico intero; nessuna fonte su danni al recinto |
+| 550 | tempio ancora in piedi nel VI secolo (Cassiodoro); la guerra gotica a Roma | portico senza parte del tetto (scelta: come le altre rovine del modello) |
+| 663 | nulla | portico senza tetto, colonne in piedi; muro intero (scelta) |
+| 800 | nulla; il colle diventa cava (Musei Capitolini: «utilizzato come cava», senza data) | colonne in parte a terra o portate via, muro di sostruzione in piedi (i muri di sostegno reggono il terreno: più verosimile che restino) |
+| 852 | nulla; Santa Maria in Capitolio forse già sull'Arx | come 800 |
+
+Per il muro di sostruzione la scelta «in piedi fino all'852» ha un appoggio: il muro di tufo di Jordan e del *BullCom* è arrivato fino all'Ottocento. Per i portici nessun appoggio: le colonne di marmo sono il primo materiale che si porta via (scelta, da dire).
+
+## 6. Tabella per chi costruisce
+
+Riferimento: la voce `giove` (x −29, z 0, ry 0,5). lx verso il lato est del basamento, lz verso la fronte (la scala); scena = (−29 + lx·cos 0,5 + lz·sin 0,5; −lx·sin 0,5 + lz·cos 0,5). Unità di 10 m. «Fonte letta», «pianta riportata (scarto)», «schema».
+
+| elemento | dove (riferimento → scena) | misure | altezza | materiale | anni | da dove viene |
+|---|---|---|---|---|---|---|
+| lato est del recinto | da (6,7; −4,1) a (6,7; 6,2) → da (−25,09; −6,81) a (−20,15; 2,23) | 103 m | muro a filo del piano dell'area più un parapetto di 1 m (schema); dove esce dal ripiano (oltre 75 m dal centro) parte dal suolo del pendio | blocchi di tufo giallastro a vista (BullCom 1886: «parallelepipedi di tufa giallastro»; Jordan: «Tufquadermauer») | dal 235 all'852 | distanza: Jordan p. 75 (fonte letta, calcolata sul modello); coincide entro 5-10 m col lato est di Richardson (pianta riportata, 1,7 m sui punti) |
+| fronte del recinto | da (6,7; 6,2) a (−5,5; 6,2) → da (−20,15; 2,23) a (−30,85; 8,08) | 122 m | come sopra; agli angoli il muro scende quanto cala il pendio del modello (NON misurato in questo passo: da leggere con `RM.hSuolo`) | tufo, come sopra (scelta: nessun resto della fronte) | dal 235 all'852 | Jordan p. 76 (25 m davanti alla scala) |
+| porta principale | (0; 6,2) → (−26,03; 5,44), sull'asse | luce 6 m (schema) | 8 m (schema) | tufo, stipiti e soglia di travertino (schema) | dal 235; battenti tolti dal 410 (schema) | Platner p. 48, Richardson p. 31 (fonte letta: posto); forma: schema |
+| lato ovest | da (−5,5; 6,2) a (−5,5; −1,0) → da (−30,85; 8,08) a (−34,31; 1,76) | 72 m | muro basso sull'orlo (il cono non dà la rupe) | tufo | dal 235 all'852 | orlo del colle: Jordan p. 75 (fonte letta); posto: lato V7-V8 di Richardson (pianta riportata) arrotondato a lx −5,5 |
+| retro | da (−5,5; −1,0) a (−2,2; −4,1) a (6,7; −4,1) → (−34,31; 1,76), (−32,90; −2,54), (−25,09; −6,81) | 45 m + 89 m | muro basso | tufo | dal 235 all'852 | striscia dietro al tempio: Jordan p. 74, Richardson (fonte letta); 10 m: schema; smusso di nord-ovest: V9 di Richardson |
+| portico lungo la fronte | dentro la fronte, ai due lati della porta, profondità 0,6 (6 m) | 2 bracci di circa 55 m | colonne di 6 m, tetto a una falda (schema) | colonne di peperino o travertino intonacate, tetto di tegole (schema) | 300 coperto; 550 tetto rotto; dal 663 senza tetto; dall'800 colonne in parte a terra | esistenza: Velleio, Tacito (fonte letta, in Jordan e Richardson); «at least toward the front»: Richardson; tutto il resto schema |
+| portico lungo i fianchi (facoltativo) | dentro i lati est e ovest | 2 x circa 60 m | come sopra | come sopra | come sopra | Jordan («die area umgebenden Hallen»); IPOTESI, da dire |
+| piattaforma del 1896 (tempietto) | centro (3,9; 6,1) → (−22,68; 3,52); è il quadrato della figura 19 | 15 x 15 m | podio 3 m, tempietto a schema (esastilo corinzio sulle monete di Giove Tonante, Richardson) | calcestruzzo rivestito; marmo per le pareti di Giove Tonante (Plinio, in Richardson) | dal 235; abbandonato dal 392, spogliato dal 455 come `giove` (scelta) | pianta riportata (figura 19, scarto 1,7 m sui punti); identificazione divergente (Tonante / Custode / Tensarium); ATTENZIONE: (3,9; 6,1) sta dietro la fronte proposta (6,2) di soli 1 m: la fronte va spostata a lz 7,0 o il tempietto resta sul bordo; decidere in costruzione |
+| lastricato dell'area | tutto il recinto meno il basamento | 1,2 ha | piano della zona (5,89) | lastre di pietra (schema: nessuna fonte letta) | dal 235; dall'800 erba fra le lastre (schema) | schema |
+| basi di statue | lungo l'asse fra porta e scala, e davanti al portico | 6-10 basi di circa 1,5 x 1,5 m | 2 m con la statua (schema) | marmo | dal 235; statue tolte dal 410 (scelta), basi fino all'852 | molte statue: Platner, Richardson (fonte letta); posti: schema |
+| Ops, Fides, Feretrio, gli altri tempietti | NON da costruire | — | — | — | — | nessun resto; Ops e Fides della figura 19 cadono fuori dal recinto proposto, sul cono |
+
+Peso: un muro di circa 430 m, due bracci di portico con forse 40 colonne in tutto (prismi a poche facce come per l'Hecatostylum), un tempietto: dentro la voce `giove`, nessun disegno in più.
+
+## 7. Buchi
+
+1. **Pianta del recinto con resti veri**: solo il muro est (Jordan, BullCom). Dove ho cercato: Lanciani FUR tavv. 21, 22, 28, 29 (nessun muro dell'area); Jordan I 2 (testo letto; piano di Matzat fotografato chiuso); Kaderka e Tucci 2021 (solo il basamento); Richardson 1992 (figura 19: recinto ipotetico); Platner e Ashby (nessuna pianta); Musei Capitolini (nessuna pianta dell'area); Purcell 2022, Manuello 2020, Haghighi 2019 (nessuna pianta); OSM (nessun contorno del recinto, solo la vetrina all'angolo del podio).
+2. **Quale sia «l'arco del Vignola»** sotto cui Jordan mette il secondo pezzo del muro est, e il «portico del Vignola» del BullCom: non trovato scritto. Se è il passaggio fra Conservatori e Senatorio, il muro est va di sbieco verso nord-est (sezione 3.2).
+3. **Portici**: posto, misure, ordine, copertura: nessuna fonte letta. Divergenza Richardson (sull'orlo dell'area) / Kaderka e Tucci (sul basamento).
+4. **Stato tardo del recinto e dei portici**: nessuna fonte letta dopo Tacito. Dove ho cercato: Jordan pp. 30-32 e 112; Platner e Richardson (voci dell'area, dei templi minori, *Capitolinus Mons*); Musei Capitolini; Haghighi 2019 (solo l'interpretazione del *Laterculus Malalianus*); Manuello 2020 (leggenda della *Salvatio civium*).
+5. **Quota del piano dell'area**: calcolata da Jordan (45 m), non misurata.
+6. **Identificazione della piattaforma del 1896**: divergente.
+7. **Fides**: sud-ovest o sud-est (Platner contro Platner); e il frammento 499 della pianta marmorea non è stato aperto.
+8. **Il volume 1875 del *BullCom*** (Lanciani, pp. 184-187, prima notizia del muro est): non identificato in rete.
+
+### Da far aprire all'utente
+
+1. **Pianta marmorea di Stanford, frammento 499**: `https://formaurbis.stanford.edu/fragment_499.html` (e la scheda con le immagini). Cercare: se il frammento mostra l'orlo sud-ovest del Campidoglio con un tempio (Fides?) e una scala (Centum Gradus?), con la scala e il verso; la bibliografia (Rodríguez Almeida, Reusser).
+2. **Mura Sommella 2009 su Academia**: `https://www.academia.edu/28846856/Il_Tempio_di_Giove_Capitolino_Una_nuova_proposta_di_lettura` (dal pannello, senza scaricare). Cercare: una pianta dell'area attorno al tempio (scavi del Giardino Romano 1998-2000), resti del recinto o dei portici, fasi tarde.
+3. **Coarelli, *Guida archeologica di Roma*** (archive.org, in prestito: `https://archive.org/details/guidaarcheologic0000unse`) e ***Rome and environs*** (`https://archive.org/details/romeenvirons00fili`): capitolo del Campidoglio. Cercare: la pianta del colle con l'area (la figura 19 di Richardson cita Coarelli per la piattaforma), che cosa dice dei portici e della piattaforma del 1896.
+4. **LTUR** (biblioteca): vol. I, «Area Capitolina» e «Capitolium» (Reusser), vol. III «Iuppiter Custos», «Iuppiter Tonans». Cercare: piante e stato tardo.
+5. **Jordan, *Topographie* I 2, piano di Matzat** (Plan I): una copia fisica o una scansione con la tavola aperta (Heidelberg: `https://digi.ub.uni-heidelberg.de/`, cercare «Jordan Topographie der Stadt Rom 1,2»). Cercare: il tracciato dei due pezzi del muro est e la via di Monte Tarpeo del 1885.
+6. ***BullCom* 1875**, pp. 184-187 (Lanciani e Bruzza): cercare la pianta o la descrizione del muro di tufo sotto via di Monte Tarpeo e sotto l'arco del Vignola.
+
