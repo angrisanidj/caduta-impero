@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T02:30:48.121Z",
- "commit": "81defeb",
- "costruzione_ms": 28899,
+ "quando": "2026-12-13T04:49:01.056Z",
+ "commit": "d3189d7",
+ "costruzione_ms": 30954,
  "anni": {
   "235": {
    "anno": 235,
@@ -2510,7 +2510,7 @@
      "casi": []
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -2529,14 +2529,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -3070,15 +3062,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -1430.3,
        "z": -71,
        "che": "Cantine del vino: sospeso di 208 cm",
@@ -3229,6 +3212,15 @@
        "quanto": 102,
        "dove": "San Giovanni in Laterano (32 m)",
        "monumento": "castranova",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -3614,7 +3606,7 @@
      "casi": []
     },
     "facce.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -3731,13 +3723,6 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
        "x": -638.7,
        "z": -729,
        "che": "Saepta Iulia (dentro di sé): 1 punti",
@@ -3757,6 +3742,13 @@
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1646.5,
+       "z": -223.7,
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti Lamiani (38 m)"
       }
      ],
      "tuttiCasi": [
@@ -3871,13 +3863,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -7316,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1226,
-    "strade": 676,
-    "piani": 174,
-    "acquedotti": 19,
-    "appoggio": 37,
-    "scale": 86,
-    "ingressi": 46,
-    "ingombri": 513,
-    "facce": 206,
-    "gente": 316
+    "prepara": 1198,
+    "strade": 652,
+    "piani": 195,
+    "acquedotti": 9,
+    "appoggio": 40,
+    "scale": 69,
+    "ingressi": 55,
+    "ingombri": 535,
+    "facce": 225,
+    "gente": 233
    },
    "dati": {
     "tappe": 59,
@@ -7340,13 +7325,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1859898,
+    "triangoli": 1858772,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3853
+   "ms": 3807
   },
   "300": {
    "anno": 300,
@@ -9855,7 +9840,7 @@
      "casi": []
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -9874,14 +9859,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -10424,15 +10401,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -2617.3,
        "z": -1007.5,
        "che": "Mausoleo rotondo: sepolto di 305 cm",
@@ -10574,6 +10542,15 @@
        "quanto": 102,
        "dove": "San Giovanni in Laterano (32 m)",
        "monumento": "castranova",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -10974,7 +10951,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 23,
+     "n": 22,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -11091,13 +11068,6 @@
        "dove": "Domus Augustana e stadio palatino"
       },
       {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
        "x": -638.7,
        "z": -729,
        "che": "Saepta Iulia (dentro di sé): 1 punti",
@@ -11117,6 +11087,13 @@
        "che": "Horti di Mecenate (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1646.5,
+       "z": -223.7,
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti Lamiani (38 m)"
       }
      ],
      "tuttiCasi": [
@@ -11231,13 +11208,6 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -14676,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1125,
-    "strade": 630,
-    "piani": 239,
+    "prepara": 1127,
+    "strade": 629,
+    "piani": 180,
     "acquedotti": 10,
-    "appoggio": 35,
-    "scale": 68,
-    "ingressi": 61,
-    "ingombri": 616,
-    "facce": 199,
-    "gente": 232
+    "appoggio": 36,
+    "scale": 111,
+    "ingressi": 47,
+    "ingombri": 540,
+    "facce": 181,
+    "gente": 250
    },
    "dati": {
     "tappe": 59,
@@ -14700,13 +14670,13 @@
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2102307,
+    "triangoli": 2101181,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3869
+   "ms": 3717
   },
   "410": {
    "anno": 410,
@@ -17259,7 +17229,7 @@
      ]
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -17278,14 +17248,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -17855,15 +17817,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -2643.3,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
@@ -18005,6 +17958,15 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -18430,7 +18392,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 24,
+     "n": 23,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -18554,13 +18516,6 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
        "x": -638.7,
        "z": -729,
        "che": "Saepta Iulia (dentro di sé): 1 punti",
@@ -18573,6 +18528,13 @@
        "che": "Horti degli Acilii (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
       }
      ],
      "tuttiCasi": [
@@ -18694,13 +18656,6 @@
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -19131,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1276,
-    "strade": 551,
-    "piani": 184,
-    "acquedotti": 7,
-    "appoggio": 26,
-    "scale": 133,
-    "ingressi": 53,
-    "ingombri": 541,
-    "facce": 187,
-    "gente": 225
+    "prepara": 1394,
+    "strade": 602,
+    "piani": 165,
+    "acquedotti": 9,
+    "appoggio": 35,
+    "scale": 116,
+    "ingressi": 75,
+    "ingombri": 557,
+    "facce": 213,
+    "gente": 219
    },
    "dati": {
     "tappe": 59,
@@ -19155,13 +19110,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2190012,
+    "triangoli": 2188886,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3947
+   "ms": 4128
   },
   "550": {
    "anno": 550,
@@ -21701,7 +21656,7 @@
      ]
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -21720,14 +21675,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -22288,15 +22235,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -2643.3,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
@@ -22447,6 +22385,15 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -22910,7 +22857,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -23020,13 +22967,6 @@
        "dove": "San Paolo fuori le mura"
       },
       {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
        "x": -638.7,
        "z": -729,
        "che": "Saepta Iulia (dentro di sé): 1 punti",
@@ -23053,6 +22993,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       }
      ],
      "tuttiCasi": [
@@ -23160,13 +23107,6 @@
        "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -23829,16 +23769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1085,
-    "strade": 565,
-    "piani": 291,
-    "acquedotti": 6,
-    "appoggio": 44,
-    "scale": 85,
+    "prepara": 1157,
+    "strade": 541,
+    "piani": 229,
+    "acquedotti": 8,
+    "appoggio": 41,
+    "scale": 106,
     "ingressi": 50,
-    "ingombri": 558,
-    "facce": 201,
-    "gente": 17
+    "ingombri": 555,
+    "facce": 209,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -23853,13 +23793,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2795283,
+    "triangoli": 2794139,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3573
+   "ms": 3544
   },
   "800": {
    "anno": 800,
@@ -26399,7 +26339,7 @@
      ]
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -26418,14 +26358,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -27013,15 +26945,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -2643.3,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
@@ -27172,6 +27095,15 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -27968,7 +27900,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 21,
+     "n": 20,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -28083,155 +28015,6 @@
        "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
        "quanto": 1,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
-       "x": -638.7,
-       "z": -729,
-       "che": "Saepta Iulia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Pantheon (57 m)"
-      },
-      {
-       "x": -443.5,
-       "z": -1930.9,
-       "che": "Horti degli Acilii (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Horti degli Acilii"
-      },
-      {
-       "x": 1322.9,
-       "z": -243.2,
-       "che": "Horti di Mecenate (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Horti di Mecenate"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 757.2,
-       "z": -1572.6,
-       "che": "Horti Sallustiani (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Horti Sallustiani"
-      },
-      {
-       "x": 498,
-       "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Colosseo"
-      },
-      {
-       "x": -96,
-       "z": -41,
-       "che": "Tempio della Concordia (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
-       "x": 2350.3,
-       "z": 465.1,
-       "che": "Horti Spei Veteris / suolo: 6 punti",
-       "quanto": 6,
-       "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
-      },
-      {
-       "x": -297.4,
-       "z": 30.6,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Tempio di Giove Capitolino"
-      },
-      {
-       "x": 612.4,
-       "z": 1478.5,
-       "che": "Terme di Caracalla / suolo: 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Caracalla"
-      },
-      {
-       "x": -1540.6,
-       "z": -1186.1,
-       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": 1900.8,
-       "z": -1565.3,
-       "che": "Castra Praetoria (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Castra Praetoria"
-      },
-      {
-       "x": 387.4,
-       "z": 1493.5,
-       "che": "Terme di Caracalla (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 254.9,
-       "z": 36.8,
-       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Basilica di Massenzio"
-      },
-      {
-       "x": -1.2,
-       "z": -55,
-       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Fori"
-      },
-      {
-       "x": -667.2,
-       "z": 3755.2,
-       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": -2505.9,
-       "z": -1080,
-       "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
-       "quanto": 1,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -29080,16 +28863,16 @@
     }
    },
    "tempi": {
-    "prepara": 1706,
-    "strade": 562,
-    "piani": 166,
-    "acquedotti": 9,
-    "appoggio": 38,
-    "scale": 125,
-    "ingressi": 89,
-    "ingombri": 547,
-    "facce": 210,
-    "gente": 16
+    "prepara": 1691,
+    "strade": 556,
+    "piani": 155,
+    "acquedotti": 8,
+    "appoggio": 32,
+    "scale": 94,
+    "ingressi": 60,
+    "ingombri": 713,
+    "facce": 206,
+    "gente": 26
    },
    "dati": {
     "tappe": 59,
@@ -29104,13 +28887,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3043381,
+    "triangoli": 3042195,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4330
+   "ms": 4384
   },
   "852": {
    "anno": 852,
@@ -31667,7 +31450,7 @@
      ]
     },
     "scale.isolate": {
-     "n": 3,
+     "n": 2,
      "soglia": "scale col piede a più di 12 m da un posto dove si cammina (via, vicolo, piano di monumento a terra, capo di un'altra scala raggiungibile); quanto = metri, 99 oltre 30 m",
      "tolleranza": 0,
      "casi": [
@@ -31686,14 +31469,6 @@
        "quanto": 99,
        "dove": "Teatro di Pompeo",
        "monumento": "pompeo"
-      },
-      {
-       "x": -514,
-       "z": -28.5,
-       "che": "Portico d'Ottavia: piede lontano da vie e piazze (nessuna via entro 30 m)",
-       "quanto": 99,
-       "dove": "Portico d'Ottavia",
-       "monumento": "ottavia"
       }
      ]
     },
@@ -32308,15 +32083,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -545.3,
-       "z": -3.6,
-       "che": "Propileo del portico d'Ottavia (come: ottavia): sospeso di 225 cm",
-       "quanto": 225,
-       "dove": "Propileo del portico d'Ottavia",
-       "monumento": "ottaviapropileo",
-       "tipo": "sospeso"
-      },
-      {
        "x": -2643.3,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
@@ -32476,6 +32242,15 @@
        "quanto": 96,
        "dove": "Castra Praetoria (72 m)",
        "monumento": "castrapretoriorasa",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -569.4,
+       "z": 5.6,
+       "che": "Propileo del portico d'Ottavia (come: ottavia): sepolto di 196 cm",
+       "quanto": 96,
+       "dove": "Propileo del portico d'Ottavia",
+       "monumento": "ottaviapropileo",
        "tipo": "sepolto"
       },
       {
@@ -33310,7 +33085,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -33434,13 +33209,6 @@
        "dove": "Residenze di papa Simmaco"
       },
       {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
        "x": -638.7,
        "z": -729,
        "che": "Saepta Iulia (dentro di sé): 1 punti",
@@ -33453,6 +33221,13 @@
        "che": "Horti degli Acilii (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
       }
      ],
      "tuttiCasi": [
@@ -33574,13 +33349,6 @@
        "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
        "quanto": 1,
        "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": -551,
-       "z": -2,
-       "che": "Portico d'Ottavia / Propileo del portico d'Ottavia: 1 punti",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "x": -638.7,
@@ -34829,15 +34597,15 @@
     }
    },
    "tempi": {
-    "prepara": 1368,
-    "strade": 577,
-    "piani": 163,
-    "acquedotti": 8,
-    "appoggio": 31,
-    "scale": 62,
-    "ingressi": 50,
-    "ingombri": 529,
-    "facce": 179,
+    "prepara": 1302,
+    "strade": 502,
+    "piani": 167,
+    "acquedotti": 5,
+    "appoggio": 19,
+    "scale": 77,
+    "ingressi": 54,
+    "ingombri": 551,
+    "facce": 206,
     "gente": 15
    },
    "dati": {
@@ -34853,18 +34621,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3072927,
+    "triangoli": 3071741,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3785
+   "ms": 3671
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17898,
+  "ms": 17201,
   "errori": 0,
   "testi": []
  },

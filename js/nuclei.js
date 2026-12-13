@@ -134,7 +134,7 @@ var NOTE={
  "Sant'Eustachio":["Diaconia ricordata nel 795; «lunga palmi 152, larga 81¼ con tre navi», col portico (Armellini)."],
  'Santa Maria in Aquiro':["Prima una diaconia e un piccolo oratorio.","Gregorio III la ricostruisce «dalle fondamenta più lunga e più larga» (Liber Pontificalis in Armellini). Anno scelto nel pontificato (731-741)."],
  'San Giorgio al Velabro':["Zaccaria la rifà quasi dalle fondamenta; Gregorio IV le aggiunge due portici (Armellini; qui uno, dall'835). L'arco degli Argentari sta al suo angolo sud-ovest (Platner e Ashby)."],
- "Sant'Angelo in Pescheria":["Diaconia nel portico d'Ottavia; Teodoro, zio di Adriano I, la rifà «dal suolo» (Armellini)."],
+ "Sant'Angelo in Pescheria":["Diaconia nel portico d'Ottavia; Teodoro, zio di Adriano I, la rifà «dal suolo» (Armellini). L'anno 755 è una scelta del modello: le fonti lette dicono la seconda metà dell'VIII secolo (pannello sul posto) o l'ultimo quarto (Sovrintendenza)."],
  'San Silvestro in Capite':["Paolo I fa della sua casa un monastero, con un oratorio al piano alto e una chiesa dentro il recinto (Armellini)."],
  "Sant'Apollinare":["Adriano I la costruisce verso il 780: «tre piccole navi da tre colonne per lato» e una nave traversa in fondo (Armellini)."],
  'San Sisto Vecchio':["Accanto, il «monasterium Corsarum» della vita di Leone IV (Armellini)."],

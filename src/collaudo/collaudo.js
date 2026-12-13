@@ -332,7 +332,7 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
    scale.sospese: il piede più di 30 cm sopra la superficie più alta che ha sotto (suolo, via, monumento), o il capo senza un piano entro 30 cm; quanto = cm.
    scale.alzate: un'alzata (fra due punti registrati) più alta di 50 cm: un gradino che non si sale; quanto = cm dell'alzata più alta.
    scale.isolate: il piede a più di 12 m da un posto dove si cammina (via o vicolo, un piano di monumento entro 1 m dal suolo, il capo di un'altra scala raggiungibile, o un piano
-   alla quota del capo di una scala raggiungibile dello stesso monumento) alla stessa quota (entro 1 m più 25 cm ogni 10 m di distanza); quanto = metri al posto più vicino, o 99.
+   alla quota del capo di una scala raggiungibile dello stesso monumento, o di una voce legata a lui con «come», dal 13 dicembre 2026) alla stessa quota (entro 1 m più 25 cm ogni 10 m di distanza); quanto = metri al posto più vicino, o 99.
    appoggio.monumenti: per ogni monumento presente, il piede (il vertice più basso entro 2 m da quattro punti presso gli angoli della pianta, al 90%, e dal centro) contro la
    superficie più alta sotto di lui (suolo disegnato, via, altro monumento): sospeso oltre 30 cm, o sepolto oltre 1 m sotto il suolo; quanto = cm. */
 var SC_TOL=.03;
@@ -352,6 +352,7 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
     var al=0; for(i=1;i<p.length;i++) al=Math.max(al,Math.abs(p[i][1]-p[i-1][1])); if(al>.05) caso(CA,a[0],a[2],nomeS(s)+': alzata di '+Math.round(al*U*100)+' cm',Math.round(al*U*100),{monumento:s.mon}); });
   /* raggiungibili: si parte dalle scale col piede vicino a una via, a un vicolo o a un piano a terra; poi i capi delle scale raggiunte rendono raggiungibili i piani alla loro quota */
   var R=S.map(function(){ return false; }), dist=S.map(function(){ return 99; });
+  var COME_DI={}; MON.forEach(function(m){ if(m.come && m.mon) COME_DI[m.mon]=m.come; });      /* 13 dicembre 2026 (teatri, passo 9b): la scala di una voce legata a un'altra con «come» (il propileo del portico d'Ottavia, che ne è la porta) rende raggiungibile il piano della voce su cui poggia, alla quota del suo capo: è il «monumento su cui poggia» del commento qui sotto, che il codice non guardava. LIMITE, misurato: la regola guarda le quote, non se il passaggio è aperto. Su una copia di HEAD (propileo ancora a cella piena, ma con la scala già al piano del portico) da sola porta scale.isolate da 3 a 2: toglie il caso della scala di Giove nel cortile. Vale perché dal passo 9b il propileo è davvero aperto sulle due fronti (guardato nelle vedute); chi lo richiude o chiude un'altra voce «come» deve ricontrollarlo a occhio. Nessun'altra voce cambia */
   function aTerra(t,x,z){ return t.o==='mon' && t.y<=RM.hSuolo(x,z)+.1; }
   function cerca(s,pred){ var a=s.p[0], best=99; for(var ri=0;ri<=4;ri++){ var r=ri*.3, na=ri?12:1; for(var k=0;k<na;k++){ var an=k*Math.PI/6, x=a[0]+Math.cos(an)*r, z=a[2]+Math.sin(an)*r, tol=.1+.025*r;
       var col=colonna(x,z,function(t){ return t.su && (t.o==='strade' || t.o==='mon'); },1e-3);
@@ -361,7 +362,7 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
     S.forEach(function(s,i){ if(R[i]) return; var a=s.p[0];
       /* il capo di un'altra scala raggiungibile accanto al piede, o un piano dello stesso monumento (o del monumento su cui poggia) alla quota del capo di una sua scala raggiungibile */
       var vic=S.some(function(o,j){ if(!R[j]||j===i) return false; var c=o.p[o.p.length-1]; return Math.hypot(c[0]-a[0],c[2]-a[2])<1.2 && Math.abs(c[1]-a[1])<.1; });
-      var d=vic?0:cerca(s,function(t){ if(t.o!=='mon') return false; var mm=MON[t.mi]; return S.some(function(o,j){ if(!R[j]) return false; var c=o.p[o.p.length-1]; return (o.mon===mm.mon) && Math.abs(c[1]-t.y)<.05; }); });
+      var d=vic?0:cerca(s,function(t){ if(t.o!=='mon') return false; var mm=MON[t.mi]; return S.some(function(o,j){ if(!R[j]) return false; var c=o.p[o.p.length-1]; return (o.mon===mm.mon || COME_DI[o.mon]===mm.mon) && Math.abs(c[1]-t.y)<.05; }); });
       if(d<99){ R[i]=true; dist[i]=d; cambiato=true; } });
     if(!cambiato) break; }
   S.forEach(function(s,i){ if(R[i]) return; var a=s.p[0], b=99;      /* quanto è lontano il posto più vicino dove si cammina, anche a un'altra quota (per l'elenco) */
