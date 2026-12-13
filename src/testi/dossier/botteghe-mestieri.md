@@ -229,3 +229,75 @@ L'utente: «Mostra anche dei clienti seduti nelle tabernae». Letto e guardato:
 - **Non guardati**: i dipinti dell'osteria di via di Mercurio (Pompei VI 10, 1), dove la letteratura dice quattro clienti a un tavolo.
 
 Per chi disegna: due uomini seduti su sgabelli senza schienale dentro il vano o subito accanto alla soglia, uno di fronte all'altro o fianco a fianco; una donna in piedi con coppa e brocca; niente tavolo a gambe (non è nell'immagine guardata). Certezza B per l'esistenza a Roma (Marziale), C per l'aspetto (Pompei, tre secoli prima del 300). In pagina: «clienti seduti su sgabelli, come nei dipinti di un'osteria di Pompei; Marziale ricorda a Roma le osterie con le sedie attorno alle terme».
+
+## 10. Fulloniche, seconda ricerca (13 dicembre 2026)
+
+L'utente vuole vedere le fulloniche. Domanda: che cosa di una fullonica si vedeva dalla via o dalla porta, e che cosa si sa di quelle di Roma. Sola ricerca, subagente; nulla di costruito.
+
+### 10 a. Fonti lette
+
+| Fonte | Dove (letta) | Che cosa dice |
+|---|---|---|
+| *Digesto* 43, 10, 1, 4 (Papiniano, *de cura urbium*, testo greco con la versione latina dell'edizione) | droitromain.univ-grenoble-alpes.fr/Corpus/d-43.htm | I curatori delle vie badino che davanti alle botteghe non sporga nulla, «praeterquam si fullo vestimenta siccet vel faber rotas foris ponat», e anche questi mettano le cose «sic, ut vehiculum iter facere possit». Dice: il follone può stendere i panni ad asciugare SULLA VIA davanti alla bottega, purché un carro passi. Testo di legge per le città in genere, non detto di Roma; data di Papiniano non letta qui. |
+| Marziale VI 93 | thelatinlibrary.com/martial/mart6.shtml | Taide puzza più di «fullonis auari testa uetus media, sed modo fracta uia» (traduzione mia: il vecchio coccio di un follone avaro, rotto or ora in mezzo alla via). Roma, fine I secolo: un vaso del follone stava sulla via o vi veniva portato; il puzzo era proverbiale. |
+| Svetonio, *Vespasiano* 23 | thelatinlibrary.com/suetonius/suet.vesp.html | Tito rimprovera al padre «quod etiam urinae vectigal commentus esset»; la moneta «e lotio est». NON nomina i folloni: il legame con loro è un'ipotesi di Casaubon e altri (lo dice lo Smith, sotto). |
+| Smith, *Dictionary of Greek and Roman Antiquities* (1875), voce «Fullo» | penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Fullo.html | Lettura ottocentesca: vasi agli angoli delle strade per raccogliere l'urina (Marziale VI 93; Macrobio, *Sat.* II 12 nella numerazione vecchia); panni stesi in strada davanti alla porta (*Dig.* 43, 10, 1, 4). |
+| M. Flohr, «Fulling», *Oxford Classical Dictionary*, edizione in rete, 2017 (copia aperta dell'Università di Leida) | scholarlypublications.universiteitleiden.nl, handle 1887/57174 | (1) Che i folloni mettessero orinali davanti alle botteghe è «not attested, and seems unlikely»; la terra da follone era il detergente più comune. (2) Delle fulloniche scavate per intero, la maggior parte aveva due o tre conche e stava «in a shop»; alcune case di Pompei fino a dieci; quattro «fulling factories» a Roma e Ostia da 35 a 97 conche, in sale costruite apposta. (3) La follatura non era relegata ai margini della città. (4) La pressa: due viti, panni piegati fra due piani. (5) A Roma un collegio di folloni fece una lunga causa sul luogo di riunione all'Esquilino (CIL VI 266-268). (6) A Roma e Ostia le botteghe piccole non avevano l'abitazione. |
+| N. Tran, «Le "procès des foulons"», *MEFRA* 119, 2 (2007), pp. 597-611 | persee.fr, testo in rete (pagine HTML 597-601 lette, nessun PDF scaricato) | CIL VI 266 è un altare a Ercole del 244, di circa trenta righe, con estratti di sentenze di tre prefetti dei vigili: causa durata dal 226 al 244; i folloni (detti anche *fontani*, devoti di Fons) occupavano gratis un luogo pubblico, «dedicatum imaginibus sacris», «dall'età di Augusto»; l'avversario non riesce a imporre un canone. Trovato nel 1691 «derrière l'ancienne abbaye Saint-Antoine de l'Esquilin, à l'intersection des rues Mazzini et Napoléon III»; oggi ai Musei Capitolini. CIL VI 267: altarino alla Vittoria del 226; nello stesso posto dediche dei *magistri fontani* del 57 e dell'83. Per Tran il luogo aveva una fontana o un altare presso una fontana. Le fulloniche dell'Esquilino «n'ont pas été identifiées», ma per tutti erano più d'una. |
+| ostia-antica.org, «The fulleries (fullonicae)» | www.ostia-antica.org/dict/topics/fullones/intro.htm | Sale con grandi vasche comunicanti e, su tre lati, conche di terracotta (spesso metà di un dolio) con muretti per appoggiare le braccia; zolfo bruciato sotto telai di legno; puzzo; collegio di Ostia *corpus fontanorum* nel 232 (CIL XIV 4573). Nulla sull'ingresso dalla via. |
+| pompeiiinpictures.com, VI 8, 20 (fullonica di Veranio Ipseo) | pompeiiinpictures.com/pompeiiinpictures/R6/6%2008%2020.htm | Ingresso su via di Mercurio: una porta con un corridoio; scritte elettorali a destra della porta. |
+| pompeiiinpictures.com, I 6, 7 (fullonica di Stephanus) | pompeiiinpictures.com/pompeiiinpictures/R1/1%2006%2007%20p1.htm | Il cartello del Parco: grandi vasche di muratura, conche di pietra, «terrazza al piano superiore adibite all'asciugatura», una pressa. Accanto alla porta molte scritte elettorali, fra cui «fullones universi rog(ant)» (CIL IV 7164). |
+| Fulloniche nuove di Roma: Casal Bertone e piazza Pia | Wikipedia inglese «Fullo»; mikoflohr.org (scheda di Casal Bertone: date «???», bibliografia Musco 2001 e 2008); cultura.gov.it/comunicato/26456; finestresullarte.info (giugno 2024) | Casal Bertone (via Tiburtina, scavo per l'alta velocità): fuori città, in una zona di sepolture, tre volte le grandi fulloniche di Ostia; la data «II-III secolo» l'ho trovata solo in un blog che riporta *Il Messaggero* del 2007: NON verificata. Piazza Pia (2024): fullonica del II secolo, vasche per lavare e spremere e dolii interrati, presso il Tevere negli *horti* imperiali; fonti giornalistiche, nessuna misura. Tutte e due fuori dall'abitato fitto. |
+
+### 10 b. Immagini guardate (fuori dalla pagina e dal repository; miniature cancellate)
+
+| File | Autore | Licenza | Che cosa si vede |
+|---|---|---|---|
+| Pompeii - Fullonica of Veranius Hypsaeus 1 - MAN.jpg (Commons) | WolfgangRieger (foto del dipinto) | pubblico dominio | Fondo rosso. A sinistra in basso una donna seduta in veste chiara e una ragazza in veste gialla con un panno giallo in mano. Al centro un giovane in tunica corta verde chiaro con fascia gialla, a gambe larghe, spazzola un panno chiaro gettato su un'asta appesa al soffitto con due corde. A destra un uomo porta sulla spalla una gabbia a cupola di vimini chiari (cerchi e costole) e in mano un secchiello giallo (lo zolfo); in cima alla gabbia una civetta. Piedi nudi. Due uomini al lavoro. |
+| Pompeii - Fullonica of Veranius Hypsaeus 2 - MAN.jpg (Commons) | WolfgangRieger | pubblico dominio | Fondo rosso. In alto due aste appese al soffitto con corde, da cui pendono molti panni stretti, chiari e giallini, uno accanto all'altro. In basso una donna in veste gialla e un giovane in tunica blu-grigia si passano un panno grigio; a destra una donna seduta su uno sgabello, veste chiara e manto grigio. È la consegna al cliente. |
+| Pompeii - Fullonica of Veranius Hypsaeus 3 - MAN.jpg (Commons) | WolfgangRieger | pubblico dominio | Una pressa di legno giallo chiaro: telaio a quattro montanti, due viti a spirale rosse, sotto i panni piegati in pila (marrone scuro a righe) sul piano. Nessun uomo. |
+| Herculanum et Pompéi, recueil général des peintures… (14780875314).jpg (Commons) | Internet Archive Book Images (incisione ottocentesca) | «No restrictions» | Incisione delle pitture del pilastro. In alto le stesse figure della prima foto. In basso QUATTRO uomini in tuniche corte in quattro nicchie con muretti ad arco in cima: ognuno in una conca rotonda bassa; quello di mezzo in piedi pesta i panni con le braccia sui muretti, gli altri, chini, strizzano o tirano su il panno. È un disegno di 150 anni fa, non la pittura: la foto della pittura di questa scena NON l'ho trovata su Commons. |
+| Pompei VI 8, 20, via di Mercurio, due foto (ottobre 2014 e dicembre 2005) | Bob Dunn, pompeiiinpictures.com | diritti riservati (solo guardate) | Una porta comune, larga quanto quella di una casa, con stipiti di blocchi di tufo; dietro un corridoio. Dalla via non si vede nulla della lavorazione. |
+| Pompei I 6, 7, via dell'Abbondanza (dicembre 2018) | Aude Durand, su pompeiiinpictures.com | diritti riservati (solo guardate) | Un vano largo da bottega, con una trave sopra; ai lati intonaco con zoccolo rosso; sopra una finestra del piano superiore; a destra il riquadro delle scritte elettorali sotto un vetro. Dentro, buio, si intravede la sala. |
+
+### 10 c. Che cosa si può disegnare
+
+**Dentro il vano della porta (dipinto di 32 x 64 punti, come per macelleria e stoffe):**
+
+| Cosa | Come | Fonte | Certezza |
+|---|---|---|---|
+| Panni appesi | un'asta orizzontale nella metà alta, con 4-6 panni stretti che pendono, bianco sporco e giallino; corde verso il soffitto | pittura di Veranio Ipseo (foto 2), guardata | C |
+| Conche per pestare | nella metà bassa, una o due conche rotonde basse di terracotta, fra muretti alti alla cintura | incisione del pilastro (guardata); Ostia (letta: conche, spesso metà di un dolio, con muretti per le braccia); Flohr: le botteghe piccole avevano due o tre conche | C |
+| Gabbia dello zolfo (facoltativa) | una cupola di vimini chiari in fondo | pittura di Veranio Ipseo (foto 1) | C |
+| La pressa | NON nel vano: in una bottega piccola non è detto che ci fosse (per Flohr non si sa quanto fosse comune) | Flohr 2017; pittura (foto 3) | — |
+
+**Accanto alla porta, sulla via:**
+
+| Cosa | Come | Fonte | Certezza |
+|---|---|---|---|
+| Panni stesi ad asciugare davanti alla bottega | un'asta su due ritti, o una corda, a ridosso del muro, con 3-5 panni chiari; stretta, lascia libera la via per un carro | *Digesto* 43, 10, 1, 4 (letto): è IL segno della fullonica visto dalla via, il solo detto da un testo | B (testo di legge romano; non dice di Roma né l'anno) |
+| Vaso per l'urina sulla via | NON lo consiglio: Marziale VI 93 nomina un coccio del follone in mezzo alla via (Roma, fine I secolo), ma Flohr scrive che gli orinali davanti alle botteghe non sono attestati e sono poco probabili. Le due letture divergono | Marziale (letto), Flohr (letto) | divergono |
+| Scritte elettorali dei folloni | NO: sono di Pompei e della vita elettorale di una città del I secolo, non di Roma nel 300 | pompeiiinpictures (letto) | — |
+
+### 10 d. Dove e quante a Roma
+
+- **Esquilino**: le sole fonti lette che mettono folloni DENTRO la città, con il posto, sono CIL VI 266-268: un collegio di folloni ha un luogo pubblico con una fontana o un altare di Fons dietro Sant'Antonio Abate all'Esquilino (incrocio delle vecchie vie Mazzini e Napoleone III, secondo Tran), almeno dal I secolo al 244; le botteghe non sono state trovate, ma erano più d'una. Proposta: due o tre fulloniche nelle vie attorno a quel punto (la sessione principale lo ritrova sulla pianta di oggi e sulla scena). Il posto del gruppo è A per il III secolo; il posto di ogni bottega è schema.
+- **Altrove**: nessuna fonte letta dà altri posti dentro le mura. Le grandi fulloniche trovate (Casal Bertone, piazza Pia) stanno fuori dall'abitato fitto e sono «fabbriche», non botteghe sulla via. Il luogo «Fullonices» della fine del IV secolo (LTUR, già nel §1.2) non si sa dove fosse.
+- **Quante**: nessun numero per Roma. Flohr dice che la maggior parte erano piccole, in una bottega. Proposta: tre-cinque botteghe in tutta la città (due o tre all'Esquilino, le altre a schema vicino a fontane), detto in pagina come schema. Il numero vero era certo molto più alto: è una scelta per non dare un peso che non si sa.
+
+### 10 e. Fino a quando
+
+- Lette: il collegio dell'Esquilino dal 57 (dedica dei *magistri fontani*) al 244 (CIL VI 266); il luogo «Fullonices» negli ultimi decenni del IV secolo (LTUR, ICUR 11798). Nient'altro letto dopo il 400.
+- Proposta: accese fino al 400 come certe per il tipo di bottega; dal 400 al 537 lasciate come schema; dal 537 spente, perché con gli acquedotti tagliati mancava l'acqua corrente delle fontane da cui dipendevano. L'ultimo passo è una scelta nostra, da dire in pagina.
+
+### 10 f. Frase per la pagina
+
+«In poche botteghe si lavano e si follano i panni: dentro, le conche dove si pestano i panni con i piedi e i panni appesi ad asciugare, come nelle pitture di una fullonica di Pompei; fuori, i panni stesi davanti alla porta, che una legge romana permetteva ai folloni purché i carri potessero passare. A Roma un collegio di folloni aveva il suo luogo all'Esquilino, ricordato da un'iscrizione del 244; quante fossero le fulloniche e dove stessero le altre non si sa: numero e posti sono uno schema.»
+
+### 10 g. Buchi e da far aprire all'utente
+
+- NON trovata una foto della pittura dei pestatori nelle conche (Napoli, inv. 9774, la faccia con le conche): cercato su Commons con «fullonica 9774», «fullonica pilastro», «fullers at work Pompeii fresco», «fullonica fresco treading», «foulons fresque Pompéi», «Walker Pompeji Fresko» e nella categoria «Fullonica of Veranius Hypsaeus (Pompeii)»; guardata solo l'incisione dell'Ottocento.
+- NON guardata l'insegna di Verecundus (IX 7, 5-7): resta quanto scritto al §8.
+- NON letti: Macrobio, *Saturnali* III 16 (II 12 nella numerazione vecchia) sul vaso nelle viuzze (la pagina di The Latin Library dà «Pagina amissa»); il testo intero di CIL VI 266 (EDCS ed EDR non hanno risposto a un client generico; letto attraverso Tran); il resto dell'articolo di Tran dopo p. 601; Musco 2001 e 2008 su Casal Bertone; il comunicato tecnico della Soprintendenza su piazza Pia.
+- Da far aprire all'utente: M. Flohr, *The World of the Fullo* (Oxford 2013), pp. 20-30 (le fulloniche scavate, Roma compresa) e 73-77 (botteghe piccole e loro ingresso): libro, prestito. Il comunicato o la relazione di scavo di piazza Pia (Soprintendenza Speciale di Roma), per misure, numero di vasche e date.
+- mikoflohr.org ha schede per luogo, ma quella di Casal Bertone è vuota (date «???»).

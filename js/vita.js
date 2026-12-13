@@ -201,6 +201,9 @@ var BANCO_U=[-.416,-.25,-.083,.083,.25,.416], BANCO_FINE=600, BC=false;
    Le osterie seguono sempre i banconi esistenti, con la loro quota e il loro seme. */
 var MESTIERI=[
   {nome:'osteria',quota:.25},
+  /* Vico Sandaliario, sito a schema. Solo la soglia visibile del 264
+     indicata nel riscontro, lontano dal vano interrato del 263. */
+  {nome:'libreria',presso:[34.55,-7.02,.08],quota:1,massimo:1},
   /* Vie e quote date dalla sessione principale il 13 dicembre 2026 sul fascicolo
      botteghe-mestieri, §6. presso:[x,z,raggio] (aggiunta sua) tiene la riga entro un
      cerchio. Via 16 = vico Tusco, entro 25 m dall'asse; la Subura è un quartiere, non
@@ -213,7 +216,7 @@ var MESTIERI=[
   {nome:'macelleria',via:null,quota:1/300},
   {nome:'pane',quota:1/180}
 ];
-var casellaVano={osteria:0,pane:1,macelleria:2,stoffe:3,ferro:4}, soglieScelte=[];
+var casellaVano={osteria:0,pane:1,macelleria:2,stoffe:3,ferro:4,libreria:5}, soglieScelte=[];
 function conBanco(n){ return RM.grana(n*5+2,591)<MESTIERI[0].quota; }
 function scegliVani(liste){
   var libere=[], larghe=(window.RM_TOPO||{}).stradeLarghe||[];
@@ -232,8 +235,38 @@ function scegliVani(liste){
     if(q<0 || q>=6 || (35+42.7*q)/256>largo) return 0;
     return 1+lato*6+q;
   }
+  /* Riserva 1297. Solo se il banco è caduto fuori trama, cercare nello
+     stesso isolato la porta intera più vicina. Misure da scatolaMuri,
+     forma 0: posizione lungo il lato, lunghezza, distanza dal centro.
+     Il codice +192 distingue il muro arretrato da quello principale. */
+  function correggiBanco(b){
+    var p=b.bc, scarto=Infinity, scelta=null;
+    function tratto(f,inizio,largo,piano){
+      var a=b.ry+f*Math.PI/2, ox=Math.sin(a), oz=Math.cos(a);
+      var d=(f%2?b.w:b.d)*piano, l=f%2?b.d:b.w;
+      for(var q=0;q<6 && 35+42.7*q<=256*largo;q++){
+        var u=inizio+(21.5+42.7*q)/256-.5;
+        var x=b.x+ox*d+oz*u*l, z=b.z+oz*d-ox*u*l;
+        var distanza=Math.hypot(x-p.x,z-p.z);
+        if(distanza>=scarto) continue;
+        var t=sogliaBanco(b,ox,oz,d,oz,-ox,u,l);
+        if(!t || t.fino<Math.min(p.fino,BANCO_FINE)) continue;
+        t.yaw=a; t.fino=p.fino; t.porta=1+6*f+q+(piano<.5?192:0);
+        scarto=distanza; scelta=t;
+      }
+    }
+    tratto(0,0,.62,.5); tratto(0,.62,.38,.42);
+    tratto(1,.08,.84,.5);
+    tratto(2,0,.38,.42); tratto(2,.38,.62,.5);
+    tratto(3,0,1,.5);
+    return scelta;
+  }
   function assegna(n,p,nome){
     var id=porta(n,p);
+    if(BANCHI_CORRETTI && !id && nome==='osteria' && isolati[n].fm===0){      // 13 dicembre 2026, sessione principale: SPENTA (BANCHI_CORRETTI=false, qui sotto). Dei sei banconi spostati tre sono stati guardati: due finiscono sotto una porta rialzata di un metro sulla via (isolati 311 e 850), uno ha il vano dipinto mezzo interrato (isolato 35): riserva 1304
+      var nuova=correggiBanco(isolati[n]);
+      if(nuova){ sedeBanco[n]=p=nuova; id=p.porta; }
+    }
     if(id) soglieScelte.push({n:n,fino:p.fino,codice:id+24*casellaVano[nome],nome:nome,x:p.x,z:p.z,yaw:p.yaw});      // nome, x, z e yaw servono solo alle prove (RM.vaniScelti, aggiunta della sessione principale)
   }
   isolati.forEach(function(b,n){
@@ -278,16 +311,31 @@ function vaniAnno(anno){
     RM.vanoCasa(s.n,aperta?s.codice:0);
   });
 }
+/* Stessi controlli della ricerca ordinaria, anche al centro dei vani
+   delle due ali. Non modificare la soglia conservata nel lotto. */
+function sogliaBanco(b,ox,oz,e0,tx,tz,u,lun){
+  var x=b.x+ox*e0+tx*u*lun, z=b.z+oz*e0+tz*u*lun;
+  var y=null;
+  for(var s=0;s<4 && y==null;s++){
+    var xs=b.x+ox*(e0+SOGLIA[s])+tx*u*lun, zs=b.z+oz*(e0+SOGLIA[s])+tz*u*lun;
+    y=RM.quotaStrada?RM.quotaStrada(xs,zs):null;
+    if(y==null) y=suVicolo(xs,zs);
+  }
+  if(y==null || y-b.y>.25 || y-b.y<-.1 || fuoriAperto(x,z)) return null;
+  if(b.vicini.some(function(v){ return dentroBox(isolati[v],x+ox*.06,z+oz*.06,.02); })) return null;
+  var fi=zonaFino(x+ox*.06,z+oz*.06);
+  return fi<0?null:{x:x,z:z,y:y,yaw:0,fino:fi};
+}
+var sedeBanco=[], BANCHI_CORRETTI=false;
 function preparaBanconi(){ BC=true; var liste=[];
   isolati.forEach(function(b,n){ b.bc=null; if(b.tipo>2 || b.fm===6 || b.fm===7) return;
     var L=[], f, q;
     for(f=0;f<4;f++){ var a=b.ry+f*Math.PI/2, ox=Math.sin(a), oz=Math.cos(a), e0=(f%2?b.w:b.d)/2, lun=f%2?b.d:b.w, tx=Math.cos(a), tz=-Math.sin(a);
-      for(q=0;q<BANCO_U.length;q++){ var u=BANCO_U[q], x=b.x+ox*e0+tx*u*lun, z=b.z+oz*e0+tz*u*lun, y=null, s;
-        for(s=0;s<4 && y==null;s++){ var xs=b.x+ox*(e0+SOGLIA[s])+tx*u*lun, zs=b.z+oz*(e0+SOGLIA[s])+tz*u*lun; y=RM.quotaStrada?RM.quotaStrada(xs,zs):null; if(y==null) y=suVicolo(xs,zs); }      // davanti, entro 2,3 m dal muro, il lastricato di una via o di un vicolo
-        if(y==null || y-b.y>.25 || y-b.y<-.1 || fuoriAperto(x,z)) continue;      // la strada all'altezza della soglia (sui pendii, dove la casa sta più in alto o più in basso della via, niente)
-        if(b.vicini.some(function(v){ return dentroBox(isolati[v],x+ox*.06,z+oz*.06,.02); })) continue;
-        var fi=zonaFino(x+ox*.06,z+oz*.06); if(fi<0) continue;
-        L.push({x:x, z:z, y:y, yaw:a, fino:fi, r:RM.grana(n*13+f*7+q,587)}); } }
+      for(q=0;q<BANCO_U.length;q++){
+        var t=sogliaBanco(b,ox,oz,e0,tx,tz,BANCO_U[q],lun);
+        if(t){ t.yaw=a; t.r=RM.grana(n*13+f*7+q,587); L.push(t); }
+      }
+    }
     if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; liste[n]=L; } });
   scegliVani(liste); }
 var mBanchi=null;
@@ -313,7 +361,8 @@ function banconiAnno(anno){ if(!BC) preparaBanconi(); if(!mBanchi) faiBanchi();
   var o=new THREE.Object3D(), n=0, k, b;
   if(anno<BANCO_FINE) for(k=0;k<N;k++){ b=isolati[k]; if(!b.bc || !(b.a0>.5) || anno>=b.medDa || anno>=b.bc.fino) continue;
     if(!conBanco(k)) continue;      // un'insula su quattro
-    o.position.set(b.bc.x,b.bc.y,b.bc.z); o.rotation.set(0,b.bc.yaw,0); o.scale.setScalar(1); o.updateMatrix(); mBanchi.setMatrixAt(n++,o.matrix); }
+    var sede=sedeBanco[k]||b.bc;
+    o.position.set(sede.x,sede.y,sede.z); o.rotation.set(0,sede.yaw,0); o.scale.setScalar(1); o.updateMatrix(); mBanchi.setMatrixAt(n++,o.matrix); }
   vaniAnno(anno);
   mBanchi.count=n; mBanchi.visible=n>0; mBanchi.instanceMatrix.needsUpdate=true; CONTA_BANCHI=n; }
 RM.banconiConta=function(){ return CONTA_BANCHI; };      // per le prove

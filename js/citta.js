@@ -707,12 +707,18 @@ var texMuri=RM.tela(256,256,function(g,W,H){
   });
   for(var t=0;t<6;t++){ var x=8+t*42.7; g.fillStyle='rgba(150,84,54,.9)'; g.fillRect(x-3,174,33,6); g.fillStyle='rgba(95,55,38,.5)'; for(var k=0;k<8;k++) g.fillRect(x-2+k*4.1,174,1,6);      // la piattabanda di mattoni sopra la porta della bottega (3 dicembre 2026: così a Ostia, Casa di Diana, e all'Ara Coeli; prima un architrave di legno)
     /* Imbotte e fondo in ombra con la luce che rientra dalla via. Schema, senza merci aggiunte. */
-    g.fillStyle='#755640'; g.fillRect(x,180,27,42);
-    g.fillStyle='#382a22'; g.fillRect(x+3,180,24,42);
-    g.fillStyle='#271f1a'; g.fillRect(x,180,27,4);
-    g.fillStyle=['#645044','#4c392d','#765e48'][t%3]; g.fillRect(x+4,188,21,34);
-    g.fillStyle='#38291f'; g.fillRect(x+5,188,13+(t*7%8),34);
-    g.fillStyle='#ac805b'; g.fillRect(x+1,184,1,38);
+    /* Vano in ombra, con lo spessore delle spalle e il pavimento che
+       riceve luce dalla soglia. Solo queste porte, mai le righe delle corti. */
+    var fondo=g.createLinearGradient(x,184,x,222);
+    fondo.addColorStop(0,'#1d1918'); fondo.addColorStop(.68,'#302825');
+    fondo.addColorStop(1,'#443933'); g.fillStyle=fondo; g.fillRect(x+3,184,22,38);
+    g.fillStyle='#825d43'; g.fillRect(x,184,3.5,38);
+    g.fillStyle='#4e392d'; g.fillRect(x+25,184,2,38);
+    g.fillStyle='#bc8b62'; g.fillRect(x+.6,184,1.1,38);
+    g.fillStyle='rgba(29,20,16,.48)'; g.fillRect(x,184,27,2);
+    g.beginPath(); g.moveTo(x+2,222); g.lineTo(x+5,217+t%3);
+    g.lineTo(x+22,217+t%3); g.lineTo(x+26,222); g.closePath();
+    g.fillStyle=['#7b6959','#675649','#887463'][t%3]; g.fill();
     g.fillStyle='rgba(84,56,35,.28)'; g.fillRect(x-2,180,31,4);
     g.fillStyle='rgba(80,60,45,.55)'; g.fillRect(x+27,180,4,46);                               // lo stipite fra una bottega e l'altra, in ombra
     g.fillStyle='rgba(226,219,200,.92)'; g.fillRect(x-1,222,29,4); }                           // la soglia di travertino (fotografie di Ostia e della via Biberatica)
@@ -1282,17 +1288,27 @@ var CASA_SOTTO=['float gPC=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z; float hGC=vLC
   '    diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.82+0.3*vicS*(fract(sin(bl*12.9898+fl*78.233)*43758.55)-0.5))*(1.0-0.22*fiS)*mix(0.7,1.0,smoothstep(0.0,0.45,hGC));',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.62,0.58,0.5),coS*0.7); } }'].join(NLc);
 /* Botteghe, fascicolo botteghe-mestieri §6. Una sola tela interna, otto caselle
-   da 32 per 64 con un bordo di rispetto. Non si scrive sulla trama delle corti. */
-var telaVani=RM.tela(128,128,function(g){
+   da 32 per 64 unità con un bordo di rispetto. Tre pixel per unità per le figure. */
+var telaVani=RM.tela(384,384,function(g){
+  g.scale(3,3);
   function vano(n,disegna){
     g.save(); g.translate((n%4)*32,Math.floor(n/4)*64);
     g.beginPath(); g.rect(0,0,32,64); g.clip();
     piano(0,0,32,64,'#2d2420'); piano(3,5,26,54,'#40322b');
-    disegna(); g.restore();
+    if(n===0){
+      g.save(); g.translate(1,1); g.scale(.86,.64); disegna(); g.restore();
+      clienti();
+    }else disegna();
+    g.restore();
   }
   function piano(x,y,l,h,c){ g.fillStyle=c; g.fillRect(x,y,l,h); }
   function ovale(x,y,a,b,c){ g.fillStyle=c; g.beginPath(); g.ellipse(x,y,a,b,0,0,2*Math.PI); g.fill(); }
   function sagoma(p,c){ g.fillStyle=c; g.beginPath(); g.moveTo(p[0],p[1]); for(var i=2;i<p.length;i+=2) g.lineTo(p[i],p[i+1]); g.closePath(); g.fill(); }
+  /* Almeno due punti per unità prima della prima pennellata. Se la tela
+     dei clienti è già più grande, ne conserviamo dimensione e scala. */
+  if(g.canvas.width<256){
+    g.canvas.width=256; g.canvas.height=256; g.scale(2,2);
+  }
   /* Macelleria, rilievo di Trastevere Hm 418. Tinte a schema. */
   vano(2,function(){
     piano(2,9,28,2.5,'#b8936b');
@@ -1313,6 +1329,70 @@ var telaVani=RM.tela(128,128,function(g){
     sagoma([22,27,23,27,26,37,25,37],'#d2c2a9');
     sagoma([18,37,27,37,25,40,20,40],'#c4ab80');
   });
+  /* Marziale V 70, osteria di Salvio VI 14, 35-36 (MANN 111482, fascicolo §9).
+     Due scene del pannello riunite a schema: sgabelli senza schienale, donna
+     con coppa e brocca. A sinistra resta lo spazio per il bancone della maglia. */
+  function clienti(){
+    var pelle='#d88e61', chiaro='#ffca8d', ombra='#8c4936';
+    function tratto(p,c,l){
+      g.beginPath(); g.moveTo(p[0],p[1]);
+      for(var i=2;i<p.length;i+=2) g.lineTo(p[i],p[i+1]);
+      g.strokeStyle=c; g.lineCap='round'; g.lineJoin='round'; g.lineWidth=l; g.stroke();
+    }
+    function testa(x,y,verso){
+      g.save(); g.translate(x,y); g.scale(verso,1);
+      piano(-.85,1.1,1.5,2.1,ombra);
+      ovale(0,0,1.58,2.57,pelle);
+      sagoma([.1,-1.62,1.38,-1.1,1.95,.36,1.48,.5,1.22,1.95,.3,2.28,-.45,1.02],chiaro);
+      ovale(1,-.38,.22,.21,'#472c25');
+      tratto([.98,1.14,1.4,1.07],ombra,.16);
+      sagoma([-1.26,1.66,-1.92,.1,-1.77,-1.96,-.63,-2.87,.67,-2.76,1.58,-1.94,1.46,-1.31,.1,-1.57,-.39,.14,-.94,.39],'#2c201e');
+      ovale(-.59,.18,.38,.57,pelle);
+      tratto([-1.55,-1.8,-.52,-2.52,.46,-2.47],'#79452d',.25);
+      g.restore();
+    }
+    piano(2,45,28,17,'#5d4031');
+    sagoma([16,45,23,45,30,62,7,62],'#856047');
+    ovale(19,54,10,1.8,'#412a22');
+    /* Veste lunga chiara dietro i clienti. */
+    ovale(16.8,23.2,.95,1.45,'#281c1b'); testa(18.6,23.65,1);
+    sagoma([15.7,27,17.55,25.9,19.1,26.8,20.2,25.9,21.7,27.2,22,32,20.9,35,22.3,52,15.2,52.4,16.9,34,15,32],'#d2b88a');
+    sagoma([16.6,27.3,19.1,29,21.1,26.6,20.5,30.4,17.3,33],'#fff0c1');
+    sagoma([18,35,19.6,34,18.3,51.4,16.4,51.8],'#f6dfb4');
+    sagoma([20,34.2,21.3,50.7,19.4,51.2],'#92735a');
+    tratto([16,30.3,15.7,33.2,13.3,31.9],pelle,1.3);
+    tratto([21.2,30.5,22.6,32.2,23.4,30.8],chiaro,1.15);
+    sagoma([11.4,29.9,15.1,29.9,14,31.7,12.6,31.7],'#ce8747');
+    ovale(13.25,29.9,1.9,.46,'#ffe0a2');
+    ovale(23.6,32.25,1.1,1.7,'#e6ab63'); ovale(23.6,32.25,.62,1.1,'#563726');
+    ovale(25,33.7,1.65,2.16,'#ba6030'); piano(24.3,29.6,1.32,3.8,'#cd7941');
+    ovale(24.55,33.45,.54,1.16,'#edac61'); ovale(25,29.75,1.15,.42,'#ffcb83');
+    function seduto(x,y,verso,rosso){
+      g.save(); g.translate(x,y); g.scale(verso,1);
+      var tinta=rosso?'#b83927':'#e5ad4a', piega=rosso?'#742423':'#9e572a', luce=rosso?'#ec6740':'#ffe39a';
+      ovale(.9,24.3,4.9,1.22,'#38241d');
+      tratto([-1.55,14.4,-2.25,22.6],'#673c28',.69);
+      tratto([1.62,14.4,2.36,22.6],'#6f4128',.72);
+      tratto([-2.02,14.8,-2.7,24.1],'#c0874e',.76);
+      tratto([2.07,14.8,2.65,24.1],'#ad693e',.76);
+      piano(-2.95,13.5,5.9,1.85,'#905631'); piano(-2.95,13.5,5.9,.62,'#edb372');
+      tratto([2,12,4.13,13.3,3.6,21.7,4.95,22.1],ombra,1.55);
+      tratto([1,12.7,4.5,14.1,4.95,23.22,6.45,23.7],pelle,1.61);
+      tratto([4.94,15,5.27,21.9],chiaro,.44);
+      testa(rosso?.99:.48,.1,1);
+      sagoma([-1.83,3.86,.02,2.19,1.1,3.3,2.11,3.18,2.86,6.6,1.8,9.33,4.7,11.02,5.51,14.26,2,13.52,-1.33,13.5,-2.23,11.72],tinta);
+      sagoma([-1.83,3.86,-.59,4.37,-.86,10.43,2.98,13.61,-1.37,13.44,-2.23,11.58],piega);
+      sagoma([-.9,3.21,.07,2.38,1.75,3.37,2.6,5.33,.6,4.77],luce);
+      tratto([-.36,10.8,2.85,11.3,4.67,12.42],luce,.5);
+      var quotaMano=rosso?6.9:10.1;
+      tratto([.26,6.24,2.12,9.1,4.98,quotaMano],ombra,1.57);
+      tratto([.28,5.88,2.25,8.75,4.96,quotaMano-.42],pelle,1.27);
+      ovale(5.1,quotaMano-.54,.93,.8,chiaro);
+      sagoma([-.94,4.39,.41,3.5,1.84,5.96,.29,7.36,-.83,6.35],tinta);
+      g.restore();
+    }
+    seduto(12.55,33.6,1,true); seduto(26.63,34.65,-1,false);
+  }
   /* Stoffe, Isola Sacra, tomba 33. Il panno ricade davanti al banco. */
   vano(3,function(){
     piano(4,36,3,21,'#946541'); piano(24,36,3,21,'#885437');
@@ -1344,17 +1424,77 @@ var telaVani=RM.tela(128,128,function(g){
   });
   /* Osteria. Il bancone a sinistra è già nella scena. Tinte e taglio a schema. */
   vano(0,function(){
-    function brocca(x,y,c){
-      ovale(x+3,y-5,2,3,c); ovale(x+3,y-5,1,1.9,'#40322b');
-      ovale(x,y-4,3.2,4.2,c); piano(x-1.4,y-10,2.8,5,c); piano(x-2,y-11,4,1.6,'#edc78d');
-      ovale(x-1.3,y-5,.8,2,'#efc892'); ovale(x,y-1,2.6,.9,'#824931');
+    /* Fasce di luce sul bordo della mensola e collo contro il fondo scuro.
+       Le tre altezze si distinguono anche quando il manico è subpixel. */
+    function brocca(x,y,c,luce){
+      g.save(); g.translate(x,y);
+      ovale(.35,-.3,3.8,.88,'#3b2119');
+      g.strokeStyle=c; g.lineWidth=1.13;
+      g.beginPath(); g.moveTo(1,-10.4); g.bezierCurveTo(5.5,-11.3,4.2,-6.8,2.4,-5.7); g.stroke();
+      g.fillStyle=c; g.beginPath(); g.moveTo(-1.3,-12.1);
+      g.lineTo(1.3,-12.1); g.lineTo(1.2,-9);
+      g.bezierCurveTo(1.7,-7.3,3.37,-7.2,3.18,-4.3);
+      g.quadraticCurveTo(3,-1.7,1.52,-.65);
+      g.lineTo(-1.55,-.65);
+      g.bezierCurveTo(-4.2,-3.6,-3.42,-6.9,-1.85,-8);
+      g.quadraticCurveTo(-1.1,-8.7,-1.3,-12.1); g.fill();
+      sagoma([.8,-8,2.8,-6.5,2.64,-3,1.4,-1,.1,-1,1.48,-4.6],'rgba(60,22,12,.42)');
+      ovale(-1.53,-5.7,.76,2.1,luce); piano(-1.13,-11.35,.61,2.6,luce);
+      ovale(0,-12,1.97,.91,luce); ovale(.16,-12.15,1.42,.49,'#542c1e');
+      ovale(0,-.7,1.93,.48,c); g.restore();
     }
     for(var i=0;i<3;i++){
-      var x=4+i*8, y=37-i*6;
-      piano(x,y,8,7,'#93634b'); piano(x-1,y,10,2,'#dfba8a');
-      brocca(x+3,y,['#c47b4e','#dbb480','#b9643e'][i]);
+      var x=4+i*8, y=40-i*7;
+      piano(x,y,8,7,'#94553a'); piano(x,y+2,8,1.3,'#562e21');
+      sagoma([x-1,y,x+.7,y-2,x+9,y-2,x+9,y],'#bb8553');
+      piano(x-1,y,9.7,1.9,'#f1cb8d'); piano(x-.8,y,9.3,.52,'#fff0c1');
+      brocca(x+3,y,['#d65f32','#f3c271','#cb5427'][i],['#ffb96a','#fff2c0','#ffaf59'][i]);
     }
   });
+  /* Marziale I 117: stipiti scritti e libri nelle caselle. Forma, tinte,
+     quantità dei rotoli e uso nel IV secolo a schema. Un solo pannello nelle
+     tre celle libere (5-7). Anche i montanti cadono DENTRO il vano. */
+  function libreria(){
+    g.save(); g.translate(32,64);
+    g.beginPath(); g.rect(0,0,96,64); g.clip();
+    piano(0,0,96,64,'#261e1b');
+    piano(16,6,64,52,'#412c20');
+    sagoma([17,56,79,56,84,64,12,64],'#745948');
+    function rotolo(x,y,r,c){
+      ovale(x-.6,y+.5,r+1,r+.3,'#211616');
+      ovale(x,y,r+.4,r,c);
+      ovale(x+.2,y+.1,r*.72,r*.64,'#a06531');
+      ovale(x-.2,y-.15,r*.53,r*.45,'#f8db97');
+      ovale(x,y,r*.25,r*.24,'#55321f');
+    }
+    for(var j=0;j<3;j++){
+      var y=21+j*15;
+      for(var i=0;i<3;i++){
+        var x=19+i*20;
+        piano(x,y-12,18,12,'#201919');
+        sagoma([x,y-12,x+3,y-10,x+3,y-2,x,y],'#694532');
+        sagoma([x,y,x+3,y-2,x+18,y-2,x+18,y],'#956544');
+        if(i!==j || j===1) rotolo(x+9,y-8,3.2,'#d7ad64');
+        rotolo(x+5,y-3.5,3.6,'#ffe8ac');
+        if(i+j!==3) rotolo(x+13,y-3.7,3.5,'#e6bf78');
+        piano(x-2,y-13,2,14,'#ac7652');
+      }
+      piano(16,y,64,3,'#885336'); piano(16,y,64,1.1,'#e6ab72');
+    }
+    /* Frammenti grafici, senza attribuire titoli o testi al libraio. */
+    [2,80].forEach(function(x,lato){
+      piano(x,1,14,62,'#f8e6bf'); piano(x+13,1,1,62,'#b39069');
+      g.font='bold 4px serif'; g.textBaseline='top';
+      var segni=['IV','ME','A','VE','IN','O','TI','LV','E'];
+      for(var k=0;k<12;k++){
+        g.fillStyle=k%4===0?'#982f20':'#33221d';
+        var a=(k*5+3*lato)%segni.length;
+        g.fillText(segni[a]+' '+segni[(a+2)%segni.length],x+1,3+k*4.85,11);
+      }
+    });
+    g.restore();
+  }
+  libreria();
   /* Pane. Forno sul fondo e macina di lava sul basamento tondo. */
   vano(1,function(){
     piano(2,46,28,15,'#5a5552');
@@ -1379,20 +1519,21 @@ function dipingiVano(sh){
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+'attribute float aVano; varying vec2 vVano;')
     .replace('#include <begin_vertex>',['#include <begin_vertex>',
       'vVano=vec2(0.0); if(aVano>0.5){',
-      '  float indiceV=aVano-1.0, latoV=mod(floor(indiceV/6.0),4.0);',
+      '  float muroV=step(192.5,aVano); float indiceV=aVano-1.0-192.0*muroV, latoV=mod(floor(indiceV/6.0),4.0);',
       '  vec2 estV=latoV<0.5?vec2(0,1):latoV<1.5?vec2(1,0):latoV<2.5?vec2(0,-1):vec2(-1,0);',
-      '  if(dot(normal.xz,estV)>0.99 && dot(position.xz,estV)>0.499) vVano=vec2(mod(indiceV,6.0),1.0+floor(indiceV/24.0));',
+      '  if(dot(normal.xz,estV)>0.99 && abs(dot(position.xz,estV)-(0.5-0.08*muroV))<0.001) vVano=vec2(mod(indiceV,6.0),1.0+floor(indiceV/24.0));',
       '}'].join(NLc));
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+'varying vec2 vVano; uniform sampler2D tVani;')
     .replace('#include <alphamap_fragment>',[
       'if(vVano.y>0.5){',
       '  vec2 pV=vec2(vUvR.x,1.0-vUvR.y)*256.0;',
       '  vec2 vanoUV=(pV-vec2(11.0+42.7*vVano.x,184.0))/vec2(22.0,38.0);',
+      '  if(vVano.y>5.5) vanoUV=(pV-vec2(8.0+42.7*vVano.x,183.0))/vec2(27.0,39.0);',
       '  float passoV=max(fwidth(vanoUV.x),fwidth(vanoUV.y));',
       '  if(all(greaterThanEqual(vanoUV,vec2(0.0))) && all(lessThanEqual(vanoUV,vec2(1.0))) && passoV<0.55){',
       '    float casV=floor(vVano.y+0.5)-1.0;',
       '    vec2 postoV=vec2(mod(casV,4.0)*32.0,floor(casV/4.0)*64.0);',
-      '    vec2 uvV=(postoV+vec2(1.5)+vanoUV*vec2(29.0,61.0))/128.0;',
+      '    vec2 uvV=(postoV+vec2(1.5)+vanoUV*vec2(casV>4.5?93.0:29.0,61.0))/128.0;',
       '    vec4 tintaV=mapTexelToLinear(texture2D(tVani,vec2(uvV.x,1.0-uvV.y)));',
       '    diffuseColor.rgb=mix(diffuseColor.rgb,tintaV.rgb,tintaV.a*(1.0-smoothstep(0.14,0.55,passoV)));',
       '  }','}','#include <alphamap_fragment>'].join(NLc));

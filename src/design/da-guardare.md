@@ -1588,3 +1588,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: carne rossa appesa alla stanga, ceppo e stadera; panno chiaro su un banco basso; attrezzi grigi appesi alla parete. Devono leggersi come il mestiere, non come macchie.
 - **Non a posto**: numeri e posti sono uno schema (1301); le librerie non ci sono: la patch D non mostrava gli stipiti scritti (1302). Presso (33,7; −8,95) una casa ha il piano terra interrato nel pendio.
 - **Non provato**: telefono vero, notte, anni tardi, `?fronti=tutte`.
+
+## 193. Botteghe: libreria, clienti seduti, vani ridisegnati (13 dicembre notte, secondo pacchetto dell'altro agente)
+
+- **Dove**, nel 300, da terra a 3-5 m: libreria a (34,55; −7,02), a nord del Colosseo; osterie a (44,2; −3,4) e a (53,1; −29,9).
+- **Che cosa guardare**: nella libreria lo scaffale a caselle coi rotoli e gli stipiti chiari scritti in rosso e nero; nelle osterie la donna in piedi con la brocca e i due uomini sugli sgabelli, sotto le mensole.
+- **Non a posto**: sei banconi restano senza dipinto (la correzione è spenta: 1304); le figure sono uguali in tutte le osterie.
+- **Non provato**: telefono vero, anni tardi, `?fronti=tutte`, memoria.
