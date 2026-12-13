@@ -251,3 +251,34 @@ Peso: un muro di circa 430 m, due bracci di portico con forse 40 colonne in tutt
 5. **Jordan, *Topographie* I 2, piano di Matzat** (Plan I): una copia fisica o una scansione con la tavola aperta (Heidelberg: `https://digi.ub.uni-heidelberg.de/`, cercare «Jordan Topographie der Stadt Rom 1,2»). Cercare: il tracciato dei due pezzi del muro est e la via di Monte Tarpeo del 1885.
 6. ***BullCom* 1875**, pp. 184-187 (Lanciani e Bruzza): cercare la pianta o la descrizione del muro di tufo sotto via di Monte Tarpeo e sotto l'arco del Vignola.
 
+## Aggiunta del 13 dicembre 2026, pomeriggio: letture dal pannello (sessione principale)
+
+L'utente ha portato un archivio di SOLI RIMANDI preparato dal suo altro agente (`src/prove/fonti-altro-agente-20261213/`: nove schede, nessuna fonte, nessuna tavola). Nulla di ciò che dicono le schede conta come letto. Qui sotto solo ciò che ho letto io, con dove.
+
+### Letto
+
+1. **A. Mura Sommella, «Il tempio di Giove Capitolino: una nuova proposta di lettura», *Annali della Fondazione per il Museo Claudio Faina* XVI (2009), pp. 333-372**, su Academia dal pannello. SOLO IL TESTO: senza accesso Academia non mostra le pagine né le figure (il visualizzatore chiede di entrare con un conto; non fatto).
+   - p. 334 circa, punto 1: la platea di cappellaccio sotto il Giardino, il Palazzo e il Belvedere Caffarelli è la fondazione del tempio; «essa si trova all'interno di un perimetro delimitato da opere di sostruzione che definisce l'area capitolina». Punto 2: i muri di fondazione coprono 74 x 54 m. Punto 3: ciò che resta delle fondazioni è «quanto rimane dopo le spoliazioni cinquecentesche», dovute soprattutto a Palazzo Caffarelli.
+   - pp. 341-342: la pianta del perimetro dell'area è di Paola Mazzei (tesi di dottorato, allora inedita); «ricostituisce lo spazio andato perduto con i crolli della rupe, verificatisi probabilmente in età medioevale», e distingue le fondazioni del tempio dai muri di sostruzione della Rupe Tarpea (gli «analemmata» di Dionigi). Rimanda alla **fig. 19, p. 368**: «L'area capitolina con la nuova pianta del tempio (rielab. di G. Foglia su base inedita di P. Mazzei)». FIGURA NON GUARDATA.
+   - Non dà: misure del recinto, porte, portici, stato dopo l'età antica (salvo le due frasi sopra). Il lavoro riguarda il tempio arcaico.
+2. **Digital Augustan Rome, voce «Area Capitolina/Capitolii»** (`digitalaugustanrome.org/records/area-capitolinacapitolii/`), letta per intero. È una sintesi moderna per l'età di Augusto, non una fonte prima; il fascicolo fin qui non l'aveva usata. Dice:
+   - recinto «of irregular shape»; un muro del temenos, noto dai diplomi militari affissi «in muro» (CIL XVI 26); in più muri di sostegno sui pendii (Livio IV 6, 12; XXXVIII 28, 3), che allargavano la cima su parti del colle «now lost through landslides», soprattutto sopra il vicus Iugarius;
+   - il perimetro della loro carta segue **Reusser 1993, p. 34 fig. 4, p. 36 fig. 6, cfr. p. 33 fig. 3**, con un'eccezione: la fondazione a nord del tempio è muro di sostegno, non tempio (Riemann, pp. 112-113);
+   - accessi: clivus Capitolinus; una via lastricata repubblicana senza nome dalla sella (Reusser 1993, p. 39); gradini sull'orlo ovest dalla porta Catularia; rampe a gradini sul lato sud (pianta marmorea, frammenti 31 a-c e 499; per il posto dei frammenti Rodríguez Almeida 1991, pp. 34-37, fig. 4);
+   - nel terreno restano solo due cose: il podio del tempio e, circa 20 m a sud-est, una piattaforma quadrata di calcestruzzo di circa 15 x 15 m, «probably post-Augustan» (Reusser in LTUR; Riemann, p. 114): torna con la riserva 1151;
+   - portici di Scipione Nasica (159 a.C.) e di un Metello (Velleio II 1, 2 e II 3, 1), vicini ai templi (Diodoro XXXIV/XXXV 28a; Tacito, *Historiae* III 71, 3), «perhaps along the temenos wall» (Reusser 1993, p. 34 fig. 4): resta congettura, come nella riserva 1152;
+   - una lettura diversa dell'estensione del recinto: Häuber e Schütz, in *Imaging Ancient Rome* (JRA Suppl. 61, 2006), pp. 253-269, specie 259-261. NON LETTA.
+3. **Reusser 1993 su Academia**: il file caricato è di 20 pagine (introduzione e cronaca degli scavi 1926-1943), col testo riconosciuto male (parole doppie). Le pp. 33-36 con le figure 3, 4 e 6 non si leggono da lì senza accesso; non so se stanno nelle 20 pagine. L'unica frase utile: la fig. 3 dà «eine allgemeine Übersicht» dei resti antichi della parte sud del Campidoglio, noti ma per lo più non più visibili.
+
+### Non riuscito
+
+- **Stanford, frammento 499**: il pannello rifiuta il sito (navigazione negata), non aggirato. La scheda dell'altro agente dice scala a più rampe e tempio rivolto verso l'interno del pianoro: NON verificato da me.
+- **Figure di Mura Sommella e di Reusser**: servono l'accesso dell'utente ad Academia nel pannello (entra lui, apre la p. 368, io guardo lo schermo).
+
+### Che cosa cambia per chi costruisce
+
+- Nulla di misurato in più: la proposta della sezione 6 (recinto di 1,21 ettari) resta l'unica con numeri, e resta proposta.
+- Una conferma di metodo: recinto sacro (muro del temenos) e muri di sostegno dei pendii sono due cose diverse, da tenere distinte nel modello.
+- Per gli anni tardi (riserva 1153) due frasi sole, tutte e due moderne e senza data: parti della cima perse per frane («probabilmente in età medioevale» per Mura Sommella), fondazioni spogliate nel Cinquecento. Nessuna fonte letta dà il recinto o i portici caduti a una data: non si disegnano crolli datati del recinto.
+- Fonti nuove da cercare, in ordine: fig. 19 di Mura Sommella; Reusser 1993, figg. 3, 4, 6 (pp. 33-36) e fig. 107 (p. 199); Mura Sommella e altri, *BullCom* CII (2001), pp. 263-364 (scavi del Giardino Romano); Rodríguez Almeida, *Bollettino di Archeologia* 8 (1991), pp. 33-44, fig. 4; Häuber e Schütz 2006; la tesi di P. Mazzei se pubblicata nei supplementi del *BullCom*.
+
