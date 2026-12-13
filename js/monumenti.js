@@ -184,14 +184,20 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
      non si disegnano (si fermano 1 cm dentro i fianchi del propileo); le colonne che mancano tengono il loro numero, così le altre file e le colonne che restano cadono come prima.
      Resta la fascia che da lontano fa la fila (un piano solo per tutta la fila: riserva). Senza l'opzione la funzione è identica */
   var varco=porte&&porte.varco, vA=varco?varco[0]+.01:0, vB=varco?varco[1]-.01:0;
+  /* porte.ali (13 dicembre 2026, teatri passo 9c, fronte del portico d'Ottavia): {muro: z della faccia verso il cortile del muro che chiude il lato +z, che disegna chi chiama (aliOttavia)}.
+     Sul lato +z niente portico verso il cortile: della fila interna restano le due colonne d'angolo (chiudono le file dei lati), niente architrave né tetto di quel lato, niente muro né fila
+     esterna a z+d/2 (il numero della fila esterna resta preso, come con porte.fronte); i tetti dei due lati arrivano a filo del muro nuovo, e un pezzo d'architrave va dalla colonna d'angolo
+     al muro. Senza l'opzione la funzione è identica */
+  var ali=porte&&porte.ali;
   B.colonne(X0,Z0,X1,Z0,nx,hc,r,a); id[0]=B.ultimaFila;
-  if(varco){ B.geo=function(g,c){ g.computeBoundingBox(); var bx=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return bx>varco[0]&&bx<varco[1]?this:RM.Costruttore.prototype.geo.call(this,g,c); }; }      // le colonne della fila del lato +z (e i loro rocchi) che cadono nel varco
+  if(varco||ali){ B.geo=function(g,c){ g.computeBoundingBox(); var bx=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return (varco&&bx>varco[0]&&bx<varco[1])||(ali&&bx>X0+.05&&bx<X1-.05)?this:RM.Costruttore.prototype.geo.call(this,g,c); }; }      // le colonne della fila del lato +z (e i loro rocchi) che cadono nel varco; con porte.ali tutte salvo le due d'angolo
   B.colonne(X0,Z1,X1,Z1,nx,hc,r,a); id[1]=B.ultimaFila;
-  if(varco) delete B.geo;
+  if(varco||ali) delete B.geo;
   B.colonne(X0,Z0+sz,X0,Z1-sz,nz-2,hc,r,a); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc,r,a); id[3]=B.ultimaFila;
   /* porte.fronte (12 dicembre 2026, portico d'Ottavia): il lato +z chiuso da un muro invece della fila esterna, a tratti [[x0,x1]…] (fra un tratto e l'altro l'ingresso, che disegna chi chiama);
      il numero della fila che non si fa resta preso, perché le file che vengono dopo (anche quelle di chi chiama) tengano i loro numeri e nella rovina manchino le stesse colonne */
   if(fronte){ fronte.forEach(function(s){ B.scatola(s[1]-s[0],h+.27,.14,x+(s[0]+s[1])/2,y,z+d/2,P.tufo); }); if(nE>=3) B.nFile++; }
+  else if(ali){ if(nE>=3) B.nFile++; }
   else { B.colonne(xe0,ze,xe1,ze,nE,yo-he-a,r,a); id[4]=B.ultimaFila; }
   /* Architrave e tetto sono fatti a pezzi, uno per colonna (da mezzo interasse prima a mezzo dopo), e ogni pezzo porta il numero della sua colonna:
      in rovina, dove la colonna manca cadono anche l'architrave e il tetto sopra di lei (si veda «Colonne che mancano» in js/costruttore.js) */
@@ -199,6 +205,7 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   var LATI=[[nx,function(q){ return num(0,q); }],[nz,function(q){ return q===0?num(0,nx-1):q===nz-1?num(1,nx-1):num(3,q-1); }],
     [nx,function(q){ return num(1,nx-1-q); }],[nz,function(q){ return q===0?num(1,0):q===nz-1?num(0,0):num(2,nz-2-q); }]];
   var C4=[[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]], t=r*2.7, ht=ya-a-hc, g=r*2.2, O=[[x-w/2,yo,z-d/2],[x+w/2,yo,z-d/2],[x+w/2,yo,z+d/2],[x-w/2,yo,z+d/2]], I=[[X0+g,ya,Z0+g],[X1-g,ya,Z0+g],[X1-g,ya,Z1-g],[X0+g,ya,Z1-g]];
+  if(ali){ O[2][2]=O[3][2]=I[2][2]=I[3][2]=ali.muro; }      // porte.ali: i tetti dei lati finiscono a filo del muro nuovo, col bordo dritto
   function lungo(P0,P1,f){ return [P0[0]+(P1[0]-P0[0])*f,P0[1]+(P1[1]-P0[1])*f,P0[2]+(P1[2]-P0[2])*f]; }
   function dueParti(xs,xe,f0,f1){ var fa=(vA-xs)/(xe-xs), fb=(vB-xs)/(xe-xs), lo=Math.min(fa,fb), hi=Math.max(fa,fb); return [[f0,Math.max(f0,Math.min(f1,lo))],[Math.min(f1,Math.max(f0,hi)),f1]]; }      // porte.varco: i tratti di [f0, f1] fuori dal varco, prima e dopo (vuoti se lunghi zero)
   function trave(P0,P1,y0,n,numero,ry,taglia){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), q, f0, f1;      // l'architrave, largo quanto l'abaco, a pezzi
@@ -209,6 +216,7 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
     for(q=0;q<n-1;q++) H.push([-L/2+p*(q+.5),lw,a+hc-lw*.3,a+hc+lw/2]);                                       // il buco scende sotto il piede del muro: l'arco nasce dal capitello
     B.dentro((P0[0]+P1[0])/2,0,(P0[1]+P1[1])/2,lungoZ?PI/2:0,function(B){ parete(B,-L/2-e,L/2+e,t,a+hc,ya,H,P.mattone); }); }      // i muri lungo z si fermano dentro quelli lungo x: agli angoli le creste non stanno una sull'altra
   for(k=0;k<4;k++){ var j=(k+1)%4, n=LATI[k][0], nu=LATI[k][1], q;
+    if(ali&&k===2) continue;      // porte.ali: il lato +z non ha portico verso il cortile
     if(archi) arcate(C4[k],C4[j],n,k%2===1);
     else trave(C4[k],C4[j],a+hc-(k%2?.005:0),n,nu,k%2?PI/2:0,k===2&&varco);      // 5 dicembre 2026: le travi dei lati corti 5 mm più in basso, perché negli angoli le due travi non abbiano la faccia di sopra alla stessa quota
     for(q=0;q<n;q++){ var f0=q?(q-.5)/(n-1):0, f1=q<n-1?(q+.5)/(n-1):1; B.fc=nu(q);      // il tetto: falde che scendono dal muro (alto) all'architrave (basso), con un poco di gronda
@@ -217,7 +225,8 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
           if(sO&&sI) B.quad(q0,q1,q2,q3,P.coppi); else if(sI) B.tri(q0,q2,q3,P.coppi); else if(sO) B.tri(q0,q1,q2,P.coppi); } }      // dove un bordo è vuoto resta un triangolo
       else B.quad(lungo(O[k],O[j],f0),lungo(O[k],O[j],f1),lungo(I[k],I[j],f1),lungo(I[k],I[j],f0),P.coppi); }
     B.fc=0; }
-  if(!fronte) trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
+  if(!fronte&&!ali) trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
+  if(ali){ [[X0,num(1,0)],[X1,num(1,nx-1)]].forEach(function(p){ B.fc=p[1]; B.scatola(t,ht,ali.muro-Z1-t/2,p[0],a+hc-.005,(Z1+t/2+ali.muro)/2,P.marmo); }); B.fc=0; }      // porte.ali: l'architrave dei lati, dalla colonna d'angolo al muro nuovo (col numero della colonna)
   B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo);
   /* porte (28 novembre 2026, foro di Nerva): i muri di testa a x-w/2 (porte.x0) e a x+w/2 (porte.x1) possono avere archi aperti, [[z del centro, larghezza, altezza]…] */
   [[-1,(porte||{}).x0],[1,(porte||{}).x1]].forEach(function(q){ var xm=x+q[0]*w/2;
@@ -233,7 +242,8 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
    col diametro di 1,25 (Platner e Ashby), podio basso con tre gradini fra due blocchi (Piranesi: 0,9 m), un altare davanti (Hülsen; posto e misure da Lanciani). SCHEMA, detto in scheda:
    trabeazione (2,5 m), pendenza del tetto (13 gradi), spessori dei muri, altezza della porta e dell'altare, colonne e trabeazione di Giove (le stesse di Giunone), blocchi e gradini di Giove.
    ROVINA: i pezzi di trabeazione, di tetto e di frontone sopra una colonna numerata ne portano il numero (B.fc) e cadono con lei (MANCA in js/costruttore.js); le tre colonne dell'angolo
-   ovest di Giunone, in piedi oggi, sono colonne sole senza numero e non cadono mai; il resto di Giunone prende un terzo del taglio dei crolli (CROLLI.ottavia, più sotto). */
+   ovest di Giunone, in piedi oggi, sono colonne sole senza numero e non cadono mai; il resto di Giunone prende un terzo del taglio dei crolli (CROLLI.ottavia, più sotto).
+   Teatri, passo 9c: ALBERI_NO.ottavia esclude anche tutto ciò che sta oltre lz 5,55 (la navata nuova della fronte, coperta, e il suo zoccolo). */
 function templiOttavia(B){
   var HP=.09, HC=1.25, YC=HP+HC, HT=.25, YT=YC+HT, R=.0625, MA=P.marmo, TR=P.travertino, k;      // podio, colonne, trabeazione (unità di 10 m; y dal pavimento del portico)
   function gradini(x0,x1,zB,zF){ var xs=(x1-x0)/2, n=3, tG=(zF-zB)/n, rS=HP/n, sp=[[0,0,zF+.02]];      // tre gradini come in B.gradinata (alzate e pedate con lo scarto per la vista da lontano), i fianchi stanno dentro i blocchi
@@ -318,6 +328,38 @@ function propileoOttavia(B,hs){
      fra quelle che i gradini di 20 cm raggiungono partendo dal suolo al piede (in scalaSuolo l'ultimo gradino arrotonda in su: senza questa scelta sporgeva fino a 20 cm sopra il piano) */
   var q0=1.3-.0025, y0=Math.max(hs(0,q0),hs(.7,q0)-.06,hs(-.7,q0)-.06)+.01;
   scalaSuolo(B,[[0,1.3],[0,Z1]],.7,hs,{fino:y0+Math.round((F-y0)/.02)*.02});
+}
+/* La fronte del portico d'Ottavia com'era dal rifacimento severiano (teatri, passo 9c, 13 dicembre 2026; riserve 1117, 1180, 1186). Prima era un muro unico a lz 6,0, che passava
+   nel mezzo degli archi dei fianchi del propileo, con due file di colonne dietro. Ora dalla sezione «il propileo» del fascicolo dei teatri (paragrafo «Il colonnato e il muro delle ali»,
+   tabella al punto 8) e dalla sezione «i lati»: tre piante (Piranesi tav. XXXIX fig. III; tav. II di Ciancio Rossetto 2008; Vitti fig. 7) e la Sovrintendenza («a una navata sulla
+   fronte»; le ali «costituite da un colonnato e chiuse verso l'interno da una parete in laterizio») danno UNA navata: verso il cortile un muro di laterizio a lz 5,71-5,73, verso il circo
+   un colonnato a lz 6,29-6,38 con un pilastro d'angolo (Vitti: lx 5,62..5,74), e la navata passa negli archi dei fianchi del propileo (lz 5,755..6,285). Coordinate della voce ottavia
+   (lx verso il teatro, lz verso il circo). NUMERI: muro con la faccia verso la navata a filo dello stipite dell'arco (5,755) e spesso 1,4 m come gli altri (asse 5,685, 35 cm dentro
+   le letture); colonne sulla media, lz 6,33; pilastro d'angolo est lx 5,62..5,74 (Vitti) e ovest a specchio sul muro ovest (−5,99..−5,87), centrati sulla fila (lz 6,27..6,39):
+   a lz 6,37 (la lettura di Vitti) il pilastro est starebbe a 0,97 m dal teatro di Marcello del modello, sulla fila sta a 1,3 m (Vitti dà circa 2,5 m: misura in
+   src/prove/gteatri/t9c/passi.md). Quattordici colonne per ala (Hülsen, dalla pianta marmorea; Platner e Ashby: «twenty-eight in each row in front»), di granito (fotografie del
+   fianco ovest, fascicolo). SCHEMA, detto in scheda: colonne alte e grosse come quelle del portico (7 m, diametro 0,7) e messe a passo uguale fra il pilastro e il fianco del propileo
+   (3,3-3,5 m; Piranesi disegna 3,2); trabeazione e tetto a una falda verso il circo come gli altri lati; muro alto come gli altri (11,2 m); i fianchi del recinto prolungati fino ai
+   pilastri, alti come il muro; lo zoccolo di travertino sotto la navata fino a terra (il suolo del modello sta da 0,5 a 4 m sotto il piano), senza gradini: le fonti lette danno gradini
+   solo al propileo. Platner e Ashby scrivono «a double row» sulla fronte; le piante guardate (Vitti e tav. II, ai due capi) non danno file dentro il muro: niente colonne verso il cortile.
+   ROVINA: le colonne hanno il numero (cadono con MANCA in js/costruttore.js) e i pezzi d'architrave e di tetto sopra una colonna cadono con lei, come in portico(); le quattro dell'ala
+   ovest accanto al propileo, in piedi oggi (fotografie), non hanno numero e restano fino all'852, mentre i pezzi sopra di loro cadono. Va chiamata DOPO
+   templiOttavia: così le file di prima tengono i loro numeri. */
+function aliOttavia(B){
+  var MU=[5.615,5.755], ZC=6.33, ZP=[6.27,6.39], YB=-.35, F=.105, hc=.697, r=.03485, ht=.153, yA=F+hc+ht, yo=1.12, t=r*2.7, g=r*2.2, n=14, GR=P.granito;
+  var ALI=[{c:[-5.87,-.99], fuori:[-5.99,-.99], muro:[-5.83,-.98], pil:[-5.99,-5.87], fianco:-5.9, resta:4},{c:[.95,5.62], fuori:[.95,5.74], muro:[.94,5.58], pil:[5.62,5.74], fianco:5.65, resta:0}];      // resta: le colonne dell'ala ovest accanto al propileo in piedi oggi (quattro fusti di granito, uno col capitello: fotografie f08 e f09 in src/prove/gteatri/t9/fonti/foto/, guardate): colonne sole, senza numero, non cadono; i pezzi d'architrave e di tetto sopra di loro hanno un numero e cadono
+  ALI.forEach(function(A){
+    var s=(A.c[1]-A.c[0])/n, x0=A.c[0]+s/2, x1=A.c[1]-s/2, id, i;
+    B.scatola(A.fuori[1]-A.fuori[0],F-YB,ZP[1]-MU[1],(A.fuori[0]+A.fuori[1])/2,YB,(MU[1]+ZP[1])/2,P.travertino);      // lo zoccolo con il piano della navata (5 cm sopra il portico, come il vano del propileo), fino a terra
+    B.scatola(A.muro[1]-A.muro[0],yo,MU[1]-MU[0],(A.muro[0]+A.muro[1])/2,0,(MU[0]+MU[1])/2,P.mattone);      // il muro verso il cortile, di laterizio (Sovrintendenza), 1 cm dentro i fianchi del propileo e i muri dei lati
+    B.scatola(.14,yo-F,ZP[0]-6.0,A.fianco,F,(6.0+ZP[0])/2,P.tufo);      // il muro del lato, prolungato dalla fronte di prima (lz 6,0) fino al pilastro
+    B.scatola(A.pil[1]-A.pil[0],yo-F,ZP[1]-ZP[0],(A.pil[0]+A.pil[1])/2,F,(ZP[0]+ZP[1])/2,P.travertino);      // il pilastro d'angolo
+    B.colonne(x0,ZC,x0+s*(n-1-A.resta),ZC,n-A.resta,hc,r,F,GR); id=B.ultimaFila;      // le quattordici colonne dell'ala, di granito (le prime numerate)
+    for(i=n-A.resta;i<n;i++) B.colonne(x0+s*i,ZC,x0+s*i,ZC,1,hc,r,F,GR);      // e quelle in piedi oggi, sole
+    for(i=0;i<n;i++){ var xa=i?x0+s*(i-.5):A.fuori[0], xb=i<n-1?x0+s*(i+.5):A.fuori[1], xa2=i?xa:A.c[0], xb2=i<n-1?xb:A.c[1]; B.fc=id?id+i+1:0;      // un pezzo d'architrave e uno di tetto per colonna; ai capi il tetto copre anche il pilastro
+      B.scatola(xb2-xa2,ht,t,(xa2+xb2)/2,F+hc,ZC,P.marmo);
+      B.quad([xa,yo,MU[0]],[xb,yo,MU[0]],[xb,yA,ZC+g],[xa,yA,ZC+g],P.coppi); }
+    B.fc=0; });
 }
 /* Il foro di Nerva (29 novembre 2026; l'utente: «Argileto, Foro di Nerva e Curia Iulia, rivedi?»; prima era un portico() coperto come gli altri fori, «una scatola vuota col tempio
    in fondo»). Dalla voce letta per intero (Platner e Ashby, Forum Nervae): «Its length was about 120 metres, its width about 40»; «Within the enclosure wall was a colonnade of marble
@@ -5362,11 +5404,11 @@ var M=[
     ventotto per fila sulla fronte (Platner e Ashby, Porticus Octaviae); la lunghezza (132 m) è indicativa. Il propileo, che resta come ingresso di Sant'Angelo in Pescheria (dal 755, a memoria),
     è il centro della fronte sud (OpenStreetMap, way 123530471, che dà anche l'orientamento). Dentro, i templi di Giunone Regina e di Giove Statore: dal 13 dicembre 2026 rifatti dalla tabella del fascicolo (templiOttavia, più in alto). */
  {id:'ottavia', nome:"Portico d'Ottavia", x:-52.9,z:-5.56, ry:-.488, altoFisso:1.985, raggioFisso:6.8075, zone:[[0,-3.3,5.2],[0,3.3,5.2],[0,6.3,1.4],[-4.6,-5.3,2.2],[4.6,-5.3,2.2],[-4.6,5.3,2.2],[4.6,5.3,2.2]], fa:function(B){      // altoFisso, raggioFisso: le misure di prima che il propileo ne uscisse (27 novembre 2026)
-    portico(B,11.55,12.6,-.125,0,-.3,.85,P.prato,{fronte:[[-5.845,-.76],[.975,5.845]],varco:[-.99,.95]}); B.colonne(-5.3,4.8,5.05,4.8,28,.85,.06,.1,P.granito);      // 12 dicembre 2026 (teatri, passo 6): il muro EST con l'asse a lx 5,65 (faccia esterna 5,72; prima 5,90 e 5,97): tav. II di Ciancio Rossetto 2008 (5,62), Vitti fig. 7 (5,59; pilastri d'angolo fino a 5,74) e Lanciani tav. 21 (5,75-5,83) concordano entro 0,25 m; il muro ovest (−5,90) e quello nord (−6,6) restano: una lettura sola, Lanciani, uguale al modello; il portico è largo 116,9 m alle facce (Platner e Ashby: 118); i tratti della fronte sono scritti rispetto al centro della chiamata (lx −0,125), il varco del propileo resta fra lx −0,85 e 0,85; la fila di granito finisce 5 cm oltre la fila del portico, come a ovest; misura in coda a src/testi/dossier/teatri.md. Passo 4: la fronte sud a lz 6,0, nel mezzo del propileo di OpenStreetMap (misurato 6,02; prima 6,6), lato nord e lati lunghi fermi: il portico è lungo 126 m invece di 132; la fronte è un muro (fase severiana: scheda di Stanford 31cc, da Ciancio Rossetto 1996) che si ferma dentro la cella del propileo; la fila di granito resta 5,5 m dentro la fila del portico, come prima; altezza del muro come gli altri tre, a schema
+    portico(B,11.55,12.6,-.125,0,-.3,.85,P.prato,{ali:{muro:5.615}}); B.nFile++;      // teatri, passo 9c (13 dicembre 2026): la fronte è una navata sola fra un muro verso il cortile e un colonnato verso il circo (aliOttavia, più in alto, chiamata in fondo); prima era il muro a lz 6,0 con le opzioni fronte:[[-5.845,-.76],[.975,5.845]] e varco:[-.99,.95] e la fila di granito a lz 4,8 (B.colonne(-5.3,4.8,5.05,4.8,28,.85,.06,.1,P.granito)), che le piante guardate non danno: il suo numero di fila resta preso (B.nFile++), così le file dei templi tengono i loro numeri. 12 dicembre 2026 (teatri, passo 6): il muro EST con l'asse a lx 5,65 (faccia esterna 5,72; prima 5,90 e 5,97): tav. II di Ciancio Rossetto 2008 (5,62), Vitti fig. 7 (5,59; pilastri d'angolo fino a 5,74) e Lanciani tav. 21 (5,75-5,83) concordano entro 0,25 m; il muro ovest (−5,90) e quello nord (−6,6) restano: una lettura sola, Lanciani, uguale al modello; il portico è largo 116,9 m alle facce (Platner e Ashby: 118); i tratti della fronte sono scritti rispetto al centro della chiamata (lx −0,125), il varco del propileo resta fra lx −0,85 e 0,85; la fila di granito finisce 5 cm oltre la fila del portico, come a ovest; misura in coda a src/testi/dossier/teatri.md. Passo 4: la fronte sud a lz 6,0, nel mezzo del propileo di OpenStreetMap (misurato 6,02; prima 6,6), lato nord e lati lunghi fermi: il portico è lungo 126 m invece di 132; la fronte è un muro (fase severiana: scheda di Stanford 31cc, da Ciancio Rossetto 1996) che si ferma dentro la cella del propileo; la fila di granito resta 5,5 m dentro la fila del portico, come prima; altezza del muro come gli altri tre, a schema
     /* il propileo è un monumento a sé dal 27 novembre 2026 (id 'ottaviapropileo', qui sotto): resta in piedi mentre il portico cade. Teatri, passo 9b (13 dicembre 2026): ora che il
        propileo è aperto, la fila interna del lato della fronte, la sua trave e il suo tetto non passano dentro di lui (varco, lx −0,99..0,95, i suoi fianchi); il muro della fronte
-       si ferma 1 cm dentro il fianco ovest (prima usciva 2,5 cm nel vano: tratto fino a −0,76 invece di −0,725, cioè lx −0,885); il muro resta nel mezzo degli archi dei fianchi (riserva 1180) */
-    B.dentro(0,.1,0,0,templiOttavia);      // giro A (5 dicembre 2026): i due templi poggiano sul pavimento del portico (prima 10 cm dentro, con la scala che ci finiva sotto); teatri, passo 8b (13 dicembre 2026): i due templi rifatti dalla tabella del fascicolo (templiOttavia, più sopra), al posto di due B.tempio uguali
+       si ferma 1 cm dentro il fianco ovest (prima usciva 2,5 cm nel vano: tratto fino a −0,76 invece di −0,725, cioè lx −0,885); il muro resta nel mezzo degli archi dei fianchi (riserva 1180). Teatri, passo 9c: quel muro non c'è più, la fronte è la navata di aliOttavia */
+    B.dentro(0,.1,0,0,templiOttavia); aliOttavia(B);      // teatri, passo 9c: la fronte nuova DOPO i templi (le file nuove prendono i numeri dopo le loro); giro A (5 dicembre 2026): i due templi poggiano sul pavimento del portico (prima 10 cm dentro, con la scala che ci finiva sotto); teatri, passo 8b (13 dicembre 2026): i due templi rifatti dalla tabella del fascicolo (templiOttavia, più sopra), al posto di due B.tempio uguali
  }},
  /* Il propileo del portico d'Ottavia (Platner e Ashby, Porticus Octaviae): l'ingresso al centro del lato sud-ovest, «a double pronaos, projecting inward and outward», con quattro
     colonne corinzie di marmo bianco su ogni fronte, alte 8,60 m; due colonne della fronte esterna sono state sostituite da un arco di mattoni: dopo il 442 per Platner e Ashby, dopo
@@ -7542,7 +7584,7 @@ function statoUno(o,anno){
      alberi stavano uno dentro l'altro in cima all'arco; ora stanno sulla pista, fuori dalla spina. Dove crescessero davvero nessuna fonte letta lo dice: è una resa dell'abbandono, come il resto. */
   var ALBERI_DENTRO={colosseo:function(p){ return (p[0]/9.4)*(p[0]/9.4)+(p[2]/7.8)*(p[2]/7.8)<.8; }};      // 12 dicembre 2026, chiesto dall'utente: al Colosseo un albero rimesso altrove va solo dentro l'anfiteatro (l'ellisse della facciata, 9,4 x 7,8), mai sul lastricato: uno era finito davanti alla facciata ovest; se dentro non c'è posto resta dov'era prima
   var ALBERI_NO={marcello:function(){ return true; }, circo:function(){ return true; },
-    ottavia:function(p){ var x=p[0], z=p[2]; return (x>-1.5&&x<2.2&&z>2.4) || (z>-2.91&&z<2.73&&((x>-3.29&&x<-.21)||(x>.29&&x<3.59))) || (z>2.15&&z<3.38&&((x>-2.49&&x<-1.07)||(x>1.29&&x<2.73))); }};      // teatri, passo 8b (13 dicembre 2026, riserva 1120): anche nessun tronco a meno di 6 m dai due templi rifatti (Giunone lx −2,69..−0,81, Giove 0,89..2,99, lz −2,31..2,13) né a meno di 4 m dagli altari      // 12 dicembre 2026 (teatri, passo 6): col muro est spostato il prato del portico è più stretto e un albero cadeva accanto a Sant'Angelo in Pescheria (che sta fra lx −0,7 e 1,4, lz 3,1 e 5,4, OpenStreetMap), con la chioma sul tetto: nessun tronco a meno di 8 m dalla chiesa
+    ottavia:function(p){ var x=p[0], z=p[2]; return z>5.55 || (x>-1.5&&x<2.2&&z>2.4) || (z>-2.91&&z<2.73&&((x>-3.29&&x<-.21)||(x>.29&&x<3.59))) || (z>2.15&&z<3.38&&((x>-2.49&&x<-1.07)||(x>1.29&&x<2.73))); }};      // teatri, passo 8b (13 dicembre 2026, riserva 1120): anche nessun tronco a meno di 6 m dai due templi rifatti (Giunone lx −2,69..−0,81, Giove 0,89..2,99, lz −2,31..2,13) né a meno di 4 m dagli altari      // 12 dicembre 2026 (teatri, passo 6): col muro est spostato il prato del portico è più stretto e un albero cadeva accanto a Sant'Angelo in Pescheria (che sta fra lx −0,7 e 1,4, lz 3,1 e 5,4, OpenStreetMap), con la chioma sul tetto: nessun tronco a meno di 8 m dalla chiesa
   var ALBERI_ALTROVE={
     marcello:function(o){ var a=.15+rnd()*2.84, r=.2+rnd()*1.45, x=Math.cos(a)*r, z=.15+Math.sin(a)*r; return [x,suoloL(o,x,z),z]; },      // l'orchestra (raggio 1,85 davanti al palco, z positivo verso la cavea)
     circo:function(){ var x=-26+rnd()*48, z=(rnd()<.5?-1:1)*(1.3+rnd()*2.5); return [x,.12,z]; }      // la pista (larga 8,7, a quota 0,12), lontano dalla spina e dai carceres

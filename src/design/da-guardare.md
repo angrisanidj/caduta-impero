@@ -1490,6 +1490,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: il muro della fronte passa nel mezzo degli archi dei fianchi e la metà dell'arco verso il circo dà sul vuoto (1186, da rifare col passo 9c); l'abside di Sant'Angelo entra di circa un metro nel vano e chiude una colonna (1187); il pavimento del vano è 5 cm sopra il portico (1190); profondità media fra due misure (1188); scala, plinti, frontoni e tetto a schema (1189, 1191); da lontano può restare la striscia della fila tolta (1185); il cortile non è più basso (1192).
 - **Non provato**: telefono vero (solo i triangoli col profilo del telefono); i tempi per fotogramma; la notte; la veduta lontana al gradino in cui le colonne diventano una fascia.
 
+## 179. La fronte del portico d'Ottavia: colonnato verso il circo e muro dietro (13 dicembre)
+
+- **Che cosa è cambiato**: la fronte del portico d'Ottavia verso il circo Flaminio non è più un muro unico che passava nel mezzo degli archi del propileo. Ora è una navata coperta: verso il cortile un muro di mattoni, verso il circo un colonnato di granito, quattordici colonne per parte, con un pilastro a ogni angolo; sotto la navata uno zoccolo di travertino fino a terra. Gli archi dei fianchi del propileo danno sulla navata da tutte e due le parti. Le due file di colonne che stavano dietro il vecchio muro, verso il cortile, non ci sono più: le piante guardate non le danno. Schede del portico e del propileo corrette.
+- **Dove guardare**: da via del Portico d'Ottavia lungo la fronte, da ovest e da est, nel 300 e nell'852; il passaggio fra l'angolo est e il teatro di Marcello, da terra; dentro la navata, verso gli archi del propileo; dal cortile verso sud (ora un muro pieno); dall'alto nel 600 e nell'852.
+- **Non a posto**: il pilastro d'angolo est sta a 1,3 m dal teatro, lo scavo ne dà circa 2,5 (1194); colonne, trabeazione, tetto e zoccolo a schema (1195); Platner e Ashby parlano di una doppia fila sulla fronte (1196); niente gradini lungo la fronte (1197); già nel 600 restano poche colonne in piedi, ognuna col suo pezzo d'architrave, come negli altri lati (1198); la veduta del cortile verso sud è un muro lungo 110 m senza aperture (1199).
+- **Non provato**: telefono vero (solo i triangoli col profilo del telefono); i tempi per fotogramma; la notte; il gradino in cui le colonne diventano una fascia.
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T04:49:01.056Z",
- "commit": "d3189d7",
- "costruzione_ms": 30954,
+ "quando": "2026-12-13T05:34:58.208Z",
+ "commit": "6dd4e5e",
+ "costruzione_ms": 29113,
  "anni": {
   "235": {
    "anno": 235,
@@ -2963,15 +2963,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -2996,6 +2987,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1198,
-    "strade": 652,
-    "piani": 195,
+    "prepara": 1080,
+    "strade": 680,
+    "piani": 173,
     "acquedotti": 9,
-    "appoggio": 40,
-    "scale": 69,
-    "ingressi": 55,
-    "ingombri": 535,
-    "facce": 225,
-    "gente": 233
+    "appoggio": 33,
+    "scale": 74,
+    "ingressi": 58,
+    "ingombri": 589,
+    "facce": 245,
+    "gente": 267
    },
    "dati": {
     "tappe": 59,
@@ -7325,13 +7325,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1858772,
+    "triangoli": 1857242,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3807
+   "ms": 3772
   },
   "300": {
    "anno": 300,
@@ -10302,15 +10302,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -10335,6 +10326,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1127,
-    "strade": 629,
-    "piani": 180,
+    "prepara": 1069,
+    "strade": 600,
+    "piani": 149,
     "acquedotti": 10,
-    "appoggio": 36,
-    "scale": 111,
-    "ingressi": 47,
-    "ingombri": 540,
-    "facce": 181,
-    "gente": 250
+    "appoggio": 28,
+    "scale": 71,
+    "ingressi": 37,
+    "ingombri": 492,
+    "facce": 189,
+    "gente": 298
    },
    "dati": {
     "tappe": 59,
@@ -14670,13 +14670,13 @@
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2101181,
+    "triangoli": 2099651,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3717
+   "ms": 3393
   },
   "410": {
    "anno": 410,
@@ -17718,15 +17718,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -17751,6 +17742,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1394,
-    "strade": 602,
-    "piani": 165,
-    "acquedotti": 9,
-    "appoggio": 35,
-    "scale": 116,
-    "ingressi": 75,
-    "ingombri": 557,
-    "facce": 213,
-    "gente": 219
+    "prepara": 1367,
+    "strade": 653,
+    "piani": 217,
+    "acquedotti": 7,
+    "appoggio": 28,
+    "scale": 124,
+    "ingressi": 54,
+    "ingombri": 672,
+    "facce": 206,
+    "gente": 227
    },
    "dati": {
     "tappe": 59,
@@ -19110,13 +19110,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2188886,
+    "triangoli": 2187356,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4128
+   "ms": 4306
   },
   "550": {
    "anno": 550,
@@ -22136,15 +22136,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -22169,6 +22160,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -23769,16 +23769,16 @@
     }
    },
    "tempi": {
-    "prepara": 1157,
-    "strade": 541,
-    "piani": 229,
-    "acquedotti": 8,
-    "appoggio": 41,
-    "scale": 106,
-    "ingressi": 50,
-    "ingombri": 555,
-    "facce": 209,
-    "gente": 18
+    "prepara": 956,
+    "strade": 514,
+    "piani": 143,
+    "acquedotti": 4,
+    "appoggio": 37,
+    "scale": 61,
+    "ingressi": 71,
+    "ingombri": 621,
+    "facce": 242,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -23793,13 +23793,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2794139,
+    "triangoli": 2792525,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3544
+   "ms": 3379
   },
   "800": {
    "anno": 800,
@@ -26846,15 +26846,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -26879,6 +26870,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -28863,16 +28863,16 @@
     }
    },
    "tempi": {
-    "prepara": 1691,
-    "strade": 556,
-    "piani": 155,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 94,
-    "ingressi": 60,
-    "ingombri": 713,
-    "facce": 206,
-    "gente": 26
+    "prepara": 1627,
+    "strade": 587,
+    "piani": 195,
+    "acquedotti": 11,
+    "appoggio": 33,
+    "scale": 116,
+    "ingressi": 113,
+    "ingombri": 755,
+    "facce": 210,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -28887,13 +28887,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3042195,
+    "triangoli": 3040713,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4384
+   "ms": 4553
   },
   "852": {
    "anno": 852,
@@ -31975,15 +31975,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -506.9,
-       "z": 24.8,
-       "che": "Portico d'Ottavia: sospeso di 284 cm",
-       "quanto": 284,
-       "dove": "Tempio di Apollo Sosiano",
-       "monumento": "ottavia",
-       "tipo": "sospeso"
-      },
-      {
        "x": 275.9,
        "z": 462.5,
        "che": "Palazzi del Palatino: sepolto di 376 cm",
@@ -32017,6 +32008,15 @@
        "quanto": 270,
        "dove": "Colosso del Sole",
        "monumento": "colosseo",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -608.9,
+       "z": -32.9,
+       "che": "Portico d'Ottavia: sepolto di 364 cm",
+       "quanto": 264,
+       "dove": "Portico d'Ottavia (49 m)",
+       "monumento": "ottavia",
        "tipo": "sepolto"
       },
       {
@@ -34597,16 +34597,16 @@
     }
    },
    "tempi": {
-    "prepara": 1302,
-    "strade": 502,
-    "piani": 167,
-    "acquedotti": 5,
-    "appoggio": 19,
-    "scale": 77,
-    "ingressi": 54,
-    "ingombri": 551,
-    "facce": 206,
-    "gente": 15
+    "prepara": 1382,
+    "strade": 533,
+    "piani": 198,
+    "acquedotti": 4,
+    "appoggio": 18,
+    "scale": 78,
+    "ingressi": 61,
+    "ingombri": 494,
+    "facce": 272,
+    "gente": 26
    },
    "dati": {
     "tappe": 59,
@@ -34621,18 +34621,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3071741,
+    "triangoli": 3070259,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3671
+   "ms": 4005
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17201,
+  "ms": 19513,
   "errori": 0,
   "testi": []
  },

@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 05:49 (commit d3189d7). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 13/12/26, 06:34 (commit 6dd4e5e). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -187,11 +187,11 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 22. fiaccola357, senza nome a (27.8, 731.2), Circo Massimo (come: circo): sospeso di 450 cm — quanto 450 — x 28.3, z 731.3 — Circo Massimo — 410, 550
 23. Castra Misenatium: sepolto di 574 cm — quanto 474 — x 1149, z 239.9 — Castra Misenatium — tutti gli anni
 24. Terme di Costantino: sepolto di 430 cm — quanto 330 — x 141.1, z -695.1 — Terme di Costantino — 410, 550, 800, 852
-25. Portico d'Ottavia: sospeso di 284 cm — quanto 284 — x -506.9, z 24.8 — Tempio di Apollo Sosiano — tutti gli anni
-26. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
-27. Colosseo: sepolto di 370 cm — quanto 270 — x 482.4, z 194.6 — Colosso del Sole — tutti gli anni
-28. pantheonchiesa, senza nome a (-700, -731.8), Pantheon (31 m) (come: pantheon): sospeso di 349 cm — quanto 349 — x -698.6, z -731.4 — Pantheon (30 m) — 800, 852
-29. Caserma della I coorte dei vigili: sepolto di 402 cm — quanto 302 — x -223.1, z -730.9 — Caserma della I coorte dei vigili (33 m) — tutti gli anni
+25. Palazzi del Palatino: sepolto di 376 cm — quanto 276 — x 275.9, z 462.5 — Domus Augustana e stadio palatino (55 m) — tutti gli anni
+26. Colosseo: sepolto di 370 cm — quanto 270 — x 482.4, z 194.6 — Colosso del Sole — tutti gli anni
+27. pantheonchiesa, senza nome a (-700, -731.8), Pantheon (31 m) (come: pantheon): sospeso di 349 cm — quanto 349 — x -698.6, z -731.4 — Pantheon (30 m) — 800, 852
+28. Caserma della I coorte dei vigili: sepolto di 402 cm — quanto 302 — x -223.1, z -730.9 — Caserma della I coorte dei vigili (33 m) — tutti gli anni
+29. Portico d'Ottavia: sepolto di 364 cm — quanto 264 — x -608.9, z -32.9 — Portico d'Ottavia (49 m) — tutti gli anni
 30. Meta Sudans (come: colosseo): sospeso di 250 cm — quanto 250 — x 450.3, z 281.3 — Meta Sudans — tutti gli anni
 31. Terme di Nerone e di Alessandro: sepolto di 450 cm — quanto 350 — x -869, z -751.9 — Terme di Nerone e di Alessandro — tutti gli anni
 32. metasudansvasca, senza nome a (456, 278), Meta Sudans (come: colosseo): sospeso di 249 cm — quanto 249 — x 451.4, z 287.5 — Meta Sudans — 410, 550, 800, 852
