@@ -692,3 +692,12 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - VEDUTE da terra nel 300 (`src/prove/gbott/vA/`): tre osterie e tre forni, di fronte, di sbieco e lungo la via: a posto; sfocato da vicino.
 - In pagina (`index.html`): mensole e brocche a schema; forni uno ogni 180 insulae come nei cataloghi, aspetto da Pompei, posto ignoto.
 - Riserve 1297, 1298; scheda 190.
+
+### 13 dicembre 2026, sera: BOTTEGHE, patch B dell'altro agente (soglie e chiusure a tavole)
+
+- CHE COSA FA: `serrataMuri` in `js/citta.js`, chiamata in testa a `legnoMuri`: nello shader dei muri, sotto ogni vano della trama del piano terra (sei porte, passo 42,7 punti, righe 180-226), una soglia di pietra grigia con la scanalatura; tavole verticali con la porta stretta a destra quando il vano è chiuso. Chiuso vuol dire: di notte (`uSerrata.y`, da `RM.notte`) oppure casa lasciata e ancora in piedi (`vDeg.x>0`, `vDeg.w<1,5`). `uSerrata.x` spegne tutto dal 600. Le uniformi si scrivono in `fineAnno`.
+- CORRETTO dalla sessione principale: di notte attorno alle tavole restava una cornice accesa (la trama dei lumi, filtrata, sborda dal vano): il lume si spegne ora con un margine di 2-6 punti (`botMe`, `botXe`).
+- MISURE (PC `media`, modo telefono `telefono`; 300, 480, 800; tre viste; due giri; contro una copia di HEAD con la A): triangoli, disegni, ombre, programmi e trame identici; tempi nel rumore. Collaudo completo senza classi peggiorate; il registro del peso segnava +1 disegno nell'800 e +5 nell'852, IDENTICI sulla copia di HEAD rifatta nella stessa ora (riserva 865: non è la patch).
+- VEDUTE (`src/prove/gbott/vB/`, `vB2/`, `vB2-head/`): soglia di giorno; tavole nel 480; notte da terra e dall'alto, con e senza patch.
+- In pagina: soglia, tavole, Ostia, Giovenale, colore nostro. Riserve 1299, 1300; scheda 191.
+- LEZIONE: i server di prova lanciati con `&` dentro bash non si fermano col numero scritto da `$!`: si cercano per porta (`Get-NetTCPConnection`) e si fermano per PID; due server rimasti hanno fatto fallire un giro di misure.

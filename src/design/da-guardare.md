@@ -1574,3 +1574,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: dietro i banconi di marmo ora si vedono mensole con tre brocche; in nove botteghe una macina grigia a clessidra e la bocca rossa di un forno. Da 20 m è una macchia di colore nel vano buio; da 5-10 m si legge.
 - **Non a posto**: da meno di 5 m è sfocato (1297); quattro banconi restano col vano nero (1297).
 - **Non provato**: telefono vero, notte, `?fronti=tutte` (1298).
+
+## 191. Botteghe: soglie di pietra e chiusure a tavole (13 dicembre, patch B dell'altro agente)
+
+- **Dove**: da terra, via a (44; −3) fra Colosseo e Ludus Magnus. Di giorno nel 300 (soglia grigia con la scanalatura sotto ogni vano); nel 480 (la casa è lasciata: tavole verticali con la porta stretta a destra); di notte nel 300 (tutte le botteghe chiuse, niente più rettangoli accesi a terra).
+- **Che cosa guardare**: che le tavole si leggano come legno e non come un muro; che di notte la via non sembri spenta per errore; dall'alto di notte la città deve sembrare quella di prima.
+- **Non a posto**: dal 600 in poi le porte tornano accese di notte (1299).
+- **Non provato**: telefono vero, passaggio giorno-notte in movimento, `?fronti=tutte` (1300).

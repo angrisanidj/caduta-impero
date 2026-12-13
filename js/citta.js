@@ -1096,7 +1096,48 @@ var LEGNO_F=['{ float altL=(vSyL-0.15)/max(uBassaL,0.3); float gL=fract(vHi*91.7
   '      if(vDeg.y>0.3+0.4*nL) discard;',
   '      cL=mix(cL,vec3(dot(cL,vec3(0.33)))*0.85,0.5*vDeg.x); }',
   '    diffuseColor.rgb=cL; } }'].join(String.fromCharCode(10));
-function legnoMuri(sh){ var A=String.fromCharCode(10); sh.uniforms.uBassaL=uLegno;
+/* Botteghe §6: pietra con scanalatura e tavole verticali (Ostia).
+   Il legno è a schema. Le coordinate crescono verso destra viste dalla via,
+   anche sulle pareti opposte. Le trame della corte e dei lumi restano intatte. */
+var uSerrata={value:new THREE.Vector2(1,0)};
+function serrataMuri(sh){
+  sh.uniforms.uSerrata=uSerrata;
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+'uniform vec2 uSerrata;')
+    .replace('#include <emissivemap_fragment>',[
+      '#include <emissivemap_fragment>',
+      'if(uSerrata.x>0.5){',
+      '  vec2 botP=vec2(vUvR.x,1.0-vUvR.y)*256.0;',
+      '  vec2 botD=fwidth(botP);',
+      '  float botCh=max(uSerrata.y,step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w)));',      // 13 dicembre 2026, sessione principale: il lume della porta chiusa si spegne con un margine attorno al vano (qui sotto), perché la trama dei lumi, filtrata, sborda di un paio di punti e di notte restava una cornice accesa attorno alle tavole
+      '  float botMe=min(6.0,2.0+1.5*max(botD.x,botD.y)), botXe=mod(botP.x+4.0,42.7)-12.0;',
+      '  if(botCh>0.0 && botP.y>=180.0-botMe && botP.y<226.0+botMe && botXe>=-botMe && botXe<27.0+botMe) totalEmissiveRadiance*=1.0-botCh;',
+      '  if(botP.y>=180.0 && botP.y<226.0){',
+      '    float botX=mod(botP.x,42.7)-8.0;',
+      '    float botVic=1.0-smoothstep(3.0,12.0,max(botD.x,botD.y));',
+      '    if(botP.y>=222.0 && botX>=-1.0 && botX<28.0){',
+      '      float solco=1.0-smoothstep(0.35,0.8+botD.y,abs(botP.y-223.5));',
+      '      vec3 pietra=vec3(0.49,0.46,0.42)*(1.0-0.64*solco+0.20*step(225.0,botP.y));',
+      '      diffuseColor.rgb=mix(diffuseColor.rgb,pietra,botVic);',
+      '    }',
+      '    float chiusa=max(uSerrata.y,step(0.0005,vDeg.x)*(1.0-step(1.5,vDeg.w)));',
+      '    if(chiusa>0.0 && botX>=0.0 && botX<27.0){',
+      '      if(botP.y>=183.0 && botP.y<222.0){',
+      '        float porta=step(18.0,botX);',
+      '        float asse=botX/4.5, giunto=abs(fract(asse+0.5)-0.5);',
+      '        float luce=mix(0.48,1.0,smoothstep(0.03,0.11,giunto));',
+      '        luce+=0.19*(1.0-smoothstep(0.03,0.10,abs(fract(asse)-0.15)));',
+      '        luce=mix(luce,0.95,smoothstep(0.7,3.8,botD.x));',
+      '        float bordo=min(abs(botX-18.0),min(botX,27.0-botX));',
+      '        luce*=0.35+0.65*smoothstep(0.32,1.05,bordo);',
+      '        luce*=0.48+0.52*smoothstep(183.0,188.0,botP.y);',
+      '        vec3 tavole=vec3(0.23,0.135,0.077)*luce*(1.0-0.29*porta);',
+      '        diffuseColor.rgb=mix(diffuseColor.rgb,tavole,chiusa*botVic);',
+      '      }',
+      '    }',
+      '  }',
+      '}'].join(NLc));
+}
+function legnoMuri(sh){ serrataMuri(sh); var A=String.fromCharCode(10); sh.uniforms.uBassaL=uLegno;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'varying float vSyL;').replace('#include <begin_vertex>',['#include <begin_vertex>','vSyL=1.0;','#ifdef USE_INSTANCING','vSyL=length(instanceMatrix[1].xyz);','#endif'].join(A));
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LEGNO_FN).replace('#include <alphamap_fragment>',LEGNO_F+A+'#include <alphamap_fragment>'); }
 /* tetti con la veste: il coppo meno arancione e più cotto; da un tetto all'altro tinte diverse (nuovo, bruno, sbiadito dal sole, ingrigito dai licheni) e la gronda più sporca */
@@ -2351,6 +2392,7 @@ function PACCHI(){ return vivi.concat(ROVINE,[tettiRotti,macchiaD,macchiaF,vigne
 function fineAnno(anno){      // ciò che non dipende dalle singole case: uniformi della manutenzione, lumi della notte, erba
   uLegno.value=1-.42*RM.sfuma(470,720,anno);      // il piano di legno delle insulae (legnoMuri) legge l'altezza della casa senza l'abbassamento dei secoli tardi
   if(RM.statoVie){ RM.statoVie.anno.value=.3*RM.sfuma(450,800,anno); RM.statoVie.esterno.value=.55*RM.sfuma(430,780,anno); if(RM.statoVie.annoC) RM.statoVie.annoC.value=anno; }      // la manutenzione che cala per tutti; fuori, dove non ci sono case, le vie consolari
+  uSerrata.value.set(anno<600?1:0,RM.sfuma(.15,.55,RM.notte));
   matMuri.emissiveIntensity=matBasse.emissiveIntensity=RM.notte*2.2; luci.material.opacity=RM.notte; luci.visible=RM.notte>.02;
   if(RM.erba) RM.erba.value=.6*(1-D.interp(D.ABITATI,D.interp(D.CURVE.popolazione.punti,anno-30)));   // l'erba arriva una trentina d'anni dopo; dal 26 novembre 2026 meno piena: fra le rovine il suolo è terra e calcinacci (gli isolati), non un prato
 }
