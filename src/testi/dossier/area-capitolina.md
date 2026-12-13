@@ -509,3 +509,39 @@ Poligono provato, nel riferimento del tempio del modello (centro (−29; 0), `ry
 
 Le figure di Reusser 1993 (3, 4, 6) e del LTUR; quali tratti del muro avessero i portici; lo stato dopo il 455 (riserva 1153). Per la freccia del nord della figura 14: letta a occhio.
 
+## Fides, Häuber e Mazzei 2019: letture della sessione principale (13 dicembre 2026, notte, dopo il recinto)
+
+L'altro agente dell'utente ha dato un secondo archivio di soli rimandi (`src/prove/fonti-altro-agente-capitolina-20261213/`, fuori dal repository: nulla conta come letto). Ho letto io, dal pannello, tre cose. Nulla è stato scaricato.
+
+### 1. LTUR II, «Fides populi Romani / Publica» (C. Reusser, pp. 249-252), LETTA per intero
+
+Il volume II (D-G) c'è: archive.org, identificativo `ltur-ii-d-g-1995-ocr`. La voce è in tedesco.
+
+- **Posto.** Nessuna fonte antica lo descrive. Catone, in Cicerone (*De officiis* 3, 104), dice Fides «vicina» di Giove Ottimo Massimo. Un diploma militare (CIL XVI 26) nomina un muro «dietro il tempio di Fides»: da qui l'idea che stesse al margine dell'area, presso il muro di cinta. L'opinione corrente lo mette nella parte SUD-OVEST dell'area (Hülsen).
+- **Storia.** Primo tempio di A. Atilio Calatino (metà del III secolo a.C.); rifatto da M. Emilio Scauro, votato forse nel 115 e dedicato forse nel 109 a.C.; scampato all'incendio dell'83. Ultime notizie sicure: due diplomi di età claudia. «Fonti più recenti legate con sicurezza alla storia del tempio mancano».
+- **Resti**, secondo Reusser: trovati nel Cinquecento, negli anni Trenta e nel 1985-86 a nord-est di Sant'Omobono, cioè AI PIEDI del colle. Per la stratigrafia e per una notizia di Flavio Biondo il complesso è franato dal Campidoglio solo nel XIII, XIV o all'inizio del XV secolo. Tre grandi blocchi di calcestruzzo del podio, pezzi di colonne di travertino stuccato di circa 1,05 m di diametro; dai disegni del Cinquecento ordine corinzio o italico-corinzio, basi attiche, trabeazione di travertino.
+- **Ricostruzione di Reusser**: fronte di sei colonne, nessun colonnato sul retro, podio alto almeno 2 m, circa 20 x 30-35 m, asse est-ovest; architettura dell'ultimo quarto del II o dell'inizio del I secolo a.C. A conferma porta il frammento 499 della pianta marmorea (ora 31 ii), secondo una scoperta allora inedita di Rodríguez Almeida.
+- I numeri dati dall'altro agente tornano tutti col testo.
+
+### 2. Häuber 2005, LETTO SOLO IL RIASSUNTO dell'autrice (fortvna-research.org; il testo, pp. 9-59, NON letto)
+
+Conclude il contrario su quasi tutto: i templi di Fides e di Ops non si possono collocare più precisamente che «vicino al tempio di Giove»; il frammento 499 non si può mettere sul Campidoglio, e il tempio che mostra non è quello di Fides; i disegni di Ligorio che Reusser usa riguardano il tempio di Saturno; i pezzi di architettura di Sant'Omobono vengono da uno o più probabilmente due templi che «devono restare anonimi»; i due templi dei frammenti 31a-c stavano su una terrazza 10-20 m sotto la cima. Le carte integrano il rilievo antico del colle ricostruito da Ammerman e Terrenato (1996). NON ho letto nel riassunto la frase, riferita dall'altro agente, che il pianoro fosse più piccolo dei 1,5-2 ettari di Reusser: resta da leggere nel testo.
+
+### 3. Mazzei 2019, scheda 65E «Muro in opera quadrata di cappellaccio (?)», pp. 477-479, LETTA IN PARTE come immagine (Academia, pannello dell'utente; margine destro di p. 479 tagliato)
+
+- Hülsen 1898 vide nelle cantine della Casa Tarpea un resto di muro in opera quadrata di tufo: dieci blocchi su due filari, alti 0,29 m, larghi 0,46, lunghi da 0,50 a 0,75, su una fondazione di lastre alte 0,14 posata sull'argilla del colle; lungo in tutto 3,60 m; simili a quelli delle sostruzioni di Palazzo Caffarelli.
+- Riscoperto nei lavori recenti: opera quadrata di cappellaccio, messa in opera A SCARPA sulla fronte esterna, verso sud, con un'aggiunta cementizia; funzione di contenimento della pendice.
+- Nella sua figura 1 (la carta archeologica, con le quote) il tratto 65E sta su una fascia che corre da ovest-sud-ovest a est-nord-est verso la scritta «fores Capitolii»: è il lato SUD, la fronte dell'area. Reusser 1993 (figura 4) sembrava farne parte di un tempio (Iuppiter Tonans); nel LTUR lo dice un muro.
+- Guardata in parte la figura 3, che riproduce la figura 3 di Reusser 1993 (solo l'angolo col disco grigio). NON lette le schede 64A e 64B (Palazzo Caffarelli).
+
+### Che cosa cambia per il modello
+
+1. **Il muro di sostegno ha ora una forma con fonte**: opera quadrata di cappellaccio (tufo grigio), filari di 0,29 m, faccia esterna a scarpa. Vale per il lato sud; estenderlo a est è analogia, da dire. NESSUNA fonte dà arcate o contrafforti: l'idea di una «sostruzione ad archi» detta all'utente dopo il recinto CADE.
+2. **La misura di 1,5-2 ettari è di Reusser ed è contestata**: non è un obbligo. Prima di allargare il recinto col ripiano va letto il testo di Häuber e guardata la carta di Mazzei (la figura 1 della 65E ha le quote e la linea della fronte).
+3. **Fides**: posto, attribuzione dei resti e pianta sono contestati (Reusser contro Häuber). Per la regola delle fonti poco sicure NON si disegna ancora un tempio di Fides con le misure di Reusser. Prima si legge che cosa ne dice Mazzei 2019, che è la carta archeologica più recente. Un dato utile per gli anni tardi, se l'attribuzione regge: il podio era ancora sul colle nell'852, perché frana solo dal XIII secolo.
+4. **Stato dopo il 455**: nulla di nuovo (riserva 1153).
+
+### Da leggere ancora (in ordine)
+
+Mazzei 2019: le schede su Fides e sui resti di Sant'Omobono, la 64A e la 64B, la Tavola 1; Häuber 2005 capitolo III e le carte 2-5; Reusser 1993 figure 3, 4, 6 (la 3 è riprodotta in Mazzei); Ammerman e Terrenato 1996 (Torrossa: forse a pagamento).
+
