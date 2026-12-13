@@ -2597,7 +2597,7 @@ function portaViminale(B){
    sotto il piano dell'area (misurato ogni 2 m): il terreno non si tocca, il muro scende fino a lui. La porta sta dove il clivo (via 41, non toccata) taglia la fronte nuova.
    (2) Il MURO è in opera quadrata di cappellaccio, come i due resti veri della carta archeologica di Mazzei 2019 (schede 65E, Casa Tarpea, e 64B, Palazzo Caffarelli): spesso
    2 m (64B: «più di due metri»), grigio (il peperino grigio già usato nel modello, 0x948c7f: il cappellaccio è un tufo grigio cenere, tinta non misurata; sul lato est resta il tufo giallastro del muraglione del 1886, BullCom XIV), coi filari dei conci
-   dello shader (0,6 m: la fonte dà 0,29; resa comune a tutta la città). La faccia ESTERNA è a SCARPA dove il muro è di sostegno (suolo fuori più di 1 m sotto il piano
+   dello shader (0,6 m: la fonte dà 0,29; resa comune a tutta la città; passo 5g: sul lato sud, fronte e raccordi, 0,29 m col tipo 0,2, si veda CONCI_T). La faccia ESTERNA è a SCARPA dove il muro è di sostegno (suolo fuori più di 1 m sotto il piano
    dell'area), verticale dove è solo recinto: la scarpa c'è nella 65E, quanto pende NO: 1 su 8, schema. Faccia interna verticale. Niente archi né contrafforti: nessuna fonte.
    (3) I tetti dei portici si contano dal 537 (TETTO), non dal 392: interi fino alla fine del VI secolo, a metà verso il 700, spariti verso la fine dell'VIII (scelta nostra, detta
    in scheda: Cassiodoro dice il Campidoglio ancora una meraviglia ai primi del VI secolo). */
@@ -2637,7 +2637,9 @@ function areaCapitolina(B){
     sk.b=sk.v>=0?mitra(sk.v,-T/2-dk):[sk.o[0]-sk.n[0]*dk,sk.o[1]-sk.n[1]*dk]; }
   var BI=[], BO=[]; for(k=0;k<NS;k++){ BI.push(piedeF('i',k)); BO.push(Math.min(piedeF('o',k),piedeF('b',k))); } BI.push(BI[0]); BO.push(BO[0]);
   function testa(s,bi,bo,h,nv){ F([[s.i[0],bi,s.i[1]],[s.b[0],bo,s.b[1]],[s.o[0],HB,s.o[1]],[s.i[0],HB,s.i[1]]],TUFO,nv); if(h>HB) F([[s.i[0],HB,s.i[1]],[s.o[0],HB,s.o[1]],[s.o[0],h,s.o[1]],[s.i[0],h,s.i[1]]],TUFO,nv); }      // la testa del muro sul varco, col profilo della scarpa
+  var LT0=B.lt;      // passo 5g: il tipo di prima, da rimettere dopo il muro
   for(k=0;k<NS;k++){ var h=TOP[k], a=ST[k], b=ST[k+1]; if(h==null) continue;
+    B.lt=LT0+(a.s>=AC_FR-1&&a.s<=AC_FR+1?.2:0);      // passo 5g: sul lato sud (la fronte e i due raccordi obliqui) il tipo 0,2, che nello shader dà filari di 0,29 m (Mazzei 2019, scheda 65E, Casa Tarpea); altrove i conci comuni di 0,6 m (CONCI_T in js/costruttore.js)
     var ni=[a.n[0],0,a.n[1]], no=[-a.n[0],0,-a.n[1]], M=a.s===0?P.tufo:TUFO;      // M: sul lato est il tufo giallastro del muraglione visto nel 1886 davanti alla scala del Vignola (BullCom XIV; per Jordan è il muro est dell'area), altrove il cappellaccio grigio
     F([[a.b[0],BO[k],a.b[1]],[b.b[0],BO[k+1],b.b[1]],[b.o[0],HB,b.o[1]],[a.o[0],HB,a.o[1]]],M,no);      // la faccia di fuori fino alla cima del recinto: a scarpa dove il muro è di sostegno
     if(h>HB) F([[a.o[0],HB,a.o[1]],[b.o[0],HB,b.o[1]],[b.o[0],h,b.o[1]],[a.o[0],h,a.o[1]]],M,no);      // sopra, dove si appoggiano i portici, verticale
@@ -2648,6 +2650,7 @@ function areaCapitolina(B){
     else if(hp<h) F([[a.i[0],hp,a.i[1]],[a.o[0],hp,a.o[1]],[a.o[0],h,a.o[1]],[a.i[0],h,a.i[1]]],M,[-a.u[0],0,-a.u[1]]);      // il salto della cima, verso il tratto più basso
     if(hn==null) testa(b,BI[k+1],BO[k+1],h,[a.u[0],0,a.u[1]]);
     else if(hn<h) F([[b.i[0],hn,b.i[1]],[b.o[0],hn,b.o[1]],[b.o[0],h,b.o[1]],[b.i[0],h,b.i[1]]],M,[a.u[0],0,a.u[1]]); }
+  B.lt=LT0;
   /* la porta: due pilastri di travertino ai capi del varco, alti 1,5 m più del muro */
   [[AC_VIA+AC_LUCE,1],[AC_VIA-AC_LUCE,-1]].forEach(function(g){ var x=g[0]+g[1]*.11, z=AC_ZF, m=Math.min(hs(x-.13,z-.15),hs(x+.13,z-.15),hs(x-.13,z+.15),hs(x+.13,z+.15))-.05;
     B.scatola(.22,HG-m,.28,x,m,z,TRAV); });

@@ -1560,3 +1560,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Dove guardare**: dal Foro e da sud a 60 m sul colle (300 e 800); dall'alto sulla fronte e sulla porta; da terra sul clivo davanti alla porta; da 5 m dal muro della fronte (i filari); dentro dietro il tempio verso i portici nel 550, 650, 700 e 800.
 - **Non a posto**: il terreno non è toccato: da dentro la porta l'area resta un pendio 7-9 m sotto la cima del muro (1285); la scarpa (1 su 8) è una scelta e da lontano si vede poco (1286); i filari disegnati sono alti il doppio di quelli veri (1288); il giallo del lato est è una scelta mia fuori dalla consegna (1287).
 - **Non provato**: telefono vero, notte, le vedute dietro `?fronti=tutte`, il lato est al sole da fuori, la scarpa sul lato ovest e sul retro (1291).
+
+## 189. L'area Capitolina, filari di 29 cm sul lato sud (13 dicembre, vuoti, passo 5g)
+
+- **Che cosa è cambiato**: sul lato sud del recinto (la fronte davanti al tempio e i due tratti obliqui ai suoi capi) i filari dei blocchi sono alti 29 cm e i blocchi lunghi circa 60 cm, come nel tratto della Casa Tarpea (Mazzei, scheda 65E); gli altri lati restano coi filari comuni di 60 cm. Nessun peso in più. Una frase nuova in scheda.
+- **Dove guardare**: da 5-15 m davanti alla fronte, nel 300 e nell'800 (camera bassa sul pendio sotto la porta); i due spigoli dove la fronte obliqua incontra i lati est e ovest; poi allontanarsi fino a 30 m.
+- **Non a posto**: ai due spigoli le due tessiture si incontrano senza raccordo (1293); da 30 m i filari fini quasi spariscono e il lato sud sembra più liscio degli altri (1294); i pilastri di travertino della porta hanno ancora i conci grandi accanto al muro fine.
+- **Non provato**: telefono vero, tremolio in movimento, notte, 852, gradini di qualità diversi da «media» (1295).

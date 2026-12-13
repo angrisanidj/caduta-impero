@@ -308,7 +308,7 @@ var SAP_DICH='uniform float uSapQ; uniform vec3 uSapCol;', SAP_TINTA='diffuseCol
 var CONCI_T=[
   'if(vTipo<0.5 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);',
   '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);',      // il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
-  '  vec2 sC=mix(vec2(0.36,0.18)*CK,vec2(0.042,0.0058),mtC);',      // il concio o il mattone, in unità (10 m)
+  '  vec2 sC=mix(vec2(0.36,0.18)*CK*(1.0-0.51667*step(0.1,vTipo)),vec2(0.042,0.0058),mtC);',      // il concio o il mattone, in unità (10 m); 13 dicembre 2026 (vuoti, passo 5g): le facce col tipo 0,2 (B.lt=.2, oggi solo il lato sud del recinto dell'area Capitolina) hanno i conci a 0,4833 della misura: filari di 0,29 m e blocchi di 0,58 m coi conci di 1,2 x 0,6 (Mazzei 2019, scheda 65E); il tipo 0,2 vale 0 dappertutto (vTipo<0,5; Math.round in JS)
   '  float fwC=mix(max(fwidth(qC.x),fwidth(qC.y)),fwidth(qC.y),mtC)*0.18/sC.y; float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.05,0.06,mtC),fwC))*KF;',      // pieno sopra i 15 pixel per filare, niente sotto i 3,6; i filari di mattoni (righe quasi orizzontali) contano solo il passo in verticale, pieni sopra i 6 pixel e spenti sotto i 3
   '  if(vicC>0.0){ vec2 gC=qC/sC; gC.x+=mix(0.5*floor(gC.y),fract(sin(floor(gC.y)*78.233)*43758.5453),mtC); vec2 fC=abs(fract(gC)-0.5);',
   '    float dG=min((0.5-fC.x)*sC.x,(0.5-fC.y)*sC.y)*0.18/sC.y; float jC=mix(0.006,0.022,mtC);',      // distanza dal giunto, in diciottesimi del filare; il giunto (metà): 2 cm fra i conci, 0,7 cm fra i mattoni
