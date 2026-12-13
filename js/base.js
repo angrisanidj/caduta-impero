@@ -1835,8 +1835,9 @@ var PC_SALE=1/42, PC_SCENDE=1/35, PC_PAVIMENTO=1/24, PC_LUNGO=.045, PC_N=90, PC_
 var SENZA_AO=/[?&]ao=0/.test(location.search), FIRMA='';      // ?ao=0 spegne l'occlusione d'ambiente (per le prove: le righe orizzontali dell'iPhone, 25 novembre 2026)
 try{ FIRMA=[screen.width,screen.height,Math.round((window.devicePixelRatio||1)*100)].join('x')+(PC_Q?'-'+PC_REGOLA:'')+'-s5'; }catch(e){}      // -s5 (28 novembre 2026, quinto giro): i gradini ricordati prima della scala adattiva erano scelti nel 235 senza margine per i secoli tardi: si rimisura      // sul PC la firma porta la versione della regola: i gradini ricordati con la regola dei telefoni (fino al 25 novembre 2026) non valgono più
 var P_DEF=PC_Q?2:(piccolo||TOCCO_Q)?1:2, qScelta=null, qUrl=(/[?&]qualita=(bassa|telefono|media|alta|massima)/.exec(location.search)||[])[1], memAuto=null;      // senza misura: «telefono» sui dispositivi al tocco e sugli schermi piccoli, «media» sul PC
-try{ var qMem=localStorage.getItem('rm-qualita'); if(NOMI_Q.indexOf(qMem)>=0){ qScelta=qMem; var dm=+localStorage.getItem('rm-qualita-dens'); if(dm>0) densMano=dm; }
-  var ma=JSON.parse(localStorage.getItem('rm-qualita-auto')||'null'), et=ma?Date.now()-ma.t:-1; if(ma && NOMI_Q.indexOf(ma.g)>=0 && ma.s===FIRMA && et>=0 && et<7*864e5) memAuto=ma; }catch(e){}
+var TEL_DEF=!PC_Q && (piccolo||TOCCO_Q);      // 13 dicembre 2026 (l'utente: «da mobile la versione automatica sia impostata su telefono di default. Con la possibilità ovviamente di cambiare»): sui telefoni, e su ogni dispositivo al tocco o a schermo piccolo, chi non ha mai scelto parte da «telefono» FISSO, non dall'automatica che sale e scende; col bottone «Qualità» si cambia come prima, e chi sceglie «automatica» la ritrova alla visita dopo (in 'rm-qualita' resta scritto 'auto')
+try{ var qMem=localStorage.getItem('rm-qualita'); if(NOMI_Q.indexOf(qMem)>=0){ qScelta=qMem; var dm=+localStorage.getItem('rm-qualita-dens'); if(dm>0) densMano=dm; } else if(TEL_DEF && qMem!=='auto') qScelta='telefono';
+  var ma=JSON.parse(localStorage.getItem('rm-qualita-auto')||'null'), et=ma?Date.now()-ma.t:-1; if(ma && NOMI_Q.indexOf(ma.g)>=0 && ma.s===FIRMA && et>=0 && et<7*864e5) memAuto=ma; }catch(e){ if(TEL_DEF && !qScelta) qScelta='telefono'; }
 if(qUrl){ qScelta=qUrl; var dU=+((/[?&]dens=([\d.]+)/.exec(location.search)||[])[1]); densMano=dU>0?dU:null; }      // ?qualita=massima&dens=2 per le prove
 var NS=SCALA.length, ND=DPASSI.length-1, TOP=NS-1+ND;      // in automatica la scala continua dopo «massima» con i passi della densità: posizioni da 0 a TOP
 function posDi(nome){ return SCALA.indexOf(NOMI_Q.indexOf(nome)); }
@@ -1977,7 +1978,7 @@ RM.qualita={ nomi:NOMI_Q, scala:SCALA.map(function(g){ return NOMI_Q[g]; }), gra
   quando:function(fn){ alta.ascoltatori.push(fn); },
   /* scegli(nome, densità): un gradino a mano; la densità (dalla prova, «Usa questo gradino») è facoltativa, senza vale il tetto del gradino (RM.QUALITA.dens) */
   scegli:function(nome,dens){ qScelta=NOMI_Q.indexOf(nome)>=0?nome:null; densMano=(qScelta && dens>0)?dens:null;
-    try{ if(qScelta) localStorage.setItem('rm-qualita',qScelta); else localStorage.removeItem('rm-qualita'); if(densMano) localStorage.setItem('rm-qualita-dens',String(densMano)); else localStorage.removeItem('rm-qualita-dens'); }catch(e){}
+    try{ if(qScelta) localStorage.setItem('rm-qualita',qScelta); else if(TEL_DEF) localStorage.setItem('rm-qualita','auto'); else localStorage.removeItem('rm-qualita'); if(densMano) localStorage.setItem('rm-qualita-dens',String(densMano)); else localStorage.removeItem('rm-qualita-dens'); }catch(e){}
     altaAdatta=!fermo && !qScelta && !provaQ; riparti();
     var pa=qScelta?posDi(qScelta):memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF; if(!qScelta && !memAuto){ avvio.fatta=false; avvio.primo=0; avvio.scese=0; avvio.carico=0; avvio.f.length=0; }      // tornando ad «automatica» senza un gradino ricordato si rimisura
     alta.partenza=Math.min(pa,NS-1); mettiAlta(pa,'scelta'); applicaQ(); },
