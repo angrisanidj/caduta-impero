@@ -275,8 +275,22 @@ L'utente ha portato un archivio di SOLI RIMANDI preparato dal suo altro agente (
 - **Stanford, frammento 499**: il pannello rifiuta il sito (navigazione negata), non aggirato. La scheda dell'altro agente dice scala a più rampe e tempio rivolto verso l'interno del pianoro: NON verificato da me.
 - **Figure di Mura Sommella e di Reusser**: servono l'accesso dell'utente ad Academia nel pannello (entra lui, apre la p. 368, io guardo lo schermo).
 
+### Figura 19 di Mura Sommella, GUARDATA (13 dicembre 2026, ore 16:30)
+
+L'utente ha scaricato il PDF dal suo conto Academia; copia fuori dal repository in `src/prove/fonti-utente/capitolina-mura-sommella/` (`mura-sommella-2009.pdf`; le 26 immagini estratte in `figure/` con `src/prove/estrai-jpg-pdf.py`; la figura 19 è `img-20-obj238.jpg`, 662 x 695 punti). NON va in pagina né nel repository.
+
+Che cosa mostra (guardata una volta, a occhio, SENZA riporto sulla scena):
+- Base: una carta catastale di oggi con le quote (Palazzo Caffarelli, il cortile del Palazzo dei Conservatori, in alto a destra il disegno della piazza del Campidoglio, a sinistra la scritta «TEATRO», cioè via del Teatro di Marcello). Nessuna barra di scala e nessuna freccia del nord visibili nel ritaglio.
+- Il tempio: un rettangolo grigio con le colonne a punti e le tre celle con le ali, col lato lungo di circa 282 punti e il corto di circa 203 (rapporto 1,39; 74 x 54 m dà 1,37): è la platea di 74 x 54 m. Ne viene una scala di circa 0,26 m per punto (l'immagine copre circa 175 x 183 m). Se il nord è in alto, l'asse lungo è girato di circa 25° dalla verticale, con la fronte verso sud-sud-est.
+- Il perimetro dell'area: una linea grigia spezzata, IRREGOLARE, molto più larga del tempio. A occhio va da un vertice in alto (a nord del tempio) giù lungo il lato ovest, a 10-20 m dal fianco del tempio, fino al fondo dell'immagine, gira a sud a 40-50 m dalla fronte e risale a est fino oltre il cortile dei Conservatori; in tutto circa 150 m da est a ovest e altrettanti da nord a sud. È dunque più grande della nostra proposta di 1,21 ettari, soprattutto a est e a sud. NUMERI A OCCHIO: valgono solo per dire che non tornano con la proposta, non per costruire.
+- Scritte sulla pianta: «fores Capitolii» a sud-est del tempio, dove arriva il «clivus capitolinus»; più a est un secondo tratto in salita («clivus pre capitolinus», lettura incerta) e «Porta Stercoraria / Fortuna Primigenia ?» col punto interrogativo dell'autrice; tratti neri spessi lungo il perimetro (resti veri di muro?) e fasce a righe a est.
+- Non mostra: portici, tempietti, altari, il muro del temenos distinto dai muri di sostegno.
+
+Da fare prima di usarla: riportarla sulla scena con punti di oggi (spigoli di Palazzo Caffarelli e del cortile dei Conservatori da OpenStreetMap, spigoli della platea) e dire lo scarto; poi leggere i vertici del perimetro e confrontarli con la sezione 6. Le altre figure utili (8-9 il «muro romano», 14 la platea con le misure, 20 la sezione) NON sono state guardate.
+
 ### Che cosa cambia per chi costruisce
 
+- La figura 19 dà un perimetro più grande della proposta della sezione 6: la proposta va rivista DOPO il riporto, non prima.
 - Nulla di misurato in più: la proposta della sezione 6 (recinto di 1,21 ettari) resta l'unica con numeri, e resta proposta.
 - Una conferma di metodo: recinto sacro (muro del temenos) e muri di sostegno dei pendii sono due cose diverse, da tenere distinte nel modello.
 - Per gli anni tardi (riserva 1153) due frasi sole, tutte e due moderne e senza data: parti della cima perse per frane («probabilmente in età medioevale» per Mura Sommella), fondazioni spogliate nel Cinquecento. Nessuna fonte letta dà il recinto o i portici caduti a una data: non si disegnano crolli datati del recinto.
