@@ -296,3 +296,183 @@ Da fare prima di usarla: riportarla sulla scena con punti di oggi (spigoli di Pa
 - Per gli anni tardi (riserva 1153) due frasi sole, tutte e due moderne e senza data: parti della cima perse per frane («probabilmente in età medioevale» per Mura Sommella), fondazioni spogliate nel Cinquecento. Nessuna fonte letta dà il recinto o i portici caduti a una data: non si disegnano crolli datati del recinto.
 - Fonti nuove da cercare, in ordine: fig. 19 di Mura Sommella; Reusser 1993, figg. 3, 4, 6 (pp. 33-36) e fig. 107 (p. 199); Mura Sommella e altri, *BullCom* CII (2001), pp. 263-364 (scavi del Giardino Romano); Rodríguez Almeida, *Bollettino di Archeologia* 8 (1991), pp. 33-44, fig. 4; Häuber e Schütz 2006; la tesi di P. Mazzei se pubblicata nei supplementi del *BullCom*.
 
+## Riporto della figura 19 di Mura Sommella sulla scena (13 dicembre 2026)
+
+Subagente di sola misura, consegna `src/prove/consegne/consegna-vuoti-5c-area-capitolina-figura19.md`, commit di partenza `3fc98f9`. Nessun file servito toccato. Lavoro in `src/prove/gvuoti/p8/` (fuori dal repository): `script/` (strumenti), `img/` (ingrandimenti con la griglia, maschere, sovrapposizioni), `testo-ms2009.txt` (testo del PDF estratto con pdftotext), `punti.json`, `soluzioni.json`, `trasf-smusso.json`, `conti.txt` (tutti i numeri di questa sezione). Il PDF e i suoi ritagli restano fuori dal repository.
+
+Metodo, con due scarti dalla consegna, detti qui: (1) gli ingrandimenti con la griglia li ho fatti con Python (PIL) invece che con una pagina HTML fotografata da Edge: stesso risultato, nessun processo in più; (2) i punti moderni NON sono sei punti sparsi: la base catastale ha pochi edifici che OpenStreetMap disegna (Palazzo Caffarelli sta tutto sotto il grigio del tempio, piazza del Campidoglio esce dal riquadro), e l'unico edificio OSM ben riconoscibile sulla figura è il PALAZZO DEI CONSERVATORI, col suo cortile. Ho quindi trovato prima la similitudine che porta TUTTI gli spigoli degli edifici OSM del riquadro sulle linee nere del catasto (distanza media 2,2 punti, cioè 0,6 m: `script/smusso.py`), poi ho letto sulla figura sette spigoli dei Conservatori (angolo sud, angolo est, un punto della facciata sud-ovest, i quattro angoli del cortile, che sulla figura è il quadrato coi vialetti in diagonale) e ho rifatto i minimi quadrati su quelli. OSM da `src/prove/gvuoti/p7/osm-cap.json` (estratto dell'interfaccia 0.6 già scaricato nel passo 5a); nessuna richiesta nuova in rete.
+
+### Che cosa mostra la figura (guardata ingrandita, con la griglia e con la maschera dei grigi `img/grigi.png`)
+
+- Didascalia (p. 368, letta nel testo del PDF): «L'area capitolina con la nuova pianta del tempio (rielab. di G. Foglia su base inedita di P. Mazzei)». Il testo (pp. 341-342) dice che la pianta di Mazzei «ricostituisce lo spazio andato perduto con i crolli della rupe, verificatisi probabilmente in età medioevale» e distingue le fondazioni del tempio dai muri di sostruzione della rupe Tarpea («analemmata» di Dionigi). È dunque, per ammissione dell'autrice, una RICOSTRUZIONE del perimetro, non un rilievo; il lavoro di Mazzei è detto inedito (nota 44).
+- Nessuna legenda, nessuna barra di scala, nessuna freccia del nord nell'immagine. La scala l'ho trovata dai Conservatori (0,259 m per punto) e CONTROLLA con la platea: con quella scala il rettangolo grigio misura 54,3-56,3 x 75,1-76,5 m, cioè la platea di 74 x 54 m del testo entro il 2-3%. Il nord della figura è girato di circa 3,4° rispetto al nord vero.
+- Il tempio: rettangolo grigio con le colonne su tutti e quattro i lati (la «nuova pianta» periptera di Mura Sommella e Foglia, ipotesi dell'autrice) e le tre celle; fronte verso sud-sud-est.
+- Il perimetro: una fascia grigia (più chiara del tempio) che fa un giro attorno al tempio. Ho letto quattro tratti:
+  - NORD: una fascia spessa quasi diritta da sopra il tempio fino a un blocco nero all'angolo in alto a destra (vicino all'orlo sud della piazza del Campidoglio);
+  - EST: dal blocco nero la fascia scende lungo il bordo destro dell'immagine; il riquadro la TAGLIA: non so se il lato est vero è lì o più in là;
+  - SUD: una linea da sud-ovest a nord-est che passa sotto la scritta «fores Capitolii», a cui arriva da sud-est il «clivus capitolinus»;
+  - OVEST: una linea lungo l'orlo ovest, che a nord-ovest diventa un tratto nero spesso (resto di muro?) e a sud esce dal bordo in basso dell'immagine (anche qui il riquadro taglia l'angolo sud-ovest).
+- Una SECONDA linea grigia, sottile, corre dentro il perimetro a est del tempio, parallela al suo fianco, da nord fino alla linea sud: la chiamo «linea interna».
+- Tratti neri spessi: a nord-ovest (due segmenti), il blocco a nord-est, e lungo il lato est fuori dal perimetro interno (presso «Porta Stercoraria / Fortuna Primigenia ?» e «clivus pre capitolinus», lettura incerta): li leggo come resti di muro visti, ma senza legenda NON è sicuro.
+- Fasce a righe (tratteggio) a nord-est del cortile dei Conservatori: non so che cosa siano (resti? sostruzioni?).
+- Non mostra: portici, tempietti, altari, porte disegnate (le «fores» sono solo una scritta), quote dell'area.
+
+### Punti di controllo e tre soluzioni (figura → scena; scarto in metri)
+
+| punto | figura (punti) | scena (x; z) | scarto, sol. «moderni» | scarto, sol. «tutti» | scarto, sol. «tempio» |
+|---|---|---|---|---|---|
+| Conservatori, angolo sud (OSM v3) | (482; 265) | (−22,04; −1,51) | 0,4 | 2,9 | 15,6 |
+| Conservatori, cortile (v9) | (428; 123) | (−23,70; −5,08) | 0,0 | 2,6 | 16,0 |
+| Conservatori, cortile (v10) | (460; 91) | (−22,94; −5,95) | 0,2 | 2,4 | 17,3 |
+| Conservatori, cortile (v11) | (511; 142) | (−21,54; −4,73) | 0,2 | 2,3 | 17,8 |
+| Conservatori, cortile (v12) | (454; 200) | (−22,92; −3,15) | 0,2 | 2,5 | 15,2 |
+| Conservatori, facciata sud-ovest (v2) | (441; 222) | (−23,23; −2,54) | 0,2 | 2,4 | 14,4 |
+| Conservatori, angolo est (v6) | (612; 131) | (−18,91; −5,13) | 0,4 | 2,3 | 21,2 |
+| platea, fronte est ↔ basamento del modello | (398; 388) | (−25,14; 1,43) | 11,5 | 10,1 | 3,0 |
+| platea, fronte ovest ↔ modello | (198; 472) | (−29,88; 4,01) | 8,2 | 7,0 | 3,4 |
+| platea, retro ovest ↔ modello | (82; 201) | (−32,86; −1,43) | 11,4 | 9,6 | 4,1 |
+| platea, retro est ↔ modello | (277; 125) | (−28,12; −4,01) | 9,3 | 7,2 | 4,0 |
+
+- **«moderni»** (solo i sette punti dei Conservatori): 0,2594 m per punto, rotazione −3,44°, scarto medio 0,23 m, massimo 0,43. ATTENZIONE: i sette punti li ho letti DOPO l'adattamento sugli spigoli, quindi lo scarto dice solo che la lettura è coerente; la misura indipendente è la distanza media di tutti gli spigoli OSM dalle linee del catasto, 0,6 m, più l'errore di OSM, che non conosco. Tutti i punti stanno su un edificio di circa 60 m: la rotazione è sicura a circa 1-2° (il cortile è un quadrato di 19 x 21 m), cioè i vertici più lontani del perimetro (100-130 m) possono stare 2-4 m fuori.
+- **«tutti»** (sette moderni più i quattro spigoli del basamento del modello): 0,2615 m per punto, −3,67°, medio 4,66 m, massimo 10,1. Supera 3 m: il «punto sbagliato» non è un punto, è il BASAMENTO DEL MODELLO, che non coincide con la platea della figura (sotto).
+- **«tempio»** (i quattro spigoli): 0,2265 m per punto, −5,45°, medio 3,62, massimo 4,07: la scala è sbagliata del 13% perché la platea della figura è lunga 75 m e il basamento del modello 62. Con i soli due spigoli della fronte: 0,2489 m per punto, −5,87°, e i Conservatori cadono 13-16 m fuori. Non vale.
+- Vale la soluzione **«moderni»**; tutti i numeri qui sotto sono con quella (con «tutti» cambiano di 0,2-0,4 unità: `conti.txt`).
+
+**Il tempio della figura rispetto al modello** (riferimento del tempio del modello, lx verso est, lz verso la fronte, unità di 10 m): fronte est (3,45; 3,97), fronte ovest (−2,17; 3,73), retro ovest (−1,90; −3,91), retro est (3,52; −3,54), contro ±2,7 e ±3,1 del modello. Cioè: la platea di Mazzei e Foglia sta 5-8 m più a est del basamento del modello, è lunga 13 m di più (6-9 m oltre la fronte, 4-8 m oltre il retro) e girata di circa 3-4°. La larghezza (54 m) torna. La vetrina OSM coi resti antichi (sezione 3.1) sta a 3,9 m dall'angolo sud-est della figura e a 4,3 m da quello del modello: non decide. NON propongo di spostare il tempio: la figura è una «nuova pianta» dell'autrice e la differenza è da guardare con la fig. 14 (platea con le misure) e con un rilievo vero.
+
+### Vertici del perimetro sulla scena
+
+Incertezza: lettura dei vertici sulla figura ±3 punti (±0,8 m) per le fasce nette, ±6 punti dove la fascia sbiadisce; più 2-4 m ai vertici lontani per la rotazione. In tutto ±2 m vicino ai Conservatori, ±4-5 m agli angoli sud-ovest e nord-ovest.
+
+| tratto | vertice | figura (punti) | scena (x; z) | riferimento (lx; lz) |
+|---|---|---|---|---|
+| nord | N1 (nord-ovest, fine del tratto nero) | (198; 92) | (−29,71; −5,53) | (2,03; −5,19) |
+| nord | N2 | (250; 62) | (−28,41; −6,39) | (3,58; −5,32) |
+| nord | N3 | (300; 50) | (−27,13; −6,77) | (4,89; −5,05) |
+| nord | N4 | (400; 49) | (−24,54; −6,96) | (7,25; −3,97) |
+| nord | N5 | (500; 48) | (−21,95; −7,14) | (9,60; −2,89) |
+| nord | N6 (blocco nero) | (625; 45) | (−18,72; −7,41) | (12,57; −1,58) |
+| est (bordo del riquadro) | E1 | (650; 50) | (−18,07; −7,32) | (13,10; −1,18) |
+| est (bordo del riquadro) | E2 | (650; 300) | (−17,68; −0,85) | (10,34; 4,69) |
+| est (bordo del riquadro) | E3 | (650; 500) | (−17,37; 4,33) | (8,13; 9,38) |
+| sud | S1 | (620; 510) | (−18,13; 4,64) | (7,32; 9,28) |
+| sud | S2 | (500; 550) | (−21,17; 5,86) | (4,06; 8,90) |
+| sud | S3, sotto «fores Capitolii» | (395; 575) | (−23,85; 6,67) | (1,32; 8,32) |
+| sud | S4 | (340; 590) | (−25,25; 7,15) | (−0,14; 8,07) |
+| sud | S5 | (260; 630) | (−27,26; 8,31) | (−2,46; 8,12) |
+| sud | S6 | (150; 680) | (−30,03; 9,77) | (−5,59; 8,08) |
+| sud-ovest (bordo in basso) | S7 | (120; 695) | (−30,79; 10,21) | (−6,46; 8,10) |
+| ovest | O1 | (95; 625) | (−31,54; 8,43) | (−6,28; 6,18) |
+| ovest | O2 | (52; 500) | (−32,85; 5,26) | (−5,90; 2,77) |
+| ovest | O3 | (50; 380) | (−33,09; 2,16) | (−4,62; −0,07) |
+| ovest | O4 | (60; 250) | (−33,03; −1,22) | (−2,95; −3,01) |
+| ovest | O5 | (75; 165) | (−32,78; −3,45) | (−1,66; −4,84) |
+| nord-ovest (tratto nero) | O6 | (145; 128) | (−31,02; −4,51) | (0,39; −4,93) |
+| linea interna | I1 | (300; 103) | (−27,05; −5,40) | (4,30; −3,81) |
+| linea interna | I2 | (450; 125) | (−23,13; −5,07) | (7,58; −1,63) |
+| linea interna | I3 | (500; 280) | (−21,59; −1,13) | (7,04; 2,56) |
+| linea interna | I4 | (575; 440) | (−19,40; 2,90) | (7,03; 7,14) |
+| linea interna | I5, sulla linea sud | (605; 515) | (−18,51; 4,79) | (6,91; 9,23) |
+
+(Tutti i vertici letti, 41, stanno in `conti.txt`; qui ne riporto uno su due dove la linea è diritta.)
+
+Aree e misure:
+- **perimetro esterno** (nord, bordo est del riquadro, sud, ovest): **2,07 ha**, lx da −6,5 a 13,1, lz da −5,3 a 9,4: circa 195 m da ovest a est (in diagonale) e 145 m da nord a sud. È un MINIMO a est e a sud-ovest, dove il riquadro taglia.
+- **perimetro con la linea interna come lato est**: **1,57 ha**, lx da −6,5 a 7,6, lz da −5,3 a 9,2: circa 140 x 145 m.
+- La **linea interna** sta a lx 7,0-7,6 per tutta la sua lunghezza (da lz −1,6 a 9,2), cioè 43-49 m dal fianco est del basamento del modello e 35-41 m dal fianco est della platea della figura: È IL MURO EST DI JORDAN («von dem Stylobaten 40 M. entfernt», sezione 1.3), parallelo al tempio, fino alla linea sud. Coincidenza indipendente: Jordan non è la fonte di Mazzei citata in pagina.
+- Le **«fores Capitolii»** sono scritte sulla linea sud a (1,1-1,3; 8,3), 11-13 m a est dell'asse del modello e 21 m più a sud della porta della sezione 6 (0; 6,2). Il clivo della figura arriva da sud-est.
+
+### Confronto
+
+| lato | proposta della sezione 6 | figura 19 | differenza |
+|---|---|---|---|
+| sud (fronte) | lz 6,2 (25 m davanti alla scala, Jordan) | lz 8,1-8,3, porta («fores») a lx 1,2 | 19-21 m più a sud |
+| est | lx 6,7 (Jordan) | linea interna lx 7,0-7,6; perimetro esterno fino a lx 13,1 (e oltre il riquadro?) | interna: 3-9 m più a est; esterna: fino a 64 m più a est |
+| ovest | lx −5,5 | lx −4,6 … −6,5 fra lz −0,1 e 8,1; a nord sale a lx −3,0 … −1,7 | fra −10 e +9 m; a nord-ovest la figura stringe |
+| nord (retro) | lz −4,1 | lz −4,8 … −5,3 | 7-12 m più a nord |
+| area | 1,21 ha | 1,57 ha (con la linea interna) / 2,07 ha (esterno, minimo) | +30% / +71% |
+
+- Con **Jordan**: lato est confermato (linea interna); il davanti NO: Jordan voleva 25 m davanti alla scala e «viel weiter südlich» nulla (Casa Lelli, Casa Tarpea); la figura va 45-50 m oltre la fronte del modello. Mazzei dichiara di ricostruire lo spazio perso con le frane: è la sua ipotesi contro il calcolo di Jordan.
+- Con **Richardson** (sezione 3.1): lato est simile (V10-V11-V1 a lx 4,9-7,4); la figura NON ha la punta sud di Richardson verso la Consolazione (Richardson arriva a lz 14), si ferma a lz 8-9; il retro è simile (Richardson lz −3,9 … −4,5, figura −4,8 … −5,3). Area: Richardson 2,14 ha, figura 1,57-2,07.
+- Con il **modello di oggi**:
+  - zona della voce `giove`: ripiano di 75 m, corona senza case a 99 m. Lati sud e ovest della figura cadono fra 75 e 100 m dal centro, cioè sulla sfumatura, come gli angoli della proposta; l'angolo sud-est con la linea interna (6,9-7,3; 9,2-9,3) sta a 115-118 m, OLTRE la corona: lì potrebbero esserci case del modello (NON controllato: nessuna pagina avviata);
+  - il perimetro esterno a est (lx 8-13) passa sopra la zona dei Conservatori e verso il Tabularium: il Tabularium (voce `tabularium`, x −14,5, z −5,2) sta a lx 15,2, appena fuori dal bordo che vedo; Giunone Moneta e il gruppo `campidoglio` stanno più a nord, fuori;
+  - la piattaforma del 1896 (sezione 6, centro (3,9; 6,1)) sta DENTRO in tutte e due le letture, ora lontana dal bordo (20 m dalla linea sud): l'avvertenza della sezione 6 sul tempietto «sul bordo» cadrebbe;
+  - a nord-ovest la linea ovest passa a lx −2,95, lz −3,0 e a lx −1,7, lz −4,8: TOCCA l'angolo nord-ovest del basamento del modello (−2,7; −3,1). Viene dallo spostamento a est della platea della figura (sopra): col tempio del modello il perimetro a nord-ovest va portato fuori di 5-8 m, o il tempio va riletto;
+  - il clivo Capitolino del modello entra sulla porta della sezione 6 (0; 6,2); con la figura dovrebbe arrivare a (1,2; 8,3): da riprovare in costruzione.
+
+### 6 bis. Tabella per chi costruisce, RIVISTA (PROPOSTA: la sezione 6 resta finché non si decide)
+
+Che cosa cambierebbe, e perché:
+
+| elemento | sezione 6 | proposta rivista | perché |
+|---|---|---|---|
+| lato est | lx 6,7 da lz −4,1 a 6,2 | lx **7,0** da lz −2,5 a **8,5** (la linea interna, accorciata sulla nuova fronte) | Jordan e figura 19 insieme (due fonti indipendenti entro 3-9 m) |
+| fronte | lz 6,2 da lx 6,7 a −5,5 | lz **8,2** da lx 7,0 a −5,5 (diritta: la figura la disegna diritta entro 0,5 unità) | figura 19 (ricostruzione di Mazzei); Jordan voleva 6,2: DIVERGONO, da dire in scheda |
+| porta principale | (0; 6,2) sull'asse | (**0,5**; 8,2): fra l'asse e le «fores» (1,2) | le «fores» della figura sono solo una scritta; il clivo del modello arriva sull'asse; lo scarto di 7 m sta dentro l'incertezza di come la scritta è posata |
+| lato ovest | lx −5,5 | lx −5,5 da lz 8,2 a −1,0, come prima | la figura dà −4,6 … −6,5 in quel tratto: −5,5 sta in mezzo |
+| retro | (−5,5; −1,0) → (−2,2; −4,1) → (6,7; −4,1) | (−5,5; −1,0) → (**−3,6**; −4,0) → (**−1,0**; **−4,9**) → (**7,0**; −2,5) | figura 19 (retro a −4,8 … −5,3, nord-est verso N4); smusso a nord-ovest portato fuori dal basamento del modello di almeno 9 m |
+| area | 1,21 ha | circa **1,5 ha** | |
+| lato est esterno fino a lx 13 | — | NON costruire | il riquadro lo taglia, la fascia nord attraversa i Conservatori e la piazza: non so se è recinto, sostruzione dell'Asylum o altro (nessuna legenda) |
+| tempietto del 1896 | sul bordo della fronte | dentro, a 20 m dalla fronte | conseguenza della fronte nuova |
+
+Peso: un muro di circa 470 m invece di 430; il resto come nella sezione 6. Prima di costruire: contare le case sotto l'angolo sud-est (oltre la corona di 99 m) e provare il clivo.
+
+### Che cosa resta ipotesi e va detto in pagina
+
+- Il perimetro è una RICOSTRUZIONE di Paola Mazzei (inedita) rielaborata da Foglia, «che ricostituisce lo spazio andato perduto con i crolli della rupe»: in scheda va detto così, con la divergenza da Jordan sul davanti.
+- Solo il lato est ha due fonti indipendenti (Jordan dai resti, figura 19).
+- La porta: posto dalla scritta della figura e dalle fonti antiche (Platner, Richardson); forma a schema.
+- La platea della figura (74 m, colonne sui quattro lati) è la tesi dell'autrice; il modello resta col basamento di 62 m.
+
+### Buchi
+
+1. Nessuna legenda: non so quali tratti siano resti visti e quali ricostruiti (i tratti neri spessi li leggo come resti, senza certezza).
+2. Il riquadro taglia il lato est e l'angolo sud-ovest: forme e area vere non lette. La figura intera nel PDF ha la stessa estensione (l'immagine estratta è tutta la figura? NON verificato contro la pagina 368 impaginata).
+3. La fascia spessa a nord e il lato est esterno: recinto o altro? Non risolto.
+4. Punti moderni su un solo edificio: rotazione sicura a 1-2°.
+5. Spostamento a est (5-8 m) e lunghezza (75 m) della platea della figura rispetto al modello: non risolto; serve la fig. 14.
+6. **Figure 8-9, 14 e 20 NON guardate** (finito il tempo). Dal testo letto: fig. 20 è la sezione stratigrafica lungo le fondazioni del peristilio est, e il testo (p. 344) dice che il piano dell'area stava «forse» più di 4 m sotto lo stilobate: è la prima stima di quota dell'area da uno scavo, e conferma il dislivello di circa 5 m di Jordan (sezione 2, «Quote»). Le immagini corrispondenti in `figure/` probabilmente sono `img-09`, `img-10` (figg. 8-9), `img-15` (fig. 14), `img-21` (fig. 20): numerazione spostata di uno come per la 19, NON verificato.
+7. Case del modello sotto l'angolo sud-est e posto del clivo: non provati (nessuna pagina avviata).
+
+### Controllo a campione della sessione principale (13 dicembre 2026, sera)
+
+- Guardata la sovrapposizione `src/prove/gvuoti/p8/img/osmfig.png`: gli spigoli OSM del Palazzo dei Conservatori cadono sulle linee del catasto della figura, cortile compreso.
+- Rifatti a mano due conti: la platea grigia con 0,2594 m per punto misura 56,3 x 76,5 m (dai quattro spigoli della tabella); la distanza fra due punti dei Conservatori (angolo sud e cortile v10) è 45,5 m sulla figura e 45,3 m sulla scena.
+- Sugli stessi due punti la rotazione viene 4,3° invece di 3,44°: sta dentro l'incertezza di 1-2° dichiarata, e la conferma.
+- Le righe aggiunte a `src/design/riserve.md` con uno script (regola violata, detta nel rapporto) sono state rilette una per una: otto righe in coda, nessuna tolta, codifica e fine riga a posto.
+
+## Voce «Area Capitolina» del LTUR, LETTA (13 dicembre 2026, sera, sessione principale)
+
+**Fonte.** Ch. Reusser, «Area Capitolina», in E. M. Steinby (a cura di), *Lexicon Topographicum Urbis Romae* I (1993), pp. 114-117. Letta per intero dallo strato di testo della copia in rete (archive.org, `steinby-eva-margareta-ltur-i-a-c.-parte-1`, pagina «Full text»), dal pannello del browser, senza scaricarla. Il rimando l'ha dato l'altro agente dell'utente (archivio `src/prove/fonti-altro-agente-integrazione-20261213/`, soli rimandi); i suoi numeri li ho ricontrollati sul testo e tornano. Le FIGURE che la voce cita (62-66, 129, 150-151) NON sono nel testo e NON sono state guardate. Il testo è tedesco; le traduzioni sono mie.
+
+**Che cosa dice, punto per punto.**
+
+1. *Che cos'è.* L'«area» è lo spazio libero attorno al tempio di Giove, nato da riempimenti, muri di sostegno e sostruzioni dall'età tardo-arcaica; ampliamenti nel 388 e nel 189 a.C. (Livio 6, 4, 12 e 38, 28, 3); l'ultimo grande ampliamento sembra di Domiziano, nella zona della Tesoreria comunale (Tacito, *Storie* 3, 74), dove forse stava il tempio di Giove Custode.
+2. *Nessun recinto rettangolare interno.* Contro l'idea di un temenos rettangolare chiuso da alti muri subito attorno al tempio, oggi prevale che l'area sia tutta la superficie irregolare attorno al tempio, ingrandita dai muri di sostegno. I resti lo confermano: mancano indizi di un muro interno («Es fehlen Hinweise auf eine innere Temenosmauer»); fondazioni e muri noti stanno quasi alla stessa quota.
+3. *Quota.* Circa 46-47 m sul mare, ma manca una misura esatta: vale per il riempimento in calcestruzzo nella zona della Tesoreria comunale, per la fondazione quadrangolare davanti allo spigolo sud-est del tempio, per il resto di fondazione presso il «portico del Vignola» e per i muri nella zona dell'ex ospedale tedesco.
+4. *Podio del tempio.* Alto circa 4-5 m sopra quel piano (lo si riconosce sulla coppa di Tiberio da Boscoreale).
+5. *Confini e misura.* I confini seguivano la forma del colle, soprattutto i fianchi ripidi; il tracciato esatto, cambiato nel tempo, oggi si può determinare solo per approssimazione. Superficie circa 1,5-2 ettari, di cui 0,33 del podio.
+6. *Muro e portici.* Un muro chiudeva l'area; sul lato interno, dalla metà del II secolo a.C., gli si appoggiavano IN PARTE dei portici (Velleio 2, 1, 2 e 2, 3, 1; Diodoro 34/35, 28a e Tacito, *Storie* 3, 71, 4: portici dietro e accanto al tempio; Svetonio, *Cesare* 10: portici provvisori). Il muro a blocchi con lesene, trabeazione e gruppi di animali accanto al tempio sul rilievo di Marco Aurelio «forse» è uno di questi portici. I «muri» dei diplomi militari CIL XVI 20 e 26 sono probabilmente il muro di cinta. Lo stesso muro compare sui frammenti della pianta marmorea attribuiti al Campidoglio (31 abc e 31 ii) e, con una porta, sotto il podio sulla coppa di Boscoreale.
+7. *Accessi.* (a) Il clivo Capitolino, l'accesso carrabile principale: dal tempio di Saturno sale con pendenza costante di circa il 15%, con una curva dolce verso ovest, e dopo una svolta stretta sbocca nell'area DI FRONTE alla facciata del tempio. (b) I gradini sopra il fornice Calpurnio (Orosio 5, 9, 2): posto ignoto. (c) Una scala a ovest del colle, all'altezza del tempio di Bellona (?): resti visti nel Cinquecento. (d) Una seconda strada lastricata repubblicana dal Tabularium all'area, nella zona della Tesoreria comunale: in età imperiale NON esisteva più. (e) Un accesso sul margine sud-ovest, sopra il Foro Olitorio, noto dalla pianta marmorea (31 abc e 31 ii): una grande scalinata doppia con un arco, che porta a uno spazio libero cinto da muri con due templi non identificati. Le porte dell'area sono nominate da Tacito (*Storie* 3, 71, 2) e Svetonio (*Augusto* 94, 9).
+8. *Che cosa c'era dentro.* Templi noti dalle fonti: Giove Feretrio, Fides, Mens, Venere Ericina, Ops, Giove Tonante (vicinissimo allo sbocco del clivo: Cassio Dione 54, 4), Marte Ultore, Giove Custode. NESSUNO, tranne il tempio di Fides, è provato dagli scavi. Archi all'ingresso (il fornice del 190 a.C. allo sbocco del clivo; due archi accanto all'ingresso in CIL XVI 20). Una trentina di statue di dèi, 25 ritratti, 10 gruppi, 5 trofei nominati dalle fonti.
+9. *Resti.* Tranne le fondazioni del tempio, pochissimi: pozzi, un canale di tufo, una fondazione in calcestruzzo all'estremo ovest del «portico del Vignola», un tratto di muro di blocchi di peperino PARALLELO ALLA FACCIATA del tempio nella metà sud-ovest dell'area. La metà sud del colle (Monte Caprino) fu cava di pietra fino al Cinquecento.
+
+**Che cosa NON dice.** Nessuna misura dei lati, nessuna distanza dal tempio, nessuna altezza del muro. Per gli anni tardi nomina solo l'incendio sotto Commodo (biblioteca) e un «auditorium» dal Codice Teodosiano 14, 9, 3, che la voce mette sul Campidoglio di Roma (NON letto: da verificare prima di usarlo). Nulla sul 455 né dopo: la riserva 1153 resta aperta.
+
+**Confronto col riporto della figura 19 (sezione sopra).**
+
+- La forchetta di Reusser, 1,5-2 ettari, coincide con le due letture della figura: 1,57 ettari (con la linea interna come lato est) e almeno 2,07 (perimetro esterno). Sono due autori diversi. La proposta di 1,21 ettari della sezione 6 sta SOTTO la forchetta; la 6 bis (circa 1,5) sta al suo bordo basso.
+- Reusser esclude un muro INTERNO rettangolare. La «linea interna» della figura e il muro est di Jordan restano però un resto visto (Jordan): se è il recinto o un muro di sostegno più interno, le fonti lette non lo dicono. È la stessa distinzione fra recinto sacro e muri di sostegno già scritta nella sezione del pomeriggio.
+- Il clivo: per Reusser sbocca di fronte alla facciata dopo una svolta stretta; nella figura le «fores» stanno sulla linea sud, a est dell'asse, col clivo che arriva da sud-est. Le due cose vanno d'accordo, e tutte e due chiedono di rivedere l'arrivo del clivo nel modello (riserva 1254).
+- Il podio di 4-5 m sopra l'area va d'accordo col «forse superiore ai 4 metri» della figura 20 di Mura Sommella (non guardata) e coi circa 5 m di Jordan: tre fonti.
+
+**Che cosa cambia per chi costruisce (in aggiunta alla 6 bis).**
+
+- Il recinto NON è un rettangolo regolare attorno al tempio: è il ciglio del pianoro, irregolare.
+- I portici stanno solo su alcuni tratti del lato interno del muro («dietro e accanto» al tempio): non un portico continuo sui quattro lati. Quali tratti, non si sa: a schema, detto in pagina.
+- Il podio esce di 4-5 m dal piano dell'area: da confrontare con la voce `giove` del modello.
+- Tracciato, altezza del muro e posto dei portici restano IPOTESI da dire in pagina: la voce stessa dice che il tracciato si conosce solo per approssimazione.
+
+**Buchi.** Le figure del LTUR I (62-66, 129, 150-151); le figure 3, 4 e 6 di Reusser, *Der Fidestempel* (1993), su Academia solo con un conto: le apre l'utente; i frammenti 31 abc e 31 ii della pianta marmorea (Stanford è rifiutato dal pannello); il Codice Teodosiano 14, 9, 3.
+
