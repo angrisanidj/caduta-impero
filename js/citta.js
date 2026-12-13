@@ -1128,14 +1128,21 @@ function pacco(geo,mat,quante,conDeg){
   if(G){ aG=new THREE.InstancedBufferAttribute(new Float32Array(quante*4),4); aG.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aDeg',aG); }      // il degrado di ogni istanza (si veda CASA_V): ogni geometria appartiene a un solo pacco
   var Pd=G?new Float32Array(quante*4):null, aPd=null;      // 4 dicembre 2026: lo zoccolo (aPiede, si veda CASA_V), quanto scende il piede dei muri sotto la base della casa, in unità della scena; y, z, w: il piano del suolo sotto la casa (CASA_SOTTO)
   if(Pd){ aPd=new THREE.InstancedBufferAttribute(new Float32Array(quante*4),4); aPd.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPiede',aPd); kUv(geo); }
+  var vani=G?new Float32Array(quante):null, compatti=vani?new Int32Array(quante):null, aVano=null;      // 13 dicembre 2026 (botteghe, patch A dell'altro agente; QUESTE DUE RIGHE e setVanoAt sono della sessione principale: nella patch mancavano e la città si fermava con «vani is not defined»): il mestiere dipinto nel vano di una porta, un numero per istanza (0 = nessuno; si veda dipingiVano)
+  if(vani){ aVano=new THREE.InstancedBufferAttribute(new Float32Array(quante),1); aVano.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aVano',aVano); }
   var sporco=true;      // 27 novembre 2026, sera: stringi() ricopia e rimanda alla scheda grafica solo i pacchi dove un numero è davvero cambiato (prima tutti, a ogni passo d'anno; i dati restano identici)
   return { maglia:m,
     setMatrixAt:function(i,mat){ var e=mat.elements, o=i*16, v; for(var j=0;j<16;j++){ v=M[o+j]; M[o+j]=e[j]; if(M[o+j]!==v) sporco=true; } vivo[i]=(e[0]*e[0]+e[1]*e[1]+e[2]*e[2])>1e-10?1:0; },
     setColorAt:function(i,c){ var o=i*3; if(C[o]!==Math.fround(c.r)||C[o+1]!==Math.fround(c.g)||C[o+2]!==Math.fround(c.b)) sporco=true; C[o]=c.r; C[o+1]=c.g; C[o+2]=c.b; },
     setDegAt:function(i,x,y,z,w){ var o=i*4; if(G[o]!==Math.fround(x)||G[o+1]!==Math.fround(y)||G[o+2]!==Math.fround(z)||G[o+3]!==Math.fround(w)) sporco=true; G[o]=x; G[o+1]=y; G[o+2]=z; G[o+3]=w; },
+    setVanoAt:function(i,v){ if(!vani) return; v=v||0; if(vani[i]===v) return; vani[i]=v; var k=compatti[i]; if(k>=0 && k<m.count){ aVano.array[k]=v; aVano.needsUpdate=true; } },      // scritto subito al posto compattato: chi lo chiama (js/vita.js) gira DOPO stringi(), e aspettando il giro dopo i vani restavano vuoti fino al cambio d'anno seguente
     setPiedeAt:function(i,v,p0,p1,p2){ if(!Pd) return; var o=i*4, q=[v,p0||0,p1||0,p2||0]; for(var j=0;j<4;j++){ if(Pd[o+j]!==Math.fround(q[j])) sporco=true; Pd[o+j]=q[j]; } },
     stringi:function(forza){ if(!sporco && !forza) return; sporco=false; var k=0, a=m.instanceMatrix.array, ca=m.instanceColor.array, ga=aG?aG.array:null, pa=aPd?aPd.array:null, i, j, o, t;
-      for(i=0;i<quante;i++) if(vivo[i]){ o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } if(pa){ for(j=0;j<4;j++) pa[k*4+j]=Pd[i*4+j]; } k++; }
+      if(vani) compatti.fill(-1);
+      for(i=0;i<quante;i++) if(vivo[i]){
+        if(vani){ compatti[i]=k; aVano.array[k]=vani[i]; }
+        o=i*16; t=k*16; for(j=0;j<16;j++) a[t+j]=M[o+j]; ca[k*3]=C[i*3]; ca[k*3+1]=C[i*3+1]; ca[k*3+2]=C[i*3+2]; if(ga){ for(j=0;j<4;j++) ga[k*4+j]=G[i*4+j]; } if(pa){ for(j=0;j<4;j++) pa[k*4+j]=Pd[i*4+j]; } k++; }
+      if(aVano) aVano.needsUpdate=true;
       m.count=k; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; if(aG) aG.needsUpdate=true; if(aPd) aPd.needsUpdate=true; } };
 }
 /* ---------- case abbandonate: il degrado per istanza (26 novembre 2026) ----------
@@ -1233,10 +1240,78 @@ var CASA_SOTTO=['float gPC=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z; float hGC=vLC
   '    float fl=floor(vLC.y/0.055); float bl=floor(aS/0.11+0.5*fl);',      // il filare e il blocco (sfalsato di mezzo blocco a ogni filare); un tono per blocco, senza il rumore cN (compilazione: un terzo più lunga)
   '    diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.82+0.3*vicS*(fract(sin(bl*12.9898+fl*78.233)*43758.55)-0.5))*(1.0-0.22*fiS)*mix(0.7,1.0,smoothstep(0.0,0.45,hGC));',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.62,0.58,0.5),coS*0.7); } }'].join(NLc);
+/* Botteghe, fascicolo botteghe-mestieri §6. Una sola tela interna, otto caselle
+   da 32 per 64 con un bordo di rispetto. Non si scrive sulla trama delle corti. */
+var telaVani=RM.tela(128,128,function(g){
+  function vano(n,disegna){
+    g.save(); g.translate((n%4)*32,Math.floor(n/4)*64);
+    g.beginPath(); g.rect(0,0,32,64); g.clip();
+    piano(0,0,32,64,'#2d2420'); piano(3,5,26,54,'#40322b');
+    disegna(); g.restore();
+  }
+  function piano(x,y,l,h,c){ g.fillStyle=c; g.fillRect(x,y,l,h); }
+  function ovale(x,y,a,b,c){ g.fillStyle=c; g.beginPath(); g.ellipse(x,y,a,b,0,0,2*Math.PI); g.fill(); }
+  function sagoma(p,c){ g.fillStyle=c; g.beginPath(); g.moveTo(p[0],p[1]); for(var i=2;i<p.length;i+=2) g.lineTo(p[i],p[i+1]); g.closePath(); g.fill(); }
+  /* Osteria. Il bancone a sinistra è già nella scena. Tinte e taglio a schema. */
+  vano(0,function(){
+    function brocca(x,y,c){
+      ovale(x+3,y-5,2,3,c); ovale(x+3,y-5,1,1.9,'#40322b');
+      ovale(x,y-4,3.2,4.2,c); piano(x-1.4,y-10,2.8,5,c); piano(x-2,y-11,4,1.6,'#edc78d');
+      ovale(x-1.3,y-5,.8,2,'#efc892'); ovale(x,y-1,2.6,.9,'#824931');
+    }
+    for(var i=0;i<3;i++){
+      var x=4+i*8, y=37-i*6;
+      piano(x,y,8,7,'#93634b'); piano(x-1,y,10,2,'#dfba8a');
+      brocca(x+3,y,['#c47b4e','#dbb480','#b9643e'][i]);
+    }
+  });
+  /* Pane. Forno sul fondo e macina di lava sul basamento tondo. */
+  vano(1,function(){
+    piano(2,46,28,15,'#5a5552');
+    ovale(20,32,10,13,'#a95538'); piano(10,32,20,11,'#a95538');
+    for(var i=0;i<9;i++){
+      var a=i*Math.PI/8;
+      g.save(); g.translate(20+8*Math.cos(a),32-11*Math.sin(a));
+      g.rotate(-a); piano(-2,-.6,4,1.2,'#61332a'); g.restore();
+    }
+    ovale(20,32,6,9,'#201c1a'); piano(14,32,12,10,'#201c1a');
+    piano(11,42,19,2,'#d38358');
+    ovale(11,54,9,3,'#574c43'); piano(2,48,18,6,'#807266'); ovale(11,48,9,3,'#b3a08a');
+    sagoma([4,19,18,19,13,33,18,47,4,47,9,33],'#686562');
+    sagoma([14,19,18,19,13,33,18,47,13,47,11,33],'#383738');
+    ovale(11,19,7,2.6,'#99918a'); ovale(11,19,5,1.6,'#292827');
+    piano(8,32,6,2,'#494744');
+  });
+},false);
+telaVani.generateMipmaps=false; telaVani.minFilter=THREE.LinearFilter;
+function dipingiVano(sh){
+  sh.uniforms.tVani={value:telaVani};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+NLc+'attribute float aVano; varying vec2 vVano;')
+    .replace('#include <begin_vertex>',['#include <begin_vertex>',
+      'vVano=vec2(0.0); if(aVano>0.5){',
+      '  float indiceV=aVano-1.0, latoV=mod(floor(indiceV/6.0),4.0);',
+      '  vec2 estV=latoV<0.5?vec2(0,1):latoV<1.5?vec2(1,0):latoV<2.5?vec2(0,-1):vec2(-1,0);',
+      '  if(dot(normal.xz,estV)>0.99 && dot(position.xz,estV)>0.499) vVano=vec2(mod(indiceV,6.0),1.0+floor(indiceV/24.0));',
+      '}'].join(NLc));
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+'varying vec2 vVano; uniform sampler2D tVani;')
+    .replace('#include <alphamap_fragment>',[
+      'if(vVano.y>0.5){',
+      '  vec2 pV=vec2(vUvR.x,1.0-vUvR.y)*256.0;',
+      '  vec2 vanoUV=(pV-vec2(11.0+42.7*vVano.x,184.0))/vec2(22.0,38.0);',
+      '  float passoV=max(fwidth(vanoUV.x),fwidth(vanoUV.y));',
+      '  if(all(greaterThanEqual(vanoUV,vec2(0.0))) && all(lessThanEqual(vanoUV,vec2(1.0))) && passoV<0.55){',
+      '    float casV=floor(vVano.y+0.5)-1.0;',
+      '    vec2 postoV=vec2(mod(casV,4.0)*32.0,floor(casV/4.0)*64.0);',
+      '    vec2 uvV=(postoV+vec2(1.5)+vanoUV*vec2(29.0,61.0))/128.0;',
+      '    vec4 tintaV=mapTexelToLinear(texture2D(tVani,vec2(uvV.x,1.0-uvV.y)));',
+      '    diffuseColor.rgb=mix(diffuseColor.rgb,tintaV.rgb,tintaV.a*(1.0-smoothstep(0.14,0.55,passoV)));',
+      '  }','}','#include <alphamap_fragment>'].join(NLc));
+}
 function degradaCasa(mat,tipo){
   var prima=mat.onBeforeCompile, sua=mat.hasOwnProperty('onBeforeCompile');
   mat.onBeforeCompile=function(sh,r){ if(sua) prima.call(mat,sh,r);
     vertCasa(sh); sh.uniforms.uDegC=uDegC; if(RUMC) sh.uniforms.tRumC=RUMC; if(TEXC) sh.uniforms.tMacC={value:RM.trameVeste().macchie};
+    if(mat===matMuri) dipingiVano(sh);
     if(tipo==='muro') sh.uniforms.uPiana={value:mat.userData.piana||.8};      // dove la trama del muro non ha aperture (CASA_SOTTO)
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NLc+CASA_FD+(tipo==='tetto'||tipo==='muro'?NLc+CASA_STR:'')+(tipo==='muro'?NLc+'uniform float uPiana;':''))
       .replace('#include <alphamap_fragment>',['float cLeg=0.0; vec3 cLegC=vec3(0.0);',
@@ -1344,8 +1419,9 @@ isolati.forEach(function(b,i){
   formaViva[i]=insieme?2:b.fm; postoVivo[i]=insieme?contaF[2]+postiPiu++:b.ti;
 });
 var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]+(k===2?postiPiu:0)),true); p.maglia.customDepthMaterial=ombraC; gruppiOmbra(g,MATERIALI[k]); return p; });
+RM.vanoCasa=function(i,v){ vivi[formaViva[i]].setVanoAt(postoVivo[i],v); };
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.peristilio[g]?1:0; if(d===detPeristilio) return; detPeristilio=d;      // al cambio di gradino cambia solo la forma della domus; il degrado (aDeg) passa alla forma nuova
-  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); gruppiOmbra(n,m.material); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); kUv(n); m.geometry=n; v.dispose(); });
+  var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); gruppiOmbra(n,m.material); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); if(v.getAttribute('aVano')) n.setAttribute('aVano',v.getAttribute('aVano')); kUv(n); m.geometry=n; v.dispose(); });
 /* I portici delle insulae lungo le vie larghe (b.por, più sopra): pilastri, architrave e un tetto a una falda appoggiato al muro, alti circa 4,5 m. Misure e passo dei pilastri
    sono una resa. Dettaglio per gradino (RM.QUALITA.portici): 0 nessuno («bassa»), 1 cinque pilastri per lato, 2 dieci; oltre 1,6 km dalla camera non si disegnano
    (il vertice li riduce a un punto: da lì un portico profondo tre metri è meno di un pixel). Meno di duemila triangoli in tutto per cento portici col dettaglio 1. */
@@ -1408,7 +1484,7 @@ var ruderi=pacco(geoRovinaBassa,matRuderi,N,true), gusci=pacco(geoRovinaInsula,m
 var ruderiV=pacco(geoRudere,matRuderi,N,true), domRov=pacco(geoRovinaDomusP,matRuderi,N,true), domRovG=pacco(geoRovinaDomusG,matRuderi,N,true), ROVINE=[ruderi,gusci,gusciL,ruderiV,domRov,domRovG];      // il rudere di prima (case altomedievali), le domus piccola e grande; un pacco per forma, uno solo acceso per casa
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.rovine[g]?1:0; if(d===detRovine) return; detRovine=d;      // al cambio di gradino cambia solo la forma delle rovine; il degrado (aDeg) passa alla forma nuova
   [[ruderi,geoRovinaBassaD(d)],[gusci,geoRovinaInsulaD(d)],[gusciL,geoRovinaLD(d)],[domRov,geoRovinaDomus(false,d)],[domRovG,geoRovinaDomus(true,d)]].forEach(function(c){
-    var m=c[0].maglia, v=m.geometry; c[1].setAttribute('aDeg',v.getAttribute('aDeg')); c[1].setAttribute('aPiede',v.getAttribute('aPiede')); kUv(c[1]); m.geometry=c[1]; v.dispose(); }); });
+    var m=c[0].maglia, v=m.geometry; c[1].setAttribute('aDeg',v.getAttribute('aDeg')); c[1].setAttribute('aPiede',v.getAttribute('aPiede')); if(v.getAttribute('aVano')) c[1].setAttribute('aVano',v.getAttribute('aVano')); kUv(c[1]); m.geometry=c[1]; v.dispose(); }); });
 var tettiRotti=pacco(geoTettoRotto,RM.tingi(new THREE.MeshStandardMaterial({map:texCoppi,roughness:1,side:THREE.DoubleSide}),'C'),N);
 var matMacerie=verdeRovina(new THREE.MeshStandardMaterial({roughness:1,side:THREE.DoubleSide}),MACERIE_F,'macerie',[MACERIE_VD,MACERIE_V]); RM.tingi(matMacerie,'C'); chiaveCasa(matMacerie);
 var ombraMac=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});      // l'ombra delle piante che crescono: la stessa crescita

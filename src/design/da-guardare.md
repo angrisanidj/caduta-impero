@@ -1567,3 +1567,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Dove guardare**: da 5-15 m davanti alla fronte, nel 300 e nell'800 (camera bassa sul pendio sotto la porta); i due spigoli dove la fronte obliqua incontra i lati est e ovest; poi allontanarsi fino a 30 m.
 - **Non a posto**: ai due spigoli le due tessiture si incontrano senza raccordo (1293); da 30 m i filari fini quasi spariscono e il lato sud sembra più liscio degli altri (1294); i pilastri di travertino della porta hanno ancora i conci grandi accanto al muro fine.
 - **Non provato**: telefono vero, tremolio in movimento, notte, 852, gradini di qualità diversi da «media» (1295).
+
+## 190. Botteghe: osterie e forni nel vano (13 dicembre, patch A dell'altro agente)
+
+- **Dove**: anno 300, da terra. Osterie: via a (44; −3), fra Colosseo e Ludus Magnus; a (−17; 19) verso il Foro Boario. Forni: (55; 6) sotto il colle Oppio; (89; 120) verso l'Emporio; (−93; −112) in Campo Marzio.
+- **Che cosa guardare**: dietro i banconi di marmo ora si vedono mensole con tre brocche; in nove botteghe una macina grigia a clessidra e la bocca rossa di un forno. Da 20 m è una macchia di colore nel vano buio; da 5-10 m si legge.
+- **Non a posto**: da meno di 5 m è sfocato (1297); quattro banconi restano col vano nero (1297).
+- **Non provato**: telefono vero, notte, `?fronti=tutte` (1298).

@@ -194,7 +194,79 @@ RM.genteCaseConta=function(posti){ return posti?CG:CONTA_CASE; };      // per le
    scelto dal posto (RM.grana): quante botteghe fossero osterie non è nelle fonti lette, SCHEMA detto nel piede. Quando: finché la casa romana è abitata e fino al 600; dopo il
    VI secolo nessuna fonte letta parla di botteghe, e nelle case altomedievali non ce ne sono. Nessun disegno in più di notte o di giorno: è una maglia ferma a istanze. */
 var BANCO_U=[-.416,-.25,-.083,.083,.25,.416], BANCO_FINE=600, BC=false;
-function preparaBanconi(){ BC=true;
+/* Botteghe, fascicolo §6 e §7 bis. Una sola soglia per insula. Le righe più
+   specifiche precedono il pane diffuso. via = indice in RM.STRADE, regione = 1..14,
+   seme = b.seme facoltativo. Se presenti, i vincoli valgono insieme. Per esempio
+   {nome:'pane',via:6,regione:4,quota:.05}. Quota per insula, non per porta.
+   Le osterie seguono sempre i banconi esistenti, con la loro quota e il loro seme. */
+var MESTIERI=[
+  {nome:'osteria',quota:.25},
+  {nome:'pane',quota:1/180}
+];
+var casellaVano={osteria:0,pane:1}, soglieScelte=[];
+function conBanco(n){ return RM.grana(n*5+2,591)<MESTIERI[0].quota; }
+function scegliVani(liste){
+  var libere=[], larghe=(window.RM_TOPO||{}).stradeLarghe||[];
+  function porta(n,p){
+    var b=isolati[n], lato=Math.round((p.yaw-b.ry)*2/Math.PI);
+    var u=.5+((p.x-b.x)*Math.cos(p.yaw)-(p.z-b.z)*Math.sin(p.yaw))/(lato%2?b.d:b.w);
+    /* Forma 0: due corpi sfalsati. Sulle pareti corte la trama ricomincia
+       dall'angolo del corpo, non da quello del lotto (scatolaMuri). */
+    var inizio=0, largo=1;
+    if(b.fm===0){
+      if(lato===0) largo=.62;
+      if(lato===1){ inizio=.08; largo=.84; }
+      if(lato===2){ inizio=.38; largo=.62; }
+    }
+    var q=Math.floor((u-inizio)*6);
+    if(q<0 || q>=6 || (35+42.7*q)/256>largo) return 0;
+    return 1+lato*6+q;
+  }
+  function assegna(n,p,nome){
+    var id=porta(n,p);
+    if(id) soglieScelte.push({n:n,fino:p.fino,codice:id+24*casellaVano[nome],nome:nome,x:p.x,z:p.z,yaw:p.yaw});      // nome, x, z e yaw servono solo alle prove (RM.vaniScelti, aggiunta della sessione principale)
+  }
+  isolati.forEach(function(b,n){
+    if(b.tipo>2) return;
+    if(b.bc && conBanco(n)) assegna(n,b.bc,'osteria');
+    else if(!b.nasce) libere.push(n);
+  });
+  var prese=new Set();
+  MESTIERI.slice(1).forEach(function(r){
+    if(!(r.quota>0) || casellaVano[r.nome]==null) return;
+    var scelte=[], totale=0, via=r.via==null?null:RM.STRADE[r.via];
+    if(r.via!=null && !via) return;
+    function sullaVia(p){
+      if(!via) return true;
+      var x=p.x+.15*Math.sin(p.yaw), z=p.z+.15*Math.cos(p.yaw);
+      return RM.distLinea(x,z,via,false)<=(larghe[r.via]||.6)+.25;
+    }
+    isolati.forEach(function(b){
+      if(b.tipo<=2 && !b.nasce && r.via==null && ammette(b)) totale++;
+    });
+    function ammette(b){
+      return (r.regione==null || (b.regF==null?b.reg:b.regF)+1===r.regione) &&
+        (r.seme==null || b.seme===r.seme);
+    }
+    libere.forEach(function(n){
+      var b=isolati[n]; if(prese.has(n) || !liste[n] || !ammette(b)) return;
+      var p=liste[n].find(function(q){ return q.fino>235 && porta(n,q) && sullaVia(q); });
+      if(!p) return;
+      if(via) totale++;
+      scelte.push({n:n,p:p,ordine:RM.grana(b.seme,613+casellaVano[r.nome])});
+    });
+    scelte.sort(function(a,b){ return a.ordine-b.ordine; });
+    var quanti=Math.min(scelte.length,Math.round(totale*Math.min(1,r.quota)));
+    for(var i=0;i<quanti;i++){ var s=scelte[i]; assegna(s.n,s.p,r.nome); prese.add(s.n); }
+  });
+}
+function vaniAnno(anno){
+  soglieScelte.forEach(function(s){
+    var b=isolati[s.n], aperta=anno<BANCO_FINE && b.a0>.5 && anno<b.medDa && anno<s.fino;
+    RM.vanoCasa(s.n,aperta?s.codice:0);
+  });
+}
+function preparaBanconi(){ BC=true; var liste=[];
   isolati.forEach(function(b,n){ b.bc=null; if(b.tipo>2 || b.fm===6 || b.fm===7) return;
     var L=[], f, q;
     for(f=0;f<4;f++){ var a=b.ry+f*Math.PI/2, ox=Math.sin(a), oz=Math.cos(a), e0=(f%2?b.w:b.d)/2, lun=f%2?b.d:b.w, tx=Math.cos(a), tz=-Math.sin(a);
@@ -204,7 +276,8 @@ function preparaBanconi(){ BC=true;
         if(b.vicini.some(function(v){ return dentroBox(isolati[v],x+ox*.06,z+oz*.06,.02); })) continue;
         var fi=zonaFino(x+ox*.06,z+oz*.06); if(fi<0) continue;
         L.push({x:x, z:z, y:y, yaw:a, fino:fi, r:RM.grana(n*13+f*7+q,587)}); } }
-    if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; } }); }
+    if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; liste[n]=L; } });
+  scegliVani(liste); }
 var mBanchi=null;
 function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xeee8dc), MUR=RM.col(0x9b8064), BOC=RM.col(0x2a1f18);      // in metri, la fronte verso +z (la strada); x lungo il muro. 4 dicembre 2026, ritocco: intonaco caldo e marmo più chiaro (prima un grigio che in ombra sembrava cemento)
   function facce(g,quali){ var q=g.toNonIndexed(), P=q.attributes.position.array, Nn=q.attributes.normal.array, p=[], nn=[];      // solo le facce che si vedono (ordine di BoxGeometry: +x, -x, +y, -y, +z, -z)
@@ -227,10 +300,12 @@ var CONTA_BANCHI=0;
 function banconiAnno(anno){ if(!BC) preparaBanconi(); if(!mBanchi) faiBanchi();
   var o=new THREE.Object3D(), n=0, k, b;
   if(anno<BANCO_FINE) for(k=0;k<N;k++){ b=isolati[k]; if(!b.bc || !(b.a0>.5) || anno>=b.medDa || anno>=b.bc.fino) continue;
-    if(RM.grana(k*5+2,591)>=.25) continue;      // un'insula su quattro
+    if(!conBanco(k)) continue;      // un'insula su quattro
     o.position.set(b.bc.x,b.bc.y,b.bc.z); o.rotation.set(0,b.bc.yaw,0); o.scale.setScalar(1); o.updateMatrix(); mBanchi.setMatrixAt(n++,o.matrix); }
+  vaniAnno(anno);
   mBanchi.count=n; mBanchi.visible=n>0; mBanchi.instanceMatrix.needsUpdate=true; CONTA_BANCHI=n; }
 RM.banconiConta=function(){ return CONTA_BANCHI; };      // per le prove
+RM.vaniScelti=function(){ if(!BC) preparaBanconi(); return soglieScelte; };      // per le prove: le soglie col mestiere dipinto nel vano
 
 /* ---------- i luoghi dove la gente si raccoglie ----------
    Per ogni luogo: centro e semiassi (unità della scena), n = quante figure al pieno (gradino «media», PC), anni, e se il numero segue la popolazione (di norma sì) o resta fisso
