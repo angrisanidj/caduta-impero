@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T08:01:08.426Z",
- "commit": "94c1455",
- "costruzione_ms": 29742,
+ "quando": "2026-12-13T08:40:02.172Z",
+ "commit": "5b1e86f",
+ "costruzione_ms": 26775,
  "anni": {
   "235": {
    "anno": 235,
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1065,
-    "strade": 639,
-    "piani": 195,
-    "acquedotti": 9,
-    "appoggio": 35,
-    "scale": 78,
-    "ingressi": 57,
-    "ingombri": 524,
-    "facce": 184,
-    "gente": 239
+    "prepara": 1400,
+    "strade": 897,
+    "piani": 277,
+    "acquedotti": 17,
+    "appoggio": 53,
+    "scale": 106,
+    "ingressi": 53,
+    "ingombri": 601,
+    "facce": 199,
+    "gente": 274
    },
    "dati": {
     "tappe": 59,
@@ -7325,13 +7325,13 @@
    },
    "peso": {
     "disegni": 219,
-    "triangoli": 1856750,
+    "triangoli": 1854711,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3517
+   "ms": 4504
   },
   "300": {
    "anno": 300,
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1264,
-    "strade": 579,
-    "piani": 156,
-    "acquedotti": 6,
-    "appoggio": 27,
+    "prepara": 1035,
+    "strade": 691,
+    "piani": 232,
+    "acquedotti": 9,
+    "appoggio": 28,
     "scale": 59,
-    "ingressi": 44,
+    "ingressi": 60,
     "ingombri": 488,
-    "facce": 174,
-    "gente": 205
+    "facce": 180,
+    "gente": 199
    },
    "dati": {
     "tappe": 59,
@@ -14670,13 +14670,13 @@
    },
    "peso": {
     "disegni": 240,
-    "triangoli": 2099159,
+    "triangoli": 2099146,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3496
+   "ms": 3436
   },
   "410": {
    "anno": 410,
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1456,
-    "strade": 584,
-    "piani": 172,
+    "prepara": 1221,
+    "strade": 506,
+    "piani": 162,
     "acquedotti": 7,
     "appoggio": 27,
-    "scale": 110,
-    "ingressi": 55,
-    "ingombri": 529,
-    "facce": 231,
-    "gente": 190
+    "scale": 111,
+    "ingressi": 53,
+    "ingombri": 584,
+    "facce": 185,
+    "gente": 205
    },
    "dati": {
     "tappe": 59,
@@ -19110,13 +19110,13 @@
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2186756,
+    "triangoli": 2186758,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4052
+   "ms": 3655
   },
   "550": {
    "anno": 550,
@@ -23153,7 +23153,7 @@
      ]
     },
     "gente": {
-     "n": 155,
+     "n": 152,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -23175,19 +23175,19 @@
       },
       {
        "punti": 1,
-       "x": 869.2,
-       "z": -233.3,
+       "x": 849.2,
+       "z": -231,
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
-       "x": -728,
-       "z": 1127.7,
+       "x": -729.2,
+       "z": 1087.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (114 m)"
+       "dove": "Ponte di Probo (82 m)"
       },
       {
        "punti": 1,
@@ -23199,19 +23199,11 @@
       },
       {
        "punti": 1,
-       "x": -1117.8,
+       "x": -1098.1,
        "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (224 m)"
-      },
-      {
-       "punti": 1,
-       "x": -686,
-       "z": -71.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (118 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (215 m)"
       },
       {
        "punti": 1,
@@ -23316,6 +23308,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Tempio del Sole (162 m)"
+      },
+      {
+       "punti": 1,
+       "x": -129.6,
+       "z": -935.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio del Sole (156 m)"
       }
      ],
      "tuttiCasi": [
@@ -23337,19 +23337,19 @@
       },
       {
        "punti": 1,
-       "x": 869.2,
-       "z": -233.3,
+       "x": 849.2,
+       "z": -231,
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
-       "x": -728,
-       "z": 1127.7,
+       "x": -729.2,
+       "z": 1087.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (114 m)"
+       "dove": "Ponte di Probo (82 m)"
       },
       {
        "punti": 1,
@@ -23361,19 +23361,11 @@
       },
       {
        "punti": 1,
-       "x": -1117.8,
+       "x": -1098.1,
        "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (224 m)"
-      },
-      {
-       "punti": 1,
-       "x": -686,
-       "z": -71.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Teatro e Crypta di Balbo (118 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (215 m)"
       },
       {
        "punti": 1,
@@ -23745,7 +23737,7 @@
       }
      ],
      "perMille": {
-      "fuori": 155,
+      "fuori": 152,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -23769,16 +23761,16 @@
     }
    },
    "tempi": {
-    "prepara": 1043,
-    "strade": 488,
-    "piani": 145,
+    "prepara": 1055,
+    "strade": 517,
+    "piani": 150,
     "acquedotti": 6,
-    "appoggio": 32,
-    "scale": 80,
-    "ingressi": 60,
-    "ingombri": 516,
-    "facce": 163,
-    "gente": 16
+    "appoggio": 28,
+    "scale": 59,
+    "ingressi": 67,
+    "ingombri": 495,
+    "facce": 186,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -23793,13 +23785,13 @@
    },
    "peso": {
     "disegni": 252,
-    "triangoli": 2792074,
+    "triangoli": 2792062,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3227
+   "ms": 3142
   },
   "800": {
    "anno": 800,
@@ -28047,7 +28039,7 @@
      ]
     },
     "gente": {
-     "n": 406,
+     "n": 418,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -28069,6 +28061,14 @@
       },
       {
        "punti": 1,
+       "x": -901.6,
+       "z": 327.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (90 m)"
+      },
+      {
+       "punti": 1,
        "x": 362.8,
        "z": 868.2,
        "che": "fuori",
@@ -28082,6 +28082,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (90 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1639.3,
+       "z": 2952.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotto Antoniniano (919 m)"
       },
       {
        "punti": 1,
@@ -28194,22 +28202,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": -2411.5,
-       "z": -1129.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": -2410.5,
-       "z": -1130.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -28231,6 +28223,14 @@
       },
       {
        "punti": 1,
+       "x": -901.6,
+       "z": 327.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (90 m)"
+      },
+      {
+       "punti": 1,
        "x": 362.8,
        "z": 868.2,
        "che": "fuori",
@@ -28244,6 +28244,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (90 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1639.3,
+       "z": 2952.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotto Antoniniano (919 m)"
       },
       {
        "punti": 1,
@@ -28471,35 +28479,43 @@
       },
       {
        "punti": 1,
-       "x": -301.8,
-       "z": -643.2,
+       "x": -359.2,
+       "z": -629.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (45 m)"
       },
       {
        "punti": 1,
-       "x": -297.1,
-       "z": -645.2,
+       "x": -344.7,
+       "z": -624.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (31 m)"
       },
       {
        "punti": 1,
-       "x": -320.1,
-       "z": -633.8,
+       "x": -351.1,
+       "z": -629,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (37 m)"
       },
       {
        "punti": 1,
-       "x": -296.4,
-       "z": -627.6,
+       "x": -360.5,
+       "z": -612.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (50 m)"
+      },
+      {
+       "punti": 1,
+       "x": -344.6,
+       "z": -605.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arcus Novus (40 m)"
       },
       {
        "punti": 1,
@@ -28847,12 +28863,12 @@
       }
      ],
      "perMille": {
-      "fuori": 406,
+      "fuori": 418,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 1314
+     "figure": 1320
     },
     "dati.monumenti": {
      "n": 1,
@@ -28871,16 +28887,16 @@
     }
    },
    "tempi": {
-    "prepara": 1678,
-    "strade": 537,
-    "piani": 161,
-    "acquedotti": 8,
-    "appoggio": 37,
+    "prepara": 1594,
+    "strade": 599,
+    "piani": 152,
+    "acquedotti": 10,
+    "appoggio": 30,
     "scale": 90,
-    "ingressi": 67,
-    "ingombri": 584,
-    "facce": 183,
-    "gente": 16
+    "ingressi": 57,
+    "ingombri": 555,
+    "facce": 179,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -28895,13 +28911,13 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3040682,
+    "triangoli": 3040328,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4280
+   "ms": 4084
   },
   "852": {
    "anno": 852,
@@ -33389,7 +33405,7 @@
      ]
     },
     "gente": {
-     "n": 249,
+     "n": 252,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -33419,19 +33435,19 @@
       },
       {
        "punti": 1,
-       "x": 242.2,
-       "z": -463.5,
+       "x": 246.9,
+       "z": -483,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (144 m)"
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "punti": 1,
-       "x": -1037.9,
-       "z": 312,
+       "x": -1017.9,
+       "z": 313.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (163 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (147 m)"
       },
       {
        "punti": 1,
@@ -33581,19 +33597,19 @@
       },
       {
        "punti": 1,
-       "x": 242.2,
-       "z": -463.5,
+       "x": 246.9,
+       "z": -483,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (144 m)"
+       "dove": "Terme di Costantino (127 m)"
       },
       {
        "punti": 1,
-       "x": -1037.9,
-       "z": 312,
+       "x": -1017.9,
+       "z": 313.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (163 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (147 m)"
       },
       {
        "punti": 1,
@@ -33836,36 +33852,44 @@
        "dove": "Terme di Traiano (178 m)"
       },
       {
-       "punti": 1,
-       "x": -301.8,
-       "z": -643.2,
+       "punti": 2,
+       "x": -359.2,
+       "z": -629.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (45 m)"
       },
       {
        "punti": 1,
-       "x": -297.1,
-       "z": -645.2,
+       "x": -344.7,
+       "z": -624.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (31 m)"
       },
       {
        "punti": 1,
-       "x": -320.1,
-       "z": -633.8,
+       "x": -351.1,
+       "z": -629,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (37 m)"
       },
       {
        "punti": 1,
-       "x": -296.4,
-       "z": -627.6,
+       "x": -360.5,
+       "z": -612.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arcus Novus"
+       "dove": "Arcus Novus (50 m)"
+      },
+      {
+       "punti": 1,
+       "x": -344.6,
+       "z": -605.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arcus Novus (40 m)"
       },
       {
        "punti": 1,
@@ -34581,7 +34605,7 @@
       }
      ],
      "perMille": {
-      "fuori": 249,
+      "fuori": 252,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -34605,16 +34629,16 @@
     }
    },
    "tempi": {
-    "prepara": 1334,
-    "strade": 502,
-    "piani": 172,
+    "prepara": 1278,
+    "strade": 624,
+    "piani": 183,
     "acquedotti": 5,
-    "appoggio": 22,
-    "scale": 56,
-    "ingressi": 51,
-    "ingombri": 591,
-    "facce": 177,
-    "gente": 19
+    "appoggio": 19,
+    "scale": 60,
+    "ingressi": 84,
+    "ingombri": 510,
+    "facce": 246,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -34629,18 +34653,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3069886,
+    "triangoli": 3069532,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3664
+   "ms": 3804
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18089,
+  "ms": 17219,
   "errori": 0,
   "testi": []
  },

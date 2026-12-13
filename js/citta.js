@@ -388,7 +388,7 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
   if(tutte) try{ codice=firma(); }catch(e){ codice=0; }
   var misura=tutte && new URLSearchParams(location.search).get('ricalcola')==='1';
   if(misura) RM.indiceFronti={firma:codice,dati:{}};
-  var pronto=tutte && !misura && codice===3070882228;      // la firma si rifà a ogni cambio di monumenti, terreno, vie o case (13 dicembre 2026, Hecatostylum e poi Costantino da vicino: la tabella ricalcolata è uguale, cambia solo la firma; stessa mattina, chiese minori girate: cambiate anche le righe «-7» e «13» della tabella, e le case a filo sono 502, non 503, per Santa Susanna girata sull'Alta Semita)
+  var pronto=tutte && !misura && codice===1731704844;      // la firma si rifà a ogni cambio di monumenti, terreno, vie o case (13 dicembre 2026, Hecatostylum e poi Costantino da vicino: la tabella ricalcolata è uguale, cambia solo la firma; stessa mattina, chiese minori girate: cambiate anche le righe «-7» e «13» della tabella, e le case a filo sono 502, non 503, per Santa Susanna girata sull'Alta Semita)
   if(tutte) RM.firmaFronti=codice;
   if(!cerca(pronto)) cerca(false);
   function cerca(rapido){
