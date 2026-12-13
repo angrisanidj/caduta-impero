@@ -214,9 +214,14 @@ var MESTIERI=[
   {nome:'ferro',via:null,presso:[45,-28,15],quota:1,massimo:1},
   {nome:'stoffe',via:null,presso:[45,-28,15],quota:1,massimo:2},
   {nome:'macelleria',via:null,quota:1/300},
-  {nome:'pane',quota:1/180}
+  {nome:'pane',quota:1/180},
+  /* Fulloniche, fascicolo §10. All'Esquilino è attestato il collegio.
+     Numero, singole soglie e permanenza dopo il 400 sono uno schema.
+     Per ultime, per lasciare gli altri mestieri alle loro porte. */
+  {nome:'fullonica',presso:[127,-50,14],quota:1,massimo:3},
+  {nome:'fullonica',quota:1/800,massimo:2}
 ];
-var casellaVano={osteria:0,pane:1,macelleria:2,stoffe:3,ferro:4,libreria:5}, soglieScelte=[];
+var casellaVano={osteria:0,pane:1,macelleria:2,stoffe:3,ferro:4,libreria:5,fullonica:6}, soglieScelte=[];
 function conBanco(n){ return RM.grana(n*5+2,591)<MESTIERI[0].quota; }
 function scegliVani(liste){
   var libere=[], larghe=(window.RM_TOPO||{}).stradeLarghe||[];
@@ -267,20 +272,24 @@ function scegliVani(liste){
       var nuova=correggiBanco(isolati[n]);
       if(nuova){ sedeBanco[n]=p=nuova; id=p.porta; }
     }
-    if(id) soglieScelte.push({n:n,fino:p.fino,codice:id+24*casellaVano[nome],nome:nome,x:p.x,z:p.z,yaw:p.yaw});      // nome, x, z e yaw servono solo alle prove (RM.vaniScelti, aggiunta della sessione principale)
+    var fine=nome==='fullonica'?Math.min(p.fino,537):p.fino;      // dal taglio degli acquedotti spente per scelta del modello
+    if(id) soglieScelte.push({n:n,fino:fine,codice:id+24*casellaVano[nome],nome:nome,x:p.x,z:p.z,yaw:p.yaw});      // nome, x, z e yaw servono solo alle prove (RM.vaniScelti, aggiunta della sessione principale)
   }
   isolati.forEach(function(b,n){
     if(b.tipo>2) return;
     if(b.bc && conBanco(n)) assegna(n,b.bc,'osteria');
     else if(!b.nasce) libere.push(n);
   });
-  var prese=new Set();
+  var prese=new Set(), zonaFolloni=null;
   MESTIERI.slice(1).forEach(function(r){
     if(!(r.quota>0) || casellaVano[r.nome]==null) return;
+    if(r.nome==='fullonica' && r.presso) zonaFolloni=r.presso;
     var scelte=[], totale=0, via=r.via==null?null:RM.STRADE[r.via];
     if(r.via!=null && !via) return;
     function sullaVia(p){
       if(r.presso && Math.hypot(p.x-r.presso[0],p.z-r.presso[1])>r.presso[2]) return false;
+      if(r.nome==='fullonica' && !r.presso && zonaFolloni &&
+         Math.hypot(p.x-zonaFolloni[0],p.z-zonaFolloni[1])<=zonaFolloni[2]) return false;
       if(!via) return true;
       var x=p.x+.15*Math.sin(p.yaw), z=p.z+.15*Math.cos(p.yaw);
       return RM.distLinea(x,z,via,false)<=(r.entro!=null?r.entro:(larghe[r.via]||.6)+.25);      // entro (sessione principale): le soglie candidate sono quelle dei banconi, che non stanno mai sul ciglio della via; senza un «entro» largo nessuna cade «sulla via» e la riga resta vuota

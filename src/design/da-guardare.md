@@ -1595,3 +1595,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: nella libreria lo scaffale a caselle coi rotoli e gli stipiti chiari scritti in rosso e nero; nelle osterie la donna in piedi con la brocca e i due uomini sugli sgabelli, sotto le mensole.
 - **Non a posto**: sei banconi restano senza dipinto (la correzione è spenta: 1304); le figure sono uguali in tutte le osterie.
 - **Non provato**: telefono vero, anni tardi, `?fronti=tutte`, memoria.
+
+## 194. Botteghe: fulloniche (13 dicembre notte, patch 04 dell'altro agente)
+
+- **Dove**, nel 300, da terra: all'Esquilino a (131,0; −50,1), (133,0; −61,5), (139,4; −51,6); altrove a (141,7; −96,6) e a (47,5; −38,5).
+- **Che cosa guardare**: nel vano cinque panni chiari e giallini appesi a un'asta e due conche rosse fra muretti; sul muro a sinistra della porta quattro panni stesi. Si riconoscono fino a una ventina di metri. Di notte spariscono; dal 537 non ci sono più.
+- **Non a posto**: i panni di fuori sono dipinti piatti sul muro; nelle case con le porte larghe il disegno è stirato (1305).
+- **Non provato**: telefono vero, `?fronti=tutte`, memoria.

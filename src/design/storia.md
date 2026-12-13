@@ -724,3 +724,13 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - FULLONICHE, RICERCA (subagente, §10 del fascicolo `botteghe-mestieri`; controllato a campione il passo del Digesto sulla stessa fonte): *Digesto* 43, 10, 1, 4, il follone può stendere i panni davanti alla bottega purché passi un carro; dipinti di Veranio Ipseo guardati (panni appesi a un'asta, conche fra muretti); collegio dei folloni all'Esquilino presso Sant'Antonio Abate dal I secolo al 244 (CIL VI 266-268, da Tran 2007); la chiesa sta a (126,5; −51,8) sulla scena (OpenStreetMap). Richiesta per l'altro agente: `src/prove/ottim/altro/per-altro-agente/messaggio-20261213-fulloniche.md`.
 - LEZIONE: una coppia di misure sola non basta a dire «più lento»: quando triangoli e disegni sono uguali e i tempi no, si rifà a ordine alternato prima di decidere.
 - Riserva 1304; scheda 193.
+
+### 13 dicembre 2026, notte tarda: BOTTEGHE, patch 04 dell'altro agente, le FULLONICHE
+
+- L'utente ha passato la richiesta all'altro agente (è la sua conferma) e ha riportato la patch: `src/prove/ottim/altro/pacchetto-botteghe-4/04-fulloniche-7678fbc.patch`, su `7678fbc`.
+- CHE COSA FA: `telaVani` passa da 384 x 384 a 448 x 384 (una striscia di 64 punti a destra con due disegni: il vano e i panni di fuori); casella 6 in `casellaVano`; nello shader (`dipingiVano`) la casella 6 dipinge anche il tratto di muro accanto alla porta (a sinistra; a destra per la prima porta), spento di notte con `uSerrata.y`; due righe in coda a `MESTIERI` (`presso:[127,-50,14]`, `massimo:3`; `quota:1/800`, `massimo:2`, che esclude il cerchio della prima); `fino` al più 537.
+- CONTATE in pagina: 5 fulloniche (isolati 518, 526, 539, 1747, 312), gli altri mestieri identici (osteria 109, pane 9, macelleria 5, stoffe 3, ferro 1, libreria 1), banconi 113, case 2.421, nessun errore.
+- VEDUTE (`src/prove/gbott/v04/`): tutte e cinque da 4-5 m, una da circa 20 m, 400, 536, 537, notte: si leggono; di notte nulla resta acceso; nel 536 la casa provata è già chiusa a tavole.
+- MISURE: triangoli, disegni, ombre, programmi (88 PC, 87 telefono) e numero di trame identici. Modo telefono a ordine alternato su tre giri: minimi uguali entro 0,05 ms. PC: il primo giro (albero per primo, a freddo) dava fino a +1 ms; rifatto a ordine inverso, uguali (9,80 contro 9,84; 9,82 contro 9,86-10,58; 8,72 contro 8,67-8,72). Collaudo completo senza classi peggiorate, +0 disegni in tutti gli anni.
+- LEZIONE confermata: al PC il primo banco dopo una pausa è più lento di mezzo millisecondo o uno, chiunque sia: la coppia si chiude sempre a ordine alternato.
+- Riserva 1305; scheda 194.

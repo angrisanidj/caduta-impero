@@ -1287,9 +1287,10 @@ var CASA_SOTTO=['float gPC=vPiano.x+vPiano.y*vLC.x+vPiano.z*vLC.z; float hGC=vLC
   '    float fl=floor(vLC.y/0.055); float bl=floor(aS/0.11+0.5*fl);',      // il filare e il blocco (sfalsato di mezzo blocco a ogni filare); un tono per blocco, senza il rumore cN (compilazione: un terzo più lunga)
   '    diffuseColor.rgb=vec3(0.36,0.31,0.25)*(0.82+0.3*vicS*(fract(sin(bl*12.9898+fl*78.233)*43758.55)-0.5))*(1.0-0.22*fiS)*mix(0.7,1.0,smoothstep(0.0,0.45,hGC));',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.62,0.58,0.5),coS*0.7); } }'].join(NLc);
-/* Botteghe, fascicolo botteghe-mestieri §6. Una sola tela interna, otto caselle
-   da 32 per 64 unità con un bordo di rispetto. Tre pixel per unità per le figure. */
-var telaVani=RM.tela(384,384,function(g){
+/* Botteghe, fascicolo botteghe-mestieri §§6 e 10. Alle otto caselle della
+   tela da 384 punti si aggiunge a destra una striscia di 64 per le fulloniche.
+   Gli altri disegni conservano posizione e risoluzione. */
+var telaVani=RM.tela(448,384,function(g){
   g.scale(3,3);
   function vano(n,disegna){
     g.save(); g.translate((n%4)*32,Math.floor(n/4)*64);
@@ -1495,6 +1496,50 @@ var telaVani=RM.tela(384,384,function(g){
     g.restore();
   }
   libreria();
+  /* Fullonica di Veranio Ipseo, Pompei. Aste con corde e panni chiari
+     dal dipinto. Conche fra muretti dall'incisione del pilastro e da Ostia.
+     Sul muro esterno solo i panni (Digesto 43,10,1,4), su fondo trasparente. */
+  function panni(esterno){
+    var n=esterno?4:5, passo=26/n, asta=esterno?10:9;
+    for(var i=0;i<2;i++){
+      var x=i?28:4;
+      piano(x-.38,esterno?3:0,.76,asta,'#856743');
+      piano(x-.38,esterno?3:0,.26,asta,'#dabb86');
+    }
+    piano(2,asta,28,1.35,'#684730'); piano(2,asta,28,.46,'#d4ab72');
+    for(var k=0;k<n;k++){
+      var a=3+k*passo, b=a+passo-.8, y=asta-.3;
+      var h=esterno?[44,53,48,55][k]:[30,27,32,28,31][k];
+      var giallo=k===1 || k===4, piega=a+(b-a)*.37;
+      sagoma([a+.5,y+1,b+1,y+1,b+.8,h+1.6,a+.3,h+.8],'rgba(48,31,20,.38)');
+      sagoma([a,y,b,y,b-.4,h-1,piega,h,a-.3,h-.4],giallo?'#e7c56e':'#e7dfc8');
+      sagoma([a+.2,y,piega,y,a+.8,h-1,a-.2,h-.4],giallo?'#ffe9a8':'#fff9e6');
+      sagoma([b-.8,y+1,b-.4,h-1,piega,h],giallo?'#bd914b':'#b2a68e');
+      piano(a,y,b-a,.96,giallo?'#fff0ad':'#fffbea');
+    }
+  }
+  function fullonica(){
+    g.save(); g.translate(128,0); g.scale(2/3,1);
+    piano(0,0,32,64,'#362824'); piano(2,4,28,54,'#54392c');
+    panni(false);
+    sagoma([4,44,28,44,32,64,0,64],'#836854');
+    for(var m=0;m<3;m++){
+      var x=2+m*12.6, r=4+m*10.6;
+      sagoma([x,39,r,34,r+2,34,x+2.6,39],'#dfbd8b');
+      sagoma([x+2.6,39,r+2,34,r+2,45,x+2.6,54],'#79543f');
+      piano(x,39,2.6,15,'#bf916a'); piano(x,39,2.6,.9,'#f3d9ae');
+    }
+    [9.6,22.2].forEach(function(c){
+      ovale(c,56,5.7,2.7,'#493528');
+      ovale(c,52,5,5.5,'#914a30');
+      ovale(c-.5,52.4,4.2,4.4,'#be6941');
+      ovale(c,50.7,5.2,3.8,'#e39862');
+      ovale(c,50.7,4.35,2.91,'#5d3328');
+      ovale(c,51.6,3.75,1.88,'#884933');
+    });
+    g.translate(0,64); panni(true); g.restore();
+  }
+  fullonica();
   /* Pane. Forno sul fondo e macina di lava sul basamento tondo. */
   vano(1,function(){
     piano(2,46,28,15,'#5a5552');
@@ -1528,13 +1573,29 @@ function dipingiVano(sh){
       'if(vVano.y>0.5){',
       '  vec2 pV=vec2(vUvR.x,1.0-vUvR.y)*256.0;',
       '  vec2 vanoUV=(pV-vec2(11.0+42.7*vVano.x,184.0))/vec2(22.0,38.0);',
-      '  if(vVano.y>5.5) vanoUV=(pV-vec2(8.0+42.7*vVano.x,183.0))/vec2(27.0,39.0);',
+      '  float casV=floor(vVano.y+0.5)-1.0;',
+      '  if(casV==5.0) vanoUV=(pV-vec2(8.0+42.7*vVano.x,183.0))/vec2(27.0,39.0);',
       '  float passoV=max(fwidth(vanoUV.x),fwidth(vanoUV.y));',
+      /* Fra due aperture restano 15,7 punti. Usare il tratto a sinistra,
+         a destra per la prima porta. Evita il taglio sull'ultima parete corta. */
+      '  bool fuoriV=false;',
+      '  if(casV==6.0){',
+      '    float trattoV=8.0+42.7*vVano.x+(vVano.x<0.5?28.0:-14.7);',
+      '    float uV=(pV.x-trattoV)/13.7;',
+      '    fuoriV=uV>=0.0 && uV<=1.0;',
+      '    if(fuoriV) vanoUV=vec2(uV,(pV.y-180.0)/32.0);',
+      '  }',
       '  if(all(greaterThanEqual(vanoUV,vec2(0.0))) && all(lessThanEqual(vanoUV,vec2(1.0))) && passoV<0.55){',
-      '    float casV=floor(vVano.y+0.5)-1.0;',
-      '    vec2 postoV=vec2(mod(casV,4.0)*32.0,floor(casV/4.0)*64.0);',
-      '    vec2 uvV=(postoV+vec2(1.5)+vanoUV*vec2(casV>4.5?93.0:29.0,61.0))/128.0;',
+      '    vec2 uvV;',
+      '    if(casV==6.0){',
+      '      uvV=vec2(384.0,fuoriV?192.0:0.0)+vec2(3.0,4.5)+vanoUV*vec2(58.0,183.0);',
+      '    }else{',
+      '      vec2 postoV=vec2(mod(casV,4.0)*32.0,floor(casV/4.0)*64.0);',
+      '      uvV=3.0*(postoV+vec2(1.5)+vanoUV*vec2(casV==5.0?93.0:29.0,61.0));',
+      '    }',
+      '    uvV/=vec2(448.0,384.0);',
       '    vec4 tintaV=mapTexelToLinear(texture2D(tVani,vec2(uvV.x,1.0-uvV.y)));',
+      '    if(fuoriV) tintaV.a*=1.0-uSerrata.y;',
       '    diffuseColor.rgb=mix(diffuseColor.rgb,tintaV.rgb,tintaV.a*(1.0-smoothstep(0.14,0.55,passoV)));',
       '  }','}','#include <alphamap_fragment>'].join(NLc));
 }
