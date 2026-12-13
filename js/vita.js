@@ -215,10 +215,11 @@ function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xeee
      e non si disegna. Il piano di marmo sporge 3 cm attorno al corpo; due bocche di dolii tonde. 30 triangoli. */
   B.metti(facce(scat(1.3,.94,.62,-.8,.47,.17),[0,1]),MUR).metti(facce(scat(1.36,.06,.68,-.8,.97,.17),[0,1,2,4]),MAR);      // il corpo intonacato (fianchi e fronte) e il piano di marmo; sporge 48 cm dal muro (prima 25: il resto stava dentro il muro pieno della bottega e da vicino si vedeva una lastra); fondo e retro non si vedono
   /* Lastre di reimpiego come confronto dal Caseggiato del Termopolio a Ostia (I,II,5).
-     Tagli e toni a schema. Sei triangoli sul fronte, sei per ciascuna bocca. */
+     Tagli e toni a schema. Sei triangoli sul fronte, otto per ciascuna bocca: 34 in tutto
+     (13 dicembre 2026: a sei lati, da vicino e dall'alto, le bocche si leggevano come esagoni). */
   function lastra(x,w,col){ B.metti(new THREE.PlaneGeometry(w,.94).translate(x,.47,.48),RM.col(col)); }
   lastra(-1.28,.34,0xb49675); lastra(-.845,.53,0xe3d8bf); lastra(-.365,.43,0xc3b5a2);
-  [-1.12,-.5].forEach(function(x){ B.metti(new THREE.CircleGeometry(.15,6).rotateX(-Math.PI/2).translate(x,1.002,.2),BOC); });      // le bocche dei dolii, fuori dal filo del muro
+  [-1.12,-.5].forEach(function(x){ B.metti(new THREE.CircleGeometry(.15,8).rotateX(-Math.PI/2).translate(x,1.002,.2),BOC); });      // le bocche dei dolii, fuori dal filo del muro
   return B.geometria(Math.max(1,N)); })();
   mBanchi=new THREE.InstancedMesh(geoBanco,matAn,Math.max(1,N)); mBanchi.count=0; mBanchi.visible=false; mBanchi.frustumCulled=false; mBanchi.castShadow=false; mBanchi.receiveShadow=true; mBanchi.userData.gruppo='vita'; RM.scene.add(mBanchi);
   mBanchi.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,N)*3).fill(1),3); }      // fatta alla prima chiamata: Pz e il materiale degli animali stanno più sotto nel file

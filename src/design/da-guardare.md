@@ -1544,7 +1544,7 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa è cambiato**: le finestre delle insulae hanno cornice, davanzale chiaro e un fondo non più nero piatto (quattro toni); le fasce dei solai sono più nette; le file di tegole si leggono meglio dall'alto; le porte delle botteghe hanno lo stipite in luce e un fondo in ombra; il bancone ha la fronte a tre lastre di marmo di toni diversi. Tutto dipinto nella trama: triangoli, disegni e case identici.
 - **Dove guardare**: nel 300, lungo l'Argileto e la Suburra da terra, a 20-60 m da una facciata al sole; un isolato dall'alto per le tegole e per i muri delle corti interne (devono restare chiari come prima); un bancone da vicino (un'insula su quattro ne ha uno davanti a una bottega).
 - **Non a posto**: al sole alcune finestre prendono un tono rosso-bruno e sembrano imposte di legno chiuse: è uno schema, detto in pagina, ma nessuna fonte letta dice come fossero chiuse (riserva 1246); tolte da me tre fasce di gronda in cima alla trama, che scurivano i muri delle corti interne; il passo regolare delle finestre e la trama uguale fra le case restano.
-- **Non provato**: telefono vero; notte (finestre accese); le bocche dei vasi sul bancone, passate da otto a sei lati, da vicino e dall'alto; un bancone al sole; `?fronti=tutte` (riserva 1247).
+- **Non provato**: telefono vero. (Alle 17:00 guardati un bancone al sole, la notte dall'alto e `?fronti=tutte`: a posto; le bocche dei vasi a sei lati sembravano esagoni e sono tornate a otto lati, versione 20261213-1658, riserva 1247.)
 
 ## Cose che puoi dirci solo tu
 
