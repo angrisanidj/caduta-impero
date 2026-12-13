@@ -120,9 +120,31 @@ Arrivate il 9 dicembre pomeriggio (quarto archivio dell'utente, `src/prove/foto-
 
 | n. | Fonte | Per quale monumento | Che cosa deciderebbe | Stato | Come | Se non arriva |
 |---|---|---|---|---|---|---|
-| C1 | R. Krautheimer, *Corpus basilicarum christianarum Romae* I-V, le TAVOLE fuori testo delle piante misurate (archive.org `corpus-basilicarum`) | Damaso (vol. II tavv. IX-X), Martino (vol. III tav. X), Lucina (vol. II tavv. XII-XIII), Coronati (vol. IV tavv. I-II), Anastasia (vol. I tavv. IX-X), Giovanni e Paolo (vol. I tavv. XXXV-XXXIX) | scala e nord per atri e lunghezze | non aperte (13 dicembre 2026: letti testo e figure nel testo) | archive.org, pagine delle tavole; pannello se chiede il prestito | misure dal testo, atri a schema |
+| C1 | R. Krautheimer, *Corpus basilicarum christianarum Romae* I-V, le TAVOLE fuori testo delle piante misurate (archive.org `corpus-basilicarum`) | Damaso (vol. II tavv. IX-X), Martino (vol. III tav. X), Lucina (vol. II tavv. XII-XIII), Coronati (vol. IV tavv. I-II), Anastasia (vol. I tavv. IX-X), Giovanni e Paolo (vol. I tavv. XXXV-XXXIX) | scala e nord per atri e lunghezze | non aperte (13 dicembre 2026: letti testo e figure nel testo). **13 dicembre sera**: aperta dal pannello la pagina del volume I: NON chiede il prestito, ha il lettore di pagine pubblico (383 pagine); le tavole si possono guardare da lì senza l'utente. Non ancora guardate: è un giro di ricerca da fare, dopo l'area Capitolina e le botteghe | archive.org, lettore di pagine dal pannello (nessun prestito) | misure dal testo, atri a schema |
 | C2 | Ch. Hülsen, *Le chiese di Roma nel medio evo* (1927) | le nove chiese non raggiunte, Apollinare, Bonifacio, Eustachio, Trastevere | date e notizie altomedievali; il chiostro di Trastevere dell'828 | non cercato il 13 dicembre | biblioteca o copia digitale | modello com'è, detto in scheda |
 | C3 | *Liber Pontificalis*, ed. Duchesne, vite di Adriano I, Leone III, Gregorio IV, Leone IV | portici, atri, chiostri delle chiese minori | parole esatte invece delle citazioni di Krautheimer | non riletto il 13 dicembre | archive.org (Duchesne) | citazioni di Krautheimer |
 | C4 | Vedute di Sant'Eustachio: Fra Santi 1588, Cruyl 1664 (Albertina n. 20974), De Rossi, *Piante icnografiche*, tav. II, 1 | Sant'Eustachio | forma prima del 1701 | non guardate | Albertina in rete; pannello | basilica di forma ignota, detta in scheda |
 | C5 | De Rossi, notizie degli scavi (Bullettino di archeologia cristiana); pianta completa di San Teodoro con la scala | Santa Maria in Trastevere, San Teodoro | forma della basilica del IV secolo; aula del 600 | non cercate | biblioteca | schema detto in scheda |
 | C6 | H.-I. Marrou, «Autour de la bibliothèque du pape Agapit», *Mélanges de l'École française de Rome* XLVIII (1931), pp. 124 sgg.; Krautheimer vol. I fig. 166 e tav. XXXIV, 2; scavi sotto la Cancelleria dopo il 1988 (pista a memoria, non letta) | San Gregorio al Celio, San Lorenzo in Damaso | sala absidata accanto al monastero; pianta della chiesa di Damaso | non aperti | Persée dal pannello (l'utente); archive.org | monastero e Damaso a schema |
+
+## Il LTUR in rete (trovato il 13 dicembre 2026, sera)
+
+Il testo del *Lexicon Topographicum Urbis Romae* (a cura di E. M. Steinby) è leggibile in rete, senza prestito, per QUATTRO volumi su cinque: su archive.org gli identificativi `steinby-eva-margareta-ltur-i-a-c.-parte-1` (I, A-C), `-iii-h-o.-parte-1` (III, H-O), `-iv-p-s.-parte-1` (IV, P-S), `-v-t-z.-parte-1` (V, T-Z); il testo intero sta alla pagina «Full text» di ciascuno. Il volume II (D-G) NON è stato trovato (cercato con l'elenco di archive.org per titolo e identificativo). Sono copie caricate da un terzo di un'opera ancora protetta: si LEGGONO dal pannello per i fatti, non si scaricano, non si copiano in pagina né nel repository; citazioni brevi. Le FIGURE (tavole in fondo ai volumi) non sono nel testo: restano da guardare.
+
+Il rimando al volume I l'ha dato l'altro agente dell'utente (archivio `src/prove/fonti-altro-agente-integrazione-20261213/`, soli rimandi: nulla conta come letto finché non lo leggiamo noi). LETTA finora una voce sola: «Area Capitolina» (I, pp. 114-117, Reusser), nel fascicolo `src/testi/dossier/area-capitolina.md`.
+
+Righe di questo catalogo che il LTUR in rete può chiudere o stringere, da rileggere quando tocca al loro giro:
+
+| Riga | Voce del LTUR | Volume |
+|---|---|---|
+| A10 | Area Capitolina (LETTA); Capitolium; Clivus Capitolinus; Fides, aedes | I |
+| A8 | Aqua Claudia; Amphitheatrum Castrense; Circus Varianus | I |
+| A8 | Muri Aureliani | III |
+| T18 | Iuno Regina, aedes (in campo); Iuppiter Stator, aedes (in campo) | III |
+| T18 | Porticus Octaviae | IV |
+| teatri | Theatrum Marcelli, Theatrum Pompei, Theatrum Balbi, Crypta Balbi (I) | V, I |
+| terme | Thermae Antoninianae, Constantinianae, Diocletiani, Helenae, Neronianae, Titi, Traiani | V |
+| Sessorio | Sessorium | IV |
+| botteghe | Argiletum (I); Subura (IV); Vicus Sandaliarius e gli altri vici dei mestieri (V); Tabernae (V) | I, IV, V |
+
+I nomi delle voci in questa tabella, tranne «Area Capitolina», sono DEDOTTI dall'ordine alfabetico dei volumi e non controllati sugli indici: chi apre un volume controlla prima che la voce ci sia e come si chiama. Per la stessa deduzione cadrebbero nel volume II, che manca, le voci in D-G (Domus, Forum…).
