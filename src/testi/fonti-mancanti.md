@@ -159,3 +159,17 @@ Righe di questo catalogo che il LTUR in rete può chiudere o stringere, da rileg
 | botteghe | Argiletum (I); Subura (IV); Vicus Sandaliarius e gli altri vici dei mestieri (V); Tabernae (V) | I, IV, V |
 
 I nomi delle voci in questa tabella, tranne «Area Capitolina», sono DEDOTTI dall'ordine alfabetico dei volumi e non controllati sugli indici: chi apre un volume controlla prima che la voce ci sia e come si chiama. Per la stessa deduzione cadrebbero nel volume II, che manca, le voci in D-G (Domus, Forum…).
+
+## Campidoglio e area Capitolina: che cosa resta da leggere (13 dicembre 2026, notte)
+
+Rimandi dell'altro agente dell'utente (due archivi in `src/prove/`, solo collegamenti), controllati a campione dalla sessione principale. Stato delle letture in coda a `src/testi/dossier/area-capitolina.md`.
+
+| N. | Fonte | Per che cosa | Stato |
+|---|---|---|---|
+| K1 | P. Mazzei, *Il Campidoglio. Dalle origini alla fine dell'antichità. La carta archeologica* (2019), tomo I, schede 53-85 (Academia `147395399`, pp. 389-510) | muri di sostegno, linea della fronte, quote | LETTE dalla sessione principale la 65E (in parte) e la 64B (inizio e allegato); 64A, 81-83 e la sezione di Ioppolo (p. 503 fig. 3) solo riferite dall'altro agente. Si guardano dal pannello come immagini |
+| K2 | Mazzei 2019, capitolo 9 (Fides e Ops) e Tavola I | se e dove disegnare Fides (riserva 1277) | non trovati in rete: forse in un altro file su Academia, da cercare |
+| K3 | C. Häuber, lezione di Tubinga del 1º giugno 2010 (fortvna-research.org) | critica alla carta di Reusser | LETTO il commento alla diapositiva 17; non il resto |
+| K4 | C. Häuber, *Das Archäologische Informationssystem AIS ROMA* (2005), capitolo III e carte 2-5 | ricostruzioni a confronto | letto solo il riassunto |
+| K5 | A. Ammerman, N. Terrenato, «Nuove osservazioni sul Colle Capitolino», BullCom 97 (1996), pp. 35-46, fig. 5 a p. 41 | forma vera del colle, curve di livello: serve al giro del rilievo | non letto (JSTOR e Torrossa: lo apre l'utente) |
+| K6 | J. Moralee, *Rome's Holy Mountain. The Capitoline Hill in Late Antiquity* (Oxford 2017), capitoli 2 e 3 | stato del colle dal V all'VIII secolo (riserva 1153) | non letto: è la sola pista per il parziale «rovina»; libro a pagamento, lo apre l'utente o si cerca in prestito |
+| K7 | C. Reusser, *Der Fidestempel auf dem Kapitol* (1993), figure 3, 4, 6 | carta dell'area secondo Reusser | vista solo una parte della 3, riprodotta in Mazzei |

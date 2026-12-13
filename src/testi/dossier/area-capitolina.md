@@ -541,6 +541,17 @@ Conclude il contrario su quasi tutto: i templi di Fides e di Ops non si possono 
 3. **Fides**: posto, attribuzione dei resti e pianta sono contestati (Reusser contro Häuber). Per la regola delle fonti poco sicure NON si disegna ancora un tempio di Fides con le misure di Reusser. Prima si legge che cosa ne dice Mazzei 2019, che è la carta archeologica più recente. Un dato utile per gli anni tardi, se l'attribuzione regge: il podio era ancora sul colle nell'852, perché frana solo dal XIII secolo.
 4. **Stato dopo il 455**: nulla di nuovo (riserva 1153).
 
+### Controllo a campione del secondo archivio dell'altro agente (13 dicembre 2026, notte)
+
+Archivio `src/prove/fonti-altro-agente-capitolina-verifiche-20261213/` (una scheda di rimandi). Due affermazioni rilette da me, tutte e due giuste:
+
+- **Häuber, lezione del 2010, diapositiva 17** (la figura 4 di Reusser 1993), LETTO il commento: Reusser fa coincidere il pianoro cinto di mura con l'area Capitolina e lo allarga a nord-est per metterci il tempio di Iuppiter Custos; «anche in Reusser il pianoro è preso molto troppo grande», tanto che il suo tempio sta tutto sul pianoro; dietro il tempio una linea tratteggiata dice che lì l'estensione non si conosce, perché il colle è franato dopo l'antichità. Più avanti: la carta era superata già nel 1996 dai carotaggi di Ammerman e Terrenato. Riguarda il PIANORO NATURALE: non dà un limite in ettari per la terrazza artificiale.
+- **Mazzei 2019, scheda 64B** (p. 472), LETTI l'inizio e l'allegato: il 12 settembre 1886 un cedimento davanti a Palazzo Caffarelli scoprì un tratto di muro di cappellaccio alto undici filari, circa 4,30 m, spesso più di due metri in almeno un tratto, di blocchi «sovrapposti senza cemento». Sono misure del resto trovato, non dell'altezza antica.
+
+Riferito dall'altro agente e NON riletto: scheda 64A (muro di 16 m nella carta di Lanciani, forse ipotetico); schede 81-83 (muri di sostegno di cappellaccio e di tufo di Grotta Oscura alle pendici sud, taberne adrianee addossate, sezione di Ioppolo a p. 503); Mazzei rinvia Fides e Ops al capitolo 9; Moralee 2017 sul Campidoglio tardoantico (letti da lui solo i riassunti).
+
+Per il modello: confermato il punto 1 qui sopra (muro massiccio in opera quadrata a secco, di grande spessore); nulla di nuovo per i punti 2-4. L'elenco di ciò che resta sta nelle righe K1-K7 di `src/testi/fonti-mancanti.md`.
+
 ### Da leggere ancora (in ordine)
 
 Mazzei 2019: le schede su Fides e sui resti di Sant'Omobono, la 64A e la 64B, la Tavola 1; Häuber 2005 capitolo III e le carte 2-5; Reusser 1993 figure 3, 4, 6 (la 3 è riprodotta in Mazzei); Ammerman e Terrenato 1996 (Torrossa: forse a pagamento).
