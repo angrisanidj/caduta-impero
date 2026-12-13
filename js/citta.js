@@ -687,8 +687,33 @@ var texMuri=RM.tela(256,256,function(g,W,H){
   g.fillStyle='rgba(110,85,60,.22)'; [50,83,116].forEach(function(y){ g.fillRect(0,y,W,2); });      // i solai
   g.fillStyle='rgba(235,226,208,.95)'; g.fillRect(0,148,W,4); g.fillStyle='rgba(90,70,50,.3)'; g.fillRect(0,152,W,2);      // la fascia sopra il piano delle botteghe
   g.fillStyle='rgba(95,75,55,.18)'; g.fillRect(0,226,W,30);                                  // lo zoccolo
-  FIN.forEach(function(f){ g.fillStyle='#35281f'; g.fillRect(f[0],f[1],f[2],f[3]); });
+  /* Spessore apparente di spalle e davanzale nella trama esistente. Schema di luce,
+     senza cambiare le aperture, il graticcio o la scelta delle finestre accese.
+     Le prime righe in cima alla trama NON si dipingono: le leggono i muri delle corti interne,
+     che hanno la trama ferma (13 dicembre 2026: tre fasce di gronda li scurivano, tolte). */
+  function fascia(x,y,w,h,t){ g.fillStyle=t; g.fillRect(x,y,w,h); }
+  [50,83,116,148].forEach(function(y){
+    fascia(0,y-1,W,2,'#fff9e7'); fascia(0,y+1,W,2,'#b09a80'); });
+  FIN.forEach(function(f,i){
+    var x=f[0], y=f[1], w=f[2], h=f[3];
+    if(y===180){ fascia(x,y,w,h,'#35281f'); return; }
+    fascia(x-1,y-1,w+2,h+2,'#b79a7b');
+    fascia(x,y,w,h,'#30241c');
+    fascia(x,y,1.8,h,'#84654b'); fascia(x+w-1,y,1,h,'#594332');
+    fascia(x,y,w,2,'#241b17');
+    fascia(x+2,y+3,w-3,h-3,['#574539','#342b25','#483429','#705442'][(i*7+(i/10|0))%4]);
+    fascia(x-1,y+h+1,w+3,2,'rgba(87,58,39,.48)');
+    fascia(x-2,y+h-1,w+4,2,'#fff8df');
+  });
   for(var t=0;t<6;t++){ var x=8+t*42.7; g.fillStyle='rgba(150,84,54,.9)'; g.fillRect(x-3,174,33,6); g.fillStyle='rgba(95,55,38,.5)'; for(var k=0;k<8;k++) g.fillRect(x-2+k*4.1,174,1,6);      // la piattabanda di mattoni sopra la porta della bottega (3 dicembre 2026: così a Ostia, Casa di Diana, e all'Ara Coeli; prima un architrave di legno)
+    /* Imbotte e fondo in ombra con la luce che rientra dalla via. Schema, senza merci aggiunte. */
+    g.fillStyle='#755640'; g.fillRect(x,180,27,42);
+    g.fillStyle='#382a22'; g.fillRect(x+3,180,24,42);
+    g.fillStyle='#271f1a'; g.fillRect(x,180,27,4);
+    g.fillStyle=['#645044','#4c392d','#765e48'][t%3]; g.fillRect(x+4,188,21,34);
+    g.fillStyle='#38291f'; g.fillRect(x+5,188,13+(t*7%8),34);
+    g.fillStyle='#ac805b'; g.fillRect(x+1,184,1,38);
+    g.fillStyle='rgba(84,56,35,.28)'; g.fillRect(x-2,180,31,4);
     g.fillStyle='rgba(80,60,45,.55)'; g.fillRect(x+27,180,4,46);                               // lo stipite fra una bottega e l'altra, in ombra
     g.fillStyle='rgba(226,219,200,.92)'; g.fillRect(x-1,222,29,4); }                           // la soglia di travertino (fotografie di Ostia e della via Biberatica)
 });
@@ -718,7 +743,9 @@ var texCoppi=RM.tela(64,64,function(g,W,H){
   g.fillStyle='#aa6243'; g.fillRect(0,0,W,H);
   for(var x=0;x<W;x+=4){ g.fillStyle=x%8?'#9a573e':'#be8263'; g.fillRect(x,0,2,H); }
   for(var i=0;i<140;i++){ g.fillStyle='rgba('+(rf()<.5?'70,40,25':'230,170,120')+','+(.05+rf()*.12)+')'; g.fillRect(rf()*W,rf()*H,3,5); }
-  g.fillStyle='rgba(60,35,22,.22)'; for(var y=0;y<H;y+=8) g.fillRect(0,y,W,1);
+  for(var y=0;y<H;y+=8){
+    g.fillStyle='rgba(62,34,21,.44)'; g.fillRect(0,y,W,1.25);
+    g.fillStyle='rgba(255,205,158,.28)'; g.fillRect(0,y+6.6,W,1.1); }
 }); texCoppi.repeat.set(2,1.5);
 var texRudere=RM.tela(64,64,function(g,W,H){                     // muro scrostato: intonaco a chiazze sul mattone, finestre vuote
   g.fillStyle='#d9cfc0'; g.fillRect(0,0,W,H);
@@ -1366,10 +1393,10 @@ var SOLAI=[.42,.547,.676];      // le linee della trama sopra il mezzanino, il p
 RM.postoBalcone=function(b,u){ if(!b.bal) return null; var Y=b.alt+.15, yB=0, sB, f=b.bal[0];
   for(sB=0;sB<SOLAI.length;sB++){ yB=b.y-.15+SOLAI[sB]*b.bal[3]*Y; if(yB>=b.bal[4]+.3) break; } if(sB===SOLAI.length) return null;
   var aB=b.ry+f*Math.PI/2, eB=(f%2?b.w:b.d)/2+.004+.045, lx=b.bal[2]+u*b.bal[1]; return [b.x+Math.sin(aB)*eB+Math.cos(aB)*lx, yB, b.z+Math.cos(aB)*eB-Math.sin(aB)*lx, aB]; };
-function balconeGeo(det){ var B=new RM.Costruttore(), LG=RM.col(0x6a5038), LG2=RM.col(0x56402e), n=det>1?5:2, k;
+function balconeGeo(det){ var B=new RM.Costruttore(), LG=RM.col(0x6a5038), LG2=RM.col(0x473326), n=det>1?5:2, k;
   if(det<1) return B.geo(new THREE.PlaneGeometry(.001,.001),LG).geometria();
   B.scatola(1,.014,.085,0,-.014,.0425,LG);                                    // il tavolato, 85 cm fuori dal muro
-  B.scatola(1,.045,.006,0,0,.082,LG); B.scatola(1,.012,.012,0,.086,.08,LG2);  // l'asse del parapetto e il corrimano
+  B.scatola(1,.045,.006,0,0,.082,LG); B.scatola(1,.012,.012,0,.086,.08,LG);  // l'asse del parapetto e il corrimano
   B.scatola(.01,.1,.012,-.495,0,.08,LG2); B.scatola(.01,.1,.012,.495,0,.08,LG2);
   for(k=0;k<n;k++) B.scatola(.01,.04,.065,-.45+.9*k/(n-1),-.054,.033,LG2);     // le mensole
   return B.geometria(); }

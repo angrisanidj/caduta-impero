@@ -1539,6 +1539,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: il miglioramento di protagonisti e folla è modesto, da lontano quasi nullo; ho tolto dalla patch la statura diversa di Carlo e del papa (nessuna fonte letta); solo per l'800 la pagina dice che vesti e pose sono uno schema (riserve 1239-1241).
 - **Non provato**: telefono vero; notte; 274, 852 e la cupola del 663 da vicino.
 
+## 186. Finestre delle insulae, tegole, botteghe e banconi (13 dicembre, patch 01 e 02 della città dell'altro agente)
+
+- **Che cosa è cambiato**: le finestre delle insulae hanno cornice, davanzale chiaro e un fondo non più nero piatto (quattro toni); le fasce dei solai sono più nette; le file di tegole si leggono meglio dall'alto; le porte delle botteghe hanno lo stipite in luce e un fondo in ombra; il bancone ha la fronte a tre lastre di marmo di toni diversi. Tutto dipinto nella trama: triangoli, disegni e case identici.
+- **Dove guardare**: nel 300, lungo l'Argileto e la Suburra da terra, a 20-60 m da una facciata al sole; un isolato dall'alto per le tegole e per i muri delle corti interne (devono restare chiari come prima); un bancone da vicino (un'insula su quattro ne ha uno davanti a una bottega).
+- **Non a posto**: al sole alcune finestre prendono un tono rosso-bruno e sembrano imposte di legno chiuse: è uno schema, detto in pagina, ma nessuna fonte letta dice come fossero chiuse (riserva 1246); tolte da me tre fasce di gronda in cima alla trama, che scurivano i muri delle corti interne; il passo regolare delle finestre e la trama uguale fra le case restano.
+- **Non provato**: telefono vero; notte (finestre accese); le bocche dei vasi sul bancone, passate da otto a sei lati, da vicino e dall'alto; un bancone al sole; `?fronti=tutte` (riserva 1247).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

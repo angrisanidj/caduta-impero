@@ -206,15 +206,19 @@ function preparaBanconi(){ BC=true;
         L.push({x:x, z:z, y:y, yaw:a, fino:fi, r:RM.grana(n*13+f*7+q,587)}); } }
     if(L.length){ L.sort(function(p,o){ return p.r-o.r; }); b.bc=L[0]; } }); }
 var mBanchi=null;
-function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xeee8dc), MUR=RM.col(0xd2b892), BOC=RM.col(0x2a1f18);      // in metri, la fronte verso +z (la strada); x lungo il muro. 4 dicembre 2026, ritocco: intonaco caldo e marmo più chiaro (prima un grigio che in ombra sembrava cemento)
+function faiBanchi(){ var geoBanco=(function(){ var B=new Pz(), MAR=RM.col(0xeee8dc), MUR=RM.col(0x9b8064), BOC=RM.col(0x2a1f18);      // in metri, la fronte verso +z (la strada); x lungo il muro. 4 dicembre 2026, ritocco: intonaco caldo e marmo più chiaro (prima un grigio che in ombra sembrava cemento)
   function facce(g,quali){ var q=g.toNonIndexed(), P=q.attributes.position.array, Nn=q.attributes.normal.array, p=[], nn=[];      // solo le facce che si vedono (ordine di BoxGeometry: +x, -x, +y, -y, +z, -z)
     quali.forEach(function(f){ for(var i=f*18;i<f*18+18;i++){ p.push(P[i]); nn.push(Nn[i]); } });
     var r=new THREE.BufferGeometry(); r.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); r.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3)); return r; }
   /* 4 dicembre 2026, ritocco (riserva 547): prima un blocco lungo 2,3 m che chiudeva quasi tutta la porta larga 3. Il bancone a L di Ostia (I,II,5) lascia l'ingresso: qui il braccio
      corto sulla soglia, 1,3 m contro lo stipite sinistro (da -1,45 a -0,15 m: resta libero 1,6 m del vano); il braccio lungo va dentro la bottega, che nel modello è un muro pieno,
      e non si disegna. Il piano di marmo sporge 3 cm attorno al corpo; due bocche di dolii tonde. 30 triangoli. */
-  B.metti(facce(scat(1.3,.94,.62,-.8,.47,.17),[0,1,4]),MUR).metti(facce(scat(1.36,.06,.68,-.8,.97,.17),[0,1,2,4]),MAR);      // il corpo intonacato (fianchi e fronte) e il piano di marmo; sporge 48 cm dal muro (prima 25: il resto stava dentro il muro pieno della bottega e da vicino si vedeva una lastra); fondo e retro non si vedono
-  [-1.12,-.5].forEach(function(x){ B.metti(new THREE.CircleGeometry(.15,8).rotateX(-Math.PI/2).translate(x,1.002,.2),BOC); });      // le bocche dei dolii, fuori dal filo del muro
+  B.metti(facce(scat(1.3,.94,.62,-.8,.47,.17),[0,1]),MUR).metti(facce(scat(1.36,.06,.68,-.8,.97,.17),[0,1,2,4]),MAR);      // il corpo intonacato (fianchi e fronte) e il piano di marmo; sporge 48 cm dal muro (prima 25: il resto stava dentro il muro pieno della bottega e da vicino si vedeva una lastra); fondo e retro non si vedono
+  /* Lastre di reimpiego come confronto dal Caseggiato del Termopolio a Ostia (I,II,5).
+     Tagli e toni a schema. Sei triangoli sul fronte, sei per ciascuna bocca. */
+  function lastra(x,w,col){ B.metti(new THREE.PlaneGeometry(w,.94).translate(x,.47,.48),RM.col(col)); }
+  lastra(-1.28,.34,0xb49675); lastra(-.845,.53,0xe3d8bf); lastra(-.365,.43,0xc3b5a2);
+  [-1.12,-.5].forEach(function(x){ B.metti(new THREE.CircleGeometry(.15,6).rotateX(-Math.PI/2).translate(x,1.002,.2),BOC); });      // le bocche dei dolii, fuori dal filo del muro
   return B.geometria(Math.max(1,N)); })();
   mBanchi=new THREE.InstancedMesh(geoBanco,matAn,Math.max(1,N)); mBanchi.count=0; mBanchi.visible=false; mBanchi.frustumCulled=false; mBanchi.castShadow=false; mBanchi.receiveShadow=true; mBanchi.userData.gruppo='vita'; RM.scene.add(mBanchi);
   mBanchi.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,N)*3).fill(1),3); }      // fatta alla prima chiamata: Pz e il materiale degli animali stanno più sotto nel file
