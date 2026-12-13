@@ -1835,15 +1835,16 @@ var PC_SALE=1/42, PC_SCENDE=1/35, PC_PAVIMENTO=1/24, PC_LUNGO=.045, PC_N=90, PC_
 var SENZA_AO=/[?&]ao=0/.test(location.search), FIRMA='';      // ?ao=0 spegne l'occlusione d'ambiente (per le prove: le righe orizzontali dell'iPhone, 25 novembre 2026)
 try{ FIRMA=[screen.width,screen.height,Math.round((window.devicePixelRatio||1)*100)].join('x')+(PC_Q?'-'+PC_REGOLA:'')+'-s5'; }catch(e){}      // -s5 (28 novembre 2026, quinto giro): i gradini ricordati prima della scala adattiva erano scelti nel 235 senza margine per i secoli tardi: si rimisura      // sul PC la firma porta la versione della regola: i gradini ricordati con la regola dei telefoni (fino al 25 novembre 2026) non valgono più
 var P_DEF=PC_Q?2:(piccolo||TOCCO_Q)?1:2, qScelta=null, qUrl=(/[?&]qualita=(bassa|telefono|media|alta|massima)/.exec(location.search)||[])[1], memAuto=null;      // senza misura: «telefono» sui dispositivi al tocco e sugli schermi piccoli, «media» sul PC
-var TEL_DEF=!PC_Q && (piccolo||TOCCO_Q);      // 13 dicembre 2026 (l'utente: «da mobile la versione automatica sia impostata su telefono di default. Con la possibilità ovviamente di cambiare»): sui telefoni, e su ogni dispositivo al tocco o a schermo piccolo, chi non ha mai scelto parte da «telefono» FISSO, non dall'automatica che sale e scende; col bottone «Qualità» si cambia come prima, e chi sceglie «automatica» la ritrova alla visita dopo (in 'rm-qualita' resta scritto 'auto')
-try{ var qMem=localStorage.getItem('rm-qualita'); if(NOMI_Q.indexOf(qMem)>=0){ qScelta=qMem; var dm=+localStorage.getItem('rm-qualita-dens'); if(dm>0) densMano=dm; } else if(TEL_DEF && qMem!=='auto') qScelta='telefono';
-  var ma=JSON.parse(localStorage.getItem('rm-qualita-auto')||'null'), et=ma?Date.now()-ma.t:-1; if(ma && NOMI_Q.indexOf(ma.g)>=0 && ma.s===FIRMA && et>=0 && et<7*864e5) memAuto=ma; }catch(e){ if(TEL_DEF && !qScelta) qScelta='telefono'; }
+var TEL_DEF=!PC_Q && (piccolo||TOCCO_Q);      // 13 dicembre 2026 (l'utente: «da mobile la versione automatica sia impostata su telefono di default. Con la possibilità ovviamente di cambiare»): sui telefoni, e su ogni dispositivo al tocco o a schermo piccolo, l'automatica parte da «telefono» (P_DEF) e, subito dopo (lo stesso giorno: «Fai in modo che può cambiare verso l'alto (a media o alta o massima) ma mai verso il basso sotto telefono»), può salire ma NON scende mai sotto «telefono»: P_MIN qui sotto è il gradino più basso dell'automatica; «bassa» resta solo come scelta a mano col bottone «Qualità». Con questo, sui telefoni in automatica, non lavora più nemmeno il regolatore di prima (risoluzione sotto 1, ombre spente), che in automatica conta solo in «bassa»
+try{ var qMem=localStorage.getItem('rm-qualita'); if(NOMI_Q.indexOf(qMem)>=0){ qScelta=qMem; var dm=+localStorage.getItem('rm-qualita-dens'); if(dm>0) densMano=dm; }
+  var ma=JSON.parse(localStorage.getItem('rm-qualita-auto')||'null'), et=ma?Date.now()-ma.t:-1; if(ma && NOMI_Q.indexOf(ma.g)>=0 && ma.s===FIRMA && et>=0 && et<7*864e5) memAuto=ma; }catch(e){}
 if(qUrl){ qScelta=qUrl; var dU=+((/[?&]dens=([\d.]+)/.exec(location.search)||[])[1]); densMano=dU>0?dU:null; }      // ?qualita=massima&dens=2 per le prove
 var NS=SCALA.length, ND=DPASSI.length-1, TOP=NS-1+ND;      // in automatica la scala continua dopo «massima» con i passi della densità: posizioni da 0 a TOP
 function posDi(nome){ return SCALA.indexOf(NOMI_Q.indexOf(nome)); }
 function gDi(p){ return SCALA[Math.min(p,NS-1)]; }
 function dpDi(p){ return Math.max(0,p-(NS-1)); }
-var p0=qScelta?posDi(qScelta):memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF;
+var P_MIN=TEL_DEF?posDi('telefono'):0;      // il gradino più basso dell'automatica: «telefono» sui telefoni, «bassa» sul PC
+var p0=qScelta?posDi(qScelta):Math.max(P_MIN,memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF);
 var alta={p:p0, g:gDi(p0), partenza:Math.min(p0,NS-1), ritorni:0, spenta:false, calore:false, giuFermo:false, verifica:null, blocco:0, discesa:-1e9, cambio:0, salvato:true, calma:0, f:[], motivo:'', calmo:true, calmoD:true, calmoDa:0, densFerma:false, ascoltatori:[]};      // calmoD: tranquilla da più di 0,7 secondi (la densità alta torna solo allora: non si rifà la tela a ogni tocco); densFerma: dopo una discesa dalla densità alta non la si riprova più
 var altaAdatta=!fermo && !qScelta, provaQ=null;      // in automatica: nessuna scelta a mano, regolatore acceso
 var avvio={fatta:!altaAdatta || !!memAuto, carico:0, f:[], calma:0, primo:0, scese:0};      // la misura d'avvio: si fa una volta, se non c'è un gradino ricordato
@@ -1905,7 +1906,7 @@ function misuraAvvio(dt,lavoro,ora,calmo,T){
   if(PC_Q){ pulito=s<suPC(T) && l50<=n*.02 && l<T*.63; lento=s>giuPC(T) || (alta.p!==P_MEDIA && l50>n*.13); }      // sul PC le soglie del PC: si parte da «media», che scende solo sotto i 24 al secondo (il pavimento)
   a.ultima={media:+(s*1000).toFixed(1), lunghi:lunghi, lavoro:+(l*1000).toFixed(1), carico:a.carico, gradino:nomeQ()};
   if(a.carico===0){
-    if(lento && alta.p>0 && a.scese<2){ a.scese++; mettiAlta(alta.p-1,'misura'); return; }      // lento: un gradino sotto, e si riprova
+    if(lento && alta.p>P_MIN && a.scese<2){ a.scese++; mettiAlta(alta.p-1,'misura'); return; }      // lento: un gradino sotto, e si riprova
     if(pulito && !a.scese){ a.carico=1; return; }
     fineAvvio(alta.p); return; }
   if(pulito && a.carico<2){ a.carico=2; return; }
@@ -1923,7 +1924,7 @@ function lentoPC(lento,n){
   if(n<PC_N){ alta.contaPC=PC_N-1; alta.lentiPC=0; return false; }      // la finestra si sta riempiendo (dopo un cambio, un volo, uno scorrimento): la prima si giudica appena è piena
   if(++alta.contaPC<PC_N) return false;
   alta.contaPC=0; alta.lentiPC=lento?(alta.lentiPC||0)+1:0; return alta.lentiPC>=2; }
-function fineAvvio(p){ avvio.fatta=true; avvio.carico=0; alta.partenza=p; avvio.esito=NOMI_Q[SCALA[p]]; mettiAlta(p,'misura'); alta.blocco=performance.now()+4000; salvaSubito(); }
+function fineAvvio(p){ p=Math.max(P_MIN,p); avvio.fatta=true; avvio.carico=0; alta.partenza=p; avvio.esito=NOMI_Q[SCALA[p]]; mettiAlta(p,'misura'); alta.blocco=performance.now()+4000; salvaSubito(); }
 /* Isteresi (25 novembre 2026; sull'iPhone il gradino andava avanti e indietro fra «alta» e «massima»): non contano i fotogrammi del secondo dopo uno scorrimento della pagina,
    un cambio di misura (la barra degli indirizzi di Safari che entra ed esce), il ritorno della scheda in primo piano, e del secondo e mezzo dopo un cambio d'anno
    (si ricostruisce mezza città); la finestra delle misure si svuota. Per scendere non basta un fotogramma lungo isolato: il più lungo dei venti non conta nella media
@@ -1951,7 +1952,7 @@ function giudica(dt,lavoro,ora,calmo){
     if(s>v.prima*.93 && s>(PC_Q?giuPC(T):T*1.09)){ mettiAlta(alta.p+1,'inutile'); alta.partenza=alta.p; alta.giuFermo=true; alta.spenta=true; return; } s=0; }
   var BLOCCO_GIU=SCALA_FISSA?90000:20000;      // dopo una discesa non si risale per novanta secondi; con la scala adattiva venti (nel frattempo il ritmo lo tiene lei, e il calore non si distingue più dal peso degli anni tardi)
   var puoGiu=SCALA_FISSA?(calmo || alta.p>alta.partenza):(calmo && RM.scalaAdatta.lascia(sc?3000:2000));      // con la scala adattiva (28 novembre 2026) si scende di gradino solo a camera ferma e quando la scala è al minimo da due secondi (o il freno è il processore, che la scala non toglie): fino ad allora i 60 li tiene lei
-  if(alta.p>0 && !alta.giuFermo && !alta.verifica && puoGiu){      // con una verifica in corso non si scende ancora: prima si vede se la discesa è servita
+  if(alta.p>P_MIN && !alta.giuFermo && !alta.verifica && puoGiu){      // con una verifica in corso non si scende ancora: prima si vede se la discesa è servita
     var mx=0; n=Math.min(PC_Q?PC_N:20,f.length/2); for(k=0;k<n;k++){ var fk=f[f.length-2-2*k]; s+=fk; if(fk>mx) mx=fk; if(fk>(PC_Q?PC_LUNGO:T*1.09)) l++; }
     var giu=PC_Q?lentoPC((s-mx)/(n-1)>giuPC(T) || (alta.p>P_MEDIA && l>=n*.13),n):(n>=12 && (s-mx)/(n-1)>T*1.09 && l>=4);
     if(sc) giu=n>=20 && (s-mx)/(n-1)>T*1.25 && l>=8;      // in scena: solo se proprio non regge      // sul PC: novanta fotogrammi sotto i 35 al secondo di media (a «media» sotto i 24) o, sopra «media», uno su otto da 50 millesimi o più, due volte di fila
@@ -1978,9 +1979,9 @@ RM.qualita={ nomi:NOMI_Q, scala:SCALA.map(function(g){ return NOMI_Q[g]; }), gra
   quando:function(fn){ alta.ascoltatori.push(fn); },
   /* scegli(nome, densità): un gradino a mano; la densità (dalla prova, «Usa questo gradino») è facoltativa, senza vale il tetto del gradino (RM.QUALITA.dens) */
   scegli:function(nome,dens){ qScelta=NOMI_Q.indexOf(nome)>=0?nome:null; densMano=(qScelta && dens>0)?dens:null;
-    try{ if(qScelta) localStorage.setItem('rm-qualita',qScelta); else if(TEL_DEF) localStorage.setItem('rm-qualita','auto'); else localStorage.removeItem('rm-qualita'); if(densMano) localStorage.setItem('rm-qualita-dens',String(densMano)); else localStorage.removeItem('rm-qualita-dens'); }catch(e){}
+    try{ if(qScelta) localStorage.setItem('rm-qualita',qScelta); else localStorage.removeItem('rm-qualita'); if(densMano) localStorage.setItem('rm-qualita-dens',String(densMano)); else localStorage.removeItem('rm-qualita-dens'); }catch(e){}
     altaAdatta=!fermo && !qScelta && !provaQ; riparti();
-    var pa=qScelta?posDi(qScelta):memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF; if(!qScelta && !memAuto){ avvio.fatta=false; avvio.primo=0; avvio.scese=0; avvio.carico=0; avvio.f.length=0; }      // tornando ad «automatica» senza un gradino ricordato si rimisura
+    var pa=qScelta?posDi(qScelta):Math.max(P_MIN,memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF); if(!qScelta && !memAuto){ avvio.fatta=false; avvio.primo=0; avvio.scese=0; avvio.carico=0; avvio.f.length=0; }      // tornando ad «automatica» senza un gradino ricordato si rimisura
     alta.partenza=Math.min(pa,NS-1); mettiAlta(pa,'scelta'); applicaQ(); },
   /* per la prova (js/prova-qualita.js): un gradino tenuto fermo, con la sua densità (facoltativa: senza, quella di base), senza regolatori e senza ricordarlo; rilascia() torna com'era */
   forza:function(nome,dens){ if(!provaQ) provaQ={p:alta.p, adatta:altaAdatta}; altaAdatta=false; densProva=dens>0?dens:null; avvio.carico=0; prova=null; buone=0; metti(0); mettiAlta(posDi(nome),'prova'); applicaQ(); },
