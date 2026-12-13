@@ -1602,3 +1602,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: nel vano cinque panni chiari e giallini appesi a un'asta e due conche rosse fra muretti; sul muro a sinistra della porta quattro panni stesi. Si riconoscono fino a una ventina di metri. Di notte spariscono; dal 537 non ci sono più.
 - **Non a posto**: i panni di fuori sono dipinti piatti sul muro; nelle case con le porte larghe il disegno è stirato (1305).
 - **Non provato**: telefono vero, `?fronti=tutte`, memoria.
+
+## 195. Città di tutti i giorni: passanti, insulae, domus, carri, case tarde, cespugli (14 dicembre notte, sei patch dell'altro agente)
+
+- **Dove**: nel 300, da terra, la via a (131,0; −50,1) per chi sta sulle soglie; la banchina dell'Emporio a (−93; 122) per i portatori; un mulo e un carro lungo le vie del centro (si muovono: presso il Foro, verso (−11; 0)); una domus dall'alto a (19,5; −75,2) e a (69,2; −66,3). Nell'800: capanne a (30,7; −48,4); cespugli fra i ruderi a nord-est del Colosseo, verso (40; 0), da 10 m d'altezza e da 60 m.
+- **Che cosa guardare**: chi sta fermo ha un braccio rilassato e la testa un po' girata (prima teneva le due braccia tese); i portatori reggono il carico con le due mani; il mulo ha testa, collo e zampe con le giunture; le vasche delle domus hanno il bordo chiaro e l'acqua; i cespugli sono mucchi tondi (prima cunei a cima piatta).
+- **Non a posto**: le case altomedievali cambiano quasi nulla; il carro è quasi uguale e vuoto; di coppie che si salutano ce n'è una sola in città (1306).
+- **Non provato**: telefono vero, andature in movimento, notte, memoria.

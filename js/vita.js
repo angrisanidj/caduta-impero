@@ -164,11 +164,30 @@ function preparaCase(){ CC=true;      // i posti possibili di ogni casa, una vol
     L.sort(function(p,q){ return p.r-q.r; }); }); }
 var CONTA_CASE={}, CASE_Q=.12, ANELLI=[];      // ANELLI: gli spostamenti di cella attorno alla camera, dal più vicino (dx, dz, distanza)
 (function(){ var a, e, L=[]; for(a=-8;a<=8;a++) for(e=-8;e<=8;e++) L.push([a,e,Math.max(0,Math.hypot(a,e)-.75)]); L.sort(function(p,q){ return p[2]-q[2]; }); L.forEach(function(p){ ANELLI.push(p[0],p[1],p[2]); }); })();
+/* Un saluto sulla stessa fronte, senza spostare i piedi. Si decide solo
+   quando cambia la gente della casa. Distanze e gesti a schema. */
+function affacciaCoppia(p,tipi,da,b){
+  if(p.length-da<10) return;
+  var ca=Math.cos(b.ry), sa=Math.sin(b.ry);
+  for(var i=da;i<p.length;i+=5) if(tipi[i/5]==='b'){
+    for(var j=i+5;j<p.length;j+=5) if(tipi[j/5]==='b'){
+      var x=p[j]-p[i], z=p[j+2]-p[i+2], d=x*x+z*z;
+      if(d<.0081 || d>.25 || Math.abs(p[i+1]-p[j+1])>.035) continue;
+      if(Math.round((p[j+3]-b.ry)*2/Math.PI)!==Math.round((p[i+3]-b.ry)*2/Math.PI)) continue;
+      var lato=Math.round((p[i+3]-b.ry)*2/Math.PI);
+      if(Math.abs(lato%2?x*ca-z*sa:x*sa+z*ca)>.075) continue;
+      var a=Math.atan2(x,z);
+      p[i+3]=a; p[j+3]=a+Math.PI;
+      return;
+    }
+  }
+}
 function genteCase(anno){ if(!CC) preparaCase();
   var pop=D.interp(D.CURVE.popolazione.punti,anno), ab=0, n, b, k, o;
   for(n=0;n<N;n++) if(isolati[n].a0>.5) ab++;
   var kq=Math.max(.3,Math.min(1.2,pop/Math.max(1,ab)/REF_LOTTO)), qVil=RM.quanteVilla?RM.quanteVilla(anno):0, bassa=1-.42*RM.sfuma(470,720,anno), out=[], ks=[], C={botteghe:0, cortili:0, domus:0, balconi:0, nuclei:0};
   for(n=0;n<N;n++){ b=isolati[n]; if(!(b.a0>.5) || !b.cg.length) continue;
+    var inizioCasa=out.length;
     var med=anno>=b.medDa+1.5, rom=anno<b.medDa, Y=b.alt*(b.nasce?1:bassa)+.15, g1=RM.grana(n*3+1,501), g2=RM.grana(n*3+2,503), g3=RM.grana(n*3+5,509);
     var vuole={b:rom?Math.round((1+2*g1)*kq):0, c:rom?1+(g2<.5*kq?1:0):0, p:rom?1+(g2<.6*kq?1:0):0, a:rom&&g3<.5?1:0, l:rom&&anno<368&&g3<.35*kq?1:0, m:0, o:0};
     if(med){ var nC=b.medP.case.length+(b.villa.length?Math.min(b.villa.length,Math.max(0,qVil-b.medP.case.length)):0); vuole.m=Math.min(4,1+Math.floor(nC/4)); vuole.o=g1<.6?1:0; }
@@ -178,7 +197,9 @@ function genteCase(anno){ if(!CC) preparaCase();
       else { if(!(vuole[o.k]>0)) continue; vuole[o.k]--; }
       var y=o.y!=null?o.y:Math.max(b.y-.15+o.yf*Y,o.k==='c'?RM.hSuolo(o.x,o.z):-1e9);
       out.push(o.x,y,o.z,o.yaw,((n*2654435761+k*40503)>>>0)%NP0); ks.push(o.k);
-      C[o.k==='b'?'botteghe':o.k==='c'?'cortili':(o.k==='p'||o.k==='a')?'domus':o.k==='l'?'balconi':'nuclei']++; } }
+      C[o.k==='b'?'botteghe':o.k==='c'?'cortili':(o.k==='p'||o.k==='a')?'domus':o.k==='l'?'balconi':'nuclei']++; }
+    affacciaCoppia(out,ks,inizioCasa,b);
+  }
   var p=new Float32Array(out), g={}; for(k=0;k<p.length/5;k++){ var key=(Math.floor(p[k*5]/CGC)+2000)*4096+Math.floor(p[k*5+2]/CGC)+2000; (g[key]||(g[key]=[])).push(k); }
   CG={n:p.length/5, p:p, g:g, k:ks}; C.totale=CG.n; CONTA_CASE=C; }
 RM.genteCaseConta=function(posti){ return posti?CG:CONTA_CASE; };      // per le prove: quante persone ferme nelle case quest'anno, per specie di posto (con posti: l'elenco)
@@ -755,6 +776,15 @@ var dirF=new Float32Array(NP), prima=new Float32Array(NP*2), mF=new THREE.Matrix
 if(RM.fluido) RM.fluido.parziale=!/[?&]parziale=0/.test(location.search);      // ?parziale=0 lo spegne (per le prove; anche a pagina aperta con RM.fluido.parziale=false)
 function parziale(a,k){ if(RM.fluido && RM.fluido.parziale===false){ a.updateRange.count=-1; a.needsUpdate=true; return; } a.updateRange.offset=0; a.updateRange.count=Math.min(k,a.array.length); a.needsUpdate=true; }
 RM.parziale=parziale;
+/* Gesti per i soli passanti. La posa delle scene e le braccia che
+   sorreggono le lettighe restano quelle di prima. */
+var gestiSoglia=[
+  {yaw:.12,braccio:-1,anca:-.004}, {yaw:-.34,braccio:0,anca:.003},
+  {yaw:.08,braccio:2,anca:.001}, {yaw:-.14,braccio:1,anca:.004},
+  {yaw:.41,braccio:0,anca:-.003}, {yaw:.18,braccio:1,anca:-.002},
+  {yaw:-.22,braccio:-1,anca:.0035}, {yaw:0,braccio:0,anca:0}
+];
+var sostieneCarico={yaw:-.15,braccio:3,anca:0};
 function figureVicine(n){
   var max=MAXF?(RM.QUALITA.figure[RM.q]||0):0, i, k;
   if(!max){ if(MAXF && (figure.some(function(m){ return m.count; })||ombraFig.count||ombraFig.visible)){ figure.forEach(function(m){ m.count=0; m.visible=false; }); ombraFig.count=0; ombraFig.visible=false; } return; }      // spente: in «bassa» non si compilano né si disegnano
@@ -765,9 +795,9 @@ function figureVicine(n){
     if(mv>1e-8 && mv<1 && forza[i]!==2) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];      // i portatori delle lettighe guardano dove va la lettiga (dirF scritto da muoviCarri), anche mentre gira (riserva 559)
     if(d2>lim2 || tot>=max) continue;
     if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
-    var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=fz?{yaw:0,braccio:1,anca:0}:lp?POSA_LT[(i-I_LT)%7]:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
+    var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=lp?POSA_LT[(i-I_LT)%7]:fg.v.carico?sostieneCarico:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
     eF.set(0,dirF[i],0); qF.setFromEuler(eF); vF.set(pos[o],piedi[i],pos[o+2]); sF.set(fg.s,fg.s,fg.s); mF.compose(vF,qF,sF); m.setMatrixAt(c,mF);
-    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=lp?faseLT(i-I_LT):(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=mo;
+    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=lp?faseLT(i-I_LT):(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=lp?mo:mo*(fg.v.carico?.78:.8+.05*((i>>2)%5));
     m.geometry.attributes.posa.array[c*3]=ps.yaw*(mo?.6:1); m.geometry.attributes.posa.array[c*3+1]=ps.braccio; m.geometry.attributes.posa.array[c*3+2]=mo?0:(((i>>3)%3)-1)*.0035;      // chi cammina gira meno la testa; chi sta fermo sposta il peso su una gamba
     sF.set(.075*fg.s,1,.075*fg.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF);
     pos[o+1]=-60;                                                                                                           // il punto lontano si spegne
@@ -777,7 +807,7 @@ function figureVicine(n){
     for(oc=0;oc<ANELLI.length && tot<maxC;oc+=3){ if(ANELLI[oc+2]*CGC>lc+CGC*1.5) break; Lc=CG.g[(a0+ANELLI[oc])*4096+e0+ANELLI[oc+1]]; if(!Lc) continue;
       for(w2=0;w2<Lc.length && tot<maxC;w2++){ var u2=Lc[w2]*5, X=P2[u2], Yp=P2[u2+1], Z=P2[u2+2], ddx=X-cx, ddy=Yp-cy, ddz=Z-cz; if(ddx*ddx+ddy*ddy+ddz*ddz>lc2 || (occN && occupato(X,Z))) continue;
         if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
-        var pid=P2[u2+4]|0, fg2=T[((pid*2654435761)>>>0)%100], m2=M[fg2.f], c2=conta[fg2.f]++, ps2=posaDi(pid,true); tot++;
+        var pid=P2[u2+4]|0, fg2=T[((pid*2654435761)>>>0)%100], m2=M[fg2.f], c2=conta[fg2.f]++, ps2=fg2.v.carico?sostieneCarico:gestiSoglia[(pid*5+(pid>>4))&7]; tot++;
         eF.set(0,P2[u2+3],0); qF.setFromEuler(eF); vF.set(X,Yp,Z); sF.set(fg2.s,fg2.s,fg2.s); mF.compose(vF,qF,sF); m2.setMatrixAt(c2,mF);
         m2.instanceColor.setXYZ(c2,colT[pid*3],colT[pid*3+1],colT[pid*3+2]); m2.geometry.attributes.fase.array[c2]=0; m2.geometry.attributes.moto.array[c2]=0;
         m2.geometry.attributes.posa.array[c2*3]=ps2.yaw; m2.geometry.attributes.posa.array[c2*3+1]=ps2.braccio; m2.geometry.attributes.posa.array[c2*3+2]=ps2.anca||0;
@@ -812,7 +842,7 @@ function telo(anelli,lati){ return RM.pelle(finta,anelli,C_BUE,lati); }
 function bue(B,x0,z0,opz){
   opz=opz||{}; var fino=opz.fino!==false, col=opz.col||C_BUE, nC=fino?9:6, nT=fino?7:5, nZ=fino?5:4, fs=opz.fase||0;
   function an(z,su,giu,rx){ return [x0,(su+giu)/2,z0+z,rx,(su-giu)/2]; }      // una sezione del tronco: dorso, ventre, mezza larghezza
-  B.metti(telo([an(-1.08,1.3,1.12,.1),an(-.98,1.37,.86,.27),an(-.72,1.38,.68,.36),an(-.3,1.34,.6,.4),an(.12,1.36,.58,.41),an(.45,1.45,.6,.36),an(.68,1.38,.62,.27),an(.8,1.2,.78,.16)],nC),col);      // il tronco a botte, il garrese sopra le spalle
+  B.metti(telo([an(-1.08,1.3,1.12,.1),an(-.98,1.35,.86,.275),an(-.72,1.4,.69,.38),an(-.3,1.315,.61,.395),an(.12,1.35,.57,.405),an(.45,1.45,.64,.38),an(.68,1.36,.65,.29),an(.8,1.2,.78,.16)],nC),col);      // il tronco a botte, il garrese sopra le spalle
   B.metti(telo([[x0,1.15,z0+.5,.2,.25],[x0,1.16,z0+.82,.17,.24],[x0,1.15,z0+1.02,.14,.17],[x0,1.03,z0+1.16,.13,.13],[x0,.9,z0+1.3,.1,.1],[x0,.83,z0+1.39,.088,.088]],nT),col);      // il collo e la testa, bassa come sotto il giogo
   if(fino) B.metti(telo([[x0,.8,z0+.6,.05,.06],[x0,.86,z0+.84,.06,.12],[x0,.93,z0+1.02,.04,.06]],5),col);      // la giogaia sotto il collo
   B.metti(telo([[x0,.845,z0+1.37,.092,.09],[x0,.79,z0+1.45,.088,.078],[x0,.765,z0+1.49,.06,.05]],nT),C_MUSO);      // il muso scuro
@@ -822,27 +852,57 @@ function bue(B,x0,z0,opz){
   });
   B.metti(tratto([x0,1.3,z0-1.06],[x0,.62,z0-1.16],.035,.02,fino?4:3),col).metti(palla(.05,.09,.05,x0,.56,z0-1.16,4),C_MUSO);      // la coda col fiocco
   [[-1,1,0],[1,1,Math.PI],[-1,-1,Math.PI],[1,-1,0]].forEach(function(g){ var x=x0+g[0]*.2, dav=g[1]>0, z=z0+(dav?.48:-.68), pe=dav?.95:1.0, fa=g[2]+fs;      // le zampe, a coppie diagonali alterne
-    var A=dav?[[x,1.0,z,.12,.16],[x,.62,z+.01,.075,.09],[x,.4,z,.055,.06],[x,.25,z+.01,.04,.045],[x,.09,z+.02,.045,.05]]
-             :[[x,1.05,z,.15,.2],[x,.72,z-.04,.09,.12],[x,.5,z-.1,.06,.075],[x,.26,z-.05,.045,.05],[x,.09,z-.02,.045,.05]];      // davanti diritte; dietro la coscia larga e il garretto piegato indietro
+    var A=dav?[[x,1.0,z,.12,.16],[x,.65,z-.032,.078,.092],[x,.42,z+.022,.058,.068],[x,.245,z+.012,.039,.043],[x,.09,z+.02,.045,.05]]
+             :[[x,1.05,z,.15,.2],[x,.7,z+.035,.1,.132],[x,.47,z-.115,.061,.078],[x,.24,z-.048,.041,.046],[x,.09,z-.02,.045,.05]];      // davanti diritte; dietro la coscia larga e il garretto piegato indietro
     B.metti(telo(A,nZ),col,pe,fa,z).metti(tratto([x,.11,z+(dav?.02:-.02)],[x,0,z+(dav?.05:.01)],.05,.062,4),C_MUSO,pe,fa,z); });      // la zampa e lo zoccolo
 }
 function giogo(B,xs,z,lar){      // il giogo di legno sopra i due colli, con gli archetti che li cingono (forma: SCHEMA)
   B.metti(scat(lar,.1,.13,0,1.46,z),LEGNO);
   xs.forEach(function(x){ [-1,1].forEach(function(s){ B.metti(tratto([x+s*.19,1.44,z],[x+s*.17,.97,z],.02,.02,4),LEGNO); }); B.metti(scat(.38,.035,.04,x,.95,z),LEGNO); }); }
+/* Lettura del volume sul legno delle ruote piene. Stessa corona a dodici
+   lati, senza aggiungere pezzi. Il centro resta in luce sul fianco. */
+function ruotaPiena(B,s){
+  var inizio=B.p.length;
+  B.metti(new THREE.CylinderGeometry(.56,.56,.13,12).rotateZ(Math.PI/2).translate(s*.79,.56,-1.5),LEGNO);
+  for(var i=inizio;i<B.p.length;i+=3){
+    var centro=Math.hypot(B.p[i+1]-.056,B.p[i+2]+.15)<.01;
+    var luce=centro?1.32:Math.abs(B.n[i])>.9?.82:.55;
+    for(var k=0;k<3;k++) B.c[i+k]*=luce;
+  }
+}
 function geoCarro(){ var B=new Pz();      // una maglia sola: il carro vuoto (tipo 1), con i blocchi (2), con i sacchi (3)
   bue(B,-.46,1.45); bue(B,.46,1.45,{col:C_BUE2,fase:.5});      // la stessa forma dei buoi del traino sul Tevere
   giogo(B,[-.46,.46],2.29,1.35); B.metti(tratto([0,.98,-.42],[0,1.42,2.29],.055,.05,5),LEGNO);                                         // il giogo sul collo e il timone
   B.metti(scat(1.35,.09,2.1,0,.93,-1.5),LEGNO);                                                                                      // il pianale
-  [-1,1].forEach(function(s){ B.metti(scat(.06,.32,2.1,s*.65,1.12,-1.5),LEGNO).metti(new THREE.CylinderGeometry(.56,.56,.13,12).rotateZ(Math.PI/2).translate(s*.79,.56,-1.5),LEGNO.clone().multiplyScalar(.8)); });      // le sponde e le ruote piene
+  [-1,1].forEach(function(s){ B.metti(scat(.06,.32,2.1,s*.65,1.12,-1.5),LEGNO); ruotaPiena(B,s); });      // le sponde e le ruote piene
   B.metti(scat(1.35,.32,.06,0,1.12,-.47),LEGNO).metti(scat(1.35,.32,.06,0,1.12,-2.53),LEGNO);
   B.parte=2; { B.metti(scat(.55,.38,.5,-.3,1.17,-1),C_TUFO).metti(scat(.55,.38,.55,.3,1.17,-1.1),C_TUFO).metti(scat(.6,.36,.5,0,1.17,-1.9),C_TUFO).metti(scat(.5,.32,.45,0,1.52,-1.4),C_TUFO); }      // blocchi per un cantiere
   B.parte=3; { [[-.32,-.85],[.32,-.9],[-.3,-1.6],[.32,-1.65],[0,-2.2]].forEach(function(q,k){ B.metti(palla(.27,.17,.38,q[0],1.15,q[1]),C_SACCO.clone().multiplyScalar(.9+.05*(k%3))); }); B.metti(palla(.27,.17,.38,0,1.43,-1.3),C_SACCO); }      // sacchi
   B.parte=0; return B.geometria(NCAR); }
 function geoMulo(){ var B=new Pz();      // un mulo col basto
-  B.metti(palla(.25,.3,.62,0,.98,0,8),C_MULO).metti(tratto([0,1.08,.45],[0,1.34,.72],.13,.085,6),C_MULO).metti(new THREE.SphereGeometry(1,6,5).scale(.085,.105,.25).rotateX(.5).translate(0,1.34,.88),C_MULO);
-  [-1,1].forEach(function(s){ B.metti(new THREE.ConeGeometry(.03,.19,4).rotateZ(-s*.25).translate(s*.05,1.5,.75),C_MULO); });       // le orecchie lunghe
-  B.metti(tratto([0,1.1,-.6],[0,.55,-.7],.025,.02,4),C_MULO.clone().multiplyScalar(.6));
-  [[-1,1,0],[1,1,Math.PI],[-1,-1,Math.PI],[1,-1,0]].forEach(function(g){ var x=g[0]*.14, z=g[1]*.42; B.metti(tratto([x,.72,z],[x,.06,z],.055,.035,5),C_MULO,.72,g[2],z).metti(scat(.07,.06,.08,x,.03,z),C_ZOCCOLO,.72,g[2],z); });
+  /* Profilo a schema. Tronco 56, testa 40, orecchie 8. I 24 triangoli
+     recuperati vanno alle quattro zampe, da 22 a 28 ciascuna. */
+  B.metti(telo([[0,1.01,-.61,.09,.14],[0,1,-.38,.245,.31],[0,.975,.22,.25,.312],[0,1.03,.54,.145,.22]],7),C_MULO);
+  B.metti(tratto([0,1.08,.38],[0,1.37,.705],.153,.093,6),C_MULO);
+  B.metti(telo([[0,1.36,.65,.071,.085],[0,1.376,.77,.108,.13],[0,1.29,.94,.068,.071],[0,1.22,1.06,.072,.062]],5),C_MULO);
+  [-1,1].forEach(function(s){
+    B.metti(new THREE.ConeGeometry(.035,.205,4,1,true).rotateZ(-s*.27).rotateX(-.18).translate(s*.061,1.545,.727),C_MULO);
+  });
+  B.metti(tratto([0,1.1,-.56],[0,.55,-.7],.035,.02,4),C_MULO.clone().multiplyScalar(.6));
+  [[-1,1,0],[1,1,Math.PI],[-1,-1,Math.PI],[1,-1,0]].forEach(function(g){
+    var x=g[0]*.14, z=g[1]*.42, avanti=g[1]>0;
+    var arto=telo([[x,.93,z*.85,.09,avanti?.095:.125],
+      [x,.445,z+(avanti?.018:-.072),.049,.057],[x,.087,z,.033,.039],
+      [x,0,z+.023,.052,.072]],4);
+    /* Il primo tappo è interno al corpo. RM.pelle accoda le due basi. */
+    var ind=arto.index.array;
+    arto.setIndex(Array.from(ind.slice(0,72)).concat(Array.from(ind.slice(84))));
+    var inizio=B.p.length;
+    B.metti(arto,C_MULO,.72,g[2],z);
+    for(var i=inizio;i<B.p.length;i+=3) if(B.p[i+1]<.011){
+      B.c[i]=C_ZOCCOLO.r; B.c[i+1]=C_ZOCCOLO.g; B.c[i+2]=C_ZOCCOLO.b;
+    }
+  });
   B.metti(scat(.5,.07,.55,0,1.29,0),CUOIO);                                                                                        // il basto
   [-1,1].forEach(function(s){ B.metti(scat(.22,.36,.52,s*.34,1.04,0),C_SACCO.clone().multiplyScalar(.85)); });                       // i due carichi ai fianchi
   return B.geometria(NMUL); }
