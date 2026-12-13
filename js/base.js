@@ -2354,11 +2354,19 @@ var preparaAllAvvio=preparaConsentita();
    La cache di three tiene un riferimento in più per chiave fino al primo disegno completo. */
 var chiudiParallelo=null;
 function avviaParallelo(){
-  if(!preparaConsentita() || new URLSearchParams(location.search).get('parallelo')!=='1') return null;
+  var auto=window.RM_avvii;
+  if(!preparaConsentita() || (!auto && new URLSearchParams(location.search).get('parallelo')!=='1')) return null;
+  if(auto && auto.precedenti===2){ RM.parallelo={stato:'03',motivo:'due aperture riuscite',precedenti:2}; return null; }
   var gl=renderer.getContext(), ext, link=0, velo=false, ultimo=0;
   var dati=RM.parallelo={stato:'03', motivo:'', inviatiPrimaLettura:0, attesaMs:null, bloccoMs:0, programmiAlVelo:0, nuoviDopoVelo:0, linkAlVelo:0};
+  dati.precedenti=auto?auto.precedenti:null;
+  dati.programmi=[]; dati.sondaggi=0;
+  var partenza=0, mancanti=0;
   var lotto={chiavi:new Map(), errore:null, inviato:function(p,verifica,scarta){
-    ultimo=performance.now(); lavori.push({p:p,verifica:verifica,scarta:scarta});
+    ultimo=performance.now(); if(!mancanti) partenza=ultimo;
+    var traccia={n:++mancanti,invioMs:ultimo-partenza,prontoMs:null};
+    dati.programmi.push(traccia);
+    lavori.push({p:p,verifica:verifica,scarta:scarta,traccia:traccia});
   }}, lavori=[], controllati=0;
   function blocco(t){ dati.bloccoMs=Math.max(dati.bloccoMs,performance.now()-t); }
   function libera(){
@@ -2366,8 +2374,9 @@ function avviaParallelo(){
     lavori.length=0;
   }
   chiudiParallelo=function(t){
-    libera(); blocco(t); velo=true;
+    libera(); blocco(t); dati.primoDisegnoMs=performance.now()-t; velo=true;
     dati.programmiAlVelo=renderer.info.programs.length; dati.linkAlVelo=link;
+    if(auto && dati.stato==='parallelo') auto.segna();
     chiudiParallelo=null;
   };
   if(!THREE.rmLotti){ dati.motivo='copia locale assente'; return null; }
@@ -2379,6 +2388,35 @@ function avviaParallelo(){
     var pronto=false, finito=false, limite=performance.now()+30000, maglie=[];
     fila.forEach(function(e){ if(e.m.parent) maglie.push(e.m); });
     dati.stato='invio';
+    /* Una maglia può avere decine di figlie. Anche i loro buffer vanno distribuiti fra i giri. */
+    function separa(lista){
+      var viste=new Set();
+      function figlie(m){
+        if(m.isMesh || m.isPoints || m.isLine || m.isSprite) viste.add(m);
+        m.children.forEach(function(c){ if(c.visible) figlie(c); });
+      }
+      lista.forEach(figlie);
+      return Array.from(viste);
+    }
+    maglie=separa(maglie);
+    var profondita=separa(ombre), indice=0, ombra=0;
+    dati.tratti=[];
+    function porzione(t){
+      /* Ogni chiamata ripristina la scena prima di restituire il controllo alla carta. */
+      while(indice<maglie.length){
+        var m=maglie[indice++];
+        if(m.parent) RM.prepara([m],false,false,true);
+        if(lotto.errore) throw lotto.errore;
+        if(performance.now()-t>=12) return false;
+      }
+      while(ombra<profondita.length && sole.castShadow){
+        RM.prepara([profondita[ombra++]],false,true,true);
+        if(lotto.errore) throw lotto.errore;
+        if(performance.now()-t>=12) return false;
+      }
+      indice=ombra=0;
+      return true;
+    }
     function riprendi(err){
       if(finito) return;
       finito=true; renderer.rmLotto=null;
@@ -2390,25 +2428,51 @@ function avviaParallelo(){
         }else dati.stato='parallelo';
       }finally{ requestAnimationFrame(ripeti); }
     }
+    /* Non riempire la coda della GPU di caricamenti mentre la carta deve rispondere.
+       Dopo una porzione di disegno, o prima di ricominciare con la 03, su WebGL2
+       si aspetta la coda senza bloccare il processore. Nessuna attesa fissa. */
+    function smaltisci(continua){
+      var segnale, fine=performance.now()+2500;
+      function controlla(){
+        try{
+          if(performance.now()<fine && !gl.isContextLost() && gl.clientWaitSync(segnale,0,0)===gl.TIMEOUT_EXPIRED){
+            requestAnimationFrame(controlla); return;
+          }
+        }catch(e){}
+        try{ gl.deleteSync(segnale); }catch(e){}
+        continua();
+      }
+      try{
+        if(lavori.length && gl.fenceSync && !gl.isContextLost() && performance.now()<limite){
+          segnale=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+          if(segnale){ gl.flush(); requestAnimationFrame(controlla); return; }
+        }
+      }catch(e){}
+      requestAnimationFrame(continua);
+    }
     function giro(){
-      var t=performance.now(), rt=renderer.getRenderTarget();
+      var t=performance.now(), rt=renderer.getRenderTarget(), fase=dati.stato;
       try{
         if(gl.isContextLost() || t>limite) throw Error('contesto perso o attesa oltre 30 s');
         if(!pronto){
           renderer.rmLotto=lotto;
-          /* Una visita per tutte le maglie. La raccolta si arresta prima del disegno,
-             poi la verifica asincrona lascia il controllo alla pagina. */
-          RM.prepara(maglie);
-          if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
+          if(!porzione(t)){ requestAnimationFrame(giro); return; }
           if(post && post.attivo) post.disegna(new THREE.Scene(),camera,1);
           if(lotto.errore || !lavori.length) throw lotto.errore||Error('nessun programma');
           pronto=true; dati.stato='attesa'; limite=ultimo+30000;
           gl.flush();
         }else{
           if(!controllati){
-            for(var k=0;k<lavori.length;k++) if(!gl.getProgramParameter(lavori[k].p,ext.COMPLETION_STATUS_KHR)){
-              requestAnimationFrame(giro); return;
+            /* Si registra il primo sondaggio positivo per ciascun programma, anche fuori ordine. */
+            dati.sondaggi++;
+            for(var k=0;k<lavori.length;k++){
+              var w=lavori[k];
+              if(w.traccia.prontoMs===null && gl.getProgramParameter(w.p,ext.COMPLETION_STATUS_KHR)){
+                w.traccia.prontoMs=performance.now()-partenza; mancanti--;
+              }
             }
+            if(mancanti){ requestAnimationFrame(giro); return; }
+            dati.inviiMs=ultimo-partenza;
             dati.attesaMs=performance.now()-ultimo;
             dati.inviatiPrimaLettura=lavori.length; dati.stato='verifica';
           }
@@ -2420,16 +2484,19 @@ function avviaParallelo(){
           }
           /* Materiali e buffer pronti sotto il velo. La 03 conserva le eventuali nuove
              richieste arrivate durante l'attesa, e l'intera fila in caso di errore. */
-          RM.prepara(maglie.filter(function(m){ return !!m.parent; }));
-          if(ombre.length && sole.castShadow) RM.prepara(ombre,false,true);
+          dati.stato='materiali';
+          if(performance.now()-t>=12 || !porzione(t)){ smaltisci(giro); return; }
           ombre.length=0;
           var preparati=new Set(fila);
           for(var j=quieti.length-1;j>=0;j--) if(preparati.has(quieti[j])) quieti.splice(j,1);
-          riprendi(); return;
+          smaltisci(function(){ riprendi(); }); return;
         }
         requestAnimationFrame(giro);
-      }catch(e){ riprendi(e); }
-      finally{ renderer.rmLotto=null; renderer.setRenderTarget(rt); blocco(t); }
+      }catch(e){ smaltisci(function(){ riprendi(e); }); }
+      finally{
+        renderer.rmLotto=null; renderer.setRenderTarget(rt); blocco(t);
+        dati.tratti.push({fase:fase,ms:performance.now()-t});
+      }
     }
     requestAnimationFrame(giro);
   }
@@ -2483,7 +2550,7 @@ if(RM.preparaAlVelo) document.addEventListener('DOMContentLoaded',function(){
 },{once:true});
 RM.preparaAffretta=function(){ while(quieti.length){ var e=quieti.shift(); if(e.m.parent) daPreparare.push(e.m); } };
 RM.preparaQuieti=function(){ return quieti.length; };      // per le prove
-RM.prepara=function(oggetti,poco,ombre){
+RM.prepara=function(oggetti,poco,ombre,separate){
   if(poco==='quieto'){ oggetti.forEach(function(o){ if(o) o.traverse(function(m){ if(!(m.isMesh||m.isPoints||m.isLine) || !m.material) return; var k=chiaveMat(m)+(ombre?'o':'');
       if(!quietiVisti[k]){ quietiVisti[k]=1; quieti.push({m:m, ombre:!!ombre}); if(ombre) quietoOmbre=true; } }); });
     if(!RM.preparaAlVelo && !quietoInCorso && quieti.length){ quietoInCorso=true; ozio(giroQuieto); } return; }
@@ -2491,7 +2558,7 @@ RM.prepara=function(oggetti,poco,ombre){
       var k=chiaveMat(m); if(!visti[k]){ visti[k]=1; daPreparare.push(m); } }); }); return; }
   var dentro=new Set(), antenati=new Set(), salv=[], cull=[];
   oggetti.forEach(function(o){ if(!o) return; dentro.add(o); if(!o.visible){ o.visible=true; salv.push([o,false]); } var p=o.parent; while(p && p!==scene){ antenati.add(p); p=p.parent; } });
-  function nascondi(nodo){ nodo.children.forEach(function(c){ if(c.isLight || dentro.has(c)) return; if(antenati.has(c)){ if(!c.visible){ salv.push([c,false]); c.visible=true; } nascondi(c); return; } if(c.visible){ c.visible=false; salv.push([c,true]); } }); }
+  function nascondi(nodo){ nodo.children.forEach(function(c){ if(c.isLight) return; if(dentro.has(c)){ if(separate && c.children.length) nascondi(c); return; } if(antenati.has(c)){ if(!c.visible){ salv.push([c,false]); c.visible=true; } nascondi(c); return; } if(c.visible){ c.visible=false; salv.push([c,true]); } }); }
   nascondi(scene);
   dentro.forEach(function(o){ o.traverse(function(m){ if((m.isMesh||m.isPoints||m.isLine) && m.frustumCulled){ m.frustumCulled=false; cull.push(m); } }); });
   var rt=renderer.getRenderTarget(), sm=renderer.shadowMap, nu=sm.needsUpdate, au=sm.autoUpdate;

@@ -307,7 +307,92 @@ var FRONTI_NO_TRATTI=[[0,-1,-41,-86,-80,-212,'lato ovest della via Lata dalla co
 var CASE_BASE=isolati.slice();      // le case di prima (per quanteVilla)
 RM.caseFronte=0;
 if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
-  var LW=(window.RM_TOPO||{}).stradeLarghe||[], MARG=.36, CE=12, celle={}, nuove=[], hq=RM.hSuolo||RM.h, T0=performance.now();
+  var inizio=performance.now(), tutte=FRONTI_VIE.length===RM.STRADE.length && FRONTI_VIE.every(function(iv,i){ return iv===i; });
+  /* Indice dei soli esiti positivi della ricerca completa. Chiave (via + 1) col segno del lato.
+     Per ciascuno, progressiva sulla via, fronte provata, profondità e indice della casa vicina.
+     ?fronti=tutte&ricalcola=1 rifà la ricerca e dà in RM.indiceFronti la tabella per il confronto. */
+  var indice=tutte?{
+    "-1":[2.5,4,2,2019,7.838449821202082,4,1.8,2018,13.610495542484973,4,2,2017,18.895807157882196,4,2,2016,30.665388945333365,4.5,2,77,35.96822122536291,2,2,77,43.79476164302945,2,2,77,48.13396454856887,4,1.2,79],
+    "1":[44,4.5,2,81,48.78330231495202,4.5,1.6,79,166.55415780674667,4,1.8,148],
+    "-2":[60.5,4,2,788,66.2556680642534,4,2,789,73.60097285660449,2.8,1.6,790,84.16619409185367,4,1.8,791,89.98498198455198,4,2,800,95.73596719461491,4,0.8,801,106.52450283169745,4.5,0.8,802,113.32146694574038,4,1.6,813,124.14352369275873,2,1.2,814,130.42303606215862,4,0.8,828,136.69267791521267,2,2,1337,149.48258051227307,4.5,2,1338,155.80605087070722,4,2,1346,161.07163652200248,4,1.4,1331,166.85748959137123,3.6,2,1332,172.30056150238403,4.5,2,1333,177.6144014535183,3.2,2,1350,185.1399472672669,3.2,0.8,1351,200.65541240325567,4.5,2,1334,207.9138240264672,2.8,0.8,1334,212.50108140367726,4,2,1335],
+    "2":[60,4.5,1.2,772,66.34512351278681,4,0.8,773,73.10703658896963,2.4,0.8,774,77.33135474089067,4,1.8,775,83.0989062471548,4,2,782,152.38580704738848,2,2,1322,155.68046775944526,4,2,1331,177.52764031451656,3.6,2,1333,183.93896779159542,4.5,0.8,1327,195.78264504107642,2.4,0.8,1329,201.94778281629547,4,2,1329,206.7594368417281,2.8,2,1334],
+    "-3":[1,3.6,2,1590,9.85443623079918,3.6,1,1583,13.743874351680278,4,1.6,1583,18.56085621691308,3.6,1,1583,24.489343198132687,4,1.6,1583,28.823691181652244,4.5,2,1583,34.57706650313921,3.6,0.8,921,66.44006046084687,3.2,0.8,906,70.44031454888172,4.5,2,1117,89.70168597227892,4,2,1134,94.48728084852918,4.5,0.8,1135,99.75624894360078,4,2,1135,104.5709979340201,4.5,2,1140,111.9019429099513,4,1.8,1136,117.66303539238868,4,1,1150,123.98009779278652,2.8,0.8,1151,129.0419443174265,4.5,0.8,1151,139.8242674170993,2.8,2,1164,144.38486214384898,4,2,1164,151.72822792215734,4,1.8,1170],
+    "3":[7.5,4.5,0.8,1583,16.33551200926304,4,1,1583,65.14207680192777,4,0.8,909,69.91770306143444,4.5,1.8,1117,99.17192030467558,3.6,0.8,1118,105.53853609049692,2.8,0.8,1118,110.15874635695945,4,1.4,1119,118.43788275555707,2,0.8,1136,122.7475687408587,4,0.8,1151,128.00967506691816,4.5,2,1151,133.27616641519128,2.4,1.8,1152,135.9376315017092,4,1.2,1152,143.73424036252322,2.4,1,1159,149.4560184045789,4,0.8,1159],
+    "-4":[8.5,4,1.2,1580,14.295258964993991,2.8,1,1576,20.411150060454393,4.5,1,1550,25.68428744389677,4,2,1550,32.93778042038903,3.2,0.8,1544,50.95160817157013,4,1,1505,58.26835591408891,2,0.8,1505,63.10866101908034,4,1.8,1492,80.37373655268459,4,2,1458,85.6839910701383,4,2,1447,91.49276885464788,4,2,1426,113.7760932246456,4,0.8,1405,119.61429475261833,4,1.2,1400,125.38974857819272,4.5,1.6,1396,130.69403744013988,4,2,1396],
+    "4":[4,4.5,0.8,1580,8.816058217454692,4.5,1.4,1580,13.56815541264027,4,1.4,1576,19.407592989861808,4,1.6,1550,24.159356390902623,4,2,1544,28.911474256342125,2.8,2,1544,33.02726242757294,4.5,1,1543,39.843767955232266,4,1.2,1543,46.15902683901027,4,1,1526,52.485779569003576,4,1.8,1526,58.2974264159648,2.8,0.8,1504,63.398364540860946,4.5,1.2,1491,85.15649494279265,4,1.2,1457,91.91212037808353,4,2,1435,97.24629262615554,4,2,1426,103.09620796769948,4,2,1418,108.36343163861517,4,2,1410,114.18342910352717,4,2,1405,119.93455234213823,4,1.6,1399,125.2490203797314,4,1.2,1399,129.58086308973932,4,2,1396,135.90918735200162,2.4,0.8,1396],
+    "-5":[14,4,1.4,283,21.264766763476658,2.8,0.8,283,25.8936447928194,4,0.8,294,31.645993158570498,4,1,314,39.41339780190029,2,0.8,314,43.2095750116976,4,1.2,324,50.95491797064853,4,0.8,344,57.284883430855835,4.5,0.8,344,71.60288484580771,3.6,2,355,80.00577196965416,2,0.8,360,85.76703329316763,4,1,465,91.06440462060229,4.5,1.2,472,96.89905132846863,4,1.4,479,102.18769979337186,4.5,2,489,107.95961863265795,4,1.6,500,113.7477988037742,3.6,2,508,117.66801814541127,2.8,2,509,131.23144958363287,4,1.6,541,137.0091824229518,2.4,2,541,148.244960666745,4,2,577,154.03054702798278,4,2,585,159.30429630355817,4,2,593,164.15011168419758,4,2,599,181.94651544179678,4,0.8,620,187.73049961688838,4.5,1,626,193.02678662368007,2.4,2,626],
+    "5":[5,2,2,262,14.83670825303998,4,1.4,262,20.629914311692122,4,1.4,284,26.46495276398492,2.4,0.8,295,32.184755799826235,3.2,0.8,295,38.7246035546763,4,1.4,315,45.513252324773944,4,1,315,52.79163443569561,4.5,1.2,325,60.05932676633822,3.2,0.8,345,68.0965092338389,4,2,345,72.43969476762483,4,2,356,85.74138988591974,4,2,466,91.02997615894081,4.5,2,473,96.81987766176707,4,2,480,102.66150115151203,3.6,2,490,108.5212653665595,4,1.4,501,127.86997660999431,4,1,542,132.63413216690776,3.2,1.6,542,137.15466976068225,4,1.6,555,141.9241371425126,4.5,1.6,555,148.71088833329512,2,0.8,578,164.47090223047658,4.5,2,593,169.30411795031057,4.5,1.8,606,176.591820109801,4,2,614,182.3746245356068,4,2,620,187.6746504558973,4,1.2,627,191.97217397934534,4,2,627],
+    "-6":[11.5,3.6,2,642,15.380664389539282,4,1.4,642,21.156915782304246,4,2,642,25.953787595993603,4,2,655,33.76578657057205,3.2,0.8,655,51.75175209013349,2.8,0.8,685,56.33375933715678,4,2,697,62.61481108782418,4,1.4,720,70.4278693545896,2,0.8,720,75.24428931044486,3.6,1.2,732,80.656044437113,2.8,0.8,743,96.73874740277488,4,1,757,101.53634048498307,4.5,1,2187,119.36950875938008,4.5,1,2200,124.6458189886117,3.2,2,2200,129.13810902587676,4,2,2206,134.92202070176674,4.5,2,2213,139.75865855895054,4.5,2,2221,146.03495511133758,4,2,2229,151.85035548541296,4,2,2234,156.67825504711897,4,2,2234,161.45265843715123,4.5,2,2243,168.29678901127147,4,2,2248,173.07787069194558,4,2,2248,177.88313722438718,4,2,2250,182.67309511849263,2.8,2,2250],
+    "6":[22,3.2,0.8,643,26.952962230425324,4,1,643,33.71379043851047,4,1,656,40.00393083433154,2.4,0.8,665,45.66051724422723,4,1.2,665,51.93438196475619,4,1.4,686,57.73825340827463,2.4,0.8,698,63.42507110876033,4,1.4,698,69.18478517364711,4,1,721,74.49846812065226,4,1.2,733,80.26287112585268,4,1.2,744,85.55028139234055,4,2,752,91.3522577781696,4,2,757,95.65784923306202,4.5,2,757,100.95823589558717,4,2,2276,108.28355729326144,2.4,0.8,2278,120.01991196179301,2.4,1.4,2200,156.2620236684103,4.5,2,2235,161.10412266193893,4.5,1.8,2244,168.37387354176028,4,2,2248,172.6764617178124,4.5,2,2248,177.47199106225747,4,2,2248],
+    "-7":[0,2,2,2060,3.8035124709131156,4,1.2,2083,9.555506803933529,4.5,0.8,2095,15.831881419592543,4,0.8,2103,21.58828096392099,4,1.8,2103,27.4212491319282,4,1.8,2122,33.197453705687074,4,1.4,2122,37.95258074132725,4,2,2132,42.73679534676485,4.5,2,2146,48.006747014797305,4.5,2,2151,52.82150007807651,2,1.8,2151,61.60582257492934,2.4,1,2160,69.26131511239802,3.2,1.2,2173,106.21696300709158,4,0.8,1763,111.01187694841069,4.5,2,1763,116.288912080857,2.4,2,1763,119.95652682133957,4,2,1780,126.75941082520883,4,1,1816,136.54984146612702,4,1.2,1832,142.32891966919422,4.5,2,1832,147.62072052697192,2.4,1.6,1851],
+    "7":[3,4,1.4,2084,8.843932678783315,4,1.4,2104,14.660178551217545,4,1.4,2104,20.493043585121637,4,1.6,2123,32.31774782296271,4.5,1.2,2133,37.57889844039455,4.5,2,2140,42.87043011549395,4,2,2152,47.631308192410515,4,1.2,2152,55.44556367560291,4.5,2,2160,60.79422985010315,4,1.8,2160,97.59859785174486,4.5,0.8,1732,102.4397254078882,4,2,1732,107.23244644552472,4,2,1750,125.50788613096812,4,2,1780,129.82634886573072,4,2,1816,137.10659882905898,4.5,1.6,1833,142.40624181763275,4.5,0.8,1851,147.65648462453396,2.4,1.6,1851],
+    "-8":[15,4.5,2,75,20.298407358420082,4.5,2,73,25.56566935514565,4,2,71,82.85767822037451,4,1,14,88.13324608278927,4.5,2,5,93.42880942889025,4.5,2,5,99.75081608339681,4,2,2,104.08906403561127,4.5,2,0],
+    "8":[11.5,4,2,75,16.25740714999847,4.5,2,75,21.51426467762794,4,2,71,42.79634314295835,4.5,2,62,67.0633339259075,3.2,2,30,71.59424082354667,4.5,1,30,77.4081962376556,4,2,21,83.22257321353095,4.5,1.8,13,88.4890012623931,4,2,13,93.3049661238168,4.5,1.4,4,105.0994087217797,3.6,2,1,110.47618960367538,2.4,2,1],
+    "-9":[1.5,4.5,2,262,10.81009868788533,4,1,272,19.62300746841356,4.5,1,272,26.422147632390256,4,2,291,30.753898436855525,4,1.2,300,43.03198156629223,4,1,318,48.836942699993955,4,2,318,66.1806494654389,2.4,1.2,2097,72.92111234401818,2.4,1,2113,79.11772700247822,2.4,0.8,2113,85.82880411681255,4.5,1.4,2124,90.66721438977403,4.5,2,2140,95.92646660399623,4.5,0.8,2140,101.1973142669536,4,2,2152,106.02151476452126,2.8,0.8,2152,111.5918636538554,4.5,0.8,424],
+    "9":[2.5,4.5,1,262,7.804712738771922,4,1.6,282,14.643944353354161,4.5,1,282,28.451474414276884,3.2,0.8,300,37.471637180191465,2.8,0.8,300,42.067310185497625,4,1.4,318,48.84267549866344,3.2,1,318,60.339626916381526,2.4,2,363,73.00866886444854,2.4,1,2113,77.75780599338466,2.8,2,373,84.32439846862104,4,2,380,89.11215647663917,4.5,0.8,397,94.45924573885273,3.6,1,397,99.82322811412156,4,1,407,105.12222752436061,4,2,424],
+    "-10":[4,4,0.8,1351,10.283271125680763,4,1.4,1351,14.55900272249707,4,1.2,1359,19.31835834793744,2,2,1359],
+    "10":[5,4.5,1,1351,10.34832343284506,4.5,2,1339,15.662952209496876,4.5,1.2,1339],
+    "-11":[3,4,1.2,1581,11.82070390349254,4,0.8,1581,18.118345583579497,2.4,0.8,1575,23.851661612931633,4.5,0.8,1575,29.111957628210067,4.5,2,905,34.39289027608464,2.4,1,905,38.551833254215296,4.5,0.8,905,46.366846773354325,4.5,2,1535,51.62008565017021,3.6,2,1514],
+    "11":[1.5,4,1,1580,6.320740777463649,2.8,1.2,1578,22.905739072291176,4,2,1549,27.24563884309027,4,1.2,1549,32.061441658879616,2.8,1.2,1542,37.17899220914113,4,0.8,1542,51.0011690864805,4.5,1.6,1514],
+    "-12":[4,3.6,0.8,1468,9.368540705018686,2.8,0.8,1467,15.42269443343394,4,2,1467,21.262634156597795,4,2,1454,25.57785102420022,4,2,1454,30.376274107629442,4.5,2,1454],
+    "12":[4,2.8,0.8,1491,8.619725040951744,4,1.8,1490,14.42836914169602,4,2,1478,23.75279564107768,4,1,1478,31.016977744782338,3.2,2,2350],
+    "-13":[3.5,4,2,1816,8.257004578481412,2,2,1816,12.026169134397064,4.5,2,1798,18.808999084937383,3.2,0.8,1798,24.295617668097833,4,1.2,1815,31.55709257056003,2.8,0.8,1815],
+    "13":[3,2.4,1.4,1816,7.16624129205011,4,1.2,1816,12.992735955747762,4,0.8,1830,17.77311750072986,4,2,1830,25.05951630836354,4,1,1815,29.88988028827589,3.6,1.2,1815],
+    "-14":[20.5,2,2,643,24.30764948276337,4,2,649,32.064252926246255,2,0.8,649,35.8822063834639,2,1.4,656,38.21946204808012,2,0.8,656,42.06307923349488,4,2,675,46.876911015998864,2.4,1.2,675,49.54504352575019,3.2,1,687,55.99858479334358,3.6,0.8,687,61.89817626438885,4,2,710,68.6579484110916,4,1.2,710,74.96866282983534,4,1,735,81.28405856427122,4,1,735,92.5603775527779,4.5,0.8,1945,97.9049827271126,4,2,1945,125.24030447276158,4.5,2,1958,130.50599802210778,4.5,1.6,1959],
+    "14":[8.5,4.5,2,635,13.777788701816469,3.6,2,635,19.191077883727854,4,1.4,643,25.009803773812024,4,0.8,649,29.325977976666767,4,0.8,649,37.12947266781701,2.4,0.8,656,43.81718274182639,4,1,666,50.11226560266222,4,0.8,666,57.43659688681364,3.2,0.8,688,63.38706452181184,4.5,0.8,688,69.1645341844819,2.4,0.8,710,90.36867125912657,4,2,746,95.18617924396501,2,1.6,1945,98.44159260630228,4,0.8,1945,126.2829195626368,4.5,2,1948],
+    "-16":[2.5,4,1.2,335,8.827078136843106,3.6,0.8,343,14.714716465504393,4,1,343,21.029992850905778,4,1.6,352,25.836059265433374,4.5,2,352,32.135918438284214,4,1.6,377,37.91259502013075,2,0.8,384,49.692751870503194,4,2,403,54.97216026601926,4,1,411],
+    "16":[3.5,2,1.2,344,7.795229691662826,4,1.2,344,13.57854251260923,4.5,0.8,353,20.87093839051722,3.2,0.8,353,25.82520325372515,4.5,1.4,357,31.127639322705175,4,1.2,378,37.464583283826315,4,1.2,385,43.25720110980382,4,1.2,394,54.527708826982966,4,1,412],
+    "-21":[1.5,4,2,794,6.305088489097816,3.6,0.8,794,11.254267921522535,2,0.8,803,23.059131314014355,4,2,830,28.87362555844271,4.5,1,830,55.161175959897506,3.2,2,877,59.1826903140082,3.2,1.2,877,64.17602683677364,4,1.2,653,70.47065123010631,4,1.6,660,76.71978069634591,4,1.2,660,82.55990097837005,3.6,0.8,677,93.97594739803992,4,1.6,689,100.31417345382167,4,2,710],
+    "21":[1.5,4,1.8,794,8.316405757228186,4,1.2,794,13.157015277389714,4.5,0.8,803,17.958949829419417,2.8,2,816,30.57823090389702,2,1,830,34.88109212356484,4,2,845,82.16450643268743,3.6,1,677,88.09200560929582,4,0.8,689,92.91537222584573,4,0.8,689,99.74291863152155,4,1.2,711,105.51791067327703,4,1.2,735],
+    "-22":[5.5,4,1.2,635,10.293903420423147,4,1.2,635,17.566802048869427,4,1.4,638,23.370786420279185,4,2,644,29.673265531752264,4,0.8,644,37.997659397288224,2,1.2,657],
+    "22":[7.5,4,1,635,11.81094305110163,4,1.6,635,18.58011500563005,4,1,638,30.40175797543487,4,1.6,650],
+    "-24":[2,3.2,2,2381,16.51264999541454,2,2,1966,18.802851696206496,3.6,2,1966,23.743107247200108,4,1,1972,31.541664879779585,2.4,0.8,1977,36.21785601029291,2,2,1988,40.025076713423495,4,2,1988],
+    "24":[1.5,2.4,1.8,1964,11.73774615793954,4.5,1.4,1966,19.043209054600435,3.6,2,1972,30.976013057329684,2.4,1,1972,38.67641138101462,4.5,1,1978],
+    "-25":[0,4,1.4,1478,5.779194493382248,4,1.2,1478],
+    "25":[0,4,1.4,2350,5.266178707219671,4,1.6,2350],
+    "-27":[0,2,1.2,1514],
+    "-28":[0,3.2,2,1581],
+    "28":[1,3.6,1.4,1581],
+    "-30":[7,2.8,0.8,518,12.07928795213811,4,1,518,22.379365209979,4,2,541],
+    "30":[6,4.5,0.8,499,14.809568073903218,2.8,0.8,508,19.40288725774736,2.8,0.8,529],
+    "-31":[8.5,4,2,944,23.325867744861164,2.4,2,928],
+    "31":[12.5,3.2,0.8,944],
+    "-33":[2,2,2,2358,6.318633665540238,4,2,2358,11.10179315786809,4.5,2,2358,16.369566806079842,2.4,1.2,2351],
+    "33":[6,4.5,1.2,2358,11.32355630742385,4.5,1.2,2358],
+    "-41":[1.5,4.5,2,2381,6.831464680447245,4.5,2,2381,12.083154648356143,2.4,2,2380,17.80587483763229,4,2,2379,22.559954641945662,2,2,2379,25.863713708659642,4.5,2,2375,31.11568466413301,4,2,2374,35.43021435434931,4,0.8,2374,48.740497259469706,4,0.8,2373,56.58288520060013,2.8,0.8,2365,65.22670222704761,4,1.4,2355,72.0016950317891,2.8,1,2354,76.58850290717089,3.2,2,2354,81.56346020917324,4.5,0.8,2353,86.81729013898791,4,2,2352],
+    "41":[2.5,4.5,0.8,1966,7.78146603142377,4.5,2,1966,17.05885686273687,4.5,2,37,21.856265888107004,3.6,1.4,37,25.71663776625817,4.5,2,37,35.03749972997637,4,2,20,42.34698772385188,2.8,1.8,20,56.98355348726206,3.6,1.2,2364,72.40085666756082,2,2,2363,76.15902712746926,2.8,2,2362,80.22997873210284,4,1,2362,85.03325829006667,4.5,2,0,90.33930876002584,2.4,2,0,94.54707742437192,3.2,1,2358],
+    "-44":[0,2,1.2,1583],
+    "-46":[38,2.8,1,418],
+    "46":[40,2.8,2,418],
+    "-47":[2.5,2.4,1,426]
+  }:{};
+  function firma(){
+    var h=2166136261;
+    function mescola(v){ var x=h; for(var j=0;j<v.length;j++) x=Math.imul(x^v[j],16777619); h=x; }
+    function testo(v){ var s=JSON.stringify(v); for(var j=0;j<s.length;j++) h=Math.imul(h^s.charCodeAt(j),16777619); }
+    testo([FRONTI_NO_VIE,FRONTI_NO_TRATTI,FRONTI_NO,RM.STRADE,RM.MURA,QUARTIERI,PASSO,(window.RM_TOPO||{}).stradeLarghe,piazzeFonti(),SENZA_CASE,RM.HORTI,
+      RM.zone.map(function(q){ return [q.x,q.z,q.r,q.a,q.b,q.c,q.s,q.t]; }),RM.campateAcquedotti.map(function(q){ return [q.x,q.z,q.len]; }),
+      CASE_BASE.map(function(b){ return [b.x,b.z,b.w,b.d,b.ry,b.por,b.gq,b.gi,b.gj,b.tipo,b.alt,b.sub,b.dentro]; })]);
+    RM.scene.children.forEach(function(g){
+      if(g.userData.gruppo!=='monumenti' || !g.isMesh || g.isInstancedMesh || !g.geometry || !g.geometry.attributes.position) return;
+      var p=g.geometry.attributes.position.array, i=g.geometry.index;
+      g.updateWorldMatrix(true,false); testo(g.matrixWorld.elements);
+      mescola(new Uint32Array(p.buffer,p.byteOffset,p.length));
+      if(i){ var x=h; for(var j=0;j<i.count;j++) x=Math.imul(x^i.array[j],16777619); h=x; }
+    });
+    return h>>>0;
+  }
+  /* Una firma diversa o un solo candidato non più valido fa ripetere la ricerca intera.
+     Controllare anche con ricalcola=1 dopo una modifica ai criteri o al terreno. */
+  var codice=0;
+  if(tutte) try{ codice=firma(); }catch(e){ codice=0; }
+  var misura=tutte && new URLSearchParams(location.search).get('ricalcola')==='1';
+  if(misura) RM.indiceFronti={firma:codice,dati:{}};
+  var pronto=tutte && !misura && codice===2281564507;
+  if(tutte) RM.firmaFronti=codice;
+  if(!cerca(pronto)) cerca(false);
+  function cerca(rapido){
+  var LW=(window.RM_TOPO||{}).stradeLarghe||[], MARG=.36, CE=12, celle={}, nuove=[], hq=RM.hSuolo||RM.h, T0=inizio;
   var LUNGHE=[4.5,4,3.6,3.2,2.8,2.4,2], FONDE=[2,1.8,1.6,1.4,1.2,1,.8];      // fronte e profondità provate, in unità di 10 m
   function cella(x,z){ return Math.floor(x/CE)+','+Math.floor(z/CE); }
   function metti(r){ var c=cella(r.x,r.z); (celle[c]||(celle[c]=[])).push(r); }
@@ -337,15 +422,15 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
     Object.keys(att).map(Number).sort(function(a,b){ return a-b; }).forEach(function(t){ if(a && t===a[1]+1) a[1]=t; else { a=[t,t]; corse.push(a); } });
     corse.forEach(function(c){ var t0=c[0]-2, t1=c[1]+2; CORR.push(col?[mondoQ(Q,L,t0),mondoQ(Q,L,t1)]:[mondoQ(Q,t0,L),mondoQ(Q,t1,L)]); }); });
   var VIC={}, IMPF={}, HC5={}, vA=new THREE.Vector3();      // VIC: le celle di 10 m a meno di 70 m dalle vie accese
-  FRONTI_VIE.forEach(function(iv){ var S=RM.STRADE[iv]; if(!S) return; for(var k=1;k<S.length;k++){ var L=Math.hypot(S[k][0]-S[k-1][0],S[k][1]-S[k-1][1]), m=Math.ceil(L), s, i, j;
+  if(!rapido) FRONTI_VIE.forEach(function(iv){ var S=RM.STRADE[iv]; if(!S) return; for(var k=1;k<S.length;k++){ var L=Math.hypot(S[k][0]-S[k-1][0],S[k][1]-S[k-1][1]), m=Math.ceil(L), s, i, j;
     for(s=0;s<=m;s++){ var x=S[k-1][0]+(S[k][0]-S[k-1][0])*s/m, z=S[k-1][1]+(S[k][1]-S[k-1][1])*s/m; if(!RM.dentroMura(x,z)) continue; for(i=-7;i<=7;i++) for(j=-7;j<=7;j++) VIC[Math.floor(x+i)+','+Math.floor(z+j)]=1; } } });      // solo dentro le mura, dove nascono le case
-  CORR.forEach(function(s,n){ var L=Math.hypot(s[1][0]-s[0][0],s[1][1]-s[0][1]), m=Math.ceil(L/.25), k; for(k=0;k<=m;k++){ var x=s[0][0]+(s[1][0]-s[0][0])*k/m, z=s[0][1]+(s[1][1]-s[0][1])*k/m, c; if(!VIC[Math.floor(x)+','+Math.floor(z)]) continue; c=Math.floor(x/2)+','+Math.floor(z/2); (CC[c]||(CC[c]=[])).push(x,z); } });      // celle di 20 m, solo vicino alle vie accese
+  CORR.forEach(function(s,n){ var L=Math.hypot(s[1][0]-s[0][0],s[1][1]-s[0][1]), m=Math.ceil(L/.25), k; for(k=0;k<=m;k++){ var x=s[0][0]+(s[1][0]-s[0][0])*k/m, z=s[0][1]+(s[1][1]-s[0][1])*k/m, c; if(!rapido && !VIC[Math.floor(x)+','+Math.floor(z)]) continue; c=Math.floor(x/2)+','+Math.floor(z/2); (CC[c]||(CC[c]=[])).push(x,z); } });      // celle di 20 m, solo vicino alle vie accese
   function suVicolo(r){ var ca=Math.cos(r.ry), sa=Math.sin(r.ry), HV=.45, R=Math.hypot(r.w,r.d)/2+HV, i, j, L, k, dx, dz;      // 4,5 m attorno alla linea: il vicolo (fino a 4,4 m) e il suo spostamento verso il centro dello spazio libero
     for(i=Math.floor((r.x-R)/2);i<=Math.floor((r.x+R)/2);i++) for(j=Math.floor((r.z-R)/2);j<=Math.floor((r.z+R)/2);j++){ L=CC[i+','+j]; if(!L) continue; for(k=0;k<L.length;k+=2){ dx=L[k]-r.x; dz=L[k+1]-r.z; if(Math.abs(dx*ca-dz*sa)<r.w/2+HV && Math.abs(dx*sa+dz*ca)<r.d/2+HV) return true; } }
     return false; }
   /* le impronte dei monumenti lungo le vie (come le misura il collaudo, src/collaudo/collaudo.js, impronte): una zona dà il centro e il raggio, ma terrazze e sostruzioni,
      come quelle del Palatino sulla via di San Gregorio, ne escono; qui le celle di 5 m dove un monumento sta sopra il suolo, solo a meno di 70 m dalle vie accese */
-  RM.scene.children.forEach(function(g){ if(g.userData.gruppo!=='monumenti' || !g.isMesh || g.isInstancedMesh || !g.geometry || !g.geometry.attributes.position) return;
+  if(!rapido) RM.scene.children.forEach(function(g){ if(g.userData.gruppo!=='monumenti' || !g.isMesh || g.isInstancedMesh || !g.geometry || !g.geometry.attributes.position) return;
     var bb=new THREE.Box3().setFromObject(g), x, z, dentro=false; if(bb.isEmpty()) return;
     for(x=Math.floor(bb.min.x);x<=Math.floor(bb.max.x) && !dentro;x++) for(z=Math.floor(bb.min.z);z<=Math.floor(bb.max.z);z++) if(VIC[x+','+z]){ dentro=true; break; }
     if(!dentro) return; g.updateMatrixWorld(true);
@@ -363,13 +448,23 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
   function inPiazza(x,z){ for(var i=0;i<PZF.length;i++){ var p=PZF[i].p, c=false, a, b, j, k2; for(a=0,b=p.length-1;a<p.length;b=a++){ if(((p[a][1]>z)!=(p[b][1]>z)) && (x<(p[b][0]-p[a][0])*(z-p[a][1])/(p[b][1]-p[a][1])+p[a][0])) c=!c; } if(c) return true;
       for(j=0;j<p.length;j++){ k2=(j+1)%p.length; if(RM.distLinea(x,z,[p[j],p[k2]],false)<.5) return true; } } return false; }
   FRONTI_VIE.forEach(function(iv){ var S=RM.STRADE[iv]; if(!S || FRONTI_NO_VIE[iv]) return; var lw=LW[iv]||.6, cum=[0], k;
+    if(rapido && !indice[iv+1] && !indice[-iv-1]) return;
     for(k=1;k<S.length;k++) cum.push(cum[k-1]+Math.hypot(S[k][0]-S[k-1][0],S[k][1]-S[k-1][1]));
     function punto(t){ for(var k=1;k<S.length;k++) if(t<=cum[k] || k===S.length-1){ var f=(t-cum[k-1])/Math.max(1e-6,cum[k]-cum[k-1]); return [S[k-1][0]+(S[k][0]-S[k-1][0])*f, S[k-1][1]+(S[k][1]-S[k-1][1])*f]; } }
     function lungo(x,z){ var bd=1e9, bt=0, k, L, f, px, pz, d; for(k=1;k<S.length;k++){ L=cum[k]-cum[k-1]; if(L<1e-6) continue; f=Math.max(0,Math.min(1,((x-S[k-1][0])*(S[k][0]-S[k-1][0])+(z-S[k-1][1])*(S[k][1]-S[k-1][1]))/(L*L)));      // dove cade un punto lungo la via (per FRONTI_NO_TRATTI)
       px=S[k-1][0]+(S[k][0]-S[k-1][0])*f; pz=S[k-1][1]+(S[k][1]-S[k-1][1])*f; d=Math.hypot(x-px,z-pz); if(d<bd){ bd=d; bt=cum[k-1]+f*L; } } return bt; }
     var NT=FRONTI_NO_TRATTI.filter(function(q){ return q[0]===iv; }).map(function(q){ var a=lungo(q[2],q[3]), b=lungo(q[4],q[5]); return [q[1],Math.min(a,b),Math.max(a,b)]; });
     /* zone, horti, campate e posti senza case abbastanza vicini alla via da contare */
-    var ZV=RM.zone.filter(function(q){ for(var t=0;t<=cum[cum.length-1];t+=2){ var p=punto(t); if(RM.dZona(q,p[0],p[1])<q.r+(q.a?q.t||0:0)+4) return true; } return false; });
+    var campioni=[];
+    for(var passo=0;passo<=cum[cum.length-1];passo+=2) campioni.push(punto(passo));
+    var ZV=RM.zone.filter(function(q){
+      var soglia=q.r+(q.a?q.t||0:0)+4, r=soglia+(q.a?q.a+q.b:0)+1;
+      for(var i=0;i<campioni.length;i++){
+        var p=campioni[i];
+        if(Math.abs(p[0]-q.x)<=r && Math.abs(p[1]-q.z)<=r && RM.dZona(q,p[0],p[1])<soglia) return true;
+      }
+      return false;
+    });
     var HV=RM.HORTI.filter(function(q){ return RM.distLinea(q[0],q[1],S,false)<q[2]+4; }), CV=RM.campateAcquedotti.filter(function(q){ return RM.distLinea(q.x,q.z,S,false)<q.len*.5+4; });
     var PK={};
     function puntoOk(px,pz){ var i, q;
@@ -382,25 +477,31 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
       if(inPiazza(px,pz)) return false;
       return true; }
     [-1,1].forEach(function(sd){ var t=0, T=cum[cum.length-1], n=0;      // sd: -1 a sinistra di chi va dal primo all'ultimo punto della via, 1 a destra
-      while(t<T-2){ var p0=punto(t), presa=null, a, b2, i, j;
+      var chiave=(iv+1)*sd, lista=indice[chiave]||[], pos=0;
+      while(rapido?pos<lista.length:t<T-2){
+        if(rapido){ t=lista[pos]; pos+=4; }
+        var p0=punto(t), presa=null, a, b2, i, j;
         if(!RM.dentroMura(p0[0],p0[1])){ t+=.5; continue; }
         var rnd=RM.casuale(semePosto(7001+iv*2+(sd>0?1:0),Math.round(p0[0]*10),Math.round(p0[1]*10),0x46524F)), g1=rnd(), g2=rnd(), g3=rnd(), g4=rnd(), g5=rnd();      // il filo delle case a filo della via: dal posto e dalla via, nessun numero tolto alla città
         var gap=.25+.1*g5;      // il vicolo fra due case nuove: da 2,5 a 3,5 m («almeno un vicolo di 2,5 m» fra due case, Tacito XV 43, in src/testi/vita-roma-fonti.md)
         function prova(L,D){ if(t+L>T) return null; for(var q=0;q<NT.length;q++) if((!NT[q][0] || NT[q][0]===sd) && t<NT[q][2] && t+L>NT[q][1]) return null; var a=punto(t), b2=punto(t+L), tx=b2[0]-a[0], tz=b2[1]-a[1], cl=Math.hypot(tx,tz); if(cl<L*.9) return null; tx/=cl; tz/=cl;
           var nx=-tz*sd, nz=tx*sd, ry=Math.atan2(-tz,tx), r={x:(a[0]+b2[0])/2+nx*(lw+MARG+D/2), z:(a[1]+b2[1])/2+nz*(lw+MARG+D/2), ry:ry, w:cl, d:D, g:gap};
-          if(sullaVia(r) || vicine(r,Math.max(.25,gap)) || suMonumento(r)) return null;
+          if(sullaVia(r) || vicine(r,Math.max(.25,gap)) || (!rapido && suMonumento(r))) return null;
           var ok=true, hMin=1e9, hMax=-1e9, ca=Math.cos(ry), sa=Math.sin(ry), u, v;
           for(u=-2;u<=2 && ok;u++) for(v=-1;v<=1;v++){ var lx=u/2*cl/2, lz=v*D/2, px=Math.round((r.x+lx*ca+lz*sa)*4)/4, pz=Math.round((r.z-lx*sa+lz*ca)*4)/4, kp=px+','+pz, e=PK[kp];      // i punti su una griglia di 2,5 m, ognuno provato una volta (PK)
             if(!e) e=PK[kp]=[puntoOk(px,pz),hq(px,pz)]; if(!e[0]){ ok=false; break; } hMin=Math.min(hMin,e[1]); hMax=Math.max(hMax,e[1]); }
           if(!ok || hMax-hMin>1 || suVicolo(r)) return null;
           r.hMin=hMin; return r; }
-        if(!prova(LUNGHE[LUNGHE.length-1],FONDE[FONDE.length-1])){ t+=.5; continue; }      // il corpo più piccolo sta dentro tutti gli altri: se non entra lui non entra nessuno
-        for(i=0;i<LUNGHE.length && !presa;i++){ if(i===0 && g1<.5) continue;      // la metà delle volte si parte da 40 m: non tutte le fronti lunghe uguali
-          for(j=0;j<FONDE.length && !presa;j++) presa=prova(LUNGHE[i],FONDE[j]); }
+        if(rapido) presa=prova(lista[pos-3],lista[pos-2]);
+        else {
+          if(!prova(LUNGHE[LUNGHE.length-1],FONDE[FONDE.length-1])){ t+=.5; continue; }      // il corpo più piccolo sta dentro tutti gli altri: se non entra lui non entra nessuno
+          for(i=0;i<LUNGHE.length && !presa;i++){ if(i===0 && g1<.5) continue;      // la metà delle volte si parte da 40 m: non tutte le fronti lunghe uguali
+            for(j=0;j<FONDE.length && !presa;j++) presa=prova(LUNGHE[i],FONDE[j]); }
+        }
         if(!presa){ t+=.5; continue; }
         var ca2=Math.cos(presa.ry), sa2=Math.sin(presa.ry), giro=g3<.5?0:Math.PI, alt=.95+.45*g2, tp=alt<1.05?(g4<.5?4:5):(g4<.5?0:2);      // basse o di media altezza; con le stesse forme delle altre case
         var hm=RM.h(presa.x,presa.z); [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){ hm=Math.min(hm,RM.h(presa.x+q[0]*presa.w/2*ca2+q[1]*presa.d/2*sa2,presa.z-q[0]*presa.w/2*sa2+q[1]*presa.d/2*ca2)); });
-        var vic=null, dv=1e9; CASE_BASE.forEach(function(o){ var dd=Math.hypot(o.x-presa.x,o.z-presa.z); if(dd<dv){ dv=dd; vic=o; } });      // la casa di prima più vicina: da lei rango, tenuta e storia
+        var vic=rapido?CASE_BASE[lista[pos-1]]:null, dv=1e9; if(!vic) CASE_BASE.forEach(function(o){ var dd=Math.hypot(o.x-presa.x,o.z-presa.z); if(dd<dv){ dv=dd; vic=o; } });      // la casa di prima più vicina: da lei rango, tenuta e storia
         var sub=Math.exp(-(Math.pow((presa.x-56)/30,2)+Math.pow((presa.z+34)/15,2))), seme=semePosto(7001+iv*2+(sd>0?1:0),Math.round(presa.x*10),Math.round(presa.z*10),0x46524F);
         var nb={x:presa.x,z:presa.z,y:hm,ry:presa.ry+giro,w:presa.w,d:presa.d,alt:alt,tipo:tp,fm:tp,
           k:vic.k,k1:vic.k1,p1:vic.p1,p2:vic.p2,rudere:vic.rudere,sorte:vic.sorte,tono:g4,sfasa:vic.sfasa,dentro:true,via:0,a0:-1,q0:0,e0:-1,alb:0,nasce:0,seme:seme,reg:-1,regF:regioneDi(presa.x,presa.z),sub:sub,
@@ -408,9 +509,14 @@ if(FRONTI_ACCESE && FRONTI_VIE.length) (function(){
         posaPendio(nb);
         if(nb.ridotta || nb.y-.15-presa.hMin>.85 || nb.yMonte-(nb.y-.06)>.1){ t+=.5; continue; }      // sul pendio forte niente: né case ristrette né più di 9 m di muro sotto la soglia (lì non c'è il terrazzo di ripianiCase); né incassate nel pendio (12 dicembre 2026, notte: il suolo sul perimetro più di 1 m sopra la soglia, come conta il collaudo, appoggio.incassate)
         var s, Lb=[1.27,1.15,1.06]; nb.lib=1; for(s=0;s<Lb.length;s++){ if(!sullaVia({x:nb.x,z:nb.z,ry:nb.ry,w:nb.w*Lb[s],d:nb.d*Lb[s]})){ nb.lib=Lb[s]; break; } } nb.lib=Math.max(1,Math.min(nb.lib,1+nb.vuoto/Math.max(nb.w,nb.d)));      // quanto le macerie escono dalla pianta, come per le altre
+        if(misura){ var dati=RM.indiceFronti.dati; (dati[chiave]||(dati[chiave]=[])).push(t,LUNGHE[i-1],FONDE[j-1],nb.daCasa); }
         nuove.push(nb); metti(presa); n++;
         t+=presa.w+gap; } }); });
+  if(rapido && nuove.length!==503) return false;
+  if(tutte) RM.frontiIndicizzate=rapido;
   nuove.forEach(function(b){ isolati.push(b); }); RM.caseFronte=nuove.length; RM.tempoFronti=performance.now()-T0;      // quanto costa all'apertura (millisecondi)
+  return true;
+  }
 })();
 /* Il portico davanti alle insulae lungo le vie larghe (Tacito, Annali XV 43; quali vie, ipotesi: qui quelle larghe 12 m e più nel modello, mezza larghezza da 0,6).
    Per ogni insula dentro le mura si cerca il lato che guarda una via larga, con fra muro e strada almeno tre metri: lì il portico, profondo al più 3,2 m, senza mai toccare la via.
@@ -782,11 +888,23 @@ function muroSpesso(f,a,b,h0,h1,t,mu){ var dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hy
 function guscioForma(f,cont,prof,t,dentro){ var m=cont.length, inn=[], i, k, u=0;
   for(i=0;i<m;i++){ var p=cont[(i+m-1)%m], c=cont[i], q=cont[(i+1)%m], l1=Math.hypot(c[0]-p[0],c[1]-p[1]), l2=Math.hypot(q[0]-c[0],q[1]-c[1]);
     inn.push([c[0]+t*((c[1]-p[1])/l1+(q[1]-c[1])/l2),c[1]-t*((c[0]-p[0])/l1+(q[0]-c[0])/l2)]); }      // l'angolo interno: per piante ad angoli retti la somma delle due normali verso dentro
+  /* Un solo segmento alla base di ogni parete. Restano tutti i punti della cresta e le due facce.
+     La triangolazione è nel piano del muro, con la stessa trama anche sulla faccia interna. */
+  function parete(a,b,h,n,L,interno){
+    var profilo=[new THREE.Vector2(0,0),new THREE.Vector2(1,0)], j;
+    for(j=n;j>=0;j--) profilo.push(new THREE.Vector2(j/n,h[j]));
+    var punti=profilo.map(function(p){ return [a[0]+(b[0]-a[0])*p.x,p.y,a[1]+(b[1]-a[1])*p.x]; });
+    var trama=profilo.map(function(p){ return [u+L*p.x*2,p.y*2]; });
+    THREE.ShapeUtils.triangulateShape(profilo,[]).forEach(function(t){
+      if(interno) t.reverse();
+      f.tu(0,punti[t[0]],punti[t[1]],punti[t[2]],[trama[t[0]],trama[t[1]],trama[t[2]]]);
+    });
+  }
   for(i=0;i<m;i++){ var A=cont[i], B=cont[(i+1)%m], A2=inn[i], B2=inn[(i+1)%m], hh=prof[i], n=hh.length-1, L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+    parete(A,B,hh,n,L,false);
+    if(dentro) parete(A2,B2,hh,n,L,true);
     for(k=0;k<n;k++){ var s0=k/n, s1=(k+1)/n, h0=hh[k], h1=hh[k+1], u0=u+L*s0*2, u1=u+L*s1*2;
       var P0=[A[0]+(B[0]-A[0])*s0,A[1]+(B[1]-A[1])*s0], P1=[A[0]+(B[0]-A[0])*s1,A[1]+(B[1]-A[1])*s1], Q0=[A2[0]+(B2[0]-A2[0])*s0,A2[1]+(B2[1]-A2[1])*s0], Q1=[A2[0]+(B2[0]-A2[0])*s1,A2[1]+(B2[1]-A2[1])*s1];
-      f.qu(0,[P0[0],0,P0[1]],[P1[0],0,P1[1]],[P1[0],h1,P1[1]],[P0[0],h0,P0[1]],[[u0,0],[u1,0],[u1,h1*2],[u0,h0*2]]);
-      if(dentro) f.qu(0,[Q1[0],0,Q1[1]],[Q0[0],0,Q0[1]],[Q0[0],h0,Q0[1]],[Q1[0],h1,Q1[1]],[[u1,0],[u0,0],[u0,h0*2],[u1,h1*2]]);
       f.qu(0,[P0[0],h0,P0[1]],[P1[0],h1,P1[1]],[Q1[0],h1,Q1[1]],[Q0[0],h0,Q0[1]],[[u0,.1],[u1,.1],[u1,.12],[u0,.12]]); }      // la cresta, che prende la luce
     u+=L*2; } }
 /* le altezze dei lati: angoli (gli angoli reggono meglio) e, per ogni lato, un livello e quanto varia; n punti per lato secondo la lunghezza */
@@ -1189,7 +1307,16 @@ function gruppiOmbra(g,materiali){
     }
   });
 }
-var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]),true); p.maglia.customDepthMaterial=ombraC; gruppiOmbra(g,MATERIALI[k]); return p; });
+/* Con tutte le vie le sole tre case basse a padiglione ancora disegnate nell'800
+   usano la stessa forma 2 della quale la 5 è copia. Cambia la trama dei muri.
+   Si aggiungono in coda, senza rinumerare i posti di nessuna forma. */
+var formaViva=new Uint8Array(N), postoVivo=new Uint32Array(N), postiPiu=0;
+isolati.forEach(function(b,i){
+  var insieme=FRONTI_VIE.length===RM.STRADE.length && b.fm===5 &&
+    ((b.fronte===3 && b.seme===2775485850) || (b.fronte===15 && (b.seme===4220585473 || b.seme===21340853)));
+  formaViva[i]=insieme?2:b.fm; postoVivo[i]=insieme?contaF[2]+postiPiu++:b.ti;
+});
+var ombraC=ombraCasa(), vivi=FORME.map(function(g,k){ var p=pacco(g,MATERIALI[k],Math.max(1,contaF[k]+(k===2?postiPiu:0)),true); p.maglia.customDepthMaterial=ombraC; gruppiOmbra(g,MATERIALI[k]); return p; });
 if(RM.qualita) RM.qualita.quando(function(g){ var d=RM.QUALITA.peristilio[g]?1:0; if(d===detPeristilio) return; detPeristilio=d;      // al cambio di gradino cambia solo la forma della domus; il degrado (aDeg) passa alla forma nuova
   var m=vivi[3].maglia, v=m.geometry, n=geoDomusDet(d); gruppiOmbra(n,m.material); n.setAttribute('aDeg',v.getAttribute('aDeg')); n.setAttribute('aPiede',v.getAttribute('aPiede')); kUv(n); m.geometry=n; v.dispose(); });
 /* I portici delle insulae lungo le vie larghe (b.por, più sopra): pilastri, architrave e un tetto a una falda appoggiato al muro, alti circa 4,5 m. Misure e passo dei pilastri
@@ -1273,7 +1400,7 @@ isolati.forEach(function(b,i){ var c=Math.cos(b.ry||0), s=Math.sin(b.ry||0), w=b
     if(!(u%2) && !(v%2)){ h-=base0; sg+=h; sx+=h*lx; sz+=h*lz; xx+=lx*lx; zz+=lz*lz; } }
   var fondo=mn-.05, pi=function(base){ return Math.max(0,base-fondo); };
   b.suoloMin=mn; b.piedeY=Math.min(b.y-(b.tipo===3?.02:.06),fondo); b.piano=[sg/49,xx>0?sx/xx:0,zz>0?sz/zz:0];
-  vivi[b.fm].setPiedeAt(b.ti,pi(b.y-.15),b.piano[0],b.piano[1],b.piano[2]);
+  vivi[formaViva[i]].setPiedeAt(postoVivo[i],pi(b.y-.15),b.piano[0],b.piano[1],b.piano[2]);
   ROVINE.forEach(function(p){ p.setPiedeAt(i,pi(p===domRov||p===domRovG?b.y-.02:b.y-.15)); });
   b.yMac=Math.max(fondo,Math.min(b.y-.06,base0+b.piano[0]));      // il cumulo poggia sul suolo medio del lotto, non sulla soglia a monte (4 dicembre 2026, sera: sui pendii il piede del cumulo scendeva fino a 28 m e faceva un pilastro)
   macerieV.forEach(function(p){ p.setPiedeAt(i,pi(b.yMac)); }); });
@@ -2037,8 +2164,9 @@ function scriviCasa(i,ctx){
     d.rotation.set(0,b.ry,0);
     var aR=a*(1-med);      // la casa romana cede il posto a quella altomedievale
     d.position.set(b.x,b.y-.15,b.z); if(inPiedi) d.scale.set(b.w,Y,b.d); else if(aR>.01) d.scale.set(b.w,b.alt*aR*(b.nasce?1:bassa)+.15,b.d); else d.scale.set(0,0,0); d.updateMatrix();
-    vivi[b.fm].setMatrixAt(b.ti,d.matrix); vivi[b.fm].setColorAt(b.ti,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar((.86+.28*b.sfasa)*(1-.1*s1)*(1-.4*rip)));
-    vivi[b.fm].setDegAt(b.ti,inPiedi?Math.max(s1,a<.5?.001:0):rip,s2,hT,b.sfasa+(rip>0&&!inPiedi?2:0));      // rappezzata: il segno +2 sul numero del posto dice allo shader che la casa è abitata (lumi, finestre, tetto intero)
+    var paccoVivo=vivi[formaViva[i]], posto=postoVivo[i];
+    paccoVivo.setMatrixAt(posto,d.matrix); paccoVivo.setColorAt(posto,c.copy(INTONACI[(b.tono*INTONACI.length)|0]).multiplyScalar((.86+.28*b.sfasa)*(1-.1*s1)*(1-.4*rip)));
+    paccoVivo.setDegAt(posto,inPiedi?Math.max(s1,a<.5?.001:0):rip,s2,hT,b.sfasa+(rip>0&&!inPiedi?2:0));      // rappezzata: il segno +2 sul numero del posto dice allo shader che la casa è abitata (lumi, finestre, tetto intero)
     scriviMed(b,i,med*a); if(b.villa.length) scriviVilla(b,med*a,anno,qV); pPos[i*3+1]=med>.5?b.y+.4:b.y+b.alt*.8; d.position.set(b.x,b.y-.15,b.z);
     if(b.por){ var pk=inPiedi?1-RM.sfuma(b.t1,b.t1+.6*(b.t2-b.t1),eta):aR>.5?1:0, fP=b.por[0], aP=b.ry+fP*Math.PI/2, eP=(fP%2?b.w:b.d)/2;      // il portico: con la casa abitata; lasciata, cade nei primi anni dello stadio 2
       d.rotation.set(0,aP,0); d.position.set(b.x+Math.sin(aP)*eP,b.porY-.15,b.z+Math.cos(aP)*eP); if(pk>.02) d.scale.set((fP%2?b.d:b.w)*.92,.6*pk,b.por[1]); else d.scale.set(0,0,0); d.updateMatrix();
