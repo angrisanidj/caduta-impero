@@ -1581,3 +1581,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: che le tavole si leggano come legno e non come un muro; che di notte la via non sembri spenta per errore; dall'alto di notte la città deve sembrare quella di prima.
 - **Non a posto**: dal 600 in poi le porte tornano accese di notte (1299).
 - **Non provato**: telefono vero, passaggio giorno-notte in movimento, `?fronti=tutte` (1300).
+
+## 192. Botteghe: macelleria, stoffe, ferro (13 dicembre, patch C dell'altro agente)
+
+- **Dove**, nel 300, da terra a 3-5 m dalla porta: macelleria a (−22,0; 26,5) presso il Velabro e a (97,3; −55,9); stoffe a (−13,4; 28,7) presso il vico Tusco e a (42,4; −33,4) nella Subura; ferro a (34,0; −28,5) nella Subura.
+- **Che cosa guardare**: carne rossa appesa alla stanga, ceppo e stadera; panno chiaro su un banco basso; attrezzi grigi appesi alla parete. Devono leggersi come il mestiere, non come macchie.
+- **Non a posto**: numeri e posti sono uno schema (1301); le librerie non ci sono: la patch D non mostrava gli stipiti scritti (1302). Presso (33,7; −8,95) una casa ha il piano terra interrato nel pendio.
+- **Non provato**: telefono vero, notte, anni tardi, `?fronti=tutte`.

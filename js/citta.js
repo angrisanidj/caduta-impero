@@ -1293,6 +1293,55 @@ var telaVani=RM.tela(128,128,function(g){
   function piano(x,y,l,h,c){ g.fillStyle=c; g.fillRect(x,y,l,h); }
   function ovale(x,y,a,b,c){ g.fillStyle=c; g.beginPath(); g.ellipse(x,y,a,b,0,0,2*Math.PI); g.fill(); }
   function sagoma(p,c){ g.fillStyle=c; g.beginPath(); g.moveTo(p[0],p[1]); for(var i=2;i<p.length;i+=2) g.lineTo(p[i],p[i+1]); g.closePath(); g.fill(); }
+  /* Macelleria, rilievo di Trastevere Hm 418. Tinte a schema. */
+  vano(2,function(){
+    piano(2,9,28,2.5,'#b8936b');
+    for(var i=0;i<3;i++){
+      var x=6+6*i, y=16+(i===1?4:0);
+      piano(x,11,1,y-10,'#bcb6a9');
+      sagoma([x,y-1,x+1,y-1,x+3,y+6,x+2,y+12,x-2,y+11,x-2.5,y+7],'#9c3932');
+      sagoma([x,y,x+1,y,x,y+7,x-2,y+10,x-1,y+5],'#da8b75');
+    }
+    sagoma([6,42,8,42,6,56,4,56],'#af8055');
+    sagoma([15,42,17,42,19,55,17,55],'#916044');
+    piano(10,44,2.5,14,'#bd8a5e');
+    piano(4,38,15,7,'#986344'); ovale(11.5,45,7.5,2,'#986344');
+    ovale(11.5,38,7.5,2.7,'#deb183');
+    piano(26,11,1,16,'#bbb3a3'); piano(20,26,10,1.5,'#d7c8aa');
+    piano(28,27,2,4,'#a29481');
+    sagoma([22,27,23,27,20,37,19,37],'#d2c2a9');
+    sagoma([22,27,23,27,26,37,25,37],'#d2c2a9');
+    sagoma([18,37,27,37,25,40,20,40],'#c4ab80');
+  });
+  /* Stoffe, Isola Sacra, tomba 33. Il panno ricade davanti al banco. */
+  vano(3,function(){
+    piano(4,36,3,21,'#946541'); piano(24,36,3,21,'#885437');
+    piano(3,34,26,6,'#a16c45'); piano(3,34,26,2,'#d2a06b');
+    sagoma([9,27,25,27,23,35,24,49,18,51,13,48,7,49,8,35],'#d4c2a4');
+    sagoma([9,27,25,27,23,35,8,35],'#f6ead0');
+    sagoma([11,35,13,35,14,48,11,48],'#a89179');
+    sagoma([19,35,21,35,20,50,17,50],'#f1e2c6');
+    sagoma([21,35,22,35,23,49,20,50],'#b59d81');
+  });
+  /* Ferro, Isola Sacra, tomba 29. File di attrezzi sul fondo, grigio a schema. */
+  vano(4,function(){
+    piano(3,6,26,49,'#92755b');
+    for(var i=0;i<3;i++){
+      var y=9+i*15;
+      for(var j=0;j<3;j++){
+        var x=7+8*j;
+        piano(x-1,y,2,2,'#372e2a');
+        g.beginPath(); g.moveTo(x,y+1);
+        if((i+j)%2){
+          g.lineTo(x,y+9); g.bezierCurveTo(x,y+14,x+5,y+13,x+4,y+8);
+        }else{
+          g.quadraticCurveTo(x+7,y+6,x-1,y+9); g.lineTo(x-1,y+13);
+        }
+        g.lineWidth=2.3; g.strokeStyle='#393938'; g.stroke();
+        g.translate(-.6,0); g.lineWidth=.7; g.strokeStyle='#a5a49a'; g.stroke(); g.translate(.6,0);
+      }
+    }
+  });
   /* Osteria. Il bancone a sinistra è già nella scena. Tinte e taglio a schema. */
   vano(0,function(){
     function brocca(x,y,c){

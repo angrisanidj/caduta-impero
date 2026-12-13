@@ -201,9 +201,19 @@ var BANCO_U=[-.416,-.25,-.083,.083,.25,.416], BANCO_FINE=600, BC=false;
    Le osterie seguono sempre i banconi esistenti, con la loro quota e il loro seme. */
 var MESTIERI=[
   {nome:'osteria',quota:.25},
+  /* Vie e quote date dalla sessione principale il 13 dicembre 2026 sul fascicolo
+     botteghe-mestieri, §6. presso:[x,z,raggio] (aggiunta sua) tiene la riga entro un
+     cerchio. Via 16 = vico Tusco, entro 25 m dall'asse; la Subura è un quartiere, non
+     una via sola: il cerchio di 150 m a cavallo dell'Argileto, a monte del foro di Nerva. Stoffe: vico Tusco (Marziale XI 27) e Subura
+     (iscrizioni); ferro: Subura (CIL VI 9399, una sola); macellerie «poche, nelle vie
+     di quartiere»: nessun numero letto. Quante e in quale casa: SCHEMA, detto in pagina. */
+  {nome:'stoffe',via:16,entro:2.5,quota:1,massimo:3},
+  {nome:'ferro',via:null,presso:[45,-28,15],quota:1,massimo:1},
+  {nome:'stoffe',via:null,presso:[45,-28,15],quota:1,massimo:2},
+  {nome:'macelleria',via:null,quota:1/300},
   {nome:'pane',quota:1/180}
 ];
-var casellaVano={osteria:0,pane:1}, soglieScelte=[];
+var casellaVano={osteria:0,pane:1,macelleria:2,stoffe:3,ferro:4}, soglieScelte=[];
 function conBanco(n){ return RM.grana(n*5+2,591)<MESTIERI[0].quota; }
 function scegliVani(liste){
   var libere=[], larghe=(window.RM_TOPO||{}).stradeLarghe||[];
@@ -237,9 +247,10 @@ function scegliVani(liste){
     var scelte=[], totale=0, via=r.via==null?null:RM.STRADE[r.via];
     if(r.via!=null && !via) return;
     function sullaVia(p){
+      if(r.presso && Math.hypot(p.x-r.presso[0],p.z-r.presso[1])>r.presso[2]) return false;
       if(!via) return true;
       var x=p.x+.15*Math.sin(p.yaw), z=p.z+.15*Math.cos(p.yaw);
-      return RM.distLinea(x,z,via,false)<=(larghe[r.via]||.6)+.25;
+      return RM.distLinea(x,z,via,false)<=(r.entro!=null?r.entro:(larghe[r.via]||.6)+.25);      // entro (sessione principale): le soglie candidate sono quelle dei banconi, che non stanno mai sul ciglio della via; senza un «entro» largo nessuna cade «sulla via» e la riga resta vuota
     }
     isolati.forEach(function(b){
       if(b.tipo<=2 && !b.nasce && r.via==null && ammette(b)) totale++;
@@ -257,6 +268,7 @@ function scegliVani(liste){
     });
     scelte.sort(function(a,b){ return a.ordine-b.ordine; });
     var quanti=Math.min(scelte.length,Math.round(totale*Math.min(1,r.quota)));
+    if(r.massimo!=null) quanti=Math.min(quanti,r.massimo);
     for(var i=0;i<quanti;i++){ var s=scelte[i]; assegna(s.n,s.p,r.nome); prese.add(s.n); }
   });
 }
