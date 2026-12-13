@@ -572,3 +572,129 @@ Per il modello:
 
 Mazzei 2019: le schede su Fides e sui resti di Sant'Omobono, la 64A e la 64B, la Tavola 1; Häuber 2005 capitolo III e le carte 2-5; Reusser 1993 figure 3, 4, 6 (la 3 è riprodotta in Mazzei); Ammerman e Terrenato 1996 (Torrossa: forse a pagamento).
 
+## Lato sud, muro di contenimento e anni tardi: ricerca per la seconda costruzione (13 dicembre 2026)
+
+Subagente di sola ricerca, consegna `src/prove/consegne/consegna-vuoti-5e-area-capitolina-lato-sud-ricerca.md`, testa di `main` `d548916`. Nessun file servito toccato. Lavoro in `src/prove/gvuoti/p10/` (fuori dal repository): `dai/` (il PDF, solo lì), `fig/` (le 37 immagini estratte dal PDF con `src/prove/estrai-jpg-pdf.py`), `img/` (ingrandimenti), `script/` (strumenti), `testo-dai.txt` (testo estratto con pdftotext), `edifici.json` (edifici OSM della zona, convertiti con la formula di `RM.ll`), `riporto.json` (i numeri del riporto).
+
+### 1. La relazione del DAI 2020, LETTA per intero, con le figure GUARDATE
+
+**Fonte.** S. Aglietti, H. Beste, A. Blanco, O. Dally, A. Danti, K. Manfrecola, P. Manzo, D. Nepi, C. Parisi Presicce, R. Tanganelli, F. Zagari, «Rom, Italien. Ein neues Forschungsprojekt auf dem Kapitol in Rom. Grabungen im Garten des ehemaligen preußischen Hospitals, Kampagne 2018», *e-Forschungsberichte des DAI* 2020/3, pp. 40-56, §§ 1-43, DOI 10.34780/efb.v0i3.1007 (CC BY-NC-ND 4.0). COME L'HO AVUTA: l'indirizzo della consegna (`publications.dainst.org/.../download/2713/7135`) oggi risponde con una pagina «Making sure you're not a bot!» (Anubis): NON l'ho aggirata. Ho preso la copia dell'Internet Archive del 12 settembre 2024 (`web.archive.org/web/20240912093956id_/...`, 8.820.152 byte, PDF intero; la copia del 17 novembre 2024 è troncata). Testo tedesco; traduzioni mie.
+
+**Che cosa NON è.** Non è uno scavo della Casa Tarpea né del muro del lato sud. Gli scavi (Sovrintendenza 2008, 2011-2012, 2012-2013, 2013-2014; con il DAI 2018) stanno nel GIARDINO DIETRO L'EX OSPEDALE PROTESTANTE (prussiano, detto oggi «ex Ospedale Teutonico») e nelle sue stanze a pianterreno. La relazione NON nomina il muro di cappellaccio a scarpa della scheda 65E di Mazzei, né alcun muro di contenimento antico; non dà la linea della fronte dell'area. Dice però, testualmente, che quella parte del giardino «in der Antike der area capitolina entsprach, also dem Vorplatz des Tempels» (§ 9): in antico era l'area Capitolina, cioè lo spiazzo davanti al tempio.
+
+**Che cosa hanno trovato (testo).**
+
+1. *Una piattaforma (podio) di calcestruzzo* (§§ 10-17): scaglie di basalto e travertino legate con malta; nucleo di 13,00 x 6,40 m allargato poi verso est fino a **20,95 x 9,55 m**, alta **1,70 m** dalla faccia spianata; orientata ENE-WSW «come il tempio di Giove»; «il lato corto ovest è allineato sul lato lungo del tempio» (§ 13). Funzione non detta (un monumento, un altare, una base: la relazione non lo dice).
+2. *Una cisterna* (§ 11) circolare, a sezione a uovo, di blocchi squadrati di tufo, intonacata di cocciopesto, «nell'angolo nord-orientale della fondazione», in parte coperta da essa.
+3. *Tre zoccoli* (§§ 18, 24, 27) quadrati in fila (il primo 2,12 x 2,00 m, alto 0,89), detti «basi di colonna», paralleli al lato nord-est della piattaforma; fatti di SPOGLI DI MARMO con modanature legati con malta lilla ricca di pozzolana, in fosse senza cassaforma scavate nell'argilla. Nessuna data scritta (gli spogli dicono solo che sono più tardi dei marmi riusati).
+4. *Un deposito di terrecotte architettoniche* (§§ 23, 31-32): tegole, lastre dipinte, ex voto a stampo, VI-III secolo a.C.; colmata del II secolo a.C.; tre pezzi di pavimento di cocciopesto.
+5. *Fasi dopo l'antichità* (§§ 19, 25, 33): uno strato potente del TARDO MEDIOEVO, con maiolica laziale, olle, anfore e ceramica acroma, che copre tutti gli strati antichi; una SEPOLTURA, T1 (§ 25), «dentro gli strati coperti dal giardino», in fossa terragna, orientata nord-est/sud-ovest, supina con le braccia lungo i fianchi, SENZA CRANIO e senza corredo, NON DATATA nel testo; scarti di botteghe medievali e rinascimentali (placchette d'osso lavorate, scorie di vetro e di metallo, fig. 16d); una grande fossa del XVI-XVII secolo (§ 30); dal XIX secolo il giardino è rialzato due volte (la seconda di circa 0,70 m dopo il 1915: § 15).
+6. *Erosione* (§ 22): cavità sotto il colle e scivolamento verso la valle a sud, che porta via anche lo strato più alto del tufo.
+7. *Rilievo* (§§ 34-41): misure col tachimetro in otto zone; lungo via di Monte Tarpeo si conserva il lastricato antico del clivo Capitolino, che «forse» proseguiva su uno sperone di roccia non accessibile (fig. 23).
+
+**Figure guardate** (numero della figura → immagine estratta):
+
+- *Fig. 1* (`img-02`): pianta del pianterreno dell'ospedale (Inteco, aprile 2008, scala 1:100, «quote assolute»), freccia del nord rossa VERSO IN BASSO A SINISTRA, via del Tempio di Giove in basso. Edificio intero; la fondazione a puntini sta nei vani 2 e 3. Quote lette: cima della fondazione **45,138** (vano 2), pavimenti 44,446-45,243, giardino **46,88** sul ciglio verso l'edificio.
+- *Fig. 9* (`img-17`): «Generalplan» alla fine degli scavi del 2014 (F. Galluccio), con barra di scala (0-20 m: 19,67 punti per metro), freccia del nord VERSO IN BASSO A SINISTRA (guardata ingrandita: punta della freccia e lettera N in basso a sinistra), legenda (platea in calcestruzzo, fondazione in calcestruzzo, substrato geologico, cisterna, deposito di terrecotte, età rinascimentale, età moderna e contemporanea) e SEZIONE A-A' con le quote da 43 a 47 m sul mare. Si leggono: l'ex Ospedale Teutonico (solo la parte nord-est: a destra è tagliato da una linea a tratto e punto), l'ex Biblioteca dell'Instituto attaccata al lato nord-est, via del Tempio di Giove sotto (cioè a nord-ovest), il Giardino Tarpeo sopra (a sud-est); la platea a puntini, di traverso, metà nel giardino e metà nelle stanze «vano a» e «vano b»; due zoccoli a puntini scuri e il deposito bruno a nord-est della platea; la cisterna come cerchio tratteggiato all'estremo OPPOSTO della platea (vedi il buco 3). Nella sezione: argilla del colle a circa **44,0**, cima della platea a circa **45,3**, zoccoli fino a circa 45,8-45,9, giardino di oggi a circa **46,0**.
+- *Fig. 11* (`img-21`): ortofoto dello scavo del 2018 coi muri USM 158 (lato sud-ovest della biblioteca dell'Instituto) e 47 (muro del giardino ottocentesco). Nessuna scala leggibile né nord: non riportata.
+- *Figg. 13, 15* (`img-22`, `img-23`): fotografie dello scavo (la 15 col fianco dell'ospedale, quattro piani). Nessun muro antico di sostegno visibile.
+- *Fig. 17* (`img-30`): pianta delle fondazioni del TEMPIO sotto l'ex cappella prussiana (Palazzo Caffarelli), nuclei 1-3 e linee di sezione: è il tempio, non l'area.
+- *Fig. 18* (`img-31`): sezione A-A' delle fondazioni del tempio, 1:50 (Blanco e Nepi, maggio 2018): blocchi a filari, una fossa di fondazione profonda; quota relativa (0,00), non assoluta.
+- *Fig. 19* (`img-29`): pianta generale della metà sud del colle con le otto zone, nord in alto, barra 0-300 m; in rosso i muri misurati nel settembre 2018: fondazioni del tempio sotto Palazzo Caffarelli, muri lungo via di Monte Tarpeo e della Consolazione, ai piedi della rupe (zona 5). NESSUN tratto rosso sulla linea della fronte dell'area né nella zona 4 (il giardino).
+- *Figg. 20, 22, 23* (`img-33`, `img-32`, `img-37`): pareti di tufo ai piedi del colle con incassi di edifici scomparsi e l'ingresso alle gallerie (zona 5); lo sperone col clivo presunto. Tufo rosso-bruno e grigio, nessun muro in opera quadrata riconoscibile.
+- *Fig. 21* (`img-34`): modello a fil di ferro del rilievo; nessuna quota leggibile.
+- Le altre (2-8, 10, 12, 14, 16, 24, 25) sono fotografie di dettagli, reperti e prospezioni: guardate nel foglio `img/foglio1.png` e `img/foglio2.png`, niente per il recinto.
+
+### 2. Riporto della figura 9 sulla scena
+
+**Punti di oggi.** L'estratto `src/prove/gvuoti/p7/osm-cap.json` NON ha l'ospedale; l'ha l'estratto grezzo `src/prove/gvuoti/p7/osm-cap-el.json` (stessa interfaccia 0.6, già scaricato: nessuna richiesta nuova), via 567016153 «Ex Ospedale Teutonico» (quattro piani, 47 x 13,5-14 m, lati lunghi a 37,4° e 39,5° dal nord), con attaccato al lato nord-est, verso la via, l'edificio 123817481 «Casa Tarpea» (7,5 x 7,8 m). Convertiti con la formula di `RM.ll`.
+
+**Verso.** Le due frecce del nord (figg. 1 e 9) puntano in basso a sinistra; la via è in basso, cioè a nord-ovest dell'edificio, come in OSM: la DESTRA della figura è il SUD-OVEST. Ho preso la direzione dei lati lunghi di OSM (media 218,5° per la destra della figura).
+
+**Similitudine.** Scala dalla barra della figura (19,67 punti per metro), rotazione dai lati lunghi di OSM, ancora sul mezzo del lato nord-est dell'ospedale (figura (297,5; 403,5) ↔ scena (−26,23; 6,47)). Punti di controllo: i due spigoli del lato nord-est, figura (297,5; 276) e (297,5; 531): **scarto 0,61 m ciascuno** (il lato è 13,0 m sulla figura e 14,1 in OSM). Controllo indipendente: la linea della sezione A-A' viene a 151,9° in scena, la direzione del lato lx del tempio del modello a 151,4°: la platea è PARALLELA ALLA FRONTE DEL TEMPIO del modello entro 0,5°, come dice il testo («come il tempio»). Secondo controllo: il lato corto ovest della platea cade a lx −2,31 … −2,36, il fianco ovest del basamento del modello a lx −2,7 (3,5-4 m), quello della platea di Mazzei e Foglia a lx −1,9 … −2,2 (1-4 m): torna con «il lato corto ovest allineato sul lato lungo del tempio». Incertezza: ±1° di rotazione (i due lati lunghi di OSM differiscono di 2,1°) e la precisione di OSM, che non conosco; in tutto ±1-2 m sui punti qui sotto, che stanno entro 25 m dall'ancora. Il riporto vale per l'ospedale di OSM, non per il tempio, che il modello può avere 5-8 m fuori (sezione «Riporto della figura 19»).
+
+| punto (figura 9) | figura (punti) | scena (x; z) | riferimento del tempio (lx; lz) |
+|---|---|---|---|
+| platea, angolo ENE verso il giardino (P1) | (345,6; 100) | (−25,18; 7,62) | (−0,30; 8,52) |
+| platea, angolo ENE verso la via (P4) | (270,6; 253,8) | (−25,55; 6,84) | (−0,25; 7,66) |
+| platea, angolo WSW verso il giardino (P2) | (705; 291,8) | (−27,08; 8,45) | (−2,36; 8,33) |
+| platea, angolo WSW nella stanza (P3) | (630; 445,6) | (−27,45; 7,66) | (−2,31; 7,47) |
+| zoccoli (due, a puntini scuri) | (227; 105), (188; 184) | (−24,82; 7,14), (−25,01; 6,73) | (0,25; 8,27), (0,27; 7,82) |
+| cerchio tratteggiato (cisterna?) | (713; 318) | (−27,21; 8,40) | (−2,45; 8,23) |
+| scavo, angolo est (tratto e punto) | (135; 45) | (−24,29; 6,96) | (0,80; 8,37) |
+| scavo, angolo verso il giardino | (648; 180) | (−26,45; 8,57) | (−1,87; 8,75) |
+
+La platea misura sul riporto 20,7 x 8,7 m (testo: 20,95 x 9,55): la lettura degli spigoli a puntini è buona entro circa 1 m.
+
+**Il muro del lato sud.** La relazione non lo dà (sopra). Dalla scheda 65E (Hülsen 1898) il muro di cappellaccio a scarpa sta «nelle cantine della Casa Tarpea». Se la Casa Tarpea è l'edificio che la figura 9 chiama ex Biblioteca, attaccato al lato nord-est dell'ospedale (il testo dice l'ospedale «neben der Casa Tarpeia» e la biblioteca «Bibliothekstrakt der Casa Tarpeia», demolita sotto il fascismo), i suoi resti stanno a lx −0,9 … +0,1, lz 6,1 … 7,1: cioè DIETRO la platea, che è al piano dell'area. Un muro di contenimento lì, con la scarpa verso sud, non può essere il ciglio dell'area in quel punto: o è un muro di terrazza più interno, o la Casa Tarpea di Hülsen è un altro edificio (la figura 19 chiama «ehem. Institutsgebäude DAI» un edificio più a sud-ovest, nella zona 6). NON DECISO: serve la figura 1 della scheda 65E di Mazzei con le quote (lettura dalla sessione principale) o la pianta di Hülsen 1898.
+
+**La fronte a lz 8,0.** NON REGGE nel tratto fra lx −2,4 e +0,8: la platea, al piano dell'area (cima 45,1-45,3 m; il «piano dell'area» della figura 20 di Mura Sommella è 45,4), va da lz 7,47 a 8,52, e lo scavo con gli strati antichi (colmata del II secolo a.C., deposito di terrecotte) arriva a lz 8,75; il muro del modello a lz 8,0 taglia la platea a metà. La fronte, almeno lì, deve stare a **lz 9,0 o più** (dopo l'angolo dello scavo, con un margine di 2-3 m per i bordi della platea). Anche la figura 19 di Mura Sommella (fronte a lz 8,07-8,32 fra lx −2,5 e 0) sta un poco DENTRO: la differenza è di 3-7 m, dentro l'incertezza di quella figura (±2-4 m) più quella di questo riporto (±1-2 m), ma va nel verso di un'area più grande. Dove la fronte vada davvero, la relazione non lo dice: il giardino arriva fino alla rupe (fra lx −3 e +0,6 il contorno OSM «Rupe Tarpea» sta a lz 11,3-12,4 e il parco «Belvedere Tarpeo» comincia a lz 9,1-10,1: calcolati sui vertici di `osm-cap.json`). Il terreno del modello lì NON l'ho letto (pagina non avviata per questo punto): da provare in costruzione.
+
+### 3. Le sepolture dell'VIII-XII secolo
+
+**Letto: il RIASSUNTO** (in inglese, nella pagina IRIS `iris.uniroma1.it/handle/11573/1701097`, letto da me nel sorgente della pagina) di S. Aglietti, F. Candilio, V. Copat, O. Dally, A. Danti, N. Imposimato, B. Luci, C. Parisi Presicce, A. Sperduti, F. Zagari, «Qui in virtute crucis mundum de morte redemit. Una necropoli medievale sul Campidoglio. Prime osservazioni», *BullCom* 124 (2023), pp. 165-198. Il PDF in IRIS è chiuso («tutti i diritti riservati», solo a richiesta all'autore): NON letto. Dice:
+
+- scavi 2021-2022, Sovrintendenza con il DAI, «in an area northeast of Casa Tarpea and adjacent to the former Teutonic Hospital»;
+- «a small portion of a larger cemetery with earthen grave burials dating between the 8th and 12th centuries»; «a total of 7 inhumations», alcune rovinate da lavori moderni e da collassi degli strati «characteristic of ... this side of the Hill»;
+- sei maschi e un subadulto: «possible monastic context»; la tomba T2 aveva sul lato sinistro del torace una lastra di marmo con un carme funerario cristiano altomedievale.
+
+E la relazione del DAI 2020 (§ 25) dà UNA sepoltura, T1, dallo scavo 2013-2014 nel giardino dietro l'ospedale, orientata nord-est/sud-ovest, senza cranio né corredo, senza data.
+
+**Che cosa NON so.** Il posto di ciascuna tomba, gli orientamenti (salvo T1), la data di ciascuna dentro la forchetta VIII-XII, la profondità. Nemmeno il posto dello scavo 2021-2022 è sicuro: «a nord-est della Casa Tarpea e accanto all'ex Ospedale» va d'accordo con la Casa Tarpea nella zona 6 della figura 19 (a sud-ovest dell'ospedale: lo scavo sarebbe allora fra i due edifici o nel giardino), meno con la Casa Tarpea attaccata al lato nord-est dell'ospedale (sezione 2). Non deciso.
+
+**Bastano per disegnare tombe?** Per «quante» e «di che anni» sì in modo largo: un piccolo cimitero di fosse terragne, forse di monaci, attivo fra l'VIII e il XII secolo, nel giardino dietro l'ex ospedale o accanto a esso, cioè sul lato sud dell'area (lz circa 8-9,5, lx circa −3 … +1: è la zona del giardino, NON misurata per le tombe del 2021-2022). Per il posto preciso no. Le fosse terragne non si vedono da fuori; si vedrebbero al più piccole croci o segnacoli, di cui il riassunto NON parla. Proposta: nell'800 e nell'852 al più un recinto di poche fosse coperte di terra (C/D), senza segnacoli inventati, dette in scheda «sepolture dell'VIII-XII secolo trovate nel 2021-2022, posto esatto non pubblicato in rete»; oppure niente finché non si legge l'articolo (riga K9). La seconda è più fedele alla regola sulle fonti poco sicure.
+
+### 4. I tetti dei portici nella scena (riserva 1278)
+
+**La regola** (letta nel codice, `TETTO` e `grezza` in `js/monumenti.js`): `areacapitolina` non è nella tabella `TETTO`, quindi gli anni si contano dal primo stato fuori uso, il 392 (`[392,'abbandonato']` in `js/dati.js`), con t = 0,5·sfuma(60,150) + 1,1·sfuma(150,250). Conti: t = 0 fino al 452; 0,002 nel 455; 0,28 nel 500; 0,52 nel 550; 1,16 nel 600; tutto via dal 640 circa.
+
+**Guardato** (vedute mie, `src/prove/gvuoti/p10/vedute/`, server sulla 8780, Edge senza finestra, qualità media, 1280 x 800; fogli `img/tetti-a.png` e `img/tetti-b.png`): dall'interno dell'area, 30 m sopra il piano, verso il portico di nord-est, anni 392, 410, 455, 500, 550, 600, 650; dal sud verso la fronte del tempio, 410, 550, 650.
+
+- 392, 410, 455: falde di tegole intere.
+- 500: falde a chiazze, buchi scuri: si vede che il tetto cede.
+- 550: delle falde resta poco; si leggono travi e architrave.
+- 600, 650: colonne e architrave nudi; il piano dell'area è erba.
+- Il tempio nel 650 ha ancora frontone e falda (scuri, come «spogliato» dal 455): il tetto del tempio regge mentre quelli dei portici sono spariti. Da lontano si legge come una differenza voluta, ma nessuna fonte la dice (vedi sotto).
+
+**È troppo presto?** Fonti (lette, sezioni sopra): Cassiodoro, *Variae* VII 6, la formula scritta sotto Teodorico (primi decenni del VI secolo; la raccolta è del 537-538), dice salire sul Campidoglio un vedere «humana ingenia superata»: il colle è ancora uno spettacolo; Platner e Ashby: Stilicone toglie l'oro delle porte, Genserico metà delle tegole dorate del TEMPIO (non dei portici), nel VI secolo il tempio è ancora fra le meraviglie, Narsete «pare» togliere statue nel 571. Con la regola di oggi, al tempo della formula (circa 510) i portici hanno già perso un terzo delle tegole (t circa 0,38). È presto: non contraddice una fonte (nessuna parla dei portici), ma va contro l'immagine del colle che le fonti danno. PROPOSTA (scelta nostra, D, da dire in scheda): contare gli anni dei tetti dei portici dal **537** (inizio della guerra gotica, l'anno che il modello usa già per la fine della cura pubblica, terme senz'acqua), cioè `areacapitolina:{da:537}` in `TETTO`. Ne viene: tetti interi fino al 597, a chiazze nel 650 (t 0,3), a metà nel 700 (0,55), spariti verso il 787; con le colonne che mancano dal 720 (una su cinque) e dall'800 (due su cinque) la sequenza torna coerente: prima il legno, poi le colonne. Alternativa più prudente: dal 571 (Narsete, statue «pare» portate via): stessa forma, 34 anni dopo. NON proporrei di legare i portici al 455: Genserico tocca le tegole del tempio.
+
+### 5. Mazzei 2019, capitolo 9 e Tavola I
+
+NON cercati: finito il tempo. Non sono entrato su Academia (regola). Dove ho guardato: nessun posto.
+
+### 6. Tabella per chi costruisce (seconda costruzione)
+
+Certezza: A letta e misurata, B letta, C analogia, D scelta nostra.
+
+| elemento | che cosa | fonte | certezza |
+|---|---|---|---|
+| fronte fra lx −2,6 e +1,0 | portarla da lz 8,0 ad **almeno lz 9,0** (oltre la platea, che va da lz 7,47 a 8,52, e oltre lo scavo, a 8,75); vertici nuovi da decidere col terreno del modello, NON letto | DAI 2020 fig. 9 riportata (scarto 0,6 m ai controlli, ±1-2 m), § 9 («area capitolina») | A per il posto della platea; il tracciato del muro oltre la platea è D |
+| fronte, il resto | nessun dato nuovo: resta la figura 19 di Mura Sommella (lz 8,1-8,3) e la 6 bis | — | come prima (B/D) |
+| piano dell'area sul lato sud | 45,1-45,4 m sul mare (cima della platea 45,138 nella fig. 1, circa 45,3 nella sezione A-A'; argilla a circa 44,0; giardino di oggi 46,0-46,9) | DAI figg. 1 e 9; Mura Sommella fig. 20 (45,4) | A |
+| platea di calcestruzzo | 20,95 x 9,55 m, alta 1,70 m, parallela alla fronte del tempio, da (−0,30; 8,52)-(−0,25; 7,66) a (−2,36; 8,33)-(−2,31; 7,47); che cosa reggesse NON detto: se si disegna, solo come basamento basso e liscio, «funzione ignota» in scheda | DAI §§ 13, 16; fig. 9 | A posto e misure; D l'alzato |
+| tre zoccoli «basi di colonna» | in fila a lx circa 0,25, da lz 7,8 a 8,3 (il terzo, del 2018, non riportato), di spogli di marmo: dove il modello ha la porta (lx −0,86 … +0,74 a lz 8,0). Data ignota: NON disegnare | DAI §§ 18, 24, 27; fig. 9 | A posto; data ignota |
+| muro di sostegno del lato sud (65E) | NON trovato in questa fonte; posto NON deciso (dipende da quale edificio sia la «Casa Tarpea» di Hülsen) | Mazzei 65E (in parte), DAI muto | — |
+| tipo di muro | resta quanto già scritto (opera quadrata di cappellaccio, filari di 0,29 m, faccia esterna a scarpa, a secco, più di 2 m di spessore in un tratto, 4,30 m conservati); quanto pende la scarpa: NON letto; colore: le fotografie della relazione NON mostrano quel muro (le pareti delle figg. 20 e 22 sono tufo della rupe, rosso-bruno e grigio) | Mazzei 64B, 65E | B; scarpa e colore non letti |
+| tetti dei portici | dal 537 (proposta): interi fino al 597, a metà verso il 700, via verso il 787; oggi spariscono fra il 470 e il 600 | Cassiodoro, Platner e Ashby (B); anno D | D |
+| tombe | sette fosse terragne dell'VIII-XII secolo, forse di monaci, accanto all'ex Ospedale (posto esatto non pubblicato in rete) più T1 nel giardino (non datata); se si disegnano: poche fosse di terra, nessun segnacolo, sul lato sud (lz 8-9,5, lx −3 … +1), dall'800 | BullCom 2023, riassunto (B); DAI § 25 (B) | B numero e secoli; D posto |
+| fasi tarde del lato sud | dal tardo medioevo uno strato di riempimento copre tutto; botteghe (osso, vetro, metallo) nel medioevo e nel Rinascimento: fuori dagli anni del modello, salvo che dice il lato sud ABITATO e usato, non lasciato | DAI §§ 19, 33 | B |
+
+### 7. Che cosa farebbe salire i parziali (metro di `voti-monumenti.md`; nessun voto alzato qui)
+
+- **Fonti (4).** Sale se la fronte si sposta sulla platea riportata (prima misura con un rilievo moderno sul lato sud, oltre il lato est di Jordan) e se il piano dell'area si mette a 45,1-45,4 m: due lati con resti, non più uno. Per andare oltre il 5 servono il posto del muro 65E (figura 1 della scheda in Mazzei) e il tracciato ovest. Non sale con le tombe (posto non pubblicato) né con i tetti (anno scelto).
+- **Vicino (4).** Sale col muro a scarpa in opera quadrata (1276) al posto del muro liscio verticale; non con questa fonte da sola: la scarpa (quanto pende) non è letta.
+- **Lontano (5).** Cambia poco: una fronte 10 m più avanti si vede da sud, ma solo se il terreno la regge (ripiano o sostruzione, da provare).
+- **Rovina (4).** Sale un poco con una sequenza coerente (tetti dal 537, poi le colonne) e, se si legge l'articolo del 2023, con un cimitero altomedievale nel posto giusto. Resta tenuto giù dall'assenza di fonti sul muro e sui portici dopo il 455 (riserva 1153): nessuna di queste letture la colma.
+
+### 8. Buchi
+
+1. La pagina del DAI chiede la verifica «non sono un robot»: non aggirata; letta la copia dell'Internet Archive (stesso PDF dell'editore, 8.820.152 byte).
+2. La relazione non tratta il muro di contenimento del lato sud né dà la linea della fronte: per quello servono la figura 1 della scheda 65E di Mazzei (quote e linea) e la pianta di Hülsen 1898.
+3. Il testo dice la cisterna «nell'angolo nord-orientale» della fondazione; nella figura 9 il cerchio tratteggiato (cisterna, dal colore della legenda) sta all'estremo sud-occidentale, con le due frecce del nord che concordano col verso di OSM. O il cerchio non è la cisterna, o il testo usa un orientamento approssimato. Non toglie nulla al riporto (verso da due frecce e dall'edificio).
+4. Quale edificio sia la «Casa Tarpea» (attaccata al lato nord-est dell'ospedale, come dicono il testo e OSM, o quello della zona 6 della figura 19): non deciso; da questo dipendono il posto del muro 65E e quello delle sette tombe.
+5. Precisione di OSM sull'ospedale: non nota; il lato nord-est è 13,0 m nella figura e 14,1 in OSM.
+6. Terreno del modello sotto una fronte a lz 9,0: non letto. Le case vicine: non contate.
+7. L'articolo del 2023 (posto, orientamento e data di ogni tomba) e Zagari 2023: non letti (PDF chiuso in IRIS).
+8. Mazzei 2019 capitolo 9 e Tavola I: non cercati.
+9. Il tetto del tempio regge nel 650 mentre quelli dei portici no: da guardare se è voluto (il tempio non è nella tabella `TETTO`: forse lo tiene lo stato «spogliato»; non verificato nel codice).
+
