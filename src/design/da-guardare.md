@@ -1,21 +1,22 @@
-# Da guardare: la verifica del 27 novembre 2026
+# Da guardare: le schede per le verifiche dell'utente
 
-Versione in rete: «Versione del 27/11/2026, ore 07:53» (in fondo alla pagina), https://angrisanidj.github.io/caduta-impero/
+Aggiornato il 13 dicembre 2026. Versione in rete: 20261213-1658 (la data sta in fondo alla pagina), https://angrisanidj.github.io/caduta-impero/
 
 L'elenco unico delle riserve aperte sta in `src/design/riserve.md`. Qui c'è solo ciò che conviene guardare, lavoro per lavoro.
 
-## Che cosa è stato fatto, dal pomeriggio del 26 alla mattina del 27
+## Come è fatto questo file
 
-1. Pomeriggio del 26: un velo d'attesa sulle due scene all'apertura, barre di scorrimento in tinta, città un poco più leggera a parità di immagine; infografiche di ponte Milvio, Curia (con l'altare della Vittoria dentro) e Barbari corrette.
-2. La carta dell'Impero si disegna prima della città; con una voce della legenda accesa resta leggibile il popolo che sta su quelle terre.
-3. 312 e 410 sulla città: ponte Milvio corretto sui tre racconti riletti; la scena del 410 parte quando la carta arriva al 410.
-4. Il Tevere rifatto in tutta la città (variante b scelta da te, poi un terzo giro), le barche rifatte dalle fonti con i buoi, poi il bovaro e la corrente che si vede da lontano.
-5. Scena dell'800: Carlo arriva al passo, in tre momenti; le ombre non traballano più in tutta la città.
-6. Emporio con le chiatte ormeggiate finché è in uso; controllo di completezza dei monumenti (rapporto in `src/design/completezza-monumenti.md`).
-7. Sera e notte: monumenti con nome, scheda e storia propria in quattro gruppi (Castori, Settizodio, Foro, fori imperiali, Palatino, Foro Boario…), mancanti aggiunti, Marforio rifatto tre volte; l'elenco dei monumenti arriva a 172 voci (130 dopo il primo gruppo).
-8. Notte: terme, teatri e horti, ognuno col suo disegno dalle fonti; la linea del tempo non compare più sopra la carta all'apertura.
-9. Notte: la vita della città (densità dei quartieri, fumo che si vede, fontane), strade lastricate che vanno in rovina, rovine diverse per quartiere, templi e obelischi verificati, le grandi moli in piedi nell'800 col verde.
-10. Mattina del 27: le corse nel Circo Massimo e nello stadio di Domiziano; le case altomedievali diverse da quelle romane.
+- Una scheda numerata per ogni lavoro pubblicato, in ordine di tempo: l'ultima è in fondo. Le schede nuove si aggiungono IN CODA.
+- Ogni scheda ha quattro righe: che cosa è cambiato, dove guardare, che cosa non è a posto, che cosa non è stato provato.
+- Nessuna scheda ferma i lavori: si guardano quando si vuole.
+- Le schede attuali sono dalla 160 in su (12 e 13 dicembre: teatri, portico d'Ottavia, terme di Nerone e di Costantino, verde dei ruderi, case a filo delle vie, chiese minori, scene, finestre e botteghe). Molte schede più basse riguardano lavori poi rifatti: valgono come storia.
+
+## Prove che può fare solo l'utente, ancora aperte
+
+1. Sull'iPhone: `?prepara=1` (scheda 164). Se l'apertura va meglio si toglie la protezione per Safari.
+2. Su PC e Android: `?parallelo=auto`; sull'iPhone `?prepara=1&parallelo=1`.
+3. Su PC e telefono: `?fronti=tutte` (schede 172 e 173), via Lata e Suburra da terra; sull'iPhone `?misura=1&fronti=tutte`.
+4. Su un telefono vero, in generale: quasi ogni scheda dalla 160 in su ha «telefono vero» fra le cose non provate.
 
 Come aprire la città: sul PC la città sta accanto alla carta; il bottone a tutto schermo è in basso a destra della scena. Sul telefono si tocca «Roma in 3D» (o la scheda «Roma»), poi tutto schermo: solo lì la scena risponde al dito. Un clic su un monumento col nome apre la sua scheda.
 Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine di metri>&da=<n|s|e|o|ne|no|se|so>` apre la città a tutto schermo già puntata su un monumento in quell'anno (nasconde la linea del tempo; per tornare alla pagina normale togliere la parte dopo `?`). Nelle schede qui sotto le scorciatoie usano gli anni delle tappe.
@@ -1545,32 +1546,3 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Dove guardare**: nel 300, lungo l'Argileto e la Suburra da terra, a 20-60 m da una facciata al sole; un isolato dall'alto per le tegole e per i muri delle corti interne (devono restare chiari come prima); un bancone da vicino (un'insula su quattro ne ha uno davanti a una bottega).
 - **Non a posto**: al sole alcune finestre prendono un tono rosso-bruno e sembrano imposte di legno chiuse: è uno schema, detto in pagina, ma nessuna fonte letta dice come fossero chiuse (riserva 1246); tolte da me tre fasce di gronda in cima alla trama, che scurivano i muri delle corti interne; il passo regolare delle finestre e la trama uguale fra le case restano.
 - **Non provato**: telefono vero. (Alle 17:00 guardati un bancone al sole, la notte dall'alto e `?fronti=tutte`: a posto; le bocche dei vasi a sei lati sembravano esagoni e sono tornate a otto lati, versione 20261213-1658, riserva 1247.)
-
-## Cose che puoi dirci solo tu
-
-1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.
-2. Sull'iPhone: è acceso «Riduci movimento»? E la corrente del Tevere si vede?
-3. Sull'iPhone: le infografiche della Curia e del Cristianesimo a schermo stretto.
-4. Su iPhone e Android: il velo di caricamento, la carta che compare prima della città, le barre in tinta (su Android il cursore bruno mentre si scorre).
-5. Sul telefono: la linea del tempo, la ×, «Senza soldi non c'è esercito».
-6. Su Android: `?prova=qualita` (https://angrisanidj.github.io/caduta-impero/?prova=qualita, poi «Copia il risultato»).
-7. Il 312 sul telefono a tutto schermo.
-8. Il 410 sul PC: la scena che aspetta la carta.
-9. Tevere, barche, buoi e bovaro su PC e telefono; le piene del 589 e del 791.
-10. La scena dell'800, e sull'iPhone l'ultimo tempo.
-11. Pareri: i nomi delle strade sulla scena, le regioni, gli horti nuovi.
-12. Le scelte fatte senza chiederti: l'elenco completo è in fondo a `src/design/riserve.md` (corse, Emporio, Marforio, Bocca della Verità, case altomedievali, terme di Agrippa, 846, infografiche su mura sì e su Artù e Arabi no, e le altre).
-13. «Riproduci»: se va bene che, arrivati in fondo al testo, la pagina risalga da sola alla carta e passi alla tappa dopo.
-
-## Che cosa viene dopo
-
-1. Statua equestre di Marco Aurelio, Pigna e Ara Pacis: fonti lette, poi il posto più probabile dichiarato ipotesi.
-2. Fumo alla quota delle case nuove e nuclei abitati leggibili nell'800.
-3. Primo passaggio sulle riserve di `src/design/riserve.md`.
-4. Veduta larga dell'800: luce e foschia che stacchino le moli.
-5. Mulini sulle barche del 537; incoronazione dell'800 (volti, pieghe, luce).
-6. Ponti e isola Tiberina.
-7. Priorità 2: 330, Poitiers, 756, 846.
-8. Priorità 3; infografiche.
-9. «Riproduci»: tempi e pause.
-10. Traiano; per ultima «Roma oggi».
