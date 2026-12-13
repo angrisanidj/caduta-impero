@@ -132,6 +132,23 @@ RM.QUALITA.figScena=[18000,62000,150000,250000];      // 25 novembre 2026, sera:
 var TETTO_TEL={'593':38000,'800i':36000,'800':44000};
 var TETTO_PIU={'800':1.45};      // 26 novembre 2026, sera: l'arrivo dell'800 ha il seguito a cavallo vicino alla camera (70 cavalieri leggeri, circa 42.000 triangoli): con il tetto comune restavano pedine, o restavano pedine Carlo e il clero      // l'800 fuori: il clero sui gradini e il seguito a cavallo (cavallo leggero)      // l'800 dentro San Pietro: il clero e i Franchi attorno a Carlo      // in «bassa» il 593 ne ha di più: tutta la fila dei prigionieri (80) e le guardie a cavallo (30, col cavallo leggero)
 var VIC=null, DETT=false, contaP=0, PARTI={}, nParti=0, BASI={}, matPers=null, BIANCO1=new THREE.Color(1,1,1);
+/* Figure isolate all'aperto. La figura entra direttamente nella maglia del gruppo.
+   Pieghe, inclinazioni e proporzioni sono schemi. I colori sono quelli della scena. */
+function inPrimo(B,x,z,y,col,ry,ruolo,chi){
+  var o=opzioni(col,null,ruolo,contaP++), re=chi==='carlo', papa=chi==='leone3'||chi==='leone4', dama=chi==='zenobia'||chi==='eudossia';
+  o.fine=!LEGGERA || re || papa;
+  o.posa={yaw:dama?-.28:re?.07:-.09,braccio:papa?2:re?1:dama?-1:0,anca:dama?.003:-.001};
+  var g=personaGeo(o), p=g.attributes.position, c=g.attributes.color, f=g.attributes.fisso;
+  for(var i=0;i<p.count;i++){
+    var h=p.getY(i), u=p.getX(i), v=p.getZ(i), amp=Math.min(1,h/.07), petto=Math.max(0,1-Math.abs(h-.124)/.046);
+    var orlo=Math.max(0,1-Math.abs(h-(re?.058:.032))/.062), piega=orlo*Math.cos(7*Math.atan2(u,v)+h*8);
+    var largo=1+(re?.24:papa?.14:.05)*petto+(papa?.27:dama?.15:.07)*orlo+.062*piega;
+    p.setXYZ(i,u*largo,h,v*(1+.17*orlo+.07*piega)+(re?.008:papa?.003:dama?.01:.013)*amp);
+    var l=1-.12*(orlo-piega), t=f.getX(i);
+    c.setXYZ(i,c.getX(i)*l*(t?1:o.veste.r),c.getY(i)*l*(t?1:o.veste.g),c.getZ(i)*l*(t?1:o.veste.b));
+  }
+  B.dentro(x,y,z,ry,function(Q){ Q.geo(g,P.statua); });
+}
 var V_BIANCO=RM.col(0xefe9da), V_LANA=RM.col(0x6b5a44), V_VELO=RM.col(0xe2d6bc), V_SANDALO=RM.col(0x4a3424), V_PELLE=RM.col(0xb07a55), CORDA=RM.col(0x3a2a1a);      // i colori del corpo di js/vita.js
 function uomo(B,x,z,y,col,scudo,ry,ruolo){
   if(DETT){ persona(B,x,z,y,col,scudo,ry,ruolo); return; }
@@ -722,7 +739,7 @@ var fuga312=pigraV('fuga312',311.6,313,function(){      // dall'11 dicembre 2026
   var nc=[0,0,0,0]; K.slice().sort(function(x,y){ return x.stop-y.stop; }).forEach(function(k2,i2){ var q=(i2<NCV*2?0:2)+(i2%2); k2.g=cav[q]; k2.k=nc[q]++; });
   cav.forEach(function(g,q){ g.count=nc[q]; });
   var ins=istanze(function(B){ insegna(B,0,0,0,C.rosso,.42); },9), INS=[]; for(i=0;i<9;i++) INS.push({a:(i-4)*3.4,b0:29+rnd()*4,stop:23.5+rnd()*1.5});
-  var mass=istanze(function(B){ cavaliere(B,0,0,0,0,C.cavalloC,C.porpora); },1,'312','massenzio',0,null,true);      // Massenzio: persona anche sui telefoni (parte «tel»)
+  var mass=istanze(function(B){ var fine=TESTA_FINE; TESTA_FINE=true; try{ cavaliere(B,0,0,0,0,C.cavalloC,C.porpora); } finally { TESTA_FINE=fine; } },1,'312','massenzio',0,null,true);      // Massenzio: persona anche sui telefoni (parte «tel»)
   contaP=c0+2+((VERE&&!LEGGERA)?1:0);      // il contatore delle persone come lo lasciava la scena di prima (si veda consumo)
   /* l'acqua attorno a chi cade: quando le due metà battono sull'acqua, chiazze di schiuma che si allargano e svaniscono (prima sfere grigie larghe 20 m); attorno a ogni
      uomo in acqua un anello chiaro che pulsa piano. Macchie piatte, morbide al bordo (la stessa trama dell'ombra d'appoggio, in bianco) */
@@ -781,7 +798,7 @@ var corteo=pigra('corteo',356.6,358,function*(){      // function*: costruita a 
   // il carro d'oro, tirato da quattro cavalli, con l'imperatore seduto solo; attorno i draghi di porpora sulle aste
   B.dentro(pc[0],pc[2],pc[1],rot,function(B){
     B.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);             // cassa e ruote
-    voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); });      // l'imperatore
+    voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); Q.pezzi[0].m.scale(new THREE.Vector3(1.19,1,1.08)); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); });      // l'imperatore
   });
   for(i=0;i<4;i++){ var pcv=lungo(.74+.0016+.0005*(i>>1),((i&1)-.5)*.07); cavaliere(B,pcv[0],pcv[1],pcv[2],rot,C.bianco,C.bianco,true); }      // i quattro cavalli del carro (le persone: senza cavaliere)
   for(i=0;i<14;i++){ var pd=lungo(.70+i*.006,(i%2?1:-1)*.3); insegna(B,pd[0],pd[1],pd[2],C.porpora,.5); }
@@ -932,9 +949,9 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
   var B=new RM.Costruttore(), i, p, via=T274.via;
   var pc=via(.64,0), pe=via(.47,0), LG=RM.lanaGrezza||{crema:C.tunica,bruno:C.grigio,grigio:C.grigio}, SCUDO=RM.col(0x7d6446);
   yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // Tetrico, Zenobia e Aureliano: prima di tutto
-  p=via(.665,-.08); uomo(B,p.x,p.z,p.y,LG.bruno,null,p.ry); p=via(.665,.08); uomo(B,p.x,p.z,p.y,LG.crema,null,p.ry,'donna');                      // Tetrico e Zenobia, a piedi davanti al carro (Eutropio); le vesti non sono dette (lana non tinta)
+  p=via(.665,-.08); inPrimo(B,p.x,p.z,p.y,LG.bruno,p.ry,null,'tetrico'); p=via(.665,.08); inPrimo(B,p.x,p.z,p.y,LG.crema,p.ry,'donna','zenobia');                      // Tetrico e Zenobia, a piedi davanti al carro (Eutropio); le vesti non sono dette (lana non tinta)
   p=pc; B.dentro(p.x,p.y,p.z,p.ry,function(B){ B.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);
-    voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); }); });      // Aureliano sul carro
+    voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); Q.pezzi[0].m.scale(new THREE.Vector3(1.19,1,1.08)); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); }); });      // Aureliano sul carro
   for(i=0;i<4;i++){ p=via(.648+.002*(i>>1),((i&1)-.5)*.07); cavaliere(B,p.x,p.z,p.y,p.ry,C.bianco,C.bianco,true); }      // i cavalli del carro
   },0);
   yield* vicineG(B,'274',[pe.x,pe.z],function*(){      // i soldati dietro il carro, quattro per fila: persone a partire dal centro della colonna
@@ -1125,7 +1142,7 @@ var palazzo455=pigraV('palazzo455',454.6,456,function(){      // dall'11 dicembr
     uomo(B,x,z,y,VAND,null,ry); if(porta) B.scatola(.09,.05,.07,x,y+.19,z,r5()<.25?C.oro:P.bronzo,ry); }      // chi porta fuori e chi carica: un pezzo sulle spalle
   },0);
   var pz=[cx+2.6,cz+1.4], prig=[[0,0,C.porpora],[.12,.06,C.bianco],[-.12,.06,C.bianco]];      // Eudossia e le figlie, fra quattro guardie (l'imperatrice in porpora)
-  vicine(B,'455',pz,function(){ prig.forEach(function(q){ var xx=pz[0]+q[0], zz=pz[1]+q[1]; uomo(B,xx,zz,H(xx,zz),q[2],null,2.4,'donna'); }); },-1,true);      // le prigioniere prima di tutto, anche in «bassa»
+  vicine(B,'455',pz,function(){ prig.forEach(function(q){ var xx=pz[0]+q[0], zz=pz[1]+q[1]; if(q[0]===0) inPrimo(B,xx,zz,H(xx,zz),q[2],2.4,'donna','eudossia'); else uomo(B,xx,zz,H(xx,zz),q[2],null,2.4,'donna'); }); },-1,true);      // le prigioniere prima di tutto, anche in «bassa»
   vicine(B,'455',[cx,cz],function(){
   [[-.3,-.2],[.3,-.2],[-.3,.35],[.3,.35]].forEach(function(q){ var xx=pz[0]+q[0], zz=pz[1]+q[1]; uomo(B,xx,zz,H(xx,zz),VAND,C.cavalloB,2.4); B.scatola(.01,.28,.01,xx+.03,H(xx,zz),zz,P.tronco); });
   },0);
@@ -1179,7 +1196,7 @@ var leone852=pigra('leone852',851.6,853,function(){
      chiara (prima in parte in porpora: i colori delle vesti dell'852 non sono nelle fonti lette, e la porpora resta a chi la portava) */
   vicine(B,'852',PP,function(){
   for(i=0;i<n;i++){ p=via(i/n,0); if(Math.abs(i-tp)<4 || !libero(p.x,p.z)) continue; uomo(B,p.x,p.z,cima(p.x,p.z),i%9?C.bianco:C.tunica,null,p.ry,'scalzo'); }      // il clero in fila sul cammino
-  for(i=-3;i<=3;i++){ p=via((tp+i*.75)/n,0); if(!libero(p.x,p.z)) continue; if(i===0){ uomo(B,p.x,p.z,cima(p.x,p.z),C.oro,null,p.ry,'scalzo'); insegna(B,p.x+.03,p.z,cima(p.x,p.z),C.oro,.4); } else uomo(B,p.x,p.z,cima(p.x,p.z),i%2?C.bianco:C.tunica,null,p.ry,'scalzo'); }      // sopra la porta: il papa con la croce e il seguito
+  for(i=-3;i<=3;i++){ p=via((tp+i*.75)/n,0); if(!libero(p.x,p.z)) continue; if(i===0){ inPrimo(B,p.x,p.z,cima(p.x,p.z),C.oro,p.ry,'scalzo','leone4'); insegna(B,p.x+.03,p.z,cima(p.x,p.z),C.oro,.4); } else uomo(B,p.x,p.z,cima(p.x,p.z),i%2?C.bianco:C.tunica,null,p.ry,'scalzo'); }      // sopra la porta: il papa con la croce e il seguito
   },0,true);
   vicine(B,'852',PP,function(){
   for(i=0;i<300;i++){ var t=r2(), q=via(t,(r2()<.5?-1:1)*(1.2+r2()*1.6)); if(RM.distFiume(q.x,q.z)<6.3) continue; uomo(B,q.x,q.z,q.y,C.folla[(r2()*C.folla.length)|0],null,q.ry+(r2()-.5)*2,'folla'); }      // il popolo sotto le mura
@@ -1997,7 +2014,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
      file stanno sui tre gradini, ognuna alla quota del suo gradino letta dalla geometria (quotaSu), e lasciano libero in mezzo il passaggio per cui sale Carlo. */
   vicine(B,'800',[-247,-108],function(){
   for(i=0;i<36;i++){ var zr=-1.9+(i>>2)*.42; x=-247.16+(i%4)*.22; z=Z+zr+(zr<0?-.25:.25)+(rnd()-.5)*.1; uomo(B,x,z,quotaSu('pietro',x,z),i<8?C.oro:C.bianco,null,e,'clero'); }      // vescovi e clero
-  var yp=quotaSu('pietro',-247.1,Z); uomo(B,-247.1,Z,yp,C.oro,null,e,'papa'); insegna(B,-247.1,Z-.22,quotaSu('pietro',-247.1,Z-.22),C.oro,.45);                              // il papa e la croce
+  var yp=quotaSu('pietro',-247.1,Z); inPrimo(B,-247.1,Z,yp,C.oro,e,'papa','leone3'); insegna(B,-247.1,Z-.22,quotaSu('pietro',-247.1,Z-.22),C.oro,.45);                              // il papa e la croce
   },0,true);
   var SAG=quotaSu('pietro',-244,-108), GRAD=[];      // il piano del sagrato; le quote lungo la salita di Carlo, da x -245,6 a -247
   for(i=0;i<=28;i++) GRAD.push(quotaSu('pietro',-245.6-i*.05,-108.1));
@@ -2025,7 +2042,7 @@ var carlo800=pigraV('carlo800',799.6,801,function(){      // dall'11 dicembre 20
   var re=istanze(function(B){ cavaliere(B,0,0,0,0,C.bianco,franco); },1,'800','carlo',1,null,true), cavallo=istanze(function(B){      // il cavallo, senza cavaliere
     sagomaCavallo(B,C.bianco); },1,'800','carlo',1,
     function(B){ cavaliere(B,0,0,0,0,C.bianco,null,true); },true);
-  var aPiedi=istanze(function(B){ uomo(B,0,0,0,franco,null,0,'carlo'); },1,'800','carlo',1,null,true);
+  var aPiedi=istanze(function(B){ if(DETT) inPrimo(B,0,0,0,franco,0,'carlo','carlo'); else uomo(B,0,0,0,franco,null,0,'carlo'); },1,'800','carlo',1,null,true);
   cav.concat([capi,re,cavallo]).forEach(function(m){ senzaOmbra(m); appoggioIstanze(m,.035,.13); }); band.concat([aPiedi]).forEach(function(m){ senzaOmbra(m); appoggioIstanze(m,.028,.028); });      // il corteo si muove: niente ombra nella mappa del sole (si veda ombre800, più sotto), la macchia d'appoggio
   /* Il passo (26 novembre 2026, sera; l'utente: «l'animazione di Carlo Magno che si muove fino ad arrivare a San Pietro è weird … non un blocco che si muove così»).
      Prima tutto il corteo scivolava in blocco, alla stessa velocità, e in 20 secondi faceva più di un chilometro: 80 metri al secondo, con le zampe ferme.
