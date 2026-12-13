@@ -1740,7 +1740,7 @@ function metti(n){                                   // porta la scena al gradin
   for(k=0;k<n;k++){ g=GRADINI[k]; if(typeof g==='number') pr=g; else if(g==='ombre') ombre=false; else leggero=true; }
   if(Math.abs(prReg-pr)>.001){ prReg=pr; misura(); }
   if(sole.castShadow!==ombre){ sole.castShadow=ombre; renderer.shadowMap.needsUpdate=true; }
-  if(leggero) RM.leggero=true;
+  RM.leggero=leggero;
   RM.livello=n;
 }
 var SOGLIA=(piccolo||(navigator.maxTouchPoints>0))?.022:.0182, prova=null, buone=0, noSalita=false, salite=0, fermo=/[?&]qualita=fissa/.test(location.search), scalda=40;
@@ -1982,7 +1982,7 @@ RM.qualita={ nomi:NOMI_Q, scala:SCALA.map(function(g){ return NOMI_Q[g]; }), gra
     var pa=qScelta?posDi(qScelta):memAuto?posDi(memAuto.g)+(memAuto.g==='massima'?Math.min(memAuto.d||0,ND):0):P_DEF; if(!qScelta && !memAuto){ avvio.fatta=false; avvio.primo=0; avvio.scese=0; avvio.carico=0; avvio.f.length=0; }      // tornando ad «automatica» senza un gradino ricordato si rimisura
     alta.partenza=Math.min(pa,NS-1); mettiAlta(pa,'scelta'); applicaQ(); },
   /* per la prova (js/prova-qualita.js): un gradino tenuto fermo, con la sua densità (facoltativa: senza, quella di base), senza regolatori e senza ricordarlo; rilascia() torna com'era */
-  forza:function(nome,dens){ if(!provaQ) provaQ={p:alta.p, adatta:altaAdatta}; altaAdatta=false; densProva=dens>0?dens:null; avvio.carico=0; metti(0); mettiAlta(posDi(nome),'prova'); applicaQ(); },
+  forza:function(nome,dens){ if(!provaQ) provaQ={p:alta.p, adatta:altaAdatta}; altaAdatta=false; densProva=dens>0?dens:null; avvio.carico=0; prova=null; buone=0; metti(0); mettiAlta(posDi(nome),'prova'); applicaQ(); },
   rilascia:function(){ if(!provaQ) return; var q=provaQ; provaQ=null; densProva=null; altaAdatta=q.adatta; mettiAlta(q.p,'fine prova'); applicaQ(); },
   /* la densità: quella di base, i passi dell'automatica, quella piena dello schermo, quella che si userebbe con d (dopo il tetto dei pixel) */
   densita:function(){ return {base:PR0, passi:DPASSI.slice(), piena:DPIENA, schermo:DPR, tetto:TETTO, ora:renderer.getPixelRatio(), voluta:limita(densQ(true))}; },
@@ -2167,7 +2167,7 @@ RM.riquadri=(function(){
   var vecchioDopo=scene.onAfterRender;
   scene.onAfterRender=function(){ for(var i=0;i<salvati.length;i++) salvati[i].visible=true; salvati.length=0; if(vecchioDopo) vecchioDopo.apply(this,arguments); };
   /* lascia(o): la maglia o esce dalla città (una scena delle tappe lasciata andare, js/scene-tappe.js): via le sue copie, come quando si rifanno più grandi (11 dicembre 2026, notte) */
-  function lascia(o){ for(var i=cand.length-1;i>=0;i--){ if(cand[i].o!==o) continue; cand[i].copie.forEach(function(q){ if(!q) return; scene.remove(q); var gv=q.geometry, nome; gv.index=null; for(nome in gv.attributes) if(!gv.attributes[nome].isInstancedBufferAttribute) delete gv.attributes[nome]; gv.dispose(); q.dispose(); }); cand.splice(i,1); } visti.delete(o); }
+  function lascia(o){ togliDalleFile(o); for(var i=cand.length-1;i>=0;i--){ if(cand[i].o!==o) continue; cand[i].copie.forEach(function(q){ if(!q) return; scene.remove(q); var gv=q.geometry, nome; gv.index=null; for(nome in gv.attributes) if(!gv.attributes[nome].isInstancedBufferAttribute) delete gv.attributes[nome]; gv.dispose(); q.dispose(); }); cand.splice(i,1); } visti.delete(o); }
   return { lascia:lascia, stato:function(){ return {maglie:cand.length, copie:conta.copie, usate:conta.usate, spento:SPENTO}; }, spegni:function(si){ SPENTO=!!si; if(si) cand.forEach(function(c){ c.copie.forEach(function(q){ if(q) q.visible=false; }); }); },
     /* spegni(true): per le prove prima e dopo nella stessa pagina */
     maglie:function(){ return cand.map(function(c){ return {gruppo:c.o.userData.gruppo, istanze:c.o.count, fermo:c.fermo, usa:!!c.usa, quota:c.quota, vis:c.o.visible, copie:c.copie.filter(function(q){ return q&&q.count; }).length}; }); } };
@@ -2248,7 +2248,11 @@ if(renderer.capabilities.isWebGL2) (function(){
   var ORIG=renderer.renderBufferDirect, GEMELLE=new WeakMap(), VAR=[new WeakMap(),new WeakMap()];
   function gemella(o,g){ var p=GEMELLE.get(o), a=g.attributes, k, n=0;
     if(p && p.__g===g && p.__im===o.instanceMatrix && p.__ic===o.instanceColor && p.index===g.index){ var ok=true; for(k in a){ n++; if(p.attributes[k]!==a[k]){ ok=false; break; } } if(ok && n===p.__n) return p; }
-    p=new THREE.InstancedBufferGeometry(); for(k in a) p.attributes[k]=a[k]; p.__n=0; for(k in a) p.__n++;
+    /* La gemella passa solo da renderBufferDirect. Three r128 non la iscrive fra le geometrie da liberare.
+       Eredita l'identificativo dell'originale, così dispose di g libera anche gli stati dei vertici usati qui.
+       A parità di geometria e programma, __imx e __icx fanno rilegare gli attributi quando cambia la maglia. */
+    p=Object.create(g); p.isInstancedBufferGeometry=true; p.attributes={}; p.__n=0;
+    for(k in a){ p.attributes[k]=a[k]; p.__n++; }
     p.attributes.__imx=o.instanceMatrix; if(o.instanceColor) p.attributes.__icx=o.instanceColor;      // non li legge lo shader: servono a three per sapere quando rifare gli attributi
     p.index=g.index; p.drawRange=g.drawRange; p.groups=g.groups; p.boundingSphere=g.boundingSphere; p.boundingBox=g.boundingBox; p._maxInstanceCount=Infinity;
     p.__g=g; p.__im=o.instanceMatrix; p.__ic=o.instanceColor; GEMELLE.set(o,p); return p; }
@@ -2320,7 +2324,15 @@ if(renderer.capabilities.isWebGL2) (function(){
    quindi sullo schermo non si vede nulla. La mappa delle ombre non si tocca (nessun rifacimento). */
 /* Con poco=true (la scena dell'800) le cose si preparano una per fotogramma, all'inizio del fotogramma: ogni programma nuovo blocca il filo principale finché la scheda grafica
    non l'ha compilato (three ne legge subito l'esito), e in fila sono tanti piccoli intoppi invece di un fermo lungo (sul banco 0,8 secondi tutti insieme). */
-var daPreparare=[], quieti=[], quietiVisti={};
+var daPreparare=[], quieti=[], quietiVisti=new WeakMap();
+/* Quando si chiude una scena, i figli hanno ancora come padre il gruppo staccato.
+   Una sola maglia in attesa può trattenere tutto il gruppo fino al prossimo momento di quiete. */
+function togliDalleFile(o){
+  function appartiene(m){ for(;m;m=m.parent) if(m===o) return true; return false; }
+  var i;
+  for(i=quieti.length-1;i>=0;i--) if(appartiene(quieti[i].m)) quieti.splice(i,1);
+  for(i=daPreparare.length-1;i>=0;i--) if(appartiene(daPreparare[i])) daPreparare.splice(i,1);
+}
 RM.frame.push(function(){ if(!daPreparare.length) return; var o=daPreparare.shift(); if(o && o.parent) RM.prepara([o]); });
 function chiaveMat(m){ return (Array.isArray(m.material)?m.material.map(function(x){ return x.uuid; }).join(','):m.material.uuid)+(m.isInstancedMesh?(preparaAllAvvio && m.instanceColor?'ic':'i'):'s'); }
 /* A PAGINA FERMA (28 novembre 2026, terzo giro della fluidità sul telefono). RM.prepara(oggetti,'quieto') mette le maglie in una fila che si prepara solo quando la pagina è ferma:
@@ -2552,7 +2564,9 @@ RM.preparaAffretta=function(){ while(quieti.length){ var e=quieti.shift(); if(e.
 RM.preparaQuieti=function(){ return quieti.length; };      // per le prove
 RM.prepara=function(oggetti,poco,ombre,separate){
   if(poco==='quieto'){ oggetti.forEach(function(o){ if(o) o.traverse(function(m){ if(!(m.isMesh||m.isPoints||m.isLine) || !m.material) return; var k=chiaveMat(m)+(ombre?'o':'');
-      if(!quietiVisti[k]){ quietiVisti[k]=1; quieti.push({m:m, ombre:!!ombre}); if(ombre) quietoOmbre=true; } }); });
+      var chiavi=quietiVisti.get(m.material);
+      if(!chiavi){ chiavi={}; quietiVisti.set(m.material,chiavi); }
+      if(!chiavi[k]){ chiavi[k]=1; quieti.push({m:m, ombre:!!ombre}); if(ombre) quietoOmbre=true; } }); });
     if(!RM.preparaAlVelo && !quietoInCorso && quieti.length){ quietoInCorso=true; ozio(giroQuieto); } return; }
   if(poco){ var visti={}; oggetti.forEach(function(o){ if(o) o.traverse(function(m){ if(!(m.isMesh||m.isPoints||m.isLine) || !m.material) return;      // una maglia per materiale (e per tipo: con istanze o no), una per fotogramma
       var k=chiaveMat(m); if(!visti[k]){ visti[k]=1; daPreparare.push(m); } }); }); return; }
