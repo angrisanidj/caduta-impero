@@ -1518,6 +1518,13 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Non a posto**: San Marco non è girata per fase (il modello non sa dare un verso a una fase sola: riserva 1226); Martino, Cosmedin, Nereo e Achilleo restano a 34-44° dal punto cardinale della fonte, apposta (1227); Sant'Anastasia e San Lorenzo in Damaso sono giuste per caso (1227); Santa Maria in via Lata ora ha la facciata su terreno nudo, lontana dalla via, e l'abside accanto al pilone dell'Arcus Novus (1229); a Sant'Agata un lotto di case vicino è demolito dal 463 sotto l'atrio, e la chiesa si è spostata di circa 4 m (1231); `gente` +12 per mille nell'800 per questo lotto e per i sagrati delle due diaconie (1234); dietro `?fronti=tutte` la tabella delle case a filo va rifirmata (1233); le forme restano di schema (atrio di San Clemente, edificio romano di Santa Maria Antiqua, celle di via Lata).
 - **Non provato**: telefono vero; tempi per fotogramma; la notte; gli anni di mezzo oltre a quelli guardati; vedute da terra lungo le vie.
 
+## 183. Le navi saracene dell'846 rifatte (13 dicembre, patch dell'altro agente)
+
+- **Che cosa è cambiato**: nella scena dell'846 («Guarda la scena») le venti navi non sono più quattro scatole: scafo con prua e poppa, fianchi a sezioni, albero, vela piegata dal vento, sartie, cinque uomini a bordo (tre nel modo telefono). La vela resta quadra e chiara come prima: nessuna fonte letta dice come era fatta. Il testo della tappa ora dice che navi, vele e uomini a bordo sono uno schema.
+- **Dove guardare**: tappa 846, bottone «Guarda la scena»: le navi che risalgono il Tevere e poi all'ormeggio sotto il Borgo, dalla regia e avvicinandosi da ovest; sul telefono la stessa scena.
+- **Non a posto**: tutto a schema (forma, armamento, equipaggio, disposizione); gli uomini a bordo sono fermi e fanno parte dello scafo; le vele sono tutte uguali e tutte spiegate anche all'ormeggio (riserva 1235).
+- **Non provato**: telefono vero; la scena guardata da me nel modo telefono con la geometria ridotta; la notte; il viaggio delle navi fotogramma per fotogramma (misurato solo il ritmo: uguale a prima).
+
 ## Cose che puoi dirci solo tu
 
 1. Sul tuo PC: dove la città va a scatti (all'apertura, nei voli, muovendo il mouse), e se l'800 va più lento del 301.

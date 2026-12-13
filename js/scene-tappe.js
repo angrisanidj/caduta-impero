@@ -2106,15 +2106,45 @@ if(S852) ANIMA[852]=function(){ avvia(S852.seq); };
 var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), curva=RM.curvaFiume, i, k, q, tg, n, x, z, scuro=RM.col(0x3b3632), vela=RM.col(0xd9d0bd);
   var t0=0, m=1e9; for(k=0;k<=2400;k++){ q=curva.getPoint(k/2400); var d0=Math.hypot(q.x+176,q.z+86); if(d0<m){ m=d0; t0=k/2400; } }
-  /* le navi: ognuna una maglia a sé, perché all'arrivo della tappa risalgono il Tevere da valle fino all'ormeggio (23 novembre 2026, l'utente: «fai vedere prima la flotta saracena che
-     arriva»; LP: «iter assumentes navigio»). Il punto da cui partono, una settantina di metri più a valle, e la durata sono uno schema */
-  var NB=new RM.Costruttore(); NB.dentro(0,0,0,0,function(B){ B.scatola(.42,.2,2.6,0,0,0,scuro).scatola(.36,.06,2.2,0,.2,0,P.tronco).scatola(.04,1.3,.04,0,.2,.25,P.tronco).scatola(.02,.75,.9,0,.62,.25,vela); });
-  var geoNave=NB.geometria(), matNave=RM.matPietra(), navi=[];
-  for(i=0;i<20;i++){ var nv=new THREE.Mesh(geoNave,matNave); nv.castShadow=true; navi.push({m:nv, t:t0+(i-10)*.0026, off:1.1+(i%2)*1.1, gira:(rnd()-.5)*.25}); }
+  /* Le venti navi seguono le stesse rotte di prima. Scafo ed equipaggio sono uno schema. La vela conserva contorno e colore del modello precedente. */
+  var NB=new RM.Costruttore(), legno=C.cavalloB, bordo=C.cavalloC;
+  function sezione(z,r,h){
+    return [[-r*.64,-.025,z],[-r,.145+h,z],[-r*.94,.205+h,z],[r*.94,.205+h,z],[r,.145+h,z],[r*.64,-.025,z]];
+  }
+  var sezioni=[[-1.3,.008,.18],[-1.04,.135,.049],[-.62,.196,.007],[0,.21,0],[.69,.2,.01],[1.1,.147,.05],[1.3,.079,.102]].map(function(s){ return sezione(s[0],s[1],s[2]); });
+  sezioni.forEach(function(a,j){
+    var b=sezioni[j+1];
+    if(b) [scuro,legno,bordo,legno,scuro].forEach(function(col,k){ NB.quad(a[k],b[k],b[k+1],a[k+1],col); });
+    if(!j||!b) NB.quad(a[0],a[2],a[3],a[5],legno);
+  });
+  function fascia(x,y,z,r,h,col){
+    var a=[x-r,y,z], b=[x,y,z-r], c=[x+r,y,z], d=[x,y,z+r];
+    function alto(p){ return [x+.84*(p[0]-x),y+h,z+.84*(p[2]-z)]; }
+    NB.quad(a,alto(a),alto(b),b,col).quad(b,alto(b),alto(c),c,col).quad(c,alto(c),alto(d),d,col).quad(d,alto(d),alto(a),a,col);
+  }
+  fascia(0,.2,.25,.024,1.3,P.tronco);
+  function tela(j,k){
+    var t=j/(LEGGERA?3:5), v=k/(LEGGERA?2:3), p=4*t*(1-t);
+    return [.018+p*(.10+.07*Math.sin(Math.PI*v)),.62+.75*v-.048*p*(1-v),-.2+.9*t];
+  }
+  for(k=0;k<(LEGGERA?3:5);k++) for(i=0;i<(LEGGERA?2:3);i++) NB.quad(tela(k,i),tela(k,i+1),tela(k+1,i+1),tela(k+1,i),vela);
+  NB.quad([.019,1.37,-.25],[.019,1.39,-.25],[.019,1.39,.75],[.019,1.37,.75],legno);
+  if(!LEGGERA) [-1.17,1.21].forEach(function(z){ NB.quad([0,.31,z],[0,.31,z+.016],[0,1.46,.25],[0,1.46,.244],scuro); });
+  [[.055,-.78,C.tunica],[-.075,-.29,C.folla[0]],[.05,.82,C.folla[3]],[.086,-.14,C.folla[1]],[-.065,.55,C.tunica]].forEach(function(q,j){
+    if(LEGGERA && j>2) return;
+    var x=q[0], z=q[1], y=.207+.02*z*z, r=.023, a=[x,y+.108,z], b=[x,y+.166,z];
+    fascia(x,y,z,.041,.127,q[2]);
+    var e=[[x-r,y+.137,z],[x,y+.137,z-r],[x+r,y+.137,z],[x,y+.137,z+r]];
+    for(var l=0;l<4;l++) NB.tri(a,e[l],e[(l+1)%4],C.pelle).tri(b,e[(l+1)%4],e[l],scuro);
+  });
+  var geoNave=NB.geometria(), flotta=new THREE.InstancedMesh(geoNave,RM.matPietra(),20), navi=[];
+  flotta.castShadow=true; flotta.frustumCulled=false; flotta.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  geoNave.addEventListener('dispose',function(){ flotta.dispose(); });
+  for(i=0;i<20;i++) navi.push({i:i, m:new THREE.Object3D(), t:t0+(i-10)*.0026, off:1.1+(i%2)*1.1, gira:(rnd()-.5)*.25});
   function posa(nv,t){ var q=curva.getPoint(Math.max(0,Math.min(1,t))), tg=curva.getTangent(Math.max(0,Math.min(1,t))), n=[-tg.z,tg.x]; if(n[0]>0) n=[-n[0],-n[1]];      // n verso ovest: la riva del Vaticano
     var off=nv.off, x=q.x+n[0]*off, z=q.z+n[1]*off;
     while(off>.5 && RM.distFiume(x,z)>2.1){ off-=.3; x=q.x+n[0]*off; z=q.z+n[1]*off; }      // sempre in acqua, anche dove il fiume si stringe
-    nv.m.position.set(x,-.55,z); nv.m.rotation.y=Math.atan2(tg.x,tg.z)+nv.gira; }
+    nv.m.position.set(x,-.55,z); nv.m.rotation.y=Math.atan2(tg.x,tg.z)+nv.gira; nv.m.updateMatrix(); flotta.setMatrixAt(nv.i,nv.m.matrix); }
   navi.forEach(function(nv){ posa(nv,nv.t); });
   var SP=[-247,-108];      // i gradini dell'atrio di San Pietro
   vicine(B,'846',[-188,-93],function(){      // il punto guardato dalla regia (VISTE.saraceni846)
@@ -2124,13 +2154,13 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
   for(var fila=0;fila<5;fila++) for(i=0;i<34;i++){ x=-246+i*.5+(rnd()-.5)*.15; z=-133+fila*.55; uomo(B,x,z,H(x,z),fila<2?C.ferro:C.tunica,fila<3?C.rosso:null,Math.PI); }      // la milizia romana nel campo di Nerone, rivolta a sud
   });
   for(i=0;i<5;i++) insegna(B,-243+i*3.5,-130.6,H(-243+i*3.5,-130.6),C.rosso,.42);
-  var g=maglia(B); navi.forEach(function(nv){ g.add(nv.m); });      // le navi seguono la scena: visibili solo nell'anno della tappa
+  var g=maglia(B); g.add(flotta);      // le navi seguono la scena: visibili solo nell'anno della tappa
   /* l'arrivo: la vista vola sul Borgo (circa due secondi), poi le navi risalgono il fiume in nove secondi; la scena (cavalieri, milizia) compare quando sono ormeggiate.
      Con meno animazioni niente viaggio: le navi sono già all'ormeggio. Dal 24 novembre 2026 è una sequenza (in testa al file): parte con la regia e il suo tempo si ferma quando la scena non si vede;
      dall'11 dicembre 2026 nasce con la scena (pigraV) */
   var seq846=sequenza({fine:9, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']], disegna:function(t){
     var k=t/9, e=1-Math.pow(1-k,3);
-    navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); });
+    navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); }); flotta.instanceMatrix.needsUpdate=true;
     g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
   return {g:g, da:845.6, a:847, navi:navi, posa:posa, seq:seq846};
 });
