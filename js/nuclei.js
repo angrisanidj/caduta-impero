@@ -64,13 +64,13 @@ var FORME={
  'San Marco':{o:[-31.21,-39.46,-1.31,60.5,27.6], fasi:[[336,'b',{p:780}]]},
  'Santa Maria in Trastevere':{o:[-131.03,34.16,-.033,74.3,39.4], fasi:[[340,'a',{W:20}],[780,'b',{ch:828}]]},
  'San Lorenzo in Lucina':{o:[-54.69,-119.68,1.866,61.1,23.4], fasi:[[370,'a',{p:370}]], schema:1},
- 'Santi Nereo e Achilleo':{o:[78.46,136.95,-2.374,33.7,19.9], fasi:[[377,'a',{p:377}]], schema:1},
+ 'Santi Nereo e Achilleo':{o:[78.46,136.95,.768,33.7,19.9], fasi:[[377,'a',{p:377}]], schema:1},      // chiese minori, passo 2 (13 dicembre 2026): abside a ovest (sud-ovest sul contorno), portico a est come il nartece di Leone III (Krautheimer, Corpus III, pp. 148-150); prima ry −2,374, abside a nord-est: mezzo giro. La forma resta lo schema di prima (riserva 1201 e seguenti)
  "Sant'Anastasia":{fasi:[[380,'b',{L:45,W:22}]]},
  'San Lorenzo in Damaso':{fasi:[[380,'b',{L:38,W:22,p:380,p2:1,amb:1}]]},
- 'Santa Susanna':{o:[68.82,-131.41,-2.396,45.9,42.5], fasi:[[380,'a',{L:22,W:11}],[800,'b',{L:36,W:20}]]},
- 'San Crisogono':{o:[-97.69,37.61,3.036,63.1,37.7], fasi:[[380,'a',{L:38,W:18,ch:731}]]},
+ 'Santa Susanna':{o:[68.82,-131.41,-.825,42.5,45.9], fasi:[[380,'a',{L:22,W:11}],[800,'b',{L:36,W:20}]]},      // chiese minori, passo 2 (13 dicembre 2026): abside a NORD-OVEST, porta a sud-est sulla via (Krautheimer, Corpus IV, p. 257); prima ry −2,396, abside a nord-est: un quarto di giro sullo stesso contorno, che quasi quadrato, letto sull'altro asse, ha lunghezza e larghezza scambiate (prima 45,9 x 42,5)
+ 'San Crisogono':{o:[-97.69,37.61,-.106,63.1,37.7], fasi:[[380,'a',{L:38,W:18,ch:731,lato:-1}]]},      // chiese minori, passo 2 (13 dicembre 2026): abside a OVEST, fronte a est (Krautheimer, Corpus I, pp. 145-146 e 153-156); prima ry 3,036, abside a est: mezzo giro sullo stesso contorno; lato:-1 tiene il monastero a nord, dove stava (il lato è una scelta)
  'San Clemente':{fasi:[[390,'b',{L:38,W:22,p:390}]]},
- 'Santa Pudenziana':{o:[83.98,-65.98,2.544,49.9,40.2], fasi:[[390,'a',{L:40,W:20,or1:390}]]},
+ 'Santa Pudenziana':{o:[83.98,-65.98,-.598,49.9,40.2], fasi:[[390,'a',{L:40,W:20,or1:390,lato:-1}]]},      // chiese minori, passo 2 (13 dicembre 2026): abside a NORD-OVEST, facciata a sud-est sulla via Urbana (Krautheimer, Corpus III, p. 282); prima ry 2,544, abside a sud-est: mezzo giro sullo stesso contorno; lato:-1 tiene la cappella sul fianco dove stava (schema)
  'Santi Giovanni e Paolo':{o:[56.32,66,-.129,57.5,50.4], fasi:[[398,'b',{W:28}]]},
  'Santa Balbina':{o:[36.22,133.08,.508,41.4,16], fasi:[[400,'a',{}]]},
  'San Vitale':{o:[44.82,-80.65,-.568,59.4,22], fasi:[[402,'a',{p:402}]]},
@@ -79,7 +79,7 @@ var FORME={
  'Santi Quattro Coronati':{o:[106.05,47.28,-.081,35.9,17.9], fasi:[[450,'a',{L:28,W:14}],[630,'b',{}],[850,'b',{amb:1}]]},
  "Sant'Agata dei Goti":{fasi:[[465,'b',{L:30,W:20,at:465}]]},      // giro 3 (4 dicembre 2026): Krautheimer, Corpus I, «Era una basilica a tre navate», lunga m 30,08 con l'abside, larga m 20,11; c'era un atrio (prima: aula di 32 x 16, schema)
  'Santa Bibiana':{o:[198.4,-33.83,2.814,22.8,18.6], fasi:[[468,'a',{W:12,p:468}]], schema:1},
- 'Santa Prassede':{o:[111.06,-41.3,.574,47.5,44.7], fasi:[[499,'a',{L:26,W:13}],[820,'b',{W:26,or:820,chd:820}]]},
+ 'Santa Prassede':{o:[111.06,-41.3,-.997,44.7,47.5], fasi:[[499,'a',{L:26,W:13}],[820,'b',{W:26,or:820,chd:820}]]},      // chiese minori, passo 2 (13 dicembre 2026): abside a nord-nord-ovest, entrata da sud verso la via di San Martino (Krautheimer, Corpus III, p. 240: asse nord-sud «with a slight inclination towards the west», altare a nord); prima ry 0,574, abside a ovest-sud-ovest. Un quarto di giro, non mezzo come scrive il fascicolo (mezzo giro darebbe l'abside a est-nord-est): il contorno (way 44448525) ha i lati a 57° e a 147°, e l'asse col testo è 147°-327°; lunghezza e larghezza del contorno scambiate (prima 47,5 x 44,7): la basilica dell'820 è lunga 44,7 m invece di 47,5 (riserva 1208)
  'San Martino ai Monti':{o:[106.91,-23.6,-.878,51,27.1], fasi:[[500,'a',{L:36,W:16}],[847,'b',{cant:3}]]},      // 1° dicembre 2026: basilica di Sergio II (844-847), non di Leone IV; prima 849 con sei anni di cantiere. Liber Pontificalis (Vignoli III, 1755), vita di Sergio II, c. XXXI: la chiesa «a fundamentis perfecit»; c. XLI: il fratello Benedetto l'aveva distrutta «initio suae exaltationis»; vita di Leone IV: «quam domnus Sergius praedecessor ejus noviter ab imis aedificaverat», Leone «decoravit ac depinxit». Qui l'aula sparisce fra l'843 e l'845 e la basilica sale dall'844 al 847 (cant:3), finita alla morte di Sergio (gennaio 847): anni scelti dentro il pontificato
  'Santa Maria in Cosmedin':{o:[-29.64,48.9,2.557,52.7,26], fasi:[[550,'d',{L:28,W:15,col:1}],[780,'b',{col:1}]]},
  'Santa Maria Antiqua':{fasi:[[560,'d',{L:24,W:14}]], schema:1},
@@ -94,7 +94,7 @@ var FORME={
  'Santa Maria in Aquiro':{o:[-58.61,-82.85,-3.072,45.2,28.9], fasi:[[730,'a',{L:15,W:9}],[738,'d',{L:30,W:16}]]},
  'San Giorgio al Velabro':{o:[-17.72,31.98,-1.551,37.9,20.6], fasi:[[745,'b',{p:835}]]},
  'Santa Maria in Campo Marzio':{o:[-72.72,-98.58,1.622,40.8,29.7], fasi:[[750,'m',{L:26,W:13,ch:750}]], schema:1},
- "Sant'Angelo in Pescheria":{o:[-54.69,-1.61,.957,23.1,19], fasi:[[755,'d',{W:13}]]},
+ "Sant'Angelo in Pescheria":{o:[-54.55,-1.81,-2.185,23.1,19], fasi:[[755,'d',{W:13,lato:-1}]]},      // chiese minori, passo 2 (13 dicembre 2026): abside a NORD-EST, facciata a sud-ovest verso il propileo del portico d'Ottavia (Krautheimer, Corpus I, pp. 68, 72, 75); prima ry 0,957 e centro (−54,69; −1,61), con l'abside che entrava 1,1 m nel vano del propileo (riserva 1187): mezzo giro e il centro 2,4 m indietro lungo l'asse, verso nord-est, perché la facciata resti fuori dal vano (fino a 0,4 m dalla faccia interna del propileo, a lz 5,32 della voce ottavia); lato:-1 tiene il corpo basso della diaconia (schema) verso il tempio di Giunone, dove stava
  'San Silvestro in Capite':{fasi:[[761,'m',{L:28,W:14,ch:761,sup:761}]]},
  "Sant'Apollinare":{o:[-96.25,-94.01,-3.097,53.4,24.1], fasi:[[780,'b',{L:24,W:15,tr:1}]]},
  'San Vito':{o:[134.69,-37.34,3.132,31,14.4], fasi:[[780,'a',{p:780}]], schema:1},
@@ -114,15 +114,15 @@ var NOTE={
  'Santa Maria in Trastevere':["Giulio I la edifica «dai fondamenti» verso il 340.","Adriano I «ampliò la basilica aggiungendo due navi»; Gregorio IV nell'828 le costruisce accanto un monastero (Armellini). Che prima avesse una navata sola è la nostra lettura di quella frase."],
  "Sant'Anastasia":["«Era anticamente divisa in tre navi da trenta colonne» (Armellini)."],
  'San Lorenzo in Damaso':["Davanti alla facciata un doppio portico, dentro tre navate e una nave traversa dietro l'abside, «a modo di portico postico» (Armellini). La chiesa di oggi fu rifatta altrove nel Quattrocento: il posto antico non si sa, qui sta al posto di quella di oggi."],
- 'Santa Susanna':["Un'aula «angusta e buia», dice l'epigrafe di Leone III.","Leone III la rifà dalle fondamenta verso l'800 (Armellini)."],
- 'San Crisogono':["La chiesa antica sta sotto quella di oggi; la sua forma non è descritta. Gregorio III verso il 731 ne rifà il tetto e le fonda accanto un monastero (Armellini)."],
+ 'Santa Susanna':["Un'aula «angusta e buia», dice l'epigrafe di Leone III. L'abside sta a nord-ovest e la porta a sud-est, sulla via (Krautheimer, Corpus basilicarum, volume IV, p. 257).","Leone III la rifà dalle fondamenta verso l'800 (Armellini)."],
+ 'San Crisogono':["La chiesa antica sta sotto quella di oggi; la sua forma non è descritta. Gregorio III verso il 731 ne rifà il tetto e le fonda accanto un monastero (Armellini). L'abside sta a ovest e la fronte a est, come nella chiesa antica scavata sotto quella di oggi (Krautheimer, Corpus basilicarum, volume I, pp. 145-156). Il lato del monastero resta una scelta."],
  'San Clemente':["La basilica ricordata da Girolamo, col suo portico; oggi è sotto la chiesa del XII secolo (Armellini)."],
- 'Santa Pudenziana':["Un'aula nelle terme di Novato, rifatta dai preti Ilicio e Leopardo alla fine del IV secolo, con accanto la cappella di San Pietro (Armellini)."],
+ 'Santa Pudenziana':["Un'aula nelle terme di Novato, rifatta dai preti Ilicio e Leopardo alla fine del IV secolo, con accanto la cappella di San Pietro (Armellini). L'abside sta a nord-ovest e la facciata a sud-est, sulla via che oggi è via Urbana (Krautheimer, Corpus basilicarum, volume III, p. 282). Il lato della cappella resta una scelta."],
  'San Vitale':["Dedicata da Innocenzo I nel 401-402; davanti un portico «sorretto da quattro colonne» (Armellini)."],
  'San Pietro in Vincoli':["La basilica di Eudossia, verso il 442, «nel sito dove tuttora sorge», a tre navate su due file di colonne (Armellini)."],
  'Santa Cecilia':["Titolo attestato nel 499 (concilio di Simmaco, in Armellini): com'era la chiesa la fonte non lo dice.","Pasquale I «la rinnovò dai fondamenti» e vi fece «un gran monastero»; davanti un atrio col cantharus e un portico di quattro colonne. La chiesa di oggi «conserva ancora il carattere» di quella di Pasquale (Armellini). L'anno 820 è scelto nel pontificato (817-824)."],
  'Santi Quattro Coronati':["La chiesa prima di Onorio I: forma non descritta.","Onorio I «la rinnovò dalle fondamenta»; la sua forma è sparita (Armellini).","Leone IV la ricostruisce: di lui resta «l'ambulacro dietro la tribuna» (Armellini). Anno scelto nel pontificato (847-855)."],
- 'Santa Prassede':["Titolo attestato nel 499 (Armellini). Dove stesse non si sa: «non lungi» da quella di Pasquale.","Pasquale I la rifà in un altro posto vicino, con due oratori ai lati e un monastero dietro l'abside; la chiesa di oggi è la sua (Armellini). L'anno 820 è scelto nel pontificato (817-824)."],
+ 'Santa Prassede':["Titolo attestato nel 499 (Armellini). Dove stesse non si sa: «non lungi» da quella di Pasquale.","Pasquale I la rifà in un altro posto vicino, con due oratori ai lati e un monastero dietro l'abside; la chiesa di oggi è la sua (Armellini). L'anno 820 è scelto nel pontificato (817-824). L'abside sta a nord, un poco verso ovest, e si entra da sud, dalla parte della via di San Martino (Krautheimer, Corpus basilicarum, volume III, p. 240)."],
  'San Martino ai Monti':["Papa Simmaco la costruisce sopra un'aula più antica, al piano delle terme (Armellini).","Papa Sergio II (844-847), che ne era stato il prete titolare, la rifà da capo; Leone IV la decora e la fa dipingere (Liber Pontificalis, vite di Sergio II e di Leone IV). L'iscrizione riportata da Armellini dice invece che Sergio la cominciò e Leone IV la finì: le fonti non si accordano. All'inizio del pontificato di Sergio, dice la sua vita, il fratello Benedetto l'aveva abbattuta. Nel modello la vecchia chiesa sparisce verso l'844 e la nuova sale fino all'847, quando Sergio muore: gli anni sono una scelta. Tre navate su due file di dodici colonne (Armellini)."],
  'Santa Maria in Cosmedin':["Diaconia fra le rovine di un tempio antico, di cui restano colonne nei muri (Armellini): piccola e «angusta».","Adriano I la riedifica più grande (Armellini). Anno scelto nel pontificato (772-795)."],
  'Santi Apostoli':["«L'antica basilica era a tre navi sostenute da due file di colonne» (Armellini)."],
@@ -134,7 +134,8 @@ var NOTE={
  "Sant'Eustachio":["Diaconia ricordata nel 795; «lunga palmi 152, larga 81¼ con tre navi», col portico (Armellini)."],
  'Santa Maria in Aquiro':["Prima una diaconia e un piccolo oratorio.","Gregorio III la ricostruisce «dalle fondamenta più lunga e più larga» (Liber Pontificalis in Armellini). Anno scelto nel pontificato (731-741)."],
  'San Giorgio al Velabro':["Zaccaria la rifà quasi dalle fondamenta; Gregorio IV le aggiunge due portici (Armellini; qui uno, dall'835). L'arco degli Argentari sta al suo angolo sud-ovest (Platner e Ashby)."],
- "Sant'Angelo in Pescheria":["Diaconia nel portico d'Ottavia; Teodoro, zio di Adriano I, la rifà «dal suolo» (Armellini). L'anno 755 è una scelta del modello: le fonti lette dicono la seconda metà dell'VIII secolo (pannello sul posto) o l'ultimo quarto (Sovrintendenza)."],
+ "Sant'Angelo in Pescheria":["Diaconia nel portico d'Ottavia; Teodoro, zio di Adriano I, la rifà «dal suolo» (Armellini). L'anno 755 è una scelta del modello: le fonti lette dicono la seconda metà dell'VIII secolo (pannello sul posto) o l'ultimo quarto (Sovrintendenza). L'abside sta a nord-est e la facciata a sud-ovest, verso il propileo del portico d'Ottavia (Krautheimer, Corpus basilicarum, volume I, pp. 68, 72 e 75); qui la facciata sta appena dietro il propileo, senza entrarvi."],
+ 'Santi Nereo e Achilleo':["Il verso viene dalla chiesa di Leone III, dell'814: abside a ovest, nartece a est (Krautheimer, Corpus basilicarum, volume III, pp. 148-150). Secondo la stessa fonte prima dell'814 la chiesa non stava qui: forma e anni del modello restano uno schema."],
  'San Silvestro in Capite':["Paolo I fa della sua casa un monastero, con un oratorio al piano alto e una chiesa dentro il recinto (Armellini)."],
  "Sant'Apollinare":["Adriano I la costruisce verso il 780: «tre piccole navi da tre colonne per lato» e una nave traversa in fondo (Armellini)."],
  'San Sisto Vecchio':["Accanto, il «monasterium Corsarum» della vita di Leone IV (Armellini)."],
@@ -170,6 +171,7 @@ elenco.forEach(function(c,i){
     var op=f[2]||{}, dal=f[0], al=k+1<F.fasi.length?F.fasi[k+1][0]-2:c.fine, forma=f[1], n0=ISTANZE.length;      // n0: le istanze di questa fase cominciano qui (per op.cant, in fondo alla fase)
     var Lt=(op.L||(o?o[3]:30))/10, W=(op.W||(o?o[4]:15))/10;      // lunghezza tutta (abside compresa) e larghezza, in unità
     if(forma==='r'){ metti('rotonda',0,0,W,Math.max(1,W*.62),W,dal,al); metti('abside',-W*.48,0,W*.2,W*.45,W*.2,dal,al); return; }
+    var sl=op.lato||1;      // op.lato −1: i pezzi su un fianco (chiostro, cappella, seconda chiesa, corpo basso della diaconia) passano all'altro fianco; chiese minori, passo 2 (13 dicembre 2026): così le chiese girate di mezzo giro li tengono dove stavano, dato che il fianco è una scelta
     var b=forma==='b', ra=b?W*.22:W*.36, Lp=op.p&&!b?Math.min(.5,Lt*.12):(op.p?Math.min(.6,Lt*.12):0);
     var Ln=Lt-ra-Lp, xn=Lt/2-Lp-Ln/2, H=b?Math.min(1.9,.55*W+.25):Math.min(1.35,.5*W+.35);      // nave: dal fondo dell'abside alla facciata, portico in fondo
     if(op.tr){ var Wt=W*1.45, Lt2=W*.45; Ln-=Lt2; xn+=Lt2/2; metti('aula',xn-Ln/2-Lt2/2,0,Lt2,H*.92,Wt,dal,al,true); metti('abside',xn-Ln/2-Lt2,0,ra,H*.78,ra,dal,al); }
@@ -178,14 +180,14 @@ elenco.forEach(function(c,i){
     if(op.p){ var dp=Math.max(dal,op.p); metti('portico',xn+Ln/2+Lp/2,0,Lp,H*(b?.36:.5),W,dp,al); if(op.p2) metti('portico',xn+Ln/2+Lp*1.5,0,Lp,H*.32,W,dp,al); }
     if(op.amb) metti('aula',xn-Ln/2-ra-.25,0,.5,H*.42,W*.92,dal,al);      // corpo basso dietro l'abside: la nave traversa di San Lorenzo in Damaso, l'ambulacro di Leone IV ai Santi Quattro
     if(op.col){ metti('portico',xn,W/2+.06,.14,H*.72,Ln*.96,dal,al,false,-PI/2); metti('portico',xn,-W/2-.06,.14,H*.72,Ln*.96,dal,al,false,PI/2); }      // le colonne del tempio antico nei muri (Cosmedin)
-    if(op.or1) metti('aula',xn-Ln*.15,W/2+.45,Ln*.35,H*.55,.9,Math.max(dal,op.or1),al);      // la cappella di San Pietro accanto all'aula di Pudenziana
+    if(op.or1) metti('aula',xn-Ln*.15,sl*(W/2+.45),Ln*.35,H*.55,.9,Math.max(dal,op.or1),al);      // la cappella di San Pietro accanto all'aula di Pudenziana
     if(op.or){ metti('aula',xn-Ln*.28,W/2+.4,Ln*.22,H*.45,.8,Math.max(dal,op.or),al,false,PI/2); metti('aula',xn-Ln*.28,-W/2-.4,Ln*.22,H*.45,.8,Math.max(dal,op.or),al,false,-PI/2); }      // i due oratori di Pasquale I ai lati
     if(op.at){ var la=Math.max(2,W*.95); metti('atrio',xn+Ln/2+Lp+la/2,0,la,Math.max(.7,H*.38),W*1.02,Math.max(dal,op.at),al); }
-    if(op.ch){ var lc=Math.max(2.4,W*1.15); metti('chiostro',xn-Ln*.05,W/2+lc/2+.15,Ln*.9,.8,lc,Math.max(dal,op.ch),al); }      // il monastero accanto, su un fianco (il lato è una scelta)
+    if(op.ch){ var lc=Math.max(2.4,W*1.15); metti('chiostro',xn-Ln*.05,sl*(W/2+lc/2+.15),Ln*.9,.8,lc,Math.max(dal,op.ch),al); }      // il monastero accanto, su un fianco (il lato è una scelta)
     if(op.chd){ var lq=Math.max(2.4,W*1.0); metti('chiostro',xn-Ln/2-ra-lq/2-.2,0,lq,.8,lq,Math.max(dal,op.chd),al); }      // il monastero di Pasquale dietro l'abside
-    if(op.sup){ var lcs=Math.max(2.4,W*1.15); metti('aula',xn-Ln*.05,W/2+.15+lcs*.88,Ln*.45,.5,lcs*.24,dal,al,false,0,.8); }      // l'oratorio «in superioribus monasterii moeniis»: sul tetto del corpo del chiostro
-    if(op.s2) metti('aula',xn-Ln*.1,-W/2-.9,Ln*.7,H*.85,1.1,Math.max(dal,op.s2),al);      // la seconda chiesa di Gregorio II
-    if(forma==='d') metti('aula',xn+Ln*.05,-W/2-.5,Ln*.75,H*.6,1,dal,al,false,0,0,true);      // il corpo basso della diaconia (schema)
+    if(op.sup){ var lcs=Math.max(2.4,W*1.15); metti('aula',xn-Ln*.05,sl*(W/2+.15+lcs*.88),Ln*.45,.5,lcs*.24,dal,al,false,0,.8); }      // l'oratorio «in superioribus monasterii moeniis»: sul tetto del corpo del chiostro
+    if(op.s2) metti('aula',xn-Ln*.1,-sl*(W/2+.9),Ln*.7,H*.85,1.1,Math.max(dal,op.s2),al);      // la seconda chiesa di Gregorio II
+    if(forma==='d') metti('aula',xn+Ln*.05,-sl*(W/2+.5),Ln*.75,H*.6,1,dal,al,false,0,0,true);      // il corpo basso della diaconia (schema)
     if(op.cant) for(var j=n0;j<ISTANZE.length;j++) ISTANZE[j].cant=op.cant;      // op.cant: anni del cantiere di questa fase (di norma 6, nel modulo più sotto); 1° dicembre 2026, San Martino ai Monti
     function metti(g,lx,lz,sx,sy,sz,d0,d1,giu,ry2,su,intonaco){ var x=c.x+lx*ca+lz*sa, z=c.z-lx*sa+lz*ca, r=c.ry+(ry2||0);
       var I={g:g,c:i,x:x,z:z,ry:r,sx:sx,sy:sy,sz:sz,dal:d0,al:d1,y:quota(x,z,r,Math.max(.2,sx),Math.max(.2,sz))+(su||0),p0:-1};

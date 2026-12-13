@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-13T05:34:58.208Z",
- "commit": "6dd4e5e",
- "costruzione_ms": 29113,
+ "quando": "2026-12-13T07:11:32.610Z",
+ "commit": "0e64e73",
+ "costruzione_ms": 27747,
  "anni": {
   "235": {
    "anno": 235,
@@ -3909,7 +3909,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 91,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -4949,7 +4949,7 @@
       },
       {
        "punti": 1,
-       "x": -1075.6,
+       "x": -1075.7,
        "z": 309.8,
        "che": "fuori",
        "quanto": 1,
@@ -5541,19 +5541,19 @@
       },
       {
        "punti": 1,
-       "x": 578.2,
-       "z": -1180.4,
+       "x": 592.7,
+       "z": -1194.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (314 m)"
+       "dove": "Terme di Diocleziano (299 m)"
       },
       {
        "punti": 1,
-       "x": 970.3,
-       "z": -1548.2,
+       "x": 985.7,
+       "z": -1562.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (131 m)"
+       "dove": "Horti Sallustiani (137 m)"
       },
       {
        "punti": 1,
@@ -5597,11 +5597,11 @@
       },
       {
        "punti": 1,
-       "x": 1247.5,
-       "z": -1730.1,
-       "che": "fuori",
+       "x": 1267.3,
+       "z": -1746.7,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (214 m)"
+       "dove": "Mura Aureliane (211 m)"
       },
       {
        "punti": 2,
@@ -7282,7 +7282,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48318
+     "figure": 48324
     },
     "dati.monumenti": {
      "n": 1,
@@ -7301,16 +7301,16 @@
     }
    },
    "tempi": {
-    "prepara": 1080,
-    "strade": 680,
-    "piani": 173,
-    "acquedotti": 9,
-    "appoggio": 33,
-    "scale": 74,
-    "ingressi": 58,
-    "ingombri": 589,
-    "facce": 245,
-    "gente": 267
+    "prepara": 1271,
+    "strade": 732,
+    "piani": 180,
+    "acquedotti": 10,
+    "appoggio": 32,
+    "scale": 125,
+    "ingressi": 91,
+    "ingombri": 597,
+    "facce": 210,
+    "gente": 255
    },
    "dati": {
     "tappe": 59,
@@ -7325,13 +7325,13 @@
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1857242,
+    "triangoli": 1857314,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3772
+   "ms": 4078
   },
   "300": {
    "anno": 300,
@@ -12190,7 +12190,7 @@
       },
       {
        "punti": 1,
-       "x": -1075.6,
+       "x": -1075.7,
        "z": 309.8,
        "che": "fuori",
        "quanto": 1,
@@ -12734,19 +12734,19 @@
       },
       {
        "punti": 1,
-       "x": 578.2,
-       "z": -1180.4,
+       "x": 592.7,
+       "z": -1194.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (314 m)"
+       "dove": "Terme di Diocleziano (299 m)"
       },
       {
        "punti": 1,
-       "x": 970.3,
-       "z": -1548.2,
+       "x": 985.7,
+       "z": -1562.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (131 m)"
+       "dove": "Horti Sallustiani (137 m)"
       },
       {
        "punti": 2,
@@ -12782,11 +12782,11 @@
       },
       {
        "punti": 1,
-       "x": 1247.5,
-       "z": -1730.1,
-       "che": "fuori",
+       "x": 1267.3,
+       "z": -1746.7,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (214 m)"
+       "dove": "Mura Aureliane (211 m)"
       },
       {
        "punti": 2,
@@ -12952,7 +12952,7 @@
        "punti": 1,
        "x": 1156.8,
        "z": -1698,
-       "che": "casa",
+       "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane (206 m)"
       },
@@ -14627,7 +14627,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 42342
+     "figure": 42348
     },
     "dati.monumenti": {
      "n": 1,
@@ -14646,16 +14646,16 @@
     }
    },
    "tempi": {
-    "prepara": 1069,
-    "strade": 600,
-    "piani": 149,
-    "acquedotti": 10,
+    "prepara": 1117,
+    "strade": 670,
+    "piani": 175,
+    "acquedotti": 7,
     "appoggio": 28,
-    "scale": 71,
-    "ingressi": 37,
-    "ingombri": 492,
-    "facce": 189,
-    "gente": 298
+    "scale": 118,
+    "ingressi": 58,
+    "ingombri": 512,
+    "facce": 192,
+    "gente": 230
    },
    "dati": {
     "tappe": 59,
@@ -14670,13 +14670,13 @@
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2099651,
+    "triangoli": 2099723,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3393
+   "ms": 3617
   },
   "410": {
    "anno": 410,
@@ -19086,16 +19086,16 @@
     }
    },
    "tempi": {
-    "prepara": 1367,
-    "strade": 653,
-    "piani": 217,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 124,
-    "ingressi": 54,
-    "ingombri": 672,
-    "facce": 206,
-    "gente": 227
+    "prepara": 1058,
+    "strade": 461,
+    "piani": 161,
+    "acquedotti": 6,
+    "appoggio": 22,
+    "scale": 56,
+    "ingressi": 61,
+    "ingombri": 507,
+    "facce": 182,
+    "gente": 204
    },
    "dati": {
     "tappe": 59,
@@ -19110,13 +19110,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2187356,
+    "triangoli": 2187320,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4306
+   "ms": 3477
   },
   "550": {
    "anno": 550,
@@ -23175,27 +23175,35 @@
       },
       {
        "punti": 1,
-       "x": 2462.2,
-       "z": 2155.7,
+       "x": 869.2,
+       "z": -233.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1142 m)"
+       "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
+       "x": -728,
+       "z": 1127.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (148 m)"
+       "dove": "Ponte di Probo (114 m)"
       },
       {
        "punti": 1,
-       "x": -1077.9,
-       "z": 305.9,
+       "x": -695.7,
+       "z": -892.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (198 m)"
+       "dove": "Terme di Nerone e di Alessandro (130 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1117.8,
+       "z": 305.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mulini sul Tevere (224 m)"
       },
       {
        "punti": 1,
@@ -23212,14 +23220,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (94 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1041.1,
-       "z": -140.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Valentiniano (80 m)"
       },
       {
        "punti": 1,
@@ -23337,27 +23337,35 @@
       },
       {
        "punti": 1,
-       "x": 2462.2,
-       "z": 2155.7,
+       "x": 869.2,
+       "z": -233.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1142 m)"
+       "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
+       "x": -728,
+       "z": 1127.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (148 m)"
+       "dove": "Ponte di Probo (114 m)"
       },
       {
        "punti": 1,
-       "x": -1077.9,
-       "z": 305.9,
+       "x": -695.7,
+       "z": -892.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (198 m)"
+       "dove": "Terme di Nerone e di Alessandro (130 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1117.8,
+       "z": 305.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mulini sul Tevere (224 m)"
       },
       {
        "punti": 1,
@@ -23374,14 +23382,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Excubitorium della VII coorte dei vigili (94 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1041.1,
-       "z": -140.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Valentiniano (80 m)"
       },
       {
        "punti": 1,
@@ -23769,16 +23769,16 @@
     }
    },
    "tempi": {
-    "prepara": 956,
-    "strade": 514,
-    "piani": 143,
-    "acquedotti": 4,
+    "prepara": 974,
+    "strade": 593,
+    "piani": 167,
+    "acquedotti": 9,
     "appoggio": 37,
-    "scale": 61,
-    "ingressi": 71,
+    "scale": 74,
+    "ingressi": 61,
     "ingombri": 621,
-    "facce": 242,
-    "gente": 15
+    "facce": 203,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -23793,13 +23793,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2792525,
+    "triangoli": 2792638,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3379
+   "ms": 3416
   },
   "800": {
    "anno": 800,
@@ -28069,14 +28069,6 @@
       },
       {
        "punti": 1,
-       "x": 473.8,
-       "z": -861,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (314 m)"
-      },
-      {
-       "punti": 1,
        "x": 362.8,
        "z": 868.2,
        "che": "fuori",
@@ -28093,11 +28085,11 @@
       },
       {
        "punti": 1,
-       "x": -1057.7,
-       "z": 310.7,
+       "x": -1078.1,
+       "z": 309.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (179 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (196 m)"
       },
       {
        "punti": 1,
@@ -28210,6 +28202,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -2410.5,
+       "z": -1130.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -28231,14 +28231,6 @@
       },
       {
        "punti": 1,
-       "x": 473.8,
-       "z": -861,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (314 m)"
-      },
-      {
-       "punti": 1,
        "x": 362.8,
        "z": 868.2,
        "che": "fuori",
@@ -28255,11 +28247,11 @@
       },
       {
        "punti": 1,
-       "x": -1057.7,
-       "z": 310.7,
+       "x": -1078.1,
+       "z": 309.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (179 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (196 m)"
       },
       {
        "punti": 1,
@@ -28663,6 +28655,30 @@
       },
       {
        "punti": 1,
+       "x": -554.9,
+       "z": 14.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "punti": 1,
+       "x": -557.8,
+       "z": 12.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "punti": 1,
+       "x": -571.7,
+       "z": 2.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "punti": 1,
        "x": 1307.5,
        "z": -381.3,
        "che": "fuori",
@@ -28844,7 +28860,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 1284
+     "figure": 1314
     },
     "dati.monumenti": {
      "n": 1,
@@ -28863,16 +28879,16 @@
     }
    },
    "tempi": {
-    "prepara": 1627,
-    "strade": 587,
-    "piani": 195,
-    "acquedotti": 11,
-    "appoggio": 33,
-    "scale": 116,
-    "ingressi": 113,
-    "ingombri": 755,
-    "facce": 210,
-    "gente": 18
+    "prepara": 1725,
+    "strade": 648,
+    "piani": 189,
+    "acquedotti": 8,
+    "appoggio": 29,
+    "scale": 60,
+    "ingressi": 82,
+    "ingombri": 564,
+    "facce": 184,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -28887,13 +28903,13 @@
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3040713,
+    "triangoli": 3041300,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4553
+   "ms": 4324
   },
   "852": {
    "anno": 852,
@@ -33411,19 +33427,11 @@
       },
       {
        "punti": 1,
-       "x": 348.9,
-       "z": 811.7,
+       "x": 242.2,
+       "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (56 m)"
-      },
-      {
-       "punti": 1,
-       "x": 234.9,
-       "z": -303.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (132 m)"
+       "dove": "Terme di Costantino (144 m)"
       },
       {
        "punti": 1,
@@ -33544,6 +33552,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -2410.5,
+       "z": -1130.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -33573,19 +33589,11 @@
       },
       {
        "punti": 1,
-       "x": 348.9,
-       "z": 811.7,
+       "x": 242.2,
+       "z": -463.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (56 m)"
-      },
-      {
-       "punti": 1,
-       "x": 234.9,
-       "z": -303.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (132 m)"
+       "dove": "Terme di Costantino (144 m)"
       },
       {
        "punti": 1,
@@ -34050,6 +34058,30 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
+      },
+      {
+       "punti": 1,
+       "x": -554.9,
+       "z": 14.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "punti": 1,
+       "x": -557.8,
+       "z": 12.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
+      },
+      {
+       "punti": 1,
+       "x": -571.7,
+       "z": 2.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "punti": 1,
@@ -34578,7 +34610,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 3414
+     "figure": 3450
     },
     "dati.monumenti": {
      "n": 1,
@@ -34597,16 +34629,16 @@
     }
    },
    "tempi": {
-    "prepara": 1382,
-    "strade": 533,
-    "piani": 198,
-    "acquedotti": 4,
-    "appoggio": 18,
-    "scale": 78,
-    "ingressi": 61,
-    "ingombri": 494,
-    "facce": 272,
-    "gente": 26
+    "prepara": 2036,
+    "strade": 718,
+    "piani": 254,
+    "acquedotti": 8,
+    "appoggio": 30,
+    "scale": 98,
+    "ingressi": 89,
+    "ingombri": 821,
+    "facce": 185,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
@@ -34621,18 +34653,18 @@
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3070259,
+    "triangoli": 3070504,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4005
+   "ms": 5075
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 19513,
+  "ms": 17511,
   "errori": 0,
   "testi": []
  },
