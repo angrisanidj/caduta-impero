@@ -3311,7 +3311,7 @@ var M=[
       /* il lastricato segue il suolo com'è disegnato (sul lato dell'Oppio il terreno sta più in alto della base dell'edificio); fianco esterno fino a terra, gradino interno fino alla base */
       for(k=0;k<n;k++){ j=(k+1)%n; a=[fuori[k][0],g(fuori[k][0],fuori[k][1])+.03,fuori[k][1]]; b=[fuori[j][0],g(fuori[j][0],fuori[j][1])+.03,fuori[j][1]];
         c=[dentro[j][0],Math.max(g(dentro[j][0],dentro[j][1]),-.2)+.03,dentro[j][1]]; d=[dentro[k][0],Math.max(g(dentro[k][0],dentro[k][1]),-.2)+.03,dentro[k][1]];
-        due(a,b,c,d); due(a,b,[b[0],b[1]-.4,b[2]],[a[0],a[1]-.4,a[2]]); if(c[1]<.06||d[1]<.06) due(d,c,[c[0],.06,c[2]],[d[0],.06,d[2]]); }
+        B.quad(d,c,b,a,P.travertino); due(a,b,[b[0],b[1]-.4,b[2]],[a[0],a[1]-.4,a[2]]); if(c[1]<.06||d[1]<.06) due(d,c,[c[0],.06,c[2]],[d[0],.06,d[2]]); }
       for(k=0;k<n;k+=2) B.scatola(.05,.27,.05,cp[k][0],g(cp[k][0],cp[k][1])-.07,cp[k][1],P.travertino); })();
     B.striscia(e,3.82,e,4.85,P.travertino).striscia(e,4.85,i,4.85,P.travertino).striscia(i,4.85,i,3.75,P.travertino).fornici(e,4.02,.34,.26,2,true,true);                     // l'attico e le sue finestre, una ogni due riquadri
     { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,P.marmo).striscia(c2,4.87,e,4.87,P.marmo); }                                                                // il cornicione

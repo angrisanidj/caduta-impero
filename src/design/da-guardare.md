@@ -1609,3 +1609,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: chi sta fermo ha un braccio rilassato e la testa un po' girata (prima teneva le due braccia tese); i portatori reggono il carico con le due mani; il mulo ha testa, collo e zampe con le giunture; le vasche delle domus hanno il bordo chiaro e l'acqua; i cespugli sono mucchi tondi (prima cunei a cima piatta).
 - **Non a posto**: le case altomedievali cambiano quasi nulla; il carro è quasi uguale e vuoto; di coppie che si salutano ce n'è una sola in città (1306).
 - **Non provato**: telefono vero, andature in movimento, notte, memoria.
+
+## 196. Colosseo: l'ombra che lampeggiava sul lastricato (14 dicembre notte, riserva 1296 e 1307)
+
+- **Dove**: sull'iPhone, tappa di papa Adriano I (e in ogni altro anno), dall'alto e da vicino sul Colosseo, lato est, lasciando la vista ferma col suo giro lento.
+- **Che cosa guardare**: la fascia di suolo subito fuori dal muro esterno non deve più avere schegge scure che cambiano forma a ogni fotogramma.
+- **Non a posto**: negli anni tardi il Colosseo resta quasi tutto verde scuro; alberi a facce piatte; rettangolo scuro a sud-est (1296, aperta).
+- **Non provato**: iPhone vero (è la prova che conta), notte.
