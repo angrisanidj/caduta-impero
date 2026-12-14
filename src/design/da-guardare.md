@@ -1658,3 +1658,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Da provare sul portatile con la grafica Intel**: `https://angrisanidj.github.io/caduta-impero/?tamponi=fermi`, tutto schermo, qualità come al solito, avanti e indietro fra età imperiale e 800 come quando cadeva. Prima riavviare Chrome (dopo tre cadute non dà più la grafica).
 - **Che cosa dire**: cade ancora o no, e dopo quanti passaggi rispetto a prima.
 - **Non a posto**: non si sa se è questa la causa; resta un fotogramma per viaggio che riscrive 10,5 MB; il testo «non è disponibile su questo dispositivo» è fuorviante dopo una caduta.
+
+## 203. Lo zoom della carta senza ridisegno, prova `?carta=lieve` (14 dicembre 2026, riserva 1334)
+
+- **Che cosa è cambiato**: solo con `?carta=lieve` la carta dell'Impero, quando si avvicina ai luoghi di una tappa e torna, non viene più ridisegnata a ogni fotogramma: il browser sposta e ingrandisce l'immagine già disegnata e la ridisegna una volta all'arrivo. Senza parametro nulla cambia.
+- **Da provare sul portatile con la grafica Intel**: riavviare Chrome, aprire `https://angrisanidj.github.io/caduta-impero/?carta=lieve` senza incollare nulla in console, solito giro avanti e indietro fra gli anni per almeno cinque minuti, anche muovendosi subito mentre la scena carica.
+- **Che cosa dire**: cade ancora o no; se i viaggi sono più svelti; se la carta in movimento, un po' più morbida, va bene così (da ferma deve essere identica a prima).
+- **Non a posto**: carta più morbida durante il movimento, soprattutto all'inizio del ritorno; trascinare la carta a tutto schermo ridisegna ancora a ogni mossa; non provati telefoni veri e Safari.

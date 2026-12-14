@@ -16,6 +16,11 @@ var REGNI={persia:['#C79931','impero persiano'],svevi:['#AD6B0A','regno degli Sv
   britanni:['#ACC6FD','regni dei Britanni'],turingi:['#684856','regno dei Turingi'],gepidi:['#5F9088','regno dei Gepidi'],unni:['#67664E','dominio degli Unni'],avari:['#67664E','regno degli Avari'],
   bulgari:['#886B7E','regno dei Bulgari'],moravi:['#767C5F','principato di Moravia']};
 var svg=el('svg',{viewBox:'95 55 810 518',   /* ritaglio sull'Occidente: stesso rapporto del riquadro */ role:'img','aria-label':'Mappa dell\'Impero romano','preserveAspectRatio':'xMidYMid slice'},ospite);
+/* ?carta=lieve (14 dicembre 2026, riserva 1334): durante la regia la carta si muove con una trasformazione CSS dell'svg e il viewBox si scrive solo all'inizio e alla fine
+   di ogni tratto (lieveTratto, lieveMostra). Il telaio, grande come la carta, taglia ciò che l'svg ingrandito porterebbe fuori: legende, didascalia e bottoni restano fuori dal telaio. */
+var LIEVE=/[?&]carta=lieve(&|$)/.test(location.search), telaio=null;
+if(LIEVE){ telaio=document.createElement('div'); telaio.className='m-telaio'; telaio.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden'; ospite.insertBefore(telaio,svg); telaio.appendChild(svg); }
+function rettoSvg(){ return (telaio||svg).getBoundingClientRect(); }      // la scatola ferma della carta: con ?carta=lieve quella del telaio, che la trasformazione non tocca
 var defs=el('defs',{},svg), trama=el('pattern',{id:'trama-conteso',width:7,height:7,patternUnits:'userSpaceOnUse',patternTransform:'rotate(40)'},defs);
 el('rect',{width:7,height:7,fill:'#DCD0B8'},trama); el('rect',{width:3.2,height:7,fill:'#9A2F2A'},trama);
 /* il mare: più chiaro al centro, più fondo ai bordi; lungo le coste tre aloni chiari, come le linee d'acqua delle carte incise */
@@ -548,7 +553,43 @@ function fermaRegia(){
   if(bordo[0]!==103){ bordo=[103,897,63,565]; scalaScena=1; testoMin=0; if(annoVisto!=null) mostraPopoli(annoVisto); }
   didascalia.classList.remove('viva'); document.body.classList.remove('carta-in-regia');
   stratoScena.setAttribute('class','m-scena'+(grandeSi||pocoMoto||aspetta?' viva ferma':''));
-  if(!grandeSi) svg.setAttribute('viewBox',BASE.join(' ')); else if(r) applicaVista();      // a tutto schermo si torna alla vista di chi guarda
+  if(LIEVE){ lieveFerma(); if(!grandeSi) scriviVB(BASE.join(' ')); else if(r) applicaVista(); }      // ?carta=lieve: via la trasformazione, e il viewBox si riscrive solo se cambia
+  else if(!grandeSi) svg.setAttribute('viewBox',BASE.join(' ')); else if(r) applicaVista();      // a tutto schermo si torna alla vista di chi guarda
+}
+/* ?carta=lieve: lo zoom della regia senza ridisegnare la carta a ogni fotogramma (riserva 1334). All'inizio di un tratto (da A a B) l'attributo viewBox prende,
+   se quello di adesso non basta, un riquadro U che contiene ciò che si vede lungo tutto il tratto; a ogni fotogramma cambia solo la trasformazione CSS dell'svg
+   (scala sempre di almeno 1, quindi senza bordi vuoti), che la scheda grafica compone senza ridisegnare; a fine tratto il viewBox è B e la trasformazione sparisce. */
+var lieve={chiave:null,u:null,L:0,H:0,aperto:false,fatto:false,B:null,tB:'',rifatti:0};
+function vistoDi(v,L,H){ var s=Math.max(L/v[2],H/v[3]), w=L/s, h=H/s; return [v[0]+v[2]/2-w/2,v[1]+v[3]/2-h/2,w,h,s]; }      // la parte di un viewBox che si vede in una scatola L x H (preserveAspectRatio slice), e i pixel per unità
+function dentroVisto(a,b){ var m=.3; return a[0]>=b[0]-m && a[1]>=b[1]-m && a[0]+a[2]<=b[0]+b[2]+m && a[1]+a[3]<=b[1]+b[3]+m; }      // il riquadro a sta dentro b, con un margine di 0,3 unità
+function scriviVB(t){ if(svg.getAttribute('viewBox')!==t) svg.setAttribute('viewBox',t); }      // lo stesso testo non si riscrive
+function testoVB(v,c){ return v.map(function(x){ return x.toFixed(c); }).join(' '); }
+function lieveTogli(){ if(!lieve.aperto) return; lieve.aperto=false; svg.style.transform=''; svg.style.transformOrigin=''; svg.style.willChange=''; }      // senza will-change alla fine il browser non tiene uno strato per sempre
+function lieveFerma(){ lieveTogli(); lieve.chiave=null; lieve.u=null; lieve.fatto=false; }
+function lieveTratto(A,B,tB){
+  var rc=rettoSvg(), L=rc.width, H=rc.height; lieve.L=L; lieve.H=H; lieve.u=null; if(!(L>0&&H>0)) return;      // carta nascosta: si scrive il viewBox come prima (lieveMostra)
+  var viste=[0,.25,.5,.75,1].map(function(k){ return vistoDi([0,1,2,3].map(function(j){ return A[j]+(B[j]-A[j])*k; }),L,H); });
+  function basta(v){ var vv=vistoDi(v,L,H); return viste.every(function(q){ return dentroVisto(q,vv); }); }
+  var ora=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);
+  if(ora.length===4 && ora.every(isFinite) && ora[2]>0 && ora[3]>0 && basta(ora)){ lieve.u=ora; return; }      // il disegno di adesso contiene tutto il tratto: nulla da ridisegnare (lo zoom che si avvicina)
+  if(basta(B)){ scriviVB(tB); lieve.u=tB.split(/[ ,]+/).map(Number); return; }      // l'arrivo contiene tutto (la carta si allontana): si disegna subito l'arrivo, che a fine tratto non cambia
+  var x0=1e9, y0=1e9, x1=-1e9, y1=-1e9; viste.forEach(function(q){ x0=Math.min(x0,q[0]); y0=Math.min(y0,q[1]); x1=Math.max(x1,q[0]+q[2]); y1=Math.max(y1,q[1]+q[3]); });
+  var w=x1-x0+1, h=y1-y0+1, q=L/H; if(w/h<q) w=h*q; else h=w/q;      // il riquadro che racchiude le parti viste, allargato al rapporto della scatola
+  var t=testoVB([(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h],2); scriviVB(t); lieve.u=t.split(' ').map(Number);
+}
+function lieveMostra(V){
+  if(!lieve.u){ lieveTogli(); scriviVB(testoVB(V,1)); return; }      // senza misure si fa come prima
+  var L=lieve.L, H=lieve.H, vv=vistoDi(V,L,H), vu=vistoDi(lieve.u,L,H);
+  if(!dentroVisto(vv,vu)){ lieve.rifatti++; lieveTratto(V,lieve.B,lieve.tB); if(!lieve.u){ lieveTogli(); scriviVB(testoVB(V,1)); return; } L=lieve.L; H=lieve.H; vv=vistoDi(V,L,H); vu=vistoDi(lieve.u,L,H); }      // per prudenza: se la vista esce dal disegno, U si rifà da qui
+  var k=vv[4]/vu[4], tx=L/2*(1-k)+(vu[0]+vu[2]/2-vv[0]-vv[2]/2)*vv[4], ty=H/2*(1-k)+(vu[1]+vu[3]/2-vv[1]-vv[3]/2)*vv[4];      // scala e spostamento che mostrano V col disegno di U (origine in alto a sinistra)
+  if(!lieve.aperto){ if(Math.abs(k-1)<1e-4 && Math.abs(tx)<.05 && Math.abs(ty)<.05) return; lieve.aperto=true; svg.style.transformOrigin='0 0'; svg.style.willChange='transform'; }
+  svg.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+k.toFixed(5)+')';
+}
+function lievePasso(n,A,B,k,tB){      // un fotogramma della regia con ?carta=lieve; n: il tratto (foto.length per il ritorno)
+  if(lieve.chiave!==n){ lieveTogli(); lieve.chiave=n; lieve.fatto=false; lieve.B=B; lieve.tB=tB; if(k<1) lieveTratto(A,B,tB); }
+  if(lieve.fatto) return;      // fermi sull'inquadratura: nulla da scrivere
+  if(k>=1){ lieveTogli(); scriviVB(tB); lieve.fatto=true; return; }      // fine del tratto: il viewBox vero e via la trasformazione, nello stesso fotogramma
+  lieveMostra([0,1,2,3].map(function(j){ return A[j]+(B[j]-A[j])*k; }));
 }
 function riquadroLuoghi(l,massimo,minimo){      // minimo: di quante volte al più si avvicina; con minimo (i passi) anche i margini sono più stretti
   var xs=[], ys=[]; l.forEach(function(q){ var p=(G.luoghi||{})[q[0]]||G.citta[q[0]]; if(p){ xs.push(Math.max(8,Math.min(G.w-8,p.x))); ys.push(Math.max(8,Math.min(G.h-8,p.y))); } });
@@ -558,13 +599,13 @@ function riquadroLuoghi(l,massimo,minimo){      // minimo: di quante volte al pi
   if(w>BASE[2]*(massimo||.8)) return null;
   return [Math.max(0,Math.min(G.w-w,(x0+x1)/2-w/2)), Math.max(0,Math.min(G.h-h,(y0+y1)/2-h/2)), w, h];
 }
-function testoDi(a){ var w=svg.getBoundingClientRect().width; return w>0?11.5/11*a[2]/w:0; }      // 11,5 pixel sullo schermo con quell'inquadratura
+function testoDi(a){ var w=rettoSvg().width; return w>0?11.5/11*a[2]/w:0; }      // 11,5 pixel sullo schermo con quell'inquadratura
 function scalaDi(a){ return Math.min(1,Math.pow(a[2]/BASE[2],.35)); }
 function fondoDi(l){ var y=-1e9; l.forEach(function(q){ var p=puntoDi(q[0]); if(p) y=Math.max(y,Math.min(G.h-8,p[1])); }); return y; }      // il punto più basso della scena
 function capiDi(sc){ var capi=[]; sc.forEach(function(e){ if(e[0]==='marcia'||e[0]==='mare') e[2].forEach(function(q){ capi.push([q]); }); else capi.push([e[1]]); }); return capi; }
 /* a tutto schermo il riquadro della carta ha un altro rapporto: la finestra della regia lo prende, restando dentro il disegno */
 function suSchermo(a){
-  if(!grandeSi) return a; var rc=svg.getBoundingClientRect(), q=rc.width/(rc.height||1); if(!(q>0)) return a;
+  if(!grandeSi) return a; var rc=rettoSvg(), q=rc.width/(rc.height||1); if(!(q>0)) return a;
   var w=a[2], h=a[3]; if(w/h>q) h=w/q; else w=h*q; if(w>G.w){ w=G.w; h=w/q; } if(h>G.h){ h=G.h; w=h*q; }
   var cx=a[0]+a[2]/2, cy=a[1]+a[3]/2; return [Math.max(0,Math.min(G.w-w,cx-w/2)),Math.max(0,Math.min(G.h-h,cy-h/2)),w,h];
 }
@@ -595,11 +636,12 @@ function avviaRegia(l,sc,da,forza){
   if(annoVisto!=null) mostraPopoli(annoVisto);      // con il bordo vero della carta si rifanno scena, nomi e cartellini
   foto.forEach(function(f){ f.a=suSchermo(f.a); f.ferma=f.i!=null?Math.min(7500,2800+passi[f.i].t.length*22):sc&&sc.length?4500:3200; });
   var vb=(svg.getAttribute('viewBox')||BASE.join(' ')).split(/[ ,]+/).map(Number), r=regia={t0:0,rf:0,n:-1,da:vb,foto:foto,fine:false}, ENTRA=900, ESCE=900;
+  if(LIEVE) r.daTesto=svg.getAttribute('viewBox')||BASE.join(' ');      // il ritorno riscrive lo stesso testo: fermaRegia poi non lo cambia
   function inizia(n){
     var f=foto[n]; r.n=n; scriviDidascalia(f); didascalia.classList.add('viva'); document.body.classList.add('carta-in-regia');      // a tutto schermo, sulla carta larga, la riga dei luoghi in alto si nasconde
     /* la didascalia copre il fondo della carta: l'inquadratura scende di metà della sua altezza, così la scena sta nella parte libera (al più 55 unità: il margine del riquadro è di 65 unità per lato nei passi, 85 altrove) */
     var sotto=grandeSi&&window.innerWidth<=640?comandi.offsetHeight+8:0;      // in piedi, a tutto schermo, la didascalia in alto scende sotto i comandi (css/carta.css): la fascia coperta è più alta
-    var hs=svg.getBoundingClientRect().height, c=hs>0?Math.min(.45,(didascalia.offsetHeight+12+sotto)/hs):0; var sp=Math.min(55,c*f.a[3]/2), y0=Math.max(0,Math.min(G.h-f.a[3],f.a[1]+sp)), alto=c>0 && f.y1>y0+f.a[3]*(1-c)-30;      // anche così la scena finirebbe sotto la didascalia (la costa d'Africa), o ci starebbe a meno di 30 unità, che servono al nome sotto la freccia: la didascalia va in alto
+    var hs=rettoSvg().height, c=hs>0?Math.min(.45,(didascalia.offsetHeight+12+sotto)/hs):0; var sp=Math.min(55,c*f.a[3]/2), y0=Math.max(0,Math.min(G.h-f.a[3],f.a[1]+sp)), alto=c>0 && f.y1>y0+f.a[3]*(1-c)-30;      // anche così la scena finirebbe sotto la didascalia (la costa d'Africa), o ci starebbe a meno di 30 unità, che servono al nome sotto la freccia: la didascalia va in alto
     didascalia.classList.toggle('in-alto',alto); if(c>0) f.a=[f.a[0],alto?Math.max(0,Math.min(G.h-f.a[3],f.a[1]-sp)):y0,f.a[2],f.a[3]];
     var sn=scalaDi(f.a), tm=testoDi(f.a); if(Math.abs(sn-scalaScena)>.02 || Math.abs(tm-testoMin)>.02){ scalaScena=sn; testoMin=tm; if(annoVisto!=null) mostraPopoli(annoVisto); svg.getBoundingClientRect(); }      // ridisegnata col passo di prima: il nuovo poi si traccia
     if(f.i!=null){ segnalaPasso(f.i); svg.classList.add('in-passi'); passoOra=f.i; classiPassi(f.i); segnaPasso(f.i); coloraRegioni(statiPasso(f.i)); ricolorata=true; }
@@ -620,7 +662,8 @@ function avviaRegia(l,sc,da,forza){
       if(u>=ESCE){ fermaRegia(); return; }
     }
     k=k*k*(3-2*k);
-    svg.setAttribute('viewBox',[0,1,2,3].map(function(j){ return (A[j]+(B[j]-A[j])*k).toFixed(1); }).join(' '));
+    if(LIEVE) lievePasso(n,A,B,k,n<foto.length?testoVB(B,1):r.daTesto);      // ?carta=lieve: il viewBox solo a inizio e fine tratto, in mezzo la trasformazione
+    else svg.setAttribute('viewBox',[0,1,2,3].map(function(j){ return (A[j]+(B[j]-A[j])*k).toFixed(1); }).join(' '));
     r.rf=requestAnimationFrame(passo);
   }
   r.rf=requestAnimationFrame(passo);
@@ -893,7 +936,7 @@ svg.addEventListener('click',function(e){
 /* Su Safari per iPhone, scorrendo, la barra degli indirizzi entra ed esce e la finestra cambia di continuo la sola altezza: in pagina le legende non dipendono
    dall'altezza, quindi non si rimisurano (prima ogni volta si rifacevano tutte, una per tappa, e la pagina poteva dare scatti mentre si legge). A tutto schermo sì. */
 /* riappare: sul telefono la carta torna visibile dopo essere stata nascosta dalla scheda «Roma»; va ridisegnata, perché da nascosta i cartellini si misurano su una larghezza zero (24 novembre 2026) */
-var attesa=0, largPrima=window.innerWidth, svgPrima=1; window.addEventListener('resize',function(){ var w=window.innerWidth, soloAltezza=w===largPrima, ls=svg.getBoundingClientRect().width, riappare=ls>0&&!svgPrima; largPrima=w; svgPrima=ls; if(grandeSi && regia) fermaRegia(); adatta(); if(soloAltezza && !grandeSi && !riappare) return; clearTimeout(attesa); attesa=setTimeout(function(){ spazioLegende(); if(ultimo&&ultimo[1]!=null) mostraPopoli(ultimo[1]); segnaFuori(); },200); });
+var attesa=0, largPrima=window.innerWidth, svgPrima=1; window.addEventListener('resize',function(){ var w=window.innerWidth, soloAltezza=w===largPrima, ls=rettoSvg().width, riappare=ls>0&&!svgPrima; largPrima=w; svgPrima=ls; if(grandeSi && regia) fermaRegia(); if(LIEVE && regia) lieve.chiave=null; adatta(); if(soloAltezza && !grandeSi && !riappare) return; clearTimeout(attesa); attesa=setTimeout(function(){ spazioLegende(); if(ultimo&&ultimo[1]!=null) mostraPopoli(ultimo[1]); segnaFuori(); },200); });
 spazioLegende();
 
 /* A tutto schermo la carta riempie la finestra e si può ingrandire e trascinare (rotella, due dita, i bottoni + e −). La finestra sulla carta (viewBox) prende
@@ -904,7 +947,7 @@ function larghezzaVista(){ return !grandeSi?BASE[2]:(vista.alto?BASE[2]:vista.w)
 /* La larghezza della carta sullo schermo. A tutto schermo la decide adatta() e non cambia ingrandendo o trascinando: si misura una volta sola (24 novembre 2026).
    Misurarla dopo ogni cambio del viewBox costringeva il browser a rifare subito l'impaginazione di tutte le scritte (20 ms a ogni scatto della rotella) */
 var largoSvg=0;
-function larghezzaSvg(){ if(!grandeSi) return svg.getBoundingClientRect().width; if(!largoSvg) largoSvg=svg.getBoundingClientRect().width; return largoSvg; }
+function larghezzaSvg(){ if(!grandeSi) return rettoSvg().width; if(!largoSvg) largoSvg=rettoSvg().width; return largoSvg;}
 function applicaVista(){
   if(!grandeSi){ svg.setAttribute('viewBox',BASE.join(' ')); return; }
   if(vista.k<=1.001){ vista.k=1; vista.cx=500; vista.cy=314; }      // tornati all'ingrandimento 1 si rivede la carta intera, centrata come sempre: non resta spostata verso il punto che si stava guardando
@@ -985,7 +1028,7 @@ function unita(){ return larghezzaVista()/(larghezzaSvg()||1); }      // unità 
 function zoomSu(f,px,py){
   if(regia) fermaRegia(); vista.libera=false;
   var k0=vista.k, k1=Math.max(1,Math.min(6,k0*f)); if(k1===k0) return;
-  if(px!=null){ var r=svg.getBoundingClientRect(), u=unita(); vista.cx+=(px-r.left-r.width/2)*u*(1-k0/k1); vista.cy+=(py-r.top-r.height/2)*u*(1-k0/k1); }      // resta fermo il punto sotto il cursore
+  if(px!=null){ var r=rettoSvg(), u=unita(); vista.cx+=(px-r.left-r.width/2)*u*(1-k0/k1); vista.cy+=(py-r.top-r.height/2)*u*(1-k0/k1); }      // resta fermo il punto sotto il cursore
   vista.k=k1; applicaVista();
 }
 var dita={}, presa=null;
@@ -1044,7 +1087,7 @@ function miniatura(){
 var bFuori=document.createElement('button'); bFuori.type='button'; bFuori.className='m-fuori'; bFuori.hidden=true; ospite.appendChild(bFuori);
 var fuoriFermo=false, fuoriLato='est';
 function visibile(){      // la parte del disegno che si vede davvero: sul telefono il riquadro è più alto e la carta si taglia ai lati (preserveAspectRatio slice)
-  var rc=svg.getBoundingClientRect(), q=rc.width/(rc.height||1), b=BASE.slice(); if(!(q>0)) return b;
+  var rc=rettoSvg(), q=rc.width/(rc.height||1), b=BASE.slice(); if(!(q>0)) return b;
   if(q<b[2]/b[3]){ var w=b[3]*q; b[0]+=(b[2]-w)/2; b[2]=w; } else { var h=b[2]/q; b[1]+=(b[3]-h)/2; b[3]=h; }
   return b;
 }
@@ -1088,7 +1131,7 @@ window.RM_mappa={
      aspetta js/pagina.js: mentre la città si costruisce il browser disegna pochi fotogrammi e lo zoom andrebbe a scatti. Quando js/pagina.js chiede la stessa tappa
      (gli stessi dati, non una copia) e il disegno ha ancora le stesse misure, la carta non si rifà: parte solo la regia rimandata. Altrimenti si ridisegna tutto, come prima. */
   mostra:function(stati,anno,luoghi,scena,passi,anticipa){
-    if(anticipo){ var a=anticipo, ra=svg.getBoundingClientRect(); anticipo=null;
+    if(anticipo){ var a=anticipo, ra=rettoSvg(); anticipo=null;
       if(!anticipa && a.dati[0]===stati && a.dati[1]===anno && a.dati[2]===luoghi && a.dati[3]===scena && a.dati[4]===passi && Math.abs(ra.width-a.w)<.5 && Math.abs(ra.height-a.h)<.5){ if(a.regia && !regia) avviaRegia(luoghi,scenaOra); return; } }
     if(anno!=null){ fermaRegia(); if(anno!==annoVisto) chiudiDid(false); /* tappa nuova: la didascalia chiusa ricompare */ annoVisto=anno; scriviLuoghi(luoghi); scenaOra=scena||null; passiOra=passi&&passi.length?passi:null; statiTappa=stati; faiBarra(); }      // la scena va saputa prima dei cartellini: mostraPopoli la disegna e la fa evitare
     if(anno!=null && scritte.costantinopoli){ var nc=anno<330?'Bisanzio':G.citta.costantinopoli.nome; if(scritte.costantinopoli.textContent!==nc) scritte.costantinopoli.textContent=nc; }      // prima di piazzare i nomi: Bisanzio è più corto
@@ -1101,7 +1144,7 @@ window.RM_mappa={
     if(!ricolorata) coloraRegioni(stati);      // durante un passo che ricolora (Arabi del 711) i colori restano quelli del passo
     applicaFuoco(); nascondiChi();      // la voce accesa in legenda resta accesa da una tappa all'altra, finché c'è
     if(anno!=null) segnaFuori();
-    if(anticipa && anno!=null){ var rb=svg.getBoundingClientRect(); anticipo={dati:[stati,anno,luoghi,scena,passi],w:rb.width,h:rb.height,regia:rimanda}; }
+    if(anticipa && anno!=null){ var rb=rettoSvg(); anticipo={dati:[stati,anno,luoghi,scena,passi],w:rb.width,h:rb.height,regia:rimanda}; }
   },
   /* quota dell'Occidente governata da Roma, pesata per regione: federati e contesi valgono metà, ma solo finché c'è un governo romano d'Occidente (fino al 480, quando muore Giulio Nepote
      in Dalmazia). Dopo, una regione contesa lo è fra altri (Goti e Costantinopoli, Visigoti e Arabi, Bizantini e Saraceni) e non conta: prima del 22 novembre 2026 la spia dava il 9% nel 711 */
