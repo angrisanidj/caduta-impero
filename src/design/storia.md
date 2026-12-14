@@ -791,3 +791,10 @@ Richiesta dell'utente: «Mi rivedi per bene San Pietro all'inizio? Possibile ci 
 - NOME: `andreapietro` è «Mausoleo rotondo (Sant'Andrea)». REGIONI: `necropolitrionfale` nella XIV.
 - FACCE ROVESCIATE: sonda nuova `src/prove/g1331/giu.js` (per voce, quota e posto delle facce in giù scoperte) e `giu2.js` (i vertici, per trovare la riga). Girati: Emilia, Ludus Magnus, ali d'Ottavia, Hecatostylum, tettoia di Pompeo, Nerone, piazza di Traiano, Santo Stefano Rotondo, stadio di Caracalla, Castrense (`tratto` e pedate: dall'anello interno all'esterno). Dopo il primo giro di collaudo: `facce.monumenti` +3 (viali degli horti, rimessi in giù: riserva 673; ali d'Ottavia, colmo abbassato di 3,5 cm).
 - NON FATTO: viali degli horti, un piano di Caracalla, un pavimento di Diocleziano, Nerva ed Emporio (1314), case a istanze.
+
+## 14 dicembre 2026, pomeriggio: Colosseo tardo meno verde, clic sui sepolcri, crash cercato e non riprodotto (riserve 1333-1334, scheda 201)
+
+- VERDE: `MISURA_V` dà la dose della coltre verde dello shader per voce (`colosseo` 0,3, `circo` 0,6). La stessa tabella, col nome `MISURA`, decideva anche quanti alberi, cespugli ed edera crescono (`crescita`): abbassandola sparivano gli alberi. Ora `crescita` legge prima `MISURA_ALB` (`colosseo` 0,85, `circo` 1). REGOLA: chi cambia `MISURA_V` per una voce guarda se vuole cambiare anche gli alberi; se no, scrive il valore di prima in `MISURA_ALB`.
+- CLIC: una voce senza nome si apre registrandola in `RM.cliccabili` con l'`id` della scheda da aprire (come la casa di Sallustio): fatto per `sepolcricirco`, che apre `circonerone`.
+- CRASH: strumento `src/prove/ottim/misura2.mjs` (deve stare in `src/prove/ottim`, accanto a `registra.js`): `FINESTRA=2560,1440 ATTESA=5000 GRANDE=1 node src/prove/ottim/misura2.mjs memoria pc massima 301,7,53,0,53…` (dopo il primo, i numeri sono indici di tappa: 7 è il 301, 53 l'800). In 85 passaggi nessuna crescita e nessun contesto perso. La finestra senza testa non supera 1280 x 800.
+- VIALI DEGLI HORTI: non toccati (riserva 673 aperta).

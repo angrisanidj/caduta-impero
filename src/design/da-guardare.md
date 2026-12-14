@@ -1644,3 +1644,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: al Vaticano i sepolcri a sud della rotonda sono interi fino al 320 e solo dopo vanno in rovina; i tetti bassi della basilica Emilia, del Ludus, delle ali d'Ottavia, dei portici della piazza di Traiano e di Santo Stefano prendono il sole invece di restare scuri; al Castrense cima e gradinate illuminate.
 - **Non a posto**: i viali degli horti restano scuri (faccia in giù: girati, il collaudo li boccia); un piano alto di Caracalla e un pavimento di Diocleziano non corretti; Foro di Nerva ed Emporio non toccati; i sepolcri del Vaticano restano ruderi fino all'852 senza fonte.
 - **Non guardato**: Ludus, Santo Stefano, Traiano, Nerone, Ottavia e stadio di Caracalla da vicino; notte; telefono vero.
+
+## 201. Colosseo tardo meno verde; clic sui sepolcri del Vaticano; crash non riprodotto (14 dicembre, riserve 1333 e 1334)
+
+- **Dove**: il Colosseo e il circo Massimo nel 600, 800 e 852, dall'alto e sull'iPhone; il Vaticano nel 300 (clic su un sepolcro a sud della rotonda).
+- **Che cosa guardare**: al Colosseo la pietra si legge, il verde è a chiazze, gli alberi nell'arena sono quelli di prima; la cavea del circo Massimo è meno verde; il clic su un sepolcro apre la scheda del circo di Gaio e Nerone.
+- **Non a posto**: alberi a facce piatte; arena del Colosseo ancora un prato scuro; scelta di resa senza fonte.
+- **Crash al PC**: non riprodotto in 85 passaggi fra età imperiale e 800 a «massima». Da dire: che cosa si vede al crash, con quale browser, se a tutto schermo, dopo quanti passaggi.
