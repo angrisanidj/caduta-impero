@@ -1651,3 +1651,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: al Colosseo la pietra si legge, il verde è a chiazze, gli alberi nell'arena sono quelli di prima; la cavea del circo Massimo è meno verde; il clic su un sepolcro apre la scheda del circo di Gaio e Nerone.
 - **Non a posto**: alberi a facce piatte; arena del Colosseo ancora un prato scuro; scelta di resa senza fonte.
 - **Crash al PC**: non riprodotto in 145 passaggi fra età imperiale e 800 a «massima», anche a tutto schermo e con cambi rapidi. Ora, se la scheda grafica toglie il contesto, sopra la scena compare un avviso col bottone «Ricarica» (a qualità alta se eri a «massima»). **Da dire la prossima volta che succede**: compare l'avviso o la scena è nera senza avviso? Con quale browser e su che schermo?
+
+## 202. Crash sul portatile: prova `?tamponi=fermi` (14 dicembre, riserva 1334)
+
+- **Che cosa è cambiato**: solo con `?tamponi=fermi` nell'indirizzo, le tombe lungo le vie non buttano e non rifanno più i loro dati sulla scheda grafica a ogni passo del viaggio fra gli anni: li riscrivono al posto. L'immagine è la stessa.
+- **Da provare sul portatile con la grafica Intel**: `https://angrisanidj.github.io/caduta-impero/?tamponi=fermi`, tutto schermo, qualità come al solito, avanti e indietro fra età imperiale e 800 come quando cadeva. Prima riavviare Chrome (dopo tre cadute non dà più la grafica).
+- **Che cosa dire**: cade ancora o no, e dopo quanti passaggi rispetto a prima.
+- **Non a posto**: non si sa se è questa la causa; resta un fotogramma per viaggio che riscrive 10,5 MB; il testo «non è disponibile su questo dispositivo» è fuorviante dopo una caduta.

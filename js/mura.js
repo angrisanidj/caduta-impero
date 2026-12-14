@@ -1115,14 +1115,17 @@ var modTombe=(function(){
   ];
   var KIT={};
   function kit(ricca){ if(KIT[ricca]) return KIT[ricca]; var K=[]; FORME.forEach(function(f){ var B=new RM.Costruttore(); f(B,ricca); K.push({p:B.pos.slice(),n:B.nor.slice(),c:B.col.slice(),t:B.tip.slice()}); }); return KIT[ricca]=K; }
-  function costruisci(ricca,k){ var K=kit(ricca), sp=.45*RM.sfuma(550,800,k), nv=0, j=0; lista.forEach(function(o){ nv+=K[o.ti].p.length/3; });
-    var P3=new Float32Array(nv*3), N3=new Float32Array(nv*3), C3=new Float32Array(nv*3), T1=new Float32Array(nv), c=new THREE.Color();
+  var TAMPONI_FERMI=/[?&]tamponi=fermi/.test(location.search);      // PROVA (riserva 1334): lo spoglio riscrive i vertici dentro la geometria che c'è, senza cancellare e ricreare i tamponi della scheda grafica a ogni passo di 25 anni
+  function costruisci(ricca,k,vecchia){ var K=kit(ricca), sp=.45*RM.sfuma(550,800,k), nv=0, j=0; lista.forEach(function(o){ nv+=K[o.ti].p.length/3; });
+    var riuso=!!(vecchia && vecchia.attributes.position && vecchia.attributes.position.count===nv), A=riuso?vecchia.attributes:null;
+    var P3=riuso?A.position.array:new Float32Array(nv*3), N3=riuso?A.normal.array:new Float32Array(nv*3), C3=riuso?A.color.array:new Float32Array(nv*3), T1=riuso?A.tipo.array:new Float32Array(nv), c=new THREE.Color();
     lista.forEach(function(o){ var q=K[o.ti], giu=k>=550&&o.sp<sp, sy=o.h*(giu?.5:1), ca=Math.cos(o.ry), sa=Math.sin(o.ry);
       c.copy(TINTE[o.t<.5?0:o.t<.8?1:2]); if(giu) c.multiply(SPOGLIA);
       for(var i=0;i<q.p.length;i+=3,j++){ var x=q.p[i]*o.w, y=q.p[i+1]*sy, z=q.p[i+2]*o.d, nx=q.n[i]/o.w, ny=q.n[i+1]/sy, nz=q.n[i+2]/o.d, L=Math.hypot(nx,ny,nz)||1;
         P3[j*3]=o.x+x*ca+z*sa; P3[j*3+1]=o.y+y; P3[j*3+2]=o.z-x*sa+z*ca;
         N3[j*3]=(nx*ca+nz*sa)/L; N3[j*3+1]=ny/L; N3[j*3+2]=(-nx*sa+nz*ca)/L;
         C3[j*3]=q.c[i]*c.r; C3[j*3+1]=q.c[i+1]*c.g; C3[j*3+2]=q.c[i+2]*c.b; T1[j]=q.t[i/3]; } });
+    if(riuso){ A.position.needsUpdate=A.normal.needsUpdate=A.color.needsUpdate=true; vecchia.computeBoundingSphere(); return vecchia; }
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P3,3)); g.setAttribute('normal',new THREE.BufferAttribute(N3,3)); g.setAttribute('color',new THREE.BufferAttribute(C3,3)); g.setAttribute('tipo',new THREE.BufferAttribute(T1,1));
     g.computeBoundingSphere(); return g; }
   /* le vie: indice in RM_TOPO.strade, il tratto [da, a] in unità lungo la via misurate dalla porta (negativo = dentro), e dentro le mura il punto da cui comincia */
@@ -1172,7 +1175,7 @@ var modTombe=(function(){
   return function(anno){
     if(!lista) prepara();
     var k=anno<550?0:Math.floor(Math.min(anno,800)/25)*25; if(k===ultimo) return; ultimo=k;      // lo spoglio va a passi di 25 anni: la maglia si riscrive al più undici volte fra il 550 e l'800
-    var nuova=costruisci(RM.QUALITA.tombe[RM.q],k); m.geometry.dispose(); m.geometry=nuova; };
+    var nuova=costruisci(RM.QUALITA.tombe[RM.q],k,TAMPONI_FERMI?m.geometry:null); if(nuova!==m.geometry){ m.geometry.dispose(); m.geometry=nuova; } };
 })();
 RM.moduli.push(modTombe);
 
