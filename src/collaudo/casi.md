@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 14/12/26, 11:11 (commit de6c437). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 14/12/26, 11:33 (commit 13c54b8). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -237,7 +237,7 @@ Casi per anno: 235 71, 300 71, 410 75, 550 75, 800 81, 852 85
 72. Circo di Gaio e Nerone: sepolto di 301 cm — quanto 201 — x -2618.5, z -1012.5 — Circo di Gaio e Nerone — tutti gli anni
 73. Residenze di papa Simmaco: sepolto di 293 cm — quanto 193 — x -2490.6, z -1030.5 — Mura leonine — 550, 800, 852
 74. Necropoli del Vaticano: sepolto di 300 cm — quanto 200 — x -2645.7, z -1076.9 — San Pietro — 235, 300
-75. Rotonda di Sant'Andrea: sepolto di 276 cm — quanto 176 — x -2618.9, z -1006.6 — Circo di Gaio e Nerone — 410, 550, 800, 852
+75. Mausoleo rotondo (Sant'Andrea): sepolto di 276 cm — quanto 176 — x -2618.9, z -1006.6 — Circo di Gaio e Nerone — 410, 550, 800, 852
 76. Teatro di Marcello: sepolto di 167 cm — quanto 67 — x -463, z 51.6 — Teatro di Marcello — tutti gli anni
 77. Tempio di Ercole Vincitore: sepolto di 170 cm — quanto 70 — x -367.7, z 413 — Tempio di Ercole Vincitore — tutti gli anni
 78. fangocirco, senza nome a (0, 710), Circo Massimo (come: circo): sospeso di 85 cm — quanto 85 — x 231.6, z 863.8 — Settizodio (85 m) — 800, 852
@@ -305,7 +305,7 @@ monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una grigl
 
 Casi per anno: 235 21, 300 21, 410 23, 550 21, 800 20, 852 21
 
-1. Basilica Emilia (dentro di sé): 89 punti — quanto 89 — x 17.5, z -26.6 — Fori — 410
+1. Basilica Emilia (dentro di sé): 116 punti — quanto 116 — x 17.5, z -26.6 — Fori — 410
 2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
 3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
 4. Domus Tiberiana (dentro di sé): 5 punti — quanto 5 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 235, 300, 410, 550
