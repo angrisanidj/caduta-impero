@@ -554,7 +554,7 @@ function scenaMarcello(B,o,col,Sh){
     B.vano(xp,hp,zf+.01,1,0,.32,.9,false); B.vano(xp,0,zp-.01,-1,0,.32,.9,false); });
   var zc=zp+.1, yt=hc+.12;                                                                                                              // la porticus post scaenam: colonne sul filo della platea, architrave, tetto a una falda verso la parete
   B.colonne(-h+.15,zc,h-.15,zc,q.nPortico,hc,.05,0).scatola(q.L-.2,.12,.2,0,hc,zc,P.marmo);
-  var t0=[-h,yt,zc-.12], t1=[h,yt,zc-.12], t2=[h,yt+.35,zb], t3=[-h,yt+.35,zb]; B.quad(t0,t1,t2,t3,P.coppi).quad(t3,t2,t1,t0,P.coppi);
+  var t0=[-h,yt,zc-.12], t1=[h,yt,zc-.12], t2=[h,yt+.35,zb], t3=[-h,yt+.35,zb]; B.quad(t3,t2,t1,t0,P.coppi);
   var pw=q.prop[0], pz=q.prop[1], hq=hc*1.15, pm=(zp+pz)/2, pd=zp-pz;                                                                   // il propileo esastilo, in mezzo al portico
   B.colonne(-pw/2+.1,pz+.05,pw/2-.1,pz+.05,6,hq,.06,0);
   [-1,1].forEach(function(s){ B.scatola(.1,hq,pd,s*pw/2,0,pm,col); });
@@ -3302,7 +3302,7 @@ var M=[
     function an(rx,quanti){ return RM.ellisse(rx,rx-1.6,quanti||nc); }
     /* facciata: tre ordini di arcate aperte, cornici, attico */
     for(k=0;k<n;k++) PIANI.forEach(function(q){ campata(B,e[k],e[(k+1)%n],q[0],q[1],.42,q[2],.24,P.travertino); });
-    [1.28,2.48,3.7].forEach(function(y){ var c=RM.ellisse(9.5,7.9,n); B.striscia(c,y,c,y+.12,P.marmo).striscia(c,y+.12,e,y+.12,P.marmo).striscia(e,y,c,y,P.marmo); });      // cornici, con il loro aggetto
+    [1.28,2.48,3.7].forEach(function(y){ var c=RM.ellisse(9.5,7.9,n); B.striscia(c,y,c,y+.12,P.marmo).striscia(e,y+.12,c,y+.12,P.marmo).striscia(e,y,c,y,P.marmo); });      // cornici, con il loro aggetto
     /* 3 dicembre 2026, il lastricato attorno all'anfiteatro (letto lo stesso giorno nella voce Amphitheatrum Flavium): l'edificio «stands upon a stylobate, which is raised two steps
        above a pavement of travertine. This pavement is 17.5 metres wide», e il suo orlo esterno «is marked by a row of stone cippi». Prima non c'era: la Labicana e la via verso il
        Laterano finivano sul prato. Ora finiscono sull'orlo del lastricato (src/roma/genera.mjs, campo testa). Numero dei cippi e quota sono schema; quando fu spogliato non si sa */
@@ -3313,8 +3313,8 @@ var M=[
         c=[dentro[j][0],Math.max(g(dentro[j][0],dentro[j][1]),-.2)+.03,dentro[j][1]]; d=[dentro[k][0],Math.max(g(dentro[k][0],dentro[k][1]),-.2)+.03,dentro[k][1]];
         B.quad(d,c,b,a,P.travertino); due(a,b,[b[0],b[1]-.4,b[2]],[a[0],a[1]-.4,a[2]]); if(c[1]<.06||d[1]<.06) due(d,c,[c[0],.06,c[2]],[d[0],.06,d[2]]); }
       for(k=0;k<n;k+=2) B.scatola(.05,.27,.05,cp[k][0],g(cp[k][0],cp[k][1])-.07,cp[k][1],P.travertino); })();
-    B.striscia(e,3.82,e,4.85,P.travertino).striscia(e,4.85,i,4.85,P.travertino).striscia(i,4.85,i,3.75,P.travertino).fornici(e,4.02,.34,.26,2,true,true);                     // l'attico e le sue finestre, una ogni due riquadri
-    { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,P.marmo).striscia(c2,4.87,e,4.87,P.marmo); }                                                                // il cornicione
+    B.striscia(e,3.82,e,4.85,P.travertino).striscia(i,4.85,e,4.85,P.travertino).striscia(i,4.85,i,3.75,P.travertino).fornici(e,4.02,.34,.26,2,true,true);                     // l'attico e le sue finestre, una ogni due riquadri
+    { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,P.marmo).striscia(e,4.87,c2,4.87,P.marmo); }                                                                // il cornicione
     e.forEach(function(p,q){ var ang=Math.atan2(p[0],p[1]);
       PIANI.forEach(function(l){ B.dentro(p[0]*1.004,l[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.05,.056,l[1]-l[0]-.1,5,1,true,-Math.PI/2,Math.PI).translate(0,(l[1]-l[0]-.1)/2,0),P.travertino).scatola(.15,.1,.09,0,l[1]-l[0]-.1,.02,P.travertino); }); });      // semicolonne
       B.scatola(.09,1.03,.07,p[0]*1.008,3.82,p[1]*1.008,P.travertino,ang);                                                                                                  // lesene dell'attico
@@ -3330,7 +3330,7 @@ var M=[
     [1.28,2.48].forEach(function(y){ B.striscia(wc,y,wc,y+.1,P.marmo); });
     /* la cavea, a file di sedili */
     var arena=an(4.3), podio=an(4.62), ce=arena.map(function(){ return [0,0]; });
-    B.striscia(arena,.12,ce,.12,P.sabbia).striscia(arena,.12,arena,.52,P.marmo).striscia(arena,.52,podio,.52,P.marmo);                                                        // arena, e il podio a quattro metri
+    B.striscia(ce,.12,arena,.12,P.sabbia).striscia(arena,.12,arena,.52,P.marmo).striscia(arena,.52,podio,.52,P.marmo);                                                        // arena, e il podio a quattro metri
     function gradinata(r0,r1,y0,y1,file,col){ for(j=0;j<file;j++){ var ra=r0+(r1-r0)*j/file, rb=r0+(r1-r0)*(j+1)/file, ya=y0+(y1-y0)*j/file, yb=y0+(y1-y0)*(j+1)/file; B.striscia(an(ra),ya,an(ra),yb,col).striscia(an(ra),yb,an(rb),yb,col); } }
     gradinata(4.62,6.1,.52,1.75,10,P.marmo);                                                                                                                                 // maenianum primum
     B.striscia(an(6.1),1.75,an(6.1),2.05,P.travertino); gradinata(6.1,7.5,2.05,3.35,8,P.travertino);                                                                         // il muro di cintura e il maenianum secundum
@@ -4517,7 +4517,7 @@ var M=[
     function due(a,b,c,d,col){ B.quad(a,b,c,d,col); B.quad(d,c,b,a,col); }
     /* il piazzale lastricato, dalla porta alla testata del ponte: segue la discesa della riva, con i fianchi fino a terra */
     var yA=Math.max(gs(0,4.2),0)+.05, yB=gs(0,5.755)+.05;
-    due([-.56,yA,4.2],[.56,yA,4.2],[.56,yB,5.755],[-.56,yB,5.755],P.travertino);
+    B.quad([-.56,yB,5.755],[.56,yB,5.755],[.56,yA,4.2],[-.56,yA,4.2],P.travertino);
     [-.56,.56].forEach(function(x){ due([x,yA,4.2],[x,yB,5.755],[x,yB-.4,5.755],[x,yA-.4,4.2],P.travertino); });
     due([-.56,yB,5.755],[.56,yB,5.755],[.56,yB-.4,5.755],[-.56,yB-.4,5.755],P.travertino);
     /* il recinto basso, a tratti che seguono il suolo: alto 1,5 m sul terreno, con il piede sotto terra */

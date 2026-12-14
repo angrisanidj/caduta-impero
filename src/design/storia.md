@@ -754,3 +754,10 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - ESCLUSI dal subagente come causa: regolatore a gradini, scala adattiva, `RM.leggero`, gente, fumo, sole. Provati e scartati come rimedio: `bias` ×4 (ferma la fascia ma riporta le lame di Caracalla), `polygonOffset`, `shadowSide`.
 - REGOLA: un piano orizzontale non si disegna con due facce opposte coincidenti quando il materiale è già a due facce: una delle due si fa ombra da sola e l'immagine sfarfalla quando la vista si muove di poco. Da cercare nelle altre voci (riserva 1307).
 - Riserva 1307; scheda 196.
+
+### 14 dicembre 2026, notte: FACCE DOPPIE E FACCE ROVESCIATE, diagnosi (1308) e prime sei correzioni (1309)
+
+- DIAGNOSI di un subagente Opus (`src/prove/consegne/consegna-1307-facce-doppie-diagnosi.md`, rapporto `src/prove/g1307/rapporto.md`). Due difetti diversi: la FACCIA DOPPIA (lo stesso piano due volte con normali opposte: sfarfalla col giro lento) e la FACCIA ROVESCIATA (un piano solo, in cima, con la normale in giù: col materiale a due facce si vede, ma `normalBias` gli fa leggere l'ombra 1,4 m sotto e resta sempre in ombra, fermo). La corona scura del Colosseo era la seconda: `B.striscia(P0,y0,P1,y1…)` fra due anelli alla stessa quota guarda in su solo se il primo anello è quello INTERNO.
+- CORRETTO: Colosseo (cime delle cornici, cima dell'attico, cornicione, arena), tetto del portico dietro la scena di Marcello (`scenaMarcello`), piazzale del mausoleo di Adriano. Collaudo completo senza classi peggiorate, +0 disegni; firma delle case a filo 4069921999 (tabella ricalcolata uguale).
+- REGOLA: una `striscia` orizzontale si scrive dall'anello interno all'esterno (o si controlla che la normale guardi in su); girando una faccia in su cambiano posto alberi e cespugli del verde dei ruderi, che vanno riguardati negli anni tardi.
+- RESTA (1308): le altre voci con facce rovesciate (circo Massimo, circo Variano, San Paolo…), le due doppie probabili (Nerva, Emporio), il verde del Colosseo tardo.

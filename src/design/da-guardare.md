@@ -1616,3 +1616,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: la fascia di suolo subito fuori dal muro esterno non deve più avere schegge scure che cambiano forma a ogni fotogramma.
 - **Non a posto**: negli anni tardi il Colosseo resta quasi tutto verde scuro; alberi a facce piatte; rettangolo scuro a sud-est (1296, aperta).
 - **Non provato**: iPhone vero (è la prova che conta), notte.
+
+## 197. Colosseo: la corona non più scura; tetto dietro la scena di Marcello; piazzale del mausoleo (14 dicembre notte, riserve 1308 e 1309)
+
+- **Dove**: Colosseo dall'alto nell'800 e nel 300; teatro di Marcello dall'alto nel 300, lato della scena; mausoleo di Adriano, il piazzale davanti alla porta.
+- **Che cosa guardare**: in cima al Colosseo la fascia dell'attico prende il sole invece di restare scura; il tetto del portico dietro la scena di Marcello non sfarfalla più.
+- **Non a posto**: al Colosseo gli alberi dei ruderi hanno cambiato posto (alcuni fuori, a sud-ovest e a est); il Colosseo tardo resta molto verde (scelta di resa da rivedere sulle fotografie).
+- **Non guardato**: il piazzale del mausoleo dall'alto; telefono vero; notte.
