@@ -193,7 +193,7 @@ function genteCase(anno){ if(!CC) preparaCase();
     if(med){ var nC=b.medP.case.length+(b.villa.length?Math.min(b.villa.length,Math.max(0,qVil-b.medP.case.length)):0); vuole.m=Math.min(4,1+Math.floor(nC/4)); vuole.o=g1<.6?1:0; }
     var qV=med&&b.villa.length?Math.min(b.villa.length,Math.max(0,Math.round(qVil)-b.medP.case.length)):0;
     for(k=0;k<b.cg.length;k++){ o=b.cg[k]; if(anno>=o.fino) continue;
-      if(o.k==='S'||o.k==='V'){ if(!med || (o.k==='V' && (anno<775 || o.i>=qV)) || RM.grana(n*5+o.i,o.k==='S'?521:523)>=.4) continue; }
+      if(o.k==='S'||o.k==='V'){ if(!med || (o.k==='V' && (anno<775 || o.i>=qV || (b.villa[o.i].pienaCrollo && anno>=b.villa[o.i].pienaCrollo+.25))) || RM.grana(n*5+o.i,o.k==='S'?521:523)>=.4) continue; }      // nessuno sulla scala di una casetta crollata nella piena (js/citta.js, CROLLI_PIENA)
       else { if(!(vuole[o.k]>0)) continue; vuole[o.k]--; }
       var y=o.y!=null?o.y:Math.max(b.y-.15+o.yf*Y,o.k==='c'?RM.hSuolo(o.x,o.z):-1e9);
       out.push(o.x,y,o.z,o.yaw,((n*2654435761+k*40503)>>>0)%NP0); ks.push(o.k);

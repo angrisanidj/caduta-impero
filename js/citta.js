@@ -586,6 +586,18 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
     if(dd<1 && b.fuoco==null && b.tono<1.05-dd){ b.fuoco=ev.da; b.fuocoFine=ev.da+(ev.ricostruzione?ev.ricostruzione*(.6+.8*b.sfasa):18+30*b.sfasa); }   // il Borgo dell'847 viene rifatto in pochi anni
   }); }); });
   isolati.forEach(function(b){ if(b.fronte==null) return; var v=isolati[b.daCasa]; if(v.fuoco!=null){ b.fuoco=v.fuoco; b.fuocoFine=v.fuocoFine; } });
+  /* I danni che restano dopo le piene (14 dicembre 2026; l'utente, sul fango dopo le piene: «Solo i danni», cioè quelli scritti nelle fonti; src/testi/dossier/fango-dopo-le-piene.md).
+     589, Gregorio di Tours (Storie X 1): crollano edifici antichi. Qui dieci case già lasciate e ancora in piedi, nella zona del velo d'acqua di js/eventi.js (posaPiena) dove
+     l'acqua è più alta, cadono subito a rudere invece di restare in piedi ancora qualche anno: b.pienaCrollo, letto da scriviCasa e da RM.caseIn (lo stadio in piedi finisce,
+     i muri scendono come dopo novant'anni). Se il quartiere torna abitato si ricostruisce come le altre (l'abitato e l'anno d'abbandono non cambiano).
+     791, Liber Pontificalis (vita di Adriano I, c. 95, con le parole della piena del 716): «domos evertit». Lungo la via Lata e nelle zone basse le case abitate sono casette dei
+     nuclei altomedievali: dodici casette (due per nucleo, le più vicine alla via Lata o le più basse) restano crollate fino all'852, un mucchio basso e scuro al loro posto
+     (o.pienaCrollo, letto da scriviVilla); il nucleo resta abitato. Quali case e quante è una scelta nostra, detta in pagina; i granai della Chiesa del 589 non si disegnano
+     (posto ignoto). Le case si trovano per posto (entro 30 cm): [anno, x, z] per le case, [anno, x, z, 1] per le casette. */
+  var CROLLI_PIENA=[[589,-101.95,208.17],[589,-25.68,35.42],[589,-24.38,27.61],[589,-136.89,-94.33],[589,-23.07,19.80],[589,-75.94,167.62],[589,-18.52,16.54],[589,-86.52,44.26],[589,-48.0,166.2],[589,-161.5,-75.9],
+    [791,-45.71,-115.60,1],[791,-44.97,-113.14,1],[791,-45.86,-121.49,1],[791,-45.53,-120.67,1],[791,-27.46,-36.38,1],[791,-28.33,-36.08,1],[791,-33.91,-38.34,1],[791,-33.68,-37.55,1],
+    [791,-36.01,21.67,1],[791,-35.52,22.32,1],[791,-30.23,23.29,1],[791,-30.79,22.56,1]];
+  RM.CROLLI_PIENA=CROLLI_PIENA;      // si assegnano dopo i nuclei (b.villa), più sotto: «i crolli delle piene, assegnati»
 })();
 /* ---------- le case altomedievali (27 novembre 2026) ----------
    L'utente: «le case alto medioevali non dovrebbero essere diverse da quelle dell'epoca romana?». Fonti lette: src/testi/vita-roma-fonti.md, «Le case altomedievali».
@@ -672,6 +684,13 @@ var N=RM.N_ISOLATI=isolati.length; RM.isolati=isolati;
       mondo(o,o.w,o.d,o.r); b.villa.push(o); });
   });
 })();
+/* i crolli delle piene, assegnati (14 dicembre 2026; la tabella CROLLI_PIENA, più sopra, dove si decide l'anno d'abbandono): dopo i nuclei, perché le casette esistano già */
+RM.CROLLI_PIENA.forEach(function(q){ var m=null, mb=null, dm=.3;
+  isolati.forEach(function(b){ if(b.fronte!=null) return;
+    if(!q[3]){ var d=Math.hypot(b.x-q[1],b.z-q[2]); if(d<dm){ dm=d; m=b; mb=null; } }
+    else (b.villa||[]).forEach(function(o){ var d=Math.hypot(o.x-q[1],o.z-q[2]); if(d<dm){ dm=d; m=o; mb=b; } }); });
+  if(!m){ console.warn('crolli delle piene: nessuna casa a',q[1],q[2]); return; }
+  m.pienaCrollo=q[0]; if(mb) mb.pienaVil=Math.min(mb.pienaVil||9999,q[0]); });
 
 /* ---------- trame ---------- */
 var FIN=[], rf=RM.casuale(21);
@@ -2049,10 +2068,11 @@ function scriviVilla(b,k,anno,quante){ var V=b.villa, j, o, sl, t;      // accen
     if(k<.02 || j>=quante) continue;
     var sol=o.sol && anno>=775, kk=k*RM.sfuma(j,j+1,quante);      // l'ultima casa accesa cresce con la gente: nessun salto
     d.position.set(o.x,o.y,o.z); d.rotation.set(0,o.ry,0);
-    if(o.sol && !sol) d.scale.set(.55,(.5+.1*o.h)*kk+.15+o.dh*kk,.5); else d.scale.set(o.w,o.h*kk+.15+o.dh*kk,o.d);      // prima del 775 al posto della casa a due piani una a un piano; o.dh: il pendio sotto la casetta (si veda mondo)
+    var giu=o.pienaCrollo&&anno>=o.pienaCrollo+.25?.22:1;      // casetta crollata nella piena (CROLLI_PIENA, 14 dicembre 2026): un mucchio basso al suo posto, più scuro
+    if(o.sol && !sol) d.scale.set(.55,(.5+.1*o.h)*kk+.15+o.dh*kk,.5); else d.scale.set(o.w,o.h*kk*giu+.15+o.dh*kk,o.d);      // prima del 775 al posto della casa a due piani una a un piano; o.dh: il pendio sotto la casetta (si veda mondo)
     d.updateMatrix(); t=o.sol&&!sol?2:o.t; VIL[t].setMatrixAt(sl,d.matrix);
-    VIL[t].setColorAt(sl,c.copy(bianco).multiplyScalar(.9+.32*RM.grana(Math.round(o.x*9.7)+j,Math.round(o.z*8.3)-j)));      // argilla e paglia al sole un poco più chiare dei muri di pietra (27 novembre 2026)
-    if(o.rec){ d.scale.set(.74,.3*kk+o.dh*kk,.74); d.updateMatrix(); vilRec.setMatrixAt(sl,d.matrix); vilRec.setColorAt(sl,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); } } }
+    VIL[t].setColorAt(sl,c.copy(bianco).multiplyScalar((giu<1?.62:1)*(.9+.32*RM.grana(Math.round(o.x*9.7)+j,Math.round(o.z*8.3)-j))));      // argilla e paglia al sole un poco più chiare dei muri di pietra (27 novembre 2026)
+    if(o.rec){ d.scale.set(.74,.3*kk*giu+o.dh*kk,.74); d.updateMatrix(); vilRec.setMatrixAt(sl,d.matrix); vilRec.setColorAt(sl,c.copy(bianco).multiplyScalar(.62+.16*b.tono)); } } }
 function scriviMed(b,i,k){ var Pm=b.medP, j, o, sl;      // le parti altomedievali del lotto i, alte quanto k (0 nessuna, 1 intere)
   MED[0].setMatrixAt(i,ZERO); MED[1].setMatrixAt(i,ZERO); for(j=0;j<3;j++){ MED[2].setMatrixAt(i*3+j,ZERO); MED[3].setMatrixAt(i*3+j,ZERO); }
   medRec.setMatrixAt(i,ZERO); medPoz.setMatrixAt(i,ZERO);
@@ -2674,7 +2694,7 @@ function statoCasa(b,ctx){ var anno=ctx.anno;
   S.a=a; S.arso=arso; S.da0=da0; S.dm=dm; S.eta=eta; S.med=med; S.rip=rip; S.qV=qV;
   FC[0]=a; FC[1]=arso; FC[2]=dm; FC[3]=Math.min(eta,ETAX); FC[4]=med; FC[5]=rip; FC[6]=qV; FC[7]=a>.01?ctx.bassa:-1;      // oltre i 451 anni ogni sfumatura dell'età è finita (la più lunga, altezzaRovina, a 450)
   FC[8]=b.cava&&anno>b.cava?RM.sfuma(b.cava,b.cava+120,anno):0;
-  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0)+(b.bal&&anno>=368?16:0);      // 16: i balconi tolti dal 368 (5 dicembre 2026: senza questo segno una casa abitata prima e dopo il 368 teneva il balcone dell'anno scritto per primo)
+  FC[9]=(anno>=b.medDa?1:0)+(b.ortoDal&&anno>=b.ortoDal?2:0)+(b.fuoco!=null&&anno>b.fuoco-.4?4:0)+(anno>=775&&b.villa.length?8:0)+(b.bal&&anno>=368?16:0)+(b.pienaCrollo&&anno>=b.pienaCrollo+.25?32:0)+(b.pienaVil&&anno>=b.pienaVil+.25?64:0);      // 32 e 64: i crolli delle piene (14 dicembre 2026, CROLLI_PIENA). 16: i balconi tolti dal 368 (5 dicembre 2026: senza questo segno una casa abitata prima e dopo il 368 teneva il balcone dell'anno scritto per primo)
   FC[10]=b.medRotta?Math.min(Math.max(0,anno-da0),ETAX):0; }
 function firmaUguale(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) if(FW[o+k]!==FC[k]) return false; return true; }
 function firmaScritta(i){ var o=i*FIRMA; for(var k=0;k<FIRMA;k++) FW[o+k]=FC[k]; }
@@ -2694,8 +2714,9 @@ function scriviCasa(i,ctx){
   {
     b.e0=eta; b.m0=mS; b.qv0=qV; v=b.nasce?arso:(1-a)*(1-dm);
     var sventrata=b.fuoco!=null && anno>b.fuoco-.4 && b.fuoco<=da0+.01;                       // lasciata per un incendio: niente stadio in piedi, resta subito il guscio bruciato
-    var inPiedi=!b.nasce && !sventrata && dm<.001 && v>.001 && eta<b.t2 && !(anno>=b.medDa && da0>=b.medDa); b.gv=v*RM.sfuma(15,70,eta);      // gv: quanto l'erba prende le vie attorno (aggiornaVie); stadi 1 e 2: la casa abbandonata, ancora in piedi (si veda in testa); una casa già altomedievale, lasciata, non ripassa dalla casa romana in piedi
-    crollo=b.fato===2?RM.sfuma(5,60,eta):RM.sfuma(8,95,eta); H=altezzaRovina(b,eta,anno);
+    var pienaC=b.pienaCrollo&&anno>=b.pienaCrollo+.25, eC=pienaC?Math.max(eta,95):eta;      // crollata nella piena (CROLLI_PIENA, 14 dicembre 2026): niente più stadio in piedi, i muri giù come dopo 95 anni
+    var inPiedi=!b.nasce && !sventrata && !pienaC && dm<.001 && v>.001 && eta<b.t2 && !(anno>=b.medDa && da0>=b.medDa); b.gv=v*RM.sfuma(15,70,eta);      // gv: quanto l'erba prende le vie attorno (aggiornaVie); stadi 1 e 2: la casa abbandonata, ancora in piedi (si veda in testa); una casa già altomedievale, lasciata, non ripassa dalla casa romana in piedi
+    crollo=b.fato===2?RM.sfuma(5,60,eC):RM.sfuma(8,95,eC); H=altezzaRovina(b,eta,anno);
     /* Orti e vigne (26 novembre 2026): come ipotesi solo sui lotti b.orto (circa uno su otto dentro le mura), fra i monconi che restano; attestati dall'anno della fonte (ORTI_FONTI).
        Fino al 25 novembre 2026 anche gran parte dei ruderi bassi diventava orto dopo due-tre secoli: nell'852 la città sembrava campagna (l'utente: «il resto della città era in rovina, non era scomparso»). */
     var qF=b.ortoDal && anno>=b.ortoDal && eta>15?1:0;
@@ -2723,7 +2744,7 @@ function scriviCasa(i,ctx){
     var eR=eta, vR=v, bassoM=med>0&&b.medRud&&!b.medRotta;      // la casa altomedievale dentro i muri rimasti: di una rovina vecchia (eR dall'abbandono) o della casa romana ridotta a muri bassi
     if(med>0 && b.medRud){ vR=Math.max(v,med*a); eR=b.medRotta?Math.max(0,anno-da0):80; }
     var medLasc=!b.nasce && med<.01 && anno>=b.medDa && da0>=b.medDa && !b.medRud;      // 27 novembre 2026: lasciata quando era già una casa altomedievale, bassa e d'argilla: resta un rudere basso, non quello di un'insula
-    hm=inPiedi?0:bassoM?vR*(.4+.18*b.tono):medLasc?vR*(.15+(.2+.08*b.tono)*(1-.4*RM.sfuma(0,80,eta))):vR*altezzaMuri(b,eR,anno); if(q>0) hm=Math.min(hm,hm*(1-q)+q*(.27+.05*b.tono));      // attorno a un orto i monconi si abbassano a muretti (1-2 m fuori terra)
+    hm=inPiedi?0:bassoM?vR*(.4+.18*b.tono):medLasc?vR*(.15+(.2+.08*b.tono)*(1-.4*RM.sfuma(0,80,eta))):vR*altezzaMuri(b,pienaC?Math.max(eR,95):eR,anno); if(q>0) hm=Math.min(hm,hm*(1-q)+q*(.27+.05*b.tono));      // attorno a un orto i monconi si abbassano a muretti (1-2 m fuori terra)
     /* la forma della rovina (3 dicembre 2026): le case altomedievali come prima (ruderiV); la domus bassa e larga, coi muri delle stanze e le colonne (l'altezza della forma
        sta fra 1,2 e 3,6 m sopra il suolo: i muri delle stanze da 0,3 a 3 m, le colonne 1,1-1,9 volte, cioè da 2 a 7 m, calano coi secoli); l'insula a L col suo guscio;
        le altre insulae col guscio alto (fato 0) o il rudere basso. Il quarto di giro del posto sceglie il lato che cade: col giro dispari i lati della casa si scambiano */
@@ -2839,7 +2860,7 @@ RM.caseIn=function(anno,dentro,lista){      // lista: di norma le case della cit
     if(b.fuoco!=null && anno>b.fuoco-.4){ if(anno<b.fuocoFine){ arso=RM.sfuma(b.fuoco-.4,b.fuoco,anno)*(1-RM.sfuma(b.fuocoFine-Math.min(5,(b.fuocoFine-b.fuoco)*.5),b.fuocoFine,anno)); a*=1-arso; } if(b.fuoco<da0) da0=b.fuoco; }
     var dm=b.via?RM.sfuma(b.via-3*b.sfasa-1,b.via-3*b.sfasa,anno):0; if(dm>.5) return; if(dm>0) a*=1-dm;
     if(b.nasce){ a=RM.sfuma(b.nasce-5,b.nasce,anno)*(1-arso); if(anno<b.nasce-2.5) return; }
-    var eta=Math.max(0,anno-da0), sventrata=b.fuoco!=null && anno>b.fuoco-.4 && b.fuoco<=da0+.01, inPiedi=a>.5 || (!b.nasce && !sventrata && eta<b.t2);
+    var eta=Math.max(0,anno-da0), sventrata=b.fuoco!=null && anno>b.fuoco-.4 && b.fuoco<=da0+.01, inPiedi=a>.5 || (!b.nasce && !sventrata && eta<b.t2 && !(b.pienaCrollo&&anno>=b.pienaCrollo+.25));      // crollata nella piena: rovina (CROLLI_PIENA)
     if(a>.5) r.abitate++; else if(inPiedi) r.abbandonate++; else r.rovine++;
     var med=a>.5 && anno>=b.medDa+1.5;      // abitata e già del tipo altomedievale (27 novembre 2026): non è più né domus né insula
     if(med){ r.altomedievali++; if(b.medSol) r.adueepiani++; }
