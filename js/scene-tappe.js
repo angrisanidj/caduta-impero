@@ -859,7 +859,7 @@ var assedio472=pigra('assedio472',471.6,473,function(){
   // sbarramento: barche legate di traverso al fiume sotto l'Aventino
   var curva=RM.curvaFiume, m=1e9, tm=0, q, dd; for(i=0;i<=2400;i++){ q=curva.getPoint(i/2400); dd=Math.hypot(q.x+95,q.z-112); if(dd<m){ m=dd; tm=i/2400; } }
   q=curva.getPoint(tm); var tg=curva.getTangent(tm);
-  B.dentro(q.x,-.55,q.z,Math.atan2(-tg.x,-tg.z),function(B){ for(var k=-6;k<=6;k++) B.scatola(.32,.16,.9,k*.95,0,0,P.tronco).scatola(.06,.6,.06,k*.95,.15,0,P.tronco); B.scatola(12.6,.05,.05,0,.32,0,P.tronco); });
+  B.dentro(q.x,-.55,q.z,Math.atan2(-tg.x,-tg.z),function(B){ for(var k=-6;k<=6;k++){ B.dentro(k*.95,0,0,0,function(B){ chiatta(B,.9,.32,{piccola:true,alto:.6}); }); B.scatola(.06,.655,.06,k*.95,.095,0,P.tronco); } B.scatola(12.6,.05,.05,0,.32,0,P.tronco); });      // 14 dicembre 2026: barche piccole (chiatta()) invece delle lastre; pali e fune come prima
   // la mischia su ponte Elio e davanti al mausoleo: due schiere che si scontrano
   (function(){      // lungo l'asse vero del ponte (perpendicolare al fiume) e sulla riva davanti al mausoleo
     var m2=1e9, t2=0, k, qq; for(k=0;k<=2400;k++){ qq=curva.getPoint(k/2400); var d2=Math.hypot(qq.x+157,qq.z+104); if(d2<m2){ m2=d2; t2=k/2400; } }
@@ -955,6 +955,32 @@ function carro(B,x,z,y,ry,carico){ B.dentro(x,y,z,ry,function(B){
   B.scatola(.13,.05,.22,0,.05,0,P.tronco).scatola(.015,.09,.09,-.075,0,0,P.tronco).scatola(.015,.09,.09,.075,0,0,P.tronco);
   if(carico) B.scatola(.11,.05,.17,0,.1,0,carico);
   B.scatola(.055,.08,.19,-.04,0,.3,C.cavalloC).scatola(.055,.08,.19,.04,0,.3,C.cavalloC); }); }
+/* La chiatta da fiume delle scene (14 dicembre 2026; l'utente: «Le imbarcazioni vandale andrebbero fatte meglio»): prima era una lastra con le scatole sopra.
+   Fonti in src/testi/dossier/barche-tevere.md: niente vela né remi (Procopio, Guerre V 26, 11); un albero solo, per la corda del traino (sintesi di ostia-antica.org);
+   dall'affresco della Isis Geminiana (Musei Vaticani, guardato): scafo panciuto a corsi di tavole, poppa alta col casotto del timoniere, due remi-timone, prua alta e sottile.
+   Misure, colori, proporzioni e il posto dell'albero (a un terzo dalla prua, come le chiatte della città in js/vita.js) sono uno schema.
+   Nel riferimento di B.dentro con l'origine 5 cm sotto il pelo dell'acqua (y -0,55, come le chiatte di prima): lunga L lungo z (poppa a -z, prua a +z), larga W.
+   o.piccola: barca senza albero, casotto né timoni (lo sbarramento del 472); o.alto: scala delle altezze; o.carico(B,y): il carico, posato sul ponte a quota y. Nessun rnd(). */
+function chiatta(B,L,W,o){ o=o||{}; var wl=.05, k=o.alto||1, poca=o.piccola||LEGGERA, i, j;
+  var LEGNO_S=RM.col(0x7a6148), LEGNO_SC=RM.col(0x4e3d2e), LEGNO_SF=RM.col(0x5f4a37), LEGNO_SP=RM.col(0x8f7a5c);      // legno non dipinto, come in js/vita.js (SCHEMA); qui dentro perché con ?scene=tutte il 472 si costruisce prima di questa riga
+  var T=poca?[-1,-.55,0,.55,1]:[-1,-.82,-.5,0,.5,.82,1], F=poca?[.1,.85,1,.85,.08]:[.1,.66,.95,1,.95,.62,.06], G=poca?[.22,.13,.12,.14,.25]:[.24,.17,.13,.12,.13,.17,.26];
+  var dk=wl+.045*k, S=T.map(function(t,n){ var w=F[n]*W/2, z=t*L/2, gh=G[n]*k, yk=wl-.05*k*(1-.8*Math.abs(t)), d=Math.min(dk,wl+gh-.02), lato=poca?
+      [[-.62*w,yk],[-w,wl+.01],[-.98*w,wl+gh],[-.84*w,wl+gh],[-.84*w,d]]:[[-.62*w,yk],[-w,wl+.01],[-w,wl+.45*gh],[-.995*w,wl+.62*gh],[-.98*w,wl+gh],[-.84*w,wl+gh],[-.84*w,d]];
+    return lato.concat(lato.slice().reverse().map(function(p){ return [-p[0],p[1]]; })).map(function(p){ return [p[0],p[1],z]; }); });
+  var COL=poca?[LEGNO_SC,LEGNO_S,LEGNO_SC,LEGNO_SF,LEGNO_SP,LEGNO_SF,LEGNO_SC,LEGNO_S,LEGNO_SC]:[LEGNO_SC,LEGNO_S,LEGNO_SF,LEGNO_S,LEGNO_SC,LEGNO_SF,LEGNO_SP,LEGNO_SF,LEGNO_SC,LEGNO_S,LEGNO_SF,LEGNO_S,LEGNO_SC];      // a ogni corso il suo tono: opera viva scura, fianchi, la fascia di mezzo, l'orlo, il fianco interno, il ponte
+  for(i=0;i<S.length-1;i++){ var a=S[i], b=S[i+1]; for(j=0;j<a.length-1;j++) B.quad(a[j],b[j],b[j+1],a[j+1],COL[j]); }      // il guscio, sezione per sezione
+  [S[0],S[S.length-1]].forEach(function(s){ var n=s.length, m=poca?4:6; for(j=0;j<m-1;j++) B.quad(s[j],s[j+1],s[n-2-j],s[n-1-j],LEGNO_S); });      // le due teste, chiuse sul profilo esterno
+  if(!o.piccola){
+    var gp=wl+G[G.length-1]*k, gs=wl+G[0]*k, zp=L/2, zs=-L/2;
+    B.quad([0,gp-.04,zp-.04],[0,gp+.05*k,zp+.025],[0,gp+.08*k,zp+.03],[0,gp,zp],LEGNO_SC).quad([0,gp,zp],[0,gp+.08*k,zp+.03],[0,gp+.11*k,zp+.005],[0,gp+.06*k,zp-.01],LEGNO_SC);      // la prua alta e sottile (Isis Geminiana)
+    B.quad([0,gs-.04,zs+.04],[0,gs+.04*k,zs-.03],[0,gs+.08*k,zs-.02],[0,gs,zs],LEGNO_SC);      // la poppa che si piega in su
+    B.scatola(W*.36,.075*k,.2*L/2.2,0,dk,-L/2*.74,LEGNO_SF);      // il casotto del timoniere, a poppa (Isis Geminiana)
+    B.cilindro(.013,.6*k,0,dk,L/6,LEGNO_SC,.008,4);      // l'albero della corda, senza vela (Procopio V 26, 11): a un terzo dalla prua
+    [-1,1].forEach(function(s){ var wq=F[1]*W/2+.01, P=[s*wq,wl+.24*k,-L/2*.72], Q=[s*(wq+.03),wl-.03,-L/2*1.04];
+      B.quad([P[0],P[1]+.01,P[2]],[Q[0],Q[1]+.035,Q[2]],[Q[0],Q[1]-.035,Q[2]],[P[0],P[1]-.01,P[2]],LEGNO_SC); });      // i due remi-timone, uno per fianco (Isis Geminiana)
+  }
+  if(o.carico) o.carico(B,dk);
+  return {ponte:dk, orlo:wl+G[(G.length-1)/2]*k}; }
 function vicinoAlFiume(px,pz){ var curva=RM.curvaFiume, m=1e9, tm=0, q, dd; for(var i=0;i<=2400;i++){ q=curva.getPoint(i/2400); dd=Math.hypot(q.x-px,q.z-pz); if(dd<m){ m=dd; tm=i/2400; } } return curva.getPoint(tm); }
 function maglia(B){ var g=B.maglia(RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g); return g; }
 
@@ -1111,9 +1137,11 @@ var vandali455=pigraV('vandali455',454.6,456,function(){      // dall'11 dicembr
   for(i=0;i<56;i++){ var p=via(i/56,(i%3-1)*.18); if(RM.distFiume(p.x,p.z)<6.3) continue;
     if(i%5===0) carro(B,p.x,p.z,p.y,p.ry,i%10?C.oro:P.bronzo); else uomo(B,p.x,p.z,p.y,i%7?C.folla[i%C.folla.length]:C.bianco,null,p.ry,'folla'); }
   for(i=0;i<12;i++){ var p2=via(i/12,i%2?.7:-.7); if(RM.distFiume(p2.x,p2.z)<6.3) continue; cavaliere(B,p2.x,p2.z,p2.y,p2.ry,C.cavalloB,C.grigio); }
-  var rb=Math.atan2(tg.x,tg.z);
-  [-2.6,0,2.6].forEach(function(o,j){ var bx=F.x+nr[0]*3.6+tg.x*o, bz=F.z+nr[1]*3.6+tg.z*o; B.dentro(bx,-.55,bz,rb,function(B){ B.scatola(.5,.16,2.2,0,0,0,P.tronco);
-    for(var c2=0;c2<4;c2++) B.scatola(.16,.08+.04*(c2%2),.22,(c2%2?.1:-.1),.16,-.6+c2*.4,c2%2?C.oro:P.bronzo); }); });      // le chiatte con il carico
+  var rb=Math.atan2(tg.x,tg.z), RB=4.95;      // 14 dicembre 2026: le chiatte da fiume (chiatta(), più sopra) a 49,5 m dal filo del fiume invece di 36, a 2 m dall'orlo dell'acqua, vicine a chi carica
+  [-2.6,0,2.6].forEach(function(o,j){ var bx=F.x+nr[0]*RB+tg.x*o, bz=F.z+nr[1]*RB+tg.z*o; B.dentro(bx,-.55,bz,rb,function(B){ chiatta(B,2.2,.5,{carico:function(B,y){
+    for(var c2=0;c2<4;c2++) B.scatola(.16,.08+.04*(c2%2),.22,(c2%2?.08:-.08),y,-.6+c2*.4,c2%2?C.oro:P.bronzo); }}); }); });      // le chiatte con il carico, oro e bronzo
+  var pa=[F.x+nr[0]*(RB+.24),F.z+nr[1]*(RB+.24)], pb=[F.x+nr[0]*6.25,F.z+nr[1]*6.25], yb=H(pb[0],pb[1]);
+  B.quad([pa[0]-tg.x*.035,-.38,pa[1]-tg.z*.035],[pa[0]+tg.x*.035,-.38,pa[1]+tg.z*.035],[pb[0]+tg.x*.035,yb,pb[1]+tg.z*.035],[pb[0]-tg.x*.035,yb,pb[1]-tg.z*.035],P.tronco);      // la passerella dalla chiatta di mezzo alla riva (Isis Geminiana)
   for(i=0;i<10;i++){ var xr=riva[0]-nr[0]*(.2+(i%3)*.15)+tg.x*(i-5)*.25, zr=riva[1]-nr[1]*(.2+(i%3)*.15)+tg.z*(i-5)*.25; uomo(B,xr,zr,H(xr,zr),C.grigio,null,Math.atan2(-nr[0],-nr[1])); }      // chi carica, sulla riva
   },2);
   var VR=mira(riva[0]-nr[0]*.5,riva[1]-nr[1]*.5,[F.x-nr[0]*13+tg.x*9,H(riva[0],riva[1])+9,F.z-nr[1]*13+tg.z*9]);
@@ -1228,7 +1256,7 @@ var costante663=pigraV('costante663',662.6,664,function(){      // dall'11 dicem
   for(i=0;i<16;i++){ x=cx+(rnd()-.5)*4; z=cz-5.4-rnd()*2.2; B.scatola(.24,.05+rnd()*.1,.3,x,H(x,z),z,P.bronzo,rnd()); }      // davanti al portico, che guarda a nord
   var F=vicinoAlFiume(cx,cz-6), A=[cx,cz-7], v=[F.x-A[0],F.z-A[1]], L=Math.hypot(v[0],v[1]), d=[v[0]/L,v[1]/L], rv=Math.atan2(d[0],d[1]);
   for(i=0;i<9;i++){ var s=1+i*(L-9)/9; x=A[0]+d[0]*s; z=A[1]+d[1]*s; if(RM.distFiume(x,z)<6.3) continue; carro(B,x,z,H(x,z),rv,P.bronzo); fatica(B,x-d[1]*.2,z+d[0]*.2,H(x,z),C.tunica,rv,false,false); }
-  var bx=F.x-d[0]*4.6, bz=F.z-d[1]*4.6; B.dentro(bx,-.55,bz,rv+Math.PI/2,function(B){ B.scatola(.5,.18,2.2,0,0,0,P.tronco).scatola(.04,1.1,.04,0,.18,0,P.tronco).scatola(.4,.08,.6,0,.18,.3,P.bronzo); });
+  var bx=F.x-d[0]*4.6, bz=F.z-d[1]*4.6; B.dentro(bx,-.55,bz,rv+Math.PI/2,function(B){ chiatta(B,2.2,.5,{carico:function(B,y){ B.scatola(.3,.06,.34,0,y,-.32,P.bronzo).scatola(.26,.08,.3,0,y,.06,P.bronzo); }}); });      // 14 dicembre 2026: la chiatta da fiume (chiatta()) con le tegole di bronzo
   for(i=0;i<6;i++) fatica(B,F.x-d[0]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,F.z-d[1]*(6.6+rnd()*.6)+(rnd()-.5)*1.4,H(F.x-d[0]*6.8,F.z-d[1]*6.8),C.tunica,rv,false,false);
   });
   return {g:maglia(B), da:662.6, a:664};
@@ -2310,8 +2338,14 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
   /* l'arrivo: la vista vola sul Borgo (circa due secondi), poi le navi risalgono il fiume in nove secondi; la scena (cavalieri, milizia) compare quando sono ormeggiate.
      Con meno animazioni niente viaggio: le navi sono già all'ormeggio. Dal 24 novembre 2026 è una sequenza (in testa al file): parte con la regia e il suo tempo si ferma quando la scena non si vede;
      dall'11 dicembre 2026 nasce con la scena (pigraV) */
-  var seq846=sequenza({fine:9, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']], disegna:function(t){
-    var k=t/9, e=1-Math.pow(1-k,3);
+  /* 14 dicembre 2026 (l'utente: «Segui i cavalieri che assalgono San Pietro nell'846»): dopo l'arrivo delle navi la vista segue la fila dei cavalieri (a metà strada, da est,
+     a 9,4 s) e arriva sull'atrio di San Pietro, visto da sud-ovest, con i cavalieri attorno e la milizia romana nel campo di Nerone in quadro (a 13,2 s); la scena finisce a 18,5 s. Le figure restano ferme
+     (sono fuse in una maglia); i due voli saltano se chi guarda tocca la scena o con meno animazioni, come nelle altre sequenze. Inquadrature scelte sulle catture (src/prove/gbarche). */
+  function STRETTO846(){ return (RM.camera&&RM.camera.aspect||1)<.85; }      // telefono in verticale, come in alto()
+  var seq846=sequenza({fine:18.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']],
+    azioni:[[9.4,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-220,-100],c:[-198,22,-82]}:{t:[-224,-97],c:[-205,12,-80]})); RM.volaA(v.t,v.c,2.6); }],
+      [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-243,-121],c:[-257,34,-88]}:{t:[-242,-120],c:[-262,22,-88]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // sul telefono in verticale più alte, perché atrio e milizia stiano nella metà libera dalla didascalia
+    var k=Math.min(1,t/9), e=1-Math.pow(1-k,3);
     navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); }); flotta.instanceMatrix.needsUpdate=true;
     g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
   return {g:g, da:845.6, a:847, navi:navi, posa:posa, seq:seq846};

@@ -1672,3 +1672,9 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa è cambiato**: nella Roma in 3D a tutto schermo, il bottone «▶ Guarda la scena» (e «↺ Rivedi») ora porta la vista sulla scena; prima la costruiva e la vista restava dov'era. Nel 546 parte anche la sequenza di Totila.
 - **Da guardare**: a tutto schermo, tappe del 546 (Goti a porta Asinaria, poi Trastevere) e dell'846 (flotta sul Tevere); poi 312, 476, 552, 593, 663, che erano del tutto fuori quadro.
 - **Non a posto**: dopo il clic si perde l'inquadratura scelta; sulla carta dell'Impero a tutto schermo, se la si è trascinata, la scena della tappa nuova resta ferma e non c'è bottone; telefono coricato: scena piccola sotto la didascalia.
+
+## 205. Le barche delle scene e i cavalieri dell'846 (14 dicembre 2026, riserva 1336)
+
+- **Che cosa è cambiato**: nel 455 le lastre sul Tevere sono chiatte da fiume (scafo, prua e poppa rialzate, albero senza vela, remi-timone, carico a bordo, passerella); la stessa barca sta nello sbarramento del 472 e porta le tegole nel 663. Nell'846, dopo l'arrivo delle navi, la vista segue i cavalieri fino all'atrio di San Pietro.
+- **Da guardare**: «▶ Guarda la scena» nel 455 (terza riga, il bottino alle navi), nel 472 e nel 663; nell'846 fino alla fine (18 secondi), al PC e sul telefono in piedi.
+- **Non a posto**: i cavalieri restano fermi; sul telefono milizia e cavalieri sono molto piccoli; fra i due voli dell'846 la camera gira molto; fianchi delle barche scuri visti dal fiume.
