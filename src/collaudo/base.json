@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-14T13:55:44.882Z",
- "commit": "f6d3b6e",
- "costruzione_ms": 26522,
+ "quando": "2026-12-14T14:43:09.598Z",
+ "commit": "f842b87",
+ "costruzione_ms": 27428,
  "anni": {
   "235": {
    "anno": 235,
@@ -3880,7 +3880,7 @@
      ]
     },
     "gente": {
-     "n": 91,
+     "n": 92,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7253,7 +7253,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48327
+     "figure": 48324
     },
     "dati.monumenti": {
      "n": 1,
@@ -7272,16 +7272,16 @@
     }
    },
    "tempi": {
-    "prepara": 1343,
-    "strade": 780,
-    "piani": 315,
+    "prepara": 1433,
+    "strade": 881,
+    "piani": 280,
     "acquedotti": 21,
-    "appoggio": 50,
-    "scale": 120,
-    "ingressi": 104,
-    "ingombri": 823,
-    "facce": 260,
-    "gente": 435
+    "appoggio": 57,
+    "scale": 127,
+    "ingressi": 95,
+    "ingombri": 700,
+    "facce": 258,
+    "gente": 342
    },
    "dati": {
     "tappe": 59,
@@ -7302,7 +7302,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 5148
+   "ms": 4918
   },
   "300": {
    "anno": 300,
@@ -14588,16 +14588,16 @@
     }
    },
    "tempi": {
-    "prepara": 1489,
-    "strade": 742,
+    "prepara": 1218,
+    "strade": 726,
     "piani": 236,
     "acquedotti": 7,
     "appoggio": 36,
-    "scale": 127,
-    "ingressi": 50,
-    "ingombri": 519,
-    "facce": 174,
-    "gente": 229
+    "scale": 61,
+    "ingressi": 41,
+    "ingombri": 537,
+    "facce": 205,
+    "gente": 158
    },
    "dati": {
     "tappe": 59,
@@ -14618,7 +14618,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4176
+   "ms": 3789
   },
   "410": {
    "anno": 410,
@@ -19028,16 +19028,16 @@
     }
    },
    "tempi": {
-    "prepara": 1183,
-    "strade": 513,
-    "piani": 144,
-    "acquedotti": 5,
-    "appoggio": 23,
-    "scale": 80,
-    "ingressi": 47,
-    "ingombri": 540,
-    "facce": 174,
-    "gente": 183
+    "prepara": 1165,
+    "strade": 606,
+    "piani": 186,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 103,
+    "ingressi": 58,
+    "ingombri": 572,
+    "facce": 210,
+    "gente": 177
    },
    "dati": {
     "tappe": 59,
@@ -19051,14 +19051,14 @@
     "monumentiConNome": 209
    },
    "peso": {
-    "disegni": 279,
-    "triangoli": 2189512,
+    "disegni": 278,
+    "triangoli": 2187030,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3444
+   "ms": 3745
   },
   "550": {
    "anno": 550,
@@ -23692,15 +23692,15 @@
     }
    },
    "tempi": {
-    "prepara": 1095,
-    "strade": 492,
-    "piani": 206,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 58,
-    "ingressi": 58,
-    "ingombri": 638,
-    "facce": 182,
+    "prepara": 1151,
+    "strade": 502,
+    "piani": 137,
+    "acquedotti": 5,
+    "appoggio": 26,
+    "scale": 85,
+    "ingressi": 75,
+    "ingombri": 571,
+    "facce": 186,
     "gente": 17
    },
    "dati": {
@@ -23722,7 +23722,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3486
+   "ms": 3391
   },
   "800": {
    "anno": 800,
@@ -28574,16 +28574,16 @@
     }
    },
    "tempi": {
-    "prepara": 1462,
-    "strade": 576,
-    "piani": 181,
-    "acquedotti": 5,
-    "appoggio": 27,
-    "scale": 72,
-    "ingressi": 45,
-    "ingombri": 549,
-    "facce": 243,
-    "gente": 16
+    "prepara": 1745,
+    "strade": 614,
+    "piani": 156,
+    "acquedotti": 11,
+    "appoggio": 34,
+    "scale": 105,
+    "ingressi": 57,
+    "ingombri": 527,
+    "facce": 216,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -28597,14 +28597,14 @@
     "monumentiConNome": 209
    },
    "peso": {
-    "disegni": 270,
-    "triangoli": 3044150,
+    "disegni": 269,
+    "triangoli": 3044160,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3969
+   "ms": 4289
   },
   "852": {
    "anno": 852,
@@ -34294,16 +34294,16 @@
     }
    },
    "tempi": {
-    "prepara": 1438,
-    "strade": 713,
-    "piani": 180,
-    "acquedotti": 12,
-    "appoggio": 34,
-    "scale": 116,
-    "ingressi": 76,
-    "ingombri": 552,
-    "facce": 195,
-    "gente": 24
+    "prepara": 1335,
+    "strade": 468,
+    "piani": 154,
+    "acquedotti": 5,
+    "appoggio": 19,
+    "scale": 81,
+    "ingressi": 48,
+    "ingombri": 545,
+    "facce": 173,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -34317,19 +34317,19 @@
     "monumentiConNome": 209
    },
    "peso": {
-    "disegni": 258,
-    "triangoli": 3072612,
+    "disegni": 253,
+    "triangoli": 3039666,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4138
+   "ms": 3733
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 22392,
+  "ms": 13535,
   "errori": 0,
   "testi": []
  },

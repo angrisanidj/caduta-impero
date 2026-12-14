@@ -2339,7 +2339,7 @@ var totila546=pigra('totila546',545.6,547,function(){
 /* da porta Asinaria a Trastevere, che brucia: sette secondi dopo l'arrivo (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
 var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(){}, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
   azioni:[[7,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c); }]]});
-ANIMA[546]=function(){ if(!document.body.classList.contains('roma-grande')) avvia(seq546); };
+ANIMA[546]=function(){ if(chiesta || !document.body.classList.contains('roma-grande')) avvia(seq546); };      // chiesta col bottone parte anche a tutto schermo (riserva 1335)
 
 /* ---------- 801: il terremoto e il tetto di San Paolo ----------
    23 novembre 2026, l'utente: «quando ci sia un terremoto si muove la terra inizialmente e crolla qualcosa». Annali del regno dei Franchi, 801: la sera del 30 aprile («II. Kal. Mai.») un terremoto
@@ -3162,7 +3162,7 @@ function chiedi(){
     if(t.anno===800 && interno800 && interno800.liberato && RM.prepara){ RM.prepara(interno800.figli,null,true); interno800.liberato=false; }      // l'interno di San Pietro, lasciato dalla scheda grafica alla chiusura di prima: torna su dietro il velo
     L.forEach(function(q){ if(q.figli){ if(RM.prepara) RM.prepara(q.figli,null,true); return; } [q.g,q.g2].forEach(function(g){ if(g && RM.prepara) RM.prepara([g],null,true); }); });      // pigraV: tutte le sue parti in un disegno di prova solo      // i programmi, prima di togliere il velo
     ultimaAttesa=Math.round(performance.now()-t0); costruendo=null; chiesta=t; modScena(RM_pagina.annoOra()); mostraVelo(false); segna();
-    fermaTutte(); if(document.body.classList.contains('roma-grande')) anima(t); else regia(t,'subito'); }
+    fermaTutte(); regia(t,'subito'); }      // anche a tutto schermo la vista va sulla scena chiesta (14 dicembre 2026, riserva 1335: prima restava dov'era e la scena non si vedeva)
   if(L.length) requestAnimationFrame(function(){ requestAnimationFrame(giro); }); else giro();      // due fotogrammi: il velo si vede prima del lavoro
 }
 function mostraVelo(si){ var r=document.querySelector('.riquadro.roma'); if(!r) return;
@@ -3174,7 +3174,7 @@ function prepBottone(){ if(btnScena) return true; var d=document.getElementById(
   btnRivedi=document.createElement('button'); btnRivedi.type='button'; btnRivedi.className='ev-scena-b ev-rivedi'; btnRivedi.textContent='↺ Rivedi'; btnRivedi.setAttribute('aria-label','Rivedi la scena dall\'inizio');
   w.appendChild(btnScena); w.appendChild(btnRivedi); d.insertBefore(w,d.firstChild);
   btnScena.addEventListener('click',function(e){ e.stopPropagation(); if(chiesta) chiudiScena(false); else chiedi(); });
-  btnRivedi.addEventListener('click',function(e){ e.stopPropagation(); if(!chiesta) return; fermaTutte(); if(document.body.classList.contains('roma-grande')) anima(chiesta); else regia(chiesta,'subito'); });
+  btnRivedi.addEventListener('click',function(e){ e.stopPropagation(); if(!chiesta) return; fermaTutte(); regia(chiesta,'subito'); });      // come il primo tocco: anche a tutto schermo
   [btnScena,btnRivedi].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); });
   return true; }
 function segna(){ if(!prepBottone()) return; var ha=!SEMPRE && sceneDi(tappaOra).length>0;

@@ -1665,3 +1665,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Da provare sul portatile con la grafica Intel**: riavviare Chrome, aprire `https://angrisanidj.github.io/caduta-impero/?carta=lieve` senza incollare nulla in console, solito giro avanti e indietro fra gli anni per almeno cinque minuti, anche muovendosi subito mentre la scena carica.
 - **Che cosa dire**: cade ancora o no; se i viaggi sono più svelti; se la carta in movimento, un po' più morbida, va bene così (da ferma deve essere identica a prima).
 - **Non a posto**: carta più morbida durante il movimento, soprattutto all'inizio del ritorno; trascinare la carta a tutto schermo ridisegna ancora a ogni mossa; non provati telefoni veri e Safari.
+- **Dal pomeriggio del 14 dicembre è acceso a tutti** (provato dall'utente: non cade più); `?carta=vecchia` rimette lo zoom di prima.
+
+## 204. Le scene a tutto schermo (14 dicembre 2026, riserva 1335)
+
+- **Che cosa è cambiato**: nella Roma in 3D a tutto schermo, il bottone «▶ Guarda la scena» (e «↺ Rivedi») ora porta la vista sulla scena; prima la costruiva e la vista restava dov'era. Nel 546 parte anche la sequenza di Totila.
+- **Da guardare**: a tutto schermo, tappe del 546 (Goti a porta Asinaria, poi Trastevere) e dell'846 (flotta sul Tevere); poi 312, 476, 552, 593, 663, che erano del tutto fuori quadro.
+- **Non a posto**: dopo il clic si perde l'inquadratura scelta; sulla carta dell'Impero a tutto schermo, se la si è trascinata, la scena della tappa nuova resta ferma e non c'è bottone; telefono coricato: scena piccola sotto la didascalia.
