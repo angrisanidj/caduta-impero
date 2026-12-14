@@ -2324,20 +2324,22 @@ ANIMA[846]=function(){ avvia(pronta(saraceni846).seq); };
    oltre il Tevere (i fuochi stanno in EVENTI). Qui una colonna di Goti, alcuni con le fiaccole, che passa la porta e scende verso il Laterano; dopo qualche secondo la vista va su Trastevere
    che brucia (23 novembre 2026, l'utente: «fai vedere che entra da qui e l'incendio in Trastevere»). Numero e ordine della colonna sono uno schema. */
 var totila546=pigra('totila546',545.6,547,function(){
-  var B=new RM.Costruttore(), G=[193.8,75.8], d=[.93,.36], n=[-.36,.93], i, f, x, z, fiamma=RM.col(0xffa040);
+  var B=new RM.Costruttore(), G=[193.8,75.8], d=[.93,.36], n=[-.36,.93], i, f, x, z, fiamma=RM.col(0xffa040), torce546=[];      // torce546: i posti delle fiaccole, per le fiamme accese al buio
   var poA=(RM.porte||[]).filter(function(q){ return q.id==='portaasinaria'; })[0]; if(poA) G=[poA.x,poA.z];      // 28 novembre 2026: dal centro del fornice di porta Asinaria (js/mura.js), largo 4,2 m: prima la colonna, larga 9 m, passava per il blocco comune
   vicine(B,'546',G,function(){
   for(i=0;i<320;i++){ f=rnd(); var lung=16-f*30, lat=(rnd()-.5)*.9*Math.min(1,Math.max(.4,(Math.abs(lung)-.8)*.3));       // da 16 unità fuori a 14 dentro; vicino alla porta la colonna si stringe nel fornice
     x=G[0]+d[0]*lung+n[0]*lat; z=G[1]+d[1]*lung+n[1]*lat;
     var y=H(x,z); uomo(B,x,z,y,rnd()<.5?C.ferro:C.grigio,rnd()<.6?C.cavalloB:null,Math.atan2(-d[0],-d[1]));
-    if(i%9===0) B.scatola(.012,.12,.012,x+.03,y+.12,z,P.tronco).scatola(.03,.04,.03,x+.03,y+.25,z,fiamma);      // fiaccole
+    if(i%9===0){ B.scatola(.012,.12,.012,x+.03,y+.12,z,P.tronco).scatola(.03,.04,.03,x+.03,y+.25,z,fiamma); torce546.push([x+.03,y+.25,z]); }      // fiaccole; il posto serve alle fiamme accese al buio, qui sotto
   }
   for(i=0;i<4;i++){ x=G[0]-d[0]*1.2+n[0]*(i-1.5)*.4; z=G[1]-d[1]*1.2+n[1]*(i-1.5)*.4; uomo(B,x,z,H(x,z),C.tunica,null,Math.atan2(d[0],d[1])); }      // i quattro Isauri che hanno aperto
   });
-  return {g:maglia(B), da:545.6, a:547};
+  var mg=maglia(B), fuochi=new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.055,.04),new THREE.MeshBasicMaterial({color:0xffa448}),Math.max(1,torce546.length)), m4=new THREE.Matrix4();      // 14 dicembre 2026 (l'utente: «Totila non doveva entrare di notte?»): le fiamme delle fiaccole accese anche al buio, come nel 410 (non prendono la luce della scena)
+  torce546.forEach(function(p,j){ m4.makeTranslation(p[0],p[1],p[2]); fuochi.setMatrixAt(j,m4); }); fuochi.count=torce546.length; fuochi.frustumCulled=false; fuochi.visible=false; mg.add(fuochi);      // figlie della maglia: si accendono, si spengono e si liberano con lei
+  return {g:mg, da:545.6, a:547, fuochi:fuochi};
 });
 /* da porta Asinaria a Trastevere, che brucia: sette secondi dopo l'arrivo (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
-var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(){}, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
+var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
   azioni:[[7,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c); }]]});
 ANIMA[546]=function(){ if(chiesta || !document.body.classList.contains('roma-grande')) avvia(seq546); };      // chiesta col bottone parte anche a tutto schermo (riserva 1335)
 
