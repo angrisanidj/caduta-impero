@@ -1623,3 +1623,10 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa guardare**: in cima al Colosseo la fascia dell'attico prende il sole invece di restare scura; il tetto del portico dietro la scena di Marcello non sfarfalla più.
 - **Non a posto**: al Colosseo gli alberi dei ruderi hanno cambiato posto (alcuni fuori, a sud-ovest e a est); il Colosseo tardo resta molto verde (scelta di resa da rivedere sulle fotografie).
 - **Non guardato**: il piazzale del mausoleo dall'alto; telefono vero; notte.
+
+## 198. Facce rovesciate, secondo giro: circhi, basiliche, teatri, portici; alberi del Colosseo; coppie che si salutano (14 dicembre mattina, riserve 1310-1318)
+
+- **Dove**: circo Massimo dall'alto nel 300 e nell'800; Fori imperiali e tempio della Pace nel 300 (i tetti dei portici); San Pietro, San Paolo e Laterano (i tetti delle navatelle); teatri di Marcello e di Pompeo; circo Variano; Colosseo nel 720, 800 e 852; una via qualsiasi del centro nel 300, da terra.
+- **Che cosa guardare**: le gradinate del circo Massimo e i tetti dei portici dei Fori prendono il sole invece di restare grigio scuro; nel Colosseo tardo gli alberi stanno tutti dentro l'anfiteatro; sulle soglie delle botteghe ogni tanto due persone si guardano (una cinquantina di coppie in tutta la città).
+- **Non a posto**: negli anni tardi la cavea del circo Massimo è più verde di prima (ora prende il verde dell'abbandono); nell'arena del Colosseo gli alberi sono più fitti; il Colosseo tardo resta molto verde; a Foro di Nerva ed Emporio le facce che coincidono sono rimaste (sono scatole accostate, riserva 1314); horti, Diocleziano, Caracalla e i resti di Pompeo, Ottavia e Traiano non sono corretti.
+- **Non guardato**: le coppie da vicino; Pompeo nell'800; le basiliche diverse da San Pietro e San Paolo; notte; telefono vero.

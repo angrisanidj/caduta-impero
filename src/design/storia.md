@@ -761,3 +761,15 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - CORRETTO: Colosseo (cime delle cornici, cima dell'attico, cornicione, arena), tetto del portico dietro la scena di Marcello (`scenaMarcello`), piazzale del mausoleo di Adriano. Collaudo completo senza classi peggiorate, +0 disegni; firma delle case a filo 4069921999 (tabella ricalcolata uguale).
 - REGOLA: una `striscia` orizzontale si scrive dall'anello interno all'esterno (o si controlla che la normale guardi in su); girando una faccia in su cambiano posto alberi e cespugli del verde dei ruderi, che vanno riguardati negli anni tardi.
 - RESTA (1308): le altre voci con facce rovesciate (circo Massimo, circo Variano, San Paolo…), le due doppie probabili (Nerva, Emporio), il verde del Colosseo tardo.
+
+## FACCE ROVESCIATE, secondo giro (riserve 1310-1318), 14 dicembre 2026 mattina
+
+- L'utente, davanti all'elenco di ciò che non era a posto: «Metti apposto questo e vai avanti con le altre facce rovesciate». Subagente (consegna `src/prove/consegne/consegna-1310-facce-rovesciate-2.md`, rapporto e strumenti in `src/prove/g1310/`), poi controllo della sessione principale.
+- COLOSSEO: `ALBERI_DENTRO` vale anche per la prima scelta dell'albero (`denA` in `alberoBuono`, `statoUno`): nessun albero fuori dall'anfiteatro; il numero non cambia (12 al PC, 6 al telefono).
+- CIRCHI: `RM.stadio` (e `profVariano`) girano al CONTRARIO di `RM.ellisse`. REGOLA: per stadi e circhi una `striscia` orizzontale si scrive dal profilo ESTERNO all'interno; per anelli fatti con `RM.ellisse` (Colosseo, teatri, esedre) dall'INTERNO all'esterno. Girate cinque strisce e l'orlo delle vasche in `circo()`, pedate e cornice del podio in `circoVariano`.
+- BASILICHE: `quadSu` ora gira sempre la faccia in su (conto del verso sui primi tre punti); vale per `basilicaCristiana`, navatelle, nartece, quadriportici.
+- TEATRI (`teatroVero`): piano dell'ambulacro, cima dell'attico, orchestra. PORTICI (`portico()`): tutte le falde. ESEDRE dei Fori di Augusto e di Traiano.
+- COLLAUDO: girate le facce, `facce.monumenti` peggiorava (+7, +8): due facce in su a meno di 3 cm dove prima una guardava in giù e non era contata. Cause sondate nella pagina con un raggio verticale (`src/prove/g1310/sondafacce.js`: quota e verso di ogni faccia sotto un punto): colmo della falda alla quota della cima del muro di fondo (`yt`, 3,5 cm sotto) e ultimo piano di Pompeo alla quota del podio del tempio (`yq`). Poi nessuna classe peggiorata. REGOLA: quando si gira una faccia in su si rifà il collaudo e si guarda `facce.monumenti`; la coppia si trova col raggio verticale, non a occhio (la prima ipotesi, la gronda sull'architrave, era sbagliata).
+- COPPIE (1306): `affacciaCoppia` in `js/vita.js`, distanza massima da 5 a 8 m: 55 coppie nel 300, 44 nel 410 (`src/prove/g1310/coppie.js` le conta).
+- NON FATTO: horti, Diocleziano, Caracalla, resti di Pompeo, Ottavia, Traiano, Castrense; Nerva ed Emporio sono scatole accostate (1314); verde del Colosseo; case altomedievali.
+- VATICANO PRIMA DI COSTANTINO: richiesta dell'utente dello stesso giorno, riserva 1319: prima la ricerca.

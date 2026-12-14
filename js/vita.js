@@ -172,7 +172,7 @@ function affacciaCoppia(p,tipi,da,b){
   for(var i=da;i<p.length;i+=5) if(tipi[i/5]==='b'){
     for(var j=i+5;j<p.length;j+=5) if(tipi[j/5]==='b'){
       var x=p[j]-p[i], z=p[j+2]-p[i+2], d=x*x+z*z;
-      if(d<.0081 || d>.25 || Math.abs(p[i+1]-p[j+1])>.035) continue;
+      if(d<.0081 || d>.64 || Math.abs(p[i+1]-p[j+1])>.035) continue;      // 14 dicembre 2026 (riserva 1306): fino a 8 m (prima 5): i posti sulla soglia distano quasi sempre più di 5 m, e in tutta la città nasceva una coppia sola
       if(Math.round((p[j+3]-b.ry)*2/Math.PI)!==Math.round((p[i+3]-b.ry)*2/Math.PI)) continue;
       var lato=Math.round((p[i+3]-b.ry)*2/Math.PI);
       if(Math.abs(lato%2?x*ca-z*sa:x*sa+z*ca)>.075) continue;
