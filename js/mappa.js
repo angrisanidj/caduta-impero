@@ -18,7 +18,7 @@ var REGNI={persia:['#C79931','impero persiano'],svevi:['#AD6B0A','regno degli Sv
 var svg=el('svg',{viewBox:'95 55 810 518',   /* ritaglio sull'Occidente: stesso rapporto del riquadro */ role:'img','aria-label':'Mappa dell\'Impero romano','preserveAspectRatio':'xMidYMid slice'},ospite);
 /* ?carta=lieve (14 dicembre 2026, riserva 1334): durante la regia la carta si muove con una trasformazione CSS dell'svg e il viewBox si scrive solo all'inizio e alla fine
    di ogni tratto (lieveTratto, lieveMostra). Il telaio, grande come la carta, taglia ciò che l'svg ingrandito porterebbe fuori: legende, didascalia e bottoni restano fuori dal telaio. */
-var LIEVE=/[?&]carta=lieve(&|$)/.test(location.search), telaio=null;
+var LIEVE=!/[?&]carta=vecchia(&|$)/.test(location.search), telaio=null;      // dal 14 dicembre 2026 pomeriggio è acceso a tutti (l'utente, provato sul portatile: «non cade più. Manda in produzione»); ?carta=vecchia rimette lo zoom di prima, per i confronti
 if(LIEVE){ telaio=document.createElement('div'); telaio.className='m-telaio'; telaio.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden'; ospite.insertBefore(telaio,svg); telaio.appendChild(svg); }
 function rettoSvg(){ return (telaio||svg).getBoundingClientRect(); }      // la scatola ferma della carta: con ?carta=lieve quella del telaio, che la trasformazione non tocca
 var defs=el('defs',{},svg), trama=el('pattern',{id:'trama-conteso',width:7,height:7,patternUnits:'userSpaceOnUse',patternTransform:'rotate(40)'},defs);
