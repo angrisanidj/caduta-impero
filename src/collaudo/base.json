@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-14T09:06:27.052Z",
- "commit": "a396f12",
- "costruzione_ms": 28970,
+ "quando": "2026-12-14T10:11:57.488Z",
+ "commit": "de6c437",
+ "costruzione_ms": 27321,
  "anni": {
   "235": {
    "anno": 235,
@@ -2900,15 +2900,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -2942,15 +2933,6 @@
        "quanto": 302,
        "dove": "Caserma della I coorte dei vigili (33 m)",
        "monumento": "statiovigilum1",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2663.7,
-       "z": -1029.8,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone: sepolto di 395 cm",
-       "quanto": 295,
-       "dove": "Mausoleo di Onorio (Santa Petronilla)",
-       "monumento": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
        "tipo": "sepolto"
       },
       {
@@ -3071,20 +3053,38 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Mausoleo rotondo: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2621.6,
+       "z": -1005,
+       "che": "Mausoleo rotondo: sepolto di 306 cm",
+       "quanto": 206,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "rotondavaticana",
        "tipo": "sepolto"
       },
       {
-       "x": -2526.3,
-       "z": -1083.3,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "circonerone",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2551.7,
+       "z": -1032.2,
+       "che": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2645.7,
+       "z": -1076.9,
        "che": "Necropoli del Vaticano: sepolto di 300 cm",
        "quanto": 200,
-       "dove": "Necropoli del Vaticano",
+       "dove": "San Pietro",
        "monumento": "necropolivaticana",
        "tipo": "sepolto"
       },
@@ -3422,7 +3422,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 15,
+     "n": 13,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -3446,17 +3446,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": -2590,
-       "z": -1070,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
-       "quanto": 225,
-       "dove": "San Pietro",
-       "monumenti": [
-        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-        "necropolivaticana"
        ]
       },
       {
@@ -3523,17 +3512,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -2680,
-       "z": -1010,
-       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-       "quanto": 100,
-       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
-       "monumenti": [
-        "circonerone",
-        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
        ]
       },
       {
@@ -3606,7 +3584,7 @@
      "casi": []
     },
     "facce.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -3674,13 +3652,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": -2512.4,
-       "z": -1068.4,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -3709,18 +3680,18 @@
        "dove": "Mausoleo di Adriano"
       },
       {
-       "x": -2625,
-       "z": -1079.3,
-       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "San Pietro"
-      },
-      {
        "x": 221.1,
        "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": -2625,
+       "z": -1079.4,
+       "che": "Necropoli del Vaticano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Pietro"
       },
       {
        "x": -638.7,
@@ -3749,6 +3720,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       }
      ],
      "tuttiCasi": [
@@ -3816,13 +3794,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": -2512.4,
-       "z": -1068.4,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -3851,18 +3822,18 @@
        "dove": "Mausoleo di Adriano"
       },
       {
-       "x": -2625,
-       "z": -1079.3,
-       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "San Pietro"
-      },
-      {
        "x": 221.1,
        "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": -2625,
+       "z": -1079.4,
+       "che": "Necropoli del Vaticano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Pietro"
       },
       {
        "x": -638.7,
@@ -7282,7 +7253,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48324
+     "figure": 48327
     },
     "dati.monumenti": {
      "n": 1,
@@ -7301,37 +7272,37 @@
     }
    },
    "tempi": {
-    "prepara": 1514,
-    "strade": 714,
-    "piani": 182,
-    "acquedotti": 10,
-    "appoggio": 37,
-    "scale": 70,
-    "ingressi": 58,
-    "ingombri": 544,
-    "facce": 219,
-    "gente": 244
+    "prepara": 1430,
+    "strade": 865,
+    "piani": 336,
+    "acquedotti": 12,
+    "appoggio": 45,
+    "scale": 103,
+    "ingressi": 81,
+    "ingombri": 739,
+    "facce": 284,
+    "gente": 360
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1858811,
+    "triangoli": 1856665,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4191
+   "ms": 4919
   },
   "300": {
    "anno": 300,
@@ -10239,15 +10210,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -10281,15 +10243,6 @@
        "quanto": 302,
        "dove": "Caserma della I coorte dei vigili (33 m)",
        "monumento": "statiovigilum1",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2663.7,
-       "z": -1029.8,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone: sepolto di 395 cm",
-       "quanto": 295,
-       "dove": "Mausoleo di Onorio (Santa Petronilla)",
-       "monumento": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
        "tipo": "sepolto"
       },
       {
@@ -10401,20 +10354,38 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Mausoleo rotondo: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2621.6,
+       "z": -1005,
+       "che": "Mausoleo rotondo: sepolto di 306 cm",
+       "quanto": 206,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "rotondavaticana",
        "tipo": "sepolto"
       },
       {
-       "x": -2526.3,
-       "z": -1083.3,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "circonerone",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2551.7,
+       "z": -1032.2,
+       "che": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2645.7,
+       "z": -1076.9,
        "che": "Necropoli del Vaticano: sepolto di 300 cm",
        "quanto": 200,
-       "dove": "Necropoli del Vaticano",
+       "dove": "San Pietro",
        "monumento": "necropolivaticana",
        "tipo": "sepolto"
       },
@@ -10752,7 +10723,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 15,
+     "n": 13,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -10776,17 +10747,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": -2590,
-       "z": -1070,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone e Necropoli del Vaticano",
-       "quanto": 225,
-       "dove": "San Pietro",
-       "monumenti": [
-        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-        "necropolivaticana"
        ]
       },
       {
@@ -10853,17 +10813,6 @@
        "monumenti": [
         "pace",
         "antonino"
-       ]
-      },
-      {
-       "x": -2680,
-       "z": -1010,
-       "che": "Circo di Gaio e Nerone e circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone",
-       "quanto": 100,
-       "dove": "Mausoleo di Onorio (Santa Petronilla) (41 m)",
-       "monumenti": [
-        "circonerone",
-        "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone"
        ]
       },
       {
@@ -10951,7 +10900,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 22,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -11019,13 +10968,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": -2512.4,
-       "z": -1068.4,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -11054,18 +10996,18 @@
        "dove": "Mausoleo di Adriano"
       },
       {
-       "x": -2625,
-       "z": -1079.3,
-       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "San Pietro"
-      },
-      {
        "x": 221.1,
        "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": -2625,
+       "z": -1079.4,
+       "che": "Necropoli del Vaticano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Pietro"
       },
       {
        "x": -638.7,
@@ -11094,6 +11036,13 @@
        "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": -1509.1,
+       "z": 1219,
+       "che": "Horti di Cesare (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Cesare"
       }
      ],
      "tuttiCasi": [
@@ -11161,13 +11110,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": -2512.4,
-       "z": -1068.4,
-       "che": "circoneronenord, senza nome a (-2578.6, -1040.2), Circo di Gaio e Nerone (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -11196,18 +11138,18 @@
        "dove": "Mausoleo di Adriano"
       },
       {
-       "x": -2625,
-       "z": -1079.3,
-       "che": "Necropoli del Vaticano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "San Pietro"
-      },
-      {
        "x": 221.1,
        "z": 479.1,
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": -2625,
+       "z": -1079.4,
+       "che": "Necropoli del Vaticano (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "San Pietro"
       },
       {
        "x": -638.7,
@@ -14646,37 +14588,37 @@
     }
    },
    "tempi": {
-    "prepara": 1124,
-    "strade": 764,
-    "piani": 181,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 118,
-    "ingressi": 50,
-    "ingombri": 489,
-    "facce": 198,
-    "gente": 169
+    "prepara": 1330,
+    "strade": 659,
+    "piani": 138,
+    "acquedotti": 8,
+    "appoggio": 38,
+    "scale": 107,
+    "ingressi": 45,
+    "ingombri": 494,
+    "facce": 178,
+    "gente": 176
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2101212,
+    "triangoli": 2101104,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3592
+   "ms": 3602
   },
   "410": {
    "anno": 410,
@@ -17646,15 +17588,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -17817,7 +17750,7 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2643.3,
+       "x": -2645.8,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
        "quanto": 213,
@@ -17826,12 +17759,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Mausoleo rotondo: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "rotondavaticana",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -17877,6 +17810,15 @@
        "quanto": 176,
        "dove": "Settizodio",
        "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2618.9,
+       "z": -1006.6,
+       "che": "Rotonda di Sant'Andrea: sepolto di 276 cm",
+       "quanto": 176,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "andreapietro",
        "tipo": "sepolto"
       },
       {
@@ -19086,37 +19028,37 @@
     }
    },
    "tempi": {
-    "prepara": 1089,
-    "strade": 480,
-    "piani": 157,
-    "acquedotti": 6,
-    "appoggio": 26,
-    "scale": 78,
-    "ingressi": 71,
-    "ingombri": 575,
-    "facce": 177,
-    "gente": 158
+    "prepara": 1162,
+    "strade": 547,
+    "piani": 181,
+    "acquedotti": 7,
+    "appoggio": 27,
+    "scale": 110,
+    "ingressi": 53,
+    "ingombri": 561,
+    "facce": 184,
+    "gente": 161
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 278,
-    "triangoli": 2186466,
+    "triangoli": 2186502,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3421
+   "ms": 3580
   },
   "550": {
    "anno": 550,
@@ -22064,15 +22006,6 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -22235,7 +22168,7 @@
        "tipo": "sospeso"
       },
       {
-       "x": -2643.3,
+       "x": -2645.8,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
        "quanto": 213,
@@ -22244,12 +22177,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Rotonda di Sant'Andrea: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "andreapietro",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -22304,6 +22237,15 @@
        "quanto": 176,
        "dove": "Settizodio",
        "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2618.9,
+       "z": -1006.6,
+       "che": "Rotonda di Sant'Andrea: sepolto di 276 cm",
+       "quanto": 176,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "andreapietro",
        "tipo": "sepolto"
       },
       {
@@ -22636,7 +22578,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -22759,17 +22701,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
        ]
       },
       {
@@ -23761,37 +23692,37 @@
     }
    },
    "tempi": {
-    "prepara": 1139,
-    "strade": 538,
-    "piani": 162,
-    "acquedotti": 6,
-    "appoggio": 25,
-    "scale": 61,
-    "ingressi": 55,
-    "ingombri": 488,
-    "facce": 189,
-    "gente": 16
+    "prepara": 1297,
+    "strade": 633,
+    "piani": 281,
+    "acquedotti": 8,
+    "appoggio": 39,
+    "scale": 110,
+    "ingressi": 96,
+    "ingombri": 706,
+    "facce": 234,
+    "gente": 23
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2794300,
+    "triangoli": 2794732,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3337
+   "ms": 4088
   },
   "800": {
    "anno": 800,
@@ -26739,15 +26670,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -26937,7 +26859,7 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2643.3,
+       "x": -2645.8,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
        "quanto": 213,
@@ -26946,12 +26868,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Rotonda di Sant'Andrea: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "andreapietro",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -27006,6 +26928,15 @@
        "quanto": 176,
        "dove": "Settizodio",
        "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2618.9,
+       "z": -1006.6,
+       "che": "Rotonda di Sant'Andrea: sepolto di 276 cm",
+       "quanto": 176,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "andreapietro",
        "tipo": "sepolto"
       },
       {
@@ -27363,22 +27294,6 @@
        "monumento": "scalegemonie"
       },
       {
-       "x": -2330,
-       "z": -1080,
-       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (3 ingressi chiusi davanti)",
-       "quanto": 29,
-       "dove": "Mura leonine",
-       "monumento": "scholae2"
-      },
-      {
-       "x": -2610,
-       "z": -1080,
-       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 21 m",
-       "quanto": 21,
-       "dove": "San Pietro",
-       "monumento": "monasteripietro2"
-      },
-      {
        "x": 945,
        "z": 880,
        "che": "Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m",
@@ -27395,6 +27310,22 @@
        "monumento": "giove"
       },
       {
+       "x": -2610,
+       "z": -1080,
+       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 12 m",
+       "quanto": 12,
+       "dove": "San Pietro",
+       "monumento": "monasteripietro2"
+      },
+      {
+       "x": -2330,
+       "z": -1080,
+       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 9 m (3 ingressi chiusi davanti)",
+       "quanto": 9,
+       "dove": "Mura leonine",
+       "monumento": "scholae2"
+      },
+      {
        "x": 120.2,
        "z": 31.5,
        "che": "Tempio di Antonino e Faustina: chiuso davanti (1 ingressi chiusi davanti)",
@@ -27405,7 +27336,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 21,
+     "n": 19,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -27498,17 +27429,6 @@
        ]
       },
       {
-       "x": -2635,
-       "z": -965,
-       "che": "Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae)",
-       "quanto": 125,
-       "dove": "Circo di Gaio e Nerone",
-       "monumenti": [
-        "circonerone",
-        "scholae2"
-       ]
-      },
-      {
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
@@ -27561,239 +27481,6 @@
        "monumenti": [
         "pietro",
         "campanilepietro"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (37 m)"
-       ]
-      },
-      {
-       "x": 50,
-       "z": 75,
-       "che": "Tempio dei Castori e Arco di Augusto",
-       "quanto": 50,
-       "dove": "Arco di Augusto",
-       "monumenti": [
-        "castori",
-        "arcoaugusto"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 50,
-       "dove": "Tempio del Divo Giulio",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 210,
-       "z": 20,
-       "che": "Tempio della Pace e Basilica di Massenzio",
-       "quanto": 50,
-       "dove": "Tempio della Pace",
-       "monumenti": [
-        "pace",
-        "massenzio"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 25,
-       "z": 440,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 300,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": 105,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 200,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": 125,
-       "z": -80,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 175,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
-       "x": 460,
-       "z": 285,
-       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
-       "quanto": 125,
-       "dove": "Meta Sudans",
-       "monumenti": [
-        "metasudans",
-        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": -2635,
-       "z": -965,
-       "che": "Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae)",
-       "quanto": 125,
-       "dove": "Circo di Gaio e Nerone",
-       "monumenti": [
-        "circonerone",
-        "scholae2"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 100,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "santadriano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 100,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": 90,
-       "z": 55,
-       "che": "Regia e regiacasa, senza nome a (97.9, 57.3), Regia",
-       "quanto": 100,
-       "dove": "Regia",
-       "monumenti": [
-        "regia",
-        "regiacasa, senza nome a (97.9, 57.3), Regia"
-       ]
-      },
-      {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": -2480,
-       "z": -1050,
-       "che": "San Pietro e Campanile di San Pietro",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "pietro",
-        "campanilepietro"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
        ]
       },
       {
@@ -28887,37 +28574,37 @@
     }
    },
    "tempi": {
-    "prepara": 1696,
-    "strade": 527,
-    "piani": 162,
+    "prepara": 1993,
+    "strade": 557,
+    "piani": 158,
     "acquedotti": 7,
-    "appoggio": 24,
-    "scale": 61,
-    "ingressi": 84,
-    "ingombri": 507,
-    "facce": 207,
+    "appoggio": 27,
+    "scale": 117,
+    "ingressi": 73,
+    "ingombri": 542,
+    "facce": 192,
     "gente": 18
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3043128,
+    "triangoli": 3043704,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4081
+   "ms": 4459
   },
   "852": {
    "anno": 852,
@@ -31882,15 +31569,6 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2470.5,
-       "z": -1011,
-       "che": "Circo di Gaio e Nerone: sepolto di 473 cm",
-       "quanto": 373,
-       "dove": "Mura leonine",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -32107,7 +31785,7 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2643.3,
+       "x": -2645.8,
        "z": -1007.5,
        "che": "Mausoleo di Onorio (Santa Petronilla): sepolto di 313 cm",
        "quanto": 213,
@@ -32116,12 +31794,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2617.3,
-       "z": -1007.5,
-       "che": "Rotonda di Sant'Andrea: sepolto di 305 cm",
-       "quanto": 205,
+       "x": -2618.5,
+       "z": -1012.5,
+       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
+       "quanto": 201,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "andreapietro",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -32176,6 +31854,15 @@
        "quanto": 176,
        "dove": "Settizodio",
        "monumento": "settizodio",
+       "tipo": "sepolto"
+      },
+      {
+       "x": -2618.9,
+       "z": -1006.6,
+       "che": "Rotonda di Sant'Andrea: sepolto di 276 cm",
+       "quanto": 176,
+       "dove": "Circo di Gaio e Nerone",
+       "monumento": "andreapietro",
        "tipo": "sepolto"
       },
       {
@@ -32550,22 +32237,6 @@
        "monumento": "scalegemonie"
       },
       {
-       "x": -2330,
-       "z": -1080,
-       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (11 ingressi chiusi davanti)",
-       "quanto": 29,
-       "dove": "Mura leonine",
-       "monumento": "scholae2"
-      },
-      {
-       "x": -2610,
-       "z": -1080,
-       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 21 m",
-       "quanto": 21,
-       "dove": "San Pietro",
-       "monumento": "monasteripietro2"
-      },
-      {
        "x": 945,
        "z": 880,
        "che": "Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m",
@@ -32580,6 +32251,22 @@
        "quanto": 13,
        "dove": "Area Capitolina",
        "monumento": "giove"
+      },
+      {
+       "x": -2610,
+       "z": -1080,
+       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 12 m",
+       "quanto": 12,
+       "dove": "San Pietro",
+       "monumento": "monasteripietro2"
+      },
+      {
+       "x": -2330,
+       "z": -1080,
+       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 9 m (11 ingressi chiusi davanti)",
+       "quanto": 9,
+       "dove": "Mura leonine",
+       "monumento": "scholae2"
       },
       {
        "x": 105,
@@ -32600,7 +32287,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 23,
+     "n": 21,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -32715,17 +32402,6 @@
        ]
       },
       {
-       "x": -2635,
-       "z": -965,
-       "che": "Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae)",
-       "quanto": 125,
-       "dove": "Circo di Gaio e Nerone",
-       "monumenti": [
-        "circonerone",
-        "scholae2"
-       ]
-      },
-      {
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
@@ -32781,17 +32457,6 @@
        ]
       },
       {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
-       ]
-      },
-      {
        "x": -550,
        "z": -730,
        "che": "Iseo Campense e Saepta Iulia",
@@ -32822,6 +32487,28 @@
        "monumenti": [
         "castori",
         "arcoaugusto"
+       ]
+      },
+      {
+       "x": 85,
+       "z": 55,
+       "che": "Tempio del Divo Giulio e Regia",
+       "quanto": 50,
+       "dove": "Tempio del Divo Giulio",
+       "monumenti": [
+        "divogiulio",
+        "regia"
+       ]
+      },
+      {
+       "x": 210,
+       "z": 20,
+       "che": "Tempio della Pace e Basilica di Massenzio",
+       "quanto": 50,
+       "dove": "Tempio della Pace",
+       "monumenti": [
+        "pace",
+        "massenzio"
        ]
       }
      ],
@@ -32937,17 +32624,6 @@
        ]
       },
       {
-       "x": -2635,
-       "z": -965,
-       "che": "Circo di Gaio e Nerone e Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae)",
-       "quanto": 125,
-       "dove": "Circo di Gaio e Nerone",
-       "monumenti": [
-        "circonerone",
-        "scholae2"
-       ]
-      },
-      {
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
@@ -33000,17 +32676,6 @@
        "monumenti": [
         "pietro",
         "campanilepietro"
-       ]
-      },
-      {
-       "x": -2470,
-       "z": -1000,
-       "che": "Circo di Gaio e Nerone e Residenze di papa Simmaco",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "circonerone",
-        "episcopiapietro"
        ]
       },
       {
@@ -34629,42 +34294,42 @@
     }
    },
    "tempi": {
-    "prepara": 1742,
-    "strade": 517,
-    "piani": 216,
-    "acquedotti": 9,
-    "appoggio": 26,
-    "scale": 84,
-    "ingressi": 84,
-    "ingombri": 592,
-    "facce": 217,
-    "gente": 21
+    "prepara": 1256,
+    "strade": 577,
+    "piani": 147,
+    "acquedotti": 7,
+    "appoggio": 29,
+    "scale": 73,
+    "ingressi": 49,
+    "ingombri": 505,
+    "facce": 188,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 234,
-    "schede": 272,
-    "certezza": 222,
+    "monumenti": 235,
+    "schede": 273,
+    "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 224,
-    "monumentiConNome": 208
+    "monumentiScena": 225,
+    "monumentiConNome": 209
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 3038634,
+    "triangoli": 3039210,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4261
+   "ms": 3593
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12169,
+  "ms": 12930,
   "errori": 0,
   "testi": []
  },

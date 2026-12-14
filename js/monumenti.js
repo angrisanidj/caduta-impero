@@ -1831,31 +1831,98 @@ function stadio(B,L,W,h,ar){
    Misure: circa 110 m dalla facciata all'abside, 64 di larghezza, transetto di 90, navata alta poco più di 30 (pianta di Alfarano e scavi; le altezze sono indicative). */
 /* Il circo di Gaio e Nerone (3 dicembre 2026; fonti accanto alla voce 'circonerone' più sotto). lato 1: metà sud con la spina; -1: metà nord. Coordinate del monumento:
    spina sull'asse (lz 0), arena fino a 3,7, tre muri a 3,7, 4,7 e 5,7; carceres a est (lx 10,75), curva a ovest con centro a lx -5,05. Altezze e muri radiali sono schema. */
+/* Giro del Vaticano, costruzione (14 dicembre 2026; fascicolo src/testi/dossier/vaticano-prima-di-costantino.md, §3.1 e §4). Liverani 2025 (abstract): il circo, di natura «effimera»,
+   servì circa un secolo e fu abbandonato entro la metà del II secolo; l'area fu occupata da tombe e poi, in età severiana, dalla rotonda. Nel modello (che comincia nel 235) il circo è
+   quindi un RUDERE BASSO in tutti gli anni. De Santis 2019 (p. 314, letto dalla sessione principale): «Già nel corso della seconda metà del II secolo la pista del circo cadde in disuso
+   e venne occupata da sepolcri a camera e, entro i primi anni del III secolo, venne interrata di quasi tre metri». Nel 235 la pista non si vede: è il terreno. Restano solo tronconi di
+   muro che spuntano dall'interro, da 0,4 a 1,5 m, con molti vuoti (più della metà manca), qualche muro radiale, due monconi dei carceres; niente gradinate, torri né spina (sepolta;
+   l'obelisco in piedi è la voce obeliscovaticano). Che cosa ne spuntasse nessuna fonte letta lo dice: tronconi, altezze e vuoti sono una scelta nostra, detta in scheda. Posto, asse e
+   lunghezza non cambiano. Sopra stanno i sepolcri a camera (SEPOLCRI_CIRCO, sepolcro()). */
+var SEPOLCRI_CIRCO=[      // [lx, lz, larga, profonda, alta, ry, tipo]: tutti sepolcri a camera (tipo 0, De Santis 2019); lz > 0 metà sud (circonerone), lz < 0 metà nord (circoneronenord, sparisce col cantiere del 320)
+  [.9,1.0,.45,.4,.4,0,0],[-1.0,2.6,.5,.45,.5,0,0],[-3.6,3.3,.4,.34,.35,0,0],[2.2,.95,.5,.4,.45,.1,0],[.2,2.3,.6,.5,.55,0,0],[-2.2,2.9,.6,.5,.5,0,0],[3.6,2.1,.45,.4,.4,-.08,0],
+  [1.6,4.2,.5,.34,.4,0,0],[-4.5,5.2,.4,.3,.35,0,0],[5.5,3.0,.55,.5,.45,0,0],[6.8,1.4,.45,.4,.45,0,0],[-6.6,2.2,.4,.35,.4,.3,0],
+  [.8,-1.2,.5,.45,.5,PI,0],[-.6,-2.3,.45,.4,.4,PI,0],[2.6,-1.9,.55,.45,.45,0,0],[4.0,-4.2,.4,.3,.35,PI,0],[-3.9,-3.2,.5,.4,.45,PI,0]];      // il secondo, il terzo e l'ultimo spostati dalla sessione principale: stavano a 2-5 m dal podio della rotonda di 34 m
+/* Un sepolcro a schema (giro del Vaticano, 14 dicembre 2026): la camera di mattoni con la cornice di travertino, il tetto a due falde di coppi col timpano sulla fronte, la porta e la
+   lastra dell'iscrizione; l'edicola è più piccola e senza lastra; il recinto è un muretto basso di tufo con un'ara nel mezzo; il tipo 3 è un sepolcro già lasciato, senza tetto. La fronte guarda +z (ry la gira). Il piede scende 0,3 sotto
+   il suolo (y). Forme e misure sono uno schema: le fonti lette (Turismo Roma, Musei Vaticani) dicono mausolei di laterizio, edifici sepolcrali, recinti, altari, non le misure. */
+function sepolcro(B,x,y,z,w,d,h,ry,tipo,af){
+  var s=af==null?.3:af;      // af: quanto il piede scende sotto il suolo (0,3 se non è detto; meno dove il suolo è piano o c'è un piano sotto)
+  B.dentro(x,y,z,ry||0,function(B){
+    if(tipo===2){ var t=.05; B.scatola(w,h+s,t,0,-s,-d/2+t/2,P.tufo).scatola(w,h+s,t,0,-s,d/2-t/2,P.tufo).scatola(t,h+s,d-2*t,-w/2+t/2,-s,0,P.tufo).scatola(t,h+s,d-2*t,w/2-t/2,-s,0,P.tufo);
+      B.scatola(.1,h+s+.05,.08,0,-s,0,P.travertino); return; }                                      // il recinto e l'ara
+    if(tipo===3){ var u=.05; B.scatola(w,h+s,u,0,-s,d/2-u/2,P.mattone).scatola(w,h*.7+s,u,0,-s,-d/2+u/2,P.mattone).scatola(u,h*.8+s,d-2*u,-w/2+u/2,-s,0,P.mattone).scatola(u,h*.6+s,d-2*u,w/2-u/2,-s,0,P.mattone);
+      B.vano(0,0,d/2+.006,1,0,w*.3,Math.min(h*.6,w*.55)); return; }                                 // il sepolcro già lasciato: la camera senza tetto, coi muri rotti a quote diverse
+    B.scatola(w,h+s,d,0,-s,0,P.mattone).scatola(w+.04,.03,d+.04,0,h,0,P.travertino);            // la camera e la cornice
+    B.falde(d+.03,tipo===1?.09:.13,w+.03,0,h+.034,0,P.coppi,PI/2,P.mattone);                          // il tetto, col colmo dalla fronte al retro: il timpano sta sulla fronte (4 cm sopra la cornice: alla gronda le due facce in su non stanno a meno di 3 cm, collaudo delle facce)
+    B.vano(0,0,d/2+.006,1,0,w*.3,Math.min(h*.6,w*.55));                                              // la porta
+    if(tipo!==1) B.scatola(w*.42,.06,.012,0,h*.7,d/2,P.travertino);                                  // la lastra dell'iscrizione
+  });
+}
 function circoNerone(B,lato){
-  var X=-258.05, Z=-101.1, y=suTerreno(X,Z,0), L0=-5.05, L1=10.75, R=[3.7,4.7,5.7], H=[.45,.8,1.15], k, i, a, n=12, q;
-  for(k=0;k<3;k++){ var lz=lato*R[k], m, nn=8;                                                                       // i tre muri lunghi
-    for(m=0;m<nn;m++){ var xa=L0+(L1-L0)*m/nn, xb=L0+(L1-L0)*(m+1)/nn; q=y((xa+xb)/2,lz); B.scatola(xb-xa+.02,H[k]+.3,.12,(xa+xb)/2,q-.3,lz,P.mattone); }
-    for(i=0;i<n;i++){ a=(i+.5)/n*PI/2; var r=R[k], cx=L0-r*Math.sin(a), cz=lato*r*Math.cos(a), lg=r*PI/2/n+.03; q=y(cx,cz);      // la curva a ovest, in dodici tratti
-      B.scatola(lg,H[k]+.3,.12,cx,q-.3,cz,P.mattone,-lato*a); } }
-  for(i=0;i<=16;i++){ var xr=L0+(L1-L0)*i/16; q=y(xr,lato*4.7); B.scatola(.1,.7,2,xr,q-.3,lato*4.7,P.mattone); }        // muri radiali sotto le gradinate
-  q=y(L1,lato*2.85); B.scatola(.5,.95,5.7,L1,q-.3,lato*2.85,P.mattone);                                              // i carceres, a est verso il Tevere
-  var tw=lato>0?.9:.7; q=y(L1+.1,lato*5.5); B.scatola(tw,1.5,tw,L1+.1,q-.3,lato*5.5,P.mattone);                     // le due torri, non simmetriche (Platner)
-  if(lato>0){ for(i=0;i<9;i++){ var xs=-7.1+i*1.65; q=y(xs,0); B.scatola(1.67,.42,.5,xs,q-.3,0,P.travertino); } }   // la spina, da ovest a est, coi rotondi e l'obelisco sopra
+  var X=-258.05, Z=-101.1, y=suSuolo(X,Z,0), L0=-5.05, L1=10.75, R=[3.7,4.7,5.7], k, i, q, m, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); };
+  var tombe=SEPOLCRI_CIRCO.filter(function(t){ return t[1]*lato>0; });
+  function vuoto(lx,lz,mr){ return tombe.every(function(t){ return Math.abs(lx-t[0])>t[2]/2+mr || Math.abs(lz-t[1])>t[3]/2+mr; }); }
+  function troncone(cx,cz,lg,hm,ry){ q=y(cx,cz); B.scatola(lg,hm+.3,.15,cx,q-.3,cz,P.mattone,ry); }
+  for(k=0;k<3;k++){ var lz=lato*R[k], x0=L0, s0=k*7+(lato>0?1:2);                                                    // i tre muri lunghi, a tronconi
+    for(m=0;x0<L1-.05;m++){ var lg=Math.min(L1-x0,.5+1.1*r(m,s0)); if(r(m,s0+3)>.52) troncone(x0+lg/2,lz,lg,.04+.11*r(m,s0+5),0); x0+=lg; }
+    var rr=R[k], a0=0;                                                                                             // la curva a ovest
+    for(m=0;a0<PI/2-.01;m++){ var da=Math.min(PI/2-a0,(.5+1.1*r(m,s0+11))/rr), am=a0+da/2; if(r(m,s0+13)>.52) troncone(L0-rr*Math.sin(am),lato*rr*Math.cos(am),rr*da+.02,.04+.11*r(m,s0+17),-lato*am); a0+=da; } }
+  for(i=0;i<=16;i++){ var xr=L0+(L1-L0)*i/16, zr=lato*(4.0+1.3*r(i,40)); if(r(i,41+lato)<.3 && vuoto(xr,zr,.15)){ q=y(xr,zr); B.scatola(.1,.04+.08*r(i,42)+.3,.7,xr,q-.3,zr,P.mattone); } }      // qualche muro radiale sotto le gradinate, mozzo
+  troncone(L1,lato*2.7,1.3,.12,PI/2); troncone(L1,lato*4.6,.9,.06,PI/2);                                            // due monconi dei carceres, a est verso il Tevere (la metà sud lascia libero il posto delle residenze di Simmaco, dal 500); la spina è sepolta dall'interro
+  if(lato>0) for(i=0;i<18;i++){ var xs=-7.5+i*.825; q=y(xs,0); B.scatola(.84,.32,.3,xs,q-.3,0,P.terra); }      // un viottolo di terra battuta lungo l'asse, dove correva la spina sepolta: passa dall'obelisco e dalle due rotonde (scelta nostra, detta in scheda; è anche il posto dove si cammina davanti ai loro ingressi)
+  tombe.forEach(function(t){ sepolcro(B,t[0],y(t[0],t[1]),t[1],t[2],t[3],t[4],t[5],t[6]); });                       // i sepolcri sull'area del circo
 }
 /* La necropoli lungo la via (3 dicembre 2026): mausolei di mattoni a schiera, porta a sud verso la via; la via fra le due file prosegue fino alla strada del Borgo del modello. */
+/* Giro del Vaticano, costruzione (14 dicembre 2026): due file di mausolei a pianta quadrangolare affacciate sulla via, alte da 4 a 6 m (schema), coi tetti a due falde e le porte sulla
+   via (sepolcro()); prima le tombe erano scatole basse coi tetti piatti, che dall'alto quasi non si vedevano. De Santis 2019 (pp. 318-320, letto dalla sessione principale): i sepolcri
+   più antichi, fra Adriano e i primi Antonini, a nord della via, da est verso ovest; nella seconda metà del II secolo altri sul lato sud (H, U, T, R): nel 235 ci sono tutte e due le
+   file; in uso fino all'inizio del IV secolo. Il tratto disegnato è solo quello sotto la navata: la necropoli continuava a nord, a est e a ovest (non disegnato). */
 function necropoliVaticana(B){
-  var X=-256.5, Z=-107.9, y=suTerreno(X,Z,0), i, x, w, h, q, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); };
+  var X=-256.5, Z=-107.9, y=suSuolo(X,Z,0), i, x, w, h, q, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); };
   for(i=0;i<17;i++){ x=-8.6+i*1.04; q=y(x,0); B.scatola(1.06,.4,.42,x,q-.3,0,P.selce); }                             // la via funeraria, a nord del muro esterno del circo
   q=y(8.93,1.44); B.scatola(3.5,.4,.42,8.93,q-.3,1.44,P.selce,-.998);                                              // il raccordo con la fine della strada del Borgo (-246,64; -105,02)
-  for(x=-8.1;x<8;x+=w+.14){ w=.55+.3*r(x,1); h=.42+.28*r(x,2); q=y(x,-.78);                                       // la fila nord: i mausolei più antichi
-    B.scatola(w,h+.3,.7,x+w/2,q-.3,-.78,P.mattone).scatola(w+.03,.04,.73,x+w/2,q+h,-.78,P.tufo).scatola(.16,.26,.04,x+w/2,q,-.42,P.ombra); }
-  for(x=-6.9;x<7.4;x+=w+.5+.6*r(x,4)){ w=.45+.25*r(x,3); h=.36+.2*r(x,5); q=y(x,.62);                             // la fila sud, più rada e più tarda
-    B.scatola(w,h+.3,.46,x+w/2,q-.3,.62,P.mattone).scatola(w+.03,.04,.49,x+w/2,q+h,.62,P.tufo).scatola(.14,.22,.04,x+w/2,q,.38,P.ombra); }
+  for(x=-8.1;x<8;x+=w+.1+.08*r(x,6)){ w=.55+.3*r(x,1); h=.4+.2*r(x,2); sepolcro(B,x+w/2,y(x+w/2,-.78),-.78,w,.7,h,0,0); }      // la fila nord: i mausolei più antichi, la porta a sud verso la via
+  for(x=-8.0;x<8;x+=w+.1+.1*r(x,4)){ w=.45+.3*r(x,3); h=.4+.16*r(x,5); sepolcro(B,x+w/2,y(x+w/2,.62),.62,w,.48,h,PI,r(x,7)<.15?1:0); }      // la fila sud, della seconda metà del II secolo, la porta a nord verso la via
 }
-function rotondaVaticana(B){
-  var q=suTerreno(-260.6,-101.4,0)(0,0); B.cilindro(1.3,1.0,0,q-.3,0,P.mattone,null,24).cilindro(1.34,.06,0,q+.7,0,P.travertino,null,24)       // il tamburo basso e largo
-    .cilindro(1.0,1.0,0,q+.76,0,P.mattone,null,20).cupola(1.02,0,q+1.76,0,P.coppi,.32);                                                        // il corpo con le nicchie e la cupola bassa (Heemskerck)
-  for(var k=0;k<8;k++){ var a=k*PI/4+PI/8; B.scatola(.24,.42,.05,1.0*Math.cos(a),q+1.0,1.0*Math.sin(a),P.ombra,-a+PI/2); }      // otto aperture ad arco, scure
+/* La necropoli della via Trionfale (giro del Vaticano, 14 dicembre 2026): Santa Rosa e Autoparco. Musei Vaticani: sepolture lungo la via, «lungo le pendici collinari su vari
+   terrazzamenti», ceti medi e bassi; Turismo Roma: dall'età di Augusto a quella di Costantino, «numerosi edifici sepolcrali e singole sepolture». Il posto da OpenStreetMap (nodo 3721907363,
+   «Necropoli della Via Triumphalis», e il parcheggio «Santa Rosa», via 112132824, che lo contiene; l'Autoparco sta 60 m più a nord). Il terreno del modello lì è quasi piano: le tre terrazze
+   sono piani bassi con un muretto di sostegno, che salgono verso ovest, verso il colle (scelta nostra). De Santis 2019 (p. 316, letto dalla sessione principale): nuclei diversi,
+   «distribuiti senza ordine» sulla parte del colle vicina al primo tratto della strada, uso più fitto nel I-II secolo, declino nel III che finisce agli inizi del IV, viottoli e
+   diverticoli che salivano alle pendici. Quindi i sepolcri (sepolcro()) stanno a gruppi irregolari, girati un poco l'uno sull'altro, con le porte più o meno a est, verso la via (che qui
+   non è disegnata: il tracciato non è noto alle fonti lette); quattro su ventotto sono già lasciati e senza tetto nel 235 (tipo 3). Numero, forme e misure sono uno schema. */
+function necropoliTrionfale(B){
+  var X=-243, Z=-146.5, y=suSuolo(X,Z,0), k, j, n, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); }, messi=[], cont=0;
+  var T=[[2.4,1.0,0],[1.0,-.5,.12],[-.5,-2.0,.24]];      // [lato est, lato ovest, altezza sopra il suolo del lato est]: tre terrazze da 15 m
+  T.forEach(function(p,j){ var xm=(p[0]+p[1])/2, lx=p[0]-p[1], ye=y(p[0],0);
+    if(p[2]>0) for(var sz=0;sz<4;sz++){ var z0=-3.6+1.8*sz, z1=z0+1.8, yb=Math.min(y(p[0],z0),y(p[0],z1),y(p[1],z0),y(p[1],z1))-.03;      // in quattro pezzi lungo la terrazza: il piede 30 cm sotto il suolo più basso del pezzo
+      B.scatola(lx,ye+p[2]-yb,1.8,xm,yb,z0+.9,P.terra); B.scatola(.08,ye+p[2]+.03-yb,1.8,p[0]-.04,yb,z0+.9,P.tufo); }      // il piano della terrazza e il muretto di sostegno, 30 cm più alto
+    for(n=0;n<4;n++){ var cz=-3.0+6.0*(n+r(n,j*11+1))/4, cx=xm+(r(n,j*11+2)-.5)*.3, quanti=3+Math.floor(r(n,j*11+3)*3), m, prova;      // quattro nuclei per terrazza, da tre a cinque sepolcri ciascuno (ne entrano meno: quelli che non trovano posto si lasciano)
+      for(m=0;m<quanti;m++){ for(prova=0;prova<25;prova++){ cont++;
+        var t=r(cont,5), tipo=t<.14?1:t<.24?2:t<.44?3:0, w=tipo===1?.26:tipo===2?.5:.34+.26*r(cont,6), d=tipo===1?.22:tipo===2?.48:.34+.18*r(cont,7), h=tipo===1?.2:tipo===2?.08:.3+.18*r(cont,8);
+        var a=r(cont,9)*6.28, rr=.15+.6*r(cont,10), px=cx+Math.cos(a)*rr*.6, pz=cz+Math.sin(a)*rr, ro=Math.hypot(w,d)/2;
+        if(px+ro>p[0]-.12 || px-ro<p[1]+.1 || Math.abs(pz)+ro>3.5) continue;                          // dentro la sua terrazza
+        if(messi.some(function(q){ return Math.hypot(q[0]-px,q[1]-pz)<q[2]+ro+.08; })) continue;            // non uno dentro l'altro
+        messi.push([px,pz,ro]); sepolcro(B,px,p[2]>0?ye+p[2]:y(px,pz),pz,w,d,h,PI/2+(r(cont,11)-.5)*.9,tipo,p[2]>0?.04:.06); break; } } } });      // qui il suolo è quasi piano: il piede scende 40-60 cm      // la fronte più o meno a est; sulla terrazza il piede sta sul piano
+  RM.necropoliTrionfaleConta=messi.length;      // per le prove: quanti sepolcri
+}
+/* La rotonda in due fasi (giro del Vaticano, 14 dicembre 2026; Vollmer 2019, pp. 313-314 e 349, e Liverani 2006, pp. 501-502, letti dalla sessione principale). PRIMA FASE (fase 1, voce
+   rotondavaticana): per Biering e von Hesberg un cilindro di circa 34 m di diametro, coi bolli di Settimio Severo e di Caracalla, un edificio rotondo su podio sul modello del Pantheon,
+   SENZA tamburo finestrato. Altezze non lette: podio di 2,5 m, muro di 15 m, cupola bassa sono uno schema; la porta a nord, verso la via e la necropoli, è una scelta nostra (a est, a
+   5 m dal podio, sta l'obelisco). SECONDA FASE (voce andreapietro): il pavimento alzato al piano della basilica e la rotonda rifatta col tamburo finestrato; diametro esterno di circa
+   29,7 m (Rasch 1990); la forma segue il disegno di Heemskerck. */
+function rotondaVaticana(B,fase){
+  var q=suTerreno(-260.6,-101.4,0)(0,0), k, a;
+  if(fase===1){
+    B.cilindro(1.8,.55,0,q-.3,0,P.mattone,null,24).cilindro(1.83,.08,0,q+.21,0,P.travertino,null,24)                    // il podio con la sua cornice (che parte 4 cm sotto il piano del podio: due facce in giù alla stessa quota contano nel collaudo delle facce)
+      .cilindro(1.7,1.5,0,q+.25,0,P.mattone,null,24).cilindro(1.74,.07,0,q+1.75,0,P.travertino,null,24)                 // il cilindro di 34 m e il cornicione
+      .cilindro(1.6,.16,0,q+1.82,0,P.mattone,null,24).cupola(1.55,0,q+1.98,0,P.coppi,.3);                               // l'anello d'imposta e la cupola bassa
+    B.scatola(.34,.62,.06,0,q+.25,-1.7,P.ombra);                                                                        // la porta, a nord
+    for(k=0;k<5;k++) B.scatola(.8,.55-.05*k,.07,0,q-.3,-1.835-.07*k,P.travertino);                                      // cinque gradini
+    return; }
+  B.cilindro(1.485,.97,0,q-.27,0,P.mattone,null,24).cilindro(1.52,.06,0,q+.7,0,P.travertino,null,24)       // il tamburo basso e largo (il piede 2,7 m sotto il suolo del centro: più largo di prima, a 3 m il bordo a valle passava la soglia del collaudo)
+    .cilindro(1.14,1.0,0,q+.76,0,P.mattone,null,20).cupola(1.16,0,q+1.76,0,P.coppi,.32);                    // il corpo con le finestre e la cupola bassa (Heemskerck)
+  for(k=0;k<8;k++){ a=k*PI/4+PI/8; B.scatola(.27,.42,.05,1.14*Math.cos(a),q+1.0,1.14*Math.sin(a),P.ombra,-a+PI/2); }      // otto aperture ad arco, scure
 }
 /* L'atrio di San Pietro prima dei portici laterali (giro «Basiliche bis», 7 dicembre 2026). Krautheimer, Corpus V: «The atrium, as it originally existed, had no lateral porticoes.
    They were added only in the later fifth or the early sixth centuries», cominciati da Simplicio (468-483) e finiti da Simmaco (498-514), che «ipsum vero atrium … compaginavit».
@@ -4942,9 +5009,9 @@ var M=[
  /* 3 dicembre 2026: la stessa rotonda prima di diventare Sant'Andrea (Simmaco, 498-514). Datazione discussa (V secolo per Platner e Ashby e per Lanciani, età dei Severi per Gem 2005, letto solo il titolo):
     il modello segue la più recente. La forma dal disegno di Heemskerck (Berlino, verso il 1532-1536, su Wikimedia Commons): un tamburo basso e largo, sopra un corpo rotondo con nicchie
     e finestre ad arco e una cupola bassa. Misure indicative. */
- {id:'rotondavaticana', nome:'Mausoleo rotondo', x:-260.6,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){ rotondaVaticana(B); }},
- {id:'petronilla', nome:'Mausoleo di Onorio (Santa Petronilla)', x:-263.2,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){
-    var q=suTerreno(-263.2,-101.4,0)(0,0); B.cilindro(1.3,1.9,0,q-.3,0,P.mattone,null,18).cono(1.4,.5,0,q+1.6,0,P.coppi,18);
+ {id:'rotondavaticana', nome:'Mausoleo rotondo', x:-260.6,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){ rotondaVaticana(B,1); }},
+ {id:'petronilla', nome:'Mausoleo di Onorio (Santa Petronilla)', x:-263.45,z:-101.4, ry:0, zone:[[0,0,1.6]], fa:function(B){      // 14 dicembre 2026: 2,5 m più a ovest, perché la rotonda di Sant'Andrea rifatta è larga 29,7 m (Rasch) e le due non si compenetrino; il posto delle due resta indicativo
+    var q=suTerreno(-263.45,-101.4,0)(0,0); B.cilindro(1.3,1.9,0,q-.3,0,P.mattone,null,18).cono(1.4,.5,0,q+1.6,0,P.coppi,18);
  }},
  /* Il campanile di San Pietro: «fecit super basilicam beati Petri apostoli turrem, quam ex parte inauravit et ex parte argento investivit, in quo tribus posuit campanis» (Liber Pontificalis, Stefano II, 752-757;
     il passo è un'aggiunta di una parte dei manoscritti). Pochi anni dopo la stessa fonte nomina una «turrem sanctae Mariae ad Grada» all'ingresso dell'atrio: per questo sta lì, accanto ai tre fornici. Forma e misure sono ipotetiche. */
@@ -6247,7 +6314,8 @@ var M=[
     di Lanciani, sui resti di OpenStreetMap presso la stazione Termini. Segue il pendio (PENDIO) come servianetermini; tardi: le case si tolgono dopo i ranghi. libere: un rettangolo per
     tratto di muro, dal filo esterno al piede del terrapieno (girati come il tratto); il varco resta alla via 46 */
  {id:'portaviminale', nome:'Porta Viminale', etichetta:'Porta Viminale', x:130.41, z:-113.27, ry:0, tardi:true, libere:[[-2.084,-1.661,[2.251,.925],0,-.8943],[.357,2.81,[2.36,.925],0,-1.1846],[2.171,5.817,[1.083,.925],0,-.6954]], fa:function(B){ portaViminale(B); }},
- {id:'areacapitolina', nome:'Area Capitolina', etichetta:'Area Capitolina', x:-29, z:0, ry:.5, zone:[], ex:-30.1, ez:6.3, ey:4, lasciaTerrazzi:true, fa:function(B){ areaCapitolina(B); }}      // vuoti, passo 5d (13 dicembre 2026): il recinto attorno al tempio di Giove (areaCapitolina, più in alto), nel riferimento della voce giove; nessuna zona e nessun piano: RM.h e le case non cambiano; lasciaTerrazzi: il riquadro del recinto sugli assi del mondo arrivava sul terrazzo di una casa a nord-est e cambiava RM.hSuolo fino a 3 cm (98 punti su 27.209 della griglia di prova): così il suolo resta quello di prima; il nome sopra la parte sud-ovest dell'area, 40 m in alto, per non cadere su quello del tempio
+ {id:'areacapitolina', nome:'Area Capitolina', etichetta:'Area Capitolina', x:-29, z:0, ry:.5, zone:[], ex:-30.1, ez:6.3, ey:4, lasciaTerrazzi:true, fa:function(B){ areaCapitolina(B); }},      // vuoti, passo 5d (13 dicembre 2026): il recinto attorno al tempio di Giove (areaCapitolina, più in alto), nel riferimento della voce giove; nessuna zona e nessun piano: RM.h e le case non cambiano; lasciaTerrazzi: il riquadro del recinto sugli assi del mondo arrivava sul terrazzo di una casa a nord-est e cambiava RM.hSuolo fino a 3 cm (98 punti su 27.209 della griglia di prova): così il suolo resta quello di prima; il nome sopra la parte sud-ovest dell'area, 40 m in alto, per non cadere su quello del tempio
+ {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, zone:[], fa:function(B){ necropoliTrionfale(B); }}      // giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -6973,7 +7041,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   emilia:'giro', emiliarovina:'giro', giove:'scala', palatino:null, domusflavia:'giro', domusaugustana:'giro', apollopalatino:'scala', settizodio:null, magnamater:'scala',
   tiberiana:'giro', pantheon:'scala', odeon:'giro', domiziano:'giro', traiano:null, tito:'scala', caracalla:'giro', diocleziano:'giro', massenzio:'scala', colossocostantino:null,
   venere:'scala', arcotito:'giro', santamarianova:'scala', adriano:null, augusto:null, pompeo:'giro', marcello:'giro', apollo:'scala', bellona:'scala', laterano:'x+',
-  patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null,
+  patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null, necropolitrionfale:null,
   sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.739,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
   paolo:'x+', paolocostantino:'x+', sabina:[[2.77,1.29],[2.77,-1.29]], mariamaggiore:'x+',      // sabina (giro «Basiliche cristiane»): le porte del nartece sui lati corti, nord e sud (Krautheimer), in coordinate della geometria scalata (0,62)
  stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',

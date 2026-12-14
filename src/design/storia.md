@@ -773,3 +773,14 @@ Stesso pacchetto (`src/prove/ottim/altro/pacchetto-scene-654068c/patch-02.diff`)
 - COPPIE (1306): `affacciaCoppia` in `js/vita.js`, distanza massima da 5 a 8 m: 55 coppie nel 300, 44 nel 410 (`src/prove/g1310/coppie.js` le conta).
 - NON FATTO: horti, Diocleziano, Caracalla, resti di Pompeo, Ottavia, Traiano, Castrense; Nerva ed Emporio sono scatole accostate (1314); verde del Colosseo; case altomedievali.
 - VATICANO PRIMA DI COSTANTINO: richiesta dell'utente dello stesso giorno, riserva 1319: prima la ricerca.
+
+## 14 dicembre 2026, mezzogiorno: il Vaticano prima di Costantino (riserve 1319-1330, scheda 199)
+
+Richiesta dell'utente: «Mi rivedi per bene San Pietro all'inizio? Possibile ci fosse solo il circo e la struttura al centro?». Ricerca (fascicolo `src/testi/dossier/vaticano-prima-di-costantino.md`, §9 per le letture della sessione principale sui PDF scaricati dall'utente: De Santis 2019, Liverani 2006, Vollmer 2019, più il pannello dei Musei Vaticani sull'Autoparco), poi costruzione di un subagente (consegna `consegna-vaticano-2-costruzione.md`, cartella `src/prove/gvat/`), poi correzioni della sessione principale.
+
+- CIRCO (`circoNerone`): dal 235 solo tronconi bassi, più di metà mancanti; niente gradinate, torri, divisorio. L'obelisco resta. Sull'area 17 sepolcri a schema (`SEPOLCRI_CIRCO`, funzione `sepolcro` a quattro tipi) e un viottolo di terra lungo l'asse (scelta nostra: è anche il piano di calpestio che il collaudo chiede davanti alle rotonde, dopo che la spina è sparita).
+- ROTONDA in due fasi (`rotondaVaticana(B,fase)`): fase 1 (`rotondavaticana`, 215-400) cilindro di 34 m su podio, porta a nord; fase 2 (`andreapietro`, dal 400) tamburo di 29,7 m con le finestre. Santa Petronilla 2,5 m più a ovest.
+- NECROPOLI: sotto San Pietro due file (`necropoliVaticana`); voce nuova `necropolitrionfale` in fondo a `M` (tre terrazzi, 28 sepolcri, in uso fino al 320).
+- COLLAUDO: `ingressi.monumenti` peggiorava (rotonde senza piano davanti e sepolcri a ridosso): viottolo e tre sepolcri spostati; poi `facce.monumenti` (cornice del podio alla quota del piano) e `appoggio.monumenti` (seconda rotonda visibile nel 235 per un anno di `CANTIERI` rimasto al 499,6). Alla fine nessuna classe peggiorata; il +1, +1, +5 dei disegni c'è uguale su una copia di HEAD della stessa ora.
+- REGOLE: chi cambia l'anno d'inizio di una voce cerca il suo nome anche in `CANTIERI`; quando si toglie un pezzo di un monumento (qui la spina) si guarda se faceva da piano d'ingresso ai vicini.
+- NON FATTO: terreno e interro della pista (giro del rilievo), Naumachia (dopo Moneti), santuario frigio, ville e campi da togliere dalle aree funerarie (autorizzato, passo a parte), voti.
