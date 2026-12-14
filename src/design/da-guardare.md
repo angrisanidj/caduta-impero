@@ -1650,4 +1650,4 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Dove**: il Colosseo e il circo Massimo nel 600, 800 e 852, dall'alto e sull'iPhone; il Vaticano nel 300 (clic su un sepolcro a sud della rotonda).
 - **Che cosa guardare**: al Colosseo la pietra si legge, il verde è a chiazze, gli alberi nell'arena sono quelli di prima; la cavea del circo Massimo è meno verde; il clic su un sepolcro apre la scheda del circo di Gaio e Nerone.
 - **Non a posto**: alberi a facce piatte; arena del Colosseo ancora un prato scuro; scelta di resa senza fonte.
-- **Crash al PC**: non riprodotto in 85 passaggi fra età imperiale e 800 a «massima». Da dire: che cosa si vede al crash, con quale browser, se a tutto schermo, dopo quanti passaggi.
+- **Crash al PC**: non riprodotto in 145 passaggi fra età imperiale e 800 a «massima», anche a tutto schermo e con cambi rapidi. Ora, se la scheda grafica toglie il contesto, sopra la scena compare un avviso col bottone «Ricarica» (a qualità alta se eri a «massima»). **Da dire la prossima volta che succede**: compare l'avviso o la scena è nera senza avviso? Con quale browser e su che schermo?
