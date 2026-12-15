@@ -1236,3 +1236,16 @@ body.tocco .ev-scena-b{min-height:40px}
   body.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-testo{display:none}
   body.roma-grande.scena-chiesta .evento:not(.raccolta):not(.chiusa) .ev-testo{margin-bottom:4px}
 }
+/* Al PC, dentro la pagina, la didascalia dell'evento non finisce sotto la linea del tempo incollata in fondo (15 dicembre 2026, riserva 1365): quando il bordo basso
+   del riquadro di Roma scendeva sotto la linea del tempo, questa copriva il fondo della didascalia e «continua». Ora il riquadro è una colonna che tiene la didascalia
+   in fondo e la didascalia è «sticky»: sta dove stava (58 px sopra il fondo del riquadro), ma se così finirebbe sotto la linea del tempo (alta 77 px, 8 px dal fondo
+   della finestra) sale con la finestra fino a starle sopra; non esce mai dal riquadro, quindi quando il riquadro sale oltre la cima esce con lui. overflow:clip al posto
+   di hidden: con hidden il riquadro sarebbe lui il contenitore che scorre e la didascalia non vedrebbe la finestra (dove clip non c'è resta hidden: tutto come prima).
+   Solo stili: nessuna misura allo scorrimento. Tutto schermo e schermi fino a 1000 px non cambiano */
+@media (min-width:1001px){
+  body:not(.roma-grande) .riquadro.roma{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;overflow:clip}
+  body:not(.roma-grande) .riquadro.roma>.evento{position:sticky;top:auto;left:auto;right:auto;bottom:97px;flex:none;align-self:stretch;margin:0 12px 58px}
+  body:not(.roma-grande) .riquadro.roma>.evento.chiusa{align-self:flex-start}
+  body.tocco:not(.roma-grande) .riquadro.roma>.evento{margin-bottom:62px}
+  body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento{margin-bottom:150px}      /* dopo quella del tocco, come prima vinceva «confronto» */
+}

@@ -1763,3 +1763,15 @@ Riserva 1364. Che cosa guardare, sul PC e sul telefono (in piedi e coricato), co
 4. **Chiusa la scena** nulla resta acceso.
 
 **Non a posto, già noto**: le fiamme sono coni chiari, schema; quante e dove è una scelta nostra; a 1280 a tutto schermo il gruppo a sud sta in parte sotto la didascalia; il fumo sale fuori dal quadro; a telefono coricato i portatori del 455 restano piccoli. Non provati: telefono vero, Safari. Catture in `src/prove/gscene3/` (fuori dal repository): `prima/`, `dopo/`.
+
+## 214. Al PC la didascalia dell'evento resta sopra la linea del tempo; le fiamme del 546 dette schema (15 dicembre 2026)
+
+Riserva 1365. Che cosa guardare sul PC, dentro la pagina (non a tutto schermo).
+
+1. **Riquadro di Roma a filo del fondo**: tappa dell'800 o del 546, scorri la pagina finché il bordo basso del riquadro di Roma tocca il fondo della finestra o ci finisce sotto: la didascalia sale e resta tutta sopra la linea del tempo, con «continua ▾» visibile.
+2. **«continua ▾» e «riduci ▴»**: in quella posizione un clic apre il testo intero (sale verso l'alto) e un altro lo richiude.
+3. **Riquadro in cima o che esce in alto**: con il riquadro tutto in vista la didascalia sta dove stava; scorrendo oltre, quando il riquadro esce in alto la didascalia esce con lui e non resta appesa alla finestra.
+4. **Tutto schermo e telefono**: nulla cambia (a tutto schermo la didascalia sta in basso a sinistra sopra la linea del tempo come prima).
+5. **546, testo della didascalia**: in fondo la frase nuova: le fiamme su Trastevere sono uno schema, quante e dove l'abbiamo scelto noi.
+
+**Non a posto, già noto**: col riquadro a filo del fondo i bottoni di zoom, vista d'insieme e schermo intero restano sotto la linea del tempo, com'era prima; con «Prima e dopo» acceso la barra del confronto può restare sotto la linea. Non provati: Safari (serve Safari 16 o più nuovo; prima resta com'era), Firefox, telefono vero. Catture in `src/prove/gdida/` (fuori dal repository): `prima/`, `dopo/`.
