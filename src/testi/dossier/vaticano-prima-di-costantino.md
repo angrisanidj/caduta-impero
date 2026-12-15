@@ -348,3 +348,13 @@ Il modello comincia nel 235: del circo conta solo ciò che restava visibile.
 3. P. Liverani 2006 sull'orografia del colle Vaticano: le tavole delle sezioni da cui vengono le figg. 2 e 9 del 2025, per leggere le quote dei livelli.
 4. R. Gem 2005 e 2013, J. Niebaum 2007, J. J. Rasch 1990, R. Biering e H. von Hesberg 1987: misure e alzato delle due fasi della rotonda.
 5. Castagnoli e Magi (§7 punto 4): restano, ma ora servono solo per il circo prima del 235.
+
+## 11. Il prospetto della rotonda in Vollmer, fig. 3 (15 dicembre 2026)
+
+FIGURA NON GUARDATA. Vollmer 2019 (*JdI* 134, pp. 311-349) su Academia (`academia.edu/41812912`), aperto dal pannello del browser senza conto (consegna `src/prove/consegne/consegna-fonti-15dic-terzo-giro-ricerca.md`, punto C). Senza conto la pagina mostra come immagine solo la prima pagina (una miniatura di 600 x 786 punti); le altre pagine sono solo strato di testo. La fig. 3 (Abb. 3, p. 314) non si vede. Nessuna altezza letta né misurata.
+
+Dallo strato di testo, LETTA la didascalia (p. 314): veduta della rotonda di Sant'Andrea e sezione di San Pietro antico coi livelli dei pavimenti, «nach dem Vorbild des Pantheon»; fonte: Biering e von Hesberg 1987, p. 158, fig. 8 (disegno di R. Biering). Riletti nello stesso giro, già nel §9: per Biering e von Hesberg, alzato il pavimento al livello della basilica, l'edificio sarebbe stato rifatto in una seconda fase come rotonda a cleristorio riusando i mattoni; Rasch accetta in gran parte, ma con diametro esterno di circa 29,70 m e tenendo il muro della prima fase fino alla cornice di coronamento. In più (note, stesse pagine): Simmaco fece fare scale per salire a Sant'Andrea (*Liber Pontificalis* I, 262 Duchesne), quindi l'ingresso stava più in alto del piano a sud della basilica; Rasch, dal piano del XVI secolo, calcola 3,20 m di dislivello fino al pavimento (Rasch 1990, p. 15 nota 61); le scale furono rifatte sotto Leone III (795-816; *Liber Pontificalis* II, 28). Sono notizie lette di seconda mano in Vollmer, non sulle edizioni.
+
+Per chi costruisce: nulla di nuovo sulle altezze. Se si vuole la porta di `andreapietro` sopra il piano attorno, con una scala (dal 498-514 e rifatta prima dell'800), la notizia c'è; il dislivello di 3,20 m è del XVI secolo e non vale per l'800.
+
+Da far aprire all'utente: la fig. 3 di Vollmer (serve il PDF intero, cioè un conto Academia suo, o la rivista in biblioteca), meglio ancora Biering e von Hesberg 1987, p. 158, fig. 8, da cui viene.

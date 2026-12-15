@@ -101,3 +101,9 @@ Testo intero letto: vedi `src/testi/dossier/vie-medioevo.md`.
 Buchi: SV 2001 (RM 108) lo deve aprire l'utente (biblioteca o JSTOR/DAI); Santangeli Valenzani 1997 (Yumpu bloccato); Meneghini e Santangeli Valenzani 2004, pp. 31-51 e 133-142 (sulla *domus solarata*, citato a p. 285 nota 6).
 
 Dove l'altro assistente aveva riferito giusto e dove no (righe G22, G23): giusto che la fig. 3 di Meneghini (p. 292) è una veduta a colori di tutto il foro nel IX secolo. Per SV 2001 la copia che indica oggi è chiusa da un accesso: la sua «visione» della fig. 3 non si può controllare.
+
+## Santangeli Valenzani 2001, terzo tentativo (15 dicembre 2026)
+
+NON RAGGIUNTO. R. Santangeli Valenzani, *RM* 108 (2001), pp. 269-283, copia `rometheimperialfora19952010.wordpress.com/wp-content/uploads/2015/05/fori-rm-2001.pdf`, aperta dal pannello del browser (consegna `src/prove/consegne/consegna-fonti-15dic-terzo-giro-ricerca.md`, punto B): risposta 403 con la pagina di WordPress «This file requires authorization: You must be logged in and a member of this blog». È un accesso riservato ai membri del blog: non si entra, non l'ho aggirato. Nessun testo né figura letti; le misure delle case del Foro di Nerva, le coperture e gli ambienti di servizio di p. 272 restano NON VERIFICATI. Il modello non cambia.
+
+Da far aprire all'utente: il fascicolo di *RM* 108 (2001) in biblioteca, o una copia sua; per la pianta, *Il Foro di Traiano nel Medioevo e nel Rinascimento. Scavi 1998-2007*, p. 160, fig. 3.3 (riga G25 di `src/testi/fonti-mancanti.md`).

@@ -2208,3 +2208,71 @@ L'utente ha scaricato gli atti di Cadice (lo stesso file già in `src/prove/gfon
 **Fig. 20 (p. 406):** sezione didattica lungo via delle Botteghe Oscure coi piani dal I secolo a.C. al XIX; le sigle dei secoli a destra non si leggono; al piano dell'VIII-IX secolo è disegnata una calcara rotonda. Nessuna misura.
 
 Per chi costruisce (vale accanto alla tabella «Balbo» qui sopra): 1 fronte dei portici sul cortile ad ARCATE su pilastri con semicolonna, interasse circa 4,9 m, navata unica profonda circa 12 m (fase imperiale: è quella del 235); 2 edificio di circa 37 x 14 m al centro del cortile (frammento 634 della Forma Urbis, funzione discussa); 3 fascia di vani profonda circa 18 m fra scena e cortile; 4 negli anni tardi, come ricostruzione di Manacorda e non come dato: portici ancora coperti in età tardoantica, cortile a orti, e nel medioevo la chiesa al centro, un braccio di portico ancora in piedi, case nella cavea. Le misure del modello (Crypta di 94 x 65 m, esedra di 12 m) vanno confrontate con queste nel giro di Balbo: NON confrontate oggi sul codice. NON riportata sulla scena con punti di oggi.
+
+## Pompeo su Monterroso, terza lettura (15 dicembre 2026)
+
+Fonte: A. Monterroso Checa, «Il complesso pompeiano del Campo Marzio. Forma e dibattito», in *Topographie et urbanisme de la Rome antique* (Presses universitaires de Caen, collana Symposia), pp. 277-305, edizione OpenEdition `books.openedition.org/puc/29029`, letta dal pannello del browser, senza conto e senza verifiche. LETTO TUTTO IL TESTO (paragrafi 1-107) e le note. L'edizione in rete NON dà i numeri di pagina della stampa, solo i paragrafi numerati: qui sotto cito «§» col numero del paragrafo. Consegna `src/prove/consegne/consegna-fonti-15dic-terzo-giro-ricerca.md`, punto A.
+
+Figure GUARDATE (nell'edizione in rete sono al più 907-1181 punti di larghezza; mostrate nella pagina stessa senza scaricarle su disco; misure lette sui pixel dell'immagine, «misura mia»): 3, 4, 5, 6, 13, 19. Non guardate: 1, 2, 7-12, 14-18.
+
+### Che cosa dice il testo (parole nostre)
+
+- Facciata: tre ordini ad arcate più un attico, «in altro modo non si sarebbe potuto raggiungere il livello del tempio» (§100); altrove dice «quattr'ordini» contando l'attico (§8, §37). La prova è un capitello corinzio di semicolonna (§8, §36-37), di provenienza ignota, oggi in piazza Cairoli (nota 25): l'autore lo dà di 1,20 m di diametro (nota 25).
+- Altezza totale: «bisogna raggiungere i 45 m» (§12, contro la facciata a due ordini più attico di Madeleine, il cui attico è alto «quasi quanto i due ordini inferiori insieme»).
+- Diametro 165 m (§30, §39); cavea in 18 cunei (§8, §39); gradinata continua, SENZA podi fra i meniani (§39, contro Packer e Filippi); pendenza delle volte 28° (§37); muri radiali doppi solo nel giro esterno (§39).
+- Tempio di Venere: DENTRO il giro della cavea, in cima, a cella trasversale («celle barlongue»), sei colonne in fronte (il dipinto di Santa Maria Maggiore ne mostra quattro, ma per l'autore erano sei), NON sporge fuori (§37-38, §100). Il muro che sporge dietro la cavea sotto Palazzo Pio è per lui una «cassa di scale» esterna (§32-35), una sola documentata, forse altre due alle estremità, non ricostruite (§34).
+- Colonne del tempio: un fusto di marmo lunense di 1,20 m di diametro; per ipotesi colonne di 12 m, fregio di circa 1,50 m, tempio alto almeno 16-17 m (§36).
+- Scena: alla fine del II secolo sale fino alla cima della cavea, circa 40 m, con tre ordini più l'attico; la scena tardorepubblicana, per lui, a due ordini (§100, «riconosco il mio errore»).
+- Portico in cima alla cavea: è dove l'autore mette le quattordici statue delle nazioni di Coponio, ai lati del tempio (§63). Il testo non ne dà forma né misure.
+- Portico dietro la scena: per l'autore uno spazio in gran parte aperto (§60, §100), con un viale porticato centrale e portici doppi su parte dei lati lunghi (fig. 16, non guardata; §83-86); platani solo in una fila presso l'Hecatostylum, fuori dal portico (§57-58). L'ultima ricostruzione del complesso è di età teodoriciana (§45, da LTUR IV).
+- Curia: edificio isolato, chiuso da Augusto con un blocco di 6,5 m di larghezza alto almeno 2 m al posto del seggio (§92-95); dopo Augusto «non succede niente» fino allo spoglio medievale (§95).
+- Dove si scosta da Madeleine: lei ha due ordini più un attico altissimo, tempio in alto sul basamento sporgente, traffico solo per le scale esterne (§12-13, §34); da Packer e Burge: cuneo centrale diverso dagli altri, vomitori solo alla precinzione dei cavalieri, podi fra i meniani, nessuna sezione sull'asse (§11, §39). Della facciata di Burge il testo non parla.
+
+### Le figure guardate
+
+- **Fig. 5, «Sezione nell'asse trasversale del teatro»** (disegno della tesi del 2006, nota 18), con scala grafica di 25 m (10,3 punti per metro, misurata sui cinque tratti della scala: scarto ± 0,2 m sulle quote). È la sezione sull'asse del tempio. Misure mie dal piano di terra della sezione:
+  - muro esterno (facciata) fino a 44,3 m; la punta del frontone del tempio arriva alla stessa quota;
+  - pavimento del tempio a 25,2 m, sopra un massiccio pieno che scende fino a terra; colonna col capitello da 25,2 a 37,0 m (11,8 m: torna coi 12 m del §36); cornice del tempio a 40,0 m;
+  - il tempio sta CONTRO la facciata: la parete di fondo della cella è il muro esterno del teatro, dai 25 m in su;
+  - la cavea sale dritta da terra fino al tempio con una pendenza di circa 27° sul disegno (26,7°, misura mia) e arriva in cima a circa 25 m; profondità della cavea in pianta, dalla facciata al piede delle gradinate, circa 59 m;
+  - dentro il muro esterno, al piano terreno, un varco ad arco alto circa 10 m e largo circa 3,7 m, e scale interne che salgono verso il tempio;
+  - fuori dalla facciata, la «cassa di scale» esterna: un corpo di muratura alto circa 11,6 m con una rampa che sale verso la facciata.
+- **Fig. 6, «Sezione nell'asse longitudinale del teatro»** (dal libro del 2010), con scala grafica di 20 m (6,70 punti per metro; scarto ± 0,3 m). È la sezione sul diametro, vista verso il tempio. Misure mie:
+  - larghezza fra le facce esterne della facciata: circa 162-163 m (il testo dice 165 con le semicolonne);
+  - muro esterno fino a 44,2 m; sopra, una fila fitta di PALI DEL VELARIO alti circa 3,4 m (fino a 47,6 m);
+  - in cima alla cavea un PORTICO A COLONNE su tutto il giro, aperto verso l'orchestra: pavimento a circa 30,8 m, colonne di circa 5,9 m (fino a 36,8 m), trabeazione fino a circa 37,8 m, poi un tetto a una falda che sale fino al muro esterno a circa 41,3 m; il muro esterno sopra il tetto fa da attico fino a 44,2 m;
+  - fra l'ultima fila della cavea (circa 24,8 m) e il pavimento del portico c'è un muro di circa 6 m con porte;
+  - il tempio, in mezzo, ha la fronte esastila corinzia col frontone (punta a 44,1 m), colonne da 25,6 a 36,8 m (11,2 m), interasse di circa 2,8 m, larghezza della fronte con le ante circa 21 m; una scala scende dal tempio nelle gradinate; il portico in cima si attacca ai fianchi del tempio, che è più basso del portico di circa 5 m al pavimento.
+  - Le quote scritte a sinistra della figura (piccole cifre accanto alle linee di livello) NON si leggono a questa risoluzione.
+- **Fig. 4, «Interpretazione generale del complesso»**: pianta del teatro e della scena sopra i frammenti della Forma Urbis del portico. Due scale grafiche: «20 cm» (sul marmo) e «50 m» (sul terreno), di uguale lunghezza (242 punti; 4,84 punti per metro, con lo scarto del 4% fra i 48 m che darebbero 20 cm a 1:240 e i 50 m scritti). Misure mie: diametro della cavea circa 161 m (± 6); il TEMPIO è disegnato DENTRO il giro della cavea, sull'asse, con sei colonne verso l'orchestra, a circa 11 m dentro il bordo esterno; FUORI, la cassa di scale rettangolare sporge di circa 24 m ed è larga circa 22 m; edificio della scena lungo circa 84-87 m e profondo circa 20 m, con tre nicchie nella fronte (una rettangolare al centro, due curve ai lati) e file di colonne; cavea divisa da scale radiali e da due precinzioni. Nella figura non ho trovato la freccia del nord; il portico, coi frammenti, sta sotto la scena.
+- **Fig. 3, «Esempio di sviluppo dell'interpretazione del settore inferiore della cavea»**: quattro tavole in fila sulla carta catastale di oggi, dai resti visti nelle cantine alla pianta intera; nell'ultima compare la cassa di scale sull'asse e il giro esterno a puntini. È un metodo, non una misura: nessuna scala leggibile.
+- **Fig. 13**: fotografie del fusto scanalato di marmo (in piedi in una cantina voltata, oggi un ristorante) e del capitello corinzio di travertino della semicolonna. Nessuna scala nella foto: il diametro di 1,20 m viene dal testo.
+- **Fig. 19**: acquerello evocativo di Gassend (2009) sopra la Roma di oggi (con la cupola di Sant'Andrea della Valle): facciata ad arcate su più ordini, in cima alla cavea un portico coperto con tetto di tegole su tutto il giro, il tempio col tetto rosso in cima all'asse, la scena alta. È un disegno d'immaginazione dichiarato («dipinto evocativo»): nessuna misura.
+
+### Tabella per chi costruisce (Pompeo; vale accanto alle tabelle precedenti)
+
+| Che cosa | Modello oggi (scheda `pompeo`, passi 3 e 7) | Monterroso | Dove | Certezza | Che cosa cambierebbe |
+|---|---|---|---|---|---|
+| Ordini della facciata | tre ordini più attico | tre ordini ad arcate più attico | §100, §8, §37 | ipotesi dell'autore, poggiata su un capitello | regge |
+| Altezza totale | cima dell'attico a 41,8 m | 45 m (testo); 44,2-44,3 m sulle figg. 5 e 6, pali fino a 47,6 | §12; figg. 5, 6 | ricostruzione | si potrebbe alzare a circa 44 m; da decidere: le altre letture (Burge) non danno cifre |
+| Attico | pieno, da 30 a 41,8 m, lesene, finestrelle, mensole e pali | sopra il tetto del portico il muro esterno sale fino a 44,2 m; pali del velario in cima, fitti | fig. 6 | ricostruzione | regge l'idea (attico pieno con pali); quote diverse; le finestrelle e le mensole non si leggono a questa risoluzione |
+| Diametro | 160 m | 165 m (testo); 162-163 m fra le facce esterne (fig. 6); 161 ± 6 m (fig. 4) | §30, §39; figg. 4, 6 | resti e ricostruzione | regge (dentro lo scarto) |
+| Cunei | (da guardare nel codice) | 18 | §8, §39 | ipotesi | contare nel modello |
+| Gradinata | (da guardare) | continua, senza podi fra i meniani; pendenza 28° (27° sul disegno) | §37, §39; fig. 5 | ipotesi dell'autore contro Packer e Filippi | se il modello ha un podio a metà cavea, per Monterroso è sbagliato; le fonti divergono: va scritto |
+| Cima della cavea | ultima fila a 28,8 m | circa 24,8-25 m | figg. 5, 6 | ricostruzione | divergenza di 4 m: da decidere col resto delle quote |
+| Portico in cima alla cavea | portico a colonne (Burge), a schema | portico a colonne su tutto il giro, su un muro di circa 6 m sopra l'ultima fila; colonne di circa 5,9 m, tetto a una falda fino al muro esterno; vi stanno le statue delle nazioni | fig. 6; §63 | ricostruzione (l'autore lo disegna, il testo non lo descrive) | regge l'idea; cambierebbe la quota (pavimento a circa 31 m, colonne fino a 37) e il tetto a falda invece che piano |
+| Tempio di Venere | fuori dalla facciata? (riserva 633; scheda con le due ipotesi) | DENTRO il giro, contro la facciata, a cella trasversale, esastilo corinzio, colonne di 1,2 x 12 m, pavimento a 25 m, punta del frontone a 44 m; fronte larga circa 21 m | §36-38, §100; figg. 4, 5, 6 | ipotesi dell'autore, discussa (Madeleine contraria, Letellier-Taillefer prudente) | se si sceglie Monterroso: tempio dentro la cavea in cima all'asse, nessun basamento sporgente; dietro, fuori, la cassa di scale di circa 22 x 24 m alta circa 12 m |
+| Scala esterna | (da guardare) | una «cassa di scale» sporgente sull'asse | §32-35; figg. 4, 5 | ipotesi su un muro che c'è | come sopra |
+| Scena nel 235 | alta 29 m (schema) | fine II secolo: alta fino alla cima della cavea, circa 40 m, tre ordini più attico | §100 | ipotesi dell'autore (cambiata rispetto al 2010) | dal 200 circa la scena alta circa 40 m: grosso cambio da decidere; la lunghezza (circa 84-87 m sulla fig. 4) da confrontare col modello |
+| Portico dietro la scena | (vedi giri precedenti: Hecatostylum, olmi) | in gran parte aperto, viale porticato centrale, platani solo presso l'Hecatostylum | §57-61, §83-86, §100 | ipotesi | nessun cambio urgente; la fig. 16 non è guardata |
+
+### Buchi
+
+- Le quote scritte nella fig. 6 non si leggono (immagine piccola): le misure sono mie sulla scala grafica.
+- Nessun numero di pagina della stampa: l'edizione in rete numera i paragrafi.
+- Non guardate le figg. 1, 2, 7-12, 14-18 (la 16, sulla forma del portico, servirebbe).
+- Restano il libro del 2010 (*Theatrum Pompei*, CSIC) con le pp. 306-309 e la fig. 253, *Romula* 5 (2006) e il PDF di Cordova: questo contributo NON li sostituisce per le misure, ma ne dà le tavole conclusive (figg. 4-6).
+
+### Dove l'altro assistente aveva riferito giusto e dove no (righe G15, G20, G24)
+
+Giusti: tre ordini più l'attico (§100); circa 45 m (§12); 18 cunei (§8, §39); 165 m di diametro (§30); tempio a cella trasversale, esastilo (§100); scena di fine II secolo di circa 40 m (§100); colonne di 1,20 m, alte 12 m per ipotesi, tempio alto almeno 16-17 m (§36); i contenuti delle figure 3, 4, 5, 6, 13 e 19. Da precisare: «il capitello del terzo ordine» è di semicolonna e di provenienza ignota (nota 25); la fig. 5 è della tesi del 2006, non del libro (nota 18). Non controllabili: i numeri di pagina delle figure (283, 284, 285, 291, 303), perché l'edizione in rete non li dà.
