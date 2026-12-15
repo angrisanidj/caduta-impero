@@ -1144,7 +1144,7 @@ var vandali455=pigraV('vandali455',454.6,456,function(){      // dall'11 dicembr
   B.quad([pa[0]-tg.x*.035,-.38,pa[1]-tg.z*.035],[pa[0]+tg.x*.035,-.38,pa[1]+tg.z*.035],[pb[0]+tg.x*.035,yb,pb[1]+tg.z*.035],[pb[0]-tg.x*.035,yb,pb[1]-tg.z*.035],P.tronco);      // la passerella dalla chiatta di mezzo alla riva (Isis Geminiana)
   for(i=0;i<10;i++){ var xr=riva[0]-nr[0]*(.2+(i%3)*.15)+tg.x*(i-5)*.25, zr=riva[1]-nr[1]*(.2+(i%3)*.15)+tg.z*(i-5)*.25; uomo(B,xr,zr,H(xr,zr),C.grigio,null,Math.atan2(-nr[0],-nr[1])); }      // chi carica, sulla riva
   },2);
-  var VR=mira(riva[0]-nr[0]*.5,riva[1]-nr[1]*.5,[F.x-nr[0]*13+tg.x*9,H(riva[0],riva[1])+9,F.z-nr[1]*13+tg.z*9]);
+  var RV=5.9, VR=window.innerWidth<700?mira(F.x+nr[0]*10,F.z+nr[1]*10,[F.x-nr[0]*5.5+tg.x*3.6,H(riva[0],riva[1])+4.6,F.z-nr[1]*5.5+tg.z*3.6]):window.innerHeight<500?mira(F.x+nr[0]*RV,F.z+nr[1]*RV,[F.x-nr[0]*5.8+tg.x*4,H(riva[0],riva[1])+4.6,F.z-nr[1]*5.8+tg.z*4]):mira(F.x+nr[0]*RV,F.z+nr[1]*RV,[F.x-nr[0]*8.2+tg.x*5.6,H(riva[0],riva[1])+6.2,F.z-nr[1]*8.2+tg.z*5.6]);      // 15 dicembre 2026 (riserva 1364): la riga «Il bottino scende alle navi» guarda fra le chiatte e chi carica sulla riva, più da vicino (sul telefono in piedi la camera è più vicina perché RM.adatta poi la allontana, e il punto guardato sta oltre la riva perché alto() e la didascalia portano il soggetto in alto; sul telefono coricato più vicina); prima la camera stava a circa 210 m, 90 m sopra la riva, e le chiatte erano piccole, in alto o sopra la didascalia
   return {g:maglia(B), da:454.6, a:456, vista:VR};
 });
 
@@ -2394,11 +2394,28 @@ var totila546=pigra('totila546',545.6,547,function(){
   var gAl=new THREE.CircleGeometry(.6,14).rotateX(-Math.PI/2), cAl=new Float32Array(gAl.attributes.position.count*3); cAl[0]=cAl[1]=cAl[2]=1; gAl.setAttribute('color',new THREE.BufferAttribute(cAl,3));      // il chiaro sfuma dal centro (bianco) al bordo (nero: con la somma dei colori non aggiunge nulla), senza una trama
   var aloni=new THREE.InstancedMesh(gAl,new THREE.MeshBasicMaterial({color:0xff8a30,vertexColors:true,transparent:true,opacity:.24,depthWrite:false,blending:THREE.AdditiveBlending}),Math.max(1,torce546.length));      // 15 dicembre 2026 (riserva 1349): il chiaro caldo delle fiaccole a terra, come le fiamme senza luci; scelta di resa
   torce546.forEach(function(p,j){ m4.makeTranslation(p[0],H(p[0],p[2])+.02,p[2]); aloni.setMatrixAt(j,m4); }); aloni.count=torce546.length; aloni.frustumCulled=false; aloni.visible=false; aloni.renderOrder=2; mg.add(aloni);
-  return {g:mg, da:545.6, a:547, fuochi:fuochi, aloni:aloni};
+  /* 15 dicembre 2026 (riserva 1364): Trastevere che brucia, da leggere dal volo della riga 2. Prima c'erano solo i due fuochi di EVENTI (js/eventi.js: due chiarori piccoli).
+     Qui una fiamma e un chiaro a terra su ciascuna delle case che js/citta.js fa bruciare nel 546 (b.fuoco, gusci anneriti: sono solo tre) e su una spirale fissa attorno
+     ai due fuochi di EVENTI, entro il raggio dei loro fumi: l'incendio resta quello di un pezzo del quartiere, non di tutta la riva. Grandezza, numero e posti delle fiamme
+     sono una scelta di resa; nessun numero a caso (FILI identica). */
+  var arse=(RM.isolati||[]).filter(function(b){ return b.fuoco===546; }).map(function(b){ return [b.x,b.z]; }), ev546=((D.EVENTI||[]).filter(function(e){ return e.id==='totila546'; })[0]||{}).fuochi||[];
+  ev546.forEach(function(f,i){ var n=Math.round(6*f[2]), j, r, a, x, z; for(j=0;j<n;j++){ r=6*f[2]*Math.sqrt((j+.5)/n); a=j*2.39996+i*1.3; x=f[0]+Math.cos(a)*r; z=f[1]+Math.sin(a)*r; if(RM.distFiume(x,z)>7) arse.push([x,z]); } });      // in più, attorno ai due fuochi di EVENTI, punti su una spirale fissa entro il raggio dei loro fumi (7 unità per la forza 1), fuori dal fiume
+  var nA=Math.max(1,arse.length);
+  var fArse=new THREE.InstancedMesh(new THREE.ConeGeometry(.2,1,5).translate(0,.5,0),new THREE.MeshBasicMaterial({color:0xff5a14,transparent:true,opacity:0,depthWrite:false}),nA);      // le fiamme: coni stretti, senza luci, come le fiaccole
+  var gCh=gAl.clone(), cArse=new THREE.InstancedMesh(gCh,new THREE.MeshBasicMaterial({color:0xff6a20,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}),nA);      // il chiaro caldo attorno a ogni fuoco, lo stesso disco sfumato delle fiaccole
+  var s4=new THREE.Vector3(), q4=new THREE.Quaternion(), p4=new THREE.Vector3();
+  arse.forEach(function(b,j){ var y=H(b[0],b[1]), k=.7+.3*((j*7)%5)/4;      // altezze diverse, da un conto fisso
+    p4.set(b[0],y+.2,b[1]); s4.set(k*2.4,k*2.6,k*2.4); fArse.setMatrixAt(j,m4.compose(p4,q4,s4));
+    p4.set(b[0],y+.03,b[1]); s4.set(5,1,5); cArse.setMatrixAt(j,m4.compose(p4,q4,s4)); });
+  fArse.count=cArse.count=arse.length; fArse.frustumCulled=cArse.frustumCulled=false; fArse.visible=cArse.visible=false; fArse.renderOrder=cArse.renderOrder=2; mg.add(fArse); mg.add(cArse);
+  return {g:mg, da:545.6, a:547, fuochi:fuochi, aloni:aloni, fArse:fArse, cArse:cArse, nArse:arse.length};
 });
 var NOTTE546=.78;      // quanto è fonda la notte della prima riga (1 è quella del comando «Notte»)
+function ardeTrastevere(k,t){ var f=totila546.fArse, c=totila546.cArse; if(!f||!c) return;      // 15 dicembre 2026 (riserva 1364): le case che bruciano in Trastevere si accendono col volo della riga 2 (da 5,6 a 7 secondi) e restano accese; nella riga 1 spente
+  f.visible=c.visible=k>.01; if(!f.visible) return; var tr=.85+.15*Math.sin(t*7.3)*Math.sin(t*4.1+1);      // un tremolio lento di tutte insieme, senza toccare le istanze
+  f.material.opacity=.95*k*tr; c.material.opacity=.75*k*tr; }
 /* da porta Asinaria a Trastevere, che brucia: il volo parte a 5,6 secondi e arriva a 7, con la riga 2 (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
-var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(NOTTE546*n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; if(totila546.aloni) totila546.aloni.visible=n>.05; }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // NOTTE546: una notte di luna, meno fonda del comando «Notte», perché la colonna si legga (15 dicembre 2026, scelta di resa). La terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
+var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(NOTTE546*n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; if(totila546.aloni) totila546.aloni.visible=n>.05; ardeTrastevere(RM.sfuma(5.6,7,t),t); }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // NOTTE546: una notte di luna, meno fonda del comando «Notte», perché la colonna si legga (15 dicembre 2026, scelta di resa). La terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
   azioni:[[5.6,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c,1.4); }]]});      // 15 dicembre 2026 (riserva 1357): il volo parte con l'alba e arriva su Trastevere a 7 s, quando compare la riga 2; prima partiva a 7 s e per un secondo e mezzo la riga «Trastevere brucia» stava sul circo Massimo
 ANIMA[546]=function(){ if(chiesta || !document.body.classList.contains('roma-grande')) avvia(seq546); };      // chiesta col bottone parte anche a tutto schermo (riserva 1335)
 

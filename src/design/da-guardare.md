@@ -1752,3 +1752,14 @@ Riserva 1363 (dalla 1355). Che cosa guardare, sul PC e sul telefono.
 6. **Testo**: nel piede, paragrafo delle strade, la frase su Roberto Meneghini, gli anni 700-800 nostri e le eccezioni.
 
 **Non a posto, già noto**: da vicino le schegge sono ovali piatti di misura simile, sparsi un po' a pois; tono e quantità sono scelte nostre; il battuto non è rialzato sopra il piano antico; le vie non tenute fra case abitate restano lastricate anche nell'852; il capo della via Nova presso l'arco di Tito resta lastricato per una decina di metri. Non provati: telefono vero, notte, Safari. Catture in `src/prove/gvie852/` (fuori dal repository): `prima/`, `dopo5/`, `finale/`, `prima-fin/`, `diff/`.
+
+## 213. Scene del 455 e del 546: le chiatte del bottino, Trastevere che brucia (15 dicembre 2026)
+
+Riserva 1364. Che cosa guardare, sul PC e sul telefono (in piedi e coricato), col bottone «▶ Guarda la scena».
+
+1. **455, riga 3 «Il bottino scende alle navi»**: la vista arriva dal fiume su porta Portese più da vicino di prima; in quadro le tre chiatte col carico d'oro e di bronzo e la fila che scende dalla porta alla riva. Sul telefono in piedi chiatte e fila stanno sopra la didascalia.
+2. **546, riga 2 «Trastevere brucia»**: col volo da porta Asinaria si accendono una quindicina di fiamme con un chiaro arancione a terra, in due gruppi presso Santa Maria in Trastevere e più a sud; tremolano piano e restano accese nella riga 3. Deve sembrare l'incendio di un pezzo del quartiere, non di tutta la riva.
+3. **546, riga 1**: la notte a porta Asinaria è come prima, senza fiamme in Trastevere aggiunte.
+4. **Chiusa la scena** nulla resta acceso.
+
+**Non a posto, già noto**: le fiamme sono coni chiari, schema; quante e dove è una scelta nostra; a 1280 a tutto schermo il gruppo a sud sta in parte sotto la didascalia; il fumo sale fuori dal quadro; a telefono coricato i portatori del 455 restano piccoli. Non provati: telefono vero, Safari. Catture in `src/prove/gscene3/` (fuori dal repository): `prima/`, `dopo/`.
