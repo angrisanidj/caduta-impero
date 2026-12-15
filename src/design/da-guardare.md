@@ -1697,3 +1697,23 @@ Scorciatoia di prova: `?guarda=<monumento>&anno=<anno>&dist=<distanza in decine 
 - **Che cosa è cambiato**: nell'846, dopo l'arrivo delle navi, la fila dei cavalieri saraceni galoppa verso l'atrio di San Pietro e si ferma davanti; la vista la segue da est, dietro la fila, e poi guarda l'atrio da nord-est (non gira più di mezzo giro). Nel 546, nella prima riga, la notte è meno fonda (luna) e attorno alle fiaccole c'è un chiaro caldo a terra: la colonna dei Goti si legge. Sul telefono coricato, a tutto schermo, gli strumenti stanno nel menu e la didascalia è stretta a sinistra.
 - **Da guardare**: «▶ Guarda la scena» nell'846 fino alla fine (18 secondi), al PC e sul telefono in piedi e coricato; nel 546 i primi sette secondi; sul telefono coricato anche 455 e 800; uscire dal tutto schermo a scena aperta.
 - **Non a posto**: le zampe dei cavalli non si muovono; i cavalieri compaiono di colpo sulla riva; la milizia romana non è più in quadro nella seconda vista; la luce del 546 è una scelta di resa e la pagina non lo dice ancora; non provati telefono vero e Safari.
+- **Corretto dalla sessione principale prima di pubblicare** (riserva 1352): le tre didascalie della sequenza del 546 erano spente da un commento a metà riga; la notte non resta più dopo l'uscita dal tutto schermo; il chiaro delle fiaccole sfuma verso il bordo; la pagina ora dice che la luce del 546 e la corsa dell'846 sono scelte di resa.
+
+## 209. Le due prove dietro parametro, da fare sui telefoni (15 dicembre 2026)
+
+Sono le due cose in rete solo dietro un parametro dell'indirizzo. Si accendono a tutti solo dopo queste prove. Indirizzo di base: `https://angrisanidj.github.io/caduta-impero/`.
+
+**A. Apertura in parallelo (`?parallelo=auto`)**: la città dovrebbe comparire prima alla prima e alla seconda visita.
+
+1. Sul PC e su un telefono Android: apri l'indirizzo con `?parallelo=auto` in fondo, in una scheda nuova, e conta i secondi fino a quando sparisce «Preparo la grafica». Chiudi la scheda e ripeti altre due volte. Poi fai lo stesso tre volte senza parametro.
+2. Sull'iPhone la strada nuova è spenta per prudenza: lì l'indirizzo è `?prepara=1&parallelo=auto`. Stesse tre aperture, e tre senza parametri.
+3. Che cosa dirmi: i secondi delle sei aperture per dispositivo; se la pagina si blocca, resta nera o salta; se dopo il velo la scena va a scatti per qualche secondo.
+4. Qui al PC: 18, 16 e 12 secondi col parametro contro 30, 12 e 13 senza.
+
+**B. Case a filo di tutte le vie (`?fronti=tutte`)**: circa 500 case in più lungo 28 vie, il 2,6% di triangoli in più negli anni tardi.
+
+1. Apri con `?fronti=tutte`, vai al 300 e all'800, scendi a terra lungo la via Lata e nella Suburra: le case devono arrivare al ciglio della via senza entrare nella strada né nei monumenti.
+2. Sull'iPhone apri `?misura=1&fronti=tutte`, muovi la vista per mezzo minuto nell'800 e mandami i numeri che compaiono; poi lo stesso con `?misura=1` solo.
+3. Che cosa dirmi: se la scena va più a scatti di prima; case storte, sospese o dentro una via; i due gruppi di numeri dell'iPhone.
+
+**Non a posto, già noto**: con tutte le vie alcuni tratti monumentali restano vuoti per dubbio (riserve 1131, 1132); su uno schermo stretto la tabella delle case a filo non viene usata e le case sono 2.888 invece di 2.884 (riserva 1303).

@@ -188,3 +188,163 @@ L'utente ha portato un archivio di soli rimandi di un altro agente (`src/prove/f
 - Strumento per il PDF di Vollmer, che ha pezzi di testo scritti con un font spostato di 29 posti: lo scritto di prova non è stato tenuto; si rifà sommando 29 al codice di ogni carattere nei pezzi senza spazi.
 - Strumento: `src/prove/leggi-pdf-zlib.py` (testo di un PDF con la sola libreria standard; vale solo se il testo esce pulito).
 - COSTRUITO il 14 dicembre 2026 (riserve 1320-1330, scheda 199): circo a tronconi, sepolcri, viottolo, rotonda in due fasi col cambio al 400 nel modello, due file sotto San Pietro, necropoli della Trionfale. NON costruiti: interro e quote (rilievo), Naumachia, santuario frigio, campo P.
+
+## 10. Su Liverani 2025 e Liverani 2008 (15 dicembre 2026)
+
+Sola ricerca (consegna `src/prove/consegne/consegna-vaticano-liverani-ricerca.md`). I due studi li ha portati l'utente (glieli ha mandati l'autore); stanno in `src/prove/fonti-utente/vaticano-liverani/`, fuori dal repository, e nulla di loro (nemmeno ritagli) va in pagina. Pagine e ritagli guardati stanno in `src/prove/gvaticano2/` (`r2008/`, `r2025/`), anch'essi fuori. Certezza come sopra: A letta e chiara; B letta ma di seconda mano; C dedotta (qui: misurata da noi su una figura).
+
+### 10.1 Fonti e pagine lette
+
+- P. LIVERANI, «Un secolo del Circo Vaticano tra costruzione e abbandono», *BullCom Supplementi* 2025, pp. 53-68 (è lo studio che il §7 chiedeva al punto 1). LETTO TUTTO il testo, pp. 53-68 con le note e la tabella 1 (dal testo estratto, a due colonne: ordine delle righe ricomposto a mano). Figure GUARDATE (pagine rese in immagine con l'interfaccia PDF di Windows, poi ingrandite a pezzi): fig. 1 (ricostruzione di Magi, p. 54), fig. 2 (sezione geologica lungo l'asse del circo, p. 54), fig. 3 (ricostruzione di Coarelli, p. 55), figg. 4-5 (sezione e assonometria del saggio di Castagnoli alla base dell'obelisco, p. 56), figg. 6-7 (pianta della necropoli sotto San Pietro con la linea di rispetto del circo; sepolture nell'area del circo, p. 57), fig. 8 (piena del 1870, p. 58), fig. 9 (sezione nord-sud attraverso circo, basilica, rotonda e obelisco, p. 59). NON guardata: fig. 10 (fotografie di un'ara anepigrafe in piazza Sant'Eurosia, p. 63: non serve al modello).
+- P. LIVERANI, «Il Phrygianum vaticano», in B. Palma Venetucci (a cura di), *Testimonianze di culti orientali tra scavo e collezionismo*, Roma 2008, pp. 40-48. LETTO TUTTO il testo, pp. 41-45 con le note (scansione con lo strato di testo; le prime pagine anche in immagine). Fig. 1 (carta archeologica della Città del Vaticano, p. 40) GUARDATA e RIPORTATA sulla scena (10.3). NON guardate: figg. 2 e 3 (ara-cinerario di Ostia, sarcofago con la processione: p. 48, non servono al modello).
+- NON è il «Frigianum del Vaticano» del 2025 (§2.2, §7 punto 6): quello resta non letto.
+
+### 10.2 Che cosa dicono (parole nostre, citazioni brevi)
+
+IL CIRCO (Liverani 2025)
+
+1. Costruzione e materia, p. 53: fatto da Caligola negli horti della madre Agrippina; l'obelisco portato per nave. Svetonio lo dice costruito *plurifariam*: già Hülsen e Lugli lo intendevano come un circo con l'alzato almeno in parte di materiali provvisori (legno, siepi). Sotto Nerone uno *spatium* nella valle vaticana, una struttura «leggera». E soprattutto: «non si sono mai rinvenuti elementi significativi di un circo in muratura». [A]
+2. Spina, pp. 53-55: per Castagnoli la spina non era continua, ma fatta di elementi separati, a cominciare dalla base dell'obelisco. [A]
+3. Orientamento e carceres, p. 55: non chiaro. Magi li metteva a est, ma le strutture sotto i propilei meridionali di piazza San Pietro, per la loro quota, sono solo sostruzioni che davano un piano alla valle, che in origine scendeva da ovest a est; Coarelli mette i carceres a ovest. Le due ricostruzioni sono «troppo lunghe» e vanno «notevolmente ridotte» (geomorfologia del colle, lettura dei cosiddetti carceres). Nessuna lunghezza proposta. L'accesso dal lato del Tevere sarebbe più comodo, ma nessun argomento è decisivo. [A]
+4. Pista, pp. 55-56: a circa 9 m sotto il piano stradale di oggi. Ultima menzione del circo: adrianea (iscrizione di Popilio Heracla, «in Vatic(ano) ad circum»). Accanto alle fondazioni dell'obelisco Castagnoli trovò un edificio sepolcrale della seconda metà del II secolo. [A]
+5. Tombe sulla pista, p. 56: l'invasione della pista da parte dei sepolcri è contemporanea alla fila più meridionale della necropoli sotto San Pietro: fino alla metà del II secolo le facciate dei sepolcri più antichi seguono un allineamento, probabile linea di rispetto del circo (fig. 6); dopo, sconfinano (sepolcri H, U, T, R) e nasce la seconda fila (Z, Φ, Υ, Χ, Ψ), che scende verso la valle e il circo. Altre sepolture nell'area che Magi dava al circo: il sepolcro θ in piazza San Pietro, sepolture viste costruendo il portico del Bernini, qualcuna nell'area del Campo Santo Teutonico, fra cui una nicchia a circa 6 m di profondità. Quelle sotto Santo Stefano degli Abissini stanno invece più in alto, sul pendio. [A]
+6. L'INTERRO, pp. 56-58: alla fine di questa fase un interro della pista di circa 2,70 m (differenza fra la pista e lo spiccato di fondazione della rotonda), fatto in una sola fase, cioè programmato; seppellire una necropoli chiedeva l'autorizzazione del *pontifex maximus*; sull'area ricostruita da Magi farebbe circa 150.000 metri cubi di terra. Motivo più verosimile: alzare il suolo contro le piene (pista a circa 17 m sul mare; le piene di età imperiale si stimano attorno ai 10 m, ma in età medievale e moderna arrivarono a 17 m o più; fra Adriano e Caracalla almeno quattro straripamenti). [A per ciò che dice; la causa è sua ipotesi]
+7. Abbandono, pp. 58-59: nell'età di Adriano, quella dell'ultima attestazione del circo, si sistemano gli horti di Domizia poco più a est e si alza il sepolcro di Adriano; gli horti di Agrippina vengono abbandonati a poco a poco. [A, ipotesi dell'autore]
+8. NEL III SECOLO, p. 63: quando scriveva Cassio Dione, in età severiana, «non esisteva più traccia del Circo»: occupato prima dalle sepolture, poi interrato di circa tre metri, con una rotonda di trenta metri che sbarrava la valle. [A]
+
+LA ROTONDA (Liverani 2025)
+
+9. p. 56: «eretta a metà della pista»; datata da bolli all'età di Caracalla (nota 21: tre bolli CIL XV 164 del 211-217, due fra Settimio Severo e Caracalla). [A]
+10. p. 59: diametro di circa 30 metri; «subito alle spalle dell'obelisco, al di sopra della spina». Nota 29: per Castagnoli obelisco e rotonda in asse; Niebaum 2007 mette l'asse della rotonda circa 2 m più a nord della spina. Trasformata in chiesa di Sant'Andrea da papa Simmaco (Lib. Pont. 53, 6); sagrestia fino al 1776, poi distrutta. [A]
+11. Due fasi, pp. 59-60: alla fase severiana seguì una sopraelevazione più tarda, datata variamente: Biering e von Hesberg fine IV-inizio V secolo; Rasch 360-370; Gem 2013 mette anche il cleristorio nella fase del III secolo; Niebaum dà la cupola a Niccolò V (1452). Liverani tende a riferire la sopraelevazione a papa Simmaco e alla dedica a sant'Andrea (498-514). [A]
+12. Destinazione, pp. 60-63: l'ipotesi più semplice è un sepolcro, non della famiglia dei Severi (sepolti nel sepolcro di Adriano). La tomba di Eliogabalo e il mausoleo per Costantino (Vollmer) li respinge. La rotonda come Phrygianum (von Hesberg 1987, poi abbandonata dallo stesso; Coarelli e Pensabene la tengono) la respinge. [A per ciò che dice]
+
+PHRYGIANUM E GAIANUM (Liverani 2008 e 2025)
+
+13. Posto, 2008 pp. 41-42 e 2025 pp. 60-61, 64: il posto esatto non si conosce. Due argomenti: gli altari taurobolici, tutti nell'area vaticana ma nessuno in posto; il nome *Mons Vaticanus* del santuario copiato a Kastel (presso Magonza, CIL XIII 7281, del 236), che fa pensare alla collina: non va cercato a sud della basilica, nel fondo valle; non coincide con la basilica; va cercato «a monte della basilica, nella zona migliore e più visibile» (parole dell'autore, 2008). [A per il ragionamento; il posto è ipotesi dell'autore]
+14. Altari, 2008 p. 41: il nucleo principale trovato nel 1609 nelle fondazioni dell'angolo sud-est della facciata di San Pietro (lettera B della carta): sette con iscrizioni latine (CIL VI 497-503), una metrica greca (IGUR 126), una anepigrafe; Grimaldi ne vide altre due greche e una latina. Spezzati «con mazzi di ferro da Christiani» (Grimaldi). Altre are da punti diversi dell'area (lettere A, C, D, E). [A]
+15. Date, 2008 pp. 42 e 45: il culto romano va fatto risalire almeno a una generazione prima del 160 (iscrizione di Lione), forse all'inizio del II secolo; gli altari datati vanno dal 305 al 390, con un vuoto di 31 anni fra il 319 e il 350; un'ara trovata nel 1919 sotto il Palazzo dei Convertendi parla di un'interruzione di 28 anni; la chiesa è degli anni '20 del IV secolo, quindi il santuario fu chiuso all'apertura del cantiere della basilica; ripresa verso il 350 (Magnenzio); chiusura definitiva nel 391 o al più tardi nel 394; ultima dedica il 23 maggio 390. Il *templum Apollinis* del Liber Pontificalis sarebbe una memoria confusa del santuario. [A]
+16. Forma, 2008 p. 43 e 2025 p. 61: non c'è pianta né alzato. Dal passo della vita di Eliogabalo (quadrighe di elefanti «in Vaticano», abbattendo sepolcri che facevano ostacolo), letto come processione nel santuario, l'autore ricava che il santuario era un *campus*: spazi aperti con i sacelli e le strutture del culto, con l'accesso forse in parte impedito dalle tombe della necropoli attorno; paragone col campo della Magna Mater di Ostia. [A per ciò che dice; la forma è sua deduzione, nessun resto]
+17. Gaianum, 2008 pp. 44-45 e 2025 pp. 63-66: nei Cataloghi insieme al Phrygianum; attestato dall'età severiana, quando il circo era già sepolto; area pianeggiante aperta; legato a Cibele (*initium Caiani*, 28 marzo); posto a ovest di Castel Sant'Angelo da documenti del XIV-XVI secolo («extra Portam Castelli, ad flumen Tiberis»); per l'autore un *campus* di Gaia legato al Phrygianum. Nel 2025 (pp. 64-66) lo propone nella piana a ovest di Castel Sant'Angelo (la piana di Procopio, il *Campus Neronis*, i Prati di Castello); improbabile nella valle a sud della basilica. [A per ciò che dice; il posto è ipotesi]
+
+### 10.3 La carta di Liverani 2008 (fig. 1) riportata sulla scena
+
+Pagina resa in immagine e ingrandita in ritagli (centro e piazza, nord, scala). La carta è orientata col nord in alto e ha la scala grafica da 0 a 300 m; il verde delle are non si vede (scansione in bianco e nero), gli asterischi sì.
+
+Punti di oggi usati (coordinate di scena da OpenStreetMap, estratto scaricato il 15 dicembre dall'interfaccia 0.6 con un client generico, `src/prove/gvaticano2/piazza.xml`, convertito con `RM.ll`; Nominatim ha rifiutato la richiesta): fontana di Maderno (−232,56; −114,21), fontana del Bernini (−232,23; −102,26), punta ovest dell'abside di San Pietro (x −272,63) e fronte est (x −250,89) dal contorno della basilica. Trasformazione senza rotazione, 0,2952 m per punto del ritaglio; la scala grafica dà 0,2946 (0,2% di differenza). Scarti sui punti di controllo: fontane 0,2 m, abside 0,2 m, facciata 2,3 m. Prove indipendenti: il trattino del numero 12 (obelisco antico) cade a 1 m dalla targa in piazza dei Protomartiri (−258,35; −101,16 contro −258,36; −101,08, nodo di OpenStreetMap); il riquadro 11 cade a 1 m dal Campo Santo Teutonico di OpenStreetMap; le scritte con i nomi (Santo Stefano, San Pellegrino) cadono a 14-17 m dagli edifici. SCARTO STIMATO: ±1-3 m per ciò che è disegnato (cerchi, asterischi, riquadri); ±10-20 m per ciò che ha solo il numero o la scritta.
+
+| N. | Che cosa (didascalia) | Coordinate di scena (x; z) | Come l'ho letto |
+|---|---|---|---|
+| 1 | Tombe del Bastione di Belvedere (Ligorio 1543-44) | (−246,8; −159,5) | segno sulla carta |
+| 2 | Necropoli della Galea | (−249,0; −147,2) | segno sulla carta |
+| 3 | Necropoli di Santa Rosa | (−243,9; −146,6) | segno sulla carta |
+| 4 | Necropoli dell'Autoparco | (−243,9; −143,2) | segno sulla carta |
+| 5 | Necropoli del prato di Belvedere (1840) | (−240,6; −138,0) | segno sulla carta |
+| 6 | Resti sotto San Pellegrino | (−232,7; −138,0) | solo il numero (San Pellegrino in OpenStreetMap: −234,3; −138,5) |
+| 7 | Necropoli dell'Annona | (−237,6; −134,7) | segno sulla carta |
+| 8 | Sepolcro θ (in piazza San Pietro) | (−231,2; −108,3) sulla carta del 2008; (−228,9; −108,6) dalla fig. 7 del 2025, dove c'è il punto | 32 m a est dell'obelisco di oggi |
+| 9 | Sepolcro sotto le scalinate della basilica (Grimaldi 1616) | (−249,6; −107,7) | punto nel riquadro davanti alla facciata |
+| 10 | Sepolcro sotto l'Aula delle Udienze | (−249,6; −94,0) sul numero; (−249,6; −95,4) dalla fig. 7 del 2025 | |
+| 11 | Sepolcro sotto il Campo Santo Teutonico | (−255,1; −97,7) riquadro; (−255,7; −96,2) dalla fig. 7 del 2025 | |
+| 12 | Rotonda di Sant'Andrea e sepolcro presso le fondazioni dell'obelisco | centro (−260,3; −100,9); trattino (sepolcro e obelisco) (−258,35; −101,16) | cerchio di circa 26 m sulla carta |
+| 13 | Mausoleo di Onorio (Santa Petronilla) | centro (−264,3; −100,9) | cerchio |
+| 14 | Necropoli vaticana | non leggibile: sta sotto la navata, disegnata in nero | |
+| 15 | Sepolcri sotto Santo Stefano degli Abissini | (−275,9; −103,9) | riquadro grigio |
+| A | ara (lettera A) | (−267,0; −121,2) | asterisco, sul pendio a nord della basilica |
+| B | are del 1609 (CIL VI 497-503, IGUR 126, una anepigrafe) | (−251,8; −103,8) | asterisco all'angolo sud-est della facciata |
+| C | ara (lettera C) | (−245,4; −105,1) | asterisco nella parte ovest della piazza |
+| D | ara (lettera D) | (−216,9; −101,5) | asterisco a est della piazza, lato sud |
+| E | ara (lettera E) | (−204,7; −112,4) | asterisco più a est, lato nord |
+
+Le sigle delle iscrizioni delle are A, C, D, E stanno nella didascalia della carta; qui non le riporto perché non le ho ricopiate con sicurezza.
+
+Le linee a punti della carta (la didascalia non le spiega; i nomi scritti sono due, «Via Triumphalis» e «Via Cornelia-Aurelia»):
+- via Trionfale: da (−246,8; −169,4), margine nord, per (−234,7; −135,4), fino al colonnato nord (−231,6; −120,1); poi dentro la piazza scende fino alla via est-ovest presso (−225,1; −104,2).
+- via est-ovest: nella metà sud della piazza da (−214,2; −101,1), presso D, a (−225,1; −104,2) e fino a (−242,6; −104,1) davanti alla facciata.
+- dal capo ovest (−242,6; −104,1) la linea piega a sud-ovest (−245,5; −96,5), poi va verso ovest (−258,2; −93,5) e gira attorno al colle fino a (−304; −129); un altro ramo scende a sud: la scritta «Via Cornelia-Aurelia» sta su questo (presso −268,4; −80,9). Quale tratto sia la Cornelia la carta non lo dice in parole.
+- La carta NON disegna il circo.
+
+### 10.4 Le altre figure riportate sulla scena (misure mie, certezza C)
+
+- FIG. 7 del 2025 (sepolture nell'area del circo ricostruito da Magi; senza scala, misurata su punti di oggi, 0,46 m per punto): obelisco antico (−258,4; −101,0), a 1 m dalla targa; rotonda di Sant'Andrea (numero 4) centro (−260,55; −100,9), DIAMETRO DISEGNATO CIRCA 30 m; Petronilla (3) centro (−264,55; −100,7); sepolcri sotto Santo Stefano (1) (−275,8; −103,0); sepolture presso il portico del Bernini (5, 6, 7) attorno a (−232,1; −98,5); θ (8) (−228,9; −108,6); la necropoli sotto la navata (2) è una banda fra x −265,5 e −259,7 a z −109,5 circa. I numeri della fig. 7 NON sono quelli della carta del 2008.
+- FIG. 6 del 2025 (pianta della necropoli sotto San Pietro, sepolcri da A a S e la seconda fila Z, Φ, Υ, Χ, Ψ; scala 0-80 m): la linea tratteggiata delle facciate più antiche (la linea di rispetto del circo) sale verso est di circa 4° sulla figura; non ho verificato l'orientamento della pianta.
+- FIG. 1 del 2025 (ricostruzione di Magi; misurata sulle due fontane, 0,300 m per punto; il suo obelisco cade a 6 m dalla targa): circo lungo circa 557 m, dalla curva ovest a x −279,0 ai carceres curvi con due torri a x −223,3 (sotto i propilei meridionali di oggi, fra z −109 e −100 circa); muri lunghi a circa 85 m fra loro (circa 90 all'esterno); spina disegnata da x −273,7 a −243,8, con l'obelisco sopra; L'ASSE È GIRATO DI CIRCA 6° (il capo est più a nord). È una delle due ricostruzioni che Liverani giudica troppo lunghe.
+- FIG. 3 del 2025 (Coarelli; scala grafica, 1,5 m per punto, figura piccola: ±10-15 m): circo di circa 580 m, largo circa 93, carceres a ovest presso x −274, curva a est presso x −216.
+- FIG. 2 del 2025 (sezione lungo l'asse del circo, da Liverani 2006): limi alla base a circa 15 m sul mare, pista del circo a circa 17,5 (il testo dice circa 17), «livello severiano» a circa 20; suolo di oggi circa 34 m al capo ovest della sezione, circa 30,5 al Largo Santo Stefano (circa 45 m dallo 0), circa 25 a piazza dei Protomartiri (circa 240 m), circa 20 al colonnato (circa 530 m). Sant'Andrea fra circa 167 e 198 m della sezione (larga circa 31 m); fondazioni dell'obelisco fra circa 198 e 204 m, fra 16,3 e 17,5 m sul mare; i «cd. carceres» fra circa 555 e 565 m, fra 13,5 e 17,5 m sul mare. Se l'obelisco sta a x −258,4, lo 0 della sezione cade a x −278,4 circa e i «carceres» a x −223 circa. Il piano severiano è dunque quasi orizzontale per tutta la valle e circa 5 m sotto il suolo di oggi all'obelisco (misura mia sulla figura).
+- FIG. 9 del 2025 (sezione nord-sud attraverso la rotonda e la basilica vecchia, da Liverani 2006; il nord è a destra, perché la basilica sta a nord della rotonda; scala grafica di 30 m, circa 22 punti per metro sull'immagine ingrandita): la rotonda, disegnata nella forma tarda col tamburo finestrato, è larga circa 29,8 m; sopra il pavimento della basilica vecchia il corpo basso con le finestrelle è alto circa 8,4 m, il tamburo con le finestre ad arco circa 8 m, il colmo del tetto circa 23 m; la punta dell'obelisco è a circa 25 m sopra quel pavimento. Il pavimento della basilica vecchia sta circa 9 m sopra il terreno naturale piano della valle. IL TERRENO NATURALE (tratteggio) è piano dall'obelisco fino a circa 40 m a nord, poi sale a gradoni di circa 8,3 m nei 39 m seguenti (fino al margine della figura); la navata della basilica vecchia sta fra circa 30 m (muro sud) e 75 m a nord dell'obelisco, cioè in buona parte sul pendio. A sinistra le linee dei livelli («50», «200», «1200», «1500», «Vecchio S. Pietro», «1900»): non so dire con sicurezza a quale linea vada ogni cifra; se «50» e «200» sono le due più basse, fra loro ci sono circa 4 m, più dei 2,70 del testo (che misura dalla pista allo spiccato della rotonda): da non usare finché non si legge la tavola del 2006.
+- FIGG. 4-5 del 2025 (saggio di Castagnoli alla base dell'obelisco): il pavimento del sepolcro sta a circa 9,2 m sotto il selciato di oggi, la fondazione della rotonda scende a circa 10 m e poggia su una sottofondazione; nell'assonometria si vedono il sepolcro accanto alle fondazioni della rotonda e una platea di selci e travertino.
+
+### 10.5 TABELLA PER CHI COSTRUISCE (solo righe che cambiano o si confermano; vale sopra il §4 e il §9 dove li contraddice)
+
+Il modello comincia nel 235: del circo conta solo ciò che restava visibile.
+
+| Che cosa | Dove (scena) | Misure | Anni | Certezza | Fonte |
+|---|---|---|---|---|---|
+| CIRCO: NESSUN MURO VISIBILE (né tronconi, né radiali, né carceres) | — | — | dal 235 in poi (prima del 235 non serve) | A | Liverani 2025 p. 53 («mai rinvenuti elementi significativi di un circo in muratura») e p. 63 («non esisteva più traccia del Circo») |
+| Suolo della valle nel 235-320: un PIANO quasi orizzontale (interro severiano) | lungo l'asse da circa x −278 a −222 | circa 20 m sul mare, 2,70 m sopra la pista (17-17,5), circa 5 m sotto il suolo di oggi all'obelisco | dall'età di Caracalla (211-217) almeno per tutto il IV secolo (§9) | A per l'interro e le quote del testo; C per le quote lette sulla fig. 2 | Liverani 2025 pp. 56-58 e fig. 2; Liverani 2006 (§9) |
+| Pendio del colle a nord | da circa 40 m a nord dell'obelisco (z ≈ −105) sale a gradoni di circa 8 m fino a circa 79 m a nord (z ≈ −109) | | sempre | C (misura mia sulla fig. 9) | Liverani 2025 fig. 9 |
+| Sepolcri sulla pista (oggi `SEPOLCRI_CIRCO`, `sepolcricirco` in uso 160-320) | area della pista | | costruiti dalla metà del II secolo; SEPOLTI dall'interro dell'età di Caracalla: nel 235 non si vedono (quanto spuntassero dei più alti, nessuna fonte lo dice) | A per la sepoltura | Liverani 2025 pp. 56-57, 63; figg. 4-5 |
+| Obelisco | targa di piazza dei Protomartiri (invariato) | il piede sta sotto l'interro (fig. 9) | sempre | A | figg. 7 e 9 |
+| ROTONDA, prima fase (`rotondavaticana`) | centro (−260,3/−260,6; −100,9), cioè circa 19-21 m a ovest dell'obelisco e sull'asse dell'obelisco (per Niebaum 2 m più a nord); il modello la ha a z −101,4: 4-5 m più a nord | diametro circa 30 m (Liverani); il modello ha 34 m (Biering e von Hesberg, in Vollmer: §9): DIVERGONO, si scrive | dall'età di Caracalla (211-217): il 215 regge | A per data e diametro di Liverani; C per il posto | Liverani 2025 pp. 56, 59; figg. 7, 2008 fig. 1 |
+| ROTONDA, seconda fase (`andreapietro`) | stesso posto | larga circa 29,8 m; corpo basso circa 8,4 m, tamburo finestrato circa 8 m, colmo circa 23 m sopra il pavimento della basilica vecchia (misure mie sulla fig. 9, ±1 m) | sopraelevazione datata 360-370 (Rasch), fine IV-inizio V (Biering e von Hesberg), sotto Simmaco 498-514 (Liverani); per Gem 2013 il cleristorio è già del III secolo. Il 400 del modello è una scelta fra quattro: va detto in scheda | A per le date proposte; C per le misure | Liverani 2025 pp. 59-60, fig. 9 |
+| Santa Petronilla | centro (−264,3/−264,6; −100,8): 9-11 m più a ovest del modello (−263,45; −101,4); centri delle due rotonde a circa 40 m | | dal 400 circa (invariato) | C | Liverani 2008 fig. 1; Liverani 2025 fig. 7 |
+| Necropoli sotto la basilica | due file sul pendio nord; la linea di rispetto del circo sale verso est di circa 4° sulla fig. 6 (orientamento non verificato) | | fila nord fino alla metà del II secolo; sconfinamenti (H, U, T, R) e seconda fila (Z, Φ, Υ, Χ, Ψ) dopo | A per i fatti; C per l'angolo | Liverani 2025 p. 56, figg. 6-7 |
+| Altri sepolcri attorno (nessuno disegnato oggi) | 15 Santo Stefano (−275,9; −103,9), sul pendio; 11 Campo Santo (−255,7; −96,2); 10 Aula Paolo VI (−249,6; −95,4); 9 sotto le scalinate (−249,6; −107,7); 8 θ in piazza (−228,9; −108,6); sepolture del portico berniniano (−232,1; −98,5) | forme ignote | II-III secolo (C) | A per l'esistenza; C per i posti | Liverani 2008 fig. 1; Liverani 2025 fig. 7 e p. 56 |
+| Necropoli della via Trionfale (`necropolitrionfale` a (−243; −146,5)) | CONFERMATA dov'è per Santa Rosa (−243,9; −146,6) e Autoparco (−243,9; −143,2); ne mancano altri nuclei lungo la via: Galea (−249,0; −147,2), Bastione di Belvedere (−246,8; −159,5), prato di Belvedere (−240,6; −138,0), Annona (−237,6; −134,7), San Pellegrino (circa −233; −138) | | | A per i nuclei, C per i posti | Liverani 2008 fig. 1 |
+| Via Trionfale nel Vaticano | dal margine nord (−246,8; −169,4) per (−234,7; −135,4) al colonnato nord (−231,6; −120,1), poi fino alla via est-ovest | | | C (linea della carta) | Liverani 2008 fig. 1 |
+| Via est-ovest nella piazza (oggi: la «via Recta» del modello finisce a (−246,64; −105,02)) | da (−214,2; −101,1) a (−242,6; −104,1): il modello corre più a nord, di circa 60 m al capo est e di circa 12 m davanti alla facciata; poi la linea della carta piega a sud-ovest, va a ovest (−258,2; −93,5) e gira attorno al colle; un ramo scende a sud (scritta «Via Cornelia-Aurelia») | | | C (la carta non dice di che età siano le linee) | Liverani 2008 fig. 1 |
+| PHRYGIANUM | NON nella valle a sud della basilica, NON sotto la basilica: «a monte della basilica»; posto preciso ignoto; are trovate tutte fuori posto (A-E sopra) | un *campus*: spazi aperti vasti con sacelli; nessuna pianta | dall'inizio del II secolo circa; altari 305-390; chiuso dagli anni '20 del IV secolo al 350 circa; chiuso nel 391-394 | A per date e ragionamento; la forma è deduzione dell'autore | Liverani 2008 pp. 41-45; Liverani 2025 pp. 60-61, 64 |
+| GAIANUM | piana a ovest di Castel Sant'Angelo (Prati di Castello), non la valle del circo | spazio aperto pianeggiante | dall'età severiana | A per ciò che dice; posto ipotesi | Liverani 2025 pp. 63-66; 2008 pp. 44-45 |
+| Lunghezza, larghezza, verso del circo | | Magi circa 557 m, muri a circa 85 m, asse girato di circa 6°; Coarelli circa 580 m, largo circa 93; il modello 215 m e 114 m (da Lanciani, §3.1); per Liverani tutte e due troppo lunghe, nessuna misura sua | solo prima del 235 | C (misure mie sulle figure) | Liverani 2025 p. 55, figg. 1, 3 |
+
+### 10.6 Che cosa nel modello va contro i due studi, in ordine di gravità
+
+1. I TRONCONI DEL CIRCO (`circoNerone`: muri da 0,4 a 1,5 m, muri radiali, monconi dei carceres) vanno contro Liverani 2025: nessun elemento di un circo in muratura è mai stato trovato (p. 53) e in età severiana del circo non c'era più traccia (p. 63). La scheda dice che sono una scelta nostra: ora c'è una fonte contro. Vanno tolti.
+2. I SEPOLCRI SULLA PISTA in uso dal 160 al 320 e in vista nel 235 (`SEPOLCRI_CIRCO`, `sepolcricirco`): per Liverani l'interro dell'età di Caracalla (circa 2,70 m) seppellì la necropoli della pista (pp. 56-58, 63). Nel 235 lì c'è un piano di terra. Se qualcosa spuntasse, nessuna delle due fonti lo dice.
+3. IL TERRENO: il modello ha il suolo di oggi (SRTM). Nel 235 la valle è un piano a circa 20 m sul mare, circa 5 m sotto il suolo di oggi all'obelisco, e il pendio a nord comincia a circa 40 m dall'asse e sale di circa 8 m nei 40 m seguenti. Va col giro del rilievo (non toccare `RM.h` qui).
+4. LA ROTONDA: diametro 34 m nel modello contro «circa 30» di Liverani (divergenza fra studiosi, da scrivere in scheda: Biering e von Hesberg contro Liverani); posto 4-5 m troppo a nord; la data della seconda fase (400) è una delle quattro proposte, e Liverani propende per Simmaco (498-514): la scheda di `andreapietro` va completata.
+5. SANTA PETRONILLA 9-11 m troppo a est (centri delle due rotonde a 28,5 m nel modello, circa 40 nelle due carte).
+6. La necropoli della Trionfale è un nucleo solo: la carta ne dà sei lungo la via, da z −135 a −160.
+7. Il viottolo di terra lungo l'asse del circo (scelta nostra) non ha fonte; la via che la carta disegna nella piazza corre circa 30 m a nord dell'asse (età non detta).
+8. Il Phrygianum e il Gaianum non ci sono: per il primo un posto disegnabile non c'è (solo «a monte della basilica»), per il secondo un prato aperto a ovest di Castel Sant'Angelo; al più si dicono in scheda.
+
+### 10.7 Dove il fascicolo di ieri aveva torto o va precisato
+
+- §3.1 e §5 punto 6: il posto dei «tre muri nord» non va più cercato: Liverani esclude un circo in muratura; i «carceres» di Magi sono sostruzioni del piano della valle (già nel §9 da Liverani 2006).
+- §3.2: Platner non diceva quale delle due rotonde stesse più a est; le due carte di Liverani mettono Petronilla a OVEST di Sant'Andrea, tutte e due sull'asse dell'obelisco, Sant'Andrea a circa 20 m dall'obelisco (il modello: 22 m a ovest e 3 m a nord). Ora c'è una pianta con la scala (2008 fig. 1).
+- §9, «PER CHI COSTRUISCE, la rotonda»: la seconda fase «dal 400 circa» non è l'opinione «dei più»: le date proposte sono 360-370, fine IV-inizio V, 498-514 (Liverani), e per Gem il cleristorio è già della prima fase. Il diametro di 34 m della prima fase è di Biering e von Hesberg; Liverani scrive «circa 30».
+- §3.4 Phrygianum «posto ignoto, presso il circo»: per Liverani non nella valle del circo ma a monte della basilica; le date «II-IV secolo» del riassunto del 2025 vanno lette così: culto almeno dall'inizio del II secolo (deduzione dalla dedica di Lione del 160), altari datati 305-390.
+- §3.4 Gaianum (Platner: a sud della naumachia e a est della Trionfale): Liverani lo mette a ovest di Castel Sant'Angelo verso il fiume, più o meno la stessa zona, ma come campo di culto di Gaia e non come pista di Caligola.
+- §3.3: la fila sud della necropoli, «del III secolo» per Turismo Roma: per Liverani nasce dopo la metà del II secolo (p. 56).
+- §3.1 e §4: le misure del circo di Lanciani (215 x 114 m) non hanno appoggio nei due studi; ma nemmeno le misure di Magi e Coarelli reggono per Liverani: per il modello, che comincia nel 235, conta solo che del circo non si vedesse nulla.
+- La costruzione del 14 dicembre (riga «COSTRUITO» del §9): «circo a tronconi» e sepolcri in vista vanno contro i due punti 1 e 2 del §10.6.
+
+### 10.8 Che cosa resta discusso fra gli studiosi
+
+- Dove fossero i carceres (est per Magi, ovest per Coarelli, nessun argomento risolutivo per Liverani) e quanto fosse lungo il circo (Magi e Coarelli troppo lunghi per Liverani, nessuna misura sua).
+- Asse della rotonda: in asse con l'obelisco (Castagnoli) o 2 m più a nord (Niebaum).
+- Diametro della prima fase della rotonda: circa 34 m (Biering e von Hesberg, in Vollmer) o circa 30 (Liverani, senza distinguere le fasi).
+- Data della sopraelevazione della rotonda: 360-370, fine IV-inizio V, 498-514, o cleristorio già severiano.
+- Destinazione della rotonda: sepolcro di un membro dell'élite (Liverani), tomba di Eliogabalo (Vollmer), Phrygianum (von Hesberg 1987, Coarelli, Pensabene).
+- Phrygianum: dove (a monte della basilica per Liverani; la rotonda per Coarelli e Pensabene) e com'era (campus per Liverani: deduzione da una fonte letteraria).
+- Gaianum: legato a Caligola e all'area del circo (Platner, §3.4) o campo di Gaia a ovest di Castel Sant'Angelo (Liverani).
+- Perché l'interro: contro le piene, per Liverani «l'ipotesi più verosimile».
+
+### 10.9 Buchi che restano (e dove ho cercato)
+
+- Che cosa spuntasse dall'interro (cime dei sepolcri più alti, basi della spina): non detto nei due studi (letti per intero).
+- Altezze e forma della PRIMA fase della rotonda (podio, cupola): i due studi non le danno; la fig. 9 mostra solo la forma tarda.
+- Posto e forma del Phrygianum: nessuna pianta in nessuno dei due (letti per intero); per l'autore il posto esatto non si conosce.
+- Lunghezza vera del circo: Liverani non la dà (p. 55).
+- Naumachia, via Cornelia, via Trionfale, Meta Romuli: nel testo dei due studi nulla che serva al modello (le due vie compaiono solo come scritte sulla carta del 2008); degli horti si parla solo per quelli di Agrippina e di Domizia (2025 pp. 53, 58-59).
+- Le quote dei livelli segnati a sinistra nella fig. 9 non le ho lette con sicurezza.
+- La carta del 2008 non disegna il circo né il santuario e non spiega le linee a punti (età e natura delle vie).
+- Sigle delle iscrizioni delle are A, C, D, E: nella didascalia della carta, non ricopiate qui.
+
+### 10.10 Da far aprire all'utente (resta)
+
+1. P. Liverani, «Il Frigianum del Vaticano» (2025; embargo): l'aggiornamento del 2008 (§7 punto 6).
+2. P. Liverani, *La topografia antica del Vaticano* (1999): la carta e le schede delle sepolture (citata nelle note dei due studi).
+3. P. Liverani 2006 sull'orografia del colle Vaticano: le tavole delle sezioni da cui vengono le figg. 2 e 9 del 2025, per leggere le quote dei livelli.
+4. R. Gem 2005 e 2013, J. Niebaum 2007, J. J. Rasch 1990, R. Biering e H. von Hesberg 1987: misure e alzato delle due fasi della rotonda.
+5. Castagnoli e Magi (§7 punto 4): restano, ma ora servono solo per il circo prima del 235.
