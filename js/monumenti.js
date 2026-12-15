@@ -1893,6 +1893,28 @@ function necropoliTrionfale(B){
         if(messi.some(function(q){ return Math.hypot(q[0]-px,q[1]-pz)<q[2]+ro+.08; })) continue;            // non uno dentro l'altro
         messi.push([px,pz,ro]); sepolcro(B,px,p[2]>0?ye+p[2]:y(px,pz),pz,w,d,h,PI/2+(r(cont,11)-.5)*.9,tipo,p[2]>0?.04:.06); break; } } } });      // qui il suolo è quasi piano: il piede scende 40-60 cm      // la fronte più o meno a est; sulla terrazza il piede sta sul piano
   RM.necropoliTrionfaleConta=messi.length;      // per le prove: quanti sepolcri
+  nucleiTrionfale(B,X,Z,y);
+}
+/* Gli altri nuclei della via Trionfale (15 dicembre 2026, riserva 1368; fascicolo src/testi/dossier/vaticano-prima-di-costantino.md, §10.3 e §10.5): la carta archeologica di Liverani
+   2008 (fig. 1), riportata sulla scena con uno scarto di 1-3 m per i segni, mette lungo la via, oltre a Santa Rosa e all'Autoparco (il nucleo qui sopra), le tombe del Bastione di
+   Belvedere (la didascalia dice «Ligorio 1543-44»), la necropoli della Galea, quella del prato di Belvedere (la didascalia dice «1840») e quella dell'Annona. Il numero 6, «resti sotto San Pellegrino», non è
+   costruito: la carta ha solo il numero (scarto 10-20 m), la didascalia dice resti e non tombe, e lì nell'816 sorge l'ospizio della Naumachia. Quanti sepolcri per nucleo e come stanno
+   è uno schema nostro (nessuna fonte lo dice): due file corte parallele alla via, con le porte verso la via. Il verso viene dalla linea a punti della carta (via Trionfale: da (-246,8;
+   -169,4) a (-234,7; -135,4), poi al colonnato nord (-231,6; -120,1)). Nessuna terrazza sotto: il suolo lì sale di meno di 1,2 m in 24 m; ogni sepolcro poggia sul punto più alto
+   della sua impronta e il piede scende fino al più basso. Posti e misure scritti a mano: nessun numero a caso, il filo dei numeri del nucleo di sopra non cambia. */
+var NUCLEI_TRIONFALE=[      // [x, z del nucleo (scena), angolo della via dal nord verso est, sepolcri: [lungo la via, verso la via, w, d, h, tipo]]
+  [-246.8,-159.5,.3586,[[-.9,.35,.5,.44,.44,0],[-.3,.35,.42,.4,.36,0],[.3,.35,.5,.46,.48,0],[-.6,-.4,.46,.42,.34,3],[.1,-.4,.26,.22,.2,1]]],      // 1, tombe del Bastione di Belvedere
+  [-249.0,-147.2,.3586,[[-1.25,.4,.48,.42,.42,0],[-.65,.4,.44,.46,.36,0],[-.05,.4,.52,.44,.46,0],[.55,.4,.26,.22,.2,1],[-.95,-.35,.5,.48,.08,2],[-.2,-.35,.46,.42,.38,3],[.5,-.35,.42,.4,.34,0]]],      // 2, necropoli della Galea
+  [-240.6,-138.0,.3586,[[-1.0,.35,.46,.42,.4,0],[-.4,.35,.5,.46,.46,0],[.2,.35,.44,.4,.34,3],[.8,.35,.26,.22,.2,1],[-.7,-.4,.5,.48,.08,2],[0,-.4,.48,.44,.42,0]]],      // 5, necropoli del prato di Belvedere
+  [-237.6,-134.7,.2000,[[-.8,.3,.48,.44,.42,0],[-.2,.3,.44,.42,.36,0],[.4,.3,.5,.46,.46,0],[-.5,-.45,.46,.44,.38,0],[.2,-.45,.42,.4,.32,3]]]      // 7, necropoli dell'Annona (qui la via ha già piegato verso il colonnato)
+];
+function nucleiTrionfale(B,X,Z,y){
+  var n=0;
+  NUCLEI_TRIONFALE.forEach(function(N,k){ var t=N[2], ux=Math.sin(t), uz=Math.cos(t), ex=uz, ez=-ux;      // u: lungo la via verso sud; e: di traverso, verso la via (a est)
+    N[3].forEach(function(s,j){ var px=N[0]-X+ux*s[0]+ex*s[1], pz=N[1]-Z+uz*s[0]+ez*s[1], ry=PI/2+t+((k*3+j)%5-2)*.03, c=Math.cos(ry), sn=Math.sin(ry), hi=-1e9, lo=1e9, a, b;
+      for(a=-1;a<=1;a++) for(b=-1;b<=1;b++){ var lx=a*s[2]/2, lz=b*s[3]/2, q=y(px+lx*c+lz*sn,pz-lx*sn+lz*c); hi=Math.max(hi,q); lo=Math.min(lo,q); }      // il suolo sotto l'impronta: agli angoli, a metà dei lati e nel mezzo
+      sepolcro(B,px,hi,pz,s[2],s[3],s[4],ry,s[5],hi-lo+.04); n++; }); });      // sul punto più alto; il piede scende 4 cm sotto il più basso
+  RM.necropoliTrionfaleNuclei=n;      // per le prove: quanti sepolcri nei nuclei nuovi
 }
 /* La rotonda in due fasi (giro del Vaticano, 14 dicembre 2026; Vollmer 2019, pp. 313-314 e 349, e Liverani 2006, pp. 501-502, letti dalla sessione principale). PRIMA FASE (fase 1, voce
    rotondavaticana): per Biering e von Hesberg un cilindro di circa 34 m di diametro, coi bolli di Settimio Severo e di Caracalla, un edificio rotondo su podio sul modello del Pantheon,
@@ -4759,7 +4781,7 @@ var M=[
     larghezza di 114 m, vicina a quella di Cerrati. La lunghezza (215 m) e la spina vengono dalla pianta di Lanciani (Pagan and Christian Rome, p. 127), riportata sulla basilica del modello;
     Lanciani mette la curva a est, Platner i carceres a est: seguiamo Platner. Altezze, muri radiali e torri sono schema. Il circo è in due pezzi: la metà nord sparisce nel 320, quando
     il cantiere di Costantino la usa come fondazione; la metà sud con la spina resta in rovina. */
- {id:'circonerone', nome:'Circo di Gaio e Nerone', etichetta:'Circo di Nerone', x:-258.05,z:-101.1, ry:0, libere:[[0,2.95,[11.1,3.05]]], fa:function(B){ circoNerone(B,1); }},
+ {id:'circonerone', nome:'Circo di Gaio e Nerone', etichetta:'Circo di Nerone', etStato:{abbandonato:'Circo di Nerone (sepolto)'}, x:-258.05,z:-101.1, ry:0, libere:[[0,2.95,[11.1,3.05]]], fa:function(B){ circoNerone(B,1); }},
  {id:'circoneronenord', x:-258.05,z:-101.1, ry:0, libere:[[0,-2.95,[11.1,3.05]]], fa:function(B){ circoNerone(B,-1); }},
  /* La necropoli lungo la via: «mausolei in laterizio disposti lungo una via funeraria», i più antichi «sulla fila a nord della strada», «quelli del lato sud, più tardi, sono del
     III secolo», sotto la navata centrale (Turismo Roma, Tomba di San Pietro, Necropoli Vaticana); Lanciani: la via Cornelia «ran parallel with the north side of the circus», con le
@@ -6303,7 +6325,7 @@ var M=[
     tratto di muro, dal filo esterno al piede del terrapieno (girati come il tratto); il varco resta alla via 46 */
  {id:'portaviminale', nome:'Porta Viminale', etichetta:'Porta Viminale', x:130.41, z:-113.27, ry:0, tardi:true, libere:[[-2.084,-1.661,[2.251,.925],0,-.8943],[.357,2.81,[2.36,.925],0,-1.1846],[2.171,5.817,[1.083,.925],0,-.6954]], fa:function(B){ portaViminale(B); }},
  {id:'areacapitolina', nome:'Area Capitolina', etichetta:'Area Capitolina', x:-29, z:0, ry:.5, zone:[], ex:-30.1, ez:6.3, ey:4, lasciaTerrazzi:true, fa:function(B){ areaCapitolina(B); }},      // vuoti, passo 5d (13 dicembre 2026): il recinto attorno al tempio di Giove (areaCapitolina, più in alto), nel riferimento della voce giove; nessuna zona e nessun piano: RM.h e le case non cambiano; lasciaTerrazzi: il riquadro del recinto sugli assi del mondo arrivava sul terrazzo di una casa a nord-est e cambiava RM.hSuolo fino a 3 cm (98 punti su 27.209 della griglia di prova): così il suolo resta quello di prima; il nome sopra la parte sud-ovest dell'area, 40 m in alto, per non cadere su quello del tempio
- {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, zone:[], fa:function(B){ necropoliTrionfale(B); }}     // giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano. Dopo di lei c'era la voce sepolcricirco (i 12 sepolcri della metà sud del circo), tolta il 15 dicembre 2026 (riserva 1353: nel 235 erano già sepolti dall'interro, Liverani 2025)
+ {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, raggioFisso:3.6, zone:[], fa:function(B){ necropoliTrionfale(B); }}     // giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); dal 15 dicembre 2026 (riserva 1368) il raggio fisso è quello di prima dei nuclei nuovi, perché verde, macerie, volo e distanza del nome restino come erano; nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano. Dopo di lei c'era la voce sepolcricirco (i 12 sepolcri della metà sud del circo), tolta il 15 dicembre 2026 (riserva 1353: nel 235 erano già sepolti dall'interro, Liverani 2025)
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -7726,6 +7748,7 @@ function statoUno(o,anno){
     else if(q.s1==='uso' && q.s0!=='uso' && q.s0!=='assente') o.mat.color.copy(TINTA[q.s0]);      // e non schiarisce nei sei anni prima, come faceva la sfumatura degli stati
     var cr=CROLLI[o.id]; if(cr){ var uz=o.mat.userData.u; uz.uCrZona.value.set(cr.zona[0],cr.zona[1],cr.zona[2],cr.zona[3]); uz.uCrPeso.value.set(cr.peso[0],cr.peso[1],(cr.base||0)*(rv.k||0),cr.muri==null?1:cr.muri); }
     if(o.id==='pompeo' && anno>=493){ var tPo=1-RM.sfuma(546,640,anno); o.mat.userData.u.uCrepe.value*=1-.45*tPo; o.mat.userData.u.uRovina.value*=1-.5*tPo; }      // restaurato sotto Teodorico (Cassiodoro, Variae IV 51: «roboranda», a spese del re): crepe e crolli arretrano; di quanto è una resa. Abbandonato dal 546 (25 novembre 2026): l'effetto del restauro svanisce in un secolo
+    if(o.etStato && o.div){ var tEt=o.etStato[q.t<.5?q.s0:q.s1]||o.etichetta||o.nome; if(o.div.textContent!==tEt){ o.div.textContent=tEt; o.lw=0; if(firmaEt) firmaEt[0]=NaN; } }      // 15 dicembre 2026 (riserva 1369): la scritta sulla scena che cambia con lo stato (etStato della voce: il circo Vaticano dice «sepolto» da abbandonato); azzerare la larghezza fa rimisurare il nome, e la firma delle scritte guastata le fa rimettere a posto
     if(o.vasca) o.vasca.visible=anno<537;      // ACQUA_FLAVIA
     if(o.id==='pantheon'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uSpoglio.value=RM.sfuma(662.6,663.3,anno)*(1-RM.sfuma(734,736,anno)); o.mat.userData.u.uPiombo.value=RM.sfuma(734,736,anno); }   // la chiesa resta in uso: cambia solo il tetto. Bronzo tolto da Costante II (LP LXXVIII 3), piombo di Gregorio III (LP XCII 12)
     if(o.id==='diocleziano'){ o.mat.userData.u.uCoppi.value=0; o.mat.userData.u.uPatTetto.value=Math.min(o.mat.userData.u.uPatTetto.value,RM.patinaTetto(o.id,330)); }      // la patina dei coppi ferma alla dose del 330: piena, nell'852 le falde in ombra andavano al nero lucido (provato dalla pagina: a 1,05, 0,7 e 0,5 nere, a 0 brune); l'età delle tegole la dà il verde (uVerde)      // passo 2.6: le tegole del corpo sono posate sulla muratura delle volte, senza travi (Paulin 1890, p. 13): non cadono a chiazze come i tetti di legno; le volte restano fino all'852 (decisione C5)

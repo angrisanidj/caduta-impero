@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 15/12/26, 14:42 (commit 6c06178). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 15/12/26, 16:49 (commit 2561b9c). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -949,7 +949,7 @@ Casi per anno: 235 6, 300 6, 410 8, 550 10, 800 15, 852 17
 3. Terme di Tito: nessuna via entro 30 m — quanto 99 — x 683, z 100.5 — Terme di Tito — tutti gli anni
 4. Magazzini di Galba: nessuna via entro 30 m — quanto 99 — x -864, z 1494 — Magazzini di Galba — tutti gli anni
 5. Magazzini di Seio: nessuna via entro 30 m — quanto 99 — x -1090, z 1580 — Magazzini di Seio — tutti gli anni
-6. Ospizio della Naumachia (Leone III): nessuna via entro 30 m — quanto 99 — x -2343, z -1385 — Ospizio della Naumachia (Leone III) — 852
+6. Ospizio della Naumachia (Leone III): nessuna via entro 30 m (2 ingressi chiusi davanti) — quanto 99 — x -2343, z -1385 — Ospizio della Naumachia (Leone III) — 852
 7. Monastero dei Santi Giovanni e Paolo: nessuna via entro 30 m — quanto 99 — x -2610, z -1080 — San Pietro — 550, 800, 852
 8. San Lorenzo, la chiesa di Pelagio II: nessuna via entro 30 m — quanto 99 — x 2995, z -1116 — San Lorenzo, la chiesa di Pelagio II — 800, 852
 9. San Paolo fuori le mura: nessuna via entro 30 m — quanto 99 — x -701, z 3757 — San Paolo fuori le mura — 410, 550, 800, 852

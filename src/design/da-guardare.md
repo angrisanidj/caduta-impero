@@ -1788,3 +1788,15 @@ Riserve 1366 e 1367.
 6. **Tutto schermo, telefono in piedi e coricato**: nulla cambia.
 
 **Non a posto, già noto**: il viottolo è una scelta nostra senza fonte, continua 70 m a est dell'obelisco e finisce di netto; al sole resta un poco giallo. Quando i bottoni salgono, la didascalia sta 48 px più in alto di prima. Con «Prima e dopo» acceso la barra del confronto resta in fondo al riquadro. Non provati: notte, telefono vero, Safari, Firefox, schermi fra 1001 e 1279 punti. Catture in `src/prove/gviottolo/` (fuori dal repository): `prima/`, `dopo/`.
+
+## 216. Vaticano nel 235: gli altri nuclei di tombe della via Trionfale; la scritta «Circo di Nerone (sepolto)» (15 dicembre 2026)
+
+Riserve 1368 e 1369.
+
+1. **Vaticano, 235, dall'alto sopra la necropoli della Trionfale (circa 450 m a nord dell'obelisco)**: oltre al nucleo sulle terrazze (Santa Rosa e Autoparco) ci sono quattro gruppetti di sepolcri sul prato, da 5 a 7 ciascuno: uno 130 m più a nord (Bastione di Belvedere), uno 60 m a ovest (Galea), due più a sud verso San Pietro (prato di Belvedere e Annona). Stanno in due file corte, girate come la via, con le porte a est.
+2. **Da terra lungo la via, vicino al prato di Belvedere**: i sepolcri poggiano sul suolo, nessuno sospeso né mezzo sepolto; nessuna lastra sotto.
+3. **852**: i gruppetti sono ruderi come il resto della necropoli; quelli del prato di Belvedere e dell'Annona stanno a ovest delle case dell'ospizio della Naumachia, staccati (circa 25-35 m).
+4. **Da lontano, a sud-est del Vaticano (oltre un chilometro), 235**: sopra il prato del circo la scritta dice «CIRCO DI NERONE (SEPOLTO)». Il clic sul viottolo apre ancora la scheda «Circo di Gaio e Nerone».
+5. **Schede**: necropoli della via Trionfale (i nuclei nuovi dalla carta di Liverani 2008, numero e disposizione schema nostro, San Pellegrino non disegnato); circo di Gaio e Nerone, «che altro c'era» (Coarelli e Pensabene vedono il santuario della Gran Madre nella rotonda, Liverani no).
+
+**Non a posto, già noto**: quanti sepolcri e come stanno è uno schema; il nucleo vecchio resta su terrazze e i nuovi no; le file del Bastione sono fitte; fra il 150 e il 211 la scritta dice già «sepolto»; la via Trionfale non è disegnata e il terreno è quello di oggi. Non provati: notte, telefono vero, «bassa». Catture in `src/prove/gtrionfale/` (fuori dal repository): `prima/`, `dopo/`.
