@@ -511,7 +511,7 @@ function breve(t){ if(t===breveOra) return; breveOra=t; if(RM.didascaliaBreve) R
 RM.frame.push(function(dt){
   if(inAttesa){ if(inAttesa.seq.visibile()) riga(RIGA_ATTESA); else riga(null); return; }      // la scena aspetta la carta: lo si dice nella riga dei tempi
   var o=corrente; if(!o||!o.righe||MENO||FERMA!=null||o.t==null){ if(rigaEl&&rigaEl.style.display!=='none'&&(!o||o.t==null)) riga(null); if(!MENO && breveOra && (!o||o.t==null)) breve(null); return; }
-  if(!o.visibile()){ riga(null); breve(null); return; }
+  if(!o.visibile()){ riga(null); breve(null); giornoDiNuovo(); return; }      // 15 dicembre 2026 (riserva 1351): una sequenza uscita di vista a metà di una riga notturna non lascia la notte accesa
   if(o.t>=o.fine){ dopo+=dt; if(dopo>4){ riga(null); breve(null); corrente=null; } return; }
   var r=null, f=null, st=(RM.largW||window.innerWidth)<700; o.righe.forEach(function(q){ if(o.t>=q[0]){ r=(st&&q[2])||q[1]; f=q[3]||null; } }); riga(r); breve(f);      // q[2]: la riga corta per il telefono (la frase intera resta nella didascalia)
 });
@@ -2326,28 +2326,49 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
     while(off>.5 && RM.distFiume(x,z)>2.1){ off-=.3; x=q.x+n[0]*off; z=q.z+n[1]*off; }      // sempre in acqua, anche dove il fiume si stringe
     nv.m.position.set(x,-.55,z); nv.m.rotation.y=Math.atan2(tg.x,tg.z)+nv.gira; nv.m.updateMatrix(); flotta.setMatrixAt(nv.i,nv.m.matrix); }
   navi.forEach(function(nv){ posa(nv,nv.t); });
-  var SP=[-247,-108];      // i gradini dell'atrio di San Pietro
+  var SP=[-247,-108], CORSA=[];      // i gradini dell'atrio di San Pietro; CORSA: i cavalieri della fila, che si muovono (più sotto)
   vicine(B,'846',[-188,-93],function(){      // il punto guardato dalla regia (VISTE.saraceni846)
   for(i=0;i<70;i++){ var f=rnd(), a=curva.getPoint(t0), xx=a.x-9+(SP[0]-a.x+9)*f+(rnd()-.5)*5, zz=a.z+(SP[1]-a.z)*f+(rnd()-.5)*5; if(RM.distFiume(xx,zz)<6.4) continue;
-    cavaliere(B,xx,zz,H(xx,zz),Math.atan2(SP[0]-xx,SP[1]-zz),rnd()<.5?C.cavalloB:C.cavalloC,C.bianco); }                 // dalle navi verso la basilica
+    var colC=rnd()<.5?C.cavalloB:C.cavalloC; CORSA.push({f:f, x0:a.x-9, z0:a.z, jx:xx-(a.x-9+(SP[0]-a.x+9)*f), jz:zz-(a.z+(SP[1]-a.z)*f), c:colC===C.cavalloB?0:1});      // dalle navi verso la basilica: gli stessi numeri a caso di prima
+    voce(B,xx,H(xx,zz),zz,function(){ contaP++; },function(){},1); }                 // al posto del cavaliere fermo una voce vuota: il contatore delle persone avanza come prima (FILI), il cavaliere sta nella maglia che si muove
   for(i=0;i<50;i++){ var an=rnd()*6.283, r=3+rnd()*3; x=SP[0]+3+Math.cos(an)*r*1.3; z=SP[1]+Math.sin(an)*r; cavaliere(B,x,z,H(x,z),rnd()*6.28,rnd()<.5?C.cavalloB:C.cavalloC,C.bianco); }      // attorno all'atrio
   for(var fila=0;fila<5;fila++) for(i=0;i<34;i++){ x=-246+i*.5+(rnd()-.5)*.15; z=-133+fila*.55; uomo(B,x,z,H(x,z),fila<2?C.ferro:C.tunica,fila<3?C.rosso:null,Math.PI); }      // la milizia romana nel campo di Nerone, rivolta a sud
   });
   for(i=0;i<5;i++) insegna(B,-243+i*3.5,-130.6,H(-243+i*3.5,-130.6),C.rosso,.42);
   var g=maglia(B); g.add(flotta);      // le navi seguono la scena: visibili solo nell'anno della tappa
+  /* 15 dicembre 2026 (riserva 1348): i cavalieri della fila si muovono. Due maglie a istanze (una per mantello del cavallo), pedine e persone sulle stesse matrici come i gruppi
+     che si muovono del 410 e dell'800, figlie della maglia della scena. Ognuno va al galoppo lungo la linea dalle navi all'atrio e si ferma dove stava la figura ferma di prima
+     (che è anche il quadro finale, con meno animazioni e a scena ferma); chi alla partenza sarebbe ancora in acqua compare quando tocca la riva. Le zampe non si muovono: il cavaliere
+     dondola appena. Percorso, numero e andatura sono uno schema; il tempo è accorciato come nel resto della scena. Il contatore delle persone e l'anno delle vesti tornano
+     com'erano (FILI): le figure della fila sono fatte con un numero fisso. */
+  var kP=contaP, aP=ANNO_SC, CORSA_D=.25, CORSA_N=16;      // CORSA_D: quanto corre ciascuno, in frazione della linea (circa 165 m); CORSA_N: punti della quota lungo la corsa
+  contaP=846;      // un numero fisso per le vesti dei cavalieri della fila
+  var corsa=[0,1].map(function(c){ var n=CORSA.filter(function(q){ return q.c===c; }).length;
+    var m=istanze(function(Q){ cavaliere(Q,0,0,0,0,c?C.cavalloC:C.cavalloB,C.bianco); },Math.max(1,n),'846','corsa'+c,-1);      // priorità davanti alle figure ferme: sono loro il soggetto
+    m.count=n; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); g.add(m); return m; });
+  contaP=kP; ANNO_SC=aP;
+  CORSA.forEach(function(q){ var j, s, x, z; q.m=corsa[q.c]; q.k=corsa[q.c].userData.n=(corsa[q.c].userData.n||0); corsa[q.c].userData.n++; q.y=[];
+    for(j=0;j<=CORSA_N;j++){ s=q.f-CORSA_D*(1-j/CORSA_N); x=q.x0+(SP[0]-q.x0)*s+q.jx; z=q.z0+(SP[1]-q.z0)*s+q.jz; q.y.push(s<0||RM.distFiume(x,z)<6.4?null:H(x,z)); } });      // le quote lungo la corsa, una volta sola (null: ancora sulle navi)
+  function posaCorsa(t){
+    var u=RM.sfuma(9,17,t), corre=u>0&&u<1;
+    CORSA.forEach(function(q,i){ var s=q.f-CORSA_D*(1-u), x=q.x0+(SP[0]-q.x0)*s+q.jx, z=q.z0+(SP[1]-q.z0)*s+q.jz, a=u*CORSA_N, j=Math.min(CORSA_N-1,Math.floor(a)), y0=q.y[j], y1=q.y[j+1];
+      if(y0==null||y1==null){ if(u<1){ metti(q.m,q.k,0,-50,0,0,0); return; } y0=y1=q.y[CORSA_N]; }      // ancora sulle navi: nascosto
+      var y=y0+(y1-y0)*(a-j)+(corre?.004*Math.abs(Math.sin(t*9+i*1.7)):0);
+      metti(q.m,q.k,x,y,z,Math.atan2(SP[0]-x,SP[1]-z)); });
+    corsa.forEach(function(m){ m.instanceMatrix.needsUpdate=true; }); }
   /* l'arrivo: la vista vola sul Borgo (circa due secondi), poi le navi risalgono il fiume in nove secondi; la scena (cavalieri, milizia) compare quando sono ormeggiate.
      Con meno animazioni niente viaggio: le navi sono già all'ormeggio. Dal 24 novembre 2026 è una sequenza (in testa al file): parte con la regia e il suo tempo si ferma quando la scena non si vede;
      dall'11 dicembre 2026 nasce con la scena (pigraV) */
   /* 14 dicembre 2026 (l'utente: «Segui i cavalieri che assalgono San Pietro nell'846»): dopo l'arrivo delle navi la vista segue la fila dei cavalieri (a metà strada, da est,
-     a 9,4 s) e arriva sull'atrio di San Pietro, visto da sud-ovest, con i cavalieri attorno e la milizia romana nel campo di Nerone in quadro (a 13,2 s); la scena finisce a 18,5 s. Le figure restano ferme
-     (sono fuse in una maglia); i due voli saltano se chi guarda tocca la scena o con meno animazioni, come nelle altre sequenze. Inquadrature scelte sulle catture (src/prove/gbarche). */
+     a 9,4 s) e arriva sull'atrio di San Pietro, visto da sud-ovest, con i cavalieri attorno e la milizia romana nel campo di Nerone in quadro (a 13,2 s); la scena finisce a 18,5 s. Dal 15 dicembre 2026 la fila
+     dei cavalieri corre verso l'atrio (posaCorsa) e i due voli la guardano da est; i due voli saltano se chi guarda tocca la scena o con meno animazioni, come nelle altre sequenze. Inquadrature scelte sulle catture (src/prove/gbarche). */
   function STRETTO846(){ return (RM.camera&&RM.camera.aspect||1)<.85; }      // telefono in verticale, come in alto()
   var seq846=sequenza({fine:18.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']],
-    azioni:[[9.4,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-220,-100],c:[-198,22,-82]}:{t:[-224,-97],c:[-205,12,-80]})); RM.volaA(v.t,v.c,2.6); }],
-      [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-243,-121],c:[-257,34,-88]}:{t:[-242,-120],c:[-262,22,-88]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // sul telefono in verticale più alte, perché atrio e milizia stiano nella metà libera dalla didascalia
+    azioni:[[9.4,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-232,-104],c:[-219,9,-103]}:{t:[-232,-104],c:[-218,8,-104]})); RM.volaA(v.t,v.c,2.6); }],
+      [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-245,-110],c:[-229,18,-127]}:{t:[-242,-112],c:[-229,8,-121]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // 15 dicembre 2026: la prima da est, dietro la fila che corre, la seconda da nord-est sull'atrio (prima la seconda girava di circa 150 gradi), più vicine; sul telefono in verticale un poco più alte
     var k=Math.min(1,t/9), e=1-Math.pow(1-k,3);
     navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); }); flotta.instanceMatrix.needsUpdate=true;
-    g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
+    g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); corsa.forEach(function(m){ m.visible=k>=1; }); if(k>=1) posaCorsa(t); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
   return {g:g, da:845.6, a:847, navi:navi, posa:posa, seq:seq846};
 });
 var VIAGGIO=.05;      // quanto più a valle partono, in frazione del fiume (circa 70 m)
@@ -2370,10 +2391,14 @@ var totila546=pigra('totila546',545.6,547,function(){
   });
   var mg=maglia(B), fuochi=new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.055,.04),new THREE.MeshBasicMaterial({color:0xffa448}),Math.max(1,torce546.length)), m4=new THREE.Matrix4();      // 14 dicembre 2026 (l'utente: «Totila non doveva entrare di notte?»): le fiamme delle fiaccole accese anche al buio, come nel 410 (non prendono la luce della scena)
   torce546.forEach(function(p,j){ m4.makeTranslation(p[0],p[1],p[2]); fuochi.setMatrixAt(j,m4); }); fuochi.count=torce546.length; fuochi.frustumCulled=false; fuochi.visible=false; mg.add(fuochi);      // figlie della maglia: si accendono, si spengono e si liberano con lei
-  return {g:mg, da:545.6, a:547, fuochi:fuochi};
+  var gAl=new THREE.CircleGeometry(.6,14).rotateX(-Math.PI/2), cAl=new Float32Array(gAl.attributes.position.count*3); cAl[0]=cAl[1]=cAl[2]=1; gAl.setAttribute('color',new THREE.BufferAttribute(cAl,3));      // il chiaro sfuma dal centro (bianco) al bordo (nero: con la somma dei colori non aggiunge nulla), senza una trama
+  var aloni=new THREE.InstancedMesh(gAl,new THREE.MeshBasicMaterial({color:0xff8a30,vertexColors:true,transparent:true,opacity:.24,depthWrite:false,blending:THREE.AdditiveBlending}),Math.max(1,torce546.length));      // 15 dicembre 2026 (riserva 1349): il chiaro caldo delle fiaccole a terra, come le fiamme senza luci; scelta di resa
+  torce546.forEach(function(p,j){ m4.makeTranslation(p[0],H(p[0],p[2])+.02,p[2]); aloni.setMatrixAt(j,m4); }); aloni.count=torce546.length; aloni.frustumCulled=false; aloni.visible=false; aloni.renderOrder=2; mg.add(aloni);
+  return {g:mg, da:545.6, a:547, fuochi:fuochi, aloni:aloni};
 });
+var NOTTE546=.78;      // quanto è fonda la notte della prima riga (1 è quella del comando «Notte»)
 /* da porta Asinaria a Trastevere, che brucia: sette secondi dopo l'arrivo (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
-var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // la terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
+var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(NOTTE546*n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; if(totila546.aloni) totila546.aloni.visible=n>.05; }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // NOTTE546: una notte di luna, meno fonda del comando «Notte», perché la colonna si legga (15 dicembre 2026, scelta di resa). La terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
   azioni:[[7,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c); }]]});
 ANIMA[546]=function(){ if(chiesta || !document.body.classList.contains('roma-grande')) avvia(seq546); };      // chiesta col bottone parte anche a tutto schermo (riserva 1335)
 

@@ -1207,3 +1207,11 @@ body.tocco .ev-scena-b{min-height:40px}
 .velo-scena{position:absolute;left:50%;top:18%;z-index:5;transform:translate(-50%,-50%);padding:10px 18px;font-family:var(--ui);font-size:15px;font-weight:600;color:#fff;
   background:rgba(28,16,10,.82);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
 .velo-scena.su{opacity:1;visibility:visible}
+/* Telefono coricato a tutto schermo (15 dicembre 2026, riserva 1350): la didascalia larga quanto lo schermo e le otto voci degli strumenti sempre aperte lasciavano alla scena una striscia;
+   ora gli strumenti stanno nel menu che si apre (come sul telefono in piedi) e la didascalia sta a sinistra, stretta, così il centro dello schermo, dove la regia porta la scena, resta libero */
+@media (max-height:559px) and (orientation:landscape) and (max-width:1000px){
+  body.roma-grande .strumenti .apri{display:block}
+  body.roma-grande .strumenti .voci{display:none}
+  body.roma-grande .strumenti.aperto .voci{display:flex}
+  body.roma-grande .evento{right:auto;width:auto;max-width:min(44vw,360px);font-size:13px;line-height:1.35}
+}
