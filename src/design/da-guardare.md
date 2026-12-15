@@ -1800,3 +1800,16 @@ Riserve 1368 e 1369.
 5. **Schede**: necropoli della via Trionfale (i nuclei nuovi dalla carta di Liverani 2008, numero e disposizione schema nostro, San Pellegrino non disegnato); circo di Gaio e Nerone, «che altro c'era» (Coarelli e Pensabene vedono il santuario della Gran Madre nella rotonda, Liverani no).
 
 **Non a posto, già noto**: quanti sepolcri e come stanno è uno schema; il nucleo vecchio resta su terrazze e i nuovi no; le file del Bastione sono fitte; fra il 150 e il 211 la scritta dice già «sepolto»; la via Trionfale non è disegnata e il terreno è quello di oggi. Non provati: notte, telefono vero, «bassa». Catture in `src/prove/gtrionfale/` (fuori dal repository): `prima/`, `dopo/`.
+
+## 217. La campagna fuori dalle mura: campi di forma e verso diversi, niente riquadri al Vaticano, metà pascolo negli anni tardi (16 dicembre 2026)
+
+Riserve 1370-1373 (e punto 6 della 1330).
+
+1. **235, dall'alto a nord-ovest del Vaticano (260 m sopra il suolo, verso la città)**: i campi non sono più una scacchiera dritta con le siepi scure; hanno verso e misura diversi (alcuni divisi in due o tre strisce) e i confini si leggono appena, più per il tono diverso dei campi che per una riga scura.
+2. **235, il Vaticano da sud, largo, col circo al centro (la tua immagine)**: attorno all'obelisco, alla rotonda e alla necropoli niente riquadri, un prato con l'incolto; i campi ricominciano più a sud, verso il Tevere e il mausoleo di Adriano.
+3. **700, 800, 852, sull'Appia da sud-est**: circa un campo su due è passato a pascolo e incolto (più verde e spento, senza solchi né siepi); dal 560 al 760 il cambio avviene un campo per volta. Lontano dalla città (oltre 6 km) dovrebbero comparire chiazze scure di macchia: con la foschia io quasi non le vedo, dimmi se tu le vedi.
+4. **Vista d'insieme, 235 e 800, a PC e a telefono in piedi**: la campagna attorno alle mura deve sembrare campagna vista dall'alto, non una coperta a pezze né un disegno a onde.
+5. **In movimento**: un giro lento sopra la campagna; i confini dei campi non devono tremolare.
+6. **Pagina**: in fondo, in «Come abbiamo ricostruito la carta e la città», il paragrafo nuovo dopo quello delle tombe lungo le vie.
+
+**Non a posto, già noto**: i campi restano chiazze sfumate (il colore viene dai vertici del terreno); da lontano i confini quasi non si vedono; il cerchio del Vaticano è uno schema; guerra gotica, 756 (salvo i casali bruciati) e ripresa delle domusculte non cambiano il colore dei campi. Non provati: telefono vero, iPhone, Safari. Catture in `src/prove/gcampagna/` (fuori dal repository): `coppie/` (prima a sinistra, dopo a destra), `coppie-tel/`, `coppie-bassa/`, `coppie-notte/`.

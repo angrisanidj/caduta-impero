@@ -427,11 +427,38 @@ RM.chiediOmbra=function(){ ombraChiesta=true; ultimoAnno=performance.now(); };  
 /* ---- terreno: maglia fitta sulla città, larga in campagna. Si posa dopo che i monumenti hanno dichiarato le loro terrazze (RM.posa) ---- */
 /* campagna: grano e stoppie, maggese, pascolo, vigna, oliveto; meno verde brillante di prima (23 novembre 2026: sembrava un prato all'inglese) */
 var CAMPI=[0x93a062,0x7f9457,0xbcae6e,0xa6a468,0x738c52,0xc7b57a,0xa8996a,0x8b9a60,0xb5a56c].map(RM.col), URBE=RM.col(0xb8a684), RIVA=RM.col(0x6a8650), PRATO=RM.col(0x899a5e);
+/* I campi della campagna (16 dicembre 2026, giro della campagna; fascicolo src/testi/dossier/campagna-fuori-le-mura.md). Calcani: attorno a Roma «terreni di diversa estensione e
+   orientamento», niente centuriazione. Prima: una scacchiera dritta di celle di 260 x 190 m, tutte con lo stesso verso. Ora le coordinate si piegano con poche onde larghe (wC: il verso
+   cambia con dolcezza da zona a zona, fino a 30 gradi, senza cuciture) e quattro celle su dieci si dividono in due o tre strisce, per lungo o per largo. ATTENZIONE: la STESSA formula sta
+   qui (colore dei vertici) e nel frammento del suolo (CAMPO_GLSL qui sotto): costanti, onde, numero a caso e cambio delle tinte vanno cambiati nei due posti insieme, se no il numero
+   del campo non coincide (RM.campoSuolo e src/prove/gcampagna/indice.js lo provano). Il numero a caso è fatto di prodotti e resti di numeri interi piccoli (hashC), esatti anche in
+   float32: il seno di prima (grana) dava sulla scheda grafica un numero diverso da quello di JavaScript già a pochi chilometri dal Foro. Forme e misure sono scelta nostra. */
+function modC(x){ return x-211*Math.floor((x+.5)/211); }
+function hashC(cx,cz,s){ var a=modC(cx); a=modC((a*34+1)*a+modC(cz)); a=modC((a*34+1)*a+s); a=modC((a*34+1)*a); return a/211; }
+function fractC(x){ return x-Math.floor(x); }
+function campoSuolo(x,z){
+  var wx=x+30*Math.sin(z*.0061+1.3)+12*Math.sin((x+z)*.0167+.4)+4*Math.sin(z*.043+2.6), wz=z+30*Math.sin(x*.0057+2.1)+12*Math.sin((x-z)*.0149+5.2)+4*Math.sin(x*.039+.9);
+  var fx=(wx*.82+wz*.57)/26, fz=(-wx*.57+wz*.82)/19, cx=Math.floor(fx), cz=Math.floor(fz), hq=hashC(cx,cz,0);
+  var nS=1+(hq>=.45?1:0)+(hq>=.8?1:0), sX=(fractC(hq*3.7)>=.5&&nS>1.5)?1:0, sub=Math.floor((sX?fx-cx:fz-cz)*nS), hc=hashC(cx,cz,1+sub+3*nS);
+  var ic=Math.floor(hc*9);
+  if(Math.hypot(x,z)<1200 && fractC(hc*53)<.55) ic=ic===2?4:ic===5?1:ic===8?7:ic;      // entro 12 km meno stoppie e grano, più vigne, oliveti e orti (Calcani: non monocolture di grano)
+  return ic;
+}
+RM.campoSuolo=campoSuolo;
+var CAMPO_GLSL=['float modC(float x){ return x-211.0*floor((x+0.5)/211.0); }',
+  'float hashC(vec2 c,float s){ float a=modC(c.x); a=modC((a*34.0+1.0)*a+modC(c.y)); a=modC((a*34.0+1.0)*a+s); a=modC((a*34.0+1.0)*a); return a/211.0; }'].join(String.fromCharCode(10));
+var CAMPO_GLSL_Q=['vec2 wC=vXZ+vec2(30.0*sin(vXZ.y*0.0061+1.3)+12.0*sin((vXZ.x+vXZ.y)*0.0167+0.4)+4.0*sin(vXZ.y*0.043+2.6),30.0*sin(vXZ.x*0.0057+2.1)+12.0*sin((vXZ.x-vXZ.y)*0.0149+5.2)+4.0*sin(vXZ.x*0.039+0.9));',
+  'vec2 fq=vec2(dot(wC,vec2(0.82,0.57))/26.0,dot(wC,vec2(-0.57,0.82))/19.0); vec2 cC=floor(fq); float hq=hashC(cC,0.0);',
+  'float nS=1.0+step(0.45,hq)+step(0.8,hq); float sX=step(0.5,fract(hq*3.7))*step(1.5,nS); vec2 lq=fq-cC;',
+  'float sub=floor(mix(lq.y,lq.x,sX)*nS); float hc=hashC(cC,1.0+sub+3.0*nS);',
+  'float icF=floor(hc*9.0); if(length(vXZ)<1200.0 && fract(hc*53.0)<0.55){ if(icF==2.0) icF=4.0; else if(icF==5.0) icF=1.0; else if(icF==8.0) icF=7.0; }'].join(String.fromCharCode(10));
+RM.CAMPO_GLSL=CAMPO_GLSL; RM.CAMPO_GLSL_Q=CAMPO_GLSL_Q;      // per la prova dell'indice (src/prove/gcampagna/indice.js)
 function coloreSuolo(x,z,c){
   var df=RM.distFiume(x,z), bordo=RM.distLinea(x,z,RM.MURA,true), dentro=RM.dentroMura(x,z);
-  var ca=.82, sa=.57, u=(x*ca+z*sa)/26, v=(-x*sa+z*ca)/19;                  // campi: scacchiera ruotata
-  c.copy(CAMPI[Math.floor(grana(Math.floor(u),Math.floor(v))*CAMPI.length)]);
+  c.copy(CAMPI[campoSuolo(x,z)]);                  // campi: vedi campoSuolo
   c.lerp(PRATO,.2+.3*RM.rumore(x/60,z/60));
+  var vat=1-Math.min(1,Math.max(0,(Math.hypot(x+225,z+130)-42)/22)); vat=vat*vat*(3-2*vat);      // Vaticano e Prati: niente campi a riquadri (necropoli nel 235, piana aperta nel 537); posto e misura sono schema, come nel frammento
+  c.lerp(PRATO,vat*.85);
   var urbano=dentro?Math.min(1,bordo/26):Math.max(0,1-bordo/40)*.5;          // terra battuta in città
   c.lerp(URBE,urbano*(.75+.25*RM.rumore(x/14,z/14)));
   c.lerp(RIVA,Math.max(0,1-df/20)*.8);
@@ -464,9 +491,9 @@ var VESTE_SUOLO_V=['{ vec2 pS=(vXZ-uBoxV.xy)*uBoxV.zw; vec2 dS=vec2(1.3/136.0,1.
   '  citV=max(smoothstep(mix(0.32,0.18,uTardo),mix(0.85,0.7,uTardo),svS.a+jS)*(1.0-smoothstep(0.3,0.8,svS.r))*vUrb.x,citN)*(1.0-0.8*uTardo);',      // stessa sera: anche attorno alle case sparse fuori porta l'alone si stringe; a uTardo 1 (dal 760) la soglia è quella di prima, e l'800 non cambia
   '  vec3 btS=mix(vec3(0.172,0.154,0.128),vec3(0.128,0.118,0.104),1.0-uTardo)*(0.75+0.45*mcA.g)*(0.85+0.3*mcB.r);',      // fino al 560 un poco più scuro e meno giallo (polvere e battuto calpestato); dal 760 il colore di prima
   '  diffuseColor.rgb=mix(diffuseColor.rgb,btS,citV*0.88); }'].join(String.fromCharCode(10));
-var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(hc*9.0); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',
-  '    diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(1.0),rc,0.75)*(0.92+0.16*mcB.g),camp); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.18*camp);',      // un poco meno saturi: con la curva della passata finale la scacchiera dei campi da lontano gridava
-  '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.07,0.1,0.035),camp*siepe*0.55); }'].join(String.fromCharCode(10));
+var VESTE_SUOLO_C=['  if(uVeste>0.5){ int ic=int(icF+0.5); vec3 rc=vec3(1.0); for(int k=0;k<9;k++){ if(k==ic) rc=uCampi[k]; }',      // 16 dicembre 2026: icF è il numero del campo con le tinte cambiate entro 12 km, lo stesso di campoSuolo
+  '    diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(1.0),rc,0.75)*(0.92+0.16*mcB.g),camp*(1.0-vat)*(1.0-fadeC)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.18*camp);',      // un poco meno saturi: con la curva della passata finale la scacchiera dei campi da lontano gridava. Al Vaticano nessuna tinta per campo; da lontano la media
+  '    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.12,0.15,0.065),camp*siepe*0.4); }'].join(String.fromCharCode(10));      // siepi più chiare e più deboli (16 dicembre 2026)
 var VESTE_SUOLO_B=['if(uVeste>0.5){',
   '  float ve=clamp((diffuseColor.g-diffuseColor.r*0.9)*10.0+0.6*hoV,0.0,1.0);',
   '  float sc=smoothstep(0.55,0.8,mcB.r); float se=smoothstep(0.6,0.85,mcB.g*0.7+mcA.b*0.3);',
@@ -589,7 +616,7 @@ function posaSuolo(){
     sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute vec2 urb;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',TV?'uniform vec3 uHorti['+NPRATI+']; varying float vHo;':''].join(A))
       .replace('#include <begin_vertex>',['#include <begin_vertex>','vUrb=urb; vXZ=position.xz; vPend=1.0-normal.y;',
         TV?'vHo=0.0; for(int k=0;k<'+NPRATI+';k++){ vec3 hq=uHorti[k]; vHo=max(vHo,1.0-smoothstep(hq.z*0.7,hq.z*1.1,length(position.xz-hq.xy))); }':''].join(A));      // gli horti nel vertice: nel frammento il giro costava a ogni pixel
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',['#include <common>','uniform float uErba; uniform vec3 uVerde; uniform float uPrato; uniform float uTardo;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',['#include <common>','uniform float uErba; uniform vec3 uVerde; uniform float uPrato; uniform float uTardo;','varying vec2 vUrb;','varying vec2 vXZ;','varying float vPend;',CAMPO_GLSL,
         TV?'uniform sampler2D tErba; uniform sampler2D tTerra; uniform sampler2D tMacchie; uniform vec3 uMediaE; uniform vec3 uMediaT; uniform float uVeste; uniform vec3 uCampi[9]; varying float vHo; uniform sampler2D tStatoV; uniform vec4 uBoxV;':''].join(A))
       .replace('#include <color_fragment>',['#include <color_fragment>',
         'float pe=sin(vXZ.x*0.21+sin(vXZ.y*0.13)*2.0)*sin(vXZ.y*0.19+sin(vXZ.x*0.11)*2.0)*0.5+0.5;',
@@ -601,12 +628,25 @@ function posaSuolo(){
         'diffuseColor.rgb=mix(diffuseColor.rgb,verdeV*(0.72+0.4*pe)*clamp(gr,0.7,1.25),vUrb.x*smoothstep(0.1,0.5,uErba-vUrb.y*0.95)*(0.6+0.4*pe)*(1.0-citV));',      // dove le case attorno sono abitate (citV) l'erba della città lasciata non arriva
         /* campagna: i confini fra i campi (siepi, fossi) e i solchi, ogni campo col suo verso e il suo passo; solo fuori città. La scacchiera è la stessa di coloreSuolo */
         'float camp=1.0-smoothstep(0.0,0.25,vUrb.x);',
-        'if(camp>0.0){ vec2 fq=vec2(dot(vXZ,vec2(0.82,0.57))/26.0,dot(vXZ,vec2(-0.57,0.82))/19.0); float hc=fract(sin(dot(floor(fq),vec2(127.1,311.7)))*43758.5453);',
+        'if(camp>0.0){',
+        CAMPO_GLSL_Q,      // il campo: stessa formula di campoSuolo (verso, strisce, numero a caso, tinta)
+        '  vec2 kS=mix(vec2(1.0,nS),vec2(nS,1.0),sX); vec2 dimC=vec2(26.0,19.0)/kS; vec2 lc=fract(fq*kS);',
+        '  float fwU=max(fwidth(vXZ.x),fwidth(vXZ.y)); float fadeC=smoothstep(0.25,0.7,fwU/12.0); float peC=mix(pe,0.5,fadeC);',      // le derivate dalle coordinate continue; fadeC: dove un campo copre pochi pixel il disegno per campo sfuma nella media (niente sfarfallio)
         '  float lungo=hc>0.5?fq.x*26.0:fq.y*19.0; float passoC=0.7+1.1*fract(hc*7.3); float fwC=fwidth(lungo)/passoC;',
         '  float solco=sin(lungo/passoC*6.2832)*(1.0-smoothstep(0.12,0.4,fwC))*step(0.25,hc);',
-        '  vec2 bc=abs(fract(fq)-0.5); float fwB=max(fwidth(fq.x),fwidth(fq.y)); float siepe=smoothstep(0.5-0.012-fwB,0.5-0.006,max(bc.x,bc.y))*(1.0-smoothstep(0.01,0.05,fwB));',
-        '  diffuseColor.rgb*=1.0+camp*(0.07*solco-0.22*siepe);',
+        '  vec2 bc=(0.5-abs(lc-0.5))*dimC; float dC=min(bc.x,bc.y); float hwC=0.1+0.12*fract(hc*5.3);',      // distanza dal confine in unità; siepe larga da 2 a 4,4 m
+        '  float siepe=smoothstep(0.05,0.5,fract(hc*3.1))*clamp((hwC+0.5*fwU-dC)/fwU,0.0,1.0)*min(1.0,2.0*hwC/fwU)*(1.0-smoothstep(1.2,4.0,fwU));',      // più sottile della metà di un pixel si schiarisce invece di allargarsi; alcuni confini quasi invisibili
+        '  float vat=1.0-smoothstep(42.0,64.0,length(vXZ-vec2(-225.0,-130.0)));',      // Vaticano e Prati: niente campi a riquadri in nessun anno (schema: posto e misura)
+        '  float qT=fract(hc*13.7); float kC=mix(smoothstep(0.0,0.1,uTardo-2.0*qT),0.47*uTardo,fadeC);',      // anni tardi: un campo su due circa passa a pascolo e incolto, ciascuno col suo anno fra il 560 e il 760
+        '  siepe*=(1.0-0.33*uTardo)*(1.0-kC)*(1.0-vat); solco*=(1.0-kC)*(1.0-vat);',
+        '  diffuseColor.rgb*=1.0+camp*(0.07*solco-0.16*siepe);',
+        '  diffuseColor.rgb*=1.0+vec3(0.12,0.1,0.05)*(fract(hc*7.9)-0.5)*camp*(1.0-vat)*(1.0-fadeC);',      // ogni campo un poco più chiaro o più scuro, a filo del suo confine: il colore dei vertici è sfumato e da solo non disegna le strisce
         TV?VESTE_SUOLO_C:'',
+        '  vec3 incC=mix(vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),diffuseColor.rgb,0.6); incC=mix(incC,verdeV*(0.72+0.4*peC)*clamp(gr,0.7,1.25),0.45);',      // pascolo e incolto: il colore del campo spento e portato verso il verde dell'erba della città lasciata
+        '  diffuseColor.rgb=mix(diffuseColor.rgb,incC,max(kC*0.85,vat*0.8)*camp);',
+        '  float mqC=sin(vXZ.x*0.013+sin(vXZ.y*0.009)*2.0)*sin(vXZ.y*0.011+sin(vXZ.x*0.007)*2.0)*0.5+0.5; float m2C=sin(vXZ.x*0.05+sin(vXZ.y*0.037)*2.3)*sin(vXZ.y*0.047+sin(vXZ.x*0.031)*2.1)*0.5+0.5;',
+        '  float kb=uTardo*smoothstep(600.0,1500.0,length(vXZ))*smoothstep(0.5,0.75,0.55*mqC+0.3*m2C+0.15*peC)*(0.25+0.75*kC);',      // macchia e querce a chiazze, solo anni tardi, da 6 km dal Foro (piena a 15), più nei campi lasciati: il colore del campo scurito
+        '  diffuseColor.rgb*=mix(vec3(1.0),vec3(0.55,0.66,0.48),kb*camp);',
         '}',
         /* Prati (24 novembre 2026; l'utente: «l'erba inesistente»). Dove il suolo è verde (campagna, prati, città abbandonata all'erba) il colore varia su tre scale, leggendo
            la stessa trama di rumore molto ingrandita (filtrata dai mipmap, quindi ferma quando la camera si muove): chiazze larghe più verdi e più spente (una trentina di metri),
