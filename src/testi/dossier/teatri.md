@@ -2120,3 +2120,68 @@ Facchin (riga G17), solo le pagine sulla Crypta e le quote. G. Facchin, *Archeol
 Buchi: figure 7, 14, 16, 17, 20 non guardate (Academia senza conto mostra solo la copertina): le deve aprire l'utente, oppure Manacorda 2001 (*Crypta Balbi. Archeologia e storia di un paesaggio urbano*, Electa), da cui vengono. Nessuna misura di larghezza dei corridoi né di altezza delle volte in Manacorda 2011. Facchin è una bozza: le sue citazioni vanno rilette su Manacorda 2001 e Ricci 2004 prima di disegnare.
 
 Dove l'altro assistente aveva riferito giusto e dove no (riga G16): giusti i pilastri con volte tolti forse in età adrianea (travi: ipotesi), le sei colonne poi pilastri, la data del IX secolo con 801 o 847 non deciso, Santa Maria carolingia al centro. SBAGLIATO: il crollo del IX secolo non è dell'esedra ma del portico (fig. 15, p. 402; p. 399). Riga G17: giusta la risega a 11,43 m.
+
+## Pompeo su Monterroso, seconda lettura (15 dicembre 2026)
+
+NON RAGGIUNTO, di nuovo (consegna `src/prove/consegne/consegna-fonti-15dic-monterroso-meneghini-ricerca.md`, punto A). Dove ho provato, il 15 dicembre 2026 fra le 9:57 e le 10:10:
+- PDF di Cordova (`helvia.uco.es/bitstream/handle/10396/24612/17_Monterroso_Checa.pdf`) con client generico: torna la paginetta che manda al passaggio dei cookie (`helvia.js`, che rimanda a `helvia_set_cookie.php`); non l'ho forzata. Nel pannello del browser (che fa girare la pagina da sé) il PDF dà «504 Gateway Time-out»; la scheda del deposito (`xmlui/handle/10396/24612`) risponde 200 al client generico ma 504 nel pannello. È un guasto del server, non un rifiuto, ma oggi non si passa.
+- *Romula* 5 (2006), «"Theatrum Pompei": forma y arquitectura», pp. 27-58: la pagina dell'articolo (`upo.es/revistas/index.php/romula/article/view/172`) dà 404 con `www` e «400 Server host not allowed» senza; il fascicolo 15 rimanda alla pagina d'ingresso con conto (`/login?source=...`); il collegamento di scarico trovato dal motore di ricerca (`article/download/172/167/349`) dà 404. Quindi oggi la rivista chiede un conto: è un blocco, non l'ho aggirato. La sezione di stamattina diceva che si scarica senza ostacoli: oggi NON è così.
+- Il PDF `cchs.csic.es/.../libro_theatrum_pompei.pdf`, trovato cercando, è solo l'invito alla presentazione del libro (2011), una pagina: cancellato.
+
+Nessuna figura guardata, nessuna misura. Ciò che riferiscono le righe G15 e G20 di `src/testi/fonti-mancanti.md` (tre ordini più attico, circa 45 m, 18 cunei, 165 m di diametro, tempio a cella trasversale esastilo, scena di fine II secolo di circa 40 m) resta NON VERIFICATO: nessuna di queste cifre entra nel modello o nelle schede per ora. Il modello non cambia.
+
+TABELLA PER CHI COSTRUISCE: nessuna riga nuova (nulla di letto).
+
+Buchi e da far aprire all'utente: il PDF di Cordova (riprovare un altro giorno); l'articolo di *Romula* 5 (serve un conto della rivista, o una copia dell'utente); meglio di tutti il libro *Theatrum Pompei* (CSIC 2010, Serie Arqueológica 12), che le recensioni (JRA, Classical Review) danno con 287 figure.
+
+## Balbo e la Minucia su Meneghini (15 dicembre 2026)
+
+Fonte: R. Meneghini, «Le strade di Roma nel Medioevo», Edition Topoi (deposito Humboldt, PDF aperto), pp. 301-304, figure 12, 13, 14, GUARDATE (pagine rese in immagine; la fig. 12 anche ritagliata ad alta risoluzione). Testo intero letto: il resto sta in `src/testi/dossier/vie-medioevo.md`. In più, sotto, le figure di Manacorda 2011 negli atti di Cadice (punto D della consegna), guardate a bassa risoluzione.
+
+Che cosa dice il testo (parole nostre)
+- Scavi dal 1983 della Soprintendenza con il gruppo di Manacorda (p. 301).
+- Nel 420-430 una strada «fu stabilita lungo il portico meridionale della *Porticus Minucia* che era ormai raso al suolo» e ne ricalcò il tracciato, fra l'area del teatro di Pompeo e del *monasterium Boetianum* (presso Largo Argentina) e il vicus Pallacinae verso San Marco (p. 301). La frase dice raso il portico SUD; del resto della Minucia il testo non dice nulla.
+- Cinque battuti sovrapposti fino alla metà del VII-metà dell'VIII secolo; nella quarta fase (600-650) un battuto di detriti e cocci con solchi profondi delle ruote (p. 301).
+- IX secolo: la via è parte degli itinerari I e VIII di Einsiedeln fra il *Cypressus* (area del teatro di Pompeo) e il monastero di San Lorenzo in Pallacinis, «nato presso l'angolo nord-orientale del portico della Cripta di Balbo» (pp. 301-302).
+- X-XI secolo: calcare (*Calcarario*), la via cresciuta «di alcuni metri» (p. 302). Basso Medioevo: larga sei metri, *contrada de apothecis*, oggi via delle Botteghe Oscure (p. 303). Tutto dopo l'852.
+
+Fig. 12 (p. 302), «Planimetria ricostruttiva dei due monumenti e dell'area circostante nel V-VI sec. d. C.» (da Manacorda 2001, come dice l'autore a nota 53 per gli scavi; la didascalia non dà la provenienza). Nord in alto, scala grafica di 100 m. Che cosa si vede:
+- la Porticus Minucia come recinto quadrangolare col tempio al centro; dentro «Xenodochio?» a ovest, «S. Lucia» (un rettangolo) nel mezzo verso sud, tombe a ovest; un «tuguri» (rosso) accostato al tempio;
+- fra la Minucia e la Crypta, la strada a puntini dal *Cypressus* (angolo sud-ovest) a San Lorenzo in Pallacinis (angolo nord-est della Crypta: chiesa piccola con l'abside verso sud); lungo il lato nord della Crypta una fila di piccoli segni, due «domus» (gialle) accostate dentro l'angolo nord-ovest del cortile della Crypta, un tugurio e tombe (azzurre) sulla striscia;
+- il teatro di Balbo DISEGNATO INTERO in pianta (cavea e scena) e la Crypta come quadrilatero con l'edificio rettangolare in mezzo al cortile; l'esedra a est con tombe dentro;
+- una «Domus» grande (gialla) a nord della Minucia, oltre la strada, e un «Monastero» a ovest della via che sale al Pantheon; «Divorum» a nord-est.
+Misure mie sulla figura (scala 4,03 punti per metro sull'immagine; scarto ± 3-5 m, la figura è una riproduzione a stampa):
+- recinto della Minucia, fra le strade: circa 146 x 108 m;
+- Crypta (quadrilatero senza il teatro): circa 96 m est-ovest x 94 m nord-sud; il modello dice 94 m fra i muri nord e sud (scheda `balbo`): d'accordo entro lo scarto;
+- teatro: semicerchio di circa 94-100 m di diametro (Manacorda 2011 dice circa 90 m, p. 391; Gatti, nel modello, 90): la mia misura è grossolana e non cambia nulla;
+- la striscia della strada fra Minucia e Crypta: circa 8-10 m;
+- domus a nord della Minucia: circa 56 x 37 m; le due domus nell'angolo della Crypta: insieme circa 22 x 11 m; San Lorenzo in Pallacinis circa 10 x 19 m.
+Non riportata sulla scena: il modello non ha la Minucia né altri punti di oggi riconoscibili nella figura oltre al quadrilatero della Crypta, che è già al suo posto; le misure restano in metri.
+
+Fig. 13 (p. 303), sezione stratigrafica nord-sud (nord a destra, scala di 5 m): da sinistra la Crypta, il muro nord della Crypta (disegnato alto circa 12 m, misura mia ± 1 m, con due ordini di vani), il «PORTICO» (sud della Minucia) e la «PIAZZA» con la base di una colonna sullo stilobate. Sul piano del portico stanno i cinque strati della strada (I 425-475, II 475-550, III 550-600, IV 600-650, V 650-750), che insieme alzano il piano di circa 1,3-1,5 m (misura mia ± 0,2 m); il portico è largo circa 6,5-7 m fra il muro della Crypta e lo stilobate (misura mia ± 0,5 m). La sezione non dice in che anno il muro della Crypta fosse alto così.
+
+Fig. 14 (p. 304), ricostruzione a fette della stessa strada: età augustea (muro di blocchi e tetto), domizianea (portico a colonne col tetto di tegole), V secolo (portico sparito, piano di terra), poi XI, XII, XIV, XVI secolo (rovine voltate, case, selciato). Il IX secolo non c'è.
+
+Figure di Manacorda 2011 negli atti di Cadice (punto D; `rodin.uca.es`, handle 10498/28187, PDF di 120 MB scaricato fuori dal repository): la pagina del libro coincide con quella del PDF. Le immagini sono in JPEG 2000 e l'interfaccia PDF di Windows le rende bianche; le ho guardate nel visore del pannello del browser (servite da un server locale mio sulla porta 8791, chiuso subito dopo), in una finestra di 800 x 600: quindi SOLO L'INSIEME, nessun numero né scala leggibile.
+- Fig. 7 (p. 394), «Vista reconstructiva ... en época medieval» (da Manacorda 2001): veduta a volo d'uccello in bianco e nero di un quartiere fitto di case basse con un grande edificio curvo; a questa risoluzione non distinguo il secolo né i particolari.
+- Fig. 14 (p. 401), piante ricostruttive A e B: si legge che in A i corridoi della Crypta hanno una fila di sostegni nel mezzo (navata doppia) e l'esedra a est ha sei sostegni in semicerchio; in B la fila nel mezzo non c'è. Conferma, a vista, ciò che il testo dice (p. 394): volte su pilastri in origine, navata unica dopo. Scala non leggibile.
+- Fig. 16 (p. 403), vista ricostruttiva in età tardoantica: il teatro con la cavea ancora in piedi in alto, il cortile della Crypta occupato da costruzioni minori, case fitte attorno; nulla di più a questa risoluzione. Fig. 17 (stessa pagina) non letta oltre l'insieme.
+- Fig. 20 (p. 406), sezione delle trasformazioni lungo via delle Botteghe Oscure: strati sotto la strada di oggi con le figure del museo; nessun numero leggibile.
+Fig. 15 (p. 402) non guardata.
+
+### Tabella per chi costruisce (Balbo e Minucia, aggiunta al 15 dicembre; vale con quella di stamattina qui sopra)
+
+| Che cosa | Misura o fatto | Pagina | Certezza | Cambia il modello? |
+|---|---|---|---|---|
+| Portico sud della Porticus Minucia | raso al suolo entro il 420-430; sopra una strada | Meneghini p. 301 | scavo | sì, se e quando si costruisce la Minucia (oggi non c'è nel modello) |
+| Strada fra Minucia e Crypta (Botteghe Oscure) | battuti di terra dal 420-430, +1,3-1,5 m fino al 750 (misura mia, fig. 13); nell'852 in uso (Einsiedeln I e VIII) | pp. 301-302, fig. 13 | scavo; altezza misura mia | sì: via di terra lungo il lato nord della Crypta, un poco sopra il piano antico; controllare che il modello abbia una via lì (in `js/` non ho trovato «Pallacinae» né «Minucia») |
+| Lato nord della Crypta nel V-VI secolo | due domus accostate dentro l'angolo nord-ovest del cortile, tuguri e tombe lungo la strada | fig. 12 (p. 302) | pianta ricostruttiva | forse: case piccole dentro l'angolo nord-ovest dal V-VI secolo (scelta da dire) |
+| San Lorenzo in Pallacinis | chiesa piccola all'angolo nord-est della Crypta, abside a sud, circa 10 x 19 m (misura mia) | pp. 301-302, fig. 12 | pianta ricostruttiva | da guardare in `CHIESE` / `js/nuclei.js` |
+| Esedra della Crypta | tombe dentro nel V-VI secolo | fig. 12 | pianta ricostruttiva | già nella scheda (tombe fine V-VI): coerente |
+| Teatro di Balbo nel V-VI secolo | disegnato intero in pianta (non dice in alzato) | fig. 12 | pianta ricostruttiva | no |
+| Corridoi della Crypta | navata doppia su sostegni in origine, poi unica | Manacorda 2011 fig. 14 (p. 401), a vista | figura guardata male | conferma la riga di stamattina |
+| Muro nord della Crypta | disegnato alto circa 12 m nella sezione (misura mia), due ordini di vani | Meneghini fig. 13 | sezione, anno non detto | da confrontare coi 7,7 m dello zoccolo di Facchin (sopra): non scegliere senza Manacorda 2001 |
+
+Buchi: Manacorda 2001 (il libro da cui vengono tutte le figure) resta da aprire; le figure di Cadice vanno guardate su uno schermo grande (le deve aprire l'utente, o va trovato un modo di rendere il JPEG 2000 senza installare nulla); la fig. 12 non è riportata sulla scena.
+
+Dove l'altro assistente aveva riferito giusto e dove no (righe G21, G22): giuste le pagine e i numeri delle figure in Meneghini (fig. 12 p. 302 con nord e 100 m; fig. 13 p. 303 con 5 m e le cinque fasi; fig. 14 p. 304) e il portico sud della Minucia raso nel 420-430 con la strada sopra; giusto il suo avviso di non estendere il «raso» a tutto il complesso. Per Cadice: le pagine 394, 401, 403, 406 delle figure 7, 14, 16-17, 20 sono giuste. Il crollo del IX secolo, che lui dice dell'esedra, è del portico (vedi sopra, stamattina).

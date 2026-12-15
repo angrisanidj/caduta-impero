@@ -71,3 +71,33 @@ NON FATTO in questo giro per il tempo: non ho letto `nuclei`, `spalleTarde`, `sc
 - Santangeli Valenzani 2011, *Edilizia residenziale in Italia nell'altomedioevo*, pp. 58-60, 80-89, 91-97 (riga G3): libro, lo apre l'utente.
 - Santangeli Valenzani 2004, «Abitare a Roma nell'alto Medioevo», in Paroli e Vendittelli (a cura di), pp. 41-59.
 - Le figure del contributo di Meneghini (fig. 7 Nerva, fig. 10 Traiano nel X secolo) non sono nel PDF.
+
+## 8. Seconda lettura (15 dicembre 2026): le figure di Meneghini e Santangeli Valenzani 2001
+
+Consegna `src/prove/consegne/consegna-fonti-15dic-monterroso-meneghini-ricerca.md`, punti B e C. Nessun file servito toccato.
+
+### Santangeli Valenzani 2001, «I Fori Imperiali nel Medioevo», RM 108, pp. 269-286: NON RAGGIUNTO
+
+La copia indicata (`rometheimperialfora19952010.wordpress.com/wp-content/uploads/2015/05/fori-rm-2001.pdf`) risponde «403: Access Denied ... You must be logged in and a member of this blog» (15 dicembre 2026, client generico): è un blocco, non aggirato; il file scaricato (una pagina d'errore) è stato cancellato. Una ricerca in rete non ha dato altre copie; un motore di ricerca non ha nemmeno confermato titolo e pagine dell'articolo in RM 108 (il volume esiste e contiene la relazione degli scavi del Giubileo e La Rocca, pp. 171-213). Quindi: fig. 3 (p. 273) NON guardata, nessuna misura. L'altro assistente dice di averla «effettivamente visionata»: con questa copia oggi non si può, e ciò che ne riferisce non conta come letto.
+
+### Meneghini, «Le strade di Roma nel Medioevo» (Edition Topoi): figure delle case, GUARDATE
+
+Testo intero letto: vedi `src/testi/dossier/vie-medioevo.md`.
+- Testo, p. 291 (con fig. 3): nella prima metà del IX secolo, lungo i lati della strada del Foro di Nerva, «alcune abitazioni aristocratiche (*domus solarate*) in opera quadrata di blocchi tufacei di recupero» con un piano superiore in laterizio, un portico (in un caso), orti, frutteti e spazi per gli animali domestici; vivono fino al X secolo. NOTA: Santangeli Valenzani 1999 (p. 164, sopra) dice PEPERINO di reimpiego, Meneghini qui dice TUFO di recupero: le due fonti divergono sul nome della pietra; il colore grigio scuro del peperino e quello giallastro del tufo non sono la stessa cosa. Da dire in scheda se si sceglie.
+- Testo, p. 285 nota 6: la *domus solarata* nasce dalla «rinascita» dell'opera quadrata di blocchi di tufo e di travertino presi dalle demolizioni.
+- Fig. 1 (p. 290), foto di oggi: i resti delle due case del IX secolo (A, con un arco di blocchi; B, muri di blocchi) ai due lati della strada.
+- Fig. 3 (p. 292), «Veduta ricostruttiva del Foro di Nerva nel IX secolo» (RICOSTRUZIONE disegnata, senza scala, diversa dall'assonometria della fig. 2 di Santangeli Valenzani 1999 descritta sopra). La casa grande a destra della strada: piano terreno di grossi blocchi chiari, con sul fronte verso la strada un portico ad arco (un arco grande si vede; gli altri sono nascosti dall'angolo), piano di sopra più scuro con poche finestrelle, tetto di tegole a padiglione (quattro falde), accanto un corpo basso di legno a una falda e un cortile chiuso da un muretto di pietre a secco, con le pecore. A sinistra della strada una casa minore col tetto di tegole a due falde, un recinto di muri bassi senza tetto con un'apertura e una scala, una vigna a filari e un orto. Il foro attorno è in piedi (colonnato con trabeazione e attico a destra, tempio di Minerva in fondo), il suolo è terra. Nessuna misura: è un disegno senza scala; la casa grande ha due piani in tutto e resta più bassa del colonnato del foro. Il tetto a padiglione è come lo leggo io sulla riproduzione (la falda di testa si vede inclinata): da riguardare su una copia migliore.
+- Fig. 7 (p. 296), pianta del Foro di Traiano con le case del X secolo, scala grafica 0-10-20 m: è del X secolo (dopo l'852), non serve per il modello; la scala si legge.
+
+### Che cosa cambia (aggiunta alla tabella del §4)
+
+| Che cosa | Fatto | Pagina | Certezza | Cambia? |
+|---|---|---|---|---|
+| Pietra del piano terreno | tufo di recupero (Meneghini) contro peperino di reimpiego (Santangeli Valenzani 1999) | Meneghini p. 291; SV 1999 p. 164 | divergenza fra due fonti lette | sì, nella scheda: dire la divergenza; nel disegno blocchi chiari o grigi è scelta da dichiarare |
+| Tetto | di tegole, a padiglione come lo leggo nella fig. 3 di Meneghini; a due falde nella fig. 2 di SV 1999 | p. 292; SV 1999 p. 167 | due ricostruzioni diverse, nessun dato di scavo | no: il tetto resta ipotesi, va detto |
+| Cortile e animali | cortile cintato da muretto a secco, pecore; orti, frutteti, vigna | Meneghini p. 291, fig. 3 | testo (orti, frutteti, animali) e ricostruzione (muretti) | sì per i nuclei: recinti bassi e orti attorno alle case dei ceti alti |
+| Misure in pianta | NON lette (SV 2001 non raggiunto; la scala della fig. 1 di SV 1999 resta illeggibile) | | | no |
+
+Buchi: SV 2001 (RM 108) lo deve aprire l'utente (biblioteca o JSTOR/DAI); Santangeli Valenzani 1997 (Yumpu bloccato); Meneghini e Santangeli Valenzani 2004, pp. 31-51 e 133-142 (sulla *domus solarata*, citato a p. 285 nota 6).
+
+Dove l'altro assistente aveva riferito giusto e dove no (righe G22, G23): giusto che la fig. 3 di Meneghini (p. 292) è una veduta a colori di tutto il foro nel IX secolo. Per SV 2001 la copia che indica oggi è chiusa da un accesso: la sua «visione» della fig. 3 non si può controllare.
