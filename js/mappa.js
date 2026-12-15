@@ -621,7 +621,8 @@ function avviaRegia(l,sc,da,forza){
   fermaRegia(); luoghiRegia=l;
   if(pocoMoto) return;
   if(aspetta && !forza){ if((l&&l.length)||passiOra) bVia.hidden=false; return; }      // si aspetta il via: la scena resta ferma (fermaRegia l'ha già accesa)
-  if(grandeSi && (!forza && !vista.libera || Object.keys(dita).length)) return;
+  if(grandeSi && (!forza && !vista.libera || Object.keys(dita).length)){ if(!forza && ((l&&l.length)||passiOra)) bVia.hidden=false; return; }      // 15 dicembre 2026: chi guarda ha mosso la carta, la regia non parte da sola: il bottone «▶ Guarda la scena» la fa partire, e alla fine la carta torna dove lui l'aveva lasciata
+  if(gst.u||gst.dito||gst.ruota) gestoAzzera();      // un gesto ancora aperto si chiude: la regia parte dal viewBox vero della vista
   var passi=passiOra, foto=[], i, a;
   if(passi){ for(i=da||0;i<passi.length;i++){ var cp=capiDi(passi[i].sc).concat((passi[i].vista||[]).map(function(k){ return [k]; })); foto.push({a:riquadroLuoghi(cp,.92,3.4)||BASE.slice(),i:i,y1:fondoDi(cp)}); } }      // vista: luoghi da tenere nell'inquadratura anche senza segni (un passo che racconta soltanto)      // un passo può stare stretto: la carta si avvicina fino a 3,4 volte
   else {
@@ -948,18 +949,46 @@ function larghezzaVista(){ return !grandeSi?BASE[2]:(vista.alto?BASE[2]:vista.w)
    Misurarla dopo ogni cambio del viewBox costringeva il browser a rifare subito l'impaginazione di tutte le scritte (20 ms a ogni scatto della rotella) */
 var largoSvg=0;
 function larghezzaSvg(){ if(!grandeSi) return rettoSvg().width; if(!largoSvg) largoSvg=rettoSvg().width; return largoSvg;}
+/* Trascinare, pizzicare e la rotella a tutto schermo senza ridisegnare la carta a ogni mossa (15 dicembre 2026; la regola nata col crash del 14: un attributo che fa
+   ridisegnare un SVG grande non si anima a ogni fotogramma). Durante un gesto (dito o mouse giù, o una raffica di rotella) il viewBox resta fermo su un riquadro U
+   e cambia solo la trasformazione CSS dell'svg, che la scheda grafica compone; il viewBox vero si scrive a gesto finito. U è la vista allargata di GESTO_F volte per lato
+   (dentro il disegno), e l'svg è grande altrettanto e spostato, tagliato dal telaio: trascinando la scala resta 1 e la carta resta nitida; U si rifà (un ridisegno)
+   quando la vista ne esce o quando, avvicinandosi, la scala supera GESTO_K. Cartellini e nomi restano quelli di prima fino alla fine del gesto. */
+var GESTO_F=1.5, GESTO_K=1.6, PAUSA_ROTELLA=180, gst={dito:false,ruota:false,mosso:false,u:null,sU:1,off:[0,0],L:0,H:0,f:1,aperto:false,t:'',timer:0,rifatti:0};      // PAUSA_ROTELLA: millisecondi senza scatti dopo cui la raffica di rotella è finita
+function gestoTogli(){ if(!gst.u) return; gst.u=null; if(gst.aperto||gst.f!==1){ svg.style.transform=''; svg.style.transformOrigin=''; svg.style.willChange=''; svg.style.left=svg.style.top=svg.style.width=svg.style.height=''; } gst.aperto=false; gst.f=1; }      // via trasformazione e misure: il viewBox lo scrive chi chiama
+function gestoFissa(){ if(!gst.u) return; gestoTogli(); if(gst.t) scriviVB(gst.t); }      // la carta torna ferma sulla vista di adesso
+function gestoAzzera(){ gst.dito=gst.ruota=false; clearTimeout(gst.timer); gst.timer=0; gst.mosso=false; gestoFissa(); }
+function gestoFine(){ if(gst.dito||gst.ruota) return; var m=gst.mosso; gst.mosso=false; gestoFissa(); if(m && grandeSi) applicaVista(); }      // a gesto finito il viewBox vero e, se l'ingrandimento è cambiato, cartellini e nomi rifatti (applicaVista)
+function gestoDentro(a,b){ var m=.01; return a[0]>=b[0]-m && a[1]>=b[1]-m && a[0]+a[2]<=b[0]+b[2]+m && a[1]+a[3]<=b[1]+b[3]+m; }      // senza margine: ai bordi non deve restare nemmeno una riga vuota
+function gestoRifai(vv,L,H){      // U attorno alla parte vista vv, e l'svg grande L·f x H·f, spostato in modo che a scala 1 mostri vv al suo posto
+  var fx=Math.max(1,Math.min(GESTO_F,G.w/vv[2])), fy=Math.max(1,Math.min(GESTO_F,G.h/vv[3])), w=vv[2]*fx, h=vv[3]*fy, s=vv[4];      // un margine per lato: sul telefono in piedi la vista prende già tutta l'altezza del disegno, ma di lato c'è posto
+  var u=[Math.max(0,Math.min(G.w-w,vv[0]+vv[2]/2-w/2)),Math.max(0,Math.min(G.h-h,vv[1]+vv[3]/2-h/2)),w,h], off=[(u[0]-vv[0])*s,(u[1]-vv[1])*s];
+  svg.style.left=off[0].toFixed(2)+'px'; svg.style.top=off[1].toFixed(2)+'px'; svg.style.width=(L*fx).toFixed(2)+'px'; svg.style.height=(H*fy).toFixed(2)+'px';
+  svg.setAttribute('viewBox',testoVB(u,3)); gst.u=u; gst.sU=s; gst.off=off; gst.L=L; gst.H=H; gst.f=2; gst.rifatti++;      // gst.f diverso da 1: l'svg ha misure sue, da togliere a gesto finito
+}
+function gestoMostra(V,t){
+  gst.t=t; var rc=rettoSvg(), L=rc.width, H=rc.height; if(!(L>0&&H>0)){ gestoTogli(); scriviVB(t); return; }
+  var vv=vistoDi(V,L,H);
+  if(!gst.u){ var a=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number); if(a.length===4 && a.every(isFinite) && a[2]>0 && a[3]>0){ var va=vistoDi(a,L,H); gst.u=va.slice(0,4); gst.sU=va[4]; gst.off=[0,0]; gst.L=L; gst.H=H; gst.f=1; } }      // all'inizio U è ciò che si vede già: avvicinandosi non si ridisegna nulla
+  if(!gst.u || L!==gst.L || H!==gst.H || vv[4]/gst.sU>GESTO_K || !gestoDentro(vv,gst.u)){ if(gst.u && (L!==gst.L || H!==gst.H)) gestoTogli(); gestoRifai(vv,L,H); }
+  var k=vv[4]/gst.sU, tx=(gst.u[0]-vv[0])*vv[4]-gst.off[0], ty=(gst.u[1]-vv[1])*vv[4]-gst.off[1];      // scala e spostamento (origine in alto a sinistra dell'svg) che mostrano vv col disegno di U
+  if(!gst.aperto){ if(Math.abs(k-1)<1e-4 && Math.abs(tx)<.05 && Math.abs(ty)<.05) return; gst.aperto=true; svg.style.transformOrigin='0 0'; svg.style.willChange='transform'; }
+  svg.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+k.toFixed(5)+')';
+}
 function applicaVista(){
-  if(!grandeSi){ svg.setAttribute('viewBox',BASE.join(' ')); return; }
+  if(!grandeSi){ gestoTogli(); svg.setAttribute('viewBox',BASE.join(' ')); return; }
   if(vista.k<=1.001){ vista.k=1; vista.cx=500; vista.cy=314; }      // tornati all'ingrandimento 1 si rivede la carta intera, centrata come sempre: non resta spostata verso il punto che si stava guardando
-  var w=vista.w/vista.k, h=vista.h/vista.k;
-  if(vista.alto){ w=BASE[2]/vista.k; h=Math.min(G.h,w*vista.alto/vista.aw); ospite.style.height=Math.round(vista.aw*h/w)+'px'; largoSvg=0; }      // schermo alto e stretto: ingrandendo, il riquadro cresce in altezza finché c'è posto (e la larghezza si rimisura)
+  var w=vista.w/vista.k, h=vista.h/vista.k, cresce=false;
+  if(vista.alto){ w=BASE[2]/vista.k; h=Math.min(G.h,w*vista.alto/vista.aw); var hp=Math.round(vista.aw*h/w)+'px'; cresce=ospite.style.height!==hp; ospite.style.height=hp; largoSvg=0; }      // schermo alto e stretto: ingrandendo, il riquadro cresce in altezza finché c'è posto (e la larghezza si rimisura)
   vista.cx=Math.max(w/2,Math.min(G.w-w/2,vista.cx)); vista.cy=Math.max(h/2,Math.min(G.h-h/2,vista.cy));
-  svg.setAttribute('viewBox',(vista.cx-w/2).toFixed(1)+' '+(vista.cy-h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1));
+  var t=(vista.cx-w/2).toFixed(1)+' '+(vista.cy-h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1);
+  if(LIEVE && (gst.dito||gst.ruota)){ gst.mosso=true; if(!cresce){ gestoMostra([vista.cx-w/2,vista.cy-h/2,w,h],t); return; } gestoTogli(); }      // durante un gesto cambia solo la trasformazione (gestoMostra); se il riquadro cresce in altezza (schermo alto e stretto) la carta si ridisegna come prima
+  if(LIEVE) scriviVB(t); else svg.setAttribute('viewBox',t);
   if(!daRifare) daRifare=requestAnimationFrame(function(){ daRifare=0; if(ultimo&&ultimo[1]!=null && (ingrandimento()!==ingr || !largoSvg)) mostraPopoli(ultimo[1]); });      // trascinando la carta l'ingrandimento non cambia e cartellini, nomi e scena restano come sono: non si rifanno
 }
 /* misura del riquadro della carta: tutta la finestra meno la linea del tempo, che non copre mai la carta */
 function adatta(){
-  largoSvg=0; if(!grandeSi) return;      // misure nuove: la larghezza della carta si rimisura
+  gestoFissa(); largoSvg=0; if(!grandeSi) return;      // misure nuove: la larghezza della carta si rimisura (un gesto a metà riparte dalle misure nuove)
   var tp=document.querySelector('.tempo'), H=window.innerHeight, ht=tp?tp.offsetHeight+(H<560?18:24):116, aw=window.innerWidth, ah=Math.max(120,H-ht);
   document.body.classList.remove('impero-largo');                       // le legende si misurano al loro posto, sotto la carta
   var legende=Math.max(legendeMax,legenda.offsetHeight+(legendaPopoli?legendaPopoli.offsetHeight:0))+8;      // lo spazio della tappa con più voci (spazioLegende)
@@ -1004,6 +1033,7 @@ setTimeout(invitoGrande,0);
 var scrollPrima=null;      // dove stava la pagina prima di aprire la carta a tutto schermo
 function grande(si){
   if(si && !grandeSi) scrollPrima=window.scrollY;
+  gestoAzzera();      // un gesto a metà si chiude
   fermaRegia(); grandeSi=si; legenda.parentNode.style.minHeight=''; setTimeout(function(){ stratoScena.setAttribute('class','m-scena'+(grandeSi||pocoMoto?' viva ferma':'')); },60);      // a tutto schermo la scena dell'evento resta ferma sulla carta (la ridisegna mostraPopoli, con le nuove misure)
   document.body.classList.toggle('impero-grande',si); if(!si) document.body.classList.remove('impero-largo'); invitoGrande();      // queste due istruzioni erano finite per sbaglio dentro il commento della riga sopra
   bGrande.textContent=si?'✕':'⤢'; bGrande.setAttribute('aria-pressed',si?'true':'false'); bGrande.title=si?'Chiudi':'Tutto schermo'; bGrande.setAttribute('aria-label',si?'Esci dallo schermo intero':'Carta a tutto schermo');
@@ -1034,10 +1064,10 @@ function zoomSu(f,px,py){
 var dita={}, presa=null;
 function distanza(){ var id=Object.keys(dita), a=dita[id[0]], b=dita[id[1]]; return Math.hypot(a[0]-b[0],a[1]-b[1])||1; }
 function prendi(){ var id=Object.keys(dita); presa=id.length===1?{x:dita[id[0]][0],y:dita[id[0]][1],cx:vista.cx,cy:vista.cy}:id.length===2?{d:distanza(),k:vista.k}:null; }
-function lascia(e){ delete dita[e.pointerId]; prendi(); svg.style.cursor=''; }
+function lascia(e){ delete dita[e.pointerId]; prendi(); svg.style.cursor=''; if(gst.dito && !Object.keys(dita).length){ gst.dito=false; gestoFine(); } }      // l'ultimo dito alzato: il gesto è finito
 svg.addEventListener('pointerdown',function(e){ if(!grandeSi) return; if(e.isPrimary) dita={};      // un tocco nuovo azzera i tocchi rimasti appesi: senza, un dito «fantasma» faceva leggere ogni trascinamento come un pizzico
   if(regia) fermaRegia(); vista.libera=false;      // il primo tocco ferma la regia: da qui la carta la muove chi guarda
-  dita[e.pointerId]=[e.clientX,e.clientY]; try{ svg.setPointerCapture(e.pointerId); }catch(x){} prendi(); svg.style.cursor='grabbing'; });
+  dita[e.pointerId]=[e.clientX,e.clientY]; try{ svg.setPointerCapture(e.pointerId); }catch(x){} prendi(); svg.style.cursor='grabbing'; if(LIEVE) gst.dito=true; });      // da qui al dito alzato il gesto non riscrive il viewBox (gestoMostra)
 svg.addEventListener('pointermove',function(e){
   if(!grandeSi||!dita[e.pointerId]||!presa) return; dita[e.pointerId]=[e.clientX,e.clientY];
   if(presa.d==null){ var u=unita(); vista.cx=presa.cx-(e.clientX-presa.x)*u; vista.cy=presa.cy-(e.clientY-presa.y)*u; }
@@ -1047,7 +1077,7 @@ svg.addEventListener('pointermove',function(e){
 svg.addEventListener('pointerup',lascia); svg.addEventListener('pointercancel',lascia); svg.addEventListener('lostpointercapture',lascia);
 var gestoPrima=0;
 function gesto(){ var ora=Date.now(); if(ora-gestoPrima<250) ultimoGesto=ora; gestoPrima=ora; }      // solo a gesto avviato: un solo scatto della rotella rifà subito la pianta dei cartellini, come prima
-svg.addEventListener('wheel',function(e){ if(!grandeSi) return; e.preventDefault(); gesto(); zoomSu(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY); },{passive:false});
+svg.addEventListener('wheel',function(e){ if(!grandeSi) return; e.preventDefault(); gesto(); if(LIEVE){ gst.ruota=true; clearTimeout(gst.timer); gst.timer=setTimeout(function(){ gst.ruota=false; gst.timer=0; gestoFine(); },PAUSA_ROTELLA); } zoomSu(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY); },{passive:false});
 bPiu.addEventListener('click',function(){ zoomSu(1.5); }); bMeno.addEventListener('click',function(){ zoomSu(1/1.5); });
 bGrande.addEventListener('click',function(){ grande(!grandeSi); });
 window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&grandeSi) grande(false); });

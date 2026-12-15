@@ -210,7 +210,7 @@ renderer.domElement.addEventListener('webglcontextlost',function(ev){ ev.prevent
   var q=null; try{ q=localStorage.getItem('rm-qualita'); }catch(e){}
   var d=document.createElement('div'), p=document.createElement('p'), b=document.createElement('button'); d.id='contestoPerso'; d.setAttribute('role','alert');
   d.style.cssText='position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(24,19,14,.94);color:#f3e9d2;font:16px/1.45 Georgia,serif';
-  p.style.cssText='max-width:34em;margin:0'; p.textContent='La scheda grafica ha interrotto la scena di Roma: capita quando la memoria grafica non basta. Il resto della pagina funziona.';
+  p.style.cssText='max-width:34em;margin:0'; p.textContent='La scheda grafica ha interrotto la scena di Roma. Il resto della pagina funziona.';
   b.type='button'; b.textContent=q==='massima'?'Ricarica a qualità alta':'Ricarica la scena'; b.style.cssText='font:inherit;padding:8px 16px;border-radius:20px;border:1px solid #d9b45a;background:#d9b45a;color:#1c160f;cursor:pointer';
   b.addEventListener('click',function(){ try{ if(q==='massima') localStorage.setItem('rm-qualita','alta'); }catch(e){} location.reload(); });
   d.appendChild(p); d.appendChild(b); contenitore.appendChild(d); },false);

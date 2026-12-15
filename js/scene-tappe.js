@@ -55,7 +55,7 @@ function sagoma(o,col){
   var p=g.attributes.position, cc=new Float32Array(p.count*3), i;
   for(i=0;i<p.count;i++){ var yy=p.getY(i), q=yy<.09?basso:alto; cc[i*3]=q.r; cc[i*3+1]=q.g; cc[i*3+2]=q.b; }
   g.setAttribute('color',new THREE.BufferAttribute(cc,3));
-  var parti=[g], testa=new THREE.IcosahedronGeometry(.0092,0).scale(.92,1.22,1.05).translate(0,.162,.001).toNonIndexed(); parti.push(colora(testa,v&&v.velo?v.velo.col:C.pelle,v&&v.elmo?function(y){ return y>.164?RM.col(0x77797b):null; }:null));      // la testa (l'elmo, ai soldati che lo portano)
+  var parti=[g], testa=new THREE.IcosahedronGeometry(.0092,0).scale(.92,1.22,1.05).translate(0,.162,.001); parti.push(colora(testa,v&&v.velo?v.velo.col:C.pelle,v&&v.elmo?function(y){ return y>.164?RM.col(0x77797b):null; }:null));      // la testa (l'elmo, ai soldati che lo portano)
   if(!lunga){ var gb=new THREE.CylinderGeometry(.0075,.006,y0,4,1,true).scale(1.6,1,.8).translate(0,y0/2,0).toNonIndexed(); parti.push(colora(gb,gambe)); }      // le gambe sotto la tunica corta
   if(sol){ parti.push(colora(new THREE.CylinderGeometry(v.scudo.r*.1,v.scudo.r*.1,.002,8).rotateZ(Math.PI/2).rotateY(-.45).translate(.027,.098,.007).toNonIndexed(),v.scudo.col||C.grigio));      // lo scudo: un disco con due facce
     parti.push(colora(new THREE.BoxGeometry(.0018,.23,.0018).translate(-.024,.115,.011).toNonIndexed(),P.tronco));

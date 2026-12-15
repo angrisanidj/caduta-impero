@@ -162,6 +162,7 @@ body.impero-largo .legenda-mappa,body.impero-largo .legenda-popoli{gap:4px}
 .m-fuori[hidden]{display:none}
 .m-via{left:50%;bottom:14px;transform:translateX(-50%);color:#FBF6EA;background:var(--porpora,#5E1A2B);border-color:var(--gold2)}      /* all'apertura la regia aspetta il via (js/mappa.js, aspetta) */
 .m-via:hover{background:#7A2438}
+body.impero-grande .m-via:has(~.m-passi:not([hidden])){bottom:58px}      /* a tutto schermo, dopo che chi guarda ha mosso la carta (15 dicembre 2026): sopra la barra dei passi, che sta in basso al centro */
 .m-fuori[data-lato="est"]{right:10px;transform:translateY(-50%)}
 .m-fuori[data-lato="ovest"]{left:10px;transform:translateY(-50%)}
 .m-fuori[data-lato="nord"]{top:52px!important;transform:translateX(-50%)}

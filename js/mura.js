@@ -1115,7 +1115,7 @@ var modTombe=(function(){
   ];
   var KIT={};
   function kit(ricca){ if(KIT[ricca]) return KIT[ricca]; var K=[]; FORME.forEach(function(f){ var B=new RM.Costruttore(); f(B,ricca); K.push({p:B.pos.slice(),n:B.nor.slice(),c:B.col.slice(),t:B.tip.slice()}); }); return KIT[ricca]=K; }
-  var TAMPONI_FERMI=/[?&]tamponi=fermi/.test(location.search);      // PROVA (riserva 1334): lo spoglio riscrive i vertici dentro la geometria che c'è, senza cancellare e ricreare i tamponi della scheda grafica a ogni passo di 25 anni
+  var TAMPONI_FERMI=!/[?&]tamponi=vecchi/.test(location.search);      // dal 15 dicembre 2026 acceso a tutti (dati identici, provato il 14; ?tamponi=vecchi torna a prima). Riserva 1334: lo spoglio riscrive i vertici dentro la geometria che c'è, senza cancellare e ricreare i tamponi della scheda grafica a ogni passo di 25 anni
   function costruisci(ricca,k,vecchia){ var K=kit(ricca), sp=.45*RM.sfuma(550,800,k), nv=0, j=0; lista.forEach(function(o){ nv+=K[o.ti].p.length/3; });
     var riuso=!!(vecchia && vecchia.attributes.position && vecchia.attributes.position.count===nv), A=riuso?vecchia.attributes:null;
     var P3=riuso?A.position.array:new Float32Array(nv*3), N3=riuso?A.normal.array:new Float32Array(nv*3), C3=riuso?A.color.array:new Float32Array(nv*3), T1=riuso?A.tipo.array:new Float32Array(nv), c=new THREE.Color();
