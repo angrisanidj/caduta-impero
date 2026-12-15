@@ -1739,3 +1739,16 @@ Riserve 1357-1361. Che cosa guardare, sul PC e sul telefono.
 5. **Didascalia al PC** (1361): a 1280, nel 312, 410, 455, 546, 800, 846, dentro la pagina e a tutto schermo: la didascalia parte su tre righe con «continua ▾», che la apre intera, e «riduci ▴», che la richiude. Le didascalie corte restano intere.
 
 **Non a posto, già noto**: nel 546 le fiamme sono due chiarori piccoli, senza fumo in quadro, e la riga 1 (porta Asinaria di notte) dura un secondo e mezzo meno di prima; a telefono coricato la riga dei bottoni copre l'angolo in basso a sinistra; al PC, dentro la pagina, se la città è scorsa fino in fondo il bordo basso della didascalia e «continua» possono stare sotto la linea del tempo (anche prima era così); le casette crollate del 792 non le ho riconosciute dalla veduta del Velabro. Non provati: telefono vero, Safari, schermi fra 1001 e 1279 punti. Catture in `src/prove/gcorr-tel/` (fuori dal repository).
+
+## 212. Le vie tenute diventano battuti di terra e ciottoli (15 dicembre 2026)
+
+Riserva 1363 (dalla 1355). Che cosa guardare, sul PC e sul telefono.
+
+1. **Via Lata da terra**: nell'852 cammina (o vola basso) sulla via Lata presso l'arco: la via è un battuto chiaro di terra con ciottoli e schegge sparse (rossicce, grigie, bianche), non più il basolato a poligoni. Nel 750 si vede a metà: il basolato sotto, il battuto sopra.
+2. **Celio**: nell'852, via della Navicella (vico Capo d'Africa) e la via del Laterano: stesso battuto.
+3. **Foro Romano**: nell'852 la via Sacra dentro il Foro e fino all'arco di Tito resta lastricata di selce scura; l'Argileto diventa battuto oltre la Curia (Sant'Adriano); dopo l'arco di Tito, verso il Colosseo, la via è battuta.
+4. **Dall'alto**: nell'800 e nell'852, vista larga della città: le vie tenute restano linee chiare leggibili, non spariscono nel suolo.
+5. **Nulla cambia prima del 700**: nel 300 e nel 550 le vie sono come prima.
+6. **Testo**: nel piede, paragrafo delle strade, la frase su Roberto Meneghini, gli anni 700-800 nostri e le eccezioni.
+
+**Non a posto, già noto**: da vicino le schegge sono ovali piatti di misura simile, sparsi un po' a pois; tono e quantità sono scelte nostre; il battuto non è rialzato sopra il piano antico; le vie non tenute fra case abitate restano lastricate anche nell'852; il capo della via Nova presso l'arco di Tito resta lastricato per una decina di metri. Non provati: telefono vero, notte, Safari. Catture in `src/prove/gvie852/` (fuori dal repository): `prima/`, `dopo5/`, `finale/`, `prima-fin/`, `diff/`.
