@@ -67,6 +67,7 @@ var NOMI_STATO={uso:'in uso',chiuso:'in disuso',abbandonato:'abbandonato, ma in 
 var NOMI_PORTA={uso:'in uso',chiuso:'murata',crollato:'abbattuta dalla piena',assente:'non ancora costruita'};      // le porte delle mura (js/mura.js, RM.statoPorta)
 var NOMI_STATO_MON={circonerone:{abbandonato:'sepolto, non se ne vede nulla'}};      // 15 dicembre 2026 (riserva 1353): il circo Vaticano nel modello non ha più muri; «abbandonato, ma in piedi» era falso (Liverani 2025)
 function nomeStato(m,st){ var sm=NOMI_STATO_MON[m.id]; if(sm&&sm[st]) return sm[st]; if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
+function nelAnno(a){ a=Math.round(a); var v=a===8||a===11||(a>=80&&a<90)||(a>=800&&a<900); return (v?"nell'":'nel ')+a; }      // 15 dicembre 2026 (riserva 1359): «nell'800», «nell'8», «nell'11»: davanti a un numero che si legge con una vocale
 var voci=(RM.MONUMENTI||[]).map(function(m){
   var li=document.createElement('li'), s=document.createElement('span'); li.appendChild(s); $('elencoMonumenti').appendChild(li); return {m:m,li:li,s:s,st:''};
 });
@@ -171,7 +172,7 @@ function scriviScheda(){
   var altro=breve!==cosa||!!(ce&&ce[1])||date.length>0, aperta=skAperta&&altro, parte=parti.filter(function(p){ return p[0]===skParte; }).length?skParte:(parti[0]||[''])[0];
   var h='<div class="sk-maniglia" aria-hidden="true"><i></i></div><button type="button" class="chiudi" data-k="chiudi" aria-label="Chiudi la scheda">✕</button>'+
     '<div class="sk-testa"><h3 id="skNome">'+esc(m.nome)+'</h3>'+
-    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> nel '+Math.round(anno)+'</p>'+
+    '<p class="stato"><span class="st '+st+'">'+nomeStato(m,st)+'</span> '+nelAnno(anno)+'</p>'+
     (ce?'<p class="sk-cert"><i class="c'+ce[0]+'" aria-hidden="true"></i>'+NOMI_CERTEZZA[ce[0]]+'</p>':'')+
     (spa?'<p class="spaccato"><button type="button" class="spaccato-btn" data-k="spaccato" aria-pressed="'+RM.spaccato.aperto()+'">'+(RM.spaccato.aperto()?'Richiudi la basilica':'Guarda dentro la basilica')+'</button></p>':'')+
     (aperta&&parti.length>1?'<div class="sk-parti" role="group" aria-label="Parti della scheda">'+parti.map(function(p){ return '<button type="button" class="sk-parte" data-parte="'+p[0]+'" data-k="p-'+p[0]+'" aria-expanded="'+(p[0]===parte)+'" aria-controls="skP-'+p[0]+'">'+p[1]+'</button>'; }).join('')+'</div>':'')+

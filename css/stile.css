@@ -800,6 +800,14 @@ body.tempo-attesa .tempo{transform:translateY(calc(100% + 24px));opacity:0;visib
 }
 @media (max-height:559px) and (orientation:landscape){ body.roma-grande .evento.raccolta:not(.chiusa) .ev-testo{-webkit-line-clamp:2;line-clamp:2}
   body.roma-grande .evento:not(.raccolta):not(.chiusa) .ev-testo{max-height:26vh} }      /* telefono coricato, aperta: quattro righe che scorrono, sotto il numero degli abitanti */
+/* Sul PC (15 dicembre 2026, riserva 1361): a 1280 la didascalia lunga dell'800 copriva quasi tutto il riquadro di Roma; ora parte raccolta a tre righe con «continua ▾», dentro la pagina
+   e a tutto schermo, con lo stesso meccanismo del telefono (js/eventi.js mette pc-racc); le corte restano intere. La didascalia breve dell'800 resta com'era */
+.evento.pc-racc.raccolta:not(.chiusa) .ev-testo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.evento.pc-racc:not(.raccolta):not(.chiusa) .ev-testo{display:block;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
+.evento.pc-racc.tronca:not(.chiusa) .ev-continua{display:flex;align-items:center;min-height:32px;margin:2px 0 -4px -6px;padding:0 10px;pointer-events:auto;cursor:pointer;
+  font-family:var(--ui);font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--gold3);background:none;border:0;border-radius:6px}
+.evento.pc-racc .ev-continua:focus-visible{outline:2px solid var(--gold2);outline-offset:0}
+.evento.pc-racc:not(.vivo) .ev-continua{pointer-events:none;visibility:hidden}
 /* La didascalia breve sul PC (js/eventi.js, RM.didascaliaBreve; 25 novembre 2026, l'800): una riga larga e bassa con fonte e riserve del tempo in corso, e «Tutta la didascalia ▾» */
 .ev-tutta{display:none}
 .evento.breve:not(.chiusa){max-width:min(860px,calc(100% - 90px));padding:6px 40px 6px 12px;font-size:13.5px;line-height:1.38}
@@ -1214,4 +1222,17 @@ body.tocco .ev-scena-b{min-height:40px}
   body.roma-grande .strumenti .voci{display:none}
   body.roma-grande .strumenti.aperto .voci{display:flex}
   body.roma-grande .evento{right:auto;width:auto;max-width:min(44vw,360px);font-size:13px;line-height:1.35}
+}
+/* Telefono coricato a tutto schermo con una scena aperta (15 dicembre 2026, riserva 1358): la didascalia, anche raccolta a due righe, copriva il soggetto della scena (455, 800, 846);
+   ora è una riga sola in basso a sinistra, appena sopra la linea del tempo (lontano dal centro, dove la regia porta la scena), coi bottoni della scena e «continua ▾», che apre il testo
+   sopra i bottoni come prima. La classe la mette js/scene-tappe.js (segna) */
+@media (max-height:559px) and (orientation:landscape) and (max-width:1000px){
+  body.roma-grande.scena-chiesta .evento{bottom:calc(var(--tempo,92px) + 12px + env(safe-area-inset-bottom,0px))}
+  body.roma-grande.scena-chiesta .evento:not(.chiusa){display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;max-width:min(62vw,460px);padding-top:6px;padding-bottom:6px}
+  body.roma-grande.scena-chiesta .evento:not(.chiusa) .ev-scena{order:1;margin:0}
+  body.roma-grande.scena-chiesta .evento:not(.chiusa) .ev-continua{order:2;margin:0}
+  body.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-continua{display:flex;align-items:center;min-height:40px;padding:0 10px;pointer-events:auto;cursor:pointer;font-family:var(--ui);font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--gold3);background:none;border:0;border-radius:6px}
+  body.roma-grande.scena-chiesta .evento:not(.chiusa) .ev-testo{order:0;flex:1 0 100%}
+  body.roma-grande.scena-chiesta .evento.raccolta:not(.chiusa) .ev-testo{display:none}
+  body.roma-grande.scena-chiesta .evento:not(.raccolta):not(.chiusa) .ev-testo{margin-bottom:4px}
 }

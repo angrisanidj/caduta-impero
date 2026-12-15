@@ -4,7 +4,7 @@
 'use strict';
 var RM=window.RM, D=window.RM_DATI, didascalia=document.getElementById('evento');
 var EV=D.EVENTI||[];
-function atto(ev,anno){ return RM.sfuma(ev.da-.5,ev.da,anno)*(1-RM.sfuma(ev.a,ev.a+1.2,anno)); }     // 0…1: quanto l'evento è in scena
+function atto(ev,anno){ return RM.sfuma(ev.da-.5,ev.da,anno)*(1-RM.sfuma(ev.a,ev.piena?Math.floor(ev.a)+1:ev.a+1.2,anno)); }     // 0…1: quanto l'evento è in scena. Le piene (15 dicembre 2026, riserva 1360) calano entro l'anno: a zero all'anno intero dopo (590, 792); prima l'acqua e la didascalia restavano nel 590 e nel 792
 /* la didascalia funziona anche senza 3D */
 /* La didascalia si può chiudere (23 novembre 2026, l'utente: «Fai in modo che sia possibile cancellare queste scritte»): la × la toglie finché in scena resta lo stesso evento;
    al posto suo resta un piccolo bottone «i» che la riporta. Un evento nuovo la mostra di nuovo. */
@@ -19,7 +19,8 @@ if(didascalia){
 }
 /* A tutto schermo sui dispositivi stretti (fino a 1000 punti, o telefono coricato) la didascalia parte raccolta a tre righe (due col telefono coricato), con «continua ▾»
    che la apre per intero e «riduci ▴» che la richiude (24 novembre 2026: le didascalie lunghe del 410, 455, 800, 846, 852 coprivano metà della scena che raccontano).
-   Si apre solo al tocco: un evento nuovo, o una scena animata che va avanti, la lasciano raccolta. Sul PC resta intera. Stili .ev-continua in fondo a css/stile.css. */
+   Si apre solo al tocco: un evento nuovo, o una scena animata che va avanti, la lasciano raccolta. Stili .ev-continua in fondo a css/stile.css.
+   Dal 15 dicembre 2026 (riserva 1361) anche sul PC, dentro la pagina e a tutto schermo: raccolta a tre righe (classe pc-racc); le didascalie corte restano intere. */
 var aperta=false, continua=null, stretto=window.matchMedia?matchMedia('(max-width:1000px), (max-height:559px) and (orientation:landscape)'):null, rafMisura=0;
 if(didascalia){
   testoEv.id='evTesto';
@@ -32,7 +33,8 @@ if(didascalia){
 function presto(){ if(!rafMisura) rafMisura=requestAnimationFrame(function(){ rafMisura=0; misura(); }); }
 function misura(){
   if(!continua) return;
-  var s=!!(stretto && stretto.matches) && document.body.classList.contains('roma-grande');
+  var st=!!(stretto && stretto.matches), s=st?document.body.classList.contains('roma-grande'):!didascalia.classList.contains('breve');      // 15 dicembre 2026 (riserva 1361): anche sul PC, dentro la pagina e a tutto schermo, salvo la didascalia breve dell'800 che ha il suo bottone
+  didascalia.classList.toggle('pc-racc',!st && s);      // gli stili del PC (fondo di css/stile.css); sui dispositivi stretti valgono quelli di prima
   didascalia.classList.toggle('raccolta',s && !aperta);
   var t=s && (aperta || testoEv.scrollHeight>testoEv.clientHeight+2);      // c'è davvero altro da leggere?
   didascalia.classList.toggle('tronca',t);

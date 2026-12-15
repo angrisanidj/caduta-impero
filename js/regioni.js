@@ -335,6 +335,7 @@ var scheda=document.createElement('aside'); scheda.className='scheda regione'; s
 var aperta=null;      // {r} o {q}
 function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function nelAnno(a){ a=Math.round(a); var v=a===8||a===11||(a>=80&&a<90)||(a>=800&&a<900); return (v?"nell'":'nel ')+a; }      // 15 dicembre 2026 (riserva 1359): come in js/pagina.js, «nell'800»
 function nomeMon(id){ var m=(RM.MONUMENTI||[]).filter(function(o){ return o.id===id; })[0]; return m?m.nome:null; }
 function presente(id){ if(!RM.statoMonumento) return true; var q=RM.statoMonumento(id,anno), st=q.t>.5?q.s1:q.s0; return st!=='assente'; }
 function bottoni(ids){ var visti={}, out=[];
@@ -354,9 +355,9 @@ function scriviScheda(){
      '<h4>Nei cataloghi del IV secolo</h4><dl class="rg-cat">'+CAT.map(function(t,i){ return '<div><dt>'+t+'</dt><dd>'+n(i)+'</dd></div>'; }).join('')+'</dl>'+
      '<p class="rg-riserva">Numeri della <i>Notitia</i>; fra parentesi il <i>Curiosum</i>, dove è diverso. «Insula» qui è forse un\'unità d\'affitto, non un palazzo intero (Storey, 2001); ricopiati a mano per secoli, i numeri valgono come ordini di grandezza.</p>';
   var bm=bottoni(g.mon), bb=bottoni(g.bordo);
-  if(bm||bb) h+='<h4>Monumenti del modello, nel '+Math.round(anno)+'</h4>'+(bm?'<p class="rg-mon">'+bm+'</p>':'')+(bb?'<p class="rg-bordo">Sul confine: </p><p class="rg-mon">'+bb+'</p>':'')+(bm&&/class="cat"/.test(bm)?'<p class="rg-riserva">Con il segno ◆ quelli nominati nel catalogo della regione; gli altri le sono assegnati dai confini che descrivono gli studiosi.</p>':'');
+  if(bm||bb) h+='<h4>Monumenti del modello, '+nelAnno(anno)+'</h4>'+(bm?'<p class="rg-mon">'+bm+'</p>':'')+(bb?'<p class="rg-bordo">Sul confine: </p><p class="rg-mon">'+bb+'</p>':'')+(bm&&/class="cat"/.test(bm)?'<p class="rg-riserva">Con il segno ◆ quelli nominati nel catalogo della regione; gli altri le sono assegnati dai confini che descrivono gli studiosi.</p>':'');
   if(RM.caseIn && P){ try{ var r=aperta.r, cs=RM.caseIn(anno,function(x,z){ return regioneIn(x,z)===r; });
-      if(cs) h+='<p class="rg-case"><b>Nel modello, nel '+Math.round(anno)+':</b> '+num(cs.abitate||0)+' case abitate, '+num(cs.abbandonate||0)+' abbandonate, '+num(cs.rovine||0)+' in rovina'+(cs.domus!=null?'; fra quelle in piedi, '+num(cs.domus)+' domus e '+num(cs.insulae||0)+' insulae':'')+'. Quante e dove sono le singole case è uno schema del modello.</p>'; }catch(e){} }
+      if(cs) h+='<p class="rg-case"><b>Nel modello, '+nelAnno(anno)+':</b> '+num(cs.abitate||0)+' case abitate, '+num(cs.abbandonate||0)+' abbandonate, '+num(cs.rovine||0)+' in rovina'+(cs.domus!=null?'; fra quelle in piedi, '+num(cs.domus)+' domus e '+num(cs.insulae||0)+' insulae':'')+'. Quante e dove sono le singole case è uno schema del modello.</p>'; }catch(e){} }
   if(anno>=600) h+='<p class="rg-luoghi">Nel VII secolo la Chiesa divide la città in sette regioni: le pagine lette non ne danno la data né i confini, e la scena tiene le quattordici di Augusto.</p>';
   h+='<p class="rg-riserva">I nomi sono quelli dei cataloghi del IV secolo: in origine le regioni avevano solo il numero. '+NOTA+' Sono certi solo dove seguono le mura, il Tevere o una strada (linea continua); il resto è tratteggiato.</p>';
   scheda.innerHTML=h; }

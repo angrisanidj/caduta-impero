@@ -2397,9 +2397,9 @@ var totila546=pigra('totila546',545.6,547,function(){
   return {g:mg, da:545.6, a:547, fuochi:fuochi, aloni:aloni};
 });
 var NOTTE546=.78;      // quanto è fonda la notte della prima riga (1 è quella del comando «Notte»)
-/* da porta Asinaria a Trastevere, che brucia: sette secondi dopo l'arrivo (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
+/* da porta Asinaria a Trastevere, che brucia: il volo parte a 5,6 secondi e arriva a 7, con la riga 2 (dal 24 novembre 2026 è una sequenza, che parte con la regia) */
 var seq546=sequenza({fine:14, attesa:0, visibile:function(){ return vede(totila546); }, disegna:function(t){ var n=RM.sfuma(0,1.2,t)*(1-RM.sfuma(5.6,7,t)); if(n>0) notte(NOTTE546*n); else giornoDiNuovo(); if(totila546.fuochi) totila546.fuochi.visible=n>.05; if(totila546.aloni) totila546.aloni.visible=n>.05; }, righe:[[0,'1 · Di notte Totila entra da porta Asinaria'],[7,'2 · Trastevere brucia'],[10.5,'3 · Poi Totila fa abbattere le mura in molti punti: circa un terzo, secondo Procopio']],      // NOTTE546: una notte di luna, meno fonda del comando «Notte», perché la colonna si legga (15 dicembre 2026, scelta di resa). La terza riga: Procopio, Guerra gotica III 22, 7 (src/testi/topografia-fonti.md, «Mura, ponti e isola nei secoli»); i tratti abbattuti, in js/mura.js, ci sono dal 546,5
-  azioni:[[7,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c); }]]});
+  azioni:[[5.6,function(){ var v=alto(RM.adatta({t:[-118,50],c:[-84,34,90]})); RM.volaA(v.t,v.c,1.4); }]]});      // 15 dicembre 2026 (riserva 1357): il volo parte con l'alba e arriva su Trastevere a 7 s, quando compare la riga 2; prima partiva a 7 s e per un secondo e mezzo la riga «Trastevere brucia» stava sul circo Massimo
 ANIMA[546]=function(){ if(chiesta || !document.body.classList.contains('roma-grande')) avvia(seq546); };      // chiesta col bottone parte anche a tutto schermo (riserva 1335)
 
 /* ---------- 801: il terremoto e il tetto di San Paolo ----------
@@ -3239,6 +3239,7 @@ function prepBottone(){ if(btnScena) return true; var d=document.getElementById(
   [btnScena,btnRivedi].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); });
   return true; }
 function segna(){ if(!prepBottone()) return; var ha=!SEMPRE && sceneDi(tappaOra).length>0;
+  if(document.body.classList.contains('scena-chiesta')!==!!(ha&&chiesta)) document.body.classList.toggle('scena-chiesta',!!(ha&&chiesta));      // 15 dicembre 2026 (riserva 1358): col telefono coricato a tutto schermo la didascalia di una scena aperta si riduce ai bottoni (fondo di css/stile.css); sul corpo, così js/eventi.js rimisura «continua»
   btnScena.parentNode.style.display=ha?'':'none'; if(!ha) return;
   var tx=costruendo?'Preparo la scena…':chiesta?'Chiudi la scena':'▶ Guarda la scena'; if(btnScena.textContent!==tx) btnScena.textContent=tx;
   btnScena.disabled=!!costruendo; btnRivedi.style.display=chiesta?'':'none'; }

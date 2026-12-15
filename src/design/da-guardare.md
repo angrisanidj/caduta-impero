@@ -1727,3 +1727,15 @@ Correzione approvata da te su Liverani 2025 (riserve 1353 e 1354). Sull'area del
 3. Sul telefono, a tutto schermo, prova a toccare il viottolo: è stretto, dimmi se ci riesci.
 
 **Non a posto, già noto**: il viottolo è una scelta nostra senza fonte (serve da piano davanti agli ingressi delle due rotonde) e prosegue a est dell'obelisco; il suolo è ancora quello di oggi, non il piano della valle del III secolo (col giro del rilievo); rotonda di 34 m contro i 30 di Liverani, Santa Petronilla 9-11 m troppo a est (giro del Vaticano). Vedute di confronto in `src/prove/gvaticano3/prima/` e `dopo/` (fuori dal repository).
+
+## 211. Cinque correzioni dalle prove a telefono (15 dicembre 2026)
+
+Riserve 1357-1361. Che cosa guardare, sul PC e sul telefono.
+
+1. **546, Trastevere che brucia** (1357): vai al 546, «▶ Guarda la scena». Dopo la colonna di Goti di notte la vista vola su Trastevere mentre torna il giorno, e quando compare «2 · Trastevere brucia» devono già vedersi i due fuochi. Prova sul telefono in piedi, coricato e sul PC.
+2. **Telefono coricato a tutto schermo, scena aperta** (1358): 455, 546, 800, 846. Toccata «▶ Guarda la scena», la didascalia diventa una sola riga in basso a sinistra, appena sopra la linea del tempo: «Chiudi la scena», «↺ Rivedi», «continua ▾» e la ×. Il soggetto (il tempio di Giove nel 455, i cavalieri nell'846) deve restare libero. «continua» apre il testo sopra i bottoni; «Chiudi la scena» rimette la didascalia com'era.
+3. **«nell'800»** (1359): nell'800 apri la scheda di un monumento: la riga di stato dice «… nell'800». Lo stesso nella scheda di una regione (Strumenti, «Regioni e quartieri»).
+4. **Piene** (1360): vai al 791 (acqua sul Velabro e didascalia), poi al 792: acqua sparita e didascalia spenta. Lo stesso col 589 e il 590. Le casette crollate dalla piena restano a terra.
+5. **Didascalia al PC** (1361): a 1280, nel 312, 410, 455, 546, 800, 846, dentro la pagina e a tutto schermo: la didascalia parte su tre righe con «continua ▾», che la apre intera, e «riduci ▴», che la richiude. Le didascalie corte restano intere.
+
+**Non a posto, già noto**: nel 546 le fiamme sono due chiarori piccoli, senza fumo in quadro, e la riga 1 (porta Asinaria di notte) dura un secondo e mezzo meno di prima; a telefono coricato la riga dei bottoni copre l'angolo in basso a sinistra; al PC, dentro la pagina, se la città è scorsa fino in fondo il bordo basso della didascalia e «continua» possono stare sotto la linea del tempo (anche prima era così); le casette crollate del 792 non le ho riconosciute dalla veduta del Velabro. Non provati: telefono vero, Safari, schermi fra 1001 e 1279 punti. Catture in `src/prove/gcorr-tel/` (fuori dal repository).
