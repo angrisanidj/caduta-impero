@@ -1249,3 +1249,13 @@ body.tocco .ev-scena-b{min-height:40px}
   body.tocco:not(.roma-grande) .riquadro.roma>.evento{margin-bottom:62px}
   body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento{margin-bottom:150px}      /* dopo quella del tocco, come prima vinceva «confronto» */
 }
+/* Al PC, dentro la pagina, anche la riga dei comandi della scena (vista d'insieme, zoom, tutto schermo) non finisce sotto la linea del tempo (15 dicembre 2026, riserva 1367).
+   Come la didascalia: nella colonna del riquadro (blocco qui sopra) la riga diventa «sticky» e va dopo la didascalia (order, l'ordine nel documento non cambia); il margine in
+   alto negativo quanto la sua altezza più i 10 px dal fondo la fa stare dove stava (10 px dal fondo e dal lato destro) senza prendere posto nella colonna, quindi la didascalia
+   resta a 58 px dal fondo. Se così finirebbe sotto la linea del tempo sale con la finestra fino a 97 px dal fondo della finestra (12 px sopra la linea), come la didascalia, e la
+   didascalia, perché non la copra, sale fino a 145 px (97 più i 48 della riga), cioè lo stesso stacco di quando c'è posto. Non esce dal riquadro. Tutto schermo e schermi fino
+   a 1000 px non cambiano */
+@media (min-width:1001px){
+  body:not(.roma-grande) .riquadro.roma>.comandi-scena{position:sticky;top:auto;left:auto;right:auto;bottom:97px;order:1;flex:none;align-self:flex-end;margin:-48px 10px 10px 0}
+  body:not(.roma-grande) .riquadro.roma>.evento{bottom:145px}
+}

@@ -1854,8 +1854,11 @@ function sepolcro(B,x,y,z,w,d,h,ry,tipo,af){
   });
 }
 function circoNerone(B,lato){
-  var X=-258.05, Z=-101.1, y=suSuolo(X,Z,0), i, q;
-  if(lato>0) for(i=0;i<18;i++){ var xs=-7.5+i*.825; q=Math.max(y(xs-.41,0),y(xs,0),y(xs+.41,0)); B.scatola(.825,.35,.3,xs,q-.3,0,P.terra); }      // 15 dicembre 2026: i pezzi lunghi quanto il passo (erano 0,84: i piani di due pezzi vicini si sovrapponevano per 1,5 cm) e il piano 5 cm sopra il suolo più alto dei due capi e del mezzo (era 2 cm sopra il mezzo: al capo ovest, dove il suolo sale, stava a meno di 3 cm dal suolo); tolti i tronconi, la griglia del collaudo delle facce ci cadeva sopra      // un viottolo di terra battuta lungo l'asse, dove correva la spina sepolta: passa dall'obelisco e dalle due rotonde (scelta nostra senza fonte, detta in scheda; è anche il posto dove si cammina davanti ai loro ingressi)
+  var X=-258.05, Z=-101.1, y=suSuolo(X,Z,0), i, j;
+  if(lato>0){ var x0=-7.9125, n=54, pa=14.85/n, w=.1, h=[];      // un viottolo di terra battuta lungo l'asse, dove correva la spina sepolta: passa dall'obelisco e dalle due rotonde (scelta nostra senza fonte, detta in scheda; è anche il posto dove si cammina davanti ai loro ingressi)
+    for(i=0;i<=n;i++){ var xv=x0+i*pa, m=-1e9; for(j=-1;j<=1;j++){ m=Math.max(m,y(xv+j*pa/2,-w),y(xv+j*pa/2,0),y(xv+j*pa/2,w)); } h.push(m+.005); }      // la quota di ogni vertice: 5 cm sopra il suolo più alto attorno (mezzo passo avanti e indietro, sui due orli e nel mezzo)
+    for(i=0;i<n;i++){ var xa=x0+i*pa, xb=xa+pa; B.quad([xa,h[i],-w],[xa,h[i],w],[xb,h[i+1],w],[xb,h[i+1],-w],P.arena); }      // 15 dicembre 2026 (riserva 1366): un nastro largo 2 m che segue il suolo a tratti di 2,75 m, una faccia sola rivolta in su; prima 18 scatole di terra larghe 3 m col piano 50 cm sopra il suolo, che da lontano sembravano un'asse arancione rialzata. Stessa lunghezza (da lx -7,91 a 6,94): non tocca gli edifici di San Pietro né l'atrio, passa sotto le due rotonde
+  }
 }
 /* La necropoli lungo la via (3 dicembre 2026): mausolei di mattoni a schiera, porta a sud verso la via; la via fra le due file prosegue fino alla strada del Borgo del modello. */
 /* Giro del Vaticano, costruzione (14 dicembre 2026): due file di mausolei a pianta quadrangolare affacciate sulla via, alte da 4 a 6 m (schema), coi tetti a due falde e le porte sulla

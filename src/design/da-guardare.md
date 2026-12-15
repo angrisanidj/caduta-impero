@@ -1775,3 +1775,16 @@ Riserva 1365. Che cosa guardare sul PC, dentro la pagina (non a tutto schermo).
 5. **546, testo della didascalia**: in fondo la frase nuova: le fiamme su Trastevere sono uno schema, quante e dove l'abbiamo scelto noi.
 
 **Non a posto, già noto**: col riquadro a filo del fondo i bottoni di zoom, vista d'insieme e schermo intero restano sotto la linea del tempo, com'era prima; con «Prima e dopo» acceso la barra del confronto può restare sotto la linea. Non provati: Safari (serve Safari 16 o più nuovo; prima resta com'era), Firefox, telefono vero. Catture in `src/prove/gdida/` (fuori dal repository): `prima/`, `dopo/`.
+
+## 215. Il viottolo del circo Vaticano a filo del suolo; al PC i bottoni della scena sopra la linea del tempo (15 dicembre 2026)
+
+Riserve 1366 e 1367.
+
+1. **Vaticano, 235 e 800, da sud e dall'alto**: lungo l'asse del circo sepolto, dall'ovest delle rotonde all'est dell'obelisco, il viottolo è una striscia di terra chiara larga 2 m, a filo del suolo, appena più chiara del terreno; non più un'asse arancione rialzata coi fianchi. Da lontano quasi non si vede.
+2. **Vaticano, 326 e 800**: il viottolo resta a sud della basilica, dell'atrio e del recinto del cantiere; non entra in nessun edificio (passa sotto le due rotonde, come prima, e lì non si vede).
+3. **Clic sul viottolo** (a est dell'obelisco): si apre la scheda del circo di Gaio e Nerone.
+4. **PC, dentro la pagina, tappa dell'800**: scorri finché il fondo del riquadro di Roma tocca il fondo della finestra o ci finisce sotto: i bottoni vista d'insieme, «−», «+» e schermo intero salgono e restano sopra la linea del tempo, dentro il riquadro, sotto la didascalia senza toccarla; un clic su «+» avvicina la città (prima colpiva la linea del tempo e poteva cambiare anno).
+5. **Riquadro tutto in vista**: bottoni e didascalia stanno dove stavano.
+6. **Tutto schermo, telefono in piedi e coricato**: nulla cambia.
+
+**Non a posto, già noto**: il viottolo è una scelta nostra senza fonte, continua 70 m a est dell'obelisco e finisce di netto; al sole resta un poco giallo. Quando i bottoni salgono, la didascalia sta 48 px più in alto di prima. Con «Prima e dopo» acceso la barra del confronto resta in fondo al riquadro. Non provati: notte, telefono vero, Safari, Firefox, schermi fra 1001 e 1279 punti. Catture in `src/prove/gviottolo/` (fuori dal repository): `prima/`, `dopo/`.

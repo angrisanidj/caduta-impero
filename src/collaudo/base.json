@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-15T13:15:08.255Z",
- "commit": "b359b9c",
- "costruzione_ms": 21744,
+ "quando": "2026-12-15T13:42:10.536Z",
+ "commit": "6c06178",
+ "costruzione_ms": 22048,
  "anni": {
   "235": {
    "anno": 235,
@@ -2533,7 +2533,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 70,
+     "n": 69,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -3059,15 +3059,6 @@
        "quanto": 206,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "rotondavaticana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -7263,16 +7254,16 @@
     }
    },
    "tempi": {
-    "prepara": 1016,
-    "strade": 551,
-    "piani": 190,
+    "prepara": 1040,
+    "strade": 496,
+    "piani": 150,
     "acquedotti": 8,
-    "appoggio": 28,
-    "scale": 62,
-    "ingressi": 49,
-    "ingombri": 449,
-    "facce": 184,
-    "gente": 150
+    "appoggio": 26,
+    "scale": 60,
+    "ingressi": 50,
+    "ingombri": 435,
+    "facce": 179,
+    "gente": 165
    },
    "dati": {
     "tappe": 59,
@@ -7293,7 +7284,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3061
+   "ms": 2974
   },
   "300": {
    "anno": 300,
@@ -9825,7 +9816,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 70,
+     "n": 69,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10351,15 +10342,6 @@
        "quanto": 206,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "rotondavaticana",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -14570,16 +14552,16 @@
     }
    },
    "tempi": {
-    "prepara": 1130,
-    "strade": 501,
-    "piani": 140,
-    "acquedotti": 5,
-    "appoggio": 23,
-    "scale": 58,
-    "ingressi": 41,
-    "ingombri": 470,
-    "facce": 171,
-    "gente": 145
+    "prepara": 1087,
+    "strade": 566,
+    "piani": 239,
+    "acquedotti": 10,
+    "appoggio": 40,
+    "scale": 104,
+    "ingressi": 49,
+    "ingombri": 481,
+    "facce": 169,
+    "gente": 143
    },
    "dati": {
     "tappe": 59,
@@ -14600,7 +14582,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 2967
+   "ms": 3322
   },
   "410": {
    "anno": 410,
@@ -17176,7 +17158,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 75,
+     "n": 74,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -17738,15 +17720,6 @@
        "quanto": 213,
        "dove": "Mausoleo di Onorio (Santa Petronilla)",
        "monumento": "petronilla",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -19010,16 +18983,16 @@
     }
    },
    "tempi": {
-    "prepara": 1353,
-    "strade": 566,
-    "piani": 168,
+    "prepara": 1463,
+    "strade": 532,
+    "piani": 154,
     "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 102,
-    "ingressi": 45,
-    "ingombri": 489,
-    "facce": 179,
-    "gente": 159
+    "appoggio": 21,
+    "scale": 88,
+    "ingressi": 44,
+    "ingombri": 479,
+    "facce": 199,
+    "gente": 141
    },
    "dati": {
     "tappe": 59,
@@ -19040,7 +19013,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3444
+   "ms": 3461
   },
   "550": {
    "anno": 550,
@@ -21603,7 +21576,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 75,
+     "n": 74,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -22156,15 +22129,6 @@
        "quanto": 213,
        "dove": "Mausoleo di Onorio (Santa Petronilla)",
        "monumento": "petronilla",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -23674,15 +23638,15 @@
     }
    },
    "tempi": {
-    "prepara": 1177,
-    "strade": 454,
-    "piani": 146,
+    "prepara": 1168,
+    "strade": 441,
+    "piani": 139,
     "acquedotti": 4,
-    "appoggio": 20,
-    "scale": 57,
-    "ingressi": 45,
-    "ingombri": 458,
-    "facce": 178,
+    "appoggio": 19,
+    "scale": 52,
+    "ingressi": 46,
+    "ingombri": 460,
+    "facce": 190,
     "gente": 11
    },
    "dati": {
@@ -23704,7 +23668,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 2901
+   "ms": 2871
   },
   "800": {
    "anno": 800,
@@ -26267,7 +26231,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 81,
+     "n": 80,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -26847,15 +26811,6 @@
        "quanto": 213,
        "dove": "Mausoleo di Onorio (Santa Petronilla)",
        "monumento": "petronilla",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -28556,16 +28511,16 @@
     }
    },
    "tempi": {
-    "prepara": 1514,
-    "strade": 448,
-    "piani": 156,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 95,
-    "ingressi": 51,
-    "ingombri": 475,
-    "facce": 186,
-    "gente": 14
+    "prepara": 1470,
+    "strade": 449,
+    "piani": 144,
+    "acquedotti": 6,
+    "appoggio": 23,
+    "scale": 79,
+    "ingressi": 52,
+    "ingombri": 486,
+    "facce": 189,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -28586,7 +28541,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3739
+   "ms": 3719
   },
   "852": {
    "anno": 852,
@@ -31166,7 +31121,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 85,
+     "n": 84,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -31773,15 +31728,6 @@
        "quanto": 213,
        "dove": "Mausoleo di Onorio (Santa Petronilla)",
        "monumento": "petronilla",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2610.1,
-       "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
-       "quanto": 200,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -34276,16 +34222,16 @@
     }
    },
    "tempi": {
-    "prepara": 1170,
-    "strade": 432,
-    "piani": 147,
-    "acquedotti": 4,
-    "appoggio": 18,
-    "scale": 62,
-    "ingressi": 54,
-    "ingombri": 454,
-    "facce": 188,
-    "gente": 14
+    "prepara": 1303,
+    "strade": 517,
+    "piani": 157,
+    "acquedotti": 5,
+    "appoggio": 19,
+    "scale": 63,
+    "ingressi": 75,
+    "ingombri": 529,
+    "facce": 201,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -34306,12 +34252,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3272
+   "ms": 3604
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 10375,
+  "ms": 10451,
   "errori": 0,
   "testi": []
  },
