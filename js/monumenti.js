@@ -1829,19 +1829,14 @@ function stadio(B,L,W,h,ar){
 }
 /* San Pietro di Costantino: cinque navate con i tetti a scalare, transetto continuo più basso della navata, abside a ovest (-x), quadriportico con la fontana a est.
    Misure: circa 110 m dalla facciata all'abside, 64 di larghezza, transetto di 90, navata alta poco più di 30 (pianta di Alfarano e scavi; le altezze sono indicative). */
-/* Il circo di Gaio e Nerone (3 dicembre 2026; fonti accanto alla voce 'circonerone' più sotto). lato 1: metà sud con la spina; -1: metà nord. Coordinate del monumento:
-   spina sull'asse (lz 0), arena fino a 3,7, tre muri a 3,7, 4,7 e 5,7; carceres a est (lx 10,75), curva a ovest con centro a lx -5,05. Altezze e muri radiali sono schema. */
-/* Giro del Vaticano, costruzione (14 dicembre 2026; fascicolo src/testi/dossier/vaticano-prima-di-costantino.md, §3.1 e §4). Liverani 2025 (abstract): il circo, di natura «effimera»,
-   servì circa un secolo e fu abbandonato entro la metà del II secolo; l'area fu occupata da tombe e poi, in età severiana, dalla rotonda. Nel modello (che comincia nel 235) il circo è
-   quindi un RUDERE BASSO in tutti gli anni. De Santis 2019 (p. 314, letto dalla sessione principale): «Già nel corso della seconda metà del II secolo la pista del circo cadde in disuso
-   e venne occupata da sepolcri a camera e, entro i primi anni del III secolo, venne interrata di quasi tre metri». Nel 235 la pista non si vede: è il terreno. Restano solo tronconi di
-   muro che spuntano dall'interro, da 0,4 a 1,5 m, con molti vuoti (più della metà manca), qualche muro radiale, due monconi dei carceres; niente gradinate, torri né spina (sepolta;
-   l'obelisco in piedi è la voce obeliscovaticano). Che cosa ne spuntasse nessuna fonte letta lo dice: tronconi, altezze e vuoti sono una scelta nostra, detta in scheda. Posto, asse e
-   lunghezza non cambiano. Sopra stanno i sepolcri a camera (SEPOLCRI_CIRCO, sepolcro()). */
-var SEPOLCRI_CIRCO=[      // [lx, lz, larga, profonda, alta, ry, tipo]: tutti sepolcri a camera (tipo 0, De Santis 2019); lz > 0 metà sud (circonerone), lz < 0 metà nord (circoneronenord, sparisce col cantiere del 320)
-  [.9,1.0,.45,.4,.4,0,0],[-1.0,2.6,.5,.45,.5,0,0],[-3.6,3.3,.4,.34,.35,0,0],[2.2,.95,.5,.4,.45,.1,0],[.2,2.3,.6,.5,.55,0,0],[-2.2,2.9,.6,.5,.5,0,0],[3.6,2.1,.45,.4,.4,-.08,0],
-  [1.6,4.2,.5,.34,.4,0,0],[-4.5,5.2,.4,.3,.35,0,0],[5.5,3.0,.55,.5,.45,0,0],[6.8,1.4,.45,.4,.45,0,0],[-6.6,2.2,.4,.35,.4,.3,0],
-  [.8,-1.2,.5,.45,.5,PI,0],[-.6,-2.3,.45,.4,.4,PI,0],[2.6,-1.9,.55,.45,.45,0,0],[4.0,-4.2,.4,.3,.35,PI,0],[-3.9,-3.2,.5,.4,.45,PI,0]];      // il secondo, il terzo e l'ultimo spostati dalla sessione principale: stavano a 2-5 m dal podio della rotonda di 34 m
+/* Il circo di Gaio e Nerone. lato 1: metà sud, voce circonerone; -1: metà nord, voce circoneronenord. Le due voci restano per il nome, la scheda, le zone libere (libere) e gli stati.
+   PRIMA: dal 3 dicembre 2026 il circo a tre muri, gradinate e spina; dal 14 dicembre 2026 (giro del Vaticano) un rudere basso: tronconi dei tre muri e della curva da 0,4 a 1,5 m,
+   muri radiali, due monconi dei carceres, e 17 sepolcri a camera sulla pista (SEPOLCRI_CIRCO: 5 nella metà nord, 12 nella voce sepolcricirco, in uso dal 160 al 320).
+   TOLTI il 15 dicembre 2026 (riserva 1353, punti 1 e 2; fascicolo src/testi/dossier/vaticano-prima-di-costantino.md, §10.5 e §10.6): Liverani 2025 (pp. 53, 56-58, 63; letto tutto)
+   scrive che di un circo in muratura non si sono mai trovati resti significativi; che sotto Caracalla la pista fu interrata di circa 2,70 m in una sola fase, e l'interro seppellì
+   le tombe nate sulla pista; e che in età severiana del circo non restava più traccia. Il modello comincia nel 235: sull'area c'è il piano di terra, con l'obelisco (obeliscovaticano)
+   e la rotonda (rotondavaticana, poi andreapietro). Resta solo il viottolo di terra lungo l'asse, scelta nostra senza fonte detta in scheda: è il piano su cui si cammina davanti agli
+   ingressi delle due rotonde. La metà nord non ha più nulla da disegnare: la sua maglia è vuota. */
 /* Un sepolcro a schema (giro del Vaticano, 14 dicembre 2026): la camera di mattoni con la cornice di travertino, il tetto a due falde di coppi col timpano sulla fronte, la porta e la
    lastra dell'iscrizione; l'edicola è più piccola e senza lastra; il recinto è un muretto basso di tufo con un'ara nel mezzo; il tipo 3 è un sepolcro già lasciato, senza tetto. La fronte guarda +z (ry la gira). Il piede scende 0,3 sotto
    il suolo (y). Forme e misure sono uno schema: le fonti lette (Turismo Roma, Musei Vaticani) dicono mausolei di laterizio, edifici sepolcrali, recinti, altari, non le misure. */
@@ -1859,25 +1854,8 @@ function sepolcro(B,x,y,z,w,d,h,ry,tipo,af){
   });
 }
 function circoNerone(B,lato){
-  var X=-258.05, Z=-101.1, y=suSuolo(X,Z,0), L0=-5.05, L1=10.75, R=[3.7,4.7,5.7], k, i, q, m, r=function(i,s){ var v=Math.sin(i*12.9898+s*78.233)*43758.5453; return v-Math.floor(v); };
-  var tombe=SEPOLCRI_CIRCO.filter(function(t){ return t[1]*lato>0; });
-  function vuoto(lx,lz,mr){ return tombe.every(function(t){ return Math.abs(lx-t[0])>t[2]/2+mr || Math.abs(lz-t[1])>t[3]/2+mr; }); }
-  function troncone(cx,cz,lg,hm,ry){ q=y(cx,cz); B.scatola(lg,hm+.3,.15,cx,q-.3,cz,P.mattone,ry); }
-  for(k=0;k<3;k++){ var lz=lato*R[k], x0=L0, s0=k*7+(lato>0?1:2);                                                    // i tre muri lunghi, a tronconi
-    for(m=0;x0<L1-.05;m++){ var lg=Math.min(L1-x0,.5+1.1*r(m,s0)); if(r(m,s0+3)>.52) troncone(x0+lg/2,lz,lg,.04+.11*r(m,s0+5),0); x0+=lg; }
-    var rr=R[k], a0=0;                                                                                             // la curva a ovest
-    for(m=0;a0<PI/2-.01;m++){ var da=Math.min(PI/2-a0,(.5+1.1*r(m,s0+11))/rr), am=a0+da/2; if(r(m,s0+13)>.52) troncone(L0-rr*Math.sin(am),lato*rr*Math.cos(am),rr*da+.02,.04+.11*r(m,s0+17),-lato*am); a0+=da; } }
-  for(i=0;i<=16;i++){ var xr=L0+(L1-L0)*i/16, zr=lato*(4.0+1.3*r(i,40)); if(r(i,41+lato)<.3 && vuoto(xr,zr,.15)){ q=y(xr,zr); B.scatola(.1,.04+.08*r(i,42)+.3,.7,xr,q-.3,zr,P.mattone); } }      // qualche muro radiale sotto le gradinate, mozzo
-  troncone(L1,lato*2.7,1.3,.12,PI/2); troncone(L1,lato*4.6,.9,.06,PI/2);                                            // due monconi dei carceres, a est verso il Tevere (la metà sud lascia libero il posto delle residenze di Simmaco, dal 500); la spina è sepolta dall'interro
-  if(lato>0) for(i=0;i<18;i++){ var xs=-7.5+i*.825; q=y(xs,0); B.scatola(.84,.32,.3,xs,q-.3,0,P.terra); }      // un viottolo di terra battuta lungo l'asse, dove correva la spina sepolta: passa dall'obelisco e dalle due rotonde (scelta nostra, detta in scheda; è anche il posto dove si cammina davanti ai loro ingressi)
-  if(lato<0) tombe.forEach(function(t){ sepolcro(B,t[0],y(t[0],t[1]),t[1],t[2],t[3],t[4],t[5],t[6]); });            // i sepolcri della metà nord, che spariscono col cantiere della basilica; quelli della metà sud stanno nella voce sepolcricirco
-}
-/* I sepolcri della metà sud dell'area del circo in una voce loro (14 dicembre 2026, riserva 1330 punto 1): nella maglia del circo ne prendevano la rovina
-   (abbandonato dal 150: senza tetto già nel 326). Qui sono in uso fino al 320 (le sepolture al Vaticano finiscono nei primi anni del IV secolo: De Santis 2019)
-   e poi lasciati. Che cosa ne fu dopo nessuna fonte letta lo dice: restano come ruderi, scelta nostra detta nella scheda del circo. */
-function sepolcriCirco(B){
-  var y=suSuolo(-258.05,-101.1,0);
-  SEPOLCRI_CIRCO.forEach(function(t){ if(t[1]>0) sepolcro(B,t[0],y(t[0],t[1]),t[1],t[2],t[3],t[4],t[5],t[6],.09); });      // piede 0,9 m sotto il suolo, che qui è quasi piano (il collaudo dell'appoggio conta sepolto oltre 1 m: a 3 m, in una voce a sé, era un caso in più)
+  var X=-258.05, Z=-101.1, y=suSuolo(X,Z,0), i, q;
+  if(lato>0) for(i=0;i<18;i++){ var xs=-7.5+i*.825; q=Math.max(y(xs-.41,0),y(xs,0),y(xs+.41,0)); B.scatola(.825,.35,.3,xs,q-.3,0,P.terra); }      // 15 dicembre 2026: i pezzi lunghi quanto il passo (erano 0,84: i piani di due pezzi vicini si sovrapponevano per 1,5 cm) e il piano 5 cm sopra il suolo più alto dei due capi e del mezzo (era 2 cm sopra il mezzo: al capo ovest, dove il suolo sale, stava a meno di 3 cm dal suolo); tolti i tronconi, la griglia del collaudo delle facce ci cadeva sopra      // un viottolo di terra battuta lungo l'asse, dove correva la spina sepolta: passa dall'obelisco e dalle due rotonde (scelta nostra senza fonte, detta in scheda; è anche il posto dove si cammina davanti ai loro ingressi)
 }
 /* La necropoli lungo la via (3 dicembre 2026): mausolei di mattoni a schiera, porta a sud verso la via; la via fra le due file prosegue fino alla strada del Borgo del modello. */
 /* Giro del Vaticano, costruzione (14 dicembre 2026): due file di mausolei a pianta quadrangolare affacciate sulla via, alte da 4 a 6 m (schema), coi tetti a due falde e le porte sulla
@@ -6322,8 +6300,7 @@ var M=[
     tratto di muro, dal filo esterno al piede del terrapieno (girati come il tratto); il varco resta alla via 46 */
  {id:'portaviminale', nome:'Porta Viminale', etichetta:'Porta Viminale', x:130.41, z:-113.27, ry:0, tardi:true, libere:[[-2.084,-1.661,[2.251,.925],0,-.8943],[.357,2.81,[2.36,.925],0,-1.1846],[2.171,5.817,[1.083,.925],0,-.6954]], fa:function(B){ portaViminale(B); }},
  {id:'areacapitolina', nome:'Area Capitolina', etichetta:'Area Capitolina', x:-29, z:0, ry:.5, zone:[], ex:-30.1, ez:6.3, ey:4, lasciaTerrazzi:true, fa:function(B){ areaCapitolina(B); }},      // vuoti, passo 5d (13 dicembre 2026): il recinto attorno al tempio di Giove (areaCapitolina, più in alto), nel riferimento della voce giove; nessuna zona e nessun piano: RM.h e le case non cambiano; lasciaTerrazzi: il riquadro del recinto sugli assi del mondo arrivava sul terrazzo di una casa a nord-est e cambiava RM.hSuolo fino a 3 cm (98 punti su 27.209 della griglia di prova): così il suolo resta quello di prima; il nome sopra la parte sud-ovest dell'area, 40 m in alto, per non cadere su quello del tempio
- {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, zone:[], fa:function(B){ necropoliTrionfale(B); }},
- {id:'sepolcricirco', x:-258.05, z:-101.1, ry:0, tardi:true, zone:[], fa:function(B){ sepolcriCirco(B); }}     // i sepolcri della metà sud del circo, voce senza nome (sepolcriCirco, più in alto). La riga sopra, giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano
+ {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, zone:[], fa:function(B){ necropoliTrionfale(B); }}     // giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano. Dopo di lei c'era la voce sepolcricirco (i 12 sepolcri della metà sud del circo), tolta il 15 dicembre 2026 (riserva 1353: nel 235 erano già sepolti dall'interro, Liverani 2025)
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -6861,7 +6838,7 @@ var riquadro=document.getElementById('scena').parentNode;
 var etichette=document.createElement('div'); etichette.className='etichette3d'; riquadro.appendChild(etichette);
 function globale(o,lx,lz){ var c=Math.cos(o.ry||0), s=Math.sin(o.ry||0); return [o.x+lx*c+lz*s, o.z-lx*s+lz*c]; }
 /* prima le zone: sotto ogni monumento il terreno si spiana alla quota del suo centro; poi si posa il suolo */
-var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:1,campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1,sepolcricirco:1};        // complessi che seguono il pendio: niente terrazza
+var PENDIO={circonerone:1,circoneronenord:1,necropolivaticana:1,rotondavaticana:1,campanilepietro:1,monasteripietro:1,porticopietro:1,scholae:1,leonine:1,mulini:1,monasteripietro2:1,andreapietro:1,petronilla:1,episcopiapietro:1,scholae2:1,obeliscovaticano:1,ospizionaumachia:1};        // complessi che seguono il pendio: niente terrazza
 ['orologio','castrapretorio','castrapretoriorasa','foroboario','esquilino','sessoriano','varianodentro','varianofuori','campidoglio'].forEach(function(k){ PENDIO[k]=1; });
 ['magnamater','tiberiana','domusaugustana'].forEach(function(k){ PENDIO[k]=1; });      // domusaugustana (28 novembre 2026): la sua zona copre il pendio sotto le arcate di Severo e deve solo tenere lontane le case
 ['ercolevincitore','portuno','giano','argentari','arcogallieno','trofeimario','servianetermini','servianeaventino','portaviminale'].forEach(function(k){ PENDIO[k]=1; });      // 27 novembre 2026: pezzi usciti dai gruppi foroboario ed esquilino, che seguono il pendio; ognuno al piede di prima (luogo)      // 26 novembre 2026 (sera): sul pianoro del Palatino, che nel modello è la terrazza del gruppo palatino; RM.hGrezza lì sta 6 unità più in basso
@@ -8077,7 +8054,6 @@ function statoUno(o,anno){
   var secca=((D.MONUMENTI.acquedotti||[]).filter(function(q){ return q[1]==='chiuso'; })[0]||[537])[0];
   RM.moduli.push(function(anno){ var f=1-RM.sfuma(secca-.3,secca+.2,anno); uF.value=f; uN.value=RM.notte||0; gr.visible=f>.01; });
   RM.acqueHorti=gr;      // per le prove
-  var scV=M.filter(function(o){ return o.id==='sepolcricirco'; })[0]; if(scV&&scV.g) RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:scV.g, id:'circonerone'}]);      // i sepolcri sull'area del circo aprono la scheda del circo, che li racconta (14 dicembre 2026)
   var cs=M.filter(function(o){ return o.id==='casasallustio'; })[0]; if(cs&&cs.g) RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:cs.g, id:'hortisallustiani'}]);      // la casa di Sallustio apre la scheda degli horti
 })();
 

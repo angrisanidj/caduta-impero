@@ -65,7 +65,8 @@ function scriviSpie(){
 var NOMI_CERTEZZA={A:'posizione e forma certe',B:'posizione certa, forma ricostruita',C:'ipotesi'};
 var NOMI_STATO={uso:'in uso',chiuso:'in disuso',abbandonato:'abbandonato, ma in piedi',spogliato:'spogliato',bruciato:'bruciato',crollato:'danneggiato da un terremoto',cava:'usato come cava',assente:'non ancora costruito'};
 var NOMI_PORTA={uso:'in uso',chiuso:'murata',crollato:'abbattuta dalla piena',assente:'non ancora costruita'};      // le porte delle mura (js/mura.js, RM.statoPorta)
-function nomeStato(m,st){ if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
+var NOMI_STATO_MON={circonerone:{abbandonato:'sepolto, non se ne vede nulla'}};      // 15 dicembre 2026 (riserva 1353): il circo Vaticano nel modello non ha più muri; «abbandonato, ma in piedi» era falso (Liverani 2025)
+function nomeStato(m,st){ var sm=NOMI_STATO_MON[m.id]; if(sm&&sm[st]) return sm[st]; if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
 var voci=(RM.MONUMENTI||[]).map(function(m){
   var li=document.createElement('li'), s=document.createElement('span'); li.appendChild(s); $('elencoMonumenti').appendChild(li); return {m:m,li:li,s:s,st:''};
 });

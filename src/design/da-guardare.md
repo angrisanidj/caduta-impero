@@ -1717,3 +1717,13 @@ Sono le due cose in rete solo dietro un parametro dell'indirizzo. Si accendono a
 3. Che cosa dirmi: se la scena va più a scatti di prima; case storte, sospese o dentro una via; i due gruppi di numeri dell'iPhone.
 
 **Non a posto, già noto**: con tutte le vie alcuni tratti monumentali restano vuoti per dubbio (riserve 1131, 1132); su uno schermo stretto la tabella delle case a filo non viene usata e le case sono 2.888 invece di 2.884 (riserva 1303).
+
+## 210. Il circo Vaticano nel 235: non se ne vede più nulla (15 dicembre 2026)
+
+Correzione approvata da te su Liverani 2025 (riserve 1353 e 1354). Sull'area del circo, dietro San Pietro, non ci sono più tronconi di muro, muri radiali, monconi dei carceres né i sepolcri sulla pista: restano l'obelisco, la rotonda e il viottolo di terra lungo l'asse.
+
+1. Apri la pagina, vai al 235 e avvicinati all'obelisco vaticano: deve esserci un piano di terra pulito, con l'obelisco e la rotonda in piedi, senza buchi né rettangoli strani dove stavano i sepolcri. Poi al 312, al 326 e all'800.
+2. Clicca il viottolo di terra (la striscia marrone che passa dall'obelisco e dalle rotonde): si apre la scheda «Circo di Gaio e Nerone», con la riga «sepolto, non se ne vede nulla». Leggi il testo e le date: sono riscritti su Liverani.
+3. Sul telefono, a tutto schermo, prova a toccare il viottolo: è stretto, dimmi se ci riesci.
+
+**Non a posto, già noto**: il viottolo è una scelta nostra senza fonte (serve da piano davanti agli ingressi delle due rotonde) e prosegue a est dell'obelisco; il suolo è ancora quello di oggi, non il piano della valle del III secolo (col giro del rilievo); rotonda di 34 m contro i 30 di Liverani, Santa Petronilla 9-11 m troppo a est (giro del Vaticano). Vedute di confronto in `src/prove/gvaticano3/prima/` e `dopo/` (fuori dal repository).

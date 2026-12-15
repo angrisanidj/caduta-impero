@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-15T08:02:16.098Z",
- "commit": "eaf418e",
- "costruzione_ms": 24733,
+ "quando": "2026-12-15T08:55:06.104Z",
+ "commit": "3ff4bbc",
+ "costruzione_ms": 24758,
  "anni": {
   "235": {
    "anno": 235,
@@ -2533,7 +2533,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 71,
+     "n": 70,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -3062,21 +3062,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2551.7,
-       "z": -1032.2,
-       "che": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone: sepolto di 300 cm",
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
        "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -3880,7 +3871,7 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 91,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7272,37 +7263,37 @@
     }
    },
    "tempi": {
-    "prepara": 1280,
-    "strade": 668,
-    "piani": 198,
+    "prepara": 1209,
+    "strade": 756,
+    "piani": 193,
     "acquedotti": 9,
-    "appoggio": 32,
-    "scale": 66,
-    "ingressi": 52,
-    "ingombri": 496,
-    "facce": 188,
-    "gente": 223
+    "appoggio": 31,
+    "scale": 67,
+    "ingressi": 67,
+    "ingombri": 478,
+    "facce": 212,
+    "gente": 215
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 220,
-    "triangoli": 1858691,
+    "triangoli": 1858007,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3775
+   "ms": 3752
   },
   "300": {
    "anno": 300,
@@ -9834,7 +9825,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 71,
+     "n": 70,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -10363,21 +10354,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
-       "dove": "Circo di Gaio e Nerone",
-       "monumento": "circonerone",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -2551.7,
-       "z": -1032.2,
-       "che": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone: sepolto di 300 cm",
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
        "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
-       "monumento": "circoneronenord, senza nome a (-2579.6, -1040.1), Circo di Gaio e Nerone",
+       "monumento": "circonerone",
        "tipo": "sepolto"
       },
       {
@@ -14588,37 +14570,37 @@
     }
    },
    "tempi": {
-    "prepara": 1272,
-    "strade": 564,
-    "piani": 148,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 59,
-    "ingressi": 54,
-    "ingombri": 476,
-    "facce": 288,
-    "gente": 464
+    "prepara": 1847,
+    "strade": 727,
+    "piani": 236,
+    "acquedotti": 21,
+    "appoggio": 31,
+    "scale": 97,
+    "ingressi": 57,
+    "ingombri": 496,
+    "facce": 178,
+    "gente": 206
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 241,
-    "triangoli": 2101128,
+    "triangoli": 2099916,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3913
+   "ms": 4461
   },
   "410": {
    "anno": 410,
@@ -17759,10 +17741,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "circonerone",
        "tipo": "sepolto"
@@ -19028,37 +19010,37 @@
     }
    },
    "tempi": {
-    "prepara": 1164,
-    "strade": 455,
-    "piani": 154,
-    "acquedotti": 4,
-    "appoggio": 21,
+    "prepara": 1396,
+    "strade": 525,
+    "piani": 143,
+    "acquedotti": 5,
+    "appoggio": 22,
     "scale": 64,
-    "ingressi": 44,
-    "ingombri": 475,
-    "facce": 205,
-    "gente": 181
+    "ingressi": 47,
+    "ingombri": 492,
+    "facce": 193,
+    "gente": 180
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2189512,
+    "triangoli": 2188288,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3473
+   "ms": 3825
   },
   "550": {
    "anno": 550,
@@ -22177,10 +22159,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "circonerone",
        "tipo": "sepolto"
@@ -23692,37 +23674,37 @@
     }
    },
    "tempi": {
-    "prepara": 1135,
-    "strade": 532,
-    "piani": 154,
-    "acquedotti": 12,
-    "appoggio": 41,
-    "scale": 166,
-    "ingressi": 102,
-    "ingombri": 516,
-    "facce": 200,
-    "gente": 18
+    "prepara": 1394,
+    "strade": 601,
+    "piani": 256,
+    "acquedotti": 11,
+    "appoggio": 32,
+    "scale": 135,
+    "ingressi": 67,
+    "ingombri": 647,
+    "facce": 285,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2795152,
+    "triangoli": 2793964,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3551
+   "ms": 4323
   },
   "800": {
    "anno": 800,
@@ -26868,10 +26850,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "circonerone",
        "tipo": "sepolto"
@@ -27294,6 +27276,22 @@
        "monumento": "scalegemonie"
       },
       {
+       "x": -2330,
+       "z": -1080,
+       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (3 ingressi chiusi davanti)",
+       "quanto": 29,
+       "dove": "Mura leonine",
+       "monumento": "scholae2"
+      },
+      {
+       "x": -2610,
+       "z": -1080,
+       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 22 m",
+       "quanto": 22,
+       "dove": "San Pietro",
+       "monumento": "monasteripietro2"
+      },
+      {
        "x": 945,
        "z": 880,
        "che": "Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m",
@@ -27308,22 +27306,6 @@
        "quanto": 13,
        "dove": "Area Capitolina",
        "monumento": "giove"
-      },
-      {
-       "x": -2610,
-       "z": -1080,
-       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 12 m",
-       "quanto": 12,
-       "dove": "San Pietro",
-       "monumento": "monasteripietro2"
-      },
-      {
-       "x": -2330,
-       "z": -1080,
-       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 9 m (3 ingressi chiusi davanti)",
-       "quanto": 9,
-       "dove": "Mura leonine",
-       "monumento": "scholae2"
       },
       {
        "x": 120.2,
@@ -28574,37 +28556,37 @@
     }
    },
    "tempi": {
-    "prepara": 1578,
-    "strade": 611,
-    "piani": 145,
-    "acquedotti": 5,
-    "appoggio": 27,
-    "scale": 75,
-    "ingressi": 61,
-    "ingombri": 976,
-    "facce": 325,
-    "gente": 22
+    "prepara": 1951,
+    "strade": 660,
+    "piani": 288,
+    "acquedotti": 6,
+    "appoggio": 32,
+    "scale": 77,
+    "ingressi": 89,
+    "ingombri": 756,
+    "facce": 202,
+    "gente": 38
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 270,
-    "triangoli": 3044150,
+    "triangoli": 3042926,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4724
+   "ms": 4879
   },
   "852": {
    "anno": 852,
@@ -31794,10 +31776,10 @@
        "tipo": "sepolto"
       },
       {
-       "x": -2618.5,
+       "x": -2610.1,
        "z": -1012.5,
-       "che": "Circo di Gaio e Nerone: sepolto di 301 cm",
-       "quanto": 201,
+       "che": "Circo di Gaio e Nerone: sepolto di 300 cm",
+       "quanto": 200,
        "dove": "Circo di Gaio e Nerone",
        "monumento": "circonerone",
        "tipo": "sepolto"
@@ -32237,6 +32219,22 @@
        "monumento": "scalegemonie"
       },
       {
+       "x": -2330,
+       "z": -1080,
+       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (11 ingressi chiusi davanti)",
+       "quanto": 29,
+       "dove": "Mura leonine",
+       "monumento": "scholae2"
+      },
+      {
+       "x": -2610,
+       "z": -1080,
+       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 22 m",
+       "quanto": 22,
+       "dove": "San Pietro",
+       "monumento": "monasteripietro2"
+      },
+      {
        "x": 945,
        "z": 880,
        "che": "Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m",
@@ -32251,22 +32249,6 @@
        "quanto": 13,
        "dove": "Area Capitolina",
        "monumento": "giove"
-      },
-      {
-       "x": -2610,
-       "z": -1080,
-       "che": "Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 12 m",
-       "quanto": 12,
-       "dove": "San Pietro",
-       "monumento": "monasteripietro2"
-      },
-      {
-       "x": -2330,
-       "z": -1080,
-       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 9 m (11 ingressi chiusi davanti)",
-       "quanto": 9,
-       "dove": "Mura leonine",
-       "monumento": "scholae2"
       },
       {
        "x": 105,
@@ -34294,42 +34276,42 @@
     }
    },
    "tempi": {
-    "prepara": 2219,
-    "strade": 656,
-    "piani": 239,
-    "acquedotti": 8,
-    "appoggio": 31,
-    "scale": 90,
-    "ingressi": 65,
-    "ingombri": 637,
-    "facce": 274,
+    "prepara": 1416,
+    "strade": 467,
+    "piani": 198,
+    "acquedotti": 5,
+    "appoggio": 17,
+    "scale": 55,
+    "ingressi": 92,
+    "ingombri": 565,
+    "facce": 287,
     "gente": 31
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 236,
+    "monumenti": 235,
     "schede": 273,
     "certezza": 223,
     "chiese": 45,
     "case": 2421,
     "strade": 47,
-    "monumentiScena": 226,
+    "monumentiScena": 225,
     "monumentiConNome": 209
    },
    "peso": {
     "disegni": 258,
-    "triangoli": 3072612,
+    "triangoli": 3071388,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5179
+   "ms": 3897
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17018,
+  "ms": 17741,
   "errori": 0,
   "testi": []
  },
