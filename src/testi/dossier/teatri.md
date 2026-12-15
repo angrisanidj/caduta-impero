@@ -2068,3 +2068,55 @@ In tutti e due i casi non si allarga la tolleranza e non si dichiara «a terra»
 
 
 
+
+## Pompeo su Monterroso (15 dicembre 2026)
+
+NON RAGGIUNTO. A. Monterroso Checa, «Il complesso pompeiano del Campo Marzio. Forma e dibattito» (Università di Cordova, `helvia.uco.es`, handle 10396/24612, file `17_Monterroso_Checa.pdf`). Dove ho provato, il 15 dicembre 2026:
+- scaricamento diretto con client generico: il sito risponde con una pagina che passa per un'impostazione di cookie (`helvia_set_cookie.php`, in http); quel passaggio non risponde (scade dopo 60 s) e il PDF dà «504 Gateway Time-out» (provato due volte, a una ventina di minuti di distanza);
+- pannello del browser sulla scheda del deposito (`https://helvia.uco.es/xmlui/handle/10396/24612`): la pagina resta in caricamento senza mai finire;
+- ricerca di un'altra copia in rete con il titolo esatto: nessuna. Esistono dello stesso autore «Theatrum Pompei: forma y arquitectura», *Romula* 5 (2006), PDF aperto su `upo.es/revistas`, e il libro *Theatrum Pompei* (CSIC 2010): NON letti in questo giro (non erano nella consegna).
+
+Quindi nessuna figura guardata (figg. 3, 4, 5, 6, 13), nessuna misura nuova; ciò che riferisce la riga G15 di `src/testi/fonti-mancanti.md` resta DA VERIFICARE. Il modello non cambia.
+
+Da far aprire all'utente: il PDF di Cordova (riprovare più tardi: è un guasto del server, non un rifiuto); in alternativa l'articolo di *Romula* 5 (2006), che si scarica senza ostacoli e ha pianta e sezioni dello stesso autore.
+
+## Balbo su Manacorda 2011 (15 dicembre 2026)
+
+Fonte: D. Manacorda, «El Complejo de Balbo en Roma», in D. Bernal, A. Arévalo (a cura di), *El Theatrum Balbi de Gades*, Cadice 2011, pp. 387-407 (traduzione spagnola di D. Bernal dall'italiano, nota 1). Letto su Academia (`4061358`) dal pannello del browser, dallo strato di testo della pagina pubblica, SENZA entrare con un conto. LETTO TUTTO IL TESTO (pp. 387-407). I numeri romani dei secoli, nello strato di testo, sono caratteri a parte (maiuscoletto): li ho decodificati carattere per carattere (per esempio «siglo IX» a p. 394). FIGURE NON GUARDATE: il «PDF intero» di Academia, senza conto, mostra solo la copertina; le figure 7, 14, 16, 17, 20 restano da vedere (sono riprese da Manacorda 2001). Ho letto solo le didascalie.
+
+Che cosa dice (parole nostre):
+- Teatro inaugurato nel 13 a.C. durante una piena del Tevere (Dione 54.25.2); danneggiato dall'incendio dell'80, ricostruzione probabile sotto Domiziano (pp. 387-389). Nel IV secolo lo ricordano Ausonio e i Cataloghi Regionari (11.510 *loca*); la Crypta Balbi è nei Cataloghi come edificio in piedi (p. 389). Forse restauro severiano (*Cancella*, AE 1964, 66) (p. 389).
+- Diametro del teatro «aproximadamente de unos 90 metros (300 pies)» (p. 391); della cavea e della scena non resta nulla (pianta di Giuliani 1996, p. 391).
+- Fine del teatro: «posiblemente en el curso del siglo IV o a inicios del siglo V» (p. 390).
+- Dal IX secolo i resti del teatro diventano un castello, il *Castrum aureum*, «probablemente desde el siglo IX (figura 7), que es cuando surge al interior de la Crypta» Santa Maria Domine Rose (p. 390); a inizio XIII secolo una parte del castello, detta *Trullum*, è dei De Stacio (p. 391).
+- La Crypta: un quadrilatero; se ne riconoscono tre bracci attorno a un cortile; il quarto collegava alla facciata posteriore della scena; più che un *porticus post scaenam* una *ambulatio tecta* aperta sul cortile con finestre, come la crypta di Eumachia a Pompei (p. 393).
+- Coperture: «En la fase original los corredores estaban divididos en sentido longitudinal por una serie de pilastras, las cuales sustentaban una cubierta abovedada» (p. 394); in una seconda fase, «quizás» adrianea, tolti i pilastri, la navata unica «pudo haber sido cubierta con viguería» (p. 394, fig. 14; altre ricostruzioni in Cante 2004). È ipotesi dell'autore: lo dice lui («quizás», «pudo»).
+- Muro esterno: zoccolo di dodici [filari di] blocchi di tufo e travertino e sopra una cortina di laterizio fatta di tegole (p. 394).
+- Esedra sul lato est, con una nicchia al centro sull'asse teatro-Crypta; in origine con sei colonne (da un frammento più antico della Forma Urbis), poi sostituite da altrettanti pilastri datati dai bolli ad Adriano; in quel momento l'esedra diventa una grande latrina pubblica (p. 394).
+- Il CROLLO: «A diferencia de la parte exterior de la fachada, no se han conservado evidencias del alzado interior. La excavación puso a la luz las trazas de su derrumbe (figura 15), el cual tuvo lugar al menos parcialmente en el siglo IX, quizás en relación al terremoto del 801 o del 847 (Guidoboni, 1989, 612–614)» (p. 394). La figura 15 è (didascalia, p. 402) la ricostruzione sul posto di un pilastro con semicolonna di mattoni del LATO NORD DEL PORTICO della Crypta; e a p. 399 il portico è «parcialmente reconstruido, mediante la presentación in situ de los restos destruidos por un terremoto». Quindi ciò che crolla nel IX secolo è il PORTICO (l'alzato interno della Crypta), non l'esedra. La data poggia sullo scavo; il terremoto è un «quizás» con rimando a Guidoboni.
+- Prime trasformazioni nel IV secolo (muri e una latrina nei corridoi); la Crypta perde la funzione «en torno al segundo cuarto del siglo V», con grandi strati di macerie e rifiuti e il probabile abbandono del teatro (pp. 394-395).
+- Santa Maria Domine Rose «surge en época carolingia en el centro de la Crypta Balbi» (p. 407; anche p. 390). Nel plastico del museo la Crypta in fase imperiale ha due piani, portico sotto e galleria finestrata sopra (p. 406): è la ricostruzione del plastico.
+
+Facchin (riga G17), solo le pagine sulla Crypta e le quote. G. Facchin, *Archeologia e storia di un paesaggio urbano*, tesi di dottorato, Roma Tre (PDF aperto, 165 pagine, scaricato fuori dal repository). È una STESURA NON RIFINITA: molti rimandi sono «p. ???» e c'è un «controllare»; va usata con cautela. Lette: pp. 40-41, 47-48, 84-85, 94-95, 103-104 (numerazione della tesi).
+- «la cui risega si collocava a 11.43 m s.l.m., ad una quota coerente con quelle note del circostante piano stradale augusteo» (p. 40, i perimetrali del complesso; rimando a Manacorda 2001 senza pagina).
+- Nota 95 (p. 40): il perimetrale nord della Crypta aveva undici filari di tufo giallo di Grotta Oscura, un dodicesimo di travertino, un tredicesimo di tufo lionato, alto in tutto circa 7,70 m (26 piedi); a 6,60 m dalla risega i filari di travertino segnano il soffitto delle nicchie interne e «probabilmente» l'imposta delle volte dell'ambulacro; sopra, cortina di frammenti di tegole sottili, «probabilmente intonacata»; nel mezzo del muro nicchie rettangolari alternate (quattro fuori, tre dentro), verso teatro ed esedra muro dritto con pilastri sporgenti fuori.
+- Portico a tre bracci, lungo in tutto circa 93,60 m (316 piedi), corridoio in origine a due navate (p. 40); dopo l'incendio dell'80 piano rialzato a circa 12,00 m (p. 47), ambulacro interno pavimentato con le macerie a circa 12,20 m (p. 48); al centro del cortile un edificio del frammento 634 della Forma Urbis, di funzione discussa (p. 41).
+- DIVERGENZA con Manacorda 2011: per Facchin «Il portico della crypta di Balbo subisce ingenti crolli sia in seguito al terremoto del 408, sia a quello del 443» (p. 85), e l'esedra con l'area dietro è demolita dopo il terremoto del 618 e diventa discarica (p. 95, da Ricci 2004 p. 239). Manacorda 2011 dà invece il crollo del portico «al menos parcialmente» nel IX secolo. Le due cose possono stare insieme (crolli a più riprese), ma nessuna delle due fonti lette dice quanto del portico stesse in piedi nell'852.
+- Santa Maria «dominae Rosae» sorge «agli inizi del IX secolo» dentro il complesso (p. 104, da Manacorda 2001 p. 56).
+
+### Tabella per chi costruisce (Balbo)
+
+| Che cosa | Nel modello oggi (scheda `balbo` in `js/dati.js`, passo 3) | Che cosa dicono le fonti lette | Pagina | Cambia? |
+|---|---|---|---|---|
+| Copertura dei portici | schema, interi fino all'852 | in origine volte su una fila di pilastri nel mezzo; forse dall'età adrianea navata unica a travi (ipotesi) | Manacorda 2011 p. 394; Facchin p. 40 n. 95 | sì: dal II secolo navata unica con tetto a travi, detto come ipotesi |
+| Stato dei portici negli anni tardi | interi fino all'852 (senza fonte) | perdono la funzione nel secondo quarto del V secolo; crolli dopo i terremoti del 408 e del 443 (Facchin); crollo almeno in parte nel IX secolo, forse 801 o 847 (Manacorda) | Manacorda 2011 pp. 394-395; Facchin p. 85 | sì: dal V secolo in disuso e ingombri di macerie, almeno in parte crollati; un tratto in più cade nel IX secolo. Quanto resti in piedi nell'852 NON è detto: va scritto in scheda come scelta nostra |
+| Esedra | muro curvo di 12 m con sei sostegni | sei colonne in origine, poi sei pilastri di mattoni adrianei; poi latrina pubblica; demolita dopo il 618 e discarica (Facchin, da Ricci) | Manacorda 2011 p. 394; Facchin p. 95 | sì: dal 130 circa pilastri, non colonne; dopo il 618 rudere/discarica (la scheda ha già forno, officina, calcara: coerente) |
+| Muro esterno | pilastri di mattoni coperti di stucco | zoccolo di blocchi (tufo, poi travertino e tufo lionato in cima) alto circa 7,7 m, sopra cortina di tegole forse intonacata; dopo l'80 nicchie esterne tamponate e muro rialzato | Manacorda 2011 p. 394; Facchin p. 40 n. 95 e p. 47 | da confrontare col disegno: lo zoccolo in opera quadrata va visto da fuori |
+| Piano | (da guardare nel modello) | risega 11,43 m sul mare; piano dopo l'80 circa 12,0-12,2 | Facchin pp. 40, 47-48 | per il giro del rilievo |
+| Fine del teatro | abbandono intorno al 430 | IV secolo o inizio V | Manacorda 2011 p. 390 | no (dentro la forchetta) |
+| Santa Maria Domine Rose | spostata di lato il 12 dicembre per far posto, anno 850 | al CENTRO della Crypta, età carolingia, inizio IX secolo (Facchin) | Manacorda 2011 pp. 390, 407; Facchin p. 104 | sì: va al centro del cortile; l'anno «inizio IX» anticiperebbe l'850 |
+| Castello d'oro | attestato nel 1192 (scheda) | sulle rovine del teatro «probablemente desde el siglo IX» | Manacorda 2011 p. 390 | solo testo: è un «probablemente», nessuna forma letta |
+
+Buchi: figure 7, 14, 16, 17, 20 non guardate (Academia senza conto mostra solo la copertina): le deve aprire l'utente, oppure Manacorda 2001 (*Crypta Balbi. Archeologia e storia di un paesaggio urbano*, Electa), da cui vengono. Nessuna misura di larghezza dei corridoi né di altezza delle volte in Manacorda 2011. Facchin è una bozza: le sue citazioni vanno rilette su Manacorda 2001 e Ricci 2004 prima di disegnare.
+
+Dove l'altro assistente aveva riferito giusto e dove no (riga G16): giusti i pilastri con volte tolti forse in età adrianea (travi: ipotesi), le sei colonne poi pilastri, la data del IX secolo con 801 o 847 non deciso, Santa Maria carolingia al centro. SBAGLIATO: il crollo del IX secolo non è dell'esedra ma del portico (fig. 15, p. 402; p. 399). Riga G17: giusta la risega a 11,43 m.
