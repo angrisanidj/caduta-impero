@@ -2185,3 +2185,26 @@ Fig. 15 (p. 402) non guardata.
 Buchi: Manacorda 2001 (il libro da cui vengono tutte le figure) resta da aprire; le figure di Cadice vanno guardate su uno schermo grande (le deve aprire l'utente, o va trovato un modo di rendere il JPEG 2000 senza installare nulla); la fig. 12 non è riportata sulla scena.
 
 Dove l'altro assistente aveva riferito giusto e dove no (righe G21, G22): giuste le pagine e i numeri delle figure in Meneghini (fig. 12 p. 302 con nord e 100 m; fig. 13 p. 303 con 5 m e le cinque fasi; fig. 14 p. 304) e il portico sud della Minucia raso nel 420-430 con la strada sopra; giusto il suo avviso di non estendere il «raso» a tutto il complesso. Per Cadice: le pagine 394, 401, 403, 406 delle figure 7, 14, 16-17, 20 sono giuste. Il crollo del IX secolo, che lui dice dell'esedra, è del portico (vedi sopra, stamattina).
+
+## Balbo: le figure di Manacorda 2011 guardate a piena risoluzione (15 dicembre 2026, sessione principale)
+
+L'utente ha scaricato gli atti di Cadice (lo stesso file già in `src/prove/gfonti-aperte/scarichi-20261215b/cadice.pdf`, fuori dal repository). Le pagine 394, 401, 402, 403 e 406 sono state rese in immagine con Edge senza finestra (strumento `pdfpag.mjs` nella cartella temporanea della sessione, PDF servito in locale) e GUARDATE dalla sessione principale: figg. 7, 14 A e B, 15, 16, 17, 20. Nel PDF la pagina del file è la pagina stampata.
+
+**Fig. 14 (p. 401), pianta ricostruttiva del complesso, A età augustea, B età imperiale (da Manacorda 2001), col nord (in alto) e la scala grafica di 50 m.** Misure mie sulla scala grafica (5,94 punti per metro in B, 6,08 in A), scarto ± 1,5 m:
+- Il teatro sta a OVEST, la Crypta a est, sullo stesso asse est-ovest; l'esedra sporge a metà del lato est.
+- Teatro: anello esterno dei pilastri circa 91-92 m di diametro (il testo dice circa 90 m, p. 391); l'edificio della scena è lungo quanto il diametro.
+- Crypta, muri esterni: circa 92 m da nord a sud; da ovest a est circa 90 m contando la fascia di vani dietro la scena (profonda circa 18 m, con quattro corpi a pettine) e circa 72 m senza.
+- Portico su TRE bracci (nord, est, sud), profondo circa 12 m dal muro esterno alla fronte sul cortile. In A (età augustea): due navate, con una fila di pilastri a metà (a circa 6,6 m dal muro) e verso il cortile un muro con aperture. In B (età imperiale): navata unica, e verso il cortile una fila di pilastri con semicolonna (sono quelli della fig. 15), interasse circa 4,9 m; ne conto circa 13 sul lato nord e 15 sul lato est (conteggio mio, ± 1).
+- Cortile fra le fronti dei portici: circa 59 m (est-ovest) x 68 m (nord-sud). Al centro un edificio rettangolare di circa 37 x 14 m, col lato lungo est-ovest, diviso in due a un quarto da ovest.
+- Esedra: corda circa 25 m, profondità circa 12 m; dentro sei sostegni su un arco (colonne in A, pilastri in B); in B il muro curvo è doppio (la latrina), con una nicchia sporgente al centro.
+- Muro esterno nord e sud con nicchie rettangolari alterne, dentro e fuori (in A), come in Facchin, nota 95.
+
+**Fig. 15 (p. 402):** fotografia del pilastro con semicolonna di mattoni del lato nord del portico, rimontato sul posto, con le imposte di due ARCHI ai lati: la fronte del portico sul cortile era ad arcate su pilastri. È l'«alzado interior» di cui il testo (p. 394, riletto sull'immagine della pagina) dice che lo scavo ha trovato le tracce del crollo, «al menos parcialmente en el siglo IX». Il crollo del IX secolo è quindi del portico: confermato.
+
+**Fig. 16 (p. 403), veduta ricostruttiva in età tardoantica** (disegno, da Manacorda 2001; è una ricostruzione, senza scala): teatro in piedi con la cavea a cielo aperto; portici della Crypta ancora coperti da tetti a falde; il cortile diviso in recinti con orti, qualche albero e resti dell'edificio centrale; la Minucia col tempio al centro e un lungo portico coperto.
+
+**Fig. 7 (p. 394), veduta ricostruttiva «en época medieval»** (senza data più precisa): la curva del teatro in piedi con case dentro la cavea; dentro il recinto della Crypta una chiesa con case attorno e orti; un braccio del portico ancora coperto; isolati radi con orti. **Fig. 17 (p. 403), basso medioevo:** quartiere fitto di case, fuori dal nostro arco di anni.
+
+**Fig. 20 (p. 406):** sezione didattica lungo via delle Botteghe Oscure coi piani dal I secolo a.C. al XIX; le sigle dei secoli a destra non si leggono; al piano dell'VIII-IX secolo è disegnata una calcara rotonda. Nessuna misura.
+
+Per chi costruisce (vale accanto alla tabella «Balbo» qui sopra): 1 fronte dei portici sul cortile ad ARCATE su pilastri con semicolonna, interasse circa 4,9 m, navata unica profonda circa 12 m (fase imperiale: è quella del 235); 2 edificio di circa 37 x 14 m al centro del cortile (frammento 634 della Forma Urbis, funzione discussa); 3 fascia di vani profonda circa 18 m fra scena e cortile; 4 negli anni tardi, come ricostruzione di Manacorda e non come dato: portici ancora coperti in età tardoantica, cortile a orti, e nel medioevo la chiesa al centro, un braccio di portico ancora in piedi, case nella cavea. Le misure del modello (Crypta di 94 x 65 m, esedra di 12 m) vanno confrontate con queste nel giro di Balbo: NON confrontate oggi sul codice. NON riportata sulla scena con punti di oggi.
