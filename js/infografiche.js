@@ -274,7 +274,7 @@ function disegnaRoma(svg,S,W,H){
   el('circle',{cx:lx+rr,cy:ly+16,r:rr,'class':'ig-ab vuoto fisso'},lg);
   if(oriz) tx(lg,lx+rr*2+7,ly+20,'ig-leg','fino alla stima più alta'); else { tx(lg,lx+rr*2+7,ly+20,'ig-leg','fino alla stima'); tx(lg,lx+rr*2+7,ly+35,'ig-leg','più alta'); }
   /* i posti dei punti sono una ricostruzione del modello: lo dice una riga della legenda (in orizzontale in alto a destra, perché in basso toccherebbe le mura) */
-  if(dove.modo!=='caso'){ if(oriz) tx(lg,cb[0]+s-12,cb[1]+20,'ig-leg ig-leg-dove','dove: come nella Roma in 3D','end'); else { tx(lg,lx,ly-40,'ig-leg ig-leg-dove','dove: come nella'); tx(lg,lx,ly-25,'ig-leg ig-leg-dove','Roma in 3D'); } }
+  if(dove.modo!=='caso'){ if(oriz&&basso&&cb[1]>=24) tx(lg,cb[0]+12,cb[1]+s+17,'ig-leg ig-leg-dove','dove: come nella Roma in 3D'); else if(oriz) tx(lg,cb[0]+s-12,cb[1]+20,'ig-leg ig-leg-dove','dove: come nella Roma in 3D','end'); else {      /* nel riquadro basso (telefono coricato) la riga sta sotto il riquadro: in alto copriva «mura di Aureliano» (16 dicembre 2026) */ tx(lg,lx,ly-40,'ig-leg ig-leg-dove','dove: come nella'); tx(lg,lx,ly-25,'ig-leg ig-leg-dove','Roma in 3D'); } }
 
   /* il contatore */
   var gk=el('g',{'class':'ig-conta'},svg), fsN, tA, tN, tL, tL2=null;
@@ -302,7 +302,12 @@ function disegnaRoma(svg,S,W,H){
   segni.forEach(function(sg,i){ var m=ROMA.momenti[i]; sg.fine=sg.t+2100; sg.n=nota(svg,{x:c.x(m[0]),y:c.y(valore(P,m[0])),anno:m[0],testo:m[2],box:[c.L,c.T-2,c.R,c.B],maxW:oriz?230:170,linea:lineaPx}); });
   /* il finale */
   var tFin=tm.arrivi[ROMA.momenti.length]+700, fin=el('g',{'class':'ig-sintesi'},svg), fx=c.R, fy=c.T+(oriz?30:22);
-  tx(fin,fx,fy,'ig-sint-1','Da circa '+num(P[0][1]),'end'); tx(fin,fx,fy+(oriz?32:24),'ig-sint-2','a circa '+num(P[P.length-1][1])+' abitanti','end');
+  var sF1=tx(fin,fx,fy,'ig-sint-1','Da circa '+num(P[0][1]),'end'), sF2=tx(fin,fx,fy+(oriz?32:24),'ig-sint-2','a circa '+num(P[P.length-1][1])+' abitanti','end');
+  /* nel grafico stretto (telefono coricato) le due righe coprivano la curva degli anni alti: stanno a destra del 476, su tre righe e più piccole (16 dicembre 2026) */
+  var wF=c.R-c.x(476)-6;
+  if(oriz&&largo(sF2)>wF){ scrivi(sF2,'a circa '+num(P[P.length-1][1])); var sF3=tx(fin,fx,fy+56,'ig-sint-2','abitanti','end'), f1=22, f2=27;
+    while((largo(sF1)>wF||largo(sF2)>wF)&&f2>15){ f1=Math.max(13,f1-1); f2--; sF1.style.fontSize=f1+'px'; sF2.style.fontSize=sF3.style.fontSize=f2+'px'; }
+    sF2.setAttribute('y',r1(fy+f2*1.15)); sF3.setAttribute('y',r1(fy+f2*2.2)); }
 
   S.passo=function(t){
     var a=tm.anno(t), v=valore(P,a), ap=E.out(fase(t,T0+100,T0+1500));
@@ -4459,9 +4464,9 @@ var PARTITI={ titolo:"Dove finirono i Romani", sotto:"Partenze e ritorni raccont
     ["545-546","Nell'assedio di Totila chi può paga i comandanti ed esce dalla città. Ma molti, sfiniti dalla fame, muoiono appena in cammino o sono presi dai nemici, scrive Procopio."],
     ["546-547","Presa Roma, Totila manda in Campania tutti gli abitanti, con mogli e figli, e tiene con sé i senatori come prigionieri. Per Procopio la città resta deserta."],
     ["547","In primavera Belisario rientra a Roma e porta viveri in barca sul Tevere: i Romani dei dintorni tornano in città, scrive Procopio. È il primo ritorno raccontato."],
-    ["552","Dopo la sconfitta di Totila, i Goti uccidono i patrizi che trovano in Campania, scrive Procopio. Molti senatori erano già fuggiti a Costantinopoli e spesso non tornarono: lo scrive uno studioso di oggi, H. Dey."],
+    ["552","Dopo la sconfitta di Totila, i Goti uccidono i patrizi che trovano in Campania, scrive Procopio. Molti senatori erano già fuggiti a Costantinopoli e spesso non tornarono: lo scrive uno studioso di oggi, H. Dey."],
     ["Tre vie","Chi partì, chi morì, chi non nacque. Le fonti raccontano partenze e morti, ma non le contano; delle nascite mancate quelle che abbiamo letto non parlano. Anche la campagna vicina si svuotava."]],
-  fonte:"Fonti lette: Agostino, La città di Dio I 32; Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele e lettera 130 (nella traduzione inglese); Prospero d'Aquitania, Cronaca 1375; Vittore di Vita, Storia della persecuzione I 24-27; Procopio, Guerre V 25, VII 17, 22, 23, 24 e VIII 34 (traduzione di Dewing). Per le morti Zosimo V 39-40, Procopio VI 3 e VII 17, Gregorio di Tours X 1, Paolo Diacono VI 5. Che molti senatori fossero fuggiti a Costantinopoli lo scrive uno studioso di oggi, H. Dey (2024, p. 509), non una fonte antica. Per la campagna: Volpe (2014) sulle ville vicino a Roma e il Tiber Valley Project (2020). Le fonti dicono da dove si parte e dove si arriva, non la strada: le strade delle frecce, per mare o per terra, sono uno schema; il punto d'arrivo è la città o la regione nominata. Sono schemi anche il punto dei morti per strada del 545-546, quello dei dintorni da cui si torna nel 547 e il punto in Campania. Tutte le frecce hanno lo stesso spessore perché nessuna fonte dice quanti partirono. Quanti erano gli abitanti, anno per anno: «Roma si svuota», nello stesso intermezzo." };
+  fonte:"Fonti lette: Agostino, La città di Dio I 32; Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele e lettera 130 (in traduzione inglese); Prospero d'Aquitania, Cronaca 1375; Vittore di Vita, Storia della persecuzione I 24-27; Procopio, Guerre V 25, VII 17, 22, 23, 24 e VIII 34 (traduzione di Dewing). Per le morti: Zosimo V 39-40, Procopio VI 3 e VII 17, Gregorio di Tours X 1, Paolo Diacono VI 5. La fuga dei senatori a Costantinopoli la scrive uno studioso di oggi, H. Dey (2024, p. 509), non una fonte antica. Campagna: Volpe (2014) e Tiber Valley Project (2020). Le fonti danno partenza e arrivo, non la strada: le strade delle frecce sono uno schema, come i punti nelle regioni, dei morti per strada e dei dintorni. Frecce tutte uguali: nessuna fonte dice quanti partirono." };
 function disegnaPartiti(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.terra||!G.citta) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, laterale=oriz&&!piccolo, pad=oriz?16:10, defs=el('defs',null,svg), fasi=PARTITI.fasi;      // laterale: il quadro finale sta nella colonna accanto alla carta; se no prende tutto il palco
@@ -4489,11 +4494,14 @@ function disegnaPartiti(svg,S,W,H){
   var CROCI=[{m:6,a:500,p:[513,362],nota:'patrizi uccisi'}];
   function croce(par,q){ var g=el('g',{'class':'ig-sg ig-pt-morte',transform:'translate('+xy(q)+')'},par); el('circle',{r:8,'class':'ig-pt-morte-c'},g); el('path',{d:'M0 -5 V5 M-3.5 -1.6 H3.5','class':'ig-pt-croce'},g); return g; }
   /* le due carte: il Mediterraneo (tutti i fatti; i nomi solo dei suoi) e l'Italia del sud (solo i fatti vicini a Roma, coi loro nomi) */
-  var tracce=[], segni=[], nomi=[];
+  var tracce=[], segni=[], nomi=[], finali=[];
   function suCarta(F,ita){ var visti={};
     nomi.push({g:luogo(F.sopra,F.M(R),'Roma',-9,-7,'end','roma grande'),t:0});
     FATTI.forEach(function(f){ if(ita&&!f.I) return;
-      tracce.push({r:rotta(F.sopra,defs,f.pts.map(F.M),{c:f.ritorno?CR:CV,schema:!!f.ritorno}),f:f});
+      tracce.push({r:rotta(F.sopra,defs,f.pts.map(F.M),{c:f.ritorno?CR:CV,schema:!!f.ritorno}),f:f,viaFin:!ita&&(f.m===1||!!f.morte||!!f.ritorno)});      // nel quadro finale della carta larga: una freccia sola per Cartagine (resta quella del 408) e via i tratti brevi (morti per strada, ritorno), illeggibili lì
+    });
+    if(!ita) [['Campania',CAMP,9,-6,'start'],['Sicilia',[496.5,434],-8,16,'end']].forEach(function(q){ finali.push(luogo(F.sopra,F.M(q[1]),q[0],q[2],q[3],q[4],'regione')); });      // i nomi delle mete italiane, sulla carta larga solo nel quadro finale
+    FATTI.forEach(function(f){ if(ita&&!f.I) return;
       var t0=T[f.m]+f.b-150, a=f.arr;
       if(a&&(ita||!f.I)){ if(visti[a[0]]) visti[a[0]].t=Math.min(visti[a[0]].t,t0); else { visti[a[0]]={g:luogo(F.sopra,a[3]?F.M(a[3]):F.C(a[0]),a[1],a[4],a[5],a[6],a[2]),t:t0}; nomi.push(visti[a[0]]); } }
       if(ita&&f.morte) segni.push({g:croce(F.sopra,F.M(f.morte)),m:f.m,t:T[f.m]+f.b});
@@ -4505,7 +4513,7 @@ function disegnaPartiti(svg,S,W,H){
   /* la colonna accanto alla carta: anno, mete, e le righe «quanti» e «fonte» */
   var STATI=['CARTAGINE, EGITTO, BETLEMME','CARTAGINE: PRIGIONIERI','NAPOLI, CAMPANIA, SICILIA','FUGA DALL\'ASSEDIO','IN CAMPANIA','IL RITORNO','CAMPANIA E COSTANTINOPOLI'];
   var NO='la fonte non lo dice', KR=[[['quanti',NO],['fonti','Agostino; Girolamo']],[['quanti','«molte migliaia»'],['fonti','Prospero; Vittore di Vita']],[['quanti',NO],['fonte','Procopio']],
-    [['meta','la fonte non la dice'],['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonti','Procopio; per Costantinopoli H. Dey, studioso di oggi']]];
+    [['meta','la fonte non la dice'],['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonti','Procopio; per Costantinopoli H. Dey, studioso di oggi']]];
   var gK=el('g',{'class':'ig-p-col-d'},svg), fsA=oriz?Math.min(piccolo?26:44,cb[2]/5.2):Math.min(24,W/13), tA=tx(gK,cb[0],cb[1]+fsA*.82,'ig-p-anno',''), ySt=cb[1]+fsA*1.08+(oriz?14:12), tSt=el('text',{x:r1(cb[0]),y:r1(ySt),'class':'ig-p-stato'},gK), gKq=el('g',null,gK);
   function scriviK(ii,y){ gKq.textContent=''; var c=KR[ii]; if(!c) return; var fondo=cb[1]+cb[3];      // come nei «Barbari»: chiave e valore sulla stessa riga se ci stanno, se no il valore sotto; una riga senza posto resta nella frase
     c.forEach(function(r){ var g=el('g',null,gKq), kk=tx(g,cb[0],0,'ig-p-sch-k',''), v=tx(g,0,0,'ig-p-sch-v','',oriz?'start':'end'); v.style.fontSize=(oriz&&!piccolo?16:14)+'px';
@@ -4535,7 +4543,8 @@ function disegnaPartiti(svg,S,W,H){
     var i=-1; T.forEach(function(x,j){ if(t>=x) i=j; }); var ii=Math.max(0,i), fin=i>=7;
     var v=i<2?'L':i<6?'I':i===6?(t<T[6]+2800?'I':'L'):(laterale?'L':'');      // nel 552 prima la Campania, poi la carta larga per Costantinopoli
     cls(gL,'vis',v==='L'); cls(gI,'vis',v==='I');
-    tracce.forEach(function(q){ var f=q.f; segui(q.r,E.io(fase(t,T[f.m]+f.a,T[f.m]+f.b))); cls(q.r.g,'passata',!fin&&i>f.m); });
+    tracce.forEach(function(q){ var f=q.f; segui(q.r,E.io(fase(t,T[f.m]+f.a,T[f.m]+f.b))); cls(q.r.g,'passata',!fin&&i>f.m); cls(q.r.g,'via-fin',fin&&q.viaFin); });
+    finali.forEach(function(g){ cls(g,'vis',fin); });
     segni.forEach(function(s){ cls(s.g,'vis',t>=s.t); cls(s.g,'passata',!fin&&i>s.m); });
     nomi.forEach(function(n){ cls(n.g,'vis',t>=n.t); });
     cls(gK,'vis',t>=T[0]-300&&!fin); cls(gF,'vis',fin);

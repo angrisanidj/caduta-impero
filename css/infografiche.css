@@ -345,6 +345,7 @@
   .ig-palco{grid-column:1;grid-row:1/span 2;height:auto;min-height:0;align-self:stretch}
   .ig-testa{grid-column:2;grid-row:1;margin-bottom:2px}
   .ig-titolo{font-size:16px}
+  .ig-occhiello{font-size:10px;letter-spacing:.07em;white-space:nowrap}      /* «Infografica animata · 17 di 20» su una riga sola accanto alla × (16 dicembre 2026) */
   .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0;overscroll-behavior:contain}
   .ig-lato>*{flex:none}      /* le frasi lunghe (ponte Milvio) non si schiacciano sotto i comandi: la colonna scorre */
   .ig-frase{flex-direction:column;gap:2px;min-height:6.2em;margin:4px 0 8px;font-size:16.5px}
@@ -1798,6 +1799,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-partiti .ig-rt-l,.ig-partiti .ig-rt-l.schema{stroke-width:3}
 .ig-partiti .ig-rt-l.schema{stroke-dasharray:7 5}
 .ig-partiti .ig-rt.vis.passata{opacity:.3}
+.ig-partiti .ig-rt.vis.via-fin{opacity:0}      /* quadro finale della carta larga: via il doppione di Cartagine e i tratti brevi */
 .ig-partiti .ig-sg.vis.passata{opacity:.45}
 .ig-v-luogo.regione .ig-v-punto,.ig-v-luogo.nota .ig-v-punto{display:none}
 .ig-v-luogo.regione .ig-v-nome{font-style:italic;letter-spacing:.03em}

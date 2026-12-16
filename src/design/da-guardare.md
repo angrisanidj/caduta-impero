@@ -1859,4 +1859,7 @@ Riserva 1384.
 5. **«Roma si svuota»**: in fondo alle avvertenze c'è il rimando a «Dove finirono i Romani».
 6. **Con il movimento ridotto del sistema (o `?fermo=1`)** si vede subito il quadro finale e sotto tutti i momenti in fila.
 
-**Non a posto, già noto**: nel finale, sulla carta larga, le frecce verso Napoli, Campania e Sicilia si affollano vicino a Roma senza nome. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gpartiti/catture/` (fuori dal repository).
+7. **Fine al PC (rifinitura)**: sulla carta larga si leggono «Campania» e «Sicilia»; per Cartagine c'è una freccia sola; i due tratti brevi (morti per strada, ritorno) non ci sono più.
+8. **Telefono coricato**: in testa a ogni infografica «Infografica animata · n di 20» sta su una riga accanto alla ×; in «Roma si svuota», alla fine, «dove: come nella Roma in 3D» sta sotto il riquadro della città e «Da circa 900.000 / a circa 30.000 / abitanti» a destra, sopra la parte bassa della curva.
+
+**Non a posto, già noto**: sulla carta larga del finale la freccia per Napoli non ha nome e arriva accanto a quella della Campania. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gpartiti/catture/` (fuori dal repository).
