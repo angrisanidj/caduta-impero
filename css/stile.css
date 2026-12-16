@@ -1259,3 +1259,25 @@ body.tocco .ev-scena-b{min-height:40px}
   body:not(.roma-grande) .riquadro.roma>.comandi-scena{position:sticky;top:auto;left:auto;right:auto;bottom:97px;order:1;flex:none;align-self:flex-end;margin:-48px 10px 10px 0}
   body:not(.roma-grande) .riquadro.roma>.evento{bottom:145px}
 }
+/* Al PC, dentro la pagina, anche la barra di «Prima e dopo» non finisce sotto la linea del tempo (16 dicembre 2026, riserva 1377): restava in fondo al riquadro, a filo
+   del fondo scendeva sotto la linea e sotto i bottoni della scena saliti, e un clic sulla × colpiva «tutto schermo». Ora entra nella colonna del riquadro (blocchi qui sopra)
+   fra la didascalia e la riga dei comandi (order 1, i comandi passano a 2), dove stava (58 px sopra il fondo), e sale con la finestra fino a 145 px dal fondo, sopra i comandi.
+   La didascalia le sta sopra a 6 px e, quando sale, si ferma a 145 più l'altezza della barra più 6: 77 px dove la barra sta su due righe, 112 dove i bottoni vanno a capo
+   (riquadro stretto: a 1024 e a 1050 px; il limite è messo a 1099 px; a 1100 i bottoni stavano già su una riga). Numeri scritti a mano: se la barra cambia altezza vanno rivisti */
+@media (min-width:1001px){
+  body:not(.roma-grande) .riquadro.roma>.comandi-scena{order:2}
+  body:not(.roma-grande) .riquadro.roma>.confronto{position:sticky;top:auto;left:auto;right:auto;bottom:145px;order:1;flex:none;align-self:stretch;margin:0 12px 58px}
+  body.tocco:not(.roma-grande) .riquadro.roma>.confronto{margin-bottom:62px}
+  body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento{margin-bottom:6px;bottom:228px}
+}
+@media (min-width:1001px) and (max-width:1099px){
+  body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento{bottom:263px}
+}
+/* Al PC, dentro la pagina, nelle finestre basse la didascalia aperta non sale sopra il numero degli abitanti (16 dicembre 2026, riserva 1378): il testo aperto era alto
+   46vh, e con la didascalia salita a 145 px dal fondo (blocchi qui sopra) a 1200x700 copriva cifra e stime e finiva sopra «Guarda la scena». Il riquadro è alto al più
+   100vh − 110 px; 430 px sono i 145 dal fondo, i circa 85 di bottone e «riduci», i circa 85 della cifra in alto e un poco di stacco. Da 800 px d'altezza in su vince 46vh:
+   nulla cambia. Con «Prima e dopo» acceso la didascalia sta più in alto della barra (77 px in più più 6) */
+@media (min-width:1001px){
+  body:not(.roma-grande) .evento.pc-racc:not(.raccolta):not(.chiusa) .ev-testo,body:not(.roma-grande) .evento.breve-tutta:not(.chiusa) .ev-testo{max-height:min(46vh,calc(100vh - 430px))}
+  body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento.pc-racc:not(.raccolta):not(.chiusa) .ev-testo,body:not(.roma-grande) .riquadro.roma.confronto-attivo>.evento.breve-tutta:not(.chiusa) .ev-testo{max-height:min(46vh,calc(100vh - 515px))}
+}

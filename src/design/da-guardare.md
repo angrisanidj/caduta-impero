@@ -1826,3 +1826,14 @@ Riserva 1375 (e punti c e d della 1374).
 6. **Pagina**: il paragrafo della campagna, in fondo, è riscritto (ville di Centocelle, Wickham, la fascia come nostra scelta).
 
 **Non a posto, già noto**: la fascia è uguale tutt'attorno ed è stesa anche agli anni fra il 560 e il 760 (scelta nostra: Wickham parla del 900-1150); nella fascia i campi hanno le tinte di prima, non vigne disegnate; al Vaticano tutto come prima. Non provati: telefono vero, Safari, «bassa», notte, movimento. Catture in `src/prove/gcampagna/cintura/` (fuori dal repository): `coppie/` (prima a sinistra, dopo a destra), `coppie-tel/`.
+
+## 219. Ritocchi: «Prima e dopo» e didascalia aperta al PC dentro la pagina, 846 con la milizia, notte del 546 sul telefono coricato (16 dicembre 2026)
+
+Riserve 1377-1381.
+
+1. **PC, dentro la pagina, tappa dell'800, Strumenti → «Prima e dopo»**: scorri la pagina finché il fondo del riquadro di Roma tocca la linea del tempo e oltre: la barra del confronto (Foro, Campo Marzio, San Pietro, cursore degli anni, ×) sale sopra la linea del tempo e sopra i bottoni −, +, tutto schermo; la didascalia le sta sopra. Un clic sulla × chiude il confronto (prima mandava la scena a tutto schermo); il cursore si trascina. Prova anche con la finestra stretta (1024-1100 px).
+2. **PC con la finestra bassa (portatile, circa 1366x650), 800, dentro la pagina**: apri la didascalia con «continua»: non copre più il numero degli abitanti e «Guarda la scena» resta cliccabile; il testo scorre dentro di sé.
+3. **846, «Guarda la scena»**: dopo la corsa dei cavalieri la vista passa per tre secondi sulla milizia romana nel campo di Nerone (riga «3 · I Romani li affrontano nel campo di Nerone»), poi arriva sull'atrio di San Pietro come prima, con la riga «4 · I Saraceni saccheggiano San Pietro». La scena dura 21,5 s invece di 18,5. Sul telefono in piedi la milizia è piccola.
+4. **Telefono coricato, 546, a tutto schermo, «Guarda la scena»**: durante la prima riga (di notte) esci dal tutto schermo: la luce torna giorno; tornando a tutto schermo la scena riprende (prima di notte, poi il giorno).
+
+**Non a posto, già noto**: i numeri delle altezze (145, 228, 263, 430 px) sono scritti a mano; la milizia è vista da lontano, uomini come puntini. Non provati: telefono vero, Safari, Firefox, tocco al PC. Catture in `src/prove/gritocchi16/` (fuori dal repository).

@@ -1112,6 +1112,9 @@ var notteScena=false;
 function notteUtente(){ var b=document.getElementById('btnNotte'); return b&&b.getAttribute('aria-pressed')==='true'?1:0; }
 function notte(n){ if(!RM.applicaLuce) return; var u=notteUtente(); RM.applicaLuce(Math.max(u,n)); notteScena=true; }
 function giornoDiNuovo(){ if(notteScena&&RM.applicaLuce){ RM.applicaLuce(notteUtente()); notteScena=false; } }
+/* 16 dicembre 2026 (riserva 1351, consegna dei ritocchi, punto D): uscendo dal tutto schermo con la città fuori vista (telefono coricato: dentro la pagina il riquadro di Roma è nascosto)
+   i fotogrammi si fermano (RM.fuoriVista in js/base.js) e la notte di una riga notturna restava accesa; ora torna il giorno. Se la scena torna in vista, la sequenza riaccende la notte da sé */
+if(window.MutationObserver){ var eraGrande=document.body.classList.contains('roma-grande'); new MutationObserver(function(){ var gr=document.body.classList.contains('roma-grande'); if(eraGrande && !gr) setTimeout(function(){ if(RM.fuoriVista) giornoDiNuovo(); },300); eraGrande=gr; }).observe(document.body,{attributes:true,attributeFilter:['class']}); }
 ANIMA[410]=function(){ avvia(pronta(S410).seq); };
 
 /* ---------- 455: i Vandali portano via il bottino ----------
@@ -2363,9 +2366,12 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
      a 9,4 s) e arriva sull'atrio di San Pietro, visto da sud-ovest, con i cavalieri attorno e la milizia romana nel campo di Nerone in quadro (a 13,2 s); la scena finisce a 18,5 s. Dal 15 dicembre 2026 la fila
      dei cavalieri corre verso l'atrio (posaCorsa) e i due voli la guardano da est; i due voli saltano se chi guarda tocca la scena o con meno animazioni, come nelle altre sequenze. Inquadrature scelte sulle catture (src/prove/gbarche). */
   function STRETTO846(){ return (RM.camera&&RM.camera.aspect||1)<.85; }      // telefono in verticale, come in alto()
-  var seq846=sequenza({fine:18.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro']],
+  /* 16 dicembre 2026 (riserva 1352, la milizia fuori dal quadro finale): fra i due voli uno sguardo di tre secondi sulla milizia romana nel campo di Nerone, da est-sud-est (a 13,2 s),
+     poi il volo sull'atrio (a 16,2 s); fra un volo e l'altro la vista gira al più di circa 57 gradi; la scena finisce a 21,5 s (3 in più). Figure e quadro finale non toccati */
+  var seq846=sequenza({fine:21.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro'],[13.2,'3 · I Romani li affrontano nel campo di Nerone'],[17.6,'4 · I Saraceni saccheggiano San Pietro']],
     azioni:[[9.4,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-232,-104],c:[-219,9,-103]}:{t:[-232,-104],c:[-218,8,-104]})); RM.volaA(v.t,v.c,2.6); }],
-      [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-245,-110],c:[-229,18,-127]}:{t:[-242,-112],c:[-229,8,-121]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // 15 dicembre 2026: la prima da est, dietro la fila che corre, la seconda da nord-est sull'atrio (prima la seconda girava di circa 150 gradi), più vicine; sul telefono in verticale un poco più alte
+      [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-238,-131],c:[-214,14,-127]}:{t:[-238,-131],c:[-218,9,-123]})); RM.volaA(v.t,v.c,2.2); }],
+      [16.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-245,-110],c:[-229,18,-127]}:{t:[-242,-112],c:[-229,8,-121]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // 15 dicembre 2026: la prima da est, dietro la fila che corre, la seconda da nord-est sull'atrio (prima la seconda girava di circa 150 gradi), più vicine; sul telefono in verticale un poco più alte
     var k=Math.min(1,t/9), e=1-Math.pow(1-k,3);
     navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); }); flotta.instanceMatrix.needsUpdate=true;
     g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); corsa.forEach(function(m){ m.visible=k>=1; }); if(k>=1) posaCorsa(t); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
