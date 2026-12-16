@@ -1813,3 +1813,16 @@ Riserve 1370-1373 (e punto 6 della 1330).
 6. **Pagina**: in fondo, in «Come abbiamo ricostruito la carta e la città», il paragrafo nuovo dopo quello delle tombe lungo le vie.
 
 **Non a posto, già noto**: i campi restano chiazze sfumate (il colore viene dai vertici del terreno); da lontano i confini quasi non si vedono; il cerchio del Vaticano è uno schema; guerra gotica, 756 (salvo i casali bruciati) e ripresa delle domusculte non cambiano il colore dei campi. Non provati: telefono vero, iPhone, Safari. Catture in `src/prove/gcampagna/` (fuori dal repository): `coppie/` (prima a sinistra, dopo a destra), `coppie-tel/`, `coppie-bassa/`, `coppie-notte/`.
+
+## 218. La campagna negli anni tardi: una fascia coltivata attorno alle mura (16 dicembre 2026)
+
+Riserva 1375 (e punti c e d della 1374).
+
+1. **700, 800, 852, dall'alto sopra l'Appia, verso nord (la città al centro)**: attorno alle mura, fino a circa 4,5 km dal Foro, i campi restano coltivati (gialli e bruni, coi solchi e le siepi); prima uno su due era già verde spento di pascolo. Più lontano ricompaiono via via, un campo intero per volta, i campi lasciati: uno su quattro fino a 10-12 km, uno su due oltre. Non si deve leggere un cerchio.
+2. **800, sull'Appia da sud-est e sulla Tiburtina da est (260-600 m sopra il suolo)**: vicino alle mura campi arati; più in primo piano qualche campo verde, intero, senza orli sfumati.
+3. **235 e 550**: nulla deve cambiare.
+4. **Telefono in piedi, 800, Appia**: come al punto 2.
+5. **In movimento**: un giro lento sopra la campagna dell'800 fra 4 e 7 km dal Foro: i campi che passano da coltivato a lasciato non devono tremolare.
+6. **Pagina**: il paragrafo della campagna, in fondo, è riscritto (ville di Centocelle, Wickham, la fascia come nostra scelta).
+
+**Non a posto, già noto**: la fascia è uguale tutt'attorno ed è stesa anche agli anni fra il 560 e il 760 (scelta nostra: Wickham parla del 900-1150); nella fascia i campi hanno le tinte di prima, non vigne disegnate; al Vaticano tutto come prima. Non provati: telefono vero, Safari, «bassa», notte, movimento. Catture in `src/prove/gcampagna/cintura/` (fuori dal repository): `coppie/` (prima a sinistra, dopo a destra), `coppie-tel/`.
