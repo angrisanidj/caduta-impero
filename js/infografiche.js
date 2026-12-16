@@ -187,17 +187,17 @@ function squarify(voci,x,y,w,hh){
    in 3D e si spengono con il criterio di js/citta.js (vedi doveAbitanti, più sotto). Accanto, la curva con la forchetta delle stime e le note sugli eventi delle tappe. */
 var ROMA={ titolo:'Roma si svuota', sotto:'Gli abitanti di Roma dal 235 all\'852, secondo le stime',
   momenti:[[271,"Aureliano fa costruire le nuove mura: diciannove chilometri.","Le mura di Aureliano"],[410,"I Goti di Alarico saccheggiano Roma per tre giorni.","Il sacco dei Goti"],
-    [419,"Dalle razioni di carne di maiale gli studiosi ricavano da 250.000 a 500.000 abitanti.","Le razioni di carne"],
-    [455,"I Vandali saccheggiano Roma per quattordici giorni.","Il sacco dei Vandali"],[476,"Deposto Romolo Augustolo, a Roma il Senato continua a riunirsi.","Deposto Romolo Augustolo"],
+    [419,"Gli studiosi stimano una popolazione fra 250.000 e 500.000 abitanti sulla base delle razioni distribuite di carne di maiale.","Le razioni di carne"],
+    [455,"I Vandali saccheggiano Roma per quattordici giorni.","Il sacco dei Vandali"],[476,"Dopo la deposizione di Romolo Augustolo, il Senato continua a riunirsi a Roma.","Deposto Romolo Augustolo"],
     [537,"I Goti tagliano tutti gli acquedotti: le terme non possono più funzionare.","Tagliati gli acquedotti"],
-    [546,"Totila entra a Roma e la fa evacuare.","Totila fa evacuare Roma"],[590,"Peste e piena del Tevere: Gregorio Magno diventa papa.","Peste e piena del Tevere"],
+    [546,"Totila conquista Roma e ordina agli abitanti di lasciare la città.","Totila fa evacuare Roma"],[590,"Peste e piena del Tevere: Gregorio Magno diventa papa.","Peste e piena del Tevere"],
     [663,"Costante II porta via il bronzo dei monumenti.","Via il bronzo dei monumenti"],
     [780,"Papa Adriano I fa riparare quattro acquedotti.","Riparati quattro acquedotti"],[846,"I Saraceni saccheggiano San Pietro, fuori dalle mura.","I Saraceni a San Pietro"]],
-  fonte:"Stime: Krautheimer, Durliat, Dey, il Companion to Rome del 2026 e gli altri studi citati in fondo alla pagina. La linea è una media fra le stime; la fascia chiara va dalla più bassa alla più alta. Prima del VI secolo i numeri vengono soprattutto dalle razioni di cibo; dopo, quasi solo dall'archeologia. Nella città ogni punto pieno vale 10.000 abitanti della linea centrale, i cerchi vuoti arrivano alla stima più alta. "+(window.RM&&RM.isolati&&RM.isolati.length
-    ? "I punti accesi stanno dove, nella Roma in 3D, le case sono ancora abitate in quell'anno. È una ricostruzione del modello, non una mappa degli scavi."
+  fonte:"Stime: Krautheimer, Durliat, Dey, il Companion to Rome del 2026 e gli altri studi citati in fondo alla pagina. La linea centrale è una media fra le stime; la fascia chiara comprende i valori dalla stima più bassa a quella più alta. Prima del VI secolo le cifre si basano soprattutto sulle razioni di cibo distribuite; dopo, quasi esclusivamente sui dati archeologici. Nella pianta della città ogni punto pieno rappresenta 10.000 abitanti della linea centrale, mentre i cerchi vuoti rappresentano gli abitanti aggiuntivi fino alla stima più alta. "+(window.RM&&RM.isolati&&RM.isolati.length
+    ? "I punti compaiono nelle zone in cui, secondo la ricostruzione di Roma in 3D, le case risultano ancora abitate in quell'anno. Non sono localizzazioni accertate dagli scavi archeologici."
     : window.RM&&RM.NUCLEI
-    ? "I punti accesi seguono lo stesso criterio della Roma in 3D (fino al VII secolo un po' in tutta la città, poi lungo il Tevere e attorno alle chiese), calcolato senza la città in 3D. È una ricostruzione del modello, non una mappa degli scavi."
-    : "Dove cadano i punti non ha significato.")+" Dove andò chi partì, secondo le fonti: «Dove finirono i Romani», nell'intermezzo «La città»." };      /* il richiamo reciproco con «Dove finirono i Romani» (16 dicembre 2026) */
+    ? "I punti seguono lo stesso criterio del modello di Roma in 3D (fino al VII secolo distribuiti in varie zone della città, poi soprattutto lungo il Tevere e attorno alle chiese), senza utilizzare il modello 3D. La distribuzione è indicativa, non deriva da una mappa degli scavi."
+    : "La posizione esatta dei singoli punti non ha valore storico.")+" Dove andò chi partì, secondo le fonti: «Dove finirono i Romani», nell'intermezzo «La città»." };      /* il richiamo reciproco con «Dove finirono i Romani» (16 dicembre 2026) */
 
 /* Dove restano gli abitanti (24 novembre 2026, l'utente: «dove effettivamente sono rimasti, non a caso»). I punti sono 120 isolati della città in 3D
    (RM.isolati, js/citta.js), dentro le mura e lontani fra loro; a ogni anno si accendono per primi quelli che la città lascia per ultimi, con lo stesso rango
@@ -292,7 +292,7 @@ function disegnaRoma(svg,S,W,H){
   var dl=P.map(function(p,i){ return (i?'L':'M')+xy([c.x(p[0]),c.y(p[1])]); }).join('');
   el('path',{d:dl+'L'+xy([c.x(852),c.B])+'L'+xy([c.x(235),c.B])+'Z',fill:'url(#ig-sotto)'},gd);
   el('path',{d:dl,'class':'ig-linea'},gd);
-  var fN=gb[3]>150&&gb[2]>420?tx(svg,c.x(300)+4,c.y(1080000),'ig-fascia-nome','forchetta delle stime'):null;
+  var fN=gb[3]>150&&gb[2]>420?tx(svg,c.x(300)+4,c.y(1080000),'ig-fascia-nome','intervallo delle stime'):null;
   rvR.setAttribute('x',c.L-6); c.sopra();
   var T0=1250, fer=ROMA.momenti.map(function(m){ return {anno:m[0],sosta:2200}; }); fer.push({anno:852,sosta:0});
   var tm=Tempo(235,fer,{inizio:2700,vel:8,min:650});
@@ -345,28 +345,28 @@ function disegnaRoma(svg,S,W,H){
    - le due cautele del finale: Bury (una serie di eventi contingenti) e Jones (gli stessi mali nell'Oriente, che sopravvisse), in js/cause.js.
    Non letto, quindi non usato: le Novelle di Valentiniano III sulla cassa vuota (si cercavano il 24 novembre 2026, il testo non si è trovato in rete). Il giro è uno schema:
    quanto calassero tasse, paga e soldati, giro per giro, le fonti non lo dicono, e il disegno non lo misura. */
-var TERRE={ titolo:"Senza soldi non c'è esercito", sotto:"Terre, tasse, paga, soldati: il giro che, secondo molti storici, svuota l'Occidente fra il 395 e il 476",
-  fasi:[["Il giro","Lo Stato romano paga i soldati soprattutto con le imposte sulle terre. Meno terre, meno imposte; meno imposte, meno paga; meno paga, meno soldati; meno soldati, altre terre perse. È la tesi di Wickham, di Heather e di Ward-Perkins."],
-    ["406-409","Vandali, Alani e Svevi passano il Reno. Le truppe della Britannia seguono in Gallia l'usurpatore Costantino III e l'isola resta sola. Le terre perse non pagano più le imposte a Roma."],
+var TERRE={ titolo:"Senza soldi non c'è esercito", sotto:"Meno terre, meno tasse, meno soldati: il circolo vizioso che, secondo molti storici, indebolisce l'Occidente fra il 395 e il 476",
+  fasi:[["Il circolo vizioso","Lo Stato romano paga i soldati soprattutto con le imposte sulle terre. Se perde territori, incassa meno tasse e può pagare meno soldati. Con un esercito più debole rischia di perdere altre terre. È la tesi di Wickham, Heather e Ward-Perkins."],
+    ["406-409","Vandali, Alani e Svevi attraversano il Reno. Le truppe della Britannia seguono in Gallia Costantino III, che si è proclamato imperatore, lasciando l'isola a se stessa. Le terre perdute non versano più le imposte al governo romano."],
     ["418","I Visigoti si stabiliscono in Aquitania come federati: alleati tenuti a combattere per Roma. Gli storici discutono se in cambio abbiano ricevuto terre o una parte delle imposte della regione."],
-    ["439","I Vandali prendono Cartagine. Per molti storici è la perdita di entrate più grave: le province più ricche, il loro grano e le loro tasse."],
-    ["468","L'ultima flotta per riprendere l'Africa: Costantinopoli ne sostiene quasi tutta la spesa. Fallisce davanti a Capo Bon."],
-    ["476","I soldati alleati in Italia chiedono un terzo delle terre, secondo Procopio. Oreste rifiuta ed è ucciso; Odoacre accetta. Al posto della paga, la terra."],
-    ["È una tesi","Non tutti la leggono così. Per Bury la fine fu una serie di eventi, ognuno dei quali poteva andare diversamente. Per Jones gli stessi mali c'erano in Oriente, che sopravvisse."]],
-  fonte:"Tesi di Wickham, Heather e Ward-Perkins come le riassume «Perché cadde l'Occidente?» in questa pagina; intermezzo «L'esercito» (con Procopio, Guerre V 1) e tappe del 406, 409, 418, 439, 468 e 476. L'unico numero è la quota dell'Occidente governata da Roma, misurata sulla carta di questa pagina: le regioni dei federati e quelle contese contano per metà. Il giro è uno schema: di quanto calassero tasse, paga e soldati, giro per giro, le fonti non lo dicono e il disegno non lo misura. Tocca un anello del giro per leggerne la spiegazione, una voce della legenda per accendere le sue regioni." };
+    ["439","I Vandali conquistano Cartagine. Per molti storici è la perdita economica più grave: l'impero perde le sue province più ricche, il loro grano e le entrate fiscali."],
+    ["468","L'ultima flotta tenta di riconquistare l'Africa. Costantinopoli finanzia quasi tutta la spedizione, che fallisce davanti a Capo Bon."],
+    ["476","Secondo Procopio, i soldati alleati in Italia chiedono un terzo delle terre. Oreste rifiuta e viene ucciso; Odoacre accetta. La terra prende il posto della paga."],
+    ["Una tesi storica","Non tutti gli storici condividono questa interpretazione. Per Bury la fine dell'impero fu il risultato di una serie di eventi che avrebbero potuto avere esiti diversi. Per Jones, gli stessi problemi esistevano anche in Oriente, dove l'impero sopravvisse."]],
+  fonte:"Tesi di Wickham, Heather e Ward-Perkins come le riassume «Perché cadde l'Occidente?» in questa pagina; intermezzo «L'esercito» (con Procopio, Guerre V 1) e tappe del 406, 409, 418, 439, 468 e 476. L'unico numero è la quota dell'Occidente governata da Roma, misurata sulla carta di questa pagina: le regioni dei federati e quelle contese contano per metà. Il circolo vizioso è rappresentato in modo schematico: di quanto diminuissero, a ogni passaggio, le entrate fiscali, le risorse per le paghe e il numero dei soldati, le fonti non lo dicono e il diagramma non lo quantifica. Tocca un elemento del ciclo per leggerne la spiegazione, una voce della legenda per evidenziare le regioni corrispondenti." };
 var GRUPPI=[['Britannia',['britannia','galles']],['Gallie',['gallia','bretagna','belgica','soissons','aquitania','alvernia','provenza','settimania','burgundia','sapaudia']],
   ['Hispania',['hispania','baleari','gallaecia','asturie','marca','spania']],
   ['Italia e isole|Italia',['italia_nord','liguria','venezia','ravenna','bolognese','spoleto','pentapoli','roma','campania','napoli','benevento','salento','otranto','calabria','bruzio','sicilia','sardegna','corsica']],
   ['Alpi e Danubio|Danubio',['rezia','carantania','pannonia','dalmazia','decumati']],['Africa',['africa','numidia','mauri','mauretania']]];
 /* i quattro anelli del giro: nome, sottotitolo, la frase che porta all'anello seguente, la spiegazione (con la sua fonte) che si legge toccandolo */
 var ANELLI=[{k:'terra',n:'TERRA',s:'le province',freccia:'meno terre, meno imposte',
-    sp:"Le terre dell'Occidente governate da Roma. La quota è misurata sulla carta di questa pagina: le regioni dei federati e quelle contese contano per metà, fino al 480.",f:'misura della carta di questa pagina'},
+    sp:"Le terre dell'Occidente sotto il governo romano. La percentuale è calcolata sulla carta di questa pagina: fino al 480, le regioni dei federati e quelle contese sono conteggiate per metà.",f:'misura della carta di questa pagina'},
   {k:'tasse',n:'TASSE',s:'sulla terra',freccia:'meno imposte, meno paga',
     sp:"Roma pagava soldati e corte soprattutto con le imposte sulle terre: per Wickham «la principale singola struttura» dello Stato. Chi perde una provincia perde le imposte dei suoi abitanti.",f:'Wickham 2005; Heather 2005, p. 435'},
   {k:'paga',n:'PAGA',s:'dei soldati',freccia:'meno paga, meno soldati',
     sp:"La spesa maggiore dello Stato romano è l'esercito. Ogni anno le province devono dare reclute o versare l'equivalente in oro.",f:"intermezzo «L'esercito»"},
   {k:'soldati',n:'SOLDATI',s:'e federati',freccia:'meno soldati, altre terre perse',
-    sp:"Con meno entrate diventa più difficile pagare i soldati che difendono le province rimaste. Nel V secolo combattono sempre più alleati per trattato, compensati anche con terre.",f:"Heather e Ward-Perkins; intermezzo «L'esercito»"}];
+    sp:"Con minori entrate diventa più difficile pagare i soldati che difendono le province rimaste. Nel V secolo assumono un ruolo crescente gli alleati legati a Roma da trattati, ricompensati anche con terre.",f:"Heather e Ward-Perkins; intermezzo «L'esercito»"}];
 var GIRI=[{anno:409,nodo:0,tit:'Il Reno e la Britannia',riga:'le terre perse non pagano più le imposte a Roma',f:'tappe del 406 e del 409'},
   {anno:418,nodo:3,tit:'I Visigoti federati',riga:'alleati in Aquitania: in cambio terre o imposte, si discute',f:'tappa del 418'},
   {anno:439,nodo:1,tit:'Cartagine',riga:'per molti storici la perdita di entrate più grave',f:'tappa del 439; Wickham'},
@@ -444,7 +444,7 @@ function disegnaTerre(svg,S,W,H){
   /* la legenda degli stati: si tocca, e accende le regioni di quel colore */
   var leg=legIn?S.strato('ig-legenda in-riga ig-tr-leg'):S.fuori('ig-legenda ig-tr-leg'), fuoco=null;      // sul telefono, anche coricato, la legenda sta nella colonna del testo
   if(legIn){ leg.style.left=xR+'px'; leg.style.top=(H-pad-legH+6)+'px'; leg.style.width=wR+'px'; leg.style.maxHeight=(legH-4)+'px'; }
-  leg.setAttribute('role','group'); leg.setAttribute('aria-label','Legenda: tocca un colore per accendere le sue regioni');
+  leg.setAttribute('role','group'); leg.setAttribute('aria-label','Tocca un colore per evidenziare le regioni');
   function voci(j){ var ci={}; ovest.forEach(function(id){ ci[P[j].stati[id]||'perso']=1; }); return (M.vociPresenti?M.vociPresenti([P[j].stati],P[j].anno):[]).filter(function(v){ return ci[v[2]]; }); }
   function accendi(){ tessere.forEach(function(q){ var s=q.st||'perso'; cls(q.rect,'spento',!!fuoco&&s!==fuoco); cls(q.rect,'acceso',!!fuoco&&s===fuoco); }); [].forEach.call(leg.children,function(b){ b.setAttribute('aria-pressed',b._st===fuoco?'true':'false'); }); }
   function legenda(j){ leg.textContent=''; var vs=voci(j); if(fuoco&&!vs.some(function(v){ return v[2]===fuoco; })) fuoco=null;
@@ -467,8 +467,8 @@ function disegnaTerre(svg,S,W,H){
     var p=polare(ang,R); fissa(palla,'cx',r1(p[0])); fissa(palla,'cy',r1(p[1])); cls(palla,'vis',t>=T0&&t<TF+400);
     archi.forEach(function(a,ii){ cls(a,'vis',t>=TR||ii<fatti||ii===attivo); cls(a,'attivo',ii===attivo); });
     nodi.forEach(function(n,ii){ cls(n,'vis',t>=T0-600+ii*150); cls(n,'evento',g>=0&&g<GIRI.length&&GIRI[g].nodo===ii); });
-    var sc=attivo>=0?ANELLI[attivo].freccia:t>=TF?'il giro, secondo Wickham, Heather e Ward-Perkins':''; if(cap._s!==sc){ cap._s=sc; cap.style.fontSize=''; adatta(cap,sc,gb[2]-8,{righe:1,min:11}); }      // la frase sotto il giro sta nella sua larghezza
-    if(g!==visto){ visto=g; if(g<0) centro('395','Il giro','',''); else if(g<GIRI.length) centro(String(GIRI[g].anno),GIRI[g].tit,GIRI[g].riga,GIRI[g].f); else centro('476','È una tesi','non tutti la leggono così','«Perché cadde l\'Occidente?»'); legenda(j); }
+    var sc=attivo>=0?ANELLI[attivo].freccia:t>=TF?'il ciclo, secondo Wickham, Heather e Ward-Perkins':''; if(cap._s!==sc){ cap._s=sc; cap.style.fontSize=''; adatta(cap,sc,gb[2]-8,{righe:1,min:11}); }      // la frase sotto il giro sta nella sua larghezza
+    if(g!==visto){ visto=g; if(g<0) centro('395','Il circolo vizioso','',''); else if(g<GIRI.length) centro(String(GIRI[g].anno),GIRI[g].tit,GIRI[g].riga,GIRI[g].f); else centro('476','Una tesi','non tutti la leggono così','«Perché cadde l\'Occidente?»'); legenda(j); }
     cls(gG,'vis',t>=T0-900); cls(gC,'vis',t>=T0-400);
     /* la quota: scende all'inizio di ogni giro */
     var v=j===0?P[0].v*E.out(fase(t,T0,T0+1600)):lerp(P[j-1].v,P[j].v,E.out(fase(t,TR+(j-1)*DR,TR+(j-1)*DR+900)));
@@ -486,13 +486,13 @@ function disegnaTerre(svg,S,W,H){
    scheda): nel 235 il denario laureato, dal 260 l'antoniniano radiato, nel 294 e nel 301 il nummo laureato, solo la testa, più grande; legende vere lettera per lettera.
    Il colore segue CURVE.argento (Walker in Katsari 2002, RIC online, Burnett, Estiot; valori indicativi), tranne il 274: velo d'argento (ric.mom.fr). Nel finale il solido
    d'oro (309-312) con la corona d'alloro: il diadema arriva sui solidi verso il 324-325 (KHM, Woods 2018). I momenti vengono dai testi del 274 e dell'intermezzo (284). */
-var MONETA={ titolo:"La moneta perde l'argento", sotto:"Quanto argento c'era nella moneta d'argento, dal 235 al 308",
-  momenti:[[235,"Il denario contiene ancora quasi metà d'argento.","Quasi metà d'argento"],[260,"Sotto Gallieno l'argento scende a meno di un quinto (cifra indicativa).","Gallieno: meno di un quinto"],
-    [268,"Sotto Claudio II la moneta è ormai quasi tutta di rame: meno del 3% (cifra indicativa).","Claudio II: meno del 3%"],
-    [274,"Aureliano stabilisce che la moneta contenga almeno il 5% d'argento, e la fa coprire da un velo d'argento.","Aureliano: almeno il 5%"],[294,"Diocleziano introduce una moneta nuova e più grande, il nummo, con circa il 4%.","Diocleziano: il nummo"],
-    [301,"Diocleziano raddoppia per legge il valore delle monete e fissa più di 1.200 prezzi massimi.","L'editto dei prezzi"]],
-  solido:"Tra il 309 e il 312 compare il solido d'oro, stabile per secoli.",
-  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete sono un disegno nostro tratto da monete vere, guardate in fotografia con la loro scheda: il denario di Massimino (Roma, 236), gli antoniniani di Gallieno (Roma, 260-262), di Claudio II (Roma, 268) e di Aureliano (Ticino, ottobre 274), il nummo di Diocleziano (Aquileia, 303: uno del 294 o del 301 con la scheda non si è trovato) e il solido di Costantino (Treviri, 310-313). Le scritte attorno sono le loro, lettera per lettera. I numeri di catalogo (RIC IV 7a, V 150, V 13, V 151, VI 37a) sono quelli delle schede di vendita (CNG); il solido è all'American Numismatic Society (1944.100.6007). Il colore dice la lega, non l'aspetto: la moneta del 274, appena coniata, era coperta da un velo d'argento (ric.mom.fr), e così è disegnata." };
+var MONETA={ titolo:"La moneta perde l'argento", sotto:"Come cambia il contenuto d'argento delle monete romane, dal 235 al 308",
+  momenti:[[235,"Il denario, una moneta romana, contiene ancora quasi metà d'argento.","Quasi metà d'argento"],[260,"Sotto Gallieno la percentuale d'argento scende a meno di un quinto (cifra indicativa).","Gallieno: meno di un quinto"],
+    [268,"Sotto Claudio II la moneta è ormai quasi tutta di rame: contiene meno del 3% d'argento (cifra indicativa).","Claudio II: meno del 3%"],
+    [274,"Aureliano stabilisce che la moneta contenga almeno il 5% d'argento e la fa rivestire con un sottile strato dello stesso metallo.","Aureliano: almeno il 5%"],[294,"Diocleziano introduce una nuova moneta, più grande, chiamata nummo, che contiene circa il 4% d'argento.","Diocleziano: il nummo"],
+    [301,"Diocleziano raddoppia per legge il valore delle monete e stabilisce oltre 1.200 prezzi massimi.","L'editto dei prezzi"]],
+  solido:"Tra il 309 e il 312 compare il solido, una moneta d'oro che rimarrà stabile per secoli.",
+  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete sono disegni realizzati a partire da fotografie di monete autentiche e dalle relative schede: il denario di Massimino (Roma, 236), gli antoniniani di Gallieno (Roma, 260-262), di Claudio II (Roma, 268) e di Aureliano (Ticino, ottobre 274), il nummo di Diocleziano (Aquileia, 303: non è stato trovato un esemplare del 294 o del 301 corredato di scheda) e il solido di Costantino (Treviri, 310-313). Le iscrizioni lungo il bordo riproducono quelle originali, lettera per lettera. I numeri di catalogo (RIC IV 7a, V 150, V 13, V 151, VI 37a) sono quelli delle schede di vendita (CNG); il solido è all'American Numismatic Society (1944.100.6007). Il colore rappresenta la composizione metallica, non necessariamente l'aspetto originario: la moneta del 274, appena coniata, era coperta da un velo d'argento (ric.mom.fr), e così è disegnata." };
 var METALLI={ argento:[[247,248,250],[201,205,211],[125,131,140]], rame:[[242,180,138],[184,105,58],[94,46,20]], oro:[[255,241,184],[217,169,58],[122,86,23]] };
 /* Le monete vere da cui vengono i disegni (fascicolo infografiche-disegni.md, sezione 1; fotografie guardate in src/prove/ricinfo/dl/m235 … sol). leg: [scritta, da gradi, a gradi]
    in senso orario dal basso a sinistra (0 = destra, 90 = in basso), come sulle monete guardate; d: diametro in millimetri dalla scheda; rl, rw: raggi della corona */
@@ -637,9 +637,9 @@ function disegnaMoneta(svg,S,W,H){
    Le fasi e i luoghi sono quelli della didascalia della città (EVENTI sacco410: Procopio III 2, Orosio VII 39, Marcellino Comes); la basilica Emilia è detta «probabilmente»
    come lì e ha un cerchio tratteggiato. Il campo è segnato fuori dalla porta senza un luogo preciso (Procopio dice solo che Alarico era accampato lì); dove i Goti siano passati
    dopo la porta non è scritto: nessuna freccia dentro la città. L'orologio dei giorni non assegna i fatti a un giorno: dice solo quanto dura il saccheggio per Orosio e per Marcellino. */
-var SACCO={ titolo:"Il sacco del 410", sotto:"Che cosa dicono le fonti, giorno per giorno", notte:true,
-  fasi:["24 agosto 410: i Goti di Alarico entrano da porta Salaria, dove erano accampati dall'inizio dell'assedio.","Bruciano le case vicino alla porta e la casa di Sallustio, lo storico.",
-    "Probabilmente risale a quei giorni anche l'incendio della basilica Emilia, nel Foro.","Chi cerca rifugio nelle basiliche di San Pietro e di San Paolo è rispettato.",
+var SACCO={ titolo:"Il sacco del 410", sotto:"Il saccheggio di Roma secondo le testimonianze antiche", notte:true,
+  fasi:["24 agosto 410: i Goti di Alarico entrano da porta Salaria, dove erano accampati dall'inizio dell'assedio.","Bruciano le case vicino alla porta e l'abitazione dello storico Sallustio.",
+    "Anche l'incendio della basilica Emilia, nel Foro romano, risale probabilmente a quei giorni.","Chi cerca rifugio nelle basiliche di San Pietro e di San Paolo viene risparmiato.",
     "Il saccheggio dura tre giorni, secondo Orosio.","Sei giorni, secondo Marcellino Comes: le fonti non concordano."],
   fonte:"Procopio, Guerre III 2 (porta Salaria, il campo di Alarico, la casa di Sallustio); Orosio VII 39 (tre giorni, il rispetto delle basiliche); Marcellino Comes (sei giorni). La pianta usa le mura, il Tevere e le strade del modello; i luoghi degli incendi sono quelli della scena della città. Il campo dei Goti è segnato fuori dalla porta senza un luogo preciso." };
 function disegnaSacco(svg,S,W,H){
@@ -749,10 +749,10 @@ function disegnaSacco(svg,S,W,H){
    Rifatta il 24 novembre 2026 (l'utente: «migliorare qualità grafica e navi»): file prospettiche che non si toccano, cento navi esatte, mare in profondità.
    La nave che manca è un contorno tratteggiato e non un relitto: il dato conta proprio i relitti trovati, e un relitto disegnato farebbe leggere il contrario.
    I momenti vengono dalle tappe (439, 534, la conquista araba nei passi del 711). */
-var NAVI={ titolo:"Le navi scompaiono", sotto:"Relitti datati nel Mediterraneo: per ogni 100 del I secolo, quanti ne restano",
-  momenti:[[235,"Nel III secolo i relitti sono già meno della metà di quelli del I secolo."],[439,"I Vandali prendono Cartagine, il grande porto del grano per Roma."],[534,"Belisario riprende l'Africa: il mare torna dell'impero, ma i traffici restano bassi."],
-    [642,"Gli Arabi prendono Alessandria; nel 698 anche Cartagine."],[725,"Nell'VIII secolo i relitti sono pochissimi."]],
-  fonte:"Banca dati dei relitti di Strauss, Wilson e Flohr (Oxford Roman Economy Project, 2017) e Robinson e Wilson (2011). Si contano le navi trovate e datate, non le merci: navi più grandi, o meno naufragi, cambierebbero il quadro. Ogni nave disegnata vale un relitto su cento; le navi tratteggiate sono quelle che mancano rispetto al I secolo; l'ordine in cui si spengono è casuale. La nave disegnata è quella da carico del rilievo Torlonia di Porto (fine del II o inizio del III secolo): poppa alta col collo d'oca, casotto, remo-timone sul fianco, vela quadra con le file d'anelli degli imbrogli e la vela triangolare sopra, artemone a prua; i colori vengono dall'affresco della nave Isis Giminiana (Ostia, 200-250, Musei Vaticani). Misure e proporzioni sono uno schema: nessuna fonte letta le dà. Le navi più tarde erano diverse: nel mosaico di Classe (VI secolo) gli scafi sono a mezzaluna, senza collo d'oca. La vela latina, a triangolo, forse c'era già verso il 500 (mosaico di Kelenderis, secondo Pomey), ma altri studiosi leggono lo stesso mosaico come una vela quadra: per questo non è disegnata." };
+var NAVI={ titolo:"Le navi scompaiono", sotto:"Relitti di navi datati nel Mediterraneo: il numero per epoca, rispetto ai 100 del I secolo",
+  momenti:[[235,"Nel III secolo il numero dei relitti datati è già meno della metà di quello del I secolo."],[439,"I Vandali conquistano Cartagine, grande porto da cui arriva il grano destinato a Roma."],[534,"Belisario riconquista l'Africa: il mare torna sotto il controllo dell'impero, ma il numero dei relitti rimane basso."],
+    [642,"Gli Arabi conquistano Alessandria; nel 698 prendono anche Cartagine."],[725,"Nell'VIII secolo i relitti datati sono pochissimi."]],
+  fonte:"Banca dati dei relitti di Strauss, Wilson e Flohr (Oxford Roman Economy Project, 2017) e Robinson e Wilson (2011). Il grafico conta i relitti ritrovati e datati, non la quantità di merci trasportate: navi più grandi o una minore frequenza dei naufragi cambierebbero il quadro. Ogni nave disegnata vale un relitto su cento; le navi tratteggiate sono quelle che mancano rispetto al I secolo; l'ordine in cui scompaiono è casuale. La nave disegnata è quella da carico del rilievo Torlonia di Porto (fine del II o inizio del III secolo): poppa alta col collo d'oca, casotto, remo-timone sul fianco, vela quadra con le file d'anelli degli imbrogli e la vela triangolare sopra, artemone a prua; i colori vengono dall'affresco della nave Isis Giminiana (Ostia, 200-250, Musei Vaticani). Misure e proporzioni sono indicative: nessuna fonte consultata le precisa. Le navi più tarde erano diverse: nel mosaico di Classe (VI secolo) gli scafi sono a mezzaluna, senza collo d'oca. La vela latina, a triangolo, forse c'era già verso il 500 (mosaico di Kelenderis, secondo Pomey), ma altri studiosi leggono lo stesso mosaico come una vela quadra: per questo non è disegnata." };
 
 /* La nave oneraria, in tre grandezze per la profondità (v vicina, m media, l lontana: le lontane hanno meno dettagli e colori velati dalla foschia),
    e la nave che manca (solo il contorno tratteggiato). Unità della nave: linea d'acqua a y=0, prua a destra; ingombro da x -25 a 29 e da y -38 a 7.
@@ -862,7 +862,7 @@ function disegnaNavi(svg,S,W,H){
   /* che cosa sono le navi tratteggiate, in basso sul mare */
   var lv=el('g',{'class':'ig-conta chiaro ig-leg-navi'},svg), ly=mh-9;
   var ic=el('use',{transform:'translate('+r1(pad+11)+','+r1(ly-1)+') scale(.42)'},lv); ic.setAttribute('href','#ig-assente'); ic.setAttributeNS(XL,'xlink:href','#ig-assente');
-  var tLeg=tx(lv,pad+26,ly,'ig-k-leg',''), nLeg=adatta(tLeg,'tratteggiate: quelle che mancano rispetto al I secolo',W-2*pad-30,{righe:2}); if(nLeg>1) tLeg.setAttribute('y',r1(ly-tLeg._lh*(nLeg-1)));      // sul telefono va a capo verso l'alto (prima usciva dal palco)
+  var tLeg=tx(lv,pad+26,ly,'ig-k-leg',''), nLeg=adatta(tLeg,'tratteggiate: relitti in meno rispetto al I secolo',W-2*pad-30,{righe:2}); if(nLeg>1) tLeg.setAttribute('y',r1(ly-tLeg._lh*(nLeg-1)));      // sul telefono va a capo verso l'alto (prima usciva dal palco)
   /* il contatore, sul mare */
   var gk=el('g',{'class':'ig-conta chiaro'},svg), tA=tx(gk,pad,pad+12,'ig-k-anno',''), tN=tx(gk,pad,pad+14+fsN*.86,'ig-k-num',''), tS=el('text',{x:pad,y:pad+14+fsN*.86,'class':'ig-k-su'},gk), tL=tx(gk,pad,pad+14+fsN*.86+20,'ig-k-lab','relitti datati, per ogni 100 del I secolo');
   tN.style.fontSize=fsN+'px'; tL.setAttribute('y',r1(pad+14+fsN*.86+Math.max(20,fsN*.2+12))); if(!oriz){ tL.setAttribute('y',pad+14+fsN*.86+18); }
@@ -898,9 +898,9 @@ function disegnaNavi(svg,S,W,H){
    le regioni che cambiano mano si accendono; i nomi dei regni si posano sulla regione più grande di ciascuno, coi nomi della legenda della carta. Nel finale i quattro momenti
    uno accanto all'altro. Le frasi riassumono quelle tappe. */
 var GOVERNO={ titolo:"Chi governa l'Occidente", sotto:"La carta in quattro momenti: 395, 476, 568, 800",
-  fasi:[[395,"Nel 395 l'Occidente è ancora governato da Roma, da un imperatore che risiede a Milano."],[476,"Nel 476 Odoacre governa l'Italia; Visigoti, Franchi, Burgundi, Vandali e Svevi hanno i loro regni."],
-    [568,"Nel 568 l'Italia e l'Africa sono dell'impero d'Oriente, dopo le guerre di Giustiniano; e i Longobardi entrano in Italia."],[800,"Nell'800 Carlo Magno, re dei Franchi, è incoronato imperatore a Roma; gran parte della Spagna e l'Africa sono degli Arabi."]],
-  fonte:"I colori sono quelli della carta di questa pagina nelle tappe del 395, 476, 568 e 800: confini e attribuzioni delle regioni sono approssimativi, come spiegato in fondo alla pagina. I nomi stanno sul pezzo più grande che si vede di ciascuno stato; uno stato che nel riquadro si vede appena, come la Persia, non ha né nome né voce in legenda." };
+  fasi:[[395,"Nel 395 l'Impero romano d'Occidente è ancora governato da un imperatore che risiede a Milano."],[476,"Nel 476 Odoacre governa l'Italia; Visigoti, Franchi, Burgundi, Vandali e Svevi hanno i loro regni."],
+    [568,"Nel 568 l'Italia e l'Africa sono sotto il controllo dell'Impero romano d'Oriente, dopo le guerre di Giustiniano. I Longobardi entrano in Italia."],[800,"Nell'800 Carlo Magno, re dei Franchi, viene incoronato imperatore a Roma. Gran parte della Spagna e l'Africa sono sotto il dominio arabo."]],
+  fonte:"I colori sono quelli della carta di questa pagina nelle tappe del 395, 476, 568 e 800: confini e attribuzioni delle regioni sono approssimativi, come spiegato in fondo alla pagina. Il nome di ciascuno Stato compare sulla parte più estesa del suo territorio visibile nella carta. Gli Stati appena visibili nel riquadro, come la Persia, non hanno né nome né voce nella legenda." };
 var VB=[95,55,810,518];
 function disegnaGoverno(svg,S,W,H){
   var M=window.RM_mappa, G=window.RM_MAPPA; if(!M||!M.miniatura||!G) return;
@@ -996,13 +996,13 @@ function disegnaGoverno(svg,S,W,H){
    praebere et imposito pede super dorsum eius»; la pelle «infecta rubro colore» nel tempio): Lattanzio scrive verso il 315, è cristiano e Valeriano aveva perseguitato i cristiani;
    il rilievo di Naqsh-e Rostam e le identificazioni discusse dalla voce «Naqsh-e Rostam» della Wikipedia inglese. Le frecce sono uno schema: il cammino vero non è noto. */
 var VALERIANO={ titolo:"La cattura di Valeriano", sotto:"260: per la prima volta un imperatore romano è fatto prigioniero",
-  fasi:["Shapur I, re dei Persiani, assedia Carre ed Edessa, in Mesopotamia. L'imperatore Valeriano gli va contro, da Antiochia.",
-    "Secondo Shapur l'esercito romano conta settantamila uomini. Il numero è quello del vincitore.",
-    "«Al di là di Carre e di Edessa» i Romani sono sconfitti. Valeriano è fatto prigioniero, con il prefetto del pretorio, senatori e generali.",
-    "Shapur li porta via, in Persia. Secondo Eutropio Valeriano vi invecchiò in una schiavitù senza onore.",
-    "Lattanzio, un cristiano che scrive mezzo secolo dopo, ostile a Valeriano che aveva perseguitato i cristiani, racconta che Shapur lo usava come sgabello per salire a cavallo. Gli storici ne discutono.",
-    "A Naqsh-e Rostam, in Persia, un rilievo mostra Shapur a cavallo davanti a imperatori romani sottomessi. Di solito vi si riconoscono Valeriano e Filippo l'Arabo, ma le identificazioni sono discusse."],
-  fonte:"Shapur I, iscrizione della Ka'ba-ye Zardosht (traduzione inglese di Sprengling, 1953); Eutropio, Breviario IX 7; Lattanzio, Sulla morte dei persecutori 5 (fonte cristiana e ostile, verso il 315); per il rilievo di Naqsh-e Rostam la voce della Wikipedia inglese. La carta è quella della pagina; le frecce sono uno schema: il cammino degli eserciti non è noto." };
+  fasi:["Shapur I, re dei Persiani, assedia Carre ed Edessa, in Mesopotamia. L'imperatore Valeriano parte da Antiochia per affrontarlo.",
+    "Secondo Shapur l'esercito romano conta settantamila uomini. La cifra è riportata dal vincitore.",
+    "«Al di là di Carre e di Edessa» i Romani sono sconfitti. Valeriano viene fatto prigioniero insieme al prefetto del pretorio, un alto funzionario imperiale, a senatori e generali.",
+    "Shapur conduce i prigionieri in Persia. Secondo Eutropio, Valeriano vi invecchiò in una schiavitù umiliante.",
+    "Lattanzio, autore cristiano che scrive mezzo secolo dopo, è ostile a Valeriano per le persecuzioni contro i cristiani. Racconta che Shapur lo usava come sgabello per salire a cavallo. L'attendibilità del racconto è discussa.",
+    "A Naqsh-e Rostam, in Persia, un rilievo scolpito nella roccia raffigura Shapur a cavallo davanti a imperatori romani sottomessi. Di solito vi si riconoscono Valeriano e Filippo l'Arabo, ma l'identità delle figure è discussa."],
+  fonte:"Shapur I, iscrizione della Ka'ba-ye Zardosht (traduzione inglese di Sprengling, 1953); Eutropio, Breviario IX 7; Lattanzio, Sulla morte dei persecutori 5 (fonte cristiana e ostile, verso il 315); per il rilievo di Naqsh-e Rostam la voce della Wikipedia inglese. La carta riprende quella della pagina; le frecce indicano percorsi ipotetici, perché il tragitto degli eserciti non è noto." };
 function disegnaValeriano(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G) return;
   var L=function(k){ var q=(G.luoghi||{})[k]||G.citta[k]; return q?[q.x,q.y]:null; };
@@ -1229,20 +1229,20 @@ function scenaRecinto(tav,defs,tv,oz,oriz2,ST){
    della passerella in js/mura.js (Zosimo II 15-16); l'iscrizione dell'arco (CIL VI 1139, «instinctu divinitatis mentis magnitudine») e il Cronografo del 354 dalle note in testa a js/dati.js.
    Schemi, detti nel disegno e nelle avvertenze: la partenza da Treviri (ipotesi: era la residenza di Costantino), le linee fra le città (la strada esatta non è scritta), il tracciato
    da Modena a Roma, lo schieramento e la rotta, il segno sugli scudi (disegnato dalla descrizione di Lattanzio), la forma dei tre ponti e dell'arco. */
-var MILVIO={ titolo:"Ponte Milvio", sotto:"312: la marcia, la battaglia, il segno e il ponte, secondo le fonti",
-  fasi:[["312","Costantino scende «dal Reno alle Alpi». Che partisse da Treviri, la sua residenza, è un'ipotesi."],
-    ["312","Sotto le Alpi prende d'assalto Susa, poi passa per Torino, Milano e Brescia: sono le città che nominano i panegirici del 313 e del 321."],
+var MILVIO={ titolo:"Ponte Milvio", sotto:"312: la marcia di Costantino, la battaglia, il segno divino e il ponte secondo le fonti",
+  fasi:[["312","Costantino scende «dal Reno alle Alpi». Si ipotizza che sia partito da Treviri, dove risiedeva."],
+    ["312","Ai piedi delle Alpi prende d'assalto Susa, poi passa per Torino, Milano e Brescia. Sono le città citate nei panegirici, discorsi celebrativi, del 313 e del 321."],
     ["312","Verona è assediata. Aquileia si arrende. Nazario nomina anche Modena."],
-    ["312","Da Modena a Roma le fonti non dicono la strada: qui il tracciato è uno schema."],
-    ["28 ottobre","Secondo il panegirico del 313, l'esercito di Massenzio è schierato con il Tevere alle spalle. Aurelio Vittore pone la battaglia a Saxa Rubra, circa nove miglia da Roma."],
-    ["28 ottobre","Messo in fuga, Massenzio corre verso il ponte. Spinto dalla folla dei fuggiaschi, precipita nel Tevere e annega."],
-    ["Lattanzio","Lattanzio scrive verso il 315: un sogno, la notte prima della battaglia. Costantino fa segnare sugli scudi dei soldati il segno di Cristo."],
-    ["Eusebio","Eusebio scrive dopo il 337: durante la marcia, verso mezzogiorno, una croce luminosa sopra il sole, con la scritta «Con questo vinci». Poi, in sogno, Costantino apprende come usare quel segno."],
-    ["Lattanzio","Anche il ponte cambia da una fonte all'altra. Per Lattanzio il ponte alle spalle di Massenzio viene tagliato: nella fuga lo trova «interrotto»."],
-    ["Eusebio","Per Eusebio, nella Storia ecclesiastica, è un ponte di barche. Si spezza e affonda: va a fondo prima Massenzio, poi le sue guardie."],
-    ["Zosimo","Per Zosimo è un ponte di travi in due metà, unite al centro da ferri da togliere quando l'esercito di Costantino fosse arrivato al centro. Ci passano invece i fuggiaschi, e le travi cedono sotto il peso: la corrente porta via Massenzio con gli altri."],
+    ["312","Le fonti non precisano quale strada percorra da Modena a Roma: il tracciato sulla carta è indicativo."],
+    ["28 ottobre","Secondo il panegirico del 313, l'esercito di Massenzio si schiera con il Tevere alle spalle. Aurelio Vittore colloca la battaglia a Saxa Rubra, circa nove miglia da Roma."],
+    ["28 ottobre","Sconfitto, Massenzio fugge verso il ponte. Spinto dalla folla dei soldati in fuga, precipita nel Tevere e annega."],
+    ["Lattanzio","Lattanzio, che scrive verso il 315, racconta di un sogno avuto da Costantino la notte prima della battaglia. L'imperatore fa tracciare il segno di Cristo sugli scudi dei soldati."],
+    ["Eusebio","Eusebio, che scrive dopo il 337, racconta che durante la marcia, verso mezzogiorno, Costantino vede una croce luminosa sopra il sole con la scritta «Con questo vinci». Poi, in sogno, apprende come usare quel segno."],
+    ["Lattanzio","Le fonti descrivono il ponte in modi diversi. Secondo Lattanzio, quello alle spalle di Massenzio viene tagliato: durante la fuga lo trova «interrotto»."],
+    ["Eusebio","Secondo Eusebio, nella Storia ecclesiastica, si tratta di un ponte di barche. Si spezza e affonda: prima Massenzio e poi le sue guardie finiscono in acqua."],
+    ["Zosimo","Secondo Zosimo, il ponte è formato da due metà di legno, unite al centro da elementi di ferro che dovevano essere rimossi quando l'esercito di Costantino fosse arrivato a metà del ponte. Vi passano invece i soldati in fuga. Le travi cedono sotto il loro peso e la corrente trascina via Massenzio e gli altri."],
     ["L'arco","Sull'arco che il Senato dedica a Costantino, la vittoria è attribuita all'«ispirazione della divinità», senza nominarla."]],
-  fonte:"Panegirico del 313 e panegirico di Nazario del 321 (Panegirici latini XII e IV) per le città della marcia; Aurelio Vittore 40, 23 per Saxa Rubra; Lattanzio, La morte dei persecutori 44 (verso il 315); Eusebio, Vita di Costantino I 28 (dopo il 337) e Storia ecclesiastica IX 9, 5-7; Zosimo II 15-16; l'iscrizione dell'arco di Costantino (CIL VI 1139); il Cronografo del 354 per la data. La partenza da Treviri è un'ipotesi; le linee uniscono le città nominate, ma la strada esatta non è scritta, e da Modena a Roma il tracciato è uno schema. Lo schieramento, la rotta, il segno sugli scudi, i tre ponti e l'arco sono disegni schematici: le fonti non dicono numeri, posizioni né forme. Sui tre ponti le figure sono uno schema, Massenzio in porpora: ogni ponte fa solo ciò che dice la sua fonte, e chi cade nel fiume ci resta." };
+  fonte:"Panegirico del 313 e panegirico di Nazario del 321 (Panegirici latini XII e IV) per le città della marcia; Aurelio Vittore 40, 23 per Saxa Rubra; Lattanzio, La morte dei persecutori 44 (verso il 315); Eusebio, Vita di Costantino I 28 (dopo il 337) e Storia ecclesiastica IX 9, 5-7; Zosimo II 15-16; l'iscrizione dell'arco di Costantino (CIL VI 1139); il Cronografo del 354 per la data. La partenza da Treviri è un'ipotesi; le linee uniscono le città nominate, ma il percorso esatto non è noto, e da Modena a Roma il tracciato è uno schema. Lo schieramento, la rotta, il segno sugli scudi, i tre ponti e l'arco sono disegni schematici: le fonti non precisano quantità, posizioni o forme. Le figure sui tre ponti sono schematiche; Massenzio è riconoscibile dal colore porpora. Ogni animazione segue il racconto della relativa fonte; le figure che cadono nel fiume vi rimangono." };
 function disegnaMilvio(svg,S,W,H){
   var G=window.RM_MAPPA, TP=window.RM_TOPO; if(!G||!G.citta||!TP||!TP.fiume) return;
   var oriz=W/H>=1.15, pad=oriz?20:12, defs=el('defs',null,svg);
@@ -1287,8 +1287,8 @@ function disegnaMilvio(svg,S,W,H){
   var arrivo=[T.a1,orari[0][1],orari[1][1],orari[2][1],orari[3][1],orari[4][1],orari[5][1],orari[6][1],orari[7][1],orari[8][1]], idsR=['treviri','susa','torino','milano','brescia','verona','modena','rimini','narni','roma'];
   var Rm=M(CI('roma')), pulsa=el('circle',{cx:r1(Rm[0]),cy:r1(Rm[1]),r:9,'class':'ig-m-onda'},sopraA);
   var testa=el('g',{'class':'ig-m-testa'},sopraA); el('circle',{r:11,'class':'ig-m-alone'},testa); el('circle',{r:5.5,'class':'ig-m-capo'},testa);
-  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+mb[3]-10),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee fra le città nominate: la strada non è scritta';
-  if(largo(avvA)>mb[2]-20) avvA.textContent='la strada esatta non è scritta';
+  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+mb[3]-10),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee tra le città citate: percorso ignoto';
+  if(largo(avvA)>mb[2]-20) avvA.textContent='percorso esatto ignoto';
   /* il registro delle città, con la fonte di ognuna */
   var REG=[{c:'treviri',n:'Treviri',nota:"la partenza: un'ipotesi",f:'era la residenza di Costantino',tipo:'ipotesi',t:T.a1},
     {n:'Le Alpi',nota:'«dal Reno alle Alpi»',f:'Panegirico del 313, 5',t:T.a1+1700},
@@ -1299,7 +1299,7 @@ function disegnaMilvio(svg,S,W,H){
     {c:'verona',n:'Verona',nota:'assediata',f:'Panegirico del 313, 8-10; Nazario 25-26',t:orari[4][1]},
     {c:'aquileia',n:'Aquileia',nota:'si arrende',f:'Panegirico del 313, 11',t:T.a3+1800},
     {c:'modena',n:'Modena',nota:'',f:'Nazario 27',t:orari[5][1]},
-    {n:'Verso Roma',nota:'la strada non è scritta',f:'schema',tipo:'schema',t:T.a4+300},
+    {n:'Verso Roma',nota:'percorso ignoto',f:'schema',tipo:'schema',t:T.a4+300},
     {c:'roma',n:'Roma',nota:'28 ottobre 312',f:'Cronografo del 354',t:orari[8][1]}];
   var lb=oriz?[pad+4,pad,mb[0]-pad-34,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
   var gR=el('g',{'class':'ig-m-registro'},gA), rh=Math.min(31,(lb[3]-50)/REG.length), righe=[], luceR=null, modo=lb[2]>=440&&rh>=20?'righe':'scheda', scheda=null;
@@ -1397,7 +1397,7 @@ function disegnaMilvio(svg,S,W,H){
     [['«con il Tevere alle spalle»','Panegirico del 313, 16',T.b1+900],['«nelle strettezze del ponte Milvio»','Panegirico del 313, 17',T.b2+600],
      ['«spinto dalla folla dei fuggiaschi, precipita nel Tevere»','Lattanzio, La morte dei persecutori 44, 9',T.b2+2600]].forEach(function(d){
       var c=cita(una?yc:yy,d[0],d[1],d[2]); if(!una && yy+c.h>yL+hL-44){ c.g.remove(); return; } citaz.push(c); yy+=c.h+16; });
-    if(!una){ var avv=el('text',{x:xL,y:yL+hL-4,'class':'ig-m-avverte'},gL); avvolgi(avv,'Schieramento e rotta sono uno schema: le fonti non dicono numeri né posizioni.',wL,15);
+    if(!una){ var avv=el('text',{x:xL,y:yL+hL-4,'class':'ig-m-avverte'},gL); avvolgi(avv,'La disposizione delle truppe e la fuga sono rappresentate in modo schematico: le fonti non precisano numeri né posizioni.',wL,15);
       var na=avv.childNodes.length; if(na>1) avv.setAttribute('y',r1(yL+hL-4-(na-1)*15)); }
   }
 
@@ -1752,17 +1752,17 @@ function cursorePD(S,fb,etichetta,testo,cambia){
     if(!p) return; e.preventDefault(); e.stopPropagation(); metti(o.f+p,true); });      // le frecce non arrivano alla finestra (che cambierebbe momento) né alla pagina
   o.metti=function(f){ metti(f,false); }; o.mostra=function(v){ v=!!v; if(o.vivo===v) return; o.vivo=v; cls(d,'vis',v); if(!v&&document.activeElement===m) try{ m.blur(); }catch(x){} }; o.libera=function(){ o.mano=false; };
   return o; }
-var PANTHEON={ titolo:"Il Pantheon nel tempo", sotto:"Tempio, chiesa, tetto di piombo: perché è arrivato intero fino a noi",
+var PANTHEON={ titolo:"Il Pantheon nel tempo", sotto:"Da tempio a chiesa, dalle tegole di bronzo al piombo: la storia di un edificio giunto intero fino a noi",
   fasi:[["126","Ricostruito da Adriano e dedicato a tutti gli dèi, il Pantheon è completato nel 126. L'ingresso è a nord."],
-    ["126","La sala rotonda misura 56 metri di diametro; in cima alla cupola si apre un occhio di 9 metri. Davanti, un portico di sedici colonne di granito: otto grigie in facciata, otto rosa dietro."],
+    ["126","La sala rotonda misura 56 metri di diametro; al centro della cupola si trova un'apertura circolare (oculo) di 9 metri. Davanti all'edificio sorge un portico di sedici colonne di granito: otto grigie in facciata, otto rosa dietro."],
     ["126","La cupola è coperta di tegole di bronzo. Che fossero dorate è un'ipotesi."],
-    ["368 o 370","Nel Pantheon si leggono ancora pubblicamente le leggi imperiali. Poi le fonti non lo nominano più fino al 609."],
-    ["392","Non sappiamo quando finì il culto pagano. Nel modello della città il tempio si chiude nel 392, l'anno dei divieti imperiali."],
-    ["609","Il 13 maggio papa Bonifacio IV consacra il tempio, donato dall'imperatore Foca, come chiesa di Santa Maria ad Martyres. Per questo è arrivato intero fino a noi."],
-    ["663","In luglio l'imperatore Costante II, in dodici giorni a Roma, fa togliere le tegole di bronzo e le spedisce verso Costantinopoli."],
-    ["731-741","Papa Gregorio III lo ricopre di lastre di piombo."],
+    ["368 o 370","Nel Pantheon si leggono ancora in pubblico le leggi imperiali. Le fonti consultate non lo menzionano più fino al 609."],
+    ["392","Non sappiamo quando cessò il culto pagano. Nella ricostruzione della città, il tempio viene chiuso nel 392, l'anno dei divieti imperiali."],
+    ["609","Il 13 maggio papa Bonifacio IV consacra il tempio, ricevuto in dono dall'imperatore Foca, come chiesa di Santa Maria ad Martyres. La trasformazione in chiesa ha permesso all'edificio di arrivare intero fino a noi."],
+    ["663","Durante una permanenza di dodici giorni a Roma, in luglio, l'imperatore Costante II fa rimuovere le tegole di bronzo e le spedisce verso Costantinopoli."],
+    ["731-741","Papa Gregorio III fa ricoprire il tetto con lastre di piombo."],
     ["Oggi","L'edificio si conserva per intero."]],
-  fonte:"Scheda del Pantheon, tappe del 609 e del 663 e voci del Liber Pontificalis (vite di Bonifacio IV, Vitaliano e Gregorio III: «tegulis aereis», «chartis plumbeis») in questa pagina; misure, e l'iscrizione di Agrippa sul fregio del portico (CIL VI 896), da Platner e Ashby; l'altezza delle colonne da Ziolkowski. Le fotografie sono fotogrammi della città in 3D di questa pagina negli anni indicati: una ricostruzione con le sue ipotesi (la chiusura nel 392 è una scelta del modello, la croce sul frontone è indicativa, le tegole sono di bronzo e non dorate, perché le fonti lette dicono solo «di bronzo»). La pianta e l'alzato sono schemi; la posizione delle file interne di colonne è indicativa." };
+  fonte:"Scheda del Pantheon, tappe del 609 e del 663 e voci del Liber Pontificalis (vite di Bonifacio IV, Vitaliano e Gregorio III: «tegulis aereis», «chartis plumbeis») in questa pagina; le misure e l'iscrizione di Agrippa sul fregio del portico (CIL VI 896), da Platner e Ashby; l'altezza delle colonne da Ziolkowski. Le immagini sono fotogrammi della città in 3D di questa pagina negli anni indicati: una ricostruzione con le sue ipotesi (la chiusura nel 392 è una scelta del modello, la croce sul frontone è indicativa, le tegole sono di bronzo e non dorate, perché le fonti consultate dicono solo «di bronzo»). La pianta e la vista frontale sono rappresentazioni schematiche; la posizione delle file interne di colonne è indicativa." };
 var TETTI={ bronzo:['#E3C27A','#B58A3C','#7C5A22'], senza:['#DCD3C3','#C3B8A4','#9E927C'], piombo:['#B9C0C6','#8E979F','#5F6870'] };
 /* l'alzato da nord, in metri (dal modello e da Platner): tamburo di 56 m alto 30,5, sette gradoni, calotta fino a circa 45,6; avancorpo; pronao con otto colonne alte 14,15 su un podio di 1,3 */
 function alzato(p,b,id,defs){
@@ -1796,7 +1796,7 @@ function disegnaPantheon(svg,S,W,H){
   var foto=el('g',{'class':'ig-p-foto'},svg); el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],rx:12,'class':'ig-p-foto-fondo'},foto);
   var dentro=el('g',{'clip-path':'url(#ig-p-clip)'},foto);
   /* l'alzato vettoriale: c'è sempre sotto le fotografie (si vede finché non sono pronte, o se non ci sono) */
-  var alz=alzato(dentro,[fb[0]+fb[2]*0.08,fb[1]+fb[3]*0.1,fb[2]*0.84,fb[3]*0.84],'ig-p-tetto',defs), alzEt=tx(dentro,fb[0]+fb[2]-12,fb[1]+fb[3]-12,'ig-p-dida','alzato da nord: schema','end');
+  var alz=alzato(dentro,[fb[0]+fb[2]*0.08,fb[1]+fb[3]*0.1,fb[2]*0.84,fb[3]*0.84],'ig-p-tetto',defs), alzEt=tx(dentro,fb[0]+fb[2]-12,fb[1]+fb[3]-12,'ig-p-dida','vista da nord: schema','end');
   /* le fotografie */
   var ANNI=[130,370,400,609.5,663,740,852], ETI=['130','370','400','609','663','740','852'], quale=[0,0,0,1,2,3,4,5,6];
   var imm=ANNI.map(function(){ var im=el('image',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],preserveAspectRatio:'xMidYMid slice','class':'ig-p-img'},dentro); return {im:im,ok:false}; });
@@ -1936,21 +1936,21 @@ function disegnaPantheon(svg,S,W,H){
      l'altare della Vittoria e i fondi per i riti», «le fonti divergono»; protagonisti: Eugenio 392-394. Sul nastro, 392-394 è segnato incerto.
    Dalla tappa del 384 si apre sul primo quadro del 357 (campo da di INFO). */
 var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio del 283 alla chiesa di Sant'Adriano",
-  fasi:[["Il Foro","Nel Foro romano, l'aula dove si riunisce il Senato: la Curia. Qui la si vede nella città di questa pagina com'è nel 300, dopo la ricostruzione."],
+  fasi:[["Il Foro","Nel Foro romano sorge la Curia, l'edificio in cui si riunisce il Senato. Qui è rappresentata come appare nel modello della città nel 300, dopo la ricostruzione."],
     ["283","Al tempo dell'imperatore Carino (283-285) un incendio colpisce il Foro. La Curia brucia."],
     ["284-305","Diocleziano la fa ricostruire: un'aula di 25 metri per 18. È quella che si vede ancora oggi."],
-    ["284-305","È di calcestruzzo rivestito di mattoni, con un grosso contrafforte a ogni angolo. In basso la facciata ha lastre di marmo, in alto uno stucco che imita blocchi di marmo bianco. Una scala sale alla porta, alta quasi sei metri; sopra la porta ci sono tre grandi finestre. Le statue sul frontone sono indicative."],
+    ["284-305","L'edificio è in calcestruzzo rivestito di mattoni, con un robusto sostegno (contrafforte) a ogni angolo. La parte inferiore della facciata è rivestita di lastre di marmo, quella superiore di stucco che imita blocchi di marmo bianco. Una scala conduce alla porta, alta quasi sei metri, sopra la quale si aprono tre grandi finestre. Le statue sul frontone, la parte superiore triangolare della facciata, sono indicative."],
     ["357","Durante la sua visita, l'imperatore Costanzo II fa togliere dalla Curia l'altare della dea Vittoria."],
-    ["357","Ma, secondo Simmaco, Costanzo rispetta i privilegi delle Vestali e non nega le spese per i riti. Ambrogio osserva che ordinò di togliere l'altare, non di rimetterlo."],
+    ["357","Secondo Simmaco, però, Costanzo rispetta i privilegi delle Vestali, le sacerdotesse di Vesta, e continua a finanziare i riti tradizionali. Ambrogio osserva che l'imperatore ordinò di rimuovere l'altare, non di ripristinarlo."],
     ["dopo il 357","L'altare torna al suo posto, probabilmente sotto Giuliano: le fonti non dicono quando."],
     ["verso il 382","L'imperatore Graziano lo fa togliere di nuovo."],
     ["384","Simmaco, prefetto di Roma, chiede che l'altare torni nella Curia. Ambrogio, vescovo di Milano, si oppone. Valentiniano II respinge la richiesta."],
-    ["392-394","Con l'appoggio del generale Arbogaste, Eugenio diventa imperatore d'Occidente. È cristiano, ma fa doni ai senatori che difendono i culti tradizionali. Paolino di Milano nomina anche l'altare della Vittoria: le fonti divergono."],
-    ["593","Finiti i Goti, la Curia resta senza cura, ma in piedi. «Dov'è il Senato?», chiede Gregorio Magno. Il Senato è attestato fino al 603."],
-    ["625-638","Papa Onorio I fa nella Curia la chiesa del beato Adriano «ai Tre Fati» e le aggiunge un'abside. La facciata resta com'era: molti pezzi dello stucco c'erano ancora nel Cinquecento, secondo Hülsen. La croce sul frontone è indicativa."],
-    ["verso il 1660","Le porte di bronzo restano qui per più di mille anni. Verso il 1660 l'architetto Borromini le porta in San Giovanni in Laterano, dove sono ancora oggi."],
+    ["392-394","Con l'appoggio del generale Arbogaste, Eugenio diventa imperatore d'Occidente. È cristiano, ma fa doni ai senatori che difendono i culti tradizionali. Paolino di Milano cita anche l'altare della Vittoria: le fonti non concordano."],
+    ["593","Dopo la guerra contro i Goti, la Curia viene abbandonata, ma resta in piedi. «Dov'è il Senato?», chiede Gregorio Magno. Le fonti attestano ancora l'esistenza del Senato fino al 603."],
+    ["625-638","Papa Onorio I trasforma la Curia nella chiesa del beato Adriano «ai Tre Fati» e aggiunge un'abside, uno spazio a pianta semicircolare. La facciata resta com'era: secondo Hülsen, molti frammenti dello stucco erano ancora visibili nel Cinquecento. La croce sul frontone è indicativa."],
+    ["verso il 1660","Le porte di bronzo rimangono nella Curia per più di mille anni. Verso il 1660 l'architetto Borromini le trasferisce nella basilica di San Giovanni in Laterano, dove si trovano ancora oggi."],
     ["Oggi","La Curia è ancora in piedi: è stata una chiesa per più di mille anni. Così è arrivata fino a noi."]],      // 7 dicembre 2026: «fino al Novecento» non aveva una fonte letta (riserva 336); chiesa dal 625-638 (Liber Pontificalis) e ancora nel restauro del 1654 (Platner e Ashby, «Curia Iulia», p. 145)
-  fonte:"Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e le porte portate al Laterano da Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non dicono quando. Dopo i Goti la Curia «rimase abbandonata» per Hülsen (Il Foro Romano, 1905) ed era ancora «sostanzialmente intatta» nel VI secolo per Augenti (1999). La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte nostre, come nella città in 3D; le statue sul frontone (sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce sono indicative; l'incendio e il cantiere sono disegni; della Curia di prima del 283 non si conosce la forma. L'altare disegnato è un altare qualsiasi. Le fotografie sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
+  fonte:"Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e il trasferimento delle porte al Laterano a opera di Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non precisano quando. Dopo i Goti la Curia «rimase abbandonata» per Hülsen (Il Foro Romano, 1905) ed era ancora «sostanzialmente intatta» nel VI secolo per Augenti (1999). La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte ricostruttive, come nel modello della città in 3D; le statue sul frontone (sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce sono indicative; l'incendio e il cantiere sono disegni; della Curia di prima del 283 non si conosce la forma. L'altare raffigurato è generico. Le immagini sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
 function disegnaCuria(svg,S,W,H){
   var oriz=W/H>=1.15, pad=oriz?18:12, defs=el('defs',null,svg), fasi=CURIA.fasi;
   var T=[1400,5200,8600,12600,17600,22400,27400,31000,34400,41000,47000,51200,56800,61400], tFin=T[13]+6200;      // 14 quadri dal 26 novembre 2026: il secondo 357 e il 392-394 vengono da «L'altare della Vittoria»
@@ -2293,20 +2293,20 @@ function passi(p,x,y,w,voci,chiaro,cap){ var impila=cap||w/voci.length<150, out=
    finestra e poi racconta; 13, 18-19: Traiano e Sebastiano, trentacinque tribuni, «constatque vix tertiam evasisse exercitus partem. nec ulla annalibus praeter Cannensem pugnam ita ad
    internecionem res legitur gesta». Ammiano non dà numeri dei Romani, distanze né l'orientamento del campo: tutto il campo è uno schema, ed è detto nel disegno. */
 var ADRIANOPOLI={ titolo:"Adrianopoli", sotto:"9 agosto 378: l'esercito d'Oriente distrutto e l'imperatore ucciso, secondo Ammiano Marcellino",
-  fasi:[["376","I Goti Tervingi passano il Danubio con il permesso di Valente. Poco dopo passano anche i Greutungi, su zattere e senza permesso. Dove passarono, le fonti non lo dicono."],
+  fasi:[["376","I Tervingi, un gruppo di Goti, attraversano il Danubio con il permesso di Valente. Poco dopo attraversano il fiume anche i Greutungi, un altro gruppo di Goti, su zattere e senza permesso. Le fonti non precisano il punto del passaggio."],
     ["377","Affamati e maltrattati dai funzionari romani, i Goti si ribellano vicino a Marcianopoli e saccheggiano la Tracia."],
-    ["378","Valente marcia verso Adrianopoli. I Goti, da Cabile, vanno verso la stazione di Nice. Graziano, il nipote, scende il Danubio per venire in aiuto."],
+    ["378","Valente marcia verso Adrianopoli. I Goti si spostano da Cabile verso la stazione di Nice. Graziano, nipote di Valente, scende lungo il Danubio per aiutarlo."],
     ["378","Gli esploratori dicono a Valente che i Goti sono soltanto diecimila. Secondo Ammiano era un errore. Valente decide di attaccare senza aspettare Graziano."],
-    ["9 agosto","All'alba l'esercito parte in gran fretta. Bagagli, tesoro e insegne restano ad Adrianopoli. Dopo una lunga marcia su un terreno accidentato, all'ottava ora appaiono i carri dei Goti, disposti in un cerchio perfetto."],
-    ["9 agosto","La cavalleria dell'ala destra si schiera per prima; gran parte dei fanti aspetta dietro. L'ala sinistra arriva di corsa: molti cavalieri sono ancora sparsi lungo le strade."],
+    ["9 agosto","All'alba l'esercito parte in gran fretta. Bagagli, tesoro e insegne militari restano ad Adrianopoli. Dopo una lunga marcia su un terreno accidentato, all'ottava ora del giorno appaiono i carri dei Goti, disposti in un cerchio perfetto."],
+    ["9 agosto","La cavalleria dell'ala destra si schiera per prima; gran parte della fanteria attende alle sue spalle. L'ala sinistra arriva di corsa: molti cavalieri sono ancora sparsi lungo le strade."],
     ["9 agosto","I Goti chiedono la pace e prendono tempo. Accendono fuochi nella pianura. I Romani, affamati, soffrono il caldo e la sete."],
-    ["9 agosto","Ricomere sta per andare dai Goti come ostaggio, quando gli arcieri di Bacurio e Cassione attaccano troppo presto e si ritirano. Torna la cavalleria gota di Alateo e Safrace, con gli Alani: piomba sui Romani «come un fulmine»."],
-    ["9 agosto","L'ala sinistra arriva fino ai carri, ma il resto della cavalleria la lascia sola, ed è travolta. I fanti restano scoperti, così ammassati che a stento si poteva sguainare la spada o ritirare il braccio."],
+    ["9 agosto","Ricomere sta per raggiungere i Goti come ostaggio, quando gli arcieri di Bacurio e Cassione attaccano prematuramente e poi si ritirano. La cavalleria gota di Alateo e Safrace torna insieme agli Alani e piomba sui Romani «come un fulmine»."],
+    ["9 agosto","L'ala sinistra raggiunge i carri, ma il resto della cavalleria la lascia isolata: l'ala sinistra viene travolta. I fanti rimangono senza protezione, così ammassati che a stento riescono a sguainare la spada o a ritirare il braccio."],
     ["9 agosto","Per la polvere non si vede più il cielo; le frecce arrivano da ogni parte. Alla fine la linea romana si spezza e i soldati fuggono come possono. Una notte senza luna mette fine alla strage."],
     ["Ammiano","Come morì Valente? Secondo una versione, al calare del buio, fra i soldati semplici, fu colpito da una freccia. Ma nessuno disse di averlo visto, e il corpo non fu mai trovato."],
-    ["Altri dicono","Ferito, fu portato con pochi candidati, le guardie del corpo, ed eunuchi a una casa di campagna col secondo piano fortificato. Gli inseguitori trovarono le porte sprangate e dall'alto li colpivano con le frecce: ammucchiarono paglia e legna e bruciarono la casa con gli uomini dentro, senza sapere chi ci fosse. Un giovane candidato saltò da una finestra: preso, parlò; poi fuggì e tornò a raccontarlo."],
-    ["Il conto","Morirono anche i generali Traiano e Sebastiano e trentacinque tribuni. Secondo Ammiano si salvò appena un terzo dell'esercito: negli annali una disfatta così si legge solo per Canne."]],
-  fonte:"Ammiano Marcellino, Storie XXXI 4-13, nella traduzione inglese di Rolfe (LacusCurtius); i passi dei fanti ammassati e del terzo dell'esercito anche nel latino. Ammiano scrive a Roma verso il 390 e non assistette alla battaglia. La carta è quella della pagina: il punto in cui i Goti passarono il Danubio non è noto e le linee sono uno schema. Il campo di battaglia è un disegno schematico: Ammiano non dà distanze, numeri dei Romani né l'orientamento dello schieramento, e non dice da dove arrivasse la cavalleria di Alateo e Safrace. Le due morti di Valente sono le due versioni che riferisce Ammiano (XXXI 13, 12 e 13, 14-16). I soldati sono disegnati su immagini del IV secolo: le guardie del missorio di Teodosio, a capo scoperto, col collare, lo scudo ovale grande e la lancia, e gli elmi a cresta di Berkasovo e del Wertach. La casa, il tetto, quanti erano e come portarono Valente sono uno schema: Ammiano non lo dice." };
+    ["Altri dicono","Secondo un'altra versione, Valente, ferito, viene portato in una casa di campagna con il secondo piano fortificato, insieme ad alcuni candidati (guardie del corpo) ed eunuchi. Gli inseguitori trovano le porte sprangate e vengono bersagliati dalle frecce. Ammucchiano paglia e legna e incendiano la casa con gli uomini dentro, senza sapere chi vi si trovi. Una giovane guardia salta da una finestra: catturata, racconta l'accaduto, poi fugge e torna dai Romani."],
+    ["Le perdite","Muoiono anche i generali Traiano e Sebastiano e trentacinque tribuni, ufficiali dell'esercito. Secondo Ammiano si salva appena un terzo dei soldati: per Ammiano, negli annali di Roma solo la battaglia di Canne è paragonabile a una simile disfatta."]],
+  fonte:"Ammiano Marcellino, Storie XXXI 4-13, nella traduzione inglese di Rolfe (LacusCurtius); i passi sui fanti ammassati e sul terzo dell'esercito sono stati consultati anche in latino. Ammiano scrive a Roma verso il 390 e non fu testimone della battaglia. La carta è quella della pagina: il punto in cui i Goti passarono il Danubio non è noto e le linee sono uno schema. Il campo di battaglia è un disegno schematico: Ammiano non dà distanze, numeri dei Romani né l'orientamento dello schieramento, e non dice da dove arrivasse la cavalleria di Alateo e Safrace. Le due versioni della morte di Valente sono quelle che riferisce Ammiano (XXXI 13, 12 e 13, 14-16). I soldati sono disegnati sulla base di immagini del IV secolo: le guardie del missorio di Teodosio, a capo scoperto, col collare, lo scudo ovale grande e la lancia, e gli elmi a cresta di Berkasovo e del Wertach. La casa, il tetto, il numero delle persone e il modo in cui Valente fu trasportato sono rappresentati in modo schematico: Ammiano non precisa questi dettagli." };
 function disegnaAdrianopoli(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.citta) return;
   var oriz=W/H>=1.15, stretto=oriz&&W<700, pad=oriz?20:12, defs=el('defs',null,svg), i, j;
@@ -2327,7 +2327,7 @@ function disegnaAdrianopoli(svg,S,W,H){
   var DN=F.C('dnestr'), DU=F.C('durostoro'), MA=F.C('marcianopoli'), CB=F.C('cabile'), AD=F.C('adrianopoli'), CO=F.C('costantinopoli'); if(!DN||!DU||!MA||!CB||!AD||!CO) return;
   var tDa=tx(sA,MP([643,281])[0],MP([643,281])[1],'ig-ad-fiume','Danubio','middle'), tPE=tx(sA,MP([760,300])[0],MP([760,300])[1],'ig-ad-mare','Ponto Eusino','middle');
   var zona=el('g',{'class':'ig-f'},sA); el('ellipse',{cx:r1(DU[0]),cy:r1(DU[1]),rx:r1(16*F.k),ry:r1(5.5*F.k),'class':'ig-ad-zona'},zona);
-  var tZ=tx(zona,DU[0]+16*F.k+5,DU[1]+16,'ig-ad-zona-t','dove? non è detto','start');
+  var tZ=tx(zona,DU[0]+16*F.k+5,DU[1]+16,'ig-ad-zona-t','punto di passaggio ignoto','start'); if(DU[0]+16*F.k+5+largo(tZ)>mb[0]+mb[2]-6) tZ.textContent='passaggio ignoto';      // carta stretta: la versione corta, se no la scritta va su «Durostoro»
   var rT=rotta(sA,defs,[MP([723.4,221.6]),MP([716,252]),MP([703,280])],{c:'#3B2F26',nome:'Tervingi',dove:.45,dx:-8,an:'end'});
   var rGr=rotta(sA,defs,[MP([741,228]),MP([731,258]),MP([712,284])],{c:'#3B2F26',schema:true,nome:'Greutungi',dove:.4,dx:8,an:'start'});
   var rR=rotta(sA,defs,[MP([701,288]),MA,MP([700,312]),MP([693,316])],{c:'#3B2F26',nome:'i Goti in rivolta',dove:.62,dx:-9,an:'end'});
@@ -2336,7 +2336,7 @@ function disegnaAdrianopoli(svg,S,W,H){
   var rGz=rotta(sA,defs,[MP([601,262]),MP([618,264]),MP([630,262])],{c:'#9A2F2A',schema:true,nome:'Graziano',dove:.4,dy:-9});
   var sMA=segnoCarta(sA,'scontro',MA,.85), onda=el('circle',{cx:r1(AD[0]),cy:r1(AD[1]),r:9,'class':'ig-m-onda'},sA);
   var pDU=luogo(sA,DU,'Durostoro',8,-7,'start','tenue'), pMA=luogo(sA,MA,'Marcianopoli',13,4,'start'), pCB=luogo(sA,CB,'Cabile',-8,4,'end'), pAD=luogo(sA,AD,'Adrianopoli',-9,15,'end','grande roma'), pCO=luogo(sA,CO,'Costantinopoli',-6,17,'end');
-  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='le linee sono uno schema: le strade non sono scritte'; if(largo(avvA)>mb[2]-20) avvA.textContent='le linee sono uno schema';
+  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee indicative: percorsi ignoti'; if(largo(avvA)>mb[2]-20) avvA.textContent='le linee sono uno schema';
   /* il registro accanto: tre anni e il numero degli esploratori */
   var lb=oriz?[pad+4,pad,mb[0]-pad-34,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
   var REG=[{a:'376',n:'Il Danubio',s:'i Tervingi passano con il permesso; i Greutungi senza',t:T.a1},{a:'377',n:'La rivolta',s:'presso Marcianopoli; la Tracia è saccheggiata',t:T.a2},{a:'378',n:'Adrianopoli',s:'Valente non aspetta Graziano',t:T.a3}];
@@ -2459,7 +2459,7 @@ function disegnaAdrianopoli(svg,S,W,H){
     el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14,fill:primo?'url(#ig-ad-notte)':'url(#ig-ad-fiamme)','class':'ig-m-carta-fondo'},g);
     var cp=el('clipPath',{id:'ig-ad-cc'+tipo},defs); el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14},cp); var art=el('g',{'clip-path':'url(#ig-ad-cc'+tipo+')'},g);
     tx(g,x+16,y+26,'ig-m-c-tit',primo?'UNA VERSIONE':'ALTRI DICONO'); var so=tx(g,x+16,y+43,'ig-m-c-sot',primo?'Ammiano XXXI 13, 12':'Ammiano XXXI 13, 14-16');
-    var voci=primo?['fra i soldati semplici','una freccia, al buio','il corpo non si trovò']:['ferito, con pochi candidati ed eunuchi','porte sprangate: paglia, legna, fuoco','un giovane salta giù: racconterà'];
+    var voci=primo?['fra i soldati semplici','una freccia, al buio','il corpo non si trovò']:['ferito, con poche guardie ed eunuchi','porte sprangate: paglia, legna, fuoco','un giovane salta giù: racconterà'];
     var impila=(w-32)/voci.length<175, foot=impila?voci.length*20+16:36, ax=x+16, ay=y+54, aw=w-32, ah=h-54-foot;
     o.passi=passi(g,x+16,y+h-foot+(impila?14:20),w-32,voci,true,impila);
     var suolo=ay+ah*.84;
@@ -2503,7 +2503,7 @@ function disegnaAdrianopoli(svg,S,W,H){
       [0,hu2*.95].forEach(function(px){ guerriero(el('g',{transform:'translate('+r1(px)+',0)'},o.porto),hu2*.96,{elmo:false,braccio:'avanti'}); });
       guerriero(el('g',{'class':'ig-ad-valente',transform:'translate('+r1(hu2*1.2)+','+r1(-hu2*1.02)+') rotate(-90)'},o.porto),hu2,{cl:'porpora',mantello:true,elmo:false}); tx(o.porto,hu2*.45,-hu2*1.32,'ig-ad-c-et vis','Valente, ferito','middle');
       o.portoX=[ax+Math.max(aw*.04,56),hx+hw*.5-hu2*.55,suolo+2];
-      o.nota=el('text',{x:r1(x+w-16),y:r1(ay+16),'class':'ig-ad-c-nota','text-anchor':'end'},art); avvolgi(o.nota,'preso, poi fuggì e tornò dai Romani · casa, tetto, quanti e come: schema',Math.min(aw*.42,220),16); [].forEach.call(o.nota.childNodes,function(c){ c.setAttribute('x',r1(x+w-16)); });
+      o.nota=el('text',{x:r1(x+w-16),y:r1(ay+16),'class':'ig-ad-c-nota','text-anchor':'end'},art); avvolgi(o.nota,'catturato, poi fuggito tra i Romani · casa, tetto, numero di persone e trasporto sono schematici',Math.min(aw*.42,220),16); [].forEach.call(o.nota.childNodes,function(c){ c.setAttribute('x',r1(x+w-16)); });
     }
     return o;
   }
@@ -2525,7 +2525,7 @@ function disegnaAdrianopoli(svg,S,W,H){
   var cel=Math.min(gb[2]/cols,(gb[3]-bassoQ)/rows), hu3=cel*.8, gx=gb[0]+(gb[2]-cols*cel)/2, gy=gb[1]+(oriz?(gb[3]-rows*cel)/2:0), uomini=[];
   for(i=0;i<rows;i++) for(j=0;j<cols;j++){ var om2=omino(gD,hu3,'roma vis'); om2.setAttribute('transform','translate('+r1(gx+(j+.5)*cel)+','+r1(gy+(i+.92)*cel)+')'); uomini.push({o:om2,j:j}); }
   var sopr=Math.round(cols/3), filo=el('line',{x1:r1(gx+sopr*cel),x2:r1(gx+sopr*cel),y1:r1(gy-4),y2:r1(gy+rows*cel+4),'class':'ig-ad-filo'},gD);
-  var tF=tx(gD,gx,gy+rows*cel+18,'ig-m-schema','schema: la proporzione è di Ammiano, le figure non sono un numero','start'); if(largo(tF)>gb[2]) tF.textContent='schema: la proporzione, non un numero'; if(largo(tF)>gb[2]) tF.textContent='schema';
+  var tF=tx(gD,gx,gy+rows*cel+18,'ig-m-schema','le figure illustrano la proporzione di Ammiano, non il numero dei soldati','start'); if(largo(tF)>gb[2]) tF.textContent='schema: proporzione, non numero'; if(largo(tF)>gb[2]) tF.textContent='schema';
   if(!oriz) yC=gy+rows*cel+18+12+fC*.85;      // la nota «schema» sta a +18: 12 punti d'aria e l'altezza delle maiuscole
   cq.setAttribute('y',r1(yC));
   tx(gCa,oriz?tb[0]:pad,yC+(nc-1)*fC*1.1+fC,'ig-m-cita-chi','Ammiano XXXI 13, 19 · praeter Cannensem pugnam');
@@ -2619,21 +2619,21 @@ function orologio(par,x,y,w,tacche){ var g=el('g',{'class':'ig-ad-ora'},par), o=
    passi della tappa (PASSI_CARTA[451] in js/dati.js), come la voce di Prospero («stragi incalcolabili», «chiude l'opera nel 455») e la data di Giordane (verso il 551).
    Schemi, detti nel disegno: il luogo del campo, le linee della marcia, l'orientamento dello schieramento, le ali di Ostrogoti e Gepidi, distanze e numeri dei reparti, la forma del
    recinto e del rogo. */
-var CATALAUNICI={ titolo:"Campi Catalaunici", sotto:"451: Ezio, Teodorico e Attila nella battaglia raccontata da Giordane",
-  fasi:[["451","In primavera gli Unni di Attila lasciano la Pannonia e passano il Reno: le fonti non dicono dove. Alla vigilia di Pasqua Metz viene incendiata."],
-    ["451","Attila assedia Orléans. Ezio e Teodorico, re dei Visigoti, accorrono e liberano la città. Dentro ci sono gli Alani di Sangibano: secondo Giordane volevano consegnarla ad Attila."],
-    ["451","Attila si ritira verso est. Gli eserciti si incontrano nei Campi Catalaunici, «detti anche Mauriaci». Dove fossero di preciso, non si sa."],
-    ["Giordane","Prima della battaglia gli indovini di Attila annunciano una sconfitta per gli Unni, ma anche la morte del capo nemico. Attila attacca verso la nona ora, perché la notte lo aiuti se le cose vanno male."],
-    ["Lo schieramento","Sull'ala destra Teodorico con i Visigoti, sulla sinistra Ezio con i Romani. Al centro Sangibano con gli Alani, chiusi fra gli altri: di lui non ci si fidava."],
-    ["Lo schieramento","Di fronte, Attila al centro con i suoi Unni più forti. Alle ali i popoli sottomessi: gli Ostrogoti di Valamiro, Teodemiro e Videmiro, e i Gepidi del re Ardarico."],
-    ["La collina","Il campo sale verso una collina. Attila manda i suoi a prenderne la cima, ma Torismondo, figlio di Teodorico, ed Ezio arrivano prima e respingono gli Unni dall'alto."],
-    ["Teodorico","Il re Teodorico, mentre incita i suoi, cade da cavallo e muore calpestato. Altri dicono che lo uccise una lancia di Andagis, un Ostrogoto. Secondo i vecchi, il ruscello del campo si gonfiò di sangue."],
+var CATALAUNICI={ titolo:"Campi Catalaunici", sotto:"451: la battaglia tra gli eserciti di Ezio e Teodorico e quelli di Attila, secondo Giordane",
+  fasi:[["451","In primavera gli Unni di Attila lasciano la Pannonia e passano il Reno: le fonti non precisano dove. Alla vigilia di Pasqua Metz viene incendiata."],
+    ["451","Attila assedia Orléans. Ezio e Teodorico, re dei Visigoti, accorrono e liberano la città. All'interno si trovano gli Alani di Sangibano: secondo Giordane, volevano consegnare la città ad Attila."],
+    ["451","Attila si ritira verso est. Gli eserciti si incontrano nei Campi Catalaunici, «detti anche Mauriaci». Il luogo esatto della battaglia non è noto."],
+    ["Giordane","Secondo Giordane, prima della battaglia gli indovini di Attila predicono una sconfitta per gli Unni, ma anche la morte del comandante nemico. Attila attacca verso la nona ora del giorno, contando sul buio imminente in caso di sconfitta."],
+    ["Lo schieramento","Sull'ala destra si schiera Teodorico con i Visigoti, su quella sinistra Ezio con i Romani. Al centro si trovano Sangibano e gli Alani, circondati dagli alleati perché non ci si fida di lui."],
+    ["Lo schieramento","Sul fronte opposto, Attila occupa il centro con i suoi guerrieri unni più forti. Ai lati si schierano i popoli sottomessi: gli Ostrogoti di Valamiro, Teodemiro e Videmiro e i Gepidi del re Ardarico."],
+    ["La collina","Il terreno sale verso una collina. Attila manda i suoi uomini a occuparne la cima, ma Torismondo, figlio di Teodorico, ed Ezio arrivano prima e respingono gli Unni dall'alto."],
+    ["Teodorico","Mentre incita i suoi soldati, il re Teodorico cade da cavallo e muore calpestato. Secondo un'altra versione, viene ucciso da una lancia di Andagis, un Ostrogoto. Giordane riferisce anche un racconto dei vecchi, secondo cui il ruscello del campo si gonfiò di sangue."],
     ["La notte","I Visigoti si staccano dagli Alani e caricano gli Unni. Quasi uccidono Attila, che si chiude nel recinto dei suoi carri. Nel buio Torismondo finisce fra i carri nemici ed è ferito; Ezio passa la notte al riparo degli scudi."],
-    ["Il giorno dopo","Attila resta chiuso nel cerchio dei carri, fra squilli di tromba, «come un leone» stretto dalle lance. Goti e Romani decidono di prenderlo per fame; i suoi arcieri tengono lontano chi si avvicina."],
-    ["Si racconta","Si racconta che Attila preparò un rogo di selle di cavallo, per gettarsi tra le fiamme se i nemici fossero entrati: nessuno doveva prenderlo vivo. Il rogo resta spento: Goti e Romani decidono di stancarlo con l'assedio."],
-    ["Torismondo","I Visigoti trovano il corpo del re fra i cadaveri e lo portano via con i canti. Ezio consiglia a Torismondo di tornare a Tolosa a prendersi il regno: secondo Giordane temeva che, distrutti gli Unni, i Goti diventassero un pericolo per l'impero."],
-    ["I morti","Giordane scrive di 165.000 morti, più 15.000 Franchi e Gepidi uccisi la notte prima. È la cifra della fonte, scritta un secolo dopo, e non è credibile come conto. Prospero, che scriveva in quegli anni, parla solo di «stragi incalcolabili»."]],
-  fonte:"Giordane, Storia dei Goti 192-217, nel latino (The Latin Library); Gregorio di Tours, Storie II 7; Prospero d'Aquitania, Cronaca, anno 451, citato nella tappa. Giordane scrive verso il 551, un secolo dopo; Prospero chiude la sua cronaca nel 455. Il luogo della battaglia non è noto: la carta lo segna dove lo mette la tradizione, e le linee della marcia sono uno schema. Lo schieramento segue Giordane; l'orientamento del campo, le distanze e i reparti sono disegnati a schema, e su quale ala stessero Ostrogoti e Gepidi Giordane non è esplicito. Il ruscello di sangue è un racconto «dei vecchi», il rogo di selle un «si racconta»; i 165.000 morti sono la cifra di Giordane, non un conto credibile." };
+    ["Il giorno dopo","Attila resta al riparo nel cerchio dei carri, fra squilli di tromba, «come un leone» stretto dalle lance. Goti e Romani decidono di costringerlo alla resa con la fame; gli arcieri di Attila tengono lontano chi si avvicina."],
+    ["Si racconta","Si racconta che Attila preparò un rogo di selle di cavallo per gettarsi tra le fiamme se i nemici fossero entrati nel campo: non voleva essere preso vivo. Il rogo resta spento: Goti e Romani decidono di logorare il nemico con l'assedio."],
+    ["Torismondo","I Visigoti trovano il corpo del re fra i cadaveri e lo portano via intonando canti. Ezio consiglia a Torismondo di tornare a Tolosa per assicurarsi il trono: secondo Giordane, teme che i Goti, una volta distrutti gli Unni, possano diventare un pericolo per l'impero."],
+    ["I morti","Giordane scrive di 165.000 morti, oltre a 15.000 Franchi e Gepidi uccisi la notte precedente. Queste cifre, riportate un secolo dopo la battaglia, non sono attendibili come bilancio delle perdite. Prospero, che scriveva in quegli anni, parla solo di «stragi incalcolabili»."]],
+  fonte:"Giordane, Storia dei Goti 192-217, nel latino (The Latin Library); Gregorio di Tours, Storie II 7; Prospero d'Aquitania, Cronaca, anno 451, citato nella tappa. Giordane scrive verso il 551, un secolo dopo; Prospero chiude la sua cronaca nel 455. Il luogo della battaglia non è noto: la carta indica la posizione tradizionalmente attribuita allo scontro, e le linee della marcia sono uno schema. Lo schieramento segue Giordane; l'orientamento del campo, le distanze e i reparti sono disegnati a schema, e su quale ala stessero Ostrogoti e Gepidi Giordane non è esplicito. Il ruscello di sangue è un racconto «dei vecchi», il rogo di selle un «si racconta»; i 165.000 morti sono la cifra di Giordane, non un bilancio attendibile." };
 function disegnaCatalaunici(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.citta) return;
   var oriz=W/H>=1.15, stretto=oriz&&W<700, pad=oriz?20:12, defs=el('defs',null,svg), i, j;
@@ -2662,7 +2662,7 @@ function disegnaCatalaunici(svg,S,W,H){
   var dZ=F.k>=2?24:0, tZ1=tx(zonaC,CC[0]+6,CC[1]+9*F.k+16+dZ,'ig-ca-zona-n','Campi Catalaunici','middle'), tZ2=tx(zonaC,CC[0]+6,CC[1]+9*F.k+38+dZ,'ig-ad-zona-t','il luogo esatto non è noto','middle');      // più sotto quando c'è «si ritira», e la seconda riga più staccata (7 dicembre 2026)
   var sCC=segnoCarta(sA,'scontro',CC,.85);
   var pME=luogo(sA,ME,'Metz',9,4,'start'), pOR=luogo(sA,OR,'Orléans',-8,-7,'end'), pAR=luogo(sA,AR,'Arles',8,4,'start','tenue'), pTO=luogo(sA,TO,'Tolosa',F.k>=2?-8:7,F.k>=2?4:-6,F.k>=2?'end':'start','tenue'), pMZ=luogo(sA,MZ,'Magonza',8,-6,'start','tenue');
-  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='le linee sono uno schema: le strade non sono scritte'; if(largo(avvA)>mb[2]-20||F.k<2) avvA.textContent='le linee sono uno schema';
+  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee indicative: percorsi ignoti'; if(largo(avvA)>mb[2]-20||F.k<2) avvA.textContent='le linee sono uno schema';
   var lb=oriz?[pad+4,pad,mb[0]-pad-30,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
   var REG=[{n:'Metz',s:'incendiata alla vigilia di Pasqua',f:'passi della tappa',t:T.a1+2600,ic:'fuoco'},{n:'Orléans',s:'assediata, poi liberata da Ezio e Teodorico',f:'Gregorio di Tours II 7; Giordane 194-195',t:T.a2+1800,ic:'assedio'},
     {n:'Campi Catalaunici',s:'«detti anche Mauriaci»: dove, non si sa',f:'Giordane 192; Gregorio II 7',t:T.a3+2200,ic:'scontro'}];
@@ -2773,7 +2773,7 @@ function disegnaCatalaunici(svg,S,W,H){
   var yN=nb[1]+(oriz&&!stretto?Math.max(24,nb[3]*.16):22), fN=oriz&&!stretto?64:46;
   var tN0=tx(gD,nb[0],yN,'ig-m-testata','I MORTI, SECONDO GIORDANE'), cN=tx(gD,nb[0],yN+fN+4,'ig-ca-num','0'); cN.style.fontSize=fN+'px';
   var tN1=el('text',{x:r1(nb[0]),y:r1(yN+fN+30),'class':'ig-ad-conto-t ig-f'},gD); if(stretto) tN1.style.fontSize='15.5px'; var n1=avvolgi(tN1,'più 15.000 Franchi e Gepidi uccisi la notte prima',nb[2],stretto?17:20);
-  var bollo=el('g',{'class':'ig-ca-bollo'},gD), yb=yN+fN+30+n1*(stretto?17:20)+(stretto?10:18), bt=tx(bollo,nb[0]+10,yb+17,'ig-ca-bollo-t','CIFRA DELLA FONTE · NON CREDIBILE COME CONTO');
+  var bollo=el('g',{'class':'ig-ca-bollo'},gD), yb=yN+fN+30+n1*(stretto?17:20)+(stretto?10:18), bt=tx(bollo,nb[0]+10,yb+17,'ig-ca-bollo-t','CIFRA DELLA FONTE · NON ATTENDIBILE');
   if(largo(bt)>nb[2]-20){ bt.textContent='CIFRA DELLA FONTE'; } var bw3=largo(bt)+20; el('rect',{x:r1(nb[0]),y:r1(yb),width:r1(bw3),height:26,rx:4,'class':'ig-ca-bollo-r'},bollo).parentNode.insertBefore(bollo.lastChild,bollo.firstChild);
   var tN2=el('text',{x:r1(nb[0]),y:r1(yb+50),'class':'ig-ad-conto-n ig-f'},gD); avvolgi(tN2,'«clxv milia caesa referuntur»: «si dice» che ne siano caduti 165.000. Giordane scrive verso il 551, un secolo dopo.',nb[2],stretto?16:18); if(stretto) tN2.style.fontSize='12.5px';
   /* la linea del tempo: chi scrive, e quando */
@@ -2848,20 +2848,20 @@ function disegnaCatalaunici(svg,S,W,H){
    the noise caused by the wind and the roaring of the flames», le pertiche, i Vandali che speronano e affondano; 6, 22-24: Giovanni, Genzone, «that John would never come under the hands of dogs»;
    6, 25-26: Eraclio torna a casa, Marcelliano ucciso a tradimento, Basilisco supplice in Santa Sofia. Procopio non dà il numero delle navi. Schemi: le rotte (Procopio non le dice), la posizione
    delle navi, la direzione del vento, l'ordine in cui il fuoco passa da una nave all'altra. Che Mercurio sia presso Capo Bon è l'identificazione della carta della pagina (SCENE_CARTA[468]). */
-var CAPOBON={ titolo:"Capo Bon", sotto:"468: la grande flotta contro i Vandali e i brulotti di Genserico, secondo Procopio",
+var CAPOBON={ titolo:"Capo Bon", sotto:"468: la grande flotta romana contro i Vandali e le navi incendiarie di Genserico, secondo Procopio",
   fasi:[["468","Per punire i Vandali, l'imperatore d'Oriente Leone raccoglie navi da tutto il Mediterraneo orientale. Secondo Procopio, si diceva che l'esercito contasse circa centomila uomini."],
-    ["468","Si diceva anche che Leone avesse speso milletrecento «centenari», e invano. Sono cifre riferite da Procopio, che scrive circa ottant'anni dopo; quante fossero le navi, non lo dice."],
-    ["468","La guerra ha tre fronti. Marcelliano toglie la Sardegna ai Vandali. Eraclio, partito da Costantinopoli, sbarca a Tripoli, batte i Vandali e marcia a piedi verso Cartagine. Basilisco, cognato di Leone, guida la flotta."],
-    ["Mercurio","Basilisco getta l'ancora con tutta la flotta a Mercurio, un luogo che prende il nome da un antico tempio di Ermes, a non meno di 280 stadi da Cartagine."],
-    ["Mercurio","Secondo Procopio, se fosse andato subito su Cartagine l'avrebbe presa al primo assalto: Genserico aveva paura. Ma Basilisco esita, per viltà o per tradimento."],
-    ["Cinque giorni","Genserico arma i suoi e riempie le navi, ma ne tiene alcune vuote, le più veloci. Chiede a Basilisco cinque giorni di tregua. Si raccontava che gli avesse mandato anche molto oro, di nascosto."],
+    ["468","Si diceva anche che Leone avesse speso invano milletrecento «centenari», equivalenti a 130.000 libbre romane, secondo la nota alla traduzione di Dewing. Procopio riferisce queste cifre circa ottant'anni dopo i fatti, ma non precisa il numero delle navi."],
+    ["468","La guerra si combatte su tre fronti. Marcelliano riconquista la Sardegna. Eraclio, partito da Costantinopoli, sbarca a Tripoli, sconfigge i Vandali e marcia via terra verso Cartagine. Basilisco, cognato di Leone, guida la flotta."],
+    ["Mercurio","Basilisco ancora tutta la flotta a Mercurio, località che prende il nome da un antico tempio di Ermes, a non meno di 280 stadi (un'antica unità di lunghezza) da Cartagine."],
+    ["Mercurio","Secondo Procopio, se Basilisco avesse attaccato subito Cartagine, l'avrebbe conquistata al primo assalto: Genserico aveva paura. Basilisco invece esita, per viltà o per tradimento secondo il racconto dello storico."],
+    ["Cinque giorni","Genserico arma i suoi uomini e li imbarca sulle navi, ma lascia vuote alcune delle più veloci. Chiede a Basilisco cinque giorni di tregua. Si raccontava che gli avesse anche inviato di nascosto molto oro."],
     ["Cinque giorni","Basilisco accetta e resta fermo. Genserico aspetta il vento favorevole, e il vento arriva."],
     ["Il fuoco","I Vandali spiegano le vele e rimorchiano le barche vuote. Arrivati vicino, le incendiano e le lasciano andare, con le vele gonfie di vento, contro la flotta romana."],
-    ["Il fuoco","Le navi romane sono tante e vicine: il fuoco passa dall'una all'altra. Soldati e marinai gridano e respingono con le pertiche i brulotti e le loro stesse navi."],
+    ["Il fuoco","Le navi romane sono numerose e ravvicinate: il fuoco si propaga dall'una all'altra. Soldati e marinai gridano e cercano di allontanare con lunghe aste le navi incendiarie (i brulotti) e le proprie imbarcazioni."],
     ["Il fuoco","Intanto arrivano i Vandali: speronano, affondano, catturano chi tenta di fuggire e ne prendono le armi."],
-    ["Giovanni","Giovanni, un generale di Basilisco estraneo al tradimento, combatte sul ponte della sua nave. Quando sta per essere presa, si getta in mare con tutte le armi. Genzone, figlio di Genserico, gli promette salva la vita: Giovanni risponde che non cadrà mai «nelle mani dei cani»."],
-    ["Dopo","Basilisco torna a Costantinopoli e si rifugia supplice in Santa Sofia. Eraclio torna a casa; Marcelliano è ucciso a tradimento da un altro ufficiale. L'Occidente perde l'ultima occasione di riprendere l'Africa."]],
-  fonte:"Procopio, Guerre III 6, nella traduzione inglese di Dewing (LacusCurtius), con la sua nota sui centenari («130.000 libbre romane»). Procopio scrive a Costantinopoli verso il 550, circa ottant'anni dopo; l'esercito di centomila uomini e la spesa di milletrecento centenari sono cifre che riferisce come voci («si dice»), e il numero delle navi non lo dà. Non ci è giunto un racconto contemporaneo della sconfitta: Idazio registra soltanto la partenza della flotta. Le rotte sono uno schema: Procopio non dice la strada della flotta, di Eraclio e di Marcelliano. Che Mercurio sia presso Capo Bon è l'identificazione della carta di questa pagina. La disposizione delle navi, la direzione del vento e l'ordine in cui il fuoco passa da una nave all'altra sono disegni schematici." };
+    ["Giovanni","Giovanni, un generale di Basilisco estraneo al presunto tradimento, combatte sul ponte della sua nave. Quando questa sta per essere catturata, si getta in mare con tutte le armi. Genzone, figlio di Genserico, gli promette di risparmiargli la vita: Giovanni risponde che non cadrà mai «nelle mani dei cani»."],
+    ["Dopo","Basilisco torna a Costantinopoli e cerca rifugio nella basilica di Santa Sofia. Eraclio torna a casa; Marcelliano viene ucciso a tradimento da un altro ufficiale. L'Occidente perde l'ultima occasione di riconquistare l'Africa."]],
+  fonte:"Procopio, Guerre III 6, nella traduzione inglese di Dewing (LacusCurtius), con la sua nota sui centenari («130.000 libbre romane»). Procopio scrive a Costantinopoli verso il 550, circa ottant'anni dopo; l'esercito di centomila uomini e la spesa di milletrecento centenari sono cifre che riferisce come voci («si dice»), e non indica il numero delle navi. Non ci è giunto un racconto contemporaneo della sconfitta: Idazio registra soltanto la partenza della flotta. Le rotte sono indicative: Procopio non descrive i percorsi della flotta, di Eraclio e di Marcelliano. Che Mercurio sia presso Capo Bon è l'identificazione della carta di questa pagina. La disposizione delle navi, la direzione del vento e l'ordine in cui il fuoco passa da una nave all'altra sono disegni schematici." };
 function disegnaCapobon(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.citta) return;
   var oriz=W/H>=1.15, stretto=oriz&&W<700, pad=oriz?20:12, defs=el('defs',null,svg), i, j;
@@ -2885,7 +2885,7 @@ function disegnaCapobon(svg,S,W,H){
   var rE2=rotta(sA,defs,[[484,545],[462,545],[440,535],[425,515],[430,490],[432,474]].map(MP),{c:CO.era,nome:'a piedi',dove:.5,dx:8,an:'start'});
   var pCP=luogo(sA,CP,'Costantinopoli',-6,17,'end'), pCT=luogo(sA,CT,'Cartagine',2,-10,'middle','grande'), pTR=luogo(sA,TR,'Tripoli',9,13,'start'), pSA=luogo(sA,MP([416.7,388.5]),'Sardegna',9,4,'start','tenue');
   var mCB=el('g',{'class':'ig-f'},sA); el('circle',{cx:r1(CB[0]),cy:r1(CB[1]),r:9,'class':'ig-m-onda vis'},mCB);
-  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='le rotte sono uno schema: Procopio non le dice'; if(largo(avvA)>mb[2]-20) avvA.textContent='rotte: uno schema';
+  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='rotte indicative: Procopio non le descrive'; if(largo(avvA)>mb[2]-20) avvA.textContent='rotte: uno schema';
   var lb=oriz?[pad+4,pad,mb[0]-pad-30,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
   var gR=el('g',null,gA), largoR=lb[2]>=300&&lb[3]>=280, blocchi=[];
   function blocco(y,num,et,nota,t){ var g=el('g',{'class':'ig-ad-num'},el('g',{transform:'translate(0,'+r1(y)+')'},gR)), c=tx(g,lb[0],largoR?40:30,'ig-cb-num','0'); c.style.fontSize=(largoR?44:30)+'px';
@@ -2957,7 +2957,7 @@ function disegnaCapobon(svg,S,W,H){
   for(i=0;i<Math.min(4,rami.length);i++){ var bersaglio=rami[Math.floor((i+.5)*rami.length/Math.min(4,rami.length))], ov2=el('g',null,mare); naveAlto(ov2,Ln*1.05,'vandali vis'); assalti.push({o:ov2,b:bersaglio,da:[tv[0]+tv[2]*(oc?.2:.05)+i*6,bersaglio.p[1]+(i%2?-1:1)*Ln*.6]}); }
   var pertiche=[]; davanti.slice(0,6).forEach(function(f,ii){ var l=el('line',{x1:r1(f.p[0]-Ln*.2),y1:r1(f.p[1]),x2:r1(f.p[0]-Ln*.95),y2:r1(f.p[1]+(ii%2?-1:1)*Ln*.25),'class':'ig-cb-pertica'},mare); l.style.animationDelay=(-ii*.23).toFixed(2)+'s'; pertiche.push(l); });
   var ventoC=el('g',{'class':'ig-cb-vento'},mare); for(i=0;i<10;i++){ var vy=tv[1]+tv[3]*(.08+i*.09), vx=tv[0]+tv[2]*(.03+(i%3)*.08); var vl2=el('path',{d:'M'+r1(vx)+' '+r1(vy)+' q'+r1(tv[2]*.05)+' -6 '+r1(tv[2]*.1)+' 0 t'+r1(tv[2]*.08)+' 0','class':'ig-cb-vento-l'},ventoC); vl2.style.animationDelay=(-i*.3).toFixed(2)+'s'; }
-  var schC=tx(gC,tv[0]+tv[2]-12,tv[1]+tv[3]-10,'ig-m-schema chiaro','schema: navi e fuoco disegnati, non contati','end'); if(largo(schC)>tv[2]-24) schC.textContent='schema';
+  var schC=tx(gC,tv[0]+tv[2]-12,tv[1]+tv[3]-10,'ig-m-schema chiaro','schema: navi e incendi indicativi','end'); if(largo(schC)>tv[2]-24) schC.textContent='schema';
   var gQ=el('g',null,gC), qx=tv[0]+16, qw=oc?Math.min(tv[2]*.38,330):tv[2]-32, fqc=Math.max(15,Math.min(oc?21:18,qw/14));
   function scrittaC(q,chi,t){ var g=el('g',{'class':'ig-ca-scritta'},gQ), y=tv[1]+28, te=el('text',{x:r1(qx),y:r1(y),'class':'ig-ca-q'},g); te.style.fontSize=fqc+'px'; var n=avvolgi(te,q,qw,fqc*1.2);
     var bgh=(n-1)*fqc*1.2+fqc*.95+22; var bg=el('rect',{x:r1(qx-10),y:r1(y-fqc-6),width:r1(qw+20),height:r1(bgh+12),rx:10,'class':'ig-cb-q-fondo'},g); g.insertBefore(bg,te);
@@ -2971,7 +2971,7 @@ function disegnaCapobon(svg,S,W,H){
   var tbx=aff?[ib[0]+ib[2]+28,dv[1],dv[2]-ib[2]-28,dv[3]]:[dv[0],ib[1]+ib[3]+16,dv[2],dv[3]-ib[3]-16], gTq=el('g',{'class':'ig-ca-scritta'},gD), fqd=aff?Math.min(30,tbx[2]/11):Math.min(22,W/16);
   var tqd=el('text',{x:r1(tbx[0]),y:r1(tbx[1]+(aff?tbx[3]*.3:fqd)),'class':'ig-cb-giov'},gTq); tqd.style.fontSize=r1(fqd)+'px'; var nqd=avvolgi(tqd,'«Giovanni non cadrà mai nelle mani dei cani»',tbx[2],fqd*1.15);
   var ytq=+tqd.getAttribute('y')+(nqd-1)*fqd*1.15; tx(gTq,tbx[0],ytq+fqd*.9,'ig-m-cita-chi','Procopio, Guerre III 6, 24');
-  var tqn=el('text',{x:r1(tbx[0]),y:r1(ytq+fqd*.9+24),'class':'ig-cb-giov-n'},gTq); if(aff||tbx[3]>110) avvolgi(tqn,'Genzone, figlio di Genserico, gli aveva promesso salva la vita.',tbx[2],18);
+  var tqn=el('text',{x:r1(tbx[0]),y:r1(ytq+fqd*.9+24),'class':'ig-cb-giov-n'},gTq); if(aff||tbx[3]>110) avvolgi(tqn,'Genzone, figlio di Genserico, gli aveva promesso di risparmiargli la vita.',tbx[2],18);
 
   /* ---------- D2. come finisce ---------- */
   var gE=el('g',{'class':'ig-atto'},svg), eb=[pad+(oriz?10:0),pad,oriz?W*(stretto?.58:.46):W-2*pad,H-2*pad];
@@ -3050,20 +3050,20 @@ function disegnaCapobon(svg,S,W,H){
    giorni, non danni; la linea delle fonti mette ogni fonte all'anno in cui scrive secondo la pagina («verso», «intorno», «VI secolo»: le date sono approssimate).
    Lasciato fuori perché la pagina non lo dice: l'anno in cui scrive il continuatore di Marcellino Comes (è sulla linea senza data), quanto durò il saccheggio del 546, i numeri dei morti. */
 var SACCHI={ titolo:"I sacchi di Roma a confronto", sotto:"410, 455, 546: quanto durarono, che cosa fu preso, che cosa dicono le fonti",
-  fasi:[["Tre sacchi","Roma è presa e saccheggiata nel 410, nel 455 e nel 546. Qui i tre sacchi, uno accanto all'altro, con le stesse domande."],
+  fasi:[["Tre sacchi","Roma viene conquistata e saccheggiata nel 410, nel 455 e nel 546. Qui i tre saccheggi sono messi a confronto attraverso le stesse domande."],
     ["410","24 agosto 410: dopo due assedi falliti, i Goti di Alarico entrano da porta Salaria."],
-    ["455","Giugno 455: dopo l'assassinio di Valentiniano III, Genserico arriva dal mare con i Vandali. Papa Leone gli va incontro fuori dalle porte."],
-    ["546","17 dicembre 546: di notte il re goto Totila entra da porta Asinaria. Secondo Procopio, gliela aprono quattro soldati isauri della guardia."],
+    ["455","Giugno 455: dopo l'assassinio di Valentiniano III, Genserico arriva dal mare con i Vandali. Papa Leone gli va incontro fuori dalle mura."],
+    ["546","17 dicembre 546: di notte il re goto Totila entra da porta Asinaria. Secondo Procopio, quattro soldati isauri di guardia gli aprono la porta."],
     ["Quanto durò?","Per il 410 le fonti non concordano: tre giorni secondo Orosio, sei secondo Marcellino Comes."],
-    ["Quanto durò?","Nel 455 i Vandali cercano le ricchezze della città per quattordici giorni, dal 2 al 16 giugno."],
-    ["Quanto durò?","Del 546 colpisce un altro numero: secondo il cronista che continuò Marcellino Comes, Roma resta deserta per quaranta giorni o più."],
-    ["Che cosa?","410: bruciano le case vicino alla porta e la casa di Sallustio, forse anche la basilica Emilia. Chi si rifugia a San Pietro e a San Paolo è rispettato."],
-    ["Che cosa?","455: niente incendi, stragi o torture, lo ottiene papa Leone. Ma i Vandali portano via tutto: il bronzo del palazzo, metà del tetto dorato del tempio di Giove, migliaia di prigionieri."],
-    ["Che cosa?","546: Totila abbatte tratti delle mura, brucia una parte di Trastevere e porta via gli abitanti. Voleva bruciare anche i monumenti: una lettera di Belisario lo ferma."],
-    ["Le fonti","Chi lo racconta? Ogni linea va dal sacco all'anno in cui la fonte scrive: alcuni scrivono in quei mesi, altri più di un secolo dopo."],
-    ["Le fonti","Prospero scrive nei mesi del sacco del 455. Procopio, consigliere di Belisario, conosce il 546 da vicino, ma rielabora la lettera che riporta e forse esagera."],
-    ["Tre sacchi","Per il 410 le fonti divergono sulla durata. Il 455 è un saccheggio organizzato. Dopo il 546 la città è spopolata: è difficile però che ogni abitante se ne fosse andato."]],
-  fonte:"Tappe del 410, del 455 e del 546 di questa pagina, con le voci, i riquadri degli storici e della leggenda e le didascalie della città: Orosio VII 39, Marcellino Comes e il suo continuatore, Procopio (Guerre III 2, III 5, IV 9, VII 20 e 22, nella traduzione inglese di Dewing), Prospero d'Aquitania (Cronaca, 1375), Girolamo. Le piante usano mura, Tevere e porte del modello della città: il campo dei Goti del 410 non ha un luogo preciso, la strada dal mare del 455 e i tratti di mura abbattuti nel 546 sono schemi. Le durate non si confrontano alla pari: per il 546 il numero è quello dei giorni in cui la città sarebbe rimasta deserta, non la durata del saccheggio. Sulla linea delle fonti gli anni in cui scrivono sono approssimati, come li dà la pagina; per il continuatore di Marcellino la pagina non dice quando scrive." };
+    ["Quanto durò?","Nel 455 i Vandali saccheggiano la città per quattordici giorni, dal 2 al 16 giugno."],
+    ["Quanto durò?","Per il 546 abbiamo un dato diverso: secondo il cronista che proseguì l'opera di Marcellino Comes, Roma rimane deserta per quaranta giorni o più."],
+    ["Che cosa accadde?","410: bruciano le case vicino alla porta e l'abitazione dello storico Sallustio, forse anche la basilica Emilia. Chi si rifugia a San Pietro e a San Paolo viene risparmiato."],
+    ["Che cosa accadde?","455: papa Leone ottiene che non ci siano incendi, stragi o torture. Ma i Vandali sottraggono enormi ricchezze: il bronzo del palazzo, metà del tetto dorato del tempio di Giove. Deportano inoltre migliaia di prigionieri."],
+    ["Che cosa accadde?","546: Totila abbatte tratti delle mura, incendia una parte di Trastevere e fa allontanare gli abitanti. Vorrebbe distruggere anche i monumenti, ma una lettera di Belisario lo convince a rinunciare."],
+    ["Le fonti","Chi lo racconta? Ogni linea collega l'anno del saccheggio all'epoca in cui scrive il suo narratore: alcuni autori scrivono negli stessi mesi, altri più di un secolo dopo."],
+    ["Le fonti","Prospero scrive nei mesi del saccheggio del 455. Procopio, consigliere di Belisario, conosce da vicino gli eventi del 546, ma rielabora il testo della lettera che riporta e forse esagera."],
+    ["Tre sacchi","Per il 410 le fonti non concordano sulla durata. Nel 455 il saccheggio è organizzato. Dopo il 546 la città si spopola: è improbabile, però, che tutti gli abitanti se ne siano andati."]],
+  fonte:"Tappe del 410, del 455 e del 546 di questa pagina, con le voci, i riquadri degli storici e della leggenda e le didascalie della città: Orosio VII 39, Marcellino Comes e il suo continuatore, Procopio (Guerre III 2, III 5, IV 9, VII 20 e 22, nella traduzione inglese di Dewing), Prospero d'Aquitania (Cronaca, 1375), Girolamo. Le piante usano mura, Tevere e porte del modello della città: il campo dei Goti del 410 non ha un luogo preciso, la strada dal mare del 455 e i tratti di mura abbattuti nel 546 sono schemi. Le durate non sono direttamente confrontabili: per il 546 il numero è quello dei giorni in cui la città sarebbe rimasta deserta, non la durata del saccheggio. Nella cronologia delle fonti, gli anni di composizione delle opere sono approssimativi e riprendono quelli della pagina. Per il continuatore di Marcellino non è indicata una data." };
 function disegnaSacchi(svg,S,W,H){
   var TP=window.RM_TOPO; if(!TP||!TP.porte||!TP.mura) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, righe=!oriz, pad=oriz?16:10, gap=oriz?(piccolo?8:16):8, defs=el('defs',null,svg), fasi=SACCHI.fasi, i;
@@ -3114,7 +3114,7 @@ function disegnaSacchi(svg,S,W,H){
     var f1=fuoco(P.s,B([-125,40])), f2=fuoco(P.s,B([-112,62])), nT=nome(P.s,B([-125,40]),'Trastevere',-14,-6,'end');
     var br=el('g',{'class':'ig-sc-brecce'},P.s); var n=TP.mura.length; [Math.floor(n*.12),Math.floor(n*.38),Math.floor(n*.63)].forEach(function(j){ var a=B(TP.mura[j]), b=B(TP.mura[(j+3)%n]); el('path',{d:'M'+xy(a)+' L'+xy(b),'class':'ig-sc-breccia'},br); });
     mC.push({g:[f1,f2,nT,br],k:2}); })();
-  var avvB=null; if(PI_[2].h>70){ var b2=SC[2].corpo; avvB=tx(SC[2].g,b2[0]+b2[2],b2[1]+PI_[2].h+(righe?-2:10),'ig-m-schema ig-f','tratti abbattuti: dove, uno schema','end'); if(largo(avvB)>b2[2]) avvB.textContent='brecce: schema'; }
+  var avvB=null; if(PI_[2].h>70){ var b2=SC[2].corpo; avvB=tx(SC[2].g,b2[0]+b2[2],b2[1]+PI_[2].h+(righe?-2:10),'ig-m-schema ig-f','tratti abbattuti: posizione indicativa','end'); if(largo(avvB)>b2[2]) avvB.textContent='brecce: schema'; }
   /* quanto durò: i quadratini dei giorni, uno per giorno */
   function areaSotto(q){ var c=q.corpo; return righe?c:[c[0],c[1]+q.pianta.h+(oriz?14:8),c[2],c[3]-q.pianta.h-(oriz?14:8)]; }
   var DUR=[{n:6,piene:3,num:'3 o 6',et:'giorni',nota:'3 secondo Orosio, 6 secondo Marcellino Comes',corta:'Orosio 3, Marcellino Comes 6'},{n:14,piene:14,num:'14',et:'giorni',nota:'dal 2 al 16 giugno, secondo Prospero',corta:'dal 2 al 16 giugno'},{n:40,piene:0,num:'40',et:'giorni o più',nota:'la città deserta: non è la durata del saccheggio',corta:'città deserta: non la durata del sacco'}];
@@ -3213,21 +3213,21 @@ function disegnaSacchi(svg,S,W,H){
    svuota e torna. Che la Iovia sia la Marcia è l'ipotesi del modello (dal 27 novembre 2026, come js/mura.js; prima era l'Antoniniano): è detto. Lasciato fuori perché la pagina non lo dice: che cosa fecero i Romani agli
    sbocchi degli acquedotti, quali acquedotti funzionassero fra il 538 e il 776, i nomi degli altri condotti. Le cifre (undici, quattordici per Procopio, diciannove coi rami) vengono dalla scheda degli acquedotti, messa d'accordo il 23 novembre 2026. */
 var ACQUEDOTTI={ titolo:"Gli acquedotti, tagliati e riparati", sotto:"537: i Goti fermano l'acqua di Roma. Verso il 776 papa Adriano I ne fa riparare quattro",      // titolo per le due tappe, 537 e 780 (24 novembre 2026)
-  fasi:[["Prima","Gli acquedotti portano a Roma l'acqua per le terme, le fontane e i mulini. I grandi acquedotti sono undici; con i rami, un catalogo del IV secolo arriva a diciannove. Procopio ne conta quattordici."],
+  fasi:[["Prima","Gli acquedotti portano a Roma l'acqua per le terme, le fontane e i mulini. I grandi acquedotti sono undici; un catalogo del IV secolo ne elenca diciannove contando anche le diramazioni. Procopio ne conta quattordici."],
     ["493","Il re goto Teodorico, che governa l'Italia, vieta di deviare l'acqua degli acquedotti."],
     ["Marzo 537","Il re goto Vitige assedia Roma, difesa da Belisario. I Goti allestiscono sette accampamenti: sei davanti alle porte fra il nord e l'est, uno oltre il Tevere."],
     ["537","I Goti tagliano tutti gli acquedotti che riforniscono la città."],
     ["537","Senz'acqua, le grandi terme non possono più funzionare. Anche le fontane dipendono dagli acquedotti."],
-    ["537","Si fermano i mulini del Gianicolo: era l'acqua dell'acquedotto a far girare le macine del grano."],
-    ["Belisario","Per continuare a macinare, Belisario fa ormeggiare sul Tevere coppie di barche, subito a valle di un ponte. Fra le due barche, la corrente fa girare una ruota collegata alla macina."],
+    ["537","Si fermano i mulini del Gianicolo: l'acqua dell'acquedotto forniva la forza necessaria a far girare le macine del grano."],
+    ["Belisario","Per continuare a macinare il grano, Belisario fa ormeggiare sul Tevere coppie di barche, subito dopo un ponte nel senso della corrente. Tra le due barche, la corrente aziona una ruota collegata alla macina."],
     ["Marzo 538","L'assedio dura un anno e nove giorni."],
-    ["554","Con la Prammatica Sanzione, Giustiniano conferma i fondi per riparare gli acquedotti. La legge però non dice se i lavori furono fatti."],
+    ["554","Con la Prammatica Sanzione, un provvedimento imperiale, Giustiniano conferma i fondi per riparare gli acquedotti. La legge non dice però se i lavori siano stati eseguiti."],
     ["602","Nel gennaio 602 papa Gregorio Magno scrive che gli acquedotti sono così trascurati da rischiare di andare in rovina del tutto."],
-    ["verso il 776","Papa Adriano I fa riparare quattro acquedotti. L'anno è una stima degli studiosi: la fonte non lo dice."],
-    ["verso il 776","La Sabbatina, l'antica Traiana, era interrotta da vent'anni e aveva cento arcate crollate. Riparata, porta di nuovo l'acqua a San Pietro e ai mulini del Gianicolo."],
-    ["verso il 776","La Claudia riporta l'acqua al Laterano. La Vergine torna a dissetare quasi tutta la città. Riprende anche la Iovia: per alcuni studiosi è la Marcia stessa, per altri un suo ramo."],
-    ["Dopo","Le grandi terme invece restano chiuse: nel VI e nel VII secolo, in alcune si seppelliscono i morti. I mulini sulle barche resteranno sul Tevere fino al 1870."]],
-  fonte:"Tappe del 493, del 537 e del 780 e intermezzo «La città» di questa pagina; schede degli acquedotti, dei mulini, della Meta Sudans e delle terme; Procopio, Guerre V 19 (i quattordici acquedotti, i mulini sulle barche); Prammatica Sanzione, capitolo 25; Gregorio Magno, Registro XII, 6; Liber Pontificalis, vita di Adriano I. Quanti fossero gli acquedotti: undici i grandi; diciannove con i rami, in un catalogo del IV secolo; quattordici per Procopio, nel 537: il perché, le fonti lette non lo spiegano. La pianta è quella del modello della città: i tracciati degli acquedotti e le loro quote sono una ricostruzione, i punti in cui i Goti li tagliarono non sono noti (i tagli sono segnati fuori dalle mura come schema), e così le posizioni dei sette campi. Che la Iovia sia la Marcia è l'ipotesi seguita dal modello, come nella città in 3D; altri studiosi la riconoscono nel ramo costruito da Caracalla per le sue terme. I mulini sulle barche sono disegnati come li descrive Procopio: numero, forma e posizione precisa sono ipotesi. Gli anni dei restauri di Adriano I sono una stima." };
+    ["verso il 776","Papa Adriano I fa riparare quattro acquedotti. L'anno è stimato dagli studiosi: la fonte non indica una data precisa."],
+    ["verso il 776","La Sabbatina, l'antico acquedotto Traiano, era interrotta da vent'anni e aveva cento arcate crollate. Dopo la riparazione, l'acqua torna a San Pietro e ai mulini del Gianicolo."],
+    ["verso il 776","L'acquedotto Claudio torna a rifornire il Laterano. L'acqua Vergine serve di nuovo quasi tutta la città. Viene ripristinata anche la Iovia: alcuni studiosi la identificano con l'acquedotto Marcio, altri con una sua diramazione."],
+    ["Dopo","Le grandi terme, invece, restano chiuse: nel VI e nel VII secolo alcune vengono usate anche per seppellire i morti. I mulini sulle barche resteranno sul Tevere fino al 1870."]],
+  fonte:"Tappe del 493, del 537 e del 780 e intermezzo «La città» di questa pagina; schede degli acquedotti, dei mulini, della Meta Sudans e delle terme; Procopio, Guerre V 19 (i quattordici acquedotti, i mulini sulle barche); Prammatica Sanzione, capitolo 25; Gregorio Magno, Registro XII, 6; Liber Pontificalis, vita di Adriano I. Il numero degli acquedotti varia secondo il criterio di conteggio: undici grandi acquedotti, diciannove includendo le diramazioni in un catalogo del IV secolo, quattordici secondo Procopio nel 537. Le fonti consultate non spiegano il dato di Procopio. La pianta è quella del modello della città: i percorsi degli acquedotti e le loro altezze sono una ricostruzione, i punti in cui i Goti li tagliarono non sono noti (i tagli sono segnati fuori dalle mura come schema), come non sono note le posizioni esatte dei sette accampamenti. Che la Iovia sia la Marcia è l'ipotesi seguita dal modello, come nella città in 3D; altri studiosi la riconoscono nel ramo costruito da Caracalla per le sue terme. I mulini sulle barche sono disegnati come li descrive Procopio: numero, forma e posizione precisa sono ipotesi. Gli anni dei restauri di Adriano I sono una stima." };
 function disegnaAcquedotti(svg,S,W,H){
   var TP=window.RM_TOPO; if(!TP||!TP.mura||!TP.quote) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, pad=oriz?16:10, defs=el('defs',null,svg), fasi=ACQUEDOTTI.fasi, i;
@@ -3313,7 +3313,7 @@ function disegnaAcquedotti(svg,S,W,H){
       [-19,5].forEach(function(x){ el('rect',{x:x,y:y-4.5,width:12,height:9,rx:1.2,'class':'ig-aq-v-casa'},g); }); });      // due mulini per barca
     var rv=el('g',{'class':'ig-aq-v-ruota x'},g); el('rect',{x:-8,y:-5,width:16,height:10,rx:1.5,'class':'ig-aq-v-ruota-o'},rv); for(var q2=-6.75;q2<=6.75;q2+=4.5) el('line',{x1:q2,x2:q2,y1:-5,y2:5,'class':'ig-aq-v-pala'},rv); rv.style.animationDelay=(-j*.3)+'s';
     el('line',{x1:0,x2:0,y1:-14,y2:14,'class':'ig-aq-v-asse'},g); coppie.push(g); });
-  var vt=tx(gV,vb[0]+8,vb[1]+vb[3]-rvH*.3,'ig-aq-v-t','','start'); adatta(vt,'funi, barche, mulini, ruota e catena da Procopio; numero e misure: ipotesi',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero e forma: ipotesi',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero: ipotesi',vb[2]-16,{righe:1,min:12});
+  var vt=tx(gV,vb[0]+8,vb[1]+vb[3]-rvH*.3,'ig-aq-v-t','','start'); adatta(vt,'funi, barche, mulini, ruota e catena descritti da Procopio; numero e misure ipotetici',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero e forma: ipotesi',vb[2]-16,{righe:1,min:12}); if(largo(vt)>vb[2]-16) adatta(vt,'numero: ipotesi',vb[2]-16,{righe:1,min:12});
   el('rect',{x:r1(vb[0]),y:r1(vb[1]),width:r1(vb[2]),height:r1(vb[3]),rx:10,'class':'ig-aq-v-cornice'},gV);
   var vtitF=el('rect',{rx:8,'class':'ig-aq-v-tit-f'},gV), vtit=tx(gV,vb[0]+10,vb[1]-9,'ig-aq-v-tit','I mulini sulle barche di Belisario');
   if(largo(vtit)>vb[2]) vtit.textContent='Mulini sulle barche'; nelRiquadro(vtit,mb,8);
@@ -3339,7 +3339,7 @@ function disegnaAcquedotti(svg,S,W,H){
   var cit14=null; if(oriz&&!piccolo&&cb[1]+cb[3]-yLP>60){ var g14=el('g',{'class':'ig-ad-num'},gC), cw3=cb[2]/3, fsN=Math.min(36,cw3*.36), yE=yLP+fsN*.85+15, hMax=0, fondo=cb[1]+cb[3];
     [['11','grandi acquedotti'],['19','con i rami, catalogo del IV secolo'],['14','secondo Procopio, nel 537']].forEach(function(c,j){ var x=cb[0]+j*cw3, n=tx(g14,x,yLP+fsN*.85,'ig-aq-num',c[0]); n.style.fontSize=r1(fsN)+'px';
       var e=el('text',{x:r1(x),y:r1(yE),'class':'ig-aq-num-t'},g14); hMax=Math.max(hMax,avvolgi(e,c[1],cw3-12,13.5)); });
-    var nota=el('text',{x:r1(cb[0]),y:r1(yE+(hMax-1)*13.5+22),'class':'ig-aq-num-n'},g14), nN=avvolgi(nota,'Perché Procopio ne conti quattordici, le fonti lette non lo spiegano.',cb[2],16);
+    var nota=el('text',{x:r1(cb[0]),y:r1(yE+(hMax-1)*13.5+22),'class':'ig-aq-num-n'},g14), nN=avvolgi(nota,'Le fonti consultate non spiegano perché Procopio conti quattordici acquedotti.',cb[2],16);
     if(yE+(hMax-1)*13.5+22+(nN-1)*16+4>fondo) nota.remove();      // senza posto, la nota resta nelle avvertenze
     if(yE+(hMax-1)*13.5+4>fondo) g14.remove(); else cit14=g14; }
   function stato(ii,t){ var c=ii>=3&&!(ii===3&&t<T[3]+2400);
@@ -3394,22 +3394,22 @@ function disegnaAcquedotti(svg,S,W,H){
    Schemi, detti nel disegno: le posizioni dei popoli (della carta della pagina), le rotte (la strada dei Vandali è quella della carta: le fonti danno le tappe, non il percorso), i nomi
    dell'elenco di Girolamo sparsi sulla Gallia (Girolamo non dice dove), la freccia delle truppe richiamate in Italia, l'inizio incerto dei regni. Lasciato fuori perché la pagina non lo
    dice: la fine del regno dei Burgundi (la riga sfuma con un punto di domanda), i numeri degli altri popoli, i luoghi precisi dei passaggi del Reno e del Danubio. */
-var BARBARI={ titolo:"I barbari", sotto:"Chi erano, da dove venivano, dove finirono: il Reno del 406 al centro",
-  fasi:[["Fuori","Nel 235, sulla carta di questa pagina, Goti, Vandali, Franchi, Alamanni, Sassoni e altri popoli vivono fuori dai confini, oltre il Reno e il Danubio. Le posizioni sono indicative."],
+var BARBARI={ titolo:"I barbari", sotto:"Chi erano, da dove venivano e quali regni fondarono: il passaggio del Reno nel 406",
+  fasi:[["Fuori dall'impero","Nel 235, sulla carta di questa pagina, Goti, Vandali, Franchi, Alamanni, Sassoni e altri popoli vivono fuori dai confini, oltre il Reno e il Danubio. Le posizioni sono indicative."],
     ["376","Con il permesso dell'imperatore Valente, un gruppo di Goti passa il Danubio. Da est arrivano gli Unni: per Ammiano sono «il seme e l'origine» della rovina."],
     ["31 dicembre 406","La notte del 31 dicembre 406 Vandali, Alani e Svevi passano il Reno. Alcuni studiosi collocano il passaggio un anno prima."],
-    ["406","Girolamo, da Betlemme, elenca i popoli che devastano le Gallie e racconta che Magonza è stata presa e distrutta. Il lungo elenco serve anche a rendere più drammatico il racconto."],
-    ["Perché?","Nessun testimone dell'epoca dice che fuggissero dagli Unni, che nel 406 erano ancora lontani dal Reno. Peter Heather pensa però che sia stata l'avanzata degli Unni a spingerli."],
+    ["406","Girolamo, da Betlemme, elenca i popoli che devastano le province della Gallia e racconta che Magonza è stata conquistata e distrutta. Il lungo elenco serve anche a rendere più drammatico il racconto."],
+    ["Perché?","Nessuna testimonianza dell'epoca afferma che questi popoli fuggissero dagli Unni, ancora lontani dal Reno nel 406. Lo storico Peter Heather ritiene però che sia stata proprio l'avanzata degli Unni a spingerli verso l'impero."],
     ["Perché?","Guy Halsall, Walter Goffart e Michael Kulikowski danno più peso alla debolezza delle difese sul Reno: molte truppe di frontiera erano state richiamate in Italia."],
     ["409-455","Nel 409 Vandali, Alani e Svevi passano i Pirenei. Nel 429 i Vandali di Genserico attraversano lo stretto di Gibilterra; nel 439 prendono Cartagine, e nel 455 saccheggiano Roma."],
-    ["I regni","Dove finiscono? Molti di questi popoli fondano regni dentro l'antico impero: alcuni durano pochi decenni, altri secoli."],
-    ["I regni","I Vandali cedono a Belisario nel 534, i Goti d'Italia nel 552. I Visigoti sono sconfitti dagli eserciti del califfato nel 711; il regno longobardo passa a Carlo Magno nel 774."],
+    ["I regni","Molti di questi popoli fondano regni nei territori dell'antico impero romano: alcuni durano pochi decenni, altri secoli."],
+    ["I regni","Il regno dei Vandali cade nel 534, sconfitto da Belisario; quello dei Goti d'Italia nel 552. I Visigoti vengono sconfitti dagli eserciti del califfato nel 711; il regno longobardo passa a Carlo Magno nel 774."],
     ["Quanti?","Quanti Vandali attraversarono il mare nel 429? Vittore di Vita parla di 80.000 persone, con le famiglie al seguito. La cifra è discussa."],
-    ["Quanti?","Procopio offre una spiegazione: Genserico aveva diviso il suo popolo in ottanta compagnie e aveva dato a ogni capo il titolo di comandante «di mille», per far sembrare l'esercito più grande."],
+    ["Quanti?","Procopio offre una spiegazione: Genserico aveva diviso il suo popolo in ottanta compagnie e attribuito a ogni capo il titolo di comandante «di mille», per far apparire l'esercito più numeroso."],
     ["Quanti?","Lo storico Peter Heather stima fra 15.000 e 20.000 combattenti, più le famiglie. Altri storici propongono cifre più basse."],
-    ["I patti","Anche gli accordi con Roma cambiavano da un gruppo all'altro: c'erano i federati, legati da un trattato, i laeti, che si stabilivano nell'impero e dovevano servire nell'esercito, e chi entrava direttamente nell'esercito romano."],
-    ["I patti","Che cosa ricevevano? In Africa i Vandali ottennero terre. Per i federati Walter Goffart ipotizza invece una parte delle imposte riscosse nelle province: le fonti si prestano a più letture."]],
-  fonte:"Intermezzo «I barbari» e tappe del 376-378, 406, 409, 418, 429, 439, 451, 455, 493, 507, 534, 552, 568, 711, 780 e 843 di questa pagina, con la voce di Girolamo (lettera 123) e i riquadri degli storici. La carta è quella della pagina: le posizioni dei popoli e le loro rotte sono indicative, i punti dei passaggi del Reno e del Danubio non sono noti, e la strada dei Vandali unisce le tappe date dalle fonti. I nomi dell'elenco di Girolamo sono sparsi sulla Gallia senza un luogo: Girolamo non dice dove fossero. La freccia delle truppe richiamate in Italia è uno schema. Nelle righe dei regni gli anni d'inizio sono spesso incerti (per gli Angli e i Sassoni la data è discussa); della fine del regno dei Burgundi questa pagina non parla. Le cifre dei Vandali non si confrontano alla pari: Vittore di Vita conta persone, Heather combattenti." };
+    ["I patti","Gli accordi con Roma variavano da un gruppo all'altro: i federati erano alleati legati da un trattato; i laeti potevano insediarsi nell'impero in cambio dell'obbligo di prestare servizio militare; altri entravano direttamente nell'esercito romano."],
+    ["I patti","Che cosa ricevevano in cambio? In Africa i Vandali ottennero terre. Per i federati, invece, Walter Goffart ipotizza che ricevessero una parte delle imposte riscosse nelle province: le fonti si prestano a più interpretazioni."]],
+  fonte:"Intermezzo «I barbari» e tappe del 376-378, 406, 409, 418, 429, 439, 451, 455, 493, 507, 534, 552, 568, 711, 780 e 843 di questa pagina, con la voce di Girolamo (lettera 123) e i riquadri degli storici. La carta è quella della pagina: le posizioni dei popoli e le loro rotte sono indicative, i punti di attraversamento del Reno e del Danubio non sono noti, e il percorso dei Vandali collega i luoghi citati dalle fonti. I nomi dell'elenco di Girolamo sono distribuiti sulla Gallia senza indicare posizioni precise, perché l'autore non le specifica. La freccia delle truppe richiamate in Italia è uno schema. Nelle righe dei regni gli anni d'inizio sono spesso incerti (per gli Angli e i Sassoni la data è discussa); della fine del regno dei Burgundi questa pagina non parla. Le cifre dei Vandali non sono direttamente confrontabili: Vittore di Vita conta tutte le persone, Heather i soli combattenti." };
 function disegnaBarbari(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.popoli||!G.citta) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, pad=oriz?16:10, defs=el('defs',null,svg), fasi=BARBARI.fasi, i;
@@ -3625,20 +3625,20 @@ function disegnaBarbari(svg,S,W,H){
    Schemi, detti nel disegno e nelle avvertenze: le linee della marcia, il luogo e l'orientamento del campo, le distanze, le figure e i loro colori (quelli della carta), le tende, le
    frecce delle ondate. Fredegario dice che Carlo «rovesciò le tende»; la Cronaca del 754 le fa trovare in piedi e vuote all'alba: il campo segue la Cronaca. Narbona e la Cerdagna non
    sono fra i luoghi della carta: sono proiettate qui con la stessa proiezione (cono conforme di src/mappa/genera.mjs) e andrebbero aggiunte a CITTA. */
-var POITIERS={ titolo:"Poitiers", sotto:"732 o 733: i Franchi di Carlo fermano Abd al-Rahman fra Tours e Poitiers, secondo la Cronaca del 754 e la fonte franca",
-  fasi:[["Verso il 731","Eudo, duca d'Aquitania, ha dato la figlia in sposa a Munnuza, un capo berbero in rivolta, per tenere lontani gli Arabi. Abd al-Rahman, il governatore arabo della Spagna, lo assedia in Cerdagna. Munnuza si getta da una rupe; la figlia di Eudo è mandata al califfo, oltre il mare."],
-    ["732 o 733","Abd al-Rahman passa i monti dei Vasconi, cioè i Pirenei, ed entra nelle terre dei Franchi. Una cronaca più tarda dice che passò per Pamplona."],
-    ["732 o 733","Oltre la Garonna e la Dordogna sconfigge Eudo, che fugge. «Solo Dio conosce il numero dei morti», scrive la Cronaca del 754. Secondo la fonte franca, a Bordeaux bruciano le chiese."],
-    ["732 o 733","Secondo la fonte franca, gli Arabi arrivano fino a Poitiers e bruciano la basilica di Sant'Ilario. La meta è Tours: vogliono saccheggiarne la chiesa, la casa di san Martino."],
-    ["732 o 733","Gli si para davanti Carlo, capo dei Franchi dell'Austrasia, «guerriero fin da giovane». Secondo la Cronaca del 754 lo aveva avvertito Eudo. La fonte franca, scritta dalla parte di Carlo, dice il contrario: Eudo avrebbe chiamato gli Arabi contro di lui."],
-    ["Sette giorni","Per quasi sette giorni i due eserciti si logorano a vicenda, senza schierarsi. Dove fossero di preciso, le fonti non lo dicono."],
-    ["Il muro","Poi si schierano e combattono duramente. I popoli del nord, scrive la Cronaca, restano fermi «come un muro», stretti «come il ghiaccio». Gli Arabi cadono sotto le loro spade."],
-    ["Il re","Gli uomini dell'Austrasia, «forti di membra e con la mano di ferro», trovano il re e lo uccidono. La fonte franca lo chiama Abdirama e dà la vittoria all'aiuto di Cristo."],
-    ["La notte","La notte divide i combattenti. I Franchi vedono l'accampamento immenso e si tengono pronti per il giorno dopo. Ma nella notte gli Arabi se ne vanno, in silenzio, in file strette."],
+var POITIERS={ titolo:"Poitiers", sotto:"732 o 733: i Franchi di Carlo Martello fermano Abd al-Rahman fra Tours e Poitiers, secondo la Cronaca del 754 e la fonte franca",
+  fasi:[["Verso il 731","Eudo, duca d'Aquitania, ha dato la figlia in sposa a Munnuza, un capo berbero in rivolta, per tenere lontani gli Arabi. Abd al-Rahman, governatore arabo della Spagna, assedia Munnuza in Cerdagna. Munnuza si getta da una rupe; la figlia di Eudo viene mandata al califfo, oltre il mare."],
+    ["732 o 733","Abd al-Rahman attraversa i monti dei Vasconi, cioè i Pirenei, ed entra nei territori dei Franchi. Una cronaca più tarda riferisce che passò per Pamplona."],
+    ["732 o 733","Dopo aver superato la Garonna e la Dordogna, sconfigge Eudo, che fugge. «Solo Dio conosce il numero dei morti», scrive la Cronaca del 754. Secondo la fonte franca, a Bordeaux vengono incendiate le chiese."],
+    ["732 o 733","Secondo la fonte franca, gli Arabi raggiungono Poitiers e bruciano la basilica di Sant'Ilario. La loro meta è Tours, dove intendono saccheggiare la chiesa di san Martino."],
+    ["732 o 733","A fermarlo è Carlo, capo dei Franchi dell'Austrasia, «guerriero fin da giovane». Secondo la Cronaca del 754, Eudo lo aveva avvertito. La fonte franca, favorevole a Carlo, sostiene invece che Eudo avrebbe chiamato gli Arabi contro di lui."],
+    ["Sette giorni","Per quasi sette giorni i due eserciti si logorano a vicenda, senza schierarsi per la battaglia. Le fonti non indicano il luogo esatto."],
+    ["Il muro","Poi gli eserciti si schierano e combattono duramente. I popoli del nord, scrive la Cronaca, restano fermi «come un muro», stretti «come il ghiaccio». Gli Arabi cadono sotto le loro spade."],
+    ["La morte del comandante","Gli uomini dell'Austrasia, «forti di membra e con la mano di ferro», raggiungono il re e lo uccidono. La fonte franca lo chiama Abdirama e attribuisce la vittoria all'aiuto di Cristo."],
+    ["La notte","La notte interrompe lo scontro. I Franchi vedono l'immenso accampamento nemico e si preparano a combattere il giorno seguente. Ma nella notte gli Arabi si ritirano in silenzio, in file compatte."],
     ["L'alba","All'alba le tende sono in fila, come prima. I Franchi pensano che dentro ci siano gli Arabi, pronti a combattere. Gli esploratori le trovano vuote. Temendo un'imboscata, i Franchi non inseguono: si dividono il bottino e tornano a casa."],
-    ["Quel che non sappiamo","Le fonti più vicine non danno l'anno: 732 o 733. La Cronaca del 754 non nomina Poitiers. Nessuna fonte del tempo dà numeri: i 375.000 morti di cui si scrisse più tardi non sono credibili."],
-    ["Due letture","Per Edward Gibbon, a fine Settecento, Carlo salvò la cristianità: senza di lui, forse a Oxford si insegnerebbe il Corano. Altri storici vedono una grande razzia respinta: gli Arabi si ritirano in ordine e tengono Narbona fino al 759."]],
-  fonte:"Cronaca del 754, nel latino dell'edizione Mommsen (Chronica minora II, pp. 361-362) e in una traduzione inglese: l'autore è un cristiano della Spagna araba e scrive poco più di vent'anni dopo. Continuazione di Fredegario, nel Recueil des historiens des Gaules II, pp. 454-455: fu scritta per il conte Childebrando, dalla parte di Carlo. Cronaca di Moissac e un rifacimento più tardo delle storie dei re dei Franchi, nello stesso volume. Gibbon, capitolo 52, nell'edizione Bury. Le fonti più vicine non danno l'anno, il luogo esatto né i numeri. Le linee sulla carta sono uno schema; Narbona e la Cerdagna sono messe a mano. Il campo di battaglia è un disegno schematico: luogo, orientamento, distanze, figure e colori non sono nelle fonti. Fredegario dice che Carlo rovesciò le tende; la Cronaca del 754 le fa trovare in piedi, vuote: il disegno segue la Cronaca. La lettura della «razzia respinta» non viene da un'opera letta per questa infografica." };
+    ["Quel che non sappiamo","Le fonti più vicine ai fatti non precisano l'anno: 732 o 733. La Cronaca del 754 non nomina Poitiers. Nessuna fonte dell'epoca indica il numero dei caduti: i 375.000 morti riportati più tardi non sono una cifra credibile."],
+    ["Due letture","Per Edward Gibbon, alla fine del Settecento, Carlo salvò la cristianità: senza di lui, forse a Oxford si insegnerebbe il Corano. Altri storici interpretano la battaglia come il fallimento di una grande spedizione di saccheggio: gli Arabi si ritirano in ordine e mantengono il controllo di Narbona fino al 759."]],
+  fonte:"Cronaca del 754, nel latino dell'edizione Mommsen (Chronica minora II, pp. 361-362) e in una traduzione inglese: l'autore è un cristiano della Spagna araba e scrive poco più di vent'anni dopo. Continuazione di Fredegario, nel Recueil des historiens des Gaules II, pp. 454-455: fu scritta per il conte Childebrando, dalla parte di Carlo. Cronaca di Moissac e un rifacimento più tardo delle storie dei re dei Franchi, nello stesso volume. Gibbon, capitolo 52, nell'edizione Bury. Le fonti più vicine non danno l'anno, il luogo esatto né i numeri. Le linee sulla carta sono uno schema; le posizioni di Narbona e della Cerdagna sono state inserite manualmente. Il campo di battaglia è un disegno schematico: luogo, orientamento, distanze, figure e colori non sono nelle fonti. La Continuazione di Fredegario racconta che Carlo rovesciò le tende; secondo la Cronaca del 754, invece, le tende furono trovate ancora in piedi ma vuote. Il disegno segue quest'ultima versione. La lettura della «razzia respinta» non viene da un'opera letta per questa infografica." };
 function disegnaPoitiers(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.citta) return;
   var oriz=W/H>=1.15, stretto=oriz&&W<700, pad=oriz?20:12, defs=el('defs',null,svg), i, k;
@@ -3672,7 +3672,7 @@ function disegnaPoitiers(svg,S,W,H){
   var sBT=segnoCarta(sA,'scontro',BT,.8);
   var pPA=luogo(sA,PA,'Pamplona',0,17,'middle'), pBO=luogo(sA,BO,'Bordeaux',-9,4,'end'), pPO=luogo(sA,PO,'Poitiers',-9,12,'end'), pTU=luogo(sA,TU,'Tours',-9,-5,'end','grande'),
     pME=luogo(sA,ME,'Metz',-8,-7,'end','tenue'), pOR=luogo(sA,OR,'Orléans',4,-8,'start','tenue'), pTO=luogo(sA,TO,'Tolosa',8,4,'start','tenue'), pNA=luogo(sA,NA,'Narbona',8,4,'start','tenue'), pCE=luogo(sA,CE,'Cerdagna',-8,15,'end','tenue');
-  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='le linee sono uno schema: le strade non sono scritte'; if(largo(avvA)>mb[2]-20||kk<2) avvA.textContent='le linee sono uno schema';
+  var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee indicative: percorsi ignoti'; if(largo(avvA)>mb[2]-20||kk<2) avvA.textContent='le linee sono uno schema';
   [tZ1,tZ2].forEach(function(t){ nelRiquadro(t,mb,8); });
   /* il registro accanto: i luoghi e chi li nomina; al quinto quadro, i due racconti */
   var lb=oriz?[pad+4,pad,mb[0]-pad-30,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
@@ -3800,7 +3800,7 @@ function disegnaPoitiers(svg,S,W,H){
    ["«vedono le tende degli Arabi in fila… non sanno che sono tutte vuote»","Cronaca del 754 · nescientes cuncta esse pervacua",T.b5+1200],
    ["«si dividono il bottino e tornano, contenti, nelle loro terre»","Cronaca del 754 · in suas se leti recipiunt patrias",T.b5+5600]].forEach(function(q){
     var g=citazione(sc,qx+10,qy+9,qw-20,q[0],q[1],fq), r=el('rect',{x:r1(qx),y:r1(qy),width:r1(qw),height:r1(g._h+16),rx:10,'class':'ig-po-cart'}); g.insertBefore(r,g.firstChild); QS.push({g:g,t:q[2]}); });
-  var gS=el('g',null,sc), tSch=tx(gS,X0+TW-14,yb-12,'ig-m-schema','schema: luogo, distanze, figure e colori non sono nelle fonti','end'); if(largo(tSch)>TW*.6) tSch.textContent='schema';
+  var gS=el('g',null,sc), tSch=tx(gS,X0+TW-14,yb-12,'ig-m-schema','schema: luogo, distanze, figure e colori ipotetici','end'); if(largo(tSch)>TW*.6) tSch.textContent='schema';
   var wS=largo(tSch); el('rect',{x:r1(X0+TW-14-wS-8),y:r1(yb-26),width:r1(wS+16),height:20,rx:6,'class':'ig-po-chip'},gS).parentNode.insertBefore(gS.lastChild,gS.firstChild);
   el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(TH),rx:14,'class':'ig-m-cornice'},gB);
 
@@ -3817,7 +3817,7 @@ function disegnaPoitiers(svg,S,W,H){
       return yy-fs*1.25; }
     var fine=prova(); while(fine>hMax&&fs>11){ fs-=.5; fine=prova(); }
     var o={g:g,x:x,y:y,px:px,w:w,tb:tb,y1:y1,fb:fb}; schede.push(o); return o; }
-  var K1=scheda(0,"L'ANNO",'732 o 733',[["Le fonti più vicine non lo dicono. La Cronaca del 754 racconta la battaglia fra i fatti del governo di Abd al-Rahman; la fonte franca non dà date."]]);
+  var K1=scheda(0,"L'ANNO",'732 o 733',[["Le fonti più vicine ai fatti non precisano l'anno. La Cronaca del 754 racconta la battaglia tra gli eventi del governo di Abd al-Rahman; la fonte franca non indica date."]]);
   var K2=scheda(1,'IL LUOGO','fra Tours e Poitiers',[['Il punto esatto non è noto.'],['· Cronaca del 754: non nomina Poitiers','ig-po-fonte'],['· Fredegario: gli Arabi arrivano «fino a Poitiers»','ig-po-fonte'],['· Cronaca di Moissac, del IX secolo: «nei sobborghi di Poitiers»','ig-po-fonte']]);
   var K3=scheda(2,'I NUMERI','375.000',[["Le fonti del tempo non danno numeri. Più tardi, in Italia, si scrisse di 375.000 Arabi uccisi contro 1.500 Franchi. Già Gibbon la chiamava «una storia incredibile»."]],'numeri');
   scrivi(K3.tb,'0');
@@ -3838,7 +3838,7 @@ function disegnaPoitiers(svg,S,W,H){
       ok=yy<=c.y+c.h-12; if(!ok) f-=1; } }
   var L1=cartaD(0,'scura'), L2=cartaD(1,'chiara');
   riempi(L1,{k:'PER GIBBON, UNA SVOLTA',v:[['«Forse oggi nelle scuole di Oxford si insegnerebbe a interpretare il Corano.»','ig-po-gq'],["Edward Gibbon, Storia della decadenza e caduta dell'Impero romano, capitolo 52, fine Settecento",'ig-po-gchi',.6],['«Da tali sciagure la cristianità fu liberata dal genio e dalla fortuna di un solo uomo.»','ig-po-gq2',.78]]});
-  riempi(L2,{k:'PER ALTRI, UNA RAZZIA RESPINTA',v:[['Gli Arabi si ritirano in ordine, racconta la Cronaca del 754. La Settimania, con Narbona, resta loro fino al 759.','ig-po-lt'],['Più che una conquista fermata, una grande spedizione respinta.','ig-po-lt forte'],['altri storici; le date della Settimania sono quelle della carta della pagina','ig-po-gchi chiaro',.62]]});
+  riempi(L2,{k:'PER ALTRI, UNA RAZZIA RESPINTA',v:[['Gli Arabi si ritirano in ordine, racconta la Cronaca del 754. La Settimania, con Narbona, resta loro fino al 759.','ig-po-lt'],['Più che un tentativo di conquista fermato, una grande spedizione respinta.','ig-po-lt forte'],['altri storici; le date della Settimania sono quelle della carta della pagina','ig-po-gchi chiaro',.62]]});
   var yF=affD?rD[1]+rD[3]-fh:rD[1]+2*(chD+gp2), gF=el('g',{'class':'ig-po-card piede'},gD);
   el('rect',{x:r1(rD[0]),y:r1(yF),width:r1(rD[2]),height:r1(fh),rx:14,'class':'ig-po-card-r'},gF);
   var LF={g:gF,px:rD[0]+(affD?22:14),w:rD[2]-(affD?44:28)}; tx(gF,LF.px,yF+(affD?26:22),'ig-m-testata','IL SOPRANNOME');
@@ -3916,21 +3916,21 @@ function disegnaPoitiers(svg,S,W,H){
    Schemi, detti nelle avvertenze in pagina: la pianta è quella del modello; i segni stanno sugli edifici attuali; per molte chiese minori l'anno è una scelta del modello dentro
    un secolo o una prima attestazione; i templi segnati sono quelli che il modello chiude nel 392, ma la fine del culto non ha una data; il nastro del potere è un riassunto
    delle tappe, non una periodizzazione delle fonti; il segno sullo scudo è disegnato dalla descrizione di Lattanzio. Nessun numero di cristiani: le fonti non lo danno. */
-var CRISTIANESIMO={ titolo:"Il trionfo del Cristianesimo a\u00a0Roma",      /* «a Roma» non si divide: sul telefono il titolo va a capo prima di «a» */ sotto:"Da culto perseguitato a religione dell'Impero, fino al papa che governa la città: 303-852",
+var CRISTIANESIMO={ titolo:"Il trionfo del Cristianesimo a\u00a0Roma",      /* «a Roma» non si divide: sul telefono il titolo va a capo prima di «a» */ sotto:"Da culto perseguitato a religione dell'Impero, fino al governo dei papi a Roma: 303-852",
   fasi:[["303","Sotto Diocleziano comincia la grande persecuzione dei cristiani. Le autorità ordinano di distruggere le chiese e bruciare i libri sacri."],
-    ["312","Ponte Milvio, in due racconti. Per Lattanzio, verso il 315, Costantino sogna e fa tracciare sugli scudi il segno di Cristo. Per Eusebio, dopo il 337, prima vede in cielo una croce luminosa, poi un sogno gli spiega come usare quel segno. L'arco del Senato parla solo di «ispirazione della divinità»."],
+    ["312","Due racconti della battaglia di Ponte Milvio. Secondo Lattanzio, che scrive verso il 315, Costantino ha un sogno e fa tracciare sugli scudi il segno di Cristo. Secondo Eusebio, che scrive dopo il 337, vede prima una croce luminosa in cielo, poi apprende in sogno come usare quel segno. L'iscrizione dell'arco dedicato dal Senato parla solo di «ispirazione della divinità»."],
     ["313","Nel 311 Galerio aveva riconosciuto ai cristiani il diritto di praticare la loro religione. Nel 313, a Milano, Costantino e Licinio garantiscono la libertà di culto «ai cristiani e a tutti»."],
-    ["Verso il 330","Sorgono le prime grandi basiliche cristiane. Il Laterano, la cattedrale voluta da Costantino sul Celio, è già consacrato, nel 318 o nel 324. San Pietro, fuori le mura sulla tomba dell'apostolo, è ancora in costruzione: quando fu finito, gli studiosi non sono d'accordo."],
+    ["Verso il 330","Sorgono le prime grandi basiliche cristiane. Il Laterano, la cattedrale voluta da Costantino sul Celio, è già stato consacrato nel 318 o nel 324. La basilica di San Pietro, fuori dalle mura sulla tomba dell'apostolo, è ancora in costruzione: gli studiosi non concordano sulla data di completamento."],
     ["380","Un editto di Teodosio stabilisce che tutti seguano la fede del vescovo di Roma, Damaso, e di quello di Alessandria. Chi la rifiuta è considerato eretico."],
-    ["384","Graziano ha fatto togliere dal Senato l'altare della Vittoria e ha tagliato i fondi ai culti. Simmaco chiede di rimetterlo, Ambrogio si oppone. Valentiniano II respinge la richiesta."],
-    ["391-392","Teodosio vieta i sacrifici e l'ingresso nei templi per celebrarvi riti. Quando finì davvero il culto degli dèi non si sa: nella pianta i templi chiudono nel 392, per scelta del modello."],
+    ["384","Graziano ha fatto rimuovere dalla sede del Senato l'altare della Vittoria e ha tagliato i finanziamenti ai culti tradizionali. Simmaco chiede di ripristinare l'altare, Ambrogio si oppone. Valentiniano II respinge la richiesta."],
+    ["391-392","Teodosio vieta i sacrifici e l'ingresso nei templi per celebrarvi riti. Non sappiamo quando sia cessato davvero il culto degli dèi: nella ricostruzione della città, i templi vengono chiusi nel 392 per convenzione."],
     ["593","I Longobardi marciano su Roma. È papa Gregorio Magno a organizzare la distribuzione del grano e a trattare con gli assedianti."],
-    ["609","L'imperatore Foca dona il Pantheon a papa Bonifacio IV. Il 13 maggio Bonifacio lo consacra come chiesa di Santa Maria ad Martyres. Il nuovo uso lo preserva."],
-    ["630","Papa Onorio I fa della Curia, l'aula del Senato, la chiesa di Sant'Adriano. Con il permesso dell'imperatore Eraclio toglie le tegole di bronzo dal «tempio di Roma» per coprire San Pietro: qui la basilica di Massenzio, come per Platner e Ashby."],
+    ["609","L'imperatore Foca dona il Pantheon a papa Bonifacio IV. Il 13 maggio il papa lo consacra come chiesa di Santa Maria ad Martyres. La trasformazione in chiesa contribuisce a preservare l'edificio."],
+    ["630","Papa Onorio I trasforma la Curia, la sede del Senato, nella chiesa di Sant'Adriano. Con il permesso dell'imperatore Eraclio fa rimuovere le tegole di bronzo dal «tempio di Roma» per coprire San Pietro. Qui il tempio è identificato con la basilica di Massenzio, seguendo Platner e Ashby."],
     ["756","Pipino, re dei Franchi, consegna al papa i territori tolti ai Longobardi. Nasce lo Stato della Chiesa: i papi esercitano anche il potere politico."],
     ["800","Nella basilica di San Pietro papa Leone III incorona Carlo Magno imperatore. Roma è la sede dei papi e la meta dei pellegrini."],
-    ["852","Leone IV fa costruire nuove mura attorno a San Pietro: nasce la «città leonina». È qui che Roma ha trovato un nuovo centro."]],
-  fonte:"Tappe del 312, 330, 384, 394, 593, 609, 630, 756, 800 e 852 di questa pagina, con le loro voci (Lattanzio, Eusebio, Simmaco, Ambrogio, Gregorio Magno, Liber Pontificalis, Stefano II, Annali del regno dei Franchi); schede del Laterano e di San Pietro; Codice Teodosiano XVI 1, 2, del 27 febbraio 380 (traduzione nostra). Schema: la pianta è quella del modello della città, con le chiese nei luoghi degli edifici di oggi; per molte chiese minori l'anno in cui compaiono è una scelta del modello, dentro un secolo o alla prima notizia; i templi segnati sono quelli che il modello chiude nel 392, ma quando finì il culto degli dèi non si sa; il nastro del potere riassume le tappe e non è una divisione delle fonti; il segno sullo scudo è disegnato dalla descrizione di Lattanzio. Quanti fossero i cristiani, le fonti non lo dicono." };
+    ["852","Leone IV fa costruire nuove mura attorno a San Pietro: nasce la «città leonina», il nuovo centro di Roma."]],
+  fonte:"Tappe del 312, 330, 384, 394, 593, 609, 630, 756, 800 e 852 di questa pagina, con i relativi testi delle fonti (Lattanzio, Eusebio, Simmaco, Ambrogio, Gregorio Magno, Liber Pontificalis, Stefano II, Annali del regno dei Franchi); schede del Laterano e di San Pietro; Codice Teodosiano XVI 1, 2, del 27 febbraio 380 (traduzione nostra). Schema: la pianta è quella del modello della città, con le chiese nei luoghi degli edifici di oggi; per molte chiese minori l'anno in cui compaiono è una scelta del modello, nell'ambito del secolo indicato o in corrispondenza della prima testimonianza; i templi segnati sono quelli che il modello chiude nel 392, ma quando finì il culto degli dèi non si sa; la fascia che illustra l'evoluzione del potere riassume le tappe e non riproduce una periodizzazione delle fonti; il segno sullo scudo è disegnato dalla descrizione di Lattanzio. Le fonti non indicano il numero dei cristiani." };
 /* le quote del modello (RM_TOPO.quote) come ombra leggera dei colli, luce da nord-ovest: lo stesso calcolo degli acquedotti */
 function ombraColli(par,TP,EXT,mb){
   try{ var Q=TP.quote, ew=EXT[2]-EXT[0], eh=EXT[3]-EXT[1], cw=Math.round(Math.min(520,mb[2])), ch=Math.round(cw*eh/ew), cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; var cx=cv.getContext('2d'), im=cx.createImageData(cw,ch);
@@ -4100,7 +4100,7 @@ function disegnaCristianesimo(svg,S,W,H){
   function sottoNomi(){ var R=[]; for(var k2 in N){ if(!N[k2].classList.contains('vis')) continue; [].forEach.call(carta.querySelectorAll('.ig-cr-nome'),function(t){ if(t.closest('.ig-v-luogo')&&t.closest('.ig-v-luogo').classList.contains('vis')){ var r=t.getBoundingClientRect(); R.push(r); } }); break; }
     chiese.forEach(function(c){ var r=c.g.getBoundingClientRect(), sotto=R.some(function(q){ return r.left<q.right+2&&r.right>q.left-2&&r.top<q.bottom+2&&r.bottom>q.top-2; }); cls(c.g,'velata',sotto&&!c.grande); }); }      // le basiliche maggiori non si velano
   S.dura=tFin;
-  S.battute=fasi.map(function(f,j){ return {t:tm.arrivi[j],anno:f[0],testo:f[1]}; }).concat([{t:tFine,anno:'303 e 852',testo:"Nella pianta grande la Roma dell'852; nel 303 c'erano i templi aperti e nessuna basilica. Le posizioni sono quelle del modello."}]);
+  S.battute=fasi.map(function(f,j){ return {t:tm.arrivi[j],anno:f[0],testo:f[1]}; }).concat([{t:tFine,anno:'303 e 852',testo:"La pianta grande mostra Roma nell'852; nel 303 i templi erano aperti e non c'erano basiliche cristiane. Le posizioni degli edifici seguono il modello della città."}]);
 }
 
 /* ======================================================================
@@ -4121,23 +4121,23 @@ function disegnaCristianesimo(svg,S,W,H){
    Schemi, detti in pagina nelle avvertenze: l'estensione delle piene è quella indicativa del modello della città (js/eventi.js: le zone più basse e vicine al fiume, non una
    ricostruzione idraulica), uguale per le tre piene; le posizioni dei segni; la curva degli abitanti è la stima della pagina, con la sua fascia, e non dice le cause; i segni dei fili. */
 var CIELO={ titolo:"Il cielo, il fiume, la malattia", sotto:"Epidemie, piene del Tevere, terremoti e il sole velato: che cosa raccontano le fonti, dal 251 all'847",
-  fasi:[["251","Un'epidemia si diffonde nell'impero e dura più di dieci anni. Il vescovo Cipriano la descrive ai fedeli di Cartagine. Quanto pesò sulla crisi è discusso: per Harper fu una delle cause, per altri le testimonianze sono troppo scarse."],
-    ["443","Un terremoto danneggia il Colosseo: nel 442, secondo Paolo Diacono. Seguono i restauri."],
+  fasi:[["251","Un'epidemia si diffonde nell'impero e dura più di dieci anni. Il vescovo Cipriano la descrive ai fedeli di Cartagine. Gli storici discutono del suo peso nella crisi: per Kyle Harper fu una delle cause, mentre per altri le testimonianze sono troppo scarse per valutarne l'impatto."],
+    ["443","Un terremoto danneggia il Colosseo: secondo Paolo Diacono avviene nel 442. In seguito l'edificio viene restaurato."],
     ["484 o 508","Dopo un altro terremoto il senatore Decio Mario Venanzio Basilio paga il restauro del Colosseo."],
-    ["536","Per circa un anno il sole appare velato, e la sua luce scalda poco. Le fonti descrivono il sole senza forza, non una causa: la causa la cercano gli studiosi moderni."],
-    ["542-543","La peste bubbonica arriva dall'Egitto: Costantinopoli nel 542, l'Italia nel 543. Tornerà a ondate per due secoli. Quanto pesò è discusso: per Harper uccise una parte grande della popolazione, per Mordechai ed Eisenberg le fonti esagerano."],
-    ["589","Nel nono mese, probabilmente a novembre, il Tevere supera le mura e inonda i quartieri più bassi. Crollano edifici antichi; i granai della Chiesa sono abbattuti, e vanno perdute alcune migliaia di moggi di grano."],
+    ["536","Per circa un anno il sole appare velato e la sua luce scalda poco. Le fonti descrivono il fenomeno senza spiegarne le cause, che vengono studiate in epoca moderna."],
+    ["542-543","La peste bubbonica arriva dall'Egitto: raggiunge Costantinopoli nel 542 e l'Italia nel 543. Tornerà a ondate per due secoli. Gli storici discutono della sua gravità: per Harper uccise una parte consistente della popolazione, mentre per Mordechai ed Eisenberg le fonti ne esagerano l'impatto."],
+    ["589","Nel nono mese, probabilmente a novembre, il Tevere supera le mura e inonda i quartieri più bassi. Crollano edifici antichi, vengono distrutti i granai della Chiesa e si perdono alcune migliaia di moggi di grano (il moggio era un'unità di misura per i cereali)."],
     ["590","Segue subito l'epidemia «che chiamano inguinale». Muore papa Pelagio II; al suo posto è eletto Gregorio."],
-    ["590","Gregorio organizza una processione di tre giorni: sette cortei partono da sette chiese, i Santi Cosma e Damiano, i Santi Protasio e Gervasio, i Santi Marcellino e Pietro, i Santi Giovanni e Paolo, Santo Stefano, Sant'Eufemia e San Clemente, verso la basilica di Santa Maria. Gregorio di Tours scrive solo «la basilica di Maria»: per la studiosa Margaret Andrews è Santa Maria Maggiore. In una sola ora, racconta a Gregorio di Tours un suo diacono che era presente, muoiono ottanta persone."],
+    ["590","Gregorio organizza una processione di tre giorni. Sette cortei partono dalle chiese dei Santi Cosma e Damiano, dei Santi Protasio e Gervasio, dei Santi Marcellino e Pietro, dei Santi Giovanni e Paolo, di Santo Stefano, di Sant'Eufemia e di San Clemente, tutti diretti alla basilica di Santa Maria. Gregorio di Tours scrive solo «la basilica di Maria»: secondo la studiosa Margaret Andrews si tratta di Santa Maria Maggiore. Un diacono presente alla processione racconta a Gregorio di Tours che in una sola ora muoiono ottanta persone."],
     ["Leggenda","Nessuna fonte antica parla di un angelo. Verso il 1260 la Legenda aurea racconta di un angelo sul mausoleo di Adriano, che ripone la spada: da qui il nome di Castel Sant'Angelo."],
-    ["716 o 717","L'acqua resta in città per sette giorni; sulla via Lata arriva a una volta e mezzo l'altezza di un uomo."],
-    ["791","In dicembre il Tevere entra da porta Flaminia. Secondo il Liber Pontificalis strappa la porta e la trascina lungo la via Lata. Noi leggiamo i battenti: un muro non si porta via così, e le torri della porta restarono in piedi. Tornando verso il letto, la corrente abbatte un tratto delle mura vicino all'attuale ponte Sisto."],
+    ["716 o 717","L'acqua resta in città per sette giorni; sulla via Lata raggiunge una volta e mezzo l'altezza di un uomo."],
+    ["791","In dicembre il Tevere entra in città da porta Flaminia. Secondo il Liber Pontificalis, la raccolta delle biografie dei papi, strappa la porta e la trascina lungo la via Lata. Il testo è qui interpretato come un riferimento ai battenti della porta, non alla struttura in muratura: le torri rimasero infatti in piedi. Ritirandosi verso il letto del fiume, la corrente abbatte un tratto delle mura vicino all'attuale ponte Sisto."],
     ["801","La sera del 30 aprile un terremoto fa crollare gran parte del tetto di San Paolo fuori le mura, con le sue travi. Papa Leone III lo fa ricostruire."],
-    ["844","Il 22 novembre, alla prima ora del giorno, il Tevere entra in città dalla posterula di Sant'Agata e in alcuni punti passa sopra le mura. Arriva fino a San Lorenzo in Lucina, a Santa Maria in via Lata e a San Marco, devasta i campi e sradica gli alberi. Nella notte si ritira. Il Liber Pontificalis non nomina morti."],
-    ["847","La scossa è avvertita con forza in città, ma il Liber Pontificalis non descrive danni. Il crollo del lato sud del Colosseo, già smontato in gran parte, gli viene attribuito: è un'ipotesi."]],
+    ["844","Il 22 novembre, alla prima ora del giorno, il Tevere entra in città dalla posterula di Sant'Agata, una piccola porta nelle mura, e in alcuni punti le supera. Raggiunge San Lorenzo in Lucina, Santa Maria in via Lata e San Marco, devasta i campi e sradica gli alberi. Nella notte si ritira. Il Liber Pontificalis non riferisce di vittime."],
+    ["847","La scossa è avvertita con forza in città, ma il Liber Pontificalis non descrive danni. A questo terremoto viene attribuito il crollo del lato sud del Colosseo, già smontato in gran parte: il collegamento resta un'ipotesi."]],
   copertina:function(cop){ var sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 220 52'); sv.setAttribute('class','ig-ci-cop'); sv.setAttribute('aria-hidden','true');
     ['cielo','fiume','terra','malattia'].forEach(function(f,j){ var g=el('g',{transform:'translate('+(26+j*56)+',26)'},sv); el('circle',{r:21,'class':'ig-ci-ev-c '+f},g); glifo(g,f,13,true); }); cop.insertBefore(sv,cop.firstChild); },      // la copertina: i quattro segni
-  fonte:"Tappe del 251, 537, 542, 589 e 801 di questa pagina, con le loro voci (Cipriano, Cassiodoro, Procopio, Gregorio di Tours, Annali del regno dei Franchi) e il riquadro «Fra storia e leggenda» del 589; per la piena dell'844, il Liber Pontificalis, vita di Sergio II, 22; scheda del Colosseo; didascalie della città per il 536, il 589 e il 791. Il peso delle epidemie è discusso, e qui non si danno numeri di morti. Il segno della malattia è uno solo e non disegna un germe: dice il contagio, non quale malattia fosse. Solo per il 542 la causa è accertata: un batterio, Yersinia pestis, riconosciuto nel DNA antico (Wagner e altri, 2014). Schema: i disegni del 251 e del 542 (il segno della malattia); il mezzogiorno del 536, cioè il profilo di Roma (solo edifici in piedi allora: Pantheon, colonna di Traiano, Colosseo, case), le figure, il posto del sole e il «prima», un mezzogiorno qualunque; Cassiodoro scrive dell'Italia, non solo di Roma, e le fonti descrivono il sole, non una causa; i sette cortei del 590 partono dalle sette chiese che nomina Gregorio di Tours (Storie X 1); Gregorio dà solo i nomi, e i posti seguono la pianta di Margaret M. Andrews (2024, figura 10.3; il suo studio sui cortei è del 2015): i Santi Protasio e Gervasio sono San Vitale, i Santi Marcellino e Pietro la chiesa di via Merulana, Santo Stefano è Santo Stefano Rotondo; Sant'Eufemia non esiste più: stava nel vicus Patricius, accanto a Santa Pudenziana (Hülsen), e qui è una zona in corsivo, senza un punto; la meta, che Gregorio chiama solo «la basilica di Maria», è Santa Maria Maggiore secondo Andrews; per quali vie passassero i cortei non si sa: Andrews ne propone di ipotetici, qui i fili uniscono solo partenza e meta; dove e per quali vie la malattia si diffuse in città nessuna fonte lo dice, e non è disegnato; il fronte della piena che scende da monte è una resa, come nella città in 3D; l'estensione delle piene è quella indicativa del modello della città (le zone più basse e vicine al fiume, non una ricostruzione idraulica) ed è la stessa per tutte le piene; le posizioni dei segni sono indicative; la curva chiara è la stima degli abitanti di Roma di questa pagina, con la sua fascia di incertezza, e non dice che cosa li fece calare." };
+  fonte:"Tappe del 251, 537, 542, 589 e 801 di questa pagina, con i relativi testi delle fonti (Cipriano, Cassiodoro, Procopio, Gregorio di Tours, Annali del regno dei Franchi) e il riquadro «Fra storia e leggenda» del 589; per la piena dell'844, il Liber Pontificalis, vita di Sergio II, 22; scheda del Colosseo; didascalie della città per il 536, il 589 e il 791. Il peso delle epidemie è discusso, e qui non si danno numeri di morti. Il simbolo della malattia è sempre lo stesso: indica il contagio, non uno specifico agente patogeno. Solo per il 542 la causa è accertata: un batterio, Yersinia pestis, riconosciuto nel DNA antico (Wagner e altri, 2014). Sono schematiche le rappresentazioni del 251 e del 542 (il simbolo della malattia) e quella del mezzogiorno del 536: il profilo di Roma (solo edifici in piedi allora: Pantheon, colonna di Traiano, Colosseo, case), le figure, la posizione del sole e il «prima», un mezzogiorno in condizioni normali; Cassiodoro scrive dell'Italia, non solo di Roma, e le fonti descrivono il sole, non una causa; i sette cortei del 590 partono dalle sette chiese che nomina Gregorio di Tours (Storie X 1); Gregorio fornisce solo i nomi; le posizioni seguono la pianta di Margaret M. Andrews (2024, figura 10.3; il suo studio sui cortei è del 2015): i Santi Protasio e Gervasio sono San Vitale, i Santi Marcellino e Pietro la chiesa di via Merulana, Santo Stefano è Santo Stefano Rotondo; Sant'Eufemia non esiste più: stava nel vicus Patricius, accanto a Santa Pudenziana (Hülsen), e qui è una zona in corsivo, senza un punto; la meta, che Gregorio chiama solo «la basilica di Maria», è Santa Maria Maggiore secondo Andrews; per quali vie passassero i cortei non si sa: Andrews ne propone di ipotetici, qui le linee uniscono solo partenza e meta; nessuna fonte indica dove e per quali vie si diffuse la malattia in città: per questo la diffusione non è rappresentata; l'avanzare della piena da monte è una rappresentazione indicativa, come nella città in 3D; l'estensione delle piene è quella indicativa del modello della città (le zone più basse e vicine al fiume, non una ricostruzione idraulica) ed è la stessa per tutte le piene; le posizioni dei segni sono indicative; la curva chiara è la stima degli abitanti di Roma di questa pagina, con la sua fascia di incertezza, e non indica le cause del calo." };
 function disegnaCielo(svg,S,W,H){
   var TP=window.RM_TOPO, C=(D.CURVE||{}).popolazione; if(!TP||!TP.mura||!TP.fiume||!C) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, pad=oriz?14:8, defs=el('defs',null,svg), fasi=CIELO.fasi, i, RMx=window.RM;
@@ -4239,7 +4239,7 @@ function disegnaCielo(svg,S,W,H){
       if(alto<=pb[3]-2*my||fs<=12){ var y0=pb[1]+Math.max(my,(pb[3]-alto)/2); cg.setAttribute('transform','translate('+r1(x+sg*.7)+','+r1(y0+sg*.75)+')'); t.setAttribute('y',r1(y0+yT)); c.setAttribute('y',r1(y0+yC)); return; }
       fs-=1; } }
   /* 251 e 542: le parole della fonte, in grande, col segno della malattia sopra */
-  [[0,"«Che ora il ventre, sciolto in un flusso, svuoti le forze del corpo […]: tutto questo giova a dare prova della fede.»","Cipriano, La mortalità, 14 · Cartagine, verso il 252 · il segno dice il contagio, non quale malattia fosse"],
+  [[0,"«Che ora il ventre, sciolto in un flusso, svuoti le forze del corpo […]: tutto questo giova a dare prova della fede.»","Cipriano, La mortalità, 14 · Cartagine, verso il 252 · il simbolo rappresenta il contagio, non quale malattia fosse"],
    [4,"«In quel tempo non era facile vedere qualcuno per le strade di Bisanzio: chi aveva la fortuna di essere sano stava in casa, a curare i malati o a piangere i morti.»","Procopio, Guerre II, 23 · Costantinopoli, 542 · la causa: un batterio, Yersinia pestis, riconosciuto nel DNA antico"]].forEach(function(q){
     var g=pannello('malattia'); parole(g,q[1],q[2]); DIS[q[0]]=g; });
   /* 536: lo stesso mezzogiorno su Roma, prima limpido e poi velato (scena536, più sotto); le parole delle fonti compaiono quando il velo è sceso, in un biglietto
@@ -4257,17 +4257,17 @@ function disegnaCielo(svg,S,W,H){
     /* «schema» nell'angolo in basso dove non c'è nessuna figura (a destra se si può); se non c'è un angolo libero, in alto a destra */
     var lib=function(xa,xb){ return !sc.gente.some(function(fx){ return fx>xa-9*sc.u&&fx<xb+9*sc.u; }); }, sT;
     if(lib(x0+w-62,x0+w)) sT=tx(g,x0+w-10,y0+hh-8,'ig-c5-schema','schema','end'); else if(lib(x0,x0+62)) sT=tx(g,x0+10,y0+hh-8,'ig-c5-schema','schema'); else sT=tx(g,x0+w-10,y0+16,'ig-c5-schema','schema','end');
-    Q536={sc:sc, b:[biglietto("Prima: un mezzogiorno qualunque, sole pieno e ombre nette",null,false),
+    Q536={sc:sc, b:[biglietto("Prima: un mezzogiorno normale, sole pieno e ombre nette",null,false),
       biglietto("Procopio paragona la luce del sole a quella della luna","Procopio, Guerre IV, 14",false),
       biglietto("«Tutti vediamo ancora il sole come azzurrognolo»","Cassiodoro, Variae XII, 25",true),
       biglietto("«Ci stupiamo che a mezzogiorno i corpi non facciano ombra»","Cassiodoro, Variae XII, 25",true)]};
     DIS[3]=g; })();
   /* la versione ferma: il «dopo», con un riquadro piccolo del «prima», e le parole delle fonti sotto */
-  S.fermo=function(lato){ var d=h('div','ig-c5-fermo'), sv=el('svg',{viewBox:'0 0 330 200',role:'img','aria-label':'Il mezzogiorno del 536 a Roma, col sole velato e senza ombre; nel riquadro, un mezzogiorno qualunque. Schema.'},d), df=el('defs',null,sv);
+  S.fermo=function(lato){ var d=h('div','ig-c5-fermo'), sv=el('svg',{viewBox:'0 0 330 200',role:'img','aria-label':'Roma a mezzogiorno nel 536, con il sole velato e senza ombre. Nel riquadro, un mezzogiorno in condizioni normali. Ricostruzione schematica.'},d), df=el('defs',null,sv);
     var c1=el('clipPath',{id:'ig-c5-fc'},df); el('rect',{width:330,height:200,rx:12},c1); var c2=el('clipPath',{id:'ig-c5-fi'},df); el('rect',{x:10,y:10,width:118,height:72,rx:7},c2);
     scena536(el('g',{'clip-path':'url(#ig-c5-fc)'},sv),df,[0,0,330,200],'f').metti(1,0,1); scena536(el('g',{'clip-path':'url(#ig-c5-fi)'},sv),df,[10,10,118,72],'fp').metti(0,0,0);
     el('rect',{x:10,y:10,width:118,height:72,rx:7,'class':'ig-c5-riq'},sv); tx(sv,12,98,'ig-c5-schema','prima · schema');
-    h('p','ig-c5-did',"536: lo stesso mezzogiorno col sole velato, senza ombre. Nel riquadro, un mezzogiorno qualunque. Il profilo di Roma, le figure e il sole sono uno schema.",d);
+    h('p','ig-c5-did',"536: mezzogiorno con il sole velato, senza ombre. Nel riquadro, un mezzogiorno in condizioni normali. Il profilo di Roma, le figure e il sole sono rappresentati in modo schematico.",d);
     h('p','ig-c5-cit',"«Tutti vediamo ancora il sole come azzurrognolo; ci stupiamo che a mezzogiorno i corpi non facciano ombra.» Cassiodoro, Variae XII, 25",d);
     h('p','ig-c5-cit',"Procopio paragona la luce del sole a quella della luna (Guerre IV, 14).",d); return d; };
   el('rect',{x:r1(pb[0]),y:r1(pb[1]),width:r1(pb[2]),height:r1(pb[3]),rx:14,'class':'ig-m-cornice'},tav);
@@ -4276,7 +4276,7 @@ function disegnaCielo(svg,S,W,H){
   var gK=el('g',{'class':'ig-ci-col'},svg), fsA=oriz?Math.min(piccolo?34:56,cb[2]/5.2):Math.min(30,W/12), tA=tx(gK,cb[0],cb[1]+fsA*.82,'ig-p-anno',''), tF=tx(gK,cb[0]+2,cb[1]+fsA*.82+20,'ig-p-stato','');
   tA.style.fontSize=fsA+'px'; var gQ=el('g',null,gK), yQ=cb[1]+fsA*.82+32;
   var VOCI={0:["Le interpretazioni degli storici","Per Kyle Harper fu una delle cause della crisi; per altri le testimonianze sono troppo scarse per dire quanto incise.",1],1:["scheda del Colosseo","Un terremoto lo danneggia, nel 442 secondo Paolo Diacono; seguono restauri."],
-    3:["Cassiodoro, Variae XII, 25","«Abbiamo avuto un inverno senza tempeste, una primavera senza mitezza, un'estate senza calura.»"],4:["Le interpretazioni degli storici","Per Harper uccise una parte grande della popolazione; per Mordechai ed Eisenberg le fonti la esagerano.",1],
+    3:["Cassiodoro, Variae XII, 25","«Abbiamo avuto un inverno senza tempeste, una primavera senza mitezza, un'estate senza calura.»"],4:["Le interpretazioni degli storici","Per Harper la peste uccise una parte consistente della popolazione; per Mordechai ed Eisenberg le fonti ne esagerano la gravità.",1],
     5:["Gregorio di Tours, Storie X, 1","«Il Tevere aveva coperto Roma con una piena tale che gli edifici antichi crollavano.»"],6:["Gregorio di Tours, Storie X, 1","«Seguì subito l'epidemia che chiamano inguinale.»"],
     8:["Fra storia e leggenda","L'angelo compare solo nella Legenda aurea, verso il 1260; il legame del luogo con san Michele è già nel X secolo, in Liutprando.",1],
     11:["Annali del regno dei Franchi, 801","«Il tetto della basilica del beato Paolo apostolo cadde in gran parte, con le sue travi.»"],12:["Liber Pontificalis, vita di Sergio II, 22","«Si stese per le piazze, devastò i campi, sradicando gli alberi.»"],      /* «Per plateas se extendit, agros desertavit, eradicans arbusta» (Duchesne II, p. 92) */
@@ -4292,7 +4292,7 @@ function disegnaCielo(svg,S,W,H){
     tx(gF,lb[0]+17,y+rh/2+4,'ig-ci-filo-t '+f[0],f[1]); });      // i nomi dei fili in una colonna a sinistra, anche col telefono coricato
   var fascia=C.banda.map(function(b){ return xy([X(b[0]),Y(b[2])]); }).join(' L')+' L'+C.banda.slice().reverse().map(function(b){ return xy([X(b[0]),Y(b[1])]); }).join(' L');
   el('path',{d:'M'+fascia+' Z','class':'ig-ci-pop-f'},gF); el('path',{d:'M'+C.punti.map(function(p){ return xy([X(p[0]),Y(p[1])]); }).join(' L'),'class':'ig-ci-pop'},gF);
-  var gl=el('g',null,gF); el('rect',{x:r1(lb[0]+lb[2]-14),y:r1(lb[1]+4),width:14,height:8,rx:2,'class':'ig-ci-pop-f'},gl); var tPop=tx(gl,lb[0]+lb[2]-20,lb[1]+12,'ig-ci-pop-t','abitanti di Roma, stima: non dice le cause','end'); if(largo(tPop)>lb[2]-30) tPop.textContent='abitanti, stima: non dice le cause';
+  var gl=el('g',null,gF); el('rect',{x:r1(lb[0]+lb[2]-14),y:r1(lb[1]+4),width:14,height:8,rx:2,'class':'ig-ci-pop-f'},gl); var tPop=tx(gl,lb[0]+lb[2]-20,lb[1]+12,'ig-ci-pop-t','popolazione stimata di Roma: cause del calo non indicate','end'); if(largo(tPop)>lb[2]-30) tPop.textContent='popolazione stimata: non indica le cause';
   var assi=[251,400,542,700,852].map(function(a,j){ return tx(gF,X(a),bot+13,'ig-ci-anno-p',String(a),j?j===4?'end':'middle':'start'); });      // anche questi contano in annota()
   var EV=[[251,0,'malattia','251',1],[443,2,'terra','443',-1],[484,2,'terra','484 o 508',1],[536,3,'cielo','536',1],[542,0,'malattia','542',-1],[589,1,'fiume','589',1],[590,0,'malattia','590',1],[716.5,1,'fiume','716',-1],[791,1,'fiume','791',1],[801,2,'terra','801',-1],[844,1,'fiume','844',1],[847,2,'terra','847',1]];      // [anno, filo, segno, etichetta, sopra o sotto]
   var cur=el('line',{y1:r1(top),y2:r1(bot),'class':'ig-ci-cur'},gF);      /* sotto i segni e gli anni */
@@ -4311,7 +4311,7 @@ function disegnaCielo(svg,S,W,H){
       if(urta()){ posa(0,p.y0,'middle'); cls(p.t,'nascosto',true); } else tenuti.push(r); }); }
   /* ---------- la regia ---------- */
   var ANNI=[251,443,484,536,542,589,590,590.3,590.6,716.5,791,801,844,847], tm=Tempo(235,ANNI.map(function(a,j){ return {anno:a,sosta:j===3?12800:j===5||j===7?6200:4800}; }),{inizio:1500,vel:3,min:600}), tFine=tm.fine+300, tFin=tFine+6500, visto=-2;
-  var DIDA=['','il Colosseo','il Colosseo','','','l\'acqua scende da monte verso valle','l\'epidemia «inguinale»: muore Pelagio II, è eletto Gregorio','sette cortei verso Santa Maria · le vie non si conoscono: i fili uniscono solo partenza e meta','il mausoleo di Adriano: la leggenda','l\'acqua in città per sette giorni','porta Flaminia e le mura presso ponte Sisto','San Paolo fuori le mura','l\'acqua arriva a Santa Maria in via Lata e a San Marco: nella notte si ritira','il Colosseo: un\'ipotesi'];
+  var DIDA=['','il Colosseo','il Colosseo','','','l\'acqua scende da monte verso valle','l\'epidemia «inguinale»: muore Pelagio II, è eletto Gregorio','sette cortei verso Santa Maria · i percorsi sono ignoti: le linee uniscono solo partenza e arrivo','il mausoleo di Adriano: la leggenda','l\'acqua in città per sette giorni','porta Flaminia e le mura presso ponte Sisto','San Paolo fuori le mura','l\'acqua arriva a Santa Maria in via Lata e a San Marco: nella notte si ritira','il Colosseo: un\'ipotesi'];
   S.passo=function(t){
     var a=tm.anno(t), i2=-1; tm.arrivi.forEach(function(x,j){ if(t>=x) i2=j; }); var ii=Math.max(0,i2), fin=t>=tFine, t0=i2>=0?tm.arrivi[ii]:0;
     if(!acquaFatta) faiAcqua();
@@ -4334,12 +4334,12 @@ function disegnaCielo(svg,S,W,H){
     scriviDida(fin?'':i2>=0?DIDA[ii]:'');
     cls(schT,'vis',!fin&&(i2===5||i2===7||i2===9||i2===10||i2===12||i2===0||i2===4));      // nel 536 la scritta «schema» sta in basso, nella scena
     var q=fin?99:i2; if(q!==visto){ visto=q; annota(); scrivi(tA,i2<0?'':fin?'251 · 847':fasi[ii][0]); var fa=fsA; tA.style.fontSize=fa+'px'; while(largo(tA)>cb[2]&&fa>16){ fa-=2; tA.style.fontSize=fa+'px'; }
-      scrivi(tF,i2<0?'':fin?'TUTTI INSIEME':NOMEF[FILO[ii]].toUpperCase()); if(fin){ gQ.textContent=''; voce("Quanto ciascun disastro abbia pesato sul calo degli abitanti è discusso: il disegno non lo dice.",""); } else scriviVoce(i2); }
+      scrivi(tF,i2<0?'':fin?'TUTTI INSIEME':NOMEF[FILO[ii]].toUpperCase()); if(fin){ gQ.textContent=''; voce("Gli storici discutono di quanto ciascun disastro abbia contribuito al calo della popolazione: il grafico non stabilisce un legame di causa ed effetto.",""); } else scriviVoce(i2); }
     /* il mezzogiorno del 536: il velo scende in tre secondi e mezzo, poi Procopio, poi Cassiodoro; chi indica il sole alza il braccio; dove c'erano le ombre resta un tratteggio */
     if(i2===3&&!fin&&Q536){ var tl=t-t0, nb=tl<2200?0:tl<3800?-1:tl<6600?1:tl<9200?2:3; Q536.sc.metti(E.io(fase(tl,2200,5600)),fase(tl,9200,9900)*.9,E.io(fase(tl,6200,7400))); Q536.b.forEach(function(b,j){ cls(b,'vis',j===nb); }); }
   };
   S.dura=tFin;
-  S.battute=fasi.map(function(f,j){ return {t:tm.arrivi[j],anno:f[0],testo:f[1]}; }).concat([{t:tFine,anno:'Tutti insieme',testo:"Gli eventi accesi insieme, sopra la stima degli abitanti di Roma. Quanto ciascuno abbia pesato sul calo è discusso: il disegno non lo dice."}]);
+  S.battute=fasi.map(function(f,j){ return {t:tm.arrivi[j],anno:f[0],testo:f[1]}; }).concat([{t:tFine,anno:'Tutti insieme',testo:"Tutti gli eventi sono mostrati insieme, sopra il grafico della popolazione stimata di Roma. Non sappiamo in quale misura ciascuno abbia contribuito al calo degli abitanti."}]);
 }
 /* i segni dei quattro fili */
 /* La malattia (24 novembre 2026, l'utente: «migliora la forma del virus»): non più un tondo con i pallini attorno, che sembrava un virus da telegiornale (la peste è un batterio,
@@ -4457,16 +4457,16 @@ function scena536(p,defs,b,id){
      Project 2020 (sezione 6 del fascicolo).
    Schemi, detti nelle avvertenze: la strada di ogni freccia (per mare o per terra, scelta da noi), il punto dei morti per strada, quello dei dintorni del 547 e il punto in Campania.
    Nessuna quantità: tutte le frecce hanno lo stesso spessore. Betlemme non è fra i luoghi della carta: proiettata qui con la proiezione di src/mappa/genera.mjs (35,20 E; 31,71 N). */
-var PARTITI={ titolo:"Dove finirono i Romani", sotto:"Partenze e ritorni raccontati dalle fonti, 408-552",
-  fasi:[["408-414","Dopo gli assedi di Alarico e il sacco del 410 molti lasciano Roma. Agostino racconta di profughi a Cartagine, ogni giorno a teatro; Girolamo ne accoglie a Betlemme e scrive che le rive dell'Egitto e dell'Africa sono piene dei loro servi."],
+var PARTITI={ titolo:"Dove finirono i Romani", sotto:"Fughe, deportazioni e ritorni raccontati dalle fonti, 408-552",
+  fasi:[["408-414","Dopo gli assedi di Alarico e il saccheggio del 410, molti lasciano Roma. Agostino racconta di profughi a Cartagine che vanno ogni giorno a teatro; Girolamo ne accoglie a Betlemme e scrive che le coste dell'Egitto e dell'Africa sono piene dei loro servi."],
     ["455","Dopo il sacco del 455 i Vandali portano a Cartagine «molte migliaia» di prigionieri, scelti per età o per mestiere, scrive Prospero. Lì, racconta Vittore di Vita, il vescovo li ospita in due basiliche."],
-    ["537","Durante l'assedio dei Goti, Belisario fa partire per Napoli donne, bambini e servi. Poi molti altri lasciano Roma per la Campania, la Sicilia o dove credono meglio, per mare o lungo la via Appia, scrive Procopio."],
-    ["545-546","Nell'assedio di Totila chi può paga i comandanti ed esce dalla città. Ma molti, sfiniti dalla fame, muoiono appena in cammino o sono presi dai nemici, scrive Procopio."],
-    ["546-547","Presa Roma, Totila manda in Campania tutti gli abitanti, con mogli e figli, e tiene con sé i senatori come prigionieri. Per Procopio la città resta deserta."],
-    ["547","In primavera Belisario rientra a Roma e porta viveri in barca sul Tevere: i Romani dei dintorni tornano in città, scrive Procopio. È il primo ritorno raccontato."],
-    ["552","Dopo la sconfitta di Totila, i Goti uccidono i patrizi che trovano in Campania, scrive Procopio. Molti senatori erano già fuggiti a Costantinopoli e spesso non tornarono: lo scrive uno studioso di oggi, H. Dey."],
-    ["Tre vie","Chi partì, chi morì, chi non nacque. Le fonti raccontano partenze e morti, ma non le contano; delle nascite mancate quelle che abbiamo letto non parlano. Anche la campagna vicina si svuotava."]],
-  fonte:"Fonti lette: Agostino, La città di Dio I 32; Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele e lettera 130 (in traduzione inglese); Prospero d'Aquitania, Cronaca 1375; Vittore di Vita, Storia della persecuzione I 24-27; Procopio, Guerre V 25, VII 17, 22, 23, 24 e VIII 34 (traduzione di Dewing). Per le morti: Zosimo V 39-40, Procopio VI 3 e VII 17, Gregorio di Tours X 1, Paolo Diacono VI 5. La fuga dei senatori a Costantinopoli la scrive uno studioso di oggi, H. Dey (2024, p. 509), non una fonte antica. Campagna: Volpe (2014) e Tiber Valley Project (2020). Le fonti danno partenza e arrivo, non la strada: le strade delle frecce sono uno schema, come i punti nelle regioni, dei morti per strada e dei dintorni. Frecce tutte uguali: nessuna fonte dice quanti partirono." };
+    ["537","Durante l'assedio dei Goti, Belisario fa partire donne, bambini e servi per Napoli. Poi, racconta Procopio, molti altri lasciano Roma per la Campania, la Sicilia o altre destinazioni, per mare o lungo la via Appia."],
+    ["545-546","Durante l'assedio di Totila, chi può permetterselo paga i comandanti per uscire dalla città. Ma molti, sfiniti dalla fame, muoiono poco dopo la partenza o vengono catturati dai nemici, scrive Procopio."],
+    ["546-547","Dopo aver conquistato Roma, Totila manda in Campania tutti gli abitanti, con mogli e figli, e trattiene i senatori come prigionieri. Secondo Procopio la città resta deserta."],
+    ["547","In primavera Belisario rientra a Roma e fa arrivare viveri in barca lungo il Tevere. Secondo Procopio, i Romani che si erano rifugiati nei dintorni tornano in città. È il primo ritorno documentato dalle testimonianze qui citate."],
+    ["552","Dopo la sconfitta di Totila, i Goti uccidono i patrizi, membri dell'aristocrazia romana, che trovano in Campania, scrive Procopio. Molti senatori erano già fuggiti a Costantinopoli e spesso non tornarono, secondo lo storico di oggi H. Dey."],
+    ["Tre cause del calo","Chi partì, chi morì, chi non nacque. Le fonti raccontano le partenze e le morti, ma non ne precisano il numero; quelle consultate non parlano del calo delle nascite. Anche le campagne intorno a Roma si spopolavano."]],
+  fonte:"Fonti lette: Agostino, La città di Dio I 32; Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele e lettera 130 (in traduzione inglese); Prospero d'Aquitania, Cronaca 1375; Vittore di Vita, Storia della persecuzione I 24-27; Procopio, Guerre V 25, VII 17, 22, 23, 24 e VIII 34 (traduzione di Dewing). Per le morti: Zosimo V 39-40, Procopio VI 3 e VII 17, Gregorio di Tours X 1, Paolo Diacono VI 5. La fuga dei senatori a Costantinopoli è riportata da uno storico di oggi, H. Dey (2024, p. 509), non da una fonte antica. Campagna: Volpe (2014) e Tiber Valley Project (2020). Le fonti indicano i luoghi di partenza e di arrivo, non i tragitti. I percorsi delle frecce e i punti che rappresentano le regioni, i morti lungo il cammino e i dintorni di Roma sono schematici. Le frecce hanno tutte lo stesso spessore: nessuna fonte dice quanti partirono." };
 function disegnaPartiti(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.terra||!G.citta) return;
   var oriz=W/H>=1.15, piccolo=oriz&&W<700, laterale=oriz&&!piccolo, pad=oriz?16:10, defs=el('defs',null,svg), fasi=PARTITI.fasi;      // laterale: il quadro finale sta nella colonna accanto alla carta; se no prende tutto il palco
@@ -4509,7 +4509,7 @@ function disegnaPartiti(svg,S,W,H){
     if(ita) CROCI.forEach(function(c){ segni.push({g:croce(F.sopra,F.M(c.p)),m:c.m,t:T[c.m]+c.a}); nomi.push({g:luogo(F.sopra,F.M(c.p),c.nota,11,4,'start','nota'),t:T[c.m]+c.a}); }); }
   var gL=el('g',{'class':'ig-atto'},svg), FL=finestra(gL,defs,'ig-pt-cl',nelDisegno(vista([662,450],485,240)),mb,{}); suCarta(FL,false);
   var gI=el('g',{'class':'ig-atto'},svg), FI=finestra(gI,defs,'ig-pt-ci',vista([489,391],64,122),mb,{}); suCarta(FI,true);
-  [FL,FI].forEach(function(F){ tx(F.sopra,mb[0]+mb[2]-10,mb[1]+18,'ig-m-avverte su-carta vis','le strade sono uno schema','end'); });      // in alto a destra: mar Nero e Adriatico, lontano dai nomi
+  [FL,FI].forEach(function(F){ tx(F.sopra,mb[0]+mb[2]-10,mb[1]+18,'ig-m-avverte su-carta vis','percorsi indicativi','end'); });      // in alto a destra: mar Nero e Adriatico, lontano dai nomi
   /* la colonna accanto alla carta: anno, mete, e le righe «quanti» e «fonte» */
   var STATI=['CARTAGINE, EGITTO, BETLEMME','CARTAGINE: PRIGIONIERI','NAPOLI, CAMPANIA, SICILIA','FUGA DALL\'ASSEDIO','IN CAMPANIA','IL RITORNO','CAMPANIA E COSTANTINOPOLI'];
   var NO='la fonte non lo dice', KR=[[['quanti',NO],['fonti','Agostino; Girolamo']],[['quanti','«molte migliaia»'],['fonti','Prospero; Vittore di Vita']],[['quanti',NO],['fonte','Procopio']],
@@ -4536,7 +4536,7 @@ function disegnaPartiti(svg,S,W,H){
     hh+=8; r.setAttribute('height',r1(hh)); cas.push(g); return hh; }
   function riga(y,s,cl,fs){ var t=el('text',{x:r1(fb[0]),y:r1(y),'class':cl},gF); t.style.fontSize=fs+'px'; var n=adatta(t,s,fb[2],{righe:2,lh:Math.round(fs*1.25)}); righeF.push(t); return n*(t._lh||fs*1.25); }
   [19,17,15.5,14,13,12].some(function(fs,f,L){ cas.concat(righeF).forEach(function(e){ e.remove(); }); cas.length=0; righeF.length=0; var y=fb[1]+28;
-    CAS.forEach(function(c){ y+=casella(y,c,fs)+(fs>=15.5?10:7); }); y+=fs+4; y+=riga(y,'Anche la campagna vicina si svuotava.','ig-pt-riga',Math.max(13,fs-1))+4; y+=riga(y+4,'Quanti erano, anno per anno: «Roma si svuota», nello stesso intermezzo.','ig-pt-richiamo',Math.max(TEL?12:11.5,fs-5));
+    CAS.forEach(function(c){ y+=casella(y,c,fs)+(fs>=15.5?10:7); }); y+=fs+4; y+=riga(y,'Anche la campagna vicina si svuotava.','ig-pt-riga',Math.max(13,fs-1))+4; y+=riga(y+4,'Le stime della popolazione anno per anno: «Roma si svuota», nello stesso intermezzo.','ig-pt-richiamo',Math.max(TEL?12:11.5,fs-5));
     return y<=fb[1]+fb[3]||f===L.length-1; });
   var visto=-1;
   S.passo=function(t){
@@ -4632,7 +4632,7 @@ function apri(chi,tp){
   var daAvv=h('button','ig-da',null,lato); daAvv.type='button'; daAvv.hidden=true; lato.insertBefore(daAvv,frase);
   var comandi=h('div','ig-comandi',null,lato), bP=bottone('ig-b ig-b-play',ICO.pausa,'Pausa',comandi);
   var bInizio=bottone('ig-b ig-b-testo',ICO.prima+'<span>Inizio</span>','Torna all\'inizio',comandi), bI=bottone('ig-b',ICO.indietro,'Momento precedente',comandi);
-  var sc=h('div','ig-scorri',null,comandi), rng=h('input',null,null,sc); rng.type='range'; rng.min=0; rng.max=1000; rng.step=1; rng.value=0; rng.setAttribute('aria-label','Punto dell\'animazione');
+  var sc=h('div','ig-scorri',null,comandi), rng=h('input',null,null,sc); rng.type='range'; rng.min=0; rng.max=1000; rng.step=1; rng.value=0; rng.setAttribute('aria-label','Posizione nell\'animazione');
   var tac=h('div','ig-tacche',null,sc);
   var bA=bottone('ig-b',ICO.avanti,'Momento successivo',comandi), bFine=bottone('ig-b ig-b-testo fine','<span>Fine</span>'+ICO.dopo,'Vai alla fine',comandi);
   var fonte=h('p','ig-fonte',null,lato); h('b',null,'Fonti e avvertenze. ',fonte); fonte.appendChild(document.createTextNode(I.d.fonte));
@@ -4645,16 +4645,20 @@ function apri(chi,tp){
     S={battute:[],dura:1000,passo:function(){},ferma:function(){ if(vivo) ferma(); },strato:function(c,sotto){ var d=h('div','ig-strato '+c); palco.insertBefore(d,sotto?svg:cop); return d; },
       fuori:function(c){ var d=h('div','ig-fuori '+c); lato.insertBefore(d,comandi.nextSibling); return d; }};      // fuori dal palco, nella colonna del testo
     I.disegna(svg,S,W,H); alzaCorpi(svg,TEL); liberaLuoghi(svg); nomiInCima(svg); scansaNomi(svg);
-    tac.textContent=''; S.battute.forEach(function(b,j){ var q=h('button','ig-tacca',null,tac); q.type='button'; q.tabIndex=-1; q.style.left=(b.t/S.dura*100).toFixed(2)+'%'; q.setAttribute('data-et',String(b.anno)); q.setAttribute('aria-label','Vai al quadro '+(j+1)+': '+b.anno);
+    tac.textContent=''; S.battute.forEach(function(b,j){ var q=h('button','ig-tacca',null,tac); q.type='button'; q.tabIndex=-1; q.style.left=(b.t/S.dura*100).toFixed(2)+'%'; q.setAttribute('data-et',String(b.anno)); q.setAttribute('aria-label','Vai alla scena '+(j+1)+': '+b.anno);
       q.addEventListener('click',function(){ vaiA(b.t); }); });      // le tacche si toccano: si salta a quel quadro
   }
   function mostra(){
     S.passo(t); var cv=t>1150; if(cop._v!==cv){ if(!cv){ cop.classList.remove('gira'); void cop.offsetWidth; cop.classList.add('gira'); } cop._v=cv; } cls(cop,'via',cv);
     var b=null; S.battute.forEach(function(x){ if(t>=x.t) b=x; });
     var ch=b?b.anno+'|'+b.testo:'';
-    if(ch!==fraseOra){ fraseOra=ch; fA.textContent=b?b.anno:''; fT.textContent=b?b.testo:I.d.sotto; frase.classList.remove('entra'); void frase.offsetWidth; frase.classList.add('entra'); }
+    if(ch!==fraseOra){ fraseOra=ch; fA.textContent=b?b.anno:''; fT.textContent=b?b.testo:I.d.sotto; stringiFrase(); frase.classList.remove('entra'); void frase.offsetWidth; frase.classList.add('entra'); }
     var p=S.dura?t/S.dura:0; rng.value=Math.round(p*1000); rng.style.setProperty('--p',(p*100).toFixed(2)+'%'); rng.setAttribute('aria-valuetext',b?b.anno+': '+b.testo:I.d.sotto);
   }
+  function stringiFrase(){ frase.style.fontSize=''; if(!TEL||!window.matchMedia) return;      // sui telefoni una frase lunga che spinge i comandi fuori dallo schermo scende di corpo, mezzo punto per volta, fino a 14,5 in piedi e 14 coricato (16 dicembre 2026, testi riscritti dall'utente)
+    var cor=matchMedia('(max-height:500px) and (min-width:601px)').matches, sc=cor?lato:dlg, f=parseFloat(getComputedStyle(frase).fontSize), mn=cor?14:14.5;
+    function sotto(){ return comandi.getBoundingClientRect().bottom-sc.getBoundingClientRect().top+sc.scrollTop>sc.clientHeight+1; }
+    while(f>mn&&sotto()){ f=Math.max(mn,f-.5); frase.style.fontSize=f+'px'; } }
   function segna(){ var fine=t>=S.dura; bP.innerHTML=vivo?ICO.pausa:fine?ICO.rivedi:ICO.play; var et=vivo?'Pausa':fine?'Rivedi dall\'inizio':'Riprendi'; bP.setAttribute('aria-label',et); bP.title=et; cls(dlg,'in-pausa',!vivo&&!fine); }
   function va(ora){ raf=0; if(!vivo||!dlg) return; var dt=prima?Math.min(64,ora-prima):16; prima=ora; t=Math.min(S.dura,t+dt); mostra(); if(t>=S.dura){ vivo=false; segna(); return; } raf=requestAnimationFrame(va); }
   function parti(){ if(t>=S.dura){ t=0; fraseOra=null; } vivo=true; prima=0; segna(); if(!raf) raf=requestAnimationFrame(va); }
@@ -4677,7 +4681,7 @@ function apri(chi,tp){
     if(e.key==='ArrowRight'){ e.preventDefault(); salta(1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); salta(-1); }
     else if(e.key==='Home'&&!e.target.getAttribute('role')){ e.preventDefault(); inizio(); } else if(e.key==='End'&&!e.target.getAttribute('role')){ e.preventDefault(); fineTutto(); }      // Inizio e Fine da tastiera
     else if((e.key===' '||e.key==='k') && e.target.tagName!=='BUTTON'){ e.preventDefault(); if(vivo) ferma(); else parti(); } });
-  var rt=0; function suMisura(){ clearTimeout(rt); rt=setTimeout(function(){ if(!dlg) return; var r=palco.getBoundingClientRect(); if(Math.abs(r.width-W)>6||Math.abs(r.height-H)>6) subito(function(){ costruisci(); mostra(); }); },160); }
+  var rt=0; function suMisura(){ clearTimeout(rt); rt=setTimeout(function(){ if(!dlg) return; var r=palco.getBoundingClientRect(); if(Math.abs(r.width-W)>6||Math.abs(r.height-H)>6) subito(function(){ costruisci(); mostra(); stringiFrase(); }); },160); }
   var ro=window.ResizeObserver?new ResizeObserver(suMisura):null; if(ro) ro.observe(palco); else window.addEventListener('resize',suMisura);      // anche quando cambia solo il palco (caratteri, barre del telefono)
   sgancia=function(){ if(ro) ro.disconnect(); else window.removeEventListener('resize',suMisura); clearTimeout(rt); try{ if(ritorno&&ritorno.focus) ritorno.focus(); }catch(e){} };
   ctl={vai:function(f){ ferma(); t=clamp(f,0,1)*S.dura; if(t<daT) daAvv.hidden=true; subito(mostra); segna(); },

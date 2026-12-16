@@ -1863,3 +1863,15 @@ Riserva 1384.
 8. **Telefono coricato**: in testa a ogni infografica «Infografica animata · n di 20» sta su una riga accanto alla ×; in «Roma si svuota», alla fine, «dove: come nella Roma in 3D» sta sotto il riquadro della città e «Da circa 900.000 / a circa 30.000 / abitanti» a destra, sopra la parte bassa della curva.
 
 **Non a posto, già noto**: sulla carta larga del finale la freccia per Napoli non ha nome e arriva accanto a quella della Campania. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gpartiti/catture/` (fuori dal repository).
+
+## 222. I testi delle infografiche riscritti da te (16 dicembre 2026)
+
+Riserva 1385.
+
+1. **Qualsiasi infografica, al PC**: le frasi sotto il disegno sono le tue (231 righe). Undici sono adattate per non cambiare il fatto (elenco nella riserva), per esempio nel 330 il Laterano «è già stato consacrato», nel 609 il Pantheon «giunto intero», in «Dove finirono i Romani» Dey è «storico di oggi».
+2. **Sul telefono, in piedi e coricato**: quando una frase lunga spingerebbe i comandi fuori dallo schermo, la frase è più piccola (fino a 14,5 punti in piedi, 14 coricato). Da guardare: «Il cielo, il fiume, la malattia» al 791 e «La Curia nel tempo» al 284-305 a telefono coricato: si leggono ancora bene?
+3. **«Senza soldi non c'è esercito», ultimo quadro**: al centro del giro c'è «Una tesi» (versione corta: «Una tesi storica» andava su due righe); sopra la frase l'etichetta resta «Una tesi storica».
+4. **«Adrianopoli», primo quadro, sul telefono**: accanto a Durostoro «passaggio ignoto» (al PC resta «punto di passaggio ignoto»).
+5. **Etichette nuove**: «Tre cause del calo», «Il circolo vizioso», «Una tesi storica», «Che cosa accadde?», «Fuori dall'impero», «Le perdite», «La morte del comandante».
+
+**Non a posto, già noto**: su un telefono basso quasi tutte le frasi lunghe saranno più piccole. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gtesti/catture/` (fuori dal repository).
