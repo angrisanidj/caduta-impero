@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-16T10:04:16.157Z",
- "commit": "3d9f0b8",
- "costruzione_ms": 23330,
+ "quando": "2026-12-16T11:28:20.014Z",
+ "commit": "d62cab3",
+ "costruzione_ms": 24542,
  "anni": {
   "235": {
    "anno": 235,
@@ -3862,7 +3862,7 @@
      ]
     },
     "gente": {
-     "n": 91,
+     "n": 92,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -7254,15 +7254,15 @@
     }
    },
    "tempi": {
-    "prepara": 1140,
-    "strade": 530,
-    "piani": 205,
-    "acquedotti": 12,
-    "appoggio": 44,
-    "scale": 101,
-    "ingressi": 79,
-    "ingombri": 439,
-    "facce": 180,
+    "prepara": 1111,
+    "strade": 666,
+    "piani": 156,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 65,
+    "ingressi": 44,
+    "ingombri": 419,
+    "facce": 175,
     "gente": 188
    },
    "dati": {
@@ -7284,7 +7284,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3310
+   "ms": 3361
   },
   "300": {
    "anno": 300,
@@ -14552,16 +14552,16 @@
     }
    },
    "tempi": {
-    "prepara": 1110,
-    "strade": 523,
-    "piani": 149,
-    "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 95,
-    "ingressi": 80,
-    "ingombri": 645,
-    "facce": 223,
-    "gente": 175
+    "prepara": 1229,
+    "strade": 533,
+    "piani": 140,
+    "acquedotti": 5,
+    "appoggio": 47,
+    "scale": 127,
+    "ingressi": 39,
+    "ingombri": 562,
+    "facce": 176,
+    "gente": 197
    },
    "dati": {
     "tappe": 59,
@@ -14582,7 +14582,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3397
+   "ms": 3478
   },
   "410": {
    "anno": 410,
@@ -18599,7 +18599,7 @@
      ]
     },
     "gente": {
-     "n": 59,
+     "n": 63,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -18645,11 +18645,11 @@
       },
       {
        "punti": 1,
-       "x": -730,
-       "z": 1122.3,
+       "x": -734.7,
+       "z": 1101.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (109 m)"
+       "dove": "Ponte di Probo (89 m)"
       },
       {
        "punti": 1,
@@ -18661,11 +18661,19 @@
       },
       {
        "punti": 1,
-       "x": 343.4,
-       "z": 820,
+       "x": -382.8,
+       "z": 1884.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (57 m)"
+       "dove": "Piramide Cestia (94 m)"
+      },
+      {
+       "punti": 1,
+       "x": 342.6,
+       "z": 799.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (45 m)"
       },
       {
        "punti": 1,
@@ -18754,14 +18762,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Emporio e Porticus Aemilia (36 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1041.8,
-       "z": 1329.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia"
       }
      ],
      "tuttiCasi": [
@@ -18807,11 +18807,11 @@
       },
       {
        "punti": 1,
-       "x": -730,
-       "z": 1122.3,
+       "x": -734.7,
+       "z": 1101.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (109 m)"
+       "dove": "Ponte di Probo (89 m)"
       },
       {
        "punti": 1,
@@ -18823,11 +18823,19 @@
       },
       {
        "punti": 1,
-       "x": 343.4,
-       "z": 820,
+       "x": -382.8,
+       "z": 1884.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (57 m)"
+       "dove": "Piramide Cestia (94 m)"
+      },
+      {
+       "punti": 1,
+       "x": 342.6,
+       "z": 799.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (45 m)"
       },
       {
        "punti": 1,
@@ -18927,14 +18935,6 @@
       },
       {
        "punti": 1,
-       "x": -943.8,
-       "z": 1243.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia"
-      },
-      {
-       "punti": 1,
        "x": -2126.7,
        "z": -1074.9,
        "che": "fuori",
@@ -18959,12 +18959,12 @@
       }
      ],
      "perMille": {
-      "fuori": 59,
+      "fuori": 63,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2448
+     "figure": 2286
     },
     "dati.monumenti": {
      "n": 1,
@@ -18983,16 +18983,16 @@
     }
    },
    "tempi": {
-    "prepara": 1226,
-    "strade": 494,
-    "piani": 147,
-    "acquedotti": 6,
-    "appoggio": 20,
-    "scale": 63,
-    "ingressi": 55,
-    "ingombri": 471,
-    "facce": 180,
-    "gente": 159
+    "prepara": 1413,
+    "strade": 568,
+    "piani": 330,
+    "acquedotti": 12,
+    "appoggio": 30,
+    "scale": 132,
+    "ingressi": 85,
+    "ingombri": 493,
+    "facce": 179,
+    "gente": 187
    },
    "dati": {
     "tappe": 59,
@@ -19007,13 +19007,13 @@
    },
    "peso": {
     "disegni": 279,
-    "triangoli": 2188312,
+    "triangoli": 2186218,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3219
+   "ms": 4025
   },
   "550": {
    "anno": 550,
@@ -23638,16 +23638,16 @@
     }
    },
    "tempi": {
-    "prepara": 1228,
-    "strade": 494,
-    "piani": 140,
-    "acquedotti": 5,
-    "appoggio": 21,
-    "scale": 81,
-    "ingressi": 45,
-    "ingombri": 447,
-    "facce": 171,
-    "gente": 15
+    "prepara": 1469,
+    "strade": 524,
+    "piani": 189,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 87,
+    "ingressi": 80,
+    "ingombri": 623,
+    "facce": 174,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -23662,13 +23662,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2793856,
+    "triangoli": 2801526,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 2971
+   "ms": 3599
   },
   "800": {
    "anno": 800,
@@ -28511,16 +28511,16 @@
     }
    },
    "tempi": {
-    "prepara": 1938,
-    "strade": 765,
-    "piani": 191,
+    "prepara": 1828,
+    "strade": 791,
+    "piani": 172,
     "acquedotti": 8,
-    "appoggio": 25,
-    "scale": 272,
-    "ingressi": 91,
-    "ingombri": 526,
-    "facce": 197,
-    "gente": 16
+    "appoggio": 22,
+    "scale": 84,
+    "ingressi": 64,
+    "ingombri": 476,
+    "facce": 204,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -28541,7 +28541,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4822
+   "ms": 4607
   },
   "852": {
    "anno": 852,
@@ -34222,16 +34222,16 @@
     }
    },
    "tempi": {
-    "prepara": 1700,
-    "strade": 578,
-    "piani": 265,
-    "acquedotti": 10,
-    "appoggio": 30,
-    "scale": 92,
-    "ingressi": 81,
-    "ingombri": 610,
-    "facce": 201,
-    "gente": 19
+    "prepara": 1389,
+    "strade": 526,
+    "piani": 149,
+    "acquedotti": 4,
+    "appoggio": 19,
+    "scale": 59,
+    "ingressi": 51,
+    "ingombri": 464,
+    "facce": 198,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -34252,12 +34252,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4401
+   "ms": 3679
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18685,
+  "ms": 17128,
   "errori": 0,
   "testi": []
  },

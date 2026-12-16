@@ -477,7 +477,7 @@ In quanto tempo l'erba lascia il posto agli arbusti e agli alberi: per i **muri*
 | 5 · 554-750 | 45.000-50.000 nel 590-600, 32.000 nel 680, 25.000 nel 750 |
 | 6 · 750-852 | circa 30.000 (forchetta 20.000-60.000) |
 
-Nota: Procopio dà 500 uomini rimasti nel 546 (VII 20, 19), molto sotto la curva del 550. È un momento, non una media.
+Nota: Procopio dà 500 uomini rimasti nel 546 fra la gente comune, «among the common people», oltre ai soldati e ai patrizi (VII 20, 19), molto sotto la curva del 550. È un momento, non una media.
 
 ## Abitare a Roma: insulae, domus, horti (quarta parte, 25 novembre 2026, sera)
 

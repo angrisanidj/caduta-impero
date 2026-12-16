@@ -187,13 +187,13 @@ function squarify(voci,x,y,w,hh){
    in 3D e si spengono con il criterio di js/citta.js (vedi doveAbitanti, più sotto). Accanto, la curva con la forchetta delle stime e le note sugli eventi delle tappe. */
 var ROMA={ titolo:'Roma si svuota', sotto:'Gli abitanti di Roma dal 235 all\'852, secondo le stime',
   momenti:[[271,"Aureliano fa costruire le nuove mura: diciannove chilometri.","Le mura di Aureliano"],[410,"I Goti di Alarico saccheggiano Roma per tre giorni.","Il sacco dei Goti"],
-    [419,"Le razioni di carne di maiale fanno stimare circa mezzo milione di abitanti.","Le razioni di carne"],
+    [419,"Dalle razioni di carne di maiale gli studiosi ricavano da 250.000 a 500.000 abitanti.","Le razioni di carne"],
     [455,"I Vandali saccheggiano Roma per quattordici giorni.","Il sacco dei Vandali"],[476,"Deposto Romolo Augustolo, a Roma il Senato continua a riunirsi.","Deposto Romolo Augustolo"],
     [537,"I Goti tagliano tutti gli acquedotti: le terme non possono più funzionare.","Tagliati gli acquedotti"],
     [546,"Totila entra a Roma e la fa evacuare.","Totila fa evacuare Roma"],[590,"Peste e piena del Tevere: Gregorio Magno diventa papa.","Peste e piena del Tevere"],
     [663,"Costante II porta via il bronzo dei monumenti.","Via il bronzo dei monumenti"],
     [780,"Papa Adriano I fa riparare quattro acquedotti.","Riparati quattro acquedotti"],[846,"I Saraceni saccheggiano San Pietro, fuori dalle mura.","I Saraceni a San Pietro"]],
-  fonte:"Stime: Krautheimer, Durliat, il Companion to Rome del 2026 e gli altri studi citati in fondo alla pagina. La linea è una media fra le stime; la fascia chiara va dalla più bassa alla più alta. Prima del VI secolo i numeri vengono soprattutto dalle razioni di cibo; dopo, quasi solo dall'archeologia. Nella città ogni punto pieno vale 10.000 abitanti della linea centrale, i cerchi vuoti arrivano alla stima più alta. "+(window.RM&&RM.isolati&&RM.isolati.length
+  fonte:"Stime: Krautheimer, Durliat, Dey, il Companion to Rome del 2026 e gli altri studi citati in fondo alla pagina. La linea è una media fra le stime; la fascia chiara va dalla più bassa alla più alta. Prima del VI secolo i numeri vengono soprattutto dalle razioni di cibo; dopo, quasi solo dall'archeologia. Nella città ogni punto pieno vale 10.000 abitanti della linea centrale, i cerchi vuoti arrivano alla stima più alta. "+(window.RM&&RM.isolati&&RM.isolati.length
     ? "I punti accesi stanno dove, nella Roma in 3D, le case sono ancora abitate in quell'anno. È una ricostruzione del modello, non una mappa degli scavi."
     : window.RM&&RM.NUCLEI
     ? "I punti accesi seguono lo stesso criterio della Roma in 3D (fino al VII secolo un po' in tutta la città, poi lungo il Tevere e attorno alle chiese), calcolato senza la città in 3D. È una ricostruzione del modello, non una mappa degli scavi."

@@ -1837,3 +1837,13 @@ Riserve 1377-1381.
 4. **Telefono coricato, 546, a tutto schermo, «Guarda la scena»**: durante la prima riga (di notte) esci dal tutto schermo: la luce torna giorno; tornando a tutto schermo la scena riprende (prima di notte, poi il giorno).
 
 **Non a posto, già noto**: i numeri delle altezze (145, 228, 263, 430 px) sono scritti a mano; la milizia è vista da lontano, uomini come puntini. Non provati: telefono vero, Safari, Firefox, tocco al PC. Catture in `src/prove/gritocchi16/` (fuori dal repository).
+
+## 220. Abitanti di Roma nel V secolo più bassi (16 dicembre 2026)
+
+Riserva 1383.
+
+1. **Tappe fra il 418 e il 476**: il numero in alto dice circa 400.000 fino al 452 e circa 200.000 nel 476; le stime partono da più in basso. In città ci sono più case lasciate, senza che sembri già in rovina.
+2. **Intermezzo del 590, «La città»**: frase nuova su quanti abitanti si ricavano dalle razioni; **«Roma si svuota»**, sosta del 419: «da 250.000 a 500.000 abitanti».
+3. **Tappa del 546**: gli abitanti vanno in Campania, i senatori restano con Totila.
+
+**Non a posto, già noto**: Barnish 1987 non letto; il 476 è un'interpolazione. Non provati: telefono vero, ogni tappa una per una.
