@@ -1793,3 +1793,27 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-copertina.gira>.ig-ci-cop{animation:ig-su .8s cubic-bezier(.2,.8,.2,1) both}
 .ig-ci-ev-a.nascosto{display:none}
 .ig-ci-ev-a{paint-order:stroke;stroke:#FBF6EA;stroke-width:3px;stroke-linejoin:round}
+
+/* 20. Dove finirono i Romani (16 dicembre 2026): tutte le frecce dello stesso spessore (nessuna quantità); il ritorno tratteggiato; le frecce dei momenti passati attenuate */
+.ig-partiti .ig-rt-l,.ig-partiti .ig-rt-l.schema{stroke-width:3}
+.ig-partiti .ig-rt-l.schema{stroke-dasharray:7 5}
+.ig-partiti .ig-rt.vis.passata{opacity:.3}
+.ig-partiti .ig-sg.vis.passata{opacity:.45}
+.ig-v-luogo.regione .ig-v-punto,.ig-v-luogo.nota .ig-v-punto{display:none}
+.ig-v-luogo.regione .ig-v-nome{font-style:italic;letter-spacing:.03em}
+.ig-v-luogo.nota .ig-v-nome{font-size:12px;font-style:italic;fill:#5A2A1E}
+.ig-pt-morte-c{fill:rgba(251,246,234,.94);stroke:#221C18;stroke-width:1.4}
+.ig-pt-croce{fill:none;stroke:#221C18;stroke-width:2;stroke-linecap:round}
+.ig-pt-cas{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ig-pt-cas.vis{opacity:1;transform:none}
+.ig-pt-cas-r{fill:rgba(255,253,248,.94);stroke:rgba(34,28,24,.18);stroke-width:1.2}
+.ig-pt-cas.senza .ig-pt-cas-r{fill:rgba(255,253,248,.6);stroke:#7A5617;stroke-dasharray:5 4}      /* «nati meno»: le fonti lette non ne parlano, la casella è tratteggiata */
+.ig-pt-cas-k{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.14em;fill:#7A1F2B}
+.ig-pt-cas-t{font-family:var(--serif);fill:var(--ink,#221C18)}
+.ig-pt-cas-s{font-family:var(--ui);fill:#5F554B}
+.ig-pt-riga{font-family:var(--serif);font-style:italic;fill:var(--ink,#221C18);opacity:0;transition:opacity .8s}
+.ig-pt-richiamo{font-family:var(--ui);fill:#5F554B;opacity:0;transition:opacity .8s}
+.ig-pt-riga.vis,.ig-pt-richiamo.vis{opacity:1}
+.ig-pt-fin .ig-m-testata{fill:#6A4A12}
+.ig-partiti .ig-p-sch-k{fill:#5F554B}      /* sul telefono, sul fondo del palco, il grigio delle chiavi dava 3,26 a 1 */      /* sul fondo del palco l'oro della testata dava 4,41 a 1 */
+@media (prefers-reduced-motion:reduce){ .ig-pt-cas,.ig-pt-riga,.ig-pt-richiamo{transition:none} }

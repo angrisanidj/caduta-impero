@@ -1847,3 +1847,16 @@ Riserva 1383.
 3. **Tappa del 546**: gli abitanti vanno in Campania, i senatori restano con Totila.
 
 **Non a posto, già noto**: Barnish 1987 non letto; il 476 è un'interpolazione. Non provati: telefono vero, ogni tappa una per una.
+
+## 221. Infografica nuova: «Dove finirono i Romani» (16 dicembre 2026)
+
+Riserva 1384.
+
+1. **Intermezzo del 590, «La città»**: sotto il testo ci sono due inviti, «Roma si svuota» e «Dove finirono i Romani» (al PC uno accanto all'altro, sul telefono uno sotto l'altro).
+2. **Apri «Dove finirono i Romani» e lasciala andare (circa un minuto)**: dal 408 al 552 le frecce partono da Roma una alla volta, tutte dello stesso spessore; quelle dei momenti passati restano chiare. Dal 537 al 552 la carta si avvicina all'Italia; nel 552 torna larga per la freccia di Costantinopoli. Il ritorno del 547 è tratteggiato e di un altro colore; le croci segnano i morti per strada (545-546) e i patrizi uccisi (552).
+3. **Colonna accanto alla carta**: a ogni momento «quanti» (quasi sempre «la fonte non lo dice»; nel 455 «molte migliaia») e la fonte. Nel 552 si legge che Costantinopoli viene da uno studioso di oggi.
+4. **Fine**: tre caselle, «Partiti», «Morti», «Nati meno» (tratteggiata: le fonti lette non ne parlano), la riga sulla campagna e il rimando a «Roma si svuota». Le avvertenze in fondo dicono che strade e alcuni punti sono uno schema.
+5. **«Roma si svuota»**: in fondo alle avvertenze c'è il rimando a «Dove finirono i Romani».
+6. **Con il movimento ridotto del sistema (o `?fermo=1`)** si vede subito il quadro finale e sotto tutti i momenti in fila.
+
+**Non a posto, già noto**: nel finale, sulla carta larga, le frecce verso Napoli, Campania e Sicilia si affollano vicino a Roma senza nome. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gpartiti/catture/` (fuori dal repository).

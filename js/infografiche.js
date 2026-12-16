@@ -197,7 +197,7 @@ var ROMA={ titolo:'Roma si svuota', sotto:'Gli abitanti di Roma dal 235 all\'852
     ? "I punti accesi stanno dove, nella Roma in 3D, le case sono ancora abitate in quell'anno. È una ricostruzione del modello, non una mappa degli scavi."
     : window.RM&&RM.NUCLEI
     ? "I punti accesi seguono lo stesso criterio della Roma in 3D (fino al VII secolo un po' in tutta la città, poi lungo il Tevere e attorno alle chiese), calcolato senza la città in 3D. È una ricostruzione del modello, non una mappa degli scavi."
-    : "Dove cadano i punti non ha significato.") };
+    : "Dove cadano i punti non ha significato.")+" Dove andò chi partì, secondo le fonti: «Dove finirono i Romani», nell'intermezzo «La città»." };      /* il richiamo reciproco con «Dove finirono i Romani» (16 dicembre 2026) */
 
 /* Dove restano gli abitanti (24 novembre 2026, l'utente: «dove effettivamente sono rimasti, non a caso»). I punti sono 120 isolati della città in 3D
    (RM.isolati, js/citta.js), dentro le mura e lontani fra loro; a ogni anno si accendono per primi quelli che la città lascia per ultimi, con lo stesso rango
@@ -4434,6 +4434,121 @@ function scena536(p,defs,b,id){
     o(ombre,1-v); props.forEach(function(e){ o(e,1-v*.85); }); o(piatto,.5*v); o(foschia,.3*v); o(fantG,fa||0); if(br) fissa(br,'transform','rotate('+r1(-150*(al||0))+' 3.6 -21.5)'); }};
 }
 
+/* ======================================================================
+   20. Dove finirono i Romani (408-552)
+   Aggiunta il 16 dicembre 2026 (consegna src/prove/consegne/consegna-popolazione-2-infografica.md) nell'intermezzo del 590 «La città», accanto a «Roma si svuota», che resta.
+   Fonte unica: il fascicolo src/testi/dossier/popolazione-dove-finita.md (tabelle 3, 4 e 5, decisione al 10 bis, Dey 2024 al 10 ter). Un fatto, una freccia:
+   - 408-414: profughi del sacco a Cartagine (Agostino, La città di Dio I 32); a Betlemme «every day», e «the shores of the whole East, of Egypt, of Africa» piene dei loro servi
+     (Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele, nella traduzione inglese; lettera 130, 4 e 7). Nessun numero.
+   - 455: «multaque milia captivorum … Cartaginem abducta sunt» (Prospero 1375, già nel commento di js/dati.js); Vittore di Vita I 24-27: il vescovo Deogratias li ospita in due basiliche.
+   - 537: Procopio V 25, 2-10: donne, bambini e servi a Napoli; poi «the great majority» in Campania, in Sicilia e altrove; chi in barca, chi a piedi sulla via Appia. Nessun numero.
+   - 545-546: Procopio VII 17, 23-25: chi paga i comandanti esce; i più muoiono appena in cammino, per acqua o per terra; molti presi per strada. Nessuna meta.
+   - 546-547: Procopio VII 22, 19 e VII 23, 18: tutti gli altri, con mogli e figli, in Campania; i senatori tenuti con sé, poi lasciati in Campania sotto guardia.
+   - 547: Procopio VII 24, 7: i Romani dei dintorni si raccolgono in città, con i viveri portati da Belisario in barca sul Tevere. Il primo ritorno raccontato.
+   - 552: Procopio VIII 34, 5-6: i senatori stavano nelle città della Campania; i Goti cercano in tutto il paese e uccidono i patrizi. Dey 2024, p. 509 (studioso di oggi, non una fonte
+     antica): molti senatori fuggiti a Costantinopoli, spesso senza tornare (il capitolo di Oppedisano a cui rimanda non è letto).
+   - quadro finale: morti per fame e assedi nel 408-410 (Zosimo V 39-40), nel 538 (Procopio VI 3) e nel 546 (Procopio VII 17); pesti del 590 (Gregorio di Tours X 1) e del 680
+     (Paolo Diacono VI 5); delle nascite mancate nessuna fonte letta parla (il modello della «tomba urbana» non è letto: non si scrive); la campagna vicina: Volpe 2014 e Tiber Valley
+     Project 2020 (sezione 6 del fascicolo).
+   Schemi, detti nelle avvertenze: la strada di ogni freccia (per mare o per terra, scelta da noi), il punto dei morti per strada, quello dei dintorni del 547 e il punto in Campania.
+   Nessuna quantità: tutte le frecce hanno lo stesso spessore. Betlemme non è fra i luoghi della carta: proiettata qui con la proiezione di src/mappa/genera.mjs (35,20 E; 31,71 N). */
+var PARTITI={ titolo:"Dove finirono i Romani", sotto:"Partenze e ritorni raccontati dalle fonti, 408-552",
+  fasi:[["408-414","Dopo gli assedi di Alarico e il sacco del 410 molti lasciano Roma. Agostino racconta di profughi a Cartagine, ogni giorno a teatro; Girolamo ne accoglie a Betlemme e scrive che le rive dell'Egitto e dell'Africa sono piene dei loro servi."],
+    ["455","Dopo il sacco del 455 i Vandali portano a Cartagine «molte migliaia» di prigionieri, scelti per età o per mestiere, scrive Prospero. Lì, racconta Vittore di Vita, il vescovo li ospita in due basiliche."],
+    ["537","Durante l'assedio dei Goti, Belisario fa partire per Napoli donne, bambini e servi. Poi molti altri lasciano Roma per la Campania, la Sicilia o dove credono meglio, per mare o lungo la via Appia, scrive Procopio."],
+    ["545-546","Nell'assedio di Totila chi può paga i comandanti ed esce dalla città. Ma molti, sfiniti dalla fame, muoiono appena in cammino o sono presi dai nemici, scrive Procopio."],
+    ["546-547","Presa Roma, Totila manda in Campania tutti gli abitanti, con mogli e figli, e tiene con sé i senatori come prigionieri. Per Procopio la città resta deserta."],
+    ["547","In primavera Belisario rientra a Roma e porta viveri in barca sul Tevere: i Romani dei dintorni tornano in città, scrive Procopio. È il primo ritorno raccontato."],
+    ["552","Dopo la sconfitta di Totila, i Goti uccidono i patrizi che trovano in Campania, scrive Procopio. Molti senatori erano già fuggiti a Costantinopoli e spesso non tornarono: lo scrive uno studioso di oggi, H. Dey."],
+    ["Tre vie","Chi partì, chi morì, chi non nacque. Le fonti raccontano partenze e morti, ma non le contano; delle nascite mancate quelle che abbiamo letto non parlano. Anche la campagna vicina si svuotava."]],
+  fonte:"Fonti lette: Agostino, La città di Dio I 32; Girolamo, prefazioni ai libri III e VII del Commento a Ezechiele e lettera 130 (nella traduzione inglese); Prospero d'Aquitania, Cronaca 1375; Vittore di Vita, Storia della persecuzione I 24-27; Procopio, Guerre V 25, VII 17, 22, 23, 24 e VIII 34 (traduzione di Dewing). Per le morti Zosimo V 39-40, Procopio VI 3 e VII 17, Gregorio di Tours X 1, Paolo Diacono VI 5. Che molti senatori fossero fuggiti a Costantinopoli lo scrive uno studioso di oggi, H. Dey (2024, p. 509), non una fonte antica. Per la campagna: Volpe (2014) sulle ville vicino a Roma e il Tiber Valley Project (2020). Le fonti dicono da dove si parte e dove si arriva, non la strada: le strade delle frecce, per mare o per terra, sono uno schema; il punto d'arrivo è la città o la regione nominata. Sono schemi anche il punto dei morti per strada del 545-546, quello dei dintorni da cui si torna nel 547 e il punto in Campania. Tutte le frecce hanno lo stesso spessore perché nessuna fonte dice quanti partirono. Quanti erano gli abitanti, anno per anno: «Roma si svuota», nello stesso intermezzo." };
+function disegnaPartiti(svg,S,W,H){
+  var G=window.RM_MAPPA; if(!G||!G.terra||!G.citta) return;
+  var oriz=W/H>=1.15, piccolo=oriz&&W<700, laterale=oriz&&!piccolo, pad=oriz?16:10, defs=el('defs',null,svg), fasi=PARTITI.fasi;      // laterale: il quadro finale sta nella colonna accanto alla carta; se no prende tutto il palco
+  var T=[1300,9800,16000,23000,28800,34600,40000,48000], tFin=T[7]+7600, CV='#7A1F2B', CR='#2F5864';
+  /* impaginazione: la carta e la colonna, come nei «Barbari»; la vista non scende sotto il bordo del disegno, se no una fascia azzurra sotto l'Africa sembra mare */
+  function nelDisegno(v){ if(v[1]+v[3]>G.h) v[1]=Math.max(0,G.h-v[3]); return v; }
+  var mb, cb;
+  if(oriz){ var mw=Math.round(W*(piccolo?.66:.64))-pad; mb=[pad,pad,mw,H-2*pad]; cb=[pad+mw+(piccolo?12:26),pad+2,W-(pad+mw+(piccolo?12:26))-pad,H-2*pad-4]; }      // a telefono coricato la colonna resta larga quanto basta per «COSTANTINOPOLI»
+  else { var mh=Math.round(Math.min(H*.6,(W-2*pad)/1.25)); mb=[pad,pad,W-2*pad,mh]; cb=[pad,pad+mh+12,W-2*pad,H-(pad+mh+12)-6]; }
+  function vista(c,w,h){ var r=mb[2]/mb[3]; if(w/h<r) w=h*r; else h=w/r; return [c[0]-w/2,c[1]-h/2,w,h]; }
+  /* i punti, in unità della carta: Roma, la foce del Tevere, Betlemme (proiettata qui), il punto in Campania (schema) */
+  var R=[473.2,351.3], OST=[469.5,354.7], BET=[887,517.1], CAMP=[507.3,369];
+  /* i fatti: m il momento; a e b inizio e fine del tratto, in millesimi dopo T[m]; L solo sulla carta larga, I anche su quella dell'Italia; arr il nome d'arrivo [chiave, nome, tipo, punto, dx, dy, allineamento] */
+  var FATTI=[
+    {m:0,a:500,b:2500,pts:[R,OST,[462,380],[457,410],[447,440],[435.5,458.4]],arr:['cartagine','Cartagine','',null,0,19,'middle']},
+    {m:0,a:2700,b:4900,pts:[R,OST,[474,385],[490,412],[525.5,430.4],[552,446],[605,470],[692,500],[760,532],[800,550]],arr:['egitto','Egitto','regione',[800,550],0,18,'middle']},
+    {m:0,a:5100,b:7500,pts:[R,[480,356],[490,364],[510,370],[540,376],[561.6,375.9],[580,395],[598,425],[612,452],[655,470],[690,468],[717,467],[770,482],[830,507],[864,521],BET],arr:['betlemme','Betlemme','',BET,-8,-8,'end']},
+    {m:1,a:500,b:2600,pts:[R,OST,[478,385],[474,420],[458,446],[435.5,458.4]],arr:['cartagine','Cartagine','',null,0,19,'middle']},
+    {m:2,a:400,b:2100,I:1,pts:[R,OST,[472,362],[480,368],[490,371],[501.7,373.4]],arr:['napoli','Napoli','',null,6,15,'start']},
+    {m:2,a:2400,b:4200,I:1,pts:[R,OST,[470,380],[478,410],[489,428],[496.5,434]],arr:['sicilia','Sicilia','regione',[496.5,434],8,16,'start']},
+    {m:3,a:500,b:1800,I:1,pts:[R,[481,349.6],[488,347.6]],morte:[488,347.6],nota:'morti per strada'},      // verso l'interno, sopra la freccia della Campania: il punto è uno schema
+    {m:4,a:500,b:2300,I:1,pts:[R,[484,353],[494,358],[502,363.5],CAMP],arr:['campania','Campania','regione',CAMP,9,-6,'start']},
+    {m:5,a:500,b:2100,I:1,ritorno:1,pts:[[468,333],[471,341],[472.6,348.2]],nota:'dai dintorni'},
+    {m:6,a:3300,b:6200,pts:[R,[480,338],[489,320],[515,324],[550,340],[584.9,359.6],[607,362.4],[627.7,366.8],[642.4,368.6],[662.9,358.1],[700,352],[721.7,349.6],[737.7,346]],arr:['costantinopoli','Costantinopoli','',null,0,-11,'middle']}];
+  var CROCI=[{m:6,a:500,p:[513,362],nota:'patrizi uccisi'}];
+  function croce(par,q){ var g=el('g',{'class':'ig-sg ig-pt-morte',transform:'translate('+xy(q)+')'},par); el('circle',{r:8,'class':'ig-pt-morte-c'},g); el('path',{d:'M0 -5 V5 M-3.5 -1.6 H3.5','class':'ig-pt-croce'},g); return g; }
+  /* le due carte: il Mediterraneo (tutti i fatti; i nomi solo dei suoi) e l'Italia del sud (solo i fatti vicini a Roma, coi loro nomi) */
+  var tracce=[], segni=[], nomi=[];
+  function suCarta(F,ita){ var visti={};
+    nomi.push({g:luogo(F.sopra,F.M(R),'Roma',-9,-7,'end','roma grande'),t:0});
+    FATTI.forEach(function(f){ if(ita&&!f.I) return;
+      tracce.push({r:rotta(F.sopra,defs,f.pts.map(F.M),{c:f.ritorno?CR:CV,schema:!!f.ritorno}),f:f});
+      var t0=T[f.m]+f.b-150, a=f.arr;
+      if(a&&(ita||!f.I)){ if(visti[a[0]]) visti[a[0]].t=Math.min(visti[a[0]].t,t0); else { visti[a[0]]={g:luogo(F.sopra,a[3]?F.M(a[3]):F.C(a[0]),a[1],a[4],a[5],a[6],a[2]),t:t0}; nomi.push(visti[a[0]]); } }
+      if(ita&&f.morte) segni.push({g:croce(F.sopra,F.M(f.morte)),m:f.m,t:T[f.m]+f.b});
+      if(ita&&f.nota) nomi.push({g:luogo(F.sopra,F.M(f.morte||f.pts[0]),f.nota,f.morte?11:-6,f.morte?4:-6,f.morte?'start':'end','nota'),t:T[f.m]+f.b}); });
+    if(ita) CROCI.forEach(function(c){ segni.push({g:croce(F.sopra,F.M(c.p)),m:c.m,t:T[c.m]+c.a}); nomi.push({g:luogo(F.sopra,F.M(c.p),c.nota,11,4,'start','nota'),t:T[c.m]+c.a}); }); }
+  var gL=el('g',{'class':'ig-atto'},svg), FL=finestra(gL,defs,'ig-pt-cl',nelDisegno(vista([662,450],485,240)),mb,{}); suCarta(FL,false);
+  var gI=el('g',{'class':'ig-atto'},svg), FI=finestra(gI,defs,'ig-pt-ci',vista([489,391],64,122),mb,{}); suCarta(FI,true);
+  [FL,FI].forEach(function(F){ tx(F.sopra,mb[0]+mb[2]-10,mb[1]+18,'ig-m-avverte su-carta vis','le strade sono uno schema','end'); });      // in alto a destra: mar Nero e Adriatico, lontano dai nomi
+  /* la colonna accanto alla carta: anno, mete, e le righe «quanti» e «fonte» */
+  var STATI=['CARTAGINE, EGITTO, BETLEMME','CARTAGINE: PRIGIONIERI','NAPOLI, CAMPANIA, SICILIA','FUGA DALL\'ASSEDIO','IN CAMPANIA','IL RITORNO','CAMPANIA E COSTANTINOPOLI'];
+  var NO='la fonte non lo dice', KR=[[['quanti',NO],['fonti','Agostino; Girolamo']],[['quanti','«molte migliaia»'],['fonti','Prospero; Vittore di Vita']],[['quanti',NO],['fonte','Procopio']],
+    [['meta','la fonte non la dice'],['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonte','Procopio']],[['quanti',NO],['fonti','Procopio; per Costantinopoli H. Dey, studioso di oggi']]];
+  var gK=el('g',{'class':'ig-p-col-d'},svg), fsA=oriz?Math.min(piccolo?26:44,cb[2]/5.2):Math.min(24,W/13), tA=tx(gK,cb[0],cb[1]+fsA*.82,'ig-p-anno',''), ySt=cb[1]+fsA*1.08+(oriz?14:12), tSt=el('text',{x:r1(cb[0]),y:r1(ySt),'class':'ig-p-stato'},gK), gKq=el('g',null,gK);
+  function scriviK(ii,y){ gKq.textContent=''; var c=KR[ii]; if(!c) return; var fondo=cb[1]+cb[3];      // come nei «Barbari»: chiave e valore sulla stessa riga se ci stanno, se no il valore sotto; una riga senza posto resta nella frase
+    c.forEach(function(r){ var g=el('g',null,gKq), kk=tx(g,cb[0],0,'ig-p-sch-k',''), v=tx(g,0,0,'ig-p-sch-v','',oriz?'start':'end'); v.style.fontSize=(oriz&&!piccolo?16:14)+'px';
+      adatta(kk,r[0].toUpperCase(),cb[2],{righe:2,min:11}); var nk=kk.childNodes.length||1, lk=kk._lh||14, sotto=oriz||largo(kk)+12+(function(){ v.textContent=r[1]; return largo(v); })()>cb[2];
+      if(sotto){ v.setAttribute('x',r1(cb[0])); v.setAttribute('text-anchor','start'); } else v.setAttribute('x',r1(cb[0]+cb[2]));
+      adatta(v,r[1],sotto?cb[2]:cb[2]-largo(kk)-12,{righe:3,min:11}); var nv=v.childNodes.length||1, lv=v._lh||17;
+      var hh=sotto?8+nk*lk+nv*lv+4:Math.max(oriz?(piccolo?34:40):28,8+nk*lk+4);
+      if(y+hh>fondo+2){ g.remove(); return; }
+      el('line',{x1:r1(cb[0]),x2:r1(cb[0]+cb[2]),y1:r1(y),y2:r1(y),'class':'ig-p-sch-filo'},g); g.insertBefore(g.lastChild,g.firstChild);
+      kk.setAttribute('y',r1(y+lk+3)); [].forEach.call(kk.childNodes,function(q){ if(q.setAttribute) q.setAttribute('x',r1(cb[0])); });
+      v.setAttribute('y',r1(sotto?y+nk*lk+lv+3:y+lk+3)); [].forEach.call(v.childNodes,function(q){ if(q.setAttribute) q.setAttribute('x',v.getAttribute('x')); });
+      y+=hh; }); }
+  /* il quadro finale: tre caselle (partiti, morti, nati meno), la campagna e il richiamo a «Roma si svuota» */
+  var fb=laterale?cb.slice():[pad+(oriz?6:0),pad,W-2*pad-(oriz?12:0),H-2*pad], gF=el('g',{'class':'ig-atto ig-pt-fin'},svg), cas=[], righeF=[];
+  var CAS=[['partiti','Le fonti ne parlano, ma non li contano.','le partenze di questa carta, dal 408 al 552',''],['morti','Le fonti ne parlano, ma non li contano.','fame e assedi nel 408-410, nel 538 e nel 546; pestilenze nel 590 e nel 680',''],['nati meno','Le fonti che abbiamo letto non ne parlano.','','senza']];
+  var tF=tx(gF,fb[0],fb[1]+14,'ig-m-testata',''); adatta(tF,'TRE VIE PER SVUOTARE UNA CITTÀ',fb[2],{righe:1});
+  function casella(y,c,fs){ var g=el('g',{'class':'ig-pt-cas'+(c[3]?' '+c[3]:'')},gF), r=el('rect',{x:r1(fb[0]),y:r1(y),width:r1(fb[2]),rx:10,'class':'ig-pt-cas-r'},g), lh=Math.round(fs*1.22), fsS=Math.max(TEL?12:11.5,Math.round(fs*.8*2)/2), lhS=Math.round(fsS*1.28);
+    tx(g,fb[0]+12,y+18,'ig-pt-cas-k',c[0].toUpperCase()); var tt=el('text',{x:r1(fb[0]+12),y:r1(y+20+lh*.92),'class':'ig-pt-cas-t'},g); tt.style.fontSize=fs+'px'; var hh=20+lh*avvolgi(tt,c[1],fb[2]-24,lh)+6;
+    if(c[2]){ var ts=el('text',{x:r1(fb[0]+12),y:r1(y+hh+fsS*.9),'class':'ig-pt-cas-s'},g); ts.style.fontSize=fsS+'px'; hh+=lhS*avvolgi(ts,c[2],fb[2]-24,lhS)+2; }
+    hh+=8; r.setAttribute('height',r1(hh)); cas.push(g); return hh; }
+  function riga(y,s,cl,fs){ var t=el('text',{x:r1(fb[0]),y:r1(y),'class':cl},gF); t.style.fontSize=fs+'px'; var n=adatta(t,s,fb[2],{righe:2,lh:Math.round(fs*1.25)}); righeF.push(t); return n*(t._lh||fs*1.25); }
+  [19,17,15.5,14,13,12].some(function(fs,f,L){ cas.concat(righeF).forEach(function(e){ e.remove(); }); cas.length=0; righeF.length=0; var y=fb[1]+28;
+    CAS.forEach(function(c){ y+=casella(y,c,fs)+(fs>=15.5?10:7); }); y+=fs+4; y+=riga(y,'Anche la campagna vicina si svuotava.','ig-pt-riga',Math.max(13,fs-1))+4; y+=riga(y+4,'Quanti erano, anno per anno: «Roma si svuota», nello stesso intermezzo.','ig-pt-richiamo',Math.max(TEL?12:11.5,fs-5));
+    return y<=fb[1]+fb[3]||f===L.length-1; });
+  var visto=-1;
+  S.passo=function(t){
+    var i=-1; T.forEach(function(x,j){ if(t>=x) i=j; }); var ii=Math.max(0,i), fin=i>=7;
+    var v=i<2?'L':i<6?'I':i===6?(t<T[6]+2800?'I':'L'):(laterale?'L':'');      // nel 552 prima la Campania, poi la carta larga per Costantinopoli
+    cls(gL,'vis',v==='L'); cls(gI,'vis',v==='I');
+    tracce.forEach(function(q){ var f=q.f; segui(q.r,E.io(fase(t,T[f.m]+f.a,T[f.m]+f.b))); cls(q.r.g,'passata',!fin&&i>f.m); });
+    segni.forEach(function(s){ cls(s.g,'vis',t>=s.t); cls(s.g,'passata',!fin&&i>s.m); });
+    nomi.forEach(function(n){ cls(n.g,'vis',t>=n.t); });
+    cls(gK,'vis',t>=T[0]-300&&!fin); cls(gF,'vis',fin);
+    cas.forEach(function(g,j){ cls(g,'vis',t>=T[7]+400+j*600); }); righeF.forEach(function(e,j){ cls(e,'vis',t>=T[7]+2400+j*700); });
+    if(i!==visto&&i<7){ visto=i; scrivi(tA,i<0?'':fasi[ii][0]); var fa=fsA; tA.style.fontSize=fa+'px'; while(largo(tA)>cb[2]&&fa>14){ fa-=2; tA.style.fontSize=fa+'px'; }
+      tSt.textContent=''; tSt.style.fontSize=''; tSt.style.letterSpacing=''; var ns=i>=0?avvolgi(tSt,STATI[ii],cb[2],16):1, wS0=0; [].forEach.call(tSt.querySelectorAll('tspan'),function(q){ wS0=Math.max(wS0,largo(q)); }); if(wS0>cb[2]*.97){ tSt.style.fontSize=Math.max(TEL?12:11,Math.floor(15*cb[2]*.9/wS0))+'px'; tSt.style.letterSpacing='.04em'; }      /* una parola sola più larga della colonna («COSTANTINOPOLI» a 812 x 375) si stringe */
+      scriviK(ii,ySt+(ns-1)*16+(oriz?20:16));
+      if(laterale){ gK.removeAttribute('transform'); var bK=null; try{ bK=gK.getBBox(); }catch(e){} if(bK&&bK.height) gK.setAttribute('transform','translate(0,'+r1(Math.max(0,(cb[3]-bK.height)/2-(bK.y-cb[1])-8))+')'); } }      // a 1280 la colonna sta a metà altezza accanto alla carta
+  };
+  S.dura=tFin;
+  S.battute=fasi.map(function(f,j){ return {t:T[j],anno:f[0],testo:f[1]}; });
+}
+
 var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno===590&&t.intermezzo || t.anno===852&&t.intermezzo; }},
   moneta:{d:MONETA, disegna:disegnaMoneta, tappe:function(t){ return t.anno===284&&t.intermezzo || t.anno===301&&!t.intermezzo; }},      // solo nell'intermezzo «La moneta» (23 novembre 2026, l'utente: «toglila dalla tappa del 274»)
   navi:{d:NAVI, disegna:disegnaNavi, tappe:function(t){ return t.anno===395&&t.intermezzo || t.anno===711&&!t.intermezzo; }},
@@ -4454,7 +4569,8 @@ var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno==
   terre:{d:TERRE, disegna:disegnaTerre, tappe:function(t){ return t.anno===476&&t.intermezzo&&/esercito/i.test(t.titolo); }} };      /* solo nell'intermezzo «L'esercito»: dalla tappa del 439 (Cartagine) l'utente l'ha fatta togliere il 24 novembre 2026 */
 /* Poitiers: accesa il 24 novembre 2026 sulla tappa del 711, dopo le prove a 393, 1280 e 812x375 e con ?fermo=1 (prima era scritta ma spenta) */
 INFO.poitiers={d:POITIERS, disegna:disegnaPoitiers, tappe:function(t){ return t.anno===711&&!t.intermezzo; }};
-var ORDINE=['cielo','valeriano','moneta','milvio','cristianesimo','adrianopoli','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','pantheon','poitiers','roma'];      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
+INFO.partiti={d:PARTITI, disegna:disegnaPartiti, tappe:function(t){ return t.anno===590&&t.intermezzo; }};      // 16 dicembre 2026: nell'intermezzo «La città», accanto a «Roma si svuota» (il suo invito viene dopo, perché INFO.roma è scritta prima)
+var ORDINE=['cielo','valeriano','moneta','milvio','cristianesimo','adrianopoli','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
 var ICO={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>',
   prima:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.5v11l-8.5-5.5z" fill="currentColor"/></svg>',
@@ -4482,6 +4598,7 @@ var GLIFI={ valeriano:'<path d="M7 12l2.2-5 2.6 3 2.2-4 2.2 4 2.6-3 2.2 5z"/><re
   governo:'<path d="M4 8l6-3 8 3 6-3v15l-6 3-8-3-6 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v15M18 8v15" stroke="currentColor" stroke-width="1.2" opacity=".6"/>' };
 GLIFI.cristianesimo='<path d="M14 3v22M8.5 9.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 25h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="18" width="5" height="7" rx=".6" opacity=".45"/><rect x="19" y="16" width="5" height="9" rx=".6" opacity=".45"/>';      /* la croce che sale fra due edifici */
 GLIFI.cielo='<circle cx="9" cy="8" r="4"/><path d="M3 10.5h12M3 13h12" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M3 19q3-3 6 0t6 0 6 0 6 0M3 24q3-3 6 0t6 0 6 0 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 4l3 5-3 2 3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';      /* il sole velato, il fiume, la crepa */
+GLIFI.partiti='<circle cx="5.5" cy="14" r="3.3"/><path d="M9.5 12.3Q14 6.8 19.8 5.7M9.8 14H20.5M9.5 15.7Q14 21.2 19.8 22.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M24.6 5.2l-5.2-2.7.6 5.7zM25.5 14l-5-2.9v5.8zM24.6 22.8l-4.6-3 -.6 5.7z"/>';      /* Roma e tre frecce che partono */
 GLIFI.poitiers='<path d="M4.5 5v8M10 5v8M15.5 5v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="4.5" cy="15.5" r="3.4"/><circle cx="10" cy="15.5" r="3.4"/><circle cx="15.5" cy="15.5" r="3.4" opacity=".8"/><path d="M18.5 23.5l4.2-9 4.2 9z" opacity=".6"/><path d="M21.6 23.5l1.1-2.6 1.1 2.6z" fill="#fff" opacity=".7"/><path d="M2 23.8h24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>';      /* il muro di scudi e una tenda vuota */
 
 /* ---------- la finestra ---------- */
@@ -4579,7 +4696,7 @@ function inviti(i,t){
     h('span','ig-play',null,b).innerHTML=ICO.play; b.addEventListener('click',function(){ apri(k,t); }); });
 }
 if(window.RM_pagina && box){ RM_pagina.quando(inviti); var T0=(D.TAPPE||[])[RM_pagina.tappa()]; if(T0) inviti(RM_pagina.tappa(),T0); }      // anche la tappa aperta all'avvio
-/* per le prove: vai(f) ferma l'animazione aperta e la porta alla frazione f (da 0 a 1); ?info=<roma|terre|moneta|sacco|navi|governo|valeriano|milvio|pantheon|curia|adrianopoli|catalaunici|capobon|sacchi|acquedotti|barbari|poitiers|cristianesimo|cielo>&infop=<0..1> la apre da sola;
+/* per le prove: vai(f) ferma l'animazione aperta e la porta alla frazione f (da 0 a 1); ?info=<roma|terre|moneta|sacco|navi|governo|valeriano|milvio|pantheon|curia|adrianopoli|catalaunici|capobon|sacchi|acquedotti|barbari|poitiers|cristianesimo|cielo|partiti>&infop=<0..1> la apre da sola;
    ?info=altare, il nome di prima dell'infografica entrata nella Curia, apre la Curia dal quadro del 357, come dalla tappa del 384 */
 window.RM_infografiche={apri:apri, chiudi:chiudi, vai:function(f){ if(ctl) ctl.vai(f); }, elenco:ORDINE.slice(), quadri:function(){ return ctl?ctl.quadri():[]; }};
 (function(){ var q=/[?&]info=(\w+)/.exec(location.search), f=/[?&]infop=([\d.]+)/.exec(location.search); if(!q) return; var k=q[1], tp=null; if(k==='altare'){ k='curia'; tp={anno:384}; } if(!INFO[k]) return;
