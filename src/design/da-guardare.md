@@ -1893,8 +1893,19 @@ Riserve 1401-1406 (chiusa la 1396).
 
 1. **Dall'alto sul Foro Olitorio, nel 235 e nel 410**: i tre templi ora guardano a est-nordest, verso la via e il muro del Campidoglio, con le fronti in fila come le colonne nei muri di San Nicola in Carcere. Prima erano girati di 27 gradi. Il tempio di mezzo è il più grande; quello a nord (Giano) ha colonne sui fianchi e il retro chiuso.
 2. **Da terra davanti alle fronti**: la scala del tempio di mezzo parte dal piano della piazza; la via passa a circa 14 m dalla fine della scala.
-3. **Dietro i templi, verso il teatro di Marcello**: le due grandi sale ai lati della scena del teatro si sono spostate verso il fiume; quella a est ora quasi tocca il retro del tempio di Giano (1,2 m). Le due piante usate non concordano: si è tenuto il posto dei templi. Si legge bene o sembra un blocco unico?
+3. **Dietro i templi, verso il teatro di Marcello**: superato lo stesso giorno, vedi la scheda 225.
 4. **Negli anni tardi, 800 e 852**: i templi in rovina, senza tetto, girati come sopra.
 5. **Schede «Templi del Foro Olitorio» e «Teatro di Marcello»**: frasi nuove sul verso, sulle misure dalla pianta degli scavi e sulle sale spostate.
 
 **Non a posto, già noto**: la larghezza del tempio di mezzo diverge fra le fonti (10 o 13 m), e anche le colonne sui suoi fianchi (Platner e Ashby: nessuna; pianta degli scavi: tutt'attorno, e il modello segue questa); altezze a scelta. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gfori/c3/cat-prima/` e `cat-dopo/` (fuori dal repository).
+
+## 225. Le due sale del teatro di Marcello ai capi della scena (17 dicembre 2026, sera)
+
+Riserva 1402.
+
+1. **Dal Tevere verso il teatro, nel 235**: le due grandi sale con l'abside stanno ai capi della scena e il portico arriva fino a loro. Per qualche ora erano state 15 m più verso il fiume, staccate.
+2. **Fra la sala a est e il tempio di Giano**: resta un passaggio di circa un metro.
+3. **Nell'800**: la stessa forma, in rovina.
+4. **Scheda «Teatro di Marcello»**: la frase sul posto delle sale è cambiata.
+
+**Non a posto, già noto**: il posto vale entro qualche metro e la sala potrebbe essere più stretta (circa 10 m invece di 15); i due piccoli vani ai capi della scena sono uno schema. Non provati: telefono vero, Safari, Firefox.
