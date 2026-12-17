@@ -1875,3 +1875,14 @@ Riserva 1385.
 5. **Etichette nuove**: «Tre cause del calo», «Il circolo vizioso», «Una tesi storica», «Che cosa accadde?», «Fuori dall'impero», «Le perdite», «La morte del comandante».
 
 **Non a posto, già noto**: su un telefono basso quasi tutte le frasi lunghe saranno più piccole. Non provati: telefono vero, Safari, Firefox. Catture in `src/prove/gtesti/catture/` (fuori dal repository).
+
+## 223. La via larga e il Foro Olitorio in piano (17 dicembre 2026)
+
+Riserve 1395-1400.
+
+1. **Le tue vedute 11, 12 e 13, nel 235, 410 e 800**: fra il Foro Olitorio e il Foro Boario c'è una via larga 14 m, lastricata fino al 700 e di terra battuta dopo. Il nome resta senza scritta: che fosse la via Triumphalis è solo un'ipotesi.
+2. **Da terra davanti ai tre templi del Foro Olitorio**: la piazza ora è in piano; la via passa davanti ai gradini (14 m dal tempio di mezzo, 7 da quello di Giunone) e arriva quasi al tempio di Bellona. Prima il lastricato saliva sul fianco del Campidoglio.
+3. **Il muro verso il Campidoglio**: un muro di sostegno di blocchi di tufo grigio, lungo 99 m, alto fino a circa 13 m, con la cima che segue il colle a gradoni. È una nostra ricostruzione (nessuna fonte letta lo descrive), detta nella scheda dei templi. Si legge come un muro o come una parete strana? Un clic sul muro dovrebbe aprire la scheda dei templi.
+4. **Scheda «Templi del Foro Olitorio»**: tre frasi nuove su via, piano, muro e sulla misura della piazza (Platner e Ashby contro il LTUR).
+
+**Non a posto, già noto**: i tre templi sono girati di circa 27 gradi rispetto ai resti (riserva 1396, non corretto); la via non segue la tavola di Montalbano nel tratto a nord e non ha i marciapiedi larghi 6 m; il muro non ha fonte; nel modo telefono circa 2.200 triangoli e un disegno in più. Non provati: telefono vero, Safari, Firefox, clic sul muro. Catture in `src/prove/gfori/c2/coppie-p1/`, `coppie-p2/`, `coppie-p10/`, `coppie-tel/`, `coppie-notte/` (fuori dal repository).

@@ -1154,6 +1154,12 @@ function ripianiVie(LISTA){
           var sr=dd-mg, f=sr/Dr; if(sr>0 && R.fuori){ var ef=R.fuori(x,z)-(R.cella||.55), fm=sr/(R.Dmin||Dr); f=Math.max(f,ef<=0?fm:Math.min(fm,sr/(sr+ef))); }      // 10 dicembre 2026 (riserva 864): R.fuori, la distanza da ciò che non si deve muovere (l'aula, gli horti, le mura): il raccordo, largo fino a R.D, si chiude una cella fine prima, ma non è mai più corto di R.Dmin
           var w=sr<=0?1:1-RM.sfuma(0,1,f); return w>0?[w,R.quota,dd]:[0,0,dd]; };
         D=mg+Dr; })(); }
+    else if(R.rett){ (function(){ var E=R.rett, ce=Math.cos(E.ry||0), se=Math.sin(E.ry||0), mg=R.m||0, Dr=R.D, i3, j3, n3=Math.max(2,Math.ceil(E.a/.25)), m3=Math.max(2,Math.ceil(E.b/.25));      // 17 dicembre 2026 (Foro Olitorio, js/monumenti.js): come l'ellisse qui sopra, ma sotto un rettangolo girato (mezze misure E.a, E.b), con lo stesso raccordo e lo stesso R.fuori
+        G=[]; for(i3=-n3;i3<=n3;i3++) for(j3=-m3;j3<=m3;j3++){ var la3=i3/n3*E.a, lb3=j3/m3*E.b; G.push({x:E.x+la3*ce+lb3*se, z:E.z-la3*se+lb3*ce, g:1}); }      // i campioni ogni 2,5 m, dentro e sull'orlo
+        peso=function(x,z){ var dx=x-E.x, dz=z-E.z, lx=dx*ce-dz*se, lz=dx*se+dz*ce, dd=Math.hypot(Math.max(0,Math.abs(lx)-E.a),Math.max(0,Math.abs(lz)-E.b));      // dd: quanto il punto sta fuori dal rettangolo
+          var sr=dd-mg, f=sr/Dr; if(sr>0 && R.fuori){ var ef=R.fuori(x,z)-(R.cella||.55), fm=sr/(R.Dmin||Dr); f=Math.max(f,ef<=0?fm:Math.min(fm,sr/(sr+ef))); }
+          var w=sr<=0?1:1-RM.sfuma(0,1,f); return w>0?[w,R.quota,dd]:[0,0,dd]; };
+        D=mg+Dr; })(); }
     else {
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
     var PERC=R.linea?[{l:R.linea, w:R.linea.map(function(){ return R.w; })}]:[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });      // R.linea: un ripiano su una linea sua (non una via), a quota fissa R.quota
@@ -1573,7 +1579,7 @@ RM.posa=function(){
      dovunque passi. Indici di RM_TOPO.strade: 0 Flaminia e via Lata, 1 Appia, 2 Ostiense, 3 Aurelia, 4 Tiburtina, 5 Prenestina, 6 Alta Semita e Nomentana, 7 via di San Pietro,
      8 vico Longo, 9 Latina, 12 Salaria, 13 la via del Laterano, 14 la via Sacra, 15 vico Patrizio, 33 l'Argileto dal Foro al foro di Nerva (29 novembre 2026: è il primo tratto
      della stessa via della 4, che lo continua dall'arco a est del tempio di Minerva; prima si guastava con le case e il lastricato si staccava a metà). Le vie brevi del centro, la Portuense (10) e la via fra Trastevere e il Borgo (11) non sono nominate: si guastano con le case. */
-  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];
+  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33,47], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];      // 47 (17 dicembre 2026): la via dal Foro Olitorio al Foro Boario, che l'itinerario di Einsiedeln percorre ancora (Montalbano 2025, pp. 341-342, riferito: src/testi/dossier/fori-e-riva-tevere.md, 2.1)
   PEL=PEL.map(function(q){ return RM.ll(q[0],q[1]); });
   function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
   var pezzi=stradeIncroci(fitta,tenuta,matStrada);      // 3 dicembre 2026: prima RM.nastro per ogni via, intero (si veda sopra, «Strade e incroci»)

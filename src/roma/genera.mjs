@@ -256,7 +256,19 @@ const VIE=[
      interna dell'agger. Gli ultimi punti in coda, perché la semplificazione non li tolga: (123, -108,5), G di Lanciani (128,5, -112), il mezzo del varco del muro (130,41, -113,27; la
      tabella del fascicolo dà (129,97, -113,87), la lettura della via, 7 m più a ovest: si tiene il varco letto fra i capi del muro) e il capo 12 m fuori dal varco. Oltre la porta la
      via andava diritta a porta Chiusa (Lanciani 1876, p. 168): quel tratto non è ancora disegnato (passo dopo) */
-  {nome:'via di porta Viminale (vicus Collis Viminalis?)', p:[[88.09,-89.86],[106.83,-99.75]], vie:[], stretta:true, coda:[[123,-108.5],[128.5,-112],[130.41,-113.27],[131.41,-113.93]]}
+  {nome:'via di porta Viminale (vicus Collis Viminalis?)', p:[[88.09,-89.86],[106.83,-99.75]], vie:[], stretta:true, coda:[[123,-108.5],[128.5,-112],[130.41,-113.27],[131.41,-113.93]]},
+  /* 47 (17 dicembre 2026, fori e riva del Tevere, passo 1; fascicolo src/testi/dossier/fori-e-riva-tevere.md, sezioni 2 e 9): la «grande arteria che univa il Foro Boario e le
+     pendici del Campidoglio», sotto via Petroselli (R. Montalbano, «Tra Campidoglio e Tevere», Thiasos 14, 2025, p. 332, tav. 1 e fig. 5, letto): nel tratto scavato davanti ai
+     templi del Foro Olitorio la carreggiata era larga 10-12 m e i marciapiedi circa 6; ancora percorsa nell'VIII-IX secolo (itinerario di Einsiedeln, riferito da Montalbano,
+     pp. 341-342). Montalbano riferisce l'identificazione proposta con la via Triumphalis: nome incerto, nessuna scritta sulla scena. Tracciato: la via Petroselli di OpenStreetMap
+     (way 116237739 e seguenti, src/prove/gfori/osm/boario.osm), che il riporto della tavola di Montalbano conferma entro 1 unità; comincia sul capo comune del vico Iugario e della
+     via dei ponti (17 e 23) e finisce sulla via 22 del foro Boario, 6 m a ovest della sua piega (sulla piega stessa il collaudo la contava come uno svincolo a 14 gradi). Larga 14 m (mezza larghezza 0,7): carreggiata di 11,6 m fra due marciapiedi di 1,2, quelli comuni a tutte le
+     vie del modello; i marciapiedi di 6 m della fonte il modello non li fa. In coda: le case nascono come se non ci fosse e poi si tolgono o si stringono quelle che la toccano.
+     Passo 2 (stesso giorno): in testa il tratto davanti ai templi del Foro Olitorio, fino dietro il tempio di Bellona. La tavola di Montalbano la porta più a ovest, (-41,7; 11,8) e
+     (-43,4; 0), ma lì nel modello stanno i gradini dei templi (girati di circa 27 gradi: riserva) e il tempio di Bellona: si tiene una retta dal capo del vico Iugario a (-42,55; 3,2),
+     a 14 m dai gradini del tempio di mezzo (Montalbano, fig. 5: 15-20 m) e a 7 da quelli del tempio di Giunone, poi diritta verso nord a 5 m dal fianco di Bellona; finisce a 12 m da
+     Bellona, sull'area davanti ai templi di Apollo e di Bellona. Il piano sotto la via e il muro verso il colle stanno in js/monumenti.js (MURO_OL) */
+  {nome:'via dal Foro Olitorio al Foro Boario (via Triumphalis?)', larga:.7, testa:[[-42.55,-1.6],[-42.55,3.2]], p:[[-39,18],[-38.88,19.57]], vie:[], coda:[[-36.84,26.26],[-35.96,29.1],[-35.6,32.52]]}
 ];
 const osmStrade=JSON.parse(fs.readFileSync(qui('./grezzi/osm-strade.json'),'utf8')).elements.concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-vie.json'),'utf8')).elements.filter(w=>w.tags&&w.tags.name&&w.geometry)).concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-q23.json'),'utf8')).elements);   // query in grezzi/q2.txt, q3.txt e q23.txt (via Cassia e piazzale di Ponte Milvio, 29 novembre 2026)
 /* ascissa lungo lo scheletro, scarto laterale con segno */
