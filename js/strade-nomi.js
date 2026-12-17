@@ -165,7 +165,7 @@ RM.nomiStrade={ nomi:NOMI, acceso:function(){ return acceso; } };      // per le
    si nascondono da vicino (camera a meno di 70 unità dal punto guardato) e non coprono i nomi dei monumenti, quelli delle strade e i comandi.
    Interruttore «Nomi dei colli» nel menu Strumenti, acceso di norma (sessionStorage «rm-colli»); ?colli=0 li spegne. */
 var COLLI_NOMI=[
-  {n:'Campidoglio', p:[-24,-5], primo:1, altri:[[-37,-5],[-22,-17],[-33,6]]}, {n:'Palatino', p:[15,42]}, {n:'Aventino', p:[-42,96]}, {n:'Celio', p:[96,72]},      // Campidoglio, altri: il fianco ovest, l'Arx (Aracoeli) e il Capitolium, da RM.ll
+  {n:'Campidoglio', p:[-25,-3], primo:1, altri:[[-17.5,-17],[-36,-4],[-31,7]]}, {n:'Palatino', p:[15,42]}, {n:'Aventino', p:[-42,96]}, {n:'Celio', p:[96,72]},      // Campidoglio (17 dicembre 2026, Campidoglio 2 ter: sulle cime del colle rifatto, CAMPID in js/base.js): il piano dell'area Capitolina a nord-est del tempio, poi la cima dell'Arx, il fianco ovest, il piano a sud; prima il punto stava a (-24; -5), oggi la sella fra le due cime
   {n:'Esquilino', p:[150,-30]}, {n:'Viminale', p:[95,-95]}, {n:'Quirinale', p:[40,-92]}, {n:'Pincio', p:[-30,-192]},
   {n:'Gianicolo', p:[-215,40]},      // sulla cresta della griglia misurata (56 m sopra il fiume, 100 per il rilievo accentuato), fra San Pietro in Montorio e porta San Pancrazio
   {n:'Velia', p:[36,12], m:1}, {n:'Oppio', p:[100,-6], m:1}, {n:'Cispio', p:[108,-55], m:1}

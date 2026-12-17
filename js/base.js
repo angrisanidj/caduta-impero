@@ -89,8 +89,7 @@ function quotaGriglia(x,z){
    le alture della città antica: qui sono ridisegnate come pianori dai fianchi ripidi, al loro posto e alle quote antiche note
    (unità = 10 m sopra la riva del Tevere). [x, z, raggio lungo, raggio corto, rotazione, quota] */
 var COLLI=[
-  [-29,1,10,8.5,0,3.3],[-19,-11,8.5,7.5,0,3.6],                 // Campidoglio: Capitolium e Arx
-  [15,42,22,17,-.6,4.0],                                         // Palatino
+  [15,42,22,17,-.6,4.0],                                         // Palatino (il Campidoglio, dal 17 dicembre 2026, non è più qui: CAMPID, più sotto)
   [36,12,12,9,0,2.3],                                            // Velia
   [-42,96,31,22,.6,3.6],[26,128,22,16,0,3.2],                    // Aventino e Piccolo Aventino
   [115,78,62,18,.15,3.8],[62,60,22,14,0,3.3],                    // Celio
@@ -100,19 +99,94 @@ var COLLI=[
   [-30,-192,33,18,.3,4.8]                                        // Pincio
 ];
 var ESAGERA=1.8;                                                 // il rilievo è accentuato di quasi due volte, per leggerlo dall'alto
-function colli(x,z){
-  var y=0, i, c, dx, dz, ca, sa, u, v, d, f;
-  for(i=0;i<COLLI.length;i++){
-    c=COLLI[i]; dx=x-c[0]; dz=z-c[1]; if(Math.abs(dx)>c[2]||Math.abs(dz)>c[2]) continue;
+/* Il Campidoglio dalle curve di livello antiche (17 dicembre 2026, giro «Campidoglio 2»; fascicolo src/testi/dossier/campidoglio-forma.md, §2 e §7). Prima era fatto di due
+   ellissi di COLLI (Capitolium a (-29; 1) e Arx a (-19; -11)) e dalla zona tonda del tempio di Giove: un cono, 50-80 m troppo in fuori a ovest, l'Arx 55 m troppo a sud,
+   la sella troppo alta. Ora le curve dei 20, 30 e 40 m della Map 5 di Häuber e Schütz 2014 (rilievo naturale ricostruito da Ammerman e Terrenato 1996: la carta l'abbiamo
+   vista e riportata sulla scena, l'articolo no), sfoltite, in coordinate di scena. Fra due curve la quota va per la distanza dall'una e dall'altra; dentro le curve dei 40 m sale
+   alla cima in 12 m (Capitolium) e 10 m (Arx); fuori dalla curva dei 20 m scende del 25% e sotto la griglia misurata comanda la griglia. Cime: il Capitolium al piano
+   dell'area Capitolina (5,89 unità, come prima: tempio e recinto ci poggiano), l'Arx a 43 m sul mare (scelta nostra). L'area Capitolina (CAMPID.area, il recinto AC_POL di
+   js/monumenti.js nel mondo) è in piano fino alla faccia esterna del muro; fuori, dove il pianoro naturale finisce, il muro ne regge al più 12 m di scena e il resto lo fa
+   un terrapieno di terra fuori dal muro (17 dicembre 2026, 2 ter: piano per 7 m, poi un pendio fino alla quota naturale; schema nostro). Le quote si calcolano una volta su una griglia di 2 m dentro il riquadro CAMPID.box e poi si interpolano (campi); dentro la curva dei 30 m le
+   spianate dei monumenti del Foro non tirano giù il colle (campiMaschera, in RM.h). Fuori dal riquadro nulla cambia (gli altri colli identici, provato su una griglia di
+   punti in tutta la città). Quota in unità prima dell'esagerazione: (metri sul mare - 14) / 10. Maglia fine del colle: RIP_COLLE, più sotto. */
+var CAMPID={box:[-48,4,-40,24], passo:.2, g:null,
+  c20:[[-16.9,-31.7],[-9.7,-23.3],[-6.7,-17.6],[-5.8,-8.5],[-9.3,-5.0],[-10.7,-5.4],[-12.7,-2.7],[-10.8,-.6],[-10.8,2.1],[-13.8,6.7],[-23.7,13.5],[-27.8,14.5],[-30.9,13.8],[-35.8,8.8],[-35.4,-.9],[-30.8,-7.7],[-27.1,-10.2],[-20.6,-9.2],[-25.5,-16.4],[-21.4,-27.5]],
+  c30:[[-19.2,-26.7],[-15.0,-25.4],[-11.9,-20.9],[-9.2,-13.8],[-9.5,-9.7],[-11.9,-5.9],[-13.4,-5.6],[-12.9,-2.4],[-13.6,.2],[-14.9,.3],[-16.0,7.0],[-25.1,12.7],[-28.3,12.9],[-30.9,11.2],[-34.2,6.7],[-33.6,-2.2],[-34.5,-3.1],[-28.4,-7.2],[-27.6,-9.5],[-26.0,-8.1],[-17.9,-7.3],[-17.9,-10.0],[-24.7,-16.2]],
+  c40c:[[-25.3,-4.0],[-23.4,-3.8],[-22.0,-3.0],[-19.8,-.8],[-19.2,1.1],[-19.7,3.2],[-21.0,5.4],[-22.2,6.2],[-23.1,6.4],[-24.0,6.3],[-24.6,6.7],[-24.6,7.6],[-23.9,8.8],[-23.9,9.9],[-24.3,10.6],[-25.3,11.0],[-26.4,10.9],[-28.7,9.1],[-30.5,5.7],[-31.3,2.2],[-31.1,.2],[-29.4,-1.6],[-28.7,-1.4],[-26.7,-3.6]],
+  c40a:[[-17.1,-23.0],[-15.3,-22.8],[-14.1,-21.9],[-13.0,-20.1],[-12.7,-19.0],[-12.7,-17.8],[-13.3,-16.4],[-14.7,-14.8],[-17.1,-14.1],[-18.8,-13.9],[-20.2,-13.9],[-21.0,-13.7],[-21.9,-14.4],[-23.1,-14.7],[-22.1,-15.7],[-22.2,-16.8],[-22.4,-17.1],[-22.2,-18.9],[-21.3,-20.8],[-20.6,-21.6],[-19.5,-22.3]],
+  cimaC:5.89/1.8, cimaA:2.9, rC:1.2, rA:1, area:null, vie:[17,18,23,47]};      // vie: le vie al piede che il colle non scavalca (campiW)      // cimaC: 46,7 m (il piano dell'area come prima); cimaA: 43 m (scelta: la carta non dà la cima sopra i 40 m)
+RM.AC_POL=[[7,-2.5],[7,4.3],[5,7],[3.1,8],[1,9.2],[-2.6,9.2],[-4.8,7],[-5.5,6.2],[-5.5,-1],[-3.6,-4],[-1,-4.9]];      // il recinto dell'area Capitolina nel riferimento del tempio di Giove ((-29; 0), giro 0,5): lo legge anche js/monumenti.js (AC_POL); il muro è spesso 2 m attorno a questa linea
+CAMPID.area=RM.AC_POL.map(function(p){ var c=Math.cos(.5), s=Math.sin(.5); return [-29+p[0]*c+p[1]*s, -p[0]*s+p[1]*c]; });
+function dPoli(P,x,z){      // distanza col segno da un poligono chiuso: positiva dentro
+  var m=1e9, dentro=false, i, j;
+  for(i=0,j=P.length-1;i<P.length;j=i++){ var ax=P[j][0], az=P[j][1], bx=P[i][0], bz=P[i][1], dx=bx-ax, dz=bz-az, t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));
+    m=Math.min(m,Math.hypot(ax+dx*t-x,az+dz*t-z)); if((az>z)!==(bz>z) && x<dx*(z-az)/dz+ax) dentro=!dentro; }
+  return dentro?m:-m; }
+function campiNaturale(x,z){      // il colle naturale, in metri sul mare
+  var d20=dPoli(CAMPID.c20,x,z); if(d20<0) return 20+2.5*d20;
+  var d30=dPoli(CAMPID.c30,x,z); if(d30<0) return 20+10*d20/(d20-d30);
+  var dC=dPoli(CAMPID.c40c,x,z), dA=dPoli(CAMPID.c40a,x,z), d40=Math.max(dC,dA);
+  if(d40<0) return 30+10*d30/(d30-d40);
+  if(dC>=0) return 40+(CAMPID.cimaC*10+14-40)*RM.sfuma(0,CAMPID.rC,dC);
+  return 40+(CAMPID.cimaA*10+14-40)*RM.sfuma(0,CAMPID.rA,dA); }
+function campiGriglia(){
+  var B=CAMPID.box, p=CAMPID.passo, nx=Math.round((B[1]-B[0])/p)+1, nz=Math.round((B[3]-B[2])/p)+1, H=new Float64Array(nx*nz), i, j, k;
+  for(j=0;j<nz;j++) for(i=0;i<nx;i++) H[j*nx+i]=campiNaturale(B[0]+i*p,B[2]+j*p);
+  for(k=0;k<2;k++){ var H2=H.slice(); for(j=1;j<nz-1;j++) for(i=1;i<nx-1;i++){ var s=0; for(var b=-1;b<=1;b++) for(var a=-1;a<=1;a++) s+=H[(j+b)*nx+i+a]; H2[j*nx+i]=s/9; } H=H2; }      // due passate di media su 3 x 3 nodi (un nodo ogni 2 m: 4 m per parte): niente spigoli sulle curve
+  var cima=CAMPID.cimaC*10+14;
+  var M=new Float32Array(nx*nz);
+  for(j=0;j<nz;j++) for(i=0;i<nx;i++){ var x=B[0]+i*p, z=B[2]+j*p, s=dPoli(CAMPID.area,x,z), w=RM.sfuma(.45,.6,s), lxg=(x+29)*.8776-z*.4794, lzg=(x+29)*.4794+z*.8776; k=j*nx+i;
+    w=Math.max(w,1-RM.sfuma(.1,.35,Math.hypot(Math.max(0,Math.abs(lxg)-2.7),Math.max(0,-3.14-lzg,lzg-3.65))));      // sotto il tempio di Giove (e 1 m attorno) sempre il piano: il retro del podio sta a 6,5 m dal muro nord      // 2 bis: il naturale fino a 4,5 m dentro la linea del muro, il piano da 6 m: il salto sta DENTRO il muro, sotto il pavimento della fascia lungo il muro (areaCapitolina, js/monumenti.js), largo quanto basta a coprire un passo della maglia fine; fuori dal muro nessuna punta di terra
+    var eT=Math.max(0,-.8-s), hT=cima-10.7/ESAGERA-6*(eT<.5?eT*eT:eT-.25); if(hT>H[k]) H[k]=hT;      // 2 ter: il terrapieno fuori dal muro (schema nostro): il suolo a non più di 10,7 m di scena sotto il piano (il muro, che sale 1 m sopra il piano, ne mostra al più 12; fuori dal recinto il salto vero è di 5-15 m dalle curve, fascicolo §3.4) fino a 7 m dalla faccia esterna, poi scende alla quota naturale con un pendio (6 m sul mare per unità, raccordato in 5 m) in 2-3 unità; più largo o più dolce toglieva due case al piede ovest (-37,4; 9,4 e -39,3; -3,0); i muri non si accentuano: il resto del salto, che l'esagerazione del rilievo porta a 20-22 m, lo fa il pendio; dove il colle naturale sta più in alto nulla cambia
+    H[k]=(Math.max(H[k],H[k]+w*(cima-H[k]))-14)/10; M[k]=RM.sfuma(0,.5,dPoli(CAMPID.c30,x,z))*RM.sfuma(-1.25,-1.85,.939*(x+14.5)+.343*(z+5.2)); }      // M: dentro la curva dei 30 m le spianate dei monumenti al piede (il Foro) non tirano giù il colle (RM.h); ma solo dietro la faccia di monte del Tabularium (centro (-14,5; -5,2), girato di -0,35, 24 m di fondo): il Tabularium, Vespasiano, la Concordia e Saturno restano sul piano del Foro
+  var Wg=new Float32Array(nx*nz), LV=CAMPID.vie.map(function(v){ return {l:RM.STRADE[v], w:TOPO.stradeLarghe[v]}; });
+  for(j=0;j<nz;j++) for(i=0;i<nx;i++){ var x2=B[0]+i*p, z2=B[2]+j*p, lt=.939*(x2+14.5)+.343*(z2+5.2), e=RM.sfuma(-2.45,-1.85,lt)*Math.max(RM.sfuma(-10.6,-9.8,z2),RM.sfuma(-9.6,-8.8,x2)), w2=(1-e)*RM.sfuma(-43,-41,x2);      // il Foro a est del Tabularium (a nord fino a lz -10, poi solo a est di x -9) e il piede ovest (Foro Olitorio, Apollo, Bellona): il terreno di prima
+    LV.forEach(function(V){ if(!V.l) return; var dm=1e9; for(var q=0;q<V.l.length-1;q++){ var a=V.l[q], b=V.l[q+1], dx=b[0]-a[0], dz=b[1]-a[1], t=Math.max(0,Math.min(1,((x2-a[0])*dx+(z2-a[1])*dz)/(dx*dx+dz*dz))); dm=Math.min(dm,Math.hypot(a[0]+dx*t-x2,a[1]+dz*t-z2)); }
+      w2*=RM.sfuma(V.w+.6,V.w+.9,dm); });      // le vie al piede: il terreno di prima fino a 6 m oltre la mezza larghezza, poi il fianco sale in 3 m (la maglia fine del colle ha un nodo ogni 5-7 m: con 2,5 m il nodo alzato tirava su l'orlo della via); scelta nostra: le vie tagliano il piede del colle
+    Wg[j*nx+i]=w2; }
+  CAMPID.g=H; CAMPID.m=M; CAMPID.w=Wg; CAMPID.nx=nx; CAMPID.nz=nz; }
+function campiW(x,z){      // il peso del colle nuovo: 0 fuori dal riquadro (il terreno di prima, bit per bit), 1 sul colle
+  var B=CAMPID.box; if(x<=B[0]||x>=B[1]||z<=B[2]||z>=B[3]) return 0;
+  if(!CAMPID.g) campiGriglia();
+  var p=CAMPID.passo, c=(x-B[0])/p, r=(z-B[2])/p, c0=Math.min(CAMPID.nx-2,c|0), r0=Math.min(CAMPID.nz-2,r|0), fc=c-c0, fr=r-r0, n=CAMPID.nx, G=CAMPID.w, i=r0*n+c0;
+  return (G[i]*(1-fc)+G[i+1]*fc)*(1-fr)+(G[i+n]*(1-fc)+G[i+n+1]*fc)*fr; }
+RM.campiW=campiW;
+function campiMaschera(x,z){      // 0 fuori dalla curva dei 30 m (e fuori dal riquadro), 1 da 5 m dentro
+  var B=CAMPID.box; if(x<=B[0]||x>=B[1]||z<=B[2]||z>=B[3]) return 0;
+  if(!CAMPID.g) campiGriglia();
+  var p=CAMPID.passo, c=(x-B[0])/p, r=(z-B[2])/p, c0=Math.min(CAMPID.nx-2,c|0), r0=Math.min(CAMPID.nz-2,r|0), fc=c-c0, fr=r-r0, n=CAMPID.nx, G=CAMPID.m, i=r0*n+c0;
+  return (G[i]*(1-fc)+G[i+1]*fc)*(1-fr)+(G[i+n]*(1-fc)+G[i+n+1]*fc)*fr; }
+function campi(x,z){
+  var B=CAMPID.box; if(x<=B[0]||x>=B[1]||z<=B[2]||z>=B[3]) return -1;
+  if(!CAMPID.g) campiGriglia();
+  var p=CAMPID.passo, c=(x-B[0])/p, r=(z-B[2])/p, c0=Math.min(CAMPID.nx-2,c|0), r0=Math.min(CAMPID.nz-2,r|0), fc=c-c0, fr=r-r0, n=CAMPID.nx, G=CAMPID.g, i=r0*n+c0;
+  return (G[i]*(1-fc)+G[i+1]*fc)*(1-fr)+(G[i+n]*(1-fc)+G[i+n+1]*fc)*fr; }
+RM.campi=campi; RM.CAMPID=CAMPID;
+var COLLI_VECCHI=[[-29,1,10,8.5,0,3.3],[-19,-11,8.5,7.5,0,3.6]];      // il Campidoglio di prima (Capitolium e Arx, fino al 17 dicembre 2026): serve solo al terreno di prima (vecchio, più sotto)
+function colli(x,z,vecchio){      // vecchio: il terreno di prima del 17 dicembre 2026 (le due ellissi del Campidoglio al posto delle curve)
+  var y=0, i, c, dx, dz, ca, sa, u, v, d, f, L=COLLI, giro;
+  for(giro=0;giro<(vecchio?2:1);giro++){ if(giro) L=COLLI_VECCHI;
+  for(i=0;i<L.length;i++){
+    c=L[i]; dx=x-c[0]; dz=z-c[1]; if(Math.abs(dx)>c[2]||Math.abs(dz)>c[2]) continue;
     ca=Math.cos(c[4]); sa=Math.sin(c[4]); u=(dx*ca+dz*sa)/c[2]; v=(-dx*sa+dz*ca)/c[3]; d=Math.sqrt(u*u+v*v); if(d>=1) continue;
     f=1-RM.sfuma(.6,1,d); if(c[5]*f>y) y=c[5]*f;
-  }
+  } }
+  if(vecchio) return y;
+  var B=CAMPID.box; if(x>B[0]&&x<B[1]&&z>B[2]&&z<B[3]){ c=campi(x,z); if(c>y) y=c; }      // il Campidoglio (CAMPID): solo dentro il suo riquadro
   return y;
 }
 /* terreno naturale: griglia misurata fuori città e per le alture maggiori (Gianicolo, Vaticano, Monte Mario), colli antichi dentro; letto del fiume scavato */
-RM.hGrezza = function(x,z){
-  var y=Math.max(Math.max(-.2,quotaGriglia(x,z)),colli(x,z))*ESAGERA, df=RM.distFiume(x,z), w=Math.exp(-(df*df)/55);
+function grezza(x,z,vecchio){
+  var y=Math.max(Math.max(-.2,quotaGriglia(x,z)),colli(x,z,vecchio))*ESAGERA, df=RM.distFiume(x,z), w=Math.exp(-(df*df)/55);
   return y*(1-w)-1.2*w;
+}
+/* 17 dicembre 2026 (Campidoglio 2 bis): dove il peso del colle nuovo (campiW) è 0 il terreno è quello di prima, bit per bit: fuori dal riquadro del Campidoglio, sul lato del
+   Foro a est della faccia di monte del Tabularium, e lungo le vie al piede (vico Iugario, clivo Argentario, vie 23 e 47): lì il colle non sale sulla carreggiata, il fianco
+   comincia 6 m oltre l'orlo e sale in 3 m; il Foro arriva fino al dorso del Tabularium (vie tagliate al piede del colle: scelta nostra). Fra 0 e 1 le due quote si mescolano. */
+RM.hGrezza = function(x,z){
+  var W=campiW(x,z); if(W<=0) return grezza(x,z,true);
+  var n=grezza(x,z,false); if(W>=1) return n;
+  var o=grezza(x,z,true); return o+W*(n-o);
 };
 /* terreno con le terrazze: sotto ogni grande monumento il suolo è spianato alla quota del suo centro (zone con h) */
 /* Dove due terrazze si sfiorano le loro quote si fondono, pesate con l'ottava potenza della vicinanza: prima vinceva la più vicina e fra la terrazza di Venere e Roma e quella
@@ -136,16 +210,26 @@ function indiceZone(){
   IZ.celle=c; IZ.n=Z.length;
 }
 var NESSUNA=[];
-RM.h = function(x,z){
-  var y=RM.hGrezza(x,z), i, q, d, w, p, t, meglio=0, sp=0, sh=0, Z=RM.zone, lista=null, j, nl;
+RM.h = function(x,z){      // 17 dicembre 2026: il terreno di prima dove campiW è 0, quello nuovo dove è 1 (vedi RM.hGrezza)
+  var W=campiW(x,z); if(W<=0) return hZone(x,z,true);
+  var n=hZone(x,z,false); if(W>=1) return n;
+  var o=hZone(x,z,true); return o+W*(n-o);
+};
+RM.hNuova=function(x,z){ return hZone(x,z,false); };      // il colle nuovo senza mescola (la maglia fine del Campidoglio, RIP_COLLE)
+function hZone(x,z,vecchio){
+  var y=grezza(x,z,vecchio), i, q, d, w, p, t, meglio=0, sp=0, sh=0, Z=RM.zone, lista=null, j, nl;
   if(IZ.n!==Z.length) indiceZone();
   var cx=Math.floor((x-IZ.X0)/IZ.S), cz=Math.floor((z-IZ.Z0)/IZ.S);
   if(cx>=0 && cz>=0 && cx<IZ.NX && cz<IZ.NZ) lista=IZ.celle[cz*IZ.NX+cx]||NESSUNA;
   nl=lista?lista.length:Z.length;
-  for(j=0;j<nl;j++){ i=lista?lista[j]:j; q=Z[i]; if(q.h==null) continue; t=q.t||7; d=Math.abs(x-q.x)+Math.abs(z-q.z); if(d>(q.r+(q.R||0)+t)*1.5) continue;
+  for(j=0;j<nl;j++){ i=lista?lista[j]:j; q=Z[i]; if(q.h==null || (q.soloVecchio && !vecchio)) continue; t=q.t||7; d=Math.abs(x-q.x)+Math.abs(z-q.z); if(d>(q.r+(q.R||0)+t)*1.5) continue;      // soloVecchio: la zona del tempio di Giove spiana solo il terreno di prima
     d=RM.dZona(q,x,z); if(d<q.r+t){ w=1-RM.sfuma(q.r,q.r+t,d); if(w<=0) continue; if(w>meglio) meglio=w; p=w*w; p*=p; p*=p; sp+=p; sh+=p*q.h; } }
-  return meglio?y*(1-meglio)+sh/sp*meglio:y;
-};
+  if(!meglio) return y;
+  if(vecchio) return y*(1-meglio)+sh/sp*meglio;
+  var v=y*(1-meglio)+sh/sp*meglio, mk;
+  if(v<y && (mk=campiMaschera(x,z))>0) v+=mk*(y-v);      // 17 dicembre 2026 (Campidoglio 2): dentro la curva dei 30 m vince il colle
+  return v;
+}
 /* quota letta da una griglia riempita al bisogno: per ciò che si muove a ogni fotogramma (passanti, fumo), dove RM.h costerebbe troppo */
 var GR=2, GX0=-360, GZ0=-430, GNX=361, GNZ=446, griglia=null;
 function nodo(c,r){ var i=r*GNX+c, v=griglia[i]; if(v!==v){ v=griglia[i]=RM.h(GX0+c*GR,GZ0+r*GR); } return v; }
@@ -553,7 +637,7 @@ function posaSuolo(){
      ogni 45 m: un vertice alto appena fuori da un monumento (qui il fianco del Palatino, la cui terrazza si fonde con quella del circo) tira su tutto il triangolo che entra nella pianta.
      RM.pianiFermi (da js/monumenti.js, campo fermo dei monumenti): rettangoli [x, z, coseno, seno, mezza lunghezza, mezza larghezza, quota]; ogni vertice che sta a meno di una
      diagonale di cella dal rettangolo non sale sopra la quota del piano, così nessun triangolo che tocca la pianta esce sopra il pavimento. RM.h non cambia: case e alberi restano dove erano */
-  var FERMI=RM.pianiFermi||[], passoC=2/S;
+  var FERMI=RM.pianiFermi||[], passoC=2/S, VECCHIO=RM.suoloVecchio=new Float32Array(pos.count);
   /* Le rive del Tevere (28 novembre 2026; l'utente, sull'iPhone, lontano dal centro: «Le rive a spine del Tevere»). L'acqua è una maglia sua, piatta a -0,5 e larga 5,6 unità per
      lato; la riva che si vede è dove il suolo esce dall'acqua. RM.h scende verso il letto con una pendenza lievissima (da -0,1 a -0,6 in sessanta metri), quindi un triangolo del
      suolo largo 70-140 m, interpolato fra un vertice in acqua appena sotto il pelo e uno sulla riva appena sopra, usciva dall'acqua a decine di metri dall'orlo, a denti di sega
@@ -578,6 +662,7 @@ function posaSuolo(){
     for(var kf=0;kf<FERMI.length;kf++){ var pf=FERMI[kf], dxf=x-pf[0], dzf=z-pf[1];
       var df=Math.hypot(Math.max(Math.abs(dxf*pf[2]-dzf*pf[3])-pf[4],0),Math.max(Math.abs(dxf*pf[3]+dzf*pf[2])-pf[5],0));
       if(df<diagC+.2 && yV>pf[6]) yV=pf[6]; }
+    VECCHIO[i]=yV; if(campiW(x,z)>0 || (x>CAMPID.box[0]&&x<CAMPID.box[1]&&z>CAMPID.box[2]&&z<CAMPID.box[3])){ var yO=hZone(x,z,true); for(var kg=0;kg<FERMI.length;kg++){ var pg=FERMI[kg], dxg=x-pg[0], dzg=z-pg[1]; if(Math.hypot(Math.max(Math.abs(dxg*pg[2]-dzg*pg[3])-pg[4],0),Math.max(Math.abs(dxg*pg[3]+dzg*pg[2])-pg[5],0))<diagC+.2 && yO>pg[6]) yO=pg[6]; } VECCHIO[i]=yO; }      // 17 dicembre 2026 (Campidoglio 2 bis): la quota di prima del vertice (RM.suoloVecchio), per rifare il suolo di prima dove il colle nuovo non arriva (RIP_COLLE)
     eRiva[i]=fiumeOk?distAcqua(x,z)-RIVA_W:1e9; yRiva[i]=yV;
     pos.setXYZ(i,x,yV,z); uv.setXY(i,x/42,z/42);
     urb[i*2]=coloreSuolo(x,z,c); urb[i*2+1]=urb[i*2]>0?nucleo(x,z):0; col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
@@ -1101,13 +1186,24 @@ var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7, 
   {via:5, x0:78, x1:86, z0:19, z1:26, D:2},  /* il clivo Capitolino (4 dicembre 2026, secondo giro): una rampa sola dal piede, fra Saturno e Vespasiano, all'ingresso dell'area Capitolina, a pendenza costante (rampa: due punti
      del cammino e le loro quote; null = il terreno). La fonte dà in media 1:8 (12,5%): col rilievo accentuato 1,8 volte la rampa sale del 23%. Dove il terreno del modello è più
      basso della rampa (il piede della rupe) il ripiano è un terrapieno, dove è più alto un taglio nella spalla del colle; i fianchi si allargano col dislivello (scarpa), fino a Dmax */
-  {via:[14,41], anche:17, x0:-28.5, x1:-9.5, z0:-2.5, z1:11.5, D:1.5, Dmax:3.4, scarpa:1.5, pend:.27, cammino:true, passi:12, rampa:[[-10.6,-.6,null],[-26.45,4.6,5.89]]},
+  {via:[14,41], anche:17, x0:-28.5, x1:-9.5, z0:-2.5, z1:11.5, D:1.5, Dmax:3.4, scarpa:1.5, pend:.27, cammino:true, passi:12, cede:true, rampa:[[-10.6,-.6,null],[-24.62,8.09,5.89]]},      // 2 ter: provata la rampa che comincia dopo l'incrocio col vico Iugario (-17,66; 5,51), alla quota del vico: dall'incrocio alla porta sale di 2,9 unità in 7,4 (39%) e il collaudo la conta come gradino (strade.gradini, oltre il 30%); tolta      // 17 dicembre 2026 (Campidoglio 2): cede i triangoli al colle (RIP_COLLE), che ci mette sopra la rampa; la rampa arriva al piano dell'area alla porta del recinto (lx -0,04, lz 9,2 nel riferimento di Giove), non più 4 m dentro (26,45; 4,6)
   /* 4 dicembre 2026: davanti alla fronte ovest del tempio di Claudio (le due file di archi, js/monumenti.js) il pendio del Celio del modello saliva fino a 29 m sopra il piede degli archi.
      Una striscia lungo la fronte, larga 6 m, alla quota del piede (2,12: il fondovalle verso il Palatino sta a 2,2-2,4), poi una scarpata che torna al pendio entro 20 m. Schema. */
   /* salva (4 dicembre 2026, secondo giro): il lotto dell'insula a nord-ovest del tempio (centro 55,55; 58,63; misure e giro della casa) resta al suo terreno: la striscia gli gira
      attorno. La casa sta a cavallo della fronte (fino a 4 m oltre la linea degli archi): lì gli archi li copre la casa stessa, non il terreno. Se le case cambiano posto va rifatto */
   /* 4 dicembre 2026, verifica dei templi: l'insula non c'è più (zona senza case del tempio, campo libere in js/monumenti.js): la striscia corre davanti a tutta la fronte */
   {linea:[[51.69,43.13],[55.74,53.93],[59.79,64.73]], quota:2.08, w:.6, D:2, x0:51, x1:61, z0:42, z1:66, passi:10}];      // quota 4 cm sotto il piede (2,12): senza la casa, a quella quota la striscia toccava un piano degli archi (facce alla stessa quota nel collaudo). Provata una striscia di 25 m (w 2,5): il colle del modello (RM.hGrezza 5,94, alla quota del piano del tempio, fino a 90 m dalla fronte) diventava una scarpata nuda alta 38 m, una fossa davanti agli archi; il colle va rifatto (riserva 497)
+/* La maglia fine del Campidoglio (17 dicembre 2026, Campidoglio 2). Il colle rifatto sulle curve antiche (CAMPID, in testa al file) cambia quota in poche decine di metri, e la
+   maglia del suolo lì ha un vertice ogni 45 m: i fianchi restavano a facce larghe e il piano dell'area pendeva fra un vertice e l'altro. Qui un ripiano che segue RM.h punto per
+   punto, nei soli triangoli grandi del riquadro dove la maglia grande scarta da RM.h più di R.soglia (o dove passa il clivo, che gli cede i suoi), con R.passi passi per lato.
+   Va dopo tutti gli altri ripiani (RM.posa): i triangoli già presi (il Foro Olitorio) restano loro. */
+var RIP_COLLE={colle:true, x0:-40, x1:2, z0:-33, z1:17, passi:9, soglia:.12, sopra:RIPIANI.filter(function(R){ return R.cede; }),
+  scegli:function(xs,zs,t,ys,yv){ var R=this, a, b;      // yv: le quote di prima dei tre vertici (RM.suoloVecchio)
+    if(R.sopra.some(function(S){ return S._scelti&&S._scelti[t]; })) return true;
+    for(a=0;a<=6;a++) for(b=0;b<=6-a;b++){ var u=a/6, v=b/6, r=1-u-v, x=r*xs[0]+u*xs[1]+v*xs[2], z=r*zs[0]+u*zs[1]+v*zs[2], yi=r*ys[0]+u*ys[1]+v*ys[2], yo=r*yv[0]+u*yv[1]+v*yv[2], W=campiW(x,z);
+      var tg=W<=0?yo:W>=1?hZone(x,z,false):yo+W*(hZone(x,z,false)-yo);      // dove deve stare il suolo: quello di prima (W 0), il colle nuovo (W 1)
+      if(Math.abs(tg-yi)>(W<=0?.005:R.soglia)) return true; }      // dove torna il suolo di prima basta mezzo centimetro di scarto (un vertice del triangolo è cambiato)
+    return false; }};
 var PASSI_RIPIANO=6;      // passi per lato di un triangolo della maglia grande (45-64 m): 6, cioè 36 triangoli fini al posto di uno (il peso: tutti i ripiani entro l'1% dei triangoli della scena)
 /* 4 dicembre 2026, secondo giro: lo stato dei ripiani resta fra una chiamata e l'altra. La prima (RM.posa) fa i ripiani delle vie; la seconda (RM.ripianiCase, da js/citta.js,
    quando le case hanno il loro posto) aggiunge i pezzi fini attorno alle case con lo zoccolo alto. Gli stessi triangoli grandi non si prendono due volte, la maglia fine è una
@@ -1160,6 +1256,8 @@ function ripianiVie(LISTA){
           var sr=dd-mg, f=sr/Dr; if(sr>0 && R.fuori){ var ef=R.fuori(x,z)-(R.cella||.55), fm=sr/(R.Dmin||Dr); f=Math.max(f,ef<=0?fm:Math.min(fm,sr/(sr+ef))); }
           var w=sr<=0?1:1-RM.sfuma(0,1,f); return w>0?[w,R.quota,dd]:[0,0,dd]; };
         D=mg+Dr; })(); }
+    else if(R.colle){ D=0; G=[];      // 17 dicembre 2026 (Campidoglio 2, RIP_COLLE più sotto): la maglia fine sul colle segue RM.h punto per punto, e sopra le vie dei ripiani che le cedono i triangoli (R.sopra: il clivo Capitolino)
+      peso=function(x,z,yo){ var W=campiW(x,z), y=W>0?hZone(x,z,false):yo; if(W>0 && W<1) y=yo+W*(y-yo); R.sopra.forEach(function(S){ var q=S._peso(x,z); if(q[0]>0) y+=q[0]*(q[1]-y); }); return [1,y,0]; }; }      // yo: il suolo disegnato di prima in quel punto (la maglia grande coi vertici di prima, RM.suoloVecchio): dove il colle nuovo non arriva (campiW 0) torna quello
     else {
     /* i campioni di ogni via del ripiano, ogni 50 cm: posizione, verso, mezza larghezza, quota del ripiano e quanto conta; lisciati via per via */
     var PERC=R.linea?[{l:R.linea, w:R.linea.map(function(){ return R.w; })}]:[].concat(R.via).filter(function(iv){ return RM.STRADE[iv]; }).map(function(iv){ return {l:RM.STRADE[iv].slice(), w:RM.STRADE[iv].map(function(){ return W[iv]+.1; })}; });      // R.linea: un ripiano su una linea sua (non una via), a quota fissa R.quota
@@ -1215,7 +1313,8 @@ function ripianiVie(LISTA){
     var TR=triIn(R.x0-D-6,R.x1+D+6,R.z0-D-6,R.z1+D+6);
     for(var it=0;it<TR.length;it++){ var t=TR[it]; if(BB[t*4+1]<R.x0-D-6||BB[t*4]>R.x1+D+6||BB[t*4+3]<R.z0-D-6||BB[t*4+2]>R.z1+D+6) continue;
       var A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
-      if(vicinoA(xs,zs,D+.05) && !(R.soloUtili && !utile(xs,zs))) SCELTI[t]=1; }      // R.soloUtili (11 dicembre 2026, terme di Costantino): un triangolo dove il raccordo non arriva resta libero per il terrazzo delle case
+      if(R.colle ? R.scegli(xs,zs,t,[P.getY(A),P.getY(B),P.getY(Cc)],[RM.suoloVecchio[A],RM.suoloVecchio[B],RM.suoloVecchio[Cc]]) : vicinoA(xs,zs,D+.05) && !(R.soloUtili && !utile(xs,zs))) SCELTI[t]=1; }
+    if(R.cede){ R._peso=peso; R._scelti=SCELTI; return; }      // 17 dicembre 2026 (Campidoglio 2): un ripiano che cede i suoi triangoli a un altro (il clivo Capitolino al colle, RIP_COLLE): tiene solo il suo peso      // R.soloUtili (11 dicembre 2026, terme di Costantino): un triangolo dove il raccordo non arriva resta libero per il terrazzo delle case
     /* lo stesso numero di passi per tutti i triangoli (due triangoli vicini campionano il lato comune negli stessi punti: nessuna fessura), un passo ogni 50 cm
        o meno fitto, al più PASSI_RIPIANO per lato (il peso: triangoli entro l'1% della scena) */
     var latoMax=0, nS=0; for(t in SCELTI){ nS++; var t3=+t*3; for(var e2=0;e2<3;e2++){ var pa=IX[t3+e2], pb=IX[t3+(e2+1)%3]; latoMax=Math.max(latoMax,Math.hypot(P.getX(pa)-P.getX(pb),P.getZ(pa)-P.getZ(pb))); } }
@@ -1228,7 +1327,7 @@ function ripianiVie(LISTA){
       var n2=N2, H=new Float32Array((n2+1)*(n2+2)/2), base=pos.length/3, id=function(a2,b2){ return a2*(n2+1)-a2*(a2-1)/2+b2; };
       var yA=P.getY(A), yB=P.getY(B), yC=P.getY(Cc);
       for(var a2=0;a2<=n2;a2++) for(var b2=0;b2<=n2-a2;b2++){ var u=a2/n2, v=b2/n2, r0=1-u-v, x=r0*xs[0]+u*xs[1]+v*xs[2], z=r0*zs[0]+u*zs[1]+v*zs[2], yc=r0*yA+u*yB+v*yC;
-        var bordo=(a2===0&&fermo[0])||(b2===0&&fermo[1])||(a2+b2===n2&&fermo[2])||(a2===0&&b2===0&&angoli[0])||(a2===n2&&angoli[1])||(b2===n2&&angoli[2]), pw=bordo?[0,0]:peso(x,z), y, hb=yc, hr;
+        var bordo=(a2===0&&fermo[0])||(b2===0&&fermo[1])||(a2+b2===n2&&fermo[2])||(a2===0&&b2===0&&angoli[0])||(a2===n2&&angoli[1])||(b2===n2&&angoli[2]), pw=bordo?[0,0]:R.colle?peso(x,z,r0*RM.suoloVecchio[A]+u*RM.suoloVecchio[B]+v*RM.suoloVecchio[Cc]):peso(x,z), y, hb=yc, hr;
         /* 4 dicembre 2026, secondo giro (le righe scure a celle sulle scarpate): fra il ripiano e il terreno di fuori la quota non sfuma più verso il piano del triangolo grande, che
            fa uno spigolo su ogni lato (il contorno lo disegna come una riga), ma verso RM.h, liscia; a peso zero (il bordo del pezzo) resta il piano: nessuna fessura. Solo verso il
            basso: dove RM.h sale sopra il piano del triangolo il terreno resta il piano (salendo seppelliva le case accanto alle vie, fino a 4 m in più: collaudo appoggio.sepolte) */
@@ -1270,6 +1369,26 @@ function ripianiVie(LISTA){
     for(q=i0;q<idx.length;q+=3){ var a=gr[idx[q]-v0], b=gr[idx[q+1]-v0], c=gr[idx[q+2]-v0]; VIC[a].push(b,c); VIC[b].push(a,c); VIC[c].push(a,b); }
     for(var giro=0;giro<8;giro++){ var Y2=Y.slice(); for(q=0;q<ng;q++){ if(FIS[q]) continue; var V=VIC[q]; if(!V.length) continue; var s=0; for(var j=0;j<V.length;j++) s+=Y[V[j]]; Y2[q]=Math.min(HI[q],Math.max(LO[q],Y[q]+.5*(s/V.length-Y[q]))); } Y=Y2; }
     for(q=0;q<n;q++){ var y2=Y[gr[q]]; pos[(v0+q)*3+1]=y2; LIS[q].H[LIS[q].k]=y2; } })();
+  /* 17 dicembre 2026 (Campidoglio 2 ter): la fascia lungo il muro dell'area Capitolina. Il colle (CAMPID) resta sotto il piano dell'area fino a 4,5 m dentro la linea del muro e
+     ci arriva a 6 m; la maglia fine ha un nodo ogni 5-7 m: il salto sta tutto dentro una fascia larga 13,5 m dalla linea del muro, che qui si copre con un pezzo di suolo piano
+     4 mm di unità (4 cm) sopra il piano, aperto dove entra il clivo (lx -1,04…0,96 sul lato della fronte). Fino al 2 bis era un pavimento di travertino del monumento, bianco
+     dall'alto; ora è suolo come il resto del piano: stessa materia, stessi colori della maglia grande nello stesso punto, stessa erba negli anni tardi. RM.hSuolo non lo vede. */
+  if(LISTA.indexOf(RIP_COLLE)>=0) (function(){ var AP=RM.AC_POL, N=AP.length, c=Math.cos(.5), s=Math.sin(.5), d0=.1, FL=1.35, yP=5.894, j, k;
+    function lato(q){ var a=AP[q], b=AP[(q+1)%N], L=Math.hypot(b[0]-a[0],b[1]-a[1]); return {a:a, b:b, n:[-(b[1]-a[1])/L,(b[0]-a[0])/L]}; }
+    var LT=[]; for(j=0;j<N;j++) LT.push(lato(j));
+    function mitra(q,d){ var p=LT[(q+N-1)%N].n, r=LT[q].n, m=[p[0]+r[0],p[1]+r[1]], l=Math.hypot(m[0],m[1]); m=[m[0]/l,m[1]/l]; var k2=d/(m[0]*r[0]+m[1]*r[1]); return [AP[q][0]+m[0]*k2, AP[q][1]+m[1]*k2]; }      // come in areaCapitolina (js/monumenti.js)
+    function vert(lx,lz){ var x=-29+lx*c+lz*s, z=-lx*s+lz*c, t=RM.suoloTri(x,z), A=IX[t*3], B=IX[t*3+1], Cc=IX[t*3+2], xs=[P.getX(A),P.getX(B),P.getX(Cc)], zs=[P.getZ(A),P.getZ(B),P.getZ(Cc)];
+      var de=(xs[1]-xs[0])*(zs[2]-zs[0])-(xs[2]-xs[0])*(zs[1]-zs[0]), u=((x-xs[0])*(zs[2]-zs[0])-(xs[2]-xs[0])*(z-zs[0]))/de, v=((xs[1]-xs[0])*(z-zs[0])-(x-xs[0])*(zs[1]-zs[0]))/de, r0=1-u-v;
+      pos.push(x,yP,z); uv.push(x/42,z/42); col.push(r0*Co.getX(A)+u*Co.getX(B)+v*Co.getX(Cc), r0*Co.getY(A)+u*Co.getY(B)+v*Co.getY(Cc), r0*Co.getZ(A)+u*Co.getZ(B)+v*Co.getZ(Cc));
+      urb.push(r0*Ur.getX(A)+u*Ur.getX(B)+v*Ur.getX(Cc), r0*Ur.getY(A)+u*Ur.getY(B)+v*Ur.getY(Cc)); nor.push(0,1,0,1); return pos.length/3-1; }
+    function tri(a,b,d){ var ya=(pos[b*3+2]-pos[a*3+2])*(pos[d*3]-pos[a*3])-(pos[b*3]-pos[a*3])*(pos[d*3+2]-pos[a*3+2]); if(ya>0) idx.push(a,b,d); else idx.push(a,d,b); }      // la faccia in su
+    function fascia(p0,p1,q0,q1){ var L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]), n=Math.max(1,Math.ceil(L/.5)), prima=null;      // da p0-p1 (sul muro) a q0-q1 (13,5 m dentro), a pezzi di 5 m e in due nel largo
+      for(k=0;k<=n;k++){ var t=k/n, a=[p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t], b=[q0[0]+(q1[0]-q0[0])*t,q0[1]+(q1[1]-q0[1])*t], fila=[vert(a[0],a[1]),vert((a[0]+b[0])/2,(a[1]+b[1])/2),vert(b[0],b[1])];
+        if(prima) for(var e=0;e<2;e++){ tri(prima[e],fila[e],fila[e+1]); tri(prima[e],fila[e+1],prima[e+1]); } prima=fila; } }
+    function pt(q,lx,d){ var l=LT[q], t=(lx-l.a[0])/(l.b[0]-l.a[0]); return [l.a[0]+(l.b[0]-l.a[0])*t+l.n[0]*d, l.a[1]+(l.b[1]-l.a[1])*t+l.n[1]*d]; }
+    for(j=0;j<N;j++){ var j1=(j+1)%N;
+      if(j===4){ fascia(mitra(4,d0),pt(4,.96,d0),mitra(4,FL),pt(4,.96,FL)); fascia(pt(4,-1.04,d0),mitra(5,d0),pt(4,-1.04,FL),mitra(5,FL)); continue; }      // la fronte: la porta resta libera (il clivo; AC_VIA ± 1 in js/monumenti.js)
+      fascia(mitra(j,d0),mitra(j1,d0),mitra(j,FL),mitra(j1,FL)); } })();      // l'ordine conta: i due punti interni nello stesso verso dei due sul muro (scambiati, ogni pezzo si attorcigliava e lasciava buche a triangolo)
   /* le normali: dove il ripiano conta, dalla quota della maglia fine (differenze sui vicini); altrove quelle della maglia grande, interpolate (nessuno scalino di luce sul bordo) */
   var NP=pos.length/3, NN=new Float32Array(NP*3), Fa=new Float32Array(NP*3), j3;
   for(j3=0;j3<idx.length;j3+=3){ var i0=idx[j3], i1=idx[j3+1], i2=idx[j3+2], ux2=pos[i1*3]-pos[i0*3], uy2=pos[i1*3+1]-pos[i0*3+1], uz2=pos[i1*3+2]-pos[i0*3+2], vx2=pos[i2*3]-pos[i0*3], vy2=pos[i2*3+1]-pos[i0*3+1], vz2=pos[i2*3+2]-pos[i0*3+2];
@@ -1401,7 +1520,7 @@ function stradeIncroci(fitta,tenuta,materiale){
   /* vicino all'orlo di una via che la precede la via scende di 6 cm per ognuna (sfumando in 6 m): dove il taglio, fatto a sezioni, lascia un'unghia sopra l'altra via, le due facce
      non stanno alla stessa quota e si vede sempre quella che precede */
   function cala(x,z,iv){ var L=G[cella(x,z)]||VUOTO, D={}, q, r, s=0, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(!sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); D[jv]=Math.min(D[jv]===undefined?1e9:D[jv],r[0]-r[1]); }
-    for(jv in D) s+=.006*(1-RM.sfuma(.3,.9,D[jv])); return s; }      // 6 cm dal 4 dicembre 2026, sera (prima 4: sui ripiani due vie che si toccano stanno sullo stesso piano e 4 cm non bastavano: facce a 2 mm all'arco di Tito)
+    for(jv in D) s+=((iv===14&&+jv===41)||(iv===41&&+jv===14)?.012:.006)*(1-RM.sfuma(.3,.9,D[jv])); return s; }      // il doppio fra i due tratti del clivo Capitolino (17 dicembre 2026): sulla rampa nuova, più ripida, l'unghia dell'uno stava 1,4 cm dall'altro.      // 6 cm dal 4 dicembre 2026, sera (prima 4: sui ripiani due vie che si toccano stanno sullo stesso piano e 4 cm non bastavano: facce a 2 mm all'arco di Tito)
   /* la quota dei due orli di una sezione (4 dicembre 2026): di norma il terreno sotto ciascuno; dove il terreno fra i due orli sta sopra la retta che li unisce (un dosso, una terrazza,
      la riva che scende nel letto) la sezione sta sulla retta più bassa che resta sopra il terreno in cinque punti di traverso (la tangente al dosso che passa sopra il mezzo della via) */
   function alzaSez(A,B){ var H=[], k, a, b, s0, s1, m, best=null;
@@ -1569,7 +1688,7 @@ RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=R
   return best; };
 RM.posa=function(){
   if(RM.suolo) return;
-  posaSuolo(); rivaMilvio(); ripianiVie(RM.ripianiMon?RIPIANI.concat(RM.ripianiMon):null);      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
+  posaSuolo(); rivaMilvio(); ripianiVie(RIPIANI.concat(RM.ripianiMon||[],[RIP_COLLE]));      // 17 dicembre 2026: in fondo il colle del Campidoglio (RIP_COLLE)      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
   /* Le strade si disegnano sul loro tracciato (24 novembre 2026). La curva che le liscia, dove un tratto corto confina con uno lungo, sbordava dalla linea dei dati fino a 38 m e faceva
      cappi: ma porte, case e passanti si calcolano sulla linea, e così la strada passava accanto all'arco di Gallieno invece che sotto. Con un punto ogni 30 m lo scarto resta sotto i 3. */
   function fitta(l){ var o=[l[0]], k, a, b, n, j; for(k=0;k<l.length-1;k++){ a=l[k]; b=l[k+1]; n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)); for(j=1;j<=n;j++) o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]); } return o; }

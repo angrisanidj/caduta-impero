@@ -1909,3 +1909,35 @@ Riserva 1402.
 4. **Scheda «Teatro di Marcello»**: la frase sul posto delle sale è cambiata.
 
 **Non a posto, già noto**: il posto vale entro qualche metro e la sala potrebbe essere più stretta (circa 10 m invece di 15); i due piccoli vani ai capi della scena sono uno schema. Non provati: telefono vero, Safari, Firefox.
+
+## 226. Il Campidoglio sulle curve antiche (17 dicembre 2026, PUBBLICATO la sera)
+
+DA GUARDARE (il resto della scheda è la storia dei giri):
+
+1. Dal teatro di Marcello verso il colle, dall'alto: due cime, il muro dell'area sopra un pendio di terra, niente più cono.
+2. Dal Foro Romano verso ovest: il Tabularium regge il fianco, Giunone Moneta sta sulla cima nord con la scala.
+3. Nell'area Capitolina (clic sul nome): suolo in piano fino al muro, nel 235 e nell'852.
+4. Sul clivo Capitolino, da terra, fino alla porta.
+5. Il trionfo del 274 («Guarda la scena»): il corteo sale per la strada fino al tempio. Non visto in movimento.
+
+Non a posto: il fianco sopra il vico Iugario è una parete di terra scura (la roccia e i muri sono il passo 3); gli spettatori del trionfo stanno anche sul pendio ripido. Non provati: telefono vero, notte, Safari, Firefox.
+
+Solo nell'albero di lavoro, per la sessione principale (riserve 1416-1418). Vedute in `src/prove/gcampi/c2/` (`prima/`, `dopo/`, `dopo2/`, e dopo il terzo giro `t7/`, `t7b/`; HEAD in `t7h/`).
+
+DOPO IL TERZO GIRO (2 ter, 17 dicembre sera):
+
+1. **Dall'alto da sud-ovest** (`t7/a-sudovest-235.jpg`, poi `-410`, `-800`, `-852`): il muro dell'area non è più un blocco di 20 m; sotto, un pendio di terra scende alla valle.
+2. **Da est e da nord** (`t7/a-est-*.jpg`, `t7/a-nord-*.jpg`): le due cime con la sella, la scritta «Campidoglio» sul piano dell'area.
+3. **L'area dall'alto** (`t7/a-area-235.jpg`, `t7/a-area-852.jpg`): niente più anello bianco di travertino lungo il muro. NON A POSTO: nell'852 la fascia lungo il muro ha un'altra tinta dal resto dell'area e sul lato ovest mostra denti scuri.
+4. **Sul clivo, a metà salita** (`t7/t-clivo-235.jpg` contro `t7h/t-clivo-235.jpg`): uguale a HEAD; il nastro della via in cima resta sospeso sopra una fessura (c'era già).
+5. **Corteo del 274** (scena «Il trionfo di Aureliano»): l'ultimo tratto ora sale per il clivo fino alla scala del tempio invece di tagliare il muro dell'area. Non guardato da me in movimento.
+
+**Non a posto**: il collaudo peggiora ancora in una classe, `strade.stessaQuota` +1 all'incrocio fra il clivo e il vico Iugario; le vedute da terra dal vico Iugario e dal Foro Olitorio non sono riuscite (camera dentro o contro una casa, anche in HEAD); case 1591, 1596, 1604 non guardate da terra. Non provati: telefono vero, notte, Safari.
+
+PRIMA DEL TERZO GIRO:
+
+1. **Dall'alto da sud-ovest** (`dopo2/a-alto-so-235.jpg` contro `prima/a-alto-so-235.jpg`): il colle non è più un cono; il fianco ovest è più basso e più indietro, l'area sta su un ripiano retto dal muro.
+2. **Dall'alto da est** (`dopo2/b-alto-est-235.jpg`): due cime con la sella in mezzo, il Tabularium regge il fianco verso il Foro; Giunone Moneta sta ancora sulla sella, non sull'Arx.
+3. **Dentro l'area** (`dopo2/g-area-235.jpg`): il piano davanti al tempio.
+
+**Non a posto**: il collaudo peggiora in nove classi (riserva 1416); vie 17 e 18 corrono di traverso sul fianco nuovo; Giunone Moneta sepolta sul lato ovest; il suolo dentro il recinto scende fino a 4 m dalla linea del muro. La veduta dal Foro Olitorio (`c-olitorio`) ha la camera contro il muro: da rifare. Non provati: telefono vero, notte, tempi, `FILI`, case a filo.
