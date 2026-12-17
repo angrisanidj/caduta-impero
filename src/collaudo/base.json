@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-17T21:03:42.560Z",
- "commit": "44499bf",
- "costruzione_ms": 25860,
+ "quando": "2026-12-17T22:01:58.425Z",
+ "commit": "f066cc2",
+ "costruzione_ms": 25599,
  "anni": {
   "235": {
    "anno": 235,
@@ -1108,20 +1108,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -1270,6 +1270,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -1326,14 +1334,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -1355,14 +1355,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -1387,6 +1379,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -2558,8 +2558,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -2740,8 +2740,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -5729,14 +5729,6 @@
       },
       {
        "punti": 1,
-       "x": 262,
-       "z": 203,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
        "x": 777.2,
        "z": -1365.7,
        "che": "fuori",
@@ -7182,10 +7174,18 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 697.2,
+       "z": 267.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (68 m)"
       }
      ],
      "perMille": {
-      "fuori": 91,
+      "fuori": 90,
       "sotto": 0,
       "casa": 2,
       "acqua": 0
@@ -7209,16 +7209,16 @@
     }
    },
    "tempi": {
-    "prepara": 1321,
-    "strade": 591,
-    "piani": 197,
-    "acquedotti": 11,
-    "appoggio": 26,
-    "scale": 72,
-    "ingressi": 48,
-    "ingombri": 483,
-    "facce": 189,
-    "gente": 211
+    "prepara": 1168,
+    "strade": 620,
+    "piani": 193,
+    "acquedotti": 10,
+    "appoggio": 31,
+    "scale": 82,
+    "ingressi": 64,
+    "ingombri": 601,
+    "facce": 217,
+    "gente": 323
    },
    "dati": {
     "tappe": 59,
@@ -7233,13 +7233,13 @@
    },
    "peso": {
     "disegni": 223,
-    "triangoli": 1866000,
+    "triangoli": 1866062,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3602
+   "ms": 3839
   },
   "300": {
    "anno": 300,
@@ -8346,20 +8346,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -8508,6 +8508,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -8564,14 +8572,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -8593,14 +8593,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -8625,6 +8617,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -9805,8 +9805,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -9987,8 +9987,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -13462,14 +13462,6 @@
       },
       {
        "punti": 1,
-       "x": 253.4,
-       "z": 219.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
        "x": -961.1,
        "z": 317.6,
        "che": "fuori",
@@ -14435,6 +14427,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole (48 m)"
+      },
+      {
+       "punti": 1,
+       "x": 675.1,
+       "z": 207.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (60 m)"
       }
      ],
      "perMille": {
@@ -14462,16 +14462,16 @@
     }
    },
    "tempi": {
-    "prepara": 1278,
-    "strade": 597,
-    "piani": 157,
+    "prepara": 1607,
+    "strade": 553,
+    "piani": 177,
     "acquedotti": 8,
-    "appoggio": 28,
-    "scale": 62,
-    "ingressi": 47,
-    "ingombri": 466,
-    "facce": 185,
-    "gente": 189
+    "appoggio": 43,
+    "scale": 116,
+    "ingressi": 45,
+    "ingombri": 516,
+    "facce": 188,
+    "gente": 194
    },
    "dati": {
     "tappe": 59,
@@ -14486,13 +14486,13 @@
    },
    "peso": {
     "disegni": 244,
-    "triangoli": 2105603,
+    "triangoli": 2105665,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3433
+   "ms": 3818
   },
   "410": {
    "anno": 410,
@@ -15618,20 +15618,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -15780,6 +15780,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -15836,14 +15844,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -15865,14 +15865,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -15897,6 +15889,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -16982,20 +16982,20 @@
      "tolleranza": 0,
      "casi": [
       {
+       "x": 233.5,
+       "z": 115.1,
+       "che": "Basilica di Massenzio: alzata di 116 cm",
+       "quanto": 116,
+       "dove": "Basilica di Massenzio",
+       "monumento": "massenzio"
+      },
+      {
        "x": -2465,
        "z": -1080,
        "che": "San Pietro: alzata di 100 cm",
        "quanto": 100,
        "dove": "Residenze di papa Simmaco",
        "monumento": "pietro"
-      },
-      {
-       "x": 233.5,
-       "z": 115.1,
-       "che": "Basilica di Massenzio: alzata di 69 cm",
-       "quanto": 69,
-       "dove": "Basilica di Massenzio",
-       "monumento": "massenzio"
       }
      ]
     },
@@ -17102,8 +17102,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -17284,8 +17284,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -18872,16 +18872,16 @@
     }
    },
    "tempi": {
-    "prepara": 2001,
-    "strade": 645,
-    "piani": 160,
-    "acquedotti": 7,
-    "appoggio": 24,
-    "scale": 98,
-    "ingressi": 87,
-    "ingombri": 534,
-    "facce": 200,
-    "gente": 179
+    "prepara": 1328,
+    "strade": 526,
+    "piani": 159,
+    "acquedotti": 6,
+    "appoggio": 21,
+    "scale": 58,
+    "ingressi": 53,
+    "ingombri": 479,
+    "facce": 191,
+    "gente": 173
    },
    "dati": {
     "tappe": 59,
@@ -18896,13 +18896,13 @@
    },
    "peso": {
     "disegni": 282,
-    "triangoli": 2192931,
+    "triangoli": 2192993,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4411
+   "ms": 3619
   },
   "550": {
    "anno": 550,
@@ -20012,20 +20012,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -20174,6 +20174,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -20230,14 +20238,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -20259,14 +20259,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -20291,6 +20283,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -21379,20 +21379,20 @@
      "tolleranza": 0,
      "casi": [
       {
+       "x": 233.5,
+       "z": 115.1,
+       "che": "Basilica di Massenzio: alzata di 116 cm",
+       "quanto": 116,
+       "dove": "Basilica di Massenzio",
+       "monumento": "massenzio"
+      },
+      {
        "x": -2465,
        "z": -1080,
        "che": "San Pietro: alzata di 100 cm",
        "quanto": 100,
        "dove": "Residenze di papa Simmaco",
        "monumento": "pietro"
-      },
-      {
-       "x": 233.5,
-       "z": 115.1,
-       "che": "Basilica di Massenzio: alzata di 69 cm",
-       "quanto": 69,
-       "dove": "Basilica di Massenzio",
-       "monumento": "massenzio"
       }
      ]
     },
@@ -21490,8 +21490,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -21672,8 +21672,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -22874,7 +22874,7 @@
      ]
     },
     "gente": {
-     "n": 155,
+     "n": 152,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -22901,14 +22901,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Teatro e Crypta di Balbo (130 m)"
-      },
-      {
-       "punti": 1,
-       "x": 245.9,
-       "z": 215.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 1,
@@ -23037,6 +23029,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Tempio del Sole (162 m)"
+      },
+      {
+       "punti": 1,
+       "x": -129.6,
+       "z": -935.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio del Sole (156 m)"
       }
      ],
      "tuttiCasi": [
@@ -23063,14 +23063,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Teatro e Crypta di Balbo (130 m)"
-      },
-      {
-       "punti": 1,
-       "x": 245.9,
-       "z": 215.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 1,
@@ -23466,7 +23458,7 @@
       }
      ],
      "perMille": {
-      "fuori": 152,
+      "fuori": 149,
       "sotto": 0,
       "casa": 0,
       "acqua": 3
@@ -23490,16 +23482,16 @@
     }
    },
    "tempi": {
-    "prepara": 1356,
-    "strade": 613,
-    "piani": 160,
-    "acquedotti": 4,
+    "prepara": 1469,
+    "strade": 481,
+    "piani": 156,
+    "acquedotti": 6,
     "appoggio": 20,
-    "scale": 55,
+    "scale": 58,
     "ingressi": 54,
-    "ingombri": 493,
-    "facce": 187,
-    "gente": 13
+    "ingombri": 524,
+    "facce": 198,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -23514,13 +23506,13 @@
    },
    "peso": {
     "disegni": 256,
-    "triangoli": 2807646,
+    "triangoli": 2807708,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3320
+   "ms": 3406
   },
   "800": {
    "anno": 800,
@@ -24630,20 +24622,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -24792,6 +24784,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -24848,14 +24848,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -24877,14 +24869,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -24909,6 +24893,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -25997,20 +25989,20 @@
      "tolleranza": 0,
      "casi": [
       {
+       "x": 233.5,
+       "z": 115.1,
+       "che": "Basilica di Massenzio: alzata di 116 cm",
+       "quanto": 116,
+       "dove": "Basilica di Massenzio",
+       "monumento": "massenzio"
+      },
+      {
        "x": -2465,
        "z": -1080,
        "che": "San Pietro: alzata di 100 cm",
        "quanto": 100,
        "dove": "Residenze di papa Simmaco",
        "monumento": "pietro"
-      },
-      {
-       "x": 233.5,
-       "z": 115.1,
-       "che": "Basilica di Massenzio: alzata di 69 cm",
-       "quanto": 69,
-       "dove": "Basilica di Massenzio",
-       "monumento": "massenzio"
       }
      ]
     },
@@ -26117,8 +26109,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -26299,8 +26291,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -28310,16 +28302,16 @@
     }
    },
    "tempi": {
-    "prepara": 1772,
-    "strade": 634,
-    "piani": 209,
+    "prepara": 2127,
+    "strade": 622,
+    "piani": 157,
     "acquedotti": 6,
-    "appoggio": 22,
-    "scale": 74,
-    "ingressi": 64,
-    "ingombri": 521,
-    "facce": 201,
-    "gente": 24
+    "appoggio": 34,
+    "scale": 76,
+    "ingressi": 59,
+    "ingombri": 512,
+    "facce": 198,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -28334,13 +28326,13 @@
    },
    "peso": {
     "disegni": 273,
-    "triangoli": 3049208,
+    "triangoli": 3049270,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4382
+   "ms": 4686
   },
   "852": {
    "anno": 852,
@@ -29459,20 +29451,20 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -29621,6 +29613,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 2,
+       "x": 253.1,
+       "z": 194.5,
+       "che": "orlo della via 14 sospeso",
+       "quanto": 75,
+       "dove": "Arco di Tito"
+      },
+      {
        "punti": 1,
        "x": -1164.9,
        "z": 5238.2,
@@ -29677,14 +29677,6 @@
        "dove": "Mausoleo di Augusto (136 m)"
       },
       {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 53,
-       "dove": "Arco di Tito"
-      },
-      {
        "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
@@ -29706,14 +29698,6 @@
        "che": "gradino lungo la via 20",
        "quanto": 114,
        "dove": "Santo Stefano Rotondo (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 261.4,
-       "z": 190.6,
-       "che": "gradino lungo la via 14",
-       "quanto": 48,
-       "dove": "Arco di Tito"
       },
       {
        "punti": 2,
@@ -29738,6 +29722,14 @@
        "che": "gradino lungo la via 41",
        "quanto": 25,
        "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 5,
+       "x": 233.4,
+       "z": 214.8,
+       "che": "gradino lungo la via 19",
+       "quanto": 17,
+       "dove": "Arco di Tito"
       }
      ]
     },
@@ -30826,6 +30818,14 @@
      "tolleranza": 0,
      "casi": [
       {
+       "x": 233.5,
+       "z": 115.1,
+       "che": "Basilica di Massenzio: alzata di 116 cm",
+       "quanto": 116,
+       "dove": "Basilica di Massenzio",
+       "monumento": "massenzio"
+      },
+      {
        "x": -2465,
        "z": -1080,
        "che": "San Pietro: alzata di 100 cm",
@@ -30840,14 +30840,6 @@
        "quanto": 80,
        "dove": "Santa Maria Nova",
        "monumento": "santamarianova"
-      },
-      {
-       "x": 233.5,
-       "z": 115.1,
-       "che": "Basilica di Massenzio: alzata di 69 cm",
-       "quanto": 69,
-       "dove": "Basilica di Massenzio",
-       "monumento": "massenzio"
       }
      ]
     },
@@ -30954,8 +30946,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -31136,8 +31128,8 @@
       {
        "x": 276.4,
        "z": 194.1,
-       "che": "Tempio di Venere e Roma: sepolto di 1513 cm",
-       "quanto": 1413,
+       "che": "Tempio di Venere e Roma: sepolto di 1495 cm",
+       "quanto": 1395,
        "dove": "Arco di Tito",
        "monumento": "venere",
        "tipo": "sepolto"
@@ -34008,16 +34000,16 @@
     }
    },
    "tempi": {
-    "prepara": 1717,
-    "strade": 642,
-    "piani": 169,
-    "acquedotti": 6,
-    "appoggio": 20,
-    "scale": 67,
-    "ingressi": 68,
-    "ingombri": 514,
-    "facce": 204,
-    "gente": 19
+    "prepara": 2035,
+    "strade": 469,
+    "piani": 170,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 73,
+    "ingressi": 80,
+    "ingombri": 559,
+    "facce": 251,
+    "gente": 31
    },
    "dati": {
     "tappe": 59,
@@ -34032,18 +34024,18 @@
    },
    "peso": {
     "disegni": 261,
-    "triangoli": 3077944,
+    "triangoli": 3078006,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4189
+   "ms": 4590
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 18937,
+  "ms": 21743,
   "errori": 0,
   "testi": []
  },

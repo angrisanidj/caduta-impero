@@ -1182,7 +1182,7 @@ var RIPIANI=[{via:2, x0:-80, x1:-28, z0:40, z1:118, D:4.5, fiume:true, passi:7, 
   {via:20, x0:42, x1:56, z0:62, z1:71, D:2}, {via:20, x0:69, x1:76, z0:69, z1:76, D:2}, {via:20, x0:84, x1:104, z0:72, z1:84, D:2},      // sotto il tempio di Claudio e verso il Laterano
   /* il clivo Palatino (4 dicembre 2026, secondo giro): una rampa dall'arco di Tito alla cima, a pendenza costante (circa 25%: il colle del modello sale 39 m in 160 m, rilievo
      accentuato 1,8 volte); prima la via seguiva il pendio fino al 68% e il cammino [19,38] univa le due vie da capi lontani (un tratto finto attraverso il colle) */
-  {via:38, anche:[19,14], cammino:true, x0:13, x1:32, z0:12, z1:32.5, D:2, Dmax:3, scarpa:1.5, pend:.3, passi:8, rampa:[[25.25,21.7,2.65],[14.35,31.25,null]]},      // con le vie fra Venere e Roma, l'arco di Tito e il Colosseo
+  {via:38, anche:[19,14], cammino:true, x0:13, x1:32, z0:12, z1:32.5, D:2, Dmax:3, scarpa:1.5, pend:.3, passi:8, rampa:[[25.25,21.7,2.65],[14.35,31.25,null]], colmo:[27.2,20.15,2.92,7]},      // con le vie fra Venere e Roma, l'arco di Tito e il Colosseo
   {via:5, x0:78, x1:86, z0:19, z1:26, D:2},  /* il clivo Capitolino (4 dicembre 2026, secondo giro): una rampa sola dal piede, fra Saturno e Vespasiano, all'ingresso dell'area Capitolina, a pendenza costante (rampa: due punti
      del cammino e le loro quote; null = il terreno). La fonte dà in media 1:8 (12,5%): col rilievo accentuato 1,8 volte la rampa sale del 23%. Dove il terreno del modello è più
      basso della rampa (il piede della rupe) il ripiano è un terrapieno, dove è più alto un taglio nella spalla del colle; i fianchi si allargano col dislivello (scarpa), fino a Dmax */
@@ -1281,6 +1281,7 @@ function ripianiVie(LISTA){
       if(pc.cam && R.rampa){ var J=R.rampa.map(function(an){ var jb=0, db=1e9; Cv.forEach(function(c,j){ var d=Math.hypot(c.x-an[0],c.z-an[1]); if(d<db){ db=d; jb=j; } }); return [jb,an[2]==null?Cv[jb].t:an[2]]; });      // la rampa: fra due punti del cammino la quota sale con la strada fatta
         for(var ja=0;ja<J.length-1;ja++){ var A3=J[ja], B3=J[ja+1], sa3=Cv[A3[0]].s, sb3=Cv[B3[0]].s; for(var j3=A3[0];j3<=B3[0];j3++) Cv[j3].t=A3[1]+(B3[1]-A3[1])*(Cv[j3].s-sa3)/Math.max(1e-6,sb3-sa3); }
         for(j3=J[J.length-1][0]+1;j3<nv2;j3++) Cv[j3].t=Math.max(Cv[j3].t,J[J.length-1][1]); }      // la rampa dopo la lisciatura (che ne abbassava la cima di 60 cm); oltre la cima il piano
+      if(R.colmo) Cv.forEach(function(c){ var wc=1-RM.sfuma(0,R.colmo[3],Math.hypot(c.x-R.colmo[0],c.z-R.colmo[1])); if(wc>0){ c.t+=wc*(R.colmo[2]-c.t); c.g=Math.max(c.g,wc); } });      // 17 dicembre 2026 (Campidoglio 4, riserva 1426): R.colmo [x, z, quota, raggio], un punto alto delle vie del ripiano (l'arco di Tito sulla via Sacra) che non segue la maglia grande: la quota sfuma da lì a zero in raggio
       var PE=R.pend||.1;      // pendenza lungo la via al più del 10% (o quanto dice il ripiano), nei due versi
       for(i=1;i<nv2;i++) Cv[i].t=Math.min(Cv[i].t,Cv[i-1].t+PE*Math.hypot(Cv[i].x-Cv[i-1].x,Cv[i].z-Cv[i-1].z));
       for(i=nv2-2;i>=0;i--) Cv[i].t=Math.min(Cv[i].t,Cv[i+1].t+PE*Math.hypot(Cv[i].x-Cv[i+1].x,Cv[i].z-Cv[i+1].z));
