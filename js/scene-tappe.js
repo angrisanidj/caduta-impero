@@ -996,34 +996,103 @@ var T274=(function(){      // la via e il raggio sugli edifici, fuori dalla scen
   var via=spezzata([[42,25.9],[26.1,19.7],[24.6,17.2],[24.1,14.6],[22,12.4],[18.2,10.1],[12.6,7.5],[8.9,4.6],[5.4,2.5],[4.5,2.7],[3.1,5.2],[1.9,5.5],[-7.7,1.8],[-7.8,.8],[-7,-1],[-8.6,-2.1],[-9.4,-1.9],[-14.5,3.6],[-17,5.3],[-18.1,5.3],[-22.4,9],[-24.2,8.9],[-27,3.6]]);      // 17 dicembre 2026 (Campidoglio 2 ter): l'ultimo tratto sul clivo di js/roma-topo.js (via 41), dalla porta dell'area Capitolina alla scala del tempio; prima tagliava di sbieco il muro dell'area (-23; 3,6 e -25; 2)      // la via Sacra di js/roma-topo.js (rifatta il 27 novembre 2026, notte, su Platner e Ashby, Sacra Via: fra Regia e Antonino, a nord del Divo Giulio, giù verso i Castori, lungo la basilica Giulia, a sud dell'arco di Tiberio e su per il clivo), poi verso il tempio
   /* la folla non sta dentro gli edifici (27 novembre 2026, sera; prima una parte entrava nel Divo Giulio, in Saturno e nei Rostri): un raggio dall'alto sui monumenti che nel 274
      ci sono; chi cadrebbe sopra un edificio non si disegna (circa 200 su 900, metà sulla piattaforma di Venere e Roma). I numeri a caso si consumano lo stesso, così le scene che seguono restano uguali */
-  var RAG=new THREE.Raycaster(), GIU=new THREE.Vector3(0,-1,0), SU=new THREE.Vector3(), EDIF=(RM.MONUMENTI||[]).filter(function(o){
-    if(!o.g||o.x==null||o.x<-40||o.x>60||o.z<-25||o.z>40) return false; var s=RM.statoMonumento?RM.statoMonumento(o.id,274):null; return !s||s.s0!=='assente'; }).map(function(o){ o.g.updateMatrixWorld(true); return o.g; });
+  var EDIF_M=[], RAG=new THREE.Raycaster(), GIU=new THREE.Vector3(0,-1,0), SU=new THREE.Vector3(), EDIF=(RM.MONUMENTI||[]).filter(function(o){
+    if(!o.g||o.x==null||o.x<-40||o.x>60||o.z<-25||o.z>40) return false; var s=RM.statoMonumento?RM.statoMonumento(o.id,274):null; return !s||s.s0!=='assente'; }).map(function(o){ o.g.updateMatrixWorld(true); if(o.id!=='arcotito') EDIF_M.push(o.g); return o.g; });      // EDIF_M: gli stessi senza l'arco di Tito, sotto cui la via passa (la marcia)
   function sopraEdificio(x,z){ var y=H(x,z); SU.set(x,y+40,z); RAG.set(SU,GIU); var c=RAG.intersectObjects(EDIF,true); return c.length>0&&c[0].point.y>y+.12; }
+  function sopraMarcia(x,z){ var y=H(x,z); SU.set(x,y+40,z); RAG.set(SU,GIU); var c=RAG.intersectObjects(EDIF_M,true); return c.length>0&&c[0].point.y>y+.12; }      // per le corsie dei soldati (la marcia): come sopraEdificio, ma l'arco di Tito non conta
   /* chi guarda non sta sulla scarpata (17 dicembre 2026, riserva 1416): lungo il clivo Capitolino molte figure della folla cadevano sul fianco ripido del colle, fino a 34 m sotto la strada.
      Chi sta più di 1,5 m sopra o sotto la strada, o su un pendio forte, va sul ciglio; se non c'è posto nemmeno lì non si disegna. Nessun numero a caso in più */
   function ripido(q,ys){ return Math.abs(q.y-ys)>.15 || Math.hypot(H(q.x+.25,q.z)-H(q.x-.25,q.z),H(q.x,q.z+.25)-H(q.x,q.z-.25))>.35; }
   function inPiano(q,t,lat){ var ys=via(t,0).y; if(!ripido(q,ys)) return q; var k=Math.abs(lat), c=via(t,(lat<0?-1:1)*(.42+(k-.85)*.2)); return Math.abs(c.y-ys)>.15||sopraEdificio(c.x,c.z)?null:c; }
-  return {via:via, inPiano:inPiano, sopra:sopraEdificio, maschera:null, inizio:null};
+  /* il corteo in marcia (17 dicembre 2026, l'utente: «Sì, fallo marciare»): la stessa via, lisciata agli angoli (un punto ogni metro, media su tre punti per parte, due volte),
+     perché la fila giri senza scatti; lungo(s,lat) dà il punto a s unità dal capo e lat di lato (a sinistra positivo, come spezzata) e il verso di marcia. Nessuna quota qui: le quote
+     le calcola la scena una volta sola (tabella) */
+  var LS=(function(){ var tot=via(0).lung, n=Math.ceil(tot/.1), P=[], i, k, g, W=3;
+    for(i=0;i<=n;i++){ var q=via(i/n,0); P.push([q.x,q.z]); }
+    for(g=0;g<2;g++) P=P.map(function(p,i){ if(i===0||i===n) return p; var sx=0, sz=0; for(k=-W;k<=W;k++){ var j=Math.max(0,Math.min(n,i+k)); sx+=P[j][0]; sz+=P[j][1]; } return [sx/(2*W+1),sz/(2*W+1)]; });
+    var S=[0]; for(i=1;i<=n;i++) S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+    var T=P.map(function(p,i){ var a=P[Math.max(0,i-1)], b=P[Math.min(n,i+1)], dx=b[0]-a[0], dz=b[1]-a[1], l=Math.hypot(dx,dz)||1; return [dx/l,dz/l]; });
+    return {P:P, S:S, T:T, n:n, lung:S[n]}; })();
+  function lungo(s,lat){ s=Math.max(0,Math.min(LS.lung,s)); var a=0, b=LS.n; while(b-a>1){ var m=(a+b)>>1; if(LS.S[m]<=s) a=m; else b=m; }
+    var f=(s-LS.S[a])/((LS.S[b]-LS.S[a])||1), p=LS.P[a], q=LS.P[b], t0=LS.T[a], t1=LS.T[b], tx=t0[0]+(t1[0]-t0[0])*f, tz=t0[1]+(t1[1]-t0[1])*f, l=Math.hypot(tx,tz)||1; tx/=l; tz/=l; lat=lat||0;
+    return {x:p[0]+(q[0]-p[0])*f-tz*lat, z:p[1]+(q[1]-p[1])*f+tx*lat, ry:Math.atan2(tx,tz), j:a, f:f}; }
+  return {via:via, inPiano:inPiano, sopra:sopraEdificio, sopraMarcia:sopraMarcia, maschera:null, inizio:null, LS:LS, lungo:lungo};
 })();
+/* La marcia del 274: dove sta il carro lungo la via lisciata al tempo t della scena (s in unità), e dove guarda la camera. Il carro parte dall'ultimo tratto della via Sacra prima del Foro
+   (a 0,44 della via) e si ferma con Tetrico e Zenobia davanti alla scala del tempio; in mezzo va a passo costante, con due secondi per partire e due per fermarsi.
+   Andatura e durata sono uno schema: il tempo è accorciato, circa quindici volte. */
+var M274={ FINE:25, TW:23, S0:.44*T274.LS.lung, S1:T274.LS.lung-2.2, AV:1.2, CAM:[      // AV: di quanto Tetrico e Zenobia stanno davanti al carro; CAM: [tempo, scarto della camera dal punto guardato in x, altezza, z]
+  [0,-6,5,-6],[5,-6,5,-6],[8.5,0,6,-6],[11,4,6,-4],[12.5,4,6,-4],[13.8,0,6,-6],[15,-3,6,-5],[18.5,-3,6,-5],[21,-6,5.5,0],[25,-6,5.5,0]],      // il Foro da nord-ovest, i templi sotto il Campidoglio da nord-est (da ovest li coprirebbero i tetti), il clivo da nord-ovest, l'arrivo da ovest
+  s:function(t){ var k=Math.max(0,Math.min(1,t/this.TW)), a=.09, g=k<a?k*k/(2*a*(1-a)):k>1-a?1-(1-k)*(1-k)/(2*a*(1-a)):(k-a/2)/(1-a); return this.S0+(this.S1-this.S0)*g; },
+  v:function(t){ return (this.s(t+.05)-this.s(t-.05))/.1; },      // la velocità (unità al secondo): il dondolio solo mentre si cammina
+  scarto:function(t){ var C=this.CAM, i=0; while(i<C.length-2 && t>=C[i+1][0]) i++; var a=C[i], b=C[i+1], k=RM.sfuma(a[0],b[0],t); return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]; },
+  vista:function(t){ var p=T274.lungo(this.s(t)+this.AV*.5,0), o=this.scarto(t); return aTerra(p.x,p.z,o[0],o[1],o[2]); } };      // il punto guardato: fra il carro e i due prigionieri
 var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: costruita a pezzi (scene a richiesta)
   var B=new RM.Costruttore(), i, p, via=T274.via;
-  var pc=via(.64,0), pe=via(.47,0), LG=RM.lanaGrezza||{crema:C.tunica,bruno:C.grigio,grigio:C.grigio}, SCUDO=RM.col(0x7d6446);
-  yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // Tetrico, Zenobia e Aureliano: prima di tutto
-  p=via(.665,-.08); inPrimo(B,p.x,p.z,p.y,LG.bruno,p.ry,null,'tetrico'); p=via(.665,.08); inPrimo(B,p.x,p.z,p.y,LG.crema,p.ry,'donna','zenobia');                      // Tetrico e Zenobia, a piedi davanti al carro (Eutropio); le vesti non sono dette (lana non tinta)
-  p=pc; B.dentro(p.x,p.y,p.z,p.ry,function(B){ B.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);
-    voce(B,0,.07,-.02,function(Q){ seduto(Q,0,.07,-.02,0,C.porpora); Q.pezzi[0].m.scale(new THREE.Vector3(1.19,1,1.08)); },function(Q){ Q.scatola(.05,.1,.04,0,.16,-.02,C.porpora).scatola(.03,.035,.03,0,.26,-.02,C.pelle); }); });      // Aureliano sul carro
-  for(i=0;i<4;i++){ p=via(.648+.002*(i>>1),((i&1)-.5)*.07); cavaliere(B,p.x,p.z,p.y,p.ry,C.bianco,C.bianco,true); }      // i cavalli del carro
+  var pc=via(.64,0), LG=RM.lanaGrezza||{crema:C.tunica,bruno:C.grigio,grigio:C.grigio}, SCUDO=RM.col(0x7d6446);
+  /* 17 dicembre 2026 (la marcia): Tetrico, Zenobia, il carro coi cavalli e i soldati non stanno più in questa maglia ferma ma nelle maglie che si muovono (più sotto). Al loro posto
+     i numeri che si consumavano qui, perché il filo delle scene dopo resti quello di prima (FILI): un numero per Tetrico e uno per Zenobia (inPrimo), una voce vuota per Aureliano
+     e per ognuno dei quattro cavalli (la loro persona prendeva un numero quando la si disegnava), uno per ognuno dei 440 soldati (uomo) */
+  yield* vicineG(B,'274',[pc.x,pc.z],function*(){
+  contaP+=2; for(i=0;i<5;i++) voce(B,pc.x,pc.y,pc.z,function(){ contaP++; },function(){},1);
   },0);
-  yield* vicineG(B,'274',[pe.x,pe.z],function*(){      // i soldati dietro il carro, quattro per fila: persone a partire dal centro della colonna
-  for(i=0;i<440;i++){ p=via(.33+(i>>2)/110*.29,((i&3)-1.5)*.13); uomo(B,p.x,p.z,p.y,[LG.bruno,LG.grigioS||LG.grigio,LG.grigio][i%3],SCUDO,p.ry); if(scaduto()) yield; }      // i toni più scuri della lana non tinta: sul selciato chiaro della via Sacra la colonna si legge anche dalla vista della regia
-  },1);
+  contaP+=440;
   for(i=0;i<120;i++) rnd();      // i numeri a caso dei cavalieri corazzati tolti: le scene che seguono restano uguali
   yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // la folla ai lati
   T274.inizio=rnd.stato();
   for(i=0;i<900;i++){ var lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); var tt=rnd(); p=via(tt,lat); var tinta=C.folla[(rnd()*C.folla.length)|0], giro=p.ry+(lat>0?-1:1)*Math.PI/2+(rnd()-.5); var salta=T274.maschera?T274.maschera[i]:T274.sopra(p.x,p.z); if(!salta){ p=T274.inPiano(p,tt,lat); salta=!p; } if(!salta) uomo(B,p.x,p.z,p.y,tinta,null,giro,'folla'); else contaP++; if(scaduto()) yield; }      // contaP: come se la figura ci fosse, le vesti delle scene dopo non cambiano
   },2);
-  var pT=via(.665,-.08), pZ=via(.665,.08), g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);      // come maglia(B), a pezzi
-  return {g:g, da:273.6, a:275, capi:{aureliano:[pc.x,pc.y+.07,pc.z], tetrico:[pT.x,pT.y,pT.z], zenobia:[pZ.x,pZ.y,pZ.z]}};
+  var g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);      // come maglia(B), a pezzi
+  /* LA MARCIA (17 dicembre 2026; l'utente: «Sì, fallo marciare»). Si muovono il carro con Aureliano e i quattro cavalli (un corpo solo: gira sulla corda fra il carro e i cavalli
+     e si inclina con la salita), Tetrico e Zenobia a piedi davanti (una coppia), i 440 soldati dietro, quattro per fila, ciascuno nella sua corsia della via lisciata (T274.lungo):
+     agli angoli la fila ruota come una schiera. La folla resta ferma. Le quote lungo la via si calcolano qui una volta sola, una tabella per corsia (un punto ogni metro).
+     Le gambe non si muovono (le muoverebbe solo un programma nuovo della scheda grafica): chi cammina sale e scende appena col passo. Chi si muove non fa ombra nella mappa del sole,
+     che non si rifà a ogni fotogramma (l'ombra resterebbe indietro). Le figure che si muovono si fanno con un numero fisso: il contatore delle persone e l'anno delle vesti
+     tornano com'erano (FILI). Percorso, numero, andatura e durata sono uno schema, detto nel testo dell'evento. */
+  var kP=contaP, aP=ANNO_SC, LS=T274.LS, lungo=T274.lungo, NS=LS.n+1, l, LAT=[-.195,-.065,.065,.195,0], HL=LAT.map(function(){ return new Float32Array(NS); }), FL=LAT.map(function(){ return new Float32Array(NS); }), PASSI=[1,.75,.5,.3,.15,0];
+  /* le corsie si stringono dove la via passa accanto a un podio o a un muro che entra nel suo nastro (la Regia, i templi di Saturno e di Vespasiano sotto il Campidoglio): per ogni corsia
+     e ogni metro di via il più largo dei passi in PASSI che non cade sopra un edificio (raggio dall'alto, l'arco di Tito non conta: la via ci passa sotto), poi il più stretto nei 60 cm
+     attorno e una media su altrettanti, perché la fila si stringa e si riapra piano */
+  for(l=0;l<4;l++){ var f0=new Float32Array(NS); for(i=0;i<NS;i++){ var k2; for(k2=0;k2<PASSI.length-1;k2++) if(!T274.sopraMarcia(LS.P[i][0]-LS.T[i][1]*LAT[l]*PASSI[k2],LS.P[i][1]+LS.T[i][0]*LAT[l]*PASSI[k2])) break; f0[i]=PASSI[k2]; if(i%60===59 && scaduto()) yield; }
+    var f1=new Float32Array(NS); for(i=0;i<NS;i++){ var mn=1; for(k=-6;k<=6;k++) mn=Math.min(mn,f0[Math.max(0,Math.min(LS.n,i+k))]); f1[i]=mn; }
+    for(i=0;i<NS;i++){ var sm=0; for(k=-6;k<=6;k++) sm+=f1[Math.max(0,Math.min(LS.n,i+k))]; FL[l][i]=sm/13; } }
+  for(i=0;i<NS;i++) FL[4][i]=1;
+  for(i=0;i<NS;i++){ for(l=0;l<LAT.length;l++){ var lt=LAT[l]*FL[l][i]; HL[l][i]=H(LS.P[i][0]-LS.T[i][1]*lt,LS.P[i][1]+LS.T[i][0]*lt); } if(i%80===79 && scaduto()) yield; }      // le quote: lungo le quattro corsie dei soldati e sull'asse
+  function quota(q,c){ return HL[c][q.j]+(HL[c][Math.min(LS.n,q.j+1)]-HL[c][q.j])*q.f; }
+  function corsia(s,c){ var q=lungo(s,0), f=FL[c][q.j]+(FL[c][Math.min(LS.n,q.j+1)]-FL[c][q.j])*q.f; return lungo(s,LAT[c]*f); }      // il punto della corsia c a s unità dal capo
+  contaP=274; ANNO_SC=274;
+  var BC=new RM.Costruttore(), oA=opzioni(C.porpora,null,null,contaP++), CAV_Z=[.28,.46];      // il carro: l'origine al suo centro, a terra; i cavalli davanti, in due file da due (schema)
+  BC.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);
+  oA.f=4; oA.sopra=null; oA.v=null; oA.posa=null; emetti(BC,chiaveP(oA),function(){ return personaGeo(oA); },locale(0,.07,-.02,0).multiply(new THREE.Matrix4().makeScale(1.19,1,1.08)),oA.veste);      // Aureliano seduto sul carro, come prima (seduto, un poco più largo)
+  for(i=0;i<4;i++) cavaliereVero(BC,((i&1)-.5)*.07,CAV_Z[i>>1],0,0,C.bianco,C.bianco,true);
+  var carroM=BC.maglia(RM.matPietra()); carroM.rotation.order='YXZ'; g.add(carroM);
+  var BP=new RM.Costruttore(); inPrimo(BP,.08,0,0,LG.bruno,0,null,'tetrico'); inPrimo(BP,-.08,0,0,LG.crema,0,'donna','zenobia');      // Tetrico a destra e Zenobia a sinistra di chi marcia, come prima (Eutropio: davanti al carro; le vesti non sono dette)
+  var coppiaM=BP.maglia(RM.matPietra()); g.add(coppiaM);
+  var marcia=[], SOLD=[], k, cont=[0,0,0,0,0,0], TINTE=[LG.bruno,LG.grigioS||LG.grigio,LG.grigio];
+  for(k=0;k<440;k++){ var r=109-(k>>2), b=r<30?0:1; SOLD.push({q:b*3+k%3, ds:-(1+r*.24), c:k&3, fa:(k*2.39)%6.283}); }      // r: la fila contando dal carro; le prime trenta file sono una parte loro (persone prima delle altre)
+  for(b=0;b<2;b++) for(var c=0;c<3;c++){ contaP=274+10*(b*3+c); var n=SOLD.filter(function(q){ return q.q===b*3+c; }).length;
+    var m=istanze(function(Q){ uomo(Q,0,0,0,TINTE[c],SCUDO,0); },n,'274','marcia'+b,b?1.5:1);      // b: le prime file prima della folla, le altre dopo
+    m.count=n; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.visible=true; g.add(m); marcia.push(m); }
+  contaP=kP; ANNO_SC=aP;
+  SOLD.forEach(function(q){ q.m=marcia[q.q]; q.k=cont[q.q]++; });
+  [carroM,coppiaM].concat(marcia).forEach(function(m){ senzaOmbra(m); if(m.isInstancedMesh){ var gd=m.userData.gd; m.geometry.addEventListener('dispose',function(){ m.dispose(); }); if(gd) gd.geometry.addEventListener('dispose',function(){ gd.dispose(); }); } });      // i tamponi delle istanze se ne vanno con la scena
+  var capi={aureliano:[0,0,0], tetrico:[0,0,0], zenobia:[0,0,0]};      // i cartellini seguono le figure (CAPI, più sotto)
+  function su(a,p,y){ a[0]=p.x; a[1]=y; a[2]=p.z; }
+  function posa(t){
+    var sC=M274.s(t), vv=M274.v(t), cam=Math.min(1,vv/1.5), pc0=lungo(sC,0), ph=lungo(sC+.37,0), yc=quota(pc0,4), yh=quota(ph,4), dx=ph.x-pc0.x, dz=ph.z-pc0.z;
+    carroM.position.set(pc0.x,yc,pc0.z); carroM.rotation.set(-Math.atan2(yh-yc,Math.hypot(dx,dz)),Math.atan2(dx,dz),0); su(capi.aureliano,pc0,yc+.07);      // gira sulla corda carro-cavalli, si inclina con la salita
+    var pt=lungo(sC+M274.AV,0); coppiaM.position.set(pt.x,quota(pt,4)+.0025*cam*Math.abs(Math.sin(t*6.6)),pt.z); coppiaM.rotation.y=pt.ry;
+    su(capi.tetrico,lungo(sC+M274.AV,-.08),quota(pt,4)); su(capi.zenobia,lungo(sC+M274.AV,.08),quota(pt,4));
+    SOLD.forEach(function(q){ var p=corsia(sC+q.ds,q.c); metti(q.m,q.k,p.x,quota(p,q.c)+.003*cam*Math.abs(Math.sin(t*6.6+q.fa)),p.z,p.ry); });      // il passo: su e giù di 3 cm, due volte al secondo (le gambe sono ferme)
+    marcia.forEach(function(m){ m.instanceMatrix.needsUpdate=true; }); }
+  posa(M274.FINE);      // il quadro: il corteo arrivato
+  var seq274=sequenza({fine:M274.FINE, attesa:1.8, visibile:function(){ return g.visible; },
+    righe:[[0,'1 · Il trionfo di Aureliano entra nel Foro per la via Sacra','1 · Il trionfo entra nel Foro'],[7,'2 · Davanti al carro, a piedi, Tetrico e Zenobia','2 · Tetrico e Zenobia'],
+      [13,'3 · Il corteo sale il clivo Capitolino','3 · Sul clivo Capitolino'],[19,'4 · Il carro arriva sul Campidoglio','4 · Sul Campidoglio']],
+    azioni:[[0,function(){ RM.segui(function(){ var o=seq274.t; if(o==null){ var T=RM.controlli.target, P=RM.camera.position; return {t:[T.x,T.y,T.z], c:[P.x,P.y,P.z]}; }      // la scena chiusa a metà: la camera resta dov'è
+      var w=alto(RM.adatta(M274.vista(Math.max(0,Math.min(M274.FINE,o))))); return {t:[w.t[0],RM.h(w.t[0],w.t[1])+1,w.t[1]], c:w.c}; },M274.FINE+1); }]],      // la vista segue il corteo (M274.CAM)
+    disegna:posa});
+  return {g:g, da:273.6, a:275, capi:capi, seq:seq274, seqs:[seq274], posa:posa, prova:{sold:SOLD, lungo:lungo, quota:quota, LAT:LAT, carro:carroM, coppia:coppiaM, H:H, strada:suStrada, sopra:T274.sopra, M:M274}};      // prova: per le sonde (src/prove/g274)
 });
 /* La maschera del 274: chi della folla cade sopra un edificio si decide col raggio sui monumenti come sono ALL'APERTURA (così era prima: la folla cambia un poco con l'anno in cui
    si apre la pagina, 3.399.660 vertici aprendo nel 274, 3.418.860 nel 300). Costruita più tardi, la scena troverebbe la città dell'anno di quel momento: per restare identica,
@@ -1032,6 +1101,7 @@ if(FILI_LETTI.trionfo274) FILI_LETTI.trionfo274.push(T274.inizio);
 else if(!trionfo274.fatta){ (function(){ var F=FILI[CHIAVE_FILI].trionfo274, sv=statoFilo(), i, lat, p; rnd.stato(F[2]); T274.maschera=new Uint8Array(900);
   for(i=0;i<900;i++){ lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); p=T274.via(rnd(),lat); rnd(); rnd(); T274.maschera[i]=T274.sopra(p.x,p.z)?1:0; }      // gli stessi cinque numeri a caso per figura della scena: tinta e giro
   riprendiFilo(sv); })(); }
+ANIMA[274]=function(){ avvia(pronta(trionfo274).seq); };      // 17 dicembre 2026: la marcia (più sopra)
 
 /* ---------- 410: i Goti entrano da porta Salaria, in tre tempi ----------
    Fonti (src/testi/scene-roma-fonti.md, sezione 5): Procopio, Guerre III 2, 14-27 (Dewing): un lungo assedio; Alarico «had encamped there at the beginning of the siege», presso
@@ -3125,6 +3195,7 @@ function mira(gx,gz,c){
   return {t:[x,z], c:c};
 }
 function aTerra(gx,gz,dx,dy,dz){ return mira(gx,gz,[gx+dx, H(gx,gz)+dy, gz+dz]); }      // camera spostata di dx, dz e alta dy sopra il suolo del punto a terra
+VISTE.trionfo274luogo=VISTE.trionfo274; VISTE.trionfo274=M274.vista(MENO?M274.FINE:0);      // 17 dicembre 2026 (la marcia): la vista stretta è quella da cui la camera comincia a seguire il corteo (con meno animazioni il quadro finale); senza la scena chiesta quella di prima, dal Palatino (LARGHE)
 VISTE.sacco410=VISTA410;
 VISTE.sacco455=VISTA455;
 VISTE.teodorico493=teatro493.vista;
@@ -3140,7 +3211,7 @@ var LATI={n:[0,-1],s:[0,1],e:[1,0],o:[-1,0],ne:[.6,-.8],no:[-.6,-.8],se:[.6,.8],
 function fissa(x,z,d,lato){ var u=LATI[lato]||LATO0, y=RM.h(x,z)+1; return {t:[x,z], c:[x+u[0]*d*.82, y+d*.56, z+u[1]*d*.82]}; }
 /* Scena non chiesta (11 dicembre 2026, notte, riserva 1068): nel 593 la vista delle figure guardava da 15 m un tratto vuoto della Flaminia, nell'800 da 54 m i gradini di San Pietro
    senza il corteo. Senza la scena la vista va sullo stesso luogo dallo stesso lato, ma da lontano (distanza in unità, alta come quelle di fissa); col bottone torna quella stretta. */
-var LARGHE={prigionieri593:30, carlo800:'pietro'};      // 800: la vista delle figure parte da ponte Elio, dove il corteo comincia; senza la scena si va su San Pietro, il luogo della tappa (la vista del 330 e del 727)
+var LARGHE={prigionieri593:30, carlo800:'pietro', trionfo274:'trionfo274luogo'};      // 800: la vista delle figure parte da ponte Elio, dove il corteo comincia; senza la scena si va su San Pietro, il luogo della tappa (la vista del 330 e del 727)
 function largo(v,d){ if(typeof d==='string') return vista(d)||v; var t=v.t, dx=v.c[0]-t[0], dz=v.c[2]-t[1], l=Math.hypot(dx,dz)||1, y=RM.h(t[0],t[1])+1;
   if(Math.hypot(dx,v.c[1]-y,dz)>=d) return v; return {t:t, c:[t[0]+dx/l*d*.82, y+d*.56, t[1]+dz/l*d*.82]}; }
 var portata=false;                                                                      // la vista ce l'ha portata la regia
