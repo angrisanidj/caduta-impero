@@ -999,7 +999,11 @@ var T274=(function(){      // la via e il raggio sugli edifici, fuori dalla scen
   var RAG=new THREE.Raycaster(), GIU=new THREE.Vector3(0,-1,0), SU=new THREE.Vector3(), EDIF=(RM.MONUMENTI||[]).filter(function(o){
     if(!o.g||o.x==null||o.x<-40||o.x>60||o.z<-25||o.z>40) return false; var s=RM.statoMonumento?RM.statoMonumento(o.id,274):null; return !s||s.s0!=='assente'; }).map(function(o){ o.g.updateMatrixWorld(true); return o.g; });
   function sopraEdificio(x,z){ var y=H(x,z); SU.set(x,y+40,z); RAG.set(SU,GIU); var c=RAG.intersectObjects(EDIF,true); return c.length>0&&c[0].point.y>y+.12; }
-  return {via:via, sopra:sopraEdificio, maschera:null, inizio:null};
+  /* chi guarda non sta sulla scarpata (17 dicembre 2026, riserva 1416): lungo il clivo Capitolino molte figure della folla cadevano sul fianco ripido del colle, fino a 34 m sotto la strada.
+     Chi sta più di 1,5 m sopra o sotto la strada, o su un pendio forte, va sul ciglio; se non c'è posto nemmeno lì non si disegna. Nessun numero a caso in più */
+  function ripido(q,ys){ return Math.abs(q.y-ys)>.15 || Math.hypot(H(q.x+.25,q.z)-H(q.x-.25,q.z),H(q.x,q.z+.25)-H(q.x,q.z-.25))>.35; }
+  function inPiano(q,t,lat){ var ys=via(t,0).y; if(!ripido(q,ys)) return q; var k=Math.abs(lat), c=via(t,(lat<0?-1:1)*(.42+(k-.85)*.2)); return Math.abs(c.y-ys)>.15||sopraEdificio(c.x,c.z)?null:c; }
+  return {via:via, inPiano:inPiano, sopra:sopraEdificio, maschera:null, inizio:null};
 })();
 var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: costruita a pezzi (scene a richiesta)
   var B=new RM.Costruttore(), i, p, via=T274.via;
@@ -1016,7 +1020,7 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
   for(i=0;i<120;i++) rnd();      // i numeri a caso dei cavalieri corazzati tolti: le scene che seguono restano uguali
   yield* vicineG(B,'274',[pc.x,pc.z],function*(){      // la folla ai lati
   T274.inizio=rnd.stato();
-  for(i=0;i<900;i++){ var lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); p=via(rnd(),lat); var tinta=C.folla[(rnd()*C.folla.length)|0], giro=p.ry+(lat>0?-1:1)*Math.PI/2+(rnd()-.5); if(!(T274.maschera?T274.maschera[i]:T274.sopra(p.x,p.z))) uomo(B,p.x,p.z,p.y,tinta,null,giro,'folla'); else contaP++; if(scaduto()) yield; }      // contaP: come se la figura ci fosse, le vesti delle scene dopo non cambiano
+  for(i=0;i<900;i++){ var lat=(rnd()<.5?-1:1)*(.85+rnd()*.6); var tt=rnd(); p=via(tt,lat); var tinta=C.folla[(rnd()*C.folla.length)|0], giro=p.ry+(lat>0?-1:1)*Math.PI/2+(rnd()-.5); var salta=T274.maschera?T274.maschera[i]:T274.sopra(p.x,p.z); if(!salta){ p=T274.inPiano(p,tt,lat); salta=!p; } if(!salta) uomo(B,p.x,p.z,p.y,tinta,null,giro,'folla'); else contaP++; if(scaduto()) yield; }      // contaP: come se la figura ci fosse, le vesti delle scene dopo non cambiano
   },2);
   var pT=via(.665,-.08), pZ=via(.665,.08), g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);      // come maglia(B), a pezzi
   return {g:g, da:273.6, a:275, capi:{aureliano:[pc.x,pc.y+.07,pc.z], tetrico:[pT.x,pT.y,pT.z], zenobia:[pZ.x,pZ.y,pZ.z]}};

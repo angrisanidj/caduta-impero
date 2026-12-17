@@ -1918,7 +1918,7 @@ DA GUARDARE (il resto della scheda è la storia dei giri):
 2. Dal Foro Romano verso ovest: il Tabularium regge il fianco, Giunone Moneta sta sulla cima nord con la scala.
 3. Nell'area Capitolina (clic sul nome): suolo in piano fino al muro, nel 235 e nell'852.
 4. Sul clivo Capitolino, da terra, fino alla porta.
-5. Il trionfo del 274 («Guarda la scena»): il corteo sale per la strada fino al tempio. Non visto in movimento.
+5. Il trionfo del 274 («Guarda la scena»): la strada del corteo sale per il clivo fino al tempio. È un quadro fermo: non c'è mai stata una sequenza.
 
 Non a posto: il fianco sopra il vico Iugario è una parete di terra scura (la roccia e i muri sono il passo 3); gli spettatori del trionfo stanno anche sul pendio ripido. Non provati: telefono vero, notte, Safari, Firefox.
 
@@ -1941,3 +1941,25 @@ PRIMA DEL TERZO GIRO:
 3. **Dentro l'area** (`dopo2/g-area-235.jpg`): il piano davanti al tempio.
 
 **Non a posto**: il collaudo peggiora in nove classi (riserva 1416); vie 17 e 18 corrono di traverso sul fianco nuovo; Giunone Moneta sepolta sul lato ovest; il suolo dentro il recinto scende fino a 4 m dalla linea del muro. La veduta dal Foro Olitorio (`c-olitorio`) ha la camera contro il muro: da rifare. Non provati: telefono vero, notte, tempi, `FILI`, case a filo.
+
+## 227. Il fianco sud del Campidoglio sul vico Iugario e l'insula dell'Aracoeli (17 dicembre 2026, PUBBLICATO la sera tardi)
+
+DA GUARDARE (il resto della scheda è la storia dei giri):
+
+1. Dal vico Iugario, da terra: botteghe di mattoni, muro grigio, rupe bruna sopra; nell'852 botteghe interrate.
+2. Dal clivo Capitolino in giù verso il Foro: la strada è libera, la roccia comincia sotto il ciglio.
+3. Insula dell'Aracoeli, a nord-ovest dell'Arx: due caseggiati e un cortile stretto.
+4. Trionfo del 274 («Guarda la scena»): la folla sta lungo la strada, non più sul pendio.
+5. Ricaricare la pagina e scorrere subito in giù: il riquadro di Roma che carica non copre più la linea del tempo.
+
+Non a posto: vuoti nella fila delle botteghe dove il colle arriva sulla via; facce della roccia grandi da vicino; pendio di terra liscio a ovest. Non provati: telefono vero, notte, Safari, Firefox.
+
+Le catture stanno in `src/prove/gcampi/c3/` (fuori dal repository): `prima/` e `p4/` sono HEAD, `d1/`, `d4/`, `d6/` il lavoro nuovo; `d9/` e `dopo/` sono le ultime, dopo le correzioni chieste dal collaudo (`m-pd.jpg` mette accanto prima e dopo, `m-d9a.jpg` e `m-d9b.jpg` le vedute strette). DOPO IL 3 BIS (rupe rifatta) valgono `fprima/` (HEAD) e `fdopo/`, messe accanto in `m-rupe.jpg`: la rupe è una parete bruna sfaccettata e quasi a picco, non più sei fasce; la stessa roccia scende fino alla via anche fra il Foro e il clivo (`fdopo/capoE-235.jpg`, `foro-235.jpg`); nell'852 la terra contro le botteghe è un cumulo continuo. Guardare soprattutto se la roccia sembra roccia o «a poligoni».
+
+1. **Dal vico Iugario verso est, a 1,7 m** (`d4/iugW2-235.jpg` e `-852.jpg`, contro `p4/iugW2-235.jpg`): a sinistra una fila di botteghe di mattoni coi tetti di tegole a una falda, dietro il muro grigio di blocchi e sopra la roccia a gradoni gialli; prima c'era una parete di terra liscia e scura. Nell'852 tetti caduti in parte, soglie sotto terra.
+2. **Da 8 m sopra la via** (`d6/vic2-235.jpg`): i gradoni da vicino. Guardare se la roccia si legge come roccia o come curve di livello.
+3. **Dal capo est, presso il clivo** (`d6/vic3-235.jpg`): qui restano punte a V nei ripiani (riserva 1419) e, più a est, la vecchia parete di terra (1420).
+4. **Dall'alto da sud** (`d4/alto-235.jpg` contro `p4/alto-235.jpg`): il fianco del colle sotto l'area Capitolina ora è roccia a strati; in ombra è quasi bruna.
+5. **Insula dell'Aracoeli dalla strada a ovest** (`d3/acW-235.jpg`, `-852.jpg`) e **dalla bocca del cortile** (`d3/acCort-235.jpg`, `-852.jpg`): caseggiato ovest con botteghe e finestre; nel cortile il portico a pilastri; nell'852 la terra nel cortile e le porte più basse.
+
+**Non a posto**: botteghe interrotte dove il suolo sale subito dietro la via, tratto fra il Foro e la curva dopo il clivo ancora parete di terra (1420); rupe a pelle sopra il terreno, punte a V presso il clivo (1419); insula accorciata e caseggiato ovest stretto per non entrare in due case (1421); dall'alto l'insula si distingue poco fra le case; due disegni in più invece di uno (1423); dall'alto da sud-ovest il capo est della rupe fa una lingua gialla chiara fino alla via (`dopo/oli-235.jpg`). Non provati: telefono vero, notte, Safari, Firefox, clic sulle due voci nuove e schede aperte in pagina.

@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 17/12/26, 19:31 (commit 470557a). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 17/12/26, 21:13 (commit b490ddd). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -58,7 +58,7 @@ Casi per anno: 235 90, 300 90, 410 90, 550 89, 800 89, 852 89
 
 1. casa (tipo 0, forma 0) incassata di 9 m a monte — quanto 9 — x -393.4, z -29.9 — Tempio di Bellona (56 m) — tutti gli anni
 2. casa (tipo 2, forma 2) incassata di 9 m a monte — quanto 9 — x 404.8, z 53.8 — Tempio di Venere e Roma (79 m) — tutti gli anni
-3. casa (tipo 0, forma 0) incassata di 8.7 m a monte — quanto 8.7 — x -373.9, z 93.8 — Templi del Foro Olitorio (78 m) — tutti gli anni
+3. casa (tipo 0, forma 0) incassata di 8.7 m a monte — quanto 8.7 — x -373.9, z 93.8 — Taberne del vico Iugario (70 m) — tutti gli anni
 4. casa (tipo 2, forma 2) incassata di 8.8 m a monte — quanto 8.8 — x 436.5, z 100 — Tempio di Venere e Roma (55 m) — tutti gli anni
 5. casa (tipo 1, forma 1) incassata di 8.5 m a monte — quanto 8.5 — x 320.1, z -750.4 — Terme di Costantino (125 m) — tutti gli anni
 6. casa (tipo 0, forma 6) incassata di 7.8 m a monte — quanto 7.8 — x 170.5, z -802.6 — Dioscuri del Quirinale (73 m) — tutti gli anni
@@ -238,7 +238,7 @@ Casi per anno: 235 69, 300 69, 410 74, 550 74, 800 80, 852 84
 75. Tempio di Ercole Vincitore: sepolto di 170 cm — quanto 70 — x -367.7, z 413 — Tempio di Ercole Vincitore — tutti gli anni
 76. fangocirco, senza nome a (0, 710), Circo Massimo (come: circo): sospeso di 85 cm — quanto 85 — x 231.6, z 863.8 — Settizodio (85 m) — 800, 852
 77. Terme di Agrippa: sepolto di 177 cm — quanto 77 — x -642.8, z -547.3 — Saepta Iulia — tutti gli anni
-78. campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm — quanto 44 — x -54.2, z -76.5 — Fori — tutti gli anni
+78. campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm — quanto 44 — x -54.2, z -76.5 — Fori — tutti gli anni
 79. Saepta Iulia: sospeso di 71 cm — quanto 71 — x -627, z -535.4 — Saepta Iulia — tutti gli anni
 80. Castra Nova degli equites singulares: sepolto di 202 cm — quanto 102 — x 1637.7, z 659.4 — San Giovanni in Laterano (32 m) — 235, 300
 81. Castra Praetoria: sepolto di 196 cm — quanto 96 — x 1685.4, z -1387.9 — Castra Praetoria (72 m) — 410, 550, 800, 852
@@ -342,7 +342,7 @@ Casi per anno: 235 92, 300 96, 410 70, 550 155, 800 417, 852 261
 2. fuori — quanto 1 — x 29.4, z 1.5 — Fori — 235, 300
 3. fuori — quanto 1 — x 13.5, z -32.7 — Fori — 235
 4. fuori — quanto 1 — x -86.6, z 31.1 — Tempio di Saturno — 235, 300
-5. fuori — quanto 1 — x -177.6, z 52.6 — Tempio di Saturno (74 m) — 235
+5. fuori — quanto 1 — x -177.6, z 52.6 — Taberne del vico Iugario (43 m) — 235
 6. fuori — quanto 1 — x -49.3, z 221.4 — Magazzini di Agrippa (37 m) — 852
 7. fuori — quanto 1 — x -55.8, z 222.8 — Magazzini di Agrippa (42 m) — 800, 800, 852, 852
 8. fuori — quanto 1 — x -73.8, z 223.5 — Magazzini di Agrippa (55 m) — 800, 852
@@ -920,7 +920,7 @@ Casi per anno: 235 13, 300 13, 410 15, 550 16, 800 19, 852 21
 13. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
 14. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
 15. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
-16. Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
+16. Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
 17. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
 18. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
 19. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
@@ -1114,10 +1114,10 @@ gradini delle vie: fra due sezioni vicine (meno di 40 m) un orlo sale o scende p
 Casi per anno: 235 5, 300 5, 410 5, 550 5, 800 5, 852 5
 
 1. gradino lungo la via 20 — quanto 114 — x 1156.7, z 676.9 — Santo Stefano Rotondo (277 m) — tutti gli anni
-2. gradino lungo la via 14 — quanto 46 — x -175.2, z 55.9 — Tempio di Saturno (64 m) — tutti gli anni
+2. gradino lungo la via 14 — quanto 46 — x -175.2, z 55.9 — Taberne del vico Iugario (53 m) — tutti gli anni
 3. gradino lungo la via 14 — quanto 48 — x 261.4, z 190.6 — Arco di Tito — tutti gli anni
 4. gradino lungo la via 30 — quanto 47 — x -389.9, z 818.5 — Santa Sabina (94 m) — tutti gli anni
-5. gradino lungo la via 41 — quanto 25 — x -226.1, z 84 — Area Capitolina (69 m) — tutti gli anni
+5. gradino lungo la via 41 — quanto 25 — x -226.1, z 84 — Taberne del vico Iugario — tutti gli anni
 
 ## strade.inHortiRecinti
 
@@ -1141,7 +1141,7 @@ Casi per anno: 235 60, 300 60, 410 60, 550 60, 800 60, 852 60
 7. via 31 inclinata di traverso — quanto 41 — x 725.1, z 714.1 — Arco di Dolabella e Silano (110 m) — tutti gli anni
 8. via 20 inclinata di traverso — quanto 39 — x 638, z 697.5 — Tempio di Claudio (122 m) — tutti gli anni
 9. via 20 inclinata di traverso — quanto 39 — x 648.1, z 698.4 — Tempio di Claudio (123 m) — tutti gli anni
-10. via 17 inclinata di traverso — quanto 25 — x -256.2, z 133.4 — Area Capitolina (101 m) — tutti gli anni
+10. via 17 inclinata di traverso — quanto 25 — x -256.2, z 133.4 — Taberne del vico Iugario — tutti gli anni
 11. via 1 inclinata di traverso — quanto 31 — x 398.5, z 547.3 — Domus Augustana e stadio palatino (159 m) — tutti gli anni
 12. via 16 inclinata di traverso — quanto 24 — x -134.5, z 362.1 — Arco degli Argentari (61 m) — tutti gli anni
 13. via 20 inclinata di traverso — quanto 39 — x 1189.9, z 665.4 — Santo Stefano Rotondo (309 m) — tutti gli anni
@@ -1162,7 +1162,7 @@ Casi per anno: 235 60, 300 60, 410 60, 550 60, 800 60, 852 60
 28. via 11 inclinata di traverso — quanto 41 — x -1875.2, z -764.5 — Mura leonine — tutti gli anni
 29. via 22 inclinata di traverso — quanto 20 — x -247.9, z 420.9 — Foro Boario — tutti gli anni
 30. via 22 inclinata di traverso — quanto 20 — x -265.4, z 416.3 — Foro Boario — tutti gli anni
-31. via 17 inclinata di traverso — quanto 17 — x -240.4, z 124.3 — Area Capitolina (97 m) — tutti gli anni
+31. via 17 inclinata di traverso — quanto 17 — x -240.4, z 124.3 — Taberne del vico Iugario — tutti gli anni
 32. via 8 inclinata di traverso — quanto 18 — x 246.3, z -244.2 — Foro di Augusto e tempio di Marte Ultore (109 m) — tutti gli anni
 33. via 18 inclinata di traverso — quanto 16 — x -159.6, z -274.9 — Sepolcro di Bibulo (32 m) — tutti gli anni
 34. via 11 inclinata di traverso — quanto 35 — x -1882.1, z -793.6 — Mura leonine — tutti gli anni
@@ -1200,7 +1200,7 @@ orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegn
 Casi per anno: 235 27, 300 27, 410 27, 550 27, 800 27, 852 27
 
 1. orlo della via 6 sospeso — quanto 190 — x 457.3, z -1045.2 — Dioscuri del Quirinale (419 m) — tutti gli anni
-2. orlo della via 14 sospeso — quanto 82 — x -177.3, z 57.8 — Tempio di Saturno (69 m) — tutti gli anni
+2. orlo della via 14 sospeso — quanto 82 — x -177.3, z 57.8 — Taberne del vico Iugario (47 m) — tutti gli anni
 3. orlo della via 6 sospeso — quanto 149 — x 478.9, z -1087.2 — Terme di Diocleziano (426 m) — tutti gli anni
 4. orlo della via 6 sospeso — quanto 143 — x 467.9, z -1055.1 — Dioscuri del Quirinale (433 m) — tutti gli anni
 5. orlo della via 0 sospeso — quanto 90 — x -230.7, z -383 — Sepolcro di Bibulo (95 m) — tutti gli anni

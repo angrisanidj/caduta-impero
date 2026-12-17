@@ -65,7 +65,7 @@ function scriviSpie(){
 var NOMI_CERTEZZA={A:'posizione e forma certe',B:'posizione certa, forma ricostruita',C:'ipotesi'};
 var NOMI_STATO={uso:'in uso',chiuso:'in disuso',abbandonato:'abbandonato, ma in piedi',spogliato:'spogliato',bruciato:'bruciato',crollato:'danneggiato da un terremoto',cava:'usato come cava',assente:'non ancora costruito'};
 var NOMI_PORTA={uso:'in uso',chiuso:'murata',crollato:'abbattuta dalla piena',assente:'non ancora costruita'};      // le porte delle mura (js/mura.js, RM.statoPorta)
-var NOMI_STATO_MON={circonerone:{abbandonato:'sepolto, non se ne vede nulla'}};      // 15 dicembre 2026 (riserva 1353): il circo Vaticano nel modello non ha più muri; «abbandonato, ma in piedi» era falso (Liverani 2025)
+var NOMI_STATO_MON={circonerone:{abbandonato:'sepolto, non se ne vede nulla'}, insulaaracoeli:{abbandonato:'in rovina, abitata in parte'}};      // 15 dicembre 2026 (riserva 1353): il circo Vaticano nel modello non ha più muri; «abbandonato, ma in piedi» era falso (Liverani 2025)
 function nomeStato(m,st){ var sm=NOMI_STATO_MON[m.id]; if(sm&&sm[st]) return sm[st]; if(m.porta) return NOMI_PORTA[st]||NOMI_STATO[st]; if(m.chiesa) return {uso:'in uso',assente:'non ancora costruita',crollato:'non c’è più'}[st]||NOMI_STATO[st]; var s=(D.MONUMENTI||{})[m.id]; return st==='assente'&&s&&s[0][1]!=='assente'?'scomparso':NOMI_STATO[st]; }      // «assente» dopo essere esistito vuol dire sparito, non «non ancora costruito»
 function nelAnno(a){ a=Math.round(a); var v=a===8||a===11||(a>=80&&a<90)||(a>=800&&a<900); return (v?"nell'":'nel ')+a; }      // 15 dicembre 2026 (riserva 1359): «nell'800», «nell'8», «nell'11»: davanti a un numero che si legge con una vocale
 var voci=(RM.MONUMENTI||[]).map(function(m){

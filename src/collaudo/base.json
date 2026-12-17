@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-17T18:31:17.488Z",
- "commit": "470557a",
- "costruzione_ms": 25286,
+ "quando": "2026-12-17T20:13:55.948Z",
+ "commit": "b490ddd",
+ "costruzione_ms": 25120,
  "anni": {
   "235": {
    "anno": 235,
@@ -674,7 +674,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -826,7 +826,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -1073,7 +1073,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -1235,7 +1235,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -1378,7 +1378,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -1386,7 +1386,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -1622,7 +1622,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -1764,7 +1764,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -3253,10 +3253,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -3476,12 +3476,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -6637,7 +6637,7 @@
        "z": 52.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Saturno (74 m)"
+       "dove": "Taberne del vico Iugario (43 m)"
       },
       {
        "punti": 1,
@@ -7209,37 +7209,37 @@
     }
    },
    "tempi": {
-    "prepara": 1262,
-    "strade": 544,
-    "piani": 197,
-    "acquedotti": 9,
-    "appoggio": 28,
-    "scale": 66,
-    "ingressi": 46,
-    "ingombri": 496,
-    "facce": 236,
-    "gente": 320
+    "prepara": 1230,
+    "strade": 556,
+    "piani": 210,
+    "acquedotti": 11,
+    "appoggio": 26,
+    "scale": 60,
+    "ingressi": 47,
+    "ingombri": 449,
+    "facce": 184,
+    "gente": 210
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 221,
-    "triangoli": 1864410,
+    "disegni": 223,
+    "triangoli": 1866000,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3798
+   "ms": 3505
   },
   "300": {
    "anno": 300,
@@ -7912,7 +7912,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -8064,7 +8064,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -8311,7 +8311,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -8473,7 +8473,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -8616,7 +8616,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -8624,7 +8624,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -8860,7 +8860,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -9002,7 +9002,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -10491,10 +10491,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -10714,12 +10714,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -14462,37 +14462,37 @@
     }
    },
    "tempi": {
-    "prepara": 1879,
-    "strade": 740,
-    "piani": 148,
-    "acquedotti": 9,
-    "appoggio": 28,
-    "scale": 212,
-    "ingressi": 59,
-    "ingombri": 604,
-    "facce": 184,
-    "gente": 203
+    "prepara": 1633,
+    "strade": 752,
+    "piani": 164,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 76,
+    "ingressi": 41,
+    "ingombri": 480,
+    "facce": 182,
+    "gente": 185
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 242,
-    "triangoli": 2104013,
+    "disegni": 244,
+    "triangoli": 2105603,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4459
+   "ms": 3899
   },
   "410": {
    "anno": 410,
@@ -15184,7 +15184,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -15336,7 +15336,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -15583,7 +15583,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -15745,7 +15745,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -15888,7 +15888,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -15896,7 +15896,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -16132,7 +16132,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -16274,7 +16274,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -17824,10 +17824,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -18083,12 +18083,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -18872,37 +18872,37 @@
     }
    },
    "tempi": {
-    "prepara": 1353,
-    "strade": 559,
-    "piani": 159,
-    "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 58,
-    "ingressi": 46,
-    "ingombri": 476,
-    "facce": 190,
-    "gente": 170
+    "prepara": 1327,
+    "strade": 524,
+    "piani": 149,
+    "acquedotti": 5,
+    "appoggio": 21,
+    "scale": 73,
+    "ingressi": 49,
+    "ingombri": 482,
+    "facce": 189,
+    "gente": 180
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 280,
-    "triangoli": 2191341,
+    "disegni": 282,
+    "triangoli": 2192931,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3465
+   "ms": 3677
   },
   "550": {
    "anno": 550,
@@ -19578,7 +19578,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -19730,7 +19730,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -19977,7 +19977,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -20139,7 +20139,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -20282,7 +20282,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -20290,7 +20290,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -20536,7 +20536,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -20678,7 +20678,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -22221,10 +22221,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -22507,12 +22507,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -23490,37 +23490,37 @@
     }
    },
    "tempi": {
-    "prepara": 1334,
-    "strade": 537,
-    "piani": 212,
-    "acquedotti": 6,
-    "appoggio": 202,
-    "scale": 67,
-    "ingressi": 54,
-    "ingombri": 503,
-    "facce": 193,
-    "gente": 17
+    "prepara": 1410,
+    "strade": 504,
+    "piani": 149,
+    "acquedotti": 5,
+    "appoggio": 25,
+    "scale": 54,
+    "ingressi": 56,
+    "ingombri": 517,
+    "facce": 183,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 254,
-    "triangoli": 2805954,
+    "disegni": 256,
+    "triangoli": 2807646,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3553
+   "ms": 3485
   },
   "800": {
    "anno": 800,
@@ -24196,7 +24196,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -24348,7 +24348,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -24595,7 +24595,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -24757,7 +24757,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -24900,7 +24900,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -24908,7 +24908,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -25154,7 +25154,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -25296,7 +25296,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -26884,10 +26884,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -27241,12 +27241,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -28310,37 +28310,37 @@
     }
    },
    "tempi": {
-    "prepara": 1777,
-    "strade": 471,
-    "piani": 158,
-    "acquedotti": 9,
-    "appoggio": 24,
-    "scale": 62,
-    "ingressi": 66,
-    "ingombri": 491,
-    "facce": 194,
-    "gente": 15
+    "prepara": 1852,
+    "strade": 558,
+    "piani": 166,
+    "acquedotti": 5,
+    "appoggio": 22,
+    "scale": 218,
+    "ingressi": 53,
+    "ingombri": 518,
+    "facce": 202,
+    "gente": 27
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 271,
-    "triangoli": 3046312,
+    "disegni": 273,
+    "triangoli": 3049208,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4060
+   "ms": 4426
   },
   "852": {
    "anno": 852,
@@ -29025,7 +29025,7 @@
        "z": 133.4,
        "che": "via 17 inclinata di traverso",
        "quanto": 25,
-       "dove": "Area Capitolina (101 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -29177,7 +29177,7 @@
        "z": 124.3,
        "che": "via 17 inclinata di traverso",
        "quanto": 17,
-       "dove": "Area Capitolina (97 m)"
+       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -29424,7 +29424,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -29586,7 +29586,7 @@
        "z": 57.8,
        "che": "orlo della via 14 sospeso",
        "quanto": 82,
-       "dove": "Tempio di Saturno (69 m)"
+       "dove": "Taberne del vico Iugario (47 m)"
       },
       {
        "punti": 1,
@@ -29729,7 +29729,7 @@
        "z": 55.9,
        "che": "gradino lungo la via 14",
        "quanto": 46,
-       "dove": "Tempio di Saturno (64 m)"
+       "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
@@ -29737,7 +29737,7 @@
        "z": 84,
        "che": "gradino lungo la via 41",
        "quanto": 25,
-       "dove": "Area Capitolina (69 m)"
+       "dove": "Taberne del vico Iugario"
       }
      ]
     },
@@ -29983,7 +29983,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -30125,7 +30125,7 @@
        "z": 93.8,
        "che": "casa (tipo 0, forma 0) incassata di 8.7 m a monte",
        "quanto": 8.7,
-       "dove": "Templi del Foro Olitorio (78 m)"
+       "dove": "Taberne del vico Iugario (70 m)"
       },
       {
        "x": 320.1,
@@ -31757,10 +31757,10 @@
       {
        "x": -54.2,
        "z": -76.5,
-       "che": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m): sepolto di 144 cm",
+       "che": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m): sepolto di 144 cm",
        "quanto": 44,
        "dove": "Fori",
-       "monumento": "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "monumento": "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "tipo": "sepolto"
       },
       {
@@ -32152,12 +32152,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -32374,12 +32374,12 @@
       {
        "x": -170,
        "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)",
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
        "quanto": 75,
        "dove": "Sepolcro di Bibulo",
        "monumenti": [
         "sepolcrobibulo",
-        "campidoglio, senza nome a (-155.2, -153.1), Tempio di Giunone Moneta (40 m)"
+        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
        ]
       },
       {
@@ -34008,42 +34008,42 @@
     }
    },
    "tempi": {
-    "prepara": 1543,
-    "strade": 473,
-    "piani": 158,
-    "acquedotti": 4,
-    "appoggio": 18,
-    "scale": 58,
-    "ingressi": 53,
-    "ingombri": 493,
-    "facce": 203,
-    "gente": 20
+    "prepara": 1646,
+    "strade": 585,
+    "piani": 173,
+    "acquedotti": 8,
+    "appoggio": 22,
+    "scale": 59,
+    "ingressi": 62,
+    "ingombri": 525,
+    "facce": 248,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 235,
-    "schede": 273,
-    "certezza": 223,
+    "monumenti": 237,
+    "schede": 275,
+    "certezza": 225,
     "chiese": 45,
     "case": 2421,
     "strade": 48,
-    "monumentiScena": 226,
-    "monumentiConNome": 209
+    "monumentiScena": 228,
+    "monumentiConNome": 211
    },
    "peso": {
-    "disegni": 259,
-    "triangoli": 3074916,
+    "disegni": 261,
+    "triangoli": 3077944,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3744
+   "ms": 4100
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17994,
+  "ms": 19660,
   "errori": 0,
   "testi": []
  },
