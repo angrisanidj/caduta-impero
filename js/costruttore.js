@@ -166,11 +166,11 @@ C.prototype.vano=function(cx,y,cz,ux,uz,w,h,quadra){
 };
 /* tempio: podio, cella, colonnato sulla fronte (e sui lati), tetto. Fronte verso +z. */
 C.prototype.tempio=function(w,d,h,x,z,ry,opz){
-  opz=opz||{}; var tetto=opz.tetto||P.coppi, nf=opz.fronte||6, nl=opz.lati||0, hp=opz.podio==null?.5:opz.podio, r=opz.r||Math.min(.16,w/nf*.22);
+  opz=opz||{}; var tetto=opz.tetto||P.coppi, nf=opz.fronte||6, nl=opz.lati||0, hp=opz.podio==null?.5:opz.podio, r=opz.r||Math.min(.16,w/nf*.22), m=opz.margine==null?.25:opz.margine;      // margine (17 dicembre 2026, templi del Foro Olitorio): di quanto il podio sporge oltre il filo delle colonne
   return this.dentro(x,0,z,ry||0,function(B){
-    B.scatola(w+.5,hp,d+.5,0,0,0,P.travertino);                                                               // podio
-    if(!opz.senzaScala){ B.gradinata(w*.37,hp,d/2+.25,d/2+.97,P.travertino,null,opz.piede);      // opz.piede (giro A): la quota del suolo davanti alla scala, se la base del tempio sta sotto terra                                      // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
-      B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+.25+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+.25+.37,P.travertino); }   // guance della scala
+    B.scatola(w+2*m,hp,d+2*m,0,0,0,P.travertino);                                                               // podio
+    if(!opz.senzaScala){ B.gradinata(w*.37,hp,d/2+m,d/2+m+.72,P.travertino,null,opz.piede);     // opz.piede (giro A): la quota del suolo davanti alla scala, se la base del tempio sta sotto terra                                      // gradinata sulla fronte (senzaScala, 4 dicembre 2026: la scala non sporge dal podio, il tempio di Vespasiano)
+      B.scatola(.12,hp*.9,.75,-w*.37-.06,0,d/2+m+.37,P.travertino).scatola(.12,hp*.9,.75,w*.37+.06,0,d/2+m+.37,P.travertino); }   // guance della scala
     B.scatola(w*.74,h-.004,d*.66,0,hp,-d*.13,P.marmo);                                                         // cella (giro 4c bis: 4 cm più bassa della trabeazione, perché il suo piano non stia alla quota del fondo delle travi che la toccano)
     B.vano(0,hp,-d*.13+d*.33+.02,1,0,Math.min(w*.2,.9),h*.72,true);                                            // la porta
     B.colonne(-w/2+r,d/2-r,w/2-r,d/2-r,nf,h,r,hp); if(nf>4) B.colonne(-w/2+r,d/2-r*5,w/2-r,d/2-r*5,nf,h,r,hp);

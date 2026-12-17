@@ -267,8 +267,11 @@ const VIE=[
      Passo 2 (stesso giorno): in testa il tratto davanti ai templi del Foro Olitorio, fino dietro il tempio di Bellona. La tavola di Montalbano la porta più a ovest, (-41,7; 11,8) e
      (-43,4; 0), ma lì nel modello stanno i gradini dei templi (girati di circa 27 gradi: riserva) e il tempio di Bellona: si tiene una retta dal capo del vico Iugario a (-42,55; 3,2),
      a 14 m dai gradini del tempio di mezzo (Montalbano, fig. 5: 15-20 m) e a 7 da quelli del tempio di Giunone, poi diritta verso nord a 5 m dal fianco di Bellona; finisce a 12 m da
-     Bellona, sull'area davanti ai templi di Apollo e di Bellona. Il piano sotto la via e il muro verso il colle stanno in js/monumenti.js (MURO_OL) */
-  {nome:'via dal Foro Olitorio al Foro Boario (via Triumphalis?)', larga:.7, testa:[[-42.55,-1.6],[-42.55,3.2]], p:[[-39,18],[-38.88,19.57]], vie:[], coda:[[-36.84,26.26],[-35.96,29.1],[-35.6,32.52]]}
+     Bellona, sull'area davanti ai templi di Apollo e di Bellona. Il piano sotto la via e il muro verso il colle stanno in js/monumenti.js (MURO_OL).
+     Terzo giro (17 dicembre 2026, templi girati sui resti: fascicolo, sezione 12): davanti ai templi la via è parallela alle fronti, come nella fig. 5 di Montalbano, da (-42,16; 8,83)
+     a (-39; 18), con l'asse 24,5 m davanti alla fila della fronte del tempio di mezzo (bordo a 17,6 m; fig. 5: 16-20 m); (-39; 18) stava già su quella retta, e a nord del punto
+     nuovo la via torna su (-42,55; 3,2) come prima */
+  {nome:'via dal Foro Olitorio al Foro Boario (via Triumphalis?)', larga:.7, testa:[[-42.55,-1.6],[-42.55,3.2],[-42.16,8.83]], p:[[-39,18],[-38.88,19.57]], vie:[], coda:[[-36.84,26.26],[-35.96,29.1],[-35.6,32.52]]}
 ];
 const osmStrade=JSON.parse(fs.readFileSync(qui('./grezzi/osm-strade.json'),'utf8')).elements.concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-vie.json'),'utf8')).elements.filter(w=>w.tags&&w.tags.name&&w.geometry)).concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-q23.json'),'utf8')).elements);   // query in grezzi/q2.txt, q3.txt e q23.txt (via Cassia e piazzale di Ponte Milvio, 29 novembre 2026)
 /* ascissa lungo lo scheletro, scarto laterale con segno */
