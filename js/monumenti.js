@@ -7067,7 +7067,7 @@ function muroOlitorio(B){      // il muro di sostegno del Foro Olitorio (MURO_OL
    tocca. SCHEMA NOSTRO, detto in scheda: numero e misure delle taberne (una ogni due colonne, 5-7 m, alte 4,2 m, tetto di tegole a una falda, porta di 2,6 m), altezza del muro (le fonti danno
    cinque filari conservati, non l'altezza), forma e colore della rupe. Negli anni tardi (VI_INTERRO, geometrie in fondo al file): la voce
    è lasciata dal 537, i tetti cadono con la regola comune (TETTO), dal 700 le soglie sono interrate di 1,2 m (anno nostro); muro e roccia restano (TENUTA 0): nessuna fonte. */
-var VI_X0=-9.6, VI_XT=-19.4, VI_X1=-30.8, VI_INTERRO=0;      // da VI_X0 (il Foro) a VI_XT la sola roccia, senza muro né taberne (ipotesi nostra, detta in scheda); da VI_XT a VI_X1 muro e taberne; VI_INTERRO: 0 in uso, 1 le taberne interrate (dal 700)
+var VI_X0=-9.6, VI_XT=-19.4, VI_X1=-30.8, VI_INTERRO=0, VI_DT=.33;      // VI_DT: la profondità minima delle taberne, 3,3 m (Campidoglio 4: con 3,5 m a x -20,9 il suolo usciva 14 cm dal tetto); da VI_X0 (il Foro) a VI_XT la sola roccia, senza muro né taberne (ipotesi nostra, detta in scheda); da VI_XT a VI_X1 muro e taberne; VI_INTERRO: 0 in uso, 1 le taberne interrate (dal 700)
 function vicoIugario(B){
   var X=-25, Z=12, Y0=baseGruppo(X,Z), S=RM.STRADE[17], CL=[RM.STRADE[41],RM.STRADE[14]], TUFO=RM.col(0x948c7f), MATT=P.mattone, DF=.5, HT=.42, NR=5, i, j, k;      // DF: la fronte delle taberne dall'asse della via (mezza via 0,45 e 5 cm); HT: l'altezza delle taberne; NR: le file di punti della parete di roccia
   var ROC=[RM.col(0x846f4e),RM.col(0x7c6848),RM.col(0x8a7553),RM.col(0x766345),RM.col(0x80704f)], ERBA=RM.col(0x7a7250);      // il tufo litoide del colle: un bruno giallo più scuro della terra del pendio, cinque toni per faccia (scelta nostra sulle fotografie della rupe di oggi); tinta d'erba secca solo sulle facce poco ripide. Toni vicini fra loro e poco accesi: più lontani, al sole la rupe si leggeva a toppe arancio e verdi
@@ -7087,7 +7087,7 @@ function vicoIugario(B){
     var pr=[], dMax=4; for(j=0;j<=70;j++){ var d=DF+j*.05, x=p[0]+nx*d, z=p[1]+nz*d; pr.push(hs(x,z)); if(dMax>=4 && (CL.some(function(l){ return l&&RM.distLinea(x,z,l)<.78; })||BOX.some(function(q){ return x>q[0]&&x<q[1]&&z>q[2]&&z<q[3]; }))) dMax=d; }      // dMax: dove comincia il clivo, o un tempio
     function hD(d){ var u=Math.max(0,Math.min(70,(d-DF)/.05)), a=Math.floor(u), b=Math.min(70,a+1); return pr[a]+(pr[b]-pr[a])*(u-a); }
     var y0=pr[0], muro=p[0]<=VI_XT+.001, dB=DF, ym=y0+.02, yPi=y0;      // senza muro la roccia parte dal ciglio della via
-    if(muro){ dB=DF+.55; for(j=1;j<=11;j++) if(pr[j]>y0+.22){ dB=DF+j*.05-.05; break; } dB=Math.max(DF+.1,dB-.02);      // dB: il retro della taberna e la faccia del muro
+    if(muro){ dB=DF+.55; for(j=1;j<=11;j++) if(pr[j]>y0+.22){ dB=DF+j*.05-.05; break; } dB=Math.max(DF+.1,dB-.02); dB=Math.max(dB,DF+VI_DT);      // dB: il retro della taberna e la faccia del muro, mai meno di VI_DT dalla fronte (Campidoglio 4: dove il suolo sale prima, sta dentro la taberna, sotto il tetto)
       yPi=1e9; for(j=0;DF+j*.05<=dB+.001;j++) yPi=Math.min(yPi,pr[j]); var tb=-1e9; for(j=0;j<=6;j++) tb=Math.max(tb,hD(dB+j*.05));
       ym=Math.min(y0+.62,Math.max(y0+.5,tb+.08)); }      // la cima del muro: 6,2 m sopra la via, o 8 cm sopra il suolo subito dietro dove il colle è basso (mai sotto i tetti delle taberne)
     var dS=Math.min(dMax-.05,DF+3.4); for(var d2=dB;d2<dMax-.3;d2+=.05) if(hD(d2)>ym+.05 && (hD(d2+.25)-hD(d2))/.25<.7){ dS=d2; break; }      // la spalla del pendio
@@ -7120,16 +7120,27 @@ function vicoIugario(B){
   var LT0=B.lt;
   function sasso(t,i,j,nv){ var u=[t[1][0]-t[0][0],t[1][1]-t[0][1],t[1][2]-t[0][2]], v=[t[2][0]-t[0][0],t[2][1]-t[0][1],t[2][2]-t[0][2]], cx=u[1]*v[2]-u[2]*v[1], cy=u[2]*v[0]-u[0]*v[2], cz=u[0]*v[1]-u[1]*v[0], l=Math.hypot(cx,cy,cz);
     if(l<1e-7) return; B.lt=2; T(t[0],t[1],t[2],Math.abs(cy)/l>.8?ERBA:ROC[Math.floor(hh(i*11+j,t.length+t[0][1]*7|0)*5)],nv); B.lt=LT0; }      // la tinta: verde dove la faccia è poco ripida, se no uno dei cinque toni della roccia
+  /* 17 dicembre 2026 (Campidoglio 4, riserva 1419): da vicino le facce di 5-7 m si leggevano «a poligoni». Nella fascia bassa e media (file da 1 a JF) ogni faccia di roccia fra due colonne si rompe in NV pezzi
+     in altezza: i punti di mezzo stanno sulle due colonne (li usano tutte e due le facce che la toccano: nessuna fessura) e vengono in fuori di 8-30 cm, verso la via, e si
+     spostano di poco in alto e lungo la via (numeri per posto, hh, dalla colonna e dalla fila). In fuori il suolo, che sta dietro, resta sotto. Sopra il muro un po' meno (la
+     roccia non sporge sul tetto delle taberne); le due colonne dei capi restano ferme (le teste sono fatte coi punti di prima). Sui telefoni due pezzi invece di tre */
+  var NV=RM.piccolo?2:3, JF=3;      // JF: l'ultima fila rotta; le due in cima restano com'erano (in alto un pezzo in fuori prendeva il sole come una lama)
+  function pe(st,ic,j,v){ var A=st.V[j], C=st.V[j+1], t=v/NV, d=A[0]+(C[0]-A[0])*t, y=A[1]+(C[1]-A[1])*t, p=W(st,d,y); if(v===0||v===NV||ic===0||ic===n) return p;      // un punto della colonna st (indice ic), fila j, pezzo v
+    var f=Math.min(1,Math.hypot(C[0]-A[0],C[1]-A[1])/.3), q=ic*7+v, e=f*(.008+.022*hh(q,300+j))*(j===1&&st.muro?.5:1), lt=f*(hh(q,320+j)-.5)*.03, vt=f*(hh(q,340+j)-.5)*.03;      // f: in una fila corta (meno di 3 m) lo spostamento cala, niente punte
+    p[0]+=-st.n[0]*e+st.t[0]*lt; p[2]+=-st.n[1]*e+st.t[1]*lt; p[1]+=vt; return p; }
+  function fine(a,b,i,j,nm){ for(var v=0;v<NV;v++){ var p0=pe(a,i,j,v), q0=pe(b,i+1,j,v), q1=pe(b,i+1,j,v+1), p1=pe(a,i,j,v+1), k=j*8+v;
+      if((i+j+v)%2){ sasso([p0,q0,q1],i,k,nm); sasso([p0,q1,p1],i,k+50,nm); } else { sasso([p0,q0,p1],i,k,nm); sasso([q0,q1,p1],i,k+50,nm); } } }
   for(i=0;i<n;i++){ var a=ST[i], b=ST[i+1], nm=[-(a.n[0]+b.n[0])/2,.5,-(a.n[1]+b.n[1])/2];
     for(j=0;j<a.V.length-1;j++){ var A0=W(a,a.V[j][0],a.V[j][1]), B0=W(b,b.V[j][0],b.V[j][1]), B1=W(b,b.V[j+1][0],b.V[j+1][1]), A1=W(a,a.V[j+1][0],a.V[j+1][1]);
       if(j===0 && a.muro && b.muro){ B.lt=LT0+.2; F([A0,B0,B1,A1],TUFO,[nm[0],0,nm[2]]); B.lt=LT0; continue; }      // la faccia del muro: cappellaccio a filari di 0,29 m (il tipo 0,2, come il lato sud dell'area Capitolina: CONCI_T in js/costruttore.js)
+      if(j>=1 && j<=JF){ fine(a,b,i,j,nm); continue; }      // la fascia bassa e media della roccia, quella che si vede dalla via: più rotta (Campidoglio 4)
       if((i+j)%2){ sasso([A0,B0,B1],i,j,nm); sasso([A0,B1,A1],i,j+50,nm); } else { sasso([A0,B0,A1],i,j,nm); sasso([B0,B1,A1],i,j+50,nm); } } }      // la roccia: il tipo 2 (niente conci, niente verde né crolli dello shader)
   /* le due teste, fino al suolo */
   [[ST[0],-1],[ST[n],1]].forEach(function(e){ var st=e[0], nv=[st.t[0]*e[1],0,st.t[1]*e[1]];
     for(j=0;j<st.V.length-1;j++){ var A=st.V[j], C=st.V[j+1], ha=hs(st.p[0]+st.n[0]*A[0],st.p[1]+st.n[1]*A[0])-.03, hc=hs(st.p[0]+st.n[0]*C[0],st.p[1]+st.n[1]*C[0])-.03; if(A[1]<=ha+.01 && C[1]<=hc+.01) continue;
       B.lt=j===0&&st.muro?LT0+.2:2; F([W(st,A[0],Math.min(A[1],ha)),W(st,C[0],Math.min(C[1],hc)),W(st,C[0],C[1]),W(st,A[0],A[1])],j===0&&st.muro?TUFO:ROC[0],nv); B.lt=LT0; } });
-  /* le taberne: una ogni due colonne (5-7 m), dove fra la via e il muro restano almeno 3 m; dal 700 la terra contro le fronti, un cumulo continuo lungo la fila */
-  var TB=[]; for(i=0;i+2<=n;i+=2) if(ST[i].muro && ST[i+1].muro && ST[i+2].muro && Math.min(ST[i].dB,ST[i+1].dB,ST[i+2].dB)-DF>=.3) TB[i]=1;
+  /* le taberne: una ogni due colonne (5-7 m), per tutto il tratto col muro, profonde almeno 3,3 m (dove il suolo sale prima resta dentro, sotto il tetto); dal 700 la terra contro le fronti, un cumulo continuo lungo la fila */
+  var TB=[]; for(i=0;i+2<=n;i+=2) if(ST[i].muro && ST[i+1].muro && ST[i+2].muro) TB[i]=1;      // 17 dicembre 2026 (Campidoglio 4, riserva 1420): la fila è continua per tutto il tratto col muro; prima saltava gli intervalli dove il suolo saliva 2,2 m entro 3 m dalla fronte
   function cumulo(c,q,su){ var e=su?c.y0+.11+.03*hh(q,30):c.y0-.01, f=[c.p[0]+c.n[0]*(DF-.02),c.p[1]+c.n[1]*(DF-.02)]; return [[f[0]-X,e,f[1]-Z],[f[0]-c.n[0]*.035-X,su?e-.05:e,f[1]-c.n[1]*.035-Z],[f[0]-c.n[0]*.08-X,c.y0-.02,f[1]-c.n[1]*.08-Z]]; }      // il profilo della terra a una colonna: in cima contro la fronte, a metà, al piede sulla via (alto 1,1-1,4 m; ai capi della fila scende a terra)
   for(i=0;i<n;i+=2){ if(!TB[i]) continue; var a=ST[i], b=ST[i+2], dep=Math.min(a.dB,ST[i+1].dB,b.dB)-DF;
     if(VI_INTERRO){ var ca=cumulo(a,i,!!TB[i-2]), cb=cumulo(b,i+2,!!TB[i+2]);

@@ -1977,3 +1977,17 @@ Le catture stanno in `src/prove/gcampi/c3/` (fuori dal repository): `prima/` e `
 **Catture**: prima `src/prove/gcampi/c4/tito-prima/`, dopo `src/prove/gcampi/c4/tito-dopo/` (stessa camera: `t-nw`, `t-n`, `t-e`, `t-s`, `t-w`, `t-cono`, `t-alto`, `t-alto2`).
 **Guardare prima**: 1 da nord-ovest (`t-nw`), dove stava il cono; 2 da est sulla via Sacra (`t-e`): ora l'arco si vede intero; 3 scendendo dall'arco verso il Foro per la via 19 (il tratto più ripido, 38% su pochi metri); 4 la marcia del 274 sotto l'arco.
 **Non a posto**: quote senza fonte; il lembo chiaro fra la via e il podio di Venere a sinistra del fornice c'era già (1432). Le botteghe del vico Iugario e la roccia del Campidoglio non sono state toccate (1433). Non provati: notte, telefono vero, la camera della marcia del 274 sull'arco.
+
+## 230. Le botteghe del vico Iugario senza vuoti (17 dicembre 2026, notte; NON PUBBLICATO)
+
+**Dove**: il vico Iugario sotto il fianco sud del Campidoglio, fra la curva dopo il clivo e il punto dove il colle si allontana dalla via, da terra e dall'alto, nel 235, 410, 800 e 852. **Che cosa**: la fila delle botteghe è continua (22 botteghe); prima saltava due tratti di circa 20 e 25 m, dove si vedeva solo il muro. Le botteghe sono profonde almeno 3,3 m; il terreno del colle non è toccato.
+**Catture**: prima e dopo affiancate in `src/prove/gcampi/c4/q2-aff/`, `q2b-aff/`, `q2c-aff/`, `q2d-aff/` (a sinistra prima).
+**Guardare prima**: 1 di fronte ai due tratti che erano vuoti (`f46`, `f64`, anche nell'852); 2 lungo la via da ovest (`w-vico`); 3 dall'alto e da dietro, dal clivo (`alto`, `nealto`): tetti in fila fra la via e la roccia, senza terra che esce.
+**Non a posto**: profondità 3,3 m e non 3,5-4 (con di più il suolo esce dal tetto a un capo); la terra dentro le botteghe non è tagliata, solo nascosta (1434). Non provati: notte, telefono vero, Safari.
+
+## 231. La roccia del Campidoglio sul vico Iugario meno «a poligoni» (18 dicembre 2026, notte; NON PUBBLICATO)
+
+**Dove**: la parete di roccia sopra il muro e le botteghe del vico Iugario, e il tratto fra il Foro e la curva dopo il clivo dove la roccia scende alla via; da terra lungo la via, a pochi metri, dall'alto; nel 235, 410, 800 e 852. **Che cosa**: nella parte bassa e media le facce di roccia sono tre volte più piccole (due sui telefoni) e sporgono di pochi decimetri in modo irregolare; le due file in cima sono come prima.
+**Catture**: prima e dopo affiancate in `src/prove/gcampi/c4/q3-aff4/` (a sinistra prima); ritagli ingranditi `z4-w-vico-235.jpg`, `z4-w-vico-852.jpg`, `z4-rlungo-235.jpg`, `z4-nealto-235.jpg` nella stessa cartella `c4`.
+**Guardare prima**: 1 lungo la via da ovest (`w-vico`), sopra i tetti delle botteghe; 2 dal Foro verso ovest, dove la roccia scende alla via (`rlungo`); 3 a 3-6 m dalla parete (`r33`, `r37`, `r52`, `r60`); 4 dall'alto (`alto`, `nealto`): nessuna faccia chiara a lama.
+**Non a posto**: miglioramento modesto; le file in cima restano a facce grandi e si notano da ovest; niente grana, crepe né macchie disegnate (1435). Non provati: notte, telefono vero, Safari.
