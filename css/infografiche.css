@@ -1493,7 +1493,28 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-po-racc-b{fill:#C9A14A}
 .ig-po-racc.franca .ig-po-racc-b{fill:#405D83}
 /* il campo */
-.ig-po-colle-l{fill:#C3BBA4}
+.ig-po-colle-l{fill:#adad98}
+.ig-poitiers .ig-po-colle-v{fill:#707c69}
+.ig-poitiers .ig-po-solco{fill:none;stroke:#654226;opacity:.19}
+.ig-poitiers .ig-po-tenda:not(.vuota) .ig-po-telo{fill:url(#ig-po-stoffa);stroke:#755840;stroke-width:.7}
+.ig-poitiers .ig-po-tenda.vuota .ig-po-telo{fill:#fff4d8}
+.ig-poitiers .ig-po-tenda.vuota .ig-po-porta{fill:#a88660}
+.ig-poitiers .ig-gu.franco .ig-gu-c{fill:url(#ig-po-figura)}
+.ig-poitiers .ig-gu.franco .ig-gu-mant{fill:url(#ig-po-manto)}
+.ig-poitiers .ig-gu.franco .ig-gu-scudo{fill:url(#ig-po-scudo);stroke:url(#ig-po-bordo)}
+.ig-po-tinte stop{transition:stop-color 1.6s ease}
+.ig-po-gelato #ig-po-figura stop{stop-color:#294f6c}
+.ig-po-gelato #ig-po-manto stop{stop-color:#9CC3DA}
+.ig-po-gelato #ig-po-scudo stop{stop-color:#deeff5}
+.ig-po-gelato #ig-po-bordo stop{stop-color:#749cb2}
+.ig-poitiers .ig-gu.arabo .ig-gu-c{fill:#112f2b}
+.ig-poitiers .ig-gu.arabo .ig-gu-scudo{fill:#19725e;stroke:#ffe2ae}
+.ig-poitiers .ig-po-buio{fill:#071c36}
+.ig-poitiers .ig-po-cart{rx:4px;filter:none;fill:#fff9eb;stroke:#b69c76}
+.ig-poitiers .ig-po-chip{fill:#fffaed;rx:4px}
+.ig-poitiers .ig-ad-scheda .ig-ad-rn{fill:#7a1f2b}
+.ig-poitiers .ig-po-card-r{rx:5px;filter:none}
+.ig-poitiers .ig-ca-bollo-r{fill:#fff8e9}
 .ig-po-colle-v{fill:#ADA387}
 .ig-po-solco{stroke:rgba(70,56,34,.13);stroke-width:1}
 .ig-po-telo{fill:#E6DBC1;stroke:#7E6C50;stroke-width:1;stroke-linejoin:round;transition:fill 1s,opacity 1s}
@@ -1501,17 +1522,17 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-po-porta{fill:#3A2E22;transition:fill .8s}
 .ig-po-tenda.vuota .ig-po-porta{fill:#F6E2B4}
 .ig-po-tenda.vuota .ig-po-telo{fill:#F1E9D6;opacity:.82}
-.ig-poitiers .ig-gu .ig-gu-c,.ig-poitiers .ig-gu .ig-gu-mant,.ig-poitiers .ig-gu .ig-gu-scudo{transition:fill 1.6s ease,stroke 1.6s ease}
 .ig-gu.franco .ig-gu-mant{fill:#405D83}
 .ig-gu.arabo .ig-gu-mant{fill:#2F8A75}
 .ig-gu.arabo.re .ig-gu-mant{fill:#48A48C;stroke:#E2B24A;stroke-width:3}
-.ig-po-gelato .ig-gu.franco .ig-gu-c{fill:#58788F}
-.ig-po-gelato .ig-gu.franco .ig-gu-mant{fill:#9CC3DA}
-.ig-po-gelato .ig-gu.franco .ig-gu-scudo{fill:#D4EAF6;stroke:#58788F}
 .ig-po-alone{opacity:0;transition:opacity 1.8s ease;pointer-events:none}
 .ig-po-alone.vis{opacity:1}
 .ig-po-gelo{opacity:0;transition:opacity 1.2s}
 .ig-po-gelo.vis{opacity:1}
+/* Le scintille e la ricerca fra le tende vivono solo nel loro quadro. */
+.ig-poitiers .ig-po-gelo:not(.vis) .ig-po-scint{opacity:.5;animation:none}
+.ig-poitiers .ig-po-cerca:not(.vis){animation:none}
+.ig-poitiers .ig-atto:not(.vis) .ig-sg-alone,.ig-poitiers .ig-sg:not(.vis) .ig-sg-alone{animation:none}
 .ig-po-scint{fill:#F4FBFF;animation:ig-po-brilla 2.4s ease-in-out infinite}
 @keyframes ig-po-brilla{0%,100%{opacity:.1}50%{opacity:1}}
 .ig-po-a{opacity:0;transition:opacity .5s}
@@ -1534,6 +1555,15 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 /* le schede finali */
 .ig-po-card{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .ig-po-card.vis{opacity:1;transform:none}
+.ig-po-confronto .ig-po-card-r{rx:4px;filter:none;fill:#fffdf6;stroke:#c6b89f}
+.ig-po-confronto .ig-po-card.scura .ig-po-card-r{fill:#4a1723;stroke:#4a1723}
+.ig-po-confronto .piede .ig-po-card-r{fill:#f1e7d4}
+.ig-po-confronto .ig-po-gchi{fill:#f6dfbd}
+.ig-po-confronto .ig-po-gchi.chiaro{fill:#55493f}
+.ig-po-confronto .ig-po-gq,.ig-po-confronto .ig-po-gq2{fill:#fff9e9}
+.ig-po-confronto .ig-po-gq{font-weight:600}
+.ig-po-confronto.breve .ig-m-testata{letter-spacing:.045em;font-size:12px}
+.ig-po-confronto .ig-po-card{transition:opacity .28s,transform .32s ease-out}
 .ig-po-card-r{fill:rgba(255,253,248,.95);stroke:rgba(34,28,24,.12);filter:drop-shadow(0 8px 16px rgba(34,28,24,.1))}
 .ig-po-big{font-family:var(--cap);font-weight:700;fill:var(--porpora,#7A1F2B);font-variant-numeric:tabular-nums}
 .ig-po-corpo{font-family:var(--serif);font-style:italic;fill:#3A322B}

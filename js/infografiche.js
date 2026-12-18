@@ -3895,7 +3895,13 @@ function disegnaPoitiers(svg,S,W,H){
   var pPA=luogo(sA,PA,'Pamplona',0,17,'middle'), pBO=luogo(sA,BO,'Bordeaux',-9,4,'end'), pPO=luogo(sA,PO,'Poitiers',-9,12,'end'), pTU=luogo(sA,TU,'Tours',-9,-5,'end','grande'),
     pME=luogo(sA,ME,'Metz',-8,-7,'end','tenue'), pOR=luogo(sA,OR,'Orléans',4,-8,'start','tenue'), pTO=luogo(sA,TO,'Tolosa',8,4,'start','tenue'), pNA=luogo(sA,NA,'Narbona',8,4,'start','tenue'), pCE=luogo(sA,CE,'Cerdagna',-8,15,'end','tenue');
   var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee indicative: percorsi ignoti'; if(largo(avvA)>mb[2]-20||kk<2) avvA.textContent='le linee sono uno schema';
-  [tZ1,tZ2].forEach(function(t){ nelRiquadro(t,mb,8); });
+  if(kk<2){
+    tZ1.textContent=''; tZ1.setAttribute('x',r1(BT[0]+16));
+    tZ1.setAttribute('y',r1(BT[1]+18));
+    var righeZona=avvolgi(tZ1,'fra Tours e Poitiers',mb[0]+mb[2]-BT[0]-22,15);
+    tZ2.setAttribute('y',r1(BT[1]+righeZona*15+22));
+    nelRiquadro(tZ2,mb,8);
+  }else [tZ1,tZ2].forEach(function(t){ nelRiquadro(t,mb,8); });
   /* il registro accanto: i luoghi e chi li nomina; al quinto quadro, i due racconti */
   var lb=oriz?[pad+4,pad,mb[0]-pad-30,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
   var REG=[{n:'Cerdagna',s:'Munnuza assediato; la figlia di Eudo mandata al califfo',f:'Cronaca del 754',t:T.a1+700,ic:'assedio'},
@@ -3933,8 +3939,16 @@ function disegnaPoitiers(svg,S,W,H){
   var gB=el('g',{'class':'ig-atto'},svg), X0=pad, Y0=pad, TW=W-2*pad, TH=H-2*pad, yb=Y0+TH, oz=Y0+TH*(oriz?.42:.4), hc=oz-Y0+2;
   var cpB=el('clipPath',{id:'ig-po-clipB'},defs); el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(TH),rx:14},cpB);
   var sc=el('g',{'clip-path':'url(#ig-po-clipB)'},gB);
-  grad(defs,'ig-po-cg',[[0,'#A9BFCB'],[.75,'#E2E0D3'],[1,'#EFE7D2']]); grad(defs,'ig-po-cn',[[0,'#05080F'],[.65,'#111A30'],[1,'#252A3E']]);
-  grad(defs,'ig-po-ca',[[0,'#3E4C70'],[.45,'#B98378'],[.8,'#EDB97E'],[1,'#F6DCA8']]); grad(defs,'ig-po-su',[[0,'#C6BB96'],[1,'#887A58']]);
+  /* Una tinta piatta per uso, con un solo stop. Il gelo cambia
+     quattro colori comuni anziché animare ogni pezzo di ogni fante. */
+  var tinte=el('defs',{'class':'ig-po-tinte'},defs);
+  grad(tinte,'ig-po-figura',[[0,'#122540']]);
+  grad(tinte,'ig-po-manto',[[0,'#405D83']]);
+  grad(tinte,'ig-po-scudo',[[0,'#365578']]);
+  grad(tinte,'ig-po-bordo',[[0,'#ede0ba']]);
+  grad(defs,'ig-po-stoffa',[[0,'#bc9463'],[.44,'#fff1c8'],[.49,'#fffae5'],[.51,'#dbc193'],[1,'#937552']],{x1:0,x2:1,y1:0,y2:.15});
+  grad(defs,'ig-po-cg',[[0,'#5989a3'],[.6,'#cfdfdf'],[1,'#ffe9c2']]); grad(defs,'ig-po-cn',[[0,'#05080F'],[.65,'#111A30'],[1,'#252A3E']]);
+  grad(defs,'ig-po-ca',[[0,'#3E4C70'],[.45,'#B98378'],[.8,'#EDB97E'],[1,'#F6DCA8']]); grad(defs,'ig-po-su',[[0,'#efe0b7'],[.26,'#d7c398'],[.7,'#ad875d'],[1,'#7c583e']]);
   grad(defs,'ig-po-freddo',[[0,'#DDF2FF',.75],[.6,'#BFE0F2',.28],[1,'#BFE0F2',0]],{cx:'50%',cy:'50%',r:'50%'});
   el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(hc),fill:'url(#ig-po-cg)'},sc);
   var cA=el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(hc),fill:'url(#ig-po-ca)',opacity:0},sc), cN=el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(hc),fill:'url(#ig-po-cn)',opacity:0},sc);
@@ -3943,7 +3957,7 @@ function disegnaPoitiers(svg,S,W,H){
     return el('path',{d:d+' L'+xy(P[n])+' L'+r1(X0+TW+10)+' '+r1(oz+2)+' Z','class':cl},sc); }
   profilo(732,TH*.1,'ig-po-colle-l'); profilo(733,TH*.055,'ig-po-colle-v');
   el('rect',{x:r1(X0),y:r1(oz),width:r1(TW),height:r1(yb-oz),fill:'url(#ig-po-su)'},sc);
-  for(i=1;i<10;i++){ var ys=oz+(yb-oz)*Math.pow(i/10,1.7); el('line',{x1:r1(X0),x2:r1(X0+TW),y1:r1(ys),y2:r1(ys),'class':'ig-po-solco'},sc); }
+  for(i=1;i<10;i++){ var ys=oz+(yb-oz)*Math.pow(i/10,1.7); el('path',{d:'M'+xy([X0,ys])+' q'+xy([TW*.4,-i*1.6])+' '+xy([TW,0]),'class':'ig-po-solco'},sc); }
   var base=Math.min(TH*.2,TW*.1);
   function Q(u,d){ return [X0+u*TW, oz+(yb-oz)*d]; }
   function alto(d){ return base*(.32+.85*d); }
@@ -3961,7 +3975,7 @@ function disegnaPoitiers(svg,S,W,H){
   /* l'accampamento: file di tende fino all'orizzonte («castra Arabum innumerabilia») */
   var gT=el('g',null,sc), tende=[], DT=[.012,.035,.065,.105,.155,.215], uT=oriz?.56:.6;
   function tenda(p,x,y,hT){ var g=el('g',{'class':'ig-po-tenda',transform:'translate('+r1(x)+','+r1(y)+')'},p), w=hT*.62;
-    el('path',{d:'M'+r1(-w)+' 0 L'+r1(-w*.7)+' '+r1(-hT*.55)+' Q0 '+r1(-hT*1.04)+' '+r1(w*.7)+' '+r1(-hT*.55)+' L'+r1(w)+' 0 Z','class':'ig-po-telo'},g);
+    el('path',{d:'M'+r1(-w)+' 0 Q'+xy([-w*.73,-hT*.7])+' '+xy([0,-hT*.96])+' Q'+xy([w*.71,-hT*.68])+' '+xy([w,0])+' Z','class':'ig-po-telo'},g);
     el('path',{d:'M0 '+r1(-hT*.98)+' V'+r1(-hT*1.22),'class':'ig-po-palo'},g); el('path',{d:'M'+r1(-w*.24)+' 0 L0 '+r1(-hT*.52)+' L'+r1(w*.24)+' 0 Z','class':'ig-po-porta'},g); return g; }
   DT.forEach(function(d,ri){ var hT=alto(d)*.62, gap=hT*1.3, u=uT+d*.3+(ri%2?gap*.5/TW:0); for(;u<1.03;u+=gap/TW){ var q=Q(u,d); tende.push(tenda(gT,q[0],q[1],hT)); } });
   /* la fila che se ne va di notte, fra le tende */
@@ -3992,7 +4006,14 @@ function disegnaPoitiers(svg,S,W,H){
   /* la polvere dove le ondate urtano il muro */
   var polveri=[.44,.64,.84].map(function(d,ii){ var q=QF(uFronte(d)+.03,d); return el('ellipse',{cx:r1(q[0]),cy:r1(q[1]-alto(d)*.3),rx:r1(alto(d)*.9),ry:r1(alto(d)*.42),'class':'ig-po-polvere',opacity:0},sc); });
   var buio=el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(TH),'class':'ig-po-buio',opacity:0},sc);
-  var gFila=el('g',null,sc); for(i=0;i<NF;i++) fila.push(omino(gFila,hFila,'ig-po-fug'));      /* sopra il buio, perché si vedano */
+  /* Sopra il buio. Il ritardo di 105 ms diventa una distanza sulla
+     stessa traiettoria. Due file sfalsate, una traslazione comune. */
+  var gFila=el('g',null,sc), passoX=(A2[0]-A1[0])/3400, passoY=(A2[1]-A1[1])/3400;
+  for(i=0;i<NF;i++){
+    var uomoFila=omino(gFila,hFila,'ig-po-fug');
+    uomoFila.setAttribute('transform','translate('+xy([-i*105*passoX,-i*105*passoY+(i%2?1.6:-1.6)])+')');
+    fila.push(uomoFila);
+  }
   var gSt=el('g',{opacity:0},sc), Rs=caso(732); for(i=0;i<46;i++) el('circle',{cx:r1(X0+Rs()*TW),cy:r1(Y0+Rs()*(oz-Y0-TH*.08)),r:r1(.5+Rs()*1.1),'class':'ig-m-stella'},gSt);
   /* le scritte del campo */
   var tFr=tx(sc,FR?X0+10:X0+uFronte(.34)*TW-alto(.34)*.5,FR?oz+(yb-oz)*profF(uF)-alto(profF(uF))*.95-8:Q(0,.34)[1]-alto(.34)*1.22-8,'ig-ad-et ig-ad-tag ig-po-et-fr','i Franchi di Carlo',FR?'start':'middle');
@@ -4027,51 +4048,92 @@ function disegnaPoitiers(svg,S,W,H){
   el('rect',{x:r1(X0),y:r1(Y0),width:r1(TW),height:r1(TH),rx:14,'class':'ig-m-cornice'},gB);
 
   /* ---------- C. quel che non sappiamo ---------- */
-  var gC=el('g',{'class':'ig-atto'},svg), rC=[pad,pad,W-2*pad,H-2*pad], aff=rC[2]>=rC[3]*1.25, gp=oriz?14:10;
+  var gC=el('g',{'class':'ig-atto'},svg), rC=W<700?[6,6,W-12,H-12]:[pad,pad,W-2*pad,H-2*pad], aff=rC[2]>=rC[3]*1.25, gp=W<700?6:14;
   var cw=aff?(rC[2]-2*gp)/3:rC[2], chh=aff?rC[3]:(rC[3]-2*gp)/3, schede=[];
-  function scheda(ii,kick,big,righeT,cl){ var x=aff?rC[0]+ii*(cw+gp):rC[0], y=aff?rC[1]:rC[1]+ii*(chh+gp), g=el('g',{'class':'ig-po-card '+(cl||'')},gC), px=x+(aff?18:14), w=cw-(aff?36:28);
+  function scheda(ii,kick,big,righeT,cl){ var x=aff?rC[0]+ii*(cw+gp):rC[0], y=aff?rC[1]:rC[1]+ii*(chh+gp), g=el('g',{'class':'ig-po-card '+(cl||'')},gC), px=x+(stretto?8:aff?18:11), w=cw-2*(px-x);
     el('rect',{x:r1(x),y:r1(y),width:r1(cw),height:r1(chh),rx:14,'class':'ig-po-card-r'},g);
-    var yk=y+(aff?30:22); tx(g,px,yk,'ig-m-testata',kick);
+    var yk=y+(stretto?21:aff?30:18); tx(g,px,yk,'ig-m-testata',kick);
     var fb=aff?clamp(cw/7,20,40):clamp(chh/5.2,20,28), tb=tx(g,px,yk+fb*1.15+(aff?6:2),'ig-po-big',big); tb.style.fontSize=fb+'px'; while(largo(tb)>w&&fb>14){ fb-=1; tb.style.fontSize=fb+'px'; }
-    var y1=yk+fb*1.15+(aff?6:2), corpo=el('g',null,g), fs=aff?16:13.5, hMax=y+chh-(aff?18:10); tb.setAttribute('y',r1(y1));      // il titolo rimpicciolito sale con la sua riga: restava giù e toccava la riga sotto (7 dicembre 2026, «fra Tours e Poitiers»)
-    function prova(){ corpo.textContent=''; var yy=y1+fs*1.25+(aff?12:6);
-      righeT.forEach(function(q){ var cl2=q[1]||'ig-po-corpo', f2=cl2==='ig-po-corpo'?fs:Math.max(11,fs-2.5), t=el('text',{x:r1(px),y:r1(yy),'class':cl2},corpo); t.style.fontSize=f2+'px'; var n=avvolgi(t,q[0],w,f2*1.25); yy+=n*f2*1.25+(aff?6:3); });
+    var y1=yk+fb*1.15+(aff?6:2);
+    if(largo(tb)>w){ tb.textContent=''; y1+=(avvolgi(tb,big,w,fb*1.15)-1)*fb*1.15; }
+    var corpo=el('g',null,g), fs=aff?16:13.5, hMax=y+chh-(aff?18:10); if(!tb.firstElementChild) tb.setAttribute('y',r1(y1));      // il titolo rimpicciolito sale con la sua riga: restava giù e toccava la riga sotto (7 dicembre 2026, «fra Tours e Poitiers»)
+    function prova(){ corpo.textContent=''; var yy=y1+fs*1.25+(aff?12:4)+(stretto&&ii===2?29:0);
+      righeT.forEach(function(q){ var cl2=q[1]||'ig-po-corpo', f2=cl2==='ig-po-corpo'?fs:Math.max(11,fs-2.5), t=el('text',{x:r1(px),y:r1(yy),'class':cl2},corpo); t.style.fontSize=f2+'px'; var n=avvolgi(t,q[0],w,f2*(aff?1.24:1.13)); yy+=n*f2*(aff?1.24:1.13)+(aff?6:2); });
       return yy-fs*1.25; }
     var fine=prova(); while(fine>hMax&&fs>11){ fs-=.5; fine=prova(); }
     var o={g:g,x:x,y:y,px:px,w:w,tb:tb,y1:y1,fb:fb}; schede.push(o); return o; }
   var K1=scheda(0,"L'ANNO",'732 o 733',[["Le fonti più vicine ai fatti non precisano l'anno. La Cronaca del 754 racconta la battaglia tra gli eventi del governo di Abd al-Rahman; la fonte franca non indica date."]]);
   var K2=scheda(1,'IL LUOGO','fra Tours e Poitiers',[['Il punto esatto non è noto.'],['· Cronaca del 754: non nomina Poitiers','ig-po-fonte'],['· Fredegario: gli Arabi arrivano «fino a Poitiers»','ig-po-fonte'],['· Cronaca di Moissac, del IX secolo: «nei sobborghi di Poitiers»','ig-po-fonte']]);
   var K3=scheda(2,'I NUMERI','375.000',[["Le fonti del tempo non danno numeri. Più tardi, in Italia, si scrisse di 375.000 Arabi uccisi contro 1.500 Franchi. Già Gibbon la chiamava «una storia incredibile»."]],'numeri');
+  /* La barra e il bollo compaiono solo a conteggio finito. */
+  var wN=largo(K3.tb);
   scrivi(K3.tb,'0');
   var tachi=el('line',{x1:r1(K3.px-4),x2:r1(K3.px-4),y1:r1(K3.y1-K3.fb*.35),y2:r1(K3.y1-K3.fb*.35),'class':'ig-po-barra'},K3.g);
   var bolloP=el('g',null,K3.g), bollo=el('g',{'class':'ig-ca-bollo'},bolloP), bt=tx(bollo,0,17,'ig-ca-bollo-t','NON CREDIBILE'), bw=largo(bt)+20; bt.setAttribute('x',10);
   el('rect',{x:0,y:0,width:r1(bw),height:26,rx:4,'class':'ig-ca-bollo-r'},bollo).parentNode.insertBefore(bollo.lastChild,bollo.firstChild);
 
   /* ---------- D. due letture ---------- */
-  var gD=el('g',{'class':'ig-atto'},svg), rD=[pad,pad,W-2*pad,H-2*pad], affD=rD[2]>=rD[3]*1.2, gp2=oriz?16:10;
-  var fh=affD?(rD[2]>=760?78:96):(rD[2]>=330?92:104), cwD=affD?(rD[2]-gp2)/2:rD[2], chD=affD?rD[3]-fh-gp2:(rD[3]-fh-2*gp2)/2;
+  var margine=W<700?6:pad, gD=el('g',{'class':'ig-atto ig-po-confronto'},svg), rD=[margine,margine,W-2*margine,H-2*margine], affD=rD[2]>=rD[3]*1.2, gp2=W<700?6:16;
+  var compatto=W<700, rientro=compatto?10:22;
+  if(compatto) gD.classList.add('breve');
+  var fh=affD?(compatto?78:98):(rD[2]>=330?85:98), cwD=affD?(rD[2]-gp2)/2:rD[2], chD=affD?rD[3]-fh-gp2:(rD[3]-fh-2*gp2)/2;
   function cartaD(ii,cl){ var x=affD?rD[0]+ii*(cwD+gp2):rD[0], y=affD?rD[1]:rD[1]+ii*(chD+gp2), g=el('g',{'class':'ig-po-card '+cl},gD);
-    el('rect',{x:r1(x),y:r1(y),width:r1(cwD),height:r1(chD),rx:14,'class':'ig-po-card-r'},g); return {g:g,x:x,y:y,px:x+(affD?22:14),w:cwD-(affD?44:28),h:chD}; }
+    el('rect',{x:r1(x),y:r1(y),width:r1(cwD),height:r1(chD),rx:14,'class':'ig-po-card-r'},g); return {g:g,x:x,y:y,px:x+rientro,w:cwD-2*rientro,h:chD}; }
   function scrittaIn(c,yy,s,cl,f,lh){ f=Math.max(TEL?MIN_TEL:MINIMO,f); var t=el('text',{x:r1(c.px),y:r1(yy),'class':cl},c.g); t.style.fontSize=f+'px'; var n=avvolgi(t,s,c.w,f*(lh||1.22)); return {t:t,n:n,h:n*f*(lh||1.22)}; }      // mai sotto il corpo minimo: la scheda si riempie col corpo vero
-  function riempi(c,parti){ var f=affD?(c.w>=380?22:19):17, ok=false;
-    while(!ok&&f>=12){ [].slice.call(c.g.querySelectorAll('.ig-po-dd')).forEach(function(e){ e.remove(); }); var yy=c.y+(affD?32:22), g=el('g',{'class':'ig-po-dd'},c.g);
-      var cc={g:g,px:c.px,w:c.w}, tk=tx(g,c.px,yy,'ig-m-testata',''), nk=adatta(tk,parti.k,c.w,{righe:2,min:11}); yy+=(nk-1)*tk._lh+(affD?16:10);      // il titoletto va a capo nelle schede strette
-      parti.v.forEach(function(p,j){ var ff=Math.max(TEL?MIN_TEL:MINIMO,p[2]?f*p[2]:f), r=scrittaIn(cc,yy+ff,p[0],p[1],ff); yy+=ff+r.h-ff*1.22+(j<parti.v.length-1?(affD?12:7):0); });
-      ok=yy<=c.y+c.h-12; if(!ok) f-=1; } }
+  function riempi(c,parti){ var f=compatto?(affD?18:17):25, ok=false;
+    while(!ok&&f>=12){ [].slice.call(c.g.querySelectorAll('.ig-po-dd')).forEach(function(e){ e.remove(); }); var yy=c.y+(compatto?19:31), g=el('g',{'class':'ig-po-dd'},c.g);
+      var cc={g:g,px:c.px,w:c.w}, tk=tx(g,c.px,yy,'ig-m-testata',''), nk=adatta(tk,parti.k,c.w,{righe:2,min:11}); yy+=(nk-1)*tk._lh+(compatto?(affD?12:6):14);      // il titoletto va a capo nelle schede strette
+      parti.v.forEach(function(p,j){ var ff=Math.max(TEL?MIN_TEL:MINIMO,p[2]?f*p[2]:f), lh=compatto?1.13:1.2, r=scrittaIn(cc,yy+ff,p[0],p[1],ff,lh); yy+=ff+r.h-ff*lh+(j<parti.v.length-1?(compatto?(affD?9:6):12):0); });
+      ok=yy<=c.y+c.h-(compatto?7:12); if(!ok) f-=1; } }
   var L1=cartaD(0,'scura'), L2=cartaD(1,'chiara');
   riempi(L1,{k:'PER GIBBON, UNA SVOLTA',v:[['«Forse oggi nelle scuole di Oxford si insegnerebbe a interpretare il Corano.»','ig-po-gq'],["Edward Gibbon, Storia della decadenza e caduta dell'Impero romano, capitolo 52, fine Settecento",'ig-po-gchi',.6],['«Da tali sciagure la cristianità fu liberata dal genio e dalla fortuna di un solo uomo.»','ig-po-gq2',.78]]});
   riempi(L2,{k:'PER ALTRI, UNA RAZZIA RESPINTA',v:[['Gli Arabi si ritirano in ordine, racconta la Cronaca del 754. La Settimania, con Narbona, resta loro fino al 759.','ig-po-lt'],['Più che un tentativo di conquista fermato, una grande spedizione respinta.','ig-po-lt forte'],['altri storici; le date della Settimania sono quelle della carta della pagina','ig-po-gchi chiaro',.62]]});
   var yF=affD?rD[1]+rD[3]-fh:rD[1]+2*(chD+gp2), gF=el('g',{'class':'ig-po-card piede'},gD);
   el('rect',{x:r1(rD[0]),y:r1(yF),width:r1(rD[2]),height:r1(fh),rx:14,'class':'ig-po-card-r'},gF);
-  var LF={g:gF,px:rD[0]+(affD?22:14),w:rD[2]-(affD?44:28)}; tx(gF,LF.px,yF+(affD?26:22),'ig-m-testata','IL SOPRANNOME');
-  var fF=affD?16.5:13.5, rF; do{ [].slice.call(gF.querySelectorAll('.ig-po-sopr')).forEach(function(e){ e.remove(); }); rF=scrittaIn(LF,yF+(affD?26:22)+fF*1.35,'«Martello»: «come il martello doma ogni ferro, così lui, con l\'aiuto del Signore, spezzava ogni battaglia». Lo spiega un racconto franco più tardo.','ig-po-sopr',fF); fF-=.5; } while(yF+(affD?26:22)+fF*1.35+rF.h-fF>yF+fh-8&&fF>(TEL?MIN_TEL:MINIMO));
+  var LF={g:gF,px:rD[0]+rientro,w:rD[2]-2*rientro}; tx(gF,LF.px,yF+(compatto?18:26),'ig-m-testata','IL SOPRANNOME');
+  var fF=compatto?15:19, rF; do{ [].slice.call(gF.querySelectorAll('.ig-po-sopr')).forEach(function(e){ e.remove(); }); rF=scrittaIn(LF,yF+(compatto?18:26)+fF*1.35,'«Martello»: «come il martello doma ogni ferro, così lui, con l\'aiuto del Signore, spezzava ogni battaglia». Lo spiega un racconto franco più tardo.','ig-po-sopr',fF); fF-=.5; } while(yF+(compatto?18:26)+fF*1.35+rF.h-fF>yF+fh-8&&fF>(TEL?MIN_TEL:MINIMO));
 
   /* ---------- la regia ---------- */
   function notteF(t){ var n=0, c=(t-(T.b1+600))/1000; if(c>0&&c<6) n=Math.pow(Math.sin(Math.PI*c),2)*.9;
     if(t>=T.b4) n=E.io(fase(t,T.b4+200,T.b4+2200)); if(t>=T.b5) n=1-E.io(fase(t,T.b5,T.b5+2800)); return n; }
   function attU(a,t){ var t0=T.b2+400+a.w*800, P=2400, L=(t-t0)/P; if(L<0) return a.uS; var c=Math.floor(L), f=L-c, uB=lerp(a.uC,a.uS,.45), da=c===0?a.uS:uB;
     if(f<.5) return lerp(da,a.uC,E.io(f/.5)); if(f<.68) return a.uC+Math.sin((f-.5)*38+a.ph*6)*.004; return lerp(a.uC,uB,E.io((f-.68)/.32)); }
-  function posa(g,u,d,rot){ var q=QF(u,d), k=scalaF(u,d); fissa(g,'transform','translate('+xy(q)+')'+(k!==1?' scale('+r1(k*100)/100+')':'')+(rot?' rotate('+r1(rot)+')':'')); }
+  var ultimoCampo, ultimaMarcia;
+  function sposta(g,x,y,k){
+    var tr='translate('+r1(x)+'px,'+r1(y)+'px)'+(k!==1?' scale('+r1(k*100)/100+')':'');
+    if(g._posa!==tr){ g._posa=tr; g.style.transform=tr; }
+  }
+  function posa(g,u,d){ var q=QF(u,d); sposta(g,q[0],q[1],scalaF(u,d)); }
+  function campo(t){
+    var n=notteF(t), al=t<T.b5?0:fase(t,T.b5,T.b5+1400)*(1-E.io(fase(t,T.b5+3800,T.b5+6600)));
+    fissa(cN,'opacity',r1(n*100)/100); fissa(cA,'opacity',r1(al*100)/100); fissa(buio,'opacity',r1(n*.58*100)/100); fissa(gSt,'opacity',r1(n*100)/100);
+    var c0=(t-(T.b1+600))/1000, gi=t<T.b2?clamp(Math.round(c0)+1,1,7):7; scrivi(tG,'GIORNO '+gi); dots.forEach(function(dt,ii){ cls(dt,'on',ii<gi); }); cls(gG,'vis',t>=T.b1+300&&t<T.b2+600);
+    var gel=t>=T.b2+2200&&t<T.b4; cls(tinte,'ig-po-gelato',gel); cls(alone,'vis',gel); cls(gGelo,'vis',gel);
+    att.forEach(function(a){ var u, rot=0, vis=t>=T.b2+100&&t<T.b4+600;
+      if(a.cade&&t>=a.tc){ u=attU(a,a.tc); rot=80*E.out(fase(t,a.tc,a.tc+500)); vis=vis&&t<T.b4+400; }
+      else if(t>=T.b3+4200){ u=lerp(attU(a,T.b3+4200),a.uS+.06,E.io(fase(t,T.b3+4200,T.b3+6200))); vis=vis&&t<T.b3+6400; }
+      else u=attU(a,t);
+      posa(a.g,u,a.d); fissa(a.gi,'transform',rot?'rotate('+r1(rot)+')':''); cls(a.g,'vis',vis); });
+    if(t<T.b2+800||ultimoCampo==null||ultimoCampo<T.b2+800) scar.forEach(function(s){ var f=.5-.5*Math.cos(Math.PI*2*((t-T.b1)/1700+s.ph)); posa(s.g,lerp(s.u0,s.u1,f),s.d); cls(s.g,'vis',t>=T.b1+500&&t<T.b2+300); });
+    var pv=t>=T.b2+1300&&t<T.b3+4400?.5+.3*Math.sin(t/260):t>=T.b1+900&&t<T.b2?.18+.14*Math.sin(t/300):0; polveri.forEach(function(p,ii){ fissa(p,'opacity',r1(Math.max(0,pv*(ii===1||t>=T.b2?1:0))*100)/100); });
+    cls(re.g,'vis',t>=T.b3&&t<T.b4+1400); var kf=E.out(fase(t,T.b3+2400,T.b3+3000)); fissa(re.gi,'transform',kf>0?'rotate('+r1(80*kf)+')':'');
+    cls(tRe,'vis',t>=T.b3+400&&t<T.b3+2600); cls(croce,'vis',t>=T.b3+3000&&t<T.b4+1600);
+    cuneo.forEach(function(c){ var e=E.io(fase(t,T.b3+500+c.k*120,T.b3+2300+c.k*120)), r=E.io(fase(t,T.b3+4300,T.b3+5800)); posa(c.g,lerp(c.u0,c.u1,e*(1-r)),c.d); cls(c.g,'vis',t>=T.b3+300&&t<T.b3+6000); });
+    var marcia=clamp(t-T.b4-2300,0,3400+(NF-1)*105);
+    if(marcia!==ultimaMarcia){
+      ultimaMarcia=marcia;
+      sposta(gFila,A1[0]+marcia*passoX,A1[1]+marcia*passoY,1);
+      fila.forEach(function(o,ii){ var dt=marcia-ii*105; cls(o,'vis',dt>0&&dt<3400); });
+    }
+    cls(tFu,'vis',t>=T.b4+2700&&t<T.b5+500);
+    espl.forEach(function(e,ii){ var go=E.io(fase(t,T.b5+1000+ii*200,T.b5+3200+ii*200)), bk=E.io(fase(t,T.b5+5000,T.b5+6600)); posa(e.g,lerp(e.u0,e.u1,go*(1-bk)),e.d); cls(e.g,'vis',t>=T.b5+800&&t<T.b5+6800); });
+    tende.forEach(function(g,ii){ cls(g,'vuota',t>=T.b5+3000+(tende.length-1-ii)*16); });
+    scrivi(tAc,t>=T.b5+3300?'le tende sono vuote':"l'accampamento degli Arabi"); cls(tAc,'vis',t>=T.b1+400);
+    cerchi.forEach(function(c){ cls(c,'vis',t>=T.b5+3600&&t<T.b5+5400); }); cls(tIm,'vis',t>=T.b5+4000&&t<T.b5+7000);
+    bott.forEach(function(b){ var e=E.io(fase(t,T.b5+5800+b.k*250,T.b5+8600+b.k*250)); posa(b.g,lerp(b.u0,b.u1,e),b.d); cls(b.g,'vis',t>=T.b5+5600); }); cls(tBo,'vis',t>=T.b5+6400);
+    cls(tFr,'vis',t>=T.b1+400&&t<T.b4); cls(tMu,'vis',t>=T.b2+1800&&t<T.b3); scrivi(tMu,t>=T.b2+3400?'«come il ghiaccio»':'«come un muro»');
+    QS.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===QS.length-1||t<QS[ii+1].t)); });
+  }
   S.passo=function(t){
     /* A */
     cls(gA,'vis',t>=300&&t<T.b1-300);
@@ -4083,37 +4145,21 @@ function disegnaPoitiers(svg,S,W,H){
     segui(rCa,E.io(fase(t,T.a5+200,T.a5+3000))); cls(zBa,'vis',t>=T.a5+2600); cls(sBT,'vis',t>=T.a5+3200);
     var ri=-1; REG.forEach(function(r,ii){ if(t>=r.t) ri=ii; });
     if(modo==='righe'){ var due=t>=T.a5+1800; righe.forEach(function(r,ii){ cls(r,'vis',ii<=ri&&!due); cls(r,'ora',ii===ri); }); cls(gTesta,'via',due); cls(gDue,'vis',due); }
-    else if(sch){ cls(sch.g,'vis',ri>=0); if(sch.ri!==ri&&ri>=0){ sch.ri=ri; var r=REG[ri]; scrivi(sch.n,r.n); sch.s.textContent=''; var ns=avvolgi(sch.s,r.s,lb[2],16); sch.f.setAttribute('y',r1(+sch.s.getAttribute('y')+ns*16+2)); scrivi(sch.f,r.f); } }
+    else if(sch){ cls(sch.g,'vis',ri>=0); if(sch.ri!==ri&&ri>=0){ sch.ri=ri; var r=REG[ri]; sch.n.textContent=''; var nr=avvolgi(sch.n,r.n,lb[2],17);
+        sch.s.setAttribute('y',r1(+sch.n.getAttribute('y')+22+(nr-1)*17)); sch.s.textContent='';
+        var ns=avvolgi(sch.s,r.s,lb[2],16); sch.f.setAttribute('y',r1(+sch.s.getAttribute('y')+ns*16+2));
+        sch.f.textContent=''; avvolgi(sch.f,r.f,lb[2],14); } }
     /* B */
     cls(gB,'vis',t>=T.b1-400&&t<T.c1-300);
-    var n=notteF(t), al=t<T.b5?0:fase(t,T.b5,T.b5+1400)*(1-E.io(fase(t,T.b5+3800,T.b5+6600)));
-    fissa(cN,'opacity',r1(n*100)/100); fissa(cA,'opacity',r1(al*100)/100); fissa(buio,'opacity',r1(n*.58*100)/100); fissa(gSt,'opacity',r1(n*100)/100);
-    var c0=(t-(T.b1+600))/1000, gi=t<T.b2?clamp(Math.round(c0)+1,1,7):7; scrivi(tG,'GIORNO '+gi); dots.forEach(function(dt,ii){ cls(dt,'on',ii<gi); }); cls(gG,'vis',t>=T.b1+300&&t<T.b2+600);
-    var gel=t>=T.b2+2200&&t<T.b4; cls(sc,'ig-po-gelato',gel); cls(alone,'vis',gel); cls(gGelo,'vis',gel);
-    att.forEach(function(a){ var u, rot=0, vis=t>=T.b2+100&&t<T.b4+600;
-      if(a.cade&&t>=a.tc){ u=attU(a,a.tc); rot=80*E.out(fase(t,a.tc,a.tc+500)); vis=vis&&t<T.b4+400; }
-      else if(t>=T.b3+4200){ u=lerp(attU(a,T.b3+4200),a.uS+.06,E.io(fase(t,T.b3+4200,T.b3+6200))); vis=vis&&t<T.b3+6400; }
-      else u=attU(a,t);
-      posa(a.g,u,a.d); fissa(a.gi,'transform',rot?'rotate('+r1(rot)+')':''); cls(a.g,'vis',vis); });
-    scar.forEach(function(s){ var f=.5-.5*Math.cos(Math.PI*2*((t-T.b1)/1700+s.ph)); posa(s.g,lerp(s.u0,s.u1,f),s.d); cls(s.g,'vis',t>=T.b1+500&&t<T.b2+300); });
-    var pv=t>=T.b2+1300&&t<T.b3+4400?.5+.3*Math.sin(t/260):t>=T.b1+900&&t<T.b2?.18+.14*Math.sin(t/300):0; polveri.forEach(function(p,ii){ fissa(p,'opacity',r1(Math.max(0,pv*(ii===1||t>=T.b2?1:0))*100)/100); });
-    cls(re.g,'vis',t>=T.b3&&t<T.b4+1400); var kf=E.out(fase(t,T.b3+2400,T.b3+3000)); fissa(re.gi,'transform',kf>0?'rotate('+r1(80*kf)+')':'');
-    cls(tRe,'vis',t>=T.b3+400&&t<T.b3+2600); cls(croce,'vis',t>=T.b3+3000&&t<T.b4+1600);
-    cuneo.forEach(function(c){ var e=E.io(fase(t,T.b3+500+c.k*120,T.b3+2300+c.k*120)), r=E.io(fase(t,T.b3+4300,T.b3+5800)); posa(c.g,lerp(c.u0,c.u1,e*(1-r)),c.d); cls(c.g,'vis',t>=T.b3+300&&t<T.b3+6000); });
-    fila.forEach(function(o,ii){ var t0=T.b4+2300+ii*105, e=fase(t,t0,t0+3400), q=[lerp(A1[0],A2[0],e),lerp(A1[1],A2[1],e)+(ii%2?1.6:-1.6)]; fissa(o,'transform','translate('+xy(q)+')'); cls(o,'vis',e>0&&e<1); });
-    cls(tFu,'vis',t>=T.b4+2700&&t<T.b5+500);
-    espl.forEach(function(e,ii){ var go=E.io(fase(t,T.b5+1000+ii*200,T.b5+3200+ii*200)), bk=E.io(fase(t,T.b5+5000,T.b5+6600)); posa(e.g,lerp(e.u0,e.u1,go*(1-bk)),e.d); cls(e.g,'vis',t>=T.b5+800&&t<T.b5+6800); });
-    tende.forEach(function(g,ii){ cls(g,'vuota',t>=T.b5+3000+(tende.length-1-ii)*16); });
-    scrivi(tAc,t>=T.b5+3300?'le tende sono vuote':"l'accampamento degli Arabi"); cls(tAc,'vis',t>=T.b1+400);
-    cerchi.forEach(function(c){ cls(c,'vis',t>=T.b5+3600&&t<T.b5+5400); }); cls(tIm,'vis',t>=T.b5+4000&&t<T.b5+7000);
-    bott.forEach(function(b){ var e=E.io(fase(t,T.b5+5800+b.k*250,T.b5+8600+b.k*250)); posa(b.g,lerp(b.u0,b.u1,e),b.d); cls(b.g,'vis',t>=T.b5+5600); }); cls(tBo,'vis',t>=T.b5+6400);
-    cls(tFr,'vis',t>=T.b1+400&&t<T.b4); cls(tMu,'vis',t>=T.b2+1800&&t<T.b3); scrivi(tMu,t>=T.b2+3400?'«come il ghiaccio»':'«come un muro»');
-    QS.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===QS.length-1||t<QS[ii+1].t)); });
+    /* Aggiorna il campo anche ai salti, una volta sola per lato
+       fuori scena. Comprende gli 800 ms della dissolvenza finale. */
+    var istante=clamp(t,T.b1-400,T.c1+500);
+    if(istante!==ultimoCampo){ campo(istante); ultimoCampo=istante; }
     /* C */
     cls(gC,'vis',t>=T.c1-300&&t<T.d1-300); schede.forEach(function(s,ii){ cls(s.g,'vis',t>=T.c1+300+ii*1800); });
-    var fn=E.out(fase(t,T.c1+3900,T.c1+5600)); scrivi(K3.tb,num(Math.round(375000*fn/1000)*1000)); var wN=largo(K3.tb);
+    var fn=E.out(fase(t,T.c1+3900,T.c1+5600)); scrivi(K3.tb,num(Math.round(375000*fn/1000)*1000));
     fissa(tachi,'x2',r1(K3.px+4+wN*E.io(fase(t,T.c1+5900,T.c1+6500)))); cls(tachi,'vis',t>=T.c1+5900);
-    fissa(bolloP,'transform','translate('+r1(Math.min(K3.px+wN+14,K3.x+cw-bw-12))+','+r1(K3.y1-K3.fb*.8-(K3.px+wN+14>K3.x+cw-bw-12?-K3.fb*.55:0))+')'); cls(bollo,'vis',t>=T.c1+6300);
+    fissa(bolloP,'transform','translate('+r1(Math.min(K3.px+wN+14,K3.x+cw-bw-12))+','+r1(stretto?K3.y1+6:K3.y1-K3.fb*.8-(K3.px+wN+14>K3.x+cw-bw-12?-K3.fb*.55:0))+')'); cls(bollo,'vis',t>=T.c1+6300);
     /* D */
     cls(gD,'vis',t>=T.d1-300); cls(L1.g,'vis',t>=T.d1+300); cls(L2.g,'vis',t>=T.d1+3600); cls(gF,'vis',t>=T.d1+6800);
   };
