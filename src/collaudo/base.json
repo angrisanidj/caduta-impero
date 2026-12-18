@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-18T12:39:28.172Z",
- "commit": "1aa5da1",
- "costruzione_ms": 85391,
+ "quando": "2026-12-18T14:40:55.800Z",
+ "commit": "97b2ab3",
+ "costruzione_ms": 61580,
  "anni": {
   "235": {
    "anno": 235,
@@ -1319,19 +1319,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -1374,10 +1374,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -3297,7 +3297,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 6,
+     "n": 5,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -3340,14 +3340,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       }
      ]
     },
@@ -6610,11 +6602,11 @@
       },
       {
        "punti": 1,
-       "x": -1396.7,
-       "z": 1576.3,
+       "x": -1404.7,
+       "z": 1595,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (289 m)"
+       "dove": "Magazzini di Seio (297 m)"
       },
       {
        "punti": 1,
@@ -7183,7 +7175,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48130
+     "figure": 48134
     },
     "dati.monumenti": {
      "n": 1,
@@ -7202,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 2589,
-    "strade": 1258,
-    "piani": 378,
-    "acquedotti": 20,
-    "appoggio": 56,
-    "scale": 118,
-    "ingressi": 115,
-    "ingombri": 1138,
-    "facce": 427,
-    "gente": 512
+    "prepara": 2267,
+    "strade": 1369,
+    "piani": 428,
+    "acquedotti": 25,
+    "appoggio": 71,
+    "scale": 156,
+    "ingressi": 128,
+    "ingombri": 1415,
+    "facce": 634,
+    "gente": 840
    },
    "dati": {
     "tappe": 59,
@@ -7232,7 +7224,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 7854
+   "ms": 8508
   },
   "300": {
    "anno": 300,
@@ -8550,19 +8542,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -8605,10 +8597,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -10528,7 +10520,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 6,
+     "n": 5,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -10571,14 +10563,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       }
      ]
     },
@@ -14448,16 +14432,16 @@
     }
    },
    "tempi": {
-    "prepara": 2127,
-    "strade": 1039,
-    "piani": 270,
-    "acquedotti": 10,
-    "appoggio": 45,
-    "scale": 106,
-    "ingressi": 105,
-    "ingombri": 1072,
-    "facce": 411,
-    "gente": 511
+    "prepara": 2494,
+    "strade": 1426,
+    "piani": 488,
+    "acquedotti": 20,
+    "appoggio": 75,
+    "scale": 168,
+    "ingressi": 131,
+    "ingombri": 1508,
+    "facce": 581,
+    "gente": 675
    },
    "dati": {
     "tappe": 59,
@@ -14478,7 +14462,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 6831
+   "ms": 8784
   },
   "410": {
    "anno": 410,
@@ -15815,19 +15799,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -15870,10 +15854,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -17863,7 +17847,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 8,
+     "n": 7,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -17922,14 +17906,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       }
      ]
     },
@@ -18859,16 +18835,16 @@
     }
    },
    "tempi": {
-    "prepara": 3100,
-    "strade": 1241,
-    "piani": 363,
-    "acquedotti": 14,
-    "appoggio": 55,
-    "scale": 172,
-    "ingressi": 94,
-    "ingombri": 1163,
-    "facce": 418,
-    "gente": 404
+    "prepara": 3044,
+    "strade": 1550,
+    "piani": 504,
+    "acquedotti": 24,
+    "appoggio": 73,
+    "scale": 224,
+    "ingressi": 155,
+    "ingombri": 1602,
+    "facce": 564,
+    "gente": 720
    },
    "dati": {
     "tappe": 59,
@@ -18889,7 +18865,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 8108
+   "ms": 9601
   },
   "550": {
    "anno": 550,
@@ -20210,19 +20186,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -20265,10 +20241,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -22261,7 +22237,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 10,
+     "n": 9,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -22328,14 +22304,6 @@
        "quanto": 99,
        "dove": "Scale Gemonie",
        "monumento": "scalegemonie"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       },
       {
        "x": 945,
@@ -23470,16 +23438,16 @@
     }
    },
    "tempi": {
-    "prepara": 2614,
-    "strade": 1758,
-    "piani": 401,
-    "acquedotti": 20,
-    "appoggio": 61,
-    "scale": 218,
-    "ingressi": 108,
-    "ingombri": 1180,
-    "facce": 432,
-    "gente": 35
+    "prepara": 2564,
+    "strade": 1370,
+    "piani": 478,
+    "acquedotti": 15,
+    "appoggio": 62,
+    "scale": 174,
+    "ingressi": 149,
+    "ingombri": 1546,
+    "facce": 583,
+    "gente": 43
    },
    "dati": {
     "tappe": 59,
@@ -23500,7 +23468,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 7941
+   "ms": 8092
   },
   "800": {
    "anno": 800,
@@ -24821,19 +24789,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -24876,10 +24844,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -26926,7 +26894,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 15,
+     "n": 14,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -27025,14 +26993,6 @@
        "quanto": 22,
        "dove": "San Pietro",
        "monumento": "monasteripietro2"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       },
       {
        "x": 945,
@@ -28259,16 +28219,16 @@
     }
    },
    "tempi": {
-    "prepara": 3515,
-    "strade": 1363,
-    "piani": 411,
-    "acquedotti": 18,
-    "appoggio": 71,
-    "scale": 142,
-    "ingressi": 119,
-    "ingombri": 1236,
-    "facce": 493,
-    "gente": 125
+    "prepara": 3536,
+    "strade": 1335,
+    "piani": 499,
+    "acquedotti": 22,
+    "appoggio": 69,
+    "scale": 226,
+    "ingressi": 170,
+    "ingombri": 1596,
+    "facce": 588,
+    "gente": 85
    },
    "dati": {
     "tappe": 59,
@@ -28289,7 +28249,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 9253
+   "ms": 9765
   },
   "852": {
    "anno": 852,
@@ -29619,19 +29579,19 @@
       },
       {
        "punti": 1,
+       "x": -247,
+       "z": 92.6,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 57,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -584.7,
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
        "dove": "Mausoleo di Augusto (136 m)"
-      },
-      {
-       "punti": 1,
-       "x": -247.4,
-       "z": 92.2,
-       "che": "orlo della via 41 sospeso",
-       "quanto": 56,
-       "dove": "Taberne del vico Iugario"
       },
       {
        "punti": 1,
@@ -29674,10 +29634,10 @@
       },
       {
        "punti": 1,
-       "x": -227.7,
-       "z": 84.6,
+       "x": -227.5,
+       "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 19,
+       "quanto": 20,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -31768,7 +31728,7 @@
      "casi": []
     },
     "ingressi.monumenti": {
-     "n": 17,
+     "n": 16,
      "soglia": "monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)",
      "tolleranza": 0,
      "casi": [
@@ -31875,14 +31835,6 @@
        "quanto": 22,
        "dove": "San Pietro",
        "monumento": "monasteripietro2"
-      },
-      {
-       "x": -290,
-       "z": 0,
-       "che": "Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m",
-       "quanto": 20,
-       "dove": "Area Capitolina",
-       "monumento": "giove"
       },
       {
        "x": 945,
@@ -33942,16 +33894,16 @@
     }
    },
    "tempi": {
-    "prepara": 3945,
-    "strade": 1271,
-    "piani": 585,
-    "acquedotti": 27,
-    "appoggio": 953,
-    "scale": 289,
-    "ingressi": 303,
+    "prepara": 3234,
+    "strade": 1312,
+    "piani": 482,
+    "acquedotti": 15,
+    "appoggio": 67,
+    "scale": 175,
+    "ingressi": 156,
     "ingombri": 1586,
-    "facce": 988,
-    "gente": 178
+    "facce": 653,
+    "gente": 75
    },
    "dati": {
     "tappe": 59,
@@ -33972,12 +33924,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 12364
+   "ms": 9385
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 33130,
+  "ms": 24080,
   "errori": 0,
   "testi": []
  },

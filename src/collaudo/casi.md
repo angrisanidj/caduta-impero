@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 18/12/26, 13:39 (commit 1aa5da1). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 18/12/26, 15:40 (commit 97b2ab3). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -786,11 +786,11 @@ Casi per anno: 235 89, 300 92, 410 72, 550 153, 800 396, 852 257
 446. fuori — quanto 1 — x 1211.8, z -1719.2 — Mura Aureliane (206 m) — 235, 300, 300, 410
 447. fuori — quanto 1 — x -1796.8, z -1095.2 — Portico dei pellegrini — 550, 800, 852
 448. casa — quanto 1 — x 1207.1, z -1725.2 — Mura Aureliane (198 m) — 235
-449. fuori — quanto 1 — x -1396.7, z 1576.3 — Magazzini di Seio (289 m) — 235
-450. fuori — quanto 1 — x 1222.3, z -1720.2 — Mura Aureliane (210 m) — 235, 300
-451. fuori — quanto 1 — x 1229.7, z -1724.2 — Mura Aureliane (210 m) — 235, 300
-452. fuori — quanto 1 — x 1231.8, z -1727.5 — Mura Aureliane (208 m) — 235, 235, 300, 300, 300
-453. fuori — quanto 1 — x -1824.2, z -1089.4 — Portico dei pellegrini — 852
+449. fuori — quanto 1 — x 1222.3, z -1720.2 — Mura Aureliane (210 m) — 235, 300
+450. fuori — quanto 1 — x 1229.7, z -1724.2 — Mura Aureliane (210 m) — 235, 300
+451. fuori — quanto 1 — x 1231.8, z -1727.5 — Mura Aureliane (208 m) — 235, 235, 300, 300, 300
+452. fuori — quanto 1 — x -1824.2, z -1089.4 — Portico dei pellegrini — 852
+453. fuori — quanto 1 — x -1404.7, z 1595 — Magazzini di Seio (297 m) — 235
 454. fuori — quanto 1 — x -1843.4, z -1084.8 — Portico dei pellegrini — 852
 455. casa — quanto 1 — x 1250.9, z -1738.4 — Mura Aureliane (209 m) — 800
 456. fuori — quanto 1 — x 1102.5, z -1839.5 — Mura Aureliane (55 m) — 235, 300
@@ -932,7 +932,7 @@ Casi per anno: 235 0, 300 2, 410 2, 550 2, 800 2, 852 2
 
 monumenti presenti il cui ingresso (o.ingresso in js/monumenti.js) sta a più di 8 m da una via, un vicolo, una piazza o un lastricato alla sua quota, o è chiuso entro 6 m davanti da una casa o da un altro monumento; quanto = metri (99 oltre 30 m; 0 = chiuso davanti)
 
-Casi per anno: 235 6, 300 6, 410 8, 550 10, 800 15, 852 17
+Casi per anno: 235 5, 300 5, 410 7, 550 9, 800 14, 852 16
 
 1. Scale Gemonie: nessuna via entro 30 m — quanto 99 — x -104.5, z -79 — Scale Gemonie — tutti gli anni
 2. Foro di Traiano e basilica Ulpia: nessuna via entro 30 m — quanto 99 — x -13, z -278 — Foro di Traiano e basilica Ulpia — tutti gli anni
@@ -945,13 +945,12 @@ Casi per anno: 235 6, 300 6, 410 8, 550 10, 800 15, 852 17
 9. San Paolo fuori le mura: nessuna via entro 30 m — quanto 99 — x -701, z 3757 — San Paolo fuori le mura — 410, 550, 800, 852
 10. Sant'Agnese, la basilica di Costantina: nessuna via entro 30 m — quanto 99 — x 2656, z -3403 — Sant'Agnese, la basilica di Costantina — 410, 550, 800, 852
 11. Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m — quanto 99 — x 2782.5, z -3385 — Sant'Agnese, la chiesa di Onorio I — 800, 852
-12. Tempio di Giove Capitolino: il posto più vicino dove si cammina a 20 m — quanto 20 — x -290, z 0 — Area Capitolina — tutti gli anni
-13. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (3 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 800
-14. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (11 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 852
-15. Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m — quanto 16 — x 945, z 880 — Santo Stefano Rotondo — 550, 800, 852
-16. Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 22 m — quanto 22 — x -2610, z -1080 — San Pietro — 800, 852
-17. Tempio di Antonino e Faustina: chiuso davanti (1 ingressi chiusi davanti) — quanto 0 — x 120.2, z 31.5 — Tempio di Antonino e Faustina — 800, 852
-18. Foro di Nerva e tempio di Minerva: chiuso davanti (1 ingressi chiusi davanti) — quanto 0 — x 105, z -91.6 — Fori — 852
+12. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (3 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 800
+13. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae): il posto più vicino dove si cammina a 29 m (11 ingressi chiusi davanti) — quanto 29 — x -2330, z -1080 — Mura leonine — 852
+14. Santo Stefano Rotondo: il posto più vicino dove si cammina a 16 m — quanto 16 — x 945, z 880 — Santo Stefano Rotondo — 550, 800, 852
+15. Monasteri di San Martino e Santo Stefano Maggiore: il posto più vicino dove si cammina a 22 m — quanto 22 — x -2610, z -1080 — San Pietro — 800, 852
+16. Tempio di Antonino e Faustina: chiuso davanti (1 ingressi chiusi davanti) — quanto 0 — x 120.2, z 31.5 — Tempio di Antonino e Faustina — 800, 852
+17. Foro di Nerva e tempio di Minerva: chiuso davanti (1 ingressi chiusi davanti) — quanto 0 — x 105, z -91.6 — Fori — 852
 
 ## piani.fermiScoperti
 
@@ -1107,7 +1106,7 @@ Casi per anno: 235 5, 300 5, 410 5, 550 5, 800 5, 852 5
 1. gradino lungo la via 20 — quanto 114 — x 1156.7, z 676.9 — Santo Stefano Rotondo (277 m) — tutti gli anni
 2. gradino lungo la via 14 — quanto 37 — x -179.1, z 51.4 — Taberne del vico Iugario (53 m) — tutti gli anni
 3. gradino lungo la via 30 — quanto 47 — x -389.9, z 818.5 — Santa Sabina (94 m) — tutti gli anni
-4. gradino lungo la via 41 — quanto 19 — x -227.7, z 84.6 — Taberne del vico Iugario — tutti gli anni
+4. gradino lungo la via 41 — quanto 20 — x -227.5, z 84.5 — Taberne del vico Iugario — tutti gli anni
 5. gradino lungo la via 19 — quanto 17 — x 233.4, z 214.8 — Arco di Tito — tutti gli anni
 
 ## strade.inHortiRecinti
@@ -1198,7 +1197,7 @@ Casi per anno: 235 27, 300 27, 410 27, 550 27, 800 27, 852 27
 6. orlo della via 0 sospeso — quanto 80 — x -222.9, z -399 — Sepolcro di Bibulo (104 m) — tutti gli anni
 7. orlo della via 6 sospeso — quanto 110 — x 446, z -1034.7 — Dioscuri del Quirinale (404 m) — tutti gli anni
 8. orlo della via 20 sospeso — quanto 114 — x 1152.4, z 679 — Santo Stefano Rotondo (272 m) — tutti gli anni
-9. orlo della via 41 sospeso — quanto 56 — x -247.4, z 92.2 — Taberne del vico Iugario — tutti gli anni
+9. orlo della via 41 sospeso — quanto 57 — x -247, z 92.6 — Taberne del vico Iugario — tutti gli anni
 10. orlo della via 6 sospeso — quanto 78 — x 424.2, z -1014.3 — Dioscuri del Quirinale (374 m) — tutti gli anni
 11. orlo della via 30 sospeso — quanto 65 — x -390.3, z 819.7 — Santa Sabina (83 m) — tutti gli anni
 12. orlo della via 6 sospeso — quanto 86 — x 994.2, z -1567.2 — Horti Sallustiani (142 m) — tutti gli anni

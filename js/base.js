@@ -1468,6 +1468,11 @@ RM.ripianiCase=function(isolati){
    pochi metri dal fornice e si stringe in 3,5 m (prima in 13); dentro il fornice niente marciapiede. Il raccordo di 30 m della via Lata resta com'era.
    (4) Gli angoli sotto i 120 gradi si smussano nel nastro (non nel tracciato) con una curva di 5-10 m, salvo le teste di ponte Elio e di ponte Milvio (lavoro a parte). */
 var MARG_V=.12, K_INC=.3, PASSO_F=.3;
+/* 18 dicembre 2026, sera (riserva 1478; l'utente, con una cattura del clivo Capitolino: «Perché arriva al terzo gradino?»). Ogni via è un nastro 10 cm di scena (1 m) sopra il suolo (il .1 qui
+   sotto): senza fianchi e senza ombra sotto, altrove non si vede; davanti alla scala di Giove, che parte dal suolo, sì: la via arrivava come un ripiano all'altezza del quinto gradino. Dentro
+   l'area Capitolina il clivo (via 41) scende allora fino al suolo: dalla porta (lz 9,2 nel riferimento di giove) per 9 m, poi corre 5 mm di scena (5 cm) sopra il suolo fino alla scala.
+   RM.viaBassa(x,z) dice di quanto si abbassa il nastro in un punto (0 fuori dall'area); la usano le figure delle scene (suStrada in js/scene-tappe.js). Il resto delle vie non cambia */
+RM.viaBassa=(function(){ var c=Math.cos(.5), s=Math.sin(.5); return function(x,z){ var dx=x+29, lx=dx*c-z*s, lz=dx*s+z*c; if(Math.abs(lx)>1.3 || lz<3 || lz>9.2) return 0; return (1-RM.sfuma(8.3,9.2,lz))*.095; }; })();
 function stradeIncroci(fitta,tenuta,materiale){
   var S=RM.STRADE, W=TOPO.stradeLarghe, NS=S.length, hq=RM.hSuolo||RM.h, i, j, k, t0=performance.now();
   /* 4 dicembre 2026 (l'utente: la via si stringe alle porte anche negli anni in cui non ci sono): una voce di RM.strozzature può avere gli anni in cui c'è ciò che stringe la via
@@ -1676,13 +1681,14 @@ function stradeIncroci(fitta,tenuta,materiale){
         if(yt!=null && Math.abs(yt-pz.YP[lato][j])<.3) pz.YP[lato][j]=Math.max(hq(P[0],P[1]),yt); }); } }); })();
   /* la geometria */
   var meshes=[];
+  function giu(x,z,y,iv){ if(iv!==41) return y; var b=RM.viaBassa(x,z); return b>0?Math.max(hq(x,z)+.005,y-b):y; }      // il clivo dentro l'area Capitolina (RM.viaBassa, sopra): mai sotto 5 mm di scena dal suolo
   for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], alt=[], tpo=[], ten=tenuta(i);
     Nz.pezzi.forEach(function(pz){ var YP=pz.YP;
       for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z), yy=[YP[0][q-pz.a],YP[1][q-pz.a]], dyL=yy[0]-YP[2][q-pz.a], dyR=yy[1]-YP[3][q-pz.a];
-        pos.push(z.L[0],yy[0]+.1-cala(z.L[0],z.L[1],i),z.L[1], z.R[0],yy[1]+.1-cala(z.R[0],z.R[1],i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
+        pos.push(z.L[0],giu(z.L[0],z.L[1],yy[0]+.1-cala(z.L[0],z.L[1],i),i),z.L[1], z.R[0],giu(z.R[0],z.R[1],yy[1]+.1-cala(z.R[0],z.R[1],i),i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
         var w2=z.nx==null?z.w:largaIn(W[i],z.x,z.z,true), intera=Math.abs(Math.hypot(z.L[0]-z.x,z.L[1]-z.z)-z.w)<1e-4 && Math.abs(Math.hypot(z.R[0]-z.x,z.R[1]-z.z)-z.w)<1e-4;      // la posizione larga solo dove l'orlo non è tagliato da un'altra via
         if(intera && w2-z.w>1e-5){ var L2=[z.x+z.nx*w2,z.z+z.nz*w2], R2=[z.x-z.nx*w2,z.z-z.nz*w2], y2=alzaSez(L2,R2), tq=tempoIn(z.x,z.z);
-          alt.push(L2[0],y2[0]+dyL+.1-cala(L2[0],L2[1],i),L2[1], R2[0],y2[1]+dyR+.1-cala(R2[0],R2[1],i),R2[1]); tpo.push(tq[0],tq[1],tq[0],tq[1]); conti.larghe=(conti.larghe||0)+1; }
+          alt.push(L2[0],giu(L2[0],L2[1],y2[0]+dyL+.1-cala(L2[0],L2[1],i),i),L2[1], R2[0],giu(R2[0],R2[1],y2[1]+dyR+.1-cala(R2[0],R2[1],i),i),R2[1]); tpo.push(tq[0],tq[1],tq[0],tq[1]); conti.larghe=(conti.larghe||0)+1; }
         else { alt.push(pos[pos.length-6],pos[pos.length-5],pos[pos.length-4],pos[pos.length-3],pos[pos.length-2],pos[pos.length-1]); tpo.push(-1e5,1e5,-1e5,1e5); }
         if(q<pz.b) idx.push(b0,b0+2,b0+1, b0+1,b0+2,b0+3); conti.sezioni++; } });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
