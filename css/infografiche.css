@@ -1323,6 +1323,16 @@
 /* ---------- 17. i barbari (js/infografiche.js, disegnaBarbari; gruppo 3) ---------- */
 .ig-bb-unni{fill:#67664E;fill-opacity:.55;transition:fill-opacity .8s}
 .ig-bb-unni.acceso{fill-opacity:.8;animation:none}
+.ig-barbari .ig-bb-apertura{inset:0;background:#292022}
+.ig-barbari .ig-bb-apertura[hidden]{display:none}
+.ig-barbari .ig-bb-foto{display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;height:100%;background:#292022}
+.ig-barbari .ig-bb-foto img{flex:1 1 0;min-height:0;object-fit:contain;width:100%;border:0;border-radius:0}
+.ig-barbari .ig-bb-foto figcaption{flex:none;padding:9px 12px;color:#ffefd7;font:16px/1.2 var(--serif);text-align:center;margin:0}
+.ig-barbari .ig-bb-foto .lg-credito{display:block;color:#ecd1a3;font:12px/1.5 var(--ui);white-space:normal;margin-top:3px}
+.ig-barbari .ig-bb-foto a{color:inherit;text-decoration:underline}
+.ig-barbari .ig-bb-foto.senza figcaption{font-size:21px;max-width:31em}
+.ig-barbari.ig-fermo .ig-bb-foto{height:auto}
+.ig-barbari.ig-fermo .ig-bb-foto img{flex:none;height:auto;max-height:380px}
 .ig-bb-pop{--c:#3B2F26;opacity:0;transition:opacity .5s}
 .ig-bb-pop.vis{opacity:1}
 .ig-bb-pop.vis.spento{opacity:.35}
@@ -1984,3 +1994,70 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 @media (max-width:600px){
   .ig-palco{height:clamp(300px,56dvh,520px)}
 }
+
+/* La carta del Reno non passa sopra la legenda del 376, neanche
+   tornando indietro con le frecce. La pausa conserva il quadro. */
+.ig-barbari .ig-bb-ampia:not(.vis),.ig-barbari .ig-bb-reno.ig-bb-prima{transition:none;visibility:hidden;opacity:0}
+.ig-barbari:not(.in-pausa) .ig-bb-uscita.vis{transition:opacity .34s ease-in;opacity:0}
+.ig-barbari .ig-bb-reno.vis{transition:opacity .36s ease-out}
+@media (max-height:500px) and (min-width:601px){
+  .ig-barbari .ig-frase{padding-right:12px}
+}
+
+/* Un foglio alla volta. In pausa si legge per intero quello corrente. */
+.ig-barbari .ig-atto:not(.vis),.ig-barbari .ig-p-col-d:not(.vis){visibility:hidden;transition:none}
+.ig-barbari .ig-atto.vis,.ig-barbari .ig-p-col-d.vis{transition:opacity .36s ease-out}
+.ig-barbari .ig-atto:not(.vis) *,.ig-barbari .ig-bb-pop-a{animation:none}
+.ig-barbari .ig-bb-pop-a{fill:none;stroke:var(--ct);stroke-width:1.2;opacity:.7}
+.ig-barbari .ig-bb-pop-p{stroke-width:2}
+.ig-barbari .ig-bb-pop-n{stroke-width:4;stroke:#fffcf1}
+.ig-barbari .ig-bb-pannello{fill:#342331}
+.ig-barbari .tesi .ig-bb-pannello{fill:#542033}
+.ig-barbari .ig-bb-notturna .ig-bb-pannello{fill:#192d42}
+.ig-barbari .ig-p-col-d .ig-p-anno{fill:#fff6e3}
+.ig-barbari .ig-p-col-d .ig-p-stato,.ig-barbari .ig-p-col-d .ig-p-sch-k{fill:#f4cd8a;letter-spacing:.055em}
+.ig-barbari .ig-p-col-d .ig-p-sch-v{fill:#fffdf6}
+.ig-barbari .ig-p-sch-filo{stroke:#a2846c;stroke-opacity:.55}
+.ig-barbari .ig-bb-tag-r,.ig-barbari .ig-bb-cita-fondo,.ig-barbari .ig-bb-card-r{filter:none;fill:#fffdf5;stroke:#c8b699}
+.ig-barbari .ig-bb-tag-t{fill:#612036}
+.ig-barbari .ig-bb-notte.vis{opacity:.55}
+.ig-barbari .ig-bb-fascia{fill:#36352c;stroke:#fff8df;stroke-width:1}
+.ig-barbari .ig-bb-dist-t,.ig-barbari .ig-bb-richiamo-t .ig-rt-nome{font:700 13px var(--ui);fill:white;stroke:none}
+.ig-barbari .ig-bb-dist-l{stroke:#4e4b38;stroke-width:1.6;stroke-dasharray:none;fill:none}
+.ig-barbari .ig-bb-dist.seconda .ig-bb-dist-l{opacity:0}
+.ig-barbari .ig-bb-dist.seconda .ig-bb-fascia{fill:#625c4e}
+.ig-barbari .ig-bb-richiamo-t{opacity:0;transition:opacity .3s}
+.ig-barbari .ig-bb-richiamo-t.vis{opacity:1}
+.ig-barbari .ig-bb-richiamo-t .ig-bb-fascia{fill:#812435}
+.ig-barbari .ig-bb-richiamo .ig-rt-l{stroke-width:3.3}
+.ig-barbari .ig-bb-tit{font:700 15px var(--cap);letter-spacing:.06em;fill:#ffdda0}
+.ig-barbari .ig-bb-sot{font:15px var(--serif);fill:#fffdf4}
+.ig-barbari .ig-bb-banda{fill:#6c4a2410}
+.ig-barbari .ig-bb-riga.evid .ig-bb-banda{fill:#92203712;opacity:1}
+.ig-barbari .ig-bb-r-nota{font:600 12px var(--ui);fill:#4a3f34}
+.ig-barbari .ig-bb-r-anno,.ig-barbari .ig-bb-riga.evid .ig-bb-r-anno{font-size:12px}
+.ig-barbari .ig-bb-r-n{fill:#342831}
+.ig-barbari .ig-bb-r-pt{stroke:var(--ct)}
+.ig-barbari .ig-bb-incerta{fill:url(#ig-bb-sfuma)}
+.ig-barbari .ig-bb-r-oltre{stroke:var(--ct);stroke-width:2.8}
+.ig-barbari .ig-bb-r-note{transition:opacity .25s}
+.ig-barbari .ig-bb-num{fill:#75213b}
+.ig-barbari .ig-bb-num-t{fill:#3e3531;font-size:13px}
+.ig-barbari .ig-bb-comp{fill:#efe4d2;stroke:#9b7856;transition:opacity .22s}
+.ig-barbari .ig-bb-comp.capo{fill:#78374b;stroke:#672138}
+.ig-barbari .ig-bb-s-hea{fill:#712740}
+.ig-barbari .ig-bb-filetto{fill:#8c3345}
+.ig-barbari .ig-bb-card.ric .ig-bb-filetto{fill:#ca9e54}
+.ig-barbari .ig-bb-card.ric .ig-bb-card-r{fill:#342331;stroke:none}
+.ig-barbari .ig-bb-card.ric .ig-bb-card-k{fill:#ffda99}
+.ig-barbari .ig-bb-card.ric .ig-bb-card-t{fill:#fffbef}
+@media(min-width:1000px){
+  .ig-barbari .ig-bb-tit{font-size:19px}
+  .ig-barbari .ig-bb-sot{font-size:18px}
+  .ig-barbari .ig-bb-r-n{font-size:15px}
+  .ig-barbari .ig-bb-r-nota,.ig-barbari .ig-bb-leg-t{font-size:13px}
+  .ig-barbari .ig-bb-dist-t,.ig-barbari .ig-bb-richiamo-t .ig-rt-nome{font-size:16px}
+}
+.ig-barbari .ig-bb-dist.seconda .ig-bb-fascia{fill:#fffaf0;stroke:#8f8369}
+.ig-barbari .ig-bb-dist.seconda .ig-bb-dist-t{fill:#4b4234}
+.ig-barbari .ig-bb-riga.evid .ig-bb-r-anno{font-weight:800}
