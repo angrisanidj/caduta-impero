@@ -163,9 +163,9 @@ function inPrimo(B,x,z,y,col,ry,ruolo,chi,serve){      // serve: rende anche la 
 /* Il passo con lo shader dei passanti (18 dicembre 2026, il trionfo del 274; l'utente: «Le gambe non si muovono»). Lo shader delle figure di js/vita.js (RM.figureVive: materiale già
    compilato, nessun programma nuovo) gira le gambe attorno all'anca secondo l'attributo «oscilla» dei vertici, che personaGeo toglie: gambeDi lo rifà, allineato ai vertici di
    personaGeo (stessa figura, stessi vertici saltati), e lo tiene solo per le gambe: braccia, scudo e lancia restano dove la posa li mette. conPasso aggiunge gli attributi per istanza */
-function gambeDi(o,n){ var LEG=(LEGGERA||!!o.leggero)&&!o.pieno, f=RM.figuraGeo(o.v||o.f,o.k,LEG?3:5,o.fine?14:0), oa=f.attributes.oscilla.array, pa=f.attributes.position.array, os=new Float32Array(n), i, j=0, MN=RM.figuraMani||{'-1':[-.21,.81,.095],'1':[.206,.815,.135]};
+function gambeDi(o,n,br){ var LEG=(LEGGERA||!!o.leggero)&&!o.pieno, f=RM.figuraGeo(o.v||o.f,o.k,LEG?3:5,o.fine?14:0), oa=f.attributes.oscilla.array, pa=f.attributes.position.array, os=new Float32Array(n), i, j=0, MN=RM.figuraMani||{'-1':[-.21,.81,.095],'1':[.206,.815,.135]};
   function mano(i){ var k=i*3, M=MN[pa[k]>0?1:-1]; return Math.hypot(pa[k]-M[0]*.1,pa[k+1]-M[1]*.1,pa[k+2]-M[2]*.1)<.0047; }      // come in personaGeo
-  for(i=0;i<oa.length;i++){ if(LEG && i%3===0 && Math.abs(oa[i])>1.5 && mano(i) && mano(i+1) && mano(i+2)){ i+=2; continue; } var a=Math.abs(oa[i]); if(j<n) os[j]=(a>.5&&a<1.5)?oa[i]:0; j++; }
+  for(i=0;i<oa.length;i++){ if(LEG && i%3===0 && Math.abs(oa[i])>1.5 && mano(i) && mano(i+1) && mano(i+2)){ i+=2; continue; } var a=Math.abs(oa[i]); if(j<n) os[j]=(a>.5&&a<1.5)||(br&&a>1.5&&br.indexOf(Math.sign(oa[i]))>=0)?oa[i]:0; j++; }      // br: le braccia libere che oscillano col passo (il segno: il lato), se ci sono
   f.dispose(); return os; }
 function conPasso(g,os,N){ g.setAttribute('oscilla',new THREE.Float32BufferAttribute(os,1)); var mo=new THREE.InstancedBufferAttribute(new Float32Array(N),1); mo.setUsage(THREE.DynamicDrawUsage);
   g.setAttribute('fase',new THREE.InstancedBufferAttribute(new Float32Array(N),1)); g.setAttribute('moto',mo); g.setAttribute('posa',new THREE.InstancedBufferAttribute(new Float32Array(N*3),3)); return g; }
@@ -364,6 +364,7 @@ function cavaliereVero(dest,x,z,y,ry,colC,colU,solo,ruolo){
 function seduto(dest,x,y,z,ry,col){ var o=opzioni(col,null,null,contaP++); o.f=4; o.sopra=null; o.v=null; o.posa=null; emetti(dest,chiaveP(o),function(){ return personaGeo(o); },locale(x,y,z,ry),o.veste); }      // l'imperatore sul carro
 /* Cavallo leggero, in centimetri di statua. Le sezioni condividono il bordo fra due tratti.
    Il passo usa ancora il segno di x e di z per distinguere le quattro zampe. */
+var ZAMPE=null;      // se è un elenco, cavalloLeggero ci scrive le sue zampe (cavalloPasso)
 function cavalloLeggero(T,col){
   var crine=col.clone().multiplyScalar(.45), zoccolo=col.clone().multiplyScalar(.29);
   function punto(x,y,z){ return [x*.01,y*.01,z*.01]; }
@@ -400,9 +401,10 @@ function cavalloLeggero(T,col){
     T.quad(punto(0,20.9,7.8),punto(s*.62,19.4,7.1),punto(s*.69,16.2,3.3),punto(0,16.3,2.55),crine);
     T.quad(punto(s*.69,16.2,3.3),punto(s*.62,19.4,7.1),punto(s*.35,19.2,6.14),punto(s*.39,16.1,2.7),crine);
     [-1,1].forEach(function(f){
-      var x=s*2.08, z=f*5.2, davanti=f>0, piede=z+s*f*.94, ginocchio=z+(davanti?.32:-1.26), g=davanti?6.35:5.38;
+      var v0=T.pos.length/3, x=s*2.08, z=f*5.2, davanti=f>0, piede=z+s*f*.94, ginocchio=z+(davanti?.32:-1.26), g=davanti?6.35:5.38;
       tubo(3,[[x,12,z,1.71,2.58],[x,9.18,z+(davanti?-.4:1.04),1.44,1.71],[x,g,ginocchio,.88,.87],[x,.99,piede-.26,.65,.59],[x,.05,piede,.92,1.05,zoccolo]],false,col);
       T.tri(punto(x-.77,.05,piede-.52),punto(x+.77,.05,piede-.52),punto(x,.05,piede+1.05),zoccolo);
+      if(ZAMPE) ZAMPE.push([v0,T.pos.length/3,-s*f]);      // i vertici di questa zampa e il suo verso nel passo (i cavalli del carro del 274, cavalloPasso più sotto): in diagonale
     });
   });
   tubo(3,[[0,14.4,-7,.89,1.1],[0,12.2,-8.7,1.05,.95],[.42,8.6,-9.6,.94,.71],[.88,5.48,-9.22,.19,.3]],false,crine);
@@ -410,6 +412,22 @@ function cavalloLeggero(T,col){
 var CAV_LEGGERO=false;      // mentre si costruisce il seguito dell'800: il cavallo leggero anche sul PC (70 cavalieri visti da 50 m: con il cavallo delle statue non stavano nel tetto di «media» e restavano pedine)
 function cavalloGeo(col,leg){ var T=new RM.Costruttore(); if(LEGGERA||leg) cavalloLeggero(T,col); else RM.cavalloStatua(T,0,0,0,0,1,col); var g=T.geometria(); g.deleteAttribute('tipo');
   g.setAttribute('fisso',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1),1)); return g; }
+/* Il cavallo col passo (18 dicembre 2026, seconda mano sul trionfo del 274, riserva 1444; l'utente: «I cavalli hanno le zampe ferme»): lo stesso cavallo di cavalloGeo, con l'attributo
+   «oscilla» dello shader dei passanti (js/vita.js) sulle zampe: +1 per l'anteriore destra e la posteriore sinistra, -1 per le altre due (le coppie in diagonale). Le zampe del cavallo
+   delle statue si riconoscono dal centro di ogni pezzo (fuori dall'asse e sotto il corpo), quelle del cavallo leggero le segna cavalloLeggero (ZAMPE). Lo shader gira le gambe
+   attorno a y 0,092: il cavallo è abbassato di AB (13 cm), così il perno cade a 1,05 m, sotto il corpo; chi lo posa lo alza di AB */
+var AB=.013;
+function cavalloPasso(col,N){
+  var T=new RM.Costruttore(), Z=[], os, i, k;
+  if(LEGGERA){ ZAMPE=Z; cavalloLeggero(T,col); ZAMPE=null; }
+  else { var P=Object.create(T); P.geo=function(q,c){ var v0=T.pos.length/3; T.geo.call(this,q,c); var v1=T.pos.length/3, cx=0, cy=0, cz=0, p=T.pos;      // un pezzo: cilindro, giunto o palla
+      for(k=v0;k<v1;k++){ cx+=p[k*3]; cy+=p[k*3+1]; cz+=p[k*3+2]; } cx/=(v1-v0)||1; cy/=(v1-v0)||1; cz/=(v1-v0)||1;
+      if(Math.abs(cx)>.012 && cy<.115) Z.push([v0,v1,-Math.sign(cx*cz)]); return this; };      // una zampa: fuori dall'asse (coda, collo e orecchie stanno sull'asse) e sotto il corpo
+    RM.cavalloStatua(P,0,0,0,0,1,col); }
+  var g=T.geometria(); g.deleteAttribute('tipo'); g.translate(0,-AB,0); var n=g.attributes.position.count;
+  g.setAttribute('fisso',new THREE.Float32BufferAttribute(new Float32Array(n).fill(1),1)); os=new Float32Array(n);
+  Z.forEach(function(r){ for(i=r[0];i<r[1];i++) os[i]=r[2]; });
+  return conPasso(g,os,N); }
 /* La geometria di una persona, in unità della scena (piedi a y=0, sguardo verso +z), dal corpo di js/vita.js. Le parti senza colore proprio (la veste) diventano bianche:
    il colore lo dà l'istanza o emetti(). Le pose: o.chino piega in avanti collo e testa attorno alla base del collo; o.legato porta le due braccia in avanti e verso il centro,
    le mani unite davanti al ventre con un giro di corda; o.collare mette un collare di corda al collo. */
@@ -1043,7 +1061,7 @@ var T274=(function(){      // la via e il raggio sugli edifici, fuori dalla scen
    (a 0,44 della via) e si ferma con Tetrico e Zenobia davanti alla scala del tempio; in mezzo va a passo costante, con due secondi per partire e due per fermarsi.
    Andatura e durata sono uno schema: il tempo è accorciato, circa quindici volte. */
 var M274={ FINE:25, TW:23, S0:.44*T274.LS.lung, S1:T274.LS.lung-2.2, AV:1.2, CAM:[      // AV: di quanto Tetrico e Zenobia stanno davanti al carro; CAM: [tempo, scarto della camera dal punto guardato in x, altezza, z]
-  [0,-6,5,-6],[4.5,-6,5,-6],[8.3,0,7.5,-6],[11.3,3.5,9,-4.5],[12.3,3.5,9,-4.5],[15,0,7.5,-6],[16.4,-3,6.5,-5],[17.5,-3,6,-5],[22.5,-6,5.5,0],[25,-6,5.5,0]],      // 18 dicembre 2026 (riserva 1439): sopra i templi più alta (75-90 m invece di 60) e giri più lenti, perché i tetti non coprano il carro      // il Foro da nord-ovest, i templi sotto il Campidoglio da nord-est (da ovest li coprirebbero i tetti), il clivo da nord-ovest, l'arrivo da ovest
+  [0,-6,5,-6],[4.5,-6,5,-6],[8.3,0,7.5,-5],[9.4,.5,8,-3.5],[11.3,3.5,9,-4.5],[12.3,3.5,9,-4.5],[15,0,7.5,-6],[16.4,-3,6.5,-5],[17.5,-3,7,-5],[22.5,-6,6.5,0],[25,-6,6.5,0]],      // 18 dicembre 2026 (riserva 1439): sopra i templi più alta (75-90 m invece di 60) e giri più lenti, perché i tetti non coprano il carro; seconda mano (riserva 1446): a 9,4 s più vicina sopra di loro, perché l'arco di Tiberio non li copra mentre gli passano accanto, e sul clivo e all'arrivo 10 m più alta, perché sul telefono in piedi la vista giri più piano      // il Foro da nord-ovest, i templi sotto il Campidoglio da nord-est (da ovest li coprirebbero i tetti), il clivo da nord-ovest, l'arrivo da ovest
   s:function(t){ var k=Math.max(0,Math.min(1,t/this.TW)), a=.09, g=k<a?k*k/(2*a*(1-a)):k>1-a?1-(1-k)*(1-k)/(2*a*(1-a)):(k-a/2)/(1-a); return this.S0+(this.S1-this.S0)*g; },
   v:function(t){ return (this.s(t+.05)-this.s(t-.05))/.1; },      // la velocità (unità al secondo): il dondolio solo mentre si cammina
   scarto:function(t){ var C=this.CAM, i=0; while(i<C.length-2 && t>=C[i+1][0]) i++; var a=C[i], b=C[i+1], k=RM.sfuma(a[0],b[0],t); return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]; },
@@ -1099,15 +1117,22 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
   var BC=new RM.Costruttore(), oA=opzioni(C.porpora,null,null,contaP++), CAV_Z=[.28,.46];      // il carro: l'origine al suo centro, a terra; i cavalli davanti, in due file da due (schema)
   BC.scatola(.16,.09,.2,0,.07,0,C.oro).scatola(.02,.1,.1,.09,0,0,C.oro).scatola(.02,.1,.1,-.09,0,0,C.oro);
   oA.f=4; oA.sopra=null; oA.v=null; oA.posa=null; emetti(BC,chiaveP(oA),function(){ return personaGeo(oA); },locale(0,.07,-.02,0).multiply(new THREE.Matrix4().makeScale(1.19,1,1.08)),oA.veste);      // Aureliano seduto sul carro, come prima (seduto, un poco più largo)
+  var nCarro=BC.pos.length/3;      // i vertici del carro e di Aureliano: i cavalli fermi vengono dopo
   for(i=0;i<4;i++) cavaliereVero(BC,((i&1)-.5)*.07,CAV_Z[i>>1],0,0,C.bianco,C.bianco,true);
   var carroM=BC.maglia(RM.matPietra()); carroM.rotation.order='YXZ'; g.add(carroM);
+  /* i cavalli col passo (riserva 1444): i quattro cavalli in una maglia a istanze figlia del carro (si inclina con lui), col materiale dei passanti; a ogni gradino salvo «bassa»
+     il carro si disegna senza i suoi cavalli fermi (drawRange), in «bassa» il contrario. La fase è la stessa per i due di una coppia, mezza falcata fra le due coppie: schema */
+  var cavV=null;
+  if(RM.figureVive){ cavV=new THREE.InstancedMesh(cavalloPasso(C.bianco,4),RM.figureVive.mat(),4); cavV.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(12).fill(1),3);
+    for(i=0;i<4;i++){ metti(cavV,i,((i&1)-.5)*.07,AB,CAV_Z[i>>1],0); cavV.geometry.attributes.fase.setX(i,(i>>1)*1.6+(i&1)*.15); }
+    cavV.frustumCulled=false; cavV.castShadow=false; cavV.receiveShadow=true; cavV.visible=false; carroM.add(cavV); cavV.geometry.addEventListener('dispose',function(){ cavV.dispose(); }); }
   var BP=new RM.Costruttore(), PASSO=!!(RM.figureVive&&RM.figuraGeo), pT=inPrimo(BP,.08,0,0,LG.bruno,0,null,'tetrico',PASSO), pZ=inPrimo(BP,-.08,0,0,LG.crema,0,'donna','zenobia',PASSO);      // Tetrico a destra e Zenobia a sinistra di chi marcia, come prima (Eutropio: davanti al carro; le vesti non sono dette)
   var coppiaM=BP.maglia(RM.matPietra()); g.add(coppiaM);
   /* il passo (18 dicembre 2026, riserva 1437): Tetrico e Zenobia anche in una maglia con lo shader dei passanti (coppiaV, le stesse due figure), accesa a ogni gradino salvo «bassa»,
      dove quel materiale non si compila; in «bassa» resta coppiaM, ferma. Zenobia ha il passo in controfase */
   var coppiaV=null;
   if(PASSO){ var gC=new THREE.BufferGeometry(), At={position:[],normal:[],color:[],fisso:[],oscilla:[]};
-    [[pT,.08,1],[pZ,-.08,-1]].forEach(function(u){ var q=u[0].g, os=gambeDi(u[0].o,q.attributes.position.count), a; q.translate(u[1],0,0);
+    [[pT,.08,1,[1,-1]],[pZ,-.08,-1,[1]]].forEach(function(u){ var q=u[0].g, os=gambeDi(u[0].o,q.attributes.position.count,u[3]), a; q.translate(u[1],0,0);      // le braccia, seconda mano, riserva 1445: Eutropio non dice catene, che sono della Storia Augusta e non le mostriamo; le mani sono libere e oscillano col passo, di Zenobia solo la destra, perché la sinistra è piegata dalla posa di inPrimo
       for(a in At) if(a!=='oscilla') Array.prototype.push.apply(At[a],q.attributes[a].array); for(a=0;a<os.length;a++) At.oscilla.push(os[a]*u[2]); q.dispose(); });
     (function(){ var n=At.oscilla.length, i, k, o3=[0,2,1];      // a due facce, come il materiale di prima (matPietra): lo shader dei passanti ne ha una sola, e la palla di Zenobia, girata all'interno, si vedeva rovesciata
       for(i=0;i<n;i+=3) for(k=0;k<3;k++){ var v=i+o3[k]; At.position.push(At.position[v*3],At.position[v*3+1],At.position[v*3+2]); At.normal.push(-At.normal[v*3],-At.normal[v*3+1],-At.normal[v*3+2]); At.color.push(At.color[v*3],At.color[v*3+1],At.color[v*3+2]); At.fisso.push(At.fisso[v]); At.oscilla.push(At.oscilla[v]); } })();
@@ -1133,21 +1158,32 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
   /* la macchia d'appoggio (18 dicembre 2026, riserva 1428; l'utente: «Chi marcia non fa ombra a terra»): come nell'800, una macchia scura e morbida sotto i piedi, ferma con chi cammina
      (matAppoggio: lo stesso materiale, nessun programma nuovo). Per i soldati è una maglia figlia sulle stesse matrici (appoggioIstanze); sotto carro e cavalli e sotto Tetrico e Zenobia
      una maglia figlia del loro gruppo, che col carro si inclina con la salita. Misure delle macchie: schema */
-  function macchie(L){ var Pm=[], Um=[]; L.forEach(function(q){ var a=geoAppoggio(q[2],q[3]).toNonIndexed(); a.translate(q[0],0,q[1]); Array.prototype.push.apply(Pm,a.attributes.position.array); Array.prototype.push.apply(Um,a.attributes.uv.array); a.dispose(); });
-    var b=new THREE.BufferGeometry(); b.setAttribute('position',new THREE.Float32BufferAttribute(Pm,3)); b.setAttribute('uv',new THREE.Float32BufferAttribute(Um,2)); var m=new THREE.Mesh(b,matAppoggio()); m.castShadow=m.receiveShadow=false; m.renderOrder=1; return m; }
-  carroM.add(macchie([[0,0,.06,.09],[0,CAV_Z[0],.065,.11],[0,CAV_Z[1],.065,.11]])); var coppiaO=macchie([[.08,0,.028,.028],[-.08,0,.028,.028]]); g.add(coppiaO);      // il carro, le due coppie di cavalli; Tetrico e Zenobia (a parte: le loro figure sono due maglie, coppiaM e coppiaV)
-  marcia.forEach(function(m){ appoggioIstanze(m,.028,.028); });      // i soldati
+  /* seconda mano (18 dicembre 2026, mattina, riserva 1443; l'utente: «La macchia a terra si vede poco»): la macchia di prima era tonda e chiara (scuriva lo 0,2% dell'immagine dalla camera
+     della sequenza). Ora è una maglia a istanze sola per tutti (440 soldati, il carro, le due coppie di cavalli, Tetrico e Zenobia: OMBRE), con matrici sue scritte in posa: un tondo
+     sotto i piedi e un'ombra lunga 2 m verso il lato opposto al sole (il verso viene dalla luce del sole della scena, letto qui una volta), stesa sulla pendenza della via
+     (la quota per corsia, HL). L'ombra vera di un uomo alto 1,75 m con questo sole sarebbe lunga circa 3,4 m: la teniamo più corta perché sul clivo non esca dalla via (schema) */
+  var luceS=null; RM.scene.traverse(function(o){ if(!luceS && o.isDirectionalLight && o.castShadow) luceS=o; });
+  var SX=.963, SZ=.268; if(luceS){ var lx=luceS.target.position.x-luceS.position.x, lz=luceS.target.position.z-luceS.position.z, ll=Math.hypot(lx,lz); if(ll>1e-6){ SX=lx/ll; SZ=lz/ll; } }      // il verso dell'ombra: dal sole verso il suo bersaglio, in piano
+  var gO=(function(){ var Pm=[], Um=[]; [[0,.032,.032],[.07,.11,.03]].forEach(function(q){ var a=geoAppoggio(q[1],q[2]).toNonIndexed(); a.translate(q[0],0,0); Array.prototype.push.apply(Pm,a.attributes.position.array); Array.prototype.push.apply(Um,a.attributes.uv.array); a.dispose(); });
+    var b=new THREE.BufferGeometry(); b.setAttribute('position',new THREE.Float32BufferAttribute(Pm,3)); b.setAttribute('uv',new THREE.Float32BufferAttribute(Um,2)); return b; })();      // x locale: il verso dell'ombra
+  var OMBRE=new THREE.InstancedMesh(gO,matAppoggio(),445); OMBRE.instanceMatrix.setUsage(THREE.DynamicDrawUsage); OMBRE.frustumCulled=false; OMBRE.castShadow=OMBRE.receiveShadow=false; OMBRE.renderOrder=1; g.add(OMBRE); gO.addEventListener('dispose',function(){ OMBRE.dispose(); });
+  function ombraA(k,x,y,z,ry,gr,sc){ var a=OMBRE.instanceMatrix.array, o=k*16, ux=Math.sin(ry), uz=Math.cos(ry);      // k: 0-439 i soldati, 440 il carro, 441-442 i cavalli, 443 Tetrico, 444 Zenobia; gr: la pendenza lungo la via
+    a[o]=SX*sc; a[o+1]=gr*(SX*ux+SZ*uz)*sc; a[o+2]=SZ*sc; a[o+3]=0; a[o+4]=0; a[o+5]=1; a[o+6]=0; a[o+7]=0; a[o+8]=-SZ*sc; a[o+9]=gr*(-SZ*ux+SX*uz)*sc; a[o+10]=SX*sc; a[o+11]=0; a[o+12]=x; a[o+13]=y; a[o+14]=z; a[o+15]=1; }
+  function pend(j,c){ var j1=Math.min(LS.n,j+1); return j1>j?(HL[c][j1]-HL[c][j])/((LS.S[j1]-LS.S[j])||.1):0; }
   var capi={aureliano:[0,0,0], tetrico:[0,0,0], zenobia:[0,0,0]};      // i cartellini seguono le figure (CAPI, più sotto)
   function su(a,p,y){ a[0]=p.x; a[1]=y; a[2]=p.z; }
   function posa(t){
     var sC=M274.s(t), vv=M274.v(t), cam=Math.min(1,vv/1.5), pc0=lungo(sC,0), ph=lungo(sC+.37,0), yc=quota(pc0,4), yh=quota(ph,4), dx=ph.x-pc0.x, dz=ph.z-pc0.z;
     carroM.position.set(pc0.x,yc,pc0.z); carroM.rotation.set(-Math.atan2(yh-yc,Math.hypot(dx,dz)),Math.atan2(dx,dz),0); su(capi.aureliano,pc0,yc+.07);      // gira sulla corda carro-cavalli, si inclina con la salita
+    if(cavV){ var cvv=RM.q!==0, amc=cavV.geometry.attributes.moto; cavV.visible=cvv; carroM.geometry.drawRange.count=cvv?nCarro:Infinity; for(var ci4=0;ci4<4;ci4++) amc.setX(ci4,.55*cam); amc.needsUpdate=true; }      // i cavalli col passo (riserva 1444): zampe di ±13° al più
     var pt=lungo(sC+M274.AV,0), yt=quota(pt,4), vivo=!!coppiaV&&RM.q!==0; coppiaM.visible=!vivo; coppiaM.position.set(pt.x,yt+(vivo?0:.0025*cam*Math.abs(Math.sin(t*6.6))),pt.z); coppiaM.rotation.y=pt.ry;
-    coppiaO.position.set(pt.x,yt,pt.z); coppiaO.rotation.y=pt.ry;      // le loro macchie
+    var gr4=pend(pt.j,4); ombraA(443,lungo(sC+M274.AV,-.08).x,yt,lungo(sC+M274.AV,-.08).z,pt.ry,gr4,1); ombraA(444,lungo(sC+M274.AV,.08).x,yt,lungo(sC+M274.AV,.08).z,pt.ry,gr4,1);      // le loro macchie (Tetrico a destra, Zenobia a sinistra)
+    ombraA(440,pc0.x,yc,pc0.z,pc0.ry,pend(pc0.j,4),2.2); for(var cv=0;cv<2;cv++){ var pcv=lungo(sC+CAV_Z[cv],0); ombraA(441+cv,pcv.x,quota(pcv,4),pcv.z,pcv.ry,pend(pcv.j,4),2.2); }      // il carro e le due coppie di cavalli
     if(coppiaV){ coppiaV.visible=vivo; coppiaV.position.set(pt.x,yt,pt.z); coppiaV.rotation.y=pt.ry; var am=coppiaV.geometry.attributes.moto; am.setX(0,.8*cam); am.needsUpdate=true; }      // col passo (riserva 1437): su e giù lo fa lo shader
     su(capi.tetrico,lungo(sC+M274.AV,-.08),yt); su(capi.zenobia,lungo(sC+M274.AV,.08),yt);
     marcia.forEach(function(m){ var gd=m.userData.gd; m.userData.vivo=!!(gd && gd.visible && gd.geometry.attributes.moto) | pedinaGiusta(m); });      // col passo: le persone, e le pedine salvo in «bassa»
-    SOLD.forEach(function(q){ var p=corsia(sC+q.ds,q.c), vq=q.m.userData.vivo, j; metti(q.m,q.k,p.x,quota(p,q.c)+(vq?0:.003*cam*Math.abs(Math.sin(t*6.6+q.fa))),p.z,p.ry); for(j=0;j<q.mo.length;j++) q.mo[j].setX(q.k,.85*cam); });      // ferme: su e giù di 3 cm, due volte al secondo; col passo: le gambe e il su e giù nello shader (fase per fila, più sopra)
+    SOLD.forEach(function(q,k){ var p=corsia(sC+q.ds,q.c), vq=q.m.userData.vivo, j, yq=quota(p,q.c); metti(q.m,q.k,p.x,yq+(vq?0:.003*cam*Math.abs(Math.sin(t*6.6+q.fa))),p.z,p.ry); for(j=0;j<q.mo.length;j++) q.mo[j].setX(q.k,.85*cam); ombraA(k,p.x,yq,p.z,p.ry,pend(p.j,q.c),1); });      // ferme: su e giù di 3 cm, due volte al secondo; col passo: le gambe e il su e giù nello shader (fase per fila, più sopra)
+    OMBRE.instanceMatrix.needsUpdate=true;      // le macchie e le ombre di tutti (riserva 1443)
     marcia.forEach(function(m){ m.instanceMatrix.needsUpdate=true; var gd=m.userData.gd, pp=m.userData.passoP; if(gd && gd.geometry.attributes.moto) gd.geometry.attributes.moto.needsUpdate=true; if(pp) pp.vivo.attributes.moto.needsUpdate=true; }); }
   function pedinaGiusta(m){ var p=m.userData.passoP; if(!p) return 0; var vivo=RM.q!==0, gv=vivo?p.vivo:p.fermo;      // in «bassa» lo shader dei passanti non si compila: lì la pedina ferma di prima, col suo materiale e senza colore per istanza
     if(m.geometry!==gv){ gv.drawRange.start=m.geometry.drawRange.start; gv.drawRange.count=m.geometry.drawRange.count; m.geometry=gv; m.material=vivo?p.matV:p.matF; m.instanceColor=vivo?p.col:null; }
