@@ -6338,7 +6338,8 @@ var M=[
  {id:'necropolitrionfale', nome:'Necropoli della via Trionfale', etichetta:'Necropoli', x:-243, z:-146.5, ry:0, tardi:true, raggioFisso:3.6, zone:[], fa:function(B){ necropoliTrionfale(B); }},     // giro del Vaticano (14 dicembre 2026): Santa Rosa e Autoparco (necropoliTrionfale, più in alto); dal 15 dicembre 2026 (riserva 1368) il raggio fisso è quello di prima dei nuclei nuovi, perché verde, macerie, volo e distanza del nome restino come erano; nessuna zona: lì non ci sono case né vie, e RM.h e la firma delle case a filo non cambiano. Dopo di lei c'era la voce sepolcricirco (i 12 sepolcri della metà sud del circo), tolta il 15 dicembre 2026 (riserva 1353: nel 235 erano già sepolti dall'interro, Liverani 2025)
  {id:'muroolitorio', x:-43.9, z:15.6, ry:-1.3354, come:'olitorio', zone:[], fa:function(B){ muroOlitorio(B); }},      // 17 dicembre 2026 (Foro Olitorio in piano): il muro di sostegno fra il piano del foro e il Campidoglio (muroOlitorio e MURO_OL, prima di RM.posa); nel riferimento dei templi e girata come il piano (ry di MURO_OL); senza nome: un clic apre la scheda dei templi (RM.cliccabili)
  {id:'vicoiugario', nome:'Taberne del vico Iugario', etichetta:'Taberne del vico Iugario', x:-25, z:12, ry:0, zone:[], fa:function(B){ vicoIugario(B); }},      // 17 dicembre 2026 (Campidoglio 3): muro di sostruzione, taberne e rupe sul fianco sud del Campidoglio (vicoIugario, prima di RM.posa); nessuna zona: il terreno non cambia
- {id:'insulaaracoeli', nome:'Insula dell’Aracoeli', etichetta:'Insula dell’Aracoeli', x:-24.25, z:-18.145, ry:0, zone:[], fa:function(B){ insulaAracoeli(B); }}      // 17 dicembre 2026 (Campidoglio 3): i due caseggiati e il cortile (insulaAracoeli); prima era una scatola di 14 x 15 x 11 m dentro la voce campidoglio, la cui zona resta com'era
+ {id:'insulaaracoeli', nome:'Insula dell’Aracoeli', etichetta:'Insula dell’Aracoeli', x:-24.25, z:-18.145, ry:0, zone:[], fa:function(B){ insulaAracoeli(B); }},      // 17 dicembre 2026 (Campidoglio 3): i due caseggiati e il cortile (insulaAracoeli); prima era una scatola di 14 x 15 x 11 m dentro la voce campidoglio, la cui zona resta com'era
+ {id:'castoriflaminio', nome:'Tempio dei Castori in Circo', etichetta:'Castori in Circo', x:-74.61, z:1.51, ry:2.845, zone:[[0,0,[1.25,1.3],.3,0,'tiene']], fa:function(B){ tempioCastori(B); }}      // 18 dicembre 2026 (piazza del circo Flaminio): tempioCastori, prima di RM.posa; la zona tiene lontane case e vicoli e non spiana il terreno ('tiene'): il terreno del modello qui non si tocca
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -7191,6 +7192,35 @@ function insulaAracoeli(B){
     if(IA_INTERRO){ var xs=-H2+.01; while(xs<H2-.2 && Math.max(hl(xs+LM,-1.88),hl(xs+LM,-1.22))>yC+.03) xs+=.05; B.scatola(H2-.01-xs,.16,.66,(xs+H2-.01)/2,yC-.01,-1.55,P.terra); } });      // la terra del cortile, 1,5 m sopra il piano, solo dove il suolo disegnato non è già più alto      // dal 425 il cortile interrato (fase VI)
   });
 }
+/* Il tempio dei Castori nel circo Flaminio (18 dicembre 2026; fascicolo src/testi/dossier/fori-e-riva-tevere.md, sezioni 13.1, 13.4 e 13.7; voce castoriflaminio in fondo a M).
+   LETTO: LTUR I pp. 245-246 (Coarelli): pianta trasversale, «orientato a N», ingresso sul lato lungo, pronao tetrastilo, «dimensioni approssimative m. 24.56 per 25.68», come il
+   tempio di Veiove; le due statue dei Dioscuri (5,50 e 5,80 m) sulle due basi davanti all'edificio; San Tommaso ai Cenci «dovrebbe sovrapporsi al pronao» (LTUR, Circus Flaminius).
+   GUARDATO: il frammento di pianta marmorea di via Anicia (fotografia, Commons): cella larga e bassa, più larga del pronao; gradini su tutta la larghezza del pronao; sei cerchi di
+   colonna sulla fronte e tre per lato (angolo compreso). LE FONTI DIVERGONO sul numero delle colonne della fronte: quattro per il LTUR, sei contate sul frammento; qui sei (con un
+   pronao di 15 m quattro colonne starebbero a 5 m l'una dall'altra). MISURA NOSTRA: centro (-74,61; 1,51) e verso dai muri di San Tommaso ai Cenci (OpenStreetMap: il lato lungo
+   della chiesa è la fronte, che guarda a 17° a est del nord: ry 2,845); il verso «parallelo al circo» (28°) non è seguito. Proporzioni dalla fotografia (debole): cella larga
+   24,56 m e profonda 14, pronao largo 15 e profondo 9, gradini 2,2 m davanti alla fila delle colonne. SCHEMA NOSTRO, detto in scheda: altezze (podio 3 m, colonne 8,5 m), ordine,
+   tetti (la cella col colmo lungo la sua larghezza, il pronao col suo frontone), porta, misura delle due basi, che sono nude: le statue non si disegnano (la forma non è letta).
+   Coordinate della voce: x lungo la fronte, z verso la fronte (+z), come B.tempio. */
+function tempioCastori(B){
+  var hs=suSuolo(-74.61,1.51,2.845), hp=.3, h=.85, r=.055, W=1.228, WP=.75, ZR=-1.29, ZC=.11, ZF=1.0, ZP=1.06, ZS=1.28, MAR=P.marmo, TRA=P.travertino;      // ZR retro, ZC fronte della cella (il podio), ZF fila delle colonne della fronte, ZP fronte del podio del pronao, ZS piede dei gradini
+  var zc=(ZR+ZC)/2, cw=2*W-.14, cd=ZC-ZR-.14, cf=ZC-.07;      // la cella: muri 70 cm dentro l'orlo del podio; cf la sua faccia davanti
+  function zoccolo(x0,x1,z0,z1,lati){ var C4=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]], g=C4.map(function(q){ return Math.min(hp-.02,hs(q[0],q[1])-.06); });      // il podio coi quattro spigoli che scendono ciascuno fino al suolo che ha sotto (il terreno qui scende di 2 m da nord a sud: con il fondo in piano un capo restava sepolto di 1,7 m)
+    for(var k=0;k<4;k++){ if(lati.indexOf(k)<0) continue; var a=C4[k], b=C4[(k+1)%4]; B.quad([a[0],g[k],a[1]],[a[0],hp,a[1]],[b[0],hp,b[1]],[b[0],g[(k+1)%4],b[1]],TRA); }      // lati: 0 retro, 1 fianco est, 2 fronte, 3 fianco ovest (verso di giro: le facce guardano fuori)
+    B.quad([x0,hp,z0],[x0,hp,z1],[x1,hp,z1],[x1,hp,z0],TRA); }      // il piano
+  zoccolo(-W,W,ZR,ZC,[0,1,2,3]); zoccolo(-WP,WP,ZC,ZP,[1,3]);      // podio della cella e podio del pronao (la fronte del pronao è sotto i gradini)
+  var yS=Math.min(hs(-WP,ZS),hs(WP,ZS),hs(-WP,ZP),hs(WP,ZP))-.03, gS=Math.max(hs(-WP,ZS+.03),hs(0,ZS+.03),hs(WP,ZS+.03));      // yS: il fondo dello zoccolo dei gradini, al suolo più basso sotto di loro; gS: il suolo più alto davanti al primo gradino
+  B.dentro(0,yS,0,0,function(B){ B.gradinata(WP,hp-yS,ZP,ZS,TRA,null,Math.min(hp-yS-.06,gS-yS+.01)); });      // gradini su tutta la larghezza del pronao (frammento di via Anicia); il primo parte 10 cm sopra il suolo più alto davanti, sotto c'è lo zoccolo
+  B.scatola(cw,h-.004,cd,0,hp,zc,MAR);      // la cella (4 mm più bassa della trabeazione, come in B.tempio)
+  B.vano(0,hp,cf+.02,1,0,.3,h*.72,true);      // la porta, nel mezzo del lato lungo
+  B.colonne(-WP+r,ZF-r,WP-r,ZF-r,6,h,r,hp);      // sei colonne sulla fronte
+  [-1,1].forEach(function(q){ var x=q*(WP-r), zm=(ZF-r+cf+.1)/2; B.colonne(x,zm,x,cf+.1,2,h,r,hp); });      // tre per lato con quella d'angolo: le altre due
+  B.scatola(cw,.216,.1,0,hp+h,cf-.05,MAR).scatola(cw,.216,.1,0,hp+h,ZR+.12,MAR).scatola(.1,.216,cd-.2,-cw/2+.05,hp+h,zc,MAR).scatola(.1,.216,cd-.2,cw/2-.05,hp+h,zc,MAR);      // la trabeazione attorno alla cella: quattro travi, non una lastra (quando il tetto lasciato cade si vede la cella scoperta)
+  B.scatola(2*WP,.22,ZF-cf,0,hp+h,(ZF+cf)/2,MAR);      // trabeazione e soffitto del pronao
+  B.falde(2*W+.1,.3,ZC-ZR+.1,0,hp+h+.22,zc,P.coppi,0,MAR);      // il tetto della cella, col colmo lungo la sua larghezza (pianta trasversale)
+  B.falde(ZF+.05+.4,.2,2*WP+.1,0,hp+h+.22,(ZF+.05-.4)/2,P.coppi,Math.PI/2,MAR);      // il tetto del pronao col suo frontone: entra nel tetto della cella fino a z -0,4, dove questo è già più alto del colmo del pronao
+  [-1,1].forEach(function(q){ var x=q*(WP+.17), z=ZP+.06, yb=Math.min(hs(x-.15,z),hs(x+.15,z),hs(x,z-.11),hs(x,z+.11))-.03; B.scatola(.3,.21+hs(x,z)-yb,.22,x,yb,z,TRA); });      // le due basi dei Dioscuri ai lati dei gradini, nude (misura nostra: 3 x 2,2 m, alte 2,1 m sul suolo)
+}
 RM.posa();
 var perId={};
 /* Il piano di un complesso (4 dicembre 2026): le facce orizzontali del complesso, in coordinate del mondo e per cella di 1 unità; dice se un punto (X, Z) alla quota y
@@ -7229,7 +7259,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   emilia:'giro', emiliarovina:'giro', giove:'scala', palatino:null, domusflavia:'giro', domusaugustana:'giro', apollopalatino:'scala', settizodio:null, magnamater:'scala',
   tiberiana:'giro', pantheon:'scala', odeon:'giro', domiziano:'giro', traiano:null, tito:'scala', caracalla:'giro', diocleziano:'giro', massenzio:'scala', colossocostantino:null,
   venere:'scala', arcotito:'giro', santamarianova:'scala', adriano:null, augusto:null, pompeo:'giro', marcello:'giro', apollo:'scala', bellona:'scala', laterano:'x+',
-  patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null, necropolitrionfale:null, vicoiugario:null, insulaaracoeli:null,
+  patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null, necropolitrionfale:null, vicoiugario:null, insulaaracoeli:null, castoriflaminio:'scala',
   sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.739,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
   paolo:'x+', paolocostantino:'x+', sabina:[[2.77,1.29],[2.77,-1.29]], mariamaggiore:'x+',      // sabina (giro «Basiliche cristiane»): le porte del nartece sui lati corti, nord e sud (Krautheimer), in coordinate della geometria scalata (0,62)
  stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',
