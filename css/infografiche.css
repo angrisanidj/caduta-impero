@@ -153,6 +153,7 @@
 .ig-mura-fondo.vis{opacity:1}
 .ig-leg-mura{font-family:var(--serif);font-style:italic;font-size:13.5px;fill:#6E5A40;opacity:0;transition:opacity .7s}
 .ig-leg-mura.vis{opacity:1}
+.ig-roma .ig-leg-mura,.ig-roma .ig-leg-tevere{paint-order:stroke;stroke:#fcf8ed;stroke-width:2.6px;stroke-linejoin:round;font-weight:500}
 .ig-leg-tevere{font-family:var(--serif);font-style:italic;font-size:13.5px;fill:#4A6F7E}
 .ig-leg{font-family:var(--ui);font-size:12px;fill:var(--muted,#5F554B)}
 .ig-leg-dove{font-style:italic}
@@ -265,6 +266,8 @@
 .ig-n.via{opacity:0;transform:translateY(6px)}
 .ig-r{opacity:0;transition:opacity 1.2s ease .6s}
 .ig-r.via{opacity:1}
+.ig-conto-mare .ig-k-lab,.ig-conto-mare .ig-k-prima{fill:#fff9e9;paint-order:stroke;stroke:#244858;stroke-width:2px;stroke-linejoin:round}
+.ig-conto-mare .ig-k-prima{font-size:16px}
 .ig-k-leg{font-family:var(--ui);font-size:12px;fill:#E7DDCB}
 .ig-fermo .ig-fila,.ig-fermo .ig-scintilla{animation:none}
 @media (prefers-reduced-motion:reduce){.ig-fila,.ig-scintilla{animation:none}}
@@ -285,6 +288,17 @@
 .ig-mini-luce.vis{opacity:1;transition:opacity .25s ease .5s}
 .ig-regno{font-family:var(--ui);font-weight:700;fill:#fff;paint-order:stroke;stroke:rgba(34,28,24,.66);stroke-linejoin:round;opacity:0;transition:opacity .6s ease}
 .ig-regni-f.vis .ig-regno{opacity:1}
+.ig-governo .ig-regno{stroke:#30241edb;transition-duration:.36s}
+.ig-governo .ig-carta .m-mini-citta-nome{fill:#37241e;stroke:#fff8e6;paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
+.ig-governo .ig-pannello .ig-p-anno{color:var(--porpora)}
+.ig-governo .ig-pannello:not(.sopra) .ig-legenda{border-top:1px solid #cfbea5;padding-top:8px;flex-shrink:0}
+.ig-governo .ig-pannello:not(.sotto):not(.sopra){justify-content:center;overflow-y:auto;justify-content:safe center}
+.ig-governo .ig-pannello:not(.sotto) .ig-legenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ig-governo .ig-chip{align-items:flex-start}
+.ig-governo .ig-chip i{flex:none}
+.ig-governo .ig-q figcaption{border-top:2px solid #b8955a;padding-top:5px}
+.ig-governo .ig-q figcaption b{font-size:21px}
+.ig-governo .ig-quattro.vis .ig-q{transition-duration:.4s}
 .ig-regni-f:not(.vis) .ig-regno{transition-delay:0s!important}
 .ig-pannello{display:flex;flex-direction:column;gap:10px;overflow:hidden;opacity:0;transition:opacity .7s ease}
 .ig-pannello.vis{opacity:1}
@@ -934,6 +948,10 @@
 .ig-ad-punta-a{fill:none;stroke:#F1D99A;stroke-width:1.6;stroke-linecap:round}
 .ig-ad-alone{fill:rgba(231,198,224,.12);stroke:#E7C6E0;stroke-width:1.5;stroke-dasharray:4 3;opacity:0;transition:opacity .5s}.ig-ad-alone.vis{opacity:1}
 .ig-ad-valente .ig-gu-c{fill:#5E2450;stroke:#E7C6E0;stroke-width:2.4;paint-order:stroke;stroke-linejoin:round}.ig-ad-valente .ig-gu-mant{fill:#B04A9A}
+.ig-ad-porto .ig-ad-c-et{fill:#fff0dd;paint-order:stroke;stroke:#391b15;stroke-width:3px;stroke-linejoin:round}
+.ig-ad-porto .ig-gu:not(.porpora) .ig-gu-c{fill:#edcf98}
+.ig-ad-porto .ig-gu-braccio{stroke:#f6d79e;stroke-width:9}
+.ig-ad-porto .ig-ad-valente .ig-gu.porpora .ig-gu-c{fill:#922949;stroke:#ffe2db;stroke-width:3}
 .ig-ad-porto{opacity:0;transition:opacity .4s}.ig-ad-porto.vis{opacity:1}
 .ig-ad-perso .ig-gu-c,.ig-ad-perso .ig-gu-mant{fill:none;stroke:rgba(241,217,154,.75);stroke-width:1.2;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
 .ig-gu-torque{fill:none;stroke:#C9A04A;stroke-width:2.4;stroke-linecap:round}
@@ -1138,6 +1156,11 @@
 .ig-sc-fondo{fill:rgba(255,253,248,.88);stroke:rgba(34,28,24,.1);filter:drop-shadow(0 8px 18px rgba(34,28,24,.12))}
 .ig-sc-scheda.ora .ig-sc-fondo{stroke:var(--c);stroke-width:1.4}
 .ig-sc-filo{fill:var(--c)}
+.ig-sc-scheda .ig-sc-anno,.ig-sc-scheda.verticale .ig-sc-chi{fill:#fffdf6}
+.ig-sc-scheda.verticale .ig-sc-giorno{fill:#fff2cf}
+.ig-sc-scheda .ig-sc-mura{stroke:var(--c);fill:var(--c);fill-opacity:.13}
+.ig-sc-scheda .ig-sc-fine-t{font-weight:600}
+.ig-sc-scheda .ig-sc-fondo{filter:none;fill:#fffdf6}
 .ig-sc-anno{font-family:var(--cap);font-weight:700;fill:var(--c);font-variant-numeric:tabular-nums}
 .ig-sc-chi{font-family:var(--ui);font-size:13px;font-weight:700;fill:#2b231d}
 .ig-sc-giorno{font-family:var(--serif);font-style:italic;font-size:13.5px;fill:#5F554B}
@@ -1726,6 +1749,8 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-ci-mura{fill:rgba(251,246,234,.18)}
 .ig-ci-corteo{opacity:0;transition:opacity .5s}
 .ig-ci-corteo.vis{opacity:1}
+.ig-cielo .ig-ci-corteo .ig-ci-guida{stroke:#4d4136;stroke-width:1;opacity:.82}
+.ig-cielo .ig-ci-corteo .ig-ci-nome{stroke:#fcf7e9;stroke-width:3.5px;stroke-linejoin:round}
 .ig-ci-corteo path{fill:none;stroke:#7A1F2B;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 0}
 .ig-ci-corteo-p{fill:#FFF8EA;stroke:#7A1F2B;stroke-width:1.5}
 .ig-ci-zona{fill:#7A1F2B;fill-opacity:.13;stroke:#7A1F2B;stroke-width:1.2;stroke-dasharray:2.5 2}.ig-ci-guida{stroke:#7A1F2B;stroke-width:.8;opacity:.7}.ig-ci-chiesa{font-size:11.5px}.ig-ci-chiesa.ind{font-weight:400;font-style:italic;fill:#5b4f45}
@@ -1819,3 +1844,142 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-pt-fin .ig-m-testata{fill:#6A4A12}
 .ig-partiti .ig-p-sch-k{fill:#5F554B}      /* sul telefono, sul fondo del palco, il grigio delle chiavi dava 3,26 a 1 */      /* sul fondo del palco l'oro della testata dava 4,41 a 1 */
 @media (prefers-reduced-motion:reduce){ .ig-pt-cas,.ig-pt-riga,.ig-pt-richiamo{transition:none} }
+
+/* Le venti tavole. La testata usa il segno già presente nell'invito.
+   La scala di apertura resta quella con cui sono misurati i testi. */
+.ig-finestra{
+  --ig-roma:#962f32;--ig-popoli:#74502d;--ig-chiesa:#684977;
+  --ig-acqua:#377d94;--ig-fuoco:#d5531d;--ig-dubbio:#94631d;
+  --ig-vino:#521622;--ig-oro:#f4d492;--ig-riga:#d9cebb;
+  --ink:#251f1b;--porpora:#801e32;--oro-t:#76531c;--muted:#564d45;
+  background:#fcfaf5;border-radius:12px;line-height:1.35}
+.ig-finestra::backdrop{background:rgba(22,13,16,.79)}
+
+.ig-corpo{padding-top:0}
+.ig-testa{align-items:center;margin:0 -22px 12px;padding:10px 22px;gap:14px;
+  background:linear-gradient(112deg,#45121d,#721d2b 62%,#511420);color:#fffaf0;
+  box-shadow:inset 0 -2px #c59c5b;border:0}
+.ig-sigillo{flex:none;color:var(--ig-oro);width:48px;display:grid;align-items:center;
+  border-right:1px solid #e6bc785c;padding-right:12px}
+.ig-sigillo svg{width:100%;display:block}
+.ig-testa .ig-occhiello{color:var(--ig-oro);font-size:11px;letter-spacing:.13em;line-height:1.3}
+.ig-testa .ig-titolo{color:inherit;font-size:23px;line-height:1.15;letter-spacing:.008em;text-wrap:balance}
+.ig-testa .ig-chiudi{margin:0 -6px 0 0;color:#fffaf0;border:1px solid #fff4dc59}
+.ig-testa .ig-chiudi:hover{background:#ffffff21}
+.ig-finestra .ig-palco{border-radius:6px}
+.ig-copertina,.ig-copertina.via{transition:opacity .32s ease,visibility 0s .32s;transform:none}
+.ig-copertina.gira>*{animation-duration:.46s}
+.ig-copertina.gira>.ig-cop-sotto{animation-delay:.19s}
+.ig-copertina.gira>.ig-cop-filo{animation-delay:.12s}
+.ig-frase{margin:12px 0 6px;padding:2px 6px 2px 15px;border-left:3px solid #b98f49;
+  font-size:21px;line-height:1.28;min-height:2.8em;gap:16px}
+.ig-frase-anno{font-size:16px;line-height:1.22;max-width:31%;text-wrap:balance}
+.ig-frase-testo{min-width:0;text-wrap:pretty}
+.ig-frase.entra .ig-frase-anno,.ig-frase.entra .ig-frase-testo{animation:ig-battuta .28s ease-out both}
+@keyframes ig-battuta{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ig-comandi{gap:7px;row-gap:0;padding:0 0 10px}
+.ig-b{border-color:var(--ig-riga);color:var(--ig-vino);background:#fffefb}
+.ig-b.ig-b-testo{border-radius:7px;font-size:13px;font-weight:650}
+.ig-b.ig-b-play{background:var(--porpora);color:white;border-color:transparent;box-shadow:none}
+.ig-b:not(.ig-b-play):hover{background:#f2ecdf}
+.ig-scorri{height:54px;margin-bottom:-10px}
+.ig-tacche{top:31px}
+.ig-tacca::before{height:6px;background:#a59177}
+.ig-tacca.passata::before{background:var(--porpora)}
+.ig-tacca[aria-current]::before{width:7px;height:7px;top:0;left:9.5px;border-radius:50%;background:var(--porpora)}
+.ig-fonte{padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--ig-riga);font-size:13px;
+  line-height:1.46;overflow-wrap:anywhere;letter-spacing:normal}
+.ig-fonte b{color:var(--porpora);font-weight:700}
+.ig-da{padding:5px 10px;min-height:34px;border-radius:5px;font-size:13px;line-height:1.18}
+.ig-elenco b{color:var(--porpora)}
+.ig-finestra.ig-fermo[open],.ig-fermo *,.ig-fermo *::before,.ig-fermo *::after{animation:none!important;transition:none!important}
+.ig-finestra.in-pausa .ig-palco *{animation-play-state:paused}
+.ig-finestra.in-pausa .ig-copertina.gira>*{animation:none}
+.ig-finestra.in-pausa .ig-palco .ig-copertina *{animation-play-state:running}
+.ig-finestra .ig-testa button:focus-visible{outline-color:var(--ig-oro)}
+/* Le tinte di categoria lasciano distinti i singoli regni e le chiavi della carta. */
+.ig-v-roma,.ig-v-punto.roma,.ig-ad-u.roma,.ig-bb-leg-r.roma,.ig-omino.roma{fill:var(--ig-roma)}
+.ig-omino.roma{stroke:var(--ig-roma)}
+.ig-ad-u.goti,.ig-ad-goto{fill:var(--ig-popoli)}
+.ig-cr-chiesa .ig-cr-c-corpo,.ig-c-b.chiesa,.ig-p-b.chiesa rect{fill:var(--ig-chiesa)}
+.ig-cr-chiesa path,.ig-cr-chiesa.minore path,.ig-cr-chiesa.grande .ig-cr-c-croce,.ig-cr-chiesa.minore .ig-cr-c-croce{stroke:var(--ig-chiesa)}
+.ig-n-fiume,.ig-m-tevere,.ig-sc-fiume,.ig-aq-tevere,.ig-aq-acqua,.ig-v-fiume{stroke:var(--ig-acqua)}
+.ig-sc-ic.fuoco,.ig-ad-fiamma,.ig-sg-fiamma,.ig-cr-v-fiamma{fill:var(--ig-fuoco)}
+.ig-sc-incerto{stroke:var(--ig-dubbio);stroke-dasharray:3 3}
+@media (max-width:700px){
+  .ig-comandi{gap:4px;padding-bottom:0}
+  .ig-scorri{margin:0;height:47px}
+  .ig-b.ig-b-testo,.ig-b.ig-b-testo.fine{padding:0 8px;gap:2px}
+}
+@media (max-width:600px){
+  .ig-finestra{border-radius:0}
+  .ig-testa{margin:0 -12px 7px;gap:9px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 8px}
+  .ig-sigillo{width:33px;padding-right:7px}
+  .ig-testa .ig-titolo{font-size:16px}
+  .ig-testa .ig-occhiello{letter-spacing:.055em;font-size:.66rem}
+
+  .ig-frase{font-size:17.5px;line-height:1.24;min-height:5.1em;margin:10px 0 2px;padding:0 0 0 10px;gap:3px}
+  .ig-frase-anno{max-width:100%;font-size:14px}
+  .ig-fonte{margin-top:13px}
+}
+@media (max-height:500px) and (min-width:601px){
+  .ig-finestra{border-radius:0}
+
+  .ig-testa{margin:0 0 4px;padding:6px 7px 8px 10px;gap:4px;border-radius:6px 6px 0 0}
+  .ig-sigillo{display:none}
+  .ig-testa .ig-titolo{font-size:15px}
+  .ig-testa .ig-occhiello{font-size:.645rem;letter-spacing:.045em}
+  .ig-testa .ig-chiudi{margin:0;width:40px;height:40px}
+  .ig-frase{font-size:16.5px;line-height:1.22;gap:2px;padding:0 0 0 8px;margin:6px 0 0;min-height:5.6em}
+  .ig-frase-anno{font-size:14px;max-width:100%}
+  .ig-comandi{padding:0 2px 3px;gap:2px}
+  .ig-b.ig-b-testo,.ig-b.ig-b-testo.fine{padding:0 6px;font-size:12px;gap:1px}
+  .ig-scorri{margin:0;height:45px}
+  .ig-comandi .ig-b:not(.ig-b-testo){width:40px;height:40px}
+  .ig-tacca{height:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ig-finestra[open],.ig-finestra *,.ig-finestra *::before,.ig-finestra *::after{animation:none!important;transition:none!important}
+}
+
+/* Tenere chiusura e comandi a portata anche nella lettura delle fonti. */
+.ig-testa{position:sticky;top:0;z-index:8}
+.ig-comandi{position:sticky;top:78px;z-index:5;background:#fcfaf5}
+.ig-tacca:first-child::after{left:0;transform:none}
+.ig-tacca:last-child::after{right:0;left:auto;transform:none}
+@media (max-width:600px){
+  .ig-comandi{top:calc(79px + env(safe-area-inset-top,0px))}
+}
+@media (max-height:500px) and (min-width:601px){
+  .ig-corpo{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .ig-comandi{top:0}
+  .ig-da{margin-top:0;font-size:12px;padding:3px 6px}
+}
+@media (hover:none){
+  .ig-tacca::after{display:none}
+}
+
+@media (max-height:500px) and (min-width:601px){
+  .ig-frase:not([hidden]){display:block;line-height:1.19}
+  .ig-frase-anno{margin-right:8px;font-size:13px}
+  .ig-comandi .ig-b.ig-b-play{width:42px;height:42px}
+  .ig-scorri{height:42px}
+}
+
+@media (max-width:600px){
+  .ig-cielo-tappa .ig-palco{height:clamp(240px,47dvh,460px)}
+  .ig-cielo .ig-frase:not([hidden]){display:block;line-height:1.16;margin-top:6px}
+  .ig-cielo .ig-frase-anno{margin-right:7px}
+}
+@media (max-height:500px) and (min-width:601px){
+  .ig-cielo-tappa .ig-testa .ig-titolo{font-size:13px;text-wrap:wrap}
+  .ig-cielo-tappa .ig-frase:not([hidden]){line-height:1.11;text-wrap:wrap}
+  .ig-cielo-tappa .ig-frase-testo{text-wrap:wrap}
+  .ig-cielo-tappa .ig-da{margin:0;min-height:30px}
+}
+
+.ig-finestra[open]{animation:ig-foglio .26s ease-out}
+@keyframes ig-foglio{from{opacity:0}to{opacity:1}}
+@media (max-width:600px){
+  .ig-palco{height:clamp(300px,56dvh,520px)}
+}
