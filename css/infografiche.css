@@ -1900,6 +1900,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 /* Le tinte di categoria lasciano distinti i singoli regni e le chiavi della carta. */
 .ig-v-roma,.ig-v-punto.roma,.ig-ad-u.roma,.ig-bb-leg-r.roma,.ig-omino.roma{fill:var(--ig-roma)}
 .ig-omino.roma{stroke:var(--ig-roma)}
+.ig-omino.roma.perso{fill:none;stroke:rgba(110,104,96,.5)} /* 18 dicembre 2026: la riga sopra, venuta con la veste nuova, copriva .ig-omino.perso e nel finale di Adrianopoli i caduti restavano rossi come i salvati (visto dall'utente); ora sono sagome vuote e grigie */
 .ig-ad-u.goti,.ig-ad-goto{fill:var(--ig-popoli)}
 .ig-cr-chiesa .ig-cr-c-corpo,.ig-c-b.chiesa,.ig-p-b.chiesa rect{fill:var(--ig-chiesa)}
 .ig-cr-chiesa path,.ig-cr-chiesa.minore path,.ig-cr-chiesa.grande .ig-cr-c-croce,.ig-cr-chiesa.minore .ig-cr-c-croce{stroke:var(--ig-chiesa)}

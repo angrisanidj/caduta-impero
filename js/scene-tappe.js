@@ -2700,18 +2700,86 @@ fortino552.auto=true;      // il forte è stato della città: si costruisce da s
 var giochi=(function(){
   var col=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='colosseo'; })[0]; if(!col||!col.g) return null;
   var rG=RM.casuale(80), gruppo=new THREE.Group(); gruppo.position.copy(col.g.position); gruppo.rotation.y=col.ry; RM.scene.add(gruppo);
-  /* i posti: [x, y, z, rango]; an(r) è l'ellisse delle gradinate, raggi r e r-1,6 */
-  var FASCE=[[4.62,6.1,.52,1.75,10],[6.1,7.5,2.05,3.35,8],[7.75,8.4,3.78,4.2,3]], posti=[];
-  FASCE.forEach(function(f,fi){ for(var j=0;j<f[4];j++){ var ra=f[0]+(f[1]-f[0])*(j+.55)/f[4], y=f[2]+(f[3]-f[2])*(j+1)/f[4], per=Math.round(ra*6.283/.09);
-    for(var k=0;k<per;k++){ var a=(k+rG()*.6)/per*6.283; posti.push([ra*Math.cos(a), y, (ra-1.6)*Math.sin(a), fi*20+j+rG()*14]); } } });
-  posti.sort(function(p,q){ return p[3]-q[3]; });
-  var NMAX=RM.piccolo?300:1100, tinte=[C.bianco,C.folla[0],C.folla[1],C.folla[2],C.folla[4]], O=new THREE.Object3D();
-  var pub=tinte.map(function(t){ var B=new RM.Costruttore(); B.scatola(.045,.075,.045,0,0,0,t).scatola(.028,.03,.028,0,.075,0,C.pelle); var g=new THREE.InstancedMesh(B.geometria(),RM.matPietra(),Math.ceil(NMAX/tinte.length)); g.frustumCulled=false; g.count=0; gruppo.add(g); return g; });
-  var passo=Math.max(1,Math.floor(posti.length/(NMAX*1.2))), scelti=[];      // un posto ogni tanto, sparsi su tutto l'anello
-  for(var i=0;i<posti.length&&scelti.length<NMAX;i+=passo) scelti.push(posti[i]);
-  scelti.sort(function(p,q){ return p[3]-q[3]; });
-  scelti.forEach(function(p,j){ var g=pub[j%tinte.length], k=(j/tinte.length)|0; O.position.set(p[0],p[1],p[2]); O.rotation.set(0,Math.atan2(-p[0],-p[2]),0); O.scale.setScalar(1); O.updateMatrix(); g.setMatrixAt(k,O.matrix); });
-  pub.forEach(function(g){ g.instanceMatrix.needsUpdate=true; });
+  /* 18 dicembre 2026 (l'utente: «verifica il Colosseo perché non è mai pieno di gente e la mancanza del palco dell'imperatore e delle sedie dei senatori?»; fascicolo
+     src/testi/dossier/colosseo-pubblico-palco.md, §4 e §5). Prima qui c'erano al più 1.100 pedine sparse (300 sui telefoni), un posto ogni tanto, sempre più rade con la curva
+     della popolazione: anche nel 235 la cavea sembrava vuota. Ora la cavea è PIENA nei giorni di giochi: Platner e Ashby, da Hülsen 1894, danno al più 45.000 posti a sedere
+     (e circa 5.000 in piedi sul tetto, qui non disegnati). Dal 235 al 443 tutta la cavea; dal 444 al 522, dopo il terremoto del 442/443 e i restauri del podio e dell'ima
+     cavea (Beste e Rea 2022; LTUR I), solo il podio e il maenianum primum: quanta gente venisse negli ultimi decenni nessuna fonte letta lo dice (scelta nostra, detta in
+     scheda). Dal 523 nessuno. La gente sulle gradinate è un «tappeto», come al Circo Massimo (pubblico, più sotto): per ogni fila di sedili una striscia inclinata, dal ciglio
+     della pedata fino a tre quarti dell'alzata dopo, con una trama di persone larghe 50 cm (il posto largo 0,5 m del fascicolo, §4);
+     una persona per fila (dalla seconda mano; le file del modello sono circa la metà di quelle vere, quindi la folla disegnata è più rada del vero). Stesso materiale del tappeto del circo: nessun programma nuovo. Sul podio i
+     seggi dei senatori a istanze (seggi), sui cinque ripiani di podioSenatori (js/monumenti.js): sgabelli di marmo, due su tre occupati da una figura seduta in veste chiara;
+     forma, numero e posti sono uno schema (Beste e Rea: circa 600 senatori, uno spazio di circa 2 m² a testa; come fossero fatti i seggi non si sa); lasciati liberi i due
+     palchi, gli ingressi dell'asse lungo e dodici varchi per le scale (sei per parte, posti a schema). I palchi restano vuoti: chi vi sedesse, anno per anno, non si sa.
+     I numeri a caso dei posti di prima si consumano ancora (rG): i gladiatori e le belve dell'arena restano dove erano */
+  [[4.62,6.1,10],[6.1,7.5,8],[7.75,8.4,3]].forEach(function(f){ for(var j=0;j<f[2];j++){ var per=Math.round((f[0]+(f[1]-f[0])*(j+.55)/f[2])*6.283/.09); for(var k=0;k<2*per;k++) rG(); } });      // le pedine di prima: quanti numeri a caso consumavano
+  var anR=function(r,n){ return RM.ellisse(r,r-1.6,n||40); }, rT=RM.casuale(523), O=new THREE.Object3D();
+  var CP=RM.COL_PODIO||{arena:4.3, muro:.44, spalla:4.405, rip:4.92, ripy:.54, primo:.63, palco:[.525,.41,.57]};      // le misure del podio di js/monumenti.js (podioSenatori)
+  var FILE=[[CP.rip,6.1,CP.primo,1.75,10],[6.1,7.5,2.05,3.35,8],[7.75,8.4,3.78,4.2,3]];      // le tre fasce di sedili come le disegnano la voce colosseo negli anni dei giochi e colosseocima: raggio della prima e dell'ultima alzata, quote, file
+  var Pp=[], Uv=[], Ii=[], n0=0, nFila=0, primeIdx=0, TW=1024, TH=256, TPER=TW/8;      // la trama: 16 fasce di 16 righe, una persona ogni 8 colonne (128 persone, 64 m, poi si ripete)
+  FILE.forEach(function(f,fi){ for(var j=0;j<f[4];j++){ var ra=f[0]+(f[1]-f[0])*j/f[4], rb=f[0]+(f[1]-f[0])*(j+1)/f[4], dy=(f[3]-f[2])/f[4], yb=f[2]+dy*(j+1), hh=Math.min(.09,dy*.75);
+      var A=anR(ra+.008), Bq=anR(rb-.004), d=0, g4=(nFila%16)*4, u0=nFila*.137, i;
+      for(i=0;i<=A.length;i++){ var a=A[i%A.length], b=Bq[i%A.length]; if(i>0) d+=Math.hypot(a[0]-A[i-1][0],a[1]-A[i-1][1]);
+        Pp.push(a[0],yb+.003,a[1],b[0],yb+hh,b[1]); Uv.push(u0+d/(.05*TPER),(g4*4+.3)/TH,u0+d/(.05*TPER),(g4*4+15.7)/TH);
+        if(i>0){ var q=n0+(i-1)*2; Ii.push(q,q+1,q+2,q+1,q+3,q+2); } }
+      n0+=(A.length+1)*2;
+      if(fi===0&&j===0){ var Af=anR(ra-.006), df=0;      // la prima fila: le gambe pendono sull'alzata davanti (prima sul telefono restava una fascia di pietra nuda e scura sopra il podio)
+        for(i=0;i<=Af.length;i++){ var af=Af[i%Af.length]; if(i>0) df+=Math.hypot(af[0]-Af[i-1][0],af[1]-Af[i-1][1]);
+          Pp.push(af[0],yb-dy*.5,af[1],af[0],yb+.002,af[1]); Uv.push(u0+df/(.05*TPER),(g4*4+1.5)/TH,u0+df/(.05*TPER),(g4*4+1.5)/TH);
+          if(i>0){ var qf=n0+(i-1)*2; Ii.push(qf,qf+2,qf+1,qf+1,qf+2,qf+3); } }
+        n0+=(Af.length+1)*2; }
+      nFila++; }
+    if(fi===0) primeIdx=Ii.length; });      // fin qui il maenianum primum: dal 444 si disegna solo lui (drawRange)
+  var geoT=new THREE.BufferGeometry(); geoT.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3)); geoT.setAttribute('uv',new THREE.Float32BufferAttribute(Uv,2)); geoT.setIndex(Ii); geoT.computeVertexNormals();
+  var datiT=new Uint8Array(TW*TH*4), GR=RM.col(0x7a6a58), CAPELLI=[RM.col(0x2e241c),RM.col(0x4a3a2c),RM.col(0x6b6158)], TINTE=[C.bianco,C.tunica,C.folla[0],C.folla[1],C.folla[2],C.folla[3],C.folla[4],C.folla[5]], vuoto=P.marmo.clone().multiplyScalar(.82), fondo=P.marmo.clone().multiplyScalar(.55);
+  /* seconda mano (18 dicembre 2026; l'utente: «Risolvi questo al primo giro possibile»): prima ogni punto della trama era mezza persona e da 20-40 m la folla era una trama sfocata.
+     Ora ogni persona è un disegno di 8 x 16 punti sulla fascia della fila: veste con le spalle, collo, capo (capelli in cima), fra una persona e l'altra la pietra in ombra;
+     la riga 0 è il ciglio della pedata (le gambe), la 15 il fondo verso la fila dopo. Disegno e colori sono uno schema nostro; un posto su quattordici vuoto (scelta nostra, senza fonte) */
+  (function(){ var fasce=TH/16, j, i, r, c;
+    function metti(x,y,q){ var k=(y*TW+x)*4; datiT[k]=Math.min(255,q.r*255); datiT[k+1]=Math.min(255,q.g*255); datiT[k+2]=Math.min(255,q.b*255); datiT[k+3]=255; }
+    for(j=0;j<fasce;j++) for(i=0;i<TPER;i++){ var t=TINTE[(rT()*TINTE.length)|0].clone().lerp(GR,.35), l=.6+.35*rT(), cap=CAPELLI[(rT()*3)|0], pieno=rT()<.93, alza=rT()<.5?1:0, velo=rT()<.15;
+      t.multiplyScalar(l); var basso=t.clone().multiplyScalar(.78), pelle=C.pelle.clone().multiplyScalar(.85+.15*l);
+      for(r=0;r<16;r++) for(c=0;c<8;c++){ var q=fondo, rr=r-alza;
+        if(!pieno) q=r<12?vuoto:fondo;
+        else if(c===7) q=fondo;
+        else if(rr<3) q=basso;      // le gambe e l'orlo della veste
+        else if(rr<9) q=(c===0||c===6)&&rr<5?basso:t;      // il busto, le spalle larghe in cima
+        else if(rr<10) q=c>=1&&c<=5?t:fondo;      // il collo della veste
+        else if(rr<14) q=c>=2&&c<=4?(velo?t:(rr===13?cap:pelle)):fondo;      // il capo: i capelli in cima, o il velo
+        metti(i*8+c,j*16+r,q); } } })();
+  var texT=new THREE.DataTexture(datiT,TW,TH,THREE.RGBAFormat); texT.wrapS=THREE.RepeatWrapping; texT.wrapT=THREE.ClampToEdgeWrapping; texT.magFilter=THREE.LinearFilter; texT.minFilter=THREE.LinearMipmapLinearFilter; texT.generateMipmaps=true; texT.needsUpdate=true;
+  if(RM.renderer) texT.anisotropy=Math.min(8,RM.renderer.capabilities.getMaxAnisotropy());
+  var tappeto=new THREE.Mesh(geoT,new THREE.MeshStandardMaterial({map:texT, roughness:1, metalness:0, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2}));      // lo stesso materiale del tappeto del circo
+  tappeto.receiveShadow=true; tappeto.visible=false; gruppo.add(tappeto);
+  /* i seggi dei senatori: un posto ogni 3 m lungo ogni ripiano (sui telefoni ogni 15 m, e lì solo le figure, senza sgabelli né capo), sfalsati da un ripiano all'altro */
+  var TEL=!!RM.piccolo, sedi=[], rS=RM.casuale(521), PALCO_X=CP.palco[0]+.05, SCALE=[];
+  [0,1,2,4,5,6].forEach(function(k){ var t=Math.PI*(k+.5)/7; SCALE.push(t,-t); });      // dodici varchi per le scale dei senatori, sei per parte (Beste e Rea: dodici scale larghe circa 2 m; dove fossero, a schema)
+  for(var k5=0;k5<5;k5++){ var rk=CP.spalla+(CP.rip-CP.spalla)*k5/5+.042, yk=CP.muro+(CP.ripy-CP.muro)*(k5+1)/5, aE=rk, bE=rk-1.6, passoS=TEL?1.5:.3, s0=passoS*(k5*.37%1), L=0, px=aE, pz=0, ii;
+    for(ii=1;ii<=1440;ii++){ var tt=ii/1440*2*Math.PI, x=aE*Math.cos(tt), z=bE*Math.sin(tt); L+=Math.hypot(x-px,z-pz); px=x; pz=z; if(L<s0) continue; s0+=passoS;
+      if(Math.abs(x)<PALCO_X || Math.abs(z)<.3) continue;      // i palchi e gli ingressi dell'asse lungo
+      var vic=false; SCALE.forEach(function(ts){ if(Math.hypot(x-aE*Math.cos(ts),z-bE*Math.sin(ts))<.12) vic=true; }); if(vic) continue;      // i varchi delle scale
+      sedi.push([x,yk,z,Math.atan2(-x/(aE*aE),-z/(bE*bE)),rS()<.67]); } }      // girato verso l'arena (la normale dell'ellisse); due su tre occupati
+  function cassa(B,x0,x1,y0,y1,z0,z1,col,xa,xb,za,zb){ xa=xa==null?x0:xa; xb=xb==null?x1:xb; za=za==null?z0:za; zb=zb==null?z1:zb;      // una scatola senza fondo, la cima ristretta a [xa,xb] x [za,zb] (dieci triangoli)
+    B.quad([x0,y0,z1],[x1,y0,z1],[xb,y1,zb],[xa,y1,zb],col).quad([x1,y0,z0],[x0,y0,z0],[xa,y1,za],[xb,y1,za],col).quad([x1,y0,z1],[x1,y0,z0],[xb,y1,za],[xb,y1,zb],col).quad([x0,y0,z0],[x0,y0,z1],[xa,y1,zb],[xa,y1,za],col).quad([xa,y1,zb],[xb,y1,zb],[xb,y1,za],[xa,y1,za],col); }
+  /* seconda mano (18 dicembre 2026): il senatore seduto non è più una scatola: gambe piegate sotto la veste chiara con una piega nel mezzo, grembo, busto con le spalle, capo
+     coi capelli (24 triangoli; sui telefoni 14, senza capo né piega). Lo sgabello ha le gambe a croce, come una sella curule (forma nostra: la forma dei seggi non la dà
+     nessuna fonte letta) e sta sotto ogni posto, occupato o no. Tutto girato verso l'arena (+z locale) */
+  var Bo=new RM.Costruttore(), Bv2=new RM.Costruttore(), VS=C.bianco, VB=C.bianco.clone().multiplyScalar(.86), CAP=RM.col(0x3a2e24);
+  if(TEL) Bo.quad([-.02,0,.05],[.02,0,.05],[.022,.05,.045],[-.022,.05,.045],VS);      // sui telefoni le gambe sotto la veste senza piega
+  else Bo.quad([-.02,0,.05],[0,0,.054],[0,.05,.05],[-.022,.05,.045],VB).quad([0,0,.054],[.02,0,.05],[.022,.05,.045],[0,.05,.05],VS);      // le gambe sotto la veste, con la piega nel mezzo
+  Bo.quad([-.022,.05,.045],[.022,.05,.045],[.022,.056,-.006],[-.022,.056,-.006],VS);      // il grembo
+  cassa(Bo,-.021,.021,.052,.115,-.017,.008,VS,-.016,.016,-.015,.004);      // il busto, più stretto in cima (le spalle)
+  if(!TEL){ var hc=[0,.127,-.005], hr=.011, hv=.013, H=[[hr,0,0],[0,0,hr],[-hr,0,0],[0,0,-hr]];      // il capo: un ottaedro, i capelli sopra
+    for(var h4=0;h4<4;h4++){ var p=H[h4], q=H[(h4+1)%4], P1=[hc[0]+p[0],hc[1],hc[2]+p[2]], P2=[hc[0]+q[0],hc[1],hc[2]+q[2]];
+      Bo.tri(P1,[hc[0],hc[1]+hv,hc[2]],P2,CAP).tri(P2,[hc[0],hc[1]-hv,hc[2]],P1,C.pelle); } }
+  Bv2.quad([-.022,.045,.02],[.022,.045,.02],[.022,.045,-.02],[-.022,.045,-.02],P.marmo);      // il piano dello sgabello
+  Bv2.quad([-.02,0,.016],[-.012,0,.016],[.02,.045,.016],[.012,.045,.016],P.marmo).quad([.012,0,.016],[.02,0,.016],[-.012,.045,.016],[-.02,.045,.016],P.marmo);      // le gambe a croce sul davanti
+  var occ=sedi.filter(function(s){ return s[4]||TEL; }), lib=TEL?[]:sedi;
+  occ=occ.filter(function(s,j){ return j%2===0; }).concat(occ.filter(function(s,j){ return j%2===1; }));      // prima i posti pari: dal 444 se ne mostra la prima metà, sparsa su tutto il podio
+  function seggi(geo,L){ var m=new THREE.InstancedMesh(geo,RM.matPietra(),Math.max(1,L.length)); m.frustumCulled=false; m.count=L.length; m.visible=false;
+    L.forEach(function(s,j){ O.position.set(s[0],s[1],s[2]); O.rotation.set(0,s[3],0); O.scale.setScalar(1); O.updateMatrix(); m.setMatrixAt(j,O.matrix); }); m.instanceMatrix.needsUpdate=true; gruppo.add(m); return m; }
+  var figure=seggi(Bo.geometria(),occ), sgabelli=seggi(Bv2.geometria(),lib), statoG={anno:0, notte:false};
+  RM.colosseoFolla={tappeto:tappeto, figure:figure, sgabelli:sgabelli, seduti:occ.length, posti:lib.length, tri:Ii.length/3, triPrimum:primeIdx/3};      // per le prove
   /* l'arena: y 0,12, raggi 4,3 e 2,7 */
   var Y=.12, orso=RM.col(0x5b4128), leone=RM.col(0xb08a4a), canne=RM.col(0xb9a46a);
   function belva(B,x,z,ry,colore,lungo){ B.dentro(x,Y,z,ry,function(B){ B.scatola(.07,.08,lungo||.2,0,.04,0,colore).scatola(.05,.05,.06,0,.07,(lungo||.2)/2+.02,colore); [[-.025,-.06],[.025,-.06],[-.025,.06],[.025,.06]].forEach(function(q){ B.scatola(.02,.04,.02,q[0],0,q[1],colore); }); }); }
@@ -2731,12 +2799,14 @@ var giochi=(function(){
   Bv.dentro(1.05,Y,.7,0,function(B){ for(var k=0;k<14;k++){ var a=k/14*6.283; B.scatola(.012,.17,.012,.09*Math.cos(a),0,.09*Math.sin(a),canne); } B.scatola(.03,.02,.03,0,.17,0,C.pelle); });      // il muro di canne, con chi ci sta chiuso dentro
   [[2.2,-.9],[-2.4,-.7],[0,1.6]].forEach(function(q){ Bv.dentro(q[0],Y,q[1],Math.atan2(q[0],q[1]),function(B){ B.scatola(.3,.24,.015,0,0,0,P.tronco); for(var k=-2;k<=2;k++) B.scatola(.012,.24,.02,k*.06,0,0,RM.col(0x3a2e22)); }); });      // le porte a grata (chi ci sta dietro: più sopra, fra le persone)
   var mA=A.maglia(RM.matPietra()), mB=Bv.maglia(RM.matPietra()); [mA,mB].forEach(function(m){ m.castShadow=true; m.visible=false; gruppo.add(m); });
-  var pop=(D.CURVE&&D.CURVE.popolazione&&D.CURVE.popolazione.punti)||[[0,900000]];
-  return {gruppo:gruppo, aggiorna:function(anno){
-    var in_uso=anno>=235&&anno<523&&!RM.senzaGiochi, n=in_uso?Math.round(scelti.length*Math.max(.12,Math.min(1,D.interp(pop,anno)/900000))):0;
-    pub.forEach(function(g,k){ g.count=Math.max(0,Math.ceil((n-k)/tinte.length)); g.visible=n>0; });
-    mA.visible=in_uso&&anno<404; mB.visible=in_uso&&anno>=404;
-  }};
+  /* Di notte (seconda mano, 18 dicembre 2026) niente folla, niente senatori e niente gladiatori né belve: i giochi sono di giorno. Restano gli sgabelli vuoti */
+  function vedi(){ var anno=statoG.anno, in_uso=anno>=235&&anno<523&&!RM.senzaGiochi, gg=in_uso&&!statoG.notte;
+    figure.count=anno<444?occ.length:Math.ceil(occ.length/2); figure.visible=gg&&occ.length>0;      // i senatori sul podio, finché ci sono giochi (Beste e Rea: «almeno fino al 521»); dal 444 la metà (scelta nostra)
+    sgabelli.visible=in_uso&&lib.length>0;
+    tappeto.visible=gg; geoT.setDrawRange(0,anno<444?Ii.length:primeIdx);      // fino al 443 tutta la cavea, poi solo il maenianum primum
+    mA.visible=gg&&anno<404; mB.visible=gg&&anno>=404; }
+  RM.frame.push(function(){ var n=(RM.notte||0)>.5; if(n!==statoG.notte){ statoG.notte=n; vedi(); } });
+  return {gruppo:gruppo, aggiorna:function(anno){ statoG.anno=anno; statoG.notte=(RM.notte||0)>.5; vedi(); }};
 })();
 
 /* ---------- l'allenamento nel Ludus Magnus e nell'anfiteatro Castrense (5 dicembre 2026, giro B) ----------
@@ -3448,6 +3518,8 @@ function segna(){ if(!prepBottone()) return; var ha=!SEMPRE && sceneDi(tappaOra)
 if(window.RM_pagina){      // per il collaudo e le prove: le scene senza tocco
   RM_pagina.scene=function(si){ SEMPRE=!!si; if(chiesta) chiudiScena(true); modScena(RM_pagina.annoOra()); segna(); };
   RM_pagina.chiediScena=chiedi; RM_pagina.chiudiScena=function(){ if(chiesta) chiudiScena(false); };
+  RM_pagina.haScena=function(t){ return !SEMPRE && sceneDi(t).length>0; };      // per l'invito «Guarda la scena» sotto il testo della tappa (daLeggere in js/pagina.js)
+  if(window.daLeggere && daLeggere.ultima) daLeggere(daLeggere.ultima);      // la tappa aperta prima che questo file arrivasse: l'invito si aggiunge ora
   RM_pagina.statoScena=function(){ return {chiesta:chiesta?chiesta.anno:null, costruendo:!!costruendo, attesa:ultimaAttesa, costruite:PIGRE.filter(function(s){ return s.fatta; }).map(function(s){ return s.nome; })}; };
 }
 ['btnConfronto','btnPellegrino'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ if(chiesta||costruendo){ costruendo=null; mostraVelo(false); chiudiScena(false); } }); });      // «Prima e dopo» e il percorso del pellegrino chiudono la scena chiesta

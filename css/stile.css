@@ -729,6 +729,7 @@ body.roma-grande .tempo,body.impero-grande .tempo{background:rgba(255,255,255,.9
 .dl-leggenda{border-left-color:#7F95A3} .dl-storici{border-left-color:var(--gold2)}
 .dl-segno{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--cap);font-weight:700;font-size:14px;color:#fff;background:var(--porpora);margin-top:1px}
 .dl-leggenda .dl-segno{background:#7F95A3} .dl-storici .dl-segno{background:var(--gold2);color:var(--vino-scuro)}
+.dl-scena{border-left-color:var(--vino-scuro)} .dl-scena .dl-segno{background:var(--vino-scuro);font-size:11px;padding-left:2px}
 .dl-testi{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dl-testi b{font-size:14px;font-weight:600}
 .dl-sotto{font-size:12.5px;line-height:1.35;color:var(--muted)}

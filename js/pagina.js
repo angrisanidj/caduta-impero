@@ -664,18 +664,22 @@ function daLeggere(t){
   var $=function(id){ return document.getElementById(id); }, nav=$('tDaLeggere'); if(!nav) return; nav.textContent='';      // fuori dalla funzione principale del file: $ va ridefinito
   function breve(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); var f=s.match(/^[^.?!]*[?]/); if(f && f[0].length<=n+30) return f[0]; var w=s.split(' '), o=''; for(var i=0;i<w.length && (o+' '+w[i]).length<=n;i++) o+=(o?' ':'')+w[i]; return o.length>=s.length?s:o.replace(/[,;:.]$/,'')+'…'; }
   function autore(c){ return String(c||'').split(/[,.]/)[0]; }
-  var voci=t.voci||[], inviti=[];
+  var voci=t.voci||[], inviti=[]; daLeggere.ultima=t;
+  if(window.RM_pagina && RM_pagina.haScena && RM_pagina.haScena(t)) inviti.push({scena:true, cl:'scena', segno:'▶', titolo:'Guarda la scena', sotto:'Nella Roma in 3D: parte con un tocco'});      // 18 dicembre 2026 (l'utente, davanti al 274: «Visto che c'è una scena dovresti mettere il reminder della scena anche qui»): vale per ogni tappa con una scena; js/scene-tappe.js arriva dopo e fa ridisegnare
   if(voci.length) inviti.push({id:'tVoce', cl:'voce', segno:'«»', titolo:voci.length>1?voci.length+' voci di allora':'Una voce di allora', sotto:voci.map(function(v){ return autore(v.chi); }).filter(function(x,i,a){ return a.indexOf(x)===i; }).join(' · ')});
   if(t.leggenda) inviti.push({id:'tLeggenda', cl:'leggenda', segno:'✦', titolo:'Fra storia e leggenda', sotto:breve(t.leggenda,70)});
   if(t.storici) inviti.push({id:'tStorici', cl:'storici', segno:'?', titolo:'Gli storici discutono', sotto:breve(t.storici,70)});
   nav.hidden=!inviti.length; if(!inviti.length) return;
-  var et=document.createElement('p'); et.className='dl-etichetta'; et.textContent='Letture di questa tappa'; nav.appendChild(et);
+  var et=document.createElement('p'); et.className='dl-etichetta'; et.textContent=inviti.length===1&&inviti[0].scena?'In questa tappa':'Letture di questa tappa'; nav.appendChild(et);
   var ul=document.createElement('ul'); nav.appendChild(ul);
   inviti.forEach(function(x){
     var li=document.createElement('li'), b=document.createElement('button'), s=document.createElement('span'), tt=document.createElement('b'), so=document.createElement('span');
     b.type='button'; b.className='dl-invito dl-'+x.cl; s.className='dl-segno'; s.setAttribute('aria-hidden','true'); s.textContent=x.segno; tt.textContent=x.titolo; so.className='dl-sotto'; so.textContent=x.sotto;
     b.appendChild(s); var c=document.createElement('span'); c.className='dl-testi'; c.appendChild(tt); c.appendChild(so); b.appendChild(c); li.appendChild(b); ul.appendChild(li);
-    b.addEventListener('click',function(){ var r=$(x.id); if(!r) return; var basso=matchMedia('(prefers-reduced-motion: reduce)').matches; r.scrollIntoView({behavior:basso?'auto':'smooth',block:'center'});
+    b.addEventListener('click',function(){
+      if(x.scena){ var rr=document.querySelector('.riquadro.roma'), sc=$('scene'), bv=document.querySelector('.schede button[data-vista="roma"]'); if(sc && sc.getAttribute('data-vista')!=='roma' && bv) bv.click();
+        if(rr) rr.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); if(RM_pagina.chiediScena) RM_pagina.chiediScena(); return; }
+      var r=$(x.id); if(!r) return; var basso=matchMedia('(prefers-reduced-motion: reduce)').matches; r.scrollIntoView({behavior:basso?'auto':'smooth',block:'center'});
       r.classList.remove('risalta'); void r.offsetWidth; r.classList.add('risalta'); });
   });
 }

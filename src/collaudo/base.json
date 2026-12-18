@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-18T08:58:17.947Z",
- "commit": "3734d34",
- "costruzione_ms": 29632,
+ "quando": "2026-12-18T11:10:54.233Z",
+ "commit": "3cc33a7",
+ "costruzione_ms": 39961,
  "anni": {
   "235": {
    "anno": 235,
@@ -3528,8 +3528,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -3670,8 +3670,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -3810,7 +3810,7 @@
      ]
     },
     "gente": {
-     "n": 90,
+     "n": 89,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -6994,14 +6994,6 @@
       },
       {
        "punti": 2,
-       "x": 528.5,
-       "z": 161.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (49 m)"
-      },
-      {
-       "punti": 2,
        "x": 601.8,
        "z": 145.8,
        "che": "fuori",
@@ -7073,14 +7065,6 @@
        "dove": "Terme di Tito (50 m)"
       },
       {
-       "punti": 1,
-       "x": 671.7,
-       "z": 311.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (56 m)"
-      },
-      {
        "punti": 2,
        "x": 561.2,
        "z": 377.3,
@@ -7145,14 +7129,6 @@
        "dove": "Colosseo (70 m)"
       },
       {
-       "punti": 1,
-       "x": 467.4,
-       "z": 215.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (31 m)"
-      },
-      {
        "punti": 2,
        "x": 684.1,
        "z": 268.7,
@@ -7175,15 +7151,39 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Costantino (43 m)"
+      },
+      {
+       "punti": 2,
+       "x": 439.9,
+       "z": 272.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Meta Sudans"
+      },
+      {
+       "punti": 1,
+       "x": 492.8,
+       "z": 350.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": 484.5,
+       "z": 176.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole"
       }
      ],
      "perMille": {
-      "fuori": 88,
+      "fuori": 87,
       "sotto": 0,
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48228
+     "figure": 48126
     },
     "dati.monumenti": {
      "n": 1,
@@ -7202,16 +7202,16 @@
     }
    },
    "tempi": {
-    "prepara": 1231,
-    "strade": 650,
-    "piani": 184,
-    "acquedotti": 10,
-    "appoggio": 37,
-    "scale": 76,
-    "ingressi": 83,
-    "ingombri": 698,
-    "facce": 286,
-    "gente": 388
+    "prepara": 2320,
+    "strade": 921,
+    "piani": 381,
+    "acquedotti": 18,
+    "appoggio": 55,
+    "scale": 130,
+    "ingressi": 94,
+    "ingombri": 931,
+    "facce": 388,
+    "gente": 332
    },
    "dati": {
     "tappe": 59,
@@ -7226,13 +7226,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1871879,
+    "triangoli": 1871431,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4283
+   "ms": 6368
   },
   "300": {
    "anno": 300,
@@ -10774,8 +10774,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -10916,8 +10916,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -11056,7 +11056,7 @@
      ]
     },
     "gente": {
-     "n": 94,
+     "n": 92,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -13951,14 +13951,6 @@
        "dove": "Colosseo (58 m)"
       },
       {
-       "punti": 1,
-       "x": 477.5,
-       "z": 222.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (38 m)"
-      },
-      {
        "punti": 2,
        "x": 627.6,
        "z": 362.4,
@@ -13983,14 +13975,6 @@
        "dove": "Colosseo (61 m)"
       },
       {
-       "punti": 1,
-       "x": 595.6,
-       "z": 355.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (41 m)"
-      },
-      {
        "punti": 2,
        "x": 620.7,
        "z": 161.2,
@@ -14005,14 +13989,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Costantino (33 m)"
-      },
-      {
-       "punti": 2,
-       "x": 528.5,
-       "z": 161.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (49 m)"
       },
       {
        "punti": 2,
@@ -14088,14 +14064,6 @@
       },
       {
        "punti": 1,
-       "x": 671.7,
-       "z": 311.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (56 m)"
-      },
-      {
-       "punti": 1,
        "x": 561.2,
        "z": 377.3,
        "che": "fuori",
@@ -14157,14 +14125,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (70 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.4,
-       "z": 215.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (31 m)"
       },
       {
        "punti": 1,
@@ -14264,22 +14224,6 @@
       },
       {
        "punti": 1,
-       "x": 463.4,
-       "z": 297.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Costantino"
-      },
-      {
-       "punti": 1,
-       "x": 460.7,
-       "z": 208.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 1,
        "x": 641.9,
        "z": 350.5,
        "che": "fuori",
@@ -14336,22 +14280,6 @@
       },
       {
        "punti": 1,
-       "x": 480.1,
-       "z": 195.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 1,
-       "x": 471,
-       "z": 219.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (35 m)"
-      },
-      {
-       "punti": 1,
        "x": 696.4,
        "z": 252.8,
        "che": "fuori",
@@ -14376,14 +14304,6 @@
       },
       {
        "punti": 1,
-       "x": 520.7,
-       "z": 164.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosso del Sole (48 m)"
-      },
-      {
-       "punti": 1,
        "x": 674.6,
        "z": 207,
        "che": "fuori",
@@ -14392,44 +14312,124 @@
       },
       {
        "punti": 1,
-       "x": 465.6,
-       "z": 246.8,
+       "x": 668.4,
+       "z": 193.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Tito (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 513.5,
+       "z": 154.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (46 m)"
+      },
+      {
+       "punti": 1,
+       "x": 443.5,
+       "z": 302.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 614.1,
+       "z": 370.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (61 m)"
+      },
+      {
+       "punti": 1,
+       "x": 474.7,
+       "z": 316.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 517.4,
+       "z": 164.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (45 m)"
+      },
+      {
+       "punti": 1,
+       "x": 673.8,
+       "z": 322.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (63 m)"
+      },
+      {
+       "punti": 1,
+       "x": 618.7,
+       "z": 366.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 635.6,
+       "z": 352,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (55 m)"
+      },
+      {
+       "punti": 1,
+       "x": 507.4,
+       "z": 351.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (53 m)"
+      },
+      {
+       "punti": 1,
+       "x": 689.8,
+       "z": 292.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (66 m)"
+      },
+      {
+       "punti": 1,
+       "x": 557.9,
+       "z": 140.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (62 m)"
+      },
+      {
+       "punti": 1,
+       "x": 448.6,
+       "z": 286.1,
        "che": "fuori",
        "quanto": 1,
        "dove": "Meta Sudans"
       },
       {
        "punti": 1,
-       "x": 539.9,
-       "z": 160.7,
+       "x": 625.3,
+       "z": 355.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Colosseo (46 m)"
-      },
-      {
-       "punti": 1,
-       "x": 670,
-       "z": 314.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (56 m)"
-      },
-      {
-       "punti": 1,
-       "x": 668.4,
-       "z": 193.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Tito (59 m)"
+       "dove": "Colosseo (52 m)"
       }
      ],
      "perMille": {
-      "fuori": 93,
+      "fuori": 90,
       "sotto": 0,
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42294
+     "figure": 42102
     },
     "dati.monumenti": {
      "n": 1,
@@ -14448,16 +14448,16 @@
     }
    },
    "tempi": {
-    "prepara": 1234,
-    "strade": 735,
-    "piani": 165,
-    "acquedotti": 7,
-    "appoggio": 30,
-    "scale": 95,
-    "ingressi": 51,
-    "ingombri": 681,
-    "facce": 193,
-    "gente": 204
+    "prepara": 1879,
+    "strade": 903,
+    "piani": 271,
+    "acquedotti": 15,
+    "appoggio": 66,
+    "scale": 102,
+    "ingressi": 104,
+    "ingombri": 847,
+    "facce": 318,
+    "gente": 335
    },
    "dati": {
     "tappe": 59,
@@ -14472,13 +14472,13 @@
    },
    "peso": {
     "disegni": 245,
-    "triangoli": 2109456,
+    "triangoli": 2111034,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3877
+   "ms": 5726
   },
   "410": {
    "anno": 410,
@@ -18154,8 +18154,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -18296,8 +18296,8 @@
       {
        "x": 498,
        "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
        "dove": "Colosseo"
       },
       {
@@ -18859,16 +18859,16 @@
     }
    },
    "tempi": {
-    "prepara": 1432,
-    "strade": 473,
-    "piani": 162,
-    "acquedotti": 8,
-    "appoggio": 33,
-    "scale": 62,
-    "ingressi": 52,
-    "ingombri": 605,
-    "facce": 207,
-    "gente": 254
+    "prepara": 2553,
+    "strade": 1232,
+    "piani": 433,
+    "acquedotti": 17,
+    "appoggio": 54,
+    "scale": 152,
+    "ingressi": 98,
+    "ingombri": 965,
+    "facce": 485,
+    "gente": 574
    },
    "dati": {
     "tappe": 59,
@@ -18882,14 +18882,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 283,
-    "triangoli": 2195272,
+    "disegni": 282,
+    "triangoli": 2194368,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3850
+   "ms": 7712
   },
   "550": {
    "anno": 550,
@@ -23470,16 +23470,16 @@
     }
    },
    "tempi": {
-    "prepara": 1256,
-    "strade": 557,
-    "piani": 162,
-    "acquedotti": 5,
-    "appoggio": 26,
-    "scale": 73,
-    "ingressi": 61,
-    "ingombri": 663,
-    "facce": 351,
-    "gente": 29
+    "prepara": 2206,
+    "strade": 1011,
+    "piani": 337,
+    "acquedotti": 14,
+    "appoggio": 48,
+    "scale": 145,
+    "ingressi": 117,
+    "ingombri": 960,
+    "facce": 359,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -23494,13 +23494,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2808931,
+    "triangoli": 2808967,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3965
+   "ms": 5932
   },
   "800": {
    "anno": 800,
@@ -28259,16 +28259,16 @@
     }
    },
    "tempi": {
-    "prepara": 1817,
-    "strade": 519,
-    "piani": 190,
-    "acquedotti": 9,
-    "appoggio": 31,
-    "scale": 89,
-    "ingressi": 71,
-    "ingombri": 590,
-    "facce": 262,
-    "gente": 33
+    "prepara": 3053,
+    "strade": 947,
+    "piani": 314,
+    "acquedotti": 17,
+    "appoggio": 71,
+    "scale": 145,
+    "ingressi": 116,
+    "ingombri": 822,
+    "facce": 322,
+    "gente": 42
    },
    "dati": {
     "tappe": 59,
@@ -28282,14 +28282,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 274,
-    "triangoli": 3049573,
+    "disegni": 273,
+    "triangoli": 3049391,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4679
+   "ms": 6914
   },
   "852": {
    "anno": 852,
@@ -33942,16 +33942,16 @@
     }
    },
    "tempi": {
-    "prepara": 1579,
-    "strade": 498,
-    "piani": 170,
-    "acquedotti": 6,
-    "appoggio": 30,
-    "scale": 76,
-    "ingressi": 77,
-    "ingombri": 552,
-    "facce": 230,
-    "gente": 20
+    "prepara": 2131,
+    "strade": 1055,
+    "piani": 400,
+    "acquedotti": 16,
+    "appoggio": 58,
+    "scale": 134,
+    "ingressi": 122,
+    "ingombri": 1248,
+    "facce": 426,
+    "gente": 39
    },
    "dati": {
     "tappe": 59,
@@ -33965,19 +33965,19 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 262,
-    "triangoli": 3078406,
+    "disegni": 257,
+    "triangoli": 3045196,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4064
+   "ms": 6786
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 22226,
+  "ms": 26630,
   "errori": 0,
   "testi": []
  },

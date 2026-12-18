@@ -242,3 +242,27 @@ Stima del peso (ordine di grandezza, senza progettare):
 - **Palchi**: due piattaforme e due padiglioni a quattro colonne, qualche centinaio di triangoli ciascuno, dentro la maglia della voce (0 disegni in più se fusi).
 - **Ripiani del podio**: cinque anelli di 40 lati, circa 400-800 triangoli in più nella maglia della voce.
 - **Balaustra**: un anello di 40 lati (80 triangoli) con una trama a croce, se si fa.
+
+## 9. Esito della costruzione (18 dicembre 2026, mattina; NON PUBBLICATO; riserve 1454-1458, scheda 236)
+
+Costruito, sulla tabella del §4: podio di Beste e Rea negli anni dei giochi (muro di 3,2 m, cinque ripiani di circa 1 m con alzata di 21 cm, salto di 0,9 m, prima gradinata dietro), palco imperiale a NORD (lato −z della voce, verso l'Esquilino) e palco di fronte a sud, piattaforme scoperte di 10,5 x 4,1 m a 4,5 m sull'arena, vuote; balaustra bassa di marmo a schema, interrotta davanti ai palchi; seggi a istanze (al PC 307 posti, ogni 3 m, 214 con una figura seduta in veste chiara; sui telefoni 80 figure, ogni 12 m); folla a tappeto su tutta la cavea fino al 443, solo sul maenianum primum dal 444 al 522, nessuno dal 523; dal 523 la geometria di prima. Non disegnati, come dice il §6: velario steso, quadriga, iscrizioni leggibili, rete, copertura dei palchi, statue, Vestali. Non disegnata nemmeno la gente in piedi sul tetto della summa.
+
+Scelte nostre dette in scheda: altezza dei palchi, forma dei seggi e delle figure, quota occupata (due su tre), soglia del 444, quantità di gente dopo il 450, marmo della balaustra.
+
+Peso con la camera sopra il Colosseo, contro una copia di HEAD: al PC disegni −2, triangoli da −18.900 (235) a +3.500 (500); al telefono disegni −3, triangoli da −3.500 a +1.950; dal 523 identico. Collaudo senza classi peggiorate, `FILI` identica, firma delle case a filo invariata. Tempo per fotogramma nel rumore nel 300 e nell'800; nel 500 non chiarito (riserva 1458).
+
+Voto del Colosseo (fonti / vicino / lontano / rovina = voto): prima 9 / 7 / 8 / 6 = 7, dopo 9 / 7 / 8 / 6 = 7. «Vicino» non sale: da vicino la folla è una trama sfocata e i senatori sono scatole; «rovina» non è toccata.
+
+## 9 bis. Seconda mano (18 dicembre 2026, tarda mattina; NON PUBBLICATO; riserve 1459-1466, scheda 236 aggiornata)
+
+Chiesta dalla sessione principale prima di pubblicare (l'utente: «Risolvi questo al primo giro possibile»). Nessuna fonte nuova: tutto poggia sul §4 e sulle figure 26-27 di Beste e Rea già guardate.
+
+- Muro del podio di 3,2 m in tutti gli anni: dal 523 il muro resta e dietro c'è un piano spoglio (ripiani, seggi, balaustra e palchi smontati); prima tornava il muro di 4 m. Cambia la geometria degli anni tardi e quindi il posto del verde dei ruderi (alberi sempre dentro l'anfiteatro) (riserva 1459).
+- Palchi: due pilastri di circa 2,8 m con piattabanda e un vano ad arco ribassato sul fronte, marmo con cornice, parapetto a transenne a croce; solo il palco nord ha la copertura a quattro colonne e tetto a padiglione della fig. 26, ipotesi di Beste e Rea (certezza C) fondata sul confronto con la base dell'obelisco di Teodosio (fig. 27); dei palchi non resta nulla (§1, p. 337). Misure della copertura nostre. Le due finestre a grata della fig. 26 non sono disegnate (riserva 1460).
+- Senatori seduti a figura (gambe piegate, grembo, busto, capo) e sgabelli con le gambe a croce sotto ogni posto; la forma dei seggi resta senza fonte (riserva 1461).
+- Folla: trama con una persona ogni 50 cm disegnata a punti (veste, spalle, capo); le gambe della prima fila pendono sull'alzata davanti, e così sparisce la fascia scura che si vedeva sul telefono (riserva 1462).
+- Di notte niente folla, senatori, gladiatori né belve: i giochi erano di giorno; restano gli sgabelli (riserva 1463).
+- Misura del 500 rifatta a tre coppie alternate (riserva 1464): il salto di 12-17 ms compare in una coppia su tre, nelle altre il lavoro sta entro 1-2 ms da HEAD; sul telefono mai sopra. `gente` −1 e −2 per mille: viene dal lavoro (la copia di HEAD della stessa ora dà 0), non dalle pedine tolte; causa non trovata (riserva 1465).
+- Peso al PC nel 500 +3.676 triangoli, telefono +1.934; dal 550 al più +36 (verde rimesso) (riserva 1466).
+
+Voto del Colosseo dopo la seconda mano: 9 / 7 / 8 / 6 = 7. «Vicino» non sale a 8: i senatori restano figure a blocchi, il vano sotto i palchi è una macchia nera.

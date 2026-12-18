@@ -3370,6 +3370,68 @@ var VARIANO0={x:289.5, z:60.0, ry:-.326};      // il posto del 28 novembre: ne r
    Felice», it.wikipedia). I carceres stanno al capo ovest della fila (260,3; 47,6), presso Santa Croce; il lato sud 6 m a sud della fila, il lato nord 6 m a sud delle pile dove
    l'acquedotto si avvicina di più; la curva a est, 565 m più in là. Il centro: 287,68; 56,55; asse 29,4 gradi a sud di est */
 var VARIANO={x:287.68, z:56.55, ry:-.513}, VARIANO_PF=5.94;      // VARIANO_PF: la quota del piano fermo sotto la pista (RM.pianiFermi, più sotto)
+/* Il podio dei senatori e i due palchi del Colosseo (18 dicembre 2026; l'utente: «verifica il Colosseo perché non è mai pieno di gente e la mancanza del palco dell'imperatore
+   e delle sedie dei senatori?»; fascicolo src/testi/dossier/colosseo-pubblico-palco.md, tabella al §4). COL_GIOCHI vero: la geometria degli anni dei giochi, fino al 522 (in fondo
+   al file, «Il Colosseo negli anni dei giochi»); falso: dal 523 il podio spoglio, con lo stesso muro di 3,2 m (il muro non ricresce) e dietro un piano senza ripiani, balaustra
+   né palchi (palchi, marmi e gradinate smontati sotto i Goti fino al 553: Beste e Rea 2022, §6-7; seconda mano del 18 dicembre: prima dal 523 tornava il muro di 4 m). Beste e Rea 2022 (§15-19): il muro del podio alto circa 3,2 m sopra l'arena (Platner e Ashby: «about 4»; Golvin 3,6), spesso 1,05 m; dietro, fino
+   all'ambulacro IV, 5,15 m divisi in cinque ripiani larghi circa 1 m; poi un salto di circa 0,9 m verso la prima fila. L'alzata dei ripiani (0,2 m) è quella del fascicolo.
+   Il palco dell'imperatore sta a NORD dell'asse corto (Beste e Rea, Elkins; Platner e Ashby), cioè a z locale negativa (con ry −0,3 la z locale va verso sud-sud-ovest):
+   piattaforma di circa 10,5 x 4,1 m sporgente fino al muro, salita con 14 gradini da 21 cm dall'ambulacro IV; la sua quota sull'arena è dedotta da noi (alla prima fila si
+   arriva all'ottavo o nono gradino da 21 cm: l'ambulacro sta circa 1,6 m sotto il primo ripiano, il palco circa 4,5 m sopra l'arena). Il palco di fronte, a sud, è uguale.
+   Il palco dell'imperatore ha la copertura proposta dagli autori (palcoColosseo, certezza C); parapetti e balaustra a schema, di marmo (bronzo o marmo: le fonti divergono); niente rete */
+var COL_GIOCHI=false, COL_ARENA=4.3, COL_MURO=.44, COL_SPALLA=4.405, COL_RIP=4.92, COL_RIPY=.54, COL_PRIMO=.63, COL_PALCO=[.525,.41,.57];      // raggi lunghi delle ellissi an(r) della voce colosseo (raggio corto r−1,6) e quote sulla base della voce; COL_PALCO: mezza larghezza, profondità e quota del piano dei palchi
+RM.COL_PODIO={arena:COL_ARENA, muro:COL_MURO, spalla:COL_SPALLA, rip:COL_RIP, ripy:COL_RIPY, primo:COL_PRIMO, palco:COL_PALCO};      // le stesse misure per i seggi e la folla dei giochi (giochi in js/scene-tappe.js)
+function podioSenatori(B,an){      // il podio degli anni dei giochi (COL_GIOCHI): muro, cima del muro, balaustra, cinque ripiani, salto verso la prima fila, i due palchi
+  var arena=an(COL_ARENA), sp=an(COL_SPALLA), k, j, i;
+  if(!COL_GIOCHI){ B.striscia(arena,.12,arena,COL_MURO,P.marmo).striscia(arena,COL_MURO,an(COL_RIP),COL_MURO,P.marmo); return; }      // dal 523: ripiani, balaustra e palchi smontati, resta il muro e dietro il piano spoglio (il salto verso la prima fila lo fa la gradinata)
+  B.striscia(arena,.12,arena,COL_MURO,P.marmo).striscia(arena,COL_MURO,sp,COL_MURO,P.marmo);      // il muro del podio, 3,2 m sull'arena, e la sua cima, larga quanto il muro (1,05 m)
+  for(k=0;k<5;k++){ var ra=COL_SPALLA+(COL_RIP-COL_SPALLA)*k/5, rb=COL_SPALLA+(COL_RIP-COL_SPALLA)*(k+1)/5, ya=COL_MURO+(COL_RIPY-COL_MURO)*k/5, yb=COL_MURO+(COL_RIPY-COL_MURO)*(k+1)/5;
+    B.striscia(an(ra),ya,an(ra),yb,P.marmo).striscia(an(ra),yb,an(rb),yb,P.marmo); }      // i cinque ripiani dei senatori (alzata, poi piano: dall'anello interno all'esterno, il piano guarda in su)
+  B.striscia(an(COL_RIP),COL_RIPY,an(COL_RIP),COL_PRIMO,P.marmo);      // il salto di circa 0,9 m verso la prima fila («probabilmente» un balteo fra senatori e cavalieri, Beste e Rea §17)
+  /* la balaustra sul ciglio del muro, alta 0,9 m e spessa 18 cm (misure nostre), interrotta davanti ai due palchi: fronte, retro e cima per ogni tratto dell'anello */
+  var A0=an(4.312), A1=an(4.33), y0=COL_MURO, y1=COL_MURO+.09, XP=COL_PALCO[0]+.01;
+  function pt(A,a,b,t,y){ return [A[a][0]+(A[b][0]-A[a][0])*t,y,A[a][1]+(A[b][1]-A[a][1])*t]; }
+  for(k=0;k<A0.length;k++){ j=(k+1)%A0.length; var x0=A0[k][0], x1=A0[j][0], tratti=[[0,1]];
+    if(!((x0>=XP&&x1>=XP)||(x0<=-XP&&x1<=-XP))){ var t1=(-XP-x0)/(x1-x0), t2=(XP-x0)/(x1-x0), lo=Math.max(0,Math.min(t1,t2)), hi=Math.min(1,Math.max(t1,t2)); tratti=[[0,lo],[hi,1]]; }      // il tratto davanti al palco (|x| sotto la mezza larghezza) si toglie
+    for(i=0;i<tratti.length;i++){ var a=tratti[i][0], b=tratti[i][1]; if(b-a<1e-4) continue;
+      B.quad(pt(A0,k,j,a,y0),pt(A0,k,j,b,y0),pt(A0,k,j,b,y1),pt(A0,k,j,a,y1),P.marmo).quad(pt(A1,k,j,a,y0),pt(A1,k,j,b,y0),pt(A1,k,j,b,y1),pt(A1,k,j,a,y1),P.marmo);
+      quadSu(B,pt(A0,k,j,a,y1),pt(A0,k,j,b,y1),pt(A1,k,j,b,y1),pt(A1,k,j,a,y1),P.marmo); } }
+  /* i due palchi sull'asse corto: piattaforma di marmo dal ciglio del muro all'indietro, sopra i primi quattro ripiani, col parapetto alto 0,9 m sui tre lati (schema) */
+  [-1,1].forEach(function(s){ palcoColosseo(B,s,s<0); });      // a nord (s −1, verso l'Esquilino) il palco dell'imperatore, coperto; a sud il palco di fronte, scoperto
+}
+/* Un palco del Colosseo (seconda mano, 18 dicembre 2026; fascicolo §2.3 e §4, Beste e Rea 2022 §25-29 e fig. 26). Letto: piattaforma di circa 10,5 x 4,1 m più alta dei ripiani,
+   retta sul fronte da due pilastri alti circa 2,8 m con una piattabanda o un arco ribassato, rivestita di marmo; parapetto a transenne a croce nella loro proposta;
+   «probabilmente coperta da una struttura fissa o da un baldacchino» (padiglione di quattro colonne col tetto nella fig. 26, sul confronto con la base dell'obelisco di Teodosio): certezza C.
+   A schema, nostro: larghezza dei pilastri, forma dell'arco, cornice, altezza delle colonne (3,2 m) e del tetto, passo delle transenne. Sui telefoni il parapetto è pieno (senza le croci) */
+function palcoColosseo(B,s,coperto){
+  var w=COL_PALCO[0], d=COL_PALCO[1], y=COL_PALCO[2], zf=s*(COL_ARENA-1.6-.01), zm=zf+s*d/2, ze=s*2.683, BUIO=RM.col(0x4a423a), OMBRA=RM.col(0x8a8076), k;
+  function verso(p,n){ var a=p[0], b=p[1], c=p[2], nx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]), ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]), nz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    return nx*n[0]+ny*n[1]+nz*n[2]<0?p.slice().reverse():p; }      // gira i punti perché la faccia guardi verso n
+  function faccia(p,n,col){ p=verso(p,n); if(p.length===3) B.tri(p[0],p[1],p[2],col); else B.quad(p[0],p[1],p[2],p[3],col); }
+  var VA=[0,0,-s];      // verso l'arena
+  B.scatola(2*w,y-COL_MURO+.01,d,0,COL_MURO-.01,zm,P.marmo);      // la piattaforma, 10,5 x 4,1 m, a filo del muro
+  B.scatola(2*w+.03,.018,.03,0,y-.03,zf-s*.003,P.marmo);      // la cornice sotto il parapetto
+  [-1,1].forEach(function(q){ B.scatola(.07,.28,.04,q*(w-.06),.12,s*2.68,P.marmo); });      // i due pilastri sul fronte, alti 2,8 m, incassati nel muro curvo (la faccia dell'arena sta fra 2,684 e 2,7)
+  B.scatola(2*w-.05,.04,.04,0,.40,s*2.68,P.marmo);      // la piattabanda sopra i pilastri, fino al piano del palco
+  var a=w-.095, n=6;      // fra i pilastri un vano scuro con la cima ad arco ribassato (la porta sotto il palco della fig. 26; forma nostra)
+  for(k=0;k<n;k++){ var x0=-a+2*a*k/n, x1=-a+2*a*(k+1)/n, h0=.33+.05*(1-Math.pow(x0/a,2)), h1=.33+.05*(1-Math.pow(x1/a,2));
+    faccia([[x0,.12,ze],[x1,.12,ze],[x1,h1,ze],[x0,h0,ze]],VA,OMBRA);
+    var u0=x0*.84, u1=x1*.84, zi=ze-s*.002; faccia([[u0,.12,zi],[u1,.12,zi],[u1,h1-.035,zi],[u0,h0-.035,zi]],VA,BUIO); }      // 18 dicembre: non più un rettangolo nero: l'imbotte in ombra e, dentro, il fondo più scuro
+  var yp=y, hp=.09, zp=zf+s*.009;      // il parapetto sulla fronte: corrimano, zoccolo e transenne a croce; sui fianchi pieno
+  B.scatola(2*w,.015,.018,0,yp+hp-.015,zp,P.marmo).scatola(2*w,.012,.018,0,yp,zp,P.marmo);
+  B.scatola(.018,hp,d-.018,-w+.009,yp,zm+s*.009,P.marmo).scatola(.018,hp,d-.018,w-.009,yp,zm+s*.009,P.marmo);
+  if(RM.piccolo) B.scatola(2*w,hp-.027,.006,0,yp+.012,zp,P.marmo);
+  else { var np=10, yb=yp+.012, yt=yp+hp-.015, t=.0045;
+    for(k=0;k<np;k++){ var xa=-w+2*w*k/np, xb=xa+2*w/np; [[xa,yb,xb,yt],[xa,yt,xb,yb]].forEach(function(L){ var dx=L[2]-L[0], dy=L[3]-L[1], l=Math.hypot(dx,dy), px=-dy/l*t, py=dx/l*t;
+      [[zp-s*.009,VA]].forEach(function(Z){ faccia([[L[0]+px,L[1]+py,Z[0]],[L[2]+px,L[3]+py,Z[0]],[L[2]-px,L[3]-py,Z[0]],[L[0]-px,L[1]-py,Z[0]]],Z[1],P.marmo); }); }); } }      // le croci, una faccia sola verso l'arena (il materiale è a due facce)
+  if(!coperto) return;
+  var hc=.32, yc=y+hc, xc=w-.03, zc0=zf+s*.03, zc1=zf+s*(d-.03);      // il padiglione della fig. 26 di Beste e Rea: quattro colonne e un tetto a padiglione (ipotesi loro, certezza C; misure nostre)
+  [[-xc,zc0],[xc,zc0],[-xc,zc1],[xc,zc1]].forEach(function(c){ B.cilindro(.02,hc,c[0],y,c[1],P.marmo,.017,6); });
+  B.scatola(2*w,.035,d,0,yc,zm,P.marmo);      // la trabeazione
+  var yt2=yc+.035, yr=yt2+.12, rx=w-d/2+.02, z0=zf, z1=zf+s*d;
+  faccia([[-w,yt2,z0],[w,yt2,z0],[rx,yr,zm],[-rx,yr,zm]],[0,1,-s],P.marmo); faccia([[w,yt2,z1],[-w,yt2,z1],[-rx,yr,zm],[rx,yr,zm]],[0,1,s],P.marmo);      // le falde lunghe
+  faccia([[w,yt2,z0],[w,yt2,z1],[rx,yr,zm]],[1,1,0],P.marmo); faccia([[-w,yt2,z1],[-w,yt2,z0],[-rx,yr,zm]],[-1,1,0],P.marmo);      // le falde di testa
+}
 
 /* ---------- elenco ---------- */
 var M=[
@@ -3412,9 +3474,10 @@ var M=[
     [1.28,2.48].forEach(function(y){ B.striscia(wc,y,wc,y+.1,P.marmo); });
     /* la cavea, a file di sedili */
     var arena=an(4.3), podio=an(4.62), ce=arena.map(function(){ return [0,0]; });
-    B.striscia(ce,.12,arena,.12,P.sabbia).striscia(arena,.12,arena,.52,P.marmo).striscia(arena,.52,podio,.52,P.marmo);                                                        // arena, e il podio a quattro metri
-    function gradinata(r0,r1,y0,y1,file,col){ for(j=0;j<file;j++){ var ra=r0+(r1-r0)*j/file, rb=r0+(r1-r0)*(j+1)/file, ya=y0+(y1-y0)*j/file, yb=y0+(y1-y0)*(j+1)/file; B.striscia(an(ra),ya,an(ra),yb,col).striscia(an(ra),yb,an(rb),yb,col); } }
-    gradinata(4.62,6.1,.52,1.75,10,P.marmo);                                                                                                                                 // maenianum primum
+    B.striscia(ce,.12,arena,.12,P.sabbia);                                                                                                                                    // l'arena
+    podioSenatori(B,an);                                                                                                                                                       // il podio: muro di 3,2 m in tutti gli anni; negli anni dei giochi ripiani, balaustra e palchi, dal 523 il ripiano spoglio (podioSenatori, più in alto)
+    function gradinata(r0,r1,y0,y1,file,col,yGiu){ for(j=0;j<file;j++){ var ra=r0+(r1-r0)*j/file, rb=r0+(r1-r0)*(j+1)/file, ya=y0+(y1-y0)*j/file, yb=y0+(y1-y0)*(j+1)/file; B.striscia(an(ra),j===0&&yGiu!=null?yGiu:ya,an(ra),yb,col).striscia(an(ra),yb,an(rb),yb,col); } }
+    gradinata(COL_RIP,6.1,COL_PRIMO,1.75,10,P.marmo,COL_GIOCHI?null:COL_MURO);                                                                                                                     // maenianum primum, dietro il podio dei senatori
     B.striscia(an(6.1),1.75,an(6.1),2.05,P.travertino); gradinata(6.1,7.5,2.05,3.35,8,P.travertino);                                                                         // il muro di cintura e il maenianum secundum
     B.striscia(an(7.5),3.35,an(7.5),3.75,P.travertino).striscia(an(7.5),3.75,i.filter(function(q,z){ return z%2===0; }),3.75,P.travertino);                                   // il muro e il ripiano del colonnato
     /* i sedili di legno, il colonnato in cima e il suo tetto sono dal 4 dicembre 2026 una voce a sé, colosseocima (più sotto), con la sua storia */
@@ -7645,6 +7708,16 @@ if(perId.muroolitorio && perId.muroolitorio.g) RM.cliccabili=(RM.cliccabili||[])
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=500?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Il Colosseo negli anni dei giochi (18 dicembre 2026; COL_GIOCHI e podioSenatori, più in alto). Stessa maglia, due geometrie: fino al 522 il podio dei senatori (muro di 3,2 m,
+   balaustra, cinque ripiani, i due palchi sull'asse corto) e la prima fila 1,1 m più in alto e più indietro; dal 523, finite le cacce, il podio spoglio con lo stesso muro
+   (Beste e Rea 2022: i due palchi «sicuramente» fra le parti smontate sotto i Goti, fino al 553; l'anno è quello dello stato «cava»). Il verde dei ruderi è scelto sulla
+   geometria del podio spoglio */
+(function(){ var o=perId.colosseo; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  COL_GIOCHI=true; var B=new RM.Costruttore(); o.fa(B); COL_GIOCHI=false; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.colosseoGiochi={g:g, gU:gU};      // per le prove
+  RM.moduli.push(function(anno){ var q=anno<523?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* L'area Capitolina negli anni tardi (13 dicembre 2026, vuoti, passo 5d; AC_TOLTE in areaCapitolina, più in alto). Stessa maglia, tre geometrie: quella di sempre fino al 719;
    dal 720 manca una colonna dei portici su cinque, dall'800 due su cinque, con l'architrave sopra; una su due delle mancanti è a terra. Anni e quote sono una scelta nostra,
    detta in scheda: nessuna fonte letta dice che cosa restasse dell'area dopo il 455 (riserva 1153); le colonne sono il primo materiale che si porta via. Lo stato resta
