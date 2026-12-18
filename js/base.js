@@ -1506,7 +1506,8 @@ function stradeIncroci(fitta,tenuta,materiale){
   /* il tracciato disegnato di ogni via, campionato ogni 2,5 m con la sua mezza larghezza */
   var V=S.map(function(s,iv){ var lin=fitta(allunga(smussa(s,W[iv],iv),iv)), cu=new THREE.CatmullRomCurve3(lin.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=cu.getLength(), m=Math.max(2,Math.ceil(L/PASSO_F)), P=[], p, kk;
     for(kk=0;kk<=m;kk++){ p=cu.getPointAt(kk/m); P.push({x:p.x, z:p.z, w:largaIn(W[iv],p.x,p.z)}); }
-    return {cu:cu, L:L, m:m, P:P, stub:new Uint8Array(m+1), sup:[]}; });
+    var t0x=P[1].x-P[0].x, t0z=P[1].z-P[0].z, l0=Math.hypot(t0x,t0z)||1, t1x=P[m].x-P[m-1].x, t1z=P[m].z-P[m-1].z, l1=Math.hypot(t1x,t1z)||1;      // i due capi col loro verso (segCapi, più sotto)
+    return {cu:cu, L:L, m:m, P:P, stub:new Uint8Array(m+1), sup:[], c0:[P[0].x,P[0].z,t0x/l0,t0z/l0], c1:[P[m].x,P[m].z,t1x/l1,t1z/l1]}; });
   /* griglia dei tratti di mezzeria */
   var CEL=2, G={}, RAG=.8+K_INC+.9;
   function cella(x,z){ return (Math.floor(x/CEL)+2000)*4096+Math.floor(z/CEL)+2000; }
@@ -1516,8 +1517,13 @@ function stradeIncroci(fitta,tenuta,materiale){
   function seg(x,z,iv,kk){ var a=V[iv].P[kk], b=V[iv].P[kk+1], dx=b.x-a.x, dz=b.z-a.z, l2=dx*dx+dz*dz||1e-12, t0=((x-a.x)*dx+(z-a.z)*dz)/l2, t=Math.max(0,Math.min(1,t0));
     if((kk===0&&t0<-1e-3)||(kk===V[iv].m-1&&t0>1+1e-3)) return [1e9,a.w];      // oltre il capo di una via non c'è via: il nastro finisce diritto, e chi la continua non si taglia su un mezzo cerchio che non c'è
     return [Math.hypot(a.x+dx*t-x,a.z+dz*t-z), a.w+(b.w-a.w)*t]; }
+  /* 18 dicembre 2026 (prova del clivo Capitolino): per il taglio, oltre il capo non c'è via neanche per i campioni vicini al capo (kk 1, 2…): seg() lo dice solo per il primo tratto, e i suoi mezzi cerchi sporgevano oltre il capo fino a mezza larghezza */
+  function segCapi(x,z,jv,kk){ var c0=V[jv].c0, c1=V[jv].c1, w=V[jv].P[kk].w;
+    if((x-c0[0])*c0[2]+(z-c0[1])*c0[3]<-1e-4 && Math.hypot(x-c0[0],z-c0[1])<2.5*w) return [1e9,w];
+    if((x-c1[0])*c1[2]+(z-c1[1])*c1[3]>1e-4 && Math.hypot(x-c1[0],z-c1[1])<2.5*w) return [1e9,w];
+    return seg(x,z,jv,kk); }
   /* dentro il nastro di una via che precede iv: negativo dentro (l'orlo è a zero) */
-  function dentroSup(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=1e9, q, r; for(q=0;q<L.length;q+=2){ if(!sopra(L[q],iv) || V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); m=Math.min(m,r[0]-r[1]); } return m; }
+  function dentroSup(x,z,iv){ var L=G[cella(x,z)]||VUOTO, m=1e9, q, r; for(q=0;q<L.length;q+=2){ if(!sopra(L[q],iv) || V[L[q]].stub[L[q+1]]) continue; r=iv===14&&L[q]===41?segCapi(x,z,L[q],L[q+1]):seg(x,z,L[q],L[q+1]); m=Math.min(m,r[0]-r[1]); } return m; }      // segCapi per ora solo dove la 14 entra nella 41: negli altri dodici incroci chiudeva il cuneo ma nel collaudo e negli anni tardi nascevano difetti nuovi (riserva 1475)
   /* vicino all'orlo di una via che la precede la via scende di 6 cm per ognuna (sfumando in 6 m): dove il taglio, fatto a sezioni, lascia un'unghia sopra l'altra via, le due facce
      non stanno alla stessa quota e si vede sempre quella che precede */
   function cala(x,z,iv){ var L=G[cella(x,z)]||VUOTO, D={}, q, r, s=0, jv; for(q=0;q<L.length;q+=2){ jv=L[q]; if(!sopra(jv,iv) || V[jv].stub[L[q+1]]) continue; r=seg(x,z,jv,L[q+1]); D[jv]=Math.min(D[jv]===undefined?1e9:D[jv],r[0]-r[1]); }
@@ -1656,6 +1662,18 @@ function stradeIncroci(fitta,tenuta,materiale){
         for(j=j0;j>=0&&j<n;j+=dir){ if(j!==j0) s+=Math.hypot(Nz.Z[pz.a+j].x-Nz.Z[pz.a+j-dir].x,Nz.Z[pz.a+j].z-Nz.Z[pz.a+j-dir].z); f=1-s*CALO_CAPO/Math.abs(dd); if(f<=0) break;
           Pj=lato?Nz.Z[pz.a+j].R:Nz.Z[pz.a+j].L; YP[lato][j]=Math.max(hq(Pj[0],Pj[1]),YP[lato][j]+dd*f); } }); });
     pz.YP=YP; }); });
+  /* 18 dicembre 2026 (l'utente, sul clivo Capitolino: «l'angolo che diventa quasi spaccato»): dove il clivo (via 41) nasce dalla via 14 la sua testa è obliqua sulla 14, che
+     scende verso il Foro, e la 41 sta in piano di traverso (alzata dalle sezioni vicine sulla rampa): lo spigolo sud della testa restava 8-10 cm di scena sopra la 14, un gradino di
+     80 cm-1 m. La 41 precede la 14 e la correzione dei capi vale solo per chi viene dopo: qui, per questa sola coppia, la testa della 41 prende la quota della 14 sotto ciascun
+     orlo e la differenza si spegne lungo la 41 come per i capi (CALO_CAPO), mai sotto il terreno */
+  (function(){ var N=nastri[41]; if(!N || !nastri[14]) return; N.pezzi.forEach(function(pz){ if(pz.a!==0 || !pz.YP) return; var YP=pz.YP, n=pz.b-pz.a+1, S=N.Z[pz.a];
+    [0,1].forEach(function(lato){ var P=lato?S.R:S.L, yt=quotaNastro(14,P[0],P[1]), dd, s=0, j, Pj, f; if(yt==null) return; dd=yt-YP[lato][0]; if(Math.abs(dd)<.005 || Math.abs(dd)>.3) return;
+      for(j=0;j<n;j++){ if(j) s+=Math.hypot(N.Z[pz.a+j].x-N.Z[pz.a+j-1].x,N.Z[pz.a+j].z-N.Z[pz.a+j-1].z); f=1-s*CALO_CAPO/Math.abs(dd); if(f<=0) break;
+        Pj=lato?N.Z[pz.a+j].R:N.Z[pz.a+j].L; YP[lato][j]=Math.max(hq(Pj[0],Pj[1]),YP[lato][j]+dd*f); } }); });
+    /* e gli orli della 14 tagliati lungo la testa e il fianco della 41 (la correzione dei capi tocca solo la prima e l'ultima sezione del pezzo) stanno alla quota della 41 */
+    nastri[14].pezzi.forEach(function(pz){ if(!pz.YP) return; for(var j=0;j<=pz.b-pz.a;j++){ var z=nastri[14].Z[pz.a+j];
+      [0,1].forEach(function(lato){ var P=lato?z.R:z.L, orlo=lato?(z.uvR!==1||z.dR===0):(z.uvL!==0||z.dL===0), yt; if(!orlo || viaSotto(P[0],P[1],14)!==41) return; yt=quotaNastro(41,P[0],P[1]);
+        if(yt!=null && Math.abs(yt-pz.YP[lato][j])<.3) pz.YP[lato][j]=Math.max(hq(P[0],P[1]),yt); }); } }); })();
   /* la geometria */
   var meshes=[];
   for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], alt=[], tpo=[], ten=tenuta(i);

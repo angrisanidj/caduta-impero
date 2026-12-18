@@ -2038,3 +2038,13 @@ Che cosa guardare:
 - In una tappa con una scena (274, 312, 357, 410, 455, 472, 476, 546, 552, 593, 663, 800, 846, 852), sotto il testo: il primo invito è «Guarda la scena»; un tocco porta alla città e fa partire la scena.
 
 Non a posto: nulla di noto sull'invito. Non provati: telefono vero, Safari, Firefox, tutto schermo.
+
+## 238. Clivo Capitolino: la strada arriva al tempio, l'angolo non si spacca più (18 dicembre 2026; NON PUBBLICATO)
+
+Che cosa guardare:
+- Anno 274 (anche 300 e 800), dal Foro salire lungo il clivo fino all'area Capitolina: il lastricato deve arrivare al primo gradino della scala di Giove, senza la striscia di terra di circa 5 m che c'era prima.
+- Lo stesso punto in cui l'utente aveva visto «l'angolo quasi spaccato», dove la via del clivo incontra quella che scende al Foro (sotto il tempio di Saturno, verso le botteghe del vico Iugario): non c'è più il cuneo di terra fra le due strade; la giunzione resta un poco a gradino (fino a 35 cm su un pendio ripido, prima 63) e la cucitura dritta si vede come cambio di luce.
+- La scena del 274 («Guarda la scena»): il corteo sale sulla strada e arriva sul lastricato davanti al tempio.
+- La scheda dell'area Capitolina: una frase nuova dice che il tratto di strada dentro l'area è una nostra ipotesi.
+
+Non a posto: la testa della via del clivo sporge di circa 1,5 m dentro l'altra strada sul lato sud; la curva a 121° presso la porta resta un angolo vivo (la smussatura provata faceva peggio ed è stata tolta); gli altri dodici incroci con lo stesso cuneo di terra NON sono stati corretti (riserva 1475). Non provati: telefono vero (le vedute a 375 x 812 inquadrano male il punto), notte, Safari, Firefox.

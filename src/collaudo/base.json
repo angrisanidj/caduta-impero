@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-18T11:10:54.233Z",
- "commit": "3cc33a7",
- "costruzione_ms": 39961,
+ "quando": "2026-12-18T12:39:28.172Z",
+ "commit": "1aa5da1",
+ "costruzione_ms": 85391,
  "anni": {
   "235": {
    "anno": 235,
@@ -1068,14 +1068,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -1122,6 +1114,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -1230,14 +1230,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -1335,6 +1327,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -1365,19 +1365,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -5730,11 +5730,11 @@
       },
       {
        "punti": 1,
-       "x": 401.2,
-       "z": 553,
+       "x": 406.2,
+       "z": 533.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (161 m)"
+       "dove": "Domus Augustana e stadio palatino (164 m)"
       },
       {
        "punti": 1,
@@ -5802,11 +5802,11 @@
       },
       {
        "punti": 1,
-       "x": 1479.3,
-       "z": -1992.4,
+       "x": 1468.8,
+       "z": -1975.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (281 m)"
+       "dove": "Mura Aureliane (272 m)"
       },
       {
        "punti": 1,
@@ -6242,11 +6242,11 @@
       },
       {
        "punti": 1,
-       "x": -3146.9,
-       "z": 3868,
+       "x": -3119.3,
+       "z": 3837.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "San Paolo fuori le mura (2396 m)"
+       "dove": "San Paolo fuori le mura (2367 m)"
       },
       {
        "punti": 1,
@@ -6458,6 +6458,14 @@
       },
       {
        "punti": 1,
+       "x": -356.7,
+       "z": 328,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro Boario"
+      },
+      {
+       "punti": 1,
        "x": 661.1,
        "z": 340.9,
        "che": "fuori",
@@ -6594,14 +6602,6 @@
       },
       {
        "punti": 1,
-       "x": -374.2,
-       "z": 641.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Sublicio (123 m)"
-      },
-      {
-       "punti": 1,
        "x": -651.3,
        "z": 1285.5,
        "che": "fuori",
@@ -6610,11 +6610,11 @@
       },
       {
        "punti": 1,
-       "x": -1404.7,
-       "z": 1595,
+       "x": -1396.7,
+       "z": 1576.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (297 m)"
+       "dove": "Magazzini di Seio (289 m)"
       },
       {
        "punti": 1,
@@ -7183,7 +7183,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48126
+     "figure": 48130
     },
     "dati.monumenti": {
      "n": 1,
@@ -7202,16 +7202,16 @@
     }
    },
    "tempi": {
-    "prepara": 2320,
-    "strade": 921,
-    "piani": 381,
-    "acquedotti": 18,
-    "appoggio": 55,
-    "scale": 130,
-    "ingressi": 94,
-    "ingombri": 931,
-    "facce": 388,
-    "gente": 332
+    "prepara": 2589,
+    "strade": 1258,
+    "piani": 378,
+    "acquedotti": 20,
+    "appoggio": 56,
+    "scale": 118,
+    "ingressi": 115,
+    "ingombri": 1138,
+    "facce": 427,
+    "gente": 512
    },
    "dati": {
     "tappe": 59,
@@ -7226,13 +7226,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1871431,
+    "triangoli": 1871435,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6368
+   "ms": 7854
   },
   "300": {
    "anno": 300,
@@ -8299,14 +8299,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -8353,6 +8345,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -8461,14 +8461,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -8566,6 +8558,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -8596,19 +8596,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -11495,7 +11495,7 @@
        "dove": "Ludus Magnus (153 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 901,
        "z": 441.1,
        "che": "fuori",
@@ -12728,11 +12728,11 @@
       },
       {
        "punti": 1,
-       "x": -1613.6,
-       "z": 422.3,
+       "x": -1594.3,
+       "z": 416.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (486 m)"
+       "dove": "Cantine del vino (474 m)"
       },
       {
        "punti": 1,
@@ -13304,11 +13304,11 @@
       },
       {
        "punti": 1,
-       "x": 436,
-       "z": -810,
+       "x": 424.7,
+       "z": -793.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (254 m)"
+       "dove": "Terme di Costantino (235 m)"
       },
       {
        "punti": 1,
@@ -13576,14 +13576,6 @@
       },
       {
        "punti": 1,
-       "x": 920.2,
-       "z": 445.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (178 m)"
-      },
-      {
-       "punti": 1,
        "x": 565.4,
        "z": -997.2,
        "che": "fuori",
@@ -13768,11 +13760,11 @@
       },
       {
        "punti": 1,
-       "x": -1495.9,
-       "z": 2270.8,
+       "x": -1487.5,
+       "z": 2259.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (722 m)"
+       "dove": "Monte Testaccio (709 m)"
       },
       {
        "punti": 1,
@@ -14421,6 +14413,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (52 m)"
+      },
+      {
+       "punti": 1,
+       "x": 697.6,
+       "z": 284.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (68 m)"
       }
      ],
      "perMille": {
@@ -14448,16 +14448,16 @@
     }
    },
    "tempi": {
-    "prepara": 1879,
-    "strade": 903,
-    "piani": 271,
-    "acquedotti": 15,
-    "appoggio": 66,
-    "scale": 102,
-    "ingressi": 104,
-    "ingombri": 847,
-    "facce": 318,
-    "gente": 335
+    "prepara": 2127,
+    "strade": 1039,
+    "piani": 270,
+    "acquedotti": 10,
+    "appoggio": 45,
+    "scale": 106,
+    "ingressi": 105,
+    "ingombri": 1072,
+    "facce": 411,
+    "gente": 511
    },
    "dati": {
     "tappe": 59,
@@ -14472,13 +14472,13 @@
    },
    "peso": {
     "disegni": 245,
-    "triangoli": 2111034,
+    "triangoli": 2111038,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5726
+   "ms": 6831
   },
   "410": {
    "anno": 410,
@@ -15564,14 +15564,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -15618,6 +15610,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -15726,14 +15726,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -15831,6 +15823,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -15861,19 +15861,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -18859,16 +18859,16 @@
     }
    },
    "tempi": {
-    "prepara": 2553,
-    "strade": 1232,
-    "piani": 433,
-    "acquedotti": 17,
-    "appoggio": 54,
-    "scale": 152,
-    "ingressi": 98,
-    "ingombri": 965,
-    "facce": 485,
-    "gente": 574
+    "prepara": 3100,
+    "strade": 1241,
+    "piani": 363,
+    "acquedotti": 14,
+    "appoggio": 55,
+    "scale": 172,
+    "ingressi": 94,
+    "ingombri": 1163,
+    "facce": 418,
+    "gente": 404
    },
    "dati": {
     "tappe": 59,
@@ -18883,13 +18883,13 @@
    },
    "peso": {
     "disegni": 282,
-    "triangoli": 2194368,
+    "triangoli": 2194372,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 7712
+   "ms": 8108
   },
   "550": {
    "anno": 550,
@@ -19959,14 +19959,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -20013,6 +20005,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -20121,14 +20121,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -20226,6 +20218,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -20256,19 +20256,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -23470,16 +23470,16 @@
     }
    },
    "tempi": {
-    "prepara": 2206,
-    "strade": 1011,
-    "piani": 337,
-    "acquedotti": 14,
-    "appoggio": 48,
-    "scale": 145,
-    "ingressi": 117,
-    "ingombri": 960,
-    "facce": 359,
-    "gente": 18
+    "prepara": 2614,
+    "strade": 1758,
+    "piani": 401,
+    "acquedotti": 20,
+    "appoggio": 61,
+    "scale": 218,
+    "ingressi": 108,
+    "ingombri": 1180,
+    "facce": 432,
+    "gente": 35
    },
    "dati": {
     "tappe": 59,
@@ -23494,13 +23494,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2808967,
+    "triangoli": 2808971,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5932
+   "ms": 7941
   },
   "800": {
    "anno": 800,
@@ -24570,14 +24570,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -24624,6 +24616,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -24732,14 +24732,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -24837,6 +24829,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -24867,19 +24867,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -28259,16 +28259,16 @@
     }
    },
    "tempi": {
-    "prepara": 3053,
-    "strade": 947,
-    "piani": 314,
-    "acquedotti": 17,
+    "prepara": 3515,
+    "strade": 1363,
+    "piani": 411,
+    "acquedotti": 18,
     "appoggio": 71,
-    "scale": 145,
-    "ingressi": 116,
-    "ingombri": 822,
-    "facce": 322,
-    "gente": 42
+    "scale": 142,
+    "ingressi": 119,
+    "ingombri": 1236,
+    "facce": 493,
+    "gente": 125
    },
    "dati": {
     "tappe": 59,
@@ -28283,13 +28283,13 @@
    },
    "peso": {
     "disegni": 273,
-    "triangoli": 3049391,
+    "triangoli": 3049395,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6914
+   "ms": 9253
   },
   "852": {
    "anno": 852,
@@ -29368,14 +29368,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -29422,6 +29414,14 @@
        "che": "orlo della via 2 sospeso",
        "quanto": 74,
        "dove": "San Paolo fuori le mura (1499 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1209.1,
+       "z": 1263.7,
+       "che": "orlo della via 10 sospeso",
+       "quanto": 67,
+       "dove": "Torri di Leone IV sul Tevere (143 m)"
       }
      ],
      "tuttiCasi": [
@@ -29530,14 +29530,6 @@
        "dove": "Mura leonine (120 m)"
       },
       {
-       "punti": 4,
-       "x": -177.3,
-       "z": 57.8,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 82,
-       "dove": "Taberne del vico Iugario (47 m)"
-      },
-      {
        "punti": 1,
        "x": -222.9,
        "z": -399,
@@ -29635,6 +29627,14 @@
       },
       {
        "punti": 1,
+       "x": -247.4,
+       "z": 92.2,
+       "che": "orlo della via 41 sospeso",
+       "quanto": 56,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1188.6,
        "z": 1241.3,
        "che": "orlo della via 10 sospeso",
@@ -29665,19 +29665,19 @@
        "dove": "Santa Sabina (94 m)"
       },
       {
-       "punti": 5,
-       "x": -175.2,
-       "z": 55.9,
+       "punti": 4,
+       "x": -179.1,
+       "z": 51.4,
        "che": "gradino lungo la via 14",
-       "quanto": 46,
+       "quanto": 37,
        "dove": "Taberne del vico Iugario (53 m)"
       },
       {
        "punti": 1,
-       "x": -226.1,
-       "z": 84,
+       "x": -227.7,
+       "z": 84.6,
        "che": "gradino lungo la via 41",
-       "quanto": 25,
+       "quanto": 19,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -33942,16 +33942,16 @@
     }
    },
    "tempi": {
-    "prepara": 2131,
-    "strade": 1055,
-    "piani": 400,
-    "acquedotti": 16,
-    "appoggio": 58,
-    "scale": 134,
-    "ingressi": 122,
-    "ingombri": 1248,
-    "facce": 426,
-    "gente": 39
+    "prepara": 3945,
+    "strade": 1271,
+    "piani": 585,
+    "acquedotti": 27,
+    "appoggio": 953,
+    "scale": 289,
+    "ingressi": 303,
+    "ingombri": 1586,
+    "facce": 988,
+    "gente": 178
    },
    "dati": {
     "tappe": 59,
@@ -33966,18 +33966,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3045196,
+    "triangoli": 3045200,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6786
+   "ms": 12364
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 26630,
+  "ms": 33130,
   "errori": 0,
   "testi": []
  },

@@ -3483,6 +3483,8 @@ function lascia(s){      // la scena torna da costruire: via dalla città, geome
 function chiudiScena(cambio){
   var era=chiesta; chiesta=null; fermaTutte(); if(!cambio && window.RM_pagina) modScena(RM_pagina.annoOra());
   PIGRE.forEach(function(s){ if(!s.auto && (s.fatta||s.it)) lascia(s); });
+  giornoDiNuovo();      // la notte di una sequenza finita (410) non resta accesa nella tappa a scena chiusa (18 dicembre 2026)
+  if(RM.chiediOmbra) RM.chiediOmbra();      // la mappa delle ombre non si rifà da sola (js/base.js, autoUpdate falso): senza, restavano le ombre delle figure appena tolte (ponte Milvio, 18 dicembre 2026)
   if(era && era.anno===800 && interno800 && !interno800.attivo()) { interno800.figli.forEach(function(o){ o.traverse(function(m){ if(m.geometry) m.geometry.dispose(); }); }); interno800.liberato=true; }      // l'interno di San Pietro resta costruito (riserva 1066), ma la scheda grafica lo lascia: lo ricarica three quando si rivede
   assegna(); segna(); }
 function chiedi(){

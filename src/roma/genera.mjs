@@ -233,7 +233,7 @@ const VIE=[
      rupe del Campidoglio (fino al 60-90%): ora gira sulla spalla sud-est del colle e arriva all'ingresso dell'area lungo l'asse del tempio, così la rampa (ripiano del clivo in
      js/base.js) ha la lunghezza che serve. Resta larga come prima: stretta come la 14, la 14 la precedeva e il capo allungato della 14 si sovrapponeva al suo primo tratto
      (due nastri alla stessa quota nel collaudo). Il giro sulla spalla è schema: della parte alta del clivo non resta traccia */
-  {nome:'clivo Capitolino, ultimo tratto', p:[[-18.1,5.3],[-20.2,7.6],[-22.4,9],[-24.2,8.85],[-25.12,7.1],[-26.06,5.35],[-27,3.6]], vie:[], aggancio:[14,null]},
+  {nome:'clivo Capitolino, ultimo tratto', p:[[-18.1,5.3],[-20.2,7.6],[-22.4,9],[-24.2,8.85],[-25.12,7.1],[-26.06,5.35],[-27,3.6],[-27.3,3.1]], vie:[], aggancio:[14,null]},
   /* 42: davanti al tempio di Adriano, dalla via Lata. Il tempio guarda a est, verso la via; il tratto è schema (nessuna fonte letta dice come ci si arrivava) */
   {nome:'davanti al tempio di Adriano', p:[[-36.6,-81.2],[-45.7,-81]], vie:[], stretta:true, aggancio:[0,null]},
   /* 43 (5 dicembre 2026, giro A; l'utente: «Questo ponte di legno … finisce nel vuoto?»): la testata sinistra del ponte Sublicio stava a 39 m dalla via Ostiense. Platner e Ashby,
