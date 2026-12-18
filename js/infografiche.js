@@ -3500,7 +3500,7 @@ function disegnaBarbari(svg,S,W,H){
   /* B. il Reno, 406: di notte */
   var VB=vista([432,184],piccolo||!oriz?120:150,piccolo||!oriz?78:84), FB=carta(VB,statiDi(406)), notte=el('rect',{x:r1(mb[0]),y:r1(mb[1]),width:r1(mb[2]),height:r1(mb[3]),rx:12,'class':'ig-bb-notte'},FB.zoom);
   FB.zoom.appendChild(FB.sopra);
-  var rV=rotta(FB.sopra,defs,[[516.9,200.6],[490,200],[468.8,198.5],[438.8,181.2],[418,176.5]].map(FB.M),{c:CP.vandali,nome:'Vandali e Alani',dove:.55,dy:18}), rS=rotta(FB.sopra,defs,[[470,168],[440,177],[414,184]].map(FB.M),{c:CP.svevi,nome:'Svevi',dove:.4,dy:-12});
+  var rV=rotta(FB.sopra,defs,[[516.9,200.6],[490,200],[468.8,198.5],[438.8,181.2],[418,176.5]].map(FB.M),{c:CP.vandali,nome:'Vandali e Alani',dove:.55,dy:18}), rS=rotta(FB.sopra,defs,[[470,165],[446,170.5],[421,175]].map(FB.M),{c:CP.svevi,nome:'Svevi',dove:.4,dy:-12});      // 18 dicembre 2026 (l'utente: «È corretto che passano il Reno in due posti separati?»): no, nessuna fonte letta dà due passaggi; la freccia degli Svevi finiva a sud di Magonza solo per disegno, ora arriva allo stesso punto dei Vandali
   var mag=luogo(FB.sopra,FB.C('magonza'),'Magonza',-9,4,'end','grande'), reno=tx(FB.sopra,FB.M([421,160])[0],FB.M([421,160])[1],'ig-bb-fiume','Reno','middle');
   var fMag=segnoCarta(FB.sopra,'fuoco',FB.M([415.9,175.6]),1.2), dB=data(FB,'31 dicembre 406','o un anno prima, secondo alcuni studiosi');
   var avvB=tx(FB.sopra,mb[0]+mb[2]-10,mb[1]+mb[3]-10,'ig-m-avverte su-carta chiaro','il punto del passaggio: uno schema','end'); if(largo(avvB)>mb[2]*.6) avvB.textContent='passaggio: schema';
