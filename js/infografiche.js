@@ -3516,6 +3516,13 @@ function disegnaCarteBarbari(svg,S,W,H){
   if(oriz){ var mw=Math.round(W*(piccolo&&H<=420?.7:piccolo?.66:.64))-pad; mb=[pad,pad,mw,H-2*pad]; cb=[pad+mw+(piccolo?12:26),pad+2,W-(pad+mw+(piccolo?12:26))-pad,H-2*pad-4]; }      // col telefono coricato la carta prende un poco di più (riserva 100)
   else { var mh=Math.round(Math.min(H*.6,(W-2*pad)/1.25)); mb=[pad,pad,W-2*pad,mh]; cb=[pad,pad+mh+12,W-2*pad,H-(pad+mh+12)-6]; }
   function vista(c,w,h){ var r=mb[2]/mb[3]; if(w/h<r) w=h*r; else h=w/r; return [c[0]-w/2,c[1]-h/2,w,h]; }
+  function scatola(e){ var b=e.getBBox(), m=e.getCTM(); return [m.e+b.x*m.a,m.f+b.y*m.d,m.e+(b.x+b.width)*m.a,m.f+(b.y+b.height)*m.d]; }      // in piedi (18 dicembre 2026): le scritte che si toccano sul telefono si spostano fra posti scritti qui sotto
+  function urta(a,b){ return a[0]<b[2]+2&&b[0]<a[2]+2&&a[1]<b[3]+2&&b[1]<a[3]+2; }
+  function ostacoli(F,e){ var g=e.parentNode; return [].filter.call(F.sopra.querySelectorAll('text,rect.ig-bb-tag-r,rect.ig-bb-fascia,rect.ig-bb-cita-fondo'),function(o){ return o!==e&&o.parentNode!==g&&(o.tagName==='rect'||o.textContent!==''); }).map(scatola); }
+  function libera(F,e,posti){ var x0=+e.getAttribute('x'), y0=+e.getAttribute('y'), a0=e.getAttribute('text-anchor'), alt=ostacoli(F,e);      // il primo posto libero (dentro la carta, senza toccare altre scritte); se nessuno lo è, resta dov'era
+    for(var i=0;i<posti.length;i++){ e.setAttribute('x',r1(x0+posti[i][0])); e.setAttribute('y',r1(y0+posti[i][1])); if(posti[i][2]) e.setAttribute('text-anchor',posti[i][2]); else if(a0) e.setAttribute('text-anchor',a0);
+      var b=scatola(e); if(b[0]>=mb[0]+4&&b[2]<=mb[0]+mb[2]-4&&b[1]>=mb[1]+2&&b[3]<=mb[1]+mb[3]-2&&!alt.some(function(o){ return urta(b,o); })) return true; }
+    e.setAttribute('x',r1(x0)); e.setAttribute('y',r1(y0)); if(a0) e.setAttribute('text-anchor',a0); return false; }
   var nC=0; function carta(V,stati){ var g=el('g',{'class':'ig-atto'},svg), F=finestra(g,defs,'ig-bb-c'+(++nC),V,mb,{stati:stati}); F.atto=g;
     Object.keys(stati||{}).forEach(function(r){ if(stati[r]==='regno:unni'&&G.regioni[r]){ var p=el('path',{d:G.regioni[r].d,'class':'ig-fin-reg ig-bb-unni'},null); F.carta.insertBefore(p,F.carta.querySelector('image')); F.reg[r]=p; } });
     return F; }
@@ -3547,9 +3554,14 @@ function disegnaCarteBarbari(svg,S,W,H){
   var mag=luogo(FB.sopra,FB.C('magonza'),'Magonza',-9,4,'end','grande'), reno=tx(FB.sopra,FB.M([421,160])[0],FB.M([421,160])[1],'ig-bb-fiume','Reno','middle');
   var fMag=segnoCarta(FB.sopra,'fuoco',FB.M([415.9,175.6]),1.2), dB=data(FB,'31 dicembre 406','o un anno prima, secondo alcuni studiosi');
   var avvB=tx(FB.sopra,mb[0]+mb[2]-10,mb[1]+mb[3]-10,'ig-m-avverte su-carta chiaro','il punto del passaggio: uno schema','end');
+  if(!oriz){ var bR=reno.getBBox(), bDB=dB.getBBox(); if(bR.y<bDB.y+bDB.height+3&&bR.x<bDB.x+bDB.width+3){ var qRn=FB.M([421,194]); reno.setAttribute('x',r1(qRn[0])); reno.setAttribute('y',r1(qRn[1])); } }      // in piedi «Reno» finiva sotto «o un anno prima…»: scende lungo il fiume, sotto Magonza
+  if(!oriz) libera(FB,rS.et,[[0,0],[0,26],[-26,0],[26,0]]);      // e «Svevi» sotto la data, a 375x600
   /* C. l'elenco di Girolamo sulle Gallie */
-  var VC=vista([366,252],220,200), FC=carta(VC,statiDi(406));
   var LISTA=['Quadi','Vandali','Sarmati','Alani','Gepidi','Eruli','Sassoni','Burgundi','Alamanni'], POS=[[336,178],[392,196],[312,214],[364,226],[404,246],[322,256],[372,268],[344,296],[396,288]], tag=[];
+  var VC=vista([366,252],220,200);
+  if(!oriz){ var aC=mb[1]+32, bC=mb[1]+mb[3]-78, kC=mb[3]/VC[3];      // fra la nota in alto e la citazione in basso (18 dicembre 2026, iPhone dell'utente a 393x700: «Burgundi» sotto la citazione, «Quadi» contro la nota)
+    if(mb[1]+(178-VC[1])*kC<aC||mb[1]+(296-VC[1])*kC>bC){ var sC=(bC-aC)/(296-178), hC=mb[3]/sC; VC=vista([366,178+hC/2-(aC-mb[1])/sC],1,hC); POS=POS.slice(); POS[7]=[322,296]; POS[8]=[400,290]; } }      // i nomi restano dove li mette la pagina: cambia solo quanta Gallia si vede
+  var FC=carta(VC,statiDi(406));
   LISTA.forEach(function(n,j){ var q=FC.M(POS[j]), g=el('g',{'class':'ig-bb-tag',transform:'translate('+xy(q)+')'},FC.sopra), t=tx(g,0,4,'ig-bb-tag-t',n,'middle'), w=largo(t)+14;
     el('rect',{x:r1(-w/2),y:-9,width:r1(w),height:18,rx:9,'class':'ig-bb-tag-r'},g).parentNode.insertBefore(g.lastChild,t); g._t=T[3]+1400+j*330; tag.push(g); });
   var magC=luogo(FC.sopra,FC.C('magonza'),'Magonza',8,oriz?-6:16,'start','grande'), fMagC=segnoCarta(FC.sopra,'fuoco',FC.M([415.9,175.6]),1);
@@ -3557,6 +3569,10 @@ function disegnaCarteBarbari(svg,S,W,H){
   cit.lastChild.setAttribute('dy',5);
   var citF=el('rect',{x:r1(mb[0]+6),y:r1(qy-8),width:r1(qw+14),height:r1(cit._h+16),rx:10,'class':'ig-bb-cita-fondo'},null); cit.insertBefore(citF,cit.firstChild);
   var avvC=tx(FC.sopra,mb[0]+10,mb[1]+16,'ig-m-avverte su-carta','i nomi sono sparsi: Girolamo non dice dove','start'); if(largo(avvC)>mb[2]-20) avvC.textContent='nomi sparsi: senza un luogo';
+  if(!oriz&&tag.some(function(g,i){ return tag.some(function(h2,j){ return j>i&&urta(scatola(g.firstChild),scatola(h2.firstChild)); }); })){      // in piedi e con la carta bassa (375x600) le targhette si toccavano: in righe di tre o quattro, fra la nota e la citazione
+    var lw=Math.max.apply(null,tag.map(function(g){ return +g.firstChild.getAttribute('width'); }))+6, rh=Math.min(24,(mb[3]-32-78)/3), nc=Math.max(3,Math.min(4,Math.floor((mb[2]-16)/lw))), x1=mb[0]+mb[2]/2-(nc-1)*lw/2, nm=[scatola(magC.querySelector('text')),scatola(magC.firstChild)], posti=[];
+    for(var rr=0;rr<3;rr++) for(var cc=0;cc<nc;cc++){ var px=x1+cc*lw, py=aC+rh*(rr+.5)+2; if(!nm.some(function(o){ return urta([px-lw/2+3,py-9,px+lw/2-3,py+9],o); })) posti.push([px,py]); }      // i posti che toccano Magonza restano vuoti
+    if(posti.length>=tag.length) tag.forEach(function(g,j){ g.setAttribute('transform','translate('+r1(posti[j][0])+','+r1(posti[j][1])+')'); }); }
   /* D. perché: gli Unni ancora lontani; le truppe richiamate in Italia */
   var VD=vista([548,232],piccolo||!oriz?400:470,piccolo||!oriz?240:250), FD=carta(VD,statiDi(406)), uD=G.popoli.unni.t[3];
   var unniD=punto(FD,[uD[1],uD[2]],'Unni','unni',0,-12,'middle'), renoD=luogo(FD.sopra,FD.C('magonza'),'il Reno',-9,4,'end');
@@ -3577,15 +3593,20 @@ function disegnaCarteBarbari(svg,S,W,H){
   fondo(rT.et,'ig-bb-fascia');
   var legD=el('g',{'class':'ig-bb-leg'},FD.sopra), ly=mb[1]+mb[3]-14, lxD=mb[0]+14; [['ig-bb-unni','dominio degli Unni'],['roma','Occidente romano']].forEach(function(v){ el('rect',{x:r1(lxD),y:r1(ly-9),width:12,height:10,rx:2,'class':'ig-bb-leg-r '+v[0]},legD); lxD+=largo(tx(legD,lxD+17,ly,'ig-bb-leg-t',v[1]))+32; });      // la seconda voce dopo la larghezza vera della prima (a 393 il quadratino copriva «Unni»)
   var dD=data(FD,'406','perché passarono il Reno?');
+  if(!oriz){ var bT=tDist.getBBox(), bD=dD.getBBox(); if(bT.y<bD.y+bD.height+4&&bT.x<bD.x+bD.width+4){ var giuD=quota+7+bT.height+2-(quota-7); tDist.setAttribute('y',r1(quota-7+giuD)); var fD=tDist.previousSibling; if(fD&&fD.tagName==='rect') fD.setAttribute('y',r1(+fD.getAttribute('y')+giuD)); } }      // in piedi e con la carta bassa (iPhone, 393x700) la targhetta copriva «perché passarono il Reno?»: va sotto la staffa
+  if(!oriz) libera(FD,renoD.querySelector('text'),[[0,0],[0,14],[18,14,'start'],[18,0,'start']]);      // e «il Reno» sotto «perché passarono il Reno?» (375x600)
   /* E. la strada dei Vandali */
-  var VE=vista([318,330],piccolo||!oriz?380:380,345), FE=carta(VE,statiDi(439));
+  var VE=vista([318,330],piccolo||!oriz?380:380,345);
+  if(!oriz&&mb[1]+(487-VE[1])*mb[3]/VE[3]>mb[1]+mb[3]-26){ VE=vista([318,330],1,157*mb[3]/(mb[3]/2-26)); }      // in piedi la nota «le tappe sono delle fonti…» stava sopra la freccia sul mare (iPhone, 393x700)
+  var FE=carta(VE,statiDi(439));
   var STRADA=[[415.9,175.6],[355.6,187],[333.2,170.3],[322.1,212.3],[292.1,288.1],[258.7,308.6],[252.9,312.2],[219.4,315.7],[191.7,304.5],[176.9,303.3],[168,356.1],[162.2,378.5],[169.3,411.2],[160.8,441.9],[157.6,443.8],[156.9,459.1],[180.4,485],[229.7,480.3],[265.1,472.4],[295.6,459.2],[349.9,467.5],[391.4,455.7],[412.5,465.1],[433.2,465.9]];
-  var rE=rotta(FE.sopra,defs,STRADA.map(FE.M),{c:CP.vandali}), rE2=rotta(FE.sopra,defs,[[436,460],[452,420],[466,382],[472,356]].map(FE.M),{c:CP.vandali,schema:true,nome:'455, dal mare',dove:.5,dy:0,dx:-14,an:'end'});
+  var rE=rotta(FE.sopra,defs,STRADA.map(FE.M),{c:CP.vandali}), rE2=rotta(FE.sopra,defs,[[436,460],[452,420],[466,382],[472,356]].map(FE.M),{c:CP.vandali,schema:true,nome:'455, dal mare',dove:.5,dy:oriz?0:14,dx:oriz?-14:12,an:oriz?'end':'start'});
   if(!oriz) rE2.et.setAttribute('dy',-10);
   var TAPPE_E=[[[415.9,175.6],'406','Reno',8,oriz&&!piccolo?-4:16,'start'],[[252.9,312.2],'409','Pirenei',8,12,'start'],[[160.8,441.9],'429','Gibilterra',8,-8,'start'],[[433.2,465.9],'439','Cartagine',-9,-27,'end'],[[473.2,351.3],'455','Roma',8,-6,'start']], pE=[];      // in piedi «406» sotto il punto del Reno: sopra usciva dal riquadro della carta (7 dicembre 2026)
   TAPPE_E.forEach(function(q,j){ var g=el('g',{'class':'ig-bb-tappa',transform:'translate('+xy(FE.M(q[0]))+')'},FE.sopra); el('circle',{r:5,'class':'ig-bb-tappa-p'},g); var t=tx(g,q[3],q[4],'ig-bb-tappa-a',q[1],q[5]); tx(g,q[3],q[4]+19,'ig-bb-tappa-n',q[2],q[5]); pE.push(g); });
   var avvE=tx(FE.sopra,mb[0]+mb[2]-10,mb[1]+mb[3]-8,'ig-m-avverte su-carta','le tappe sono delle fonti, la strada è uno schema','end');
   var dE=data(FE,'409-455','la strada dei Vandali');
+  if(!oriz) libera(FE,rE2.et,[[0,0],[0,12],[-26,-14,'end']]);      // in piedi «455, dal mare» toccava «439» (iPhone, 393x700): sta a destra della linea tratteggiata, sotto «Roma»; se tocca ancora qualcosa si sposta
   /* F. i destini: una riga per popolo */
   var gR=el('g',{'class':'ig-atto'},svg), fb=[pad+(oriz?6:0),pad,W-2*pad-(oriz?12:0),H-2*pad], cl=oriz?(piccolo?109:162):102, A0=350, A1=860, x0=fb[0]+cl, x1=fb[0]+fb[2]-22, X=function(a){ return x0+(a-A0)/(A1-A0)*(x1-x0); };
   var RIGHE=[['Goti (Visigoti)','goti',[[376,418,'mov'],[418,711,'regno']],[[376,'Danubio'],[418,'Aquitania'],[507,'Vouillé']],[711,'711']],
@@ -3710,6 +3731,11 @@ function disegnaCarteBarbari(svg,S,W,H){
     });
   }
   function scriviK(ii){ gKq.textContent=''; var c=KR[ii]; if(!c) return; var y=yK, fondo=cb[1]+cb[3];
+    if(ii===6&&!oriz&&y+c.length*28>fondo+10){ var rhK=Math.max(20,Math.min(28,(fondo-y)/2)), wK=(cb[2]-14)/2;      // le quattro tappe due per riga: in fila, a 393x700, «439 Cartagine» era mozzato e «455 Roma» non c'era
+      c.forEach(function(r,j){ var x=cb[0]+(j%2)*(wK+14), yy=y+Math.floor(j/2)*rhK, g=el('g',null,gKq);
+        el('line',{x1:r1(x),x2:r1(x+wK),y1:r1(yy),y2:r1(yy),'class':'ig-p-sch-filo'},g);
+        tx(g,x,yy+rhK*.66,'ig-p-sch-k',r[0].toUpperCase()); var v=tx(g,x+wK,yy+rhK*.66,'ig-p-sch-v',r[1],'end'); v.style.fontSize='15px'; });
+      return; }
     c.forEach(function(r){ var g=el('g',null,gKq), kk=tx(g,cb[0],0,'ig-p-sch-k',''), v=tx(g,0,0,'ig-p-sch-v','',oriz?'start':'end'); v.style.fontSize=(oriz&&!piccolo?22:15)+'px';
       adatta(kk,r[0].toUpperCase(),cb[2],{righe:2,min:11}); var nk=kk.childNodes.length||1, lk=kk._lh||14, sotto=oriz||largo(kk)+12+(function(){ v.textContent=r[1]; return largo(v); })()>cb[2];
       if(sotto){ v.setAttribute('x',r1(cb[0])); v.setAttribute('text-anchor','start'); }
