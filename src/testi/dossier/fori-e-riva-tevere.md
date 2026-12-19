@@ -363,3 +363,109 @@ Che cosa ne viene. (1) Il lastricato di travertino è visto da traverso 3,5 (pia
 - SCELTE NOSTRE dette in pagina (scheda e `index.html`): larghezza della piazza (83 m), capo nord-ovest, altezze, ordine, tetti, misura delle basi, colore della cella, fine del tempio.
 - CONTI: case da 2.420 a 2.416 (con `?fronti=tutte` da 2.884 a 2.880, firma 1838817395, 15 righe della tabella riscritte); piazze 7.587 triangoli contro 6.185; tempio una maglia, 544 triangoli; collaudo con una copia di HEAD della stessa ora: disegni +1 in tutti gli anni (il tempio), nessuna classe peggiorata, `gente` che balla per le case tolte (provato su una copia di HEAD con le sole quattro case tolte).
 - VOTO del tempio 4 (fonti 5 / vicino 5 / lontano 5 / rovina 4), riga nuova in `src/design/voti-monumenti.md`.
+
+## 14. Lo spiazzo davanti al teatro di Marcello, il colore della terra e le vie mancanti (20 dicembre 2026, sola ricerca e misura)
+
+Domanda dell'utente: lo spiazzo bianco davanti al teatro di Marcello ha senso? Ha senso il colore della terra? Mancano vie? Consegna `src/prove/consegne/consegna-marcello-balbo-1-verifica-suolo-vie.md`; strumenti in `src/prove/gmarcellobalbo/` (fuori dal repository). Nessun file servito toccato. Modello letto al commit `92a187a`. Nelle coordinate «lungo» (l) e «verso il fiume» (t) della sezione 13, t 0 è la fronte dei portici d'Ottavia e di Filippo; 1 unità = 10 m.
+
+### 14.1 Le fonti nuove su cui poggia questa sezione
+- LETTO: Ciancio Rossetto 2018, *Porticus Octaviae: fase augustea* (ATTA 28), pp. 29-30 con le note 37-41, dal testo della pagina pubblica di Academia (`academia.edu/44281355`, senza conto). Le FIGURE non si vedono senza entrare: la fig. 4 (lastricato davanti al propileo) NON è stata guardata.
+- LETTO: Tucci 1993, *Nuove ricerche sulla topografia dell'area del circo Flaminio* (Studi Romani XLI), pp. 229-230 e 237-242; GUARDATA la tav. XIII (base comunale 1:500 del 1981). Pp. 231-236 (edificio dei Calderari, tempio dei Dioscuri, collettore) non lette per intero.
+- LETTO: Pasqui, *Notizie degli Scavi* 1910, pp. 162 e 243, nella trascrizione di info.roma.it (ID 10307), non sul fascicolo.
+- LETTO: Vitti 2010, MEFRA 122/2, pp. 561-565 (copia locale `src/prove/ricteatri/dl/u-vitti/`).
+- LETTO: Montalbano 2019 (tesi sulla viabilità del Campo Marzio), pp. 143-147, 168-170, 207-234.
+- GUARDATA E MISURATA: Gatti 1979, fig. 1 (pianta con scala, datata 1960; allegato dell'utente `01-Gatti-1979-fig1.png`). Riportata sulla scena su sette punti in piedi oggi (templi B, C, D di largo Argentina, propileo d'Ottavia, Apollo, Bellona, teatro di Marcello): scarto medio 1,3 m, massimo 2,5 m; scala trovata 0,803 m per punto contro 0,806 della barra. Strumento `gatti.py`. È LA BASE BUONA per le vie a est della Crypta e per la via dei portici.
+- GUARDATA: la fotografia dei frammenti 30abc, 30def e di Balbo (Gatti, Strenna dei Romanisti 1979, fig. 5, p. 272): le vie lì disegnate sono quelle della fig. 1.
+- GUARDATE di nuovo: Lanciani tavv. 21 e 28; mosaico di Digital Augustan Rome.
+
+### 14.2 LO SPIAZZO: dove il lastricato è attestato
+| Settore | Che cosa dice la fonte | Fase | In scena |
+|---|---|---|---|
+| davanti al propileo d'Ottavia e all'ala est | due lastre sotto l'avancorpo del propileo, altri tratti davanti all'ala est; grandi blocchi di travertino, 1,91 m sopra il piano repubblicano; canaletta sotto, larga 0,70 m (Ciancio Rossetto pp. 29-30, note 39-41) | augustea | t 0-0,5; l −2/+5; certo |
+| davanti ai portici, via del Portico d'Ottavia (1910) | platea di travertino fra la fila delle colonne e una cunetta incavata nei massi, a 11,00 m dalle colonne e parallela, vista per 30 m; lastre larghe 1,33 m, lunghe 1,30-2,10, spesse 0,37 (Pasqui p. 243; profondità 7 m, il BullCom dice 4,50: Tucci nota 31) | non detta | t 0-1,1; l dentro −20/0; certo |
+| davanti al portico di Filippo, piazza Giudea (1889-90) | platea di travertino con cunetta uguale, a 5,40 m, al piede di un muro di tufo (Tucci p. 240) | non detta | fra l −20 e −12, t 0-1; posto entro 10 m |
+| lato del fiume, villino Lupi, piazza delle Cinque Scole | platea di travertino a 6 m, cunetta di 0,35 m a 0,60 m da tre gradini di travertino, altra platea circa 1 m più in alto (Pasqui; Tucci nota 31) | non detta, due livelli | presso (−73; 2), davanti ai Castori; entro 10-15 m |
+| capo nord-ovest, scuola comunale (1906) | lastroni di travertino a 4,70 m (Tucci p. 241) | non detta | presso (−78/−82; −8/−4) |
+| fra Apollo e Bellona e attorno al teatro di Marcello | lastre augustee di 1,20-1,40 x 0,60-0,70 m, spesse 0,30; accanto al teatro ne seguono la curva (Vitti p. 562) | augustea; poi rifatte con pezzi di reimpiego alla stessa quota, prima del V secolo | giro della cavea; certo |
+
+- CHE COSA SI SA DEL CENTRO: nessuno scavo letto. Ciancio Rossetto, nota 38, è la frase che decide: in età augustea il travertino c'era «almeno» nelle fasce laterali, quelle dove passava la viabilità; non ci sono elementi per escludere che tutta l'area fosse pavimentata, e i vari tratti trovati per lei dicono che lo era; quote e date dei tratti non si possono legare fra loro. Tucci (p. 229): nel I secolo il circo diventa «una grande piazza lastricata», come mostra la Forma Urbis. Montalbano (p. 145, nota 714): la superficie «dovette mantenere» la terra battuta per i suoi molti usi, ma la frase riguarda il tempo prima di Augusto, perché la nota stessa dà il travertino come augusteo. QUINDI: piazza lastricata = due studiosi su tre, centro non scavato = IPOTESI BUONA, da dire in pagina come tale.
+- IL LASTRICATO ARRIVA AL TEATRO? Sì, attorno alla facciata (Vitti), ma per lui quello è il lastricato dell'area dei templi e del Foro Olitorio («da Apollo alla Speranza»), forse un'altra piazza. Nel modello fra lo spiazzo e la cavea resta una fascia di terra: senza fonte. La correzione giusta è un anello di travertino lungo la facciata che unisca lo spiazzo all'area davanti ad Apollo e Bellona.
+- L'ERRORE VERO DEL MODELLO È L'ORLO DEI PORTICI: la fascia attestata meglio (t 0-1,1, fra le colonne e la cunetta) da noi è terra con sopra la via 23 di selce, e il travertino comincia dove la fonte mette la cunetta. Gatti disegna lì la via dei portici larga 14-15 m (fronte t 0, margine del circo t 1,5, misurati sulla fig. 1), e la nota 38 dice che quelle fasce di travertino ERANO la strada.
+
+### 14.3 In quali anni (235-852)
+- 235-V secolo: travertino. Attorno a Marcello fu rifatto con pezzi di reimpiego alla stessa quota (travertini, marmi, qualche basolo) prima che vi cadesse sopra la fronte del tempio di Apollo, «nell'ambito del V sec.»; poi rappezzi in scaglie di travertino e marmo su malta (Vitti pp. 562-565, figg. 11-13 guardate). Attenzione: la DATA è la sua ipotesi («in attesa della pubblicazione dei dati di scavo») e la didascalia della sua fig. 11 chiama «altomedievale» la stessa pavimentazione che il testo mette prima del V secolo: la fonte non è concorde con sé stessa. Un'iscrizione del 421-423 attesta edifici «in Circo» ancora in discreto stato (Vitti nota 49).
+- V secolo: rocchi e trabeazione del tempio di Apollo restano in terra sul lastricato. Nel modello non si vede (non verificato anno per anno): piccola cosa, con fonte.
+- VI-IX secolo: NESSUNA fonte letta dice com'era la piazza. Si sa solo che il travertino non fu tolto tutto: nel Quattrocento in piazza Giudea se ne cavava ancora (Tucci pp. 237-238). Il degrado a chiazze del modello fra 560 e 760 è quindi uno schema nostro; non contraddice ciò che si è letto.
+- CONCLUSIONE: il lastricato può restare in tutti gli anni; le due piazze (Flaminio e quella dei templi) devono però avere lo stesso materiale.
+
+### 14.4 Il colore, e perché lo spiazzo è bianco uniforme
+- MISURATO sulla pagina nel 235, di giorno, dall'alto (un campione per superficie): spiazzo (227, 212, 187), con una deviazione di 10-12; terra accanto (160, 128, 87). Lo stacco di luminosità è 214 contro 132.
+- GUARDATO il lastricato vero: Vitti, figg. 10 e 11 (bianco e nero: lastre rettangolari ben leggibili, fughe larghe e scure, orli consumati, chiazze) e fig. 12 (a colori, reimpiego fra Apollo e teatro: facce chiare da circa (166, 156, 146) a (224, 210, 199), mediana (197, 187, 178), con pezzi grigi quasi neri). È una fotografia non calibrata, con marmi in mezzo: dice il CARATTERE (grigio caldo, molto variato), non un valore da copiare. Guardata anche su Commons la fotografia dell'area (`upload.wikimedia.org/wikipedia/commons/d/d0/Area_Teatro_di_Marcello.jpg`): il lastricato si vede poco, fra l'erba. Non trovata su Commons una buona fotografia a colori del lastricato augusteo (cercato nelle categorie del portico d'Ottavia e del tempio di Apollo e con tre ricerche libere).
+- PERCHÉ DA NOI È UNIFORME, letto in `js/base.js` (righe 863-873 circa, peso `trv`): (1) una tinta sola, `vec3(0.6,0.56,0.48)`, su 2,3 ettari; (2) i giunti vengono dalla trama dei basoli poligonali di selce, 60 cm, che da 50-100 m si spiana nella media: non sono lastre di travertino; (3) nessuna macchia a grande scala, nessuna corsia consumata, nessuna cunetta. Al Foro Olitorio la tinta è la stessa, ma lo spazio è stretto, chiuso dai templi e tagliato dalla via 47. La piazza di Apollo e Bellona invece (voce «Area davanti ad Apollo e Bellona», senza `at`) è disegnata come un vicolo di selce: per Vitti era di travertino, ed è per questo che lo spiazzo sembra un pezzo a sé.
+- PROPOSTA (solo shader, nessun triangolo): lastre rettangolari di circa 1,3-2,1 x 1,33 m nella fascia dei portici e 1,2-1,4 x 0,6-0,7 m attorno al teatro (misure lette); a distanza, una variazione di tono per gruppi di lastre e macchie larghe, perché i giunti da lontano spariscono comunque; tono più basso e più grigio (da provare a occhio: 10-20% in meno di luminosità, scelta nostra); la cunetta scura a 11 m dalle colonne (letta). Corsie consumate: verosimili, senza fonte qui. Attenzione: la tinta è comune ad altre piazze di travertino, quindi la modifica tocca anche loro, oppure va limitata.
+
+### 14.5 La via 23 che attraversa lo spiazzo
+- A nord-ovest di x −80 la 23 segue la via vera (la XV di Montalbano, linea di Gatti fig. 1) entro pochi metri. Ai portici la via vera correva DAVANTI alle colonne, t 0-1,5: da noi la 23 sta quasi lì fino a (−64,7; −4,5).
+- Poi nel modello la 23 gira e TAGLIA la piazza, (−62; 3,4) (−61; 13), fino a (−59,7; 17,9): nessuna fonte letta mette lì una via di selce. È un raccordo del modello.
+- La fonte dà due cose diverse: la via dei portici prosegue verso il propileo e Apollo (Gatti); un passaggio largo più di 5 m corre fra la piazza e il teatro verso il fiume (XXXII, Montalbano pp. 215-216). Il tratto va quindi spostato sul bordo del teatro, e sopra la piazza la via si deve leggere come travertino, non come nastro scuro coi marciapiedi.
+
+### 14.6 Le vie mancanti
+Nessuna di queste vie ha una voce in `VIE` di `src/roma/genera.mjs` (salvo la 23 e la 47, da correggere). I tracciati vengono da Gatti fig. 1 riportata (scarto medio 1,3 m) dove è detto «Gatti», e sono stati provati sul modello (2.416 case): «case» sono quelle toccate dalla via alla larghezza scritta. Numeri romani: vie di Montalbano 2019.
+
+| Sigla | Via | Punti in scena | Lunga / larga | Case toccate | Certezza |
+|---|---|---|---|---|---|
+| A1 | via dei portici, davanti a Ottavia (XV) | (−64,7; −4,5) (−61; −2,35) (−58,1; −0,2) (−57,6; 1,4) | 96 m / 14-15 m (misurata su Gatti); provata a 12, tocca l'ingombro di `ottavia` presso il propileo | 0 | alta |
+| B1 | fra piazza e teatro (XXXII); al posto del taglio della 23 | (−57,6; 1,4) (−58,6; 5) (−59,2; 9) (−59,6; 13) (−59,7; 17,9) | 167 m / più di 5 m (letta) | 0 | media (esiste; posto entro 10 m circa) |
+| D1 | ai piedi del Campidoglio: la 47 prolungata verso nord | (−42,55; 3,2) (−41,5; −2) (−40,6; −6) (−37,5; −9) (−37,3; −12,5) (−38,5; −17) (−39,8; −21,5) (−41,2; −27,2) | 324 m / 9 m letti a est di Bellona; provata a 6 | 4 a 6 m (1595, 1996, 2003, 2001); 6 a 9 m | alta fino all'altezza di Bellona; IPOTESI più a nord |
+| E3 | alternativa a D1: capo nord della 47 verso la Crypta | (−49,1; −14,5) (−46,5; −13,4) (−43,6; −9,6) (−43,2; −5) (−42,6; −1) | 163 m / 5 m | 0 | IPOTESI NOSTRA |
+| E1 | via dei Polacchi (XVIII) | (−48,4; −26,2) (−47,4; −24,7) (−46,9; −22,3) (−47; −20,2) (−47,7; −16,7) (−49,1; −14,5; ultimo tratto raccordo nostro) | 125 m / 5 m; pendenza fino al 17% | 0 | alta (Gatti; basoli trovati in via dei Polacchi) |
+| C1 | a nord della Crypta, Botteghe Oscure (XIX), fino alla via Lata | (−66; −25,6) (−58,5; −25,5) (−50,2; −25,8) (−48,4; −26,2) (−41,2; −27,6) (−34,5; −29,3) (−28,5; −32,5) (−22; −37) | 466 m / 6 m | 4, sfiorate (1994, 2000, 2008, 2016) | alta fra x −58 e −34 (Gatti); il resto raccordo |
+| F1 | a est della Crypta (XVI) | (−49; −19,3) (−47; −19,8) (−44,9; −19,5) (−42,5; −19) (−39,2; −18) | 101 m / 6,5-7,5 (letta), provata a 6 | 1 (1995) | alta |
+| G1 | a est della Crypta (XVII) | (−49,2; −21,6) (−47,2; −22,5) (−42,5; −23,4) (−40,4; −23,6) | 91 m / da 2,8 a 8 (letta), provata a 4 | 0 | alta |
+| H1 | Falegnami-Funari, fra Balbo e Ottavia | (−78,5; −14,2) (−76,8; −16,6) (−72,5; −16,7) (−65,3; −15,6) (−62,6; −14,65) (−55,4; −14,65) (−49,1; −14,5) | 309 m / 5 m; tocca l'ingombro di `balbo` | 2 (1980, 1984) | media (basolato a 4,10 m, NSc 1894, da Montalbano) |
+| I1 | San Nicola de' Cesarini, lato est dei templi (XXV/XXXI) | (−66; −25,6) (−66; −29,7) (−66,2; −32,5) (−66,6; −37,2) (−65; −42) | 167 m / 6 m | 1 (1986) | media |
+| J1 | a sud di Pompeo (XXX) | (−97,3; −22,1) (−90; −22,2) (−78,6; −22,2) (−73; −23,2) (−66; −25,6) | 318 m / 5 m | 0 | media; il portico di Pompeo del modello arriva circa 12 m più a sud della via vera |
+| L1 | via di Torre Argentina (XLI) | (−74,6; −39,3) (−74,6; −58) | 187 m / 5 m | 0 | media |
+| O1 | vicus Aesculeti | (−104,9; −14,3) (−93; −2,8) (−89,4; 0,7) (−81; 3,1); per unirla alla J1 serve la traversa (−97,3; −22,1) (−104,9; −14,3), 109 m | 303 m / 6 m | 5 (1964, 1967, 1968, 1970, 1974), più 1 (1966) per la traversa | alta (Gatti, Lanciani tav. 28) |
+
+- LETTO sulla via ai piedi del Campidoglio (Vitti p. 565): basolato di selce a est di Bellona, da 14,98 a 14,60 m sul mare, pendenza circa 6%, conservato per 5,20 m, carreggiata «almeno di 9 m»; basoli di reimpiego, età imperiale avanzata o tarda; solchi e molti rappezzi, uso prolungato. La fig. 8 (guardata) la disegna a tratteggio, quasi nord-sud, divergente dal tempio. Nel modello la pendenza della D1 arriva al 21% (17% su un tracciato più dritto, che però tocca 5 case): è il colle del modello, non la fonte.
+- DATE: per Botteghe Oscure/Minucia una via di terra passa dal 420-430 sul portico sud raso, con cinque battuti fino al 750 circa e uso ancora nel IX secolo (Meneghini, `vie-medioevo.md`): la C1 serve quindi in TUTTI gli anni, basolata prima, di terra poi (lo fa già lo shader dal 700; qui la fonte dice dal V). Per le altre nessuna data di abbandono letta.
+- DA NON FARE ORA: le vie del Sudario e dei Chiavari cadono dentro l'ingombro di `pompeo`; F1 e G1 finiscono contro il muro della Crypta (è vero anche in Gatti, ma il collaudo conta i capi: `strade.capi`).
+- LA SCELTA SULLA 47: oggi finisce di netto nella terra accanto a Bellona (visto in `v-terra.png`; è la riserva 1506, punto 2).
+  - Scelta 1, D1: pro, è la via attestata e va dove le fonti la mandano; contro, 4-6 case e un tratto ripido.
+  - Scelta 2, E3 + E1 + C1: pro, nessuna casa per E3 ed E1 e rete chiusa fino alla via Lata; contro, E3 è un raccordo nostro, da dire in scheda. 4 case sfiorate, tutte per la C1.
+  - CONSIGLIO: D1 a 6 m con C1. È la via vera, e il tratto in più si dice ipotesi. Case toccate in tutto: 8 al più, tutte da riprovare con spostamenti di 1-3 m; la scelta 2 resta come riparo se il collaudo boccia la pendenza.
+
+### 14.7 Il colore della terra
+- FONTI: nessuna fra quelle lette descrive il suolo FRA LE CASE del Campo Marzio meridionale. Danno: travertino nelle piazze (14.2), basoli di selce nelle vie (Montalbano, pp. 207-234), terra battuta nel circo prima di Augusto, giardini solo dentro il portico di Pompeo; dal V secolo vie di terra battuta sopra la Minucia, con il piano che sale di 1,3-1,5 m (Meneghini). «Terra nuda» come fondo della zona in età imperiale non ha quindi una fonte; nemmeno un altro materiale ce l'ha.
+- MISURATO nel 300 nel riquadro x −100/−38, z −42/12, senza la riva (32,8 ettari): suolo nudo 39%, monumenti 28%, case 20%, piazza del circo 8,4%, vie 2,1%, vicoli 2,0%. Le strade vere sono troppo poche. Attorno alla Crypta c'è una fascia vuota quasi continua.
+- TINTA: sullo schermo è una sabbia bruna sola, uguale da Bellona al Tevere. In `js/base.js` (righe 547-577) c'è già un battuto più scuro e grigio, ma solo vicino alle case; il commento stesso lo dice schema senza fonte. Dove i monumenti sono grandi e le case poche resta il fondo chiaro.
+- PROPOSTA: non cercare «il colore giusto» per 12,8 ettari di vuoto, ma ridurre il vuoto con ciò che ha fonte: A1 e B1, l'anello di travertino attorno a Marcello, D1 e C1, poi E1, F1, G1, I1. Tutte le vie della tabella 14.6 insieme coprono circa 1,5 ettari (lunghezza per larghezza, in parte fuori dal riquadro misurato e in parte sopra piazze e vicoli che ci sono già): il resto resta battuto. Per quel resto, usare anche attorno ai monumenti il battuto già presente accanto alle case, con chiazze: è uno schema, da dire in pagina.
+- NON FATTO PERCHÉ FUORI TEMA: si può estendere lo stesso metodo (prima le vie e le piazze attestate, poi il battuto attorno ai monumenti) ai piedi del Campidoglio e ai Fori. I fianchi del colle sono un'altra cosa: roccia, muri e case, non suolo.
+
+### 14.8 TABELLA PER CHI COSTRUISCE, nell'ordine proposto
+Costi STIMATI dalla maglia di oggi (31.291 triangoli, 72 km di vie: circa 0,33 per metro di via; piazze a maglia di 6 m circa 0,055 per metro quadrato); stessa maglia, quindi nessun disegno in più atteso. Da rimisurare. Le case sono toccate, non per forza tolte.
+
+| Ordine | Cosa | Dove | Certezza | Anni | Triangoli | Case |
+|---|---|---|---|---|---|---|
+| 1 | travertino a lastre, con toni diversi, cunetta, tono più grigio | shader, peso `trv` | misure delle lastre e cunetta lette; toni nostri | tutti; chiazze dal 560 come ora | 0 | 0 |
+| 2 | allargare la piazza fino alle colonne: lato nord da t 1,1 a t 0 | voce `Circo Flaminio` di `PIAZZE` | alta fra l −20 e +5 | tutti | +200 circa | 0 |
+| 3 | togliere il taglio della via 23 e portarla su A1 + B1, sopra il travertino | `VIE` e generatore | A1 alta, B1 media | tutti | quasi pari | 0 |
+| 4 | anello di travertino attorno alla cavea, e `at:-.6` alla piazza di Apollo e Bellona | `PIAZZE` | alta (Vitti); che le due piazze si tocchino è ipotesi | tutti | +100-200 | 0 |
+| 5 | D1: la 47 prolungata a nord | `VIE` (voce 47 allungata) | alta a sud, ipotesi a nord | tutti; terra dal 700 | +110-200 | 4 (a 6 m) |
+| 6 | C1: Botteghe Oscure fino alla via Lata | `VIE`, in coda | alta nel mezzo | basoli, poi terra dal 420-430 a ovest | +150-250 | 4 sfiorate |
+| 7 | E1 e I1 | `VIE`, in coda | alta / media | tutti | +100-150 | 1 |
+| 8 | J1, L1, H1, O1, F1, G1 | `VIE`, in coda | vedi 14.6 | tutti | +400-600 | 9 |
+| 9 | battuto attorno ai monumenti | shader | SCHEMA | tutti | 0 | 0 |
+
+UN GIRO CHIUSO ragionevole sono i punti 1-6: risponde allo spiazzo, alla via che finisce nel nulla e al vuoto più visto. 7-8 insieme in un secondo giro. Avvertenze: voci nuove in coda a `VIE`; nessun capo che finisca nel nulla; rifare firma e tabella delle case a filo, `FILI`, e guardare `SENZA_CASE` e gli ingressi del propileo e del teatro; lo shader del travertino tocca anche il Foro Olitorio e le altre piazze col medesimo `at`.
+
+### 14.9 Alternative sullo spiazzo
+- TUTTO TRAVERTINO, meglio disegnato (consigliata): pro, è la lettura di Ciancio Rossetto e Tucci e non cambia la geometria; contro, il centro è ipotesi e va detto in pagina.
+- TRAVERTINO SOLO NELLE FASCE, terra battuta al centro: pro, mostra solo l'attestato; contro, nessuna fonte letta dice «terra battuta» DOPO Augusto, quindi il centro sarebbe un'ipotesi lo stesso, e più debole.
+- TOGLIERE LO SPIAZZO: contro le fonti.
+
+### 14.10 Senza fonte, non raggiunto, da far aprire all'utente
+- SENZA FONTE: materiale del centro della piazza; stato della piazza fra VI e IX secolo; suolo fra le case; tinta antica del travertino calpestato; tracciato della via ai piedi del colle a nord di Bellona; se la piazza del circo e quella dei templi si toccassero.
+- NON RAGGIUNTO O NON VISTO: le figure di Ciancio Rossetto 2018 (la pagina pubblica di Academia dà solo il testo); i frammenti 30, 35 e 37 della Forma Urbis su Stanford NON sono stati aperti in questo giro (visti solo nella fotografia di Gatti 1979 e nella sua pianta); Tucci pp. 231-236 non lette per intero; Notizie degli Scavi 1888, 1906 e 1909 non lette sul fascicolo.
+- DA FAR APRIRE ALL'UTENTE, in ordine di utilità: 1 Ciancio Rossetto 2018, fig. 4 (lastricato davanti al propileo) e fig. 9 (Academia, entrando); 2 *Bullettino Comunale* 1910, pp. 248-249 (la platea con la cunetta); 3 Coarelli 1997, *Il Campo Marzio*, sul circo Flaminio; 4 la voce «Circus Flaminius» del LTUR I, per la larghezza e il centro; 5 la pianta generale di Manacorda 2001, per le vie attorno alla Crypta.
