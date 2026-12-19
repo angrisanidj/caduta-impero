@@ -305,6 +305,27 @@ var SAP_DICH='uniform float uSapQ; uniform vec3 uSapCol;', SAP_TINTA='diffuseCol
    (mattone di circa 4,5 cm e letto di malta), mattoni lunghi 42 cm sfalsati a caso da un corso all'altro, giunti di malta più chiari del mattone; si vedono solo
    da pochi metri e poi sfumano, come i conci (prima i muri di mattone avevano i blocchi da 3,6 m); più lontano restano macchie di mattoni di tinta diversa.
    Misure a occhio, scelta di resa (si veda il giro 4a nelle fonti). */
+/* Solo nel materiale dei monumenti e nel ramo vicino della Curia (stucco 0,05).
+   Passo di 1,50 m dall'imbotte esterna (2,30 m dall'asse), taglio agli estremi.
+   Il disegno riparte a ogni giunto. Il rapporto fra i colori lineari conserva la luce del materiale. */
+var MARMI_CURIA=[
+  'if(vTipo>0.055){',
+  '  float rosa=step(0.065,vTipo), lastra=(abs(qC.x)-0.23)/0.15;',
+  '  float px=max(0.00001,fwC*sC.y/0.18), bordo=0.15*abs(fract(lastra+0.5)-0.5);',
+  '  float fuga=(1.0-smoothstep(0.0008-px*0.5,0.0008+px*0.5,bordo))*min(1.0,0.0016/px);',
+  '  vec2 pM=vec2(qC.x+0.56*qC.y,qC.y-0.31*qC.x)*vec2(23.0,32.0)+vec2(7.7,2.4)*floor(lastra)+rosa*9.3;',
+  '  float fineM=1.0-smoothstep(0.004,0.023,fwC);',
+  '  float grana=0.0; if(fineM>0.0){ grana=(ptN(pM*4.3)-0.5+0.38*(ptN(pM*13.8)-0.5)*fineM)*fineM; }',
+  '  float vena=ptN(pM+vec2(0.53,-0.46)*grana)-0.5;',
+  '  float ramo=ptN(vec2(pM.y,-pM.x)*1.6+vena*0.55+5.1)-0.5;',
+  '  float larga=1.0-smoothstep(0.008,0.039,fwC);',
+  '  float scura=(1.0-smoothstep(0.008,0.068,abs(vena+0.12*grana)))*larga;',
+  '  float filo=(1.0-smoothstep(0.005,0.043,abs(ramo+0.1*grana)))*fineM;',
+  '  vec3 fondo=vec3(1.0)+(0.09+0.43*rosa)*(vena+0.4*ramo)+grana*0.14;',
+  '  vec3 pietra=mix(fondo,vec3(0.276,0.200,0.367),max(scura*0.68,filo*0.34));',
+  '  if(rosa>0.5) pietra=mix(mix(fondo,vec3(0.512,0.298,0.357),scura*0.69),vec3(1.988,2.341,2.183),filo*0.7);',
+  '  diffuseColor.rgb*=mix(vec3(1.0),pietra*(1.0-0.46*fuga),vicC); vicC=0.0;',
+  '}else '].join(String.fromCharCode(10));
 var CONCI_T=[
   'if(vTipo<0.5 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);',
   '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);',      // il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
@@ -320,12 +341,12 @@ var CONCI_T=[
   '    #endif',
   '    float cgA=step(fract(sin(dot(floor(gC),vec2(269.5,183.3)))*43758.5453),0.16*cgP); jC*=1.0+cgP*(0.2+1.0*cgA);',      // giro 4b bis: col tempo gli spigoli dei conci si consumano e i giunti si aprono (fotografie del teatro di Marcello e dell'arco di Costantino, nelle fonti); in un concio su sei, nell'800, il giunto attorno è una fessura larga
   '    float giunto=(1.0-smoothstep(jC-fwC*0.5,jC+fwC*0.5,dG))*min(1.0,2.0*jC/fwC);',      // sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
-  '    if(vTipo>0.025 && vTipo<0.075) giunto=2.15*(1.0-smoothstep(1.6*jC-fwC*0.5,1.6*jC+fwC*0.5,dG))*min(1.0,3.2*jC/fwC);',      // stucco della Curia (tipo 0,05): stessa maglia di conci, giunto più largo e marcato
+  '    if(vTipo>0.025 && vTipo<0.075){ MARMO giunto=2.15*(1.0-smoothstep(1.6*jC-fwC*0.5,1.6*jC+fwC*0.5,dG))*min(1.0,3.2*jC/fwC); }',      // stucco della Curia (tipo 0,05): stessa maglia di conci, giunto più largo e marcato
   '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5;',
   '    diffuseColor.rgb*=1.0+vicC*(mix(0.09,0.14,mtC)*tono+(mix(-0.16,0.1,mtC)-cgP*(0.04+0.11*cgA))*giunto); }',      // fra i mattoni la malta è più chiara
   '  if(mtC>0.5 && uPatQ>0.75){ vec2 g2C=qC/vec2(0.08,0.035); g2C.x+=0.5*floor(g2C.y); float v2C=(1.0-smoothstep(0.012,0.05,max(fwidth(qC.x),fwidth(qC.y))*0.18/0.035))*KF*(1.0-vicC);',      // il mattone a mezza distanza: macchie di 80 x 35 cm di mattoni di tinta diversa (partite e recuperi), dove i filari non si vedono più
   '    diffuseColor.rgb*=1.0+v2C*0.2*(fract(sin(dot(floor(g2C),vec2(41.3,289.1)))*43758.5453)-0.5); } }'].join(String.fromCharCode(10));
-var CONCI=CONCI_T.replace(/CK/g,'0.3333').replace(/KF/g,'1.0');
+var CONCI=CONCI_T.replace('MARMO','').replace(/CK/g,'0.3333').replace(/KF/g,'1.0');
 /* Tegole e coppi (giro 4a, 6 dicembre 2026). Prima le coperture (tipo 1: coppi, bronzo, oro) erano un colore pieno: da vicino un tetto era una lastra liscia.
    Ora da vicino si leggono le file del tetto romano: la tegola piana larga circa mezzo metro, il coppo che copre il giunto fra due tegole (un terzo del passo),
    la gola d'ombra accanto al coppo e, ogni 55 cm lungo la falda, l'orlo della tegola di sopra; un poco di differenza di tono fra una tegola e l'altra.
@@ -788,7 +809,7 @@ var FOTO_C=FOTO_MODO?['if(fwF>0.0){ float cF=texture2D(tFoto,uvF).r; float soF=0
     '  #endif',
     '  diffuseColor.rgb*=max(0.05,1.0+fwF*uFotoP.y*(1.0+0.8*soF)*(cF-0.5)*2.0); }'].join(String.fromCharCode(10)):'';
 if(!FOTO_MODO) FOTO_W='float fwF=0.0;';
-var CONCI_R=CONCI_T.replace(/CK/g,'uFotoP.z').replace(/KF/g,'(1.0-0.9*fwF)');      // uFotoP.z: la grandezza dei conci finti (1 = quella di prima; gli archi 0,4, a misura d'uomo)
+var CONCI_R=CONCI_T.replace('MARMO',MARMI_CURIA).replace(/CK/g,'uFotoP.z').replace(/KF/g,'(1.0-0.9*fwF)');      // uFotoP.z: la grandezza dei conci finti (1 = quella di prima; gli archi 0,4, a misura d'uomo)
 var DICHIARA3=RUM3?DICHIARA.replace(/float rmN\(vec3 p\)\{[^}]*\}/,'uniform highp sampler3D tRum3; float rmN(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f); return texture(tRum3,(i+f+0.5)*0.015625).r; }'):DICHIARA;
 RM.rumorePronto=!!RUM3 && DICHIARA3!==DICHIARA;      // per le prove
 RM.rumore3=RM.rumorePronto?RUM3:null;      // anche per il degrado delle case (cN in js/citta.js)

@@ -2645,10 +2645,14 @@ function curiaRivestita(B,chiesa){
   /* Lo zoccolo della fronte (Boni 1900, p. 298: lastre di pavonazzetto «sormontate da lastre di porta santa, alte m. 0,65, grosse m. 0,03», una cornice di pavonazzetto alta 0,10):
      zoccolo di pavonazzetto alto 0,7 m (Bartoli, letto attraverso Lavan), fascia di portasanta di 0,65, cornice di 0,10 (dipinta nel piano, vedi sotto); dal pianerottolo, ai due lati della porta.
      Colori guardati su fotografie di Commons (19 dicembre 2026): pavonazzetto avorio con vene grigio-viola («Placa de marbre Pavonazzetto…Calp», colonna scanalata del Colosseo),
-     portasanta grigio rosato a macchie (colonne di Sant'Ambrogio della Massima); qui ogni marmo è una tinta sola, la media a occhio */
+     portasanta grigio rosato a macchie (colonne di Sant'Ambrogio della Massima); le tinte medie restano sul vertice. Passo e disegno delle lastre sono uno schema */
   (function(){ var pav=RM.col(0xd2c9bc), pst=RM.col(0xb3a09b), y0=soglia, y1=y0+.07, y2=y1+.065, y3=y2+.01, xd=luce/2+stipite, z1=F;      // zoccolo, fascia e cornice sono dipinti NEL piano delle lastre (stessa z), e le lastre bianche sono a pezzi attorno a loro: anche solo 3 cm di aggetto facevano un'ombra a trattini lungo l'orlo (mappa delle ombre troppo grossa per lui)
     piano(XL,0,XR,y0,F,pietra); piano(-xd,y0,xd,y3,F,pietra); piano(XL,y3,XR,basso,F,pietra);
-    [[XL,-xd],[xd,XR]].forEach(function(s){ piano(s[0],y0,s[1],y1,z1,pav); piano(s[0],y1,s[1],y2,z1,pst); piano(s[0],y2,s[1],y3,z1,pav); }); })();
+    [[XL,-xd],[xd,XR]].forEach(function(s){
+      B.lt=lt+.06; piano(s[0],y0,s[1],y1,z1,pav);
+      B.lt=lt+.07; piano(s[0],y1,s[1],y2,z1,pst);
+      B.lt=lt+.06; piano(s[0],y2,s[1],y3,z1,pav);
+    }); B.lt=lt; })();
   B.dentro(0,0,0,PI,function(){      // il retro: qui x è rovesciato
     parete(-XR,-XL,F,0,[0],[.38],dav,h);
     [-.55,.57].forEach(function(x){      // 19 dicembre 2026 (giro unico, §10 ter del fascicolo): le due porte verso il Foro di Cesare sul prospetto posteriore di Bartoli (Spera 2012, fig. 17, misurato da noi prendendo il retro per 24,4 m): luce di circa 3 m, alta 3,8 m, centri a 5,5 m dall'asse verso l'Argileto e a 5,7 m verso il Secretarium (qui x è rovesciato); Lanciani, dalle quote di Sangallo, dava 4,46 m: scegliamo il rilievo di chi ha scavato il muro

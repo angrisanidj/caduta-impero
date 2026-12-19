@@ -2106,3 +2106,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Scheda della Curia (clic sulla Curia nel 300): i nomi degli studiosi sono ora con le sole iniziali lette (L. Spera, G. Fatucci, C. M. Amici) o col solo cognome (Boni); c'è un passo nuovo sul retro: per Spera lì c'era una navata del portico del Foro di Cesare di circa 11 metri per 46, e la tettoia del modello è circa la metà in profondità.
 - Nel 250, da vicino davanti al portico della Curia di Augusto: le otto colonne hanno un capitello ionico a schema (un abaco e due rulli ai lati). Sui telefoni no.
 - Non a posto: il retro resta uno schema finché non c'è una pianta in scala del portico doppio del Foro di Cesare (Morselli e Tortorici 1989, Amici 2007).
+
+## 245. I marmi venati della fronte della Curia (19 dicembre 2026, sera; riserva 1504)
+
+- Nel 300, davanti alla Curia da vicino (dal lato della salita) e da una trentina di metri: zoccolo e cornice di pavonazzetto con vene scure, fascia di portasanta rosa con vene chiare, lastre di 1,5 metri coi giunti.
+- Guardare sul telefono: se la pagina resta fluida davanti alla Curia e se le vene tremolano muovendo la vista.
+- Da dire: la portasanta è troppo rosa? Nelle fotografie guardate è più grigia; il colore si corregge in una riga.
+- Nell'800 (Sant'Adriano) gli stessi marmi, con la patina del tempo sopra.
