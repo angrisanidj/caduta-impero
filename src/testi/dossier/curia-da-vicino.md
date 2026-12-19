@@ -447,3 +447,27 @@ Certezza: A letta e misurata (o letta e vista); B letta indiretta; C vista in un
 | Pianta di Sangallo in scala 1:218 | Lanciani dice 1:218 a p. 14 e 1:208 a p. 19: si contraddice da solo |
 
 `INDICE.txt` (Bartoli via Lavan): tutti i numeri restano INDIRETTI (Lavan non raggiunto); nessuno contraddetto dalle fonti lette, salvo che l'interno di Bartoli (25,63 x 17,75) è più grande di quello di Sangallo-Lanciani e che le «travi» del portico (colosseo.it) e le «piccole crociere» (Lugli) non si accordano. Sulla tav. di Dupérac: dice 1575, la scansione dell'utente è dell'edizione 1621 (Heidelberg); la composizione è la stessa.
+
+## 9. Il portico davanti alla fronte: archivio del 19 dicembre 2026
+
+Archivio portato dall'utente, trovato da un altro assistente: `src/prove/fonti-utente/curia-portico-fasi-20261219/` (fuori dal repository): `INDICE.txt`, G. Boni, «Esplorazioni nel Comizio», *Notizie degli scavi* 1900, pp. 295-310 (PDF, copia pubblica di archive.org), immagini delle pp. 296, 298, 299.
+
+### 9.1 Letto da noi (sessione principale): Boni 1900, p. 298, con la fig. 4 guardata
+
+- Al piede della fronte la cortina di mattoni ha uno strato di malta di 10 cm su cui stavano le lastre del rivestimento, lunghe 1,05, 1,97, 0,85 e 0,80 m (dalle impronte). Un pezzo di rivestimento di pavonazzetto era ancora a posto, con 0,60 m di cornice alta 0,10 m (guscio, gola, ovolo).
+- Resto dello stipite della porta, largo 0,83 m, modanato, con un secondo rivestimento di pavonazzetto addossato.
+- In basso, zoccolatura a lastre di pavonazzetto sormontata da lastre di portasanta alte 0,65 m e grosse 0,03; le lastre dello zoccolo, misurate sulle impronte, lunghe 1,06, 1,22, 1,28 e 2,13 m. È il primo dato LETTO sul marmo della fronte (riserva 1485): materiali e misure in basso; l'altezza totale del rivestimento qui NON è detta.
+- Il nucleo della gradinata (tufo, scaglie di travertino e di marmi, peperino, malta di calce e pozzolana rossa) era «intestato all'estremità orientale con gradini», di cui restano le tracce nel muro della Curia; il muro di mattoni poggia su blocchi di travertino. Quindi c'erano gradini anche di lato, a est: da confrontare con la nostra scala tutta di fronte.
+- Fig. 4: sezione con la scala grafica: lastricato medievale, pozzo di esplorazione, disco marmoreo, lastricato imperiale, nucleo della gradinata, fossa sepolcrale scavata nel nucleo, fronte della Curia. Non misurata da noi.
+
+### 9.2 Dall'indice dell'altro assistente, NON riletto da noi
+
+- Boni p. 295: nucleo della gradinata alto 1,60 m (il modello ha 1,92 m, da Bartoli attraverso Lavan: le due misure divergono). P. 299: ossario scavato nel nucleo. P. 306: lastre del pavimento imperiale di 1,00 x 1,75 m, tre incassi di 75 x 75 cm (cippi o pilastri, per Boni), a intervalli di 2,80 e 6,55 m; a 6,80 m dalla fronte blocchi di reimpiego, per Boni fondazione di una torretta o campanile (da NON confondere coi 6,88 m del portico di Bartoli). Pp. 306-307: monete di Diocleziano e di Costantino nel terrapieno, non in un deposito sigillato.
+- Bartoli 1954 («Il monumento della perpetuità del Senato», *Studi Romani* II, 2, p. 132): dà il portico alla Curia di Diocleziano per le tracce sulla facciata e per il confronto con la moneta augustea; nessuna stratigrafia in quel passo.
+- Bartoli 1963, pp. 39-40 (solo localizzate; riferite da una fonte secondaria): nucleo murario largo 6,88 m, inteso come portico, che prosegue verso ovest.
+- Parco archeologico del Colosseo, relazione 2019-2020, p. 13: tolta la scala moderna per rimettere in luce le sostruzioni del portico; accesso con una rampa perpendicolare all'Argileto; tracce dei gradini sulla cortina e nel conglomerato del lato sud-est; nessuna data per il portico.
+- Hülsen 1905, pp. 99-100; Spera 2012, p. 130 (i restauri di Bartoli hanno compromesso la lettura delle fasi; architravi iscritti del 410-420 trovati DIETRO la Curia); denaro di Ottaviano RIC I² 266 (30-29 a.C., portico a quattro colonne, identificazione con la Curia discussa).
+
+### 9.3 Esito
+
+Nessuna fonte, letta o riferita, lega il portico alla fabbrica di Diocleziano con una prova di scavo, e nessuna lo dà al 630. Quindi: PORTICO NON DISEGNATO, né dal 303 né dal 630; la scheda dirà che Bartoli, che scavò, lo attribuiva a Diocleziano per le tracce sulla facciata, che lo scavo del 2019-2020 ne ha rimesso in luce le sostruzioni e che la data non è provata. Restano da leggere: Bartoli 1963 pp. 39-40 con le tavole, Morselli e Tortorici 1989, la pubblicazione dello scavo 2019-2020. Per chi costruisce i tre punti aperti (1483, 1485, 1493): zoccolo di pavonazzetto con una fascia di portasanta alta 0,65 m (9.1); gradini anche sul lato est, da decidere dopo aver riletto le pp. 295 e 306 e misurato la fig. 4.
