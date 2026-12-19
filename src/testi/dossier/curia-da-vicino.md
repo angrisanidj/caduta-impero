@@ -705,3 +705,27 @@ Che cosa ne viene per il modello:
 - Dietro la Curia non c'era una tettoia stretta ma il portico del Foro di Cesare A DUE NAVATE, largo in tutto circa 11 m e lungo 46 nel tratto d'angolo, coperto dal 303 circa; verso il 400-420 la fila di mezzo è tolta e resta una navata sola. Il portico del Foro di Cesare del modello è a UNA navata, profondo 5,6 m, e finisce prima dello spigolo sud-est della Curia: la tettoia del modello (5,6 m, sette pilastri) è quindi la metà in profondità di ciò che il testo descrive. Per rifarla servono una pianta in scala del portico doppio e del suo angolo (Amici 2007, Morselli e Tortorici 1989 tavv. I-II, Vitti 2005 per il pavimento): senza, non si riporta sulla scena (le figg. 22 e 23 di Spera non hanno scala). Va col giro del Foro di Cesare, che deve diventare a due navate; fino ad allora la tettoia resta uno schema detto in scheda.
 - Data: nessuna fonte letta data gli incassi; il testo data lo SPAZIO coperto (età tetrarchica) e la sua trasformazione (fine IV-inizio V secolo, o 410-420 per Spera). La fine nel 629 resta scelta nostra.
 - Cornicione dei fianchi: il testo di Spera non ne parla. Resta aperto (1483).
+
+## 10 quinquies. Le due piante della Sovrintendenza per il portico dietro la Curia (19 dicembre 2026, sera)
+
+Fonte, portata dall'utente (`src/prove/fonti-utente/curia-retro-piante-20261219/`, fuori dal repository): Sovrintendenza di Roma Capitale, «Fori Imperiali - Foro di Cesare», progetto di restauro del portico meridionale, due pagine (12 e 13 del documento pubblico). LETTO da noi il testo (strato di testo, pdfminer) e GUARDATE le due tavole, estratte come immagini di 800 punti di lato (`src/prove/gcuria/retro/img/`, ingrandimenti nella stessa cartella). Non letti da noi: la misura «11,50 x 46,50 m» di Vitti e la pagina della Sovrintendenza sull'atrium Libertatis, che l'indice dell'altro assistente cita (valgono come rimando).
+
+Che cosa dice il testo: il portico meridionale è stato scavato dietro la Curia nel 1985-86 e poi fino a via dei Fori Imperiali nel 1998-2000; è emersa «la sistemazione di epoca tardo-antica» con pavimento in opus sectile «a lastre di marmi policromi» e «parte del colonnato prospiciente la piazza forense in crollo»; il progetto riprende «i gradini di accesso al portico» e il «confine con il Foro di Nerva»; di una colonna caduta restano «fusto in cipollino, base e capitello».
+
+Che cosa mostrano le tavole (misure nostre sulle immagini; scala grafica 0-10 m: 10,4 punti per metro nella prima, 10,5 nella seconda; errore di ±0,3-0,5 m):
+
+| Che cosa | Misura letta | Certezza |
+|---|---|---|
+| Muro della Curia sul lato corto del portico (retro, con gli speroni) | lungo circa 25 m | B |
+| Verso del portico | corre lungo l'asse della Curia, allontanandosi dal muro di fondo (la Curia chiude il capo sud-ovest) | A |
+| Fascia fra il muro della Curia e l'inizio del pavimento a riquadri («area con intervento da definire», con l'abside della chiesa sull'asse) | circa 12-13,5 m | B |
+| Pavimento a riquadri (tavola della ricostruzione) | circa 47,5 x 12 m; coerente con «ca. 11 x 46» di Spera e con 11,50 x 46,50 | B |
+| Asse della navata rispetto all'asse della Curia | spostato di circa 2 m verso il lato esterno (Argileto) | C |
+| Muro esterno (lato Argileto, «ripresa della fondazione») | la faccia interna sta circa 4 m DENTRO il filo dell'angolo della Curia | C |
+| Lato della piazza («ricostruzione della gradinata») | gradini su tutta la lunghezza; il ciglio sta circa 7 m dentro il filo dell'altro angolo della Curia | C |
+| Riquadri del pavimento | tre file di riquadri rettangolari, con tondi nella fila di mezzo; granito grigio, cipollino, giallo antico, pavonazzetto, marmo bianco (legenda della tavola) | A per i materiali, C per il disegno |
+| Colonne verso la piazza | basi disegnate solo ai due capi e lungo il ciglio; passo non leggibile a questa grandezza | non misurato |
+
+Che cosa NON danno: la fila di colonne di mezzo della fase a due navate (per il 235 e il 300), gli interassi, nessuna quota di copertura, nessuna data. L'indice dell'altro assistente avverte giusto: è la fase tarda, non un rilievo delle due navate.
+
+Confronto col modello: `forocesare` ha `ry` .672 e la Curia −.867, cioè 88° fra i due: il verso c'è già. Il portico del modello è a una navata di 5,6 m; il vero era largo circa 11,5 m fra muro e ciglio. Quindi si può costruire, nel giro del Foro di Cesare: (1) il lato corto di sud-est largo 11,5 m, con la gradinata verso la piazza e il muro esterno 4 m dentro il filo della Curia; (2) dalla sistemazione tarda (anno da scegliere fra età tetrarchica e 410-420, detto in scheda) una navata sola col pavimento a riquadri a schema; (3) prima, una fila di colonne di mezzo sull'asse come IPOTESI detta in scheda, perché il suo posto non è letto; (4) la tettoia di `retroCuria` sparisce: il retro della Curia dà sul capo del portico. Resta senza fonte l'altezza.
