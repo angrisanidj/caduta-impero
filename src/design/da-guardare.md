@@ -2113,3 +2113,27 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Guardare sul telefono: se la pagina resta fluida davanti alla Curia e se le vene tremolano muovendo la vista.
 - Da dire: la portasanta è troppo rosa? Nelle fotografie guardate è più grigia; il colore si corregge in una riga.
 - Nell'800 (Sant'Adriano) gli stessi marmi, con la patina del tempo sopra.
+
+## 246. Ruderi e macerie delle case negli anni tardi (19 dicembre 2026, sera; riserva 1505)
+
+- Nell'800, da terra lungo una via dell'Esquilino o della Suburra (presso Santa Prassede, Santa Pudenziana): sui muri dei gusci l'edera sale a lingue rotte invece che a fascia liscia, e ci sono chiazze d'intonaco; i cumuli di macerie hanno frammenti chiari e scuri invece di una cupola liscia.
+- Sul telefono: la pagina resta fluida camminando fra i ruderi? Le chiazze tremolano muovendo la vista?
+- Dall'alto deve cambiare poco: il disegno dei muri si deve leggere come prima.
+- Da vicino a un cumulo (per esempio accanto a Santa Pudenziana): i pezzi devono essere di grandezze diverse, con qualche blocco di muro più grande; le chiazze d'intonaco non devono avere un verso.
+- Non a posto: dall'alto i cumuli restano tondi. Grandezze e numero dei pezzi sono una scelta di resa.
+
+## 247. La scena a riposo sui PC (19 dicembre 2026, sera; riserva 1502)
+
+- Sul PC, senza parametri: dopo qualche secondo senza toccare nulla la città si ridisegna 30 volte al secondo invece di 60; al primo gesto (mouse, rotella, tasti, tappa nuova) torna subito piena. L'utente l'ha provato col parametro: «funziona bene».
+- Sul telefono nulla cambia: lì i passanti andavano «leggermente a scatti».
+- `?fermo=no` lo spegne sul PC; `?fermo=30` lo accende anche su un telefono, per le prove.
+- Guardare sul PC a 300 Hz: temperatura a scena ferma; passanti, barche e fumo a riposo.
+- Non provati da noi: schermi veri sopra i 60 Hz, Safari, Firefox, un portatile col tocco (lì conta come telefono e resta spento).
+
+## 248. Infografiche: i comandi sullo schermo sugli iPhone (19 dicembre 2026, sera; riserva 1507)
+
+- Sull'iPhone in piedi, in Safari, aprire «Adrianopoli», «Campi Catalaunici», «La Curia nel tempo», «Dove finirono i Romani» e andare avanti quadro per quadro: i bottoni (Inizio, indietro, avanti, Fine) e il cursore devono stare sempre sullo schermo, senza scorrere.
+- I testi devono essere quelli di prima, parola per parola; il disegno della stessa grandezza.
+- Con i caratteri ingranditi dal sistema: i comandi devono venire prima del testo, che si legge scorrendo. Questo ramo non l'abbiamo provato.
+- Telefono coricato e PC: nulla deve cambiare.
+- Non a posto: le scritte che si toccano dentro alcuni disegni restano (c'erano già).

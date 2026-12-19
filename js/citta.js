@@ -1113,13 +1113,13 @@ var geoTettoRotto=(function(){ var f=new Forma();
    0 nessuna pianta, 1 una per cumulo, 2 fino a tre. Misure e disposizioni sono una resa. */
 var MACERIE_VAR=[[[-.12,-.08,.38,.8],[.2,.2,.26,.7]],[[-.3,-.36,.22,.8],[0,-.42,.26,.95],[.3,-.34,.2,.75],[.36,.08,.18,.55],[-.36,.2,.15,.5]],[[0,0,.52,.5],[-.3,.3,.2,.45],[.32,-.26,.22,.4]],[[-.3,.25,.16,.6],[.25,.3,.14,.5],[.05,-.2,.3,.85],[-.35,-.3,.12,.45]]];
 /* 27 novembre 2026 (chi ha guardato le catture: «poliedri a faccette con macchie verdi, a tuta mimetica»): il cumulo ha sette lati invece di cinque o sei, un profilo a cupola
-   (l'anello di mezzo a sei decimi dell'altezza e del raggio) e le normali lisce, calcolate dalla forma di una cupola schiacciata con il centro sotto terra, invece di quelle
+   (l'anello intermedio irregolare entro il piede di sempre) e le normali lisce, calcolate dalla forma di una cupola schiacciata con il centro sotto terra, invece di quelle
    piatte delle facce (il materiale non ha più flatShading): da lontano si legge un mucchio smussato, non un sasso tagliato. 21 triangoli per cumulo invece di 15-18. */
 function geoMacerieVar(v,det){ var r=RM.casuale(99+v*17), P=[], AP=[], AC=[], NN=[], np=det>1?3:det>0?1:0, k, j;
   function tri(a,b,c,ap,ac,nr){ [a,b,c].forEach(function(p,q){ P.push(p[0],p[1],p[2]); AP.push(ap); AC.push(ac[0],ac[1],ac[2]); var m=nr[q]; NN.push(m[0],m[1],m[2]); }); }
   function norC(p,c,re,alto){ var x=(p[0]-c[0])/(re*re), y=(p[1]+alto*.5)/(2.25*alto*alto), z=(p[2]-c[1])/(re*re), l=Math.hypot(x,y,z)||1; return [x/l,y/l,z/l]; }      // la normale di una cupola schiacciata col centro mezzo cumulo sotto terra
   MACERIE_VAR[v].forEach(function(c,ic){ var n=7, est=[], int=[], alto=c[3]*(.75+.25*r()), cima=[c[0]+(r()-.5)*c[2]*.2,alto,c[1]+(r()-.5)*c[2]*.2];
-    for(k=0;k<n;k++){ var a=k/n*6.283+r()*.5, re=c[2]*(.82+.36*r()), ri=re*(.55+.15*r()); est.push([c[0]+Math.cos(a)*re,0,c[1]+Math.sin(a)*re]); int.push([c[0]+Math.cos(a)*ri,alto*(.55+.15*r()),c[1]+Math.sin(a)*ri]); }
+    for(k=0;k<n;k++){ var a=k/n*6.283+r()*.5, re=c[2]*(.82+.36*r()), ri=re*(.43+.34*r()); est.push([c[0]+Math.cos(a)*re,0,c[1]+Math.sin(a)*re]); int.push([c[0]+Math.cos(a)*ri,alto*(.41+.36*r()),c[1]+Math.sin(a)*ri]); }
     var nE=est.map(function(p){ return norC(p,c,c[2],alto); }), nI=int.map(function(p){ return norC(p,c,c[2],alto); }), nC=[0,1,0];
     for(k=0;k<n;k++){ j=(k+1)%n; tri(est[k],int[k],est[j],0,[0,0,0],[nE[k],nI[k],nE[j]]); tri(est[j],int[k],int[j],0,[0,0,0],[nE[j],nI[k],nI[j]]); tri(int[k],cima,int[j],0,[0,0,0],[nI[k],nC,nI[j]]); }
     if(ic<np){ var px=c[0]+(r()-.5)*c[2]*.5, pz=c[1]+(r()-.5)*c[2]*.5, py=alto*.55, rr=c[2]*(.45+.25*r()), hh=.3+.25*r(), soglia=[.12,.32,.5][ic], m=5, cen=[px,py-.05,pz], cima=[px,py+hh,pz], an=[];      // un cespuglio basso e largo, a cupola
@@ -1803,13 +1803,20 @@ var RUDERE_F=['{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y
   '    #endif',
   '    if(buco>0.5){ if(fwF<0.02) discard; diffuseColor.rgb=mix(diffuseColor.rgb*0.34,vec3(0.15,0.086,0.052),0.6*min(1.0,uPatC*4.0)*bcD); }',      // giro 4b bis (riserva 705): da lontano il vano ha il fondo bruno dei vani dei monumenti (VANO in js/costruttore.js, 6b5240), non il nero del muro scurito
   '    else diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.24,0.15),max(pB,aS)*0.55); }',      // piattabanda e arco di scarico, mattoni più rossi
-  '  if(nA.y>0.6 && vUv.x<1500.0) diffuseColor.rgb=mix(diffuseColor.rgb*0.6+vec3(0.26,0.245,0.21),vec3(0.29,0.33,0.17)*(0.8+0.4*cN(vec3(vLC.xz*6.0,9.0))),clamp(vDeg.x*1.1,0.0,0.55));',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)
+  '  if(nA.y>0.6 && vUv.x<1500.0){ float orlo=cN(vec3(vLC.xz*15.0,9.0+vDeg.w));',
+  '    diffuseColor.rgb=mix(diffuseColor.rgb*0.48+vec3(0.34,0.315,0.265),vec3(0.23,0.26,0.135),smoothstep(0.34,0.72,orlo)*min(vDeg.x,0.78))*(0.66+0.64*orlo); }',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)
   '  if(!gl_FrontFacing) diffuseColor.rgb*=0.72;',      // dentro lo spessore e il retro dei muri sottili, più scuri
   '}',
   'if(vDeg.x>0.0 && vUv.x<1500.0){ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y);',      // l'edera non sale sulle colonne
-  '  float nE=cN(vec3(cA*1.3+vDeg.w*7.0,6.0))*0.7+0.3*cN(vec3(cA*4.0,6.5)); float hE=vDeg.x*(0.12+0.75*nE)+0.15;',
+  '  float nE=cN(vec3(cA*1.3+vDeg.w*7.0,6.0))*0.7+0.3*cN(vec3(cA*5.0,6.5));',
+  '  vec2 gA=vec2(cA.x*31.0+cA.y*23.5,cA.y*31.0-cA.x*23.5)+(nE-0.5)*vec2(13.0,-10.0);',      // 19 dicembre 2026, sera (correzione nostra alla patch 03): la grana era cN(cA*39), una griglia diritta di quadretti di 26 cm che da vicino sembrava un'immagine sgranata; ora la griglia è girata, non quadrata e piegata dal rumore largo, con lo stesso numero di campioni
+  '  float grana=cN(vec3(gA,7.4)), hE=vDeg.x*(0.12+0.75*nE+0.14*(grana-0.5))+0.15;',
   '  float iv=(1.0-smoothstep(hE-0.05,hE,vLC.y))*smoothstep(0.38,0.5,nE+0.25*vDeg.x);',
-  '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.13,0.19,0.08)*(0.75+0.5*cN(vec3(cA*9.0,7.0))),iv*0.9)*(1.0-0.12*vDeg.y); }',
+  /* Chiazze di intonaco e lingue d'edera interrotte, con gli stessi tre campioni di rumore. */
+  '  float calce=smoothstep(0.57,0.70,nE+0.29*(grana-0.5))*0.32;',
+  '  vec3 muro=mix(diffuseColor.rgb,vec3(0.42,0.35,0.27),calce)*(0.83+0.32*grana);',
+  '  float foglie=smoothstep(0.16,0.59,grana+0.55*(nE-0.45));',
+  '  diffuseColor.rgb=mix(muro,vec3(0.105,0.157,0.055)*(0.51+0.94*grana),iv*(0.68+0.28*foglie))*(1.0-0.12*vDeg.y); }',
   '#ifdef TONE_MAPPING',      // giro 4b bis (6 dicembre 2026): la pietra vecchia nell'ombra, come PIETRA_V dei monumenti (js/costruttore.js): un pavimento morbido del colore proprio, solo dove c'è la patina (uPatC, zero fino al 400: il 300 identico) e solo di giorno (il numero nascosto nell'esposizione, si veda tonoOmbre in js/base.js)
   '{ float pvP=min(1.0,uPatC*1.6)*floor(toneMappingExposure/8.0)/64.0;',
   '  if(pvP>0.001){ float pvL=dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)); float pvF=0.07*pvP; float pvN=pvL+pvF*exp(-pvL/pvF);',
@@ -1823,6 +1830,20 @@ var MACERIE_F=['if(vPianta>0.5){ float nP=cN(vec3(vLC*2.2+vDeg.w*13.0)); vec3 pc
   '  float nM=cN(vec3(vLC*1.7+vDeg.w*11.0)); float nF=cN(vec3(vLC*6.0+2.0)); float zT=cN(vec3(vLC*1.1+vDeg.w*5.0+3.0));',
   '  diffuseColor.rgb*=mix(vec3(1.32,0.86,0.68),vec3(1.12,1.04,0.8),smoothstep(0.3,0.7,zT))*(0.91+0.12*nF+0.13*smoothstep(0.65,0.82,nF));',      // mattone e tufo a zone di alcuni metri (la luce del cielo e del prato, verdastra, sui fianchi lisci li spegneva: tinte più calde)
   '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.72,0.7,0.64),smoothstep(0.62,0.85,nM)*0.35);',      // calcinaccio
+  /* Frammenti a schema. Il rumore del cumulo sposta i bordi e sfalsa i pezzi.
+     I contorni sfumano prima di scendere sotto il pixel. */
+  '  vec2 pianoM=vLC.xz+vLC.y*vec2(0.31,-0.23); float pixelM=max(fwidth(pianoM.x),fwidth(pianoM.y));',
+  '  float vicinoM=1.0-smoothstep(0.004,0.017,pixelM);',
+  '  if(vicinoM>0.0){ vec2 roccia=vec2(pianoM.x+0.38*pianoM.y,pianoM.y-0.41*pianoM.x)*vec2(23.0,33.0)+vec2(nF,zT)*2.8+vDeg.w*7.0;',
+  '    vec2 grande=roccia*0.31+vec2(3.7,1.9); grande.x+=floor(grande.y)*0.37; vec2 fg=fract(grande)-0.5;',      // 19 dicembre 2026, sera (correzione nostra): una seconda griglia tre volte più larga per i blocchi di muro caduti (circa 1,4 x 1 m), in un posto su tre
+  '    vec2 kg=fract(floor(grande)*vec2(0.3183,0.3679)); float tg=fract(kg.x*(13.5+kg.y*11.7)+kg.y*7.3);',
+  '    float blocco=(1.0-smoothstep(0.31,0.41,max(max(abs(fg.x),abs(fg.y)),abs(fg.x-fg.y*(2.0*tg-1.0)))))*step(0.64,tg);',
+  '    roccia.x+=floor(roccia.y)*0.43; vec2 faccia=fract(roccia)-0.5;',
+  '    vec2 chiave=fract(floor(roccia)*vec2(0.3183,0.3679)); float tono=fract(chiave.x*(13.5+chiave.y*11.7)+chiave.y*7.3);',
+  '    float taglio=max(max(abs(faccia.x),abs(faccia.y)),abs(faccia.x+faccia.y*(2.0*tono-1.0)));',
+  '    float misura=fract(tono*7.31); float pezzo=(1.0-smoothstep(0.08+0.27*misura,0.26+0.27*misura,taglio))*step(0.2,misura);',      // i pezzi piccoli vanno da un terzo del riquadro al riquadro intero, e uno su cinque manca (prima erano tutti uguali)
+  '    float luce=0.83+pezzo*(1.16*tono-0.18-0.48*faccia.y); luce=mix(luce,0.8+0.46*tg-0.5*fg.y,blocco);',
+  '    diffuseColor.rgb*=mix(vec3(1.0),vec3(luce)+vec3(0.02,0.11,0.19)*pezzo*tono,vicinoM); }',
   '  float gM=smoothstep(0.45,0.9,vDeg.x*(0.15+0.85*su*su)+0.3*(nM-0.5)+0.12*(nF-0.5))*0.8;',      // erba e rovi: coltre continua, dove guarda in su e coi decenni
   '  diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.24,0.26,0.12),vec3(0.13,0.17,0.07),smoothstep(0.3,0.8,vDeg.x*nF+0.3*nM))*(0.85+0.25*su),gM*0.88);',      // erba secca e verde, poi rovi più scuri
   '  float iE=smoothstep(0.66,0.9,0.6*cN(vec3(vLC*2.6+vDeg.w*5.0))+0.4*vDeg.x)*(1.0-su)*vDeg.x*0.7; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.07,0.11,0.04)*(0.85+0.3*nM),iE*0.8); }'].join(NLc);      // edera scura che stende le sue lingue sui fianchi

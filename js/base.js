@@ -2857,7 +2857,9 @@ function stimaPeriodo(a,p0){      // p0: il battito singolo già noto a grandi l
 /* ?fermo=30: un multiplo intero del passo normale, mai una successione di passi diversi.
    Restano liberi i battiti della pagina, della carta e delle infografiche. */
 var riposo=null;
-if(/[?&]fermo=30(?:&|$)/.test(location.search) && !RM.ritmoLibero &&
+/* 19 dicembre 2026, sera: ACCESO A TUTTI SUI PC, spento sui telefoni (TEL_DEF). L'utente l'ha provato: sul PC «funziona bene», sul telefono «leggermente a scatti i passanti».
+   ?fermo=no lo spegne sul PC; ?fermo=30 lo accende anche su un telefono, per le prove. */
+if((/[?&]fermo=30(?:&|$)/.test(location.search) || (!TEL_DEF && !/[?&]fermo=no(?:&|$)/.test(location.search))) && !RM.ritmoLibero &&
    !/[?&](?:ritmo=30|misura=1|prova=|scene=sempre|scene=tutte)/.test(location.search)) riposo=(function(){
   var dita=new Set(), tasti=new Set(), fino=0, lento=false, ripresa=false;
   var velo=document.getElementById('caricaRoma'), percorso=document.getElementById('itinerario'), play=document.getElementById('btnPlay');
