@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-19T10:42:30.268Z",
- "commit": "ebcf391",
- "costruzione_ms": 25746,
+ "quando": "2026-12-19T12:42:12.453Z",
+ "commit": "91268a9",
+ "costruzione_ms": 24496,
  "anni": {
   "235": {
    "anno": 235,
@@ -3415,8 +3415,8 @@
        ]
       },
       {
-       "x": 20,
-       "z": -55,
+       "x": 15,
+       "z": -65,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
        "quanto": 100,
        "dove": "Fori",
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1041,
-    "strade": 610,
-    "piani": 299,
+    "prepara": 1168,
+    "strade": 683,
+    "piani": 167,
     "acquedotti": 8,
     "appoggio": 27,
-    "scale": 57,
-    "ingressi": 50,
-    "ingombri": 469,
-    "facce": 200,
-    "gente": 197
+    "scale": 77,
+    "ingressi": 47,
+    "ingombri": 449,
+    "facce": 180,
+    "gente": 192
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1873463,
+    "triangoli": 1873485,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3569
+   "ms": 3368
   },
   "300": {
    "anno": 300,
@@ -10632,7 +10632,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1231,
-    "strade": 876,
-    "piani": 154,
-    "acquedotti": 6,
-    "appoggio": 28,
-    "scale": 88,
-    "ingressi": 44,
-    "ingombri": 473,
-    "facce": 180,
-    "gente": 161
+    "prepara": 1221,
+    "strade": 703,
+    "piani": 196,
+    "acquedotti": 10,
+    "appoggio": 38,
+    "scale": 93,
+    "ingressi": 54,
+    "ingombri": 469,
+    "facce": 178,
+    "gente": 163
    },
    "dati": {
     "tappe": 59,
@@ -14447,13 +14447,13 @@
    },
    "peso": {
     "disegni": 244,
-    "triangoli": 2112018,
+    "triangoli": 2111714,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3614
+   "ms": 3462
   },
   "410": {
    "anno": 410,
@@ -17977,7 +17977,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -18817,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 1199,
-    "strade": 465,
-    "piani": 152,
+    "prepara": 1385,
+    "strade": 617,
+    "piani": 158,
     "acquedotti": 5,
-    "appoggio": 22,
-    "scale": 60,
-    "ingressi": 54,
-    "ingombri": 620,
+    "appoggio": 28,
+    "scale": 66,
+    "ingressi": 45,
+    "ingombri": 486,
     "facce": 186,
-    "gente": 164
+    "gente": 163
    },
    "dati": {
     "tappe": 59,
@@ -18841,13 +18841,13 @@
    },
    "peso": {
     "disegni": 282,
-    "triangoli": 2197834,
+    "triangoli": 2197530,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3358
+   "ms": 3539
   },
   "550": {
    "anno": 550,
@@ -22394,7 +22394,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -23420,15 +23420,15 @@
     }
    },
    "tempi": {
-    "prepara": 1358,
-    "strade": 529,
-    "piani": 175,
+    "prepara": 1396,
+    "strade": 460,
+    "piani": 151,
     "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 59,
-    "ingressi": 56,
-    "ingombri": 597,
-    "facce": 231,
+    "appoggio": 24,
+    "scale": 67,
+    "ingressi": 57,
+    "ingombri": 667,
+    "facce": 198,
     "gente": 18
    },
    "dati": {
@@ -23444,13 +23444,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2810005,
+    "triangoli": 2809701,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3773
+   "ms": 3595
   },
   "800": {
    "anno": 800,
@@ -26995,7 +26995,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 19,
+     "n": 18,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -27085,17 +27085,6 @@
        "monumenti": [
         "metasudans",
         "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "santadriano"
        ]
       },
       {
@@ -28194,16 +28183,16 @@
     }
    },
    "tempi": {
-    "prepara": 1784,
-    "strade": 764,
-    "piani": 250,
-    "acquedotti": 11,
-    "appoggio": 37,
-    "scale": 87,
-    "ingressi": 54,
-    "ingombri": 516,
-    "facce": 187,
-    "gente": 17
+    "prepara": 1553,
+    "strade": 504,
+    "piani": 158,
+    "acquedotti": 5,
+    "appoggio": 23,
+    "scale": 63,
+    "ingressi": 66,
+    "ingombri": 489,
+    "facce": 189,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -28218,13 +28207,13 @@
    },
    "peso": {
     "disegni": 274,
-    "triangoli": 3050419,
+    "triangoli": 3050027,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4592
+   "ms": 3863
   },
   "852": {
    "anno": 852,
@@ -31838,7 +31827,7 @@
      ]
     },
     "ingombri.monumenti": {
-     "n": 21,
+     "n": 20,
      "soglia": "coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)",
      "tolleranza": 0,
      "casi": [
@@ -31950,239 +31939,6 @@
        "monumenti": [
         "metasudans",
         "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "santadriano"
-       ]
-      },
-      {
-       "x": 135,
-       "z": 20,
-       "che": "Tempio della Pace e Tempio di Antonino e Faustina",
-       "quanto": 100,
-       "dove": "Tempio di Antonino e Faustina",
-       "monumenti": [
-        "pace",
-        "antonino"
-       ]
-      },
-      {
-       "x": 90,
-       "z": 55,
-       "che": "Regia e regiacasa, senza nome a (97.9, 57.3), Regia",
-       "quanto": 100,
-       "dove": "Regia",
-       "monumenti": [
-        "regia",
-        "regiacasa, senza nome a (97.9, 57.3), Regia"
-       ]
-      },
-      {
-       "x": -35,
-       "z": -215,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
-       "quanto": 75,
-       "dove": "Foro di Traiano e basilica Ulpia",
-       "monumenti": [
-        "forocesare",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": -2480,
-       "z": -1050,
-       "che": "San Pietro e Campanile di San Pietro",
-       "quanto": 75,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "pietro",
-        "campanilepietro"
-       ]
-      },
-      {
-       "x": -550,
-       "z": -730,
-       "che": "Iseo Campense e Saepta Iulia",
-       "quanto": 75,
-       "dove": "Obelisco Macuteo (56 m)",
-       "monumenti": [
-        "iseo",
-        "saepta"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Fori (34 m)"
-       ]
-      },
-      {
-       "x": 50,
-       "z": 75,
-       "che": "Tempio dei Castori e Arco di Augusto",
-       "quanto": 50,
-       "dove": "Arco di Augusto",
-       "monumenti": [
-        "castori",
-        "arcoaugusto"
-       ]
-      },
-      {
-       "x": 85,
-       "z": 55,
-       "che": "Tempio del Divo Giulio e Regia",
-       "quanto": 50,
-       "dove": "Tempio del Divo Giulio",
-       "monumenti": [
-        "divogiulio",
-        "regia"
-       ]
-      },
-      {
-       "x": 210,
-       "z": 20,
-       "che": "Tempio della Pace e Basilica di Massenzio",
-       "quanto": 50,
-       "dove": "Tempio della Pace",
-       "monumenti": [
-        "pace",
-        "massenzio"
-       ]
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 25,
-       "z": 440,
-       "che": "Domus Flavia e Tempio di Apollo Palatino",
-       "quanto": 300,
-       "dove": "Tempio di Apollo Palatino",
-       "monumenti": [
-        "domusflavia",
-        "apollopalatino"
-       ]
-      },
-      {
-       "x": 105,
-       "z": -120,
-       "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
-       "dove": "Fori",
-       "monumenti": [
-        "foroaugusto",
-        "foronerva"
-       ]
-      },
-      {
-       "x": -2380,
-       "z": -880,
-       "che": "Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine",
-       "quanto": 250,
-       "dove": "Mura leonine",
-       "monumenti": [
-        "scholae2",
-        "leonine"
-       ]
-      },
-      {
-       "x": 15,
-       "z": -340,
-       "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
-       "quanto": 200,
-       "dove": "Mercati di Traiano",
-       "monumenti": [
-        "mercatitraiano",
-        "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
-       ]
-      },
-      {
-       "x": 125,
-       "z": -80,
-       "che": "Foro di Nerva e tempio di Minerva e Tempio della Pace",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "pace"
-       ]
-      },
-      {
-       "x": 110,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Case nel foro di Nerva",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "casenerva"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
-       ]
-      },
-      {
-       "x": 155,
-       "z": 35,
-       "che": "Tempio della Pace e Santi Cosma e Damiano",
-       "quanto": 175,
-       "dove": "Santi Cosma e Damiano",
-       "monumenti": [
-        "pace",
-        "cosma"
-       ]
-      },
-      {
-       "x": 460,
-       "z": 285,
-       "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
-       "quanto": 125,
-       "dove": "Meta Sudans",
-       "monumenti": [
-        "metasudans",
-        "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "santadriano"
        ]
       },
       {
@@ -33720,16 +33476,16 @@
     }
    },
    "tempi": {
-    "prepara": 1965,
-    "strade": 829,
-    "piani": 259,
-    "acquedotti": 14,
-    "appoggio": 43,
-    "scale": 141,
-    "ingressi": 114,
-    "ingombri": 979,
-    "facce": 265,
-    "gente": 28
+    "prepara": 1396,
+    "strade": 468,
+    "piani": 162,
+    "acquedotti": 6,
+    "appoggio": 23,
+    "scale": 68,
+    "ingressi": 63,
+    "ingombri": 512,
+    "facce": 197,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -33744,18 +33500,18 @@
    },
    "peso": {
     "disegni": 262,
-    "triangoli": 3079180,
+    "triangoli": 3078776,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5608
+   "ms": 3651
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 17771,
+  "ms": 15096,
   "errori": 0,
   "testi": []
  },

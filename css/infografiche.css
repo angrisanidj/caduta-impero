@@ -768,6 +768,9 @@
 .ig-c-gradini{fill:#DDD2BC;stroke:rgba(90,70,50,.38);stroke-width:.6}
 .ig-c-contraff{fill:#E6DAC4;stroke:rgba(90,70,50,.42);stroke-width:.8}      /* i contrafforti agli angoli (29 novembre 2026: il portichetto è tolto) */
 .ig-c-coppi{fill:none;stroke:#B0603E;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}      /* l'orlo dei coppi sul frontone */
+.ig-c-pav{fill:#D2C9BC;stroke:rgba(90,70,50,.3);stroke-width:.5}      /* 19 dicembre 2026: pavonazzetto e portasanta dello zoccolo (Boni 1900), tinte del modello */
+.ig-c-pst{fill:#B3A09B;stroke:rgba(90,70,50,.3);stroke-width:.5}
+.ig-c-mensole{fill:none;stroke:rgba(90,70,50,.55);stroke-width:1.2;stroke-linecap:butt}      /* le mensole sotto cornicione e spioventi */
 .ig-c-statue{fill:#6F5129;opacity:0;transition:opacity 1s ease}
 .ig-c-statue.vis{opacity:1}
 .ig-c-croce{fill:none;stroke:#C9A14A;stroke-width:2.4;stroke-linecap:round;opacity:0;transition:opacity .8s}

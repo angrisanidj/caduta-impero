@@ -189,15 +189,24 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
      esterna a z+d/2 (il numero della fila esterna resta preso, come con porte.fronte); i tetti dei due lati arrivano a filo del muro nuovo, e un pezzo d'architrave va dalla colonna d'angolo
      al muro. Senza l'opzione la funzione è identica */
   var ali=porte&&porte.ali;
+  /* porte.taglio (19 dicembre 2026, giro unico della Curia, foro di Cesare): {z, x}: sul lato -x il portico (muro, colonne, architrave, tetto) finisce a z, sul lato +z comincia a x;
+     oltre, verso l'angolo (-x, +z), non c'è nulla: lì sta il retro della Curia, e chi chiama disegna ciò che serve. Le file accorciate tengono i posti e i numeri delle colonne che restano.
+     Senza l'opzione la funzione è identica */
+  var tg=porte&&porte.taglio, sx=(X1-X0)/(nx-1), o1=0, oE=0, nK=nz-2;
+  if(tg){ while(X0+o1*sx<tg.x) o1++; nK=0; while(nK<nz-2&&Z0+sz*(nK+1)<=tg.z-.02) nK++; }
   B.colonne(X0,Z0,X1,Z0,nx,hc,r,a); id[0]=B.ultimaFila;
   if(varco||ali){ B.geo=function(g,c){ g.computeBoundingBox(); var bx=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return (varco&&bx>varco[0]&&bx<varco[1])||(ali&&bx>X0+.05&&bx<X1-.05)?this:RM.Costruttore.prototype.geo.call(this,g,c); }; }      // le colonne della fila del lato +z (e i loro rocchi) che cadono nel varco; con porte.ali tutte salvo le due d'angolo
-  B.colonne(X0,Z1,X1,Z1,nx,hc,r,a); id[1]=B.ultimaFila;
+  function tolte(x0,z0,x1,z1,n,hh,o){      // porte.taglio: la fila senza le prime o colonne; i numeri delle colonne che restano tornano quelli della fila intera (rocchi a terra compresi)
+    var k=B.fil.length; B.colonne(x0+(x1-x0)*o/(n-1),z0+(z1-z0)*o/(n-1),x1,z1,n-o,hh,r,a); var f=B.ultimaFila;
+    for(;k<B.fil.length;k++){ var v=B.fil[k]; if(v>f&&v<f+1000) B.fil[k]=v+o; else if(v<-f&&v>-f-1000) B.fil[k]=v-o; } return f; }
+  if(tg) id[1]=tolte(X0,Z1,X1,Z1,nx,hc,o1); else { B.colonne(X0,Z1,X1,Z1,nx,hc,r,a); id[1]=B.ultimaFila; }
   if(varco||ali) delete B.geo;
-  B.colonne(X0,Z0+sz,X0,Z1-sz,nz-2,hc,r,a); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc,r,a); id[3]=B.ultimaFila;
+  B.colonne(X0,Z0+sz,X0,tg?Z0+sz*nK:Z1-sz,nK,hc,r,a); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc,r,a); id[3]=B.ultimaFila;
   /* porte.fronte (12 dicembre 2026, portico d'Ottavia): il lato +z chiuso da un muro invece della fila esterna, a tratti [[x0,x1]…] (fra un tratto e l'altro l'ingresso, che disegna chi chiama);
      il numero della fila che non si fa resta preso, perché le file che vengono dopo (anche quelle di chi chiama) tengano i loro numeri e nella rovina manchino le stesse colonne */
   if(fronte){ fronte.forEach(function(s){ B.scatola(s[1]-s[0],h+.27,.14,x+(s[0]+s[1])/2,y,z+d/2,P.tufo); }); if(nE>=3) B.nFile++; }
   else if(ali){ if(nE>=3) B.nFile++; }
+  else if(tg){ var sE=(xe1-xe0)/(nE-1); while(xe0+oE*sE<tg.x) oE++; id[4]=tolte(xe0,ze,xe1,ze,nE,yo-he-a,oE); }
   else { B.colonne(xe0,ze,xe1,ze,nE,yo-he-a,r,a); id[4]=B.ultimaFila; }
   /* Architrave e tetto sono fatti a pezzi, uno per colonna (da mezzo interasse prima a mezzo dopo), e ogni pezzo porta il numero della sua colonna:
      in rovina, dove la colonna manca cadono anche l'architrave e il tetto sopra di lei (si veda «Colonne che mancano» in js/costruttore.js) */
@@ -208,8 +217,17 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   if(ali){ O[2][2]=O[3][2]=I[2][2]=I[3][2]=ali.muro; }      // porte.ali: i tetti dei lati finiscono a filo del muro nuovo, col bordo dritto
   function lungo(P0,P1,f){ return [P0[0]+(P1[0]-P0[0])*f,P0[1]+(P1[1]-P0[1])*f,P0[2]+(P1[2]-P0[2])*f]; }
   function dueParti(xs,xe,f0,f1){ var fa=(vA-xs)/(xe-xs), fb=(vB-xs)/(xe-xs), lo=Math.min(fa,fb), hi=Math.max(fa,fb); return [[f0,Math.max(f0,Math.min(f1,lo))],[Math.min(f1,Math.max(f0,hi)),f1]]; }      // porte.varco: i tratti di [f0, f1] fuori dal varco, prima e dopo (vuoti se lunghi zero)
-  function trave(P0,P1,y0,n,numero,ry,taglia){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), q, f0, f1;      // l'architrave, largo quanto l'abaco, a pezzi
+  function aTaglio(c0,c1,f0,f1,k){ if(!tg||(k!==2&&k!==3)) return [f0,f1]; var lim=k===3?tg.z:tg.x, ge=k===2, fc=(lim-c0)/(c1-c0), su=c1>c0, lo=f0, hi=f1;      // porte.taglio: la parte di [f0, f1] che resta (sul lato 3 fino a z, sul lato 2 da x); null se non ne resta nulla
+    if(ge===su) lo=Math.max(f0,fc); else hi=Math.min(f1,fc); return hi-lo>1e-6?[lo,hi]:null; }
+  function tagliaPoli(pts,k){ var ci=k===3?2:0, lim=k===3?tg.z:tg.x, s=k===3?-1:1, out=[], i;      // porte.taglio: il poligono che resta dal lato buono della retta (Sutherland e Hodgman)
+    function d(p){ return s*(p[ci]-lim); }
+    for(i=0;i<pts.length;i++){ var A=pts[i], Bp=pts[(i+1)%pts.length], da=d(A), db=d(Bp);
+      if(da>=0) out.push(A);
+      if((da>=0)!==(db>=0)){ var t2=da/(da-db); out.push([A[0]+(Bp[0]-A[0])*t2,A[1]+(Bp[1]-A[1])*t2,A[2]+(Bp[2]-A[2])*t2]); } }
+    return out; }
+  function trave(P0,P1,y0,n,numero,ry,taglia,kT){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), q, f0, f1;      // l'architrave, largo quanto l'abaco, a pezzi; kT: il lato, per porte.taglio
     for(q=0;q<n;q++){ f0=q?(q-.5)/(n-1):-t/2/L; f1=q<n-1?(q+.5)/(n-1):1+t/2/L; B.fc=numero(q);
+      var pT=aTaglio(P0[kT===3?1:0],P1[kT===3?1:0],f0,f1,kT); if(!pT) continue; f0=pT[0]; f1=pT[1];
       (taglia?dueParti(P0[0],P1[0],f0,f1):[[f0,f1]]).forEach(function(p){ if(p[1]-p[0]>1e-6) B.scatola((p[1]-p[0])*L,ht,t,P0[0]+(P1[0]-P0[0])*(p[0]+p[1])/2,y0,P0[1]+(P1[1]-P0[1])*(p[0]+p[1])/2,P.marmo,ry); }); } B.fc=0; }
   var archi=porte&&porte.archi;      // giro «Basiliche ter» (7 dicembre 2026): al posto dell'architrave un muro con un arco a ogni intercolumnio (l'atrio di San Pietro, Grimaldi); stesse colonne
   function arcate(P0,P1,n,lungoZ){ var L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), p=L/(n-1), lw=p-2.2*r, H=[], q, e=lungoZ?-t/2:t/2;
@@ -218,18 +236,22 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   for(k=0;k<4;k++){ var j=(k+1)%4, n=LATI[k][0], nu=LATI[k][1], q;
     if(ali&&k===2) continue;      // porte.ali: il lato +z non ha portico verso il cortile
     if(archi) arcate(C4[k],C4[j],n,k%2===1);
-    else trave(C4[k],C4[j],a+hc-(k%2?.005:0),n,nu,k%2?PI/2:0,k===2&&varco);      // 5 dicembre 2026: le travi dei lati corti 5 mm più in basso, perché negli angoli le due travi non abbiano la faccia di sopra alla stessa quota
+    else trave(C4[k],C4[j],a+hc-(k%2?.005:0),n,nu,k%2?PI/2:0,k===2&&varco,k);      // 5 dicembre 2026: le travi dei lati corti 5 mm più in basso, perché negli angoli le due travi non abbiano la faccia di sopra alla stessa quota
     for(q=0;q<n;q++){ var f0=q?(q-.5)/(n-1):0, f1=q<n-1?(q+.5)/(n-1):1; B.fc=nu(q);      // il tetto: falde che scendono dal muro (alto) all'architrave (basso), con un poco di gronda
       if(k===2&&varco){ var pO=dueParti(O[k][0],O[j][0],f0,f1), pI=dueParti(I[k][0],I[j][0],f0,f1), mv;      // porte.varco: il taglio segue la stessa x sul bordo esterno e su quello interno
         for(mv=0;mv<2;mv++){ var sO=pO[mv][1]-pO[mv][0]>1e-6, sI=pI[mv][1]-pI[mv][0]>1e-6, q0=lungo(O[k],O[j],pO[mv][0]), q1=lungo(O[k],O[j],pO[mv][1]), q2=lungo(I[k],I[j],pI[mv][1]), q3=lungo(I[k],I[j],pI[mv][0]);
           if(sO&&sI) B.quad(q0,q3,q2,q1,P.coppi); else if(sI) B.tri(q0,q3,q2,P.coppi); else if(sO) B.tri(q0,q2,q1,P.coppi); } }      // dove un bordo è vuoto resta un triangolo
+      else if(tg&&(k===2||k===3)){ var pl=tagliaPoli([lungo(O[k],O[j],f0),lungo(I[k],I[j],f0),lungo(I[k],I[j],f1),lungo(O[k],O[j],f1)],k), m;      // porte.taglio: il pezzo di falda tagliato sulla retta z = tg.z (lato 3) o x = tg.x (lato 2), poi a ventaglio come B.quad
+        for(m=1;m+1<pl.length;m++) B.tri(pl[0],pl[m],pl[m+1],P.coppi); }
       else B.quad(lungo(O[k],O[j],f0),lungo(I[k],I[j],f0),lungo(I[k],I[j],f1),lungo(O[k],O[j],f1),P.coppi); }      // 14 dicembre 2026 (riserva 1316): le falde con la faccia in su (stessi triangoli, stessa diagonale, verso rovesciato): coi quattro angoli O e I in quest'ordine guardavano in giù, e col normalBias restavano sempre in ombra (Fori, Pace, Ottavia, Augusto, Cesare…)
     B.fc=0; }
-  if(!fronte&&!ali) trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
+  if(!fronte&&!ali&&tg){ var xS=xe0+(xe1-xe0)*oE/(nE-1); trave([xS,ze],[xe1,ze],yo-ht,nE-oE,function(q){ return num(4,q+oE); },0); }      // porte.taglio: la trave della fila esterna comincia dalla prima colonna che resta
+  else if(!fronte&&!ali) trave([xe0,ze],[xe1,ze],yo-ht,nE,function(q){ return num(4,q); },0);
   if(ali){ [[X0,num(1,0)],[X1,num(1,nx-1)]].forEach(function(p){ B.fc=p[1]; B.scatola(t,ht,ali.muro-Z1-t/2,p[0],a+hc-.005,(Z1+t/2+ali.muro)/2,P.marmo); }); B.fc=0; }      // porte.ali: l'architrave dei lati, dalla colonna d'angolo al muro nuovo (col numero della colonna)
   B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo);
   /* porte (28 novembre 2026, foro di Nerva): i muri di testa a x-w/2 (porte.x0) e a x+w/2 (porte.x1) possono avere archi aperti, [[z del centro, larghezza, altezza]…] */
   [[-1,(porte||{}).x0],[1,(porte||{}).x1]].forEach(function(q){ var xm=x+q[0]*w/2;
+    if(tg&&q[0]<0){ B.scatola(.14,h+.27,tg.z-(z-d/2),xm,y,(z-d/2+tg.z)/2,P.tufo); return; }      // porte.taglio: il muro del lato -x finisce dove finisce il portico
     if(!q[1]||!q[1].length){ B.scatola(.14,h+.27,d,xm,y,z,P.tufo); return; }
     B.dentro(xm,y,z,PI/2,function(B){ muroForato(B,d,h+.27,.14,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),P.tufo); }); });      // girato di 90 gradi: la x del muro va verso -z
 }
@@ -2586,7 +2608,7 @@ function curiaAula(B,tetto,corpo){      // l'aula della Curia: corpo intonacato 
    (misure sulla fotografia, §2.2 del fascicolo); soglia a 1,92 m (Bartoli, letto di seconda mano; prima 2,5, schema); mensole 36 sul cornicione orizzontale e 18 per spiovente
    (Giovanni Colonna, in Lanciani p. 20); sul retro una finestra e due porte di 4,46 m (Lugli; Lanciani p. 18), una all'angolo verso l'Argileto, l'altra a specchio (scelta nostra);
    in Sant'Adriano le due porte murate (ipotesi di Lanciani: «debbono essere state murate da Onorio I»). La Curia antica (fino al 283) resta su curiaAula e CURIA_W. */
-var CURIA2={W:2.005, D:2.765, NO:.245, SE:.19, LNO:[.948,.546], LSE:[.558,.558], RSE:.357, soglia:.192};      // corpo, sporgenza e lunghezze degli speroni (verso la fronte, verso il retro), blocco d'angolo del retro verso l'Argileto, soglia della porta; in unità di 10 m
+var CURIA2={W:2.005, D:2.765, NO:.245, SE:.19, LNO:[.948,.546], LSE:[.558,.558], RSE:.357, soglia:.16, piano:.34, rampa:.87};      // 19 dicembre 2026 (giro unico della Curia): soglia a 1,60 m (Boni p. 295, prima 1,92), pianerottolo profondo 3,4 m (Boni fig. 4), fine del pianerottolo e capo della rampa a 8,7 m dall'asse verso l'Argileto (Boni fig. 1); corpo, sporgenza e lunghezze degli speroni (verso la fronte, verso il retro), blocco d'angolo del retro verso l'Argileto, soglia della porta; in unità di 10 m
 CURIA2.F=CURIA2.D/2; CURIA2.L=CURIA2.W/2; CURIA2.XL=-CURIA2.L-CURIA2.NO; CURIA2.XR=CURIA2.L+CURIA2.SE;      // fronte a +z; -x è il fianco del Secretarium (nord-ovest), +x quello dell'Argileto (sud-est)
 function curiaRivestita(B,chiesa){
   var C=CURIA2, F=C.F, L=C.L, XL=C.XL, XR=C.XR, H=2.4, colmo=.55, soglia=C.soglia, porta=.59, luce=.36, stipite=.05;
@@ -2618,13 +2640,19 @@ function curiaRivestita(B,chiesa){
     });
     piano(a,base,xb,H,z,pietra); B.lt=lt;
   }
-  var basso=.85, dav=soglia+1.06, h=.49;      // lastre di marmo fino a 8,5 m (altezza non cambiata: il dato di 3,65 m è indiretto); davanzale 10,6 m sopra la soglia, finestre alte 4,9 (§2.2 del fascicolo, misure sulla fotografia)
+  var basso=soglia+.63, dav=soglia+1.06, h=.49;      // 19 dicembre 2026 (riserva 1485): lastre di marmo fino all'architrave della porta, 6,3 m sopra la soglia (stima nostra: i fori delle grappe sulla fotografia del 2008 arrivano a 5,7 m, nessuno sopra l'architrave; §10.4 del fascicolo), sopra lo stucco; prima 8,5 m da terra; davanzale 10,6 m sopra la soglia, finestre alte 4,9 (§2.2 del fascicolo, misure sulla fotografia)
   parete(XL,XR,F,basso,[-.53,0,.53],[.33,.38,.33],dav,h);
-  piano(XL,0,XR,basso,F,pietra);
+  /* Lo zoccolo della fronte (Boni 1900, p. 298: lastre di pavonazzetto «sormontate da lastre di porta santa, alte m. 0,65, grosse m. 0,03», una cornice di pavonazzetto alta 0,10):
+     zoccolo di pavonazzetto alto 0,7 m (Bartoli, letto attraverso Lavan), fascia di portasanta di 0,65, cornice di 0,10 (dipinta nel piano, vedi sotto); dal pianerottolo, ai due lati della porta.
+     Colori guardati su fotografie di Commons (19 dicembre 2026): pavonazzetto avorio con vene grigio-viola («Placa de marbre Pavonazzetto…Calp», colonna scanalata del Colosseo),
+     portasanta grigio rosato a macchie (colonne di Sant'Ambrogio della Massima); qui ogni marmo è una tinta sola, la media a occhio */
+  (function(){ var pav=RM.col(0xd2c9bc), pst=RM.col(0xb3a09b), y0=soglia, y1=y0+.07, y2=y1+.065, y3=y2+.01, xd=luce/2+stipite, z1=F;      // zoccolo, fascia e cornice sono dipinti NEL piano delle lastre (stessa z), e le lastre bianche sono a pezzi attorno a loro: anche solo 3 cm di aggetto facevano un'ombra a trattini lungo l'orlo (mappa delle ombre troppo grossa per lui)
+    piano(XL,0,XR,y0,F,pietra); piano(-xd,y0,xd,y3,F,pietra); piano(XL,y3,XR,basso,F,pietra);
+    [[XL,-xd],[xd,XR]].forEach(function(s){ piano(s[0],y0,s[1],y1,z1,pav); piano(s[0],y1,s[1],y2,z1,pst); piano(s[0],y2,s[1],y3,z1,pav); }); })();
   B.dentro(0,0,0,PI,function(){      // il retro: qui x è rovesciato
     parete(-XR,-XL,F,0,[0],[.38],dav,h);
-    lati.forEach(function(k){      // le due porte verso il Foro di Cesare, larghe 4,46 m: una a 3,57 m dallo spigolo verso l'Argileto (Sangallo), l'altra a specchio sull'asse (scelta nostra); alte 5,04 (schema)
-      var x=k*(XR-C.RSE-.223), a=.223, v=.504;
+    [-.55,.57].forEach(function(x){      // 19 dicembre 2026 (giro unico, §10 ter del fascicolo): le due porte verso il Foro di Cesare sul prospetto posteriore di Bartoli (Spera 2012, fig. 17, misurato da noi prendendo il retro per 24,4 m): luce di circa 3 m, alta 3,8 m, centri a 5,5 m dall'asse verso l'Argileto e a 5,7 m verso il Secretarium (qui x è rovesciato); Lanciani, dalle quote di Sangallo, dava 4,46 m: scegliamo il rilievo di chi ha scavato il muro
+      var a=.15, v=.38;
       piano(x-a-stipite,0,x+a+stipite,v+stipite,F*1.013,ombra);
       piano(x-a,0,x+a,v,F*1.015,chiesa?P.mattone:P.ombra);      // in Sant'Adriano murate di mattoni (ipotesi di Lanciani, p. 18)
     });
@@ -2708,7 +2736,12 @@ function curiaRivestita(B,chiesa){
     fila(xa,H,xb,H,36,Zc);
     fila(xa,H,0,Hc,18,F); fila(0,Hc,xb,H,18,F);
   }); });
-  curiaScala(B,.9,F,soglia,1.92);      // la scala sale 1,92 m e finisce dove comincia il lastricato di marmo del Comizio (voce fori, a 1,92 dal centro); larga 9 m come prima (schema)
+  /* 19 dicembre 2026 (giro unico della Curia; fascicolo, §10.3 e §10 bis): niente scala sulla fronte. Davanti alla facciata un pianerottolo alto 1,60 m sul lastricato (Boni p. 295)
+     e profondo 3,4 m (Boni fig. 4), dallo spigolo verso il Secretarium fino a 8,7 m dall'asse verso l'Argileto, dove finisce il nucleo nella fig. 1 di Boni; lì si sale DI LATO,
+     dall'Argileto, camminando lungo la facciata: otto gradini di 20 cm su 3,2 m, fra la fine del nucleo e lo spigolo (Boni p. 298, «intestato all'estremità orientale con gradini»;
+     il Parco nel 2020: rampa «perpendicolare alla strada dell'Argiletum»), larga 1,8 m contro la facciata come nella ricostruzione di Fatucci (figg. 2 e 3). Rivestimento di travertino: schema */
+  B.scatola(C.rampa-XL,soglia,C.piano,(XL+C.rampa)/2,0,F+C.piano/2,P.travertino);
+  B.dentro(0,0,F+.09,PI/2,function(){ B.gradinata(.09,soglia,C.rampa,XR,P.travertino); });      // girata: il -z della gradinata va verso -x, dal piede allo spigolo sud-est al capo sul pianerottolo
 }
 /* L'iscrizione dal 412 è solo una traccia discontinua sulla fascia esterna, senza lettere. Ultimi vertici della maglia. */
 function segnoCuria(B){
@@ -2720,6 +2753,45 @@ function segnoCuria(B){
 }
 function curiaScala(B,larga,f,alta,fine){      // «A flight of steps led up to the entrance door»: dal piano del Comizio alla soglia; per la Curia antica (senza argomenti) 2,5 m su 6 m, come prima (numero e larghezza: schema)
   f=f||CURIA_F; B.gradinata(larga/2,alta||.25,f,fine||f+.6,P.travertino,-.02);      // giro A (5 dicembre 2026): gradini di circa 20 cm; 19 dicembre 2026: la Curia di Diocleziano passa f, alta e fine (10 gradini di 19,2 cm fino a 1,92 m, Bartoli letto di seconda mano)
+}
+/* La Curia di Augusto, fino al 283 (19 dicembre 2026, giro unico della Curia; fascicolo src/testi/dossier/curia-da-vicino.md, §10 bis). Il corpo ha la pianta e il verso
+   della Curia di Diocleziano (rifatta sulle stesse fondazioni: Morselli e Tortorici, attraverso Digital Augustan Rome), senza gli speroni; intonaco, tetto di coppi, porta di 4,1 m
+   (Fatucci) coi battenti di bronzo, tre finestre sopra la terrazza. Davanti il portico (il chalcidicum) come lo ricostruisce Fatucci 2009, figg. 2 e 3, su incassi delle basi nel
+   pavimento augusteo e sulla moneta della Curia: IPOTESI, detta in scheda. Otto colonne ioniche di 6,5 m, quattro per parte a 3,6 m l'una dall'altra e 6,2 m nel mezzo, sull'asse
+   della porta, in una fila 6,2 m davanti alla facciata; sopra trabeazione e terrazza, la cui cima sta 8,5 m sopra il pavimento del portico; il pavimento (il pianerottolo) 1,90 m
+   sopra il lastricato augusteo; il recinto largo 34 m e profondo 11,5, la salita all'estremità verso l'Argileto, lungo la facciata (dieci gradini di 19 cm). Il recinto di Fatucci
+   arriva «esattamente sul limite dell'Argiletum»: nel modello la via passa più vicina alla facciata, e il recinto è stretto dalla parte dell'Argileto, a 14,8 m dall'asse invece
+   di 17 (2,2 m in meno; riserva 1497). Le transenne a rete dello zoccolo, la cornice e il frontone col loro ornato non sono disegnati. Amici mette la fila più avanti (8,3 m) e
+   gli intervalli uguali (3,5 m): le fonti non concordano. */
+function curiaAugustea(B){
+  var C=CURIA2, W=C.W, D=C.D, F=C.F, L=C.L, pp=.19, zR=F+1.15, xO=-1.70, xE=1.48, xS=1.16, zc=F+.62, hc=.65, r=.036, cor=.84, ter=pp+.85;      // pp: pianerottolo; zR: fronte del recinto; xO, xE: lati del recinto (xE stretto); xS: capo della salita; zc: fila delle colonne
+  B.scatola(W,2.4,D,0,0,0,P.intonaco).falde(D,.55,W+.06,0,2.4,0,P.coppi,PI/2,P.intonaco);
+  B.vano(0,pp,F+.003,1,0,.41,.59,true).aperture(-.55,F-.065,.55,F-.065,3,pp+.91,.6,.24);      // la porta di Fatucci (4,1 m) e le tre finestre col davanzale 9,1 m sopra il pavimento del portico (Fatucci)
+  B.scatola(.2,.57,.03,-.103,pp,F-.004,P.statua).scatola(.2,.57,.03,.103,pp,F-.004,P.statua);      // i due battenti di bronzo davanti al vano scuro
+  B.scatola(xE-xO,pp,zR-F-.18,(xO+xE)/2,0,(F+.18+zR)/2,P.travertino).scatola(xS-xO,pp,.18,(xO+xS)/2,0,F+.09,P.travertino);      // il recinto in piano a 1,90 m, salvo il posto della salita
+  B.dentro(0,0,F+.09,PI/2,function(){ B.gradinata(.09,pp,xS,xE,P.travertino); });      // la salita dall'Argileto, lungo la facciata
+  [[-1,-1.39,-.31],[1,.31,1.39]].forEach(function(s){ B.colonne(s[1],zc,s[2],zc,4,hc,r,pp,P.marmo); });      // otto colonne: quattro per parte, 3,6 m fra due, 6,2 m nel mezzo
+  B.scatola(2.86,ter-cor-.03,.09,0,cor,zc,P.marmo).scatola(2.86,.03,zc+.045-F,0,ter-.03,F+(zc+.045-F)/2,P.travertino);      // trabeazione sulla fila e terrazza piana fino alla facciata
+  [[-1,L,-1.43],[1,L,1.43]].forEach(function(s){ var a=s[0]*s[1], b=s[2]; B.scatola(Math.abs(b-a),ter,.1,(a+b)/2,0,F-.05,P.intonaco); });      // il muro del recinto sulla linea della facciata, oltre il corpo, fin sotto la terrazza (Fatucci fig. 2)
+}
+/* Dietro la Curia, nel riferimento del foro di Cesare (19 dicembre 2026, giro unico della Curia; riserva 1493; fascicolo, §10 ter). Il retro della Curia sta 2 m dentro il muro
+   del portico del foro del modello, e il portico (alto 13,7 m al muro, quota senza fonte) le entrava sotto e copriva porte e abside. Nel prospetto posteriore di Bartoli
+   (Spera 2012, fig. 17, misurato da noi) sopra le due porte corre una fila di incassi di travi a circa 8,9 m da terra: la traccia di un tetto appoggiato al retro.
+   Così qui: il portico alto finisce contro il fianco della Curia (porte.taglio) e lungo il retro c'è una tettoia di coppi che parte da 8,9 m sul muro della Curia e scende
+   verso il foro, su pilastri di mattoni nella linea delle colonne del portico (Spera fig. 23, schemi di Amici: pilastri, senza scala); pendenza, pilastri e trave sono uno schema.
+   Di quando siano gli incassi la figura non lo dice: la tettoia sta qui fino al 629; dal 630, con l'abside di Sant'Adriano, non c'è più (scelta nostra, detta in scheda).
+   Un pannello di tufo chiude il portico alto sopra la tettoia. Il retro della Curia nel foro va da z 5,53 (spigolo nord-ovest) oltre la fine del foro (7,48). */
+var FC_TETTOIA=true;
+function retroCuria(B){
+  if(!FC_TETTOIA) return;
+  var zA=5.53, zE=7.48, xC=-2.85, xG=-2.8, yT=.89, tn=.306;      // xC: linea dei pilastri (le colonne del portico); xG: gronda; yT: gli incassi; tn: 17 gradi, come le falde dei portici
+  function xb(z){ return -3.357+(z-5.526)*.0316; }      // la faccia del retro della Curia, 5 cm dentro il muro
+  function yg(x0){ return yT-(xG-x0)*tn; }
+  B.quad([xb(zA),yT,zA],[xb(zE),yT,zE],[xG,yg(xb(zE)),zE],[xG,yg(xb(zA)),zA],P.coppi);      // la falda, con la faccia in su
+  var yP=yT-(xC-xb(6.5))*tn-.035, k;
+  B.scatola(.07,.035,zE-zA,xC,yP,(zA+zE)/2,P.travertino);      // la trave sui pilastri
+  for(k=0;k<7;k++) B.scatola(.06,yP-.1,.06,xC,.1,5.648+k*.2956,P.mattone);      // sette pilastri, al passo delle colonne del portico (l'ultimo presso la fine del foro)
+  B.quad([xb(zA),yT,zA],[xG,yg(xb(zA)),zA],[xG,1.211,zA],[xb(zA),1.334,zA],P.tufo);      // il pannello fra la tettoia e il tetto del portico alto, dove il portico finisce
 }
 function inForo(B,x,z,ry,fn){ var p=LF(x,z); return B.dentro(p[0],0,p[1],ry||0,fn); }
 /* Monte Testaccio: il piede del monte com'è oggi, cioè il recinto del Parco Testaccio, «Monte de' Cocci» (OpenStreetMap, way 190994645; scaricato il 25 novembre 2026 con
@@ -3893,7 +3965,7 @@ var M=[
     tempio è 12,6 m più a nord-ovest e il portico si allunga di 2 m da quella parte, fino al foro di Traiano (il lato sud-est, verso la Curia, resta dov'era); tutto il foro
     3 m verso nord-est. */
  {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:.235,z:-13.387, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
-    portico(B,7,16.08,0,0,-.56,1.1); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8});      // 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
+    portico(B,7,16.08,0,0,-.56,1.1,null,{taglio:{z:5.53,x:-2.7}}); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8}); retroCuria(B);      // 19 dicembre 2026 (riserva 1493): dietro la Curia il portico alto non c'è più (taglio: 5,53 è dove il muro del lato verso la Curia incontra il fianco della Curia, -2,7 appena oltre la colonna d'angolo); al suo posto la tettoia di retroCuria, più in alto. 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
  }},
  {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', x:-1.3,z:-27.8, ry:.672, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
     piazzaTraiano(B);      // 6 dicembre 2026 (giro delle basiliche civili): portici solo su tre lati e muro coi tre archi a sud-est, come nella fonte (prima portico(B,11.5,8,0,0,-.5,1.3), col muro davanti alla basilica)      // 5 dicembre 2026 (giro 2 bis, riserva 584): il lato verso il foro di Augusto 10 m più a nord-ovest (prima 90 m di piazza, ora 80): nel contorno dei resti (OpenStreetMap, relazione 1754380) il lato sud-ovest della piazza finisce lì, e così l'angolo non entra più nel foro di Cesare, che ha il muro di fondo dietro il tempio
@@ -4952,7 +5024,7 @@ var M=[
     e il lato lungo corre a 50 gradi da est verso sud), cioè 30 gradi rispetto all'asse del Foro che avevano prima; il centro è quello del contorno. La pietra nera del Comizio
     sta sull'asse della fronte, come dice Platner e Ashby («opposite the front of the curia Iulia, and orientated with it»). Misure dell'aula invariate (quelle della fonte). */
  {id:'curiaantica', nome:'Curia', ey:3.5, x:.805,z:-5.13, ry:-.867, come:'fori', zone:[], fa:function(B){
-    curiaAula(B,P.coppi); curiaScala(B,.9);      // 29 novembre 2026: tetto di coppi (prima di bronzo, giallo acceso: nessuna fonte letta dice di che cosa fosse coperto) e una scala a gradini al posto del blocco di 2,5 m che sembrava una lastra staccata
+    curiaAugustea(B);      // 19 dicembre 2026 (giro unico della Curia): sulla pianta della Curia di Diocleziano, col portico di Fatucci (più in alto, accanto a curiaRivestita); prima curiaAula(B,P.coppi) e curiaScala(B,.9), cioè l'aula di 17,6 x 25,2 m con quattro contrafforti e una scala sulla fronte
  }},
  {id:'curia', nome:'Curia', ey:3.5, x:.805,z:-5.13, ry:-.867, come:'fori', zone:[], fa:function(B){
     curiaRivestita(B);
@@ -7859,6 +7931,13 @@ if(perId.muroolitorio && perId.muroolitorio.g) RM.cliccabili=(RM.cliccabili||[])
   g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
   o.geoVerde=g;
   RM.moduli.push(function(anno){ var q=anno>=500?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* Il foro di Cesare dal 630 (19 dicembre 2026, giro unico della Curia; retroCuria, più in alto): stessa maglia, due geometrie; dal 630, quando l'aula diventa Sant'Adriano
+   con l'abside sul retro, la tettoia contro il retro della Curia non c'è più (scelta nostra, detta in scheda) */
+(function(){ var o=perId.forocesare; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  FC_TETTOIA=false; var B=new RM.Costruttore(); o.fa(B); FC_TETTOIA=true; var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=630?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Il Colosseo negli anni dei giochi (18 dicembre 2026; COL_GIOCHI e podioSenatori, più in alto). Stessa maglia, due geometrie: fino al 522 il podio dei senatori (muro di 3,2 m,
    balaustra, cinque ripiani, i due palchi sull'asse corto) e la prima fila 1,1 m più in alto e più indietro; dal 523, finite le cacce, il podio spoglio con lo stesso muro
    (Beste e Rea 2022: i due palchi «sicuramente» fra le parti smontate sotto i Goti, fino al 553; l'anno è quello dello stato «cava»). Il verde dei ruderi è scelto sulla
