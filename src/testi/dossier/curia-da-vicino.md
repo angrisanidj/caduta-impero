@@ -471,3 +471,125 @@ Archivio portato dall'utente, trovato da un altro assistente: `src/prove/fonti-u
 ### 9.3 Esito
 
 Nessuna fonte, letta o riferita, lega il portico alla fabbrica di Diocleziano con una prova di scavo, e nessuna lo dà al 630. Quindi: PORTICO NON DISEGNATO, né dal 303 né dal 630; la scheda dirà che Bartoli, che scavò, lo attribuiva a Diocleziano per le tracce sulla facciata, che lo scavo del 2019-2020 ne ha rimesso in luce le sostruzioni e che la data non è provata. Restano da leggere: Bartoli 1963 pp. 39-40 con le tavole, Morselli e Tortorici 1989, la pubblicazione dello scavo 2019-2020. Per chi costruisce i tre punti aperti (1483, 1485, 1493): zoccolo di pavonazzetto con una fascia di portasanta alta 0,65 m (9.1); gradini anche sul lato est, da decidere dopo aver riletto le pp. 295 e 306 e misurato la fig. 4.
+
+## 10. Portico, gradinata, marmo, cornicione, retro e fase antica: giro di ricerca del 19 dicembre 2026
+
+Subagente di sola ricerca (consegna `src/prove/consegne/consegna-curia-4-portico-e-tre-punti-ricerca.md`). Note, ritagli e misure in `src/prove/gcuria/f4/` (`misure.txt`, `boni-testo.txt`, `amici-pagina.txt`, ritagli delle figg. 1 e 4 di Boni). Certezza: A letta e misurata da me; B letta; C ipotesi o misura mia su una fotografia.
+
+### 10.1 Fonti di questo giro
+
+| Fonte | Dove, come | Che cosa dà |
+|---|---|---|
+| G. Boni, «Esplorazioni nel Comizio», *NSc* 1900, pp. 295-310 | PDF dell'archivio dell'utente; testo estratto per intero (p. 298 dall'immagine), figg. 1 e 4 guardate e MISURATE sulle loro scale | nucleo della gradinata, pianerottolo, gradini all'estremità est, zoccolo di marmo, pavimento imperiale con tre incassi; NESSUN portico nominato in quindici pagine |
+| A. Bartoli, «Il monumento della perpetuità del Senato», *Studi Romani* II, 2 (1954), pp. 129-137 | PDF dal pannello; testo di p. 132-133 letto, tavv. XXIII-XXVI guardate | portico «sparito», con «la traccia evidente sulla facciata»; la facciata di Diocleziano «ripete» quella della moneta augustea |
+| C. M. Amici, «Evoluzione architettonica del Comizio a Roma», *RPAA* 77 (2004-05), pp. 351-379 | Academia 22466924, testo leggibile dal pannello senza conto; figure NON viste | portico davanti alla curia CESARIANO-AUGUSTEA, vincolato dal pavimento di marmo con incassi di basi e da una fondazione per base mistilinea; della curia di Diocleziano solo gli incassi dei gradini con tracce di bruciato |
+| G. Fatucci, «La Curia Iulia. Una proposta di ricostruzione», *Workshop di Archeologia Classica* 6 (2009), pp. 113-121 | Academia 7503309, testo leggibile dal pannello; figg. 1-3 NON viste | portico augusteo (chalcidicum, con Zevi 1971) che termina con un'impronta di pilastro presso lo spigolo destro; per Diocleziano portico «assai probabile», tetto a falda su colonne, dai fori sotto i finestroni |
+| Parco archeologico del Colosseo, *Annual Report 2019-2020*, p. 13 | PDF dal pannello, testo guardato | è un PROGRAMMA (al futuro): togliere la scala moderna per rimettere in luce «le sostruzioni del portico»; rampa breve «perpendicolare alla strada dell'Argiletum»; tracce della scala sulla cortina e nel conglomerato del lato sud-orientale |
+| Parco, comunicati del 17 e 21 febbraio 2020 (`colosseo.it/press_kit/eccezionale-scoperta-dagli-scavi-alla-curia-comitium/`) | letto | «i resti del portico antistante l'ingresso, riemersi dopo la rimozione della scalinata in mattoni»; la cassa di tufo sta «all'interno delle fondazioni del portico»; nessuna data per il portico |
+| LTUR I, «Curia Iulia» (Tortorici), testo; didascalie delle figg. 194-195 | archive.org, testo OCR (parte 2), letto con un estrattore | nessun portico e nessuna scala nella voce; fig. 194 = pianta (Morselli e Tortorici, tav. 1), fig. 195 = sezione (tav. 2): IMMAGINI NON GUARDATE |
+| Denario di Ottaviano (Commons, «Denario di ottaviano con la curia iulia.jpg», Sailko, pubblico dominio) | guardato | frontone con tre acroteri (in cima una Vittoria sul globo), IMP CAESAR sull'architrave, tre aperture in alto, sotto un colonnato basso su uno zoccolo che sporge appena oltre la fronte |
+| Commons, «Curia Iulia front.jpg» (Jensens, pubblico dominio, 2008) | guardata e misurata (70,9 px/m sui 24,4 m della fronte) | incassi grandi su due file a 8,7-8,8 e 10,1-10,2 m sopra la soglia antica; fori piccoli più in basso |
+| Commons, «Curie face nord.jpg» (Ursus, CC BY-SA 3.0, 2009) e «Back view of Curia Iulia and Basilica Aemilia (Rome).jpg» (Yair Haklai, CC BY-SA 4.0, 2009) | guardate | retro e fianco sud-est |
+
+### 10.2 Domanda 1: il portico
+
+Che cosa dicono le fonti lette, una per una:
+
+- Boni 1900 scava proprio davanti alla fronte (fascia di 20,7 m, misurata sulla fig. 1) e descrive nucleo, pianerottolo, sepolture, pozzi, pavimenti: la parola «portico» non c'è. A p. 306 il pavimento imperiale P ha «tre incassature di m. 0,75 X 0,75, profonde m. 0,01, distanti fra loro m. 2,80 e m. 6,55; sono tutte e tre sulla stessa linea e sembrano indicare il posto di cippi onorarî o di pilastri». (B)
+- Bartoli 1954, p. 132: «Il portico avanti a questa è sparito, ma ne resta la traccia evidente sulla facciata»; poi: la facciata di Diocleziano ripete «in tutto e in ogni singolo elemento» quella della moneta augustea. La data viene dalla traccia sulla facciata e dal confronto con la moneta, non da uno strato. (B)
+- Amici 2004-05: gli incassi di basi quadrate di 0,71-0,74 m, «con due fori per perni ciascuna, scandite regolarmente rispetto all'asse di mezzeria della Curia», e la fondazione di travertino per una base mistilinea in asse con la facciata stanno nel pavimento di marmo CESARIANO-AUGUSTEO; la base mistilinea è «probabilmente» la testata del portico antistante. Della curia di Diocleziano dice solo che la quasi identità delle due fabbriche è confermata «dagli scarsi resti, con tracce di bruciato, tuttora visibili lungo gli incassi per l'inserzione dei gradini della scala dioclezianea». Il portico ricostruito (fig. 31, non vista) è quello augusteo. (B)
+- Fatucci 2009: il portico augusteo è il chalcidicum (Zevi 1971, non letto), tetrastilo ionico con copertura a terrazza come sulla moneta, oltre la fronte su tutti e due i lati, e «un'impronta di pilastro presso lo spigolo destro della facciata sulle lastre di fondazione del pavimento» lo fa finire «esattamente sul limite dell'Argiletum». Per Diocleziano: «In questa fase è assai probabile che sia mutato anche l'aspetto del chalcidicum, come sembra potersi rilevare dalla disposizione dei fori presenti sulla cortina muraria immediatamente al di sotto dei tre finestroni. La loro posizione rivela inequivocabilmente la presenza di un tetto a falda sorretto da colonne di ordine corinzio»; l'ordine è scelto perché «più diffuso in questo periodo» (nota 3). In nota scrive anche che Bartoli ricostruisce il portico sull'asse dell'edificio di Diocleziano senza notare la posizione anomala dell'impronta del primo pilastro a sinistra della porta. (B)
+- Parco 2020: «sostruzioni del portico» rimesse in luce sotto la scala di Bartoli; nessuna data. (B)
+- Incassi risparmiati o tagliati? NESSUNA fonte letta lo dice. Sulla fotografia del 2008 gli incassi stanno dentro rappezzi della cortina (il gruppo di sinistra in un arco cieco tamponato) e la fronte è stata restaurata negli anni Trenta: dalla foto non si decide. (C)
+
+VERDETTO, col criterio della consegna:
+1. NO, il portico NON si disegna dal 303: le sole fonti lette che lo danno a Diocleziano (Bartoli 1954, Fatucci 2009) lo deducono dai fori della facciata e dalla moneta, e nessuna dice se quei fori sono nati col muro o tagliati dopo; i dati di scavo (incassi delle basi, base mistilinea, impronta del pilastro) sono del pavimento augusteo.
+2. Il caso è al limite: i fori stanno nella cortina di Diocleziano, e se Bartoli 1963 o Morselli e Tortorici 1989 li dicono risparmiati nella muratura il portico va disegnato dal 303. È la sola domanda che resta, ed è scritta qui sotto fra le cose da far aprire all'utente.
+3. Fine del portico: nessuna fonte letta. Lugli (sezione 8) lo dice «non datato»; Boni dà solo la porta rialzata dopo l'incendio normanno e la porta bassa murata non prima dell'XI secolo. Se un giorno lo si disegna, la fine resta un anno nostro, da dire in scheda.
+
+Se si decidesse di sì (dopo la lettura di Bartoli 1963), ecco i soli numeri che reggono oggi: tetto a falda appoggiato alla fronte fra 8,7 e 10,2 m sopra la soglia antica (incassi, C); fronte del pianerottolo a 3,39 m dalla facciata e lastricato imperiale da 6,65 m (fig. 4 di Boni, A); colonne corinzie solo per scelta di Fatucci (C); numero e passo delle colonne: nessuna fonte letta (i tre incassi di Boni, 2,80 e 6,55 m, sono augustei per Amici e Fatucci).
+
+### 10.3 Domanda 2: la gradinata
+
+- Altezza: Boni p. 295, «nucleo a pietrisco della gradinata della Curia, alto m. 1,60». Misurata sulla fig. 4: 1,57 m sopra il lastricato imperiale, 1,78 m sopra la striscia ribassata davanti. I 1,92 m del modello vengono da Bartoli attraverso Lavan (non letti): LE FONTI DIVERGONO; quella letta dà 1,60. (A per 1,57-1,60)
+- Profondità del pianerottolo: 3,39 m dalla fronte (fig. 4, A); sulla fig. 1 la linea interna del nucleo, con l'arco davanti alla porta, sta a circa 3,3 m (A); l'orlo esterno del nucleo a circa 6,2 m (A, ma la fig. 1 non dice se lì ci fossero gradini o solo fondazione). Boni p. 300: «Sul pianerottolo, di fronte alla porta».
+- Da dove si saliva: Boni p. 298, il nucleo «era intestato all'estremità orientale con gradini, dei quali rimangono traccie nel muro della Curia»; Parco 2020: «breve rampa di salita perpendicolare alla strada dell'Argiletum», tracce sulla cortina e nel conglomerato «in corrispondenza del lato sud-orientale della facciata»; sulla fotografia del 2008 a destra della scala moderna (lato sud-est) si vede un filare di blocchi di travertino all'altezza della soglia con il conglomerato sotto (C). Quindi: SI SALIVA DI LATO, DA SUD-EST, con una rampa parallela alla fronte che parte dall'Argileto (B). Gradini di fronte: nessuna fonte letta li dà; nella fig. 4 la faccia davanti del nucleo è diritta (A per la figura, che però mostra il nucleo spogliato).
+- Larghezza della rampa: sulla fig. 1 l'orlo est del nucleo pieno sta 8,7 m a est dell'asse della porta; lo spigolo sud-est della fronte sta a 11,93 m: restano circa 3,2 m (misura mia, C). Gradini: 1,60 m in 8-10 alzate (C).
+- Moneta di Diocleziano e Costantino nel terrapieno (Boni pp. 306-307): non in uno strato chiuso, non datano nulla (B).
+
+### 10.4 Domanda 3: il marmo della fronte
+
+- In basso (Boni p. 298, B): malta di 10 cm sulla cortina per le lastre (lunghe 1,05, 1,97, 0,85, 0,80 m dalle impronte); un pezzo di pavonazzetto con 0,60 m di cornice alta 0,10 m; zoccolo di pavonazzetto «sormontato da lastre di porta santa, alte m. 0,65, grosse m. 0,03» (lastre dello zoccolo lunghe 1,06, 1,22, 1,28, 2,13 m). Stipite della porta largo 0,83 m. A p. 299 due lastre di marmo di 0,62 x 0,67 m «forse» dai «rivestimenti superiori della Curia» (B).
+- Altezza: nessuna fonte letta la dice. Sulla fotografia del 2008 ci sono fori piccoli (per me fori di grappe, C) a 1,9-2,8 m e a 4,6-5,7 m sul lato nord-ovest e a 0,9-2,5 m presso lo spigolo sud-est; nessuno visto sopra l'architrave della porta (circa 6,3 m). Proposta (C): rivestimento di marmo fino a circa 5,7-6,3 m, cioè non oltre l'architrave, stucco sopra; la fascia di portasanta alta 0,65 m sopra lo zoccolo di pavonazzetto. Gli 8,5 m del modello (riserva 1485) non hanno appoggio in nessuna fonte letta né nella foto.
+- Lugli parla di stucco a bugne sulla parte alta (sezione 8, già nel modello); gli stucchi di Boni pp. 302-303 sono dell'interno della curia sillana o cesariana, NON della fronte (B).
+
+### 10.5 Domanda 4: il cornicione sui fianchi
+
+- Nessuna fonte letta dice se il cornicione dei fianchi segue le rientranze fra gli speroni. Bartoli 1954 tav. XXV (fronte e lato sull'Argileto dopo i restauri) e la foto «Curie face nord.jpg» (retro e fianco sud-est) mostrano la cornice di gronda dentellata sotto il frontone; sul fianco, presso lo sperone d'angolo, la linea di gronda fa un piccolo salto, ma alla risoluzione della foto non si capisce se la cornice gira attorno allo sperone o passa diritta (C, non deciso).
+- Il restauro degli anni Trenta (Bartoli) ha rifatto timpano, tetto e gran parte dei prospetti secondo una tesi riferita (sezione 8): quello che si vede oggi non decide la forma antica. RESTA APERTO (riserva 1483); si risolve solo con le tavole di Bartoli 1963.
+
+### 10.6 Domanda 5: il retro e il Foro di Cesare
+
+- Bartoli 1954, p. 133: «Dalle due porte in fondo all'aula si passa in un'area recinta: l'Atrium Libertatis» (B). Tav. XXVI (dopo i restauri) e «Curie face nord.jpg» (guardate): una sola finestra in alto al centro, AD ARCO (la foto la mostra centinata), due porte basse verso le estremità (la prima a circa il 27% della larghezza nella foto; la seconda coperta dal verde, visibile nella tavola), con un arco di scarico sopra; file di buche quadrate. LTUR I: «Due porte si aprono invece verso il Foro di Cesare»; la fondazione del portico meridionale del Foro di Cesare è «in comune» con quella del lato lungo meridionale della Curia (B, dal testo OCR).
+- Quota del tetto del portico del Foro di Cesare rispetto alla finestra: NON trovata in nessuna fonte letta (Amici nota 18 e Fatucci parlano dei muri, non delle quote). Le figg. 194-195 del LTUR (pianta e sezione di Morselli e Tortorici) la darebbero: NON guardate.
+- Per la riserva 1493 (portico del Foro di Cesare che entra 2 m sotto il retro e nel 640 copre porte e abside): le fonti lette dicono solo che le fondazioni sono in comune su un lato; non dicono di quanto il portico fosse più basso. Non si decide con questo giro.
+
+### 10.7 Domanda 6: prima del 283 (`curiaantica`)
+
+- Amici e Fatucci (B): la curia cesariano-augustea aveva un portico davanti alla fronte, largo oltre la fronte da tutti e due i lati, ricostruito dal pavimento di marmo con gli incassi delle basi (0,71-0,75 m), dalla fondazione per una base mistilinea in asse con la facciata e, per Fatucci, dall'impronta di un pilastro presso lo spigolo destro, sul limite dell'Argileto. Ionico e con la terrazza solo per la moneta, la cui identificazione con la Curia è «controversa» (Amici) o «discussa» (Fatucci: zecca forse italiana, 30-27 a.C.).
+- Le fonti DIVERGONO sul chalcidicum: davanti (Zevi 1971, Fatucci), a sinistra (Jordan 1885, Hülsen 1905), dietro (Lanciani 1883, Morselli e Tortorici 1989), come riferisce Fatucci. Bartoli 1954 la pensa uguale alla fronte di Diocleziano.
+- Fatucci: dopo Augusto restauro di Domiziano (nessuna traccia, salvo le monete nella porta), rifacimento di Traiano nel 113, di Diocleziano nel 303 dopo l'incendio del 283; dentro, la curia di Diocleziano è un po' più piccola, fuori quasi uguale; il muro di Diocleziano sta sulle fondazioni augustee del lato est, a ovest le usano solo gli speroni (B).
+- Per chi costruisce `curiaantica`: un portico davanti alla fronte prima del 283 ha due letture moderne a favore (B) e una moneta discussa; misure di colonne e passo NON lette (figure non viste). Proposta: si può disegnare come ipotesi detta in scheda, solo dopo aver visto le figg. 30-31 di Amici o 2 di Fatucci; senza figure non si costruisce.
+
+### 10.8 Tabella per chi costruisce
+
+| Voce | Valore | Fonte | Certezza |
+|---|---|---|---|
+| Portico davanti alla fronte dal 303 | NON disegnare | nessuna fonte letta lo data alla fabbrica di Diocleziano con un dato di scavo; Bartoli 1954 e Fatucci lo deducono dai fori | B (per il no) |
+| Portico dal 630 | NON disegnare | nessuna fonte | B |
+| Scheda | dire: portico ricostruito da Bartoli e da Fatucci per i fori della facciata e la moneta; sostruzioni rimesse in luce nel 2020; data non provata; non disegnato | Bartoli 1954 p. 132; Fatucci p. 117; Parco 2020 | B |
+| Pianerottolo, altezza sul lastricato imperiale | 1,60 m (non 1,92) | Boni p. 295; fig. 4 misurata 1,57 | A |
+| Pianerottolo, profondità dalla fronte | 3,4 m | Boni fig. 4 (3,39) e fig. 1 (3,3) | A |
+| Salita | rampa di lato, all'estremità sud-est, parallela alla fronte, dall'Argileto | Boni p. 298; Parco 2020 p. 13 | B |
+| Larghezza della rampa | circa 3,2 m (fra 8,7 m dall'asse e lo spigolo a 11,93) | Boni fig. 1, misura mia | C |
+| Gradini di fronte | nessuno (faccia diritta) | Boni fig. 4; nessuna fonte li dà | C |
+| Alzate | 8-10 | conto mio su 1,60 m | C |
+| Zoccolo della fronte | pavonazzetto, sopra una fascia di portasanta alta 0,65 m, lastre grosse 0,03 | Boni p. 298 | B |
+| Cornice sopra lo zoccolo | pavonazzetto, alta 0,10 m | Boni p. 298 | B |
+| Stipite della porta | largo 0,83 m, modanato, pavonazzetto | Boni p. 298 | B |
+| Altezza del rivestimento di marmo | non oltre l'architrave della porta (circa 6 m), non 8,5 | fori piccoli sulla foto del 2008; nessuna fonte la dice | C |
+| Sopra il marmo | stucco a bugne (com'è) | Lugli (sezione 8) | B |
+| Cornicione sui fianchi | lasciare com'è | nessuna fonte decide | C (aperto) |
+| Retro | una finestra ad arco al centro in alto, due porte basse verso le estremità con arco di scarico | Bartoli 1954 p. 133 e tav. XXVI; foto «Curie face nord.jpg»; LTUR I | B |
+| Tetto del portico del Foro di Cesare rispetto alla finestra del retro | non trovato | figg. 194-195 del LTUR non guardate | aperto |
+| Portico prima del 283 (`curiaantica`) | ipotesi possibile, solo dopo le figure di Amici o Fatucci | Amici 2004-05; Fatucci 2009; moneta discussa | B (lettura), misure assenti |
+
+### 10.9 Cose da NON disegnare
+
+- Il portico di Diocleziano (dal 303 né dal 630) finché non è letta la natura dei fori della facciata.
+- Colonne corinzie: sono una scelta di Fatucci per il periodo, non un dato.
+- Il campanile o torretta di Boni p. 306 (blocchi a 6,80 m dalla fronte con cippi reimpiegati): senza data.
+- Il disco marmoreo R (diametro 5,26 m) e la fontana sull'asse: appartengono alla piazza, non alla Curia (Amici la dice di età di Diocleziano: da vedere nel giro del Comizio, non qui).
+- Gradini sulla fronte: nessuna fonte.
+
+### 10.10 Buchi
+
+- Fori della facciata risparmiati o tagliati: decide il portico. Non detto in nessuna fonte letta.
+- Altezza del rivestimento di marmo: solo la mia lettura dei fori piccoli.
+- Cornicione sui fianchi: nessuna fonte.
+- Quota del portico del Foro di Cesare: nessuna fonte vista.
+- Misure del portico augusteo: figure di Amici (29-32) e di Fatucci (1-3) non viste.
+- I 1,92 m di Bartoli e Lavan contro i 1,60 di Boni: forse misurati da un piano diverso (sopra la striscia ribassata la fig. 4 dà 1,78); non verificato.
+
+### 10.11 Da far aprire all'utente
+
+Righe CU1-CU5 in `src/testi/fonti-mancanti.md`, sezione «Curia».
+
+### 10.12 Non letto, e perché
+
+- Bartoli 1963, *Curia Senatus*: non cercato in rete in questo giro (nelle sezioni precedenti risulta già chiesto all'utente); è la fonte decisiva per i fori.
+- Il testo del LTUR è stato letto con un estrattore automatico sulle frasi chieste (portico, scala, porte, fondazioni), non riga per riga.
+- Morselli e Tortorici 1989: non in rete; le figg. 194-195 del LTUR le riproducono: le didascalie lette, le IMMAGINI no (sono fra le tavole in fondo al volume I su archive.org, non cercate pagina per pagina per il tempo).
+- Figure di Amici e Fatucci: Academia le mostra solo entrando con un conto.
+- Zevi 1971, Hülsen 1905 pp. 99-100, Spera 2012, Lavan, Gorski e Packer, Russo e Fortini 2025: non letti (tempo; Russo e Fortini a pagamento).
+- RIC I² 266 e la moneta di CNG: vista solo la fotografia di Commons, che è un altro esemplare dello stesso tipo (a Commons manca l'autore).
