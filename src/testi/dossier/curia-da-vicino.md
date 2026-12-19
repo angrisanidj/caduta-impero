@@ -593,3 +593,71 @@ Righe CU1-CU5 in `src/testi/fonti-mancanti.md`, sezione «Curia».
 - Figure di Amici e Fatucci: Academia le mostra solo entrando con un conto.
 - Zevi 1971, Hülsen 1905 pp. 99-100, Spera 2012, Lavan, Gorski e Packer, Russo e Fortini 2025: non letti (tempo; Russo e Fortini a pagamento).
 - RIC I² 266 e la moneta di CNG: vista solo la fotografia di Commons, che è un altro esemplare dello stesso tipo (a Commons manca l'autore).
+
+## 10 bis. Le figure di Amici e di Fatucci, guardate (19 dicembre 2026, seguito)
+
+I due PDF li ha scaricati l'utente col suo conto (`Downloads`); copie, dato non fidato e fuori dal repository, in `src/prove/fonti-utente/curia-academia-20261219/` (`amici.pdf`, `fatucci.pdf`); immagini estratte con `src/prove/estrai-jpg-pdf.py` in `img/` (Amici, 36) e `imgf/` (Fatucci, 6). Ritagli con le coordinate in `src/prove/gcuria/f4/` (`amici-foglio-23-36.png`, `fat2-pianta.png`, `fat2-alzato.png`, `fat3-pianta.png`, `fat3-alzato.png`). Tutte le figure qui sotto sono state GUARDATE.
+
+### 10 bis.1 Che cosa mostrano
+
+- Amici, fig. 29 (`img-32`): fotografia della fondazione di travertino con le linee guida della base mistilinea; dietro, la fondazione della Curia di Diocleziano. Nessuna scala.
+- Amici, fig. 30 (`img-35`): pianta schematica davanti alla curia augustea, SENZA scala grafica. Quote: +13,30 il pavimento di marmo, +15,20 dentro la porta della Curia, +13,10 il lastricato di travertino del Lapis Niger. Una fila di OTTO basi quadrate, tutte allo stesso passo, con le linee di allineamento che scendono a spigoli del muro e stipiti della porta; il blocco di travertino (+13,30) sta sulla linea della fronte, oltre lo spigolo est (a sinistra nella figura, che ha la Curia in basso: è il lato dell'Argileto, come dice la didascalia «sul lato orientale»). Misure mie, prendendo la fronte della curia augustea larga 20 m: base 0,74 m (torna con gli 0,71-0,74 del testo, quindi la scala regge), passo 3,5 m, fila a 8,3 m dalla fronte, fila larga 24,6 m da centro a centro, cioè 2,0-2,6 m oltre i due spigoli (C).
+- Amici, fig. 31 (`img-34`): veduta d'insieme della curia augustea col portico a terrazza davanti, otto colonne sulla fronte, una testata di ritorno verso l'Argileto, cerchiata in rosso la base mistilinea all'angolo verso l'asse dell'Argileto. Nessuna scala.
+- Amici, fig. 32 (`img-36`): prospetto accanto alla moneta. Misure mie con la fronte di 20 m (C): portico largo 1,23 volte la fronte (circa 24,7 m), colonne circa 5,6 m su un gradino di circa 1,6 m, cima della terrazza circa 8,9 m e balaustra circa 10,7 m sopra il suolo, davanzali delle finestre circa 11,5 m.
+- Fatucci, fig. 1 (`imgf/img-02`, scala 10 m = 147 px): pianta delle due fasi (augustea scura, di Diocleziano chiara). Il portico NON è disegnato. Il muro est di Diocleziano sta sopra quello augusteo, a ovest ci stanno solo gli speroni (come nel testo). Disco marmoreo «riposizionato in età tarda».
+- Fatucci, fig. 2 (`imgf/img-03`, fase augustea, scala 10 m = 116 px; pianta e prospetto sulla stessa scala, misure mie sulla figura, A per la misura, B per il contenuto, che è una ricostruzione):
+  - fronte della curia 23,0-23,3 m, porta 4,1 m;
+  - recinto del portico 34,0 m in pianta (zoccolo nel prospetto 32,3 m), cioè 5,4-5,5 m oltre i due muri della curia; fronte esterna del recinto 11,5 m davanti alla facciata; dal lato destro il recinto arriva al ciglio dell'Argileto;
+  - OTTO colonne ioniche, quattro per parte, intervalli di 3,6 m e intervallo di mezzo, sull'asse della porta, di 6,2 m; la fila sta 6,2 m davanti alla facciata; le colonne esterne sporgono 2,5 m oltre gli spigoli;
+  - colonne alte 6,5 m su uno zoccolo di 2,1 m con transenne a rete; terrazza con la cima 8,5 m sopra il piano del portico; davanzali delle finestre a 9,1 m;
+  - all'estremità est (lato dell'Argileto), dentro il recinto, due rampe: una piccola contro la fronte, coi gradini perpendicolari alla facciata, cioè si sale camminando lungo la fronte; una nel lembo esterno coi gradini paralleli alla facciata; a sinistra un corridoio stretto. In grigio («documentati») solo lastre del pavimento davanti alla fila, un elemento all'angolo est (l'impronta di pilastro del testo) e uno all'angolo ovest.
+- Fatucci, fig. 3 (`imgf/img-04`, fase di Diocleziano, scala 10 m = 117,5 px; stessa lettura):
+  - fronte della Curia 24,9 m (il modello ha 24,4 m: torna);
+  - il portico è disegnato col segno della legenda «strutture e pavimenti riutilizzati ricostruiti»: la pianta è la stessa dell'augusteo, con otto colonne corinzie, intervalli di 3,6 m e 6,25 m, fila a 6,3 m dalla facciata, recinto 33,9 m per 11,4 m. La fila NON è centrata sulla porta di Diocleziano: il suo mezzo sta circa 1,45 m a ovest dell'asse della porta (è la scelta della nota 3: tenere l'asse augusteo). Le colonne esterne sporgono 2,6 m a ovest e 0,7 m a est oltre gli spigoli della fronte;
+  - nel prospetto: piano del portico e soglia della porta 1,9 m sopra il suolo; colonne 6,8 m; tetto a falda coperto di tegole fra 8,5 e 10,4 m sopra la soglia, appoggiato alla facciata proprio sotto i davanzali (10,4 m); fra le colonne una balaustra bassa; davanti, sotto ogni colonna, basi a vista su un gradino continuo, con un blocco sotto la porta.
+
+### 10 bis.2 Risposte
+
+(a) Fori della facciata, nati col muro o tagliati dopo: NESSUNA figura lo mostra. Amici non disegna la facciata di Diocleziano. Fatucci nella fig. 3 mette il tetto esattamente all'altezza dei fori (8,5-10,4 m sopra la soglia, contro gli 8,7-10,2 che ho misurato sulla fotografia), ma lo segna lei stessa come «ricostruito». Il verdetto NON CAMBIA: il portico non si disegna dal 303. La domanda resta su Bartoli 1963 (CU1).
+
+(b) Basi del portico (fase augustea; per Diocleziano solo come riuso supposto da Fatucci). LE DUE RICOSTRUZIONI DIVERGONO:
+- Amici: otto basi allo stesso passo di circa 3,5 m, fila a circa 8,3 m dalla fronte (scala mia, C);
+- Fatucci: otto colonne con 3,6 m di passo e 6,2 m nel mezzo, fila a 6,2-6,3 m (A sulla figura).
+- Boni p. 306 dava tre incassi a 2,80 e 6,55 m sulla stessa linea: il 6,55 si avvicina al passo di mezzo di Fatucci, il 2,80 a nessuna delle due.
+- La fila di Fatucci (6,2-6,3 m) cade dove nella fig. 1 di Boni finisce il nucleo della «gradinata» (circa 6,2 m), e dove Bartoli (riferito) mette il nucleo largo 6,88 m «inteso come portico». Ne viene che il nucleo che chiamiamo gradinata potrebbe essere il basamento del portico (lettura mia, C).
+
+(c) Gradinata e rampa: Fatucci, figg. 2 e 3, sale all'estremità est (lato dell'Argileto).
+- Una rampa contro la fronte, larga circa 1,8 m, fra 2,1 e 3,9 m dentro lo spigolo est della facciata, coi gradini perpendicolari alla fronte: si sale lungo la facciata, come dice il Parco («perpendicolare alla strada dell'Argiletum»).
+- Una seconda rampa nel lembo est del recinto, coi gradini paralleli alla facciata, da 1 a 5,6 m davanti alla facciata.
+- Le figure non hanno quote dei gradini; il dislivello da salire è di 1,9-2,1 m.
+- La rampa del §10.3 (circa 3,2 m fra 8,7 m dall'asse e lo spigolo, dalla fig. 1 di Boni) cade nella stessa zona; è più larga di quella di Fatucci.
+
+(d) Fase augustea (`curiaantica`), da Fatucci fig. 2 (A sulla figura, B come ricostruzione):
+- portico largo 34 m in pianta, profondo 11,5 m dalla facciata alla fronte esterna;
+- otto colonne ioniche alte 6,5 m su uno zoccolo di 2,1 m, terrazza in cima a 8,5 m dal piano;
+- verso l'Argileto il recinto finisce sul ciglio della strada, 5,5 m oltre il muro est.
+- Amici (C, senza scala): circa 25 m, otto sostegni, testata con la base mistilinea all'angolo est, sulla linea della fronte.
+- La moneta mostra un colonnato basso su uno zoccolo che sporge appena dalla fronte (§10.1): si accorda con tutte e due.
+
+(e) Che cosa contraddice il §10.8:
+- 1,60 m: la fig. 30 di Amici dà +13,30 il pavimento augusteo e +15,20 la Curia, cioè 1,90 m, e Fatucci disegna 1,9 m (fig. 3). I 1,92 di Bartoli e Lavan stanno quindi sul pavimento augusteo, i 1,60 di Boni sul pavimento imperiale più tardo, che ci sta sopra: le due misure non si escludono.
+- Pianerottolo di 3,4 m: Fatucci disegna invece un piano unico profondo fino alla fila delle colonne (6,3 m) e oltre; Boni (fig. 4) ha il nucleo alto fino a 3,39 m e poi più basso. Divergenza: per il 303 resta Boni, che è scavo; Fatucci è ricostruzione.
+- Gradini sulla fronte: Fatucci non ne disegna (resta «nessuno»).
+
+### 10 bis.3 Tabella per chi costruisce: righe del §10.8 che cambiano
+
+| Voce | Prima (§10.8) | Ora | Fonte | Certezza |
+|---|---|---|---|---|
+| Portico dal 303 | NON disegnare | NON disegnare (invariato); in scheda: Fatucci lo ricostruisce sulla pianta augustea con le colonne corinzie e il tetto all'altezza dei fori, segnandolo come ricostruito | Fatucci fig. 3 | B |
+| Pianerottolo, altezza | 1,60 m | 1,60 m sopra il pavimento imperiale tardo, quello in vista nel 303 (Boni); 1,90 m sopra il pavimento augusteo (+13,30 / +15,20), da usare per `curiaantica` | Boni p. 295; Amici fig. 30; Fatucci figg. 2-3 | A (Boni), B (Amici) |
+| Larghezza della rampa | circa 3,2 m | 1,8-3,2 m all'estremità est: 1,8 nella ricostruzione di Fatucci, 3,2 dalla mia misura su Boni; si sale lungo la fronte | Fatucci figg. 2-3; Boni fig. 1 | C |
+| Portico prima del 283 (`curiaantica`) | ipotesi possibile dopo le figure | SI PUÒ COSTRUIRE come ipotesi detta in scheda: 8 colonne ioniche di 6,5 m, intervalli 3,6 m e 6,2 m nel mezzo, fila a 6,2 m dalla facciata, zoccolo di 2,1 m con transenne, terrazza a 8,5 m dal piano; colonne esterne 2,5 m oltre gli spigoli; recinto fino a 5,5 m oltre i muri (a est sul ciglio dell'Argileto) e profondo 11,5 m; salita all'estremità est | Fatucci fig. 2 (misure mie sulla scala), con Amici figg. 30-32 e la moneta | B per la ricostruzione, A per la misura sulla figura |
+| Scheda di `curiaantica` | — | dire: ricostruzione di Fatucci (2009) e di Amici (2004-05) sui resti del pavimento di marmo e su una moneta di identificazione discussa; le due ricostruzioni divergono su passo e profondità (Amici circa 3,5 m costante e fila a circa 8 m) | Amici, Fatucci | B |
+
+Le altre righe del §10.8 restano come sono.
+
+### 10 bis.4 Non guardato
+
+- Le figure 1-28 di Amici non le ho guardate una per una: le figure 25-28 e quelle del Comizio in 3D sono sul Comizio arcaico, non servono qui.
+- La fig. 30 di Amici non ha scala: le sue misure dipendono dalla fronte presa a 20 m, controllata solo con la grandezza delle basi.
+- Il lettore della pagina di Fatucci non è servito: le figure del PDF sono leggibili.
