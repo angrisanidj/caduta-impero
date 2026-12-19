@@ -1492,66 +1492,13 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-po-due.vis{opacity:1}
 .ig-po-racc-b{fill:#C9A14A}
 .ig-po-racc.franca .ig-po-racc-b{fill:#405D83}
-/* il campo */
-.ig-po-colle-l{fill:#adad98}
-.ig-poitiers .ig-po-colle-v{fill:#707c69}
-.ig-poitiers .ig-po-solco{fill:none;stroke:#654226;opacity:.19}
-.ig-poitiers .ig-po-tenda:not(.vuota) .ig-po-telo{fill:url(#ig-po-stoffa);stroke:#755840;stroke-width:.7}
-.ig-poitiers .ig-po-tenda.vuota .ig-po-telo{fill:#fff4d8}
-.ig-poitiers .ig-po-tenda.vuota .ig-po-porta{fill:#a88660}
-.ig-poitiers .ig-gu.franco .ig-gu-c{fill:url(#ig-po-figura)}
-.ig-poitiers .ig-gu.franco .ig-gu-mant{fill:url(#ig-po-manto)}
-.ig-poitiers .ig-gu.franco .ig-gu-scudo{fill:url(#ig-po-scudo);stroke:url(#ig-po-bordo)}
-.ig-po-tinte stop{transition:stop-color 1.6s ease}
-.ig-po-gelato #ig-po-figura stop{stop-color:#294f6c}
-.ig-po-gelato #ig-po-manto stop{stop-color:#9CC3DA}
-.ig-po-gelato #ig-po-scudo stop{stop-color:#deeff5}
-.ig-po-gelato #ig-po-bordo stop{stop-color:#749cb2}
-.ig-poitiers .ig-gu.arabo .ig-gu-c{fill:#112f2b}
-.ig-poitiers .ig-gu.arabo .ig-gu-scudo{fill:#19725e;stroke:#ffe2ae}
-.ig-poitiers .ig-po-buio{fill:#071c36}
-.ig-poitiers .ig-po-cart{rx:4px;filter:none;fill:#fff9eb;stroke:#b69c76}
-.ig-poitiers .ig-po-chip{fill:#fffaed;rx:4px}
 .ig-poitiers .ig-ad-scheda .ig-ad-rn{fill:#7a1f2b}
 .ig-poitiers .ig-po-card-r{rx:5px;filter:none}
 .ig-poitiers .ig-ca-bollo-r{fill:#fff8e9}
-.ig-po-colle-v{fill:#ADA387}
-.ig-po-solco{stroke:rgba(70,56,34,.13);stroke-width:1}
-.ig-po-telo{fill:#E6DBC1;stroke:#7E6C50;stroke-width:1;stroke-linejoin:round;transition:fill 1s,opacity 1s}
-.ig-po-palo{stroke:#5A4630;stroke-width:1.2;stroke-linecap:round}
-.ig-po-porta{fill:#3A2E22;transition:fill .8s}
-.ig-po-tenda.vuota .ig-po-porta{fill:#F6E2B4}
-.ig-po-tenda.vuota .ig-po-telo{fill:#F1E9D6;opacity:.82}
 .ig-gu.franco .ig-gu-mant{fill:#405D83}
 .ig-gu.arabo .ig-gu-mant{fill:#2F8A75}
 .ig-gu.arabo.re .ig-gu-mant{fill:#48A48C;stroke:#E2B24A;stroke-width:3}
-.ig-po-alone{opacity:0;transition:opacity 1.8s ease;pointer-events:none}
-.ig-po-alone.vis{opacity:1}
-.ig-po-gelo{opacity:0;transition:opacity 1.2s}
-.ig-po-gelo.vis{opacity:1}
-/* Le scintille e la ricerca fra le tende vivono solo nel loro quadro. */
-.ig-poitiers .ig-po-gelo:not(.vis) .ig-po-scint{opacity:.5;animation:none}
-.ig-poitiers .ig-po-cerca:not(.vis){animation:none}
 .ig-poitiers .ig-atto:not(.vis) .ig-sg-alone,.ig-poitiers .ig-sg:not(.vis) .ig-sg-alone{animation:none}
-.ig-po-scint{fill:#F4FBFF;animation:ig-po-brilla 2.4s ease-in-out infinite}
-@keyframes ig-po-brilla{0%,100%{opacity:.1}50%{opacity:1}}
-.ig-po-a{opacity:0;transition:opacity .5s}
-.ig-po-a.vis{opacity:1}
-.ig-po-polvere{fill:#B3A07C;pointer-events:none}
-.ig-po-buio{fill:#070B18;pointer-events:none}
-.ig-omino.ig-po-fug{fill:#0E0B08;stroke:rgba(226,190,110,.85);stroke-width:.9}
-.ig-po-et-fr{fill:#2E4566}
-.ig-po-et-ar{fill:#1F5F50}
-.ig-po-croce-f{fill:#fff;stroke:#2F8A75;stroke-width:2}
-.ig-ca-capo-t.ig-po-verde{fill:#1F5F50}
-.ig-po-cerca{fill:none;stroke:#7A5617;stroke-width:1.4;stroke-dasharray:4 3;opacity:0;transition:opacity .5s;animation:ig-po-gira 2s linear infinite}
-.ig-po-cerca.vis{opacity:1}
-@keyframes ig-po-gira{to{stroke-dashoffset:-14}}
-.ig-po-fagotto{fill:#B88A4A;stroke:#3A2614;stroke-width:1}
-.ig-po-chip{fill:rgba(251,246,234,.9);stroke:rgba(34,28,24,.1)}
-.ig-po-dot{fill:none;stroke:#7A5617;stroke-width:1.4;transition:fill .3s}
-.ig-po-dot.on{fill:#C9A14A}
-.ig-po-cart{fill:rgba(251,246,234,.94);stroke:rgba(34,28,24,.1);filter:drop-shadow(0 4px 10px rgba(14,10,6,.18))}
 /* le schede finali */
 .ig-po-card{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .ig-po-card.vis{opacity:1;transform:none}
@@ -1579,7 +1526,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-po-lt{font-family:var(--serif);fill:#2A231D}
 .ig-po-lt.forte{font-weight:700;fill:#7A1F2B}
 .ig-po-sopr{font-family:var(--serif);font-style:italic;fill:#2A231D}
-@media (prefers-reduced-motion:reduce){ .ig-po-scint,.ig-po-cerca{animation:none} }
 /* Campi Catalaunici: il rogo di selle grande al centro del recinto, col suo cartellino (24 novembre 2026) */
 .ig-ca-rogo-ombra{fill:#000;opacity:.45}
 .ig-ca-et-rogo{opacity:0;transition:opacity .8s}
@@ -1597,7 +1543,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-pd-maniglia{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;touch-action:none;outline:none;cursor:grab}
 .ig-pd-maniglia:active{cursor:grabbing}
 .ig-pd-maniglia:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px #7A1F2B}
-.ig-po-ucciso{fill:#2F8A75}
 .ig-aq-nome.coperto{opacity:0}
 /* «Senza soldi non c'è esercito», rifatta il 24 novembre 2026: il giro terra → tasse → paga → soldati, gli anelli che si toccano, la legenda che accende le regioni */
 .ig-tes.spento{opacity:.22}
@@ -2172,3 +2117,20 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-tr-tavola .ig-tr-figura.attiva{background:#fffaf0;border-color:var(--filo)}
 .ig-tr-figura svg .ig-tr-campo,.ig-tr-tavola[data-tema=scambio] .ig-tr-figura .ig-tr-moneta{display:none}
 .ig-tr-tavola[data-tema=scambio] .ig-tr-figura .ig-tr-campo{display:inline}
+/* Le cinque scene condividono la cornice. Le trasformazioni sono governate dal tempo del racconto. */
+.ig-po-battaglia .ig-po-verso{font-family:var(--serif);font-style:italic;fill:#fff2d6}
+.ig-po-battaglia .ig-po-autore{font-family:var(--ui);fill:#dfbf8a}
+.ig-po-battaglia .ig-po-cartello{font:600 16px var(--serif);fill:#fff9e7}
+.ig-po-battaglia .ig-po-parola{font:italic 600 19px var(--serif);fill:#bcdef1}
+.ig-po-battaglia .ig-po-avviso{font:600 11px var(--cap);letter-spacing:.06em;text-transform:uppercase;fill:#dbc9ad}
+@media(max-width:850px),(max-height:500px){
+  .ig-po-battaglia .ig-po-cartello{font-size:14px}
+  .ig-po-battaglia .ig-po-parola{font-size:15px}
+  .ig-po-battaglia .ig-po-avviso{font-size:10px}
+}
+@media(max-width:600px) and (max-height:740px){
+  .ig-poitiers:not(.ig-fermo) .ig-palco{height:clamp(270px,calc(100dvh - 270px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),56dvh)}
+  .ig-poitiers .ig-frase:not([hidden]){display:block;min-height:0;line-height:1.16;margin-top:5px}
+  .ig-poitiers .ig-frase-anno{margin-right:7px}
+  .ig-poitiers .ig-scorri{height:36px}
+}
