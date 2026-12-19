@@ -38,6 +38,12 @@
   box.appendChild(riga); box.appendChild(copia); document.body.appendChild(box);
   function giro(ts){
     requestAnimationFrame(giro);
+    if(RM.tsCitta!==ts){
+      if(RM.fuoriVista || RM.preparaAlVelo || document.hidden || document.body.classList.contains('impero-grande')){
+        prima=0; d0=CG.d; b0=CG.b; ultimi.length=0;
+      }
+      return;
+    }
     var mv=mossa();
     if(prima){ var d=ts-prima; if(d>0 && d<2000 && !document.hidden){ ultimi.push([ts,d]); var c=cur; c.n++; c.s+=d; if(d>c.mx) c.mx=d; if(d>33.4) c.o33++; if(d>100) c.o100++; var s=stato(); c.gradini[s.g]=(c.gradini[s.g]||0)+1; var sa=scala().s; c.ss=(c.ss||0)+sa; c.smin=Math.min(c.smin==null?1:c.smin,sa);
       if(mv){ var m=c.m; m.n++; m.s+=d; if(d>m.mx) m.mx=d; if(d>33.4) m.o33++; if(d>50.1) m.o50++; }

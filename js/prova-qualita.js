@@ -87,13 +87,16 @@ var VEDUTE=[
 ];
 
 /* ---- la misura: intervalli fra un fotogramma e l'altro, da requestAnimationFrame ---- */
-function misura(ms,durante){
+function misura(ms,durante,schermo){
   return new Promise(function(fatto){
     var iv=[], lav=[], prima=0, t0=0, nascosta=false;
     function giro(ts){
       if(document.hidden) nascosta=true;
-      if(prima){ iv.push(ts-prima); if(RM.lavoro!=null) lav.push(RM.lavoro); }
-      prima=ts; if(!t0) t0=ts;
+      if(schermo || RM.tsCitta===ts){
+        if(prima){ iv.push(ts-prima); if(RM.lavoro!=null) lav.push(RM.lavoro); }
+        prima=ts;
+      }
+      if(!t0) t0=ts;
       if(durante) durante((ts-t0)/ms);
       if(ts-t0<ms && !stop) requestAnimationFrame(giro); else fatto({iv:iv, lav:lav, tempo:ts-t0, nascosta:nascosta});
     }
@@ -151,10 +154,10 @@ async function prova(){
   await dorme(2500);
   /* la frequenza dello schermo: per un secondo e mezzo la città non si disegna */
   P.riga.textContent='Misuro lo schermo…'; P.sotto.textContent='Per un secondo l’immagine resta ferma.';
-  RM.fuoriVista=true; await dorme(150); var mv=await misura(1500); RM.fuoriVista=false;
+  RM.fuoriVista=true; await dorme(150); var mv=await misura(1500,null,true); RM.fuoriVista=false;
   var ord=mv.iv.slice().sort(function(a,b){ return a-b; }), med=ord.length?ord[ord.length>>1]:16.7; hz=Math.round(1000/med);
   if(hz>=55 && hz<=65) hz=60; else if(hz>=110 && hz<=130) hz=120; else if(hz>=27 && hz<=33) hz=30; else if(hz>=85 && hz<=95) hz=90;
-  var meta=Math.min(60,hz);
+  var meta=Math.min(60,hz);      // 19 dicembre 2026: col tetto dei fotogrammi (js/base.js, aspettaBattito) sopra i 60 Hz la città si disegna sempre ad almeno 60 al secondo quando regge (72 a 144 Hz, 60 a 300): la meta resta 60
   info=dati(hz);
   /* riscaldamento: un giro delle vedute e un volo in «media», senza misurare. La prima volta che un edificio o un effetto entra nell'inquadratura il browser ne prepara
      il programma per la scheda grafica, e quel fotogramma dura mezzo secondo: va pagato prima, se no pesa sul primo gradino che lo incontra */

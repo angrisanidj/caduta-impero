@@ -2807,15 +2807,64 @@ var orologio=new THREE.Clock(), somma=0, quanti=0, occhioPrima=new THREE.Vector3
 RM.fuoriVista=false;
 if(window.IntersectionObserver) new IntersectionObserver(function(v){ RM.fuoriVista=!v[v.length-1].isIntersecting; },{rootMargin:'80px'}).observe(contenitore);
 var tsPrima=0;
+/* 19 dicembre 2026, il tetto dei fotogrammi sugli schermi veloci (riserva 1481: il PC dell'utente a 300 Hz scaldava; patch dell'altro agente, regola rifatta «mai sotto 60», riserva 1496).
+   Sopra i 60 Hz la città si disegna un battito ogni k, con k = parte intera di (16,67 + 0,25 millesimi) diviso il periodo dello schermo: fino a 117 Hz ogni battito, come prima;
+   120 Hz ogni 2 (60 al secondo), 144 ogni 2 (72), 165 ogni 2 (82,5), 240 ogni 4, 300 ogni 5, 360 ogni 6 (60). Mai sotto i 60 al secondo (al più 59,1 su uno schermo appena sotto
+   un multiplo di 60, per esempio 119 Hz: è il margine che tiene 120 e 300 Hz a 60 anche coi tempi arrotondati), e a cadenza regolare, senza alternare 2 e 3 battiti.
+   Con k = 1 non si salta nulla: a 60 Hz il ciclo è quello di prima anche con battiti irregolari. Il periodo si rilegge ogni 60 richiami. Il più fidato è quello dei
+   richiami che vengono dopo un disegno saltato (liberi): il filo era libero, arrivano al battito dopo (schermoP, la loro mediana). Senza richiami saltati vale la stima
+   su tutti gli intervalli (stimaPeriodo: il punto al quarto, due medie attorno a lui, poi il tempo di tutti gli intervalli diviso il numero dei battiti, dove un battito
+   perso o un disegno lungo contano per due o più), e il periodo dello schermo già trovato resta se il ritmo ne è un multiplo (è il lavoro a fermarlo), se no si cancella.
+   Si disegna quando dall'ultimo disegno sono passati almeno k - 1/2 battiti: mezzo battito di margine per il tremolio dei tempi;
+   un battito perso sposta il disegno al battito dopo, senza debito. Il tempo fra due disegni resta così sotto 1/60 di secondo quando la macchina regge, e uguale a prima
+   quando non regge: misura d'avvio, regolatore e scala della qualità leggono ciò che leggerebbero su uno schermo a 60 Hz. ?ritmo=libero spegne il tetto; ?ritmo=30 resta com'era. */
+/* La sonda: se ogni richiamo disegna e il disegno dura più di un battito (per esempio 12 millesimi su uno schermo a 300 Hz), i richiami arrivano solo dopo il lavoro e il
+   ritmo sembra quello di uno schermo a 75 Hz: da soli i tempi non lo distinguono. Allora, quando il passo è 1 e il ritmo è più veloce di 69 al secondo, una volta si salta
+   un disegno: i richiami dopo arrivano col filo libero e danno il periodo vero dello schermo (schermoP); se il primo è più corto di 6 millesimi se ne saltano
+   fino a tre (8 millesimi a 360 Hz), perché un intervallo solo, col tremolio dei tempi, può sbagliare il divisore. Se il periodo è quello (uno schermo a 72-100 Hz) non si risonda
+   finché il ritmo non cambia: lì costa un fotogramma ripetuto, una volta per visita. A 60 Hz non si sonda mai. */
+var passo60=1000/60, battitoPrima=0, disegnoPrima=0, saltato=false, intervalli=[], liberi=[], periodoB=0, passoB=1, schermoP=0, sondaOra=0, sondaS=0, sondaN=-1, sonde=0;
+RM.ritmoLibero=/[?&]ritmo=libero(?:&|$)/.test(location.search);
+RM.ritmoStato=function(){ return {periodo:+periodoB.toFixed(3), passo:passoB, schermo:+schermoP.toFixed(3), sonde:sonde, libero:!!RM.ritmoLibero}; };      // per le prove
+function passoDi(p){ return Math.max(1,Math.floor((passo60+.25)/p)); }
+function stimaPeriodo(a,p0){      // p0: il battito singolo già noto a grandi linee (la mediana dei richiami liberi); se manca lo si cerca
+  var b=a.slice().sort(function(x,y){ return x-y; }), p=p0||b[b.length>>2], s, n, k, m, j;
+  if(!p0) for(j=0;j<2;j++){ s=0; n=0; for(k=0;k<a.length;k++) if(a[k]>p*.5 && a[k]<p*1.5){ s+=a[k]; n++; } if(n) p=s/n; }
+  for(j=0;j<3;j++){ s=0; n=0; for(k=0;k<a.length;k++){ m=Math.round(a[k]/p); if(m>=1 && m<=8 && Math.abs(a[k]/p-m)<.35){ s+=a[k]; n+=m; } } if(n) p=s/n; }      // tempo totale diviso battiti contati, tre volte: ogni giro conta meglio i battiti del giro prima
+  return p;
+}
+function aspettaBattito(ts){
+  if(battitoPrima){ var d=ts-battitoPrima;
+    if(d>=1 && d<100){
+      if(saltato) liberi.push(d);      // dopo un disegno saltato: col filo libero, il periodo dello schermo
+      if(sondaN>=0){ sondaS+=d; sondaN++;      // dentro la sonda: si saltano richiami finché i liberi coprono almeno 6 millesimi (al più tre), poi si divide
+        if(sondaS<6 && sondaN<3){ intervalli.push(d); battitoPrima=ts; saltato=true; return true; }
+        var e=sondaS/sondaN; if(e<periodoB*.8) periodoB/=Math.round(periodoB/e); schermoP=periodoB; passoB=passoDi(periodoB); sondaN=-1; }      // il ritmo era un multiplo del battito: lo si divide per quel numero
+      intervalli.push(d);
+      if(intervalli.length>=60){ var p=stimaPeriodo(intervalli), r=schermoP?p/schermoP:0;
+        if(liberi.length) schermoP=stimaPeriodo(intervalli,mediana(liberi));      // i liberi dicono il battito, il tempo di tutti gli intervalli lo precisa (il tremolio dei tempi si annulla)
+        else if(!(r && Math.abs(r-Math.round(r))<.15)) schermoP=0;      // senza richiami saltati il periodo dello schermo resta se il ritmo ne è un multiplo; se no lo schermo è cambiato
+        periodoB=schermoP||p; passoB=passoDi(periodoB); intervalli.length=0; liberi.length=0; } } }
+  else sondaN=-1;      // si riparte (città tornata in vista): una sonda a metà non vale più
+  battitoPrima=ts; saltato=false;
+  if(passoB===1 && periodoB>0 && periodoB<14.5 && !schermoP && disegnoPrima && ts-sondaOra>2000){ sondaOra=ts; sondaS=0; sondaN=0; sonde++; saltato=true; return true; }      // la sonda (si veda sopra)
+  if(passoB>1 && disegnoPrima && ts>=disegnoPrima && ts-disegnoPrima<(passoB-.5)*periodoB){ saltato=true; return true; }      // non ancora: si aspetta il battito giusto
+  disegnoPrima=ts; return false;
+}
 RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per le prove (js/prova-cause.js e ?ritmo=30): la città si disegna al più ogni 25 millesimi, cioè un battito sì e uno no su uno schermo a 60; spento di norma
 (function ciclo(ts){
   requestAnimationFrame(ciclo);
-  if(RM.preparaAlVelo){ orologio.getDelta(); return; }
+  if(RM.preparaAlVelo){ orologio.getDelta(); battitoPrima=disegnoPrima=0; return; }
   if(RM.ritmo30 && ts && tsPrima && ts-tsPrima<25) return;
-  var iv=(ts && tsPrima)?(ts-tsPrima)/1000:0; tsPrima=ts||0;      // l'intervallo vero fra due fotogrammi, dal tempo che dà requestAnimationFrame (più fedele dell'orologio, che legge l'ora a metà del lavoro)
+  var iv=(ts && tsPrima)?(ts-tsPrima)/1000:0;
   if(RM.fuoriVista || document.body.classList.contains('impero-grande')){ orologio.getDelta();      // sotto la carta a tutto schermo la città è coperta: disegnarla costava 6 ms a fotogramma (misura del 24 novembre 2026)
+    tsPrima=ts||0; battitoPrima=disegnoPrima=0;
     if(iv>0 && iv<.2 && !document.hidden){ vuoti.push(iv); if(vuoti.length>60) vuoti.shift(); if(vuoti.length>=30 && vuoti.length%10===0) periodoV=mediana(vuoti); }      // senza disegnare: il battito dello schermo
     return; }
+  if(!RM.ritmoLibero && !RM.ritmo30 && ts!=null){
+    if(aspettaBattito(ts)) return;
+  } else battitoPrima=disegnoPrima=0;
+  tsPrima=ts||0;      // l'intervallo vero fra due disegni (iv), dal tempo che dà requestAnimationFrame: col tetto non supera 1/60 di secondo quando la macchina regge (si veda aspettaBattito), quindi alla qualità non serve sconto
   var grezzo=orologio.getDelta(), dt=Math.min(grezzo,.1), ora=performance.now();
   RM.dtScena=Math.min(grezzo,.25);      // 28 novembre 2026, sesto giro: il tempo delle scene delle tappe (js/scene-tappe.js) col tetto di un quarto di secondo, non di un decimo: a 9 fotogrammi al secondo la scena non dura di più; il tetto resta contro i salti dopo un cambio di finestra
   if(!document.hidden && grezzo<.4 && ora-ultimoAnno>400){      // le pause (scheda nascosta, caricamento) e il viaggio fra due tappe non contano
@@ -2844,6 +2893,7 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     RM.scalaAdatta.passo(iv,lavF,ora,calmoF);
   }
   if(!RM.disegnata && document.readyState!=='loading' && contenitore.clientWidth>40 && contenitore.clientHeight>40){ RM.disegnata=true; if(chiudiParallelo) chiudiParallelo(ora); if(window.RM_carica) RM_carica.cittaPronta(); }      // il primo disegno della città intera (tutti i file eseguiti): si toglie il velo dell'attesa (index.html). Sul telefono con la scheda della carta aperta la città non si disegna: il velo resta finché non la si apre
+  RM.tsCitta=ts;      // per le prove: quale battito ha disegnato davvero
   RM.lavoro=performance.now()-ora;      // millesimi di lavoro del processore in questo fotogramma (per la prova della qualità)
 })();
 /* ?prova=qualita: la prova dei gradini sul telefono (js/prova-qualita.js), caricata solo a richiesta, con la versione di questo file */
