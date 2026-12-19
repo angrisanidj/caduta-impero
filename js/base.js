@@ -2822,10 +2822,30 @@ var tsPrima=0;
    ritmo sembra quello di uno schermo a 75 Hz: da soli i tempi non lo distinguono. Allora, quando il passo è 1 e il ritmo è più veloce di 69 al secondo, una volta si salta
    un disegno: i richiami dopo arrivano col filo libero e danno il periodo vero dello schermo (schermoP); se il primo è più corto di 6 millesimi se ne saltano
    fino a tre (8 millesimi a 360 Hz), perché un intervallo solo, col tremolio dei tempi, può sbagliare il divisore. Se il periodo è quello (uno schermo a 72-100 Hz) non si risonda
-   finché il ritmo non cambia: lì costa un fotogramma ripetuto, una volta per visita. A 60 Hz non si sonda mai. */
-var passo60=1000/60, battitoPrima=0, disegnoPrima=0, saltato=false, intervalli=[], liberi=[], periodoB=0, passoB=1, schermoP=0, sondaOra=0, sondaS=0, sondaN=-1, sonde=0;
+   finché il ritmo non cambia: lì costa un fotogramma ripetuto, una volta per visita. A 60 Hz non si sonda mai.
+   19 dicembre 2026, dopo (l'utente sul fotogramma ripetuto: «Toglilo»): la sonda è solo di riserva. Il periodo dello schermo si misura PRIMA del primo disegno, nei richiami
+   in cui la città non si disegna: dietro il velo dell'avvio (RM.preparaAlVelo) e quando la città è fuori vista o coperta dalla carta (battitoLibero, schermoDa: il gruppo
+   degli intervalli più corti, se ne ha almeno cinque, dà il battito singolo; stimaPeriodo lo precisa; vale solo se quasi tutti gli altri ne sono multipli). Lo si passa ad aspettaBattito quando la città
+   riprende a disegnarsi (schermoV → schermoP). periodoV, quello che legge TQ(), non serve qui: nasce solo a città nascosta (non all'avvio con la città in vista) ed è
+   una mediana, che dietro il velo, col filo occupato dai programmi, può cadere su due battiti. La sonda resta per quando la misura manca (Safari sull'iPhone, che non ha
+   il velo) o quando il ritmo smette di essere un multiplo del periodo noto (finestra spostata su un altro schermo). */
+var passo60=1000/60, battitoPrima=0, disegnoPrima=0, saltato=false, intervalli=[], liberi=[], periodoB=0, passoB=1, schermoP=0, sondaOra=0, sondaS=0, sondaN=-1, sonde=0, liberiV=[], tsV=0, schermoV=0;
 RM.ritmoLibero=/[?&]ritmo=libero(?:&|$)/.test(location.search);
-RM.ritmoStato=function(){ return {periodo:+periodoB.toFixed(3), passo:passoB, schermo:+schermoP.toFixed(3), sonde:sonde, libero:!!RM.ritmoLibero}; };      // per le prove
+RM.ritmoStato=function(){ return {periodo:+periodoB.toFixed(3), passo:passoB, schermo:+schermoP.toFixed(3), sonde:sonde, libero:!!RM.ritmoLibero, vuoto:+schermoV.toFixed(3), nVuoto:liberiV.length}; };      // per le prove
+function multipli(a,q,minimo){      // quanti intervalli (fino a 8 battiti) sono multipli di q: vero se quasi tutti, o se sono troppo pochi per dire di no (minimo falso)
+  var t=0, j=0, k, x, m; for(k=0;k<a.length;k++){ x=a[k]/q; m=Math.round(x); if(m>=1 && m<=8){ t++; if(Math.abs(x-m)<.25) j++; } }
+  return t<20?!minimo:j>=t*.85;
+}
+function schermoDa(a){      // il battito dello schermo dagli intervalli dei richiami senza disegno: il terzo più corto, se almeno cinque intervalli valgono lui e quasi tutti gli altri ne sono multipli
+  var b=a.slice().sort(function(x,y){ return x-y; }), q=b[Math.min(2,b.length-1)], n=0, s=0, k, v;
+  for(k=0;k<a.length;k++) if(Math.abs(a[k]/q-1)<.3){ s+=a[k]; n++; }
+  if(n<5) return 0;
+  v=stimaPeriodo(a,s/n); return multipli(a,v,true)?v:0;      // la media del gruppo, poi il tempo totale diviso i battiti: il tremolio dei tempi si annulla
+}
+function battitoLibero(ts){
+  if(tsV && ts>tsV){ var d=ts-tsV; if(d>=1 && d<100){ liberiV.push(d); if(liberiV.length>120) liberiV.shift(); if(liberiV.length>=20){ var v=schermoDa(liberiV); if(v) schermoV=v; } } }
+  tsV=ts;
+}
 function passoDi(p){ return Math.max(1,Math.floor((passo60+.25)/p)); }
 function stimaPeriodo(a,p0){      // p0: il battito singolo già noto a grandi linee (la mediana dei richiami liberi); se manca lo si cerca
   var b=a.slice().sort(function(x,y){ return x-y; }), p=p0||b[b.length>>2], s, n, k, m, j;
@@ -2841,11 +2861,12 @@ function aspettaBattito(ts){
         if(sondaS<6 && sondaN<3){ intervalli.push(d); battitoPrima=ts; saltato=true; return true; }
         var e=sondaS/sondaN; if(e<periodoB*.8) periodoB/=Math.round(periodoB/e); schermoP=periodoB; passoB=passoDi(periodoB); sondaN=-1; }      // il ritmo era un multiplo del battito: lo si divide per quel numero
       intervalli.push(d);
-      if(intervalli.length>=60){ var p=stimaPeriodo(intervalli), r=schermoP?p/schermoP:0;
+      if(intervalli.length>=60){
         if(liberi.length) schermoP=stimaPeriodo(intervalli,mediana(liberi));      // i liberi dicono il battito, il tempo di tutti gli intervalli lo precisa (il tremolio dei tempi si annulla)
-        else if(!(r && Math.abs(r-Math.round(r))<.15)) schermoP=0;      // senza richiami saltati il periodo dello schermo resta se il ritmo ne è un multiplo; se no lo schermo è cambiato
-        periodoB=schermoP||p; passoB=passoDi(periodoB); intervalli.length=0; liberi.length=0; } } }
-  else sondaN=-1;      // si riparte (città tornata in vista): una sonda a metà non vale più
+        else if(schermoP && !multipli(intervalli,schermoP)) schermoP=0;      // senza richiami saltati il periodo dello schermo resta finché gli intervalli ne sono multipli (anche quelli lunghi dei primi disegni); se no lo schermo è cambiato
+        periodoB=schermoP||stimaPeriodo(intervalli); passoB=passoDi(periodoB); intervalli.length=0; liberi.length=0; } } }
+  else { sondaN=-1;      // si riparte (primo disegno, città tornata in vista): una sonda a metà non vale più
+    if(schermoV && Math.abs(schermoV-schermoP)>schermoV*.05){ schermoP=periodoB=schermoV; passoB=passoDi(periodoB); intervalli.length=0; liberi.length=0; } }      // il periodo misurato senza disegnare, se c'è
   battitoPrima=ts; saltato=false;
   if(passoB===1 && periodoB>0 && periodoB<14.5 && !schermoP && disegnoPrima && ts-sondaOra>2000){ sondaOra=ts; sondaS=0; sondaN=0; sonde++; saltato=true; return true; }      // la sonda (si veda sopra)
   if(passoB>1 && disegnoPrima && ts>=disegnoPrima && ts-disegnoPrima<(passoB-.5)*periodoB){ saltato=true; return true; }      // non ancora: si aspetta il battito giusto
@@ -2854,13 +2875,14 @@ function aspettaBattito(ts){
 RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per le prove (js/prova-cause.js e ?ritmo=30): la città si disegna al più ogni 25 millesimi, cioè un battito sì e uno no su uno schermo a 60; spento di norma
 (function ciclo(ts){
   requestAnimationFrame(ciclo);
-  if(RM.preparaAlVelo){ orologio.getDelta(); battitoPrima=disegnoPrima=0; return; }
+  if(RM.preparaAlVelo){ orologio.getDelta(); battitoPrima=disegnoPrima=0; if(ts!=null) battitoLibero(ts); return; }      // dietro il velo non si disegna: si misura il battito dello schermo (battitoLibero)
   if(RM.ritmo30 && ts && tsPrima && ts-tsPrima<25) return;
   var iv=(ts && tsPrima)?(ts-tsPrima)/1000:0;
   if(RM.fuoriVista || document.body.classList.contains('impero-grande')){ orologio.getDelta();      // sotto la carta a tutto schermo la città è coperta: disegnarla costava 6 ms a fotogramma (misura del 24 novembre 2026)
-    tsPrima=ts||0; battitoPrima=disegnoPrima=0;
+    tsPrima=ts||0; battitoPrima=disegnoPrima=0; if(ts!=null) battitoLibero(ts);
     if(iv>0 && iv<.2 && !document.hidden){ vuoti.push(iv); if(vuoti.length>60) vuoti.shift(); if(vuoti.length>=30 && vuoti.length%10===0) periodoV=mediana(vuoti); }      // senza disegnare: il battito dello schermo
     return; }
+  tsV=0;      // il prossimo richiamo senza disegno non misura dal disegno di adesso
   if(!RM.ritmoLibero && !RM.ritmo30 && ts!=null){
     if(aspettaBattito(ts)) return;
   } else battitoPrima=disegnoPrima=0;
