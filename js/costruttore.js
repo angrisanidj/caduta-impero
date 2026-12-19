@@ -322,8 +322,8 @@ var MARMI_CURIA=[
   '  float scura=(1.0-smoothstep(0.008,0.068,abs(vena+0.12*grana)))*larga;',
   '  float filo=(1.0-smoothstep(0.005,0.043,abs(ramo+0.1*grana)))*fineM;',
   '  vec3 fondo=vec3(1.0)+(0.09+0.43*rosa)*(vena+0.4*ramo)+grana*0.14;',
-  '  vec3 pietra=mix(fondo,vec3(0.276,0.200,0.367),max(scura*0.68,filo*0.34));',
-  '  if(rosa>0.5) pietra=mix(mix(fondo,vec3(0.512,0.298,0.357),scura*0.69),vec3(1.988,2.341,2.183),filo*0.7);',
+  '  vec3 pietra=mix(fondo,vec3(0.240,0.200,0.420),max(scura*0.68,filo*0.34));',      // 19 dicembre 2026, sera: vena del pavonazzetto più viola (era 0,276 0,200 0,367: al sole caldo tirava al bruno)
+  '  if(rosa>0.5) pietra=mix(mix(fondo,vec3(0.470,0.400,0.450),scura*0.50),vec3(1.988,2.341,2.183),filo*0.7);',      // portasanta: macchia scura più grigia e più leggera (era 0,512 0,298 0,357 a 0,69: la fascia veniva rosa salmone; nelle fotografie guardate è grigio rosata)
   '  diffuseColor.rgb*=mix(vec3(1.0),pietra*(1.0-0.46*fuga),vicC); vicC=0.0;',
   '}else '].join(String.fromCharCode(10));
 var CONCI_T=[
