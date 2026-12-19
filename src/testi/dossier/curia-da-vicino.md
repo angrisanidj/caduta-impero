@@ -231,3 +231,219 @@ Lasciato per tempo: due foto scaricate e non guardate (sezione 1.3, ultima riga)
 | Comizio e Lapis Niger (dentro `fori`) | Comizio lastricato davanti alla Curia; l'ultimo lastricato a circa 11 m dalla facciata, di travertino, circa 20 cm più alto del marmo del Foro; lastre di marmo nero di circa 4 x 3 m, girate come la Curia; larghezza del Comizio e verso delle lastre: scelta | `js/dati.js` riga 981 (`SCHEDE.fori`); commento in `js/monumenti.js` sopra la voce `curiaantica` (asse della fronte) | nessuna riga sua nella rassegna dei voti; i Rostri accanto hanno voto 5: «tribuna = scatola bianca liscia, senza rostri né balaustra» (`voti-monumenti.md` riga 84) |
 | Arco di Settimio Severo (`arcoseveroforo`) | tre fornici, marmo, alto 23 m, largo 25, profondo quasi 12; quattro colonne su piedistalli per fronte, rilievi delle campagne d'Oriente, attico di 5,60 m con lettere di bronzo; carro e statue sopra secondo le monete; scalinata dal Foro, nessuna strada sotto; proporzioni e chiaroscuro dalle fotografie | `js/dati.js` riga 966; `src/testi/topografia-fonti.md` righe 318 e 1049 | voto 7 (fonti 9 / vicino 7 / lontano 8 / rovina 7): «mancano statue e lettere in cima; nell'800 resta bianco e pulito; alberi a poliedri davanti» (`voti-monumenti.md` riga 86) |
 | Tempio di Antonino e Faustina (`antonino`) | esastilo prostilo, colonne di cipollino alte 17 m, fregio con grifi e ghirlande, graffiti sulle colonne; contorno di OpenStreetMap (relazione 1841090) è solo il pronao; marmi bianchi nell'800 corretti col passo dei marmi | `js/dati.js` riga 972; `src/testi/topografia-fonti.md` righe 309, 710, 1081, 2460, 3424 | voto 7 (8 / 7 / 7 / 7): «fusti lisci e cella a conci grandi; nell'800 (chiesa) la fronte è scura e la cella ha crepe disegnate» (`voti-monumenti.md` riga 79) |
+
+## 8. Le fonti portate dall'utente il 18 dicembre (Lanciani 1883, Hülsen 1906, Dupérac, Sadeler, Lavan su Bartoli, Lugli)
+
+Sola ricerca, notte fra il 18 e il 19 dicembre 2026 (consegna `src/prove/consegne/consegna-curia-2-fonti-utente-ricerca.md`). Ritagli e ingrandimenti di lavoro in `src/prove/gcuria/f2/` (fuori dal repository, NON da mettere in pagina). I file dell'utente stanno in `src/prove/fonti-utente/curia-santadriano-20261218/` e `src/prove/fonti-utente/curia-colosseo-20261218/curia-colosseo/`.
+
+Pagine di Lanciani 1883: il PDF ha lo strato di testo, ma le testatine con i numeri di pagina sono illeggibili. I numeri stampati li ho ricavati dalle segnature di foglio («MEMORIE — Vol. XI. 2», «3», «4»…, che cadono alle pagine 7, 15, 23… del PDF, cioè alle pagine stampate 9, 17, 25…): pagina stampata = pagina del PDF + 2. Le cito come «p. 17 (PDF 15)». Le tavole le cito col nome del file dell'utente.
+
+### 8.1 Le fonti e il loro stato
+
+| Fonte | Stato | Che cosa |
+|---|---|---|
+| R. Lanciani, *L'aula e gli uffici del senato romano*, Memorie Lincei s. 3, XI (1883) | LETTA pp. 12-21 (PDF 10-19), cioè dalla Curia del IV secolo alla fine del capitolo sull'alzato; il resto (appendici sul Foro Transitorio e sul Giano) solo scorso | pianta di Sangallo trascritta in metri, muri, speroni, scala, porte del retro, alzato di Colonna e Dupérac, porta di bronzo, Ligorio |
+| Lanciani 1883, tav. I (file `tavola pag 62.jpg` e `pag 63.jpg`): pianta di Antonio da Sangallo il Giovane, Uffizi 896, con le quote in palmi scritte a mano e una scala in metri aggiunta da Lanciani | GUARDATA e MISURATA (ritagli `sg896-*.jpg`) | la pianta della Curia con le quote |
+| Lanciani 1883, tav. II (`pag 64.jpg`, `pag 65.jpg`): Baldassarre Peruzzi, scheda 625 | GUARDATA | per Lanciani è un PROGETTO di riduzione delle due chiese, non un rilievo (p. 19); quote in piedi |
+| Lanciani 1883, tav. III (`pag 66.jpg`, `pag 67.jpg`): Sangallo 1123 e Sallustio Peruzzi 687 (Foro Transitorio); Dupérac tav. 3 ridisegnato; Giovanni Colonna, Vat. lat. 7721 f. 9 | GUARDATA (ritagli `colonna-destra.jpg`, `lan-duperac-fronte.jpg`) | prospetto di Colonna con le annotazioni |
+| Lanciani 1883, tav. IV (`pag 68.jpg`, `pag 69.jpg`) | GUARDATA | particolari di Sangallo il Vecchio e di Peruzzi su «foro inbuaro» e sull'«opera dorica» accanto a Sant'Adriano: NON riguardano la Curia |
+| Ch. Hülsen, *Le forum romain* (Roma 1906), pp. 114-122, scheda XIX «Curia Julia» | LETTA nello strato di testo (OCR guasto in vari punti, segnati sotto) e nelle tre pagine a immagine 117-119 | storia, scala, rivestimento, porta, livelli, tombe |
+| Hülsen 1906, figg. 54 (facciata, «restauration»), 55 (pianta di Curia e Secretarium), 56 (Dupérac) | GUARDATE (ritaglio `hue-fig55-curia.jpg`) | |
+| Dupérac, *Vestigi*, tav. 3 (file dell'utente, scansione di Heidelberg 3731 x 2661) | GUARDATA (ritagli `duperac-fronte.jpg`, `duperac-alto.jpg`). Nota: il nome del file dice 1575, ma la scansione è di Heidelberg `duperac1621/0004`, cioè l'edizione del 1621 della stessa lastra | |
+| Sadeler da Dupérac (Rijksmuseum, 5446 x 4318) e `vedute/Duperac-1575.jpg` (1200 x 708) | GUARDATE (ritaglio `sadeler-fronte.jpg`); la seconda solo intera, è la stessa tavola | copie della stessa composizione: non sono testimonianze indipendenti |
+| `LEGGIMI - Curia e SantAdriano.md` e `INDICE.txt` (riassunti di due altri assistenti) | LETTI come indizi; confronto numero per numero al §8.13 | |
+| L. Lavan, *Public Space in the Late Antique City* (2021), pp. 752-753, voce Curia, che riporta Bartoli 1963 | NON RAGGIUNTA: `https://brill.com/display/book/9789004423824/BP000032.pdf` risponde 403. I numeri di Bartoli qui sotto sono quindi INDIRETTI DUE VOLTE (Bartoli → Lavan → `INDICE.txt`) | misure di Bartoli |
+| G. Lugli, voce «Curia», *Enciclopedia dell'Arte Antica* II (Treccani 1959), parte firmata «G. Lugli» | LETTA tramite lo strumento di lettura della rete (`https://www.treccani.it/enciclopedia/curia_(Enciclopedia-dell'-Arte-Antica)/`), che restituisce citazioni spezzate in pezzi brevi: le parole citate sotto sono quelle che lo strumento ha dato come testuali; non ho visto la pagina intera | fronte, retro, incassi del portico, restauro |
+
+### 8.2 Domanda 1: la pianta esterna
+
+**La pianta di Sangallo (Uffizi 896, Lanciani tav. I) ha le quote scritte, in palmi romani.** Lanciani: «Il valore del palmo usato dal Sangallo … si deduce dalla misura del prospetto, che egli dice lungo p. 108, ed è di m. 24,08. Il palmo dunque ragguaglia m. 0,223» (p. 14, nota; PDF 12). 0,223 m è il palmo romano corrente (0,2234): il fattore regge anche indipendentemente dal 24,08. Quote lette da me sulla tavola (ritagli `sg896-sinistra.jpg`, `sg896-destra.jpg`, `sg896-porta.jpg`, `sg896-retro2.jpg`), convertite con 0,223:
+
+| Quota scritta da Sangallo | Che cosa misura (mia lettura del disegno) | Metri |
+|---|---|---|
+| 79 | larghezza interna, alla fronte | 17,62 |
+| 113 | lunghezza interna | 25,20 |
+| 5 ½ | spessore dei muri lunghi (scritto due volte); sulla fronte una quota che leggo 5 ⅓, poco nitida | 1,23 (1,19) |
+| 124 | lunghezza esterna, sul fianco verso il Foro Transitorio | 27,65 |
+| 25 + 74 + 25 (= 124) | fianco sud-est: sperone verso la fronte, tratto rientrante, sperone verso il retro | 5,58 + 16,50 + 5,58 |
+| 8 ½ | quanto sporgono gli speroni del fianco sud-est | 1,90 |
+| 42 ½ + 57 + 24 ½ (= 124) | fianco nord-ovest (verso il Secretarium): sperone verso la fronte (con la scala), tratto rientrante, sperone verso il retro | 9,48 + 12,71 + 5,46 |
+| 11 | quanto sporgono gli speroni del fianco nord-ovest | 2,45 |
+| 15 x 10, rampe di 4 col pozzo di 2 | blocco della scala nello sperone nord-ovest della fronte | 3,35 x 2,23 |
+| 22 ¾ e 16 | larghezza dei due blocchi d'angolo sul retro (nord-ovest e sud-est) | 5,07 e 3,57 |
+| 20 | apertura nel muro di fondo, all'angolo sud-est (vedi §8.7) | 4,46 |
+| 17 e 10 ½, sotto la porta, con la scritta «qui e la porta di metallo bella» | non sono sicuro di che cosa misurino: lo scarto disegnato della porta è circa 15,6 palmi (3,5 m) | — |
+
+Quindi **i numeri di Lanciani sono le quote di Sangallo convertite, non misure sue**: 113 x 0,223 = 25,20; 79 x 0,223 = 17,62; 5 ½ x 0,223 = 1,23; 11 x 0,223 = 2,45; 8 ½ x 0,223 = 1,90. Le parole: «un rettangolo, lungo internamente met. 25,20 largo met. 17,61 con pareti di perimetro grosse met. 1,22. Ha quattro speroni o dadi in sui canti, i quali sporgono per met. 2,45 nel lato di tramontana, per met. 1,89 nel lato di mezzogiorno» (p. 17, PDF 15). Nel suo orientamento la «tramontana» è il lato del Secretarium (Santa Martina, nord-ovest) e il «mezzogiorno» quello verso il Foro Transitorio (sud-est): lo dice la sua descrizione del gruppo, che va da tramontana (Secretarium) verso mezzogiorno fino alla Curia (pp. 14-17). Gli speroni sporgono dai FIANCHI, non dalla fronte: sulla pianta di Sangallo e su quella di Hülsen (fig. 55) la fronte è una linea sola, a filo degli speroni.
+
+Larghezza della fronte, tre valori:
+- Lanciani, misura sua o comunque data come misura vera: 24,08 m (p. 13: «un edificio lungo met. 27,54, alto met. 28,00 largo met. 24,08»; p. 14 nota). È anche la misura su cui ha tarato il palmo di Sangallo e il piede di Peruzzi (90 piedi «la faccia», p. 19 nota: piede di 0,267).
+- Somma delle quote scritte da Sangallo: 11 + 5 ½ + 79 + 5 ½ + 8 ½ = 109 ½ palmi = 24,42 m (108 palmi, cioè 24,08, li dice Sangallo per Lanciani, ma sul disegno il 108 non l'ho trovato scritto).
+- Bartoli 1963, p. 38, via Lavan (INDIRETTA): 24,84 m.
+- Misura mia sulla tavola con la scala in metri di Lanciani (5 m = 288 px): fronte esterna 1.401 px = 24,3 m; ma con quella scala l'interno risulta 17,1 x 24,7 m invece di 17,6 x 25,2, cioè la tavola riprodotta è circa il 2,5% più piccola della scala; tarando sull'interno di Sangallo la fronte viene 24,9 m. La misura sulla tavola quindi non decide.
+
+Lunghezza esterna: Sangallo 124 palmi = 27,65 m; Lanciani 27,54 (p. 13 e p. 14: «un rettangolo lungo met. 51,28 largo m. 27,54», la larghezza del gruppo, che i quattro vani occupano per intero); i 27,7 di Lavan (vedi sotto) se sono la lunghezza.
+
+Interno 25,20 x 17,61 (Sangallo-Lanciani, poi Platner e Ashby) contro 25,63 x 17,75 (Bartoli p. 51 via Lavan): la differenza si spiega così, per quanto le fonti lette permettono: i primi sono palmi di un disegno del primo Cinquecento arrotondati al mezzo palmo (11 cm) e convertiti; i secondi sono di chi ha scavato e misurato l'edificio intero negli anni Trenta. 43 cm sulla lunghezza sono quasi due palmi: più di un arrotondamento. Se l'interno di Bartoli fosse giusto, coi muri di 1,22 l'esterno sarebbe lungo 28,07 m. Nessuna delle fonti lette spiega lo scarto: lo dico come divergenza.
+
+I 31,1 x 27,7 m di Lavan: secondo `INDICE.txt` sono un «rettangolo esterno, misura di Lavan sulla tav. 82 di Bartoli, non una misura stampata da Bartoli». Che cosa comprendano (gradinata? portici? speroni?) non è detto nell'indice e Lavan non l'ho raggiunto: NON spiegato. Noto solo che 31,1 non è compatibile con la sola larghezza della fronte (24-25 m) né con la sola lunghezza (27,5-28): o comprende la gradinata davanti o i portici che Lavan propone su più lati. Non va usato.
+
+**Piante di Peruzzi.** Baldassarre (scheda 625, tav. II): quote in piedi («pie 90 la faccia», «pie 85», «pie 60», porta «pie 12 ½», «scala antiqua» con «pie 7 ½»); ma Lanciani avverte: «in questa sua tavola v'è ben poco di antico all'infuori delle linee fondamentali. È un progetto di ricostruzione o meglio di ammodernamento delle due chiese» (p. 19, PDF 17); i suoi «pie 60» di larghezza interna (16,0 m col piede di 0,267) non tornano con Sangallo. Non la uso per le misure. Sallustio Peruzzi (scheda 649, tav. III, fig. III, `pag 62.jpg`): schizzo «negligente» (Lanciani p. 19) con le distanze fra le due chiese e gli orientamenti; da lì non ho preso misure della Curia.
+
+**Scala nello sperone.** «Nel vivo dello sperone, a sinistra del prospetto, è costruita una scaletta a quattro rampanti, simile a quella della basilica di Costantino» (Lanciani p. 17). Sulla pianta di Sangallo è nello sperone nord-ovest dalla parte della fronte (quello lungo 42 ½ palmi): a sinistra per chi guarda la fronte dal Comizio. Peruzzi la segna «scala antiqua». Sulla pianta si apre verso l'interno dell'aula (C, lettura mia del disegno). Lanciani lega gli speroni alla spinta di una volta («cAMARAM AVRI FVLGORE DECORATAM», iscrizione trovata negli scavi del 1655 secondo p. 12, del «1665» secondo p. 17: Lanciani si contraddice); è una sua ipotesi.
+
+### 8.3 Domanda 2: le altezze
+
+- Lanciani: «alto met. 28,00» (p. 13), senza dire da dove a dove; nel 1883 il piede era sepolto. Va letto come altezza fino al colmo, probabilmente dal piano antico (lettura mia).
+- Bartoli via Lavan (INDIRETTA): altezza interna 23,4 m (p. 51); altezza totale della fronte compresi i gradini 31,17; gradini 1,92; dal piano del portico alla cornice inferiore 24,3; timpano 4,95. `INDICE.txt` nota che 24,3 + 4,95 = 29,25 mentre Lavan scrive 29,75, e che Lavan dà anche 28,9 sopra il piano del portico dalla tav. 95: due valori non unificabili.
+- colosseo.it (già nel §1.2): altezza interna 21 m. Diverge da Bartoli (23,4).
+- Fori delle travi: circa 8,7 m sul lato sud (verso il Foro Romano, cioè la fronte) e circa 9 sul lato nord (verso il Foro di Cesare), stime di Lavan sulle tavole 83 e 54 di Bartoli (INDIRETTE). Sulla foto (§2.2) le due file stavano a circa 8,9 e 10,3 m dalla soglia.
+- Hülsen e Lugli non danno altezze in metri (Lugli: altezza secondo Vitruvio V 2, pari alla metà della somma dei lati, regola, non misura).
+- Il modello (`curiaAula`): corpo alto 2,4 unità (24 m) dal suolo, falde di 0,55 (colmo a 29,5 m); soglia della porta a 0,25 (2,5 m), raggiunta da `curiaScala`. Contro Bartoli: cornice 24,3 sopra il piano del portico (il modello 24 sopra il suolo: va), colmo 29,25 (il modello 29,5: va), gradinata 1,92 (il modello 2,5: 58 cm di troppo).
+
+### 8.4 Domanda 3: la fronte
+
+**Giovanni Colonna (Vat. lat. 7721 f. 9, Lanciani tav. III; guardato).** Lanciani: Colonna nota che «la sua largeza … piedi n. 83», «che l'intonaco era segnato a bugne, contandosene 30 per ogni ordine: che nel frontone si contavano 36 mensole di travertino nella parte orizontale, e 18 in ciascuna delle pendenze», e dà «il profilo del cornicione intagliato in istucco» (p. 20, PDF 18). Sul disegno si leggono le scritte «bugne per largeza della frote n. 30», «menzole 36», «18 mezole» su ciascun lato inclinato, «pie di 83 il tutto». Che cosa si vede: frontone triangolare col cornicione orizzontale e due inclinati; un tratto di bugnato a blocchi sfalsati in alto a sinistra (l'intonaco «a bugne»); tre archi di scarico in fila sopra il posto delle finestre (le finestre non sono disegnate); in basso la porta col suo telaio rettangolare, un piccolo frontone con due statuine e una scritta sul fregio, battenti con due rombi per battente; ai due lati della porta due edicole più piccole (una porta stretta e una nicchia o porticina coperte da cimase curve); due statue sugli acroteri d'angolo su piedistalli; in basso più linee orizzontali (gradini o soglie). La porta e le edicole sono quelle del Cinquecento (Ligorio, citato da Lanciani p. 20 nota: i restauratori «fecero la porta più eleuata da terra ch'ella non era et in uece di suoi ornamenti posero … fragmenti daltri edifici»).
+
+**Dupérac tav. 3 (guardata) e Sadeler (guardata).** Si vede: facciata di mattoni con gli intonaci caduti, salvo chiazze a blocchi regolari (una fascia sotto il cornicione, una a destra della finestra di mezzo, due in basso); cornicione su file fitte di mensole curve, che continua sui lati inclinati del frontone; tre finestre: le due laterali rettangolari con una cornice piana, quella di mezzo più alta e ad arco con due colonnine (forma del Cinquecento? non lo so); sopra ciascuna un grande arco di scarico; più in basso, all'altezza della cima della porta, una fila di archi di scarico più piccoli (tre a sinistra e tre a destra della porta); la porta di bronzo a due battenti a riquadri entro un telaio con due colonne ioniche e un frontone curvo; davanti alla porta il terreno è più alto e si scende con una scaletta fra due muretti (una intercapedine). Nessun portico, nessuna tettoia, nessuna trave. Dietro, a destra, un campanile; sul fianco destro una grande finestra rettangolare in alto e porte in basso. Si intuisce (non si vede) che le mensole siano di pietra: lo dice Colonna.
+
+Lanciani sulla vignetta: «la facciata ha due zone di archi ciechi di scarico, e tre finestroni, i quali archi ed i quali finestroni si ravvisano pur anco nella fiancata della chiesa. Tutti i particolari convengono egregiamente ai tempi di Diocleziano» (p. 21, PDF 19); e: «nel secolo XVI il piano della chiesa mantenevasi ancora al livello antico della Curia … Si discendeva a s. Adriano per mezzo di una scaletta di 12 gradini all'incirca» (p. 20). Sulla porta: «ornata di due colonne ioniche con timpano curvilineo, che ha l'apparenza d'essere antico» (p. 20); ma la nota di Ligorio, riportata nella stessa pagina, dice che gli ornamenti erano frammenti rimessi dai restauratori: per la Curia del 303-852 NON si disegnano.
+
+**Hülsen** (pp. 117-120): «On accédait à la porte d'entrée par un escalier dont nous n'avons conservé que les fondations en blocage»; la facciata di mattoni «était revêtue de plaques de marbre dans sa partie inférieure et de stucs imitant le marbre dans sa partie supérieure. Bien des restes de ces stucs subsistaient encore au XVIe siècle» (pp. 117-118); le mensole di travertino sotto il frontone «portaient des stucs» che davano loro l'aspetto di una cornice corinzia (p. 120; la riga nello strato di testo è guasta, il senso è questo). La porta «large de 3 m. 6[?], haute de 5 m. [9?]0» (p. 120; ultime cifre illeggibili nell'OCR), e al tempo di Diocleziano scendeva al livello della scala. Fig. 54 («restauration», guardata): facciata a fasce di finti blocchi, tre finestre larghe ad arco ribassato con un unico arco di scarico continuo sopra, zoccolo a lastre, porta con frontoncino, gradinata larga quanto la facciata; Vittoria al colmo e due figure agli angoli.
+
+**Lugli** (via strumento): la fronte, «terminante in alto a timpano», ebbe «una grande porta nel centro» e «due finestroni ai lati, in alto, similmente alle aule basilicali di quel tempo»; il bronzo originale «portato al Laterano». Dice DUE finestroni dove Platner, LTUR, Dupérac, Colonna (tre archi) e la fabbrica di oggi ne hanno tre: divergenza, quasi certamente una svista della voce o della lettura; vale tre.
+
+**Bartoli via Lavan** (INDIRETTA): zoccolo di marmo della facciata alto 0,7 m (Bartoli p. 40); fino al rivestimento superiore 3,65 m (stima di Lavan sulla tav. 83). Se ho capito bene l'indice, le lastre di marmo arrivavano a circa 3,65 m e sopra cominciava lo stucco; il modello ha il marmo fino a 8,5 m. Da verificare su Lavan prima di cambiare.
+
+**Che cosa c'era davanti alla porta, fra il 303 e l'852**: una gradinata (Platner; Hülsen, che ne vide le fondazioni in calcestruzzo; Bartoli via Lavan, 1,92 m di salita) e davanti la piazza del Comizio lastricata di marmo con la traccia di una cancellata verso il Foro (Hülsen p. 117). Il terreno rialzato e la scaletta in discesa delle vedute sono del XII-XVI secolo (§8.9).
+
+### 8.5 Domanda 4: il portico davanti alla fronte
+
+- **Lanciani 1883**: nessun portico antico; anzi, il «pronao esastilo» di colonne di travertino stuccate disegnato da Pirro Ligorio è «impostura ligoriana» (p. 20). Ligorio difendeva il suo portico «fondandosi sulle traccie di certe pretese imposte» (p. 20); Lanciani attribuisce l'«opera dorica acanto a s. Hadriano» distrutta dal cardinale Bellay nel 1531 al Giano quadrifronte, non alla Curia. Nella pianta di Sangallo davanti alla fronte non c'è nulla; il «portico» davanti a Sant'Adriano nella tav. II è il PROGETTO di Baldassarre Peruzzi (p. 19). Le «imposte» di Ligorio sono forse gli stessi incassi di cui parla Lugli: lettura mia, non detta da nessuno.
+- **Hülsen 1906**: il portico c'è solo nella Curia di AUGUSTO, sulla moneta («la Curie ressemble à un temple, avec un grand fronton et un portique à colonnes», p. 114) e sull'«anaglifo di Traiano» («bâtie comme un temple avec un portique et un perron», p. 114). Per l'edificio di Diocleziano nessun portico.
+- **Dupérac, Sadeler, Colonna** (guardati): nel Cinquecento davanti alla fronte nessun portico né tettoia.
+- **Lugli 1959** (via strumento): «Dagli incassi rimasti sulla facciata, fra l'architrave della porta e le soglie delle finestre» sembra che vi fosse appoggiato «un muro a piccole crociere che faceva da copertura ad un portico», «a guisa del nartece delle basiliche cristiane, elevato su una gradinata». Volte a crociera, non tetto di legno; colonne o pilastri non detti; profondità non detta; NESSUNA DATA, e tutto al condizionale («sembra»).
+- **Bartoli 1963 via Lavan** (INDIRETTA DUE VOLTE): profondità del portico sud 6,88 m «desunta dal margine del lastricato» (Bartoli p. 40); Lavan propone 8,75 dal muro allo stilobate misurati sulla pianta; le impronte di 0,72 x 0,75 m a interasse 3,65 sono per Bartoli basi di statue, non di colonne (p. 40). Lavan discute portici su più lati (sud verso il Foro Romano, nord verso il Foro di Cesare; una galleria a ovest è una proposta). Data: l'indice non ne riporta nessuna.
+- **colosseo.it** (già nel §1.2): i fori sono «tracce d'inserzione delle travi di un portico»: travi, cioè una copertura di legno, in contrasto con le «piccole crociere» di Lugli.
+
+Divergenze: crociere (Lugli) contro travi (colosseo.it); 6,88 (Bartoli) contro 8,75 (Lavan); portico «nartece» (Lugli) contro impronte di statue (Bartoli).
+
+**Data del portico: nessuna fonte letta la dà.** Le fonti lette dicono solo che nel primo Cinquecento non c'era più (o non c'era).
+
+### 8.6 Domanda 5: statue sul frontone
+
+- **Giovanni Colonna** (guardato): due statue sugli acroteri d'angolo, su piedistalli; al colmo un piedistallo vuoto. Lanciani, che descrive il disegno (p. 20), NON nomina le statue; nessuna fonte letta dice se Colonna le vide o le aggiunse. Il disegno ha anche altre parti del Cinquecento (porta, edicole) e un «profilo del cornicione» che Lanciani giudica una restituzione elegante: non è un rilievo neutro.
+- **Dupérac 1575/1621 e Sadeler** (guardati): nessuna statua; all'angolo sinistro del frontone un blocco come un comignolo o un piedistallo, e piante sul tetto.
+- **Hülsen 1906**: fig. 54 «restauration» con la Vittoria al colmo e due figure agli angoli (guardata); nel testo la statua della Vittoria è nota «par la monnaie d'Auguste, où elle figure comme sculpture ornementale du fronton» (p. 115): vale per la Curia di Augusto. Che la fig. 54 metta sull'edificio di Diocleziano le statue della moneta è lettura mia del confronto, non detto da Hülsen.
+- Per la Curia di Diocleziano nessuna fonte antica letta, né moderna, dà statue.
+
+### 8.7 Domanda 6: retro e fianchi
+
+- **Lugli** (via strumento): «Il lato posteriore aveva una sola finestra in alto e due porte in basso». Concorda con LTUR I (due porte verso il Foro di Cesare, §1.2) e con la foto del retro (§2.3).
+- **Lanciani**: «la Curia, secondo la pianta del Sangallo, comunicava con l'area cinta da portici, per mezzo di due porte, larghe met. 4,46, che debbono essere state murate da Onorio I» (p. 18, PDF 16). Il «murate da Onorio» è una sua deduzione («debbono essere state»), non un fatto letto. Sulla pianta di Sangallo (`sg896-retro2.jpg`) ho visto con certezza UNA apertura di 20 palmi (4,46 m) all'estremità sud-est del muro di fondo, fra il muro e il blocco d'angolo; la seconda non l'ho riconosciuta (forse dove ora c'è l'abside, o nel tratto segnato «19» a sinistra: lettura incerta). Hülsen fig. 55 disegna il muro di fondo pieno, con l'abside medievale.
+- **Il muro del Foro di Cesare**: «Dalla parte di oriente abbiamo per confine un muraglione robustissimo, grosso met. 2,25 lungo oltre ai 75 met. e costruito di "tufi e teuertini" con "fodera di mattoni"», che Lanciani identifica col recinto del Foro di Cesare (p. 14, PDF 12). «Oriente» è il lato lungo del gruppo opposto al Comizio, cioè DIETRO la Curia e il Secretarium (nord-est nel nostro orientamento). Sulla pianta di Sangallo le due linee «di mattoni» e «tevertini» proseguono il muro di fondo della Curia verso nord-ovest, dietro il Secretarium: quindi il muro sta sul RETRO, in linea con il muro di fondo, non su un fianco. Questo legge bene col LTUR I (portico del Foro di Cesare con la fondazione in comune con un lato della Curia) solo se quel lato è il retro: il LTUR dice «lato lungo meridionale», e il retro è un lato corto: DIVERGENZA non sciolta (§1.2 l'aveva già lasciata aperta; servono le figure di Tortorici o Morselli-Tortorici 1989).
+- **Fianco sud-est**: fra lo spigolo sud-est della Curia e il Foro Transitorio Sangallo disegna «un portico di tre colonne, di m. 0,78 di diametro, e distanti da centro a centro m. 3,12» e poi un arcone di 4,46 m (Lanciani p. 18); Lanciani lo propone come Atrium Minervae / Chalcidicum (ipotesi). È accanto, non davanti alla fronte. Il «muraglione» di sud-est e i suoi anni: non letti.
+- **Fianchi**: Lanciani (p. 21): archi e finestroni «si ravvisano pur anco nella fiancata». In Dupérac il fianco sud-est ha una grande finestra rettangolare in alto (guardata).
+
+### 8.8 Domanda 7: anni Trenta
+
+- **Lugli** (via strumento): «Tra il 1930 e il 1938 sono stati compiuti lo scavo e il restauro» della Curia, «ripristinata nell'aspetto dell'ultima ricostruzione dioclezianea»; «Interamente nuovo è il soffitto a cassettoni che ricopre la sala»; «ugualmente nuove sono alcune parti del pavimento in opus sectile». Su tetto, timpano, retro e parti alte dei fianchi lo strumento non ha trovato nulla nella voce.
+- **Bartoli via Lavan** (INDIRETTA): il soffitto a cassettoni è ricostruzione ipotetica (Bartoli p. 35, fig. 8).
+- **Hülsen 1906** (prima del restauro): facciata «en briques absolument nue» (p. 114); nel 1640 Pietro da Cortona alzò Santa Martina di un piano (p. 116).
+- Che retro, tetto e parti alte dei fianchi siano moderni (Wikipedia en, §1.2): NON confermato da nessuna fonte letta. Cercato in Lanciani (prima del restauro, non può dirlo), Hülsen (idem), Lugli (nulla), `INDICE.txt` («distinzione completa delle integrazioni di retro, copertura e parti alte: NON TROVATE»).
+
+### 8.9 Domanda 8: Sant'Adriano dal 630
+
+- **Abside**: Sangallo la scrive «moderna» sul muro di fondo (guardato); Lanciani: «Onorio I aggiunse del suo anche l'abside, ed è perciò che il Sangallo la dice "moderna"» (p. 17). L'attribuzione a Onorio è deduzione di Lanciani; il LTUR III (§1.2) la dà su Mancini e sulle fondazioni trovate da Lamboglia. Misure lette sulla pianta di Sangallo (C, misura mia): abside centrata sull'asse, luce interna circa 6-6,5 m, esterna circa 8,5 m, a semicerchio (Sangallo scrive «29» e una cifra non chiara sul tratto dell'abside: 29 palmi = 6,5 m). Il modello: cilindro di raggio 5 m (10 m di diametro): circa 1,5 m più largo.
+- **Campanile**: lo si vede in Dupérac e Sadeler dietro il fianco destro, alto, di mattoni, a più piani di aperture ad arco, con la cuspide (guardato). Di quando sia NON lo dice nessuna fonte letta (Lanciani, Hülsen, Lugli: nulla); il «romanico» del riassunto dell'altro assistente non l'ho ritrovato. Per l'852: non si disegna.
+- **Livelli**: Hülsen (p. 120): circa 3 m sopra il piano antico due blocchi di marmo murati segnano una seconda soglia; nel riempimento della porta dioclezianea frammenti che «ne peuvent guère remonter plus haut que le VIIIe ou IXe siècle», quindi il primo rialzo non è della fondazione della chiesa ma di un restauro successivo, «peut-être après l'invasion des Normands … (1084) peut-être sous Grégoire IX (1229)»; nel 1570 si scendeva di 6-8 gradini; nel 1654 Sotomayor rialzò di circa 3 m. DIVERGENZA: Lanciani (p. 20) scrive che nel XVI secolo «il piano della chiesa mantenevasi ancora al livello antico» e si scendeva di circa 12 gradini; Hülsen dà il primo rialzo dopo il 1084. Per l'852 non cambia nulla: tutti e due mettono il rialzo dopo.
+- **Fronte**: le tombe nel muro della facciata («loculi») e sotto la scala vanno dal X-XI secolo all'età di Cola di Rienzo, per quanto si può congetturare (Hülsen p. 121): quindi le nicchie delle sepolture del §4 riga 18 sono DOPO l'852 secondo Hülsen. Le colonne ioniche e il frontone curvo della porta, visti nel Cinquecento: data ignota, fatti di frammenti secondo Ligorio (Lanciani p. 20 nota). Porta di bronzo: rimasta fino ad Alessandro VII; Lanciani (p. 21) riporta il codice barberiniano: il Borromini «la ingrandì con giunta di stelle d'intorno e da piedi», e «Queste porte eran prima larghe p. 16 et alte p. 26. Hora, con l'aggiunta fattaui, son larghe p. 20 et alte p. 40»: 16 x 26 palmi = 3,57 x 5,80 m. Questo CONFERMA con una fonte letta che le stelle sono del Seicento (al §2.4 era una mia lettura, certezza C). Sulle «tauole maggiori» c'erano «alcuni buchi in forma quasi di croce» di rilievi tolti (p. 21).
+- Portico della chiesa: nessuna fonte letta lo nomina.
+
+### 8.10 TABELLA PER CHI COSTRUISCE
+
+Certezza: A letta e misurata (o letta e vista); B letta indiretta; C vista in un disegno o misura mia su un disegno; D scelta nostra. Unità di scena = 10 m. Orientamento: fronte a sud-ovest; «NO» = fianco verso il Secretarium (Santa Martina), «SE» = fianco verso l'Argileto e il Foro Transitorio.
+
+| Elemento | Misura proposta (m / unità) | Fonte e pagina | Certezza | Da dire in scheda |
+|---|---|---|---|---|
+| Fronte esterna (larghezza, speroni compresi) | 24,4 m / 2,44. Fra 24,08 (Lanciani p. 13), 24,42 (somma delle quote di Sangallo) e 24,84 (Bartoli p. 38 via Lavan): scelgo la somma di Sangallo, che sta nel mezzo e scarta al più 40 cm da tutte e due | Lanciani pp. 13-14; Sangallo, tav. I | A (Sangallo e Lanciani letti), B (Bartoli) | «larga circa 24 metri» |
+| Lunghezza esterna | 27,65 m / 2,765 (124 palmi di Sangallo; Lanciani 27,54; con l'interno di Bartoli sarebbe 28,07) | Sangallo tav. I; Lanciani p. 13 | A | — |
+| Interno | 25,20 x 17,61 (Sangallo-Lanciani) oppure 25,63 x 17,75 (Bartoli via Lavan): per il disegno conta l'esterno; tengo Sangallo per coerenza con la lunghezza sopra | Lanciani p. 17; Bartoli p. 51 via Lavan | A / B | «le misure delle fonti differiscono di circa 40 cm» |
+| Muri | 1,22 m / 0,122 (5 ½ palmi; la fronte 5 ⅓ = 1,19) | Lanciani p. 17; Sangallo | A | — |
+| Speroni del fianco NO | sporgono 2,45 m / 0,245; lunghi lungo il fianco 9,48 (verso la fronte, con la scala) e 5,46 (verso il retro) | Lanciani p. 17; Sangallo (42 ½, 24 ½, 11 palmi) | A | — |
+| Speroni del fianco SE | sporgono 1,90 m / 0,19; lunghi 5,58 ciascuno (25 palmi); tratto rientrante 16,5 m | Lanciani p. 17; Sangallo (25, 74, 8 ½) | A | — |
+| Speroni sulla fronte e sul retro | a filo: la fronte è una linea sola larga quanto tutto; sul retro i blocchi d'angolo larghi 5,07 (NO) e 3,57 (SE) | Sangallo; Hülsen fig. 55; foto (§2.2) | A (pianta) | — |
+| Altezza degli speroni | fino sotto il cornicione (non sopra) | foto (§2.3); Dupérac (guardato: nessun risalto sopra la cornice) | C | — |
+| Scala | dentro lo sperone NO della fronte, blocco di 3,35 x 2,23 m, quattro rampe; non si vede da fuori (al più una feritoia: non letta) | Lanciani p. 17; Sangallo; Peruzzi «scala antiqua» | A | solo se si fa l'interno (versione 1.2) |
+| Cornicione | 24,3 m sopra il piano davanti alla porta (il modello 24 sopra il suolo: va) | Bartoli via Lavan | B | — |
+| Colmo del frontone | 29,25 m sopra il piano della porta (timpano 4,95); il modello 29,5: va. Lanciani «alto 28,00» senza base | Bartoli via Lavan; Lanciani p. 13 | B | — |
+| Mensole | 36 sul cornicione orizzontale della fronte (interasse circa 0,68 m), 18 su ciascun lato inclinato; coperte di stucco | Colonna, letto in Lanciani p. 20 e visto; Hülsen p. 120 | A | CORREGGE il §4 riga 8 («30-35 per lato inclinato, a occhio»): sono 18 |
+| Bugnato in stucco | 30 blocchi per filare sulla larghezza della fronte, cioè blocchi lunghi circa 0,8 m (24,4 / 30); altezza del blocco non data (nello schizzo di Colonna circa un terzo della lunghezza: C); il modello ha conci di 1,2 x 0,6 | Colonna in Lanciani p. 20 | A (numero), C (altezza) | «finti blocchi di stucco» |
+| Zoccolo e lastre di marmo | zoccolo alto 0,7 m; lastre fino a circa 3,65 m, sopra lo stucco (il modello: marmo fino a 8,5 m) | Bartoli p. 40 e Lavan su tav. 83, via `INDICE.txt` | B, da verificare su Lavan | — |
+| Finestre della fronte | tre (non due come in Lugli); forma e misure come al §4 riga 6 (dalla foto); grandi archi di scarico sopra, coperti dallo stucco | Platner; LTUR I; Colonna (tre archi); Dupérac | A (numero) | — |
+| Porta | 3,6 x 5,9 m (Hülsen p. 120 «3 m. 6[?]» e «5 m. [9]0»; codice barberiniano in Lanciani p. 21: 16 x 26 palmi = 3,57 x 5,80; Platner 5,90); soglia a 1,92 m sopra il piano davanti (il modello 2,5) | Hülsen p. 120; Lanciani p. 21; Bartoli via Lavan | A (larghezza e altezza), B (soglia) | — |
+| Battenti | a riquadri; SENZA le stelle ai bordi e in basso (aggiunta di Borromini: «giunta di stelle d'intorno e da piedi»); fori a croce di rilievi tolti sulle tavole grandi (non disegnare rilievi) | Lanciani p. 21 | A | «le stelle della porta del Laterano sono del Seicento» |
+| Telaio della porta | stipiti e architrave di pietra (§4 riga 2); NIENTE colonne ioniche né frontone curvo (sono del Medioevo o del Cinquecento, fatti di frammenti secondo Ligorio) | Lanciani p. 20 e nota | A (che non sono certi antichi) | — |
+| Gradinata | sale 1,92 m dal piano del Comizio alla soglia; larghezza non letta (il modello 9 m) | Bartoli via Lavan; Hülsen p. 117 (solo fondazioni) | B | — |
+| Portico | NON disegnare (nessuna data; Lugli «sembra», Bartoli-Lavan indiretti); se un giorno si disegna: profondo 6,88 o 8,75 m, sopra la porta e sotto le finestre (travi a circa 8,7-9 m), anni da scegliere e dire in scheda | Lugli; Bartoli via Lavan; colosseo.it | B, D per gli anni | sì, se si fa: «i fori sulla facciata fanno pensare a un portico, di data ignota» |
+| Statue sul frontone | NON disegnare; togliere `curiastatue` | Colonna (solo disegno del Cinquecento, non commentato da Lanciani); Hülsen fig. 54 (restituzione sulla moneta di Augusto) | — | «le statue sul frontone si conoscono solo da un disegno del Cinquecento e dalla moneta della Curia di Augusto» |
+| Retro | una finestra in alto, due porte in basso larghe 4,46 m; una delle due all'angolo SE del muro di fondo (Sangallo); l'altra posto non letto (D: simmetrica sull'asse rispetto alla prima, cioè all'angolo NO); dopo il 630 l'abside al centro | Lugli; Lanciani p. 18; Sangallo | A (numero e larghezza), C (posto della prima), D (seconda) | «due porte verso il Foro di Cesare; quando furono chiuse non si sa» |
+| Muro del Foro di Cesare | spesso 2,25 m, tufo e travertino foderato di mattoni, DIETRO la Curia, in linea col suo muro di fondo, lungo oltre 75 m | Lanciani p. 14; Sangallo | A (spessore), C (posto sulla pianta) | — |
+| Abside di Sant'Adriano (dal 630) | sul muro di fondo, centrata; luce interna circa 6,5 m, esterna circa 8,5 m (il modello: 10 m di diametro); con la lesena centrale (LTUR III) | Sangallo «moderna»; Lanciani p. 17; LTUR III | C (misure), B (data) | — |
+| Livello del suolo e soglia | invariati fino all'852 (primo rialzo dopo l'VIII-IX secolo, forse dopo il 1084) | Hülsen p. 120 | A | — |
+
+### 8.11 Che cosa NON disegnare (in più di quanto è già al §5)
+
+- Le statue sugli acroteri e al colmo (§8.6).
+- Il portico davanti alla fronte, finché qualcuno non lo data (§8.5); in particolare NON il pronao a colonne di Ligorio (impostura per Lanciani) né il portico del progetto di Peruzzi.
+- Le colonne ioniche e il frontone curvo della porta, le edicole laterali di Colonna, le finestre del Cinquecento (la centrale ad arco con le colonnine di Dupérac).
+- Il campanile (data non letta).
+- La scaletta in discesa, l'intercapedine e il terreno rialzato delle vedute del Cinquecento.
+- Le nicchie delle tombe nella facciata prima dell'852: Hülsen le dà dal X-XI secolo in poi (p. 121). Corregge il §4 riga 18 («da quando non si sa»).
+- Le stelle sui battenti (ora confermato da Lanciani p. 21).
+- Il portico a tre colonne fra Curia e Foro Transitorio NON va confuso con un portico della fronte; disegnarlo è un altro lavoro (ipotesi di Lanciani sull'Atrium Minervae, non verificata).
+
+### 8.12 Buchi rimasti e che cosa far aprire all'utente
+
+- Lavan 2021, pp. 752-753: Brill risponde 403 al client di rete. DA FAR APRIRE ALL'UTENTE nel pannello (o il PDF che l'altro assistente ha letto): serve per i 31,1 x 27,7, la soglia di 1,92, il marmo fino a 3,65, i portici e le loro date.
+- Bartoli 1963, tavv. 54, 82-84, 95 e pp. 35-51: non viste (biblioteca).
+- LTUR I figg. 194-195 e Morselli-Tortorici 1989 pp. 148-149 (figg. 286-288) e 214, 222 ss.: per il lato della fondazione in comune col portico del Foro di Cesare (divergenza «lato lungo meridionale» contro muro sul retro, §8.7).
+- Lugli: la voce intera vista come pagina (qui solo pezzi brevi dati dallo strumento): da far aprire all'utente su Treccani se si vuole citare in scheda; in particolare per controllare «due finestroni».
+- Hülsen p. 120: le ultime cifre della larghezza della porta («3 m. 6?») sono illeggibili nello strato di testo e la pagina non è fra le immagini: basta che l'utente apra la p. 120 del PDF (o del volume su archive.org).
+- Sangallo: la seconda porta del retro e il significato di «17» e «10 ½» sotto la porta: servirebbe l'originale (Uffizi 896 A) a più risoluzione o la trascrizione di Salvagni 2021 (citata in `INDICE.txt`, non letta).
+- Mancini 1967-68 (abside, campanile, cappella): non letto.
+- Il «Digitales Forum Romanum» citato nel `LEGGIMI`: non letto.
+
+### 8.13 I riassunti degli altri assistenti a confronto
+
+`LEGGIMI - Curia e SantAdriano.md`:
+
+| Affermazione | Esito |
+|---|---|
+| Interno 25,20 x 17,61 | RITROVATO, Lanciani p. 17; ma è la conversione delle quote di Sangallo (113 e 79 palmi), non una misura nuova |
+| Muri 1,22 | RITROVATO, p. 17 (5 ½ palmi) |
+| Speroni: 2,45 sul lato nord, 1,89 sul lato sud | RITROVATO, p. 17: «tramontana» e «mezzogiorno» sono i FIANCHI NO e SE della Curia, non fronte e retro |
+| Scala a quattro rampe nello sperone a sinistra della facciata | RITROVATO, p. 17 |
+| Esterno: lunghezza 27,54, facciata 24,08, altezza 28,00 | RITROVATO, p. 13 |
+| 108 palmi, 1 palmo = 0,223 | RITROVATO, p. 14 nota (il 108 lo dice Lanciani; sul disegno non l'ho trovato scritto; la somma delle quote dà 109 ½) |
+| «Lesene dioclezianee: due per lato» | DIVERSO: Lanciani (p. 17) parla dei «pilastri di Diocleziano», corinzi e impellicciati, DENTRO l'aula, due per lato oltre gli angolari: non sono lesene esterne |
+| Colonne «modernamente messe» | RITROVATO, p. 17 (citazione di Sangallo) |
+| Muro di Digitales Forum Romanum, fondazioni di 28 x 25 | NON RITROVATO (fonte non letta) |
+| Muraglione di 2,25, oltre 75 m, tufo e travertino foderato di mattoni, «sul lato est» | RITROVATO, p. 14 («dalla parte di oriente» del gruppo: cioè dietro la Curia) |
+| Due porte di 4,46 murate da Onorio I | RITROVATO, p. 18; «murate da Onorio» è deduzione di Lanciani; sulla pianta ne ho vista una sola |
+| Portico di tre colonne (0,78; 3,12) e arcone di 4,46 | RITROVATO, p. 18 |
+| Nel Cinquecento il portico non c'è (Colonna, Dupérac, Sangallo) | RITROVATO (immagini guardate) |
+| Porta con due colonne ioniche e timpano curvo; circa 12 gradini | RITROVATO, p. 20; ma Hülsen p. 120 dice 6-8 gradini nel 1570 (DIVERGENZA non segnalata nel riassunto) |
+| Pronao esastilo di Ligorio invenzione | RITROVATO, p. 20 |
+| Moneta augustea e anaglifo col colonnato | RITROVATO, Hülsen p. 114 |
+| Abside di Onorio I, «moderna» per Sangallo | RITROVATO, Lanciani p. 17 (attribuzione a Onorio: deduzione di Lanciani) |
+| Campanile romanico in Dupérac | IN PARTE: il campanile si vede; «romanico» NON RITROVATO in nessuna fonte letta |
+| Primo rialzo dopo il 1084 o nel 1229; Sotomayor nel 1654 di circa 3 m | RITROVATO, Hülsen p. 120 (Lanciani p. 14 dice 1655) |
+| Porte portate al Laterano da Borromini sotto Alessandro VII | RITROVATO, Hülsen p. 120; Lanciani p. 21 |
+| Colonna: due statue sugli acroteri; 36 mensole e 18 per spiovente | RITROVATO (statue viste; mensole in Lanciani p. 20 e sul disegno) |
+| Dupérac senza statue | RITROVATO (guardato) |
+| Hülsen fig. 54: Vittoria e due figure, dalla moneta | Figure RITROVATE (guardata); «dalla moneta» è lettura ragionevole, non scritta da Hülsen sotto la figura |
+| Balty 1991 | NON RITROVATO (non letto) |
+| Pianta di Sangallo in scala 1:218 | Lanciani dice 1:218 a p. 14 e 1:208 a p. 19: si contraddice da solo |
+
+`INDICE.txt` (Bartoli via Lavan): tutti i numeri restano INDIRETTI (Lavan non raggiunto); nessuno contraddetto dalle fonti lette, salvo che l'interno di Bartoli (25,63 x 17,75) è più grande di quello di Sangallo-Lanciani e che le «travi» del portico (colosseo.it) e le «piccole crociere» (Lugli) non si accordano. Sulla tav. di Dupérac: dice 1575, la scansione dell'utente è dell'edizione 1621 (Heidelberg); la composizione è la stessa.

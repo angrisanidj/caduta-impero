@@ -2566,7 +2566,7 @@ function LF(x,z){ var dx=x-3, dz=z+8, c=Math.cos(-.35), s=Math.sin(-.35); return
 /* 29 novembre 2026, rifatta sulla voce letta per intero (Platner e Ashby, Curia Iulia): «The curia proper is a hall 25.20 metres by 17.61 metres, of brick-faced concrete, with a huge
    buttress at each angle» (prima 27 x 19 m, senza contrafforti); «A flight of steps led up to the entrance door»; la porta «5.90 metres in height» (prima 10,5 m); «Over the door were three
    large windows». L'altezza dell'aula (24 m al cornicione), la forma dei contrafforti, quanto sporgono e la grandezza delle finestre la voce non le dà: schema, detto in scheda */
-var CURIA_W=1.761, CURIA_D=2.52, CURIA_F=CURIA_D/2;      // larghezza, profondità, fronte
+var CURIA_W=1.761, CURIA_D=2.52, CURIA_F=CURIA_D/2;      // larghezza, profondità, fronte; dal 19 dicembre 2026 valgono SOLO per la Curia antica (voce curiaantica, curiaAula e curiaScala senza argomenti): la Curia di Diocleziano e Sant'Adriano usano CURIA2, qui sotto
 function curiaAula(B,tetto,corpo){      // l'aula della Curia: corpo intonacato (o di mattoni, corpo), frontone, tre finestre, porta con i battenti di bronzo
   var F=CURIA_F, W=CURIA_W, c=corpo||P.intonaco;
   B.scatola(W,2.4,CURIA_D,0,0,0,c).falde(CURIA_D,.55,W+.06,0,2.4,0,tetto,PI/2,c);
@@ -2574,8 +2574,152 @@ function curiaAula(B,tetto,corpo){      // l'aula della Curia: corpo intonacato 
   B.vano(0,.25,F+.003,1,0,.4,.59,true).aperture(-.55,F+.01,.55,F+.01,3,1.05,.6,.24);      // la porta di 5,90 m e, sopra, le tre finestre
   B.scatola(.19,.57,.03,-.1,.25,F-.004,P.statua).scatola(.19,.57,.03,.1,.25,F-.004,P.statua);      // i due battenti, 11 cm fuori dal muro, davanti al vano scuro; 5 dicembre 2026 (giro 2 ter): bronzo scuro delle statue (P.statua) e non più il bronzo dorato dei tetti (P.bronzo), che li faceva giallo oro: le porte, oggi in San Giovanni in Laterano, sono di bronzo senza doratura (fotografia di Commons, «Bronze doors San Giovanni in Laterano 2006-09-07.jpg»; il verde di oggi è la patina, non disegnata)
 }
-function curiaScala(B,larga){      // «A flight of steps led up to the entrance door»: cinque gradini dal piano del Comizio alla soglia, 2,5 m più su (numero e larghezza: schema)
-  B.gradinata(larga/2,.25,CURIA_F,CURIA_F+.6,P.travertino,-.02);      // giro A (5 dicembre 2026): tredici gradini di 19 cm al posto di cinque di 50 (numero e larghezza: schema)
+/* Curia di Diocleziano e Sant'Adriano. Fascicolo del 18 dicembre, §4 (patch dell'altro agente: finestre incassate, porta di bronzo a riquadri, mensole, stucco a giunti marcati).
+   19 dicembre 2026 (giro della Curia, pianta e facciata; fascicolo src/testi/dossier/curia-da-vicino.md, tabella del §8.10): la pianta sulle quote che Antonio da Sangallo il Giovane
+   scrisse sulla sua pianta (Uffizi 896), trascritte in metri da Lanciani 1883 (pp. 13-18) col palmo di 0,223 m: aula di 25,20 x 17,61 m dentro muri di 1,22, cioè corpo di
+   20,05 x 27,65 m (prima 17,61 x 25,20: era la misura interna usata come esterna); speroni sui FIANCHI, a filo della fronte e del retro: verso il Secretarium sporgono 2,45 m e
+   sono lunghi 9,48 (verso la fronte) e 5,46 (verso il retro), verso l'Argileto sporgono 1,90 e sono lunghi 5,58; alti fino sotto il cornicione. La fronte è quindi una linea sola
+   di 24,4 m, 55 cm più larga dalla parte del Secretarium; porta e colmo restano sull'asse dell'aula, e il frontone copre tutta la fronte, speroni compresi, coi due spioventi
+   di lunghezza diversa (in Dupérac e Sadeler, guardati, frontone e cornicione vanno da spigolo a spigolo; scelta nostra il colmo fuori dal mezzo di 27 cm, detto in scheda).
+   Il cornicione corre diritto da sperone a sperone anche sui fianchi (scelta nostra). Misure della facciata in metri, non più in proporzione alla larghezza: porta di 3,6 x 5,9 m
+   (Hülsen p. 120; codice barberiniano in Lanciani p. 21), stipiti di 50 cm, finestre di 3,3, 3,8 e 3,3 m a 5,3 m l'una dall'altra, alte 4,9, col davanzale 10,6 m sopra la soglia
+   (misure sulla fotografia, §2.2 del fascicolo); soglia a 1,92 m (Bartoli, letto di seconda mano; prima 2,5, schema); mensole 36 sul cornicione orizzontale e 18 per spiovente
+   (Giovanni Colonna, in Lanciani p. 20); sul retro una finestra e due porte di 4,46 m (Lugli; Lanciani p. 18), una all'angolo verso l'Argileto, l'altra a specchio (scelta nostra);
+   in Sant'Adriano le due porte murate (ipotesi di Lanciani: «debbono essere state murate da Onorio I»). La Curia antica (fino al 283) resta su curiaAula e CURIA_W. */
+var CURIA2={W:2.005, D:2.765, NO:.245, SE:.19, LNO:[.948,.546], LSE:[.558,.558], RSE:.357, soglia:.192};      // corpo, sporgenza e lunghezze degli speroni (verso la fronte, verso il retro), blocco d'angolo del retro verso l'Argileto, soglia della porta; in unità di 10 m
+CURIA2.F=CURIA2.D/2; CURIA2.L=CURIA2.W/2; CURIA2.XL=-CURIA2.L-CURIA2.NO; CURIA2.XR=CURIA2.L+CURIA2.SE;      // fronte a +z; -x è il fianco del Secretarium (nord-ovest), +x quello dell'Argileto (sud-est)
+function curiaRivestita(B,chiesa){
+  var C=CURIA2, F=C.F, L=C.L, XL=C.XL, XR=C.XR, H=2.4, colmo=.55, soglia=C.soglia, porta=.59, luce=.36, stipite=.05;
+  var pietra=P.marmo, ombra=P.travertino, lt=B.lt;
+  var tel=RM.piccolo||RM.leggero||RM.q===4, giunti=lt+.05, lati=[-1,1];
+  var ag=.055, fcor=H*.021, Hb=H-2.22*fcor, Zc=F+.045, Hc=H+colmo;      // aggetto e fascia del cornicione, piede del cornicione (dove finiscono gli speroni), sua fronte, colmo
+  function piano(x,y,u,v,z,c){ B.quad([x,y,z],[u,y,z],[u,v,z],[x,v,z],c); }
+  /* Muro forato, con l'imbotte e il fondo più stretto. Per ogni arco ribassato si chiude anche il muro sopra la curva. Da xa a xb (la fronte non è simmetrica). */
+  function parete(xa,xb,z,y,xs,larghe,base,h){
+    var a=xa, f=h*.125, d=F*.061, n=tel?4:8;
+    B.lt=giunti;
+    piano(xa,y,xb,base,z,pietra);
+    xs.forEach(function(x,i){
+      var r=larghe[i]/2, sin=x-r, des=x+r, b=base+h-f, s=z-d, m=r*.84, t=base+h*.045;
+      piano(a,base,sin,H,z,pietra); a=des;
+      B.lt=lt;
+      B.quad([sin,base,z],[des,base,z],[x+m,t,s],[x-m,t,s],pietra);
+      B.quad([sin,base,z],[x-m,t,s],[x-m,b,s],[sin,b,z],ombra);
+      B.quad([x+m,t,s],[des,base,z],[des,b,z],[x+m,b,s],ombra);
+      piano(x-m,t,x+m,b,s,P.ombra);
+      var p=[sin,b,z], q=[x-m,b,s];
+      for(var j=1;j<=n;j++){
+        var u=2*j/n-1, v=f*(1-u*u), e=[x+r*u,b+v,z], g=[x+m*u,b+v*.83,s];
+        B.lt=giunti; B.quad(p,e,[e[0],H,z],[p[0],H,z],pietra);
+        B.lt=lt; B.quad(p,q,g,e,ombra).tri([x,b,s],g,q,P.ombra);
+        p=e; q=g;
+      }
+      B.lt=giunti;
+    });
+    piano(a,base,xb,H,z,pietra); B.lt=lt;
+  }
+  var basso=.85, dav=soglia+1.06, h=.49;      // lastre di marmo fino a 8,5 m (altezza non cambiata: il dato di 3,65 m è indiretto); davanzale 10,6 m sopra la soglia, finestre alte 4,9 (§2.2 del fascicolo, misure sulla fotografia)
+  parete(XL,XR,F,basso,[-.53,0,.53],[.33,.38,.33],dav,h);
+  piano(XL,0,XR,basso,F,pietra);
+  B.dentro(0,0,0,PI,function(){      // il retro: qui x è rovesciato
+    parete(-XR,-XL,F,0,[0],[.38],dav,h);
+    lati.forEach(function(k){      // le due porte verso il Foro di Cesare, larghe 4,46 m: una a 3,57 m dallo spigolo verso l'Argileto (Sangallo), l'altra a specchio sull'asse (scelta nostra); alte 5,04 (schema)
+      var x=k*(XR-C.RSE-.223), a=.223, v=.504;
+      piano(x-a-stipite,0,x+a+stipite,v+stipite,F*1.013,ombra);
+      piano(x-a,0,x+a,v,F*1.015,chiesa?P.mattone:P.ombra);      // in Sant'Adriano murate di mattoni (ipotesi di Lanciani, p. 18)
+    });
+  });
+  B.dentro(0,0,0,PI/2,function(){      // fianco dell'Argileto (sud-est): qui x va dal retro alla fronte rovesciato, z è la distanza dall'asse
+    parete(-F+C.LSE[0],F-C.LSE[1],L,0,[.62],[.145],H*.55,H*.228);      // il muro fra i due speroni, con la finestra stretta in alto verso il retro (fotografia del fianco, §2.3 del fascicolo: certezza bassa)
+    B.lt=giunti; piano(-F,0,-F+C.LSE[0],Hb,XR,pietra); piano(F-C.LSE[1],0,F,Hb,XR,pietra); B.lt=lt;      // le facce esterne dei due speroni
+  });
+  B.dentro(0,0,0,-PI/2,function(){      // fianco del Secretarium (nord-ovest): qui x va dal retro alla fronte
+    B.lt=giunti; piano(-F+C.LNO[1],0,F-C.LNO[0],Hb,L,pietra);      // il muro fra i due speroni, pieno
+    piano(F-C.LNO[0],0,F,Hb,L+C.NO,pietra); piano(-F,0,-F+C.LNO[1],Hb,L+C.NO,pietra); B.lt=lt;      // le facce esterne dei due speroni
+  });
+  B.lt=giunti;      // i fianchi degli speroni che guardano dentro le due rientranze
+  var zN=F-C.LNO[0], zN2=-F+C.LNO[1], zS=F-C.LSE[0], zS2=-F+C.LSE[1];
+  B.quad([-L,0,zN],[XL,0,zN],[XL,Hb,zN],[-L,Hb,zN],pietra).quad([XL,0,zN2],[-L,0,zN2],[-L,Hb,zN2],[XL,Hb,zN2],pietra);
+  B.quad([XR,0,zS],[L,0,zS],[L,Hb,zS],[XR,Hb,zS],pietra).quad([L,0,zS2],[XR,0,zS2],[XR,Hb,zS2],[L,Hb,zS2],pietra);
+  B.lt=lt;
+  B.quad([XL,H,F],[0,Hc,F],[0,Hc,-F],[XL,H,-F],P.coppi).quad([XR,H,-F],[0,Hc,-F],[0,Hc,F],[XR,H,F],P.coppi);      // le due falde di coppi, col colmo sull'asse dell'aula
+  B.tri([XL,H,F],[XR,H,F],[0,Hc,F],pietra).tri([XR,H,-F],[XL,H,-F],[0,Hc,-F],pietra);      // i due timpani, da spigolo a spigolo
+  /* Stipiti della porta e architrave: tre fasce, unite a mitria. */
+  function portale(){
+    var r=luce/2, y=soglia+porta, s=F*.013, z=F, a=r, b=y;
+    function fascia(d,p,c){
+      var u=r+stipite*d, v=y+H*.022*d, t=F+p*s;
+      lati.forEach(function(k){
+        var A=[k*a,soglia,z], B1=[k*u,soglia,t], C=[k*u,v,t], D=[k*a,b,z];
+        if(k>0) B.quad(A,B1,C,D,c); else B.quad(B1,A,D,C,c);
+      });
+      B.quad([-a,b,z],[a,b,z],[u,v,t],[-u,v,t],c);
+      a=u; b=v; z=t;
+    }
+    fascia(0,1.08,ombra); fascia(.24,1.08,pietra); fascia(.33,1.38,ombra);
+    fascia(.58,1.38,pietra); fascia(.69,1.73,ombra); fascia(1,1.73,pietra); fascia(1,0,ombra);
+    /* Due battenti, due colonne ciascuno. Alternanza di targhette e campi del bronzo del Laterano,
+       senza fasce stellate. Nel modello leggero le specchiature sono incise a colore. */
+    var bruno=RM.col(0x403533), bordo=RM.col(0x635249), chiaro=RM.col(0x947d67), buio=RM.col(0x201c1a);
+    var file=[.024,.09,.295,.36,.64,.705,.91,.976], i,j;
+    B.lt=lt+2;
+    function lastra(x,u,v,w,p,c){ piano(luce*x,soglia+porta*u,luce*v,soglia+porta*w,F+s*p,c); }
+    lastra(-.5,0,.5,1,.12,buio);
+    lati.forEach(function(k){ lastra(k*.249-.24,.009,k*.249+.24,.991,.22,bordo); });
+    for(i=0;i<4;i++){
+      var x=(i-1.5)*.24;
+      for(j=0;j<7;j++){
+        var l=x-.097, d=x+.097, u=file[j]+.007, v=file[j+1]-.007;
+        if(tel){ lastra(l,u,d,v,.42,bruno); continue; }
+        var a=[luce*l,soglia+porta*u,F+s*.35], b=[luce*d,a[1],a[2]], e=[b[0],soglia+porta*v,a[2]], f=[a[0],e[1],a[2]];
+        var m=luce*.014, n=porta*.008, t=F+s*.71;
+        var A=[a[0]+m,a[1]+n,t], D=[a[0]+m,e[1]-n,t], C=[b[0]-m,e[1]-n,t], E=[b[0]-m,a[1]+n,t];
+        B.quad(a,b,E,A,bruno).quad(b,e,C,E,bordo).quad(e,f,D,C,chiaro).quad(f,a,A,D,bordo).quad(A,E,C,D,bruno);
+      }
+    }
+    for(i=0;i<=(tel?4:5);i++){
+      var xc=(tel?(i-2)*.24:[-.48,-.24,-.016,.016,.24,.48][i])*luce, raggio=luce*.014;
+      for(j=0;j<file.length;j++){
+        if(tel&&j!==0&&j!==2&&j!==5&&j!==7) continue;
+        var yc=soglia+porta*file[j], zc=F+s*.78;
+        var o=[xc,yc-raggio,zc], est=[xc+raggio,yc,zc], nord=[xc,yc+raggio,zc], ovest=[xc-raggio,yc,zc];
+        if(tel) B.quad(o,est,nord,ovest,chiaro);
+        else { var punta=[xc,yc,zc+raggio*.6]; B.tri(o,est,punta,bordo).tri(est,nord,punta,chiaro).tri(nord,ovest,punta,chiaro).tri(ovest,o,punta,bordo); }
+      }
+    }
+    B.lt=lt;
+  }
+  portale();
+  /* Cornicione di giro e due spioventi. Le mensole hanno una faccia inclinata su una gola in ombra. */
+  B.scatola(XR-XL+.02,fcor*2.22,2*Zc,(XL+XR)/2,Hb,0,pietra);      // il cornicione di giro: sui fianchi passa diritto sopra le rientranze, da sperone a sperone (scelta nostra), 10 cm fuori dalle facce degli speroni
+  function fila(x,y,u,v,n,z){
+    function p(k,dy,dz){ return [x+k*(u-x),y+k*(v-y)+dy*fcor,z+dz*ag]; }
+    function banda(a,b,c,d,col){ B.quad(p(0,a,b),p(1,a,b),p(1,c,d),p(0,c,d),col); }
+    banda(-2.22,0,-.96,.28,ombra); banda(-.96,.28,-.85,.94,ombra); banda(-.85,.94,0,.94,pietra);
+    banda(0,.94,0,0,pietra);
+    if(!tel) banda(-2.22,0,-1.9,.26,pietra);
+    for(var i=0;i<n;i++){
+      var a=(i+.20)/n,b=(i+.8)/n;
+      B.quad(p(a,-1.84,.27),p(b,-1.84,.27),p(b,-.92,.8),p(a,-.92,.8),pietra);
+    }
+  }
+  lati.forEach(function(k){ B.dentro(0,0,0,k>0?0:PI,function(){      // fronte e retro: 36 mensole sul cornicione orizzontale e 18 per spiovente (Colonna, in Lanciani p. 20, per la fronte; il retro come la fronte, fotografie del §2.3), anche sul telefono
+    var xa=k>0?XL:-XR, xb=k>0?XR:-XL;
+    fila(xa,H,xb,H,36,Zc);
+    fila(xa,H,0,Hc,18,F); fila(0,Hc,xb,H,18,F);
+  }); });
+  curiaScala(B,.9,F,soglia,1.92);      // la scala sale 1,92 m e finisce dove comincia il lastricato di marmo del Comizio (voce fori, a 1,92 dal centro); larga 9 m come prima (schema)
+}
+/* L'iscrizione dal 412 è solo una traccia discontinua sulla fascia esterna, senza lettere. Ultimi vertici della maglia. */
+function segnoCuria(B){
+  var C=CURIA2, w=.42, y=C.soglia+.59+2.4*.0164, z=C.F*(1+1.73*.013)+.0013;      // sulla fascia esterna dell'architrave (portale in curiaRivestita), 1 cm davanti
+  for(var i=0;i<9;i++){
+    var x=w*(i/9-.5);
+    B.quad([x,y,z],[x+w*.087,y,z],[x+w*.087,y+2.4*.0037,z],[x,y+2.4*.0037,z],P.statua);
+  }
+}
+function curiaScala(B,larga,f,alta,fine){      // «A flight of steps led up to the entrance door»: dal piano del Comizio alla soglia; per la Curia antica (senza argomenti) 2,5 m su 6 m, come prima (numero e larghezza: schema)
+  f=f||CURIA_F; B.gradinata(larga/2,alta||.25,f,fine||f+.6,P.travertino,-.02);      // giro A (5 dicembre 2026): gradini di circa 20 cm; 19 dicembre 2026: la Curia di Diocleziano passa f, alta e fine (10 gradini di 19,2 cm fino a 1,92 m, Bartoli letto di seconda mano)
 }
 function inForo(B,x,z,ry,fn){ var p=LF(x,z); return B.dentro(p[0],0,p[1],ry||0,fn); }
 /* Monte Testaccio: il piede del monte com'è oggi, cioè il recinto del Parco Testaccio, «Monte de' Cocci» (OpenStreetMap, way 190994645; scaricato il 25 novembre 2026 con
@@ -4811,15 +4955,21 @@ var M=[
     curiaAula(B,P.coppi); curiaScala(B,.9);      // 29 novembre 2026: tetto di coppi (prima di bronzo, giallo acceso: nessuna fonte letta dice di che cosa fosse coperto) e una scala a gradini al posto del blocco di 2,5 m che sembrava una lastra staccata
  }},
  {id:'curia', nome:'Curia', ey:3.5, x:.805,z:-5.13, ry:-.867, come:'fori', zone:[], fa:function(B){
-    curiaAula(B,P.coppi);      // 29 novembre 2026: coppi, come sopra
-    [-1,1].forEach(function(s){ B.scatola(.66,.85,.04,s*.55,0,CURIA_F+.01,P.marmo); }); B.scatola(      /* lo zoccolo di marmo ai due lati della porta (29 novembre 2026: prima copriva anche la porta) */CURIA_W+.1,.1,CURIA_D+.06,0,2.32,0,P.travertino);      // «the lower part of the front wall was decorated with slabs of marble»; la cornice di mattoni su mensole di travertino, «coated with stucco», tutt'attorno
-    B.scatola(.5,.1,.05,0,.84,CURIA_F+.02,P.marmo);                                                                                  // l'architrave della porta, con l'iscrizione del prefetto
-    curiaScala(B,.9);      // la scala davanti alla porta; il portichetto che c'era prima è tolto: la voce letta non lo nomina
+    curiaRivestita(B);
+    var o=this, prima=B.pos.length;
+    segnoCuria(B);
+    var coda=(B.pos.length-prima)/3;
+    RM.moduli.push(function(anno){
+      var g=o.g.geometry, n=g.attributes.position.count;
+      g.setDrawRange(0,anno<412?n-coda:n);
+    });
  }},
  /* Le statue di bronzo sul frontone della Curia, a parte dal 25 novembre 2026: sono già un'ipotesi (le monete con la Curia di Augusto) e nel modello spariscono nel 455,
     quando i Vandali portano via i bronzi (Procopio, Guerre III 5). Scelta dichiarata nella scheda dei Fori. */
+ /* 19 dicembre 2026 (giro della Curia, fascicolo src/testi/dossier/curia-da-vicino.md, §8.6): le statue sul frontone si conoscono solo da un disegno del Cinquecento (Giovanni Colonna,
+    Vat. lat. 7721 f. 9, che Lanciani descrive senza nominarle) e dalla moneta della Curia di Augusto; per l'edificio di Diocleziano nessuna fonte letta le dà. Non si disegnano più:
+    la voce resta (stati, scheda e conteggi non cambiano) ma la sua maglia è vuota, come circoneronenord. Prima: tre scatole di bronzo sul frontone. */
  {id:'curiastatue', x:.805,z:-5.13, ry:-.867, come:'fori', zone:[], fa:function(B){
-    B.scatola(.12,.34,.12,0,3.0,1.25,P.bronzo).scatola(.1,.26,.1,-.88,2.4,1.25,P.bronzo).scatola(.1,.26,.1,.88,2.4,1.25,P.bronzo);      // statue di bronzo sul frontone
  }},
  {id:'santadriano', nome:"Sant'Adriano (la Curia)", etichetta:"Sant'Adriano", ey:3.9, x:.805,z:-5.13, ry:-.867, come:'fori', zone:[], fa:function(B){
     /* 24 novembre 2026 (segnalato nelle prove delle infografiche: nel 700 era «una scatola bianca senza dettagli»). È la stessa aula della Curia: la cornice, l'architrave della porta
@@ -4829,15 +4979,16 @@ var M=[
        (1905), cap. XIX «Curia Julia», p. 99: dello stucco «nel secolo XVI, come dimostrano parecchi disegni del tempo, rimanevano ancora molti avanzi»; l'incisione di Giovannoli del 1616 mostra ancora
        file di finti blocchi sotto la cornice. Quindi nel VII-IX secolo lo stucco c'era. Delle lastre di marmo nessuna fonte letta dice quando sparirono: restano, con la patina
        (regola del modello per ciò che è in uso), scelta detta nella scheda. L'abside di Onorio resta di mattoni: nessuna fonte letta dice se fosse intonacata. */
-    curiaAula(B,P.coppi);
-    [-1,1].forEach(function(s){ B.scatola(.66,.85,.04,s*.55,0,CURIA_F+.01,P.marmo); });                                                   // le lastre di marmo ai lati della porta, come nella Curia
-    B.scatola(CURIA_W+.1,.1,CURIA_D+.06,0,2.32,0,P.travertino).scatola(.5,.1,.05,0,.84,CURIA_F+.02,P.marmo);                         // la cornice tutt'attorno e l'architrave della porta (misure della Curia rifatte il 29 novembre 2026)
-    curiaScala(B,.9);      // la stessa scala: la voce dice che dopo il 630 si seppellivano corpi «in the concrete core of the steps», quindi i gradini c'erano ancora
-    B.scatola(.07,.5,.07,0,2.9,CURIA_F-.06,P.oro).scatola(.28,.07,.07,0,3.22,CURIA_F-.06,P.oro);                                      // la croce sul frontone
-    /* L'abside: la chiesa «was founded in the curia by Honorius I (625‑638; LP LXXII.6), who added the apse» (Platner e Ashby, Curia Iulia, riletta il 25 novembre 2026). Il passo
-       non dice su quale muro né quanto fosse grande, né se sporgesse fuori dall'aula: qui sta sul muro di fondo, di fronte alla porta che resta in uso, e sporge (raggio di 5 m,
-       alta 16): scelta dichiarata nella scheda. Fino al 630 l'aula è la Curia, senza abside. */
-    B.cilindro(.5,1.6,0,0,-CURIA_F-.12,P.mattone,null,16).cupola(.52,0,1.6,-CURIA_F-.12,P.coppi,.55);      // 29 novembre 2026: segue il muro di fondo, ora a 12,6 m dal centro
+    curiaRivestita(B,true); segnoCuria(B);      // 19 dicembre 2026: con true le due porte del retro sono murate (ipotesi di Lanciani)
+    B.scatola(.07,.5,.07,0,2.9,CURIA2.F-.06,P.oro).scatola(.28,.07,.07,0,3.22,CURIA2.F-.06,P.oro);                                      // la croce sul frontone
+    /* L'abside: la chiesa «was founded in the curia by Honorius I (625‑638; LP LXXII.6), who added the apse» (Platner e Ashby, Curia Iulia, riletta il 25 novembre 2026). Fino al 630 l'aula
+       è la Curia, senza abside. 19 dicembre 2026: sulla pianta di Sangallo l'abside, che lui dice «moderna», sta al centro del muro di fondo, larga dentro circa 6,5 m e fuori circa 8,5
+       (misura nostra sulla tavola, fascicolo §8.9; prima un cilindro di 10 m che sporgeva 6 m); qui il centro è sulla faccia interna del muro di fondo, quindi sporge 3 m; alta 10 m
+       (prima 16), sotto la finestra alta del retro: altezza e sporgenza sono scelta nostra, dette in scheda. La «lesena centrale» del LTUR III non è disegnata: non è detto se fosse dentro o fuori. */
+    var zA=-CURIA2.F+.122;
+    B.cilindro(.425,1.0,0,0,zA,P.mattone,null,16);
+    if(RM.piccolo||RM.leggero||RM.q===4) B.geo(new THREE.SphereGeometry(.445,20,5,0,2*PI,0,PI/2).scale(1,.55,1).translate(0,1.0,zA),P.coppi);
+    else B.cupola(.445,0,1.0,zA,P.coppi,.55);
  }},
  {id:'pietro', nome:'San Pietro', x:-259,z:-108, ry:0, zone:[[0,0,9],[10,0,7]], et:1, fa:function(B,fase){
     sanPietro(B,fase);      // fase 0 e 1: l'atrio prima dei portici laterali e il loro cantiere (si scambia la geometria per anno, in fondo al file, «San Pietro prima del 500»)
@@ -7866,6 +8017,7 @@ var TENUTA={colosseo:0, muroolitorio:0, vicoiugario:0, insulaaracoeli:0, domusau
    muroolitorio (17 dicembre 2026): la cima di un muro pieno non è un tetto; senza questa riga nell'800 spariva e il muro restava vuoto come una scatola. */
 var TETTO={colosseo:{k:0}, circo:{k:0}, caracalla:{k:0}, diocleziano:{k:0}, traiano:{k:0}, termecostantino:{k:0}, tito:{k:0}, termenerone:{k:0}, termeagrippa:{k:0}, minervamedica:{k:0}, massenzio:{k:0}, pantheon:{k:0}, sessorioaula2:{k:0}, termeelena:{k:0}, settesale:{k:0}, muroolitorio:{k:0}, insulaaracoeli:{k:0},
   forotraiano:{da:663}, venere:{da:663}, domusflavia:{da:700}, domusaugustana:{da:700}, tiberiana:{da:700}, areacapitolina:{da:537}};      // i palazzi del Palatino (7 dicembre 2026, giro «Palatino, rovina e facciate»): gli anni dei tetti si contano dal 700 e non dal 750, perché l'ultima cura letta è quella del 686 (epitaffio di Platone, RESTAURI) e Augenti (1999) dice la sommità del colle «progressivamente» priva di edifici; scelta, detta nelle schede
+CURA.curia=0; MISURA_V.curia=0; MISURA_I.curia=0; TETTO.curia={k:0};      // dal 559 al 629 la Curia è fuori uso ma resta integra, senza erba né perdite di stucco o di copertura; la patina resta
 /* Quale parte cade, dove una fonte letta lo dice (26 novembre 2026; lo shader in taglio e rmCrollo, js/costruttore.js). zona: [dx, dz, da, a] in coordinate del monumento,
    il piano che divide la parte che regge (prima di «da») da quella che cade (dopo «a»); peso: [chi regge, chi cade]; base: taglio fisso in più nella parte che cade,
    in frazioni dell'altezza, che arriva col crollo; muri: 0 se cadde solo il tetto. Gli altri monumenti crollano col campo continuo, uguale ovunque. */

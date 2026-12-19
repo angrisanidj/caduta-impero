@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-18T14:40:55.800Z",
- "commit": "97b2ab3",
- "costruzione_ms": 61580,
+ "quando": "2026-12-19T02:31:29.201Z",
+ "commit": "e451516",
+ "costruzione_ms": 25377,
  "anni": {
   "235": {
    "anno": 235,
@@ -5722,11 +5722,11 @@
       },
       {
        "punti": 1,
-       "x": 406.2,
-       "z": 533.5,
+       "x": 401.2,
+       "z": 553,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (164 m)"
+       "dove": "Domus Augustana e stadio palatino (161 m)"
       },
       {
        "punti": 1,
@@ -5794,11 +5794,11 @@
       },
       {
        "punti": 1,
-       "x": 1468.8,
-       "z": -1975.8,
+       "x": 1479.3,
+       "z": -1992.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (272 m)"
+       "dove": "Mura Aureliane (281 m)"
       },
       {
        "punti": 1,
@@ -6234,11 +6234,11 @@
       },
       {
        "punti": 1,
-       "x": -3119.3,
-       "z": 3837.7,
+       "x": -3146.9,
+       "z": 3868,
        "che": "fuori",
        "quanto": 1,
-       "dove": "San Paolo fuori le mura (2367 m)"
+       "dove": "San Paolo fuori le mura (2396 m)"
       },
       {
        "punti": 1,
@@ -6450,14 +6450,6 @@
       },
       {
        "punti": 1,
-       "x": -356.7,
-       "z": 328,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 1,
        "x": 661.1,
        "z": 340.9,
        "che": "fuori",
@@ -6594,6 +6586,14 @@
       },
       {
        "punti": 1,
+       "x": -374.2,
+       "z": 641.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Sublicio (123 m)"
+      },
+      {
+       "punti": 1,
        "x": -651.3,
        "z": 1285.5,
        "che": "fuori",
@@ -6631,14 +6631,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Aurelio (286 m)"
-      },
-      {
-       "punti": 1,
-       "x": 46.2,
-       "z": -61.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Fori"
       },
       {
        "punti": 1,
@@ -7167,6 +7159,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole"
+      },
+      {
+       "punti": 1,
+       "x": 502.2,
+       "z": 354.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (58 m)"
       }
      ],
      "perMille": {
@@ -7175,7 +7175,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48134
+     "figure": 48126
     },
     "dati.monumenti": {
      "n": 1,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 2267,
-    "strade": 1369,
-    "piani": 428,
-    "acquedotti": 25,
-    "appoggio": 71,
-    "scale": 156,
-    "ingressi": 128,
-    "ingombri": 1415,
-    "facce": 634,
-    "gente": 840
+    "prepara": 1100,
+    "strade": 522,
+    "piani": 153,
+    "acquedotti": 8,
+    "appoggio": 30,
+    "scale": 63,
+    "ingressi": 46,
+    "ingombri": 454,
+    "facce": 181,
+    "gente": 217
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1871435,
+    "triangoli": 1873463,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 8508
+   "ms": 3192
   },
   "300": {
    "anno": 300,
@@ -9704,7 +9704,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 69,
+     "n": 68,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -9752,15 +9752,6 @@
        "dove": "Terme di Tito (45 m)",
        "monumento": "tito",
        "tipo": "sepolto"
-      },
-      {
-       "x": 4.9,
-       "z": -36.4,
-       "che": "curiastatue, senza nome a (-1.5, -43.2), Fori (come: fori): sospeso di 2404 cm",
-       "quanto": 2404,
-       "dove": "Fori",
-       "monumento": "curiastatue, senza nome a (-1.5, -43.2), Fori",
-       "tipo": "sospeso"
       },
       {
        "x": 766.7,
@@ -9887,6 +9878,15 @@
        "dove": "Sepolcro di Lucilio Peto",
        "monumento": "sepolcropeto",
        "tipo": "sepolto"
+      },
+      {
+       "x": -109.3,
+       "z": 632.4,
+       "che": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo (come: circo): sospeso di 440 cm",
+       "quanto": 440,
+       "dove": "Circo Massimo",
+       "monumento": "vaschecirco, senza nome a (-8, 703.9), Circo Massimo",
+       "tipo": "sospeso"
       }
      ],
      "tuttiCasi": [
@@ -9934,15 +9934,6 @@
        "dove": "Terme di Tito (45 m)",
        "monumento": "tito",
        "tipo": "sepolto"
-      },
-      {
-       "x": 4.9,
-       "z": -36.4,
-       "che": "curiastatue, senza nome a (-1.5, -43.2), Fori (come: fori): sospeso di 2404 cm",
-       "quanto": 2404,
-       "dove": "Fori",
-       "monumento": "curiastatue, senza nome a (-1.5, -43.2), Fori",
-       "tipo": "sospeso"
       },
       {
        "x": 766.7,
@@ -11479,7 +11470,7 @@
        "dove": "Ludus Magnus (153 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 901,
        "z": 441.1,
        "che": "fuori",
@@ -12712,11 +12703,11 @@
       },
       {
        "punti": 1,
-       "x": -1594.3,
-       "z": 416.8,
+       "x": -1613.6,
+       "z": 422.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (474 m)"
+       "dove": "Cantine del vino (486 m)"
       },
       {
        "punti": 1,
@@ -13288,11 +13279,11 @@
       },
       {
        "punti": 1,
-       "x": 424.7,
-       "z": -793.3,
+       "x": 436,
+       "z": -810,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (235 m)"
+       "dove": "Terme di Costantino (254 m)"
       },
       {
        "punti": 1,
@@ -13560,6 +13551,14 @@
       },
       {
        "punti": 1,
+       "x": 920.2,
+       "z": 445.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (178 m)"
+      },
+      {
+       "punti": 1,
        "x": 565.4,
        "z": -997.2,
        "che": "fuori",
@@ -13744,11 +13743,11 @@
       },
       {
        "punti": 1,
-       "x": -1487.5,
-       "z": 2259.7,
+       "x": -1495.9,
+       "z": 2270.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (709 m)"
+       "dove": "Monte Testaccio (722 m)"
       },
       {
        "punti": 1,
@@ -14397,14 +14396,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (52 m)"
-      },
-      {
-       "punti": 1,
-       "x": 697.6,
-       "z": 284.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (68 m)"
       }
      ],
      "perMille": {
@@ -14432,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 2494,
-    "strade": 1426,
-    "piani": 488,
-    "acquedotti": 20,
-    "appoggio": 75,
-    "scale": 168,
-    "ingressi": 131,
-    "ingombri": 1508,
-    "facce": 581,
-    "gente": 675
+    "prepara": 1379,
+    "strade": 684,
+    "piani": 164,
+    "acquedotti": 6,
+    "appoggio": 24,
+    "scale": 63,
+    "ingressi": 40,
+    "ingombri": 468,
+    "facce": 175,
+    "gente": 191
    },
    "dati": {
     "tappe": 59,
@@ -14455,14 +14446,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 245,
-    "triangoli": 2111038,
+    "disegni": 244,
+    "triangoli": 2112018,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 8784
+   "ms": 3614
   },
   "410": {
    "anno": 410,
@@ -16986,7 +16977,7 @@
      ]
     },
     "appoggio.monumenti": {
-     "n": 74,
+     "n": 73,
      "soglia": "monumenti presenti col piede (vertice più basso entro 2 m da un punto presso gli angoli della pianta o dal centro) più di 30 cm sopra la superficie sotto di lui, o più di 1 m sotto il suolo disegnato; quanto = cm",
      "tolleranza": 0,
      "casi": [
@@ -17034,15 +17025,6 @@
        "dove": "Terme di Tito (45 m)",
        "monumento": "tito",
        "tipo": "sepolto"
-      },
-      {
-       "x": 4.9,
-       "z": -36.4,
-       "che": "curiastatue, senza nome a (-1.5, -43.2), Fori (come: fori): sospeso di 2404 cm",
-       "quanto": 2404,
-       "dove": "Fori",
-       "monumento": "curiastatue, senza nome a (-1.5, -43.2), Fori",
-       "tipo": "sospeso"
       },
       {
        "x": 766.7,
@@ -17169,6 +17151,15 @@
        "dove": "Castra Misenatium",
        "monumento": "castramisenatium",
        "tipo": "sepolto"
+      },
+      {
+       "x": 927.5,
+       "z": -2514.6,
+       "che": "Sepolcro di Lucilio Peto: sepolto di 559 cm",
+       "quanto": 459,
+       "dove": "Sepolcro di Lucilio Peto",
+       "monumento": "sepolcropeto",
+       "tipo": "sepolto"
       }
      ],
      "tuttiCasi": [
@@ -17216,15 +17207,6 @@
        "dove": "Terme di Tito (45 m)",
        "monumento": "tito",
        "tipo": "sepolto"
-      },
-      {
-       "x": 4.9,
-       "z": -36.4,
-       "che": "curiastatue, senza nome a (-1.5, -43.2), Fori (come: fori): sospeso di 2404 cm",
-       "quanto": 2404,
-       "dove": "Fori",
-       "monumento": "curiastatue, senza nome a (-1.5, -43.2), Fori",
-       "tipo": "sospeso"
       },
       {
        "x": 766.7,
@@ -18835,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 3044,
-    "strade": 1550,
-    "piani": 504,
-    "acquedotti": 24,
-    "appoggio": 73,
-    "scale": 224,
-    "ingressi": 155,
-    "ingombri": 1602,
-    "facce": 564,
-    "gente": 720
+    "prepara": 1515,
+    "strade": 540,
+    "piani": 149,
+    "acquedotti": 6,
+    "appoggio": 30,
+    "scale": 91,
+    "ingressi": 44,
+    "ingombri": 512,
+    "facce": 190,
+    "gente": 167
    },
    "dati": {
     "tappe": 59,
@@ -18859,13 +18841,13 @@
    },
    "peso": {
     "disegni": 282,
-    "triangoli": 2194372,
+    "triangoli": 2197834,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 9601
+   "ms": 3657
   },
   "550": {
    "anno": 550,
@@ -23438,16 +23420,16 @@
     }
    },
    "tempi": {
-    "prepara": 2564,
-    "strade": 1370,
-    "piani": 478,
-    "acquedotti": 15,
-    "appoggio": 62,
-    "scale": 174,
-    "ingressi": 149,
-    "ingombri": 1546,
-    "facce": 583,
-    "gente": 43
+    "prepara": 1233,
+    "strade": 474,
+    "piani": 147,
+    "acquedotti": 4,
+    "appoggio": 25,
+    "scale": 61,
+    "ingressi": 52,
+    "ingombri": 478,
+    "facce": 187,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -23462,13 +23444,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2808971,
+    "triangoli": 2810005,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 8092
+   "ms": 3096
   },
   "800": {
    "anno": 800,
@@ -27109,7 +27091,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -27256,7 +27238,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 20,
+     "n": 19,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -27350,13 +27332,6 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
-      },
-      {
-       "x": -1.2,
-       "z": -55,
-       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Fori"
       },
       {
        "x": -667.2,
@@ -28219,16 +28194,16 @@
     }
    },
    "tempi": {
-    "prepara": 3536,
-    "strade": 1335,
-    "piani": 499,
-    "acquedotti": 22,
-    "appoggio": 69,
-    "scale": 226,
-    "ingressi": 170,
-    "ingombri": 1596,
-    "facce": 588,
-    "gente": 85
+    "prepara": 1680,
+    "strade": 480,
+    "piani": 157,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 73,
+    "ingressi": 64,
+    "ingombri": 551,
+    "facce": 189,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -28242,14 +28217,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 273,
-    "triangoli": 3049395,
+    "disegni": 274,
+    "triangoli": 3050419,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 9765
+   "ms": 4058
   },
   "852": {
    "anno": 852,
@@ -31981,7 +31956,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -32203,7 +32178,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Sant'Adriano (la Curia)",
-       "quanto": 100,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -32350,7 +32325,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 21,
+     "n": 20,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -32451,155 +32426,6 @@
        "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Basilica di Massenzio"
-      },
-      {
-       "x": -1.2,
-       "z": -55,
-       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Fori"
-      },
-      {
-       "x": -667.2,
-       "z": 3755.2,
-       "che": "San Paolo fuori le mura (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "San Paolo fuori le mura"
-      },
-      {
-       "x": -2505.9,
-       "z": -1080,
-       "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
-       "quanto": 1,
-       "dove": "Residenze di papa Simmaco"
-      },
-      {
-       "x": -638.7,
-       "z": -729,
-       "che": "Saepta Iulia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Pantheon (57 m)"
-      },
-      {
-       "x": -443.5,
-       "z": -1930.9,
-       "che": "Horti degli Acilii (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Horti degli Acilii"
-      },
-      {
-       "x": 1322.9,
-       "z": -243.2,
-       "che": "Horti di Mecenate (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Horti di Mecenate"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": 757.2,
-       "z": -1572.6,
-       "che": "Horti Sallustiani (dentro di sé): 9 punti",
-       "quanto": 9,
-       "dove": "Horti Sallustiani"
-      },
-      {
-       "x": 498,
-       "z": 304.3,
-       "che": "Colosseo (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Colosseo"
-      },
-      {
-       "x": -96,
-       "z": -41,
-       "che": "Tempio della Concordia (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
-       "x": 2350.3,
-       "z": 465.1,
-       "che": "Horti Spei Veteris / suolo: 6 punti",
-       "quanto": 6,
-       "dove": "Horti Spei Veteris"
-      },
-      {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
-      },
-      {
-       "x": -3093.8,
-       "z": -1065.8,
-       "che": "Mura leonine (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "San Pietro (446 m)"
-      },
-      {
-       "x": -297.4,
-       "z": 30.6,
-       "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Area Capitolina"
-      },
-      {
-       "x": 612.4,
-       "z": 1478.5,
-       "che": "Terme di Caracalla / suolo: 2 punti",
-       "quanto": 2,
-       "dove": "Terme di Caracalla"
-      },
-      {
-       "x": -1540.6,
-       "z": -1186.1,
-       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": 1900.8,
-       "z": -1565.3,
-       "che": "Castra Praetoria (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Castra Praetoria"
-      },
-      {
-       "x": 387.4,
-       "z": 1493.5,
-       "che": "Terme di Caracalla (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Caracalla (119 m)"
-      },
-      {
-       "x": 254.9,
-       "z": 36.8,
-       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Basilica di Massenzio"
-      },
-      {
-       "x": -1.2,
-       "z": -55,
-       "che": "Sant'Adriano (la Curia) (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Fori"
       },
       {
        "x": -667.2,
@@ -33894,16 +33720,16 @@
     }
    },
    "tempi": {
-    "prepara": 3234,
-    "strade": 1312,
-    "piani": 482,
-    "acquedotti": 15,
-    "appoggio": 67,
-    "scale": 175,
-    "ingressi": 156,
-    "ingombri": 1586,
-    "facce": 653,
-    "gente": 75
+    "prepara": 1559,
+    "strade": 700,
+    "piani": 235,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 65,
+    "ingressi": 80,
+    "ingombri": 679,
+    "facce": 231,
+    "gente": 25
    },
    "dati": {
     "tappe": 59,
@@ -33917,19 +33743,19 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 257,
-    "triangoli": 3045200,
+    "disegni": 262,
+    "triangoli": 3079180,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 9385
+   "ms": 4462
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 24080,
+  "ms": 17984,
   "errori": 0,
   "testi": []
  },
