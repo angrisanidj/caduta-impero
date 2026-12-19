@@ -2771,6 +2771,9 @@ function curiaAugustea(B){
   B.scatola(xE-xO,pp,zR-F-.18,(xO+xE)/2,0,(F+.18+zR)/2,P.travertino).scatola(xS-xO,pp,.18,(xO+xS)/2,0,F+.09,P.travertino);      // il recinto in piano a 1,90 m, salvo il posto della salita
   B.dentro(0,0,F+.09,PI/2,function(){ B.gradinata(.09,pp,xS,xE,P.travertino); });      // la salita dall'Argileto, lungo la facciata
   [[-1,-1.39,-.31],[1,.31,1.39]].forEach(function(s){ B.colonne(s[1],zc,s[2],zc,4,hc,r,pp,P.marmo); });      // otto colonne: quattro per parte, 3,6 m fra due, 6,2 m nel mezzo
+  if(!RM.piccolo) [-1.39,-1.03,-.67,-.31,.31,.67,1.03,1.39].forEach(function(x){ var rv=r*.45, ya=cor-.012;      // il capitello ionico, a schema (Fatucci disegna colonne ioniche): un abaco e due rulli, le volute, ai lati; non sui telefoni
+    B.scatola(r*3.4,.012,r*2.4,x,ya,zc,P.marmo);      // profondo meno della trabeazione (9 cm in unità): se sporge, l'orlo fa un'ombra a trattini
+    [-1,1].forEach(function(s){ B.geo(new THREE.CylinderGeometry(rv,rv,r*2.4,10).rotateX(PI/2).translate(x+s*r*1.45,ya-rv,zc),P.marmo); }); });
   B.scatola(2.86,ter-cor-.03,.09,0,cor,zc,P.marmo).scatola(2.86,.03,zc+.045-F,0,ter-.03,F+(zc+.045-F)/2,P.travertino);      // trabeazione sulla fila e terrazza piana fino alla facciata
   [[-1,L,-1.43],[1,L,1.43]].forEach(function(s){ var a=s[0]*s[1], b=s[2]; B.scatola(Math.abs(b-a),ter,.1,(a+b)/2,0,F-.05,P.intonaco); });      // il muro del recinto sulla linea della facciata, oltre il corpo, fin sotto la terrazza (Fatucci fig. 2)
 }

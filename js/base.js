@@ -333,7 +333,7 @@ function fermaGiro(){ controlli.autoRotate=false; quiete=0; }
 renderer.domElement.addEventListener('pointerdown',function(){ fermaGiro(); premuto++; });
 window.addEventListener('pointerup',function(){ premuto=0; quiete=0; }); window.addEventListener('pointercancel',function(){ premuto=0; quiete=0; });
 renderer.domElement.addEventListener('wheel',function(){ fermaGiro(); },{passive:true});
-RM.frame.push(function(dt){
+function dondola(dt){
   if(!controlli.autoRotate){
     if(MENO_MOTO || premuto || volo || RM.senzaGiro){ quiete=0; return; }
     quiete+=dt; if(quiete<5) return;
@@ -342,7 +342,8 @@ RM.frame.push(function(dt){
   var d=controlli.getAzimuthalAngle()-azRif; d=Math.atan2(Math.sin(d),Math.cos(d));
   if(Math.abs(d)>.16 && Math.abs(d)>Math.abs(azPrima)) controlli.autoRotateSpeed*=-1;
   azPrima=d;
-});
+}
+RM.frame.push(dondola);
 RM.scene=scene; RM.camera=camera; RM.renderer=renderer; RM.controlli=controlli;
 /* apertura: la camera parte alta e lontana e scende sulla vista d'insieme in cinque secondi; un tocco o la rotella la fermano (si veda più sotto, dove «volo» si azzera) */
 RM.apertura=function(){ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return; camera.position.set(-330,640,1010); volo={t:0,dur:5,t0:controlli.target.clone(),p0:camera.position.clone(),t1:controlli.target.clone(),p1:new THREE.Vector3(-200,255,470)}; };
@@ -2853,6 +2854,59 @@ function stimaPeriodo(a,p0){      // p0: il battito singolo già noto a grandi l
   for(j=0;j<3;j++){ s=0; n=0; for(k=0;k<a.length;k++){ m=Math.round(a[k]/p); if(m>=1 && m<=8 && Math.abs(a[k]/p-m)<.35){ s+=a[k]; n+=m; } } if(n) p=s/n; }      // tempo totale diviso battiti contati, tre volte: ogni giro conta meglio i battiti del giro prima
   return p;
 }
+/* ?fermo=30: un multiplo intero del passo normale, mai una successione di passi diversi.
+   Restano liberi i battiti della pagina, della carta e delle infografiche. */
+var riposo=null;
+if(/[?&]fermo=30(?:&|$)/.test(location.search) && !RM.ritmoLibero &&
+   !/[?&](?:ritmo=30|misura=1|prova=|scene=sempre|scene=tutte)/.test(location.search)) riposo=(function(){
+  var dita=new Set(), tasti=new Set(), fino=0, lento=false, ripresa=false;
+  var velo=document.getElementById('caricaRoma'), percorso=document.getElementById('itinerario'), play=document.getElementById('btnPlay');
+  var pulsanti=document.getElementsByClassName('ev-scena-b'), opzioni={capture:true,passive:true};
+  function sveglia(){ fino=performance.now()+1800; }      // al battito dopo pronto() è falso: la città esce dal riposo (ripresa) e disegna subito
+  function gesto(e){
+    if(e.type==='pointerup' || e.type==='pointercancel'){ if(!dita.delete(e.pointerId)) return; }
+    else if(e.type==='keyup'){ if(!tasti.delete(e.code||e.key)) return; }
+    else {
+      if(e.target && e.target.closest && e.target.closest('.ig-finestra')) return;
+      if(e.type==='pointerdown') dita.add(e.pointerId);
+      if(e.type==='keydown') tasti.add(e.code||e.key);
+    }
+    sveglia();
+  }
+  function azzera(){ dita.clear(); tasti.clear(); sveglia(); }
+  ['pointerdown','pointerup','pointercancel','wheel','keydown','keyup','input','resize','scroll'].forEach(function(n){ window.addEventListener(n,gesto,opzioni); });
+  window.addEventListener('blur',azzera);
+  document.addEventListener('visibilitychange',azzera);
+  controlli.addEventListener('start',sveglia);
+  controlli.addEventListener('change',function(){ if(!controlli.autoRotate) sveglia(); });
+  function pronto(ts){
+    if(ts<fino || dita.size || tasti.size || volo || !RM.disegnata || (velo && !velo.hidden) ||
+       provaQ || (altaAdatta && !avvio.fatta) || avvio.carico || preparando || quieti.length || RM.inViaggio ||
+       ts-ultimoAnno<1800 || spost.x!==spost.mx || spost.y!==spost.my || rifai ||
+       (percorso && !percorso.hidden) || (play && play.textContent.charAt(0)==='■') ||
+       document.body.classList.contains('scena-chiesta') || !ferma()) return false;
+    return !pulsanti.length || !pulsanti[0].disabled;
+  }
+  var stato={passo:1, escludi:false}, resto=0;
+  stato.camera=function(iv){
+    if(!controlli.autoRotate){ resto=0; return; }
+    var durata=Math.min(.1,iv)*1000/(periodoB*passoB)+resto;
+    var passi=Math.max(1,Math.round(durata));
+    resto=durata-passi;
+    for(var k=1;k<passi;k++){ controlli.update(); dondola(0); }
+  };
+  stato.scegli=function(ts){
+    var prima=lento, n=periodoB>0?Math.floor((1000/30+.25)/(periodoB*passoB)):1;
+    lento=n>1 && pronto(ts);
+    ripresa=prima && !lento;
+    if(ripresa){ disegnoPrima=0; sondaN=-1; resto=0; }      // solo all'uscita dal riposo: un gesto a città già sveglia non anticipa il disegno né rompe una sonda
+    stato.escludi=lento || ripresa;
+    stato.passo=lento?n:1;
+    return passoB*stato.passo;
+  };
+  RM.fermoStato=function(){ return {lento:lento, passo:passoB*stato.passo, escludi:stato.escludi}; };
+  return stato;
+})();
 function aspettaBattito(ts){
   if(battitoPrima){ var d=ts-battitoPrima;
     if(d>=1 && d<100){
@@ -2868,8 +2922,9 @@ function aspettaBattito(ts){
   else { sondaN=-1;      // si riparte (primo disegno, città tornata in vista): una sonda a metà non vale più
     if(schermoV && Math.abs(schermoV-schermoP)>schermoV*.05){ schermoP=periodoB=schermoV; passoB=passoDi(periodoB); intervalli.length=0; liberi.length=0; } }      // il periodo misurato senza disegnare, se c'è
   battitoPrima=ts; saltato=false;
+  var passoOra=riposo?riposo.scegli(ts):passoB;
   if(passoB===1 && periodoB>0 && periodoB<14.5 && !schermoP && disegnoPrima && ts-sondaOra>2000){ sondaOra=ts; sondaS=0; sondaN=0; sonde++; saltato=true; return true; }      // la sonda (si veda sopra)
-  if(passoB>1 && disegnoPrima && ts>=disegnoPrima && ts-disegnoPrima<(passoB-.5)*periodoB){ saltato=true; return true; }      // non ancora: si aspetta il battito giusto
+  if(passoOra>1 && disegnoPrima && ts>=disegnoPrima && ts-disegnoPrima<(passoOra-.5)*periodoB){ saltato=true; return true; }      // non ancora: si aspetta il battito giusto
   disegnoPrima=ts; return false;
 }
 RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per le prove (js/prova-cause.js e ?ritmo=30): la città si disegna al più ogni 25 millesimi, cioè un battito sì e uno no su uno schermo a 60; spento di norma
@@ -2889,11 +2944,20 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   tsPrima=ts||0;      // l'intervallo vero fra due disegni (iv), dal tempo che dà requestAnimationFrame: col tetto non supera 1/60 di secondo quando la macchina regge (si veda aspettaBattito), quindi alla qualità non serve sconto
   var grezzo=orologio.getDelta(), dt=Math.min(grezzo,.1), ora=performance.now();
   RM.dtScena=Math.min(grezzo,.25);      // 28 novembre 2026, sesto giro: il tempo delle scene delle tappe (js/scene-tappe.js) col tetto di un quarto di secondo, non di un decimo: a 9 fotogrammi al secondo la scena non dura di più; il tetto resta contro i salti dopo un cambio di finestra
-  if(!document.hidden && grezzo<.4 && ora-ultimoAnno>400){      // le pause (scheda nascosta, caricamento) e il viaggio fra due tappe non contano
+  var escluso=riposo && riposo.escludi;      // anche il primo disegno dopo il riposo comprende una parte della pausa
+  if(!escluso && !document.hidden && grezzo<.4 && ora-ultimoAnno>400){      // le pause (scheda nascosta, caricamento) e il viaggio fra due tappe non contano
     if(scalda>0) scalda--; else if(!provaQ && !inScena() && avvio.fatta && ALTA===1 && DENS<=PR0+.001 && (altaAdatta?alta.p===0:true)){ somma+=grezzo; quanti++; }      // il regolatore di prima: in automatica solo in «bassa» (sopra, il ritmo lo guarda la scala della qualità), con una scelta a mano dove la tela è a 1
     if(quanti>=50){ regola(somma/quanti); somma=0; quanti=0; }
   }
-  for(var i=0;i<RM.frame.length;i++) RM.frame[i](dt);
+  if(riposo && riposo.passo>1){
+    var alterna=RM.fluido.alterna;
+    RM.fluido.alterna=false;      // a 30 sul telefono, passanti e fumo insieme per non scendere a 15
+    try { for(var j=0;j<RM.frame.length;j++) RM.frame[j](dt); }
+    finally { RM.fluido.alterna=alterna; }
+    /* OrbitControls r128 integra angolo e smorzamento per chiamata. Si recuperano i soli
+       passi della camera, senza ripetere i moduli né il disegno. */
+    riposo.camera(iv);
+  } else for(var i=0;i<RM.frame.length;i++) RM.frame[i](dt);
   controlli.update();
   if(RM.dopoControlli) RM.dopoControlli();      // 5 dicembre 2026: la camera del visitatore non entra nel terreno, nell'acqua, nelle case e nei muri (js/camera.js)
   if(ombraChiesta && (ombraSporca || (ora-ombraFatta>(TOCCO_Q?200:66) && !(TOCCO_Q && ora-ultimoAnno<150)))){ renderer.shadowMap.needsUpdate=true; ombraChiesta=false; ombraSporca=false; ombraFatta=ora; }      // 28 novembre 2026: sui dispositivi al tocco nel viaggio fra due tappe la mappa delle ombre aspetta l'arrivo (ogni rifacimento è un secondo disegno di tutta la città). Prima (27 novembre 2026, notte) nel viaggio la mappa delle ombre si rifaceva cinque volte al secondo, non quindici: sul banco da telefono ogni rifacimento costava da 5 a 24 millesimi di scheda grafica; all'arrivo si rifà sempre una volta dopo l'ultimo cambio, come prima
@@ -2904,10 +2968,11 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
     post.mat.uniforms.sfoca.value=RM.sfuma(70,260,camera.position.distanceTo(controlli.target));      // l'effetto «plastico» sfoca i bordi solo da lontano: da vicino si vuole vedere nitido
     for(var ci=0;ci<avvio.carico;ci++){ renderer.setRenderTarget(post.tela); renderer.render(scene,camera); }      // la misura d'avvio: la scena disegnata una o due volte in più, di nascosto (la tela si ridisegna qui sotto)
     tonoOmbre();      // il piede della curva dei toni segue la penombra dell'interno dell'800 (si veda tonoOmbre)
-    var sAd=RM.scalaAdatta.scala(); RM.scalaAdatta.inizio();
-    post.disegna(scene,camera,sAd); RM.scalaAdatta.fine();      // la scala adattiva (si veda RM.scalaAdatta): la parte della tela in cui si disegna questo fotogramma
+    var sAd=RM.scalaAdatta.scala(); if(!escluso) RM.scalaAdatta.inizio();
+    post.disegna(scene,camera,sAd); if(!escluso) RM.scalaAdatta.fine();      // la scala adattiva (si veda RM.scalaAdatta): la parte della tela in cui si disegna questo fotogramma
   } else { RM.occhio(camera,renderer.domElement.height); renderer.render(scene,camera); }
-  if(post && post.attivo && !document.hidden && grezzo<.4){      // la camera si muove piano? (spostamento in quota della distanza, al secondo)
+  if(escluso){ occhioPrima.copy(camera.position); puntoPrima.copy(controlli.target); }
+  else if(post && post.attivo && !document.hidden && grezzo<.4){      // la camera si muove piano? (spostamento in quota della distanza, al secondo)
     var dd=camera.position.distanceTo(controlli.target)||1, mv=(camera.position.distanceTo(occhioPrima)+controlli.target.distanceTo(puntoPrima))/dd/Math.max(dt,.001);
     occhioPrima.copy(camera.position); puntoPrima.copy(controlli.target);
     var lavF=(performance.now()-ora)/1000, calmoF=!volo && ora-ultimoAnno>1500 && mv<.15;

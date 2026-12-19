@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-19T12:42:12.453Z",
- "commit": "91268a9",
- "costruzione_ms": 24496,
+ "quando": "2026-12-19T13:38:20.211Z",
+ "commit": "9942558",
+ "costruzione_ms": 22874,
  "anni": {
   "235": {
    "anno": 235,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1168,
-    "strade": 683,
-    "piani": 167,
-    "acquedotti": 8,
-    "appoggio": 27,
-    "scale": 77,
-    "ingressi": 47,
+    "prepara": 1147,
+    "strade": 518,
+    "piani": 241,
+    "acquedotti": 14,
+    "appoggio": 40,
+    "scale": 97,
+    "ingressi": 45,
     "ingombri": 449,
     "facce": 180,
-    "gente": 192
+    "gente": 243
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1873485,
+    "triangoli": 1874221,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3368
+   "ms": 3511
   },
   "300": {
    "anno": 300,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1221,
-    "strade": 703,
-    "piani": 196,
-    "acquedotti": 10,
-    "appoggio": 38,
-    "scale": 93,
+    "prepara": 1445,
+    "strade": 695,
+    "piani": 157,
+    "acquedotti": 6,
+    "appoggio": 29,
+    "scale": 67,
     "ingressi": 54,
-    "ingombri": 469,
-    "facce": 178,
-    "gente": 163
+    "ingombri": 527,
+    "facce": 229,
+    "gente": 206
    },
    "dati": {
     "tappe": 59,
@@ -14453,7 +14453,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3462
+   "ms": 3884
   },
   "410": {
    "anno": 410,
@@ -18817,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 1385,
-    "strade": 617,
-    "piani": 158,
-    "acquedotti": 5,
-    "appoggio": 28,
-    "scale": 66,
-    "ingressi": 45,
-    "ingombri": 486,
-    "facce": 186,
-    "gente": 163
+    "prepara": 1477,
+    "strade": 619,
+    "piani": 144,
+    "acquedotti": 4,
+    "appoggio": 24,
+    "scale": 72,
+    "ingressi": 41,
+    "ingombri": 479,
+    "facce": 196,
+    "gente": 192
    },
    "dati": {
     "tappe": 59,
@@ -18847,7 +18847,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3539
+   "ms": 3684
   },
   "550": {
    "anno": 550,
@@ -23420,16 +23420,16 @@
     }
    },
    "tempi": {
-    "prepara": 1396,
-    "strade": 460,
-    "piani": 151,
+    "prepara": 1182,
+    "strade": 703,
+    "piani": 149,
     "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 67,
-    "ingressi": 57,
-    "ingombri": 667,
-    "facce": 198,
-    "gente": 18
+    "appoggio": 152,
+    "scale": 94,
+    "ingressi": 49,
+    "ingombri": 513,
+    "facce": 183,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -23450,7 +23450,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3595
+   "ms": 3551
   },
   "800": {
    "anno": 800,
@@ -28183,15 +28183,15 @@
     }
    },
    "tempi": {
-    "prepara": 1553,
-    "strade": 504,
-    "piani": 158,
-    "acquedotti": 5,
-    "appoggio": 23,
-    "scale": 63,
-    "ingressi": 66,
-    "ingombri": 489,
-    "facce": 189,
+    "prepara": 1486,
+    "strade": 508,
+    "piani": 159,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 64,
+    "ingressi": 61,
+    "ingombri": 542,
+    "facce": 192,
     "gente": 16
    },
    "dati": {
@@ -28213,7 +28213,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3863
+   "ms": 3844
   },
   "852": {
    "anno": 852,
@@ -33476,16 +33476,16 @@
     }
    },
    "tempi": {
-    "prepara": 1396,
-    "strade": 468,
-    "piani": 162,
-    "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 68,
-    "ingressi": 63,
-    "ingombri": 512,
-    "facce": 197,
-    "gente": 17
+    "prepara": 1291,
+    "strade": 469,
+    "piani": 152,
+    "acquedotti": 4,
+    "appoggio": 21,
+    "scale": 66,
+    "ingressi": 54,
+    "ingombri": 535,
+    "facce": 248,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -33506,12 +33506,12 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3651
+   "ms": 3604
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15096,
+  "ms": 15218,
   "errori": 0,
   "testi": []
  },

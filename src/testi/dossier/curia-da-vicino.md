@@ -686,3 +686,22 @@ Archivio portato dall'utente (trovato da un altro assistente): `src/prove/fonti-
 ### 10 ter.3 Non letto
 
 Testo di Spera pp. 130-131 e 136-138 (solo dall'indice); Podestà e Parodi 2010 (testo e fig. 2); Amici 2007; Morselli e Tortorici 1989 tavv. I-II; Bartoli 1963.
+
+## 10 quater. Spera 2012, il TESTO (19 dicembre 2026, pomeriggio, letto dalla sessione principale)
+
+Archivio portato dall'utente: `src/prove/fonti-utente/curia-spera-testo-20261219/curia-testo-integrazione/` (fuori dal repository): il PDF originale delle pp. 130-131 e 136-138 con le note, dal deposito dell'università di Tor Vergata, e un `INDICE.txt` dell'altro assistente. LETTO da me lo strato di testo del PDF (estratto con pdfminer in `src/prove/gcuria/spera-testo.txt`, fuori dal repository); le figure non sono in queste pagine. L'indice, per Podestà e Parodi 2010 e per Amici 2007, resta un rimando NON letto da noi.
+
+Che cosa dice il testo (A, letto):
+
+1. p. 130: i restauri di Bartoli e le «massicce reintegrazioni murarie» hanno «compromesso in via definitiva» la lettura delle fasi; nelle fotografie di prima dei lavori si vedono «settori murari con diversa successione di fori da ponte». Due architravi iscritti (CIL VI 41386 e 41387), trovati da Bartoli dietro la Curia, con dedica a Onorio e Teodosio II, sono «con sicurezza pertinenti a lavori eseguiti tra il 410 e il 420» e per dimensioni «si adattano bene» alle due aperture del lato di fondo.
+2. n. 67: «I vani di accesso posteriori dell'aula, con una lunghezza di 3 m»; l'architrave intero è lungo 3,56 m; il portale principale chiederebbe «oltre 4 m». Bartoli e Degrassi mettevano invece i due architravi sulla porta principale e «sull'apertura del vano posteriore». Conferma la nostra misura delle porte del retro sulla fig. 17 (2,84 m): la scelta di Bartoli contro i 4,46 m di Lanciani regge, e ora poggia su un testo letto.
+3. p. 131: Bartoli dava al dopo 410 anche l'allargamento del podio dentro l'aula; un terzo pezzo iscritto ricorda il restauro di un soffitto prezioso («camera auro fulgens»). Dentro l'aula: non riguarda la 1.0.
+4. p. 136: lo spazio dietro l'aula è il settore d'angolo sud-est del portico del Foro di Cesare, per Spera l'atrium Libertatis; «mediante l'asportazione del colonnato intermedio era stato configurato come un'ampia navata di ca. 11 x 46 m», ripavimentata a grandi riquadri di granito grigio, pavonazzetto, giallo antico, cipollino e marmo bianco, «con accesso enfatizzato dall'Argileto».
+5. pp. 137-138: gli studi più recenti danno la sistemazione all'età tetrarchica, di Diocleziano o di Massenzio; Morselli e Tortorici distinguono il muro «ritenuto dioclezianeo» che chiude il porticato verso l'Argileto dal pavimento di grandi lastre di reimpiego, e datano il pavimento e l'asportazione del colonnato «tra la fine del IV secolo e gli inizi del successivo»; Spera li lega ai lavori del 410-420 e al «rifacimento strutturale delle due aperture verso il foro di Cesare». I primi lavori dietro l'aula potrebbero essere già del dopo incendio di Carino.
+
+Che cosa ne viene per il modello:
+
+- Porte del retro di 3 m: confermate (B → A per la larghezza).
+- Dietro la Curia non c'era una tettoia stretta ma il portico del Foro di Cesare A DUE NAVATE, largo in tutto circa 11 m e lungo 46 nel tratto d'angolo, coperto dal 303 circa; verso il 400-420 la fila di mezzo è tolta e resta una navata sola. Il portico del Foro di Cesare del modello è a UNA navata, profondo 5,6 m, e finisce prima dello spigolo sud-est della Curia: la tettoia del modello (5,6 m, sette pilastri) è quindi la metà in profondità di ciò che il testo descrive. Per rifarla servono una pianta in scala del portico doppio e del suo angolo (Amici 2007, Morselli e Tortorici 1989 tavv. I-II, Vitti 2005 per il pavimento): senza, non si riporta sulla scena (le figg. 22 e 23 di Spera non hanno scala). Va col giro del Foro di Cesare, che deve diventare a due navate; fino ad allora la tettoia resta uno schema detto in scheda.
+- Data: nessuna fonte letta data gli incassi; il testo data lo SPAZIO coperto (età tetrarchica) e la sua trasformazione (fine IV-inizio V secolo, o 410-420 per Spera). La fine nel 629 resta scelta nostra.
+- Cornicione dei fianchi: il testo di Spera non ne parla. Resta aperto (1483).

@@ -2088,3 +2088,21 @@ Non a posto: la testa della via del clivo sporge di circa 1,5 m dentro l'altra s
 - Infografica «La Curia nel tempo» (tappe del 384, 593, 630): la facciata è larga come la fronte vera, con le fasce dei marmi, le mensole, il ripiano e i gradini a destra; nessuna statua; nel quadro dell'incendio il contorno della Curia di prima ha il portico. CINQUE SCRITTE ritoccate per fedeltà dalla sessione principale (elenco prima e dopo nella riserva 1501): il cartellino ora dice «fronte: 24,4 m» e la quota va da spigolo a spigolo; nel quadro «284-305» l'ultima frase dice che le statue non sono disegnate; lo stesso nella nota delle fonti, che per la Curia di prima del 283 dice «un contorno, con davanti il portico ricostruito da Fatucci (2009), che è un'ipotesi». Se le vuoi con altre parole, dille.
 - Nel 250, da vicino: le otto colonne del portico hanno base e capitello semplice (non l'ordine ionico vero); sotto la terrazza l'ombra sul muro ha l'orlo a denti, come sotto gli altri portici del modello.
 - Non a posto: marmi senza vene; cornicione dei fianchi (1483); data della tettoia e del portico dal 303 non lette; la tettoia segue il Foro, non tutta la fila di incassi (1498). Non provati da noi: telefono vero, Safari, Firefox.
+
+## 243. Scena ferma a 30 al secondo, solo con `?fermo=30` (19 dicembre 2026; riserva 1502; NON PUBBLICATO finché la sessione principale non lo decide)
+
+Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno tocca la scena da 1,8 secondi e non c'è un viaggio, una scena delle tappe, una regia, l'itinerario o la riproduzione, la città si disegna circa 30 volte al secondo (36-37 sugli schermi a 75 e 144 Hz); al primo tocco, rotella o tasto torna subito al ritmo pieno.
+
+- Sul PC fisso a 300 Hz, «massima», città ferma in vista: 10 minuti con `?fermo=30&qualita=massima` e 10 minuti con `?qualita=massima`, leggendo la temperatura dei nuclei. Atteso: col parametro più bassa.
+- Sullo stesso PC: trascinare la città, girare la rotella, premere un tasto, cambiare anno. Il primo movimento deve partire senza ritardo che si senta e restare fluido come senza parametro.
+- A scena ferma, guardare da vicino (una via con la gente, il Tevere con le barche, il fumo dei tetti) e il giro lento della vista dall'alto: dire se la gente, le barche o il giro vanno a scatti rispetto a senza parametro.
+- Sul telefono (`?fermo=30`): stesso confronto, e la batteria dopo 10 minuti con la scena ferma, col parametro e senza. Il gradino della qualità automatica (menu Strumenti) non deve scendere restando fermi.
+- Aprire una scena con «Guarda la scena» (274, 546, 846): deve girare fluida per tutta la sequenza.
+- Aprire un'infografica sopra la città (per esempio «La moneta perde l'argento»): l'animazione dell'infografica non deve cambiare.
+- Non a posto: con una scena aperta e finita la città resta a ritmo pieno finché non la si chiude; un tocco dentro un'infografica sveglia la città per mezzo secondo. Non provati da noi: schermi veri sopra i 60 Hz, telefoni veri, Safari, Firefox, temperatura, batteria.
+
+## 244. La Curia dopo il testo di Spera: scheda corretta, capitelli (19 dicembre 2026; riserva 1503)
+
+- Scheda della Curia (clic sulla Curia nel 300): i nomi degli studiosi sono ora con le sole iniziali lette (L. Spera, G. Fatucci, C. M. Amici) o col solo cognome (Boni); c'è un passo nuovo sul retro: per Spera lì c'era una navata del portico del Foro di Cesare di circa 11 metri per 46, e la tettoia del modello è circa la metà in profondità.
+- Nel 250, da vicino davanti al portico della Curia di Augusto: le otto colonne hanno un capitello ionico a schema (un abaco e due rulli ai lati). Sui telefoni no.
+- Non a posto: il retro resta uno schema finché non c'è una pianta in scala del portico doppio del Foro di Cesare (Morselli e Tortorici 1989, Amici 2007).
