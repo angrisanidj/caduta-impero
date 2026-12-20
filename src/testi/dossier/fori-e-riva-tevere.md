@@ -577,4 +577,42 @@ Carta di tutto, guardata: `src/prove/gmarcellobalbo/c3/carta-proposta.png`. Dall
 - NON LETTO: Tucci 1994-95 (studio sull'edificio dei Calderari); Coarelli 1997; i disegni di Peruzzi e Sangallo (Lanciani, figg. 192-194), che darebbero gli alzati; i frammenti 31hh e 39 della Forma Urbis in originale; Tucci pp. 234-242 a piena risoluzione.
 - NON PROVATO: collaudo, vedute, pendenze di traverso delle vie nuove, vicoli tagliati dalle vie nuove; `?fronti=tutte`.
 - DECIDE LA SESSIONE PRINCIPALE: 1 Filippo solo lato sud o intero; 2 H6 (due case, un taglio di 2,9 m) o E3 (ipotesi, nessuna casa); 3 quando fare il giro di Pompeo; 4 il muretto lungo la via di Bellona.
-- DA FAR APRIRE ALL'UTENTE: Lanciani, *Ruins and Excavations* 1897, pp. 496-499, figg. 192-194 (alzati dei Calderari).
+- DA FAR APRIRE ALL'UTENTE: Lanciani, *Ruins and Excavations* 1897, pp. 496-499, figg. 192-194 (alzati dei Calderari). FATTO da noi lo stesso giorno: il libro è libero su archive.org (15.7).
+
+### 15.7 Esito della costruzione (20 dicembre 2026, quarto giro)
+
+Letto e guardato in più, prima di costruire:
+- **Lanciani 1897**, *Ruins and Excavations*, p. 495 e fig. 194 (archive.org, `ruinsexcavations00lanc`, immagini n561-n563): il disegno di Sangallo (Barberiniano, f. 1) dà l'ALZATO dei Calderari. Sotto, archi fra semicolonne su piedistalli; sopra, una semicolonna ogni mezza campata e fra loro archi ciechi con due finestre. Lanciani chiama ancora l'edificio «Crypta Balbi» (148,50 x 44,55 m) e nota al n. 23 due pilastri con semicolonne e trabeazione di mattoni e travertino. Il disegno non ha misure: messo in scala sul passo di 7,7 m dà il primo ordine alto 13,5 m (piedistallo 2,4, colonna 9,6, trabeazione 1,5; luce 4,94, imposta 8,4, chiave 11) e il secondo 6,9 m.
+- **Quattro fotografie** su Wikimedia Commons («Ancient Roman arch – Via di Santa Maria de' Calderari», «Visit a Ghetto di roma 2008», 05 e 07): arco di mattoni fra due semicolonne di travertino, piattabanda di mattoni coi conci di travertino. Guardate, non usate in pagina.
+- **Richardson 1992**, *New Topographical Dictionary* (testo in `src/prove/gvuoti/p7/fonti/richardson/`): «Hercules Musarum», «Porticus Philippi», «Porticus Minucia Frumentaria». Fulvio Nobiliore fonda il tempio dopo la guerra di Ambracia (189 a.C.); Marcio Filippo, patrigno di Ottaviano, lo rifà nel 29 a.C. e lo chiude nel portico; il tempio pare tondo, su podio, col pronao sporgente; nel portico un colonnato solo, muro chiuso sui lati e sulla fronte, forse aperto e doppio dietro, e una fila di alberi tutto attorno; il frammento della Forma Urbis è «strano e difficile da leggere». Richardson mette la Minucia Frumentaria altrove (presso la via Lata): le fonti divergono.
+
+Che cosa è stato costruito: voce `calderari` (centro (−75,979; −8,563), ry −0,488) e voce `porticofilippo` (centro (−61,905; −8,419), 60 x 90 m invece di circa 100, perché la Crypta del modello arriva più a sud); ciglio e fascia battuta sull'orlo nord-ovest; via 23 sul bordo nuovo; via 49 più a nord di 5 m a ovest; vie 50 (Polacchi, Falegnami e Funari: E1 e H6) e 51 (G1); ripiano sotto la via di Bellona. Case spostate: 1984 di 23,8 m, 1985 di 178 m (stava dentro il portico di Filippo; ora a nord di Botteghe Oscure, a (−62,99; −29,11)). E3 e F1 non fatte.
+
+**Pompeo, dati per il giro suo**: sulla pianta del 15.4 il muro sud del portico sta a z −24,9 e il modello lo ha a −24,05; il nord a −38,4 contro −37,55; asse della Curia a −31,35. Servono 8,5 m verso nord (−0,85 in x locale) per portico, colonne, alberi, Curia e Hecatostylum; poi la via 49 può salire a z −23,95. Dipendono: il secondo cerchio di `zone`, `hecatostylum`, `PIANTE_HORTI`, i pali del velario, la casa 52 a (−87,76; −42,09).
+
+### 15.8 I Calderari sulle misure di Tucci (20 dicembre 2026, seconda stesura; vale sopra il 15.7 per altezze, campate e stato tardo)
+
+FONTE: P. L. Tucci, «Considerazioni sull'edificio di via di Santa Maria de' Calderari», pp. 95-124, figure datate 1993 (PDF dell'utente in `src/prove/fonti-utente/calderari-tucci-20261220/`, fuori dal repository). Letto da noi: pp. 95-102 e 109-118. Guardate e rimisurate: figg. 5, 21, 23, 25.
+
+**Altezze**, fig. 21 (sezione al n. 23B, 75,9 punti per metro; quota 0 il lastricato di travertino visto nel 1896), rilette da noi: cima del piedistallo 1,8 m e base della colonna fino a 2,2; capitello 7,8-8,45; pavimento del piano di sopra 10,3; arco della fronte con imposta a 4,7 e chiave a 7,3; archi di dentro con imposta a 6,1 e chiave a 8,85; colmo della volta a crociera 9,7; muro antico di sopra fino ad almeno 13,2 (demolito nel 1827, p. 112). Riscontro della scala: i 4,20 m scritti sulla figura misurano 4,16. Il profilo più alto, tratteggiato, è della casa del 1826, non dell'edificio antico.
+
+**Secondo ordine**: fig. 23, sezione di Palladio senza misure, messa in scala sui 10,3 m: chiave degli archi di sopra circa 15,2 m, volta circa 15,9. Il modello lo fa arrivare a 16,2 più il tetto. È una ricostruzione. P. 113: pilastri rettangolari di sopra, paraste molto sporgenti sopra le colonne, forse archi solo in senso perpendicolare alla fronte. P. 112, dal sopralluogo del 1896 (Mazzanti): «muro reticolato listato di mattoni di ottima costruzione».
+
+**Pianta**, fig. 5: tredici campate, quattordici pilastri; assi delle file a 0; 6,3; 14,7; 23,8 m (24,7 alla faccia esterna); passo 7,68 m sul disegno, 7,59 dalle 13 braccia di Sangallo; circa 100 m fra gli assi dei capi. Le sale e le scale rotonde dietro il muro con le nicchie sono discusse da Tucci stesso (nota 3).
+
+**Aggancio alla scena**: nove spigoli di isolati della fig. 5 contro OpenStreetMap (`c4/agg5b.py`): scarto medio 1,4 m, massimo 2,4 (Santa Maria del Pianto), 0,7 al filo ovest della campata del 23B; verso 28,6 gradi contro i 27,96 del modello. Centro della voce ora (−75,855; −8,497), 1,4 m più a est di prima. Il 23B cade nella quinta campata da ovest, la torre ai nn. 30-31 nell'ultima a est.
+
+**Data**: p. 102, «tra l'età di Domiziano e l'età degli Antonini». Nome: Coarelli pensa alla Villa Publica, Zevi alla Minucia Frumentaria; Tucci non conclude (pp. 114-116).
+
+**In piedi**: il 23B, i resti fino ai nn. 30-31; Sangallo «archi 7 in opra»; Giovannoli nel 1615 altri archi a destra del 23B e avanzi dell'ordine di sopra (p. 109); due nicchie del muro interno viste fino al 1809.
+
+| | prima stesura | ora |
+|---|---|---|
+| campate e lunghezza | 11 da 7,93 m, 90 m | 13 da 7,68 m, 100 m fra gli assi dei capi, 102 m fuori tutto |
+| primo ordine | 13,5 m | 10,3 m |
+| arco della fronte | imposta 8,4, chiave 11 | imposta 4,7, chiave 7,3 |
+| secondo ordine | 6,9 m | 5,9 m, cima a 16,2 |
+| file | due e il muro di fondo con le nicchie | fronte, seconda fila a 6,4 m, muro con nicchie a 14,7, volume dietro fino a 24,7 |
+| nell'800 | quattro campate a est | primo ordine dalla quinta alla tredicesima campata, pezzi del piano di sopra, due nicchie, muri bassi dietro |
+
+CHE COSA NON TORNA: il verso (0,7 gradi) e lo scarto di 1,4 m dell'aggancio; passo 7,68 sul disegno contro 7,59 di Sangallo; il suolo del modello scende di 4 m lungo la fronte, quindi le quote valgono al n. 23B, a ovest i piedistalli escono da terra di 40-60 cm e a est sono alti fino a 4,9 m; la luce dell'arco è 5,2 m contro circa 5; gli avanzi del crollo, la campata 6 e le quattro a ovest a terra sono scelta nostra.

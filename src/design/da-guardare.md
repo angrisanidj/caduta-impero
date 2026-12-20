@@ -2178,3 +2178,15 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Cliccando sul Foro di Cesare: la scheda dice che cosa è misurato e che cosa è ipotesi.
 - Non a posto: il lato sotto via dei Fori Imperiali è per simmetria (1539); dietro le porte delle botteghe non c'è nulla (1540); un piano solo (1510); il muro in comune coi due fori è ancora 1,5-3 m fuori posto (1511).
 - Non provati: telefono vero, Safari, Firefox, «massima».
+
+## 253. Il capo nord-ovest del circo Flaminio e le vie attorno alla Crypta di Balbo (20 dicembre 2026; riserve 1543-1548, chiuse la 1531 e la 1535)
+
+- Nel 300, dall'alto: a nord-ovest la piazza non finisce più sulla terra. Prima c'è il portico di Filippo (recinto bianco a riquadri rossi, giardino, tempio tondo), poi circa 40 m aperti, poi l'edificio a due piani di via Santa Maria de' Calderari, lungo 100 m. Sul lato corto, un ciglio di blocchi e terra battuta.
+- Nel 300, da terra davanti ai Calderari: tredici archi di mattoni fra mezze colonne di travertino, alti 10 m fino alla cornice; sopra, pilastri piatti sporgenti e archi ciechi con due finestre. Dentro, una galleria con la volta e un muro con nicchie e porte. Da dietro, il piano di sopra è di tufo con fasce di mattoni.
+- Nell'800 e nell'852: dei Calderari restano in piedi nove archi, con pezzi del piano di sopra; dietro si vedono due nicchie e muri bassi; a ovest pilastri rotti. Di Filippo restano il podio e gli alberi.
+- Nell'800, da vicino, sulla piazza: le chiazze di lastre si sfrangiano nella terra e nell'erba, senza orli a gradini.
+- La via di Bellona, dal tempio in su: rampa regolare, 8% al più (era 14). Seguire anche le due vie nuove attorno alla Crypta di Balbo: nessuna deve finire su una casa.
+- Cliccando sui due edifici nuovi: le schede dicono che cosa è misurato e che cosa è schema.
+- Non a posto: la via sotto Botteghe Oscure a ovest è ancora 5 m troppo a sud, perché il portico di Pompeo è 8,5 m fuori posto (1544); nei Calderari piedistalli mezzo sepolti a ovest e troppo alti a est (1545); dalla piazza il portico di Filippo è quasi solo un muro bianco (1546); cambio di colpo nel 700 (1547); via nuova a 70 cm dalla Crypta in un punto (1548).
+- Sul telefono: muoversi dall'alto sopra il portico di Filippo e dire se va a scatti. Nel modo telefono del banco un disegno lì costa fino a 3 millisecondi in più (1537).
+- Non provati: telefono vero, Safari, Firefox, «massima», notte.
