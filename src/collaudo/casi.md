@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 20/12/26, 13:11 (commit 01acc8d). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 20/12/26, 14:33 (commit 495117a). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -305,12 +305,12 @@ Casi per anno: 235 21, 300 21, 410 23, 550 21, 800 19, 852 20
 5. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
 6. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
 7. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 235, 300, 410, 550
-8. Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti — quanto 2 — x 45.5, z -69.6 — Fori — tutti gli anni
-9. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-10. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Area Capitolina — tutti gli anni
-11. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-12. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
-13. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 82.6, z 161.9 — Tempio di Vesta e casa delle Vestali (51 m) — tutti gli anni
+8. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+9. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Area Capitolina — tutti gli anni
+10. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+11. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
+12. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 82.6, z 161.9 — Tempio di Vesta e casa delle Vestali (51 m) — tutti gli anni
+13. Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti — quanto 1 — x 140.5, z -144.6 — Fori — tutti gli anni
 14. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
 15. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
 16. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
@@ -905,26 +905,27 @@ coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fas
 Casi per anno: 235 13, 300 13, 410 15, 550 16, 800 18, 852 20
 
 1. Domus Flavia e Tempio di Apollo Palatino — quanto 375 — x 25, z 440 — Tempio di Apollo Palatino — tutti gli anni
-2. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 250 — x 45, z -70 — Fori — tutti gli anni
+2. Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice — quanto 275 — x 70, z -85 — Fori — tutti gli anni
 3. Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva — quanto 250 — x 115, z -125 — Fori — tutti gli anni
 4. Foro di Nerva e tempio di Minerva e Case nel foro di Nerva — quanto 200 — x 110, z -70 — Fori — 852
 5. Foro di Nerva e tempio di Minerva e Tempio della Pace — quanto 200 — x 125, z -80 — Fori — tutti gli anni
 6. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
 7. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
 8. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
-9. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 15, z -65 — Fori — 235, 300, 410, 550
+9. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 150 — x 25, z -50 — Fori — 300, 410, 550
 10. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
 11. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni
 12. Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans — quanto 125 — x 460, z 285 — Meta Sudans — 410, 550, 800, 852
 13. Le comunità dei Frisoni, dei Franchi e dei Longobardi (scholae) e Mura leonine — quanto 250 — x -2380, z -880 — Mura leonine — 852
-14. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -35, z -215 — Foro di Traiano e basilica Ulpia — tutti gli anni
-15. Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
-16. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
-17. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
-18. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
-19. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
-20. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
-21. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
+14. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 75 — x 10, z -70 — Fori — 235
+15. Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia — quanto 75 — x -30, z -220 — Foro di Traiano e basilica Ulpia — tutti gli anni
+16. Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Fori (34 m) — quanto 75 — x -170, z -305 — Sepolcro di Bibulo — tutti gli anni
+17. Tempio dei Castori e Arco di Augusto — quanto 50 — x 50, z 75 — Arco di Augusto — tutti gli anni
+18. Tempio del Divo Giulio e Regia — quanto 50 — x 85, z 55 — Tempio del Divo Giulio — tutti gli anni
+19. Tempio della Pace e Basilica di Massenzio — quanto 50 — x 210, z 20 — Tempio della Pace — 410, 550, 800, 852
+20. Iseo Campense e Saepta Iulia — quanto 75 — x -550, z -730 — Obelisco Macuteo (56 m) — tutti gli anni
+21. San Pietro e Campanile di San Pietro — quanto 75 — x -2480, z -1050 — Mura leonine — 800, 852
+22. Campanile di San Pietro e Portico dei pellegrini — quanto 50 — x -2470, z -1055 — Mura leonine — 800, 852
 
 ## ingombri.portaStrada
 
@@ -1012,7 +1013,7 @@ scale con un gradino (o il piede) più di 25 cm sotto il suolo disegnato; quanto
 Casi per anno: 235 10, 300 10, 410 11, 550 11, 800 11, 852 11
 
 1. Tempio di Portuno: gradino 66 cm sotto il suolo — quanto 66 — x -368.5, z 348 — Tempio di Portuno — tutti gli anni
-2. Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo — quanto 50 — x -20.5, z -162.6 — Fori — tutti gli anni
+2. Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo — quanto 50 — x -19.8, z -163.2 — Fori — tutti gli anni
 3. Tempio di Saturno: gradino 45 cm sotto il suolo — quanto 45 — x -89.2, z -5.5 — Fori — tutti gli anni
 4. Foro di Augusto e tempio di Marte Ultore: gradino 50 cm sotto il suolo — quanto 50 — x 106.8, z -182.4 — Foro di Augusto e tempio di Marte Ultore — tutti gli anni
 5. Tempio di Giove Capitolino: gradino 50 cm sotto il suolo — quanto 50 — x -272.4, z 32.2 — Area Capitolina — tutti gli anni

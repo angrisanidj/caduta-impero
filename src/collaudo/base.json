@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-20T12:11:10.157Z",
- "commit": "01acc8d",
- "costruzione_ms": 24934,
+ "quando": "2026-12-20T13:33:07.766Z",
+ "commit": "495117a",
+ "costruzione_ms": 25001,
  "anni": {
   "235": {
    "anno": 235,
@@ -2371,8 +2371,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -3360,6 +3360,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -3368,17 +3379,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 250,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -3415,17 +3415,6 @@
        ]
       },
       {
-       "x": 15,
-       "z": -65,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 100,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "curiaantica"
-       ]
-      },
-      {
        "x": 135,
        "z": 20,
        "che": "Tempio della Pace e Tempio di Antonino e Faustina",
@@ -3437,8 +3426,19 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": 10,
+       "z": -70,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 75,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curiaantica"
+       ]
+      },
+      {
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -3560,13 +3560,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -3593,6 +3586,13 @@
        "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -3702,13 +3702,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -3735,6 +3728,13 @@
        "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1172,
-    "strade": 601,
-    "piani": 161,
-    "acquedotti": 8,
-    "appoggio": 26,
-    "scale": 61,
-    "ingressi": 43,
-    "ingombri": 449,
-    "facce": 179,
-    "gente": 199
+    "prepara": 1127,
+    "strade": 595,
+    "piani": 163,
+    "acquedotti": 9,
+    "appoggio": 27,
+    "scale": 63,
+    "ingressi": 46,
+    "ingombri": 455,
+    "facce": 186,
+    "gente": 192
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 226,
-    "triangoli": 1888003,
+    "triangoli": 1891431,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3326
+   "ms": 3316
   },
   "300": {
    "anno": 300,
@@ -9594,8 +9594,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -10574,6 +10574,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -10582,17 +10593,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 225,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -10629,10 +10629,10 @@
        ]
       },
       {
-       "x": 15,
-       "z": -65,
+       "x": 25,
+       "z": -50,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 125,
+       "quanto": 150,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -10651,8 +10651,8 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -10789,13 +10789,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -10822,6 +10815,13 @@
        "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -10931,13 +10931,6 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -10964,6 +10957,13 @@
        "che": "adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1136,
-    "strade": 618,
-    "piani": 152,
-    "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 59,
-    "ingressi": 39,
-    "ingombri": 470,
-    "facce": 174,
-    "gente": 163
+    "prepara": 1365,
+    "strade": 727,
+    "piani": 173,
+    "acquedotti": 7,
+    "appoggio": 26,
+    "scale": 66,
+    "ingressi": 42,
+    "ingombri": 582,
+    "facce": 223,
+    "gente": 179
    },
    "dati": {
     "tappe": 59,
@@ -14447,13 +14447,13 @@
    },
    "peso": {
     "disegni": 246,
-    "triangoli": 2128430,
+    "triangoli": 2131810,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3191
+   "ms": 3951
   },
   "410": {
    "anno": 410,
@@ -16842,8 +16842,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -17908,6 +17908,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -17916,17 +17927,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 225,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -17963,8 +17963,8 @@
        ]
       },
       {
-       "x": 15,
-       "z": -65,
+       "x": 25,
+       "z": -50,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
        "quanto": 150,
        "dove": "Fori",
@@ -17996,8 +17996,8 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -18145,13 +18145,6 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -18185,6 +18178,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -18287,13 +18287,6 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -18327,6 +18320,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -18817,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 1381,
-    "strade": 540,
-    "piani": 152,
-    "acquedotti": 5,
-    "appoggio": 26,
-    "scale": 101,
-    "ingressi": 43,
-    "ingombri": 603,
-    "facce": 270,
-    "gente": 270
+    "prepara": 1639,
+    "strade": 650,
+    "piani": 216,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 88,
+    "ingressi": 59,
+    "ingombri": 525,
+    "facce": 189,
+    "gente": 180
    },
    "dati": {
     "tappe": 59,
@@ -18841,13 +18841,13 @@
    },
    "peso": {
     "disegni": 284,
-    "triangoli": 2215318,
+    "triangoli": 2218688,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4065
+   "ms": 3976
   },
   "550": {
    "anno": 550,
@@ -21223,8 +21223,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -22314,6 +22314,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -22322,17 +22333,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 225,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -22380,8 +22380,8 @@
        ]
       },
       {
-       "x": 15,
-       "z": -65,
+       "x": 25,
+       "z": -50,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
        "quanto": 150,
        "dove": "Fori",
@@ -22413,8 +22413,8 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -22555,13 +22555,6 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -22588,6 +22581,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -22697,13 +22697,6 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -22730,6 +22723,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 221.1,
@@ -23420,16 +23420,16 @@
     }
    },
    "tempi": {
-    "prepara": 1299,
-    "strade": 650,
-    "piani": 164,
-    "acquedotti": 5,
-    "appoggio": 26,
-    "scale": 70,
+    "prepara": 1261,
+    "strade": 504,
+    "piani": 146,
+    "acquedotti": 4,
+    "appoggio": 20,
+    "scale": 66,
     "ingressi": 46,
-    "ingombri": 521,
-    "facce": 248,
-    "gente": 23
+    "ingombri": 497,
+    "facce": 182,
+    "gente": 11
    },
    "dati": {
     "tappe": 59,
@@ -23444,13 +23444,13 @@
    },
    "peso": {
     "disegni": 259,
-    "triangoli": 2826983,
+    "triangoli": 2830305,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3669
+   "ms": 3045
   },
   "800": {
    "anno": 800,
@@ -25826,8 +25826,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -27011,6 +27011,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -27019,17 +27030,6 @@
        "monumenti": [
         "foroaugusto",
         "foronerva"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 225,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -27110,8 +27110,8 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -27267,13 +27267,6 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -27300,6 +27293,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 82.6,
@@ -28183,15 +28183,15 @@
     }
    },
    "tempi": {
-    "prepara": 1872,
-    "strade": 548,
-    "piani": 164,
-    "acquedotti": 6,
-    "appoggio": 22,
-    "scale": 77,
-    "ingressi": 59,
-    "ingombri": 523,
-    "facce": 188,
+    "prepara": 1629,
+    "strade": 533,
+    "piani": 209,
+    "acquedotti": 13,
+    "appoggio": 37,
+    "scale": 94,
+    "ingressi": 64,
+    "ingombri": 498,
+    "facce": 189,
     "gente": 17
    },
    "dati": {
@@ -28207,13 +28207,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3063541,
+    "triangoli": 3066947,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4258
+   "ms": 4086
   },
   "852": {
    "anno": 852,
@@ -30598,8 +30598,8 @@
        "monumento": "foroaugusto"
       },
       {
-       "x": -20.5,
-       "z": -162.6,
+       "x": -19.8,
+       "z": -163.2,
        "che": "Foro di Cesare e tempio di Venere Genitrice: gradino 50 cm sotto il suolo",
        "quanto": 50,
        "dove": "Fori",
@@ -31843,6 +31843,17 @@
        ]
       },
       {
+       "x": 70,
+       "z": -85,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 275,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 115,
        "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
@@ -31862,17 +31873,6 @@
        "monumenti": [
         "scholae2",
         "leonine"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 225,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -31964,8 +31964,8 @@
        ]
       },
       {
-       "x": -35,
-       "z": -215,
+       "x": -30,
+       "z": -220,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
        "quanto": 75,
        "dove": "Foro di Traiano e basilica Ulpia",
@@ -32128,13 +32128,6 @@
        "dove": "San Pietro (446 m)"
       },
       {
-       "x": 45.5,
-       "z": -69.6,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Fori"
-      },
-      {
        "x": -297.4,
        "z": 30.6,
        "che": "Tempio di Giove Capitolino (dentro di sé): 2 punti",
@@ -32161,6 +32154,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 140.5,
+       "z": -144.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Fori"
       },
       {
        "x": 82.6,
@@ -33452,16 +33452,16 @@
     }
    },
    "tempi": {
-    "prepara": 1484,
-    "strade": 624,
-    "piani": 161,
+    "prepara": 1280,
+    "strade": 515,
+    "piani": 150,
     "acquedotti": 4,
-    "appoggio": 18,
+    "appoggio": 19,
     "scale": 62,
-    "ingressi": 55,
-    "ingombri": 488,
-    "facce": 207,
-    "gente": 17
+    "ingressi": 57,
+    "ingombri": 478,
+    "facce": 190,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -33476,18 +33476,18 @@
    },
    "peso": {
     "disegni": 264,
-    "triangoli": 3092326,
+    "triangoli": 3095744,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3953
+   "ms": 3479
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 14949,
+  "ms": 15582,
   "errori": 0,
   "testi": []
  },

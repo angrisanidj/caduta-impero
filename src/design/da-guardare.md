@@ -2190,3 +2190,15 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Non a posto: la via sotto Botteghe Oscure a ovest è ancora 5 m troppo a sud, perché il portico di Pompeo è 8,5 m fuori posto (1544); nei Calderari piedistalli mezzo sepolti a ovest e troppo alti a est (1545); dalla piazza il portico di Filippo è quasi solo un muro bianco (1546); cambio di colpo nel 700 (1547); via nuova a 70 cm dalla Crypta in un punto (1548).
 - Sul telefono: muoversi dall'alto sopra il portico di Filippo e dire se va a scatti. Nel modo telefono del banco un disegno lì costa fino a 3 millisecondi in più (1537).
 - Non provati: telefono vero, Safari, Firefox, «massima», notte.
+
+## 254. Il Foro di Cesare girato sui resti, con le botteghe e la basilica Argentaria (20 dicembre 2026; riserve 1549-1553, chiuse la 1511, la 1538 e la 1540)
+
+- Nel 235 o nel 300, dentro il portico verso il Campidoglio: le botteghe sono stanze vere, con la porta, le due fasce di conci bianchi e di mattoni e l'arco sopra. In fondo alla navata, oltre cinque gradini, la basilica Argentaria coi pilastri scuri, gli archi di mattoni e le volte.
+- Accanto al tempio, dalla piazza: i pilastri della basilica passano lungo il fianco e piegano dietro il tempio; sopra, un piano di mattoni con le finestre e il balcone.
+- Dal clivo Argentario: il dorso di mattoni con le porte, il muro curvo della latrina, e dall'alto il suo cortile scoperto col sedile.
+- Dall'alto: il foro corre parallelo alla Curia; il muro in comune col Foro di Nerva è un po' obliquo.
+- Nell'800 e nell'852: botteghe, latrina e basilica restano in piedi, coi tetti a tegole caduti e l'erba sulle terrazze.
+- Cliccando sul foro: la scheda dice che cosa è misurato e che cosa è schema.
+- Non a posto: il clivo corre in piano e fra lui e le botteghe resta terra nuda (1549); altezze tutte a schema (1550, 1551); una riga di luce al piede del muro di fondo della basilica (1551); manca il muro di Diocleziano davanti al tempio (1553).
+- Sul telefono: muoversi dall'alto sopra il foro e dire se va a scatti.
+- Non provati: telefono vero, Safari, Firefox, «massima».
