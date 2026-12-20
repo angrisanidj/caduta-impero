@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-20T13:33:07.766Z",
- "commit": "495117a",
- "costruzione_ms": 25001,
+ "quando": "2026-12-20T15:31:21.327Z",
+ "commit": "fc1350b",
+ "costruzione_ms": 25030,
  "anni": {
   "235": {
    "anno": 235,
@@ -2848,6 +2848,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -3026,15 +3035,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -509.5,
@@ -3802,7 +3802,7 @@
      ]
     },
     "gente": {
-     "n": 86,
+     "n": 85,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -5353,7 +5353,7 @@
        "dove": "Arco di Valentiniano (53 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 548.8,
        "z": -1153.7,
        "che": "fuori",
@@ -5578,11 +5578,11 @@
       },
       {
        "punti": 1,
-       "x": 564.1,
-       "z": 1108.9,
+       "x": 550.6,
+       "z": 1094.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (287 m)"
+       "dove": "Terme di Caracalla (302 m)"
       },
       {
        "punti": 1,
@@ -5594,11 +5594,11 @@
       },
       {
        "punti": 1,
-       "x": 627,
-       "z": -1227.8,
+       "x": 612.4,
+       "z": -1214,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (265 m)"
+       "dove": "Terme di Diocleziano (279 m)"
       },
       {
        "punti": 1,
@@ -5746,14 +5746,6 @@
       },
       {
        "punti": 1,
-       "x": 1282.7,
-       "z": 361.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (184 m)"
-      },
-      {
-       "punti": 1,
        "x": -847.4,
        "z": 850,
        "che": "fuori",
@@ -5766,12 +5758,12 @@
        "z": -324.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro di Pompeo (88 m)"
+       "dove": "Teatro di Pompeo (83 m)"
       },
       {
        "punti": 1,
-       "x": 1454.3,
-       "z": -1932.9,
+       "x": 1448.8,
+       "z": -1914.2,
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura Aureliane (266 m)"
@@ -5783,6 +5775,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Diocleziano (231 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1044.3,
+       "z": 432,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (167 m)"
       },
       {
        "punti": 1,
@@ -5842,8 +5842,8 @@
       },
       {
        "punti": 1,
-       "x": 2619.3,
-       "z": 104.7,
+       "x": 2603.1,
+       "z": 91.7,
        "che": "fuori",
        "quanto": 1,
        "dove": "Acquedotti"
@@ -5882,11 +5882,11 @@
       },
       {
        "punti": 1,
-       "x": 236.9,
-       "z": -459.4,
+       "x": 233.6,
+       "z": -439.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (146 m)"
+       "dove": "Terme di Costantino (164 m)"
       },
       {
        "punti": 1,
@@ -5911,14 +5911,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (50 m)"
-      },
-      {
-       "punti": 1,
-       "x": 699.7,
-       "z": 711.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Dolabella e Silano (129 m)"
       },
       {
        "punti": 1,
@@ -5978,11 +5970,11 @@
       },
       {
        "punti": 1,
-       "x": 1555.7,
-       "z": 1852.6,
+       "x": 1523.1,
+       "z": 1829,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (255 m)"
+       "dove": "Acquedotto Antoniniano (236 m)"
       },
       {
        "punti": 1,
@@ -5999,14 +5991,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Gallieno"
-      },
-      {
-       "punti": 1,
-       "x": 774.4,
-       "z": 405.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Claudio (92 m)"
       },
       {
        "punti": 1,
@@ -6098,14 +6082,6 @@
       },
       {
        "punti": 1,
-       "x": 238.6,
-       "z": -251.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (105 m)"
-      },
-      {
-       "punti": 1,
        "x": 352.8,
        "z": 819.7,
        "che": "fuori",
@@ -6154,11 +6130,11 @@
       },
       {
        "punti": 1,
-       "x": -338.6,
-       "z": 524.1,
+       "x": -330.4,
+       "z": 505.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Sublicio (92 m)"
+       "dove": "Foro Boario (83 m)"
       },
       {
        "punti": 1,
@@ -6178,11 +6154,11 @@
       },
       {
        "punti": 1,
-       "x": 357.3,
-       "z": 871.3,
+       "x": 349.1,
+       "z": 852.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (104 m)"
+       "dove": "Settizodio (84 m)"
       },
       {
        "punti": 1,
@@ -6290,11 +6266,11 @@
       },
       {
        "punti": 1,
-       "x": 1339.7,
-       "z": 385,
+       "x": 1319.3,
+       "z": 386.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (245 m)"
+       "dove": "Castra Misenatium (228 m)"
       },
       {
        "punti": 1,
@@ -6354,35 +6330,11 @@
       },
       {
        "punti": 1,
-       "x": -1492.2,
-       "z": 2271.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Monte Testaccio (719 m)"
-      },
-      {
-       "punti": 1,
-       "x": 564,
-       "z": -1167.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (329 m)"
-      },
-      {
-       "punti": 1,
        "x": 398.1,
        "z": 913.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Settizodio (163 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1433.2,
-       "z": -1857.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (271 m)"
       },
       {
        "punti": 1,
@@ -6602,8 +6554,8 @@
       },
       {
        "punti": 1,
-       "x": 1352.2,
-       "z": -353.7,
+       "x": 1332.8,
+       "z": -351.2,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Gallieno"
@@ -6674,11 +6626,11 @@
       },
       {
        "punti": 1,
-       "x": 524.3,
-       "z": -940.5,
+       "x": 512.8,
+       "z": -923.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (401 m)"
+       "dove": "Dioscuri del Quirinale (383 m)"
       },
       {
        "punti": 1,
@@ -6703,14 +6655,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro degli Scipioni (77 m)"
-      },
-      {
-       "punti": 1,
-       "x": 697.3,
-       "z": 348.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (90 m)"
       },
       {
        "punti": 1,
@@ -7167,10 +7111,66 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 668.4,
+       "z": 193.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Tito (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 513.5,
+       "z": 154.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (46 m)"
+      },
+      {
+       "punti": 1,
+       "x": 443.5,
+       "z": 302.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 614.1,
+       "z": 370.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (61 m)"
+      },
+      {
+       "punti": 1,
+       "x": 474.7,
+       "z": 316.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
+      },
+      {
+       "punti": 1,
+       "x": 517.4,
+       "z": 164.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosso del Sole (45 m)"
+      },
+      {
+       "punti": 1,
+       "x": 673.8,
+       "z": 322.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (63 m)"
       }
      ],
      "perMille": {
-      "fuori": 84,
+      "fuori": 83,
       "sotto": 0,
       "casa": 2,
       "acqua": 0
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1127,
-    "strade": 595,
-    "piani": 163,
-    "acquedotti": 9,
-    "appoggio": 27,
-    "scale": 63,
-    "ingressi": 46,
-    "ingombri": 455,
-    "facce": 186,
-    "gente": 192
+    "prepara": 1081,
+    "strade": 556,
+    "piani": 158,
+    "acquedotti": 7,
+    "appoggio": 25,
+    "scale": 57,
+    "ingressi": 43,
+    "ingombri": 458,
+    "facce": 176,
+    "gente": 195
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 226,
-    "triangoli": 1891431,
+    "triangoli": 1891545,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3316
+   "ms": 3156
   },
   "300": {
    "anno": 300,
@@ -10071,6 +10071,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -10240,15 +10249,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -509.5,
@@ -11031,7 +11031,7 @@
      ]
     },
     "gente": {
-     "n": 89,
+     "n": 88,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -11052,7 +11052,7 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 234.7,
        "z": -294.5,
        "che": "fuori",
@@ -11214,7 +11214,7 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 234.7,
        "z": -294.5,
        "che": "fuori",
@@ -12599,6 +12599,14 @@
       },
       {
        "punti": 1,
+       "x": 1931.8,
+       "z": 765.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (176 m)"
+      },
+      {
+       "punti": 1,
        "x": 423.7,
        "z": -789.5,
        "che": "fuori",
@@ -12623,11 +12631,11 @@
       },
       {
        "punti": 1,
-       "x": -1047.1,
-       "z": 311.5,
+       "x": -1027.1,
+       "z": 313,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (170 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (154 m)"
       },
       {
        "punti": 1,
@@ -12644,6 +12652,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Diocleziano (279 m)"
+      },
+      {
+       "punti": 1,
+       "x": 250.5,
+       "z": 191.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Tito"
       },
       {
        "punti": 1,
@@ -12679,6 +12695,14 @@
       },
       {
        "punti": 1,
+       "x": 236,
+       "z": -273.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (114 m)"
+      },
+      {
+       "punti": 1,
        "x": 491.2,
        "z": -1099.2,
        "che": "fuori",
@@ -12708,14 +12732,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Aurelio (387 m)"
-      },
-      {
-       "punti": 1,
-       "x": -285.3,
-       "z": 416.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -12775,11 +12791,11 @@
       },
       {
        "punti": 1,
-       "x": 849.3,
-       "z": 427.3,
+       "x": 829.7,
+       "z": 422,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (128 m)"
+       "dove": "Ludus Magnus (117 m)"
       },
       {
        "punti": 1,
@@ -12967,16 +12983,16 @@
       },
       {
        "punti": 1,
-       "x": 3044.6,
-       "z": 2562.4,
+       "x": 2704.2,
+       "z": 2315.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1798 m)"
+       "dove": "Acquedotto Antoniniano (1407 m)"
       },
       {
        "punti": 1,
-       "x": 1341.5,
-       "z": -355.1,
+       "x": 1321.4,
+       "z": -354.1,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Gallieno"
@@ -13036,14 +13052,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Aurelio (320 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1039.6,
-       "z": 455.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (190 m)"
       },
       {
        "punti": 1,
@@ -13143,11 +13151,11 @@
       },
       {
        "punti": 1,
-       "x": 247.6,
-       "z": -477.5,
+       "x": 243.3,
+       "z": -458,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (132 m)"
+       "dove": "Terme di Costantino (149 m)"
       },
       {
        "punti": 1,
@@ -13215,14 +13223,6 @@
       },
       {
        "punti": 1,
-       "x": -1583.6,
-       "z": -5251.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Milvio (421 m)"
-      },
-      {
-       "punti": 1,
        "x": 1913.4,
        "z": 760.9,
        "che": "fuori",
@@ -13263,8 +13263,8 @@
       },
       {
        "punti": 1,
-       "x": 2544.4,
-       "z": 84.2,
+       "x": 2505.2,
+       "z": 89.7,
        "che": "fuori",
        "quanto": 1,
        "dove": "Acquedotti"
@@ -13391,14 +13391,6 @@
       },
       {
        "punti": 1,
-       "x": -325.9,
-       "z": 381.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 1,
        "x": -976.2,
        "z": 316.9,
        "che": "fuori",
@@ -13431,11 +13423,11 @@
       },
       {
        "punti": 1,
-       "x": -1292.1,
-       "z": 334.5,
+       "x": -1272.5,
+       "z": 329.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (296 m)"
+       "dove": "Ponte Aurelio (287 m)"
       },
       {
        "punti": 1,
@@ -13447,11 +13439,11 @@
       },
       {
        "punti": 1,
-       "x": 1511.5,
-       "z": -2039,
+       "x": 1498.5,
+       "z": -2023.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (312 m)"
+       "dove": "Mura Aureliane (299 m)"
       },
       {
        "punti": 1,
@@ -13495,19 +13487,11 @@
       },
       {
        "punti": 1,
-       "x": -969.5,
-       "z": 980.8,
+       "x": -952.5,
+       "z": 976.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1227.9,
-       "z": 318.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mulini sul Tevere (260 m)"
+       "dove": "Ponte di Probo (103 m)"
       },
       {
        "punti": 1,
@@ -13668,14 +13652,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro di Bibulo (55 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1495.8,
-       "z": 1962.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Magazzini di Seio (540 m)"
       },
       {
        "punti": 1,
@@ -14396,6 +14372,30 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": 439.6,
+       "z": 253.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Meta Sudans"
+      },
+      {
+       "punti": 1,
+       "x": 534.9,
+       "z": 363,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (51 m)"
+      },
+      {
+       "punti": 1,
+       "x": 672.4,
+       "z": 213.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (54 m)"
       }
      ],
      "perMille": {
@@ -14404,7 +14404,7 @@
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42084
+     "figure": 42078
     },
     "dati.monumenti": {
      "n": 1,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1365,
-    "strade": 727,
-    "piani": 173,
+    "prepara": 1566,
+    "strade": 816,
+    "piani": 195,
     "acquedotti": 7,
-    "appoggio": 26,
-    "scale": 66,
-    "ingressi": 42,
-    "ingombri": 582,
-    "facce": 223,
-    "gente": 179
+    "appoggio": 30,
+    "scale": 78,
+    "ingressi": 41,
+    "ingombri": 565,
+    "facce": 181,
+    "gente": 171
    },
    "dati": {
     "tappe": 59,
@@ -14447,13 +14447,13 @@
    },
    "peso": {
     "disegni": 246,
-    "triangoli": 2131810,
+    "triangoli": 2131924,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3951
+   "ms": 3999
   },
   "410": {
    "anno": 410,
@@ -17362,6 +17362,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -17540,15 +17549,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -509.5,
@@ -18401,7 +18401,7 @@
      ]
     },
     "gente": {
-     "n": 71,
+     "n": 74,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -18452,6 +18452,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Foro di Augusto e tempio di Marte Ultore (109 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1040.7,
+       "z": 451.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (187 m)"
       },
       {
        "punti": 1,
@@ -18556,14 +18564,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (55 m)"
-      },
-      {
-       "punti": 1,
-       "x": -713.7,
-       "z": -766,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Pantheon (66 m)"
       }
      ],
      "tuttiCasi": [
@@ -18614,6 +18614,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Foro di Augusto e tempio di Marte Ultore (109 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1040.7,
+       "z": 451.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (187 m)"
       },
       {
        "punti": 1,
@@ -18793,7 +18801,7 @@
       }
      ],
      "perMille": {
-      "fuori": 69,
+      "fuori": 71,
       "sotto": 0,
       "casa": 3,
       "acqua": 0
@@ -18817,16 +18825,16 @@
     }
    },
    "tempi": {
-    "prepara": 1639,
-    "strade": 650,
-    "piani": 216,
-    "acquedotti": 7,
+    "prepara": 1734,
+    "strade": 569,
+    "piani": 158,
+    "acquedotti": 6,
     "appoggio": 24,
-    "scale": 88,
-    "ingressi": 59,
-    "ingombri": 525,
-    "facce": 189,
-    "gente": 180
+    "scale": 98,
+    "ingressi": 48,
+    "ingombri": 533,
+    "facce": 201,
+    "gente": 174
    },
    "dati": {
     "tappe": 59,
@@ -18841,13 +18849,13 @@
    },
    "peso": {
     "disegni": 284,
-    "triangoli": 2218688,
+    "triangoli": 2218802,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3976
+   "ms": 3920
   },
   "550": {
    "anno": 550,
@@ -21743,6 +21751,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -21921,15 +21938,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -2490.6,
@@ -23420,16 +23428,16 @@
     }
    },
    "tempi": {
-    "prepara": 1261,
-    "strade": 504,
-    "piani": 146,
+    "prepara": 1275,
+    "strade": 490,
+    "piani": 149,
     "acquedotti": 4,
-    "appoggio": 20,
-    "scale": 66,
-    "ingressi": 46,
-    "ingombri": 497,
-    "facce": 182,
-    "gente": 11
+    "appoggio": 22,
+    "scale": 64,
+    "ingressi": 49,
+    "ingombri": 490,
+    "facce": 179,
+    "gente": 12
    },
    "dati": {
     "tappe": 59,
@@ -23444,13 +23452,13 @@
    },
    "peso": {
     "disegni": 259,
-    "triangoli": 2830305,
+    "triangoli": 2830467,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3045
+   "ms": 3103
   },
   "800": {
    "anno": 800,
@@ -26346,6 +26354,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -26551,15 +26568,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -2490.6,
@@ -27397,11 +27405,11 @@
       },
       {
        "punti": 1,
-       "x": -842.1,
-       "z": 336.9,
+       "x": 1368.3,
+       "z": 377.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
+       "dove": "Castra Misenatium (267 m)"
       },
       {
        "punti": 1,
@@ -27559,11 +27567,11 @@
       },
       {
        "punti": 1,
-       "x": -842.1,
-       "z": 336.9,
+       "x": 1368.3,
+       "z": 377.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
+       "dove": "Castra Misenatium (267 m)"
       },
       {
        "punti": 1,
@@ -28183,16 +28191,16 @@
     }
    },
    "tempi": {
-    "prepara": 1629,
-    "strade": 533,
-    "piani": 209,
-    "acquedotti": 13,
-    "appoggio": 37,
-    "scale": 94,
-    "ingressi": 64,
-    "ingombri": 498,
-    "facce": 189,
-    "gente": 17
+    "prepara": 1587,
+    "strade": 612,
+    "piani": 164,
+    "acquedotti": 11,
+    "appoggio": 34,
+    "scale": 91,
+    "ingressi": 58,
+    "ingombri": 535,
+    "facce": 188,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -28207,13 +28215,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3066947,
+    "triangoli": 3067147,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4086
+   "ms": 4146
   },
   "852": {
    "anno": 852,
@@ -31126,6 +31134,15 @@
        "tipo": "sepolto"
       },
       {
+       "x": -923,
+       "z": -376,
+       "che": "Teatro di Pompeo: sepolto di 501 cm",
+       "quanto": 401,
+       "dove": "Teatro di Pompeo",
+       "monumento": "pompeo",
+       "tipo": "sepolto"
+      },
+      {
        "x": -869,
        "z": -751.9,
        "che": "Terme di Nerone e di Alessandro: sepolto di 450 cm",
@@ -31358,15 +31375,6 @@
        "dove": "Horti Lamiani",
        "monumento": "hortilamiani",
        "tipo": "sepolto"
-      },
-      {
-       "x": -743.7,
-       "z": -240.5,
-       "che": "Teatro di Pompeo: sospeso di 195 cm",
-       "quanto": 195,
-       "dove": "Area sacra di largo Argentina (55 m)",
-       "monumento": "pompeo",
-       "tipo": "sospeso"
       },
       {
        "x": -2490.6,
@@ -32228,7 +32236,7 @@
      ]
     },
     "gente": {
-     "n": 252,
+     "n": 253,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -32266,11 +32274,19 @@
       },
       {
        "punti": 1,
-       "x": 237.3,
-       "z": -257.9,
+       "x": -1472.4,
+       "z": 384.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (107 m)"
+       "dove": "Cantine del vino (418 m)"
+      },
+      {
+       "punti": 1,
+       "x": 238.9,
+       "z": -237.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (100 m)"
       },
       {
        "punti": 1,
@@ -32383,14 +32399,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": -2421.7,
-       "z": -1128.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -32428,11 +32436,19 @@
       },
       {
        "punti": 1,
-       "x": 237.3,
-       "z": -257.9,
+       "x": -1472.4,
+       "z": 384.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (107 m)"
+       "dove": "Cantine del vino (418 m)"
+      },
+      {
+       "punti": 1,
+       "x": 238.9,
+       "z": -237.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (100 m)"
       },
       {
        "punti": 1,
@@ -33428,7 +33444,7 @@
       }
      ],
      "perMille": {
-      "fuori": 252,
+      "fuori": 253,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -33452,16 +33468,16 @@
     }
    },
    "tempi": {
-    "prepara": 1280,
-    "strade": 515,
-    "piani": 150,
-    "acquedotti": 4,
-    "appoggio": 19,
-    "scale": 62,
-    "ingressi": 57,
-    "ingombri": 478,
-    "facce": 190,
-    "gente": 15
+    "prepara": 1562,
+    "strade": 602,
+    "piani": 157,
+    "acquedotti": 7,
+    "appoggio": 25,
+    "scale": 74,
+    "ingressi": 63,
+    "ingombri": 598,
+    "facce": 233,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -33476,18 +33492,18 @@
    },
    "peso": {
     "disegni": 264,
-    "triangoli": 3095744,
+    "triangoli": 3095872,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3479
+   "ms": 4295
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 15582,
+  "ms": 15403,
   "errori": 0,
   "testi": []
  },

@@ -2202,3 +2202,15 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Non a posto: il clivo corre in piano e fra lui e le botteghe resta terra nuda (1549); altezze tutte a schema (1550, 1551); una riga di luce al piede del muro di fondo della basilica (1551); manca il muro di Diocleziano davanti al tempio (1553).
 - Sul telefono: muoversi dall'alto sopra il foro e dire se va a scatti.
 - Non provati: telefono vero, Safari, Firefox, «massima».
+
+## 255. Il portico di Pompeo, la fronte del portico di Filippo, il muro di piazza Giudea (20 dicembre 2026; riserve 1554-1557, chiuse la 1533, la 1544 e la 1546)
+
+- Nel 300, dalla piazza del circo Flaminio verso nord: al posto del muro bianco c'è un colonnato di marmo lungo tutta la fronte, in linea con quello del portico d'Ottavia. Dietro le colonne, in ombra, il muro a riquadri rossi. Camminarci dentro: è un passaggio coperto profondo 6,4 m, come quello d'Ottavia.
+- Subito a ovest del colonnato: un muro basso di blocchi di tufo, 13 m, con una cunetta al piede. È l'unica cosa che gli scavi hanno visto lì; oltre restano circa 30 m vuoti.
+- Nel 300, dall'alto, sul portico di Pompeo: quattro file di colonne invece di due, con due viali d'alberi. La sala dove fu ucciso Cesare ora sta fuori dal portico, dietro il tempio rotondo di largo Argentina, dov'è il suo resto.
+- La via a sud del portico di Pompeo: adesso passa accosto al muro, sul suo tracciato; prima correva 5 m più a sud.
+- Nell'800 e nell'852: davanti al podio di Filippo restano basi e tronconi di colonna; del muro di tufo, pochi blocchi.
+- Cliccando su Filippo e su Pompeo: le schede dicono dove le fonti non concordano e che cosa è schema. Corretto anche un errore: Filippo era il fratellastro di Augusto, non il patrigno.
+- Non a posto: la Curia di Pompeo è un blocco liscio col tetto (1554); le colonne nel giardino di Pompeo non reggono nulla (1554); che davanti a Filippo ci fosse un colonnato e non un muro è discusso, e le altezze sono nostre (1555); dietro il muro di tufo c'è terra nuda (1556).
+- Sul telefono: muoversi dall'alto sopra il portico di Filippo: doveva andare meglio di stamattina (1537).
+- Non provati: telefono vero, Safari, Firefox, «massima», notte.

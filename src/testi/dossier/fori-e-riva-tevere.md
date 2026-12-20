@@ -616,3 +616,73 @@ FONTE: P. L. Tucci, «Considerazioni sull'edificio di via di Santa Maria de' Cal
 | nell'800 | quattro campate a est | primo ordine dalla quinta alla tredicesima campata, pezzi del piano di sopra, due nicchie, muri bassi dietro |
 
 CHE COSA NON TORNA: il verso (0,7 gradi) e lo scarto di 1,4 m dell'aggancio; passo 7,68 sul disegno contro 7,59 di Sangallo; il suolo del modello scende di 4 m lungo la fronte, quindi le quote valgono al n. 23B, a ovest i piedistalli escono da terra di 40-60 cm e a est sono alti fino a 4,9 m; la luce dell'arco è 5,2 m contro circa 5; gli avanzi del crollo, la campata 6 e le quattro a ovest a terra sono scelta nostra.
+
+## 16. Portico di Pompeo, portico di Filippo, il muro di piazza Giudea (20 dicembre 2026, quinto giro)
+
+Consegna `src/prove/consegne/consegna-pompeo-filippo-giro-unico.md`; strumenti e immagini in `src/prove/gpompeo/`. VALE SOPRA il 15.4 (chi è fuori posto a Pompeo) e il 15.1 (fronte e lunghezza di Filippo).
+
+### 16.0 Che cosa è stato letto e guardato
+- LETTO per intero: LTUR IV, voce *Porticus Philippi* (Viscogliosi, pp. 146-148) e voce *Porticus Pompei* (Gros, pp. 148-149), testo riconosciuto di archive.org. Tucci 1993, *Studi Romani* XLI, pp. 233-242, a piena risoluzione (200 punti per pollice).
+- GUARDATI: Tucci, tav. XIX (disegno di Marchetti del 20 febbraio 1890, pianta 1:200 e sezione 1:100) e tav. XIII ingrandita; Gatti 1979 fig. 1 e Lanciani, *Forma Urbis*, tav. 21, riportate sulla scena e sovrapposte ai contorni di OpenStreetMap (`g-portico-osm.png`, `l-portico-osm.png`, `g-balbo.png`, `l-giudea.png`).
+
+### 16.1 Pompeo: il portico NON è fuori posto di 8,5 m
+Seconda fonte e terza: i templi di largo Argentina e il resto della Curia in OpenStreetMap, e Lanciani. I due riporti cadono bene sui templi: tempio B a z −31,93 in OpenStreetMap, −31,8 in Gatti, −31,9 in Lanciani. Le strade di oggi disegnate da Gatti stanno 1-3 m a nord di quelle vere: tutto il suo portico va letto di altrettanto più a sud.
+
+| linea | Gatti | Lanciani | modello prima |
+|---|---|---|---|
+| muro sud, faccia esterna | −24,9 | −24,0 | −24,05 |
+| colonnato sud | −26,85 | −25,6 | |
+| colonnato nord | −35,25 | −35,7 | |
+| muro nord, faccia esterna (a tratto pieno in Lanciani, cioè visto) | −37,25 | −37,45 | −37,55 |
+| prima fila dell'Hecatostylum | −38,45 | −37,8 | −37,78 |
+| seconda fila | −39,05 | −38,3 | −38,32 |
+| muro dell'Hecatostylum | −39,7 | −38,45 | −38,9 |
+| **asse del portico** | **−31,05** | **−30,75** | **−30,8** |
+
+L'ERRORE DEL 15.4: il «muro nord a −38,4» è la prima fila dell'Hecatostylum, non il portico. Da −24,9 a −38,45 fanno proprio i 135 m del LTUR, che forse li conta allo stesso modo (non detto nella voce). Il portico è simmetrico attorno all'asse del teatro, e sta al suo posto entro 3 m. Spostarlo di 8,5 m lo avrebbe messo fuori posto.
+Che cosa si corregge: il solo muro sud, a z −24,5 (media fra −24,9 e −24,05): portico largo 130,5 m, asse a −31,03. Bastano questi 4,5 m per far salire la via 49. Hecatostylum, boschetto e muro nord restano.
+LA CURIA sì, è fuori posto: il resto dietro il tempio B (OpenStreetMap, way 1543173037) va da x −72,7 a −72,0 e da z −32,56 a −30,15. Il modello la teneva dentro l'ala est del portico, a x −76/−74,5. LTUR: «une vaste exèdre ouverte à l'extrémité de l'axe longitudinal»; in Gatti e in Lanciani è fuori dal colonnato est. Va a x da −74,3 a −72,0, con centro a z −31,35, larga 24 m.
+
+### 16.2 Filippo e Balbo: nessuno dei due è fuori posto
+Contorni del modello sopra Gatti (`g-balbo.png`): la Crypta cade entro 4 m su ogni lato (sud −15,6 contro −15,95; nord −25,1 contro −24,5). Il muro ovest e la fronte di Filippo cadono sulla linea di Gatti. Il suo lato nord è 7 m più corto: 97 m in Gatti (l'angolo a (−62,15; −14,7)), 90 nel modello. A fermarlo non era la Crypta ma la nostra via 50, che passa a z −14,5. Si allunga a 97 m e la via 50 gira più a nord, fra l'angolo e il teatro di Balbo.
+
+### 16.3 La fronte di Filippo: colonnato, con il muro dietro
+DECISO: colonnato, sulla prova di scavo.
+- Scavi del 1889-90 (Marchetti, in Tucci p. 241 e tav. XIX): sei pilastri di tufo di 1 m di lato, a 2 m l'uno dall'altro, interasse 3 m, 16 m in tutto; su due le basi di marmo ancora a posto. Stanno «sull'allineamento delle colonne» del portico d'Ottavia. Un'altra base dello stesso colonnato nel 1911 davanti a via di S. Ambrogio, cioè verso l'altro capo (Tucci, nota 51). LTUR: nel 1889 e nel 1911 «due tratti di muro con sovrapposte basi corinzie e colonne», e forse la fondazione del colonnato al n. 9 di via del Portico d'Ottavia.
+- Tucci (pp. 239-241): i basamenti «coincidono esattamente» col limite sud del portico; la Forma Urbis disegna il colonnato con un tratto continuo. Viscogliosi, dalla pianta marmorea: fronte «quasi completamente chiuso e privo di un accesso monumentale». LE FONTI DIVERGONO: in scheda.
+- QUOTE (tav. XIX): le basi a 5,10 m sotto la strada, la cunetta davanti a 5,40, la platea a 5,70. Il colonnato sta quindi 30-60 cm sopra la piazza, NON in cima al podio. Il podio (2,60 m accertati, forse 4,70; riquadri rossi su bianco) è stato visto sul lato est. Le due cose stanno insieme: navata bassa a colonne verso la piazza, e dietro il muro del podio. Questo accostamento è ricostruzione nostra.
+- Fusto: circa 78 cm, misurato da noi sulla sezione (51 punti per metro, sui 1,90 m scritti del cavo). Ordine corinzio (LTUR). Altezza non letta: si prende quella delle ali d'Ottavia, perché Tucci pensa a «un lungo colonnato uniforme».
+- Dopo il I secolo «non si conoscono le vicende»; LTUR non esclude un restauro domizianeo o severiano che rese unitarie le due fronti.
+
+### 16.4 Il vuoto fra i Calderari e Filippo (piazza Giudea)
+LETTO (Marchetti in Tucci, p. 240): «un tratto di antico muro di opera quadra in pietra tufo», ai piedi una platea di lastre di travertino e una cunetta di scolo semicircolare in blocchi di 45 x 90 cm; a 29 m dall'inizio della fogna il muro voltava ad angolo retto con un risalto di non più di 1,20 m. Nota 48: «potrebbe essere l'angolo delle fondamenta di un edificio». Nel 1906, altrove nell'area, un muraglione con blocchi di 1,60 x 0,60 x 0,60 m.
+MISURATO: in Tucci tav. XIII da l −14,1 a −12,8, a t 0,1-0,35; in Lanciani tav. 21 da (−68,4; −6,45) a (−67,4; −5,9), con la platea verso la piazza. Lungo 11,5-13 m, sulla linea della fronte di Filippo, subito a ovest del suo angolo.
+CHE EDIFICIO FOSSE non si sa: la Forma Urbis (31hh) «sembra alludere ad un altro portico» (Tucci p. 237); il LTUR lo lega forse al portico di Gneo Ottavio. ALTEZZA NON LETTA.
+Si costruisce solo il muro: 13 m, il risalto, la platea e la cunetta; altezza a schema. Restano circa 30 m senza edificio, con le case del modello dietro: lì nessuna fonte letta dà altro.
+
+### 16.5 Tabella per chi costruisce
+| che cosa | misura | certezza |
+|---|---|---|
+| Pompeo, portico | larghezza 130,5 m, centro lx −0,225; nord a −37,55, sud a −24,5 | B (± 3 m) |
+| Curia di Pompeo | lz da −20 a −22,3, centro lx −0,55, larga 24 m | A posto, C alzato |
+| via 49 a ovest | z −23,95 fra x −86,5 e −74,2 | B |
+| Filippo | 60 x 97 m, centro (−61,741; −8,728) | A fronte e ovest, B nord |
+| fronte di Filippo | 20 intercolumni di 3 m, colonne corinzie, navata di 5 m, muro a riquadri dietro | A posto e passo, C altezza e navata |
+| muro di tufo | l da −14,1 a −12,8, t 0,1-0,35 | A posto, C altezza |
+| via 50 | a nord del nuovo angolo, z circa −15,1 fra x −60 e −65 | C qui |
+
+### 16.5 bis La fronte di Filippo sulla Forma Urbis (fonti portate dall'utente durante il giro)
+GUARDATI: Carettoni 1960 tav. 29 (frammento 31, 2944 x 4527 punti, scala 0-100 m: 12,3 punti per metro); le fotografie di 31bb, 31cc, 31dd; De Stefano 2015 (*Forma Urbis* XX, 10) figg. 10, 12, 13 e 17. LETTE le schede di Stanford 31cc, 31bb e 31hh (Najbjerg). Della tavola non si usa la posizione del circo, corretta da Gatti.
+- LUNGHEZZA DELLA FRONTE, da muro esterno a muro esterno: **60,4 m**. CONSERVATI: 29 m a ovest (31hh, con l'angolo) e circa 7 m a est (31cc, attacco al portico d'Ottavia); i 24 m in mezzo sono INTEGRATI (il pezzo 31gg è perduto). 31hh sta al suo posto per l'orlo della lastra, 31cc perché attacca a 31bb; prolungate, le due linee della fronte coincidono entro 1 m. Conferma i 60 m di Gatti.
+- RISPETTO A OTTAVIA: sulla stessa tavola il portico d'Ottavia è largo circa 101 m (rapporto 0,60), contro i 117 m misurati su tre piante (riserva 1101) e circa 111 in De Stefano fig. 17. La pianta di marmo quindi sbaglia del 10-15%: i 60 m valgono con questo margine, e reggono perché i pilastri del 1889-90 stanno al capo ovest.
+- CHI DÀ ALTRO: De Stefano fig. 13 disegna Filippo largo circa 45 m, con una ventina di metri fra i due portici (figura a bassa risoluzione); i pilastri di piazza Giudea resterebbero fuori. Non seguito.
+- NAVATA DELLA FRONTE: dalla linea della fronte al muro di dentro 7,4 m su 31cc e 8,2 su 31hh; per il portico d'Ottavia, sulla stessa tavola, 7,3 m, dove i resti ne danno 6,4. Le due navate sono in linea e profonde uguali: nel modello quella di Filippo era di 5 m (nostra) e passa a 6,4.
+- FRONTE CHIUSA O APERTA: sulla tavola davanti a Filippo corre una linea continua senza punti; i punti della navata stanno contro il muro di dentro. Stanford (da LTUR) la legge come muro; aggiunge che davanti a Ottavia la stessa linea diventa il colonnato. Tucci la legge come colonnato, con le basi trovate negli scavi. Resta la scelta del 16.3 e la divergenza in scheda.
+- IL PIANO ALTO: Stanford scrive che il portico esterno stava almeno 3 m sopra il CORTILE, e cita LTUR IV p. 147. Il testo del LTUR, letto da noi, dice tre metri «tra l'interno del portico e l'area antistante», a proposito del muro dipinto verso l'intercapedine, cioè verso FUORI. Le due letture non coincidono. Il modello segue il LTUR: tutto il recinto, cortile compreso, sta sul podio.
+- OTTAVIA, non di questo giro: riserva 1557.
+
+### 16.6 Esito della costruzione (20 dicembre 2026, quinto giro)
+- POMPEO: muro sud a z −24,5 (largo 130,5 m), quattro file di colonne a 9,5 e 29,5 m dall'asse, due file sfalsate d'alberi fra le due file di ogni lato, Curia a x da −74,3 a −72,0 e z da −32,55 a −30,15. Muro nord, Hecatostylum, boschetto, `zone` e casa 52 fermi.
+- FILIPPO: 59 x 97 m, centro (−61,776; −8,747). Il metro in meno e i 40 cm verso ovest tengono i muri a 3 m da quelli del portico d'Ottavia. Fronte: diciannove colonne a passo di 3 m (venti intercolumni coi pilastri dei capi), alte quanto quelle d'Ottavia, 35 cm sopra la piazza al capo ovest e 1,2 m al capo est, perché il suolo del modello scende e il piano è uno solo; navata di 6,4 m (5 nella prima stesura; 16.5 bis); dietro, il podio a riquadri.
+- MURO DI PIAZZA GIUDEA: l da −14,1 a −12,8 circa, alto 3 m, risalto di 1,2 m a est, platea e cunetta.
+- VIE: la 49 a z −23,92 fra x −86,5 e −74,2; la 50 gira a z −15,05 attorno all'angolo di Filippo. Nessuna casa spostata.

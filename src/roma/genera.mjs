@@ -278,15 +278,16 @@ const VIE=[
      sale al più dell'8% (un ripiano in RIPIANI di js/base.js, terzo giro del 20 dicembre: prima il 14%); larga 9 m coi marciapiedi.
      49: la via sotto via delle Botteghe Oscure, a nord della Crypta di Balbo (Gatti 1979, fig. 1; Montalbano 2019, via XIX): certa fra x -58 e -34. A est il raccordo con la via Lata è
      nostro. A ovest, per non lasciarla finire nel nulla presso i templi di largo Argentina, prosegue a sud del portico di Pompeo fino alla via Tecta (40): Montalbano, via XXX, certezza
-     media; corre circa 5 m più a sud del vero (terzo giro del 20 dicembre: prima 19), perché il portico di Pompeo del modello sta 8,5 m troppo a sud; a ovest di x -88 gira attorno
+     media; corre sul suo posto (quinto giro del 20 dicembre, fascicolo 16.1: il muro sud del portico di Pompeo è rientrato di 4,5 m); a ovest di x -86 gira attorno
      alla cavea, come oggi vicolo dei Chiodaroli. Dieci case si spostano o si stringono: SPOSTA_CASE in js/citta.js
      50 e 51 (20 dicembre 2026, terzo giro; fascicolo, 15.2). 50: due vie antiche una dopo l'altra, in una voce sola perché il gomito fra le due non si spezzi: la via sotto via dei
      Polacchi, lungo il lato est della Crypta di Balbo (Montalbano 2019, via XVIII), e quella sotto via dei Falegnami e via dei Funari, fra la Crypta e il portico d'Ottavia, fino
-     alla via 23 (basolato visto nel 1894 fra x -66 e -73, Notizie degli Scavi; il resto è il tracciato della via di oggi). Larghe 5 m.
+     alla via 23 (basolato visto nel 1894 fra x -66 e -73, Notizie degli Scavi; il resto è il tracciato della via di oggi; fra x -58 e -67 passa 5-7 m più a nord, per girare
+     attorno all'angolo del portico di Filippo, allungato a 97 m: fascicolo 16.2). Larghe 5 m.
      51: la via XVII di Montalbano, dalla 50 alla via di Bellona, larga 4 m; gli ultimi 20 m a est sono raccordo nostro */
   {nome:'via di Bellona, ai piedi del Campidoglio', stretta:true, testa:[[-42.55,-1.6],[-42.55,-5.2],[-41.4,-7.4],[-38.5,-9.25],[-37.15,-11],[-38.31,-15.03],[-38.6,-16.51]], p:[[-40.1,-21.3],[-41.2,-25.3]], vie:[], coda:[[-41.59,-26.89]]},
-  {nome:'via sotto Botteghe Oscure, dalla via Tecta alla via Lata', stretta:true, testa:[[-106,-22],[-93.8,-22],[-91.2,-22.6],[-88.5,-23.45],[-74.2,-23.45],[-71.5,-24.35],[-66.3,-25.2],[-64.9,-25.5]], p:[[-58.5,-25.7],[-50.2,-25.95]], vie:[], coda:[[-46.51,-25.86],[-41.21,-26.98],[-25.32,-31.8],[-23.9,-33.9],[-21.1,-34.8]]},
-  {nome:'vie dei Polacchi e dei Falegnami, attorno alla Crypta di Balbo', larga:.25, testa:[[-48.3,-25.9],[-47.4,-24.7],[-46.9,-22.3],[-47,-20.2],[-47.7,-16.7]], p:[[-49.1,-14.6],[-55.4,-14.6]], vie:[], coda:[[-62.6,-14.35],[-65,-14.5],[-67.2,-15.8],[-70,-16.6],[-73.9,-16.75],[-76.3,-15.1],[-78.3,-13.95],[-80.2,-12.71]]},
+  {nome:'via sotto Botteghe Oscure, dalla via Tecta alla via Lata', stretta:true, testa:[[-106,-22],[-93.8,-22],[-91.2,-22.6],[-86.5,-23.92],[-74.2,-23.92],[-71.5,-24.35],[-66.3,-25.2],[-64.9,-25.5]], p:[[-58.5,-25.7],[-50.2,-25.95]], vie:[], coda:[[-46.51,-25.86],[-41.21,-26.98],[-25.32,-31.8],[-23.9,-33.9],[-21.1,-34.8]]},
+  {nome:'vie dei Polacchi e dei Falegnami, attorno alla Crypta di Balbo', larga:.25, testa:[[-48.3,-25.9],[-47.4,-24.7],[-46.9,-22.3],[-47,-20.2],[-47.7,-16.7]], p:[[-49.1,-14.6],[-55.4,-14.6]], vie:[], coda:[[-58.5,-14.75],[-60.6,-15.05],[-65,-15.1],[-67.2,-15.8],[-70,-16.6],[-73.9,-16.75],[-76.3,-15.1],[-78.3,-13.95],[-80.2,-12.71]]},
   {nome:'via fra la Crypta di Balbo e la via di Bellona', larga:.2, testa:[[-46.95,-22.5]], p:[[-42.5,-23.4],[-40.7,-23.5]], vie:[]}
 ];
 const osmStrade=JSON.parse(fs.readFileSync(qui('./grezzi/osm-strade.json'),'utf8')).elements.concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-vie.json'),'utf8')).elements.filter(w=>w.tags&&w.tags.name&&w.geometry)).concat(JSON.parse(fs.readFileSync(qui('./grezzi/osm-q23.json'),'utf8')).elements);   // query in grezzi/q2.txt, q3.txt e q23.txt (via Cassia e piazzale di Ponte Milvio, 29 novembre 2026)
