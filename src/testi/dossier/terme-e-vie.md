@@ -2660,3 +2660,10 @@ Costruzione, nessuna fonte nuova. Immagini riguardate (Read) e ritagli in `src/p
 4. **La rotonda B** (foglio 92 e tav. 22): Palladio disegna tre nicchie aperte nella rotonda con le colonne davanti e, fuori, un giro di colonne, circa cinque per nicchia, e quattro piloni con la scala a chiocciola (F); Lanciani, sulle tre absidi, una fila curva di cinque colonne sull'orlo di fuori, fra due linee sottili, e fra le absidi due piloni pieni con la scala (gli altri due fuori dal foglio) (F). Le due piante tornano nel numero e nel posto delle colonne; Lanciani non ha il giro di colonne davanti ai piloni. Sez. d: la nicchia ha la mezza cupola sulle colonne; «45½» piedi (16,2 m) la cima della mezza cupola, «36» e «35» (12,5-12,9 m) colonne con la trabeazione (P).
 5. **Il lato sud** (foglio 92): lungo la faccia sud delle sale F ed E ai due lati di B, Palladio disegna una fila di colonne (F): NON costruita (riserva 1160).
 
+## Terme di Agrippa, materiale nuovo (20 dicembre 2026; NON ancora riletto da noi)
+
+Archivio dell'assistente delle verifiche in `src/prove/fonti-utente/terme-agrippa-20261220/` (fuori dal repository: Hülsen 1910, pagine e quattro tavole; ritaglio di Lanciani; fotografie). Vale come rimando finché non si rileggono pagine e tavole.
+- La sala A di Hülsen NON è la rotonda: è il caldarium rettangolare a ovest, largo circa 17 m e lungo almeno il doppio (p. 17), con l'asse circa 3 m a nord di quello della rotonda (p. 18); sale B e C larghe 11 m (p. 22). Pianta con le lettere: tav. III, 1:1000.
+- Rotonda: diametro interno da 23,25 a 25 m secondo le fonti; proposto 24 ± 1 (il modello ha 25). Non trovati spessori, altezza conservata, quota antica.
+- DATA, cambia la scheda: per Migliorati 2015 (letto solo il riassunto) e Kontokosta 2019 i muri in piedi e la cupola a costole sono quasi tutti di una ricostruzione del IV secolo; la scheda oggi segue Platner e Ashby (età di Alessandro Severo o dopo). Funzione discussa: sala di ritrovo, frigidario o caldario.
+- Manca: Migliorati 2015, in *Campo Marzio. Nuove ricerche*, pp. 109-135, il rilievo moderno (accesso riservato).
