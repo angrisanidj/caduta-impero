@@ -2667,3 +2667,6 @@ Archivio dell'assistente delle verifiche in `src/prove/fonti-utente/terme-agripp
 - Rotonda: diametro interno da 23,25 a 25 m secondo le fonti; proposto 24 ± 1 (il modello ha 25). Non trovati spessori, altezza conservata, quota antica.
 - DATA, cambia la scheda: per Migliorati 2015 (letto solo il riassunto) e Kontokosta 2019 i muri in piedi e la cupola a costole sono quasi tutti di una ricostruzione del IV secolo; la scheda oggi segue Platner e Ashby (età di Alessandro Severo o dopo). Funzione discussa: sala di ritrovo, frigidario o caldario.
 - Manca: Migliorati 2015, in *Campo Marzio. Nuove ricerche*, pp. 109-135, il rilievo moderno (accesso riservato).
+- SPESSORE DEI MURI: si misura sulla tav. III di Hülsen (scala 1:1000 con barra; guardata dalla sessione principale: a occhio 2-3 m nei punti sottili verso le sale A e nord); da misurare nel giro delle terme, detto come disegno di Hülsen.
+- ALTEZZA: la sola strada trovata è la veduta di Giovannoli (Hülsen p. 12, fig. 3), con la cupola ancora in piedi: proporzione sul diametro di 24 m, quindi stima. Serve una sezione o un prospetto con la scala (Migliorati 2015) o un'altezza scritta.
+- QUOTA DEL PAVIMENTO ANTICO: serve un dato di scavo in metri sul mare, o una profondità sotto via dell'Arco della Ciambella. Nel modello conta poco: si può tenere la quota della piazza del Pantheon, detta in scheda.
