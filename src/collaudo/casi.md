@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 19/12/26, 17:03 (commit f9f50b0). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 20/12/26, 01:48 (commit f669570). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -302,32 +302,31 @@ Casi per anno: 235 21, 300 21, 410 23, 550 21, 800 19, 852 20
 2. Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti — quanto 6 — x 44.3, z -71.2 — Fori — tutti gli anni
 3. Tempio della Concordia (dentro di sé): 6 punti — quanto 6 — x -96, z -41 — Tempio della Concordia — tutti gli anni
 4. Colosseo (dentro di sé): 7 punti — quanto 7 — x 498, z 304.3 — Colosseo — 235, 300, 410
-5. Domus Tiberiana (dentro di sé): 5 punti — quanto 5 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 235, 300, 410, 550
-6. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — 550, 800, 852
-7. Domus Tiberiana (dentro di sé): 4 punti — quanto 4 — x 37.6, z 166.9 — Domus Tiberiana (44 m) — 800, 852
-8. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
-9. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
-10. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 235, 300, 410, 550
-11. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-12. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Area Capitolina — tutti gli anni
-13. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-14. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
-15. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
-16. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
-17. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
-18. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
-19. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — 235, 300, 410, 550
-20. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
-21. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
-22. Saepta Iulia (dentro di sé): 1 punti — quanto 1 — x -638.7, z -729 — Pantheon (57 m) — tutti gli anni
-23. Horti di Mecenate (dentro di sé): 1 punti — quanto 1 — x 1322.9, z -243.2 — Horti di Mecenate — tutti gli anni
-24. Terme di Caracalla (dentro di sé): 1 punti — quanto 1 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 800, 852
-25. hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti — quanto 1 — x 1646.5, z -223.7 — Horti Lamiani (38 m) — 235, 300, 410, 550
-26. Horti di Cesare (dentro di sé): 1 punti — quanto 1 — x -1509.1, z 1219 — Horti di Cesare — tutti gli anni
-27. Horti degli Acilii (dentro di sé): 1 punti — quanto 1 — x -443.5, z -1930.9 — Horti degli Acilii — tutti gli anni
-28. Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti — quanto 1 — x -2505.9, z -1080 — Residenze di papa Simmaco — 800, 852
-29. Necropoli del Vaticano (dentro di sé): 1 punti — quanto 1 — x -2625, z -1079.4 — San Pietro — 235, 300
-30. San Paolo fuori le mura (dentro di sé): 1 punti — quanto 1 — x -667.2, z 3755.2 — San Paolo fuori le mura — 410, 550, 800, 852
+5. Colosseo (dentro di sé): 6 punti — quanto 6 — x 498, z 304.3 — Colosseo — 550, 800, 852
+6. Horti Sallustiani (dentro di sé): 9 punti — quanto 9 — x 757.2, z -1572.6 — Horti Sallustiani — tutti gli anni
+7. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
+8. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 235, 300, 410, 550
+9. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
+10. Tempio di Giove Capitolino (dentro di sé): 2 punti — quanto 2 — x -297.4, z 30.6 — Area Capitolina — tutti gli anni
+11. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+12. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
+13. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 82.6, z 161.9 — Tempio di Vesta e casa delle Vestali (51 m) — tutti gli anni
+14. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
+15. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
+16. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
+17. adrianostatue, senza nome a (-1569.7, -1180), Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1568.6, z -1179.1 — Mausoleo di Adriano — 235, 300, 410
+18. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — 235, 300, 410, 550
+19. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852
+20. senza nome a (-744.9, 245.9), Isola Tiberina (dentro di sé): 1 punti — quanto 1 — x -742.6, z 249.1 — Isola Tiberina — 235, 300, 410, 550
+21. Saepta Iulia (dentro di sé): 1 punti — quanto 1 — x -638.7, z -729 — Pantheon (57 m) — tutti gli anni
+22. Horti di Mecenate (dentro di sé): 1 punti — quanto 1 — x 1322.9, z -243.2 — Horti di Mecenate — tutti gli anni
+23. Terme di Caracalla (dentro di sé): 1 punti — quanto 1 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 800, 852
+24. hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti — quanto 1 — x 1646.5, z -223.7 — Horti Lamiani (38 m) — 235, 300, 410, 550
+25. Horti di Cesare (dentro di sé): 1 punti — quanto 1 — x -1509.1, z 1219 — Horti di Cesare — tutti gli anni
+26. Horti degli Acilii (dentro di sé): 1 punti — quanto 1 — x -443.5, z -1930.9 — Horti degli Acilii — tutti gli anni
+27. Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti — quanto 1 — x -2505.9, z -1080 — Residenze di papa Simmaco — 800, 852
+28. Necropoli del Vaticano (dentro di sé): 1 punti — quanto 1 — x -2625, z -1079.4 — San Pietro — 235, 300
+29. San Paolo fuori le mura (dentro di sé): 1 punti — quanto 1 — x -667.2, z 3755.2 — San Paolo fuori le mura — 410, 550, 800, 852
 
 ## gente
 

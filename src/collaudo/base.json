@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-19T16:03:01.520Z",
- "commit": "f9f50b0",
- "costruzione_ms": 25521,
+ "quando": "2026-12-20T00:48:06.468Z",
+ "commit": "f669570",
+ "costruzione_ms": 23961,
  "anni": {
   "235": {
    "anno": 235,
@@ -3546,13 +3546,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -3607,6 +3600,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": -2625,
@@ -3688,13 +3688,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -3749,6 +3742,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": -2625,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1116,
-    "strade": 579,
-    "piani": 168,
-    "acquedotti": 9,
+    "prepara": 1172,
+    "strade": 519,
+    "piani": 163,
+    "acquedotti": 8,
     "appoggio": 27,
-    "scale": 62,
-    "ingressi": 46,
-    "ingombri": 461,
-    "facce": 195,
-    "gente": 202
+    "scale": 69,
+    "ingressi": 53,
+    "ingombri": 471,
+    "facce": 200,
+    "gente": 187
    },
    "dati": {
     "tappe": 59,
@@ -7224,7 +7224,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3305
+   "ms": 3288
   },
   "300": {
    "anno": 300,
@@ -10775,13 +10775,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -10836,6 +10829,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": -2625,
@@ -10917,13 +10917,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -10978,6 +10971,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": -2625,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1225,
-    "strade": 635,
-    "piani": 153,
-    "acquedotti": 6,
-    "appoggio": 26,
-    "scale": 84,
-    "ingressi": 43,
-    "ingombri": 506,
-    "facce": 198,
-    "gente": 196
+    "prepara": 1159,
+    "strade": 555,
+    "piani": 211,
+    "acquedotti": 9,
+    "appoggio": 34,
+    "scale": 70,
+    "ingressi": 42,
+    "ingombri": 484,
+    "facce": 180,
+    "gente": 154
    },
    "dati": {
     "tappe": 59,
@@ -14453,7 +14453,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3433
+   "ms": 3234
   },
   "410": {
    "anno": 410,
@@ -18138,13 +18138,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -18199,6 +18192,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 254.9,
@@ -18280,13 +18280,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -18341,6 +18334,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 254.9,
@@ -18817,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 1275,
-    "strade": 458,
-    "piani": 148,
-    "acquedotti": 5,
-    "appoggio": 25,
-    "scale": 63,
-    "ingressi": 41,
-    "ingombri": 477,
-    "facce": 182,
-    "gente": 178
+    "prepara": 1236,
+    "strade": 468,
+    "piani": 143,
+    "acquedotti": 4,
+    "appoggio": 21,
+    "scale": 67,
+    "ingressi": 47,
+    "ingombri": 502,
+    "facce": 185,
+    "gente": 154
    },
    "dati": {
     "tappe": 59,
@@ -18840,14 +18840,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 282,
-    "triangoli": 2197530,
+    "disegni": 281,
+    "triangoli": 2195048,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3261
+   "ms": 3333
   },
   "550": {
    "anno": 550,
@@ -22548,13 +22548,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -22602,6 +22595,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 254.9,
@@ -22690,13 +22690,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 5 punti",
-       "quanto": 5,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 387.4,
        "z": 1493.5,
        "che": "Terme di Caracalla (dentro di sé): 5 punti",
@@ -22744,6 +22737,13 @@
        "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 254.9,
@@ -23420,16 +23420,16 @@
     }
    },
    "tempi": {
-    "prepara": 1228,
-    "strade": 470,
-    "piani": 156,
-    "acquedotti": 4,
-    "appoggio": 21,
-    "scale": 50,
-    "ingressi": 44,
-    "ingombri": 503,
-    "facce": 204,
-    "gente": 12
+    "prepara": 1534,
+    "strade": 782,
+    "piani": 217,
+    "acquedotti": 7,
+    "appoggio": 29,
+    "scale": 121,
+    "ingressi": 140,
+    "ingombri": 732,
+    "facce": 218,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -23444,13 +23444,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2809701,
+    "triangoli": 2809761,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3092
+   "ms": 4542
   },
   "800": {
    "anno": 800,
@@ -27267,13 +27267,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -27307,6 +27300,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 387.4,
@@ -28183,15 +28183,15 @@
     }
    },
    "tempi": {
-    "prepara": 1527,
-    "strade": 576,
-    "piani": 274,
-    "acquedotti": 10,
-    "appoggio": 35,
-    "scale": 102,
-    "ingressi": 95,
-    "ingombri": 650,
-    "facce": 200,
+    "prepara": 1787,
+    "strade": 504,
+    "piani": 146,
+    "acquedotti": 5,
+    "appoggio": 25,
+    "scale": 63,
+    "ingressi": 60,
+    "ingombri": 500,
+    "facce": 185,
     "gente": 16
    },
    "dati": {
@@ -28206,14 +28206,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 274,
-    "triangoli": 3050027,
+    "disegni": 273,
+    "triangoli": 3050001,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4326
+   "ms": 4048
   },
   "852": {
    "anno": 852,
@@ -32121,13 +32121,6 @@
        "dove": "Horti Spei Veteris"
       },
       {
-       "x": 37.6,
-       "z": 166.9,
-       "che": "Domus Tiberiana (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Domus Tiberiana (44 m)"
-      },
-      {
        "x": 822.6,
        "z": -170.7,
        "che": "Terme di Traiano (dentro di sé): 4 punti",
@@ -32168,6 +32161,13 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 387.4,
@@ -33476,16 +33476,16 @@
     }
    },
    "tempi": {
-    "prepara": 1310,
-    "strade": 462,
-    "piani": 158,
-    "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 68,
-    "ingressi": 62,
-    "ingombri": 512,
-    "facce": 192,
-    "gente": 17
+    "prepara": 1549,
+    "strade": 511,
+    "piani": 166,
+    "acquedotti": 5,
+    "appoggio": 26,
+    "scale": 93,
+    "ingressi": 49,
+    "ingombri": 516,
+    "facce": 189,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -33499,19 +33499,19 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 262,
-    "triangoli": 3078776,
+    "disegni": 257,
+    "triangoli": 3045818,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3538
+   "ms": 3891
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 14628,
+  "ms": 12191,
   "errori": 0,
   "testi": []
  },

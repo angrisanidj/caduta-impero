@@ -1641,15 +1641,20 @@ var LACUS=[81,65,65,71,74,73,76,120,120,90,20,80,89,180], vasche=[];
 /* Il posto (4 dicembre 2026; l'utente: «Fai un check anche sulle fontane»; riserva 530). Prima bastava che il centro stesse a più di 11 m dalla mezzeria di una via: nelle vie
    larghe 16 m la vasca finiva sul marciapiede, e niente guardava vicoli e case vicine. Ora tutta la pianta della vasca (angoli, centro, metà dei lati, con un margine di 30 cm) sta
    fuori dal nastro delle vie e dei marciapiedi (RM.campoStrade), fuori dai vicoli disegnati (suVicolo), fuori dalla casa e dalle vicine, fuori da monumenti presenti o futuri e
-   lontana da fiume e mura. Si prova lo stesso angolo a distanze crescenti dal muro (SCOSTA_V), poi l'angolo dopo; se nessuno va, l'isolato dopo nell'ordine di prima. */
-var SCOSTA_V=[.2,.3,.42,.55], VX=.1, VZ=.07;
-function postoVasca(x,z,ry,b){ var ca=Math.cos(ry), sa=Math.sin(ry), m=.03, P=[[0,0]], a, c;
+   lontana da fiume e mura. Si prova lo stesso angolo a distanze crescenti dal muro (SCOSTA_V), poi l'angolo dopo; se nessuno va, l'isolato dopo nell'ordine di prima.
+   Niente vasche sul pendio (20 dicembre 2026, riserva 1506; l'utente, sul fianco del Campidoglio: «c'è anche una fontanella nel nulla?»). Quella vasca stava davvero all'angolo di una casa,
+   ma sul lato del monte, dove il suolo sale di 50 gradi: dall'alto si vedeva sola in mezzo al pendio. Ora sotto la pianta della vasca il suolo può variare al più di 60 cm (DISL_V): oltre,
+   la vasca, alta 80 cm, resta mezza sepolta da una parte e sospesa dall'altra. Il numero è una scelta di resa. */
+var SCOSTA_V=[.2,.3,.42,.55], VX=.1, VZ=.07, DISL_V=.06;
+function postoVasca(x,z,ry,b){ var ca=Math.cos(ry), sa=Math.sin(ry), m=.03, P=[[0,0]], a, c, hS=RM.hSuolo||RM.h, yA=1e9, yB=-1e9;
+  if(vasche.some(function(v){ return Math.hypot(v.x-x,v.z-z)<.6; })) return false;      // né addosso a un'altra vasca (due case vicine possono dare lo stesso angolo)
   for(a=-1;a<=1;a++) for(c=-1;c<=1;c++) if(a||c) P.push([a*(VX+m),c*(VZ+m)]);
   for(var k=0;k<P.length;k++){ var px=x+P[k][0]*ca+P[k][1]*sa, pz=z-P[k][0]*sa+P[k][1]*ca;
     if(RM.campoStrade){ if(RM.campoStrade(px,pz).e<.02) return false; } else if(RM.distStrade(px,pz)<1.1) return false;
     if(suVicolo(px,pz,.05)!==null || fuoriAperto(px,pz)) return false;
     if(dentroBox(b,px,pz,.02) || b.vicini.some(function(v){ return dentroBox(isolati[v],px,pz,.02); })) return false;
-    if(zonaFino(px,pz)!==9999) return false; }
+    if(zonaFino(px,pz)!==9999) return false;
+    var yS=hS(px,pz); yA=Math.min(yA,yS); yB=Math.max(yB,yS); if(yB-yA>DISL_V) return false; }
   return true; }
 LACUS.forEach(function(nl,r){ var c=isolati.filter(function(b){ return b.reg===r && b.dentro && !b.via && !(b.vuoto<.45); }).map(function(b){ return [RM.grana(Math.round(b.x*4.9)+211,Math.round(b.z*6.3)-157),b]; }).sort(function(a,b){ return a[0]-b[0]; }), quante=Math.round(nl/6), k, n=0;      // 3 dicembre 2026: non all'angolo di una casa che arriva a meno di 4,5 m dal vicino (la vasca non ci sta)
   for(k=0;k<c.length && n<quante;k++){ var b=c[k][1], ca=Math.cos(b.ry), sa=Math.sin(b.ry), angoli=[[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]], j, s, fatto=false;      // dopo i quattro angoli, la metà di ogni lato (così il numero per regione resta quello di prima)

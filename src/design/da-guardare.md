@@ -2137,3 +2137,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Con i caratteri ingranditi dal sistema: i comandi devono venire prima del testo, che si legge scorrendo. Questo ramo non l'abbiamo provato.
 - Telefono coricato e PC: nulla deve cambiare.
 - Non a posto: le scritte che si toccano dentro alcuni disegni restano (c'erano già).
+
+## 250. L'ombra che lampeggiava, i tetti al sole e la fontanella del Campidoglio (20 dicembre 2026; riserve 1506 e 1520)
+
+- Teatro di Pompeo negli anni tardi, dall'alto, col giro lento della vista, avvicinandosi e trascinando: la cima dell'edificio della scena deve restare chiara, senza lampi. Scorciatoia: `?guarda=pompeo&anno=800&dist=60`.
+- Caserma della I coorte dei vigili nell'800 (`?guarda=statiovigilum1&anno=800&dist=30`): i muri e le testate non devono lampeggiare. Lo stesso per Castra Peregrina e per le testate della cavea di Marcello, che lampeggiavano già nel 300.
+- DA GUARDARE BENE, perché cambia l'aspetto della città in età imperiale: i tetti delle insulae col cortile, che erano quasi tutti bruno scuro, ora prendono il sole come gli altri. Erano in ombra per lo stesso errore. Con `?ombra=prima` si torna a com'era, per il confronto.
+- Fianco del Campidoglio verso Bellona, 300: la fontanella sul pendio non c'è più; ora sta in piano, dall'altro lato della stessa casa.
+- Non a posto: un filo in cima ai muri del Foro di Nerva, nell'800, tremola ancora un poco (riserva 1520). Il pendio giallo del Campidoglio e i suoi colori non sono stati toccati.
+- Non provati: telefono vero, Safari, Firefox, notte.

@@ -396,7 +396,7 @@ function foroNerva(B){
   var L=12, Wd=4.2, hw=Wd/2, t=.14, a=.1, hc=.99, r=.054, ht=.2, ha=.44, H=a+hc+ht+ha, PEP=RM.col(0x948c7f), n=18, u0=-5.42, passo=.638, k;      // passo: 1,08 + 5,30 m
   B.scatola(L,a,Wd,0,0,0,P.selce);                                                                                   // il piano del foro
   [-1,1].forEach(function(q){
-    B.scatola(L+2*t,H,t,0,0,q*(hw+t/2),PEP).scatola(L,H,.02,0,0,q*(hw-.01),P.marmo);                                  // il muro di peperino e, dentro, il rivestimento di marmo
+    B.scatola(L+2*t,H,t,0,0,q*(hw+t/2),PEP).scatola(L,H,.016,0,0,q*(hw-.012),P.marmo);                               // il muro di peperino e, dentro, il rivestimento di marmo (staccato di 4 cm: a contatto, caduta la cima, le due facce si contendevano i pixel)
     B.scatola(L,ht+ha,.06,0,a+hc,q*(hw-.05),P.marmo);                                                                  // trabeazione e attico lungo il muro, fra le colonne
     B.colonne(u0,q*(hw-.13),-u0,q*(hw-.13),n,hc,r,a,P.marmo);                                                          // diciotto colonne per lato
     for(k=0;k<n;k++) B.scatola(.16,ht+ha,.17,u0+k*passo,a+hc,q*(hw-.105),P.marmo);                                    // trabeazione e attico che sporgono sopra ogni colonna
@@ -547,7 +547,7 @@ function teatroVero(B,o){
   var S=o.scena, Ls=S[0], Sd=S[1], Sh=S[2], zf=-.6;
   if(o.scenaCR) return scenaMarcello(B,o,col,Sh);      // Marcello (12 dicembre 2026, teatri passo 5): la scena di Ciancio Rossetto 2008; Pompeo e Balbo come prima
   B.scatola(Ls*.92,.15,.6,0,0,-.3,P.marmo);                                                                                             // il palco
-  B.scatola(Ls,Sh,Sd,0,0,zf-Sd/2,col).scatola(Ls+.06,.1,Sd+.06,0,Sh,zf-Sd/2,P.marmo);                                                     // l'edificio della scena
+  B.scatola(Ls,Sh,Sd,0,0,zf-Sd/2,col).scatola(Ls+.06,.112,Sd+.06,0,Sh-.012,zf-Sd/2,P.marmo);                                                    // l'edificio della scena
   var nf=o.frons||2, hf=(Sh-.2)/nf, nc=o.nc||Math.max(6,Math.round(Ls/.75));
   for(k=0;k<nf;k++){ var yf=.15+k*hf; B.colonne(-Ls/2+.25,zf+.12,Ls/2-.25,zf+.12,nc,hf*.8,Math.min(.06,hf*.05),yf).scatola(Ls-.3,hf*.12,.18,0,yf+hf*.8,zf+.08,P.marmo); }      // la fronte: colonne su più ordini
   [-1,0,1].forEach(function(q){ B.vano(q*Ls*.22,.15,zf+.01,1,0,q?.4:.55,hf*.7,true); });                                                  // le tre porte della scena
@@ -567,7 +567,7 @@ function scenaMarcello(B,o,col,Sh){
   var q=o.scenaCR, h=q.L/2, zf=q.fronte, zb=zf-q.spessore, zp=q.platea, hp=.285, k;
   var pa=q.par, hl=h+pa, nf=o.frons||2, hf=(Sh-hp-.05)/nf, hc=q.hPortico;
   B.scatola(2*hl,hp,-zf,0,0,zf/2,P.marmo).scatola(2*hl+.02,.03,.04,0,hp-.03,.01,P.marmo);                                            // il palco, e la cornice in cima alla fronte del pulpito, sul diametro
-  B.scatola(q.L,Sh,q.spessore,0,0,zf-q.spessore/2,col).scatola(q.L+.06,.1,q.spessore+.06,0,Sh,zf-q.spessore/2,P.marmo);                 // la parete della scena: una sola, rettilinea
+  B.scatola(q.L,Sh,q.spessore,0,0,zf-q.spessore/2,col).scatola(q.L+.06,.112,q.spessore+.06,0,Sh-.012,zf-q.spessore/2,P.marmo);                // la parete della scena: una sola, rettilinea
   for(k=0;k<nf;k++){ var yf=hp+k*hf; B.colonne(-h+.25,zf+.12,h-.25,zf+.12,o.nc,hf*.8,Math.min(.06,hf*.05),yf).scatola(q.L-.3,hf*.12,.18,0,yf+hf*.8,zf+.08,P.marmo); }      // la fronte: colonne su due ordini (schema)
   [-1,0,1].forEach(function(s){ B.vano(s*q.L*.22,hp,zf+.01,1,0,s?.4:.55,hf*.7,true); });                                                // le tre porte della fronte
   [-.6,-.3,0,.3,.6].forEach(function(s){ B.vano(s*h,0,zb-.01,-1,0,.4,.8,false); });                                                     // dietro, solo porte verso il portico
@@ -3101,8 +3101,8 @@ function tiberianaKrause(B,Y0,secca){
   var yV=-6.2, yU=yV+1.7, O1=[-6.47,ZN], O2=[-6.456,-7.555], O3=[-5.366,-8.974], OE=[-2.526,-10.084], NE=[-3.003,-11.305], NW=[-7,-9.803];      // yV: la quota della via nella galleria (0,90 nel mondo); yU: la cima del fornice, 17 m sopra
   prismaN([[-7,ZN],[-5.23,ZN],I2,I3,IE,NE,NW],yU,TT,P.mattone,true,[true,false,false,false,true,true,true],true,P.travertino,[-6,-8.5]);      // la parte alta: il fondo è la volta piana della galleria
   prismaN([[-7,ZN],O1,O2,O3,OE,NE,NW],yb,yU,P.mattone,false,[true,true,true,true,true,true,true]);                                   // la parte bassa, fra la via e la via Nova
-  portale([-7,ZN-.175],[XO,ZN-.175],-5.86+7,1.2,1.7,yV,yb,TT);                                                                          // l'entrata della galleria, verso sud-ovest
-  (function(){ var A=[-3.003+.931*.18,-11.305-.364*.18], Bq=[-1.94+.931*.18,-8.585-.364*.18]; portale(A,Bq,Math.hypot(-2.3-A[0],-9.507-A[1]),1.2,1.7,yV,yb,TT); })();      // l'uscita, verso nord-est
+  portale([-7,ZN-.175],[XO,ZN-.175],-5.86+7,1.2,1.7,yV,yb,TT-.01);                                                                    // l'entrata della galleria, verso sud-ovest
+  (function(){ var A=[-3.003+.931*.18,-11.305-.364*.18], Bq=[-1.94+.931*.18,-8.585-.364*.18]; portale(A,Bq,Math.hypot(-2.3-A[0],-9.507-A[1]),1.2,1.7,yV,yb,TT-.01); })();      // l'uscita, verso nord-est (TT-.01: 10 cm sotto il piano lastricato, se no le due cime si contendono i pixel)
   [-4.05,-2.55,-1.05].forEach(function(y){ [-6.62,-5.85,-5.3].forEach(function(x){ B.vano(x,y,ZN+.008,1,0,.42,.95); });      // sopra i due fornici, le aperture dei piani dell'ampliamento (schema)
     [.35,1.0,1.65,2.3].forEach(function(t){ B.vano(-3.003+1.063*t/2.92+.931*.356,y,-11.305+2.72*t/2.92-.364*.356,-.364,-.931,.42,.95); }); });
   /* ---- i fronti ad archi ---- */

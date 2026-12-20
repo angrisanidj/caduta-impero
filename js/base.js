@@ -285,6 +285,20 @@ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_f
   .replace('color *= toneMappingExposure / 0.6;','float rmT = floor( toneMappingExposure / 8.0 ); color *= ( toneMappingExposure - 8.0 * rmT ) / 0.6;')
   .replace(/color = ACESOutputMat \* color;\s*return saturate\( color \);/,'color = ACESOutputMat * color; if( rmT > 0.5 ){ float rmY = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0 ); float rmPiede = 0.03 * ( rmT / 64.0 ) * smoothstep( 0.0, 0.004, rmY ) * ( 1.0 - smoothstep( 0.012, 0.1, rmY ) ); color += rmPiede * mix( vec3( 1.0 ), clamp( max( color, 0.0 ) / max( rmY, 0.0001 ), 0.0, 3.0 ), 0.6 ); } return saturate( color );');
 RM.tonoPrima=/[?&]tono=prima/.test(location.search);
+/* Lo scostamento dell'ombra sulle facce viste da dietro (20 dicembre 2026, riserva 1506; l'utente: «il flash dell'ombra sul teatro di Pompeo», «stesso problema» sulla caserma dei vigili).
+   three sposta il punto in cui legge la mappa delle ombre lungo la normale della faccia (normalBias, 1,4 m col riquadro stretto). Una faccia a due lati vista da dietro riceve la luce dal
+   lato giusto, ma quel punto andava dalla parte opposta, sotto la faccia stessa: la faccia si faceva ombra da sola. Dove il fondo di un pezzo sta alla quota della cima del pezzo di sotto
+   (la lastra sopra la scena di Pompeo, scoperta quando lo shader toglie la cima), le due facce si contendono i pixel e col giro lento la superficie passava da luce a ombra a ogni
+   fotogramma; lo stesso sulle testate dei muri (caserme, magazzini). Qui, per i soli pixel di una faccia vista da dietro con la normale che guarda altrove, il punto si riporta dal lato di chi
+   guarda (due volte lo scostamento, con la stessa matrice delle ombre che usano i vertici). Le due condizioni insieme lasciano stare i fusti delle colonne, che hanno normali lisce, e le
+   foglie con la normale data a mano. Nessun programma, trama, triangolo o dato in più. ?ombra=prima torna a com'era, per le prove. */
+if(!/[?&]ombra=prima/.test(location.search)){
+  THREE.ShaderChunk.shadowmap_pars_fragment=THREE.ShaderChunk.shadowmap_pars_fragment.replace('uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];',
+    ['uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];','#if defined( DOUBLE_SIDED ) && ! defined( FLAT_SHADED )','uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];','#endif'].join(String.fromCharCode(10)));
+  THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin
+    .replace('directionalLightShadow = directionalLightShadows[ i ];',['directionalLightShadow = directionalLightShadows[ i ];','vec4 rmOmbra = vDirectionalShadowCoord[ i ];','#if defined( DOUBLE_SIDED ) && ! defined( FLAT_SHADED )',
+      'if( ! gl_FrontFacing && dot( vNormal, vViewPosition ) < 0.0 ) rmOmbra -= directionalShadowMatrix[ i ] * vec4( inverseTransformDirection( normalize( vNormal ), viewMatrix ) * ( 2.0 * directionalLightShadow.shadowNormalBias ), 0.0 );','#endif'].join(String.fromCharCode(10)))
+    .replace('directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )','directionalLightShadow.shadowRadius, rmOmbra )'); }
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
 contenitore.appendChild(renderer.domElement);
 /* Contesto grafico perso (14 dicembre 2026; l'utente, al PC, a tutto schermo e a qualità «massima», andando avanti e indietro con gli anni: «la scena diventa nera»).
