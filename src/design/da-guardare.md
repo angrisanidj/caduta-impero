@@ -2138,6 +2138,17 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Telefono coricato e PC: nulla deve cambiare.
 - Non a posto: le scritte che si toccano dentro alcuni disegni restano (c'erano già).
 
+## 249. Il Foro di Cesare dietro la Curia (20 dicembre 2026; riserve 1508-1513)
+
+- Dal Foro di Cesare verso la Curia, nel 250: il portico arriva al muro della Curia, con una fila di colonne nel mezzo e un colonnato aperto verso l'Argileto; tre gradini bassi verso la piazza.
+- Nel 300: verso l'Argileto c'è un muro coi passaggi; le colonne verso la piazza sono di un marmo verdastro, le ultime tre grigie. La tettoia su pilastri non c'è più.
+- Nel 420, scendendo dentro la sala: una navata sola, il pavimento a riquadri di marmi con due tondi, in fondo le due porte della Curia fra due pilastri.
+- Nel 640 e nell'852: la parte contro la Curia è scoperta e l'abside di Sant'Adriano è libera.
+- Dall'Argileto: otto gradini salgono al passaggio accanto alla Curia.
+- Cliccando si aprono la scheda del Foro di Cesare e quella della Curia, coi paragrafi nuovi.
+- Non a posto: i due lati lunghi hanno ancora una navata sola (1509); il portico è a un piano e non a due (1510); due passaggi danno contro il muro del Foro di Nerva (1511); la falda di raccordo contro la Curia è senza righe di tegole (1512).
+- Non provati: telefono vero, Safari, Firefox, notte, «massima».
+
 ## 250. L'ombra che lampeggiava, i tetti al sole e la fontanella del Campidoglio (20 dicembre 2026; riserve 1506 e 1520)
 
 - Teatro di Pompeo negli anni tardi, dall'alto, col giro lento della vista, avvicinandosi e trascinando: la cima dell'edificio della scena deve restare chiara, senza lampi. Scorciatoia: `?guarda=pompeo&anno=800&dist=60`.

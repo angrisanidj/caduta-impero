@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-20T00:48:06.468Z",
- "commit": "f669570",
- "costruzione_ms": 23961,
+ "quando": "2026-12-20T01:55:42.782Z",
+ "commit": "a286b3f",
+ "costruzione_ms": 23350,
  "anni": {
   "235": {
    "anno": 235,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1172,
-    "strade": 519,
-    "piani": 163,
-    "acquedotti": 8,
+    "prepara": 1094,
+    "strade": 666,
+    "piani": 179,
+    "acquedotti": 7,
     "appoggio": 27,
-    "scale": 69,
-    "ingressi": 53,
-    "ingombri": 471,
-    "facce": 200,
-    "gente": 187
+    "scale": 65,
+    "ingressi": 52,
+    "ingombri": 449,
+    "facce": 188,
+    "gente": 168
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1874221,
+    "triangoli": 1875129,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3288
+   "ms": 3295
   },
   "300": {
    "anno": 300,
@@ -10632,7 +10632,7 @@
        "x": 20,
        "z": -55,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 125,
+       "quanto": 150,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1159,
-    "strade": 555,
-    "piani": 211,
+    "prepara": 1128,
+    "strade": 498,
+    "piani": 197,
     "acquedotti": 9,
-    "appoggio": 34,
-    "scale": 70,
-    "ingressi": 42,
-    "ingombri": 484,
-    "facce": 180,
-    "gente": 154
+    "appoggio": 39,
+    "scale": 69,
+    "ingressi": 45,
+    "ingombri": 532,
+    "facce": 185,
+    "gente": 172
    },
    "dati": {
     "tappe": 59,
@@ -14447,13 +14447,13 @@
    },
    "peso": {
     "disegni": 244,
-    "triangoli": 2111714,
+    "triangoli": 2111616,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3234
+   "ms": 3225
   },
   "410": {
    "anno": 410,
@@ -17963,6 +17963,17 @@
        ]
       },
       {
+       "x": 20,
+       "z": -55,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 150,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curia"
+       ]
+      },
+      {
        "x": 460,
        "z": 285,
        "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
@@ -17971,17 +17982,6 @@
        "monumenti": [
         "metasudans",
         "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "curia"
        ]
       },
       {
@@ -18817,16 +18817,16 @@
     }
    },
    "tempi": {
-    "prepara": 1236,
-    "strade": 468,
-    "piani": 143,
+    "prepara": 1287,
+    "strade": 476,
+    "piani": 147,
     "acquedotti": 4,
-    "appoggio": 21,
-    "scale": 67,
+    "appoggio": 22,
+    "scale": 72,
     "ingressi": 47,
-    "ingombri": 502,
+    "ingombri": 508,
     "facce": 185,
-    "gente": 154
+    "gente": 145
    },
    "dati": {
     "tappe": 59,
@@ -18841,13 +18841,13 @@
    },
    "peso": {
     "disegni": 281,
-    "triangoli": 2195048,
+    "triangoli": 2194682,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3333
+   "ms": 3296
   },
   "550": {
    "anno": 550,
@@ -22380,6 +22380,17 @@
        ]
       },
       {
+       "x": 20,
+       "z": -55,
+       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
+       "quanto": 150,
+       "dove": "Fori",
+       "monumenti": [
+        "forocesare",
+        "curia"
+       ]
+      },
+      {
        "x": 460,
        "z": 285,
        "che": "Meta Sudans e metasudansvasca, senza nome a (456, 278), Meta Sudans",
@@ -22388,17 +22399,6 @@
        "monumenti": [
         "metasudans",
         "metasudansvasca, senza nome a (456, 278), Meta Sudans"
-       ]
-      },
-      {
-       "x": 20,
-       "z": -55,
-       "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 125,
-       "dove": "Fori",
-       "monumenti": [
-        "forocesare",
-        "curia"
        ]
       },
       {
@@ -23420,16 +23420,16 @@
     }
    },
    "tempi": {
-    "prepara": 1534,
-    "strade": 782,
-    "piani": 217,
-    "acquedotti": 7,
-    "appoggio": 29,
-    "scale": 121,
-    "ingressi": 140,
-    "ingombri": 732,
-    "facce": 218,
-    "gente": 15
+    "prepara": 1751,
+    "strade": 768,
+    "piani": 177,
+    "acquedotti": 6,
+    "appoggio": 24,
+    "scale": 106,
+    "ingressi": 73,
+    "ingombri": 597,
+    "facce": 183,
+    "gente": 13
    },
    "dati": {
     "tappe": 59,
@@ -23444,13 +23444,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2809761,
+    "triangoli": 2809383,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4542
+   "ms": 4114
   },
   "800": {
    "anno": 800,
@@ -28183,16 +28183,16 @@
     }
    },
    "tempi": {
-    "prepara": 1787,
-    "strade": 504,
-    "piani": 146,
+    "prepara": 2015,
+    "strade": 559,
+    "piani": 153,
     "acquedotti": 5,
-    "appoggio": 25,
-    "scale": 63,
-    "ingressi": 60,
-    "ingombri": 500,
-    "facce": 185,
-    "gente": 16
+    "appoggio": 38,
+    "scale": 80,
+    "ingressi": 49,
+    "ingombri": 572,
+    "facce": 203,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -28207,13 +28207,13 @@
    },
    "peso": {
     "disegni": 273,
-    "triangoli": 3050001,
+    "triangoli": 3049406,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4048
+   "ms": 4673
   },
   "852": {
    "anno": 852,
@@ -33476,15 +33476,15 @@
     }
    },
    "tempi": {
-    "prepara": 1549,
-    "strade": 511,
-    "piani": 166,
-    "acquedotti": 5,
-    "appoggio": 26,
-    "scale": 93,
-    "ingressi": 49,
-    "ingombri": 516,
-    "facce": 189,
+    "prepara": 1608,
+    "strade": 496,
+    "piani": 188,
+    "acquedotti": 8,
+    "appoggio": 41,
+    "scale": 88,
+    "ingressi": 79,
+    "ingombri": 513,
+    "facce": 197,
     "gente": 13
    },
    "dati": {
@@ -33500,18 +33500,18 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 3045818,
+    "triangoli": 3045235,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3891
+   "ms": 4060
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12191,
+  "ms": 12859,
   "errori": 0,
   "testi": []
  },

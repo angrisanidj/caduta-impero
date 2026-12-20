@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 20/12/26, 01:48 (commit f669570). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 20/12/26, 02:55 (commit a286b3f). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -900,7 +900,7 @@ Casi per anno: 235 13, 300 13, 410 15, 550 16, 800 18, 852 20
 6. Tempio della Concordia e Tempio di Vespasiano e Tito — quanto 175 — x -95, z -30 — Fori — tutti gli anni
 7. Tempio della Pace e Santi Cosma e Damiano — quanto 175 — x 155, z 35 — Santi Cosma e Damiano — 550, 800, 852
 8. Mercati di Traiano e Foro di Traiano e basilica Ulpia — quanto 200 — x 15, z -340 — Mercati di Traiano — tutti gli anni
-9. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 125 — x 20, z -55 — Fori — 300, 410, 550
+9. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 150 — x 20, z -55 — Fori — 300, 410, 550
 10. Foro di Cesare e tempio di Venere Genitrice e Curia — quanto 100 — x 15, z -65 — Fori — 235
 11. Regia e regiacasa, senza nome a (97.9, 57.3), Regia — quanto 100 — x 90, z 55 — Regia — 800, 852
 12. Tempio della Pace e Tempio di Antonino e Faustina — quanto 100 — x 135, z 20 — Tempio di Antonino e Faustina — tutti gli anni

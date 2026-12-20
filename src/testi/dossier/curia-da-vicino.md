@@ -729,3 +729,23 @@ Che cosa mostrano le tavole (misure nostre sulle immagini; scala grafica 0-10 m:
 Che cosa NON danno: la fila di colonne di mezzo della fase a due navate (per il 235 e il 300), gli interassi, nessuna quota di copertura, nessuna data. L'indice dell'altro assistente avverte giusto: è la fase tarda, non un rilievo delle due navate.
 
 Confronto col modello: `forocesare` ha `ry` .672 e la Curia −.867, cioè 88° fra i due: il verso c'è già. Il portico del modello è a una navata di 5,6 m; il vero era largo circa 11,5 m fra muro e ciglio. Quindi si può costruire, nel giro del Foro di Cesare: (1) il lato corto di sud-est largo 11,5 m, con la gradinata verso la piazza e il muro esterno 4 m dentro il filo della Curia; (2) dalla sistemazione tarda (anno da scegliere fra età tetrarchica e 410-420, detto in scheda) una navata sola col pavimento a riquadri a schema; (3) prima, una fila di colonne di mezzo sull'asse come IPOTESI detta in scheda, perché il suo posto non è letto; (4) la tettoia di `retroCuria` sparisce: il retro della Curia dà sul capo del portico. Resta senza fonte l'altezza.
+
+## 10 sexies. Maisto e Pinna Caboni 2010: i portici del Foro di Cesare; e le misure fini della tavola (20 dicembre 2026, giro del lato dietro la Curia)
+
+Fonte letta da noi (testo dal PDF, 63 pagine; pagina PDF n = p. 417+n): M. Maisto, B. Pinna Caboni, «I portici del Foro di Cesare: considerazioni preliminari sulle fasi originarie della decorazione architettonica», *Scienze dell'Antichità* 16, 2010, pp. 419-454. Copia fuori dal repository in `src/prove/fonti-utente/fonti-archeologiche-20261219/`. Le figure NON sono state misurate.
+
+| Pagina | Che cosa dice | Nel modello |
+|---|---|---|
+| 419-420 (n. 5) | il crollo trovato nell'area meridionale è quello dell'ultima fase; abbandono e interramento già nel VI secolo, spoliazione all'inizio del IX (rimando a Santangeli Valenzani 2001, non letto) | coerente con gli stati che c'erano (537, 800): non toccati |
+| 424-425 | con l'ampliamento di Ottaviano la piazza si allunga di oltre 20 m verso l'Argileto; il braccio corto sud-orientale è come i laterali, SALVO la fronte verso l'Argileto, un colonnato tuscanico aperto: intercolumnio 1,91 m, colonne circa 6,50 m, imoscapo circa 88 cm | fase 0 (fino al 299): colonnato aperto; numeri e passo del modello (3 m), non questi |
+| 424 n. 13; 448 (scheda 2) | basi e impronte inglobate nel muro tardo «dioclezianeo», «di età tetrarchica» | muro dal 300, con la Curia di Diocleziano |
+| 431 (scheda 6) | colonnato verso la piazza: intercolumnio 2,00 m, imoscapo 76,4 cm, quindi passo circa 2,76 m; colonne circa 6,50 m | passo 3,00 m, colonne di 9 m: proporzioni degli altri lati del modello |
+| 431 n. 27 | fusti in crollo di giallo antico, cipollino e granito, attribuiti al restauro tetrarchico, di due grandezze | dal 300 cipollino, gli ultimi tre di granito (i posti sono quelli disegnati nella tavola; il resto a schema) |
+| 432, 437 | due ordini, circa 14 m; con le coperture circa 17 m; il secondo ordine è incerto | un ordine solo, 13,7 m: NON corretto (riserva 1510), detto in scheda |
+| 433-434 | ordine MEDIANO al centro dei tre lati, sia nella fase di Cesare sia nell'ampliamento; porticus duplex larga circa 13,50 m; impronte di 130 cm, intercolumnio 4,00 m, imoscapo 90 cm, travi di legno; elevato «non documentato con certezza» | fila di mezzo al centro, 13 colonne, passo 4,9 m, diametro 90 cm, trave di legno: il POSTO non è più un'ipotesi, l'altezza sì |
+
+Quindi il punto (3) del 10 quinquies è SUPERATO: la fila di mezzo sull'asse è letta.
+
+Misure fini dalla tavola della ricostruzione (nostre, 10,4 punti per metro, errore 0,3-0,5 m; metri dal muro della Curia): colonne verso la piazza in UNA fila a passo 2,8 m; muro esterno con tre passaggi larghi 3,8, 5,0 e 3,9 m, coi centri a 21,9, 38,8 e 55,1 m, e lesene verso l'interno; nella fascia contro la Curia un tratto di muro tratteggiato (da 0 a 6 m) e un vuoto fino a 12,3 m; due pilastri quadrati di circa 1 m ai due capi della sala (a 13,4 e 63,1 m); nella fascia la fila di mezzo del portico lungo; gradini su TRE lati della piazza; dalle colonne alla faccia interna del muro 11,5 m. Riquadri: nove per fila, tondi di 2,5 m nella fila di mezzo ai due lati del riquadro centrale di pavonazzetto.
+
+Che cosa resta senza fonte: altezza dei passaggi, quota della sala sull'Argileto, quali fusti fossero di quale marmo, anno della navata unica (tre datazioni, 10 quater). Cercati e non trovati: Morselli e Tortorici 1989 tavv. I-II, Amici 2007.
