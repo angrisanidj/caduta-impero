@@ -176,9 +176,11 @@ function basilicaUlpia(B){
    sulla falda un'ombra radente a dente di sega). Il lato senza muro (+z) ha una seconda fila di colonne verso l'esterno, su cui poggia la falda: è uno schema. */
 /* porte.capo (20 dicembre 2026, lato corto del foro di Cesare verso l'Argileto): {m, su, tinta}: il lato +z è profondo m invece di 0,65 (stessa gronda e stessa cima, falda più dolce), le sue
    due file di colonne poggiano su un piano più alto di su, e tinta(B, dal vertice, y del piede, altezza) ricolora la fila verso la piazza. Senza l'opzione la funzione è identica */
+/* porte.lati (20 dicembre 2026, lati lunghi del foro di Cesare): [profondità del lato -x, profondità del lato +x] al posto di 0,65; stessa gronda e stessa cima, falda più dolce; le colonne di
+   tutti i lati poggiano sul piano più alto di su (capo.su). Il pavimento rialzato, i gradini e la fila di mezzo li disegna chi chiama. Senza l'opzione la funzione è identica */
 function portico(B,w,d,x,y,z,h,suolo,porte){
-  var capo=porte&&porte.capo, su=capo&&capo.su||0;
-  var m=.65, a=y+.1, he=h*.18, hc=h-he, r=hc/20, ia=r*6.5, X0=x-w/2+m, X1=x+w/2-m, Z0=z-d/2+m, Z1=z+d/2-(capo?capo.m:m), ya=a+h, yo=a+h+.17, k;
+  var capo=porte&&porte.capo, su=capo&&capo.su||0, la=porte&&porte.lati, sl=la?su:0;
+  var m=.65, a=y+.1, he=h*.18, hc=h-he, r=hc/20, ia=r*6.5, X0=x-w/2+(la?la[0]:m), X1=x+w/2-(la?la[1]:m), Z0=z-d/2+m, Z1=z+d/2-(capo?capo.m:m), ya=a+h, yo=a+h+.17, k;
   function quante(L){ return Math.max(3,Math.round(L/ia)+1); }
   var nx=quante(X1-X0), nz=quante(Z1-Z0), sz=(Z1-Z0)/(nz-1);
   B.scatola(w,.1,d,x,y,z,suolo||P.selce);
@@ -197,14 +199,14 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
      taglio.colonne (20 dicembre 2026): sul lato -x finiscono a z solo il muro e la falda; le colonne e l'architrave vanno fino all'angolo. Senza l'opzione la funzione è identica */
   var tg=porte&&porte.taglio, sx=(X1-X0)/(nx-1), o1=0, oE=0, nK=nz-2;
   if(tg){ while(X0+o1*sx<tg.x) o1++; if(!tg.colonne){ nK=0; while(nK<nz-2&&Z0+sz*(nK+1)<=tg.z-.02) nK++; } }
-  B.colonne(X0,Z0,X1,Z0,nx,hc,r,a); id[0]=B.ultimaFila;
+  B.colonne(X0,Z0,X1,Z0,nx,hc-sl,r,a+sl); id[0]=B.ultimaFila;
   if(varco||ali){ B.geo=function(g,c){ g.computeBoundingBox(); var bx=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return (varco&&bx>varco[0]&&bx<varco[1])||(ali&&bx>X0+.05&&bx<X1-.05)?this:RM.Costruttore.prototype.geo.call(this,g,c); }; }      // le colonne della fila del lato +z (e i loro rocchi) che cadono nel varco; con porte.ali tutte salvo le due d'angolo
   function tolte(x0,z0,x1,z1,n,hh,o){      // porte.taglio: la fila senza le prime o colonne; i numeri delle colonne che restano tornano quelli della fila intera (rocchi a terra compresi)
     var k=B.fil.length; B.colonne(x0+(x1-x0)*o/(n-1),z0+(z1-z0)*o/(n-1),x1,z1,n-o,hh-su,r,a+su); var f=B.ultimaFila;
     for(;k<B.fil.length;k++){ var v=B.fil[k]; if(v>f&&v<f+1000) B.fil[k]=v+o; else if(v<-f&&v>-f-1000) B.fil[k]=v-o; } return f; }
   if(tg){ var kT0=B.fil.length; id[1]=tolte(X0,Z1,X1,Z1,nx,hc,o1); if(capo&&capo.tinta) capo.tinta(B,kT0,a+su,hc-su,r); } else { B.colonne(X0,Z1,X1,Z1,nx,hc,r,a); id[1]=B.ultimaFila; }
   if(varco||ali) delete B.geo;
-  B.colonne(X0,Z0+sz,X0,tg?Z0+sz*nK:Z1-sz,nK,hc,r,a); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc,r,a); id[3]=B.ultimaFila;
+  B.colonne(X0,Z0+sz,X0,tg?Z0+sz*nK:Z1-sz,nK,hc-sl,r,a+sl); id[2]=B.ultimaFila; B.colonne(X1,Z0+sz,X1,Z1-sz,nz-2,hc-sl,r,a+sl); id[3]=B.ultimaFila;
   /* porte.fronte (12 dicembre 2026, portico d'Ottavia): il lato +z chiuso da un muro invece della fila esterna, a tratti [[x0,x1]…] (fra un tratto e l'altro l'ingresso, che disegna chi chiama);
      il numero della fila che non si fa resta preso, perché le file che vengono dopo (anche quelle di chi chiama) tengano i loro numeri e nella rovina manchino le stesse colonne */
   if(fronte){ fronte.forEach(function(s){ B.scatola(s[1]-s[0],h+.27,.14,x+(s[0]+s[1])/2,y,z+d/2,P.tufo); }); if(nE>=3) B.nFile++; }
@@ -395,20 +397,34 @@ function aliOttavia(B){
    temple». Schema, detto in scheda: la distanza delle colonne dal muro (1,3 m al centro), l'altezza della trabeazione (2 m), il capitello (1,1 m), le colonne dei lati corti (due
    per lato), posto e misura degli archi, i lati corti diritti (la fonte li dice «slightly curved»), i rilievi di Minerva fra le colonne e il fregio non disegnati. Unità di 10 m;
    x lungo il foro (verso nord-est), z di traverso (verso sud-est). */
+/* 20 dicembre 2026 (giro dei lati lunghi del Foro di Cesare). (1) Il lato verso il Foro di Cesare sta 2 m più dentro: il foro è largo 40 m («about 40») e non 42, e il muro comune coi
+   portici di Cesare si avvicina al posto dei resti (riserva 1511); asse, archi, via, tempio e lato opposto non cambiano. (2) Riserva 1520: rivestimento, trabeazione e attico erano
+   scatole intere, con la faccia di dietro nello stesso piano della vicina o del muro e tutte alte come il muro: caduta la cima restavano scoperte lame parallele a contatto, e lì un
+   filo tremolava. Ora si disegnano solo le facce in vista: il rivestimento è una lastra sola che finisce sotto la trabeazione, trabeazione e attico hanno fronte, sopra e sotto. */
 function foroNerva(B){
-  var L=12, Wd=4.2, hw=Wd/2, t=.14, a=.1, hc=.99, r=.054, ht=.2, ha=.44, H=a+hc+ht+ha, PEP=RM.col(0x948c7f), n=18, u0=-5.42, passo=.638, k;      // passo: 1,08 + 5,30 m
-  B.scatola(L,a,Wd,0,0,0,P.selce);                                                                                   // il piano del foro
-  [-1,1].forEach(function(q){
-    B.scatola(L+2*t,H,t,0,0,q*(hw+t/2),PEP).scatola(L,H,.016,0,0,q*(hw-.012),P.marmo);                               // il muro di peperino e, dentro, il rivestimento di marmo (staccato di 4 cm: a contatto, caduta la cima, le due facce si contendevano i pixel)
-    B.scatola(L,ht+ha,.06,0,a+hc,q*(hw-.05),P.marmo);                                                                  // trabeazione e attico lungo il muro, fra le colonne
-    B.colonne(u0,q*(hw-.13),-u0,q*(hw-.13),n,hc,r,a,P.marmo);                                                          // diciotto colonne per lato
-    for(k=0;k<n;k++) B.scatola(.16,ht+ha,.17,u0+k*passo,a+hc,q*(hw-.105),P.marmo);                                    // trabeazione e attico che sporgono sopra ogni colonna
+  var L=12, ZA=-1.9, ZB=2.1, Wd=ZB-ZA, zc=(ZA+ZB)/2, t=.14, a=.1, hc=.99, r=.054, ht=.2, ha=.44, H=a+hc+ht+ha, PEP=RM.col(0x948c7f), n=18, u0=-5.42, passo=.638, y0=a+hc, sp=.08, n0=B.tip.length, k;      // passo: 1,08 + 5,30 m; ZA, ZB: le facce interne dei due lati lunghi (ZA verso il Foro di Cesare); sp: quanto trabeazione e attico sporgono dal muro
+  B.scatola(L,a,Wd,0,0,zc,P.selce);                                                                                  // il piano del foro
+  function fascia(x0,z0,x1,z1,nx,nz,p,yb,yc,testate){      // trabeazione e attico: fronte a p dalla linea (x0,z0)-(x1,z1) verso (nx,nz), sotto e sopra fino alla linea; testate: anche i due capi
+    var A=[x0,z0], C=[x1,z1], A1=[x0+nx*p,z0+nz*p], C1=[x1+nx*p,z1+nz*p];
+    if((x1-x0)*nz-(z1-z0)*nx<0){ var T=A; A=C; C=T; T=A1; A1=C1; C1=T; }      // così la fronte guarda verso (nx,nz)
+    function q4(p0,h0,p1,h1,p2,h2,p3,h3){ B.quad([p0[0],h0,p0[1]],[p1[0],h1,p1[1]],[p2[0],h2,p2[1]],[p3[0],h3,p3[1]],P.marmo); }
+    q4(A1,yb,C1,yb,C1,yc,A1,yc); q4(A1,yc,C1,yc,C,yc,A,yc); q4(A,yb,C,yb,C1,yb,A1,yb);
+    if(testate){ q4(A,yb,A1,yb,A1,yc,A,yc); q4(C1,yb,C,yb,C,yc,C1,yc); } }
+  [[-1,ZA],[1,ZB]].forEach(function(v){ var q=v[0], zw=v[1], zf=zw-q*sp;
+    B.scatola(L+2*t,H,t,0,0,zw+q*t/2,PEP);                                                                           // il muro di peperino
+    if(q<0) B.quad([-L/2,a,zw+.02],[L/2,a,zw+.02],[L/2,y0,zw+.02],[-L/2,y0,zw+.02],P.marmo); else B.quad([L/2,a,zw-.02],[-L/2,a,zw-.02],[-L/2,y0,zw-.02],[L/2,y0,zw-.02],P.marmo);      // dentro, il rivestimento di marmo, 20 cm davanti al muro, fin sotto la trabeazione
+    fascia(-L/2,zw,L/2,zw,0,-q,sp,y0,H);                                                                             // trabeazione e attico lungo il muro, fra le colonne
+    B.colonne(u0,zw-q*.13,-u0,zw-q*.13,n,hc,r,a,P.marmo);                                                              // diciotto colonne per lato
+    for(k=0;k<n;k++) fascia(u0+k*passo-.08,zf,u0+k*passo+.08,zf,0,-q,.11,y0,H,true);                                  // trabeazione e attico che sporgono sopra ogni colonna
   });
-  B.colonne(-L/2+.13,-.35,-L/2+.13,.35,2,hc,r,a,P.marmo).colonne(L/2-.13,-1.9,L/2-.13,-1.3,2,hc,r,a,P.marmo);          // sui lati corti: fra i due archi, e a nord-ovest del tempio
+  B.colonne(-L/2+.13,-.35,-L/2+.13,.35,2,hc,r,a,P.marmo).colonne(L/2-.13,-1.7,L/2-.13,-1.3,2,hc,r,a,P.marmo);          // sui lati corti: fra i due archi, e a nord-ovest del tempio
   [[-1,[[-1.15,.6,.95],[1.15,.6,.95]]],[1,[[1.5,.5,.9]]]].forEach(function(q){ var xm=q[0]*(L/2+t/2);
-    B.dentro(xm,0,0,PI/2,function(B){ muroForato(B,Wd+2*t,H,t,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),PEP); });      // i muri corti con gli archi (girati di 90 gradi: la x del muro va verso -z)
-    if(q[0]<0) B.scatola(.06,ht+ha,Wd,-(L/2-.03),a+hc,0,P.marmo);                                                     // trabeazione e attico anche sui lati corti; a nord-est solo ai lati del tempio
-    else [-1,1].forEach(function(s){ B.scatola(.06,ht+ha,.9,L/2-.03,a+hc,s*1.65,P.marmo); }); });
+    B.dentro(xm,0,zc,PI/2,function(B){ muroForato(B,Wd+2*t,H,t,q[1].map(function(f){ return [zc-f[0],f[1],f[2]]; }),PEP); });      // i muri corti con gli archi (girati di 90 gradi: la x del muro va verso -z)
+    if(q[0]<0) fascia(-L/2,ZA+sp,-L/2,ZB-sp,1,0,sp,y0,H);                                                             // trabeazione e attico anche sui lati corti; a nord-est solo ai lati del tempio
+    else { fascia(L/2,ZA+sp,L/2,-1.2,-1,0,sp,y0,H,true); fascia(L/2,1.2,L/2,ZB-sp,-1,0,sp,y0,H,true); } });
+  /* la cima dei muri non è un tetto: lo shader (taglio, js/costruttore.js) toglie i piani in alto con la normale dritta in su quando il tetto lasciato cade, e nell'800 muri e sporgenze
+     restavano vuoti come scatole. Qui la normale è inclinata di 27 gradi verso il sole e la cima resta; TETTO con k 0 avrebbe tenuto su anche il tetto del tempio. */
+  for(k=n0;k<B.tip.length;k++) if(B.nor[3*k+1]>.99&&Math.abs(B.pos[3*k+1]-H)<.002){ B.nor[3*k]=-.453; B.nor[3*k+1]=.89; B.nor[3*k+2]=.05; }
 }
 /* Muri di sostegno attorno a un rettangolo, da y0 a y1 (25 novembre 2026): dove il terreno scende oltre il bordo di una terrazza si vede il muro, non il vuoto sotto l'edificio */
 function zoccolo(B,x0,x1,z0,z1,y0,y1,colore,s){ var h=y1-y0, c=colore||P.mattone; s=s||.3;
@@ -2786,8 +2802,8 @@ function curiaAugustea(B){
 }
 /* Il lato corto del foro di Cesare dietro la Curia, verso l'Argileto, nel riferimento del foro (20 dicembre 2026; fascicolo src/testi/dossier/curia-da-vicino.md, §10 quinquies
    e 10 sexies; misura in src/prove/gforocesare/misura.md). Prima il portico era profondo 5,6 m, finiva contro il fianco della Curia e lungo il retro c'era una tettoia.
-   Ora il portico corre fino al muro di fondo della Curia, dove si aprono le due porte, ed è profondo 10,5 m dalle colonne al muro (nelle tavole della Sovrintendenza 11,5:
-   qui il muro del Foro di Nerva del modello sta 2 m più vicino). Stessa gronda (12 m) e stessa cima (13,7 m) degli altri lati, altezza non letta: la falda è più dolce.
+   Ora il portico corre fino al muro di fondo della Curia, dove si aprono le due porte, ed è profondo 11,5 m dalle colonne al muro, come nelle tavole della Sovrintendenza
+   (dal giro dei lati lunghi, stesso giorno: prima 10,5, perché il muro del Foro di Nerva stava 2 m più vicino). Stessa gronda (12 m) e stessa cima (13,7 m) degli altri lati, altezza non letta: la falda è più dolce.
    Quattro fasi, FC_FASE, scambiate per anno nella stessa maglia (blocco «Il foro di Cesare, il lato dietro la Curia» in fondo al file):
    0  fino al 299: due navate, con una fila di colonne nel mezzo (Maisto e Pinna Caboni 2010, pp. 433-434: al centro dei tre lati, intercolumnio 4 m, colonne di 90 cm, travi di
       legno; l'alzato «non è documentato con certezza»), e un colonnato aperto verso l'Argileto (pp. 424-425);
@@ -2795,67 +2811,90 @@ function curiaAugustea(B){
       dalla tavola della Sovrintendenza, misurata), fusti di cipollino e granito verso la piazza (p. 431 n. 27 e tavola);
    2  dal 410: una navata sola, senza la fila di mezzo, col pavimento a riquadri di marmi (Spera 2012; l'anno è una scelta nostra fra tre datazioni) e due pilastri per capo;
    3  dal 630: la fascia contro la Curia è scoperta, per l'abside di Sant'Adriano (scelta nostra, come già prima); il resto uguale.
-   A schema: l'altezza dei passaggi, i gradini (tre alzate di 18 cm), le misure dei riquadri (tavola, adattate), i colori dei marmi, quali colonne sono di granito. */
-var FC_FASE=3, FC_ZC=6.28, FC_ZM=7.445, FC_SU=.054, FC_PX=-2;      // FC_ZC: fila verso la piazza; FC_ZM: faccia esterna del muro (12 cm dal Foro di Nerva, 7,457); FC_SU: di quanto la sala sta sopra la piazza; FC_PX: linea dei pilastri verso la Curia
+   A schema: l'altezza dei passaggi, i gradini (tre alzate di 18 cm), le misure dei riquadri (tavola, adattate), i colori dei marmi, quali colonne sono di granito.
+   I DUE LATI LUNGHI (20 dicembre 2026, §10 septies del fascicolo: le colonne del lato di sud-ovest sono su OpenStreetMap una per una): due navate, 13 m dalle colonne al muro
+   (prima una navata di 6,5), la fila di mezzo sull'asse a passo di 5 m con la trave di legno, il piano 54 cm sopra la piazza e tre gradini verso la piazza, anche ai fianchi del tempio.
+   Sud-ovest: muro dov'era, colonne portate dentro la piazza; nord-est (non scavato, per simmetria): muro 5,6 m più in fuori, dove non c'è nulla. La fila di mezzo lì resta in tutte le
+   fasi: nessuna fonte letta dice che fu tolta. Le porte delle botteghe sul muro di sud-ovest sono dipinte: posto dai resti fra lz -7,4 e -0,4, oltre per continuità. */
+var FC_FASE=3, FC_ZC=6.38, FC_ZM=7.645, FC_SU=.054, FC_PX=-2;      // FC_ZC: fila verso la piazza; FC_ZM: faccia esterna del muro (12 cm dal Foro di Nerva, 7,657); FC_SU: di quanto i portici stanno sopra la piazza; FC_PX: linea dei pilastri verso la Curia
+var FC_XA=-3.5, FC_XB=4.06, FC_CA=-2.2, FC_CB=2.76, FC_ZF=-8.6, FC_ZT=5.53;      // lati lunghi: FC_XA, FC_XB i muri (mezzeria), FC_CA, FC_CB le file verso la piazza; FC_ZF il muro di fondo; FC_ZT dove il muro di sud-ovest incontra la Curia
 var FC_M={bianco:RM.col(0xe2d8c8), granito:RM.col(0x7d7f83), cipollino:RM.col(0xb2b8a6), giallo:RM.col(0xcf9f4c), pavonazzetto:RM.col(0xb9a5aa)};
 function tintaFusti(B,k,y0,h,r){      // dal 300: dei fusti verso la piazza gli ultimi tre (dalla parte opposta alla Curia) di granito, gli altri di cipollino (tavola); basi e capitelli restano bianchi
   var pic=RM.piccolo, ha=Math.min(h*.2,2*r), hb=Math.min(h*.08,r), j, q, c, n;
   for(;k<B.fil.length;k+=3){ var ya=[B.pos[3*k+1],B.pos[3*k+4],B.pos[3*k+7]], lo=Math.min.apply(null,ya), hi=Math.max.apply(null,ya), f=B.fil[k];
     if(f>=1000&&(lo>y0+h-ha-1e-4||(!pic&&hi<y0+hb+1e-4))) continue;
-    n=Math.abs(f)>=1000?Math.abs(f)%1000:0; c=n>17?FC_M.granito:FC_M.cipollino;
+    n=Math.abs(f)>=1000?Math.abs(f)%1000:0; c=n>15?FC_M.granito:FC_M.cipollino;
     for(j=0;j<3;j++){ q=3*(k+j); B.col[q]=c.r; B.col[q+1]=c.g; B.col[q+2]=c.b; } } }
 function portaForoCesare(){      // le opzioni di portico() per la fase
-  var o={capo:{m:FC_ZM-FC_ZC,su:FC_SU}, taglio:FC_FASE===3?{z:5.53,x:FC_PX-.06}:{z:5.53,x:-3.34,colonne:true}};
+  var o={capo:{m:FC_ZM-FC_ZC,su:FC_SU}, lati:[FC_CA-FC_XA,FC_XB-FC_CB], taglio:FC_FASE===3?{z:FC_ZT,x:FC_PX-.06}:{z:FC_ZT,x:-3.34,colonne:true}};
   if(FC_FASE>0){ o.fronte=[]; o.capo.tinta=tintaFusti; }
   return o; }
+function FC_legno(B,fn){ var k=B.tip.length; fn(); for(;k<B.tip.length;k++) B.tip[k]=1; }      // le travi di legno prendono il tipo delle coperture: quando il tetto lasciato cade, cadono con lui (tipo 1 in js/costruttore.js); prima, nell'800, restavano travi di legno all'aperto da due secoli
+/* i gradini verso la piazza, il piano, la fila di mezzo e le botteghe dei due lati lunghi (§10 septies); il lato corto è in latoCuriaCesare */
+function latiLunghiCesare(B){
+  var F=FC_FASE, a=.1, yp=a+FC_SU, GR=P.travertino, xa=FC_CA+.1, xb=FC_CB-.1, zb=FC_ZF+.65+.1, zc=FC_ZC-.1, zm=(FC_ZC+FC_ZM-.112)/2, zA=FC_ZF+.65, s=(zm-zA)/30, tp=1.54, k;      // xa, xb, zb, zc: il ciglio del piano rialzato sui quattro lati; tp: il fianco del podio del tempio, che interrompe il lato di fondo
+  function piano(x0,x1,z0,z1){ B.quad([x0,yp,z1],[x1,yp,z1],[x1,yp,z0],[x0,yp,z0],P.selce); }
+  piano(FC_XA+.07,xa,FC_ZF+.07,FC_ZT); piano(-3.3,xa,FC_ZT,zc); piano(xb,FC_XB-.07,FC_ZF+.07,zc); piano(xa,-tp,FC_ZF+.07,zb); piano(tp,xb,FC_ZF+.07,zb);
+  function alzata(o,y0,y1){ var A=xa+o, C=xb-o, Z=zb+o, Y=zc-o;      // quattro facce verticali verso la piazza, a o dal ciglio
+    B.quad([A,y0,Y],[A,y0,Z],[A,y1,Z],[A,y1,Y],GR).quad([C,y0,Z],[C,y0,Y],[C,y1,Y],[C,y1,Z],GR).quad([C,y0,Y],[A,y0,Y],[A,y1,Y],[C,y1,Y],GR);
+    B.quad([A,y0,Z],[-tp,y0,Z],[-tp,y1,Z],[A,y1,Z],GR).quad([tp,y0,Z],[C,y0,Z],[C,y1,Z],[tp,y1,Z],GR); }
+  function pedata(o,p,y){ var A=xa+o, C=xb-o, Z=zb+o, Y=zc-o;      // da o a o+p dal ciglio, con gli angoli a 45 gradi
+    quadSu(B,[A,y,Z],[A,y,Y],[A+p,y,Y-p],[A+p,y,Z+p],GR); quadSu(B,[C,y,Z],[C,y,Y],[C-p,y,Y-p],[C-p,y,Z+p],GR); quadSu(B,[A,y,Y],[C,y,Y],[C-p,y,Y-p],[A+p,y,Y-p],GR);
+    quadSu(B,[A,y,Z],[-tp,y,Z],[-tp,y,Z+p],[A+p,y,Z+p],GR); quadSu(B,[tp,y,Z],[C,y,Z],[C-p,y,Z+p],[tp,y,Z+p],GR); }
+  alzata(0,.136,yp); pedata(0,.04,.136); alzata(.04,.118,.136); pedata(.04,.04,.118); alzata(.08,a,.118);
+  /* la fila di mezzo: i posti si contano dal fondo, così le colonne tengono il numero in tutte le fasi; fino al 409 la colonna d'angolo è del lato corto */
+  [[(FC_CA+FC_XA+.07)/2,FC_CA+.0992,FC_XA],[(FC_CB+FC_XB-.07)/2,FC_CB-.0992,FC_XB]].forEach(function(q){      // [x della fila, x della gronda, x del colmo]
+    var sud=q[0]<0, n=F<2?30:F===2||!sud?31:Math.floor((FC_ZT-.08-zA)/s)+1, ht=.08, hm=1.2+.1665*(Math.abs(q[0]-q[1])-.045)/Math.abs(q[2]-q[1])-.008-ht-yp, f, fine=F<2?zm-.045:F===3&&sud?FC_ZT:FC_ZM-.112;
+    B.colonne(q[0],zA,q[0],zA+s*(n-1),n,hm,.045,yp,P.marmo); f=B.ultimaFila;
+    for(k=0;k<n;k++){ var z0=k?zA+(k-.5)*s:FC_ZF+.07, z1=k<n-1?zA+(k+.5)*s:fine; B.fc=f?f+k+1:0; FC_legno(B,travone.bind(null,q[0],yp+hm,ht,z0,z1)); }
+    B.fc=0; });
+  function travone(x,y,h,z0,z1){ var d=.045, c=P.tronco;      // la trave di legno; sui telefoni senza le due testate e senza la faccia di sopra, che sta sotto le tegole
+    if(!RM.piccolo){ B.scatola(.09,h,z1-z0,x,y,(z0+z1)/2,c); return; }
+    B.quad([x+d,y,z1],[x+d,y,z0],[x+d,y+h,z0],[x+d,y+h,z1],c).quad([x-d,y,z0],[x-d,y,z1],[x-d,y+h,z1],[x-d,y+h,z0],c).quad([x-d,y,z0],[x+d,y,z0],[x+d,y,z1],[x-d,y,z1],c); }
+  if(F===3) FC_legno(B,function(){ var e=FC_CA+.0992; B.scatola(FC_CA-.06-FC_XA-.07,.085,.09,(FC_CA-.06+FC_XA+.07)/2,1.11,FC_ZT-.045,P.tronco)      // dal 630 il portico di sud-ovest finisce contro il fianco della Curia: una trave e sopra un tavolato che chiude il capo del tetto
+    .tri([e,1.195,FC_ZT-.02],[FC_XA+.07,1.195,FC_ZT-.02],[FC_XA+.07,1.2+.119*(e-FC_XA-.07)-.004,FC_ZT-.02],P.tronco); });
+  for(k=0;k<26;k++){ var zp=-7.4+k*.5; if((zp>-3.45&&zp<-.7)||zp>FC_ZT-.2) continue; B.vano(FC_XA+.074,yp,zp,0,-1,.27,.5,true); }      // le porte delle botteghe; fra lz -3,5 e -0,7 il semicerchio delle latrine, dietro il muro: nessuna porta
+}
 function latoCuriaCesare(B){
-  var F=FC_FASE, a=.1, yp=a+FC_SU, g0=FC_ZC-.1, zi=FC_ZM-.112, xE=3.43, sl=.1665/(FC_ZM-g0), W=FC_M.bianco, k;      // yp: piano della sala; g0: ciglio e gronda; zi: faccia interna del muro; sl: pendenza della falda
+  var F=FC_FASE, a=.1, yp=a+FC_SU, g0=FC_ZC-.1, zi=FC_ZM-.112, xE=FC_XB-.07, sl=.1665/(FC_ZM-g0), W=FC_M.bianco, k;      // yp: piano della sala; g0: ciglio e gronda; zi: faccia interna del muro; sl: pendenza della falda
   function yt(z){ return 1.2+sl*(z-g0); }
   function su(x0,x1,z0,z1,c){ if(x1-x0>1e-4&&z1-z0>1e-4) B.quad([x0,yp,z1],[x1,yp,z1],[x1,yp,z0],[x0,yp,z0],c); }      // un pezzo di pavimento, con la faccia in su
-  var zP=F===0?FC_ZM:zi, pav=F<2?P.selce:W, GR=P.travertino;
-  /* i gradini verso la piazza (tre alzate: 0,10, 0,118, 0,136, 0,154) e il piano della sala */
-  [[.118,g0-.08,g0-.04],[.136,g0-.04,g0]].forEach(function(s){ B.quad([-3.3,s[0],s[2]],[xE,s[0],s[2]],[xE,s[0],s[1]],[-3.3,s[0],s[1]],GR); });
-  [[.1,.118,g0-.08],[.118,.136,g0-.04],[.136,yp,g0]].forEach(function(s){ B.quad([xE,s[0],s[2]],[-3.3,s[0],s[2]],[-3.3,s[1],s[2]],[xE,s[1],s[2]],GR); });
+  var zP=F===0?FC_ZM:zi, pav=F<2?P.selce:W, GR=P.travertino;      // i gradini verso la piazza (tre alzate: 0,10, 0,118, 0,136, 0,154) sono in latiLunghiCesare, su tutto il giro
   if(F<2) su(-3.3,xE,g0,zP,pav); else pavimento();
   if(F===0) B.quad([-3.3,a,FC_ZM],[xE,a,FC_ZM],[xE,yp,FC_ZM],[-3.3,yp,FC_ZM],GR);      // lo stilobate verso l'Argileto
-  else {
-    su(-3.3,FC_PX-.05,zi,7.65,pav);      // il pavimento della fascia, fino al suo muro
-    B.quad([-3.3,0,7.65],[FC_PX-.05,0,7.65],[FC_PX-.05,yp,7.65],[-3.3,yp,7.65],P.tufo);
+  else if(F===3){      // dal 630 la fascia è scoperta: il suo pavimento fino al filo del muro che non c'è più
+    su(-3.3,FC_PX-.05,zi,FC_ZM,pav);
+    B.quad([-3.3,0,FC_ZM],[FC_PX-.05,0,FC_ZM],[FC_PX-.05,yp,FC_ZM],[-3.3,yp,FC_ZM],P.tufo);
   }
-  B.dentro(-2.36,0,0,0,function(){ B.gradinata(.25,yp,7.65,7.89,GR); if(F===0) B.scatola(.5,yp,.205,0,0,7.5475,GR); });      // nella fase 0 un pianerottolo fra il colonnato e la scala, che sta nello stesso posto in tutti gli anni. Otto gradini dall'Argileto, che nel modello sta 1,5 m più in basso, al passaggio della fascia («l'ingresso dall'Argileto», Spera 2012; posto e gradini sono uno schema)
+  B.dentro(-2.36,0,0,0,function(){ B.gradinata(.25,yp,FC_ZM,FC_ZM+.24,GR); });      // otto gradini dall'Argileto, che nel modello sta 1,5 m più in basso, al passaggio della fascia («l'ingresso dall'Argileto», Spera 2012; posto e gradini sono uno schema)
   if(F>0){      // il muro verso l'Argileto, coi tre passaggi della tavola; alti 4,5 m sul pavimento (scelta nostra), lesene di 1 m verso la sala
-    var PA=[[-1.17,.38],[.48,.5],[2.07,.39]], wM=xE-FC_PX+.05, cM=(xE+FC_PX-.05)/2;
+    var PA=[[-1.17,.38],[.48,.5],[2.07,.39]], xM=F<3?-3.28:FC_PX-.05, wM=xE-xM, cM=(xE+xM)/2;
+    if(F<3) PA.unshift([-2.36,.5]);      // il passaggio della fascia contro la Curia (nella tavola tratteggiato: ipotesi); ora il muro è uno solo, sullo stesso filo
     B.dentro(cM,0,FC_ZM-.056,0,function(){ muroForato(B,wM,1.37,.112,PA.map(function(p){ return [p[0]-cM,p[1],yp+.45,true]; }),P.tufo); });
     PA.forEach(function(p){ B.scatola(p[1],yp,.112,p[0],0,FC_ZM-.056,GR); });      // le soglie
     if(!RM.piccolo) [-1.88,-1.46,-.83,-.31,.13,.87,1.35,1.78,2.36].forEach(function(x){ B.scatola(.1,1.03,.022,x,yp,zi-.009,P.marmo); });
-    if(F<3){      // la fascia contro la Curia: un tratto di muro e un passaggio (nella tavola tratteggiato: ipotesi), 2 m più in fuori perché lì c'è la porta
-      B.dentro(-2.665,0,7.59,0,function(){ muroForato(B,1.23,yt(7.65)-.004,.12,[[.305,.5,yp+.45,true]],P.tufo); });
-      B.scatola(.1,yt(7.445)-.006,.205,FC_PX,0,7.5475,P.tufo);
-      B.quad([-3.34,yt(7.65),7.65],[FC_PX+.05,yt(7.65),7.65],[FC_PX+.05,yt(FC_ZM),FC_ZM],[-3.34,yt(FC_ZM),FC_ZM],P.coppi);
-    }
   }
   if(F<3){      // il tetto nell'angolo contro la Curia: la falda di questo lato arriva al retro, e quella del lato lungo vi si raccorda, così sotto la finestra alta resta bassa
-    var zC=6.42, xC=-3.34, A=[-2.75,1.2,g0], C=[xC,yt(zC),zC], t=(-2.75-xC)/.75, D=[xC,1.2+.1665*t,g0+(FC_ZM-g0)*t], P1=[-2.75,1.2,5.53], P2=[-3.355,1.3343,5.53];
+    var eA=FC_CA+.0992, sA=.1665/(eA-FC_XA), zC=6.46, xC=-3.34, A=[eA,1.2,g0], C=[xC,yt(zC),zC], t=(eA-xC)/(eA-FC_XA), D=[xC,1.2+.1665*t,g0+(FC_ZM-g0)*t], P1=[eA,1.2,FC_ZT], P2=[-3.355,1.2+sA*(eA+3.355),FC_ZT];      // eA: la gronda del lato lungo; sA: la pendenza della sua falda
     B.tri(A,C,D,P.coppi).tri(P1,P2,C,P.coppi).tri(P1,C,A,P.coppi);
     if(F>0) B.quad([-3.303,1.205,6.98],[-3.303,1.205,6.56],[-3.303,yt(6.56)-.003,6.56],[-3.303,yt(6.98)-.003,6.98],P.intonaco);      // chiude, sotto il tetto, il piede della finestra alta della Curia, se no da dentro si vede il vuoto
   }
   if(F<2){      // la fila di mezzo, al centro, e la trave di legno sopra, a pezzi col numero della colonna
-    var zm=(FC_ZC+zi)/2, n=13, x0=-2.94, s=.49, ht=.08, hm=yt(zm-.045)-.008-ht-yp, f;
-    B.colonne(x0,zm,-x0,zm,n,hm,.045,yp,P.marmo); f=B.ultimaFila;
-    for(k=0;k<n;k++){ var xa=k?x0+(k-.5)*s:-3.3, xb=k<n-1?x0+(k+.5)*s:3.43; B.fc=f?f+k+1:0; B.scatola(xb-xa,ht,.09,(xa+xb)/2,yp+hm,zm,P.tronco); }
+    var zm=(FC_ZC+zi)/2, n=14, x0=(FC_CA+FC_XA+.07)/2, x1=(FC_CB+xE)/2, s=(x1-x0)/(n-1), ht=.08, hm=yt(zm-.045)-.008-ht-yp, f;      // le due colonne d'angolo sono anche le ultime delle file di mezzo dei lati lunghi
+    B.colonne(x0,zm,x1,zm,n,hm,.045,yp,P.marmo); f=B.ultimaFila;
+    for(k=0;k<n;k++){ var xa=k?x0+(k-.5)*s:-3.3, xb=k<n-1?x0+(k+.5)*s:xE; B.fc=f?f+k+1:0; FC_legno(B,function(){ B.scatola(xb-xa,ht,.09,(xa+xb)/2,yp+hm,zm,P.tronco); }); }
     B.fc=0;
   } else {      // i pilastri ai due capi della sala e la trave che portano
-    [FC_PX,2.85].forEach(function(x){ [6.62,7.05].forEach(function(z){ B.scatola(.1,1.11-yp,.1,x,yp,z,P.marmo); });
+    [FC_PX,FC_CB].forEach(function(x){ [6.75,7.2].forEach(function(z){ B.scatola(.1,1.11-yp,.1,x,yp,z,P.marmo); });
       B.scatola(.09,.085,zi-FC_ZC-.06,x,1.11,(zi+FC_ZC+.06)/2,P.marmo); });
-    if(F===2) B.colonne(-2.66,6.84,-2.66,6.84,1,1.11-yp,.045,yp,P.marmo).scatola(FC_PX-.05+3.3,.085,.09,(FC_PX-.05-3.3)/2,1.11,6.84,P.marmo);      // nella fascia resta una colonna del portico lungo (tavola)
-    else B.tri([FC_PX-.05,1.195,FC_ZC],[FC_PX-.05,1.195,zi],[FC_PX-.05,yt(zi)-.004,zi],P.tufo);      // dal 630 il capo del tetto è aperto: il timpano sopra la trave
+    if(F===3) B.tri([FC_PX-.05,1.195,FC_ZC],[FC_PX-.05,1.195,zi],[FC_PX-.05,yt(zi)-.004,zi],P.tufo);      // dal 630 il capo del tetto è aperto: il timpano sopra la trave. Nella fase 2 nella fascia restano le ultime colonne della fila di mezzo del portico lungo (una è nella tavola): latiLunghiCesare
   }
   /* il pavimento a riquadri (Spera 2012; tavola della Sovrintendenza): tre file, tondi nella fila di mezzo. Tutto nello stesso piano, i pezzi accostati senza sovrapporsi */
   function pavimento(){
     var G=FC_M.granito, V=FC_M.cipollino, Y=FC_M.giallo, PV=FC_M.pavonazzetto, z=g0;
-    var R=[[6.37,6.55,[[-1.82,-1.54,W,Y],[-1.40,-.93,G],[-.88,-.36,G],[-.28,.16,V],[.26,.67,G],[.79,1.23,V],[1.31,1.82,G],[1.88,2.30,G],[2.38,2.71,V,Y]]],
-      [6.63,6.91,[[-1.82,-1.59,G,Y],[-1.59,-.88,G],[-.88,-.36,W,Y],[-.28,.16,W,null,G],[.26,.67,PV,Y],[.79,1.23,W,null,G],[1.31,1.82,W,Y],[1.82,2.38,G],[2.38,2.71,G,Y]]],
-      [7.00,7.24,[[-1.82,-1.59,W,Y],[-1.49,-.91,G],[-.87,-.36,G],[-.28,.16,V],[.26,.67,G],[.79,1.23,V],[1.31,1.82,G],[1.88,2.30,G],[2.38,2.71,V,Y]]]];
+    var R=[[6.50,6.68,[[-1.82,-1.54,W,Y],[-1.40,-.93,G],[-.88,-.36,G],[-.28,.16,V],[.26,.67,G],[.79,1.23,V],[1.31,1.82,G],[1.88,2.30,G],[2.38,2.71,V,Y]]],
+      [6.79,7.07,[[-1.82,-1.59,G,Y],[-1.59,-.88,G],[-.88,-.36,W,Y],[-.28,.16,W,null,G],[.26,.67,PV,Y],[.79,1.23,W,null,G],[1.31,1.82,W,Y],[1.82,2.38,G],[2.38,2.71,G,Y]]],
+      [7.18,7.42,[[-1.82,-1.59,W,Y],[-1.49,-.91,G],[-.87,-.36,G],[-.28,.16,V],[.26,.67,G],[.79,1.23,V],[1.31,1.82,G],[1.88,2.30,G],[2.38,2.71,V,Y]]]];
     R.forEach(function(r){ var x=-3.3; su(x,xE,z,r[0],W); z=r[1];
       r[2].forEach(function(q){ su(x,q[0],r[0],r[1],W); x=q[1]; pezzo(q[0],q[1],r[0],r[1],q[2],q[3],q[4]); });
       su(x,xE,r[0],r[1],W); });
@@ -4042,7 +4081,7 @@ var M=[
     tempio è 12,6 m più a nord-ovest e il portico si allunga di 2 m da quella parte, fino al foro di Traiano (il lato sud-est, verso la Curia, resta dov'era); tutto il foro
     3 m verso nord-est. */
  {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', x:.235,z:-13.387, ry:.672, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
-    portico(B,7,FC_ZM+8.6,0,0,(FC_ZM-8.6)/2,1.1,null,portaForoCesare()); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8}); latoCuriaCesare(B);      // 20 dicembre 2026: il lato corto verso l'Argileto è la sala di latoCuriaCesare, più in alto, in quattro fasi (taglio: 5,53 è dove il muro del lato lungo incontra il fianco della Curia). 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
+    portico(B,FC_XB-FC_XA,FC_ZM-FC_ZF,(FC_XA+FC_XB)/2,0,(FC_ZM+FC_ZF)/2,1.1,null,portaForoCesare()); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8}); latiLunghiCesare(B); latoCuriaCesare(B);     // 20 dicembre 2026: il lato corto verso l'Argileto è la sala di latoCuriaCesare, i lati lunghi a due navate in latiLunghiCesare, più in alto, in quattro fasi (taglio: 5,53 è dove il muro del lato lungo incontra il fianco della Curia). 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
  }},
  {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', x:-1.3,z:-27.8, ry:.672, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
     piazzaTraiano(B);      // 6 dicembre 2026 (giro delle basiliche civili): portici solo su tre lati e muro coi tre archi a sud-est, come nella fonte (prima portico(B,11.5,8,0,0,-.5,1.3), col muro davanti alla basilica)      // 5 dicembre 2026 (giro 2 bis, riserva 584): il lato verso il foro di Augusto 10 m più a nord-ovest (prima 90 m di piazza, ora 80): nel contorno dei resti (OpenStreetMap, relazione 1754380) il lato sud-ovest della piazza finisce lì, e così l'angolo non entra più nel foro di Cesare, che ha il muro di fondo dietro il tempio
@@ -8383,6 +8422,7 @@ function statoUno(o,anno){
      alberi stavano uno dentro l'altro in cima all'arco; ora stanno sulla pista, fuori dalla spina. Dove crescessero davvero nessuna fonte letta lo dice: è una resa dell'abbandono, come il resto. */
   var ALBERI_DENTRO={colosseo:function(p){ return (p[0]/9.4)*(p[0]/9.4)+(p[2]/7.8)*(p[2]/7.8)<.8; }};      // 12 dicembre 2026, chiesto dall'utente: al Colosseo un albero rimesso altrove va solo dentro l'anfiteatro (l'ellisse della facciata, 9,4 x 7,8), mai sul lastricato: uno era finito davanti alla facciata ovest; se dentro non c'è posto resta dov'era prima
   var ALBERI_NO={marcello:function(){ return true; }, circo:function(){ return true; },
+    forocesare:function(p){ return p[0]<-1.7||p[0]>2.26||p[2]>5.8||(p[2]<-3.2&&Math.abs(p[0])<1.75); },      // 20 dicembre 2026: i portici ora sono profondi 13 m; gli alberi stanno nella piazza, a 4 m dalle colonne e dal tempio, non sotto il tetto né contro i muri
     ottavia:function(p){ var x=p[0], z=p[2]; return z>5.55 || (x>-1.5&&x<2.2&&z>2.4) || (z>-2.91&&z<2.73&&((x>-3.29&&x<-.21)||(x>.29&&x<3.59))) || (z>2.15&&z<3.38&&((x>-2.49&&x<-1.07)||(x>1.29&&x<2.73))); }};      // teatri, passo 8b (13 dicembre 2026, riserva 1120): anche nessun tronco a meno di 6 m dai due templi rifatti (Giunone lx −2,69..−0,81, Giove 0,89..2,99, lz −2,31..2,13) né a meno di 4 m dagli altari      // 12 dicembre 2026 (teatri, passo 6): col muro est spostato il prato del portico è più stretto e un albero cadeva accanto a Sant'Angelo in Pescheria (che sta fra lx −0,7 e 1,4, lz 3,1 e 5,4, OpenStreetMap), con la chioma sul tetto: nessun tronco a meno di 8 m dalla chiesa
   var ALBERI_ALTROVE={
     marcello:function(o){ var a=.15+rnd()*2.84, r=.2+rnd()*1.45, x=Math.cos(a)*r, z=.15+Math.sin(a)*r; return [x,suoloL(o,x,z),z]; },      // l'orchestra (raggio 1,85 davanti al palco, z positivo verso la cavea)

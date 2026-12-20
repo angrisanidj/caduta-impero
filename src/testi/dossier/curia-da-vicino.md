@@ -749,3 +749,30 @@ Quindi il punto (3) del 10 quinquies è SUPERATO: la fila di mezzo sull'asse è 
 Misure fini dalla tavola della ricostruzione (nostre, 10,4 punti per metro, errore 0,3-0,5 m; metri dal muro della Curia): colonne verso la piazza in UNA fila a passo 2,8 m; muro esterno con tre passaggi larghi 3,8, 5,0 e 3,9 m, coi centri a 21,9, 38,8 e 55,1 m, e lesene verso l'interno; nella fascia contro la Curia un tratto di muro tratteggiato (da 0 a 6 m) e un vuoto fino a 12,3 m; due pilastri quadrati di circa 1 m ai due capi della sala (a 13,4 e 63,1 m); nella fascia la fila di mezzo del portico lungo; gradini su TRE lati della piazza; dalle colonne alla faccia interna del muro 11,5 m. Riquadri: nove per fila, tondi di 2,5 m nella fila di mezzo ai due lati del riquadro centrale di pavonazzetto.
 
 Che cosa resta senza fonte: altezza dei passaggi, quota della sala sull'Argileto, quali fusti fossero di quale marmo, anno della navata unica (tre datazioni, 10 quater). Cercati e non trovati: Morselli e Tortorici 1989 tavv. I-II, Amici 2007.
+
+## 10 septies. La pianta intera del Foro di Cesare sulla scena: i due lati lunghi (20 dicembre 2026, giro dei lati lunghi)
+
+Da dove vengono le misure. (a) OpenStreetMap, riquadro 12,4830-12,4870 E, 41,8925-41,8960 N, scaricato il 20 dicembre 2026: le colonne del portico di sud-ovest vi sono disegnate UNA PER UNA, con la cella del tempio, il contorno dello scavo, le botteghe, il muro del Foro di Nerva. Riportato nel riferimento della voce `forocesare` (x 0,235; z −13,387; ry 0,672; lx verso nord-est, lz verso l'Argileto, unità di 10 m): disegno in `src/prove/gforocesare2/pianta-osm.png`. (b) Maisto e Pinna Caboni 2010: nessuna delle loro figure è una pianta (guardate tutte); la fig. 8 a p. 429 è una veduta del portico di sud-ovest, con tre gradini sotto le colonne; misure a testo alle pp. 431-434. (c) Le due tavole della Sovrintendenza (10 quinquies e 10 sexies), solo per il lato corto.
+
+| Che cosa | Sui resti (lx, in metri dall'asse del tempio) | Modello prima | Modello ora | Certezza |
+|---|---|---|---|---|
+| Asse del tempio (cella, OpenStreetMap) | 0 | 0 | 0 | A |
+| Muro di fondo, lato sud-ovest (fronte delle botteghe) | da −34,7 (lz 1,1) a −36,2 (lz −4) e −37 (lz −5) | −35 | −35 | A |
+| Colonne verso la piazza, lato sud-ovest (otto, da lz −0,5 a −4,7) | da −22,4 a −24,8 | −28,5 | −22 | A |
+| Fila di mezzo, lato sud-ovest (sette, da lz −1,4 a −4,7) | da −28,8 a −30,2 | non c'era | −28,2 | A |
+| Dalle colonne al muro, lato sud-ovest | 12,7-13,2 (circa 13,50 in Maisto e Pinna Caboni p. 433) | 6,5 | 13 | A |
+| Passo delle colonne di mezzo | circa 5,5; a testo intercolumnio 4,00 più 0,90 di diametro, 4,90 | non c'era | 4,97 | A |
+| Lato nord-est (sotto via dei Fori Imperiali, NON scavato): colonne verso la piazza | non viste; per simmetria col lato scavato circa 25 presso il tempio e 29,5 verso l'Argileto, dove la sala della tavola ha il pilastro a 30 | 28,5 | 27,6 | C |
+| Lato nord-est: muro di fondo | non visto; per simmetria circa 39 e 43; l'angolo dello scavo presso l'Argileto sta a 40 | 35 | 40,6 | C |
+| Larghezza fra i due muri | circa 75 | 70 | 75,6 | B |
+| Larghezza della piazza fra le colonne | circa 49 | 57 | 49,6 | B |
+| Gradini verso la piazza | su tre lati (tavola); tre sotto le colonne (fig. 8) | solo sul lato corto | su tre lati e ai fianchi del tempio, alzate a schema | B |
+| Muro fra Foro di Cesare e Foro di Nerva | lz 7,8-8,0 | 7,46 (Nerva) | 7,66 (Nerva) | B |
+
+Lo scarto. Il foro vero è girato di circa 2 gradi rispetto al modello: presso l'Argileto i resti stanno 3-4 m più a nord-est che presso il tempio. Il verso del modello è comune a tutti i fori (`ry` 0,672) e qui NON si corregge: ogni filo è messo sulla media del suo lato, e ai capi resta uno scarto di 1-2,5 m (riserva 1538).
+
+Chi è fuori posto verso l'Argileto (riserva 1511). Il muro comune sta sui resti a lz 7,8-8,0; nel modello la faccia del Foro di Nerva stava a 7,46. È quindi il Foro di Nerva del modello a venire 3,5-5 m troppo verso Cesare. Il suo lato lungo si può portare indietro di 2 m senza toccare l'asse, gli archi, la via 33, il tempio di Minerva e il lato opposto: la larghezza passa da 42 a 40 m, che è la misura letta («its width about 40», Platner e Ashby). Con quei 2 m la sala dietro la Curia torna profonda 11,5 m dalle colonne al muro, come nella tavola, e il salto del muro presso la Curia sparisce.
+
+Dietro il muro di sud-ovest OpenStreetMap disegna una fila di botteghe a passo di circa 5 m (fra lz −7 e −3,6 e attorno a −0,5) e, fra −0,7 e −3,5, il semicerchio delle latrine. Nel modello il muro ha ora le porte delle botteghe, a schema e dipinte (posto vero dove i resti ci sono, oltre lz 0 per continuità); dietro non c'è costruzione.
+
+Che cosa resta senza fonte: il lato nord-est, l'altezza (riserva 1510), il secondo ordine, se la fila di mezzo dei lati lunghi resti fino alla fine (nessuna fonte letta dice che fu tolta: la navata unica è letta solo per il lato corto), il retro del tempio. Dal tempio in su il vero lato di sud-ovest è la basilica Argentaria, a due navate su pilastri e non su colonne: nel modello il portico continua uguale.

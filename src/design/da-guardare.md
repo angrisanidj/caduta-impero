@@ -2167,3 +2167,14 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Cliccando su Bellona, sul tempio dei Castori e sul teatro di Marcello: le frasi nuove dicono che cosa è ipotesi.
 - Non a posto: a nord-ovest la piazza finisce diritta sulla terra, perché i portici di quel lato non sono costruiti (1531); un tratto della via di Bellona è ripido e passa a 67 cm da una casa (1532); la via sotto Botteghe Oscure a ovest è spostata di 12 m (1533); sui telefoni le lastre non hanno i pori (1537).
 - Non provati: telefono vero, Safari, Firefox, «massima», notte.
+
+## 252. Il Foro di Cesare coi portici interi e i muri del Foro di Nerva (20 dicembre 2026; riserve 1538-1542, chiusa la 1509, chiuse in parte la 1511 e la 1520)
+
+- Nel 300, camminando nel portico verso il Campidoglio: due navate, con una fila di colonne in mezzo, il muro di fondo con le porte delle botteghe e tre gradini verso la piazza. Lo stesso dall'altra parte, senza le porte.
+- Nel 300 e nel 420, dietro la Curia: la sala è un metro più profonda e il muro verso l'Argileto è diritto per tutta la lunghezza. Nel 420 il pavimento di marmi non deve avere pezzi fuori posto.
+- Nel 640: tetti a pezzi sui due lati, e il portico verso il Campidoglio che finisce contro il fianco della Curia.
+- Nell'800 e nell'852: portici senza tetto, colonne in fila e qualcuna che manca, alberi solo nella piazza.
+- Nell'800, sopra il Foro di Nerva: la cima dei muri è piena (prima erano scatole vuote) e il filo non deve più tremolare mentre la vista gira.
+- Cliccando sul Foro di Cesare: la scheda dice che cosa è misurato e che cosa è ipotesi.
+- Non a posto: il lato sotto via dei Fori Imperiali è per simmetria (1539); dietro le porte delle botteghe non c'è nulla (1540); un piano solo (1510); il muro in comune coi due fori è ancora 1,5-3 m fuori posto (1511).
+- Non provati: telefono vero, Safari, Firefox, «massima».

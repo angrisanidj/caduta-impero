@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-20T03:23:09.707Z",
- "commit": "e067cfd",
- "costruzione_ms": 24347,
+ "quando": "2026-12-20T09:44:23.922Z",
+ "commit": "6f5971f",
+ "costruzione_ms": 24078,
  "anni": {
   "235": {
    "anno": 235,
@@ -3360,14 +3360,25 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
         "foronerva"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 250,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
        ]
       },
       {
@@ -3379,17 +3390,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -3532,13 +3532,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -3565,6 +3558,13 @@
        "che": "Castra Praetoria (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Castra Praetoria (106 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -3674,13 +3674,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -3707,6 +3700,13 @@
        "che": "Castra Praetoria (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Castra Praetoria (106 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -7194,16 +7194,16 @@
     }
    },
    "tempi": {
-    "prepara": 1099,
-    "strade": 584,
-    "piani": 168,
+    "prepara": 1088,
+    "strade": 600,
+    "piani": 156,
     "acquedotti": 8,
-    "appoggio": 29,
-    "scale": 69,
-    "ingressi": 76,
-    "ingombri": 513,
-    "facce": 181,
-    "gente": 168
+    "appoggio": 26,
+    "scale": 60,
+    "ingressi": 43,
+    "ingombri": 458,
+    "facce": 184,
+    "gente": 176
    },
    "dati": {
     "tappe": 59,
@@ -7218,13 +7218,13 @@
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1871129,
+    "triangoli": 1874215,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3359
+   "ms": 3215
   },
   "300": {
    "anno": 300,
@@ -10574,14 +10574,25 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
         "foronerva"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 225,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
        ]
       },
       {
@@ -10593,17 +10604,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -10629,10 +10629,10 @@
        ]
       },
       {
-       "x": 20,
-       "z": -55,
+       "x": 15,
+       "z": -65,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
-       "quanto": 150,
+       "quanto": 125,
        "dove": "Fori",
        "monumenti": [
         "forocesare",
@@ -10761,13 +10761,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -10794,6 +10787,13 @@
        "che": "Castra Praetoria (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Castra Praetoria (106 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -10903,13 +10903,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -10936,6 +10929,13 @@
        "che": "Castra Praetoria (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Castra Praetoria (106 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1255,
-    "strade": 844,
-    "piani": 188,
-    "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 58,
-    "ingressi": 40,
-    "ingombri": 469,
-    "facce": 188,
-    "gente": 152
+    "prepara": 1196,
+    "strade": 549,
+    "piani": 151,
+    "acquedotti": 5,
+    "appoggio": 23,
+    "scale": 61,
+    "ingressi": 45,
+    "ingombri": 474,
+    "facce": 171,
+    "gente": 180
    },
    "dati": {
     "tappe": 59,
@@ -14447,13 +14447,13 @@
    },
    "peso": {
     "disegni": 244,
-    "triangoli": 2109362,
+    "triangoli": 2112336,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3563
+   "ms": 3192
   },
   "410": {
    "anno": 410,
@@ -17908,14 +17908,25 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
         "foronerva"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 225,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
        ]
       },
       {
@@ -17927,17 +17938,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -17963,8 +17963,8 @@
        ]
       },
       {
-       "x": 20,
-       "z": -55,
+       "x": 15,
+       "z": -65,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
        "quanto": 150,
        "dove": "Fori",
@@ -18124,13 +18124,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -18150,6 +18143,13 @@
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Terme di Traiano (98 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -18266,13 +18266,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -18292,6 +18285,13 @@
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Terme di Traiano (98 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -18809,16 +18809,16 @@
     }
    },
    "tempi": {
-    "prepara": 1440,
-    "strade": 536,
-    "piani": 153,
+    "prepara": 1685,
+    "strade": 631,
+    "piani": 173,
     "acquedotti": 6,
-    "appoggio": 25,
-    "scale": 95,
-    "ingressi": 48,
-    "ingombri": 526,
-    "facce": 194,
-    "gente": 170
+    "appoggio": 33,
+    "scale": 97,
+    "ingressi": 44,
+    "ingombri": 593,
+    "facce": 202,
+    "gente": 192
    },
    "dati": {
     "tappe": 59,
@@ -18832,14 +18832,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 281,
-    "triangoli": 2195774,
+    "disegni": 282,
+    "triangoli": 2201250,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3561
+   "ms": 4090
   },
   "550": {
    "anno": 550,
@@ -22306,14 +22306,25 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
         "foronerva"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 225,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
        ]
       },
       {
@@ -22325,17 +22336,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -22372,8 +22372,8 @@
        ]
       },
       {
-       "x": 20,
-       "z": -55,
+       "x": 15,
+       "z": -65,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Curia",
        "quanto": 150,
        "dove": "Fori",
@@ -22526,13 +22526,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -22552,6 +22545,13 @@
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Terme di Traiano (98 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -22668,13 +22668,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -22694,6 +22687,13 @@
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Terme di Traiano (98 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -23412,15 +23412,15 @@
     }
    },
    "tempi": {
-    "prepara": 1217,
-    "strade": 498,
-    "piani": 152,
-    "acquedotti": 6,
-    "appoggio": 26,
-    "scale": 64,
-    "ingressi": 43,
-    "ingombri": 486,
-    "facce": 176,
+    "prepara": 1444,
+    "strade": 546,
+    "piani": 149,
+    "acquedotti": 4,
+    "appoggio": 25,
+    "scale": 57,
+    "ingressi": 45,
+    "ingombri": 518,
+    "facce": 183,
     "gente": 13
    },
    "dati": {
@@ -23436,13 +23436,13 @@
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2809687,
+    "triangoli": 2812717,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3077
+   "ms": 3393
   },
   "800": {
    "anno": 800,
@@ -27003,14 +27003,25 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
         "foronerva"
+       ]
+      },
+      {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 225,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
        ]
       },
       {
@@ -27022,17 +27033,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -27245,13 +27245,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -27264,6 +27257,13 @@
        "che": "Terme di Traiano (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "Terme di Traiano (98 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -28167,16 +28167,16 @@
     }
    },
    "tempi": {
-    "prepara": 1686,
-    "strade": 494,
-    "piani": 158,
-    "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 75,
-    "ingressi": 67,
-    "ingombri": 545,
-    "facce": 200,
-    "gente": 15
+    "prepara": 2069,
+    "strade": 658,
+    "piani": 153,
+    "acquedotti": 9,
+    "appoggio": 26,
+    "scale": 67,
+    "ingressi": 59,
+    "ingombri": 506,
+    "facce": 177,
+    "gente": 17
    },
    "dati": {
     "tappe": 59,
@@ -28190,14 +28190,14 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 272,
-    "triangoli": 3049746,
+    "disegni": 273,
+    "triangoli": 3052717,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4089
+   "ms": 4556
   },
   "852": {
    "anno": 852,
@@ -31827,10 +31827,10 @@
        ]
       },
       {
-       "x": 105,
-       "z": -120,
+       "x": 115,
+       "z": -125,
        "che": "Foro di Augusto e tempio di Marte Ultore e Foro di Nerva e tempio di Minerva",
-       "quanto": 275,
+       "quanto": 250,
        "dove": "Fori",
        "monumenti": [
         "foroaugusto",
@@ -31849,6 +31849,17 @@
        ]
       },
       {
+       "x": 45,
+       "z": -70,
+       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
+       "quanto": 225,
+       "dove": "Fori",
+       "monumenti": [
+        "foronerva",
+        "forocesare"
+       ]
+      },
+      {
        "x": 15,
        "z": -340,
        "che": "Mercati di Traiano e Foro di Traiano e basilica Ulpia",
@@ -31857,17 +31868,6 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
-       ]
-      },
-      {
-       "x": 45,
-       "z": -70,
-       "che": "Foro di Nerva e tempio di Minerva e Foro di Cesare e tempio di Venere Genitrice",
-       "quanto": 200,
-       "dove": "Fori",
-       "monumenti": [
-        "foronerva",
-        "forocesare"
        ]
       },
       {
@@ -32091,13 +32091,6 @@
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 44.3,
-       "z": -71.2,
-       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Fori"
-      },
-      {
        "x": 2350.3,
        "z": 465.1,
        "che": "Horti Spei Veteris / suolo: 6 punti",
@@ -32117,6 +32110,13 @@
        "che": "Mura leonine (dentro di sé): 4 punti",
        "quanto": 4,
        "dove": "San Pietro (446 m)"
+      },
+      {
+       "x": 45.5,
+       "z": -69.6,
+       "che": "Foro di Nerva e tempio di Minerva (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Fori"
       },
       {
        "x": -297.4,
@@ -33444,16 +33444,16 @@
     }
    },
    "tempi": {
-    "prepara": 1237,
-    "strade": 494,
-    "piani": 151,
-    "acquedotti": 4,
-    "appoggio": 25,
-    "scale": 58,
-    "ingressi": 48,
-    "ingombri": 575,
-    "facce": 198,
-    "gente": 14
+    "prepara": 1857,
+    "strade": 658,
+    "piani": 152,
+    "acquedotti": 6,
+    "appoggio": 26,
+    "scale": 73,
+    "ingressi": 62,
+    "ingombri": 605,
+    "facce": 255,
+    "gente": 43
    },
    "dati": {
     "tappe": 59,
@@ -33467,19 +33467,19 @@
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 256,
-    "triangoli": 3045575,
+    "disegni": 261,
+    "triangoli": 3081502,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3530
+   "ms": 4638
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12287,
+  "ms": 15778,
   "errori": 0,
   "testi": []
  },

@@ -469,3 +469,112 @@ UN GIRO CHIUSO ragionevole sono i punti 1-6: risponde allo spiazzo, alla via che
 - SENZA FONTE: materiale del centro della piazza; stato della piazza fra VI e IX secolo; suolo fra le case; tinta antica del travertino calpestato; tracciato della via ai piedi del colle a nord di Bellona; se la piazza del circo e quella dei templi si toccassero.
 - NON RAGGIUNTO O NON VISTO: le figure di Ciancio Rossetto 2018 (la pagina pubblica di Academia dà solo il testo); i frammenti 30, 35 e 37 della Forma Urbis su Stanford NON sono stati aperti in questo giro (visti solo nella fotografia di Gatti 1979 e nella sua pianta); Tucci pp. 231-236 non lette per intero; Notizie degli Scavi 1888, 1906 e 1909 non lette sul fascicolo.
 - DA FAR APRIRE ALL'UTENTE, in ordine di utilità: 1 Ciancio Rossetto 2018, fig. 4 (lastricato davanti al propileo) e fig. 9 (Academia, entrando); 2 *Bullettino Comunale* 1910, pp. 248-249 (la platea con la cunetta); 3 Coarelli 1997, *Il Campo Marzio*, sul circo Flaminio; 4 la voce «Circus Flaminius» del LTUR I, per la larghezza e il centro; 5 la pianta generale di Manacorda 2001, per le vie attorno alla Crypta.
+
+## 15. Capo nord-ovest della piazza, vie non fatte, via di Bellona, Pompeo (20 dicembre 2026, terzo giro, sola ricerca e misura)
+
+Consegna `src/prove/consegne/consegna-marcello-balbo-3-ricerca-nord-ovest-vie.md`. Misure su una copia di HEAD `6f5971f` (case 2.416). Strumenti, esiti e immagini in `src/prove/gmarcellobalbo/c3/`. Coordinate della piazza come nella sezione 13: l lungo i portici (x = −55,71 + 0,883 l − 0,469 t; z = −0,26 + 0,469 l + 0,883 t), t verso il fiume, in unità (10 m). Certezza: A letta o misurata su pianta, B dedotta, C ipotesi nostra.
+
+### 15.0 Che cosa è stato letto e guardato
+- LETTI: LTUR III (*Hercules Musarum*, pp. 17-19; *Hercules Custos*, pp. 13-14; *Neptunus in Circo*, pp. 341-342; *Mars in Circo*, pp. 226-227) e LTUR IV (*Porticus Philippi*, pp. 146-148; *Porticus Octavia*, pp. 139-141; *Porticus Pompei*, pp. 148-149; *Porticus Minucia Frumentaria*, pp. 132-133 in parte), dal testo in rete; Tucci 1993, pp. 229-232 (a piena risoluzione), pp. 234-242 (solo scorse, a bassa risoluzione).
+- GUARDATA E MISURATA: Tucci 1993, tav. XIII (base comunale 1:500, «molto precisa», p. 229 nota 3). Riportata sulla scena su 13 spigoli di isolati di oggi (OpenStreetMap): scala 0,323 m per punto contro 0,325 della barra; scarto medio circa 3,5 m, massimo 8 (isolati semplificati). La fronte dei portici torna a t 0,1-0,2: il posto vale entro 3-4 m. Strumenti `rip13.py`, `raddrizza.py`; immagini `rip13.png`, `lt-tucci.png`.
+- RIGUARDATA: Gatti 1979, fig. 1, raddrizzata nelle stesse coordinate (`lt-gatti.png`, `gatti-pompeo.png`). Le due piante concordano sull'edificio dei Calderari entro 4 m per lato.
+
+### 15.1 Il capo nord-ovest della piazza
+| Edificio | Che cosa è letto | Dove cade | Cert. | Esito |
+|---|---|---|---|---|
+| **Edificio di via S. Maria de' Calderari** (nome antico ignoto; per Wiseman e Zevi la fase domizianea del portico di Gneo Ottavio; per Zevi, poi, forse la Minucia Frumentaria) | Resti ancora in piedi: un arco di mattoni fra due colonne di travertino con architrave al n. 23B, un arcone al n. 29, una volta a crociera al primo piano ai nn. 30-31 (Tucci p. 230). Non oltrepassava la via davanti ai portici (Castagnoli, in Tucci). Due piani: i disegni del Rinascimento danno sopra «una parasta o una semicolonna sulla chiave dell'arco sottostante» (LTUR IV). Pianta della tav. XIII: corpo lungo e stretto, fronte a pilastri verso la piazza, una seconda fila di pilastri dentro, nicchie curve sul lato della via, capo est sotto S. Maria del Pianto | l da −26,3 a −17,3, t da 0,7 a 3,4 (Tucci); l da −26,5 a −17,9, t da 0,7 a 3,5 (Gatti): **circa 88 x 25 m**, proprio sull'angolo nord della piazza. Passo dei pilastri 7,7 m | A pianta e posto; B età (domizianea); altezza non letta | **SI DISEGNA** |
+| **Portico di Filippo** con Ercole delle Muse | Quadriportico «quasi completamente chiuso e privo di un accesso monumentale» verso la piazza, fronte allineata a quella d'Ottavia; podio alto 2,60 m accertati, forse fino a 4,70; podio intonacato, a riquadri di linee rosse sul bianco; dentro file di colonne e alberi; verso Ottavia un'intercapedine con due porticine. Tempio tondo, fondazione di 11 m, pronao «probabilmente tetrastilo», ancora nei Cataloghi regionari (IV secolo) | recinto l da −12,4 a −5,6, t da −9,7 a 0 (Gatti); l da −11,7 a circa −5 (Tucci); tempio a (l −9,2; t −6,4) in Gatti, (−8,7; −5,5) in Tucci | A posto della fronte e dell'angolo ovest; B il resto | **SI DISEGNA**, almeno il lato sud |
+| Portico di Gneo Ottavio | all'estremità nord-ovest dell'area; un lembo sul frammento 31hh continua la fronte di Filippo. Plinio ne parla forse come di cosa passata | posto della fronte sì, pianta no | C | non a sé: è, forse, l'edificio dei Calderari |
+| Marte in Circo | resti sotto gli stabili accanto a S. Salvatore in Campo: periptero 6 x 9-11 | in Gatti (−93,4; −13,0): circa 130 m a nord-ovest della piazza | A | fuori dal tema; oggi lì non c'è |
+| Nettuno in Circo | «la posizione resta indeterminata», forse nel settore nord-ovest | ignoto | — | **NO** |
+| Ercole Custode | nessun resto, forse settore ovest | ignoto | — | **NO** |
+| Magazzini di Cornelia | nulla nelle voci lette | ignoto | — | **NO** |
+
+**DIVERGENZA da scrivere in scheda.** Sulla fronte di Filippo le fonti non concordano: per Viscogliosi (LTUR, dalla Forma Urbis) è quasi tutta chiusa; per Tucci i sei basamenti trovati nel 1889-90 (interasse 3 m, allineati alle colonne d'Ottavia; due con basi di marmo) fanno pensare a «un lungo colonnato uniforme». Le due piante disegnano tutte e due le cose: un muro a t 0 e, davanti, una fila di pilastri a t 0,2-0,4 nel solo tratto l da −12,2 a −10.
+
+**PROPOSTA PIÙ PICCOLA CHE CHIUDE LA PIAZZA** (angoli in scena):
+1. *Edificio dei Calderari*: (−79,38; −11,76) (−71,43; −7,53) (−72,58; −5,37) (−80,53; −9,59), cioè l da −26,3 a −17,3, t da 0,95 a 3,40 (spostato di 2 m verso il fiume rispetto alla pianta, per lasciare la via). Fronte sud con 12 pilastri ogni 7,7 m e archi, seconda fila a t 2,65, muro di fondo a t 0,95 con nicchie curve. **Case toccate: nessuna. Vicoli: nessuno.** Altezza a schema, da dire: primo ordine 7,5 m, secondo 6, in tutto circa 13,5; sopra, una semicolonna sulla chiave di ogni arco (letto). Mattoni, con colonne e architravi di travertino (letto per i resti). Il suolo scende da 1,22 a 0,73 da ovest a est: pilastri fino a terra, cornice orizzontale, pavimento in due o tre ripiani.
+2. *Portico di Filippo, lato sud*: (−66,01; −7,09) (−60,71; −4,27) (−61,37; −3,04) (−66,66; −5,85), cioè l da −12,3 a −6,3, t da −1,2 a 0,2; fra lui e il portico d'Ottavia del modello 3 m. Podio di 2,60 m a riquadri rossi su bianco, muro chiuso, sei pilastri davanti all'angolo ovest. **Case toccate: nessuna** (la 1985 resta a 17 m).
+3. *L'orlo nord-ovest* (da (−80,5; −9,6) a (−83,1; −4,1), 61 m): nessun edificio con fonte. Invece del taglio: un ciglio di blocchi di travertino rialzato di 20-30 cm con una cunetta al piede (Tucci descrive muro di tufo, platea e cunetta al piede, ma a piazza Giudea: qui è analogia, C) e dietro una fascia di terra battuta di 6-8 m. Ci arrivano già due vicoli, a (−81,05; −8,65) e (−80,79; −2,87), e sull'angolo nord la via 23: nessuna via nuova. La casa 1973 tocca già l'orlo col suo fianco: la fascia lì si ferma contro la casa.
+4. *La via 23 fra l −27 e l −9* va spostata di 5 m verso nord, se no passa dentro il muro di fondo dei Calderari: (−84; −13,5) (−79,45; −12,55) (−78,41; −11,87) (−70,91; −7,88) (−69,61; −7,13) (−67,43; −5,47) (−64,1; −3,64). Così sta sulla via vera (Tucci: bordi a t 0 e 0,9; il modello oggi a t 0,95). Nessuna casa toccata; 1 m fra ciglio e muro. Il tracciato vecchio resta in `VIE_NASCITA` (c'è già).
+
+**SE SI VUOLE FILIPPO INTERO** (recinto chiuso, file di colonne, alberi, tempio tondo): l da −12,3 a −6,3, t da −9,1 a 0,2, angoli (−62,30; −14,06) (−57,01; −11,25) (−61,37; −3,04) (−66,66; −5,85); 6-7 m più corto del vero, perché la Crypta del modello arriva più a sud. Ci sta dentro la casa 1985: il primo posto libero di quella misura è a (−62,99; −29,11), a nord di Botteghe Oscure, **178 m più in là**. Decide la sessione principale; la proposta nostra è questa, perché col solo lato sud dall'alto si vede una casa dove c'era il tempio.
+
+**ANNI.** Letti: il tempio nei Cataloghi regionari; i Calderari in piedi in parte ancora oggi. «Non si conoscono le vicende successive al I secolo» (LTUR, Filippo). Quindi: in uso fino al 400 (B); dopo, scelta nostra da dire in scheda. Nell'800 e nell'852 il capo est dei Calderari (tre o quattro campate, con la volta del primo piano) resta in piedi, perché lo è oggi; il resto a pilastri rotti. Di Filippo nulla in vista: solo il podio.
+
+### 15.2 Le vie della 14.6 non fatte (riprovate sulla città di oggi)
+Prova in `c3/piazza.py`, `posti.py`, `posti2.py`; pendenze in `c3/d4.js`. Le larghezze sono quelle intere; nel generatore `larga` è la MEZZA larghezza (0,25 per 5 m).
+
+| Via | Capi | Case, spostamenti | Pendenza | Esito |
+|---|---|---|---|---|
+| **E1** dei Polacchi (XVIII), 5 m: (−48,3; −25,88) (−47,4; −24,7) (−46,9; −22,3) (−47; −20,2) (−47,7; −16,7) (−49,1; −14,6) | nord: sulla 49. Sud: sulla H6 (o sulla E3) | nessuna | oggi 17% in un punto, media 5%: con un ripiano fra (−47,1; −23,1) e (−47,9; −16,4) scende al 6,3% (riporto al più 1,4 m, taglio 0,3) | **SÌ**, certezza A |
+| **G1** (XVII), 4 m: (−46,95; −22,5) (−42,5; −23,4) (−40,7; −23,5) | ovest: sulla E1. Est: sulla via di Bellona (48) | nessuna | 7% | **SÌ**, certezza A; gli ultimi 20 m a est sono raccordo nostro |
+| **H6** Falegnami e Funari, 5 m: (−49,1; −14,6) (−55,4; −14,65) (−62,6; −14,5) (−65; −14,55) (−67,2; −15,8) (−70; −16,6) (−73,9; −16,75) (−76,3; −15,1) (−77,5; −14,3) (−79,5; −12,45) | est: sulla E1. Ovest: sulla 23 | **1984 di 23,8 m** verso sud, da (−70; −15) a (−70,6; −12,7); **1985 di 2 m** verso sud, a (−63; −11,1). Distanze dopo: 1980 1,9 m, 1983 2,7, 1984 2,3, 1985 2,1 | oggi 18% fra x −61 e −67; col ripiano 8%, ma tagliando il suolo di 2,9 m | **SÌ, ma per ultima**: certezza A da x −66 a x −73 (basolato NSc 1894, sotto la via di oggi), B il resto. Fra Crypta e portico d'Ottavia passa in 4 m liberi |
+| **E3** da E1 a Bellona: (−49,1; −14,6) (−46,5; −13,4) (−43,6; −9,6) (−43,2; −5) (−42,55; −1,6) | sulla E1 e sul capo comune di 47 e 48 | nessuna | 6% | **solo se non si fa la H6**, per non lasciare cieca la E1: IPOTESI NOSTRA, corre a 30-60 m dalla 48 |
+| **F1** (XVI) | E1 e 48 | passa in mezzo alla 1995, che non ha un posto libero entro 60 m | 17% | **NO** |
+| **I1** San Nicola, **L1** Torre Argentina | sud: sulla 49 (I1); nord: nel nulla per tutte e due | I1 tocca la 1986 | 5-6% | **NO** finché non c'è una via a nord di Pompeo e dell'area sacra (via del Sudario, XXXVII) |
+| **J1** a sud di Pompeo | — | — | — | **già fatta**: è la 49; resta solo da spostare (15.4) |
+| **N1** traversa | 49 e 23 | 1966 di 21 m | 10% | **NO**: la via Tecta (40) unisce già le due vie 60 m più a ovest |
+| **O1** Aesculeti | est: 53 m oltre l'orlo della piazza, nel nulla | cinque case (1964, 1967, 1968, 1970, 1974); la 1974 non trova posto entro 60 m | 5% | **NO** in questo giro: chiede di rifare l'isolato |
+
+**L'ingresso della Crypta.** In Gatti le vie XVI e XVII finiscono contro il lato est, ai due fianchi dell'esedra. In `teatri.md` e nelle voci lette non c'è un ingresso da quel lato: non trovato (cercato in `teatri.md`, in questo fascicolo, in Montalbano; la pianta generale di Manacorda 2001 non è raggiunta). Per questo la G1 comincia dalla via dei Polacchi, che passa davanti alla Crypta, e il mozzicone di 25 m fino al muro non si disegna: nessuna via finisce contro un muro.
+
+### 15.3 La via di Bellona (voce 48) sotto l'8%
+**Profilo di oggi** (ogni 10 cm in `c3/esiti/d3.json`; s in unità dal capo sud, quote in unità): s 0 0,20; 3 0,26; 4,2 0,37; 6 0,61; 7,8 0,85; 9 1,01; 10,7 1,21; 11,3 1,25; 14,2 1,35; 18 1,46; 22,5 1,53; 28,2 1,67. Il 14% sta tutto fra s 3,6 e s 10; da s 11 in su la via sale del 3%. In media sono 5,2%: il dislivello c'è, è mal distribuito. Il suolo lì è la curva della maglia fine del Campidoglio (`campiW` 1 da s 6,6), non una fonte. In più la via oggi pende di traverso fino al 20%.
+
+**PROPOSTA, provata sulla copia.** Una riga in `RIPIANI` di `js/base.js` (prima di `RIP_COLLE`, che legge i ripiani con `cede`):
+`{via:48, x0:-43.2, x1:-36.2, z0:-14.7, z1:-1.5, D:1, Dmax:2, scarpa:1.5, pend:.12, cammino:true, passi:12, cede:true, rampa:[[-42.55,-1.6,.2],[-38.173,-14.556,1.38]]}`
+| | oggi | proposta |
+|---|---|---|
+| pendenza massima su 10 m / su 60 m | 14% / 13,3% | **8% / 7,7%** |
+| pendenza di traverso | 20% | 10% |
+| riporto massimo / taglio massimo sulla via | — | 1,8 m a s 3,6 (z −5,2) / 1,9 m a s 10,7 (z −10,2) |
+| pendio più forte accanto alla via | 37% | 43%, in un punto a ovest, a (−42,75; −7) |
+| case | 2.416 | 2.416; l'altezza di sei case cambia al più di 2 cm |
+| vie 23 e 47, Apollo, Bellona | — | fermi (al più 5 cm sul capo comune) |
+
+Non è il 6% della fonte, che vale per i 5 m scavati. Più dolce non si può senza tagliare più di 2 m accanto alle case 1996 e 2003, che stanno a 1-2 m dal marciapiede. La variante che si ferma a (−37,842; −13,402; 1,347) taglia 1,3 m invece di 1,9 ma resta al 9%. **Un muretto** basso a ovest fra z −4 e z −8 terrebbe il riporto senza scarpata: è scelta nostra. NON PROVATI: collaudo, vedute, case 1996 e 2003 guardate da terra (il taglio passa a 1 m dalla 1996: lì lo zoccolo si scopre).
+
+### 15.4 La via 49 a ovest e il portico di Pompeo: chi è fuori posto
+| Linea | Fonte | z |
+|---|---|---|
+| muro sud del portico, vero | Gatti fig. 1 riportata (scarto 1,3 m) | **−24,9** |
+| muro sud del portico, modello | `portico(B,13.5,18,0,0,-11,…)` | **−24,05** |
+| via antica (XXX) sotto via di Sant'Anna e vicolo dei Chiodaroli | OpenStreetMap; LTUR IV e Montalbano: «limite meridionale del complesso» | −23,9 / −24,0 |
+| via 49 nel modello | `VIE` | −22,0 |
+| lato nord del portico, vero (linea grossa di Gatti) / modello | | −38,4 / −37,55 |
+| Hecatostylum, vero / modello | Gatti | −38,4…−39,8 / −37,4…−38,8 |
+| asse della Curia di Pompeo, in piedi nell'area sacra | OpenStreetMap | −31,35 (portico del modello −30,8; portico vero −31,65) |
+| centro della cavea, vero / modello | Gatti | −31,0 / −30,8 |
+
+**È FUORI POSTO IL PORTICO, di 8,5 m verso sud, tutto insieme con l'Hecatostylum**; il teatro è giusto (2 m). La larghezza del modello, 135 m, è quella del LTUR (180 x 135 m) e torna con Gatti: da −24,9 a −38,4. Non è il solo lato sud: stringerlo e basta darebbe un portico di 126 m, contro la fonte. L'asse vero del portico e della Curia sta 5-8 m a nord di quello del teatro: oggi il modello li mette sulla stessa linea.
+
+**LA VIA SI CORREGGE QUASI TUTTA SENZA TOCCARE POMPEO.** Oggi la mezzeria della 49 sta a 20 m dal muro del portico del modello: c'è posto per portarla 14 m più a nord. Tracciato provato (`c3/via49.py`, `d5.js`), larga 9 m come ora: **(−106; −22) (−93,8; −22) (−91,2; −22,6) (−88,5; −23,45) (−74,2; −23,45) (−71,5; −24,35) (−66,3; −25,2)**, poi come oggi. Il ciglio passa a 1,5 m dal portico, a 0,9 m dalla cavea, a 3,9 m dall'area sacra; nessuna casa entro 3 m; pendenza uguale a oggi (8%). Lo scarto dall'asse di via di Sant'Anna scende da 19 a 5 m. A ovest di x −88 la via deve comunque scendere a −22 per girare attorno alla cavea, come oggi fanno vicolo dei Chiodaroli e via dei Giubbonari.
+
+**IL PORTICO, IN UN GIRO SUO.** Dentro la voce `pompeo` (x locale = z + 30,8): portico, colonne interne, alberi, Curia e Hecatostylum di −0,85 in x locale; teatro, scena e tempio fermi. Dopo, la via va a z −23,95, cioè sull'asse di via di Sant'Anna, con 5 m fra ciglio e muro: (−88,5; −23,45) diventa (−86,5; −23,95) e (−74,2; −23,45) diventa (−74,2; −23,95).
+**Che cosa ne dipende**: il secondo cerchio di `zone` (0; −14), l'Hecatostylum (`hecatostylum`), i 21 olmi e i platani di `PIANTE_HORTI` (`js/monumenti.js`, riga 8853), i pali del velario in fondo alla geometria, la casa 52 (a (−87,76; −42,09)), che andrebbe 8 m più a nord e ha posto libero; `RM.h` sotto il portico e quindi i ranghi delle case (la zona non si muove se si lascia ferma a mano). È un giro piccolo (una voce, una via, una casa), ma da non unire a questo: tocca l'Hecatostylum e gli alberi, e va riprovato `?fronti=tutte`. La riserva 1533 va corretta: lo scarto della via è circa 19 m e non 12, quello del portico 8,5.
+
+### 15.5 Tabella per chi costruisce, in ordine
+| N. | Che cosa | Dove | Case da spostare | Cert. |
+|---|---|---|---|---|
+| 1 | Via 23 sulla sua linea fra l −27 e l −9 (15.1, punto 4) | `VIE` in `src/roma/genera.mjs` | nessuna | A |
+| 2 | Edificio dei Calderari, voce nuova in fondo a `M`; zona `'tiene'`, pilastri con gli spigoli al suolo | (−79,38; −11,76) (−71,43; −7,53) (−72,58; −5,37) (−80,53; −9,59) | nessuna | A pianta, C altezze e anni |
+| 3 | Portico di Filippo, lato sud (o intero: decide la sessione principale) | (−66,01; −7,09) (−60,71; −4,27) (−61,37; −3,04) (−66,66; −5,85) | nessuna (intero: la 1985 di 178 m) | A fronte, C altezze |
+| 4 | Orlo nord-ovest: ciglio, cunetta, fascia di terra battuta | da (−80,5; −9,6) a (−83,1; −4,1) | nessuna | C |
+| 5 | Ripiano della via di Bellona | riga di `RIPIANI` al 15.3 | nessuna | la pendenza della fonte è 6%, qui 8 |
+| 6 | Via 49 a ovest, 14 m più a nord | tracciato al 15.4 | nessuna | A entro 5 m |
+| 7 | Vie E1 (col ripiano) e G1 | tracciati al 15.2, in coda a `VIE` | nessuna | A |
+| 8 | Via H6 (Falegnami e Funari), con E1 | tracciato al 15.2 | 1984 di 23,8 m, 1985 di 2 m, tutte e due verso sud | A / B |
+
+I punti 7 e 8 vanno insieme: senza la H6 la E1 resta cieca a sud. Se la H6 non si fa, al suo posto la E3, che è ipotesi nostra.
+
+Carta di tutto, guardata: `src/prove/gmarcellobalbo/c3/carta-proposta.png`. Dalla carta, due cose da non scordare:
+- **col punto 6 il vicolo** che sale da (−77,77; −11,68) a (−80,87; −21,71) resterebbe cieco 14 m prima della via: il capo va allungato fino alla mezzeria nuova, circa (−81,3; −23,4); lo stesso vicolo viene attraversato dalla H6;
+- **coi punti 2 e 3 il lato nord della piazza non è chiuso per intero**: fra i Calderari e Filippo, da l −17,3 a −12,3, restano 50 m aperti sulla via 23 e sulle case. È il posto di piazza Giudea, dove le fonti danno solo un muro di blocchi di tufo con platea e cunetta al piede (Tucci): la sua altezza non è letta.
+
+### 15.6 Senza fonte, non provato, da decidere
+- SENZA FONTE: altezze di tutti e due gli edifici; nome dei Calderari; colore e stato dopo il IV secolo; che cosa chiudesse il lato corto di nord-ovest; a nord di Bellona il tracciato della 48; un ingresso della Crypta dal lato delle vie XVI e XVII.
+- NON LETTO: Tucci 1994-95 (studio sull'edificio dei Calderari); Coarelli 1997; i disegni di Peruzzi e Sangallo (Lanciani, figg. 192-194), che darebbero gli alzati; i frammenti 31hh e 39 della Forma Urbis in originale; Tucci pp. 234-242 a piena risoluzione.
+- NON PROVATO: collaudo, vedute, pendenze di traverso delle vie nuove, vicoli tagliati dalle vie nuove; `?fronti=tutte`.
+- DECIDE LA SESSIONE PRINCIPALE: 1 Filippo solo lato sud o intero; 2 H6 (due case, un taglio di 2,9 m) o E3 (ipotesi, nessuna casa); 3 quando fare il giro di Pompeo; 4 il muretto lungo la via di Bellona.
+- DA FAR APRIRE ALL'UTENTE: Lanciani, *Ruins and Excavations* 1897, pp. 496-499, figg. 192-194 (alzati dei Calderari).
