@@ -859,15 +859,56 @@ function trameBasoli(){ var W=512, N=12, r=RM.casuale(4242), C=[], i, j, k, x, y
     D[o]=Math.round(255*(1-fu)*C[s][2]*(.72+.28*bo)); D[o+1]=Math.round(255*fu); D[o+2]=Math.round(255*C[s][3]); D[o+3]=255; }      // R tono della pietra (spigoli consumati più scuri), G la fuga, B un numero per pietra
   g.putImageData(im,0,0);
   var t=new THREE.CanvasTexture(cv); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t; }
+/* Il travertino delle piazze, lastra per lastra (20 dicembre 2026, giro fra Marcello e Balbo; l'utente: «Fai il disegno in alta definizione, come quello della curia di prima?»).
+   Fino a oggi il travertino era la trama dei basoli (poligoni) tinta di chiaro: dall'alto una distesa uniforme. Ora le lastre sono rettangolari, come nelle fotografie GUARDATE: Vitti 2010,
+   pp. 562-563, figg. 10-12 (lo scavo del 2007 ai piedi del teatro di Marcello: corsi sfalsati, giunti larghi e scuri, spigoli consumati, rappezzi; lastre di 1,20-1,40 x 0,60-0,70 m, quelle
+   accanto al teatro seguono la curva della cavea, quelle fra i templi sono quasi a squadra coi podi); il lastricato del Lacus Curtius nel Foro (Wikimedia Commons, RomaForoRomanoLacusCurtius.jpg:
+   grigio, lastre in file lunghe, spigoli tondi, pori, erba nei giunti). Nella piazza del circo Flaminio lastre di 1,30-2,10 x 1,33 m (Notizie degli Scavi, fascicolo
+   src/testi/dossier/fori-e-riva-tevere.md, 14.1) parallele ai portici, con la cunetta a 11 m dalle colonne. Tinte, vene, macchie e rotture sono disegno nostro.
+   Tre scale, ognuna spenta prima di scendere sotto il pixel (dx e dy: quanto si sposta il punto da un pixel all'altro): da vicino vene, pori allungati, crepe e spigoli; a mezza
+   distanza i corsi e il tono di ogni lastra; dall'alto i gruppi di lastre, le macchie larghe e la cunetta. Esce il colore; tb prende tono, giunto e numero della lastra, così erba,
+   lastre mancanti e terra degli anni tardi (codice delle strade, sotto) agiscono sulle lastre; lu dice quanto si è lontani. Niente seno (sui telefoni). Solo geometria del piano: nessuna
+   trama, nessun programma in più. */
+var TRAV_GLSL=['float hT(vec2 i){ vec2 q=fract(i*vec2(0.1031,0.103)); q+=dot(q,q.yx+33.33); return fract((q.x+q.y)*q.x); }',
+  'float nT(vec2 p){ vec2 i=floor(p); vec2 f=p-i; f=f*f*(3.0-2.0*f); return mix(mix(hT(i),hT(i+vec2(1.0,0.0)),f.x),mix(hT(i+vec2(0.0,1.0)),hT(i+vec2(1.0,1.0)),f.x),f.y); }',
+  'float giT(float d,float jw,float w,float passo){ float c=(1.0-smoothstep(jw-w,jw+w,d))*min(1.0,jw/w); return mix(c,2.0*jw/passo,smoothstep(0.22,0.55,w/passo)); }',      // un giunto largo 2 jw visto con un pixel largo 2 w; quando il pixel si avvicina al passo dei giunti resta la media
+  'vec3 travT(vec2 p,vec2 dx,vec2 dy,vec4 mS,vec4 mM,vec4 mL,out vec4 tb,out float lu){',
+  '  vec2 c=p-vec2(-50.455,9.595); float r=length(c); vec2 a=vec2(0.883,0.469); vec2 q; float L=0.17; float H=0.133; float sem=0.0; float giro=0.0;',
+  '  if(r<7.475 && c.x*0.3258-c.y*0.9454>-0.2){ H=0.065; float rr=(floor(r/H)+0.5)*H; giro=floor(6.28318*rr/0.13+0.5); L=6.28318*rr/giro; a=vec2(-c.y,c.x)/r; q=vec2((atan(c.y,c.x)/6.28318+0.5)*giro*L,r); sem=311.0; }',      // attorno alla cavea: i corsi sono cerchi
+  '  else { if(p.x>-50.2 && p.y<3.055){ a=vec2(1.0,0.0); L=0.13; H=0.065; sem=127.0; } else if(p.x>-46.5){ a=vec2(-0.3262,-0.9453); L=0.14; H=0.07; sem=509.0; } q=vec2(dot(p,a),dot(p,vec2(-a.y,a.x))); }',      // davanti ad Apollo e Bellona; Foro Olitorio (parallele alle fronti dei templi); se no la piazza del circo
+  '  vec2 b=vec2(-a.y,a.x); float px=0.6*(abs(dot(dx,a))+abs(dot(dy,a)))+0.0002; float py=0.6*(abs(dot(dx,b))+abs(dot(dy,b)))+0.0002;',      // mezzo pixel lungo il corso e di traverso
+  '  float v=q.y/H; float m=floor(v+0.5); float ey=v-m-0.07*(hT(vec2(m,sem+3.0))-0.5)*step(giro,0.5); float j=ey<0.0?m-1.0:m; ey=abs(ey)*H;',
+  '  float Lj=giro>0.5?L:L*(0.92+0.17*hT(vec2(j,sem+17.0))); float u=q.x/Lj+hT(vec2(j,sem+29.0)); float k=floor(u+0.5); float kk=giro>0.5?mod(k,giro):k; float ex=u-k-0.26*(hT(vec2(kk,j+sem))-0.5);',
+  '  float i=ex<0.0?k-1.0:k; float sx0=(u-i-0.5)*Lj; if(giro>0.5) i=mod(i,giro); ex=abs(ex)*Lj; vec2 id=vec2(i,j+sem); float h1=hT(id); float h2=hT(id+vec2(57.0,11.0)); float h3=hT(id+vec2(13.0,83.0));',
+  '  lu=smoothstep(0.3,0.9,max(px/L,py/H)*2.0); float vi=1.0-smoothstep(0.0016,0.0045,max(px,py));',      // lu: le lastre si fondono nella media; vi: il disegno fine, spento quando un pixel copre 4-5 cm
+  '  float jw=0.0007+0.0011*h3; float irr=vi>0.0?(nT(q*47.0)+nT(q*131.0+3.0)-1.0)*0.0016*vi:0.0; float gx=giT(ex+irr,jw,px,Lj); float gy=giT(ey+irr,jw*1.15,py,H); float gi=max(gx,gy);',
+  '  float gr=nT(q/vec2(1.15,0.75)+sem); float gr2=nT(p/3.1+7.0); float to=mix(0.5,h1,1.0-lu);',      // gruppi di lastre di circa 10 m, e di 30
+  '  vec3 col=vec3(0.384,0.381,0.366)*(0.74+0.36*to)*(0.76+0.48*gr)*(0.72+0.56*gr2);',
+  '  float sc=step(0.9,h2); float ch=step(h2,0.07); col=mix(col,vec3(0.25,0.25,0.242),sc*0.55*(1.0-lu)); col=mix(col,vec3(0.55,0.53,0.48),ch*0.45*(1.0-lu));',      // una lastra su dieci grigio scura, poche chiare: rappezzi
+  '  col=mix(col,col*vec3(0.9,0.97,1.03),h3*0.5*(1.0-lu)); col=mix(col,vec3(0.25,0.238,0.215),0.62*smoothstep(0.46,0.72,mS.r*0.5+mL.g*0.5)+0.3*smoothstep(0.5,0.75,mL.r)); col*=0.93+0.14*mM.r;',      // macchie larghe: polvere, acqua, passi
+  '  if(vi>0.0){ vec2 s=vec2(sx0,q.y-(j+0.5)*H); float an=(h3-0.5)*0.7+step(0.85,h1)*1.5; vec2 ca=vec2(1.0-an*an*0.5+an*an*an*an/24.0,an-an*an*an/6.0+an*an*an*an*an/120.0); vec2 z=vec2(s.x*ca.x+s.y*ca.y,s.y*ca.x-s.x*ca.y)+vec2(h1,h2)*9.0;',      // z: il verso dei letti della pietra, lastra per lastra
+  '    float ond=nT(z*vec2(22.0,30.0)); float ve=nT(vec2(z.x*16.0,z.y*210.0+ond*2.2))*0.6+nT(vec2(z.x*34.0+5.0,z.y*520.0+ond*3.0))*0.4; col*=1.0+vi*(0.34*(ve-0.5)); col=mix(col,col*vec3(1.05,0.96,0.83),vi*smoothstep(0.55,0.8,ve)*0.7);',      // vene: fasce di 1-5 cm, ondulate
+  '#ifndef TRAV_LIEVE',      // sui telefoni (TEL_DEF) niente pori: con la camera a terra in mezzo alla piazza il travertino costava 0,8 ms in più (20 dicembre 2026)
+  '    float fin=1.0-smoothstep(0.0005,0.0014,max(px,py)); if(fin>0.0){ float let=nT(vec2(z.x*7.0,z.y*95.0+ond*1.4)+40.0); for(int n=0;n<2;n++){ float fn=float(n); vec2 sca=mix(vec2(118.0,460.0),vec2(44.0,190.0),fn); vec2 po=vec2(z.x*sca.x,z.y*sca.y+ond*2.4)+fn*17.0; po.x+=hT(vec2(floor(po.y),5.0)); vec2 ip=floor(po); float hp=hT(ip+fn*31.0); float hq=fract(hp*37.7); vec2 fp=po-ip-vec2(0.4+0.2*hq,0.4+0.2*fract(hp*91.3));',
+  '      float gra=0.35+0.65*hq; fp.y+=(nT(po*vec2(3.0,1.0)+9.0)-0.5)*0.5; float bu=(1.0-smoothstep(0.45,1.0,length(fp*vec2(2.1,2.7)/gra)))*step(mix(0.97,mix(0.6,0.86,fn),smoothstep(0.45,0.75,let)),hp); col*=1.0-(0.34+0.2*fn)*bu*fin; } }',      // pori allungati lungo i letti della pietra, fitti solo in certe fasce: piccoli di 2-6 cm, e rari di 8-15 (misure a occhio)
+  '#endif',
+  '    float or=min(ex,ey); col*=1.0-vi*0.14*(1.0-smoothstep(0.0,0.006,or-jw+irr)); col*=1.0+vi*0.07*smoothstep(0.004,0.009,or)*(1.0-smoothstep(0.009,0.02,or));',      // spigoli consumati
+  '    if(h3>0.86){ float ct0=s.x-0.05*(h1-0.5)-(h2-0.5)*1.2*s.y-(nT(vec2(q.y*75.0,j))-0.5)*0.012; float cr=abs(ct0); float cw=0.0004+0.0006*h1; float cg=(1.0-smoothstep(cw-px,cw+px,cr))*min(1.0,cw/px); gi=max(gi,cg*0.8); col*=1.0+vi*0.1*(step(0.0,ct0)-0.5); }',      // una lastra su sette è rotta
+  '    float sch=smoothstep(0.62,0.74,mM.g)*(1.0-smoothstep(0.0,0.012,or)); gi=max(gi,sch*0.6*vi); }',      // sbreccature lungo i bordi
+  '  col=mix(col,vec3(0.066,0.062,0.055)*(0.8+0.5*mM.r),gi*0.9);',
+  '  vec2 pz=p-vec2(-55.71,-0.26); float lz=dot(pz,vec2(0.883,0.469)); float tz=dot(pz,vec2(-0.469,0.883))-1.1; float cun=smoothstep(-26.6,-26.3,lz)*(1.0-smoothstep(-1.75,-1.6,lz));',      // la cunetta: lungo i portici, fino al propileo
+  '  if(cun>0.0 && abs(tz)<0.6){ float wc=py; float ct=abs(tz); float so=(1.0-smoothstep(0.0175-wc,0.0175+wc,ct))*min(1.0,0.0175/wc); float ci=(1.0-smoothstep(0.03-wc,0.03+wc,ct))*min(1.0,0.03/wc); col*=1.0-cun*0.42*(1.0-smoothstep(0.03,0.16+0.36*mS.g,ct)); col=mix(col,vec3(0.38,0.372,0.35),cun*ci*0.5*(1.0-so)); col=mix(col,vec3(0.135,0.125,0.105)*(0.75+0.5*mM.r),cun*so*0.92); gi=max(gi,cun*so); }',      // 35 cm di canale scuro, il bordo chiaro, l'acqua che macchia le lastre vicine
+  '  tb=vec4(mix(0.6,0.35+0.55*h1,1.0-lu)*(1.0-gi),gi,mix(0.5,h2,1.0-lu),1.0); return col; }'].join(String.fromCharCode(10));
 RM.annoStrade={value:0}; RM.moduli.push(function(anno){ RM.annoStrade.value=anno; });      // l'anno per le strettoie delle strade (4 dicembre 2026)
 if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(10), TVs=RM.trameVeste(), SV=RM.statoVie;
   sh.uniforms.uVeste=RM.vesteU; sh.uniforms.tMacchie={value:TVs.macchie}; sh.uniforms.tBasoli={value:RM.trameBasoli||(RM.trameBasoli=trameBasoli())};
   sh.uniforms.uTardoS=RM.tardoU; sh.uniforms.tStatoV=SV.tex; sh.uniforms.uBoxV=SV.box; sh.uniforms.uAnnoV=SV.anno; sh.uniforms.uEsternoV=SV.esterno; sh.uniforms.uAnnoC=SV.annoC;
   sh.uniforms.uAnnoS=RM.annoStrade;      // 4 dicembre 2026: fuori dagli anni della porta o dell'arco il vertice va nella posizione larga (aAlt, aTempo: stradeIncroci)
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'attribute float aTenuta; attribute vec2 aIncr; attribute vec3 aAlt; attribute vec2 aTempo; uniform float uAnnoS; varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc;').replace('#include <begin_vertex>','#include <begin_vertex>'+A+'if(uAnnoS<aTempo.x || uAnnoS>=aTempo.y) transformed=aAlt;'+A+'vXZs=transformed.xz; vUvS=uv; vTen=aTenuta; vInc=aIncr;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;'+A+'float dSegV(vec2 p,vec2 a,vec2 b){ vec2 pa=p-a, ba=b-a; return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0)); }')      // dSegV: distanza da un segmento (le eccezioni del battuto, sotto)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vXZs; varying vec2 vUvS; varying float vTen; varying vec2 vInc; uniform float uTardoS; uniform float uVeste; uniform sampler2D tMacchie; uniform sampler2D tBasoli; uniform sampler2D tStatoV; uniform vec4 uBoxV; uniform float uAnnoV; uniform float uEsternoV; uniform float uAnnoC;'+A+'float dSegV(vec2 p,vec2 a,vec2 b){ vec2 pa=p-a, ba=b-a; return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0)); }'+A+(TEL_DEF?'#define TRAV_LIEVE'+A:'')+TRAV_GLSL)      // dSegV: distanza da un segmento (le eccezioni del battuto, sotto)
     .replace('#include <color_fragment>',['#include <color_fragment>',
       'if(vTen<-0.5 && uVeste<0.5) discard;',      // a «bassa» niente vicoli: resta solo la tinta del suolo
+      'if(vTen<-0.61 && vTen>-0.65) discard;',      // 20 dicembre 2026: il nastro della via 23 sotto le lastre della piazza (aTenuta -0,62, stradeIncroci) non si vede mai: non si calcola
       'if(uVeste>0.5){ float sx=(vUvS.x-0.5)*2.0; float bx=abs(sx); vec2 p=vXZs; float fwB=fwidth(vUvS.x)*2.0+0.002;',
       '  vec4 mS=texture2D(tMacchie,p/9.0); vec4 mL=texture2D(tMacchie,p/70.0+0.3); vec4 mM=texture2D(tMacchie,p/2.7+0.61);',
       '  vec4 tb=texture2D(tBasoli,p*1.39);',      // una piastrella ogni 7,2 m, dodici pietre per lato: basoli di circa 60 cm (prima p*0.83, un metro)
@@ -875,8 +916,10 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  float dLoc=mix(uEsternoV,stv.g,smoothstep(0.05,0.35,stv.a)); float dg=1.0-(1.0-dLoc)*(1.0-uAnnoV);',
       '  float vic=step(vTen,-0.5);',      // i vicoli fra le case (js/citta.js, aTenuta negativa): ci sono solo dove attorno ci sono case, e, dove un monumento li copre, fino all'anno del cantiere
       '  float trt=vic*step(-0.9,vTen)*step(vTen,-0.7); float trv=vic*step(-0.65,vTen);',      // 5 dicembre 2026 (archi da vicino, parte 0): aTenuta -0,8 i tratti d'accesso ai monumenti, -0,6 il Foro Olitorio a lastre di travertino, -0,92 il Foro Boario battuto (js/citta.js); tratti e piazze stanno dove la tabella li mette, anche senza case attorno (prima il Foro Boario spariva lontano dalle case)
-      '  if(vic>0.5){ if((stv.a<0.1+0.08*mS.r && vTen<-0.95) || (vTen<-1.5 && uAnnoC>=-vTen) || mS.g<0.55*uTardoS) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(dg>0.86+0.08*(mL.r-0.5)) discard; }',      // fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
-      '  float ten=max(vTen,0.0); float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
+      '  vec2 dXt=dFdx(vXZs); vec2 dYt=dFdy(vXZs); float lunT=0.0; vec3 tra=vec3(0.0); float cam=0.0; if(trv>0.5){ tra=travT(p,dXt,dYt,mS,mM,mL,tb,lunT); sx=0.0; bx=0.0;',      // 20 dicembre 2026: le lastre di travertino (TRAV_GLSL, sopra); sx a zero: la via 23 sopra la piazza non si stringe a sentiero
+      '    if(uAnnoC>560.0 && p.x<-57.0){ float dP=min(min(dSegV(p,vec2(-79.8,-12.5),vec2(-73.8,-8.8)),dSegV(p,vec2(-73.8,-8.8),vec2(-59.6,-1.0))),min(dSegV(p,vec2(-59.6,-1.0),vec2(-58.4,0.9)),min(dSegV(p,vec2(-58.4,0.9),vec2(-58.6,5.0)),dSegV(p,vec2(-58.6,5.0),vec2(-59.3,9.5))))); cam=smoothstep(560.0,700.0,uAnnoC)*(1.0-smoothstep(0.2,0.3,dP+0.16*(mM.r-0.5)+0.1*(mS.b-0.5))); } }',      // cam: negli anni tardi la via 23 attraversa la piazza come pista battuta (i punti sono quelli della voce 23 in src/roma/genera.mjs), se no finirebbe nel nulla al suo orlo
+      '  if(vic>0.5){ if((stv.a<0.1+0.08*mS.r && vTen<-0.95) || (vTen<-1.5 && uAnnoC>=-vTen) || (cam<0.5 && mS.g+trv*(0.2*(tb.b-0.5)+0.06)*smoothstep(0.0,0.5,uTardoS)<0.55*uTardoS)) discard; dg=max(dg,max(0.72*uTardoS,0.76*smoothstep(0.2,0.75,stv.r))); if(cam<0.5 && dg>0.86+trv*0.16*(tb.b-0.3)+0.08*(mL.r-0.5)) discard; }',      // sul travertino le chiazze perdute finiscono al bordo delle lastre, non con una curva; fra case lasciate (stv.r) il vicolo diventa subito una traccia di terra: nessuno lo tiene e le macerie lo chiudono (schema); negli anni tardi accanto alle case abitate resta, a chiazze, circa metà dei vicoli come sentieri di terra battuta (schema); lasciati del tutto da tempo (stv.g), spariscono
+      '  float ten=max(vTen,cam); float dd=clamp(dg*(1.0-ten*0.75*(1.0-smoothstep(0.2,0.65,bx)))+(mS.r-0.5)*0.3*dg,0.0,1.0); float rub=stv.b;',      // dd: il degrado in questo punto; sulle vie battute la striscia di mezzo resta tenuta
       '  float hwS=max(vUvS.y,0.05); float latS=bx*hwS; float dOw=latS-(hwS-0.12); float hK=max(0.3-abs(dOw-vInc.x),0.0)/0.3; float fC=min(dOw,vInc.x)-hK*hK*0.075; float fwC=fwidth(fC)+0.002;',      // 3 dicembre 2026: il marciapiede (1,2 m) e il cordolo (30 cm) seguono l'orlo dell'unione delle carreggiate: la propria (dOw) e quelle delle altre vie (vInc, js/base.js, stradeIncroci), con un minimo smussato di 3 m: agli incroci il lastricato è continuo e il marciapiede gira nell'altra via
       '  float crep=smoothstep(-fwC,fwC,fC)*(1.0-vic); float cordo=smoothstep(-0.03-fwC,-0.03+fwC,fC)*(1.0-crep)*(1.0-vic); float solco=1.0-smoothstep(0.0,0.07+fwB,abs(bx-0.36));',      // marciapiede, cordolo, solchi delle ruote
       '  vec3 sel=vec3(0.075,0.078,0.085)*(0.55+0.7*tb.r)*(1.0+0.14*(mS.b-0.5))*(1.0-0.14*solco);',      // selce: lava basaltica grigio scura, ogni pietra col suo tono
@@ -884,23 +927,24 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  vec3 col=mix(mix(sel,vec3(0.4,0.39,0.37)*(0.85+0.25*tb.r),cordo),vec3(0.47,0.43,0.36)*(0.88+0.24*mM.r),crep);',
       '  col=mix(col,vec3(0.32,0.28,0.21)*(0.9+0.2*mS.g),smoothstep(hwS-0.035,hwS,latS)*crep);',
       '  col=mix(col,vec3(0.47,0.43,0.37)*(0.85+0.25*tb.r),trt*smoothstep(0.58-fwB,0.6+fwB,bx));',      // i tratti d'accesso: selce scura in mezzo e un orlo di pietra chiara di circa 35 cm (schema)
-      '  col=mix(col,vec3(0.6,0.56,0.48)*(0.8+0.3*tb.r)*(1.0-0.35*tb.g),trv);',      // il Foro Olitorio: lastre di travertino (la trama dei basoli fa i giunti)      // l'orlo verso il terreno (solo dove c'è marciapiede: non attraverso la bocca di un'altra via)
+      '  if(trv>0.5) col=tra*mix(1.0,0.56+0.3*tb.b+0.22*mM.g,uTardoS);',      // il travertino delle piazze; negli anni tardi licheni e terra lo ingrigiscono, lastra per lastra      // l'orlo verso il terreno (solo dove c'è marciapiede: non attraverso la bocca di un'altra via)
       '  float pav=1.0-crep; vec3 terra=vec3(0.33,0.28,0.2)*(0.85+0.3*mM.r); vec3 erbaV=mix(vec3(0.19,0.23,0.09),vec3(0.29,0.3,0.16),mS.g)*(0.85+0.3*mM.g);',
+      '  if(trv>0.5 && uTardoS>0.0){ float pxT=length(dXt)+length(dYt); float gT=(nT(p*21.0)-0.5)*0.5+(nT(p*67.0+3.0)-0.5)*0.5*(1.0-smoothstep(0.006,0.014,pxT))+(nT(p*210.0+9.0)-0.5)*0.45*(1.0-smoothstep(0.002,0.0045,pxT)); terra*=1.0+gT; erbaV*=1.0+1.3*gT; float sasT=step(0.9,hT(floor(p*95.0)))*(1.0-smoothstep(0.0035,0.007,pxT)); terra=mix(terra,vec3(0.4,0.385,0.35),sasT*0.5); }',      // 20 dicembre 2026: la terra e l'erba fra le lastre delle piazze hanno una grana (zolle, schegge di travertino), se no da vicino erano una tinta piatta
       '  col=mix(col,vec3(0.17,0.21,0.08)*(0.85+0.3*mM.b),smoothstep(0.08,0.4,dd)*tb.g*(0.55+0.45*mM.g)*pav);',      // erba nelle fughe
       '  col=mix(col,col*(0.75+0.5*tb.b),smoothstep(0.15,0.5,dd)*pav);',      // pietre sconnesse: i toni si separano
-      '  float manca=smoothstep(-0.05,0.05,dd*0.78-0.14-tb.b*0.68)*pav;',      // pietre mancanti: sempre le stesse per prime
+      '  float manca=smoothstep(-0.05,0.05,dd*0.78-0.14-tb.b*0.68)*pav; manca=mix(manca,clamp((dd*0.78-0.14)/0.68,0.0,1.0),lunT);',      // pietre mancanti: sempre le stesse per prime
       '  col=mix(col,mix(terra,erbaV,smoothstep(0.45,0.8,mM.g)*smoothstep(0.3,0.7,dd)),manca);',
       '  col=mix(col,erbaV,crep*smoothstep(0.12,0.5,dd+0.25*(mM.b-0.5)));',      // il marciapiede di ghiaia si copre d'erba per primo
       '  float cop=smoothstep(0.5,0.64,mL.r*0.45+mS.g*0.35+mM.b*0.2+(dd-0.55)*0.95+0.4*rub*dd);',      // terra e calcinacci a chiazze, di più dove le case erano fitte e alte
-      '  vec3 cov=mix(terra,mix(vec3(0.5,0.46,0.39),vec3(0.37,0.32,0.25),mM.r)*(0.8+0.4*tb.r),smoothstep(0.3,0.7,rub+0.3*(mM.g-0.5)));',
+      '  vec3 cov=mix(terra,mix(vec3(0.5,0.46,0.39),vec3(0.37,0.32,0.25),mM.r)*(0.8+0.4*tb.r),smoothstep(0.3,0.7,rub*(1.0-trv)+0.3*(mM.g-0.5)));',
       '  cov=mix(cov,erbaV,smoothstep(0.5,0.95,dd)*smoothstep(0.35,0.65,mL.g+0.25*(mM.b-0.5)));',
-      '  col=mix(col,cov,cop);',
+      '  col=mix(col,cov,cop*(1.0-0.72*trv*(1.0-cam)));',      // sul travertino la terra copre meno: il guasto si legge lastra per lastra (mancanti, erba nei giunti), non come un velo
       '  float off=(mL.b-0.5)*0.8*smoothstep(0.5,0.9,dd); float wp=mix(1.25,(0.22+0.14*ten)*(0.7+0.6*mL.r),smoothstep(0.55,0.95,dg));',      // la via si stringe a un sentiero, che serpeggia
-      '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5)); fuori=min(fuori,smoothstep(0.15,0.21,abs(vInc.y)+0.04*(mM.r-0.5)));',      // 3 dicembre 2026: il nastro di una via che entra si ferma all'orlo dell'altra; dove la via è un sentiero, il sentiero dell'una prosegue fino a quello dell'altra (vInc.y: distanza dalla mezzeria delle altre vie)
+      '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5)); fuori=min(fuori,smoothstep(0.15,0.21,abs(vInc.y)+0.04*(mM.r-0.5)))*(1.0-cam);',      // 3 dicembre 2026: il nastro di una via che entra si ferma all'orlo dell'altra; dove la via è un sentiero, il sentiero dell'una prosegue fino a quello dell'altra (vInc.y: distanza dalla mezzeria delle altre vie)
       '  float lontS=uTardoS*smoothstep(90.0,260.0,length(vViewPosition)); float fwS=(fwidth(vXZs.x)+fwidth(vXZs.y))*40.0;',      // negli anni tardi, da lontano (27 novembre 2026): la via lasciata resta una traccia d'erba più scura (come i segni dei tracciati nei campi), la via battuta si schiarisce di polvere; da vicino e fino al 550 nulla cambia. Dal 15 dicembre 2026 qui si calcola anche quante celle di 25 cm (i ciottoli del battuto, sotto) cadono in un pixel, fuori dai rami che dipendono dal punto, perché lì la derivata non è garantita
       '  if(fuori>0.5+0.4*(mM.g-0.5)){ if(lontS<0.3||vic>0.5) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
-      '  vec3 batt=mix(vec3(0.27,0.22,0.16),vec3(0.36,0.3,0.22),mM.r)*(0.85+0.3*mS.b); batt=mix(batt,sel,smoothstep(0.66,0.74,tb.b)*(1.0-tb.g)*(1.0-smoothstep(0.8,1.0,dd))*0.85);',      // terra battuta, con qua e là un basolo rimasto
-      '  col=mix(col,erbaV,fuori); col=mix(col,batt,(1.0-fuori)*smoothstep(0.62,0.9,dd)*0.85);',      // erba ai lati, terra battuta nel mezzo
+      '  vec3 batt=mix(vec3(0.27,0.22,0.16),vec3(0.36,0.3,0.22),mM.r)*(0.85+0.3*mS.b); batt=mix(batt,mix(sel,tra,trv),smoothstep(0.66,0.74,tb.b)*(1.0-tb.g)*(1.0-smoothstep(0.8,1.0,dd))*0.85);',      // terra battuta, con qua e là un basolo rimasto
+      '  col=mix(col,erbaV,fuori); col=mix(col,batt,(1.0-fuori)*smoothstep(0.62,0.9,dd)*0.85*(1.0-0.8*trv*(1.0-cam)));',      // erba ai lati, terra battuta nel mezzo
       '  float batA=smoothstep(700.0,800.0,uAnnoC)*smoothstep(0.05,0.4,ten);',      // 15 dicembre 2026 (riserva 1363): le vie ancora battute perdono il selciato fra il 700 e l'800 (anni nostri; Meneghini, «Le strade di Roma nel Medioevo», pp. 287 e 303-304); prima del 700 batA è zero e nulla cambia; dove la via è tenuta solo in parte (a 30-60 m dal percorso del pellegrino) il battuto è pieno già da ten 0,4, se no restava mezzo basolato
       '  if(batA>0.0){ vec2 qB=vXZs; vec2 rB=vec2(qB.x*0.9394+qB.y*0.3429,qB.y*0.9394-qB.x*0.3429);',      // rB: coordinate girate sull'asse del Foro (0,35 radianti, come i Fori)
       '    float foB=smoothstep(-16.6,-16.1,rB.x)*(1.0-smoothstep(5.9,6.5,rB.x))*smoothstep(-2.1,-1.7,rB.y)*(1.0-smoothstep(11.8,12.3,rB.y));',      // eccezione: la piazza del Foro Romano col clivo Capitolino e i capi del vico Tusco e del vico Iugario (Meneghini p. 296: lastricato antico fino almeno al X secolo); fuori resta il clivo Argentario
@@ -1488,6 +1532,12 @@ var MARG_V=.12, K_INC=.3, PASSO_F=.3;
    l'area Capitolina il clivo (via 41) scende allora fino al suolo: dalla porta (lz 9,2 nel riferimento di giove) per 9 m, poi corre 5 mm di scena (5 cm) sopra il suolo fino alla scala.
    RM.viaBassa(x,z) dice di quanto si abbassa il nastro in un punto (0 fuori dall'area); la usano le figure delle scene (suStrada in js/scene-tappe.js). Il resto delle vie non cambia */
 RM.viaBassa=(function(){ var c=Math.cos(.5), s=Math.sin(.5); return function(x,z){ var dx=x+29, lx=dx*c-z*s, lz=dx*s+z*c; if(Math.abs(lx)>1.3 || lz<3 || lz>9.2) return 0; return (1-RM.sfuma(8.3,9.2,lz))*.095; }; })();
+/* 20 dicembre 2026 (giro fra Marcello e Balbo; fascicolo src/testi/dossier/fori-e-riva-tevere.md, 14.5): la via 23 passa sulla piazza del circo Flaminio. Dentro il contorno qui sotto
+   (il lastricato di PIAZZE in js/citta.js, che lo legge da qui; a est arriva sotto i monumenti) il suo nastro scende alla quota del lastricato (5 cm di scena sul suolo) e prende
+   aTenuta -0,6: lastre di travertino come attorno, senza marciapiedi né selce. Chi cammina sulla via trova la quota giusta da RM.quotaStrada, che legge la maglia. */
+RM.PIAZZA_FLAMINIO=[[-79.2,-12.74],[-62.42,-3.82],[-60.5,-3.9],[-55.6,.3],[-55.55,1.5],[-56.2,8],[-57.9,8.8],[-83.13,-4.06]];
+var SOPRA_PIAZZA={23:[[-79.2,-12.74],[-62.42,-3.82],[-60.5,-3.9],[-52,0],[-52,11.4],[-83.13,-4.06]]};
+function sopraPiazza(x,z,iv){ return SOPRA_PIAZZA[iv]?dPoli(SOPRA_PIAZZA[iv],x,z):-1; }      // quanto si è dentro la piazza (negativo fuori, o per una via che non vi passa)
 function stradeIncroci(fitta,tenuta,materiale){
   var S=RM.STRADE, W=TOPO.stradeLarghe, NS=S.length, hq=RM.hSuolo||RM.h, i, j, k, t0=performance.now();
   /* 4 dicembre 2026 (l'utente: la via si stringe alle porte anche negli anni in cui non ci sono): una voce di RM.strozzature può avere gli anni in cui c'è ciò che stringe la via
@@ -1563,8 +1613,9 @@ function stradeIncroci(fitta,tenuta,materiale){
      sollevamento sopra il terreno (mai negativo) passa alle sezioni vicine calando del 20% della distanza (2 m ogni 10 m), avanti e indietro: la via sale e scende in rampa
      e resta sopra il terreno dove stava già sopra (si alza soltanto). Restituisce le quote dei due orli e le quote di alzaSez di prima, sezione per sezione del pezzo. */
   var CALO_ALZA=.2;
-  function alzaPezzo(Z,a,b){ var n=b-a+1, yl=[], yr=[], y0l=[], y0r=[], tl=[], tr=[], d=[0], q, j;
-    for(q=a;q<=b;q++){ var yy=alzaSez(Z[q].L,Z[q].R); y0l.push(yy[0]); y0r.push(yy[1]); tl.push(hq(Z[q].L[0],Z[q].L[1])); tr.push(hq(Z[q].R[0],Z[q].R[1]));
+  function alzaPezzo(Z,a,b,iv){ var n=b-a+1, yl=[], yr=[], y0l=[], y0r=[], tl=[], tr=[], d=[0], q, j;
+    for(q=a;q<=b;q++){ var yy=alzaSez(Z[q].L,Z[q].R); if(iv===48||(iv===18&&Z[q].z<-33&&Z[q].z>-35)){ var mx=.135*Math.hypot(Z[q].L[0]-Z[q].R[0],Z[q].L[1]-Z[q].R[1]); if(iv===18) mx=Math.max(mx,Math.abs(yy[0]-yy[1])-.035); yy=[Math.max(yy[0],yy[1]-mx),Math.max(yy[1],yy[0]-mx)]; }      // 20 dicembre 2026: la via di Bellona (48) corre sul piede del Campidoglio: l'orlo a valle si alza al più di mezzo metro, perché di traverso non penda oltre il 13,5%; così anche la 18, dove vi entra la via sotto Botteghe Oscure (49)
+      y0l.push(yy[0]); y0r.push(yy[1]); tl.push(hq(Z[q].L[0],Z[q].L[1])); tr.push(hq(Z[q].R[0],Z[q].R[1]));
       if(q>a) d.push(Math.hypot(Z[q].x-Z[q-1].x,Z[q].z-Z[q-1].z)); }
     function passa(y,t,o){ var s=[]; for(j=0;j<n;j++) s.push(Math.max(0,y[j]-t[j]));
       for(j=1;j<n;j++) s[j]=Math.max(s[j],s[j-1]-CALO_ALZA*d[j]);
@@ -1595,6 +1646,7 @@ function stradeIncroci(fitta,tenuta,materiale){
       if(!vic) vic=FOR.some(function(f){ return f.forn && Math.hypot(p.x-f.x,p.z-f.z)<f.r0+.8; });
       if(kk2<v.m && ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.4; })) US.push((kk2+1/3)/v.m,(kk2+2/3)/v.m);      // dentro la curva dell'angolo una sezione ogni metro
       if(!vic) vic=ANGOLI.some(function(a){ return a[0]===iv && Math.hypot(p.x-a[1],p.z-a[2])<a[3]+.8; });
+      if(!vic && SOPRA_PIAZZA[iv]) vic=Math.abs(sopraPiazza(p.x,p.z,iv))<1;     // 20 dicembre 2026: attorno all'orlo della piazza sezioni fitte: lì la via scende in rampa (giu, più sotto) e passa dalla selce al travertino
       if(vic) US.push(kk2/v.m); });
     FOR.forEach(function(f){ if(!f.faccia || f.q>=W[iv]) return;      // 5 dicembre 2026: due sezioni a mezzo metro l'una dall'altra sulle due facce dell'arco (p dal centro), dove la via passa da piena a stretta
       function dd(u){ var p=cu.getPointAt(u); return Math.hypot(p.x-f.x,p.z-f.z); }
@@ -1676,7 +1728,7 @@ function stradeIncroci(fitta,tenuta,materiale){
     function tr(S){ var rx=S.R[0]-S.L[0], rz=S.R[1]-S.L[1], l2=rx*rx+rz*rz||1e-12; return Math.max(0,Math.min(1,((x-S.L[0])*rx+(z-S.L[1])*rz)/l2)); }
     var sA=tr(A2), sB=tr(B2), yA=pz.YP[0][j]+(pz.YP[1][j]-pz.YP[0][j])*sA, yB=pz.YP[0][j+1]+(pz.YP[1][j+1]-pz.YP[0][j+1])*sB; return yA+(yB-yA)*best[2]; }
   var CALO_CAPO=.1;
-  ordine.forEach(function(iv){ var Nz=nastri[iv]; Nz.pezzi.forEach(function(pz){ var YP=alzaPezzo(Nz.Z,pz.a,pz.b), n=pz.b-pz.a+1;
+  ordine.forEach(function(iv){ var Nz=nastri[iv]; Nz.pezzi.forEach(function(pz){ var YP=alzaPezzo(Nz.Z,pz.a,pz.b,iv), n=pz.b-pz.a+1;
     [[0,1],[n-1,-1]].forEach(function(cp){ var j0=cp[0], dir=cp[1], S=Nz.Z[pz.a+j0];
       [0,1].forEach(function(lato){ var P=lato?S.R:S.L, jv=viaSotto(P[0],P[1],iv); if(jv<0) return; var yt=quotaNastro(jv,P[0],P[1]); if(yt==null) return;        var dd=yt-YP[lato][j0], s=0, j, Pj, f; if(Math.abs(dd)<.005 || Math.abs(dd)>3) return;
         for(j=j0;j>=0&&j<n;j+=dir){ if(j!==j0) s+=Math.hypot(Nz.Z[pz.a+j].x-Nz.Z[pz.a+j-dir].x,Nz.Z[pz.a+j].z-Nz.Z[pz.a+j-dir].z); f=1-s*CALO_CAPO/Math.abs(dd); if(f<=0) break;
@@ -1696,10 +1748,11 @@ function stradeIncroci(fitta,tenuta,materiale){
         if(yt!=null && Math.abs(yt-pz.YP[lato][j])<.3) pz.YP[lato][j]=Math.max(hq(P[0],P[1]),yt); }); } }); })();
   /* la geometria */
   var meshes=[];
-  function giu(x,z,y,iv){ if(iv!==41) return y; var b=RM.viaBassa(x,z); return b>0?Math.max(hq(x,z)+.005,y-b):y; }      // il clivo dentro l'area Capitolina (RM.viaBassa, sopra): mai sotto 5 mm di scena dal suolo
+  function giu(x,z,y,iv){ if(SOPRA_PIAZZA[iv]){ var sp=sopraPiazza(x,z,iv); return sp>.35?hq(x,z)+.035:sp>0?hq(x,z)+.05:sp<-.8?y:Math.max(hq(x,z)+.05,hq(x,z)+.05+(y-hq(x,z)-.05)*(-sp/.8)); }      // negli ultimi 8 m prima della piazza la via scende in rampa al piano delle lastre; dentro, a 3,5 m dall'orlo, il nastro sta 15 cm sotto le lastre della piazza, che lo coprono: alla stessa quota i suoi orli facevano righe a trattini; la quota per chi cammina resta quella delle lastre
+ if(iv!==41) return y; var b=RM.viaBassa(x,z); return b>0?Math.max(hq(x,z)+.005,y-b):y; }      // il clivo dentro l'area Capitolina (RM.viaBassa, sopra): mai sotto 5 mm di scena dal suolo
   for(i=0;i<NS;i++){ var Nz=nastri[i], pos=[], uv=[], at=[], ai=[], idx=[], alt=[], tpo=[], ten=tenuta(i);
     Nz.pezzi.forEach(function(pz){ var YP=pz.YP;
-      for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, va=ten(z.x,z.z), yy=[YP[0][q-pz.a],YP[1][q-pz.a]], dyL=yy[0]-YP[2][q-pz.a], dyR=yy[1]-YP[3][q-pz.a];
+      for(var q=pz.a;q<=pz.b;q++){ var z=Nz.Z[q], b0=pos.length/3, vs=sopraPiazza(z.x,z.z,i), va=vs>1?-.62:vs>0?-.6:ten(z.x,z.z), yy=[YP[0][q-pz.a],YP[1][q-pz.a]], dyL=yy[0]-YP[2][q-pz.a], dyR=yy[1]-YP[3][q-pz.a];
         pos.push(z.L[0],giu(z.L[0],z.L[1],yy[0]+.1-cala(z.L[0],z.L[1],i),i),z.L[1], z.R[0],giu(z.R[0],z.R[1],yy[1]+.1-cala(z.R[0],z.R[1],i),i),z.R[1]); uv.push(z.uvL,z.w,z.uvR,z.w); at.push(va,va); ai.push(campo(z.L[0],z.L[1],i),mezzeria(z.L[0],z.L[1],i),campo(z.R[0],z.R[1],i),mezzeria(z.R[0],z.R[1],i));
         var w2=z.nx==null?z.w:largaIn(W[i],z.x,z.z,true), intera=Math.abs(Math.hypot(z.L[0]-z.x,z.L[1]-z.z)-z.w)<1e-4 && Math.abs(Math.hypot(z.R[0]-z.x,z.R[1]-z.z)-z.w)<1e-4;      // la posizione larga solo dove l'orlo non è tagliato da un'altra via
         if(intera && w2-z.w>1e-5){ var L2=[z.x+z.nx*w2,z.z+z.nz*w2], R2=[z.x-z.nx*w2,z.z-z.nz*w2], y2=alzaSez(L2,R2), tq=tempoIn(z.x,z.z);
@@ -1711,7 +1764,7 @@ function stradeIncroci(fitta,tenuta,materiale){
     g.setAttribute('aAlt',new THREE.Float32BufferAttribute(alt,3)); g.setAttribute('aTempo',new THREE.Float32BufferAttribute(tpo,2));
     var me=new THREE.Mesh(g,materiale); me.receiveShadow=true; me.userData.gruppo='strade'; me.userData.curva=V[i].cu; scene.add(me); meshes.push(me); }
   /* per i vicoli (js/citta.js): quanto si è dentro un nastro (e) e dentro una carreggiata (c), negativo dentro; e la quota del lastricato in un punto */
-  RM.campoStrade=function(x,z){ var L=G[cella(x,z)]||VUOTO, e=1e9, c=1e9, q, r; for(q=0;q<L.length;q+=2){ if(V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); e=Math.min(e,r[0]-r[1]); c=Math.min(c,r[0]-(r[1]-MARG_V)); } return {e:e, c:c}; };
+  RM.campoStrade=function(x,z,tranne){ var L=G[cella(x,z)]||VUOTO, e=1e9, c=1e9, q, r; for(q=0;q<L.length;q+=2){ if(L[q]===tranne || V[L[q]].stub[L[q+1]]) continue; r=seg(x,z,L[q],L[q+1]); e=Math.min(e,r[0]-r[1]); c=Math.min(c,r[0]-(r[1]-MARG_V)); } return {e:e, c:c}; };
   RM.incroci={conti:conti, ms:Math.round(performance.now()-t0)};
   return meshes; }
 /* la quota del lastricato delle vie (non dei vicoli) in un punto, o null: i triangoli della maglia delle strade in una griglia di 10 m, fatta alla prima domanda */
@@ -1725,7 +1778,7 @@ RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=R
   for(q=0;q<L.length;q+=3){ var ax=P2.getX(L[q]), az=P2.getZ(L[q]), bx=P2.getX(L[q+1]), bz=P2.getZ(L[q+1]), cx2=P2.getX(L[q+2]), cz2=P2.getZ(L[q+2]), d=(bz-cz2)*(ax-cx2)+(cx2-bx)*(az-cz2);
     if(Math.abs(d)<1e-12) continue; var l1=((bz-cz2)*(x-cx2)+(cx2-bx)*(z-cz2))/d, l2=((cz2-az)*(x-cx2)+(ax-cx2)*(z-cz2))/d, l3=1-l1-l2;
     if(l1<-1e-6||l2<-1e-6||l3<-1e-6) continue; var y=l1*P2.getY(L[q])+l2*P2.getY(L[q+1])+l3*P2.getY(L[q+2]); if(best===null||y>best) best=y; }
-  return best; };
+  return best!==null && sopraPiazza(x,z,23)>.35 ? best+.018 : best; };      // sulla piazza del circo Flaminio chi cammina sta sulle lastre, 15 cm sopra il nastro della via 23 (giu, più sopra)
 RM.posa=function(){
   if(RM.suolo) return;
   posaSuolo(); rivaMilvio(); ripianiVie(RIPIANI.concat(RM.ripianiMon||[],[RIP_COLLE]));      // 17 dicembre 2026: in fondo il colle del Campidoglio (RIP_COLLE)      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
@@ -1738,9 +1791,11 @@ RM.posa=function(){
      dovunque passi. Indici di RM_TOPO.strade: 0 Flaminia e via Lata, 1 Appia, 2 Ostiense, 3 Aurelia, 4 Tiburtina, 5 Prenestina, 6 Alta Semita e Nomentana, 7 via di San Pietro,
      8 vico Longo, 9 Latina, 12 Salaria, 13 la via del Laterano, 14 la via Sacra, 15 vico Patrizio, 33 l'Argileto dal Foro al foro di Nerva (29 novembre 2026: è il primo tratto
      della stessa via della 4, che lo continua dall'arco a est del tempio di Minerva; prima si guastava con le case e il lastricato si staccava a metà). Le vie brevi del centro, la Portuense (10) e la via fra Trastevere e il Borgo (11) non sono nominate: si guastano con le case. */
-  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33,47], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];      // 47 (17 dicembre 2026): la via dal Foro Olitorio al Foro Boario, che l'itinerario di Einsiedeln percorre ancora (Montalbano 2025, pp. 341-342, riferito: src/testi/dossier/fori-e-riva-tevere.md, 2.1)
+  var TENUTE=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,33,47,48], PEL=((window.RM_DATI||{}).ITINERARIO||{}).via||[];      // 47 (17 dicembre 2026): la via dal Foro Olitorio al Foro Boario, che l'itinerario di Einsiedeln percorre ancora (Montalbano 2025, pp. 341-342, riferito: src/testi/dossier/fori-e-riva-tevere.md, 2.1)
   PEL=PEL.map(function(q){ return RM.ll(q[0],q[1]); });
-  function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
+  /* 20 dicembre 2026: 48, la via di Bellona, continua la 47 (Vitti 2010, p. 565: solchi e rappezzi, uso prolungato); 49, la via sotto Botteghe Oscure, era percorsa ancora nel IX secolo su
+     battuti di terra (Meneghini, src/testi/dossier/vie-medioevo.md): battuta a est dei templi di largo Argentina, non nel tratto lungo il portico di Pompeo, di cui la fonte non dice */
+  function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; if(i===49) return RM.sfuma(-72,-66,x); var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
   var pezzi=stradeIncroci(fitta,tenuta,matStrada);      // 3 dicembre 2026: prima RM.nastro per ogni via, intero (si veda sopra, «Strade e incroci»)
   unisciStrade(pezzi); RM.nVertStrade=RM.magliaStrade?RM.magliaStrade.geometry.attributes.position.count:0;
   if(FIUME_VAR){ RM.curvaFiume=new THREE.CatmullRomCurve3(RM.FIUME.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35); magliaFiume(); }      // la stessa curva che RM.nastro faceva per il fiume

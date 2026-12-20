@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-20T01:55:42.782Z",
- "commit": "a286b3f",
- "costruzione_ms": 23350,
+ "quando": "2026-12-20T03:23:09.707Z",
+ "commit": "e067cfd",
+ "costruzione_ms": 24347,
  "anni": {
   "235": {
    "anno": 235,
@@ -304,7 +304,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -685,7 +685,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -1590,13 +1590,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -1679,6 +1672,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -1732,13 +1732,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -1821,6 +1814,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -3802,7 +3802,7 @@
      ]
     },
     "gente": {
-     "n": 89,
+     "n": 88,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -3823,7 +3823,7 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 234.7,
        "z": -294.5,
        "che": "fuori",
@@ -3985,7 +3985,7 @@
        "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 234.7,
        "z": -294.5,
        "che": "fuori",
@@ -4249,7 +4249,7 @@
        "dove": "Horti Sallustiani (155 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 795.8,
        "z": -1382.9,
        "che": "fuori",
@@ -4369,7 +4369,7 @@
        "dove": "Castra Misenatium (229 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 1367.3,
        "z": 382,
        "che": "fuori",
@@ -4585,7 +4585,7 @@
        "dove": "Ponte di Probo (97 m)"
       },
       {
-       "punti": 1,
+       "punti": 3,
        "x": -728.2,
        "z": 1116.5,
        "che": "fuori",
@@ -4825,7 +4825,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (212 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1003,
        "z": 312.4,
        "che": "fuori",
@@ -4905,7 +4905,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (92 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -869.7,
        "z": 332.4,
        "che": "fuori",
@@ -4935,22 +4935,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Emilio (57 m)"
-      },
-      {
-       "punti": 1,
-       "x": -429.8,
-       "z": -16,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Bellona"
-      },
-      {
-       "punti": 1,
-       "x": -425.8,
-       "z": -16,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Bellona"
       },
       {
        "punti": 1,
@@ -5001,7 +4985,7 @@
        "dove": "Mura Aureliane (205 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 1231.8,
        "z": -1727.5,
        "che": "fuori",
@@ -5106,30 +5090,6 @@
       },
       {
        "punti": 1,
-       "x": -211.2,
-       "z": -340.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (51 m)"
-      },
-      {
-       "punti": 1,
-       "x": -215.3,
-       "z": -370.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (76 m)"
-      },
-      {
-       "punti": 1,
-       "x": -220,
-       "z": -344.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (60 m)"
-      },
-      {
-       "punti": 1,
        "x": -167.9,
        "z": -919.3,
        "che": "fuori",
@@ -5161,7 +5121,7 @@
        "dove": "Terme di Costantino (90 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 355.1,
        "z": -684.9,
        "che": "fuori",
@@ -5345,7 +5305,7 @@
        "dove": "Arco di Graziano, Valentiniano e Teodosio (291 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -1477.7,
        "z": -578.6,
        "che": "fuori",
@@ -5386,11 +5346,11 @@
       },
       {
        "punti": 1,
-       "x": -1068.2,
-       "z": -129.6,
+       "x": -1067.9,
+       "z": -129.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Valentiniano (52 m)"
+       "dove": "Arco di Valentiniano (53 m)"
       },
       {
        "punti": 1,
@@ -5417,7 +5377,7 @@
        "dove": "Terme di Diocleziano (233 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 655.5,
        "z": -1254.2,
        "che": "fuori",
@@ -5425,7 +5385,7 @@
        "dove": "Terme di Diocleziano (239 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 739.2,
        "z": -1331.7,
        "che": "fuori",
@@ -5570,283 +5530,323 @@
       },
       {
        "punti": 1,
-       "x": 1262.3,
-       "z": -1738.4,
+       "x": 403.7,
+       "z": 539.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (215 m)"
-      },
-      {
-       "punti": 2,
-       "x": 343.4,
-       "z": 820,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (57 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
-       "x": 1110.7,
-       "z": -1668.7,
+       "x": 1938.1,
+       "z": 737.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (225 m)"
+       "dove": "Triclinio di Leone III (157 m)"
       },
       {
        "punti": 1,
-       "x": -212.3,
-       "z": -341.1,
+       "x": 367.7,
+       "z": -705.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Terme di Costantino (146 m)"
       },
       {
        "punti": 1,
-       "x": 382.8,
-       "z": -722.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (166 m)"
-      },
-      {
-       "punti": 1,
-       "x": -907.3,
-       "z": 327.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (90 m)"
-      },
-      {
-       "punti": 1,
-       "x": 762.4,
-       "z": -1351.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (169 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1574.8,
-       "z": 411.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (463 m)"
-      },
-      {
-       "punti": 2,
-       "x": 1168.3,
-       "z": 1715.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": 238.6,
-       "z": -450.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (155 m)"
-      },
-      {
-       "punti": 1,
-       "x": -708.3,
-       "z": 362.8,
+       "x": -739.7,
+       "z": 350.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Cestio"
       },
       {
-       "punti": 2,
-       "x": 699.3,
-       "z": 374.5,
+       "punti": 1,
+       "x": 361.5,
+       "z": 878.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (72 m)"
+       "dove": "Settizodio (112 m)"
       },
       {
        "punti": 1,
-       "x": 1229.3,
-       "z": -1733.1,
+       "x": -1027.1,
+       "z": 313,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (202 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (154 m)"
       },
       {
        "punti": 1,
-       "x": -1020.5,
-       "z": 310.2,
+       "x": 550.6,
+       "z": 1094.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (151 m)"
+       "dove": "Terme di Caracalla (302 m)"
       },
       {
        "punti": 1,
-       "x": -1296.6,
-       "z": 335.3,
+       "x": 1312.9,
+       "z": 386,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (298 m)"
+       "dove": "Castra Misenatium (222 m)"
       },
       {
        "punti": 1,
-       "x": -582.9,
-       "z": 190.8,
+       "x": 939,
+       "z": -1516.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Fabricio"
+       "dove": "Horti Sallustiani (129 m)"
       },
       {
        "punti": 1,
-       "x": 2568.1,
-       "z": 91.5,
+       "x": 241.2,
+       "z": -457.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotti"
+       "dove": "Terme di Costantino (149 m)"
       },
       {
        "punti": 1,
-       "x": -1553.9,
-       "z": 404.2,
+       "x": 597.9,
+       "z": -1200.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (451 m)"
+       "dove": "Terme di Diocleziano (293 m)"
       },
       {
        "punti": 1,
-       "x": 389.2,
-       "z": 917.1,
+       "x": 1154.1,
+       "z": -1691.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (160 m)"
+       "dove": "Mura Aureliane (211 m)"
       },
       {
        "punti": 1,
-       "x": 401.2,
-       "z": 553,
+       "x": 466.5,
+       "z": -851.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (161 m)"
+       "dove": "Terme di Costantino (302 m)"
       },
       {
        "punti": 1,
-       "x": 531.5,
-       "z": -257.1,
+       "x": -825.6,
+       "z": 336,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Tito (354 m)"
+       "dove": "Isola Tiberina (91 m)"
       },
       {
        "punti": 1,
-       "x": 563.1,
-       "z": -994.3,
+       "x": 1298.5,
+       "z": 370.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (378 m)"
+       "dove": "Castra Misenatium (202 m)"
       },
       {
        "punti": 1,
-       "x": -654,
-       "z": 1280.5,
+       "x": -1141.5,
+       "z": 306.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (125 m)"
+       "dove": "Mulini sul Tevere (227 m)"
       },
       {
        "punti": 1,
-       "x": 235.8,
-       "z": -351.1,
+       "x": 476.4,
+       "z": -1085.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (169 m)"
+       "dove": "Terme di Diocleziano (429 m)"
       },
       {
        "punti": 1,
-       "x": 1399.6,
-       "z": 1778.9,
+       "x": -670.4,
+       "z": 1249.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (142 m)"
+       "dove": "Emporio e Porticus Aemilia (118 m)"
       },
       {
        "punti": 1,
-       "x": 262.6,
-       "z": 216.8,
+       "x": 348.5,
+       "z": 819.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Tito"
+       "dove": "Settizodio (60 m)"
       },
       {
        "punti": 1,
-       "x": 1321.4,
-       "z": 386.4,
+       "x": -1414.2,
+       "z": 366.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (230 m)"
+       "dove": "Ponte Aurelio (372 m)"
       },
       {
        "punti": 1,
-       "x": -802.9,
-       "z": 782,
+       "x": 1079.1,
+       "z": -1940.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (176 m)"
+       "dove": "Mura Aureliane"
       },
       {
        "punti": 1,
-       "x": 1479.3,
-       "z": -1992.4,
-       "che": "fuori",
+       "x": 1270.1,
+       "z": -1744.4,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (281 m)"
+       "dove": "Mura Aureliane (215 m)"
       },
       {
        "punti": 1,
-       "x": -1526.3,
-       "z": 399.1,
+       "x": -214.2,
+       "z": -346.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (440 m)"
+       "dove": "Sepolcro di Bibulo (57 m)"
       },
       {
        "punti": 1,
-       "x": 354.8,
-       "z": 862.2,
+       "x": -946.7,
+       "z": 320.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (95 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
-       "x": 414.8,
-       "z": 255.5,
+       "x": -1689.9,
+       "z": 443.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Venere e Roma (41 m)"
+       "dove": "Cantine del vino (536 m)"
       },
       {
        "punti": 1,
-       "x": 503.5,
-       "z": -906.7,
+       "x": -76.9,
+       "z": -6.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (365 m)"
+       "dove": "Fori"
       },
       {
        "punti": 1,
-       "x": -1497.8,
-       "z": 1971,
+       "x": 228.9,
+       "z": -331.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (547 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (149 m)"
       },
       {
        "punti": 1,
-       "x": 883.7,
-       "z": -1468.8,
+       "x": 1382.1,
+       "z": 1777.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (140 m)"
+       "dove": "Sepolcro degli Scipioni (127 m)"
+      },
+      {
+       "punti": 1,
+       "x": -909.6,
+       "z": 1776.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Monte Testaccio (36 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1895.3,
+       "z": 739.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (134 m)"
+      },
+      {
+       "punti": 1,
+       "x": -607.1,
+       "z": 1369.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Emporio e Porticus Aemilia (170 m)"
+      },
+      {
+       "punti": 1,
+       "x": -803.2,
+       "z": 782.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (175 m)"
+      },
+      {
+       "punti": 1,
+       "x": 135.1,
+       "z": 314.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Domus Tiberiana (38 m)"
+      },
+      {
+       "punti": 1,
+       "x": 634.4,
+       "z": -1232.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (258 m)"
+      },
+      {
+       "punti": 1,
+       "x": 951.4,
+       "z": 453.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (204 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1216.3,
+       "z": -1722.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (205 m)"
+      },
+      {
+       "punti": 1,
+       "x": 507.8,
+       "z": -911.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (371 m)"
+      },
+      {
+       "punti": 1,
+       "x": 234.6,
+       "z": -233.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (94 m)"
+      },
+      {
+       "punti": 1,
+       "x": 341.4,
+       "z": -659.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (111 m)"
+      },
+      {
+       "punti": 1,
+       "x": 847.6,
+       "z": -230.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
@@ -5858,619 +5858,659 @@
       },
       {
        "punti": 1,
-       "x": 529.3,
-       "z": -944.8,
+       "x": 1304.4,
+       "z": -1755.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (408 m)"
+       "dove": "Mura Aureliane (227 m)"
       },
       {
        "punti": 1,
-       "x": 842.9,
-       "z": 243.5,
+       "x": 540.8,
+       "z": -961.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (413 m)"
+      },
+      {
+       "punti": 1,
+       "x": -968.8,
+       "z": 321.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (111 m)"
+      },
+      {
+       "punti": 1,
+       "x": 228.8,
+       "z": -378.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mercati di Traiano (185 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1284.2,
+       "z": 362.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (185 m)"
+      },
+      {
+       "punti": 1,
+       "x": -210.7,
+       "z": -339.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro di Bibulo (50 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1555.8,
+       "z": -973.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Graziano, Valentiniano e Teodosio"
+      },
+      {
+       "punti": 1,
+       "x": -1424.3,
+       "z": -534.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Stadio di Domiziano (386 m)"
+      },
+      {
+       "punti": 1,
+       "x": 282,
+       "z": -568.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (78 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1045.2,
+       "z": 443,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (177 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1094.2,
+       "z": -1875.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane"
+      },
+      {
+       "punti": 1,
+       "x": 1271.6,
+       "z": -1740.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (218 m)"
+      },
+      {
+       "punti": 1,
+       "x": -918.8,
+       "z": 326.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (91 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1373.9,
+       "z": 377.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (272 m)"
+      },
+      {
+       "punti": 1,
+       "x": -966.6,
+       "z": 988.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (116 m)"
+      },
+      {
+       "punti": 1,
+       "x": 236.4,
+       "z": -305.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (135 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1373.2,
+       "z": 1773.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro degli Scipioni (121 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1321.4,
+       "z": -354.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Gallieno"
+      },
+      {
+       "punti": 1,
+       "x": 696.9,
+       "z": 342.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (87 m)"
+      },
+      {
+       "punti": 1,
+       "x": 381.7,
+       "z": -722,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (165 m)"
+      },
+      {
+       "punti": 1,
+       "x": 367.4,
+       "z": 876,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (114 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1486.8,
+       "z": 387.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (422 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1624.4,
+       "z": 425,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (492 m)"
+      },
+      {
+       "punti": 1,
+       "x": 241.3,
+       "z": -460.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (146 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1312.9,
+       "z": 341.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (309 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1168.7,
+       "z": -1705.5,
+       "che": "casa",
+       "quanto": 1,
+       "dove": "Mura Aureliane (202 m)"
+      },
+      {
+       "punti": 1,
+       "x": -859.1,
+       "z": 335.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (95 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1324.6,
+       "z": 385.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (232 m)"
+      },
+      {
+       "punti": 1,
+       "x": 816.1,
+       "z": -1405.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (162 m)"
+      },
+      {
+       "punti": 1,
+       "x": 352.8,
+       "z": 819.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (64 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1420.3,
+       "z": 367.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Aurelio (376 m)"
+      },
+      {
+       "punti": 1,
+       "x": 685.4,
+       "z": -1281.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (214 m)"
+      },
+      {
+       "punti": 1,
+       "x": 374.3,
+       "z": 884.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (125 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1512,
+       "z": 394.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (433 m)"
+      },
+      {
+       "punti": 1,
+       "x": 235.2,
+       "z": -358.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (174 m)"
+      },
+      {
+       "punti": 1,
+       "x": -311.8,
+       "z": 1746.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Piramide Cestia (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": -324,
+       "z": 485.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro Boario (62 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1520.2,
+       "z": 1828.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotto Antoniniano (233 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1923.1,
+       "z": 760.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (166 m)"
+      },
+      {
+       "punti": 1,
+       "x": 767.5,
+       "z": 405.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Tempio di Claudio (87 m)"
+      },
+      {
+       "punti": 1,
+       "x": 441,
+       "z": -810.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (258 m)"
+      },
+      {
+       "punti": 1,
+       "x": 5609.1,
+       "z": -159.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "San Lorenzo, la basilica maggiore (2768 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1337.5,
+       "z": 562.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "San Giovanni in Laterano (334 m)"
+      },
+      {
+       "punti": 1,
+       "x": 678.4,
+       "z": 332.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (72 m)"
+      },
+      {
+       "punti": 1,
+       "x": -99.6,
+       "z": -197.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Fori (45 m)"
+      },
+      {
+       "punti": 1,
+       "x": 828.4,
+       "z": 234.2,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ludus Magnus"
       },
       {
        "punti": 1,
-       "x": 237.5,
-       "z": -417.7,
+       "x": -85.2,
+       "z": 306.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (186 m)"
+       "dove": "Tempio della Magna Mater (47 m)"
       },
       {
        "punti": 1,
-       "x": 394.1,
-       "z": 912.5,
+       "x": 344.3,
+       "z": 832.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (159 m)"
+       "dove": "Settizodio (66 m)"
       },
       {
        "punti": 1,
-       "x": -1431.2,
-       "z": 373.6,
+       "x": -1397.7,
+       "z": 363.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (387 m)"
+       "dove": "Ponte Aurelio (362 m)"
       },
       {
        "punti": 1,
-       "x": 349.8,
-       "z": 820.5,
+       "x": 1345.4,
+       "z": 376.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (62 m)"
+       "dove": "Castra Misenatium (246 m)"
       },
       {
        "punti": 1,
-       "x": 1918.8,
-       "z": 764,
+       "x": 238.9,
+       "z": -269.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (167 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (115 m)"
       },
       {
        "punti": 1,
-       "x": -1496.9,
-       "z": 1887.2,
+       "x": 1300.9,
+       "z": 1761.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (492 m)"
+       "dove": "Sepolcro degli Scipioni (76 m)"
       },
       {
        "punti": 1,
-       "x": -223.5,
-       "z": -343.9,
+       "x": -2551.8,
+       "z": 416.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (62 m)"
+       "dove": "Mura leonine (1018 m)"
       },
       {
        "punti": 1,
-       "x": 1297.3,
-       "z": -1754.8,
+       "x": 402.3,
+       "z": -752.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (223 m)"
+       "dove": "Terme di Costantino (196 m)"
       },
       {
        "punti": 1,
-       "x": 555.8,
-       "z": -987.7,
+       "x": 351,
+       "z": 857.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (388 m)"
+       "dove": "Settizodio (90 m)"
       },
       {
-       "punti": 2,
-       "x": -1083.4,
-       "z": 310.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (200 m)"
-      },
-      {
-       "punti": 1,
-       "x": -943,
-       "z": 970.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": 917,
-       "z": -1496.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Horti Sallustiani (131 m)"
-      },
-      {
-       "punti": 1,
-       "x": 235.1,
-       "z": -316.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (142 m)"
-      },
-      {
-       "punti": 1,
-       "x": 352.5,
-       "z": 840,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (77 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1367.9,
-       "z": 1775.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (115 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1370,
-       "z": 355.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (342 m)"
-      },
-      {
-       "punti": 2,
-       "x": 574.5,
-       "z": -1178,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (318 m)"
-      },
-      {
-       "punti": 2,
-       "x": 403.4,
-       "z": -753.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (197 m)"
-      },
-      {
-       "punti": 1,
-       "x": -723.2,
-       "z": 1087.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (86 m)"
-      },
-      {
-       "punti": 2,
-       "x": 1300.3,
-       "z": 381,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (209 m)"
-      },
-      {
-       "punti": 1,
-       "x": 980.6,
-       "z": -1556.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Horti Sallustiani (135 m)"
-      },
-      {
-       "punti": 1,
-       "x": -676.6,
-       "z": -66.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio dei Castori in Circo (101 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1206.1,
-       "z": -1712.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (209 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1062.3,
-       "z": 311.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (182 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1282.9,
-       "z": 331.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (291 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1062,
-       "z": 308.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (184 m)"
-      },
-      {
-       "punti": 1,
-       "x": 950.9,
-       "z": 452.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (203 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1325.4,
-       "z": -1765.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (235 m)"
-      },
-      {
-       "punti": 1,
-       "x": 589.5,
-       "z": -1034.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (338 m)"
-      },
-      {
-       "punti": 1,
-       "x": 429.6,
-       "z": -793.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (240 m)"
-      },
-      {
-       "punti": 1,
-       "x": 378.6,
-       "z": 886.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (129 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1175.8,
-       "z": -1709.2,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (201 m)"
-      },
-      {
-       "punti": 1,
-       "x": 413.4,
-       "z": -776.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (217 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1356.1,
-       "z": 383.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (259 m)"
-      },
-      {
-       "punti": 1,
-       "x": -971.8,
-       "z": 318.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (115 m)"
-      },
-      {
-       "punti": 1,
-       "x": -964.6,
-       "z": 318,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (112 m)"
-      },
-      {
-       "punti": 1,
-       "x": -465.6,
-       "z": 1622.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (180 m)"
-      },
-      {
-       "punti": 1,
-       "x": 816.3,
-       "z": 418.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (111 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1078.9,
-       "z": 310.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (196 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1003.2,
-       "z": -146.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Teatro di Pompeo (102 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1301.4,
-       "z": 1762.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (75 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1339.5,
-       "z": 346,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (321 m)"
-      },
-      {
-       "punti": 1,
-       "x": 376.4,
-       "z": -715,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (158 m)"
-      },
-      {
-       "punti": 1,
-       "x": -882,
-       "z": 329,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1042.4,
-       "z": 432.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (168 m)"
-      },
-      {
-       "punti": 1,
-       "x": -3146.9,
-       "z": 3868,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "San Paolo fuori le mura (2396 m)"
-      },
-      {
        "punti": 1,
-       "x": 230.4,
-       "z": -423.7,
+       "x": -1474.8,
+       "z": 382.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (179 m)"
+       "dove": "Cantine del vino (416 m)"
       },
       {
        "punti": 1,
-       "x": 380.5,
-       "z": 908.6,
+       "x": -296.3,
+       "z": 413.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (148 m)"
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
-       "x": -1420.2,
-       "z": 1627.1,
+       "x": -990.6,
+       "z": 320.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (316 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (124 m)"
       },
       {
        "punti": 1,
-       "x": 611.9,
-       "z": -1213.9,
+       "x": 230,
+       "z": -419.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (279 m)"
+       "dove": "Terme di Costantino (183 m)"
       },
       {
        "punti": 1,
-       "x": 1915.4,
-       "z": 759.1,
+       "x": -363.5,
+       "z": 1840.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (161 m)"
+       "dove": "Piramide Cestia (49 m)"
       },
       {
        "punti": 1,
-       "x": -1516.2,
-       "z": -626,
+       "x": 359.7,
+       "z": 682.8,
        "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (315 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1207.1,
-       "z": -1725.2,
-       "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (198 m)"
+       "dove": "Settizodio (90 m)"
       },
       {
        "punti": 1,
-       "x": -1015.6,
-       "z": 316.5,
+       "x": 346.9,
+       "z": 735.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (144 m)"
+       "dove": "Settizodio (48 m)"
       },
       {
        "punti": 1,
-       "x": -361.7,
-       "z": 1822.3,
+       "x": 447.2,
+       "z": -830.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (31 m)"
+       "dove": "Terme di Costantino (275 m)"
       },
       {
        "punti": 1,
-       "x": 697.3,
-       "z": 329.4,
+       "x": 418.2,
+       "z": 955.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (80 m)"
+       "dove": "Settizodio (208 m)"
       },
       {
        "punti": 1,
-       "x": -218.7,
-       "z": -362,
+       "x": 1299.8,
+       "z": 379.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (71 m)"
+       "dove": "Castra Misenatium (208 m)"
       },
       {
        "punti": 1,
-       "x": 295.2,
-       "z": -593.5,
+       "x": -1435.3,
+       "z": 1664.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (76 m)"
+       "dove": "Magazzini di Seio (338 m)"
       },
       {
        "punti": 1,
-       "x": -837.1,
-       "z": 337.6,
+       "x": 787.2,
+       "z": -1379.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Isola Tiberina (102 m)"
+       "dove": "Terme di Diocleziano (165 m)"
       },
       {
        "punti": 1,
-       "x": 920.2,
-       "z": 445.8,
+       "x": 1648.2,
+       "z": -2172.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (178 m)"
+       "dove": "Mura Aureliane (465 m)"
       },
       {
        "punti": 1,
-       "x": 553.9,
-       "z": -980.7,
+       "x": 365.1,
+       "z": -700,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (393 m)"
+       "dove": "Terme di Costantino (142 m)"
       },
       {
        "punti": 1,
-       "x": -1104.5,
-       "z": 308.9,
+       "x": 346.2,
+       "z": 828.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (219 m)"
+       "dove": "Settizodio (65 m)"
       },
       {
        "punti": 1,
-       "x": -969.8,
-       "z": 986.1,
+       "x": 1255.1,
+       "z": -1737,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (119 m)"
+       "dove": "Mura Aureliane (212 m)"
       },
       {
        "punti": 1,
-       "x": 236.7,
-       "z": -333.5,
+       "x": 552.8,
+       "z": -979.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (156 m)"
+       "dove": "Terme di Diocleziano (394 m)"
       },
       {
        "punti": 1,
-       "x": -738.4,
-       "z": 351.7,
+       "x": -956.4,
+       "z": 319.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Cestio"
+       "dove": "Excubitorium della VII coorte dei vigili (108 m)"
       },
       {
        "punti": 1,
-       "x": 365.2,
-       "z": 865.2,
+       "x": -724.8,
+       "z": 1098.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (104 m)"
+       "dove": "Ponte di Probo (93 m)"
       },
       {
        "punti": 1,
-       "x": 838.2,
-       "z": 356.2,
+       "x": -1358.7,
+       "z": 354.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (58 m)"
+       "dove": "Ponte Aurelio (337 m)"
       },
       {
        "punti": 1,
-       "x": 574.3,
-       "z": -1177.7,
+       "x": 234.7,
+       "z": -298.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (318 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (129 m)"
       },
       {
        "punti": 1,
-       "x": -1463.3,
-       "z": 27.4,
+       "x": 1366.1,
+       "z": 1774.5,
        "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (63 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1160.2,
-       "z": -1700.9,
-       "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (204 m)"
+       "dove": "Sepolcro degli Scipioni (114 m)"
       },
       {
        "punti": 1,
-       "x": 411.4,
-       "z": -766.3,
+       "x": 534.8,
+       "z": -1140.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (210 m)"
+       "dove": "Terme di Diocleziano (361 m)"
       },
       {
        "punti": 1,
-       "x": 1322.6,
-       "z": 376.6,
+       "x": 1900.6,
+       "z": 738,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (226 m)"
+       "dove": "Triclinio di Leone III (136 m)"
       },
       {
        "punti": 1,
-       "x": 661.1,
-       "z": 340.9,
+       "x": 1346.8,
+       "z": -353.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Colosseo (64 m)"
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
-       "x": -324.7,
-       "z": 482,
+       "x": 386.1,
+       "z": 898.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro Boario (59 m)"
+       "dove": "Settizodio (143 m)"
       },
       {
        "punti": 1,
-       "x": -1216.5,
-       "z": 315.7,
+       "x": -1336,
+       "z": 344.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (253 m)"
+       "dove": "Ponte Aurelio (319 m)"
       },
       {
        "punti": 1,
@@ -6482,211 +6522,179 @@
       },
       {
        "punti": 1,
-       "x": 252,
-       "z": -513.4,
+       "x": 1217.2,
+       "z": -1725,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (101 m)"
+       "dove": "Mura Aureliane (203 m)"
       },
       {
        "punti": 1,
-       "x": 416.2,
-       "z": 952,
+       "x": 488.4,
+       "z": -889.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (204 m)"
+       "dove": "Terme di Costantino (343 m)"
       },
       {
        "punti": 1,
-       "x": -470.2,
-       "z": 1617.6,
+       "x": -880.4,
+       "z": 329.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (187 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
       },
       {
        "punti": 1,
-       "x": 762,
-       "z": 403.8,
+       "x": 1340.9,
+       "z": 376.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (84 m)"
+       "dove": "Castra Misenatium (242 m)"
       },
       {
        "punti": 1,
-       "x": -1540,
-       "z": -668.9,
+       "x": -1130.2,
+       "z": 305.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (270 m)"
+       "dove": "Mulini sul Tevere (225 m)"
       },
       {
        "punti": 1,
-       "x": 1257.3,
-       "z": -1739.4,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (211 m)"
-      },
-      {
-       "punti": 1,
-       "x": 495.4,
-       "z": -897.3,
+       "x": 335.1,
+       "z": -649.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (353 m)"
+       "dove": "Terme di Costantino (104 m)"
       },
       {
        "punti": 1,
-       "x": -1051.6,
-       "z": 312.9,
+       "x": -1074.1,
+       "z": 306.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (173 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (195 m)"
       },
       {
        "punti": 1,
-       "x": 2454.3,
-       "z": 2147.6,
+       "x": 355,
+       "z": 833.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1133 m)"
+       "dove": "Settizodio (75 m)"
       },
       {
        "punti": 1,
-       "x": -1308.3,
-       "z": 340.4,
+       "x": 856.7,
+       "z": -230.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (306 m)"
+       "dove": "Terme di Traiano (148 m)"
       },
       {
        "punti": 1,
-       "x": 669.9,
-       "z": 1217.3,
+       "x": -678.4,
+       "z": -895.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (182 m)"
+       "dove": "Terme di Nerone e di Alessandro (146 m)"
       },
       {
        "punti": 1,
-       "x": 337.2,
-       "z": -662.4,
+       "x": -1445,
+       "z": 376.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (107 m)"
+       "dove": "Ponte Aurelio (397 m)"
       },
       {
        "punti": 1,
-       "x": -1615.2,
-       "z": 421.5,
+       "x": -990.8,
+       "z": 315,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (485 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (129 m)"
       },
       {
        "punti": 1,
-       "x": -374.2,
-       "z": 641.8,
+       "x": 371,
+       "z": 627.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Sublicio (123 m)"
+       "dove": "Settizodio (141 m)"
       },
       {
        "punti": 1,
-       "x": -651.3,
-       "z": 1285.5,
+       "x": -604.4,
+       "z": 1374.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (127 m)"
+       "dove": "Emporio e Porticus Aemilia (173 m)"
       },
       {
        "punti": 1,
-       "x": -1404.7,
-       "z": 1595,
+       "x": 436.5,
+       "z": -813.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (297 m)"
+       "dove": "Terme di Costantino (256 m)"
       },
       {
        "punti": 1,
-       "x": 229.4,
-       "z": -403.5,
+       "x": 1325.4,
+       "z": 558.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (194 m)"
+       "dove": "San Giovanni in Laterano (347 m)"
       },
       {
        "punti": 1,
-       "x": 398,
-       "z": 912.6,
+       "x": -1034.5,
+       "z": 308.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (162 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (163 m)"
       },
       {
        "punti": 1,
-       "x": -1271.1,
-       "z": 328.9,
+       "x": 429.9,
+       "z": 408.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (286 m)"
+       "dove": "Arco di Costantino (99 m)"
       },
       {
        "punti": 1,
-       "x": 1899.8,
-       "z": 737,
+       "x": 1440.4,
+       "z": -1887.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (134 m)"
+       "dove": "Mura Aureliane (266 m)"
       },
       {
        "punti": 1,
-       "x": 692.7,
-       "z": 366.1,
+       "x": -1091.2,
+       "z": 306.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (77 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (209 m)"
       },
       {
        "punti": 1,
-       "x": 430.5,
-       "z": 388,
+       "x": 265,
+       "z": -543.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Costantino (79 m)"
+       "dove": "Terme di Costantino (83 m)"
       },
       {
        "punti": 1,
-       "x": 1189.6,
-       "z": -1711,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (204 m)"
-      },
-      {
-       "punti": 1,
-       "x": -970.6,
-       "z": 316,
+       "x": -949.7,
+       "z": 326.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (117 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1333.7,
-       "z": 383.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (239 m)"
-      },
-      {
-       "punti": 1,
-       "x": 677.2,
-       "z": 330.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (71 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (98 m)"
       },
       {
        "punti": 1,
@@ -6698,171 +6706,171 @@
       },
       {
        "punti": 1,
-       "x": 286.7,
-       "z": -576.8,
+       "x": 1032.9,
+       "z": 464.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (77 m)"
+       "dove": "Castra Misenatium (201 m)"
       },
       {
        "punti": 1,
-       "x": 1068.8,
-       "z": 424.5,
+       "x": 542.9,
+       "z": -963.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (152 m)"
+       "dove": "Terme di Diocleziano (411 m)"
       },
       {
        "punti": 1,
-       "x": -662.1,
-       "z": -898.8,
+       "x": -402.7,
+       "z": 733.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (161 m)"
+       "dove": "Santa Sabina (150 m)"
       },
       {
        "punti": 1,
-       "x": 537.6,
-       "z": -956.8,
+       "x": -881.9,
+       "z": -880.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (418 m)"
+       "dove": "Terme di Nerone e di Alessandro (54 m)"
       },
       {
        "punti": 1,
-       "x": 894.1,
-       "z": -1476.7,
+       "x": 1364.1,
+       "z": 380.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (137 m)"
+       "dove": "Castra Misenatium (264 m)"
       },
       {
        "punti": 1,
-       "x": 236.3,
-       "z": -307,
+       "x": -937.5,
+       "z": 968,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (136 m)"
+       "dove": "Ponte di Probo (90 m)"
       },
       {
        "punti": 1,
-       "x": 351.3,
-       "z": 819.3,
+       "x": 248.5,
+       "z": -492.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (62 m)"
+       "dove": "Terme di Costantino (119 m)"
       },
       {
        "punti": 1,
-       "x": 1111.5,
-       "z": -1670.1,
+       "x": 1337.6,
+       "z": 1769.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (224 m)"
+       "dove": "Sepolcro degli Scipioni (93 m)"
       },
       {
        "punti": 1,
-       "x": 386.7,
-       "z": -736.3,
+       "x": 1312.8,
+       "z": -352.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (175 m)"
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
-       "x": -894.5,
-       "z": 331.3,
+       "x": 376.8,
+       "z": -713.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (87 m)"
+       "dove": "Terme di Costantino (158 m)"
       },
       {
        "punti": 1,
-       "x": -722,
-       "z": 1095.2,
+       "x": 2596.3,
+       "z": 87,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (92 m)"
+       "dove": "Acquedotti"
       },
       {
        "punti": 1,
-       "x": 1297.7,
-       "z": 368.6,
+       "x": 368.3,
+       "z": 874,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (200 m)"
+       "dove": "Settizodio (113 m)"
       },
       {
        "punti": 1,
-       "x": -86.3,
-       "z": 307.1,
+       "x": -883.5,
+       "z": 330.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio della Magna Mater (48 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (91 m)"
       },
       {
        "punti": 1,
-       "x": -401.3,
-       "z": 731.6,
+       "x": 236,
+       "z": -451.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina (153 m)"
+       "dove": "Terme di Costantino (153 m)"
       },
       {
        "punti": 1,
-       "x": 984.1,
-       "z": -1558.9,
+       "x": -1326.8,
+       "z": 344.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (137 m)"
+       "dove": "Ponte Aurelio (316 m)"
       },
       {
        "punti": 1,
-       "x": 246.2,
-       "z": -496.1,
+       "x": 1190.4,
+       "z": -1716,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (115 m)"
+       "dove": "Mura Aureliane (200 m)"
       },
       {
        "punti": 1,
-       "x": -1526.8,
-       "z": -641.6,
+       "x": 1305.2,
+       "z": 382.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (298 m)"
+       "dove": "Castra Misenatium (214 m)"
       },
       {
        "punti": 1,
-       "x": 1222.3,
-       "z": -1720.2,
+       "x": 237.4,
+       "z": -437.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (210 m)"
+       "dove": "Terme di Costantino (167 m)"
       },
       {
        "punti": 1,
-       "x": -234.6,
-       "z": -386.8,
+       "x": 2678.4,
+       "z": -3115.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (100 m)"
+       "dove": "Mausoleo di Costantina (Santa Costanza) (226 m)"
       },
       {
        "punti": 1,
-       "x": 485.8,
-       "z": -883.2,
+       "x": -1142.6,
+       "z": 307.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (337 m)"
+       "dove": "Mulini sul Tevere (228 m)"
       },
       {
        "punti": 1,
-       "x": 869,
-       "z": -1450.7,
+       "x": 674.5,
+       "z": -1271.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (152 m)"
+       "dove": "Terme di Diocleziano (223 m)"
       },
       {
        "punti": 1,
@@ -7159,23 +7167,15 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosso del Sole"
-      },
-      {
-       "punti": 1,
-       "x": 502.2,
-       "z": 354.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Colosseo (58 m)"
       }
      ],
      "perMille": {
-      "fuori": 87,
+      "fuori": 86,
       "sotto": 0,
-      "casa": 2,
+      "casa": 1,
       "acqua": 0
      },
-     "figure": 48126
+     "figure": 48060
     },
     "dati.monumenti": {
      "n": 1,
@@ -7194,15 +7194,15 @@
     }
    },
    "tempi": {
-    "prepara": 1094,
-    "strade": 666,
-    "piani": 179,
-    "acquedotti": 7,
-    "appoggio": 27,
-    "scale": 65,
-    "ingressi": 52,
-    "ingombri": 449,
-    "facce": 188,
+    "prepara": 1099,
+    "strade": 584,
+    "piani": 168,
+    "acquedotti": 8,
+    "appoggio": 29,
+    "scale": 69,
+    "ingressi": 76,
+    "ingombri": 513,
+    "facce": 181,
     "gente": 168
    },
    "dati": {
@@ -7212,19 +7212,19 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
     "disegni": 224,
-    "triangoli": 1875129,
+    "triangoli": 1871129,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3295
+   "ms": 3359
   },
   "300": {
    "anno": 300,
@@ -7527,7 +7527,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -7908,7 +7908,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -8813,13 +8813,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -8902,6 +8895,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -8955,13 +8955,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -9044,6 +9037,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -11031,12 +11031,12 @@
      ]
     },
     "gente": {
-     "n": 92,
+     "n": 90,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
       {
-       "punti": 2,
+       "punti": 3,
        "x": -741.7,
        "z": -1463.3,
        "che": "fuori",
@@ -11148,7 +11148,7 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (173 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 235.7,
        "z": -296,
        "che": "fuori",
@@ -11180,7 +11180,7 @@
        "dove": "Terme di Costantino (78 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 304,
        "z": -602.6,
        "che": "fuori",
@@ -11198,7 +11198,7 @@
      ],
      "tuttiCasi": [
       {
-       "punti": 2,
+       "punti": 3,
        "x": -741.7,
        "z": -1463.3,
        "che": "fuori",
@@ -11310,7 +11310,7 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (173 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 235.7,
        "z": -296,
        "che": "fuori",
@@ -11342,7 +11342,7 @@
        "dove": "Terme di Costantino (78 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 304,
        "z": -602.6,
        "che": "fuori",
@@ -11550,7 +11550,7 @@
        "dove": "Castra Misenatium (229 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 1367.3,
        "z": 382,
        "che": "fuori",
@@ -11606,7 +11606,7 @@
        "dove": "Settizodio (116 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 359.1,
        "z": 876.3,
        "che": "fuori",
@@ -11726,7 +11726,7 @@
        "dove": "Horti di Cesare (218 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -907.9,
        "z": 1782,
        "che": "fuori",
@@ -12022,7 +12022,7 @@
        "dove": "Excubitorium della VII coorte dei vigili (88 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": -869.7,
        "z": 332.4,
        "che": "fuori",
@@ -12060,22 +12060,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Foro Boario (106 m)"
-      },
-      {
-       "punti": 1,
-       "x": -429.8,
-       "z": -16,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Bellona"
-      },
-      {
-       "punti": 1,
-       "x": -425.8,
-       "z": -16,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio di Bellona"
       },
       {
        "punti": 1,
@@ -12166,7 +12150,7 @@
        "dove": "Mura Aureliane (222 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 1435.6,
        "z": -1895.5,
        "che": "fuori",
@@ -12223,30 +12207,6 @@
       },
       {
        "punti": 1,
-       "x": -211.2,
-       "z": -340.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (51 m)"
-      },
-      {
-       "punti": 1,
-       "x": -215.3,
-       "z": -370.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (76 m)"
-      },
-      {
-       "punti": 1,
-       "x": -220,
-       "z": -344.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (60 m)"
-      },
-      {
-       "punti": 1,
        "x": -167.9,
        "z": -919.3,
        "che": "fuori",
@@ -12278,7 +12238,7 @@
        "dove": "Terme di Costantino (90 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 355.1,
        "z": -684.9,
        "che": "fuori",
@@ -12302,7 +12262,7 @@
        "dove": "Terme di Costantino (271 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 470.4,
        "z": -864.6,
        "che": "fuori",
@@ -12406,7 +12366,7 @@
        "dove": "Arco di Graziano, Valentiniano e Teodosio (281 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1529.7,
        "z": -648.1,
        "che": "fuori",
@@ -12438,7 +12398,7 @@
        "dove": "Arco di Graziano, Valentiniano e Teodosio (403 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": -1468.2,
        "z": -568.5,
        "che": "fuori",
@@ -12455,11 +12415,11 @@
       },
       {
        "punti": 1,
-       "x": -1068.2,
-       "z": -129.6,
+       "x": -1067.9,
+       "z": -129.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Valentiniano (52 m)"
+       "dove": "Arco di Valentiniano (53 m)"
       },
       {
        "punti": 1,
@@ -12470,7 +12430,7 @@
        "dove": "Terme di Diocleziano (346 m)"
       },
       {
-       "punti": 2,
+       "punti": 1,
        "x": 561.9,
        "z": -1164.7,
        "che": "fuori",
@@ -12558,7 +12518,7 @@
        "dove": "Terme di Diocleziano (302 m)"
       },
       {
-       "punti": 1,
+       "punti": 2,
        "x": 775,
        "z": -1364.5,
        "che": "fuori",
@@ -12631,299 +12591,315 @@
       },
       {
        "punti": 1,
-       "x": -660.4,
-       "z": 1266.2,
+       "x": 390,
+       "z": -739.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (122 m)"
+       "dove": "Terme di Costantino (179 m)"
       },
       {
        "punti": 1,
-       "x": -940.4,
-       "z": 969.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (92 m)"
-      },
-      {
-       "punti": 1,
-       "x": 232.5,
-       "z": -315.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (139 m)"
-      },
-      {
-       "punti": 1,
-       "x": 346.3,
-       "z": 840.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (73 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1127.2,
-       "z": -1680.4,
-       "che": "casa",
-       "quanto": 1,
-       "dove": "Mura Aureliane (216 m)"
-      },
-      {
-       "punti": 1,
-       "x": -212.3,
-       "z": -341.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
-      },
-      {
-       "punti": 1,
-       "x": -907.3,
-       "z": 327.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (90 m)"
-      },
-      {
-       "punti": 1,
-       "x": -721.1,
-       "z": 1078.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (81 m)"
-      },
-      {
-       "punti": 1,
-       "x": 747.6,
-       "z": -1337.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (175 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1613.6,
-       "z": 422.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (486 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1168.3,
-       "z": 1715.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": 247.6,
-       "z": -489.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (121 m)"
-      },
-      {
-       "punti": 1,
-       "x": -708.3,
-       "z": 362.8,
+       "x": -739.7,
+       "z": 350.9,
        "che": "fuori",
        "quanto": 1,
        "dove": "Ponte Cestio"
       },
       {
-       "punti": 2,
-       "x": 699.3,
-       "z": 374.5,
+       "punti": 1,
+       "x": 372.3,
+       "z": 895.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (72 m)"
+       "dove": "Settizodio (132 m)"
       },
       {
        "punti": 1,
-       "x": 1229.3,
-       "z": -1733.1,
+       "x": -1027.1,
+       "z": 313,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (202 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (154 m)"
       },
       {
        "punti": 1,
-       "x": -1020.5,
-       "z": 310.2,
+       "x": 564.1,
+       "z": 1108.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (151 m)"
+       "dove": "Terme di Caracalla (287 m)"
       },
       {
        "punti": 1,
-       "x": -1276.9,
-       "z": 330.5,
+       "x": 1333.5,
+       "z": 385.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (289 m)"
+       "dove": "Castra Misenatium (240 m)"
       },
       {
        "punti": 1,
-       "x": 1346.9,
-       "z": -353.3,
+       "x": 953.5,
+       "z": -1529.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Gallieno"
+       "dove": "Horti Sallustiani (130 m)"
       },
       {
        "punti": 1,
-       "x": -1534.5,
-       "z": 398.7,
+       "x": 251.1,
+       "z": -496.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (441 m)"
+       "dove": "Terme di Costantino (116 m)"
       },
       {
        "punti": 1,
-       "x": 389.2,
-       "z": 917.1,
+       "x": 583.4,
+       "z": -1186.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (160 m)"
+       "dove": "Terme di Diocleziano (308 m)"
       },
       {
        "punti": 1,
-       "x": 531.5,
-       "z": -257.1,
-       "che": "fuori",
+       "x": 1171.5,
+       "z": -1701.3,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Terme di Tito (354 m)"
+       "dove": "Mura Aureliane (207 m)"
       },
       {
        "punti": 1,
-       "x": -644.8,
-       "z": 1298.1,
+       "x": 477.9,
+       "z": -867.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (131 m)"
+       "dove": "Terme di Costantino (321 m)"
       },
       {
        "punti": 1,
-       "x": 236.3,
-       "z": -391.2,
+       "x": -825.6,
+       "z": 336,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mercati di Traiano (196 m)"
+       "dove": "Isola Tiberina (91 m)"
       },
       {
        "punti": 1,
-       "x": 1439,
-       "z": 1787.9,
+       "x": -1141.5,
+       "z": 306.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (177 m)"
+       "dove": "Mulini sul Tevere (227 m)"
       },
       {
        "punti": 1,
-       "x": 1163.1,
-       "z": -1692.7,
+       "x": 476.4,
+       "z": -1085.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (213 m)"
+       "dove": "Terme di Diocleziano (429 m)"
       },
       {
        "punti": 1,
-       "x": 262.6,
-       "z": 216.8,
+       "x": -670.4,
+       "z": 1249.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Tito"
+       "dove": "Emporio e Porticus Aemilia (118 m)"
       },
       {
        "punti": 1,
-       "x": 1301.2,
-       "z": 380.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (210 m)"
-      },
-      {
-       "punti": 1,
-       "x": -813.6,
-       "z": 798.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (159 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1556,
-       "z": -951.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio"
-      },
-      {
-       "punti": 2,
-       "x": -355.7,
-       "z": 327.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 1,
-       "x": -1506.9,
-       "z": 393.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (431 m)"
-      },
-      {
-       "punti": 1,
-       "x": 348.2,
-       "z": 843,
+       "x": 351.3,
+       "z": 839,
        "che": "fuori",
        "quanto": 1,
        "dove": "Settizodio (76 m)"
       },
       {
        "punti": 1,
-       "x": 526.5,
-       "z": -939.8,
+       "x": -1414.2,
+       "z": 366.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (402 m)"
+       "dove": "Ponte Aurelio (372 m)"
       },
       {
        "punti": 1,
-       "x": -1497.4,
-       "z": 1991.5,
+       "x": 1289.1,
+       "z": -1750.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (561 m)"
+       "dove": "Mura Aureliane (222 m)"
       },
       {
        "punti": 1,
-       "x": 898,
-       "z": -1482,
+       "x": -214.2,
+       "z": -346.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (134 m)"
+       "dove": "Sepolcro di Bibulo (57 m)"
       },
       {
        "punti": 1,
-       "x": 239.2,
-       "z": -262.8,
+       "x": -946.7,
+       "z": 320.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (111 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
-       "x": 1364.3,
-       "z": -353.3,
+       "x": -1304.4,
+       "z": 1384.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Auditorium di Mecenate"
+       "dove": "Horti di Cesare (213 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1669.8,
+       "z": 437.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (521 m)"
+      },
+      {
+       "punti": 1,
+       "x": 228.4,
+       "z": -372.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mercati di Traiano (182 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1513.2,
+       "z": 1824.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Acquedotto Antoniniano (229 m)"
+      },
+      {
+       "punti": 1,
+       "x": -904.9,
+       "z": 330.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (87 m)"
+      },
+      {
+       "punti": 1,
+       "x": -909.6,
+       "z": 1776.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Monte Testaccio (36 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1923,
+       "z": 764.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Triclinio di Leone III (170 m)"
+      },
+      {
+       "punti": 1,
+       "x": -597.6,
+       "z": 1387.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Emporio e Porticus Aemilia (182 m)"
+      },
+      {
+       "punti": 1,
+       "x": -824.7,
+       "z": 815.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (142 m)"
+      },
+      {
+       "punti": 1,
+       "x": 634.4,
+       "z": -1232.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Diocleziano (258 m)"
+      },
+      {
+       "punti": 1,
+       "x": 971.2,
+       "z": 458.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (220 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1234.7,
+       "z": -1729.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura Aureliane (207 m)"
+      },
+      {
+       "punti": 1,
+       "x": -215.8,
+       "z": -338.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro di Bibulo (53 m)"
+      },
+      {
+       "punti": 1,
+       "x": -373.3,
+       "z": 645.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Sublicio (126 m)"
+      },
+      {
+       "punti": 1,
+       "x": -928.1,
+       "z": 963.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (82 m)"
+      },
+      {
+       "punti": 1,
+       "x": 230,
+       "z": -293.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (122 m)"
+      },
+      {
+       "punti": 1,
+       "x": 363.3,
+       "z": -693.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (139 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1165.9,
+       "z": 1714,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro degli Scipioni (145 m)"
+      },
+      {
+       "punti": 1,
+       "x": 847.6,
+       "z": -230.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Traiano (149 m)"
       },
       {
        "punti": 1,
@@ -12935,595 +12911,499 @@
       },
       {
        "punti": 1,
-       "x": -733.2,
-       "z": 1101.8,
+       "x": -968.8,
+       "z": 321.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (90 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (111 m)"
       },
       {
        "punti": 1,
-       "x": 552.3,
-       "z": -977.9,
+       "x": 231.2,
+       "z": -419.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (396 m)"
+       "dove": "Terme di Costantino (183 m)"
       },
       {
        "punti": 1,
-       "x": 842.9,
-       "z": 243.5,
+       "x": 1168,
+       "z": -1694.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus"
+       "dove": "Mura Aureliane (213 m)"
       },
       {
        "punti": 1,
-       "x": 243.1,
-       "z": -457.4,
+       "x": -210.7,
+       "z": -339.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (150 m)"
+       "dove": "Sepolcro di Bibulo (50 m)"
       },
       {
        "punti": 1,
-       "x": -1431.2,
-       "z": 373.6,
+       "x": 794.7,
+       "z": -1382.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (387 m)"
+       "dove": "Terme di Diocleziano (161 m)"
       },
       {
        "punti": 1,
-       "x": 1935.2,
-       "z": 775.5,
+       "x": 1045.2,
+       "z": 443,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (186 m)"
+       "dove": "Castra Misenatium (177 m)"
       },
       {
        "punti": 1,
-       "x": 465.4,
-       "z": -854.1,
+       "x": 1085.1,
+       "z": -1914.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (303 m)"
+       "dove": "Mura Aureliane"
       },
       {
        "punti": 1,
-       "x": -856.8,
-       "z": -881.1,
+       "x": 1271.6,
+       "z": -1740.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (48 m)"
+       "dove": "Mura Aureliane (218 m)"
       },
       {
        "punti": 1,
-       "x": 1365.9,
-       "z": 380.2,
+       "x": -918.8,
+       "z": 326.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (266 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (91 m)"
       },
       {
        "punti": 1,
-       "x": -1497.6,
-       "z": 1907.1,
+       "x": -713.7,
+       "z": 1079.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Magazzini di Seio (505 m)"
+       "dove": "Ponte di Probo (87 m)"
       },
       {
        "punti": 1,
-       "x": 685.7,
-       "z": 329.9,
+       "x": 1354.9,
+       "z": 380.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Colosseo (77 m)"
+       "dove": "Castra Misenatium (256 m)"
       },
       {
        "punti": 1,
-       "x": 1339.4,
-       "z": -354.1,
+       "x": 234.8,
+       "z": -345.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (164 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1392.9,
+       "z": 1776.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro degli Scipioni (137 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1303.9,
+       "z": -358.6,
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
-       "x": -223.5,
-       "z": -343.9,
+       "x": 690.8,
+       "z": 361.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (62 m)"
+       "dove": "Tempio di Claudio (81 m)"
       },
       {
        "punti": 1,
-       "x": 1297.3,
-       "z": -1754.8,
+       "x": 1128.6,
+       "z": -1679.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (223 m)"
+       "dove": "Mura Aureliane (217 m)"
       },
       {
        "punti": 1,
-       "x": 567.3,
-       "z": -1004.3,
+       "x": 377.9,
+       "z": 892.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (370 m)"
+       "dove": "Settizodio (134 m)"
       },
       {
        "punti": 1,
-       "x": -1083.4,
-       "z": 310.6,
+       "x": -1486.8,
+       "z": 387.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (200 m)"
-      },
-      {
-       "punti": 1,
-       "x": -959.6,
-       "z": 980.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (110 m)"
+       "dove": "Cantine del vino (422 m)"
       },
       {
        "punti": 2,
-       "x": -1214.7,
-       "z": 316.3,
+       "x": 734.6,
+       "z": -1329.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (253 m)"
+       "dove": "Terme di Diocleziano (183 m)"
       },
       {
        "punti": 1,
-       "x": 932.1,
-       "z": -1510,
+       "x": 251.6,
+       "z": -499.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Horti Sallustiani (129 m)"
+       "dove": "Terme di Costantino (113 m)"
       },
       {
        "punti": 1,
-       "x": 233.9,
-       "z": -357,
+       "x": -1312.9,
+       "z": 341.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (173 m)"
+       "dove": "Ponte Aurelio (309 m)"
       },
       {
        "punti": 1,
-       "x": 358.5,
-       "z": 858.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1387.6,
-       "z": 1778.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (131 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1351,
-       "z": 350.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (330 m)"
-      },
-      {
-       "punti": 1,
-       "x": 574.5,
-       "z": -1178,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (318 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1464.3,
-       "z": 29.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (65 m)"
-      },
-      {
-       "punti": 1,
-       "x": 414.7,
-       "z": -770.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (215 m)"
-      },
-      {
-       "punti": 1,
-       "x": -728.5,
-       "z": 1104.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte di Probo (95 m)"
-      },
-      {
-       "punti": 2,
-       "x": 1287.4,
-       "z": 367.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (191 m)"
-      },
-      {
-       "punti": 1,
-       "x": 996,
-       "z": -1570.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Horti Sallustiani (142 m)"
-      },
-      {
-       "punti": 1,
-       "x": -694.1,
-       "z": -76.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Tempio dei Castori in Circo (99 m)"
-      },
-      {
-       "punti": 1,
-       "x": 640.9,
-       "z": -1240.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (252 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1224.2,
-       "z": -1720.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (210 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1102.7,
-       "z": 310.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (217 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1282.9,
-       "z": 331.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ponte Aurelio (291 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1279.8,
-       "z": -506.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Stadio di Domiziano (279 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1102.6,
-       "z": 306.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (218 m)"
-      },
-      {
-       "punti": 1,
-       "x": 950.9,
-       "z": 452.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (203 m)"
-      },
-      {
-       "punti": 1,
-       "x": -164.4,
-       "z": 474,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Foro Boario (105 m)"
-      },
-      {
-       "punti": 1,
-       "x": 601,
-       "z": -1051,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (321 m)"
-      },
-      {
-       "punti": 1,
-       "x": 452.3,
-       "z": -827.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Costantino (277 m)"
-      },
-      {
-       "punti": 1,
-       "x": 390,
-       "z": 902.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Settizodio (149 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1452.6,
-       "z": -550.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (401 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1193.9,
-       "z": -1718.2,
+       "x": 1186.5,
+       "z": -1714.8,
        "che": "casa",
        "quanto": 1,
-       "dove": "Mura Aureliane (199 m)"
+       "dove": "Mura Aureliane (200 m)"
       },
       {
        "punti": 1,
-       "x": 436,
-       "z": -810,
+       "x": -859.1,
+       "z": 335.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (254 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (95 m)"
       },
       {
        "punti": 1,
-       "x": 1336.5,
-       "z": 386.7,
+       "x": 1324.6,
+       "z": 385.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (243 m)"
+       "dove": "Castra Misenatium (232 m)"
       },
       {
        "punti": 1,
-       "x": -991.8,
-       "z": 316.6,
+       "x": 830.7,
+       "z": -1419.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (128 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
-       "x": -125.8,
-       "z": 306.6,
+       "x": 355.6,
+       "z": 838.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco degli Argentari (69 m)"
+       "dove": "Settizodio (78 m)"
       },
       {
        "punti": 1,
-       "x": -1004.7,
-       "z": 313.5,
+       "x": -1400.4,
+       "z": 362.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (139 m)"
+       "dove": "Ponte Aurelio (361 m)"
       },
       {
        "punti": 1,
-       "x": -465.6,
-       "z": 1622.8,
+       "x": 685.4,
+       "z": -1281.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (180 m)"
+       "dove": "Terme di Diocleziano (214 m)"
       },
       {
        "punti": 1,
-       "x": 816.3,
-       "z": 418.9,
+       "x": 374.3,
+       "z": 884.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (111 m)"
+       "dove": "Settizodio (125 m)"
       },
       {
        "punti": 1,
-       "x": 525.1,
-       "z": -943.9,
+       "x": 429.3,
+       "z": 371,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (403 m)"
+       "dove": "Arco di Costantino (62 m)"
       },
       {
        "punti": 1,
-       "x": -1078.9,
-       "z": 310.9,
+       "x": -1531.4,
+       "z": 400.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (196 m)"
+       "dove": "Cantine del vino (442 m)"
       },
       {
        "punti": 1,
-       "x": -936.1,
-       "z": 965,
+       "x": 236.1,
+       "z": -398.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (89 m)"
+       "dove": "Mercati di Traiano (198 m)"
       },
       {
        "punti": 1,
-       "x": 413.5,
-       "z": -769.3,
+       "x": -311.8,
+       "z": 1746.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (214 m)"
+       "dove": "Piramide Cestia (60 m)"
       },
       {
        "punti": 1,
-       "x": -1023.1,
-       "z": -145.2,
+       "x": -338.6,
+       "z": 524.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Valentiniano (98 m)"
+       "dove": "Ponte Sublicio (92 m)"
       },
       {
        "punti": 1,
-       "x": 345.2,
-       "z": 837.9,
+       "x": 1357.9,
+       "z": -352.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (71 m)"
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
-       "x": 1321.2,
-       "z": 1765.6,
+       "x": 767.5,
+       "z": 405.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro degli Scipioni (84 m)"
+       "dove": "Tempio di Claudio (87 m)"
       },
       {
        "punti": 1,
-       "x": -1339.5,
-       "z": 346,
+       "x": 463.7,
+       "z": -843.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (321 m)"
+       "dove": "Terme di Costantino (296 m)"
       },
       {
        "punti": 1,
-       "x": 387.6,
-       "z": -731.8,
+       "x": 5749.2,
+       "z": -152.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (174 m)"
+       "dove": "San Lorenzo, la basilica maggiore (2903 m)"
       },
       {
        "punti": 1,
-       "x": -715.3,
-       "z": 1084.8,
+       "x": -1560.5,
+       "z": -959.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte di Probo (90 m)"
+       "dove": "Arco di Graziano, Valentiniano e Teodosio"
       },
       {
        "punti": 1,
-       "x": -901.3,
-       "z": 326,
+       "x": 698.6,
+       "z": 328.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
+       "dove": "Ludus Magnus (79 m)"
       },
       {
        "punti": 1,
-       "x": 1042.4,
-       "z": 432.9,
+       "x": -122.9,
+       "z": -230.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (168 m)"
+       "dove": "Tempio di Giunone Moneta (58 m)"
       },
       {
        "punti": 1,
-       "x": 369,
-       "z": 643.9,
+       "x": 342.5,
+       "z": 812,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (126 m)"
+       "dove": "Settizodio (51 m)"
       },
       {
        "punti": 1,
-       "x": 1236.6,
-       "z": -367.7,
+       "x": -1437.4,
+       "z": 374.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Arco di Gallieno (89 m)"
+       "dove": "Ponte Aurelio (391 m)"
       },
       {
        "punti": 1,
-       "x": -1125.6,
-       "z": -351.5,
+       "x": 1345.4,
+       "z": 376.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Teatro di Pompeo (117 m)"
+       "dove": "Castra Misenatium (246 m)"
       },
       {
        "punti": 1,
-       "x": 236.6,
-       "z": -464,
+       "x": 236.2,
+       "z": -309.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (138 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1320.7,
+       "z": 1764.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Sepolcro degli Scipioni (85 m)"
+      },
+      {
+       "punti": 1,
+       "x": -725.5,
+       "z": 1083.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (81 m)"
+      },
+      {
+       "punti": 1,
+       "x": 424.8,
+       "z": -786,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (232 m)"
+      },
+      {
+       "punti": 1,
+       "x": -727.9,
+       "z": 353.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte Cestio"
+      },
+      {
+       "punti": 1,
+       "x": -1474.8,
+       "z": 382.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (416 m)"
+      },
+      {
+       "punti": 1,
+       "x": -296.3,
+       "z": 413.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Foro Boario"
+      },
+      {
+       "punti": 2,
+       "x": -990.6,
+       "z": 320.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Excubitorium della VII coorte dei vigili (124 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1279.7,
+       "z": -469.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Odeon di Domiziano (299 m)"
+      },
+      {
+       "punti": 1,
+       "x": 235.8,
+       "z": -459.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (145 m)"
+      },
+      {
+       "punti": 1,
+       "x": -363.5,
+       "z": 1840.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Piramide Cestia (49 m)"
+      },
+      {
+       "punti": 1,
+       "x": 355.3,
+       "z": 702.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (73 m)"
+      },
+      {
+       "punti": 1,
+       "x": -44.6,
+       "z": -90.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Fori"
+      },
+      {
+       "punti": 1,
+       "x": 346.9,
+       "z": 735.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Settizodio (48 m)"
+      },
+      {
+       "punti": 1,
+       "x": 1299.8,
+       "z": 379.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (208 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1442.5,
+       "z": 1683.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Magazzini di Seio (350 m)"
+      },
+      {
+       "punti": 1,
+       "x": 365.1,
+       "z": -700,
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Costantino (142 m)"
       },
       {
        "punti": 1,
-       "x": 392.8,
-       "z": 924.6,
+       "x": 350.4,
+       "z": 848.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (168 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1427.9,
-       "z": 1646,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Magazzini di Seio (326 m)"
-      },
-      {
-       "punti": 1,
-       "x": 611.9,
-       "z": -1213.9,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (279 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1491.7,
-       "z": -594.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (349 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1225.7,
-       "z": -1733.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (200 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1015.6,
-       "z": 316.5,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (144 m)"
-      },
-      {
-       "punti": 1,
-       "x": -361.7,
-       "z": 1822.3,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Piramide Cestia (31 m)"
-      },
-      {
-       "punti": 1,
-       "x": 697.3,
-       "z": 329.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (80 m)"
+       "dove": "Settizodio (82 m)"
       },
       {
        "punti": 1,
@@ -13535,99 +13415,91 @@
       },
       {
        "punti": 1,
-       "x": 316.2,
-       "z": -627.9,
+       "x": 1274.1,
+       "z": -1743.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (87 m)"
+       "dove": "Mura Aureliane (218 m)"
       },
       {
        "punti": 1,
-       "x": -837.1,
-       "z": 337.6,
+       "x": 564.3,
+       "z": -995.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Isola Tiberina (102 m)"
+       "dove": "Terme di Diocleziano (377 m)"
       },
       {
        "punti": 1,
-       "x": 920.2,
-       "z": 445.8,
+       "x": -956.4,
+       "z": 319.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (178 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (108 m)"
       },
       {
        "punti": 1,
-       "x": 565.4,
-       "z": -997.2,
+       "x": 232.7,
+       "z": -339,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (375 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (158 m)"
       },
       {
        "punti": 1,
-       "x": 236.3,
-       "z": -373.6,
+       "x": 1385.8,
+       "z": 1778.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (188 m)"
+       "dove": "Sepolcro degli Scipioni (130 m)"
       },
       {
        "punti": 1,
-       "x": 375,
-       "z": 882,
+       "x": 534.8,
+       "z": -1140.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (124 m)"
+       "dove": "Terme di Diocleziano (361 m)"
       },
       {
        "punti": 1,
-       "x": 857.6,
-       "z": 361.3,
+       "x": 1904.2,
+       "z": 745.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ludus Magnus (73 m)"
+       "dove": "Triclinio di Leone III (144 m)"
       },
       {
        "punti": 1,
-       "x": 1160.2,
-       "z": -1700.9,
-       "che": "casa",
+       "x": 1326.4,
+       "z": -351.3,
+       "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (204 m)"
+       "dove": "Arco di Gallieno"
       },
       {
        "punti": 1,
-       "x": 422.6,
-       "z": -783,
+       "x": -1506.7,
+       "z": -4730.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (228 m)"
+       "dove": "Ponte Milvio"
       },
       {
        "punti": 1,
-       "x": 1322.6,
-       "z": 376.6,
+       "x": 398.1,
+       "z": 913.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (226 m)"
+       "dove": "Settizodio (163 m)"
       },
       {
        "punti": 1,
-       "x": 661.1,
-       "z": 340.9,
+       "x": -1336,
+       "z": 344.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Colosseo (64 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1492.2,
-       "z": -1999.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (293 m)"
+       "dove": "Ponte Aurelio (319 m)"
       },
       {
        "punti": 1,
@@ -13639,195 +13511,147 @@
       },
       {
        "punti": 1,
-       "x": 269.1,
-       "z": -550.3,
+       "x": 511.4,
+       "z": -922.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (81 m)"
+       "dove": "Dioscuri del Quirinale (380 m)"
       },
       {
        "punti": 1,
-       "x": -470.2,
-       "z": 1617.6,
+       "x": -880.4,
+       "z": 329.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Piramide Cestia (187 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (92 m)"
       },
       {
        "punti": 1,
-       "x": 762,
-       "z": 403.8,
+       "x": 1340.9,
+       "z": 376.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (84 m)"
+       "dove": "Castra Misenatium (242 m)"
       },
       {
        "punti": 1,
-       "x": 1276.3,
-       "z": -1745.6,
+       "x": -1150.8,
+       "z": 306.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (217 m)"
+       "dove": "Mulini sul Tevere (228 m)"
       },
       {
        "punti": 1,
-       "x": 506.9,
-       "z": -913.9,
+       "x": 238.4,
+       "z": -251.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Dioscuri del Quirinale (372 m)"
+       "dove": "Foro di Augusto e tempio di Marte Ultore (105 m)"
       },
       {
        "punti": 1,
-       "x": -1051.6,
-       "z": 312.9,
+       "x": 356.9,
+       "z": -683.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (173 m)"
+       "dove": "Terme di Costantino (130 m)"
       },
       {
        "punti": 1,
-       "x": 238.8,
-       "z": -270.8,
+       "x": -1114.2,
+       "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (115 m)"
+       "dove": "Mulini sul Tevere (225 m)"
       },
       {
        "punti": 1,
-       "x": -1308.3,
-       "z": 340.4,
+       "x": 359.9,
+       "z": 852,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Ponte Aurelio (306 m)"
+       "dove": "Settizodio (91 m)"
       },
       {
        "punti": 1,
-       "x": 655.6,
-       "z": 1202.7,
+       "x": 856.7,
+       "z": -230.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (193 m)"
+       "dove": "Terme di Traiano (148 m)"
       },
       {
        "punti": 1,
-       "x": 348.1,
-       "z": -679.4,
+       "x": -1425.5,
+       "z": 371.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (121 m)"
+       "dove": "Ponte Aurelio (382 m)"
       },
       {
        "punti": 1,
-       "x": -1595.9,
-       "z": 415.9,
+       "x": -990.8,
+       "z": 315,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Cantine del vino (474 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (129 m)"
       },
       {
        "punti": 1,
-       "x": 375.9,
-       "z": 608.1,
+       "x": 361.5,
+       "z": 666.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Domus Augustana e stadio palatino (149 m)"
+       "dove": "Settizodio (103 m)"
       },
       {
        "punti": 1,
-       "x": -651.3,
-       "z": 1285.5,
+       "x": -604.4,
+       "z": 1374.6,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Emporio e Porticus Aemilia (127 m)"
+       "dove": "Emporio e Porticus Aemilia (173 m)"
       },
       {
        "punti": 1,
-       "x": -1495.9,
-       "z": 2270.8,
-       "che": "fuori",
+       "x": 1161.5,
+       "z": -1695.2,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Monte Testaccio (722 m)"
+       "dove": "Mura Aureliane (210 m)"
       },
       {
        "punti": 1,
-       "x": -77.2,
-       "z": -8,
+       "x": 459.3,
+       "z": -847.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Fori"
+       "dove": "Terme di Costantino (294 m)"
       },
       {
        "punti": 1,
-       "x": 233.7,
-       "z": -443.9,
+       "x": -1054.4,
+       "z": 307.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (160 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (179 m)"
       },
       {
        "punti": 1,
-       "x": 1903,
-       "z": 745.8,
+       "x": -1091.2,
+       "z": 306.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (143 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (209 m)"
       },
       {
        "punti": 1,
-       "x": 692.7,
-       "z": 366.1,
+       "x": 284.4,
+       "z": -579.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Tempio di Claudio (77 m)"
-      },
-      {
-       "punti": 1,
-       "x": 429.9,
-       "z": 408.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Arco di Costantino (99 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1207.8,
-       "z": -1719.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Mura Aureliane (204 m)"
-      },
-      {
-       "punti": 1,
-       "x": -970.6,
-       "z": 316,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (117 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1333.7,
-       "z": 383.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Castra Misenatium (239 m)"
-      },
-      {
-       "punti": 1,
-       "x": 697.7,
-       "z": 327.4,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Ludus Magnus (79 m)"
-      },
-      {
-       "punti": 1,
-       "x": 2414.7,
-       "z": 2132.8,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Acquedotto Antoniniano (1092 m)"
+       "dove": "Terme di Costantino (74 m)"
       },
       {
        "punti": 1,
@@ -13839,19 +13663,67 @@
       },
       {
        "punti": 1,
-       "x": 307.3,
-       "z": -611.5,
+       "x": 1032.9,
+       "z": 464.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (81 m)"
+       "dove": "Castra Misenatium (201 m)"
       },
       {
        "punti": 1,
-       "x": 1087.4,
-       "z": 432.3,
+       "x": 1252.4,
+       "z": -1734.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Castra Misenatium (157 m)"
+       "dove": "Mura Aureliane (212 m)"
+      },
+      {
+       "punti": 1,
+       "x": -394.1,
+       "z": 715.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Santa Sabina (170 m)"
+      },
+      {
+       "punti": 1,
+       "x": -942,
+       "z": -879.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Nerone e di Alessandro (90 m)"
+      },
+      {
+       "punti": 1,
+       "x": 821.3,
+       "z": 766.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Dolabella e Silano"
+      },
+      {
+       "punti": 1,
+       "x": 1364.1,
+       "z": 380.2,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Castra Misenatium (264 m)"
+      },
+      {
+       "punti": 1,
+       "x": -953.4,
+       "z": 979,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ponte di Probo (104 m)"
+      },
+      {
+       "punti": 1,
+       "x": 248.5,
+       "z": -492.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (119 m)"
       },
       {
        "punti": 1,
@@ -14396,15 +14268,143 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (52 m)"
+      },
+      {
+       "punti": 1,
+       "x": 697.6,
+       "z": 284.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (68 m)"
+      },
+      {
+       "punti": 1,
+       "x": 503.7,
+       "z": 355.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (58 m)"
+      },
+      {
+       "punti": 1,
+       "x": 550.8,
+       "z": 368.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (52 m)"
+      },
+      {
+       "punti": 1,
+       "x": 644.3,
+       "z": 167.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Tito (43 m)"
+      },
+      {
+       "punti": 1,
+       "x": 569.6,
+       "z": 375.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (58 m)"
+      },
+      {
+       "punti": 1,
+       "x": 485.4,
+       "z": 337.8,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino (46 m)"
+      },
+      {
+       "punti": 1,
+       "x": 622.4,
+       "z": 360.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (55 m)"
+      },
+      {
+       "punti": 1,
+       "x": 668.3,
+       "z": 323.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (59 m)"
+      },
+      {
+       "punti": 1,
+       "x": 575,
+       "z": 367.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (50 m)"
+      },
+      {
+       "punti": 1,
+       "x": 516.2,
+       "z": 353.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (50 m)"
+      },
+      {
+       "punti": 1,
+       "x": 644.5,
+       "z": 165.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Tito (41 m)"
+      },
+      {
+       "punti": 1,
+       "x": 626.9,
+       "z": 153.3,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Tito (42 m)"
+      },
+      {
+       "punti": 1,
+       "x": 669.7,
+       "z": 207.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (55 m)"
+      },
+      {
+       "punti": 1,
+       "x": 694.9,
+       "z": 298.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Ludus Magnus (72 m)"
+      },
+      {
+       "punti": 1,
+       "x": 681.5,
+       "z": 308.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Colosseo (64 m)"
+      },
+      {
+       "punti": 1,
+       "x": 435.7,
+       "z": 251.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Meta Sudans (30 m)"
       }
      ],
      "perMille": {
-      "fuori": 90,
+      "fuori": 89,
       "sotto": 0,
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42102
+     "figure": 42066
     },
     "dati.monumenti": {
      "n": 1,
@@ -14423,16 +14423,16 @@
     }
    },
    "tempi": {
-    "prepara": 1128,
-    "strade": 498,
-    "piani": 197,
-    "acquedotti": 9,
-    "appoggio": 39,
-    "scale": 69,
-    "ingressi": 45,
-    "ingombri": 532,
-    "facce": 185,
-    "gente": 172
+    "prepara": 1255,
+    "strade": 844,
+    "piani": 188,
+    "acquedotti": 6,
+    "appoggio": 24,
+    "scale": 58,
+    "ingressi": 40,
+    "ingombri": 469,
+    "facce": 188,
+    "gente": 152
    },
    "dati": {
     "tappe": 59,
@@ -14441,19 +14441,19 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
     "disegni": 244,
-    "triangoli": 2111616,
+    "triangoli": 2109362,
     "programmi": 88,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3225
+   "ms": 3563
   },
   "410": {
    "anno": 410,
@@ -14775,7 +14775,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -15156,7 +15156,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -16061,13 +16061,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -16150,6 +16143,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -16203,13 +16203,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -16292,6 +16285,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -18401,7 +18401,7 @@
      ]
     },
     "gente": {
-     "n": 72,
+     "n": 69,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -18447,83 +18447,75 @@
       },
       {
        "punti": 1,
-       "x": 1206.5,
-       "z": -1716.6,
+       "x": 403.7,
+       "z": 539.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (206 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
-       "x": -1038.5,
-       "z": 318.7,
+       "x": -745.1,
+       "z": -1440,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (159 m)"
+       "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
        "punti": 1,
-       "x": -380.8,
-       "z": 787.9,
+       "x": 324,
+       "z": -637.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina (113 m)"
+       "dove": "Terme di Costantino (94 m)"
       },
       {
        "punti": 1,
-       "x": 343.4,
-       "z": 820,
+       "x": -718.9,
+       "z": 356.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (57 m)"
+       "dove": "Ponte Cestio"
       },
       {
        "punti": 1,
-       "x": -908.2,
-       "z": 1782,
+       "x": 361.5,
+       "z": 878.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (31 m)"
+       "dove": "Settizodio (112 m)"
       },
       {
        "punti": 1,
-       "x": 1904.5,
-       "z": 747.1,
-       "che": "fuori",
+       "x": 1272.6,
+       "z": -1749.2,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (145 m)"
+       "dove": "Mura Aureliane (212 m)"
       },
       {
        "punti": 1,
-       "x": -212.3,
-       "z": -341.1,
+       "x": -1007.1,
+       "z": 314.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (139 m)"
       },
       {
        "punti": 1,
-       "x": 338.8,
-       "z": -654.9,
+       "x": 550.6,
+       "z": 1094.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (108 m)"
+       "dove": "Terme di Caracalla (302 m)"
       },
       {
        "punti": 1,
-       "x": -887.8,
-       "z": 330.5,
+       "x": 894.1,
+       "z": -1474.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (89 m)"
-      },
-      {
-       "punti": 1,
-       "x": 733,
-       "z": -1324.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (182 m)"
+       "dove": "Horti Sallustiani (139 m)"
       },
       {
        "punti": 1,
@@ -18564,6 +18556,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Pantheon (66 m)"
+      },
+      {
+       "punti": 1,
+       "x": -689.8,
+       "z": -775.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Pantheon (75 m)"
       }
      ],
      "tuttiCasi": [
@@ -18609,83 +18609,75 @@
       },
       {
        "punti": 1,
-       "x": 1206.5,
-       "z": -1716.6,
+       "x": 403.7,
+       "z": 539.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (206 m)"
+       "dove": "Domus Augustana e stadio palatino (162 m)"
       },
       {
        "punti": 1,
-       "x": -1038.5,
-       "z": 318.7,
+       "x": -745.1,
+       "z": -1440,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (159 m)"
+       "dove": "Obelisco del Mausoleo di Augusto (a ovest dell'ingresso)"
       },
       {
        "punti": 1,
-       "x": -380.8,
-       "z": 787.9,
+       "x": 324,
+       "z": -637.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Santa Sabina (113 m)"
+       "dove": "Terme di Costantino (94 m)"
       },
       {
        "punti": 1,
-       "x": 343.4,
-       "z": 820,
+       "x": -718.9,
+       "z": 356.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (57 m)"
+       "dove": "Ponte Cestio"
       },
       {
        "punti": 1,
-       "x": -908.2,
-       "z": 1782,
+       "x": 361.5,
+       "z": 878.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Monte Testaccio (31 m)"
+       "dove": "Settizodio (112 m)"
       },
       {
        "punti": 1,
-       "x": 1904.5,
-       "z": 747.1,
-       "che": "fuori",
+       "x": 1272.6,
+       "z": -1749.2,
+       "che": "casa",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (145 m)"
+       "dove": "Mura Aureliane (212 m)"
       },
       {
        "punti": 1,
-       "x": -212.3,
-       "z": -341.1,
+       "x": -1007.1,
+       "z": 314.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (139 m)"
       },
       {
        "punti": 1,
-       "x": 338.8,
-       "z": -654.9,
+       "x": 550.6,
+       "z": 1094.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (108 m)"
+       "dove": "Terme di Caracalla (302 m)"
       },
       {
        "punti": 1,
-       "x": -887.8,
-       "z": 330.5,
+       "x": 894.1,
+       "z": -1474.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (89 m)"
-      },
-      {
-       "punti": 1,
-       "x": 733,
-       "z": -1324.2,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Terme di Diocleziano (182 m)"
+       "dove": "Horti Sallustiani (139 m)"
       },
       {
        "punti": 1,
@@ -18793,12 +18785,12 @@
       }
      ],
      "perMille": {
-      "fuori": 69,
+      "fuori": 64,
       "sotto": 0,
-      "casa": 3,
+      "casa": 5,
       "acqua": 0
      },
-     "figure": 2346
+     "figure": 2352
     },
     "dati.monumenti": {
      "n": 1,
@@ -18817,16 +18809,16 @@
     }
    },
    "tempi": {
-    "prepara": 1287,
-    "strade": 476,
-    "piani": 147,
-    "acquedotti": 4,
-    "appoggio": 22,
-    "scale": 72,
-    "ingressi": 47,
-    "ingombri": 508,
-    "facce": 185,
-    "gente": 145
+    "prepara": 1440,
+    "strade": 536,
+    "piani": 153,
+    "acquedotti": 6,
+    "appoggio": 25,
+    "scale": 95,
+    "ingressi": 48,
+    "ingombri": 526,
+    "facce": 194,
+    "gente": 170
    },
    "dati": {
     "tappe": 59,
@@ -18835,19 +18827,19 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
     "disegni": 281,
-    "triangoli": 2194682,
+    "triangoli": 2195774,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3296
+   "ms": 3561
   },
   "550": {
    "anno": 550,
@@ -19153,7 +19145,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -19534,7 +19526,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -20449,13 +20441,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -20538,6 +20523,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -20591,13 +20583,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -20680,6 +20665,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -22826,27 +22818,27 @@
       },
       {
        "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
+       "x": -728,
+       "z": 1127.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (148 m)"
+       "dove": "Ponte di Probo (114 m)"
       },
       {
        "punti": 1,
-       "x": -1077.9,
-       "z": 305.9,
+       "x": -1117.8,
+       "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (198 m)"
+       "dove": "Mulini sul Tevere (224 m)"
       },
       {
        "punti": 1,
-       "x": -891.7,
-       "z": 331,
+       "x": -951.3,
+       "z": 322.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
@@ -22988,27 +22980,27 @@
       },
       {
        "punti": 1,
-       "x": -675.9,
-       "z": -895.5,
+       "x": -728,
+       "z": 1127.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Nerone e di Alessandro (148 m)"
+       "dove": "Ponte di Probo (114 m)"
       },
       {
        "punti": 1,
-       "x": -1077.9,
-       "z": 305.9,
+       "x": -1117.8,
+       "z": 305.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (198 m)"
+       "dove": "Mulini sul Tevere (224 m)"
       },
       {
        "punti": 1,
-       "x": -891.7,
-       "z": 331,
+       "x": -951.3,
+       "z": 322.4,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (103 m)"
       },
       {
        "punti": 1,
@@ -23401,7 +23393,7 @@
       "casa": 0,
       "acqua": 0
      },
-     "figure": 2082
+     "figure": 2076
     },
     "dati.monumenti": {
      "n": 1,
@@ -23420,15 +23412,15 @@
     }
    },
    "tempi": {
-    "prepara": 1751,
-    "strade": 768,
-    "piani": 177,
+    "prepara": 1217,
+    "strade": 498,
+    "piani": 152,
     "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 106,
-    "ingressi": 73,
-    "ingombri": 597,
-    "facce": 183,
+    "appoggio": 26,
+    "scale": 64,
+    "ingressi": 43,
+    "ingombri": 486,
+    "facce": 176,
     "gente": 13
    },
    "dati": {
@@ -23438,19 +23430,19 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
     "disegni": 257,
-    "triangoli": 2809383,
+    "triangoli": 2809687,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4114
+   "ms": 3077
   },
   "800": {
    "anno": 800,
@@ -23756,7 +23748,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -24137,7 +24129,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -25052,13 +25044,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -25141,6 +25126,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -25194,13 +25186,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -25283,6 +25268,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -27367,7 +27359,7 @@
      ]
     },
     "gente": {
-     "n": 396,
+     "n": 390,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -27389,35 +27381,35 @@
       },
       {
        "punti": 1,
-       "x": -214.2,
-       "z": -339,
+       "x": -243.1,
+       "z": -326.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Sepolcro di Bibulo (73 m)"
       },
       {
        "punti": 1,
-       "x": 396.2,
-       "z": 917.4,
+       "x": 692.2,
+       "z": 370.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (164 m)"
+       "dove": "Tempio di Claudio (73 m)"
       },
       {
        "punti": 1,
-       "x": -939,
-       "z": 323.5,
+       "x": -978.6,
+       "z": 318.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (98 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (119 m)"
       },
       {
        "punti": 1,
-       "x": 1250.9,
-       "z": -1738.4,
-       "che": "casa",
+       "x": 233.6,
+       "z": -405.3,
+       "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (209 m)"
+       "dove": "Terme di Costantino (198 m)"
       },
       {
        "punti": 1,
@@ -27551,35 +27543,35 @@
       },
       {
        "punti": 1,
-       "x": -214.2,
-       "z": -339,
+       "x": -243.1,
+       "z": -326.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Sepolcro di Bibulo (73 m)"
       },
       {
        "punti": 1,
-       "x": 396.2,
-       "z": 917.4,
+       "x": 692.2,
+       "z": 370.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (164 m)"
+       "dove": "Tempio di Claudio (73 m)"
       },
       {
        "punti": 1,
-       "x": -939,
-       "z": 323.5,
+       "x": -978.6,
+       "z": 318.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (98 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (119 m)"
       },
       {
        "punti": 1,
-       "x": 1250.9,
-       "z": -1738.4,
-       "che": "casa",
+       "x": 233.6,
+       "z": -405.3,
+       "che": "fuori",
        "quanto": 1,
-       "dove": "Mura Aureliane (209 m)"
+       "dove": "Terme di Costantino (198 m)"
       },
       {
        "punti": 1,
@@ -27967,14 +27959,6 @@
       },
       {
        "punti": 1,
-       "x": -572.2,
-       "z": 2.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
-      },
-      {
-       "punti": 1,
        "x": 1307,
        "z": -380.7,
        "che": "fuori",
@@ -28159,12 +28143,12 @@
       }
      ],
      "perMille": {
-      "fuori": 392,
+      "fuori": 390,
       "sotto": 0,
-      "casa": 5,
+      "casa": 0,
       "acqua": 0
      },
-     "figure": 1332
+     "figure": 1338
     },
     "dati.monumenti": {
      "n": 1,
@@ -28183,16 +28167,16 @@
     }
    },
    "tempi": {
-    "prepara": 2015,
-    "strade": 559,
-    "piani": 153,
-    "acquedotti": 5,
-    "appoggio": 38,
-    "scale": 80,
-    "ingressi": 49,
-    "ingombri": 572,
-    "facce": 203,
-    "gente": 19
+    "prepara": 1686,
+    "strade": 494,
+    "piani": 158,
+    "acquedotti": 6,
+    "appoggio": 23,
+    "scale": 75,
+    "ingressi": 67,
+    "ingombri": 545,
+    "facce": 200,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -28201,19 +28185,19 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 273,
-    "triangoli": 3049406,
+    "disegni": 272,
+    "triangoli": 3049746,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4673
+   "ms": 4089
   },
   "852": {
    "anno": 852,
@@ -28528,7 +28512,7 @@
        "x": -205,
        "z": -332.2,
        "che": "via/vicolo",
-       "quanto": 1.6,
+       "quanto": 1.4,
        "dove": "Sepolcro di Bibulo (41 m)"
       }
      ]
@@ -28909,7 +28893,7 @@
        "dove": "Arco degli Argentari (61 m)"
       },
       {
-       "punti": 9,
+       "punti": 12,
        "x": -221,
        "z": -372.6,
        "che": "via 18 inclinata di traverso",
@@ -29824,13 +29808,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -29913,6 +29890,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -29966,13 +29950,6 @@
        "dove": "Tempio di Venere e Roma (79 m)"
       },
       {
-       "x": -393.4,
-       "z": -29.9,
-       "che": "casa (tipo 0, forma 0) incassata di 9 m a monte",
-       "quanto": 9,
-       "dove": "Tempio di Bellona (56 m)"
-      },
-      {
        "x": 174.1,
        "z": 1144.7,
        "che": "casa (tipo 2, forma 2) incassata di 8.9 m a monte",
@@ -30055,6 +30032,13 @@
        "che": "casa (tipo 0, forma 6) incassata di 7.8 m a monte",
        "quanto": 7.8,
        "dove": "Dioscuri del Quirinale (73 m)"
+      },
+      {
+       "x": -391.4,
+       "z": -26.9,
+       "che": "casa (tipo 0, forma 0) incassata di 7.6 m a monte",
+       "quanto": 7.6,
+       "dove": "Tempio di Bellona (56 m)"
       },
       {
        "x": 1333.8,
@@ -32228,7 +32212,7 @@
      ]
     },
     "gente": {
-     "n": 257,
+     "n": 253,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -32258,51 +32242,43 @@
       },
       {
        "punti": 1,
-       "x": -214.2,
-       "z": -339,
+       "x": -243.1,
+       "z": -326.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Sepolcro di Bibulo (73 m)"
       },
       {
        "punti": 1,
-       "x": 355,
-       "z": 850.2,
+       "x": -1101.9,
+       "z": 308,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (86 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (217 m)"
       },
       {
        "punti": 1,
-       "x": -899,
-       "z": 329.4,
+       "x": -939,
+       "z": 323.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (98 m)"
       },
       {
        "punti": 1,
-       "x": 452.2,
-       "z": -828.3,
+       "x": 1848.9,
+       "z": -4185.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (277 m)"
+       "dove": "Sant'Agnese, la basilica di Costantina (1100 m)"
       },
       {
        "punti": 1,
-       "x": -1098.2,
-       "z": 309.1,
+       "x": 329.7,
+       "z": -645.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (213 m)"
-      },
-      {
-       "punti": 1,
-       "x": -971.1,
-       "z": 320,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (114 m)"
+       "dove": "Terme di Costantino (99 m)"
       },
       {
        "punti": 1,
@@ -32391,6 +32367,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
+       "x": -2402.4,
+       "z": -1114.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
       }
      ],
      "tuttiCasi": [
@@ -32420,51 +32404,43 @@
       },
       {
        "punti": 1,
-       "x": -214.2,
-       "z": -339,
+       "x": -243.1,
+       "z": -326.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Sepolcro di Bibulo (52 m)"
+       "dove": "Sepolcro di Bibulo (73 m)"
       },
       {
        "punti": 1,
-       "x": 355,
-       "z": 850.2,
+       "x": -1101.9,
+       "z": 308,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Settizodio (86 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (217 m)"
       },
       {
        "punti": 1,
-       "x": -899,
-       "z": 329.4,
+       "x": -939,
+       "z": 323.5,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (88 m)"
+       "dove": "Excubitorium della VII coorte dei vigili (98 m)"
       },
       {
        "punti": 1,
-       "x": 452.2,
-       "z": -828.3,
+       "x": 1848.9,
+       "z": -4185.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Costantino (277 m)"
+       "dove": "Sant'Agnese, la basilica di Costantina (1100 m)"
       },
       {
        "punti": 1,
-       "x": -1098.2,
-       "z": 309.1,
+       "x": 329.7,
+       "z": -645.1,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (213 m)"
-      },
-      {
-       "punti": 1,
-       "x": -971.1,
-       "z": 320,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Excubitorium della VII coorte dei vigili (114 m)"
+       "dove": "Terme di Costantino (99 m)"
       },
       {
        "punti": 1,
@@ -32897,14 +32873,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Arco degli Argentari"
-      },
-      {
-       "punti": 1,
-       "x": -572.2,
-       "z": 2.1,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Propileo del portico d'Ottavia"
       },
       {
        "punti": 1,
@@ -33452,7 +33420,7 @@
       }
      ],
      "perMille": {
-      "fuori": 257,
+      "fuori": 253,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -33476,16 +33444,16 @@
     }
    },
    "tempi": {
-    "prepara": 1608,
-    "strade": 496,
-    "piani": 188,
-    "acquedotti": 8,
-    "appoggio": 41,
-    "scale": 88,
-    "ingressi": 79,
-    "ingombri": 513,
-    "facce": 197,
-    "gente": 13
+    "prepara": 1237,
+    "strade": 494,
+    "piani": 151,
+    "acquedotti": 4,
+    "appoggio": 25,
+    "scale": 58,
+    "ingressi": 48,
+    "ingombri": 575,
+    "facce": 198,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -33494,24 +33462,24 @@
     "certezza": 226,
     "chiese": 45,
     "case": 2416,
-    "strade": 48,
+    "strade": 50,
     "monumentiScena": 229,
     "monumentiConNome": 212
    },
    "peso": {
-    "disegni": 257,
-    "triangoli": 3045235,
+    "disegni": 256,
+    "triangoli": 3045575,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4060
+   "ms": 3530
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 12859,
+  "ms": 12287,
   "errori": 0,
   "testi": []
  },

@@ -2157,3 +2157,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Fianco del Campidoglio verso Bellona, 300: la fontanella sul pendio non c'è più; ora sta in piano, dall'altro lato della stessa casa.
 - Non a posto: un filo in cima ai muri del Foro di Nerva, nell'800, tremola ancora un poco (riserva 1520). Il pendio giallo del Campidoglio e i suoi colori non sono stati toccati.
 - Non provati: telefono vero, Safari, Firefox, notte.
+
+## 251. La piazza del circo Flaminio e le vie fra Marcello e Balbo (20 dicembre 2026; riserve 1530-1537, chiuso il punto 2 della 1506)
+
+- Dall'alto nel 300: la piazza arriva alle colonne del portico d'Ottavia; il travertino continua attorno al teatro di Marcello e davanti ad Apollo e Bellona. La strada scura che la tagliava di sbieco non c'è più: la via arriva al bordo, scende sulle lastre e riparte dall'altra parte, verso il ponte.
+- Da terra nel 300, in mezzo alla piazza: lastre con venature, pori, fughe e qualche crepa. Attorno al teatro le lastre seguono la curva.
+- Nell'800: lastre rimaste a chiazze, terra ed erba in mezzo, e una traccia battuta lungo il percorso della via.
+- Via di Bellona: parte dal fianco del tempio, sale ai piedi del Campidoglio e arriva alla via nuova sotto le Botteghe Oscure, che va da Pompeo fin quasi alla via Lata. Seguirle da un capo all'altro: nessuna deve finire su una casa o nel nulla.
+- Cliccando su Bellona, sul tempio dei Castori e sul teatro di Marcello: le frasi nuove dicono che cosa è ipotesi.
+- Non a posto: a nord-ovest la piazza finisce diritta sulla terra, perché i portici di quel lato non sono costruiti (1531); un tratto della via di Bellona è ripido e passa a 67 cm da una casa (1532); la via sotto Botteghe Oscure a ovest è spostata di 12 m (1533); sui telefoni le lastre non hanno i pori (1537).
+- Non provati: telefono vero, Safari, Firefox, «massima», notte.
