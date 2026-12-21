@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 21/12/26, 17:01 (commit 71f1eda). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 21/12/26, 17:38 (commit 1042e70). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 

@@ -49,7 +49,10 @@ SPIE.forEach(function(s){
   $('cruscotto').appendChild(box); s.box=box;
   s.b=box.querySelector('b'); s.small=box.querySelector('small'); s.linea=box.querySelector('line');
 });
+/* dietro il velo dell'avvio la città sta ferma al 550, in attesa del riavvolgimento: riquadri ed elenco dicono già l'anno della tappa scritta accanto (21 dicembre 2026; prima, col titolo «235», davano 0% e 70.000) */
+function annoDetto(){ return riavvolgimento&&RM.preparaAlVelo?meta:anno; }
 function scriviSpie(){
+  var anno=annoDetto();
   var via=anno>330.5, sm=SPIE[1]; if(sm.box.hidden!==via){ sm.box.hidden=via; $('cruscotto').classList.toggle('tre',via); }      // dopo Costantino la moneta è il solido d'oro e non cambia più: la spia esce, quella del territorio prende la riga
   SPIE.forEach(function(s){
     var v=s.val(anno); if(s.b.textContent!==v) s.b.textContent=v;
@@ -252,7 +255,7 @@ RM.apriScheda=function(id){ var c=false; voci.forEach(function(v){ if(v.m.id===i
 /* Nell'elenco stanno solo i monumenti che in quell'anno ci sono, anche in disuso o in rovina: quelli non ancora costruiti e quelli scomparsi non compaiono. La legenda mostra solo gli stati presenti. */
 var legendaStati=[].slice.call(document.querySelectorAll('.stato-roma .legenda .st'));
 function scriviMonumenti(){
-  var cambiato=false;
+  var cambiato=false, anno=annoDetto();
   voci.forEach(function(v){
     var q=RM.statoMonumento(v.m.id,anno), st=q.t>.5?q.s1:q.s0; if(st===v.st) return;
     v.st=st; v.li.className=st+(v.m===schedaDi?' scelto':''); v.li.title=nomeStato(v.m,st); v.li.hidden=st==='assente'; cambiato=true;

@@ -1057,3 +1057,10 @@ Luce del giorno in età imperiale da 0,65 a 0,75 (`LUCE_GIU` da .25 a .15 in `js
 ## 21 dicembre 2026, sera: una sola carta della città leonina
 
 L'utente: «per la Cinta di San Pietro delle Mura Leonine puoi prendere la stessa mappa che c'è in San Pietro no?». `veduta(p,leone,xy)` in `cittaLeonina` disegna mura, torri, castello, ponte, basilica, rotonda e obelisco: la usano il quadro 13 di «Le mura di Roma» (`pianta`) e il quadro 10 di «San Pietro», con la stessa scala (1,92; origine 623, 355). Nelle mura restano le tre aperture; la legenda è sostituita dai nomi con la linea. REGOLA: chi cambia origine o scala di `pianta` cambia anche l'avvicinamento nel quadro 13 (623, 355, 1.92, e i fattori .55 e .5 di chiesa e castello).
+
+## 21 dicembre 2026, sera: passaggio di design sulla home e testata nuova
+
+L'utente: «un passaggio generale di Designer per la home… Rivedrei anche l'immagine di sfondo dell'header per aggiornarla all'ultima versione della mappa». `img/apertura-roma.webp` (1920 x 739) e `img/apertura-roma-tel.webp` (840 x 840, telefoni fino a 760 px) sostituiscono `img/apertura.webp` (tolta): Roma nel 476 dal Palatino al Colosseo, «massima», camera (14; 30; 90) verso (27; 2; 8), a colori appena virati; sopra, i veli color vino di `.apertura-figura` in `css/stile.css` (tre: PC, fino a 1000 px, fino a 760). `img/anteprima.jpg` (link condivisi) rifatta sulla testata nuova. Strumenti in `src/prove/ghome/` (`scatta.mjs`, `immagini.py`, `home.mjs`, `og.mjs`).
+Rifiniture: pastiglie «L'Impero» e «Roma in 3D» col fondo scuro; paragrafi di «Perché cadde l'Occidente?» larghi al più 38em (erano circa 150 lettere per riga); nota staccata dal grafico delle tesi; sul telefono «La trasformazione» intera (`--col` 110 px).
+DIFETTO CORRETTO: dietro il velo di caricamento, col titolo «235», i riquadri davano i valori del 550 (0%, 70.000 abitanti, 180 monumenti), perché l'apertura parte dal 550 e aspetta il riavvolgimento; ora `annoDetto()` in `js/pagina.js` dà la tappa scritta (100%, 900.000, 155). La scena non cambia.
+REGOLA: dopo un cambio grosso della città si rifanno testata e anteprima dei link.

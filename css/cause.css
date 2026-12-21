@@ -23,7 +23,7 @@
 .tesi-riga.scelta{background:color-mix(in srgb,var(--f) 7%,transparent)}
 .tesi-riga.spenta{opacity:.28}
 .tesi-riga:focus-visible{outline:2px solid var(--f);outline-offset:-2px}
-.tesi-nota{margin:6px 0 16px;font-family:var(--ui,sans-serif);font-size:12px;line-height:1.4;color:var(--muted)}
+.tesi-nota{max-width:62em;margin:12px 0 20px;font-family:var(--ui,sans-serif);font-size:12px;line-height:1.4;color:var(--muted)}
 /* le schede */
 .tesi-elenco{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tesi-scheda{background:var(--carta2);border:1px solid var(--line);border-left:3px solid var(--f);border-radius:4px 8px 8px 4px;box-shadow:var(--ombra,none)}
@@ -51,7 +51,7 @@
 .tesi-scheda .dove button b{font-family:var(--cap);font-weight:600;margin-right:3px}
 .tesi-scheda .dove button:hover{border-color:var(--f);color:var(--f)}
 @media (max-width:700px){
-  .tesi-quadro{--col:96px;padding-left:10px;padding-right:10px}
+  .tesi-quadro{--col:110px;padding-left:10px;padding-right:10px}
   .tesi-asse{left:calc(10px + var(--col));right:10px;font-size:11px}      /* era 10: al limite (audit del design, 23 novembre 2026) */
   .tesi-asse span:nth-child(3),.tesi-asse span:nth-child(5){display:none}
   .tesi-riga{min-height:34px} .tesi-riga .pista{height:34px}

@@ -2300,3 +2300,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Le mura di Roma»: quadro 1, tratteggio ipotizzato e resti; quadro 13, la basilica ridisegnata.
 - Città nel 300 di giorno: è abbastanza chiara? Il travertino si distingue ancora dal marmo?
 - Non provati: telefono vero, Safari, Firefox.
+
+### 265. La home, dopo il passaggio di design (21 dicembre 2026)
+
+- Testata: Roma di oggi nel 476, a colori. Il testo si legge bene su PC, telefono in piedi e coricato?
+- Mentre la città si carica, i riquadri a destra devono dire già 100%, 900.000 e 41, non 0% e 70.000.
+- Incollare il link in una chat: l'anteprima è nuova (WhatsApp e gli altri possono tenere la vecchia per qualche giorno).
+- NON PROVATI: telefono vero, Safari, Firefox.

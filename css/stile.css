@@ -430,10 +430,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   background:radial-gradient(50% 80% at 82% 45%,rgba(212,174,85,.16),transparent 70%),radial-gradient(140% 80% at 50% 125%,rgba(0,0,0,.5),transparent 60%)}
 .apertura::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* la figura: Roma nel 476 vista dal modello 3D della pagina, virata in oro (img/apertura.webp); se manca, l'apertura regge da sola */
-.apertura-figura{position:absolute;top:0;right:0;bottom:0;width:64%;z-index:-1;pointer-events:none;
-  background:url(../img/apertura.webp) 50% 30%/cover no-repeat;mix-blend-mode:screen;opacity:.5;
-  -webkit-mask-image:radial-gradient(70% 100% at 76% 40%,#000 30%,rgba(0,0,0,.4) 60%,transparent 80%);mask-image:radial-gradient(70% 100% at 76% 40%,#000 30%,rgba(0,0,0,.4) 60%,transparent 80%)}
+/* la figura: Roma nel 476 vista dal modello 3D della pagina, dal Palatino al Colosseo e ai Fori (rifatta il 21 dicembre 2026 sulla città di oggi, a colori appena virati;
+   scatto con src/prove/ghome, camera (14; 30; 90) verso (27; 2; 8), «massima»). Sul telefono un ritaglio suo. Il velo color vino tiene leggibile il testo; se l'immagine manca, l'apertura regge da sola */
+.apertura-figura{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#5A1521 0%,rgba(84,19,31,.97) 30%,rgba(72,15,26,.8) 48%,rgba(60,12,21,.34) 68%,rgba(50,10,17,.12) 100%),linear-gradient(180deg,rgba(40,7,13,.35) 0%,transparent 30%,transparent 62%,rgba(34,6,11,.6) 100%),
+    url(../img/apertura-roma.webp) 50% 46%/cover no-repeat}
 .apertura-dentro{position:relative;max-width:1280px;margin:0 auto;padding:46px 24px 40px}
 .apertura .occhiello{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--cap);font-weight:600;font-size:12.5px;letter-spacing:.22em;color:var(--gold2)}
 .apertura .stemma{flex:none;display:block;width:36px;height:36px;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
@@ -591,6 +592,7 @@ body.roma-grande .tempo,body.impero-grande .tempo{background:rgba(255,255,255,.9
   .fascia .condividi{display:none}
   .cause-cornice{display:block}
   .cause{max-width:none}
+  .cause>p:not(.etichetta){max-width:38em}      /* righe leggibili: prima arrivavano a circa 150 lettere (21 dicembre 2026) */
   .condividi-lato{position:fixed;z-index:40;top:50%;left:max(14px,calc(50% - 640px - 50px));transform:translateY(-50%);margin:0}
   .condividi-lato .condividi-ok{right:auto;left:calc(100% + 10px)}
   body.roma-grande .condividi-lato,body.impero-grande .condividi-lato{display:none}
@@ -616,12 +618,12 @@ body.roma-grande .tempo,body.impero-grande .tempo{background:rgba(255,255,255,.9
   .cause-cornice{margin-top:40px}
   .piede{padding:30px 16px calc(36px + env(safe-area-inset-bottom,0px))}
 }
+@media (max-width:1000px){ .apertura-figura{background:linear-gradient(90deg,#5A1521 0%,rgba(78,17,29,.95) 45%,rgba(62,13,22,.84) 78%,rgba(52,10,18,.45) 100%),url(../img/apertura-roma.webp) 60% 46%/cover no-repeat} }
 @media (max-width:900px){ .fascia .condividi-titolo{display:none} .menu a{padding:0 9px} .menu{margin-left:-9px} }
 @media (max-width:760px){
   /* l'apertura si stringe: sul telefono le scene devono comparire nella prima schermata */
   .apertura-dentro{padding:20px 16px 18px}
-  .apertura-figura{width:100%;opacity:.4;background-position:60% 20%;
-    -webkit-mask-image:linear-gradient(200deg,#000 10%,rgba(0,0,0,.35) 45%,transparent 75%);mask-image:linear-gradient(200deg,#000 10%,rgba(0,0,0,.35) 45%,transparent 75%)}
+  .apertura-figura{background:linear-gradient(180deg,rgba(74,16,27,.64) 0%,rgba(66,13,23,.8) 30%,rgba(56,11,19,.9) 100%),url(../img/apertura-roma-tel.webp) 50% 30%/cover no-repeat}
   .apertura .occhiello{gap:10px;font-size:12px;letter-spacing:.16em}
   .apertura .stemma{width:30px;height:30px;border-radius:7px}
   .apertura h1{margin:10px 0 8px;font-size:31px;line-height:1.06}
@@ -768,10 +770,10 @@ body.tempo-attesa .tempo{transform:translateY(calc(100% + 24px));opacity:0;visib
 .due-scene{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:22px 0 0}
 .ds-guida{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#D2C0A8;margin-right:4px}
 .ds-voce{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 13px 5px 11px;font-family:var(--ui);font-size:13.5px;color:var(--crema);text-decoration:none;
-  background:rgba(255,255,255,.06);border:1px solid rgba(212,174,85,.42);border-radius:999px;transition:background .15s,border-color .15s}
+  background:rgba(40,8,14,.55);border:1px solid rgba(226,196,120,.72);border-radius:999px;transition:background .15s,border-color .15s}
 .ds-voce svg{flex:none;color:var(--gold2)}
 .ds-voce b{font-weight:600;color:var(--gold3)}
-.ds-voce:hover{background:rgba(255,255,255,.12);border-color:var(--gold2)}
+.ds-voce:hover{background:rgba(122,31,43,.85);border-color:var(--gold2)}
 .ds-voce:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media (max-width:760px){ .due-scene{margin-top:14px;gap:6px 8px} .ds-guida{width:100%;font-size:11.5px;letter-spacing:.06em} .ds-voce{font-size:13.5px;min-height:36px} .ds-cosa{display:none} }
 @media (prefers-reduced-motion:reduce){ .ds-voce{transition:none} }
