@@ -5191,7 +5191,19 @@ function cittaLeonina(u){
     pezzo(g,d,'#cba974');pezzo(g,d,tondo);el('ellipse',{cx:0,cy:-20,rx:7.6,ry:2.9,fill:'#ead3a4',stroke:'#7d5526','stroke-width':.9},g);
     var c=linea(g,'M-7.6 -20.5a7.6 2.9 0 0 0 15.2 0','#a67c42',3);c.setAttribute('stroke-dasharray','2.6 2');c.setAttribute('stroke-linecap','butt');}
   function arcate(g,da,fino){for(var x=da[0]+10;x<fino[0]-22;x+=8)pezzo(g,'M'+r1(x-2.5)+' '+r1(da[1]+(fino[1]-da[1])*(x-da[0])/(fino[0]-da[0]))+'v-4.4a2.5 2.5 0 0 1 5 0v4.4Z','#6b4a2c');}      // SCHEDE.leonine: la galleria bassa si apriva verso l'interno con arcate (Lanciani)
-  return {castello:castello,ponte:ponte,basilica:basilicaViva,cortina:cortina,torre:torre,arcate:arcate};
+  /* la città leonina intera: una veduta sola per le due infografiche. xy porta le coordinate della città sul foglio */
+  function veduta(p,leone,xy){
+    var o={nord:gruppo(p),forte:gruppo(p),chiesa:gruppo(p)}, c=xy([-157,-118]), b=xy([-259,-108]), q=xy([-260.6,-101.4]), ro;      // SCHEDE.adriano, SCHEDE.pietro
+    arcate(cortina(o.nord,leone.slice(0,8).map(xy),true),xy(leone[1]),xy(leone[0]));
+    ponte(o.forte,c[0],c[1]);castello(gruppo(o.forte,'translate('+c+')'));
+    basilicaViva(gruppo(o.chiesa,'translate('+b+') scale(1.05)'));
+    ro=gruppo(o.chiesa,'translate('+r1(q[0])+','+r1(q[1]+7)+')');      // la rotonda di Sant'Andrea e l'obelisco, accanto alla basilica: SCHEDE.andreapietro, obeliscovaticano
+    linea(ro,'M-6 0A6 2.2 0 0 0 6 0V-6H-6Z','#7a4f3b',.6,'#d9b594');linea(ro,'M-6.5 -6Q0 -14 6.5 -6A6.5 2 0 0 1 -6.5 -6Z','#7a4f3b',.6,'#b8684b');linea(ro,'M10.5 1L11.2 -12L12 -13.5L12.8 -12L13.5 1Z','#7a4f3b',.6,'#c98670');
+    o.sud=cortina(p,leone.slice(7).map(xy),false);
+    o.torri=gruppo(p);torre(o.torri,xy([-300,-119]));torre(o.torri,xy([-313,-100.5]));      // SCHEDE.leonine: le due torri tonde che restano
+    return o;
+  }
+  return {veduta:veduta,castello:castello,ponte:ponte,basilica:basilicaViva,cortina:cortina,torre:torre,arcate:arcate};
 }
 function disegnaMura(svg,S,W,H){
   var topo=window.RM_TOPO, quadri=CINTA.quadri, tempo=1300, radice=el('g',{'class':'ig-mu'},svg);
@@ -5445,36 +5457,24 @@ function disegnaMura(svg,S,W,H){
   var volo=cittaLeonina({gruppo:gruppo,linea:linea,pezzo:pezzo,rett:rett,tondo:tondo3,mattoni:mattoni,marmo:marmo}), castello=volo.castello, basilicaViva=volo.basilica;
   function varco(p,x,y){pezzo(p,'M'+(x-5)+' '+(y+1.5)+'v-7.5a5 5 0 0 1 10 0v7.5Z',acqua);pezzo(p,'M'+(x-2.8)+' '+(y+1.5)+'v-7a2.8 2.8 0 0 1 5.6 0v7Z','#f7efdd');}
   function pianta(p){
-    var rit=gruppo(p),k=1.93,H=12;
-    recinta(rit,5,39,350,196,'leone');
-    var z=gruppo(rit,'translate(628.09,351.11) scale(1.93)');
-    terreno(z);riva(z);
-    pezzo(z,tracciato(leone)+'L-181 -92L-172 -106Z','#f0cf8a66');
-    function xy(q){return [628.09+k*q[0],351.11+k*q[1]];}
-    var nord=volo.cortina(p,leone.slice(0,8).map(xy),true);volo.arcate(nord,xy(leone[1]),xy(leone[0]));
-    volo.torre(p,xy([-300,-119]));
-    var c=xy([-157,-118]),b=xy([-259,-108]);      // SCHEDE.adriano, SCHEDE.pietro, coordinate della città
-    volo.ponte(p,c[0],c[1]);
-    castello(gruppo(p,'translate('+c+')'));
-    basilicaViva(gruppo(p,'translate('+b+') scale(1.12)'));
-    nome(p,183,137,'San Pietro','carta','start',15);      // SCHEDE.pietro, monumenti.js sanPietro
-    nome(p,214,163,'Città leonina','fiume',null,14.5).setAttribute('style','fill:#7a4a12');      // SCHEDE.leonine 852
-    volo.cortina(p,leone.slice(7).map(xy),false);volo.torre(p,xy([-313,-100.5]));
-    nome(p,326,196,'Tevere','fiume');      // RM_TOPO.fiume
+    var rit=gruppo(p), k=1.92, H=12, z=gruppo(rit,'translate(623,355) scale(1.92)');      // la stessa carta del quadro 10 di «San Pietro, storia di un luogo»
+    rett(rit,12,42,336,228,'#f3e8d2');rit.insertBefore(rit.lastChild,z);recinta(rit,12,42,336,228,'leone');
+    terreno(z);pezzo(z,tracciato(leone)+'L-166 -100Z','rgba(164,97,22,.13)');riva(z);
+    function xy(q){return [623+k*q[0],355+k*q[1]];}
+    volo.veduta(p,leone,xy);
+    nome(p,177,146,'San Pietro','carta','start',15);      // SCHEDE.pietro, monumenti.js sanPietro
+    nome(p,213,165,'Città leonina','fiume',null,14.5).setAttribute('style','fill:#7a4a12');      // SCHEDE.leonine 852
+    nome(p,322,214,'Tevere','fiume');      // RM_TOPO.fiume
     function porta(a,b2,x,y){var q=xy([a,b2]);richiamo(p,'M'+r1(q[0])+' '+r1(q[1]-(y<q[1]?H+2:-3))+'L'+x+','+y);varco(p,q[0],q[1]);}
-    porta(-233.3,-121,153,84);
-    porta(-170,-120.1,287,85);
-    porta(-196.5,-86.7,218,210);
-    nome(p,94,77,'Porta verso San Pellegrino','carta',null,13.4);      // SCHEDE.leonine 852
-    nome(p,272,57,'Postierla presso','carta',null,13.4);      // SCHEDE.leonine 852
-    nome(p,272,79,'Castel Sant’Angelo','carta',null,13.4);      // SCHEDE.leonine 852, adriano
-    nome(p,154,222,'Postierla verso la scuola dei Sassoni','carta');      // SCHEDE.leonine 852
-    var l=gruppo(p,'translate(23,255) scale(.62)');pezzo(l,'M-7 1A7 2.6 0 0 0 7 1V-16H-7Z','#cba974');pezzo(l,'M-7 1A7 2.6 0 0 0 7 1V-16H-7Z',tondo3);el('ellipse',{cx:0,cy:-16,rx:7.6,ry:2.9,fill:'#ead3a4',stroke:'#7d5526','stroke-width':1.2},l);
-    varco(p,128,252);
-    nome(p,34,254,'Torre tonda','leg','start',12.4);      // SCHEDE.leonine
-    nome(p,139,254,'Apertura','leg','start',12.4);      // SCHEDE.leonine 852
-    rett(p,206,245,22,8,'#e7d3ac');linea(p,'M206 245h22M206 253h22','#7d5526',1.1).setAttribute('stroke-dasharray','5 4');
-    nome(p,234,254,'Tratto ricostruito','leg','start',12.4);      // CERTEZZA.leonine
+    porta(-233.3,-121,152,82);
+    porta(-170,-120.1,286,85);
+    porta(-196.5,-86.7,224,236);
+    nome(p,100,75,'Porta verso San Pellegrino','carta',null,13.4);      // SCHEDE.leonine 852
+    nome(p,276,59,'Postierla presso','carta',null,13.4);      // SCHEDE.leonine 852
+    nome(p,276,79,'Castel Sant’Angelo','carta',null,13.4);      // SCHEDE.leonine 852, adriano
+    nome(p,161,250,'Postierla verso la scuola dei Sassoni','carta');      // SCHEDE.leonine 852
+    nome(p,52,220,'Torri tonde','carta');richiamo(p,'M44 207L27 168');      // SCHEDE.leonine
+    nome(p,152,220,'Tratto ricostruito','carta');richiamo(p,'M142 208L137 192');      // CERTEZZA.leonine
   }
   /* Le carte usano gli assi della città. Nei due attraversamenti del Tevere manca il muro, come in js/mura.js. */
   var leone=[[-163,-120],[-233.3,-121],[-250,-124],[-272,-127],[-294,-124.5],[-300,-119],[-307,-111],[-313,-100.5],[-304,-96.5],[-285,-89],[-262,-87],[-240.2,-87.7],[-212,-86.5],[-196.5,-86.7],[-187,-84]];      // monumenti.js LEO, SCHEDE.leonine
@@ -5598,11 +5598,11 @@ function disegnaMura(svg,S,W,H){
           var grande=gruppo(p);
           pianta(grande);
           mosse[i].push(function(t){
-            var v=E.io(fase(t,6900,9100)), avvicina=k+v*(1.93-k);
+            var v=E.io(fase(t,6900,9100)), avvicina=k+v*(1.92-k);
             mostra(et,1-fase(t,6600,6900));mostra(cartaG,1-fase(t,9100,9370));
-            cambia(chiesa,'transform','translate(-259,-108) scale('+((.5+.62*v)/avvicina).toFixed(4)+')');
+            cambia(chiesa,'transform','translate(-259,-108) scale('+((.5+.55*v)/avvicina).toFixed(4)+')');
             cambia(forte,'transform','translate(-157,-118) scale('+((.5+.5*v)/avvicina).toFixed(4)+')');
-            cambia(zona,'transform','translate('+r1(x+(628.09-x)*v)+','+r1(y+(351.11-y)*v)+') scale('+avvicina.toFixed(4)+')');
+            cambia(zona,'transform','translate('+r1(x+(623-x)*v)+','+r1(y+(355-y)*v)+') scale('+avvicina.toFixed(4)+')');
             mostra(grande,fase(t,9100,9370));
           });
         }
@@ -6093,15 +6093,7 @@ function disegnaLuogo(svg,S,W,H){
       var dentro=pezzo(z,tracciato(leone)+'L-166 -100Z','rgba(164,97,22,.13)');acqua(z);
       function xy(q){return [x+k*q[0],y+k*q[1]];}
       var volo=cittaLeonina({gruppo:gruppo,linea:linea,pezzo:pezzo,rett:rett,mattoni:'#a77f65',marmo:'#e4d6bc',tondo:sfumatura('ig-sp-tondo','linearGradient',{},[[0,'#2f1b12',.42],[.16,'#2f1b12',.14],[.4,'#fff1d2',.24],[.66,'#2f1b12',.06],[1,'#2f1b12',.5]])});
-      var ng=gruppo(p), nord=volo.cortina(ng,leone.slice(0,8).map(xy),true);volo.arcate(nord,xy(leone[1]),xy(leone[0]));
-      var c=xy([-157,-118]), b=xy([-259,-108]), r=xy([-260.6,-101.4]), torri=gruppo(p), forte=gruppo(p), chiesa=gruppo(p);
-      volo.torre(torri,xy([-300,-119]));
-      volo.ponte(forte,c[0],c[1]);volo.castello(gruppo(forte,'translate('+c+')'));
-      volo.basilica(gruppo(chiesa,'translate('+b+') scale(1.05)'));
-      var ro=gruppo(chiesa,'translate('+r1(r[0])+','+r1(r[1]+7)+')');      // la rotonda di Sant'Andrea e l'obelisco, accanto alla basilica: SCHEDE.andreapietro, obeliscovaticano
-      linea(ro,'M-6 0A6 2.2 0 0 0 6 0V-6H-6Z','#7a4f3b',.6,'#d9b594');linea(ro,'M-6.5 -6Q0 -14 6.5 -6A6.5 2 0 0 1 -6.5 -6Z','#7a4f3b',.6,'#b8684b');linea(ro,'M10.5 1L11.2 -12L12 -13.5L12.8 -12L13.5 1Z','#7a4f3b',.6,'#c98670');
-      var sud=volo.cortina(p,leone.slice(7).map(xy),false);volo.torre(torri,xy([-313,-100.5]));      // SCHEDE.leonine: le due torri tonde che restano
-      p.appendChild(torri);
+      var V=volo.veduta(p,leone,xy), ng=V.nord, torri=V.torri, chiesa=V.chiesa, sud=V.sud;
       var et=gruppo(p), et2=gruppo(p);
       nome(et,177,150,'San Pietro','start');
       nome(et,343,92,'Castel Sant’Angelo','end','carta',13);
