@@ -24,6 +24,22 @@ La seconda lettura mette d'accordo tutte e tre le fonti: le divergenze sarebbero
 
 **Come si prova.** Contorni di OpenStreetMap di Torre dei Conti (nucleo: un'esedra del lato di nord-est), Santi Cosma e Damiano (angolo sud), basilica di Massenzio (lato di sud-est). Non sono fra i file già scaricati: vanno chiesti con l'interfaccia 0.6. Già a disposizione: il muro verso il Foro di Nerva, che nel riferimento della voce `pace` cade a lz -6,96 (relazione 1899639). Poi la fig. 8, che ha scala (10 m = 348 punti) e nord: dà il verso dell'aula e la distanza fra l'aula del culto e l'aula della Forma Urbis.
 
+### 1 bis. La prova: Meneghini 2023, fig. 1 (21 dicembre 2026, ricerca 5; VALE SOPRA IL §1)
+
+R. Meneghini, «Le biblioteche dei Fori Imperiali», *Göttinger Forum für Altertumswissenschaft* 26 (2023), fig. 1 a p. 36: tutto il complesso con nord e barra 0-100 m. Guardata; barra e misure d'insieme ricontrollate da noi sull'immagine `FIGURE/F1b…` in `src/prove/fonti-utente/foro-cesare-847-20261221/` (863 punti = 100 m).
+
+| parte | misura |
+|---|---|
+| muri esterni, di traverso (sud-ovest / nord-est) | circa 134-135 m |
+| dal muro verso Nerva al fondo delle sale | circa 140-142 m (149 con lo sporto dell'aula del culto) |
+| piazza dentro le colonne | circa 106 x 110 m |
+| portici, dal muro alle colonne | circa 12,5 m |
+| vasche | sei, di circa 82 x 6 m, interasse 9,2 m; 43,5 m fra i due gruppi |
+
+VALE DUNQUE LA SECONDA LETTURA: i 110 x 105 m di Fogagnolo sono la piazza scoperta. Il modello di oggi (110 m fuori tutto) è circa 25 m troppo stretto e 15-25 m troppo corto. Resta una ricostruzione: il disegno non distingue scavo e ipotesi, e la scheda deve dirlo.
+
+In più la pianta mostra: due esedre rettangolari per ciascun lato lungo; due sale lunghe con abside ai capi della fila di fondo, che escono dal recinto; la fila di sale continua. La fig. 2 (p. 37, nord e barra 0-50 m, guardata) dà i muri ancora esistenti dell'angolo sud: aula del culto, aula della Forma Urbis, biblioteca, Santi Cosma e Damiano: SONO I PUNTI FERMI per posare la pianta sulla scena.
+
 ## 2. Che cosa mostra la pianta (fig. 1 e fig. 2, guardate)
 
 - Tre lati con portico a una fila di colonne, rialzato sulla piazza con gradini; fusti di granito rosa di Assuan (p. 32). Tucci, letto solo in sintesi, parla di giallo antico: non si usa.
@@ -47,6 +63,8 @@ Dall'assistente (letto da lui alle pp. 38-41), salvo la p. 40, riletta.
 | inizio IX secolo (p. 40, riletta) | nessuna casa; a nord scarico di macerie, forse resti di spoliazioni, e terreno coltivato con un robusto muro di terrazzamento; tre grandi fosse di ossa, quasi tutte di cavallo |
 | 847 | il *Liber Pontificalis* registra il terremoto ma non nomina edifici |
 | XI-XIII secolo | officina di marmorari, poi cava: spariscono muro perimetrale e portico |
+
+**Colonne del pronao, da leggere per prima (Galadini e altri 2013, p. 155, riletta da noi; vale sopra le righe che seguono).** Una colonna è caduta su un pavimento ancora in uso; l'altra sta sopra uno spesso strato di detriti tardoantichi, sul bordo di una fossa di spoliazione medievale, e forse fu mossa da chi portava via i materiali. Per gli autori non basta a parlare di terremoto; Galli e Molin pensano il contrario. Nell'852: rocchi mezzi interrati su terra e detriti, non sul marmo.
 
 **Colonne del pronao.** Nella fig. 3 (guardata) grandi pezzi di granito rosa giacciono sul pavimento o appena sopra. Galli e Molin 2014 le dicono abbattute da un terremoto; Galadini e altri 2018 vedono una colonna sola, caduta dopo l'abbandono. Tutti e due letti solo in estratto dall'assistente. Nessuna data.
 
