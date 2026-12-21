@@ -763,7 +763,7 @@ function circoVariano(B,parte){
     /* la cavea: quattro gradoni larghi (da lontano un piano inclinato, da vicino le file), il podio di travertino attorno alla pista, la pista di terra battuta */
     var G=leggero?4:6, yP=.32, ww=function(t){ return WP+(W-.08-WP)*t; };      // giro B bis: alzate scure e pedate chiare, perché le file si leggano anche da 250 m (prima tutto chiaro: da lontano un piano bianco)
     for(k=0;k<G;k++){ var pa=profVariano(ww(k/G),xa,xb)[q], pb=profVariano(ww((k+1)/G),xa,xb)[q], ya=yP+(h-yP)*k/G, yb=yP+(h-yP)*(k+1)/G;
-      B.striscia(pa,ya,pa,yb,ALZ,false).striscia(pb,yb,pa,yb,P.tufo,false); }      // 14 dicembre 2026 (riserva 1312): la pedata e la cornice al piede del podio dal profilo ESTERNO all'interno (profVariano gira come RM.stadio): prima guardavano in giù, sempre in ombra
+      B.strisciaS(pa,ya,pa,yb,ALZ,k?(h-yP)/G:0).strisciaS(pb,yb,pa,yb,P.tufo,k<G-1?(h-yP)/G:0,true); }      // 21 dicembre 2026 (riserva 679; l'utente: «l'ombra sulle gradinate del circo che si muove ad onda»): da lontano i gradoni si chiudono sul piano dei cigli, come le scale (B.quadS)      // 14 dicembre 2026 (riserva 1312): la pedata e la cornice al piede del podio dal profilo ESTERNO all'interno (profVariano gira come RM.stadio): prima guardavano in giù, sempre in ombra
     B.striscia(pis,.08,pis,yP,TR,false).striscia(pis,.08,pi2,.08,TR,false);
     var asse=pi2.map(function(p){ return [Math.max(xa+.01,Math.min(VAR_XF-W/2,p[0])),0]; });
     B.striscia(pi2,.08,asse,.08,parte?P.prato:P.terra,false); });      // dal 271, senza più corse, la pista diventa prato, dentro e fuori dalle mura (scelta)

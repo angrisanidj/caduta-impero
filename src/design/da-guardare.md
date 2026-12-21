@@ -2321,3 +2321,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Tappe 378, 418, 493, 526 e 552: invito «I Goti e Roma», undici quadri a mosaico.
 - Sesto quadro: la fotografia del mosaico vero di Ravenna. Si legge bene sul telefono? I testi vanno bene?
 - NON PROVATI: iPhone vero, Safari, Firefox, fluidità su un telefono vero.
+
+## Scheda 268 (21 dicembre 2026): circo Variano
+
+- 235, vista larga sul circo Variano muovendo la scena: sulle gradinate non deve più scorrere l'onda; da lontano sono una fascia liscia, avvicinandosi tornano le file.
+- NON PROVATI: telefono vero, Safari, Firefox, «massima».

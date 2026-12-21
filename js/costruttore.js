@@ -190,6 +190,11 @@ C.prototype.tempio=function(w,d,h,x,z,ry,opz){
   });
 };
 /* striscia fra due profili (liste di punti [x,z]) a due quote: pareti curve, gradinate, corone */
+/* una striscia aperta di gradoni (21 dicembre 2026): il bordo P0 sale di d quando il gradone, da lontano, si chiude sul piano dei cigli (B.quadS); ped: una pedata */
+C.prototype.strisciaS=function(P0,y0,P1,y1,colore,d,ped){
+  for(var i=0;i<P0.length-1;i++) this.quadS([P0[i][0],y0,P0[i][1]],[P0[i+1][0],y0,P0[i+1][1]],[P1[i+1][0],y1,P1[i+1][1]],[P1[i][0],y1,P1[i][1]],colore,d,d,0,0,ped);
+  return this;
+};
 C.prototype.striscia=function(P0,y0,P1,y1,colore,chiusa){
   var k=P0.length, fine=chiusa===false?k-1:k;
   for(var i=0;i<fine;i++){ var j=(i+1)%k; this.quad([P0[i][0],y0,P0[i][1]],[P0[j][0],y0,P0[j][1]],[P1[j][0],y1,P1[j][1]],[P1[i][0],y1,P1[i][1]],colore); }
