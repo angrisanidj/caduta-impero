@@ -1830,6 +1830,7 @@ var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(0xb4cbeb), 
 RM.hazeK={value:1}; RM.moduli.push(function(anno){ RM.hazeK.value=1-.45*RM.sfuma(560,760,anno); });      // 27 novembre 2026: quanta foschia della distanza (si veda VESTE_POST_C); una scelta di resa, non una notizia: il 300 non cambia
 RM.hazeU={value:new THREE.Color(0xc9d3da)}; var HAZE_G=new THREE.Color(0xc9d3da), HAZE_N=new THREE.Color(0x1a2236);      // colore della foschia, già in sRGB: si mescola nella passata dei contorni
 var SOLE_TARDO=RM.col(0xffbf80);      // il sole più caldo degli anni tardi
+var ALBA_CIELO=RM.col(0xe9c2a6);      // l'orizzonte all'alba (RM.albaScena, solo nella prima riga della scena dell'846)
 /* il piede della curva dei toni (si veda rmPiede, in testa al file): pieno di giorno, zero di notte e nella penombra dell'interno dell'800 (LUMI800.uPen di js/scene-tappe.js, 0,3 dentro, 1 fuori) */
 /* Il riflesso del suolo (stesso giro): la luce che la terra e il lastricato al sole rimandano sulle facce verticali e sotto cornici, volte e architravi. Era un bruno scuro
    (7c6b55), circa un settimo di ciò che rimanda un suolo chiaro colpito dal sole a 27 gradi; ora è un poco più chiaro (RIMB, 9e8b6f; una versione più chiara, e6cfae, appiattiva troppo il 300). Tocca solo le facce verticali (per metà) e quelle
@@ -1846,9 +1847,10 @@ RM.applicaLuce=function(n){
   var v=RM.velo*(1-n);
   cielo.material.uniforms.alto.value.copy(G.alto).lerp(N.alto,n).lerp(VELO.alto,v*.85); cielo.material.uniforms.basso.value.copy(G.basso).lerp(N.basso,n).lerp(VELO.basso,v*.85);
   scene.fog.color.copy(cielo.material.uniforms.basso.value);
-  var td=(RM.tardo||0)*(1-n);      // la luce degli anni tardi (si veda RM.tardo): zero fino al 550 e di notte
+  var td=(RM.tardo||0)*(1-n), al=(RM.albaScena||0)*(1-n);      // la luce degli anni tardi (si veda RM.tardo): zero fino al 550 e di notte; al: la luce d'alba di una scena (RM.albaScena, js/scene-tappe.js, 846), zero fuori dalla scena
   emi.color.copy(G.emiSu).lerp(N.emiSu,n); suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
-  sole.color.copy(G.sole).lerp(SOLE_TARDO,.35*td).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(G.iSole+(N.iSole-G.iSole)*n)*(1-.62*v)*(1+.15*td);
+  if(al>0){ cielo.material.uniforms.basso.value.lerp(ALBA_CIELO,.55*al); scene.fog.color.copy(cielo.material.uniforms.basso.value); }      // 21 dicembre 2026: l'orizzonte rosato dell'alba (solo colori, nessun programma nuovo)
+  sole.color.copy(G.sole).lerp(SOLE_TARDO,.35*td).lerp(SOLE_TARDO,.6*al).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(G.iSole+(N.iSole-G.iSole)*n)*(1-.62*v)*(1+.15*td);
   if(FIUME_VAR) RM.notteFiume.value=n; else RM.matFiume.color.copy(fiumeG).lerp(fiumeN,n);      // le varianti in prova scuriscono l'acqua nello shader
   RM.stelle.material.opacity=n*.9;
 };

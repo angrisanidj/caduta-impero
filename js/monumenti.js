@@ -3922,10 +3922,43 @@ var VARIANO={x:287.68, z:56.55, ry:-.513}, VARIANO_PF=5.94;      // VARIANO_PF: 
    Il palco dell'imperatore ha la copertura proposta dagli autori (palcoColosseo, certezza C); parapetti e balaustra a schema, di marmo (bronzo o marmo: le fonti divergono); niente rete */
 var COL_GIOCHI=false, COL_ARENA=4.3, COL_MURO=.44, COL_SPALLA=4.405, COL_RIP=4.92, COL_RIPY=.54, COL_PRIMO=.63, COL_PALCO=[.525,.41,.57];      // raggi lunghi delle ellissi an(r) della voce colosseo (raggio corto r−1,6) e quote sulla base della voce; COL_PALCO: mezza larghezza, profondità e quota del piano dei palchi
 RM.COL_PODIO={arena:COL_ARENA, muro:COL_MURO, spalla:COL_SPALLA, rip:COL_RIP, ripy:COL_RIPY, primo:COL_PRIMO, palco:COL_PALCO};      // le stesse misure per i seggi e la folla dei giochi (giochi in js/scene-tappe.js)
+/* I varchi del muro del podio verso l'arena (21 dicembre 2026; fascicolo src/testi/dossier/scene-21.md, §3.2-3.3, da Beste e Rea 2022 §13, §24-25): due ingressi grandi
+   sull'asse lungo, a est e a ovest, da cui la pompa entrava dritta nell'arena (certezza A), e quattro porte di servizio (portae posticiae), una per lato di ciascun ingresso grande
+   (certezza B). Posto e larghezza dalla fig. 5 di Beste e Rea, guardata dalla sessione principale e misurata all'occhio in proporzione all'arena (fascicolo, §1.3 ter): ingressi
+   larghi circa 10 m, porte «a circa 8 m lungo il muro dai lati di ciascun ingresso». Le 24 nicchie del muro di spalla guardano il corridoio dietro, non l'arena: sul fronte non ci sono.
+   Misure nostre, dette in scheda: ingressi alti 2,85 m, porte larghe 2 m (i passaggi di 2 m di Beste e Rea) e alte 2,2, fra 12 e 14 m dall'asse; dietro, un vano in ombra
+   profondo 6 m (ingressi) o 2,5 m (porte). Non si sa come fossero chiusi: niente battenti. In tutti gli anni, anche dopo il 523 (muratura: restano vani vuoti, scelta nostra).
+   I varchi incerti sotto i due palchi («3?» nella figura) non sono disegnati.
+   COL_VARCHI: lato (+1 est, −1 ovest, sulla x locale), z locale da, a, altezza del vano sopra l'arena, profondità (in unità di scena) */
+var COL_VARCHI=[[1,-.5,.5,.285,.6],[1,1.2,1.4,.22,.25],[1,-1.4,-1.2,.22,.25],[-1,-.5,.5,.285,.6],[-1,1.2,1.4,.22,.25],[-1,-1.4,-1.2,.22,.25]]; RM.COL_VARCHI=COL_VARCHI;      // RM.COL_VARCHI: la rete dei giochi (js/scene-tappe.js) si apre davanti ai varchi
+function sullaZ(A,s,zv){ for(var k=0;k<A.length;k++){ var j=(k+1)%A.length, a=A[k], b=A[j]; if(a[0]*s>1.5&&b[0]*s>1.5&&a[1]!==b[1]&&(a[1]-zv)*(b[1]-zv)<=0){ var t=(zv-a[1])/(b[1]-a[1]); return [a[0]+(b[0]-a[0])*t,b[1]>a[1]?1:-1]; } } return null; }      // il punto di un anello alla z locale zv, sul capo s
+function muroPodio(B,an){      // il muro del podio, 3,2 m sull'arena, coi sei varchi (COL_VARCHI): fuori dai varchi come la striscia di prima, nei varchi l'architrave e il vano
+  var A=an(COL_ARENA), n=A.length, y0=.12, M=COL_MURO, k, j, q, BUIO=RM.col(0x4a423a);
+  function faccia(p,nv,col){ var a=p[0], b=p[1], c=p[2], nx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]), ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]), nz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    if(nx*nv[0]+ny*nv[1]+nz*nv[2]<0) p=p.slice().reverse(); B.quad(p[0],p[1],p[2],p[3],col); }      // la faccia gira verso nv
+  for(k=0;k<n;k++){ j=(k+1)%n; var a=A[k], b=A[j], tagli=[];
+    COL_VARCHI.forEach(function(v){ if(a[0]*v[0]<=1.5||b[0]*v[0]<=1.5||a[1]===b[1]) return; var t1=(v[1]-a[1])/(b[1]-a[1]), t2=(v[2]-a[1])/(b[1]-a[1]), lo=Math.max(0,Math.min(t1,t2)), hi=Math.min(1,Math.max(t1,t2)); if(hi>lo) tagli.push([lo,hi]); });
+    tagli.sort(function(u,w){ return u[0]-w[0]; }); var t0=0, pezzi=[];
+    tagli.forEach(function(u){ if(u[0]>t0) pezzi.push([t0,u[0]]); t0=Math.max(t0,u[1]); }); if(t0<1) pezzi.push([t0,1]);
+    pezzi.forEach(function(u){ var pa=[a[0]+(b[0]-a[0])*u[0],a[1]+(b[1]-a[1])*u[0]], pb=[a[0]+(b[0]-a[0])*u[1],a[1]+(b[1]-a[1])*u[1]];
+      B.quad([pa[0],y0,pa[1]],[pb[0],y0,pb[1]],[pb[0],M,pb[1]],[pa[0],M,pa[1]],P.marmo); }); }      // stesso verso della striscia (guarda l'arena)
+  COL_VARCHI.forEach(function(v){ var s=v[0], yT=y0+v[3], D=an(COL_ARENA+v[4]), zz=[v[1]], f=[], d=[], i;
+    A.forEach(function(p){ if(p[0]*s>1.5&&p[1]>v[1]&&p[1]<v[2]) zz.push(p[1]); }); zz.push(v[2]); zz.sort(function(u,w){ return u-w; });
+    zz.forEach(function(z){ var p=sullaZ(A,s,z), r=sullaZ(D,s,z); f.push([p[0],z]); d.push([r[0],z]); });
+    if(sullaZ(A,s,v[1])[1]<0){ f.reverse(); d.reverse(); }      // nel verso dell'anello, come la striscia del muro
+    for(i=0;i+1<f.length;i++){ var F0=f[i], F1=f[i+1], D0=d[i], D1=d[i+1];
+      B.quad([F0[0],yT,F0[1]],[F1[0],yT,F1[1]],[F1[0],M,F1[1]],[F0[0],M,F0[1]],P.marmo);      // l'architrave sopra il vano
+      B.quad([D0[0],y0,D0[1]],[D1[0],y0,D1[1]],[D1[0],yT,D1[1]],[D0[0],yT,D0[1]],BUIO);      // il fondo del vano, in ombra
+      faccia([[F0[0],y0,F0[1]],[F1[0],y0,F1[1]],[D1[0],y0,D1[1]],[D0[0],y0,D0[1]]],[0,1,0],P.sabbia);      // il piano del passaggio, guarda in su
+      faccia([[F0[0],yT,F0[1]],[F1[0],yT,F1[1]],[D1[0],yT,D1[1]],[D0[0],yT,D0[1]]],[0,-1,0],P.marmo); }      // l'intradosso, guarda in giù
+    [[0,1],[f.length-1,-1]].forEach(function(e){ var F=f[e[0]], Dd=d[e[0]], o=f[e[0]+e[1]];      // le due spalle del vano, girate verso il suo mezzo
+      faccia([[F[0],y0,F[1]],[Dd[0],y0,Dd[1]],[Dd[0],yT,Dd[1]],[F[0],yT,F[1]]],[0,0,o[1]-F[1]],P.marmo); }); });
+}
 function podioSenatori(B,an){      // il podio degli anni dei giochi (COL_GIOCHI): muro, cima del muro, balaustra, cinque ripiani, salto verso la prima fila, i due palchi
   var arena=an(COL_ARENA), sp=an(COL_SPALLA), k, j, i;
-  if(!COL_GIOCHI){ B.striscia(arena,.12,arena,COL_MURO,P.marmo).striscia(arena,COL_MURO,an(COL_RIP),COL_MURO,P.marmo); return; }      // dal 523: ripiani, balaustra e palchi smontati, resta il muro e dietro il piano spoglio (il salto verso la prima fila lo fa la gradinata)
-  B.striscia(arena,.12,arena,COL_MURO,P.marmo).striscia(arena,COL_MURO,sp,COL_MURO,P.marmo);      // il muro del podio, 3,2 m sull'arena, e la sua cima, larga quanto il muro (1,05 m)
+  muroPodio(B,an);      // il muro del podio coi varchi, in tutti gli anni (21 dicembre 2026; prima una striscia continua)
+  if(!COL_GIOCHI){ B.striscia(arena,COL_MURO,an(COL_RIP),COL_MURO,P.marmo); return; }      // dal 523: ripiani, balaustra e palchi smontati, resta il muro e dietro il piano spoglio (il salto verso la prima fila lo fa la gradinata)
+  B.striscia(arena,COL_MURO,sp,COL_MURO,P.marmo);      // la cima del muro del podio, larga quanto il muro (1,05 m)
   for(k=0;k<5;k++){ var ra=COL_SPALLA+(COL_RIP-COL_SPALLA)*k/5, rb=COL_SPALLA+(COL_RIP-COL_SPALLA)*(k+1)/5, ya=COL_MURO+(COL_RIPY-COL_MURO)*k/5, yb=COL_MURO+(COL_RIPY-COL_MURO)*(k+1)/5;
     B.striscia(an(ra),ya,an(ra),yb,P.marmo).striscia(an(ra),yb,an(rb),yb,P.marmo); }      // i cinque ripiani dei senatori (alzata, poi piano: dall'anello interno all'esterno, il piano guarda in su)
   B.striscia(an(COL_RIP),COL_RIPY,an(COL_RIP),COL_PRIMO,P.marmo);      // il salto di circa 0,9 m verso la prima fila («probabilmente» un balteo fra senatori e cavalieri, Beste e Rea §17)

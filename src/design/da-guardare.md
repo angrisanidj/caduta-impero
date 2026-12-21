@@ -2239,3 +2239,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Sul telefono in piedi: nel secondo tempo il castello di travi è piccolo e gli uomini sono puntini (1574); a telefono coricato si legge bene.
 - Non a posto: della base di granito si vede poco più di un metro, perché la spina del modello è più alta e più corta del vero (1569); chi gira gli argani ha gambe ferme (1571); la pietra in movimento non fa ombra (1572).
 - Non provati: telefono vero, Safari, Firefox, notte, «riduci movimento» a occhio.
+
+## 258. 846, 274 e Colosseo in un giro solo (21 dicembre 2026; riserve 1576-1582, chiusa la parte (d) della 1469, accorciata la 1443)
+
+- 846, «▶ Guarda la scena» a tutto schermo: la prima riga dice «All'alba» e la luce è più bassa e calda per circa 6 secondi, poi torna il giorno (è una resa: le ombre restano quelle del modello). Da 13 s, riga 3: nel campo di Nerone quattro gruppi di Romani sparsi, senza file né insegne, nessuno scontro; la riga dice che il racconto del Liber Pontificalis si interrompe. Riga 4: l'altare portato via. Nel Borgo e a San Paolo non ci sono più fuochi.
+- 274, «▶ Guarda la scena»: l'ombra di ogni soldato è lunga circa il doppio di prima (3,45 m), dallo stesso lato di quelle dei passanti; guardare sul clivo che non scenda dalla via.
+- Colosseo nel 300, da dentro l'arena: nel muro del podio a est e a ovest un ingresso grande (circa 10 m) e, a circa 8 m per parte, due porte piccole; davanti al muro una grata di legno su pali, aperta davanti ai varchi. Al centro una coppia sola di gladiatori, di lato il leone coi cacciatori.
+- Nel 420 ancora i gladiatori; nel 440 e nel 500 solo la caccia agli orsi coi tre ripari a grata. Nell'800 i varchi restano come vani vuoti; dall'alto gli alberi dei ruderi hanno cambiato posto ma stanno tutti dentro l'anfiteatro.
+- Cliccando sul Colosseo: la scheda dice dei varchi (posto letto a occhio su Beste e Rea, altezze nostre), della grata come ipotesi, della coppia, dei gladiatori fino al 437 secondo Ville.
+- Non a posto: la sabbia dell'arena da vicino sembra un lastricato (c'era già, 1582); posto dei gruppi del 846 nostro; l'alba è un mattino velato più che un'alba (1577); nessuna vista ravvicinata dei gladiatori, perché nessuna tappa porta al Colosseo negli anni dei giochi (1580).
+- Non provati: telefono vero, Safari, Firefox, notte, «massima», costo a scena aperta nel modo telefono.

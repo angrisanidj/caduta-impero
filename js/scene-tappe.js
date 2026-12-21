@@ -1252,14 +1252,16 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
   /* seconda mano (18 dicembre 2026, mattina, riserva 1443; l'utente: «La macchia a terra si vede poco»): la macchia di prima era tonda e chiara (scuriva lo 0,2% dell'immagine dalla camera
      della sequenza). Ora è una maglia a istanze sola per tutti (440 soldati, il carro, le due coppie di cavalli, Tetrico e Zenobia: OMBRE), con matrici sue scritte in posa: un tondo
      sotto i piedi e un'ombra lunga 2 m verso il lato opposto al sole (il verso viene dalla luce del sole della scena, letto qui una volta), stesa sulla pendenza della via
-     (la quota per corsia, HL). L'ombra vera di un uomo alto 1,75 m con questo sole sarebbe lunga circa 3,4 m: la teniamo più corta perché sul clivo non esca dalla via (schema) */
+     (la quota per corsia, HL). L'ombra vera di un uomo alto 1,75 m con questo sole sarebbe lunga circa 3,4 m: la tenevamo più corta perché sul clivo non esca dalla via (schema; dal 21 dicembre 2026 è lunga il vero, qui sotto) */
   var luceS=null; RM.scene.traverse(function(o){ if(!luceS && o.isDirectionalLight && o.castShadow) luceS=o; });
   var SX=.963, SZ=.268; if(luceS){ var lx=luceS.target.position.x-luceS.position.x, lz=luceS.target.position.z-luceS.position.z, ll=Math.hypot(lx,lz); if(ll>1e-6){ SX=lx/ll; SZ=lz/ll; } }      // il verso dell'ombra: dal sole verso il suo bersaglio, in piano
-  var gO=(function(){ var Pm=[], Um=[]; [[0,.032,.032],[.07,.11,.03]].forEach(function(q){ var a=geoAppoggio(q[1],q[2]).toNonIndexed(); a.translate(q[0],0,0); Array.prototype.push.apply(Pm,a.attributes.position.array); Array.prototype.push.apply(Um,a.attributes.uv.array); a.dispose(); });
+  /* 21 dicembre 2026 (fascicolo src/testi/dossier/scene-21.md, §4.2): l'ombra è lunga quanto la vuole il sole del modello, 27,5 gradi sull'orizzonte: per un uomo di 1,8 m
+     1,8 / tan 27,5° = 3,45 m dai piedi (prima 1,8 m). L'ellisse lunga va da −0,15 a 3,45 m; il carro e i cavalli la allungano meno di quanto la allargano (lu in ombraA) */
+  var gO=(function(){ var Pm=[], Um=[]; [[0,.032,.032],[.165,.18,.028]].forEach(function(q){ var a=geoAppoggio(q[1],q[2]).toNonIndexed(); a.translate(q[0],0,0); Array.prototype.push.apply(Pm,a.attributes.position.array); Array.prototype.push.apply(Um,a.attributes.uv.array); a.dispose(); });
     var b=new THREE.BufferGeometry(); b.setAttribute('position',new THREE.Float32BufferAttribute(Pm,3)); b.setAttribute('uv',new THREE.Float32BufferAttribute(Um,2)); return b; })();      // x locale: il verso dell'ombra
   var OMBRE=new THREE.InstancedMesh(gO,matAppoggio(),445); OMBRE.instanceMatrix.setUsage(THREE.DynamicDrawUsage); OMBRE.frustumCulled=false; OMBRE.castShadow=OMBRE.receiveShadow=false; OMBRE.renderOrder=1; g.add(OMBRE); gO.addEventListener('dispose',function(){ OMBRE.dispose(); });
-  function ombraA(k,x,y,z,ry,gr,sc){ var a=OMBRE.instanceMatrix.array, o=k*16, ux=Math.sin(ry), uz=Math.cos(ry);      // k: 0-439 i soldati, 440 il carro, 441-442 i cavalli, 443 Tetrico, 444 Zenobia; gr: la pendenza lungo la via
-    a[o]=SX*sc; a[o+1]=gr*(SX*ux+SZ*uz)*sc; a[o+2]=SZ*sc; a[o+3]=0; a[o+4]=0; a[o+5]=1; a[o+6]=0; a[o+7]=0; a[o+8]=-SZ*sc; a[o+9]=gr*(-SZ*ux+SX*uz)*sc; a[o+10]=SX*sc; a[o+11]=0; a[o+12]=x; a[o+13]=y; a[o+14]=z; a[o+15]=1; }
+  function ombraA(k,x,y,z,ry,gr,sc,lu){ var a=OMBRE.instanceMatrix.array, o=k*16, ux=Math.sin(ry), uz=Math.cos(ry), sl=sc*(lu||1);      // k: 0-439 i soldati, 440 il carro, 441-442 i cavalli, 443 Tetrico, 444 Zenobia; gr: la pendenza lungo la via; lu: quanto si allunga rispetto a sc (lungo il verso dell'ombra)
+    a[o]=SX*sl; a[o+1]=gr*(SX*ux+SZ*uz)*sl; a[o+2]=SZ*sl; a[o+3]=0; a[o+4]=0; a[o+5]=1; a[o+6]=0; a[o+7]=0; a[o+8]=-SZ*sc; a[o+9]=gr*(-SZ*ux+SX*uz)*sc; a[o+10]=SX*sc; a[o+11]=0; a[o+12]=x; a[o+13]=y; a[o+14]=z; a[o+15]=1; }
   function pend(j,c){ var j1=Math.min(LS.n,j+1); return j1>j?(HL[c][j1]-HL[c][j])/((LS.S[j1]-LS.S[j])||.1):0; }
   var capi={aureliano:[0,0,0], tetrico:[0,0,0], zenobia:[0,0,0]};      // i cartellini seguono le figure (CAPI, più sotto)
   function su(a,p,y){ a[0]=p.x; a[1]=y; a[2]=p.z; }
@@ -1269,7 +1271,7 @@ var trionfo274=pigra('trionfo274',273.6,275,function*(){      // function*: cost
     if(cavV){ var cvv=RM.q!==0, amc=cavV.geometry.attributes.moto; cavV.visible=cvv; carroM.geometry.drawRange.count=cvv?nCarro:Infinity; for(var ci4=0;ci4<4;ci4++) amc.setX(ci4,.55*cam); amc.needsUpdate=true; }      // i cavalli col passo (riserva 1444): zampe di ±13° al più
     var pt=lungo(sC+M274.AV,0), yt=quota(pt,4), vivo=!!coppiaV&&RM.q!==0; coppiaM.visible=!vivo; coppiaM.position.set(pt.x,yt+(vivo?0:.0025*cam*Math.abs(Math.sin(t*6.6))),pt.z); coppiaM.rotation.y=pt.ry;
     var gr4=pend(pt.j,4); ombraA(443,lungo(sC+M274.AV,-.08).x,yt,lungo(sC+M274.AV,-.08).z,pt.ry,gr4,1); ombraA(444,lungo(sC+M274.AV,.08).x,yt,lungo(sC+M274.AV,.08).z,pt.ry,gr4,1);      // le loro macchie (Tetrico a destra, Zenobia a sinistra)
-    ombraA(440,pc0.x,yc,pc0.z,pc0.ry,pend(pc0.j,4),2.2); for(var cv=0;cv<2;cv++){ var pcv=lungo(sC+CAV_Z[cv],0); ombraA(441+cv,pcv.x,quota(pcv,4),pcv.z,pcv.ry,pend(pcv.j,4),2.2); }      // il carro e le due coppie di cavalli
+    ombraA(440,pc0.x,yc,pc0.z,pc0.ry,pend(pc0.j,4),2.2,.62); for(var cv=0;cv<2;cv++){ var pcv=lungo(sC+CAV_Z[cv],0); ombraA(441+cv,pcv.x,quota(pcv,4),pcv.z,pcv.ry,pend(pcv.j,4),2.2,.5); }      // il carro (con Aureliano in piedi, circa 2,5 m: l'ombra fino a circa 4,7 m) e le due coppie di cavalli (circa 1,7 m: fino a circa 3,8 m), larghe 2,2 volte
     if(coppiaV){ coppiaV.visible=vivo; coppiaV.position.set(pt.x,yt,pt.z); coppiaV.rotation.y=pt.ry; var am=coppiaV.geometry.attributes.moto; am.setX(0,.8*cam); am.needsUpdate=true; }      // col passo (riserva 1437): su e giù lo fa lo shader
     su(capi.tetrico,lungo(sC+M274.AV,-.08),yt); su(capi.zenobia,lungo(sC+M274.AV,.08),yt);
     marcia.forEach(function(m){ var gd=m.userData.gd; m.userData.vivo=!!(gd && gd.visible && gd.geometry.attributes.moto) | pedinaGiusta(m); });      // col passo: le persone, e le pedine salvo in «bassa»
@@ -1380,7 +1382,8 @@ var VISTA410=(function(){ var G=RM_TOPO.porte['Porta Salaria'], fuori=[-.164,-.9
 var notteScena=false;
 function notteUtente(){ var b=document.getElementById('btnNotte'); return b&&b.getAttribute('aria-pressed')==='true'?1:0; }
 function notte(n){ if(!RM.applicaLuce) return; var u=notteUtente(); RM.applicaLuce(Math.max(u,n)); notteScena=true; }
-function giornoDiNuovo(){ if(notteScena&&RM.applicaLuce){ RM.applicaLuce(notteUtente()); notteScena=false; } }
+function giornoDiNuovo(){ RM.albaScena=0; if(notteScena&&RM.applicaLuce){ RM.applicaLuce(notteUtente()); notteScena=false; } }
+function alba(a){ RM.albaScena=a; notte(.3*a); }      // 21 dicembre 2026: la luce d'alba della prima riga dell'846 («diluculo»): un poco di notte e il sole e l'orizzonte più caldi (RM.albaScena in js/base.js). Il sole resta dov'è (le ombre non si rifanno): è una resa, detta nel testo dell'evento
 /* 16 dicembre 2026 (riserva 1351, consegna dei ritocchi, punto D): uscendo dal tutto schermo con la città fuori vista (telefono coricato: dentro la pagina il riquadro di Roma è nascosto)
    i fotogrammi si fermano (RM.fuoriVista in js/base.js) e la notte di una riga notturna restava accesa; ora torna il giorno. Se la scena torna in vista, la sequenza riaccende la notte da sé */
 if(window.MutationObserver){ var eraGrande=document.body.classList.contains('roma-grande'); new MutationObserver(function(){ var gr=document.body.classList.contains('roma-grande'); if(eraGrande && !gr) setTimeout(function(){ if(RM.fuoriVista) giornoDiNuovo(); },300); eraGrande=gr; }).observe(document.body,{attributes:true,attributeFilter:['class']}); }
@@ -2554,7 +2557,7 @@ if(S852) ANIMA[852]=function(){ avvia(S852.seq); };
    il 23 agosto sbarcano a Ostia; dopo la strage della guardia a Porto «iter assumentes navigio et pedestres simul et equestres coeperunt Romam festinare … diluculo venerunt ad loca
    ubi constituerant; ibique ex navibus examinantes equestres ecclesiam beati Petri … invaserunt»; i Romani, «sine capite positi», li affrontano armati «campo qui dicitur Neronis»
    (il testo si interrompe qui). Qui: una ventina di navi ormeggiate sulla riva destra, sotto il Borgo (il punto d'approdo non è detto: schema), i cavalieri sbarcati e quelli
-   attorno alla basilica, e la milizia romana schierata nel campo di Nerone, a nord del Vaticano. I fuochi stanno in EVENTI. */
+   attorno alla basilica, e la milizia romana a gruppi nel campo di Nerone, a nord del Vaticano. Niente fuochi: nessuna fonte letta li dà per l'846 (dal 21 dicembre 2026). */
 var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
   var B=new RM.Costruttore(), curva=RM.curvaFiume, i, k, q, tg, n, x, z, scuro=RM.col(0x3b3632), vela=RM.col(0xd9d0bd);
   var t0=0, m=1e9; for(k=0;k<=2400;k++){ q=curva.getPoint(k/2400); var d0=Math.hypot(q.x+176,q.z+86); if(d0<m){ m=d0; t0=k/2400; } }
@@ -2604,9 +2607,13 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
     var colC=rnd()<.5?C.cavalloB:C.cavalloC; CORSA.push({f:f, x0:a.x-9, z0:a.z, jx:xx-(a.x-9+(SP[0]-a.x+9)*f), jz:zz-(a.z+(SP[1]-a.z)*f), c:colC===C.cavalloB?0:1});      // dalle navi verso la basilica: gli stessi numeri a caso di prima
     voce(B,xx,H(xx,zz),zz,function(){ contaP++; },function(){},1); }                 // al posto del cavaliere fermo una voce vuota: il contatore delle persone avanza come prima (FILI), il cavaliere sta nella maglia che si muove
   for(i=0;i<50;i++){ var an=rnd()*6.283, r=3+rnd()*3; x=SP[0]+3+Math.cos(an)*r*1.3; z=SP[1]+Math.sin(an)*r; cavaliere(B,x,z,H(x,z),rnd()*6.28,rnd()<.5?C.cavalloB:C.cavalloC,C.bianco); }      // attorno all'atrio
-  for(var fila=0;fila<5;fila++) for(i=0;i<34;i++){ x=-246+i*.5+(rnd()-.5)*.15; z=-133+fila*.55; uomo(B,x,z,H(x,z),fila<2?C.ferro:C.tunica,fila<3?C.rosso:null,Math.PI); }      // la milizia romana nel campo di Nerone, rivolta a sud
+  /* 21 dicembre 2026 (fascicolo src/testi/dossier/scene-21.md, §2.3-2.4): la milizia romana non è più un reparto in cinque file con cinque insegne. Il Liber Pontificalis dice
+     «omnes coetus Romanorum sine capite positi»: gruppi, senza un capo. Ora quattro gruppi sparsi di diversa grandezza, non allineati, senza insegne, rivolti più o meno verso
+     la basilica; nessuno scontro (il racconto si interrompe). Posto, numero, vesti e scudi sono uno schema. Stesse 170 figure e stessi numeri a caso di prima (FILI identica) */
+  var GRUPPI=[[-244.6,-133.4,52,Math.PI-.25],[-239.2,-131.2,44,Math.PI+.1],[-233.7,-134.1,40,Math.PI-.05],[-229.3,-131.7,34,Math.PI+.3]];      // centro x, z, quante figure, verso di massima
+  GRUPPI.forEach(function(G){ for(var m=0;m<G[2];m++){ var am=m*2.39996, rm=.17*Math.sqrt(m+.5);      // a spirale, senza file: ognuno dove capita
+    x=G[0]+Math.cos(am)*rm*1.25+(rnd()-.5)*.15; z=G[1]+Math.sin(am)*rm*.8; uomo(B,x,z,H(x,z),m%3===0?C.ferro:(m%4===1?C.folla[1]:C.tunica),m%3===0?C.rosso:(m%3===1?C.cavalloB:null),G[3]+((m*.618)%1-.5)*1.2); } });      // la milizia romana nel campo di Nerone, a gruppi
   });
-  for(i=0;i<5;i++) insegna(B,-243+i*3.5,-130.6,H(-243+i*3.5,-130.6),C.rosso,.42);
   var g=maglia(B); g.add(flotta);      // le navi seguono la scena: visibili solo nell'anno della tappa
   /* 15 dicembre 2026 (riserva 1348): i cavalieri della fila si muovono. Due maglie a istanze (una per mantello del cavallo), pedine e persone sulle stesse matrici come i gruppi
      che si muovono del 410 e dell'800, figlie della maglia della scena. Ognuno va al galoppo lungo la linea dalle navi all'atrio e si ferma dove stava la figura ferma di prima
@@ -2637,11 +2644,11 @@ var saraceni846=pigraV('saraceni846',845.6,847,function(){      // dall'11 dicem
   function STRETTO846(){ return (RM.camera&&RM.camera.aspect||1)<.85; }      // telefono in verticale, come in alto()
   /* 16 dicembre 2026 (riserva 1352, la milizia fuori dal quadro finale): fra i due voli uno sguardo di tre secondi sulla milizia romana nel campo di Nerone, da est-sud-est (a 13,2 s),
      poi il volo sull'atrio (a 16,2 s); fra un volo e l'altro la vista gira al più di circa 57 gradi; la scena finisce a 21,5 s (3 in più). Figure e quadro finale non toccati */
-  var seq846=sequenza({fine:21.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · Le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro'],[13.2,'3 · I Romani li affrontano nel campo di Nerone'],[17.6,'4 · I Saraceni saccheggiano San Pietro']],
+  var seq846=sequenza({fine:21.5, attesa:1.8, visibile:function(){ return g.visible; }, righe:[[0,'1 · All\'alba le navi saracene risalgono il Tevere'],[8.6,'2 · I cavalieri sbarcano e assalgono San Pietro'],[13.2,'3 · I Romani, senza un capo, vanno loro incontro nel campo di Nerone: qui il racconto del Liber Pontificalis si interrompe'],[17.6,'4 · Le fonti dicono che la basilica fu spogliata: l\'altare sopra la tomba fu portato via con gli ornamenti']],      // 21 dicembre 2026, righe 1, 3 e 4 sui passi riletti: vita di Sergio II 47 («diluculo», «omnes coetus Romanorum sine capite positi, campo qui dicitur Neronis, armatos obviati», poi il testo si tronca) e Annali di San Bertino 846 («ablatis cum ipso altari, quod tumbae … superpositum fuerat, omnibus ornamentis atque thesauris»)
     azioni:[[9.4,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-232,-104],c:[-219,9,-103]}:{t:[-232,-104],c:[-218,8,-104]})); RM.volaA(v.t,v.c,2.6); }],
       [13.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-238,-131],c:[-214,14,-127]}:{t:[-238,-131],c:[-218,9,-123]})); RM.volaA(v.t,v.c,2.2); }],
       [16.2,function(){ var v=alto(RM.adatta(STRETTO846()?{t:[-245,-110],c:[-229,18,-127]}:{t:[-242,-112],c:[-229,8,-121]})); RM.volaA(v.t,v.c,2.8); }]], disegna:function(t){      // 15 dicembre 2026: la prima da est, dietro la fila che corre, la seconda da nord-est sull'atrio (prima la seconda girava di circa 150 gradi), più vicine; sul telefono in verticale un poco più alte
-    var k=Math.min(1,t/9), e=1-Math.pow(1-k,3);
+    var k=Math.min(1,t/9), e=1-Math.pow(1-k,3), al=1-RM.sfuma(6.4,9,t); if(al>0) alba(al); else giornoDiNuovo();      // l'alba della prima riga, che sfuma nel giorno mentre le navi arrivano
     navi.forEach(function(nv,j){ posa(nv,nv.t+VIAGGIO*(1-e)*(1+.15*(j%4))); }); flotta.instanceMatrix.needsUpdate=true;
     g.material.visible=k>=1; g.children.forEach(function(c){ if(c.userData.persone) c.visible=k>=1; }); corsa.forEach(function(m){ m.visible=k>=1; }); if(k>=1) posaCorsa(t); }});      // cavalieri e milizia quando le navi sono arrivate (le persone hanno un materiale loro)
   return {g:g, da:845.6, a:847, navi:navi, posa:posa, seq:seq846};
@@ -2784,7 +2791,9 @@ fortino552.auto=true;      // il forte è stato della città: si costruisce da s
 
 /* ---------- i giochi nel Colosseo, finché è in uso (24 novembre 2026, l'utente: «tutte le volte che il Colosseo è ancora in funzione mostra dentro i giochi») ----------
    Che cosa: Platner e Ashby, «Amphitheatrum Flavium»: «the last gladiatorial combats occurred in 404» (Teodoreto V 26), «the last recorded venationes … took place in 523»
-   (Cassiodoro, Variae V 42). Quindi: fino al 403 coppie di gladiatori e una caccia; dal 404 al 523 solo la caccia, con gli orsi e gli attrezzi che descrive Cassiodoro (V 42:
+   (Cassiodoro, Variae V 42). CORRETTO il 21 dicembre 2026 (src/testi/dossier/scene-21.md, §3.1-3.2): Teodoreto racconta il divieto di Onorio senza una data (il 404 è una
+   datazione moderna); per G. Ville (1960, pp. 330-331) i combattimenti ripresero e cessarono fra il 434 e il 438. Quindi ora: fino al 437 una coppia di gladiatori e una caccia;
+   dal 438 al 522 solo la caccia (prima: gladiatori fino al 403, caccia dal 404), con gli orsi e gli attrezzi che descrive Cassiodoro (V 42:
    l'asta di legno con cui si corre incontro alla belva, il salto sopra di lei, il muro portatile di canne in cui ci si chiude «ericii exemplo», le porte a grata dietro cui ci si
    nasconde); dal 523 l'arena è vuota. Il pubblico siede sulle gradinate (js/monumenti.js: le tre fasce di sedili), prima nei posti più bassi, ed è più rado quando la città si spopola
    (CURVE.popolazione: al massimo un posto su sei pieno, nel 235). Numeri, colori, posizioni e figure sono uno schema; le figure sono a grandezza vera, il pubblico è a istanze. */
@@ -2875,12 +2884,30 @@ var giochi=(function(){
   var Y=.12, orso=RM.col(0x5b4128), leone=RM.col(0xb08a4a), canne=RM.col(0xb9a46a);
   function belva(B,x,z,ry,colore,lungo){ B.dentro(x,Y,z,ry,function(B){ B.scatola(.07,.08,lungo||.2,0,.04,0,colore).scatola(.05,.05,.06,0,.07,(lungo||.2)/2+.02,colore); [[-.025,-.06],[.025,-.06],[-.025,.06],[.025,.06]].forEach(function(q){ B.scatola(.02,.04,.02,q[0],0,q[1],colore); }); }); }
   var A=new RM.Costruttore(), Bv=new RM.Costruttore();
-  /* fino al 403: quattro coppie di gladiatori al centro e, di lato, un leone con due cacciatori */
+  /* 21 dicembre 2026 (fascicolo src/testi/dossier/scene-21.md, §3.2-3.3): quante coppie combattessero insieme nessuna fonte letta lo dice; prima qui ce n'erano quattro in fila,
+     ora una sola, al centro, con la sabbia libera attorno. Le figure sono a grandezza vera (1,8 m in un'arena di 86 x 54 m): da lontano sono piccole perché l'arena è grande.
+     La rete davanti al podio (rete, qui sotto) sta in tutti e due i quadri: cacce ce n'erano in tutti gli anni dei giochi */
+  /* la protezione davanti al podio, alternativa (b) della fig. 15 di Beste e Rea 2022: una grata verticale su pali, piantata sulla sabbia circa 1,3 m davanti al muro, con un passaggio
+     dietro; aperta davanti ai varchi. Certezza C: altezza (3 m), passo dei pali (circa 4 m) e delle aste (circa 1 m, 2 m sui telefoni), materiale (legno scuro) sono nostri. Niente oro né avorio */
+  function rete(B){
+    var R=anR(CP.arena-.13), n=R.length, h=.3, scuro=RM.col(0x3a2e22), VA=RM.COL_VARCHI||[], k, j, L=0, prossimo=0, PASSO=TEL?.2:.1;
+    function aperto(p){ for(var i=0;i<VA.length;i++){ var v=VA[i]; if(p[0]*v[0]>1.5&&p[1]>v[1]-.04&&p[1]<v[2]+.04) return true; } return false; }      // davanti ai varchi la rete si interrompe (4 cm di margine)
+    for(k=0;k<n;k++){ j=(k+1)%n; var a=R[k], b=R[j], dl=Math.hypot(b[0]-a[0],b[1]-a[1]), m=Math.max(2,Math.ceil(dl/.05)), u, r0=null;
+      var corrente=function(pa,pb){ [.03,.16,.29].forEach(function(y){ A_quad(B,pa,pb,Y+y,Y+y+.012,scuro); }); }      // tre correnti per ogni tratto chiuso del lato
+      for(u=0;u<m;u++){ var p0=[a[0]+(b[0]-a[0])*u/m,a[1]+(b[1]-a[1])*u/m], p1=[a[0]+(b[0]-a[0])*(u+1)/m,a[1]+(b[1]-a[1])*(u+1)/m], chiuso=!aperto(p0)&&!aperto(p1);
+        if(chiuso&&!r0) r0=p0; if(!chiuso&&r0){ corrente(r0,p0); r0=null; }
+        L+=dl/m; if(L>=prossimo){ prossimo+=PASSO; if(chiuso){ var ux=(p1[0]-p0[0]), uz=(p1[1]-p0[1]), ul=Math.hypot(ux,uz)||1, w=Math.round(L/PASSO)%4===0?.012:.004;
+          A_quad(B,[p0[0]-ux/ul*w,p0[1]-uz/ul*w],[p0[0]+ux/ul*w,p0[1]+uz/ul*w],Y,Y+h,w>.005?P.tronco:scuro); } } }      // un palo ogni quattro aste
+      if(r0) corrente(r0,b); } }
+  function A_quad(B,p0,p1,ya,yb,col){ B.quad([p0[0],ya,p0[1]],[p1[0],ya,p1[1]],[p1[0],yb,p1[1]],[p0[0],yb,p0[1]],col); }      // una faccia sola: il materiale è a due facce
+  /* fino al 437: una coppia di gladiatori al centro e, di lato, un leone con due cacciatori */
   vicine(A,'giochi',[0,0],function(){
-  [[-1.1,-.3],[-.3,.5],[.6,-.4],[1.3,.4]].forEach(function(q){ var ry=rG()*6.28; uomo(A,q[0]-.09*Math.sin(ry),q[1]-.09*Math.cos(ry),Y,C.ferro,C.rosso,ry,'arena'); uomo(A,q[0]+.09*Math.sin(ry),q[1]+.09*Math.cos(ry),Y,C.tunica,P.bronzo,ry+Math.PI,'arena'); });      // 'arena': i gladiatori non sono soldati (niente veste del soldato dell'epoca)
+  [[-1.1,-.3],[.05,.05],[.6,-.4],[1.3,.4]].forEach(function(q,jq){ var ry=rG()*6.28; if(jq!==1){ contaP+=2; return; }      // le tre coppie tolte consumano ancora i loro numeri (rG e contatore delle persone: FILI identica)
+    uomo(A,q[0]-.09*Math.sin(ry),q[1]-.09*Math.cos(ry),Y,C.ferro,C.rosso,ry,'arena'); uomo(A,q[0]+.09*Math.sin(ry),q[1]+.09*Math.cos(ry),Y,C.tunica,P.bronzo,ry+Math.PI,'arena'); });      // 'arena': i gladiatori non sono soldati (niente veste del soldato dell'epoca)
   belva(A,-2.6,.4,1.2,leone,.22); uomo(A,-2.25,.65,Y,C.tunica,null,-2); uomo(A,-2.9,.05,Y,C.tunica,null,.6); A.scatola(.01,.3,.01,-2.22,Y,.6,P.tronco);
   });
-  /* dal 404 al 523: la caccia agli orsi di Variae V 42 */
+  rete(A); rete(Bv);      // la rete nei due quadri (una maglia in meno che farne una a parte)
+  /* dal 438 al 522: la caccia agli orsi di Variae V 42 (fino al 21 dicembre 2026 dal 404) */
   [[-1.4,.2,.4],[.2,-.6,2.2],[1.5,.5,3.6]].forEach(function(q){ belva(Bv,q[0],q[1],q[2],orso,.22); });
   vicine(Bv,'giochi',[0,0],function(){
   uomo(Bv,-1.05,.42,Y,C.tunica,null,-1.9); fune(Bv,[-1.12,Y+.02,.5],[-1.0,Y+.22,.36],.012,P.tronco);      // chi corre incontro alla belva con l'asta di legno
@@ -2888,14 +2915,14 @@ var giochi=(function(){
   uomo(Bv,2.25,-.82,Y,C.tunica,null,0); uomo(Bv,-2.35,-.6,Y,C.tunica,null,0);
   });
   Bv.dentro(1.05,Y,.7,0,function(B){ for(var k=0;k<14;k++){ var a=k/14*6.283; B.scatola(.012,.17,.012,.09*Math.cos(a),0,.09*Math.sin(a),canne); } B.scatola(.03,.02,.03,0,.17,0,C.pelle); });      // il muro di canne, con chi ci sta chiuso dentro
-  [[2.2,-.9],[-2.4,-.7],[0,1.6]].forEach(function(q){ Bv.dentro(q[0],Y,q[1],Math.atan2(q[0],q[1]),function(B){ B.scatola(.3,.24,.015,0,0,0,P.tronco); for(var k=-2;k<=2;k++) B.scatola(.012,.24,.02,k*.06,0,0,RM.col(0x3a2e22)); }); });      // le porte a grata (chi ci sta dietro: più sopra, fra le persone)
+  [[2.2,-.9],[-2.4,-.7],[0,1.6]].forEach(function(q){ Bv.dentro(q[0],Y,q[1],Math.atan2(q[0],q[1]),function(B){ B.scatola(.3,.24,.015,0,0,0,P.tronco); for(var k=-2;k<=2;k++) B.scatola(.012,.24,.02,k*.06,0,0,RM.col(0x3a2e22)); }); });      // i ripari a grata di Cassiodoro (chi ci sta dietro: più sopra, fra le persone): solo con le cacce dei quadri dal 438, non sono le porte del podio (quelle stanno nel muro, js/monumenti.js, COL_VARCHI)
   var mA=A.maglia(RM.matPietra()), mB=Bv.maglia(RM.matPietra()); [mA,mB].forEach(function(m){ m.castShadow=true; m.visible=false; gruppo.add(m); });
   /* Di notte (seconda mano, 18 dicembre 2026) niente folla, niente senatori e niente gladiatori né belve: i giochi sono di giorno. Restano gli sgabelli vuoti */
   function vedi(){ var anno=statoG.anno, in_uso=anno>=235&&anno<523&&!RM.senzaGiochi, gg=in_uso&&!statoG.notte;
     figure.count=anno<444?occ.length:Math.ceil(occ.length/2); figure.visible=gg&&occ.length>0;      // i senatori sul podio, finché ci sono giochi (Beste e Rea: «almeno fino al 521»); dal 444 la metà (scelta nostra)
     sgabelli.visible=in_uso&&lib.length>0;
     tappeto.visible=gg; geoT.setDrawRange(0,anno<444?Ii.length:primeIdx);      // fino al 443 tutta la cavea, poi solo il maenianum primum
-    mA.visible=gg&&anno<404; mB.visible=gg&&anno>=404; }
+    mA.visible=gg&&anno<438; mB.visible=gg&&anno>=438; }      // gladiatori fino al 437 (Ville 1960: divieto fra il 434 e il 438), poi solo le cacce
   RM.frame.push(function(){ var n=(RM.notte||0)>.5; if(n!==statoG.notte){ statoG.notte=n; vedi(); } });
   return {gruppo:gruppo, aggiorna:function(anno){ statoG.anno=anno; statoG.notte=(RM.notte||0)>.5; vedi(); }};
 })();
