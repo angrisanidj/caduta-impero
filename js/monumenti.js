@@ -5408,7 +5408,7 @@ var M=[
     segnoCuria(B);
     var coda=(B.pos.length-prima)/3;
     RM.moduli.push(function(anno){
-      var g=o.g.geometry, n=g.attributes.position.count;
+      var g=o.g.geometry, n=g.index?g.index.count:g.attributes.position.count;      // con l'indice (RM.vertici) il disegno conta indici, che sono tanti quanti i vertici di prima
       g.setDrawRange(0,anno<412?n-coda:n);
     });
  }},
@@ -8457,7 +8457,7 @@ if(perId.muroolitorio && perId.muroolitorio.g) RM.cliccabili=(RM.cliccabili||[])
       if(e(pr,j)){ col[j]=TB.r; col[j+1]=TB.g; col[j+2]=TB.b; tip[v]-=1; }      // prato (tipo 3) in terra battuta (tipo 2, come P.terra nel costruttore: niente grana d'erba né degrado)
       else if(e(aq,j)){ col[j]=P.selce.r; col[j+1]=P.selce.g; col[j+2]=P.selce.b; tip[v]-=2; } }      // acqua (tipo 2) nel fondo di selce (tipo 0), come DIO_SECCA
     gC=new THREE.BufferGeometry(); for(a in gU.attributes) gC.setAttribute(a,a==='color'?new THREE.Float32BufferAttribute(col,3):a==='tipo'?new THREE.Float32BufferAttribute(tip,1):gU.attributes[a]);
-    gC.boundingBox=gU.boundingBox; gC.boundingSphere=gU.boundingSphere; return gC; }
+    if(gU.index) gC.setIndex(gU.index); gC.boundingBox=gU.boundingBox; gC.boundingSphere=gU.boundingSphere; return gC; }      // l'indice di gU (RM.vertici) va con i suoi attributi: color e tipo qui sopra hanno un valore per vertice di gU, gli altri sono gli stessi
   RM.moduli.push(function(anno){ var q=anno>=700?g2:anno>=537?g1:anno>=298&&anno<306?cantiere():gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
 /* Le terme di Tito in parte crollate dal 500 (11 dicembre 2026, terme, passo e; TITO_ROTTA in corpoTito e nella voce). Lanciani 1895 (nota a p. 114): nel VI secolo nella piazza
    e «nel sito di qualche aula già rovinata» si costruiscono ambienti nuovi (forma ignota: non disegnati), e «la piazza e le terme erano già coperte da uno strato di rottami alto

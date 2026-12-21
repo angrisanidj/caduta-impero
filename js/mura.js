@@ -1185,7 +1185,7 @@ var modTombe=(function(){
         C3[j*3]=q.c[i]*c.r; C3[j*3+1]=q.c[i+1]*c.g; C3[j*3+2]=q.c[i+2]*c.b; T1[j]=q.t[i/3]; } });
     if(riuso){ A.position.needsUpdate=A.normal.needsUpdate=A.color.needsUpdate=true; vecchia.computeBoundingSphere(); return vecchia; }
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P3,3)); g.setAttribute('normal',new THREE.BufferAttribute(N3,3)); g.setAttribute('color',new THREE.BufferAttribute(C3,3)); g.setAttribute('tipo',new THREE.BufferAttribute(T1,1));
-    g.computeBoundingSphere(); return g; }
+    g.userData.viva=true; g.computeBoundingSphere(); return g; }      // viva: lo spoglio la riscrive vertice per vertice, senza indice (RM.vertici la lascia com'è)
   /* le vie: indice in RM_TOPO.strade, il tratto [da, a] in unità lungo la via misurate dalla porta (negativo = dentro), e dentro le mura il punto da cui comincia */
   var VIE=[{s:1, porta:'portaappia', fuori:130, dentro:[118.1,174.7]}, {s:9, porta:'portalatina', fuori:110, dentro:[118.1,174.7]}, {s:0, porta:'portaflaminia', fuori:60}, {s:12, porta:'portasalaria', fuori:70}];
   var lista=null, m=null, ultimo=null, TINTE=[new THREE.Color(1,1,1), RM.col(0xf2cdb6), RM.col(0xdad6c4)], SPOGLIA=RM.col(0xb9ab98);

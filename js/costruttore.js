@@ -213,6 +213,7 @@ C.prototype.geometria=function(){
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(this.pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(this.col,3)); g.setAttribute('tipo',new THREE.Float32BufferAttribute(this.tip,1));
   if(this.conFascia||this.conScale) g.setAttribute('fila',new THREE.Float32BufferAttribute(this.fil,1));      // solo dove ci sono fasce o scale: altrove l'attributo manca e vale zero
+  if(RM.vertici) RM.vertici.registra(g);      // i vertici doppi si tolgono a costruzione finita (js/base.js, RM.vertici)
   return g;
 };
 C.prototype.maglia=function(materiale){ if(this.conFascia&&materiale&&materiale.defines) materiale.defines.RM_LOD=''; var m=new THREE.Mesh(this.geometria(),materiale); m.castShadow=m.receiveShadow=true; return m; };

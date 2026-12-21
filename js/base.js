@@ -2833,6 +2833,62 @@ function avviaParallelo(){
   return {raccogli:raccogli,blocco:blocco};
 }
 
+/* VERTICI RIUSATI (21 dicembre 2026, passo 1 dell'ottimizzazione). Quasi tutte le geometrie della città sono senza indice: tre vertici per triangolo, anche dove il vertice è lo stesso.
+   Una volta sola, a costruzione finita (DOMContentLoaded: tutti i file sono stati eseguiti e il primo disegno vero non è ancora fatto), si tolgono i doppioni ESATTI (stessi bit in tutti gli
+   attributi che non sono per istanza) e si mette l'indice, IN POSTO sulla stessa BufferGeometry (altri ne tengono il riferimento). L'ordine dei triangoli e dei vertici dentro il triangolo non
+   cambia: groups e drawRange, che contano indici, restano validi; il disegno è identico al pixel. Uint16 sotto 65.536 vertici, se no Uint32. Mai vertici «quasi uguali». Se il risparmio
+   è sotto il 10% la geometria resta com'è. Restano com'erano: le geometrie della gente, degli animali e delle barche (gruppo «vita»: lo shader muove i vertici), quelle col segno
+   userData.viva (riscritte a pagina aperta: i tamponi delle mura, js/mura.js), quelle con attributi non Float32 o dinamici, le InstancedBufferGeometry. Le geometrie costruite a pagina
+   aperta (cambi di qualità, scene delle tappe) restano senza indice. ?vertici=no lascia tutto com'è; RM.vertici dà ms, prima, dopo (vertici), geo (indicizzate), esaminate, saltate. */
+RM.vertici=(function(){
+  var NO=/[?&]vertici=no/.test(location.search), WR=typeof WeakRef==='function', reg=[], dati={ms:0,prima:0,dopo:0,geo:0,esaminate:0,saltate:0,fatto:false,spento:NO};
+  var cacheV=null, idxV=null, scarto=[];
+  function indicizza(g){
+    var A=g.attributes, nomi=[], V=[], dim=[], nome, a, n, i, k, z, h, p, u, j, c, nk, w;
+    if(g.index || !A.position || A.position.itemSize!==3) return 0;
+    n=A.position.count; if(n<30) return 0;
+    for(nome in A){ a=A[nome]; if(a.isInstancedBufferAttribute) continue;
+      if(a.isInterleavedBufferAttribute || !(a.array instanceof Float32Array) || a.usage===THREE.DynamicDrawUsage || a.count!==n || a.array.length!==n*a.itemSize) return 0;
+      if(nome==='position'){ nomi.unshift(nome); V.unshift(new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length)); dim.unshift(3); }
+      else { nomi.push(nome); V.push(new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length)); dim.push(a.itemSize); } }
+    nk=nomi.length; var P=V[0], N=nk>1&&dim[1]===3?V[1]:null;      // la posizione e, se c'è, la normale (la seconda) danno l'impronta; poi si confronta tutto
+    /* Una tabella piccola, a una voce per impronta, che tiene l'ultimo vertice nuovo con quell'impronta: i doppioni stanno quasi sempre vicini (gli spigoli di uno stesso solido), quindi basta guardare
+       indietro di poco e la tabella resta nella memoria veloce del processore; un doppione lontano che la tabella ha già sostituito resta com'è (un vertice in più, nessun errore).
+       I vertici nuovi si scrivono subito in tamponi di lavoro (uno per attributo, riusati da una geometria all'altra), poi si copia solo la parte piena. */
+    var T=1; while(T<n*2 && T<32768) T*=2; if(!cacheV) cacheV=new Int32Array(32768); cacheV.fill(0,0,T);
+    if(!idxV || idxV.length<n) idxV=new Uint32Array(n);
+    var W=[]; for(k=0;k<nk;k++){ if(!scarto[k] || scarto[k].length<n*dim[k]) scarto[k]=new Uint32Array(n*dim[k]); W.push(scarto[k]); }
+    var mask=T-1, nu=0, idx=idxV, WP=W[0], WN=N?W[1]:null;
+    for(i=0;i<n;i++){ var i3=i*3;
+      h=Math.imul(2166136261^P[i3],16777619); h=Math.imul(h^P[i3+1],16777619); h=Math.imul(h^P[i3+2],16777619); if(N){ h=Math.imul(h^N[i3],16777619); h=Math.imul(h^N[i3+1],16777619); h=Math.imul(h^N[i3+2],16777619); }
+      p=(h^(h>>>15))&mask; u=cacheV[p];
+      if(u){ var j3=(u-1)*3;
+        if(P[i3]===WP[j3] && P[i3+1]===WP[j3+1] && P[i3+2]===WP[j3+2] && (!N || (N[i3]===WN[j3] && N[i3+1]===WN[j3+1] && N[i3+2]===WN[j3+2]))){
+          for(k=N?2:1;k<nk;k++){ z=dim[k]; w=V[k]; var o2=W[k], x=i*z, y=(u-1)*z, e=x+z; while(x<e && w[x]===o2[y]){ x++; y++; } if(x<e) break; }
+          if(k===nk){ idx[i]=u-1; continue; } } }
+      for(k=0;k<nk;k++){ z=dim[k]; w=V[k]; var o3=W[k], x2=i*z, y2=nu*z; for(c=0;c<z;c++) o3[y2+c]=w[x2+c]; }
+      idx[i]=nu; cacheV[p]=++nu; }
+    if(nu>n*.9) return 0;
+    for(k=0;k<nk;k++){ a=A[nomi[k]]; z=dim[k]; var b=new THREE.BufferAttribute(new Float32Array(W[k].slice(0,nu*z).buffer),z,a.normalized); b.usage=a.usage; g.setAttribute(nomi[k],b); }
+    var ix; if(nu<65536){ ix=new Uint16Array(n); for(i=0;i<n;i++) ix[i]=idx[i]; } else ix=idx.slice(0,n);
+    g.setIndex(new THREE.BufferAttribute(ix,1));
+    g.dispose();      // se il primo disegno parziale l'aveva già caricata, la scheda grafica lascia i vecchi tamponi e prende i nuovi
+    dati.prima+=n; dati.dopo+=nu; dati.geo++; g.userData.vertici=[n,nu];
+    return 1; }
+  function applica(){
+    var t0=performance.now(), esclusi=new Set(), scelti=new Set(), i, g;
+    scene.traverse(function(o){ if(!o.geometry) return;
+      var viva=!o.isMesh || o.isSkinnedMesh || (o.userData && o.userData.copiaDi) || (o.geometry.userData && o.geometry.userData.viva) || o.geometry.isInstancedBufferGeometry;
+      if(!viva){ for(var q=o;q;q=q.parent) if(q.userData && q.userData.gruppo==='vita'){ viva=true; break; } }
+      if(viva) esclusi.add(o.geometry); else scelti.add(o.geometry); });
+    for(i=0;i<reg.length;i++){ g=WR?reg[i].deref():reg[i]; if(g && !g.userData.morta && !esclusi.has(g)) scelti.add(g); }
+    reg.length=0;
+    scelti.forEach(function(x){ if(esclusi.has(x)) return; dati.esaminate++; if(!indicizza(x)) dati.saltate++; });
+    cacheV=idxV=null; scarto.length=0; dati.fatto=true; dati.ms=+(performance.now()-t0).toFixed(1); }
+  if(!NO) document.addEventListener('DOMContentLoaded',function(){ try{ applica(); }catch(e){ console.warn('Vertici riusati: interrotto',e); } });
+  function morta(){ this.userData.morta=true; }      // chi chiama dispose() ha finito con quella geometria (di solito ne ha fatta una nuova al suo posto): non si indicizza una geometria già scartata
+  dati.registra=function(g){ if(NO || dati.fatto) return; g.addEventListener('dispose',morta); reg.push(WR?new WeakRef(g):g); };      // le geometrie del costruttore, anche quelle che non stanno in scena (varianti degli anni)
+  return dati; })();
 RM.preparaAlVelo=preparaAllAvvio;
 RM.preparaTutto=function(){
   if(!preparaConsentita()) return;

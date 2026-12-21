@@ -2340,3 +2340,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - La nota dice che è uno schema. Da lontano la rete si legge? La velocità va bene?
 - Telefono coricato: il menu ora sta su due colonne.
 - NON PROVATI: telefono vero, Safari, Firefox, notte.
+
+## Scheda 271 (21 dicembre 2026): città più leggera, stessa immagine
+
+- Nulla deve essere cambiato alla vista: se un monumento manca, è bucato o ha triangoli storti, è un guasto. Con `?vertici=no` nell'indirizzo si torna a prima.
+- Girare e avvicinarsi nella vista d'insieme del 300 e dell'800: dovrebbe scorrere meglio, al PC e sul telefono.
+- NON PROVATI: iPhone vero, Safari, Firefox.

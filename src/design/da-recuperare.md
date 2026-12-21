@@ -2,6 +2,42 @@
 
 Costi accettati in un lavoro e da recuperare in un lavoro sulla fluidità. Ogni riga: che cosa, quanto, misurato come, perché accettato, come si potrebbe recuperare.
 
+## MISURE RIFATTE E PIANO NUOVO (21 dicembre 2026, sera; base `14feb16`; dove contraddicono la sezione dopo valgono queste)
+
+Solo misure: nessun file servito toccato. Strumenti e dati in `src/prove/ottim/m22/` (`misura22.mjs`, `misura22b.mjs` coi compiti nuovi `peso`, `prova` e la configurazione `pcg` = 1920 x 1080 a tutto schermo; risultati in `out/`). Edge senza finestra sulla scheda grafica vera (AMD Radeon integrata), `&fermo=no`, scala adattiva spenta. Millisecondi di scheda grafica, mediana di tre giri; fra parentesi col rifacimento delle ombre. Foro da terra = `MIS.terra(4.5,2.5,-8,-3.5)`, occhio a 1,7 m verso la Concordia.
+
+| anno e vista | PC, riquadro (0,31 milioni di pixel) | PC a tutto schermo (2,07 milioni; due giri) | banco da telefono (0,75) | disegni e triangoli, PC riquadro |
+|---|---|---|---|---|
+| 300 insieme | 10,5 (16,4) | 23,7 (29,0) | 7,2 (11,3) | 275, 2,00 milioni |
+| 300 Foro dall'alto | 6,7 (13,9) | 22,4 (31,0) | 6,9 (12,5) | 139, 1,14 |
+| 300 Foro da terra | 5,8 (12,9) | 18,7 (25,1) | 4,8 (11,0) | 135, 1,24 |
+| 800 insieme | 13,9 (19,6) | 30,4 (36,2) | 8,8 (12,8) | 277, 2,80 |
+| 800 Foro dall'alto | 11,8 (18,6) | 34,0 (45,8) | 9,5 (15,3) | 196, 1,76 |
+| 800 Foro da terra | 7,1 (14,3) | 33,0 (43,3) | 6,6 (12,3) | 194, 1,06 |
+
+- A TUTTO SCHERMO CONTANO I PIXEL. Con un colore piatto al posto degli shader dei materiali l'800 da terra scende di 25,2 ms su 31,7 e l'insieme di 18,9 su 30; da terra i soli monumenti valgono 17,5. Occlusione, contorni e finitura insieme circa 2,5. La conclusione di dicembre («gli effetti per pixel pesano meno di 1,3 ms») valeva solo nel riquadro piccolo; inoltre il caso «metà dei pixel» nella prima colonna non cambiava nulla per un difetto dello strumento (`MIS.gpu` non legge `MIS.S`; vale solo la colonna con le ombre). A «massima», 1920 x 1080: 37-59 ms.
+- NEL RIQUADRO E NELLE VISTE LARGHE CONTANO I VERTICI. Quasi tutte le geometrie sono senza indice: ogni triangolo ha tre vertici suoi. PROVA dalla console (vertici identici in tutti gli attributi riusati, triangoli uguali): vertici da 3,16 a 1,43 milioni; due giri a ordine alternato:
+  | | prima | vertici riusati |
+  |---|---|---|
+  | PC 800 insieme | 15,2 (23,1) | 10,4 (14,4) |
+  | PC 300 insieme | 10,8 (16,5) | 7,5 (11,5) |
+  | PC 800 da terra | 6,7 (13,7) | 6,0 (12,4) |
+  | tutto schermo 800 insieme | 30,3 (37,1), secondo giro | 24,5 (28,5) |
+  | tutto schermo 800 da terra | 31,3 (38,3) | 29,7 (36,0) |
+  | telefono 800 insieme | 9,2 (13,2) | 7,1 (10,8) |
+  | telefono 300 insieme | 7,2 (11,1) | 6,2 (8,8) |
+  Pixel diversi: 0 in nove delle dodici viste provate fra PC in riquadro e telefono più una a tutto schermo; nel 300 insieme al PC 180 pixel su 339.184 (fino a 76/255), causa NON trovata, da chiudere prima di pubblicare; nel Foro da terra al PC la vista si muove da sola e il confronto non prova nulla.
+- FUORI DALL'INQUADRATURA: già scartato per zone da `RM.riquadri`, ma da terra resta fuori l'82% (300) e il 76% (800) dei triangoli disegnati. Prova con le sole istanze in vista o nel riquadro delle ombre: telefono 300 da terra 4,8 (10,4) → 3,8 (8,8), 800 da terra 6,5 → 5,2; nella vista d'insieme nulla. Nella vista d'insieme il 49-51% dei triangoli è sotto il pixel.
+- OMBRE: rifarle costa +6/+7 ms nel riquadro, +5/+12 a tutto schermo e +4/+6 sul banco da telefono (era +6/+17 e +4/+8). Moto: nessun fotogramma oltre 34 ms, al più 11 su 231 oltre 20.
+- MEMORIA: geometrie vive 222 MB al PC e 149 sul banco da telefono, di cui 74 e 43 fuori scena. APERTURA: città pronta in 11,1 e 13,3 s, 90 programmi.
+- NON MISURATI: telefono vero, Safari, Firefox, altre schede grafiche. ATTENZIONE: sul banco da telefono lo sguardo è spostato dal foglio in basso, quindi «da terra» guarda soprattutto il suolo e «insieme» solo una parte della città.
+
+FILA NUOVA, un passo per volta: (1) vertici riusati, immagine uguale; (2) shader dei monumenti a tutto schermo: prima contare quante volte si dipinge lo stesso pixel, poi saltare i conti dove non si vedono; (3) scelta più fine di ciò che è fuori vista, anche nelle ombre; (4) resa: ombre leggibili e sbavature sotto le persone, alberi dell'800 da terra, archi, colonne e capitelli da vicino, travertino e marmo (1584), gradoni (1600), piede dei 25 portici (1440); (5) monumenti deboli da vicino. Il secondo dettaglio per le case lontane (vecchio punto 5) resta di riserva: è l'unico che può far vedere un salto.
+- PASSO 1 FATTO E PUBBLICATO il 21 dicembre, notte (`RM.vertici`, misure in coda a `storia.md`, riserva 1603). I 180 pixel erano l'acqua del Tevere in moto, non i vertici.
+- AGGIUNTO DALL'UTENTE, prima del passo 2: l'acqua del Tevere, più bella e più leggera, con attenzione ai ponti e alla Cloaca Massima (consegna `src/prove/consegne/consegna-ottim-tevere.md`).
+- PASSO 2, dallo studio degli shader (`src/prove/ottim/m22/studio-pixel.md`, solo stime): ombra saltata dove la faccia volta le spalle al sole, letture di rumore a peso zero nella patina; circa 1-2 ms. Prima scomporre il costo blocco per blocco e contare le ridipinture.
+- PASSO 4, idea dell'utente («ipotizza anche di far pre-caricare qualcosa in hd se vuoi»): archi lisci, capitelli e grana fine preparati a pagina già aperta, solo dove il dispositivo li regge, senza allungare l'apertura.
+
 ## PIANO DELL'OTTIMIZZAZIONE (misura dell'11-12 dicembre 2026)
 
 Passo 0, di sola misura (subagente, consegna `src/prove/consegne/consegna-ottimizzazione-0-misura-piano.md`, inizio 20:21). Albero di lavoro = HEAD 964b861, versione 20261211-2018; nessun file servito toccato. Strumenti in `src/prove/ottim/` (`misura.mjs`, `banco.js`): Edge senza finestra comandato col protocollo di debug, server statico su 8780, scheda grafica vera; PC = 1280 x 800 a densità 1; telefono = 393 x 852 a densità 3 col tocco (lo stesso banco del 27-28 novembre). three.js viene dalla rete come nella pagina (cdnjs, poi dalla cache del profilo; è l'unica richiesta in rete, la stessa del collaudo). Altri strumenti: `profilo.mjs` (profilo del processore durante il caricamento), `tabella.mjs` (tabelle dai file di `out/`), `coda.sh` (le misure in fila). Il primo tentativo delle 20:21-20:45 è andato perso (sessione chiusa; e un commento `//` a metà riga in `registra.js` spegneva il registratore: corretto); misure vere dalle 20:46 alle 21:20.
