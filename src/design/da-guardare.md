@@ -2279,3 +2279,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Fogli della luce, foglio `src/prove/gpietra2/luce.jpg`, tre colonne (oggi, un po' più bassa, più bassa ancora). Nel codice non è cambiato nulla.
 - Non provati: telefono vero, Safari, Firefox, «massima».
 - 800 e 852, Tempio della Pace, portico d'Ottavia, Foro di Cesare: nessuna colonna rimasta sola porta più in cima un blocco d'architrave o un cespuglio (riserva 1591).
+
+## 262. «Le mura di Roma», infografica nuova (21 dicembre 2026)
+
+- Si apre dalle tappe 271, 537, 546, 846 e 852, col bottone «Infografica animata». Tredici quadri, poco più di due minuti.
+- Da rileggere: i testi, che sono una bozza (`src/prove/ottim/altro/pacchetto-mura-4077dcb/TESTI.md`, salvo il quadro 12: «San Pietro e San Paolo sorgono fuori dalla cinta»).
+- Da guardare: il quadro 5, col muro che cresce sopra quello vecchio, e il 13, dove la carta stringe sulla città leonina.
+- Non provati: telefono vero, Safari, Firefox.
