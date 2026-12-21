@@ -73,8 +73,8 @@ C.prototype.gradinata=function(xs,hp,zB,zF,colore,capo,y0){ y0=Math.max(0,Math.m
 C.prototype.scatola=function(w,h,d,x,y,z,colore,ry){
   var g=new THREE.BoxGeometry(w,h,d); if(ry) g.rotateY(ry); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
 };
-C.prototype.cilindro=function(r,h,x,y,z,colore,r2,lati){
-  var g=new THREE.CylinderGeometry(r2==null?r:r2,r,h,lati||28); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
+C.prototype.cilindro=function(r,h,x,y,z,colore,r2,lati,aperto){      // aperto (21 dicembre 2026): senza i due tappi, per un pezzo chiuso sopra e sotto da altri (il capitello delle colonne grandi)
+  var g=new THREE.CylinderGeometry(r2==null?r:r2,r,h,lati||28,1,!!aperto); g.translate(x||0,(y||0)+h/2,z||0); return this.geo(g,colore||P.travertino);
 };
 C.prototype.cupola=function(r,x,y,z,colore,schiaccia,oculo){
   var t0=oculo?oculo:0, g=new THREE.SphereGeometry(r,28,10,0,Math.PI*2,t0,Math.PI/2-t0); g.scale(1,schiaccia||.7,1); g.translate(x||0,y||0,z||0); return this.geo(g,colore||P.travertino);
@@ -126,11 +126,14 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
   if(!piena){ ha=Math.min(h*.2,2*r); hb=Math.min(h*.08,r);
     prof=(pic?[[r,0],[r*.88,h-ha],[r*1.32,h]]:[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]).map(function(q){ return new THREE.Vector2(q[0],q[1]); }); }
   for(i=0;i<quante;i++){
+    if(this.senzaCapi && quante>2 && (i===0||i===quante-1)) continue;      // B.senzaCapi (21 dicembre 2026): la prima e l'ultima colonna le ha già un'altra fila (i fianchi dei templi in B.tempio)
     var t=quante>1?i/(quante-1):.5, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
     if(piena){      /* le colonne grandi (templi, pronai) hanno una base a due tori sul plinto e un capitello che si allarga sotto l'abaco: prima erano un fusto fra due dadi (23 novembre 2026) */
       if(id0) this.fc=id0+i+1;
       this.cilindro(r,h-ha-hb,x,yy+hb,z,c,r*.86,12);
-      this.cilindro(r*.9,ha*.62,x,yy+h-ha,z,c,r*1.3,12).scatola(r*2.75,ha*.38,r*2.75,x,yy+h-ha*.38,z,c,ang);
+      var abC=Math.max(ha*.38,.0033), gAb=new THREE.BoxGeometry(r*2.75,abC,r*2.75), iAb=Array.prototype.slice.call(gAb.index.array);      // l'abaco alto almeno 3,3 cm e senza la faccia di sotto (21 dicembre 2026)
+      gAb.setIndex(iAb.slice(0,18).concat(iAb.slice(24))); gAb.clearGroups(); if(ang) gAb.rotateY(ang); gAb.translate(x,yy+h-abC/2,z);
+      this.cilindro(r*.86,ha-abC,x,yy+h-ha,z,c,r*1.3,12,true).geo(gAb,c);      // il capitello senza tappi e l'abaco senza fondo (21 dicembre 2026): le facce coperte stavano a 2,8-3,4 cm da quelle in vista, e il collaudo (facce.monumenti) le contava sotto le travi dei templi; il capitello al piede è largo quanto la cima del fusto (era r*.9), così da sotto non resta un anello aperto
       this.scatola(r*2.7,hb*.4,r*2.7,x,yy,z,c,ang).cilindro(r*1.3,hb*.35,x,yy+hb*.4,z,c,r*1.22,12).cilindro(r*1.15,hb*.25,x,yy+hb*.75,z,c,r*1.05,12);
     } else { if(id0) this.fc=id0+i+1; this.geo(new THREE.LatheGeometry(prof,lati).translate(x,yy,z),c); }
     if(id0 && i%2===0 && !pic){ this.fc=-(id0+i+1);      // il rocchio caduto: un pezzo di fusto lungo poco più di un quinto della colonna, steso accanto al suo posto
@@ -174,7 +177,7 @@ C.prototype.tempio=function(w,d,h,x,z,ry,opz){
     B.scatola(w*.74,h-.004,d*.66,0,hp,-d*.13,P.marmo);                                                         // cella (giro 4c bis: 4 cm più bassa della trabeazione, perché il suo piano non stia alla quota del fondo delle travi che la toccano)
     B.vano(0,hp,-d*.13+d*.33+.02,1,0,Math.min(w*.2,.9),h*.72,true);                                            // la porta
     B.colonne(-w/2+r,d/2-r,w/2-r,d/2-r,nf,h,r,hp); if(nf>4) B.colonne(-w/2+r,d/2-r*5,w/2-r,d/2-r*5,nf,h,r,hp);
-    if(nl){ B.colonne(-w/2+r,d/2-r,-w/2+r,-d/2+r,nl,h,r,hp); B.colonne(w/2-r,d/2-r,w/2-r,-d/2+r,nl,h,r,hp); B.colonne(-w/2+r,-d/2+r,w/2-r,-d/2+r,nf,h,r,hp); }
+    if(nl){ B.senzaCapi=true; B.colonne(-w/2+r,d/2-r,-w/2+r,-d/2+r,nl,h,r,hp); B.colonne(w/2-r,d/2-r,w/2-r,-d/2+r,nl,h,r,hp); B.senzaCapi=false; B.colonne(-w/2+r,-d/2+r,w/2-r,-d/2+r,nf,h,r,hp); }      // senzaCapi (21 dicembre 2026): le file dei fianchi non rifanno le colonne d'angolo, che ci sono già nella fronte e nel retro (erano due nello stesso posto: collaudo, facce.monumenti); numeri e fascia restano gli stessi
     B.scatola(w*.13,.216,d,-w*.435,hp+h,0,P.marmo).scatola(w*.13,.216,d,w*.435,hp+h,0,P.marmo).scatola(w*.74,.22,d*.3,0,hp+h,d*.35,P.marmo).scatola(w*.74,.22,d*.04,0,hp+h,-d*.48,P.marmo);      // la trabeazione: quattro travi attorno alla cella e il soffitto del pronao, non più una lastra piena (giro 4c bis: quando il tetto lasciato cade, si vede la cella scoperta e non un coperchio); le due laterali 4 cm più basse, perché dove si toccano non ci siano due facce alla stessa quota (sotto il tetto non si vede)
     B.falde(d+.2,w*.21,w+.2,0,hp+h+.22,0,tetto,Math.PI/2,P.marmo);       // trabeazione e tetto
   });
@@ -326,7 +329,46 @@ var MARMI_CURIA=[
   '  if(rosa>0.5) pietra=mix(mix(fondo,vec3(0.470,0.400,0.450),scura*0.50),vec3(1.988,2.341,2.183),filo*0.7);',      // portasanta: macchia scura più grigia e più leggera (era 0,512 0,298 0,357 a 0,69: la fascia veniva rosa salmone; nelle fotografie guardate è grigio rosata)
   '  diffuseColor.rgb*=mix(vec3(1.0),pietra*(1.0-0.46*fuga),vicC); vicC=0.0;',
   '}else '].join(String.fromCharCode(10));
-var CONCI_T=[
+/* I pavimenti dei Fori (21 dicembre 2026, giro dei Fori; fonti al §2 di src/testi/dossier/pavimenti-fori.md). Sui piani orizzontali coi tipi da 0,29 a 0,47 (B.lt; in JS il tipo vale 0
+   come ogni tipo sotto 0,5) le lastre sono disegnate qui invece dei conci, nel riferimento della voce (vLoc.xz, unità di 10 m):
+   0,30 marmo bianco in griglia, lastre di 1,20 x 2,35 m col lato lungo lungo x (foro di Traiano, Packer);
+   0,33 marmo bianco in griglia, 1,13 x 1,86 m col lato lungo lungo x (foro di Augusto, Kockel; la stessa misura, scelta nostra, nel cortile della colonna e fra Augusto e Traiano);
+   0,36 travertino a lastre disuguali, a pezze di circa 6 m con i corsi ora per un verso ora per l'altro (piazza del Foro Romano, Giuliani e Verduchi; via fra Traiano e i Mercati);
+   0,40 travertino a corsi regolari lungo z, paralleli ai portici (foro di Cesare: «ben connessi … con tessitura regolare», LTUR II);
+   0,43 marmo bianco in griglia, 1,20 x 2,35 m col lato lungo lungo x (foro di Nerva: misura presa da Traiano, scelta nostra).
+   Giunti sottili (marmo 0,5 cm, travertino 1 cm per parte) che spariscono sotto un pixel; tono lastra per lastra che si spegne quando la lastra è di pochi pixel (niente moiré da
+   100-300 m); poche lastre di marmo più grigie con una vena. Nessuna trama né uniforme nuova: solo conti nel frammento del materiale già compilato. */
+var PAV_T=[      // 21 dicembre 2026, seconda mano: tutto il conto solo dove la lastra è più di un pixel (fwP<0,05: dall'alto non si calcola nulla), numeri a caso senza seno, e sui telefoni (PAV_LIEVE) niente pezze né vene
+  'if(vTipo>0.285 && vTipo<0.475 && vFascia<0.5 && abs(vNor.y)>0.7){ vec2 qP=vLoc.xz; float fwP=max(fwidth(qP.x),fwidth(qP.y))+0.00001;',
+  '#ifdef PAV_LIEVE',
+  ' if(fwP<0.025){',
+  '#else',
+  ' if(fwP<0.05){',
+  '#endif',
+  '  float trP=step(0.345,vTipo)*step(vTipo,0.415); vec2 sP=vec2(0.235,0.12); float pzP=0.0; vec2 rP=qP; vec2 hqP;',
+  '  if(vTipo>0.315 && vTipo<0.345) sP=vec2(0.186,0.113);',
+  '#ifndef PAV_LIEVE',
+  '  if(vTipo>0.345 && vTipo<0.385){ hqP=fract(floor(qP/0.62)*vec2(0.1031,0.103)); hqP+=dot(hqP,hqP.yx+33.33); pzP=0.01+0.98*fract((hqP.x+hqP.y)*hqP.x); rP=pzP>0.5?qP:vec2(qP.y,-qP.x); float jP=floor(rP.y/0.13); float aP=fract(jP*0.1031+pzP*7.13); aP=fract(aP*(aP+33.33)*2.0); sP=vec2(0.13+0.07*aP,0.13); rP.x+=fract(aP*17.31+0.13)*sP.x; }',
+  '#else',
+  '  if(vTipo>0.345 && vTipo<0.385){ sP=vec2(0.17,0.13); rP=vec2(qP.x+0.37*sP.x*floor(qP.y/sP.y),qP.y); }',      // sui telefoni il travertino del Foro Romano a corsi sfalsati, senza pezze
+  '#endif',
+  '  if(vTipo>0.385 && vTipo<0.415){ sP=vec2(0.155,0.105); rP=vec2(qP.y+0.5*sP.x*floor(qP.x/sP.y),qP.x); }',
+  '  vec2 gP=rP/sP; vec2 cellP=floor(gP); vec2 fP=abs(fract(gP)-0.5); float dJ=min((0.5-fP.x)*sP.x,(0.5-fP.y)*sP.y);',
+  '#ifndef PAV_LIEVE',
+  '  if(pzP>0.0){ vec2 bP=abs(fract(qP/0.62)-0.5); dJ=min(dJ,(0.5-max(bP.x,bP.y))*0.62); }',      // a pezze: anche il bordo della pezza è un giunto
+  '#endif',
+  '  float jwP=mix(0.0005,0.001,trP); float giP=(1.0-smoothstep(jwP-fwP*0.5,jwP+fwP*0.5,dJ))*min(1.0,2.0*jwP/fwP)*(1.0-smoothstep(0.004,0.012,fwP));',
+  '  hqP=fract((cellP+pzP*13.0)*vec2(0.1031,0.103)); hqP+=dot(hqP,hqP.yx+33.33); float h1P=fract((hqP.x+hqP.y)*hqP.x), h2P=fract(h1P*41.7+0.71), luP=1.0-smoothstep(0.012,0.05,fwP);',
+  '  vec3 toP=vec3(1.0+mix(0.06,0.16,trP)*(h1P-0.5));',
+  '#ifndef PAV_LIEVE',
+  '  if(trP<0.5){ toP*=mix(vec3(1.0),vec3(0.86,0.875,0.9),step(0.93,h2P)); if(fwP<0.006){ float veP=abs(fract((rP.x*0.6+rP.y*1.3)/sP.x*0.7+h1P*3.0)-0.5); toP*=1.0-0.12*step(0.8,h1P)*(1.0-smoothstep(0.0,0.035,veP))*(1.0-smoothstep(0.002,0.006,fwP)); } }',      // marmo: una lastra su quindici più grigia, una su cinque con una vena (solo da vicino)
+  '  else',
+  '#endif',
+  '  toP*=mix(vec3(1.0),vec3(0.9,0.89,0.86),step(0.88,h2P)*trP);',      // travertino: qualche lastra più scura, un rappezzo
+  '  diffuseColor.rgb*=mix(vec3(1.0),toP,luP)*(1.0-mix(0.3,0.5,trP)*giP);',
+  ' }',
+  '} else '].join(String.fromCharCode(10));
+var CONCI_T=[PAV_T,
   'if(vTipo<0.5 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);',
   '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);',      // il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
   '  vec2 sC=mix(vec2(0.36,0.18)*CK*(1.0-0.51667*step(0.1,vTipo)-0.33333*step(0.025,vTipo)*step(vTipo,0.075)),vec2(0.042,0.0058),mtC);',      // 19 dicembre 2026 (giro della Curia): le facce col tipo 0,05 (lo stucco della Curia, B.lt=.05) hanno blocchi di 0,8 x 0,4 m: 30 per filare sulla fronte di 24,4 m (Giovanni Colonna, in Lanciani 1883 p. 20); l'altezza non è letta, resta la proporzione di 2 a 1; il concio o il mattone, in unità (10 m); 13 dicembre 2026 (vuoti, passo 5g): le facce col tipo 0,2 (B.lt=.2, oggi solo il lato sud del recinto dell'area Capitolina) hanno i conci a 0,4833 della misura: filari di 0,29 m e blocchi di 0,58 m coi conci di 1,2 x 0,6 (Mazzei 2019, scheda 65E); il tipo 0,2 vale 0 dappertutto (vTipo<0,5; Math.round in JS)
@@ -495,7 +537,7 @@ function conConci(mat){
   mat.userData.patina=uP; RM.patinaMat.push(mat);
   mat.onBeforeCompile=function(sh){
     lodUniformi(sh); lodVertice(sh); sh.uniforms.uPatina=uP; sh.uniforms.uPatTetto=PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ; if(PAT_FD3) sh.uniforms.tRum3P=RUM3;      // il rumore già pronto (si veda RUM3, più sotto)
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+LOD_FD+A+(PAT_FD3||PAT_FD))
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+(RM.telDef?'#define PAV_LIEVE'+A:'')+LOD_FD+A+(PAT_FD3||PAT_FD))
       .replace('#include <color_fragment>',['#include <color_fragment>',LOD_SCEGLI_SE,LOD_COLORE,CONCI,TEGOLE_T,patina(),SOFFITTO,PIETRA_VC,VANO_T].join(A)).replace('#include <lights_fragment_begin>',LUCI_VANO);      // tegole e coppi (si veda TEGOLE_T); giro 4b: anche qui i vani bruni con l'ombra dell'imbotte, che non prendono il sole (riserva 699: le fessure delle tombe e delle porte erano nere piene)
   };
   return mat;
@@ -852,7 +894,7 @@ function innesta(sh,u,colore){
   SCEGLI+=NL+MANCA;      // le colonne che mancano, e i rocchi a terra
   sh.uniforms.uPatina=u.uPatina; sh.uniforms.uPatTetto=u.uPatTetto||PAT_TETTO_NO; sh.uniforms.uPatQ=RM.degradoQ;      // la patina del tempo (si veda PATINA): RM.patinaMon in js/monumenti.js
   if(colore){ sh.uniforms.uFotoP=u.uFotoP||FOTO_P0; if(FOTO_MODO){ sh.uniforms.tFoto=RM.fotoArchi.tex; sh.uniforms.uFotoG=RM.fotoArchi.g; sh.uniforms.uFotoBox=u.uFotoBox; sh.uniforms.uFotoS=u.uFotoS; sh.uniforms.uFotoN=u.uFotoN; } }      // archi da vicino: si veda FOTO
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE+NL+(FOTO_MODO?FOTO_D:'uniform vec4 uFotoP;'):''));
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+NL+(RM.telDef?'#define PAV_LIEVE'+NL:'')+DICHIARA3+NL+(PAT_FD3||PAT_FD)+(colore?NL+STRISCE+NL+(FOTO_MODO?FOTO_D:'uniform vec4 uFotoP;'):''));
   if(colore) sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',['#include <color_fragment>',SCEGLI,taglio(true),LOD_COLORE,FOTO_W,FOTO_C,CONCI_R,TEGOLE_T,patina({riduci:true,piede:true}),SOFFITTO,COLORA,DEGRADO,LEGNO,NUCLEO,PIETRA_OMBRA,PIETRA_V,MOLE,VIVA,SAP_TINTA,VANO_T].join(NL)).replace('#include <lights_fragment_begin>',LUCI_VANO)
     .replace('#include <lights_physical_fragment>',TEGOLE_M+NL+'#include <lights_physical_fragment>');      // VANO_T e LUCI_VANO: i vani non prendono il sole (si veda VANO); TEGOLE_T e TEGOLE_M: tegole, coppi e bronzo
   else sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>',[SCEGLI,LOD_OMBRA,taglio(false),'#include <clipping_planes_fragment>'].join(NL));

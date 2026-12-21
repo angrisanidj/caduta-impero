@@ -127,3 +127,53 @@ La risposta viene dal gradino (LTUR II p. 344). La piazza severiana era chiusa t
 **Dove si è cercato.** LTUR I, II e IV su archive.org (testo, e figure 116, 120, 160, 168, 169); Platner e Ashby e i fascicoli del progetto; Smith, *Viae*; i PDF dell'utente (`src/prove/fonti-utente/fori-lastre-20261220/`: Hülsen figure 10 e 11, Meneghini 2017); schede dei Mercati di Traiano per Cesare e Augusto, Turismo Roma, Simulacra Romae; recensione BMCR 2025.09.06; Commons; tesi di Montalbano 2018 sulle strade di Roma (ricerca per parole: sul Foro solo fasi arcaiche e repubblicane). **Non raggiunti:** Brill; Heidelberg (verifica anti-robot, non aggirata); Stanford Forma Urbis e LacusCurtius dal nostro programma (certificato rifiutato, controllo non spento); Egidi 2013 (file non valido).
 
 **Fotografie guardate e scartate.** `Foro di Traiano, Rome - 20261021 - 01.jpg` mostra la Pace, non Traiano. `Trajan Forum.jpg` e le vedute generali di Cesare (2016, 2018, panoramio): piazza a terra ed erba, quasi nessuna lastra. Hülsen fig. 10 (Lacus Curtius): senza scala.
+
+## Giro dei Fori, misure del 21 dicembre 2026 (scritte prima di costruire)
+
+Strumenti in `src/prove/gfori21/` (`osmloc.js`, `perno.js`, `perno2.js`, `perno3.js`): contorni di OpenStreetMap (`04…geojson` delle fonti dell'utente) riportati nel riferimento di ogni voce. Pianta di Meneghini 2023 fig. 1 guardata ingrandita (`men-centro.png`, `men-traiano.png`, `men-traiano2.png`); la sua scala (100 m = 183 px) l'ho usata solo per rapporti fra misure, mai per posti assoluti: a quella scala un pixel è 0,55 m e lo spessore delle linee vale 1-2 m.
+
+### 1. Verso e posto
+
+Girare di 1,82° (ry da 0,672 a 0,7038, come `forocesare`) attorno a perni diversi sposta ogni voce in modo diverso. Scelta:
+
+- **Augusto, Nerva, Pace**: un perno solo, a metà fra le origini di Augusto e di Nerva (10,974; −14,009), così i muri che si toccano restano a contatto. Nuove origini: Augusto (11,300; −18,872), più 1,5 m lungo il suo asse corto verso Nerva perché il centro di Marte cada sul contorno (finale **(11,397; −18,758)**); Nerva **(10,649; −9,145)**; Pace **(17,260; −2,794)** (posto provvisorio, come prima).
+- **Traiano e Mercati**: perno a metà fra l'origine del foro e la colonna (−4,911; −32,339): la colonna resta sul suo resto (è una voce a sé) e il foro si sposta di 1,8 m. Nuove origini: Traiano **(−1,158; −27,917)**, Mercati **(3,226; −31,638)** (è il centro dell'esedra nord-est, come prima).
+- **Colonna e statua**: posto invariato (sul resto entro 1 m), ry 0,7038.
+
+| controllo (contorno OSM nel riferimento della voce) | prima (ry 0,672) | dopo (ry 0,7038) | modello |
+|---|---|---|---|
+| Marte Ultore, centro di traverso | z +0,01 | z +0,18 → +0,03 col passo di 1,5 m | 0 |
+| Marte, fronte del podio | x −0,27 | x −0,11 | −0,25 |
+| lati di Marte e delle esedre | storti di 1,8-2° | paralleli agli assi | — |
+| esedre di Augusto, centro lungo l'asse | x 0,2-0,4 | x 0,3 | **1,6 (13 m troppo verso il tempio)** |
+| Minerva, centro di traverso | z −0,16 | z −0,07 | 0 |
+| Minerva, nucleo del podio | x 5,58-7,26 | x 5,47-7,14 | podio 4,65-7,15 |
+| Ulpia, centro | x −0,09 | x −0,10 | 0 |
+| colonnato nord-est di Traiano, fila interna | x 4,75 | x 4,71 | 4,85 |
+| colonna, dal suo asse | x −0,06 | x +0,18 (1,8 m) | 0 |
+
+Scarto medio sui resti: prima circa 1,5 m e lati storti di 2°; dopo 1,0 m coi lati paralleli. I resti più lontani dal perno (capi dei fori) erano quelli che sbagliavano di più: a 60 m dal centro 2° fanno 2 m.
+
+### 2. Contatti e terra nuda fra i fori (vista dall'alto nel 300, `prima/a300-*.jpg`)
+
+| striscia | larga | che cosa c'è nella fonte | che cosa si fa |
+|---|---|---|---|
+| fra il portico nord-est di Cesare e il lato sud-ovest di Augusto | 27 m | Meneghini fig. 1: il muro di Augusto, con aperture, sta contro il portico di Cesare; la piazza di Augusto, dal ciglio della scala di Marte al muro, è lunga 77 m in pianta (141 px), nel modello 50 | **il recinto di Augusto si allunga di 26 m verso sud-ovest fino al muro di Cesare** (muro di Augusto a x −7,86, faccia contro la faccia di Cesare a 4 cm): due misure indipendenti (contatto e lunghezza della piazza) concordano entro 1 m |
+| fra il lato nord-ovest di Augusto e il lato sud-est di Traiano | 41-67 m | Meneghini: la «corte porticata» C (colonne su tre lati) con due aule ai lati e muri, e il lato di Traiano spezzato | lato sud-est di Traiano spezzato (sotto) e, nel resto, la corte C col portico su tre lati e due aule coperte: forma e misure delle aule sono schema |
+| piazza di Traiano, lato sud-est | — | OSM: il colonnato nord-est arriva a z 6,8 (modello 3,5); la base dell'Equus Traiani sta a (0,25; 3,13); Platner e Ashby: piazza «95 long»; Meneghini: il lato verso Augusto spezzato, 102-113 m dall'Ulpia | **lato sud-est in due tratti**: dall'angolo nord-est (5,75; 6,75) a un vertice (0,5; 6,9), poi obliquo fino all'angolo del muro nord-est di Cesare (−4,2; 3,5); la parte fra lì e l'angolo sud-ovest resta il muro di Cesare. Così il lato non entra nel foro di Cesare (era la ragione per cui il 5 dicembre la piazza era stata accorciata a 80 m). Statua equestre sulla base trovata |
+| fra Traiano e i Mercati | 6,5 m | via fra l'esedra e l'emiciclo (Meneghini, Platner e Ashby) | la via, a lastre di travertino |
+| attorno alla colonna fra le biblioteche | 24 x 16 m | cortile lastricato di marmo (tabella al §2) | lastre di marmo; davanti al tempio del Divo Traiano lo stesso pavimento fino al tempio: ipotesi, detta in scheda |
+| fra Nerva e Augusto | 6,5 cm | muro di Nerva contro il recinto di Augusto | resta |
+| fra Nerva e Cesare | 8 cm | muro di Nerva contro il lato di Cesare verso l'Argileto | **il lato di Nerva verso Cesare torna diritto** (il 20 dicembre era stato fatto obliquo perché Nerva era girato di 1,8° in più) |
+| fra Nerva e la Pace | invariato | — | resta |
+| a nord-est di Nerva, fra Augusto e la Pace | via | l'Argileto (clivo Suburano) dopo l'arco; la porticus Absidata non è disegnata | resta (riserva) |
+
+Dipendenze: gli archi di Nerva si spostano (sud-ovest 3,1 m, ora (5,331; −6,139); nord-est 1,8 m, ora (16,194; −11,884)): con loro gli ultimi punti della via 33 e l'inizio della via 4 in `src/roma/genera.mjs` e le due voci di `RM.strozzature`; il tempio del Divo Traiano si sposta di 3,4 m (il piede della sua scala e la voce `forotraiano` di `FERMI_MONDO`); `su` dei Mercati; il luogo della gente del foro di Traiano.
+
+### 3. La piazza del Foro Romano
+
+Il contorno «Piazza del Foro» di OpenStreetMap, riportato nel riferimento del gruppo `fori`, è un trapezio irregolare di **3.913 mq**: Giuliani e Verduchi (LTUR II p. 334) danno 3.755 mq dentro le *crepidines*; lo scarto è del 4%. La forma concorda con la fig. 160 del LTUR II (da Giuliani e Verduchi 1987, fig. 69; guardata, `src/prove/gpavfori/img/l493.jpg`): lato nord obliquo, rientranza a ovest verso i Rostri, basi delle colonne onorarie lungo il lato sud, rostri orientali al capo est; controllo su un punto solo, la colonna di Foca: nella figura al 18% della lunghezza da ovest e al 60% della larghezza da nord, nel contorno al 25% e al 54% (circa 8 m lungo l'asse). Altri punti per uno scarto vero non ci sono (le basi non hanno contorni in OSM). Il piano del modello (125 x 50 m, 6.250 mq) va ridotto a quel contorno. Fuori dal gradino restano coi basoli la via Sacra a sud e a est e le vie fra i Rostri e la Curia. Il tratto senza gradino all'Argileto: dove la via 33 entra nel lato nord, fra la Curia e la basilica Emilia, circa 8 m (a x −0,2…0,9 del gruppo `fori`). Altezza del gradino: 25 cm, scelta nostra.
+
+### 4. Il muro di Diocleziano
+
+Nel riferimento di `forocesare`: fila delle otto colonne della fronte del pronao a z −4,73, colonne di 1,43 m di diametro, fra x ±1,23; podio largo 31 m (x ±1,55), alto 5 m; cima della trabeazione a 24,2 m. Portici: file verso la piazza a x −2,40 e +2,48. Il muro (scelte nostre, dette in scheda): asse sulla fila delle colonne, **spesso 1,8 m** (le ingloba), **alto 23 m** (la cima sotto la cornice, il frontone sporge sopra, come nella fig. 144), dal portico di sud-ovest a quello di nord-est (x −2,40…+2,48); sul podio una porta in mezzo, larga 4,5 m e alta 9 m, in cima alla scala; fra podio e portici un arco per parte, largo 6 m e alto 14 m (quello verso nord-est «probabile» per Amici: disegnato e detto); niente finestre (le tre della fig. 144 sono tratteggiate, cioè ipotesi). Di mattone (opera laterizia: Morselli nel LTUR II); rivestimento incerto, non disegnato. Dal 300 (scelta nostra; data discussa fra Diocleziano e Massenzio).

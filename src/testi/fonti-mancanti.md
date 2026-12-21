@@ -235,3 +235,7 @@ Archivio portato dall'utente: `src/prove/fonti-altro-agente-generale-20261214/` 
 RICHIESTA A LIVERANI: l'altro agente dell'utente riferisce di aver mandato il 14 dicembre 2026, dalla posta dell'utente, una richiesta di copia dei due contributi del 2025 (circo Vaticano, Frigianum). Non è un'azione nostra e non l'abbiamo vista: se arriva una risposta la porta l'utente.
 
 NON RECUPERATI nemmeno dall'altro agente (restano all'utente): Mazzei 2019 capitolo 9 e Tavola I (K2), Moralee capitoli 2-3 (K6), Ammerman e Terrenato fig. 5 (K5), Reusser figg. 3, 4, 6 (K7); Liverani 2025 sul circo e sul Frigianum (da chiedere all'autore: nell'archivio c'è una bozza di richiesta, `vaticano/richiesta-autore.txt`, NON inviata: la manda solo l'utente), Gem 2005, Toynbee e Ward-Perkins (prestito), Liverani 1999, Liverani e Spinola 2010, Castagnoli, Magi; de Fine Licht 1974 e 1990 (E3), Monterroso pp. 306-309 (T5), Piranomonte 1998 (E18), Manacorda 2001 (T13), Giovannoli n. 27 e Ashby 1922 (E16).
+
+SCENE (21 dicembre 2026, rimandi portati dall'utente, letti da un altro assistente e NON da noi):
+| SC1 | Buonfiglio 2018 | LETTO il 21 dicembre (sezione 1.3 bis di `src/testi/dossier/scene-21.md`): Costanzo al mezzo della pista, Augusto al centro della spina 30 m più a est; spina 370-375 m |
+| SC2 | Beste e Rea 2022, fig. 5 | GUARDATA il 21 dicembre (sezione 1.3 ter di `src/testi/dossier/scene-21.md`): due ingressi sull asse maggiore, quattro portae posticiae vicine, due varchi incerti sotto i palchi |

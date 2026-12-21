@@ -112,24 +112,30 @@ function basilicaGiulia(B){
 function piazzaTraiano(B){
   var h=1.3, a=.1, he=h*.18, hc=h-he, r=hc/20, ia=r*6.5, ya=a+h, yo=ya+.17, t=r*2.7, ht=ya-a-hc, XW=5.75, ZS=3.5, ZN=-4.5, XI=4.85, XM=5.3, ZI=2.85, MU=P.marmo;
   function quante(L){ return Math.max(3,Math.round(L/ia)+1); }
-  B.scatola(2*XW,.1,ZS-ZN,0,0,(ZS+ZN)/2,P.selce);                                                                              // il lastricato
+  var ltP=B.lt; B.lt=.3; B.scatola(2*XW,.1,ZS-ZN,0,0,(ZS+ZN)/2,P.marmo); B.lt=ltP;                                            // il lastricato: dal 21 dicembre 2026 lastre di marmo bianco di 1,20 x 2,35 m in griglia, il lato lungo lungo x (tipo 0,3, PAV_T in js/costruttore.js; Packer), prima un piano color sabbia
   function fila(x0,z0,x1,z1){ var n=quante(Math.hypot(x1-x0,z1-z0)); B.colonne(x0,z0,x1,z1,n,hc,r,a); return {id:B.ultimaFila,n:n,x0:x0,z0:z0,x1:x1,z1:z1}; }
   function trave(f,y0){ var L=Math.hypot(f.x1-f.x0,f.z1-f.z0), ry=Math.atan2(-(f.z1-f.z0),f.x1-f.x0), q, f0, f1;      // l'architrave a pezzi, uno per colonna
     for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):-t/2/L; f1=q<f.n-1?(q+.5)/(f.n-1):1+t/2/L; B.fc=f.id?f.id+q+1:0;
       B.scatola((f1-f0)*L,ht,t,f.x0+(f.x1-f.x0)*(f0+f1)/2,y0,f.z0+(f.z1-f.z0)*(f0+f1)/2,MU,ry); } B.fc=0; }
-  function falda(f,dx,dz){ var q, f0, f1;                                                                                      // il tetto a una falda, dal muro (alto) all'architrave della fila (basso), a pezzi
+  function falda(f,dx,dz,m0,m1){ var q, f0, f1;                                                                                      // il tetto a una falda, dal muro (alto) all'architrave della fila (basso), a pezzi; m0, m1 (21 dicembre 2026): il punto alto ai due capi, dove due falde si incontrano a squadra (così non si accavallano)
     for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):0; f1=q<f.n-1?(q+.5)/(f.n-1):1; B.fc=f.id?f.id+q+1:0;
-      var A=[f.x0+(f.x1-f.x0)*f0,f.z0+(f.z1-f.z0)*f0], C2=[f.x0+(f.x1-f.x0)*f1,f.z0+(f.z1-f.z0)*f1];
-      var V=[[A[0],ya,A[1]],[C2[0],ya,C2[1]],[C2[0]+dx,yo,C2[1]+dz],[A[0]+dx,yo,A[1]+dz]];
+      var A=[f.x0+(f.x1-f.x0)*f0,f.z0+(f.z1-f.z0)*f0], C2=[f.x0+(f.x1-f.x0)*f1,f.z0+(f.z1-f.z0)*f1], E0=f0===0&&m0?m0:[A[0]+dx,A[1]+dz], E1=f1===1&&m1?m1:[C2[0]+dx,C2[1]+dz];
+      var V=[[A[0],ya+.004,A[1]],[C2[0],ya+.004,C2[1]],[E1[0],yo,E1[1]],[E0[0],yo,E0[1]]];      // ya+.004 (21 dicembre 2026, seconda mano): la gronda 4 cm sopra il piano dell'architrave, che sotto la falda stava a meno di 3 cm da lei (collaudo, facce.monumenti)
       if((C2[0]-A[0])*dz-(C2[1]-A[1])*dx<0) V.reverse();                                                                     // la faccia verso l'alto (lo stesso giro in pianta di portico())
       quadSu(B,V[0],V[1],V[2],V[3],P.coppi); } B.fc=0; }
-  /* lato sud-est: muro con i tre archi d'ingresso davanti agli ingressi della basilica (x 0 e ±3,5), un portico semplice */
-  B.dentro(0,0,ZS-.07,0,function(B){ muroForato(B,2*XW,yo,.14,[[-3.5,.42,.9],[0,.62,1.15],[3.5,.42,.9]],MU); });
-  var se=fila(-XI,ZI,XI,ZI); trave(se,a+hc); falda(se,0,ZS-.14-ZI);
-  /* lati nord-est e sud-ovest: portico doppio, muro solo dove non si aprono gli emicicli (z da -2,3 a 2,3) */
-  [-1,1].forEach(function(s){ var xw=s*(XW-.07);
-    [[ZN,-2.3],[2.3,ZS-.14]].forEach(function(p){ B.scatola(.14,yo,p[1]-p[0],xw,0,(p[0]+p[1])/2,MU); });
-    var fi=fila(s*XI,ZN+.15,s*XI,ZI), fm=fila(s*XM,ZN+.15,s*XM,ZS-.35);
+  /* lato sud-est (21 dicembre 2026, giro dei Fori; misure in coda a src/testi/dossier/pavimenti-fori.md, §2): spezzato in due tratti, come nella pianta di Meneghini 2023 fig. 1. Il colonnato
+     nord-est arriva sui resti a z 6,8 (OpenStreetMap, «Colonnata»), la piazza è lunga 95 m per Platner e Ashby: il primo tratto va dall'angolo nord-est a un vertice (0,5; 6,9), il secondo
+     scende obliquo fino all'angolo del muro nord-est del foro di Cesare (-4,12; 3,62), così non entra in quel foro (il 5 dicembre la piazza era stata accorciata a 80 m per questo); fra
+     lì e l'angolo sud-ovest il lato è il muro di fondo di Cesare. Prima un muro diritto a z 3,43 con tre archi. Archi e loro posto sono schema */
+  var ZE=6.75, A1=[XW-.07,ZE], AP=[.5,6.9], KC=[-4.12,3.62];
+  var lt0=B.lt; B.lt=.3; quadSu(B,[-4.19,a,ZS],[XW,a,ZS],[XW,a,ZE+.07],[AP[0],a,AP[1]+.07],P.marmo); B.lt=lt0;      // il lastricato oltre z 3,5 (il resto è la scatola qui sopra)
+  function muroTratto(P0,P1,forn){ var dx=P1[0]-P0[0], dz=P1[1]-P0[1], L=Math.hypot(dx,dz); B.dentro((P0[0]+P1[0])/2,0,(P0[1]+P1[1])/2,Math.atan2(-dz,dx),function(B){ muroForato(B,L,yo,.14,forn,MU); }); }
+  muroTratto(A1,AP,[[-1.7,.62,1.15],[1.4,.42,.9]]); muroTratto(AP,KC,[[.6,.42,.9]]); B.scatola(.2,yo+.02,.2,AP[0],0,AP[1],MU);      // i due tratti e il pilastro al vertice
+  var s1=fila(4.85,6.194,.677,6.315), s2=fila(.677,6.315,-4.203,2.85); trave(s1,a+hc); trave(s2,a+hc+.002); falda(s1,.0148,.5098,null,[.521,6.8298]); falda(s2,-.2952,.4159,[.521,6.8298],null);      // il portico semplice lungo i due tratti, 5,8 m dentro il muro (punti calcolati: le file a 0,58 dall'asse del muro, come prima)
+  /* lati nord-est e sud-ovest: portico doppio, muro solo dove non si aprono gli emicicli (z da -2,3 a 2,3); il lato nord-est arriva al primo tratto, quello di sud-ovest resta a z 3,5 */
+  [-1,1].forEach(function(s){ var xw=s*(XW-.07), zf=s>0?ZE:ZS;
+    [[ZN,-2.3],[2.3,zf-.14]].forEach(function(p){ B.scatola(.14,yo,p[1]-p[0],xw,0,(p[0]+p[1])/2,MU); });
+    var fi=fila(s*XI,ZN+.15,s*XI,s>0?6.194:ZI), fm=fila(s*XM,ZN+.15,s*XM,zf-.35);
     trave(fi,a+hc); trave(fm,a+hc+.004);                                                                                      // la fila di mezzo 4 mm più in alto: le due travi non hanno la faccia di sopra alla stessa quota
     falda(fi,s*(XW-.14-XI),0); });
 }
@@ -183,7 +189,7 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   var m=.65, a=y+.1, he=h*.18, hc=h-he, r=hc/20, ia=r*6.5, X0=x-w/2+(la?la[0]:m), X1=x+w/2-(la?la[1]:m), Z0=z-d/2+m, Z1=z+d/2-(capo?capo.m:m), ya=a+h, yo=a+h+.17, k;
   function quante(L){ return Math.max(3,Math.round(L/ia)+1); }
   var nx=quante(X1-X0), nz=quante(Z1-Z0), sz=(Z1-Z0)/(nz-1);
-  B.scatola(w,.1,d,x,y,z,suolo||P.selce);
+  var lt0=B.lt; if(porte&&porte.pav) B.lt=porte.pav; B.scatola(w,.1,d,x,y,z,suolo||P.selce); B.lt=lt0;      // porte.pav (21 dicembre 2026, giro dei Fori): il tipo del pavimento (le lastre disegnate nello shader, PAV_T in js/costruttore.js); senza l'opzione la funzione è identica
   var xe0=x-w/2+r*1.4, xe1=x+w/2-r*1.4, ze=z+d/2-r*1.4, nE=quante(xe1-xe0), id=[], fronte=porte&&porte.fronte;      // la fila esterna sul lato aperto
   /* porte.varco (13 dicembre 2026, propileo del portico d'Ottavia): [x0, x1], dove sul lato +z il propileo entra nel portico: lì la fila interna, l'architrave e il tetto di quel lato
      non si disegnano (si fermano 1 cm dentro i fianchi del propileo); le colonne che mancano tengono il loro numero, così le altre file e le colonne che restano cadono come prima.
@@ -256,9 +262,9 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   B.scatola(w,h+.27,.14,x,y,z-d/2,P.tufo);
   /* porte (28 novembre 2026, foro di Nerva): i muri di testa a x-w/2 (porte.x0) e a x+w/2 (porte.x1) possono avere archi aperti, [[z del centro, larghezza, altezza]…] */
   [[-1,(porte||{}).x0],[1,(porte||{}).x1]].forEach(function(q){ var xm=x+q[0]*w/2;
-    if(tg&&q[0]<0){ B.scatola(.14,h+.27,tg.z-(z-d/2),xm,y,(z-d/2+tg.z)/2,P.tufo); return; }      // porte.taglio: il muro del lato -x finisce dove finisce il portico
-    if(!q[1]||!q[1].length){ B.scatola(.14,h+.27,d,xm,y,z,P.tufo); return; }
-    B.dentro(xm,y,z,PI/2,function(B){ muroForato(B,d,h+.27,.14,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),P.tufo); }); });      // girato di 90 gradi: la x del muro va verso -z
+    if(tg&&q[0]<0){ B.scatola(.14,h+.275,tg.z-(z-d/2),xm,y,(z-d/2+tg.z)/2,P.tufo); return; }      // porte.taglio: il muro del lato -x finisce dove finisce il portico; h+.275 (21 dicembre 2026): i muri di testa 5 cm più alti del muro di fondo e della trave della fila esterna, che negli angoli avevano la cima alla stessa quota (collaudo, facce.monumenti, al tempio della Pace)
+    if(!q[1]||!q[1].length){ B.scatola(.14,h+.275,d,xm,y,z,P.tufo); return; }
+    B.dentro(xm,y,z,PI/2,function(B){ muroForato(B,d,h+.275,.14,q[1].map(function(f){ return [-f[0],f[1],f[2]]; }),P.tufo); }); });      // girato di 90 gradi: la x del muro va verso -z
 }
 /* I due templi dentro il portico d'Ottavia (teatri, passo 8b, 13 dicembre 2026; riserva 1118). Prima erano due B.tempio uguali, peripteri, di 15 x 26 m, a 16 m dall'asse, su un podio di 3,5 m.
    Ora dalla TABELLA PER CHI COSTRUISCE in coda a src/testi/dossier/teatri.md («Portico d'Ottavia, i due templi»), nel riferimento della voce (lx verso il teatro, lz verso la fronte):
@@ -403,7 +409,7 @@ function aliOttavia(B){
    filo tremolava. Ora si disegnano solo le facce in vista: il rivestimento è una lastra sola che finisce sotto la trabeazione, trabeazione e attico hanno fronte, sopra e sotto. */
 function foroNerva(B){
   var L=12, ZA=-1.9, ZB=2.1, Wd=ZB-ZA, zc=(ZA+ZB)/2, t=.14, a=.1, hc=.99, r=.054, ht=.2, ha=.44, H=a+hc+ht+ha, PEP=RM.col(0x948c7f), n=18, u0=-5.42, passo=.638, y0=a+hc, sp=.08, n0=B.tip.length, k;      // passo: 1,08 + 5,30 m; ZA, ZB: le facce interne dei due lati lunghi (ZA verso il Foro di Cesare); sp: quanto trabeazione e attico sporgono dal muro
-  B.scatola(L,a,Wd,0,0,zc,P.selce);                                                                                  // il piano del foro
+  var ltN=B.lt; B.lt=NE_TARDO?0:.43; B.scatola(L,a,Wd,0,0,zc,NE_TARDO?TERRA_FORI:RM.col(0xe9e6df)); B.lt=ltN;      // il piano del foro: dal 21 dicembre 2026 lastre di marmo bianco-grigio in griglia (tipo 0,43; la misura è presa da Traiano, scelta nostra), dall'820 terra (NE_TARDO): Meneghini e Santangeli Valenzani, il lastricato scompare nella prima metà del IX secolo
   function fascia(x0,z0,x1,z1,nx,nz,p,yb,yc,testate){      // trabeazione e attico: fronte a p dalla linea (x0,z0)-(x1,z1) verso (nx,nz), sotto e sopra fino alla linea; testate: anche i due capi
     var A=[x0,z0], C=[x1,z1], A1=[x0+nx*p,z0+nz*p], C1=[x1+nx*p,z1+nz*p];
     if((x1-x0)*nz-(z1-z0)*nx<0){ var T=A; A=C; C=T; T=A1; A1=C1; C1=T; }      // così la fronte guarda verso (nx,nz)
@@ -427,7 +433,8 @@ function foroNerva(B){
   for(k=n0;k<B.tip.length;k++) if(B.nor[3*k+1]>.99&&Math.abs(B.pos[3*k+1]-H)<.002){ B.nor[3*k]=-.453; B.nor[3*k+1]=.89; B.nor[3*k+2]=.05; }
   /* 20 dicembre 2026 (terzo giro del Foro di Cesare, girato sui resti): il lato verso Cesare è obliquo come il muro comune vero: arretra di 2,35 m al capo verso il Foro Romano e di nulla
      all'altro, con le sue colonne, la trabeazione e il piano. Archi (l'arco di ovest finisce a z -1,45), asse, tempio e lato opposto restano dov'erano */
-  for(k=n0;k<B.tip.length;k++) if(B.pos[3*k+2]<-1.55) B.pos[3*k+2]+=.235*Math.max(0,Math.min(1,(6.14-B.pos[3*k])/12.28));
+  /* 21 dicembre 2026 (giro dei Fori): il foro girato di 1,82 gradi come Cesare; il lato verso Cesare torna diritto e corre parallelo al muro di Cesare, a 8 cm (prima la riga qui sotto lo
+     faceva arretrare di 2,35 m a un capo): for(k=n0;k<B.tip.length;k++) if(B.pos[3*k+2]<-1.55) B.pos[3*k+2]+=.235*Math.max(0,Math.min(1,(6.14-B.pos[3*k])/12.28)); */
 }
 /* Muri di sostegno attorno a un rettangolo, da y0 a y1 (25 novembre 2026): dove il terreno scende oltre il bordo di una terrazza si vede il muro, non il vuoto sotto l'edificio */
 function zoccolo(B,x0,x1,z0,z1,y0,y1,colore,s){ var h=y1-y0, c=colore||P.mattone; s=s||.3;
@@ -2822,6 +2829,7 @@ function curiaAugustea(B){
    IL VERSO, LE BOTTEGHE, LA BASILICA ARGENTARIA (20 dicembre 2026, terzo giro; §10 octies). La voce è girata di 1,82 gradi attorno al centro del tempio, come le colonne, i pilastri e i
    muri di OpenStreetMap: ora è parallela alla Curia del modello, e il muro di sud-ovest continua il filo del suo retro (lx -3,73). I portici non passano più da portico(): sono in
    porticiCesare, perché a sud-ovest si fermano dove comincia la basilica e dietro il tempio non c'è un quarto lato (nelle piante lette non c'è). */
+var FC_TARDO=false, FC_TRAV=RM.col(0xb7ab92);      // 21 dicembre 2026 (giro dei Fori): FC_TARDO, la geometria dall'810 (pavimenti tolti); FC_TRAV, il travertino della piazza (tinta dalle fotografie del §2 di src/testi/dossier/pavimenti-fori.md, schiarita)
 var FC_FASE=3, FC_ZC=6.585, FC_ZM=7.85, FC_SU=.054, FC_PX=-2.4;      // FC_ZC: fila verso la piazza; FC_ZM: faccia esterna del muro verso l'Argileto (il muro obliquo del Foro di Nerva le corre accanto, a 20-80 cm); FC_SU: di quanto i portici stanno sopra la piazza; FC_PX: linea dei pilastri verso la Curia
 var FC_XA=-3.8, FC_XB=3.84, FC_CA=-2.4, FC_CB=2.48, FC_ZF=-8.5, FC_ZT=5.41, FC_XK=-3.73, FC_ZB=-5.6;      // lati lunghi: FC_XA, FC_XB i muri (mezzeria), FC_CA, FC_CB le file verso la piazza; FC_ZF il muro di fondo (a 30 cm dall'angolo del foro di Traiano); FC_ZT dove il muro di sud-ovest incontra il fianco della Curia; FC_XK la faccia di quel muro e del retro della Curia; FC_ZB dove il portico di sud-ovest lascia il posto alla basilica
 var FC_ZA=FC_ZF+.65, FC_S=((FC_ZC+FC_ZM-.112)/2-FC_ZA)/30;      // la fila di mezzo e le botteghe: primo posto e passo (5 m)
@@ -2835,11 +2843,62 @@ function tintaFusti(B,k,y0,h,r){      // dal 300: dei fusti verso la piazza gli 
     for(j=0;j<3;j++){ q=3*(k+j); B.col[q]=c.r; B.col[q+1]=c.g; B.col[q+2]=c.b; } } }
 function FC_ferme(B,k,ys){ for(;k<B.tip.length;k++) if(B.nor[3*k+1]>.99&&ys.some(function(y){ return Math.abs(B.pos[3*k+1]-y)<.002; })){ B.nor[3*k]=-.453; B.nor[3*k+1]=.89; B.nor[3*k+2]=.05; } }      // cime di muri e solai a queste quote restano quando il tetto lasciato cade: normale inclinata, come in foroNerva
 /* i portici verso la piazza: colonne, architrave e falde a pezzi, uno per colonna, col suo numero (misure e proporzioni di portico(), da cui vengono) */
+/* Un corpo coperto su una pianta di quattro punti (21 dicembre 2026, giro dei Fori): muri da 0 ad h con la faccia verso fuori, tetto piano in cima. */
+var AUG_TARDO=false, NE_TARDO=false, TERRA_FORI=RM.col(0x968c7c);      // TERRA_FORI (seconda mano, riserva 1563): il fondo delle piazze spogliate, terra e calcinacci grigiastri come MACERIE_STADIO, perché con P.terra dall'alto veniva aranciato; 21 dicembre 2026 (giro dei Fori): le geometrie senza pavimento del foro di Augusto (dall'800) e di Nerva (dall'820), in fondo al file
+function prismaFori(B,pt,h,cm,ct){ var cx=0, cz=0, k; pt.forEach(function(p){ cx+=p[0]/pt.length; cz+=p[1]/pt.length; });
+  for(k=0;k<pt.length;k++){ var a=pt[k], b=pt[(k+1)%pt.length], nx=-(b[1]-a[1]), nz=b[0]-a[0], fuori=nx*((a[0]+b[0])/2-cx)+nz*((a[1]+b[1])/2-cz)>0;
+    if(fuori) B.quad([a[0],0,a[1]],[b[0],0,b[1]],[b[0],h,b[1]],[a[0],h,a[1]],cm); else B.quad([b[0],0,b[1]],[a[0],0,a[1]],[a[0],h,a[1]],[b[0],h,b[1]],cm); }
+  quadSu(B,[pt[0][0],h,pt[0][1]],[pt[1][0],h,pt[1][1]],[pt[2][0],h,pt[2][1]],[pt[3][0],h,pt[3][1]],ct); }
+/* Il muro di Diocleziano davanti a Venere Genitrice (21 dicembre 2026, giro dei Fori; fascicolo della Curia §10 nonies, misure al §4 della sezione del 21 dicembre in
+   src/testi/dossier/pavimenti-fori.md). Nel riferimento di forocesare, dal 300 (FC_FASE 1, 2, 3). LTUR II (Morselli): «poderoso muro in opera laterizia, che ne inglobava totalmente le
+   colonne, collegato da un monumentale arcone al settore di cerniera tra portico e basilica Argentaria», e dall'altro capo «probabilmente» un arcone uguale (Amici). Posto dalla fig. 138
+   (pianta di Amici, sulla prima fila del pronao, da un portico all'altro), aspetto dalla fig. 144 (muro pieno, il frontone sporge sopra, una porta in mezzo in cima alla scala, un arco per
+   parte fra podio e portici), guardate. SCELTE NOSTRE, dette in scheda: spessore 1,8 m, cima a 23 m (sotto la cornice), porta di 4,5 x 9 m, archi di 5 m alti 14, niente finestre (nella
+   fig. 144 sono tratteggiate), mattone senza rivestimento (il rivestimento è incerto), l'anno: la data è discussa fra Diocleziano e Massenzio */
+function muroDiocleziano(B){
+  var Z=-4.7315, S=.18, H=2.3, hp=.5, MU=P.mattone;
+  B.dentro(0,0,Z,0,function(B){ muroForato(B,3.1,H-hp,S,[[0,.45,.9,1]],MU,hp); });      // sul podio, con la porta in cima alla scala
+  B.dentro(-1.975,0,Z,0,function(B){ muroForato(B,.85,H,S,[[0,.5,1.4]],MU); });      // verso il portico di sud-ovest e la basilica Argentaria, l'arco che c'è (i tre tratti si toccano: le testate a contatto non si vedono)
+  B.dentro(2.015,0,Z,0,function(B){ muroForato(B,.93,H,S,[[0,.5,1.4]],MU); });      // verso il portico di nord-est, l'arco «probabile»
+}
+/* La piazza del Foro Romano (21 dicembre 2026, giro dei Fori; misure al §3 della sezione del 21 dicembre in src/testi/dossier/pavimenti-fori.md). Nel riferimento della voce 'fori'.
+   Il contorno è quello di OpenStreetMap («Piazza del Foro», 3.913 mq; Giuliani e Verduchi nel LTUR II p. 334: 3.755 mq dentro le crepidines), semplificato (tolta una rientranza di 4 m
+   sul lato sud); la forma concorda con la fig. 160 del LTUR II, guardata. Lastre di travertino disuguali a pezze (tipo 0,36, PAV_T in js/costruttore.js). Attorno il gradino, alto
+   25 cm (scelta nostra) e largo 60 cm, salvo dove entra l'Argileto, fra la Curia e la basilica Emilia (8 m sul lato nord), dove la via entra in piano. Prima un rettangolo di 125 x 50 m */
+var FR_PIAZZA=[[.92,8.52],[3.85,8.99],[5.04,9.43],[4.76,11.63],[4.66,12.37],[4.30,12.75],[3.07,12.63],[1.69,12.49],[-1.82,12.18],[-3.92,12.01],[-6.25,12.01],[-6.09,11.21],[-6.21,11.20],[-6.13,10.68],[-4.91,10.76],[-4.66,8.02],[-4.56,7.69],[-1.47,8.14]];
+function piazzaForoRomano(B){
+  var P0=FR_PIAZZA, n=P0.length, C=[-1,11.2], a=.1, g=.025, w=.06, TR=RM.col(0xa9adb0), lt0=B.lt, k;      // TR (21 dicembre 2026, seconda mano): un grigio appena freddo perché sotto il sole caldo della scena arrivi al grigio chiaro appena caldo della fotografia (circa #bcbbb6, fascicolo dei pavimenti §2); con 0xbdb8ac a schermo veniva color crema
+  B.lt=.36; for(k=0;k<n;k++){ var p=P0[k], q=P0[(k+1)%n], ny=(q[0]-C[0])*(p[1]-C[1])-(p[0]-C[0])*(q[1]-C[1]);      // il piano, a ventaglio dal punto C (il contorno è visibile tutto da lì); ogni spicchio con la faccia in su
+    if(ny<0) B.tri([C[0],a,C[1]],[q[0],a,q[1]],[p[0],a,p[1]],TR); else B.tri([C[0],a,C[1]],[p[0],a,p[1]],[q[0],a,q[1]],TR); } B.lt=lt0;
+  for(k=0;k<n;k++){ var A=P0[k], Q=P0[(k+1)%n], dx=Q[0]-A[0], dz=Q[1]-A[1], L=Math.hypot(dx,dz), nx=dz/L, nz=-dx/L, mx=(A[0]+Q[0])/2-C[0], mz=(A[1]+Q[1])/2-C[1];
+    if(nx*mx+nz*mz<0){ nx=-nx; nz=-nz; }      // la normale verso fuori
+    var tratti=[[0,1]]; if(k===n-1){ var t0=(-.2-A[0])/dx, t1=(.8-A[0])/dx; tratti=[[0,t0],[t1,1]]; }      // sul lato nord, fra x -0,2 e 0,8, entra l'Argileto: niente gradino
+    tratti.forEach(function(t){ var a0=[A[0]+dx*t[0],A[1]+dz*t[0]], a1=[A[0]+dx*t[1],A[1]+dz*t[1]], b0=[a0[0]+nx*w,a0[1]+nz*w], b1=[a1[0]+nx*w,a1[1]+nz*w];
+      B.quad([a0[0],a,a0[1]],[a1[0],a,a1[1]],[a1[0],a+g,a1[1]],[a0[0],a+g,a0[1]],P.travertino);      // l'alzata, verso la piazza (il contorno gira in senso antiorario in x, z: questo giro guarda dentro)
+      quadSu(B,[a0[0],a+g,a0[1]],[a1[0],a+g,a1[1]],[b1[0],a+g,b1[1]],[b0[0],a+g,b0[1]],P.travertino); });      // la pedata del gradino
+    var e0=[A[0]+nx*(k===n-1?0:w),A[1]+nz*(k===n-1?0:w)], e1=[Q[0]+nx*(k===n-1?0:w),Q[1]+nz*(k===n-1?0:w)], ye=k===n-1?a:a+g;      // il fianco verso fuori, fino alla base della voce (dove il suolo è più basso la piazza non resta sospesa)
+    B.quad([e1[0],0,e1[1]],[e0[0],0,e0[1]],[e0[0],ye,e0[1]],[e1[0],ye,e1[1]],P.travertino);
+  }
+}
+/* Fra il foro di Augusto e quello di Traiano (21 dicembre 2026, giro dei Fori; misure al §2 della sezione del 21 dicembre in src/testi/dossier/pavimenti-fori.md). Nel riferimento del foro
+   di Augusto. Meneghini 2023, fig. 1 (guardata): fra il lato nord-ovest di Augusto e il lato spezzato di Traiano una corte porticata su tre lati, «C», con due aule ai lati e muri; il
+   rapporto delle fonti dell'utente (orientamento dei Fori) dice colonne di cipollino e pavimento di cipollino e portasanta, unico passaggio fra i due fori. Prima qui c'era terra nuda
+   larga 40-65 m. SCHEMA, detto in scheda: misure della corte e delle aule, altezze (12,5 m), tetti piani, numero delle colonne. I punti sul lato di Traiano stanno 9 cm dentro i suoi muri */
+function augustoTraiano(B){
+  var a=.1, h=1.25, CI=RM.col(0xb2b8a6), MU=P.mattone, lt0=B.lt, X0=-6.3, X1=-3.05, Z0=-8.0, Z1=-4.78;
+  var PV=AUG_TARDO?TERRA_FORI:P.marmo; B.lt=AUG_TARDO?0:.33; B.scatola(X1-X0,a,Z1-Z0,(X0+X1)/2,0,(Z0+Z1)/2,PV); B.scatola(4.02,a,2.0,.29,0,-5.79,PV); B.lt=lt0;      // il piano della corte, e quello dietro l'esedra nord-ovest di Augusto (sotto i suoi muri)
+  prismaFori(B,[[-7.82,Z1],[X0-.02,Z1],[X0-.02,-10.25],[-7.82,-11.25]],h,MU,P.coppi);      // l'aula verso il foro di Cesare (dopo il collaudo: i punti verso Traiano a 3-4 cm dai suoi muri, non 9 cm dentro)
+  prismaFori(B,[[X0-.02,Z0-.02],[X1+.02,Z0-.02],[X1+.02,-7.97],[X0-.02,-10.23]],h,MU,P.coppi);      // gli ambienti fra la corte e il muro di Traiano
+  prismaFori(B,[[X1+.02,Z1],[-1.73,Z1],[-1.73,-8.03],[X1+.02,-7.99]],h,MU,P.coppi);      // l'aula verso l'esedra
+  prismaFori(B,[[-1.70,-6.80],[2.0,-6.80],[2.0,-8.14],[-1.70,-8.05]],h,MU,P.coppi);      // dietro l'esedra, fino all'angolo nord-est di Traiano
+  var y=a, hc=.78, r=.032; B.colonne(X0+.45,Z0+.45,X1-.45,Z0+.45,8,hc,r,y,CI,true).colonne(X0+.45,Z0+.85,X0+.45,Z1-.2,7,hc,r,y,CI,true).colonne(X1-.45,Z0+.85,X1-.45,Z1-.2,7,hc,r,y,CI,true);      // il portico su tre lati (colonne leggere)
+  var yt=y+hc+.06; quadSu(B,[X0,yt,Z0],[X1,yt,Z0],[X1-.4,yt,Z0+.5],[X0+.4,yt,Z0+.5],P.coppi); quadSu(B,[X0,yt,Z0],[X0+.4,yt,Z0+.5],[X0+.4,yt,Z1],[X0,yt,Z1],P.coppi); quadSu(B,[X1-.4,yt,Z0+.5],[X1,yt,Z0],[X1,yt,Z1],[X1-.4,yt,Z1],P.coppi);      // i tetti dei portici, piani
+}
 function porticiCesare(B){
   var F=FC_FASE, a=.1, y0=a+FC_SU, ya=1.2, yt=1.3665, hc=.902, hf=hc-FC_SU, ht=.198, r=.0451, t=.1218, g=.0992, n0=B.tip.length, k;
   var n=Math.round((FC_ZC-FC_ZA)/.293)+1, sz=(FC_ZC-FC_ZA)/(n-1), nx=Math.round((FC_CB-FC_CA)/.293)+1, sx=(FC_CB-FC_CA)/(nx-1), zg=FC_ZC-g, xC=FC_XK-.02, f, fA;
   function num(id,i){ return id?id+i+1:0; }
-  B.scatola(FC_XB-FC_XA,a,FC_ZM-FC_ZF,(FC_XA+FC_XB)/2,0,(FC_ZM+FC_ZF)/2,P.selce);
+  var ltF=B.lt; B.lt=FC_TARDO?0:.4; B.scatola(FC_XB-FC_XA,a,FC_ZM-FC_ZF,(FC_XA+FC_XB)/2,0,(FC_ZM+FC_ZF)/2,FC_TARDO?TERRA_FORI:FC_TRAV); B.lt=ltF;      // 21 dicembre 2026 (giro dei Fori): la piazza a lastre di travertino in corsi regolari paralleli ai portici (tipo 0,40; LTUR II), dall'810 terra: il lastricato portato via all'inizio del IX secolo (anno nostro, detto in scheda)
   /* il lato corto verso l'Argileto, con le due colonne d'angolo */
   k=B.fil.length; B.colonne(FC_CA,FC_ZC,FC_CB,FC_ZC,nx,hf,r,y0); fA=B.ultimaFila; if(F>0) tintaFusti(B,k,y0,hf,r);
   var x0=F===3?FC_PX-.06:FC_CA+g, xs=F===3?FC_PX-.06:xC;      // dove cominciano la gronda e il colmo: nella fase 3 il capo è diritto
@@ -2868,7 +2927,7 @@ function FC_legno(B,fn){ var k=B.tip.length; fn(); for(;k<B.tip.length;k++) B.ti
 /* i gradini verso la piazza, il piano e la fila di mezzo dei due lati lunghi (§10 septies); il lato corto è in latoCuriaCesare, le botteghe in bottegheCesare */
 function latiLunghiCesare(B){
   var F=FC_FASE, a=.1, yp=a+FC_SU, GR=P.travertino, xa=FC_CA+.1, xb=FC_CB-.1, zb=FC_ZF+.07, zs=FC_ZB-.055, zc=FC_ZC-.1, zm=(FC_ZC+FC_ZM-.112)/2, zA=FC_ZA, s=FC_S, k;      // xa, xb, zc: il ciglio del piano rialzato sui tre lati; zs: dove a sud-ovest comincia la basilica
-  function piano(x0,x1,z0,z1){ B.quad([x0,yp,z1],[x1,yp,z1],[x1,yp,z0],[x0,yp,z0],P.selce); }
+  function piano(x0,x1,z0,z1){ var l0=B.lt; B.lt=FC_TARDO?0:.33; B.quad([x0,yp,z1],[x1,yp,z1],[x1,yp,z0],[x0,yp,z0],FC_TARDO?TERRA_FORI:P.marmo); B.lt=l0; }      // 21 dicembre 2026 (giro dei Fori): il piano dei portici a lastre di marmo (tipo 0,33; il disegno a riquadri colorati della fonte non è fatto), dall'810 terra (FC_TARDO)
   piano(FC_XK,xa,zs,zc); piano(xb,FC_XB-.07,zb,zc);
   function alzata(o,y0,y1){ var A=xa+o, C=xb-o, Y=zc-o;      // tre facce verticali verso la piazza, a o dal ciglio
     B.quad([A,y0,Y],[A,y0,zs],[A,y1,zs],[A,y1,Y],GR).quad([C,y0,zb],[C,y0,Y],[C,y1,Y],[C,y1,zb],GR).quad([C,y0,Y],[A,y0,Y],[A,y1,Y],[C,y1,Y],GR); }
@@ -4108,7 +4167,7 @@ var M=[
        Orientamenti: il Foro Romano lungo il suo asse, i fori imperiali sulla loro griglia comune, girata di circa 58° rispetto al Foro.
        Forme e misure restano schematiche; qualche edificio è accorciato di poco perché le vie vere gli passino accanto e non sopra. */
     var IMP=1.022;
-    inForo(B,-1.2,1.6,0,function(B){ B.scatola(12.5,.1,5,0,0,0,P.selce); });                                                       // piazza del Foro
+    piazzaForoRomano(B);      // 21 dicembre 2026 (giro dei Fori): la piazza sul contorno dei resti, col gradino; prima inForo(B,-1.2,1.6,0,function(B){ B.scatola(12.5,.1,5,0,0,0,P.selce); }): 125 x 50 m, 6.250 mq
     inForo(B,.805,-5.13,-.517,function(B){      // il Comizio, dal 5 dicembre 2026 girato con la Curia (coordinate dell'aula: fronte verso +z, a 1,26 dal centro; la scala arriva a 1,92)
       B.scatola(2,.06,.44,0,0,2.14,P.marmo);                                                                                    // il lastricato di marmo davanti alla scala
       B.scatola(3,.08,1.335,0,0,3.0275,P.travertino).scatola(3,.08,.305,0,0,4.1475,P.travertino);                               // l'ultimo lastricato, di travertino, 20 cm più alto, da 11 m davanti alla fronte
@@ -4194,13 +4253,14 @@ var M=[
     Il grande emiciclo gira attorno all'esedra del foro, oltre una strada, e guarda la piazza con tre livelli: le botteghe, le finestre ad arco, un piano arretrato.
     Su OpenStreetMap (relazione 13353038) la facciata ha un raggio di 22 m e il corpo è profondo 7; qui il raggio è di 29,5 m, perché l'esedra del modello è più larga del vero.
     Dietro, più in alto sul pendio del Quirinale, gli isolati lungo la via Biberatica e, a nord, la Grande Aula: posizioni dal contorno di OpenStreetMap, forme e altezze schematiche. */
- {id:'mercatitraiano', nome:'Mercati di Traiano', etichetta:'Mercati di Traiano', x:3.1998,z:-31.3797, ry:.672, come:'fori', zone:[], fa:function(B){
+ {id:'mercatitraiano', nome:'Mercati di Traiano', etichetta:'Mercati di Traiano', /* 21 dicembre 2026 (giro dei Fori): girati di 1,82 gradi col foro di Traiano, attorno allo stesso perno; prima 3.1998, -31.3797, .672 */ x:3.226,z:-31.638, ry:.7038, come:'fori', zone:[], fa:function(B){
     var arco=function(r,a,n){ return RM.ellisse(r,r,n||18,-a,a); }, f=arco(2.95,PI/2), t=arco(3.3,PI/2), o=arco(3.7,PI/2), cor=arco(2.9,PI/2), v=arco(3.7,PI*.36,12), u=arco(4.55,PI*.36,12);
-    var IMP=1.022, th=IMP-.35, c0=Math.cos(th), s0=Math.sin(th), q0=quota(3,-8), su=function(lx,lz){ lx+=5.75; return Math.max(0,RM.h(-1.3+lx*c0+lz*s0,-27.8-lx*s0+lz*c0)-q0); };      // quanto sale il terreno rispetto al piano del foro
+    var th=.7038, c0=Math.cos(th), s0=Math.sin(th), q0=quota(3,-8), su=function(lx,lz){ lx+=5.75; return Math.max(0,RM.h(-1.158+lx*c0+lz*s0,-27.917-lx*s0+lz*c0)-q0); };      // quanto sale il terreno rispetto al piano del foro
     B.striscia(f,0,f,1.3,P.mattone,false).striscia(f,1.3,t,1.3,P.selce,false).striscia(t,1.3,t,1.95,P.mattone,false).striscia(t,1.95,o,1.75,P.coppi,false).striscia(o,0,o,1.75,P.mattone,false);
     B.striscia(cor,.62,cor,.7,P.travertino,false).striscia(cor,.7,f,.7,P.travertino,false);                                  // la cornice sopra le botteghe
+    var ltV=B.lt; B.lt=.36; B.striscia(arco(2.36,PI/2,24),.095,arco(2.93,PI/2,24),.095,P.travertino,false); B.lt=ltV;      // 21 dicembre 2026 (giro dei Fori): la via lastricata fra l'esedra del foro e l'emiciclo (prima terra nuda, larga 6,5 m): travertino a lastre (tipo 0,36), scelta nostra, detta in scheda
     vaniVerso(B,f,0,0,.04,.5,.5,true); vaniVerso(B,f,0,0,.78,.4,.42); vaniVerso(B,t,0,0,1.42,.3,.34,true);
-    [-1,1].forEach(function(q){ B.scatola(.9,1.75,.75,.45,0,q*3.32,P.mattone).cilindro(.55,1.5,-.25,0,q*3.32,P.mattone,null,12).cupola(.55,-.25,1.5,q*3.32,P.mattone,.36); });      // le due aule di testata, a semicupola
+    [-1,1].forEach(function(q){ B.scatola(.9,1.75,.75,.45,0,q*3.32,P.mattone).cilindro(.55,1.61,-.25,0,q*3.32,P.mattone,null,12,true).cupola(.55,-.25,1.61,q*3.32,P.mattone,.2); });      // le due aule di testata, a semicupola; 21 dicembre 2026 (seconda mano del giro dei Fori): l'imposta della cupola da 15 a 16,1 m e la cupola più bassa (freccia da 2 a 1,1 m, cima da 17 a 17,2 m), perché tagliava la cima del muro del portico di Traiano (15,7 m) a meno di 3 cm (collaudo, facce.monumenti) e così resta 4 cm sotto la cima del corpo accanto (17,5 m); il contatto fra le due voci c'era già prima
     var hb=Math.max(1.75,su(4.1,0))+1.3;                                                                                      // gli isolati della via Biberatica
     B.striscia(v,1.75,v,hb,P.mattone,false).striscia(v,hb,u,hb-.2,P.coppi,false).striscia(u,0,u,hb-.2,P.mattone,false);
     [0,v.length-1].forEach(function(i){ B.quad([v[i][0],0,v[i][1]],[u[i][0],0,u[i][1]],[u[i][0],hb-.2,u[i][1]],[v[i][0],hb,v[i][1]],P.mattone); });
@@ -4214,39 +4274,41 @@ var M=[
  /* 4 dicembre 2026 (giro 2, riserva 563): il foro di Augusto spostato di 6,8 m (x 11,2 → 11,454, z -19,5 → -18,859) perché Marte Ultore stia sul contorno dei resti su OpenStreetMap
     (relazione 13353050, centro 13,25; -20,29; dati in src/roma/grezzi/q28.txt); il portico ora è simmetrico sull'asse del tempio, largo 94,8 m, e il lato sud-est arriva al muro
     del foro di Nerva, spostato anch'esso sul suo contorno. */
- {id:'foroaugusto', nome:'Foro di Augusto e tempio di Marte Ultore', etichetta:'Foro di Augusto', x:11.454,z:-18.859, ry:.672, come:'fori', zone:[], fa:function(B){      // Marte Ultore contro il muro tagliafuoco verso la Suburra, le due esedre ai lati
-    portico(B,10.5,9.48,0,0,0,1.2); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,9.48,5.5,0,0,P.tufo);      // 29 novembre 2026: il lato verso il foro di Nerva arriva al muro di quel foro (prima 11 m di prato in mezzo): il foro di Nerva «occupied the space between the forum Augustum on the north-west and the forum Pacis on the south-east … the walls of the fora already existing were extended so as to form a continuous enclosure» (Platner e Ashby, Forum Nervae)      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
-    [-1,1].forEach(function(q){ var es=RM.ellisse(2,2,10,q>0?0:PI,q>0?PI:2*PI).map(function(p){ return [p[0]+1.6,p[1]+q*4.75]; }), ce=es.map(function(){ return [1.6,q*4.75]; });
+ {id:'foroaugusto', nome:'Foro di Augusto e tempio di Marte Ultore', etichetta:'Foro di Augusto', /* 21 dicembre 2026 (giro dei Fori, misure in coda a src/testi/dossier/pavimenti-fori.md): girato di 1,82 gradi come Cesare, perno comune con Nerva e Pace, più 1,5 m verso Nerva; prima 11.454, -18.859, .672 */ x:11.397,z:-18.758, ry:.7038, come:'fori', zone:[], fa:function(B){      // Marte Ultore contro il muro tagliafuoco verso la Suburra, le due esedre ai lati
+    portico(B,13.07,9.48,-1.285,0,0,1.2,AUG_TARDO?TERRA_FORI:P.marmo,{pav:AUG_TARDO?0:.33}); augustoTraiano(B); B.tempio(3.4,4.6,2.3,2.3,0,-PI/2,{fronte:8,lati:8,podio:.7}).scatola(.5,3.3,9.48,5.5,0,0,P.tufo);      // 21 dicembre 2026 (giro dei Fori): il recinto arriva al muro nord-est del foro di Cesare (faccia a 4 cm), 26 m più lungo a sud-ovest (prima 10,5 x 9,48 centrato in 0): Meneghini 2023 fig. 1, muro di Augusto contro il portico di Cesare e piazza lunga 77 m davanti a Marte; pavimento di lastre di marmo di 1,13 x 1,86 m (Kockel, tipo 0,33); fra Augusto e Traiano la corte porticata (augustoTraiano)      // 29 novembre 2026: il lato verso il foro di Nerva arriva al muro di quel foro (prima 11 m di prato in mezzo): il foro di Nerva «occupied the space between the forum Augustum on the north-west and the forum Pacis on the south-east … the walls of the fora already existing were extended so as to form a continuous enclosure» (Platner e Ashby, Forum Nervae)      // «octostyle, and peripteral except at the north-east end, where it joined the forum wall» (Platner e Ashby, Forum Augustum)
+    [-1,1].forEach(function(q){ var es=RM.ellisse(2,2,10,q>0?0:PI,q>0?PI:2*PI).map(function(p){ return [p[0]+.3,p[1]+q*4.75]; }), ce=es.map(function(){ return [.3,q*4.75]; });      // 21 dicembre 2026 (giro dei Fori): il centro delle esedre sul loro contorno di OpenStreetMap, x 0,3 (prima 1,6: 13 m troppo verso il tempio)
       B.striscia(es,0,es,1.7,P.tufo,false).striscia(ce,2.1,es,1.7,P.coppi,false); });      // 14 dicembre 2026 (riserva 1317): il tetto dell'esedra dal centro all'orlo, se no guarda in giù (sempre in ombra); così anche le esedre del foro di Traiano
  }},
  /* 4 dicembre 2026 (giro 2): il foro di Nerva spostato di 3,3 m verso nord-ovest (x 10,7 → 10,495, z -8,9 → -9,158), sull'asse del contorno dei resti (relazione 1899639); la
     lunghezza resta quella della fonte, 120 m: il contorno di OpenStreetMap è lungo 172 m perché a sud-ovest arriva sopra la basilica Emilia. Con lui si spostano i due archi
     (RM.strozzature) e i capi delle strade 4 e 33 (src/roma/genera.mjs). Minerva ora sta a 1,6 m di traverso dal nucleo del podio di OpenStreetMap; lungo l'asse il nucleo
     sta 5 m più in fondo, perché è il solo nucleo, senza pronao. */
- {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', x:10.495,z:-9.158, ry:.672, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
-    foroNerva(B); B.tempio(      /* archi del lato sud-ovest a z ±1,15 (29 novembre 2026; prima ±0,7) */1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6,podio:.45});
+ {id:'foronerva', nome:'Foro di Nerva e tempio di Minerva', etichetta:'Foro di Nerva', /* 21 dicembre 2026 (giro dei Fori): girato di 1,82 gradi, perno comune con Augusto e Pace; prima 10.495, -9.158, .672 */ x:10.649,z:-9.145, ry:.7038, come:'fori', zone:[], fa:function(B){      // lo attraversa l'Argileto: «about 120 metres, its width about 40» (Platner e Ashby, Forum Nervae)
+    foroNerva(B); B.tempio(      /* archi del lato sud-ovest a z ±1,15 (29 novembre 2026; prima ±0,7) */1.8,2.4,1.5,5.9,0,-PI/2,{fronte:6,podio:.45,piede:.1});
     B.cilindro(.62,1.45,7.1,0,0,P.marmo,null,16).cupola(.64,7.1,1.45,0,P.coppi,.5);      // 29 novembre 2026: l'abside del tempio, che «projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae); raggio e altezza sono schema      // le porte (28 novembre 2026): il lato verso il Foro Romano «was pierced by two monumental archways», l'altro capo ne aveva una, «east of the temple», l'arcus Aurae (Platner e Ashby, Forum Nervae). Il posto lungo il muro, la larghezza (6 e 5 m) e l'altezza (9,5 e 9 m) degli archi sono schema; le due strade arrivano nei fornici (src/roma/genera.mjs, RM.strozzature)                                                 // Minerva: «hexastyle prostyle»; «in the centre of the north-east end», «its apse projected beyond the limits of the forum» (Platner e Ashby, Forum Nervae): dal 27 novembre 2026 il centro sta a 59 m dal centro del foro (prima 46), presso il centro del tempio su OpenStreetMap (way 140264246, 65 m), e il retro esce dal muro di fondo. L'Argileto non lo attraversa più: il foro era il passaggio (src/roma/genera.mjs)
  }},
  /* 4 dicembre 2026 (giro 2, riserva 564): Venere Genitrice stava 12,9 m troppo verso la piazza rispetto al contorno dei resti (relazione 1809171, centro -3,79; -18,44). Ora il
     tempio è 12,6 m più a nord-ovest e il portico si allunga di 2 m da quella parte, fino al foro di Traiano (il lato sud-est, verso la Curia, resta dov'era); tutto il foro
     3 m verso nord-est. */
  {id:'forocesare', nome:'Foro di Cesare e tempio di Venere Genitrice', etichetta:'Foro di Cesare', /* girato di 1,82 gradi attorno al centro del tempio, §10 octies; prima .235, -13.387, .672 */ x:.3937,z:-13.5174, ry:.7038, come:'fori', zone:[], fa:function(B){      // «rectangular, about 115 metres long and 30 wide, surrounded by a colonnade and wall» (Platner e Ashby, Forum Iulium); Venere Genitrice a nord-ovest
-    porticiCesare(B); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8}); latiLunghiCesare(B); latoCuriaCesare(B); bottegheCesare(B); basilicaArgentaria(B);     // 20 dicembre 2026: tutto più in alto, in quattro fasi: il lato corto verso l'Argileto è la sala di latoCuriaCesare, i lati lunghi a due navate, dietro quello di sud-ovest le botteghe, accanto al tempio la basilica Argentaria. 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
+    porticiCesare(B); B.tempio(2.6,3.6,1.7,0,-6.46,0,{fronte:8}); latiLunghiCesare(B); latoCuriaCesare(B); bottegheCesare(B); basilicaArgentaria(B); if(FC_FASE>=1) muroDiocleziano(B);     // 21 dicembre 2026 (giro dei Fori): dal 300 il muro di Diocleziano davanti al tempio. 20 dicembre 2026: tutto più in alto, in quattro fasi: il lato corto verso l'Argileto è la sala di latoCuriaCesare, i lati lunghi a due navate, dietro quello di sud-ovest le botteghe, accanto al tempio la basilica Argentaria. 5 dicembre 2026 (giro 2 bis, riserva 584): il muro di fondo sta 3,4 m dietro il tempio (prima il retro del tempio sporgeva 5 m dal muro); nei resti il recinto arriva 10-14 m dietro il tempio, ma lì c'è l'angolo del foro di Traiano del modello
  }},
- {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', x:-1.3,z:-27.8, ry:.672, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
+ {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', /* 21 dicembre 2026 (giro dei Fori): girato di 1,82 gradi attorno al punto a metà fra l'origine e la colonna; prima -1.3, -27.8, .672 */ x:-1.158,z:-27.917, ry:.7038, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
     piazzaTraiano(B);      // 6 dicembre 2026 (giro delle basiliche civili): portici solo su tre lati e muro coi tre archi a sud-est, come nella fonte (prima portico(B,11.5,8,0,0,-.5,1.3), col muro davanti alla basilica)      // 5 dicembre 2026 (giro 2 bis, riserva 584): il lato verso il foro di Augusto 10 m più a nord-ovest (prima 90 m di piazza, ora 80): nel contorno dei resti (OpenStreetMap, relazione 1754380) il lato sud-ovest della piazza finisce lì, e così l'angolo non entra più nel foro di Cesare, che ha il muro di fondo dietro il tempio
-    B.scatola(.62,.34,.34,0,.1,0,P.marmo).scatola(.56,.2,.18,0,.72,0,P.statua).scatola(.12,.26,.13,.3,.86,0,P.statua).scatola(.12,.3,.13,-.02,.92,0,P.statua);      // la statua equestre di Traiano, al centro della piazza
-    [[-.2,-.06],[-.2,.06],[.2,-.06],[.2,.06]].forEach(function(p){ B.scatola(.05,.28,.05,p[0],.44,p[1],P.statua); });
+    B.dentro(.25,0,3.13,0,function(B){      // 21 dicembre 2026 (giro dei Fori): la statua equestre sulla base trovata nel 1998-2000 nella parte sud della piazza (contorno «Equus Traiani» di OpenStreetMap, centro 0,25; 3,13); prima al centro (0; 0)
+    B.scatola(.62,.34,.34,0,.1,0,P.marmo).scatola(.56,.2,.18,0,.72,0,P.statua).scatola(.12,.26,.13,.3,.86,0,P.statua).scatola(.12,.3,.13,-.02,.92,0,P.statua);      // la statua equestre di Traiano
+    [[-.2,-.06],[-.2,.06],[.2,-.06],[.2,.06]].forEach(function(p){ B.scatola(.05,.28,.05,p[0],.44,p[1],P.statua); }); });
+    var ltC=B.lt; B.lt=.33; B.scatola(2.38,.02,1.8,0,.08,-11.3,P.marmo).scatola(6.4,.02,1.24,0,.08,-12.82,P.marmo); B.lt=ltC;      // 21 dicembre 2026 (giro dei Fori): il cortile della colonna fra le biblioteche, lastre di marmo (tabella al §2 di src/testi/dossier/pavimenti-fori.md; misura delle lastre presa da Augusto, scelta nostra), e lo stesso piano fino alla fronte del tempio (ipotesi, detta in scheda); 2 cm, per non coprire il basamento della colonna
     [-1,1].forEach(function(q){ var es=RM.ellisse(2.3,2.3,10,q>0?-PI/2:PI/2,q>0?PI/2:3*PI/2).map(function(p){ return [p[0]+q*5.75,p[1]]; }), ce=es.map(function(){ return [q*5.75,0]; });
       B.striscia(es,0,es,1.7,P.marmo,false).striscia(ce,2.1,es,1.7,P.coppi,false); });        // le due grandi esedre ai lati della piazza (14 dicembre 2026, riserva 1317: il tetto dal centro all'orlo, faccia in su)
     basilicaUlpia(B);                                                                         // basilica Ulpia, con le absidi alle due testate (6 dicembre 2026: rifatta, più sopra; prima lunga 170 m senza le absidi e con due cilindri pieni)
     [-1,1].forEach(function(q){ B.scatola(2,1.8,1.8,q*2.2,0,-11.3,P.marmo).falde(2.1,.45,1.95,q*2.2,1.8,-11.3,P.coppi,0,P.marmo); });      // le biblioteche (28 novembre 2026): «On either side of the column and abutting against the north-east wall of the basilica were the two buildings of the library», attorno a «a small rectangular court, 24 metres wide and 16 deep» (Platner e Ashby, Forum Traiani). Qui due aule fra la basilica e il tempio, a 24 m l'una dall'altra, profonde 18 m; la larghezza (20 m), l'altezza (18 m), il tetto a due falde col frontone verso la colonna sono schema, detto nella scheda
     var yFo=perId.fori&&perId.fori.g?perId.fori.g.position.y:null;      // giro A (5 dicembre 2026): il suolo davanti alla scala del tempio (piede a x -13,79, z -43,51) sta fino a 75 cm sopra la base del gruppo dei Fori: la gradinata parte da lì
-    B.tempio(3.8,5.4,2.4,0,-16.4,PI,{fronte:8,lati:9,podio:.7,piede:yFo==null?0:Math.max(0,Math.min(.2,RM.hSuolo(-13.79,-43.51)-yFo+.01))});                              // tempio del Divo Traiano
+    B.tempio(3.8,5.4,2.4,0,-16.4,PI,{fronte:8,lati:9,podio:.7,piede:yFo==null?0:Math.max(0,Math.min(.2,RM.hSuolo(-14.141,-43.222)-yFo+.01))});      // 21 dicembre 2026: il piede della scala si sposta col foro girato (prima -13.79, -43.51)                              // tempio del Divo Traiano
  }},
- {id:'pace', nome:'Tempio della Pace', x:16.9,z:-2.6, ry:.672, come:'fori', zone:[], fa:function(B){      // una piazza a giardino di circa 110 x 105 m (Fogagnolo e Rossi 2010); con le aule di fondo il complesso arriva a 125 m
-    portico(B,11,11.14,0,0,-1.22,1.2,P.prato);      // 4 dicembre 2026 (giro 2): 3,3 m più lungo verso il foro di Nerva, spostato di tanto verso nord-ovest      // 29 novembre 2026: il muro verso il foro di Nerva arriva a quello del foro (prima 5 m di prato in mezzo; Platner e Ashby, Forum Nervae, frase accanto al foro di Augusto)
-    B.scatola(3.6,1.7,1.8,3.7,0,5.25,P.mattone).scatola(3.7,.12,1.9,3.7,1.7,5.25,P.coppi);                                         // le aule sul lato di fondo (sud-est); quella all'angolo sud è Santi Cosma e Damiano
+ {id:'pace', nome:'Tempio della Pace', /* 21 dicembre 2026 (giro dei Fori): girato di 1,82 gradi col perno di Augusto e Nerva; posto ancora provvisorio; prima 16.9, -2.6, .672 */ x:17.26,z:-2.794, ry:.7038, come:'fori', zone:[], fa:function(B){      // una piazza a giardino di circa 110 x 105 m (Fogagnolo e Rossi 2010); con le aule di fondo il complesso arriva a 125 m
+    portico(B,11,11.14,0,0,-1.22,1.2,P.prato); var ltPc=B.lt; B.lt=.33; B.scatola(9.66,.012,.5,0,.1,-5.89,P.marmo); B.lt=ltPc;      // 21 dicembre 2026 (giro dei Fori): la fascia di lastre di marmo al piede del portico verso il foro di Nerva (fotografie guardate, §2 di src/testi/dossier/pavimenti-fori.md; larghezza di 5 m scelta nostra)      // 4 dicembre 2026 (giro 2): 3,3 m più lungo verso il foro di Nerva, spostato di tanto verso nord-ovest      // 29 novembre 2026: il muro verso il foro di Nerva arriva a quello del foro (prima 5 m di prato in mezzo; Platner e Ashby, Forum Nervae, frase accanto al foro di Augusto)
+    B.scatola(3.56,1.7,1.8,3.68,0,5.25,P.mattone).scatola(3.7,.12,1.9,3.7,1.7,5.25,P.coppi);                                         // le aule sul lato di fondo (sud-est); quella all'angolo sud è Santi Cosma e Damiano
     B.tempio(3.2,2.4,2.1,0,5.15,PI,{fronte:6,podio:.2});                                                                          // il tempio: un'aula dietro il portico, da cui sporge solo il pronao a sei colonne
     [-1,1].forEach(function(q){ for(var k=0;k<3;k++) B.scatola(.42,.14,6,q*(1.3+k*1.15),.1,-1.3,P.mattone).scatola(.3,.04,5.86,q*(1.3+k*1.15),.24,-1.3,P.acqua); });      // le sei lunghe vasche fra le aiuole
     B.scatola(.5,.3,.5,0,.1,2.3,P.marmo);                                                                                        // l'altare davanti al tempio
@@ -4395,13 +4457,13 @@ var M=[
  }},
  /* colonna Traiana: piedistallo «5.4 metres high»; base, fusto e capitello «3.70 metres in diameter … measure 100 Roman feet (29.77 metres)» (Platner e Ashby, Forum Traiani).
     Il punto è quello che aveva nel foro di Traiano del gruppo (locale 0, -11,6 nel riquadro del foro, girato di 1,022 sul Foro): x -8,5216, z -36,8779, ry 0,672. */
- {id:'colonnatraiana', nome:'Colonna Traiana', x:-8.5216,z:-36.8779, ry:.672, come:'fori', zone:[], fa:function(B){
+ {id:'colonnatraiana', nome:'Colonna Traiana', x:-8.5216,z:-36.8779, ry:.7038, come:'fori', zone:[], fa:function(B){
     B.scatola(.56,.55,.56,0,0,0,P.marmo).cilindro(.23,.1,0,.55,0,P.marmo,.2,14).coclide(.185,.165,2.73,0,.65,0,23,P.marmo);      // basamento, toro, fusto col fregio a spirale: ventitré giri è il numero corrente, non letto in Platner
     B.scatola(.45,.12,.45,0,3.38,0,P.marmo).cilindro(.11,.1,0,3.5,0,P.marmo,.1,10);                                             // capitello e plinto della statua
  }},
  /* la statua di Trajano in cima, «in gilt bronze, of which we have no representation» (Platner e Ashby): forma indicativa. Quando sia stata tolta non si sa: nel modello va via nel 663
     con gli altri bronzi dei Fori (Costante II, Liber Pontificalis, vita di Vitaliano), scelta già dichiarata nella scheda dei Fori e ripetuta in quella della colonna */
- {id:'colonnatraianastatua', x:-8.5216,z:-36.8779, ry:.672, come:'fori', zone:[], fa:function(B){ uomo(B,0,3.6,0,2.1,P.statua); }},
+ {id:'colonnatraianastatua', x:-8.5216,z:-36.8779, ry:.7038, come:'fori', zone:[], fa:function(B){ uomo(B,0,3.6,0,2.1,P.statua); }},
  /* Posto e orientamento rifatti il 27 novembre 2026, notte, sul resto vero (prima x 11,6, z 3,7, ry -0,35, l'asse del Foro). Il contorno su OpenStreetMap (relazione 1841090, in
     grezzi/osm-foro-geom.json) copre solo la parte davanti, 263 metri quadrati: i suoi lati vanno a 32 e a 122 gradi, quindi l'asse del tempio sta a 122 gradi (ry -0,564; prima a 110).
     La chiesa di San Lorenzo in Miranda, che occupa la cella (Platner e Ashby), ha il centro su OpenStreetMap (relazione 1841086, in grezzi/osm-monumenti.json) esattamente su quell'asse:
@@ -7457,7 +7519,7 @@ var FERMI_MONDO={tito:[70.6,72.8,5.9,9.1,3.30], venere:[40.7,45.9,15.8,26.0,2.16
 /* 4 dicembre 2026 (collaudo, piani.suoloSopra): gli altri punti dove il suolo disegnato usciva sopra il piano di un monumento, quasi tutti di 1-4 cm (la maglia del suolo, una cella
    ogni 45 m, passa sopra un pavimento basso fra due vertici). Stessa regola: il rettangolo dei punti trovati allargato di 3,5 m (di 50 cm dove il punto è uno solo sull'orlo del monumento: un rettangolo più largo uscirebbe dalla pianta), la quota del piano più basso lì meno 40 cm.
    Fra parentesi, quanto usciva. Se un monumento cambia quota o pianta, vanno rifatti con src/collaudo (o la prova src/prove/suolo-4dic) */
-[['forotraiano',-14.99,-14.29,-42.95,-42.25,.91],['augustana',14.985,15.685,66.876,67.576,4.76],['titoovest',63.08,64.78,5.9,7.1,3.30],['balbo',-49.62,-48.42,-25.42,-23.22,1.26],      // foro di Traiano (1 cm); Domus Augustana, il piede delle arcate di Severo verso il Circo (48); terme di Tito, lato ovest (2); Balbo (1)
+[['forotraiano',-15.32,-14.62,-42.64,-41.94,.91],['augustana',14.985,15.685,66.876,67.576,4.76],['titoovest',63.08,64.78,5.9,7.1,3.30],['balbo',-49.62,-48.42,-25.42,-23.22,1.26],      // foro di Traiano (1 cm); Domus Augustana, il piede delle arcate di Severo verso il Circo (48); terme di Tito, lato ovest (2); Balbo (1)
   ['orologio',-56.58,-55.88,-109.74,-109.04,2.45],['arapacis',-51.26,-50.06,-121.35,-120.15,2.42],['piramide',-38.45,-34.75,176.27,179.97,.36],['castrapretorio2',190.12,190.25,-144.94,-144.84,7.78],      // orologio (0,5); Ara Pacis (3); piramide Cestia (2); Castra, angolo est (1 nel 300, 8 nei Castra rasi)
   ['metaromuli',-185.86,-184.66,-113.76,-110.06,.56],['variano2',264.3,267,46.41,50.11,5.94],['sulpicio',107.05,107.15,-202.96,-202.86,10.05],      // Meta Romuli (2); circo Variano, i carceres (4); sepolcro di Sulpicio Massimo (2, nel 235). Ercole Vincitore (5) no: il piano abbassava anche la via accanto a Portuno
   ['emilia',1.6,11.7,-4.3,1.6,.75],['regia',9.47,9.57,5.47,5.57,.75]].forEach(function(r){ FERMI_MONDO[r[0]+'4dic']=r.slice(1); });      // basilica Emilia in rovina nel 410 (1); un pezzo presso la Regia nell'800 (1). Horti Spei Veteris (1) no: il piano abbassava il suolo sotto tre alberi, che restavano sospesi di 50 cm
@@ -7491,7 +7553,7 @@ M.forEach(function(o){ (o.spiana||[]).forEach(function(q){ RM.zone.push({x:q[0],
 RM.strozzature=[[-34.91,-75.76,2,.35,null,700,null,.27,.55],[-48,-117.8,2,.4,null,null,null,.25,9],[-30.99,-63.2,2,.35,293,null,null,.25,9],[133.07,-36.43,1.6,.34,null,null,null,.17,9],[27.2,20.15,1.6,.25,null,null,null,.2,9],[81.86,76.56,1.4,.19],[-110.9,-9.2,1.6,.25,367,null,null,.2,9],[-155.49,-94.14,1.6,.26,381,null,null,.25,.6],[-7.53,.64,.9,.3]];      // 5 dicembre 2026 (giro 3 ter): ottavo e nono valore, mezza profondità dell'arco lungo la via e mezza larghezza di ciò che copre la via (stradeIncroci in js/base.js); 9 = l'arco è largo quanto la via o più, e la via non si stringe. Claudio, Portogallo e Arcus Novus allargati a 16,6 m perché le fonti li dicono sopra la via («spanned», «over the via Lata»); Graziano non sta sulla via (la via 7 gli passa accanto a 9 m: prima vi si stringeva lo stesso) e resta com'era: la mezza larghezza del fornice (quarto valore, per carri e collaudo) segue i fornici nuovi      // Claudio, Portogallo, Arcus Novus, Gallieno (fornice di 7,30 dal 27 novembre 2026), Tito, Dolabella (Costantino tolto il 27 novembre 2026: la strada gli passa accanto, si veda l'arco), Valentiniano (ponte Aurelio), Graziano (ponte Elio); l'ultima, 27 novembre 2026 (sera), la via accanto all'arco di Tiberio: Platner e Ashby, Arcus Tiberii, «on the north side of the Sacra Via, which was made narrower at this point by having its curb bent toward the south»; di quanto, la fonte non lo dice (qui 3 m)
 /* 5 dicembre 2026 (giro A, riserva 625): la via 7 ora arriva al ponte Elio diritta sul suo asse e passa sotto l'arco di Graziano (src/roma/genera.mjs): l'arco stringe la via al suo
    fornice dal 381, con la via piena fino alle facce dei piloni (nono valore .6, mezza larghezza dell'arco); quel che dice la riga qui sopra su Graziano non vale più */
-RM.strozzature.push([16.125,-11.718,1.5,.22,null,null,null,.15,9],[5.085,-6.328,1,.27,null,null,null,.15,9]);      // 4 dicembre 2026 (giro 2): spostati col foro di Nerva      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
+RM.strozzature.push([16.194,-11.884,1.5,.22,null,null,null,.15,9],[5.331,-6.139,1,.27,null,null,null,.15,9]);      // 21 dicembre 2026 (giro dei Fori): spostati col foro di Nerva girato di 1,82 gradi (prima 16.125, -11.718 e 5.085, -6.328)      // 4 dicembre 2026 (giro 2): spostati col foro di Nerva      // 29 novembre 2026: i due archi verso il Foro a 11,5 m dall'asse (prima 7), la via nell'arco ovest      // 28 novembre 2026: l'Argileto nell'arco a est del tempio di Minerva (largo 5 m) e la via dal Foro nel fornice ovest del lato sud-ovest (6 m); foro di Nerva, più sopra
 RM.strozzature.push([133.7,208.03,1.6,.267,null,null,null,.22,.267]);      // 4 dicembre 2026 (riserva 484): l'Appia passa sotto l'arco di Druso, la campata dell'Antoniniano (js/mura.js, linea 4, tipo 'w'); prima vi passava larga 16 m e le due pile stavano sulla carreggiata. «The archway is 7.21 metres high, 5.34 wide and 5.61 deep» (Platner e Ashby, Arcus Drusi, in src/testi/topografia-fonti.md)
 RM.strozzature.push([-22,-37,3,.45,null,null,'via']);      // 4 dicembre 2026: il settimo valore 'via' dice al collaudo che qui la via si stringe da sé, senza un arco      // 28 novembre 2026: la via Lata comincia larga quanto il clivo Argentario (9 m) e arriva ai suoi 16 m in 30 m: prima i due nastri si toccavano sfalsati
 /* Le porte delle mura di Aureliano (28 novembre 2026): dove una strada taglia la cinta (prima in js/mura.js, che ora legge RM.portePosti), col nome antico e la mezza larghezza
@@ -8370,7 +8432,17 @@ if(perId.muroolitorio && perId.muroolitorio.g) RM.cliccabili=(RM.cliccabili||[])
     FC_FASE=k; var B=new RM.Costruttore(); o.fa(B); FC_FASE=3; var g=B.geometria();
     g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; });
   G.push(o.g.geometry);
-  RM.moduli.push(function(anno){ var q=G[anno<300?0:anno<410?1:anno<630?2:3]; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+  FC_TARDO=true; var B4=new RM.Costruttore(); o.fa(B4); FC_TARDO=false; var g4=B4.geometria();      // 21 dicembre 2026 (giro dei Fori): dall'810 la piazza e i portici senza lastre (anno nostro, all'inizio del IX secolo, detto in scheda)
+  g4=RM.togliFondiDoppi(g4,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g4.computeBoundingBox(); g4.computeBoundingSphere(); G.push(g4);
+  RM.moduli.push(function(anno){ var q=G[anno<300?0:anno<410?1:anno<630?2:anno<810?3:4]; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); })();
+/* I fori di Augusto e di Nerva senza pavimento (21 dicembre 2026, giro dei Fori; §5 di src/testi/dossier/pavimenti-fori.md): stessa maglia, due geometrie. Nerva: il lastricato scompare
+   nella prima metà del IX secolo (anno nostro 820); il rialzo di 50 cm del suolo va col giro delle case altomedievali. Augusto: spogliato in anni che le fonti non danno (anno nostro 800).
+   Il verde dei ruderi resta scelto sulla geometria di prima */
+(function(){ [['foronerva',820,function(v){ NE_TARDO=v; }],['foroaugusto',800,function(v){ AUG_TARDO=v; }]].forEach(function(t){ var o=perId[t[0]]; if(!o||!o.g) return;
+  var gU=o.g.geometry, gx=o.g.position.x, gy=o.g.position.y, gz=o.g.position.z, cr=Math.cos(o.ry), sr=Math.sin(o.ry);
+  t[2](true); var B=new RM.Costruttore(); o.fa(B); t[2](false); var g=B.geometria();
+  g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere();
+  RM.moduli.push(function(anno){ var q=anno>=t[1]?g:gU; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); }); })();
 /* Il capo nord-ovest del circo Flaminio negli anni tardi (20 dicembre 2026; calderari e porticoFilippo, più in alto). Stessa maglia, due geometrie: dal 700 dell'edificio dei Calderari
    resta il primo ordine dalla campata 4 alla 12, con pezzi di quello di sopra; a ovest pilastri rotti; del portico di Filippo il podio. L'anno è scelto da noi, detto nelle schede: nessuna fonte letta dice come e quando
    caddero. Il verde dei ruderi è scelto sulla geometria rotta (per questo il blocco sta prima del verde) */

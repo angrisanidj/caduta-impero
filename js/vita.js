@@ -403,8 +403,8 @@ RM.vaniScelti=function(){ if(!BC) preparaBanconi(); return soglieScelte; };     
    (i poveri e i pellegrini, che crescono mentre la città cala). anello: si sta solo nella corona esterna. mon: il luogo vive finché il monumento è «in uso».
    I quattro di prima (fidato) sono piazze lastricate senza ostacoli; per gli altri i posti si provano uno per uno (liberoQui, più sotto): niente figure dentro un edificio. */
 var LUOGHI=[
-  {id:'foro', x:-1.2,z:1.6,ax:5.5,az:2.2, n:240, fidato:true},                         // il Foro Romano (era già nel modello)
-  {id:'foroTraiano', x:-1.3,z:-27.8,ax:4.5,az:3.5, n:150, fidato:true},                // il foro di Traiano
+  {id:'foro', x:-1.26,z:1.57,ax:6.1,az:3.9, n:240, fidato:true, poli:[[0.86,0.37],[3.37,1.78],[4.31,2.57],[3.33,4.49],[2.99,5.13],[2.53,5.35],[1.45,4.83],[0.24,4.25],[-2.85,2.8],[-4.71,1.94],[-6.83,1.17],[-6.42,0.49],[-6.53,0.45],[-6.28,0],[-5.2,0.48],[-4.06,-1.94],[-3.86,-2.2],[-1.19,-0.77]]},      // il Foro Romano; 21 dicembre 2026 (giro dei Fori): solo dentro il contorno nuovo della piazza (FR_PIAZZA di js/monumenti.js portato sulla scena e ristretto del 3% verso il centro, dentro il gradino); prima l'ellisse x -1.2, z 1.6, 5.5 x 2.2
+  {id:'foroTraiano', x:-1.158,z:-27.917,ax:4.5,az:3.5, n:150, fidato:true},                // il foro di Traiano (21 dicembre 2026, giro dei Fori: segue l'origine nuova della voce, prima -1.3, -27.8)
   {id:'colosseo', x:57,z:26,ax:13.5,az:12, anello:.82, n:200, fidato:true},             // la spianata attorno al Colosseo
   {id:'pantheon', x:-70,z:-77,ax:4,az:3, n:80, fidato:true},                           // la piazza davanti al Pantheon
   {id:'caracalla', x:61.1,z:149.75,ax:18,az:18, anello:.4, n:70, mon:'caracalla', a:537},    // terme: i nobili «con circa cinquanta servi» (Ammiano XXVIII 4, 9); i ladri di vesti nelle terme (Digesto I 15, 3, 5); chiuse dal 537 (Procopio V 19, 27); centro della voce caracalla di js/monumenti.js (11 dicembre 2026: prima (59; 150))
@@ -480,6 +480,7 @@ function stessaRiva(x0,z0,x1,z1){ for(var t=0;t<=1;t+=.05) if(RM.distFiume(x0+(x
 function candidati(L){ var r=RM.casuale(L.seme), out=[], tent=0, S=Math.min(300,L.max+40);
   while(out.length<S && tent<S*25){ tent++; var a=r()*6.2832, q=L.anello?Math.sqrt(L.anello*L.anello+(1-L.anello*L.anello)*r()):Math.sqrt(r()), x=L.x+Math.cos(a)*q*L.ax, z=L.z+Math.sin(a)*q*L.az;
     if(L.porto){ var df=RM.distFiume(x,z); if(df<3.5||df>11 || !stessaRiva(L.x,L.z,x,z)) continue; }      // l'Emporio: la striscia fra la banchina e il portico, sulla riva sinistra
+    if(L.poli){ var p=L.poli, dP=false, i, j; for(i=0,j=p.length-1;i<p.length;j=i++){ if(((p[i][1]>z)!==(p[j][1]>z)) && x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) dP=!dP; } if(!dP) continue; }      // 21 dicembre 2026: un luogo col contorno (la piazza del Foro Romano) tiene solo i posti dentro
     out.push(x,z); }
   return out; }
 function provaLuoghi(anno,budget){

@@ -2214,3 +2214,17 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Non a posto: la Curia di Pompeo è un blocco liscio col tetto (1554); le colonne nel giardino di Pompeo non reggono nulla (1554); che davanti a Filippo ci fosse un colonnato e non un muro è discusso, e le altezze sono nostre (1555); dietro il muro di tufo c'è terra nuda (1556).
 - Sul telefono: muoversi dall'alto sopra il portico di Filippo: doveva andare meglio di stamattina (1537).
 - Non provati: telefono vero, Safari, Firefox, «massima», notte.
+
+## 256. Il giro dei Fori: pavimenti, verso, terra fra i fori, muro di Diocleziano (21 dicembre 2026; riserve 1558-1567, chiuse la 1552 e la 1553)
+
+- Nel 300, dall'alto sui fori imperiali: Augusto, Nerva, Traiano e la Pace sono girati di poco meno di 2 gradi e ora corrono paralleli a Cesare e alla Curia. Fra Cesare e Augusto e fra Augusto e Traiano non c'è più terra nuda: la piazza di Augusto è più lunga verso Traiano, e dietro l'esedra nord-ovest c'è una corte a portici con due aule (schema).
+- Il lato di Traiano verso Augusto non è più diritto: due tratti di muro che si incontrano a un vertice, coi portici dietro.
+- Da terra nella piazza del Foro Romano, nel 420: lastre di travertino disuguali, a pezze; tutt'attorno un gradino basso, salvo dove entra l'Argileto fra la Curia e la basilica Emilia. Dall'alto la piazza ha la forma dei resti, non più un rettangolo.
+- Da terra nel foro di Traiano: lastre di marmo bianco grandi, in file; a Cesare travertino in corsi regolari; a Nerva e ad Augusto marmo bianco. Da lontano le lastre spariscono e resta una distesa chiara.
+- Nel 300 davanti a Venere Genitrice: il muro di mattoni che chiude le colonne della fronte, con la porta in cima alla scala e un arco per parte verso i portici. Le colonne si vedono dentro la porta. Spessore, altezza e misure delle aperture sono nostre (scheda).
+- Nell'800 e nell'852: ad Augusto (dall'800), a Cesare (dall'810) e a Nerva (dall'820) il pavimento non c'è più ed è terra; Traiano resta lastricato. Il muro di Diocleziano è ancora in piedi.
+- Fra l'esedra di Traiano e i Mercati: una via lastricata (ipotesi nostra).
+- Cliccando sui fori: le schede dicono di che cosa sono i pavimenti, che cosa è schema e dove le fonti divergono.
+- Seconda mano (riserva 1568): la gente della piazza del Foro Romano sta solo sul lastricato; nell'800-852 il fondo dei fori spogliati è terra e calcinacci grigiastri, non più aranciata; sul telefono le lastre sono più semplici (niente pezze né vene), da guardare da terra nella piazza del Foro Romano; i templi disegnati con colonne anche sui fianchi (come quello del Divo Traiano) non hanno più due colonne nello stesso posto agli angoli: da vicino dovrebbero essere uguali a prima; le aule di testata dei Mercati hanno una cupola più bassa.
+- Non a posto: il travertino del Foro Romano a schermo resta color crema, non il grigio chiaro della fotografia (il colore di base è più grigio, ma luce e patina comuni lo coprono: 1568); marmo di Traiano e travertino ancora vicini di tinta; al PC dall'alto sopra i fori circa +0,15 ms (superfici nuove, 1568); i riquadri colorati dei portici di Cesare non ci sono (1561); il posto della Pace è provvisorio (1558); la colonna Traiana è a 1,8 m dal centro del cortile del modello (1558) (1563); nel collaudo due classi crescono per casi che il giro rende visibili e per i fori che si toccano (1565).
+- Non provati: telefono vero, Safari, Firefox, «massima».
