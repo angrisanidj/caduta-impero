@@ -1,6 +1,6 @@
 # Il terremoto dell'847 e il muro davanti a Venere Genitrice
 
-21 dicembre 2026, per il giro del 23. Ricerca 5 dell'assistente delle verifiche, in `src/prove/fonti-utente/foro-cesare-847-20261221/` (fuori dal repository). RILETTA da noi la sola p. 155 di Galadini e altri 2013; il resto vale come riferito dall'assistente.
+21 dicembre 2026, per il giro del 23. Ricerca 5 dell'assistente delle verifiche, in `src/prove/fonti-utente/foro-cesare-847-20261221/` (fuori dal repository). RILETTE da noi le pp. 154-155 di Galadini e altri 2013 e la fig. 3 di Galadini 2009 (p. 76); il resto vale come riferito dall'assistente.
 
 Fonte antica: il *Liber Pontificalis* registra il terremoto, senza danni né edifici. Studio di riferimento: Galadini, Ricci, Falcucci, Panzieri, *Bollettino di Archeologia on line* IV, 2013/2-3-4, pp. 139-162.
 
@@ -13,10 +13,10 @@ Fonte antica: il *Liber Pontificalis* registra il terremoto, senza danni né edi
 | Foro di Cesare, portico sud | colonne in posizione di crollo, senza data | alcune a terra, data incerta |
 | Venere Genitrice, fianco sud-ovest | tre colonne vicine cadute insieme verso il foro (Agamennone 1935); nessuna data | a terra verso il foro, data incerta |
 | Marte Ultore | crollo di colonne «di interesse», senza data | non legarlo all'847 |
-| basilica Emilia | le fonti divergono: Platner e Ashby danno l'847; Galadini non lo ritiene un crollo sismico sicuro | la scheda dica tutte e due |
+| basilica Emilia | le fonti divergono: Platner e Ashby danno l'847; Galadini non lo ritiene un crollo sismico sicuro | FATTO il 21: scheda corretta (Bartoli 1912, citato alla nota 78: tre strati, tre momenti; non nega l'847) |
 | Tempio della Pace | si veda `tempio-della-pace.md` | niente crollo dell'847 |
 | Venere e Roma | solo l'argomento di Santa Maria Nova, fondata fra le rovine da Leone IV; nessuno strato di crollo scavato | resta un'ipotesi, come già detto in scheda |
-| basilica di Massenzio | i detriti al suo piede verso la Pace vengono da degrado lento, non da un colpo solo (Galadini 2009, p. 75) | rivedere scheda e anno del crollo |
+| basilica di Massenzio | i detriti al suo piede verso la Pace vengono da degrado lento, non da un colpo solo (Galadini 2009, p. 75) | FATTO il 21: scheda corretta; l'anno resta 847, perché i detriti sono sul lato verso la Pace e non dicono nulla della navata sud |
 
 ## 2. Il muro di Diocleziano
 
