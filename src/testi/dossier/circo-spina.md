@@ -55,3 +55,4 @@ Da riprovare: base dei due obelischi e della fiaccola, scena `alzata357` (traino
 - Ciancio Rossetto 2002 e Ruggiero 2002, *Bullettino Comunale* 103, pp. 186-194, figg. 184 e 186: misure dai carotaggi del 1998. Solo localizzati: sono l'unica via alla larghezza vera.
 - Eulilli e Puzzilli, *Bullettino Comunale* 119: geofisica della spina.
 - Humphrey 1986, pp. 124-125 e 292-294; Marcattili 2009; Golvin 2001, pp. 41-54.
+- 21 dicembre, sera: ricerca chiusa senza le misure (nessuna copia aperta del *Bullettino* 103; dettagli alla riga SC3 di `src/testi/fonti-mancanti.md`). Si costruisce con gli 8 m del modello, detti in scheda come larghezza non nota.
