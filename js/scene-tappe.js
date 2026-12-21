@@ -3238,16 +3238,8 @@ var TOMBE=[      // [x, z, raggio, numero, dal anno, nome]
    - le coperture a cappuccina avevano il colmo di traverso (80 cm di colmo, 2,1 m di falda): ora il colmo corre lungo il corpo, 2,1 m, larghe 75 cm, alte 40 cm,
      su un piccolo rialzo di terra e con la fila di coppi scuri sul colmo; poi casse di mattoni chiuse da una lastra e, per i bambini, anfore spezzate coricate (Spera, p. 830);
    - le tombe del V e del primo VI secolo sono sparse, quelle più tarde in file, dentro aree delimitate (Andrews, pp. 674-676): qui in file dal 526;
-   - la chiazza di terra smossa è una maglia ad anelli che segue il terreno (RM.hSuolo), con il contorno morbido e irregolare; l'anello esterno prende il colore del suolo
-     lì sotto (i colori dei vertici di RM.suolo), così il bordo sfuma. Un gruppo più tardi nello stesso luogo stende la sua chiazza un poco più in alto.
    Misure, proporzioni fra i tipi e disposizione sono uno schema; la forma dei tipi viene da Spera. */
 var rT=RM.casuale(476), SEP=[50.25,36.55];      // dove si scava la fossa del 476 (più sotto)
-function coloreSuolo(cx,cz,R){      // i vertici del suolo vicini al gruppo, per sfumare il bordo
-  var g=RM.suolo&&RM.suolo.geometry, out=[]; if(!g||!g.attributes.color) return out;
-  var pos=g.attributes.position, col=g.attributes.color;
-  for(var i=0;i<pos.count;i++){ var x=pos.getX(i), z=pos.getZ(i); if(Math.abs(x-cx)<R && Math.abs(z-cz)<R) out.push([x,z,col.getX(i),col.getY(i),col.getZ(i)]); }
-  return out;
-}
 function triColori(B,p0,p1,p2,c0,c1,c2){ B.tri(p0,p1,p2,c0); var n=B.col.length; [c0,c1,c2].forEach(function(c,k){ B.col[n-9+k*3]=c.r; B.col[n-8+k*3]=c.g; B.col[n-7+k*3]=c.b; }); B.tip[B.tip.length-1]=B.tip[B.tip.length-2]=B.tip[B.tip.length-3]=2; }      // tipo 2: niente conci né crepe
 function tomba(B,x,y,z,ry,tipo){
   var coppi=P.coppi, scuri=RM.col(0x7a3a26), rialzo=RM.col(0x6a5a46), mattone=P.mattone, lastra=RM.col(0xb8b2a6);
@@ -3258,16 +3250,16 @@ function tomba(B,x,y,z,ry,tipo){
   });
 }
 var tombe=TOMBE.map(function(t,it){
-  var B=new RM.Costruttore(), hq=t[6]!=null?function(){ return t[6]; }:(RM.hSuolo||RM.h), smossa=RM.col(0x75644d), dopo=TOMBE.slice(0,it).some(function(u){ return u[0]===t[0]&&u[1]===t[1]; }), alza=dopo?.022:.012;      // t[6]: la quota fissa di un piano costruito (la terrazza della Vigna Barberini), dove il suolo disegnato sta sotto
-  /* la chiazza: 48 spicchi, anelli a 0, 35, 65, 85 e 100 per cento del raggio; contorno con tre ondulazioni lente */
-  var R=t[2]+.35, NS=48, AN=[0,.35,.65,.85,1], f1=rT()*6.28, f2=rT()*6.28, f3=rT()*6.28, vic=t[6]!=null?[]:coloreSuolo(t[0],t[1],R*1.3+1.5);      // su un piano costruito il bordo non prende il colore del suolo che sta sotto
+  var B=new RM.Costruttore(), hq=t[6]!=null?function(){ return t[6]; }:(RM.hSuolo||RM.h), smossa=RM.col(0x6b5b48), bruna=RM.col(0x54483a), rM=RM.casuale(4760+it), dopo=TOMBE.slice(0,it).some(function(u){ return u[0]===t[0]&&u[1]===t[1]; }), alza=dopo?.022:.012;      // t[6]: la quota fissa di un piano costruito (la terrazza della Vigna Barberini), dove il suolo disegnato sta sotto
+  /* il contorno del gruppo, con tre ondulazioni lente */
+  var R=t[2]+.35, f1=rT()*6.28, f2=rT()*6.28, f3=rT()*6.28;
   function bordo(a){ return R*(1+.12*Math.sin(2*a+f1)+.08*Math.sin(3*a+f2)+.05*Math.sin(5*a+f3)); }
-  function suolo(x,z){ if(!vic.length) return smossa; var m=1e9, c=null; vic.forEach(function(v){ var d=(v[0]-x)*(v[0]-x)+(v[1]-z)*(v[1]-z); if(d<m){ m=d; c=v; } }); return new THREE.Color(c[2],c[3],c[4]); }
-  var G=[]; for(var r=0;r<AN.length;r++){ var riga=[]; for(var j=0;j<NS;j++){ var a=j/NS*6.283, rr=bordo(a)*AN[r], x=t[0]+Math.cos(a)*rr, z=t[1]+Math.sin(a)*rr, c;
-      if(r<3) c=smossa; else if(r===3) c=smossa.clone().lerp(suolo(x,z),.35); else c=suolo(x,z);
-      riga.push({p:[x,hq(x,z)+(r<4?alza:alza*.3),z],c:c}); } G.push(riga); }
-  for(r=0;r<AN.length-1;r++) for(j=0;j<NS;j++){ var A0=G[r][j], A1=G[r][(j+1)%NS], B0=G[r+1][j], B1=G[r+1][(j+1)%NS];
-    if(r===0) triColori(B,A0.p,B1.p,B0.p,A0.c,B1.c,B0.c); else { triColori(B,A0.p,B1.p,B0.p,A0.c,B1.c,B0.c); triColori(B,A0.p,A1.p,B1.p,A0.c,A1.c,B1.c); } }
+  /* 21 dicembre 2026 (l'utente: dall'alto «sembra una buca di sabbia», e poi: «Forse il terreno smosso per le tombe ha senso però»): ogni tomba ha il suo tumulo di terra scura, e sotto il gruppo
+     la terra smossa è un velo che sfuma nel suolo (terraSmossa, più sotto), senza orlo né tinta chiara */
+  function tumulo(x,z,ry){ var y=hq(x,z)+alza, ca=Math.cos(ry), sa=Math.sin(ry), n=9, orlo=[], colmo=[], q;
+    function pt(u,w,h){ return [x+u*ca+w*sa,y+h,z-u*sa+w*ca]; }
+    for(q=0;q<n;q++){ var a=q/n*6.283, m=.88+.24*rM(); orlo.push(pt(Math.cos(a)*.18*m,Math.sin(a)*.085*m,-.03)); colmo.push(pt(Math.cos(a)*.115*m,Math.sin(a)*.05*m,.016+.008*rM())); }
+    var cen=pt(0,0,.024); for(q=0;q<n;q++){ var p=(q+1)%n; triColori(B,orlo[q],orlo[p],colmo[q],bruna,bruna,smossa); triColori(B,colmo[q],orlo[p],colmo[p],smossa,bruna,smossa); triColori(B,colmo[q],colmo[p],cen,smossa,smossa,smossa); } }
   /* le tombe: sparse fino al 525, poi in file parallele; quasi tutte nello stesso verso */
   var inFila=t[4]>=526, k=0, tent=0, ry0=rT()*Math.PI, posti=[];
   while(k<t[3] && tent<t[3]*30){ tent++;
@@ -3277,9 +3269,21 @@ var tombe=TOMBE.map(function(t,it){
     else { var aa=rT()*6.283, rr2=Math.sqrt(rT())*t[2]*.8; x=t[0]+Math.cos(aa)*rr2; z=t[1]+Math.sin(aa)*rr2; ry=ry0+(rT()-.5)*.5; }
     if(Math.hypot(x-t[0],z-t[1])>bordo(Math.atan2(z-t[1],x-t[0]))*.8) continue;
     if(posti.some(function(q){ return Math.hypot(q[0]-x,q[1]-z)<.2; }) || Math.hypot(x-SEP[0],z-SEP[1])<.42) continue;      // lascia libero il posto della sepoltura del 476
-    posti.push([x,z]); var u=rT(); tomba(B,x,hq(x,z)+alza,z,ry,u<.6?0:u<.85?1:2); k++; }
-  var g=B.maglia(RM.matPietra()); g.visible=false; g.receiveShadow=true; RM.scene.add(g); return {g:g, da:t[4]};
+    posti.push([x,z]); var u=rT(); tumulo(x,z,ry); tomba(B,x,hq(x,z)+alza+.012,z,ry,u<.6?0:u<.85?1:2); k++; }
+  var g=B.maglia(RM.matPietra()); g.visible=false; g.receiveShadow=true; RM.scene.add(g);
+  return {g:g, da:t[4], velo:dopo||t[4]>=526&&t[6]!=null?null:{t:t,hq:hq,bordo:bordo}, posti:posti};
 });
+/* La terra smossa: una maglia sola per tutti i gruppi, in ordine d'anno (se ne disegna la parte già nata), coi vertici trasparenti verso l'orlo. L'orlo è mosso, e la tinta è terra scura a chiazze */
+var terraSmossa=(function(){
+  var rs=RM.casuale(8476), pos=[], col=[], nor=[], tagli=[], N=40, AN=[0,.3,.6,.82,1], AL=[.8,.78,.62,.3,0], A=RM.col(0x74685a), D=RM.col(0x61564a), c=new THREE.Color();
+  tombe.filter(function(o){ return o.velo; }).sort(function(a,b){ return a.da-b.da; }).forEach(function(o){ var t=o.velo.t, G=[], i, j, k, f=rs()*6.28;
+    for(i=0;i<AN.length;i++){ G.push([]); for(j=0;j<N;j++){ var a=j/N*6.283, rr=o.velo.bordo(a)*1.05*AN[i]*(1+.1*Math.sin(7*a+f)*AN[i]+.12*(rs()-.5)*AN[i]), x=t[0]+Math.cos(a)*rr, z=t[1]+Math.sin(a)*rr; c.copy(A).lerp(D,i?rs()*.8:.4); G[i].push([x,o.velo.hq(x,z)+.011,z,c.r,c.g,c.b,AL[i]*(i===0||i===4?1:.8+.3*rs())]); } }
+    for(i=0;i<AN.length-1;i++) for(j=0;j<N;j++){ k=(j+1)%N; [G[i][j],G[i+1][k],G[i+1][j],G[i][j],G[i][k],G[i+1][k]].forEach(function(v){ pos.push(v[0],v[1],v[2]); col.push(v[3],v[4],v[5],v[6]); nor.push(0,1,0); }); }
+    tagli.push([o.da,pos.length/3]); });
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,4));
+  var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); m.receiveShadow=true; m.visible=false; m.raycast=function(){}; RM.scene.add(m);
+  return function(anno){ var n=0; tagli.forEach(function(q){ if(anno>=q[0]) n=q[1]; }); m.visible=n>0; g.setDrawRange(0,n); };
+})();
 /* 476: una sepoltura in corso nella valle del Colosseo (l'utente: «magari una fossa aperta con due persone»): la fossa scura, la terra ammucchiata accanto, il morto avvolto
    nel lenzuolo e due uomini, uno con la pala. Solo nell'anno della tappa; è uno schema: le fonti dicono che si seppelliva lì, non come. */
 var sepoltura476=pigraV('sepoltura476',475.6,477,function(){      // dall'11 dicembre 2026, notte: costruita quando serve (pigraV)
@@ -3351,7 +3355,7 @@ var modScena=function(anno){
   [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(!s.fatta){ s.acceso=false; return; } if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
   if(interno800 && !carlo800.acceso){ interno800.mostra(false); interno800.taglio(0); meno800=null; breve(null); }      // fuori dall'800 San Pietro torna intera (e la didascalia torna intera)
   macchie756(RM.sfuma(755.6,756,anno)*(1-RM.sfuma(757,760,anno)));
-  tombe.forEach(function(s){ s.g.visible=anno>=s.da; });
+  tombe.forEach(function(s){ s.g.visible=anno>=s.da; }); terraSmossa(anno);
   if(!(anno>=409.6&&anno<411)) giornoDiNuovo();      // la notte del 410 non resta accesa nelle altre tappe
   var inv=carlo800.acceso?1:0; inverno800(inv); if(inv) notte(.1);      // 800: la luce d'inverno, un poco più fredda (giornoDiNuovo la toglie nelle altre tappe)
   if(giochi) giochi.aggiorna(anno);      // RM.senzaGiochi=true li spegne (per le prove di peso)

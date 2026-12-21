@@ -1064,3 +1064,8 @@ L'utente: «un passaggio generale di Designer per la home… Rivedrei anche l'im
 Rifiniture: pastiglie «L'Impero» e «Roma in 3D» col fondo scuro; paragrafi di «Perché cadde l'Occidente?» larghi al più 38em (erano circa 150 lettere per riga); nota staccata dal grafico delle tesi; sul telefono «La trasformazione» intera (`--col` 110 px).
 DIFETTO CORRETTO: dietro il velo di caricamento, col titolo «235», i riquadri davano i valori del 550 (0%, 70.000 abitanti, 180 monumenti), perché l'apertura parte dal 550 e aspetta il riavvolgimento; ora `annoDetto()` in `js/pagina.js` dà la tappa scritta (100%, 900.000, 155). La scena non cambia.
 REGOLA: dopo un cambio grosso della città si rifanno testata e anteprima dei link.
+
+## 21 dicembre 2026, sera: valle del Colosseo nel 476, acquedotti da lontano
+
+Quattro correzioni chieste dall'utente su una cattura e un video (riserve 1593-1597, scheda 266): macerie a blocchi (`MACERIE_F`), cespugli del tempio di Claudio, terra delle tombe (`terraSmossa`), velo negli archi degli acquedotti (`veli` in `js/mura.js`). Collaudo senza classi peggiorate, case 2.416, `FILI` identica, tempi nel modo telefono pari entro il rumore. Testata e anteprima dei link rifatte.
+LEZIONI: il velo a metà spessore non toglieva il tremolio, perché le pile sporgono: va a filo della faccia che guarda la camera. Il tremolio si misura accendendo e spegnendo il velo a camera ferma (`src/prove/ghome/trem.mjs`), non fra due aperture della pagina. Chi tocca la geometria di un monumento ricalcola le DUE firme delle case a filo (`src/prove/gpietra/sonda2.mjs`, `Q=alta` e `Q=telefono`, `FRONTI=1`).

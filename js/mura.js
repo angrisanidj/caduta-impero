@@ -812,12 +812,30 @@ var acque=(function(){
   RM.cliccabili=(RM.cliccabili||[]).concat([{maglia:arcate,id:quale},{maglia:spente,id:quale},{maglia:pile,id:quale},{maglia:monconi,id:quale},{maglia:muri,id:quale},{maglia:pezzi,id:function(c){      // l'arco di Claudio (porta Maggiore) e quello di Augusto (porta Tiburtina) aprono la scheda della porta (28 novembre 2026)
     var p=c.point, q=(RM.porte||[]).filter(function(o){ return (o.id==='portaprenestina'||o.id==='portatiburtina')&&Math.hypot(p.x-o.x,p.z-o.z)<2.2; })[0]; return q?q.id:'acquedotti'; }}]);
   for(k=0;k<N;k++){ monconi.setColorAt(k,BIANCO); muri.setColorAt(k,BIANCO); }                                // le maglie condividono il materiale: tutte devono avere il colore per istanza
+  /* 21 dicembre 2026 (l'utente, con un video dal PC: «Riesci ad evitare questo effetto sugli acquedotti?»): da lontano una luce di 5-8 m vale pochi pixel, e muovendo la vista le arcate si
+     sbriciolavano in puntini che cambiano. Un velo color pietra chiude ogni luce a filo della faccia che guarda la camera (a metà spessore le pile sporgevano e il tremolio restava): è trasparente (e non si disegna) finché la luce è larga almeno 5 pixel, quasi pieno sotto i 2,2; riempiendosi schiarisce verso il colore delle pile, così non resta un disegno a righe.
+     Le matrici sono quelle delle arcate e delle pile, condivise: segue da sé crolli e riparazioni. Non fa ombra. ?velo=no lo spegne */
+  var veli=[];
+  if(!/[?&]velo=no/.test(location.search)) (function(){
+    var uPx={value:800}, fa=[], fp=[-r,0,0, r,0,0, r,1,0, -r,0,0, r,1,0, -r,1,0], q;
+    for(q=0;q<3;q++) fa.push(0,0,0, r*Math.cos(PI*q/3),r*Math.sin(PI*q/3),0, r*Math.cos(PI*(q+1)/3),r*Math.sin(PI*(q+1)/3),0);
+    function geo(v){ var g=new THREE.BufferGeometry(), n=[]; for(var i=0;i<v.length;i+=3) n.push(0,0,1); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3)); return g; }      // una faccia sola: lo shader la porta sul lato che guarda la camera (meno triangoli)
+    var m=new THREE.MeshLambertMaterial({color:0x7c6e5a,transparent:true,side:THREE.DoubleSide});
+    m.onBeforeCompile=function(sh){ sh.uniforms.uPxVelo=uPx;
+      sh.vertexShader='uniform float uPxVelo; varying float vVelo;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.z=dot(instanceMatrix[2].xyz,cameraPosition-instanceMatrix[3].xyz)>0.0?0.5:-0.5;').replace('#include <project_vertex>','#include <project_vertex>\n { vec4 cV=modelViewMatrix*instanceMatrix*vec4(0.0,0.0,0.0,1.0); float pV=length(instanceMatrix[0].xyz)*'+(2*r).toFixed(4)+'*projectionMatrix[1][1]*uPxVelo*0.5/max(0.01,-cV.z); vVelo=1.0-smoothstep(2.2,5.0,pV); if(vVelo<0.02) gl_Position=vec4(2.0,2.0,2.0,1.0); }');
+      sh.fragmentShader='varying float vVelo;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n gl_FragColor.rgb*=0.8+0.4*vVelo*vVelo*vVelo*vVelo; gl_FragColor.a*=vVelo*0.93;'); };
+    m.customProgramCacheKey=function(){ return 'velo-arcate'; };
+    [[geo(fa),arcate],[geo(fp),pile],[geo(fa),spente]].forEach(function(c){ var v=new THREE.InstancedMesh(c[0],m,1); v.instanceMatrix=c[1].instanceMatrix; v.count=c[1].count; v.castShadow=v.receiveShadow=false; v.frustumCulled=false; v.raycast=function(){}; RM.scene.add(v); veli.push(v); });
+    RM.veliAcque=veli;      // per le prove: accenderli e spegnerli a camera ferma
+    (RM.frame=RM.frame||[]).push(function(){ uPx.value=RM.altoDisegno?RM.altoDisegno():800; });
+  })();
   function zero(maglia,j){ d.scale.set(0,0,0); d.updateMatrix(); maglia.setMatrixAt(j,d.matrix); }
   function vicino(i,j){ return j>=0&&j<el.length&&el[j].li===el[i].li&&Math.abs(el[j].ord-el[i].ord)===1; }
   return function(anno){
     var passo=Math.round(anno*4); if(passo===ultimo) return; ultimo=passo;
     var o0=d.rotation.order;      // l'ordine delle rotazioni di prima, rimesso dopo le pile capovolte della linea 0
     ATTICI_CADUTI.forEach(function(o){ o.m.visible=anno<o.fino; });
+    if(veli[2]) veli[2].visible=el.some(function(e){ return anno>=(e.perso?537:9999)||anno>=(e.spentaDa||9999); });      // le arcate senza canale: il loro velo solo quando ce ne sono
     var st=el.map(function(e){
       var riparato=e.ripara<9999, perIncuria=e.cede<9999&&!(riparato&&e.cede<e.ripara);        // un crollo precedente alla riparazione viene rimesso su con quella
       var giuTaglio=anno>=e.taglio&&!(anno>=e.ripara), giuIncuria=anno>=e.cede&&(perIncuria||anno<e.ripara), caduto=giuTaglio||giuIncuria||anno>=e.rotto756;

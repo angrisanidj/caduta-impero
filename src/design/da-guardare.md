@@ -2307,3 +2307,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Mentre la città si carica, i riquadri a destra devono dire già 100%, 900.000 e 41, non 0% e 70.000.
 - Incollare il link in una chat: l'anteprima è nuova (WhatsApp e gli altri possono tenere la vecchia per qualche giorno).
 - NON PROVATI: telefono vero, Safari, Firefox.
+
+## Scheda 266 (21 dicembre 2026): valle del Colosseo nel 476 e acquedotti da lontano
+
+- 476, davanti all'arco di Costantino: le macerie della casa crollata si leggono come mattoni e non più come massi?
+- Tempio di Claudio: cespugli bassi e irregolari al posto delle palline.
+- Tombe fra arco e Colosseo: terra scura smossa che sfuma, un tumulo per tomba.
+- 235, qualità «massima» sul PC, vista larga su porta Maggiore come nel video: muovendo la scena gli archi non devono più sbriciolarsi in puntini. Da vicino gli archi restano aperti.
+- NON PROVATI: telefono vero, Safari, Firefox, notte, «massima» in movimento.

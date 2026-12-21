@@ -6183,10 +6183,12 @@ var M=[
     [-1,1].forEach(function(q){ [2.2,3.4,4.6,5.8,7,8.2].forEach(function(dx){ B.scatola(.14,.12,6,q*dx,.93,3.6,P.chioma).scatola(.14,.12,6,q*dx,.93,-3.6,P.chioma); }); });      // le file a nord e a sud del tempio, ogni fila in due pezzi ai lati del sentiero nord-sud
  }},
  {id:'tempioclaudiomacchie', x:64.72,z:50.57, ry:-1.21, come:'tempioclaudio', fa:function(B){
-    var r=RM.casuale(441);
-    function macchia(x0,z0,lx,lz){ var n=4+Math.floor(r()*3); for(var j=0;j<n;j++){ var t=(j+.5)/n+(r()-.5)*.25, rr=.12+.14*r();      // lungo la vecchia siepe, a ciuffi di misura diversa, con dei vuoti
-      if(r()<.2) continue; var px=x0+(t-.5)*lx+(r()-.5)*.12, pz=z0+(t-.5)*lz+(r()-.5)*.12, pc=r()<.5?P.chioma:P.chioma2, sx=1+.5*r(), sy=.7+.4*r(), sz=1+.5*r();
-      palla(B,rr,px,.935+rr*sy,pz,pc,sx,sy,sz,6); } }      // il fondo della macchia poggia 5 mm sopra il prato (se affonda, tocca il piano di sotto del giardino: facce alla stessa quota nel collaudo)
+    /* 21 dicembre 2026 (l'utente: «palline verdi»): siepi lasciate a sé, non più sfere uguali. Ogni ciuffo sono due gobbe basse, girate e schiacciate a caso, in quattro verdi
+       spenti e uno secco; vuoti e addensamenti lungo la vecchia fila. Tutto a schema */
+    var r=RM.casuale(441), VERDI=[0x4f662e,0x5c7036,0x687440,0x465a2c,0x857f50].map(RM.col);
+    function gobba(x,z,rr,h,col,n){ var n0=B.tip.length, g=new THREE.SphereGeometry(1,n||5,n?4:3,0,Math.PI*2,0,Math.PI*.78); g.scale(rr*(.8+.7*r()),h,rr*(.8+.7*r())).rotateY(r()*6.28).translate(x,.935+h*.77,z); B.geo(g,col); for(;n0<B.tip.length;n0++) B.tip[n0]=2; }
+    function macchia(x0,z0,lx,lz){ var fitto=r(); for(var t=r()*.08;t<1;t+=.06+.13*r()*(1.4-fitto)){ if(r()<.22) continue;
+      var x=x0+(t-.5)*lx+(r()-.5)*.3, z=z0+(t-.5)*lz, rr=.07+.13*r()*r()+.03*fitto, c=VERDI[Math.floor(r()*5)]; gobba(x,z,rr,rr*(.45+.4*r()),c,7); var an=r()*6.28, ds=rr*1.75; gobba(x+Math.cos(an)*ds,z+Math.sin(an)*ds,rr*.65,rr*(.3+.35*r()),VERDI[Math.floor(r()*5)]); } }      // senza fondo: sotto non c'è faccia che possa coincidere col prato ; la seconda gobba sta accanto alla prima e non dentro (facce.monumenti nel collaudo)
     [-1,1].forEach(function(q){ [2.2,3.4,4.6,5.8,7,8.2].forEach(function(dx){ macchia(q*dx,3.6,0,6); macchia(q*dx,-3.6,0,6); }); });
  }},
  /* Arco di Dolabella e Silano (10 d.C.), in travertino, poi sotto gli archi neroniani dell'acqua Claudia (Platner e Ashby, arcus). Contorno e orientamento: OpenStreetMap, way 135618677.

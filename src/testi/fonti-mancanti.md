@@ -240,3 +240,8 @@ SCENE (21 dicembre 2026, rimandi portati dall'utente, letti da un altro assisten
 | SC1 | Buonfiglio 2018 | LETTO il 21 dicembre (sezione 1.3 bis di `src/testi/dossier/scene-21.md`): Costanzo al mezzo della pista, Augusto al centro della spina 30 m più a est; spina 370-375 m |
 | SC2 | Beste e Rea 2022, fig. 5 | GUARDATA il 21 dicembre (sezione 1.3 ter di `src/testi/dossier/scene-21.md`): due ingressi sull asse maggiore, quattro portae posticiae vicine, due varchi incerti sotto i palchi |
 | SC3 | Ciancio Rossetto 2002 e Ruggiero 2002, *Bullettino Comunale* 103, pp. 186-194, figg. 184 e 186 | SOLO LOCALIZZATI (21 dicembre): larghezza e fondazione della spina del Circo Massimo dai carotaggi del 1998; il fascicolo è `src/testi/dossier/circo-spina.md`. Da cercare in biblioteca o su JSTOR |
+
+COLOSSO E VALLE DEL COLOSSEO (21 dicembre 2026, cercati e non letti):
+| CO1 | Fine del Colosso | Ensoli 2000, «I colossi di bronzo a Roma in età tardoantica», in *Aurea Roma*, circa pp. 66-90; Ensoli 2007, *Neronia VII*, pp. 406-427; Albertson 2001, *Memoirs of the American Academy in Rome*; Lega 1989-90. Letta solo la voce di Wikipedia: ultima menzione certa nel 354; fine nel sacco del 410 o in un terremoto del V secolo, come ipotesi |
+| CO2 | Suolo della piazza oltre l'anello di travertino, e sua quota nel V-VI secolo | Panella sulla Meta Sudans e la valle; Rea 2002; Zeggio. Lette le pagine del Parco archeologico (colosseo.it, restauro della pavimentazione e ambulacri meridionali): confermano i blocchi di travertino, non dicono altro |
+| CO3 | Colore e aspetto della terra delle sepolture del V-VI secolo nella valle | nessun rimando trovato |
