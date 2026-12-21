@@ -19,8 +19,14 @@ function funeMulino(B,a,b,r,col){      // una fune da a a b, un poco lenta: due 
   [[a,m],[m,b]].forEach(function(s){ var p=new THREE.Vector3(s[0][0],s[0][1],s[0][2]), q=new THREE.Vector3(s[1][0],s[1][1],s[1][2]), d=q.clone().sub(p), l=d.length(); if(l<1e-4) return;
     var g=new THREE.CylinderGeometry(r,r,l,4); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())));
     g.translate((p.x+q.x)/2,(p.y+q.y)/2,(p.z+q.z)/2); B.geo(g,col); }); }
-var TINTA={ uso:new THREE.Color(1,1,1), chiuso:RM.col(0xb5ad9e), abbandonato:RM.col(0xb2ae98), spogliato:RM.col(0x8c7e70), bruciato:RM.col(0x6f655c), crollato:RM.col(0xa69d90), cava:RM.col(0xa39584), assente:new THREE.Color(1,1,1) };
+/* La tinta dello stato moltiplica il colore di tutto il monumento. 21 dicembre 2026 (giro della pietra): erano beige oliva (abbandonato b2ae98, spogliato 8c7e70…) e da sole davano al travertino
+   e al marmo dell'800 una ventina di unità di croma (Marcello giallo ocra, Colosseo arancio) e toglievano ai mattoni metà della luce; ora grigi quasi neutri e più chiari, nello stesso ordine:
+   il tempo lo raccontano patina, verde, crepe e intonaco caduto, non un filtro giallo. Misure in src/prove/gpietra/diagnosi.md. */
+var TINTA=RM.pietraPrima
+  ?{ uso:new THREE.Color(1,1,1), chiuso:RM.col(0xb5ad9e), abbandonato:RM.col(0xb2ae98), spogliato:RM.col(0x8c7e70), bruciato:RM.col(0x6f655c), crollato:RM.col(0xa69d90), cava:RM.col(0xa39584), assente:new THREE.Color(1,1,1) }
+  :{ uso:new THREE.Color(1,1,1), chiuso:RM.col(0xd6d5d3), abbandonato:RM.col(0xd4d4d3), spogliato:RM.col(0xc5c5c5), bruciato:RM.col(0x8a8683), crollato:RM.col(0xcacaca), cava:RM.col(0xc8c8c7), assente:new THREE.Color(1,1,1) };
 
+var TRAV_C=RM.pietraPrima?P.marmo:P.travertino.clone().multiplyScalar(1.15);      // 21 dicembre 2026: le cornici esterne del Colosseo e dei teatri di travertino erano color marmo; col marmo ora distinto dal travertino si vedeva una facciata in due pietre. Travertino appena più chiaro, perché l'aggetto si legga
 /* ---------- elementi ricorrenti ---------- */
 function arcato(B,w,h,d,x,y,z,col,livelli,n){            // corpo con file di arcate sui lati lunghi
   B.scatola(w,h,d,x,y,z,col);
@@ -551,11 +557,11 @@ function teatro(B,r,h,tre){                              // cavea a semicerchio 
    o.aule [larghezza, profondità]: le aule absidate ai capi della scena (Marcello); o.tettoia: il tetto sporgente sopra il palco (Pompeo); o.porticato: colonne davanti al retro della scena.
    Altezze degli archi, numero dei sedili e delle colonne della scena sono uno schema dove la fonte non li dà: lo dicono le schede. */
 function teatroVero(B,o){
-  var r=o.r, n=o.archi, col=o.col||P.travertino, sem=o.semi||col, sed=o.sedili||P.tufo, H=o.ordini, top=o.attico?o.attico[1]:H[H.length-1][1], k;
+  var r=o.r, n=o.archi, col=o.col||P.travertino, cor=col===P.travertino?TRAV_C:P.marmo, sem=o.semi||col, sed=o.sedili||P.tufo, H=o.ordini, top=o.attico?o.attico[1]:H[H.length-1][1], k;
   var e=RM.ellisse(r,r,n,0,PI), ri=r-.55, w=RM.ellisse(ri,ri,n,0,PI), passo=PI*r/n, ro=o.rorc||r*.25, hc=(o.caveaFino||top)-.12, NS=28;      // o.caveaFino (Pompeo, 12 dicembre 2026): la cima della cavea sotto un attico più alto; gli altri teatri come prima
   function an(q){ return RM.ellisse(q,q,NS,0,PI); }
   for(k=0;k<n;k++) H.forEach(function(q){ campata(B,e[k],e[k+1],q[0],q[1],passo*.58,q[2],.24,col); });                                  // la facciata: arcate aperte
-  H.forEach(function(q,l){ var c=RM.ellisse(r+.07,r+.07,n,0,PI); B.striscia(c,q[1]-.09,c,q[1],P.marmo,false).striscia(e,q[1]-.09,c,q[1]-.09,P.marmo,false);      // cornice in cima a ogni ordine
+  H.forEach(function(q,l){ var c=RM.ellisse(r+.07,r+.07,n,0,PI); B.striscia(c,q[1]-.09,c,q[1],cor,false).striscia(e,q[1]-.09,c,q[1]-.09,cor,false);    // cornice in cima a ogni ordine
     var yq=q[1]-(o.summa&&l===H.length-1?.0035:0); B.striscia(w,yq,e,yq,col,false);                                                       // yq: a Pompeo l'ultimo piano sta 3,5 cm sotto la cima del podio del tempio di Venere, che gli sta sopra alla stessa quota (collaudo, facce.monumenti); il piano dell'ambulacro, che si vede dagli archi (14 dicembre 2026, riserva 1315: dall'anello interno all'esterno, se no guarda in giù ed è sempre in ombra; così anche la cima dell'attico e l'orchestra qui sotto)
     var sc=Array.isArray(sem)?sem[l]:sem;
     e.forEach(function(p){ var ang=Math.atan2(p[0],p[1]), hh=q[1]-q[0]-.12;                                                               // semicolonne fra gli archi
@@ -563,7 +569,7 @@ function teatroVero(B,o){
   if(o.attico){ var a0=o.attico[0], a1=o.attico[1];                                                                                       // l'attico: muro pieno, lesene, cornicione
     B.striscia(e,a0,e,a1,col,false).striscia(w,a1,e,a1,col,false);
     var lp=o.atticoLesene||2; e.forEach(function(p,q){ if(q%lp===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });      // lp (Pompeo): 1, una lesena sopra ogni pilastro; Marcello una ogni due, come prima
-    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,P.marmo,false);
+    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,cor,false);
     if(o.atticoFin) B.fornici(e,o.atticoFin[0],o.atticoFin[1],o.atticoFin[2],2,false,true); }      // o.atticoFin [quota, altezza, larghezza]: finestrelle quadre a campate alterne (Pompeo)
   if(o.summa) summaCavea(B,o,w,ri,top,col); else B.striscia(w,0,w,top,col,false);                                                          // il muro di fondo dell'ambulacro, e con o.summa (Pompeo, teatri passo 7) il portico in summa cavea sopra le file
   for(k=0;k<14;k++){ var ra=ro+(ri-ro)*k/14, rb=ro+(ri-ro)*(k+1)/14, ya=.3+(hc-.3)*k/14, yb=.3+(hc-.3)*(k+1)/14;                         // la cavea, a gradini
@@ -4020,7 +4026,7 @@ var M=[
     function an(rx,quanti){ return RM.ellisse(rx,rx-1.6,quanti||nc); }
     /* facciata: tre ordini di arcate aperte, cornici, attico */
     for(k=0;k<n;k++) PIANI.forEach(function(q){ campata(B,e[k],e[(k+1)%n],q[0],q[1],.42,q[2],.24,P.travertino); });
-    [1.28,2.48,3.7].forEach(function(y){ var c=RM.ellisse(9.5,7.9,n); B.striscia(c,y,c,y+.12,P.marmo).striscia(e,y+.12,c,y+.12,P.marmo).striscia(e,y,c,y,P.marmo); });      // cornici, con il loro aggetto
+    [1.28,2.48,3.7].forEach(function(y){ var c=RM.ellisse(9.5,7.9,n); B.striscia(c,y,c,y+.12,TRAV_C).striscia(e,y+.12,c,y+.12,TRAV_C).striscia(e,y,c,y,TRAV_C); });      // cornici, con il loro aggetto
     /* 3 dicembre 2026, il lastricato attorno all'anfiteatro (letto lo stesso giorno nella voce Amphitheatrum Flavium): l'edificio «stands upon a stylobate, which is raised two steps
        above a pavement of travertine. This pavement is 17.5 metres wide», e il suo orlo esterno «is marked by a row of stone cippi». Prima non c'era: la Labicana e la via verso il
        Laterano finivano sul prato. Ora finiscono sull'orlo del lastricato (src/roma/genera.mjs, campo testa). Numero dei cippi e quota sono schema; quando fu spogliato non si sa */
@@ -4032,7 +4038,7 @@ var M=[
         B.quad(d,c,b,a,P.travertino); due(a,b,[b[0],b[1]-.4,b[2]],[a[0],a[1]-.4,a[2]]); if(c[1]<.06||d[1]<.06) due(d,c,[c[0],.06,c[2]],[d[0],.06,d[2]]); }
       for(k=0;k<n;k+=2) B.scatola(.05,.27,.05,cp[k][0],g(cp[k][0],cp[k][1])-.07,cp[k][1],P.travertino); })();
     B.striscia(e,3.82,e,4.85,P.travertino).striscia(i,4.85,e,4.85,P.travertino).striscia(i,4.85,i,3.75,P.travertino).fornici(e,4.02,.34,.26,2,true,true);                     // l'attico e le sue finestre, una ogni due riquadri
-    { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,P.marmo).striscia(e,4.87,c2,4.87,P.marmo); }                                                                // il cornicione
+    { var c2=RM.ellisse(9.52,7.92,n); B.striscia(c2,4.78,c2,4.87,TRAV_C).striscia(e,4.87,c2,4.87,TRAV_C); }                                                              // il cornicione
     e.forEach(function(p,q){ var ang=Math.atan2(p[0],p[1]);
       PIANI.forEach(function(l){ B.dentro(p[0]*1.004,l[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.05,.056,l[1]-l[0]-.1,5,1,true,-Math.PI/2,Math.PI).translate(0,(l[1]-l[0]-.1)/2,0),P.travertino).scatola(.15,.1,.09,0,l[1]-l[0]-.1,.02,P.travertino); }); });      // semicolonne
       B.scatola(.09,1.03,.07,p[0]*1.008,3.82,p[1]*1.008,P.travertino,ang);                                                                                                  // lesene dell'attico
@@ -4045,7 +4051,7 @@ var M=[
     var w=RM.ellisse(8.7,7.2,n), wc=RM.ellisse(8.74,7.24,n);
     [1.3,2.5,3.72].forEach(function(y){ B.striscia(e,y,w,y,P.travertino); });
     B.striscia(w,0,w,3.72,P.travertino).fornici(w,.22,.9,.5).fornici(w,1.45,.88,.5);
-    [1.28,2.48].forEach(function(y){ B.striscia(wc,y,wc,y+.1,P.marmo); });
+    [1.28,2.48].forEach(function(y){ B.striscia(wc,y,wc,y+.1,TRAV_C); });
     /* la cavea, a file di sedili */
     var arena=an(4.3), podio=an(4.62), ce=arena.map(function(){ return [0,0]; });
     B.striscia(ce,.12,arena,.12,P.sabbia);                                                                                                                                    // l'arena
@@ -9036,26 +9042,52 @@ function statoUno(o,anno){
     function suolo(x,z,sopra){ var y=-1, j; for(j=0;j<piani.length;j++){ var i=piani[j], ax=P0[i],az=P0[i+2],bx=P0[i+3],bz=P0[i+5],cx=P0[i+6],cz=P0[i+8], yy=(P0[i+1]+P0[i+4]+P0[i+7])/3; if(yy<=y||yy>sopra) continue;
         var d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz); if(Math.abs(d)<1e-9) continue; var l1=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/d, l2=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/d; if(l1>=0&&l2>=0&&l1+l2<=1) y=yy; }
       return y; }      // -1: nessun piano del monumento sotto il punto (fuori dalla pianta)
+    /* 21 dicembre 2026 (giro della pietra; riserva 1506 punto 6: solidi a punte ammucchiati a est del podio di Venere e Roma, alcuni in cima alle colonne dei portici). La scelta dei punti e il
+       filo dei numeri a caso restano quelli di prima; poi ogni cumulo si abbassa e si controlla dove posa: serve un piano largo quanto lui (non la cima di un muro o di un fusto), non un tetto e
+       non una lastra col vuoto sotto (i portici); se no scende al piano di sotto, e se nemmeno quello lo regge non si mostra. Due cumuli non si coprono per più di un terzo circa. */
+    var TP=g.attributes.tipo, fermi=[];
+    function piano(x,z,sopra){ var r={y:-1,tetto:false,aria:false}, sot=[], j; for(j=0;j<piani.length;j++){ var i=piani[j], ax=P0[i],az=P0[i+2],bx=P0[i+3],bz=P0[i+5],cx=P0[i+6],cz=P0[i+8], yy=(P0[i+1]+P0[i+4]+P0[i+7])/3; if(yy>sopra) continue;
+        var d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz); if(Math.abs(d)<1e-9) continue; var l1=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/d, l2=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/d; if(l1<0||l2<0||l1+l2>1) continue;
+        var su=(P0[i+5]-az)*(P0[i+6]-ax)-(P0[i+3]-ax)*(P0[i+8]-az)>0; sot.push([yy,su]); if(yy>r.y){ r.y=yy; r.tetto=!!TP&&Math.round(TP.array[i/3])%10%5===1; } }      // su: la faccia guarda in su
+      var fondo=-1, terra=-1; sot.forEach(function(s){ if(!s[1]&&s[0]<r.y-.004&&s[0]>fondo) fondo=s[0]; }); if(fondo>=0){ sot.forEach(function(s){ if(s[1]&&s[0]<=fondo+.004&&s[0]>terra) terra=s[0]; }); r.aria=fondo-Math.max(0,terra)>.25; }      // aria: sotto la lastra c'è un vuoto di oltre 2,5 m
+      return r; }
+    function posaCumulo(e,q,sopra){ var u=(e.t*7.13+e.ry)%1; e.w=Math.min(e.w,1.6)*(.7+.5*u); e.fz=.55+.45*((e.t*3.7)%1); e.h=Math.min(e.h*(.7+.5*e.t),e.w*.34); var k, a, n, r;
+      for(k=0;k<5;k++){ r=piano(q[1],q[2],sopra); if(r.y<0) break; n=0; if(!r.tetto&&!r.aria) for(a=0;a<8;a++) if(Math.abs(piano(q[1]+Math.cos(a*.785)*e.w*.36,q[2]+Math.sin(a*.785)*e.w*.36,sopra).y-r.y)<.09) n++;
+        if(n>=6){ if(fermi.some(function(f){ return Math.abs(f[2]-r.y)<.4&&Math.hypot(f[0]-q[1],f[1]-q[2])<.22*(f[3]+e.w); })) break; fermi.push([q[1],q[2],r.y,e.w]); e.p[1]=o.g.position.y+r.y-.01; return; }
+        sopra=r.y-.02; }
+      e.via=true; }
     var passo=Math.min(.7,Math.max(.35,o.raggio/12)), cand=[], x, z;      // cumuli da quattro a quindici metri, anche sulle terme grandi
     for(x=bb.min.x-.4;x<=bb.max.x+.4;x+=passo) for(z=bb.min.z-.4;z<=bb.max.z+.4;z+=passo){ var xx=x+(rnd()-.5)*passo, zz=z+(rnd()-.5)*passo, dd=crolloJS(o,xx,zz,rv,true); if(dd>.3) cand.push([dd+rnd()*.15,xx,zz,dd]); }
     cand.sort(function(a,b){ return b[0]-a[0]; });
     var n=tel?30:70, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), presi=0;
     for(i=0;i<cand.length&&presi<n&&i<n*4;i++){ var q=cand[i], y=suolo(q[1],q[2],o.alto*(1-q[3])-.05), w=passo*(1.3+.9*rnd())*(.7+q[3]); if(y<0) continue; presi++;      // solo sopra i piani del monumento (fuori, sulla strada, no); al più quattro prove per cumulo, perché suolo scorre tutti i piani
-      var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
+      var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; if(!e1.via&&!RM.pietraPrima) posaCumulo(e1,q,o.alto*(1-q[3])-.05); el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
   });
   if(!el.length) return;
   var B=new RM.Costruttore(), ico=new THREE.IcosahedronGeometry(.5,1), pa=ico.attributes.position, k, r2=RM.casuale?RM.casuale(5):rnd;
   for(k=0;k<pa.count;k++){ var f=.75+.5*r2(); pa.setXYZ(k,pa.getX(k)*f,Math.max(0,pa.getY(k))*f,pa.getZ(k)*f); }      // sformato e con la base piatta
-  ico.computeVertexNormals(); B.geo(ico,P.selce);
+  if(RM.pietraPrima){ ico.computeVertexNormals(); B.geo(ico,P.selce); }
+  else {      // 21 dicembre 2026: un mucchio basso e storto (30 triangoli) con cinque blocchi caduti senza la faccia di sotto (50): 80 triangoli come prima. Forma nostra, a schema
+    var pc=[], cc0=[], ix=[], N0=8, N2=4, j2, c2=RM.casuale(21), CALC=RM.col(0xd6cdbf), LAT=RM.col(0xbaa08d);      // CALC: calcestruzzo sfatto; LAT: pezzi di cortina
+    function vtx(x,y,z,t){ pc.push(x,y,z); cc0.push(CALC.r*t,CALC.g*t,CALC.b*t); }
+    for(k=0;k<N0;k++){ var a0=k/N0*6.283+(c2()-.5)*.5, r0=.36+.24*c2(); vtx(Math.cos(a0)*r0,0,Math.sin(a0)*r0,.7+.2*c2()); }
+    for(k=0;k<N0;k++){ var a1=(k+.5)/N0*6.283+(c2()-.5)*.5, r1=.2+.17*c2(); vtx(Math.cos(a1)*r1,.12+.3*c2(),Math.sin(a1)*r1,.78+.36*c2()); }
+    for(k=0;k<N2;k++){ var a3=k/N2*6.283+(c2()-.5)*.8, r3=.06+.13*c2(); vtx(Math.cos(a3)*r3+.05,.3+.22*c2(),Math.sin(a3)*r3-.04,.88+.28*c2()); }
+    for(k=0;k<N0;k++){ j2=(k+1)%N0; ix.push(k,N0+k,j2,j2,N0+k,N0+j2); }
+    for(k=0;k<N0;k++){ j2=(k+1)%N0; var q0=2*N0+Math.floor(k/2), q1=2*N0+Math.floor(((k+1)%N0)/2); ix.push(N0+k,q0,N0+j2); if(q0!==q1) ix.push(N0+j2,q0,q1); }
+    for(k=1;k<N2-1;k++) ix.push(2*N0,2*N0+k+1,2*N0+k);
+    var mu=new THREE.BufferGeometry(); mu.setAttribute('position',new THREE.Float32BufferAttribute(pc,3)); mu.setAttribute('color',new THREE.Float32BufferAttribute(cc0,3)); mu.setIndex(ix); mu.computeVertexNormals(); B.geo(mu,CALC);
+    for(k=0;k<5;k++){ var ab=k*1.32+c2()*.7, rb=.1+.4*c2(), gr=.07+.12*c2(), bl=new THREE.BoxGeometry(gr*1.5,.26+.3*c2(),gr), ib=Array.prototype.slice.call(bl.index.array); ib.splice(18,6); bl.setIndex(ib);      // senza la faccia di sotto
+      bl.rotateZ((c2()-.5)*.6); bl.rotateY(c2()*3); bl.translate(Math.cos(ab)*rb,.4*(1-rb/.6),Math.sin(ab)*rb); B.geo(bl,k%2?LAT.clone().multiplyScalar(.8+.3*c2()):CALC.clone().multiplyScalar(.85+.3*c2())); } }
   var m=new THREE.InstancedMesh(B.geometria(),RM.matPietra(),el.length); m.castShadow=!tel; m.receiveShadow=true; m.frustumCulled=false; m.userData.gruppo='monumenti'; RM.scene.add(m);
-  var NUC=RM.col(0xc9bca6), MAT=RM.col(0xc49478), cc=new THREE.Color(), d=new THREE.Object3D(), ultimo=-1;
+  var NUC=RM.col(RM.pietraPrima?0xc9bca6:0xd6d0c6), MAT=RM.col(RM.pietraPrima?0xc49478:0xcfae98), cc=new THREE.Color(), d=new THREE.Object3D(), ultimo=-1;
   el.forEach(function(e,j){ e.col=new THREE.Color().copy(NUC).lerp(MAT,e.t*.6); m.setColorAt(j,e.col); });      // calcestruzzo e mattone: il nucleo e il paramento dei muri caduti (i colori ci sono prima del primo disegno: three r128 non rifà il programma se arrivano dopo)
   var modMacerie=function(anno){ if(anno===ultimo || (RM.inViaggio && Math.abs(anno-ultimo)<.05)) return; ultimo=anno; var j=0;      // all'arrivo l'anno esatto
     el.forEach(function(e){ var v=e.o.g.visible&&!e.via?RM.sfuma(e.yc-.4,e.yc+.1,anno):0; if(v<=0) return;      // arrivano con il crollo (e.via: si veda VECCHI)
-      d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(e.w*v,e.h*v,e.w*.8*v); d.updateMatrix(); m.setColorAt(j,cc.copy(e.col).multiply(e.o.mat.color)); m.setMatrixAt(j++,d.matrix); });
+      d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(e.w*v,e.h*v,e.w*(e.fz||.8)*v); d.updateMatrix(); m.setColorAt(j,cc.copy(e.col).multiply(e.o.mat.color)); m.setMatrixAt(j++,d.matrix); });
     m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; if(m.instanceColor) m.instanceColor.needsUpdate=true; };
   modMacerie.arrivo=0; RM.moduli.push(modMacerie);      // sul telefono nel viaggio non lavora (js/pagina.js)
-  RM.macerieCrolli={maglia:m, quante:el.length};      // per le prove
+  RM.macerieCrolli={maglia:m, quante:el.length, elenco:el};      // per le prove
 })();
 
 /* ---------- le iscrizioni e il timpano del Pantheon ----------

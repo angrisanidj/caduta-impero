@@ -220,3 +220,36 @@ Lavoro: **PICCOLO** (una costante in `trionfo274` di `js/scene-tappe.js`; il res
 - 357: tutto ciò che ho potuto rileggere TORNA (decisione al futuro, partenza il 29 maggio, 300 rematori, *chamulci*, travi, funi, «molte migliaia», sfera poi fiaccola, §17 sul vecchio obelisco, errori di Yonge). In più: la lezione *periculum* dei codici dietro il «most dangerous manner» di Yonge; «recens aduectum» al §12. Non verificati: Humphries, Favro, Rolfe, CIL.
 - 846: torna tutto sui passi primari (cifre della lettera, *sine capite*, testo troncato, San Paolo negli Annali, Leone IV). In più: la luce dell'alba (diluculo), i fuochi dell'evento senza fonte, la milizia in ordine chiuso contro «sine capite».
 - Colosseo: torna (Calpurnio = Nerone, Ville 434-438, fig. 15 due alternative, coppia sola). In più: il muro del podio del modello non ha varchi verso l'arena; le grate di oggi sono i ripari di Cassiodoro, non porte; la grandezza dei gladiatori è giusta e il rimedio è la camera.
+
+## 7. Seconda mano sulle scene: materiali del 21 dicembre 2026 (per il giro del 22)
+
+Ricerca 2 dell'assistente delle verifiche, tre schede e 18 fotografie libere in `src/prove/fonti-utente/scene-seconda-mano-20261221/` (fuori dal repository). Le schede valgono come INDIZIO. GUARDATE dalla sessione principale: base di Teodosio (2a_T1), tavola 15 di Fontana (2a_F2), Areobindo (2b_D2), Anastasio (2b_D6), mosaico Borghese (2b_G1), arco di Tito (2c_Q1).
+
+### 7.1 Argani del 357
+
+- **Base di Teodosio (390), lato nord-est, guardata.** Due argani a sinistra, ciascuno con circa quattro uomini in piedi, a gambe larghe, braccia tese sulle stanghe. Accanto stanno sorveglianti e uomini che tengono le funi. Sopra, l'obelisco è disteso: è un traino, non un'alzata. Una fonte del 390, a Costantinopoli: buona per la POSA.
+- **Fontana 1590, Vaticano (letto dall'assistente, tavola guardata da noi).** Solo confronto dichiarato, dodici secoli dopo. Alzata del 10 settembre 1586: 40 argani al lavoro, 800 uomini, 140 cavalli, 52 mosse, dall'alba al tramonto, coi segnali di tromba e campana. Nella tavola ogni argano ha quattro bracci; due di solito con 6-11 uomini (H), due con un cavallo (C).
+- **Per chi costruisce.** Gli uomini girano attorno all'argano, camminando, busto poco inclinato, mani sulle stanghe all'altezza del petto. Si muove il gruppo intero (uomini e stanghe) attorno all'asse, con le gambe dello shader dei passanti. Niente cavalli: Ammiano parla di uomini. Numero di argani e uomini resta scelta nostra. Un sorvegliante per argano è lecito (base di Teodosio). Durata: per il 357 non si sa; in scheda, se si vuole, i 30 o 32 giorni di Costantinopoli, detti come tali.
+
+### 7.2 Colosseo tardo, dal 438 al 523
+
+- **Avorio di Areobindo (506), guardato.** Parapetto curvo a riquadri con rosette, pubblico subito dietro. Nell'arena: gabbia a uovo di stecche con un uomo dentro, schermo alto quanto un uomo con feritoie, uomini col laccio, fantoccio.
+- **Avorio di Anastasio (517), guardato.** Parapetto curvo; in basso due vani di porta incorniciati, uno a sinistra con due uomini dentro, uno a destra; tornello di legno a quattro ali di stecche; recinto a stecche; due leoni e un leopardo. Horn parla di orsi: nella fotografia non ce ne sono.
+- **Limite.** Sono giochi di Costantinopoli, non di Roma. Per Roma c'è Cassiodoro, *Variae* V 42 (523, letto dall'assistente nel riassunto di Hodgkin): lancia di legno, salto, schermo portatile di canne, ruota girevole.
+- **Per chi costruisce.** Nelle cacce si può mettere UN tornello a quattro ali di stecche e UN paio di schermi mobili, con i cacciatori accanto: è materiale più vicino al vero della sola grata continua. La rete su pali resta ipotesi. In scheda: «come negli avori di Costantinopoli del 506 e del 517». Porte incorniciate nel muro del podio: ci sono già.
+- **Arena e podio rifatti** dopo i terremoti da Lampadio (425-450) e da Basilio (484, o 484 e 508: le fonti divergono). Da mettere in scheda solo come letti di seconda mano.
+
+### 7.3 Gladiatori, vista ravvicinata fino al 437
+
+- **Mosaico Borghese (III-IV secolo; la data 320-330 non è verificata), guardato** nel dettaglio: il reziario Astacio ha gonnellino bianco e grigio, larga fascia in vita, una manica imbottita con spallaccio, gambe nude con legacci, niente elmo; l'avversario caduto ha elmo chiuso grigio con due fori, scudo rettangolare lungo rosso scuro con bordo ocra, manica, una gamba fasciata. L'arbitro o incitatore ha la frusta.
+- **Per chi costruisce.** Coppia unica: reziario senza elmo contro secutor con elmo tondo chiuso e scudo lungo rosso scuro. Sono i colori da usare. Un incitatore con la frusta, a parte.
+
+### 7.4 Quadriga del 274
+
+- **Arco di Tito, guardato.** I quattro cavalli hanno ognuno una zampa anteriore alzata e piegata al ginocchio, tutte alla stessa altezza; le altre a terra. Passo di parata.
+- **Marco Aurelio.** Zampa alzata del cavallo davanti e avambraccio destro dell'imperatore sono restauri moderni (Stuart Jones 1926, pp. 25-26, letto dall'assistente): non si usano.
+- **Per chi costruisce.** Il ginocchio dei cavalli ha un appoggio: anteriore piegata circa ad angolo retto nel punto alto del passo. Il gesto di Aureliano non ha fonte: ramo d'alloro nella destra solo come ipotesi, detta in scheda. Per Tetrico e le braccia dei soldati nessun materiale nuovo.
+
+### 7.5 Buchi
+
+Bruns 1935, Kiilerich 1998, Olovsdotter 2005 e Delbrueck 1929 non hanno copie aperte legittime. Orlandi 2004 (iscrizioni di Lampadio e Basilio) solo localizzata.

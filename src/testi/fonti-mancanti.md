@@ -239,3 +239,4 @@ NON RECUPERATI nemmeno dall'altro agente (restano all'utente): Mazzei 2019 capit
 SCENE (21 dicembre 2026, rimandi portati dall'utente, letti da un altro assistente e NON da noi):
 | SC1 | Buonfiglio 2018 | LETTO il 21 dicembre (sezione 1.3 bis di `src/testi/dossier/scene-21.md`): Costanzo al mezzo della pista, Augusto al centro della spina 30 m più a est; spina 370-375 m |
 | SC2 | Beste e Rea 2022, fig. 5 | GUARDATA il 21 dicembre (sezione 1.3 ter di `src/testi/dossier/scene-21.md`): due ingressi sull asse maggiore, quattro portae posticiae vicine, due varchi incerti sotto i palchi |
+| SC3 | Ciancio Rossetto 2002 e Ruggiero 2002, *Bullettino Comunale* 103, pp. 186-194, figg. 184 e 186 | SOLO LOCALIZZATI (21 dicembre): larghezza e fondazione della spina del Circo Massimo dai carotaggi del 1998; il fascicolo è `src/testi/dossier/circo-spina.md`. Da cercare in biblioteca o su JSTOR |

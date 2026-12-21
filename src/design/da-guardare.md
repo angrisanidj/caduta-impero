@@ -2249,3 +2249,23 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Cliccando sul Colosseo: la scheda dice dei varchi (posto letto a occhio su Beste e Rea, altezze nostre), della grata come ipotesi, della coppia, dei gladiatori fino al 437 secondo Ville.
 - Non a posto: la sabbia dell'arena da vicino sembra un lastricato (c'era già, 1582); posto dei gruppi del 846 nostro; l'alba è un mattino velato più che un'alba (1577); nessuna vista ravvicinata dei gladiatori, perché nessuna tappa porta al Colosseo negli anni dei giochi (1580).
 - Non provati: telefono vero, Safari, Firefox, notte, «massima», costo a scena aperta nel modo telefono.
+
+## 259. Il colore della pietra, i cumuli dei crolli e la sabbia dell'arena (21 dicembre 2026; riserve 1583-1588, chiusi i punti 6 e 7 della 1506 e la 1582)
+
+- Aggiungendo `?pietra=prima` all'indirizzo si vede com'era: conviene tenere aperte le due pagine.
+- 800, dall'alto sui Fori e sul Palatino: i mattoni non sono più arancio ma bruno rosati; dentro uno stesso muro si vedono mattoni di tinte diverse. Da vicino: il muro del Foro di Cesare sull'Argileto e i ruderi delle case della Suburra.
+- 300 e 800, davanti al teatro di Marcello e al Colosseo: il travertino in uso è un beige chiaro, quello lasciato è grigio caldo. Le cornici del Colosseo e di Marcello ora sono di travertino, prima erano color marmo.
+- 300, Fori: il marmo è più bianco e meno giallo del travertino. Dove il sole batte di fronte la differenza resta piccola (1584).
+- 852, tempio di Venere e Roma, basilica di Massenzio, Emilia: al posto dei solidi a punte arancioni ci sono mucchi bassi di calcestruzzo e pezzi di muro, posati a terra. Forma, numero e grandezza sono uno schema.
+- 300, dentro il Colosseo: l'arena è sabbia, senza giunti di lastre.
+- Forchette usate, al sole e a schermo: mattone L* 51-73 e C* 15-35; travertino in uso C* 5-13, lasciato 3-12; marmo almeno 3 unità di C* in meno del travertino. Vengono da fotografie, non da misure: la sola misura con strumento letta è su un campione non romano.
+- Non a posto: nell'800 il travertino al sole sta a C* 10-13, dentro il limite ma più caldo del meglio (3-8; 1585); due colonne del portico di Venere e Roma hanno in cima un pezzo di lastra che sembra un cappello (1587); i magazzini Galbani non hanno più cumuli (1587).
+- Di notte il 300 è uguale a prima; nell'800 marmi e travertini si vedono appena di più.
+- Alba dell'846 e interno di San Pietro dell'800: guardati, stessa luce di prima.
+- Non provati: telefono vero, Safari, Firefox, «massima».
+
+## 260. Poitiers e Napoli nelle infografiche (21 dicembre 2026; riserva 1589)
+
+- «Poitiers», primi quattro quadri, sul telefono in piedi: la carta è più grande e i nomi non si toccano più. La battaglia non è cambiata.
+- «Dove finirono i Romani», quadro del 552: sulla carta c'è il nome di Napoli, una volta sola.
+- Non provati: telefono vero, Safari, Firefox, tempi per fotogramma, stacco animato fra carta e battaglia.

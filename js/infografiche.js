@@ -3921,9 +3921,18 @@ function disegnaPoitiers(svg,S,W,H){
   [['hispania','califfato'],['spania','califfato'],['gallaecia','califfato'],['settimania','califfato'],['asturie','regno:asturie']].forEach(function(q){ st[q[0]]=q[1]; });      /* come il passo del 732 della carta */
 
   /* ---------- A. dai Pirenei a Tours ---------- */
-  var gA=el('g',{'class':'ig-atto'},svg), V=[232,172,172,170], mb;
+  var gA=el('g',{'class':'ig-atto ig-po-carta'},svg), V=[232,172,172,170], mb;
   if(oriz){ var mh=H-2*pad, mw=mh*V[2]/V[3]; if(mw>W*(stretto?.6:.56)){ mw=W*(stretto?.6:.56); mh=mw*V[3]/V[2]; } mb=[W-pad-mw,(H-mh)/2,mw,mh]; }
   else { var mw2=W-2*pad, mh2=Math.min(mw2*V[3]/V[2],H*.64); mw2=mh2*V[2]/V[3]; mb=[(W-mw2)/2,pad,mw2,mh2]; }
+  /* Sulle carte piccole si sfrutta lo spazio ai lati, mantenendo la proiezione.
+     A sud resta una fascia per i nomi ai due lati dei Pirenei. */
+  var compatta=mb[2]/V[2]<2.1;
+  if(compatta){
+    var larg=oriz?Math.max(mb[2],Math.round(W*.64)):W-2*pad, alt=oriz?H-24:mb[3];
+    var scala=Math.min((larg-38)/V[2],(alt-20)/V[3]);
+    mb=[oriz?W-10-larg:pad,12,larg,alt];
+    V=[318-larg/(2*scala),172-6/scala,larg/scala,alt/scala];
+  }
   var F=finestra(gA,defs,'ig-po-clipA',V,mb,{stati:st}), sA=F.sopra, MP=F.M, Cq=F.C, kk=F.k;
   var PA=Cq('pamplona'), BO=Cq('bordeaux'), PO=Cq('poitiers'), TU=Cq('tours'), ME=Cq('metz'), OR=Cq('orleans'), TO=Cq('tolosa'); if(!PA||!BO||!PO||!TU||!ME||!OR||!TO) return;
   var NA=MP([326,314.6]), CE=MP([308.2,328.5]);      /* Narbona (3,00 E; 43,18 N) e la Cerdagna (1,98 E; 42,43 N), proiettate come la carta */
@@ -3945,12 +3954,9 @@ function disegnaPoitiers(svg,S,W,H){
   var pPA=luogo(sA,PA,'Pamplona',0,17,'middle'), pBO=luogo(sA,BO,'Bordeaux',-9,4,'end'), pPO=luogo(sA,PO,'Poitiers',-9,12,'end'), pTU=luogo(sA,TU,'Tours',-9,-5,'end','grande'),
     pME=luogo(sA,ME,'Metz',-8,-7,'end','tenue'), pOR=luogo(sA,OR,'Orléans',4,-8,'start','tenue'), pTO=luogo(sA,TO,'Tolosa',8,4,'start','tenue'), pNA=luogo(sA,NA,'Narbona',8,4,'start','tenue'), pCE=luogo(sA,CE,'Cerdagna',-8,15,'end','tenue');
   var avvA=el('text',{x:r1(mb[0]+10),y:r1(mb[1]+18),'class':'ig-m-avverte su-carta'},gA); avvA.textContent='linee indicative: percorsi ignoti'; if(largo(avvA)>mb[2]-20||kk<2) avvA.textContent='le linee sono uno schema';
-  if(kk<2){
-    tZ1.textContent=''; tZ1.setAttribute('x',r1(BT[0]+16));
-    tZ1.setAttribute('y',r1(BT[1]+18));
-    var righeZona=avvolgi(tZ1,'fra Tours e Poitiers',mb[0]+mb[2]-BT[0]-22,15);
-    tZ2.setAttribute('y',r1(BT[1]+righeZona*15+26));
-    nelRiquadro(tZ2,mb,8);
+  if(compatta){
+    tZ1.textContent='';
+    avvolgi(tZ1,'fra Tours e Poitiers',mb[0]+mb[2]-BT[0]-22,17);
   }else [tZ1,tZ2].forEach(function(t){ nelRiquadro(t,mb,8); });
   /* il registro accanto: i luoghi e chi li nomina; al quinto quadro, i due racconti */
   var lb=oriz?[pad+4,pad,mb[0]-pad-30,H-2*pad]:[pad,mb[1]+mb[3]+14,W-2*pad,H-(mb[1]+mb[3]+14)-4];
@@ -4182,6 +4188,40 @@ function disegnaPoitiers(svg,S,W,H){
   var vuote=targa(scena,centroT,26,'le tende sono vuote',verde);
   var avvisoB=targa(scena,centroT,altoB*.48,oriz?"temono un'imboscata: non inseguono":"temono un agguato",inchiostro);
   /* Una volta sola, dopo la disposizione comune della carta. Si sposta il nome, mai il punto. */
+  /* Conserviamo le scritte prima che nomiInCima le porti sopra i simboli.
+     Un solo calcolo per apertura o cambio di formato, fuori dalla marcia. */
+  var nomiCarta=[pPA,pBO,pPO,pTU,pME,pOR,pTO,pNA,pCE].map(function(g){return g.querySelector('text');});
+  function disponiCarta(){
+    var sin=mb[0]+5, des=mb[0]+mb[2]-5, fine=mb[1]+mb[3]-5, sedi=[];
+    function posa(t,x,y,lato,p){
+      var b=t.getBBox(), u=clamp(x-(lato==='end'?b.width:lato==='middle'?b.width/2:0),sin,des-b.width);
+      var v=clamp(y-b.height/2,mb[1]+4,fine-b.height);
+      sedi.push([t,u-b.x-(p?p[0]:0),v-b.y-(p?p[1]:0)]);
+      return [u,v,u+b.width,v+b.height];
+    }
+    function citta(i,p,x,y,lato){ return posa(nomiCarta[i],p[0]+x,p[1]+y,lato,p); }
+    posa(avvA,sin+4,mb[1]+14);
+    citta(4,ME,9,0);
+    citta(5,OR,9,-4);
+    citta(3,TU,-12,-12,'end');
+    posa(rTu.et,TU[0]-29,TU[1]+9,'end');
+    citta(2,PO,-13,9,'end');
+    posa(rCa.et,ME[0]-14,ME[1]-3,'end');
+    posa(rEu.et,BT[0]+24,BT[1]+12);
+    var zona=posa(tZ1,BT[0]+16,BT[1]+17);
+    posa(tZ2,zona[0],zona[3]+12);
+    posa(zGa.querySelector('text'),GA[0]+19,GA[1]+5);
+    citta(1,BO,-14,0,'end');
+    posa(rAb.et,Math.min(BO[0]+30,TO[0]-8),BO[1]+21,'end');
+    citta(6,TO,9,-5);
+    citta(7,NA,10,3);
+    var pamplona=nomiCarta[0].getBBox().width+10<=PA[0]-sin;
+    citta(0,PA,pamplona?-10:9,pamplona?0:4,pamplona?'end':'start');
+    var cer=citta(8,CE,-15,5,'end');
+    posa(tPir,Math.min(PA[0]-13,cer[0]-6),PA[1]+24,'end');
+    posa(rMun.et,CE[0]+18,CE[1]+12);
+    sedi.forEach(function(a){ a[0].setAttribute('transform','translate('+r1(a[1])+','+r1(a[2])+')'); });
+  }
   var controllata=false, luoghiB=[pPA,pCE,pTO,pNA].map(function(p){ return p.querySelector("text")||p; });
   function distanzia(){
     var r=tPir.getBoundingClientRect(), lim=gA.querySelector('.ig-m-cornice').getBoundingClientRect();
@@ -4311,9 +4351,9 @@ function disegnaPoitiers(svg,S,W,H){
     scrivi(parola,didascalia);
   }
   S.passo=function(t){
-    if(!controllata){ distanzia(); controllata=true; }
+    if(!controllata){ if(compatta) disponiCarta(); else distanzia(); controllata=true; }
     /* A */
-    cls(gA,'vis',t>=300&&t<T.b1-300);
+    cls(gA,'vis',t>=300&&t<T.b1-400);
     [pPA,pBO,pPO,pTU,pME,pOR,pTO,pNA,pCE].forEach(function(p){ cls(p,'vis',t>=400); }); cls(avvA,'vis',t>=T.a1+800);
     cls(sCE,'vis',t>=T.a1+700&&t<T.a3); segui(rMun,t<T.a3?E.io(fase(t,T.a1+2400,T.a1+4400)):0);
     cls(tPir,'vis',t>=T.a2+300); segui(rAb,E.io(fase(t,T.a2+200,T.a2+3000)));
@@ -4984,14 +5024,14 @@ function disegnaPartiti(svg,S,W,H){
     FATTI.forEach(function(f){ if(ita&&!f.I) return;
       tracce.push({r:rotta(F.sopra,defs,f.pts.map(F.M),{c:f.ritorno?CR:CV,schema:!!f.ritorno}),f:f,viaFin:!ita&&(f.m===1||!!f.morte||!!f.ritorno)});      // nel quadro finale della carta larga: una freccia sola per Cartagine (resta quella del 408) e via i tratti brevi (morti per strada, ritorno), illeggibili lì
     });
-    /* Solo nel riepilogo largo. Riprende la scritta della carta del 537,
-       alla punta già disegnata, senza aggiungere un punto o una rotta. */
-    if(!ita&&laterale) FATTI.forEach(function(f){
+    /* La carta larga torna nel 552, ultima carta anche sui telefoni.
+       Il nome segue la freccia del 537 e resta nel riepilogo laterale. */
+    if(!ita) FATTI.forEach(function(f){
       if(!f.arr||f.arr[0]!=='napoli') return;
       var p=F.M(f.pts[f.pts.length-1]);
       var et=el('g',{'class':'ig-v-luogo'},F.sopra);
       tx(et,p[0]+2,p[1]+18,'ig-v-nome',f.arr[1]);
-      finali.push(et);
+      nomi.push({g:et,t:T[f.m]+f.b-150});
     });
     if(!ita) [['Campania',CAMP,6,-10,'start'],['Sicilia',[496.5,434],-8,16,'end']].forEach(function(q){ finali.push(luogo(F.sopra,F.M(q[1]),q[0],q[2],q[3],q[4],'regione')); });      // i nomi delle mete italiane, sulla carta larga solo nel quadro finale
     FATTI.forEach(function(f){ if(ita&&!f.I) return;
@@ -5002,7 +5042,8 @@ function disegnaPartiti(svg,S,W,H){
     if(ita) CROCI.forEach(function(c){ segni.push({g:croce(F.sopra,F.M(c.p)),m:c.m,t:T[c.m]+c.a}); nomi.push({g:luogo(F.sopra,F.M(c.p),c.nota,11,4,'start','nota'),t:T[c.m]+c.a}); }); }
   var gL=el('g',{'class':'ig-atto'},svg), FL=finestra(gL,defs,'ig-pt-cl',nelDisegno(vista([662,450],485,240)),mb,{}); suCarta(FL,false);
   var gI=el('g',{'class':'ig-atto'},svg), FI=finestra(gI,defs,'ig-pt-ci',vista([489,391],64,122),mb,{}); suCarta(FI,true);
-  [FL,FI].forEach(function(F){ tx(F.sopra,mb[0]+mb[2]-10,mb[1]+18,'ig-m-avverte su-carta vis','percorsi indicativi','end'); });      // in alto a destra: mar Nero e Adriatico, lontano dai nomi
+  [FL,FI].forEach(function(F){ var sotto=F===FL&&!oriz;
+    tx(F.sopra,mb[0]+(sotto?10:mb[2]-10),mb[1]+(sotto?mb[3]-10:18),'ig-m-avverte su-carta vis','percorsi indicativi',sotto?'start':'end'); });
   /* la colonna accanto alla carta: anno, mete, e le righe «quanti» e «fonte» */
   var STATI=['CARTAGINE, EGITTO, BETLEMME','CARTAGINE: PRIGIONIERI','NAPOLI, CAMPANIA, SICILIA','FUGA DALL\'ASSEDIO','IN CAMPANIA','IL RITORNO','CAMPANIA E COSTANTINOPOLI'];
   var NO='la fonte non lo dice', KR=[[['quanti',NO],['fonti','Agostino; Girolamo']],[['quanti','«molte migliaia»'],['fonti','Prospero; Vittore di Vita']],[['quanti',NO],['fonte','Procopio']],
@@ -5031,11 +5072,16 @@ function disegnaPartiti(svg,S,W,H){
   [19,17,15.5,14,13,12].some(function(fs,f,L){ cas.concat(righeF).forEach(function(e){ e.remove(); }); cas.length=0; righeF.length=0; var y=fb[1]+28;
     CAS.forEach(function(c){ y+=casella(y,c,fs)+(fs>=15.5?10:7); }); y+=fs+4; y+=riga(y,'Anche la campagna vicina si svuotava.','ig-pt-riga',Math.max(13,fs-1))+4; y+=riga(y+4,'Le stime della popolazione anno per anno: «Roma si svuota», nello stesso intermezzo.','ig-pt-richiamo',Math.max(TEL?12:11.5,fs-5));
     return y<=fb[1]+fb[3]||f===L.length-1; });
-  var visto=-1;
+  var visto=-1, cartaAttiva=null;
   S.passo=function(t){
     var i=-1; T.forEach(function(x,j){ if(t>=x) i=j; }); var ii=Math.max(0,i), fin=i>=7;
     var v=i<2?'L':i<6?'I':i===6?(t<T[6]+2800?'I':'L'):(laterale?'L':'');      // nel 552 prima la Campania, poi la carta larga per Costantinopoli
-    cls(gL,'vis',v==='L'); cls(gI,'vis',v==='I');
+    /* Nel 552 Napoli è su entrambe le carte. Si spegne quella uscente prima di mostrare l'altra. */
+    if(v!==cartaAttiva){
+      gL.style.transition=v==='L'?'':'none';
+      gI.style.transition=v==='I'?'':'none';
+      cls(gL,'vis',v==='L'); cls(gI,'vis',v==='I'); cartaAttiva=v;
+    }
     tracce.forEach(function(q){ var f=q.f; segui(q.r,E.io(fase(t,T[f.m]+f.a,T[f.m]+f.b))); cls(q.r.g,'passata',!fin&&i>f.m); cls(q.r.g,'via-fin',fin&&q.viaFin); });
     finali.forEach(function(g){ cls(g,'vis',fin); });
     segni.forEach(function(s){ cls(s.g,'vis',t>=s.t); cls(s.g,'passata',!fin&&i>s.m); });

@@ -285,6 +285,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_f
   .replace('color *= toneMappingExposure / 0.6;','float rmT = floor( toneMappingExposure / 8.0 ); color *= ( toneMappingExposure - 8.0 * rmT ) / 0.6;')
   .replace(/color = ACESOutputMat \* color;\s*return saturate\( color \);/,'color = ACESOutputMat * color; if( rmT > 0.5 ){ float rmY = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0 ); float rmPiede = 0.03 * ( rmT / 64.0 ) * smoothstep( 0.0, 0.004, rmY ) * ( 1.0 - smoothstep( 0.012, 0.1, rmY ) ); color += rmPiede * mix( vec3( 1.0 ), clamp( max( color, 0.0 ) / max( rmY, 0.0001 ), 0.0, 3.0 ), 0.6 ); } return saturate( color );');
 RM.tonoPrima=/[?&]tono=prima/.test(location.search);
+RM.pietraPrima=/[?&]pietra=prima/.test(location.search);      // 21 dicembre 2026 (giro della pietra): ?pietra=prima rimette i colori di pietra, mattone e sole di prima, per i confronti
 /* Lo scostamento dell'ombra sulle facce viste da dietro (20 dicembre 2026, riserva 1506; l'utente: «il flash dell'ombra sul teatro di Pompeo», «stesso problema» sulla caserma dei vigili).
    three sposta il punto in cui legge la mappa delle ombre lungo la normale della faccia (normalBias, 1,4 m col riquadro stretto). Una faccia a due lati vista da dietro riceve la luce dal
    lato giusto, ma quel punto andava dalla parte opposta, sotto la faccia stessa: la faccia si faceva ombra da sola. Dove il fondo di un pezzo sta alla quota della cima del pezzo di sotto
@@ -1826,10 +1827,14 @@ var VELO={ alto:RM.col(0xa9b2ba), basso:RM.col(0xcfc9ba), sole:RM.col(0xc4d0e6) 
 RM.applicaVelo=function(v){ if(Math.abs(v-RM.velo)<.004) return; RM.velo=v; RM.applicaLuce(RM.notte); };
 /* La luce della veste del PC (24 novembre 2026): sole più caldo e un poco più forte, cielo più azzurro che riempie le ombre con una tinta fredda, la terra che rimanda
    un riflesso caldo; orizzonte meno giallo, perché la foschia della distanza (negli effetti a tutto schermo) è azzurrina. La notte resta quella di prima. */
-var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(0xffd9a6), iSole:3.2, iEmi:.46, esp:.9 }, G1=G; RM.luceVeste=G2;
+var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.46, esp:.9 }, G1=G; RM.luceVeste=G2;
+/* Il colore del sole (21 dicembre 2026, giro della pietra; riserve 1506, 1541 e 1568): ffd9a6 tingeva tutto di 6-14 unità di croma (misure in src/prove/gpietra/diagnosi.md): travertino e marmo
+   uscivano crema e uguali fra loro, i mattoni arancio. Ora ffe7cc, circa metà del giallo, a pari luce (iSole 2,9 invece di 3,2): resta più caldo del cielo, che riempie le ombre d'azzurro.
+   Nella penombra dell'interno dell'800 (PEN 0) e di notte resta la luce di prima. SOLE_VECCHIO è quel colore, usato lì. ?pietra=prima rimette tutto com'era prima di questo giro. */
+var SOLE_VECCHIO=RM.col(0xffd9a6), ISOLE_VECCHIO=3.2;
 RM.hazeK={value:1}; RM.moduli.push(function(anno){ RM.hazeK.value=1-.45*RM.sfuma(560,760,anno); });      // 27 novembre 2026: quanta foschia della distanza (si veda VESTE_POST_C); una scelta di resa, non una notizia: il 300 non cambia
 RM.hazeU={value:new THREE.Color(0xc9d3da)}; var HAZE_G=new THREE.Color(0xc9d3da), HAZE_N=new THREE.Color(0x1a2236);      // colore della foschia, già in sRGB: si mescola nella passata dei contorni
-var SOLE_TARDO=RM.col(0xffbf80);      // il sole più caldo degli anni tardi
+var SOLE_TARDO=RM.col(RM.pietraPrima?0xffbf80:0xffdfbd), SOLE_ALBA=RM.col(0xffbf80);      // il sole più caldo degli anni tardi (21 dicembre 2026: da ffbf80 a ffdfbd: col sole nuovo l'800 resta più caldo del 300, ma meno di prima); SOLE_ALBA: quello dell'alba dell'846, com'era
 var ALBA_CIELO=RM.col(0xe9c2a6);      // l'orizzonte all'alba (RM.albaScena, solo nella prima riga della scena dell'846)
 /* il piede della curva dei toni (si veda rmPiede, in testa al file): pieno di giorno, zero di notte e nella penombra dell'interno dell'800 (LUMI800.uPen di js/scene-tappe.js, 0,3 dentro, 1 fuori) */
 /* Il riflesso del suolo (stesso giro): la luce che la terra e il lastricato al sole rimandano sulle facce verticali e sotto cornici, volte e architravi. Era un bruno scuro
@@ -1837,9 +1842,12 @@ var ALBA_CIELO=RM.col(0xe9c2a6);      // l'orizzonte all'alba (RM.albaScena, sol
    rivolte in giù (per intero): il suolo, i tetti e l'ombra portata sul lastricato restano come prima. Solo con la veste (non in «bassa», che resta com'era), non di notte
    (la notte ha il suo colore), non nella penombra dell'interno dell'800. ?tono=prima rimette il bruno di prima. */
 var ESPO=1.07, PIEDE_ORA=-1, PEN=1, RIMB=RM.col(0x9e8b6f);
-function suoloEmi(){ emi.groundColor.copy(G.emiGiu); if(G===G2 && !RM.tonoPrima) emi.groundColor.lerp(RIMB,PEN); emi.groundColor.lerp(N.emiGiu,RM.notte||0); }
+var EMI_TARDO=RM.col(0xddcdb8);      // 21 dicembre 2026 (giro della pietra): negli anni tardi il cielo che riempie le ombre è meno azzurro; col travertino e il marmo non più crema le rovine in ombra venivano violacee, nelle fotografie il travertino in ombra è bruno. Non in «bassa», di notte né nell'interno dell'800
+function suoloEmi(){ emi.color.copy(G.emiSu); if(G===G2 && !RM.pietraPrima) emi.color.lerp(EMI_TARDO,.45*(RM.tardo||0)*PEN); emi.color.lerp(N.emiSu,RM.notte||0); emi.groundColor.copy(G.emiGiu); if(G===G2 && !RM.tonoPrima) emi.groundColor.lerp(RIMB,PEN); emi.groundColor.lerp(N.emiGiu,RM.notte||0); }
+function soleColore(){ var n=RM.notte||0, v=RM.velo*(1-n), td=(RM.tardo||0)*(1-n), al=(RM.albaScena||0)*(1-n), w=G===G2&&!RM.pietraPrima?1-PEN:0, i0=G.iSole+(ISOLE_VECCHIO-G.iSole)*w;      // w: quanto si torna al sole di prima (l'interno dell'800)
+  sole.color.copy(G.sole).lerp(SOLE_VECCHIO,w).lerp(SOLE_TARDO,.35*td*(1-w)).lerp(SOLE_ALBA,.35*td*w).lerp(SOLE_ALBA,.6*al).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(i0+(N.iSole-i0)*n)*(1-.62*v)*(1+.15*td); }
 function tonoOmbre(daLuce){ var p=1, l8=RM.prova800&&RM.prova800.lumi; if(l8) p=Math.max(0,Math.min(1,(l8.uPen.value-.3)/.7));
-  if(p!==PEN){ PEN=p; if(!daLuce) suoloEmi(); }
+  if(p!==PEN){ PEN=p; if(!daLuce){ suoloEmi(); soleColore(); } }
   var q=RM.tonoPrima?0:(1-(RM.notte||0))*p, k=Math.round(q*64); if(k===PIEDE_ORA && renderer.toneMappingExposure===ESPO+8*k) return; PIEDE_ORA=k; renderer.toneMappingExposure=ESPO+8*k; }
 RM.tonoOmbre=tonoOmbre;
 RM.applicaLuce=function(n){
@@ -1847,10 +1855,10 @@ RM.applicaLuce=function(n){
   var v=RM.velo*(1-n);
   cielo.material.uniforms.alto.value.copy(G.alto).lerp(N.alto,n).lerp(VELO.alto,v*.85); cielo.material.uniforms.basso.value.copy(G.basso).lerp(N.basso,n).lerp(VELO.basso,v*.85);
   scene.fog.color.copy(cielo.material.uniforms.basso.value);
-  var td=(RM.tardo||0)*(1-n), al=(RM.albaScena||0)*(1-n);      // la luce degli anni tardi (si veda RM.tardo): zero fino al 550 e di notte; al: la luce d'alba di una scena (RM.albaScena, js/scene-tappe.js, 846), zero fuori dalla scena
-  emi.color.copy(G.emiSu).lerp(N.emiSu,n); suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
+  var al=(RM.albaScena||0)*(1-n);      // la luce degli anni tardi (td, in soleColore; si veda RM.tardo): zero fino al 550 e di notte; al: la luce d'alba di una scena (RM.albaScena, js/scene-tappe.js, 846), zero fuori dalla scena
+  suoloEmi(); emi.intensity=(G.iEmi+(N.iEmi-G.iEmi)*n)*(1+.5*v);
   if(al>0){ cielo.material.uniforms.basso.value.lerp(ALBA_CIELO,.55*al); scene.fog.color.copy(cielo.material.uniforms.basso.value); }      // 21 dicembre 2026: l'orizzonte rosato dell'alba (solo colori, nessun programma nuovo)
-  sole.color.copy(G.sole).lerp(SOLE_TARDO,.35*td).lerp(SOLE_TARDO,.6*al).lerp(N.sole,n).lerp(VELO.sole,v); sole.intensity=(G.iSole+(N.iSole-G.iSole)*n)*(1-.62*v)*(1+.15*td);
+  soleColore();
   if(FIUME_VAR) RM.notteFiume.value=n; else RM.matFiume.color.copy(fiumeG).lerp(fiumeN,n);      // le varianti in prova scuriscono l'acqua nello shader
   RM.stelle.material.opacity=n*.9;
 };

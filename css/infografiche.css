@@ -2121,6 +2121,10 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-tr-figura svg .ig-tr-campo,.ig-tr-tavola[data-tema=scambio] .ig-tr-figura .ig-tr-moneta{display:none}
 .ig-tr-tavola[data-tema=scambio] .ig-tr-figura .ig-tr-campo{display:inline}
 /* Le cinque scene condividono la cornice. Le trasformazioni sono governate dal tempo del racconto. */
+/* Stacco fra carta e battaglia. I due gruppi di nomi non si leggono mai insieme. */
+.ig-poitiers .ig-po-carta:not(.vis){visibility:hidden;transition:none}
+.ig-poitiers .ig-po-carta.vis,.ig-poitiers .ig-po-battaglia.vis{transition:opacity .28s ease-out}
+.ig-poitiers .ig-po-carta.vis ~ .ig-po-battaglia:not(.vis){visibility:hidden;transition:none}
 .ig-po-battaglia .ig-po-verso{font-family:var(--serif);font-style:italic;fill:#fff2d6}
 .ig-po-battaglia .ig-po-autore{font-family:var(--ui);fill:#dfbf8a}
 .ig-po-battaglia .ig-po-cartello{font:600 16px var(--serif);fill:#fff9e7}
