@@ -691,7 +691,9 @@ var DICHIARA=[SAP_DICH,'uniform float uVesteR; uniform sampler2D tMacchieR; unif
    che portano il suo numero; al suo posto compare il rocchio a terra. La quota cresce col degrado che lo shader già mostra (uRovina, che sale con gli anni dalla
    chiusura, con gli incendi, i crolli, la cava, e lo spoglio): 0 per un edificio in uso, circa tre quarti nell'852 per i Fori. La proporzione è una scelta, non una misura:
    delle colonne dei portici dei Fori in età carolingia non si sa quante stessero ancora in piedi; si sa che molte finirono nelle chiese come spoglio. */
-var MANCA='if(vFascia<0.5 && abs(vFila)>0.5){ float qM=clamp(uRovina*2.8+uSpoglio*0.15,0.0,0.85); bool manca=fract(sin(floor(abs(vFila)+0.5)*12.9898)*43758.5453)<qM; if(manca!=(vFila<0.0)) discard; }';
+/* 21 dicembre 2026 (riserva 1591): un pezzo d'architrave o di falda col numero più un quarto (più quattro decimi se è l'ultimo della fila; B.fc in portico()) cade anche quando mancano tutte e due le colonne accanto: una colonna rimasta sola
+   non porta più in cima un blocco sospeso. In capo a una fila la vicina che non c'è conta come mancante. */
+var MANCA='if(vFascia<0.5 && abs(vFila)>0.5){ float qM=clamp(uRovina*2.8+uSpoglio*0.15,0.0,0.85); float nM=floor(abs(vFila)+0.5); bool manca=fract(sin(nM*12.9898)*43758.5453)<qM; if(!manca && vFila-nM>0.1) manca=(mod(nM,1000.0)<1.5 || fract(sin((nM-1.0)*12.9898)*43758.5453)<qM) && (vFila-nM>0.3 || fract(sin((nM+1.0)*12.9898)*43758.5453)<qM); if(manca!=(vFila<0.0)) discard; }';
 /* incuria (uCrepe): crepe nella muratura, colature sotto le creste, erba fra le lastre, coppi scoloriti e mancanti.
    rovina (uRovina): muschio e crolli. Le due cose sono separate: un edificio si crepa molto prima di cadere. */
 var COLORA=[

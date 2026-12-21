@@ -121,10 +121,10 @@ function piazzaTraiano(B){
   var ltP=B.lt; B.lt=.3; B.scatola(2*XW,.1,ZS-ZN,0,0,(ZS+ZN)/2,P.marmo); B.lt=ltP;                                            // il lastricato: dal 21 dicembre 2026 lastre di marmo bianco di 1,20 x 2,35 m in griglia, il lato lungo lungo x (tipo 0,3, PAV_T in js/costruttore.js; Packer), prima un piano color sabbia
   function fila(x0,z0,x1,z1){ var n=quante(Math.hypot(x1-x0,z1-z0)); B.colonne(x0,z0,x1,z1,n,hc,r,a); return {id:B.ultimaFila,n:n,x0:x0,z0:z0,x1:x1,z1:z1}; }
   function trave(f,y0){ var L=Math.hypot(f.x1-f.x0,f.z1-f.z0), ry=Math.atan2(-(f.z1-f.z0),f.x1-f.x0), q, f0, f1;      // l'architrave a pezzi, uno per colonna
-    for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):-t/2/L; f1=q<f.n-1?(q+.5)/(f.n-1):1+t/2/L; B.fc=f.id?f.id+q+1:0;
+    for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):-t/2/L; f1=q<f.n-1?(q+.5)/(f.n-1):1+t/2/L; B.fc=f.id?f.id+q+(q<f.n-1?1.25:1.4):0;
       B.scatola((f1-f0)*L,ht,t,f.x0+(f.x1-f.x0)*(f0+f1)/2,y0,f.z0+(f.z1-f.z0)*(f0+f1)/2,MU,ry); } B.fc=0; }
   function falda(f,dx,dz,m0,m1){ var q, f0, f1;                                                                                      // il tetto a una falda, dal muro (alto) all'architrave della fila (basso), a pezzi; m0, m1 (21 dicembre 2026): il punto alto ai due capi, dove due falde si incontrano a squadra (così non si accavallano)
-    for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):0; f1=q<f.n-1?(q+.5)/(f.n-1):1; B.fc=f.id?f.id+q+1:0;
+    for(q=0;q<f.n;q++){ f0=q?(q-.5)/(f.n-1):0; f1=q<f.n-1?(q+.5)/(f.n-1):1; B.fc=f.id?f.id+q+(q<f.n-1?1.25:1.4):0;
       var A=[f.x0+(f.x1-f.x0)*f0,f.z0+(f.z1-f.z0)*f0], C2=[f.x0+(f.x1-f.x0)*f1,f.z0+(f.z1-f.z0)*f1], E0=f0===0&&m0?m0:[A[0]+dx,A[1]+dz], E1=f1===1&&m1?m1:[C2[0]+dx,C2[1]+dz];
       var V=[[A[0],ya+.004,A[1]],[C2[0],ya+.004,C2[1]],[E1[0],yo,E1[1]],[E0[0],yo,E0[1]]];      // ya+.004 (21 dicembre 2026, seconda mano): la gronda 4 cm sopra il piano dell'architrave, che sotto la falda stava a meno di 3 cm da lei (collaudo, facce.monumenti)
       if((C2[0]-A[0])*dz-(C2[1]-A[1])*dx<0) V.reverse();                                                                     // la faccia verso l'alto (lo stesso giro in pianta di portico())
@@ -227,7 +227,7 @@ function portico(B,w,d,x,y,z,h,suolo,porte){
   else { B.colonne(xe0,ze,xe1,ze,nE,yo-he-a,r,a); id[4]=B.ultimaFila; }
   /* Architrave e tetto sono fatti a pezzi, uno per colonna (da mezzo interasse prima a mezzo dopo), e ogni pezzo porta il numero della sua colonna:
      in rovina, dove la colonna manca cadono anche l'architrave e il tetto sopra di lei (si veda «Colonne che mancano» in js/costruttore.js) */
-  function num(f,i){ return id[f]?id[f]+i+1:0; }
+  function num(f,i){ return id[f]?id[f]+i+1+(i===[nx,nx,nK,nz-2,nE][f]-1?.4:.25):0; }      // il quarto in più dice allo shader che è un pezzo sopra la colonna, non la colonna (21 dicembre 2026, riserva 1591: MANCA in js/costruttore.js)
   var LATI=[[nx,function(q){ return num(0,q); }],[nz,function(q){ return q===0?num(0,nx-1):q===nz-1?num(1,nx-1):num(3,q-1); }],
     [nx,function(q){ return num(1,nx-1-q); }],[nz,function(q){ return q===0?num(1,0):q===nz-1?num(0,0):num(2,nz-2-q); }]];
   var C4=[[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]], t=r*2.7, ht=ya-a-hc, g=r*2.2, yt=yo-.0035, O=[[x-w/2,yt,z-d/2],[x+w/2,yt,z-d/2],[x+w/2,yt,z+d/2],[x-w/2,yt,z+d/2]], I=[[X0+g,ya,Z0+g],[X1-g,ya,Z0+g],[X1-g,ya,Z1-g],[X0+g,ya,Z1-g]];      // yt (14 dicembre 2026, riserva 1316): il colmo della falda 3,5 cm sotto la cima del muro di fondo; alla stessa quota, ora che la falda guarda in su, per lo spessore del muro le due facce stavano a meno di 3 cm (sondato: 22,241 e 22,220-22,235 m al tempio della Pace)
@@ -460,10 +460,10 @@ function porticoDritto(B,L,prof,h,muro,o){
   B.colonne(X0,0,X1,0,n,hc,r,a,o.colore); id=B.ultimaFila;
   if(muro) B.scatola(L,h+.27,.14,0,0,-prof,P.tufo); else { B.colonne(X0,-prof,X1,-prof,n,hc,r,a,o.colore); id2=B.ultimaFila; }
   for(q=0;q<n;q++){ f0=q?(q-.5)/(n-1):-.02; f1=q<n-1?(q+.5)/(n-1):1.02; xa=X0+(X1-X0)*f0; xb=X0+(X1-X0)*f1;
-    B.fc=id?id+q+1:0; B.scatola(xb-xa,ht,t,(xa+xb)/2,a+hc,0,P.marmo);
+    B.fc=id?id+q+(q<n-1?1.25:1.4):0; B.scatola(xb-xa,ht,t,(xa+xb)/2,a+hc,0,P.marmo);
     if(muro) B.quad([xb,yo,-prof-.07],[xa,yo,-prof-.07],[xa,yl,r*1.4],[xb,yl,r*1.4],P.coppi);
     else { B.quad([xb,yo,-prof/2],[xa,yo,-prof/2],[xa,yl,r*1.4],[xb,yl,r*1.4],P.coppi);
-      B.fc=id2?id2+q+1:0; B.scatola(xb-xa,ht,t,(xa+xb)/2,a+hc,-prof,P.marmo).quad([xa,yo,-prof/2],[xb,yo,-prof/2],[xb,yl,-prof-r*1.4],[xa,yl,-prof-r*1.4],P.coppi); } }
+      B.fc=id2?id2+q+(q<n-1?1.25:1.4):0; B.scatola(xb-xa,ht,t,(xa+xb)/2,a+hc,-prof,P.marmo).quad([xa,yo,-prof/2],[xb,yo,-prof/2],[xb,yl,-prof-r*1.4],[xa,yl,-prof-r*1.4],P.coppi); } }
   B.fc=0;
 }
 /* Il Circo Massimo (4 dicembre 2026, rifatto sulla voce Circus Maximus di Platner e Ashby, riletta: frasi in coda a src/testi/topografia-fonti.md, «Circhi, stadi, anfiteatri,
@@ -2903,7 +2903,7 @@ function augustoTraiano(B){
 function porticiCesare(B){
   var F=FC_FASE, a=.1, y0=a+FC_SU, ya=1.2, yt=1.3665, hc=.902, hf=hc-FC_SU, ht=.198, r=.0451, t=.1218, g=.0992, n0=B.tip.length, k;
   var n=Math.round((FC_ZC-FC_ZA)/.293)+1, sz=(FC_ZC-FC_ZA)/(n-1), nx=Math.round((FC_CB-FC_CA)/.293)+1, sx=(FC_CB-FC_CA)/(nx-1), zg=FC_ZC-g, xC=FC_XK-.02, f, fA;
-  function num(id,i){ return id?id+i+1:0; }
+  function num(id,i){ return id?id+i+(i?1.25:1):0; }      // il quarto: si veda num in portico() (riserva 1591); il primo pezzo poggia sul muro e segue solo la sua colonna
   var ltF=B.lt; B.lt=FC_TARDO?0:.4; B.scatola(FC_XB-FC_XA,a,FC_ZM-FC_ZF,(FC_XA+FC_XB)/2,0,(FC_ZM+FC_ZF)/2,FC_TARDO?TERRA_FORI:FC_TRAV); B.lt=ltF;      // 21 dicembre 2026 (giro dei Fori): la piazza a lastre di travertino in corsi regolari paralleli ai portici (tipo 0,40; LTUR II), dall'810 terra: il lastricato portato via all'inizio del IX secolo (anno nostro, detto in scheda)
   /* il lato corto verso l'Argileto, con le due colonne d'angolo */
   k=B.fil.length; B.colonne(FC_CA,FC_ZC,FC_CB,FC_ZC,nx,hf,r,y0); fA=B.ultimaFila; if(F>0) tintaFusti(B,k,y0,hf,r);
@@ -8888,13 +8888,14 @@ function statoUno(o,anno){
       else if(Math.abs(ny)/a2<.25 && Math.max(ay,by,cy)>o.alto*.3){ am+=a2; muri.push([am,i,nx/a2,nz/a2]); }  // pareti abbastanza alte per un rampicante
     }
     function pesca(l,tot){ var x=rnd()*tot, lo=0, hi=l.length-1; while(lo<hi){ var m=(lo+hi)>>1; if(l[m][0]<x) lo=m+1; else hi=m; } return l[lo]; }
-    function punto(i){ var r1=rnd(), r2=rnd(); if(r1+r2>1){ r1=1-r1; r2=1-r2; } return [P0[i]+(P0[i+3]-P0[i])*r1+(P0[i+6]-P0[i])*r2, P0[i+1]+(P0[i+4]-P0[i+1])*r1+(P0[i+7]-P0[i+1])*r2, P0[i+2]+(P0[i+5]-P0[i+2])*r1+(P0[i+8]-P0[i+2])*r2]; }
+    var FI=g.attributes.fila, iP=0; function numerato(){ return !!FI&&Math.abs(FI.array[iP/3])>.5; }      // 21 dicembre 2026 (riserva 1591): sui pezzi che negli anni tardi possono cadere con la loro colonna (architravi, fusti) niente verde, che resterebbe sospeso; i numeri a caso si consumano lo stesso
+    function punto(i){ iP=i; var r1=rnd(), r2=rnd(); if(r1+r2>1){ r1=1-r1; r2=1-r2; } return [P0[i]+(P0[i+3]-P0[i])*r1+(P0[i+6]-P0[i])*r2, P0[i+1]+(P0[i+4]-P0[i+1])*r1+(P0[i+7]-P0[i+1])*r2, P0[i+2]+(P0[i+5]-P0[i+2])*r1+(P0[i+8]-P0[i+2])*r2]; }
     var n=Math.round((QUANTI[o.id]||40)*quota), k, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y);
     function mondo(p){ return [o.g.position.x+p[0]*c+p[2]*s, o.g.position.y+p[1], o.g.position.z-p[0]*s+p[2]*c]; }
     var kS=Math.min(1,.5+(o.raggio||5)/10);      // sui monumenti piccoli (Minerva Medica) arbusti più piccoli: prima facevano un cappello di palle
     var lib=o.verdeLibero;      // passo 2.10 (terme di Diocleziano): dove la voce lo dice, un posto coperto da un tetto o da una volta si scarta e se ne pesca un altro (fino a trenta volte, poi niente); senza, la sequenza dei numeri a caso è quella di prima
     function prendi(l,tot,r){ var p=punto(pesca(l,tot)[1]), t; if(lib){ for(t=0;t<30&&!lib(p,r);t++) p=punto(pesca(l,tot)[1]); if(t>=30) return null; } return p; }
-    if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p) cespi.push({o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}); }
+    if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p){ var eN={o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}; if(!numerato()) cespi.push(eN); } }
     if(corti.length) for(k=0;k<Math.round(n*.3);k++){ var pc=prendi(corti,ac,.15); if(pc) cespi.push({o:o, p:mondo(pc), l:[pc[0],pc[2]], y:pc[1], soglia:rnd(), sc:1+rnd()*1.4, ry:rnd()*6.28, q:rnd()}); }      // nei cortili gli arbusti si fanno più grandi
     /* edera (27 novembre 2026): metà scende dalle creste dei muri, lunga, metà sale dal piede, più larga; più spessa sui muri che guardano a nord, dove il sole non asciuga
        (la normale del muro nel mondo: z va a sud). Prima le macchie stavano a quota a caso, tutte uguali. Le proporzioni sono una resa. */
@@ -8906,7 +8907,7 @@ function statoUno(o,anno){
       for(kk=0;kk<9;kk+=3){ uu=(P0[j+kk]-q[0])*tx+(P0[j+kk+2]-q[2])*tz; u0=Math.min(u0,uu); u1=Math.max(u1,uu); }      // la faccia scelta lungo il muro, misurata dal punto pescato
       if(h*fx>(u1-u0)*.96) fx=Math.max(.05,(u1-u0)*.96/h); var hw=.5*h*fx, sh=u0+hw>u1-hw?(u0+u1)/2:Math.max(u0+hw,Math.min(u1-hw,0));      // la frangia non esce dai fianchi della faccia: più stretta, o spostata dentro
       if(!appesa) fy=Math.min(fy,Math.max(.1,top-bot-.04)/(.97*h));      // quella che sale dal piede non arriva sopra la cresta
-      viti.push({o:o, p:mondo([q[0]+tx*sh+w[2]*.012,appesa?top-.02:bot+.02,q[2]+tz*sh+w[3]*.012]), l:[q[0],q[2]], y:yv+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, rz:appesa?0:Math.PI, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}); }      // 12 dicembre 2026 (riserva 1107): attaccata 20 cm sotto la cresta (appesa) o al piede (rz: la stessa frangia capovolta, le lingue salgono); prima il mezzo della macchia stava sotto la cresta e la punta usciva sopra
+      var eV={o:o, p:mondo([q[0]+tx*sh+w[2]*.012,appesa?top-.02:bot+.02,q[2]+tz*sh+w[3]*.012]), l:[q[0],q[2]], y:yv+mezzo, soglia:rnd(), h:h, fx:fx, fy:fy, rz:appesa?0:Math.PI, ry:Math.atan2(w[2]*c+w[3]*s,-w[2]*s+w[3]*c), q:rnd()}; if(!numerato()) viti.push(eV); }      // 12 dicembre 2026 (riserva 1107): attaccata 20 cm sotto la cresta (appesa) o al piede (rz: la stessa frangia capovolta, le lingue salgono); prima il mezzo della macchia stava sotto la cresta e la punta usciva sopra
     /* alberi (27 novembre 2026): nei cortili, nelle arene, sulle piste e sui pavimenti delle aule, pochi e grandi, ognuno al suo posto (seme del monumento) */
     var na=Math.round((ALBERI[o.id]||0)*(tel?.5:1)), lb=corti.length?corti:bassi, tb=corti.length?ac:ab;
     var mieA=[], s2=semeDi(o.id+'/alberi'), noA=ALBERI_NO[o.id], altA=ALBERI_ALTROVE[o.id], denA=ALBERI_DENTRO[o.id], t3;      // denA (14 dicembre 2026, riserva 1310): dove la voce ha ALBERI_DENTRO il «dentro» vale anche per la prima scelta, non solo per gli alberi rimessi: un albero pescato fuori si rimette dentro e, se in quaranta prove non trova posto, non si mette (il numero può solo calare); le altre voci identiche      // 12 dicembre 2026 (riserve 1106, 1112): un albero con la chioma dentro quella di un altro della stessa voce, o in un posto che ALBERI_NO esclude, si rimette altrove con un filo di numeri a parte (s2): il filo di prima non cambia, e gli alberi buoni restano dov'erano
@@ -9060,14 +9061,22 @@ function statoUno(o,anno){
        nei cortili. Dal punto di partenza si cerca attorno, a giri sempre più larghi, il primo posto dentro la pianta dove sotto e sopra il mucchio non c'è nulla del monumento, salvo la tettoia di un
        portico; la quota è quella del suolo vero (RM.hSuolo), presa quando il cumulo compare. Nessuna fonte letta li descrive: posto, numero e forma sono schema. */
     var duri=null;
-    function libero(x,z){ var j, i, d, l1, l2; if(x<bb.min.x+.3||x>bb.max.x-.3||z<bb.min.z+.3||z>bb.max.z-.3) return false;
-      if(!duri) duri=piani.filter(function(i){ return !(TP&&Math.round(TP.array[i/3])%10%5===1); });
-      for(j=0;j<duri.length;j++){ i=duri[j]; d=(P0[i+5]-P0[i+8])*(P0[i]-P0[i+6])+(P0[i+6]-P0[i+3])*(P0[i+2]-P0[i+8]); if(Math.abs(d)<1e-9) continue;
-        l1=((P0[i+5]-P0[i+8])*(x-P0[i+6])+(P0[i+6]-P0[i+3])*(z-P0[i+8]))/d; l2=((P0[i+8]-P0[i+2])*(x-P0[i+6])+(P0[i]-P0[i+6])*(z-P0[i+8]))/d; if(l1>=0&&l2>=0&&l1+l2<=1) return false; }
-      return true; }
-    function posaATerra(e){ var g0, a, k, x, z, ok; e.w*=.8; e.h=Math.min(e.h,e.w*.3);
-      for(g0=.2;g0<6;g0+=.2) for(a=0;a<12;a++){ x=e.q[1]+Math.cos(e.ry+a*.5236)*g0; z=e.q[2]+Math.sin(e.ry+a*.5236)*g0; ok=libero(x,z); for(k=0;ok&&k<8;k++) ok=libero(x+Math.cos(k*.785)*e.w*.42,z+Math.sin(k*.785)*e.w*.42);
-        if(!ok||fermi.some(function(f){ return Math.hypot(f[0]-x,f[1]-z)<1.7; })) continue;      // almeno 17 m fra un mucchio e l'altro: i punti di partenza stanno quasi tutti in due angoli
+    /* seconda mano dello stesso giorno (l'utente: «Da lontano i mucchi dei Galbani si notano poco»): più mucchi, di grandezze diverse, addossati ai muri e allungati lungo di loro, dove le celle sono
+       cadute; uno su cinque sta sciolto nel cortile. La pianta occupata si segna una volta sola in una griglia di 50 cm (LG, duri), e ogni prova legge quella. */
+    var LG=0, HG=0;
+    function libero(x,z){ if(x<bb.min.x+.3||x>bb.max.x-.3||z<bb.min.z+.3||z>bb.max.z-.3) return false;
+      if(!duri){ LG=Math.ceil((bb.max.x-bb.min.x)*20); HG=Math.ceil((bb.max.z-bb.min.z)*20); duri=new Uint8Array(LG*HG);
+        piani.forEach(function(i){ if(TP&&Math.round(TP.array[i/3])%10%5===1) return; var ax=P0[i],az=P0[i+2],bx=P0[i+3],bz=P0[i+5],cx=P0[i+6],cz=P0[i+8], d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz), gx, gz, px, pz, l1, l2; if(Math.abs(d)<1e-9) return;
+          var x1=Math.min(LG-1,Math.floor((Math.max(ax,bx,cx)-bb.min.x)*20)), z1=Math.min(HG-1,Math.floor((Math.max(az,bz,cz)-bb.min.z)*20));
+          for(gz=Math.max(0,Math.floor((Math.min(az,bz,cz)-bb.min.z)*20));gz<=z1;gz++) for(gx=Math.max(0,Math.floor((Math.min(ax,bx,cx)-bb.min.x)*20));gx<=x1;gx++){ px=bb.min.x+(gx+.5)/20; pz=bb.min.z+(gz+.5)/20;
+            l1=((bz-cz)*(px-cx)+(cx-bx)*(pz-cz))/d; l2=((cz-az)*(px-cx)+(ax-cx)*(pz-cz))/d; if(l1>=-.02&&l2>=-.02&&l1+l2<=1.02) duri[gz*LG+gx]=1; } }); }
+      return !duri[Math.floor((z-bb.min.z)*20)*LG+Math.floor((x-bb.min.x)*20)]; }
+    function posaATerra(e,n){ var g0, a, k, x, z, ok, v, px, pz, lungo; e.h=e.w*(.24+.12*e.t);
+      for(g0=.2;g0<14;g0+=.2) for(a=0;a<12;a++){ x=e.q[1]+Math.cos(e.ry+a*.5236)*g0; z=e.q[2]+Math.sin(e.ry+a*.5236)*g0; if(!libero(x,z)) continue;
+        px=!libero(x+.62*e.w,z)||!libero(x-.62*e.w,z); pz=!libero(x,z+.62*e.w)||!libero(x,z-.62*e.w); lungo=px&&!pz; if((n%5!==4)!==(px||pz)) continue;      // px, pz: un muro accanto, sull'asse x o z della voce; lungo: il mucchio corre lungo z
+        ok=true; for(k=0;ok&&k<8;k++){ v=e.w*.4; ok=libero(x+Math.cos(k*.785)*v*(lungo?.6:1),z+Math.sin(k*.785)*v*(px&&!lungo?1:lungo?1:.6)); }
+        if(!ok||fermi.some(function(f){ return Math.hypot(f[0]-x,f[1]-z)<.42*(f[3]+e.w); })) continue;
+        if(px||pz){ e.fz=.6; e.ry=o.g.rotation.y+(lungo?PI/2:0)+(e.t-.5)*.4; }
         fermi.push([x,z,0,e.w]); e.p[0]=o.g.position.x+x*c+z*s; e.p[2]=o.g.position.z-x*s+z*c; e.terra=true; e.via=false; return; } }
     var passo=Math.min(.7,Math.max(.35,o.raggio/12)), cand=[], x, z;      // cumuli da quattro a quindici metri, anche sulle terme grandi
     for(x=bb.min.x-.4;x<=bb.max.x+.4;x+=passo) for(z=bb.min.z-.4;z<=bb.max.z+.4;z+=passo){ var xx=x+(rnd()-.5)*passo, zz=z+(rnd()-.5)*passo, dd=crolloJS(o,xx,zz,rv,true); if(dd>.3) cand.push([dd+rnd()*.15,xx,zz,dd]); }
@@ -9075,7 +9084,9 @@ function statoUno(o,anno){
     var n=tel?30:70, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), presi=0, primo=el.length;
     for(i=0;i<cand.length&&presi<n&&i<n*4;i++){ var q=cand[i], y=suolo(q[1],q[2],o.alto*(1-q[3])-.05), w=passo*(1.3+.9*rnd())*(.7+q[3]); if(y<0) continue; presi++;      // solo sopra i piani del monumento (fuori, sulla strada, no); al più quattro prove per cumulo, perché suolo scorre tutti i piani
       var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; e1.q=q; if(!e1.via&&!RM.pietraPrima) posaCumulo(e1,q,o.alto*(1-q[3])-.05); el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
-    var miei=el.slice(primo); if(!RM.pietraPrima&&!VECCHI[o.id]&&miei.length&&miei.every(function(e){ return e.via; })) miei.forEach(posaATerra);
+    var miei=el.slice(primo); if(!RM.pietraPrima&&!VECCHI[o.id]&&miei.length&&miei.every(function(e){ return e.via; })){      // seconda mano dello stesso giorno: tre mucchi per punto (due sui telefoni) e di grandezze diverse, da 5 a 17 m; grandezza, posto di partenza e giro vengono da quelli del primo, senza toccare il filo dei numeri a caso
+      for(i=0;i<(tel?1:2);i++) miei.slice(0,presi).forEach(function(e){ var t=(e.t*(i?5.3:3.1)+.37)%1; miei.push({o:e.o,yc:e.yc,p:e.p.slice(),q:[0,bb.min.x+(bb.max.x-bb.min.x)*(.08+.84*((t*7.9+.31*i)%1)),bb.min.z+(bb.max.z-bb.min.z)*(.12+.76*((t*17.3+.17)%1))],w:.55+1.15*t*t,h:.3,ry:(e.ry+2.1*(i+1))%6.28,t:t,fz:.55+.45*((t*3.7)%1),via:true}); el.push(miei[miei.length-1]); });
+      var t0M=performance.now(); miei.sort(function(a,b){ return b.w-a.w; }).forEach(posaATerra); RM.msMucchi=performance.now()-t0M; }
   });
   if(!el.length) return;
   var B=new RM.Costruttore(), ico=new THREE.IcosahedronGeometry(.5,1), pa=ico.attributes.position, k, r2=RM.casuale?RM.casuale(5):rnd;

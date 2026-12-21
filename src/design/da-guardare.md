@@ -2273,7 +2273,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 ## 261. Pietra dell'800, magazzini di Galba, luce del giorno da scegliere (21 dicembre 2026; riserve 1584, 1585, 1587, 1590)
 
 - 800 e 852, Teatro di Marcello e Colosseo al sole: la pietra è grigia calda, non più color crema. Il 300 e la notte sono come prima.
-- 800, magazzini di Galba, presso l'Emporio: nei cortili ci sono sedici mucchi di macerie a terra. Sono uno schema, e la scheda lo dice.
+- 800, magazzini di Galba, presso l'Emporio: nei cortili ci sono 48 mucchi di macerie (32 sui telefoni), quasi tutti addossati ai muri. Sono uno schema, e la scheda lo dice.
 - 852, Tempio di Venere e Roma: i due «cappelli» sulle colonne erano una chiesa e una casa lontane, allineate dietro. Girando la vista si staccano.
 - DA SCEGLIERE, la luce del giorno: foglio `src/prove/gpietra2/luce.jpg`, tre colonne (oggi, un po' più bassa, più bassa ancora). Nel codice non è cambiato nulla.
 - Non provati: telefono vero, Safari, Firefox, «massima».
+- 800 e 852, Tempio della Pace, portico d'Ottavia, Foro di Cesare: nessuna colonna rimasta sola porta più in cima un blocco d'architrave o un cespuglio (riserva 1591).
