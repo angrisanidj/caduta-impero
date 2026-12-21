@@ -595,12 +595,12 @@ function metti(g,k,x,y,z,ry,s){ O3.position.set(x,y,z); O3.rotation.set(0,ry||0,
    Nel volo fra due tappe una scena mai costruita non si accende di passaggio (prima lampeggiava per un fotogramma quando l'anno del volo ci passava sopra). */
 var CHIAVE_FILI=(LEGGERA?'L':'-')+(RM.leggero?'l':'-')+(VERE?'V':'-');
 var FILI={      // FILI[chiave][scena]=[[rnd, contaP, ANNO_SC] prima, [rnd, contaP, ANNO_SC] dopo] (per il 274 un terzo: rnd all'inizio della folla, vedi «la maschera del 274»); letti l'11 dicembre 2026 con ?scene=tutte sulla versione 20261211-2018 (PC e banco da telefono)
-  '--V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1303,312],[999018456,3730,357]], assedio472:[[999018456,3730,357],[1498726229,3970,472]], trionfo274:[[1498726229,4000,593],[2247209169,5347,274],2243291693],
+  '--V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1303,312],[999018456,3730,357]], alzata357:[[999018456,3730,357],[999018456,3730,357]], assedio472:[[999018456,3730,357],[1498726229,3970,472]], trionfo274:[[1498726229,4000,593],[2247209169,5347,274],2243291693],
     leone852:[[2122657572,5597,663],[2122657572,6620,852]], totila546:[[2380838451,7348,846],[1732935475,7672,546]], fortino552:[[1454441787,7672,546],[2281431845,7941,552]],
     fuga312:[[3823407596,1300,312],[3111235396,1303,312]], prigionieri593:[[1498726229,3970,472],[1498726229,4000,593]], S410:[[2247209169,5347,274],[904444032,5365,410]],      // passo b, letti l'11 dicembre 2026, notte, con ?scene=tutte (src/prove/ottim/p1b/p1b.mjs fili)
     vandali455:[[904444032,5365,410],[3153293024,5487,455]], palazzo455:[[3153293024,5501,493],[3153293024,5530,455]], costante663:[[3153293024,5530,455],[2122657572,5597,663]],
     carlo800:[[2122657572,6691,800],[3592390397,7058,800]], saraceni846:[[3592390397,7058,800],[2380838451,7348,846]], sepoltura476:[[2281431845,7955,552],[2281431845,7957,476]]},
-  'L-V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1302,312],[999018456,3702,357]], assedio472:[[999018456,3702,357],[1498726229,3942,472]], trionfo274:[[1498726229,3972,593],[2247209169,5314,274],2243291693],
+  'L-V':{milvio:[[312,0,312],[3823407596,1300,312]], corteo:[[3111235396,1302,312],[999018456,3702,357]], alzata357:[[999018456,3702,357],[999018456,3702,357]], assedio472:[[999018456,3702,357],[1498726229,3942,472]], trionfo274:[[1498726229,3972,593],[2247209169,5314,274],2243291693],
     leone852:[[2122657572,5549,663],[2122657572,6572,852]], totila546:[[2380838451,7180,846],[1732935475,7504,546]], fortino552:[[1454441787,7504,546],[2281431845,7773,552]],
     fuga312:[[3823407596,1300,312],[3111235396,1302,312]], prigionieri593:[[1498726229,3942,472],[1498726229,3972,593]], S410:[[2247209169,5314,274],[904444032,5329,410]],
     vandali455:[[904444032,5329,410],[3153293024,5439,455]], palazzo455:[[3153293024,5453,493],[3153293024,5482,455]], costante663:[[3153293024,5482,455],[2122657572,5549,663]],
@@ -881,6 +881,97 @@ var corteo=pigra('corteo',356.6,358,function*(){      // function*: costruita a 
   var g=yield* magliaG(B,RM.matPietra()); g.visible=false; g.castShadow=true; RM.scene.add(g);
   return {g:g, da:356.6, a:358, carro:[pc[0],pc[1]]};
 });
+
+/* ---------- 357, in due tempi: il corteo, poi l'alzata dell'obelisco di Costanzo nel Circo Massimo (21 dicembre 2026) ----------
+   L'utente (riserva 1469): la scena del 357 era ferma e «non fa vedere neanche il secondo obelisco innalzato». Fonti lette (src/testi/dossier/scene-21.md, §1): Ammiano XVI 10, 17
+   (Costanzo DECIDE l'obelisco durante la visita, fine aprile-29 maggio 357) e XVII 4, 12-16 (l'alzata: «digestisque ad perpendiculum altis trabibus, ut machinarum cerneres nemus»,
+   funi lunghe e grosse, «hominum milibus multis tamquam molendinarias rotantibus metas», la pietra a lungo sospesa e poi posata «in media»; in cima una sfera di bronzo dorato,
+   colpita subito da un fulmine e sostituita da una fiaccola). Posto e base: Buonfiglio 2018 (come obelisco357 in js/monumenti.js). L'alzata viene quasi certamente DOPO la partenza
+   dell'imperatore: prima il corteo (la scena corteo, qui sopra) e la vista sul circo col solo obelisco di Augusto; poi, «più tardi, senza l'imperatore», l'alzata.
+   Schema, detto in pagina: numero, altezza e posto delle travi, percorso delle funi, numero e forma degli argani (ad asse verticale, spinti da uomini in cerchio come la macina
+   di un mulino), numero degli uomini, durata (accorciata), il traino, il modo (la pietra ruota sul piede accanto alla spina, sospesa si porta sopra la base e vi si posa), la sfera.
+   Gambe e braccia degli uomini ferme. Tutto sta in un gruppo con la posa del circo (x lungo l'asse verso est, pista a 0,12, spina fino a 0,52). Il filo dei numeri a caso (rnd)
+   non si tocca (RM.casuale), contatore delle persone e anno delle vesti tornano com'erano (FILI: la scena lascia il filo come lo trova). Le parti delle persone hanno il nome '357b',
+   col loro tetto: nel secondo tempo il corteo è spento (si vede uno solo dei due gruppi alla volta). Prove: RM_pagina.chiediScena() nel 357, ?scena=<secondi>. */
+var alzata357=pigraV('alzata357',356.6,358,function(){
+  var mC=(RM.MONUMENTI||[]).filter(function(m){ return m.id==='circo'; })[0];
+  var kP=contaP, aP=ANNO_SC; contaP=3570;      // un numero fisso per le vesti; si rimette com'era in fondo
+  var r=RM.casuale(357), G=new THREE.Group(), P2=new THREE.Group(), i, k, c;
+  G.position.copy(mC.g.position); G.rotation.y=mC.g.rotation.y; G.visible=false; G.add(P2); RM.scene.add(G);
+  var XO=-4, YP=.12, ZT=1.1, YT=4.85, T2=13, TSU=17, TA=22, TB=23.6, TC=25.4, TD=26.8, TSF=27.6, FINE=32, OMEGA=.55;      // XO: l'obelisco sull'asse (obelisco357); YP la pista; ZT la pietra distesa accanto alla spina; YT la cima delle travi; i tempi della sequenza
+  var cr=Math.cos(G.rotation.y), sr=Math.sin(G.rotation.y);
+  function W(lx,lz){ return [G.position.x+lx*cr+lz*sr, G.position.z-lx*sr+lz*cr]; }      // dal circo al mondo
+  var B=new RM.Costruttore(), legno=P.tronco;
+  B.scatola(.46,.03,.46,XO,.52,0,P.marmo).scatola(.38,.12,.38,XO,.55,0,P.granitoVaticano);      // poggetto e base di granito, come obelisco357
+  B.scatola(3.7,.04,.34,XO-1.85,YP,ZT,legno).scatola(3.7,.02,.06,XO-1.85,YP+.04,ZT-.12,legno).scatola(3.7,.02,.06,XO-1.85,YP+.04,ZT+.12,legno);      // il traino sotto la pietra distesa (forma nostra)
+  var PX=[XO-1.65,XO-1.1,XO-.55,XO+.55,XO+1.1,XO+1.65], PZ=[-.95,2.25];      // le travi a piombo: due file di sei, ai due lati del posto della base
+  PX.forEach(function(x){ PZ.forEach(function(z){ B.scatola(.07,YT-YP,.07,x,YP,z,legno); }); });
+  PZ.forEach(function(z){ B.scatola(3.4,.06,.06,XO,YT-.06,z,legno).scatola(3.4,.05,.05,XO,YP+1.6,z,legno); });      // le travi lunghe in cima e a mezza altezza
+  [XO-1.65,XO-.55,XO+.55,XO+1.65].forEach(function(x){ B.scatola(.06,.06,3.3,x,YT-.06,.65,legno); });      // le traverse sopra la pietra
+  PZ.forEach(function(z){ for(k=0;k<PX.length-1;k++) fune(B,[PX[k],YP+1.6,z],[PX[k+1],YT-.1,z],.03,legno); });      // controventi
+  var CAP=[]; for(k=0;k<8;k++){ var lx=XO+(k-3.5)*1.6; CAP.push([lx,k%2?-2.3:-3.3]); CAP.push([lx+.4,k%2?3.95:3.2]); }      // sedici argani, otto per parte (numero e posto nostri)
+  CAP.forEach(function(q){ var pz=q[1]<0?PZ[0]:PZ[1], px=PX.reduce(function(a,b){ return Math.abs(b-q[0])<Math.abs(a-q[0])?b:a; });
+    B.cilindro(.04,.2,q[0],YP,q[1],legno,.035,8).scatola(.36,.03,.06,q[0],YP,q[1],legno).scatola(.06,.03,.36,q[0],YP,q[1],legno);      // il fuso dell'argano e il telaio a terra
+    fune(B,[q[0],YP+.08,q[1]],[px,YP+.06,pz+(q[1]<0?-.04:.04)],.014,CORDA); fune(B,[px+.04,YP+.06,pz],[px+.04,YT-.08,pz],.014,CORDA); });      // la fune va a terra fino al piede della trave e sale in cima
+  vicine(B,'357b',[XO-1.5,.6],function(){      // la gente attorno alla pietra (schema); il centro nelle coordinate del circo, come B
+    for(i=0;i<90;i++){ var x=XO-7+r()*9, z=[-1.6,1.65,2.7][i%3]+(r()-.5)*.5;
+      if(CAP.some(function(q){ return Math.hypot(q[0]-x,q[1]-z)<.42; }) || PX.some(function(px){ return Math.abs(px-x)<.12 && PZ.some(function(pz){ return Math.abs(pz-z)<.12; }); })) continue;
+      uomo(B,x,z,YP,[C.tunica,C.folla[1],C.folla[4],C.folla[5]][i%4],null,Math.atan2(XO-x,ZT*.5-z)+(r()-.5)*.6); } },-1);
+  var fisso=B.maglia(RM.matPietra()); fisso.castShadow=fisso.receiveShadow=true; P2.add(fisso);
+  /* la pietra: le misure di obelisco357, ruota sul piede (pivot) */
+  var pivot=new THREE.Object3D(), SB=new RM.Costruttore(), SF=new RM.Costruttore();
+  SB.cilindro(.2,3.25,0,0,0,P.granitoVaticano,.13,4).cono(.13,.25,0,3.25,0,P.granitoVaticano,4);
+  SF.scatola(.02,.04,.02,0,3.48,0,P.oro).geo(new THREE.SphereGeometry(.065,12,8).translate(0,3.58,0),P.oro);      // la sfera di bronzo dorato (misura nostra)
+  var pietra=SB.maglia(RM.matPietra()), sfera=SF.maglia(RM.matPietra()); pivot.add(pietra); pivot.add(sfera); P2.add(pivot);
+  /* le funi dalle traverse alla pietra (si muovono con lei): un cubo stirato per istanza */
+  var RB=new RM.Costruttore(); RB.scatola(1,1,1,0,-.5,0,CORDA);
+  var ANC=[]; [XO-.55,XO+.55].forEach(function(x){ [.1,.45,.8,1.15].forEach(function(z,j){ ANC.push({a:[x,YT-.08,z], h:j%2?2.0:2.7}); }); });
+  var funi=new THREE.InstancedMesh(RB.geometria(),RM.matPietra(),ANC.length); funi.frustumCulled=false; funi.castShadow=false; funi.receiveShadow=true; funi.instanceMatrix.setUsage(THREE.DynamicDrawUsage); P2.add(funi);
+  /* gli argani: le stanghe (cinque bracci) e gli uomini che le spingono, due per braccio, curvi in avanti con le braccia tese (forma come chi lavora nel 455) */
+  var SG=new RM.Costruttore(); for(k=0;k<5;k++){ var be=k*Math.PI*2/5; SG.scatola(.25,.012,.012,.125*Math.cos(be),YP+.1,.125*Math.sin(be),legno,-be); }
+  var stanghe=new THREE.InstancedMesh(SG.geometria(),RM.matPietra(),CAP.length); stanghe.frustumCulled=false; stanghe.castShadow=false; stanghe.receiveShadow=true; stanghe.instanceMatrix.setUsage(THREE.DynamicDrawUsage); P2.add(stanghe);
+  function spinge(Q,col){ var o=opzioni(col,null,null,contaP++), ang=o.k?.55:.35; o.posa=null; o.braccia=2;
+    function piega(g){ var p=g.attributes.position, n=g.attributes.normal; for(var j=0;j<p.count;j++){ var h=p.getY(j)-.084; if(h<=0) continue; var a=ang*Math.min(1,h/.033), cc=Math.cos(a), ss=Math.sin(a);
+      p.setXYZ(j,p.getX(j),.084+cc*h-ss*p.getZ(j),ss*h+cc*p.getZ(j)); n.setXYZ(j,n.getX(j),cc*n.getY(j)-ss*n.getZ(j),ss*n.getY(j)+cc*n.getZ(j)); } return g; }      // come fatica (455), più sotto
+    if(DETT){ emetti(Q,'spinge'+ang+'|'+chiaveP(o),function(){ return piega(personaGeo(o)); },locale(0,0,0,0),o.veste); return; }
+    Q.geo(piega(sagoma(o,col).clone()),col); [-1,1].forEach(function(s){ Q.scatola(.012,.012,.057,s*.018,.126,.024,col); }); }
+  var NU=CAP.length*10, GIRO=[0,1].map(function(c2){ var m=istanze(function(Q){ spinge(Q,c2?C.folla[1]:C.tunica); },NU/2,'357b','argano'+c2,-2);
+    m.count=NU/2; m.visible=true; m.castShadow=false; m.frustumCulled=false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if(m.userData.gd){ m.userData.gd.castShadow=false; m.userData.gd.frustumCulled=false; } P2.add(m); return m; });
+  contaP=kP; ANNO_SC=aP;
+  var M4=new THREE.Matrix4(), V0=new THREE.Vector3(), VD=new THREE.Vector3(), SU=new THREE.Vector3(0,1,0), SC=new THREE.Vector3(), statoO=null, volato=false;
+  function ss(a,b,x){ var u=Math.max(0,Math.min(1,(x-a)/(b-a))); return u*u*(3-2*u); }
+  function ombra(){ if(RM.chiediOmbra) RM.chiediOmbra(); }      // la mappa delle ombre non si rifà da sola (js/base.js)
+  function posa(t){
+    var th=Math.PI/2*(1-ss(TSU,TA,t)), y=.38+.07*ss(TSU,TA,t)+.52*ss(TA,TB,t)-.3*ss(TC,TD,t), z=ZT*(1-ss(TB,TC,t));      // distesa (piede a 0,38 sul traino), poi dritta accanto alla spina, sollevata, portata sopra la base, posata (cima della base a 0,67)
+    pivot.position.set(XO,y,z); pivot.rotation.set(0,0,th);
+    ANC.forEach(function(q,j){ var px=XO-q.h*Math.sin(th), py=y+q.h*Math.cos(th);
+      V0.set(q.a[0],q.a[1],q.a[2]); VD.set(px-q.a[0],py-q.a[1],z-q.a[2]); var L=VD.length(); if(Math.abs(VD.x)+Math.abs(VD.z)<1e-5*L) VD.x+=1e-4*L;
+      M4.lookAt(SC.set(0,0,0),VD,SU); M4.scale(V0.set(.013,.013,L)); M4.setPosition(q.a[0]+VD.x/2,q.a[1]+VD.y/2,q.a[2]+VD.z/2); funi.setMatrixAt(j,M4); });
+    funi.instanceMatrix.needsUpdate=true;
+    var fi=OMEGA*Math.max(0,Math.min(t,TD)-TSU), n=0;      // gli argani girano solo mentre la pietra sale
+    CAP.forEach(function(q,ci){ var f0=fi+ci*.7; metti(stanghe,ci,q[0],0,q[1],-(f0+.16));
+      for(var a2=0;a2<5;a2++) for(var s2=0;s2<2;s2++){ var al=f0+a2*Math.PI*2/5, rr=s2?.21:.13, m=GIRO[n%2]; metti(m,n>>1,q[0]+rr*Math.cos(al),YP,q[1]+rr*Math.sin(al),-al); n++; } });
+    stanghe.instanceMatrix.needsUpdate=true; GIRO.forEach(function(m){ m.instanceMatrix.needsUpdate=true; });
+  }
+  function STRETTO(){ return (RM.camera&&RM.camera.aspect||1)<.85; }      // telefono in verticale, come in alto()
+  function vistaCirco(lx,lz,dx,dz,dy){ var t=W(lx,lz), c=W(lx+dx,lz+dz); return alto(RM.adatta({t:t, c:[c[0],G.position.y+YP+dy,c[1]]})); }      // dal lato del Palatino, verso ovest: il sole (da ovest-nord-ovest) illumina le facce viste
+  var seq357=sequenza({fine:FINE, attesa:1.8, visibile:function(){ return G.visible; },
+    righe:[[0,"1 · Primavera del 357 · Costanzo II entra a Roma su un carro d'oro",'1 · Costanzo II entra a Roma'],[8.5,'2 · Al Circo Massimo decide di innalzare un secondo obelisco (Ammiano)','2 · Al circo decide un secondo obelisco'],
+      [T2,"3 · Più tardi, senza l'imperatore: l'obelisco arrivato dal Nilo giace nel circo",'3 · Più tardi: la pietra giace nel circo'],[TSU,'4 · Molte migliaia di uomini girano gli argani: la pietra sale piano e resta a lungo sospesa (Ammiano)','4 · Gli argani alzano la pietra'],
+      [TSF,'5 · In cima una sfera dorata; colpita da un fulmine, sarà sostituita da una fiaccola','5 · In cima una sfera dorata']],
+    azioni:[[7.5,function(){ volato=true; var v=STRETTO()?vistaCirco(-1,0,-30,-34,30):vistaCirco(-1,0,-24,-26,21); RM.volaA(v.t,v.c,3); }],
+      [12.6,function(){ var v=STRETTO()?vistaCirco(XO-1,.5,-34,-13,21):vistaCirco(XO-1,.5,-18,-7,9.5); RM.volaA(v.t,v.c,2.8); }]],      // da ovest, un poco dal lato del Palatino e più in basso: la pietra si legge fra le travi, sopra le case del Palatino anche col giro lento
+    disegna:function(t){
+      var su=t>=T2; if(P2.visible!==su){ P2.visible=su; ombra(); }
+      if(t<7.5) volato=false;
+      if(corteo.g && !MENO && G.visible) corteo.g.visible=!(volato && t>=T2);      // nel secondo tempo il corteo (e il nome di Costanzo) si spegne, se la vista è andata al circo
+      if(!su) return;
+      posa(t); sfera.visible=t>=TSF;
+      var st=t>TSU&&t<TD?0:1; if(st!==statoO){ statoO=st; pietra.castShadow=sfera.castShadow=!!st; ombra(); } }});      // mentre si muove la pietra non fa ombra (la mappa delle ombre resterebbe indietro); ferma sì
+  seq357.disegna(FINE);      // il quadro finale, prima che parta
+  return {g:G, da:356.6, a:357.7, seq:seq357, pivot:pivot, pietra:pietra};      // a 357,7: dal 357,75 l'obelisco vero (obelisco357) sta dove la scena lo posa, e le due pietre non si sovrappongono; pivot e pietra: per le prove
+});
+ANIMA[357]=function(){ avvia(pronta(alzata357).seq); };
 
 /* ---------- 472: Ricimero assedia Antemio ----------
    Fonti (src/testi/scene-roma-fonti.md, sezione 1): Paolo Diacono, Historia Romana XV 3, il campo «apud Anicionis pontem» (ponte non identificato: ponte Milvio è un'ipotesi
@@ -3228,7 +3319,7 @@ var modScena=function(anno){
   if(chiesta && Math.abs(anno-chiesta.anno)>1.5) chiudiScena(true);      // un salto d'anno («Prima e dopo», itinerario, linea del tempo) chiude la scena chiesta
   var vu=voluta();      // le figure solo se chieste (vedi «scene su richiesta»)
   if(vu && !RM.inViaggio) PIGRE.forEach(function(s){ if(!s.auto && !s.fatta && anno>=s.da && anno<s.a) costruisci(s); });      // quelle che mancano, nell'ordine del file (si veda pronta)
-  [milvio,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(s.fa) accendi(s,v); else s.g.visible=v; });      // s.fa: una scena costruita quando serve (si veda «scene a richiesta»)
+  [milvio,corteo,alzata357,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(s.fa) accendi(s,v); else s.g.visible=v; });      // s.fa: una scena costruita quando serve (si veda «scene a richiesta»)
   [teatro493,casali756].forEach(function(s){ s.g.visible=anno>=s.da&&anno<s.a; });      // stati della città: il ponteggio del teatro, i casali bruciati (automatici)
   [fuga312,carlo800,S410].forEach(function(s){ var v=vu&&anno>=s.da&&anno<s.a; if(!s.fatta){ s.acceso=false; return; } if(v&&!s.acceso&&s.seq.t==null) quadro(s.seq); s.acceso=v; s.tutte.forEach(function(m){ m.visible=v; }); });      // le scene animate: prima che partano, il quadro finale
   if(interno800 && !carlo800.acceso){ interno800.mostra(false); interno800.taglio(0); meno800=null; breve(null); }      // fuori dall'800 San Pietro torna intera (e la didascalia torna intera)
@@ -3466,7 +3557,7 @@ function regia(t,modo){
    programmi; tolto il velo la scena è intera e parte la regia di prima (a tutto schermo la vista resta dov'è). «Chiudi la scena», un'altra tappa o un salto d'anno la spengono:
    le scene costruite quando servono si tolgono dalla città e lasciano andare le loro geometrie (non le forme comuni delle persone, BASI, né i materiali, che sono della città);
    rifatte, sono identiche (stesso filo, FILI). Le scene scritte nel file come prima (vedi l'elenco nel rapporto in src/design/da-recuperare.md) restano costruite e spente. */
-var SCENE_T=[milvio,fuga312,corteo,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546,S410,{da:851.6,a:853},{da:551.6,a:553}];      // le ultime due: la processione e la sequenza dell'852, lo schieramento di Narsete
+var SCENE_T=[milvio,fuga312,corteo,alzata357,assedio472,prigionieri593,sepoltura476,trionfo274,palazzo455,vandali455,costante663,leone852,carlo800,saraceni846,totila546,S410,{da:851.6,a:853},{da:551.6,a:553}];      // le ultime due: la processione e la sequenza dell'852, lo schieramento di Narsete
 var costruendo=null, ultimaAttesa=null, btnScena=null, btnRivedi=null, veloEl=null;
 function sceneDi(t){ if(!t||t.intermezzo) return []; return SCENE_T.filter(function(s){ return inAnno(s,t.anno); }); }
 function lascia(s){      // la scena torna da costruire: via dalla città, geometrie liberate, parti delle persone tolte

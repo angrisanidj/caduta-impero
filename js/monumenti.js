@@ -4132,15 +4132,19 @@ var M=[
  }},
  /* Il secondo obelisco della spina, portato da Costanzo II: «obeliscus Romae in circo erectus est maximo» (Ammiano XVII 4.1), nel 357. Alto 32,50 m, di granito rosso
     (Platner e Ashby, Obeliscus Constantii). In cima una sfera di bronzo dorato, colpita subito da un fulmine e sostituita da una fiaccola di bronzo dorato (Ammiano XVII 4.15).
-    Ammiano lo dice messo «in media», ma nel mezzo della spina stava già quello di Augusto: il punto, 35 m a est di quello, è una nostra scelta. Che fosse ancora in piedi nell'852 non si sa. */
- {id:'obelisco357', nome:'Obelisco di Costanzo II', x:2.78,z:73.12, ry:-.651, come:'circo', fa:function(B){
-    B.scatola(.62,.36,.62,0,.52,0,P.marmo);                                                       // il basamento, con l'iscrizione di Costanzo sui quattro lati
-    B.cilindro(.2,3.25,0,.88,0,P.granitoVaticano,.13,4).cono(.13,.25,0,4.13,0,P.granitoVaticano,4);                   // fusto e cuspide; 3 dicembre 2026: granito rosato dalle fotografie di piazza San Giovanni, non più color sabbia
+    Ammiano lo dice messo «in media», ma nel mezzo della spina stava già quello di Augusto. Che fosse ancora in piedi nell'852 non si sa.
+    21 dicembre 2026 (scena del 357 in due tempi): il posto viene dalle indagini geofisiche dell'ISPRA (Buonfiglio 2018, letto in src/testi/dossier/scene-21.md §1.3 bis): Augusto al
+    centro della spina, Costanzo 30 m più a OVEST, davanti al Palatino. Prima stava 35 m a est di Augusto (scelta nostra, rovesciata). Qui la voce sta sull'asse a -4 unità dal centro del
+    circo (Augusto a -1). Basamento: poggetto di marmo e base di granito rosso larga 3,8 m (Mercati, letto da Buonfiglio), cima a 5,5 m sopra la pista; la spina del modello è alta
+    4 m contro circa 2,4, quindi della base di granito si vede poco più di 1 m invece di 3 (riserva 1569). Fusto, cuspide e fiaccola abbassati di 2,1 m con la base. */
+ {id:'obelisco357', nome:'Obelisco di Costanzo II', x:-3.182,z:68.576, ry:-.651, come:'circo', fa:function(B){
+    B.scatola(.46,.03,.46,0,.52,0,P.marmo).scatola(.38,.12,.38,0,.55,0,P.granitoVaticano);                   // il poggetto di marmo e la base di granito (larga 3,8 m: la cima a 0,67, 5,5 m sopra la pista, che sta a 0,12)
+    B.cilindro(.2,3.25,0,.67,0,P.granitoVaticano,.13,4).cono(.13,.25,0,3.92,0,P.granitoVaticano,4);                   // fusto e cuspide; 3 dicembre 2026: granito rosato dalle fotografie di piazza San Giovanni, non più color sabbia
  }},
  /* La fiaccola di bronzo dorato in cima all'obelisco (Ammiano XVII 4.15), a parte dal 25 novembre 2026 perché possa sparire: quando sia stata tolta non si sa; nel modello
     va via nel 663 con Costante II, che porta via «omnia quae erant in aere ad ornatum civitatis» (Liber Pontificalis, vita di Vitaliano). Scelta dichiarata nella scheda. */
- {id:'fiaccola357', x:2.78,z:73.12, ry:-.651, come:'circo', fa:function(B){
-    B.cilindro(.025,.2,0,4.38,0,P.oro,.05,6).cono(.06,.14,0,4.58,0,P.oro,6);                         // la fiaccola dorata
+ {id:'fiaccola357', x:-3.182,z:68.576, ry:-.651, come:'circo', fa:function(B){      // 21 dicembre 2026: col suo obelisco (qui sopra), 30 m a ovest di quello di Augusto e 2,1 m più in basso
+    B.cilindro(.025,.2,0,4.17,0,P.oro,.05,6).cono(.06,.14,0,4.37,0,P.oro,6);                         // la fiaccola dorata
  }},
  /* Dopo le ultime corse (550) la valle non è più drenata: la pista diventa un velo di fango e pozze. Che il circo si interrasse è certo («gradually buried under waterlogged alluvial soil»,
     en.wikipedia «Circus Maximus»: oggi la pista sta circa 6 m sotto il suolo; nel 1587 gli obelischi erano a circa 7 m, Platner e Ashby). Quanto deposito ci fosse nell'852 non lo sappiamo:

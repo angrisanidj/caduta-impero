@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-21T00:46:02.724Z",
- "commit": "ab2653e",
- "costruzione_ms": 26793,
+ "quando": "2026-12-21T01:57:04.546Z",
+ "commit": "e5d88ca",
+ "costruzione_ms": 26614,
  "anni": {
   "235": {
    "anno": 235,
@@ -7183,16 +7183,16 @@
     }
    },
    "tempi": {
-    "prepara": 1103,
-    "strade": 541,
-    "piani": 166,
-    "acquedotti": 9,
-    "appoggio": 28,
-    "scale": 68,
-    "ingressi": 82,
-    "ingombri": 489,
-    "facce": 188,
-    "gente": 229
+    "prepara": 1041,
+    "strade": 704,
+    "piani": 173,
+    "acquedotti": 8,
+    "appoggio": 26,
+    "scale": 64,
+    "ingressi": 44,
+    "ingombri": 526,
+    "facce": 209,
+    "gente": 212
    },
    "dati": {
     "tappe": 59,
@@ -7213,7 +7213,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3341
+   "ms": 3468
   },
   "300": {
    "anno": 300,
@@ -14402,15 +14402,15 @@
    },
    "tempi": {
     "prepara": 1167,
-    "strade": 630,
-    "piani": 214,
-    "acquedotti": 5,
-    "appoggio": 56,
-    "scale": 142,
-    "ingressi": 46,
-    "ingombri": 468,
-    "facce": 186,
-    "gente": 241
+    "strade": 685,
+    "piani": 145,
+    "acquedotti": 7,
+    "appoggio": 25,
+    "scale": 85,
+    "ingressi": 41,
+    "ingombri": 560,
+    "facce": 179,
+    "gente": 161
    },
    "dati": {
     "tappe": 59,
@@ -14431,7 +14431,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 3801
+   "ms": 3393
   },
   "410": {
    "anno": 410,
@@ -17322,12 +17322,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": 28.3,
-       "z": 731.3,
-       "che": "fiaccola357, senza nome a (27.8, 731.2), Circo Massimo (come: circo): sospeso di 450 cm",
+       "x": -31.3,
+       "z": 685.8,
+       "che": "fiaccola357, senza nome a (-31.8, 685.8), Circo Massimo (come: circo): sospeso di 450 cm",
        "quanto": 450,
        "dove": "Circo Massimo",
-       "monumento": "fiaccola357, senza nome a (27.8, 731.2), Circo Massimo",
+       "monumento": "fiaccola357, senza nome a (-31.8, 685.8), Circo Massimo",
        "tipo": "sospeso"
       },
       {
@@ -18768,16 +18768,16 @@
     }
    },
    "tempi": {
-    "prepara": 1320,
-    "strade": 537,
-    "piani": 158,
-    "acquedotti": 6,
-    "appoggio": 25,
-    "scale": 69,
-    "ingressi": 51,
-    "ingombri": 507,
-    "facce": 188,
-    "gente": 166
+    "prepara": 1192,
+    "strade": 496,
+    "piani": 151,
+    "acquedotti": 5,
+    "appoggio": 22,
+    "scale": 57,
+    "ingressi": 45,
+    "ingombri": 488,
+    "facce": 184,
+    "gente": 162
    },
    "dati": {
     "tappe": 59,
@@ -18792,13 +18792,13 @@
    },
    "peso": {
     "disegni": 284,
-    "triangoli": 2217156,
+    "triangoli": 2217170,
     "programmi": 88,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3562
+   "ms": 3160
   },
   "550": {
    "anno": 550,
@@ -21685,12 +21685,12 @@
        "tipo": "sepolto"
       },
       {
-       "x": 28.3,
-       "z": 731.3,
-       "che": "fiaccola357, senza nome a (27.8, 731.2), Circo Massimo (come: circo): sospeso di 450 cm",
+       "x": -31.3,
+       "z": 685.8,
+       "che": "fiaccola357, senza nome a (-31.8, 685.8), Circo Massimo (come: circo): sospeso di 450 cm",
        "quanto": 450,
        "dove": "Circo Massimo",
-       "monumento": "fiaccola357, senza nome a (27.8, 731.2), Circo Massimo",
+       "monumento": "fiaccola357, senza nome a (-31.8, 685.8), Circo Massimo",
        "tipo": "sospeso"
       },
       {
@@ -23352,16 +23352,16 @@
     }
    },
    "tempi": {
-    "prepara": 1242,
-    "strade": 495,
-    "piani": 171,
-    "acquedotti": 5,
+    "prepara": 1288,
+    "strade": 590,
+    "piani": 165,
+    "acquedotti": 6,
     "appoggio": 26,
-    "scale": 75,
-    "ingressi": 48,
-    "ingombri": 914,
-    "facce": 271,
-    "gente": 26
+    "scale": 62,
+    "ingressi": 76,
+    "ingombri": 638,
+    "facce": 179,
+    "gente": 11
    },
    "dati": {
     "tappe": 59,
@@ -23376,13 +23376,13 @@
    },
    "peso": {
     "disegni": 259,
-    "triangoli": 2828797,
+    "triangoli": 2828811,
     "programmi": 88,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3722
+   "ms": 3443
   },
   "800": {
    "anno": 800,
@@ -28104,16 +28104,16 @@
     }
    },
    "tempi": {
-    "prepara": 1749,
-    "strade": 633,
-    "piani": 160,
-    "acquedotti": 6,
-    "appoggio": 22,
-    "scale": 63,
-    "ingressi": 55,
-    "ingombri": 514,
-    "facce": 188,
-    "gente": 16
+    "prepara": 1689,
+    "strade": 666,
+    "piani": 148,
+    "acquedotti": 8,
+    "appoggio": 26,
+    "scale": 66,
+    "ingressi": 49,
+    "ingombri": 490,
+    "facce": 186,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -28128,13 +28128,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3065153,
+    "triangoli": 3065167,
     "programmi": 88,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4208
+   "ms": 4163
   },
   "852": {
    "anno": 852,
@@ -33370,16 +33370,16 @@
     }
    },
    "tempi": {
-    "prepara": 1333,
-    "strade": 538,
-    "piani": 146,
-    "acquedotti": 4,
-    "appoggio": 22,
-    "scale": 59,
-    "ingressi": 47,
-    "ingombri": 484,
-    "facce": 204,
-    "gente": 16
+    "prepara": 1610,
+    "strade": 508,
+    "piani": 162,
+    "acquedotti": 6,
+    "appoggio": 23,
+    "scale": 80,
+    "ingressi": 56,
+    "ingombri": 500,
+    "facce": 189,
+    "gente": 18
    },
    "dati": {
     "tappe": 59,
@@ -33394,18 +33394,18 @@
    },
    "peso": {
     "disegni": 264,
-    "triangoli": 3094010,
+    "triangoli": 3094024,
     "programmi": 88,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3592
+   "ms": 3893
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 14986,
+  "ms": 15173,
   "errori": 0,
   "testi": []
  },
