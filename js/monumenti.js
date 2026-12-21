@@ -9056,12 +9056,26 @@ function statoUno(o,anno){
         if(n>=6){ if(fermi.some(function(f){ return Math.abs(f[2]-r.y)<.4&&Math.hypot(f[0]-q[1],f[1]-q[2])<.22*(f[3]+e.w); })) break; fermi.push([q[1],q[2],r.y,e.w]); e.p[1]=o.g.position.y+r.y-.01; return; }
         sopra=r.y-.02; }
       e.via=true; }
+    /* 21 dicembre 2026, chiusura (riserva 1587): dove nessun cumulo ha trovato un pavimento (i magazzini di Galba: i punti cadono sui tetti e i cortili non hanno un piano loro) i cumuli vanno a terra
+       nei cortili. Dal punto di partenza si cerca attorno, a giri sempre più larghi, il primo posto dentro la pianta dove sotto e sopra il mucchio non c'è nulla del monumento, salvo la tettoia di un
+       portico; la quota è quella del suolo vero (RM.hSuolo), presa quando il cumulo compare. Nessuna fonte letta li descrive: posto, numero e forma sono schema. */
+    var duri=null;
+    function libero(x,z){ var j, i, d, l1, l2; if(x<bb.min.x+.3||x>bb.max.x-.3||z<bb.min.z+.3||z>bb.max.z-.3) return false;
+      if(!duri) duri=piani.filter(function(i){ return !(TP&&Math.round(TP.array[i/3])%10%5===1); });
+      for(j=0;j<duri.length;j++){ i=duri[j]; d=(P0[i+5]-P0[i+8])*(P0[i]-P0[i+6])+(P0[i+6]-P0[i+3])*(P0[i+2]-P0[i+8]); if(Math.abs(d)<1e-9) continue;
+        l1=((P0[i+5]-P0[i+8])*(x-P0[i+6])+(P0[i+6]-P0[i+3])*(z-P0[i+8]))/d; l2=((P0[i+8]-P0[i+2])*(x-P0[i+6])+(P0[i]-P0[i+6])*(z-P0[i+8]))/d; if(l1>=0&&l2>=0&&l1+l2<=1) return false; }
+      return true; }
+    function posaATerra(e){ var g0, a, k, x, z, ok; e.w*=.8; e.h=Math.min(e.h,e.w*.3);
+      for(g0=.2;g0<6;g0+=.2) for(a=0;a<12;a++){ x=e.q[1]+Math.cos(e.ry+a*.5236)*g0; z=e.q[2]+Math.sin(e.ry+a*.5236)*g0; ok=libero(x,z); for(k=0;ok&&k<8;k++) ok=libero(x+Math.cos(k*.785)*e.w*.42,z+Math.sin(k*.785)*e.w*.42);
+        if(!ok||fermi.some(function(f){ return Math.hypot(f[0]-x,f[1]-z)<1.7; })) continue;      // almeno 17 m fra un mucchio e l'altro: i punti di partenza stanno quasi tutti in due angoli
+        fermi.push([x,z,0,e.w]); e.p[0]=o.g.position.x+x*c+z*s; e.p[2]=o.g.position.z-x*s+z*c; e.terra=true; e.via=false; return; } }
     var passo=Math.min(.7,Math.max(.35,o.raggio/12)), cand=[], x, z;      // cumuli da quattro a quindici metri, anche sulle terme grandi
     for(x=bb.min.x-.4;x<=bb.max.x+.4;x+=passo) for(z=bb.min.z-.4;z<=bb.max.z+.4;z+=passo){ var xx=x+(rnd()-.5)*passo, zz=z+(rnd()-.5)*passo, dd=crolloJS(o,xx,zz,rv,true); if(dd>.3) cand.push([dd+rnd()*.15,xx,zz,dd]); }
     cand.sort(function(a,b){ return b[0]-a[0]; });
-    var n=tel?30:70, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), presi=0;
+    var n=tel?30:70, c=Math.cos(o.g.rotation.y), s=Math.sin(o.g.rotation.y), presi=0, primo=el.length;
     for(i=0;i<cand.length&&presi<n&&i<n*4;i++){ var q=cand[i], y=suolo(q[1],q[2],o.alto*(1-q[3])-.05), w=passo*(1.3+.9*rnd())*(.7+q[3]); if(y<0) continue; presi++;      // solo sopra i piani del monumento (fuori, sulla strada, no); al più quattro prove per cumulo, perché suolo scorre tutti i piani
-      var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; if(!e1.via&&!RM.pietraPrima) posaCumulo(e1,q,o.alto*(1-q[3])-.05); el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
+      var e1={o:o, yc:yc, p:[o.g.position.x+q[1]*c+q[2]*s, o.g.position.y+y, o.g.position.z-q[1]*s+q[2]*c], w:w, h:w*(.22+.2*rnd())*Math.min(1,.4+q[3]), ry:rnd()*6.28, t:rnd()}; e1.via=!!VECCHI[o.id]; e1.q=q; if(!e1.via&&!RM.pietraPrima) posaCumulo(e1,q,o.alto*(1-q[3])-.05); el.push(e1); }      // VECCHI: i cumuli restano nella maglia ma non si mostrano mai (la maglia resta grande uguale e base.js la divide per zone come prima)
+    var miei=el.slice(primo); if(!RM.pietraPrima&&!VECCHI[o.id]&&miei.length&&miei.every(function(e){ return e.via; })) miei.forEach(posaATerra);
   });
   if(!el.length) return;
   var B=new RM.Costruttore(), ico=new THREE.IcosahedronGeometry(.5,1), pa=ico.attributes.position, k, r2=RM.casuale?RM.casuale(5):rnd;
@@ -9084,6 +9098,7 @@ function statoUno(o,anno){
   el.forEach(function(e,j){ e.col=new THREE.Color().copy(NUC).lerp(MAT,e.t*.6); m.setColorAt(j,e.col); });      // calcestruzzo e mattone: il nucleo e il paramento dei muri caduti (i colori ci sono prima del primo disegno: three r128 non rifà il programma se arrivano dopo)
   var modMacerie=function(anno){ if(anno===ultimo || (RM.inViaggio && Math.abs(anno-ultimo)<.05)) return; ultimo=anno; var j=0;      // all'arrivo l'anno esatto
     el.forEach(function(e){ var v=e.o.g.visible&&!e.via?RM.sfuma(e.yc-.4,e.yc+.1,anno):0; if(v<=0) return;      // arrivano con il crollo (e.via: si veda VECCHI)
+      if(e.terra){ var ka, yt=1e9; for(ka=0;ka<8;ka++) yt=Math.min(yt,RM.hSuolo(e.p[0]+Math.cos(ka*.785)*e.w*.42,e.p[2]+Math.sin(ka*.785)*e.w*.42)); e.p[1]=yt-.01; e.terra=false; }      // il suolo disegnato, al punto più basso sotto il mucchio
       d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(e.w*v,e.h*v,e.w*(e.fz||.8)*v); d.updateMatrix(); m.setColorAt(j,cc.copy(e.col).multiply(e.o.mat.color)); m.setMatrixAt(j++,d.matrix); });
     m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; if(m.instanceColor) m.instanceColor.needsUpdate=true; };
   modMacerie.arrivo=0; RM.moduli.push(modMacerie);      // sul telefono nel viaggio non lavora (js/pagina.js)

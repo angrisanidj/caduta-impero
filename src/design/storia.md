@@ -1014,3 +1014,11 @@ Consegna `src/prove/consegne/consegna-fori-giro-1-pavimenti-verso-muro.md`; misu
 - REGOLE NATE QUI: un colore si misura sullo schermo e si cerca quale strato lo carica, prima di toccare la tavolozza; chi cambia `P.travertino` controlla `LUCE_PIETRA` e `GRIGIO_S`, perché patina e degrado riconoscono la pietra dal suo colore; chi toglie il giallo al sole riguarda le ombre degli anni tardi, che diventano fredde.
 - Pubblicato insieme: Poitiers e Napoli, due patch dell'altro agente (riserva 1589, scheda 260). La sessione principale ha guardato da sé l'alba dell'846 e l'interno di San Pietro dell'800 (`src/prove/g846/conf846.jpg`, `conf800.jpg`, contro `?pietra=prima`): stessa luce di prima.
 - Sola ricerca, lo stesso giorno (materiali portati dall'utente): spina del circo (`src/testi/dossier/circo-spina.md`), scene in seconda mano (`src/testi/dossier/scene-21.md`, sezione 7), Tempio della Pace (`src/testi/dossier/tempio-della-pace.md`: il complesso del modello è forse più piccolo del vero di un quinto, da misurare).
+
+## Pietra, chiusura: travertino lasciato, mucchi di Galba, luce da scegliere (21 dicembre 2026; riserve 1584, 1585, 1587, 1590-1592, scheda 261; cartella `src/prove/gpietra2/`)
+
+- `js/costruttore.js`, riga `ptC=mix(…)` della patina: fattore vec3(0.86,1.0,1.22) solo di giorno (`ptDay`), sulle facce al sole (`ptSo`) e sul travertino (`vColor.b` sotto 0,87 di `vColor.r`). Marcello nell'800 da C* 10,4 a 6,2, Colosseo da 13,0 a 7,4; luminosità ferma entro 0,5; tutto il resto misurato identico.
+- `js/monumenti.js`: `posaATerra` (con `duri` e `libero`) per i monumenti di cui nessun cumulo trova un piano: oggi solo `horreagalbae`, 16 mucchi. Nessun numero a caso in più; con `?pietra=prima` non vale.
+- I «cappelli» di Venere e Roma erano uno sfondo allineato alle colonne. REGOLA: prima di cercare un difetto di geometria in una veduta si spara il raggio dalla camera e si nasconde l'oggetto che risponde (`s-cap3.js`, `s-cap4.js`).
+- Collaudo completo: nessuna classe cambiata, disegni +0, triangoli 0,0%, programmi 88. Firma delle case a filo uguale a HEAD, ma diversa secondo la qualità (riserva 1592): per confrontarla si usa la stessa qualità.
+- Luce del giorno più bassa: solo vedute (`luce.jpg`), sceglie l'utente.

@@ -2269,3 +2269,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «Poitiers», primi quattro quadri, sul telefono in piedi: la carta è più grande e i nomi non si toccano più. La battaglia non è cambiata.
 - «Dove finirono i Romani», quadro del 552: sulla carta c'è il nome di Napoli, una volta sola.
 - Non provati: telefono vero, Safari, Firefox, tempi per fotogramma, stacco animato fra carta e battaglia.
+
+## 261. Pietra dell'800, magazzini di Galba, luce del giorno da scegliere (21 dicembre 2026; riserve 1584, 1585, 1587, 1590)
+
+- 800 e 852, Teatro di Marcello e Colosseo al sole: la pietra è grigia calda, non più color crema. Il 300 e la notte sono come prima.
+- 800, magazzini di Galba, presso l'Emporio: nei cortili ci sono sedici mucchi di macerie a terra. Sono uno schema, e la scheda lo dice.
+- 852, Tempio di Venere e Roma: i due «cappelli» sulle colonne erano una chiesa e una casa lontane, allineate dietro. Girando la vista si staccano.
+- DA SCEGLIERE, la luce del giorno: foglio `src/prove/gpietra2/luce.jpg`, tre colonne (oggi, un po' più bassa, più bassa ancora). Nel codice non è cambiato nulla.
+- Non provati: telefono vero, Safari, Firefox, «massima».
