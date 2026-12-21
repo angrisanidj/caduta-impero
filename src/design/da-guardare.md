@@ -2286,3 +2286,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Da rileggere: i testi, che sono una bozza (`src/prove/ottim/altro/pacchetto-mura-4077dcb/TESTI.md`, salvo il quadro 12: «San Pietro e San Paolo sorgono fuori dalla cinta»).
 - Da guardare: il quadro 5, col muro che cresce sopra quello vecchio, e il 13, dove la carta stringe sulla città leonina.
 - Non provati: telefono vero, Safari, Firefox.
+
+## 263. «Le mura di Roma» ridisegnata e «San Pietro, storia di un luogo» (21 dicembre 2026)
+
+- «Le mura di Roma» (tappe 271, 537, 546, 846, 852): piramide, porta Appia, ala del merlo, danno di Totila, rattoppo, i tre papi, la città leonina. Si capisce a che cosa serve l'ala? Si capisce dove agì ogni papa?
+- «San Pietro, storia di un luogo» (tappe 235, 330, 630, 800, 846, 852): dodici quadri, dal circo con l'obelisco a piazza San Pietro.
+- I TESTI di tutte e due sono da rileggere. Quelli di San Pietro stanno in `src/prove/gsanpietro/TESTI.md`.
+- Sul telefono vero e su Safari: nessuna delle due è stata provata lì.
