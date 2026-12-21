@@ -2270,3 +2270,45 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
   .ig-goti .ig-comandi .ig-tacca::before{left:2.5px}
   .ig-goti .ig-comandi .ig-tacca[aria-current]::before{left:0}
 }
+
+/* Il Colosseo, storia di un luogo. */
+.ig-colosseo .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
+.ig-colosseo .ig-cl-titolo{font-family:var(--serif);font-weight:600;fill:#742030}
+.ig-colosseo .ig-cl-voce{margin-left:4px;color:#742030}
+.ig-colosseo .ig-cl-voce::after{content:"";display:block}
+.ig-colosseo .ig-cl-nota{font-family:var(--serif);font-style:italic;fill:#54463b}
+.ig-cl-postilla{font:500 16px/1.26 var(--serif);color:#553e30;padding:8px 0 2px}
+.ig-cl-riserva{font-style:italic}
+.ig-cl-credito{display:block;margin-top:4px;font:12.5px/1.35 var(--ui);color:#6b574a}
+.ig-cl-credito a{color:inherit;text-decoration:underline}
+.ig-colosseo .ig-frase-anno{max-width:none}
+@media(min-width:961px) and (min-height:601px){
+  .ig-finestra.ig-colosseo{width:min(1360px,96vw);height:min(880px,94dvh)}
+  .ig-colosseo .ig-corpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,420px);grid-template-rows:auto minmax(0,1fr);height:100%;box-sizing:border-box;column-gap:22px;padding:0 20px 16px}
+  .ig-colosseo .ig-testa{grid-column:1/3;grid-row:1;margin:0 -20px 14px}
+  .ig-colosseo .ig-palco{grid-column:1;grid-row:2;height:auto;min-height:0}
+  .ig-colosseo .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0}
+  .ig-colosseo .ig-lato>*{flex:none}
+  .ig-colosseo .ig-frase{flex-direction:column;gap:6px;margin:12px 0;font-size:21px}
+  .ig-colosseo .ig-comandi{padding-inline:6px;gap:4px;position:static;flex-wrap:wrap;justify-content:space-between}
+  .ig-colosseo .ig-b.ig-b-testo{padding-inline:6px;min-width:0;font-size:13px}
+  .ig-colosseo .ig-comandi .ig-scorri{flex-basis:100%;order:-1;margin:0 6px}
+  .ig-colosseo .ig-cl-postilla{font-size:18px;border-bottom:1px solid var(--ig-riga);padding-bottom:12px}
+  .ig-colosseo .ig-fonte{font-size:14px;line-height:1.34}
+}
+@media(max-width:600px){
+  .ig-colosseo:not(.ig-fermo) .ig-palco{height:clamp(285px,min(88vw,calc(100dvh - 286px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))),420px)}
+  .ig-colosseo .ig-frase{min-height:0}
+  .ig-colosseo .ig-fonte{margin-top:7px}
+}
+@media(max-height:500px) and (min-width:601px){
+  .ig-colosseo .ig-frase{min-height:0;font-size:15.5px}
+  .ig-colosseo .ig-cl-postilla{font-size:15px}
+}
+@media(max-width:600px) and (max-height:650px){
+  .ig-colosseo .ig-comandi .ig-tacca{width:7px;margin-left:-3.5px}
+  .ig-colosseo .ig-comandi .ig-tacca::before{left:2.5px}
+  .ig-colosseo .ig-comandi .ig-tacca[aria-current]::before{left:0}
+}
+.ig-colosseo .ig-cl-nome,.ig-colosseo .ig-cl-colle{font-family:var(--serif);font-weight:600;fill:#792437;paint-order:stroke;stroke:#fcf5e4;stroke-width:6px;stroke-linejoin:round}
+.ig-colosseo .ig-cl-colle{fill:#4a563a;font-style:italic;stroke-width:5px}

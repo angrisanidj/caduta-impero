@@ -2326,3 +2326,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - 235, vista larga sul circo Variano muovendo la scena: sulle gradinate non deve più scorrere l'onda; da lontano sono una fascia liscia, avvicinandosi tornano le file.
 - NON PROVATI: telefono vero, Safari, Firefox, «massima».
+
+## Scheda 269 (21 dicembre 2026): «Il Colosseo, storia di un luogo» e i Goti ritoccati
+
+- Tappe 235, 357 e 493: invito «Il Colosseo, storia di un luogo», quattordici quadri. I testi sono da rileggere.
+- Secondo quadro: lago, Domus Aurea sull'Oppio, Colosso nel vestibolo. Ultimo quadro: fotografia di oggi.
+- «I Goti e Roma»: la mano del re nel discorso del 500 e l'acquedotto del 537 (acqua in cima, arcata che crolla).
+- NON PROVATI: iPhone vero, Safari, Firefox, fluidità su un telefono vero.
