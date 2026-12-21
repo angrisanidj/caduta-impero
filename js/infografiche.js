@@ -5904,15 +5904,15 @@ function disegnaLuogo(svg,S,W,H){
       var x=126,y=184,k=9.2;
       var pianta=gruppo(p);
       linea(pianta,'M62 171l-4 -7M78 171l-4 -7M94 171l-4 -7M110 171l-4 -7M126 171l-4 -7M142 171l-4 -7M158 171l-4 -7M174 171l-4 -7M190 171l-4 -7M206 171l-4 -7','#b79c74',1);
-      posa('ig-sp-tombe',pianta,x,y,k);terra(pianta,x,y,k);
+      posa('ig-sp-tombe',pianta,x,y,k);var dopo=gruppo(p);posa('ig-sp-rotonda-prima',dopo,r1(x-1.6*k),r1(y+6.6*k),k);posa('ig-sp-obelisco',pianta,r1(x+.7*k),r1(y+6.9*k),k);
       nome(pianta,236,188,'Necropoli','start');nome(pianta,236,208,'del Vaticano','start');
       richiamo(pianta,'M137.5 247.500H154');nome(pianta,158,252,'Obelisco','start');
-      richiamo(pianta,'M94 246L82 246');nome(pianta,78,250,'Rotonda','end');
-      nome(pianta,28,172,'235','middle','numero');
+      richiamo(dopo,'M94 246L82 246');nome(dopo,78,250,'Rotonda','end');      // la rotonda e la data arrivano insieme al taglio: prima dell'interro non c'era
+      nome(dopo,28,172,'235','middle','numero');
       nome(pianta,320,180,'N','middle','nome',13);linea(pianta,'M334 182V167m-3.4 4.6l3.4 -4.6l3.4 4.6',filo,1.1);
       nome(pianta,346,230,'Via Trionfale: più a nord,','end','nota',12.7);nome(pianta,346,250,'fuori campo','end','nota',12.7);
       muovi(function(t){var v=22*E.io(fase(t,1700,3700));cambia(tz,'y',String(r1(131-v)));cambia(tz,'height',String(r1(v)));mostra(ombre,fase(t,2300,3500)*.8);mostra(sopra,fase(t,3900,4900));});
-      sale(et,3700,4400);sale(pianta,5000,6000);
+      sale(et,3700,4400);sale(pianta,300,1100);sale(dopo,3900,4900);
     },
     /* 3. Il cantiere del modello e le date degli studiosi */
     function(p){
@@ -6067,19 +6067,19 @@ function disegnaLuogo(svg,S,W,H){
     /* 12. La fotografia occupa il foglio, poi lascia posto alla pianta attuale */
     function(p){
       var schema=gruppo(p);rett(schema,12,42,184,120,'#dfe6e2');rett(schema,12,140,184,22,'#d8c7aa');monolite(schema,104,150,98);      // si vede solo se la fotografia non arriva
+      var et=gruppo(p), pianta=gruppo(p);      // sotto la fotografia: stringendosi li scopre, e il foglio non resta mai vuoto
       var f=gruppo(p), im=el('image',{x:0,y:0,width:352,height:230.27,preserveAspectRatio:'xMidYMid slice'},f);
       el('title',{},im).textContent='La facciata di San Pietro e l’obelisco visti dalla piazza';
       el('rect',{x:0,y:0,width:352,height:230.27,fill:'none',stroke:'#c9b799','stroke-width':1},f);
       f.style.display='none';
       foto.quando(function(){href(im,foto.src);f.style.display='';schema.style.display='none';});
-      var et=gruppo(p), pianta=gruppo(p);
       nome(et,278,84,'L’obelisco','middle','nome',14);nome(et,278,102,'del circo, oggi','middle','nome',14);nome(et,278,120,'davanti a San Pietro','middle','nome',14);
       posa('ig-sp-oggi',pianta,26,166,.238);punto(pianta,26+211*.238,166+227.35*.238,4.4);
       nome(pianta,278,196,'La pianta attuale','middle','nome',14);
       punto(pianta,226,218,4.4);nome(pianta,236,222.500,'Altare maggiore','start');
       nome(pianta,278,248,'Ingresso a destra');
       muovi(function(t){var v=E.io(fase(t,4800,6300)), k=lerp(1,184/352,v);cambia(f,'transform','translate('+r1(lerp(4,12,v))+','+r1(lerp(40,42,v))+') scale('+k.toFixed(4)+')');});
-      sale(et,6200,7000);sale(pianta,7000,8000);
+      sale(et,4400,4800);sale(pianta,4400,4800);
     }
   ];
   /* quadri 8 e 9: la stessa pianta, più vicina alla tomba */
