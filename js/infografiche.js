@@ -6348,6 +6348,337 @@ function disegnaLuogo(svg,S,W,H){
   };
 }
 
+/* I Goti e Roma. Ogni quadro raccoglie data, titolo, racconto, nota e durata in secondi. */
+var GOTI={
+  titolo:'I Goti e Roma',      // TAPPE 378, 410, 418, 493, 552
+  sotto:'Dal Danubio alle chiavi di Roma, dal 378 al 552',      // TAPPE 378 e 552
+  invito:'Guarda gli undici quadri',      // GOTI.quadri
+  fonte:'Ammiano Marcellino, Orosio, Marcellino Comes, l’Anonimo Valesiano, la Vita di Fulgenzio e Procopio. Sull’accordo in Aquitania, Walter Goffart. Sul mosaico di Ravenna, il catalogo PatER della Regione Emilia-Romagna. Nei disegni figure, edifici e oggetti sono simbolici.',      // TAPPE 378, 410, 418 storici, 476, 493 voci, 526, 546, 552
+  schema:'Mosaico schematico · Figure di fantasia',      // GOTI.quadri
+  foto:{src:'img/infografiche/ravenna-giustiniano-teodorico.jpg',w:741,h:1000,sotto:'Mosaico vero · Ravenna, Sant’Apollinare Nuovo',
+    alt:'Mosaico con un uomo dal diadema di perle e dal mantello viola, su fondo d’oro. In alto la scritta Iustinian.',
+    autore:'Username.Ruge',licenza:'CC BY-SA 4.0',pagina:'https://commons.wikimedia.org/wiki/File:Ravenna_Basilica_of_Sant%27Apollinare_Nuovo_Justinian_or_Theoderic.jpg'},
+  quadri:[
+    ["378", "Chi li lasciò entrare?", "Nel 376 Valente permette a un gruppo di Goti di attraversare il Danubio e stabilirsi nell’impero. Ridotti alla fame, si ribellano. Nel 378 sconfiggono l’esercito di Valente ad Adrianopoli.", "Molti di questi Goti erano cristiani ariani, come lo stesso Valente.", 12],      // TAPPE 378
+    ["410", "Un generale di Roma", "Alarico, re dei Goti, era stato un generale al servizio di Roma. Ora, dopo due assedi e il fallimento delle trattative, i suoi uomini entrano in città.", "Le fonti divergono sulla durata del saccheggio. Orosio parla di tre giorni, Marcellino Comes di sei.", 11],      // TAPPE 410, testo e storici
+    ["418 o 419", "Che cosa promettono i Visigoti?", "Roma permette ai Visigoti di stabilirsi in Aquitania, nella Gallia sudoccidentale. In cambio devono prestare servizio militare. Sono i «federati», alleati per trattato.", "Le cronache divergono sull’anno. Gli storici discutono se i Visigoti ricevettero terre o una parte delle imposte.", 12],      // TAPPE 418, testo e storici
+    ["476", "A Roma resta il Senato", "In Italia Odoacre depone Romolo Augustolo. Le insegne imperiali partono per Costantinopoli. A Roma il Senato continua a riunirsi.", "Odoacre era un ufficiale dell’esercito in Italia.", 9],      // TAPPE 476
+    ["493", "Un re ostrogoto in Italia", "Teodorico governa l’Italia da Ravenna. Lo aiutano funzionari romani. A Roma fa restaurare le mura e il teatro di Pompeo.", "Vieta anche di deviare l’acqua degli acquedotti.", 10],      // TAPPE 493 · EVENTI.teodorico493
+    ["493-526", "È il volto di Teodorico?", "Questo mosaico è a Ravenna, in Sant’Apollinare Nuovo, la chiesa fatta costruire da Teodorico. La scritta dice Giustiniano. Secondo lo studioso Deichmann, però, in origine ritraeva Teodorico e le insegne imperiali furono aggiunte dopo.", "Altri studiosi vi vedono Giustiniano fin dall’inizio, oppure Anastasio o Giustino, imperatori d’Oriente al tempo di Teodorico.", 13, 'foto'],      // chiesto dall'utente il 21 dicembre 2026; scheda PatER 176844 letta quel giorno (Deichmann 1974, Ricci 1933, Bovini 1957)
+    ["500", "Il re parla ai Romani", "Teodorico viene a Roma. Entra in Senato e parla al popolo. Fra chi lo ascolta c’è Fulgenzio, un monaco venuto dall’Africa.", "Secondo l’Anonimo Valesiano il re dispone che ogni anno si distribuisca grano al popolo romano e ai poveri.", 11],      // TAPPE 493, voci, Vita di Fulgenzio 27 e Anonimo Valesiano 66–67
+    ["526", "Il re e i senatori", "Negli ultimi anni di Teodorico i rapporti con le famiglie più influenti di Roma si guastano. Il re fa uccidere il filosofo Boezio e il senatore Simmaco, suo suocero.", "Teodorico muore a Ravenna il 30 agosto 526. Gli succede il nipote Atalarico.", 11],      // TAPPE 526
+    ["537", "L’acqua non arriva più", "Giustiniano ha mandato Belisario in Italia per riconquistarla. A Roma i Goti tagliano gli acquedotti. Le grandi terme chiudono.", "Dopo la guerra alcuni acquedotti torneranno in funzione. Le grandi terme resteranno chiuse.", 10],      // TAPPE 537 · EVENTI.assedio537
+    ["546", "Chi può lasciare Roma?", "Totila prende Roma. Secondo Procopio, il re goto trattiene i senatori e manda gli altri abitanti in Campania.", "Nel 550 Totila riprende la città e richiama i senatori che erano in Campania.", 10],      // TAPPE 546, testo e storici · TAPPE 552
+    ["552", "Le chiavi di Roma", "Narsete riconquista Roma e manda a Giustiniano le chiavi delle porte. Secondo Procopio è la quinta volta che la città cambia mano dall’inizio del regno dell’imperatore.", "Con la morte di Teia, ultimo re dei Goti in Italia, finisce il regno. L’Italia torna sotto il governo imperiale.", 12]      // TAPPE 552 · EVENTI.narsete552
+  ]
+};
+function disegnaGoti(svg,S,W,H){
+  var quadri=GOTI.quadri, gruppi=[], mosse=[], indice=-1, tempo=1300;
+  var defs=el('defs',{},svg), segno='#382735', pref='ig-go-';
+  function tinta(c){return c==='none'||c.charAt(0)==='#'?c:'url(#'+pref+c+')';}
+  function gruppo(p,tr){return el('g',tr?{transform:tr}:{},p);}
+  function simbolo(id){return el('g',{id:pref+id},defs);}
+  function usa(p,id,x,y,k){
+    return href(el('use',{transform:'translate('+x+','+y+') scale('+(k||1)+')'},p),'#'+pref+id);
+  }
+  function forma(p,d,f,w,c){
+    return el('path',{d:d,fill:tinta(f),'stroke-width':w==null?2.3:w,stroke:c||segno,'stroke-linejoin':'round','stroke-linecap':'round'},p);
+  }
+  function filo(p,d,w,c){return forma(p,d,'none',w,c);}
+  function tondo(p,x,y,r,f,w,c){return el('circle',{cx:x,cy:y,r:r,fill:tinta(f),stroke:c||segno,'stroke-width':w==null?2:w},p);}
+  function rett(p,x,y,w,h,f){return el('rect',{x:x,y:y,width:w,height:h,fill:tinta(f)},p);}
+  /* Un tracciato per tinta nel motivo ripetuto. La sequenza resta uguale dopo una rotazione dello schermo. */
+  function trama(id,colori,angolo){
+    var p=el('pattern',{id:pref+id,patternUnits:'userSpaceOnUse',width:36,height:36,patternTransform:'rotate('+angolo+')'},defs);
+    var d=colori.map(function(){return '';});
+    rett(p,0,0,36,36,id==='oro'?'#90642e':'#483133');
+    for(var i=0;i<6;i++)for(var j=-1;j<6;j++){
+      var x=j*6+i%2*3, y=i*6, n=(i*17+(j+2)*7+i*j*3+i*i)%d.length;
+      d[n]+='M'+(x+.23)+' '+(y+.26)+'l5.5 '+((i+j)%3*.15)+' -.13 5.45 -5.38 -.16Z';
+    }
+    d.forEach(function(a,b){forma(p,a,'#'+colori[b],0);});
+  }
+  trama('oro',['e4b64d','edc965','d59d39','f5d477','ddb04c','f4c754','dfac3f'],-6);
+  trama('blu',['213855','2e4767','27385a','324866','1b3556'],4);
+  trama('vino',['842736','9c3440','b4423d','791c39','93332d'],3);
+  trama('latte',['f7eacd','fdf7df','dfc9ac','f8e0b6','e6d4bb'],2);
+  trama('oliva',['386453','255555','46766a','3a615c','2f5e56'],-3);
+  trama('pelle',['edb679','ebaf68','f2c385','e7a969','e8b17d'],4);
+  trama('ombra',['bc7048','b86a46','c47f4a','bb7854','d38553'],2);
+  trama('porpora',['452b45','663755','512b45','432739','532e41'],-10);
+  trama('bruno',['492e2f','58352f','35252e','543130','463034'],3);
+  var gemma=simbolo('rombo');
+  forma(gemma,'M0 -7L9 0 0 7 -9 0Z','oro',1);
+  forma(gemma,'M0 -4L5 0 0 4 -5 0Z','vino',.9);
+  tondo(gemma,14,0,2.1,'#fff2c9',.6);
+  var col=simbolo('colonna');
+  forma(col,'M-9 0H9L12 220H-12Z','latte');
+  filo(col,'M5 0L7 220M-4 0L-5 220',2,'#ac8358');
+  forma(col,'M-18 0H18L10 15H-10Z','oro');
+  forma(col,'M-20 -6H20V0H-20Z','latte');
+  /* La fascia si allunga con il palco. I ritratti mantengono le proporzioni. */
+  var titoloH=Math.round(clamp(W*.105,34,60)), notaH=Math.round(clamp(W*.081,27,45));
+  var alto=H-titoloH-notaH, scala=Math.min(W/400,alto/264), largo=W/scala, fondo=alto/scala;
+  var bordo=(400-largo)/2, extra=fondo-264, mezzo=extra/2;
+  var radice=gruppo(svg,'translate('+((W-400*scala)/2)+','+titoloH+') scale('+scala+')');
+  var taglio=el('clipPath',{id:pref+'taglio'},defs);
+  rett(taglio,bordo,0,largo,fondo,'#fff');
+  radice.setAttribute('clip-path',tinta('taglio'));
+  var sfuma=el('linearGradient',{id:pref+'sfuma'},defs);
+  [0,.032,.968,1].forEach(function(v,i){el('stop',{offset:v,'stop-color':i===0||i===3?'#000':'#fff'},sfuma);});
+  var velo=el('mask',{id:pref+'veli',maskUnits:'userSpaceOnUse',x:bordo,y:0,width:largo,height:fondo},defs);
+  rett(velo,bordo,0,largo,fondo,'sfuma');
+  radice.setAttribute('mask',tinta('veli'));
+  rett(radice,bordo,0,largo,fondo,'oro');
+  var arco=gruppo(radice,'translate(0,'+mezzo+')');
+  var curva='M28 181V124Q30 '+(29-mezzo)+' 200 '+(29-mezzo)+'Q370 '+(29-mezzo)+' 372 124V181';
+  filo(arco,curva,17,'#51313b');filo(arco,curva,11,'#ebcc8d');
+  var tessere=filo(arco,curva,8,'#286061');
+  tessere.setAttribute('stroke-linecap','butt');tessere.setAttribute('stroke-dasharray','6 3');
+  usa(arco,'colonna',28,126);usa(arco,'colonna',372,126);
+  var fregio=simbolo('fregio');
+  rett(fregio,bordo,0,largo,17,'blu');
+  for(var j=-Math.ceil(largo/56);j<=Math.ceil(largo/56);j++)usa(fregio,'rombo',200+j*28,8.5);
+  /* I volti sono di fantasia. Il re è a capo scoperto. */
+  var occhio=simbolo('occhio');
+  filo(occhio,'M-23 -6Q-16 -13 -6 -6',2.6);
+  forma(occhio,'M-22 0Q-16 -7 -8 0Q-14 6 -22 0Z','#fff2d6',1.6);
+  tondo(occhio,-14,0,3.8,'#251d29',0);tondo(occhio,-13,-1,1,'#fff5ce',0);
+  function viso(id,anziano,re){
+    var g=simbolo(id), capelli=anziano?'latte':'bruno';
+    forma(g,re?'M-33 10Q-43 -17 -31 -35L-16 -44 6 -47 23 -42 35 -30 38 -10 32 12Z':'M-34 17L-38 -18Q-37 -45 0 -45Q37 -43 37 -17L34 20Z',capelli);
+    forma(g,'M-29 -22L-9 -29 2 -25 13 -30 29 -21 29 18 17 35 0 42 -18 35 -29 17Z','pelle');
+    forma(g,'M-28 -18L-21 -23 -23 11 -12 30 1 39 -17 33 -28 16Z','ombra',0);
+    if(re){
+      forma(g,'M-33 -12L-34 -27 -22 -39 -1 -43 23 -39 34 -28 32 -9 22 -21 12 -17 5 -24 -8 -19 -15 -25 -26 -20Z','bruno',1.7);
+      filo(g,'M-27 -25L-19 -34M-13 -26L-8 -36M1 -30L6 -37M16 -28L21 -33',2.2,'#a16a45');
+    }
+    if(anziano){
+      forma(g,'M-30 6L-14 19 0 15 13 19 29 6 25 36 10 48 -5 51 -22 39Z','latte');
+      filo(g,'M-17 26L-11 38M1 32L0 44M17 25L12 36M-15 -15H12',1.8,'#94755f');
+    }
+    usa(g,'occhio',0,0);usa(g,'occhio',0,0,'-1 1');
+    filo(g,'M-2 -6L-5 13 3 14',1.9);
+    forma(g,'M-10 23L0 21 10 23 0 26Z','#963e31',1.1);
+  }
+  viso('giovane',false,false);viso('anziano',true,false);viso('sovrano',false,true);
+  function romano(id,viso,abito){
+    var p=simbolo(id);
+    forma(p,'M-71 221L-62 76 -16 43 20 43 65 76 74 221Z',abito);
+    forma(p,'M-35 55L29 125 15 145 -51 66Z','oro');
+    forma(p,'M-13 31V45L0 54 13 45V31Z','ombra',1.5);
+    usa(p,viso,0,0,.93);
+  }
+  romano('senatore','anziano','latte');romano('cittadino','giovane','oliva');
+  var re=simbolo('re');
+  forma(re,'M-97 231L-79 80 -24 51 24 51 79 80 96 231Z','porpora',3);
+  forma(re,'M-45 65L-61 230 4 230 5 78Z','latte');
+  forma(re,'M-17 32V59L0 73 17 59V32Z','ombra');
+  usa(re,'sovrano',0,0);
+  forma(re,'M-79 86L-50 67 21 86 31 58 -33 81 -55 98Z','oro');
+  filo(re,'M-20 83Q26 97 70 86M-23 95Q25 124 76 104M-26 107Q31 145 79 128',3,'#997759');
+  tondo(re,-29,72,13,'oro');tondo(re,-29,72,8,'oliva');tondo(re,-31,70,2,'#fffad3',0);
+  var gesto=simbolo('gesto');
+  forma(gesto,'M-51 176L-30 105 -42 84 -56 85 -72 103 -81 176Z','vino');
+  forma(gesto,'M-72 105L-36 88 -31 100 -67 120Z','oro');
+  forma(gesto,'M-62 98L-78 78 -88 59Q-87 53 -82 57L-74 67 -81 46Q-80 40 -75 43L-65 63 -69 37Q-67 31 -63 36L-56 61 -54 43Q-51 38 -48 44L-48 67 -41 60Q-34 57 -37 66L-45 78 -45 90Z','pelle',2);
+  filo(gesto,'M-74 67L-69 72M-65 63L-60 74M-56 61L-52 70M-48 67L-60 78',1.3);
+  var mano=simbolo('mano');
+  forma(mano,'M-180 119L75 153 94 174 72 210 -180 250Z','blu');
+  forma(mano,'M53 152L73 152 94 195 74 209Z','oro');
+  forma(mano,'M77 157L108 145 123 126Q130 123 129 131L124 147 153 145Q160 146 159 151L156 155Q165 159 157 165Q161 170 153 174L146 182 124 185 90 188Z','pelle');
+  filo(mano,'M156 155L127 159M157 165L129 169M153 174L133 177',1.4);
+  var scudo=simbolo('scudo');
+  ['vino','oro','blu','oro','ombra'].forEach(function(c,i){tondo(scudo,0,0,[79,68,59,23,14][i],c);});
+  for(j=0;j<12;j++)usa(gruppo(scudo,'rotate('+(j*30)+')'), 'rombo',0,-48,.77);
+  var rotolo=simbolo('rotolo');
+  forma(rotolo,'M107 67H205V201H107Z','latte');
+  forma(rotolo,'M103 65Q96 71 104 81H207Q213 74 208 65ZM103 190Q96 202 104 208H207Q213 198 208 190Z','ombra');
+  forma(rotolo,'M142 83H164V191H142Z','vino');
+  tondo(rotolo,153,127,23,'oro');tondo(rotolo,153,127,16,'vino');usa(rotolo,'rombo',153,127);
+  var porta=simbolo('porta');
+  forma(porta,'M84 360V157A116 106 0 0 1 316 157V360Z','bruno',4);
+  forma(porta,'M104 360V157A96 89 0 0 1 296 157V360Z','blu',3);
+  [93,307].forEach(function(x){usa(porta,'colonna',x,154,.8);});
+  var chiave=simbolo('chiave');
+  tondo(chiave,0,0,36,'oro',4);tondo(chiave,0,0,21,'blu',3);
+  forma(chiave,'M-9 33H9V146H-9ZM-9 99H-38V111H-26V120H-38V137H-9Z','oro',3);
+  forma(chiave,'M-16 45H16V55H-16ZM-14 82H14V91H-14Z','latte');
+  filo(chiave,'M0 58V79',3,'#fff3af');
+  var senato=simbolo('senato');
+  forma(senato,'M63 238V119H337V238Z','vino');
+  for(j=0;j<6;j++)usa(senato,'colonna',75+j*50,130,.62);
+  forma(senato,'M50 129V114L200 50 350 114V129Z','latte');
+  forma(senato,'M81 111L200 64 319 111Z','oliva');
+  usa(senato,'rombo',200,91,1.8);
+  forma(senato,'M56 228H344V237H355V246H364V350H36V246H45V237H56Z','latte');
+  var campata=simbolo('campata');
+  forma(campata,'M-56 322V112H56V322H39V184A39 39 0 0 0 -39 184V322Z','ombra');
+  filo(campata,'M-45 222V184A45 45 0 0 1 45 184V222',8,'#f3d9a1');
+  var conci=filo(campata,'M-45 222V184A45 45 0 0 1 45 184V222',7,'#af734d');
+  conci.setAttribute('stroke-linecap','butt');conci.setAttribute('stroke-dasharray','2 10');
+  forma(campata,'M-58 112H58V128H-58Z','latte');
+  var onda=simbolo('onda');
+  forma(onda,'M-250 190q25 -17 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V380H-250Z','blu');
+  for(j=0;j<4;j++)filo(onda,'M-250 '+(205+17*j)+'q25 -17 50 0'+'t50 0'.repeat(17),4,j%2?'#f4dfac':'#57a7a5');
+  var riva=el('clipPath',{id:pref+'riva'},defs);
+  rett(riva,bordo-70,0,270-bordo,420,'#fff');
+  var sponda=simbolo('sponda');
+  sponda.setAttribute('clip-path',tinta('riva'));
+  usa(sponda,'onda',0,14);
+  /* Ogni passaggio riguarda un gruppo intero. I valori sono funzioni del tempo anche tornando indietro. */
+  function mossa(e,da,a,x,y,inizio,fine){
+    var ultimo=-1;
+    mosse[indice].push(function(t){
+      var v=E.io(fase(t,da,a));
+      if(v===ultimo)return;
+      ultimo=v;
+      if(x||y)e.setAttribute('transform','translate('+r1(x*(1-v))+','+r1(y*(1-v))+')');
+      if(inizio!==fine)e.setAttribute('opacity',String(r1(100*(inizio+(fine-inizio)*v))/100));
+    });
+  }
+  function entra(p,da,x,y){
+    var g=gruppo(p);
+    mossa(g,da,da+1250,x,y,0,1);
+    return g;
+  }
+  function quadro(p,i){
+    var g,u;
+    if(i===0){
+      usa(p,'senato',74,29,.63);
+      usa(entra(p,300,-40,0),'cittadino',100,114,.78);
+      usa(entra(p,800,40,0),'senatore',300,114,'-.78 .78');
+      for(j=0;j<2;j++){
+        g=gruppo(p);
+        usa(g,'sponda',j?438:-38,0,j?'-1 1':1);
+        mossa(g,1600,3200,j?-38:38,0,1,1);
+      }
+    }else if(i===1){
+      usa(p,'porta',0,0);
+      forma(p,'M113 330V164A87 84 0 0 1 287 164V330Z','bruno');
+      filo(p,'M200 84V310M119 178H281M119 217H281',5,'#be9151');
+      usa(entra(p,500,-75,0),'scudo',133,157,.94);
+      usa(entra(p,1300,50,0),'mano',406,26,'-1 1');
+    }else if(i===2){
+      usa(p,'scudo',246,160);
+      usa(entra(p,120,0,-18),'rotolo',0,0);
+      usa(entra(p,920,-40,0),'mano',0,10);
+      usa(entra(p,1450,40,0),'mano',400,37,'-1 1');
+    }else if(i===3){
+      usa(p,'senato',0,0);
+      g=gruppo(p);
+      forma(g,'M128 121H272V203L200 230 128 203Z','porpora');
+      filo(g,'M135 124V199L200 222 265 199V124',4,'#e4be61');
+      usa(g,'rombo',200,165,3);
+      mossa(g,1250,3500,-112,0,1,0);
+    }else if(i===4){
+      usa(p,'senato',19,14,.67);
+      usa(p,'porta',173,23,.59);
+      usa(entra(p,550,25,0),'re',264,119,1.02);
+      usa(entra(p,1650,-24,0),'senatore',97,169,.7);
+    }else if(i===5||i===6){
+      if(i===6){
+        g=entra(p,1200,0,0);
+        forma(g,'M43 366V133Q43 48 200 48Q357 48 357 133V366Z','blu',3);
+        filo(g,'M51 354V133Q51 56 200 56Q349 56 349 133V354',3,'#daab57');
+      }
+      for(j=0;j<2;j++){
+        g=gruppo(p);usa(g,j?'senatore':'cittadino',j?332:68,163,j?'-.71 .71':.71);
+        if(i===6)mossa(g,1500,3500,j?-28:28,0,1,.42);
+        else mossa(g,250,1100,j?24:-24,0,.4,1);
+      }
+      usa(p,'re',200,i===6?116:104,1.09);
+      if(i===5)usa(entra(p,1280,0,26),'gesto',200,104,1.09);
+    }else if(i===7){
+      for(j=-1;j<2;j++)usa(p,'campata',200+j*112,0);
+      forma(p,'M32 98H368V112H32Z','bruno');
+      u=gruppo(p);
+      rett(u,36,99,328,10,'oliva');filo(u,'M36 103H364',2,'#bce3d5');
+      mossa(u,1000,2600,0,0,1,0);
+      u=gruppo(p);
+      usa(u,'onda',0,19);
+      mossa(u,1000,3600,0,-24,1,0);
+      g=entra(p,3100,0,-12);
+      forma(g,'M188 94L201 108 194 124 207 139 201 152 218 163 212 140 221 123 208 110 214 94Z','oro',1.4);
+    }else if(i===8){
+      usa(p,'porta',0,0);
+      g=gruppo(p);
+      usa(g,'cittadino',308,134,.8);usa(g,'cittadino',414,160,.68);
+      mossa(g,1100,3800,-90,0,1,0);
+      usa(p,'senatore',127,131,.92);
+    }else{
+      usa(p,'porta',0,0);
+      for(j=0;j<2;j++){
+        g=gruppo(p);usa(g,'rombo',j?343:57,103);
+        mossa(g,1750,2850,j?44:-44,0,0,1);
+      }
+      usa(gruppo(entra(p,450,0,-25),'translate(233 118) rotate(39)'),'chiave',0,0,.97);
+    }
+  }
+  /* La fotografia del mosaico vero, intera, in una cornice al centro del palco. */
+  var FO=GOTI.foto, disegno=0;
+  function fotografia(p){
+    var y=27-mezzo, a=fondo-54, l=Math.min(a*FO.w/FO.h,largo-24), g=entra(p,150,0,14);
+    a=l*FO.h/FO.w;
+    el('rect',{x:r1(200-l/2-5),y:r1(y-5),width:r1(l+10),height:r1(a+10),fill:'#382735'},g);
+    el('rect',{x:r1(200-l/2-2.5),y:r1(y-2.5),width:r1(l+5),height:r1(a+5),fill:'#e6c069'},g);
+    var im=href(el('image',{x:r1(200-l/2),y:r1(y),width:r1(l),height:r1(a),role:'img','aria-label':FO.alt},g),FO.src);
+    im.addEventListener('error',function(){im.remove();});
+  }
+  function credito(p){
+    var s=h('span','ig-go-credito',null,p);
+    s.appendChild(document.createTextNode('Foto: '));
+    [[FO.autore,FO.pagina],[FO.licenza,'https://creativecommons.org/licenses/by-sa/4.0/']].forEach(function(v,k){
+      if(k)s.appendChild(document.createTextNode(' · '));
+      var a=h('a',null,v[0],s);a.href=v[1];a.target='_blank';a.rel='noopener noreferrer';
+    });
+    s.appendChild(document.createTextNode(' · ritagliata'));
+  }
+  quadri.forEach(function(q,i){
+    indice=i;mosse[i]=[];
+    S.battute.push({anno:q[0],testo:q[2],t:tempo});tempo+=1000*q[4];
+    var g=gruppo(radice,'translate(0,'+mezzo+')');
+    gruppi.push(g);g.style.display='none';g.setAttribute('data-quadro',i+1);
+    if(q[5]==='foto')fotografia(g);else quadro(g,disegno++);
+  });
+  usa(radice,'fregio',0,0);usa(radice,'fregio',0,fondo-17);
+  var titolo=el('text',{x:W/2,y:titoloH*.7,'text-anchor':'middle','class':'ig-go-titolo','font-size':Math.min(33,W/18)},svg);
+  var nota=el('text',{x:W/2,y:H-notaH*.3,'text-anchor':'middle','class':'ig-go-nota','font-size':Math.min(22,W/23)},svg);
+  nota.textContent=GOTI.schema;
+  var lato=S.fuori('ig-go-postilla');
+  if(!TEL&&W>600)lato.parentNode.insertBefore(lato,lato.parentNode.querySelector('.ig-comandi'));
+  if(POCO)lato.hidden=true;
+  indice=-1;S.dura=tempo;
+  S.passo=function(t){
+    var i=0;
+    while(i+1<quadri.length&&t>=S.battute[i+1].t)i++;
+    if(i!==indice){
+      if(indice>=0)gruppi[indice].style.display='none';
+      gruppi[i].style.display='';indice=i;
+      titolo.textContent=quadri[i][1];lato.textContent=quadri[i][3];
+      nota.textContent=quadri[i][5]?FO.sotto:GOTI.schema;
+      if(quadri[i][5])credito(lato);
+    }
+    var dt=t-S.battute[i].t;
+    for(var j=0;j<mosse[i].length;j++)mosse[i][j](dt);
+  };
+  S.fermo=function(colonna){
+    var voci=colonna.querySelectorAll('.ig-elenco>li');
+    quadri.forEach(function(q,i){
+      if(!voci[i])return;
+      var nome=h('strong','ig-go-nome',q[1]);
+      voci[i].insertBefore(nome,voci[i].querySelector('b').nextSibling);
+      h('span','ig-go-riserva',' '+q[3],voci[i]);
+      if(q[5]){
+        var im=h('img','ig-go-foto',null,voci[i]);
+        im.width=FO.w;im.height=FO.h;im.alt=FO.alt;im.src=FO.src;
+        credito(voci[i]);
+      }
+    });
+    return document.createDocumentFragment();
+  };
+}
+
 var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno===590 || t.anno===852&&t.intermezzo || t.anno===546&&!t.intermezzo; }},      // 18 dicembre 2026 (l'utente: «Non le vedo sinceramente»): non più solo in fondo all'intermezzo «La città», anche nelle tappe del 546 e del 590
   moneta:{d:MONETA, disegna:disegnaMoneta, tappe:function(t){ return t.anno===284&&t.intermezzo || t.anno===301&&!t.intermezzo; }},      // solo nell'intermezzo «La moneta» (23 novembre 2026, l'utente: «toglila dalla tappa del 274»)
   navi:{d:NAVI, disegna:disegnaNavi, tappe:function(t){ return t.anno===395&&t.intermezzo || t.anno===711&&!t.intermezzo; }},
@@ -6373,7 +6704,9 @@ INFO.mura={d:CINTA,disegna:disegnaMura,tappe:function(t){return !t.intermezzo&&[
   da:function(t){return t&&!t.intermezzo?({271:'271',537:'536–537',546:'546',846:'846',852:'848–852'})[t.anno]||null:null;}};      // TAPPE 271, 537, 546, 846, 852
 INFO.sanpietro={d:LUOGO,disegna:disegnaLuogo,tappe:function(t){return !t.intermezzo&&[235,330,630,800,846,852].indexOf(t.anno)>=0;},      // TAPPE 235, 330, 630, 800, 846, 852
   da:function(t){return t&&!t.intermezzo?({330:'IV secolo',630:'625–638',800:'25 dicembre 800',846:'Agosto 846',852:'848–852'})[t.anno]||null:null;}};      // dal 235 parte dall'inizio
-var ORDINE=['sanpietro','cielo','valeriano','mura','moneta','milvio','cristianesimo','adrianopoli','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
+INFO.goti={d:GOTI,disegna:disegnaGoti,tappe:function(t){return !t.intermezzo&&[378,418,493,526,552].indexOf(t.anno)>=0;},      // TAPPE 378, 418, 493, 526, 552
+  da:function(t){return t&&!t.intermezzo?({418:'418 o 419',493:'493',526:'526',552:'552'})[t.anno]||null:null;}};      // TAPPE 418, 493, 526, 552
+var ORDINE=['sanpietro','cielo','valeriano','mura','moneta','milvio','cristianesimo','adrianopoli','goti','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
 var ICO={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>',
   prima:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.5v11l-8.5-5.5z" fill="currentColor"/></svg>',
@@ -6399,6 +6732,7 @@ var GLIFI={ valeriano:'<path d="M7 12l2.2-5 2.6 3 2.2-4 2.2 4 2.6-3 2.2 5z"/><re
   barbari:'<path d="M3 7c3 1 4 4 3 7s0 6 3 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M9 10h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 10l-5-3.4v6.8z"/><path d="M9 16h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 16l-5-3.4v6.8z"/><path d="M9 22h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M25 22l-5-3.4v6.8z"/>',
   acquedotti:'<path d="M2 9h24v3H2z"/><path d="M4 12v11h3v-5a3 3 0 0 1 6 0v5h2v-5a3 3 0 0 1 6 0v5h3V12z" opacity=".8"/><path d="M2 7.2h24" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>',
   governo:'<path d="M4 8l6-3 8 3 6-3v15l-6 3-8-3-6 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v15M18 8v15" stroke="currentColor" stroke-width="1.2" opacity=".6"/>' };
+GLIFI.goti='<path d="M14 1l6 6-6 6-6-6zM7 8l6 6-6 6-6-6zM21 8l6 6-6 6-6-6zM14 15l6 6-6 6-6-6z"/>';
 GLIFI.mura='<path fill="currentColor" fill-rule="evenodd" d="M2 5h4v3h3V5h4v3h3V5h4v3h3V5h3v19h-9v-7a3 3 0 0 0-6 0v7H2Z"/>';
 GLIFI.sanpietro='<path d="M14 1.5v5M12 3.4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14.5a7 7.5 0 0 1 14 0z"/><rect x="5" y="15.3" width="18" height="2" rx=".5"/><path d="M7.5 18.3v4.6M11.8 18.3v4.6M16.2 18.3v4.6M20.5 18.3v4.6" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="23.6" width="21" height="2" rx=".5"/>';
 GLIFI.cristianesimo='<path d="M14 3v22M8.5 9.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 25h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="18" width="5" height="7" rx=".6" opacity=".45"/><rect x="19" y="16" width="5" height="9" rx=".6" opacity=".45"/>';      /* la croce che sale fra due edifici */

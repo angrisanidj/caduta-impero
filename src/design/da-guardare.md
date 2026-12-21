@@ -2315,3 +2315,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Tombe fra arco e Colosseo: terra scura smossa che sfuma, un tumulo per tomba.
 - 235, qualità «massima» sul PC, vista larga su porta Maggiore come nel video: muovendo la scena gli archi non devono più sbriciolarsi in puntini. Da vicino gli archi restano aperti.
 - NON PROVATI: telefono vero, Safari, Firefox, notte, «massima» in movimento.
+
+## Scheda 267 (21 dicembre 2026): «I Goti e Roma»
+
+- Tappe 378, 418, 493, 526 e 552: invito «I Goti e Roma», undici quadri a mosaico.
+- Sesto quadro: la fotografia del mosaico vero di Ravenna. Si legge bene sul telefono? I testi vanno bene?
+- NON PROVATI: iPhone vero, Safari, Firefox, fluidità su un telefono vero.
