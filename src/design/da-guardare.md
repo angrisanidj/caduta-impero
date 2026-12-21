@@ -2291,5 +2291,5 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - «Le mura di Roma» (tappe 271, 537, 546, 846, 852): piramide, porta Appia, ala del merlo, danno di Totila, rattoppo, i tre papi, la città leonina. Si capisce a che cosa serve l'ala? Si capisce dove agì ogni papa?
 - «San Pietro, storia di un luogo» (tappe 235, 330, 630, 800, 846, 852): dodici quadri, dal circo con l'obelisco a piazza San Pietro.
-- I TESTI di tutte e due sono da rileggere. Quelli di San Pietro stanno in `src/prove/gsanpietro/TESTI.md`.
+- I testi di San Pietro li ha riscritti l'utente il 21 dicembre; quelli delle mura sono ancora da rileggere.
 - Sul telefono vero e su Safari: nessuna delle due è stata provata lì.
