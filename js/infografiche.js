@@ -5102,9 +5102,9 @@ var CINTA={
   titolo:'Le mura di Roma',      // SCHEDE.mura
   invito:'Guarda i 13 quadri',      // CINTA.quadri
   sotto:'Come cambiano le difese di Roma dal 235 all’852',      // TAPPE 235, 271, 852
-  fonte:'Per le mura e le porte, Platner e Ashby, Richmond (1930) e Todd (1978). Per la guerra gotica, Procopio. Per i papi, il Liber Pontificalis. Per le mura leonine, anche Lanciani. I tratti scomparsi, soprattutto lungo il Tevere, sono ricostruiti. Edifici, figure e particolari architettonici sono schematici. La data dell’849 per le due torri sul Tevere è una scelta del modello. La posizione esatta delle postierle e quella della torre nordoccidentale sono ipotetiche. Carta © OpenStreetMap contributors (ODbL). Rilievo SRTM (NASA).',      // SCHEDE.mura, portaappia, leonine, CERTEZZA.mura, SCHEDE.torrileone, RM_TOPO
+  fonte:'Per le mura e le porte, Platner e Ashby, Richmond (1930) e Todd (1978). Per la guerra gotica, Procopio. Per i papi, il Liber Pontificalis. Per le mura leonine, anche Lanciani. Il giro delle mura serviane segue la linea generale di Platner e Ashby e, strada per strada, la voce «Mura serviane» di Wikipedia. I tratti scomparsi, soprattutto lungo il Tevere, sono ricostruiti. Edifici, figure e particolari architettonici sono schematici. La data dell’849 per le due torri sul Tevere è una scelta del modello. La posizione esatta delle postierle e quella della torre nordoccidentale sono ipotetiche. Carta © OpenStreetMap contributors (ODbL). Rilievo SRTM (NASA).',      // SCHEDE.mura, portaappia, leonine, CERTEZZA.mura, SCHEDE.torrileone, RM_TOPO
   quadri:[
-    ['235','Le vecchie difese','Da secoli Roma non ha più una cinta in uso. Delle mura serviane mostriamo i tratti che conosciamo e la porta Viminale.','Che questi resti fossero in vista nel 235 è un’ipotesi.',8],      // SCHEDE.mura, MONUMENTI.servianetermini, servianeaventino, CERTEZZA.portaviminale
+    ['235','Le vecchie difese','Da secoli Roma non ha più una cinta in uso. Le mura serviane, ricostruite nel IV secolo a.C., erano lunghe circa 11 chilometri. Il tratteggio segue il percorso ipotizzato dagli studiosi; i segni pieni indicano i resti ancora visibili o ritrovati.','Lungo il Tevere il percorso è discusso. Che i resti fossero in vista nel 235 è un’ipotesi.',14],      // SCHEDE.mura, MONUMENTI.servianetermini, servianeaventino, CERTEZZA.portaviminale
     ['271','Un muro attorno a Roma','Aureliano avvia la costruzione di una nuova cinta lunga circa diciannove chilometri. Per rivestire il calcestruzzo si riutilizzano anche mattoni vecchi.','Non conosciamo l’ordine dei lavori.',8],      // TAPPE 271, SCHEDE.mura 271
     ['271–275','Edifici che diventano mura','La piramide di Cestio entra nella cinta. Dell’anfiteatro Castrense si usa solo la metà sud. Le arcate vengono murate.','Le fonti divergono su quando furono chiuse le arcate.',9],      // SCHEDE.piramide, SCHEDE.castrense 271–275
     ['Sotto Probo','La cinta è completa','Secondo Zosimo i lavori si concludono sotto Probo. Le porte lasciano passare le strade che collegano Roma al resto dell’impero.','Zosimo non indica l’anno. Il percorso delle strade segue in parte le vie moderne che ne hanno preso il posto.',8],      // SCHEDE.mura 271, portaflaminia, portaappia, portaostiense, portatiburtina
@@ -5152,14 +5152,28 @@ function cittaLeonina(u){
     linea(g,'M-4.6 16V46M4.6 16V46',"#8d6a4f",.7);
     return g;
   }
+  /* l'antica San Pietro da sud, un poco dall'alto: abside e transetto a ovest, cinque navate su tre altezze, atrio con la fontana, scala a est. Schema sulla pianta di SCHEDE.pietro; tetti della chiesa di bronzo dal 630 */
   function basilicaViva(p){
-    var g=gruppo(p), t='#b8684b', o='#96503a', b='#7a4f3b';
-    linea(g,'M12 6V-1H29V6Z',b,.6,'#ecdcc0');pezzo(g,'M12 -1L14 -4H28L29 -1Z',t);pezzo(g,'M15.5 -2.8H26L26.4 -1.6H15Z','#e9d9ba');for(var i=0;i<5;i++)rett(g,14+i*3,1.4,1.5,4.6,'#6b4a3a');
-    linea(g,'M-15 6V-1H12V6Z',b,.6,'#f0e3ca');pezzo(g,'M-15 -1L-14 -5H12V-1Z',t);
-    linea(g,'M-14 -5V-10H12V-5Z',b,.6,'#f0e3ca');for(i=0;i<7;i++)rett(g,-12+i*3.4,-8.8,1.5,2.8,'#6b4a3a');
-    pezzo(g,'M-14 -10L-12.5 -15H10.5L12 -10Z',t);linea(g,'M-12.5 -15H10.5',o,1);
-    linea(g,'M-22 7V-8L-18 -14L-14 -8V7Z',b,.6,'#f4e9d3');pezzo(g,'M-14 -8L-18 -14L-17 -14L-12.6 -8Z',o);rett(g,-19,-6,2,4,'#6b4a3a');
-    pezzo(g,'M-22 5a4.5 5.5 0 0 1 -4 -6.5a4.5 5.5 0 0 1 4 -4Z','#e2d1b2');
+    var g=gruppo(p), i, b='#7a4f3b', m='#f3e7cf', om='#dcc6a0', br='#cda552', bo='#a07c36', rb='#7c5f26', t='#c98661', to='#a9624a', f='#6b4a3a';
+    el('ellipse',{cx:9,cy:9.5,rx:40,ry:4.2,fill:'#5f3a30','fill-opacity':.16},g);
+    function arco(x,y,w,h){pezzo(g,'M'+x+' '+y+'v'+(-h+w/2)+'a'+w/2+' '+w/2+' 0 0 1 '+w+' 0v'+(h-w/2)+'Z',f);}
+    function falda(d,c,x0,x1,y0,y1){linea(g,d,b,.5,c);for(var x=x0;x<x1;x+=1.9)linea(g,'M'+r1(x)+' '+y0+'V'+y1,rb,.28);}
+    for(i=0;i<4;i++)linea(g,'M'+(40.6+i*1.5)+' '+(8.6-i*.1)+'l1.6 -7h1.5l-1.6 7Z','#8d6a4f',.35,i%2?'#d9c39c':'#e9d9ba');      /* la scala */
+    linea(g,'M17 7.5L19.5 -4.5H39.5L41 7.5Z',b,.5,'#efe0c2');      /* il cortile */
+    linea(g,'M19.2 -3.2L20 -6.4H38.6L39.8 -3.2Z',b,.5,t);rett(g,20,-3.2,19,2.6,om);for(i=0;i<8;i++)rett(g,20.6+i*2.4,-3.2,.8,2.7,m);
+    linea(g,'M27 2.6a3 1.1 0 0 0 6 0a3 1.1 0 0 0 -6 0Z',b,.4,'#7fb0b4');rett(g,27.4,-1.6,.7,4,m);rett(g,31.9,-1.6,.7,4,m);linea(g,'M26.3 -1.5L30 -4.4L33.7 -1.5Z',b,.45,br);      /* la fontana col tetto di bronzo */
+    linea(g,'M37.2 8.6V-1L39.2 -4.2L41.2 -1V8.6Z',b,.5,m);arco(38.4,8.4,1.6,4.4);
+    linea(g,'M16.6 5L17.4 2.6H37.4V5Z',b,.5,t);linea(g,'M16.6 8.8V5H37.4V8.8Z',b,.5,m);for(i=0;i<7;i++)rett(g,18.6+i*2.7,6,1,1.5,f);
+    linea(g,'M-16 9V3.6H14V9Z',b,.5,m);for(i=0;i<9;i++)arco(-14.4+i*3.2,7.6,1.1,2.6);      /* navata esterna */
+    falda('M-16 3.6L-15 .8H14V3.6Z',br,-14,14,1,3.4);
+    rett(g,-15,-.6,29,1.4,om);falda('M-15 -.6L-14.2 -3H14V-.6Z',bo,-13,14,-2.8,-.8);
+    linea(g,'M-14.2 -3V-9H14V-3Z',b,.5,m);for(i=0;i<10;i++)arco(-12.8+i*2.75,-4.4,1.2,3.2);      /* finestre alte */
+    falda('M-14.6 -9L-13.4 -14.6H14.8L16.2 -9Z',br,-12.6,14.6,-14.2,-9.3);linea(g,'M-13.4 -14.6H14.8','#f3dc9a',.8);
+    linea(g,'M14 9V-9L15.6 -14.6L18 -9.6V7Z',b,.5,'#fbf3e2');rett(g,15.2,-7,.8,2.8,f);rett(g,16.6,-6.6,.7,2.6,f);rett(g,15.3,2.6,.8,4.4,f);rett(g,16.7,2.4,.7,4,f);      /* la facciata, di scorcio */
+    linea(g,'M-25 7.4a4.4 5.6 0 0 1 -3.6 -5.6V-2.4H-23V7.4Z',b,.5,om);pezzo(g,'M-28.6 1.8V-2.4H-25V7.4Q-28.2 6 -28.6 1.8Z','#5f3a3022');linea(g,'M-29 -2.4Q-27.6 -6.6 -23 -7V-2.4Z',b,.5,bo);      /* l'abside */
+    falda('M-20 -13.6L-16.6 -15.4H-11.6L-14.6 -8Z',bo,-13,-12,-14.6,-10);
+    linea(g,'M-25 9.4V-7.6L-20 -13.6L-15 -7.6V9.4Z',b,.55,'#f8eeda');linea(g,'M-25.8 -6.9L-20 -13.9L-14.2 -6.9',b,1.5);linea(g,'M-25.8 -6.9L-20 -13.9L-14.2 -6.9',br,.8);      /* testata del transetto */
+    arco(-23.4,-1,1.7,4.8);arco(-20.85,-1,1.7,4.8);arco(-18.3,-1,1.7,4.8);el('circle',{cx:-20,cy:-8.6,r:1.1,fill:f},g);
     return g;
   }
   function cortina(p,q,certa){
@@ -5443,8 +5457,8 @@ function disegnaMura(svg,S,W,H){
     volo.ponte(p,c[0],c[1]);
     castello(gruppo(p,'translate('+c+')'));
     basilicaViva(gruppo(p,'translate('+b+') scale(1.12)'));
-    nome(p,166,141,'San Pietro','carta','start',15);      // SCHEDE.pietro, monumenti.js sanPietro
-    nome(p,208,161,'Città leonina','fiume',null,14.5).setAttribute('style','fill:#7a4a12');      // SCHEDE.leonine 852
+    nome(p,183,137,'San Pietro','carta','start',15);      // SCHEDE.pietro, monumenti.js sanPietro
+    nome(p,214,163,'Città leonina','fiume',null,14.5).setAttribute('style','fill:#7a4a12');      // SCHEDE.leonine 852
     volo.cortina(p,leone.slice(7).map(xy),false);volo.torre(p,xy([-313,-100.5]));
     nome(p,326,196,'Tevere','fiume');      // RM_TOPO.fiume
     function porta(a,b2,x,y){var q=xy([a,b2]);richiamo(p,'M'+r1(q[0])+' '+r1(q[1]-(y<q[1]?H+2:-3))+'L'+x+','+y);varco(p,q[0],q[1]);}
@@ -5532,16 +5546,20 @@ function disegnaMura(svg,S,W,H){
       nome(et,u+dx+(lato==='end'?-4:4),v+dy+4,n,'carta',lato||'start',13.5);
     }
     if(i===0){
-      [[[137.96,-98.9],[133.8,-107.38]],[[-21.4,136.2],[-17.56,136.04]],[[-26.92,134.14],[-24.3,134.9]]].forEach(function(a){linea(zona,tracciato(a),vino,6);});
-      apertura(et,x+130.41*k,y-113.27*k);
-      richiamo(et,'M228 100L210 74H183');
-      nome(et,182,68,'Porta Viminale','carta');      // SCHEDE.portaviminale
-      richiamo(et,'M232 111L254 130');
-      nome(et,253,145,'Termini','carta');      // SCHEDE.servianetermini
-      richiamo(et,'M159 217L189 201');
-      nome(et,195,205,'Aventino','carta','start');      // SCHEDE.servianeaventino
-      nome(et,89,253,'Tevere','fiume','end');      // RM_TOPO.fiume
-      sale(et,180,1200);
+      /* Il giro delle mura del IV secolo a.C.: linea di Platner e Ashby (Murus Servii Tullii), porte e vie moderne attraversate dalla voce «Mura serviane» di Wikipedia, posizioni di OpenStreetMap. Aperto lungo il Tevere, dove il percorso è discusso */
+      cambia(zona,'transform','translate('+(x=170)+','+(y=155)+') scale('+(k=.575)+')');
+      var giro=[[-46,20],[-41,12],[-37,2],[-33,-9],[-22,-21],[-8,-19],[4,-31],[13,-44],[-2,-58],[-6,-83],[5,-101],[28,-110],[43,-116],[66,-137],[79,-155],[89,-166],[101,-167],[113,-164],[123,-121],[130.4,-113.3],[133.8,-107.4],[138,-98.9],[143,-76],[144,-58],[139,-45],[133,-36.4],[132,-16],[121,4],[119,22],[107,36],[111,48],[114,61],[101,73],[81.9,76.6],[60,83],[44,95],[38,114],[39,134],[36,150],[34,167],[16,174],[-2,167],[-10,152],[-14,138],[-21.4,136.2],[-26.9,134.1],[-36,130],[-50,130],[-61,118],[-61,104],[-54,90],[-44,76],[-42,66]];
+      var ig=gruppo(zona), sotto=linea(ig,tracciato(giro),carta,10), tr=linea(ig,tracciato(giro),vino,4.4);tr.setAttribute('stroke-dasharray','11 9');tr.setAttribute('stroke-linecap','butt');
+      sale(ig,300,1500);
+      var re=gruppo(zona);      // i resti: Platner e Ashby; Magnanapoli, via Carducci, largo Leopardi e Santa Sabina dalla voce «Mura serviane»
+      [[[137.96,-98.9],[133.8,-107.38],[130.41,-113.27]],[[-26.92,134.14],[-21.4,136.2],[-17.56,136.04]],[[11.5,-43],[14,-45]],[[77,-153],[82,-158]],[[143.5,-60],[144,-54]],[[132.6,-19],[132,-13]],[[-50,84],[-47,80]]].forEach(function(a){linea(re,tracciato(a),carta,15);linea(re,tracciato(a),vino,10);});
+      sale(re,1700,2500);
+      [[113,-164,'Collina',7,-7,'start'],[130.41,-113.27,'Viminale',11,-3,'start'],[133.07,-36.43,'Esquilina',11,4,'start'],[81.86,76.56,'Celimontana',9,11,'start'],[43.1,95.1,'Capena',4,19,'start'],[-42,66,'Trigemina',-9,4,'end'],[-41,12,'Carmentale',-9,-3,'end']].forEach(function(v){
+        var u=x+k*v[0], w=y+k*v[1];el('circle',{cx:u,cy:w,r:3.7,fill:carta,stroke:'#23566b','stroke-width':2},et);nome(et,u+v[3],w+v[4],v[2],'carta',v[5],13);});
+      richiamo(et,'M'+r1(x+k*138)+' '+r1(y-k*99)+'L268 113');nome(et,272,117,'Termini','nome','start',13);      // SCHEDE.servianetermini
+      richiamo(et,'M'+r1(x-k*22)+' '+r1(y+k*137)+'L128 252');nome(et,124,257,'Aventino','nome','end',13);      // SCHEDE.servianeaventino
+      nome(et,106,74,'Tevere','fiume','end');      // RM_TOPO.fiume
+      sale(et,900,1900);
     }else{
       nome(et,x+18,y+9,'Roma','roma');      // TAPPE 271
       if(i===1){
@@ -5652,7 +5670,7 @@ function disegnaMura(svg,S,W,H){
     });
   }
   var didascalie=[
-    ['I tratti che conosciamo','Lo spessore dei tratti è fuori scala.'],      // CERTEZZA.servianetermini, servianeaventino
+    ['Le mura serviane: percorso ipotizzato e resti','Cerchi: alcune porte. Lo spessore è fuori scala.'],      // CERTEZZA.servianetermini, servianeaventino
     ['La cinta compare tutta insieme.'],      // SCHEDE.mura 271
     ['Le arcate vengono murate.','I due disegni non sono nella stessa scala.'],      // SCHEDE.castrense
     ['Le grandi strade escono dalle porte'],      // SCHEDE.mura 271
@@ -5717,7 +5735,7 @@ var LUOGO={
   titolo:'San Pietro, storia di un luogo',      // SCHEDE.pietro
   invito:'Scopri la storia in 12 quadri',      // LUOGO.quadri
   sotto:'Dal circo di Nerone alla basilica di oggi',      // SCHEDE.circonerone, SCHEDE.pietro
-  fonte:'Per la ricostruzione del circo, del mausoleo circolare e delle aree funerarie abbiamo usato gli studi di Liverani (2025), Vollmer (2019) e De Santis (2019), oltre ai materiali pubblicati da Turismo Roma e dai Musei Vaticani. Per l’antica basilica, le fonti principali sono il Liber Pontificalis, gli studi di Krautheimer e Frothingham e la pianta di Tiberio Alfarano del 1590. Per gli avvenimenti dell’800 e dell’846, gli Annali del regno dei Franchi, gli Annali di San Bertino e il Liber Pontificalis. Secondo Rodolfo Lanciani, il fianco meridionale dell’antica basilica poggiava sulle strutture murarie del circo. Gli scavi archeologici del Novecento hanno messo in discussione questa lettura. Non ne abbiamo consultato direttamente le pubblicazioni originali. Le posizioni e le dimensioni degli edifici nelle piante antiche sono indicative. Per rendere più leggibile l’evoluzione del complesso, alcuni edifici circostanti, fra cui il mausoleo di Onorio e i monasteri, non sono rappresentati. Per la basilica attuale abbiamo usato il sito ufficiale della Fabbrica di San Pietro. La scala della pianta attuale è calcolata sulla lunghezza di 218 metri, portico compreso (Italia.it). Fotografia di Karelj (2011), pubblico dominio. Pianta attuale di Grikkorio, da Etienne (Li), adattata: ruotata, senza numeri, con altri colori e con il segno dell’altare maggiore. La pianta originale e il suo adattamento hanno licenza CC BY-SA 3.0. Base cartografica © OpenStreetMap contributors (ODbL). Dati altimetrici SRTM (NASA).',      // SCHEDE.circonerone, rotondavaticana, necropolivaticana, necropolitrionfale, pietro, leonine; Wikimedia Commons, pagine dei due file lette il 21 dicembre 2026
+  fonte:'Per la ricostruzione del circo, del mausoleo circolare e delle aree funerarie abbiamo usato gli studi di Liverani (2025), Vollmer (2019) e De Santis (2019), oltre ai materiali pubblicati da Turismo Roma e dai Musei Vaticani. Per l’antica basilica, le fonti principali sono il Liber Pontificalis, gli studi di Krautheimer e Frothingham e la pianta di Tiberio Alfarano del 1590. Per gli avvenimenti dell’800 e dell’846, gli Annali del regno dei Franchi, gli Annali di San Bertino e il Liber Pontificalis. Secondo Rodolfo Lanciani, il fianco meridionale dell’antica basilica poggiava sulle strutture murarie del circo. Gli scavi archeologici del Novecento hanno messo in discussione questa lettura. Non ne abbiamo consultato direttamente le pubblicazioni originali. Le posizioni e le dimensioni degli edifici nelle piante antiche sono indicative. Per rendere più leggibile l’evoluzione del complesso, alcuni edifici circostanti, fra cui il mausoleo di Onorio e i monasteri, non sono rappresentati. Per la basilica attuale abbiamo usato il sito ufficiale della Fabbrica di San Pietro. La scala della pianta attuale è calcolata sulla lunghezza di 218 metri, portico compreso (Italia.it); la forma della piazza viene da OpenStreetMap. Fotografia di Karelj (2011), pubblico dominio. Pianta attuale di Grikkorio, da Etienne (Li), adattata: ruotata, senza numeri, con altri colori e con il segno dell’altare maggiore. La pianta originale e il suo adattamento hanno licenza CC BY-SA 3.0. Base cartografica © OpenStreetMap contributors (ODbL). Dati altimetrici SRTM (NASA).',      // SCHEDE.circonerone, rotondavaticana, necropolivaticana, necropolitrionfale, pietro, leonine; Wikimedia Commons, pagine dei due file lette il 21 dicembre 2026
   quadri:[
     ['I secolo','Prima della basilica','L’imperatore Caligola fa costruire un circo nei giardini appartenuti a sua madre Agrippina. Al centro della pista, lungo la «spina» che separa i due rettilinei, viene innalzato un obelisco proveniente dall’Egitto. Anche Claudio e Nerone utilizzano il circo per i loro spettacoli.','La lunghezza del circo e la posizione delle porte da cui partivano i carri sono ancora oggetto di discussione.','Le estremità del circo sono sfumate perché non ne conosciamo con certezza la lunghezza né la posizione delle porte di partenza. Non sono stati trovati resti sicuri di un circo in muratura. Alcuni studiosi pensano che fosse costruito, almeno in parte, con materiali leggeri come il legno. Il disegno segue questa ipotesi.',18],      // SCHEDE.circonerone, CERTEZZA.circonerone
     ['II secolo – 235','Che cosa resta del circo?','Nella seconda metà del II secolo il circo, ormai abbandonato, viene utilizzato come area funeraria. Durante il regno di Caracalla, uno strato di terra ricopre le tombe sorte sulla pista. Nel 235 l’obelisco è ancora in piedi e accanto a esso sorge un mausoleo a pianta circolare.','Altre tombe occupano il pendio a nord del circo. Lungo la via Trionfale, i monumenti funerari sono distribuiti su più livelli del terreno.','La data di costruzione del mausoleo circolare è discussa. Il modello segue gli studi che lo attribuiscono all’età severiana (193–235). Non sappiamo a chi fosse destinato. È lo stesso edificio che nel quadro 5 diventa una chiesa.',18],      // SCHEDE.circonerone 150 e Caracalla, rotondavaticana, necropolivaticana, necropolitrionfale
@@ -5725,11 +5743,11 @@ var LUOGO={
     ['Dal 333 nel modello','Cinque porte, cinque navate','Attraversato l’atrio, i fedeli entrano nella basilica attraverso cinque porte. All’interno, quattro file di colonne dividono lo spazio in cinque navate. In fondo alla chiesa, davanti all’abside, si trova il luogo venerato come tomba dell’apostolo Pietro.','Secondo Krautheimer, in origine i lati lunghi dell’atrio sono privi di portici. Le dimensioni riportate nella pianta sono indicative.','La ricostruzione si basa sulla pianta di Tiberio Alfarano del 1590 e sulla descrizione di Frothingham, che indica un totale di ottantotto colonne. La pianta è di oltre dodici secoli più tarda: non tutto ciò che mostra risale per forza alla prima basilica. La data del 333 corrisponde alla cronologia adottata dal modello.',16],      // SCHEDE.pietro la pianta, 478 e 800
     ['Fra V e VI secolo','Un atrio al riparo dalla pioggia','Secondo Krautheimer, papa Simplicio avvia la costruzione dei portici lungo i lati maggiori dell’atrio. Papa Simmaco porta a termine i lavori. I fedeli possono ora attraversare il cortile camminando al riparo dalla pioggia.','Il modello colloca i lavori fra il 478 e il 500. Sono due anni scelti da noi: Simplicio è papa dal 468 al 483, Simmaco dal 498 al 514. Secondo il Liber Pontificalis, Simmaco trasforma inoltre l’antico mausoleo circolare nella chiesa di Sant’Andrea.','Prima di diventare una chiesa, il mausoleo viene rifatto in una forma nuova, ma la data di questo intervento è incerta. La maggior parte degli studiosi lo colloca intorno al 400, altri già in età costantiniana. Il modello adotta la data del 400.',16],      // SCHEDE.pietro 478 e 500, rotondavaticana 400 e 500, andreapietro
     ['625–638','Un tetto di bronzo','Con il permesso dell’imperatore Eraclio, papa Onorio I fa ricoprire il tetto della basilica con tegole di bronzo. Secondo il Liber Pontificalis, le tegole provengono da un edificio indicato come il «tempio chiamato di Roma».','L’identificazione di questo edificio è incerta: anche il tempio di Venere e Roma aveva un nome simile. Il modello segue l’interpretazione di Platner e Ashby, secondo cui si tratta della vicina basilica di Massenzio, presso il Foro Romano. Le nuove tegole compaiono nel modello nel 630.','L’aspetto della copertura in bronzo è frutto di una ricostruzione.',15],      // SCHEDE.pietro 630, CERTEZZA.tegolepietro
-    ['VIII secolo','L’acqua torna nell’atrio','Secondo il Liber Pontificalis, la fontana dell’atrio è rimasta senz’acqua per vent’anni. Papa Adriano I fa riparare l’acquedotto della Sabbatina, identificato con l’antica Aqua Traiana. L’acqua torna così ad alimentare la fontana davanti alla basilica.','La fontana è protetta da una copertura di bronzo sostenuta da otto colonne di marmo. La sua forma è rappresentata schematicamente.','La presenza della grande Pigna di bronzo nell’atrio è documentata con certezza soltanto dal XII secolo. Il modello la colloca nella fontana dal 755: alcuni studiosi pensano che sia arrivata negli anni di papa Stefano II (752–757), che fece coprire la fontana. In questo disegno si è preferito non rappresentarla.',16],      // SCHEDE.pietro 761 e 780, SCHEDE.pigna 752-757 e 1159-1181, CERTEZZA.pigna
-    ['25 dicembre 800','Carlo Magno incoronato imperatore','È il giorno di Natale dell’anno 800. Secondo gli Annali del regno dei Franchi, durante la messa Carlo Magno si rialza dopo aver pregato davanti alla tomba di Pietro. Papa Leone III gli pone sul capo una corona. Il popolo lo acclama imperatore dei Romani.','Gli Annali registrano la cerimonia sotto l’anno 801 perché, secondo il sistema di datazione adottato dal cronista, il nuovo anno comincia il giorno di Natale.','La posizione e la forma dell’altare sono indicative. La corona rappresentata nel disegno ha valore simbolico.',17],      // TAPPE 800 testo e voci, SCHEDE.pietro 800
-    ['Agosto 846','Il saccheggio della basilica','San Pietro si trova ancora fuori dalle mura che proteggono Roma. Nell’agosto dell’846, gruppi di incursori musulmani, chiamati Saraceni nelle fonti medievali, saccheggiano la basilica. Secondo gli Annali di San Bertino, portano via persino l’altare posto sopra la tomba di Pietro.','Gli studiosi discutono se l’altare sia stato effettivamente asportato.','Secondo il Liber Pontificalis, i Romani vanno incontro agli incursori in un’area chiamata Campo di Nerone. Il racconto della fonte si interrompe senza chiarire l’esito dello scontro.',17],      // TAPPE 846 testo e voci, EVENTI.saraceni846, SCHEDE.pietro 846
+    ['VIII secolo','L’acqua torna nell’atrio','Secondo il Liber Pontificalis, la fontana dell’atrio è rimasta senz’acqua per vent’anni. Papa Adriano I fa riparare l’acquedotto della Sabbatina, identificato con l’antica Aqua Traiana. L’acqua torna così ad alimentare la fontana davanti alla basilica.','La fontana è protetta da una copertura di bronzo sostenuta da otto colonne di marmo. Le fonti danno il numero delle colonne, non la loro disposizione: la forma è schematica.','La presenza della grande Pigna di bronzo nell’atrio è documentata con certezza soltanto dal XII secolo. Il modello la colloca nella fontana dal 755: alcuni studiosi pensano che sia arrivata negli anni di papa Stefano II (752–757), che fece coprire la fontana. In questo disegno si è preferito non rappresentarla.',16],      // SCHEDE.pietro 761 e 780, SCHEDE.pigna 752-757 e 1159-1181, CERTEZZA.pigna
+    ['25 dicembre 800','Carlo Magno incoronato imperatore','È il giorno di Natale dell’anno 800. Secondo gli Annali del regno dei Franchi, durante la messa Carlo Magno si rialza dopo aver pregato davanti alla tomba di Pietro. Papa Leone III gli pone sul capo una corona. Il popolo lo acclama imperatore dei Romani.','Gli Annali registrano la cerimonia sotto l’anno 801 perché, secondo il sistema di datazione adottato dal cronista, il nuovo anno comincia il giorno di Natale.','Il disegno segue l’ordine degli eventi raccontato dagli Annali. Posizioni, gesti, vesti, altare e forma della corona sono una ricostruzione schematica.',17],      // TAPPE 800 testo e voci, SCHEDE.pietro 800
+    ['Agosto 846','Il saccheggio della basilica','San Pietro si trova ancora fuori dalle mura che proteggono Roma. Nell’agosto dell’846, gruppi di incursori musulmani, chiamati Saraceni nelle fonti medievali, saccheggiano la basilica. Secondo gli Annali di San Bertino, portano via persino l’altare posto sopra la tomba di Pietro.','La flotta parte forse dalla Sicilia o dall’Africa settentrionale. Gli studiosi discutono se l’altare sia stato effettivamente asportato.','Secondo il Liber Pontificalis, gli incursori sbarcano presso Ostia e avanzano verso Roma con le navi, a piedi e a cavallo. i Romani vanno incontro agli incursori in un’area chiamata Campo di Nerone. Il racconto della fonte si interrompe senza chiarire l’esito dello scontro.',22],      // TAPPE 846 testo e voci, EVENTI.saraceni846, SCHEDE.pietro 846
     ['848–852','San Pietro dentro le mura','Nell’848 papa Leone IV avvia la costruzione di una nuova cinta muraria per proteggere San Pietro e gli edifici circostanti. Il 27 giugno 852 le nuove mura vengono solennemente benedette. Nasce così la Città Leonina, che prende il nome dal pontefice.','Il percorso del tratto meridionale delle mura è in parte ipotetico.','Il tracciato meridionale è ricostruito collegando i punti di cui conosciamo la posizione. La storia completa delle fortificazioni è illustrata nell’infografica «Le mura di Roma».',17],      // SCHEDE.leonine 848 e 852, CERTEZZA.leonine, TAPPE 852
-    ['1506–1626','Una nuova San Pietro','Il 18 aprile 1506 papa Giulio II posa la prima pietra della nuova basilica. Nel 1586 Sisto V decide di trasferire l’antico obelisco nello spazio davanti alla chiesa. L’impresa è diretta dall’architetto Domenico Fontana. Il 18 novembre 1626 viene consacrata la nuova basilica di San Pietro.','L’antica basilica viene progressivamente demolita fra il 1506 e il 1606, mentre procede la costruzione del nuovo edificio.','Le due piante hanno lo stesso orientamento e, con buona approssimazione, la stessa scala. Nella pianta attuale il tratteggio rosso indica l’ingombro della chiesa antica, con la tomba di Pietro nello stesso punto. Non sono illustrate le fasi intermedie del lungo cantiere.',20],      // basilicasanpietro.va: «La Basilica», «Santa Messa per la Solennità della Dedicazione»; virtual.basilicasanpietro.va: iscrizione di piazza dei Protomartiri; CERTEZZA.pietro
+    ['1506–1667','Una nuova San Pietro','Il 18 aprile 1506 papa Giulio II posa la prima pietra della nuova basilica. Nel 1586 Sisto V decide di trasferire l’antico obelisco nello spazio davanti alla chiesa. L’impresa è diretta dall’architetto Domenico Fontana. Il 18 novembre 1626 viene consacrata la nuova basilica di San Pietro. Nel 1667 Gian Lorenzo Bernini completa la piazza, con l’obelisco al centro.','L’antica basilica viene progressivamente demolita fra il 1506 e il 1606, mentre procede la costruzione del nuovo edificio.','Le due chiese e la piazza hanno lo stesso orientamento e, con buona approssimazione, la stessa scala. Il tratteggio rosso indica l’ingombro della chiesa antica, con la tomba di Pietro nello stesso punto. Le fasi del cantiere e il percorso dell’obelisco sono schematici: la demolizione comincia dal lato dell’abside, mentre una parte della navata resta in uso ancora per decenni.',24],      // basilicasanpietro.va: «La Basilica», «Santa Messa per la Solennità della Dedicazione»; virtual.basilicasanpietro.va: iscrizione di piazza dei Protomartiri; CERTEZZA.pietro
     ['Oggi','Dov’è oggi l’obelisco del circo?','L’obelisco che un tempo sorgeva nel circo di Nerone si trova oggi al centro di piazza San Pietro. La basilica rinascimentale e barocca ha sostituito quella di età romana, ma sotto l’altare maggiore si conserva ancora il luogo venerato come tomba dell’apostolo Pietro.','La pianta della basilica attuale mantiene lo stesso orientamento di quella antica.','',17]      // basilicasanpietro.va: «La Piazza», «La Tomba di San Pietro»
   ]
 };
@@ -5831,7 +5849,19 @@ function disegnaLuogo(svg,S,W,H){
     for(x=-5.6,i=0;x<10.1;i++){w=.62+.3*((i*7)%5)/4;el('rect',{x:r2(x),y:-1.03,width:r2(w),height:.7,fill:'#c08a68',stroke:bruno,'stroke-width':.07},n);x+=w+.16;}
     for(x=-5.5,i=0;x<10;i++){w=.5+.3*((i*5)%6)/5;el('rect',{x:r2(x),y:.48,width:r2(w),height:.48,fill:'#cfa27e',stroke:bruno,'stroke-width':.07},n);x+=w+.2;}
   })();
+  /* piazza San Pietro, in decametri, con l'origine sulla tomba: contorni di OpenStreetMap (colonnato 149958437, 149407291, 998561075, 886719987; piazza 135747106; obelisco 799694267), girati di 1,6 gradi per avere l'asse in piano */
+  (function(){
+    var c=definito('ig-sp-piazza'), file='', R;
+    pezzo(c,'M13.6 -5.4L25.2 -4.9A9 9 0 0 1 39.6 -5.200A17 17 0 0 1 39.6 5.200A9 9 0 0 1 25.2 4.9L13.6 6.1Z','#f1e4c8');
+    linea(c,'M13.51 6.09L13.54 4.33L19.55 3.9L19.58 1.36L20.19 1.16L20.5 0.88L20.71 0.52L20.79 0.04L20.64 -0.52L20.38 -0.85L20.02 -1.09L19.6 -1.18L19.63 -3.67L14.21 -4.14L13.7 -4.08L13.72 -5.42L23.44 -4.98L25.55 -4.89L25.12 -3.71L24.82 -2.53L24.63 -1.28L24.56 0.07L24.61 1.23L24.77 2.5L25.4 4.76L13.51 6.09Z','#c9ae82',.14);
+    ['M34.15 -9.44L32.83 -9.7L32.84 -9.46L31.48 -9.46L31.48 -9.7L30.39 -9.46L29.21 -8.99L28.18 -8.29L27.03 -7.12L26.37 -5.99L26.48 -5.93L25.98 -4.98L25.78 -5.05L25.67 -4.87L24.6 -4.95L24.62 -5.61L24.68 -5.71L24.58 -5.78L24.59 -5.92L23.89 -6L23.92 -6.24L24.06 -6.38L24.45 -6.34L24.65 -6.91L25.48 -8.32L26.12 -9.04L26.95 -9.79L28.25 -10.7L29.35 -11.16L30.33 -11.47L31.42 -11.67L32.33 -11.69L33.8 -11.53L35.47 -11.01L36.8 -10.37L37.66 -9.74L38.5 -8.98L39.26 -8.09L39.94 -6.75L40.15 -6.82L40.52 -5.89L40.34 -5.83L40.41 -5.64L38.56 -4.9L38.49 -5.08L38.3 -5L37.93 -5.93L38.13 -6.02L37.73 -6.8L37.27 -7.43L36.36 -8.29L35.67 -8.79L34.15 -9.44Z','M23.77 6.04L23.61 4.98L25.55 4.72L25.68 4.97L25.8 4.9L26.3 5.89L26.14 5.98L27.15 7.52L27.74 8.17L28.76 8.96L29.9 9.52L30.71 9.77L31.47 9.88L31.46 9.66L32.74 9.68L32.74 9.9L33.71 9.79L34.88 9.42L35.97 8.8L36.67 8.28L37.77 6.98L38.2 6.29L38.4 5.87L38.22 5.8L38.6 4.87L38.78 4.93L38.84 4.76L39.2 4.9L40.71 5.5L40.64 5.69L40.82 5.75L40.45 6.67L40.23 6.57L39.53 7.82L38.44 9.18L37.65 9.93L36.74 10.59L35.84 11.08L34.32 11.6L32.7 11.83L31.65 11.85L30.1 11.58L28.96 11.19L27.68 10.51L26.25 9.47L25.8 8.98L24.88 7.65L24.42 6.81L24.29 6.69L24.07 6.67L23.77 6.04Z'].forEach(function(d){linea(c,d,'#855c3f',.16,'#d9bd90');});
+    [[-2.75,-1],[2.95,1]].forEach(function(v){for(R=7.35;R<8.9;R+=.47){var y=r2(v[0]+v[1]*R*.32),x=r2(R*.947);file+='M'+r2(32.15-x)+' '+y+'A'+r2(R)+' '+r2(R)+' 0 0 '+(v[1]<0?1:0)+' '+r2(32.15+x)+' '+y;}});
+    linea(c,file,'#7b5138',.2).setAttribute('stroke-dasharray','.01 .44');      // le quattro file di colonne: numero a schema
+    linea(c,'M13.7 -5.4L24 -5M13.5 6.1L23.7 4.98','#855c3f',.5);linea(c,'M13.7 -5.4L24 -5M13.5 6.1L23.7 4.98','#d9bd90',.22);      // i bracci chiusi
+    [-5.98,5.98].forEach(function(y){el('circle',{cx:32.19,cy:y,r:.6,fill:'#a9c4c2',stroke:'#7b5138','stroke-width':.12},c);});
+  })();
   function r2(v){return Math.round(v*100)/100;}
+  function entro(v){return Math.max(0,Math.min(1,v));}
   function rosa(p,x,y){nome(p,x,y,'N','middle','nome',13);linea(p,'M'+x+' '+(y+20)+'V'+(y+5)+'m-3.4 4.6l3.4 -4.6l3.4 4.6',filo,1.1);}
   function monolite(p,x,y,h){      // l'obelisco in alzato, a schema. y: il piede
     var g=gruppo(p,'translate('+x+','+y+') scale('+h/100+')');
@@ -5926,7 +5956,6 @@ function disegnaLuogo(svg,S,W,H){
         rett(g,b[0],131-b[2],b[1],b[2],'#c79a7c');linea(g,'M'+b[0]+' 131v'+(-b[2])+'h'+b[1]+'v'+b[2]+'M'+(b[0]+b[1]/2-2)+' 131v-6h4v6',bruno,.8);
       });
       rett(z,8,109,344,22,'#c9a982');
-      linea(z,'M20 116h7M44 124h9M83 115h6M102 125h8M142 114h7M156 126h8M186 119h7M214 125h6M262 115h8M300 125h7M334 117h8',bruno,.7);
       linea(z,'M8 109H352','#7e6a43',1.6);
       var tz=finestra(z,'ig-sp-interro',8,109,344,22);
       rett(sopra,96,102,84,7,'#d9c2a0');rett(sopra,101,76,74,26,'#b87e60');rett(sopra,98,72,80,4.5,'#e7d5b8');
@@ -5939,7 +5968,6 @@ function disegnaLuogo(svg,S,W,H){
       linea(p,'M20 157H340','#c9b799',.8);
       var x=126,y=184,k=9.2;
       var pianta=gruppo(p);
-      linea(pianta,'M62 171l-4 -7M78 171l-4 -7M94 171l-4 -7M110 171l-4 -7M126 171l-4 -7M142 171l-4 -7M158 171l-4 -7M174 171l-4 -7M190 171l-4 -7M206 171l-4 -7','#b79c74',1);
       posa('ig-sp-tombe',pianta,x,y,k);var dopo=gruppo(p);posa('ig-sp-rotonda-prima',dopo,r1(x-1.6*k),r1(y+6.6*k),k);posa('ig-sp-obelisco',pianta,r1(x+.7*k),r1(y+6.9*k),k);
       nome(pianta,236,188,'Necropoli','start');nome(pianta,236,208,'del Vaticano','start');
       richiamo(pianta,'M137.5 247.500H154');nome(pianta,158,252,'Obelisco','start');
@@ -6036,26 +6064,26 @@ function disegnaLuogo(svg,S,W,H){
       var viva=gruppo(p), e=giro(.84,.45);el('ellipse',{cx:e.cx,cy:e.cy,rx:e.rx-.5,ry:e.ry-.5,fill:'#5d9aa3'},viva);
       var onde=[0,1,2].map(function(){return el('ellipse',{cx:e.cx,cy:e.cy,rx:5,ry:2.2,fill:'none',stroke:'#e4f2ee','stroke-width':1.1},viva);});
       [[0,c],[c,0],[-c,c],[c,c]].forEach(function(q){colonna(q[0],q[1]);});
-      var L=1.42,h=2.35,A=pr(-L,L,h),B2=pr(L,L,h),C=pr(L,-L,h),D2=pr(-L,-L,h),T=pr(0,0,h+1.02);
+      var L=1.42,h=2.35,A=pr(-L,L,h),B2=pr(L,L,h),C=pr(L,-L,h),D2=pr(-L,-L,h),T=pr(0,0,h+1.3);
       pezzo(p,'M'+A+'v8L'+B2[0]+' '+(B2[1]+8)+'V'+B2[1]+'Z',bronzo);pezzo(p,'M'+B2+'v8L'+C[0]+' '+(C[1]+8)+'V'+C[1]+'Z','#7a6028');
       pezzo(p,'M'+A+'L'+T+'L'+B2+'Z','#c4a052');pezzo(p,'M'+B2+'L'+T+'L'+C+'Z','#8b6c2f');pezzo(p,'M'+A+'L'+T+'L'+D2+'Z','#a98a42');
       var r='';for(var i=1;i<8;i++){r+='M'+T+'L'+r1(lerp(A[0],B2[0],i/8))+' '+r1(lerp(A[1],B2[1],i/8))+'M'+T+'L'+r1(lerp(B2[0],C[0],i/8))+' '+r1(lerp(B2[1],C[1],i/8));}
       linea(p,r,'rgba(70,50,18,.45)',.6);
       linea(p,'M'+A+'L'+B2+'L'+C+'M'+A+'v8L'+B2[0]+' '+(B2[1]+8)+'L'+C[0]+' '+(C[1]+8)+'V'+C[1]+'M'+B2+'v8M'+A+'L'+T+'L'+C+'M'+T+'L'+B2,'#574320',.9);
       var et=gruppo(p);
-      nome(et,246,70,'Tetto di bronzo','start');richiamo(et,'M166 78L190 66H242');
-      nome(et,246,118,'Otto colonne','start');nome(et,246,138,'di marmo','start');richiamo(et,'M'+r1(pr(c,0,1.5)[0]+4)+' 122H242');
-      nome(et,246,182,'La vasca','start');richiamo(et,'M168 178H242');
+      nome(et,246,70,'Tetto di bronzo','start');richiamo(et,'M160 74L186 66H242');
+      nome(et,246,118,'Otto colonne','start');nome(et,246,138,'di marmo','start');var ca=pr(c,-c,1.5),cb=pr(c,0,1.5);richiamo(et,'M'+r1(ca[0]+4)+' '+r1(ca[1])+'L228 122H242M'+r1(cb[0]+4)+' '+r1(cb[1]+4)+'L228 122');
+      nome(et,246,182,'La vasca','start');richiamo(et,'M'+r1(e.cx+20)+' '+r1(e.cy+4)+'L228 178H242');
       sale(et,300,1100);
       var m=gruppo(p);posa('ig-sp-chiesa',m,256,246,4.5);posa('ig-sp-colonnati',m,256,246,4.5);punto(m,256+8.39*4.5,246,3.6);
       nome(m,210,250,'L’atrio','end');richiamo(m,'M214 246H224');
       sale(m,1200,2000);
       muovi(function(t){var v=fase(t,2600,4400);mostra(viva,v);onde.forEach(function(o,j){var f=((Math.max(0,t-2600)/2600+j/3)%1);cambia(o,'rx',r1(4+f*(e.rx-7)).toFixed(1));cambia(o,'ry',r1((4+f*(e.rx-7))*.443).toFixed(1));mostra(o,(1-f)*.95);});});
     },
-    /* 8. Si apre il tetto, ci si avvicina alla tomba */
-    function(p){interno(p,false);},
-    /* 9. L'altare non c'è più, la tomba resta */
-    function(p){interno(p,true);},
+    /* 8. Si apre il tetto, ci si avvicina alla tomba, e davanti all'altare Leone III incorona Carlo */
+    function(p){incorona(p);},
+    /* 9. Dal mare a Ostia, dal Tevere a San Pietro, poi dentro la basilica: l'altare non c'è più, la tomba resta */
+    function(p){saccheggio(p);},
     /* 10. Dentro la cinta di Leone IV */
     function(p){
       var leone=[[-163,-120],[-233.3,-121],[-250,-124],[-272,-127],[-294,-124.5],[-300,-119],[-307,-111],[-313,-100.5],[-304,-96.5],[-285,-89],[-262,-87],[-240.2,-87.7],[-212,-86.5],[-196.5,-86.7],[-187,-84]];      // monumenti.js LEO, SCHEDE.leonine
@@ -6069,13 +6097,13 @@ function disegnaLuogo(svg,S,W,H){
       var c=xy([-157,-118]), b=xy([-259,-108]), r=xy([-260.6,-101.4]), torri=gruppo(p), forte=gruppo(p), chiesa=gruppo(p);
       volo.torre(torri,xy([-300,-119]));
       volo.ponte(forte,c[0],c[1]);volo.castello(gruppo(forte,'translate('+c+')'));
-      volo.basilica(gruppo(chiesa,'translate('+b+') scale(1.12)'));
+      volo.basilica(gruppo(chiesa,'translate('+b+') scale(1.05)'));
       var ro=gruppo(chiesa,'translate('+r1(r[0])+','+r1(r[1]+7)+')');      // la rotonda di Sant'Andrea e l'obelisco, accanto alla basilica: SCHEDE.andreapietro, obeliscovaticano
       linea(ro,'M-6 0A6 2.2 0 0 0 6 0V-6H-6Z','#7a4f3b',.6,'#d9b594');linea(ro,'M-6.5 -6Q0 -14 6.5 -6A6.5 2 0 0 1 -6.5 -6Z','#7a4f3b',.6,'#b8684b');linea(ro,'M10.5 1L11.2 -12L12 -13.5L12.8 -12L13.5 1Z','#7a4f3b',.6,'#c98670');
       var sud=volo.cortina(p,leone.slice(7).map(xy),false);volo.torre(torri,xy([-313,-100.5]));      // SCHEDE.leonine: le due torri tonde che restano
       p.appendChild(torri);
       var et=gruppo(p), et2=gruppo(p);
-      nome(et,163,151,'San Pietro','start');
+      nome(et,177,150,'San Pietro','start');
       nome(et,343,92,'Castel Sant’Angelo','end','carta',13);
       nome(et2,140,84,'Mura leonine','middle','nome',14);
       nome(et2,190,221,'Tratto ricostruito');richiamo(et2,'M186 208L180 191');
@@ -6084,24 +6112,37 @@ function disegnaLuogo(svg,S,W,H){
       var apre=finestra(ng,'ig-sp-n10',12,60,336,120);
       muovi(function(t){var w=r1(336*E.io(fase(t,1000,3300)));cambia(apre,'x',String(348-w));cambia(apre,'width',String(w));});
     },
-    /* 11. Una pianta lascia il posto all'altra. Resta fermo il segno della tomba */
+    /* 11. Il cantiere in quattro tappe, tutto alla stessa scala: demolizione da ovest, obelisco, chiesa nuova, piazza. Fasi a schema */
     function(p){
-      var px=118,py=128, una=gruppo(p), altra=gruppo(p), k=11.23, x=px+5.75*k;      // stessa scala delle due piante: quella di oggi è lunga 636 unità per 218 metri, portico compreso (italia.it), e a .385 fa 11,23 unità ogni 10 metri
-      posa('ig-sp-chiesa',una,x,py,k);posa('ig-sp-colonnati',una,x,py,k);
-      posa('ig-sp-rotonda-seconda',una,r1(x-1.6*k),r1(py+6.6*k),k);posa('ig-sp-obelisco',una,r1(x+.7*k),r1(py+6.9*k),k);
-      richiamo(una,'M'+r1(x+1.3*k)+' '+r1(py+6.9*k)+'h16');nome(una,r1(x+1.3*k+20),r1(py+6.9*k+4.5),'Obelisco','start');
-      nome(una,236,58,'La basilica antica','middle','nome',14);nome(una,98,133,'Tomba di Pietro','end','carta',13);
-      posa('ig-sp-oggi',altra,px-211*.385,py-227.35*.385,.385);
-      nome(altra,322,112,'La basilica','middle','nome',13.5);nome(altra,322,133,'attuale','middle','nome',13.5);nome(altra,127,132.5,'Altare maggiore','start','carta',13);
-      var sagoma=gruppo(p,'translate('+r1(x)+','+py+') scale('+k+')');
-      linea(sagoma,'M5.75 -3.2H-3.95V-4.5H-5.75V-.9A.9 .9 0 0 0 -5.75 .9V4.5H-3.95V3.2H5.75Z',vino,.13).setAttribute('stroke-dasharray','.45 .32');      // l'ingombro della chiesa antica sopra la pianta di oggi
-      sale(sagoma,7600,8600);
-      tomba(p,px,py,5);
-      var asse=gruppo(p);linea(asse,'M58 230H302',filo,1);
-      var date=[[58,'1506','Prima pietra'],[180,'1586','L’obelisco'],[302,'1626','Consacrazione']].map(function(d){
+      var k=6.1, px=66, py=121, x=px+5.75*k, s=k*.034283;      // la pianta di oggi: 636 unità per 218 metri, portico compreso (italia.it)
+      var piazza=gruppo(p), rot=gruppo(p), una=gruppo(p), sagoma=gruppo(p,'translate('+r1(x)+','+py+') scale('+k+')'), altra=gruppo(p), via=gruppo(p), ob=gruppo(p);
+      posa('ig-sp-piazza',piazza,px,py,k);var apre=finestra(piazza,'ig-sp-p11',px+13*k,40,0,170);
+      posa('ig-sp-rotonda-seconda',rot,r1(x-1.6*k),r1(py+6.6*k),k);
+      posa('ig-sp-chiesa',una,x,py,k);posa('ig-sp-colonnati',una,x,py,k);var resta=finestra(una,'ig-sp-u11',8,40,240,170);
+      linea(sagoma,'M12.6 -2.7H11.7V-3.1H5.75V-3.2H-3.95V-4.5H-5.75V-.9A.9 .9 0 0 0 -5.75 .9V4.5H-3.95V3.2H5.75V3.1H11.7V2.7H12.6Z',vino,.16).setAttribute('stroke-dasharray','.6 .45');      // l'ingombro della chiesa antica
+      posa('ig-sp-oggi',altra,px-211*s,py-227.35*s,s);var nuova=finestra(altra,'ig-sp-a11',8,40,0,170);
+      var a=[x+.7*k,py+6.9*k], q=[px+25*k,py+6.9*k], z=[px+32.2*k,py];
+      var orma=linea(via,'M'+r1(a[0])+' '+r1(a[1])+'L'+r1(q[0])+' '+r1(q[1])+'L'+r1(z[0])+' '+r1(z[1]),oro,1.3);orma.setAttribute('stroke-dasharray','3 3');
+      posa('ig-sp-obelisco',ob,0,0,k*1.55);
+      tomba(p,px,py,4.6);
+      var n1=gruppo(p), n2=gruppo(p), n3=gruppo(p), n4=gruppo(p), n5=gruppo(p);
+      nome(n1,82,58,'La basilica antica','middle','nome',14);nome(n2,82,58,'La nuova basilica','middle','nome',14);
+      richiamo(p,'M'+(px-2)+' '+(py+5)+'L46 190');nome(p,12,204,'Tomba di Pietro','start','carta',13);
+      nome(n3,r1(a[0]+11),r1(a[1]+4.5),'Obelisco','start','carta',13);
+      nome(n5,r1(z[0]),206,'Obelisco','middle','carta',13);richiamo(n5,'M'+r1(z[0])+' '+(py+8)+'V194');
+      nome(n4,218,58,'Il colonnato','end','carta',13);richiamo(n4,'M220 56L234 63');
+      var asse=gruppo(p);linea(asse,'M52 230H312',filo,1);
+      var date=[[52,'1506','Prima pietra'],[139,'1586','L’obelisco'],[225,'1626','Consacrazione'],[312,'1667','La piazza']].map(function(d){
         var g=gruppo(p);punto(g,d[0],230,4.6);nome(g,d[0],249,d[1],'middle','nome',15);nome(g,d[0],269,d[2],'middle','carta',13);return g;});
-      sale(asse,300,900);sale(date[0],700,1500);sale(date[1],4300,5100);sale(date[2],7600,8400);
-      muovi(function(t){mostra(una,1-fase(t,5400,6200));mostra(altra,fase(t,6300,7300));});
+      sale(asse,300,900);[700,7500,14800,17600].forEach(function(t,j){sale(date[j],t,t+800);});
+      sale(sagoma,2000,2800);sale(n2,14600,15400);sale(n4,20200,21000);sale(n5,11000,11800);muovi(function(t){mostra(via,fase(t,8000,8600)*(1-fase(t,11200,12000)));});
+      muovi(function(t){
+        var w=8+(px+4.6*k-8)*E.io(fase(t,2200,4600))+14*k*E.io(fase(t,11600,13200));cambia(resta,'x',r1(w).toFixed(1));mostra(una,1-fase(t,13000,13300));
+        cambia(nuova,'width',r1((px+3.6*k-8)*E.io(fase(t,4600,7000))+11*k*E.io(fase(t,13000,14800))).toFixed(1));
+        cambia(apre,'width',r1(29*k*E.io(fase(t,17800,20400))).toFixed(1));
+        var f=E.io(fase(t,8300,10900)), l1=q[0]-a[0], l2=Math.hypot(z[0]-q[0],z[1]-q[1]), d=f*(l1+l2), c=d<l1?[a[0]+d,a[1]]:[lerp(q[0],z[0],(d-l1)/l2),lerp(q[1],z[1],(d-l1)/l2)];
+        cambia(ob,'transform','translate('+r1(c[0])+','+r1(c[1])+')');mostra(n3,1-fase(t,8000,8500));mostra(n1,1-fase(t,11400,12200));
+      });
     },
     /* 12. La fotografia occupa il foglio, poi lascia posto alla pianta attuale */
     function(p){
@@ -6113,14 +6154,70 @@ function disegnaLuogo(svg,S,W,H){
       f.style.display='none';
       foto.quando(function(){href(im,foto.src);f.style.display='';schema.style.display='none';});
       nome(et,278,84,'L’obelisco','middle','nome',14);nome(et,278,102,'del circo, oggi','middle','nome',14);nome(et,278,120,'davanti a San Pietro','middle','nome',14);
-      posa('ig-sp-oggi',pianta,26,166,.238);punto(pianta,26+211*.238,166+227.35*.238,4.4);
-      nome(pianta,278,196,'La pianta attuale','middle','nome',14);
-      punto(pianta,226,218,4.4);nome(pianta,236,222.500,'Altare maggiore','start');
-      nome(pianta,278,248,'Ingresso a destra');
+      var k=4.35, px=48, py=220, s=k*.034283;
+      posa('ig-sp-piazza',pianta,px,py,k);posa('ig-sp-oggi',pianta,px-211*s,py-227.35*s,s);
+      punto(pianta,px,py,4.2);posa('ig-sp-obelisco',pianta,r1(px+32.2*k),py,k*1.9);
+      nome(pianta,290,192,'La pianta attuale','middle','nome',14);
+      punto(pianta,248,213,4.2);nome(pianta,258,217.5,'Altare maggiore','start','carta',13);
+      posa('ig-sp-obelisco',pianta,248,235,8.3);nome(pianta,258,239.5,'Obelisco','start','carta',13);
       muovi(function(t){var v=E.io(fase(t,4800,6300)), k=lerp(1,184/352,v);cambia(f,'transform','translate('+r1(lerp(4,12,v))+','+r1(lerp(40,42,v))+') scale('+k.toFixed(4)+')');});
       sale(et,4400,4800);sale(pianta,4400,4800);
     }
   ];
+  /* quadro 8: la scena segue gli Annali del regno dei Franchi (Carlo si rialza dalla preghiera, il papa gli mette la corona, il popolo acclama). Vesti, gesti e ambiente a schema */
+  function incorona(p){
+    var pianta=gruppo(p), sc=gruppo(p), et=gruppo(p), i;
+    interno(pianta,false);
+    finestra(sc,'ig-sp-s8',12,42,336,228);
+    rett(sc,12,42,336,176,'#ead8b4');rett(sc,12,216,336,56,'#d8bd8e');rett(sc,12,216,336,2,'#b99a6b');
+    pezzo(sc,'M30 216V112A54 54 0 0 1 138 112V216Z','#d9bb80');pezzo(sc,'M38 216V112A46 46 0 0 1 130 112V216Z','#f0dfb6');pezzo(sc,'M38 112A46 46 0 0 1 130 112Z',sfumatura('ig-sp-conca','linearGradient',{x1:0,y1:0,x2:0,y2:1},[[0,'#c79a3e'],[1,'#e6c679']]));linea(sc,'M30 216V112A54 54 0 0 1 138 112V216M38 112H130','#9a7346',.9);
+    rett(sc,146,76,202,9,'#d4b683');rett(sc,146,84,202,2,'#a98355');
+    for(i=0;i<6;i++){var cx=164+i*35;rett(sc,cx-5,96,10,114,pietra);rett(sc,cx-8,86,16,5,'#e9d9ba');pezzo(sc,'M'+(cx-7)+' 91h14l-2 6h-10Z','#cdb083');rett(sc,cx-8,209,16,7,'#cdb083');rett(sc,cx-5.500,50,11,20,'#f8edd2');linea(sc,'M'+(cx-5.5)+' 70V55.5a5.5 5.5 0 0 1 11 0V70Z','#b08c5c',.8,'#fbf4df');}
+    el('circle',{cx:84,cy:176,r:74,fill:sfumatura('ig-sp-lume','radialGradient',{},[[0,'#ffe08a',.85],[.5,'#ffe9ae',.4],[1,'#fff0c8',0]])},sc);
+    pezzo(sc,'M46 232L52 222H116L122 232Z','#efe1c2');linea(sc,'M46 232L52 222H116L122 232Z','#a98355',.8);      /* il gradino */
+    rett(sc,60,188,48,34,'#fbf5e6');rett(sc,56,184,56,5,'#e5d2a8');linea(sc,'M60 189V222H108V189M56 184H112V189H56Z','#8d6a4f',.9);rett(sc,60,189,48,5,vino);
+    linea(sc,'M77 222V208a7 7 0 0 1 14 0V222Z','#8d6a4f',.9,'#4a2f24');punto(sc,84,214,4,vino);
+    linea(sc,'M84 184V166M78 172H90','#a87a22',2.2);[66,102].forEach(function(c){rett(sc,c-1.2,174,2.4,10,'#fffaf0');pezzo(sc,'M'+c+' 174c-2 -2.5 -.6 -4 0 -6c.6 2 2 3.500 0 6Z','#e79a2f');});
+    /* una figura in piedi, alta 57 unità, coi piedi in (0,0). v: verso dello sguardo */
+    function figura(g,o){
+      var v=o.v||1;
+      el('ellipse',{cx:0,cy:0,rx:11,ry:2.6,fill:'#5f3a30','fill-opacity':.22},g);
+      pezzo(g,'M-9.500 0C-9 -16 -8.500 -30 -6.500 -39Q0 -45 6.500 -39C8.500 -30 9 -16 9.500 0Z',o.veste);
+      if(o.manto)pezzo(g,'M'+(-7*v)+' -39Q0 -45 '+(6*v)+' -40Q'+(1*v)+' -30 '+(1*v)+' -4L'+(-11*v)+' -2Q'+(-11*v)+' -24 '+(-7*v)+' -39Z',o.manto);
+      linea(g,'M-3 -2C-3 -14 -2 -24 -1 -32M4 -2C4 -12 3.500 -20 3 -28','#3a2417',.7).setAttribute('stroke-opacity','.35');
+      rett(g,-1.8,-45,3.6,4.5,'#d8a884');el('ellipse',{cx:0,cy:-49.5,rx:4.6,ry:5.4,fill:'#e3b793'},g);
+      pezzo(g,'M'+(-4.9*v)+' -48.500C'+(-5.600*v)+' -56 '+(-1*v)+' -57 '+(2*v)+' -55.500Q'+(4.800*v)+' -54.500 '+(4.4*v)+' -51.500Q'+(1*v)+' -53.500 '+(-1.8*v)+' -51.500L'+(-2.400*v)+' -45.500Z',o.capelli);
+      if(o.barba)pezzo(g,'M'+(-1.6*v)+' -47.500Q'+(2*v)+' -48.500 '+(4.5*v)+' -48.500Q'+(4*v)+' -43 '+(1*v)+' -43Q'+(-1.5*v)+' -44 '+(-1.6*v)+' -47.500Z',o.barba);
+    }
+    var gente=gruppo(sc), braccia=gruppo(sc), tinte=['#7d5a48','#5f7280','#93713e','#6f7a58','#8a5148','#6a5a74','#a0835a','#54666b'];
+    [[238,226,1.12],[266,224,1.12],[294,226,1.12],[322,224,1.12],[252,242,1.26],[281,244,1.26],[310,242,1.26],[338,244,1.26]].forEach(function(q,n){
+      var h=n<4?gente:gruppo(sc);figura(gruppo(h,'translate('+q[0]+','+q[1]+') scale('+q[2]+')'),{v:-1,veste:tinte[n],capelli:['#4a3026','#7a5a3a','#3a2a22','#8a7a6a'][n%4],barba:n%3?null:'#4a3026',manto:n%2?tinte[(n+3)%8]:null});
+      var a=gruppo(n<4?gente:sc,'translate('+q[0]+','+q[1]+') scale('+q[2]+')');linea(a,'M-5 -37L-12 -48L-13 -57M5 -37L9 -48L7 -58',tinte[n],3.6);[[-13,-59],[7,-60]].forEach(function(m){el('circle',{cx:m[0],cy:m[1],r:1.9,fill:'#e3b793'},a);});
+      sale(a,13200+n*130,13900+n*130);
+    });
+    var P=[136,240,1.42], C=[186,242,1.42];
+    var giu=gruppo(sc,'translate('+C[0]+','+C[1]+') scale('+C[2]+')'), su=gruppo(sc,'translate('+C[0]+','+C[1]+') scale('+C[2]+')');
+    el('ellipse',{cx:3,cy:0,rx:15,ry:3,fill:'#5f3a30','fill-opacity':.22},giu);      /* in ginocchio, verso l'altare */
+    pezzo(giu,'M-7 0Q-9 -8 -6 -14Q-8 -22 -4 -27Q2 -31 6 -26Q9 -16 14 -8Q19 -5 19 0Z','#7a3440');pezzo(giu,'M-3 -27Q3 -31 7 -26Q10 -15 19 -4L18 0H8Q6 -14 -3 -27Z','#35566b');
+    linea(giu,'M-3 -23L-11 -19L-14 -24','#7a3440',3.6);el('circle',{cx:-14.5,cy:-25.500,r:1.9,fill:'#e3b793'},giu);
+    el('ellipse',{cx:-3,cy:-34.5,rx:4.6,ry:5.2,fill:'#e3b793',transform:'rotate(-16 -3 -34.5)'},giu);pezzo(giu,'M2 -33Q3 -41 -3 -40.500Q-7 -40 -7 -37.500Q-3 -38 -1 -36L0 -30.500Z','#8a6238');pezzo(giu,'M-7.500 -33Q-3 -33 -1 -32Q-2 -28 -5 -28.500Q-7.500 -30 -7.500 -33Z','#8a6238');
+    figura(su,{v:-1,veste:'#7a3440',manto:'#35566b',capelli:'#8a6238',barba:'#8a6238'});linea(su,'M-5 -37L-8 -27L-3 -23','#7a3440',3.6);el('circle',{cx:-2,cy:-22.500,r:1.9,fill:'#e3b793'},su);
+    var papa=gruppo(sc,'translate('+P[0]+','+P[1]+') scale('+P[2]+')');figura(papa,{v:1,veste:'#fbf6ea',manto:'#d9b45c',capelli:'#a39685'});
+    linea(papa,'M-3 -41Q1 -36 5 -41M1.500 -38V-14','#fffdf6',2.2);[[1.5,-33],[1.5,-25],[1.5,-17]].forEach(function(q){linea(papa,'M'+(q[0]-1.2)+' '+q[1]+'h2.4M'+q[0]+' '+(q[1]-1.2)+'v2.4','#5f3a30',.7);});
+    var cor=gruppo(sc), arti=[linea(sc,'M0 0','#d9b45c',6),linea(sc,'M0 0','#e8c97c',6)], mani=[0,1].map(function(){return el('circle',{r:2.8,fill:'#e3b793'},sc);});
+    pezzo(cor,'M-9 0Q0 3.200 9 0L9.6 -5.5Q0 -2.500 -9.6 -5.5Z','#d3a637');linea(cor,'M-9 0Q0 3.200 9 0L9.6 -5.5Q0 -2.500 -9.6 -5.5Z','#7c5a1c',.8);[-7,-2.4,2.4,7].forEach(function(x){el('circle',{cx:x,cy:-1.6-.012*x*x+.2,r:1,fill:vino},cor);});[[-9.4,-6.5],[0,-5],[9.4,-6.5]].forEach(function(q){el('circle',{cx:q[0],cy:q[1],r:1.7,fill:'#e6c25c',stroke:'#7c5a1c','stroke-width':.6},cor);});
+    nome(et,116,148,'Leone III','middle','carta',13);nome(et,202,148,'Carlo Magno','middle','carta',13);nome(et,296,148,'Il popolo','middle','carta',13);
+    nome(et,84,262,'Tomba di Pietro','middle','nome',14);richiamo(et,'M84 250V220');
+    var testa=C[1]-55*C[2]+1;
+    muovi(function(t){
+      mostra(pianta,1-fase(t,3000,3900));mostra(sc,fase(t,2900,3900));mostra(et,fase(t,4100,4900));
+      var a=fase(t,7300,8300);mostra(giu,1-a);mostra(su,a);
+      var v=E.io(fase(t,8800,11000)), x=lerp(163,C[0]-1,v), y=lerp(196,testa,v)-10*Math.sin(Math.PI*v), via=E.io(fase(t,11800,12800));
+      cambia(cor,'transform','translate('+r1(x)+','+r1(y)+')');
+      var hx=lerp(x-9,160,via), hy=lerp(y+1,200,via), sx=P[0]+6, sy=P[1]-38*P[2];
+      arti.forEach(function(l,j){var dx=j?0:3,dy=j?1.500:-1.5;cambia(l,'d','M'+(sx-j*4)+' '+r1(sy)+'Q'+r1((sx+hx)/2)+' '+r1(Math.max(sy,hy)+9)+' '+r1(hx+dx)+' '+r1(hy+dy));mani[j].setAttribute('cx',r1(hx+dx));mani[j].setAttribute('cy',r1(hy+dy));});
+    });
+  }
   /* quadri 8 e 9: la stessa pianta, più vicina alla tomba */
   function interno(p,dopo){
     var x1=178,y1=156,k1=25, corpo=gruppo(p), vista=gruppo(corpo);
@@ -6140,22 +6237,52 @@ function disegnaLuogo(svg,S,W,H){
     linea(vuoto,'M'+(sx-6)+' '+(y1-15)+'h15v30h-15Z',vino,1.3).setAttribute('stroke-dasharray','4 3');
     tomba(segno,sx+1.5,y1,5.2);
     if(!dopo){
-      nome(et,132,58,'Altare');richiamo(et,'M118 62L'+(sx+5)+' '+(y1-17));
-      nome(et,150,262,'Tomba di Pietro','middle','nome',14);richiamo(et,'M110 249L'+(sx+4)+' '+(y1+7));
-      var cor=gruppo(p), segnoCorona=gruppo(cor,'translate(228,161) scale(.62) translate(-228,-165)');
-      pezzo(segnoCorona,'M206 156L200 124L216 138L228 114L240 138L256 124L250 156Z','#c79a34');rett(segnoCorona,205,158,46,7,'#a87a22');
-      [[200,122],[228,112],[256,122]].forEach(function(q){el('circle',{cx:q[0],cy:q[1],r:3.2,fill:'#a87a22'},segnoCorona);});
-      nome(cor,228,178,'Imperatore dei Romani','middle','carta',13.5);
-      mostra(vuoto,0);sale(altare,2600,3300);sale(segno,2600,3300);sale(et,3300,4100);sale(cor,4600,5600);
+      mostra(vuoto,0);sale(altare,2600,3300);sale(segno,2600,3300);
     }else{
+      var S0=10800, et3=gruppo(p), banda=gruppo(p);p.insertBefore(banda,altare);
       nome(et,150,262,'La tomba resta','middle','nome',14);richiamo(et,'M110 249L'+(sx+4)+' '+(y1+7));
-      var et3=gruppo(p);nome(et3,90,60,'L’altare portato via','start','carta');richiamo(et3,'M108 65L'+(sx+5)+' '+(y1-17));
-      var m=gruppo(p), q=luogoInCitta(m,'ig-sp-c9',212,84,140,160,.36,true), a=q(-259,-108);
-      punto(m,a[0],a[1],4.8);nome(m,a[0]-6,a[1]-10,'San Pietro','start');nome(m,q(10,0)[0]-8,q(0,20)[1],'Roma','middle','roma',13);
-      nome(m,282,263,'Fuori dalle mura','middle','carta');
-      sale(m,400,1300);muovi(function(t){var v=fase(t,2800,4200);mostra(altare,1-v);cambia(altare,'transform','translate(0,'+r1(-16*E.io(v))+')');mostra(vuoto,fase(t,3600,4400));});
-      sale(et3,4200,5000);sale(et,5200,6000);
+      nome(et3,90,60,'L’altare portato via','start','carta');richiamo(et3,'M108 65L'+(sx+5)+' '+(y1-17));
+      [[-15,-19],[-15,20],[19,-19],[19,20],[34,-8],[46,10],[60,-14]].forEach(function(q,n){
+        var o=omino(banda,n%2?'#39444c':'#4d3a30'), ax=sx+1.5+q[0], ay=y1+q[1]+6;
+        muovi(function(t){t-=S0;var v=E.io(fase(t,300+n*160,3000+n*160)), w=E.io(fase(t,4300,8600));cambia(o,'transform','translate('+r1(lerp(350+q[0]*.3,ax,v)+w*310)+','+r1(lerp(y1+6+q[1]*.3,ay,v)-1.3*Math.abs(Math.sin(t/150))*((v>0&&v<1)||(w>0&&w<1)?1:0))+')');mostra(o,fase(t,200+n*160,600+n*160)*(1-fase(t,7200,8200)));});
+      });
+      muovi(function(t){t-=S0;var w=E.io(fase(t,4300,8600)), su=E.io(fase(t,3600,4300));cambia(altare,'transform','translate('+r1(w*310)+','+r1(-5*su)+')');mostra(altare,1-fase(t,7200,8200));mostra(vuoto,fase(t,4300,5000));});
+      sale(et3,S0+4600,S0+5400);sale(et,S0+6600,S0+7400);
     }
+  }
+  function omino(p,c){var g=gruppo(p);pezzo(g,'M-3.600 0L-3 -8.500Q0 -11.500 3 -8.500L3.600 0Z',c);el('circle',{cx:0,cy:-12.6,r:2.5,fill:'#c99a78',stroke:c,'stroke-width':.9},g);return g;}
+  function nave(p){var g=gruppo(p);pezzo(g,'M-11 -1Q0 3.500 11 -3L8 4.500Q0 7 -7.500 4.500Z','#6b4632');linea(g,'M0 1V-17','#4a3026',1.1);linea(g,'M-7.500 -11L7.500 -18','#4a3026',.9);pezzo(g,'M-7.500 -11L7.500 -18Q6 -7 1 -2Z','#f3e4c4');linea(g,'M-7.500 -11L7.500 -18Q6 -7 1 -2Z','#8a6a4a',.6);return g;}
+  function saccheggio(p){
+    var G=window.RM_MAPPA, mare=gruppo(p), citta=gruppo(p), dentro=gruppo(p), n;
+    interno(dentro,true);
+    /* (a) il mare: TAPPE 846, «forse partita dalla Sicilia o dall'Africa settentrionale». Le due rotte sono a schema */
+    var k=1.7, ox=-611, oy=-519;
+    function M(q){return [r1(ox+k*q[0]),r1(oy+k*q[1])];}
+    rett(mare,12,42,336,228,'#bcd6d6');var tz=gruppo(mare,'translate('+ox+','+oy+') scale('+k+')');finestra(mare,'ig-sp-m9',12,42,336,228);
+    if(G){pezzo(tz,G.terra,'#ead9b6');linea(tz,G.terra,'#8a7a5c',.6);}
+    var os=M([470.5,354.5]), ro=M([474.5,350.6]);
+    [[[487,434],[478,404],os,900],[[431,449],[446,404],os,900]].forEach(function(v){
+      var a=M(v[0]), b=M(v[1]), c=v[2], l=linea(mare,'M'+a+'Q'+b+' '+c,vino,2);l.setAttribute('stroke-dasharray','5 4');sale(l,900,1700);
+      [0,.13,.26].forEach(function(d){var g=nave(mare);muovi(function(t){var f=E.io(entro((t-1100)/3700-d*.5)),u=1-f;cambia(g,'transform','translate('+r1(u*u*a[0]+2*u*f*b[0]+f*f*c[0])+','+r1(u*u*a[1]+2*u*f*b[1]+f*f*c[1])+') scale(.8)');mostra(g,fase(t,700,1300));});});
+    });
+    punto(mare,ro[0],ro[1],4.6);nome(mare,ro[0]+8,ro[1]-6,'Roma','start','roma',14);punto(mare,os[0],os[1],3.2,filo);nome(mare,os[0]-8,os[1]+1,'Ostia','end','carta',13);
+    var si=M([492,441]), af=M([420,461]);nome(mare,si[0]+4,si[1]+5,'Sicilia?','middle','carta',13.5);nome(mare,af[0],af[1],'Africa?','middle','carta',13.5);
+    /* (b) il Tevere: Liber Pontificalis, vita di Sergio II, 47: per acqua, a piedi e a cavallo; all'alba, dalle navi, a San Pietro */
+    var kc=.43, cx=205, cy=158, zc=gruppo(citta,'translate('+cx+','+cy+') scale('+kc+')');
+    rett(citta,12,42,336,228,'#f3e8d2');citta.insertBefore(citta.lastChild,zc);finestra(citta,'ig-sp-t9',12,42,336,228);
+    posa('ig-sp-colli',zc,0,0,0,{opacity:.48});acqua(zc);linea(zc,tracciato(topo.mura)+'Z',vino,7);
+    var f=topo.fiume.slice();if(f[0][1]<f[f.length-1][1])f.reverse();
+    var da=0, fin=0, b=1e9;f.forEach(function(q,j){if(q[1]>270)da=j;var d=Math.hypot(q[0]+172,q[1]+96);if(d<b){b=d;fin=j;}});
+    var corso=f.slice(da,fin+1), terra2=[[-150,275],[-172,190],[-195,110],[-215,40],[-222,-30],[-236,-88]];
+    function lungo(q){var l=[0];for(var j=1;j<q.length;j++)l.push(l[j-1]+Math.hypot(q[j][0]-q[j-1][0],q[j][1]-q[j-1][1]));return function(v){var d=entro(v)*l[l.length-1],j=1;while(j<l.length-1&&l[j]<d)j++;var u=(d-l[j-1])/(l[j]-l[j-1]);return [r1(cx+kc*lerp(q[j-1][0],q[j][0],u)),r1(cy+kc*lerp(q[j-1][1],q[j][1],u))];};}
+    var w1=lungo(corso), w2=lungo(terra2), w3=lungo([corso[corso.length-1],[-215,-104],[-240,-108]]);
+    [corso,terra2].forEach(function(q,j){var l=linea(zc,tracciato(q),j?'#5f3a30':'#23566b',5);l.setAttribute('stroke-dasharray','11 9');});
+    for(n=0;n<4;n++)(function(n){var g=nave(citta);muovi(function(t){var q=w1(E.io(fase(t,5700+n*230,8900+n*230))*(1-n*.07));cambia(g,'transform','translate('+q+') scale(.72)');});})(n);
+    for(n=0;n<7;n++)(function(n){var g=omino(citta,n%2?'#39444c':'#4d3a30');muovi(function(t){var q=w2(E.io(fase(t,5700+n*170,8900+n*170)));cambia(g,'transform','translate('+r1(q[0]+(n%2?3:-3))+','+q[1]+') scale(.8)');mostra(g,1-fase(t,9700,10200));});})(n);
+    for(n=0;n<4;n++)(function(n){var g=omino(citta,'#4d3a30');muovi(function(t){var q=w3(E.io(fase(t,9200+n*130,10200+n*130)));cambia(g,'transform','translate('+q+') scale(.8)');mostra(g,fase(t,9100+n*130,9300+n*130));});})(n);
+    var a=[cx-259*kc,cy-108*kc];punto(citta,a[0],a[1],5);nome(citta,a[0]-2,a[1]-12,'San Pietro','middle','nome',14);nome(citta,cx+20,cy+2,'Roma','middle','roma',14);
+    nome(citta,102,180,'A piedi','end','carta',13);nome(citta,102,197,'e a cavallo','end','carta',13);nome(citta,cx-16,267,'Per il Tevere','start','carta',13);
+    muovi(function(t){mostra(mare,1-fase(t,5200,5800));mostra(citta,fase(t,5000,5600)*(1-fase(t,10500,11200)));mostra(dentro,fase(t,10400,11100));});
   }
   /* la pianta di oggi: Grikkorio, da Etienne (Li), CC BY-SA 3.0, ruotata di 90 gradi e ricolorata */
   (function(){
@@ -6179,10 +6306,10 @@ function disegnaLuogo(svg,S,W,H){
     ['La costruzione dei portici, 478–500 nel modello','Prima le colonne, poi le coperture. Pianta indicativa.'],      // SCHEDE.pietro 478, 500
     ['Dalle tegole di terracotta a quelle di bronzo','Rappresentazione schematica dei tetti.'],      // SCHEDE.pietro 630
     ['La fontana al centro dell’atrio','Ricostruzione schematica.'],      // SCHEDE.pietro 761, 780
-    ['L’incoronazione davanti alla tomba di Pietro','Pianta indicativa. La corona è un simbolo.'],      // TAPPE 800
-    ['Il saccheggio secondo gli Annali di San Bertino','Pianta indicativa.'],      // EVENTI.saraceni846
+    ['L’incoronazione davanti alla tomba di Pietro','Vesti, gesti e ambiente sono uno schema.'],      // TAPPE 800
+    ['Il saccheggio dell’agosto 846','Rotte e percorsi schematici. Pianta indicativa.'],      // EVENTI.saraceni846
     ['27 giugno 852 · La benedizione delle nuove mura','Le torri a pianta quadrata non sono rappresentate.'],      // SCHEDE.leonine 852
-    ['Lo stesso luogo, una nuova basilica','Le due piante sono alla stessa scala, approssimata.'],      // CERTEZZA.pietro
+    ['Lo stesso luogo, una nuova basilica','Stessa scala, approssimata. Fasi del cantiere schematiche.'],      // CERTEZZA.pietro
     ['Dal circo di Nerone a piazza San Pietro','Foto di Karelj. Pianta di Grikkorio, da Etienne (Li), adattata.']      // Wikimedia Commons
   ];
   quadri.forEach(function(q,i){

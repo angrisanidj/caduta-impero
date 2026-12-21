@@ -2293,3 +2293,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - «San Pietro, storia di un luogo» (tappe 235, 330, 630, 800, 846, 852): dodici quadri, dal circo con l'obelisco a piazza San Pietro.
 - I testi di San Pietro li ha riscritti l'utente il 21 dicembre; quelli delle mura sono ancora da rileggere.
 - Sul telefono vero e su Safari: nessuna delle due è stata provata lì.
+
+## 264. San Pietro animato, mura serviane e luce a 0,75 (21 dicembre 2026)
+
+- «San Pietro»: quadro 8 (si capisce la scena?), quadro 9 (mare, Tevere, altare portato via: i tempi bastano?), quadro 11 (la chiesa cambia a ogni tappa), quadro 12 (la piazza con l'obelisco).
+- «Le mura di Roma»: quadro 1, tratteggio ipotizzato e resti; quadro 13, la basilica ridisegnata.
+- Città nel 300 di giorno: è abbastanza chiara? Il travertino si distingue ancora dal marmo?
+- Non provati: telefono vero, Safari, Firefox.

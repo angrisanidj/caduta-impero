@@ -1850,9 +1850,9 @@ function tonoOmbre(daLuce){ var p=1, l8=RM.prova800&&RM.prova800.lumi; if(l8) p=
   if(p!==PEN){ PEN=p; if(!daLuce){ suoloEmi(); soleColore(); } }
   var q=RM.tonoPrima?0:(1-(RM.notte||0))*p, k=Math.round(q*64); if(k===PIEDE_ORA && renderer.toneMappingExposure===ESPO+8*k) return; PIEDE_ORA=k; renderer.toneMappingExposure=ESPO+8*k; }
 RM.tonoOmbre=tonoOmbre;
-/* La luce del giorno (21 dicembre 2026, riserva 1584; ?luce=prima torna a com'era): in età imperiale l'esposizione scende da 0,90 a 0,65, così al sole travertino e marmo non si schiacciano tutti e due nel bianco; fra il
+/* La luce del giorno (21 dicembre 2026, riserva 1584; ?luce=prima torna a com'era): in età imperiale l'esposizione scende da 0,90 a 0,75 (era 0,65: troppo scuro), così al sole travertino e marmo non si schiacciano tutti e due nel bianco; fra il
    560 e il 760 (RM.tardo) risale piano a quella di oggi, perché più scuro l'800 perdeva i ruderi. Interno dell'800, notte e scene notturne (RM.notte oltre 0,7) non cambiano. */
-var LUCE_GIU=/[?&]luce=prima/.test(location.search)?0:.25;
+var LUCE_GIU=/[?&]luce=prima/.test(location.search)?0:.15;
 RM.applicaLuce=function(n){
   G=RM.vesteU.value>.5?G2:G1; RM.hazeU.value.copy(HAZE_G).lerp(HAZE_N,n); ESPO=RM.vesteU.value>.5?G2.esp-LUCE_GIU*(1-RM.tardo)*Math.max(0,1-1.4*n):1.07; RM.notte=n; tonoOmbre(true);
   var v=RM.velo*(1-n);
