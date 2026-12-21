@@ -2333,3 +2333,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Secondo quadro: lago, Domus Aurea sull'Oppio, Colosso nel vestibolo. Ultimo quadro: fotografia di oggi.
 - «I Goti e Roma»: la mano del re nel discorso del 500 e l'acquedotto del 537 (acqua in cima, arcata che crolla).
 - NON PROVATI: iPhone vero, Safari, Firefox, fluidità su un telefono vero.
+
+## Scheda 270 (21 dicembre 2026): «Acqua negli acquedotti»
+
+- Menu Strumenti, voce «Acqua negli acquedotti»: nel 235-536 l'acqua corre su tutti gli acquedotti verso la città; nel 600 è tutto asciutto; dal 776 torna su Claudia, Marcia e Vergine.
+- La nota dice che è uno schema. Da lontano la rete si legge? La velocità va bene?
+- Telefono coricato: il menu ora sta su due colonne.
+- NON PROVATI: telefono vero, Safari, Firefox, notte.

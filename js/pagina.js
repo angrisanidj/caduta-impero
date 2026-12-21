@@ -470,6 +470,19 @@ if(!D.CERTEZZA || D.CERTEZZA.provvisorio) $('btnSapere').hidden=true;
 $('btnSapere').addEventListener('click',function(){
   metaSapere=metaSapere?0:1; this.setAttribute('aria-pressed',metaSapere?'true':'false'); $('legendaSapere').hidden=!metaSapere;
 });
+/* «Acqua negli acquedotti» (21 dicembre 2026, js/mura.js): uno schema, detto nella nota. Le due note stanno nello stesso posto: una alla volta */
+var metaAcqua=0;
+function notaAcqua(anno){ if(!metaAcqua) return; var n=$('notaAcqua');
+  var t=anno<537?'L’acqua si vede solo qui, come schema: il canale vero era coperto.':anno<776?'Acquedotti asciutti nel modello. Dopo la guerra alcuni tornarono in funzione, ma non sappiamo quali tratti.':'L’acqua torna su Claudia, Marcia e Vergine, restaurate da papa Adriano I. È uno schema: il canale vero era coperto.';
+  if(n.textContent!==t) n.textContent=t; }
+RM.moduli.push(notaAcqua);
+$('btnAcqua').addEventListener('click',function(){
+  metaAcqua=metaAcqua?0:1; this.setAttribute('aria-pressed',metaAcqua?'true':'false'); $('notaAcqua').hidden=!metaAcqua;
+  if(metaAcqua&&metaSapere) $('btnSapere').click();
+  if(RM.acquaAcquedotti) RM.acquaAcquedotti(!!metaAcqua);
+  notaAcqua(anno);
+});
+$('btnSapere').addEventListener('click',function(){ if(metaSapere&&metaAcqua) $('btnAcqua').click(); });
 $('btnNotte').addEventListener('click',function(){
   metaNotte=metaNotte?0:1; this.setAttribute('aria-pressed',metaNotte?'true':'false'); this.textContent=metaNotte?'Giorno':'Notte';
 });

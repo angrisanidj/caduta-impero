@@ -831,6 +831,45 @@ var acque=(function(){
   })();
   function zero(maglia,j){ d.scale.set(0,0,0); d.updateMatrix(); maglia.setMatrixAt(j,d.matrix); }
   function vicino(i,j){ return j>=0&&j<el.length&&el[j].li===el[i].li&&Math.abs(el[j].ord-el[i].ord)===1; }
+  /* 21 dicembre 2026 (l'utente: «quando erano attivi sulla mappa fai vedere l'acqua che scorre sopra?»). Nel vero il canale era coperto (Vitruvio VIII 6, 1; Ashby 1935): l'acqua si vede solo con
+     la voce «Acqua negli acquedotti» del menu Strumenti, che è uno schema e lo dice. Corre dove e quando il canale porta acqua: tutte le linee fino al 537; dal 776, come per le vasche dei
+     quartieri, Claudia, Marcia e Vergine nei tratti che Adriano I rifà; fra le due date il modello non sa quali andassero. Vita, colore e velocità sono una resa. Spenta non esiste: la maglia
+     nasce al primo clic. Da lontano la striscia non scende sotto i 2,6 pixel, perché la rete si legga dalla vista d'insieme. */
+  var acqua=null, acquaSi=false, statoA=null, annoA=0, ATTICI_A=[];
+  LINEE.forEach(function(l,li){ var lungo=0; for(var i=0;i<l.p.length-1;i++){ var a=l.p[i], b=l.p[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(a[3]==='q') ATTICI_A.push({li:li,x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ang:Math.atan2(-(b[1]-a[1]),b[0]-a[0]),len:L,cima:(a[2]+b[2])/2,larga:l.larga,fino:a[7]||9999});
+    lungo+=L; } });
+  function faiAcqua(){
+    var n=N+ATTICI_A.length, v=[], g=new THREE.BufferGeometry(), lunghi=new Float32Array(n*2), corsa={};
+    function f(p,q,s,t){ [p,q,s,p,s,t].forEach(function(o){ v.push(o[0],o[1],o[2]); }); }
+    f([-.5,.02,.5],[.5,.02,.5],[.5,.02,-.5],[-.5,.02,-.5]);
+    f([-.5,-.09,.5],[.5,-.09,.5],[.5,.02,.5],[-.5,.02,.5]);
+    f([.5,-.09,-.5],[-.5,-.09,-.5],[-.5,.02,-.5],[.5,.02,-.5]);
+    g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+    el.concat(ATTICI_A).forEach(function(e,j){ lunghi[j*2]=corsa[e.li]||0; lunghi[j*2+1]=e.len; corsa[e.li]=(corsa[e.li]||0)+e.len; });
+    g.setAttribute('aCorsa',new THREE.InstancedBufferAttribute(lunghi,2));
+    var uPx={value:800}, m=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
+    m.onBeforeCompile=function(sh){ sh.uniforms.uPxA=uPx; sh.uniforms.uTempoA=RM.tempoFiume; sh.uniforms.uNotteA=RM.notteFiume;
+      sh.vertexShader='uniform float uPxA; attribute vec2 aCorsa; varying vec3 vAcq;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vAcq=vec3(aCorsa.x+(position.x+0.5)*aCorsa.y,position.z,0.0);\n { vec4 cA=modelViewMatrix*instanceMatrix*vec4(0.0,0.0,0.0,1.0); float ppu=uPxA*0.5*projectionMatrix[1][1]/max(0.1,-cA.z); float kA=max(1.0,2.6/max(0.001,length(instanceMatrix[2].xyz)*ppu)); transformed.z*=kA; transformed.y*=min(kA,6.0); vAcq.z=clamp((14.0-ppu)/10.0,0.0,1.0); }');
+      sh.fragmentShader='uniform float uTempoA; uniform float uNotteA; varying vec3 vAcq;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n { float s=vAcq.x; float b=0.0; float c=s-uTempoA*0.9; float p1=sin(c*8.3+2.1*sin(vAcq.y*6.0+c*1.9)+1.7*sin(c*0.83))*sin(c*3.1-vAcq.y*7.0+1.3*sin(c*1.27))+0.35*sin(c*15.0+vAcq.y*11.0); b+=(1.0-vAcq.z)*0.7*smoothstep(0.45,1.05,p1); float p2=fract((s-uTempoA*4.0)/9.0); b+=vAcq.z*smoothstep(0.35,0.75,p2)*(1.0-smoothstep(0.75,0.95,p2)); diffuseColor.rgb=mix(vec3(0.09,0.31,0.38),vec3(0.60,0.82,0.83),clamp(b,0.0,1.0))*(1.0-0.55*uNotteA); }'); };
+    m.customProgramCacheKey=function(){ return 'acqua-acquedotti'; };
+    acqua=new THREE.InstancedMesh(g,m,n); acqua.castShadow=acqua.receiveShadow=false; acqua.frustumCulled=false; acqua.raycast=function(){}; RM.scene.add(acqua);
+    RM.frame.push(function(){ if(acqua.visible) uPx.value=RM.altoDisegno?RM.altoDisegno():800; });
+  }
+  function posaAcqua(){
+    if(!acqua||!statoA) return;
+    var tutte=annoA<537, ancora=annoA>=776, viste=0;
+    acqua.visible=acquaSi&&(tutte||ancora);
+    if(!acqua.visible) return;
+    var o0=d.rotation.order; d.rotation.order='XYZ';
+    el.concat(ATTICI_A).forEach(function(e,j){
+      var s=statoA[j], corre=!e.sotto&&!(s&&s.rotto)&&(tutte||(ancora&&e.li<3&&!e.perso&&annoA<(e.spentaDa||9999)))&&annoA<(e.fino||9999);
+      if(!corre){ zero(acqua,j); return; }
+      viste++; d.rotation.set(0,e.ang,e.pend||0); d.position.set(e.x,e.cima,e.z); d.scale.set(e.len*1.01,1,(e.larga||.8)*1.14); d.updateMatrix(); acqua.setMatrixAt(j,d.matrix);
+    });
+    d.rotation.set(0,0,0,o0); acqua.instanceMatrix.needsUpdate=true; acqua.userData.viste=viste;
+  }
+  RM.acquaAcquedotti=function(si){ acquaSi=!!si; if(si&&!acqua) faiAcqua(); posaAcqua(); return acqua?{accesa:acqua.visible,campate:acqua.userData.viste||0}:null; };
   return function(anno){
     var passo=Math.round(anno*4); if(passo===ultimo) return; ultimo=passo;
     var o0=d.rotation.order;      // l'ordine delle rotazioni di prima, rimesso dopo le pile capovolte della linea 0
@@ -878,6 +917,7 @@ var acque=(function(){
     });
     arcate.instanceMatrix.needsUpdate=true; spente.instanceMatrix.needsUpdate=true; pile.instanceMatrix.needsUpdate=true; monconi.instanceMatrix.needsUpdate=true; muri.instanceMatrix.needsUpdate=true;
     arcate.instanceColor.needsUpdate=true; spente.instanceColor.needsUpdate=true; pile.instanceColor.needsUpdate=true; muri.instanceColor.needsUpdate=true;
+    statoA=st; annoA=anno; if(acquaSi) posaAcqua();
   };
 })();
 
