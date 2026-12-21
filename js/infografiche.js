@@ -5107,7 +5107,7 @@ var CINTA={
     ['235','Le vecchie difese','Da secoli Roma non ha più una cinta in uso. Delle mura serviane mostriamo i tratti che conosciamo e la porta Viminale.','Che questi resti fossero in vista nel 235 è un’ipotesi.',8],      // SCHEDE.mura, MONUMENTI.servianetermini, servianeaventino, CERTEZZA.portaviminale
     ['271','Un muro attorno a Roma','Aureliano avvia la costruzione di una nuova cinta lunga circa diciannove chilometri. Per rivestire il calcestruzzo si riutilizzano anche mattoni vecchi.','Non conosciamo l’ordine dei lavori.',8],      // TAPPE 271, SCHEDE.mura 271
     ['271–275','Edifici che diventano mura','La piramide di Cestio entra nella cinta. Dell’anfiteatro Castrense si usa solo la metà sud. Le arcate vengono murate.','Le fonti divergono su quando furono chiuse le arcate.',9],      // SCHEDE.piramide, SCHEDE.castrense 271–275
-    ['Sotto Probo','La cinta è completa','Secondo Zosimo i lavori si concludono sotto Probo. Le porte lasciano passare le strade che collegano Roma al resto dell’impero.','Zosimo non indica l’anno.',8],      // SCHEDE.mura 271, portaflaminia, portaappia, portaostiense, portatiburtina
+    ['Sotto Probo','La cinta è completa','Secondo Zosimo i lavori si concludono sotto Probo. Le porte lasciano passare le strade che collegano Roma al resto dell’impero.','Zosimo non indica l’anno. Il percorso delle strade segue in parte le vie moderne che ne hanno preso il posto.',8],      // SCHEDE.mura 271, portaflaminia, portaappia, portaostiense, portatiburtina
     ['IV–V secolo','Chi rialzò le mura?','Richmond (1930) e Todd (1978) attribuiscono il rialzo a Massenzio, Colini (1944) e Dey (2011) a Onorio. Il modello segue la prima interpretazione.','Richmond ammette che manca una prova diretta. Non abbiamo letto le argomentazioni di Colini e Dey.',13],      // SCHEDE.mura 307, MURA_ALTE
     ['401–403','Da due varchi a uno','Le iscrizioni ricordano i lavori di Arcadio e Onorio alle mura, alle porte e alle torri. A porta Appia, oggi porta San Sebastiano, resta un solo passaggio.','Bastioni rivestiti di marmo racchiudono la base delle torri.',9],      // SCHEDE.mura 402, SCHEDE.portaappia 271, 402
     ['442','Dopo il terremoto','Secondo Richmond e Todd il muro si crepa tra porta Appia e porta Metronia. A porta Appia si aggiunge un piano e si riparano le lesioni con fasce di travertino.','A est di porta Appia e di porta Latina si costruiscono contrafforti.',10],      // SCHEDE.mura 442, SCHEDE.portaappia 442
@@ -5123,11 +5123,33 @@ var CINTA={
 function cittaLeonina(u){
   var gruppo=u.gruppo, linea=u.linea, pezzo=u.pezzo, rett=u.rett, tondo=u.tondo, mattoni=u.mattoni, marmo=u.marmo;
   function castello(p){
-    var g=gruppo(p);
-    function cilindro(w,y0,y1,c){var d='M'+(-w)+' '+y0+'A'+w+' '+w*.26+' 0 0 0 '+w+' '+y0+'V'+y1+'H'+(-w)+'Z';pezzo(g,d,c);pezzo(g,d,tondo);el('ellipse',{cx:0,cy:y1,rx:w,ry:w*.26,fill:'#d9c19d',stroke:'#8d6a4f','stroke-width':.6},g);}
-    pezzo(g,'M-19 6H19L16 -1H-16Z','#e9dcc3');rett(g,-19,6,38,8,marmo);linea(g,'M-19 6H19V14H-19Z','#8d6a4f',.7);
-    for(var i=-4;i<=4;i++)rett(g,i*4.2-1,3.8,2,2.6,'#cdb893');
-    cilindro(13.5,2,-9,mattoni);cilindro(5.6,-9.5,-17,marmo);
+    var g=gruppo(p), i, bordo='#7c5a42';
+    function anello(w,y,h,c){pezzo(g,'M'+(-w)+' '+y+'A'+w+' '+r1(w*.27)+' 0 0 0 '+w+' '+y+'v'+h+'A'+w+' '+r1(w*.27)+' 0 0 1 '+(-w)+' '+(y+h)+'Z',c);}
+    function cilindro(w,y0,y1,c,cima){
+      var h=r1(w*.27), d='M'+(-w)+' '+y0+'A'+w+' '+h+' 0 0 0 '+w+' '+y0+'V'+y1+'H'+(-w)+'Z';
+      pezzo(g,d,c);pezzo(g,d,tondo);linea(g,'M'+(-w)+' '+y1+'V'+y0+'A'+w+' '+h+' 0 0 0 '+w+' '+y0+'V'+y1,bordo,.6);
+      anello(w+.7,y1,1.6,'#e9dcc2');el('ellipse',{cx:0,cy:y1,rx:w+.7,ry:h+.2,fill:cima,stroke:bordo,'stroke-width':.6},g);
+    }
+    pezzo(g,'M-22 5L-17 -4H17L22 5Z','#ddcba9');linea(g,'M-22 5L-17 -4H17L22 5',bordo,.6);      /* il piano della base */
+    el('ellipse',{cx:0,cy:2.4,rx:17.6,ry:4,fill:'#6b4a36','fill-opacity':.32},g);
+    cilindro(16,1.6,-12,mattoni,'#cbb48e');
+    for(i=-3;i<=3;i++){var a=i*.4,x=r1(16*Math.sin(a)),y=r1(1.6+4.3*Math.cos(a));linea(g,'M'+x+' '+y+'v-12.4','#5f4231',.5).setAttribute('stroke-opacity','.4');}      /* lesene appena accennate */
+    [-.62,-.2,.2,.62].forEach(function(a){rett(g,r1(16*Math.sin(a)-.6),r1(-6.6+4.3*Math.cos(a)),1.2,2.8,'#3f2b20');});
+    el('ellipse',{cx:0,cy:-12,rx:13.4,ry:3.2,fill:'#b99f78'},g);
+    cilindro(8,-12,-20,marmo,'#d9c7a4');cilindro(3.6,-20,-24.5,marmo,'#efe4cd');
+    rett(g,-22,5,44,11,marmo);rett(g,-22,5,44,11,'#c9a97a40');rett(g,-22.8,4.2,45.6,1.7,'#f3e9d5');rett(g,-22.6,14.6,45.2,1.7,'#cbb591');
+    [-22,-12.6,9.8,19.2].forEach(function(x){rett(g,x,5.9,2.8,8.7,'#efe3cb');linea(g,'M'+(x+2.8)+' 5.9v8.7','#a58a67',.5);});      /* pilastri agli angoli e a metà */
+    for(i=0;i<9;i++)rett(g,-22+i*5.2,1.9,2.6,2.5,'#e6d8bb');
+    linea(g,'M-22 5H22V16.3H-22Z',bordo,.7);
+    pezzo(g,'M-3.6 16V11.4a3.6 3.6 0 0 1 7.2 0V16Z','#efe3cb');pezzo(g,'M-2.3 16V11.6a2.3 2.3 0 0 1 4.6 0V16Z','#35231a');
+    return g;
+  }
+  /* il ponte Elio verso il Tevere, coi parapetti e gli speroni delle pile */
+  function ponte(p,x,y){
+    var g=gruppo(p,'translate('+r1(x)+','+r1(y)+')'), n;
+    for(n=0;n<3;n++)pezzo(g,'M-4.6 '+(27+n*7)+'l-3 1.8l3 1.8ZM4.6 '+(27+n*7)+'l3 1.8l-3 1.8Z','#bfa67f');
+    rett(g,-4.6,16,9.2,30,'#eadcc1');rett(g,-4.6,16,1.5,30,'#c8b08a');rett(g,3.1,16,1.5,30,'#b79c74');
+    linea(g,'M-4.6 16V46M4.6 16V46',"#8d6a4f",.7);
     return g;
   }
   function basilicaViva(p){
@@ -5155,7 +5177,7 @@ function cittaLeonina(u){
     pezzo(g,d,'#cba974');pezzo(g,d,tondo);el('ellipse',{cx:0,cy:-20,rx:7.6,ry:2.9,fill:'#ead3a4',stroke:'#7d5526','stroke-width':.9},g);
     var c=linea(g,'M-7.6 -20.5a7.6 2.9 0 0 0 15.2 0','#a67c42',3);c.setAttribute('stroke-dasharray','2.6 2');c.setAttribute('stroke-linecap','butt');}
   function arcate(g,da,fino){for(var x=da[0]+10;x<fino[0]-22;x+=8)pezzo(g,'M'+r1(x-2.5)+' '+r1(da[1]+(fino[1]-da[1])*(x-da[0])/(fino[0]-da[0]))+'v-4.4a2.5 2.5 0 0 1 5 0v4.4Z','#6b4a2c');}      // SCHEDE.leonine: la galleria bassa si apriva verso l'interno con arcate (Lanciani)
-  return {castello:castello,basilica:basilicaViva,cortina:cortina,torre:torre,arcate:arcate};
+  return {castello:castello,ponte:ponte,basilica:basilicaViva,cortina:cortina,torre:torre,arcate:arcate};
 }
 function disegnaMura(svg,S,W,H){
   var topo=window.RM_TOPO, quadri=CINTA.quadri, tempo=1300, radice=el('g',{'class':'ig-mu'},svg);
@@ -5418,7 +5440,7 @@ function disegnaMura(svg,S,W,H){
     var nord=volo.cortina(p,leone.slice(0,8).map(xy),true);volo.arcate(nord,xy(leone[1]),xy(leone[0]));
     volo.torre(p,xy([-300,-119]));
     var c=xy([-157,-118]),b=xy([-259,-108]);      // SCHEDE.adriano, SCHEDE.pietro, coordinate della città
-    pezzo(p,'M'+(c[0]-4)+' '+(c[1]+10)+'h7l-1 34h-7Z','#eadcc1');linea(p,'M'+(c[0]-4)+' '+(c[1]+12)+'l-1 32m7 -32l-1 32','#8d6a4f',.8);
+    volo.ponte(p,c[0],c[1]);
     castello(gruppo(p,'translate('+c+')'));
     basilicaViva(gruppo(p,'translate('+b+') scale(1.12)'));
     nome(p,166,141,'San Pietro','carta','start',15);      // SCHEDE.pietro, monumenti.js sanPietro
@@ -5471,15 +5493,31 @@ function disegnaMura(svg,S,W,H){
     rett(velata,4,30,237,250,sfumo('ig-mu-lati'+i,false,'#fff',[[0,1],[.76,1],[.92,0],[1,0]]));
     var velo=gruppo(p.parentNode);velo.setAttribute('mask','url(#ig-mu-velo'+i+')');velo.appendChild(p);
   }
+  /* Le dieci grandi vie di RM_TOPO.strade, coi loro tracciati: chiare dentro le mura, piene dalla porta in fuori. */
+  var VIE_FUORI=[[0,-77.2,-211.3],[12,106.4,-203.3],[6,139.5,-178.5],[4,207.7,-55.3],[5,249,12],[9,142.4,177.6],[1,134.4,211.2],[2,-32.1,175.7],[10,-93.7,95.1],[3,-201,43]];      // via, porta; SCHEDE delle porte, RM_TOPO.porte
+  function strade(z){
+    var dentro=gruppo(z);dentro.setAttribute('opacity','.5');
+    VIE_FUORI.forEach(function(v,n){
+      var pt=topo.strade[v[0]], j0=0, b=1e9;pt.forEach(function(q,j){var d=Math.hypot(q[0]-v[1],q[1]-v[2]);if(d<b){b=d;j0=j;}});
+      var fuori=pt.slice(j0+(Math.hypot(pt[j0][0],pt[j0][1])<Math.hypot(v[1],v[2])?1:0));
+      linea(dentro,tracciato(pt.slice(0,j0+1)),'#b58a55',4);
+      var d=tracciato([[v[1],v[2]]].concat(fuori)), sotto=linea(z,d,carta,13), via=linea(z,d,'#a8743a',7);
+      [sotto,via].forEach(function(l){l.setAttribute('pathLength','1');l.setAttribute('stroke-dasharray','1 1');l.setAttribute('stroke-linecap','butt');});
+      mosse[indice].push(function(t){var e=1-E.io(fase(t,700+170*n,2500+170*n));cambia(sotto,'stroke-dashoffset',e.toFixed(3));cambia(via,'stroke-dashoffset',e.toFixed(3));});
+    });
+  }
   function cartina(p,i){
     var lontano=i>=11, k=lontano ? .366 : .457, x=lontano?195:168, y=lontano?121:156;
     if(i===7||i===8){k=.332;x=95;y=145;}
+    if(i===3){k=.4;x=170;y=157;}      // più piccola, per vedere le strade fuori dalle mura
     var cartaG=gruppo(p), zona=gruppo(cartaG,'translate('+x+','+y+') scale('+k+')');
-    recinta(cartaG,4,36,352,239,'carta'+i);
+    recinta(cartaG,i===3?16:4,36,i===3?322:352,239,'carta'+i);
+    if(i===3)cartaG.insertBefore(rett(cartaG,16,36,322,239,'#e6dfcc'),zona);
     if(i===7||i===8)sfuma(cartaG,i);
     if(i) pezzo(zona,tracciato(m)+'Z','#e7d5be');
     terreno(zona);
     riva(zona);
+    if(i===3)strade(zona);
     var circuito=gruppo(zona);
     if(i){
       linea(circuito,cinta,carta,10);
@@ -5512,11 +5550,9 @@ function disegnaMura(svg,S,W,H){
         sale(et,1700,2650);
       }
       if(i===3){
-        luogo(-77.2,-211.3,'Flaminia',-21,8,'end');      // SCHEDE.portaflaminia
-        luogo(207.7,-55.3,'Tiburtina',23,-13);      // SCHEDE.portatiburtina
-        luogo(134.4,211.2,'Appia',22,-9);      // SCHEDE.portaappia
-        luogo(-32.1,175.7,'Ostiense',-52,14,'end');      // SCHEDE.portaostiense
-        sale(et,300,1250);
+        VIE_FUORI.forEach(function(v){punto(et,x+k*v[1],y+k*v[2],3.6,vino);});
+        [['Flaminia',121,55,'end'],['Salaria',204,53,'end'],['Nomentana',333,69,'end'],['Tiburtina',333,123,'end'],['Labicana e',305,180],['Prenestina',305,198],['Latina',290,240,'start'],['Appia',233,267,'start'],['Ostiense',158,267,'start'],['Portuense',91,257,'end'],['Aurelia',42,161]].forEach(function(v){nome(et,v[1],v[2],v[0],'carta',v[3],13);});      // RM_TOPO.strade, SCHEDE delle porte
+        sale(et,1500,2600);
       }
       if(i===7){
         luogo(25.5,-188.6,'Porta Pinciana',13,-18);      // SCHEDE.portapinciana 537
@@ -5619,7 +5655,7 @@ function disegnaMura(svg,S,W,H){
     ['I tratti che conosciamo','Lo spessore dei tratti è fuori scala.'],      // CERTEZZA.servianetermini, servianeaventino
     ['La cinta compare tutta insieme.'],      // SCHEDE.mura 271
     ['Le arcate vengono murate.','I due disegni non sono nella stessa scala.'],      // SCHEDE.castrense
-    ['Quattro delle porte della cinta'],      // SCHEDE.mura 271
+    ['Le grandi strade escono dalle porte'],      // SCHEDE.mura 271
     ['Altezze secondo Richmond','Spaccato e figura umana a schema.'],      // SCHEDE.mura
     ['Prima due passaggi, poi uno','Schema delle porte, senza scala.'],      // SCHEDE.portaappia
     ['La porta dopo le riparazioni','Schema secondo Richmond e Todd.'],      // SCHEDE.portaappia 442
@@ -6032,7 +6068,7 @@ function disegnaLuogo(svg,S,W,H){
       var ng=gruppo(p), nord=volo.cortina(ng,leone.slice(0,8).map(xy),true);volo.arcate(nord,xy(leone[1]),xy(leone[0]));
       var c=xy([-157,-118]), b=xy([-259,-108]), r=xy([-260.6,-101.4]), torri=gruppo(p), forte=gruppo(p), chiesa=gruppo(p);
       volo.torre(torri,xy([-300,-119]));
-      pezzo(forte,'M'+(c[0]-4)+' '+(c[1]+10)+'h7l-1 34h-7Z','#eadcc1');linea(forte,'M'+(c[0]-4)+' '+(c[1]+12)+'l-1 32m7 -32l-1 32','#8d6a4f',.8);volo.castello(gruppo(forte,'translate('+c+')'));
+      volo.ponte(forte,c[0],c[1]);volo.castello(gruppo(forte,'translate('+c+')'));
       volo.basilica(gruppo(chiesa,'translate('+b+') scale(1.12)'));
       var ro=gruppo(chiesa,'translate('+r1(r[0])+','+r1(r[1]+7)+')');      // la rotonda di Sant'Andrea e l'obelisco, accanto alla basilica: SCHEDE.andreapietro, obeliscovaticano
       linea(ro,'M-6 0A6 2.2 0 0 0 6 0V-6H-6Z','#7a4f3b',.6,'#d9b594');linea(ro,'M-6.5 -6Q0 -14 6.5 -6A6.5 2 0 0 1 -6.5 -6Z','#7a4f3b',.6,'#b8684b');linea(ro,'M10.5 1L11.2 -12L12 -13.5L12.8 -12L13.5 1Z','#7a4f3b',.6,'#c98670');
