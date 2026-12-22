@@ -7316,6 +7316,787 @@ function disegnaColosseo(svg,S,W,H){
   };
 }
 
+/* Come si abitava a Roma. Righe del fascicolo A (abitare-a-roma-estratto), sezioni di B (botteghe-mestieri) e C (case-altomedievali).
+   M = consegna dell’utente. D = SCHEDE e CERTEZZA. I disegni accostano esempi distinti. Le figure non contano gli abitanti. */
+var ABITARE={
+  titolo:'Come si abitava a Roma',      // 00.T1 · M titolo
+  sotto:'Dove dormiva chi viveva a Roma?',      // 00.S1 · M idea
+  invito:'Guarda le case in dieci quadri',      // 00.I1 · M idea e quadri 1–10
+  schema:'Figure, arredi, colori e pavimenti schematici',      // 00.D1 · M avvertenze grafiche, quadri 2–9
+  fonte:'Notitia e Curiosum, totali finali. Sommando le regioni della Notitia si ottengono 44.300 insulae e 1.681 domus. Platner e Ashby, Storey (solo il riassunto).',      // 01.F1, 01.F2, 01.F3 · A48 / A33–50, somme verificate / A53 e A144
+  quadri:[
+    {durata:12,
+        epoca:'IV secolo',      // 01.E1 · A27–29
+        titolo:'Che cosa contavano i Romani?',      // 01.T1 · A27–53
+        corpo:'I cataloghi di Roma contano le insulae e le domus regione per regione.',      // 01.C1 · A27–53, Notitia e Curiosum, abitazioni
+        nota:'Un’insula era un palazzo intero o un singolo alloggio? Gli studiosi non sono d’accordo.',      // 01.N1, 01.N2 · A53, Platner e Ashby, Storey / A53 e A144
+      nomi:[
+          '46.602 insulae',      // 01.L1 · A48, riepilogo della Notitia e del Curiosum
+          '1.790 domus'      // 01.L2 · A48, riepilogo della Notitia e del Curiosum
+      ]},
+    {durata:11,
+        epoca:'La casa d’affitto',      // 02.E1 · D.insulaaracoeli e A66
+        titolo:'Chi abita sopra la bottega?',      // 02.T1 · A72–73
+        corpo:'Al pianterreno ci sono le botteghe. Chi ci lavora può dormire sul mezzanino, sotto gli appartamenti.',      // 02.C1, 02.C2 · A72–73, Aracoeli e Caseggiato di Diana / A73, Turismo Roma, M2
+        nota:'Lo spaccato combina due esempi, l’insula dell’Aracoeli a Roma e il Caseggiato di Diana a Ostia.',      // 02.N1 · A72–73 e D.insulaaracoeli
+        fonte:'Turismo Roma per l’Aracoeli, J. T. Bakker per Ostia. Le botteghe sono esempi.',      // 02.F1, 02.F2 · A23 e A72–73 / B §6 e §7 bis
+      nomi:[
+          'Alloggi',      // 02.L1 · A73
+          'Mezzanino',      // 02.L2 · A72–73
+          'Botteghe',      // 02.L3 · A72–73 e B §6
+          'Scala',      // 02.L4 · A66 e A72
+          'Cortile'      // 02.L5 · A72 e D.insulaaracoeli
+      ]},
+    {durata:11,
+        epoca:'La casa d’affitto',      // 03.E1 · D.insulaaracoeli e A66
+        titolo:'Chi vive sotto le tegole?',      // 03.T1 · A64, Giovenale III 197–202
+        corpo:'Giovenale racconta di un inquilino che ha solo le tegole a ripararlo dalla pioggia. Lassù le colombe fanno il nido.',      // 03.C1, 03.C2 · A64, Giovenale III 197–202 / A64, Giovenale III 197–202 e M3
+        nota:'Giovenale scrive satire più di un secolo prima del 235. La sua storia non ci dice chi abitasse a ogni piano.',      // 03.N1, 03.N2 · M3, Giovenale III / A64, distinzione fra testo e lettura di Smith
+        fonte:'Giovenale, Satira III, 197–202. Secondo Smith, ai piani alti vivevano i più poveri.',      // 03.F1, 03.F2 · A64 / A64, Smith, Domus
+      nomi:[
+          'Sotto le tegole'      // 03.L1 · A64
+      ]},
+    {durata:12,
+        epoca:'I limiti di legge',      // 04.E1 · A60–61
+        titolo:'Quanto si poteva salire?',      // 04.T1 · A60–61
+        corpo:'Augusto limita a 70 piedi l’altezza delle case sulle vie pubbliche. Per il rischio di crolli, Traiano abbassa il limite a 60 piedi.',      // 04.C1, 04.C2 · A60, Strabone V 3, 7 / A61, Epitome de Caesaribus 13, 13
+        nota:'La notizia su Traiano ci arriva da un testo di quasi tre secoli dopo. Non sappiamo se nel 235 la regola valesse ancora.',      // 04.N1, 04.N2 · A61 / A61, M4
+        fonte:'Strabone, V, 3, 7 ed Epitome de Caesaribus, 13, 13.',      // 04.F1 · A60–61
+      nomi:[
+          'Augusto · circa 21 metri',      // 04.L1 · A60, 20,7 m arrotondati
+          'Traiano · circa 18 metri'      // 04.L2 · A61, 17,8 m arrotondati
+      ]},
+    {durata:13,
+        epoca:'La casa d’affitto',      // 05.E1 · A66–68
+        titolo:'Quanto costa abitarci?',      // 05.T1 · A67, Giovenale III 223–225
+        corpo:'Un amico di Gellio dice che le case di Roma rendono molto, ma bruciano spesso. Con un anno d’affitto a Roma, scherza Giovenale, a Frosinone si compra una casa.',      // 05.C1, 05.C2 · A68, Gellio XV 1, 2–3 / A67, Giovenale III 223–225
+        nota:'Giovenale scrive: «Il tuo terzo piano già fuma, e tu non lo sai».',      // 05.N1 · A135, traduzione del fascicolo, Giovenale III 199–200
+        fonte:'Gellio, XV, 1, 2–3. Giovenale, Satira III, 193–202 e 223–225.',      // 05.F1, 05.F2 · A68 / A63–64 e A67
+      nomi:[
+          'Puntello',      // 05.L1 · A63
+          'Crepa'      // 05.L2 · A63
+      ]},
+    {durata:11,
+        epoca:'La domus',      // 06.E1 · A75–88
+        titolo:'Dove cade la pioggia?',      // 06.T1 · A81–82, Smith
+        corpo:'Nell’atrio di una casa ricca, la pioggia entra dal tetto e si raccoglie in una vasca. Più avanti si apre un cortile circondato da colonne.',      // 06.C1, 06.C2 · A79–82, Vitruvio e Smith / A81–83, Vitruvio e Smith
+        nota:'La pianta è uno schema ricavato da Vitruvio e dalle case di Pompei.',      // 06.N1 · A79–85 e A112–113
+        fonte:'Vitruvio, VI, 3 e 5, e Smith, voce «Domus».',      // 06.F1 · A79–85
+      nomi:[
+          'Vestibolo',      // 06.L1 · A79 e A84
+          'Botteghe',      // 06.L2 · A84, esempio di Pompei
+          'Atrio',      // 06.L3 · A79–82
+          'Vasca',      // 06.L4 · A82
+          'Tablino',      // 06.L5 · A81
+          'Peristilio'      // 06.L6 · A81–83
+      ]},
+    {durata:10,
+        epoca:'Inizio del V secolo',      // 07.E1 · M7 e A104
+        titolo:'Una casa grande come una città?',      // 07.T1 · A104, Olimpiodoro in Fozio, codice 80
+        corpo:'Per Olimpiodoro, le grandi case di Roma somigliano a città. Hanno persino fontane e terme.',      // 07.C1, 07.C2 · A104, Olimpiodoro in Fozio, codice 80 / A104, Olimpiodoro in Fozio, codice 80
+        nota:'Il racconto ci è arrivato nel riassunto di Fozio.',      // 07.N1 · A104
+        fonte:'Olimpiodoro, in Fozio, codice 80.',      // 07.F1 · A104
+      nomi:[
+          'Fontane',      // 07.L1 · A104
+          'Terme'      // 07.L2 · A104
+      ]},
+    {durata:13,
+        epoca:'V–VII secolo',      // 08.E1 · A178, Peresso, pp. 57–58
+        titolo:'Che cosa resta della domus?',      // 08.T1 · A178, Peresso, pp. 57–58
+        corpo:'Dove oggi c’è piazza dei Cinquecento, un tramezzo separa una parte della casa. La vecchia latrina diventa una stalla.',      // 08.C1, 08.C2 · A178, Peresso, pp. 57–58 / A178, Peresso, pp. 57–58
+        nota:'Altrove si continua a rinnovare la casa. Sull’Aventino, all’inizio del VII secolo, si rifà il pavimento di una domus.',      // 08.N1, 08.N2 · A168, Augenti, p. 105 / A168, Augenti, p. 105
+        fonte:'Giulia Peresso, pp. 57–58, e Andrea Augenti, p. 105.',      // 08.F1 · A168 e A178
+      nomi:[
+          'Tramezzo',      // 08.L1 · A178
+          'Cortile',      // 08.L2 · A178
+          'Da latrina a stalla'      // 08.L3 · A178
+      ]},
+    {durata:13,
+        epoca:'IX secolo · Foro di Nerva',      // 09.E1 · C §2, pp. 164–166, D.casenerva
+        titolo:'Dove dormiva la famiglia?',      // 09.T1 · A171–172, C §2
+        corpo:'Fra gli orti sorgevano due case di famiglie agiate. Qui probabilmente si dormiva al piano di sopra.',      // 09.C1, 09.C2 · C §2 e §8, Meneghini p. 291, D.casenerva / A172, Peresso p. 138, C §2, uso ricostruito
+        nota:'Il pianterreno era in grossi blocchi di recupero. Non sappiamo quanto fosse diffuso questo tipo di casa.',      // 09.N1, 09.N2 · C §2 e §8, A171, M9 / C §2, Ermini Pani p. 169
+        fonte:'Santangeli Valenzani, Peresso e Meneghini. Per Peresso la capanna è del X secolo.',      // 09.F1, 09.F2 · C §2 e §8, A171–172 / A176, Peresso p. 148, identificazione probabile con C §2, p. 166
+      nomi:[
+          'Tetto ipotetico',      // 09.L1 · C §3, fig. 2 e §8, fig. 3
+          'Alloggio',      // 09.L2 · A172 e C §2
+          'Pozzo',      // 09.L3 · A171 e C §2
+          'Scala',      // 09.L4 · C §2, D.casenerva
+          'Focolare',      // 09.L5 · C §2, p. 164
+          'Capanna'      // 09.L6 · C §2, p. 166
+      ]},
+    {durata:12,
+        epoca:'Tre modi di abitare',      // 10.E1 · M10, A73, A79–85 e A171–172
+        titolo:'Quando cambiano le case?',      // 10.T1 · A168 e A177
+        corpo:'Nel VII secolo le nuove case più semplici convivono con le grandi domus. Nel centro le case nuove si diffondono soprattutto nel IX secolo.',      // 10.C1, 10.C2 · A167–168 e A177, Augenti e Peresso / A177, Peresso p. 149
+        nota:'Per il VII e l’VIII secolo abbiamo pochi dati di scavo.',      // 10.N1 · A168 e A177
+        fonte:'Andrea Augenti, p. 105, e Giulia Peresso, p. 149.',      // 10.F1 · A168 e A177
+        schema:'Disegni non in scala fra loro',      // 10.D1 · M10, avvertenza grafica
+      nomi:[
+          'Caseggiato d’affitto',      // 10.L1 · D.insulaaracoeli e A66
+          'Domus',      // 10.L2 · A79–85
+          'Foro di Nerva · IX secolo'      // 10.L3 · D.casenerva e C §2
+      ]}
+  ]
+};
+function disegnaAbitare(svg,S,W,H){
+  var Q=ABITARE.quadri, D=el('defs',{},svg), vino='#782236', oro='#b9813c', verde='#346661', avorio='#fff4d7';
+  var testa=clamp(W*.096,30,51), piede=clamp(W*.066,23,36), scala=Math.min(W/900,(H-testa-piede)/660);
+  var campo=el('g',{transform:'translate('+r1((W-900*scala)/2)+' '+r1(testa+(H-testa-piede-660*scala)/2)+') scale('+scala+')','stroke-linejoin':'round'},svg);
+  var corpo=scala<.55?36:30;
+  function gruppo(p,tr){return el('g',tr?{transform:tr}:{},p);}
+  function forma(p,d,c,s,w,o){
+    var a={d:d,fill:c};
+    if(s){a.stroke=s;a['stroke-width']=w||1;}
+    if(o!=null)a.opacity=o;
+    return el('path',a,p);
+  }
+  function figura(p,id,tr,c){
+    var a={transform:tr};if(c)a.color=c;
+    return href(el('use',a,p),'#ig-ab-'+id);
+  }
+  function scritta(p,x,y,t,n,ancora,stile){
+    var e=el('text',{x:x,y:y,'font-size':n,'text-anchor':ancora||'middle','class':'ig-ab-'+(stile||'nome')},p);
+    e.textContent=t;return e;
+  }
+  function richiamo(p,t,x,y,ancora,d,cx,cy){
+    forma(p,d,'none','#fff6df',5);
+    forma(p,d,'none',vino,2.4);
+    el('circle',{cx:cx,cy:cy,r:5.6,fill:vino,stroke:avorio,'stroke-width':2.8},p);
+    scritta(p,x,y,t,corpo,ancora);
+  }
+
+  /* Trame e simboli comuni ai due spaccati e al confronto finale. */
+  var pezzo1,pezzo2;
+  pezzo1=el('linearGradient',{id:'ig-ab-calce','x2':'0.22','y2':'1'},D);
+    el('stop',{'stop-color':'#6c4331'},pezzo1);
+    el('stop',{offset:'.32','stop-color':'#bd8f68'},pezzo1);
+    el('stop',{offset:'1','stop-color':'#e4bd8b'},pezzo1);
+  pezzo1=el('linearGradient',{id:'ig-ab-scuro','x2':'0','y2':'1'},D);
+    el('stop',{'stop-color':'#342523'},pezzo1);
+    el('stop',{offset:'.7','stop-color':'#674735'},pezzo1);
+    el('stop',{offset:'1','stop-color':'#9d7050'},pezzo1);
+  pezzo1=el('linearGradient',{id:'ig-ab-cotto','x2':'0.1','y2':'1'},D);
+    el('stop',{'stop-color':'#963e2b'},pezzo1);
+    el('stop',{offset:'1','stop-color':'#df8855'},pezzo1);
+  pezzo1=el('pattern',{id:'ig-ab-laterizio',width:'56',height:'24',patternUnits:'userSpaceOnUse'},D);
+    el('rect',{width:'56',height:'24',fill:'#b7704d'},pezzo1);
+    forma(pezzo1,'M1 1h16v4H1zM29 13h19v4H29zM11 19h14v4H11z','#cb8760');
+    forma(pezzo1,'M36 7h18v4H36zM5 13h14v4H5z','#a75b40');
+    forma(pezzo1,'M0 0H56M0 6H56M0 12H56M0 18H56M18 0v6m21 -6v6M7 6v6m25 -6v6M20 12v6m28 -6v6M10 18v6m18 -6v6','none','#eac095');
+  pezzo1=el('pattern',{id:'ig-ab-pietra',width:'93',height:'52',patternUnits:'userSpaceOnUse'},D);
+    el('rect',{width:'93',height:'52',fill:'#ceb693'},pezzo1);
+    forma(pezzo1,'M1 1h44v23H1zM66 27h27v24H66zM0 27h20v24H0z','#dfc8a4');
+    forma(pezzo1,'M0 0h93M0 26h93M0 0v26m46 -26v26M21 26v26m44 -26v26','none','#907456',2.1);
+    forma(pezzo1,'M2 2h41M49 2h40M23 28h39M68 28h24','none','#f3deba',2);
+  pezzo1=el('pattern',{id:'ig-ab-suolo',width:'74',height:'35',patternUnits:'userSpaceOnUse'},D);
+    forma(pezzo1,'M2 4l4 -2h11l5 4 -8 3H3zM29 17l6 -3h21l-5 5 -19 2zM58 6l12 -3 -5 5h-9zM8 28l9 -3h8l-1 4 -12 2zM64 28h7l-6 3z','#ba9971','none',1,.35);
+  pezzo1=el('pattern',{id:'ig-ab-tegole',width:'17',height:'19',patternUnits:'userSpaceOnUse',patternTransform:'skewX(-35)'},D);
+    el('rect',{width:'17',height:'19',fill:'url(#ig-ab-cotto)'},pezzo1);
+    forma(pezzo1,'M0 1H17M3 0v19','none','#883924',2);
+    forma(pezzo1,'M6 1v18','none','#f0af78',2.6);
+  pezzo1=el('pattern',{id:'ig-ab-taglio',width:'9',height:'9',patternUnits:'userSpaceOnUse'},D);
+    el('rect',{width:'9',height:'9',fill:'#f3d9a8'},pezzo1);
+    forma(pezzo1,'M0 9L9 0','none','#c28c54',1.7);
+  pezzo1=el('g',{id:'ig-ab-anfora'},D);
+    forma(pezzo1,'M-3 -19Q-13 -21 -7 -12M3 -19Q13 -21 7 -12','none','#eba462',2.6);
+    forma(pezzo1,'M-4 -24H4V-17Q15 -13 3 0H-3Q-14 -14 -4 -17Z','#cf7140','#703322');
+    forma(pezzo1,'M-5 -23H5M-4 -14q-2 4 2 9','none','#ffce88',2.4);
+  pezzo1=el('g',{id:'ig-ab-persona'},D);
+    el('ellipse',{cx:'1',cy:'0',rx:'20',ry:'3',fill:'#412415',opacity:'.35'},pezzo1);
+    forma(pezzo1,'M-7 -26L-8 -3H-3M5 -26L8 -3H13','none','#6b3726',6);
+    forma(pezzo1,'M-5 -66v8L-11 -54L-14 -32L-9 -29L-3 -43H7L17 -33L26 -38L23 -42L17 -40L9 -56L3 -59V-65Z','#c88250');
+    forma(pezzo1,'M-4 -60Q-2 -56 4 -59L11 -55L15 -44L9 -41L6 -46L9 -35L14 -19L-12 -20L-8 -40L-8 -44L-15 -43L-12 -56Z','currentColor');
+    forma(pezzo1,'M-7 -39L8 -39L9 -36L-7 -36ZM-4 -55L-5 -41L-8 -48ZM-4 -34L-8 -21H-1Z','#482e24','none',1,.55);
+    forma(pezzo1,'M-7 -69Q-5 -79 4 -74L7 -68L9 -65L6 -65L5 -61L-3 -62Z','#e0a16a');
+    forma(pezzo1,'M-5 -62Q-13 -75 0 -78Q7 -78 7 -72L0 -71L-2 -66Z','#38231d');
+  pezzo1=el('g',{id:'ig-ab-letto'},D);
+    forma(pezzo1,'M-3 0h107l16 -10H16Z','#5b3325','none',1,.36);
+    forma(pezzo1,'M0 0v-37H6V-21H94V-29h5V0H93V-14H6V0Z','#613522');
+    forma(pezzo1,'M5 -22L16 -34h87L94 -21Z','#e6c594');
+    forma(pezzo1,'M7 -22Q10 -38 29 -27L40 -22Z','#fff0d6');
+    el('circle',{cx:'23',cy:'-32',r:'7',fill:'#d08b53'},pezzo1);
+    forma(pezzo1,'M17 -26Q9 -37 23 -40L28 -37L21 -35L21 -28Z','#3c241c');
+    forma(pezzo1,'M29 -22L30 -34Q44 -43 64 -33L93 -29L87 -11H33Z','currentColor');
+    forma(pezzo1,'M37 -32L40 -14M44 -34L47 -14M80 -28L77 -13','none','#fff1cd',2.7,.7);
+  pezzo1=el('g',{id:'ig-ab-fuoco'},D);
+    el('ellipse',{rx:'25',ry:'6',fill:'#543328'},pezzo1);
+    forma(pezzo1,'M-22 0l38 -5m-32 -2l31 10','none','#271e19',6);
+    forma(pezzo1,'M-10 -4Q-16 -9 -12 -24L-7 -15Q0 -26 -4 -34Q9 -29 7 -15L12 -22Q19 -7 8 -4Z','#e16b2e');
+    forma(pezzo1,'M-6 -4L1 -23L6 -4Z','#ffda71');
+  pezzo1=el('g',{id:'ig-ab-pianta'},D);
+    forma(pezzo1,'M0 0Q-3 -17 -16 -18Q-19 -3 0 0M0 0Q-10 -18 3 -27Q13 -10 0 0M0 0Q1 -17 18 -15Q16 -3 0 0','#757945');
+    forma(pezzo1,'M0 0Q1 -10 11 -19Q18 -8 0 0M0 0Q-20 1 -21 -10Q-6 -10 0 0','#9e9a53');
+    forma(pezzo1,'M0 0l-10 -11M0 0l7 -8','none','#535c39',2);
+  /* Aracoeli e Diana, A66, A72–73. Osteria e bottega del pane, B §6 e §7 bis. */
+  var insula=el('g',{id:'ig-ab-insula'},D);
+  forma(insula,'M57 584L301 442H870L624 610H124Z','#e7d0a6');
+  forma(insula,'M57 584L301 442H870L624 610H124Z','url(#ig-ab-suolo)');
+  forma(insula,'M166 582H642L861 461H313Z','#512e21','none',1,0.22);
+  forma(insula,'M590 484H825L674 571H590Z','#c7aa7e','#9f7852',2);
+  forma(insula,'M615 378h205v86h-205Z','url(#ig-ab-laterizio)');
+  forma(insula,'M696 399h27v42h-27Z','#422e27','#7f4e34',3);
+  forma(insula,'M696 441l7 -5v-35l-7 -2Z','#74432c');
+  forma(insula,'M693 441h33v5h-33Z','#eccb94','#875635');
+  forma(insula,'M755 399h27v42h-27Z','#422e27','#7f4e34',3);
+  forma(insula,'M755 441l7 -5v-35l-7 -2Z','#74432c');
+  forma(insula,'M752 441h33v5h-33Z','#eccb94','#875635');
+  forma(insula,'M696 465H819L691 542Z','#dfbe87');
+  forma(insula,'M701 467L742 467L701 490Z','#81623a','none',1,0.32);
+  el('ellipse',{cx:'738',cy:'478',rx:'23',ry:'10',fill:'#9b7955'},insula);
+  el('ellipse',{cx:'738',cy:'474',rx:'23',ry:'10',fill:'#e1ba7d'},insula);
+  el('ellipse',{cx:'738',cy:'473',rx:'18',ry:'7',fill:'#688783'},insula);
+  forma(insula,'M615 374h209v8h-209Z','#773d2b');
+  forma(insula,'M615 379h210l25 -19H640Z','url(#ig-ab-tegole)','#873c27',2);
+  forma(insula,'M820 464l-128 76v-16l128 -76Z','url(#ig-ab-laterizio)');
+  forma(insula,'M820 448l-128 76h-10l128 -76Z','#eeca97','#93583e',2);
+  forma(insula,'M588 95l108 -55V517L588 581Z','url(#ig-ab-laterizio)','#7b402e',2);
+  forma(insula,'M588 95l108 -55V517L588 581Z','#462915','none',1,0.42);
+  pezzo1=el('g',{transform:'translate(606 98) skewY(-29)'},insula);
+    forma(pezzo1,'M0 24h24v52h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M0 76l7 -5v-45l-7 -2Z','#74432c');
+    forma(pezzo1,'M-3 76h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M45 24h24v52h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M45 76l7 -5v-45l-7 -2Z','#74432c');
+    forma(pezzo1,'M42 76h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M0 147h24v52h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M0 199l7 -5v-45l-7 -2Z','#74432c');
+    forma(pezzo1,'M-3 199h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M45 147h24v52h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M45 199l7 -5v-45l-7 -2Z','#74432c');
+    forma(pezzo1,'M42 199h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M0 270h24v28h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M0 298l7 -5v-21l-7 -2Z','#74432c');
+    forma(pezzo1,'M-3 298h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M45 270h24v28h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M45 298l7 -5v-21l-7 -2Z','#74432c');
+    forma(pezzo1,'M42 298h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M0 367h24v28h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M0 395l7 -5v-21l-7 -2Z','#74432c');
+    forma(pezzo1,'M-3 395h30v5h-30Z','#eccb94','#875635');
+    forma(pezzo1,'M45 367h24v28h-24Z','#332321','#7f4e34',3);
+    forma(pezzo1,'M45 395l7 -5v-21l-7 -2Z','#74432c');
+    forma(pezzo1,'M42 395h30v5h-30Z','#eccb94','#875635');
+  forma(insula,'M184 92h415v488h-415Z','url(#ig-ab-laterizio)','#7e4c34',3);
+  forma(insula,'M181 90h421l102 -52 -55 -13H241Z','#9a4f36','#823c26',2);
+  pezzo1=el('g',{transform:'translate(168 89)'},insula);
+    forma(pezzo1,'M0 0h439l69 -64H69Z','url(#ig-ab-tegole)','#873c27',2);
+    forma(pezzo1,'M65 -67h448v7h-448Z','#c66136','#803821',2);
+    forma(pezzo1,'M0 0h439v9h-439Z','#803920');
+    forma(pezzo1,'M1 1H439','none','#ffc68a',3);
+  forma(insula,'M607 89l97 -51 -60 -13Z','url(#ig-ab-laterizio)','#7e3a23',2);
+  forma(insula,'M607 89l97 -51 -60 -13Z','#3d241d','none',1,0.34);
+  forma(insula,'M605 89l43 -64 60 14','none','#793a28',7);
+  forma(insula,'M607 89l95 -49','none','#ffd496',3);
+  pezzo1=el('g',{transform:'translate(205 102)'},insula);
+    forma(pezzo1,'M0 0h243v103h-243Z','url(#ig-ab-calce)');
+    forma(pezzo1,'M0 0H243L217 16H26Z','#492e24','none',1,0.52);
+    forma(pezzo1,'M0 0L29 14V82L0 103Z','#673b2a','none',1,0.65);
+    forma(pezzo1,'M0 103l29 -21H243v21Z','#ac7548');
+    forma(pezzo1,'M0 102h243','none','#72472f',3);
+  forma(insula,'M245 127h41v46h-41Z','#ffdea0','#7f4e34',3);
+  forma(insula,'M245 173l7 -5v-39l-7 -2Z','#74432c');
+  forma(insula,'M242 173h47v5h-47Z','#eccb94','#875635');
+  forma(insula,'M248 129h34v43l96 31h-66L248 173Z','#ffdf9a','none',1,0.37);
+  forma(insula,'M360 119h42v65h-42Z','#573726','#75462c',4);
+  forma(insula,'M386 119h16v65h-16Z','#442d24');
+  figura(insula,'letto','translate(225 199) scale(0.99 0.99)','#8e4035');
+  figura(insula,'anfora','translate(415 193) scale(1.3 1.3)');
+  pezzo1=el('g',{transform:'translate(205 221)'},insula);
+    forma(pezzo1,'M0 0h243v103h-243Z','url(#ig-ab-calce)');
+    forma(pezzo1,'M0 0H243L217 16H26Z','#492e24','none',1,0.52);
+    forma(pezzo1,'M0 0L29 14V82L0 103Z','#673b2a','none',1,0.65);
+    forma(pezzo1,'M0 103l29 -21H243v21Z','#ac7548');
+    forma(pezzo1,'M0 102h243','none','#72472f',3);
+  forma(insula,'M245 246h41v46h-41Z','#ffdea0','#7f4e34',3);
+  forma(insula,'M245 292l7 -5v-39l-7 -2Z','#74432c');
+  forma(insula,'M242 292h47v5h-47Z','#eccb94','#875635');
+  forma(insula,'M248 248h34v43l96 31h-66L248 292Z','#ffdf9a','none',1,0.37);
+  forma(insula,'M360 238h42v65h-42Z','#573726','#75462c',4);
+  forma(insula,'M386 238h16v65h-16Z','#442d24');
+  figura(insula,'persona','translate(326 318) scale(-1.06 1.06)','#497673');
+  figura(insula,'anfora','translate(232 314) scale(1.3 1.3)');
+  figura(insula,'anfora','translate(252 314) scale(0.81 0.81)');
+  figura(insula,'letto','translate(351 317) scale(0.84 0.84)','#965129');
+  pezzo1=el('g',{transform:'translate(205 340)'},insula);
+    forma(pezzo1,'M0 0h243v77h-243Z','url(#ig-ab-calce)');
+    forma(pezzo1,'M0 0H243L217 16H26Z','#492e24','none',1,0.52);
+    forma(pezzo1,'M0 0L29 14V56L0 77Z','#673b2a','none',1,0.65);
+    forma(pezzo1,'M0 77l29 -21H243v21Z','#ac7548');
+    forma(pezzo1,'M0 76h243','none','#72472f',3);
+  figura(insula,'letto','translate(235 414) scale(0.95 0.95)','#426c68');
+  forma(insula,'M347 356h30v23h-30Z','#ffd392','#7f4e34',3);
+  forma(insula,'M347 379l7 -5v-16l-7 -2Z','#74432c');
+  forma(insula,'M344 379h36v5h-36Z','#eccb94','#875635');
+  forma(insula,'M393 356h30v23h-30Z','#ffd392','#7f4e34',3);
+  forma(insula,'M393 379l7 -5v-16l-7 -2Z','#74432c');
+  forma(insula,'M390 379h36v5h-36Z','#eccb94','#875635');
+  forma(insula,'M458 102h124v458h-124Z','url(#ig-ab-scuro)');
+  pezzo1=el('g',{transform:'translate(465 574) scale(1 1)'},insula);
+    forma(pezzo1,'M0 0L101 -79.5v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v-7.95h10.1v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -7.95h11.1 M10.1 -15.9h11.1 M20.2 -23.85h11.1 M30.3 -31.8h11.1 M40.4 -39.75h11.1 M50.5 -47.7h11.1 M60.6 -55.65h11.1 M70.7 -63.6h11.1 M80.8 -71.55h11.1 M90.9 -79.5h11.1','none','#f7d8a1',3);
+  pezzo1=el('g',{transform:'translate(570 496.5) scale(-1 1)'},insula);
+    forma(pezzo1,'M0 0L105 -79.5v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v-7.95h10.5v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -7.95h11.5 M10.5 -15.9h11.5 M21 -23.85h11.5 M31.5 -31.8h11.5 M42 -39.75h11.5 M52.5 -47.7h11.5 M63 -55.65h11.5 M73.5 -63.6h11.5 M84 -71.55h11.5 M94.5 -79.5h11.5','none','#f7d8a1',3);
+  forma(insula,'M550 493.5h32v8h-32Z','#e1ba86','#835938',2);
+  forma(insula,'M456 417h25v11h-25Z','#e1ba86','#835938',2);
+  pezzo1=el('g',{transform:'translate(465 415) scale(1 1)'},insula);
+    forma(pezzo1,'M0 0L101 -46v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-6.57h14.43v-6.57h14.43v-6.57h14.43v-6.57h14.43v-6.57h14.43v-6.57h14.43v-6.57h14.43v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -6.57h15.43 M14.43 -13.14h15.43 M28.86 -19.71h15.43 M43.29 -26.29h15.43 M57.71 -32.86h15.43 M72.14 -39.43h15.43 M86.57 -46h15.43','none','#f7d8a1',3);
+  pezzo1=el('g',{transform:'translate(570 371) scale(-1 1)'},insula);
+    forma(pezzo1,'M0 0L105 -46v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-6.57h15v-6.57h15v-6.57h15v-6.57h15v-6.57h15v-6.57h15v-6.57h15v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -6.57h16 M15 -13.14h16 M30 -19.71h16 M45 -26.29h16 M60 -32.86h16 M75 -39.43h16 M90 -46h16','none','#f7d8a1',3);
+  forma(insula,'M550 368h32v8h-32Z','#e1ba86','#835938',2);
+  forma(insula,'M456 325h25v11h-25Z','#e1ba86','#835938',2);
+  pezzo1=el('g',{transform:'translate(465 323) scale(1 1)'},insula);
+    forma(pezzo1,'M0 0L101 -59.5v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v-5.95h10.1v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -5.95h11.1 M10.1 -11.9h11.1 M20.2 -17.85h11.1 M30.3 -23.8h11.1 M40.4 -29.75h11.1 M50.5 -35.7h11.1 M60.6 -41.65h11.1 M70.7 -47.6h11.1 M80.8 -53.55h11.1 M90.9 -59.5h11.1','none','#f7d8a1',3);
+  pezzo1=el('g',{transform:'translate(570 265.5) scale(-1 1)'},insula);
+    forma(pezzo1,'M0 0L105 -59.5v17L9 5Z','#70513a');
+    forma(pezzo1,'M0 0v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v-5.95h10.5v13L0 9Z','#b28a63','#67452c',1.5);
+    forma(pezzo1,'M0 -5.95h11.5 M10.5 -11.9h11.5 M21 -17.85h11.5 M31.5 -23.8h11.5 M42 -29.75h11.5 M52.5 -35.7h11.5 M63 -41.65h11.5 M73.5 -47.6h11.5 M84 -53.55h11.5 M94.5 -59.5h11.5','none','#f7d8a1',3);
+  forma(insula,'M550 262.5h32v8h-32Z','#e1ba86','#835938',2);
+  forma(insula,'M456 206h25v11h-25Z','#e1ba86','#835938',2);
+  forma(insula,'M505 133h23v44h-23Z','#ffd392','#7f4e34',3);
+  forma(insula,'M505 177l7 -5v-37l-7 -2Z','#74432c');
+  forma(insula,'M502 177h29v5h-29Z','#eccb94','#875635');
+  forma(insula,'M184 206h275v12h-275Z','url(#ig-ab-taglio)','#9d6c44',2);
+  forma(insula,'M189 216h270v4h-270Z','#744531');
+  forma(insula,'M184 325h275v12h-275Z','url(#ig-ab-taglio)','#9d6c44',2);
+  forma(insula,'M189 335h270v4h-270Z','#744531');
+  forma(insula,'M184 417h275v12h-275Z','url(#ig-ab-taglio)','#9d6c44',2);
+  forma(insula,'M189 427h270v4h-270Z','#744531');
+  forma(insula,'M184 100h16v478h-16Z','url(#ig-ab-taglio)','#a57447',2);
+  forma(insula,'M445 100h16v478h-16Z','url(#ig-ab-taglio)','#a57447',2);
+  forma(insula,'M581 100h16v478h-16Z','url(#ig-ab-taglio)','#a57447',2);
+  forma(insula,'M445 131h16v75h-16Z','#4e3225');
+  forma(insula,'M425 206h43v9h-43Z','url(#ig-ab-taglio)','#845137');
+  forma(insula,'M445 248h16v77h-16Z','#4e3225');
+  forma(insula,'M425 325h43v9h-43Z','url(#ig-ab-taglio)','#845137');
+  forma(insula,'M445 362h16v55h-16Z','#4e3225');
+  forma(insula,'M425 417h43v9h-43Z','url(#ig-ab-taglio)','#845137');
+  forma(insula,'M201 437h117v139h-117Z','url(#ig-ab-scuro)');
+  forma(insula,'M201 576l26 -22h91v22Z','#a07c59');
+  forma(insula,'M199 432h121v10h-121Z','#623b28');
+  forma(insula,'M201 440h117v3h-117Z','#905530');
+  forma(insula,'M331 437h113v139h-113Z','url(#ig-ab-scuro)');
+  forma(insula,'M331 576l26 -22h87v22Z','#a07c59');
+  forma(insula,'M329 432h117v10h-117Z','#623b28');
+  forma(insula,'M331 440h113v3h-113Z','#905530');
+  forma(insula,'M220 504h24v-14h26v-14h41','none','#d2a571',5);
+  figura(insula,'anfora','translate(233 502) scale(0.9 0.9)');
+  figura(insula,'anfora','translate(256 488) scale(0.72 0.72)');
+  figura(insula,'anfora','translate(282 474) scale(0.96 0.96)');
+  figura(insula,'anfora','translate(300 474) scale(0.61 0.61)');
+  figura(insula,'persona','translate(288 561) scale(-1.01 1.01)','#e3bd83');
+  forma(insula,'M205 532h67v41h-67Z','url(#ig-ab-laterizio)');
+  forma(insula,'M205 532h67l13 -13h-67Z','#fadfb5','#956d49',1.8);
+  forma(insula,'M272 532l13 -13v40l-13 14Z','#995338');
+  el('ellipse',{cx:'222',cy:'526',rx:'8',ry:'3',fill:'#50342a'},insula);
+  el('ellipse',{cx:'244',cy:'526',rx:'8',ry:'3',fill:'#50342a'},insula);
+  el('ellipse',{cx:'266',cy:'526',rx:'8',ry:'3',fill:'#50342a'},insula);
+  forma(insula,'M205 532h68v6h-68Z','#f2d5a5');
+  forma(insula,'M374 554v-39a30 30 0 0 1 60 0v39Z','url(#ig-ab-laterizio)','#d3925b',2);
+  forma(insula,'M382 547v-30a22 22 0 0 1 44 0v30Z','#271c1a','#753627',3);
+  forma(insula,'M381 537h49v6h-49Z','#d7ad78');
+  pezzo1=el('g',{transform:'translate(358 558)'},insula);
+    el('ellipse',{cx:'0',cy:'0',rx:'26',ry:'10',fill:'#51443e'},pezzo1);
+    el('ellipse',{cx:'0',cy:'-6',rx:'26',ry:'10',fill:'#837569'},pezzo1);
+    forma(pezzo1,'M-21 -8L-10 -40L-19 -66H19L10 -40L21 -8Q1 2 -21 -8Z','#554e49','#332f2d',2);
+    forma(pezzo1,'M-19 -9L-10 -40L-18 -65H-7L-3 -40L-6 -6Z','#847b6f');
+    el('ellipse',{cx:'0',cy:'-66',rx:'19',ry:'5',fill:'#302827',stroke:'#968978','stroke-width':'3'},pezzo1);
+    forma(pezzo1,'M-12 -44h27v8h-27Z','#392c24');
+  forma(insula,'M175 576h430v10h-430Z','#dbbd8c','#82583c',1.8);
+  forma(insula,'M606 579l90 -55v9l-90 54Z','#86614b');
+  figura(insula,'persona','translate(638 593) scale(-1.08 1.08)','#9b4533');
+  var richiami2=[
+    [22,166,'start','M24 179H145L216 161',216,161],
+    [17,358,'start','M20 371H133L241 396',241,396],
+    [23,495,'start','M24 507H146L223 529',223,529],
+    [873,234,'end','M872 247H738L562 263',562,263],
+    [878,620,'end','M876 631H768L736 475',736,475],
+  ];
+  /* C §§2–4 e 8, D.casenerva. I due archi tratteggiati lasciano vedere il focolare dietro la soglia. */
+  var nerva=el('g',{id:'ig-ab-nerva'},D);
+  forma(nerva,'M25 500L325 304H857L869 454L643 595H96Z','#e7d0a6');
+  forma(nerva,'M25 500L325 304H857L869 454L643 595H96Z','url(#ig-ab-suolo)');
+  forma(nerva,'M38 519H563L831 376L822 424L535 600H124Z','#5b3820','none',1,0.17);
+  pezzo1=el('g',{transform:'translate(713 367)'},nerva);
+    pezzo2=el('g',{transform:'translate(0 0)'},pezzo1);
+      forma(pezzo2,'M0 0h90l18 -17H18Z','#ac8354','#8d7444');
+      figura(pezzo2,'pianta','translate(20 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(50 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(80 -6) scale(0.78 0.78)');
+    pezzo2=el('g',{transform:'translate(22 -22)'},pezzo1);
+      forma(pezzo2,'M0 0h90l18 -17H18Z','#ac8354','#8d7444');
+      figura(pezzo2,'pianta','translate(20 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(50 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(80 -6) scale(0.62 0.62)');
+    pezzo2=el('g',{transform:'translate(44 -44)'},pezzo1);
+      forma(pezzo2,'M0 0h90l18 -17H18Z','#ac8354','#8d7444');
+      figura(pezzo2,'pianta','translate(20 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(50 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(80 -6) scale(0.7 0.7)');
+  forma(nerva,'M149 210H636V490H149Z','url(#ig-ab-pietra)','#76533c',2);
+  forma(nerva,'M626 214l136 -75V413L626 490Z','url(#ig-ab-pietra)','#76533c',2);
+  forma(nerva,'M626 209L704 91L762 137V267L626 340Z','url(#ig-ab-laterizio)','#803e2c',2);
+  forma(nerva,'M626 208L704 91L762 137V413L626 490Z','#432917','none',1,0.35);
+  pezzo1=el('g',{transform:'translate(665 226) skewY(-29)'},nerva);
+    forma(pezzo1,'M0 0h43v86h-43Z','#30231e','#7f4e34',3);
+    forma(pezzo1,'M0 86l7 -5v-79l-7 -2Z','#74432c');
+    forma(pezzo1,'M-3 86h49v5h-49Z','#eccb94','#875635');
+    forma(pezzo1,'M60 0h21v32h-21Z','#422e27','#7f4e34',3);
+    forma(pezzo1,'M60 32l7 -5v-25l-7 -2Z','#74432c');
+    forma(pezzo1,'M57 32h27v5h-27Z','#eccb94','#875635');
+  forma(nerva,'M146 204h479v129h-479Z','url(#ig-ab-laterizio)','#8e5938',2);
+  forma(nerva,'M146 211h479v19h-479Z','#41231c','none',1,0.4);
+  pezzo1=el('g',{transform:'translate(239 215)'},nerva);
+    forma(pezzo1,'M0 0h363v111h-363Z','url(#ig-ab-calce)');
+    forma(pezzo1,'M0 0H363L337 16H26Z','#492e24','none',1,0.52);
+    forma(pezzo1,'M0 0L29 14V90L0 111Z','#673b2a','none',1,0.65);
+    forma(pezzo1,'M0 111l29 -21H363v21Z','#ac7548');
+    forma(pezzo1,'M0 110h363','none','#72472f',3);
+  forma(nerva,'M277 239h45v65h-45Z','#593724','#8e5536',4);
+  forma(nerva,'M377 241h26v34h-26Z','#fce4b5','#7f4e34',3);
+  forma(nerva,'M377 275l7 -5v-27l-7 -2Z','#74432c');
+  forma(nerva,'M374 275h32v5h-32Z','#eccb94','#875635');
+  forma(nerva,'M384 274L403 274L505 324H451Z','#ffde93','none',1,0.45);
+  figura(nerva,'letto','translate(443 316) scale(1.34 1.34)','#883c32');
+  figura(nerva,'persona','translate(340 318) scale(1.12 1.12)','#396760');
+  figura(nerva,'anfora','translate(266 309) scale(1.4 1.4)');
+  forma(nerva,'M169 249h35v46h-35Z','#422e27','#7f4e34',3);
+  forma(nerva,'M169 295l7 -5v-39l-7 -2Z','#74432c');
+  forma(nerva,'M166 295h41v5h-41Z','#eccb94','#875635');
+  forma(nerva,'M226 214h13v116h-13Z','url(#ig-ab-taglio)','#845137',2);
+  forma(nerva,'M602 213h14v113h-14Z','url(#ig-ab-taglio)','#845137',2);
+  forma(nerva,'M144 325h485v10h-485Z','url(#ig-ab-taglio)','#7c492c',2);
+  pezzo1=el('g',{transform:'translate(131 201)'},nerva);
+    forma(pezzo1,'M0 0h510l76 -111H76Z','url(#ig-ab-tegole)','#873c27',2);
+    forma(pezzo1,'M72 -114h519v7h-519Z','#c66136','#803821',2);
+    forma(pezzo1,'M0 0h510v9h-510Z','#803920');
+    forma(pezzo1,'M1 1H510','none','#ffc68a',3);
+  forma(nerva,'M642 203L716 90L773 133','none','#703325',11);
+  forma(nerva,'M642 203L716 90L773 133','none','#e58e54',5);
+  forma(nerva,'M147 338H627V491L572 530H94Z','url(#ig-ab-scuro)');
+  forma(nerva,'M147 338H627V491L572 530H94Z','url(#ig-ab-pietra)','none',1,0.21);
+  forma(nerva,'M147 334h184v158h-184Z','url(#ig-ab-scuro)');
+  forma(nerva,'M147 335h184v117h-184Z','url(#ig-ab-pietra)','none',1,0.58);
+  forma(nerva,'M147 335l43 8v89l-43 54Z','#5a3826','none',1,0.75);
+  forma(nerva,'M147 486l43 -54h141v54Z','#b78a5a');
+  forma(nerva,'M147 486l43 -54h141v54Z','url(#ig-ab-suolo)');
+  forma(nerva,'M146 333h14v145l-14 11Z','url(#ig-ab-taglio)','#845137',2);
+  forma(nerva,'M96 528L148 488H328L361 467H621L561 528Z','#b07b50');
+  forma(nerva,'M96 528L148 488H328L361 467H621L561 528Z','url(#ig-ab-suolo)');
+  forma(nerva,'M279 363h61v97h-61Z','#342621','#5f3d2c',4);
+  forma(nerva,'M295 371v87M319 371v87','none','#61412f',3);
+  forma(nerva,'M148 487H331v9H148Z','url(#ig-ab-taglio)','#75472d',1.8);
+  figura(nerva,'fuoco','translate(197 445) scale(1.05 1.05)');
+  figura(nerva,'anfora','translate(363 488) scale(1.5 1.5)');
+  figura(nerva,'anfora','translate(390 498) scale(1.22 1.22)');
+  figura(nerva,'persona','translate(508 498) scale(-1.06 1.06)','#cea360');
+  forma(nerva,'M566 381l62 -49V490l-62 38Z','url(#ig-ab-pietra)');
+  forma(nerva,'M566 381l62 -49V490l-62 38Z','#382117','none',1,0.38);
+  pezzo1=el('g',{transform:'translate(334 0)'},nerva);
+    forma(pezzo1,'M0 528V381H117V528H104V447A45 45 0 0 0 14 447V528Z','url(#ig-ab-pietra)','#79543d',2);
+    forma(pezzo1,'M14 527V447A45 45 0 0 1 104 447V527L117 519V439A45 45 0 0 0 27 439V519Z','#523727','none',1,0.68);
+    forma(pezzo1,'M5 447A54 54 0 0 1 113 447L103 447A44 44 0 0 0 15 447Z','#e7cda2','#7c5940',2);
+    forma(pezzo1,'M17.2 433.4l-9.5 -3.1 M23.4 421.1l-8.1 -5.9 M33.1 411.4l-5.9 -8.1 M45.4 405.2l-3.1 -9.5 M59 402L59 392 M72.6 405.2l3.1 -9.5 M84.9 411.4l5.9 -8.1 M94.6 421.1l8.1 -5.9 M100.8 433.4l9.5 -3.1','none','#8b6545',1.8);
+  pezzo1=el('g',{transform:'translate(451 0)'},nerva);
+    forma(pezzo1,'M0 528V381H117V528H104V447A45 45 0 0 0 14 447V528Z','url(#ig-ab-pietra)','#79543d',2);
+    forma(pezzo1,'M14 527V447A45 45 0 0 1 104 447V527L117 519V439A45 45 0 0 0 27 439V519Z','#523727','none',1,0.68);
+    forma(pezzo1,'M5 447A54 54 0 0 1 113 447L103 447A44 44 0 0 0 15 447Z','#e7cda2','#7c5940',2);
+    forma(pezzo1,'M17.2 433.4l-9.5 -3.1 M23.4 421.1l-8.1 -5.9 M33.1 411.4l-5.9 -8.1 M45.4 405.2l-3.1 -9.5 M59 402L59 392 M72.6 405.2l3.1 -9.5 M84.9 411.4l5.9 -8.1 M94.6 421.1l8.1 -5.9 M100.8 433.4l9.5 -3.1','none','#8b6545',1.8);
+  forma(nerva,'M321 442h26v86h-26Z','url(#ig-ab-pietra)','#927152',2);
+  forma(nerva,'M317 440h34v8h-34Z','#e1c89e','#856345',2);
+  forma(nerva,'M317 519h34v11h-34Z','#c7ab85','#856345',2);
+  forma(nerva,'M438 442h26v86h-26Z','url(#ig-ab-pietra)','#927152',2);
+  forma(nerva,'M434 440h34v8h-34Z','#e1c89e','#856345',2);
+  forma(nerva,'M434 519h34v11h-34Z','#c7ab85','#856345',2);
+  forma(nerva,'M555 442h26v86h-26Z','url(#ig-ab-pietra)','#927152',2);
+  forma(nerva,'M551 440h34v8h-34Z','#e1c89e','#856345',2);
+  forma(nerva,'M551 519h34v11h-34Z','#c7ab85','#856345',2);
+  pezzo1=el('g',{transform:'translate(314 373)'},nerva);
+    forma(pezzo1,'M0 0h277l59 -40H59Z','url(#ig-ab-tegole)','#873c27',2);
+    forma(pezzo1,'M55 -43h286v7h-286Z','#c66136','#803821',2);
+    forma(pezzo1,'M0 0h277v9h-277Z','#803920');
+    forma(pezzo1,'M1 1H277','none','#ffc68a',3);
+  pezzo1=el('g',{stroke:'#85432c','stroke-dasharray':'9 6','stroke-width':'2.8',fill:'none'},nerva);
+    forma(pezzo1,'M88 528V373H314M111 528V448a46 46 0 0 1 92 0V528M226 528V448a46 46 0 0 1 92 0V528M80 373L140 333H374','none');
+  forma(nerva,'M86 528l60 -32h22l-58 32Zm115 0 60 -32h22l-58 32Z','#845b3c','none',1,0.36);
+  forma(nerva,'M85 521h30v9h-30Z','url(#ig-ab-pietra)','#82654a',1.6);
+  forma(nerva,'M202 521h30v9h-30Z','url(#ig-ab-pietra)','#82654a',1.6);
+  forma(nerva,'M591 373l59 -40v10l-59 40Z','#6e3925');
+  forma(nerva,'M650 319l39 -21h43l-40 21Z','#d4a467','#643f27',2);
+  forma(nerva,'M650 320h43v9h-43Z','#77402a');
+  forma(nerva,'M662 326h10v148h-10Z','#684127','#472d20',2);
+  forma(nerva,'M711 337h10v114h-10Z','#684127','#472d20',2);
+  forma(nerva,'M766 391h10v61h-10Z','#684127','#472d20',2);
+  forma(nerva,'M695 456L699 453L814 453L690 323Z','#3c2616','none',1,0.24);
+  pezzo1=el('g',{transform:'translate(37 -16)'},nerva);
+    pezzo2=el('g',{transform:'translate(797 468) scale(-1 1)'},pezzo1);
+      forma(pezzo2,'M0 0L144 -133v17L9 5Z','#6a402b');
+      forma(pezzo2,'M0 0v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v-10.23h11.08v13L0 9Z','#956440','#67452c',1.5);
+      forma(pezzo2,'M0 -10.23h12.08 M11.08 -20.46h12.08 M22.15 -30.69h12.08 M33.23 -40.92h12.08 M44.31 -51.15h12.08 M55.38 -61.38h12.08 M66.46 -71.62h12.08 M77.54 -81.85h12.08 M88.62 -92.08h12.08 M99.69 -102.31h12.08 M110.77 -112.54h12.08 M121.85 -122.77h12.08 M132.92 -133h12.08','none','#e1ab6f',3);
+  forma(nerva,'M837 455l15 -10 -144 -135 -17 9Z','#613622');
+  forma(nerva,'M691 318l17 -9 M702.06 328.24l17 -9 M713.12 338.48l17 -9 M724.18 348.72l17 -9 M735.24 358.96l17 -9 M746.3 369.2l17 -9 M757.36 379.44l17 -9 M768.42 389.68l17 -9 M779.48 399.92l17 -9 M790.54 410.16l17 -9 M801.6 420.4l17 -9 M812.66 430.64l17 -9 M823.72 440.88l17 -9 M834.78 451.12l17 -9','none','#ca9058',3);
+  pezzo1=el('g',{transform:'translate(66 465)'},nerva);
+    forma(pezzo1,'M-35 -38v36q34 24 70 0v-36Z','url(#ig-ab-pietra)','#735138',2);
+    el('ellipse',{cx:'0',cy:'-38',rx:'37',ry:'14',fill:'#e4cda3',stroke:'#856245','stroke-width':'2'},pezzo1);
+    el('ellipse',{cx:'0',cy:'-38',rx:'26',ry:'8',fill:'#4c352a'},pezzo1);
+  pezzo1=el('g',{transform:'translate(575 568)'},nerva);
+    forma(pezzo1,'M-21 -20l-3 21h5l5 -22M15 -22L16 0H22L23 -23','#544030');
+    forma(pezzo1,'M-27 -19Q-38 -27 -30 -35Q-32 -46 -18 -46Q-12 -52 1 -47Q13 -51 21 -45Q36 -48 32 -33Q30 -9 15 -14Q-15 -6 -27 -19Z','#f3e5c4','#9d835d',2);
+    forma(pezzo1,'M19 -42L34 -40L42 -25L34 -20L24 -24L22 -34L13 -31Z','#604635');
+  pezzo1=el('g',{transform:'translate(149 600)'},nerva);
+    pezzo2=el('g',{transform:'translate(0 0)'},pezzo1);
+      forma(pezzo2,'M0 0h210l18 -17H18Z','#ac8354','#8d7444');
+      figura(pezzo2,'pianta','translate(20 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(50 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(80 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(110 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(140 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(170 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(200 -6) scale(0.62 0.62)');
+    pezzo2=el('g',{transform:'translate(22 -22)'},pezzo1);
+      forma(pezzo2,'M0 0h210l18 -17H18Z','#ac8354','#8d7444');
+      figura(pezzo2,'pianta','translate(20 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(50 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(80 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(110 -6) scale(0.7 0.7)');
+      figura(pezzo2,'pianta','translate(140 -6) scale(0.78 0.78)');
+      figura(pezzo2,'pianta','translate(170 -6) scale(0.62 0.62)');
+      figura(pezzo2,'pianta','translate(200 -6) scale(0.7 0.7)');
+  var richiami9=[
+    [28,58,'start','M28 71H181L276 134',276,134],
+    [877,68,'end','M877 80H803L532 271',532,271],
+    [12,339,'start','M14 353H54L65 420',65,420],
+    [882,263,'end','M880 276H807L754 369',754,369],
+    [26,641,'start','M26 603L42 559L197 445',197,445],
+    [859,609,'end','M861 566H783L736 503',736,503],
+  ];
+  /* Peresso p. 148. Il vano resta nel quadro con la riserva sulla data, fuori dal confronto del IX secolo. */
+  function capanna(p){
+    var vano=gruppo(p,'translate(640 515)');
+    forma(vano,'M0 0h138l65 -41H65Z','#ab7748');
+    forma(vano,'M0 0l65 -41H203L138 0Z','none','#7e4f32',3);
+    forma(vano,'M2 4l65 -41H194L136 4Z','none','#fff1d2',6);
+    figura(vano,'fuoco','translate(77 -14) scale(0.6 0.6)');
+  }
+  var tavole=[], luci=[], tempo=0, attuale=-1, campione=-1;
+  Q.forEach(function(q,i){
+    tavole[i]=el('g',{'data-quadro':i+1},campo);tavole[i].style.display='none';
+    luci[i]=[];
+    S.battute.push({t:tempo,anno:q.epoca,testo:q.corpo});
+    tempo+=q.durata*1000;
+  });
+  S.dura=tempo;
+  function evidenzia(i,p,d){
+    luci[i].push(forma(p,d,'#ffde82','#ffca62',6,0));
+  }
+  function spaccato(i,id,richiami){
+    var p=tavole[i];
+    figura(p,id,'translate(0 0)');
+    if(i===8)capanna(p);
+    if(richiami)richiami.forEach(function(r,j){richiamo(p,Q[i].nomi[j],r[0],r[1],r[2],r[3],r[4],r[5]);});
+    return p;
+  }
+  /* I conteggi finali dei cataloghi sono distinti dalle somme delle regioni. */
+  Q[0].nomi.forEach(function(t,i){
+    var p=gruppo(tavole[0],'translate(450 '+(i?476:179)+')'), parti=t.split(' ');
+    forma(p,'M-330 -125H330V125H-330Z','#eadab8',oro,2,.48);
+    forma(p,'M-312 -85V-108H-265M265 -108H312V-85M-312 85V108H-265M265 108H312V85','none',oro,4);
+    scritta(p,0,-16,parti[0],118,'middle','numero');
+    scritta(p,0,91,parti[1],56,'middle','latino');
+    evidenzia(0,p,'M-170 101H170');
+  });
+  var p=spaccato(1,'insula',richiami2);
+  evidenzia(1,p,'M201 443H441V571H201Z');
+  evidenzia(1,p,'M205 348H436V413H205Z');
+  evidenzia(1,p,'M205 109H436V320H205Z');
+  /* La soffitta nella satira. */
+  p=spaccato(2,'insula');
+  forma(p,'M178 221H599L696 167V361H849V379H821V463L605 588H178Z','#3e271f','none',1,.41);
+  forma(p,'M201 102H443V205H201Z','none','#ffda7e',6);
+  var colomba=el('g',{id:'ig-ab-colomba'},D);
+  forma(colomba,'M0 0L-21 -10L-7 -12Q6 -29 14 -22Q12 -41 26 -36Q32 -32 28 -19Q25 4 0 0Z','#f5eee2','#745544',2);
+  forma(colomba,'M2 -6L-13 -13Q8 -26 18 -14Z','#b3ac9d');
+  forma(colomba,'M29 -31L37 -28L29 -26M4 0V6M15 -1V6','none','#954626',3);
+  el('circle',{cx:23,cy:-30,r:2.5,fill:'#51352c'},colomba);
+  figura(p,'colomba','translate(494 62)');figura(p,'colomba','translate(562 59) scale(-.86 .86)');
+  richiamo(p,Q[2].nomi[0],876,106,'end','M873 119H741L535 70',535,70);
+  evidenzia(2,p,'M205 106H440V201H205Z');
+  /* Rapporto 70 a 60 su una stessa linea di terra, senza misurare un edificio. */
+  p=tavole[3];
+  forma(p,'M55 591H845M92 606H808','none','#a58259',3);
+  [490,420].forEach(function(h,i){
+    var x=i?657:246, y=590-h, c=i?verde:vino;
+    forma(p,'M'+(x-58)+' '+y+'h116v'+h+'h-116Z','url(#ig-ab-laterizio)');
+    forma(p,'M'+(x-58)+' '+y+'h116v'+h+'h-116Z',c,c,3,.82);
+    forma(p,'M'+(x-58)+' '+y+'l22 -13h115l-21 13Z','#e7c491','#7e5139',2);
+    forma(p,'M'+(x+58)+' '+y+'l21 -13v'+h+'l-21 13Z','#724e3a');
+    var segni='';
+    for(var j=0;j<=h;j+=70)segni+='M'+(x-112)+' '+(590-j)+'h35';
+    forma(p,segni+'M'+(x-95)+' '+y+'v'+h,'none',c,4);
+    scritta(p,x,y-36,Q[3].nomi[i],corpo+2);
+    evidenzia(3,p,'M'+(x-58)+' '+y+'h116v'+h+'h-116Z');
+  });
+  figura(p,'persona','translate(454 589) scale(.56)',verde);
+  /* Fumo alla base delle scale. Il punto d’innesco non è noto. */
+  p=spaccato(4,'insula');
+  forma(p,'M206 335L212 314L200 300L216 280L211 268L232 241M202 299L184 295','none','#432822',6);
+  forma(p,'M99 593L188 336H202L117 593Z','#875734','#5f3b26',3);
+  forma(p,'M107 590L193 341M86 594H136','none','#c99c5c',5);
+  forma(p,'M521 549Q452 485 500 437C560 392 454 368 500 319S611 242 528 197Q451 165 490 108L563 104Q639 157 625 240T571 385Q656 449 559 548Z','#54443e','none',1,.77);
+  forma(p,'M513 501Q541 453 515 428T545 338Q576 304 542 268T566 173Q607 193 580 245T589 340Q621 402 513 501Z','#c6b497','none',1,.66);
+  figura(p,'fuoco','translate(517 564) scale(2.35)');
+  richiamo(p,Q[4].nomi[0],24,468,'start','M24 480H94L139 491',139,491);
+  richiamo(p,Q[4].nomi[1],22,236,'start','M22 248H125L209 282',209,282);
+  evidenzia(4,p,'M479 565L500 473L553 565Z');
+  /* Un solo disegno in pianta. Le proporzioni e i dettagli sono esemplificativi, A79–85. */
+  var pianta=el('g',{id:'ig-ab-domus'},D), muro='#8d4734', ombra='#673725';
+  forma(pianta,'M202 53H706V619H202Z','#ac8863','none',1,.35);
+  forma(pianta,'M193 43H695V607H193Z','#d4ad7e',ombra,9);
+  forma(pianta,'M202 51H686V598H202Z','url(#ig-ab-suolo)');
+  forma(pianta,'M209 58H679V247H209ZM281 338H608V496H281Z','#f1d8ae','#b4865e',4);
+  forma(pianta,'M251 91H637V215H251Z','#a7a969','#65805b',4);
+  forma(pianta,'M257 152H632M444 94V212','none','#e1bf8a',18);
+  [284,341,398,490,547,604].forEach(function(x){
+    [135,200].forEach(function(y){figura(pianta,'pianta','translate('+x+' '+y+') scale(1.33)');});
+  });
+  var colonna=el('g',{id:'ig-ab-colonna'},D);
+  forma(colonna,'M-11 -11H11V11H-11Z','#b49767');
+  el('circle',{cx:0,cy:-2,r:9,fill:avorio,stroke:'#916845','stroke-width':2},colonna);
+  for(var x=234;x<=654;x+=60){
+    figura(pianta,'colonna','translate('+x+' 75)');figura(pianta,'colonna','translate('+x+' 232)');
+  }
+  [126,181].forEach(function(y){
+    figura(pianta,'colonna','translate(234 '+y+')');figura(pianta,'colonna','translate(654 '+y+')');
+  });
+  forma(pianta,'M385 255H503V332H385Z','#b36549');
+  forma(pianta,'M397 264H491V323H397Z','none','#f8cb82',4);
+  forma(pianta,'M376 379H512V456H376Z','#efe2c7','#997659',4);
+  forma(pianta,'M388 390H500V445H388Z','#488186');
+  forma(pianta,'M399 412q10 -8 20 0t20 0t20 0t20 0M415 427q10 -8 20 0t20 0t20 0','none','#b7d2c4',4);
+  forma(pianta,'M403 497H485V606H403Z','#ead2a4');
+  var trame='M193 251H414M474 251H695M382 251V334H420M468 334H506V251M193 333H257M284 333H344M545 333H604M631 333H695M279 333V379M279 408V461M279 489V603M610 333V379M610 408V461M610 489V603M193 425H279M610 425H695M193 501H416M472 501H695M401 501V607M487 501V607M191 606H219M258 606H321M369 606H403M485 606H520M568 606H631M670 606H697';
+  forma(pianta,'M197 606V47H691V606'+trame,'none',ombra,13);
+  forma(pianta,'M197 606V47H691V606'+trame,'none',muro,8);
+  forma(pianta,'M203 605H401M487 605H687','none','#efcf95',6);
+  forma(pianta,'M176 625H713M207 640H680','none','#bda181',3);
+  p=spaccato(5,'domus');
+  var n=Q[5].nomi;
+  richiamo(p,n[0],866,568,'end','M866 581H729L445 554',445,554);
+  richiamo(p,n[1],15,555,'start','M16 567H146L315 543',315,543);
+  richiamo(p,n[2],20,383,'start','M20 394H120L330 377',330,377);
+  richiamo(p,n[3],870,417,'end','M870 429H732L469 413',469,413);
+  richiamo(p,n[4],18,259,'start','M18 271H143L447 292',447,292);
+  richiamo(p,n[5],883,134,'end','M882 145H735L551 130',551,130);
+  evidenzia(5,p,'M405 503H483V600H405Z');
+  evidenzia(5,p,'M375 378H513V456H375Z');
+  evidenzia(5,p,'M253 93H635V213H253Z');
+  /* Fontana e terme nei medaglioni, fuori dalla pianta. */
+  p=tavole[6];
+  figura(p,'domus','translate(0 0)');
+  [97,797].forEach(function(x,i){
+    var m=gruppo(p,'translate('+x+' 314) scale(.77)');
+    el('circle',{r:108,fill:'#f9edce',stroke:oro,'stroke-width':4},m);
+    el('circle',{r:98,fill:'#d9c196',stroke:'#9d784f','stroke-width':2},m);
+    if(!i){
+      el('ellipse',{cx:0,cy:34,rx:75,ry:30,fill:'#579698',stroke:avorio,'stroke-width':9},m);
+      forma(m,'M-25 36L-12 21V-17H12V21L25 36Z',avorio,'#86644c',3);
+      forma(m,'M-48 -27Q0 24 48 -27Z',avorio,'#86644c',3);
+      forma(m,'M0 -25Q-26 -97 -43 -43M0 -26Q31 -99 42 -43M-36 -23V31M37 -23V30','none',verde,6);
+    }else{
+      forma(m,'M-69 45V-34H-36A37 37 0 0 1 36 -34H69V45Z','#e2a76e',muro,8);
+      forma(m,'M-47 30V-12H-19A19 19 0 0 1 19 -12H47V30Z','#4a8f92',avorio,7);
+      forma(m,'M-33 43V58H33V43M-33 50H33','none',muro,5);
+    }
+    scritta(p,x,443,Q[6].nomi[i],corpo+6);
+    evidenzia(6,m,'M-98 0a98 98 0 1 0 196 0a98 98 0 1 0 -196 0');
+  });
+  p=spaccato(7,'domus');
+  forma(p,'M193 43H695V607H193ZM257 57V241H679V57ZM509 244V335H679V244Z','#362622','none',1,.58);
+  forma(p,'M503 253H684V328H503Z','#eab16d',oro,4);
+  forma(p,'M516 328V259H674V328','none','#795536',6);
+  forma(p,'M537 260V297M575 260V297M614 260V297M653 260V297M516 291H674','none','#99673e',5);
+  forma(p,'M255 49V249H502V334H687','none','#fff2c6',22);
+  forma(p,'M255 49V249H502V334H687','none',vino,13);
+  richiamo(p,Q[7].nomi[0],14,292,'start','M17 304H150L324 249',324,249);
+  richiamo(p,Q[7].nomi[1],880,111,'end','M878 124H736L474 165',474,165);
+  var due8=Q[7].nomi[2].split(' a ');      // su due righe: su una sola la scritta finiva sul muro in ombra (22 dicembre 2026, sessione principale)
+  scritta(p,869,400,due8[0],corpo,'end'); richiamo(p,'a '+due8[1],869,430,'end','M869 443H746L613 303',613,303);
+  evidenzia(7,p,'M504 252H685V325H504Z');
+  p=spaccato(8,'nerva',richiami9);
+  evidenzia(8,p,'M165 422H311V484H165Z');
+  evidenzia(8,p,'M240 225H597V321H240Z');
+  /* Confronto finale a scale diverse. */
+  p=tavole[9];
+  var stretto=W<520&&H>W*.74;
+  if(stretto){
+    figura(p,'insula','translate(-28 120) scale(.55)');
+    figura(p,'domus','translate(464 -8) scale(.43)');
+    figura(p,'nerva','translate(434 288) scale(.53)');
+    scritta(p,220,545,Q[9].nomi[0],corpo);
+    scritta(p,660,299,Q[9].nomi[1],corpo);
+    scritta(p,662,642,Q[9].nomi[2],corpo);
+  }else{
+    figura(p,'insula','translate(-12 175) scale(.37)');
+    figura(p,'domus','translate(243 159) scale(.423)');
+    figura(p,'nerva','translate(545 186) scale(.395)');
+    scritta(p,154,491,Q[9].nomi[0],corpo);
+    scritta(p,432,491,Q[9].nomi[1],corpo);
+    scritta(p,717,491,Q[9].nomi[2],corpo);
+  }
+  var titolo=scritta(svg,W/2,testa*.72,'',Math.min(33,W/18.5),'middle','titolo');
+  var sotto=scritta(svg,W/2,H-piede*.29,'',Math.min(21,W/23),'middle','nota');
+  var nota=S.fuori('ig-ab-postilla'), lato=nota.parentNode, fonte=lato.querySelector('.ig-fonte');
+  if(!TEL&&W>600)lato.insertBefore(nota,lato.querySelector('.ig-comandi'));
+  if(POCO){nota.hidden=true;fonte.hidden=true;}
+  S.passo=function(t){
+    var i=0;
+    while(i+1<Q.length&&t>=S.battute[i+1].t)i++;
+    var q=Q[i];
+    if(attuale!==i){
+      if(attuale>=0)tavole[attuale].style.display='none';
+      tavole[i].style.display='';attuale=i;campione=-1;
+      titolo.textContent=q.titolo;
+      sotto.textContent=q.schema||(i===0?(POCO?q.epoca:''):ABITARE.schema);
+      nota.textContent=q.nota;
+      fonte.lastChild.nodeValue=q.fonte||ABITARE.fonte;
+      svg.setAttribute('aria-label',[q.epoca,q.titolo,q.nomi.join(', '),q.nota].join('. '));
+    }
+    var accenti=luci[i], dt=t-S.battute[i].t;
+    if(POCO||!accenti.length||campione===dt||campione>=accenti.length*1700&&dt>=accenti.length*1700)return;
+    campione=dt;
+    accenti.forEach(function(l,j){
+      var v=clamp((dt-j*1700)/1700,0,1), op=v===0||v===1?'0':(.32*Math.sin(Math.PI*v)).toFixed(3);
+      if(l._luce!==op){l.setAttribute('opacity',op);l._luce=op;}
+    });
+  };
+  /* Nell’elenco fermo ogni titolo richiama lo stesso disegno senza avviare il tempo. */
+  S.fermo=function(colonna){
+    var voci=colonna.querySelectorAll('.ig-elenco>li');
+    Q.forEach(function(q,i){
+      var li=voci[i], b=h('button','ig-ab-voce',q.titolo);
+      b.type='button';li.insertBefore(b,li.querySelector('b').nextSibling);
+      b.addEventListener('click',function(){
+        var tacca=colonna.querySelectorAll('.ig-tacca')[i];
+        if(tacca)tacca.click();
+        colonna.scrollTop+=li.getBoundingClientRect().top-colonna.getBoundingClientRect().top-6;
+      });
+      if(!i)h('span',null,' '+q.nomi.join(' · '),li);
+      h('span','ig-ab-riserva',q.nota,li);
+      h('span','ig-ab-fonte',q.fonte||ABITARE.fonte,li);
+    });
+    return document.createDocumentFragment();
+  };
+}
+
 var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno===590 || t.anno===852&&t.intermezzo || t.anno===546&&!t.intermezzo; }},      // 18 dicembre 2026 (l'utente: «Non le vedo sinceramente»): non più solo in fondo all'intermezzo «La città», anche nelle tappe del 546 e del 590
   moneta:{d:MONETA, disegna:disegnaMoneta, tappe:function(t){ return t.anno===284&&t.intermezzo || t.anno===301&&!t.intermezzo; }},      // solo nell'intermezzo «La moneta» (23 novembre 2026, l'utente: «toglila dalla tappa del 274»)
   navi:{d:NAVI, disegna:disegnaNavi, tappe:function(t){ return t.anno===395&&t.intermezzo || t.anno===711&&!t.intermezzo; }},
@@ -7345,7 +8126,8 @@ INFO.goti={d:GOTI,disegna:disegnaGoti,tappe:function(t){return !t.intermezzo&&[3
   da:function(t){return t&&!t.intermezzo?({418:'418 o 419',493:'493',526:'526',552:'552'})[t.anno]||null:null;}};      // TAPPE 418, 493, 526, 552
 INFO.colosseo={d:COLOSSEO,disegna:disegnaColosseo,tappe:function(t){return !t.intermezzo&&[235,357,493].indexOf(t.anno)>=0;},      // TAPPE 235, 357 e 493
   da:function(t){return t&&!t.intermezzo?({357:COLOSSEO.quadri[4][0],493:COLOSSEO.quadri[7][0]})[t.anno]||null:null;}};      // TAPPE 357 e 493
-var ORDINE=['sanpietro','colosseo','cielo','valeriano','mura','moneta','milvio','cristianesimo','adrianopoli','goti','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
+INFO.abitare={d:ABITARE,disegna:disegnaAbitare,tappe:function(t){return !t.intermezzo&&t.anno===235;}};      // TAPPE 235
+var ORDINE=['sanpietro','colosseo','abitare','cielo','valeriano','mura','moneta','milvio','cristianesimo','adrianopoli','goti','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
 var ICO={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>',
   prima:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.5v11l-8.5-5.5z" fill="currentColor"/></svg>',
@@ -7371,6 +8153,7 @@ var GLIFI={ valeriano:'<path d="M7 12l2.2-5 2.6 3 2.2-4 2.2 4 2.6-3 2.2 5z"/><re
   barbari:'<path d="M3 7c3 1 4 4 3 7s0 6 3 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M9 10h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 10l-5-3.4v6.8z"/><path d="M9 16h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 16l-5-3.4v6.8z"/><path d="M9 22h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M25 22l-5-3.4v6.8z"/>',
   acquedotti:'<path d="M2 9h24v3H2z"/><path d="M4 12v11h3v-5a3 3 0 0 1 6 0v5h2v-5a3 3 0 0 1 6 0v5h3V12z" opacity=".8"/><path d="M2 7.2h24" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>',
   governo:'<path d="M4 8l6-3 8 3 6-3v15l-6 3-8-3-6 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v15M18 8v15" stroke="currentColor" stroke-width="1.2" opacity=".6"/>' };
+GLIFI.abitare='<path fill="none" stroke="currentColor" stroke-width="1.7" d="M1 10L14 3L27 10M4 9V25H24V9M4 16H24M9 10V13M14 10V13M19 10V13M9 25V20H14V25M19 19V22"/>';
 GLIFI.colosseo='<path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 21V10L26 4V21Q14 26 2 21ZM2 14L26 10M2 18L26 16M8 9V22M14 7V23M20 6V22"/>';
 GLIFI.goti='<path d="M14 1l6 6-6 6-6-6zM7 8l6 6-6 6-6-6zM21 8l6 6-6 6-6-6zM14 15l6 6-6 6-6-6z"/>';
 GLIFI.mura='<path fill="currentColor" fill-rule="evenodd" d="M2 5h4v3h3V5h4v3h3V5h4v3h3V5h3v19h-9v-7a3 3 0 0 0-6 0v7H2Z"/>';
