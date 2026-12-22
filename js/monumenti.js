@@ -1853,6 +1853,43 @@ function vaniVerso(B,prof,cx,cz,y,h,quota,quadra){
   for(var i=0;i<prof.length-1;i++){ var a=prof[i], b=prof[i+1], mx=(a[0]+b[0])/2, mz=(a[1]+b[1])/2, dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz), nx=cx-mx, nz=cz-mz, m=Math.hypot(nx,nz)||1;
     B.vano(mx+nx/m*.07,y,mz+nz/m*.07,dx/L,dz/L,L*(quota||.5),h,quadra); }
 }
+/* MURI DI MATTONE CON APERTURE VERE (22 dicembre 2026; fascicolo src/testi/dossier/monumenti-vicino.md, §2). Dalle fotografie guardate dei Mercati di Traiano: finestre ad arco con la ghiera
+   di mattoni messi a raggio, più chiari e giallastri del muro, spessa circa un quarto della luce; finestre e porte dritte con la piattabanda di mattoni in piedi; spalle e fondo in ombra.
+   a, b: i due capi della campata; C: il punto verso cui guarda; o: w mezza luce, s soglia, i imposta (o cima, se dritta), arco, e spessore della ghiera, d profondità, muro, fondo. */
+var GHIERE=[RM.col(0xcbb08a),RM.col(0xc4a47f),RM.col(0xd3bb97),RM.col(0xbd9f7e)];
+function telaio(a,b,C){ var L=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L, nx=-uz, nz=ux, q=(C[0]-a[0])*nx+(C[1]-a[1])*nz<0?-1:1; nx*=q; nz*=q;
+  return {L:L, ux:ux, uz:uz, ang:Math.atan2(-uz,ux), P:function(u,y,w){ return [a[0]+ux*u+nx*(w||0),y,a[1]+uz*u+nz*(w||0)]; }, D:function(u,y,w){ return [ux*u+nx*w,y,uz*u+nz*w]; } }; }
+function facciaV(B,p,q,r,s,c,d){ var a=[q[0]-p[0],q[1]-p[1],q[2]-p[2]], b=[r[0]-p[0],r[1]-p[1],r[2]-p[2]]; return (a[1]*b[2]-a[2]*b[1])*d[0]+(a[2]*b[0]-a[0]*b[2])*d[1]+(a[0]*b[1]-a[1]*b[0])*d[2]<0?B.quad(p,s,r,q,c):B.quad(p,q,r,s,c); }
+function campataM(B,a,b,C,y0,y1,o){ var T=telaio(a,b,C), P=T.P, D=T.D, L=T.L, m=L/2, w=o.w, s=o.s, i=o.i, e=o.e||.04, d=o.d||.12, c=o.muro||P0M(), fo=o.fondo||P1M(), av=D(0,0,1), N=o.arco?8:1, k, lt0=B.lt;
+  var f=function(u0,v0,u1,v1,col,q){ if(u1-u0>1e-4&&v1-v0>1e-4) facciaV(B,P(u0,v0,q||0),P(u1,v0,q||0),P(u1,v1,q||0),P(u0,v1,q||0),col,av); };
+  var g=o.arco?w+e:w+Math.min(.02,e*.5), A=function(r,t){ return [m-Math.cos(t)*r,i+Math.sin(t)*r]; }, giu=D(0,-1,0);
+  f(0,y0,m-w,i,c); f(m+w,y0,L,i,c); f(0,i,m-g,y1,c); f(m+g,i,L,y1,c); f(m-w,y0,m+w,s,c);      // spalle, sotto la soglia
+  if(o.arco){ for(k=0;k<N;k++){ var p0=A(w,PI*k/N), p1=A(w,PI*(k+1)/N), q0=A(g,PI*k/N), q1=A(g,PI*(k+1)/N);
+      B.lt=.48; facciaV(B,P(p0[0],p0[1]),P(p1[0],p1[1]),P(q1[0],q1[1]),P(q0[0],q0[1]),GHIERE[(k*7+3)%4],av); B.lt=lt0;
+      facciaV(B,P(q0[0],q0[1]),P(q1[0],q1[1]),P(q1[0],y1),P(q0[0],y1),c,av);
+      facciaV(B,P(p0[0],p0[1]),P(p1[0],p1[1]),P(p1[0],p1[1],-d),P(p0[0],p0[1],-d),c,D(m-(p0[0]+p1[0])/2,i-(p0[1]+p1[1])/2,0)); } }
+  else { var K=5; B.lt=.48; for(k=0;k<K;k++) f(m-g+2*g*k/K,i,m-g+2*g*(k+1)/K,i+e,GHIERE[(k*3+1)%4]); B.lt=lt0; f(m-g,i+e,m+g,y1,c); facciaV(B,P(m-w,i),P(m+w,i),P(m+w,i,-d),P(m-w,i,-d),c,giu); }
+  facciaV(B,P(m-w,s),P(m-w,i),P(m-w,i,-d),P(m-w,s,-d),c,D(1,0,0)); facciaV(B,P(m+w,s),P(m+w,i),P(m+w,i,-d),P(m+w,s,-d),c,D(-1,0,0)); facciaV(B,P(m-w,s),P(m+w,s),P(m+w,s,-d),P(m-w,s,-d),c,D(0,1,0));
+  var cV=P(m,s,-d), dN=D(0,0,1), sV=(-T.uz*dN[0]+T.ux*dN[2])<0?-1:1; B.vano(cV[0],cV[1],cV[2],T.ux*sV,T.uz*sV,2*w,o.arco?i+w-s:i-s,!o.arco); return T; }
+function P0M(){ return P.mattone; }
+function P1M(){ return P.ombra; }
+function listaM(B,T,pt,sp,agg,c){      // una cornice che segue i punti [u, y], spessa sp e sporgente agg
+  for(var k=0;k<pt.length-1;k++){ var p=pt[k], q=pt[k+1], P=T.P; facciaV(B,P(p[0],p[1],agg),P(q[0],q[1],agg),P(q[0],q[1]+sp,agg),P(p[0],p[1]+sp,agg),c,T.D(0,0,1));
+    facciaV(B,P(p[0],p[1]+sp,0),P(q[0],q[1]+sp,0),P(q[0],q[1]+sp,agg),P(p[0],p[1]+sp,agg),c,[0,1,0]); facciaV(B,P(p[0],p[1],0),P(q[0],q[1],0),P(q[0],q[1],agg),P(p[0],p[1],agg),c,[0,-1,0]); } }
+/* L'emiciclo dei Mercati di Traiano, da vicino. Undici botteghe al piano del Foro (sito del museo), porta con stipiti di travertino e finestrino quadrato sopra; al secondo piano finestre ad arco fra
+   lesene di mattone coi dadi di travertino al piede e in cima, trabeazione e frontoni ora a triangolo ora ad arco, una campata sì e una no (fotografia MER4 guardata; sito del museo); in alto finestre
+   dritte con la piattabanda (MER3). SCHEMA, detto in scheda: due finestre per bottega, tutte le altezze, le larghezze. */
+function emicicloMercati(B){ var O=[0,0], n=22, arco=function(r,k){ return RM.ellisse(r,r,k||n,-PI/2,PI/2); }, f=arco(2.95), f1=arco(2.95,11), t=arco(3.3), k, T, TR=P.travertino, G=GHIERE[0], b=function(T,w,h,d,u,y,q,c){ var p=T.P(u,y,q); B.scatola(w,h,d,p[0],y,p[2],c,T.ang); };
+  for(k=0;k<f1.length-1;k++){ T=campataM(B,f1[k],f1[k+1],O,0,.475,{w:.16,s:.1,i:.42,e:.045,d:.1}); campataM(B,f1[k],f1[k+1],O,.475,.62,{w:.05,s:.49,i:.57,e:.03,d:.08}); var m=T.L/2;
+    [-1,1].forEach(function(q){ b(T,.035,.285,.05,m+q*.1425,.1,-.01,TR); }); b(T,.32,.035,.05,m,.385,-.01,TR); b(T,.32,.012,.06,m,.095,0,TR); }
+  for(k=0;k<n;k++){ T=campataM(B,f[k],f[k+1],O,.7,1.3,{w:.098,s:.82,i:1,e:.045,d:.1,arco:true}); var L=T.L, y=1.165;
+    b(T,.05,.33,.03,0,.8,.004,P.mattone); b(T,.066,.028,.044,0,.795,.006,TR); b(T,.07,.034,.05,0,1.105,.006,TR); if(k===n-1){ b(T,.05,.33,.03,L,.8,.004,P.mattone); b(T,.07,.034,.05,L,1.105,.006,TR); }
+    listaM(B,T,[[0,1.142],[L,1.142]],.022,.018,G);
+    if(k%2){ var pt=[], j; if(k%4===1) pt=[[0,y],[L/2,y+.075],[L,y]]; else for(j=0;j<=8;j++) pt.push([L*j/8,y+.075*Math.sin(PI*j/8)]); listaM(B,T,pt,.016,.024,G); } else { listaM(B,T,k%4===0?[[0,y+.055],[L*.42,y]]:[[L*.58,y],[L,y+.055]],.016,.02,G); }
+    campataM(B,t[k],t[k+1],O,1.3,1.95,{w:.085,s:1.45,i:1.76,e:.045,d:.09}); }
+  var a0=arco(2.9), a1=arco(2.915); B.striscia(a0,.62,a0,.7,TR,false).striscia(a0,.7,f,.7,TR,false).striscia(f,.62,a0,.62,TR,false);
+  B.striscia(a1,1.27,a1,1.31,TR,false).striscia(a1,1.31,f,1.31,TR,false).striscia(f,1.27,a1,1.27,TR,false).striscia(f,1.3,t,1.3,P.selce,false); }
+
 /* un profilo chiuso ripreso a passo costante (per le arcate) */
 function ricampiona(prof,passo){
   var o=[], i, n=prof.length, tot=0, L=[];
@@ -2249,6 +2286,56 @@ function statuina(B,x,y,z,ry,n){ var v=n%4, g=STATUINE[v];
     for(k=0;k<np;k++){ var om=.82+.18*Math.min(1,Math.max(0,(P0[k*3+1]-.03)/.15)); C0[k*3]=c.r*om; C0[k*3+1]=c.g*om; C0[k*3+2]=c.b*om; }
     g=STATUINE[v]=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P0,3)); g.setAttribute('normal',new THREE.BufferAttribute(N0,3)); g.setAttribute('color',new THREE.BufferAttribute(C0,3)); }
   return B.dentro(x,y,z,ry+(n%5-2)*.09,function(B){ B.scatola(.075,.03,.065,0,0,0,P.marmo); B.geo(g.clone(),P.statua); }); }
+/* I Rostri (22 dicembre 2026; l'utente: «Nei rostri non dovrebbero esserci delle cose che ricordano le navi nemiche?»; fascicolo src/testi/dossier/rostri.md). Verduchi, «Rostra Augusti» e «Rostra
+   Diocletiani», LTUR IV pp. 214-218: tribuna di 23 x 13 m alta 3,70, accesso solo dalla scalinata curva di dietro; fronte e lati a liste verticali di africano fra specchiature di portasanta, zoccolo
+   e cornice di marmo bianco. I fori per i rostri stanno su due file sfalsate (fotografie guardate; circa venti per fila: Hare di seconda mano ed Henning 1996). Forma dello sperone: Acqualadroni e
+   Messina, III-I secolo avanti Cristo, guardati: montante al centro e tre pinne che si allargano. SCHEMA, detto in scheda: altezza delle file, balaustra a grata, altezza e statue delle colonne. */
+/* Colonna corinzia isolata, da vicino (22 dicembre 2026): plinto, due tori con la gola, fusto liscio con l'entasi, capitello a campana con due giri di otto foglie e abaco con le volute agli angoli.
+   Proporzioni di Vitruvio (base alta mezzo diametro, III 5; capitello alto un diametro più l'abaco, IV 1, 11); circa 800 triangoli, sui telefoni meno lati. */
+function colonnaCorinzia(B,x,y,z,h,r,fusto){ var L=RM.telDef?8:14, hb=r, ha=2.25*r, hf=h-hb-ha, V=function(q){ return q.map(function(e){ return new THREE.Vector2(e[0],e[1]); }); }, lat=function(q,y0,c){ B.geo(new THREE.LatheGeometry(V(q),L).translate(x,y0,z),c); };
+  B.scatola(r*2.7,hb*.32,r*2.7,x,y,z,P.marmo); lat([[r*1.33,0],[r*1.36,hb*.12],[r*1.3,hb*.25],[r*1.12,hb*.3],[r*1.1,hb*.42],[r*1.2,hb*.48],[r*1.18,hb*.6],[r*1.02,hb*.68]],y+hb*.32,P.marmo);
+  lat([[r,0],[r*.985,hf*.35],[r*.94,hf*.68],[r*.86,hf*.985],[r*.93,hf*.99],[r*.93,hf]],y+hb,fusto); var y1=y+h-ha, rc=r*.84, g=[], n=[], k, q;
+  lat([[rc,0],[rc*1.02,ha*.5],[rc*1.18,ha*.74],[rc*1.42,ha*.86]],y1,P.marmo);
+  var tr=function(a,b,c){ var u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]], m=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]], l=Math.hypot(m[0],m[1],m[2])||1; g.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]); for(var i=0;i<3;i++) n.push(m[0]/l,m[1]/l,m[2]/l); };
+  var foglia=function(a,y0,hh,rr,sp,w){ var c=Math.cos(a), s=Math.sin(a), P0=[[rr,0,w],[rr*1.1,hh*.55,w*1.12],[rr*1.1+sp*.55,hh*.92,w*.86],[rr*1.1+sp,hh*.93,w*.5],[rr*1.1+sp*.9,hh*.76,w*.3]], T=P0.map(function(e){ return [-1,0,1].map(function(m){ var d=e[0]+(m?0:r*.05); return [c*d-s*e[2]*m,y0+e[1],s*d+c*e[2]*m]; }); });
+    for(var i=0;i<4;i++) for(var m=0;m<2;m++){ tr(T[i][m],T[i+1][m],T[i+1][m+1]); tr(T[i][m],T[i+1][m+1],T[i][m+1]); } tr(T[4][0],T[2][0],T[4][2]); tr(T[2][0],T[2][2],T[4][2]); };
+  for(k=0;k<8;k++){ foglia(k*PI/4,y1,ha*.4,rc*.98,r*.3,r*.3); foglia((k+.5)*PI/4,y1,ha*.68,rc,r*.34,r*.27); }
+  for(k=0;k<4;k++) foglia((k+.5)*PI/2,y1+ha*.4,ha*.5,rc*1.02,r*.62,r*.13);      // le volute agli angoli
+  q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(g),3)); q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n),3)); B.geo(q.translate(x,0,z),P.marmo);
+  B.scatola(r*2.45,ha*.13,r*2.45,x,y1+ha*.87,z,P.marmo); return B; }
+var ROSTRO=null, ROSATO_R=RM.col(0xb9a292), AFRICANO=RM.col(0x5d4a49), GRANITO_R=RM.col(0xb39a8f), BRONZO_R=RM.col(0x625741);
+function rostro(B,x,y,z,ry){      // sporge verso +x di 72 cm, largo 46, alto 62; circa 80 triangoli
+  if(!ROSTRO){ var p=[], n=[], c=[], u=new THREE.Vector3(), v=new THREE.Vector3(), w=new THREE.Vector3(), i;
+    var t3=function(a,b,d,lu){ u.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]); v.set(d[0]-a[0],d[1]-a[1],d[2]-a[2]); w.crossVectors(u,v).normalize(); [a,b,d].forEach(function(q){ p.push(q[0]*.1,q[1]*.1,q[2]*.1); n.push(w.x,w.y,w.z); c.push(BRONZO_R.r*lu,BRONZO_R.g*lu,BRONZO_R.b*lu); }); };
+    var prisma=function(P,s0,s1,asse,lu){ var k=P.length, q0=P.map(function(e){ return asse?[e[0],s0,e[1]]:[e[0],e[1],s0]; }), q1=P.map(function(e){ return asse?[e[0],s1,e[1]]:[e[0],e[1],s1]; });
+      for(i=1;i<k-1;i++){ if(asse){ t3(q1[0],q1[i+1],q1[i],lu); t3(q0[0],q0[i],q0[i+1],lu); } else { t3(q1[0],q1[i],q1[i+1],lu); t3(q0[0],q0[i+1],q0[i],lu); } }
+      for(i=0;i<k;i++){ var j=(i+1)%k; if(asse){ t3(q0[i],q1[i],q1[j],lu); t3(q0[i],q1[j],q0[j],lu); } else { t3(q0[i],q0[j],q1[j],lu); t3(q0[i],q1[j],q1[i],lu); } } };
+    [-.13,0,.13].forEach(function(h,k){ prisma([[0,-.09],[.36,-.1],[.72,-.23],[.72,.23],[.36,.1],[0,.09]],h-.028,h+.028,true,k===1?.9:1.12); });      // le tre pinne
+    prisma([[0,-.2],[.4,-.17],[.66,-.05],[.66,.05],[.34,.2],[.14,.42],[0,.44]],-.05,.05,false,1);      // il montante, che sale contro il muro
+    ROSTRO=new THREE.BufferGeometry(); ROSTRO.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3)); ROSTRO.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n),3)); ROSTRO.setAttribute('color',new THREE.BufferAttribute(new Float32Array(c),3)); }
+  return B.dentro(x,y,z,ry||0,function(B){ B.geo(ROSTRO.clone(),P.statua); }); }
+function fileRostri(B,x,z0,z1,y0,n,ry,asseX){      // due file sfalsate: n sopra, n-1 sotto; lungo z a x fisso, o (asseX) lungo x a z fisso
+  for(var k=0;k<2*n-1;k++){ var t=z0+(z1-z0)*(k+1)/(2*n), y=y0+(k%2?.135:.25); if(asseX) rostro(B,t,y,x,ry); else rostro(B,x,y,t,ry); } }
+function transenna(B,x0,z0,x1,z1,y,quante){      // la balaustra a grata: pilastrini, corrimano, zoccolo e croci
+  var L=Math.hypot(x1-x0,z1-z0), a=-Math.atan2(z1-z0,x1-x0), H=.092, p=L/quante, d=Math.atan2(H-.026,p-.02), l=Math.hypot(H-.026,p-.02), k;
+  B.dentro(x0,y,z0,a,function(B){ B.scatola(L,.013,.022,L/2,0,0,P.marmo).scatola(L,.013,.026,L/2,H-.013,0,P.marmo);
+    for(k=0;k<=quante;k++) B.scatola(.024,H+.012,.03,k*p,0,0,P.marmo);
+    for(k=0;k<quante;k++) [1,-1].forEach(function(s){ B.geo(new THREE.BoxGeometry(l,.007,.008).rotateZ(s*d).translate((k+.5)*p,H/2,0),P.marmo); }); }); }
+function corpoTribuna(B,X,Z,H,nz,nx,lista){      // corpo di 2X per 2Z: portasanta, liste di africano, zoccolo e cornice bianchi
+  var k, t; B.scatola(2*X,H-.03,2*Z,0,0,0,ROSATO_R).scatola(2*X+.05,.045,2*Z+.05,0,0,0,P.marmo).scatola(2*X+.03,.03,2*Z+.03,0,H-.06,0,P.marmo).scatola(2*X+.07,.03,2*Z+.07,0,H-.03,0,P.marmo);
+  for(k=0;k<=nz;k++){ t=-Z+lista/2+(2*Z-lista)*k/nz; B.scatola(.012,H-.105,lista,X,.045,t,AFRICANO); }
+  var lt0=B.lt; B.lt=.43; B.scatola(2*X-.04,.004,2*Z-.04,0,H,0,P.marmo); B.lt=lt0;      // il piano a lastre di marmo
+  [1,-1].forEach(function(q){ for(k=0;k<=nx;k++){ t=-X+lista/2+(2*X-lista)*k/nx; B.scatola(lista,H-.105,.012,t,.045,q*Z,AFRICANO); } }); }
+function tribunaAugusto(B){ var X=.65, Z=1.15, H=.37, k, N=14, f=function(q){ return RM.ellisse(.44*q,.95,16,PI/2,PI*1.5); };
+  corpoTribuna(B,X,Z,H,20,11,.026);
+  [1,-1].forEach(function(q){ transenna(B,X-.012,q*(Z-.012),X-.012,q*.27,H,7); transenna(B,-X+.02,q*(Z-.012),X-.03,q*(Z-.012),H,9); });      // varco di 5 m al centro della fronte
+  for(k=0;k<N;k++){ var a=f(1-k/N).map(function(p){ return [p[0]-X,p[1]*(1-.35*k/N)]; }), b=f(1-(k+1)/N).map(function(p){ return [p[0]-X,p[1]*(1-.35*(k+1)/N)]; }), y=H*k/N, y1=H*(k+1)/N;
+    B.striscia(b,y1,a,y1,P.travertino,false).striscia(a,y1,a,y,P.travertino,false); } }      // la scalinata curva di dietro (l'emiciclo): forma e numero dei gradini sono schema
+function cinqueColonne(B,x,passo,y){ for(var k=-2;k<=2;k++){ var g=k===0, hp=g?.24:.19, h=g?.7:.62;
+    B.scatola(.15,.03,.15,x,y,k*passo,P.marmo).scatola(.12,hp-.05,.12,x,y+.03,k*passo,P.marmo).scatola(.14,.02,.14,x,y+hp-.02,k*passo,P.marmo);
+    colonnaCorinzia(B,x,y+hp,k*passo,h,.037,GRANITO_R); B.cilindro(.036,.025,x,y+hp+h,k*passo,P.marmo,.034,12); statuina(B,x,y+hp+h+.025,k*passo,PI/2,k+2); } }
+function bronziTribuna(B,X,Z,nz,nx){ fileRostri(B,X+.006,-Z,Z,0,nz,0); fileRostri(B,Z+.006,-X,X,0,nx,-PI/2,true); fileRostri(B,-Z-.006,-X,X,0,nx,PI/2,true); }
+
 function uomo(B,x,y,z,s,col,ry){ return B.dentro(x,y,z,ry||0,function(){      // 22 dicembre 2026 (notte): tunica lunga e torace a pelle, testa con naso e capelli, braccia con gomito (circa 330 triangoli; prima circa 150); stessa misura e stesso verso
   var u=s*.01;
   function R(l){ return l.map(function(q){ return [q[0]*u,q[1]*u,q[2]*u,q[3]*u,(q[4]==null?q[3]:q[4])*u]; }); }
@@ -4308,7 +4395,7 @@ var M=[
  }},
  {id:'giulia', nome:'Basilica Giulia', x:-4.6,z:6, ry:-.35, come:'fori', zone:[], fa:function(B){ basilicaGiulia(B); }},      // 6 dicembre 2026: portico a due piani, gallerie, navata alta (basilicaGiulia, più sopra)      // «101 metres long and 49 wide» (Platner e Ashby, Basilica Iulia)
  {id:'rostri', nome:'Rostri', ey:1, x:-5.5,z:-1, ry:-.44, come:'fori', zone:[], fa:function(B){      // la tribuna degli oratori sul lato ovest della piazza: fronte «about 24 metres in length and 3 high» (Platner e Ashby, Rostra Augusti)
-    B.scatola(1.3,.32,2.4,0,0,0,P.marmo).scatola(.12,.12,2.4,.6,.32,0,P.marmo).aperture(.66,1.1,.66,-1.1,6,.06,.2,.12,true);
+    tribunaAugusto(B);      // 22 dicembre 2026: prima una scatola liscia di 24 x 13 x 3,2 m
  }},
  {id:'tabularium', nome:'Tabularium', x:-14.5,z:-5.2, ry:-.35, come:'fori', zone:[], fa:function(B){      // l'alto basamento di tufo e, sopra, la galleria ad arcate: «eleven arches, 7.50 metres in height» (Platner e Ashby, Tabularium)
     B.dentro(0,0,0,PI/2,function(B){ B.scatola(7.4,1.1,2.4,0,0,0,P.tufo); arcato(B,7.2,1.9,2.2,0,1.1,0,P.tufo,2,11); });
@@ -4318,17 +4405,20 @@ var M=[
     Su OpenStreetMap (relazione 13353038) la facciata ha un raggio di 22 m e il corpo è profondo 7; qui il raggio è di 29,5 m, perché l'esedra del modello è più larga del vero.
     Dietro, più in alto sul pendio del Quirinale, gli isolati lungo la via Biberatica e, a nord, la Grande Aula: posizioni dal contorno di OpenStreetMap, forme e altezze schematiche. */
  {id:'mercatitraiano', nome:'Mercati di Traiano', etichetta:'Mercati di Traiano', /* 21 dicembre 2026 (giro dei Fori): girati di 1,82 gradi col foro di Traiano, attorno allo stesso perno; prima 3.1998, -31.3797, .672 */ x:3.226,z:-31.638, ry:.7038, come:'fori', zone:[], fa:function(B){
-    var arco=function(r,a,n){ return RM.ellisse(r,r,n||18,-a,a); }, f=arco(2.95,PI/2), t=arco(3.3,PI/2), o=arco(3.7,PI/2), cor=arco(2.9,PI/2), v=arco(3.7,PI*.36,12), u=arco(4.55,PI*.36,12);
+    var arco=function(r,a,n){ return RM.ellisse(r,r,n||18,-a,a); }, nM=RM.telDef||RM.piccolo?18:22, f=arco(2.95,PI/2), t=arco(3.3,PI/2,nM), o=arco(3.7,PI/2,nM), cor=arco(2.9,PI/2), v=arco(3.7,PI*.36,12), u=arco(4.55,PI*.36,12);
     var th=.7038, c0=Math.cos(th), s0=Math.sin(th), q0=quota(3,-8), su=function(lx,lz){ lx+=5.75; return Math.max(0,RM.h(-1.158+lx*c0+lz*s0,-27.917-lx*s0+lz*c0)-q0); };      // quanto sale il terreno rispetto al piano del foro
-    B.striscia(f,0,f,1.3,P.mattone,false).striscia(f,1.3,t,1.3,P.selce,false).striscia(t,1.3,t,1.95,P.mattone,false).striscia(t,1.95,o,1.75,P.coppi,false).striscia(o,0,o,1.75,P.mattone,false);
-    B.striscia(cor,.62,cor,.7,P.travertino,false).striscia(cor,.7,f,.7,P.travertino,false);                                  // la cornice sopra le botteghe
+    var MV=!RM.telDef&&!RM.piccolo;      // 22 dicembre 2026: sul PC la fronte con le aperture vere (emicicloMercati); sui telefoni quella di prima
+    if(MV) emicicloMercati(B); else B.striscia(f,0,f,1.3,P.mattone,false).striscia(f,1.3,t,1.3,P.selce,false).striscia(t,1.3,t,1.95,P.mattone,false);
+    B.striscia(t,1.95,o,1.75,P.coppi,false).striscia(o,0,o,1.75,P.mattone,false);
+    if(!MV) B.striscia(cor,.62,cor,.7,P.travertino,false).striscia(cor,.7,f,.7,P.travertino,false);                                  // la cornice sopra le botteghe
     var ltV=B.lt; B.lt=.36; B.striscia(arco(2.36,PI/2,24),.095,arco(2.93,PI/2,24),.095,P.travertino,false); B.lt=ltV;      // 21 dicembre 2026 (giro dei Fori): la via lastricata fra l'esedra del foro e l'emiciclo (prima terra nuda, larga 6,5 m): travertino a lastre (tipo 0,36), scelta nostra, detta in scheda
-    vaniVerso(B,f,0,0,.04,.5,.5,true); vaniVerso(B,f,0,0,.78,.4,.42); vaniVerso(B,t,0,0,1.42,.3,.34,true);
+    if(!MV){ vaniVerso(B,f,0,0,.04,.5,.5,true); vaniVerso(B,f,0,0,.78,.4,.42); vaniVerso(B,t,0,0,1.42,.3,.34,true); }
     [-1,1].forEach(function(q){ B.scatola(.9,1.75,.75,.45,0,q*3.32,P.mattone).cilindro(.55,1.61,-.25,0,q*3.32,P.mattone,null,12,true).cupola(.55,-.25,1.61,q*3.32,P.mattone,.2); });      // le due aule di testata, a semicupola; 21 dicembre 2026 (seconda mano del giro dei Fori): l'imposta della cupola da 15 a 16,1 m e la cupola più bassa (freccia da 2 a 1,1 m, cima da 17 a 17,2 m), perché tagliava la cima del muro del portico di Traiano (15,7 m) a meno di 3 cm (collaudo, facce.monumenti) e così resta 4 cm sotto la cima del corpo accanto (17,5 m); il contatto fra le due voci c'era già prima
     var hb=Math.max(1.75,su(4.1,0))+1.3;                                                                                      // gli isolati della via Biberatica
-    B.striscia(v,1.75,v,hb,P.mattone,false).striscia(v,hb,u,hb-.2,P.coppi,false).striscia(u,0,u,hb-.2,P.mattone,false);
+    if(MV) for(var kv=0;kv<v.length-1;kv++){ campataM(B,v[kv],v[kv+1],[0,0],1.75,hb-.52,{w:.1,s:Math.max(1.77,hb-.95),i:hb-.6,e:.045,d:.2}); campataM(B,v[kv],v[kv+1],[0,0],hb-.52,hb,{w:.07,s:hb-.4,i:hb-.16,e:.04,d:.15}); } else B.striscia(v,1.75,v,hb,P.mattone,false);
+    B.striscia(v,hb,u,hb-.2,P.coppi,false).striscia(u,0,u,hb-.2,P.mattone,false);
     [0,v.length-1].forEach(function(i){ B.quad([v[i][0],0,v[i][1]],[u[i][0],0,u[i][1]],[u[i][0],hb-.2,u[i][1]],[v[i][0],hb,v[i][1]],P.mattone); });
-    vaniVerso(B,v,0,0,hb-.95,.4,.3); vaniVerso(B,v,0,0,hb-.42,.24,.3,true);
+    if(!MV){ vaniVerso(B,v,0,0,hb-.95,.4,.3); vaniVerso(B,v,0,0,hb-.42,.24,.3,true); }
     var ya=su(6.2,-3.6), yc=su(4.9,-2.3);
     B.scatola(3.4,ya+2,2.6,6.2,0,-3.6,P.mattone).falde(3.4,.6,2.7,6.2,ya+2,-3.6,P.coppi,0,P.mattone);                       // la Grande Aula
     B.aperture(4.6,-2.3,7.8,-2.3,5,ya+.9,.6,.34).aperture(7.8,-4.9,4.6,-4.9,5,ya+.9,.6,.34);
@@ -6571,9 +6661,9 @@ var M=[
     l'anno (330) è scelto nel regno di Costantino; resta fino all'852 (l'Itinerario la nomina ancora).
     Sta in fondo all'elenco apposta: ogni monumento prende a turno un'alzata dei fondi di 4, 8 o 12 mm (nAlza, più sotto), e una voce nuova in mezzo cambia il turno di tutti
     quelli dopo (nel collaudo erano comparse facce alla stessa quota al tempio di Claudio, negli horti degli Acilii, nelle scholae). Le voci nuove vanno messe qui in fondo. */
- {id:'equusconstantini', nome:'Cavallo di Costantino', etichetta:'Cavallo di Costantino', x:3.12,z:3.18, ry:-.35, come:'fori', zone:[], fa:function(B){
+ {id:'equusconstantini', nome:'Cavallo di Costantino', etichetta:'Cavallo di Costantino', x:1.72,z:2.862, ry:-.4726, come:'fori', zone:[], fa:function(B){
     B.scatola(.7,.11,.36,0,0,0,P.mattone).scatola(.62,.05,.3,0,.11,0,P.travertino);                                          // il basamento basso, mattoni e travertino
-    cavallo(B,0,.16,0,PI/2,1.5,P.bronzo); uomo(B,-.02,.16+11.5*.015,0,1.5,P.bronzo,PI/2);                                   // Costantino a cavallo, verso est (schema)
+    B.dentro(0,-.024,0,PI/2,function(D){ marcoAurelio(D,{scala:.94,imberbe:true,alza:.5}); });      // 22 dicembre 2026: la figura di Marco Aurelio e Traiano, senza barba (così Costantino sulle monete e nella testa colossale), una volta e mezza il vero, verso est; posa e veste sono schema; il piedistallo della figura resta dentro il basamento basso (prima un uomo in piedi sulla groppa)
  }},
  /* L'Arx e il tempio di Giunone Moneta (4 dicembre 2026, giro 2). Platner e Ashby, Arx: «the northern part of the Capitoline hill, separated from the southern part, the Capitolium
     proper, by a depression»; «On the site of this house, Camillus erected the temple of Iuno Moneta»; «the construction of the church and cloisters of S. Maria in Aracoeli in the ninth
@@ -7026,7 +7116,16 @@ var M=[
  {id:'insulaaracoeli', nome:'Insula dell’Aracoeli', etichetta:'Insula dell’Aracoeli', x:-24.25, z:-18.145, ry:0, zone:[], fa:function(B){ insulaAracoeli(B); }},      // 17 dicembre 2026 (Campidoglio 3): i due caseggiati e il cortile (insulaAracoeli); prima era una scatola di 14 x 15 x 11 m dentro la voce campidoglio, la cui zona resta com'era
  {id:'castoriflaminio', nome:'Tempio dei Castori in Circo', etichetta:'Castori in Circo', x:-74.61, z:1.51, ry:2.845, zone:[[0,0,[1.25,1.3],.3,0,'tiene']], fa:function(B){ tempioCastori(B); }},
  {id:'calderari', nome:'Edificio di via Santa Maria de’ Calderari', etichetta:'Edificio dei Calderari', x:-75.855, z:-8.497, ry:-.488, raggioFisso:5.2, zone:[[0,0,[5,1.2],.1,0,'tiene']], fa:function(B){ calderari(B); }},      // 20 dicembre 2026 (capo nord-ovest del circo Flaminio): calderari, prima di RM.posa; raggioFisso: il ciglio dell'orlo, lungo 61 m, non conta nella misura dell'edificio
- {id:'porticofilippo', nome:'Portico di Filippo', etichetta:'Portico di Filippo', x:-61.776, z:-8.747, ry:-.488, raggioFisso:5.5, zone:[], fa:function(B){ porticoFilippo(B); }}      // 20 dicembre 2026 (capo nord-ovest del circo Flaminio): porticoFilippo, con Ercole delle Muse; nessuna zona: una zona toglierebbe la casa 1985 prima che SPOSTA_CASE (js/citta.js) la porti a nord di Botteghe Oscure      // i Castori: 18 dicembre 2026 (piazza del circo Flaminio): tempioCastori, prima di RM.posa; la zona tiene lontane case e vicoli e non spiana il terreno ('tiene'): il terreno del modello qui non si tocca
+ {id:'porticofilippo', nome:'Portico di Filippo', etichetta:'Portico di Filippo', x:-61.776, z:-8.747, ry:-.488, raggioFisso:5.5, zone:[], fa:function(B){ porticoFilippo(B); }},
+ /* I Rostri, 22 dicembre 2026 (tribunaAugusto e seguenti): i bronzi a parte, perché se ne vanno nel 663; le cinque colonne con le statue dal 303 (Wrede, LTUR IV p. 218); la tribuna di Diocleziano sul lato
+    est della piazza, 30 x 12 m alta 3,90, con le spalle al Divo Giulio (Verduchi, LTUR IV pp. 216-217): posto dalla pianta di Commons «ForumRomanumTemplumDiviIuliPlan», sul lato est di FR_PIAZZA */
+ {id:'rostribronzi', x:-5.5,z:-1, ry:-.44, come:'fori', zone:[], fa:function(B){ bronziTribuna(B,.65,1.15,20,11); }},
+ {id:'rostricolonne', x:-5.5,z:-1, ry:-.44, come:'fori', zone:[], fa:function(B){ cinqueColonne(B,-.3,.47,.362); }},
+ {id:'divobronzi', x:6.81,z:5.565, ry:-.531, come:'fori', zone:[], fa:function(B){ [1,-1].forEach(function(q){ fileRostri(B,-1.456,q*.42,q*.915,0,4,PI); }); }},      // i rostri di Azio (Cassio Dione 51, 19): numero e posto sono schema
+ {id:'rostridiocleziano', nome:'Rostri di Diocleziano', etichetta:'Rostri di Diocleziano', ey:1, x:3.144,z:3.59, ry:2.669, come:'fori', zone:[], fa:function(B){ var X=.6, Z=1.5, H=.39; corpoTribuna(B,X,Z,H,26,10,.014);
+    [1,-1].forEach(function(q){ transenna(B,X-.012,q*(Z-.012),X-.012,q*.27,H,9); transenna(B,-X+.02,q*(Z-.012),X-.03,q*(Z-.012),H,8); }); transenna(B,-X+.012,-Z+.012,-X+.012,Z-.012,H,20);
+    B.aperture(-X-.006,-1.05,-X-.006,1.05,4,.03,.24,.2,true); [1,-1].forEach(function(q){ B.vano(-X-.006,.03,q*1.38,0,q,.1,.2,true); }); cinqueColonne(B,-.05,.6,H-.008); }},
+ {id:'dioclebronzi', x:3.144,z:3.59, ry:2.669, come:'fori', zone:[], fa:function(B){ bronziTribuna(B,.6,1.5,26,10); }}      // 20 dicembre 2026 (capo nord-ovest del circo Flaminio): porticoFilippo, con Ercole delle Muse; nessuna zona: una zona toglierebbe la casa 1985 prima che SPOSTA_CASE (js/citta.js) la porti a nord di Botteghe Oscure      // i Castori: 18 dicembre 2026 (piazza del circo Flaminio): tempioCastori, prima di RM.posa; la zona tiene lontane case e vicoli e non spiana il terreno ('tiene'): il terreno del modello qui non si tocca
 ];
 /* Le Sette Sale (11 dicembre 2026, terme, passo c; fascicolo src/testi/dossier/terme-e-vie.md, tabella unica, «Sette Sale», §12.4-12.7 e sezione di Cozza; tabella dei corpi in
    src/testi/topografia-fonti.md, «Sette Sale»). La cisterna delle terme di Traiano sul contorno di OpenStreetMap 201950170: 60,6 x 40,7 m, lato lungo quasi nord-sud (Cozza,
@@ -8118,7 +8217,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   obeliscomausoleo1:null, obeliscomausoleo2:null, obeliscomacuteo:null, obeliscominerva:null, obeliscodogali:null, eurisace:null, sepolcrobibulo:null, sepolcroscipioni:null,
   sepolcrosulpicio:null, sepolcropeto:null, arcoclaudio:'giro', arcoportogallo:'giro', arcograziano:'giro', arcoarcadio:'giro', arcusnovus:'giro',
   arcovalentiniano:'giro', leonine:null, servianetermini:null, servianeaventino:null, hortisallustiani:null, hortiacilii:null, hortimaecenatis:null, hortilamiani:null,
-  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
+  hortiliciniani:null, hortiluculliani:null, hortispeiveteris:null, horticaesaris:null, hortisessoriani:null, hortidomitiae:null, sessorioaula:[[0,1.34]], sessorioaula2:'x+', equusconstantini:null, rostridiocleziano:'x-', iunomoneta:null, scalegemonie:'scala', marmorata:null, castranova:'giro',
   statiovigilum1:'z-', castraperegrina:'z-', excubitorium7:'z-', castramisenatium:'z-', horreaagrippiana:'z-', torrileone:null, casalivia:'giro', vignabarberini:'scala', domussessorio:null, termeelena:null, settesale:null, portaviminale:null, areacapitolina:[[AC_VIA,AC_ZF]]};      // traiano (terme, passo b1, riserva 931): null; con 'giro' il punto che passava cadeva per caso sul colle davanti a Tito (riquadro allungato a sud dal teatro, ora sul muro di Tito); l'ingresso vero è nel mezzo del lato nord (Platner) e nessuna via ci arriva (riserve 907 e 910)      // vignabarberini (Palatino quater B): la scala dal clivo Palatino nel rientro della facciata ovest (Villedieu 1995)      // casalivia (Palatino quater): la via lungo il lato sud-est e il vestibolo (pianta di Rosa)      // ottavia: si entra dal propileo, voce a sé; iunomoneta: dai Gradus Monetae (Scale Gemonie)      // domussessorio (Sessorio, punto 7): null, le porte non sono nella pianta e nessuna via del modello passa a meno di 170 m (si entrava dal parco del palazzo)      // termeelena (Sessorio, punto 9): null, stanno dentro il parco del palazzo (hortisessoriani: null); con 'giro' il collaudo trova il posto più vicino dove si cammina a 10 m; un sentiero fino all'ingresso est non ha fonte (riserva 903)      // settesale (terme, passo c): null, è una cisterna, le sue porte non sono lette e nessuna via del modello passa a meno di 250 m
 M.forEach(function(o){ if(o.nome && INGRESSI.hasOwnProperty(o.id)) o.ingresso=INGRESSI[o.id]; });
 RM.scale=[];      // giro A (5 dicembre 2026): {mon, nome, larga, p:[[x,y,z]…]} dal piede al capo, coordinate del mondo
@@ -8819,7 +8918,7 @@ RM.patinaMon=function(id,anno,qt){ var st=D.MONUMENTI[id]||COMPARSA, p=0, k, a, 
 RM.patinaTetto=function(id,anno){ return RM.patinaMon(id,anno,true); };      // terzo giro: la dose dei coppi, con la quota del tetto dei restauri (quarto valore di RESTAURI)
 /* Un edificio in costruzione non è l'edificio finito schiacciato: i muri salgono dal basso, a tratti (uCant nello shader, js/costruttore.js), dentro un ponteggio di legno.
    Che aspetto avesse ciascun cantiere non si sa: è uno schema, uguale per tutti. Restano fuori i monoliti alzati in un giorno e le cose che non si costruiscono (fango, tegole, mulini). */
-var SENZA_CANTIERE={croce:1,andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1,domussessorio:1};      // domussessorio (Sessorio, punto 7): il ponteggio, 2 m fuori dalla scatola, entrerebbe nelle mura e nelle pile dell'acquedotto
+var SENZA_CANTIERE={dioclebronzi:1,rostricolonne:1,croce:1,andreapietro:1,dioscuri:1,curiastatue:1,focastatua:1,fiaccola357:1,metasudansvasca:1,santadriano:1, curiaantica:1, pantheonchiesa:1, emiliarovina:1,obelisco357:1,fangocirco:1,tegolepietro:1,foca:1,mulini:1,marcoaureliolat:1,pignapietro:1,castrapretoriorasa:1,pulvinarrovina:1,varianodentro:1,varianofuori:1,hortisessorianisentieri:1,ludusmagnusterra:1}, SENZA_PONTEGGI={casenerva:1,monasteripietro:1,monasteripietro2:1,scholae:1,scholae2:1,episcopiapietro:1,leonine:1,ospizionaumachia:1,domussessorio:1};      // domussessorio (Sessorio, punto 7): il ponteggio, 2 m fuori dalla scatola, entrerebbe nelle mura e nelle pile dell'acquedotto
 function ponteggio(o,t){
   if(!t||SENZA_PONTEGGI[o.id]||o.raggio>22){ if(o.pont) o.pont.visible=false; return; }
   if(!o.pont){

@@ -2379,3 +2379,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - SE SI RICARICA: deve riaprirsi sulla stessa tappa, con la scritta «La pagina si era chiusa da sola: la riapro più leggera», a qualità «telefono».
 - APERTURA, PC e telefono, in una scheda nuova: il sipario copre tutto e si alza una volta sola. Contare i secondi.
 - NON PROVATI: iPhone e Android veri, Firefox.
+## Scheda 276 (22 dicembre 2026): Rostri, Mercati di Traiano, scatti dopo le scene
+
+- ROSTRI, anno 400, da terra e dall'alto: speroni di bronzo su due file, liste di marmo scuro, balaustra, cinque colonne con statue. In fondo alla piazza la seconda tribuna. Nell'800 gli speroni non ci sono più. Davanti alla seconda tribuna il Cavallo di Costantino, rifatto.
+- MERCATI DI TRAIANO, anno 300, dall'alto e dalla via dietro l'esedra (sul PC): porte, finestre ad arco, frontoni.
+- iPHONE: terremoto dell'801 o dell'847 o scena dell'852, poi tornare alla vista larga. Dire se scatta ancora.
+- CASE MEDIEVALI, anno 800, Trastevere e Campo Marzio: 126 in più di ieri (sparivano per un errore).
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.

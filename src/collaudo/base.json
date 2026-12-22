@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-22T08:10:59.368Z",
- "commit": "cf96e4d",
- "costruzione_ms": 42367,
+ "quando": "2026-12-22T09:58:43.880Z",
+ "commit": "2f4bc57",
+ "costruzione_ms": 34735,
  "anni": {
   "235": {
    "anno": 235,
@@ -7040,37 +7040,37 @@
     }
    },
    "tempi": {
-    "prepara": 1557,
-    "strade": 1043,
-    "piani": 295,
-    "acquedotti": 15,
-    "appoggio": 52,
-    "scale": 96,
-    "ingressi": 43,
-    "ingombri": 538,
-    "facce": 197,
-    "gente": 268
+    "prepara": 1224,
+    "strade": 640,
+    "piani": 168,
+    "acquedotti": 8,
+    "appoggio": 27,
+    "scale": 63,
+    "ingressi": 44,
+    "ingombri": 491,
+    "facce": 186,
+    "gente": 208
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 228,
-    "triangoli": 2055175,
+    "disegni": 230,
+    "triangoli": 2071307,
     "programmi": 91,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4679
+   "ms": 3533
   },
   "300": {
    "anno": 300,
@@ -10723,7 +10723,7 @@
      ]
     },
     "gente": {
-     "n": 89,
+     "n": 90,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -14091,12 +14091,12 @@
       }
      ],
      "perMille": {
-      "fuori": 87,
+      "fuori": 89,
       "sotto": 0,
       "casa": 1,
       "acqua": 0
      },
-     "figure": 42138
+     "figure": 41526
     },
     "dati.monumenti": {
      "n": 1,
@@ -14115,37 +14115,37 @@
     }
    },
    "tempi": {
-    "prepara": 1321,
-    "strade": 722,
-    "piani": 149,
+    "prepara": 1140,
+    "strade": 538,
+    "piani": 148,
     "acquedotti": 5,
-    "appoggio": 26,
-    "scale": 47,
-    "ingressi": 43,
-    "ingombri": 511,
-    "facce": 187,
-    "gente": 175
+    "appoggio": 24,
+    "scale": 56,
+    "ingressi": 42,
+    "ingombri": 556,
+    "facce": 197,
+    "gente": 155
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 248,
-    "triangoli": 2291678,
+    "disegni": 254,
+    "triangoli": 2333558,
     "programmi": 91,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3576
+   "ms": 3294
   },
   "410": {
    "anno": 410,
@@ -18465,37 +18465,37 @@
     }
    },
    "tempi": {
-    "prepara": 1584,
-    "strade": 529,
-    "piani": 163,
-    "acquedotti": 6,
+    "prepara": 1462,
+    "strade": 523,
+    "piani": 159,
+    "acquedotti": 4,
     "appoggio": 25,
-    "scale": 53,
-    "ingressi": 46,
-    "ingombri": 584,
-    "facce": 266,
-    "gente": 363
+    "scale": 50,
+    "ingressi": 38,
+    "ingombri": 555,
+    "facce": 197,
+    "gente": 170
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 287,
-    "triangoli": 2487519,
+    "disegni": 292,
+    "triangoli": 2530991,
     "programmi": 91,
     "programmiUsati": 36,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4212
+   "ms": 3619
   },
   "550": {
    "anno": 550,
@@ -20043,187 +20043,16 @@
      "casi": []
     },
     "appoggio.istanze": {
-     "n": 1,
+     "n": 0,
      "soglia": "istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "punti": 1,
-       "x": 961.6,
-       "z": -454.9,
-       "che": "albero (citta) sospesa",
-       "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.tronchi": {
-     "n": 20,
+     "n": 0,
      "soglia": "alberi col piede del tronco sospeso oltre 50 cm su suolo, via o monumento (22 dicembre 2026; riserva 1609)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "x": -1665.8,
-       "z": 730.6,
-       "che": "tronco sospeso",
-       "quanto": 3.9,
-       "dove": "Horti di Cesare (442 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1385.6,
-       "z": -60.2,
-       "che": "tronco sospeso",
-       "quanto": 3.7,
-       "dove": "Horti di Mecenate (126 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1193.6,
-       "z": -586.2,
-       "che": "tronco sospeso",
-       "quanto": 3.3,
-       "dove": "Santa Maria Maggiore (75 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 255.6,
-       "z": -1527.8,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Horti di Lucullo (121 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 961.6,
-       "z": -454.9,
-       "che": "tronco sospeso",
-       "quanto": 1.8,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 179.1,
-       "z": -1428.6,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Horti di Lucullo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -756.6,
-       "z": -1627.4,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Mausoleo di Augusto (97 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 304.3,
-       "z": -1426.9,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Horti di Lucullo (232 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 781.9,
-       "z": -976.3,
-       "che": "tronco sospeso",
-       "quanto": 1.3,
-       "dove": "Terme di Diocleziano (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 400,
-       "z": -1100,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Dioscuri del Quirinale (430 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 452.1,
-       "z": -1249.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Terme di Diocleziano (441 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 429.5,
-       "z": -1425.2,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (298 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1074.3,
-       "z": 1068.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Santo Stefano Rotondo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 427.8,
-       "z": -1300,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (400 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 455.6,
-       "z": -1500,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Horti di Lucullo (265 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 691.6,
-       "z": -662.6,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Santa Maria Maggiore (379 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -312,
-       "z": 1653.8,
-       "che": "tronco sospeso",
-       "quanto": 0.8,
-       "dove": "Piramide Cestia (134 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1034.6,
-       "z": 1787.6,
-       "che": "tronco sospeso",
-       "quanto": 0.7,
-       "dove": "Acquedotto Antoniniano (139 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -559.2,
-       "z": -1747.1,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Horti degli Acilii (193 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 515.5,
-       "z": 863.4,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Settizodio (228 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.zoccoli": {
      "n": 0,
@@ -23200,37 +23029,37 @@
     }
    },
    "tempi": {
-    "prepara": 1150,
-    "strade": 559,
-    "piani": 224,
+    "prepara": 1333,
+    "strade": 499,
+    "piani": 153,
     "acquedotti": 6,
-    "appoggio": 27,
-    "scale": 38,
-    "ingressi": 46,
-    "ingombri": 587,
-    "facce": 191,
+    "appoggio": 33,
+    "scale": 45,
+    "ingressi": 43,
+    "ingombri": 561,
+    "facce": 193,
     "gente": 14
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 262,
-    "triangoli": 3095919,
+    "disegni": 267,
+    "triangoli": 3139431,
     "programmi": 91,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3537
+   "ms": 3459
   },
   "800": {
    "anno": 800,
@@ -24778,469 +24607,16 @@
      "casi": []
     },
     "appoggio.istanze": {
-     "n": 1,
+     "n": 0,
      "soglia": "istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "punti": 1,
-       "x": 961.6,
-       "z": -454.9,
-       "che": "albero (citta) sospesa",
-       "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.tronchi": {
-     "n": 35,
+     "n": 0,
      "soglia": "alberi col piede del tronco sospeso oltre 50 cm su suolo, via o monumento (22 dicembre 2026; riserva 1609)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "x": -340.4,
-       "z": 1186.6,
-       "che": "tronco sospeso",
-       "quanto": 8.1,
-       "dove": "Mura serviane (tratto dell'Aventino) (183 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 378.1,
-       "z": 411.4,
-       "che": "tronco sospeso",
-       "quanto": 7.2,
-       "dove": "Terrazza e tempio della Vigna Barberini (93 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1495.8,
-       "z": 78.4,
-       "che": "tronco sospeso",
-       "quanto": 4,
-       "dove": "Horti di Mecenate (286 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1665.8,
-       "z": 730.6,
-       "che": "tronco sospeso",
-       "quanto": 3.9,
-       "dove": "Horti di Cesare (442 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 272.3,
-       "z": 704,
-       "che": "tronco sospeso",
-       "quanto": 3.8,
-       "dove": "Settizodio (39 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1385.6,
-       "z": -60.2,
-       "che": "tronco sospeso",
-       "quanto": 3.7,
-       "dove": "Horti di Mecenate (126 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1193.6,
-       "z": -586.2,
-       "che": "tronco sospeso",
-       "quanto": 3.3,
-       "dove": "Santa Maria Maggiore (75 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 194.5,
-       "z": 1021.1,
-       "che": "tronco sospeso",
-       "quanto": 2.2,
-       "dove": "Circo Massimo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 255.6,
-       "z": -1527.8,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Horti di Lucullo (121 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 434.9,
-       "z": 715.9,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Settizodio (137 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -497.1,
-       "z": 1059.2,
-       "che": "tronco sospeso",
-       "quanto": 1.9,
-       "dove": "Santa Sabina (157 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 961.6,
-       "z": -454.9,
-       "che": "tronco sospeso",
-       "quanto": 1.8,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1239.1,
-       "z": 890,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Santo Stefano Rotondo (278 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 179.1,
-       "z": -1428.6,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Horti di Lucullo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -756.6,
-       "z": -1627.4,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Mausoleo di Augusto (97 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 304.3,
-       "z": -1426.9,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Horti di Lucullo (232 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 781.9,
-       "z": -976.3,
-       "che": "tronco sospeso",
-       "quanto": 1.3,
-       "dove": "Terme di Diocleziano (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 400,
-       "z": -1100,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Dioscuri del Quirinale (430 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 452.1,
-       "z": -1249.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Terme di Diocleziano (441 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 429.5,
-       "z": -1425.2,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (298 m)",
-       "specie": "albero"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": -340.4,
-       "z": 1186.6,
-       "che": "tronco sospeso",
-       "quanto": 8.1,
-       "dove": "Mura serviane (tratto dell'Aventino) (183 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 378.1,
-       "z": 411.4,
-       "che": "tronco sospeso",
-       "quanto": 7.2,
-       "dove": "Terrazza e tempio della Vigna Barberini (93 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1495.8,
-       "z": 78.4,
-       "che": "tronco sospeso",
-       "quanto": 4,
-       "dove": "Horti di Mecenate (286 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1665.8,
-       "z": 730.6,
-       "che": "tronco sospeso",
-       "quanto": 3.9,
-       "dove": "Horti di Cesare (442 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 272.3,
-       "z": 704,
-       "che": "tronco sospeso",
-       "quanto": 3.8,
-       "dove": "Settizodio (39 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1385.6,
-       "z": -60.2,
-       "che": "tronco sospeso",
-       "quanto": 3.7,
-       "dove": "Horti di Mecenate (126 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1193.6,
-       "z": -586.2,
-       "che": "tronco sospeso",
-       "quanto": 3.3,
-       "dove": "Santa Maria Maggiore (75 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 194.5,
-       "z": 1021.1,
-       "che": "tronco sospeso",
-       "quanto": 2.2,
-       "dove": "Circo Massimo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 255.6,
-       "z": -1527.8,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Horti di Lucullo (121 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 434.9,
-       "z": 715.9,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Settizodio (137 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -497.1,
-       "z": 1059.2,
-       "che": "tronco sospeso",
-       "quanto": 1.9,
-       "dove": "Santa Sabina (157 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 961.6,
-       "z": -454.9,
-       "che": "tronco sospeso",
-       "quanto": 1.8,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1239.1,
-       "z": 890,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Santo Stefano Rotondo (278 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 179.1,
-       "z": -1428.6,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Horti di Lucullo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -756.6,
-       "z": -1627.4,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Mausoleo di Augusto (97 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 304.3,
-       "z": -1426.9,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Horti di Lucullo (232 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 781.9,
-       "z": -976.3,
-       "che": "tronco sospeso",
-       "quanto": 1.3,
-       "dove": "Terme di Diocleziano (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 400,
-       "z": -1100,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Dioscuri del Quirinale (430 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 452.1,
-       "z": -1249.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Terme di Diocleziano (441 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 429.5,
-       "z": -1425.2,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (298 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1074.3,
-       "z": 1068.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Santo Stefano Rotondo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1364.4,
-       "z": 739.8,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Cesare (424 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 427.8,
-       "z": -1300,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (400 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1242.1,
-       "z": -309,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Teatro di Pompeo (223 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 455.6,
-       "z": -1500,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Horti di Lucullo (265 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 691.6,
-       "z": -662.6,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Santa Maria Maggiore (379 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1415.8,
-       "z": -827.2,
-       "che": "tronco sospeso",
-       "quanto": 0.9,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (177 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1355.5,
-       "z": -775.8,
-       "che": "tronco sospeso",
-       "quanto": 0.9,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (256 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -724.3,
-       "z": 150.6,
-       "che": "tronco sospeso",
-       "quanto": 0.8,
-       "dove": "Isola Tiberina (60 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -312,
-       "z": 1653.8,
-       "che": "tronco sospeso",
-       "quanto": 0.8,
-       "dove": "Piramide Cestia (134 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 955.5,
-       "z": 1784.8,
-       "che": "tronco sospeso",
-       "quanto": 0.7,
-       "dove": "Acquedotto Antoniniano (196 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1034.6,
-       "z": 1787.6,
-       "che": "tronco sospeso",
-       "quanto": 0.7,
-       "dove": "Acquedotto Antoniniano (139 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -559.2,
-       "z": -1747.1,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Horti degli Acilii (193 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 913.3,
-       "z": -294,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Terme di Traiano (210 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 515.5,
-       "z": 863.4,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Settizodio (228 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.zoccoli": {
      "n": 0,
@@ -28329,37 +27705,37 @@
     }
    },
    "tempi": {
-    "prepara": 2056,
-    "strade": 530,
-    "piani": 177,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 58,
-    "ingressi": 59,
-    "ingombri": 591,
-    "facce": 196,
-    "gente": 23
+    "prepara": 1665,
+    "strade": 509,
+    "piani": 172,
+    "acquedotti": 5,
+    "appoggio": 23,
+    "scale": 59,
+    "ingressi": 55,
+    "ingombri": 604,
+    "facce": 209,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 281,
-    "triangoli": 3383097,
+    "disegni": 283,
+    "triangoli": 3411939,
     "programmi": 91,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4727
+   "ms": 4269
   },
   "852": {
    "anno": 852,
@@ -29916,469 +29292,16 @@
      "casi": []
     },
     "appoggio.istanze": {
-     "n": 1,
+     "n": 0,
      "soglia": "istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "punti": 1,
-       "x": 961.6,
-       "z": -454.9,
-       "che": "albero (citta) sospesa",
-       "quanto": 0.5,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.tronchi": {
-     "n": 35,
+     "n": 0,
      "soglia": "alberi col piede del tronco sospeso oltre 50 cm su suolo, via o monumento (22 dicembre 2026; riserva 1609)",
      "tolleranza": 0,
-     "casi": [
-      {
-       "x": -340.4,
-       "z": 1186.6,
-       "che": "tronco sospeso",
-       "quanto": 8.1,
-       "dove": "Mura serviane (tratto dell'Aventino) (183 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 378.1,
-       "z": 411.4,
-       "che": "tronco sospeso",
-       "quanto": 7.2,
-       "dove": "Terrazza e tempio della Vigna Barberini (93 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1495.8,
-       "z": 78.4,
-       "che": "tronco sospeso",
-       "quanto": 4,
-       "dove": "Horti di Mecenate (286 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1665.8,
-       "z": 730.6,
-       "che": "tronco sospeso",
-       "quanto": 3.9,
-       "dove": "Horti di Cesare (442 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 272.3,
-       "z": 704,
-       "che": "tronco sospeso",
-       "quanto": 3.8,
-       "dove": "Settizodio (39 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1385.6,
-       "z": -60.2,
-       "che": "tronco sospeso",
-       "quanto": 3.7,
-       "dove": "Horti di Mecenate (126 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1193.6,
-       "z": -586.2,
-       "che": "tronco sospeso",
-       "quanto": 3.3,
-       "dove": "Santa Maria Maggiore (75 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 194.5,
-       "z": 1021.1,
-       "che": "tronco sospeso",
-       "quanto": 2.2,
-       "dove": "Circo Massimo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 255.6,
-       "z": -1527.8,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Horti di Lucullo (121 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 434.9,
-       "z": 715.9,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Settizodio (137 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -497.1,
-       "z": 1059.2,
-       "che": "tronco sospeso",
-       "quanto": 1.9,
-       "dove": "Santa Sabina (157 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 961.6,
-       "z": -454.9,
-       "che": "tronco sospeso",
-       "quanto": 1.8,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1239.1,
-       "z": 890,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Santo Stefano Rotondo (278 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 179.1,
-       "z": -1428.6,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Horti di Lucullo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -756.6,
-       "z": -1627.4,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Mausoleo di Augusto (97 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 304.3,
-       "z": -1426.9,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Horti di Lucullo (232 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 781.9,
-       "z": -976.3,
-       "che": "tronco sospeso",
-       "quanto": 1.3,
-       "dove": "Terme di Diocleziano (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 400,
-       "z": -1100,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Dioscuri del Quirinale (430 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 452.1,
-       "z": -1249.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Terme di Diocleziano (441 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 429.5,
-       "z": -1425.2,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (298 m)",
-       "specie": "albero"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "x": -340.4,
-       "z": 1186.6,
-       "che": "tronco sospeso",
-       "quanto": 8.1,
-       "dove": "Mura serviane (tratto dell'Aventino) (183 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 378.1,
-       "z": 411.4,
-       "che": "tronco sospeso",
-       "quanto": 7.2,
-       "dove": "Terrazza e tempio della Vigna Barberini (93 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1495.8,
-       "z": 78.4,
-       "che": "tronco sospeso",
-       "quanto": 4,
-       "dove": "Horti di Mecenate (286 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1665.8,
-       "z": 730.6,
-       "che": "tronco sospeso",
-       "quanto": 3.9,
-       "dove": "Horti di Cesare (442 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 272.3,
-       "z": 704,
-       "che": "tronco sospeso",
-       "quanto": 3.8,
-       "dove": "Settizodio (39 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1385.6,
-       "z": -60.2,
-       "che": "tronco sospeso",
-       "quanto": 3.7,
-       "dove": "Horti di Mecenate (126 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1193.6,
-       "z": -586.2,
-       "che": "tronco sospeso",
-       "quanto": 3.3,
-       "dove": "Santa Maria Maggiore (75 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 194.5,
-       "z": 1021.1,
-       "che": "tronco sospeso",
-       "quanto": 2.2,
-       "dove": "Circo Massimo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 255.6,
-       "z": -1527.8,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Horti di Lucullo (121 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 434.9,
-       "z": 715.9,
-       "che": "tronco sospeso",
-       "quanto": 2.1,
-       "dove": "Settizodio (137 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -497.1,
-       "z": 1059.2,
-       "che": "tronco sospeso",
-       "quanto": 1.9,
-       "dove": "Santa Sabina (157 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 961.6,
-       "z": -454.9,
-       "che": "tronco sospeso",
-       "quanto": 1.8,
-       "dove": "Santa Maria Maggiore (142 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1239.1,
-       "z": 890,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Santo Stefano Rotondo (278 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 179.1,
-       "z": -1428.6,
-       "che": "tronco sospeso",
-       "quanto": 1.7,
-       "dove": "Horti di Lucullo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -756.6,
-       "z": -1627.4,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Mausoleo di Augusto (97 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 304.3,
-       "z": -1426.9,
-       "che": "tronco sospeso",
-       "quanto": 1.4,
-       "dove": "Horti di Lucullo (232 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 781.9,
-       "z": -976.3,
-       "che": "tronco sospeso",
-       "quanto": 1.3,
-       "dove": "Terme di Diocleziano (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 400,
-       "z": -1100,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Dioscuri del Quirinale (430 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 452.1,
-       "z": -1249.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Terme di Diocleziano (441 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 429.5,
-       "z": -1425.2,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (298 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1074.3,
-       "z": 1068.6,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Santo Stefano Rotondo (212 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1364.4,
-       "z": 739.8,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Cesare (424 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 427.8,
-       "z": -1300,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Horti di Lucullo (400 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1242.1,
-       "z": -309,
-       "che": "tronco sospeso",
-       "quanto": 1.1,
-       "dove": "Teatro di Pompeo (223 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 455.6,
-       "z": -1500,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Horti di Lucullo (265 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 691.6,
-       "z": -662.6,
-       "che": "tronco sospeso",
-       "quanto": 1,
-       "dove": "Santa Maria Maggiore (379 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1415.8,
-       "z": -827.2,
-       "che": "tronco sospeso",
-       "quanto": 0.9,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (177 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -1355.5,
-       "z": -775.8,
-       "che": "tronco sospeso",
-       "quanto": 0.9,
-       "dove": "Arco di Graziano, Valentiniano e Teodosio (256 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -724.3,
-       "z": 150.6,
-       "che": "tronco sospeso",
-       "quanto": 0.8,
-       "dove": "Isola Tiberina (60 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -312,
-       "z": 1653.8,
-       "che": "tronco sospeso",
-       "quanto": 0.8,
-       "dove": "Piramide Cestia (134 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 955.5,
-       "z": 1784.8,
-       "che": "tronco sospeso",
-       "quanto": 0.7,
-       "dove": "Acquedotto Antoniniano (196 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 1034.6,
-       "z": 1787.6,
-       "che": "tronco sospeso",
-       "quanto": 0.7,
-       "dove": "Acquedotto Antoniniano (139 m)",
-       "specie": "albero"
-      },
-      {
-       "x": -559.2,
-       "z": -1747.1,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Horti degli Acilii (193 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 913.3,
-       "z": -294,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Terme di Traiano (210 m)",
-       "specie": "albero"
-      },
-      {
-       "x": 515.5,
-       "z": 863.4,
-       "che": "tronco sospeso",
-       "quanto": 0.6,
-       "dove": "Settizodio (228 m)",
-       "specie": "albero"
-      }
-     ]
+     "casi": []
     },
     "appoggio.zoccoli": {
      "n": 0,
@@ -33988,42 +32911,42 @@
     }
    },
    "tempi": {
-    "prepara": 1539,
-    "strade": 486,
-    "piani": 223,
-    "acquedotti": 6,
-    "appoggio": 27,
+    "prepara": 1488,
+    "strade": 505,
+    "piani": 168,
+    "acquedotti": 4,
+    "appoggio": 20,
     "scale": 43,
-    "ingressi": 50,
-    "ingombri": 571,
-    "facce": 216,
-    "gente": 21
+    "ingressi": 51,
+    "ingombri": 591,
+    "facce": 207,
+    "gente": 20
    },
    "dati": {
     "tappe": 59,
-    "monumenti": 240,
-    "schede": 278,
-    "certezza": 228,
+    "monumenti": 245,
+    "schede": 279,
+    "certezza": 229,
     "chiese": 45,
     "case": 2416,
     "strade": 52,
-    "monumentiScena": 231,
-    "monumentiConNome": 214
+    "monumentiScena": 236,
+    "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 265,
-    "triangoli": 3365468,
+    "disegni": 267,
+    "triangoli": 3394350,
     "programmi": 91,
     "programmiUsati": 24,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4035
+   "ms": 3920
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 31561,
+  "ms": 16341,
   "errori": 0,
   "testi": []
  },

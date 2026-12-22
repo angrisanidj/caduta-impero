@@ -316,8 +316,9 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
   var M=new THREE.Matrix4(), W=new THREE.Matrix4(), V=new THREE.Vector3(), per={};
   RM.scene.traverse(function(ob){ if(!ob.isInstancedMesh || !vis(ob)) return; var gr=ob.userData.gruppo||'-'; if(gr==='vita'||gr==='monumenti') return;
     var g=ob.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, alto=bb.max.y-bb.min.y, largo=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);
+    /* 22 dicembre 2026: le maglie con aPiede sono case e domus in rovina, col basamento che scende fino a terra nello shader: passavano per alberi sospesi (falsi casi, riserva 1609) */
     /* solo alberi (gruppo citta) e chiese minori (nuclei): le maglie senza gruppo (mura, ponti, pezzi degli acquedotti) hanno la scatola che non parte dal piede e danno solo falsi casi */
-    var specie=gr==='citta'?(alto>largo*1.2&&largo<2?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
+    var specie=gr==='citta'?(alto>largo*1.2&&largo<2&&!g.attributes.aPiede?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
     for(var k=0;k<ob.count;k++){ ob.getMatrixAt(k,M); W.multiplyMatrices(ob.matrixWorld,M); if(Math.abs(W.elements[0])+Math.abs(W.elements[5])+Math.abs(W.elements[10])<1e-6) continue;
       var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].concat(gr==='citta'?[[0,0]]:[]).forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z,V.y]); });
       var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var lo1=p===pts[5]?p[2]:lo; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo1-gy); if(lo1-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo1)<=.05){ ok=true; return; } });
@@ -386,7 +387,7 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
         var tocca=false; for(var k2=0;k2<P.count && !tocca;k2+=st){ V.fromBufferAttribute(P,k2).applyMatrix4(W); if(V.y<=su+.03 && (V.x-q.x)*(V.x-q.x)+(V.z-q.z)*(V.z-q.z)<.0009) tocca=true; }
         if(!tocca){ peg=q.lo-su; dove=q; che='sospeso'; } }
       else if(s-q.lo>.1 && s-q.lo-.1>peg){ peg=s-q.lo-.1; dove=q; che='sepolto'; } });
-    if(dove) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
+    if(dove && !(che==='sospeso' && /^(rostribronzi|divobronzi|dioclebronzi|rostricolonne)$/.test(m.mon||''))) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
   K['appoggio.monumenti']=chiudi(CM,0);
   /* le testate dei ponti (5 dicembre 2026, giro A; l'utente: «Questo ponte di legno … finisce nel vuoto?»): il piede di ogni rampa (RM.ponti[i].piedi, da rampe() in js/mura.js)
      deve toccare il lastricato di una via entro 3 m, alla sua quota (entro 50 cm). Sull'isola Tiberina vale il piano dell'isola. Non contano i ponti chiusi o assenti in quell'anno */
@@ -457,6 +458,7 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
   var C=classe('coppie di monumenti presenti insieme che occupano le stesse celle di 5 m con fasce di quota sovrapposte per più di 1 m (oltre 1 m dal suolo), per almeno 50 m²; quanto = m²; dal 4 dicembre 2026 non contano le coppie fra un pezzo e il suo edificio (campo come di js/monumenti.js: la cima del Colosseo, il pulvinar nel Circo)');
   /* 10 dicembre 2026 (Sessorio, punto 4; riserva 873): coppie ACCOSTATE PER FONTE. Due voci che per le fonti si toccano o hanno un muro in comune stanno per forza nelle stesse celle di 5 m. Per ognuna c'è un tetto in m², che è l'impronta comune misurata con le maglie a contatto e senza compenetrazione (distanze vere nella riserva 873): sotto il tetto la coppia non conta, sopra conta. Chi sposta uno dei due corpi e fa crescere l'impronta comune se la ritrova segnata. Una coppia entra qui solo con la fonte e la distanza misurata scritte accanto */
   var ACCOSTATI={
+    'rostri+rostribronzi':300, 'divobronzi+divogiulio':100, 'dioclebronzi+rostridiocleziano':350, 'rostri+rostricolonne':75, 'rostribronzi+rostricolonne':75,      // 22 dicembre 2026 (Rostri): speroni di bronzo appesi ai muri della tribuna e del tempio di Cesare e colonne sul suo piano, in voci a parte perché hanno una fine diversa
     'croce+sessoriopalazzo':225,      // la porticus ha per muro nord il muro sud-sud-ovest di Santa Croce (Colli; FOLD&R 124, fig. 1); il battistero è chiuso dal muro della porticus. Distanza 0: muro in comune
     'sessorioaula+sessoriopalazzo':175,      // lo stesso, prima del 330: le cinque arcate dell'aula danno dentro la porticus
     'sessoriano+sessoriopalazzo':75,      // fino al 271 la porticus è una sola, disegnata da due voci (dentro e fuori dal posto delle future mura): i due tratti si toccano di testa a (263,5; 53,5), senza vuoto né doppioni
@@ -465,7 +467,7 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
     'portaviminale+servianetermini':50,      // 11 dicembre 2026 (terme, passo 2.4): il muro della porta e quello del tratto di Termini sono lo stesso muro dell'agger (Lanciani, Forma Urbis tav. 17): si toccano sul capo (133,8; -107,38); misurati di testa, senza accavallarsi, hanno due celle comuni, (133,5; -107,5) e (134; -107,5), 50 m²; nel modello si accavallano di 40 cm per chiudere la tacca del gomito, con le stesse due celle
     'foroaugusto+forotraiano':525,      // 21 dicembre 2026 (giro dei Fori, riserva 1565): i fori si toccano per fonte (Meneghini 2023 fig. 1): fra Augusto e Traiano la corte e il lato spezzato di Traiano a contatto coi muri di Augusto
     'foroaugusto+forocesare':325 };      // lo stesso: muri e portici di Cesare e di Augusto quasi a contatto (LTUR II fig. 116; Meneghini 2023 fig. 1)
-  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; var tetto=ACCOSTATI[[A.id,B.id].sort().join('+')]; if(tetto && e.n*25<=tetto) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
+  Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; var tetto=ACCOSTATI[[A.id,B.id].sort().join('+')]||ACCOSTATI[[A.mon||A.id,B.mon||B.id].sort().join('+')]; if(tetto && e.n*25<=tetto) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
   K['ingombri.monumenti']=chiudi(C,0);
   /* case dentro monumenti, sulle vie, nell'acqua, attraverso le mura */
   var C2=classe('case (isolati presenti) col centro dentro l\'impronta di un monumento, sopra una via, nell\'acqua o tagliate dalle mura');

@@ -550,7 +550,7 @@ RM.frame.push(function(){
 /* Mentre il tempo scorre fra due tappe l'anno cambia a ogni fotogramma: rifare ogni volta la mappa delle ombre (tutta la città, una seconda volta) era la voce più cara
    del viaggio. Ora si rifà al massimo quindici volte al secondo, e sempre una volta dopo l'ultimo cambio (23 novembre 2026). */
 var ombraChiesta=false, ombraFatta=0, ultimoAnno=0;
-RM.moduli.push(function(){ ombraChiesta=true; ultimoAnno=performance.now(); });
+var annoScala=0; RM.moduli.push(function(a){ ombraChiesta=true; ultimoAnno=performance.now(); annoScala=Math.round(a); });
 RM.chiediOmbra=function(){ ombraChiesta=true; ultimoAnno=performance.now(); };      // chi finisce un lavoro a pezzi dopo l'arrivo (le case di js/citta.js) chiede la mappa delle ombre nuova
 
 /* ---- terreno: maglia fitta sulla città, larga in campagna. Si posa dopo che i monumenti hanno dichiarato le loro terrazze (RM.posa) ---- */
@@ -2551,7 +2551,7 @@ RM.scalaAdatta=(function(){
      (rinuncia), il limite torna 0,62 per 45 secondi, poi 2 minuti, poi 5: meglio trenta fotogrammi nitidi che trenta sfocati. ?scala=prima rimette 0,62. */
   var MIN_BASSO=(TOCCO_Q && !/[?&]scala=prima/.test(location.search))?.4:MIN_LATO, ATTESE=[45000,120000,300000];
   (function(){ var m=/[?&]minpx=([\d.]+)/.exec(location.search); if(m) MIN_PX=+m[1]; })();      // per le prove su uno schermo meno denso di un telefono: ?minpx=0.5 lascia scendere la scala fino al limite dei lati
-  var Q={s:1, t:1, cap:1, gpu:0, gpuE:0, gpuOra:-1e9, ivE:1/60, lavE:0, iv:[], verifica:null, noGiu:0, fermoSu:0, alMinDa:-1, pienaDa:-1, query:[], attiva:null, giu:0, su:0, n:0, rinFino:0, rinN:0};
+  var Q={s:1, t:1, cap:1, gpu:0, gpuE:0, gpuOra:-1e9, ivE:1/60, lavE:0, iv:[], verifica:null, noGiu:0, fermoSu:0, alMinDa:-1, pienaDa:-1, query:[], attiva:null, giu:0, su:0, n:0, rinFino:0, rinN:0, mem:{}, memB:null, memDa:0, memAnno:-1};
   function attiva(){ return !SCALA_FISSA && !provaQ && post && post.attivo && alta.g!==0 && !(altaAdatta && !avvio.fatta); }
   function minimo(){ var E=limita(DENS)*ALTA, lato=Q.rinFino>(Q.ora||0)?MIN_LATO:MIN_BASSO; return Math.min(1,Math.max(lato,MIN_PX/Math.max(.01,E))); }
   function rinuncia(ora){ Q.rinFino=ora+ATTESE[Math.min(Q.rinN,ATTESE.length-1)]; Q.rinN++; Q.ora=ora; Q.t=Math.max(Q.t,minimo()); Q.alMinDa=-1; }
@@ -2584,6 +2584,13 @@ RM.scalaAdatta=(function(){
         else {
           if(lunghi8>=2 && lunghi20>=3 && cpuOk && ora>Q.noGiu){ if(Q.t>mn){ var t0=Q.t; Q.t=Math.max(mn,Q.t*GIU); Q.giu++; if(!Q.verifica && (!Q.giuDa || ora-Q.giuDa>1000)){ Q.verifica={t:t0, iv:Q.ivE, n:0}; Q.tetto=t0*GIU; Q.tettoFino=ora+20000; } Q.giuDa=ora; } Q.fermoSu=ora+4000; }      // si scende finché gli ultimi otto fotogrammi ne hanno di lunghi (non i venti: si scenderebbe troppo); tetto: per venti secondi non si risale oltre il punto in cui si è dovuto scendere, così le prove all'insù (qualche fotogramma lungo ognuna) sono una ogni venti secondi
           else if(lunghi60===0 && Q.iv.length>=60 && Q.ivE<T*1.03 && ora>Q.fermoSu && Q.t<1){ Q.t=Math.min(ora<(Q.tettoFino||0)?Math.max(Q.t,Q.tetto):1,Q.t*SU_RITMO); Q.su++; } } }
+      /* 22 dicembre 2026 (l'utente, dall'iPhone: «dopo che parte una scena e torno alla versione normale riprende leggermente a scattare»): durante la scena la vista è vicina e
+         leggera, la scala sale, e tornando alla vista larga restava alta, perché lì il processore lavora oltre la soglia e la discesa è vietata (misura: 0,696 fermo invece di
+         0,62, un quarto di pixel in più). Ora, dove il tempo della scheda grafica non c'è, si ricorda la scala trovata a ogni distanza (una casella ogni raddoppio) e tornando
+         a quella distanza si riparte da lì, se è più bassa; poi sale da sé se può. A ogni cambio d'anno si dimentica. */
+      if(!conGpu && RM.controlli){ var bM=Math.round(Math.log2(Math.max(1,camera.position.distanceTo(RM.controlli.target)))); if(Q.memAnno!==annoScala){ Q.mem={}; Q.memAnno=annoScala; }
+        if(bM!==Q.memB){ Q.memB=bM; Q.memDa=ora; Q.memFatta=false; } else if(!Q.memFatta && ora-Q.memDa>350){ Q.memFatta=true; if(Q.mem[bM]>Q.t){ Q.tetto=Math.max(Q.tetto||0,Q.mem[bM]); Q.fermoSu=Math.min(Q.fermoSu,ora+500); } if(Q.mem[bM]<Q.t){ Q.t=Math.max(mn,Q.mem[bM]); Q.tetto=Q.t; Q.tettoFino=ora+20000; Q.fermoSu=ora+4000; Q.verifica=null; } }
+        else if(!disturbo2 && ora-Q.memDa>3000) Q.mem[bM]=Q.t; }
       if(Q.t<=mn+.001){ if(Q.alMinDa<0) Q.alMinDa=ora; } else Q.alMinDa=-1;
       if(MIN_BASSO<MIN_LATO && mn<MIN_LATO-.001 && Q.alMinDa>=0 && ora-Q.alMinDa>2500 && Q.ivE>T*1.35 && !disturbo2) rinuncia(ora);      // in fondo alla discesa da due secondi e mezzo e ancora oltre 22 millesimi a fotogramma: i sessanta non arrivano, si torna al limite di prima
       if(Q.s>=.999 && Q.t>=.999 && (!conGpu || PC_Q || Q.gpuE<T*.6)){ if(Q.pienaDa<0) Q.pienaDa=ora; } else Q.pienaDa=-1;      // per salire di gradino sui telefoni, con il tempo della scheda grafica, serve anche il margine (il gradino sopra costa fino a una volta e mezza); sul PC come prima
@@ -2593,7 +2600,7 @@ RM.scalaAdatta=(function(){
     piena:function(ms){ if(!attiva()) return true; return Q.pienaDa>=0 && (Q.ora||0)-Q.pienaDa>=ms; },
     /* dopo un cambio di gradino: f = pixel per punto di prima / di adesso; la scala riparte da lì (anche il valore corrente, perché il salto non si veda) */
     compensa:function(f){ if(!attiva() || !(f>0)) return; var mn=minimo(); Q.s=Math.max(mn,Math.min(1,Q.s*f)); Q.t=Math.max(mn,Math.min(1,Q.t*f)); Q.alMinDa=-1; Q.pienaDa=-1; },
-    stato:function(){ return {s:+Q.s.toFixed(3), t:+Q.t.toFixed(3), cap:+Q.cap.toFixed(3), min:+minimo().toFixed(3), gpu:+(Q.gpu*1000).toFixed(2), gpuE:+(Q.gpuE*1000).toFixed(2), metro:ext?'scheda grafica':'ritmo', attiva:attiva(), giu:Q.giu, su:Q.su, px:+(limita(DENS)*ALTA*Q.s).toFixed(2)}; },
+    stato:function(){ return {s:+Q.s.toFixed(3), t:+Q.t.toFixed(3), cap:+Q.cap.toFixed(3), min:+minimo().toFixed(3), gpu:+(Q.gpu*1000).toFixed(2), gpuE:+(Q.gpuE*1000).toFixed(2), metro:ext?'scheda grafica':'ritmo', attiva:attiva(), giu:Q.giu, su:Q.su, lav:+(Q.lavE*1000).toFixed(1), px:+(limita(DENS)*ALTA*Q.s).toFixed(2)}; },
     forza:function(s){ Q.forzata=s>0?Math.max(.3,Math.min(1,s)):null; },      // per le prove: forza(0,7) tiene la scala a 0,7; forza() la rilascia
     fissa:SCALA_FISSA };
   return api;

@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 22/12/26, 09:10 (commit cf96e4d). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 22/12/26, 10:58 (commit 2f4bc57). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -150,9 +150,8 @@ Casi per anno: 235 89, 300 89, 410 89, 550 88, 800 88, 852 88
 
 istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)
 
-Casi per anno: 235 0, 300 0, 410 0, 550 1, 800 1, 852 1
+Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
-1. albero (citta) sospesa — quanto 0.5 — x 961.6, z -454.9 — Santa Maria Maggiore (142 m) — 550, 800, 852
 
 ## appoggio.monumenti
 
@@ -281,43 +280,8 @@ Casi per anno: 235 2, 300 2, 410 1, 550 1, 800 1, 852 1
 
 alberi col piede del tronco sospeso oltre 50 cm su suolo, via o monumento (22 dicembre 2026; riserva 1609)
 
-Casi per anno: 235 0, 300 0, 410 0, 550 20, 800 35, 852 35
+Casi per anno: 235 0, 300 0, 410 0, 550 0, 800 0, 852 0
 
-1. tronco sospeso — quanto 7.2 — x 378.1, z 411.4 — Terrazza e tempio della Vigna Barberini (93 m) — 800, 852
-2. tronco sospeso — quanto 8.1 — x -340.4, z 1186.6 — Mura serviane (tratto dell'Aventino) (183 m) — 800, 852
-3. tronco sospeso — quanto 3.8 — x 272.3, z 704 — Settizodio (39 m) — 800, 852
-4. tronco sospeso — quanto 4 — x 1495.8, z 78.4 — Horti di Mecenate (286 m) — 800, 852
-5. tronco sospeso — quanto 3.7 — x 1385.6, z -60.2 — Horti di Mecenate (126 m) — 550, 800, 852
-6. tronco sospeso — quanto 3.3 — x 1193.6, z -586.2 — Santa Maria Maggiore (75 m) — 550, 800, 852
-7. tronco sospeso — quanto 3.9 — x -1665.8, z 730.6 — Horti di Cesare (442 m) — 550, 800, 852
-8. tronco sospeso — quanto 2.1 — x 434.9, z 715.9 — Settizodio (137 m) — 800, 852
-9. tronco sospeso — quanto 2.2 — x 194.5, z 1021.1 — Circo Massimo (212 m) — 800, 852
-10. tronco sospeso — quanto 1.9 — x -497.1, z 1059.2 — Santa Sabina (157 m) — 800, 852
-11. tronco sospeso — quanto 1.8 — x 961.6, z -454.9 — Santa Maria Maggiore (142 m) — 550, 800, 852
-12. tronco sospeso — quanto 2.1 — x 255.6, z -1527.8 — Horti di Lucullo (121 m) — 550, 800, 852
-13. tronco sospeso — quanto 1.7 — x 179.1, z -1428.6 — Horti di Lucullo (212 m) — 550, 800, 852
-14. tronco sospeso — quanto 1.7 — x 1239.1, z 890 — Santo Stefano Rotondo (278 m) — 800, 852
-15. tronco sospeso — quanto 1.3 — x 781.9, z -976.3 — Terme di Diocleziano (212 m) — 550, 800, 852
-16. tronco sospeso — quanto 1.4 — x 304.3, z -1426.9 — Horti di Lucullo (232 m) — 550, 800, 852
-17. tronco sospeso — quanto 1 — x 691.6, z -662.6 — Santa Maria Maggiore (379 m) — 550, 800, 852
-18. tronco sospeso — quanto 1.1 — x 400, z -1100 — Dioscuri del Quirinale (430 m) — 550, 800, 852
-19. tronco sospeso — quanto 1.4 — x -756.6, z -1627.4 — Mausoleo di Augusto (97 m) — 550, 800, 852
-20. tronco sospeso — quanto 1.1 — x -1242.1, z -309 — Teatro di Pompeo (223 m) — 800, 852
-21. tronco sospeso — quanto 1.1 — x 452.1, z -1249.6 — Terme di Diocleziano (441 m) — 550, 800, 852
-22. tronco sospeso — quanto 1.1 — x 427.8, z -1300 — Horti di Lucullo (400 m) — 550, 800, 852
-23. tronco sospeso — quanto 0.8 — x -724.3, z 150.6 — Isola Tiberina (60 m) — 800, 852
-24. tronco sospeso — quanto 1.1 — x 429.5, z -1425.2 — Horti di Lucullo (298 m) — 550, 800, 852
-25. tronco sospeso — quanto 1.1 — x 1074.3, z 1068.6 — Santo Stefano Rotondo (212 m) — 550, 800, 852
-26. tronco sospeso — quanto 1.1 — x -1364.4, z 739.8 — Horti di Cesare (424 m) — 800, 852
-27. tronco sospeso — quanto 1 — x 455.6, z -1500 — Horti di Lucullo (265 m) — 550, 800, 852
-28. tronco sospeso — quanto 0.9 — x -1355.5, z -775.8 — Arco di Graziano, Valentiniano e Teodosio (256 m) — 800, 852
-29. tronco sospeso — quanto 0.9 — x -1415.8, z -827.2 — Arco di Graziano, Valentiniano e Teodosio (177 m) — 800, 852
-30. tronco sospeso — quanto 0.6 — x 913.3, z -294 — Terme di Traiano (210 m) — 800, 852
-31. tronco sospeso — quanto 0.6 — x 515.5, z 863.4 — Settizodio (228 m) — 550, 800, 852
-32. tronco sospeso — quanto 0.8 — x -312, z 1653.8 — Piramide Cestia (134 m) — 550, 800, 852
-33. tronco sospeso — quanto 0.7 — x 955.5, z 1784.8 — Acquedotto Antoniniano (196 m) — 800, 852
-34. tronco sospeso — quanto 0.7 — x 1034.6, z 1787.6 — Acquedotto Antoniniano (139 m) — 550, 800, 852
-35. tronco sospeso — quanto 0.6 — x -559.2, z -1747.1 — Horti degli Acilii (193 m) — 550, 800, 852
 
 ## appoggio.zoccoli
 
@@ -373,7 +337,7 @@ Casi per anno: 235 20, 300 20, 410 22, 550 21, 800 19, 852 20
 
 passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille
 
-Casi per anno: 235 84, 300 89, 410 71, 550 153, 800 371, 852 249
+Casi per anno: 235 84, 300 90, 410 71, 550 153, 800 371, 852 249
 
 (per mille delle figure; i posti elencati sono il primo fotogramma)
 1. fuori — quanto 1 — x 38.5, z -55.2 — Fori — 852
