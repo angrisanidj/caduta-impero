@@ -1698,11 +1698,11 @@ var fermi=null, nFermi=0;      // i posti provati (una volta sola) e quanti ne s
 function postiFermi(){ var m=(RM.MONUMENTI||[]).filter(function(q){ return q.id==='emporio'; })[0]; if(!m || !m.g) return [];
   var c=Math.cos(m.ry), s=Math.sin(m.ry), yQ=m.g.position.y-.25;      // la cima della banchina: il muro del monumento va da -1,75 a -0,25 sotto la sua base
   function W(lx,lz){ return [m.x+lx*c+lz*s, m.z-lx*s+lz*c]; }
-  return FERMI.map(function(lx,k){ var ok=true;
-    [-.95,0,.95].forEach(function(dx){ [-.25,.25].forEach(function(dz){ var p=W(lx+dx,-14.45+dz); if(RM.hSuolo(p[0],p[1])>-.6 || (RM.MURA && RM.distLinea(p[0],p[1],RM.MURA,true)<.5)) ok=false;
+  return FERMI.map(function(lx,k){ var ok=true, zM=-13.2, zB=lx<-12?-14.03:-13.48;      // 22 dicembre 2026: zM la faccia del muro (era a -14,2 fino al 27 novembre 2026), zB la chiatta accostata; dove davanti al muro c'è la banchina bassa della Marmorata (lx fra -19,6 e -12,6) sta più in fuori
+    [-.95,0,.95].forEach(function(dx){ [-.25,.25].forEach(function(dz){ var p=W(lx+dx,zB+dz); if(RM.hSuolo(p[0],p[1])>-.6 || (RM.MURA && RM.distLinea(p[0],p[1],RM.MURA,true)<.5)) ok=false;
       (RM.ponti||[]).forEach(function(q){ if(Math.hypot(q.x-p[0],q.z-p[1])<4) ok=false; }); }); });      // nell'acqua, lontano da mura e ponti
-    var b=W(lx,-14.45), q=W(lx,-13.7);
-    return {ok:ok, x:b[0], z:b[1], ry:m.ry, mx:q[0], mz:q[1], yQ:yQ, tipo:TIPI_F[CARICHI_F[k]], prua:W(lx+1.25,-14.2), poppa:W(lx-1.25,-14.2), bp:W(lx+.8,-14.3), bq:W(lx-.8,-14.3)}; }); }
+    var b=W(lx,zB), q=W(lx,zM+.42);
+    return {ok:ok, x:b[0], z:b[1], ry:m.ry, mx:q[0], mz:q[1], yQ:yQ, tipo:TIPI_F[CARICHI_F[k]], prua:W(lx+1.25,zM), poppa:W(lx-1.25,zM), bp:W(lx+.8,zB+.15), bq:W(lx-.8,zB+.15)}; }); }
 var oF=new THREE.Object3D(), vF=new THREE.Vector3(), vG=new THREE.Vector3();
 function annoFermi(anno){ if(!fermi) fermi=postiFermi(); var q=RM.statoMonumento('emporio',anno), on=q.s0==='uso' && !(q.s1!=='uso' && q.t>.5);
   var quota=Math.min(1,D.interp(D.CURVE.commerci.punti,anno)/60); nFermi=on?Math.round(NF*quota):0;      // come le barche che si muovono (quotaBarche)

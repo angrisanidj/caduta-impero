@@ -2404,3 +2404,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TABULARIUM dal Foro, SANTI COSMA E DAMIANO dalla via Sacra, TROFEI DI MARIO, fianco della BASILICA DI MASSENZIO (stucco chiaro).
 - TELEFONO: gli stessi archi da vicino; dire se scatta quando i rilievi compaiono.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 279 (22 dicembre 2026, sera): monumenti corretti sulle fonti, voti prima e dopo
+
+- VESTALI e tempio di VESTA nel Foro, 300 e 800: colonne di marmo colorato, cortile con tre vasche; dal 700 tre ali in rovina.
+- GIOVE CAPITOLINO, 450, 460 e 700, dall'alto: tetto tutto d'oro, metà d'oro, poi senza.
+- PALATINO dalla via Sacra: i due ordini di arconi della Domus Tiberiana.
+- MARMORATA, 300, dal fiume: rampe a coppie, blocchi col foro, chiatte accostate.
+- PIAZZA SALLUSTIO: l'aula rotonda in fondo alla valle. TEMPIO DEL SOLE: due cortili.
+- ARA PACIS, SCIPIONI, REGIA, CLOACA, mura serviane, PATRIARCHIO al Laterano.
+- VOTI: `src/design/voti-20261222.md`, con che cosa tira giù ciascuno.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.

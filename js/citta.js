@@ -2867,10 +2867,10 @@ RM.accessiCerca=function(ids,maxl,porte){      // porte (giro A): [{id,x,z,dx,dz
 /* La tabella (fatta con RM.accessiCerca il 5 dicembre 2026 sui monumenti che il collaudo dava senza ingresso): [monumento, x e z dell'ingresso, x e z dove il tratto arriva alla
    via o al vicolo]. DA RIFARE se cambiano vie, case, zone dei monumenti o ingressi (js/monumenti.js, INGRESSI). */
 var ACCESSI=[["vespasiano",-12.08,-1.55,-11.21,-0.59],["domusaugustana",33.38,59.25,37.83,60.4],["odeon",-88.78,-50.45,-85.78,-50.45],
-  ["scholae",-196,-92.92,-190.46,-89.72],["balbo",-49.25,-15.7,-43.71,-14.37],["termeagrippa",-74.13,-53.13,-75.17,-57],["argentari",-19.35,33.1,-21.4,29.54],      // balbo rifatto il 12 dicembre 2026, teatri passo 3, con la ricerca qui sopra dopo lo spostamento della voce: prima partiva a nord-est della Crypta vecchia
-  ["saepta",-54.85,-48.35,-53.22,-46.72],      // 20 dicembre 2026: tolto il tratto del propileo d'Ottavia, una riga scura di selce attraverso la piazza del circo Flaminio: il travertino arriva ora ai suoi gradini
+  ["scholae",-196,-92.92,-190.46,-89.72],["balbo",-49.25,-15.7,-43.71,-14.37],["termeagrippa",-75.98,-50.91,-80.08,-50.91],["argentari",-19.35,33.1,-21.4,29.54],      // balbo rifatto il 12 dicembre 2026, teatri passo 3, con la ricerca qui sopra dopo lo spostamento della voce: prima partiva a nord-est della Crypta vecchia
+  ["saepta",-54.7,-48.35,-53.22,-46.72],["iseo",-47.3,-62.5,-31,-62.5],      // 20 dicembre 2026: tolto il tratto del propileo d'Ottavia, una riga scura di selce attraverso la piazza del circo Flaminio: il travertino arriva ora ai suoi gradini
   ["esquilino",131.55,-16.25,125.85,-16.25],["statiovigilum1",-28.24,-68,-31.23,-66.61],
-  ["castraperegrina",87.2,91.49,88.53,90.42],["castramisenatium",111.39,23.2,114.1,22.49],["horreaagrippiana",-0.6,16.63,-2.44,13.65],
+  ["castraperegrina",100.54,90.33,105.93,85.56],["castramisenatium",92.77,21.02,102.67,20.93],["horreaagrippiana",-0.6,16.63,-2.44,13.65],
   ["circo",-17.82,48.35,-16.63,47.43],["concordia",-6.78,-3.45,-7.3,-1.73],["saturno",-8.89,-0.59,-9.46,-1.29],["arcoaugusto",5.7,6.53,3.54,5.26],["massenzio",23.34,11.56,22.71,12.46],
   ["lorenzo",291.15,-102.63,283.72,-110.05],      // 20 dicembre 2026: tolto il tratto del portico di Pompeo: la via 49 gli passa davanti
   ["costanza",267.7,-333.32,273.85,-327.17],["cellaevinariae",-145.44,-1.8,-146.34,-0.72],

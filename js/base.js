@@ -323,7 +323,7 @@ if(RM.luce2){
       '{ vec3 rmU = hemisphereLights[ i ].direction; vec3 rmL = directionalLights[ 0 ].direction; vec3 rmH = rmL - rmU * dot( rmL, rmU ); float rmLh = length( rmH );',
       '  if( rmLh > 0.05 ){ rmH /= rmLh; float rmF = max( dot( geometry.normal, - rmH ), 0.0 ); rmF *= 1.0 - abs( dot( geometry.normal, rmU ) ); irradiance += hemisphereLights[ i ].groundColor * ( RM_RIMBALZO * rmF ); } }',
       '#endif'].join(String.fromCharCode(10)));
-  THREE.ShaderChunk.lights_fragment_begin='#define RM_RIMBALZO 0.6'+String.fromCharCode(10)+THREE.ShaderChunk.lights_fragment_begin;
+  THREE.ShaderChunk.lights_fragment_begin='#define RM_RIMBALZO 1.15'+String.fromCharCode(10)+THREE.ShaderChunk.lights_fragment_begin;
 }
 /* Ombra morbida con metà delle letture (22 dicembre 2026, notte). three legge 16 punti della mappa delle ombre per ogni pixel, anche in pieno sole o in piena ombra. Qui se ne leggono prima otto,
    i quattro attorno al punto e i quattro angoli del riquadro: se sono tutti d'accordo la risposta è quella; se no si leggono gli altri otto e il conto è quello di three. Cambia solo un'ombra più
@@ -1978,7 +1978,7 @@ var VELO={ alto:RM.col(0xa9b2ba), basso:RM.col(0xcfc9ba), sole:RM.col(0xc4d0e6) 
 RM.applicaVelo=function(v){ if(Math.abs(v-RM.velo)<.004) return; RM.velo=v; RM.applicaLuce(RM.notte); };
 /* La luce della veste del PC (24 novembre 2026): sole più caldo e un poco più forte, cielo più azzurro che riempie le ombre con una tinta fredda, la terra che rimanda
    un riflesso caldo; orizzonte meno giallo, perché la foschia della distanza (negli effetti a tutto schermo) è azzurrina. La notte resta quella di prima. */
-var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(RM.luce2?0xc2cfe0:0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.46, esp:.9 }, G1=G; RM.luceVeste=G2;
+var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(RM.luce2?0xc2cfe0:0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.74, esp:.9 }, G1=G; RM.luceVeste=G2;
 /* Il colore del sole (21 dicembre 2026, giro della pietra; riserve 1506, 1541 e 1568): ffd9a6 tingeva tutto di 6-14 unità di croma (misure in src/prove/gpietra/diagnosi.md): travertino e marmo
    uscivano crema e uguali fra loro, i mattoni arancio. Ora ffe7cc, circa metà del giallo, a pari luce (iSole 2,9 invece di 3,2): resta più caldo del cielo, che riempie le ombre d'azzurro.
    Nella penombra dell'interno dell'800 (PEN 0) e di notte resta la luce di prima. SOLE_VECCHIO è quel colore, usato lì. ?pietra=prima rimette tutto com'era prima di questo giro. */
@@ -3112,6 +3112,13 @@ RM.vertici=(function(){
     g.dispose();      // se il primo disegno parziale l'aveva già caricata, la scheda grafica lascia i vecchi tamponi e prende i nuovi
     dati.prima+=n; dati.dopo+=nu; dati.geo++; g.userData.vertici=[n,nu];
     return 1; }
+  /* I dettagli minuti segnati da B.fine (js/costruttore.js) passano in coda, a gruppi interi di tre vertici: g.userData.grosso è quanti ne restano davanti */
+  function inCoda(g){ var F=g.attributes.fine, f=F.array, n=F.count, i, k, j, nome, a, z, d, s, nG=0; g.deleteAttribute('fine');
+    if(g.index || (g.userData&&g.userData.codaFissa)) return; for(i=0;i<n;i+=3) if(!f[i]) nG+=3; if(nG===n || nG===0) return;
+    for(nome in g.attributes){ a=g.attributes[nome]; if(a.count!==n || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) return; }
+    for(nome in g.attributes){ a=g.attributes[nome]; z=a.itemSize*3; s=a.array; d=new s.constructor(s.length); j=0; k=nG/3*z;
+      for(i=0;i<n;i+=3){ var o=i/3*z, e=o+z; if(f[i]) while(o<e) d[k++]=s[o++]; else while(o<e) d[j++]=s[o++]; } a.array=d; a.needsUpdate=true; }
+    g.userData.grosso=nG; dati.fini=(dati.fini||0)+n-nG; }
   function applica(){
     var t0=performance.now(), esclusi=new Set(), scelti=new Set(), i, g;
     scene.traverse(function(o){ if(!o.geometry) return;
@@ -3120,6 +3127,8 @@ RM.vertici=(function(){
       if(viva) esclusi.add(o.geometry); else scelti.add(o.geometry); });
     for(i=0;i<reg.length;i++){ g=WR?reg[i].deref():reg[i]; if(g && !g.userData.morta && !esclusi.has(g)) scelti.add(g); }
     reg.length=0;
+    esclusi.forEach(function(x){ if(x.attributes && x.attributes.fine) x.deleteAttribute('fine'); });
+    scelti.forEach(function(x){ if(!esclusi.has(x) && x.attributes.fine) inCoda(x); });
     scelti.forEach(function(x){ if(esclusi.has(x)) return; dati.esaminate++; if(!indicizza(x)) dati.saltate++; });
     cacheV=idxV=null; scarto.length=0; dati.fatto=true; dati.ms=+(performance.now()-t0).toFixed(1); }
   if(!NO) document.addEventListener('DOMContentLoaded',function(){ try{ applica(); }catch(e){ console.warn('Vertici riusati: interrotto',e); } });

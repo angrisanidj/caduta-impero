@@ -107,7 +107,7 @@ var mura=(function(){
   function finestre(B,x0,x1,y,h,w,n,zf){ B.aperture(x1,zf+.07,x0,zf+.07,n,y,h,w); }      // vani scuri sulla faccia esterna (zf), da x0 a x1
   function tonda(B,x,r,h,col,o){ o=o||{}; var zc=o.zc!=null?o.zc:-.17, y0=o.base||0;      // torre semicircolare che sporge fuori dalla cortina; o.zoc: zoccolo [colore, altezza]; o.fin: file di finestre
     if(o.zoc) B.cilindro(r+.01,o.zoc[1],x,y0,zc,o.zoc[0],null,16);
-    B.cilindro(r,h-y0,x,y0,zc,col,null,16).cilindro(r+.03,.05,x,h,zc,col,null,16);
+    var LT=RM.telDef||RM.piccolo||MURA_PR?16:28; B.cilindro(r,h-y0,x,y0,zc,col,null,LT).cilindro(r+.03,.05,x,h,zc,col,null,LT); if(LT>16&&!y0&&!o.zoc) B.cilindro(r+.025,.12,x,0,zc,TRAV,r+.012,LT); if(LT>16) B.cilindro(r+.018,.035,x,y0+(h-y0)*.62,zc,col,null,LT);      // 22 dicembre 2026: zoccolo e una cornice (schema)
     for(var k=0;k<5;k++){ var a=PI*(1.12+k*.19); B.scatola(.1,.12,.1,x+Math.cos(a)*(r-.04),h+.05,zc+Math.sin(a)*(r-.04),col); }
     (o.fin||[]).forEach(function(y){ [-.55,0,.55].forEach(function(a){ var ax=x+Math.sin(a)*(r+.004), az=zc-Math.cos(a)*(r+.004); B.dentro(ax,0,az,-a,function(C){ C.vano(0,y,0,1,0,.07,.16); }); }); });
   }
@@ -121,6 +121,15 @@ var mura=(function(){
     if(o.basso){ RM.muroForato(B,W,o.basso[1],dc,forn,o.basso[0],0); if(H>o.basso[1]) B.scatola(W,H-o.basso[1],dc,0,o.basso[1],0,col); }
     else RM.muroForato(B,W,H,dc,forn,col,0);
     if(o.merli!==false) merli(B,-W/2+.06,W/2-.06,H,-dc/2+.05,o.merliCol||col);
+    if(MURA_PR||RM.telDef||RM.piccolo) return;
+    /* 22 dicembre 2026 (rassegna dei voti): gli archi delle porte erano fori ritagliati in un muro liscio. Ora hanno l'archivolto (conci di travertino o due giri di mattoni), le imposte, una cornice dove il paramento cambia o sopra
+       l'arco e una sotto i merli, sulle due facce. Cornici e archivolti ci sono sulle porte rimaste; misure e sporti qui sono schema */
+    var cg=o.basso?RM.col(0xcfc7b6):MAT.clone().multiplyScalar(.8), cc=o.basso?o.basso[0]:TRAV, top=0;
+    [1,-1].forEach(function(q){ B.dentro(0,0,0,q>0?0:PI,function(B){ forn.forEach(function(f){ if(f[3]) return; var x=f[0]*q, a=f[1]/2, ys=f[2]-a, g=Math.min(.09,a*.34), k, M=18, z=dc/2+.006; top=Math.max(top,f[2]+g);
+        for(k=0;k<M;k++){ var t0=PI*(1-k/M)-.01, t1=PI*(1-(k+1)/M)+.01, c0=Math.cos(t0), s0=Math.sin(t0), c1=Math.cos(t1), s1=Math.sin(t1), e=a+g; B.quad([x+a*c0,ys+a*s0,z],[x+a*c1,ys+a*s1,z],[x+e*c1,ys+e*s1,z],[x+e*c0,ys+e*s0,z],cg); }
+        [-1,1].forEach(function(k){ B.scatola(g*1.25,.045,.03,x+k*(a+g*.6),ys-.045,dc/2,cc); }); }); }); });      // le imposte
+    var y1=o.basso?Math.max(o.basso[1],top+.03):top+.05; if(y1<H-.12) B.scatola(W-.01,.045,dc+.05,0,y1,0,cc);
+    B.scatola(W-.01,.04,dc+.04,0,H-.06,0,col===TRAV?TRAV:cg);
   }
   function muretti(B,H){ [[-2.1,-1.5],[1.5,2.8]].forEach(function(q){ B.scatola(q[1]-q[0],H,.34,(q[0]+q[1])/2,0,0,MAT); merli(B,q[0]+.06,q[1]-.06,H,-.12,MAT); }); }      // porta Maggiore: la cinta fino ai fianchi dell'arco di Claudio
   function due(l,h,p){ return [[-(l+p)/2,l,h],[(l+p)/2,l,h]]; }      // due fornici divisi da un pilone largo p
@@ -957,16 +966,22 @@ var acque=(function(){
     [.35,.7,1].forEach(function(f){ B.scatola(2*mezzo,.04,.06,0,alto*f-.04,larga+.12,P.tronco).scatola(2*mezzo,.04,.06,0,alto*f-.04,-larga-.12,P.tronco); }); }
   /* un'arcata fra due pile: i due fianchi sotto l'impalcato e l'intradosso, a mezzo ovale (23 novembre 2026: prima i ponti erano tavole posate su quattro blocchi).
      Il numero delle arcate è lo stesso per tutti e non è quello di ciascun ponte vero. */
-  function arcata(B,x0,x1,ys,yc,w,col){ var N=8, k, xa, xb, ya, yb;
+  function arcata(B,x0,x1,ys,yc,w,col){ var N=RM.telDef||RM.piccolo?8:16, k, xa, xb, ya, yb;
     for(k=0;k<N;k++){ xa=x0+(x1-x0)*k/N; xb=x0+(x1-x0)*(k+1)/N; ya=ys+(yc-ys)*Math.sin(Math.PI*k/N); yb=ys+(yc-ys)*Math.sin(Math.PI*(k+1)/N);
-      B.quad([xa,ya,w],[xb,yb,w],[xb,yc,w],[xa,yc,w],col).quad([xb,yb,-w],[xa,ya,-w],[xa,yc,-w],[xb,yc,-w],col).quad([xa,ya,-w],[xb,yb,-w],[xb,yb,w],[xa,ya,w],col); } }
+      B.quad([xa,ya,w],[xb,yb,w],[xb,yc,w],[xa,yc,w],col).quad([xb,yb,-w],[xa,ya,-w],[xa,yc,-w],[xb,yc,-w],col).quad([xa,ya,-w],[xb,yb,-w],[xb,yb,w],[xa,ya,w],col); }
+    if(RM.telDef||RM.piccolo||x1-x0<.5) return;
+    /* 22 dicembre 2026 (rassegna dei voti): la ghiera dell'arcata, un anello di conci di 70 cm che sporge 5 cm sui due fianchi, più chiaro del muro. Le ghiere di travertino si vedono sui ponti rimasti; qui misura e sporto sono schema */
+    var cx=(x0+x1)/2, a=(x1-x0)/2, h=yc-ys, g=Math.min(.07,a*.14), M=20, p=w+.005, c=RM.col(0xcfc7b6);
+    function pt(e,t,z){ return [cx+(a+e)*Math.cos(t),Math.min(yc-.006,ys+(h+e)*Math.sin(t)),z]; }
+    for(k=0;k<M;k++){ var t0=Math.PI*(1-k/M)-.012, t1=Math.PI*(1-(k+1)/M)+.012;
+      B.quad(pt(0,t0,p),pt(0,t1,p),pt(g,t1,p),pt(g,t0,p),c).quad(pt(0,t1,-p),pt(0,t0,-p),pt(g,t0,-p),pt(g,t1,-p),c); } }
   function ponte(B,parti,q,rot,nord){      // parti: 'tutto', 'rotto' (senza un'arcata), 'pile'. Restituisce i piedi delle rampe. nord: dove finisce l'impalcato dal lato +x (di norma 7,5, come dall'altro)
     var piedi=null, nN=nord||7.5;
     [-4.4,-1.5,1.5,4.4].forEach(function(x){ B.scatola(.5,parti==='pile'?.45:.6,.5,x,0,.75,P.travertino,Math.PI/4).scatola(.5,parti==='pile'?.45:.6,.5,x,0,-.75,P.travertino,Math.PI/4); });      // i rostri delle pile
     if(parti!=='pile') (parti==='rotto'?[[-5.6,-4.75],[-4.05,-1.85],[4.75,5.6]]:[[-5.6,-4.75],[-4.05,-1.85],[-1.15,1.15],[1.85,4.05],[4.75,5.6]]).forEach(function(c){ arcata(B,c[0],c[1],.25,.87,.65,P.travertino); });
     if(parti!=='pile'){ piedi=rampe(B,q,rot,nN===7.5?7.5:[7.5,nN],1.15,.65,P.travertino,suolo);
-      if(parti==='rotto'){ B.scatola(6.8,.3,1.3,-4.1,.85,0,P.travertino).scatola(5.2,.3,1.3,4.9,.85,0,P.travertino); }      // manca il tratto fra le due pile centrali
-      else B.scatola(7.5+nN,.3,1.3,(nN-7.5)/2,.85,0,P.travertino).scatola(7.5+nN,.16,.12,(nN-7.5)/2,1.15,.6,P.travertino).scatola(7.5+nN,.16,.12,(nN-7.5)/2,1.15,-.6,P.travertino);
+      if(parti==='rotto'){ B.scatola(6.8,.3,1.3,-4.1,.85,0,P.travertino).scatola(5.2,.3,1.3,4.9,.85,0,P.travertino); parapetti(B,-7.5,-.9,1.15,.65,.1,P.travertino); parapetti(B,2.5,7.5,1.15,.65,.1,P.travertino); }      // manca il tratto fra le due pile centrali
+      else { B.scatola(7.5+nN,.3,1.3,(nN-7.5)/2,.85,0,P.travertino); parapetti(B,-7.5,nN,1.15,.65,.1,P.travertino); }
     }
     [-4.4,-1.5,1.5,4.4].forEach(function(x){ B.scatola(.7,parti==='pile'?.6:.9,1.5,x,0,0,P.travertino); });
     if(parti!=='pile') B.scatola(2,.9,1.3,-6.6,0,0,P.travertino).scatola(nN===7.5?2:nN-5.6,.9,1.3,nN===7.5?6.6:5.6+(nN-5.6)/2,0,0,P.travertino);
@@ -974,9 +989,15 @@ var acque=(function(){
   }
   /* Un ponte con le arcate misurate (il Fabricio e il Cestio): parti è la fila, da sinistra a destra, di [larghezza, freccia dell'arco] (freccia 0: muratura piena dal fiume
      all'impalcato); db: intradosso dell'impalcato, yTop: il piano; coordinate locali, origine a -0,5 (il pelo dell'acqua). Restituisce la metà della lunghezza */
+  /* 22 dicembre 2026 (rassegna dei voti): i parapetti e, sotto, la cornice che corre lungo l'impalcato; ogni 5 m un pilastrino. Schema, uguale per tutti i ponti di pietra */
+  function parapetti(B,xa,xb,y,larga,s,col){ var L=xb-xa, xc=(xa+xb)/2, c=RM.col(0xcfc7b6), k, n;
+    [1,-1].forEach(function(q){ B.scatola(L,.11,s,xc,y,q*(larga-s/2),col);
+      if(RM.telDef||RM.piccolo) return;
+      B.scatola(L,.03,s+.024,xc,y+.11,q*(larga-s/2),c).scatola(L-.02,.045,.05,xc,y-.06,q*(larga+.02),c);
+      n=Math.max(2,Math.round(L/.5)); for(k=0;k<=n;k++) B.scatola(.06,.17,s+.04,xa+.03+(L-.06)*k/n,y+.004,q*(larga-s/2),c); }); }
   function misurato(B,parti,larga,db,yTop,col){ var tot=parti.reduce(function(a,p){ return a+p[0]; },0), x=-tot/2;
     parti.forEach(function(p){ var x1=x+p[0]; if(p[1]) arcata(B,x,x1,db-p[1],db,larga,col); else B.scatola(p[0],db,2*larga,(x+x1)/2,0,0,col); x=x1; });
-    B.scatola(tot,yTop-db,2*larga,0,db,0,col).scatola(tot,.14,.1,0,yTop,larga-.05,col).scatola(tot,.14,.1,0,yTop,-larga+.05,col);      // impalcato e parapetti
+    B.scatola(tot,yTop-db,2*larga,0,db,0,col); parapetti(B,-tot/2,tot/2,yTop,larga,.1,col);      // impalcato e parapetti
     return tot/2; }
   /* il Sublicio, di legno: stilate di due pali con la traversa, ogni undici metri, e l'impalcato di tavole. Forma, passo e misure sono uno schema: la fonte dice solo che era di legno */
   function legname(B,mezzo,larga,yTop){ var x;

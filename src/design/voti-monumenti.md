@@ -1,5 +1,7 @@
 # Voti ai monumenti principali (rassegna del 6 dicembre 2026)
 
+AGGIORNAMENTO DEL 22 DICEMBRE 2026: i voti in vigore, prima e dopo le correzioni, stanno in `src/design/voti-20261222.md` (media da 4,85 a 5,12; nessun 8). Quelli sotto sono la rassegna del 6 dicembre e restano per il metodo.
+
 Rassegna di sola lettura sulla versione `73b5231` (20261206-0242). Catture con Edge senza finestra a «media», 1280 x 800, `?camera=libera`, per ogni monumento: da terra (occhio a 1,7 m, dal lato dell'ingresso quando `INGRESSI` lo dice, altrimenti da sud), a mezza distanza dall'alto (circa 60 m sopra, 100-250 m di lato), nell'anno d'uso e nell'800 (o nell'anno della rovina). Per i grandi anche una cattura «vicino» (40-60 m dal bordo). La camera è stata scelta da uno script che scarta le viste coperte (raggi verso il monumento); le catture sono state guardate una per una, e dove la vista non vale è scritto nella riga.
 
 ## Riassunto
