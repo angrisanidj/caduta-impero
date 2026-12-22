@@ -73,7 +73,7 @@
         var im=o.instanceMatrix.array;
         while(r.ii<o.count){
           if(r.ti===0){ M4.fromArray(im,r.ii*16); MI.multiplyMatrices(o.matrixWorld,M4); SF.copy(g.boundingSphere).applyMatrix4(MI);
-            if(!(SF.radius>1e-5) || !tocca(r,SF.center.x,SF.center.z,SF.radius)){ r.ii++; continue; } }
+            if(!(SF.radius>1e-5) || !tocca(r,SF.center.x,SF.center.z,SF.radius)){ r.ii++; if((r.ii&63)===0 && performance.now()>fine) return false; continue; } }      // il tempo si guarda anche qui: migliaia di istanze lontane in fila superavano la fetta
           else { M4.fromArray(im,r.ii*16); MI.multiplyMatrices(o.matrixWorld,M4); }
           var k=geoTri(r,o,MI,r.ti,fine); if(k>=0){ r.ti=k; return false; } r.ti=0; r.ii++;
           if(performance.now()>fine) return false; }
@@ -160,7 +160,11 @@
   RM.renderer.domElement.addEventListener('pointerdown',gesto);
   RM.renderer.domElement.addEventListener('wheel',gesto,{passive:true});
   RM.controlli.addEventListener('start',gesto);
-  RM.frame.push(function(){ if(coda.length && mano) lavora(urgente?(TOCCO?6:8):FETTA); urgente=false; });      // fette di 6-8 millesimi solo finché l'occhio è basso dove la pianta manca (pochi fotogrammi)
+  /* 22 dicembre 2026 (l'utente dal telefono: «quando c'è una scena l'immagine completa rallenta … verifica se non rimane qualcosa attivato»): chi scendeva vicino, come fa ogni
+     scena, e poi tornava alla vista completa si portava dietro questo lavoro, un pezzo a ogni fotogramma per molti secondi, dove nessun muro si può toccare. Ora sopra gli 800 m
+     la fila si lascia andare, coi riquadri non finiti: tornando giù si chiedono di nuovo. */
+  function lascia(){ coda.forEach(function(r){ riq.delete(chiave(r.i,r.j)); }); coda.length=0; ultimo=null; chiesto=null; }
+  RM.frame.push(function(){ if(coda.length && mano){ var cp=RM.camera.position; if(cp.y-RM.hRapida(cp.x,cp.z)>85) lascia(); else lavora(urgente?(TOCCO?6:8):FETTA); } urgente=false; });      // fette di 6-8 millesimi solo finché l'occhio è basso dove la pianta manca (pochi fotogrammi)
   RM.moduli.push(function(anno){ if(anno!==annoR){ annoR=anno; riq.clear(); ultimo=null; coda.length=0; ha=false; chiesto=null; } });      // ogni anno ha le sue case e i suoi monumenti: la pianta si rifà quando serve
   RM.vincoloCamera={ urta:urta, attraversa:attraversa, conta:conta, mano:function(s){ mano=s!==false; ha=false; },
     tutto:function(x,z,rag){ chiedi(x,z,rag); var t0=performance.now(); while(coda.length) lavora(1e6); return performance.now()-t0; },

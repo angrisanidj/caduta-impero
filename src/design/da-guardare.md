@@ -2421,3 +2421,7 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - GIUNONE MONETA sull'Arx, dal Foro e dal Campidoglio: basamento e rupe.
 - MAGAZZINI DI SEIO, 235 e 300, sotto il Testaccio; HORTI DI DOMIZIA, 235, a est del mausoleo di Adriano.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 281 (23 dicembre 2026, notte): scena e vista intera sul telefono
+
+- IPHONE, tappa dell'800 o del 410: «Guarda la scena», poi allargare fino a tutta la città, durante la scena e dopo averla chiusa. Deve scorrere come prima della scena.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

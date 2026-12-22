@@ -1171,6 +1171,11 @@ function zoneScene(forza){
    a 4x da 20 a 43 millesimi, uno scatto ogni tre secondi, anche a camera ferma). Ora la griglia nuova si scrive a parte, al più un millesimo per fotogramma, una maglia per volta,
    con gli stessi vertici di prima; finché non è finita vale quella di prima, poi si scambiano. Al cambio di ciò che è acceso (zoneDaRifare) resta tutto in un fotogramma, come prima. */
 var zP=null, occB=new Uint8Array(ONX*ONZ);
+/* 22 dicembre 2026: ogni tre secondi solo mentre una scena si muove davvero (e una volta appena finita); prima si rifaceva per sempre, anche coi soli ponteggi fermi e dalla
+   vista completa, dove le persone sono di un punto (lì si aspetta di tornare vicino) */
+var mossaPrima=false;
+function scenaMossa(){ var m=!!(RM.scenaInCorso&&RM.scenaInCorso()), era=mossaPrima; if(RM.camera && RM.controlli && RM.camera.position.distanceTo(RM.controlli.target)>220) return false; mossaPrima=m; return m||era||firmaZone()!==occFirma; }
+function firmaZone(){ var ch=RM.scene.children, f='', k, c; for(k=IDX_VITA;k<ch.length;k++){ c=ch[k]; if(c.visible && c.userData.gruppo!=='vita' && !c.isPoints && !c.userData.noZona) f+=k+','; } return f+'|'+RM.vitaEvita.length; }      // che cosa è acceso adesso
 function segnaUno(o){ var g=o.geometry, P=g&&g.attributes&&g.attributes.position, j, st;      // segnaOggetto senza i figli
   if(!P || !(o.isMesh||o.isLine)) return;
   if(o.isInstancedMesh){ st=Math.max(1,Math.floor(o.count/1500)); for(j=0;j<o.count;j+=st){ o.getMatrixAt(j,mT); vT.setFromMatrixPosition(mT).applyMatrix4(o.matrixWorld); segna(vT.x,vT.z,1.5); } }
@@ -1816,7 +1821,7 @@ RM.frame.push(function(dt){
   tempo+=dt; if(!MENO_MOTO) uPasso.value=tempo;
   if(vieDaRifare){ vieDaRifare=false; scegliVie(annoOra); scegliCarri(annoOra); }
   if(zoneDaRifare){ occT=tempo; zP=null; zoneScene(false); zoneDaRifare=false; }      // le scene accese tengono libero il loro posto (e se si muovono, ogni tre secondi: a pezzi, zoneAvvia e zonePasso)
-  else if(occN && tempo-occT>3){ occT=tempo; if(!zP) zoneAvvia(); }
+  else if(occN && tempo-occT>3){ occT=tempo; if(!zP && scenaMossa()) zoneAvvia(); }
   if(zP) zonePasso(1);
   provaLuoghi(annoOra,1.5);      // i posti liberi dei luoghi affollati, al più un millesimo e mezzo per fotogramma
   LUOGHI.forEach(function(L){ if(L.porto) banchiVisibili(L.vis && !!L.ok && !!L.banchi); });
