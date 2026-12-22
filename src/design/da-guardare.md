@@ -2363,3 +2363,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LA PIAZZA DEL FORO con la gente: passi diversi, gruppi che parlano, ombre a terra.
 - FLUIDITÀ: il Foro, nel 300 e nell'800, girando la camera piano.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, qualità «massima».
+
+## Scheda 274 (22 dicembre 2026): la città da vicino, secondo giro
+
+- LE STRADE ad altezza d'uomo, 300: basoli di lava di taglie diverse, giunti scuri, solchi delle ruote. Fuori dalle vie, terra con ghiaia minuta.
+- LE ROVINE DELLE CASE, 800, dalla Suburra al Celio: cime a scalini, brecce, intonaco caduto a orli irregolari; i mucchi di macerie hanno pezzi di muro riconoscibili.
+- LE CASE ALTOMEDIEVALI, 800, a Trastevere e nei nuclei: scala di pietra, finestre vere, tetti di scandole e di paglia, zoccolo di pietre, recinti e pozzi.
+- IL VERDE SUI RUDERI: alberi, cespugli ed edera di foglie, al posto delle sagome piene. Guardare Terme di Caracalla e Foro, 800.
+- AVVICINARSI piano a un gruppo di case dell'800: a circa duecento metri compaiono i particolari. Dire se il passaggio si nota.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, qualità «massima».

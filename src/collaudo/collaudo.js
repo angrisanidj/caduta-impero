@@ -283,7 +283,7 @@ function acquedotti(K){ var E=(RM.campateAcquedotti||[]).filter(function(e){ ret
 
 /* ================= APPOGGIO (per specie, con la quota del piede vera) ================= */
 function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra il suolo disegnato in un angolo, o il terreno sopra la cima del muro'),
-  C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)'),
+  C2=classe('porte delle mura: piede sopra il suolo disegnato al centro, o fondazione più profonda dei 3 m più il dislivello (dal 271)'), C9=classe('alberi col piede del tronco sospeso oltre 50 cm su suolo, via o monumento (22 dicembre 2026; riserva 1609)'), C3=classe('istanze di alberi e chiese minori con la base sospesa oltre 50 cm (nessun punto della base a meno di 50 cm da suolo, via o monumento)'),
     C4=classe('case (isolati) con la parte cieca dello zoccolo più alta di 5 m: sotto la soglia i primi 9 m sono piani con finestre e botteghe, sotto è sostruzione (dal 4 dicembre 2026, sera: prima si contava tutto lo zoccolo, b.y meno b.piedeY, oltre 5 m); quanto = metri di parte cieca'),
     C7=classe('case (isolati) con più di 9 m di muro sotto la soglia (dalla base della casa, b.y meno 1,5 m, al suolo disegnato più basso del lotto): i lotti troppo ripidi per un terrazzo; quanto = metri'),
     C6=classe('case (isolati, anche in rovina e i lotti dei nuclei altomedievali) sepolte: il suolo disegnato, nella griglia 7 x 7 del lotto o lungo il perimetro dei muri, arriva a meno di 3 m dalla cima del muro, o sopra (dal 4 dicembre 2026, sera; prima: più di 1 m sopra la soglia); quanto = metri che mancano ai 3 m'),
@@ -312,17 +312,18 @@ function appoggio(K){ var C=classe('case (isolati) col piede più di 50 cm sopra
   if(ANNO>=271) (RM.porte||[]).forEach(function(p){ if(p.y==null) return; var piede=p.y+.3, g=RM.hSuolo(p.x,p.z), sotto=g-piede, dis=(p.dislivello||0);
     if(piede-g>.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': base sospesa '+mt(piede-g)+' m',Math.round((piede-g)*U*10)/10);
     else if(sotto>dis+.05) caso(C2,p.x,p.z,(p.nome||p.id||'porta')+': fondazione sotto il suolo di '+mt(sotto+.3)+' m (attesi 3 + '+mt(dis)+')',Math.round((sotto-dis)*U*10)/10); });
-  /* istanze: per gruppo citta (alberi), nuclei, mura; la base della scatola contro suolo, vie e monumenti */
+  /* istanze: per gruppo citta (alberi), nuclei, mura; la base della scatola contro suolo, vie e monumenti. Dal 22 dicembre 2026 per gli alberi conta anche il piede del tronco (le chiome a ciuffi hanno una scatola larga il doppio, che sporge dai terrazzi) e una classe a parte, appoggio.tronchi, guarda solo quello, con la quota del piede stesso: gli alberi sono un poco inclinati e l'angolo di una scatola larga scende */
   var M=new THREE.Matrix4(), W=new THREE.Matrix4(), V=new THREE.Vector3(), per={};
   RM.scene.traverse(function(ob){ if(!ob.isInstancedMesh || !vis(ob)) return; var gr=ob.userData.gruppo||'-'; if(gr==='vita'||gr==='monumenti') return;
     var g=ob.geometry; if(!g.boundingBox) g.computeBoundingBox(); var bb=g.boundingBox, alto=bb.max.y-bb.min.y, largo=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);
     /* solo alberi (gruppo citta) e chiese minori (nuclei): le maglie senza gruppo (mura, ponti, pezzi degli acquedotti) hanno la scatola che non parte dal piede e danno solo falsi casi */
     var specie=gr==='citta'?(alto>largo*1.2&&largo<2?'albero':null):(gr==='nuclei'?'chiesa minore':null); if(!specie) return;
     for(var k=0;k<ob.count;k++){ ob.getMatrixAt(k,M); W.multiplyMatrices(ob.matrixWorld,M); if(Math.abs(W.elements[0])+Math.abs(W.elements[5])+Math.abs(W.elements[10])<1e-6) continue;
-      var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z]); });
-      var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo-gy); if(lo-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo)<=.05){ ok=true; return; } });
+      var lo=1e9, pts=[]; [[bb.min.x,bb.min.z],[bb.max.x,bb.min.z],[bb.min.x,bb.max.z],[bb.max.x,bb.max.z],[(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2]].concat(gr==='citta'?[[0,0]]:[]).forEach(function(p){ V.set(p[0],bb.min.y,p[1]).applyMatrix4(W); lo=Math.min(lo,V.y); pts.push([V.x,V.z,V.y]); });
+      var ok=false, sc=1e9; pts.forEach(function(p){ if(ok) return; var lo1=p===pts[5]?p[2]:lo; var gy=RM.hSuolo(p[0],p[1]); sc=Math.min(sc,lo1-gy); if(lo1-gy<=.05){ ok=true; return; } var col=colonna(p[0],p[1],function(t){ return t.su && t.o!=='suolo'; }); for(var i=0;i<col.length;i++) if(Math.abs(col[i].y-lo1)<=.05){ ok=true; return; } });
+      if(gr==='citta'){ var pt=pts[5], alt=pt[2]-RM.hSuolo(pt[0],pt[1]); if(alt>.05 && !colonna(pt[0],pt[1],function(t){ return t.su && t.o!=='suolo'; }).some(function(q){ return Math.abs(q.y-pt[2])<=.05; })) caso(C9,pt[0],pt[1],'tronco sospeso',Math.round(alt*U*10)/10,{specie:specie}); }
       if(!ok) caso(C3,pts[4][0],pts[4][1],specie+' ('+gr+') sospesa',Math.round(sc*U*10)/10,{specie:specie}); } });
-  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.zoccoli']=chiudi(C4,0); K['appoggio.sottoSoglia']=chiudi(C7,0); K['appoggio.sepolte']=chiudi(C6,0); K['appoggio.incassate']=chiudi(C8,0); }
+  K['appoggio.case']=chiudi(C,0); K['appoggio.porte']=chiudi(C2,0); K['appoggio.istanze']=chiudi(C3,1,true); K['appoggio.tronchi']=chiudi(C9,0,true); K['appoggio.zoccoli']=chiudi(C4,0); K['appoggio.sottoSoglia']=chiudi(C7,0); K['appoggio.sepolte']=chiudi(C6,0); K['appoggio.incassate']=chiudi(C8,0); }
 
 /* ================= SCALE E APPOGGIO DEI MONUMENTI (5 dicembre 2026, giro A) =================
    L'utente, dall'iPhone: «Ci sono delle scale dove non ci si arriva, altre che sono immerse nel terreno»; «L'arco di Tito è sospeso a mezz'aria?».

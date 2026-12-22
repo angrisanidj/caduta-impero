@@ -8946,22 +8946,76 @@ function statoUno(o,anno){
      accanto ma un ciuffo basso a lobi, largo da tre a sette metri e alto poco più di uno, con l'orlo mosso e la normale di una cupola; l'edera una macchia frastagliata che scende,
      più stretta in basso, a lingue. Tutti col segno delle foglie (FOGLIE_C in js/costruttore.js). Triangoli: cespuglio 24 (prima 34), 5 sul telefono (prima 10); edera 12 (prima 24).
      Le fotografie e i quadri guardati (Eckersberg al Colosseo, Læssøe e le fotografie di Caracalla) danno il verde come frangia lungo le creste: le misure sono una resa. */
-  function ciuffo(B,n,col,col2){ var P=[], N=[], C=[], k, r0=.17, h=.085, est=[], mez=[], cima=[.01,h,-.008];
-    for(k=0;k<n;k++){ var a=k/n*6.283, f=1+.22*Math.sin(3*a+.7)+.12*Math.sin(5*a+2.1); est.push([Math.cos(a)*r0*f,-.012,Math.sin(a)*r0*f*.85]); mez.push([Math.cos(a+.3)*r0*.58*f,h*.62*(1+.15*Math.sin(4*a)),Math.sin(a+.3)*r0*.58*f*.85]); }
-    function nor(p){ var x=p[0]/(r0*r0), y=(p[1]+h*.6)/(h*h*2.2), z=p[2]/(r0*r0), l=Math.hypot(x,y,z); return [x/l,y/l,z/l]; }
-    function v(p,c){ P.push(p[0],p[1],p[2]); var m=nor(p); N.push(m[0],m[1],m[2]); C.push(c.r,c.g,c.b); }
-    for(k=0;k<n;k++){ var j=(k+1)%n, cc=(k%3===1)?col2:col;
-      if(n>5){ v(est[k],col); v(est[j],col); v(mez[k],cc); v(est[j],col); v(mez[j],cc); v(mez[k],cc); v(mez[k],cc); v(mez[j],cc); v(cima,col); }
-      else { v(est[k],col); v(est[j],col); v(cima,cc); } }
-    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
-    B.lt=4; B.geo(g,col); B.lt=0; }
-  ciuffo(Bc,tel?5:8,rovo,secco);
-  (function(){ var P=[], k, T=[[-.5,-.04],[-.33,.008],[-.18,.015],[-.02,.002],[.15,.012],[.33,.006],[.5,-.05]], S=[[-.47,-.2],[-.34,-.64],[-.2,-.3],[-.03,-.97],[.14,-.38],[.31,-.72],[.47,-.24]];      // la macchia d'edera (12 dicembre 2026, riserva 1107): una frangia appesa alla cresta, larga lungo il muro, con lingue che scendono di lunghezza diversa; l'orlo di sopra sta sul punto d'attacco (y 0) e sale al più di un centimetro e mezzo della misura. Prima un ventaglio attorno a un punto alto, che usciva a punta sopra la cresta
-    function zz(y){ return y<-.5?.022:y<-.25?.012:.004; }      // le lingue un poco staccate dal muro: la luce non è piatta
-    for(k=0;k<6;k++){ var a=T[k], b=T[k+1], c=S[k], d=S[k+1]; P.push(a[0],a[1],zz(a[1]),c[0],c[1],zz(c[1]),b[0],b[1],zz(b[1]),b[0],b[1],zz(b[1]),c[0],c[1],zz(c[1]),d[0],d[1],zz(d[1])); }      // sei quadri fra l'orlo di sopra (T) e le punte di sotto (S): 12 triangoli, come prima
-    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.computeVertexNormals(); Bv.lt=4; Bv.geo(g,edera); Bv.lt=0; })();
+  /* 22 dicembre 2026, notte del verde (l'utente: «le rovine anche vanno migliorate»): chiome, cespugli ed edera dei ruderi non sono più gusci e stracci ma carte di foglie. Un atlante
+     2x2 disegnato all'apertura (512 punti al PC, 256 sui telefoni): due ciuffi d'albero (uno più fitto, uno aperto, coi vuoti), una tappezzeria d'edera con l'orlo di sotto a lingue, un ciuffo
+     di rovo secco. Foglie a lente in tre mani (scure dentro, medie, chiare in alto), colori mediterranei spenti; il colore dei punti trasparenti è un verde medio, perché le mipmap
+     non scuriscano l'orlo. Le carte hanno la normale di una cupola e il colore più scuro dentro e sotto; alphaTest e ombra con la stessa trama. Una maglia a istanze per specie, un solo
+     materiale nuovo (un programma in più). Forme, posti, numeri e altezze sono quelli di prima: cambia la resa, non ciò che cresce. */
+  var LF=(function(){
+    var S=tel?256:512, H=S/2, sd=48611, i, x, y;
+    function r(){ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; }
+    var cc=document.createElement('canvas'), cm=document.createElement('canvas'); cc.width=cc.height=cm.width=cm.height=S;
+    var gc=cc.getContext('2d'), gm=cm.getContext('2d');
+    gc.fillStyle='#3a4e26'; gc.fillRect(0,0,S,S); gm.fillStyle='#000'; gm.fillRect(0,0,S,S);
+    function lente(g,L,W){ g.beginPath(); g.moveTo(-L,0); g.quadraticCurveTo(0,-2*W,L,0); g.quadraticCurveTo(0,2*W,-L,0); g.fill(); }
+    function foglia(px,py,L,W,a,c){ gc.save(); gc.translate(px,py); gc.rotate(a); gc.fillStyle=c; lente(gc,L,W); gc.restore(); gm.save(); gm.translate(px,py); gm.rotate(a); gm.fillStyle='#fff'; lente(gm,L,W); gm.restore(); }
+    function ramo(x0,y0,x1,y1,w){ gc.strokeStyle='#3b2f22'; gc.lineWidth=w; gc.beginPath(); gc.moveTo(x0,y0); gc.lineTo(x1,y1); gc.stroke(); gm.strokeStyle='#fff'; gm.lineWidth=w; gm.beginPath(); gm.moveTo(x0,y0); gm.lineTo(x1,y1); gm.stroke(); }
+    var PAL=[['#1b2a14','#223319','#2a3d1c'],['#33491f','#3e5424','#486029'],['#54692d','#62763a','#738140']];
+    function ritaglia(cx,cy,f){ [gc,gm].forEach(function(g){ g.save(); g.beginPath(); g.rect(cx*H,cy*H,H,H); g.clip(); }); f(); gc.restore(); gm.restore(); }      // ogni disegno resta nel suo riquadro: le foglie che sbordavano finivano come trattini neri sull'orlo delle carte vicine
+    function ciuffoCella(cx,cy,n,L,W,buchi,pal,secchi){ var x0=cx*H+H/2, y0=cy*H+H/2, R=H*.47, t, k, a, rr, px, py, m, b, hh=[];
+      for(k=0;k<buchi;k++){ a=r()*6.2832; rr=(.25+r()*.4)*R; hh.push([x0+Math.cos(a)*rr,y0+Math.sin(a)*rr,H*(.035+.03*r())]); }
+      for(t=0;t<3;t++){ m=Math.round(n*[.46,.4,.3][t]);
+        for(k=0;k<m;k++){ a=r()*6.2832; rr=Math.pow(r(),.5+.42*r())*(R*(.86+.1*Math.sin(3*a+cx*2.1+cy)+.07*Math.sin(7*a+1.3))-L*1.1); if(rr>R*.55 && Math.sin(a*11+2.1*Math.sin(a*4))*.5+.5<(rr/R-.55)*1.7*r()+.12) continue; px=x0+Math.cos(a)*rr; py=y0+Math.sin(a)*rr*.92;
+          if(t===2 && py>y0+R*.2 && r()<.8) continue;
+          var vuoto=false; for(b=0;b<hh.length;b++){ if(Math.hypot(px-hh[b][0],py-hh[b][1])<hh[b][2] && (t>0 || r()<.7)) vuoto=true; } if(vuoto) continue;
+          var cl=pal[t][(r()*3)|0]; if(secchi && t>0 && r()<.22) cl=r()<.5?'#8a8250':'#6f6c3c';
+          foglia(px,py,L*(.7+.6*r()),W*(.7+.6*r()),r()*6.2832,cl); } } }
+    ciuffoCella(0,0,Math.round(2300*S/512),H*.066,H*.027,0,PAL,false);      // 0: ciuffo d'albero fitto
+    ciuffoCella(1,0,Math.round(1750*S/512),H*.072,H*.029,7,PAL,false);      // 1: ciuffo d'albero aperto, coi vuoti
+    ciuffoCella(1,1,Math.round(3300*S/512),H*.04,H*.019,0,[['#2a371a','#323f1e','#3b4a22'],['#475629','#566530','#63703a'],['#7a7d44','#8a8a4c','#6f7a3c']],true);      // 3: rovo, foglie piccole e secche
+    ritaglia(0,1,function(){ var x0=0, y0=H, k, n=Math.round(3400*S/512), t, px, py, a, cl, P=['#29321f','#313c25','#39452b','#434f32','#4e5a39'];      // 2: edera, foglie larghe a scandole che puntano in giù
+      function lim(u){ return .6+.14*Math.sin(u*17+1)+.09*Math.sin(u*41+2)+.06*Math.sin(u*97); }
+      for(k=0;k<n;k++){ px=r()*H; py=y0+r()*H; t=(py-y0)/H; if(px<H*.04||px>H*.96) continue; if(t>lim(px/H)+.04*(r()-.5)) continue;
+        if(t<.35 && r()<.0) continue; a=1.5708+(r()-.5)*1.3; cl=P[Math.min(4,Math.floor(r()*r()*5*(t<.3?.8:1.1)))]; if(k>n*.7) cl=P[3+((r()*2)|0)]; foglia(px,py,H*.034*(.8+.4*r()),H*.027*(.8+.4*r()),a,cl); }
+      for(k=0;k<60;k++){ px=r()*H; py=y0+r()*H*.3; foglia(px,py,H*.05,H*.038,1.5708+(r()-.5),P[0]); } });      // il piede di sopra tutto coperto
+    gc.fillStyle='#ffffff'; gc.fillRect(0,0,6,6); gm.fillStyle='#fff'; gm.fillRect(0,0,6,6);      // un tassello opaco: i tronchi
+    var dc=gc.getImageData(0,0,S,S).data, dm=gm.getImageData(0,0,S,S).data, px8=new Uint8Array(S*S*4);
+    for(i=0;i<S*S;i++){ px8[i*4]=dc[i*4]; px8[i*4+1]=dc[i*4+1]; px8[i*4+2]=dc[i*4+2]; px8[i*4+3]=dm[i*4]; }
+    var tx=new THREE.DataTexture(px8,S,S,THREE.RGBAFormat); tx.encoding=THREE.sRGBEncoding; tx.generateMipmaps=true; tx.minFilter=THREE.LinearMipmapLinearFilter; tx.magFilter=THREE.LinearFilter; tx.anisotropy=Math.min(4,RM.renderer.capabilities.getMaxAnisotropy()); tx.needsUpdate=true;
+    var mat=new THREE.MeshStandardMaterial({map:tx,vertexColors:true,roughness:1,metalness:0,side:THREE.DoubleSide,alphaTest:.42});
+    mat.onBeforeCompile=function(sh){
+      /* i ciuffi guardano sempre la camera (lfC il centro, lfA lo scarto dell'angolo nel piano dello schermo; zero per tronchi ed edera): viste di taglio le carte erano bastoncini neri.
+         La luce viene dalla forma della chioma, un poco gonfiata ciuffo per ciuffo; l'ombra si legge appena fuori dalla chioma, che così non si annerisce da sola. */
+      sh.vertexShader='attribute vec3 lfC; attribute vec2 lfA;\n'+sh.vertexShader
+        .replace('#include <begin_vertex>','vec3 transformed=lfC; float lfS=length(instanceMatrix[1].xyz), lfK=step(0.0001,dot(lfA,lfA));')
+        .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\n float lfL=length(lfA)+0.00001; transformedNormal=normalize(normalize(transformedNormal)+vec3(lfA/lfL*0.42,0.12)*step(0.01,lfL));')
+        .replace('#include <project_vertex>','#include <project_vertex>\n float lfG=length(lfA)*lfS*projectionMatrix[1][1]/max(0.01,-mvPosition.z), lfQ=lfK>0.5?mix(0.3,1.0,smoothstep(0.004,0.016,lfG)):1.0; mvPosition.xy+=lfA*lfS/sqrt(lfQ); gl_Position=projectionMatrix*mvPosition; if(fract(dot(lfC,vec3(127.1,311.7,74.7)))>lfQ) gl_Position=vec4(2.0,2.0,2.0,1.0);')      // 22 dicembre 2026: da lontano (ciuffi sotto una dozzina di punti) ne resta fino a un terzo, più larghi: stessa massa, meno triangoli da colorare
+        .replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP\n worldPosition.xyz+=inverseTransformDirection(transformedNormal,viewMatrix)*lfS*0.2*lfK;\n #endif\n #include <shadowmap_vertex>');
+      sh.fragmentShader=sh.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = 1.0;'); };
+    function uvc(c){ var q=(c===0?8:2)/S, cx=c%2, cy=(c>>1); return [cx*.5+q,cy*.5+q,cx*.5+.5-q,cy*.5+.5-q]; }      // il rettangolo dell'atlante, con un margine contro le sbavature
+    function nuovo(){ return {P:[],N:[],C:[],U:[],K:[],A:[]}; }
+    function norm(v){ var l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+    function cross(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
+    function carta(A,c,n,w,h,roll,nv,col,cella,sopra){ var u=cross([0,1,0],n); if(Math.hypot(u[0],u[1],u[2])<.05) u=[1,0,0]; u=norm(u); var v=cross(n,u), cs=Math.cos(roll), sn=Math.sin(roll), u2=[u[0]*cs+v[0]*sn,u[1]*cs+v[1]*sn,u[2]*cs+v[2]*sn], v2=[v[0]*cs-u[0]*sn,v[1]*cs-u[1]*sn,v[2]*cs-u[2]*sn], q=uvc(cella), k;
+      var X=[[-.5,-.5,q[0],q[3]],[.5,-.5,q[2],q[3]],[.5,.5,q[2],q[1]],[-.5,.5,q[0],q[1]]], T=[0,1,2,0,2,3], nq=nv, kq=1;
+      if(nv.c){ var qx=(c[0]-nv.c[0])/nv.r[0], qy=(c[1]-nv.c[1])/nv.r[1], qz=(c[2]-nv.c[2])/nv.r[2]; nq=norm([qx,qy*.8+.35,qz]); kq=.66+.36*Math.max(0,Math.min(1,.5+.5*qy)); }
+      for(k=0;k<6;k++){ var e=X[T[k]], sx=e[0]*w, sy=e[1]*h; A.P.push(c[0]+u2[0]*sx+v2[0]*sy,c[1]+u2[1]*sx+v2[1]*sy,c[2]+u2[2]*sx+v2[2]*sy); A.N.push(nq[0],nq[1],nq[2]); A.C.push(col[0]*kq,col[1]*kq,col[2]*kq); A.U.push(e[2],e[3]); if(sopra){ A.K.push(c[0],c[1],c[2]); A.A.push(sx*cs-sy*sn,sx*sn+sy*cs); } else { var L3=A.P.length; A.K.push(A.P[L3-3],A.P[L3-2],A.P[L3-1]); A.A.push(0,0); } } }
+    function geom(A){ var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(A.P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(A.N,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(A.C,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(A.U,2)); g.setAttribute('lfC',new THREE.Float32BufferAttribute(A.K,3)); g.setAttribute('lfA',new THREE.Float32BufferAttribute(A.A,2)); return g; }
+    function mesh(g,N,ombra){ var m=new THREE.InstancedMesh(g,mat,Math.max(1,N)); m.castShadow=ombra; m.receiveShadow=true; m.frustumCulled=false; m.userData.gruppo='monumenti'; m.renderOrder=.3; m.setColorAt(0,new THREE.Color(1,1,1)); RM.scene.add(m); return m; }
+    return RM.foglie={mat:mat,tex:tx,nuovo:nuovo,norm:norm,cross:cross,carta:carta,geom:geom,mesh:mesh,r:r};
+  })();
+  var Gcespo=(function(){ var A=LF.nuovo(), n=tel?5:8, k, sd=77, a, t=50*Math.PI/180, R=function(){ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; };
+    for(k=0;k<n;k++){ a=k/n*6.2832+R()*.5; var nn=[Math.sin(t)*Math.cos(a),Math.cos(t),Math.sin(t)*Math.sin(a)], sec=(k%3===1), kk=.72+.3*R(), cl=sec?[kk*.8,kk*.72,kk*.56]:[kk*.74,kk*.8,kk*.7];
+      LF.carta(A,[Math.cos(a)*.075,.05+.01*R(),Math.sin(a)*.075],LF.norm([nn[0]+.1*(R()-.5),nn[1],nn[2]+.1*(R()-.5)]),.15+.05*R(),.14+.04*R(),R()*6.28,LF.norm([nn[0]*.7,nn[1]+.45,nn[2]*.7]),cl,3,true); }
+    LF.carta(A,[0,.088,0],[0,1,0],.26,.24,R()*6.28,[0,1,0],[.8,.84,.74],3,true);
+    return LF.geom(A); })();
+  var Gedera=(function(){ var A=LF.nuovo(), nn=LF.norm([0,.18,1]);
+    LF.carta(A,[0,-.5,.006],[0,0,1],1.02,1.04,0,nn,[.62,.68,.58],2);
+    LF.carta(A,[.13,-.54,.02],[0,0,1],.9,.96,0,nn,[.76,.8,.7],2);
+    return LF.geom(A); })();
   function maglia(B,N,ombra){ var m=new THREE.InstancedMesh(B.geometria(),RM.matPietra(),Math.max(1,N)); m.castShadow=ombra; m.receiveShadow=true; m.frustumCulled=false; m.userData.gruppo='monumenti'; RM.scene.add(m); return m; }
-  var mc=maglia(Bc,cespi.length,!tel), mv=maglia(Bv,viti.length,false), d=new THREE.Object3D(), ultimo=-1;
+  var mc=LF.mesh(Gcespo,cespi.length,!tel), mv=LF.mesh(Gedera,viti.length,false), d=new THREE.Object3D(), ultimo=-1, tc=new THREE.Color();
+  function tinta(e){ var k=.86+.28*e.q; return tc.setRGB(k*(1.04-.1*e.q),k,k*(.94+.12*e.q)); }      // ogni istanza la sua tinta, dalla sua sorte (campo q)
   /* quanto verde c'è in quell'anno: da zero all'abbandono a pieno trecento anni dopo; zero se l'edificio torna in uso (il Pantheon chiesa) */
   function crescita(o,anno){ var rv=RM.rovina(o.id,anno), a=rv.ritorno!=null?Math.min(anno,rv.ritorno-.01):anno, st=D.MONUMENTI[o.id], dc=null, k;      // rv.ritorno c'è solo se il monumento è ancora in uso (si veda RM.rovina)      // tornato in uso (RIUSO): il verde di quel momento, tolto via via che si pulisce (26 novembre 2026: prima spariva in un istante)
     for(k=0;k<st.length;k++){ if(a<st[k][0]) break; if(st[k][1]==='uso') dc=null; else if(st[k][1]!=='assente'&&dc==null) dc=st[k][0]; }      // dal 27 novembre 2026 da qualunque uscita dall'uso (VERDE_OVUNQUE)
@@ -8972,8 +9026,8 @@ function statoUno(o,anno){
     var g={}, rc={}, j=0; el.forEach(function(e){
       var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
       var v=Math.max(0,Math.min(1,(g[o.id]-e.soglia)*5)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || (!alto && senzaTetto(o,e,rc[o.id])) || sudCaduto(o,e,anno) || (VERDE_VIA[o.id]&&VERDE_VIA[o.id](e,anno))) v=0; if(v<=0) return;      // sopra la quota del taglio dello shader la cima è caduta: lì niente verde
-      d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,e.rz||0); var sc=(alto?e.h:e.sc)*(.35+.65*v); d.scale.set(sc*(e.fx||1),sc*(e.fy||1),sc); d.updateMatrix(); m.setMatrixAt(j++,d.matrix); });
-    m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; }
+      d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,e.rz||0); var sc=(alto?e.h:e.sc)*(.35+.65*v); d.scale.set(sc*(e.fx||1),sc*(e.fy||1),sc); d.updateMatrix(); m.setMatrixAt(j,d.matrix); m.setColorAt(j++,tinta(e)); });
+    m.count=j; m.visible=j>0; m.instanceMatrix.needsUpdate=true; m.instanceColor.needsUpdate=true; }
   /* Giro 4c (7 dicembre 2026): il fronte sud del Colosseo cavato dal VI secolo (uSud, js/costruttore.js) si toglie nello shader; il verde che ci cresceva restava sospeso
      nel vuoto (nell'800, da terra, una nuvola di cespugli accanto al monumento). La stessa prova dello shader, con un poco di margine sul tremolio del taglio. */
   /* VERDE_VIA (10 dicembre 2026, Sessorio, punto 8 b): il verde si sceglie una volta sulla geometria in uso; dove negli anni tardi una geometria nuova abbassa la cima
@@ -9000,28 +9054,29 @@ function statoUno(o,anno){
     if(quotaQ()!==qUltimo && ultimo>=0){ qUltimo=quotaQ(); posa(mc,cespi,ultimo,false,qUltimo); posa(mv,viti,ultimo,true,qUltimo); RM.renderer.shadowMap.needsUpdate=true; } });
   /* gli alberi: un tronco e una chioma di cinque masse a faccette (non una palla), due verdi; alti da 12 a 20 m (lecci e fichi dei ruderi arrivano a tanto). Spuntano quando il verde del monumento è avanti (crescita oltre
      0,35-0,65 secondo l'albero), poi crescono. */
-  var Ba=new RM.Costruttore(), fogA=RM.col(0x3d5629), fogB=RM.col(0x56683a), legno=RM.col(0x4b3c2b), ma=null;
+  var ma=null;
   if(alberi.length){
-    /* Giro 4c (7 dicembre 2026; la rassegna: «alberi a poliedri»): non più cinque icosaedri a facce piatte ma l'alberello dei ruderi delle fotografie e dei quadri, basso e largo
-       (un fico o un olmo nato fra i muri): il fusto storto con un ramo, una chioma larga a profilo girato col contorno mosso e la normale liscia, una seconda massa più piccola di lato,
-       più scura sotto; il segno delle foglie la fa a ciuffi (FOGLIE_C in js/costruttore.js). 114 triangoli (prima 120). */
-    var chiomaR=function(prof,lati,col,seme,x,y,z){ var g=new THREE.LatheGeometry(prof.map(function(q){ return new THREE.Vector2(q[0],q[1]); }),lati), p=g.attributes.position, i, c=[], y0=prof[0][1], y1=prof[prof.length-1][1];
-      for(i=0;i<p.count;i++){ var px=p.getX(i), py=p.getY(i), pz=p.getZ(i), a=Math.atan2(pz,px), f=1+.16*Math.sin(a*3+seme)+.1*Math.sin(a*5+seme*2.3)+.06*Math.sin(py*11+seme); p.setXYZ(i,px*f,py,pz*f); }
-      g.computeVertexNormals();
-      for(i=0;i<p.count;i++){ var t=(p.getY(i)-y0)/Math.max(.01,y1-y0), k=.58+.5*t; c.push(col.r*k,col.g*k,col.b*k); }
-      g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); g.translate(x,y,z); Ba.lt=4; Ba.geo(g,col); Ba.lt=0; };
-    Ba.geo(new THREE.CylinderGeometry(.03,.055,.5,5,1,true).translate(0,.25,0).applyMatrix4(new THREE.Matrix4().makeRotationZ(.08)),legno);
-    Ba.geo(new THREE.CylinderGeometry(.018,.03,.3,4,1,true).applyMatrix4(new THREE.Matrix4().makeRotationZ(-.75)).translate(.12,.42,.02),legno);
-    chiomaR([[0,.4],[.45,.52],[.38,.8],[0,.9]],10,fogA,1.3,-.03,0,0);      // dieci lati e quattro punti: il contorno visto da terra più tondo (114 triangoli in tutto)
-    chiomaR([[0,.46],[.25,.52],[.27,.66],[0,.74]],6,fogB,4.1,.27,0,.12);
-    ma=maglia(Ba,alberi.length,!tel);
+    /* Alberi (22 dicembre 2026): il fusto storto con un ramo e due chiome (la grande e la piccola di lato, come prima), ognuna fatta di carte di foglie sul guscio di un ellissoide, la normale
+       di una cupola, più scure dentro e sotto. Novanta ciuffi (trentadue sui telefoni), 180 triangoli la chioma contro i 114 dei gusci. */
+    var Aa=LF.nuovo(), sdA=303, ra=function(){ sdA=(sdA*16807)%2147483647; return (sdA-1)/2147483646; }, legnoC=RM.col(0x4b3c2b);
+    var tronco=function(g,c){ g=g.toNonIndexed(); var p=g.attributes.position, nr=g.attributes.normal, i; for(i=0;i<p.count;i++){ Aa.P.push(p.getX(i),p.getY(i),p.getZ(i)); Aa.N.push(nr.getX(i),nr.getY(i),nr.getZ(i)); Aa.C.push(c.r,c.g,c.b); Aa.U.push(.006,.006); Aa.K.push(p.getX(i),p.getY(i),p.getZ(i)); Aa.A.push(0,0); } };
+    tronco(new THREE.CylinderGeometry(.03,.055,.5,5,1,true).translate(0,.25,0).applyMatrix4(new THREE.Matrix4().makeRotationZ(.08)),legnoC);
+    tronco(new THREE.CylinderGeometry(.018,.03,.3,4,1,true).applyMatrix4(new THREE.Matrix4().makeRotationZ(-.75)).translate(.12,.42,.02),legnoC);
+    var massa=function(cx,cy,cz,rx,ry,rz,n,w0,w1,tr,tg,tb){ var k;
+      for(k=0;k<n;k++){ var zz=ra()*2-1, ph=ra()*6.2832, q=Math.sqrt(1-zz*zz), dx=q*Math.cos(ph), dy=Math.max(-.4,zz*.95), dz=q*Math.sin(ph), f=.5+.45*ra(), dl=Math.hypot(dx,dy,dz); dx/=dl; dy/=dl; dz/=dl;
+        var p=[cx+dx*rx*f,cy+dy*ry*f,cz+dz*rz*f], t=Math.max(0,Math.min(1,(p[1]-(cy-ry))/(2*ry))), kk=(.66+.42*t)*(.6+.4*f)*(.94+.12*ra()), w=w0+(w1-w0)*ra();
+        var nrm=LF.norm([dx+.35*(ra()-.5),dy+.25+.35*(ra()-.5),dz+.35*(ra()-.5)]), nv={c:[cx,cy-ry*.35,cz],r:[rx,ry*1.25,rz]};      // la luce segue l'ellissoide, vertice per vertice: le carte non si leggono più una per una
+        LF.carta(Aa,p,nrm,w,w*(.85+.25*ra()),ra()*6.28,nv,[kk*tr,kk*tg,kk*tb],ra()<.55?0:1,true); } };
+    massa(-.03,.65,0,.44,.25,.44,tel?24:70,tel?.27:.17,tel?.36:.27,.9,.92,.78);
+    massa(.27,.6,.12,.25,.14,.25,tel?8:20,tel?.2:.14,tel?.27:.21,.95,.92,.76);
+    ma=LF.mesh(LF.geom(Aa),alberi.length,!tel);
   }
   var ultimoA=-1, qA=-1;
   function posaAlberi(anno,fr){ if(!ma) return; var g={}, rc={}, j=0;
     alberi.forEach(function(e){ var o=e.o; if(g[o.id]==null){ g[o.id]=crescita(o,anno); rc[o.id]=RM.rovina(o.id,anno); }
       var v=Math.max(0,Math.min(1,(g[o.id]-(.35+.3*e.soglia))*4)); if(e.y>o.alto*(1-crolloJS(o,e.l[0],e.l[1],rc[o.id])) || e.q>=fr || senzaTetto(o,e,rc[o.id]) || sudCaduto(o,e,anno,1)) v=0; if(v<=0) return;
-      var sc=e.sc*(.4+.6*v); d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(sc*e.fx,sc,sc*e.fz); d.updateMatrix(); ma.setMatrixAt(j++,d.matrix); });
-    ma.count=j; ma.visible=j>0; ma.instanceMatrix.needsUpdate=true; }
+      var sc=e.sc*(.4+.6*v); d.position.set(e.p[0],e.p[1],e.p[2]); d.rotation.set(0,e.ry,0); d.scale.set(sc*e.fx,sc,sc*e.fz); d.updateMatrix(); ma.setMatrixAt(j,d.matrix); ma.setColorAt(j++,tinta(e)); });
+    ma.count=j; ma.visible=j>0; ma.instanceMatrix.needsUpdate=true; ma.instanceColor.needsUpdate=true; }
   var modAlberi=function(anno){ var fr=quotaQ(); if(fr===qA && (anno===ultimoA || (RM.inViaggio && Math.abs(anno-ultimoA)<.05))) return; ultimoA=anno; qA=fr; posaAlberi(anno,fr); };      // all'arrivo l'anno esatto
   modAlberi.arrivo=0; RM.moduli.push(modAlberi);
   RM.frame.push(function(){ if(ultimoA>=0 && quotaQ()!==qA){ qA=quotaQ(); posaAlberi(ultimoA,qA); } });
