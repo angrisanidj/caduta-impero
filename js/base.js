@@ -2342,7 +2342,19 @@ var TEL_DEF=!PC_Q && (piccolo||TOCCO_Q); RM.telDef=TEL_DEF;      // RM.telDef (2
 try{ var qMem=localStorage.getItem('rm-qualita'); if(NOMI_Q.indexOf(qMem)>=0){ qScelta=qMem; var dm=+localStorage.getItem('rm-qualita-dens'); if(dm>0) densMano=dm; }
   var ma=JSON.parse(localStorage.getItem('rm-qualita-auto')||'null'), et=ma?Date.now()-ma.t:-1; if(ma && NOMI_Q.indexOf(ma.g)>=0 && ma.s===FIRMA && et>=0 && et<7*864e5) memAuto=ma; }catch(e){}
 if(qUrl){ qScelta=qUrl; var dU=+((/[?&]dens=([\d.]+)/.exec(location.search)||[])[1]); densMano=dU>0?dU:null; }      // ?qualita=massima&dens=2 per le prove
-var NS=SCALA.length, ND=DPASSI.length-1, TOP=NS-1+ND;      // in automatica la scala continua dopo «massima» con i passi della densità: posizioni da 0 a TOP
+/* «Alta» e «massima» che stanno in un telefono (22 dicembre 2026; dall'iPhone dell'utente, a «massima», la pagina si ricaricava da sola). Misure sul banco (393 x 852, densità 3): da «telefono» a
+   «massima» la memoria della scheda grafica passava da 129 a 235 MB al picco: 72 in più di sola mappa delle ombre (4096) e 34 di tele alla densità piena, che non si vedeva, perché la scala
+   adattiva disegna comunque a metà altezza e ingrandisce. Sui telefoni: ombre a 2048 (viste a grandezza vera accanto a 4096: cambia di poco solo il punto dove comincia il sole sui fusti) e densità 2 ad «alta», 2,5 a «massima» (cinque MB in più: se no i due gradini sarebbero quasi uguali). ?telmax=prima torna a prima. */
+if(TEL_DEF && !/[?&]telmax=prima/.test(location.search)){ RM.QUALITA.ombra=[1536,2048,2048,2048,2048]; RM.QUALITA.dens=[0,2,2,2.5,0]; DPIENA=Math.min(DPIENA,Math.max(2.5,PR0)); DPASSI=[PR0]; if(DPIENA>PR0+.05){ if(DPIENA>2.05 && PR0<1.95) DPASSI.push(2); DPASSI.push(DPIENA); } }
+/* La ricaduta (22 dicembre 2026; l'utente, da iPhone con Safari: «ogni tanto mi muovo sulla mappa e va in refresh»): quando il telefono chiude la pagina da sé, Safari la riapre da capo e
+   l'automatica ripartiva dal gradino ricordato, cioè dallo stesso peso. index.html (RM_ricaduta) tiene un segno finché la pagina è davanti e lo toglie quando la si lascia: se all'apertura
+   il segno c'è ancora, la pagina è stata chiusa da fuori. Sui telefoni allora si dimenticano gradino ricordato e scelta a mano e per 30 giorni l'automatica non sale sopra «telefono»; una
+   scelta fatta dopo, a mano, vale. ?ricaduta=1 lo finge, ?ricaduta=0 lo spegne. */
+var CADUTA=false; if(TEL_DEF && !qUrl) try{
+  if(window.RM_ricaduta && RM_ricaduta.ora){ localStorage.setItem('rm-ricaduta',JSON.stringify({t:Date.now(),s:FIRMA})); localStorage.removeItem('rm-qualita'); localStorage.removeItem('rm-qualita-dens'); localStorage.removeItem('rm-qualita-auto'); qScelta=null; densMano=null; memAuto=null; }
+  var rc=JSON.parse(localStorage.getItem('rm-ricaduta')||'null'); CADUTA=!!(rc && rc.s===FIRMA && Date.now()-rc.t<30*864e5) && !/[?&]ricaduta=0/.test(location.search); }catch(e){}
+RM.caduta=CADUTA;
+var NS=SCALA.length, ND=DPASSI.length-1, TOP=CADUTA?SCALA.indexOf(NOMI_Q.indexOf('telefono')):NS-1+ND;      // in automatica la scala continua dopo «massima» con i passi della densità: posizioni da 0 a TOP
 function posDi(nome){ return SCALA.indexOf(NOMI_Q.indexOf(nome)); }
 function gDi(p){ return SCALA[Math.min(p,NS-1)]; }
 function dpDi(p){ return Math.max(0,p-(NS-1)); }
@@ -2372,7 +2384,7 @@ function aggiornaMisura(){ var d=densQ(), r=risQ(), E0=limita(DENS)*ALTA;
   if(r!==ALTA){ ALTA=r; if(!rifai) misura(); if(RM.scalaAdatta) RM.scalaAdatta.compensa(E0/(limita(DENS)*ALTA)); return true; }
   return false; }
 function nomeQ(){ return NOMI_Q[alta.g]; }
-function densTesto(){ var d=limita(densQ(true)); return d>PR0+.001?(d>=DPIENA-.01?', piena definizione':', densità '+String(Math.round(d*100)/100).replace('.',',')):''; }
+function densTesto(){ var d=limita(densQ(true)); return d>PR0+.001?(d>=Math.min(DPR,3)-.01?', piena definizione':', densità '+String(Math.round(d*100)/100).replace('.',',')):''; }
 function testoQ(){ return 'Qualità · '+(provaQ?'prova ('+nomeQ()+densTesto()+')':qScelta?nomeQ()+densTesto():'automatica ('+nomeQ()+densTesto()+')'); }
 function applicaQ(){
   completaQ();
@@ -2385,7 +2397,7 @@ function applicaQ(){
   alta.ascoltatori.forEach(function(fn){ try{ fn(alta.g); }catch(e){} });
   var b=document.getElementById('btnQualita'); if(b){ b.textContent=testoQ(); b.title='Qualità della città: automatica, bassa, telefono, media, alta, massima'; }
 }
-function mettiAlta(p,motivo){ p=Math.max(0,Math.min(TOP,p)); alta.motivo=motivo||''; alta.f.length=0; alta.calma=0; somma=0; quanti=0; if(p===alta.p) return; alta.p=p; alta.g=gDi(p); alta.cambio=oraPasso||performance.now(); alta.assesta=alta.cambio+800; alta.salvato=false; applicaQ(); }      // assesta: i fotogrammi subito dopo un cambio (mappa delle ombre rifatta, alberi ricostruiti) sono lunghi e non dicono nulla del gradino
+function mettiAlta(p,motivo){ p=Math.max(0,Math.min((qScelta||provaQ)?NS-1+ND:TOP,p)); alta.motivo=motivo||''; alta.f.length=0; alta.calma=0; somma=0; quanti=0; if(p===alta.p) return; alta.p=p; alta.g=gDi(p); alta.cambio=oraPasso||performance.now(); alta.assesta=alta.cambio+800; alta.salvato=false; applicaQ(); }      // assesta: i fotogrammi subito dopo un cambio (mappa delle ombre rifatta, alberi ricostruiti) sono lunghi e non dicono nulla del gradino
 /* periodo di riferimento: 1/60 di secondo, o quello dello schermo se, nei fotogrammi in cui la città non si disegna, batte più piano di 36 volte al secondo (risparmio energetico) */
 var vuoti=[], periodoV=0;
 function mediana(a){ var b=a.slice().sort(function(x,y){ return x-y; }); return b[b.length>>1]; }
@@ -3166,6 +3178,7 @@ RM.prepara=function(oggetti,poco,ombre,separate){
 var orologio=new THREE.Clock(), somma=0, quanti=0, occhioPrima=new THREE.Vector3(), puntoPrima=new THREE.Vector3();
 /* Quando la scena non è sullo schermo (si è scesi a leggere, o sul telefono si guarda la mappa) non si disegna: la pagina scorre meglio e la batteria ringrazia. */
 RM.fuoriVista=false;
+RM.contenitoreInVista=function(){ return contenitore.clientWidth>40 && contenitore.clientHeight>40; };      // per il sipario (index.html): sul telefono, con la carta davanti, la città non ha misura
 if(window.IntersectionObserver) new IntersectionObserver(function(v){ RM.fuoriVista=!v[v.length-1].isIntersecting; },{rootMargin:'80px'}).observe(contenitore);
 var tsPrima=0;
 /* 19 dicembre 2026, il tetto dei fotogrammi sugli schermi veloci (riserva 1481: il PC dell'utente a 300 Hz scaldava; patch dell'altro agente, regola rifatta «mai sotto 60», riserva 1496).

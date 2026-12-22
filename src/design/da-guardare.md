@@ -2373,3 +2373,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - AVVICINARSI piano a un gruppo di case dell'800: a circa duecento metri compaiono i particolari. Dire se il passaggio si nota.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, qualità «massima».
 - IL TEVERE davanti alla Cloaca Massima e sotto ponte Emilio e ponte Elio, 300: niente più tagli a gradini nelle onde, le pile si specchiano.
+## Scheda 275 (22 dicembre 2026): apertura e telefono
+
+- iPHONE, QUALITÀ «MASSIMA»: muoversi sulla mappa di Roma per qualche minuto e cambiare anno. Dire se la pagina si ricarica ancora da sola.
+- SE SI RICARICA: deve riaprirsi sulla stessa tappa, con la scritta «La pagina si era chiusa da sola: la riapro più leggera», a qualità «telefono».
+- APERTURA, PC e telefono, in una scheda nuova: il sipario copre tutto e si alza una volta sola. Contare i secondi.
+- NON PROVATI: iPhone e Android veri, Firefox.
