@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-22T11:45:14.901Z",
- "commit": "e170dae",
- "costruzione_ms": 35908,
+ "quando": "2026-12-22T12:31:19.785Z",
+ "commit": "3b5a0f8",
+ "costruzione_ms": 41313,
  "anni": {
   "235": {
    "anno": 235,
@@ -3555,6 +3555,13 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -3567,13 +3574,6 @@
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -7040,16 +7040,16 @@
     }
    },
    "tempi": {
-    "prepara": 1108,
-    "strade": 647,
-    "piani": 168,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 67,
-    "ingressi": 45,
-    "ingombri": 577,
-    "facce": 202,
-    "gente": 205
+    "prepara": 1754,
+    "strade": 862,
+    "piani": 216,
+    "acquedotti": 9,
+    "appoggio": 30,
+    "scale": 83,
+    "ingressi": 42,
+    "ingombri": 561,
+    "facce": 207,
+    "gente": 241
    },
    "dati": {
     "tappe": 59,
@@ -7064,13 +7064,13 @@
    },
    "peso": {
     "disegni": 230,
-    "triangoli": 2248375,
-    "programmi": 92,
+    "triangoli": 2323449,
+    "programmi": 93,
     "programmiUsati": 27,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3574
+   "ms": 4568
   },
   "300": {
    "anno": 300,
@@ -10630,6 +10630,13 @@
        "dove": "Castra Praetoria (106 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -10642,13 +10649,6 @@
        "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Mausoleo di Adriano"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -14115,16 +14115,16 @@
     }
    },
    "tempi": {
-    "prepara": 1246,
-    "strade": 813,
-    "piani": 168,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 61,
-    "ingressi": 43,
-    "ingombri": 560,
-    "facce": 199,
-    "gente": 176
+    "prepara": 1788,
+    "strade": 814,
+    "piani": 222,
+    "acquedotti": 6,
+    "appoggio": 27,
+    "scale": 60,
+    "ingressi": 51,
+    "ingombri": 641,
+    "facce": 265,
+    "gente": 220
    },
    "dati": {
     "tappe": 59,
@@ -14139,13 +14139,13 @@
    },
    "peso": {
     "disegni": 254,
-    "triangoli": 2507300,
-    "programmi": 92,
+    "triangoli": 2592670,
+    "programmi": 93,
     "programmiUsati": 32,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3719
+   "ms": 4821
   },
   "410": {
    "anno": 410,
@@ -17832,6 +17832,13 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -17851,13 +17858,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -17974,6 +17974,13 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -17993,13 +18000,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -18449,16 +18449,16 @@
     }
    },
    "tempi": {
-    "prepara": 1327,
-    "strade": 519,
-    "piani": 172,
-    "acquedotti": 6,
-    "appoggio": 44,
-    "scale": 75,
-    "ingressi": 86,
-    "ingombri": 697,
-    "facce": 206,
-    "gente": 214
+    "prepara": 1250,
+    "strade": 618,
+    "piani": 289,
+    "acquedotti": 7,
+    "appoggio": 39,
+    "scale": 88,
+    "ingressi": 82,
+    "ingombri": 806,
+    "facce": 209,
+    "gente": 281
    },
    "dati": {
     "tappe": 59,
@@ -18473,13 +18473,13 @@
    },
    "peso": {
     "disegni": 292,
-    "triangoli": 2705877,
-    "programmi": 92,
+    "triangoli": 2806981,
+    "programmi": 93,
     "programmiUsati": 36,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3874
+   "ms": 4528
   },
   "550": {
    "anno": 550,
@@ -22172,6 +22172,13 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -22191,13 +22198,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -22314,6 +22314,13 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -22333,13 +22340,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -22973,16 +22973,16 @@
     }
    },
    "tempi": {
-    "prepara": 1275,
-    "strade": 488,
-    "piani": 186,
-    "acquedotti": 5,
-    "appoggio": 25,
-    "scale": 51,
-    "ingressi": 78,
-    "ingombri": 753,
-    "facce": 199,
-    "gente": 14
+    "prepara": 1363,
+    "strade": 598,
+    "piani": 185,
+    "acquedotti": 7,
+    "appoggio": 31,
+    "scale": 60,
+    "ingressi": 55,
+    "ingombri": 723,
+    "facce": 342,
+    "gente": 38
    },
    "dati": {
     "tappe": 59,
@@ -22997,13 +22997,13 @@
    },
    "peso": {
     "disegni": 269,
-    "triangoli": 3321113,
-    "programmi": 92,
+    "triangoli": 3418862,
+    "programmi": 93,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3720
+   "ms": 4475
   },
   "800": {
    "anno": 800,
@@ -26805,6 +26805,13 @@
        "dove": "Terme di Traiano (98 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -26824,13 +26831,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -27617,16 +27617,16 @@
     }
    },
    "tempi": {
-    "prepara": 1530,
-    "strade": 525,
-    "piani": 173,
+    "prepara": 1871,
+    "strade": 624,
+    "piani": 193,
     "acquedotti": 6,
-    "appoggio": 28,
-    "scale": 52,
-    "ingressi": 53,
-    "ingombri": 803,
-    "facce": 338,
-    "gente": 25
+    "appoggio": 24,
+    "scale": 61,
+    "ingressi": 60,
+    "ingombri": 674,
+    "facce": 226,
+    "gente": 26
    },
    "dati": {
     "tappe": 59,
@@ -27641,13 +27641,13 @@
    },
    "peso": {
     "disegni": 283,
-    "triangoli": 3609229,
-    "programmi": 92,
+    "triangoli": 3705066,
+    "programmi": 93,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4477
+   "ms": 4802
   },
   "852": {
    "anno": 852,
@@ -31547,6 +31547,13 @@
        "dove": "San Pietro (446 m)"
       },
       {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
        "x": 612.4,
        "z": 1478.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
@@ -31566,13 +31573,6 @@
        "che": "Castra Praetoria (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Castra Praetoria"
-      },
-      {
-       "x": -147.4,
-       "z": -413.2,
-       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Colonna Traiana (75 m)"
       },
       {
        "x": -262.3,
@@ -32799,16 +32799,16 @@
     }
    },
    "tempi": {
-    "prepara": 1577,
-    "strade": 539,
-    "piani": 174,
-    "acquedotti": 6,
+    "prepara": 1545,
+    "strade": 548,
+    "piani": 176,
+    "acquedotti": 4,
     "appoggio": 24,
-    "scale": 53,
-    "ingressi": 66,
-    "ingombri": 600,
-    "facce": 223,
-    "gente": 27
+    "scale": 111,
+    "ingressi": 75,
+    "ingombri": 681,
+    "facce": 226,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -32823,18 +32823,18 @@
    },
    "peso": {
     "disegni": 267,
-    "triangoli": 3592460,
-    "programmi": 92,
+    "triangoli": 3690093,
+    "programmi": 93,
     "programmiUsati": 24,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4243
+   "ms": 4385
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 20506,
+  "ms": 24219,
   "errori": 0,
   "testi": []
  },

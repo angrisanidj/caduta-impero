@@ -25,3 +25,4 @@ dominio), tutte e due di scorcio e con l'arco piccolo nell'inquadratura. Druso e
 acquedotti, che non ha il ramo della fotografia.
 
 Le opere derivate (l'atlante) restano con la licenza della fotografia da cui vengono (CC BY-SA dove la foto è CC BY-SA). L'attribuzione sta nel piede della pagina, in «Licenze».
+22 dicembre 2026: dall'atlante sono state tolte (grigio neutro) le figure dei Daci dell'arco di Costantino, che ora sono statue in tondo. Sopra i riquadri scolpiti le fotografie non si vedono più: stanno i rilievi di `js/rilievi.js`, disegnati da noi.

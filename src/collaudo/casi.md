@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 22/12/26, 12:45 (commit e170dae). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 22/12/26, 13:31 (commit 3b5a0f8). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -312,13 +312,13 @@ Casi per anno: 235 20, 300 20, 410 22, 550 21, 800 19, 852 20
 6. Terme di Traiano (dentro di sé): 4 punti — quanto 4 — x 822.6, z -170.7 — Terme di Traiano (98 m) — tutti gli anni
 7. Terme di Caracalla (dentro di sé): 5 punti — quanto 5 — x 387.4, z 1493.5 — Terme di Caracalla (119 m) — 235, 300, 410, 550
 8. Horti Spei Veteris / suolo: 6 punti — quanto 6 — x 2350.3, z 465.1 — Horti Spei Veteris — tutti gli anni
-9. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
-10. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
-11. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 82.6, z 161.9 — Tempio di Vesta e casa delle Vestali (51 m) — tutti gli anni
-12. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
-13. Tempio di Giove Capitolino (dentro di sé): 1 punti — quanto 1 — x -262.3, z 6 — Area Capitolina — tutti gli anni
-14. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
-15. Foro di Traiano e basilica Ulpia (dentro di sé): 1 punti — quanto 1 — x -147.4, z -413.2 — Colonna Traiana (75 m) — tutti gli anni
+9. Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti — quanto 2 — x -147.4, z -413.2 — Colonna Traiana (75 m) — tutti gli anni
+10. Castra Praetoria (dentro di sé): 4 punti — quanto 4 — x 1560.5, z -1635.3 — Castra Praetoria (106 m) — 235, 300
+11. Mura leonine (dentro di sé): 4 punti — quanto 4 — x -3093.8, z -1065.8 — San Pietro (446 m) — 852
+12. Domus Tiberiana (dentro di sé): 1 punti — quanto 1 — x 82.6, z 161.9 — Tempio di Vesta e casa delle Vestali (51 m) — tutti gli anni
+13. Basilica di Massenzio (dentro di sé): 1 punti — quanto 1 — x 254.9, z 36.8 — Basilica di Massenzio — 410, 550, 800, 852
+14. Tempio di Giove Capitolino (dentro di sé): 1 punti — quanto 1 — x -262.3, z 6 — Area Capitolina — tutti gli anni
+15. Terme di Caracalla / suolo: 2 punti — quanto 2 — x 612.4, z 1478.5 — Terme di Caracalla — tutti gli anni
 16. Mausoleo di Adriano (dentro di sé): 2 punti — quanto 2 — x -1540.6, z -1186.1 — Mausoleo di Adriano — tutti gli anni
 17. Domus Augustana e stadio palatino (dentro di sé): 1 punti — quanto 1 — x 221.1, z 479.1 — Domus Augustana e stadio palatino — 235, 300, 410, 550
 18. Castra Praetoria (dentro di sé): 2 punti — quanto 2 — x 1900.8, z -1565.3 — Castra Praetoria — 410, 550, 800, 852

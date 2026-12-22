@@ -107,18 +107,39 @@ C.prototype.coclide=function(r0,r1,h,x,y,z,giri,colore){
   var col=colore||P.marmo, lati=20, passo=h/giri, k, i, t, s=this, sc=col.clone().multiplyScalar(.4), toni=[col.clone().multiplyScalar(.84),col,col.clone().multiplyScalar(.93)];
   function pt(a,q){ q=Math.max(0,Math.min(h,q)); var r=r0+(r1-r0)*q/h; return [x+r*Math.cos(a),y+q,z+r*Math.sin(a)]; }
   for(k=-1;k<giri;k++) for(i=0;i<lati;i++){
-    var a0=2*Math.PI*i/lati, a1=2*Math.PI*(i+1)/lati, q0=(k+i/lati)*passo, q1=(k+(i+1)/lati)*passo;
+    var a0=-2*Math.PI*i/lati, a1=-2*Math.PI*(i+1)/lati, q0=(k+i/lati)*passo, q1=(k+(i+1)/lati)*passo;
     if(q1+passo<=0) continue;
     t=toni[Math.abs(i*7+k*3+((i*k)%2))%3];
-    s.quad(pt(a0,q0),pt(a0,q0+passo*.2),pt(a1,q1+passo*.2),pt(a1,q1),sc);
-    s.quad(pt(a0,q0+passo*.2),pt(a0,q0+passo),pt(a1,q1+passo),pt(a1,q1+passo*.2),t);
+    s.quad(pt(a1,q1),pt(a1,q1+passo*.2),pt(a0,q0+passo*.2),pt(a0,q0),sc);      // 22 dicembre 2026: la spirale sale da sinistra a destra di chi guarda, come si legge il fregio (prima saliva al contrario)
+    s.quad(pt(a1,q1+passo*.2),pt(a1,q1+passo),pt(a0,q0+passo),pt(a0,q0+passo*.2),t);
   }
   return this;
 };
+/* CAPITELLO CORINZIO DELLE COLONNE GRANDI (22 dicembre 2026, giorno dei monumenti da vicino; fascicolo monumenti-vicino.md §7). Vitruvio IV 1 (letto): il capitello corinzio è alto quanto il diametro del fusto; en.wikipedia
+   «Corinthian order»: capitelli romani di solito con due file di foglie d'acanto, abaco con i lati concavi. Qui: la campana, due file di otto foglie (la seconda sfalsata e più alta), quattro volute d'angolo a blocchi,
+   l'abaco a lati concavi; circa 150 triangoli (prima circa 35). Solo sul PC (non telefoni): ?capitelli=prima torna al capitello di prima. Forma delle foglie e delle volute: SCHEMA. */
+RM.capitelliPrima=/[?&]capitelli=prima/.test(location.search);      // ?capitelli=prima: il capitello di prima, per i confronti
+function capitelloCorinzio(B,x,z,r,yb,ha,ang,c){
+  var abC=Math.max(ha*.14,.0033), hb=ha-abC, N=r<.1?6:8, row, k, P=function(rr,aa,yy){ return [x+rr*Math.cos(aa),yy,z+rr*Math.sin(aa)]; };
+  B.cilindro(r*.86,hb,x,yb,z,c,r*1.1,r<.1?8:12,true);
+  for(row=0;row<2;row++){ var off=row?Math.PI/N:0, y0=yb+(row?.34:.02)*hb, y1=yb+(row?.86:.55)*hb, ym=y0*.4+y1*.6, r0=r*(row?.98:.88), r1=r*(row?1.2:1.08), half=Math.PI/N*.86;
+    for(k=0;k<N;k++){ var a=ang+off+2*Math.PI*k/N, L0=P(r0,a-half*.6,y0), R0=P(r0,a+half*.6,y0), L1=P(r1,a-half,ym), R1=P(r1,a+half,ym), T=P(r1*1.06,a,y1);
+      B.quad(L0,L1,R1,R0,c); B.tri(R1,L1,T,c); } }
+  for(k=0;k<4;k++){ var av=ang+Math.PI/4+k*Math.PI/2, rv=r*1.3; B.scatola(r*.4,hb*.3,r*.4,x+rv*Math.cos(av),yb+hb*.72,z+rv*Math.sin(av),c,-av); }
+  var A=r*1.375, inn=A*.16, sh=new THREE.Shape(); sh.moveTo(A,A); sh.lineTo(0,A-inn); sh.lineTo(-A,A); sh.lineTo(-A+inn,0); sh.lineTo(-A,-A); sh.lineTo(0,-A+inn); sh.lineTo(A,-A); sh.lineTo(A-inn,0);
+  var g=new THREE.ExtrudeGeometry(sh,{depth:abC+.0036,bevelEnabled:false}); g.rotateX(-Math.PI/2); if(ang) g.rotateY(ang); g.translate(x,yb+hb,z);      // l'abaco entra 3,6 cm nella trave: alla stessa quota la cima sfarfallava dove il tetto è caduto
+  B.geo(g,c);
+  return B; }
+/* il capitello ionico (22 dicembre 2026), per i templi che la fonte dice ionici (B.ordine='ionico'): l'echino, i due cuscini con le volute sulla fronte e un abaco sottile. Proporzioni: schema. */
+function capitelloIonico(B,x,z,r,yb,ha,ang,c){
+  var ca=Math.cos(ang), sa=Math.sin(ang), rv=ha*.36, k; B.cilindro(r*.86,ha*.42,x,yb,z,c,r*1.12,10,true);
+  for(k=-1;k<=1;k+=2){ var X=x+k*r*1.08*ca, Z=z-k*r*1.08*sa, g=new THREE.CylinderGeometry(rv,rv,r*2.15,10,1); g.rotateX(Math.PI/2); g.rotateY(ang); g.translate(X,yb+ha*.46,Z); B.geo(g,c);
+    var o=new THREE.CylinderGeometry(rv*.34,rv*.34,r*2.27,6,1); o.rotateX(Math.PI/2); o.rotateY(ang); o.translate(X,yb+ha*.46,Z); B.geo(o,c); }
+  return B.scatola(r*2.16,ha*.3,r*2.02,x,yb+ha*.5,z,c,ang).scatola(r*2.5,ha*.2+.0036,r*2.3,x,yb+ha*.8,z,c,ang); }
 /* fila di colonne fra due punti */
 C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // leggere (13 dicembre 2026, Hecatostylum): le colonne del telefono anche sul PC (cinque lati, niente base, niente rocchi a terra); senza, tutto come prima
   var c=colore||P.marmo, ang=Math.atan2(-(z1-z0),x1-x0), yy=y||0, L=Math.hypot(x1-x0,z1-z0), ia=quante>1?L/(quante-1):0, fascia=quante>=3&&ia>2.2*r, prima=this.lt, k=0, wf=0, i, pic=RM.piccolo||!!leggere;
-  var ha=Math.min(.09,r*.7), hb=r>=.1?Math.min(.07,r*.5):0, piena=r>=.1&&!pic, prof=null, media=!pic&&!RM.telDef&&r>=.065&&quante<24, lati=pic?5:media?10:6;      // 22 dicembre 2026, notte: base e capitello a sagoma, a dieci lati, solo per le file corte di colonne da 1,3 m di diametro in su (pronai): su tutte le file della città erano 300.000 triangoli in più e oltre 2 ms
+  var capCor=!RM.telDef&&!RM.piccolo&&!RM.capitelliPrima&&r>=.1&&!pic, ha=Math.min(.09,r*.7), hb=r>=.1?Math.min(.07,r*.5):0, piena=r>=.1&&!pic, prof=null, media=!pic&&!RM.telDef&&(r>=.065||r>=.055&&quante<12)&&quante<24, lati=pic?5:media?10:6, capMed=media&&r>=.055&&quante<12&&!RM.piccolo&&!RM.capitelliPrima, ION=this.ordine==='ionico';      // 22 dicembre 2026, notte: base e capitello a sagoma, a dieci lati, solo per le file corte di colonne da 1,3 m di diametro in su (pronai): su tutte le file della città erano 300.000 triangoli in più e oltre 2 ms
 
   RM.contaColonne=(RM.contaColonne||0)+quante;
   if(fascia){ k=Math.max(1,Math.min(999,Math.round(r*1000))); wf=Math.max(1,Math.min(99,Math.round(200*r/ia))); this.lt=10*(k+1000*wf); }
@@ -126,13 +147,14 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
      sempre più grande col crescere del degrado, scelta per posizione (una colonna che manca nel 600 manca anche nell'852). Ogni due colonne c'è un rocchio a terra,
      segnato col numero negativo: si vede solo quando la sua colonna manca. Chi disegna sopra le colonne (architravi, tetti) può dare a un pezzo il numero di una
      colonna (B.fc), e il pezzo cade con lei: B.ultimaFila dice il numero della fila appena fatta (0 se la fila è troppo corta e non ha numeri). */
+  if(capCor){ ha=ION?r*.95:Math.min(1.5*r,.12*h); RM.contaCapitelli=(RM.contaCapitelli||0)+quante; }
   var id0=0; if(fascia){ this.nFile++; id0=this.nFile*1000; } this.ultimaFila=id0;
   var uxR=L?(x1-x0)/L:1, uzR=L?(z1-z0)/L:0, fcPrima=this.fc;
   /* Le colonne piccole (portici, pronai minori) prima erano un fusto a sette lati con un dado in cima, senza base: da media distanza sembravano stecchi (24 novembre 2026).
      Ora sono un profilo girato a sei lati, di tre tratti: la base che si stringe sul plinto, il fusto rastremato, il capitello che si allarga fino all'abaco (36 triangoli). Proporzioni di Vitruvio: base alta mezzo diametro (III 5, 1),
      capitello corinzio alto un diametro (IV 1, 11); sui telefoni cinque lati e niente base. Plinto e abaco tondi invece che quadrati: a questa scala non si distingue. */
-  if(!piena){ ha=Math.min(h*.2,2*r); hb=Math.min(h*.08,r);
-    prof=(pic?[[r,0],[r*.88,h-ha],[r*1.32,h]]:RM.telDef?[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]:media?[[r*1.38,0],[r*1.38,hb*.34],[r*1.17,hb*.5],[r*1.24,hb*.8],[r*1.02,hb],[r*.87,h-ha],[r*1.02,h-ha*.45],[r*1.38,h-ha*.1]]:[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]).map(function(q){ return new THREE.Vector2(q[0],q[1]); }); }
+  if(!piena){ ha=capMed&&ION?r*.95:Math.min(h*.2,2*r); if(capMed) RM.contaCapitelli=(RM.contaCapitelli||0)+quante; hb=Math.min(h*.08,r);
+    prof=(pic?[[r,0],[r*.88,h-ha],[r*1.32,h]]:RM.telDef?[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]:capMed&&r<.065?[[r*1.3,0],[r,hb],[r*.87,h-ha]]:media?[[r*1.38,0],[r*1.38,hb*.34],[r*1.17,hb*.5],[r*1.24,hb*.8],[r*1.02,hb],[r*.87,h-ha],[r*1.02,h-ha*.45],[r*1.38,h-ha*.1]].slice(0,capMed?6:8):[[r*1.3,0],[r,hb],[r*.88,h-ha],[r*1.32,h]]).map(function(q){ return new THREE.Vector2(q[0],q[1]); }); }
   for(i=0;i<quante;i++){
     if(this.senzaCapi && quante>2 && (i===0||i===quante-1)) continue;      // B.senzaCapi (21 dicembre 2026): la prima e l'ultima colonna le ha già un'altra fila (i fianchi dei templi in B.tempio)
     var t=quante>1?i/(quante-1):.5, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
@@ -141,9 +163,9 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
       if(RM.telDef || r<.055) this.cilindro(r,h-ha-hb,x,yy+hb,z,c,r*.86,12); else { var hf=h-ha-hb; this.geo(new THREE.LatheGeometry([[r,0],[r*.965,hf*.5],[r*.86,hf]].map(function(q){ return new THREE.Vector2(q[0],q[1]); }),12).translate(x,yy+hb,z),c); }      // 22 dicembre 2026, notte: il fusto appena gonfio (entasi, misura di schema); solo le colonne da 1,1 m di diametro in su, dove si vede: su tutte costava 300.000 triangoli e più di un millisecondo
       var abC=Math.max(ha*.38,.0033), gAb=new THREE.BoxGeometry(r*2.75,abC,r*2.75), iAb=Array.prototype.slice.call(gAb.index.array);      // l'abaco alto almeno 3,3 cm e senza la faccia di sotto (21 dicembre 2026)
       gAb.setIndex(iAb.slice(0,18).concat(iAb.slice(24))); gAb.clearGroups(); if(ang) gAb.rotateY(ang); gAb.translate(x,yy+h-abC/2,z);
-      this.cilindro(r*.86,ha-abC,x,yy+h-ha,z,c,r*1.3,12,true).geo(gAb,c);      // il capitello senza tappi e l'abaco senza fondo (21 dicembre 2026): le facce coperte stavano a 2,8-3,4 cm da quelle in vista, e il collaudo (facce.monumenti) le contava sotto le travi dei templi; il capitello al piede è largo quanto la cima del fusto (era r*.9), così da sotto non resta un anello aperto
+      if(capCor) (ION?capitelloIonico:capitelloCorinzio)(this,x,z,r,yy+h-ha,ha,ang,c); else this.cilindro(r*.86,ha-abC,x,yy+h-ha,z,c,r*1.3,12,true).geo(gAb,c);      // il capitello senza tappi e l'abaco senza fondo (21 dicembre 2026): le facce coperte stavano a 2,8-3,4 cm da quelle in vista, e il collaudo (facce.monumenti) le contava sotto le travi dei templi; il capitello al piede è largo quanto la cima del fusto (era r*.9), così da sotto non resta un anello aperto
       this.scatola(r*2.7,hb*.4,r*2.7,x,yy,z,c,ang).cilindro(r*1.3,hb*.35,x,yy+hb*.4,z,c,r*1.22,12).cilindro(r*1.15,hb*.25,x,yy+hb*.75,z,c,r*1.05,12);
-    } else { if(id0) this.fc=id0+i+1; this.geo(new THREE.LatheGeometry(prof,lati).translate(x,yy,z),c); }
+    } else { if(id0) this.fc=id0+i+1; this.geo(new THREE.LatheGeometry(prof,lati).translate(x,yy,z),c); if(capMed) (ION?capitelloIonico:capitelloCorinzio)(this,x,z,r,yy+h-ha,ha,ang,c); }
     if(id0 && i%2===0 && !pic){ this.fc=-(id0+i+1);      // il rocchio caduto: un pezzo di fusto lungo poco più di un quinto della colonna, steso accanto al suo posto
       this.geo(new THREE.CylinderGeometry(r*.92,r*.92,h*.22,5,1,true).rotateZ(Math.PI/2).rotateY(ang).translate(x+uxR*ia*.42-uzR*r*1.6,yy+r*.92,z+uzR*ia*.42+uxR*r*1.6),c); }
     this.fc=fcPrima;

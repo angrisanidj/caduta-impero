@@ -2395,3 +2395,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - PORTATILE COL VETRO SENSIBILE, se ne hai uno: ora la città è quella del PC, non quella del telefono.
 - PRIMA DELLE MURA, anni 235-270, dall'alto verso Aventino, Testaccio e Caracalla: niente più striscia verde; dal 271 le case lungo il tracciato non ci sono più.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 278 (22 dicembre 2026): bassorilievi, colonne, monumenti da vicino
+
+- ARCO DI COSTANTINO, 320 e 800, a pochi metri, davanti e dietro, e sui fianchi (Sole e Luna): figure leggibili, Daci in piedi sulle colonne. I rilievi compaiono dopo un attimo, quando ci si avvicina.
+- ARCO DI TITO: entrare nel passaggio: a nord il trionfo, a sud il candelabro. ARCO DI SEVERO e ARCO DEGLI ARGENTARI da vicino.
+- COLONNA TRAIANA E DI MARCO AURELIO: base e primi giri da terra, poi salire con lo zoom; il miracolo della pioggia sta al terzo giro dal basso.
+- SATURNO (volute), VENERE E ROMA, CASTORI: i capitelli. Confrontare con `?capitelli=prima`.
+- TABULARIUM dal Foro, SANTI COSMA E DAMIANO dalla via Sacra, TROFEI DI MARIO, fianco della BASILICA DI MASSENZIO (stucco chiaro).
+- TELEFONO: gli stessi archi da vicino; dire se scatta quando i rilievi compaiono.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
