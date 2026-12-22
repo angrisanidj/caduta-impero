@@ -62,3 +62,5 @@
    Le etichette delle famiglie nelle schede salgono da 10,5 a 11 punti. */
 @media (max-width:520px){ .tesi-asse span:nth-child(2){display:none} }
 .tesi-scheda .fam{font-size:11px}
+.tesi-scheda{border:1px solid var(--f);border-radius:8px}      /* niente striscia laterale: il colore della tesi sta in tutto il filo */
+.tesi-scheda blockquote{border-left:0;padding-left:0}

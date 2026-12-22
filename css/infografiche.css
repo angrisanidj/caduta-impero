@@ -2373,3 +2373,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
   .ig-abitare.ig-fermo .ig-corpo{display:grid;grid-template-rows:auto min(90vw,45dvh) minmax(0,1fr);height:100%;box-sizing:border-box;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .ig-abitare.ig-fermo .ig-palco{height:auto;min-height:0}
 }
+/* niente striscia laterale nei riquadri (23 dicembre 2026) */
+.ig-tr-scheda{border:1px solid #E3CB94;border-radius:8px}
+.ig-frase{border-left:0}
+.ig-elenco li{border-left:0;padding-left:18px;position:relative} .ig-elenco li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;background:var(--gold2);transform:rotate(45deg)}

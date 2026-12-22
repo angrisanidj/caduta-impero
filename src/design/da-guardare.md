@@ -2425,3 +2425,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - IPHONE, tappa dell'800 o del 410: «Guarda la scena», poi allargare fino a tutta la città, durante la scena e dopo averla chiusa. Deve scorrere come prima della scena.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 282 (23 dicembre 2026, notte): carta dell'Impero nuova
+
+- CARTA IN PAGINA, 235, 330, 410, 476, 568, 843: rilievo, fondali del mare, città disegnate, scudi, base d'oro dove accade l'evento.
+- LEGENDA: tasselli, scudi, un tocco lascia accese le sole regioni di quel colore; sul telefono «+N» apre le altre.
+- PASSI (410): linea coi punti; tutto schermo su PC e telefono, dritto e coricato: trascinare e ingrandire.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

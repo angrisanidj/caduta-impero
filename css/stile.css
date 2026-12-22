@@ -1316,3 +1316,10 @@ html.col-sipario{overflow:hidden}
 @media (max-height:460px){ .sipario-titolo{font-size:28px;margin-bottom:10px} .sipario-dentro{padding-bottom:22px} }
 @media (prefers-reduced-motion:reduce){ .sipario,.sipario-figura{transition:none} .sipario-tappe p{animation-timing-function:step-end} }      /* le tappe cambiano lo stesso, senza dissolvenza: nulla si muove */
 @media print{ .sipario{display:none} }
+/* Niente più striscia colorata a sinistra dei riquadri (23 dicembre 2026, l'utente: «La striscia laterale...»): un filo sottile tutto intorno, col colore che dice il tipo di riquadro
+   (porpora le citazioni, oro gli storici, grigio azzurro le leggende) */
+.voce,.storici,.storici.leggenda{border:1px solid #DDBFC2;border-radius:10px}
+.storici{border-color:#DEC890} .storici.leggenda{border-color:#B9C6CE}
+.evento{border:1px solid rgba(227,188,102,.65);border-radius:8px;background:linear-gradient(180deg,rgba(94,22,33,.92),rgba(58,14,21,.92))}
+.dl-invito,.ic-bottone{border:1px solid #DDBFC2;border-radius:10px} .dl-storici{border-color:#DEC890} .dl-leggenda{border-color:#B9C6CE} .dl-scena{border-color:#C9A3A8}
+.ia-avviso.piccolo .ia-carta{border-left-width:1px;border-radius:999px}

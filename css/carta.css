@@ -223,3 +223,100 @@ body.carta-in-regia .m-fuori{display:none}
 .legenda-luoghi span.fratello[aria-pressed="true"]{background:#F4E6C8;border-color:var(--gold2)}
 .legenda-luoghi span.fratello:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #mappa svg text{text-rendering:geometricPrecision}      /* 24 novembre 2026: le scritte non si reimpaginano a ogni cambio del viewBox (zoom a tutto schermo a 1920: filo principale da 31 a 9 ms per fotogramma); in Edge la carta ferma è uguale al pixel, sull'iPhone l'utente non vede differenze */
+/* la carta a strati (js/mappa.js, tele): sotto l'svg tre tele, che si spostano e si scambiano senza ridisegnarle; nell'svg gli stessi tratti restano per i tocchi ma non si dipingono */
+#mappa .m-tela{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+#mappa .m-telaio{z-index:0}      /* un piano suo: nomi, città e cartellini restano sotto didascalia e bottoni */
+#mappa .m-telaio>svg{position:relative;z-index:3}
+#mappa svg.m-tele :is(.m-mare,.m-acque,.m-terra,.m-grana,.m-costa,.m-fiumi,.m-verdun-parti){display:none}
+#mappa svg.m-tele .m-regione{visibility:hidden;pointer-events:fill;transition:none}
+#mappa svg.m-tele .m-nome-mare{fill:#EAF4F1;fill-opacity:.8}
+/* i disegni della carta rifatti (js/mappa.js, segnoCitta, nastro, nave; 22 dicembre 2026) */
+.m-segno-citta{pointer-events:none;transition:transform .5s ease} @media (prefers-reduced-motion:reduce){ .m-segno-citta{transition:none} }
+.m-citta .m-battito{stroke:#F3CF7A;fill:none}
+.m-scudo-ombra{fill:#1C120A;fill-opacity:.34}
+.m-punto{stroke:#FBF6EA;stroke-width:1.3}
+.m-scudo-luce{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:.8;stroke-linecap:round}
+.m-umbone{fill:#EBCB83;stroke:#2B2420;stroke-width:.5}
+.m-lance,.m-lance-punte{opacity:0;transition:opacity .8s ease}
+.m-lance{fill:none;stroke:#3A281A;stroke-width:1.1;stroke-linecap:round}
+.m-lance-punte{fill:#E9E4DA;stroke:#2B2420;stroke-width:.5;stroke-linejoin:round}
+.m-popolo.armi .m-lance,.m-popolo.armi .m-lance-punte{opacity:1}
+.m-popolo.regno .m-umbone{fill:#7A1F2B}
+.m-cartello .m-fondo{fill:url(#ms-carta);stroke-width:1.1}
+.m-cartello .m-ombra,.m-popolo.fuori .m-cartello .m-ombra,.m-popolo.accordo .m-cartello .m-ombra,.m-popolo.armi .m-cartello .m-ombra,.m-popolo.regno .m-cartello .m-ombra{fill:#1C120A;fill-opacity:.3;stroke:none}
+.m-rotta{stroke-width:1.9;stroke-dasharray:.1 4.15;animation:scorre 1.5s linear 3}      /* il cammino di un popolo è una fila di punti; si muove per qualche secondo e poi si ferma: un'animazione senza fine faceva ridisegnare la carta a ogni fotogramma */
+.m-rotta-f{stroke-width:3.4}
+.m-anno{left:0;top:0;padding:8px 44px 30px 14px;background:radial-gradient(ellipse 100% 100% at 0 0,rgba(28,18,10,.72) 0,rgba(28,18,10,.5) 45%,rgba(28,18,10,0) 100%);color:#FFF8E8;text-shadow:0 0 1px #2B1A10,0 1px 3px rgba(28,18,10,.85),0 0 12px rgba(28,18,10,.55)}      /* l'anno sul mare vero e sul rosso: chiaro con un'ombra, prima era grigio scuro su un mare pallido */
+body.impero-largo .riquadro.impero{background:#437488}      /* ai lati della carta a tutto schermo, su uno schermo largo e basso: il colore del mare aperto e non il bianco */
+
+/* LA LEGENDA E I PASSI RIFATTI (23 dicembre 2026, l'utente: «Non si può migliorare pastiglia e legenda?»). Niente più pastiglie sparse: voci in colonna, ognuna con un tassello della carta
+   (il colore dello stato sotto lo stesso rilievo, col filo chiaro della riva); i popoli con lo scudo che hanno sulla carta; i passi su una linea, con un punto per passo.
+   Ogni voce resta un bottone. Sul telefono il «+N» sta sulla riga del titolo. Il selettore coll'identificativo vince sulle regole più vecchie qui sopra e in css/stile.css */
+.riquadro.impero :is(#legendaMappa,#legendaPopoli){display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:0 12px;align-items:stretch;align-content:start;padding:9px 12px 5px;border-top:1px solid var(--line);position:relative;left:auto;top:auto;right:auto;bottom:auto}
+.riquadro.impero #legendaPopoli{padding-top:2px;padding-bottom:9px;border-top:0}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>b{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;font:600 11.5px/20px var(--cap);letter-spacing:.14em;text-transform:uppercase;color:var(--oro-t,#7A5A1E)}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>b::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(185,143,69,.6),rgba(185,143,69,0))}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{display:flex;align-items:center;gap:9px;min-height:29px;padding:3px 8px 3px 5px;border:0;border-radius:6px;background:none;font-size:13px;line-height:1.22;color:var(--ink);transition:background .2s ease,opacity .25s ease,box-shadow .2s ease}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span[hidden]{display:none}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span.lunga{grid-column:span 2}
+.riquadro.impero #legendaMappa i{position:relative;flex:none;width:28px;height:18px;border:0;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #FBF6EA,0 0 0 2px rgba(43,30,20,.62),0 2px 3px 1px rgba(43,30,20,.22);margin:2px}
+.riquadro.impero #legendaMappa i::after{content:"";position:absolute;inset:0;background:url(../img/carta-luce.webp) -318px -143px/700px auto;mix-blend-mode:hard-light;opacity:.9}
+.riquadro.impero #legendaPopoli i{flex:none;width:28px;height:22px;margin:0 2px;border:0;border-radius:0;background:none;display:grid;place-items:center}
+.riquadro.impero #legendaPopoli i svg{width:22px;height:22px;overflow:visible;transition:none;opacity:1}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span:hover{background:rgba(201,162,76,.16)}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span:focus-visible{outline:2px solid var(--gold2);outline-offset:-1px}
+.riquadro.impero :is(#legendaMappa,#legendaPopoli)>span[aria-pressed="true"]{background:#F6E8C6;box-shadow:inset 0 0 0 1.5px #B98F45;font-weight:600}
+.riquadro.impero #legendaMappa>span.indicata{background:#F6E8C6;box-shadow:inset 0 0 0 1.5px var(--porpora)}
+.riquadro.impero .leg-altre{right:10px;top:7px;bottom:auto;height:24px;min-width:38px;box-shadow:0 0 0 6px var(--carta2);background:#7A1F2B;border-radius:6px}
+.riquadro.impero #legendaPopoli .leg-altre{top:0}
+/* la riga dei luoghi: la gemma che sta sulla carta */
+.riquadro.impero .legenda-luoghi{padding:9px 12px}
+.riquadro.impero .legenda-luoghi span:not(.tetra):not(.fratello)::before{width:8px;height:8px;margin-right:10px;margin-left:3px;background:linear-gradient(135deg,#C2545C 0 50%,#6B1722 50%);box-shadow:0 0 0 1.4px #C9A24C}
+.legenda-luoghi span.sede,.legenda-luoghi span.fratello{border-radius:7px}
+/* i passi: una linea con un punto per passo */
+.riquadro.impero .m-passi{flex-wrap:nowrap;align-items:flex-start;gap:0;padding:10px 12px 8px;overflow-x:auto;scrollbar-width:none}
+.riquadro.impero .m-passi::-webkit-scrollbar{display:none}
+.riquadro.impero .m-passi>b{display:none}
+.riquadro.impero .m-passi .m-passo-via{flex:none;display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0 0 0 2px;margin:0 6px 0 0;border:0;border-radius:50%;background:#7A1F2B;color:#FFF8E8;font-size:12px;box-shadow:0 0 0 1.5px #C9A24C inset}
+.riquadro.impero .m-passi .m-passo-via:hover{background:#97303B}
+.riquadro.impero .m-passi .m-passo{position:relative;flex:1 0 auto;max-width:150px;min-width:62px;min-height:40px;padding:19px 7px 2px;border:0;border-radius:6px;background:none;white-space:normal;font-size:12px;line-height:1.2;color:var(--ink);text-align:center}
+.riquadro.impero .m-passi .m-passo::before{content:"";position:absolute;z-index:1;left:50%;top:5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#FBF6EA;box-shadow:0 0 0 2px #B98F45}
+.riquadro.impero .m-passi .m-passo::after{content:"";position:absolute;left:0;right:0;top:8.5px;height:2px;background:#DCCBA6}
+.riquadro.impero .m-passi .m-passo:nth-of-type(2)::after{left:50%} .riquadro.impero .m-passi .m-passo:last-of-type::after{right:50%}
+.riquadro.impero .m-passi .m-passo.fatto::before{background:#B98F45} .riquadro.impero .m-passi .m-passo.fatto::after{background:#B98F45}
+.riquadro.impero .m-passi .m-passo:hover::before{box-shadow:0 0 0 2px #7A1F2B}
+.riquadro.impero .m-passi .m-passo[aria-current]{background:none;color:#7A1F2B;font-weight:700}
+.riquadro.impero .m-passi .m-passo[aria-current]::before{width:13px;height:13px;margin-left:-6.5px;top:3px;background:#7A1F2B;box-shadow:0 0 0 2px #C9A24C,0 0 0 5px rgba(201,162,76,.28)}
+body.impero-grande .riquadro.impero .m-passi{padding:9px 12px 6px;border:1px solid rgba(185,143,69,.55);border-radius:10px;background:rgba(251,246,234,.95);box-shadow:0 4px 16px -6px rgba(20,12,6,.6)}
+@media (max-width:700px){
+  body:not(.impero-grande) .riquadro.impero :is(#legendaMappa,#legendaPopoli){grid-template-columns:1fr 1fr;gap:0 4px;padding:8px 10px 3px}
+  body:not(.impero-grande) .riquadro.impero #legendaMappa{max-height:92px}
+  body:not(.impero-grande) .riquadro.impero #legendaPopoli{max-height:66px;padding-top:4px}
+  body:not(.impero-grande) .riquadro.impero .legenda-nota:not(.aperta){padding-bottom:0;border-bottom:8px solid transparent}      /* la riga dopo i puntini non affiora più nel margine */
+  body:not(.impero-grande) .riquadro.impero :is(#legendaMappa,#legendaPopoli).aperta{max-height:none;padding-bottom:6px}
+  .riquadro.impero :is(#legendaMappa,#legendaPopoli){grid-template-columns:1fr 1fr;gap:0 4px;padding:8px 10px 3px}
+  .riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{font-size:12.5px;gap:7px;padding:3px 3px 3px 2px}
+}
+/* a tutto schermo, su uno schermo largo: una colonna sola sopra la carta */
+body.impero-largo .riquadro.impero :is(#legendaMappa,#legendaPopoli){position:absolute;left:12px;right:auto;width:226px;max-width:226px;grid-template-columns:1fr;padding:7px 9px 6px;border:1px solid rgba(185,143,69,.55);border-radius:10px;background:rgba(251,246,234,.94);box-shadow:0 4px 16px -6px rgba(20,12,6,.6)}
+body.impero-largo .riquadro.impero #legendaMappa{top:clamp(46px,6.2vw,78px);bottom:auto}
+body.impero-largo .riquadro.impero #legendaPopoli{top:auto;bottom:calc(var(--tempo,92px) + 36px + env(safe-area-inset-bottom,0px))}
+body.impero-largo .riquadro.impero :is(#legendaMappa,#legendaPopoli)>span{min-height:25px;font-size:12.5px;padding:2px 6px 2px 3px;grid-column:auto}
+body.impero-largo .riquadro.impero #legendaMappa i{width:24px;height:15px}
+@media (max-height:559px){ body.impero-largo .riquadro.impero #legendaPopoli{display:none} body.impero-largo .riquadro.impero #legendaMappa{top:44px;width:196px;max-width:196px} body.impero-largo .riquadro.impero #legendaMappa>span{font-size:11.5px;min-height:23px} }
+body.impero-largo .riquadro.impero .leg-altre{top:5px;height:20px;font-size:11px;box-shadow:none}
+body.impero-grande .riquadro.impero .m-via:has(~.m-passi:not([hidden])){bottom:86px}      /* la barra dei passi ora è più alta */
+body.impero-grande .riquadro.impero .m-didascalia:not(.in-alto):has(~.m-passi:not([hidden])){bottom:84px}
+/* telefono coricato: la barra dei passi comincia dove finisce la legenda, e scorre */
+@media (max-height:559px){ body.impero-largo .riquadro.impero .m-passi{left:auto;right:8px;transform:none;max-width:calc(100vw - 332px);padding:6px 8px 3px} body.impero-largo .riquadro.impero .m-passi .m-passo{min-height:36px;font-size:11px;max-width:120px} }
+.m-citta text{font-size:13.5px;font-weight:600;transition:transform .5s ease;fill:#FFF6DF;stroke:rgba(38,24,14,.86);stroke-width:2.5px;stroke-linejoin:round}
+@media (max-width:700px){ .riquadro.impero .leg-altre{top:5px;height:22px} }
+/* LE SCRITTE SCURE (23 dicembre 2026, l'utente: «Le scritte in nero semmai le gestirei meglio?»): niente più nero pieno sulla carta. Città e frecce in avorio col contorno scuro, come le regioni;
+   sulle terre chiare il bruno degli atlanti con un alone sottile; luogo dell'evento, didascalia e cartellino della regione nel bordeaux e oro della testata */
+.m-nome.chiaro{fill:#5E4830;stroke:rgba(255,250,236,.72);stroke-width:1.8px}
+.m-scena .m-nome-freccia{stroke:#2A1C12}
+.m-didascalia,.m-chi{background:linear-gradient(180deg,rgba(94,22,33,.96),rgba(58,14,21,.96))}
+.m-didascalia.chiusa{background:none}
+.m-didascalia.chiusa .m-did-riapri{background:rgba(94,22,33,.95)}
+.m-didascalia{border:1px solid rgba(227,188,102,.65);border-radius:8px}      /* un filo d'oro intorno al posto della striscia a sinistra */
+.m-didascalia.chiusa{border:0}

@@ -71,3 +71,4 @@
   .rit-vista figcaption{padding:14px 16px 16px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){ .rit-vista[open],.rit-vista[open]::backdrop{animation:none} }
+.riquadro-riserva{border:1px solid #DDBFC2;border-radius:8px}      /* niente striscia laterale */
