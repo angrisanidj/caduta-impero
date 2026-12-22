@@ -1112,7 +1112,9 @@ var acque=(function(){
        resta in piedi fino all'852 («non si sa quando cadde», come gli altri obelischi). Due case a monte (indicative): nessuna fonte letta parla di case sull'isola; qui sono
        lasciate dal 550 come tante case della città, perdono il tetto nel 600 e i muri calano fino al 700 (scelte dette nella scheda dell'isola). */
     var M0=asse(tIs), rM0=Math.atan2(M0.tg[0],M0.tg[1]), OB=new RM.Costruttore(), CA=new RM.Costruttore(), CR=new RM.Costruttore();
-    OB.dentro(M0.q.x,.35,M0.q.z,rM0,function(B){ B.scatola(.3,.3,.3,0,0,0,P.marmo).cilindro(.1,1.4,0,.3,0,P.granito,.05,4); });
+    OB.dentro(M0.q.x,.35,M0.q.z,rM0,function(B){ var LT=B.lt, a=.07, b=.048, y0=.3, y1=1.56, y2=1.7, k;      // 22 dicembre 2026, notte: era un cilindro a quattro lati con la luce sfumata e i giunti dei conci, sembrava una ciminiera; ora un monolite squadrato con la cuspide (misure: schema, come prima)
+      B.scatola(.34,.08,.34,0,0,0,P.travertino).scatola(.24,.2,.24,0,.08,0,P.marmo).scatola(.28,.02,.28,0,.28,0,P.marmo); B.lt=2;
+      for(k=0;k<4;k++) B.dentro(0,0,0,k*Math.PI/2,function(B){ B.quad([-a,y0,a],[a,y0,a],[b,y1,b],[-b,y1,b],P.granito).tri([-b,y1,b],[b,y1,b],[0,y2,0],P.granito); }); B.lt=LT; });
     CA.dentro(M0.q.x,.35,M0.q.z,rM0,function(B){
       B.scatola(2.2,.9,2.2,.2,0,-4.2,P.intonaco).falde(2.4,.5,2.2,.2,.9,-4.2,P.coppi); B.scatola(1.5,.7,2.2,-.1,0,-7.3,P.intonaco).falde(2.2,.4,1.7,-.1,.7,-7.3,P.coppi,Math.PI/2); });
     CR.dentro(M0.q.x,.35,M0.q.z,rM0,function(B){      // le stesse due case senza tetto: muri sottili di altezza diversa, a pezzi

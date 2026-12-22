@@ -2414,3 +2414,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - ARA PACIS, SCIPIONI, REGIA, CLOACA, mura serviane, PATRIARCHIO al Laterano.
 - VOTI: `src/design/voti-20261222.md`, con che cosa tira giù ciascuno.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 280 (22 dicembre 2026, notte): luoghi delle Ricerche 11 e 12
+
+- CASTRA PEREGRINA sul Celio, 300 e 800, accanto a Santo Stefano Rotondo.
+- ODEON DI DOMIZIANO, 300, da ovest (arcate) e da est (colonnato dietro la scena); 800 in rovina.
+- GIUNONE MONETA sull'Arx, dal Foro e dal Campidoglio: basamento e rupe.
+- MAGAZZINI DI SEIO, 235 e 300, sotto il Testaccio; HORTI DI DOMIZIA, 235, a est del mausoleo di Adriano.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.

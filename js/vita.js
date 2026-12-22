@@ -1698,7 +1698,7 @@ var fermi=null, nFermi=0;      // i posti provati (una volta sola) e quanti ne s
 function postiFermi(){ var m=(RM.MONUMENTI||[]).filter(function(q){ return q.id==='emporio'; })[0]; if(!m || !m.g) return [];
   var c=Math.cos(m.ry), s=Math.sin(m.ry), yQ=m.g.position.y-.25;      // la cima della banchina: il muro del monumento va da -1,75 a -0,25 sotto la sua base
   function W(lx,lz){ return [m.x+lx*c+lz*s, m.z-lx*s+lz*c]; }
-  return FERMI.map(function(lx,k){ var ok=true, zM=-13.2, zB=lx<-12?-14.03:-13.48;      // 22 dicembre 2026: zM la faccia del muro (era a -14,2 fino al 27 novembre 2026), zB la chiatta accostata; dove davanti al muro c'è la banchina bassa della Marmorata (lx fra -19,6 e -12,6) sta più in fuori
+  return FERMI.map(function(lx,k){ var ok=true, zM=-13.2, zB=lx<-12?-13.83:-13.48;      // 22 dicembre 2026: zM la faccia del muro (era a -14,2 fino al 27 novembre 2026), zB la chiatta accostata; dove davanti al muro c'è la banchina bassa della Marmorata (lx fra -19,6 e -12,6) sta più in fuori
     [-.95,0,.95].forEach(function(dx){ [-.25,.25].forEach(function(dz){ var p=W(lx+dx,zB+dz); if(RM.hSuolo(p[0],p[1])>-.6 || (RM.MURA && RM.distLinea(p[0],p[1],RM.MURA,true)<.5)) ok=false;
       (RM.ponti||[]).forEach(function(q){ if(Math.hypot(q.x-p[0],q.z-p[1])<4) ok=false; }); }); });      // nell'acqua, lontano da mura e ponti
     var b=W(lx,zB), q=W(lx,zM+.42);
@@ -1864,7 +1864,7 @@ if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.ge
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec3 vTE;').replace('#include <color_fragment>','diffuseColor.rgb=vTE;')
       .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal); vec3 geometryNormal=normal;'); };      // la normale è quella del suolo: l'erba prende la luce del prato, non fili chiari e scuri a caso
   var erba=new THREE.Mesh(geo,mat); erba.frustumCulled=false; erba.castShadow=false; erba.receiveShadow=true; erba.userData.gruppo='erba'; erba.name='erba'; erba.visible=false; erba.renderOrder=.7; RM.scene.add(erba); RM.erbaVera=erba;
-  var cella=new Int32Array(NQ*NQ*2).fill(1e6), fatta=new Uint8Array(NQ*NQ), coda=[], annoE=-1, cI=1e6, cJ=1e6, ZU=[], DIR=new THREE.Vector3();
+  var cella=new Int32Array(NQ*NQ*2).fill(1e6), fatta=new Uint8Array(NQ*NQ), coda=[], annoE=-1, cI=1e6, cJ=1e6, ZU=[], SE=[], DIR=new THREE.Vector3();
   function caso(a,b,n){ var h=Math.imul(a*374761393+b*668265263+n*1274126177|0,1103515245); h=Math.imul(h^(h>>>13),1597334677); return ((h^(h>>>16))>>>0)/4294967296; }      // numeri dal posto: niente sequenza che sposti case o gente
   function stato(x,z){ var T=RM.statoVie.tex.value.image, B=RM.statoVie.box.value, u=Math.max(0,Math.min(T.width-1,Math.floor((x-B.x)*B.z*T.width))), v=Math.max(0,Math.min(T.height-1,Math.floor((z-B.y)*B.w*T.height))), o=(v*T.width+u)*4; return [T.data[o]/255,T.data[o+3]/255]; }
   function quanta(x,z){      // da 0 a 1: la stessa regola del colore del suolo (js/base.js, color_fragment)
@@ -1877,12 +1877,13 @@ if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.ge
     for(var m=0;m<idx.length;m++){ n=idx[m][1]; var p=(o+c0)*4;
       x=x0+caso(ci,cj,n*4)*LQ; z=z0+caso(ci,cj,n*4+1)*LQ; h=caso(ci,cj,n*4+2); v=caso(ci,cj,n*4+3); d=dv>LQ+.9?9:RM.distStrade(x,z);
       var mac=RM.rumore(x/2.3,z/2.3), folto=g*Math.max(.28,Math.min(1,(mac-.2)*2.2)); if(d<.1+.12*v || h>folto) continue;      // a macchie, non a tappeto
-      var k, no=suIsolato(x,z); for(k=0;k<vZ.length&&!no;k++) if(RM.dZona(vZ[k],x,z)<vZ[k].r+.05) no=true; if(no) continue;
+      var k, no=suIsolato(x,z); for(k=0;k<SE.length&&!no;k++){ var e=SE[k], ex=e[2]-e[0], ez=e[3]-e[1], et=Math.max(0,Math.min(1,((x-e[0])*ex+(z-e[1])*ez)/(ex*ex+ez*ez))); if(Math.hypot(x-e[0]-ex*et,z-e[1]-ez*et)<e[4]) no=true; }      // i vialetti tenuti puliti (RM.senzaErba, js/monumenti.js)
+      for(k=0;k<vZ.length&&!no;k++) if(RM.dZona(vZ[k],x,z)<vZ[k].r+.05) no=true; if(no) continue;
       TP[p]=x; ys+=TP[p+1]=RM.hSuolo(x,z); TP[p+2]=z; TP[p+3]=v;
       TQU[(o+c0)*2]=(.02+.03*v*v+(caso(cj,ci,n)>.95?.035:0))*(.45+1.1*mac)*(d<.45?.6:1); TQU[(o+c0)*2+1]=Math.max(0,Math.min(1,.38+1.3*(RM.rumore(x/3.7+31,z/3.7)-.5)+.4*(caso(cj,ci,n+99)-.5)+.1*RM.tardoU.value)); c0++; }
     quanti[q]=c0; yMed[q]=c0?ys/c0:0;
     fatta[q]=1; }
-  RM.moduli.push(function(a){ if(Math.abs(a-annoE)<.5) return; annoE=a; ZU=(RM.zone||[]).filter(function(q){ return q.mon && q.mon.indexOf('horti')!==0 && RM.statoMonumento && /uso|chiuso/.test(RM.statoMonumento(q.mon,a).s0||''); }); fatta.fill(0); cI=1e6; });
+  RM.moduli.push(function(a){ if(Math.abs(a-annoE)<.5) return; annoE=a; SE=(RM.senzaErba||[]).filter(function(e){ return RM.statoMonumento && /uso|chiuso/.test(RM.statoMonumento(e[5],a).s0||''); }); ZU=(RM.zone||[]).filter(function(q){ return q.mon && q.mon.indexOf('horti')!==0 && RM.statoMonumento && /uso|chiuso/.test(RM.statoMonumento(q.mon,a).s0||''); }); fatta.fill(0); cI=1e6; });
   function giro(tutto){ var C=RM.camera.position, T=RM.controlli.target, on=RM.q>=1 && RM.q<=3 && !RM.leggero && RM.vesteU.value>.5, y=on?C.y-RM.hSuolo(C.x,C.z):99, i, j, q, t0;
     if(y>3.5){ erba.visible=false; return; } U.uAlta.value=1-RM.sfuma(2.4,3.5,y);
     DIR.set(T.x-C.x,0,T.z-C.z); var l=DIR.length()||1, av=Math.min(l,7)/l, cx=C.x+DIR.x*av, cz=C.z+DIR.z*av; U.uCe.value.set(cx,0,cz); U.uPx.value=2*Math.tan(RM.camera.fov*Math.PI/360)/RM.altoDisegno();
