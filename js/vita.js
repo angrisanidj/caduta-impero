@@ -18,6 +18,8 @@ var D=window.RM_DATI, P=RM.P, rnd=RM.casuale(1453), isolati=RM.isolati, N=isolat
    Mercati attestati ma non disegnati, perché il modello non ha la piazza: foro Suario (case al suo posto), mercato di Livia, mercato grande del Celio, foro Olitorio (coperto di case);
    i gradini del pane (Codice Teodosiano XIV 17) non hanno un luogo nelle fonti lette. */
 var MENO_MOTO=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) && !/[?&]moto=1/.test(location.search);      // con meno animazioni la gente c'è ma sta ferma
+/* 22 dicembre 2026, notte: PERSONE. ?persone=prima spegne tutto ciò che segue (figura media, vesti mosse, cadenza e andature, voltarsi, gruppi, ombra nuova, soglia a 14 pixel). */
+var PERS_PRIMA=/[?&]persone=prima/.test(location.search);
 RM.QUALITA.gente=[.35,1,1.3,1.6,.5];      // quanta gente per gradino (bassa, media, alta, massima, telefono), rispetto a «media»: poca nei gradini leggeri, distribuita allo stesso modo
 var GMAX=1.6, rndV=RM.casuale(2604);      // rndV: i numeri a caso della vita nuova (rnd resta quello di prima per fumo e barche)
 var PER_ISOLATO=RM.piccolo?2:3, NR=N*PER_ISOLATO, NV0=RM.piccolo?900:1800, NV=Math.round(NV0*GMAX), NG0=RM.piccolo?200:360, NG=Math.round(NG0*GMAX), quotaPellegrini=0;
@@ -434,7 +436,7 @@ function hh(j,s){ return (((j+(s||0)*7919)*2654435761)>>>0)/4294967296; }      /
 var CAMP=[]; vie.forEach(function(v,k){ var w0=Math.pow(v.larga/.6,1.6); v.p.forEach(function(q,i){ CAMP.push(k,i,w0*(RM.dentroMura(q.x,q.z)?1:.12)); }); });      // per ogni punto: via, indice, peso fisso
 var NCAMP=CAMP.length/3, cumC=new Float32Array(NCAMP), annoVie=-1e9;
 var wV=new Uint16Array(NV), wC=new Float32Array(NV), wR=new Float32Array(NV), wT=new Float32Array(NV), wVel=new Float32Array(NV), wLato=new Float32Array(NV), wFermo=new Uint8Array(NV);
-for(i=0;i<NV;i++){ wR[i]=3+rndV()*9; wT[i]=(rndV()*2-1); wVel[i]=(rndV()<.5?-1:1)*(.055+.035*rndV()); wLato[i]=(rndV()-.5)*1.5; wFermo[i]=(i%6<2)?1:0; }      // wR: mezzo tratto in punti (da 60 a 240 m); wVel: punti al secondo (un punto ogni due unità: da 1,1 a 1,8 m/s)
+for(i=0;i<NV;i++){ wR[i]=3+rndV()*9; wT[i]=(rndV()*2-1); wVel[i]=(rndV()<.5?-1:1)*(.055+.035*rndV()); wLato[i]=(rndV()-.5)*1.5; wFermo[i]=(i%6<(PERS_PRIMA?2:3))?1:0; }      // wR: mezzo tratto in punti (da 60 a 240 m); wVel: punti al secondo (un punto ogni due unità: da 1,1 a 1,8 m/s)
 var GX=-450, GZ=-700, GC=10, GNX=90, GNZ=140, abit=new Float32Array(GNX*GNZ);      // la griglia delle case abitate (celle di 100 m)
 function pesoLuoghi(x,z){ var s=0, k, L, d2, r; for(k=0;k<LUOGHI.length;k++){ L=LUOGHI[k]; if(!L.vis || L.fisso) continue; r=Math.max(L.ax,L.az)+6; d2=(x-L.x)*(x-L.x)+(z-L.z)*(z-L.z); if(d2<9*r*r) s+=1.6*(L.n/120)*Math.exp(-d2/(r*r)); } return s; }
 function scegliVie(anno){
@@ -524,7 +526,7 @@ var gente=new THREE.Points(gGente,matGente); gente.frustumCulled=false; gente.us
    nello shader (nessun lavoro per il processore). Quante, al massimo, dipende dal gradino della qualità (RM.QUALITA.figure): nessuna in «bassa», 150 nel gradino «telefono»
    (dal 24 novembre 2026, sera: anche sui telefoni, che prima non ne avevano); senza figure le maglie restano spente e non si disegnano nemmeno. */
 RM.QUALITA.figure=[0,400,700,1200,150];      // quante figure vicine al massimo, per gradino (bassa, media, alta, massima, telefono; misura del 24 novembre 2026: 400 figure costano meno di mezzo millesimo sulla Radeon integrata)
-var PELLE=[0xc9946c,0xb07a55,0xd8a882,0x9c6a48].map(RM.col), CAPELLI=[0x2c2018,0x3e2a1c,0x1e1712,0x6a5440].map(RM.col), LANA=RM.col(0x6b5a44), BIANCO=RM.col(0xefe9da), SANDALO=RM.col(0x4a3424), VELO=RM.col(0xe2d6bc);
+var PELLE=[0xc2a088,0xa98570,0xd2b49e,0x946f5c].map(RM.col), CAPELLI=[0x2c2018,0x3e2a1c,0x1e1712,0x6a5440].map(RM.col), LANA=RM.col(0x6b5a44), BIANCO=RM.col(0xefe9da), SANDALO=RM.col(0x4a3424), VELO=RM.col(0xe2d6bc);
 function Parti(){ this.p=[]; this.n=[]; this.c=[]; this.o=[]; this.f=[]; this.s=[]; }
 Parti.prototype.metti=function(g,colore,osc,fisso,fc){ var q=g.index?g.toNonIndexed():g, P=q.attributes.position.array, N=q.attributes.normal.array, S=q.attributes.ombra?q.attributes.ombra.array:null, i, cc;      // fc(x,y,z): un colore diverso in quel punto (in metri), o null
   for(i=0;i<P.length;i+=3){ cc=(fc&&fc(P[i],P[i+1],P[i+2]))||colore; this.p.push(P[i]*.1,P[i+1]*.1,P[i+2]*.1); this.n.push(N[i],N[i+1],N[i+2]); this.c.push(cc.r,cc.g,cc.b); this.o.push(osc||0);
@@ -627,6 +629,7 @@ function testaG(lati,fine){
       om-=.18*gau(fi,.35)*gau(y-1.537,.006); }                             // la bocca
     om-=.2*gau(y-1.49,.012)*gau(fi,1.2);                                   // sotto il mento
     return [m,0,om]; }).translate(0,0,.008); }
+function scarpaG(){ var g=new THREE.SphereGeometry(1,8,4,0,Math.PI*2,0,Math.PI/2).scale(.041,.062,.118), p=g.attributes.position, i; for(i=0;i<p.count;i++){ var z=p.getZ(i); p.setY(i,p.getY(i)*(1-.42*sm(-.02,.1,z))); p.setX(i,p.getX(i)*(1-.12*sm(.02,.1,-z))); } g.computeVertexNormals(); return g; }      // 22 dicembre 2026: il piede calzato, collo alto dietro e punta bassa e tonda (prima una scatola: l'utente sulla piazza, «Non è che mi pare proprio perfetta qui...»)
 function corpo(v,k,d,tf){      // tf (27 novembre 2026): i lati di una testa più fine, chiesta solo dalle scene per le figure nei primi piani (l'800 dentro San Pietro); senza, nulla cambia
   if(typeof v==='number') v=VECCHIE[v]; else if(typeof v==='string') v=VESTI[v];
   var B=new Parti(), pel=PELLE[k%PELLE.length], cap=CAPELLI[(k>>1)%CAPELLI.length], L=d||6, LL=(L+2)+((L+2)&1), n2=LL/2, LS=L>=5?12:LL, LT2=L>=5?8:6, seduto=!!v.seduto, h=v.orlo, lunga=!seduto&&h<.2, mt=v.manto&&v.manto.t, mc=v.manto&&v.manto.col, S, U;
@@ -659,7 +662,7 @@ function corpo(v,k,d,tf){      // tf (27 novembre 2026): i lati di una testa pi�
     else {
       var lac=v.gambe==='lacci'?function(x,y){ return y<.3&&(y*90%1)<.45?CUOIO:null; }:null;      // i calzari a lacci incrociati fino a metà polpaccio (IV-V secolo)
       if(!lunga) B.metti(tratto([s*.088,.07,0],[s*.09,.33,-.012],.034,.05,L),pel,s,true,lac).metti(tratto([s*.09,.33,-.012],[s*.088,.64,0],.05,.056,L),pel,s,true);      // caviglia, polpaccio e ginocchio sotto la tunica
-      B.metti(new THREE.BoxGeometry(.075,.045,.2).translate(s*.088,.022,.045),SANDALO,s,true); }                                        // i sandali
+      B.metti(scarpaG().rotateY(s*.12).translate(s*.09,0,.045),SANDALO,s,true); }                                        // i sandali
     var vecchio=mt==='vecchio', man=vecchio?LANA:tunC, fis=vecchio||tunF, nudo=v.maniche==='corte'||seduto;
     var M=MANO[s], gz=s>0?.035:.015, LA=Math.max(4,L);      // la sinistra un poco più avanti della destra: niente braccia di soldatino
     B.metti(new THREE.SphereGeometry(1,5,3).scale(L<5?.04:.048,L<5?.042:.05,L<5?.046:.052).translate(s*(L<5?.172:.176),1.355,0),man,2*s,fis).metti(tratto([s*.186,1.35,0],[s*.198,1.1,gz],.048,.041,LA),man,2*s,fis);      // la spalla tonda e il braccio, nella manica
@@ -727,7 +730,10 @@ function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), 
         'if(ao>0.5){ float br=step(1.5,ao); float pv=mix(0.092,0.138,br); float an=sin(fP)*moto*mix(0.42,-0.32,br)*sign(oscilla)*(1.0-mix(0.75,1.0,alz)*pg);',
         '  vec3 q=transformed; q.y-=pv; float ca=cos(an), sa=sin(an); transformed=vec3(q.x,q.y*ca-q.z*sa,q.y*sa+q.z*ca); transformed.y+=pv; }',
         '{ float t=posa.x*smoothstep(0.141,0.152,transformed.y); float ct=cos(t), st=sin(t); transformed.xz=vec2(transformed.x*ct+transformed.z*st,-transformed.x*st+transformed.z*ct); }',      // la testa girata
-        'transformed.y+=abs(sin(fP))*0.0035*moto;'].join(A));
+        'transformed.y+=abs(sin(fP))*0.0035*moto;'].concat(PERS_PRIMA?[]:[
+        'float vw=(ao<0.5)?(1.0-smoothstep(0.0,0.093,transformed.y)):0.0; float va=atan(transformed.x,transformed.z+0.00001);',      // 22 dicembre 2026: l'orlo della veste ondeggia (le pieghe si spostano in giro, l'orlo va avanti e indietro col passo) e il busto si piega un poco secondo l'andatura; nessun programma nuovo. Con moto=0 non si muove nulla. La media (6 lati) ha un lobo ogni due vertici: lì è un respiro d'insieme
+        'transformed.xz*=1.0+vw*vw*moto*0.07*sin(va*3.0-fP*0.5); transformed.z+=vw*vw*0.0012*moto*sin(fP+1.2);',
+        'transformed.z+=0.017*(moto-0.8)*smoothstep(0.05,0.14,transformed.y)*step(0.5,moto);']).join(A));
   }; return m; }
 /* I passanti per epoca (25 novembre 2026, sera): una maglia a istanze per ogni veste dell'epoca (EPOCHE, più sopra), fatte la prima volta che servono; cambiando epoca
    si spengono quelle dell'altra. Il colore della tunica (colT) e quello del punto lontano (col: il mantello o il velo, se ci sono) vengono dalle tinte della veste. */
@@ -770,7 +776,39 @@ if(MAXF){
   ombraFig=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:texOmbra,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),MAXF);
   ombraFig.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ombraFig.count=0; ombraFig.visible=false; ombraFig.frustumCulled=false; ombraFig.userData.gruppo='vita'; RM.scene.add(ombraFig);
 }
-var dirF=new Float32Array(NP), prima=new Float32Array(NP*2), mF=new THREE.Matrix4(), qF=new THREE.Quaternion(), vF=new THREE.Vector3(), sF=new THREE.Vector3(), eF=new THREE.Euler();
+/* ---------- la figura media, l'ombra pulita, andature e gruppi (22 dicembre 2026, notte; l'utente: «persone» da rifare, «alzare di tanto il livello») ----------
+   Fra il punto lontano e la figura piena (14 pixel) c'è ora una persona vera a istanze: testa, busto a campana a sei lati, gambe e braccia a tre (da 48 a 60 triangoli, contro i circa 350
+   della piena); due maglie (veste corta con le gambe nude, veste lunga: donne, toga, clero, `orlo`<.2 come in corpo) con lo stesso materiale matF (nessun programma nuovo), lo stesso passo e
+   gli stessi colori (la tinta del mantello o del velo, come il punto). Tutto ciò che segue è SCHEMA, non fonte: l'andatura (tre classi: strascicata, normale, svelta; con un carico più lenta),
+   la cadenza che segue la velocità vera, il voltarsi piano, i gruppi di tre che parlano (viandanti: metà ferme, a gruppi di tre; luoghi: tre su quattro), l'ombra a ellisse opposta al sole;
+   nessuna fonte scritta o figurata dà passo, velocità o gruppi dei Romani. ?persone=prima toglie tutto. */
+RM.QUALITA.mezze=[0,800,1500,3000,300];      // quante figure medie al più, per gradino (bassa, media, alta, massima, telefono)
+var MAXM=(MAXF&&!PERS_PRIMA)?Math.max.apply(null,RM.QUALITA.mezze):0, mezze=[], ombraPass=null, kM=3, nMedie=0, nPiene=0;
+var ANDATURE=[[.6,.85],[.85,1],[1.1,1.15]];      // moto e cadenza: strascicata, normale, svelta (schema)
+function figuraMedia(lunga){
+  var B=new Parti(), pel=PELLE[0], cap=CAPELLI[0], h=lunga?.02:.48;
+  B.metti(girato([[.205,h],[.17,1.34],[.05,1.46]],6,1,.78),BIANCO,0,false);      // il busto e la veste, a campana
+  [-1,1].forEach(function(s){
+    if(!lunga) B.metti(tratto([s*.09,.04,0],[s*.09,.62,0],.045,.055,3),pel,s,true);      // le gambe nude, sotto la veste corta
+    B.metti(tratto([s*.19,1.34,0],[s*.2,.93,.04],.045,.035,3),BIANCO,2*s,false); });      // le braccia, nella manica
+  B.metti(new THREE.CylinderGeometry(.055,.07,.19,4,1,true).rotateY(Math.PI/4).translate(0,1.6,0),pel,0,true,function(x,y){ return y>1.65?cap:null; });      // la testa
+  B.metti(new THREE.CircleGeometry(.055,4).rotateX(-Math.PI/2).rotateY(Math.PI/4).translate(0,1.695,0),cap,0,true);      // i capelli, sopra
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));
+  g.setAttribute('oscilla',new THREE.Float32BufferAttribute(B.o,1)); g.setAttribute('fisso',new THREE.Float32BufferAttribute(B.f,1)); return g; }
+if(MAXM){ [false,true].forEach(function(lunga){ var g=figuraMedia(lunga); g.setAttribute('fase',new THREE.InstancedBufferAttribute(new Float32Array(MAXM),1)); g.setAttribute('moto',new THREE.InstancedBufferAttribute(new Float32Array(MAXM),1));
+    g.setAttribute('posa',new THREE.InstancedBufferAttribute(new Float32Array(MAXM*3),3));      // posa a zero: nessuna testa girata, nessun braccio piegato
+    var m=new THREE.InstancedMesh(g,matF,MAXM); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(MAXM*3),3); m.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    m.count=0; m.visible=false; m.frustumCulled=false; m.receiveShadow=true; m.userData.gruppo='vita'; RM.scene.add(m); figure.push(m); mezze.push(m); });
+  var texPass=RM.tela(64,64,function(g){ var q=g.createRadialGradient(32,32,0,32,32,32); q.addColorStop(0,'rgba(0,0,0,.62)'); q.addColorStop(.35,'rgba(0,0,0,.45)'); q.addColorStop(.7,'rgba(0,0,0,.12)'); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(0,0,64,64); },false);
+  ombraPass=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:texPass,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),MAXF+MAXM);
+  ombraPass.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ombraPass.count=0; ombraPass.visible=false; ombraPass.frustumCulled=false; ombraPass.userData.gruppo='vita'; RM.scene.add(ombraPass); }
+var soleLuce=null, soleCerca=true, SOLE_FISSO=[-610,330,-170];
+function direzioneSole(out){      // il sole (la prima luce direzionale con il suo bersaglio nella scena), cercata una volta sola, senza guardare castShadow (con «ombre» spente la luce c'è lo stesso)
+  if(soleCerca){ soleCerca=false; var cc=RM.scene.children, q; for(q=0;q<cc.length;q++) if(cc[q].isDirectionalLight && cc[q].target){ soleLuce=cc[q]; break; } }
+  if(soleLuce){ out[0]=soleLuce.position.x-soleLuce.target.position.x; out[1]=soleLuce.position.y-soleLuce.target.position.y; out[2]=soleLuce.position.z-soleLuce.target.position.z; }
+  else { out[0]=SOLE_FISSO[0]; out[1]=SOLE_FISSO[1]; out[2]=SOLE_FISSO[2]; } }
+var dirF=new Float32Array(NP), dirS=new Float32Array(NP).fill(1e9), ph=new Float32Array(NP), vV=new Float32Array(NP).fill(-1), grY=new Float32Array(NP), jA2=new Float32Array(NP), jB2=new Float32Array(NP), andC=new Uint8Array(NP), prima=new Float32Array(NP*2), mF=new THREE.Matrix4(), qF=new THREE.Quaternion(), vF=new THREE.Vector3(), sF=new THREE.Vector3(), eF=new THREE.Euler();
+(function(){ var q, h, u1, u2, a, b; for(q=0;q<NP;q++){ h=hh(q*7+3,21); andC[q]=Math.min(2,Math.floor(h*3)); u1=(h*3)%1; u2=(h*7)%1; a=.9+.2*u1; b=.9+.2*u2; jA2[q]=a*a; jB2[q]=b*b; ph[q]=(q*.618034%1)*6.283; } })();      // UN solo seme (21) per le soglie di cambio (piena e media) e per la classe d'andatura, da bit diversi; nessuna chiamata a rnd; la fase è quella di prima
 /* 28 novembre 2026, sesto giro (le prime misure dall'iPhone): si carica sulla scheda grafica solo la parte usata di un attributo, i primi k valori (le istanze disegnate),
    non tutto l'attributo, che è grande quanto il gradino più alto. Prima le figure vicine caricavano circa 300 kB a ogni fotogramma anche con poche persone in vista; su Safari ogni
    caricamento passa a un altro processo. La scheda grafica legge solo le istanze contate: l'immagine non cambia. */
@@ -786,25 +824,50 @@ var gestiSoglia=[
   {yaw:-.22,braccio:-1,anca:.0035}, {yaw:0,braccio:0,anca:0}
 ];
 var sostieneCarico={yaw:-.15,braccio:3,anca:0};
+var vCull=new THREE.Vector3(), ult=new Uint32Array(NP), FRV=1, DTM=0, ombSol=[0,0,0], ombCs=0, ombSn=1, ombW=.075, ombL=.2, cmz=[0,0];
+function scriviOmbra(arr,c,x,y,z,s){ var b=c*16, W=ombW*s, L=ombL*s, f=.22*L; arr[b]=ombCs*W; arr[b+1]=0; arr[b+2]=-ombSn*W; arr[b+3]=0; arr[b+4]=0; arr[b+5]=1; arr[b+6]=0; arr[b+7]=0; arr[b+8]=ombSn*L; arr[b+9]=0; arr[b+10]=ombCs*L; arr[b+11]=0;
+  arr[b+12]=x+ombSn*f; arr[b+13]=y+.003; arr[b+14]=z+ombCs*f; arr[b+15]=1; }      // l'ombra pulita: un'ellisse allungata opposta al sole, a mano (12 numeri) invece di compose
 function figureVicine(n){
-  var max=MAXF?(RM.QUALITA.figure[RM.q]||0):0, i, k;
-  if(!max){ if(MAXF && (figure.some(function(m){ return m.count; })||ombraFig.count||ombraFig.visible)){ figure.forEach(function(m){ m.count=0; m.visible=false; }); ombraFig.count=0; ombraFig.visible=false; } return; }      // spente: in «bassa» non si compilano né si disegnano
+  var max=MAXF?(RM.QUALITA.figure[RM.q]||0):0, maxM=MAXM?(RM.QUALITA.mezze[RM.q]||0):0, i, k, pass=!PERS_PRIMA, OM=ombraPass||ombraFig;
+  if(!max){ if(MAXF && (figure.some(function(m){ return m.count; })||ombraFig.count||ombraFig.visible||(ombraPass&&(ombraPass.count||ombraPass.visible)))){ figure.forEach(function(m){ m.count=0; m.visible=false; }); ombraFig.count=0; ombraFig.visible=false; if(ombraPass){ ombraPass.count=0; ombraPass.visible=false; } } nMedie=nPiene=0; return; }      // spente: in «bassa» non si compilano né si disegnano (né le medie né le ombre)
   if(EP<0) vestiEpoca(annoOra);
-  var cam=RM.camera.position, lim=.165*RM.vistaU.uPxScala.value/12, lim2=lim*lim, M=null, TB=tabella(EP), T=TB.t, conta=null, tot=0, cx=cam.x, cy=cam.y, cz=cam.z;      // vicina: alta più di dodici pixel sullo schermo
+  var cam=RM.camera.position, pxs=RM.vistaU.uPxScala.value, lim=.165*pxs/(pass?14:12), lim2=lim*lim, lim12=.165*pxs/12, M=null, TB=tabella(EP), T=TB.t, conta=null, tot=0, cx=cam.x, cy=cam.y, cz=cam.z, ns=0, nm=0, dtm=DTM;      // piena: alta più di quattordici pixel sullo schermo (dodici prima, 22 dicembre 2026: sotto c'è la figura media); le persone nelle case restano a dodici
+  var limM=Math.min(lim*kM,45), limM2=limM*limM, limX2=limM2*1.21;
+  cmz[0]=0; cmz[1]=0; FRV++;
+  var cullF=false, fwx=0, fwy=0, fwz=0, cos2=0;      // chi sta dietro la camera o fuori dall'inquadratura (cono più largo della diagonale, più 11 gradi) resta un punto: prima le figure del tetto si spendevano anche dietro di noi
+  if(pass){ var cc=RM.camera, ang=Math.atan(Math.tan(cc.fov*.0087266/(cc.zoom||1))*Math.sqrt(1+cc.aspect*cc.aspect))+.2; if(ang<1.5){ cc.getWorldDirection(vCull); fwx=vCull.x; fwy=vCull.y; fwz=vCull.z; cos2=Math.cos(ang); cos2*=cos2; cullF=true; } }
+  if(pass){ direzioneSole(ombSol); var shz=Math.hypot(ombSol[0],ombSol[2])||1, tnz=Math.max(.2,ombSol[1]/shz); ombSn=-ombSol[0]/shz; ombCs=-ombSol[2]/shz; ombL=.075*(1+1.1/tnz); OM.material.opacity=.9*(1-.85*(RM.notte||0)); }
   for(var ii=0;ii<n;ii++){ i=ii<NLP?NP0+ii:ii-NLP; var o=i*3, y=pos[o+1]; if(y<-50) continue;      // 4 dicembre 2026: prima i portatori delle lettighe (in coda alla fila), che da vicino non hanno altro corpo che questo; poi gli altri come prima
     var dx=pos[o]-cx, dz=pos[o+2]-cz, dy=y-cy, d2=dx*dx+dy*dy+dz*dz, mx=pos[o]-prima[i*2], mz=pos[o+2]-prima[i*2+1], mv=mx*mx+mz*mz;
     if(mv>1e-8 && mv<1 && forza[i]!==2) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];      // i portatori delle lettighe guardano dove va la lettiga (dirF scritto da muoviCarri), anche mentre gira (riserva 559)
-    if(d2>lim2 || tot>=max) continue;
-    if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
-    var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], m=M[fg.f], c=conta[fg.f]++, ps=lp?POSA_LT[(i-I_LT)%7]:fg.v.carico?sostieneCarico:posaDi(i,false), mo=mv>1e-8&&mv<1?1:0; tot++;
-    eF.set(0,dirF[i],0); qF.setFromEuler(eF); vF.set(pos[o],piedi[i],pos[o+2]); sF.set(fg.s,fg.s,fg.s); mF.compose(vF,qF,sF); m.setMatrixAt(c,mF);
-    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=lp?faseLT(i-I_LT):(i*.618034%1)*6.283; m.geometry.attributes.moto.array[c]=lp?mo:mo*(fg.v.carico?.78:.8+.05*((i>>2)%5));
-    m.geometry.attributes.posa.array[c*3]=ps.yaw*(mo?.6:1); m.geometry.attributes.posa.array[c*3+1]=ps.braccio; m.geometry.attributes.posa.array[c*3+2]=mo?0:(((i>>3)%3)-1)*.0035;      // chi cammina gira meno la testa; chi sta fermo sposta il peso su una gamba
-    sF.set(.075*fg.s,1,.075*fg.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF);
+    var media=false;
+    if(cullF && d2>4){ var dpt=dx*fwx+dy*fwy+dz*fwz; if(dpt<0 || dpt*dpt<cos2*d2) continue; }
+    if(pass){ if(d2<lim2*jA2[i] && tot<max); else if(maxM && d2<limX2 && nm<maxM && d2<limM2*jB2[i]) media=true; else continue; }      // piena (soglia propria fra il 90 e il 110%), media, o resta il punto
+    else if(d2>lim2 || tot>=max) continue;
+    if(!media && !M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
+    var fz=forza[i]===1&&TB.fz, lp=forza[i]===2&&TB.lt, fg=fz?TB.fz:lp?TB.lt:T[((i*2654435761)>>>0)%100], mo=mv>1e-8&&mv<1?1:0, gt=ANDATURE[andC[i]], mt=lp?mo:mo*(fg.v.carico?.78:(pass?gt[0]:.8+.05*((i>>2)%5))), fs, ds=dirF[i];
+    if(pass){ if(FRV-ult[i]>1){ dirS[i]=1e9; vV[i]=-1; } ult[i]=FRV; }      // non vista nei fotogrammi scorsi (fuori campo): niente voltarsi né cadenza da recuperare
+    if(pass && !lp){      // la cadenza segue la velocità vera (m/s), la direzione insegue quella voluta a 8 rad/s; con dtm=0 («meno animazioni») resta tutto fermo
+      if(dtm>0){ var v1=mo?Math.min(3,Math.sqrt(mv)*10/dtm):0; vV[i]=vV[i]<0?v1:vV[i]+(v1-vV[i])*Math.min(1,dtm*6); ph[i]+=6.2832*vV[i]/1.5*gt[1]*dtm; }
+      fs=ph[i]-uPasso.value*5.6;
+      if(forza[i]!==2){ if(dirS[i]>1e8 || dtm<=0 || !mo) dirS[i]=dirF[i]; else { var dd=dirF[i]-dirS[i], st=8*dtm; dd-=6.2832*Math.round(dd/6.2832); dirS[i]+=dd>st?st:dd<-st?-st:dd; } ds=dirS[i]; } }
+    else fs=lp?faseLT(i-I_LT):(i*.618034%1)*6.283;
+    if(media){      // la figura media: una persona vera fra il punto e la piena
+      var lunga=fg.v.orlo<.2&&!fg.v.seduto, zi=lunga?1:0, Zm=mezze[zi], Za=Zm.userData.za||(Zm.userData.za={f:Zm.geometry.attributes.fase.array, o:Zm.geometry.attributes.moto.array, c:Zm.instanceColor.array, x:Zm.instanceMatrix.array}), cz2=cmz[zi]++, sn=Math.sin(ds), cs=Math.cos(ds), s=fg.s, b=cz2*16, X=Za.x;
+      X[b]=cs*s; X[b+1]=0; X[b+2]=-sn*s; X[b+3]=0; X[b+4]=0; X[b+5]=s; X[b+6]=0; X[b+7]=0; X[b+8]=sn*s; X[b+9]=0; X[b+10]=cs*s; X[b+11]=0; X[b+12]=pos[o]; X[b+13]=piedi[i]; X[b+14]=pos[o+2]; X[b+15]=1;
+      Za.c[cz2*3]=col[o]*1.25; Za.c[cz2*3+1]=col[o+1]*1.25; Za.c[cz2*3+2]=col[o+2]*1.25; Za.f[cz2]=fs; Za.o[cz2]=mt;
+      scriviOmbra(OM.instanceMatrix.array,ns++,pos[o],piedi[i],pos[o+2],s); nm++; pos[o+1]=-60; continue; }
+    var m=M[fg.f], c=conta[fg.f]++, ps=lp?POSA_LT[(i-I_LT)%7]:fg.v.carico?sostieneCarico:posaDi(i,false); tot++;
+    if(pass){ var sn2=Math.sin(ds), cs2=Math.cos(ds), s2=fg.s, b2=c*16, X2=m.instanceMatrix.array;
+      X2[b2]=cs2*s2; X2[b2+1]=0; X2[b2+2]=-sn2*s2; X2[b2+3]=0; X2[b2+4]=0; X2[b2+5]=s2; X2[b2+6]=0; X2[b2+7]=0; X2[b2+8]=sn2*s2; X2[b2+9]=0; X2[b2+10]=cs2*s2; X2[b2+11]=0; X2[b2+12]=pos[o]; X2[b2+13]=piedi[i]; X2[b2+14]=pos[o+2]; X2[b2+15]=1; }
+    else { eF.set(0,dirF[i],0); qF.setFromEuler(eF); vF.set(pos[o],piedi[i],pos[o+2]); sF.set(fg.s,fg.s,fg.s); mF.compose(vF,qF,sF); m.setMatrixAt(c,mF); }
+    m.instanceColor.setXYZ(c,colT[o],colT[o+1],colT[o+2]); m.geometry.attributes.fase.array[c]=fs; m.geometry.attributes.moto.array[c]=mt;
+    m.geometry.attributes.posa.array[c*3]=(pass&&grY[i])?grY[i]:ps.yaw*(mo?.6:1); m.geometry.attributes.posa.array[c*3+1]=ps.braccio; m.geometry.attributes.posa.array[c*3+2]=mo?0:(((i>>3)%3)-1)*.0035;      // chi cammina gira meno la testa; chi sta fermo sposta il peso su una gamba; chi sta in un gruppo guarda di lato (grY)
+    if(pass) scriviOmbra(OM.instanceMatrix.array,ns++,pos[o],piedi[i],pos[o+2],fg.s); else { sF.set(.075*fg.s,1,.075*fg.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(ns++,mF); }
     pos[o+1]=-60;                                                                                                           // il punto lontano si spegne
   }
   if(CG.n && tot<max && (RM.notte||0)<.5){      // la gente ferma nelle case (genteCase): le celle dalla più vicina alla camera, al più CASE_Q delle figure del gradino (tetto di triangoli); di notte è dentro
-    var lc=lim*.6, lc2=lc*lc, maxC=Math.min(max,tot+Math.round(max*CASE_Q)), a0=Math.floor(cx/CGC)+2000, e0=Math.floor(cz/CGC)+2000, Lc, w2, P2=CG.p, oc;
+    var lc=lim12*.6, lc2=lc*lc, maxC=Math.min(max,tot+Math.round(max*CASE_Q)), a0=Math.floor(cx/CGC)+2000, e0=Math.floor(cz/CGC)+2000, Lc, w2, P2=CG.p, oc;
     for(oc=0;oc<ANELLI.length && tot<maxC;oc+=3){ if(ANELLI[oc+2]*CGC>lc+CGC*1.5) break; Lc=CG.g[(a0+ANELLI[oc])*4096+e0+ANELLI[oc+1]]; if(!Lc) continue;
       for(w2=0;w2<Lc.length && tot<maxC;w2++){ var u2=Lc[w2]*5, X=P2[u2], Yp=P2[u2+1], Z=P2[u2+2], ddx=X-cx, ddy=Yp-cy, ddz=Z-cz; if(ddx*ddx+ddy*ddy+ddz*ddz>lc2 || (occN && occupato(X,Z))) continue;
         if(!M){ M=maglieEpoca(EP); conta=M.map(function(){ return 0; }); }
@@ -812,11 +875,14 @@ function figureVicine(n){
         eF.set(0,P2[u2+3],0); qF.setFromEuler(eF); vF.set(X,Yp,Z); sF.set(fg2.s,fg2.s,fg2.s); mF.compose(vF,qF,sF); m2.setMatrixAt(c2,mF);
         m2.instanceColor.setXYZ(c2,colT[pid*3],colT[pid*3+1],colT[pid*3+2]); m2.geometry.attributes.fase.array[c2]=0; m2.geometry.attributes.moto.array[c2]=0;
         m2.geometry.attributes.posa.array[c2*3]=ps2.yaw; m2.geometry.attributes.posa.array[c2*3+1]=ps2.braccio; m2.geometry.attributes.posa.array[c2*3+2]=ps2.anca||0;
-        sF.set(.075*fg2.s,1,.075*fg2.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(tot-1,mF); } } }
+        if(pass) scriviOmbra(OM.instanceMatrix.array,ns++,X,Yp,Z,fg2.s); else { sF.set(.075*fg2.s,1,.075*fg2.s); vF.y+=.003; mF.compose(vF,qF,sF); ombraFig.setMatrixAt(ns++,mF); } } } }
   var S2=SET[EP]||[];
   for(k=0;k<S2.length;k++){ var mm=S2[k], ck=conta?conta[k]:0; mm.count=ck; mm.visible=ck>0; if(ck){ var ga=mm.geometry.attributes; parziale(mm.instanceMatrix,ck*16); parziale(mm.instanceColor,ck*3); parziale(ga.fase,ck); parziale(ga.moto,ck); parziale(ga.posa,ck*3); } }
-  ombraFig.count=tot; ombraFig.visible=tot>0; if(tot) parziale(ombraFig.instanceMatrix,tot*16);
+  for(k=0;k<mezze.length;k++){ var zk=mezze[k], cq=cmz[k]; zk.count=cq; zk.visible=cq>0; if(cq){ var gz=zk.geometry.attributes; parziale(zk.instanceMatrix,cq*16); parziale(zk.instanceColor,cq*3); parziale(gz.fase,cq); parziale(gz.moto,cq); } }
+  OM.count=ns; OM.visible=ns>0; if(ns) parziale(OM.instanceMatrix,ns*16);
+  nPiene=tot; nMedie=nm; if(pass && maxM){ if(nm>=maxM) kM=Math.max(1.3,kM*.98); else if(nm<.7*maxM) kM=Math.min(4,kM*1.01); }      // il raggio delle medie si regola da sé: oltre il tetto si stringe, sotto il 70% si allarga (fra 1,3 e 4 volte quello delle piene, al più 450 m)
 }
+RM.figureConta=function(){ return {piene:nPiene, medie:nMedie, kM:kM, ombre:ombraPass?ombraPass.count:ombraFig.count, mezze:RM.QUALITA.mezze[RM.q]||0, piene_max:RM.QUALITA.figure[RM.q]||0}; };      // sola lettura, per le prove
 
 /* ---------- carri, bestie da soma, banchi dell'Emporio, ronde (25 novembre 2026, notte) ----------
    Le forme sono generiche e dichiarate: nessuna fonte letta descrive un carro, un mulo o un banco di Roma. Un carro a due ruote piene tirato da una coppia di buoi
@@ -1175,7 +1241,15 @@ function muoviGente(dt){
     o=j*3;
     if(n>=nV){ pos[o+1]=-60; continue; }
     if(pos[o+1]>-50 && (d3=lontano(o,j))===0) continue;
-    vp=vie[wV[n]];
+    if(!PERS_PRIMA && wFermo[n]){      // 22 dicembre 2026: i fermi sono gruppi di tre per blocco da sei (schema): il primo sta al centro, gli altri due a 1,2-1,5 m, a più e meno 120 gradi, tutti rivolti al centro, con la testa girata di lato; la via è quella del centro (prima i due di una coppia avevano ciascuno la sua)
+      var c0=n-(n%6), km=n-c0, vg=vie[wV[c0]]; grY[j]=0;
+      sulla(vg,wC[c0]+wT[c0],wLato[c0]*vg.larga*LAT_TARDI*.5,o,j);
+      if(km===0) dirF[j]=Math.atan2(-tX,-tZ);
+      else { var al=km===1?2.0944:-2.0944, rg=.12+.03*hh(c0,23), ca=Math.cos(al), sa=Math.sin(al), cx0=pos[o], cz0=pos[o+2], ox=rg*(ca*tX-sa*tZ), oz=rg*(ca*tZ+sa*tX);
+        pos[o]=cx0+ox; pos[o+2]=cz0+oz; dirF[j]=Math.atan2(-ox,-oz); grY[j]=km===1?.3:-.3; }
+      if(occupato(pos[o],pos[o+2])) pos[o+1]=-60;
+      continue; }
+    vp=vie[wV[n]]; grY[j]=0;
     if(!wFermo[n]){ wT[n]+=wVel[n]*dtm*(d3||1); if(wT[n]>wR[n]||wT[n]<-wR[n]){ wVel[n]=-wVel[n]; wT[n]=Math.max(-wR[n],Math.min(wR[n],wT[n])); } }
     var pr=wFermo[n]&&(n%6===1), lat=(pr?wLato[n-1]:wLato[n])*vp.larga*LAT_TARDI, t0=pr?wC[n-1]+wT[n-1]:wC[n]+wT[n], sg=(lat+.14>vp.larga*.75)?-1:1;
     if(pr) lat+=sg*.14;                                                                      // il compagno, a un metro e mezzo
@@ -1194,9 +1268,11 @@ function muoviGente(dt){
         if(forza[j]){ A=L.riva[(n*7)%L.riva.length]; B2=L.terra[(n*11+3)%L.terra.length]; }      // i portatori: dalla banchina ai magazzini e ritorno
         else if(L.banchi.length && n%4<2){ var bi=L.banchi[(n>>1)%L.banchi.length]; A=B2=bi; }  // venditori e compratori ai banchi
         else { A=B2=L.terra[(n*5+1)%L.terra.length]; }
-      } else { A=(n*7+3)%L.nOk; B2=(n%3===0)?(n*13+5)%L.nOk:A; }                          // uno su tre va da un posto all'altro
+      } else if(!PERS_PRIMA && !L.porto){ if((n&3)===0){ A=(n*7+3)%L.nOk; B2=(n*13+5)%L.nOk; } else A=B2=((n>>2)*7+3)%L.nOk; }      // 22 dicembre 2026: uno su quattro va da un posto all'altro; gli altri stanno a gruppi di tre (schema), a 120 gradi attorno a un posto
+      else { A=(n*7+3)%L.nOk; B2=(n%3===0)?(n*13+5)%L.nOk:A; }                          // uno su tre va da un posto all'altro
       var xa=L.ok[A*2], za=L.ok[A*2+1], xb=L.ok[B2*2], zb=L.ok[B2*2+1];
       if(A!==B2){ var dd=Math.hypot(xb-xa,zb-za)||1; giro[j]=(giro[j]+Math.abs(passo[j])*2.4*dtm/dd)%2; u=giro[j]<1?giro[j]:2-giro[j]; x=xa+(xb-xa)*u; z=za+(zb-za)*u; }
+      else if(!PERS_PRIMA && !L.porto){ var gq=n&3, ga=hh(n>>2,23)*6.2832+(gq-1)*2.0944; x=xa+Math.cos(ga)*.12; z=za+Math.sin(ga)*.12; dirF[j]=Math.atan2(xa-x,za-z); grY[j]=gq===2?.3:gq===3?-.3:0; }      // verso il centro del gruppo, senza l'angolo a caso di prima; la testa girata di lato
       else { var ang=hh(j,5)*6.2832, rr=(L.porto&&L.banchi&&L.banchi.indexOf(A)>=0)?.15+.05*(n%3):.06*hh(j,6); x=xa+Math.cos(ang)*rr; z=za+Math.sin(ang)*rr; dirF[j]=Math.atan2(xa-x,za-z)+(rr<.08?ang:0); }
       y=L.okY?(A!==B2?L.okY[A]+(L.okY[B2]-L.okY[A])*u:L.okY[A]):RM.hRapida(x,z)+.1;
       pos[o]=x; pos[o+2]=z; piedi[j]=y; pos[o+1]=y+.2;
@@ -1219,7 +1295,7 @@ function muoviGente(dt){
   }
   muoviCarri(dtm,fr,nt);
   muoviRonde(dtm,nt);
-  figureVicine(NP);
+  DTM=dtm; figureVicine(NP);
   gGente.attributes.position.needsUpdate=true;
 }
 /* carri e muli: avanti e indietro sul loro tratto, tenendo la destra; in fondo al tratto girano sul posto in tre secondi */
@@ -1251,7 +1327,7 @@ function muoviCarri(dt,fr,nt){
   /* le lettighe: avanti e indietro sul loro tratto come i carri, tenendo la destra; solo dal 350 al 400, di giorno, non negli assedi (più sopra) */
   var nL=(annoOra>=LETT_DA && annoOra<LETT_A)?Math.round(LETT0*fr*Math.max(0,1-1.6*nt)*VA.carri*F_()):0, cl=0, qq;
   for(qq=0;qq<NLP;qq++) pos[(I_LT+qq)*3+1]=-60;      // i portatori come persone: solo per le lettighe vicine, qui sotto
-  var maxFL=MAXF?(RM.QUALITA.figure[RM.q]||0):0, limL=maxFL?.9*.165*RM.vistaU.uPxScala.value/12:0, cpL=RM.camera.position;      // la stessa distanza delle figure vicine (figureVicine), un poco più stretta perché tutti e sette ci stiano dentro
+  var maxFL=MAXF?(RM.QUALITA.figure[RM.q]||0):0, limL=maxFL?.9*.165*RM.vistaU.uPxScala.value/(PERS_PRIMA?12:14):0, cpL=RM.camera.position;      // la stessa distanza delle figure vicine (figureVicine), un poco più stretta perché tutti e sette ci stiano dentro
   for(k=0;k<NLET && k<nL;k++){ v=vie[lV[k]]; np=v.p.length;
     if(lVira[k]<=0){ lT[k]+=lDir[k]*lVel[k]*dt; if(lT[k]>lR[k]||lT[k]<-lR[k]){ lT[k]=Math.max(-lR[k],Math.min(lR[k],lT[k])); lDir[k]=-lDir[k]; lVira[k]=1; } }
     t=Math.max(0,Math.min(np-1.001,lC[k]+lT[k])); i0=t|0; f=t-i0; pa=v.p[i0]; pb=v.p[i0+1]; ex=pb.x-pa.x; ez=pb.z-pa.z; el=Math.hypot(ex,ez)||1;
@@ -1332,10 +1408,22 @@ PISTRINA.forEach(function(np,r){ var c=isolati.filter(function(b){ return b.reg=
    dal tetto della quinta casa; si accende con le case e si spegne con loro. Messi in coda, così le fasi del fumo di prima restano le stesse. */
 isolati.forEach(function(b){ if(!b.villa || b.villa.length<8) return; var o=b.villa[4];
   FONTI.push({x:o.x,y:o.y+o.h+.15+(o.dh||0),z:o.z,b:b,nucleo:1,n:14,alto:6,larg:.3,forza:.68,q:RM.grana(Math.round(b.x*4.1)-13,Math.round(b.z*3.3)+29)}); });
-var geoForno=new RM.Costruttore().cilindro(.6,.55,0,0,0,P.tufo,.48,10).cupola(.48,0,.55,0,P.mattone,.8).scatola(.55,.26,.36,1,0,.25,P.marmo).scatola(.42,.22,.3,1.05,.26,.2,P.marmo).scatola(.5,.2,.3,.85,0,-.5,P.marmo,.6).geometria();
+/* 22 dicembre 2026, notte: accanto al forno non più tre blocchi bianchi di 5 m ma un mucchio di pezzi da cuocere, marmi e travertini spezzati di 0,5-1,8 m a spigoli rotti (schema);
+   un filo di numeri suo (RM.casuale), così gli altri a caso non si spostano */
+/* il forno: prima un cono chiaro largo 19 m con la cupola; ora una calcara di circa 7 m, tamburo di pietrame scuro aperto in alto col fuoco dentro, bocca davanti e un argine di terra (misure di schema) */
+var geoForno=(function(){ var pz=RM.col(0x7d6f60), cu=RM.col(0x4a3a31), te=RM.col(0x6b5b45), B=new RM.Costruttore().cilindro(.36,.27,0,0,0,pz,.31,14,true).cilindro(.62,.1,-.12,0,0,te,.36,12), r=RM.casuale(1390), k, i, n=RM.piccolo?9:22, a0, a1;
+  for(k=0;k<14;k++){ a0=k/14*6.2832; a1=(k+1)/14*6.2832; var c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+    B.quad([.31*c0,.27,.31*s0],[.24*c0,.28,.24*s0],[.24*c1,.28,.24*s1],[.31*c1,.27,.31*s1],pz); B.quad([.24*c0,.28,.24*s0],[.21*c0,.14,.21*s0],[.21*c1,.14,.21*s1],[.24*c1,.28,.24*s1],cu); }      // l'orlo e la camera annerita
+  B.cilindro(.215,.02,0,.13,0,RM.col(0x9a8f80),.215,12).scatola(.1,.15,.12,.33,0,0,cu);      // la pietra a cuocere e la bocca
+  for(k=0;k<n;k++){ var gr=k<4?.13+.04*r():.045+.065*r(), g=new THREE.BoxGeometry(gr,gr*(.45+.35*r()),gr*(.55+.35*r())).toNonIndexed(), p=g.attributes.position, c=[], f=[], t=.62+.4*r(), base=r()<.55?P.marmo:P.travertino, a=r()*6.283, d=.36*Math.sqrt(r());
+    for(i=0;i<8;i++) f.push(.74+.32*r());      // ogni spigolo rientra per conto suo
+    for(i=0;i<p.count;i++){ var q=f[(p.getX(i)>0?1:0)+(p.getY(i)>0?2:0)+(p.getZ(i)>0?4:0)], su=p.getY(i)>0?1:.6; p.setXYZ(i,p.getX(i)*q,p.getY(i)*q,p.getZ(i)*q); c.push(base.r*t*su,base.g*t*su,base.b*t*.95*su); }
+    g.rotateZ((r()-.5)*.7); g.rotateY(r()*6.283); g.computeVertexNormals(); g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+    g.translate(.82+Math.cos(a)*d,.02+Math.max(0,.2-d*.55)*r()*1.1,Math.sin(a)*d*1.25); B.geo(g,base); }
+  return B.geometria(); })();
 var magliaForni=new THREE.InstancedMesh(geoForno,RM.matPietra(),Math.max(1,forni.length)), dF=new THREE.Object3D();
 magliaForni.castShadow=true; magliaForni.frustumCulled=false; magliaForni.userData.gruppo='vita'; RM.scene.add(magliaForni);
-function mostraForni(){ for(var k=0;k<Math.max(1,forni.length);k++){ var f=forni[k]; dF.position.set(f?f.x:0,f?f.y-1:-80,f?f.z:0); dF.scale.setScalar(f&&f.vivo>.05?1.6:0); dF.updateMatrix(); magliaForni.setMatrixAt(k,dF.matrix); } magliaForni.instanceMatrix.needsUpdate=true; }
+function mostraForni(){ for(var k=0;k<Math.max(1,forni.length);k++){ var f=forni[k]; dF.position.set(f?f.x:0,f?f.y-.92:-80,f?f.z:0); dF.scale.setScalar(f&&f.vivo>.05?1:0); dF.updateMatrix(); magliaForni.setMatrixAt(k,dF.matrix); } magliaForni.instanceMatrix.needsUpdate=true; }
 var NFU=FONTI.reduce(function(a,f){ return a+f.n; },0), fPos=new Float32Array(NFU*3), fFase=new Float32Array(NFU), fDi=[];
 FONTI.forEach(function(f){ for(var k=0;k<f.n;k++){ fFase[fDi.length]=(k+.5*rndF())/f.n; fDi.push(f); } if(f.vivo==null) f.vivo=1; });      // le fasi distribuite lungo la colonna: un filo continuo, non sbuffi
 var gFumo=new THREE.BufferGeometry(), fAlfa=new Float32Array(NFU), fMis=new Float32Array(NFU);
@@ -1733,7 +1821,7 @@ RM.frame.push(function(dt){
   provaLuoghi(annoOra,1.5);      // i posti liberi dei luoghi affollati, al più un millesimo e mezzo per fotogramma
   LUOGHI.forEach(function(L){ if(L.porto) banchiVisibili(L.vis && !!L.ok && !!L.banchi); });
   matGente.opacity=1-.8*RM.notte;
-  if(RM.leggero){ if(gente.visible){ gente.visible=false; fumo.visible=false; figure.forEach(function(m){ m.visible=false; }); if(ombraFig) ombraFig.visible=false; mCarri.visible=false; mMuli.visible=false; mLett.visible=false; rondeSpente(); } }       // regolatore al terzo grado: si rinuncia a passanti e fumo
+  if(RM.leggero){ if(gente.visible){ gente.visible=false; fumo.visible=false; figure.forEach(function(m){ m.visible=false; }); if(ombraFig) ombraFig.visible=false; if(ombraPass) ombraPass.visible=false; mCarri.visible=false; mMuli.visible=false; mLett.visible=false; rondeSpente(); } }       // regolatore al terzo grado: si rinuncia a passanti e fumo
   else { if(!gente.visible){ gente.visible=true; fumo.visible=true; }
     if(ALTERNA_V && !(RM.fluido && RM.fluido.alterna===false)){ pariV=!pariV; dtGente+=dt; if(pariV){ muoviGente(dtGente); dtGente=0; } else muoviFumo(); }
     else { muoviGente(dt); muoviFumo(); } }

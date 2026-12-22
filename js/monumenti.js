@@ -2220,25 +2220,43 @@ function pelle(B,anelli,col,lati,opz){
   geo.setIndex(idx); geo.computeVertexNormals(); return B.geo(geo,col);
 }
 function palla(B,r,x,y,z,col,sx,sy,sz,lati){ return B.geo(new THREE.SphereGeometry(r,lati||8,6).scale(sx||1,sy||1,sz||1).translate(x,y,z),col); }
-function cavallo(B,x,y,z,ry,s,col){ return B.dentro(x,y,z,ry,function(){
+function cavallo(B,x,y,z,ry,s,col){ return B.dentro(x,y,z,ry,function(){      // 22 dicembre 2026 (notte): non più sfere e pali ma corpo, collo, testa e zampe a pelle (circa 650 triangoli; prima circa 330 di sfere); stessa misura, stesso verso (muso a +z), stessa zampa anteriore sinistra alzata
   var u=s*.01;                                                                                                   // un centimetro di statua
-  palla(B,3.6*u,0,12.3*u,0,col,.95,1,2.25,10);                                                                   // tronco
-  palla(B,3.2*u,0,12.9*u,-4.6*u,col,1,1.05,1.1); palla(B,3.1*u,0,12.6*u,4.6*u,col,1,1.05,1.1);                   // groppa e petto
-  arto(B,[0,13.5*u,5.5*u],[0,19.4*u,8.6*u],3*u,1.9*u,col,7);                                                     // collo
-  arto(B,[0,19.6*u,8.4*u],[0,16.6*u,13*u],2*u,1.15*u,col,6);                                                     // testa, il muso in avanti e in basso
-  arto(B,[0,20.6*u,8*u],[0,21.6*u,7.6*u],.5*u,.2*u,col,4,false);                                                 // orecchie, accennate
-  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(function(q,n){ var zx=q[1]*5.2*u, xx=q[0]*2.1*u, gin=zx+(q[1]<0?-.9*u:.3*u);      // zampe: una anteriore sollevata
-    if(n===0){ arto(B,[xx,11*u,zx],[xx,7*u,zx+2.6*u],1.5*u,1.05*u,col,6); arto(B,[xx,7*u,zx+2.6*u],[xx,3.4*u,zx+1.2*u],1*u,.8*u,col,6); }
-    else { arto(B,[xx,11*u,zx],[xx,5.6*u,gin],1.6*u,1*u,col,6); arto(B,[xx,5.6*u,gin],[xx,.2*u,zx],.95*u,.85*u,col,6,false); } });
-  arto(B,[0,13.4*u,-7.6*u],[0,6.5*u,-9.6*u],1.1*u,.5*u,col,5,false);                                             // coda
+  function R(l){ return l.map(function(q){ return [q[0]*u,q[1]*u,q[2]*u,q[3]*u,(q[4]==null?q[3]:q[4])*u]; }); }
+  pelle(B,R([[0,12.2,-9.2,1.2,1.5],[0,12.5,-7.4,2.9,3.4],[0,12.3,-3,3.1,3.6],[0,11.9,1,3,3.5],[0,12.3,5,3.2,3.8],[0,13,8,2.5,3.3],[0,13.6,9.6,1.1,1.6]]),col,9);      // il corpo: groppa tonda, ventre, petto largo
+  pelle(B,R([[0,14.3,6.2,2.1,2.5],[0,16.6,7.6,1.9,2.3],[0,18.8,8.8,1.6,2],[0,20.3,9.5,1.4,1.6]]),col,8);          // il collo
+  pelle(B,R([[0,20.6,9.4,1.5,2],[0,19.2,11.2,1.3,1.8],[0,17.6,12.9,.95,1.2],[0,16.5,13.9,.8,.9]]),col,8);        // la testa, il muso in avanti e in basso
+  arto(B,[-.9*u,21.2*u,8.8*u],[-1.1*u,22.6*u,8.5*u],.55*u,.15*u,col,4,false); arto(B,[.9*u,21.2*u,8.8*u],[1.1*u,22.6*u,8.5*u],.55*u,.15*u,col,4,false);      // le orecchie
+  arto(B,[0,20.8*u,8.6*u],[0,15.2*u,4.4*u],.7*u,.9*u,col,4,false);                                              // la criniera lungo la cresta
+  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(function(q,n){ var zx=q[1]*5.2*u, xx=q[0]*2.1*u, f=q[1]>0;
+    if(n===0) pelle(B,[[xx,11.5*u,zx,1.9*u,2.2*u],[xx,8.6*u,zx+1.4*u,1.3*u,1.5*u],[xx,7*u,zx+2.8*u,.9*u,1*u],[xx,5*u,zx+2.2*u,.8*u,.9*u],[xx,3.4*u,zx+.8*u,1.1*u,1.2*u]],col,7);      // l'anteriore sinistra, piegata e sollevata
+    else if(f) pelle(B,[[xx,11.5*u,zx,1.9*u,2.2*u],[xx,8.6*u,zx,1.3*u,1.5*u],[xx,6*u,zx+.2*u,.9*u,1*u],[xx,3.5*u,zx+.2*u,.8*u,.9*u],[xx,1.1*u,zx,1.1*u,1.3*u],[xx,0,zx,1.2*u,1.4*u]],col,7);
+    else pelle(B,[[xx,11.8*u,zx+.6*u,2.1*u,2.6*u],[xx,8.6*u,zx-.4*u,1.4*u,1.8*u],[xx,6*u,zx-1.8*u,.9*u,1.1*u],[xx,3.5*u,zx-1.4*u,.8*u,.9*u],[xx,1.1*u,zx-1.2*u,1.1*u,1.3*u],[xx,0,zx-1.2*u,1.2*u,1.4*u]],col,7); });      // le posteriori, col garretto indietro
+  arto(B,[0,13.4*u,-8.4*u],[0,10.6*u,-10.6*u],1.1*u,.9*u,col,5,false); arto(B,[0,10.6*u,-10.6*u],[0,5.6*u,-10.4*u],.9*u,.4*u,col,5,false);      // la coda
 }); }
-function uomo(B,x,y,z,s,col,ry){ return B.dentro(x,y,z,ry||0,function(){
+/* Una statua di marmo vista da lontano (22 dicembre 2026, notte): figura in toga sulla sua base, 2,1 m, circa 110 triangoli; il numero n ne cambia il gesto e la rotazione, senza numeri a caso.
+   Sta negli archi del Colosseo al posto di due scatole. Platner e Ashby dicono solo che in ogni arco del secondo e del terzo ordine c'era una statua: figura, gesti e misura sono schema. */
+var STATUINE=[];
+function statuina(B,x,y,z,ry,n){ var v=n%4, g=STATUINE[v];
+  if(!g){ var L=[], sx=v===1?-1:1; function met(q,c){ q=q.index?q.toNonIndexed():q; L.push([q,c]); }
+    met(new THREE.LatheGeometry([[.030,.03],[.034,.045],[.029,.10],[.0265,.135],[.031,.172],[.026,.187],[.010,.194],[.010,.202]].map(function(r){ return new THREE.Vector2(r[0],r[1]); }),8).scale(1.02,1,.74),1);
+    met(new THREE.SphereGeometry(.0145,7,5).scale(.92,1.2,1).translate(0,.2155,.001),1);
+    var a=v===2?[[.028,.176,0],[.044,.158,.026],[.036,.186,.05]]:v===3?[[.028,.176,0],[.036,.14,.012],[.016,.13,.034]]:[[.028,.176,0],[.038,.138,.004],[.034,.105,.02]], k;
+    [[a,sx],[[[.028,.176,0],[.036,.142,.008],[.012,.136,.031]],-sx]].forEach(function(w){ for(k=0;k<2;k++){ var p0=new THREE.Vector3(w[0][k][0]*w[1],w[0][k][1],w[0][k][2]), p1=new THREE.Vector3(w[0][k+1][0]*w[1],w[0][k+1][1],w[0][k+1][2]), d=p1.clone().sub(p0);
+      met(new THREE.CylinderGeometry(k?.0062:.0078,k?.0078:.0098,d.length(),5,1,true).applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize()))).translate((p0.x+p1.x)/2,(p0.y+p1.y)/2,(p0.z+p1.z)/2),1); } });
+    var np=0; L.forEach(function(w){ np+=w[0].attributes.position.count; }); var P0=new Float32Array(np*3), N0=new Float32Array(np*3), C0=new Float32Array(np*3), o=0, c=P.marmo;
+    L.forEach(function(w){ P0.set(w[0].attributes.position.array,o); N0.set(w[0].attributes.normal.array,o); o+=w[0].attributes.position.array.length; });
+    for(k=0;k<np;k++){ var om=.82+.18*Math.min(1,Math.max(0,(P0[k*3+1]-.03)/.15)); C0[k*3]=c.r*om; C0[k*3+1]=c.g*om; C0[k*3+2]=c.b*om; }
+    g=STATUINE[v]=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P0,3)); g.setAttribute('normal',new THREE.BufferAttribute(N0,3)); g.setAttribute('color',new THREE.BufferAttribute(C0,3)); }
+  return B.dentro(x,y,z,ry+(n%5-2)*.09,function(B){ B.scatola(.075,.03,.065,0,0,0,P.marmo); B.geo(g.clone(),P.statua); }); }
+function uomo(B,x,y,z,s,col,ry){ return B.dentro(x,y,z,ry||0,function(){      // 22 dicembre 2026 (notte): tunica lunga e torace a pelle, testa con naso e capelli, braccia con gomito (circa 330 triangoli; prima circa 150); stessa misura e stesso verso
   var u=s*.01;
-  [-1,1].forEach(function(k){ arto(B,[k*1.5*u,0,0],[k*1.7*u,9.2*u,0],.95*u,1.45*u,col,6,false); });               // gambe
-  arto(B,[0,8.6*u,0],[0,12.2*u,0],2.5*u,2.2*u,col,8,false); arto(B,[0,12.2*u,0],[0,15.2*u,0],2.2*u,2.85*u,col,8,false);      // bacino e vita, torace
-  palla(B,3*u,0,15.1*u,0,col,1.05,.5,.72);                                                                       // spalle
-  [-1,1].forEach(function(k){ arto(B,[k*3.1*u,15*u,0],[k*3.6*u,11.4*u,.3*u],.95*u,.8*u,col,6); arto(B,[k*3.6*u,11.4*u,.3*u],[k*3.4*u,8.4*u,1.2*u],.78*u,.65*u,col,6); });   // braccia lungo i fianchi
-  arto(B,[0,15.4*u,0],[0,16.6*u,0],.85*u,.8*u,col,6,false); palla(B,1.25*u,0,17.5*u,.1*u,col,1,1.15,1.08);        // collo e testa
+  function R(l){ return l.map(function(q){ return [q[0]*u,q[1]*u,q[2]*u,q[3]*u,(q[4]==null?q[3]:q[4])*u]; }); }
+  [-1,1].forEach(function(k){ pelle(B,R([[k*1.5,0,.5,1,1.5],[k*1.6,4.5,0,.95,1.05],[k*1.7,9.2,0,1.4,1.3]]),col,6); });      // i piedi e le gambe sotto la veste
+  pelle(B,R([[0,6.2,0,3.4,2.6],[0,9.2,0,2.8,2.2],[0,12,0,2.55,1.9],[0,14.4,0,3.2,1.8],[0,15.3,0,2.5,1.5]]),col,10);      // la tunica, che si allarga verso l'orlo, e il torace
+  [-1,1].forEach(function(k){ arto(B,[k*3.1*u,15*u,0],[k*3.7*u,11.6*u,.4*u],.95*u,.8*u,col,6); arto(B,[k*3.7*u,11.6*u,.4*u],[k*3.5*u,8.8*u,1.6*u],.78*u,.65*u,col,6); });      // le braccia, piegate al gomito
+  pelle(B,R([[0,15.2,0,.9,.9],[0,16.2,.1,.9,.9],[0,17,.2,1.15,1.3],[0,18,.1,1.2,1.35],[0,18.7,0,.8,.85],[0,18.95,0,.1,.1]]),col,8);      // il collo e la testa coi capelli
+  arto(B,[0,17.4*u,1.2*u],[0,17.1*u,1.8*u],.3*u,.1*u,col,4,false);                                              // il naso
 }); }
 RM.cavalloStatua=cavallo;      // per le figure delle scene (RM.figura.cavaliere in js/vita.js)
 RM.pelle=pelle;      // per i protagonisti delle scene (ritratto in js/scene-tappe.js)
@@ -2251,17 +2269,20 @@ RM.pelle=pelle;      // per i protagonisti delle scene (ritratto in js/scene-tap
    Commons, il 27 novembre 2026: «Rome Capitoline Marcus Aurelius statue original.jpg» (l'originale, da vicino) e «Equestrian statue of Marcus Aurelius, Rome.jpg» (la copia in piazza).
    Le misure qui sotto sono quelle di un cavallo e di un uomo veri, in metri; F le porta a 1,6 volte, che dà la lunghezza e l'altezza della fonte. Il basamento è uno schema: quello
    antico non si conosce (l'ovale di oggi è di Michelangelo). Il cavallo guarda +z; la sua destra è -x. Circa 8.700 triangoli col basamento. */
-function marcoAurelio(B){
-  var B0=B, BR=P.bronzo, F=.16, Y0=.2, k;
+function marcoAurelio(B,opz){      // opz (22 dicembre 2026, notte) = Traiano: {scala:1.65, imberbe:true, alza:.9}: stessa posa (monete di Traiano e Marco Aurelio, che la copia), ma 1,65 volte più grande, senza barba né riccioli, col braccio più alzato
+  opz=opz||{}; var SC=opz.scala||1, ALZ=opz.alza||0;
+  var B0=B, BR=opz.scala?RM.col(0x8c7448):P.bronzo, F=.16*SC, Y0=.2*SC, k;
   B=Object.create(B0); B.geo=function(g,c){      // tutto dello stesso bronzo dorato, ma col tipo delle statue (P.statua: niente conci, crepe né crolli)
     if(!g.attributes.color){ var n=g.attributes.position.count, a=new Float32Array(n*3); for(var i=0;i<n;i++){ a[i*3]=BR.r; a[i*3+1]=BR.g; a[i*3+2]=BR.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); }
     return B0.geo.call(this,g,P.statua); };
   function f(l){ return l.map(function(q){ return [q[0]*F,q[1]*F+Y0,q[2]*F,q[3]*F,(q[4]==null?q[3]:q[4])*F]; }); }
   function p(x,y,z){ return [x*F,y*F+Y0,z*F]; }
   function pz(r,x,y,z,sx,sy,sz,lati){ return palla(B,r*F,x*F,y*F+Y0,z*F,BR,sx,sy,sz,lati||6); }
-  function dito(l,r){ for(var q=0;q<l.length-1;q++) arto(B,p(l[q][0],l[q][1],l[q][2]),p(l[q+1][0],l[q+1][1],l[q+1][2]),r*F*(1-.15*q),r*F*(1-.15*(q+1)),BR,5,false); }
+  var CA=Math.cos(ALZ), SA=Math.sin(ALZ);
+  function ra(q){ if(!ALZ) return q; var dx=q[0]+.2, dy=q[1]-2.11, r=q.slice(); r[0]=-.2+dx*CA+dy*SA; r[1]=2.11-dx*SA+dy*CA; return r; }      // il braccio destro ruotato attorno alla spalla, in alto (la moneta di Traiano lo mostra alzato ben sopra la testa)
+  function dito(l,r){ if(ALZ) l=l.map(ra); for(var q=0;q<l.length-1;q++) arto(B,p(l[q][0],l[q][1],l[q][2]),p(l[q+1][0],l[q+1][1],l[q+1][2]),r*F*(1-.15*q),r*F*(1-.15*(q+1)),BR,5,false); }
   function solchi(t0,t1,passo,dir,wa,h){ var o=[]; for(var t=t0;t<=t1;t+=passo) o.push({t:t,wt:passo*.4,dir:dir,wa:wa,h:h}); return o; }      // pieghe o ciocche di traverso
-  B0.scatola(.27,Y0-.02,.5,0,0,-.01,P.marmo).scatola(.3,.025,.53,0,Y0-.025,-.01,P.marmo).scatola(.3,.025,.53,0,0,-.01,P.marmo);      // il basamento (schema: 2 m, di marmo), con la cornice in alto e lo zoccolo
+  B0.scatola(.27*SC,Y0-.02*SC,.5*SC,0,0,-.01,P.marmo).scatola(.3*SC,.025*SC,.53*SC,0,Y0-.025*SC,-.01,P.marmo).scatola(.3*SC,.025*SC,.53*SC,0,0,-.01,P.marmo);      // il basamento (schema: 2 m, di marmo), con la cornice in alto e lo zoccolo
   /* il corpo del cavallo: massiccio, la groppa tonda, il petto largo */
   var MC=[{t:3.5,wt:4,dir:[0,1,0],wa:.22,h:-.035}];      // il solco della schiena
   [-1,1].forEach(function(q){ MC.push({t:1.9,wt:.9,dir:[q,.35,-.2],wa:.55,h:.09},{t:6.1,wt:.8,dir:[q,.25,.3],wa:.55,h:.1},{t:5.3,wt:.35,dir:[q,-.1,0],wa:.5,h:-.05},{t:4,wt:1.6,dir:[q*.6,-.8,0],wa:.4,h:.05}); });      // le cosce, le spalle col loro margine, il ventre
@@ -2297,14 +2318,14 @@ function marcoAurelio(B){
   pelle(B,f([[-.02,2.24,.15,.06],[-.02,2.27,.155,.088,.095],[-.02,2.34,.15,.1,.11],[-.02,2.42,.145,.1,.11],[-.02,2.48,.14,.08,.09],[-.02,2.51,.14,.03]]),BR,18,{sudd:3,patina:2,muscoli:MT});
   pelle(B,f([[-.05,2.36,.24,.012,.01],[-.055,2.34,.265,.02,.02],[-.058,2.32,.27,.018,.014]]),BR,6,{sudd:1});      // il naso
   [-1,1].forEach(function(q){ pz(.016,-.05+q*.04,2.39,.24,1,.8,.6); });                                              // gli occhi, sporgenti
-  pelle(B,f([[-.035,2.17,.2,.035,.03],[-.035,2.21,.2,.075,.065],[-.03,2.27,.185,.098,.08],[-.025,2.33,.165,.1,.075],[-.02,2.37,.15,.09,.06]]),BR,16,{sudd:3,patina:3,muscoli:solchi(.6,4,.45,[0,0,1],.7,-.12)});      // la barba, che segue la mascella e scende oltre il mento
-  for(k=0;k<22;k++){ var ac=k*2.39996, yc=2.42+.07*Math.sin(k*1.7)*(k%3?1:.4); if(Math.cos(ac)>-.1&&yc<2.47) continue;      // i riccioli dei capelli: sulla nuca, sulla calotta e sopra la fronte, non sulle guance (la barba ha le sue ciocche nei solchi)
+  if(!opz.imberbe) pelle(B,f([[-.035,2.17,.2,.035,.03],[-.035,2.21,.2,.075,.065],[-.03,2.27,.185,.098,.08],[-.025,2.33,.165,.1,.075],[-.02,2.37,.15,.09,.06]]),BR,16,{sudd:3,patina:3,muscoli:solchi(.6,4,.45,[0,0,1],.7,-.12)});      // la barba, che segue la mascella e scende oltre il mento
+  for(k=0;k<(opz.imberbe?0:22);k++){ var ac=k*2.39996, yc=2.42+.07*Math.sin(k*1.7)*(k%3?1:.4); if(Math.cos(ac)>-.1&&yc<2.47) continue;      // i riccioli dei capelli: sulla nuca, sulla calotta e sopra la fronte, non sulle guance (la barba ha le sue ciocche nei solchi)
     pz(.024,-.02+Math.sin(ac)*.088,yc,.14+Math.cos(ac)*.092,1,1,1); }
   pz(.085,-.02,2.48,.13,1,.5,1.05,10);                                                                               // la calotta dei capelli
   /* il braccio destro: alzato in avanti e di lato, all'altezza della spalla e un poco più su, la mano aperta con le dita non tese; la manica corta della tunica */
-  pelle(B,f([[-.2,2.11,.13,.075],[-.3,2.12,.17,.072],[-.39,2.13,.21,.062]]),BR,10,{sudd:2,patina:2,muscoli:solchi(.5,1.6,.4,[0,1,0],.8,-.06)});
-  pelle(B,f([[-.39,2.13,.21,.058],[-.49,2.17,.28,.05],[-.58,2.24,.36,.042],[-.63,2.3,.41,.034]]),BR,10,{sudd:2,patina:1.6});
-  pelle(B,f([[-.63,2.3,.41,.032,.021],[-.645,2.35,.44,.047,.021],[-.655,2.4,.46,.044,.019]]),BR,8,{sudd:1});      // il palmo, girato in avanti
+  pelle(B,f([[-.2,2.11,.13,.075],[-.3,2.12,.17,.072],[-.39,2.13,.21,.062]].map(ra)),BR,10,{sudd:2,patina:2,muscoli:solchi(.5,1.6,.4,[0,1,0],.8,-.06)});
+  pelle(B,f([[-.39,2.13,.21,.058],[-.49,2.17,.28,.05],[-.58,2.24,.36,.042],[-.63,2.3,.41,.034]].map(ra)),BR,10,{sudd:2,patina:1.6});
+  pelle(B,f([[-.63,2.3,.41,.032,.021],[-.645,2.35,.44,.047,.021],[-.655,2.4,.46,.044,.019]].map(ra)),BR,8,{sudd:1});      // il palmo, girato in avanti
   for(k=0;k<4;k++){ var xd=-.635-(k-1.5)*.022; dito([[xd,2.41,.46],[xd-(k-1.5)*.008,2.46,.475],[xd-(k-1.5)*.012,2.5,.49]],.0115); }      // le dita, aperte e appena piegate
   dito([[-.62,2.35,.44],[-.59,2.39,.47],[-.58,2.42,.49]],.0125);                                                        // il pollice
   /* il braccio sinistro: piegato in basso, la mano chiusa a metà, col palmo in su (le redini sono perdute) */
@@ -4044,7 +4065,7 @@ var M=[
       B.scatola(.09,1.03,.07,p[0]*1.008,3.82,p[1]*1.008,P.travertino,ang);                                                                                                  // lesene dell'attico
       var d=e[(q+1)%n], mx=(p[0]+d[0])/2, mz=(p[1]+d[1])/2, am=Math.atan2(mx,mz);
       if(q%2) disco(B,.12,.03,mx*1.004,4.2,mz*1.004,am,P.bronzo);                                                                                                           // gli scudi di bronzo, dove non c'è la finestra
-      [1.4,2.6].forEach(function(y){ B.scatola(.07,.2,.05,mx*.985,y,mz*.985,P.marmo,am).scatola(.045,.05,.045,mx*.985,y+.2,mz*.985,P.marmo,am); });                        // una statua in ogni arco del secondo e del terzo ordine
+      { var fcS=B.fc; B.fc=5000000; B.conStatue=true; [1.4,2.6].forEach(function(y,yi){ statuina(B,mx*.985,y,mz*.985,am,q*2+yi); }); B.fc=fcS; }      // fc 5000000: spariscono con lo spoglio (MANCA in js/costruttore.js); l'anno è schema, nessuna fonte letta lo dice                        // una statua in ogni arco del secondo e del terzo ordine
       (ricco?[.25,.5,.75]:[.5]).forEach(function(f){ var x=p[0]+(d[0]-p[0])*f, z=p[1]+(d[1]-p[1])*f;
         if(ricco) B.scatola(.05,.08,.07,x*1.006,4.5,z*1.006,P.travertino,am); }); });                              // le mensole del velario: tre per riquadro, duecentoquaranta in tutto; le antenne di legno stanno con la cima (colosseocima), perché di legno: se ne vanno con lei
     /* l'ambulacro dietro le arcate: i piani, e il secondo anello, che oggi fa da facciata sul lato sud dove l'anello esterno è caduto */
@@ -4339,8 +4360,8 @@ var M=[
  {id:'forotraiano', nome:'Foro di Traiano e basilica Ulpia', etichetta:'Foro di Traiano', /* 21 dicembre 2026 (giro dei Fori): girato di 1,82 gradi attorno al punto a metà fra l'origine e la colonna; prima -1.3, -27.8, .672 */ x:-1.158,z:-27.917, ry:.7038, come:'fori', zone:[], fa:function(B){      // la piazza «116 metres wide and 95 long» con le esedre, la basilica Ulpia, le biblioteche, il tempio del Divo Traiano (Platner e Ashby, Forum Traiani)
     piazzaTraiano(B);      // 6 dicembre 2026 (giro delle basiliche civili): portici solo su tre lati e muro coi tre archi a sud-est, come nella fonte (prima portico(B,11.5,8,0,0,-.5,1.3), col muro davanti alla basilica)      // 5 dicembre 2026 (giro 2 bis, riserva 584): il lato verso il foro di Augusto 10 m più a nord-ovest (prima 90 m di piazza, ora 80): nel contorno dei resti (OpenStreetMap, relazione 1754380) il lato sud-ovest della piazza finisce lì, e così l'angolo non entra più nel foro di Cesare, che ha il muro di fondo dietro il tempio
     B.dentro(.25,0,3.13,0,function(B){      // 21 dicembre 2026 (giro dei Fori): la statua equestre sulla base trovata nel 1998-2000 nella parte sud della piazza (contorno «Equus Traiani» di OpenStreetMap, centro 0,25; 3,13); prima al centro (0; 0)
-    B.scatola(.62,.34,.34,0,.1,0,P.marmo).scatola(.56,.2,.18,0,.72,0,P.statua).scatola(.12,.26,.13,.3,.86,0,P.statua).scatola(.12,.3,.13,-.02,.92,0,P.statua);      // la statua equestre di Traiano
-    [[-.2,-.06],[-.2,.06],[.2,-.06],[.2,.06]].forEach(function(p){ B.scatola(.05,.28,.05,p[0],.44,p[1],P.statua); }); });
+    marcoAurelio(B,{scala:1.65,imberbe:true,alza:.9});      // la statua equestre di Traiano: colossale, 1,6-1,7 volte Marco Aurelio (it.wikipedia, «Statua equestre di Traiano»), basamento compreso 10-12 m; posa dalle monete (cavallo al passo, zampa anteriore destra alzata, imperatore senza barba con la destra alzata); rivolta a +z, verso l'ingresso a sud; forma e misure sono uno schema
+    });
     var ltC=B.lt; B.lt=.33; B.scatola(2.38,.02,1.8,0,.08,-11.3,P.marmo).scatola(6.4,.02,1.24,0,.08,-12.82,P.marmo); B.lt=ltC;      // 21 dicembre 2026 (giro dei Fori): il cortile della colonna fra le biblioteche, lastre di marmo (tabella al §2 di src/testi/dossier/pavimenti-fori.md; misura delle lastre presa da Augusto, scelta nostra), e lo stesso piano fino alla fronte del tempio (ipotesi, detta in scheda); 2 cm, per non coprire il basamento della colonna
     [-1,1].forEach(function(q){ var es=RM.ellisse(2.3,2.3,10,q>0?-PI/2:PI/2,q>0?PI/2:3*PI/2).map(function(p){ return [p[0]+q*5.75,p[1]]; }), ce=es.map(function(){ return [q*5.75,0]; });
       B.striscia(es,0,es,1.7,P.marmo,false).striscia(ce,2.1,es,1.7,P.coppi,false); });        // le due grandi esedre ai lati della piazza (14 dicembre 2026, riserva 1317: il tetto dal centro all'orlo, faccia in su)
@@ -9261,19 +9282,25 @@ function statoUno(o,anno){
    Forma e quantità dei blocchi sono di fantasia. */
 (function(){
   var o=M.filter(function(m){ return m.id==='colosseo'; })[0]; if(!o) return;
-  var rnd=RM.casuale(847), N=90, sx=-Math.sin(o.ry), sz=Math.cos(o.ry), blocchi=[], d=new THREE.Object3D(), i;
+  var rnd=RM.casuale(847), N=RM.piccolo?110:300, N0=RM.piccolo?20:54, sx=-Math.sin(o.ry), sz=Math.cos(o.ry), blocchi=[], d=new THREE.Object3D(), i;
   for(i=0;i<N;i++){
-    var a=(rnd()-.5)*1.5, fuori=(i<14?1.03:.9)+.26*rnd()*rnd(), lx=Math.sin(a)*9.4*fuori, lz=Math.cos(a)*7.8*fuori;        // un arco attorno al punto più a sud, appena fuori dall'ellisse
-    blocchi.push({x:o.x+lx*sz+lz*sx, z:o.z-lx*sx+lz*sz, w:.25+.4*rnd(), h:.18+.28*rnd(), p:.22+.3*rnd(), ry:rnd()*3.14, rx:(rnd()-.5)*.5, su:i>=14&&fuori<1.02?rnd()*.6:0, quando:i<14?0:1});
+    var a=(rnd()-.5)*1.5, fuori=(i<N0?1.03:.9)+.26*rnd()*rnd(), lx=Math.sin(a)*9.4*fuori, lz=Math.cos(a)*7.8*fuori;        // un arco attorno al punto più a sud, appena fuori dall'ellisse
+    blocchi.push({x:o.x+lx*sz+lz*sx, z:o.z-lx*sx+lz*sz, w:.09+.19*rnd()*rnd()+.05*rnd(), h:.06+.07*rnd(), p:.07+.09*rnd(), ry:rnd()*3.14, rx:(rnd()-.5)*.7, su:i>=N0&&fuori<1.04?rnd()*.5*(1.04-fuori)/.14:0, quando:i<N0?0:1, t:.72+.42*rnd()});
   }
-  var m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),RM.tingi(new THREE.MeshStandardMaterial({color:RM.col(0xcbc1aa),roughness:.95}),'C'),N);
+  /* 22 dicembre 2026, notte: prima erano 90 scatole lisce di 2,5-6,5 m, più grandi di qualunque concio; ora 300 blocchi di 0,7-3 m (110 sui telefoni) a spigoli rotti e facce storte, ognuno col suo tono: misure di schema */
+  var gB=new THREE.BoxGeometry(1,1,1,2,2,2).toNonIndexed(), pB=gB.attributes.position, cB=[], rB=RM.casuale(523), gia={}, iB;
+  for(iB=0;iB<pB.count;iB++){ var X=pB.getX(iB), Y=pB.getY(iB), Z=pB.getZ(iB), kB=X+'|'+Y+'|'+Z, est=(X?1:0)+(Y?1:0)+(Z?1:0), qB=gia[kB]||(gia[kB]=[est===3?.68+.28*rB():est===2?.9+.14*rB():1, (rB()-.5)*.1, (rB()-.5)*.1, .8+.3*rB()]);
+    pB.setXYZ(iB,X*qB[0]+qB[1],Y*qB[0]+qB[2],Z*qB[0]-qB[1]); var tB=qB[3]*(Y>0?1:Y<0?.62:.86); cB.push(tB,tB*.985,tB*.955); }
+  gB.setAttribute('color',new THREE.Float32BufferAttribute(cB,3)); gB.translate(0,.42,0); gB.computeVertexNormals();
+  var m=new THREE.InstancedMesh(gB,RM.tingi(new THREE.MeshStandardMaterial({color:RM.col(0xb4ac9b),roughness:.95,vertexColors:true}),'C'),N), cT=new THREE.Color();
+  blocchi.forEach(function(b,j){ m.setColorAt(j,cT.setRGB(b.t,b.t*.98,b.t*.94)); });
   m.castShadow=m.receiveShadow=true; m.frustumCulled=false; RM.scene.add(m);
   var ultimo=-1;
   RM.moduli.push(function(anno){
     var cava=RM.sfuma(523,560,anno), crollo=RM.sfuma(846.6,847.2,anno), chiave=cava+2*crollo; if(Math.abs(chiave-ultimo)<.004) return; ultimo=chiave;
     blocchi.forEach(function(b,j){
       var q=b.quando?crollo:Math.max(cava,crollo);
-      d.position.set(b.x,RM.h(b.x,b.z)-.05+b.su*q,b.z); d.rotation.set(b.rx,b.ry,0); d.scale.set(b.w*q,b.h*q,b.p*q); d.updateMatrix(); m.setMatrixAt(j,d.matrix);
+      d.position.set(b.x,(RM.hSuolo||RM.h)(b.x,b.z)-.015+b.su*q,b.z); d.rotation.set(b.rx,b.ry,0); d.scale.set(b.w*q,b.h*q,b.p*q); d.updateMatrix(); m.setMatrixAt(j,d.matrix);
     });
     m.instanceMatrix.needsUpdate=true; m.visible=chiave>.01;
   });

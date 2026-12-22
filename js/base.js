@@ -281,9 +281,10 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1
    (rmPiede): solo la parte più scura (sotto circa un ottavo del bianco), il nero vero resta nero, il resto della curva non cambia. Il colore resta il suo (si alza per sei decimi
    in proporzione, per quattro in grigio). Di notte e nella penombra dell'interno dell'800 no: quanto vale lo dice un numero nascosto dentro l'esposizione (rmT, sopra 8: si veda
    tonoOmbre più sotto), perché three la passa da sé a tutti i programmi; con rmT a zero la curva è identica a quella di prima. ?tono=prima la spegne, per le prove. */
+RM.luce2=!/[?&]luce2=no/.test(location.search); var RM_GINOCCHIO=RM.luce2;      // giro della luce (22 dicembre 2026), si veda più sotto
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment
   .replace('color *= toneMappingExposure / 0.6;','float rmT = floor( toneMappingExposure / 8.0 ); color *= ( toneMappingExposure - 8.0 * rmT ) / 0.6;')
-  .replace(/color = ACESOutputMat \* color;\s*return saturate\( color \);/,'color = ACESOutputMat * color; if( rmT > 0.5 ){ float rmY = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0 ); float rmPiede = 0.03 * ( rmT / 64.0 ) * smoothstep( 0.0, 0.004, rmY ) * ( 1.0 - smoothstep( 0.012, 0.1, rmY ) ); color += rmPiede * mix( vec3( 1.0 ), clamp( max( color, 0.0 ) / max( rmY, 0.0001 ), 0.0, 3.0 ), 0.6 ); } return saturate( color );');
+  .replace(/color = ACESOutputMat \* color;\s*return saturate\( color \);/,'color = ACESOutputMat * color; if( rmT > 0.5 ){ float rmY = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0 ); float rmPiede = 0.03 * ( rmT / 64.0 ) * smoothstep( 0.0, 0.004, rmY ) * ( 1.0 - smoothstep( 0.012, 0.1, rmY ) ); color += rmPiede * mix( vec3( 1.0 ), clamp( max( color, 0.0 ) / max( rmY, 0.0001 ), 0.0, 3.0 ), 0.6 );'+(RM_GINOCCHIO?' float rmY2 = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0001 ); float rmX = ( rmY2 - 0.40 ) / 0.27; float rmS = rmY2 < 0.40 ? rmY2 : 0.40 + 0.27 * ( 1.0 - 2.0 / ( exp( 2.0 * rmX ) + 1.0 ) ); color *= mix( 1.0, rmS / rmY2, rmT / 64.0 ); float rmY3 = max( dot( color, vec3( 0.2126, 0.7152, 0.0722 ) ), 0.0001 ); float rmW = smoothstep( 0.5, 0.6, rmY3 ); color *= 1.0 + 1.5 * ( rmY3 - 0.63 ) * rmW * ( rmT / 64.0 ) / rmY3;':'')+' } return saturate( color );');
 RM.tonoPrima=/[?&]tono=prima/.test(location.search);
 RM.pietraPrima=/[?&]pietra=prima/.test(location.search);      // 21 dicembre 2026 (giro della pietra): ?pietra=prima rimette i colori di pietra, mattone e sole di prima, per i confronti
 /* Lo scostamento dell'ombra sulle facce viste da dietro (20 dicembre 2026, riserva 1506; l'utente: «il flash dell'ombra sul teatro di Pompeo», «stesso problema» sulla caserma dei vigili).
@@ -300,6 +301,33 @@ if(!/[?&]ombra=prima/.test(location.search)){
     .replace('directionalLightShadow = directionalLightShadows[ i ];',['directionalLightShadow = directionalLightShadows[ i ];','vec4 rmOmbra = vDirectionalShadowCoord[ i ];','#if defined( DOUBLE_SIDED ) && ! defined( FLAT_SHADED )',
       'if( ! gl_FrontFacing && dot( vNormal, vViewPosition ) < 0.0 ) rmOmbra -= directionalShadowMatrix[ i ] * vec4( inverseTransformDirection( normalize( vNormal ), viewMatrix ) * ( 2.0 * directionalLightShadow.shadowNormalBias ), 0.0 );','#endif'].join(String.fromCharCode(10)))
     .replace('directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] )','directionalLightShadow.shadowRadius, rmOmbra )'); }
+/* La luce di Roma (22 dicembre 2026, notte; giro della luce; ?luce2=no torna a prima, per i confronti). Tre cose nello stesso programma, solo conti nel pezzo delle luci:
+   1. niente ombra calcolata dove la faccia guarda altrove dal sole (dot(N,L) <= 0): la luce diretta lì è già zero, il risultato è lo stesso e si risparmia la lettura della mappa;
+   2. il rimbalzo caldo: una faccia che guarda lontano dal sole riceve la luce del suolo e delle facciate al sole che ha davanti, del colore del riflesso del suolo (groundColor
+      dell'emisfero, quindi già legato a giorno, notte e interno dell'800); non tocca le facce al sole né i piani rivolti in su;
+   3. il ginocchio dei bianchi, nella curva dei toni (rmT sopra 0): sopra circa 0,42 la luminanza si piega piano verso 0,76, così il marmo al sole non finisce in un bianco piatto e
+      i conci, le cornici e le sfumature restano leggibili; notte e penombra dell'800 non cambiano (rmT scende a zero con la luce del giorno). Il colore resta quello: si scala
+      solo la luminanza. */
+if(RM.luce2){
+  THREE.ShaderChunk.lights_fragment_begin=THREE.ShaderChunk.lights_fragment_begin
+    .replace(/\? getShadow\( directionalShadowMap\[ i \]([^;]*?)\) : 1\.0;/,/[?&]luce2=noskip/.test(location.search)?'$&':'? ( dot( geometry.normal, directLight.direction ) > 0.0 ? getShadow( directionalShadowMap[ i ]$1) : 0.0 ) : 1.0;')
+    .replace('irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometry );',['irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometry );',
+      '#if ( NUM_DIR_LIGHTS > 0 )',
+      '{ vec3 rmU = hemisphereLights[ i ].direction; vec3 rmL = directionalLights[ 0 ].direction; vec3 rmH = rmL - rmU * dot( rmL, rmU ); float rmLh = length( rmH );',
+      '  if( rmLh > 0.05 ){ rmH /= rmLh; float rmF = max( dot( geometry.normal, - rmH ), 0.0 ); rmF *= 1.0 - abs( dot( geometry.normal, rmU ) ); irradiance += hemisphereLights[ i ].groundColor * ( RM_RIMBALZO * rmF ); } }',
+      '#endif'].join(String.fromCharCode(10)));
+  THREE.ShaderChunk.lights_fragment_begin='#define RM_RIMBALZO 0.6'+String.fromCharCode(10)+THREE.ShaderChunk.lights_fragment_begin;
+}
+/* Ombra morbida con metà delle letture (22 dicembre 2026, notte). three legge 16 punti della mappa delle ombre per ogni pixel, anche in pieno sole o in piena ombra. Qui se ne leggono prima otto,
+   i quattro attorno al punto e i quattro angoli del riquadro: se sono tutti d'accordo la risposta è quella; se no si leggono gli altri otto e il conto è quello di three. Cambia solo un'ombra più
+   sottile di un punto della mappa che cada giusto fra gli otto. ?ombra16=1 torna a com'era. */
+if(!/[?&]ombra16=1/.test(location.search)) (function(){ var K='shadowmap_pars_fragment', t=THREE.ShaderChunk[K], q='uv -= f * texelSize;', i=t.indexOf(q), e='* ( 1.0 / 9.0 );', j=t.indexOf(e,i); if(i<0||j<0) return;
+  function L(x,y){ return 'texture2DCompare( shadowMap, uv + vec2( '+x+' * dx, '+y+' * dy ), shadowCoord.z )'; }
+  var n=[q,'float oA='+L('0.0','0.0')+'; float oB='+L('1.0','0.0')+'; float oC='+L('0.0','1.0')+'; float oD='+L('1.0','1.0')+';',
+    'float oE='+L('-1.0','-1.0')+'; float oF='+L('2.0','-1.0')+'; float oG='+L('-1.0','2.0')+'; float oH='+L('2.0','2.0')+'; float oS=oA+oB+oC+oD+oE+oF+oG+oH;',
+    'if(oS<0.5) shadow=0.0; else if(oS>7.5) shadow=1.0; else shadow=( oA+oB+oC+oD+mix('+L('-1.0','0.0')+','+L('2.0','0.0')+',f.x)+mix('+L('-1.0','1.0')+','+L('2.0','1.0')+',f.x)',
+    '+mix('+L('0.0','-1.0')+','+L('0.0','2.0')+',f.y)+mix('+L('1.0','-1.0')+','+L('1.0','2.0')+',f.y)+mix(mix(oE,oF,f.x),mix(oG,oH,f.x),f.y) ) * ( 1.0 / 9.0 );'].join(String.fromCharCode(10));
+  THREE.ShaderChunk[K]=t.slice(0,i)+n+t.slice(j+e.length); })();
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
 contenitore.appendChild(renderer.domElement);
 /* Contesto grafico perso (14 dicembre 2026; l'utente, al PC, a tutto schermo e a qualità «massima», andando avanti e indietro con gli anni: «la scena diventa nera»).
@@ -568,12 +596,15 @@ function coloreSuolo(x,z,c){
 /* Il suolo con la veste del PC (24 novembre 2026). A: la terra battuta della città più bruna e meno sabbia, a chiazze di polvere; prato negli horti dei colli;
    l'erba che invade la città abbandonata a chiazze verdi e secche. C (dentro il blocco dei campi): campi più distinti fra loro, siepi più verdi.
    B: dove il suolo è verde, cespi scuri e macchie di paglia a più scale; da vicino le trame d'erba e di terra (filtrate dai mipmap: nessun brulichio). */
+var LUCE2=RM.luce2;      // giro della luce (22 dicembre 2026)
 var VESTE_SUOLO_A=['vec4 mcA=vec4(0.5); vec4 mcB=vec4(0.5); float hoV=0.0;',
   'if(uVeste>0.5){ mcA=texture2D(tMacchie,vXZ/80.0); mcB=texture2D(tMacchie,mat2(0.8,-0.6,0.6,0.8)*vXZ/13.0+0.41);',
-  '  diffuseColor.rgb*=mix(vec3(1.0),vec3(0.76,0.76,0.8)*(0.84+0.3*mcA.g)*(0.9+0.2*mcB.b),vUrb.x);',
+  '  diffuseColor.rgb*=mix(vec3(1.0),'+(LUCE2?'vec3(0.8,0.76,0.7)':'vec3(0.76,0.76,0.8)')+'*(0.84+0.3*mcA.g)*(0.9+0.2*mcB.b),vUrb.x);',
   '  hoV=vHo;',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.15,0.22,0.07)*(0.8+0.4*mcB.r)*(0.9+0.2*mcA.b),hoV*0.8);',
-  '  verdeV=mix(vec3(0.19,0.25,0.075),vec3(0.34,0.31,0.12),smoothstep(0.3,0.75,mcB.g*0.6+mcA.r*0.4)*(1.0-0.3*uTardo)); }'].join(String.fromCharCode(10));
+  '  verdeV=mix(vec3(0.19,0.25,0.075),vec3(0.34,0.31,0.12),smoothstep(0.3,0.75,mcB.g*0.6+mcA.r*0.4)*(1.0-0.3*uTardo));',
+  LUCE2?'  { float sec=smoothstep(0.42,0.78,mcA.b*0.6+mcB.r*0.4); float oliva=smoothstep(0.45,0.8,mcA.g*0.65+mcB.b*0.35); verdeV=mix(verdeV,vec3(0.33,0.30,0.16),sec*(0.35+0.4*uTardo)); verdeV=mix(verdeV,vec3(0.13,0.16,0.07),oliva*0.5); verdeV*=0.78+0.44*mcA.r; verdeV=mix(verdeV,vec3(dot(verdeV,vec3(0.3,0.59,0.11))),0.4*uTardo); }':'',
+  '}'].join(String.fromCharCode(10));
 /* Il suolo fra le case (3 dicembre 2026; l'utente: «C'è troppo "terreno" visibile»; fonti in src/testi/vita-roma-fonti.md, «I vicoli fra le case»). Dove attorno ci sono case
    abitate (la trama di RM.statoVie, riempita da js/citta.js: A quante case, R quante sono lasciate) la terra chiara della città diventa un battuto scuro e calpestato, grigio-bruno,
    a chiazze: il tono dei cortili e dei passaggi fra i caseggiati, non della campagna. Si spegne con le case: dove sono lasciate torna la terra e poi l'erba; negli anni tardi
@@ -599,8 +630,11 @@ var VESTE_SUOLO_B=['if(uVeste>0.5){',
   '  float sc=smoothstep(0.55,0.8,mcB.r); float se=smoothstep(0.6,0.85,mcB.g*0.7+mcA.b*0.3);',
   '  vec3 cv=diffuseColor.rgb*(0.9+0.2*mcA.r)*(1.0-0.2*sc)*mix(vec3(1.0),vec3(1.2,1.07,0.7),0.55*se*(1.0-sc));',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,cv,ve);',
+  LUCE2?['  { float chi=smoothstep(0.52,0.78,mcA.b*0.55+mcA.r*0.45); float scu=smoothstep(0.5,0.78,mcA.g*0.6+mcB.r*0.4); float rg=smoothstep(0.55,0.8,mcB.g*0.5+mcA.g*0.5);',      // giro della luce (22 dicembre 2026): macchie larghe (20-100 m) di polvere chiara, terra scura e terra rossiccia, dove il suolo non è verde; sostituiscono i puntini uguali da lontano
+  '    vec3 tv=mix(vec3(1.0),vec3(1.3,1.22,1.05),chi*0.95); tv=mix(tv,vec3(0.66,0.62,0.56),scu*0.8*(1.0-chi)); tv*=mix(1.0,1.3,smoothstep(0.08,0.3,citV)*(1.0-smoothstep(0.45,0.8,citV))*(1.0-uTardo)); tv=mix(tv,tv*vec3(1.08,0.98,0.88),rg*0.5*(1.0-chi)); tv*=0.9+0.2*mcA.g; tv=mix(tv,vec3(dot(tv,vec3(0.3,0.59,0.11))),0.3*uTardo);',
+  '    diffuseColor.rgb*=mix(vec3(1.0),tv,(1.0-ve)*(1.0-0.55*citV)); }'].join(String.fromCharCode(10)):'',
   '  float fwV=max(fwidth(vXZ.x),fwidth(vXZ.y));',
-  '  if(fwV<0.9){ float kE=1.0-smoothstep(0.35,0.9,fwV);',      // la camera non scende sotto i 160 m dal punto guardato: un pixel copre 10-30 cm, e dell'erba si leggono i cespi (da mezzo metro a tre), non i fili
+  '  if(fwV<0.9){ float kE=1.0-smoothstep('+(LUCE2?'0.007,0.035':'0.35,0.9')+',fwV);',      // la camera non scende sotto i 160 m dal punto guardato: un pixel copre 10-30 cm, e dell'erba si leggono i cespi (da mezzo metro a tre), non i fili
   '    vec3 de=vec3(1.0); vec3 dt=vec3(1.0);',
   '    if(ve>0.02){ de=pow(texture2D(tErba,mat2(0.8,-0.6,0.6,0.8)*vXZ/7.5+0.37).rgb,vec3(2.2))/uMediaE; float wP=1.0-smoothstep(0.22,0.4,fwV); if(wP>0.0) de*=mix(vec3(1.0),pow(texture2D(tErba,vXZ/2.4).rgb,vec3(2.2))/uMediaE,wP); }',      // il prodotto delle due scale (non la media, che spegneva il contrasto): cespi piccoli dentro chiazze più grandi; la piccola solo dove si legge
   '    if(ve<0.98) dt=pow(texture2D(tTerra,vXZ/2.1+0.11).rgb,vec3(2.2))/uMediaT;',
@@ -1032,21 +1066,51 @@ RM.frame.push(function(dt){ RM.tempoAcqua.value+=dt; });
    disegno dove la velocità cambia, due strati sfasati che si danno il cambio ogni dieci secondi. Dal gradino «telefono» e da «media» in su (a «bassa» niente veste: fermo); fermo
    con meno animazioni (RM.tempoFiume non avanza). */
 var FIUME_VAR=/[?&]fiume=vecchio/.test(location.search)?null:'nuovo'; RM.fiumeVar=FIUME_VAR;
-RM.tempoFiume={value:0}; RM.notteFiume={value:0};
+RM.tempoFiume={value:0}; RM.notteFiume={value:0}; RM.riflU={value:0}; var RIFL_NO=/[?&]riflesso=no/.test(location.search);      // riflU: 1 quando il riflesso vero di ponti e rive è acceso (passata matC)
 RM.acquaFiume={ centro:RM.col(0x1c2624), riva:RM.col(0x37423d), cieloA:cielo.material.uniforms.alto, cieloB:cielo.material.uniforms.basso };      // l'acqua torbida rimanda poca luce: tinte scure, il chiaro lo dà il cielo riflesso
-function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVeste().macchie:new THREE.DataTexture(new Uint8Array([128,128,128,255]),1,1);
-  sh.uniforms.uTempo=RM.tempoFiume; sh.uniforms.uNotte=RM.notteFiume; sh.uniforms.uVesteF=RM.vesteU; sh.uniforms.tMacchie={value:tx};
+/* L'acqua del Tevere rifatta (21 dicembre 2026; l'utente: «Migliora anche l'acqua del Tevere in movimento. Sia graficamente sia a livello di pesantezza»). Resta tutto ciò che aveva scelto:
+   la tinta, le rive di fango e sabbia, la bocca e il liquame della Cloaca, il tratto d'inchiostro lontano, la corrente da vicino a 1 m/s. Cambia come si calcola.
+   PESO: prima fino a 18 letture di trama per pixel (le tre ottave di increspature ne facevano nove, tre per ottava, una per derivata). Ora le pendenze sono già nella trama
+   (tFiume, 256 x 256, fatta una volta sola all'apertura con la veste, circa 260 KB con le mipmap): una lettura per ottava, tre in tutto; la torbida e la schiuma stanno nello stesso
+   campione (due letture invece di quattro, più una di «filoni» che era la stessa scala); il ciclo delle 48 pile gira solo nei pixel dentro il cerchio di un ponte (dieci cerchi al
+   più) e la trama del rumore della schiuma si legge solo dove c'è schiuma.
+   IMMAGINE: (1) il riflesso VERO di ponti, case, alberi e rive (22 dicembre 2026): non è nel materiale del fiume ma nella passata a tutto schermo (matC, più sotto): il fiume scrive nell'alfa
+   della tela quanto riflette (1-k, Fresnel con la normale increspata, zero sulla riva, lontano, nel liquame e nel canale della Cloaca) e matC segue il raggio riflesso nella profondità già
+   disegnata. Nessun disegno, programma o trama in più. Prima di questo giro una trama di rive (riflessiRive) dava un riflesso medio per tipo di edificio: tolta, si vedeva poco e costava a ogni
+   cambio d'anno; tolta anche la banda scura sotto l'impalcato dei ponti (sembrava un nastro: sotto le arcate la volta e le pile si riflettono da sole). (2) Corrente: più svelta al centro e lenta presso le rive (i filoni di torbida seguono quel profilo, a due fasi
+   sfasate come prima, quindi senza deformarsi senza fine); le tre ottave di increspature vanno ciascuna con la sua velocità e il suo verso, così fra loro si muovono e il disegno
+   cambia invece di scorrere rigido; presso le rive l'acqua è più quieta, nei filoni più mossa; le pendenze si girano nel verso vero del fiume (prima si leggevano negli assi del
+   mondo). (3) Bordo: un velo basso di fango torbido dove l'acqua tocca la riva, senza linea netta. Il resto (sole, Fresnel, tetto al riflesso) com'era. */
+var TFc=null; RM.trameFiume=function(){ return TFc||(TFc=trameFiumeCostruisci()); };
+function trameFiumeCostruisci(){
+  var N=256, d=new Uint8Array(N*N*4), i, j, e=1/N;
+  function rum(n,seme){ var v=[], k, rr=RM.casuale(seme); for(k=0;k<n*n;k++) v.push(rr()); return function(x,y){ x=x-Math.floor(x); y=y-Math.floor(y); var X=x*n, Y=y*n, ix=Math.floor(X), iy=Math.floor(Y), fx=X-ix, fy=Y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    var a=v[(iy%n)*n+ix%n], b=v[(iy%n)*n+(ix+1)%n], c=v[((iy+1)%n)*n+ix%n], dd=v[((iy+1)%n)*n+(ix+1)%n]; return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+dd*fx)*fy; }; }
+  var h1=rum(8,21), h2=rum(16,22), h3=rum(32,23), t1=rum(4,31), t2=rum(8,32), t3=rum(16,33), f1=rum(16,41), f2=rum(32,42), f3=rum(64,43);
+  function H(x,y){ return h1(x,y)*.5+h2(x,y)*.3+h3(x,y)*.2; }
+  var gx=new Float32Array(N*N), gy=new Float32Array(N*N), sd=0;
+  for(j=0;j<N;j++) for(i=0;i<N;i++){ var x=i/N, y=j/N; gx[j*N+i]=(H(x+e,y)-H(x-e,y))/(2*e); gy[j*N+i]=(H(x,y+e)-H(x,y-e))/(2*e); sd+=gx[j*N+i]*gx[j*N+i]+gy[j*N+i]*gy[j*N+i]; }
+  sd=Math.sqrt(sd/(2*N*N));      /* deviazione delle pendenze: tre sigma stanno a fondo scala */
+  function B(v){ return Math.max(0,Math.min(255,Math.round(v*255))); }
+  for(j=0;j<N;j++) for(i=0;i<N;i++){ var o=(j*N+i)*4, x2=i/N, y2=j/N, k=j*N+i;
+    d[o]=B(.5+.5*Math.max(-1,Math.min(1,gx[k]/(3*sd)))); d[o+1]=B(.5+.5*Math.max(-1,Math.min(1,gy[k]/(3*sd))));
+    d[o+2]=B((t1(x2,y2)*.5+t2(x2,y2)*.3+t3(x2,y2)*.2-.5)*1.7+.5); d[o+3]=B((f1(x2,y2)*.4+f2(x2,y2)*.35+f3(x2,y2)*.25-.5)*1.7+.5); }
+  var t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter; t.generateMipmaps=true; t.anisotropy=1; t.needsUpdate=true;      // niente anisotropia: costava più delle letture risparmiate (telefono)
+  return {t:t};
+}
+function fiumeNuovo(sh){ var A=String.fromCharCode(10), VE=RM.VESTE, tx=VE?RM.trameVeste().macchie:new THREE.DataTexture(new Uint8Array([128,128,128,255]),1,1);
+  sh.uniforms.uTempo=RM.tempoFiume; sh.uniforms.uNotte=RM.notteFiume; sh.uniforms.uVesteF=RM.vesteU; sh.uniforms.tMacchie={value:tx}; sh.uniforms.tFiume={value:VE?RM.trameFiume().t:tx};
   sh.uniforms.uAcquaC={value:RM.acquaFiume.centro}; sh.uniforms.uAcquaR={value:RM.acquaFiume.riva}; sh.uniforms.uFango={value:RM.col(0x4a4334)}; sh.uniforms.uSabbia={value:RM.col(0x6e6450)}; sh.uniforms.uCieK={value:1}; sh.uniforms.uCieF={value:.03};
-  sh.uniforms.uCieloA=cielo.material.uniforms.alto; sh.uniforms.uCieloB=cielo.material.uniforms.basso; sh.uniforms.uPile=RM.pileU; sh.uniforms.uNPile=RM.nPileU; sh.uniforms.uScia=RM.sciaU;
-  sh.uniforms.uCloaca=RM.cloacaU; sh.uniforms.uCloacaN=RM.cloacaN;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf;')
+  sh.uniforms.uCieloA=cielo.material.uniforms.alto; sh.uniforms.uCieloB=cielo.material.uniforms.basso; sh.uniforms.uPile=RM.pileU; sh.uniforms.uPonte=RM.pontiU; sh.uniforms.uNPonte=RM.nPontiU; sh.uniforms.uScia=RM.sciaU;
+  sh.uniforms.uCloaca=RM.cloacaU; sh.uniforms.uCloacaN=RM.cloacaN; sh.uniforms.uRifl=RM.riflU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf; attribute vec2 aTan; varying vec2 vTan;')
     .replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.0,1.0,0.0);')      // il nastro è a due facce: la normale sempre in su, anche per lo scostamento dell'ombra
-    .replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vRiva=uv; vWf=(modelMatrix*vec4(transformed,1.0)).xyz;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>'+A+'vRiva=uv; vTan=aTan; vWf=(modelMatrix*vec4(transformed,1.0)).xyz;')
     .replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP'+A+'worldPosition.y+=0.15;'+A+'#endif'+A+'#include <shadowmap_vertex>'+A+'#ifdef USE_SHADOWMAP'+A+'worldPosition.y-=0.15;'+A+'#endif');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf; uniform float uTempo; uniform float uNotte; uniform float uVesteF; uniform sampler2D tMacchie;'+
-      ' uniform vec3 uAcquaC; uniform vec3 uAcquaR; uniform vec3 uFango; uniform vec3 uSabbia; uniform float uCieK; uniform float uCieF; uniform vec3 uCieloA; uniform vec3 uCieloB; uniform vec4 uPile[48]; uniform float uNPile; uniform float uScia; uniform vec4 uCloaca; uniform vec2 uCloacaN; vec3 nFiume=vec3(0.0,1.0,0.0); float kCl=0.0;')
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec2 vRiva; varying vec3 vWf; varying vec2 vTan; uniform float uTempo; uniform float uNotte; uniform float uVesteF; uniform sampler2D tMacchie; uniform sampler2D tFiume;'+
+      ' uniform vec3 uAcquaC; uniform vec3 uAcquaR; uniform vec3 uFango; uniform vec3 uSabbia; uniform float uCieK; uniform float uCieF; uniform vec3 uCieloA; uniform vec3 uCieloB; uniform vec4 uPile[48]; uniform vec4 uPonte[10]; uniform float uNPonte; uniform float uScia; uniform vec4 uCloaca; uniform vec2 uCloacaN; vec3 nFiume=vec3(0.0,1.0,0.0); float kCl=0.0; float kRef=0.0; uniform float uRifl;')
     .replace('#include <color_fragment>',['#include <color_fragment>',
-      'float bw=abs(vRiva.x-0.5)*2.0; float sF=vRiva.y*6.0; float fwF=max(fwidth(vWf.x),fwidth(vWf.z));',      // bw: 0 al centro, 1 sulla riva; sF: lungo il fiume, in unità (i punti del nastro sono a circa 3 unità)
+      'float bw=abs(vRiva.x-0.5)*2.0; float sF=vRiva.y*6.0; float fwF=max(fwidth(vWf.x),fwidth(vWf.z));',      // bw: 0 al centro, 1 sulla riva; sF: lungo il fiume, in unità (i punti del nastro sono a circa 1 unità)
       'float lato=step(0.5,vRiva.x);',      // le due rive hanno rive diverse
       'vec4 rL=uVesteF>0.5?texture2D(tMacchie,vec2(sF/260.0+lato*0.43,0.17+lato*0.29)):vec4(0.5);',      // larghezza della riva lungo il fiume: chiazze di qualche centinaio di metri e di qualche decina
       'vec4 rF=uVesteF>0.5?texture2D(tMacchie,vec2(sF/23.0+lato*0.61,bw*0.9+lato*0.5)):vec4(0.5);',      // frastagliatura e chiazze della sabbia
@@ -1055,13 +1119,14 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
       'if(uCloaca.x!=0.0) wR*=smoothstep(1.5,4.0,length(vWf.xz-uCloaca.xy));',      // davanti alla bocca della Cloaca niente spiaggia di sabbia (3 dicembre 2026; l'acqua comincia comunque circa 10 m davanti al muro, dove il suolo della riva scende sotto il fiume)
       'float filo=1.0-wR+(rF.b-0.5)*0.035;',      // il filo dell'acqua, frastagliato
       'float acqua=1.0-smoothstep(filo-0.012-0.5*fwF/5.6,filo+0.006+0.5*fwF/5.6,bw);',
-      'vec3 cA=mix(uAcquaC,uAcquaR,smoothstep(0.3,0.95,bw/filo));',
-      'if(uVesteF>0.5){ vec4 mt=texture2D(tMacchie,vec2(vRiva.x*0.35,sF*0.008-uTempo*0.0012)); cA*=0.92+0.16*mt.g; }',      // filoni di torbida che scendono con la corrente
-      'if(uVesteF>0.5 && acqua>0.0){ float vC=max(0.09,2.5*fwF); float fT=fract(uTempo*0.1); float w1=1.0-abs(2.0*fT-1.0); float fT2=fract(uTempo*0.1+0.5);',      // la corrente che si vede da lontano (26 novembre 2026): vedi il commento in testa
-      '  vec2 c1=vec2(vRiva.x*1.6+0.13,(sF-vC*fT*10.0)/90.0); vec2 c2=vec2(vRiva.x*1.6+0.57,(sF-vC*fT2*10.0)/90.0+0.31);',      // una piastrella ogni 7 unità di traverso e ogni 90 lungo il fiume: strisce allungate nel verso della corrente
-      '  float tb=texture2D(tMacchie,c1*vec2(0.38,0.6)).g*w1+texture2D(tMacchie,c2*vec2(0.38,0.6)).g*(1.0-w1); float fs=texture2D(tMacchie,c1*vec2(2.0,1.5)).b*w1+texture2D(tMacchie,c2*vec2(2.0,1.5)).b*(1.0-w1);',
+      'float bn=min(bw/filo,1.0); float turb=0.5;',      // bn: 0 al centro, 1 al filo dell'acqua; turb: la torbida del punto (anche per le increspature)
+      'vec3 cA=mix(uAcquaC,uAcquaR,smoothstep(0.3,0.95,bn));',
+      'if(uVesteF>0.5 && acqua>0.0){ float vC=max(0.09,2.5*fwF)*(1.0-0.5*bn*bn); float fT=fract(uTempo*0.1); float w1=1.0-abs(2.0*fT-1.0); float fT2=fract(uTempo*0.1+0.5);',      // la corrente che si vede da lontano (26 novembre 2026), ora più svelta al centro e lenta presso le rive (vC: il profilo): due strati sfasati che si danno il cambio ogni dieci secondi, quindi lo scarto fra centro e rive non cresce senza fine
+      '  vec2 c1=vec2(vRiva.x*1.6+0.13+0.05*sin(sF*0.045),(sF-vC*fT*10.0)/90.0); vec2 c2=vec2(vRiva.x*1.6+0.57+0.05*sin(sF*0.045+2.0),(sF-vC*fT2*10.0)/90.0+0.31);',      // una piastrella ogni 7 unità di traverso e ogni 90 lungo il fiume; il leggero serpeggiare fa filoni che non sono righe
+      '  vec4 q1=texture2D(tFiume,c1*vec2(0.38,0.6)), q2=texture2D(tFiume,c2*vec2(0.38,0.6)); float tb=q1.b*w1+q2.b*(1.0-w1); float fs=q1.a*w1+q2.a*(1.0-w1); turb=tb;',      // torbida (canale b) e schiuma sporca (canale a) nello stesso campione
       '  float kV=smoothstep(0.01,0.06,fwF), kL=smoothstep(0.08,0.5,fwF);',      // kV: da vicino si spengono (il fiume da vicino resta com\'era); kL: da lontano la torbida un poco più marcata, se no il filtro della trama la cancella
-      '  cA*=1.0+kV*(0.14+0.2*kL)*(tb-0.5); cA=mix(cA,vec3(0.27,0.29,0.28),smoothstep(0.66,0.86,fs)*0.07*kV*(1.0-smoothstep(480.0,820.0,length(vWf.xz)))); }',      // strisce di torbida larghe qualche decina di metri e filamenti di schiuma sporca, poco contrastati
+      '  cA*=1.0+kV*(0.14+0.2*kL)*(tb-0.5)+(0.92+0.16*tb-1.0)*(1.0-kV);',
+      '  cA=mix(cA,vec3(0.27,0.29,0.28),smoothstep(0.66,0.86,fs)*0.07*kV*(1.0-smoothstep(480.0,820.0,length(vWf.xz)))); }',      // strisce di torbida larghe qualche decina di metri e filamenti di schiuma sporca, poco contrastati
       'if(uVesteF>0.5 && uCloaca.w>0.0){ vec2 dC=vWf.xz-uCloaca.xy; if(dot(dC,dC)<400.0){ vec2 fC=vec2(cos(uCloaca.z),sin(uCloaca.z)); float al=dot(dC,fC), ac=dot(dC,uCloacaN);',      // il liquame della Cloaca Massima (3 dicembre 2026): vedi cloacaFiume, più sotto
       '  float cc=0.8+0.5*smoothstep(0.0,4.0,al), wC=0.35+0.08*max(al,0.0);',      // esce dalla bocca, la corrente lo piega a valle e lo tiene lungo la riva sinistra allargandolo (l'acqua comincia circa 10 m davanti al muro: il suolo della riva sta più in alto)
       '  float pl=exp(-pow((ac-cc)/wC,2.0))*smoothstep(-0.7,0.1,al)*(1.0-smoothstep(4.0,17.0,al));',
@@ -1069,48 +1134,57 @@ function fiumeNuovo(sh){ var A=String.fromCharCode(10), tx=RM.VESTE?RM.trameVest
       '  float tC=texture2D(tMacchie,vec2(al*0.11-uTempo*0.011*(1.0-jet),(ac-uTempo*0.05*jet)*0.37+0.2)).g;',      // a chiazze, che scendono con la corrente a circa un metro al secondo; nel getto e nel canale escono dalla bocca verso il fiume
       '  float kC=clamp(max(pl*(0.8+1.0*(tC-0.5)),jet),0.0,1.0)*uCloaca.w*(1.0-0.5*smoothstep(4.0,17.0,al));',      // verso valle sbiadisce
       '  kCl=kC; cA=mix(cA,vec3(0.068,0.063,0.036)*(0.8+0.4*tC),kC*0.93); }}',      // 3 dicembre 2026, notte: bruno-oliva scuro, più scuro dell'acqua attorno (prima era più chiaro e sembrava schiuma)
+      'float velo=(1.0-smoothstep(0.0,0.1,1.0-bn))*acqua*(1.0-0.9*kCl);',      // il bordo: un velo basso di fango torbido dove l'acqua tocca la riva, che va e viene con la torbida; nessuna linea
+      'cA=mix(cA,mix(uFango,uSabbia,0.3)*0.7,velo*(0.3+0.35*turb));',
       'float secco=smoothstep(filo,1.0,bw)*(0.6+0.8*rF.g);',      // bagnata vicino all'acqua, più asciutta verso l'erba
       'vec3 cR=mix(uFango,uSabbia,clamp(secco,0.0,1.0))*(0.9+0.2*rF.r);',
       'cR=mix(cR,cA*1.25,(1.0-smoothstep(filo,filo+0.05,bw))*0.6);',      // sabbia appena coperta: sfuma nell'acqua
       'float schiuma=0.0;',      // attorno alle pile dei ponti e nella loro scia a V, a valle
-      'if(uScia>0.5 && acqua>0.0 && fwF<0.2){ for(int i=0;i<48;i++){ if(float(i)>=uNPile) break; vec4 Pp=uPile[i]; vec2 dP=vWf.xz-Pp.xy; if(dot(dP,dP)>64.0) continue;',
-      '  vec2 fl=vec2(cos(Pp.z),sin(Pp.z)); float al=dot(dP,fl); float ac=dot(dP,vec2(-fl.y,fl.x)); float r=Pp.w;',
-      '  float anello=1.0-smoothstep(r*1.0,r*1.9,length(vec2(al*0.7,ac)));',
-      '  float coda=step(0.0,al)*pow(1.0-smoothstep(r*1.5,r*8.0+0.6,al),2.0);',
-      '  float braccio=coda*(1.0-smoothstep(0.0,0.08+al*0.05,abs(abs(ac)-(r*0.9+al*0.2))));',
-      '  float scia=step(0.0,al)*(1.0-smoothstep(0.0,r*1.2,abs(ac)))*(1.0-smoothstep(0.0,r*6.0+0.4,al));',
-      '  schiuma=max(schiuma,max(anello*0.8,max(braccio*0.28,scia*0.3))); }',
-      '  float nS=texture2D(tMacchie,vWf.xz*0.37+vec2(0.0,-uTempo*0.05)).b; schiuma*=acqua*smoothstep(0.3,0.75,nS*0.7+rF.g*0.5); }',      // spezzata a chiazze dal rumore, che scende con la corrente
+      'if(uScia>0.5 && acqua>0.0 && fwF<0.2){ for(int b=0;b<10;b++){ if(float(b)>=uNPonte) break; vec4 Bp=uPonte[b]; vec2 dB=vWf.xz-Bp.xy; if(dot(dB,dB)>Bp.z) continue;',      // un cerchio per ponte: i pixel lontani non girano sulle pile, prima il ciclo di 48 era per tutti
+      '  float st=floor(Bp.w/100.0); float cn=Bp.w-st*100.0;',
+      '  { for(int i=0;i<48;i++){ float fi=float(i); if(fi<st) continue; if(fi>=st+cn) break; vec4 Pp=uPile[i]; vec2 dP=vWf.xz-Pp.xy; if(dot(dP,dP)>64.0) continue;',
+      '    vec2 fl=vec2(cos(Pp.z),sin(Pp.z)); float al=dot(dP,fl); float ac=dot(dP,vec2(-fl.y,fl.x)); float r=Pp.w;',
+      '    float anello=1.0-smoothstep(r*1.0,r*1.9,length(vec2(al*0.7,ac)));',
+      '    float coda=step(0.0,al)*pow(1.0-smoothstep(r*1.5,r*8.0+0.6,al),2.0);',
+      '    float braccio=coda*(1.0-smoothstep(0.0,0.08+al*0.05,abs(abs(ac)-(r*0.9+al*0.2))));',
+      '    float scia=step(0.0,al)*(1.0-smoothstep(0.0,r*1.2,abs(ac)))*(1.0-smoothstep(0.0,r*6.0+0.4,al));',
+      '    schiuma=max(schiuma,max(anello*0.8,max(braccio*0.28,scia*0.3))); } } }',
+      '  if(schiuma>0.002){ float nS=texture2D(tMacchie,vWf.xz*0.37+vec2(0.0,-uTempo*0.05)).b; schiuma*=smoothstep(0.3,0.75,nS*0.7+rF.g*0.5); } }',      // spezzata a chiazze dal rumore, che scende con la corrente; la trama si legge solo dove c\'è schiuma
       'float lontF=smoothstep(480.0,820.0,length(vWf.xz));',      // dove il terreno diventa la carta antica (shader del suolo) il fiume diventa il suo tratto d'inchiostro
       'diffuseColor.rgb=mix(cR,cA,acqua);',
-      'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.24,0.25,0.23),clamp(schiuma,0.0,1.0)*0.7);',      // schiuma sporca, grigia: un fiume torbido non fa schiuma bianca
+      'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.24,0.25,0.23),clamp(schiuma*acqua,0.0,1.0)*0.7);',      // schiuma sporca, grigia: un fiume torbido non fa schiuma bianca
       'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.13,0.16,0.17),lontF*0.75)*mix(1.0,0.45,uNotte);'].join(A))
     .replace('#include <roughnessmap_fragment>',['#include <roughnessmap_fragment>',
       'roughnessFactor=mix(mix(0.5,0.9,smoothstep(filo,1.0,bw)),mix(0.1,0.35,smoothstep(0.02,0.25,fwF)),acqua);'].join(A))      // da vicino liscia (il sole a piccoli punti), da lontano un riflesso largo e morbido; la sabbia bagnata luccica un poco
     .replace('#include <normal_fragment_maps>',['#include <normal_fragment_maps>',
       'vec2 gF=vec2(0.0);',
-      'if(uVesteF>0.5 && acqua>0.0){ vec2 q=vec2(vRiva.x*11.2,sF); float e=1.0/128.0;',
+      'if(uVesteF>0.5 && acqua>0.0){ vec2 q=vec2(vRiva.x*11.2,sF);',
       '  float lod=clamp(log2(max(fwF,1e-4)*150.0),-1.5,9.0); float o0=floor(lod); float fo=lod-o0;',      // l'ottava giusta per la grandezza del pixel: le increspature stanno sempre sopra i dieci pixel circa
-      '  for(int i=0;i<3;i++){ float fi=float(i); float la=exp2(o0+fi); float wv=i==0?1.0-fo:(i==2?fo:1.0);',      // tre ottave: la prima si spegne mentre la terza si accende, senza salti
-      '    vec2 u=vec2(q.x/la,q.y/(la*2.6))+vec2(fract((o0+fi)*0.37),-uTempo*0.09/(la*2.6)-fract((o0+fi)*0.61));',      // allungate di due volte e mezza nel verso della corrente, che le porta a valle a circa un metro al secondo
-      '    float hh=texture2D(tMacchie,u).b; gF+=vec2(texture2D(tMacchie,u+vec2(e,0.0)).b-hh,texture2D(tMacchie,u+vec2(0.0,e)).b-hh)*0.5*wv; }',
-      '  gF*=acqua; }',
+      '  for(int i=0;i<3;i++){ float fi=float(i); float n=o0+fi; float la=exp2(n); float wv=i==0?1.0-fo:(i==2?fo:1.0); float ph=fract(n*0.618); float vn=0.09*(0.75+0.5*ph); float an=(ph-0.5)*0.9;',      // tre ottave, ognuna con la sua velocità e il suo verso (legati all\'ottava, non alla distanza: nessun salto quando l\'ottava cambia posto): fra loro si muovono e il disegno si deforma
+      '    vec2 u=vec2((q.x-vn*uTempo*sin(an))/la,(q.y-vn*uTempo*cos(an))/(la*2.6))+vec2(fract(n*0.37),fract(n*0.61));',      // allungate di due volte e mezza nel verso della corrente
+      '    vec2 sl=texture2D(tFiume,u).rg-0.5; gF+=vec2(sl.x,sl.y*0.4)*wv; }',      // la pendenza è già nella trama: una lettura per ottava
+      '  vec2 tn=normalize(vTan+vec2(0.00001)); gF*=0.52*(1.0-0.45*bn*bn)*(0.75+0.5*turb)*acqua; gF=vec2(tn.y,-tn.x)*gF.x+tn*gF.y; }',      // più quiete presso le rive, più mosse nei filoni; la pendenza girata nel verso vero del fiume
       'nFiume=normalize(vec3(-gF.x,1.0,-gF.y)); normal=normalize((viewMatrix*vec4(nFiume,0.0)).xyz);'].join(A))
     .replace('#include <lights_fragment_end>',['#include <lights_fragment_end>',
       'reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(mix(1.2,0.16,smoothstep(0.015,0.15,fwF))))*mix(vec3(1.0),vec3(0.8,0.88,0.92),smoothstep(0.015,0.15,fwF))*(1.0-0.7*kCl);'].join(A))      // il sole riflesso: da vicino punti chiari sulle increspature, da lontano un tetto basso e grigio-azzurro (radente, controsole, il riflesso largo del sole faceva il fiume bianco come ghiaccio)
     .replace('#include <emissivemap_fragment>',['#include <emissivemap_fragment>',
       '{ vec3 Vf=normalize(cameraPosition-vWf); vec3 Rf=reflect(-Vf,nFiume); vec3 cie=mix(uCieloB,uCieloA,pow(clamp(Rf.y*1.5,0.0,1.0),0.6));',
       '  cie=mix(vec3(dot(cie,vec3(0.3,0.4,0.3))),cie,0.6)*vec3(0.72,0.8,0.86);',      // il cielo riflesso più grigio-azzurro e più scuro: l'orizzonte della scena è quasi bianco, e radente il fiume sembrava latte o ghiaccio (26 novembre 2026)
-      '  float Ff=0.02+0.98*pow(1.0-max(dot(nFiume,Vf),0.0),5.0); totalEmissiveRadiance+=cie*min(0.3,uCieF+Ff*uCieK)*acqua*(1.0-0.7*lontF)*(1.0-0.75*kCl); }'].join(A));      // tetto al riflesso: anche radente resta acqua grigio-verde scura; le increspature lasciano strisce chiare sottili
+      '  float Ff=0.02+0.98*pow(1.0-max(dot(nFiume,Vf),0.0),5.0); float kR=min(0.3,uCieF+Ff*uCieK)*acqua*(1.0-0.7*lontF)*(1.0-0.75*kCl); vec3 rif=cie;',      // tetto al riflesso: anche radente resta acqua grigio-verde scura; le increspature lasciano strisce chiare sottili
+      '  totalEmissiveRadiance+=rif*kR;',
+      '  if(uRifl>0.5 && uVesteF>0.5 && dot(vTan,vTan)>0.25) kRef=clamp(0.07+0.8*pow(1.0-max(dot(nFiume,Vf),0.0),2.2),0.0,0.85)*acqua*(1.0-lontF)*(1.0-kCl)*(1.0-0.7*smoothstep(0.8,1.0,bn)); }'].join(A))      // quanto l'acqua rimanda di ciò che sta sulle rive e sui ponti (Fresnel con la normale increspata): quasi zero guardando dall'alto, fino a 0,8 radente; il riflesso vero lo calcola la passata a tutto schermo (matC) e legge questa quantità nell'alfa; zero sulla riva, lontano, nel liquame, nel canale della Cloaca (senza aTan)
+    .replace('#include <dithering_fragment>','#include <dithering_fragment>'+A+'gl_FragColor.a=1.0-kRef;');      // la maschera nell'alfa: 1 dappertutto tranne dove l'acqua riflette (tutti gli altri materiali opachi scrivono 1)
 }
 /* Le pile dei ponti nel fiume (26 novembre 2026): da RM.ponti di js/mura.js, per la schiuma attorno a ciascuna e la scia a V a valle. Le pile dei ponti di pietra comuni sono quelle
    disegnate da ponte() in js/mura.js (quattro, a ±1,5 e ±4,4 unità dal centro); per il Sublicio le stilate di legname() (una ogni 1,1 unità). Fabricio e Cestio, con le arcate
-   misurate, non ci sono: le loro pile non escono da js/mura.js. Forma e lunghezza della scia sono uno schema. Solo dal gradino «media» in su. */
+   misurate, hanno le pile vere (p.pile, da js/mura.js); il Sublicio ha le stilate fino al 500, il Probo le pile dal 280. Forma e lunghezza della scia sono uno schema. Schiuma e scia solo dal gradino «media» in su;
+   i cerchi dei ponti (RM.pontiU) servono anche alla volta sotto l'impalcato, a tutti i gradini con la veste. */
 RM.pileU={value:[]}; RM.nPileU={value:0}; RM.sciaU={value:0}; for(var kP=0;kP<48;kP++) RM.pileU.value.push(new THREE.Vector4(0,0,0,0));
-var PILE=null;
+RM.pontiU={value:[]}; RM.pontiDU={value:[]}; RM.nPontiU={value:0}; for(var kB=0;kB<10;kB++){ RM.pontiU.value.push(new THREE.Vector4(0,0,0,0)); RM.pontiDU.value.push(new THREE.Vector4(1,0,1,1)); }      /* un cerchio e un impalcato per ponte (dieci al più): lo shader del fiume gira sulle pile solo dentro il cerchio */
+var PILE=null, PONTI_F=null;
 function pileFiume(anno){
   if(!RM.ponti || !RM.curvaFiume) return;
-  if(!PILE){ PILE=[]; var c=RM.curvaFiume;
+  if(!PILE){ PILE=[]; PONTI_F=[]; var c=RM.curvaFiume;
     RM.ponti.forEach(function(p){
       var xs=null, r=.42, dal=-1e9, fino=1e9;
       if(p.id==='pontesublicio'){ xs=[]; for(var x=-p.mezzo+.5;x<p.mezzo;x+=1.1) if(Math.abs(x)<5.2) xs.push(x); r=.16; fino=500; }
@@ -1119,9 +1193,13 @@ function pileFiume(anno){
       if(!xs) return;
       var m=1e9, tm=0, i, q; for(i=0;i<=1200;i++){ q=c.getPoint(i/1200); var dd=(q.x-p.x)*(q.x-p.x)+(q.z-p.z)*(q.z-p.z); if(dd<m){ m=dd; tm=i/1200; } }
       var g=c.getTangent(tm), ang=Math.atan2(g.z,g.x), ax=Math.cos(p.rot), az=-Math.sin(p.rot);      // la corrente scende lungo la curva; ax, az: l'asse del ponte (x locale)
-      xs.forEach(function(x){ PILE.push({x:p.x+ax*x, z:p.z+az*x, a:ang, r:r, dal:dal, fino:fino}); });
+      var pid=PONTI_F.length; PONTI_F.push({x:p.x, z:p.z, ax:ax, az:az, mezzo:p.mezzo, larga:p.larga});
+      xs.forEach(function(x){ PILE.push({x:p.x+ax*x, z:p.z+az*x, a:ang, r:r, dal:dal, fino:fino, pid:pid}); });
     }); }
-  var n=0; PILE.forEach(function(P){ if(n<48 && anno>=P.dal && anno<P.fino){ RM.pileU.value[n].set(P.x,P.z,P.a,P.r); n++; } }); RM.nPileU.value=n;
+  var n=0, nb=0; PONTI_F.forEach(function(B,bi){ var st=n, R=0;
+    PILE.forEach(function(P){ if(P.pid===bi && n<48 && anno>=P.dal && anno<P.fino){ RM.pileU.value[n].set(P.x,P.z,P.a,P.r); R=Math.max(R,Math.hypot(P.x-B.x,P.z-B.z)); n++; } });
+    if(n>st && nb<10){ var Rt=R+8.5; RM.pontiU.value[nb].set(B.x,B.z,Rt*Rt,st*100+(n-st)); RM.pontiDU.value[nb].set(B.ax,B.az,B.mezzo,Math.max(.5,(B.larga||.5)*.5+.35)); nb++; } });
+  RM.nPileU.value=n; RM.nPontiU.value=nb;
 }
 RM.moduli.push(pileFiume);
 /* Il liquame della Cloaca Massima (3 dicembre 2026; l'utente: «Fai in modo che dalla Cloaca Maxima quando funzionava uscisse del liquame»). Platner e Ashby: la Cloaca
@@ -1154,14 +1232,14 @@ function canaleCloaca(w0,w1){
   for(k=0;k<=n;k++){ s=fine*k/n; t=s/fine; var w=w0+(w1-w0)*t, cx=mo.x+ux*s, cz=mo.z+uz*s;
     [-1,1].forEach(function(lt){ var x=cx+px*w*lt, z=cz+pz*w*lt; v.push(x,Math.max(RM.hSuolo(x,z),-.5)+.012,z); uv.push(.5+.24*lt,s/6); });
     if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
-  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('aTan',new THREE.Float32BufferAttribute(new Float32Array(v.length/3*2),2)); g.setIndex(idx); g.computeVertexNormals();
   var m=new THREE.Mesh(g,RM.matFiume); m.receiveShadow=true; m.userData.gruppo='strade'; m.visible=false; scene.add(m); return m;
 }
 function vediCanali(){ if(!CLOACA || !CLOACA.canali) return; var on=CLOACA.k>0 && RM.vesteU.value>.5;
   CLOACA.canali[0].visible=on && CLOACA.k>.5; CLOACA.canali[1].visible=on && CLOACA.k<=.5; }
 RM.moduli.push(cloacaFiume);
 if(FIUME_VAR){ RM.matFiume.onBeforeCompile=fiumeNuovo; RM.matFiume.color.setRGB(1,1,1); RM.matFiume.metalness=0; RM.matFiume.roughness=.3;
-  RM.frame.push(function(dt){ if(!MENO_MOTO) RM.tempoFiume.value+=dt; RM.sciaU.value=(RM.vesteU.value>.5 && RM.q>=1 && RM.q<=3)?1:0; vediCanali(); }); }      // la scia delle pile: «media», «alta», «massima» (RM.q 1-3; 0 è «bassa», 4 «telefono»)
+  RM.frame.push(function(dt){ if(!MENO_MOTO) RM.tempoFiume.value+=dt; RM.sciaU.value=(RM.vesteU.value>.5 && RM.q>=1 && RM.q<=3)?1:0; RM.riflU.value=(RM.vesteU.value>.5 && RM.q>=1 && RM.q<=3 && !RIFL_NO)?1:0; vediCanali(); }); }      // la scia delle pile: «media», «alta», «massima» (RM.q 1-3; 0 è «bassa», 4 «telefono»)
 /* La maglia del fiume (26 novembre 2026). L'asse resta quello di sempre: RM.curvaFiume è la stessa curva di prima (barche, ponti, isola, mura di riva e piena ci stanno sopra).
    Cambia solo il disegno: un punto ogni 10 m invece che ogni 30 (nelle anse strette l'orlo esterno girava a gomito, a facce di 30 m) e la linea prolungata di 25 km diritta oltre
    i due capi, dove la foschia e la carta antica la nascondono (prima il fiume finiva con un taglio diritto contro l'erba). Le coordinate lungo il fiume sono in unità vere. */
@@ -1174,12 +1252,14 @@ function magliaFiume(){
   /* 28 novembre 2026: nelle anse strette (raggio sotto le 5,6 unità della mezza larghezza) l'orlo interno tornava indietro e il nastro si ripiegava; i triangoli rovesciati non si
      disegnano (faccia di dietro) e lì si vedeva il suolo, a denti, dentro l'acqua. Ora un punto d'orlo che andrebbe indietro rispetto al precedente resta fermo sul precedente
      (triangoli degeneri): l'orlo interno segue l'inviluppo e non si ripiega. */
-  var prA=null, prB=null;
+  var prA=null, prB=null, tan=[];
   for(k=0;k<=n;k++){ p=curva.getPointAt(k/n); t=curva.getTangentAt(k/n); nx=-t.z; nz=t.x;
     var qa=[p.x+nx*W,p.z+nz*W], qb=[p.x-nx*W,p.z-nz*W];
     if(prA && (qa[0]-prA[0])*t.x+(qa[1]-prA[1])*t.z<0) qa=prA.slice(); if(prB && (qb[0]-prB[0])*t.x+(qb[1]-prB[1])*t.z<0) qb=prB.slice(); prA=qa; prB=qb;
-    v.push(qa[0],-.5,qa[1], qb[0],-.5,qb[1]); uv.push(0,k*lung/n/6,1,k*lung/n/6); if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
-  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+    v.push(qa[0],-.5,qa[1], qb[0],-.5,qb[1]); tan.push(t.x,t.z,t.x,t.z); uv.push(0,k*lung/n/6,1,k*lung/n/6); if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('aTan',new THREE.Float32BufferAttribute(tan,2)); g.setIndex(idx); g.computeVertexNormals();
+  var Mn=pre.length+L.length+post.length, dv=curva.arcLengthDivisions, LG=curva.getLengths(dv); function sAt(ix){ var tt=ix/(Mn-1)*dv, i0=Math.floor(tt), f=tt-i0; return LG[i0]+(LG[Math.min(dv,i0+1)]-LG[i0])*f; }
+  RM.fiumeCurva=curva; RM.fiumeLung=lung; RM.fiumeS0=sAt(pre.length); RM.fiumeS1=sAt(pre.length+L.length-1);      /* il tratto vero del fiume dentro la curva prolungata: serve al riflesso delle rive */
   var m=new THREE.Mesh(g,RM.matFiume); m.receiveShadow=true; m.userData.gruppo='strade'; m.frustumCulled=false; scene.add(m); return m;
 }
 /* Le strade in un disegno solo (28 novembre 2026, notte; l'utente: «rendere più fluido tutto dal cell»). Erano un nastro per strada, ventisette disegni nella vista d'insieme,
@@ -1827,13 +1907,13 @@ var VELO={ alto:RM.col(0xa9b2ba), basso:RM.col(0xcfc9ba), sole:RM.col(0xc4d0e6) 
 RM.applicaVelo=function(v){ if(Math.abs(v-RM.velo)<.004) return; RM.velo=v; RM.applicaLuce(RM.notte); };
 /* La luce della veste del PC (24 novembre 2026): sole più caldo e un poco più forte, cielo più azzurro che riempie le ombre con una tinta fredda, la terra che rimanda
    un riflesso caldo; orizzonte meno giallo, perché la foschia della distanza (negli effetti a tutto schermo) è azzurrina. La notte resta quella di prima. */
-var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.46, esp:.9 }, G1=G; RM.luceVeste=G2;
+var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(RM.luce2?0xc2cfe0:0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.46, esp:.9 }, G1=G; RM.luceVeste=G2;
 /* Il colore del sole (21 dicembre 2026, giro della pietra; riserve 1506, 1541 e 1568): ffd9a6 tingeva tutto di 6-14 unità di croma (misure in src/prove/gpietra/diagnosi.md): travertino e marmo
    uscivano crema e uguali fra loro, i mattoni arancio. Ora ffe7cc, circa metà del giallo, a pari luce (iSole 2,9 invece di 3,2): resta più caldo del cielo, che riempie le ombre d'azzurro.
    Nella penombra dell'interno dell'800 (PEN 0) e di notte resta la luce di prima. SOLE_VECCHIO è quel colore, usato lì. ?pietra=prima rimette tutto com'era prima di questo giro. */
 var SOLE_VECCHIO=RM.col(0xffd9a6), ISOLE_VECCHIO=3.2;
 RM.hazeK={value:1}; RM.moduli.push(function(anno){ RM.hazeK.value=1-.45*RM.sfuma(560,760,anno); });      // 27 novembre 2026: quanta foschia della distanza (si veda VESTE_POST_C); una scelta di resa, non una notizia: il 300 non cambia
-RM.hazeU={value:new THREE.Color(0xc9d3da)}; var HAZE_G=new THREE.Color(0xc9d3da), HAZE_N=new THREE.Color(0x1a2236);      // colore della foschia, già in sRGB: si mescola nella passata dei contorni
+RM.hazeU={value:new THREE.Color(0xc9d3da)}; var HAZE_G=new THREE.Color(RM.luce2?0xd6d4cc:0xc9d3da), HAZE_N=new THREE.Color(0x1a2236);      // colore della foschia, già in sRGB: si mescola nella passata dei contorni
 var SOLE_TARDO=RM.col(RM.pietraPrima?0xffbf80:0xffdfbd), SOLE_ALBA=RM.col(0xffbf80);      // il sole più caldo degli anni tardi (21 dicembre 2026: da ffbf80 a ffdfbd: col sole nuovo l'800 resta più caldo del 300, ma meno di prima); SOLE_ALBA: quello dell'alba dell'846, com'era
 var ALBA_CIELO=RM.col(0xe9c2a6);      // l'orizzonte all'alba (RM.albaScena, solo nella prima riga della scena dell'846)
 /* il piede della curva dei toni (si veda rmPiede, in testa al file): pieno di giorno, zero di notte e nella penombra dell'interno dell'800 (LUMI800.uPen di js/scene-tappe.js, 0,3 dentro, 1 fuori) */
@@ -1878,13 +1958,21 @@ RM.applicaLuce(0);
 /* nella passata dei contorni, con la veste: l'occlusione (quattro letture che coprono la scacchiera 2x2 della mezza risoluzione) e la foschia della distanza (non sul cielo) */
 var VESTE_POST_C=['  if(uVeste>0.5){',
   '    if(uAO>0.0){ vec2 ua=vUv*aoK; float ao=0.25*(texture2D(tAO,min(ua+px,uLimA)).r+texture2D(tAO,min(ua-px,uLimA)).r+texture2D(tAO,min(ua+vec2(px.x,-px.y),uLimA)).r+texture2D(tAO,min(ua+vec2(-px.x,px.y),uLimA)).r);',      // aoK: la mezza risoluzione è arrotondata per eccesso, così ogni suo pixel copre esattamente due pixel della tela (25 novembre 2026); con la scala adattiva aoK porta anche la parte usata e uLimA ferma le letture dentro (a scala 1 vale 2: nessun limite)
-  '      c*=mix(1.0,ao,uAO*(1.0-0.5*notte)*(1.0-0.35*smoothstep(250.0,700.0,p))); }',      // da lontano più leggera: dalla vista d'insieme scuriva i vicoli fino a sporcare la città
-  '    float hz=(1.0-exp(-max(0.0,p-120.0)*0.0005))*0.36*uHazeK*step(p,3000.0);',      // uHazeK (27 novembre 2026): negli anni tardi la foschia si alleggerisce, perché le moli in rovina si stacchino dalla veduta larga; fino al 550 vale 1
+  '      float aoK=uAO*(1.0-0.5*notte)*(1.0-0.35*smoothstep(250.0,700.0,p))*'+(RM.luce2?'(0.25+0.75*smoothstep(3.0,12.0,p))':'1.0')+'; c*=mix(vec3(1.0),vec3(1.0)-(1.0-ao)*vec3(0.82,1.0,1.22),aoK); }',      // da lontano più leggera: dalla vista d'insieme scuriva i vicoli fino a sporcare la città
+  RM.luce2?'    { float lq=dot(c,vec3(0.3,0.59,0.11)); float wS=(1.0-smoothstep(0.1,0.45,lq))*(1.0-notte); c*=vec3(1.0+0.06*wS,1.0+0.02*wS,1.0-0.03*wS); }':'',      // le ombre calde (22 dicembre 2026): nelle ombre il rimbalzo del suolo e delle facciate al sole non è azzurro; solo toni scuri, di giorno
+  '    float hz=(1.0-exp(-max(0.0,p-60.0)*0.0006))*0.38*uHazeK*step(p,3000.0);',      // uHazeK (27 novembre 2026): negli anni tardi la foschia si alleggerisce, perché le moli in rovina si stacchino dalla veduta larga; fino al 550 vale 1
   '    c=mix(c,uHaze,hz); contorno*=1.0-min(1.0,hz*1.5); }'].join(String.fromCharCode(10));
 var post=null, ALTA=1;      // ALTA: quante volte i pixel dello schermo ha la tela degli effetti (1; 1,25 o 1,5 con l'«alta qualità», più sotto)
 /* Per i colonnati che da lontano diventano una fascia (js/costruttore.js): dov'è l'occhio e quanti pixel fa un'unità a distanza 1. Si aggiornano a ogni disegno,
    anche per l'ombra, che così sceglie colonne o fascia come le vede la camera e non come le vede il sole (24 novembre 2026) */
 RM.vistaU={uOcchio:{value:new THREE.Vector3()}, uPxScala:{value:1000}, uSogliaCol:{value:7}, uPxDis:{value:1000}};      // uPxDis (5 dicembre 2026, parte 0 bis): come uPxScala ma in pixel della parte disegnata (scala adattiva compresa), per le scale da lontano      // sotto i sette pixel di diametro una fila di colonne fitta (interasse di tre diametri) tremola: le misure del 24 novembre 2026 lo dicono
+/* La direzione della corrente vicino a ciò che la camera guarda (per il riflesso vero del fiume): la tangente della curva del fiume nel punto più vicino a 15 unità davanti alla camera; una tabella di 300 punti, scritta alla prima richiesta. */
+var CORR=null;
+RM.corrente=function(cam,out){
+  if(!CORR){ if(!RM.fiumeCurva) return; CORR=[]; for(var i=0;i<300;i++){ var u=RM.fiumeS0/RM.fiumeLung+(RM.fiumeS1-RM.fiumeS0)/RM.fiumeLung*i/299, pp=RM.fiumeCurva.getPointAt(u), gg=RM.fiumeCurva.getTangentAt(u), nn=Math.hypot(gg.x,gg.z)||1; CORR.push(pp.x,pp.z,gg.x/nn,gg.z/nn); } }
+  var e=cam.matrixWorld.elements, fx=-e[8], fz=-e[10], nf=Math.hypot(fx,fz)||1, x=cam.position.x+fx/nf*15, z=cam.position.z+fz/nf*15, m=1e9, b=0, i, dx, dz, d;
+  for(i=0;i<CORR.length;i+=4){ dx=CORR[i]-x; dz=CORR[i+1]-z; d=dx*dx+dz*dz; if(d<m){ m=d; b=i; } }
+  out.set(CORR[b+2],CORR[b+3]); };
 RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vistaU.uPxScala.value=H/(2*Math.tan(cam.fov*Math.PI/360)/(cam.zoom||1)); RM.vistaU.uPxDis.value=RM.vistaU.uPxScala.value*(dis||1); };
 (function(){
   if(!renderer.capabilities.isWebGL2) return;
@@ -1899,6 +1987,40 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
   var uPx={value:new THREE.Vector2(1,1)}, uSfoca={value:1}, uNotte={value:0}, uDens={value:1}, uScala={value:1}, uLarga={value:1}, uAoK={value:new THREE.Vector2(1,1)};      // condivisi dalle due passate; uScala: pixel della tela per pixel dello schermo; uLarga: densità di disegno rispetto a quella di base (la linea dei contorni resta larga uguale in punti); uAoK: tela piena / due volte la mezza
   var VS='varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }';
   var FUOCO='float fuoco=smoothstep(0.24,0.52,abs(vUv.y-0.46))*sfoca;';                             // 0 al centro, 1 ai bordi alto e basso
+
+  /* IL RIFLESSO VERO DEL FIUME (22 dicembre 2026; l'utente: «Mi devi stupire»). Il fiume è un piano orizzontale: per ogni pixel d'acqua che riflette (la maschera sta nell'alfa della tela:
+     1 dappertutto, 1-k dove il materiale del fiume riflette di una quantità k) si segue il raggio riflesso, con la normale increspata, dentro la profondità già disegnata e si prende il
+     colore di ciò che incontra: ponti, archi, case, templi, alberi, barche, quelli veri e nell'anno giusto. Nessun disegno in più, nessun programma in più, nessuna trama nuova (la trama
+     delle pendenze, tFiume, è quella dell'acqua). Marcia nello spazio dello schermo: passi che si allungano, poi tre dimezzamenti; colpito se il raggio passa dietro una superficie per meno
+     di uno spessore che cresce col passo; fuori dallo schermo o nel vuoto: niente (il cielo lo riflette già il fiume, col suo tetto). Il colore riflesso è più scuro e meno saturo del vero
+     (acqua torbida). LIMITE: si riflette solo ciò che sta sullo schermo; quello che è fuori inquadratura, o nascosto dietro un altro oggetto, non compare. */
+  var RIFL_GLSL=['#ifdef RIFL','uniform sampler2D tFiume; uniform float uRifl; uniform float uRPassi; uniform float uTempoF; uniform vec4 uPr; uniform mat4 uCamW; uniform mat4 uVista; uniform vec2 uFl; uniform vec2 uRK; uniform vec4 uRL; uniform vec2 uRM;',
+    'float profL(vec2 uv){ float z=textureLod(tProf,min(uv*uS,uLim),0.0).x*2.0-1.0; return 2.0*vicino*lontano/(lontano+vicino-z*(lontano-vicino)); }',
+    'vec3 riflesso(vec3 c,float k,float d){',
+    '  vec3 P=vec3(((vUv*2.0-1.0)+uPr.zw)*d/uPr.xy,-d);',
+    '  vec2 W=(uCamW*vec4(P,1.0)).xz;',
+    '  float pw=d*2.0*px.y/(uS.y*uPr.y);',      // il lato di un pixel nel mondo, in unità
+    '  float lod=clamp(log2(max(pw,1e-4)*150.0)+uRL.x,-1.5,9.0); float o0=floor(lod); float fo=lod-o0;',
+    '  vec2 fl=uFl; vec2 pe=vec2(fl.y,-fl.x); vec2 q=vec2(dot(W,pe),dot(W,fl)); vec2 g=vec2(0.0);',
+    '  for(int i=0;i<2;i++){ float n=o0+float(i); float la=exp2(n); float wv=i==0?1.0-fo:fo; float ph=fract(n*0.618); float vn=0.09*(0.75+0.5*ph); float an=(ph-0.5)*0.9;',      // le stesse ottave, la stessa velocità e lo stesso verso dell'acqua (vedi fiumeNuovo)
+    '    vec2 u=vec2((q.x-vn*uTempoF*sin(an))/la,(q.y-vn*uTempoF*cos(an))/(la*2.6))+vec2(fract(n*0.37),fract(n*0.61));',
+    '    vec2 sl=textureLod(tFiume,u,0.7).rg-0.5; g+=vec2(sl.x,sl.y*0.4)*wv; }',
+    '  g*=uRK.x*(1.0-smoothstep(0.25,0.9,pw));',      // l'ampiezza: lontano le increspature sono più piccole di un pixel e il riflesso resta quasi liscio
+    '  vec3 Nw=normalize(vec3(-(pe.x*g.x+fl.x*g.y),1.0,-(pe.y*g.x+fl.y*g.y)));',
+    '  vec3 Rw=reflect(normalize(mat3(uCamW)*P),Nw); Rw.y=abs(Rw.y)+0.004; vec3 R=normalize(mat3(uVista)*Rw);',      // il raggio non scende mai sotto il pelo dell'acqua: guardando radente una pendenza maggiore dell'angolo di vista lo rivolterebbe verso il fondo (macchie nere nel riflesso); come negli specchi d'acqua si ribalta
+    '  float t=max(0.1,pw*3.0), tl=0.0, th=-1.0, pf=1.0; float gr=uRK.y; vec2 uvH=vec2(0.0);',
+    '  for(int i=0;i<16;i++){ if(float(i)>=uRPassi) break;',
+    '    vec3 S=P+R*t; if(S.z>-vicino*2.0) break; vec2 uv=vec2(uPr.x*S.x/(-S.z)-uPr.z,uPr.y*S.y/(-S.z)-uPr.w)*0.5+0.5;',
+    '    if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0) break;',
+    '    float df=-S.z-profL(uv); float sp=uRL.y+uRL.z*t;',      // spessore: cresce col passo
+    '    if(df>0.0){ if(df<sp*(pf>0.5?3.0:1.0)){ th=t; break; } pf=0.0; } else { tl=t; pf=1.0; } t*=gr; }',      // un passo che attraversa una superficie (dal davanti al dietro) la colpisce anche se la oltrepassa di molto: senza, nel riflesso restavano buchi
+    '  if(th<0.0) return c;',
+    '  for(int j=0;j<2;j++){ float tm=0.5*(tl+th); vec3 S=P+R*tm; vec2 uv=vec2(uPr.x*S.x/(-S.z)-uPr.z,uPr.y*S.y/(-S.z)-uPr.w)*0.5+0.5; if(-S.z-profL(uv)>0.0) th=tm; else tl=tm; }',
+    '  vec3 S=P+R*th; vec2 uv=vec2(uPr.x*S.x/(-S.z)-uPr.z,uPr.y*S.y/(-S.z)-uPr.w)*0.5+0.5;',
+    '  vec4 h=textureLod(tCol,min(uv*uS,uLim),0.0); if(h.a<0.95) return c;',      // mai l'acqua stessa
+    '  float bordo=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y)); float fade=smoothstep(0.0,0.07,bordo)*(1.0-smoothstep(uRM.x,uRM.y,th/(d*0.6+6.0)));',
+    '  vec3 r=mix(vec3(dot(h.rgb,vec3(0.3,0.4,0.3))),h.rgb,0.72)*vec3(0.56,0.65,0.63);',      // acqua torbida: il riflesso più scuro e meno saturo del vero
+    '  return mix(c,r,min(1.0,k*uRL.w)*fade); }','#endif'].join(NL);
   var matC=new THREE.ShaderMaterial({ depthTest:false, depthWrite:false, toneMapped:false,
     uniforms:{ tCol:{value:tela.texture}, tProf:{value:tela.depthTexture}, px:uPx, vicino:{value:camera.near}, lontano:{value:camera.far}, notte:uNotte, sfoca:uSfoca, scala:uScala, larga:uLarga, aoK:uAoK, uTardo:RM.tardoU, uS:uS, uLim:uLim, uLimA:uLimA },
     vertexShader:VS,
@@ -1906,11 +2028,12 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
       PREC,
       'uniform sampler2D tCol; uniform sampler2D tProf; uniform vec2 px; uniform float vicino; uniform float lontano; uniform float notte; uniform float sfoca; uniform float scala; uniform float larga; uniform vec2 aoK; uniform float uTardo; uniform vec2 uS; uniform vec2 uLim; uniform vec2 uLimA; varying vec2 vUv;',
       RM.VESTE?'uniform sampler2D tAO; uniform float uAO; uniform vec3 uHaze; uniform float uHazeK; uniform float uVeste;':'',
-      'vec2 dV;',      // scala adattiva (28 novembre 2026): la scena occupa la parte uS della tela; dV sposta le letture dalla coordinata dello schermo a quella della tela (a scala 1 vale zero)
+      'vec2 dV;',
+      RM.VESTE?RIFL_GLSL:'',      // scala adattiva (28 novembre 2026): la scena occupa la parte uS della tela; dV sposta le letture dalla coordinata dello schermo a quella della tela (a scala 1 vale zero)
       'float prof(vec2 uv){ float z=texture2D(tProf,min(uv+dV,uLim)).x*2.0-1.0; return 2.0*vicino*lontano/(lontano+vicino-z*(lontano-vicino)); }',
       'void main(){',
       '  dV=vUv*uS-vUv;',
-      '  vec3 c=texture2D(tCol,min(vUv+dV,uLim)).rgb;',
+      '  vec4 c4=texture2D(tCol,min(vUv+dV,uLim)); vec3 c=c4.rgb;',
       '  '+FUOCO,
       /* Dal 24 novembre 2026 la linea sta da un lato solo, sul pixel più lontano (fuori dalla sagoma), ed è un po' più chiara: con i due lati ogni spigolo
          faceva una riga di due pixel che scattava avanti e indietro mentre la camera si muoveva (sui Fori da vicino il tremolio misurato cala di circa un decimo). La distanza che la
@@ -1919,18 +2042,20 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
       '  float p=prof(vUv), pa=prof(vUv+vec2(q.x,0.0)), pb=prof(vUv-vec2(q.x,0.0)), pc=prof(vUv+vec2(0.0,q.y)), pd=prof(vUv-vec2(0.0,q.y));',
       '  float salto=max(0.0,4.0*p-pa-pb-pc-pd)/p, pv=min(p,min(min(pa,pb),min(pc,pd)));',
       '  float contorno=smoothstep(0.006,0.03,salto)*(1.0-fuoco)*(1.0-smoothstep(500.0+600.0*uTardo,1400.0+900.0*uTardo,pv));',      // negli anni tardi (RM.tardo) la linea arriva più lontano: dalla veduta larga segna le sagome delle moli, alte, e quasi non i ruderi bassi (il salto è relativo alla distanza)
+      RM.VESTE?'#ifdef RIFL\n  if(uRifl>0.5 && c4.a<'+(RM.luce2?'0.88':'0.92')+' && p<2500.0) c=riflesso(c,1.0-c4.a,p);\n#endif':'',
       RM.VESTE?VESTE_POST_C:'',
-      '  c=mix(c,c*vec3(0.34,0.25,0.18),contorno*(0.5+0.2*uTardo)*(1.0-0.6*notte));',
+      RM.VESTE?'  c=mix(c,c*(uVeste>0.5?vec3(0.46,0.38,0.32):vec3(0.34,0.25,0.18)),contorno*(uVeste>0.5?(0.2+0.5*smoothstep(25.0,140.0,pv))*(0.8+0.2*uTardo):(0.5+0.2*uTardo))*(1.0-0.6*notte));':'  c=mix(c,c*vec3(0.34,0.25,0.18),contorno*(0.5+0.2*uTardo)*(1.0-0.6*notte));',
       '  gl_FragColor=vec4(c,1.0);',
       '}'].join(NL) });
   /* Veste del PC: occlusione d'ambiente (quanto un punto è chiuso dalle cose vicine: piedi dei muri, vicoli, cortili, attorno alle colonne) a metà risoluzione, letta dalla sola
      profondità. Otto prove in un disco il cui raggio nel mondo cresce con la distanza (3 m sui Fori da vicino, una quarantina di metri dalla vista d'insieme), ruotato a scacchiera 2x2
      e riunito nella passata dei contorni con quattro letture bilineari che coprono la scacchiera: il risultato è fermo sullo schermo, non brulica. Poi la foschia della distanza,
      azzurrina, che dà profondità alla vista d'insieme senza fare nebbia. Peso dell'occlusione: RM.QUALITA.ao (0 in «bassa»). */
-  var telaAO=null, matAO=null, uAO={value:0}, uNAO={value:8}, uTan={value:new THREE.Vector2(1,1)}, uPxS={value:1000};
+  var RIFL_U=null, telaAO=null, matAO=null, uAO={value:0}, uNAO={value:8}, uTan={value:new THREE.Vector2(1,1)}, uPxS={value:1000};
   if(RM.VESTE){
     telaAO=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false}); telaAO.texture.generateMipmaps=false;
     matC.uniforms.tAO={value:telaAO.texture}; matC.uniforms.uAO=uAO; matC.uniforms.uHaze=RM.hazeU; matC.uniforms.uHazeK=RM.hazeK; matC.uniforms.uVeste=RM.vesteU;
+    RIFL_U={tFiume:{value:RM.trameFiume().t}, uRifl:{value:0}, uRPassi:{value:RM.luce2?6:8}, uTempoF:RM.tempoFiume, uPr:{value:new THREE.Vector4(1,1,0,0)}, uCamW:{value:new THREE.Matrix4()}, uVista:{value:new THREE.Matrix4()}, uFl:{value:new THREE.Vector2(0,1)}, uRK:{value:new THREE.Vector2(0.35,2.0)}, uRL:{value:new THREE.Vector4(1.0,0.2,0.5,1.7)}, uRM:{value:new THREE.Vector2(0.18,0.5)}}; for(var kU in RIFL_U) matC.uniforms[kU]=RIFL_U[kU]; RM.rifU=RIFL_U;
     matAO=new THREE.ShaderMaterial({ depthTest:false, depthWrite:false, toneMapped:false,
       uniforms:{ tProf:{value:tela.depthTexture}, px:uPx, vicino:{value:camera.near}, lontano:{value:camera.far}, uTan:uTan, uPxS:uPxS, uNAO:uNAO, uS:uS, uLim:uLim, uMaxT:uMaxT },
       vertexShader:VS,
@@ -1947,7 +2072,7 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
         '  ivec2 tx=min(ivec2(gl_FragCoord.xy)*2,ivec2(uMaxT)); vec2 u0=(vec2(tx)+0.5)*px;',      // uMaxT: l'ultimo pixel della parte disegnata (a scala 1 quello della tela)
         '  float d=lin(texelFetch(tProf,tx,0).x); if(d>3000.0){ gl_FragColor=vec4(1.0); return; }',
         '  vec3 P=posV(u0,d); vec3 N=normalize(cross(dFdx(P),dFdy(P)));',
-        '  float R=0.16+d*0.0042; float rpx=min(R*uPxS/d,70.0);',                                    // raggio nel mondo e sullo schermo (pixel della tela piena)
+        '  float R=0.07+0.09*smoothstep(3.0,25.0,d)+d*0.0042+0.5*smoothstep(10.0,40.0,d); float rpx=min(R*uPxS/d,70.0);',                                    // raggio nel mondo e sullo schermo (pixel della tela piena)
         '  vec2 sc=mod(floor(gl_FragCoord.xy),2.0); float a0=(sc.x*2.0+sc.y)*0.3927; float ca=cos(a0); float sa=sin(a0); mat2 ro=mat2(ca,sa,-sa,ca);',
         '  float s=0.0; float R2=R*R;',
         '  for(int i=0;i<12;i++){ if(float(i)>=uNAO) break; float t=(float(i)+0.6)/uNAO; float a=float(i)*2.39996; vec2 o=ro*vec2(cos(a),sin(a))*sqrt(t)*rpx*px; vec2 uv=(floor((u0+o)/px)+0.5)*px;',      // quante prove: RM.QUALITA.aoN; ogni prova cade al centro di un pixel della tela, mai su un confine
@@ -2015,6 +2140,9 @@ RM.occhio=function(cam,H,dis){ RM.vistaU.uOcchio.value.copy(cam.position); RM.vi
       if(cam.isPerspectiveCamera) RM.occhio(cam,tela.height/piena,uScala.value);      // in pixel dello schermo: la soglia dei colonnati non cambia con la tela (né con la scala adattiva: le colonne non devono cambiare forma mentre la scala si muove)
       if(cam.isPerspectiveCamera && matC.uniforms.vicino.value!==cam.near){ matC.uniforms.vicino.value=cam.near; if(matAO) matAO.uniforms.vicino.value=cam.near; }      // il piano vicino può scendere per i primi piani (800, js/scene-tappe.js): le passate leggono la profondità con quello vero
       renderer.setRenderTarget(tela); renderer.render(sc,cam);
+      if(RIFL_U){ var vuole=(RM.q>=1 && RM.q<=3); if(vuole!==!!matC.defines.RIFL){ if(vuole) matC.defines.RIFL=1; else delete matC.defines.RIFL; matC.needsUpdate=true; } }      // il codice del riflesso si compila solo ai gradini che lo accendono (media, alta, massima): ai telefoni la passata resta com'era
+      if(RIFL_U){ var rOn=(RM.riflU.value>.5 && cam.isPerspectiveCamera)?1:0; RIFL_U.uRifl.value=rOn;      // il riflesso vero: la camera e la direzione della corrente vicino a lei
+        if(rOn){ var pe=cam.projectionMatrix.elements; RIFL_U.uPr.value.set(pe[0],pe[5],pe[8],pe[9]); RIFL_U.uCamW.value.copy(cam.matrixWorld); RIFL_U.uVista.value.copy(cam.matrixWorldInverse); RM.corrente(cam,RIFL_U.uFl.value); } }
       if(telaAO && uAO.value>0 && cam.isPerspectiveCamera){ var ty=Math.tan(cam.fov*Math.PI/360)/(cam.zoom||1); uTan.value.set(ty*cam.aspect,ty); uPxS.value=tela.height*uS.value.y/(2*ty);
         if(RM.q===1) uNAO.value=tela.width*tela.height>1.6e6?4:RM.QUALITA.aoN[1];      // «media» su uno schermo grande (1920x1080): quattro prove invece di sei, perché il gradino non costi di più dove i pixel sono più del doppio
         quadro.material=matAO; renderer.setRenderTarget(telaAO); renderer.render(scena2,camera2); }
@@ -2598,7 +2726,27 @@ if(renderer.capabilities.isWebGL2) (function(){
     if(ultimo===c){ var pr=renderer.properties.get(c).currentProgram; pu=pr?pr.getUniforms():null; }
     for(k in u){ v=u[k].value; if(typeof v==='number') uc[k].value=v; else uc[k].value.copy(v); if(pu) pu.setValue(gl,k,uc[k].value); }
     if(m.color){ c.color.copy(m.color); if(pu) pu.setValue(gl,'diffuse',c.color); } }
+  /* Prima la profondità dei monumenti grandi sullo schermo (22 dicembre 2026, notte; RM.primaProfondita in js/costruttore.js, dove stanno le misure). Al primo disegno a colori della scena, prima di
+     ogni altro, i monumenti la cui sfera è larga almeno PRIMA_R volte la distanza scrivono la sola profondità, dal più vicino; poi tutto si disegna come sempre. Solo sul PC. ?prima=no lo spegne
+     (anche RM.fluido.prima=false a pagina aperta). */
+  RM.fluido.prima=!/[?&]prima=no/.test(location.search) && !RM.piccolo && !RM.telDef && !TOCCO_Q;
+  var PRIMA_R=.2, primaOra=false, primaCand=[], primaGiro=0, primaPronta=false, primaS=new THREE.Sphere(), primaM=new THREE.Matrix4(), primaF=new THREE.Frustum(), primaPos=new THREE.Vector3(), primaScelti=[], primaVecchio=scene.onBeforeRender;
+  scene.onBeforeRender=function(r,s,camera){ if(primaVecchio) primaVecchio.apply(this,arguments); primaOra=RM.fluido.prima && camera===RM.camera && !!RM.primaProfondita; };
+  function inVista(o){ for(;o;o=o.parent) if(!o.visible) return false; return true; }
+  function primaDisegna(camera,sc){ var i, k, o, g, d; RM.fluido.primaN=0;
+    if((primaGiro++)%180===0){ primaCand.length=0; scene.traverse(function(q){ if(q.isMesh && !q.isInstancedMesh && q.material && q.material.userData && q.material.userData.rovina && !q.material.isMeshDepthMaterial) primaCand.push(q); }); }
+    primaF.setFromProjectionMatrix(primaM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)); primaPos.setFromMatrixPosition(camera.matrixWorld); primaScelti.length=0;
+    for(i=0;i<primaCand.length;i++){ o=primaCand[i]; g=o.geometry; if(!g || !g.attributes.position || !inVista(o)) continue; if(!g.boundingSphere) g.computeBoundingSphere();
+      primaS.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); d=primaS.center.distanceTo(primaPos); if(primaS.radius<PRIMA_R*d || !primaF.intersectsSphere(primaS) || !comune(o.material)) continue;
+      o.__pd=Math.max(0,d-primaS.radius); primaScelti.push(o); }
+    if(!primaScelti.length && primaPronta) return;
+    primaScelti.sort(function(a,b){ return a.__pd-b.__pd; }); if(preparando) primaScelti.length=Math.min(1,primaScelti.length);
+    var pm=RM.primaProfondita(); ultimo=null;
+    for(k=0;k<primaScelti.length;k++){ o=primaScelti[k]; o.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld); o.normalMatrix.getNormalMatrix(o.modelViewMatrix);
+      copia(o.material,pm); ultimo=null; ORIG.call(renderer,camera,sc,o.geometry,pm,o,null); ultimo=pm; primaPronta=true; }
+    RM.fluido.primaN=primaScelti.length; ultimo=null; }
   renderer.renderBufferDirect=function(camera,sc,geometry,material,object,group){
+    if(primaOra && sc===scene && camera===RM.camera){ primaOra=false; primaDisegna(camera,sc); object.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,object.matrixWorld); object.normalMatrix.getNormalMatrix(object.modelViewMatrix); }
     if(group && group.ombraCasa!==undefined && material===object.customDepthMaterial && material.isMeshDepthMaterial){
       if(!group.ombraCasa) return;
       group=group.ombraCasa;

@@ -2352,3 +2352,14 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - Dalla tappa del 235, oppure con `?info=abitare`: dieci quadri, dal palazzo d'affitto alla casa del Foro di Nerva. Rileggere i testi.
 - Da guardare sul telefono: quadri 2, 8 e 9, che hanno più scritte.
 - NON PROVATI: iPhone vero, Safari, Firefox.
+
+## Scheda 273 (22 dicembre 2026): la città da vicino, primo giro
+
+- FORO DI TRAIANO, 300, da terra: la statua equestre è una figura, non più scatole; il pavimento ha lastre con vena e giunti sottili.
+- COLOSSEO da vicino, 300: travertino coi pori e coi letti, statue negli archi; nell'800 le statue non ci sono più e i muri rotti mostrano il nucleo.
+- UNA VIA DI BOTTEGHE ad altezza d'uomo, 300: dietro la facciata c'è una stanza vera, con banco, mensole e retrobottega. Muovere la camera di lato: la stanza si apre e si chiude come dal vero.
+- I TETTI dall'alto, 300 e 800: file di coppi, tinte diverse, rappezzi.
+- IL TEVERE dal pelo dell'acqua, sotto i ponti: riflesso vero e onde.
+- LA PIAZZA DEL FORO con la gente: passi diversi, gruppi che parlano, ombre a terra.
+- FLUIDITÀ: il Foro, nel 300 e nell'800, girando la camera piano.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, qualità «massima».
