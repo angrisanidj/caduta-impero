@@ -2386,3 +2386,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - iPHONE: terremoto dell'801 o dell'847 o scena dell'852, poi tornare alla vista larga. Dire se scatta ancora.
 - CASE MEDIEVALI, anno 800, Trastevere e Campo Marzio: 126 in più di ieri (sparivano per un errore).
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 277 (22 dicembre 2026): la città tarda da terra
+
+- PRATI E SENTIERI, anno 800, Suburra e Celio, a pochi metri da terra sul PC: erba a ciuffi, sentieri che si perdono nel prato, niente orli netti. Confrontare con `?erba=no`.
+- ROVINE, 800: terme di Agrippa, tempio di Vesta, Minerva Medica, foro di Augusto (pavimento), Ludus Magnus, acquedotti sul Celio coi monconi.
+- MAUSOLEO DI AUGUSTO, 300 e 800: i cipressi.
+- PC a tutto schermo: dire se è più fluido e se si nota la definizione che scende un poco nelle viste pesanti.
+- PORTATILE COL VETRO SENSIBILE, se ne hai uno: ora la città è quella del PC, non quella del telefono.
+- PRIMA DELLE MURA, anni 235-270, dall'alto verso Aventino, Testaccio e Caracalla: niente più striscia verde; dal 271 le case lungo il tracciato non ci sono più.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.

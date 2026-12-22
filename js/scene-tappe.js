@@ -135,7 +135,7 @@ function pedinaCav(B,x,z,y,ry,colC,colU){
      dentro una lista le voci più vicine; le altre restano pedine (drawRange e count: nessun lavoro in più per il processore).
    - folle lontane, il pubblico del Colosseo e i grandi gruppi del 312 restano pedine. */
 var VERE=!!(RM.figuraGeo&&RM.figura&&RM.cavalloStatua);
-var LEGGERA=!!RM.piccolo || (navigator.maxTouchPoints>0) || !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);      // come TOCCO_Q di js/base.js
+var LEGGERA=!!RM.piccolo || !!RM.tocco;      // come TOCCO_Q di js/base.js
 RM.QUALITA.figScena=[18000,62000,150000,250000];      // 25 novembre 2026, sera: un quinto in più, quanto pesa di più la persona nuova (js/vita.js): restano persone le stesse figure di prima
       // triangoli di persone per scena: in «bassa» solo le parti «tel» (una sessantina di persone leggere); circa 150, 350 e 600 persone a «media», «alta», «massima» (un cavaliere ne vale tre e mezzo)
 var TETTO_TEL={'593':38000,'800i':36000,'800':44000};

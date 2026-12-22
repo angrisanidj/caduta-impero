@@ -13,7 +13,7 @@
   var RM=window.RM; if(!RM || !RM.controlli) return;
   RM.cameraLibera=/[?&]camera=libera/.test(location.search);
   var C=.05, CH=24, NC=Math.round(CH/C), MARG=.08, OCCHIO=.15, ACQUA=-.5, SU=.05, PIANO_MIN=.12;      // unità della scena: 1 = 10 m
-  var TOCCO=('ontouchstart' in window) || navigator.maxTouchPoints>0, FETTA=TOCCO?1.5:3;
+  var TOCCO=!!RM.tocco, FETTA=TOCCO?1.5:3;
   var riq=new Map(), coda=[], lavoro=null, mano=false, ha=false, p0=new THREE.Vector3(), cur=new THREE.Vector3(), q=new THREE.Vector3(), annoR=null;
   var conta={riquadri:0, ms:0, urti:0};
   function chiave(i,j){ return (i+500)*1000+(j+500); }

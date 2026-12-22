@@ -929,7 +929,8 @@ function ludusMagnus(B,hs,dx,dz){
         [1,-1].forEach(function(s){ var ga=suolo(xa,s*w)-.03, gb=suolo(xb,s*w)-.03, za=s*(w+1.5*Math.max(0,ya-ga)), zb=s*(w+1.5*Math.max(0,yb-gb)); ga=Math.min(ga,suolo(xa,za)-.03); gb=Math.min(gb,suolo(xb,zb)-.03);
           if(s>0) B.quad([xa,ya,w],[xb,yb,w],[xb,gb,zb],[xa,ga,za],P.terra); else B.quad([xa,ga,za],[xb,gb,zb],[xb,yb,-w],[xa,ya,-w],P.terra); }); } })();
     /* il portico a due piani: pilastri di mattoni, il pavimento della galleria, la falda verso il cortile */
-    function pila(x,z,y0,y1){ var w=.045; B.quad([x-w,y0,z+w],[x+w,y0,z+w],[x+w,y1,z+w],[x-w,y1,z+w],MT).quad([x+w,y0,z-w],[x-w,y0,z-w],[x-w,y1,z-w],[x+w,y1,z-w],MT).quad([x+w,y0,z+w],[x+w,y0,z-w],[x+w,y1,z-w],[x+w,y1,z+w],MT).quad([x-w,y0,z-w],[x-w,y0,z+w],[x-w,y1,z+w],[x-w,y1,z-w],MT); }
+    var nPila=0;      // 22 dicembre 2026 (rovine, secondo giro): ogni pilastro e un pezzo numerato (B.fc, MANCA in js/costruttore.js): con la rovina ne cadono a caso e non restano piu a passo regolare sopra i muri bassi (sembravano merli)
+    function pila(x,z,y0,y1){ var w=.045; B.fc=7300+(nPila++); B.quad([x-w,y0,z+w],[x+w,y0,z+w],[x+w,y1,z+w],[x-w,y1,z+w],MT).quad([x+w,y0,z-w],[x-w,y0,z-w],[x-w,y1,z-w],[x+w,y1,z-w],MT).quad([x+w,y0,z+w],[x+w,y0,z-w],[x+w,y1,z-w],[x+w,y1,z+w],MT).quad([x-w,y0,z-w],[x-w,y0,z+w],[x-w,y1,z+w],[x-w,y1,z-w],MT); B.fc=0; }
     var XL=CL-PD, ZL=CW-PD, i, k;
     for(i=0;i<=21;i++){ var x=-XL+2*XL*i/21; [-ZL,ZL].forEach(function(z){ pila(x,z,0,H1-.04); pila(x,z,H1+.02,H2-.05); }); }
     for(i=1;i<14;i++){ var z=-ZL+2*ZL*i/14; [-XL,XL].forEach(function(x){ if(i===7 && x<0) return; pila(x,z,0,H1-.04); pila(x,z,H1+.02,H2-.05); }); }      // davanti alla porta ovest il pilastro di mezzo manca (stava proprio sulla porta: giro B bis)
@@ -4454,7 +4455,7 @@ var M=[
     });
     var ltC=B.lt; B.lt=.33; B.scatola(2.38,.02,1.8,0,.08,-11.3,P.marmo).scatola(6.4,.02,1.24,0,.08,-12.82,P.marmo); B.lt=ltC;      // 21 dicembre 2026 (giro dei Fori): il cortile della colonna fra le biblioteche, lastre di marmo (tabella al §2 di src/testi/dossier/pavimenti-fori.md; misura delle lastre presa da Augusto, scelta nostra), e lo stesso piano fino alla fronte del tempio (ipotesi, detta in scheda); 2 cm, per non coprire il basamento della colonna
     [-1,1].forEach(function(q){ var es=RM.ellisse(2.3,2.3,10,q>0?-PI/2:PI/2,q>0?PI/2:3*PI/2).map(function(p){ return [p[0]+q*5.75,p[1]]; }), ce=es.map(function(){ return [q*5.75,0]; });
-      B.striscia(es,0,es,1.7,P.marmo,false).striscia(ce,2.1,es,1.7,P.coppi,false); });        // le due grandi esedre ai lati della piazza (14 dicembre 2026, riserva 1317: il tetto dal centro all'orlo, faccia in su)
+      B.striscia(es,0,es,1.7,P.marmo,false); var fcE=B.fc; B.fc=5e6; B.striscia(ce,2.1,es,1.7,P.coppi,false); B.fc=fcE; });      // 22 dicembre 2026: in rovina il tetto dell'esedra manca tutto (segno 5e6): a buchi ne restava una lingua nera sospesa davanti ai Mercati        // le due grandi esedre ai lati della piazza (14 dicembre 2026, riserva 1317: il tetto dal centro all'orlo, faccia in su)
     basilicaUlpia(B);                                                                         // basilica Ulpia, con le absidi alle due testate (6 dicembre 2026: rifatta, più sopra; prima lunga 170 m senza le absidi e con due cilindri pieni)
     [-1,1].forEach(function(q){ B.scatola(2,1.8,1.8,q*2.2,0,-11.3,P.marmo).falde(2.1,.45,1.95,q*2.2,1.8,-11.3,P.coppi,0,P.marmo); });      // le biblioteche (28 novembre 2026): «On either side of the column and abutting against the north-east wall of the basilica were the two buildings of the library», attorno a «a small rectangular court, 24 metres wide and 16 deep» (Platner e Ashby, Forum Traiani). Qui due aule fra la basilica e il tempio, a 24 m l'una dall'altra, profonde 18 m; la larghezza (20 m), l'altezza (18 m), il tetto a due falde col frontone verso la colonna sono schema, detto nella scheda
     var yFo=perId.fori&&perId.fori.g?perId.fori.g.position.y:null;      // giro A (5 dicembre 2026): il suolo davanti alla scala del tempio (piede a x -13,79, z -43,51) sta fino a 75 cm sopra la base del gruppo dei Fori: la gradinata parte da lì
@@ -4673,9 +4674,12 @@ var M=[
     });
  }},
  {id:'vesta', nome:'Tempio di Vesta e casa delle Vestali', etichetta:'Vesta', x:7.4,z:9, ry:-.35, come:'fori', zone:[], fa:function(B){
-    B.cilindro(.76,.32,0,0,0,P.marmo,null,20).cilindro(.47,1.25,0,.32,0,P.marmo,null,16);                                      // il tempio: rotondo, colonne tutt'attorno, tetto conico con il foro per il fumo; il podio è largo 15 m («a circular foundation … 15.05 metres in diameter», Platner e Ashby, Vesta; 27 novembre 2026: prima 20)
+    /* 22 dicembre 2026 (giorno delle rovine): senza il tetto Vesta mostrava un disco verde piatto in cima, un prato. Ora la cella è un muro cavo e la trabeazione un anello: quando la copertura di bronzo e di legno
+       cade (TETTO: dopo duecentocinquanta anni dall'abbandono del 394; la data è un'ipotesi del modello, Lanciani 1897 cap. XVIII non la dà) dall'alto si vede la cella aperta e il pavimento. Fino ad allora il cono la chiude. */
+    function anelloV(B,r0,r1,y0,h,col,n){ B.cilindro(r1,h,0,y0,0,col,null,n,true).cilindro(r0,h,0,y0,0,col,null,n,true); B.geo(new THREE.RingGeometry(r0,r1,n).rotateX(-PI/2).translate(0,y0+h,0),col); B.geo(new THREE.RingGeometry(r0,r1,n).rotateX(PI/2).translate(0,y0,0),col); }
+    B.cilindro(.76,.32,0,0,0,P.marmo,null,20); anelloV(B,.405,.47,.32,1.25,P.marmo,16);                                      // il tempio: rotondo, colonne tutt'attorno, tetto conico con il foro per il fumo; il podio è largo 15 m («a circular foundation … 15.05 metres in diameter», Platner e Ashby, Vesta; 27 novembre 2026: prima 20)
     for(var k=0;k<20;k++){ var a=k*PI/10; B.cilindro(.048,1.25,.65*Math.cos(a),.32,.65*Math.sin(a),P.marmo,.042,7); }        // «peripteral, with twenty columns» (Platner e Ashby, Vesta)
-    B.cilindro(.74,.14,0,1.57,0,P.marmo,null,20).cilindro(.74,.42,0,1.71,0,P.bronzo,.12,20);
+    anelloV(B,.55,.74,1.57,.14,P.marmo,20); B.cilindro(.74,.42,0,1.71,0,P.bronzo,.12,20);
     var p=LF(10.78,12.35), q=LF(7.4,9);                                                                                            // la casa delle Vestali: il centro del cortile su OpenStreetMap (relazione 13402580; prima 11,2, 13,1, dal gruppo dei Fori)
     B.dentro(p[0]-q[0],0,p[1]-q[1],0,function(B){ portico(B,6.8,3,0,0,0,1); B.scatola(6.8,1.1,.5,0,1.15,-1.5,P.mattone).scatola(.5,1.1,3,-3.4,1.15,0,P.mattone).scatola(.5,1.1,3,3.4,1.15,0,P.mattone); });      // il lungo cortile porticato, a due piani
  }},
@@ -5395,16 +5399,7 @@ var M=[
  }},
  {id:'augusto', nome:'Mausoleo di Augusto', x:-74,z:-151, ry:0, zone:[[0,0,7]], fa:function(B){                             // mausoleo di Augusto; nome, scheda e storia dal 26 novembre 2026 (Platner e Ashby, Mausoleum Augusti: tamburo di 87 m, ingresso a sud, obelischi davanti, statua di bronzo in cima)
     B.cilindro(4.4,1.2,0,0,0,P.travertino,null,40).cilindro(4,.3,0,1.2,0,P.prato,3.2,24).cilindro(2.6,1.1,0,1.4,0,P.travertino,null,30).cilindro(1,1.5,0,2.5,0,P.marmo,null,16).scatola(.3,.6,.3,0,4,0,P.bronzo);
-    /* Giro 4c bis (7 dicembre 2026): Platner e Ashby, «Mausoleum Augusti»: «there were probably other tiers above, planted with evergreen trees» (Strabone). I cipressi
-       non sono più coni lisci: un fuso di sei lati, largo a un terzo dell'altezza, che si stringe verso terra e si assottiglia piano verso la punta, un po' storto (la sagoma
-       del cipresso di js/citta.js, alberoGeo), con 12 triangoli come i coni di prima (6 di fianco e 6 del fondo); altezza, larghezza e pendenza cambiano col posto.
-       Quali alberi, quanti e dove: schema. */
-    for(var k=0;k<18;k++){ var aC=k*.349+.06*Math.sin(k*2.3), rC=3.6+.1*Math.sin(k*1.7), hC=1.05+.3*(.5+.5*Math.sin(k*3.1)), wC=.17+.05*(.5+.5*Math.sin(k*4.3)), dxC=.06*Math.sin(k*5.9), dzC=.06*Math.cos(k*3.7);
-      var gC=new THREE.BufferGeometry(), pC=[0,0,0], iC=[], j; for(j=0;j<6;j++){ var aa=j/6*6.283+k; pC.push(Math.cos(aa)*wC*(.9+.2*Math.sin(j*7+k))+dxC*.3,hC*.3,Math.sin(aa)*wC*(.9+.2*Math.sin(j*7+k))+dzC*.3); } pC.push(dxC,hC,dzC);
-      for(j=0;j<6;j++){ var j1=(j+1)%6; iC.push(0,1+j,1+j1); iC.push(7,1+j1,1+j); }
-      for(j=0;j<iC.length;j+=3){ var A3=iC[j]*3, B3=iC[j+1]*3, C3=iC[j+2]*3, ux=pC[B3]-pC[A3], uy=pC[B3+1]-pC[A3+1], uz=pC[B3+2]-pC[A3+2], vx=pC[C3]-pC[A3], vy=pC[C3+1]-pC[A3+1], vz=pC[C3+2]-pC[A3+2], mx=(pC[A3]+pC[B3]+pC[C3])/3-dxC*.3, my=(pC[A3+1]+pC[B3+1]+pC[C3+1])/3-hC*.3, mz=(pC[A3+2]+pC[B3+2]+pC[C3+2])/3-dzC*.3;
-        if((uy*vz-uz*vy)*mx+(uz*vx-ux*vz)*my+(ux*vy-uy*vx)*mz<0){ var tq=iC[j+1]; iC[j+1]=iC[j+2]; iC[j+2]=tq; } }      // ogni faccia rivolta in fuori
-      gC.setAttribute('position',new THREE.Float32BufferAttribute(pC,3)); gC.setIndex(iC); gC.computeVertexNormals(); gC.translate(rC*Math.cos(aC),1.38,rC*Math.sin(aC)); B.geo(gC,P.chioma); }
+    /* i cipressi della terrazza (Platner e Ashby, «Mausoleum Augusti»: «there were probably other tiers above, planted with evergreen trees», da Strabone) dal 22 dicembre 2026 sono gli alberi della città (CIPRESSI_AUG, in fondo al file) */
     B.vano(0,0,4.42,1,0,.5,.85);                                                                                 // l'ingresso, a sud
     // i due obelischi ai lati dell'ingresso sono voci a sé dal 27 novembre 2026 (obeliscomausoleo1, obeliscomausoleo2)
  }},
@@ -6456,8 +6451,17 @@ var M=[
  }},
  {id:'trofeimario', nome:'Trofei di Mario (ninfeo di Alessandro)', etichetta:'Trofei di Mario', x:152.14,z:-30.42, ry:0, zone:[], fa:function(B){      // Platner e Ashby, Nymphaeum Alexandri: mostra d'acqua probabilmente di Alessandro Severo, «connected with the aqua Alexandrina»; i trofei portati in Campidoglio nel 1590
     luogo(B,152.14,-30.42,152.14,-30.42,.052,1.5,function(B){
-      B.scatola(2.4,.5,3.4,0,0,0,P.mattone).scatola(1.2,1.5,1.5,0,.5,0,P.mattone).vano(-.61,.5,0,0,1,.7,1.1);
-      [-.95,.95].forEach(function(z){ B.scatola(.3,.9,.5,0,.5,z,P.mattone).scatola(.22,.35,.3,0,1.4,z,P.statua); });   // i due trofei, ai lati
+      B.scatola(2.4,.5,3.4,0,0,0,P.mattone).scatola(1.2,1.5,1.5,0,.5,0,P.mattone);
+      /* 22 dicembre 2026 (giorno delle rovine; fascicolo src/testi/dossier/monumenti-vicino.md, §1: it.wikipedia «Ninfeo di Alessandro» e Turismo Roma, la decorazione ricostruita dalle monete del 226).
+         Prima due scatole impilate con un grande vano e due trofei a scatola ai piedi. Ora, sulla stessa massa (25 m alla base, circa 20 d'altezza: la fonte), i tre livelli: in basso la grande nicchia con la statua
+         dell'Oceano; al secondo, nicchie alternate rettangolari e ad arco (sopra il secondo bacino); al terzo (l'acqua entrava a 9,85 m dal suolo) la grande nicchia centrale fra due archi aperti, e nei due archi i
+         trofei; sull'attico la quadriga al centro e due statue ai lati. Dove stanno le nicchie e quanto sono larghe (il fascicolo non dà misure, il rilievo di Tedeschi Grisanti non è letto) e la forma dei trofei
+         e della quadriga sono SCHEMA; il rivestimento di marmo, di cui restano i fori delle grappe, è già tolto nell'800 (la scheda lo dice). */
+      B.vano(-1.21,0,0,0,1,.5,.36).scatola(.1,.22,.1,-1.15,0,0,P.statua);
+      [[-.57,0],[-.19,1],[.19,0],[.57,1]].forEach(function(q){ B.vano(-.61,.56,q[0],0,1,.14,.3,q[1]); });
+      B.vano(-.61,.99,0,0,1,.4,.78);
+      [-.42,.42].forEach(function(z){ B.vano(-.61,.99,z,0,1,.2,.56); B.scatola(.02,.3,.02,-.615,.99,z,P.statua).scatola(.035,.13,.09,-.62,1.1,z,P.statua).scatola(.045,.05,.05,-.62,1.24,z,P.statua).scatola(.012,.1,.045,-.622,1,z-.07,P.statua).scatola(.012,.1,.045,-.622,1,z+.07,P.statua); });
+      B.scatola(.14,.1,.1,-.4,2,0,P.statua); [-.075,-.025,.025,.075].forEach(function(z){ B.scatola(.05,.08,.03,-.5,2,z,P.statua); }); [-.3,.3].forEach(function(z){ B.scatola(.05,.24,.05,-.4,2,z,P.statua); });
       /* 4 dicembre 2026, la vasca davanti alla nicchia: Platner e Ashby, Nymphaeum (1): «In front, was a curved basin into which the water flowed from the building behind».
          Qui l'orlo di una vasca a semicerchio, di 5 m di raggio, sul piano davanti alla nicchia; raggio, altezza, materiale e che stesse sul piano e non a terra sono uno schema.
          L'acqua sta in «le mostre degli acquedotti», più sotto. L'orlo affonda di un centimetro nel piano: nessuna faccia alla stessa quota. */
@@ -8755,7 +8759,7 @@ var CURA={insulaaracoeli:.35, laterano:0, santamarianova:0, santadriano:0, curia
    come gli altri (erba sui gradoni e sulle cornici, muschio e umido sulla rotonda, intonaco caduto a chiazze; dal 609 ripulito per gradi, con una parte dei segni che resta: si veda RIUSO), ma niente crolli
    e niente tegole cadute (uCoppi a zero: le tegole di bronzo ci sono fino al 663, quando le toglie Costante II; la scheda: «nel 609 il papa riceve un edificio intero»).
    Prima nel 500 e nel 600 la calotta mostrava buchi dove mancavano le tegole: un crollo che le fonti non dicono. */
-var MISURA_V={pantheon:.9, foroboario:.45, metasudans:.5, esquilino:.7, colosseo:.3, circo:.6, insulaaracoeli:.15, calderari:.35},MISURA_I={pantheon:.9, foroboario:.4, metasudans:.6, esquilino:.6, colosseo:.25, marcello:.35};      // colosseo e Marcello (27 novembre 2026): facciate di travertino pieno, senza intonaco da far cadere; il poco che cade è dei muri di mattoni interni
+var MISURA_V={pantheon:.9, foroboario:.45, metasudans:.5, esquilino:.7, colosseo:.3, circo:.6, insulaaracoeli:.15, calderari:.35},MISURA_I={minervamedica:2, pantheon:.9, foroboario:.4, metasudans:.6, esquilino:.6, colosseo:.25, marcello:.35};      // colosseo e Marcello (27 novembre 2026): facciate di travertino pieno, senza intonaco da far cadere; il poco che cade è dei muri di mattoni interni
 /* VERDE_OVUNQUE (27 novembre 2026; l'utente: «La Roma dell'800 deve sembrare al visitatore una città magnifica in rovine… anche le macerie, tipo con le edere ed altre piante sopra»).
    Fino a oggi il verde (v), l'intonaco caduto (i) e i cespugli e l'edera dei ruderi venivano solo dallo stato «abbandonato»: il Colosseo, i Fori, il Circo, lo stadio di Domiziano,
    i monumenti «chiusi» o usati come cava restavano puliti per secoli, come pietra appena tagliata. Ora contano gli anni da quando il monumento è uscito dall'uso, qualunque sia lo
@@ -8764,7 +8768,7 @@ var MISURA_V={pantheon:.9, foroboario:.45, metasudans:.5, esquilino:.7, colosseo
 /* TENUTA (27 novembre 2026): quota dei crolli (r) che un monumento prende davvero. Regola: ciò che resta in piedi oggi nell'800 c'era; dove il taglio uniforme di rmCrollo
    abbassava una parte che oggi è in piedi, qui si toglie. Colosseo: l'anello esterno a nord è ancora intero fino all'attico (Platner e Ashby, Amphitheatrum Flavium); la
    cava del VI-IX secolo resta sul solo fronte sud (uSud, più sotto). Prima il modello lo abbassava tutto attorno di un quarto. */
-var TENUTA={colosseo:0, calderari:0, porticofilippo:0, muroolitorio:0, vicoiugario:0, insulaaracoeli:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollopalatino:.3};      // i palazzi del Palatino e Apollo (7 dicembre 2026): la rovina è disegnata nella geometria (ROVINA_PAL, creste a gradini; la corte di Apollo dal 600): il taglio dello shader tutto attorno faceva denti triangolari su ogni cresta, e qui resta a un terzo-metà
+var TENUTA={balbo:.8, colosseo:0, calderari:0, porticofilippo:0, muroolitorio:0, vicoiugario:0, insulaaracoeli:0, domusaugustana:.35, domusflavia:.4, tiberiana:.5, apollopalatino:.3};      // i palazzi del Palatino e Apollo (7 dicembre 2026): la rovina è disegnata nella geometria (ROVINA_PAL, creste a gradini; la corte di Apollo dal 600): il taglio dello shader tutto attorno faceva denti triangolari su ogni cresta, e qui resta a un terzo-metà
 /* TETTO (giro 4c, 7 dicembre 2026): la regola unica dei tetti degli edifici lasciati. Nessuna fonte letta dice quando caddero i tetti di un edificio antico abbandonato; le
    fonti lette sul legno dei tetti (Liber Pontificalis, vite di Adriano I e di Leone III: frasi in src/testi/vita-roma-fonti.md, «I tetti degli edifici lasciati») parlano di
    chiese curate e dicono che anche lì, dopo secoli, le travi «vetustas ad modicumque ruituras» andavano cambiate. Scelta del modello, detta nel piede e nelle schede: un tetto
@@ -8939,7 +8943,7 @@ var modStato=function(anno){
   for(;j<M.length;j++){ statoUno(M[j],anno);
     if(RM.aPezzi && (j&7)===7 && j<M.length-1 && performance.now()>RM.scadenza){ modStato.j=j+1; return false; } }
   modStato.anno=null; };
-var TOCCO_M=(navigator.maxTouchPoints>0)||!!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+var TOCCO_M=!!RM.tocco;
 RM.moduli.push(modStato);
 function statoUno(o,anno){
   {
@@ -8998,14 +9002,14 @@ function statoUno(o,anno){
   function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
   function semeDi(id){ var h=2166136261, k; for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619)>>>0; } return 1+h%2147483645; }      // ogni monumento il suo seme (27 novembre 2026): prima un solo filo di numeri per tutti, e aggiungere un monumento spostava il verde di tutti gli altri
   ruderi.forEach(function(o){ seme=semeDi(o.id);
-    var g=o.geoVerde||o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], at=0, am=0, ac=0, ab=0, i;      // geoVerde: la basilica di Massenzio mette il verde solo dove c'è anche con lo spaccato aperto (29 novembre 2026: sulla volta tolta restava sospeso nella navata)
+    var g=o.geoVerde||o.g.geometry, P0=g.attributes.position.array, T=g.attributes.tipo, alti=[], muri=[], corti=[], bassi=[], strette=[], at=0, am=0, ac=0, ab=0, as=0, i;      // geoVerde: la basilica di Massenzio mette il verde solo dove c'è anche con lo spaccato aperto (29 novembre 2026: sulla volta tolta restava sospeso nella navata)
     for(i=0;i<P0.length;i+=9){
       var tp=T?Math.round(T.array[i/3])%10%5:0; if(tp!==0&&tp!==3) continue;                                // murature e prati dei cortili: niente coppi, chiome
       if(tp===3){ var qy=(P0[i+1]+P0[i+4]+P0[i+7])/3, qa=Math.abs((P0[i+3]-P0[i])*(P0[i+8]-P0[i+2])-(P0[i+5]-P0[i+2])*(P0[i+6]-P0[i])); if(qa>1e-6&&qy<o.alto*.12){ ac+=qa; corti.push([ac,i]); } continue; }      // cortili e giardini dentro il recinto (25 novembre 2026)
       var ax=P0[i],ay=P0[i+1],az=P0[i+2],bx=P0[i+3],by=P0[i+4],bz=P0[i+5],cx=P0[i+6],cy=P0[i+7],cz=P0[i+8];
       var ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az, nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, a2=Math.hypot(nx,ny,nz); if(a2<1e-6) continue;
       var my=(ay+by+cy)/3;
-      if(Math.abs(ny)/a2>.5 && my>o.alto*.12){ at+=a2; alti.push([at,i]); }                                  // piani in alto (le due facce della lastra: la normale può guardare giù)
+      if(Math.abs(ny)/a2>.5 && my>o.alto*.12){ at+=a2; alti.push([at,i]); var Lx=Math.max(Math.hypot(ux,uy,uz),Math.hypot(cx-bx,cy-by,cz-bz),Math.hypot(vx,vy,vz)); if(a2/Lx<.25 && Lx>.08){ as+=Lx; strette.push([as,i]); } }                                  // piani in alto (le due facce della lastra: la normale può guardare giù); strette: le cime dei muri e le cornici (lato corto sotto 2,5 m), a peso di lunghezza (22 dicembre 2026)
       else if(ny/a2>.8 && my<=o.alto*.12 && ALBERI[o.id]){ ab+=a2; bassi.push([ab,i]); }                     // piani bassi rivolti in su (arene, piste, pavimenti delle aule): qui crescono gli alberi
       else if(Math.abs(ny)/a2<.25 && Math.max(ay,by,cy)>o.alto*.3){ am+=a2; muri.push([am,i,nx/a2,nz/a2]); }  // pareti abbastanza alte per un rampicante
     }
@@ -9018,6 +9022,15 @@ function statoUno(o,anno){
     var lib=o.verdeLibero;      // passo 2.10 (terme di Diocleziano): dove la voce lo dice, un posto coperto da un tetto o da una volta si scarta e se ne pesca un altro (fino a trenta volte, poi niente); senza, la sequenza dei numeri a caso è quella di prima
     function prendi(l,tot,r){ var p=punto(pesca(l,tot)[1]), t; if(lib){ for(t=0;t<30&&!lib(p,r);t++) p=punto(pesca(l,tot)[1]); if(t>=30) return null; } return p; }
     if(alti.length) for(k=0;k<n;k++){ var p=prendi(alti,at,0); if(p){ var eN={o:o, p:mondo(p), l:[p[0],p[2]], y:p[1], soglia:rnd(), sc:(.7+rnd()*1.2)*kS, ry:rnd()*6.28, q:rnd()}; if(!numerato()) cespi.push(eN); } }
+    /* Cime dei muri (22 dicembre 2026, giorno delle rovine; veduta di Sadeler: arbusti quasi continui in cima ai muri abbandonati e sulle cornici). I cespugli sopra sono pescati a peso d'area e
+       finiscono sulle terrazze; qui una seconda pesca, a peso di lunghezza, sulle sole facce alte e strette: ciuffi piccoli (0,4-1,5 m), a gruppi di uno-tre, non equidistanti. Seme proprio:
+       gli altri cespugli e gli alberi restano dove sono. Quanti e come, nessuna fonte lo dice: è una resa. */
+    if(strette.length){ var sv=seme; seme=semeDi(o.id+'/cime'); var ng=Math.round(n*.25), gi, kt, nm;
+      for(gi=0;gi<ng;gi++){ var tr=pesca(strette,as), r1=rnd(), r2=rnd(); if(r1+r2>1){ r1=1-r1; r2=1-r2; } nm=1+Math.floor(rnd()*rnd()*3.99); iP=tr[1];
+        for(kt=0;kt<nm;kt++){ var q1=r1, q2=r2; if(kt>0){ q1=r1+(rnd()-.5)*.5; q2=r2+(rnd()-.5)*.5; if(q1<0||q2<0||q1+q2>1){ q1=r1; q2=r2; } } var j2=tr[1];
+          var pc=[P0[j2]+(P0[j2+3]-P0[j2])*q1+(P0[j2+6]-P0[j2])*q2, P0[j2+1]+(P0[j2+4]-P0[j2+1])*q1+(P0[j2+7]-P0[j2+1])*q2, P0[j2+2]+(P0[j2+5]-P0[j2+2])*q1+(P0[j2+8]-P0[j2+2])*q2], so=rnd(), sc2=.08+rnd()*.22, ry2=rnd()*6.28, qq=rnd();
+          if(lib&&!lib(pc,.1)) continue; if(!numerato()) cespi.push({o:o, p:mondo(pc), l:[pc[0],pc[2]], y:pc[1], soglia:so, sc:sc2, ry:ry2, q:qq}); } }
+      seme=sv; }
     if(corti.length) for(k=0;k<Math.round(n*.3);k++){ var pc=prendi(corti,ac,.15); if(pc) cespi.push({o:o, p:mondo(pc), l:[pc[0],pc[2]], y:pc[1], soglia:rnd(), sc:1+rnd()*1.4, ry:rnd()*6.28, q:rnd()}); }      // nei cortili gli arbusti si fanno più grandi
     /* edera (27 novembre 2026): metà scende dalle creste dei muri, lunga, metà sale dal piede, più larga; più spessa sui muri che guardano a nord, dove il sole non asciuga
        (la normale del muro nel mondo: z va a sud). Prima le macchie stavano a quota a caso, tutte uguali. Le proporzioni sono una resa. */
@@ -9074,9 +9087,9 @@ function statoUno(o,anno){
     ciuffoCella(1,1,Math.round(3300*S/512),H*.04,H*.019,0,[['#2a371a','#323f1e','#3b4a22'],['#475629','#566530','#63703a'],['#7a7d44','#8a8a4c','#6f7a3c']],true);      // 3: rovo, foglie piccole e secche
     ritaglia(0,1,function(){ var x0=0, y0=H, k, n=Math.round(3400*S/512), t, px, py, a, cl, P=['#29321f','#313c25','#39452b','#434f32','#4e5a39'];      // 2: edera, foglie larghe a scandole che puntano in giù
       function lim(u){ return .6+.14*Math.sin(u*17+1)+.09*Math.sin(u*41+2)+.06*Math.sin(u*97); }
-      for(k=0;k<n;k++){ px=r()*H; py=y0+r()*H; t=(py-y0)/H; if(px<H*.04||px>H*.96) continue; if(t>lim(px/H)+.04*(r()-.5)) continue;
+      for(k=0;k<n;k++){ px=r()*H; py=y0+r()*H; t=(py-y0)/H; var uu=px/H, mL=.05+.09*(.5+.5*Math.sin(t*19+1.3))+.05*Math.sin(t*53+.4), mR=.05+.09*(.5+.5*Math.sin(t*23+4.1))+.05*Math.sin(t*61+2.2); if(uu<mL||uu>1-mR) continue; if(uu<mL+.1 && r()>(uu-mL)/.1) continue; if(uu>1-mR-.1 && r()>(1-mR-uu)/.1) continue; if(t>lim(px/H)+.04*(r()-.5)) continue;
         if(t<.35 && r()<.0) continue; a=1.5708+(r()-.5)*1.3; cl=P[Math.min(4,Math.floor(r()*r()*5*(t<.3?.8:1.1)))]; if(k>n*.7) cl=P[3+((r()*2)|0)]; foglia(px,py,H*.034*(.8+.4*r()),H*.027*(.8+.4*r()),a,cl); }
-      for(k=0;k<60;k++){ px=r()*H; py=y0+r()*H*.3; foglia(px,py,H*.05,H*.038,1.5708+(r()-.5),P[0]); } });      // il piede di sopra tutto coperto
+      for(k=0;k<60;k++){ px=H*(.12+.76*r()); py=y0+r()*H*.3; foglia(px,py,H*.05,H*.038,1.5708+(r()-.5),P[0]); } });      // il piede di sopra tutto coperto
     gc.fillStyle='#ffffff'; gc.fillRect(0,0,6,6); gm.fillStyle='#fff'; gm.fillRect(0,0,6,6);      // un tassello opaco: i tronchi
     var dc=gc.getImageData(0,0,S,S).data, dm=gm.getImageData(0,0,S,S).data, px8=new Uint8Array(S*S*4);
     for(i=0;i<S*S;i++){ px8[i*4]=dc[i*4]; px8[i*4+1]=dc[i*4+1]; px8[i*4+2]=dc[i*4+2]; px8[i*4+3]=dm[i*4]; }
@@ -9543,5 +9556,10 @@ RM.frame.push(function(){
 (function(){
   var y=FIL_YP, c=Math.cos(-.488), s=Math.sin(-.488);
   if(y!=null) [[-1.4,-3.1],[-1.4,-1.6],[-1.4,0],[-1.4,1.5],[-1.4,2.9],[1.5,-3.1],[1.5,-1.6],[1.5,0],[1.5,1.5],[1.5,2.9]].forEach(function(p,i){ PIANTE_HORTI.push({k:7,x:FIL_X+p[0]*c+p[1]*s,z:FIL_Z-p[0]*s+p[1]*c,sp:i%2?6:3,s:.5+.12*semePal(i*1.7,4.9),y:y+.085,cresce:400}); });      // due filari, lecci e olmi: specie e posti sono schema
+})();
+/* I cipressi del Mausoleo di Augusto (22 dicembre 2026): prima fusi lisci dentro la maglia del monumento, ora alberi della città come quelli della Domus Tiberiana, sul prato della prima
+   terrazza (1,35 sopra il piede). In coda alla lista k 7, perché gli alberi di prima restino come erano. Specie, numero, posto e misura: schema, detto in scheda; lasciati dal 500 crescono */
+(function(){ var o=M.filter(function(q){ return q.id==='augusto'; })[0], y0=o&&o.g?o.g.position.y:null; if(y0==null) return;
+  for(var i=0;i<18;i++){ var a=i*.349+.06*Math.sin(i*2.3), r=3.45+.1*Math.sin(i*1.7); PIANTE_HORTI.push({k:7,x:-74+r*Math.cos(a),z:-151+r*Math.sin(a),sp:0,s:.5+.12*semePal(i*1.7,6.1),y:y0+1.245+.375*(4-r),cresce:500}); }
 })();
 })();

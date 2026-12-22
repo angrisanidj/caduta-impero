@@ -1830,9 +1830,72 @@ RM.frame.push(function(dt){
 /* 28 novembre 2026, notte (l'utente: «rendere più fluido tutto dal cell»): sui dispositivi al tocco i passanti e il fumo si muovono a fotogrammi alterni, ognuno trenta volte
    al secondo, i passanti col tempo di due fotogrammi: sul banco da telefono erano da 3 a 5 millesimi a fotogramma a 4x, il lavoro più grosso dei RM.frame. Un passo di
    trenta al secondo è di 5 cm per chi cammina e di meno per il fumo, che sale lento. Le barche restano a ogni fotogramma (da vicino si vedrebbero a scatti). */
-var ALTERNA_V=(navigator.maxTouchPoints>0)||!!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches), pariV=false, dtGente=0;
+var ALTERNA_V=!!RM.tocco, pariV=false, dtGente=0;
 /* per le prove: ?notte=1 accende la notte all'avvio (le catture senza finestra non possono premere «Notte») */
 if(/[?&]notte=1/.test(location.search)) setTimeout(function(){ var b=document.getElementById('btnNotte'); if(b && b.getAttribute('aria-pressed')!=='true') b.click(); else if(RM.applicaLuce) RM.applicaLuce(1); },1500);      // 27 novembre 2026: come il bottone, così la regia rifà anche i moduli (finestre accese di js/citta.js); prima si cambiava solo la luce
+/* L'erba vera, da terra (22 dicembre 2026; l'utente: la città tarda deve sembrare «come doveva apparire ad una persona di quell'epoca»). Attorno a chi guarda da meno di 35 m d'altezza il suolo ha
+   ciuffi d'erba a fili: una griglia di 14 x 14 quadri da 14 m che segue la camera, fino a 170 ciuffi per quadro, 9 fili per ciuffo (un triangolo l'uno), un solo disegno e un programma in più.
+   Crescono dove lo dice il suolo: campagna, prati degli horti, città lasciata (stessa regola del colore, uErba e stato delle case), mai sulle vie, nelle case, nei monumenti in uso. Più fitti lungo
+   le vie abbandonate. Specie, altezze (10-80 cm) e densità sono schema. Solo al PC, da «media» a «massima»; ?erba=no li spegne. I quadri nuovi si riempiono a pezzi, al più un millesimo e mezzo a fotogramma.
+   Si disegnano solo i quadri inquadrati, compattati in testa alla lista, e lontano restano solo i ciuffi col seme più alto (si abbassano piano, senza scatti); sopra i 35 m d'altezza niente. */
+(function(){
+  if(!RM.VESTE || RM.telDef || RM.piccolo || /[?&]erba=no/.test(location.search) || !RM.suoloUrbe) return;
+  var LQ=1.4, NQ=14, TQ=170, FILI_E=9, NI=NQ*NQ*TQ, R1=NQ*LQ/2-LQ*.6, pv=[], ix=[], i, j;
+  for(i=0;i<FILI_E;i++){ pv.push(-1,0,i, 1,0,i, 0,1,i); }
+  var geo=new THREE.InstancedBufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pv),3)); geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(pv.length),3));
+  var aP=new THREE.InstancedBufferAttribute(new Float32Array(NI*4),4), aQ=new THREE.InstancedBufferAttribute(new Float32Array(NI*2),2); aP.setUsage(THREE.DynamicDrawUsage); aQ.setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aP',aP); geo.setAttribute('aQ',aQ); geo.instanceCount=NI;
+  geo.instanceCount=0;
+  var TP=new Float32Array(NI*4), TQU=new Float32Array(NI*2), quanti=new Uint16Array(NQ*NQ), yMed=new Float32Array(NQ*NQ), ultimi=new Uint16Array(NQ*NQ), tronco=new THREE.Frustum(), PM=new THREE.Matrix4(), palla=new THREE.Sphere(new THREE.Vector3(),LQ*.95), idx=[];      // i ciuffi di ogni quadro in memoria, in fila dal seme più alto
+  function rado(d){ return 1-.72*RM.sfuma(2.2,7,d); }      // la parte dei ciuffi che resta alla distanza d: la stessa curva nello shader
+  var U={uCe:{value:new THREE.Vector3()}, uR1:{value:R1}, uPx:{value:.001}, uT:RM.tempoFiume, uSec:RM.tardoU, uAlta:{value:1}};
+  var mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,side:THREE.DoubleSide}), A=String.fromCharCode(10);
+  mat.onBeforeCompile=function(sh){ for(var k in U) sh.uniforms[k]=U[k];
+    sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute vec4 aP; attribute vec2 aQ; uniform vec3 uCe; uniform float uR1; uniform float uPx; uniform float uT; uniform float uSec; uniform float uAlta; varying vec3 vTE;'].join(A))
+      .replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.0,1.0,0.0);')
+      .replace('#include <begin_vertex>',['float dE=length(aP.xz-uCe.xz); float dV=length(aP.xz-cameraPosition.xz); float raE=1.0-0.72*smoothstep(2.2,7.0,dV); float kE=(1.0-smoothstep(uR1*0.62,uR1,dE))*uAlta*smoothstep(0.0,0.1,aP.w-(1.0-raE)*1.1+0.1);',
+        'float s1=fract(aP.w*17.31+position.z*0.618); float s2=fract(aP.w*91.7+position.z*0.3819); float aE=position.z*2.399+aP.w*6.283;',
+        'float hE=aQ.x*(0.45+0.75*s1)*kE; float rE=0.012+aQ.x*(0.2+0.7*s2); vec2 dirE=vec2(cos(aE),sin(aE));',
+        'vec3 baseE=vec3(aP.x+dirE.x*rE*0.6,aP.y-0.004,aP.z+dirE.y*rE*0.6);',
+        'float dC=distance(cameraPosition,baseE); float wE=max(0.0013+0.0012*s2,dC*uPx*0.62)*step(0.001,kE); vec3 latE=normalize(cross(cameraPosition-baseE,vec3(0.0,1.0,0.0)));',
+        'float veE=(sin(uT*1.7+aP.x*1.3+aP.z*0.9)+0.5*sin(uT*3.1+aP.x*3.0+s1*6.0))*0.05;',
+        'vec3 transformed=baseE+latE*(position.x*wE)+position.y*vec3(dirE.x*hE*(0.25+0.65*s2)+veE*hE,hE,dirE.y*hE*(0.25+0.65*s2)+veE*hE*0.6);',
+        'float secE=clamp(aQ.y+0.35*(s1-0.5),0.0,1.0); vec3 puE=mix(vec3(0.098,0.135,0.04),vec3(0.34,0.29,0.135),secE*secE*(3.0-2.0*secE)); vTE=mix(vec3(0.07,0.07,0.032),puE*(0.8+0.45*s2),0.2+0.8*position.y);'].join(A));
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+A+'varying vec3 vTE;').replace('#include <color_fragment>','diffuseColor.rgb=vTE;')
+      .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal); vec3 geometryNormal=normal;'); };      // la normale è quella del suolo: l'erba prende la luce del prato, non fili chiari e scuri a caso
+  var erba=new THREE.Mesh(geo,mat); erba.frustumCulled=false; erba.castShadow=false; erba.receiveShadow=true; erba.userData.gruppo='erba'; erba.name='erba'; erba.visible=false; erba.renderOrder=.7; RM.scene.add(erba); RM.erbaVera=erba;
+  var cella=new Int32Array(NQ*NQ*2).fill(1e6), fatta=new Uint8Array(NQ*NQ), coda=[], annoE=-1, cI=1e6, cJ=1e6, ZU=[], DIR=new THREE.Vector3();
+  function caso(a,b,n){ var h=Math.imul(a*374761393+b*668265263+n*1274126177|0,1103515245); h=Math.imul(h^(h>>>13),1597334677); return ((h^(h>>>16))>>>0)/4294967296; }      // numeri dal posto: niente sequenza che sposti case o gente
+  function stato(x,z){ var T=RM.statoVie.tex.value.image, B=RM.statoVie.box.value, u=Math.max(0,Math.min(T.width-1,Math.floor((x-B.x)*B.z*T.width))), v=Math.max(0,Math.min(T.height-1,Math.floor((z-B.y)*B.w*T.height))), o=(v*T.width+u)*4; return [T.data[o]/255,T.data[o+3]/255]; }
+  function quanta(x,z){      // da 0 a 1: la stessa regola del colore del suolo (js/base.js, color_fragment)
+    var u=RM.suoloUrbe(x,z), ur=u[0], n=u[1], s=stato(x,z), sm=RM.sfuma, t=RM.tardoU.value, cit=sm(.32-.14*t,.85-.15*t,s[1])*(1-sm(.3,.8,s[0]))*ur*(1-.8*t), g=ur*sm(.1,.5,RM.erba.value-n*.95)*(1-cit), ho=0, k, H=RM.HORTI;
+    for(k=0;k<H.length;k++) ho=Math.max(ho,1-sm(H[k][2]*.7,H[k][2]*1.1,Math.hypot(x-H[k][0],z-H[k][1])));
+    return Math.max(g,(1-sm(0,.3,ur))*.75,ho*.8,.05*(1-cit)); }
+  function riempi(q){ var ci=cella[q*2], cj=cella[q*2+1], x0=ci*LQ, z0=cj*LQ, xm=x0+LQ/2, zm=z0+LQ/2, g=quanta(xm,zm), dv=RM.distStrade(xm,zm), vZ=ZU.filter(function(z){ return RM.dZona(z,xm,zm)<z.r+LQ; }), n, o=q*TQ, x, z, h, d, v;
+    if(RM.distFiume(xm,zm)<4.5) g=0;
+    var c0=0, ys=0; idx.length=0; if(g>0) for(n=0;n<TQ;n++) idx.push([caso(ci,cj,n*4+3),n]); idx.sort(function(a,b){ return b[0]-a[0]; });
+    for(var m=0;m<idx.length;m++){ n=idx[m][1]; var p=(o+c0)*4;
+      x=x0+caso(ci,cj,n*4)*LQ; z=z0+caso(ci,cj,n*4+1)*LQ; h=caso(ci,cj,n*4+2); v=caso(ci,cj,n*4+3); d=dv>LQ+.9?9:RM.distStrade(x,z);
+      var mac=RM.rumore(x/2.3,z/2.3), folto=g*Math.max(.28,Math.min(1,(mac-.2)*2.2)); if(d<.1+.12*v || h>folto) continue;      // a macchie, non a tappeto
+      var k, no=suIsolato(x,z); for(k=0;k<vZ.length&&!no;k++) if(RM.dZona(vZ[k],x,z)<vZ[k].r+.05) no=true; if(no) continue;
+      TP[p]=x; ys+=TP[p+1]=RM.hSuolo(x,z); TP[p+2]=z; TP[p+3]=v;
+      TQU[(o+c0)*2]=(.02+.03*v*v+(caso(cj,ci,n)>.95?.035:0))*(.45+1.1*mac)*(d<.45?.6:1); TQU[(o+c0)*2+1]=Math.max(0,Math.min(1,.38+1.3*(RM.rumore(x/3.7+31,z/3.7)-.5)+.4*(caso(cj,ci,n+99)-.5)+.1*RM.tardoU.value)); c0++; }
+    quanti[q]=c0; yMed[q]=c0?ys/c0:0;
+    fatta[q]=1; }
+  RM.moduli.push(function(a){ if(Math.abs(a-annoE)<.5) return; annoE=a; ZU=(RM.zone||[]).filter(function(q){ return q.mon && q.mon.indexOf('horti')!==0 && RM.statoMonumento && /uso|chiuso/.test(RM.statoMonumento(q.mon,a).s0||''); }); fatta.fill(0); cI=1e6; });
+  function giro(tutto){ var C=RM.camera.position, T=RM.controlli.target, on=RM.q>=1 && RM.q<=3 && !RM.leggero && RM.vesteU.value>.5, y=on?C.y-RM.hSuolo(C.x,C.z):99, i, j, q, t0;
+    if(y>3.5){ erba.visible=false; return; } U.uAlta.value=1-RM.sfuma(2.4,3.5,y);
+    DIR.set(T.x-C.x,0,T.z-C.z); var l=DIR.length()||1, av=Math.min(l,7)/l, cx=C.x+DIR.x*av, cz=C.z+DIR.z*av; U.uCe.value.set(cx,0,cz); U.uPx.value=2*Math.tan(RM.camera.fov*Math.PI/360)/RM.altoDisegno();
+    var ni=Math.floor(cx/LQ), nj=Math.floor(cz/LQ);
+    if(ni!==cI || nj!==cJ){ cI=ni; cJ=nj; coda.length=0; for(i=-NQ/2;i<NQ/2;i++) for(j=-NQ/2;j<NQ/2;j++){ var a=ni+i, b=nj+j; q=((a%NQ+NQ)%NQ)*NQ+((b%NQ+NQ)%NQ); if(cella[q*2]!==a || cella[q*2+1]!==b){ cella[q*2]=a; cella[q*2+1]=b; fatta[q]=0; } if(!fatta[q]) coda.push([i*i+j*j,q]); } coda.sort(function(p,r){ return r[0]-p[0]; }); }
+    var nuovi=false; if(coda.length){ nuovi=true; t0=performance.now(); do{ riempi(coda.pop()[1]); }while(coda.length && (tutto || performance.now()-t0<1.5)); }
+    var K=RM.camera, tot=0, cam=false; K.updateMatrixWorld(); PM.multiplyMatrices(K.projectionMatrix,K.matrixWorldInverse); tronco.setFromProjectionMatrix(PM);
+    for(q=0;q<NQ*NQ;q++){ var nq=0; if(quanti[q]&&fatta[q]){ palla.center.set((cella[q*2]+.5)*LQ,yMed[q],(cella[q*2+1]+.5)*LQ); if(tronco.intersectsSphere(palla)) nq=Math.min(quanti[q],Math.ceil(quanti[q]*Math.min(1,rado(Math.max(0,Math.hypot(palla.center.x-C.x,palla.center.z-C.z)-LQ*.75))*1.12+.06))); } if(nq>ultimi[q] || (nq===0)!==(ultimi[q]===0) || nq<ultimi[q]*.8){ ultimi[q]=nq; cam=true; } }
+    if(cam||nuovi){ for(q=0;q<NQ*NQ;q++) if(ultimi[q]){ var n9=Math.min(ultimi[q],quanti[q]), o9=q*TQ; aP.array.set(TP.subarray(o9*4,(o9+n9)*4),tot*4); aQ.array.set(TQU.subarray(o9*2,(o9+n9)*2),tot*2); tot+=n9; }
+      geo.instanceCount=tot; aP.updateRange.count=tot*4; aQ.updateRange.count=tot*2; aP.needsUpdate=true; aQ.needsUpdate=true; }
+    erba.visible=geo.instanceCount>0; }
+  RM.frame.push(function(){ giro(false); }); RM.erbaSubito=function(){ cI=1e6; giro(true); return coda.length; };      // per le prove
+})();
 RM.vitaProve={luoghi:LUOGHI, ronde:RONDE, lumiRonde:lumiR, aloneRonde:aloneR, attrezziRonde:attrR, vie:vie,libero:liberoQui, suIsolato:suIsolato, ostacoli:ostacoli, occupato:occupato, carri:mCarri, muli:mMuli, lettighe:mLett, banchi:function(){ return mBanchi; },
   metti:function(quale,x,z,dir){ var best=-1, bt=0, bd=1e9; vie.forEach(function(v,k){ for(var i=0;i<v.p.length-1;i++){ var a=v.p[i], b=v.p[i+1], dx=b.x-a.x, dz=b.z-a.z, L2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/L2)), d=Math.hypot(a.x+dx*t-x,a.z+dz*t-z); if(d<bd){ bd=d; best=k; bt=i+t; } } });      // 4 dicembre 2026, per le catture: mette il primo carro libero (o la prima lettiga) sulla via più vicina al punto, fermo lì per un poco
     if(best<0) return null; if(quale==='lettiga'){ lV[0]=best; lC[0]=bt; lT[0]=0; lDir[0]=dir||1; lR[0]=6; lVira[0]=0; } else { var k=nCarCant; cV[k]=best; cC[k]=bt; cT[k]=0; cDir[k]=dir||1; cR[k]=8; cVira[k]=0; } return [best,bt,bd]; }};      // per le prove

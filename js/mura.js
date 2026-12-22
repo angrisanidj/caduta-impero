@@ -804,7 +804,16 @@ var acque=(function(){
   }
   var Pl=new RM.Costruttore(); [-1,1].forEach(function(s){ Pl.scatola(PW,1,1,s*(.5-PW/2),0,0,P.tufo); });
   var Ms=new RM.Costruttore().scatola(1,1,1,0,0,0,P.tufo).scatola(1,.12,1.08,0,1,0,P.travertino);      // traccia bassa coperta (tipo 'm', la Traiana): un corpo pieno e la copertina, senza archi
-  var R=new RM.Costruttore().scatola(.42,.5,.95,0,0,0,P.tufo); R.quad([-.21,.5,.47],[.21,.5,.47],[.21,.5,-.47],[-.21,.95,-.47],P.tufo).tri([-.21,.5,.47],[-.21,.95,-.47],[-.21,.5,-.47],P.tufo);   // moncone
+  /* Il moncone (22 dicembre 2026, le rovine): prima era un cuneo a punta, uguale per tutti, e una fila sembrava una fila di tende. Ora è la pila spezzata: cinque fette di muro alte in modo diverso,
+     l'avvio dell'arco rimasto attaccato da un lato e un mucchio basso di detriti al piede. La forma della rottura è schema (nessuna fonte la dà pila per pila); la larghezza è quella delle pile, 0,225 del passo. */
+  var R=new RM.Costruttore();
+  (function(){ var Z=[-.48,-.3,-.09,.1,.31,.48], Hs=[[.62,.7],[.83,.74],[.9,1],[.76,.86],[.55,.47]], B=.125, scuro=P.tufo.clone().multiplyScalar(.82);
+    function prisma(q,z0,z1,cima){ var n=q.length, k; for(k=1;k<n-1;k++){ R.tri([q[0][0],q[0][1],z1],[q[k][0],q[k][1],z1],[q[k+1][0],q[k+1][1],z1],P.tufo).tri([q[0][0],q[0][1],z0],[q[k+1][0],q[k+1][1],z0],[q[k][0],q[k][1],z0],P.tufo); }
+      for(k=0;k<n;k++){ var a=q[k], b=q[(k+1)%n]; R.quad([a[0],a[1],z1],[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],cima[k]?scuro:P.tufo); } }
+    Hs.forEach(function(h,k){ prisma([[-B,0],[B,0],[B,h[1]],[-B*.1,(h[0]+h[1])/2+(k%2?.05:-.04)],[-B,h[0]]],Z[k],Z[k+1],[0,0,1,1,0]); });
+    [[1,.2,.86],[2,.27,.95],[3,.17,.8]].forEach(function(q){ prisma([[B,.52],[B+q[1]*.35,.6],[B+q[1],.75],[B+q[1]*.8,q[2]],[B,Hs[q[0]][1]-.03]],Z[q[0]]+.006,Z[q[0]+1]-.006,[0,0,1,1,0]); });      // l'avvio dell'arco: la faccia di sotto è curva, la rottura in alto
+    var m=9, k, d=[]; for(k=0;k<m;k++){ var t=k/m*2*PI, r=.86+.28*RM.grana(k*13+5,k*7+2); d.push([.3*r*Math.cos(t),0,.62*r*Math.sin(t)]); }
+    for(k=0;k<m;k++) R.tri([.03,.13,.05],d[(k+1)%m],d[k],scuro); })();
   var mat=RM.matPietra(classe('acquedotti')), N=el.length, arcate=istanze(arcata(true),mat,N*2), spente=istanze(arcata(false),mat,N*2), pile=istanze(Pl.geometria(),mat,N), monconi=istanze(R.geometria(),mat,N), muri=istanze(Ms.geometria(),mat,N), ultimo=-1, tinta=new THREE.Color(), MATTONE=RM.col(0xe4c6b2), BIANCO=new THREE.Color(1,1,1);
   var pezzi=PEZZI.maglia(mat); pezzi.castShadow=pezzi.receiveShadow=true; RM.scene.add(pezzi); RM.matPietraAcque=mat;      // il materiale serve anche alle tombe lungo le vie (giro 3, più sotto): nessun programma nuovo
   ATTICI_CADUTI.forEach(function(o){ o.m=o.B.maglia(mat); o.m.castShadow=o.m.receiveShadow=true; RM.scene.add(o.m); });
@@ -911,7 +920,7 @@ var acque=(function(){
           d.rotation.set(PI,e.ang,0,'YXZ'); d.position.set(bx,yb,bz); d.scale.set(e.pila-.02,Math.max(.01,yb-e.y),larga*1.01); d.updateMatrix(); muri.setMatrixAt(j,d.matrix); d.rotation.set(0,e.ang,0,o0);
           d.position.set(bx+Math.cos(e.ang)*sh,e.cima-T,bz-Math.sin(e.ang)*sh); d.scale.set(Math.max(.01,g0+g1),X,larga); d.updateMatrix(); arcate.setMatrixAt(N+j,d.matrix); }
         else{ zero(muri,j); zero(arcate,N+j); } }
-      if(rotto){ d.position.set(e.x-Math.cos(e.ang)*e.len/2,e.y,e.z+Math.sin(e.ang)*e.len/2); d.scale.set(e.len,H*(.25+.6*e.rot)*(1-.45*RM.sfuma(0,220,anno-s.da)),larga); d.updateMatrix(); monconi.setMatrixAt(j,d.matrix); }
+      if(rotto){ var gM=RM.grana(Math.round(e.x*7.1)+j,Math.round(e.z*5.3)-j); d.rotation.set(0,e.ang+(gM>.5?PI:0),0); d.position.set(e.x-Math.cos(e.ang)*e.len/2,e.y,e.z+Math.sin(e.ang)*e.len/2); d.scale.set(e.len*(.9+.25*(gM*7%1)),H*(.25+.6*e.rot)*(1-.45*RM.sfuma(0,220,anno-s.da)),larga); d.updateMatrix(); monconi.setMatrixAt(j,d.matrix); }
       else zero(monconi,j);
       tinta.copy(s.toppa?MATTONE:BIANCO); arcate.setColorAt(j,tinta); arcate.setColorAt(N+j,tinta); spente.setColorAt(j,tinta); spente.setColorAt(N+j,tinta); pile.setColorAt(j,tinta); muri.setColorAt(j,tinta);
     });

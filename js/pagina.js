@@ -424,7 +424,7 @@ function vistaCitta(){ var sc=$('scene'), s=document.querySelector('.schede');
      un modulo che risponde false va richiamato (ha ancora lavoro); le case finiscono la loro scrittura a pezzi dopo (js/citta.js, lavoro).
    Il risultato all'arrivo è lo stesso della chiamata di tutti i moduli in una volta: ognuno riceve l'anno della tappa, nello stesso ordine. Sul PC, all'apertura,
    per RM_pagina.anno (infografiche, «Prima e dopo») e all'apertura della scheda «Roma» tutto resta in una volta. ?pezzi=0 spegne i pezzi (per le prove). */
-var PEZZI=((navigator.maxTouchPoints>0)||!!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) && !/[?&]pezzi=0/.test(location.search), arrivo=null;
+var PEZZI=!!RM.tocco && !/[?&]pezzi=0/.test(location.search), arrivo=null;
 if(RM.PEZZO_MS==null) RM.PEZZO_MS=6;
 function avanzaArrivo(){ var a=arrivo; if(!a) return; var scad=performance.now()+RM.PEZZO_MS;
   RM.aPezzi=true; RM.scadenza=scad;

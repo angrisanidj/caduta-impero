@@ -264,6 +264,12 @@ var contenitore=document.getElementById('scena'), renderer;
 var GL2=!!window.WebGL2RenderingContext;
 try{ renderer=new THREE.WebGLRenderer({antialias:!GL2, powerPreference:'high-performance'}); }      // 28 novembre 2026, quinto giro: la scheda grafica più veloce dove ce ne sono due (portatili); preserveDrawingBuffer resta spento (la norma di three)
 catch(e){ document.getElementById('errore').hidden=false; RM.guasto=true; if(window.RM_carica) RM_carica.cittaPronta(); return; }
+/* Il tocco (22 dicembre 2026). Fino ad allora bastava uno schermo sensibile (maxTouchPoints) per essere trattati da telefono: un portatile col vetro sensibile partiva da «telefono», senza l'erba, con la gente e
+   le geometrie leggere. Conta invece il puntatore principale: col mouse o col tappetino (preciso, e che passa sopra le cose) è un computer, anche se il vetro risponde al dito. Telefoni e tavolette
+   restano al tocco anche con mouse o penna: si riconoscono dal nome del sistema, e un «Mac» che risponde al dito è un iPad. ?tocco=si rimette la regola di prima. */
+var TOCCO_Q=(function(){ var m=function(q){ return !!(window.matchMedia && window.matchMedia(q).matches); }, dito=navigator.maxTouchPoints>0, ua=navigator.userAgent||'';
+  if(m('(pointer:coarse)')) return true; if(!dito) return false; if(/[?&]tocco=si/.test(location.search)) return true;
+  return !(m('(pointer:fine)') && m('(hover:hover)') && !/Android|iPhone|iPad|iPod|Mobile|Macintosh/i.test(ua)); })(); RM.tocco=TOCCO_Q;
 var piccolo=Math.min(window.innerWidth,window.innerHeight)<700; RM.piccolo=piccolo;
 RM.largW=window.innerWidth; window.addEventListener('resize',function(){ RM.largW=window.innerWidth; },{passive:true});      // la larghezza della finestra per chi la guarda a ogni fotogramma (28 novembre 2026): leggere window.innerWidth dopo che i nomi dei monumenti hanno scritto i loro stili obbliga il browser a rifare l'impaginazione in mezzo al fotogramma
 /* La «veste» (24 novembre 2026, fase 2; l'utente: «dobbiamo fare in modo davvero che migliori l'aspetto di Roma almeno da pc»): suolo, erba, luce, occlusione, acqua, tetti e muri.
@@ -582,13 +588,14 @@ var CAMPO_GLSL_Q=['vec2 wC=vXZ+vec2(30.0*sin(vXZ.y*0.0061+1.3)+12.0*sin((vXZ.x+v
   'float sub=floor(mix(lq.y,lq.x,sX)*nS); float hc=hashC(cC,1.0+sub+3.0*nS);',
   'float icF=floor(hc*9.0); if(length(vXZ)<1200.0 && fract(hc*53.0)<0.55){ if(icF==2.0) icF=4.0; else if(icF==5.0) icF=1.0; else if(icF==8.0) icF=7.0; }'].join(String.fromCharCode(10));
 RM.CAMPO_GLSL=CAMPO_GLSL; RM.CAMPO_GLSL_Q=CAMPO_GLSL_Q;      // per la prova dell'indice (src/prove/gcampagna/indice.js)
+RM.suoloUrbe=function(x,z){ var b=RM.distLinea(x,z,RM.MURA,true), u=RM.dentroMura(x,z)?Math.min(1,.5+b/40):Math.max(0,1-b/40)*.5; return [u,u>0?nucleo(x,z):0]; };      // quanto è città e quanto è nucleo ancora abitato, come lo legge lo shader del suolo (attributo urb); per l'erba vera di js/vita.js
 function coloreSuolo(x,z,c){
   var df=RM.distFiume(x,z), bordo=RM.distLinea(x,z,RM.MURA,true), dentro=RM.dentroMura(x,z);
   c.copy(CAMPI[campoSuolo(x,z)]);                  // campi: vedi campoSuolo
   c.lerp(PRATO,.2+.3*RM.rumore(x/60,z/60));
   var vat=1-Math.min(1,Math.max(0,(Math.hypot(x+225,z+130)-42)/22)); vat=vat*vat*(3-2*vat);      // Vaticano e Prati: niente campi a riquadri (necropoli nel 235, piana aperta nel 537); posto e misura sono schema, come nel frammento
   c.lerp(PRATO,vat*.85);
-  var urbano=dentro?Math.min(1,bordo/26):Math.max(0,1-bordo/40)*.5;          // terra battuta in città
+  var urbano=dentro?Math.min(1,.5+bordo/40):Math.max(0,1-bordo/40)*.5;          // terra battuta in città. 22 dicembre 2026 (l'utente: «negli anni precedenti la costruzione delle Mura Aureliane c'è una striscia verde»): dentro partiva da zero proprio sulla linea delle mura, e la fascia era campagna in tutti gli anni; ora è continua coi 0,5 di fuori (la stessa formula in RM.suoloUrbe)
   c.lerp(URBE,urbano*(.75+.25*RM.rumore(x/14,z/14)));
   c.lerp(RIVA,Math.max(0,1-df/20)*.8);
   c.multiplyScalar(.88+.24*RM.rumore(x/7,z/7));
@@ -604,7 +611,7 @@ var VESTE_SUOLO_A=['vec4 mcA=vec4(0.5); vec4 mcB=vec4(0.5); float hoV=0.0;',
   '  hoV=vHo;',
   '  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.15,0.22,0.07)*(0.8+0.4*mcB.r)*(0.9+0.2*mcA.b),hoV*0.8);',
   '  verdeV=mix(vec3(0.19,0.25,0.075),vec3(0.34,0.31,0.12),smoothstep(0.3,0.75,mcB.g*0.6+mcA.r*0.4)*(1.0-0.3*uTardo));',
-  LUCE2?'  { float sec=smoothstep(0.42,0.78,mcA.b*0.6+mcB.r*0.4); float oliva=smoothstep(0.45,0.8,mcA.g*0.65+mcB.b*0.35); verdeV=mix(verdeV,vec3(0.33,0.30,0.16),sec*(0.35+0.4*uTardo)); verdeV=mix(verdeV,vec3(0.13,0.16,0.07),oliva*0.5); verdeV*=0.78+0.44*mcA.r; verdeV=mix(verdeV,vec3(dot(verdeV,vec3(0.3,0.59,0.11))),0.4*uTardo); }':'',
+  LUCE2?'  { float sec=smoothstep(0.42,0.78,mcA.b*0.6+mcB.r*0.4); float oliva=smoothstep(0.45,0.8,mcA.g*0.65+mcB.b*0.35); verdeV=mix(verdeV,vec3(0.33,0.30,0.16),sec*(0.32+0.16*uTardo)); verdeV=mix(verdeV,vec3(0.13,0.16,0.07),oliva*0.5); verdeV*=0.78+0.44*mcA.r; verdeV=mix(verdeV,vec3(dot(verdeV,vec3(0.3,0.59,0.11))),0.22*uTardo); }':'',
   '}'].join(String.fromCharCode(10));
 /* Il suolo fra le case (3 dicembre 2026; l'utente: «C'è troppo "terreno" visibile»; fonti in src/testi/vita-roma-fonti.md, «I vicoli fra le case»). Dove attorno ci sono case
    abitate (la trama di RM.statoVie, riempita da js/citta.js: A quante case, R quante sono lasciate) la terra chiara della città diventa un battuto scuro e calpestato, grigio-bruno,
@@ -634,10 +641,10 @@ var VESTE_SUOLO_B=['if(uVeste>0.5){',
   LUCE2?['  { float chi=smoothstep(0.52,0.78,mcA.b*0.55+mcA.r*0.45); float scu=smoothstep(0.5,0.78,mcA.g*0.6+mcB.r*0.4); float rg=smoothstep(0.55,0.8,mcB.g*0.5+mcA.g*0.5);',      // giro della luce (22 dicembre 2026): macchie larghe (20-100 m) di polvere chiara, terra scura e terra rossiccia, dove il suolo non è verde; sostituiscono i puntini uguali da lontano
   '    vec3 tv=mix(vec3(1.0),vec3(1.3,1.22,1.05),chi*0.95); tv=mix(tv,vec3(0.66,0.62,0.56),scu*0.8*(1.0-chi)); tv*=mix(1.0,1.3,smoothstep(0.08,0.3,citV)*(1.0-smoothstep(0.45,0.8,citV))*(1.0-uTardo)); tv=mix(tv,tv*vec3(1.08,0.98,0.88),rg*0.5*(1.0-chi)); tv*=0.9+0.2*mcA.g; tv=mix(tv,vec3(dot(tv,vec3(0.3,0.59,0.11))),0.3*uTardo);',
   '    diffuseColor.rgb*=mix(vec3(1.0),tv,(1.0-ve)*(1.0-0.55*citV)); }'].join(String.fromCharCode(10)):'',
-  '  float fwV=max(fwidth(vXZ.x),fwidth(vXZ.y));',
+  '  vec2 dxV=dFdx(vXZ); vec2 dyV=dFdy(vXZ); float fwV=sqrt(abs(dxV.x*dyV.y-dxV.y*dyV.x))*1.4;',
   '  if(fwV<0.9){ float kE=1.0-smoothstep('+(LUCE2?'0.007,0.035':'0.35,0.9')+',fwV);',      // la camera non scende sotto i 160 m dal punto guardato: un pixel copre 10-30 cm, e dell'erba si leggono i cespi (da mezzo metro a tre), non i fili
   '    vec3 de=vec3(1.0); vec3 dt=vec3(1.0);',
-  '    if(ve>0.02){ de=pow(texture2D(tErba,mat2(0.8,-0.6,0.6,0.8)*vXZ/7.5+0.37).rgb,vec3(2.2))/uMediaE; float wP=1.0-smoothstep(0.22,0.4,fwV); if(wP>0.0) de*=mix(vec3(1.0),pow(texture2D(tErba,vXZ/2.4).rgb,vec3(2.2))/uMediaE,wP); }',      // il prodotto delle due scale (non la media, che spegneva il contrasto): cespi piccoli dentro chiazze più grandi; la piccola solo dove si legge
+  '    if(ve>0.02){ de=pow(texture2D(tErba,mat2(0.8,-0.6,0.6,0.8)*vXZ/7.5+0.37).rgb,vec3(2.2))/uMediaE; de=mix(de,vec3(1.0),0.85*(1.0-smoothstep(0.008,0.03,fwV))); float wP=1.0-smoothstep(0.22,0.4,fwV); if(wP>0.0) de*=mix(vec3(1.0),pow(texture2D(tErba,vXZ/2.4).rgb,vec3(2.2))/uMediaE,wP); }',      // il prodotto delle due scale (non la media, che spegneva il contrasto): cespi piccoli dentro chiazze più grandi; la piccola solo dove si legge
   '    if(ve<0.98) dt=pow(texture2D(tTerra,vXZ/2.1+0.11).rgb,vec3(2.2))/uMediaT;',
   '    diffuseColor.rgb*=mix(vec3(1.0),clamp(mix(dt,de,ve),0.35,1.8),kE*0.85); } }'].join(String.fromCharCode(10));
 /* Trame della veste del PC (solo con RM.VESTE), disegnate una volta su tela e ripetute senza giunte:
@@ -653,14 +660,18 @@ function trameVeste(){
     return {t:t, media:new THREE.Vector3(m[0]/(W*H),m[1]/(W*H),m[2]/(W*H))}; }
   function giro(g,W,H,x,y,r,f){ for(var ox=-1;ox<=1;ox++) for(var oy=-1;oy<=1;oy++){ var X=x+ox*W, Y=y+oy*H; if(X>-r&&X<W+r&&Y>-r&&Y<H+r) f(X,Y); } }      // disegna anche le copie oltre i bordi: la piastrella si ripete senza giunte
   var r=RM.casuale(1717);
-  var E=onda(256,256,function(g,W,H){ var k, x, y, a, l, c, rr;
-    g.fillStyle='#66703f'; g.fillRect(0,0,W,H);
-    for(k=0;k<70;k++){ x=r()*W; y=r()*H; rr=5+r()*14; c=r()<.55?'rgba(104,88,58,.5)':'rgba(140,134,82,.5)'; giro(g,W,H,x,y,rr*1.6,function(X,Y){ g.fillStyle=c; g.beginPath(); g.ellipse(X,Y,rr,rr*.7,0,0,6.3); g.fill(); }); }      // terra e paglia fra i cespi
-    for(k=0;k<110;k++){ x=r()*W; y=r()*H; rr=4+r()*9; giro(g,W,H,x,y,rr*1.6,function(X,Y){ g.fillStyle='rgba(44,58,26,.62)'; g.beginPath(); g.ellipse(X,Y,rr,rr*.8,0,0,6.3); g.fill(); }); }      // cespi, più scuri
-    for(k=0;k<5200;k++){ x=r()*W; y=r()*H; a=r()*6.283; l=2+r()*5; var t=r();
-      c=t<.5?[78+r()*36,98+r()*36,44+r()*18]:t<.84?[112+r()*36,124+r()*30,62+r()*20]:[158+r()*40,148+r()*30,92+r()*26];      // fili verdi, verde chiaro, secchi
-      g.strokeStyle='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+',.78)'; g.lineWidth=.7+r()*.7;
-      giro(g,W,H,x,y,l+2,function(X,Y){ g.beginPath(); g.moveTo(X,Y); g.lineTo(X+Math.cos(a)*l,Y+Math.sin(a)*l); g.stroke(); }); }
+  /* L'erba vista dall'alto (rifatta il 22 dicembre 2026). Prima 256 punti per 24 m, nove centimetri a punto: da terra era una nebbia verde. Ora 2,3 cm (4,7 sui telefoni): cespi da 20 cm a un metro fatti
+     di fili veri, piegati da una parte, terra bruna e steli secchi fra un cespo e l'altro. Il tono medio lo pareggia uMediaE. Schema. */
+  var LE=(RM.piccolo||(window.matchMedia&&matchMedia("(pointer:coarse)").matches))?512:1024, E=onda(LE,LE,function(g,W,H){ var k, j, x, y, a, l, c, rr, f=W/1024, t;
+    g.fillStyle='#6b6a42'; g.fillRect(0,0,W,H);
+    for(k=0;k<90;k++){ x=r()*W; y=r()*H; rr=(26+r()*60)*f; c=r()<.55?'104,88,58':'138,130,82'; var ro=r()*3; giro(g,W,H,x,y,rr*1.2,function(X,Y){ g.save(); g.translate(X,Y); g.rotate(ro); g.scale(1,.65); var d=g.createRadialGradient(0,0,0,0,0,rr); d.addColorStop(0,'rgba('+c+',.55)'); d.addColorStop(.6,'rgba('+c+',.3)'); d.addColorStop(1,'rgba('+c+',0)'); g.fillStyle=d; g.fillRect(-rr,-rr,2*rr,2*rr); g.restore(); }); }      // terra e paglia, con l'orlo morbido
+    for(k=0;k<9000*f*f;k++){ x=r()*W; y=r()*H; g.fillStyle=r()<.5?'rgba(64,54,36,.5)':'rgba(160,146,104,.4)'; g.fillRect(x,y,1+r()*1.6,1+r()*1.6); }
+    function filo(X,Y,a,l,c,lw){ g.strokeStyle=c; g.lineWidth=lw; g.beginPath(); g.moveTo(X,Y); g.lineTo(X+Math.cos(a)*l,Y+Math.sin(a)*l); g.stroke(); }
+    for(k=0;k<1500;k++){ x=r()*W; y=r()*H; t=r(); rr=(5+r()*r()*22)*f; var nf=Math.round(9+rr/f*1.3), sc=t<.3?1:0;      // i cespi: scuri al centro, fili piegati quasi tutti da una parte
+      giro(g,W,H,x,y,rr*1.8,function(X,Y){ var d=g.createRadialGradient(X,Y,0,X,Y,rr); d.addColorStop(0,sc?'rgba(74,64,36,.6)':'rgba(38,50,22,.68)'); d.addColorStop(1,'rgba(44,52,26,0)'); g.fillStyle=d; g.fillRect(X-rr,Y-rr,2*rr,2*rr);
+        for(j=0;j<nf;j++){ var u=(j*.7548+k*.569)%1, w1=(j*.618+k*.37)%1; a=k*2.1+(w1-.5)*2.2+(j%3===0?3.14:0); l=(4+9*u)*f+rr*.25; var px=(((j*.4142+k*.713)%1)-.5)*1.5*rr, py=(((j*.8147+k*.297)%1)-.5)*1.2*rr;
+          c=sc?[118+u*36,110+u*32,64+u*20]:[70+u*62,92+u*50,40+u*28]; filo(X+px,Y+py,a,l,'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+',.8)',Math.max(.7,(1+u*.9)*f)); } }); }
+    for(k=0;k<5200*f;k++){ x=r()*W; y=r()*H; a=r()*6.283; l=(5+r()*13)*f; t=r(); c=t<.4?[84,102,48]:t<.7?[122,130,68]:[176,162,108]; filo(x,y,a,l,'rgba('+c.join(',')+',.6)',Math.max(.6,1.1*f)); }      // fili sparsi
   });
   /* La terra battuta (rifatta il 22 dicembre 2026, notte). Prima 256 punti per 21 m, cioè otto centimetri a punto: da terra i sassi erano macchie sfocate larghe trenta centimetri. Ora 2 cm a punto
      (4 sui telefoni): ghiaia fine di 2-6 cm, pochi sassi più grossi col loro lato in ombra, terra a grana e solchi morbidi. Il tono medio lo pareggia uMediaT, quindi da lontano non cambia. Schema. */
@@ -1015,10 +1026,10 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
         '    float nA=0.5*(mS.r+mM.b); float nB=mM.g; float chz=1.0+(0.32*(nA-0.5)+0.16*(nB-0.5))*bas;',      // da 160 m: chiazze larghe di qualche metro, mezzeria battuta e più chiara, bordi sporchi (le medie restano quelle di prima)
         '    col*=chz*(1.0+0.24*cen*lq*bas); col=mix(col,vec3(0.13,0.108,0.082)*(0.8+0.5*nB),0.5*bor*bas*(0.55+0.9*nA)*(0.4+0.6*lq)); col*=mix(vec3(1.0),vec3(1.04,1.0,0.95),(nA-0.5)*bas);',
         '    col*=1.0-0.2*(1.0-smoothstep(0.0,0.012,-fC))*step(fC,0.0)*bas*bK; col=mix(col,col*1.2,cordo*bK*0.5*bas); }'].join(A)),
-      '  float pav=1.0-crep; vec3 terra=vec3(0.33,0.28,0.2)*(0.85+0.3*mM.r); vec3 erbaV=mix(vec3(0.19,0.23,0.09),vec3(0.29,0.3,0.16),mS.g)*(0.85+0.3*mM.g);',
+      '  float pav=1.0-crep; vec3 terra=vec3(0.235,0.195,0.135)*(0.8+0.4*mM.r); vec3 erbaV=mix(vec3(0.14,0.17,0.06),vec3(0.235,0.235,0.115),mS.g)*(0.85+0.3*mM.g);',
       (SP?'':['  col=mix(col,vec3(0.012,0.011,0.01)+0.035*terra,min(1.0,tb.g*1.5)*0.85*(1.0-smoothstep(0.04,0.08,dd))*pav*bas);'].join(A)),      // nei giunti terra e aghi (l'Appia fotografata)
       '  if(trv>0.5 && uTardoS>0.0){ float pxT=length(dXt)+length(dYt); float gT=(nT(p*21.0)-0.5)*0.5; if(pxT<0.014) gT+=(nT(p*67.0+3.0)-0.5)*0.5*(1.0-smoothstep(0.006,0.014,pxT)); if(pxT<0.0045) gT+=(nT(p*210.0+9.0)-0.5)*0.45*(1.0-smoothstep(0.002,0.0045,pxT)); terra*=1.0+gT; erbaV*=1.0+1.3*gT; float sasT=step(0.9,hT(floor(p*95.0)))*(1.0-smoothstep(0.0035,0.007,pxT)); terra=mix(terra,vec3(0.4,0.385,0.35),sasT*0.5); }',      // 20 dicembre 2026: la terra e l'erba fra le lastre delle piazze hanno una grana (zolle, schegge di travertino), se no da vicino erano una tinta piatta
-      '  col=mix(col,vec3(0.17,0.21,0.08)*(0.85+0.3*mM.b),smoothstep(0.08,0.4,dd)*'+(SP?'tb.g':'min(1.0,tb.g*2.2)')+'*(0.55+0.45*mM.g)*pav);',      // erba nelle fughe
+      '  col=mix(col,vec3(0.105,0.13,0.045)*(0.75+0.5*mM.b),smoothstep(0.08,0.4,dd)*'+(SP?'tb.g':'min(1.0,tb.g*2.2)')+'*(0.55+0.45*mM.g)*pav);',      // erba nelle fughe
       '  col=mix(col,col*(0.75+0.5*tb.b),smoothstep(0.15,0.5,dd)*pav);',      // pietre sconnesse: i toni si separano
       '  float manca=smoothstep(-0.05,0.05,dd*0.78-0.14-tb.b*0.68)*pav; manca=mix(manca,clamp((dd*0.78-0.14)/0.68,0.0,1.0),lunT);',      // pietre mancanti: sempre le stesse per prime
       '  col=mix(col,mix(terra,erbaV,smoothstep(0.45,0.8,mM.g)*smoothstep(0.3,0.7,dd)),manca);',
@@ -1028,22 +1039,23 @@ if(RM.VESTE) matStrada.onBeforeCompile=function(sh){ var A=String.fromCharCode(1
       '  cov=mix(cov,erbaV,smoothstep(0.5,0.95,dd)*smoothstep(0.35,0.65,mL.g+0.25*(mM.b-0.5)));',
       '  if(sepT>0.0) col=mix(col,mix(terra,erbaV,smoothstep(0.38,0.62,mM.g*0.5+nO*0.5)),sepT);',      // 20 dicembre 2026, terzo giro: le lastre sepolte verso l'orlo delle chiazze (sepT, sopra)
       '  col=mix(col,cov,cop*(1.0-0.72*trv*(1.0-cam)));',      // sul travertino la terra copre meno: il guasto si legge lastra per lastra (mancanti, erba nei giunti), non come un velo
-      '  float off=(mL.b-0.5)*0.8*smoothstep(0.5,0.9,dd); float wp=mix(1.25,(0.22+0.14*ten)*(0.7+0.6*mL.r),smoothstep(0.55,0.95,dg));',      // la via si stringe a un sentiero, che serpeggia
-      '  float fuori=smoothstep(wp-0.07-fwB,wp+0.07+fwB,abs(sx-off)+0.14*(mM.r-0.5)); fuori=min(fuori,smoothstep(0.15,0.21,abs(vInc.y)+0.04*(mM.r-0.5)))*(1.0-cam);',      // 3 dicembre 2026: il nastro di una via che entra si ferma all'orlo dell'altra; dove la via è un sentiero, il sentiero dell'una prosegue fino a quello dell'altra (vInc.y: distanza dalla mezzeria delle altre vie)
-      '  if(fuori>0.5+0.4*(mM.g-0.5)){ if(lontS<0.3||vic>0.5) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
+      '  float off=(mL.b-0.5)*0.8*smoothstep(0.5,0.9,dd); float wp=mix(1.25,(0.17+0.13*ten)*(0.7+0.6*mL.r),smoothstep(0.55,0.95,dg));',      // la via si stringe a un sentiero, che serpeggia
+      '  float orlo=smoothstep(0.35,0.8,dg); float ciu=0.0; float gra=0.5; if(orlo>0.0){ vec4 g1=textureGrad(tMacchie,p*3.1,dXt*3.1,dYt*3.1); vec4 g2=textureGrad(tMacchie,p*11.0+0.4,dXt*11.0,dYt*11.0); ciu=(g1.b-0.5)*0.4+(g2.b-0.5)*0.8; gra=g2.g*0.6+g1.r*0.4; } float fuori=smoothstep(wp-0.07-0.2*orlo-fwB,wp+0.07+0.2*orlo+fwB,abs(sx-off)+0.12*(mM.r-0.5)); fuori=min(fuori,smoothstep(0.15,0.21,abs(vInc.y)+0.04*(mM.r-0.5)))*(1.0-cam);',      // 3 dicembre 2026: il nastro di una via che entra si ferma all'orlo dell'altra; dove la via è un sentiero, il sentiero dell'una prosegue fino a quello dell'altra (vInc.y: distanza dalla mezzeria delle altre vie)
+      '  float mrgV=0.5+0.4*(mM.g-0.5)+1.1*orlo*ciu-fuori; if(mrgV<0.0){ if(lontS<0.3||vic>0.5) discard; diffuseColor.rgb=erbaV*0.62; } else {',      // ai lati la via non c'è più: si vede il terreno, con la sua erba, sotto il nastro
       '  vec3 batt=mix(vec3(0.27,0.22,0.16),vec3(0.36,0.3,0.22),mM.r)*(0.85+0.3*mS.b); batt=mix(batt,mix(sel,tra,trv),smoothstep(0.66,0.74,tb.b)*(1.0-tb.g)*(1.0-smoothstep(0.8,1.0,dd))*0.85);',      // terra battuta, con qua e là un basolo rimasto
-      '  col=mix(col,erbaV,fuori); col=mix(col,batt,(1.0-fuori)*smoothstep(0.62,0.9,dd)*0.85*(1.0-0.8*trv*(1.0-cam)));',      // erba ai lati, terra battuta nel mezzo
+      '  vec3 calp=vec3(0.235,0.196,0.142)*(0.62+0.76*gra)*(0.88+0.24*mL.g); calp=mix(calp,vec3(0.33,0.3,0.25),step(0.8,gra)*0.5); col=mix(col,calp,orlo*(1.0-lontS)*(1.0-vic)*smoothstep(0.35,0.7,dd)*0.85); col*=1.0-0.28*crep*smoothstep(0.3,0.8,dd); col=mix(col,mix(calp,erbaV,clamp(0.45+1.6*ciu,0.0,1.0)),fuori*(1.0-0.3*orlo*(1.0-lontS))); col=mix(col,batt,(1.0-fuori)*smoothstep(0.62,0.9,dd)*0.85*(1.0-0.8*trv*(1.0-cam)));',      // erba ai lati, terra battuta nel mezzo
       '  float batA=smoothstep(700.0,800.0,uAnnoC)*smoothstep(0.05,0.4,ten);',      // 15 dicembre 2026 (riserva 1363): le vie ancora battute perdono il selciato fra il 700 e l'800 (anni nostri; Meneghini, «Le strade di Roma nel Medioevo», pp. 287 e 303-304); prima del 700 batA è zero e nulla cambia; dove la via è tenuta solo in parte (a 30-60 m dal percorso del pellegrino) il battuto è pieno già da ten 0,4, se no restava mezzo basolato
       '  if(batA>0.0){ vec2 qB=vXZs; vec2 rB=vec2(qB.x*0.9394+qB.y*0.3429,qB.y*0.9394-qB.x*0.3429);',      // rB: coordinate girate sull'asse del Foro (0,35 radianti, come i Fori)
       '    float foB=smoothstep(-16.6,-16.1,rB.x)*(1.0-smoothstep(5.9,6.5,rB.x))*smoothstep(-2.1,-1.7,rB.y)*(1.0-smoothstep(11.8,12.3,rB.y));',      // eccezione: la piazza del Foro Romano col clivo Capitolino e i capi del vico Tusco e del vico Iugario (Meneghini p. 296: lastricato antico fino almeno al X secolo); fuori resta il clivo Argentario
       '    foB=max(foB,smoothstep(-1.9,-1.5,rB.x)*(1.0-smoothstep(2.0,2.4,rB.x))*smoothstep(-3.79,-3.39,rB.y)*(1.0-smoothstep(-1.5,-1.1,rB.y)));',      // 19 dicembre 2026 (giro della Curia): la fronte nuova è 1,2 m più avanti e il riquadro finisce 1,1 m prima lungo la via (era -3.9,-3.5), così copre lo stesso tratto oltre la fronte di prima; la via spostata sta a rB.x fra -0,3 e 0,3, dentro; e l'Argileto fino alla fronte della Curia; oltre, verso il foro di Nerva, diventa battuto (Meneghini pp. 289-291: acciottolato dall'VIII secolo)
       '    float dSB=9.0; if(abs(qB.x-16.15)<12.0 && abs(qB.y-11.25)<10.0) dSB=min(min(min(dSegV(qB,vec2(5.4,2.5),vec2(12.6,7.5)),dSegV(qB,vec2(12.6,7.5),vec2(19.0,10.6))),min(dSegV(qB,vec2(19.0,10.6),vec2(22.0,12.4)),dSegV(qB,vec2(22.0,12.4),vec2(24.1,14.6)))),min(min(dSegV(qB,vec2(24.1,14.6),vec2(24.6,17.2)),dSegV(qB,vec2(24.6,17.2),vec2(26.1,19.7))),dSegV(qB,vec2(26.1,19.7),vec2(26.9,20.0))));',      // e la via Sacra dal Foro all'arco di Tito (la consegna: fino all'arco; la via dopo l'arco, verso il Colosseo, diventa battuto)
       '    batA*=(1.0-max(foB,1.0-smoothstep(0.75,1.1,dSB)))*(1.0-fuori);',      // il clivus ad Carinas (pp. 294-295) non ha una via nel modello: nessuna eccezione da scrivere
-      '    vec3 bt=mix(vec3(0.21,0.19,0.158),vec3(0.3,0.272,0.226),smoothstep(0.25,0.75,mM.r*0.6+mS.b*0.4))*(0.86+0.2*mL.g)*(0.92+0.16*mM.g);',      // il battuto chiaro di terra, a chiazze (tono fra la terra dei sentieri e la ghiaia dei marciapiedi; scelta nostra)
+      '    vec3 bt=mix(vec3(0.142,0.117,0.079),vec3(0.215,0.18,0.125),smoothstep(0.25,0.75,mM.r*0.6+mS.b*0.4))*(0.86+0.2*mL.g)*(0.92+0.16*mM.g);',      // il battuto chiaro di terra, a chiazze (tono fra la terra dei sentieri e la ghiaia dei marciapiedi; scelta nostra)
       '    if(fwS<0.8){ vec2 cB=qB*95.0; float fwG=fwS*2.4; vec2 iB=floor(cB); vec2 hq=fract(iB*vec2(0.1031,0.103)); hq+=dot(hq,hq.yx+33.33); float hB=fract((hq.x+hq.y)*hq.x); float h2B=fract(hB*17.31+0.13); float h3B=fract(hB*41.7+0.71);',      // una cella ogni 25 cm, col suo numero (senza seno: sui telefoni il seno di numeri grandi non è affidabile); da lontano non si calcola
       '    float raB=0.1+0.1*h2B; float sas=(1.0-smoothstep(raB-0.6*fwG,raB+0.6*fwG,mix(length(cB-iB-vec2(0.25+0.5*h2B,0.25+0.5*h3B)),dot(abs(cB-iB-vec2(0.25+0.5*h2B,0.25+0.5*h3B)),vec2(0.55+0.5*h3B,1.05-0.5*h3B)),0.7)))*step(0.6+0.3*(mM.b-0.5),hB)*(1.0-smoothstep(0.3,0.9,fwG));',      // in circa quattro celle su dieci (più o meno fitte a chiazze) un ciottolo o una scheggia tonda di 5-10 cm, che sparisce da lontano invece di sfarfallare
       '    vec3 chB=mix(mix(vec3(0.36,0.2,0.13),vec3(0.11,0.11,0.115),step(0.72,hB)),vec3(0.42,0.41,0.385),step(0.82,hB)); bt=mix(bt,chB,sas*0.45); }',      // schegge di laterizio, selci, schegge di marmo (Meneghini p. 304: «battuti di terra con schegge di marmo e laterizio»; le selci sono nostre: i basoli rimasti); quante, quali e quanto grandi è scelta nostra
       '    bt=mix(bt,batt,smoothstep(0.62,0.9,dd)*0.5); col=mix(col,bt,batA); }'+(SP?'':' strR=(1.0-batA)*(1.0-cop)*(1.0-manca)*(1.0-0.85*smoothstep(0.62,0.9,dd))*(1.0-crep); strG*=mix(strR,1.0,crep*(1.0-batA)); strP*=strR;'),      // il rilievo solo dove la pietra si vede: non sul battuto, sulla terra e nei buchi      // dove la via è più consumata il battuto si scurisce verso la terra dei sentieri
+      '  col=mix(col,vec3(0.172,0.146,0.076)*(0.85+0.3*gra),orlo*(1.0-lontS)*(1.0-vic)*(1.0-smoothstep(0.03,0.42,mrgV)));',      // il sentiero prende il tono dell'erba prima di finire: niente orlo netto (22 dicembre 2026)
       '  col=mix(col,vec3(0.52,0.46,0.37)*(0.9+0.2*mM.r),lontS*0.6*(1.0-fuori)*(1.0-vic)*max(ten,1.0-smoothstep(0.3,0.7,dd)));',      // la polvere chiara delle vie ancora battute, vista da lontano (non sui vicoli: dall'alto dell'800 disegnavano una griglia chiara)
       '  diffuseColor.rgb=col; } } }'].join(A));
   if(!SP) sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>'+A+'if(strK>0.0){ vec3 sR1=cross(strSy,normal); vec3 sR2=cross(normal,strSx); float sDt=dot(strSx,sR1)*faceDirection; vec3 sG=sign(sDt)*(strG.x*sR1+strG.y*sR2); sG*=min(1.0,0.32*abs(sDt)/max(length(sG),1e-12)); normal=normalize(normalize(abs(sDt)*normal-sG)+(viewMatrix*vec4(strT.x,0.0,strT.y,0.0)).xyz*strR); }')
@@ -2246,7 +2258,7 @@ function metti(n){                                   // porta la scena al gradin
   RM.leggero=leggero;
   RM.livello=n;
 }
-var SOGLIA=(piccolo||(navigator.maxTouchPoints>0))?.022:.0182, prova=null, buone=0, noSalita=false, salite=0, fermo=/[?&]qualita=fissa/.test(location.search), scalda=40;
+var SOGLIA=(piccolo||TOCCO_Q)?.022:.0182, prova=null, buone=0, noSalita=false, salite=0, fermo=/[?&]qualita=fissa/.test(location.search), scalda=40;
 function regola(media){
   if(fermo) return;
   if(prova){
@@ -2291,8 +2303,8 @@ function regola(media){
      1528 x 794, densità 1,25, 60 Hz) dava bassa 59,4, telefono 58,6, media 56,9, alta 47,7, massima 39,6 al secondo (nei voli 39,1), 11 fotogrammi su 342 oltre 34 millesimi
      in «massima», il processore a 5-7 millesimi: il freno è la scheda grafica, e con la regola dei telefoni (scendere appena la media supera 18,2 millesimi) finiva in «bassa».
      Su un telefono i 60 pieni servono (calore, batteria, il dito che trascina la città); su un PC a schermo grande chi guarda preferisce il dettaglio, e 40 al secondo
-     gli sembrano fluidi. PC vuol dire nessun tocco (TOCCO_Q) e uno schermo di almeno 700 punti sul lato corto (PC_Q); sui dispositivi al tocco, anche i portatili col vetro
-     sensibile, e sugli schermi piccoli resta tutto come sopra. Sul PC:
+     gli sembrano fluidi. PC vuol dire nessun tocco (TOCCO_Q) e uno schermo di almeno 700 punti sul lato corto (PC_Q); sui dispositivi al tocco (dal 22 dicembre 2026 non più
+     i portatili col vetro sensibile: si veda TOCCO_Q) e sugli schermi piccoli resta tutto come sopra. Sul PC:
      · sale di un gradino se, a scena tranquilla, nei novanta fotogrammi il gradino attuale tiene almeno 42 al secondo (23,8 millesimi), con al più un fotogramma da 50
        millesimi e il processore sotto i 10,5;
      · scende se due finestre di novanta fotogrammi di fila stanno sotto i 35 al secondo (28,6 millesimi; il più lungo non conta), o se uno su otto dura 50 millesimi o più.
@@ -2331,7 +2343,6 @@ var TEL_Q={figScena:52000};      // il «telefono» nelle file a quattro gradini
 function completaQ(){ for(var k in RM.QUALITA){ var v=RM.QUALITA[k]; if(Array.isArray(v) && v.length<5) v[4]=(k in TEL_Q)?TEL_Q[k]:v[0]; } }
 var TARDO=1.35;      // 28 novembre 2026, quinto giro: sul banco da telefono la scheda grafica nell'800 sul Foro costa da 1,5 («telefono») a 1,75 volte («massima») il 300; si conta un terzo in più, il resto lo tiene la scala adattiva
 var COSTO=[.95,1,1.15,1.5,1.9];      // costo di un fotogramma per gradino, nell'ordine della scala, rispetto al «telefono»: sulla Radeon a 393 x 852 (densità 3) 0,95 / 1 / 1,05 / 1,2 / 1,35, con la scena che pesa quasi tutto il fotogramma; qui alzati per le schede che pagano soprattutto i pixel (alta 1,56 e massima 2,25 volte i pixel)
-var TOCCO_Q=(navigator.maxTouchPoints>0) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
 var LATO_SCH=0; try{ LATO_SCH=Math.min(screen.width,screen.height)||0; }catch(e){}
 var PC_Q=!TOCCO_Q && LATO_SCH>=700;      // il PC (25 novembre 2026, si veda in testa al blocco): nessun tocco e uno schermo non piccolo; conta lo schermo, non la finestra (un portatile a 1366 x 768 ha meno di 700 punti d'altezza dentro il browser)
 var PC_SALE=1/42, PC_SCENDE=1/35, PC_PAVIMENTO=1/24, PC_LUNGO=.045, PC_N=90, PC_REGOLA='pc2';      // le soglie del PC, in secondi per fotogramma (si veda in testa al blocco); PC_LUNGO: un fotogramma da 50 millesimi a 60 Hz; PC_N: i fotogrammi guardati per scendere (tutta la finestra, più di due secondi a 40 al secondo: con venti, fra 16,7 e 33,3 millesimi mescolati, la media balla di 4 millesimi e un gradino da 39 al secondo scenderebbe per caso); PC_REGOLA: la versione della regola, nella firma del gradino ricordato
@@ -2542,7 +2553,7 @@ RM.regolatore={ gradini:GRADINI, regola:regola, stato:function(){ return {livell
    ?densita=fissa la spegne (scala 1 sempre, e nei voli la densità di prima); ?tempoGpu=0 fa finta che il tempo della scheda grafica non ci sia (la regola di Safari). */
 RM.scalaAdatta=(function(){
   var gl=renderer.getContext(), ext=null; try{ if(GL2 && !SCALA_FISSA && !/[?&]tempoGpu=0/.test(location.search)) ext=gl.getExtension('EXT_disjoint_timer_query_webgl2'); }catch(e){ ext=null; }
-  var MIN_LATO=.62, MIN_PX=Math.min(1.5,DPR), GIU=.97, SU_GPU=1.01, SU_RITMO=1.005, RAMPA_GIU=.96, RAMPA_SU=1.02;
+  var MIN_LATO=.62, MIN_PX=Math.min(1.5,DPR)*(PC_Q?.75:1), GIU=.97, SU_GPU=1.01, SU_RITMO=1.005, RAMPA_GIU=.96, RAMPA_SU=1.02;
   /* 28 novembre 2026, sera: il confronto fra le versioni fatto dall'utente sull'iPhone (v/confronto.html: stessa vista dell'800 a «massima») dice che lì il tempo del
      fotogramma segue i PIXEL: la versione del 25 novembre mattina, con la tela a 1,5 pixel per punto, faceva 34-35 fotogrammi al secondo; tutte le seguenti, con la tela
      a 3 pixel per punto, da 15 a 20, qualunque cosa avessero in più. Circa 9 millesimi fissi più 10 per ogni milione di pixel disegnati: per i sessanta servono 0,75
