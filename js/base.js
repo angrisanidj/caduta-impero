@@ -669,6 +669,10 @@ function trameVeste(){
     for(k=0;k<60;k++){ x=r()*W; y=r()*H; rr=(8+r()*22)*q; c=r()<.5?'120,104,80':'96,82,62'; var ro=r()*3; giro(g,W,H,x,y,rr*1.2,function(X,Y){ g.save(); g.translate(X,Y); g.rotate(ro); g.scale(1,.6); var d=g.createRadialGradient(0,0,0,0,0,rr); d.addColorStop(0,'rgba('+c+',.15)'); d.addColorStop(.5,'rgba('+c+',.09)'); d.addColorStop(1,'rgba('+c+',0)'); g.fillStyle=d; g.fillRect(-rr,-rr,2*rr,2*rr); g.restore(); }); }      // chiazze di polvere e di terra più scura, con l'orlo morbido
     for(k=0;k<14000*f;k++){ x=r()*W; y=r()*H; rr=(.5+r()*1.1)*Math.max(.75,f); c=r(); g.fillStyle=c<.5?'rgba(170,158,138,'+(.3+.5*r()).toFixed(2)+')':c<.9?'rgba(74,63,50,'+(.3+.4*r()).toFixed(2)+')':'rgba(150,92,64,.55)'; g.fillRect(x,y,rr,rr); }      // ghiaia e granelli, qualche scheggia di laterizio
     for(k=0;k<900;k++){ x=r()*W; y=r()*H; rr=(1.1+1.9*r()*r())*Math.max(.7,f); c=r()<.6?'#a89c88':'#6f6353'; var a1=r()*3, sch=.6+.35*r(); giro(g,W,H,x,y,rr+2,function(X,Y){ g.fillStyle='rgba(48,40,31,.55)'; g.beginPath(); g.ellipse(X+rr*.35,Y+rr*.35,rr,rr*sch,a1,0,6.3); g.fill(); g.fillStyle=c; g.beginPath(); g.ellipse(X,Y,rr,rr*sch,a1,0,6.3); g.fill(); }); }      // i sassi più grossi, radi
+    var rz=RM.casuale(2212), u=W/1024, j, a2, d2, tz;      // zolle, mucchietti di ghiaia e sterpi secchi di 10-40 cm (22 dicembre 2026, mattina): la grana che si vede da 50-200 m, dove la ghiaia fine si fonde e la terra restava una nebbia; gruppi di pezzetti, mai ovali; un seme a sé
+    for(k=0;k<1900;k++){ x=rz()*W; y=rz()*H; rr=(5+13*rz()*rz())*u; tz=rz(); c=tz<.46?'66,55,41':tz<.8?'178,165,138':tz<.93?'104,98,58':'140,88,62';
+      for(j=0;j<15;j++){ a2=rz()*6.283; d2=rr*Math.sqrt(rz()); var sx=(1.5+3.5*rz())*u, sy=(1.5+3*rz())*u; g.fillStyle='rgba('+c+','+(0.42*(.5+.5*rz())).toFixed(2)+')'; g.fillRect((x+Math.cos(a2)*d2+W)%W,(y+Math.sin(a2)*d2*.8+H)%H,sx,sy); } }
+    /* fine zolle */
     for(k=0;k<6;k++){ y=r()*H; if(k<3) for(x=0;x<W;x+=2){ var yy=y+Math.sin(x/W*12.566+k)*3*q; g.fillStyle='rgba(70,58,44,.045)'; g.fillRect(x,(yy+H)%H,2,1.6*q); g.fillRect(x,(yy+.4*q+H)%H,2,.8*q); } }      // solchi di ruote
   });
   /* macchie: rumore a valori su una griglia periodica, interpolato in modo morbido; due ottave per canale */
@@ -1293,11 +1297,25 @@ function magliaFiume(){
   /* 28 novembre 2026: nelle anse strette (raggio sotto le 5,6 unità della mezza larghezza) l'orlo interno tornava indietro e il nastro si ripiegava; i triangoli rovesciati non si
      disegnano (faccia di dietro) e lì si vedeva il suolo, a denti, dentro l'acqua. Ora un punto d'orlo che andrebbe indietro rispetto al precedente resta fermo sul precedente
      (triangoli degeneri): l'orlo interno segue l'inviluppo e non si ripiega. */
-  var prA=null, prB=null, tan=[];
+  /* 22 dicembre 2026: dove l'orlo sta fermo la distanza lungo il fiume continuava ad avanzare: ogni spicchio dell'ansa partiva da un valore diverso e onde e torbida si spezzavano a gradini (l'ansa della
+     Cloaca). Ora i punti fermi hanno una distanza e un verso soli, e attorno la distanza di quell'orlo si spalma sulla sua lunghezza vera (pari). Nel tratto vero del fiume il nastro ha quattro strisce di
+     traverso (COL): con una sola l'onda si piegava sulla diagonale dei riquadri a ventaglio. */
+  var A=[], B=[], sA=[], sB=[], tA=[], tB=[], tan=[], COL=4;
   for(k=0;k<=n;k++){ p=curva.getPointAt(k/n); t=curva.getTangentAt(k/n); nx=-t.z; nz=t.x;
-    var qa=[p.x+nx*W,p.z+nz*W], qb=[p.x-nx*W,p.z-nz*W];
-    if(prA && (qa[0]-prA[0])*t.x+(qa[1]-prA[1])*t.z<0) qa=prA.slice(); if(prB && (qb[0]-prB[0])*t.x+(qb[1]-prB[1])*t.z<0) qb=prB.slice(); prA=qa; prB=qb;
-    v.push(qa[0],-.5,qa[1], qb[0],-.5,qb[1]); tan.push(t.x,t.z,t.x,t.z); uv.push(0,k*lung/n/6,1,k*lung/n/6); if(k<n){ var b=k*2; idx.push(b,b+2,b+1, b+1,b+2,b+3); } }
+    var qa=[p.x+nx*W,p.z+nz*W], qb=[p.x-nx*W,p.z-nz*W], prA=A[k-1], prB=B[k-1];
+    if(prA && (qa[0]-prA[0])*t.x+(qa[1]-prA[1])*t.z<0) qa=prA; if(prB && (qb[0]-prB[0])*t.x+(qb[1]-prB[1])*t.z<0) qb=prB;
+    A.push(qa); B.push(qb); sA.push(k*lung/n); sB.push(k*lung/n); tA.push([t.x,t.z]); tB.push([t.x,t.z]); }
+  function pari(Q,S,T){ var f=[], a, b, m, h, c=0, o=S.slice();
+    for(a=1;a<=n;a++) if(Q[a]===Q[a-1]){ b=a; while(b<n && Q[b+1]===Q[b]) b++; m=(b-a+2)+6; h=[Math.max(0,a-1-m),Math.min(n,b+m)]; if(f.length && h[0]<=f[f.length-1][1]) f[f.length-1][1]=h[1]; else f.push(h);
+      var tx=0, tz=0; for(m=a-1;m<=b;m++){ tx+=T[m][0]; tz+=T[m][1]; } h=Math.hypot(tx,tz)||1; for(m=a-1;m<=b;m++) T[m]=[tx/h,tz/h]; a=b; }
+    f.forEach(function(w){ var L=[0], q; for(q=w[0]+1;q<=w[1];q++) L.push(L[L.length-1]+Math.hypot(Q[q][0]-Q[q-1][0],Q[q][1]-Q[q-1][1])); c=L[L.length-1]||1; for(q=w[0];q<=w[1];q++) S[q]=o[w[0]]+(o[w[1]]-o[w[0]])*L[q-w[0]]/c; }); return f; }
+  RM.anseFiume=[pari(A,sA,tA),pari(B,sB,tB)];
+  var kv0=2500-20, kv1=n-2500+20, base=[], u, c, nc;      // le due prolunghe dritte (250 unità per dieci punti) restano a una striscia
+  for(k=0;k<=n;k++){ nc=(k>kv0 && k<kv1)?COL:1; base.push([v.length/3,nc]);
+    for(c=0;c<=nc;c++){ u=c/nc; v.push(A[k][0]+(B[k][0]-A[k][0])*u,-.5,A[k][1]+(B[k][1]-A[k][1])*u); uv.push(u,(sA[k]+(sB[k]-sA[k])*u)/6); tan.push(tA[k][0]+(tB[k][0]-tA[k][0])*u,tA[k][1]+(tB[k][1]-tA[k][1])*u); } }
+  for(k=0;k<n;k++){ var b0=base[k], b1=base[k+1], g0, g1; if(b0[1]===b1[1]) for(c=0;c<b0[1];c++){ g0=b0[0]+c; g1=b1[0]+c; idx.push(g0,g1,g0+1, g0+1,g1,g1+1); }
+    else if(b0[1]<b1[1]){ for(c=0;c<b1[1];c++) idx.push(b0[0]+(c<COL/2?0:1),b1[0]+c,b1[0]+c+1); idx.push(b0[0],b1[0]+COL/2,b0[0]+1); }
+    else { for(c=0;c<b0[1];c++) idx.push(b0[0]+c,b1[0]+(c<COL/2?0:1),b0[0]+c+1); idx.push(b0[0]+COL/2,b1[0],b1[0]+1); } }
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('aTan',new THREE.Float32BufferAttribute(tan,2)); g.setIndex(idx); g.computeVertexNormals();
   var Mn=pre.length+L.length+post.length, dv=curva.arcLengthDivisions, LG=curva.getLengths(dv); function sAt(ix){ var tt=ix/(Mn-1)*dv, i0=Math.floor(tt), f=tt-i0; return LG[i0]+(LG[Math.min(dv,i0+1)]-LG[i0])*f; }
   RM.fiumeCurva=curva; RM.fiumeLung=lung; RM.fiumeS0=sAt(pre.length); RM.fiumeS1=sAt(pre.length+L.length-1);      /* il tratto vero del fiume dentro la curva prolungata: serve al riflesso delle rive */

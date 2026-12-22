@@ -2372,3 +2372,4 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - IL VERDE SUI RUDERI: alberi, cespugli ed edera di foglie, al posto delle sagome piene. Guardare Terme di Caracalla e Foro, 800.
 - AVVICINARSI piano a un gruppo di case dell'800: a circa duecento metri compaiono i particolari. Dire se il passaggio si nota.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, qualità «massima».
+- IL TEVERE davanti alla Cloaca Massima e sotto ponte Emilio e ponte Elio, 300: niente più tagli a gradini nelle onde, le pile si specchiano.
