@@ -2865,3 +2865,10 @@ g.off{display:none}
 .ig-partiti .ig-potere.vis{opacity:1}
 /* ---------- «Come si abitava a Roma» con le tavole 3D (23 dicembre 2026) */
 .ig-ab-pioggia line{stroke:#E6F5F7;stroke-width:1.5;stroke-linecap:round;opacity:.85}
+/* «Il cielo, il fiume, la malattia» rifatta il 23 dicembre 2026: il segno dell'altezza dell'acqua (716) */
+.ig-ci-gauge-acqua{fill:#8FB3B6;fill-opacity:.8;stroke:#4A7480;stroke-width:1.2}.ig-ci-gauge-uomo{fill:#6B4A2C}.ig-ci-gauge-uomo-l{fill:none;stroke:#6B4A2C;stroke-width:2;stroke-linecap:round}.ig-ci-gauge-l{fill:none;stroke:#7E1F2D;stroke-width:1.4;stroke-linecap:round}
+/* Il Colosseo: scritte della piantina e palco piu alto sul telefono */
+.ig-cx-pt{font-size:11px}
+@media(max-width:600px){
+  .ig-colosseo:not(.ig-fermo) .ig-palco{height:clamp(300px,calc(100vh - 318px),600px);height:clamp(300px,calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),600px)}
+}

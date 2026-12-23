@@ -1906,3 +1906,10 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1684 | DOVE FINIRONO I ROMANI: la scena dei «nati meno» è tratteggiata perché non c'è una fonte. |
 | 1685 | CRISTIANESIMO: i segni si scostano dal punto vero dove si toccano, con una lineetta verso il posto giusto. |
 | 1686 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le otto infografiche del pomeriggio. |
+| 1687 | COLOSSEO: coppia di gladiatori, armi, gesto del monaco e pubblico sono schemi; figure più grandi del vero. Detto sotto la scena. |
+| 1688 | COLOSSEO: i testi dei quadri 8-10 poggiano sulle note già nel codice e sui fascicoli; non riletti sulle fonti in questo giro. |
+| 1689 | IL CIELO: le scene sono ricostruzioni immaginate; detto su ogni scena e in «Fonti e avvertenze». Il Colosseo del 443 e del 484 è una facciata senza interno. |
+| 1690 | PONTE DI PROBO: la Forma Urbis di Lanciani lo mette circa 380 m più a sud-ovest; spostarlo cambia testate e vie, lavoro a sé. Detto in scheda. |
+| 1691 | SANTA COSTANZA: forma del tetto e portico esterno discussi; numero e passo delle colonne esterne non attestati. Detto in scheda. |
+| 1692 | BASILICA DI COSTANTINA: pilastri della navata schematici; non si sa quando caddero i muri della navata. |
+| 1693 | NON PROVATI: iPhone e Android veri, Safari, Firefox per Colosseo e Cielo. |

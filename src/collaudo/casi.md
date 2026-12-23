@@ -1,6 +1,6 @@
 # Collaudo della città: tutti i casi
 
-Scritto da `node src/collaudo/gira.mjs` il 23/12/26, 08:33 (commit 365a071). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
+Scritto da `node src/collaudo/gira.mjs` il 23/12/26, 13:47 (commit 4fd0a31). Coordinate in metri dal Foro (x verso est, z verso sud). «quanto» si legge nella soglia della classe. Le classi con più di 20 casi in un anno elencano i primi 400 per grandezza.
 
 ## acquedotti.altezze
 
@@ -891,10 +891,10 @@ Casi per anno: 235 4, 300 4, 410 6, 550 8, 800 13, 852 14
 3. Terme di Tito: nessuna via entro 30 m — quanto 99 — x 683, z 100.5 — Terme di Tito — tutti gli anni
 4. Magazzini di Galba: nessuna via entro 30 m — quanto 99 — x -864, z 1494 — Magazzini di Galba — tutti gli anni
 5. Monastero dei Santi Giovanni e Paolo: nessuna via entro 30 m — quanto 99 — x -2610, z -1080 — San Pietro — 550, 800, 852
-6. San Lorenzo, la chiesa di Pelagio II: nessuna via entro 30 m — quanto 99 — x 2995, z -1116 — San Lorenzo, la chiesa di Pelagio II — 800, 852
+6. San Lorenzo, la chiesa di Pelagio II: nessuna via entro 30 m — quanto 99 — x 2963, z -1122 — San Lorenzo, la chiesa di Pelagio II — 800, 852
 7. San Paolo fuori le mura: nessuna via entro 30 m — quanto 99 — x -701, z 3757 — San Paolo fuori le mura — 410, 550, 800, 852
 8. Sant'Agnese, la basilica di Costantina: nessuna via entro 30 m — quanto 99 — x 2656, z -3403 — Sant'Agnese, la basilica di Costantina — 410, 550, 800, 852
-9. Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m — quanto 99 — x 2782.5, z -3385 — Sant'Agnese, la chiesa di Onorio I — 800, 852
+9. Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m — quanto 99 — x 2791, z -3377 — Sant'Agnese, la chiesa di Onorio I — 800, 852
 10. Santo Stefano Rotondo: il posto più vicino dove si cammina a 11 m — quanto 11 — x 945, z 880 — Santo Stefano Rotondo — 550
 11. Santo Stefano Rotondo: il posto più vicino dove si cammina a 10 m — quanto 10 — x 945, z 880 — Santo Stefano Rotondo — 800, 852
 12. Magazzini di Seio: il posto più vicino dove si cammina a 12 m — quanto 12 — x -1090, z 1580 — Magazzini di Seio — 800, 852

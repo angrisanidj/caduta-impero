@@ -6839,13 +6839,24 @@ var M=[
     B.fornici(est,.35,.45,.4,1,false).fornici(nav,1.5,.42,.4,1,false);
     B.vano(-L/2-.03,0,0,0,-1,.5,.95);
  }},
- {id:'lorenzopelagio', nome:'San Lorenzo, la chiesa di Pelagio II', x:299.5,z:-111.6, ry:.35, zone:[[0,0,3]], fa:function(B){
-    var L=3.2;
-    B.scatola(L,1.95,.95,0,0,0,P.mattone).falde(L,.4,1.05,0,1.95,0,P.coppi,0,P.mattone);                                      // navata alta quasi venti metri
-    [-1,1].forEach(function(q){ B.scatola(L,1.35,.58,0,0,q*.76,P.mattone).scatola(L+.06,.1,.62,0,1.35,q*.76,P.coppi); });      // navatelle a due piani: sopra, le gallerie
-    [1,-1].forEach(function(q){ var a=-q*(L/2-.2), b=q*(L/2-.2); B.aperture(a,q*1.05,b,q*1.05,6,.85,.38,.24).aperture(a,q*.475,b,q*.475,6,1.5,.34,.22); });
-    B.cilindro(.45,1.5,-L/2,0,0,P.mattone,null,12).cono(.48,.4,-L/2,1.5,0,P.coppi,12);
-    B.vano(-.3,0,1.08,1,0,.44,.8);                                                                                            // l'ingresso sul fianco sud
+ /* RIFATTA il 23 dicembre 2026 sulla Ricerca 15 (Mondini 2010, pp. 317-467, con le misure di Krautheimer e Frankl; Letarouilly III, tav. 269; pianta di Krautheimer, Corpus II, tav. II, nella fig. 254 di Mondini,
+    GUARDATA): la chiesa di Pelagio II è la metà EST della basilica di oggi e guardava al contrario: abside a OVEST (dove ora comincia la navata di Onorio III, del 1190-1227: fino all'852 non c'è), 31,70 m dall'abside
+    alla parete est, 20,90 di larghezza, navata 11,5 m, abside larga 9,98 e profonda 5,25. Dal pavimento di Pelagio: gallerie a 7,5 m, muro antico della navata fino a 18,33 (con il tetto circa 20,8), sei finestre alte per
+    lato di 1,45 x 2,05 m. Ingresso sul fianco SUD, non in facciata: arco di 4,20 x 4,40 m davanti alla quarta e quinta colonna da ovest; un secondo portale largo 3,80 m al capo ovest dello stesso fianco. La chiesa era scavata nel
+    tufo: a ovest, nord ed est i muri stavano contro la roccia (il ciglio a est era 11,50 m sopra il pavimento, all'altezza delle gronde delle navatelle): il pavimento qui sta sul terreno del fianco sud, il colle è quello del modello.
+    SCHEMA: altezza delle colonne (non scritta), gronda delle navatelle a 11,5 m, altezza e posto delle finestre sul muro, altezza della seconda porta, altezza dell'abside, sporto dei tetti. */
+ {id:'lorenzopelagio', nome:'San Lorenzo, la chiesa di Pelagio II', x:296.3,z:-112.2, ry:.35, zone:[[0,0,3]], fa:function(B){
+    var t=suTerreno(296.3,-112.2,.35), FL=Math.min(0,t(.1,1.25)), FB=Math.max(FL,-.02), pc=!RM.telDef&&!RM.piccolo, MS=mattoneScuro(), xA=-1.06, xE=1.585, xc=(xA+xE)/2;
+    function Y(m){ return FL+m/10; }
+    B.scatola(xE-xA,Y(11.5)-FB,2.09,xc,FB,0,P.mattone);      // il corpo basso: navatelle e gallerie fino alla gronda a 11,5 m
+    [-1,1].forEach(function(s){ var z0=s*1.045, z1=s*.6, y0=Y(11.5)+.006, y1=Y(13.6); B.quad([xA,y0,z0],[xE,y0,z0],[xE,y1,z1],[xA,y1,z1],P.coppi); });      // falda sola sulle navatelle (schema)
+    B.scatola(xE-xA,.68,1.2,xc,Y(11.5),0,P.mattone).falde(xE-xA+.06,.25,1.32,xc,Y(18.3),0,P.coppi,0,P.mattone);      // il muro della navata fino a 18,33 m, il tetto fino a circa 20,8
+    B.cilindro(.55,Y(15)-FB,xA,FB,0,P.mattone,null,pc?20:14).cono(.58,.2,xA,Y(15),0,P.coppi,pc?20:14);      // l'abside, a ovest
+    B.sv=.025; B.infisso='finestra'; B.mostra=pc?{s:.02,c:MS}:null;
+    [1,-1].forEach(function(s){ var a=-s*(xE-xA-.4)/2+xc, b=s*(xE-xA-.4)/2+xc; B.aperture(a,s*.6,b,s*.6,6,Y(14.5),.205,.145); });      // sei finestre alte per lato (altezza sul muro: schema)
+    B.infisso='no'; B.mostra=pc?{s:.03,c:MS}:null;
+    B.vano(.09,FB,1.049,1,0,.42,.44).vano(-.85,FB,1.049,1,0,.38,.4);      // l'ingresso sul fianco sud (4,20 x 4,40 m) e il secondo portale (3,80 m)
+    B.sv=null; B.mostra=null; B.infisso=null;
  }},
  /* Sant'Agnese. La basilica di Costantina è un'aula cimiteriale a forma di circo: OpenStreetMap (way 23944398, «Basilica costantiniana di S. Agnese») ne dà il fianco nord-est, larghezza 41 m,
     asse a 40° e la curva dell'abside a nord-ovest; quel contorno si ferma dopo 79 m, ma il mausoleo, attaccato al fianco sud-ovest, sporge oltre, quindi l'aula era più lunga:
@@ -6853,23 +6864,55 @@ var M=[
  {id:'agnese', nome:"Sant'Agnese, la basilica di Costantina", x:265.6,z:-340.3, ry:2.449, zone:[[-3.2,0,2.4],[0,0,2.4],[3.2,0,2.4]], fa:function(B){
     var L=9.8, W=4.1, wn=2.2, Ln=L-(W-wn), pr=function(w){ return RM.stadio(L-(W-w),w,8,10); }, est=pr(W), nav=pr(wn), x1=Ln/2-wn/2;
     B.striscia(est,0,est,1,P.mattone).striscia(est,1,nav,1.35,P.coppi).striscia(nav,1.35,nav,2.1,P.mattone);                  // navatella che gira attorno all'abside, come a San Lorenzo
+    B.striscia(nav,.98,nav,1.35,P.mattone);      // il muro sopra gli archi della navata: senza, da quando cade il tetto della navatella (VIII secolo) il muro delle finestre restava sospeso in aria
+    for(var i=1,c=0;i<nav.length;i++){ var p=nav[i-1], q=nav[i], d=Math.hypot(q[0]-p[0],q[1]-p[1]); for(;c<=d;c+=.42) B.scatola(.13,1,.13,p[0]+(q[0]-p[0])*c/d,0,p[1]+(q[1]-p[1])*c/d,P.mattone); c-=d; }      // i pilastri della navata: passo e misura sono schema (le basiliche a circo hanno pilastri o colonne)
     B.falde(x1+Ln/2,.5,wn+.1,(x1-Ln/2)/2,2.1,0,P.coppi,0,P.mattone).cono(wn/2+.05,.5,x1,2.1,0,P.coppi,14);
     B.fornici(est,.35,.45,.4,1,false).fornici(nav,1.5,.42,.4,1,false);
     B.vano(-L/2-.03,0,0,0,-1,.5,.95);
  }},
- /* il mausoleo di Costantina, oggi Santa Costanza: posizione e diametro da OpenStreetMap (way 35306502) */
- {id:'costanza', nome:'Mausoleo di Costantina (Santa Costanza)', x:265.8,z:-334.9, ry:0, sc:.7, zone:[[0,0,2.2]], fa:function(B){
-    B.cilindro(2.4,1,0,0,0,P.mattone,null,24).cono(2.5,.4,0,1,0,P.coppi,24).cilindro(1.5,2,0,0,0,P.mattone,null,20).cupola(1.5,0,2,0,P.coppi,.6);
+ /* il mausoleo di Costantina, oggi Santa Costanza: posizione da OpenStreetMap (way 35306502; Ricerca 15: centro 265,8; -334,7)
+    RIFATTO il 23 dicembre 2026 sulla Ricerca 15 (Desgodetz 1682, tavv. I-III, quotate e GUARDATE; Rivoira 1921, pp. 238-247; Stanley, DOP 48, 1994): diametro interno della sala esterna 22,30 m, muro esterno 3,20 m
+    (Desgodetz 3,33), quindi 28,7 m fuori; tamburo spesso 1,50 m, sopra l'anello, finestre del tamburo 12 ad arco di 1,76 x 2,72 m da 10,9 a 13,6 m; cornice a 16,9 m; tetto dell'anello da 10,8 m (al tamburo)
+    a 8,2 (cornice esterna); fuori mattoni, niente marmi (il marmo dei prospetti di Isabelle è un'ipotesi sua: non usato). Atrio attaccato al fianco della basilica circiforme, a nord-est: 14,35 m fra le due absidi dei
+    lati corti, profondo circa 4,5, volta a 6,17 m (tre gradini sotto la sala). Portico esterno anulare largo 3,98 m (Desgodetz), su un basamento alto 2,76 m dal lato in cui il terreno scende: NUMERO, PASSO E ALTEZZA DELLE
+    COLONNE NON SONO ATTESTATI: qui 24 colonne di granito alte 4,2 m e una falda sola, SCHEMA (Isabelle e Canina sono restauri). Tetto conico basso di tegole dal IV secolo: la forma antica è discussa (Rivoira: tegole sulla
+    cupola; Rasch: tetto conico già all'origine; Desgodetz: il tetto che vedeva era moderno). Posizione delle finestre sul giro, apex del cono, porta dell'atrio: SCHEMA. Prima (sc .7): cilindro di 24 m, cono e cupola schematici. */
+ {id:'costanza', nome:'Mausoleo di Costantina (Santa Costanza)', x:265.8,z:-334.7, ry:-.68, zone:[[0,0,2.2]], fa:function(B){
+    var pc=!RM.telDef&&!RM.piccolo, R0=1.44, RD=.715, RP=1.8, MS=mattoneScuro(), A0=-PI/2, LT=pc?36:24, k, a, x, z, p, N=24;
+    function pt(r,b){ return [r*Math.cos(b),r*Math.sin(b)]; }
+    B.cilindro(1.845,.12,0,-.02,0,P.mattone,null,LT);      // il basamento (2,76 m dal lato basso, Desgodetz: qui il terreno del modello è piano, quindi basso)
+    B.cilindro(R0,.77,0,0,0,P.mattone,null,LT).cilindro(R0+.03,.05,0,.77,0,MS,null,LT);      // il muro esterno, a 8,2 m, con la cornice
+    B.cilindro(R0+.05,.26,0,.82,0,P.coppi,RD,LT,true);      // il tetto dell'anello, da 8,2 a 10,8 m
+    B.cilindro(RD,.797,0,.82,0,P.mattone,null,LT).cilindro(RD+.04,.073,0,1.617,0,MS,null,LT).cono(RD+.06,.34,0,1.69,0,P.coppi,LT);      // il tamburo, la cornice a 16,9 m, il tetto conico basso
+    B.infisso='finestra'; B.mostra=pc?{s:.02,c:MS}:null;
+    for(k=0;k<12;k++){ a=k*PI/6; x=(RD+.004)*Math.cos(a); z=(RD+.004)*Math.sin(a); B.vano(x,1.09,z,Math.sin(a),-Math.cos(a),.176,.272); }      // le dodici finestre ad arco, da 10,9 a 13,6 m
+    B.mostra=null; B.infisso=null;
+    for(k=0;k<N;k++){ a=k*2*PI/N; if(Math.abs(Math.atan2(Math.sin(a-A0),Math.cos(a-A0)))<.5) continue; p=pt(RP,a); B.cilindro(.022,.42,p[0],.1,p[1],P.granito,.02,pc?10:6); }      // il portico: le colonne di granito (schema)
+    var a0=A0+.5, a1=A0+2*PI-.5, pe=RM.ellisse(RP+.07,RP+.07,pc?28:18,a0,a1), pi=RM.ellisse(R0,R0,pc?28:18,a0,a1);
+    B.striscia(pe,.52,pe,.6,P.marmo,false).striscia(pe,.6,pi,.72,P.coppi,false);      // la trabeazione e la falda del portico
+    /* l'atrio: 14,35 m fra le absidi, profondo 4,5, attaccato al fianco della basilica; volta a 6,17 m (dal suo pavimento) */
+    B.scatola(.535,.7,.36,0,0,-1.48,P.mattone).falde(.535,.12,.4,0,.7,-1.48,P.coppi,0,P.mattone);
+    [-1,1].forEach(function(s){ B.cilindro(.18,.7,s*.4925,0,-1.48,P.mattone,null,14).cono(.19,.12,s*.4925,.7,-1.48,P.coppi,14); });
  }},
  /* La chiesa di Onorio I sopra la tomba: «fecit ecclesiam beatae Agne martyris, via Numentana… a solo, ubi requiescit» (Liber Pontificalis, Onorio I, Duchesne I p. 323).
-    Pianta da OpenStreetMap (way 205704488): circa 30 x 20 m, asse a 40°, abside a sud-est. Semisotterranea: si entrava dall'alto, sulle gallerie (it.wikipedia). Alzato indicativo. */
- {id:'agneseonorio', nome:"Sant'Agnese, la chiesa di Onorio I", x:278.25,z:-338.5, ry:2.449, zone:[[0,0,2]], fa:function(B){
-    var L=3;
-    B.scatola(L,1.7,.9,0,0,0,P.mattone).falde(L,.35,1,0,1.7,0,P.coppi,0,P.mattone);
-    [-1,1].forEach(function(q){ B.scatola(L,1.2,.55,0,0,q*.72,P.mattone).scatola(L+.06,.1,.6,0,1.2,q*.72,P.coppi); });      // navatelle con le gallerie sopra
-    [1,-1].forEach(function(q){ var a=-q*(L/2-.2), b=q*(L/2-.2); B.aperture(a,q*1,b,q*1,6,.75,.34,.22).aperture(a,q*.45,b,q*.45,6,1.3,.3,.2); });
-    B.cilindro(.35,1.3,-L/2,0,0,P.mattone,null,12).cono(.38,.35,-L/2,1.3,0,P.coppi,12);
-    B.vano(L/2+.03,.85,0,0,1,.4,.7);                                                                                          // l'ingresso in alto, all'altezza delle gallerie
+    RIFATTA il 23 dicembre 2026 sulla Ricerca 15 (Letarouilly I, tavv. 112-113, quotate in metri, GUARDATE; Rohault de Fleury 1893, I, pp. 163-169; Claussen 2002, pp. 51-61): corpo di 30,80 x 16,2 m
+    DENTRO, tre navate con gallerie, navata di 10,0 m fra gli assi, navatelle di 2,85. Quote dal pavimento (Letarouilly): pavimento delle gallerie 8,02 m, gronda delle gallerie circa 12, finestre alte da 14,0 a 16,0
+    (otto per lato, 1,3 x 1,98 m), gronda della navata circa 17, colmo circa 18,6. La Nomentana sta circa 8 m sopra il pavimento (Cummings: 25 piedi, 7,6 m): il piano della strada è il piano delle gallerie, e
+    dal lato dell'abside (sud-est, verso la strada) emergono circa 10-11 m. Sull'abside tre finestre alte, poi murate (Rohault); nel timpano un occhio tondo (dà la pendenza antica del tetto). Tetto a due falde sulla
+    navata, falda sola sulle navatelle. Niente campanile, monastero e cornice rifatta: sono del XIII secolo (Rohault). SCHEMA: spessore dei muri (circa 90 cm), misura della gronda delle navatelle in pianta, sporto dei tetti, manto di
+    tegole (nessuna fonte letta lo descrive), l'occhio (diametro), ogni porta e finestra delle gallerie. Il terreno dal lato della valle non è scritto in nessuna fonte letta: qui è quello del modello. */
+ {id:'agneseonorio', nome:"Sant'Agnese, la chiesa di Onorio I", x:279.1,z:-337.7, ry:2.449, zone:[[0,0,2]], fa:function(B){
+    var t=suTerreno(279.1,-337.7,2.449), FL=t(-1.75,0)-.802, pc=!RM.telDef&&!RM.piccolo, MS=mattoneScuro(), xA=-1.08, xE=1.66, xc=(xA+xE)/2, q;      // FL: il pavimento, 8,02 m sotto il terreno dal lato dell'abside (la strada)
+    function Y(m){ return FL+m/10; }
+    B.scatola(xE-xA,Y(12),1.78,xc,0,0,P.mattone);      // (si costruisce solo dal terreno in su: la parte sotto non si vede) i muri delle navatelle e delle gallerie, fino alla gronda a 12 m
+    [-1,1].forEach(function(s){ var z0=s*.9, z1=s*.54, y0=Y(12)+.006, y1=Y(13.6); B.quad([xA,y0,z0],[xE,y0,z0],[xE,y1,z1],[xA,y1,z1],P.coppi); });      // falda sola sulle navatelle, a 14 m contro il muro della navata
+    B.scatola(xE-xA,.5,1.08,xc,Y(12),0,P.mattone).falde(xE-xA+.06,.16,1.24,xc,Y(17),0,P.coppi,0,P.mattone);      // il muro alto della navata fino a 17 m, il tetto fino al colmo a 18,6
+    B.cilindro(.54,Y(17),xA,0,0,P.mattone,null,pc?20:14).cono(.58,.16,xA,Y(17),0,P.coppi,pc?20:14);      // l'abside
+    B.sv=.025; B.infisso='finestra'; B.mostra=pc?{s:.022,c:MS}:null;
+    [1,-1].forEach(function(s){ var a=-s*(xE-xA-.4)/2+xc, b=s*(xE-xA-.4)/2+xc; B.aperture(a,s*.54,b,s*.54,8,Y(14),.198,.13); });      // otto finestre alte per lato, da 14,0 a 16,0 m (Letarouilly)
+    [-.5,0,.5].forEach(function(d){ var b=PI+d; B.vano(xA+.544*Math.cos(b),Y(14),.544*Math.sin(b),Math.sin(b),-Math.cos(b),.13,.198); });      // le tre finestre sopra l'abside, poi murate (Rohault)
+    B.occhio(xE+.036,Y(17.75),0,0,1,.06);      // l'occhio nel timpano, sul lato dell'ingresso
+    B.sv=null; B.mostra=null; B.infisso=null;
  }},
  /* San Paolo dei tre imperatori: «un edificio a cinque navate, con 80 colonne e un quadriportico» (it.wikipedia), lunga 131 m e larga 65, alta 29,70; transetto alto quanto la navata. Larghezze delle navate indicative. */
  {id:'paolo', nome:'San Paolo fuori le mura', x:-70.1,z:375.7, ry:2.98, zone:[[0,0,10],[8,0,7]], et:1, fa:function(B){
@@ -9501,7 +9544,7 @@ var INGRESSI={colosseo:'giro', colosso:null, metasudans:null, circo:'giro', obel
   tiberiana:'giro', pantheon:'scala', odeon:'giro', domiziano:'giro', traiano:null, tito:'scala', caracalla:'giro', diocleziano:'giro', massenzio:'scala', colossocostantino:null,
   venere:'scala', arcotito:'giro', santamarianova:'scala', adriano:null, augusto:null, pompeo:'giro', marcello:'giro', apollo:'scala', bellona:'scala', laterano:'x+',
   patriarchio:'giro', triclinioleone:'giro', curiaantica:'scala', curia:'scala', santadriano:'scala', pietro:'scala', obeliscovaticano:null, circonerone:null, necropolivaticana:null, necropolitrionfale:null, vicoiugario:null, insulaaracoeli:null, castoriflaminio:'scala', calderari:'giro', porticofilippo:null,
-  sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.739,1.55]], lorenzo:'x+', lorenzopelagio:'x+', agnese:'x+', costanza:'giro', agneseonorio:'x+',
+  sole:'giro', arcocostantino:'giro', termecostantino:'giro', dioscuri:null, croce:[[2.739,1.55]], lorenzo:'x+', lorenzopelagio:[[.09,1.1]], agnese:'x+', costanza:'giro', agneseonorio:'x+',
   paolo:'x+', paolocostantino:'x+', sabina:[[2.77,1.29],[2.77,-1.29]], mariamaggiore:'x+',      // sabina (giro «Basiliche cristiane»): le porte del nartece sui lati corti, nord e sud (Krautheimer), in coordinate della geometria scalata (0,62)
  stefano:'giro', cosma:'giro', foca:null, monasteripietro:'giro', monasteripietro2:'giro', andreapietro:'giro',
   rotondavaticana:null, petronilla:'giro', campanilepietro:null, porticopietro:'giro', episcopiapietro:'giro', scholae:'giro', scholae2:'giro', ospizionaumachia:'giro', mulini:null,

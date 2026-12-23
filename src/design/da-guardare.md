@@ -2499,3 +2499,13 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LE CASE: la domus in 3D, prima col tetto e poi aperta.
 - Aprire due battaglie di fila (Adrianopoli, poi Campi Catalaunici): la seconda prima non partiva.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 294 (23 dicembre 2026, pomeriggio): il Colosseo e il cielo
+
+- IL COLOSSEO: la battaglia navale nell'80, i restauri dopo il fulmine, i gladiatori, il monaco Telemaco, i crolli fino a oggi. La piantina dell'80 mostra quanto spazio resta nella valle.
+- IL CIELO, IL FIUME: scene nuove in ogni quadro; l'angelo sul mausoleo, il tetto di San Paolo, la piena che sale sui gradini.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
+
+## Scheda 295 (23 dicembre 2026, pomeriggio): chiese fuori le mura
+
+- SANTA COSTANZA e SANT'AGNESE sulla via Nomentana, SAN LORENZO sulla Tiburtina: ricostruite sulle misure pubblicate.
+- Nell'800, accanto a Santa Costanza, la grande basilica abbandonata è una rovina senza tetto con i pilastri in piedi.

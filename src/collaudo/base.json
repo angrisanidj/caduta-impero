@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-23T07:33:53.868Z",
- "commit": "365a071",
- "costruzione_ms": 46711,
+ "quando": "2026-12-23T12:47:59.801Z",
+ "commit": "4fd0a31",
+ "costruzione_ms": 130577,
  "anni": {
   "235": {
    "anno": 235,
@@ -7037,16 +7037,16 @@
     }
    },
    "tempi": {
-    "prepara": 1636,
-    "strade": 734,
-    "piani": 193,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 90,
-    "ingressi": 69,
-    "ingombri": 788,
-    "facce": 225,
-    "gente": 280
+    "prepara": 1492,
+    "strade": 576,
+    "piani": 206,
+    "acquedotti": 11,
+    "appoggio": 36,
+    "scale": 72,
+    "ingressi": 54,
+    "ingombri": 850,
+    "facce": 283,
+    "gente": 443
    },
    "dati": {
     "tappe": 59,
@@ -7067,7 +7067,7 @@
     "giri": 72,
     "fermo": true
    },
-   "ms": 4595
+   "ms": 4719
   },
   "300": {
    "anno": 300,
@@ -14109,16 +14109,16 @@
     }
    },
    "tempi": {
-    "prepara": 1850,
-    "strade": 765,
-    "piani": 198,
-    "acquedotti": 9,
-    "appoggio": 40,
-    "scale": 77,
-    "ingressi": 53,
-    "ingombri": 789,
-    "facce": 269,
-    "gente": 389
+    "prepara": 1762,
+    "strade": 787,
+    "piani": 294,
+    "acquedotti": 10,
+    "appoggio": 35,
+    "scale": 66,
+    "ingressi": 57,
+    "ingombri": 760,
+    "facce": 284,
+    "gente": 470
    },
    "dati": {
     "tappe": 59,
@@ -14133,13 +14133,13 @@
    },
    "peso": {
     "disegni": 246,
-    "triangoli": 2684156,
+    "triangoli": 2684144,
     "programmi": 93,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5573
+   "ms": 5162
   },
   "410": {
    "anno": 410,
@@ -18449,16 +18449,16 @@
     }
    },
    "tempi": {
-    "prepara": 1747,
-    "strade": 642,
-    "piani": 205,
-    "acquedotti": 4,
-    "appoggio": 25,
-    "scale": 72,
-    "ingressi": 63,
-    "ingombri": 791,
-    "facce": 228,
-    "gente": 331
+    "prepara": 1928,
+    "strade": 858,
+    "piani": 352,
+    "acquedotti": 17,
+    "appoggio": 49,
+    "scale": 200,
+    "ingressi": 108,
+    "ingombri": 1451,
+    "facce": 371,
+    "gente": 865
    },
    "dati": {
     "tappe": 59,
@@ -18473,13 +18473,13 @@
    },
    "peso": {
     "disegni": 282,
-    "triangoli": 2896045,
+    "triangoli": 2896033,
     "programmi": 93,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4699
+   "ms": 7169
   },
   "550": {
    "anno": 550,
@@ -22980,16 +22980,16 @@
     }
    },
    "tempi": {
-    "prepara": 1788,
-    "strade": 686,
-    "piani": 207,
-    "acquedotti": 7,
-    "appoggio": 24,
-    "scale": 74,
-    "ingressi": 68,
-    "ingombri": 855,
-    "facce": 250,
-    "gente": 19
+    "prepara": 1481,
+    "strade": 626,
+    "piani": 198,
+    "acquedotti": 6,
+    "appoggio": 30,
+    "scale": 72,
+    "ingressi": 60,
+    "ingombri": 854,
+    "facce": 317,
+    "gente": 32
    },
    "dati": {
     "tappe": 59,
@@ -23004,13 +23004,13 @@
    },
    "peso": {
     "disegni": 261,
-    "triangoli": 3528012,
+    "triangoli": 3528000,
     "programmi": 93,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4683
+   "ms": 4514
   },
   "800": {
    "anno": 800,
@@ -26473,8 +26473,8 @@
        "monumento": "tito"
       },
       {
-       "x": 2995,
-       "z": -1116,
+       "x": 2963,
+       "z": -1122,
        "che": "San Lorenzo, la chiesa di Pelagio II: nessuna via entro 30 m",
        "quanto": 99,
        "dove": "San Lorenzo, la chiesa di Pelagio II",
@@ -26489,8 +26489,8 @@
        "monumento": "agnese"
       },
       {
-       "x": 2782.5,
-       "z": -3385,
+       "x": 2791,
+       "z": -3377,
        "che": "Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m",
        "quanto": 99,
        "dove": "Sant'Agnese, la chiesa di Onorio I",
@@ -27651,16 +27651,16 @@
     }
    },
    "tempi": {
-    "prepara": 1942,
-    "strade": 626,
-    "piani": 305,
-    "acquedotti": 11,
-    "appoggio": 41,
-    "scale": 90,
-    "ingressi": 129,
-    "ingombri": 1013,
-    "facce": 285,
-    "gente": 43
+    "prepara": 2431,
+    "strade": 837,
+    "piani": 267,
+    "acquedotti": 8,
+    "appoggio": 24,
+    "scale": 71,
+    "ingressi": 68,
+    "ingombri": 831,
+    "facce": 219,
+    "gente": 28
    },
    "dati": {
     "tappe": 59,
@@ -27675,13 +27675,13 @@
    },
    "peso": {
     "disegni": 272,
-    "triangoli": 3770452,
+    "triangoli": 3770440,
     "programmi": 93,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5617
+   "ms": 5900
   },
   "852": {
    "anno": 852,
@@ -31197,8 +31197,8 @@
        "monumento": "tito"
       },
       {
-       "x": 2995,
-       "z": -1116,
+       "x": 2963,
+       "z": -1122,
        "che": "San Lorenzo, la chiesa di Pelagio II: nessuna via entro 30 m",
        "quanto": 99,
        "dove": "San Lorenzo, la chiesa di Pelagio II",
@@ -31213,8 +31213,8 @@
        "monumento": "agnese"
       },
       {
-       "x": 2782.5,
-       "z": -3385,
+       "x": 2791,
+       "z": -3377,
        "che": "Sant'Agnese, la chiesa di Onorio I: nessuna via entro 30 m",
        "quanto": 99,
        "dove": "Sant'Agnese, la chiesa di Onorio I",
@@ -32863,16 +32863,16 @@
     }
    },
    "tempi": {
-    "prepara": 2058,
-    "strade": 573,
-    "piani": 186,
-    "acquedotti": 9,
-    "appoggio": 49,
-    "scale": 109,
-    "ingressi": 134,
-    "ingombri": 1065,
-    "facce": 277,
-    "gente": 102
+    "prepara": 2125,
+    "strade": 695,
+    "piani": 196,
+    "acquedotti": 6,
+    "appoggio": 38,
+    "scale": 71,
+    "ingressi": 64,
+    "ingombri": 786,
+    "facce": 256,
+    "gente": 60
    },
    "dati": {
     "tappe": 59,
@@ -32887,18 +32887,18 @@
    },
    "peso": {
     "disegni": 260,
-    "triangoli": 3780965,
+    "triangoli": 3780953,
     "programmi": 93,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5566
+   "ms": 5248
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 24448,
+  "ms": 28783,
   "errori": 0,
   "testi": []
  },
