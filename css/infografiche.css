@@ -2505,3 +2505,25 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-nv-titolo{font-family:var(--serif,'EB Garamond',serif);font-style:italic;font-weight:600;fill:#FFFBF0;paint-order:stroke;stroke:rgba(16,52,66,.5);stroke-width:2.5px;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.ig-nv-anello{animation:none}}
 .ig-k-su.ig-nv-su{fill:#6B5A3C;opacity:.85}
+/* Valeriano, rifatta (23 dicembre 2026): nastri con la punta in testa, scene del plastico, targhe */
+.ig-nastro{opacity:0;transition:opacity .4s}.ig-nastro.vis{opacity:1}.ig-nastro.vis.velato{opacity:.4}
+.ig-nastro-b{fill:none;stroke:#FFFDF6;stroke-linecap:round;opacity:.92}.ig-nastro-l{fill:none;stroke-linecap:round}.ig-nastro-p{stroke:#FFFDF6;stroke-width:1.6px;stroke-linejoin:round}
+.ig-v-targa{fill:rgba(255,252,243,.94);stroke:#D9C79E;stroke-width:1px}.ig-v-targa.forte{fill:#7E1F2D;stroke:#E9C987}
+.ig-v-targa-a{font-family:var(--cap);font-size:30px;font-weight:700;fill:#7E1F2D}.ig-v-targa-f{font-family:var(--ui);font-size:17px;font-weight:800;letter-spacing:.14em;fill:#FFF3D6}
+.ig-v-targa-b{font-family:var(--ui);font-size:12.5px;font-weight:500;fill:#4A3E30}.ig-v-targa.forte~.ig-v-targa-b{fill:#FBEBD0}
+/* Ponte Milvio rifatta (23 dicembre 2026) */
+.ig-ling rect{fill:rgba(255,252,243,.9);stroke:#D9C79E;stroke-width:1px;transition:fill .4s}.ig-ling.ora rect{fill:#7E1F2D;stroke:#E9C987}
+.ig-ling-a{font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.1em;fill:#6A2430}.ig-ling-b{font-family:var(--ui);font-size:11px;fill:#5F554B}.ig-ling.ora .ig-ling-a{fill:#FFF3D6}.ig-ling.ora .ig-ling-b{fill:#F3DDB4}
+.ig-m-chi{font-family:var(--cap);font-size:18px;font-weight:700;fill:#7E1F2D}.ig-m-chi-t{font-family:var(--ui);font-size:12px;fill:#4A3E30}.ig-m-fa-t{font-family:var(--ui);font-size:13px;fill:#3A3026}
+.ig-m-fascia{fill:#FBF6EB}.ig-m-acq{fill:#F2FBFA!important;stroke:rgba(20,70,82,.7)!important;font-style:italic}.ig-m-e-c{fill:#8E211A!important}.ig-m-e-m{fill:#5E1F7E!important}
+.ig-m-ferri-a{fill:none;stroke:#FFE08A;stroke-width:2.4px}
+.ig-potere.ig-f{opacity:0}.ig-potere.ig-f.vis{opacity:.95}
+.ig-m-lieve{font-size:11px;font-weight:500}
+/* Poitiers rifatta (23 dicembre 2026) */
+.ig-po-foglio{fill:#FFFCF4;stroke:#D9CBB0;stroke-width:1}
+.ig-po-palla{fill:#EADFC8;stroke:#B79F77;stroke-width:1}.ig-po-palla.on{fill:#7E1F2D;stroke:#7E1F2D}
+.ig-po-brace{fill:#FF9B3D;opacity:.35}
+.ig-po-fiam{transform-box:fill-box;transform-origin:50% 100%;animation:ig-po-guizza .8s ease-in-out infinite alternate}
+@keyframes ig-po-guizza{0%{transform:scale(1,.92) skewX(-3deg)}50%{transform:scale(.94,1.08) skewX(2deg)}100%{transform:scale(1.04,.97) skewX(4deg)}}
+.ig-po-fila{opacity:0;transition:opacity .5s}.ig-po-fila.vis{opacity:1}.ig-po-fila.ig-po-giu{opacity:.24}
+@media (prefers-reduced-motion:reduce){.ig-po-fiam{animation:none}}

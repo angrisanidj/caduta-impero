@@ -1889,3 +1889,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1667 | LE NAVI: le coste seguono la tappa più vicina della carta grande; dal 642 si usano i confini della tappa del 663, perché la precedente è del 630, prima di Alessandria. |
 | 1668 | CAPO BON: numero delle navi, forma dei brulotti e gesti di Giovanni sono disegno nostro su Procopio (Guerra vandalica I 6). |
 | 1669 | NON PROVATI: iPhone e Android veri, Safari, Firefox per Capo Bon e Le navi. |
+| 1670 | VALERIANO, PONTE MILVIO, POITIERS: vesti, armi, numero e posto delle figure sono disegno nostro; detto sulla tavola e in «Fonti e avvertenze». |
+| 1671 | POITIERS: i confini dell'Aquitania di Eudo sono quelli della regione della carta, approssimativi; il luogo della battaglia è ignoto e la tavola lo scrive. |
+| 1672 | VALERIANO: lo sgabello è solo in Lattanzio, ostile all'imperatore; la targa dice «Ipotesi». |
+| 1673 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le tre infografiche. |

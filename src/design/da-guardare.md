@@ -2472,3 +2472,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - CAPO BON: si leggono i tre poteri sulla carta? Niente tagliato? La battaglia e la morte di Giovanni.
 - CARTA GRANDE dal 439 al 526: il regno dei Vandali è arancio.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 290 (23 dicembre 2026, mezzogiorno): Valeriano, Ponte Milvio, Poitiers
+
+- VALERIANO: la freccia dei Persiani cresce nel verso giusto? La scena sotto la carta cambia a ogni passo; lo sgabello porta la scritta «Ipotesi».
+- PONTE MILVIO: si leggono i confini di chi governa? La battaglia e la rotta sul Tevere si seguono? La legenda sotto il disegno.
+- POITIERS: i due racconti su Eudo, i sette giorni, il muro dei Franchi, la morte di Abd al-Rahman nelle due versioni, le tende vuote all'alba.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
