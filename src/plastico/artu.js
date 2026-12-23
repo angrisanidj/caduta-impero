@@ -76,4 +76,4 @@ function dueFormati(nome,fn){ Q[nome]=function(){ var r=fn(false); r.L=1500; r.A
 PL.artu={S:S,dado:dado,mix:mix,rum:rum,terreno:terreno,erba:erba,acqua:acqua,pietra:pietra,albero:albero,pino:pino,P:P,CAV:CAV,scafo:scafo,remi:remi,scudi:scudi,esci:esci,luceF:luceF,dueFormati:dueFormati,Q:Q};
 dueFormati('imbarco',imbarco); dueFormati('vallo',vallo);
 })();
-document.write('<script src=/src/plastico/navi.js><\/script><script src=/src/plastico/artu2.js><\/script><script src=/src/plastico/artu-b.js><\/script><script src=/src/plastico/artu-c.js><\/script><script src=/src/plastico/artu-d.js><\/script>');
+document.write('<script src=/src/plastico/navi.js><\/script><script src=/src/plastico/artu2.js><\/script><script src=/src/plastico/artu-b.js><\/script><script src=/src/plastico/artu-c.js><\/script><script src=/src/plastico/artu-d.js><\/script><script src=/src/plastico/artu-e.js><\/script>');

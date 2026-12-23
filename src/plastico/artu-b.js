@@ -59,37 +59,62 @@ function fiamme(G,x,y,z,h,R,k){ (G.fumi=G.fumi||[]); var i, n=Math.round(12*(k||
   for(i=0;i<n;i++){ var a=R()*6.28, d=R()*h*.34, hh=h*(.4+R()*.85), ww=hh*(.26+R()*.14), m=new T.SpriteMaterial({map:texFiamma(i%4),transparent:true,depthWrite:false,opacity:.96}), sp=new T.Sprite(m); sp.position.set(x+Math.cos(a)*d,y+hh*.5,z+Math.sin(a)*d*.6+.05*i/n); sp.scale.set(ww,hh,1); m.rotation=(R()-.5)*.22; G.fumi.push(sp); } }
 A.fiamme=fiamme;
 function tavolo(G,x,z,w,d,h,col){ G.tipo=6; G.scatola(x,h-.08,z,w,.08,d,0,col||'#8a6a42'); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){ G.scatola(x+q[0]*(w/2-.1),0,z+q[1]*(d/2-.1),.1,h-.08,.1,0,'#6f5030'); }); G.tipo=0; }
-/* ---------- 5. dentro le mura, una sala di legno (Wroxeter, Birdoswald) ---------- */
-function citta3(v){ var G=new S(), R=dado(12), i, hf=function(x,z){ return .04*Math.sin(x*.7)*Math.sin(z*.6); };
-  suolo(G,hf,-24,24,-18,22,1.0,function(x,z,y,m){ return mix(mix('#9a9266','#7a8450',m),'#a79a74',Math.max(0,.35-Math.abs(z-3.8)*.08)); });
-  ciuffi(G,hf,R,600,-20,20,-14,18,'#8c9650','#6f8248');
-  /* la strada romana a lastroni, con buchi */
-  G.tipo=1; for(var x=-24;x<24;x+=1.3){ for(var z=7.2;z<10;z+=1.3) if(R()>.15) G.quad([x,.05,z],[x,.05,z+1.2],[x+1.2,.05,z+1.2],[x+1.2,.05,z],mix('#a8a498','#8e8a7c',R())); } G.tipo=0;
-  /* la basilica delle terme in rovina, sul fondo a sinistra: muro altissimo con due grandi archi, colonne tronche, pietre cadute */
-  G.tipo=2; G.pannello([-9,-6.4],[1.5,-6.4],0,8.4,[{u:2.9,w:3.0,b:0,h:5.4,arco:1},{u:7.7,w:3.0,b:0,h:5.4,arco:1}],1.4,[0,-1],'#b9a885',[8.4,8.0,7.2,6.7,6.9,7.6,8.2,7.9,7.3,6.4,6.0]); G.tipo=0;
-  G.tipo=2; G.scatola(-9,0,-6.7,1.4,8.2,1.6,0,'#b3a380'); G.scatola(1.5,0,-6.7,1.3,7.0,1.6,0,'#b3a380'); G.tipo=0;
-  [[-6.6,-3.6,3.1],[-4.4,-3.5,4.4],[-2.2,-3.6,2.3]].forEach(function(c){ A.colonna(G,c[0],0,c[1],c[2],.45); });
-  
-  /* la sala di legno: pali, assi, tetto di paglia; porta aperta; sale dentro le rovine */
-  var hx=4.2, hz=-2.2, hw=6.4, hd=3.8; G.tipo=3; G.scatola(hx,0,hz,hw+.8,.3,hd+.8,0,'#9a9486'); G.tipo=0;
-  G.tipo=6; G.scatola(hx,.3,hz,hw,2.8,hd,0,'#a68858'); G.tipo=0; G.tipo=4; G.tetto(hx,3.1,hz,hw,hd,1.8,0,'#8a7648','#a68858',.8); G.tipo=0;
-  var Pp=new PL.Penna(G,M0(),6); for(i=0;i<8;i++) Pp.arto(V(hx-hw/2+.3+i*.85,.3,hz+hd/2+.08),V(hx-hw/2+.3+i*.85,3.1,hz+hd/2+.08),.11,.11,'#5a4430',1);
-  G.tipo=6; G.scatola(hx+.6,.3,hz+hd/2+.04,1.3,2.1,.08,0,'#2b2118'); G.scatola(hx+.6,2.45,hz+hd/2+.06,1.6,.14,.12,0,'#6f5030'); G.scatola(hx-.15,1.35,hz+hd/2+.06,.14,2.2,.12,0,'#6f5030'); G.scatola(hx+1.35,1.35,hz+hd/2+.06,.14,2.2,.12,0,'#6f5030'); G.scatola(hx-2.0,.3,hz+hd/2+.04,1.2,1.0,.06,0,'#6a5236'); G.tipo=0;
-  /* il fabbro all'incudine, col fuoco della fucina */
-  G.tipo=1; G.scatola(1.0,0,2.0,.9,.6,.5,0,'#6f6b64'); G.scatola(.8,.6,2.0,.8,.2,.45,0,'#4a4a4e'); G.tipo=0;
-  var sm=U(G,0,.1,1.9,-20,'colpisce',2,{veste:'#8a7a56',lunga:false,calzoni:'#6d5a42',pelle:'#c98f68',capelli:'#2a1c12',barba:1,alto:1.84,maniche:true,fine:16,ritocca:{L:8}});
-  var hm=sm.mani&&sm.mani[0]?sm.mani[0].clone().applyMatrix4(sm.M):V(.3,1.7,1.9); var Ph=new PL.Penna(G,M0(),8); Ph.arto(hm,V(hm.x+.16,hm.y+.12,hm.z-.12),.03,.03,'#6a4a2a',1); Ph.arto(V(hm.x+.1,hm.y+.1,hm.z-.07),V(hm.x+.3,hm.y+.2,hm.z-.2),.07,.07,'#55585e',1);
-  G.tipo=1; G.scatola(2.7,0,2.3,1.1,.8,.9,0,'#7a766e'); G.tipo=0; fiamme(G,2.7,.82,2.3,.7,R,.9); var Pb=new PL.Penna(G,M0(),8); Pb.ell(V(2.7,.78,2.3),[.38,.06,.32],'#e6772a');
-  /* una donna al telaio verticale (pesi di terracotta in basso), un'altra al fuoco con il paiolo, bambini, maiali, sacchi */
-  G.tipo=6; [[6.8,1.0],[8.3,1.0]].forEach(function(q){ G.scatola(q[0],0,q[1],.12,2.5,.12,0,'#6f5030'); }); G.scatola(7.55,2.4,1.0,1.8,.12,.12,0,'#6f5030'); G.tipo=0; for(i=0;i<9;i++){ G.quad([6.9+i*.15,2.3,1.0],[6.9+i*.15+.03,2.3,1.0],[6.9+i*.15+.03,.7,1.0],[6.9+i*.15,.7,1.0],'#d9ccae'); G.quad([6.9+i*.15,.7,1.0],[6.9+i*.15+.03,.7,1.0],[6.9+i*.15+.03,2.3,1.0],[6.9+i*.15,2.3,1.0],'#d9ccae'); var Pw=new PL.Penna(G,M0(),6); Pw.ell(V(6.98+i*.15,.55,1.0),[.06,.09,.06],'#b8693f'); }
-  G.tipo=0; G.quad([6.9,2.3,.98],[8.2,2.3,.98],[8.2,1.85,.98],[6.9,1.85,.98],'#b8563e'); G.quad([6.9,1.85,.98],[8.2,1.85,.98],[8.2,2.3,.98],[6.9,2.3,.98],'#b8563e');
-  donna(G,0,7.55,1.8,-90,'porta',1,{alto:1.72,ritocca:{Bd:[85,20,40],Bs:[85,20,40]},veste:'#7c8f5a'});
-  donna(G,0,-3.1,4.0,30,'fermo',3,{alto:1.68,ritocca:{Bd:[75,15,70]}}); G.tipo=0; var Pf=new PL.Penna(G,M0(),12); Pf.arto(V(-3.9,.5,4.7),V(-3.9,.1,4.7),.5,.62,'#3a3835'); Pf.ell(V(-3.9,.85,4.7),[.46,.34,.46],'#4a4642'); fiamme(G,-3.9,.05,4.7,.5,R,.6);
-  bimbo(G,0,-2.3,5.5,-150,'passo2',0,{alto:1.2}); bimbo(G,0,1.9,5.2,10,'fermo',2,{alto:1.0});
-  civ(G,0,3.3,4.6,150,'porta',4,{alto:1.78,lunga:false,ritocca:{Bd:[70,12,60],Bs:[70,12,60]}});
-  [[-6.4,5.2,.4,'#d9b1a0'],[-5.1,6.1,2.4,'#8a6a58'],[-7.4,6.4,.9,'#d9b1a0']].forEach(function(q){ var Pg=new PL.Penna(G,M0(),8), y=0; Pg.ell(V(q[0],y+.42,q[1]),[.65,.36,.32],q[3]); Pg.ell(V(q[0]+.62,y+.45,q[1]),[.22,.22,.2],q[3]); [[.4,.15],[.4,-.15],[-.4,.15],[-.4,-.15]].forEach(function(w){ Pg.arto(V(q[0]+w[0],y+.3,q[1]+w[1]),V(q[0]+w[0],y,q[1]+w[1]),.06,.04,q[3],1); }); });
-  G.tipo=6; for(i=0;i<4;i++) G.cilindro(-.8+i*.62,0,-.3,.3,.9,'#8a6a42',8,.3); [[7.9,3.3],[8.7,3.7]].forEach(function(q){ G.scatola(q[0],0,q[1],1.0,.8,.8,.2,'#a27a4a'); }); G.tipo=0; for(i=0;i<8;i++){ G.tipo=6; G.scatola(-12+i*1.3,0,10.9,.12,1.1,.12,0,'#6f5030'); G.tipo=0; } G.tipo=6; G.scatola(-7.5,.95,10.9,9.4,.1,.1,0,'#6f5030'); G.tipo=0;
-  return esci2(G,{cx:v?2.4:3.2,cz:v?1.0:1.0,w:v?8:11,el:21,y:1.7},{raggio:26,sole:[-.55,.46,.62]}); }
+/* ---------- 5. la sala di legno di Birdoswald, sul Vallo (rifatta il 23 dicembre 2026 sul rapporto di scavo) ----------
+   Wilmott, Birdoswald, English Heritage Archaeological Report 14, 1997, pp. 214 e 223-224, figg. 150 e 154 (lette e guardate): edificio 200, 23 x 8,60 m; cinque coppie di basi di pietra, quattro campate di 3, 9, 6 e 3 m,
+   porte opposte nella campata larga; un lato lungo sopra il muro del granaio romano (edificio 198), testata ovest allineata alla porta del forte; tetto «probably thatched», pareti forse di zolle; travi curve a coppie
+   (cruck) solo proposte dagli scavatori. Altezze, cantiere in corso, granaio a rudere, persone e porta del forte: schema. */
+function citta3(v){ var G=new S(), R=dado(12), i, j, k, hf=function(x,z){ return .05*Math.sin(x*.7)*Math.sin(z*.6); }, TH=.62, ct=Math.cos(TH), st=Math.sin(TH), OX=v?-3.0:-4.6, OZ=v?1.2:.9;
+  function L(u,w,y){ return [OX+u*ct+w*st,y,OZ-u*st+w*ct]; }      // u lungo la sala (0 la testata verso di noi), w di traverso (+ verso chi guarda)
+  function LV(u,w,y){ var p=L(u,w,y); return V(p[0],p[1],p[2]); }
+  function box(u0,u1,w0,w1,y0,y1,col){ var A0=L(u0,w0,y0),B0=L(u1,w0,y0),C0=L(u1,w1,y0),D0=L(u0,w1,y0),A1=L(u0,w0,y1),B1=L(u1,w0,y1),C1=L(u1,w1,y1),D1=L(u0,w1,y1); G.quad(A1,D1,C1,B1,col); G.quad(D0,C0,C1,D1,col); G.quad(B0,A0,A1,B1,col); G.quad(C0,B0,B1,C1,col); G.quad(A0,D0,D1,A1,col); }
+  suolo(G,hf,-26,26,-24,20,1.0,function(x,z,y,m){ return mix(mix('#8f9660','#7a8b50',m),'#a99b74',Math.max(0,.55-Math.hypot(x+3,z-4)*.07)); });
+  ciuffi(G,hf,R,620,-20,20,-18,16,'#8c9650','#6f8248');
+  /* il granaio romano a rudere, sul lato verso chi guarda: muri bassi coi contrafforti, pavimento sfondato */
+  function muro(u0,u1,w,hA,hB){ G.tipo=2; var n=Math.max(1,Math.round((u1-u0)/1.15)), q; for(q=0;q<n;q++){ var h=hA+(hB-hA)*q/n+(R()-.5)*.36; box(u0+(u1-u0)*q/n,u0+(u1-u0)*(q+1)/n,w-.42,w+.42,-.1,Math.max(.25,h),mix('#b0a88f','#978f78',R())); } G.tipo=0; }
+  function muroW(w0,w1,u,hA,hB){ G.tipo=2; var n=Math.round((w1-w0)/1.1), q; for(q=0;q<n;q++) box(u-.42,u+.42,w0+(w1-w0)*q/n,w0+(w1-w0)*(q+1)/n,-.1,Math.max(.25,hA+(hB-hA)*q/n+(R()-.5)*.3),mix('#b0a88f','#978f78',R())); G.tipo=0; }
+  muro(2.6,24,9.4,.7,1.5); muroW(4.9,9.4,2.6,.95,.6); G.tipo=2; for(i=0;i<5;i++) box(5.2+i*3.9,6.2+i*3.9,9.8,10.6,-.1,.7+R()*.5,'#a39b84'); G.tipo=0;
+  G.tipo=1; for(i=0;i<60;i++){ var su=3.3+R()*18, sw=5.2+R()*3.7; box(su,su+.55+R()*.4,sw,sw+.5+R()*.3,.0,.07+R()*.08,mix('#a29b89','#878070',R())); } G.tipo=0;
+  /* le basi di pietra e le cinque coppie di travi curve */
+  var UU=[1,4,13,19,22], PU=new PL.Penna(G,M0(),10), RG=6.6, pr=[[3.75,.12],[3.72,1.3],[3.45,2.5],[2.75,3.7],[1.65,5.05],[.06,RG]];
+  UU.forEach(function(u,n){ [1,-1].forEach(function(s1){ G.tipo=1; box(u-.5,u+.5,s1*3.75-.5,s1*3.75+.5,0,.14,'#9b9484'); G.tipo=0; if(n>2) return; for(k=0;k<pr.length-1;k++) PU.arto(LV(u,s1*pr[k][0],pr[k][1]),LV(u,s1*pr[k+1][0],pr[k+1][1]),.19-.012*k,.178-.012*k,k%2?'#8f6a3f':'#94704a',1); });
+    if(n<3){ PU.arto(LV(u,-3.2,2.85),LV(u,3.2,2.85),.12,.12,'#7d5a35',1); PU.arto(LV(u,-1.75,4.75),LV(u,1.75,4.75),.1,.1,'#7d5a35',1); } });
+  /* colmo e arcarecci, scoperti fin dove arriva la paglia */
+  [[0,RG+.12,.12],[1.62,5.2,.08],[-1.62,5.2,.08],[2.85,3.75,.08],[-2.85,3.75,.08]].forEach(function(q){ PU.arto(LV(-.2,q[0],q[1]),LV(23,q[0],q[1]),q[2],q[2],'#8a673e',1); });
+  /* correntini sul tratto ancora senza paglia */
+  function falda(s1,f){ var w=4.75*f, y=RG+.2-(RG+.2-2.0)*f+Math.sin(f*Math.PI)*.42; return [s1*w,y]; }
+  for(i=0;i<9;i++) [1,-1].forEach(function(s1){ var u=.15+i*.62, a=falda(s1,.02), b=falda(s1,.5), c=falda(s1,1); PU.arto(LV(u,a[0],a[1]),LV(u,b[0],b[1]-.02),.045,.045,'#a5814f',1); PU.arto(LV(u,b[0],b[1]-.02),LV(u,c[0],c[1]),.045,.045,'#a5814f',1); });
+  /* la paglia a mazzi, dalla gronda al colmo: file sfalsate, orlo rotto verso la testata */
+  var NR=26; [1,-1].forEach(function(s1){ for(j=0;j<NR;j++){ var f1=1.03-j/NR, f0=Math.max(0,f1-2.1/NR), u=5.1+j*.18+R()*.35; while(u<23.7){ var du=.07+R()*.075, a=falda(s1,f0), b=falda(s1,Math.min(1.05,f1+R()*.022)), up=.075+R()*.045, c=mix(mix('#c9ab66','#a5834a',R()),'#8a7446',j===0?.3:R()*R()*.5+.12*Math.abs(Math.sin(u*1.3+j)));
+      var P0=L(u,a[0],a[1]+.05), P1=L(u+du,a[0],a[1]+.05), P2=L(u+du,b[0],b[1]+up), P3=L(u,b[0],b[1]+up); if(s1>0){ G.quad(P0,P3,P2,P1,c); G.quad(P3,L(u,b[0],b[1]-.05),L(u+du,b[0],b[1]-.05),P2,mix(c,'#6d5630',.5)); } else { G.quad(P1,P2,P3,P0,c); }
+      G.quad(L(u,a[0],a[1]-.02),P0,P3,L(u,b[0],b[1]-.03),mix(c,'#6d5630',.4)); u+=du; } } });
+  /* il colmo cucito: mazzi a cavallo e bacchette incrociate */
+  for(i=0;i<130;i++){ var uc=9.9+i*.108; [1,-1].forEach(function(s1){ var a0=L(uc,0,RG+.62), a1=L(uc+.108,0,RG+.62), b1=L(uc+.108,s1*.95,RG-.28+.4), b0=L(uc,s1*.95,RG-.28+.4+(i%2)*.05), cc=mix('#b9964f','#9c7c40',R()); if(s1>0) G.quad(a0,b0,b1,a1,cc); else G.quad(a1,b1,b0,a0,cc); }); if(i%7===0) PU.arto(LV(uc,.9,RG+.2),LV(uc+.8,.1,RG+.66),.025,.025,'#6a4d2c',1); }
+  /* le pareti di zolle, a corsi, con la porta nella campata larga; verso la testata ancora basse */
+  function zolle(w,u0,u1,alt){ var y=0,r=0; while(y<alt-.02){ var u=u0+(r%2?-.3:0); while(u<u1){ var l=.62+R()*.12, ua=Math.max(u0,u), ub=Math.min(u1,u+l); if(ub-ua>.06){ var hh=alt; if(ua<3.4) hh=Math.min(alt,.35+Math.max(0,ua)*.38); if(y<hh) box(ua+.012,ub-.012,w-.5,w+.5,y+.01,y+.205,mix(mix('#7f7446','#6c7a42',R()),'#5d5136',R()*.55)); } u+=l; } y+=.21; r++; } }
+  zolle(4.15,.2,7.7,1.95); zolle(4.15,9.5,23,1.95); zolle(-4.15,.2,23,1.95);
+  G.tipo=6; box(7.55,7.8,3.6,4.72,0,1.95,'#6f5030'); box(9.4,9.65,3.6,4.72,0,1.95,'#6f5030'); box(7.5,9.7,3.6,4.74,1.78,1.95,'#6f5030'); G.tipo=0; box(7.8,9.4,3.55,3.65,0,1.9,'#231b14');
+  /* la scala appoggiata alla falda, l'uomo che lega la paglia, i mazzi a terra */
+  function scala(u,w0,w1,y1){ [-.22,.22].forEach(function(d){ PU.arto(LV(u+d,w0,0),LV(u+d,w1,y1),.045,.045,'#7a5a34',1); }); for(k=1;k<9;k++){ var t=k/9; PU.arto(LV(u-.22,w0+(w1-w0)*t,y1*t),LV(u+.22,w0+(w1-w0)*t,y1*t),.03,.03,'#7a5a34',1); } }
+  scala(4.75,6.1,3.2,4.0);
+  var gr=function(d){ return -90+d; }, posto=function(u,w){ return L(u,w,0); }, q;
+  q=L(4.75,4.35,1.95); civ(G,q[1],q[0],q[2]+.12,120,'colpisce',1,{alto:1.78,lunga:false,ritocca:{Bd:[120,20,30],Bs:[110,16,30]},veste:'#a0623f'});
+  function mazzo(u,w,y,g,l){ for(k=0;k<9;k++){ var a=k*.7, dy=Math.abs(Math.sin(a))*.16+.05, dw=Math.cos(a)*.17; PU.arto(LV(u-Math.cos(g)*l/2,w+dw-Math.sin(g)*l/2,y+dy),LV(u+Math.cos(g)*l/2,w+dw*1.3+Math.sin(g)*l/2,y+dy*1.1),.05,.065,mix('#cfae63','#ab8a48',R()),1); } PU.arto(LV(u-.05,w-.2,y+.14),LV(u+.05,w+.2,y+.14),.19,.19,'#8a6a3a',1); }
+  [[-.9,6.0,0,.3],[-.7,6.5,0,.2],[-1.0,7.0,0,.35],[-.8,6.25,.3,.25],[-.85,6.75,.3,.3],[-3.0,-1.6,0,1.2]].forEach(function(b){ mazzo(b[0],b[1],b[2],b[3],1.5); });
+  /* tronchi e zolle pronte */
+  G.tipo=6; [[-3.4,1.9],[-3.4,2.35],[-3.3,2.1]].forEach(function(b,n){ PU.arto(LV(b[0]-.2,b[1]-2.2,.17+(n===2?.3:0)),LV(b[0]+.6,b[1]+1.6,.17+(n===2?.3:0)),.17,.15,'#8f6a42',1); }); G.tipo=0;
+  for(i=0;i<12;i++) box(1.0+(i%4)*.66,1.6+(i%4)*.66,6.9+Math.floor(i/4)*.02,7.5,Math.floor(i/4)*.21,Math.floor(i/4)*.21+.2,mix('#7f7446','#6c7a42',R()));
+  /* le persone: chi porta i mazzi e le zolle, il capo che indica, una donna con la cesta, i bambini, un cane */
+  var dove=v?[[-1.6,5.2],[1.6,8.6],[-2.6,3.6],[-3.2,6.6],[-2.2,8.2],[.1,9.4]]:[[-1.9,5.2],[1.9,8.7],[-3.9,4.4],[-4.6,7.2],[-3.1,8.4],[-.4,9.9]];
+  q=posto(dove[0][0],dove[0][1]); civ(G,hf(q[0],q[2]),q[0],q[2],60,'porta',3,{alto:1.8,lunga:false,ritocca:{Bd:[72,14,62],Bs:[72,14,62]},veste:'#8a6a4a'}); var fw=PL.v3(q[0],1.16,q[2]); for(k=0;k<8;k++){ var a9=k*.78; PU.arto(V(fw.x-.75,fw.y+.1*Math.sin(a9),fw.z-.42+.1*Math.cos(a9)),V(fw.x+.8,fw.y+.1*Math.sin(a9),fw.z-.42+.12*Math.cos(a9)),.05,.06,mix('#cfae63','#ab8a48',R()),1); }
+  q=posto(dove[1][0],dove[1][1]); civ(G,hf(q[0],q[2]),q[0],q[2],110,'porta',0,{alto:1.76,lunga:false,ritocca:{Bd:[68,12,60],Bs:[68,12,60]},veste:'#5b7f5a',barba:1});
+  q=posto(dove[2][0],dove[2][1]); U(G,hf(q[0],q[2]),q[0],q[2],35,'parla',1,{veste:'#8f5b3a',manto:'#2f5a96',clamide:1,collare:'#c9a24a',barba:1,capelli:'#4a3323',pelle:'#d8a77e',alto:1.88,fine:20,ritocca:{Bd:[104,24,20]}});
+  q=posto(dove[3][0],dove[3][1]); donna(G,hf(q[0],q[2]),q[0],q[2],20,'porta',2,{alto:1.7,manto:'#9a7a52',ritocca:{Bd:[70,14,58],Bs:[70,14,58]}});
+  q=posto(dove[4][0],dove[4][1]); bimbo(G,hf(q[0],q[2]),q[0],q[2],40,'passo2',0,{alto:1.2}); q=posto(dove[5][0],dove[5][1]); bimbo(G,hf(q[0],q[2]),q[0],q[2],150,'fermo',1,{alto:1.05});
+  q=L(1.1,-1.4,0); civ(G,0,q[0],q[2],-70,'lancia',2,{alto:1.8,lunga:false,veste:'#486a8f',lancia:null,ritocca:{Bd:[130,16,20]}});
+  /* la porta del forte, dietro la testata: due torri e l'arco, muro romano */
+  var gx=v?-6.6:-9.6, gz=v?-9.5:-7.6; G.tipo=2; G.scatola(gx-3.4,0,gz,3.6,7.4,3.6,TH,'#aaa28b'); G.scatola(gx+3.0,0,gz-4.4,3.6,6.3,3.6,TH,'#a39b84'); G.scatola(gx-3.4,7.4,gz,4.0,.3,4.0,TH,'#b9b19a'); G.pannello([gx-1.9,gz+.0],[gx+1.6,gz-2.5],0,4.6,[{u:2.1,w:2.4,b:0,h:3.6,arco:1}],1.2,[st,ct],'#aea68e',[4.6,4.5,4.2,4.4,4.0,3.7]); G.tipo=0;
+  sassi(G,hf,R,16,-13,12,2,12,.2,'#9a9382');
+  return esci2(G,{cx:v?.6:1.1,cz:v?1.5:1.9,w:v?8.8:15.5,el:v?21:20,y:v?2.5:2.5},{raggio:26,sole:[-.62,.5,.6]}); }
 /* ---------- 6. il monte Badon: il bastione di terra e la palizzata, da vicino ---------- */
 function badon3(v){ var G=new S(), R=dado(21), i, ZB=-3.6;
   var bank=function(z){ var d=(z-ZB)/1.5; return z<ZB+1.2?1.5*Math.exp(-d*d*.35)+Math.max(0,ZB-z)*.01:0; };

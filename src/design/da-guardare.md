@@ -2549,3 +2549,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TESTI: nuovi, da rileggere.
 - NUMERI CORRETTI: Pantheon (quadro del 126), Colosseo (quadro dell'80), Sacco (cronisti), Dove finirono i Romani, Senza soldi (nota).
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 301 (23 dicembre 2026, notte): i richiami alle infografiche
+
+- DOVE: sotto il testo di ogni tappa. Una sola: 271 (mura) e 312 (Ponte Milvio); due: 378 e 418; tre: 455; quattro: 546, che scorrono col dito o con le frecce.
+- CARTA DELL'IMPERO, 439-533: i Vandali ora sono giallo oro come nelle infografiche.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

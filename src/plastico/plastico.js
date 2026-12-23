@@ -35,8 +35,8 @@ Solidi.prototype={
     var g=new T.ExtrudeGeometry(f,{depth:prof,bevelEnabled:false,curveSegments:7}), m=new T.Matrix4(), q=Math.hypot(dentro[0],dentro[1])||1;
     m.set(dx/L,0,dentro[0]/q,P0[0], 0,1,0,y0, dz/L,0,dentro[1]/q,P0[1], 0,0,0,1); return this.geo(g,m,col); },
   /* il terreno (tipo 3, facce verso l'alto) è fatto a riquadri: colori e normali si fondono nei vertici che combaciano, se no si vede una scacchiera */
-  liscia:function(){ var m={}, t=this.t, p=this.p, n=this.n, c=this.c, i, k, q; for(i=0;i<t.length;i++) if(t[i]===3&&n[i*3+1]>.9){ k=Math.round(p[i*3]*200)+'_'+Math.round(p[i*3+1]*200)+'_'+Math.round(p[i*3+2]*200); q=m[k]||(m[k]=[0,0,0,0,0,0,0]); for(var j=0;j<3;j++){ q[j]+=c[i*3+j]; q[3+j]+=n[i*3+j]; } q[6]++; }
-    for(i=0;i<t.length;i++) if(t[i]===3&&n[i*3+1]>.9){ q=m[Math.round(p[i*3]*200)+'_'+Math.round(p[i*3+1]*200)+'_'+Math.round(p[i*3+2]*200)]; var l=Math.hypot(q[3],q[4],q[5])||1; for(j=0;j<3;j++){ c[i*3+j]=q[j]/q[6]; n[i*3+j]=q[3+j]/l; } } },
+  liscia:function(){ var m={}, t=this.t, p=this.p, n=this.n, c=this.c, i, k, q; for(i=0;i<t.length;i++) if(t[i]===3&&n[i*3+1]>(PL.grana?.35:.9)){ k=Math.round(p[i*3]*200)+'_'+Math.round(p[i*3+1]*200)+'_'+Math.round(p[i*3+2]*200); q=m[k]||(m[k]=[0,0,0,0,0,0,0]); for(var j=0;j<3;j++){ q[j]+=c[i*3+j]; q[3+j]+=n[i*3+j]; } q[6]++; }
+    for(i=0;i<t.length;i++) if(t[i]===3&&n[i*3+1]>(PL.grana?.35:.9)){ q=m[Math.round(p[i*3]*200)+'_'+Math.round(p[i*3+1]*200)+'_'+Math.round(p[i*3+2]*200)]; var l=Math.hypot(q[3],q[4],q[5])||1; for(j=0;j<3;j++){ c[i*3+j]=q[j]/q[6]; n[i*3+j]=q[3+j]/l; } } },
   maglia:function(mat){ this.liscia(); var g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3)); g.setAttribute('color',new T.Float32BufferAttribute(this.c,3)); g.setAttribute('tipo',new T.Float32BufferAttribute(this.t,1)); var m=new T.Mesh(g,mat||materia()); m.castShadow=m.receiveShadow=true; m.frustumCulled=false; return m; }
 };
 var MAT=null;
@@ -61,7 +61,8 @@ vec3 posa(vec2 q,float lu,float al,float giunto,float amp,vec3 c){ float r=floor
   else if(vT<7.5){ c*=.76+.3*m+.22*f; }
   else if(vT<8.5){ float q=fract(vP.y/.3), a=floor(vP.y/.3), u=vP.x*.5+vP.z*.5; c*=.84+.26*r3(vec3(u*1.1,a*3.1,vP.z*.4))+.12*(r3(vec3(u*9.,vP.y*3.,a))-.5); c*=mix(.62,1.,smoothstep(0.,.14,q)*smoothstep(1.,.9,q)); }
   else { float a=r3(vec3(vP.x*1.9+vP.z*.5,2.,vP.z*2.6-vP.x*.6)), b=r3(vec3(vP.x*5.+vP.z,5.,vP.z*7.-vP.x*2.)); c*=.86+.2*a+.12*b; c+=vec3(.13,.2,.2)*smoothstep(.7,.92,b)*smoothstep(.45,.75,a)*.55; }
-  diffuseColor.rgb=c; }`).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)); };
+  if(GRANA>.5&&vT>.5&&vT<7.5&&(vT<2.5||(vT>3.5&&vT<4.5)||vT>5.5)){ float a=r3(vP*vec3(11.,13.,11.)), b=r3(vP*34.); c*=.84+.2*a+.12*b; c=mix(c,c*vec3(1.04,1.,.9),smoothstep(.55,.8,r3(vP*1.7))); }
+  diffuseColor.rgb=c; }`).replace(/SCALA/g,(window.PL.scala||1).toFixed(3)).replace(/GRANA/g,(window.PL.grana?1:0).toFixed(1)); };
   return MAT; }
 /* la ripresa: vista {cx,cz,w}, tela LxA; campioni di luce; torna un canvas con la trasparenza */
 function scatta(gruppo,vista,L,A,o){ o=o||{}; var N=o.n||120, r=new T.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true}); r.setSize(L,A); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap; r.setClearColor(0,0); r.outputEncoding=T.LinearEncoding;

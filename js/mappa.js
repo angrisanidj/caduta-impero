@@ -11,7 +11,7 @@ var STATI=[['roma','governo di Roma'],['usurpatore','imperatore rivale'],['conte
 /* i regni: colore e nome. I colori si ripetono solo fra regni che non sono mai sulla carta insieme. */
 /* Colori rivisti il 23 novembre 2026 per chi non distingue i colori (src/prove/daltonismo.mjs: CIEDE2000 fra le coppie presenti insieme, sotto protanopia, deuteranopia e tritanopia;
    la differenza minima è passata da 2 a quasi 10). Restano il rosso di Roma, il beige delle terre perse, l'oro della Chiesa e la trama dei contesi */
-var REGNI={persia:['#C79931','impero persiano'],svevi:['#AD6B0A','regno degli Svevi'],vandali:['#DE8433','regno dei Vandali'],visigoti:['#8054C3','regno dei Visigoti'],burgundi:['#C16BBC','regno dei Burgundi'],franchi:['#405D83','regni dei Franchi'],
+var REGNI={persia:['#C79931','impero persiano'],svevi:['#AD6B0A','regno degli Svevi'],vandali:['#E4B622','regno dei Vandali'],visigoti:['#8054C3','regno dei Visigoti'],burgundi:['#C16BBC','regno dei Burgundi'],franchi:['#405D83','regni dei Franchi'],
   italia:['#90A889','regno d\'Italia'],longobardi:['#725302','regno e ducati dei Longobardi'],anglosassoni:['#7488B8','regni anglosassoni'],asturie:['#BF7A1E','regno delle Asturie'],
   britanni:['#ACC6FD','regni dei Britanni'],turingi:['#684856','regno dei Turingi'],gepidi:['#5F9088','regno dei Gepidi'],unni:['#67664E','dominio degli Unni'],avari:['#67664E','regno degli Avari'],
   bulgari:['#886B7E','regno dei Bulgari'],moravi:['#767C5F','principato di Moravia']};

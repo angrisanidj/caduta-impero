@@ -94,7 +94,7 @@ function m6(v){ var G=new S(), R=dado(49), hf=function(x,z){ return .1*Math.sin(
   /* la pietra con l'incudine e la spada, grande, al centro */
   G.tipo=1; G.scatola(0,0,.5,1.9,1.1,1.5,.1,'#8f8a7c'); G.scatola(.1,1.1,.5,1.5,.25,1.1,.1,'#a29c8c'); G.tipo=0;
   var Pa=new PL.Penna(G,M0(),8); Pa.arto(V(-.25,1.38,.5),V(.35,1.38,.5),.16,.16,'#2c2a2a',1); Pa.arto(V(.35,1.42,.5),V(.8,1.38,.5),.07,.03,'#3a3838',1); Pa.arto(V(0,1.55,.5),V(0,1.75,.5),.13,.13,'#2c2a2a',1);
-  spada2(G,0,1.7,.5,2.1);
+  var Pk=new PL.Penna(G,M0(),10); Pk.arto(V(0,1.4,.5),V(0,2.28,.5),.045,.055,'#e6eaec',1); Pk.arto(V(-.27,2.3,.5),V(.27,2.3,.5),.04,.04,'#d9b452',1); Pk.arto(V(0,2.3,.5),V(0,2.58,.5),.038,.034,'#6f4a2a',1); Pk.ell(V(0,2.64,.5),[.075,.075,.075],'#e0b64e');
   U(G,0,-1.9,1.5,-20,'colpisce',0,{veste:'#8f5b3a',calzoni:'#6d5a42',pelle:'#e0b48c',capelli:'#a47a42',alto:1.62,fine:18,mantoCorto:1});
   U(G,0,-3.8,1.0,-15,'parla',2,{veste:'#3b4a8a',lunga:true,manto:'#2f3a6a',clamide:1,pelle:'#d6a078',capelli:'#e0ddd2',barba:2,barbacol:'#e0ddd2',alto:1.9,fine:20,ritocca:{Bd:[96,22,34]}});
   A.civ(G,0,2.2,1.5,-160,'parla',4,{alto:1.88,corazza:'#aeb6bd',maniche:true,scudo:{col:'#a8322a',bordo:'#d9c79a',tondo:1},veste:'#486a8f'}); A.civ(G,0,3.8,.6,-150,'fermo',5,{alto:1.86,corazza:'#aeb6bd',maniche:true,veste:'#6f7a4e',lancia:[.04,1,0],asta:[1.7,1]}); A.civ(G,0,5.2,1.6,-140,'parla',3,{alto:1.8,veste:'#8a3a2a'});
@@ -154,5 +154,5 @@ function fine(v){ var G=new S(), R=dado(31), hf=function(x,z){ return 3.2*Math.e
 function figura(G,x,y,z,alto){ var c='#222'; U(G,y,x,z,-78,'fermo',2,{veste:c,calzoni:c,manto:c,clamide:1,lunga:true,elmo:c,cresta:false,pelle:c,capelli:c,barba:0,alto:alto,lancia:[.05,1,0],asta:[1.5,.9],maniche:true,fine:8}); }
 function fineFig(v){ var G=new S(), y=3.2*Math.exp(-(0+(-1.2+1)*(-1.2+1))/(72)); figura(G,0,y,-1.2,v?1.9:3.0); return esci2(G,{cx:v?-.2:2.4,cz:-1.4,w:v?7:9.4,el:14,y:y+(v?-.1:1.2)},{raggio:20,sole:[-.3,.5,.6],velo:0}); }
 function sagomaFig(v){ var G=new S(); figura(G,1.6,-.3,-5.0,2.5); return esci2(G,{cx:v?.6:.9,cz:-1.2,w:v?6.0:7.2,el:19,y:2.1},{raggio:16,sole:[.3,.35,.8],velo:0}); }
-A.prato2=prato2; dueF('m2',m2); dueF('m3',m3); dueF('m4',m4); dueF('m5',m5); dueF('m6',m6); dueF('m7',m7); dueF('sagoma',sagoma); dueF('fine',fine); dueF('fineF',fineFig); dueF('sagomaF',sagomaFig);
+A.prato2=prato2; A.alone=alone; A.armatura=armatura; dueF('m2',m2); dueF('m3',m3); dueF('m4',m4); dueF('m5',m5); dueF('m6',m6); dueF('m7',m7); dueF('sagoma',sagoma); dueF('fine',fine); dueF('fineF',fineFig); dueF('sagomaF',sagomaFig);
 })();

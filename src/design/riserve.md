@@ -1938,3 +1938,6 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1716 | CARTAGINE: nel quadro del molo, sul telefono, un terzo della tavola in basso è pavimento vuoto. |
 | 1717 | NUMERI NON VERIFICATI: conteggi OxREP della curva delle navi, «vent'anni» della Sabbatina nel Liber Pontificalis, proporzione delle barre misurata a schermo; anno dello sperone di Stern (1806 per il Parco, 1807 altrove). |
 | 1718 | NON PROVATI per Artù e Cartagine: iPhone e Android veri, Safari, Firefox. |
+| 1719 | ARTÙ, CARTAGINE E COSTANTINOPOLI sono una fila di illustrazioni da punti di vista diversi: l'utente le vuole sul modello di Colosseo (un luogo solo, stessa veduta che cambia) e San Pietro (piante e sezioni con le etichette). Da rifare subito dopo questa pubblicazione. |
+| 1720 | «CHI GOVERNA», 476: sul telefono «regno dei Burgundi» e «regno d'Italia di Odoacre» si toccano; a 1280 la legenda ha una barra di scorrimento propria. |
+| 1721 | RICHIAMI: non provati su telefono vero, Safari, Firefox, tastiera e lettori di schermo. |

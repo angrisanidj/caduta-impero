@@ -2,22 +2,55 @@
    Il palco è disegnato in pixel veri (viewBox = misure del riquadro): le scritte hanno qui la loro grandezza reale. */
 
 /* ---------- l'invito ---------- */
-.ig-inviti{margin:16px 0 6px;max-width:44em;display:flex;flex-wrap:wrap;gap:10px}
+/* ---------- i richiami alle infografiche: schede con miniatura (sostituiscono le regole «.ig-inviti», «.ig-invito», «.ig-inv-icona», «.ig-testi», «.ig-inv-occh», «.ig-inv-sotto», «.ig-play» di questo file, righe 5-20) ---------- */
+.colonne>.tappa{min-width:0}      /* senza questo la fila allarga la colonna e, sul telefono, tutta la pagina */
+.ig-inviti{max-width:44em;margin:18px 0 8px}
 .ig-inviti[hidden]{display:none}
-.ig-invito{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px 8px 8px;font:inherit;font-family:var(--ui);color:var(--ink);text-align:left;cursor:pointer;
-  background:linear-gradient(180deg,#fff,#FBF8F2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--ombra);transition:transform .2s ease,box-shadow .25s ease,border-color .2s ease}
-.ig-invito:hover{transform:translateY(-1px);border-color:var(--gold2);box-shadow:0 2px 4px rgba(34,28,24,.06),0 14px 28px -16px rgba(122,31,43,.5)}
-.ig-invito:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.ig-inv-icona{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;color:var(--gold3);
-  background:radial-gradient(120% 120% at 30% 18%,var(--vino-chiaro,#6E1A26),var(--vino,#4A1119) 58%,var(--vino-scuro,#22070B));box-shadow:inset 0 0 0 1px rgba(241,217,154,.18)}
-.ig-inv-icona svg{width:28px;height:28px}
-.ig-testi{display:flex;flex-direction:column;gap:1px;min-width:0}
-.ig-inv-occh{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--oro-t)}
-.ig-testi b{font-family:var(--cap);font-size:15px;font-weight:600;color:var(--porpora);line-height:1.2}
-.ig-inv-sotto{font-size:12.5px;color:var(--muted)}
-.ig-play{flex:none;margin-left:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--porpora);box-shadow:0 4px 10px -4px rgba(122,31,43,.7);transition:transform .2s}
-.ig-play svg{width:16px;height:16px;margin-left:2px}
-.ig-invito:hover .ig-play{transform:scale(1.08)}
+.ig-k{position:relative;display:flex;font:inherit;font-family:var(--ui);color:var(--ink);text-align:left;cursor:pointer;background:linear-gradient(180deg,#fff,#FBF8F2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--ombra);overflow:hidden;padding:0;transition:transform .2s ease,box-shadow .25s ease,border-color .2s ease}
+.ig-k:hover{transform:translateY(-1px);border-color:var(--gold2);box-shadow:0 2px 4px rgba(34,28,24,.06),0 14px 28px -16px rgba(122,31,43,.5)}
+.ig-k:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.ig-k-mini{position:relative;display:block;flex:none;overflow:hidden;background:var(--vino)}
+.ig-k-mini img{display:block;width:100%;height:100%;object-fit:cover}
+.ig-k-glifo{display:grid;place-items:center;color:var(--gold3);background:radial-gradient(120% 120% at 28% 16%,var(--vino-chiaro),var(--vino) 58%,var(--vino-scuro))}
+.ig-k-glifo::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(135deg,rgba(241,217,154,.07) 0 2px,transparent 2px 12px)}
+.ig-k-glifo svg{position:relative;width:44%;height:auto;max-width:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.ig-k-play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--porpora);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 10px -3px rgba(34,7,11,.7);transition:transform .2s}
+.ig-k-play svg{width:16px;height:16px;margin-left:2px}
+.ig-k:hover .ig-k-play{transform:scale(1.1)}
+.ig-k-testi{display:flex;flex-direction:column;gap:2px;min-width:0;justify-content:center}
+.ig-k-occh{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--oro-t)}
+.ig-k-testi b{font-family:var(--cap);font-size:15px;font-weight:600;color:var(--porpora);line-height:1.22}
+.ig-k-sotto{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.ig-k-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;min-height:30px}
+.ig-k-etic,.ig-k-conta{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
+.ig-k-frecce{display:flex;gap:8px;margin-left:auto}
+.ig-k-fr{width:44px;height:44px;margin:-7px 0;border-radius:50%;display:grid;place-items:center;color:var(--porpora);background:#fff;border:1px solid var(--line);box-shadow:var(--ombra);cursor:pointer;padding:0}
+.ig-k-fr svg{width:20px;height:20px}
+.ig-k-fr:disabled{opacity:.4;cursor:default}
+.ig-k-fr:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* una sola infografica: scheda larga */
+.ig-k-grande{flex-direction:row;align-items:stretch;width:100%}
+.ig-k-grande .ig-k-mini{width:42%;max-width:240px;min-height:150px}
+.ig-k-grande .ig-k-testi{padding:14px 18px 14px 16px;gap:4px}
+.ig-k-grande .ig-k-testi b{font-size:17px}
+.ig-k-grande .ig-k-sotto{font-size:13.5px}
+/* più infografiche: fila a scorrimento con aggancio */
+.ig-k-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
+.ig-k-pista::-webkit-scrollbar{display:none}
+.ig-k-li{flex:0 0 min(78%,300px);scroll-snap-align:start;display:flex}
+.ig-k-carta{flex-direction:column;width:100%}
+.ig-k-carta .ig-k-mini{width:100%;aspect-ratio:4/3;max-height:170px}
+.ig-k-carta .ig-k-testi{padding:10px 14px 13px;justify-content:flex-start}
+.ig-k-punti{display:flex;justify-content:center;gap:6px;margin:2px 0 0}
+.ig-k-punti i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}
+.ig-k-punti i.on{width:18px;border-radius:3px;background:var(--porpora)}
+@media (max-width:560px){
+  .ig-k-grande .ig-k-mini{width:38%;min-height:132px}
+  .ig-k-grande .ig-k-testi{padding:10px 12px}
+  .ig-k-grande .ig-k-testi b{font-size:15px}
+  .ig-k-grande .ig-k-sotto{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){ .ig-k,.ig-k-play,.ig-k-punti i{transition:none} .ig-k:hover{transform:none} }
 
 /* ---------- la finestra ---------- */
 .ig-finestra{width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--carta,#F6F4EF);color:var(--ink);
@@ -369,7 +402,7 @@
   .ig-cop-tit{font-size:30px}
   .ig-cop-sotto{font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){ .ig-finestra[open]{animation:none} .ig-invito,.ig-play{transition:none} }
+@media (prefers-reduced-motion:reduce){ .ig-finestra[open]{animation:none} }
 
 /* ---------- 7. la cattura di Valeriano (js/infografiche.js, disegnaValeriano) ---------- */
 .ig-v-carta{opacity:0;transition:opacity 1s ease}
