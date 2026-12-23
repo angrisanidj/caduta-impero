@@ -1495,7 +1495,7 @@ function vicinale(p,geoV,raggio,soloVicino){
   p.dividi=function(k){ tot=k; parte.fill(0); scegli(); scrivi(); };
   VICINALI.push(function(C){ if(tot && P0.distanceToSquared(C)>=6 && scegli()) scrivi(); });
   return p; }
-(function(){ var giro=0; RM.frame.push(function(){ giro++; for(var i=giro%2;i<VICINALI.length;i+=2) VICINALI[i](RM.camera.position); }); })();
+(function(){ var giro=0; RM.frame.push(function(){ giro++; for(var i=giro%2;i<VICINALI.length;i+=2) VICINALI[i](RM.camera.position); }); RM.vicinaliTutti=function(){ VICINALI.forEach(function(f){ f(RM.camera.position); }); }; })();
 /* ---------- case abbandonate: il degrado per istanza (26 novembre 2026) ----------
    Le case sono centinaia di migliaia di triangoli in poche maglie a istanze: il degrado non può stare in materiali diversi. Ogni istanza porta quattro numeri (aDeg):
    x, lo stadio 1 (0-1: intonaco che cade, coppi che mancano, finestre buie, crepe, erba); y, lo stadio 2 (0-1: il tetto sfonda); z, la quota dove i muri sono spezzati,

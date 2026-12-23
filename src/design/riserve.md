@@ -1881,3 +1881,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1659 | CARTE A PASSI: i percorsi fra un luogo e l'altro sono linee fra punti noti, non strade documentate; detto in legenda. |
 | 1660 | 452: perché Attila si ritirò non è certo; il passo nomina le tre cause dei contemporanei senza sceglierne una. |
 | 1661 | CARTE A PASSI, NON PROVATI: iPhone e Android veri, Safari, Firefox. |
+| 1662 | ADRIANOPOLI E CAMPI CATALAUNICI, SCHEMI: numero, posto e colori delle schiere, forma del campo di carri, casa di Valente sono disegno nostro; detto in «Fonti e avvertenze». |
+| 1663 | CAMPI CATALAUNICI: la salvezza di Attila è solo in Giordane, che scrive un secolo dopo e dalla parte dei Goti. |
+| 1664 | FOTO DELLA CITTÀ NELLE INFOGRAFICHE: i bassorilievi (scolpiti a parte quando ci si avvicina) possono mancare nella foto. Non tocca Pantheon e Curia. |
+| 1665 | ADRIANOPOLI E CATALAUNICI, NON PROVATI: iPhone e Android veri, Safari, Firefox. Un singolo scatto di circa due decimi quando si caricano le tavole delle scene ravvicinate. |

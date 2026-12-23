@@ -30,7 +30,7 @@ function valore(P,a){ if(a<=P[0][0]) return P[0][1]; for(var i=1;i<P.length;i++)
 function caso(s){ return function(){ s=s+0x6D2B79F5|0; var t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function xy(p){ return r1(p[0])+','+r1(p[1]); }
 /* scritture solo quando cambia qualcosa: a ogni fotogramma si toccano pochi attributi */
-function cls(e,c,on){ on=!!on; if(e.classList.contains(c)!==on) e.classList.toggle(c,on); }
+function cls(e,c,on){ on=!!on; if(e.classList.contains(c)!==on) e.classList.toggle(c,on); if(e._ombra) cls(e._ombra,c,on); }      // _ombra: il pezzo dello stesso quadro che sta su un altro strato (tela o carta ferma)
 function fissa(e,k,v){ if(e['_'+k]!==v){ e['_'+k]=v; e.setAttribute(k,v); } }
 function scrivi(e,s){ if(e._s!==s){ e._s=s; e.textContent=s; } }
 /* Larghezza di una scritta. Sull'iPhone (WebKit) getComputedTextLength non basta per le scritte con letter-spacing o text-transform:
@@ -1792,6 +1792,7 @@ function scatta(anno,posa,w,h,punti){
   try{
     RM_pagina.anno(anno);
     Rd.setPixelRatio(1); Rd.setSize(w,h,false); C.aspect=w/h; C.clearViewOffset(); C.position.set(posa.c[0],posa.c[1],posa.c[2]); C.lookAt(posa.t[0],posa.t[1],posa.t[2]); C.updateProjectionMatrix(); C.updateMatrixWorld(true);
+    try{ if(RM.dettagliVicini) RM.dettagliVicini.tutti(); if(RM.vicinaliTutti) RM.vicinaliTutti(); if(RM.erbaSubito) RM.erbaSubito(); }catch(e){}      /* dettagli minuti, case piene ed erba da questa posa: altrimenti la foto è quella di chi guarda da lontano (23 dicembre 2026) */
     Rd.shadowMap.needsUpdate=true;
     if(P&&P.attivo){ P.misura(w,h); P.mat.uniforms.sfoca.value=0; P.disegna(R.scene,C); }
     else Rd.render(R.scene,C);
@@ -2293,8 +2294,10 @@ function statiDi(anno){ var t=(D.TAPPE||[]).filter(function(q){ return q.anno===
 /* ---------- i pezzi comuni delle battaglie viste dall'alto (23 dicembre 2026, l'utente: «Anche i disegni vanno migliorati delle infografiche»): terreno, reparti, carri, borgo.
    Sono schemi: quanti uomini, come schierati e come fosse il terreno le fonti non lo dicono, e la tavola lo scrive ---------- */
 /* il terreno: un rilievo finto calcolato una volta sola su una tela (rumore dolce più i colli chiesti), con la luce da nord-ovest. o: {seme, colli:[[x,y,rx,ry,alt]] in pixel, a, b: i due colori, s: quanto è mosso} */
-function terreno(par,b,o){ var pass=b[2]>600?1.6:1.25, w=Math.max(2,Math.round(b[2]/pass)), h=Math.max(2,Math.round(b[3]/pass)), cv=document.createElement('canvas'); cv.width=w; cv.height=h;
-  var cx=cv.getContext&&cv.getContext('2d'); if(!cx) return el('rect',{x:r1(b[0]),y:r1(b[1]),width:r1(b[2]),height:r1(b[3]),fill:o.a},par);
+function terreno(par,b,o){ var cv=terrenoTela(b,o); if(!cv) return el('rect',{x:r1(b[0]),y:r1(b[1]),width:r1(b[2]),height:r1(b[3]),fill:o.a},par);
+  return href(el('image',{x:r1(b[0]),y:r1(b[1]),width:r1(b[2]),height:r1(b[3]),preserveAspectRatio:'none','class':'ig-terreno'},par),cv.toDataURL('image/jpeg',.88)); }
+function terrenoTela(b,o){ var pass=o.pass||(b[2]>600?1.6:1.25), w=Math.max(2,Math.round(b[2]/pass)), h=Math.max(2,Math.round(b[3]/pass)), cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+  var cx=cv.getContext&&cv.getContext('2d'); if(!cx) return null;
   var Rn=caso(o.seme||1), N=64, G=new Float32Array(N*N), i, x, y; for(i=0;i<N*N;i++) G[i]=Rn();
   function rum(u,v){ var a=Math.floor(u), q=Math.floor(v), f=u-a, g=v-q; f=f*f*(3-2*f); g=g*g*(3-2*g); a&=63; q&=63; var a2=(a+1)&63, q2=(q+1)&63; return (G[q*N+a]*(1-f)+G[q*N+a2]*f)*(1-g)+(G[q2*N+a]*(1-f)+G[q2*N+a2]*f)*g; }
   var Z=new Float32Array((w+1)*(h+1)), s=o.s==null?1:o.s, col=(o.colli||[]).map(function(q){ return [(q[0]-b[0])/pass,(q[1]-b[1])/pass,q[2]/pass,q[3]/pass,q[4]/pass]; });
@@ -2305,7 +2308,7 @@ function terreno(par,b,o){ var pass=b[2]>600?1.6:1.25, w=Math.max(2,Math.round(b
     D[j]=((A[0]+(B[0]-A[0])*m)*(1-v)+166*v)*L+gr; D[j+1]=((A[1]+(B[1]-A[1])*m)*(1-v)+172*v)*L+gr; D[j+2]=((A[2]+(B[2]-A[2])*m)*(1-v)+112*v)*L+gr*.8; D[j+3]=255; }
   cx.putImageData(im,0,0);
   for(i=Math.round(w*h/1500);i--;){ var ax=Rn()*w, ay=Rn()*h, ar=(1.1+Rn()*1.5)*(b[2]>600?1.15:1); if(rum(ax/58+41,ay/44+17)<.5&&Rn()<.8) continue; cx.fillStyle='rgba(52,46,20,.26)'; cx.beginPath(); cx.ellipse(ax+ar*.7,ay+ar*.6,ar*1.1,ar*.7,0,0,7); cx.fill(); cx.fillStyle=Rn()<.5?'#7F8A52':'#8E9560'; cx.beginPath(); cx.arc(ax,ay,ar,0,7); cx.fill(); cx.fillStyle='rgba(214,218,160,.5)'; cx.beginPath(); cx.arc(ax-ar*.3,ay-ar*.35,ar*.45,0,7); cx.fill(); }      // cespugli sparsi, a gruppi (schema)
-  return href(el('image',{x:r1(b[0]),y:r1(b[1]),width:r1(b[2]),height:r1(b[3]),preserveAspectRatio:'none','class':'ig-terreno'},par),cv.toDataURL('image/jpeg',.88)); }
+  return cv; }
 /* un reparto visto dall'alto, rivolto a +x, dentro w per h pixel: ombre, corpi (prendono il colore del gruppo), scudi, elmi, lance. Pochi tracciati, non un nodo per uomo */
 function truppa(g,tipo,w,h){ var om='', co='', sc='', te='', la='', ca='', i, j;
   function cer(x,y,a,b){ b=b||a; return 'M'+r1(x-a)+' '+r1(y)+'a'+r1(a)+' '+r1(b)+' 0 1 0 '+r1(2*a)+' 0a'+r1(a)+' '+r1(b)+' 0 1 0 '+r1(-2*a)+' 0'; }
@@ -2317,6 +2320,58 @@ function truppa(g,tipo,w,h){ var om='', co='', sc='', te='', la='', ca='', i, j;
 function carroAlto(g,L){ var w=L*.46, d='', k; el('rect',{x:r1(-L/2+1),y:r1(-w/2+1.4),width:r1(L*1.02),height:r1(w*1.12),rx:1,'class':'ig-tr-om'},g);
   el('path',{d:'M'+r1(L*.45)+' 0h'+r1(L*.24),'class':'ig-ad-timone'},g); [-.3,.3].forEach(function(s){ [-1,1].forEach(function(u){ el('rect',{x:r1(s*L-L*.13),y:r1(u*w*.58-w*.09),width:r1(L*.26),height:r1(w*.18),rx:r1(w*.08),'class':'ig-ad-ruota'},g); }); });
   el('rect',{x:r1(-L/2),y:r1(-w/2),width:r1(L*.94),height:r1(w),rx:r1(w*.08),'class':'ig-ad-cassa'},g); for(k=1;k<4;k++) d+='M'+r1(-L/2+1)+' '+r1(-w/2+w*k/4)+'h'+r1(L*.94-2); el('path',{d:d,'class':'ig-ad-assi'},g); el('path',{d:'M'+r1(-L/2+.6)+' '+r1(-w/2+.6)+'h'+r1(L*.94-1.2),'class':'ig-ad-sponda'},g); return g; }
+/* ---------- la battaglia viva (23 dicembre 2026, l'utente su Adrianopoli: «va a scatti… non sono chiari i colori delle due parti»): i soldati non sono piu' disegni SVG ma statuine riprese
+   dal plastico (src/plastico/schiere.js, tavole in img/infografiche/schiere/) e dipinte su una tela sola, sotto le scritte. Ogni uomo ha un posto deciso dal tempo t: si puo' andare avanti e indietro.
+   Quanti uomini, come schierati e le armi sono uno schema; i colori dicono la parte ---------- */
+var TAVOLE={}, RIGHE_S={fermo:[0,96,92,79],passo1:[92,96,92,79],passo2:[184,96,92,79],colpisce:[276,96,92,79],c0:[368,144,128,110],c1:[496,144,128,110],c2:[624,144,128,110],giu:[752,144,64,38]};      // riga: y nella tavola, larghezza e altezza della casella, quota dei piedi
+function conTavola(nome,f){ var q=TAVOLE[nome]; if(!q){ q=TAVOLE[nome]={im:new Image(),ok:false,poi:[],k:{}}; q.im.onload=function(){ q.ok=true; q.poi.splice(0).forEach(function(g){ g(q); }); }; q.im.src='img/infografiche/schiere/'+nome+'.webp'; } if(q.ok) f(q); else q.poi.push(f); return q; }
+/* la tavola rimpicciolita una volta sola alla grandezza che serve: cosi' ogni uomo costa una copia di pochi punti */
+function rimpicciolita(q,k){ var c=Math.round(k*1000); if(q.k[c]) return q.k[c]; var w=q.im.naturalWidth, h=q.im.naturalHeight, src=q.im, sw=w, sh=h, cv, x; while(sw*.5>w*k){ cv=document.createElement('canvas'); cv.width=Math.ceil(sw*.5); cv.height=Math.ceil(sh*.5); cv.getContext('2d').drawImage(src,0,0,sw*.5,sh*.5); src=cv; sw*=.5; sh*=.5; }
+  cv=document.createElement('canvas'); cv.width=Math.ceil(w*k); cv.height=Math.ceil(h*k); x=cv.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(src,0,0,src.width||w,src.height||h,0,0,w*k*(src.width||w)/sw,h*k*(src.height||h)/sh); return q.k[c]=cv; }
+/* una figurina sola come immagine SVG (legende): riga e direzione della tavola */
+function figurina(par,nome,riga,dir,x,y,alt){ var r=RIGHE_S[riga], w=alt*r[1]/r[2], im=el('image',{x:r1(x-w/2),y:r1(y-alt*r[3]/r[2]),width:r1(w),height:r1(alt),'class':'ig-figurina'},par);
+  conTavola(nome,function(q){ var c=document.createElement('canvas'); c.width=r[1]; c.height=r[2]; c.getContext('2d').drawImage(q.im,dir*r[1],r[0],r[1],r[2],0,0,r[1],r[2]); href(im,c.toDataURL('image/png')); }); return im; }
+function sfumo(col,n){ var c=document.createElement('canvas'), x, g; c.width=c.height=n; x=c.getContext('2d'); g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2); col.forEach(function(q){ g.addColorStop(q[0],q[1]); }); x.fillStyle=g; x.fillRect(0,0,n,n); return c; }
+/* o: {alto: statura in pixel, terra:{...} come terreno(), dipingi:function(x,campo) sul fondo fermo, finche:[t0,t1]} */
+function campoVivo(S,svg,gB,fb,o){
+  var d=S.strato('ig-atto ig-campo',true), cv=document.createElement('canvas'), dp=Math.min(2,window.devicePixelRatio||1), L=Math.round(fb[2]*dp), A=Math.round(fb[3]*dp), cx, C={}, T0=null, hS=o.alto, kS=hS/52*dp, uomini=[], cose=[], polv=[], fuo=[], frec=null, coda=[], fondo=document.createElement('canvas');
+  d.style.left=fb[0]+'px'; d.style.top=fb[1]+'px'; d.style.width=fb[2]+'px'; d.style.height=fb[3]+'px'; cv.width=L; cv.height=A; cv.setAttribute('aria-hidden','true'); d.appendChild(cv); gB._ombra=d; cx=cv.getContext('2d'); C.d=d; C.dp=dp; C.hS=hS;
+  fondo.width=L; fondo.height=A; var fx=fondo.getContext('2d'), base=null; function rifondo(){ if(!base) return; fx.setTransform(1,0,0,1,0,0); fx.drawImage(base,0,0,L,A); fx.setTransform(dp,0,0,dp,0,0); if(o.dipingi) o.dipingi(fx,C); if(T0!=null) C.passo(T0); }
+  base=terrenoTela([0,0,fb[2],fb[3]],Object.assign({pass:fb[2]>600?1.15:.8},o.terra)); 
+  C.pronte={}; ['oggetti','borgo'].concat(o.parti).forEach(function(n){ conTavola(n,function(q){ C.pronte[n]=q; if(o.parti.indexOf(n)>=0) C.pronte[n+'_']=rimpicciolita(q,kS); if(d.isConnected!==false) rifondo(); }); });
+  /* le cose ferme: casella della tavola «oggetti» (160 x 136-160 punti a 32 per metro): carri 0-7, alberi 8-11, cespugli 12-13, legna 14, tenda 15 */
+  C.cosa=function(x,cella,px,py,mt){ var q=C.pronte.oggetti; if(!q) return; var k=(mt||hS/1.75/.74*1)/32, r=cella>7, sy=r?128:0, sh=r?158:128, ay=r?138:99; x.drawImage(q.im,(cella%8)*160,sy,160,sh,px-80*k,py-ay*k,160*k,sh*k); };
+  C.ombra=function(x,px,py,rx,ry,a){ x.fillStyle='rgba(46,30,12,'+(a||.26)+')'; x.beginPath(); x.ellipse(px+rx*.35,py+ry*.1,rx,ry,0,0,7); x.fill(); };
+  /* una schiera: {p parte, t 'f' fanti o 'c' cavalieri, n:[righe,uomini per riga], passo:[davanti,fianco] in stature, dove(t)->[x,y] in pixel, verso(t) gradi o null (segue il moto), dal, al, lotta(t), stretta(t),
+     morti:{q quota,t0,t1}, fuga:{t0,t1,d:[min,max],dove(R)->[x,y]}, seme} */
+  C.schiera=function(q){ var R=caso(q.seme||uomini.length+7), i,j, u={q:q,s:[],p:[0,0],pp:[0,0],a:q.guarda||0}, n=q.n, w=q.passo||(q.t==='c'?[1.5,.95]:[.62,.56]);
+    for(i=0;i<n[0];i++) for(j=0;j<n[1];j++){ var s={f:(i-(n[0]-1)/2)*w[0]*hS+(R()-.5)*.16*hS, l:(j-(n[1]-1)/2)*w[1]*hS+(R()-.5)*.14*hS, ph:R(), td:1e12, tf:1e12, x:0,y:0, g:Math.floor(R()*5)};
+      if(q.morti&&R()<q.morti.q) s.td=lerp(q.morti.t0,q.morti.t1,R()); if(q.fuga&&s.td>q.fuga.t0){ s.tf=lerp(q.fuga.t0,q.fuga.t1,R()); s.td=s.td<1e12?Math.max(s.td,s.tf+300):s.td; s.fd=lerp(q.fuga.d[0],q.fuga.d[1],R()); s.fin=q.fuga.dove(R); } u.s.push(s); }
+    uomini.push(u); return u; };
+  C.oggetto=function(c){ cose.push(c); return c; };      // {x,y,cella,dal,al,mt} oppure {y,disegna(x,t)}
+  C.polvere=function(l,f){ l.forEach(function(q,i){ polv.push({x:q[0],y:q[1],r:q[2],i:i,f:f}); }); }; C.fuoco=function(x,y,k,dal,al){ fuo.push({x:x,y:y,k:k,dal:dal,al:al,ph:fuo.length*.37}); }; C.frecce=function(q){ frec=q; };
+  var sPolv=sfumo([[0,'rgba(196,172,128,.9)'],[.5,'rgba(196,172,128,.5)'],[1,'rgba(196,172,128,0)']],96), sFumo=sfumo([[0,'rgba(92,82,74,.55)'],[.6,'rgba(110,98,88,.25)'],[1,'rgba(120,108,98,0)']],64), sLuce=sfumo([[0,'rgba(255,190,90,.75)'],[.5,'rgba(250,140,50,.28)'],[1,'rgba(240,120,40,0)']],64);
+  function fiamma(x,px,py,s,t,ph){ for(var i=0;i<3;i++){ var o2=t/170+ph*9+i*2.1, h=s*(1.05+.28*Math.sin(o2))*(i===1?1:.72), w=s*.3*(i===1?1:.75), bx=px+(i-1)*s*.27, sw=Math.sin(o2*.8)*s*.12; x.fillStyle=i===1?'#F6A030':'#E4601C'; x.beginPath(); x.moveTo(bx-w,py); x.quadraticCurveTo(bx-w*1.1,py-h*.5,bx+sw,py-h); x.quadraticCurveTo(bx+w*1.1,py-h*.5,bx+w,py); x.fill(); } x.fillStyle='#FFE3A0'; x.beginPath(); x.ellipse(px,py-s*.2,s*.16,s*.3,0,0,7); x.fill(); }
+  C.fiamma=fiamma; C.luce=sLuce; C.fumo=sFumo;
+  function posto(u,s,t,out){ var q=u.q, T1=t<s.td?t:s.td, tb=T1<s.tf?T1:s.tf, p=q.dove(tb), a=u.av*Math.PI/180, st=q.stretta?q.stretta(tb):1, c=Math.cos(a), n=Math.sin(a), x=p[0]+(s.f*c-s.l*n)*st, y=p[1]+(s.f*n+s.l*c)*st*.8; if(T1>s.tf){ var f=clamp((T1-s.tf)/s.fd,0,1); x=lerp(x,s.fin[0],f); y=lerp(y,s.fin[1],f)+Math.sin(f*9+s.ph*6)*hS*.18; } out[0]=x; out[1]=y; return out; }
+  var P0=[0,0], P1=[0,0], pool=[];
+  C.passo=function(t){ T0=t; if(o.finche&&(t<o.finche[0]||t>o.finche[1])) return; if(!base) return; cx.setTransform(1,0,0,1,0,0); cx.drawImage(fondo,0,0); var n=0, i, m, it;
+    function metti(){ return pool[n]||(pool[n]={}); }
+    uomini.forEach(function(u){ var q=u.q; if(t<q.dal||t>=q.al) return; var img=C.pronte[q.p+'_']; if(!img) return; var a=q.dove(t), x0=a[0], y0=a[1], b=q.dove(t-110), dx=x0-b[0], dy=y0-b[1], va=Math.hypot(dx,dy)>hS*.018, av=q.verso?q.verso(t):null; if(av==null) av=va?Math.atan2(dy,dx)*180/Math.PI:u.a; if(va||q.verso) u.a=av; u.av=q.assetto!=null?q.assetto:av; var alfa=Math.min(1,(t-q.dal)/350,(q.al-t)/600), lot=q.lotta&&q.lotta(t);
+      for(i=0;i<u.s.length;i++){ var s=u.s[i]; posto(u,s,t,P0); it=metti(); it.x=P0[0]; it.y=P0[1]; it.im=img; it.al=alfa; it.o=null; var dir=av, riga, morto=t>=s.td, corre=t>s.tf&&t<s.tf+s.fd;
+        if(morto){ riga=RIGHE_S.giu; it.c=q.t==='c'&&s.ph<.45?7:s.g; it.y0=-1e4+it.y; it.r=riga; n++; if(q.svanisce) it.al=Math.min(it.al,1-clamp((t-s.td-q.svanisce)/1500,0,1)); continue; }
+        if(corre){ posto(u,s,t+60,P1); dir=Math.atan2(P1[1]-P0[1],P1[0]-P0[0])*180/Math.PI; } else if(t>=s.tf+s.fd){ it.al=0; continue; }
+        var moto=va||corre, fr=Math.floor(t/(q.t==='c'?150:190)+s.ph*2)&1; if(q.t==='c') riga=moto?RIGHE_S[fr?'c1':'c2']:RIGHE_S.c0; else riga=moto?RIGHE_S[fr?'passo1':'passo2']:lot&&((t/420+s.ph*3)%2)<1?RIGHE_S.colpisce:RIGHE_S.fermo;
+        if(moto) it.y-=fr*hS*.035; it.y0=P0[1]; it.r=riga; it.c=((Math.round(dir/45)%8)+8)%8; n++; } });
+    cose.forEach(function(c){ if(t<c.dal||t>=(c.al||1e12)) return; it=metti(); it.o=c; it.x=c.x; it.y=it.y0=c.y; it.al=Math.min(1,(t-c.dal)/300); n++; });
+    var l=pool.slice(0,n).sort(function(a,b){ return a.y0-b.y0; }); cx.setTransform(dp,0,0,dp,0,0); cx.fillStyle='rgba(46,30,12,.27)'; cx.beginPath(); for(m=0;m<n;m++){ it=l[m]; if(it.o||it.y0<-5e3||it.al<.6) continue; var gr=it.r[1]>100?hS*.62:hS*.26; cx.moveTo(it.x+gr*1.3,it.y0+1); cx.ellipse(it.x+gr*.3,it.y0+1,gr,hS*.12,0,0,7); } cx.fill();
+    cx.setTransform(1,0,0,1,0,0); for(m=0;m<n;m++){ it=l[m]; if(it.al<=0) continue; if(it.al<1) cx.globalAlpha=it.al; if(it.o){ cx.setTransform(dp,0,0,dp,0,0); if(it.o.disegna) it.o.disegna(cx,t); else C.cosa(cx,it.o.cella,it.x,it.y,it.o.mt); cx.setTransform(1,0,0,1,0,0); } else { var r=it.r, w=r[1]*kS, h=r[2]*kS; cx.drawImage(it.im,Math.round(it.c*r[1]*kS),Math.round(r[0]*kS),Math.floor(w),Math.floor(h),Math.round(it.x*dp-w/2),Math.round(it.y*dp-r[3]*kS),Math.floor(w),Math.floor(h)); } if(it.al<1) cx.globalAlpha=1; }
+    cx.setTransform(dp,0,0,dp,0,0);
+    fuo.forEach(function(f){ if(t<f.dal||t>f.al) return; var a=Math.min(1,(t-f.dal)/500,(f.al-t)/500), s=f.k; cx.globalAlpha=a; cx.drawImage(sLuce,f.x-s*2,f.y-s*2.1,s*4,s*3); for(var j=0;j<4;j++){ var g=((t/2600+j/4+f.ph)%1); cx.globalAlpha=a*(1-g)*.8*Math.min(1,g*6); var rr=s*(.5+g*1.9); cx.drawImage(sFumo,f.x+g*s*1.1+Math.sin(g*7+j)*s*.2-rr,f.y-s*.8-g*s*4-rr,rr*2,rr*2); } cx.globalAlpha=a; fiamma(cx,f.x,f.y,s,t,f.ph); }); cx.globalAlpha=1;
+    if(frec){ var fa=frec.f(t); if(fa>0){ cx.strokeStyle='rgba(52,34,16,.85)'; cx.lineWidth=Math.max(1,hS*.055); cx.lineCap='round'; cx.beginPath(); for(i=0;i<frec.n*fa;i++){ var R2=caso(900+i), a0=frec.da(R2), b0=frec.a(R2), g2=((t/900+R2()*7)%1), xq=function(g){ return [lerp(a0[0],b0[0],g),lerp(a0[1],b0[1],g)-Math.sin(g*Math.PI)*hS*3]; }, v1=xq(g2), v0=xq(Math.max(0,g2-.045)); cx.moveTo(v0[0],v0[1]); cx.lineTo(v1[0],v1[1]); } cx.stroke(); } }
+    polv.forEach(function(q){ var f=q.f(t); if(f<=0) return; var g=t/5200+q.i*.37, rr=q.r*(1+.08*Math.sin(g*5)); cx.globalAlpha=f*(.75+.25*Math.sin(g*6.3+q.i)); cx.drawImage(sPolv,q.x+Math.sin(g*2+q.i)*q.r*.22-rr,q.y+Math.cos(g*1.6+q.i*2)*q.r*.07-rr*.62,rr*2,rr*1.24); }); cx.globalAlpha=1;
+    if(o.sopra) o.sopra(cx,t,C); };
+  return C; }
 /* un borgo murato dall'alto: mura con torri e ombra, tetti a due falde. Forma e case sono uno schema */
 function borgoAlto(par,c,r,seme){ var g=el('g',{'class':'ig-borgo'},par), Rn=caso(seme), P=[], n=9, i, d1='', d2='', d3='', to='', t2='';
   for(i=0;i<n;i++){ var a=i/n*Math.PI*2+.3, q=r*(i%2?.92:1.04); P.push([c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q*.88]); }
@@ -2357,6 +2412,8 @@ function mareVero(par){ var G=window.RM_MAPPA; href(el('image',{x:0,y:0,width:G.
 function tuttoPalco(oriz,W,H){ return oriz&&W>=700&&H>=520?[W,H]:null; }
 function allarga(V,b,P){ var k=b[2]/V[2]; return [[V[0]-b[0]/k,V[1]-b[1]/k,P[0]/k,P[1]/k],[0,0,P[0],P[1]]]; }
 function veloTesti(par,defs,id,b,P){ var gv=grad(defs,id,[[0,'#FBF6EB',.97],[.4,'#FBF6EB',.93],[.55,'#FBF6EB',.82],[.7,'#FBF6EB',.58],[.82,'#FBF6EB',.32],[.92,'#FBF6EB',.1],[1,'#FBF6EB',0]],{x1:0,y1:0,x2:1,y2:0}); el('rect',{x:0,y:0,width:r1(b[0]+110),height:P[1],fill:'url(#'+id+')'},par); return gv; }
+/* la carta ferma di una finestra passa in un SVG suo, sotto quello animato: le frecce si ridisegnano senza rifare rilievo, mare e regioni (23 dicembre 2026). Vuole un quadro (.ig-atto) figlio diretto dell'SVG e la carta come primo disegno */
+function staccaCarta(F,atto){ var svg=atto.ownerSVGElement; if(!svg||atto.parentNode!==svg) return F; var s2=el('svg',{'class':'ig-grafico ig-sotto','viewBox':svg.getAttribute('viewBox'),'aria-hidden':'true'}); svg.parentNode.insertBefore(s2,svg); var g=el('g',{'class':'ig-atto'},s2), c=el('g',{'clip-path':F.zoom.parentNode.getAttribute('clip-path')},g); c.appendChild(F.carta); atto._ombra=s2; s2._g=g; s2.classList.add('ig-atto-carta'); g.removeAttribute('class'); return F; }
 function finestra(par,defs,id,V,b,o){
   var G=window.RM_MAPPA; o=o||{}; var k=b[2]/V[2], g=el('g',{'class':'ig-fin'},par), V0=V, b0=b, qp=o.pieno?allarga(V,b,o.pieno):null; if(qp){ V=qp[0]; b=qp[1]; }
   if(V[3]<=G.h){ var fuo=V[1]<0?-V[1]:Math.min(0,G.h-V[1]-V[3]); if(fuo){ V=[V[0],V[1]+fuo,V[2],V[3]]; V0=[V0[0],V0[1]+fuo,V0[2],V0[3]]; } }      // l'inquadratura non esce sopra o sotto la carta: niente fasce vuote
@@ -2505,7 +2562,7 @@ function disegnaAdrianopoli(svg,S,W,H){
   var gA=el('g',{'class':'ig-atto'},svg), V=[600,197,182,161], mb;
   if(oriz){ var mh=H-2*pad, mw=mh*V[2]/V[3]; if(mw>W*(stretto?.58:.56)){ mw=W*(stretto?.58:.56); mh=mw*V[3]/V[2]; } mb=[W-pad-mw,(H-mh)/2,mw,mh]; }
   else { var mw2=W-2*pad, mh2=Math.min(mw2*V[3]/V[2],H*.6); mw2=mh2*V[2]/V[3]; mb=[(W-mw2)/2,pad,mw2,mh2]; }
-  var F=finestra(gA,defs,'ig-ad-clipA',V,mb,{stati:statiDi(378),pieno:tuttoPalco(oriz,W,H)}), sA=F.sopra, MP=F.M;
+  var F=finestra(gA,defs,'ig-ad-clipA',V,mb,{stati:statiDi(378),pieno:tuttoPalco(oriz,W,H)}), sA=staccaCarta(F,gA).sopra, MP=F.M;
   var DN=F.C('dnestr'), DU=F.C('durostoro'), MA=F.C('marcianopoli'), CB=F.C('cabile'), AD=F.C('adrianopoli'), CO=F.C('costantinopoli'); if(!DN||!DU||!MA||!CB||!AD||!CO) return;
   var tDa=tx(sA,MP([643,281])[0],MP([643,281])[1],'ig-ad-fiume','Danubio','middle'), tPE=tx(sA,MP([760,300])[0],MP([760,300])[1],'ig-ad-mare','Ponto Eusino','middle');
   var zona=el('g',{'class':'ig-f'},sA); el('ellipse',{cx:r1(DU[0]),cy:r1(DU[1]),rx:r1(16*F.k),ry:r1(5.5*F.k),'class':'ig-ad-zona'},zona);
@@ -2547,46 +2604,55 @@ function disegnaAdrianopoli(svg,S,W,H){
   var ku=fb[2]/FW; function Fp(x,y){ return [fb[0]+x*ku, fb[1]+y*ku]; }
   var cpB=el('clipPath',{id:'ig-ad-clipB'},defs); el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),rx:12},cpB);
   var campo=el('g',{'clip-path':'url(#ig-ad-clipB)'},gB);
-  /* i colli e il terreno accidentato della marcia, calcolati col rilievo (fino al 22 dicembre erano curve di livello) */
-  terreno(campo,fb,{seme:378,a:'#E9D7A6',b:'#C9B27A',s:1.15,colli:[[24,16,14,7.5,2.6],[34,51,13,6,2.2],[14,55,10,5,1.8],[44,8,11,5,2],[91,55,13,6.5,2.3],[93,8,10,5.5,2],[30,30,6,3,1.2]].map(function(q){ var u=Fp(q[0],q[1]); return [u[0],u[1],q[2]*ku*.8,q[3]*ku*.8,q[4]*ku]; })});
-  var STR=[[12,39],[19,35.5],[27,37],[35,33.5],[43,31.5],[50,31]].map(function(p){ return Fp(p[0],p[1]); }), strD=curvaPezzi(STR).join(' ');
-  el('path',{d:strD,'class':'ig-ad-strada-b','stroke-width':r1(Math.max(3,1.3*ku))},campo); el('path',{d:strD,'class':'ig-ad-strada','stroke-width':r1(Math.max(1.4,.55*ku))},campo);
-  var colonna=el('path',{d:strD,'class':'ig-ad-colonna','stroke-width':r1(Math.max(2.4,.9*ku))},campo); colonna.style.strokeDasharray=r1(1.2*ku)+' '+r1(.9*ku);
-  /* Adrianopoli, con i bagagli sotto le mura */
-  var cA=Fp(7,40); borgoAlto(campo,cA,5*ku,378);
-  var tAd=tx(campo,cA[0]-4.6*ku,cA[1]-5.6*ku,'ig-ad-et forte','Adrianopoli','start');
-  var gBag=el('g',{'class':'ig-f'},campo); for(i=0;i<5;i++) carroAlto(el('g',{transform:'translate('+r1(cA[0]+6*ku+(i%3)*2.1*ku)+','+r1(cA[1]+2*ku+Math.floor(i/3)*1.5*ku)+')'},gBag),1.6*ku);
-  var tBag=tx(gBag,cA[0]+4.6*ku,cA[1]+6.6*ku,'ig-ad-et','','start'); adatta(tBag,'bagagli, tesoro, insegne',Fp(43,0)[0]-cA[0]-4.6*ku,{righe:2});      // a capo prima dei «fanti» (a 393 si toccavano: 7 dicembre 2026)
-  /* il cerchio dei carri */
-  var C0=[80,31], RC=11, carri=[], gC=el('g',null,campo);
-  var interno=el('g',{'class':'ig-f'},gC), Rg=caso(378); for(i=0;i<46;i++){ var aa=Rg()*Math.PI*2, dd=Math.sqrt(Rg())*RC*.78, q=Fp(C0[0]+Math.cos(aa)*dd,C0[1]+Math.sin(aa)*dd); el('circle',{cx:r1(q[0]),cy:r1(q[1]),r:r1(Math.max(1.1,.4*ku)),'class':'ig-ad-goto'},interno); }
-  for(i=0;i<34;i++){ var a2=i/34*Math.PI*2, q2=Fp(C0[0]+Math.cos(a2)*RC,C0[1]+Math.sin(a2)*RC), g=el('g',{'class':'ig-ad-carro',transform:'translate('+xy(q2)+') rotate('+r1(a2*180/Math.PI+90)+')'},gC);
-    carroAlto(g,2.2*ku); carri.push(g); }
-  var tCarri=tx(campo,Fp(C0[0],C0[1]-RC-2.2)[0],Fp(C0[0],C0[1]-RC-2.2)[1],'ig-ad-et ig-ad-tag','i carri dei Goti, in cerchio','middle');
-  if(fb[2]<480){ var xr=fb[0]+fb[2]-6, yr=Fp(0,C0[1]-RC-2.2)[1]; tCarri.textContent=''; tCarri.setAttribute('text-anchor','end'); tCarri.setAttribute('x',r1(xr)); tCarri.setAttribute('y',r1(yr-14));
-    el('tspan',{x:r1(xr)},tCarri).textContent='i carri dei Goti,'; el('tspan',{x:r1(xr),dy:14},tCarri).textContent='in cerchio'; }      // sul telefono: a capo, a destra sopra il cerchio, lontano dalle frecce dell'ala sinistra
-  /* i fuochi della pianura e il caldo */
-  var caldo=el('ellipse',{cx:r1(Fp(60,31)[0]),cy:r1(Fp(60,31)[1]),rx:r1(46*ku),ry:r1(34*ku),fill:'url(#ig-ad-caldo)','class':'ig-ad-caldo'},campo);
-  var fuochi=[[63,25],[67,35.5],[59,7],[69,47],[71,11],[56,54],[73,41],[66,21],[61,58],[74,52]].map(function(p,ii){ var q=Fp(p[0],p[1]), g=el('g',{'class':'ig-ad-fuoco',transform:'translate('+xy(q)+')'},campo), s=Math.max(.45,ku*.11);
-    el('circle',{r:r1(9*s),'class':'ig-sg-alone'},g);
-    for(var k=0;k<3;k++){ var f=el('circle',{cx:0,cy:r1(-8*s),r:r1(4.5*s),'class':'ig-ad-fumo'},g); f.style.animationDelay=(-(ii*.37+k*.9)).toFixed(2)+'s'; }
-    el('path',{d:FIAMMA,transform:'scale('+r1(s*.75*100)/100+')','class':'ig-ad-fiamma'},g); return g; });
+  /* il campo vivo: soldati, carri, fuochi e polvere su una tela sotto le scritte (campoVivo). Coordinate del campo: 100 x 62, come prima */
+  function Fc(x,y){ return [x*ku,y*ku]; }
+  var hS=clamp(ku*3.5,14,34), KV=ku*3.5/hS;      // statura; sul telefono i soldati non scendono sotto 14 punti
+  var STR=[[12,39],[19,35.5],[27,37],[35,33.5],[43,31.5],[50,31]].map(function(p){ return Fc(p[0],p[1]); }), STRp=[]; (function(){ var pp=el('path',{d:curvaPezzi(STR).join(' '),fill:'none'},defs), n=70, L=lungo(pp); for(var k=0;k<=n;k++) STRp.push(puntoA(pp,L*k/n)); pp.remove(); })();
+  function suStrada(f){ f=clamp(f,0,1)*70; var a=Math.floor(f), b=Math.min(70,a+1), k=f-a; return [lerp(STRp[a][0],STRp[b][0],k),lerp(STRp[a][1],STRp[b][1],k)]; }
+  var cA=Fc(8.5,41), VV=campoVivo(S,svg,gB,fb,{alto:hS,parti:['romani','goti'],finche:[T.b1-900,T.c1+700],
+    terra:{seme:378,a:'#E8D49C',b:'#C7B074',s:1.15,colli:[[24,16,14,7.5,2.6],[34,51,13,6,2.2],[14,55,10,5,1.8],[44,8,11,5,2],[91,55,13,6.5,2.3],[93,8,10,5.5,2],[30,30,6,3,1.2]].map(function(q){ var u=Fc(q[0],q[1]); return [u[0],u[1],q[2]*ku*.8,q[3]*ku*.8,q[4]*ku]; })},
+    dipingi:function(x,C){ x.lineCap=x.lineJoin='round'; [['#BFA46C',1.5],['#F3E6C4',.95]].forEach(function(q){ x.strokeStyle=q[0]; x.lineWidth=Math.max(2,q[1]*ku); x.beginPath(); STRp.forEach(function(p,k){ if(k) x.lineTo(p[0],p[1]); else x.moveTo(p[0],p[1]); }); x.stroke(); });
+      var R=caso(91); [[20,10],[26,13],[22,19],[33,49],[38,53],[29,55],[43,6],[40,11],[88,52],[93,57],[95,50],[90,6],[96,11],[5,18],[9,14],[3,27],[17,56],[23,60],[52,3],[78,59]].forEach(function(q,k){ var p=Fc(q[0]+R()*3,q[1]+R()*2); C.ombra(x,p[0],p[1],hS*.5,hS*.17); C.cosa(x,k%5===4?11:8+k%3,p[0],p[1],hS*.42); });
+      for(var k=0;k<26;k++){ var p=Fc(R()*100,R()*62); if(p[0]>46*ku&&p[0]<92*ku&&p[1]>14*ku&&p[1]<52*ku) continue; C.cosa(x,12+k%2,p[0],p[1],hS*.34); }
+      if(C.pronte.borgo){ var w=15.5*ku*Math.max(1,KV>1?1:1/KV*.9), h=w*470/620; x.drawImage(C.pronte.borgo.im,cA[0]-w/2,cA[1]-h*.56,w,h); } },
+    sopra:function(x,t){ var c=fase(t,T.b3+800,T.b3+2800)*(1-fase(t,T.b6+600,T.b6+3000)); if(c>0){ x.fillStyle='rgba(240,140,40,'+(c*.13).toFixed(3)+')'; x.fillRect(0,0,fb[2],fb[3]); } var n=E.io(fase(t,T.b6+3600,T.b6+6200)); if(n>0){ x.fillStyle='rgba(14,20,40,'+(n*.62).toFixed(3)+')'; x.fillRect(0,0,fb[2],fb[3]); } }});
+  /* bagagli sotto le mura */
+  [[13.5,46],[16.2,47.4],[13.2,49]].forEach(function(p,k){ var q=Fc(p[0],p[1]); VV.oggetto({x:q[0],y:q[1],cella:[0,1,7][k],dal:T.b1+600+k*200,mt:hS*.42}); });
+  var tAd=tx(campo,Fp(1.2,0)[0],fb[1]+cA[1]-7.4*ku,'ig-ad-et forte','Adrianopoli','start');
+  var gBag=el('g',{'class':'ig-f'},campo), tBag=tx(gBag,fb[0]+cA[0]+1*ku,Fp(0,55)[1],'ig-ad-et','','start'); adatta(tBag,'bagagli, tesoro, insegne',34*ku,{righe:2});
+  /* la marcia: chi apre a cavallo, poi i fanti in colonna */
+  for(i=0;i<13;i++) (function(k){ var cav=k<3; VV.schiera({p:'romani',t:cav?'c':'f',n:cav?[1,2]:[2,2],passo:cav?[1,.6]:[.6,.5],seme:40+k,dal:T.b1+300+k*150,al:T.b2+200+k*60,dove:function(t){ var f=E.io(fase(t,T.b1+300,T.b1+6000)); return suStrada(f*1.02-k*.062*Math.min(1,f*3)); }}); })(i);
+  /* il cerchio dei carri, coi Goti dentro */
+  var C0=[80,31], RC=11.5;
+  for(i=0;i<26;i++){ var a2=i/26*Math.PI*2, q2=Fc(C0[0]+Math.cos(a2)*RC,C0[1]+Math.sin(a2)*RC*.86), gr=((a2*180/Math.PI+90)%180+180)%180; VV.oggetto({x:q2[0],y:q2[1]+hS*.2,cella:Math.round(gr/22.5)%8,dal:T.b1+4200+i*60,mt:hS*.6}); }
+  var Rg=caso(378); for(i=0;i<34;i++) (function(k){ var aa=Rg()*Math.PI*2, dd=Math.sqrt(Rg())*RC*.72, p=Fc(C0[0]+Math.cos(aa)*dd,C0[1]+Math.sin(aa)*dd*.8), g=Rg()*360; VV.schiera({p:'goti',t:'f',n:[1,1],seme:100+k,dal:T.b1+4800,al:T.b6+5200,guarda:g,dove:function(){ return p; }}); })(i);
+  var tCarri=tx(campo,Fp(C0[0],0)[0],Fp(0,C0[1]-RC*.86)[1]-hS*1.25,'ig-ad-et ig-ad-tag','i carri dei Goti, in cerchio','middle'); if(fb[2]<480){ tCarri.setAttribute('text-anchor','end'); tCarri.setAttribute('x',r1(fb[0]+fb[2]-6)); }
+  /* i fuochi della pianura */
+  [[63,23],[67,37.5],[59,8],[69,48],[72,12],[56,53],[61,58],[75,52],[52,13],[88,50]].forEach(function(p,ii){ var q=Fc(p[0],p[1]); VV.fuoco(q[0],q[1],hS*.62,T.b3+500+ii*160,T.b6+800); });
   var tFuochi=tx(campo,Fp(74,5)[0],Fp(74,5)[1]+4,'ig-ad-et ig-ad-tag','fuochi nella pianura','start');
   /* i reparti */
-  function reparto(tipo,cl){ return truppa(el('g',{'class':'ig-ad-u '+cl},campo),tipo,(tipo==='f'?3.7:4)*ku,(tipo==='f'?3.2:3.1)*ku); }
-  function metti(g,p,ang){ fissa(g,'transform','translate('+xy(Fp(p[0],p[1]))+')'+(ang?' rotate('+r1(ang)+')':'')); }
-  var fanti=[], destra=[], sinistra=[], goticav=[], gotifanti=[], frecce=[], fuga=[];
-  for(i=0;i<2;i++) for(j=0;j<5;j++) fanti.push({g:reparto('f','roma'),b:[49.5+i*4.2,23+j*4.1]});
-  [[62,43.5],[65.6,45.6],[62,47.8],[65.6,49.9]].forEach(function(p){ destra.push({g:reparto('c','roma'),b:p}); });
-  [[24,34.5],[30,36.3],[36,33],[41,31.4],[45.5,31.2]].forEach(function(p,ii){ sinistra.push({g:reparto('c','roma'),a:p,b:[[61.5,13],[65,15.2],[61.5,17.4],[65,19.6],[58,15.4]][ii],k:ii}); });
-  for(i=0;i<8;i++) goticav.push({g:reparto('c','goti cav'),k:i});
-  [[61.5,21.5],[63.2,25.6],[63.8,30],[63.8,34.4],[63.2,38.6],[61,42.3],[56.5,19.2],[51,19],[55.5,43.4]].forEach(function(p,ii){ gotifanti.push({g:reparto('f','goti'),a:[71.5,24+ii*1.7],b:p}); });
-  var inviato=el('circle',{r:r1(Math.max(2,.6*ku)),'class':'ig-ad-inviato'},campo), ricomere=el('circle',{r:r1(Math.max(2.3,.7*ku)),'class':'ig-ad-ricomere'},campo);
-  var arcieri=[]; for(i=0;i<6;i++) arcieri.push({c:el('circle',{r:r1(Math.max(1.4,.45*ku)),'class':'ig-ad-arciere'},campo),o:[(i%3)*1.1,Math.floor(i/3)*1.2]});
-  var Rf=caso(13); for(i=0;i<34;i++){ var fq=Fp(44+Rf()*24,16+Rf()*32), ang=200+Rf()*50, l=Math.max(5,1.6*ku), fl=el('line',{x1:r1(fq[0]),y1:r1(fq[1]),x2:r1(fq[0]+Math.cos(ang*Math.PI/180)*l),y2:r1(fq[1]+Math.sin(ang*Math.PI/180)*l),'class':'ig-ad-freccia'},campo); fl.style.animationDelay=(-Rf()*1.6).toFixed(2)+'s'; frecce.push(fl); }
-  var polveri=[[55,30,24,15],[46,21,16,10],[61,41,18,11],[50,38,14,9],[66,25,15,10],[40,32,12,8]].map(function(p){ var q=Fp(p[0],p[1]); return {e:el('ellipse',{cx:r1(q[0]),cy:r1(q[1]),rx:r1(p[2]*ku),ry:r1(p[3]*ku),fill:'url(#ig-ad-polvere)','class':'ig-ad-polvere',opacity:0},campo),dx:p[2]*.18}; });
-  for(i=0;i<70;i++){ var a0=[50+Rf()*8,22+Rf()*19], b0=[8+Rf()*34,6+Rf()*52]; fuga.push({c:el('circle',{r:r1(Math.max(1.3,.42*ku)),'class':'ig-ad-fuggiasco'},campo),a:a0,b:b0,t0:T.b6+2600+Rf()*1800,d:1600+Rf()*1400}); }
-  var notte=el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),'class':'ig-ad-buio',opacity:0},campo);
+  function via(R){ return Fc(2+R()*40,4+R()*54); }
+  for(i=0;i<2;i++) for(j=0;j<5;j++) (function(b,ii){ VV.schiera({p:'romani',t:'f',n:[2,3],seme:200+ii,guarda:0,assetto:0,dal:T.b2-800+ii*60,al:T.c1+600,dove:function(t){ var dep=E.io(fase(t,T.b2-600,T.b2+1800)), sq=E.io(fase(t,T.b5+1800,T.b5+4400)), x=lerp(50,b[0],dep), y=lerp(31,b[1],dep); return Fc(lerp(x,54+(b[0]-51.6)*.5,sq),lerp(y,31+(b[1]-31.2)*.45,sq)); },
+      verso:function(t){ if(t<T.b5+1800) return t<T.b2+1800&&Math.abs(b[1]-31)>3?(b[1]>31?60:-60):0; return Math.atan2((b[1]-31.2)*1.2,b[0]-51.4)*180/Math.PI; }, stretta:function(t){ return 1-.25*E.io(fase(t,T.b5+1800,T.b5+4400)); }, lotta:function(t){ return t>T.b5+2600; },
+      morti:{q:.42,t0:T.b5+3200,t1:T.b6+3000}, fuga:{t0:T.b6+2300,t1:T.b6+4200,d:[2600,4200],dove:via}}); })([49.5+i*4.4,22.6+j*4.3],i*5+j);
+  [[62,44.5],[66,46.6],[62,49],[66,51.2]].forEach(function(p,ii){ VV.schiera({p:'romani',t:'c',n:[1,3],passo:[1.5,.62],seme:300+ii,guarda:-20,assetto:0,dal:T.b2-1900,al:T.c1+600,dove:function(t){ var e=E.io(fase(t,T.b2-1800,T.b2+600)); return Fc(lerp(50,p[0],e),lerp(31,p[1],e)); },verso:function(t){ return t<T.b2+600?45:-30; },fuga:{t0:T.b5+3400,t1:T.b6+600,d:[2600,3800],dove:function(R){ return Fc(6+R()*34,50+R()*11); }}}); });
+  [[24,34.5],[30,36.3],[36,33],[41,31.4],[45.5,31.2]].forEach(function(p,ii){ var b=[[60.5,14],[64.5,16.4],[61,19],[65.5,21.5],[57,16.6]][ii], k0=T.b2+900+ii*500; VV.schiera({p:'romani',t:'c',n:[1,3],passo:[1.5,.62],seme:320+ii,guarda:20,assetto:0,dal:T.b2+400+ii*500,al:T.b6+5600,
+      dove:function(t){ var q=pista([[k0,p[0],p[1]],[k0+2600,b[0],b[1]],[T.b5+200,b[0],b[1]],[T.b5+1600,b[0]+4,b[1]+2.4]],t); return Fc(q[0],q[1]); },lotta:function(t){ return t>T.b5+1300; },morti:{q:.8,t0:T.b5+1500,t1:T.b5+3300},fuga:{t0:T.b5+2400,t1:T.b5+3400,d:[2400,3400],dove:function(R){ return Fc(10+R()*30,3+R()*12); }}}); });
+  /* Alateo e Safrace con gli Alani: arrivano al galoppo, travolgono l'ala sinistra, girano attorno ai fanti */
+  for(i=0;i<9;i++) (function(k){ var a=[106+k*1.7,-8+k*1.6], m=[88-k*.8,4+k*.9], b=[70.5+(k%3)*3,10.5+Math.floor(k/3)*3.4], c2=[[60,20],[64,24],[56,18.5],[66,29],[52,17.5],[65.5,34],[48,18.5],[63,39],[44.5,20.5]][k], c3=[[58,20.5],[61.5,24.5],[54.5,19.5],[62.5,29],[50.5,19.4],[62,34],[46.5,21.5],[60,39],[43.6,26]][k];
+      VV.schiera({p:'goti',t:'c',n:[1,3],passo:[1.6,.62],seme:340+k,dal:T.b4+2300,al:T.b6+5400,guarda:150,dove:function(t){ var q=pista([[T.b4+2300,a[0],a[1]],[T.b4+3600,m[0],m[1]],[T.b4+4900,b[0],b[1]],[T.b5+900,b[0],b[1]],[T.b5+3300,c2[0],c2[1]],[T.b6+400,c3[0],c3[1]]],t); return Fc(q[0],q[1]); },
+        verso:function(t){ if(t>T.b5+3300||t>T.b4+4900&&t<T.b5+900) return Math.atan2(31-c2[1],52-c2[0])*180/Math.PI; return null; },lotta:function(t){ return t>T.b5+3300; }}); })(i);
+  [[61.5,22.5],[63.6,26.4],[64.4,30.6],[64.2,35],[62.6,39.2],[59.4,42.8],[55,44.4],[50,44.6]].forEach(function(p,ii){ VV.schiera({p:'goti',t:'f',n:[2,3],seme:360+ii,guarda:180,dal:T.b5+600+ii*120,al:T.b6+5400,dove:function(t){ var e=E.io(fase(t,T.b5+600+ii*120,T.b5+3800+ii*120)), e2=E.io(fase(t,T.b5+3800,T.b6+500)); return Fc(lerp(lerp(72,p[0],e),lerp(p[0],54,.13),e2),lerp(lerp(24+ii*1.9,p[1],e),lerp(p[1],31,.13),e2)); },
+      verso:function(t){ return t<T.b5+3800+ii*120?null:Math.atan2(31-p[1],52-p[0])*180/Math.PI; },lotta:function(t){ return t>T.b5+3600; },morti:{q:.14,t0:T.b5+3800,t1:T.b6+3000}}); });
+  /* gli inviati, Ricomere, gli arcieri di Bacurio e Cassione */
+  function segno(x,p,c){ x.strokeStyle=c; x.lineWidth=2; x.beginPath(); x.ellipse(p[0],p[1],hS*.55,hS*.24,0,0,7); x.stroke(); }
+  var doveInv=function(t){ var q=pista([[T.b3+2400,69,30],[T.b3+3800,59.5,30],[T.b3+4300,59.5,30],[T.b3+5400,69,30]],t); return Fc(q[0],q[1]); }, doveRic=function(t){ var q=pista([[T.b4,57.2,27.4],[T.b4+1800,64,27.4]],t); return Fc(q[0],q[1]); };
+  VV.schiera({p:'goti',t:'f',n:[1,2],seme:380,guarda:180,dal:T.b3+2300,al:T.b3+5500,dove:doveInv}); VV.schiera({p:'romani',t:'c',n:[1,1],seme:381,guarda:0,dal:T.b4,al:T.b5,dove:doveRic});
+  VV.oggetto({y:-1e3,dal:T.b3+2300,al:T.b3+5500,disegna:function(x,t){ segno(x,doveInv(t),'#1F4D7C'); }}); VV.oggetto({y:-1e3,dal:T.b4,al:T.b5,disegna:function(x,t){ segno(x,doveRic(t),'#C9962C'); }});
+  VV.schiera({p:'romani',t:'f',n:[2,4],seme:382,guarda:0,dal:T.b4+500,al:T.b5,dove:function(t){ var q=pista([[T.b4+600,57,36.4],[T.b4+1600,66,35.8],[T.b4+1900,66,35.8],[T.b4+2900,58.5,36.8]],t); return Fc(q[0],q[1]); }});
+  VV.frecce({n:46,f:function(t){ return fase(t,T.b6-400,T.b6+400)*(1-fase(t,T.b6+3200,T.b6+3900)); },da:function(R){ var a=-1.9+R()*3.6; return Fc(54+Math.cos(a)*(16+R()*5),31+Math.sin(a)*(13+R()*4)); },a:function(R){ return Fc(48+R()*11,25+R()*12); }});
+  VV.polvere([[55,31,15],[46,22,11],[62,41,12],[50,39,10],[66,25,11],[41,32,9],[58,22,10],[52,46,9]].map(function(p){ var q=Fc(p[0],p[1]); return [q[0],q[1],p[2]*ku]; }),function(t){ return .46*fase(t,T.b6-900,T.b6+1200)*(1-fase(t,T.b6+4200,T.b6+6000)); });
+  VV.polvere([[84,7,9],[74,13,9],[66,17,8]].map(function(p){ var q=Fc(p[0],p[1]); return [q[0],q[1],p[2]*ku]; }),function(t){ return .5*fase(t,T.b4+2700,T.b4+3700)*(1-fase(t,T.b5+1600,T.b5+3200)); });
   /* le etichette del campo, ciascuna nel suo momento */
   function etichetta(x,y,s,an,cl){ var q=Fp(x,y); return tx(campo,q[0],q[1],'ig-ad-et ig-ad-tag'+(cl?' '+cl:''),s,an||'middle'); }
   var E1=etichetta(66.5,55.6,'ala destra','middle'), E2=etichetta(61,10,'ala sinistra','middle'), E3=etichetta(48,47.5,'fanti','middle'), E4=etichetta(64,28.2,'inviati: chiedono la pace','middle','piccola'),
@@ -2597,25 +2663,24 @@ function disegnaAdrianopoli(svg,S,W,H){
   var LC=Fp(29,14.5), LR=Math.max(40,13*ku), gLe=el('g',{'class':'ig-ad-lente'},gB), cpL=el('clipPath',{id:'ig-ad-clipL'},defs); el('circle',{cx:r1(LC[0]),cy:r1(LC[1]),r:r1(LR)},cpL);
   el('circle',{cx:r1(LC[0]),cy:r1(LC[1]),r:r1(LR+3),'class':'ig-ad-lente-bordo'},gLe); var dentroL=el('g',{'clip-path':'url(#ig-ad-clipL)'},gLe);
   el('circle',{cx:r1(LC[0]),cy:r1(LC[1]),r:r1(LR),'class':'ig-ad-lente-fondo'},dentroL); var omL=[];
-  for(i=0;i<6;i++) for(j=0;j<9;j++) omL.push({o:omino(dentroL,LR*.34,'roma vis'),i:j-4,j:i-2.5});
+  for(i=0;i<6;i++) for(j=0;j<9;j++) { var gl=el('g',null,dentroL); figurina(gl,'romani','fermo',(i+j)%3===0?1:0,0,LR*.05,LR*.5); omL.push({o:gl,i:j-4,j:i-2.5}); }
   var tLe=tx(gLe,LC[0]+LR*.8,LC[1]-LR*.72,'ig-ad-et','schema','start');      // in alto a destra della lente: in basso toccava «ammassati» (7 dicembre 2026)
   el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),rx:12,'class':'ig-m-cornice'},gB);
   var tSch=tx(gB,fb[0]+fb[2]-10,fb[1]+fb[3]-9,'ig-m-schema','schema: posizioni e distanze non sono nelle fonti','end'); if(largo(tSch)>fb[2]-20) tSch.textContent='schema';
   /* il pannello: la data, l'ora, la legenda, le parole di Ammiano */
   var gP=el('g',{'class':'ig-ad-pann'},gB), ora=null, quote=[], legY;
-  function voce(x,y,cl,tipo,s){ var g=el('g',{'class':'ig-ad-leg'},gP); truppa(el('g',{'class':'ig-ad-u vis '+cl,transform:'translate('+(x+8)+','+(y-4.5)+')'},g),tipo,tipo==='f'?15:19,tipo==='f'?11:13);
-    tx(g,x+21,y,'ig-m-leg-t',s); return g; }
+  function voce(x,y,cl,tipo,s){ var g=el('g',{'class':'ig-ad-leg'},gP); figurina(g,cl,tipo==='f'?'fermo':'c1',tipo==='f'?1:0,x+(tipo==='f'?11:20),y+5,tipo==='f'?30:36); tx(g,x+(tipo==='f'?24:42),y,'ig-m-leg-t ig-ad-leg-'+cl,s); return g; }
   if(sb){
     var dD=tx(gP,sb[0],sb[1]+(oriz?24:20),'ig-m-data','9 AGOSTO 378'); dD.style.fontSize=(sq?25:oriz?30:22)+'px'; while(largo(dD)>sb[2]&&parseFloat(dD.style.fontSize)>15) dD.style.fontSize=(parseFloat(dD.style.fontSize)-1)+'px';
-    var oy=sb[1]+(oriz?46:34), ow=Math.min(sb[2],oriz?sb[2]:sb[2]);
+    var oy=sb[1]+(sq?37:oriz?46:34), ow=Math.min(sb[2],oriz?sb[2]:sb[2]);
     ora={g:el('g',{'class':'ig-ad-ora'},gP)}; el('line',{x1:r1(sb[0]+6),x2:r1(sb[0]+ow-6),y1:r1(oy+12),y2:r1(oy+12),'class':'ig-ad-ora-l'},ora.g);
     ora.tac=[['alba',0],['mezzogiorno',.42],['ottava ora',.66],['notte',1]].map(function(q){ var x=sb[0]+6+q[1]*(ow-12); el('line',{x1:r1(x),x2:r1(x),y1:r1(oy+8),y2:r1(oy+16),'class':'ig-ad-ora-l'},ora.g);
       return tx(ora.g,x,oy+31,'ig-ad-ora-t',q[0],q[1]===0?'start':q[1]===1?'end':'middle'); });
     ora.sole=el('g',{'class':'ig-ad-sole'},ora.g); for(i=0;i<8;i++){ var ar=i/8*Math.PI*2; el('line',{x1:r1(Math.cos(ar)*9),y1:r1(Math.sin(ar)*9),x2:r1(Math.cos(ar)*13),y2:r1(Math.sin(ar)*13)},ora.sole); } el('circle',{r:6.5},ora.sole);
     ora.x0=sb[0]+6; ora.w=ow-12; ora.y=oy+12;
-    legY=oy+(oriz?62:52); var lw=Math.min(150,sb[2]/2);
-    voce(sb[0],legY,'roma','f','fanti romani'); voce(sb[0]+lw,legY,'roma','c','cavalieri romani'); voce(sb[0],legY+19,'goti','f','Goti'); voce(sb[0]+lw,legY+19,'goti cav','c','cavalieri goti');
-    var qx=sq?sq[0]:sb[0], qy=sq?sq[1]:legY+(oriz?46:34), qw=sq?sq[2]:sb[2], qh=sq?sq[3]:sb[1]+sb[3]-qy, fsq=oriz?(qw>=320?22:18):16;
+    legY=oy+(sq?49:oriz?62:52); var lw=Math.min(170,sb[2]*.47);
+    legY+=oriz?10:7; voce(sb[0],legY,'romani','f','fanti romani'); voce(sb[0]+lw,legY,'romani','c','cavalieri romani'); var rl=sq?25:28; voce(sb[0],legY+rl,'goti','f','Goti'); voce(sb[0]+lw,legY+rl,'goti','c','cavalieri goti');
+    var qx=sq?sq[0]:sb[0], qy=sq?sq[1]:legY+(oriz?56:44), qw=sq?sq[2]:sb[2], qh=sq?sq[3]:sb[1]+sb[3]-qy, fsq=oriz?(qw>=320?22:18):16;
     [["«i carri… disposti in un cerchio perfetto»","Ammiano XXXI 12, 11",T.b1+5200],["«la pianura brillava di fuochi»","Ammiano XXXI 12, 13",T.b3+800],["«come un fulmine»","Ammiano XXXI 12, 17: la cavalleria gota",T.b4+2600],
      ["«così ammassati che a stento qualcuno poteva sguainare la spada o ritirare il braccio»","Ammiano XXXI 13, 2 · ita concatervatis manipulis ut vix mucronem exerere aut manus reducere quisquam posset",T.b5+2600],
      ["«per la polvere non si riusciva più a vedere il cielo»","Ammiano XXXI 13, 2",T.b6],["«una notte senza luna mise fine alla strage»","Ammiano XXXI 13, 11",T.b6+4200]].forEach(function(d){
@@ -2625,70 +2690,27 @@ function disegnaAdrianopoli(svg,S,W,H){
     ora={g:box,solo:tx(box,fb[0]+12,fb[1]+40,'ig-ad-ora-t','alba')}; el('rect',{x:r1(fb[0]+4),y:r1(fb[1]+5),width:r1(Math.max(bw2,120)),height:44,rx:8,'class':'ig-m-sovr'},box).parentNode.insertBefore(box.lastChild,box.firstChild);
   }
 
-  /* ---------- C. le due morti di Valente ---------- */
-  var gCm=el('g',{'class':'ig-atto'},svg), rS=[pad,pad,W-2*pad,H-2*pad], aff=rS[2]>=rS[3]*1.25, cw=aff?(rS[2]-16)/2:rS[2], ch=aff?rS[3]:(rS[3]-14)/2;
-  function scheda(x,y,w,h,tipo){
-    var g=el('g',{'class':'ig-m-carta ig-ad-carta '+tipo},gCm), primo=tipo==='freccia', o={g:g};
-    el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14,fill:primo?'url(#ig-ad-notte)':'url(#ig-ad-fiamme)','class':'ig-m-carta-fondo'},g);
-    var cp=el('clipPath',{id:'ig-ad-cc'+tipo},defs); el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14},cp); var art=el('g',{'clip-path':'url(#ig-ad-cc'+tipo+')'},g);
-    tx(g,x+16,y+26,'ig-m-c-tit',primo?'UNA VERSIONE':'ALTRI DICONO'); var so=tx(g,x+16,y+43,'ig-m-c-sot',primo?'Ammiano XXXI 13, 12':'Ammiano XXXI 13, 14-16');
-    var voci=primo?['fra i soldati semplici','una freccia, al buio','il corpo non si trovò']:['ferito, con poche guardie ed eunuchi','porte sprangate: paglia, legna, fuoco','un giovane salta giù: racconterà'];
-    var impila=(w-32)/voci.length<175, foot=impila?voci.length*20+16:36, ax=x+16, ay=y+54, aw=w-32, ah=h-54-foot;
-    o.passi=passi(g,x+16,y+h-foot+(impila?14:20),w-32,voci,true,impila);
-    var suolo=ay+ah*.84;
-    if(primo){
-      el('path',{d:'M'+r1(x)+' '+r1(suolo)+' Q'+r1(x+w*.3)+' '+r1(suolo-ah*.05)+' '+r1(x+w*.55)+' '+r1(suolo+2)+' T'+r1(x+w)+' '+r1(suolo-3)+' V'+r1(y+h)+' H'+r1(x)+' Z','class':'ig-ad-c-suolo'},art);
-      /* 7 dicembre 2026 (l'utente: «migliora la parte della morte di Valente, puoi fare di meglio»): soldati e imperatore come sagome di guerrieri, più grandi; Valente col mantello
-         e un alone, «fra i soldati semplici» (Ammiano XXXI 13, 12); la freccia con l'asta e le penne. Nulla di più di ciò che Ammiano dice */
-      var Rs=caso(9), hu=Math.max(18,ah*.26), sold=[];
-      for(var q=0;q<11;q++){ var sx=ax+aw*(.05+q*.09)+(Rs()-.5)*10; if(Math.abs(sx-(ax+aw*.58))<aw*.07) continue; var gi=Rs()<.35, om=el('g',{'class':'ig-ad-sold'},art); guerriero(om,hu*(.8+Rs()*.25),{cl:'notte',verso:Rs()<.5?-1:1,elmo:true,cresta:true,ovale:Rs()<.7,lancia:Rs()<.6});      // soldati del IV secolo: elmo a cresta, scudo ovale, lancia
-        om.setAttribute('transform','translate('+r1(sx)+','+r1(suolo+2+Rs()*6)+')'+(gi?' rotate('+r1(70+Rs()*25)+')':'')); sold.push(om); }
-      var vx=ax+aw*.58, vy=suolo+3; o.alone=el('ellipse',{cx:r1(vx),cy:r1(vy-hu*.5),rx:r1(hu*.62),ry:r1(hu*.72),'class':'ig-ad-alone'},art);
-      o.val=el('g',{transform:'translate('+r1(vx)+','+r1(vy)+')'},art); o.valI=el('g',{'class':'ig-ad-valente'},o.val); guerriero(o.valI,hu*1.1,{cl:'porpora',mantello:true,elmo:false});
-      o.vT=tx(art,vx,vy-hu*1.3,'ig-ad-c-et','Valente?','middle');
-      var p0=[ax+aw*.04,ay+ah*.06], p1=[vx-hu*.05,vy-hu*.7]; o.fr=el('path',{d:'M'+xy(p0)+' Q'+xy([lerp(p0[0],p1[0],.55),p0[1]-ah*.02])+' '+xy(p1),'class':'ig-ad-scia'},art); scopri(o.fr);
-      o.fp=el('g',{'class':'ig-ad-punta'},art); el('path',{d:'M3 0 L-6 -3.5 L-4 0 L-6 3.5 Z'},o.fp); el('path',{d:'M-4 0 H-26 M-19 0 l-6 -4 M-19 0 l-6 4 M-23 0 l-6 -4 M-23 0 l-6 4','class':'ig-ad-punta-a'},o.fp);      // la freccia intera: punta, asta, penne
-      o.perso=el('g',{'class':'ig-ad-perso',transform:'translate('+r1(vx)+','+r1(vy)+') rotate(-82)'},art); guerriero(o.perso,hu*1.1,{mantello:true,elmo:false});      // il posto vuoto: il corpo non si trovò
-      for(q=0;q<16;q++){ var lx=ax+Rs()*aw, ly=suolo+4+Rs()*(y+h-foot-suolo-8), la=(Rs()<.5?-1:1)*(18+Rs()*30), ll=hu*(.45+Rs()*.5); el('line',{x1:r1(lx),y1:r1(ly),x2:r1(lx+Math.sin(la*Math.PI/180)*ll),y2:r1(ly-Math.cos(la*Math.PI/180)*ll),'class':'ig-ad-asta'},art); }
-      if(w>=300) tx(art,x+w-16,y+26,'ig-ad-c-nota-r','notte senza luna','end');
-      o.nota=el('text',{x:r1(x+16),y:r1(ay+ah*.2),'class':'ig-ad-c-nota'},art); avvolgi(o.nota,'«nessuno disse di averlo visto»',Math.min(aw*.5,230),16);
-      o.nota.setAttribute('x',r1(x+w-16)); o.nota.setAttribute('text-anchor','end'); [].forEach.call(o.nota.childNodes,function(c){ c.setAttribute('x',r1(x+w-16)); }); o.nota.setAttribute('y',r1(ay+ah*.42));
-    } else {
-      el('rect',{x:r1(x),y:r1(suolo),width:r1(w),height:r1(y+h-suolo),'class':'ig-ad-c-suolo caldo'},art);
-      var hw=Math.min(aw*.4,ah*.95), hs=hw*.36, hx=ax+aw*.5-hw/2, top=suolo-2*hs;
-      o.vampa=el('ellipse',{cx:r1(hx+hw/2),cy:r1(suolo-hs*.6),rx:r1(hw*1.1),ry:r1(hs*1.9),fill:'url(#ig-ad-vampa)','class':'ig-ad-vampa',opacity:0},art);
-      o.casa=el('g',{'class':'ig-ad-casa2'},art);
-      el('rect',{x:r1(hx),y:r1(top+hs),width:r1(hw),height:r1(hs),'class':'ig-ad-muro'},o.casa); el('rect',{x:r1(hx+hw*.04),y:r1(top),width:r1(hw*.92),height:r1(hs),'class':'ig-ad-muro alto'},o.casa);
-      el('path',{d:'M'+r1(hx-hw*.06)+' '+r1(top)+' L'+r1(hx+hw/2)+' '+r1(top-hs*.7)+' L'+r1(hx+hw*1.06)+' '+r1(top)+' Z','class':'ig-ad-tetto'},o.casa);
-      [.28,.58].forEach(function(f){ el('rect',{x:r1(hx+hw*f),y:r1(top+hs*1.35),width:r1(hw*.13),height:r1(hs*.65),'class':'ig-ad-porta'},o.casa);
-        el('path',{d:'M'+r1(hx+hw*(f-.02))+' '+r1(top+hs*1.62)+' h'+r1(hw*.17),'class':'ig-ad-sbarra'},o.casa); });      // le porte sprangate («oppessulatas ianuas», 13, 15): due porte, la sbarra è schema
-      el('rect',{x:r1(hx+hw*.14),y:r1(top+hs*.28),width:r1(hw*.12),height:r1(hs*.38),'class':'ig-ad-fin'},o.casa); el('rect',{x:r1(hx+hw*.74),y:r1(top+hs*.28),width:r1(hw*.12),height:r1(hs*.38),'class':'ig-ad-fin'},o.casa);
-      el('path',{d:'M'+r1(hx-hw*.08)+' '+r1(top+hs)+' H'+r1(hx+hw*.36)+' M'+r1(hx-hw*.08)+' '+r1(top+hs*.8)+' V'+r1(top+hs),'class':'ig-ad-balcone'},o.casa);
-      var hu2=Math.max(15,hs*.7); o.tirat=el('g',{'class':'ig-ad-assal'},o.casa); [hx+hw*.05,hx+hw*.25].forEach(function(px){ guerriero(el('g',{transform:'translate('+r1(px)+','+r1(top+hs-1)+')'},o.tirat),hu2,{verso:-1,elmo:false,torque:true,arco:true}); });      // compaiono solo dopo che Valente è entrato: sono gli stessi che lo hanno portato; dalla parte alta tirano con l'arco (13, 15); candidati a capo scoperto, col collare, come le guardie del missorio
-      o.fasci=[]; for(var fsx=0;fsx<9;fsx++) o.fasci.push(el('rect',{x:r1(hx-hw*.06+fsx*hw*.135),y:r1(suolo-hs*.2-(fsx%2)*hs*.1),width:r1(hw*.13),height:r1(hs*.2),rx:2,'class':'ig-ad-fascina'},art));
-      o.gotici=[]; [[-.34,1],[-.19,1],[1.17,-1],[1.31,-1],[1.45,-1]].forEach(function(f,ii){ var a=el('g',{'class':'ig-ad-assal',transform:'translate('+r1(hx+hw*f[0])+','+r1(suolo+3)+')'},art);
-        guerriero(a,hu2*1.08,{verso:f[1],elmo:false,fascio:ii%2===0,braccio:ii%2?'avanti':null}); o.gotici.push(a); });      // gli inseguitori: chi spinge le porte, chi porta fasci di paglia e di legna (13, 15); nessuna fonte li descrive: sagome senza armi
-      o.fiamme=[]; for(var fi=0;fi<7;fi++){ var fg=el('g',{transform:'translate('+r1(hx+hw*(-.02+fi*.17))+','+r1(suolo)+')'},art), fl=el('g',null,fg); el('path',{d:FIAMMA,'class':'ig-ad-fiamma grande'},fl); el('path',{d:FIAMMA,'class':'ig-ad-fiamma cuore',transform:'translate(0,2) scale(.55)'},fl); o.fiamme.push({g:fl,s:hs/12*(fi%2?.5:.68)}); }
-      var pj0=[hx+hw*.8,top+hs*.62], pj1=[hx+hw*1.32,suolo+2]; o.salto=el('path',{d:'M'+xy(pj0)+' Q'+xy([hx+hw*1.12,top-hs*.2])+' '+xy(pj1),'class':'ig-ad-traiett'},art); o.saltoL=lungo(o.salto);
-      o.saltatore=el('g',{'class':'ig-ad-salt'},art); guerriero(o.saltatore,hu2,{cl:'cand',elmo:false,torque:true});      // il giovane candidato che scivola giù da una finestra (13, 16)
-      o.porto=el('g',{'class':'ig-ad-porto'},art);      // «Altri dicono»: Valente ferito portato alla casa con pochi candidati ed eunuchi (13, 14); chi lo porta, come e quanti sono: schema
-      guerriero(el('g',{transform:'translate('+r1(-hu2*.75)+',0)'},o.porto),hu2,{elmo:false,torque:true,ovale:true,lancia:true});      // un candidato di scorta, scudo ovale e lancia
-      /* La sagoma distesa incrocia le braccia all'altezza del petto.
-         I due gomiti si piegano in direzioni opposte. */
-      var passoU=Math.min(Math.max(hu2,22),ah*.38);
-      [0,.97].forEach(function(px,j){
-        var regge=guerriero(el('g',{transform:'translate('+r1(px*passoU)+',0)'},o.porto),passoU,
-          {elmo:false,braccio:'avanti',verso:j?-1:1});
-        regge.querySelector('.ig-gu-braccio').setAttribute('d','M5 -73 Q9 -51 16 -54 L29 -64');
-      });
-      guerriero(el('g',{'class':'ig-ad-valente',transform:'translate('+r1(passoU*1.03)+','+r1(-passoU*.695)+') rotate(-90)'},o.porto),passoU,{cl:'porpora',mantello:true,elmo:false});
-      tx(o.porto,passoU*.45,-passoU-6,'ig-ad-c-et vis','Valente, ferito','middle');
-      o.portoX=[ax+Math.max(aw*.04,56),hx+hw*.5-hu2*.55,suolo+2];
-      o.nota=el('text',{x:r1(x+w-16),y:r1(ay+16),'class':'ig-ad-c-nota','text-anchor':'end'},art); avvolgi(o.nota,'catturato, poi fuggito tra i Romani · casa, tetto, numero di persone e trasporto sono schematici',Math.min(aw*.42,220),16); [].forEach.call(o.nota.childNodes,function(c){ c.setAttribute('x',r1(x+w-16)); });
-    }
-    return o;
-  }
-  var K1=scheda(rS[0],rS[1],cw,ch,'freccia'), K2=scheda(aff?rS[0]+cw+16:rS[0],aff?rS[1]:rS[1]+ch+14,cw,ch,'casa');
+  /* ---------- C. le due morti di Valente: scene riprese dal plastico (src/plastico/valente.js), una dopo l'altra; al PC restano affiancate ---------- */
+  var gCm=el('g',{'class':'ig-atto'},svg), rS=[pad,pad,W-2*pad,H-2*pad], aff=rS[2]>=rS[3]*1.02, cw=aff?(rS[2]-16)/2:rS[2], ch=rS[3];
+  function scheda(x,y,w,h,primo){
+    var gs=el('g',null,gCm), g=el('g',{'class':'ig-m-carta ig-ad-carta'+(aff?'':' sola')},gs), id='ig-ad-cc'+(primo?1:2), o={g:g,gs:gs}, voci=primo?['fra i soldati semplici','una freccia, al buio','il corpo non si trovò']:['ferito, con poche guardie ed eunuchi','porte sprangate: paglia, legna, fuoco','un giovane salta giù: racconterà'];
+    var foot=voci.length*22+16, ah=h-foot, cp=el('clipPath',{id:id},defs); el('path',{d:'M'+r1(x)+' '+r1(y+ah)+' V'+r1(y+14)+' q0 -14 14 -14 H'+r1(x+w-14)+' q14 0 14 14 V'+r1(y+ah)+' Z'},cp);
+    el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),rx:14,'class':'ig-m-carta-fondo ig-ad-c-carta'},g); var art=el('g',{'clip-path':'url(#'+id+')'},g), k=Math.max(w/1200,ah/1100), ix=x+(w-1200*k)/2, iy=y+(ah-1100*k)*(primo?.5:.62);
+    o.k=k; o.P=function(px,py){ return [ix+px*k,iy+py*k]; }; o.im=(primo?['campo1','campo2','campo3']:['casa1','casa2','casa3','brace']).map(function(n){ return href(el('image',{x:r1(ix),y:r1(iy),width:r1(1200*k),height:r1(1100*k),preserveAspectRatio:'none','class':'ig-ad-tav'},art),'img/infografiche/valente/'+n+'.webp'); });
+    o.art=art; if(primo) el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(ah),fill:'url(#ig-ad-buio)'},art); o.fuoco=el('g',{'class':'ig-f'},art);
+    el('rect',{x:r1(x),y:r1(y),width:r1(w),height:78,fill:'url(#ig-ad-testa)'},art); tx(g,x+16,y+27,'ig-m-c-tit',primo?'UNA VERSIONE':'ALTRI DICONO'); tx(g,x+16,y+44,'ig-m-c-sot ig-ad-c-sot',primo?'Ammiano XXXI 13, 12':'Ammiano XXXI 13, 14-16');
+    o.passi=passi(g,x+16,y+ah+23,w-32,voci,false,true); o.passi.forEach(function(pp){ var te=pp.lastChild, fz=13.5; while(largo(te)>w-46&&fz>10) te.style.fontSize=(fz-=.5)+'px'; }); o.nota=el('g',{'class':'ig-f'},art); var tn=el('text',{x:r1(x+w-14),y:0,'class':'ig-ad-et ig-ad-c-nt','text-anchor':'end'},o.nota), n=avvolgi(tn,primo?'«nessuno disse di averlo visto»':'catturato, poi fuggito tra i Romani',Math.min(w*.62,230),17); [].forEach.call(tn.childNodes,function(c){ c.setAttribute('x',r1(x+w-14)); }); tn.setAttribute('y',r1(y+ah-14-(n-1)*17));
+    return o; }
+  grad(defs,'ig-ad-testa',[[0,'#140E0C',.78],[1,'#140E0C',0]],{x1:0,y1:0,x2:0,y2:1}); grad(defs,'ig-ad-buio',[[0,'#0B1430',0],[.35,'#0B1430',.12],[1,'#070C1E',.78]],{cx:'50%',cy:'56%',r:'62%'});
+  var K1=scheda(rS[0],rS[1],cw,ch,true), K2=scheda(aff?rS[0]+cw+16:rS[0],rS[1],cw,ch,false);
+  var vP=K1.P(604,470), vT=tx(K1.art,vP[0],vP[1],'ig-ad-et ig-ad-tag','Valente?','middle'), wP=K2.P(745,676), wT=tx(K2.art,wP[0],wP[1],'ig-ad-et ig-ad-tag','Valente, ferito','middle');
+  /* la freccia che arriva: asta, punta e penne, la stessa inclinazione di quella ripresa nel petto */
+  var fF=el('g',{'class':'ig-f'},K1.art), fK=K1.k/1.0; el('path',{d:'M0 0 L-118 -70',stroke:'#F0E2BD','stroke-width':4.5,'stroke-linecap':'round',fill:'none'},fF); el('path',{d:'M-90 -53 L-130 -91 L-118 -70 L-141 -71 Z',fill:'#FFFAF0'},fF);
+  /* le fiamme sopra la tavola: punti della casa nella ripresa */
+  var luogoF=[[395,742,1.1],[470,752,.8],[690,745,1.05],[770,738,.85],[430,640,.9],[720,640,.9],[300,430,.8],[520,432,.95],[745,430,.9],[960,430,.8],[380,350,1.1],[600,330,1.35],[830,345,1.15]], fiaV=[];
+  K2.vampa=el('ellipse',{cx:r1(K2.P(600,520)[0]),cy:r1(K2.P(600,520)[1]),rx:r1(620*K2.k),ry:r1(430*K2.k),fill:'url(#ig-ad-vampa)',opacity:0},K2.fuoco);
+  luogoF.forEach(function(p){ var q=K2.P(p[0],p[1]), g1=el('g',{transform:'translate('+xy(q)+')'},K2.fuoco), g2=el('g',{transform:'scale(0)'},g1); el('path',{d:FIAMMA,fill:'#E4601C'},g2); el('path',{d:FIAMMA,fill:'#F9A435',transform:'translate(0,1) scale(.7)'},g2); el('path',{d:FIAMMA,fill:'#FFE9AE',transform:'translate(0,1) scale(.36)'},g2); fiaV.push({g:g2,s:p[2]*K2.k*6.2}); });
+  var gio=href(el('image',{width:r1(200*K2.k),height:r1(200*K2.k),'class':'ig-ad-tav'},K2.art),'img/infografiche/valente/giovane.webp'), gA0=K2.P(900,385), gA1=K2.P(985,820);
 
   /* ---------- D. il conto ---------- */
   var gD=el('g',{'class':'ig-atto'},svg), tb, gb;
@@ -2704,7 +2726,7 @@ function disegnaAdrianopoli(svg,S,W,H){
   var cq=el('text',{x:r1(oriz?tb[0]:pad),y:0,'class':'ig-ad-canne-q'},gCa); cq.style.fontSize=fC+'px';      // prima il carattere, poi si va a capo
   var nc=avvolgi(cq,'«Negli annali non si legge di un\'altra disfatta così, tranne Canne.»',oriz?tb[2]:W-2*pad,fC*1.1), bassoQ=oriz?0:18+12+fC*.85+(nc-1)*fC*1.1+fC+4;      // sul telefono, sotto le figure: nota, citazione, fonte
   var cel=Math.min(gb[2]/cols,(gb[3]-bassoQ)/rows), hu3=cel*.8, gx=gb[0]+(gb[2]-cols*cel)/2, gy=gb[1]+(oriz?(gb[3]-rows*cel)/2:0), uomini=[];
-  for(i=0;i<rows;i++) for(j=0;j<cols;j++){ var om2=omino(gD,hu3,'roma vis'); om2.setAttribute('transform','translate('+r1(gx+(j+.5)*cel)+','+r1(gy+(i+.92)*cel)+')'); uomini.push({o:om2,j:j}); }
+  for(i=0;i<rows;i++) for(j=0;j<cols;j++){ var om2=el('g',{'class':'ig-ad-u2'},gD), fd=el('g',{'class':'su'},om2), gd=el('g',{'class':'giu'},om2); figurina(fd,'romani','fermo',1,0,hu3*.06,hu3*1.12); figurina(gd,'romani','giu',(i*3+j)%5,0,0,hu3*.95); om2.setAttribute('transform','translate('+r1(gx+(j+.5)*cel)+','+r1(gy+(i+.92)*cel)+')'); uomini.push({o:om2,j:j}); }
   var sopr=Math.round(cols/3), filo=el('line',{x1:r1(gx+sopr*cel),x2:r1(gx+sopr*cel),y1:r1(gy-4),y2:r1(gy+rows*cel+4),'class':'ig-ad-filo'},gD);
   var tF=tx(gD,gx,gy+rows*cel+18,'ig-m-schema','le figure illustrano la proporzione di Ammiano, non il numero dei soldati','start'); if(largo(tF)>gb[2]) tF.textContent='schema: proporzione, non numero'; if(largo(tF)>gb[2]) tF.textContent='schema';
   if(!oriz) yC=gy+rows*cel+18+12+fC*.85;      // la nota «schema» sta a +18: 12 punti d'aria e l'altezza delle maiuscole
@@ -2725,45 +2747,24 @@ function disegnaAdrianopoli(svg,S,W,H){
     var fn=E.out(fase(t,T.a4+200,T.a4+2400)); cls(gNum,'vis',t>=T.a4); scrivi(cNum,num(Math.round(10000*fn/100)*100));
     /* B */
     cls(gB,'vis',t>=T.b1-400&&t<T.c1-300);
-    var mar=fase(t,T.b1+400,T.b1+5200); cls(colonna,'vis',mar>0&&t<T.b2+600); fissa(colonna,'stroke-dashoffset',r1(-(t-T.b1)/1000*ku*6));
-    cls(gBag,'vis',t>=T.b1+600); carri.forEach(function(c,ii){ cls(c,'vis',t>=T.b1+4200+ii*45); }); cls(interno,'vis',t>=T.b1+4800); cls(tCarri,'vis',t>=T.b1+5400&&t<T.b4);
+    VV.passo(t); cls(tCarri,'vis',t>=T.b1+5400&&t<T.b4);
     var sole=t<T.b1+5200?lerp(0,.66,E.io(fase(t,T.b1,T.b1+5200))):t<T.b6+2600?.66:lerp(.66,1,E.io(fase(t,T.b6+2600,T.b6+5600)));
     if(ora){ if(ora.sole){ fissa(ora.sole,'transform','translate('+r1(ora.x0+sole*ora.w)+','+r1(ora.y)+')'); cls(ora.sole,'notte',sole>=.97); ora.tac.forEach(function(q,ii){ cls(q,'ora',[0,.42,.66,1][ii]<=sole+.01&&(ii===3||[0,.42,.66,1][ii+1]>sole+.01)); }); }
       else scrivi(ora.solo,sole<.3?'alba':sole<.6?'verso mezzogiorno':sole<.97?'ottava ora':'notte senza luna'); }
-    var dep=E.io(fase(t,T.b2-600,T.b2+1800)), sq=E.io(fase(t,T.b5+1800,T.b5+4400)), via=fase(t,T.b6+2400,T.b6+4400);
-    fanti.forEach(function(f,ii){ var p=[lerp(50,f.b[0],dep),lerp(31,f.b[1],dep)]; p=[lerp(p[0],54+(f.b[0]-51.6)*.42,sq),lerp(p[1],31+(f.b[1]-31.2)*.4,sq)]; metti(f.g,p); cls(f.g,'vis',t>=T.b2-800+ii*60&&via<1); cls(f.g,'stretti',sq>.5); cls(f.g,'rotto',t>=T.b6+2400); });
-    var depD=E.io(fase(t,T.b2-1800,T.b2+600)); destra.forEach(function(f){ metti(f.g,[lerp(50,f.b[0],depD),lerp(31,f.b[1],depD)]); cls(f.g,'vis',t>=T.b2-1900&&t<T.b6+2400); });
-    sinistra.forEach(function(f){ var k0=T.b2+900+f.k*500, p=pista([[k0,f.a[0],f.a[1]],[k0+2600,f.b[0],f.b[1]],[T.b5+200,f.b[0],f.b[1]],[T.b5+1600,f.b[0]+7.5,f.b[1]+3]],t); metti(f.g,p); cls(f.g,'vis',t>=T.b2+400+f.k*500&&t<T.b5+2600); cls(f.g,'travolto',t>=T.b5+1700); });
-    goticav.forEach(function(f){ var k=f.k, a=[104+k*1.6,-8+k*2.2], m=[88-k*.8,4+k*.9], b=[70.5+(k%4)*1.6,13.5+Math.floor(k/4)*2.4], c2=[59+(k%4)*1.5,19.5+Math.floor(k/4)*2],
-      K=[[T.b4+2400,a[0],a[1]],[T.b4+3600,m[0],m[1]],[T.b4+4800,b[0],b[1]],[T.b5+2200,b[0],b[1]],[T.b5+4200,c2[0],c2[1]]], p=pista(K,t), p2=pista(K,t-80), an=Math.hypot(p[0]-p2[0],p[1]-p2[1])>.01?Math.atan2(p[1]-p2[1],p[0]-p2[0])*180/Math.PI:(f.an||180);
-      f.an=an; metti(f.g,p,an); cls(f.g,'vis',t>=T.b4+2400&&t<T.b6+4800); });
-    gotifanti.forEach(function(f,ii){ var e=E.io(fase(t,T.b5+600+ii*120,T.b5+3400+ii*120)); metti(f.g,[lerp(f.a[0],f.b[0],e),lerp(f.a[1],f.b[1],e)]); cls(f.g,'vis',e>0&&t<T.b6+5200); });
-    fuochi.forEach(function(f,ii){ cls(f,'vis',t>=T.b3+500+ii*160&&t<T.b6+800); }); cls(caldo,'vis',t>=T.b3+800&&t<T.b6+3000); cls(tFuochi,'vis',t>=T.b3+900&&t<T.b4);
-    var pi=pista([[T.b3+2400,69.5,30],[T.b3+3800,59.8,30],[T.b3+4300,59.8,30],[T.b3+5400,69.5,30]],t); fissa(inviato,'transform','translate('+xy(Fp(pi[0],pi[1]))+')'); cls(inviato,'vis',t>=T.b3+2300&&t<T.b3+5500);
-    var pr=pista([[T.b4,57.2,27.4],[T.b4+1800,63.6,27.4]],t); fissa(ricomere,'transform','translate('+xy(Fp(pr[0],pr[1]))+')'); cls(ricomere,'vis',t>=T.b4&&t<T.b5); cls(ricomere,'fermo',t>=T.b4+2000);
-    var pa=pista([[T.b4+600,56.5,36],[T.b4+1600,66.5,35.5],[T.b4+1900,66.5,35.5],[T.b4+2900,58,36.5]],t); arcieri.forEach(function(a){ fissa(a.c,'transform','translate('+xy(Fp(pa[0]+a.o[0],pa[1]+a.o[1]))+')'); cls(a.c,'vis',t>=T.b4+500&&t<T.b5); });
+    cls(tFuochi,'vis',t>=T.b3+900&&t<T.b4);
     cls(E1,'vis',t>=T.b2&&t<T.b4); cls(E2,'vis',t>=T.b2+2600&&t<T.b4+2400); cls(E3,'vis',t>=T.b2+1400&&t<T.b3); cls(E4,'vis',t>=T.b3+2600&&t<T.b3+5400); cls(E5,'vis',t>=T.b4+400&&t<T.b4+3000);
     cls(E6,'vis',t>=T.b4+1000&&t<T.b4+3200); cls(E7,'vis',t>=T.b4+3000&&t<T.b5+1200); cls(E8,'vis',t>=T.b5+400&&t<T.b5+2400); cls(E9,'vis',t>=T.b5+3600&&t<T.b6+1800); cls(E10,'vis',t>=T.b6+5000);
     cls(gLe,'vis',t>=T.b5+2400&&t<T.b6+1600); var ls=E.io(fase(t,T.b5+2600,T.b5+4600)), sxL=LR*lerp(.3,.2,ls), syL=LR*lerp(.36,.29,ls);
     omL.forEach(function(o){ fissa(o.o,'transform','translate('+r1(LC[0]+o.i*sxL+(o.j%2?sxL*.5:0))+','+r1(LC[1]+o.j*syL+LR*.2)+')'); });
-    frecce.forEach(function(f){ cls(f,'vis',t>=T.b6-200&&t<T.b6+3600); });
-    var pv=fase(t,T.b6-600,T.b6+1200)*(1-fase(t,T.b6+4800,T.b6+6400)); polveri.forEach(function(p,ii){ fissa(p.e,'opacity',r1(pv*.9*100)/100); fissa(p.e,'transform',pv>0?'translate('+r1(Math.sin((t-T.b6)/1400+ii)*p.dx*ku)+',0)':''); });
-    fuga.forEach(function(f){ var p=fase(t,f.t0,f.t0+f.d), e=E.out(p); if(p>0){ var q=Fp(lerp(f.a[0],f.b[0],e),lerp(f.a[1],f.b[1],e)); fissa(f.c,'cx',r1(q[0])); fissa(f.c,'cy',r1(q[1])); } cls(f.c,'vis',p>0&&t<T.b6+6200); });
-    fissa(notte,'opacity',r1(E.io(fase(t,T.b6+3600,T.b6+6200))*.6*100)/100);
     quote.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===quote.length-1||t<quote[ii+1].t)); });
     /* C */
-    cls(gCm,'vis',t>=T.c1-300&&t<T.d1-300); cls(K1.g,'vis',t>=T.c1-300); cls(K2.g,'vis',t>=T.c2-300); cls(K1.g,'pieno',t<T.c2); cls(K2.g,'pieno',t>=T.c2);
-    K1.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c1+300+ii*1900); }); cls(K1.alone,'vis',t>=T.c1+300&&t<T.c1+2400);
-    var fpo=E.io(fase(t,T.c2+100,T.c2+1500)); var posPorto='translate('+r1(lerp(K2.portoX[0],K2.portoX[1],fpo))+'px,'+r1(K2.portoX[2])+'px)';
-    if(K2.ultimoPorto!==posPorto){ K2.ultimoPorto=posPorto; K2.porto.style.transform=posPorto; }
-    cls(K2.porto,'vis',t>=T.c2-200&&t<T.c2+1700); K2.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c2+500+ii*1700); });      // Valente portato dentro, prima che arrivino i Goti
-    var ff=E.io(fase(t,T.c1+1000,T.c1+2300)); traccia(K1.fr,ff); var fa=puntoA(K1.fr,Math.max(0,K1.fr._L*ff-4)), fb2=puntoA(K1.fr,Math.max(4,K1.fr._L*ff));
-    fissa(K1.fp,'transform','translate('+xy(fb2)+') rotate('+r1(Math.atan2(fb2[1]-fa[1],fb2[0]-fa[0])*180/Math.PI)+')'); cls(K1.fp,'vis',ff>.03&&ff<1);
-    var cad=E.io(fase(t,T.c1+2300,T.c1+3100)); fissa(K1.valI,'transform',cad>0?'rotate('+r1(-cad*82)+')':''); cls(K1.val,'via',t>=T.c1+3900); cls(K1.perso,'vis',t>=T.c1+3900); cls(K1.vT,'vis',t>=T.c1+300&&t<T.c1+3900); cls(K1.nota,'vis',t>=T.c1+4200);
-    K2.fasci.forEach(function(f,ii){ cls(f,'vis',t>=T.c2+1500+ii*90); }); K2.gotici.forEach(function(g,ii){ cls(g,'vis',t>=T.c2+900+ii*120); }); cls(K2.tirat,'vis',t>=T.c2+1700);
-    var fu=E.out(fase(t,T.c2+2600,T.c2+3800)), cresce=1+.55*E.io(fase(t,T.c2+3400,T.c2+5600)); K2.fiamme.forEach(function(f,ii){ var s=f.s*fu*cresce*(ii%3===1?1.15:1)*(1+.08*Math.sin(t/120+ii*1.7)); fissa(f.g,'transform',fu>0?'scale('+r1(s*100)/100+','+r1(s*(1+.12*Math.sin(t/90+ii))*100)/100+')':'scale(0)'); });
-    fissa(K2.vampa,'opacity',r1(fu*(.75+.15*Math.sin(t/160))*100)/100); cls(K2.casa,'bruciata',t>=T.c2+3600);
-    var fs2=E.io(fase(t,T.c2+3900,T.c2+4900)), qs=puntoA(K2.salto,K2.saltoL*fs2); fissa(K2.saltatore,'transform','translate('+xy(qs)+')'+(fs2>0&&fs2<1?' rotate('+r1(fs2*40)+')':'')); cls(K2.saltatore,'vis',t>=T.c2+3800); cls(K2.nota,'vis',t>=T.c2+5000);
+    cls(gCm,'vis',t>=T.c1-300&&t<T.d1-300); if(aff) fissa(K1.gs,'transform','translate('+r1((cw+16)/2*(1-E.io(fase(t,T.c2-700,T.c2+500))))+',0)'); cls(K1.g,'vis',t>=T.c1-300&&(aff||t<T.c2-300)); cls(K2.g,'vis',t>=T.c2-300); cls(K1.g,'pieno',t<T.c2-300); cls(K2.g,'pieno',true);
+    K1.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c1+300+ii*1900); }); K2.passi.forEach(function(p,ii){ cls(p,'vis',t>=T.c2+400+ii*1900); });
+    var c1=t-T.c1, c2=t-T.c2; cls(K1.im[0],'vis',true); cls(K1.im[1],'vis',c1>=2350); cls(K1.im[2],'vis',c1>=4200); cls(vT,'vis',c1>=500&&c1<3900); cls(K1.nota,'vis',c1>=4500);
+    var vf=fase(t,T.c1+1950,T.c1+2380), pF=K1.P(596-(1-vf)*620,508-(1-vf)*370); fissa(fF,'transform','translate('+xy(pF)+') scale('+r1(K1.k*100)/100+')'); cls(fF,'vis',vf>0&&vf<1);
+    cls(K2.im[0],'vis',true); cls(K2.im[1],'vis',c2>=1900); cls(K2.im[2],'vis',c2>=3300); cls(K2.im[3],'vis',c2>=5200); cls(wT,'vis',c2>=300&&c2<1700); cls(K2.fuoco,'vis',c2>=2700); cls(K2.nota,'vis',c2>=5500);
+    if(c2>=2600&&t<T.d1){ var fu=E.out(fase(c2,2800,4300)); fiaV.forEach(function(f,ii){ var k2=ii<4?1:E.out(fase(c2,3300+ii*110,4500+ii*110)), s=f.s*fu*k2; fissa(f.g,'transform','translate('+r1(Math.sin(t/210+ii*2)*s*.6)+',0) skewX('+r1(Math.sin(t/170+ii*1.9)*7)+') scale('+(s*(1+.08*Math.sin(t/120+ii*1.7))).toFixed(2)+','+(s*(1+.2*Math.sin(t/95+ii*2.3))).toFixed(2)+')'); }); fissa(K2.vampa,'opacity',r1(fu*(.62+.14*Math.sin(t/160))*100)/100); }
+    var sa=fase(c2,4300,5200); cls(gio,'vis',sa>0); var gx2=lerp(gA0[0],gA1[0],sa), gy2=lerp(gA0[1],gA1[1],sa*sa)-Math.sin(sa*Math.PI)*46*K2.k; fissa(gio,'x',r1(gx2-100*K2.k)); fissa(gio,'y',r1(gy2-165*K2.k));
     /* D */
     cls(gD,'vis',t>=T.d1-300); cls(gNomi,'vis',t>=T.d1+3400); cls(gCa,'vis',t>=T.d1+5600);
     uomini.forEach(function(u){ cls(u.o,'perso',u.j>=sopr&&t>=T.d1+900+(cols-1-u.j)*90); }); cls(filo,'vis',t>=T.d1+900+(cols-sopr)*90+300);
@@ -2815,13 +2816,14 @@ var CATALAUNICI={ titolo:"Campi Catalaunici", sotto:"451: la battaglia tra gli e
     ["Il giorno dopo","Attila resta al riparo nel cerchio dei carri, fra squilli di tromba, «come un leone» stretto dalle lance. Goti e Romani decidono di costringerlo alla resa con la fame; gli arcieri di Attila tengono lontano chi si avvicina."],
     ["Si racconta","Si racconta che Attila preparò un rogo di selle di cavallo per gettarsi tra le fiamme se i nemici fossero entrati nel campo: non voleva essere preso vivo. Il rogo resta spento: Goti e Romani decidono di logorare il nemico con l'assedio."],
     ["Torismondo","I Visigoti trovano il corpo del re fra i cadaveri e lo portano via intonando canti. Ezio consiglia a Torismondo di tornare a Tolosa per assicurarsi il trono: secondo Giordane, teme che i Goti, una volta distrutti gli Unni, possano diventare un pericolo per l'impero."],
+    ["Come si salva Attila","Partiti i Visigoti, l'assedio si scioglie. Attila teme un tranello e resta ancora chiuso nel campo. Poi il lungo silenzio lo convince che i nemici non ci sono più, e riprende coraggio. L'anno dopo sarà in Italia, sotto Aquileia."],
     ["I morti","Giordane scrive di 165.000 morti, oltre a 15.000 Franchi e Gepidi uccisi la notte precedente. Queste cifre, riportate un secolo dopo la battaglia, non sono attendibili come bilancio delle perdite. Prospero, che scriveva in quegli anni, parla solo di «stragi incalcolabili»."]],
-  fonte:"Giordane, Storia dei Goti 192-217, nel latino (The Latin Library); Gregorio di Tours, Storie II 7; Prospero d'Aquitania, Cronaca, anno 451, citato nella tappa. Giordane scrive verso il 551, un secolo dopo; Prospero chiude la sua cronaca nel 455. Il luogo della battaglia non è noto: la carta indica la posizione tradizionalmente attribuita allo scontro, e le linee della marcia sono uno schema. Lo schieramento segue Giordane; l'orientamento del campo, le distanze e i reparti sono disegnati a schema, e su quale ala stessero Ostrogoti e Gepidi Giordane non è esplicito. Il ruscello di sangue è un racconto «dei vecchi», il rogo di selle un «si racconta»; i 165.000 morti sono la cifra di Giordane, non un bilancio attendibile." };
+  fonte:"Giordane, Storia dei Goti 192-217, nel latino (The Latin Library); Gregorio di Tours, Storie II 7; Prospero d'Aquitania, Cronaca, anno 451, citato nella tappa. Giordane scrive verso il 551, un secolo dopo; Prospero chiude la sua cronaca nel 455. Il luogo della battaglia non è noto: la carta indica la posizione tradizionalmente attribuita allo scontro, e le linee della marcia sono uno schema. Lo schieramento segue Giordane; l'orientamento del campo, le distanze e i reparti sono disegnati a schema, e su quale ala stessero Ostrogoti e Gepidi Giordane non è esplicito. Il ruscello di sangue è un racconto «dei vecchi», il rogo di selle un «si racconta»; la salvezza di Attila è in Giordane 218-219; la forma del campo, i carri e i colori delle parti sono uno schema; i 165.000 morti sono la cifra di Giordane, non un bilancio attendibile." };
 function disegnaCatalaunici(svg,S,W,H){
   var G=window.RM_MAPPA; if(!G||!G.citta) return;
   var oriz=W/H>=1.15, stretto=oriz&&W<700, pad=oriz?20:12, defs=el('defs',null,svg), i, j;
-  var T={a1:1400,a2:7000,a3:12600,b1:19000,b2:24400,b3:29400,b4:34600,b5:40400,b6:46400,c1:53400,c2:59000,c3:64600,d1:70600}; T.fin=T.d1+9500;
-  var CO={roma:'#9A2F2A',romani:'#9A2F2A',visigoti:'#8054C3',alani:'#5E8A63',unni:'#4A3A2C',ostrogoti:'#B07A38',gepidi:'#7E7A62'};
+  var T={a1:1400,a2:7000,a3:12600,b1:19000,b2:24400,b3:29400,b4:34600,b5:40400,b6:46400,c1:53400,c2:59000,c3:64600,c4:71600,d1:78600}; T.fin=T.d1+9500;
+  var CO={roma:'#C22F24',romani:'#C22F24',visigoti:'#1F62A3',alani:'#2F7A4A',unni:'#6A2F8A',ostrogoti:'#E08316',gepidi:'#8C8676'}, TAV={romani:'romani',visigoti:'goti',alani:'verdi',unni:'viola',ostrogoti:'arancio',gepidi:'bianchi'};
   grad(defs,'ig-ca-suolo',[[0,'#EEE6C9'],[1,'#DCCFA5']]); grad(defs,'ig-ca-colle',[[0,'#CDBB86',.95],[1,'#CDBB86',0]],{cx:'50%',cy:'50%',r:'50%'});
   grad(defs,'ig-ca-cielo',[[0,'#0B1020'],[.6,'#1C2540'],[1,'#3A3550']]); grad(defs,'ig-ca-terra',[[0,'#1B1712'],[1,'#0C0A08']]);
   grad(defs,'ig-ca-brace',[[0,'#FFB45A',.75],[.5,'#E06A1E',.3],[1,'#E06A1E',0]],{cx:'50%',cy:'50%',r:'50%'});
@@ -2830,7 +2832,7 @@ function disegnaCatalaunici(svg,S,W,H){
   var gA=el('g',{'class':'ig-atto'},svg), V=[282,150,196,168], mb;
   if(oriz){ var mh=H-2*pad, mw=mh*V[2]/V[3]; if(mw>W*(stretto?.6:.58)){ mw=W*(stretto?.6:.58); mh=mw*V[3]/V[2]; } mb=[W-pad-mw,(H-mh)/2,mw,mh]; }
   else { var mw2=W-2*pad, mh2=Math.min(mw2*V[3]/V[2],H*.66); mw2=mh2*V[2]/V[3]; mb=[(W-mw2)/2,pad,mw2,mh2]; }
-  var F=finestra(gA,defs,'ig-ca-clipA',V,mb,{stati:statiDi(451),pieno:tuttoPalco(oriz,W,H)}), sA=F.sopra, MP=F.M, Cq=F.C;
+  var F=finestra(gA,defs,'ig-ca-clipA',V,mb,{stati:statiDi(451),pieno:tuttoPalco(oriz,W,H)}), sA=staccaCarta(F,gA).sopra, MP=F.M, Cq=F.C;
   var TB=Cq('tibisco'), MZ=Cq('magonza'), ME=Cq('metz'), OR=Cq('orleans'), AR=Cq('arles'), TO=Cq('tolosa'), CC=Cq('catalaunici'); if(!TB||!MZ||!ME||!OR||!AR||!TO||!CC) return;
   var reno=el('g',{'class':'ig-f'},sA); el('ellipse',{cx:r1(MZ[0]),cy:r1(MZ[1]),rx:r1(9*F.k),ry:r1(6*F.k),'class':'ig-ad-zona'},reno); if(F.k>=2) nelRiquadro(tx(reno,MZ[0]-6*F.k,MZ[1]+6*F.k+14,'ig-ad-zona-t','il Reno: dove, non è detto','start'),mb);      // verso destra: centrata copriva «Metz» (7 dicembre 2026)
   var r1a=rotta(sA,defs,[MP([480,196]),MP([452,184]),MP([420,178])],{c:CO.unni,schema:true,nome:'dalla Pannonia',dove:.3,dy:-10});
@@ -2875,47 +2877,59 @@ function disegnaCatalaunici(svg,S,W,H){
   var ku=fb[2]/FW; function Fp(x,y){ return [fb[0]+x*ku, fb[1]+y*ku]; }
   var cpB=el('clipPath',{id:'ig-ca-clipB'},defs); el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),rx:12},cpB);
   var campo=el('g',{'clip-path':'url(#ig-ca-clipB)'},gB);
-  terreno(campo,fb,{seme:451,a:'#D9D6A2',b:'#AFB273',s:.8,colli:[[50,9,25,7.5,6.2],[44,11,12,5,1.6],[57,10,13,5,1.8]].map(function(q){ var u=Fp(q[0],q[1]); return [u[0],u[1],q[2]*ku,q[3]*ku,q[4]*ku]; })});
+  function Fc(x,y){ return [x*ku,y*ku]; }
+  var hS=clamp(ku*3.5,13,34), CR=[88.5,31], RCr=8.2;
+  var VV=campoVivo(S,svg,gB,fb,{alto:hS,parti:['romani','goti','verdi','viola','arancio','bianchi'],finche:[T.b1-900,T.c1+700],
+    terra:{seme:451,a:'#D9D6A2',b:'#AFB273',s:.8,colli:[[50,9,25,7.5,6.2],[44,11,12,5,1.6],[57,10,13,5,1.8]].map(function(q){ var u=Fc(q[0],q[1]); return [u[0],u[1],q[2]*ku,q[3]*ku,q[4]*ku]; })},
+    dipingi:function(x,C){ var R=caso(17), P=[[2,58],[18,54],[34,56.5],[50,53.5],[66,56],[82,52.5],[99,55]].map(function(p){ return Fc(p[0],p[1]); }); x.lineCap='round'; [['rgba(240,236,205,.75)',2.1],['#7FA9B8',1.25],['#A9CBD3',.45]].forEach(function(q){ x.strokeStyle=q[0]; x.lineWidth=q[1]*ku; x.stroke(new Path2D(curvaPezzi(P).join(' '))); });
+      [[4,6],[9,10],[14,5],[86,6],[92,10],[96,5],[5,47],[11,51],[93,47],[97,43],[88,59],[30,60],[60,60],[73,59],[8,59],[33,4],[70,5]].forEach(function(q,k){ var p=Fc(q[0]+R()*2,q[1]+R()*1.5); C.ombra(x,p[0],p[1],hS*.5,hS*.17); C.cosa(x,k%5===4?11:8+k%3,p[0],p[1],hS*.42); });
+      for(var k=0;k<20;k++){ var p2=Fc(R()*100,R()*62); if(p2[1]>13*ku&&p2[1]<52*ku) continue; C.cosa(x,12+k%2,p2[0],p2[1],hS*.34); } },
+    sopra:function(x,t){ var n=E.io(fase(t,T.b6+1800,T.b6+4400))*(1-.75*E.io(fase(t,T.b6+5400,T.b6+6900))); if(n>0){ x.fillStyle='rgba(16,24,52,'+(n*.58).toFixed(3)+')'; x.fillRect(0,0,fb[2],fb[3]); } }});
   /* la collina: «declivi tumore in editum collis excrescens» */
-  var HC=Fp(50,10);
-  var cima=el('path',{d:'M'+xy(Fp(41,7.5))+' Q'+xy(Fp(50,5.5))+' '+xy(Fp(59,7.6)),'class':'ig-ca-cresta'},campo);
-  var tCol=tx(campo,HC[0],HC[1]+8*ku,'ig-ad-et ig-ad-tag','la collina','middle');
+  var HC=Fp(50,10), tCol=tx(campo,HC[0],HC[1]+2*ku,'ig-ad-et ig-ad-tag','la collina','middle');
   /* il ruscello del campo */
   var RU=[[2,58],[18,54],[34,56.5],[50,53.5],[66,56],[82,52.5],[99,55]].map(function(p){ return Fp(p[0],p[1]); }), ruD=curvaPezzi(RU).join(' ');
-  el('path',{d:ruD,'class':'ig-ca-rivo-b','stroke-width':r1(Math.max(4,1.3*ku))},campo); var rivo=el('path',{d:ruD,'class':'ig-ca-rivo','stroke-width':r1(Math.max(2,.6*ku))},campo);
+  var rivo=el('path',{d:ruD,'class':'ig-ca-rivo solo','stroke-width':r1(Math.max(2,.6*ku))},campo);
   var tRivo=tx(campo,Fp(50,50.5)[0],Fp(50,50.5)[1],'ig-ad-et ig-ad-tag scuro','«se si deve credere ai vecchi»: un torrente di sangue','middle'); if(largo(tRivo)>fb[2]-20) tRivo.textContent='il ruscello di sangue, «secondo i vecchi»';
   /* il recinto dei carri di Attila */
-  var CR=[91,31], RCr=6.5, carriA=[]; for(i=0;i<22;i++){ var a2=i/22*Math.PI*2, q2=Fp(CR[0]+Math.cos(a2)*RCr,CR[1]+Math.sin(a2)*RCr), g=el('g',{'class':'ig-ad-carro vis',transform:'translate('+xy(q2)+') rotate('+r1(a2*180/Math.PI+90)+')'},campo);
-    carroAlto(g,1.8*ku); carriA.push(g); }
+  var nC=Math.round(2*Math.PI*RCr*ku/(hS*1.02)); for(i=0;i<nC;i++){ var a2=i/nC*Math.PI*2, q2=Fc(CR[0]+Math.cos(a2)*RCr,CR[1]+Math.sin(a2)*RCr*.86), gr=((a2*180/Math.PI+90)%180+180)%180; VV.oggetto({x:q2[0],y:q2[1]+hS*.2,cella:Math.round(gr/22.5)%8,dal:T.b1-400,mt:hS*.52}); }
   var tRec=tx(campo,Fp(CR[0]-1,CR[1]-RCr-2.2)[0],Fp(CR[0]-1,CR[1]-RCr-2.2)[1],'ig-ad-et ig-ad-tag','i carri di Attila','middle');
-  /* i reparti */
-  function blocco(c,x,y,lato){ var g=el('g',{'class':'ig-ca-u'},campo); g.style.setProperty('--c',c); g.style.fill=c; truppa(lato>0?el('g',{transform:'scale(-1,1)'},g):g,'f',3.9*ku,3.7*ku); return {g:g,b:[x,y],lato:lato}; }
-  var R=[], U=[], gruppi={};
-  function schiera(nome,c,xs,ys,lato){ gruppi[nome]=[]; xs.forEach(function(x){ ys.forEach(function(y){ var b=blocco(c,x,y,lato); b.n=nome; gruppi[nome].push(b); (lato<0?R:U).push(b); }); }); }
-  schiera('romani',CO.roma,[20,24.5],[15,19.5,24],-1); schiera('alani',CO.alani,[22,26.5],[29.5,33.5],-1); schiera('visigoti',CO.visigoti,[18.5,23,27.5],[38.5,43,47.5],-1);
-  schiera('gepidi',CO.gepidi,[72,76.5],[15,19.5,24],1); schiera('unni',CO.unni,[73,77.5],[29.5,33.5],1); schiera('ostrogoti',CO.ostrogoti,[71,75.5,80],[38.5,43,47.5],1);
-  var recAl=el('rect',{x:r1(Fp(19.6,0)[0]),y:r1(Fp(0,27.4)[1]),width:r1(9.3*ku),height:r1(8.2*ku),rx:r1(1*ku),'class':'ig-ca-chiuso'},campo);
+  /* i reparti: colore di parte, quante file quante ne stanno (statuine di campoVivo) */
+  function reparto(nome,x0,y0,prof,larg,o){ return VV.schiera(Object.assign({p:TAV[nome],t:'f',n:[Math.max(2,Math.round(prof*ku/(.62*hS))),Math.max(2,Math.round(larg*ku/(.56*hS)))],seme:x0*7+y0,al:T.c1+600},o)); }
+  function linea(nome,x,y,prof,larg,lato){ var dal=(lato<0?T.b2:T.b3), av=lato<0?22:-21; reparto(nome,x,y,prof,larg,{guarda:lato<0?0:180,assetto:lato<0?0:180,dal:dal,
+    dove:function(t){ var e=E.out(fase(t,dal,dal+1600)), a=E.io(fase(t,T.b5+(lato<0?0:200),T.b5+2400)), v6=E.io(fase(t,T.b6,T.b6+2600)), r6=E.io(fase(t,T.b6+500,T.b6+3400)), X=x+lato*(1-e)*14+a*av, Y=y;
+      if(nome==='visigoti'){ X+=v6*15; Y-=v6*5; } if(nome==='unni'){ X=lerp(X,CR[0],r6); Y=lerp(Y,CR[1],r6); } else if(lato>0){ X+=r6*(nome==='ostrogoti'?13:7); Y+=r6*(nome==='ostrogoti'?3:-2); } return Fc(X,Y); },
+    stretta:nome==='unni'?function(t){ return 1-.3*E.io(fase(t,T.b6+500,T.b6+3400)); }:null, lotta:function(t){ return t>T.b5+2000&&t<T.b6+3000; }, morti:{q:nome==='unni'?.26:.2,t0:T.b5+2300,t1:T.b6+2600} }); }
+  linea('romani',21,19.5,7.4,12,-1); linea('alani',22.5,31.6,7.4,8,-1); linea('visigoti',21,43.4,9.6,12.4,-1); linea('gepidi',76,19.5,7.4,12,1); linea('unni',74.5,31.6,7.4,8,1); linea('ostrogoti',76,43.4,9.6,12.4,1);
+  /* la corsa alla collina (201): Unni a cavallo da una parte, Torismondo ed Ezio dall'altra */
+  function corsa(nome,K,n,seme){ VV.schiera({p:TAV[nome],t:'c',n:n,passo:[1.5,.62],seme:seme,dal:K[0][0],al:K[K.length-1][0]+400,dove:function(t){ var q=pista(K,t); return Fc(q[0],q[1]); }}); }
+  corsa('unni',[[T.b4+200,70,26],[T.b4+2500,57.5,17],[T.b4+2900,57.5,17],[T.b4+4600,71,27]],[2,3],61);
+  corsa('visigoti',[[T.b4,27,38],[T.b4+1900,45.5,18.6],[T.b4+2900,48.6,17.8],[T.b5,47.6,17.8],[T.b5+1600,42,30]],[2,2],62); corsa('romani',[[T.b4+100,25,24],[T.b4+1900,42,13.6],[T.b4+2900,45.6,13],[T.b5,45,13],[T.b5+1600,42,18]],[2,2],63);
+  /* nella notte Torismondo finisce fra i carri (211), Ezio vaga e poi ripara fra gli scudi (212) */
+  corsa('visigoti',[[T.b6+2200,55,38],[T.b6+4400,78.6,37],[T.b6+5400,78.6,37],[T.b6+6800,66,43]],[1,3],64); corsa('romani',[[T.b6+2200,54,22],[T.b6+3600,62,25],[T.b6+4800,46,24],[T.b6+6800,45,22]],[1,3],65);
+  var recAl=el('rect',{x:r1(Fp(17,0)[0]),y:r1(Fp(0,26.4)[1]),width:r1(11.4*ku),height:r1(9.4*ku),rx:r1(1*ku),'class':'ig-ca-chiuso'},campo);
   /* i nomi: Alani e Unni accanto ai loro blocchi, verso il centro (fra le file non c'è posto); il testo in una tinta più scura del colore del blocco, per leggerlo sul campo chiaro */
-  var CO_T={romani:'#7A1F1B',alani:'#2F5A37',visigoti:'#5A3596',unni:'#2E241C',ostrogoti:'#7A4A12',gepidi:'#4F4B36'};
-  var NOMI=[['romani','Ezio e i Romani',22,11.2,'middle'],['alani','Alani di Sangibano',29.4,32.6,'start'],['visigoti','Visigoti di Teodorico',23,52.6,'middle'],['gepidi','Gepidi di Ardarico',74.3,11.2,'middle'],['unni','Attila e gli Unni',70.6,32.6,'end'],['ostrogoti','Ostrogoti',75.5,52.6,'middle']], etG={};
+  var CO_T={romani:'#A32A20',alani:'#26683D',visigoti:'#1F5790',unni:'#5E2A7C',ostrogoti:'#B35F06',gepidi:'#5A554A'};
+  var NOMI=[['romani','Ezio e i Romani',28,20,'start'],['alani','Alani di Sangibano',30.4,32.6,'start'],['visigoti','Visigoti di Teodorico',22,54,'middle'],['gepidi','Gepidi di Ardarico',69,20,'end'],['unni','Attila e gli Unni',67.4,32.6,'end'],['ostrogoti','Ostrogoti',76,54,'middle']], etG={};
   NOMI.forEach(function(n){ var q=Fp(n[2],n[3]); etG[n[0]]=tx(campo,q[0],q[1],'ig-ca-et ig-ad-tag',n[1],n[4]); etG[n[0]].style.fill=CO_T[n[0]]; });
-  if(largo(etG.alani)+largo(etG.unni)>(70.6-29.4)*ku-10){ scrivi(etG.alani,'Alani'); scrivi(etG.unni,'Unni'); }      // sul telefono i nomi corti (Sangibano resta nella citazione)
+  if(largo(etG.alani)+largo(etG.unni)>(67.4-30.4)*ku-10){ scrivi(etG.alani,'Alani'); scrivi(etG.unni,'Unni'); scrivi(etG.gepidi,'Gepidi'); }      // sul telefono i nomi corti (Sangibano resta nella citazione)
   [tCol,tRivo,tRec].concat(NOMI.map(function(n){ return etG[n[0]]; })).forEach(function(t){ nelRiquadro(t,fb); });
   function capo(c,nome,an,dy){ var g=el('g',{'class':'ig-ca-capo'},campo); g.style.setProperty('--c',c); el('circle',{r:r1(Math.max(4,1.25*ku))},g); var t=tx(g,an==='end'?-9:9,dy==null?4:dy,'ig-ca-capo-t',nome,an||'start'); return {g:g,t:t}; }
-  var kAt=capo(CO.unni,'Attila','start'), kTe=capo(CO.visigoti,'Teodorico','end'), kTo=capo(CO.visigoti,'Torismondo','end',-5), kEz=capo(CO.roma,'Ezio','end',15);
+  var kAt=capo(CO.unni,'Attila','start'), kTe=capo(CO.visigoti,'Teodorico','end'), kTo=capo(CO.visigoti,'Torismondo','end',4), kEz=capo(CO.roma,'Ezio','end',4);
   var croce=el('g',{'class':'ig-ca-croce'},campo); var rcr=Math.max(7,1.7*ku); el('circle',{r:r1(rcr),'class':'ig-ca-croce-f'},croce); el('path',{d:'M0 '+r1(-rcr*.66)+' V'+r1(rcr*.66)+' M'+r1(-rcr*.42)+' '+r1(-rcr*.2)+' H'+r1(rcr*.42),'class':'ig-ca-croce-l'},croce); tx(croce,-rcr-5,4,'ig-ca-capo-t viola','Teodorico muore','end');
   var mischia=[[49.5,17],[49.5,31.5],[49.5,43]].map(function(p){ return segnoCarta(campo,'scontro',Fp(p[0],p[1]),Math.max(.6,ku*.11)); });
-  var vetta=[]; for(i=0;i<3;i++){ var gw=el('g',{'class':'ig-ad-u goti cav'},campo); truppa(gw,'c',4*ku,3.1*ku); vetta.push(gw); }
-  var notte=el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),'class':'ig-ad-buio',opacity:0},campo);
+  /* le due parti, scritte in alto ai due lati */
+  function parte(x,an,s,col){ var g=el('g',{'class':'ig-ca-parte'},gB), t=tx(g,0,0,'ig-ca-parte-t',s,'middle'), w=largo(t)+22; g.insertBefore(el('rect',{x:r1(-w/2),y:-16,width:r1(w),height:23,rx:11.5,fill:col},g),t); g.setAttribute('transform','translate('+r1(an<0?x+w/2:x-w/2)+','+r1(fb[1]+24)+')'); return g; }
+  var pEzio=parte(fb[0]+(sb?9:130),-1,'con Ezio','#A32A20'), pAtt=parte(fb[0]+fb[2]-9,1,'con Attila','#5E2A7C');
   el('rect',{x:r1(fb[0]),y:r1(fb[1]),width:r1(fb[2]),height:r1(fb[3]),rx:12,'class':'ig-m-cornice'},gB);
   var tSch=tx(gB,fb[0]+fb[2]-10,fb[1]+fb[3]-9,'ig-m-schema','schema: orientamento e distanze non sono nelle fonti','end'); if(largo(tSch)>fb[2]-20) tSch.textContent='schema';
   var gP=el('g',null,gB), ora=null, quote=[];
   if(sb){
     var dD=tx(gP,sb[0],sb[1]+(oriz?24:20),'ig-m-data','451 · CAMPI CATALAUNICI'); dD.style.fontSize=(oriz?24:19)+'px'; while(largo(dD)>sb[2]&&parseFloat(dD.style.fontSize)>13) dD.style.fontSize=(parseFloat(dD.style.fontSize)-1)+'px';
-    var oy=sb[1]+(oriz?42:32); ora=orologio(gP,sb[0],oy,sb[2],[['nona ora',0],['notte',.5],['il giorno dopo',1]]);
-    var legY=oy+(oriz?60:50), lw=sb[2]/2, LEG=[['romani','Romani'],['unni','Unni'],['visigoti','Visigoti'],['ostrogoti','Ostrogoti'],['alani','Alani'],['gepidi','Gepidi']];
-    LEG.forEach(function(q,ii){ var x=sb[0]+(ii%2)*lw, y=legY+Math.floor(ii/2)*18, g=el('g',null,gP); truppa(el('g',{transform:'translate('+r1(x+8)+','+r1(y-4.5)+')',style:'fill:'+CO[q[0]]},g),'f',15,11); tx(g,x+21,y,'ig-m-leg-t',q[1]); });
-    var qx=sq?sq[0]:sb[0], qw=sq?sq[2]:sb[2], qy=sq?sq[1]:legY+(oriz?46:46), qh=sq?sq[3]:sb[1]+sb[3]-qy, fsq=oriz?(qw>=320?21:17):15.5;
+    var oy=sb[1]+(sq?34:oriz?42:32); ora=orologio(gP,sb[0],oy,sb[2],[['nona ora',0],['notte',.5],['il giorno dopo',1]]);
+    var legY=oy+(sq?56:oriz?64:56), LEG=[['con Ezio','#A32A20',[['romani','Romani'],['visigoti','Visigoti'],['alani','Alani']]],['con Attila','#5E2A7C',[['unni','Unni'],['ostrogoti','Ostrogoti'],['gepidi','Gepidi']]]], lh=sq?29:33;
+    LEG.forEach(function(L2,ii){ var y=legY+ii*lh, x=sb[0], wt=Math.min(74,sb[2]*.22), t0=tx(gP,x,y,'ig-ca-leg-p',L2[0]); t0.style.fill=L2[1]; L2[2].forEach(function(q,k){ var xx=x+wt+k*(sb[2]-wt)/3; figurina(gP,TAV[q[0]],'fermo',1,xx+8,y+7,31); var t1=tx(gP,xx+19,y,'ig-m-leg-t',q[1]); t1.style.fill=CO_T[q[0]]; t1.style.fontWeight=700; if(largo(t1)>(sb[2]-wt)/3-20) t1.style.fontSize='11.5px'; }); });
+    var qx=sq?sq[0]:sb[0], qw=sq?sq[2]:sb[2], qy=sq?sq[1]:legY+lh+(oriz?28:24), qh=sq?sq[3]:sb[1]+sb[3]-qy, fsq=oriz?(qw>=320?21:17):15.5;
     [["«verso la nona ora del giorno»","Giordane 196",T.b1+800],["«perché lo chiudesse in mezzo gente fidata»","Giordane 197: Sangibano e gli Alani",T.b2+1600],["«Attila al centro, con i più forti dei suoi»","Giordane 198",T.b3+600],
      ["«saliti per primi, respinsero facilmente gli Unni che arrivavano»","Giordane 201",T.b4+2400],["«se si deve credere ai vecchi», il ruscello del campo divenne un torrente di sangue","Giordane 208",T.b5+2600],
      ["«si chiuse dentro il recinto del campo, che aveva cinto di carri»","Giordane 210",T.b6+1200]].forEach(function(d){
@@ -2925,26 +2939,23 @@ function disegnaCatalaunici(svg,S,W,H){
     ora={solo:tx(box,fb[0]+12,fb[1]+40,'ig-ad-ora-t','nona ora')}; rb.setAttribute('width','118');
   }
 
-  /* ---------- C. il recinto dei carri e il rogo di selle ---------- */
-  var gC=el('g',{'class':'ig-atto'},svg), tv=[pad,pad,W-2*pad,H-2*pad];
-  var cpC=el('clipPath',{id:'ig-ca-clipC'},defs); el('rect',{x:r1(tv[0]),y:r1(tv[1]),width:r1(tv[2]),height:r1(tv[3]),rx:14},cpC);
-  var tav=el('g',{'clip-path':'url(#ig-ca-clipC)'},gC), oriz2=tv[2]/tv[3]>1.2, oz=tv[1]+tv[3]*(oriz2?.36:.3);
-  el('rect',{x:r1(tv[0]),y:r1(tv[1]),width:r1(tv[2]),height:r1(tv[3]),fill:'url(#ig-ca-cielo)'},tav);
-  var Rst=caso(451); for(i=0;i<40;i++) el('circle',{cx:r1(tv[0]+Rst()*tv[2]),cy:r1(tv[1]+Rst()*(oz-tv[1])),r:r1(.5+Rst()*1),'class':'ig-m-stella'},tav);
-  el('rect',{x:r1(tv[0]),y:r1(oz),width:r1(tv[2]),height:r1(tv[1]+tv[3]-oz),fill:'url(#ig-ca-terra)'},tav);
-  /* all'orizzonte, i campi di Goti e Romani */
-  for(i=0;i<18;i++){ var hx=tv[0]+tv[2]*(.03+i*.055)+Rst()*10, hs=5+Rst()*6, tg=el('path',{d:'M'+r1(hx-hs)+' '+r1(oz)+' L'+r1(hx)+' '+r1(oz-hs*1.1)+' L'+r1(hx+hs)+' '+r1(oz)+' Z','class':'ig-ca-tenda'},tav);
-    if(i%3===1){ var fc=el('circle',{cx:r1(hx+hs*1.6),cy:r1(oz-1.5),r:2.2,'class':'ig-ca-fuoco-lontano'},tav); fc.style.animationDelay=(-Rst()*2).toFixed(2)+'s'; } }
-  var C=scenaRecinto(tav,defs,tv,oz,oriz2,false), brace=C.brace, sel=C.sel, attila=C.attila, arcieri=C.arcieri, tRogo=C.tRogo, corteo=C.corteo, cx=C.cx, cy=C.cy, rx=C.rx, ry=C.ry;      // il recinto, il rogo, Attila, gli arcieri, il corteo (scenaRecinto, più su)
-  var trombe=[]; [[-.95,-.6],[.95,-.7]].forEach(function(q,ii){ var p=[cx+q[0]*rx,cy+q[1]*ry-10], g=el('g',{'class':'ig-ca-tromba',transform:'translate('+xy(p)+')'},tav);
-    for(var k=0;k<3;k++){ var ar=el('path',{d:'M0 '+r1(-8-k*7)+' A'+r1(8+k*7)+' '+r1(8+k*7)+' 0 0 '+(q[0]<0?0:1)+' 0 '+r1(8+k*7),'class':'ig-ca-onda'},g); ar.style.animationDelay=(k*.35+ii*.2).toFixed(2)+'s'; ar.setAttribute('transform','scale('+(q[0]<0?-1:1)+',1)'); } trombe.push(g); });
-  /* le parole di Giordane, in alto a sinistra (sul telefono in alto, su tutta la larghezza) */
-  var gQ=el('g',null,gC), qx=tv[0]+18, qw=oriz2?Math.min(tv[2]*(stretto?.52:.38),360):tv[2]-36, fq=Math.max(15,oriz2?Math.min(22,qw/14):Math.min(18,qw/16));
-  function scritta(y,q,chi,t){ var g=el('g',{'class':'ig-ca-scritta'},gQ), te=el('text',{x:r1(qx),y:r1(y),'class':'ig-ca-q'},g); te.style.fontSize=fq+'px'; var n=avvolgi(te,q,qw,fq*1.2);
-    tx(g,qx,y+(n-1)*fq*1.2+fq*.95,'ig-ca-q-chi',chi); return {g:g,t:t}; }
-  var SQ=[scritta(tv[1]+30,'«come un leone stretto dalle lance dei cacciatori, che si aggira davanti alla tana»','Giordane 212',T.c1+900),
-    scritta(tv[1]+30,'«si racconta che avesse costruito un rogo di selle di cavallo»','Giordane 213 · equinis sellis construxisse pyram',T.c2+800),
-    scritta(tv[1]+30,'«lo portarono via con i canti, sotto gli occhi dei nemici»','Giordane 214',T.c3+600)];
+  /* ---------- C. il giorno dopo: il campo di Attila assediato, il rogo di selle, i Visigoti che partono, il silenzio (tavole del plastico, src/plastico/recinto.js) ---------- */
+  var gC=el('g',{'class':'ig-atto'},svg), tv=tuttoPalco(oriz,W,H)?[0,0,W,H]:[pad,pad,W-2*pad,H-2*pad], cpC=el('clipPath',{id:'ig-ca-clipC'},defs); el('rect',{x:r1(tv[0]),y:r1(tv[1]),width:r1(tv[2]),height:r1(tv[3]),rx:14},cpC);
+  var tav=el('g',{'clip-path':'url(#ig-ca-clipC)'},gC), kC=Math.max(tv[2]/1200,tv[3]/1100), cX=tv[0]+(tv[2]-1200*kC)/2, cY=tv[1]+(tv[3]-1100*kC)*.5, IM={};
+  ['assedio','rogo','assedio2','partenza','vuoto'].forEach(function(n){ IM[n]=href(el('image',{x:r1(cX),y:r1(cY),width:r1(1200*kC),height:r1(1100*kC),preserveAspectRatio:'none','class':'ig-ad-tav'},tav),'img/infografiche/attila/'+n+'.webp'); });
+  function PC(x,z,y){ var q=1200/42; return [cX+(600+x*q)*kC,cY+(550+((z+1.6)*.5878-(y||0)*.809)*q)*kC]; }      // dalla scena in metri (vista larga) al palco
+  grad(defs,'ig-ca-testa',[[0,'#1A120E',.82],[.6,'#1A120E',.5],[1,'#1A120E',0]]); el('rect',{x:r1(tv[0]),y:r1(tv[1]),width:r1(tv[2]),height:118,fill:'url(#ig-ca-testa)'},tav);
+  /* le frecce degli arcieri: dal cerchio verso chi si avvicina («crebris ictibus arceretur accessus», 213) */
+  var volo=el('path',{'class':'ig-ca-volo',d:''},tav), Rv=caso(213), FV=[]; for(i=0;i<26;i++){ var av=Rv()*6.283; FV.push({a:av,r:24+Rv()*3,p:Rv(),v:1500+Rv()*500}); }
+  function tagC(x,z,y,s,an,cl){ var p=PC(x,z,y), t=tx(tav,clamp(p[0],tv[0]+10,tv[0]+tv[2]-10),p[1],'ig-ad-et ig-ad-tag'+(cl?' '+cl:''),s,an||'middle'); nelRiquadro(t,tv); return t; }
+  var tg={arc:tagC(0,13.6,0,'le frecce tengono lontano chi si avvicina'),tro:tagC(0,-11,4.6,'trombe di Attila'),rom:tagC(-15.5,17.4,0,'Romani'),vis:tagC(15.5,17.4,0,'Visigoti'),att:tagC(0,.6,3.9,'Attila'),cor:tagC(5.4,15.6,4.9,'il corpo di Teodorico'),via:tagC(4,20.4,0,'i Visigoti tornano a Tolosa'),usc:tagC(0,21,0,'nessuno assedia più il campo')}; tg.rom.style.fill=CO_T.romani; tg.vis.style.fill=tg.via.style.fill=tg.cor.style.fill=CO_T.visigoti; tg.att.style.fill=CO_T.unni;
+  var pRo=[cX+780*kC,cY+470*kC], tRo2=[tx(tav,cX+862*kC,cY+585*kC,'ig-ad-et ig-ad-tag','Attila','middle'),tx(tav,cX+600*kC,cY+470*kC,'ig-ad-et ig-ad-tag','selle di cavallo','middle')]; tRo2[0].style.fill=CO_T.unni;
+  /* i Visigoti che se ne vanno: due colonne di statuine che escono a destra */
+  var esodo=el('g',{'class':'ig-f'},tav), ES=[]; for(i=0;i<14;i++){ var ge=el('g',null,esodo), sf=el('g',null,ge), sp=el('g',null,ge), hh=46*kC*1.9; figurina(sf,'goti','passo1',0,0,0,hh); figurina(sp,'goti','passo2',0,0,0,hh); ES.push({g:ge,a:sf,b:sp,x:-5+(i%7)*2.1,z:13.6+Math.floor(i/7)*2.6+(i%2)*.4}); }
+  var gQ=el('g',null,gC), qx=tv[0]+18, qw=Math.min(tv[2]-36,430), fq=Math.max(15.5,Math.min(21,qw/17));
+  function scritta(y,q,chi,t){ var g=el('g',{'class':'ig-ca-scritta'},gQ), te=el('text',{x:r1(qx),y:r1(y),'class':'ig-ca-q'},g); te.style.fontSize=fq+'px'; var n=avvolgi(te,q,qw,fq*1.2); tx(g,qx,y+(n-1)*fq*1.2+fq*.95,'ig-ca-q-chi',chi); return {g:g,t:t}; }
+  var SQ=[scritta(tv[1]+30,'«come un leone stretto dalle lance dei cacciatori, che si aggira davanti alla tana»','Giordane 212',T.c1+500), scritta(tv[1]+30,'«si racconta che avesse costruito un rogo di selle di cavallo»','Giordane 213 · equinis sellis construxisse pyram',T.c2+400),
+    scritta(tv[1]+30,'«lo portarono via con i canti, sotto gli occhi dei nemici»','Giordane 214',T.c3+300), scritta(tv[1]+30,'«seguirono lunghi silenzi, per l\'assenza dei nemici»','Giordane 218 · longa silentia',T.c4+400)];
 
   /* ---------- D. i morti di Giordane ---------- */
   var gD=el('g',{'class':'ig-atto'},svg), nb, ab2;
@@ -2979,31 +2990,26 @@ function disegnaCatalaunici(svg,S,W,H){
     else if(sch){ cls(sch.g,'vis',ri>=0); if(sch.ri!==ri&&ri>=0){ sch.ri=ri; var r=REG[ri]; scrivi(sch.n,r.n); sch.s.textContent=''; var ns=avvolgi(sch.s,r.s,lb[2],16); sch.f.setAttribute('y',r1(+sch.s.getAttribute('y')+ns*16+2)); scrivi(sch.f,r.f); } }
     /* B */
     cls(gB,'vis',t>=T.b1-400&&t<T.c1-300);
-    var avR=E.io(fase(t,T.b5,T.b5+2200)), avU=E.io(fase(t,T.b5+200,T.b5+2400)), vis6=E.io(fase(t,T.b6,T.b6+2400)), riU=E.io(fase(t,T.b6+600,T.b6+3200));
-    R.forEach(function(b,ii){ var e=E.out(fase(t,T.b2+ii*70,T.b2+900+ii*70)), x=b.b[0]-(1-e)*6+avR*18+(b.n==='visigoti'?vis6*9:0), y=b.b[1]; fissa(b.g,'transform','translate('+xy(Fp(x,y))+')'); cls(b.g,'vis',e>0); cls(b.g,'scuro',t>=T.b6+2600&&b.n!=='visigoti'); });
-    U.forEach(function(b,ii){ var e=E.out(fase(t,T.b3+ii*70,T.b3+900+ii*70)), x=b.b[0]+(1-e)*6-avU*17, y=b.b[1]; if(b.n==='unni'){ x=lerp(x,CR[0]-2,riU); y=lerp(y,CR[1]+(b.b[1]-31.5)*.6,riU); } else x+=riU*5;
-      fissa(b.g,'transform','translate('+xy(Fp(x,y))+')'); cls(b.g,'vis',e>0&&!(b.n==='unni'&&riU>=1)); });
+    VV.passo(t); var avR=E.io(fase(t,T.b5,T.b5+2200)), avU=E.io(fase(t,T.b5+200,T.b5+2400)); cls(pEzio,'vis',t>=T.b2+300); cls(pAtt,'vis',t>=T.b3+300);
     cls(recAl,'vis',t>=T.b2+1500&&t<T.b5); fissa(recAl,'transform','');
     ['romani','alani','visigoti'].forEach(function(n){ cls(etG[n],'vis',t>=T.b2+600&&t<T.b4); }); ['gepidi','unni','ostrogoti'].forEach(function(n){ cls(etG[n],'vis',t>=T.b3+600&&t<T.b4); });
-    cls(tCol,'vis',t>=T.b1+400&&t<T.b2); cls(tRec,'vis',t>=T.b1+800&&t<T.b2||t>=T.b6+1600&&t<T.c1); cls(cima,'vis',t>=T.b4);
-    var pA=pista([[T.b3,82.5,31.5],[T.b6+600,82.5-avU*17+3,31.5],[T.b6+2600,CR[0],CR[1]]],t); if(t<T.b6+600) pA=[82.5-avU*17*.6,31.5]; var qA=Fp(pA[0],pA[1]); fissa(kAt.g,'transform','translate('+xy(qA)+')'); cls(kAt.g,'vis',t>=T.b3+800);
+    cls(tCol,'vis',t>=T.b1+400&&t<T.b2); cls(tRec,'vis',t>=T.b1+800&&t<T.b2||t>=T.b6+1600&&t<T.c1);
+    var pA=t<T.b6+600?[80-avU*20,31.5]:pista([[T.b6+600,60,31.5],[T.b6+2800,CR[0],CR[1]]],t); var qA=Fp(pA[0],pA[1]); fissa(kAt.g,'transform','translate('+xy(qA)+')'); cls(kAt.g,'vis',t>=T.b3+800);
     if(kAt.w==null) kAt.w=largo(kAt.t); var aSx=qA[0]+9+kAt.w>fb[0]+fb[2]-6; fissa(kAt.t,'x',aSx?-9:9); fissa(kAt.t,'text-anchor',aSx?'end':'start');      // dentro il recinto, sul telefono, il nome passa a sinistra del punto invece di uscire dal riquadro (7 dicembre 2026)
-    var pT=[23+avR*18,43]; fissa(kTe.g,'transform','translate('+xy(Fp(pT[0],pT[1]))+')'); cls(kTe.g,'vis',t>=T.b2+900&&t<T.b5+2200); fissa(croce,'transform','translate('+xy(Fp(pT[0],pT[1]))+')'); cls(croce,'vis',t>=T.b5+2200&&t<T.b6+3000); mischia.forEach(function(m,ii){ cls(m,'vis',t>=T.b5+1700+ii*200&&t<T.b6+1600); });
-    var pTo=pista([[T.b4+200,27,37],[T.b4+2000,46,8.4],[T.b5,46,8.4],[T.b5+1600,40,30],[T.b6+2400,50,40],[T.b6+4400,CR[0]-4,CR[1]+8]],t); fissa(kTo.g,'transform','translate('+xy(Fp(pTo[0],pTo[1]))+')'); cls(kTo.g,'vis',t>=T.b4); scrivi(kTo.t,t>=T.b6+4200?'Torismondo, ferito':'Torismondo');
-    var pEz=pista([[T.b4+200,24,22],[T.b4+2000,43,9.6],[T.b5,43,9.6],[T.b5+1600,38,20],[T.b6+2400,58,24],[T.b6+3600,46,30],[T.b6+5200,20,26]],t); fissa(kEz.g,'transform','translate('+xy(Fp(pEz[0],pEz[1]))+')'); cls(kEz.g,'vis',t>=T.b4); scrivi(kEz.t,t>=T.b6+4600?'Ezio, fra gli scudi':'Ezio');
-    vetta.forEach(function(v,ii){ var p=pista([[T.b4+500,70,22+ii*2],[T.b4+2400,57+ii*1.6,9+ii*1.4],[T.b4+2700,57+ii*1.6,9+ii*1.4],[T.b4+4200,68,19+ii*2]],t), p2=pista([[T.b4+500,70,22+ii*2],[T.b4+2400,57+ii*1.6,9+ii*1.4],[T.b4+2700,57+ii*1.6,9+ii*1.4],[T.b4+4200,68,19+ii*2]],t-80);
-      var an=Math.hypot(p[0]-p2[0],p[1]-p2[1])>.01?Math.atan2(p[1]-p2[1],p[0]-p2[0])*180/Math.PI:200; fissa(v,'transform','translate('+xy(Fp(p[0],p[1]))+') rotate('+r1(an)+')'); cls(v,'vis',t>=T.b4+400&&t<T.b4+4400); });
+    var pT=[21+avR*22,43.4]; fissa(kTe.g,'transform','translate('+xy(Fp(pT[0],pT[1]))+')'); cls(kTe.g,'vis',t>=T.b2+900&&t<T.b5+2200); fissa(croce,'transform','translate('+xy(Fp(pT[0],pT[1]))+')'); cls(croce,'vis',t>=T.b5+2200&&t<T.b6+3000); mischia.forEach(function(m,ii){ cls(m,'vis',t>=T.b5+1700+ii*200&&t<T.b6+1600); });
+    var pTo=pista([[T.b4,27,36],[T.b4+1900,44,18],[T.b4+2900,46.6,17.2],[T.b5,45.6,17.2],[T.b5+1600,41,38],[T.b6+2200,55,36],[T.b6+4400,78.6,35],[T.b6+5400,78.6,35],[T.b6+6800,66,41]],t); fissa(kTo.g,'transform','translate('+xy(Fp(pTo[0],pTo[1]))+')'); cls(kTo.g,'vis',t>=T.b4); scrivi(kTo.t,t>=T.b6+4200?'Torismondo, ferito':'Torismondo');
+    var pEz=pista([[T.b4+100,25,22],[T.b4+1900,40.6,11.6],[T.b4+2900,43.6,11],[T.b5,43,11],[T.b5+1600,41,14],[T.b6+2200,54,20],[T.b6+3600,62,23],[T.b6+4800,46,22],[T.b6+6800,45,20]],t); fissa(kEz.g,'transform','translate('+xy(Fp(pEz[0],pEz[1]))+')'); cls(kEz.g,'vis',t>=T.b4); scrivi(kEz.t,t>=T.b6+4600?'Ezio, fra gli scudi':'Ezio');
     cls(rivo,'sangue',t>=T.b5+2600); cls(tRivo,'vis',t>=T.b5+2800&&t<T.b6+600);
-    fissa(notte,'opacity',r1(E.io(fase(t,T.b6+1800,T.b6+4400))*.55*100)/100);
     var fo=t<T.b6+1800?0:t<T.b6+4400?lerp(0,.5,E.io(fase(t,T.b6+1800,T.b6+4400))):lerp(.5,1,E.io(fase(t,T.b6+5000,T.b6+6800)));
     if(ora.set) ora.set(fo,fo>.3&&fo<.8); else scrivi(ora.solo,fo<.3?'nona ora':fo<.8?'notte':'il giorno dopo');
     quote.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===quote.length-1||t<quote[ii+1].t)); });
     /* C */
     cls(gC,'vis',t>=T.c1-300&&t<T.d1-300);
-    arcieri.forEach(function(a){ cls(a,'vis',t>=T.c1+600); }); trombe.forEach(function(a){ cls(a,'vis',t>=T.c1+300&&t<T.c3); });
-    sel.forEach(function(s,ii){ cls(s,'vis',t>=T.c2+200+ii*90); }); cls(tRogo,'vis',t>=T.c2+1400); cls(attila,'vis',t>=T.c1+200);      // le selle si ammucchiano più in fretta e il cartellino arriva prima: il rogo resta in vista per tutto il quadro e per Torismondo
-    fissa(brace,'opacity',r1((.45+.35*E.io(fase(t,T.c2+1200,T.c2+3400)))*100)/100);      // una luce ferma: il rogo non è acceso (Giordane: lo aveva preparato)
-    var pc=E.io(fase(t,T.c3+400,T.c3+5000)); fissa(corteo,'transform',pc>0?'translate('+r1(-pc*tv[2]*.22)+',0)':''); cls(corteo,'vis',t>=T.c3+200);
+    if(t>=T.c1-600&&t<T.d1){ var c1=t<T.c2, c2=t>=T.c2&&t<T.c3, c3=t>=T.c3&&t<T.c4, c4=t>=T.c4, p3=t>=T.c3+3300; cls(IM.assedio,'vis',c1); cls(IM.rogo,'vis',c2); cls(IM.assedio2,'vis',c3&&!p3); cls(IM.partenza,'vis',c3&&p3); cls(IM.vuoto,'vis',c4);
+      cls(tg.arc,'vis',c1&&t>=T.c1+2200); cls(tg.tro,'vis',c1&&t>=T.c1+900); cls(tg.rom,'vis',c1&&t>=T.c1+400); cls(tg.vis,'vis',c1&&t>=T.c1+400); cls(tg.att,'vis',c1&&t>=T.c1+900); tRo2.forEach(function(q,ii){ cls(q,'vis',c2&&t>=T.c2+600+ii*900); });
+      cls(tg.cor,'vis',c3&&!p3&&t>=T.c3+700); cls(tg.via,'vis',c3&&p3); cls(tg.usc,'vis',c4&&t>=T.c4+900); cls(esodo,'vis',c3&&p3||c4&&t<T.c4+900);
+      if(c3&&p3||c4&&t<T.c4+1800){ var ue=(t-T.c3-3300)/1000; ES.forEach(function(q,ii){ var p=PC(q.x+ue*2.1,q.z+ue*.35); fissa(q.g,'transform','translate('+xy(p)+')'); var w=(Math.floor(t/210)+ii)&1; fissa(q.a,'opacity',w?1:0); fissa(q.b,'opacity',w?0:1); }); }
+      var dv=''; if(c1&&t>=T.c1+1500||c3&&!p3){ FV.forEach(function(q){ var g2=(t/q.v+q.p)%1, h1=g2, h0=Math.max(0,g2-.05); function pt(h){ var r=lerp(9.6,q.r,h); return PC(Math.cos(q.a)*r*1.08,Math.sin(q.a)*r*.9,2+Math.sin(h*Math.PI)*5.5-h*2); } dv+='M'+xy(pt(h0))+' L'+xy(pt(h1)); }); } fissa(volo,'d',dv||'M0 0'); }
     SQ.forEach(function(q,ii){ cls(q.g,'vis',t>=q.t&&(ii===SQ.length-1||t<SQ[ii+1].t)); });
     /* D */
     cls(gD,'vis',t>=T.d1-300); var fn=E.out(fase(t,T.d1+400,T.d1+2600)); scrivi(cN,num(Math.round(165000*fn/1000)*1000));
@@ -3011,7 +3017,7 @@ function disegnaCatalaunici(svg,S,W,H){
     cls(eB,'vis',t>=T.d1+4400); cls(eP,'vis',t>=T.d1+5200); cls(eG,'vis',t>=T.d1+6000); traccia(arcoT,E.io(fase(t,T.d1+5400,T.d1+6800))); cls(tSec,'vis',t>=T.d1+6800); cls(gL,'vis',t>=T.d1+4000);
   };
   S.dura=T.fin;
-  var bt=[T.a1,T.a2,T.a3,T.b1,T.b2,T.b3,T.b4,T.b5,T.b6,T.c1,T.c2,T.c3,T.d1];
+  var bt=[T.a1,T.a2,T.a3,T.b1,T.b2,T.b3,T.b4,T.b5,T.b6,T.c1,T.c2,T.c3,T.c4,T.d1];
   S.battute=CATALAUNICI.fasi.map(function(f,ii){ return {t:bt[ii],anno:f[0],testo:f[1]}; });
 }
 
@@ -8302,7 +8308,7 @@ function apri(chi,tp){
   if(window.RM) RM.sottoFinestra=true; document.documentElement.classList.add('ig-aperta');      // la città in 3D e la carta, coperte dalla finestra, si fermano (js/base.js, css/infografiche.css)
   var S=null, W=0, H=0, t=0, vivo=!POCO, prima=0, fraseOra=null, quadroOra=null;
   function costruisci(){
-    svg.textContent=''; [].slice.call(dlg.querySelectorAll('.ig-strato,.ig-fuori')).forEach(function(x){ x.remove(); });
+    svg.textContent=''; [].slice.call(dlg.querySelectorAll('.ig-strato,.ig-fuori,.ig-sotto')).forEach(function(x){ x.remove(); });
     regoleMinime(); TEL=Math.min(window.innerWidth||1e4,window.innerHeight||1e4)<=500; cls(dlg,'ig-tel',TEL);      // i corpi minimi valgono prima del disegno
     var r=palco.getBoundingClientRect(); W=Math.max(200,Math.round(r.width*scalaFoglio)); H=Math.max(200,Math.round(r.height*scalaFoglio)); svg.setAttribute('viewBox','0 0 '+W+' '+H);
     S={battute:[],dura:1000,passo:function(){},ferma:function(){ if(vivo) ferma(); },strato:function(c,sotto){ var d=h('div','ig-strato '+c); palco.insertBefore(d,sotto?svg:cop); return d; },

@@ -2460,3 +2460,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TELEFONO: la didascalia sotto la carta, la Britannia scoperta. Schermo intero e ritorno.
 - 451: l'ultimo passo «452 · Il ritiro».
 - Infografiche: «Fonti e avvertenze» si apre col «+».
+## Scheda 288 (23 dicembre 2026, mattina): Adrianopoli, Campi Catalaunici, foto del Pantheon
+
+- ADRIANOPOLI sull'iPhone: scorre senza scatti? Romani rossi e Goti blu si distinguono? Le due versioni della morte di Valente.
+- CAMPI CATALAUNICI: chi sta con chi, la corsa alla collina, il campo di Attila di giorno, l'ultimo quadro «Come si salva Attila».
+- PANTHEON: all'inizio e alla fine il tamburo ha gli archi di mattoni, come nella città.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

@@ -2461,3 +2461,35 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-fonte[open] summary::after{content:'\2212'}
 .ig-fonte summary:focus-visible{outline:2px solid var(--porpora);outline-offset:2px;border-radius:4px}
 .ig-fonte p{margin:2px 0 10px}
+
+/* ---------- la battaglia viva e le carte ferme su uno strato loro (23 dicembre 2026) ---------- */
+.ig-strato.ig-campo{z-index:0;overflow:hidden;border-radius:12px;pointer-events:none}
+.ig-campo canvas{display:block;width:100%;height:100%}
+.ig-grafico.ig-sotto{z-index:0;pointer-events:none;will-change:opacity}
+.ig-grafico.ig-atto-carta{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.ig-grafico.ig-atto-carta.vis{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s 0s}
+.ig-ad-leg-romani{fill:#A32A20;font-weight:700}
+.ig-ad-leg-goti{fill:#1F5E9C;font-weight:700}
+.ig-ad-c-carta{fill:#FBF6EA;stroke:rgba(122,31,43,.22);stroke-width:1}
+.ig-ad-tav{opacity:0;transition:opacity .7s ease}
+.ig-ad-tav.vis{opacity:1}
+.ig-m-carta.sola.vis{opacity:0}
+.ig-m-carta.sola.vis.pieno{opacity:1}
+.ig-ad-carta .ig-ad-c-sot{fill:#F1E6CF}
+.ig-ad-c-nt{font-family:var(--serif);font-style:italic;font-size:16px;opacity:1}
+.ig-ad-carta .ig-m-passo-t{fill:#3b322b;font-size:13.5px}
+.ig-ad-carta .ig-m-passo-n{fill:#7A1F2B}
+.ig-ad-carta .ig-m-passo-c{fill:#fff}
+.ig-ad-et.ig-ad-c-nt{fill:#FFF3D6;stroke:rgba(20,12,8,.72);stroke-width:3.4px;font-weight:500}
+.ig-ad-u2 .giu{opacity:0;transition:opacity .5s ease}
+.ig-ad-u2 .su{transition:opacity .4s ease}
+.ig-ad-u2.perso .su{opacity:0}
+.ig-ad-u2.perso .giu{opacity:.75}
+
+/* ---------- Campi Catalaunici, le due parti e il campo di Attila (23 dicembre 2026) ---------- */
+.ig-ca-parte{opacity:0;transition:opacity .5s ease}.ig-ca-parte.vis{opacity:1}
+.ig-ca-parte rect{stroke:#FFF8E8;stroke-width:1.6}
+.ig-ca-parte-t{font-family:var(--ui);font-size:12.5px;font-weight:700;fill:#FFF8E8}
+.ig-ca-leg-p{font-family:var(--ui);font-size:12.5px;font-weight:700}
+.ig-ca-rivo.solo{opacity:0}.ig-ca-rivo.solo.sangue{opacity:.9}
+.ig-ca-volo{fill:none;stroke:#FFFBEC;stroke-width:2;stroke-linecap:round;filter:none}
