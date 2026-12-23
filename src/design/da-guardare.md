@@ -2431,3 +2431,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LEGENDA: tasselli, scudi, un tocco lascia accese le sole regioni di quel colore; sul telefono «+N» apre le altre.
 - PASSI (410): linea coi punti; tutto schermo su PC e telefono, dritto e coricato: trascinare e ingrandire.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 283 (23 dicembre 2026, notte): la carta come un atlante, e sul telefono
+
+- PC e TELEFONO, tappe 235, 293, 410, 476, 568, 843: tinte chiare con la fascia lungo i confini, medaglioni delle città (solo quelle della tappa; bordeaux e oro dove accade l'evento), Roma più piccola.
+- TELEFONO: i nomi si leggono senza ingrandire? A tutto schermo la carta prende più della metà dell'altezza e la legenda scorre sotto.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

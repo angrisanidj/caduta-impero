@@ -193,8 +193,7 @@ body.carta-in-regia .m-fuori{display:none}
   body:not(.impero-grande) .legenda-nota{-webkit-line-clamp:1}
   body:not(.impero-grande) .m-passi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   body:not(.impero-grande) .m-passi button{flex:none}
-  body:not(.impero-grande) .m-nome{font-size:14px;letter-spacing:.08em}
-  body:not(.impero-grande) .m-citta text{font-size:15px}
+  .m-nome{letter-spacing:.08em}
 }
 
 /* Verdun (843, js/mappa.js; 24 novembre 2026): le parti dei tre fratelli, velature (Carlo più chiaro e un po' più freddo, Ludovico più scuro, Lotario nel viola pieno).
@@ -309,7 +308,8 @@ body.impero-grande .riquadro.impero .m-via:has(~.m-passi:not([hidden])){bottom:8
 body.impero-grande .riquadro.impero .m-didascalia:not(.in-alto):has(~.m-passi:not([hidden])){bottom:84px}
 /* telefono coricato: la barra dei passi comincia dove finisce la legenda, e scorre */
 @media (max-height:559px){ body.impero-largo .riquadro.impero .m-passi{left:auto;right:8px;transform:none;max-width:calc(100vw - 332px);padding:6px 8px 3px} body.impero-largo .riquadro.impero .m-passi .m-passo{min-height:36px;font-size:11px;max-width:120px} }
-.m-citta text{font-size:13.5px;font-weight:600;transition:transform .5s ease;fill:#FFF6DF;stroke:rgba(38,24,14,.86);stroke-width:2.5px;stroke-linejoin:round}
+.m-nome{font-size:calc(var(--nf,11px)*var(--rz,1))}
+.m-citta text{font-size:calc(var(--cf,13.5px)*var(--rz,1));font-weight:600;transition:transform .5s ease;fill:#FFF6DF;stroke:rgba(38,24,14,.86);stroke-width:2.5px;stroke-linejoin:round}
 @media (max-width:700px){ .riquadro.impero .leg-altre{top:5px;height:22px} }
 /* LE SCRITTE SCURE (23 dicembre 2026, l'utente: «Le scritte in nero semmai le gestirei meglio?»): niente più nero pieno sulla carta. Città e frecce in avorio col contorno scuro, come le regioni;
    sulle terre chiare il bruno degli atlanti con un alone sottile; luogo dell'evento, didascalia e cartellino della regione nel bordeaux e oro della testata */
@@ -320,3 +320,20 @@ body.impero-grande .riquadro.impero .m-didascalia:not(.in-alto):has(~.m-passi:no
 .m-didascalia.chiusa .m-did-riapri{background:rgba(94,22,33,.95)}
 .m-didascalia{border:1px solid rgba(227,188,102,.65);border-radius:8px}      /* un filo d'oro intorno al posto della striscia a sinistra */
 .m-didascalia.chiusa{border:0}
+/* Le animazioni della carta finiscono (23 dicembre 2026): il battito dei luoghi faceva ridisegnare la carta a ogni fotogramma per sempre, anche ferma, togliendo tempo a Roma in 3D
+   e batteria al telefono. Ora segnala la tappa nuova e poi si ferma */
+.m-battito{animation-iteration-count:4;animation-fill-mode:forwards}
+@media (pointer:coarse){ .m-battito{animation-iteration-count:3} }
+/* L'ATLANTE: le scritte su tinte chiare (23 dicembre 2026). Regioni in maiuscoletto bruno, città in bordeaux scuro, dritte e col contorno d'avorio, popoli in cartellini sottili */
+.m-nome,.m-nome.chiaro{fill:#5B4430;fill-opacity:.86;stroke:rgba(253,248,236,.6);stroke-width:2.2px;stroke-linejoin:round}
+.m-citta text{font-style:normal;font-weight:600;letter-spacing:.01em;fill:#5A1420;stroke:rgba(255,251,240,.95);stroke-width:3px}
+#mappa svg.m-tele .m-nome-mare{fill:#3F7383;fill-opacity:.72}
+.m-cartello rect,.m-popolo .m-cartello .m-fondo{stroke-width:.9} .m-cartello .m-fondo{fill:#FFFBF0;fill-opacity:.96} .m-cartello .m-ombra{fill-opacity:.16!important}
+.m-popolo.fuori .m-cartello .m-fondo,.m-popolo.regno .m-cartello .m-fondo{stroke:#8C7350} .m-cartello text{fill:#3E2A1C}
+.m-anno{background:none;color:#6B1B27;text-shadow:0 0 2px #FFFBF0,0 0 5px #FFFBF0,0 0 12px rgba(255,251,240,.9)}
+.riquadro.impero #legendaMappa i::after{inset:4px;background:rgba(250,244,230,.62);box-shadow:0 0 4px 3px rgba(250,244,230,.5);mix-blend-mode:normal;opacity:1;border-radius:2px}
+body.impero-largo .riquadro.impero{background:#7FA9B4}
+/* telefono coricato: la didascalia sta a destra della legenda, non sotto (23 dicembre 2026) */
+@media (max-height:559px){ body.impero-largo .m-didascalia:not(.in-alto){left:calc(50% + 104px);max-width:min(560px,calc(100% - 232px))} body.impero-largo .m-didascalia.in-alto{left:calc(50% + 33px);max-width:min(560px,calc(100vw - 366px))} }
+svg.in-passi .m-scena .passo:not(.viva):not(.prima){opacity:0}      /* a tutto schermo le frecce dei passi ancora da venire comparivano tutte insieme (410) */
+body.impero-largo .legenda-luoghi{max-height:clamp(58px,17vh,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}      /* un elenco lungo (293, 843) scorre invece di coprire la Gallia */
