@@ -8,7 +8,7 @@
   --porpora:#7A1F2B;--vetro:rgba(33,25,18,.8);
   --vino:#4A1119;--vino-chiaro:#6E1A26;--vino-scuro:#22070B;--crema:#EBDCC8;      /* l'apertura e il piede, come nel Senato */
   /* stati delle regioni */
-  --st-roma:#9A2F2A;--st-usurpatore:#F2C85A;--st-federati:#94AC84;--st-regno:#4D6B7C;--st-oriente:#B8B3BB;--st-califfato:#48A48C;--st-carolingio:#5A3F78;--st-perso:#DCD0B8;--st-chiesa:#E6C55A;
+  --st-roma:#9A2F2A;--st-usurpatore:#F2C85A;--st-federati:#94AC84;--st-regno:#4D6B7C;--st-oriente:#B89ABF;--st-califfato:#48A48C;--st-carolingio:#5A3F78;--st-perso:#DCD0B8;--st-chiesa:#E6C55A;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -1323,3 +1323,35 @@ html.col-sipario{overflow:hidden}
 .evento{border:1px solid rgba(227,188,102,.65);border-radius:8px;background:linear-gradient(180deg,rgba(94,22,33,.92),rgba(58,14,21,.92))}
 .dl-invito,.ic-bottone{border:1px solid #DDBFC2;border-radius:10px} .dl-storici{border-color:#DEC890} .dl-leggenda{border-color:#B9C6CE} .dl-scena{border-color:#C9A3A8}
 .ia-avviso.piccolo .ia-carta{border-left-width:1px;border-radius:999px}
+
+/* «A piedi» (22 dicembre 2026, js/cammina.js): bottone, «Torna in alto», riga d'aiuto e levetta */
+#btnPiedi,body.roma-grande .comandi-scena #btnPiedi{width:auto;padding:0 13px 0 11px;gap:7px;grid-auto-flow:column;font-size:12.5px;letter-spacing:.05em;font-family:var(--ui);font-weight:600;border-radius:999px}
+#btnPiedi[aria-pressed="true"]{background:var(--gold2);color:var(--ink)}
+#btnPiedi[hidden]{display:none}
+body.a-piedi #btnPiu,body.a-piedi #btnMeno{display:none}
+.piedi-torna{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:12;min-height:44px;padding:0 20px;font:600 13px/1 var(--ui);letter-spacing:.05em;color:var(--ink);background:var(--gold2);border:0;border-radius:999px;cursor:pointer;box-shadow:0 2px 12px rgba(20,14,8,.45)}
+.piedi-torna[hidden],.piedi-aiuto[hidden],.levetta[hidden]{display:none}
+.piedi-aiuto{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:12;margin:0;max-width:min(32em,calc(100% - 28px));padding:8px 14px;font:500 13.5px/1.35 var(--ui);text-align:center;color:var(--carta);background:var(--vetro);border:1px solid rgba(212,174,85,.45);border-radius:14px;pointer-events:none;transition:opacity .8s}
+.piedi-aiuto.via{opacity:0}
+.levetta{position:absolute;left:16px;bottom:70px;z-index:12;width:112px;height:112px;border-radius:50%;background:rgba(28,22,15,.38);border:2px solid rgba(240,225,190,.55);touch-action:none;-webkit-user-select:none;user-select:none}
+.levetta i{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(240,225,190,.78);transform:translate(-50%,-50%);pointer-events:none}
+body.roma-grande .levetta{bottom:calc(var(--tempo,92px) + 30px + env(safe-area-inset-bottom,0px))}
+body.a-piedi #scena canvas{touch-action:none;cursor:grab}
+body.a-piedi .esplora{display:none}
+body.a-piedi.tocco .evento{left:140px}
+@media (max-width:700px){ .piedi-aiuto{top:64px;font-size:12.5px} #btnPiedi span{display:none} #btnPiedi,body.roma-grande .comandi-scena #btnPiedi{padding:0;width:44px;border-radius:50%} }
+@media (max-height:460px){ .piedi-aiuto{top:60px} .levetta{width:96px;height:96px;bottom:62px} .piedi-torna{min-height:40px} }
+/* «A piedi», seconda mano (22 dicembre 2026, giro r11): la scheda di un monumento non copre la levetta; «Torna in alto» e la riga d'aiuto non coprono il contatore né stanno sotto la scheda */
+body.a-piedi.tocco #scheda,body.a-piedi.tocco.roma-grande #scheda,body.a-piedi.tocco #itinerario,body.a-piedi.tocco.roma-grande #itinerario{left:136px;right:8px;width:auto}
+body.a-piedi.tocco .levetta{z-index:75}
+body:not(.roma-grande) .piedi-torna{left:auto;right:12px;top:58px;transform:none}
+body:not(.roma-grande) .piedi-aiuto{top:auto;bottom:64px;z-index:13}
+/* «A piedi», chiusura (r15): a piedi sul tocco ogni bottone almeno 44 px; in verticale «Torna in alto» sta a destra del contatore e non sotto di 11 px */
+body.a-piedi.tocco .comandi-scena button,body.a-piedi.tocco.roma-grande .comandi-scena button{height:44px}
+body.a-piedi.tocco .comandi-scena button:not(#btnPiedi),body.a-piedi.tocco.roma-grande .comandi-scena button:not(#btnPiedi){width:44px}
+body.a-piedi.tocco .strumenti button{min-height:44px}
+body.a-piedi.tocco .piedi-torna{min-height:44px}
+@media (max-width:460px){ body.a-piedi.tocco.roma-grande .piedi-torna{left:152px;transform:none;padding:0 16px} }
+/* «A piedi», avversario (r15): sul telefono coricato anche i bottoni della linea del tempo (prima, play, dopo, «leggi la tappa») sono alti 44 px, e la levetta sta fuori dall'incavo dello schermo (iPhone con notch, viewport-fit=cover) */
+@media (max-height:559px) and (orientation:landscape){ body.a-piedi.tocco.roma-grande .tempo .comandi button{min-height:44px;min-width:44px} }
+body.a-piedi.tocco .levetta{left:max(16px,env(safe-area-inset-left,0px))}

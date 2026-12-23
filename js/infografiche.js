@@ -2286,7 +2286,7 @@ function disegnaCuria(svg,S,W,H){
 
 /* ---------- aiuti per le infografiche 11-13 (Adrianopoli, Campi Catalaunici, Capo Bon) ---------- */
 /* i colori degli stati della carta della pagina (css/stile.css e REGNI in js/mappa.js) */
-var COLORE_STATO={roma:'#9A2F2A',oriente:'#B8B3BB',federati:'#94AC84',usurpatore:'#F2C85A',conteso:'#C89A8E',regno:'#4D6B7C',
+var COLORE_STATO={roma:'#9A2F2A',oriente:'#B89ABF',federati:'#94AC84',usurpatore:'#F2C85A',conteso:'#C89A8E',regno:'#4D6B7C',
   'regno:vandali':'#967E56','regno:visigoti':'#8054C3','regno:burgundi':'#C16BBC','regno:franchi':'#405D83','regno:svevi':'#AD6B0A','regno:persia':'#C79931'};
 function statiDi(anno){ var t=(D.TAPPE||[]).filter(function(q){ return q.anno===anno&&!q.intermezzo; })[0]; return t&&t.regioni||{}; }
 /* una finestra sulla carta della pagina (RM_MAPPA, col rilievo): V in unità della carta, b in pixel; M() porta un punto della carta in pixel, C() un luogo per nome */
@@ -8155,9 +8155,9 @@ function disegnaAbitare(svg,S,W,H){
   }
   var titolo=scritta(svg,W/2,testa*.72,'',Math.min(33,W/18.5),'middle','titolo');
   var sotto=scritta(svg,W/2,H-piede*.29,'',Math.min(21,W/23),'middle','nota');
-  var nota=S.fuori('ig-ab-postilla'), lato=nota.parentNode, fonte=lato.querySelector('.ig-fonte');
+  var nota=S.fuori('ig-ab-postilla'), lato=nota.parentNode, fonte=lato.querySelector('.ig-fonte p');
   if(!TEL&&W>600)lato.insertBefore(nota,lato.querySelector('.ig-comandi'));
-  if(POCO){nota.hidden=true;fonte.hidden=true;}
+  if(POCO){nota.hidden=true;fonte.parentNode.hidden=true;}
   S.passo=function(t){
     var i=0;
     while(i+1<Q.length&&t>=S.battute[i+1].t)i++;
@@ -8296,7 +8296,8 @@ function apri(chi,tp){
   var sc=h('div','ig-scorri',null,comandi), rng=h('input',null,null,sc); rng.type='range'; rng.min=0; rng.max=1000; rng.step=1; rng.value=0; rng.setAttribute('aria-label','Posizione nell\'animazione');
   var tac=h('div','ig-tacche',null,sc);
   var bA=bottone('ig-b',ICO.avanti,'Momento successivo',comandi), bFine=bottone('ig-b ig-b-testo fine','<span>Fine</span>'+ICO.dopo,'Vai alla fine',comandi);
-  var fonte=h('p','ig-fonte',null,lato); h('b',null,'Fonti e avvertenze. ',fonte); fonte.appendChild(document.createTextNode(I.d.fonte));
+  /* chiuse, si aprono col «+» (23 dicembre 2026, l'utente su San Pietro: «fonti ed avvertenze chiudile con un +»): vale per tutte */
+  var fonteD=h('details','ig-fonte',null,lato); h('summary',null,'Fonti e avvertenze',fonteD); var fonte=h('p',null,I.d.fonte,fonteD);
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   if(window.RM) RM.sottoFinestra=true; document.documentElement.classList.add('ig-aperta');      // la città in 3D e la carta, coperte dalla finestra, si fermano (js/base.js, css/infografiche.css)
   var S=null, W=0, H=0, t=0, vivo=!POCO, prima=0, fraseOra=null, quadroOra=null;

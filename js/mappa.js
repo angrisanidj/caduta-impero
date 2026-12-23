@@ -12,7 +12,7 @@ var STATI=[['roma','governo di Roma'],['usurpatore','imperatore rivale'],['conte
 /* Colori rivisti il 23 novembre 2026 per chi non distingue i colori (src/prove/daltonismo.mjs: CIEDE2000 fra le coppie presenti insieme, sotto protanopia, deuteranopia e tritanopia;
    la differenza minima è passata da 2 a quasi 10). Restano il rosso di Roma, il beige delle terre perse, l'oro della Chiesa e la trama dei contesi */
 var REGNI={persia:['#C79931','impero persiano'],svevi:['#AD6B0A','regno degli Svevi'],vandali:['#967E56','regno dei Vandali'],visigoti:['#8054C3','regno dei Visigoti'],burgundi:['#C16BBC','regno dei Burgundi'],franchi:['#405D83','regni dei Franchi'],
-  italia:['#90A889','regno d\'Italia'],longobardi:['#725302','regno e ducati dei Longobardi'],anglosassoni:['#848FB4','regni anglosassoni'],asturie:['#BF7A1E','regno delle Asturie'],
+  italia:['#90A889','regno d\'Italia'],longobardi:['#725302','regno e ducati dei Longobardi'],anglosassoni:['#7488B8','regni anglosassoni'],asturie:['#BF7A1E','regno delle Asturie'],
   britanni:['#ACC6FD','regni dei Britanni'],turingi:['#684856','regno dei Turingi'],gepidi:['#5F9088','regno dei Gepidi'],unni:['#67664E','dominio degli Unni'],avari:['#67664E','regno degli Avari'],
   bulgari:['#886B7E','regno dei Bulgari'],moravi:['#767C5F','principato di Moravia']};
 var svg=el('svg',{viewBox:'95 55 810 518',   /* ritaglio sull'Occidente: stesso rapporto del riquadro */ role:'img','aria-label':'Mappa dell\'Impero romano','preserveAspectRatio':'xMidYMid slice'},ospite);
@@ -280,7 +280,7 @@ var DISEGNI_CITTA=(function(){
 (function(){ var g=el('linearGradient',{id:'ms-porta',x1:0,y1:0,x2:.35,y2:1},defs); el('stop',{offset:0,'stop-color':'#D8CDB6'},g); el('stop',{offset:1,'stop-color':'#978A70'},g); })();
 /* Quanto è grande il disegno di una città: sulla carta intera cresce, da vicino cala, così si riconosce sempre e non copre mai mezza regione. ppu = pixel per unità della carta:
    largo circa 20 pixel su un telefono, 27 nella carta in pagina, 45-70 a carta ingrandita */
-function scalaCitta(ppu){ return ppu>0?Math.max(.6,Math.min(2.7,1.68*Math.pow(ppu,-.47))):1; }
+function scalaCitta(ppu){ return ppu>0?Math.max(.6,Math.min(2.7,1.68*Math.pow(ppu,-.47)))*(passoOra!=null?.76:1):1; }      // durante un passo i medaglioni sono più piccoli: la strada fra due città vicine (Ravenna, Tagina, Roma) è tutta della freccia
 function ppuIntera(){ var lw=larghezzaSvg(); return lw>0?lw/larghezzaVista():1; }      // la carta ferma, com'è quando si mettono i cartellini
 function mezzaCitta(id,parte){ var c=segniCitta[id]; return c&&cittaAccese[id]?10.8*c.s*scalaCitta(ppuIntera())*(parte||1):0; }      // mezza larghezza, in unità della carta
 function ingombriCitta(){ var o=[]; for(var id in segniCitta){ if(!cittaAccese[id]) continue; var c=segniCitta[id], m=mezzaCitta(id); o.push([c.x,c.y,1.9*m,1.9*m]); } return o; }
@@ -467,6 +467,7 @@ function nastro(via,k,col,d,pa){
   el('path',{d:D,transform:'translate('+(1.1*k).toFixed(2)+' '+(1.7*k).toFixed(2)+')',fill:'#1C120A','fill-opacity':.26},g);
   el('path',{d:D,fill:'url(#'+id+'f)',stroke:'url(#'+id+'b)','stroke-width':(1.5*k).toFixed(2),'stroke-linejoin':'round','paint-order':'stroke'},g);
 }
+function fiamma(gi){ el('path',{d:'M0 -24C5 -18 8 -14 6 -9C10 -11 9 -16 9 -16C13 -11 12 -4 6 -1C2 1 -3 1 -6 -1C-11 -4 -11 -11 -6 -15C-6 -11 -4 -10 -3 -11C-5 -16 -2 -20 0 -24Z',fill:'#C9431C',stroke:'#FBF6EA','stroke-width':1.2,'stroke-linejoin':'round','paint-order':'stroke'},gi); el('path',{d:'M.6 -17C3 -13 4.6 -10.6 3.4 -7.2C6 -8.4 6.2 -10.6 6.2 -10.6C7.6 -6.6 6 -2.8 3 -1.4C0 -.2 -3 -.4 -4.8 -2.2C-7 -5 -6.4 -8.6 -4.4 -10.6C-4 -8 -2.6 -7.4 -1.8 -8.2C-2.2 -11.6 -1 -14.6 .6 -17Z',fill:'#F08A2C'},gi); el('path',{d:'M1 -9.6C2.6 -7 3.4 -4.6 1.8 -2.4C.4 -1.2 -1.8 -1.2 -2.8 -2.6C-3.8 -4.6 -2.6 -6 -1.2 -6.4C-.6 -7.6 0 -8.4 1 -9.6Z',fill:'#FFE08A'},gi); }
 function nave(pa,x,y,k,verso){      // scafo, remi, albero con la vela quadra
   var g=el('g',{'class':'punta nave',transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+(k*verso).toFixed(3)+' '+k.toFixed(3)+')'},pa), B='#2B1A0E';
   el('ellipse',{cx:0,cy:4.3,rx:9,ry:1.5,fill:'#EAF6F4','fill-opacity':.55},g);
@@ -475,7 +476,7 @@ function nave(pa,x,y,k,verso){      // scafo, remi, albero con la vela quadra
   el('path',{d:'M.4 .6V-9.6',stroke:B,'stroke-width':.8},g);
   el('path',{d:'M-4.4 -8.8H5Q6.6 -5 4.8 -1.2Q.4 -2.2 -4 -1.2Q-2.4 -5 -4.4 -8.8Z',fill:'url(#ms-vela)',stroke:B,'stroke-width':.6,'stroke-linejoin':'round'},g);
 }
-function puntoDi(k){ var p=(G.luoghi||{})[k]||G.citta[k]; return p?[p.x,p.y]:null; }
+function puntoDi(k){ if(k&&typeof k==='object') return k; var p=(G.luoghi||{})[k]||G.citta[k]; return p?[p.x,p.y]:null; }
 /* Si disegna prima dei cartellini e mette fra gli ingombri (fissi) i suoi segni e le punte delle frecce, così nomi e cartellini li evitano.
    Ordine: gli anelli degli assedi attorno ai luoghi; le frecce, che si fermano sul bordo del rombo o dell'anello e, se arrivano in più d'una nello stesso posto,
    si aprono a ventaglio; infine spade e fiamme, che si mettono accanto al luogo dalla parte libera (prima sopra, poi di lato, sotto, negli angoli).
@@ -532,8 +533,11 @@ function disegnaScena(sc,kr,pos,fissi,k){
   function dentro(p){ return [Math.max(bordo[0],Math.min(bordo[1],p[0])),Math.max(bordo[2],Math.min(bordo[3],p[1]))]; }
   /* le marce si tengono solo dentro il disegno: schiacciate sul bordo della vista normale (fuori dalla regia) la costa libica diventava una riga dritta sul mare */
   function dentroCarta(p){ return [Math.max(8,Math.min(G.w-8,p[0])),Math.max(8,Math.min(G.h-8,p[1]))]; }
-  function metti(r){ fissi.push(r); nuovi.push(r); }
+  function metti(r,q){ if(q!=null) r.p=q; fissi.push(r); nuovi.push(r); }      // r.p: il passo a cui appartiene; i segni di un passo non ostacolano quelli di un altro
+  function suoi(lista,e){ return lista.filter(function(r){ return r.p==null||e.p==null||r.p===e.p; }); }
   sc=sc||[];
+  /* una battaglia in un luogo senza città disegnata sta proprio sul luogo, e le frecce ci arrivano contro (23 dicembre 2026, l'utente: «non si capisce che Valente attacca i Goti ad Adrianopoli») */
+  function centrato(e){ return e[0]==='scontro' && !(typeof e[1]==='string'&&segniCitta[e[1]]&&cittaAccese[e[1]]) && !sc.some(function(o){ return o!==e&&o[1]===e[1]&&o.p===e.p&&(o[0]==='assedio'||o[0]==='fuoco'||o[0]==='scontro'); }); }
   /* una scena a passi (PASSI_CARTA): i segni di ogni passo stanno in un gruppo suo, che la regia accende, schiarisce o nasconde */
   var gp=[]; sc.forEach(function(e){ if(e.p!=null) while(gp.length<=e.p) gp.push(el('g',{'class':'passo','data-p':gp.length},stratoScena)); });
   function dove(e){ return e.p!=null?gp[e.p]:stratoScena; }
@@ -543,8 +547,13 @@ function disegnaScena(sc,kr,pos,fissi,k){
     /* l'assedio: il terrapieno attorno al luogo e la palizzata */
     el('circle',{cx:.8,cy:1.1,r:12,fill:'none',stroke:'#1C120A','stroke-width':3.6,'stroke-opacity':.3},gi); el('circle',{r:12,fill:'none',stroke:'#5B3A1F','stroke-width':3.8},gi); el('circle',{r:12,fill:'none',stroke:'#C79B62','stroke-width':2.4},gi); el('circle',{r:12.1,fill:'none',stroke:'#4A2C15','stroke-width':3,'stroke-dasharray':'.9 1.61'},gi);
     var cs=segniCitta[e[1]], ra=cs?Math.max(13.1*k,mezzaCitta(e[1],.75)):13.1*k; if(cs) gi.setAttribute('data-zc',(cs.s*1.12).toFixed(2));      // attorno a una città disegnata il terrapieno segue la grandezza del disegno
-    (nuclei[n]=nuclei[n]||{c:0,r:0}).r=ra; metti([p[0],p[1],2*ra,2*ra,1]);
+    (nuclei[n]=nuclei[n]||{c:0,r:0}).r=ra; metti([p[0],p[1],2*ra,2*ra,1],e.p);
   });
+  sc.forEach(function(e){ if(!centrato(e)) return; var p=puntoDi(e[1]); if(!p) return; p=dentro(p); var n=chiave(p[0],p[1]); (nuclei[n]=nuclei[n]||{c:0,r:0}).r=10.4*k; e._r=[p[0],p[1],20.6*k,20.6*k,1]; metti(e._r,e.p); });
+  /* un paese messo a sacco (23 dicembre 2026, l'utente: «mostra in qualche modo la Tracia che viene saccheggiata (tipo incendio?)»): la regione si scurisce e vi si accendono fuochi sparsi. I punti sono uno schema */
+  sc.forEach(function(e){ if(e[0]!=='sacco') return; var g=el('g',{'class':'sacco'},dove(e)), reg=G.regioni[e[1]], kf=.62*k;
+    if(reg) el('path',{d:reg.d,fill:'#6B1608','fill-opacity':.34,stroke:'#C9431C','stroke-width':.7,'stroke-opacity':.8},g);
+    e[2].forEach(function(p,i){ var gi=el('g',{'class':'rogo',style:'transition-delay:'+(1.2+.22*i).toFixed(2)+'s',transform:'translate('+p[0]+' '+(p[1]+9*kf)+') scale('+kf.toFixed(3)+')'},g); el('ellipse',{cx:0,cy:-6,rx:17,ry:13,fill:'#F08A2C','fill-opacity':.30},gi); fiamma(gi); metti([p[0],p[1],17*kf,24*kf],e.p); }); });
   var frecce=[], gruppi={};
   sc.forEach(function(e){
     if(e[0]!=='marcia'&&e[0]!=='mare') return;
@@ -584,6 +593,7 @@ function disegnaScena(sc,kr,pos,fissi,k){
     if(lungo<12*k) return;      // un passaggio più corto della sua punta (lo stretto di Gibilterra) non si vede: lo dice già il rombo del luogo
     if(ventaglio && Math.abs(f.f-f.f0)>.01){ var r1=Math.min(lungo*.8,40*k); pts=piega(pts,f.a,f.f-f.f0,r1*.4,r1); }
     if(n&&n.r) s=n.r+1.2*k; else if(n&&n.c) s=n.c/Math.max(Math.abs(ux),Math.abs(uy))+1.2*k; else if(ventaglio) s=4*k;      // la punta si ferma sul bordo di ciò che sta nel punto
+    var altri=suoi(fissi,e);
     /* b: la cima della punta; via: la linea, che finisce alla base */
     var b, via, ang, ingo;
     function prova(){
@@ -595,9 +605,12 @@ function disegnaScena(sc,kr,pos,fissi,k){
       [[-8.5,-4.6],[-8.5,4.6]].forEach(function(v){ xs.push((v[0]*ca-v[1]*sa)*k); ys.push((v[0]*sa+v[1]*ca)*k); });
       var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
       ingo=[b[0]+(x0+x1)/2,b[1]+(y0+y1)/2,x1-x0+1.3*k,y1-y0+1.3*k];
-      return ingombro(ingo,fissi);
+      return ingombro(ingo,altri);
     }
-    while(prova()>0 && s+L+4*k<lungo) s+=1.5*k;      // se tocca ancora un rombo, un anello o un'altra punta vicini, si ferma un po' prima
+    /* se tocca ancora un segno vicino si ferma un po' prima, ma MAI più di un quarto della strada: prima arretrava finché trovava posto, e la marcia di Alarico su Roma si fermava ad Aquileia (23 dicembre 2026, l'utente) */
+    var s0=s, sMax=Math.min(s0+14*k,Math.max(s0,lungo*.25),lungo-L-4*k), bs=s0, bt=prova(), pt;
+    while(bt>0 && s+1.5*k<=sMax){ s+=1.5*k; pt=prova(); if(pt<bt-.01){ bt=pt; bs=s; } }
+    if(s!==bs){ s=bs; prova(); }
     /* anche la partenza non copre il rombo o l'anello del luogo da cui si muove: il tratto comincia sul loro bordo */
     var n0=nuclei[chiave(pts[0][0],pts[0][1])];
     if(n0 && via.length>1){ var vx=via[1][0]-via[0][0], vy=via[1][1]-via[0][1], vl=Math.hypot(vx,vy)||1, resta=n0.r?n0.r+1.2*k:n0.c/Math.max(Math.abs(vx/vl),Math.abs(vy/vl))+1.2*k;
@@ -610,10 +623,10 @@ function disegnaScena(sc,kr,pos,fissi,k){
     else {
       el('path',{'class':cl+' sotto',d:d,pathLength:1,fill:'none',stroke:col[1],'stroke-width':(3.8*k).toFixed(2),'stroke-linecap':'round','stroke-linejoin':'round'},pa);
       el('path',{'class':cl,d:d,pathLength:1,fill:'none',stroke:col[0],'stroke-width':(2*k).toFixed(2),'stroke-linecap':'round','stroke-linejoin':'round'},pa);
-      if(lungo>46*k){ var qn=aRitroso(via,lungo*.42), vn=via[qn[2]+1]||via[via.length-1], versoN=vn[0]<via[qn[2]][0]?-1:1; nave(pa,qn[0],qn[1],k,versoN); metti([qn[0],qn[1]-1.5*k,17*k,15*k]); }      // la nave dice che si va per mare: non è il ritratto di una nave
+      if(lungo>46*k){ var qn=aRitroso(via,lungo*.42), vn=via[qn[2]+1]||via[via.length-1], versoN=vn[0]<via[qn[2]][0]?-1:1; nave(pa,qn[0],qn[1],k,versoN); metti([qn[0],qn[1]-1.5*k,17*k,15*k],e.p); }      // la nave dice che si va per mare: non è il ritratto di una nave
     }
     el('path',{'class':'punta',d:'M0 0L-9.4 -5.2Q-7.6 0 -9.4 5.2Z',transform:'translate('+b[0].toFixed(2)+' '+b[1].toFixed(2)+') rotate('+(ang*180/Math.PI).toFixed(1)+') scale('+k+')',fill:col[0],stroke:col[1],'stroke-width':1.2,'stroke-linejoin':'round'},pa);
-    metti(ingo); f.via=via; f.col=col;
+    metti(ingo,e.p); f.via=via; f.col=col;
   });
   var ost=fissi.slice();      // spade e fiamme evitano anche i nomi, al loro posto di sempre
   nomiPos.forEach(function(np){ ost.push(rettoNome(np,[0,0])); });
@@ -622,27 +635,41 @@ function disegnaScena(sc,kr,pos,fissi,k){
      le altre linee, i segni, i rombi e i nomi; si prova dal mezzo verso i capi. Diventa un ingombro anche lui, così spade e fiamme lo evitano */
   var linee=[], etichette=[];
   frecce.forEach(function(f){ if(!f.via) return; for(var i=1;i<f.via.length;i++){ var a=f.via[i-1], b2=f.via[i], l=Math.hypot(b2[0]-a[0],b2[1]-a[1]), n=Math.max(1,Math.ceil(l/(4*k)));
-    for(var m=0;m<=n;m++) linee.push([a[0]+(b2[0]-a[0])*m/n,a[1]+(b2[1]-a[1])*m/n,4.4*k,4.4*k]); } });
+    for(var m=0;m<=n;m++){ var ql=[a[0]+(b2[0]-a[0])*m/n,a[1]+(b2[1]-a[1])*m/n,4.4*k,4.4*k]; if(f.e.p!=null) ql.p=f.e.p; linee.push(ql); } } });
   frecce.forEach(function(f){
     var nome=f.e[3]; if(!nome||!f.via||f.via.length<2) return;
     var t=el('text',{'class':'m-nome-freccia','text-anchor':'middle','font-size':(11*kt).toFixed(2),'stroke-width':(3.2*kt).toFixed(2),fill:f.col===COLORI_SCENA.franchi?'#DCEBFA':'#FFF6DF'},dove(f.e)); t.textContent=nome;
     var W=0; try{ W=t.getComputedTextLength(); }catch(x){} if(!(W>2)) W=nome.length*6.1*kt; W+=3*kt; var H=12.5*kt;
     var cum=[0], i; for(i=1;i<f.via.length;i++) cum.push(cum[i-1]+Math.hypot(f.via[i][0]-f.via[i-1][0],f.via[i][1]-f.via[i-1][1]));
-    var L=cum[cum.length-1], meglio=null, minimo=1e12;
+    var L=cum[cum.length-1], meglio=null, minimo=1e12, ostF=suoi(ost,f.e), linF=suoi(linee,f.e);
     [.5,.4,.6,.3,.7,.22,.78,.14].forEach(function(fr){
       var s=L*fr; for(i=1;i<cum.length-1&&cum[i]<s;i++); var u=(s-cum[i-1])/((cum[i]-cum[i-1])||1), x=f.via[i-1][0]+(f.via[i][0]-f.via[i-1][0])*u, y=f.via[i-1][1]+(f.via[i][1]-f.via[i-1][1])*u;
       [[0,-(H/2+3*k)],[0,H/2+3*k],[W/2+3.5*k,0],[-(W/2+3.5*k),0]].forEach(function(o,j){
-        var r=[x+o[0],y+o[1],W,H], c=ingombro(r,ost)+ingombro(r,linee)+(r[0]-W/2<bordo[0]-4||r[0]+W/2>bordo[1]+4||r[1]-H/2<bordo[2]-4||r[1]+H/2>bordo[3]+4?400*k*k:0)+Math.abs(fr-.5)*4*k+j*.3*k;
+        var r=[x+o[0],y+o[1],W,H], c=ingombro(r,ostF)+ingombro(r,linF)+(r[0]-W/2<bordo[0]-4||r[0]+W/2>bordo[1]+4||r[1]-H/2<bordo[2]-4||r[1]+H/2>bordo[3]+4?400*k*k:0)+Math.abs(fr-.5)*4*k+j*.3*k;
         if(c<minimo){ minimo=c; meglio=r; } });
     });
-    t.setAttribute('x',meglio[0].toFixed(1)); t.setAttribute('y',(meglio[1]+H*.34).toFixed(1)); metti(meglio); ost.push(meglio); etichette.push(meglio);
+    t.setAttribute('x',meglio[0].toFixed(1)); t.setAttribute('y',(meglio[1]+H*.34).toFixed(1)); metti(meglio,f.e.p); ost.push(meglio); etichette.push(meglio);
   });
+  /* scritte del passo (23 dicembre 2026): il nome del luogo di una battaglia, di un assedio o di un incendio che non è una città già segnata, e i «detti» (['detto', luogo o [x,y], testo]): una frase breve
+     della didascalia messa sulla carta. Si piazzano dove coprono meno */
+  function scritta(e,p,testo,cl,posti){
+    var g=el('g',{'class':cl},dove(e)), t=el('text',{'text-anchor':'middle','font-size':((cl==='detto'?10.6:11.6)*kt).toFixed(2)},g), W=0, H=15*kt, m=1e12, b=null, oo=suoi(ost,e).concat(suoi(linee,e)); t.textContent=testo;
+    try{ W=t.getComputedTextLength(); }catch(x){} if(!(W>2)) W=testo.length*5.9*kt; W+=(cl==='detto'?11:4)*kt; if(cl==='detto') H=17*kt;
+    posti(W,H).forEach(function(o,j){ var r=[p[0]+o[0],p[1]+o[1],W,H], c=ingombro(r,oo)+j*.4*k+(r[0]-W/2<bordo[0]-4||r[0]+W/2>bordo[1]+4||r[1]-H/2<bordo[2]-4||r[1]+H/2>bordo[3]+4?400*k*k:0); if(c<m){ m=c; b=r; } });
+    if(cl==='detto') g.insertBefore(el('rect',{x:(b[0]-W/2).toFixed(1),y:(b[1]-H/2).toFixed(1),width:W.toFixed(1),height:H.toFixed(1),rx:(3*kt).toFixed(1),fill:'#FFFBF0','fill-opacity':.95,stroke:'#B98F45','stroke-width':(.8*kt).toFixed(2)}),t);
+    t.setAttribute('x',b[0].toFixed(1)); t.setAttribute('y',(b[1]+H*(cl==='detto'?.23:.27)).toFixed(1)); metti(b,e.p); ost.push(b); etichette.push(b);
+  }
+  function attorno(rx,ry){ return function(W,H){ var a=rx+W/2+1.5*k, b=ry+H/2+k; return [[0,b],[a,0],[-a,0],[0,-b],[a*.8,b*.8],[-a*.8,b*.8],[a*.8,-b*.8],[-a*.8,-b*.8]]; }; }
+  var gia={}; sc.forEach(function(e){ if(e.p==null) return;
+    if(e[0]==='detto'){ var pd=puntoDi(e[1]); if(pd) scritta(e,pd,e[2],'detto',function(W,H){ return [[0,0],[0,H],[0,-H],[W/4,H],[-W/4,H],[W/4,-H],[-W/4,-H],[0,2*H],[0,-2*H]]; }); return; }
+    if((e[0]!=='scontro'&&e[0]!=='assedio'&&e[0]!=='fuoco')||e[2]===0||typeof e[1]!=='string'||scritte[e[1]]&&cittaAccese[e[1]]||gia[e.p+e[1]]) return;
+    var q=(G.luoghi||{})[e[1]]||G.citta[e[1]]; if(!q) return; gia[e.p+e[1]]=1; var pq=dentro([q.x,q.y]), mz=e[0]==='assedio'?13.4*k:e._r?10.4*k:4*k; scritta(e,pq,q.nome,'m-nome-scena',attorno(mz,mz)); });
   sc.forEach(function(e){
     var tipo=e[0]; if(tipo!=='scontro'&&tipo!=='fuoco'&&tipo!=='morte') return; var p=puntoDi(e[1]); if(!p) return; p=dentro(p);
     if(tipo==='morte'){      // una morte che conta nel racconto (Stilicone, Alarico): una croce in un tondo chiaro, accanto al luogo
       var mw=8.6*k, cm=Math.max(nucleoDi(p[0],p[1]),4*k)+G5, prm=[[0,-(cm+mw)],[cm+mw,0],[-(cm+mw),0],[0,cm+mw]], jm, rm, best=0, bm=1e9;
-      for(jm=0;jm<prm.length;jm++){ rm=[p[0]+prm[jm][0],p[1]+prm[jm][1],2*mw,2*mw,1]; var tm=ingombro(rm,ost)+ingombro(rm,linee); if(tm<bm){ bm=tm; best=jm; if(!tm) break; } }
-      rm=[p[0]+prm[best][0],p[1]+prm[best][1],2*mw,2*mw,1]; metti(rm); ost.push(rm);
+      for(jm=0;jm<prm.length;jm++){ rm=[p[0]+prm[jm][0],p[1]+prm[jm][1],2*mw,2*mw,1]; var tm=ingombro(rm,suoi(ost,e))+ingombro(rm,suoi(linee,e)); if(tm<bm){ bm=tm; best=jm; if(!tm) break; } }
+      rm=[p[0]+prm[best][0],p[1]+prm[best][1],2*mw,2*mw,1]; metti(rm,e.p); ost.push(rm);
       var gm=el('g',{'class':'morte',transform:'translate('+rm[0].toFixed(1)+' '+rm[1].toFixed(1)+')'},dove(e)), gmi=el('g',{transform:'scale('+k+')'},gm);
       gm._alt=altriPosti(p,cm+mw,cm+mw,[0,0]); gm._r=rm; gm._lc=[0,0];
       el('circle',{cx:.8,cy:1.2,r:8.2,fill:'#1C120A','fill-opacity':.32},gmi); el('circle',{r:7.6,fill:'url(#ms-carta)',stroke:'#7A1F2B','stroke-width':1.4},gmi); el('circle',{r:6.1,fill:'none',stroke:'#A9843F','stroke-width':.5},gmi); el('path',{d:'M0 -4.8V5M-3.4 -1.6H3.4',fill:'none',stroke:'#6B1B27','stroke-width':1.9,'stroke-linecap':'round'},gmi);
@@ -650,12 +677,13 @@ function disegnaScena(sc,kr,pos,fissi,k){
     }
     var scontro=tipo==='scontro', sw=(scontro?10.3:12.6)*k, sh=(scontro?10.3:13.1)*k, lc=scontro?[0,-15]:[1,-11.5], c=Math.max(nucleoDi(p[0],p[1]),4*k)+G5, ox=c+sw, oy=c+sh;
     var prove=[[0,-oy],[ox,0],[-ox,0],[0,oy],[.76*ox,-.76*oy],[-.76*ox,-.76*oy],[.76*ox,.76*oy],[-.76*ox,.76*oy]], meglio=0, minimo=1e9, j, r, t;      // in diagonale basta stare a tre quarti: a distanza piena la fiamma di Roma finiva in Abruzzo
+    var fermo=e._r, ostS=suoi(ost,e); if(fermo){ prove=[[0,0]]; }
     for(j=0;j<prove.length;j++){ r=[p[0]+prove[j][0],p[1]+prove[j][1],2*sw,2*sh,scontro?1:0];
-      t=ingombro(r,ost)+(r[0]-sw<bordo[0]-6||r[0]+sw>bordo[1]+6||r[1]-sh<bordo[2]-6||r[1]+sh>bordo[3]+6?500*k:0);      // fuori dal bordo vale meno
+      t=ingombro(r,ostS)+(r[0]-sw<bordo[0]-6||r[0]+sw>bordo[1]+6||r[1]-sh<bordo[2]-6||r[1]+sh>bordo[3]+6?500*k:0);      // fuori dal bordo vale meno
       if(t<minimo){ minimo=t; meglio=j; if(!t) break; } }
-    r=[p[0]+prove[meglio][0],p[1]+prove[meglio][1],2*sw,2*sh,scontro?1:0]; metti(r); ost.push(r);
+    r=[p[0]+prove[meglio][0],p[1]+prove[meglio][1],2*sw,2*sh,scontro?1:0]; if(!fermo) metti(r,e.p); ost.push(r); delete e._r;
     var g=el('g',{'class':tipo,transform:'translate('+(r[0]-lc[0]*k).toFixed(1)+' '+(r[1]-lc[1]*k).toFixed(1)+')'},dove(e)), gi=el('g',{transform:'scale('+k+')'},g);
-    g._alt=altriPosti(p,ox,oy,[lc[0]*k,lc[1]*k]); g._r=r; g._lc=[lc[0]*k,lc[1]*k];      // i posti di riserva, se poi una scritta finisce sotto (sistemaSegni)
+    if(!fermo) g._alt=altriPosti(p,ox,oy,[lc[0]*k,lc[1]*k]); g._r=r; g._lc=[lc[0]*k,lc[1]*k];      // i posti di riserva, se poi una scritta finisce sotto (sistemaSegni)
     if(scontro){ el('circle',{cx:.9,cy:-13.6,r:10.2,fill:'#1C120A','fill-opacity':.34},gi); el('circle',{r:9.5,cy:-15,fill:'url(#ms-carta)',stroke:'#7A1F2B','stroke-width':1.7},gi); el('circle',{r:7.9,cy:-15,fill:'none',stroke:'#B98F45','stroke-width':.55},gi);      // due spade incrociate, piene, con l'alone del disco dove si incrociano (24 novembre 2026: lo stesso disegno di SPADA in js/infografiche.js)
       var gs=el('g',{transform:'translate(0 -14.6) scale(.69)'},gi); [-45,45].forEach(function(a){ el('path',{d:SPADA,transform:'rotate('+a+')',fill:'#8E2A2A',stroke:'#FBF6EA','stroke-width':1.1,'stroke-linejoin':'round','paint-order':'stroke'},gs); }); }
     else el('path',{d:'M0 -24C5 -18 8 -14 6 -9C10 -11 9 -16 9 -16C13 -11 12 -4 6 -1C2 1 -3 1 -6 -1C-11 -4 -11 -11 -6 -15C-6 -11 -4 -10 -3 -11C-5 -16 -2 -20 0 -24Z',fill:'#C9431C',stroke:'#FBF6EA','stroke-width':1.2,'stroke-linejoin':'round','paint-order':'stroke'},gi), el('path',{d:'M.6 -17C3 -13 4.6 -10.6 3.4 -7.2C6 -8.4 6.2 -10.6 6.2 -10.6C7.6 -6.6 6 -2.8 3 -1.4C0 -.2 -3 -.4 -4.8 -2.2C-7 -5 -6.4 -8.6 -4.4 -10.6C-4 -8 -2.6 -7.4 -1.8 -8.2C-2.2 -11.6 -1 -14.6 .6 -17Z',fill:'#F08A2C'},gi), el('path',{d:'M1 -9.6C2.6 -7 3.4 -4.6 1.8 -2.4C.4 -1.2 -1.8 -1.2 -2.8 -2.6C-3.8 -4.6 -2.6 -6 -1.2 -6.4C-.6 -7.6 0 -8.4 1 -9.6Z',fill:'#FFE08A'},gi);
@@ -691,8 +719,12 @@ function passoInVista(){ return passoOra!=null?passoOra:passiOra?passiOra.length
 /* Scene a passi (PASSI_CARTA in js/dati.js): passoOra è il passo che la regia mostra (null: nessuno, si vedono tutti insieme). I passi già visti restano più chiari (classe prima),
    quello in corso si disegna (viva), i seguenti non si vedono. Un passo può ricolorare alcune regioni: la carta torna ai colori della tappa a regia finita. */
 var passiOra=null, passoOra=null, luoghiRegia=null, statiTappa={}, ricolorata=false;
+/* 23 dicembre 2026 (l'utente: «Il resto dopo è un po' confusionario»): durante la regia, del passato resta solo il passo appena prima, e solo se una marcia di adesso riparte da dove finiva una delle sue */
+function passoContinua(i){ var A=passiOra&&passiOra[i-1], B=passiOra&&passiOra[i]; if(!A||!B) return false; function vie(q){ return q.sc.filter(function(e){ return e[0]==='marcia'||e[0]==='mare'; }).map(function(e){ return e[2]; }); }
+  return vie(A).some(function(a){ return vie(B).some(function(b){ return a[a.length-1]===b[0]; }); }); }
 function classiPassi(i){
-  var gs=stratoScena.querySelectorAll('.passo'); for(var j=0;j<gs.length;j++){ var p=+gs[j].getAttribute('data-p'); gs[j].setAttribute('class','passo'+(i==null?'':p<i?' prima':p===i?' viva':'')); }
+  var gs=stratoScena.querySelectorAll('.passo'), tutti=passoOra==null, seguita=!tutti&&passoContinua(i);
+  for(var j=0;j<gs.length;j++){ var p=+gs[j].getAttribute('data-p'); gs[j].setAttribute('class','passo'+(i==null?'':p===i?' viva':p<i&&(tutti||(p===i-1&&seguita))?' prima':'')); }
 }
 var statoDisegnato={};      // per le tele: stato e, per i regni, colore
 function coloraRegioni(stati){
@@ -707,6 +739,7 @@ function statiPasso(i){ var q=passiOra&&passiOra[i], o={}, k; for(k in statiTapp
 /* la barra dei passi, sotto la carta (a tutto schermo in alto a destra, sopra la carta): un bottone per passo (l'anno) e uno per ricominciare. Toccato, un passo fa ripartire la regia da lì */
 var barraPassi=document.createElement('div'); barraPassi.className='m-passi'; barraPassi.hidden=true; barraPassi.setAttribute('role','group'); barraPassi.setAttribute('aria-label','La scena passo per passo'); ospite.parentNode.insertBefore(barraPassi,rigaLuoghi);      // sotto la carta, sopra la riga dei luoghi: sulla carta coprirebbe l'anno
 function faiBarra(){
+  faiSotto();
   barraPassi.textContent=''; barraPassi.hidden=!passiOra; if(!passiOra) return;
   var et=document.createElement('b'); et.textContent='Passo per passo'; barraPassi.appendChild(et);
   var b0=document.createElement('button'); b0.type='button'; b0.className='m-passo-via'; b0.textContent='▶'; b0.title='Rivedi la scena dall\'inizio'; b0.setAttribute('aria-label','Rivedi la scena dall\'inizio'); barraPassi.appendChild(b0);
@@ -714,7 +747,14 @@ function faiBarra(){
   passiOra.forEach(function(q,i){ var b=document.createElement('button'); b.type='button'; b.className='m-passo'; b.textContent=q.b||q.a; b.setAttribute('aria-label','Passo '+(i+1)+', '+q.a+': '+q.t); b.title=q.t; barraPassi.appendChild(b);
     b.addEventListener('click',function(){ suPasso(i); }); });
 }
-function segnaPasso(i){ var bs=barraPassi.querySelectorAll('.m-passo'); for(var j=0;j<bs.length;j++){ if(j===i) bs[j].setAttribute('aria-current','step'); else bs[j].removeAttribute('aria-current'); bs[j].classList.toggle('fatto',j<i); }
+/* SUL TELEFONO la didascalia sta SOTTO la carta, mai sopra (23 dicembre 2026, l'utente: «Qui la scritta copre praticamente tutto ciò che avviene in Britannia»): fra la riga dei passi e le legende, nello stesso posto
+   della riga dei luoghi. I testi di tutti i passi stanno uno sull'altro nella stessa casella, alta quanto il più lungo: cambiando passo la pagina non salta. A tutto schermo resta sulla carta, che le fa posto (staDentro) */
+var testiSotto=document.createElement('div'), didSotto=document.createElement('div'); testiSotto.className='m-testi'; didSotto.className='m-did-sotto'; didSotto.setAttribute('aria-hidden','true');
+rigaLuoghi.parentNode.insertBefore(testiSotto,rigaLuoghi); testiSotto.appendChild(rigaLuoghi); testiSotto.appendChild(didSotto);
+function sottoCarta(){ return !grandeSi && window.innerWidth<=700; }
+function faiSotto(){ didSotto.textContent=''; testiSotto.classList.remove('con-passo'); testiSotto.classList.toggle('a-passi',!!passiOra); (passiOra||[]).forEach(function(q){ var p=document.createElement('p'), b=document.createElement('b'); b.textContent=q.a; p.appendChild(b); p.appendChild(document.createTextNode(' '+q.t)); didSotto.appendChild(p); }); }
+function segnaPasso(i){ var ps=didSotto.children, js; for(js=0;js<ps.length;js++) ps[js].classList.toggle('viva',js===i); testiSotto.classList.toggle('con-passo',i>=0&&!!ps[i]);
+  var bs=barraPassi.querySelectorAll('.m-passo'); for(var j=0;j<bs.length;j++){ if(j===i) bs[j].setAttribute('aria-current','step'); else bs[j].removeAttribute('aria-current'); bs[j].classList.toggle('fatto',j<i); }
   if(bs[i] && barraPassi.scrollWidth>barraPassi.clientWidth) barraPassi.scrollLeft=bs[i].offsetLeft-barraPassi.clientWidth/2+bs[i].offsetWidth/2; }      // a tutto schermo la barra scorre: il passo acceso resta in vista
 function suPasso(i,daCapo){
   /* ▶ (daCapo) riparte sempre dalla carta d'insieme (23 novembre 2026, l'utente: «non dovrebbe ripartire ogni volta dalla mappa generale»): la carta torna intera, ci resta un secondo,
@@ -801,17 +841,25 @@ function lievePasso(n,A,B,k,tB){      // un fotogramma della regia con ?carta=li
   lieveMostra([0,1,2,3].map(function(j){ return A[j]+(B[j]-A[j])*k; }));
 }
 function riquadroLuoghi(l,massimo,minimo){      // minimo: di quante volte al più si avvicina; con minimo (i passi) anche i margini sono più stretti
-  var xs=[], ys=[]; l.forEach(function(q){ var p=(G.luoghi||{})[q[0]]||G.citta[q[0]]; if(p){ xs.push(Math.max(8,Math.min(G.w-8,p.x))); ys.push(Math.max(8,Math.min(G.h-8,p.y))); } });
+  var xs=[], ys=[]; l.forEach(function(q){ var p=puntoDi(q[0]); if(p){ xs.push(Math.max(8,Math.min(G.w-8,p[0]))); ys.push(Math.max(8,Math.min(G.h-8,p[1]))); } });
   if(!xs.length) return null;
   var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys), rap=BASE[3]/BASE[2];
-  var mx=minimo?160:230, my=minimo?130:170, w=Math.max(BASE[2]/(minimo||2.5),x1-x0+mx), h=w*rap; if(h<y1-y0+my){ h=y1-y0+my; w=h/rap; }
+  var mx=minimo?Math.min(130,56+.7*(x1-x0)):230, my=minimo?Math.min(104,40+.7*(y1-y0)):170,      // nei passi una scena piccola si guarda più da vicino (23 dicembre 2026: Tagina, Adrianopoli, i Campi Catalaunici)
+      w=Math.max(BASE[2]/(minimo||2.5),x1-x0+mx), h=w*rap; if(h<y1-y0+my){ h=y1-y0+my; w=h/rap; }
   if(w>BASE[2]*(massimo||.8)) return null;
   return [Math.max(0,Math.min(G.w-w,(x0+x1)/2-w/2)), Math.max(0,Math.min(G.h-h,(y0+y1)/2-h/2)), w, h];
 }
+function estremiDi(l){ var o=[1e9,1e9,-1e9,-1e9]; l.forEach(function(q){ var p=puntoDi(q[0]); if(!p) return; var x=Math.max(8,Math.min(G.w-8,p[0])), y=Math.max(8,Math.min(G.h-8,p[1])); o=[Math.min(o[0],x),Math.min(o[1],y),Math.max(o[2],x),Math.max(o[3],y)]; }); return o[0]<1e9?o:null; }
+/* la didascalia copre una parte c dell'altezza della carta: l'inquadratura si allarga finché la scena, col posto per nomi e segni, sta tutta nella parte libera; [riquadro, didascalia in alto?] */
+function staDentro(f,c){
+  var a=f.a, q=f.q, m=30*scalaDi(a), w=a[2], h=a[3], r=w/h, serve=q[3]-q[1]+2*m, lim=function(y){ return Math.max(0,Math.min(G.h-h,y)); }, cx=a[0]+w/2, mezzo=(q[1]+q[3])/2;
+  if(serve>h*(1-c)){ h=Math.min(G.h,serve/(1-c)); w=h*r; if(w>G.w){ w=G.w; h=w/r; } }
+  var y1=lim(mezzo-h*(1-c)/2), y2=lim(mezzo-h*(1+c)/2), c1=Math.max(0,q[3]+m-(y1+h*(1-c)))+Math.max(0,y1-q[1]+m), c2=Math.max(0,y2+h*c-q[1]+m)+Math.max(0,q[3]+m-(y2+h)), alto=c2<c1-.5;
+  return [[Math.max(0,Math.min(G.w-w,cx-w/2)),alto?y2:y1,w,h],alto];
+}
 function testoDi(a){ var w=rettoSvg().width; return w>0?11.5/11*a[2]/w:0; }      // 11,5 pixel sullo schermo con quell'inquadratura
 function scalaDi(a){ return Math.min(1,Math.pow(a[2]/BASE[2],.35)); }
-function fondoDi(l){ var y=-1e9; l.forEach(function(q){ var p=puntoDi(q[0]); if(p) y=Math.max(y,Math.min(G.h-8,p[1])); }); return y; }      // il punto più basso della scena
-function capiDi(sc){ var capi=[]; sc.forEach(function(e){ if(e[0]==='marcia'||e[0]==='mare') e[2].forEach(function(q){ capi.push([q]); }); else capi.push([e[1]]); }); return capi; }
+function capiDi(sc){ var capi=[]; sc.forEach(function(e){ if(e[0]==='marcia'||e[0]==='mare') e[2].forEach(function(q){ capi.push([q]); }); else if(e[0]==='sacco') e[2].forEach(function(q){ capi.push([q]); }); else capi.push([e[1]]); }); return capi; }
 /* a tutto schermo il riquadro della carta ha un altro rapporto: la finestra della regia lo prende, restando dentro il disegno */
 function suSchermo(a){
   if(!grandeSi) return a; var rc=rettoSvg(), q=rc.width/(rc.height||1); if(!(q>0)) return a;
@@ -833,12 +881,12 @@ function avviaRegia(l,sc,da,forza){
   if(grandeSi && (!forza && !vista.libera || Object.keys(dita).length)){ if(!forza && ((l&&l.length)||passiOra)) bVia.hidden=false; return; }      // 15 dicembre 2026: chi guarda ha mosso la carta, la regia non parte da sola: il bottone «▶ Guarda la scena» la fa partire, e alla fine la carta torna dove lui l'aveva lasciata
   if(gst.u||gst.dito||gst.ruota) gestoAzzera();      // un gesto ancora aperto si chiude: la regia parte dal viewBox vero della vista
   var passi=passiOra, foto=[], i, a;
-  if(passi){ for(i=da||0;i<passi.length;i++){ var cp=capiDi(passi[i].sc).concat((passi[i].vista||[]).map(function(k){ return [k]; })); foto.push({a:riquadroLuoghi(cp,.92,3.4)||BASE.slice(),i:i,y1:fondoDi(cp)}); } }      // vista: luoghi da tenere nell'inquadratura anche senza segni (un passo che racconta soltanto)      // un passo può stare stretto: la carta si avvicina fino a 3,4 volte
+  if(passi){ for(i=da||0;i<passi.length;i++){ var cp=capiDi(passi[i].sc).concat((passi[i].vista||[]).map(function(k){ return [k]; })); foto.push({a:riquadroLuoghi(cp,.92,6.5)||BASE.slice(),i:i,q:estremiDi(cp)}); } }      // vista: luoghi da tenere nell'inquadratura anche senza segni (un passo che racconta soltanto)      // un passo può stare stretto: la carta si avvicina fino a 3,4 volte
   else {
     if(!l || !l.length) return;
     a=null; if(sc && sc.length) a=riquadroLuoghi(capiDi(sc),.92);      // con una scena, lo zoom tiene dentro marce e rotte
     if(!a) a=riquadroLuoghi(l); if(!a){ l=l.slice(0,1); a=riquadroLuoghi(l); }      // luoghi troppo lontani fra loro: la carta si avvicina al primo, quello del titolo
-    if(!a) return; foto.push({a:a,l:l,y1:fondoDi(sc&&sc.length?capiDi(sc):l)});
+    if(!a) return; foto.push({a:a,l:l,q:estremiDi(sc&&sc.length?capiDi(sc):l)});
   }
   if(!foto.length) return;
   bordo=[8,G.w-8,8,G.h-8]; scalaScena=scalaDi(foto[0].a); testoMin=testoDi(foto[0].a);      // ogni inquadratura ha la sua misura della scena: un passo largo (la guerra persiana) non si disegna minuscolo
@@ -851,10 +899,10 @@ function avviaRegia(l,sc,da,forza){
     var f=foto[n]; r.n=n; scriviDidascalia(f); didascalia.classList.add('viva'); document.body.classList.add('carta-in-regia');      // a tutto schermo, sulla carta larga, la riga dei luoghi in alto si nasconde
     /* la didascalia copre il fondo della carta: l'inquadratura scende di metà della sua altezza, così la scena sta nella parte libera (al più 55 unità: il margine del riquadro è di 65 unità per lato nei passi, 85 altrove) */
     var sotto=grandeSi&&window.innerWidth<=640?comandi.offsetHeight+8:0;      // in piedi, a tutto schermo, la didascalia in alto scende sotto i comandi (css/carta.css): la fascia coperta è più alta
-    var hs=rettoSvg().height, c=hs>0?Math.min(.45,(didascalia.offsetHeight+12+sotto)/hs):0; var sp=Math.min(55,c*f.a[3]/2), y0=Math.max(0,Math.min(G.h-f.a[3],f.a[1]+sp)), alto=c>0 && f.y1>y0+f.a[3]*(1-c)-30;      // anche così la scena finirebbe sotto la didascalia (la costa d'Africa), o ci starebbe a meno di 30 unità, che servono al nome sotto la freccia: la didascalia va in alto
-    didascalia.classList.toggle('in-alto',alto); if(c>0) f.a=[f.a[0],alto?Math.max(0,Math.min(G.h-f.a[3],f.a[1]-sp)):y0,f.a[2],f.a[3]];
+    var hs=rettoSvg().height, c=hs>0&&!sottoCarta()?Math.min(.62,(didascalia.offsetHeight+12+sotto)/hs):0, sd=c>0&&f.q?staDentro(f,c):[f.a,false], alto=sd[1];      // anche così la scena finirebbe sotto la didascalia (la costa d'Africa), o ci starebbe a meno di 30 unità, che servono al nome sotto la freccia: la didascalia va in alto
+    didascalia.classList.toggle('in-alto',alto); f.a=sd[0];
     var sn=scalaDi(f.a), tm=testoDi(f.a); if(Math.abs(sn-scalaScena)>.02 || Math.abs(tm-testoMin)>.02){ scalaScena=sn; testoMin=tm; if(annoVisto!=null) mostraPopoli(annoVisto); svg.getBoundingClientRect(); }      // ridisegnata col passo di prima: il nuovo poi si traccia
-    if(f.i!=null){ segnalaPasso(f.i); svg.classList.add('in-passi'); passoOra=f.i; classiPassi(f.i); segnaPasso(f.i); coloraRegioni(statiPasso(f.i)); ricolorata=true; }
+    if(f.i!=null){ segnalaPasso(f.i); svg.classList.add('in-passi'); passoOra=f.i; classiPassi(f.i); segnaPasso(f.i); coloraRegioni(statiPasso(f.i)); ricolorata=true; nomiDelPasso(); }
     sistemaSegni(ultimiTesti,ultimiFissi);      // con il passo nuovo acceso
   }
   function passo(ora){
@@ -982,6 +1030,9 @@ function ingrandimento(){
   return Math.round(k*20)/20;
 }
 var rzOra=1;
+var fissiTutti=[];
+/* cambiato il passo senza cambiare inquadratura, i nomi di città e regioni si scansano dai segni di adesso */
+function nomiDelPasso(){ var f=fissiTutti.filter(function(r){ return r.p==null||r.p===passoOra; }), m=f.slice(); piazzaCitta(ingrandimento(),f,m); piazzaNomi(m); ultimiFissi=f; }
 function mostraPopoli(anno){
   var visti={}, id, i, k=ingrandimento();
   if(k!==ingr){ ingr=k; svg.style.setProperty('--pf',(11.5*k).toFixed(1)+'px'); for(id in popoli) popoli[id].punto.setAttribute('transform','scale('+(k*rzOra).toFixed(3)+')'); }
@@ -1010,6 +1061,7 @@ function mostraPopoli(anno){
     if(o) posti.push(rettoPop(v,o,W,H));
     qui[id]={v:v,W:W,o:o};
   }
+  fissiTutti=fissi; if(passoOra!=null) fissi=fissi.filter(function(r){ return r.p==null||r.p===passoOra; });      // durante un passo i nomi si scansano solo dai suoi segni, non da quelli nascosti degli altri
   var fp=fissi.concat(posti), messi=fp.slice(), punti=Object.keys(qui).map(function(j){ return [qui[j].v[1],qui[j].v[2],13*k,13*k]; }); piazzaCitta(k,fp.concat(punti),messi); piazzaNomi(messi);
   disegnaLuoghi(k,H,messi,pos);
   for(id in qui){
@@ -1257,7 +1309,7 @@ function grande(si){
   document.body.classList.toggle('impero-grande',si); if(!si) document.body.classList.remove('impero-largo'); invitoGrande();      // queste due istruzioni erano finite per sbaglio dentro il commento della riga sopra
   bGrande.textContent=si?'✕':'⤢'; bGrande.setAttribute('aria-pressed',si?'true':'false'); bGrande.title=si?'Chiudi':'Tutto schermo'; bGrande.setAttribute('aria-label',si?'Esci dallo schermo intero':'Carta a tutto schermo');
   dita={}; presa=null; vista.libera=si; setTimeout(segnaFuori,120);      // il bottone «Continua a…»: via a tutto schermo, di nuovo all'uscita (con le misure nuove)
-  if(si) ospite.appendChild(barraPassi); else ospite.parentNode.insertBefore(barraPassi,rigaLuoghi);      // a tutto schermo la barra dei passi sta sulla carta, in basso al centro
+  if(si) ospite.appendChild(barraPassi); else ospite.parentNode.insertBefore(barraPassi,testiSotto);      // a tutto schermo la barra dei passi sta sulla carta, in basso al centro
   if(si){ vista.k=1; vista.cx=500; vista.cy=314; adatta(); if(vista.alto){ vista.k=Math.max(1,BASE[2]*vista.alto/(G.h*vista.aw)); vista.cx=470; vista.cy=330; applicaVista(); } }      // in verticale si parte con la carta che riempie il riquadro, sull'Italia: il bottone − la mostra intera
   else { vista.alto=0; ospite.style.width=ospite.style.height=''; applicaVista();
     /* Su un iPhone, appena usciti dallo schermo intero, la carta è rimasta ingrandita e più alta del riquadro (cattura dell'utente, 22 novembre 2026). In Chrome non si riproduce

@@ -1825,6 +1825,7 @@ function porticoFacciata(B,x0,a){
   B.colonne(xc,z0,xc,z1,a.n,hc,r,yp,P.marmo); if(a.coppia) B.colonne(xc-r*3.2,z0,xc-r*3.2,z1,a.n,hc,r,yp,P.marmo);      // le colonne, a coppie
   B.scatola(.2,ht,w-.24,xc-(a.coppia?r*1.6:0),yp+hc,0,P.marmo).scatola(.06,yf-yp-hc-ht,w-.24,xc+.05,yp+hc+ht,0,P.mattone);      // l'architrave e la fascia sopra
   quadSu(B,[x0,h,-zw],[x0,h,zw],[x0+d+.04,yf,zw],[x0+d+.04,yf,-zw],P.coppi);                                  // il tetto a una falda, appoggiato alla facciata
+  B.quad([x0,h-.02,-zw+.12],[x0+d,yf-.02,-zw+.12],[x0+d,yf-.02,zw-.12],[x0,h-.02,zw-.12],P.legnoNudo).scatola(.03,h-.03-hc,w-.24,x0-.035,hc,0,P.mattone);      // 23 dicembre 2026: il sotto del tetto e il muro a cui si appoggia: dove la facciata delle navate laterali scende con la falda, dal portico si vedeva il cielo
   if(a.sagrato) B.scatola(a.sagrato[0],.1,a.sagrato[1],x0+d+a.sagrato[0]/2,0,0,P.selce);                    // il sagrato lastricato (schema), alto quanto il pavimento del portico e il cortile dei vecchi atri (sotto, il suolo usciva a chiazze)
 }
 /* Il quadriportico davanti alla facciata (atrio): da x0 (la facciata) verso +x, profondo d, largo w; i portici sui quattro lati, profondi m, colonne alte hc;
@@ -6559,7 +6560,7 @@ var M=[
     [-.98,-.33,.33,.98].forEach(function(x){ var g=gs(x,RZ); B.scatola(.18,.66,.18,x,g-.3,RZ,P.travertino).scatola(.2,.03,.2,x,g+.36,RZ,P.travertino); });      // i quattro pilastri di travertino
     [-1,1].forEach(function(s){ var g=gs(s*.655,RZ); for(var k=0;k<6;k++) B.scatola(.012,.2,.012,s*(.41+k*.098),g,RZ,P.bronzo); B.scatola(.56,.015,.015,s*.655,g+.19,RZ,P.bronzo); });      // le grate di bronzo nei due varchi laterali
     for(var st=0;st<20;st+=5) uomo(B,3.05*Math.cos(st*PI/10),3.22,3.05*Math.sin(st*PI/10),2.2,P.marmo);            // le poche statue sull'orlo che restano dopo il 537: le altre stanno in 'adrianostatue'
-    for(var k=0;k<14;k++){ var hk=semePal(k*2.3+.7,1.9), rr=2.5+.2*(k%3-1); B.cilindro(.03,.3,rr*Math.cos(k*.449),3.42,rr*Math.sin(k*.449),P.tronco,null,5).cono(.15+.05*hk,1.0+.5*hk,rr*Math.cos(k*.449),3.62,rr*Math.sin(k*.449),P.chioma,7); }      // cipressi stretti e di altezza diversa, con il piede (prima coni uguali)
+    /* i cipressi del tumulo dal 23 dicembre 2026 sono gli alberi della città, come quelli del Mausoleo di Augusto (in fondo al file): prima erano coni lisci */
  }},
  /* Le statue del mausoleo, che nel 537 spariscono. Procopio (Guerre V 22, 13-14 e 22, nella traduzione di Dewing, riletto il 22 novembre 2026): la tomba è di marmo pario e in alto
     ci sono statue dello stesso marmo, «representing men and horses»; gli assediati fanno a pezzi la maggior parte delle statue, che erano molto grandi, e ne gettano le pietre sui Goti.
@@ -6934,23 +6935,47 @@ var M=[
       porte:[[0,.3,.55],[.62,.2,.42],[-.62,.2,.42]],ff:[[0,1.55,.22,.4],[.42,1.55,.22,.4],[-.42,1.55,.22,.4],[.84,1.55,.22,.4],[-.84,1.55,.22,.4]],
       col:{h:.97,r:.052,ht:.15,n:3,q:1.1,c:P.marmo},
       portico:{d:1.1,w:3.17,n:4,hc:.73,r:.045,coppia:true,h:1.3,sagrato:[3.58,4.26]}}); }); }},      // giro «Basiliche ter» (7 dicembre 2026): al posto del quadriportico (solo il nome «quadriportica» nella vita di Leone III; Krautheimer III: «very little evidence») il portico semplice della tav. II di De Angelis (1621), 26 x 9 m coi muri, quattro sostegni a coppie di colonne; altezze schema; il sagrato lastricato tiene il posto dell'atrio (schema)      // la seconda zona: uno spiazzo libero davanti all'atrio (25 novembre 2026: prima c'era una casa davanti all'ingresso)
- {id:'stefano', nome:'Santo Stefano Rotondo', x:94.5,z:88, ry:0, zone:[[0,0,5.5]], fa:function(B){
-    /* tre cerchi: tamburo (22 m di diametro e 22 di altezza), ambulacro (42 m), anello esterno (66 m). Nell'anello esterno quattro bracci più alti disegnano una croce:
-       stanno sulle diagonali (quello di nord-est sopravvive, è la cappella dei Santi Primo e Feliciano); fra un braccio e l'altro, un corridoio basso lungo il muro e un cortile. */
-    var e3=RM.ellisse(3.29,3.29,36), e3t=RM.ellisse(3.34,3.34,36), e2=RM.ellisse(2.78,2.78,36), k, a;
-    B.striscia(e3,0,e3,.75,P.mattone).striscia(e2,.98,e3t,.75,P.coppi).striscia(e2,.98,e2,0,P.mattone);      // 14 dicembre 2026: il tetto dall'anello interno all'esterno, faccia in su
-    B.cilindro(2.1,1.2,0,0,0,P.mattone,null,32).cono(2.18,.45,0,1.2,0,P.coppi,32);
-    for(k=0;k<4;k++){ a=PI/4+k*PI/2; B.scatola(1.35,1.25,1.1,2.66*Math.cos(a),0,2.66*Math.sin(a),P.mattone,-a).falde(1.4,.35,1.2,2.66*Math.cos(a),1.25,2.66*Math.sin(a),P.coppi,-a,P.mattone); }
+ {id:'stefano', nome:'Santo Stefano Rotondo', x:94.5,z:88, ry:0, zone:[[0,0,5.5]], fa:function(B,f){
+    /* RIFATTA il 23 dicembre 2026 su Krautheimer, «Santo Stefano Rotondo: Conjectures» (RömJb 29, 1994, pp. 1-18, portato dall'utente e LETTO; figg. 1 e 2 GUARDATE: ricostruzione di A. Coccia, pianta di
+       C. Ceschi con la scala). Tamburo di 22 m con ventidue finestre ad arco; ambulacro di 42; muro esterno di oltre 64. Sulle diagonali quattro bracci più alti, a spicchio, larghi da 15 a 22 m e aperti
+       di 20 gradi per parte (misurati da noi sulla pianta: prima erano scatole larghe 11 m): «a pair of oculi flanking a cross-shaped window in the front», «three rectangular windows in each of the side
+       walls» (p. 3). Fra i bracci un corridoio coperto lungo il muro, con due porte per tratto a 30 gradi dall'asse dei bracci (pianta), e un cortile aperto verso l'ambulacro con sei arcate.
+       FORMA 1, dal 530: a lavori finiti i cortili sono coperti da volte, le finestre dei fianchi murate, sei porte su otto chiuse; restano le due ai lati del braccio di nord-est (p. 15).
+       Altezze dei muri esterni, tetti, misure di porte e finestre: SCHEMA (le finestre in proporzione sul disegno della fig. 1). Krautheimer dice che i corridoi POTREBBERO essere rimasti scoperti: qui no. */
+    var pc=!RM.telDef&&!RM.piccolo, RE=3.29, RI=2.1, RC=2.78, AL=PI/9, HB=1.3, HR=1.66, MS=mattoneScuro(), k, a, q;
+    function P2(r,b){ return [r*Math.cos(b),r*Math.sin(b)]; }
+    function arco(r,b0,b1,n){ var L=[], t; for(t=0;t<=n;t++) L.push(P2(r,b0+(b1-b0)*t/n)); return L; }
+    function P3(r,y,b){ return [r*Math.cos(b),y,r*Math.sin(b)]; }
+    function sulGiro(b,r,fa){ fa(r*Math.cos(b),r*Math.sin(b),Math.sin(b),-Math.cos(b)); }      // un vano sul muro tondo, verso fuori
+    B.cilindro(RI,1.2,0,0,0,P.mattone,null,32).cono(2.18,.45,0,1.2,0,P.coppi,32);
+    for(k=0;k<4;k++){ a=PI/4+k*PI/2; var b0=a+AL, b1=a+PI/2-AL, n1=pc?10:5, n2=pc?8:4, g=[a-AL,a+AL];
+      /* il tratto fra due bracci: muro esterno, corridoio, cortile (coperto dal 530) */
+      var eM=arco(RE,b0,b1,n1), eT=arco(3.34,b0,b1,n1), eC=arco(RC,b0,b1,n1);
+      B.striscia(eM,0,eM,.75,P.mattone,false).striscia(eC,.98,eT,.75,P.coppi,false).striscia(eC,.98,eC,0,P.mattone,false).striscia(eT,.728,eT,.75,P.coppi,false).striscia(eT,.728,eM,.728,P.legnoNudo,false);
+      if(f>=1) B.striscia(arco(RI-.02,b0,b1,n1),1.165,eC,.98,P.coppi,false);
+      /* il braccio: fronte curva, due fianchi, tetto a padiglione verso fuori e a due falde verso l'ambulacro */
+      var W=arco(RE,g[0],g[1],n2).concat([P2(RI-.02,g[1])]), E=arco(RE+.05,g[0]-.013,g[1]+.013,n2).concat([P2(RI-.02,g[1]+.02)]), i, Z=[P2(RI-.02,g[0])], ZE=[P2(RI-.02,g[0]-.02)];
+      W=Z.concat(W); E=ZE.concat(E); B.striscia(W,0,W,HB,P.mattone,false).striscia(E,HB-.018,E,HB+.012,P.coppi,false).striscia(E,HB-.018,W,HB-.018,P.legnoNudo,false);
+      var ro=P3(2.72,HR,a), ri=P3(RI-.02,HR,a), y=HB+.012;
+      for(i=1;i<=n2;i++) B.tri(ro,[E[i+1][0],y,E[i+1][1]],[E[i][0],y,E[i][1]],P.coppi);
+      B.quad(ro,ri,[E[n2+2][0],y,E[n2+2][1]],[E[n2+1][0],y,E[n2+1][1]],P.coppi).quad(ri,ro,[E[1][0],y,E[1][1]],[E[0][0],y,E[0][1]],P.coppi);
+      B.striscia([W[n2+2],W[0]],1.1,[W[n2+2],W[0]],HB,P.mattone,false).tri([W[n2+2][0],HB,W[n2+2][1]],[W[0][0],HB,W[0][1]],ri,P.mattone);
+      /* la croce fra due occhi tondi nella fronte */
+      B.mostra=pc?{s:.022,c:MS}:null; B.infisso='finestra';
+      [-1,1].forEach(function(s){ sulGiro(a+s*.155,RE+.004,function(x,z,ux,uz){ B.occhio(x,.89,z,ux,uz,.092); }); });
+      B.mostra=null; sulGiro(a,RE+.004,function(x,z,ux,uz){ B.vano(x,.74,z,ux,uz,.1,.32,true).vano(x-ux*.1,.86,z-uz*.1,ux,uz,.1,.1,true).vano(x+ux*.1,.86,z+uz*.1,ux,uz,.1,.1,true); });
+      /* tre finestre rettangolari per fianco, sopra il tetto del corridoio: murate dal 530 */
+      [-1,1].forEach(function(s){ var b=a+s*AL, nx=-Math.sin(b)*s, nz=Math.cos(b)*s, ux=nz, uz=-nx; [2.36,2.64,2.92].forEach(function(r){ var x=r*Math.cos(b)+nx*.004, z=r*Math.sin(b)+nz*.004;
+          if(f>=1){ if(pc) B.quad([x-ux*.055,1.06,z-uz*.055],[x+ux*.055,1.06,z+uz*.055],[x+ux*.055,1.22,z+uz*.055],[x-ux*.055,1.22,z-uz*.055],MS); } else B.vano(x,1.06,z,ux,uz,.11,.16,true); });
+      /* le porte: due per tratto; dal 530 solo quelle ai lati del braccio di nord-est (k=3) */
+        sulGiro(a+s*PI/6,RE+.005,function(x,z,ux,uz){ if(f<1||k===3){ B.infisso='porta'; B.mostra=pc?{s:.03,c:MS}:null; B.vano(x,0,z,ux,uz,.26,.42); B.mostra=null; B.infisso='finestra'; }
+          else if(pc) B.quad([x-ux*.13,0,z-uz*.13],[x+ux*.13,0,z+uz*.13],[x+ux*.13,.42,z+uz*.13],[x-ux*.13,.42,z-uz*.13],MS); }); });
+      B.infisso='no'; if(!(f>=1)) for(q=0;q<6;q++) sulGiro(b0+(b1-b0)*(q+.5)/6,RI+.006,function(x,z,ux,uz){ B.vano(x,0,z,ux,uz,.17,.62); });      // le sei arcate dell'ambulacro verso il cortile (p. 3)
+      B.infisso=null; }
     B.cilindro(1.125,2.2,0,0,0,P.mattone,null,22).cono(1.2,.5,0,2.2,0,P.coppi,22);
-    /* 23 dicembre 2026: le ventidue finestre del tamburo sono vani ad arco nel muro (prima blocchi scuri che sporgevano); quattordici furono murate solo sotto Innocenzo II, quindi qui sono tutte aperte
-       (en.wikipedia e it.wikipedia, voci della chiesa, lette oggi). Ai corridoi esterni si entrava «mediante otto piccole porte» (it.wikipedia): due per ogni tratto fra i bracci. Posto lungo il
-       tratto, misure, forma dell'arco, cornici e zoccolo: SCHEMA. */
-    B.mostra=RM.telDef?null:{s:.026,c:mattoneScuro()};
-    for(k=0;k<22;k++){ a=k*PI/11; B.vano(1.119*Math.cos(a),1.7,1.119*Math.sin(a),Math.sin(a),-Math.cos(a),.14,.34); }
-    for(k=0;k<4;k++) [-1,1].forEach(function(q){ var b=k*PI/2+q*25*PI/180; B.vano(3.284*Math.cos(b),0,3.284*Math.sin(b),Math.sin(b),-Math.cos(b),.17,.31); });
-    B.mostra=null;
-    if(!RM.telDef&&!RM.piccolo){ var nfS=B.tip.length, c1=RM.ellisse(1.165,1.165,22), c2=RM.ellisse(1.125,1.125,22);
-      B.striscia(c1,2.12,c1,2.2,P.travertino).striscia(c2,2.12,c1,2.12,P.travertino).striscia(c1,1.5,c1,1.545,mattoneScuro()).striscia(c2,1.545,c1,1.545,mattoneScuro());
+    B.mostra=pc?{s:.026,c:MS}:null; for(k=0;k<22;k++) sulGiro(k*PI/11,1.119,function(x,z,ux,uz){ B.vano(x,1.7,z,ux,uz,.14,.34); }); B.mostra=null;      // «twenty-two round-arched windows» (p. 4)
+    if(pc){ var nfS=B.tip.length, c1=RM.ellisse(1.165,1.165,22), c2=RM.ellisse(1.125,1.125,22);
+      B.striscia(c1,2.12,c1,2.2,P.travertino).striscia(c2,2.12,c1,2.12,P.travertino).striscia(c1,1.5,c1,1.545,MS).striscia(c2,1.545,c1,1.545,MS);
       B.segnaFini(nfS); }
  }},
  {id:'cosma', nome:'Santi Cosma e Damiano', x:16.5,z:4, ry:-.35, come:'fori', fa:function(B){
@@ -9791,6 +9816,7 @@ fasiPerAnno('horreaseiana',[[268,1],[700,2]],true);      // 22 dicembre 2026 (Ri
 fasiPerAnno('hortidomitiaecavour',[[150,1]]);      // 22 dicembre 2026 (Ricerca 11): dalla metà del II secolo il muro con esedra
 fasiPerAnno('giove',[[455,1]]);      // 22 dicembre 2026 (Ricerca 10): dal 455 metà del tetto dorato senza oro (Genserico, Procopio)
 fasiPerAnno('castraperegrina',[[480,1],[700,2]],true);      // 22 dicembre 2026 (Ricerca 12): dopo Santo Stefano Rotondo i muri a monconi, poi le creste
+fasiPerAnno('stefano',[[530,1]],true);      // Santo Stefano Rotondo a lavori finiti (Krautheimer 1994, p. 15: «terminated by 530»)
 fasiPerAnno('arapacis',[[600,1]],true);      // l'Ara Pacis interrata dal 600 (araPacis, più sopra)
 fasiPerAnno('sole',[[600,1],[761,2]],true); fasiPerAnno('iseo',[[500,1]],true); fasiPerAnno('saepta',[[600,1]],true); fasiPerAnno('odeon',[[600,1]],true); fasiPerAnno('esquilino',[[600,1]],true); fasiPerAnno('sepolcroscipioni',[[600,1]],true);      // 22 dicembre 2026 (giro dei voti): i ruderi dell'800 (iseoInsieme, saeptaInsieme, auditorioDentro, scipioniFronte); gli anni sono scelte nostre, dette nelle schede
 /* Il Castrense dal 600 (10 dicembre 2026, Sessorio, punto 8 b; CAS_ROTTA, più sopra): la metà nord spogliata e più bassa. Anno scelto, come il palazzo «spogliato» (decisione 2:
@@ -10886,5 +10912,9 @@ RM.frame.push(function(){
    terrazza (1,35 sopra il piede). In coda alla lista k 7, perché gli alberi di prima restino come erano. Specie, numero, posto e misura: schema, detto in scheda; lasciati dal 500 crescono */
 (function(){ var o=M.filter(function(q){ return q.id==='augusto'; })[0], y0=o&&o.g?o.g.position.y:null; if(y0==null) return;
   for(var i=0;i<18;i++){ var a=i*.349+.06*Math.sin(i*2.3), r=3.45+.1*Math.sin(i*1.7); PIANTE_HORTI.push({k:7,x:-74+r*Math.cos(a),z:-151+r*Math.sin(a),sp:0,s:.5+.12*semePal(i*1.7,6.1),y:y0+1.245+.375*(4-r),cresce:500}); }
+})();
+/* I cipressi del Mausoleo di Adriano (23 dicembre 2026): gli stessi quattordici di prima, sul tumulo sopra il tamburo; specie, numero, posto e misura sono schema, detto in scheda */
+(function(){ var o=M.filter(function(q){ return q.id==='adriano'; })[0], y0=o&&o.g?o.g.position.y:null; if(y0==null) return; var c=Math.cos(o.ry||0), n=Math.sin(o.ry||0);
+  for(var i=0;i<14;i++){ var r=2.5+.2*(i%3-1), a=i*.449, X=r*Math.cos(a), Z=r*Math.sin(a); PIANTE_HORTI.push({k:7,x:o.x+X*c+Z*n,z:o.z-X*n+Z*c,sp:0,s:.5+.14*semePal(i*2.3+.7,1.9),y:y0+3.275+.375*(3-r),cresce:500}); }
 })();
 })();

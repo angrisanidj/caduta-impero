@@ -2454,3 +2454,10 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 @media (max-height:500px) and (orientation:landscape){.ig-tel .ig-frase{padding-right:12px}}
 .ig-m-schema.su-carta{paint-order:stroke;stroke:rgba(246,240,226,.92);stroke-width:3.2px;stroke-linejoin:round;fill:#4f4539}
 .ig-m-avverte.su-carta{fill:#4f4539}
+/* Fonti e avvertenze chiuse, col «+» (23 dicembre 2026) */
+.ig-fonte summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;color:var(--porpora);font-weight:700;-webkit-tap-highlight-color:transparent}
+.ig-fonte summary::-webkit-details-marker{display:none}
+.ig-fonte summary::after{content:'+';flex:none;width:26px;height:26px;border:1px solid var(--ig-riga);border-radius:50%;font:400 20px/24px var(--ui,sans-serif);text-align:center}
+.ig-fonte[open] summary::after{content:'\2212'}
+.ig-fonte summary:focus-visible{outline:2px solid var(--porpora);outline-offset:2px;border-radius:4px}
+.ig-fonte p{margin:2px 0 10px}

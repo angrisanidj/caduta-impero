@@ -403,7 +403,7 @@ function vai(i,subito){
   $('btnPrima').disabled=idx===0; $('btnDopo').disabled=idx===T.length-1;
   capi[0].disabled=idx===0; capi[1].disabled=idx===T.length-1;
   try{ if(!avvio || !location.hash || /^#(tappa-\d+|\d{3}(-[a-z]+)?)$/.test(location.hash)) history.replaceState(null,'','#'+chiaveTappa(t)); }catch(e){}      // all'apertura un'ancora d'altro tipo (#fonti, #licenze) resta: la apre il piede      // l'indirizzo dice l'anno della tappa (#552; un intermezzo: #476-citta), non il suo numero, che cambia quando se ne aggiunge una
-  ascolto.forEach(function(f){ f(idx,t); });
+  RM.inTappa=true; try{ ascolto.forEach(function(f){ f(idx,t); }); } finally { RM.inTappa=false; }      // inTappa: chi muove la camera dentro il cambio di tappa non sposta chi cammina a piedi (js/cammina.js)
   if(subito) applica();
 }
 var ultimaLista=-1e9;

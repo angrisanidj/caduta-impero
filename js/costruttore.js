@@ -193,6 +193,15 @@ C.prototype.colonne=function(x0,z0,x1,z1,quante,h,r,y,colore,leggere){      // l
   }
   this.lt=prima; return this;
 };
+/* un occhio tondo nel muro, chiuso come una finestra (23 dicembre 2026, Santo Stefano Rotondo): centro (cx,cy,cz), raggio r; (ux,uz) come nel vano */
+C.prototype.occhio=function(cx,cy,cz,ux,uz,r){
+  var N=(RM.piccolo||RM.telDef)?8:14, k, a0, a1, col=this.col, n0=col.length, S=[], p=function(s,q){ return [cx+ux*s,cy+q,cz+uz*s]; };
+  for(k=0;k<N;k++){ a0=2*Math.PI*k/N; a1=2*Math.PI*(k+1)/N; this.tri(p(0,0),p(r*Math.cos(a0),r*Math.sin(a0)),p(r*Math.cos(a1),r*Math.sin(a1)),P.ombra); S.push([0,0],[r*Math.cos(a0),r*Math.sin(a0)],[r*Math.cos(a1),r*Math.sin(a1)]); }
+  for(k=0;k<S.length;k++){ var j=n0+3*k; col[j]=P.ombra.r+VANO_DR*(S[k][0]+r)/(2*r); col[j+1]=P.ombra.g-VANO_G; col[j+2]=P.ombra.b+VANO_B0+VANO_DB*(S[k][1]+r)/(2*r); }
+  if(this.mostra&&!RM.telDef&&!RM.piccolo){ var nf=this.tip.length, b=r+this.mostra.s, c=this.mostra.c||P.mattone, nx=-uz*.004, nz=ux*.004, D=function(s,q){ return [cx+ux*s+nx,cy+q,cz+uz*s+nz]; };
+    for(k=0;k<N;k++){ a0=2*Math.PI*k/N; a1=2*Math.PI*(k+1)/N; this.quad(D(r*Math.cos(a0),r*Math.sin(a0)),D(b*Math.cos(a0),b*Math.sin(a0)),D(b*Math.cos(a1),b*Math.sin(a1)),D(r*Math.cos(a1),r*Math.sin(a1)),c); } this.segnaFini(nf); }
+  return this;
+};
 /* file di aperture scure su una parete dritta: leggono come arcate o finestre */
 C.prototype.aperture=function(x0,z0,x1,z1,quante,y,h,larga,quadra){
   var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), w=larga||L/quante*.55, nx=-dz/L, nz=dx/L, sv=this.sv||.075;      // B.sv (22 dicembre 2026): di quanto il vano sta davanti alla linea data; .075 è mezzo muro di portico, dove la linea è la faccia del muro basta .025 (prima le finestre delle basiliche stavano 75 cm fuori dal muro)
@@ -221,7 +230,7 @@ C.prototype.vano=function(cx,y,cz,ux,uz,w,h,quadra){
     if(!o.soloArco||!arco) this.quad(D(-b,0),D(-a,0),D(-a,hr),D(-b,hr),c).quad(D(a,0),D(b,0),D(b,hr),D(a,hr),c);
     if(arco) for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N; this.quad(D(a*Math.cos(a0),hr+a*Math.sin(a0)),D(b*Math.cos(a0),hr+b*Math.sin(a0)),D(b*Math.cos(a1),hr+b*Math.sin(a1)),D(a*Math.cos(a1),hr+a*Math.sin(a1)),c); }
     else this.quad(D(-b,h),D(b,h),D(b,h+s),D(-b,h+s),c);
-    if(o.q&&y>.05) this.scatola(2*b+.02,.022,.05,cx+nx*.004,y-.026,cz+nz*.004,o.q,Math.atan2(-uz,ux)); this.segnaFini(nf); }
+    if(o.q&&y>.05) this.scatola(2*b+.012,.014,.03,cx-nx*.004,y-.0185,cz-nz*.004,o.q,Math.atan2(-uz,ux)); this.segnaFini(nf); }
   return this;
 };
 /* lo stesso segno (posto nel vano e infisso, 'porta' o 'finestra') per i vani scritti a mano: le facce color P.ombra aggiunte a B.col dal punto n0 in poi diventano un vano solo (23 dicembre 2026) */
@@ -491,12 +500,12 @@ var CONCI_T=[PAV_T,
   'if(vTipo<0.477 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);'+PIE_A,
   '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);'+(RM.pietraPrima?'':' diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.02*dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.12*mtC);'),      // 21 dicembre 2026: i muri di mattoni un poco meno carichi (croma a schermo sotto 35, come nelle fotografie). Il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
   '  vec2 sC=mix(vec2(0.36,0.18)*CK*(1.0-0.51667*step(0.1,vTipo)-0.33333*step(0.025,vTipo)*step(vTipo,0.075)),vec2(0.03,0.0058),mtC);',      // 19 dicembre 2026 (giro della Curia): le facce col tipo 0,05 (lo stucco della Curia, B.lt=.05) hanno blocchi di 0,8 x 0,4 m: 30 per filare sulla fronte di 24,4 m (Giovanni Colonna, in Lanciani 1883 p. 20); l'altezza non è letta, resta la proporzione di 2 a 1; il concio o il mattone, in unità (10 m); 13 dicembre 2026 (vuoti, passo 5g): le facce col tipo 0,2 (B.lt=.2, oggi solo il lato sud del recinto dell'area Capitolina) hanno i conci a 0,4833 della misura: filari di 0,29 m e blocchi di 0,58 m coi conci di 1,2 x 0,6 (Mazzei 2019, scheda 65E); il tipo 0,2 vale 0 dappertutto (vTipo<0,5; Math.round in JS)
-  '  float fwC=mix(max(fwidth(qC.x),fwidth(qC.y)),fwidth(qC.y),mtC)*0.18/sC.y; float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.05,0.06,mtC),fwC))*KF;',
+  '  vec2 fwD=vec2(fwidth(qC.x),fwidth(qC.y))*0.18/sC.y; float fwC=mix(max(fwD.x,fwD.y),fwD.y,max(mtC,step(anC.y,0.7))); float vrC=max(mtC,1.0-smoothstep(0.024,0.1,fwD.x)); float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.03+0.02*vrC,0.06,mtC),fwC))*KF;',
   /* 22 dicembre 2026 (rassegna dei voti): i muri intonacati (P.intonaco: g/r 0,81, b/r 0,51 in luce lineare) erano disegnati a conci squadrati come la pietra. Un muro intonacato non ha giunti, salvo lo stucco a finti blocchi delle terme e della basilica di Massenzio (Platner e Ashby; B.finti, FINTI in js/monumenti.js, tipo 0,015): ora solo macchie larghe e una grana leggera (disegno nostro) */
   '  float inC=step(abs(rbC-0.8125),0.02)*step(abs(bbC-0.51),0.022)*step(vTipo,0.01)*step(anC.y,0.7); if(inC>0.5){ vicC=0.0; if(uPatQ>0.75){ float fwI=max(fwidth(qC.x),fwidth(qC.y)); diffuseColor.rgb*=1.0+0.13*(ptN(qC*vec2(2.3,3.1)+4.1)-0.5)*(1.0-smoothstep(0.06,0.16,fwI))+0.09*(ptN(qC*vec2(11.0,15.0)+9.3)-0.5)*(1.0-smoothstep(0.012,0.035,fwI))+0.07*(ptN(qC*vec2(70.0,64.0)+2.7)-0.5)*(1.0-smoothstep(0.002,0.006,fwI)); } }',      // pieno sopra i 15 pixel per filare, niente sotto i 3,6; i filari di mattoni (righe quasi orizzontali) contano solo il passo in verticale, pieni sopra i 6 pixel e spenti sotto i 3
   PIE_ON?'  if(mtC>0.5){ vec2 mvA=vec2(0.62,0.95); vec4 mrA=textureGrad(tPietra,uvT0*0.24*mvA+0.13,gxT*0.24*mvA,gyT*0.24*mvA); float mrP=0.4+0.6*min(1.0,uPatina*vPatI); diffuseColor.rgb*=1.0+mrP*(0.42*(mrA.b-0.5)+0.12*(mrA.r-0.5)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)))*vec3(1.1,1.0,0.86),0.55*mrP*smoothstep(0.52,0.66,mrA.g)); }':'',      // 22 dicembre 2026, notte: la muratura di mattoni a mezza distanza (60-300 m): fasce di filari di tono diverso, larghe da mezzo metro a tre metri, e rappezzi più grigi; prima un bruno liscio. Media invariata; resa
   '  if(vicC>0.0){ vec2 gC=qC/sC; gC.x*=1.0-0.5*mtC*step(mod(floor(gC.y),18.0),0.5); gC.x+=mix(0.5*floor(gC.y),fract(sin(floor(gC.y)*78.233)*43758.5453),mtC); if(abs(vFila)>0.5 && mtC<0.5) gC=vec2(floor(abs(vFila))+0.5,0.5); vec2 fC=abs(fract(gC)-0.5);',
-  '    float dG=min((0.5-fC.x)*sC.x,(0.5-fC.y)*sC.y)*0.18/sC.y; float jC=mix(0.006,0.03,mtC);',      // distanza dal giunto, in diciottesimi del filare; il giunto (metà): 2 cm fra i conci, 0,7 cm fra i mattoni
+  '    vec2 dGv=(0.5-fC)*sC*0.18/sC.y; float dG=min(dGv.x+(1.0-vrC),dGv.y); float jC=mix(0.006,0.03,mtC);',      // distanza dal giunto, in diciottesimi del filare; il giunto (metà): 2 cm fra i conci, 0,7 cm fra i mattoni
   '    float cgP=min(1.0,uPatina*vPatI)*(1.0-mtC)*(1.0-step(0.5,abs(vFila)));',      // non sulle colonne (vFila): un fusto non ha giunti verticali, e coi giunti aperti sembrava fatto di mattoncini (correzione della sessione principale, 6 dicembre 2026)
   '    #ifdef TONE_MAPPING',
   '    cgP*=floor(toneMappingExposure/8.0)/64.0;',      // solo di giorno: notte e interno dell'800 restano come prima
@@ -504,11 +513,13 @@ var CONCI_T=[PAV_T,
   '    cgP=0.0;',
   '    #endif',
   '    float cgA=step(fract(sin(dot(floor(gC),vec2(269.5,183.3)))*43758.5453),0.16*cgP); jC*=1.0+cgP*(0.2+1.0*cgA);',      // giro 4b bis: col tempo gli spigoli dei conci si consumano e i giunti si aprono (fotografie del teatro di Marcello e dell'arco di Costantino, nelle fonti); in un concio su sei, nell'800, il giunto attorno è una fessura larga
-  '    float giunto=(1.0-smoothstep(jC-fwC*0.5,jC+fwC*0.5,dG))*min(1.0,2.0*jC/fwC);',      // sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
-  '    if(vTipo>0.025 && vTipo<0.075){ MARMO giunto=2.15*(1.0-smoothstep(1.6*jC-fwC*0.5,1.6*jC+fwC*0.5,dG))*min(1.0,3.2*jC/fwC); }',      // stucco della Curia (tipo 0,05): stessa maglia di conci, giunto più largo e marcato
-  '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5;',
+  '    float giunto; if(mtC>0.5) giunto=(1.0-smoothstep(jC-fwC*0.5,jC+fwC*0.5,dG))*min(1.0,2.0*jC/fwC); else { float jS=jC*(1.0+0.6*step(0.025,vTipo)*step(vTipo,0.075)); vec2 fwJ=max(vec2(fwD.x,fwC),vec2(0.00001)); vec2 gJ=(1.0-smoothstep(vec2(jS)-fwJ*0.5,vec2(jS)+fwJ*0.5,dGv))*min(vec2(1.0),2.0*jS/fwJ); giunto=max(gJ.x*vrC,gJ.y); }',      // 23 dicembre 2026: i giunti in piedi e quelli distesi si spengono ognuno col proprio passo. Prima bastava guardare una parete di sbieco (il passo in orizzontale si stringe) perché tutta la trama dei conci sparisse di colpo e il muro restasse una lastra liscia
+      // sfumato su un pixel e alleggerito quando è più sottile di un pixel: prima era largo un pixel fisso e tremolava (24 novembre 2026)
+  '    if(vTipo>0.025 && vTipo<0.075){ MARMO giunto*=2.15; }',      // stucco della Curia (tipo 0,05): stessa maglia di conci, giunto più largo (1,6 volte, sopra) e marcato
+  '    float tono=fract(sin(dot(floor(gC),vec2(127.1,311.7)))*43758.5453)-0.5; if(mtC<0.5) tono=mix(0.6*(fract(sin(floor(gC.y)*61.7)*43758.5453)-0.5),tono,vrC);',      // di sbieco resta il tono del filare
+
   PIE_B,
-  '    diffuseColor.rgb*=1.0+vicC*(mix(0.09,'+(RM.pietraPrima?'0.14':'0.24')+',mtC)*tono+(mix(-0.16,0.3,mtC)-cgP*(0.04+0.11*cgA))*giunto); }',      // fra i mattoni la malta è più chiara
+  '    diffuseColor.rgb*=1.0+vicC*(mix(0.13,'+(RM.pietraPrima?'0.14':'0.24')+',mtC)*tono+(mix(-0.2,0.3,mtC)-cgP*(0.04+0.11*cgA))*giunto); }',      // fra i mattoni la malta è più chiara
   /* 22 dicembre 2026, notte: i ricorsi di bipedali (src/testi/dossier/muri-di-mattone.md). Da Domiziano in poi la cortina è attraversata, ogni 16-18 filari, da un filare di mattoni quadrati di due piedi (59 cm), spessi 4-5 cm e
      di norma giallo chiaro (Van Deman, AJA 16, 1912, pp. 387-432; Middleton 1892: ogni 3-5 piedi, per tutto lo spessore del muro). Qui uno ogni 18 filari, 1,04 m. Più leggeri sui muri di riuso e più in vista dove il tempo ha
      lavato la scialbatura: resa. Il tipo 0,02 (B.lt=.02) li toglie ai muri più antichi di Domiziano. */

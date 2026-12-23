@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-23T04:31:36.313Z",
- "commit": "de2023b",
- "costruzione_ms": 47184,
+ "quando": "2026-12-23T07:33:53.868Z",
+ "commit": "365a071",
+ "costruzione_ms": 46711,
  "anni": {
   "235": {
    "anno": 235,
@@ -1910,7 +1910,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -3517,18 +3517,18 @@
        "dove": "Colosseo"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": -96.5,
        "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -3552,8 +3552,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -5745,7 +5745,7 @@
        "z": 747.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Triclinio di Leone III (143 m)"
+       "dove": "Triclinio di Leone III (144 m)"
       },
       {
        "punti": 2,
@@ -7037,15 +7037,15 @@
     }
    },
    "tempi": {
-    "prepara": 1493,
-    "strade": 593,
-    "piani": 219,
+    "prepara": 1636,
+    "strade": 734,
+    "piani": 193,
     "acquedotti": 8,
-    "appoggio": 38,
-    "scale": 77,
-    "ingressi": 58,
-    "ingombri": 694,
-    "facce": 223,
+    "appoggio": 32,
+    "scale": 90,
+    "ingressi": 69,
+    "ingombri": 788,
+    "facce": 225,
     "gente": 280
    },
    "dati": {
@@ -7061,13 +7061,13 @@
    },
    "peso": {
     "disegni": 223,
-    "triangoli": 2396645,
+    "triangoli": 2397919,
     "programmi": 93,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4196
+   "ms": 4595
   },
   "300": {
    "anno": 300,
@@ -8976,7 +8976,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -10589,18 +10589,18 @@
        "dove": "Colosseo"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": -96.5,
        "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -10624,8 +10624,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -14109,16 +14109,16 @@
     }
    },
    "tempi": {
-    "prepara": 1406,
-    "strade": 695,
-    "piani": 185,
-    "acquedotti": 7,
-    "appoggio": 31,
-    "scale": 60,
-    "ingressi": 48,
-    "ingombri": 711,
-    "facce": 224,
-    "gente": 265
+    "prepara": 1850,
+    "strade": 765,
+    "piani": 198,
+    "acquedotti": 9,
+    "appoggio": 40,
+    "scale": 77,
+    "ingressi": 53,
+    "ingombri": 789,
+    "facce": 269,
+    "gente": 389
    },
    "dati": {
     "tappe": 59,
@@ -14133,13 +14133,13 @@
    },
    "peso": {
     "disegni": 246,
-    "triangoli": 2682882,
+    "triangoli": 2684156,
     "programmi": 93,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4094
+   "ms": 5573
   },
   "410": {
    "anno": 410,
@@ -16067,7 +16067,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -17795,18 +17795,18 @@
        "dove": "Colosseo"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": -96.5,
        "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -17823,8 +17823,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -17937,18 +17937,18 @@
        "dove": "Colosseo"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": -96.5,
        "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -17965,8 +17965,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -18449,16 +18449,16 @@
     }
    },
    "tempi": {
-    "prepara": 1829,
-    "strade": 578,
-    "piani": 197,
-    "acquedotti": 6,
-    "appoggio": 30,
-    "scale": 106,
-    "ingressi": 57,
-    "ingombri": 838,
-    "facce": 242,
-    "gente": 311
+    "prepara": 1747,
+    "strade": 642,
+    "piani": 205,
+    "acquedotti": 4,
+    "appoggio": 25,
+    "scale": 72,
+    "ingressi": 63,
+    "ingombri": 791,
+    "facce": 228,
+    "gente": 331
    },
    "dati": {
     "tappe": 59,
@@ -18472,14 +18472,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 283,
-    "triangoli": 2895479,
+    "disegni": 282,
+    "triangoli": 2896045,
     "programmi": 93,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4743
+   "ms": 4699
   },
   "550": {
    "anno": 550,
@@ -20401,7 +20401,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -22144,6 +22144,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -22156,13 +22163,6 @@
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -22179,8 +22179,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -22286,6 +22286,13 @@
        "dove": "Horti Sallustiani"
       },
       {
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
        "x": 498,
        "z": 304.3,
        "che": "Colosseo (dentro di sé): 6 punti",
@@ -22298,13 +22305,6 @@
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
-      },
-      {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 6 punti",
-       "quanto": 6,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 712.6,
@@ -22321,8 +22321,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -22980,16 +22980,16 @@
     }
    },
    "tempi": {
-    "prepara": 1354,
-    "strade": 544,
-    "piani": 176,
-    "acquedotti": 4,
-    "appoggio": 23,
-    "scale": 65,
-    "ingressi": 54,
-    "ingombri": 772,
-    "facce": 235,
-    "gente": 15
+    "prepara": 1788,
+    "strade": 686,
+    "piani": 207,
+    "acquedotti": 7,
+    "appoggio": 24,
+    "scale": 74,
+    "ingressi": 68,
+    "ingombri": 855,
+    "facce": 250,
+    "gente": 19
    },
    "dati": {
     "tappe": 59,
@@ -23003,14 +23003,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 262,
-    "triangoli": 3526868,
+    "disegni": 261,
+    "triangoli": 3528012,
     "programmi": 93,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 3916
+   "ms": 4683
   },
   "800": {
    "anno": 800,
@@ -24942,7 +24942,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -26824,13 +26824,6 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
-       "x": 387.2,
-       "z": 1492.4,
-       "che": "Terme di Caracalla (dentro di sé): 3 punti",
-       "quanto": 3,
-       "dove": "Terme di Caracalla (119 m)"
-      },
-      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -26838,8 +26831,15 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 387.3,
+       "z": 1492.5,
+       "che": "Terme di Caracalla (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -27651,16 +27651,16 @@
     }
    },
    "tempi": {
-    "prepara": 1745,
-    "strade": 488,
-    "piani": 190,
-    "acquedotti": 5,
-    "appoggio": 22,
-    "scale": 63,
-    "ingressi": 61,
-    "ingombri": 766,
-    "facce": 220,
-    "gente": 24
+    "prepara": 1942,
+    "strade": 626,
+    "piani": 305,
+    "acquedotti": 11,
+    "appoggio": 41,
+    "scale": 90,
+    "ingressi": 129,
+    "ingombri": 1013,
+    "facce": 285,
+    "gente": 43
    },
    "dati": {
     "tappe": 59,
@@ -27674,14 +27674,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 273,
-    "triangoli": 3769248,
+    "disegni": 272,
+    "triangoli": 3770452,
     "programmi": 93,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4550
+   "ms": 5617
   },
   "852": {
    "anno": 852,
@@ -29622,7 +29622,7 @@
        "z": 1145.1,
        "che": "casa (tipo 2, forma 2) incassata di 6.3 m a monte",
        "quanto": 6.3,
-       "dove": "Terme di Caracalla (333 m)"
+       "dove": "Terme di Caracalla (334 m)"
       },
       {
        "x": 1585.3,
@@ -31574,8 +31574,8 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
-       "x": 387.2,
-       "z": 1492.4,
+       "x": 387.3,
+       "z": 1492.5,
        "che": "Terme di Caracalla (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla (119 m)"
@@ -31588,8 +31588,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -31716,8 +31716,8 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
-       "x": 387.2,
-       "z": 1492.4,
+       "x": 387.3,
+       "z": 1492.5,
        "che": "Terme di Caracalla (dentro di sé): 3 punti",
        "quanto": 3,
        "dove": "Terme di Caracalla (119 m)"
@@ -31730,8 +31730,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.2,
-       "z": 1477.4,
+       "x": 612.3,
+       "z": 1477.5,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -32863,16 +32863,16 @@
     }
    },
    "tempi": {
-    "prepara": 1509,
-    "strade": 561,
-    "piani": 206,
-    "acquedotti": 6,
-    "appoggio": 23,
-    "scale": 75,
-    "ingressi": 71,
-    "ingombri": 831,
-    "facce": 226,
-    "gente": 65
+    "prepara": 2058,
+    "strade": 573,
+    "piani": 186,
+    "acquedotti": 9,
+    "appoggio": 49,
+    "scale": 109,
+    "ingressi": 134,
+    "ingombri": 1065,
+    "facce": 277,
+    "gente": 102
    },
    "dati": {
     "tappe": 59,
@@ -32886,19 +32886,19 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 261,
-    "triangoli": 3779783,
+    "disegni": 260,
+    "triangoli": 3780965,
     "programmi": 93,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4486
+   "ms": 5566
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 22161,
+  "ms": 24448,
   "errori": 0,
   "testi": []
  },

@@ -337,3 +337,24 @@ body.impero-largo .riquadro.impero{background:#7FA9B4}
 @media (max-height:559px){ body.impero-largo .m-didascalia:not(.in-alto){left:calc(50% + 104px);max-width:min(560px,calc(100% - 232px))} body.impero-largo .m-didascalia.in-alto{left:calc(50% + 33px);max-width:min(560px,calc(100vw - 366px))} }
 svg.in-passi .m-scena .passo:not(.viva):not(.prima){opacity:0}      /* a tutto schermo le frecce dei passi ancora da venire comparivano tutte insieme (410) */
 body.impero-largo .legenda-luoghi{max-height:clamp(58px,17vh,140px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}      /* un elenco lungo (293, 843) scorre invece di coprire la Gallia */
+/* I PASSI, RIFATTI (23 dicembre 2026, catture dell'utente dal telefono): durante i passi spariscono anche i cerchi dei luoghi della tappa; fuochi sparsi, nomi dei luoghi e detti compaiono coi segni;
+   la linea dei passi è d'oro fino al passo in corso, non fino a metà strada; sul telefono la didascalia sta sotto la carta (js/mappa.js, faiSotto) */
+svg.in-passi .m-luogo{opacity:0}
+.m-scena :is(.detto,.m-nome-scena,.rogo){opacity:0;transition:opacity .4s ease 1.4s} .m-scena .sacco>path{opacity:0;transition:opacity .9s ease .9s}
+.m-scena.viva :is(.detto,.m-nome-scena,.rogo,.sacco>path){opacity:1}
+.m-scena:is(.passi,.viva) .passo.viva :is(.detto,.m-nome-scena,.rogo,.sacco>path){opacity:1} .m-scena .passo.prima :is(.detto,.m-nome-scena,.sacco){opacity:0}
+.m-nome-scena text{font-family:var(--titolo,Georgia,serif);font-weight:600;fill:#5A1420;stroke:rgba(255,251,240,.95);stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+.detto text{font-family:var(--ui,sans-serif);font-weight:600;fill:#5A1420}
+.riquadro.impero .m-passi .m-passo[aria-current]::after{background:linear-gradient(90deg,#B98F45 50%,#DCCBA6 50%)}
+.riquadro.impero .m-passi .m-passo:nth-of-type(2)[aria-current]::after{background:#DCCBA6} .riquadro.impero .m-passi .m-passo:last-of-type[aria-current]::after{background:#B98F45}
+.m-testi{display:contents} .m-did-sotto{display:none}
+@media (max-width:700px){
+  body:not(.impero-grande) .m-didascalia{display:none}
+  body:not(.impero-grande) .m-testi.a-passi{display:grid;border-top:1px solid var(--line)}
+  body:not(.impero-grande) .m-testi.a-passi>*{grid-area:1/1}
+  body:not(.impero-grande) .m-testi.a-passi .legenda-luoghi{border-top:0;align-content:start}
+  body:not(.impero-grande) .m-testi.con-passo .legenda-luoghi{visibility:hidden}
+  body:not(.impero-grande) .m-testi.a-passi .m-did-sotto{display:grid;padding:9px 14px 10px;font-family:var(--ui,sans-serif);font-size:14px;line-height:1.42;color:var(--ink);pointer-events:none}
+  body:not(.impero-grande) .m-did-sotto p{grid-area:1/1;margin:0;opacity:0;transition:opacity .3s} body:not(.impero-grande) .m-did-sotto p.viva{opacity:1}
+  body:not(.impero-grande) .m-did-sotto b{color:#7A1F2B;font-weight:700;margin-right:3px}
+}

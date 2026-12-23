@@ -2447,3 +2447,16 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - UNO PER UNO: Eurisace (anno 235, porta Maggiore), Santo Stefano Rotondo, colonna di Foca, arco di Giano, Colosseo (arcate aperte), Mausoleo di Augusto, tempio della Concordia, mulini sul Tevere (600), Marcello nell'800.
 - PERSONE da vicino: volti e stoffe.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox, «massima», notte.
+## Scheda 286 (23 dicembre 2026, mattina): «A piedi», muri di sbieco, cipressi di Adriano
+
+- «A PIEDI» (bottone in basso a destra, vicino a zoom e schermo intero): scendere nel Foro nel 300 e nell'800; camminare con W A S D, col clic sul suolo, girare lo sguardo trascinando; passare sotto gli archi di Tito e di Severo e sul ponte Milvio. I muri devono fermare.
+- TELEFONO: la levetta a sinistra, il dito sulla scena per guardare, «Torna in alto». Dire se scatta.
+- CAMBIARE TAPPA camminando: si resta lì.
+- MURI DI PIETRA visti di sbieco: i filari dei blocchi restano (tempio di Antonino e Faustina, archi). Mausoleo di Adriano coi cipressi veri.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, notte.
+## Scheda 287 (23 dicembre 2026, mattina): carte a passi, fonti col «+»
+
+- Tappe 378, 406, 410, 418, 439, 451, 476, 507, 537, 568: premere ▶ e guardare se si capisce chi si muove, da dove e verso dove.
+- TELEFONO: la didascalia sotto la carta, la Britannia scoperta. Schermo intero e ritorno.
+- 451: l'ultimo passo «452 · Il ritiro».
+- Infografiche: «Fonti e avvertenze» si apre col «+».
