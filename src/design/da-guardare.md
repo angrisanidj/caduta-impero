@@ -2436,3 +2436,8 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - PC e TELEFONO, tappe 235, 293, 410, 476, 568, 843: tinte chiare con la fascia lungo i confini, medaglioni delle città (solo quelle della tappa; bordeaux e oro dove accade l'evento), Roma più piccola.
 - TELEFONO: i nomi si leggono senza ingrandire? A tutto schermo la carta prende più della metà dell'altezza e la legenda scorre sotto.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 284 (23 dicembre 2026, notte): le infografiche, disegni e velocità
+
+- TUTTE E 25, su PC: disegno a tutta la sinistra, numeri leggibili sopra il velo chiaro. In particolare Capo Bon, i barbari, i sacchi, il cristianesimo, Adrianopoli, ponte Milvio.
+- TELEFONO, dritto e coricato: scorrono senza scatti? Capo Bon e le navi erano le più lente.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

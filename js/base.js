@@ -3335,7 +3335,8 @@ RM.ritmo30=/[?&]ritmo=30/.test(location.search);      // 28 novembre 2026, per l
   if(RM.preparaAlVelo){ orologio.getDelta(); battitoPrima=disegnoPrima=0; if(ts!=null) battitoLibero(ts); return; }      // dietro il velo non si disegna: si misura il battito dello schermo (battitoLibero)
   if(RM.ritmo30 && ts && tsPrima && ts-tsPrima<25) return;
   var iv=(ts && tsPrima)?(ts-tsPrima)/1000:0;
-  if(RM.fuoriVista || document.body.classList.contains('impero-grande')){ orologio.getDelta();      // sotto la carta a tutto schermo la città è coperta: disegnarla costava 6 ms a fotogramma (misura del 24 novembre 2026)
+  if(RM.fuoriVista || document.body.classList.contains('impero-grande') || (RM.sottoFinestra && !RM.inViaggio)){ orologio.getDelta();      // 22 dicembre 2026, notte: anche sotto un'infografica (RM.sottoFinestra, js/infografiche.js): la città restava accesa dietro la finestra e le toglieva fotogrammi
+         // sotto la carta a tutto schermo la città è coperta: disegnarla costava 6 ms a fotogramma (misura del 24 novembre 2026)
     tsPrima=ts||0; battitoPrima=disegnoPrima=0; if(ts!=null) battitoLibero(ts);
     if(iv>0 && iv<.2 && !document.hidden){ vuoti.push(iv); if(vuoti.length>60) vuoti.shift(); if(vuoti.length>=30 && vuoti.length%10===0) periodoV=mediana(vuoti); }      // senza disegnare: il battito dello schermo
     return; }

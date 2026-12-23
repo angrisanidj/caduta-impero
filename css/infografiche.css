@@ -429,7 +429,7 @@
 
 /* ---------- 8. ponte Milvio ---------- */
 .ig-m-cornice{fill:none;stroke:rgba(34,28,24,.14);stroke-width:1}
-.ig-m-rilievo{mix-blend-mode:overlay;opacity:.95;pointer-events:none}
+.ig-m-rilievo{mix-blend-mode:hard-light;opacity:.9;pointer-events:none}
 .ig-m-misura{fill:none;stroke:none}
 .ig-m-tratto{fill:none;stroke:#9A2F2A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .ig-m-tratto.vis{opacity:1}
@@ -1556,7 +1556,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-chip-b:focus-visible{outline:2px solid #7A1F2B;outline-offset:2px}
 .ig-tr-leg{gap:5px 6px}
 .ig-fuori.ig-tr-leg{margin:10px 0 0;opacity:1}
-.ig-tr-scheda{margin:10px 0 0;padding:10px 12px;border-left:3px solid #C79931;background:#FFFDF8;border-radius:0 8px 8px 0;font-family:var(--serif);color:#2A231D}
+.ig-tr-scheda{margin:10px 0 0;padding:10px 12px;background:#FFFDF8;border-radius:8px;font-family:var(--serif);color:#2A231D}
 .ig-tr-scheda b{font-family:var(--cap);font-size:14px;color:#7A1F2B}
 .ig-tr-scheda p{margin:4px 0;font-size:15px;line-height:1.35}
 .ig-tr-scheda-f{font-family:var(--ui);font-size:11.5px;color:#6B5F53}
@@ -1577,7 +1577,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-cr-chiesa.minore path{stroke-width:1.6;stroke:#9A2F2A}
 .ig-cr-chiesa.grande path{stroke-width:2.6}
 .ig-cr-chiesa.nasce{animation:ig-cr-nasce .9s ease-out}
-@keyframes ig-cr-nasce{0%{opacity:0;transform:translateY(-6px) scale(1.8)}60%{opacity:1}100%{transform:none}}
+@keyframes ig-cr-nasce{0%{opacity:0}60%{opacity:1}}
 .ig-cr-leonine{fill:none;stroke:#7A1F2B;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .ig-cr-tegole{fill:none;stroke:#C79931;stroke-width:2.4;stroke-dasharray:5 4;opacity:0;transition:opacity .4s}
 .ig-cr-tegole.vis{opacity:1}
@@ -1858,6 +1858,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-finestra.in-pausa .ig-palco *{animation-play-state:paused}
 .ig-finestra.in-pausa .ig-copertina.gira>*{animation:none}
 .ig-finestra.in-pausa .ig-palco .ig-copertina *{animation-play-state:running}
+.ig-finestra.in-pausa .ig-palco .nasce,.ig-finestra.in-pausa .ig-palco .nasce *{animation-play-state:running}      /* 23 dicembre 2026: le entrate durano un attimo e finiscono anche in pausa; ferme a metà lasciavano le chiese invisibili a chi sfoglia coi bottoni */
 .ig-finestra .ig-testa button:focus-visible{outline-color:var(--ig-oro)}
 /* Le tinte di categoria lasciano distinti i singoli regni e le chiavi della carta. */
 .ig-v-roma,.ig-v-punto.roma,.ig-ad-u.roma,.ig-bb-leg-r.roma,.ig-omino.roma{fill:var(--ig-roma)}
@@ -1972,7 +1973,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-barbari .ig-p-sch-filo{stroke:#a2846c;stroke-opacity:.55}
 .ig-barbari .ig-bb-tag-r,.ig-barbari .ig-bb-cita-fondo,.ig-barbari .ig-bb-card-r{filter:none;fill:#fffdf5;stroke:#c8b699}
 .ig-barbari .ig-bb-tag-t{fill:#612036}
-.ig-barbari .ig-bb-notte.vis{opacity:.55}
+.ig-barbari .ig-bb-notte{fill:#1f3f63} .ig-barbari .ig-bb-notte.vis{opacity:.4}
 .ig-barbari .ig-bb-fascia{fill:#36352c;stroke:#fff8df;stroke-width:1}
 .ig-barbari .ig-bb-dist-t,.ig-barbari .ig-bb-richiamo-t .ig-rt-nome{font:700 13px var(--ui);fill:white;stroke:none}
 .ig-barbari .ig-bb-dist-l{stroke:#4e4b38;stroke-width:1.6;stroke-dasharray:none;fill:none}
@@ -2373,7 +2374,83 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
   .ig-abitare.ig-fermo .ig-corpo{display:grid;grid-template-rows:auto min(90vw,45dvh) minmax(0,1fr);height:100%;box-sizing:border-box;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .ig-abitare.ig-fermo .ig-palco{height:auto;min-height:0}
 }
+/* sotto un'infografica le animazioni della pagina coperta si fermano (22 dicembre 2026) */
+.ig-aperta #mappa *,.ig-aperta .scena *{animation-play-state:paused!important}
+
+/* ---------- il palco grande per tutte (22 dicembre 2026) ---------- */
+.ig-v-fondali{pointer-events:none}
+.ig-v-riva{fill:none;stroke:#F4FAF6;stroke-linejoin:round;pointer-events:none}
+@media(min-width:961px) and (min-height:601px){
+  .ig-finestra.ig-ampia:not(.ig-fermo){width:min(1360px,96vw);height:min(880px,94dvh)}
+  .ig-ampia:not(.ig-fermo) .ig-corpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,400px);grid-template-rows:auto minmax(0,1fr);height:100%;box-sizing:border-box;column-gap:22px;padding:0 20px 16px}
+  .ig-ampia:not(.ig-fermo) .ig-testa{grid-column:1/3;grid-row:1;margin:0 -20px 14px}
+  .ig-ampia:not(.ig-fermo) .ig-palco{grid-column:1;grid-row:2;height:auto;min-height:0}
+  .ig-ampia:not(.ig-fermo) .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0}
+  .ig-ampia:not(.ig-fermo) .ig-lato>*{flex:none}
+  .ig-ampia:not(.ig-fermo) .ig-frase{flex-direction:column;gap:6px;margin:12px 0;font-size:21px;min-height:7.2em}
+  .ig-ampia:not(.ig-fermo) .ig-frase-anno{max-width:none}
+  .ig-ampia:not(.ig-fermo) .ig-comandi{padding-inline:6px;gap:4px;position:static;flex-wrap:wrap;justify-content:space-between}
+  .ig-ampia:not(.ig-fermo) .ig-b.ig-b-testo{padding-inline:6px;min-width:0;font-size:13px}
+  .ig-ampia:not(.ig-fermo) .ig-comandi .ig-scorri{flex-basis:100%;order:-1;margin:0 6px}
+  .ig-ampia:not(.ig-fermo) .ig-fonte{font-size:13px;line-height:1.36}
+}
+.ig-m-cornice.aperta{stroke:none}      /* la carta a tutto palco: il riquadro resta solo come misura per i nomi (scansaNomi) */
+/* la città vista a piombo (22 dicembre 2026) */
+.ig-roma-alto{pointer-events:none}
+.ig-roma .ig-mura-fondo{fill:none}
+.ig-roma .ig-ab.pieno{stroke:#FFF8EA;stroke-width:1.1}
+.ig-roma .ig-ab.vuoto{fill:rgba(255,250,238,.75);stroke:#7A1F2B}
+.ig-roma .ig-citta-leg .ig-leg{paint-order:stroke;stroke:#FBF6EA;stroke-width:3.5px;stroke-linejoin:round;fill:#3d332a;font-weight:600}
+.ig-sc-pianta .ig-sc-mura{fill-opacity:.16}
 /* niente striscia laterale nei riquadri (23 dicembre 2026) */
 .ig-tr-scheda{border:1px solid #E3CB94;border-radius:8px}
 .ig-frase{border-left:0}
 .ig-elenco li{border-left:0;padding-left:18px;position:relative} .ig-elenco li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;background:var(--gold2);transform:rotate(45deg)}
+/* le battaglie viste dall'alto (23 dicembre 2026): reparti di uomini e cavalli, carri, borgo murato, terreno col rilievo */
+.ig-tr-om{fill:rgba(48,32,14,.34);stroke:none}
+.ig-tr-co{stroke:rgba(20,12,6,.55);stroke-width:.5}
+.ig-tr-sc{fill:#F3E3B8;stroke:rgba(40,24,10,.7);stroke-width:.5}
+.ig-tr-te{fill:#D9D3C2;stroke:rgba(30,20,12,.7);stroke-width:.45}
+.ig-tr-ca{fill:#6E4B2E;stroke:rgba(30,18,8,.75);stroke-width:.5}
+.ig-tr-la{fill:none;stroke:#4A3826;stroke-width:.8}
+.ig-ad-u{stroke:none!important}
+.ig-ca-u.scuro{filter:none}
+.ig-ad-cassa{fill:#A27A4A;stroke:#3E2A16;stroke-width:.8}
+.ig-ad-assi{fill:none;stroke:rgba(62,42,22,.6);stroke-width:.6}
+.ig-ad-sponda{fill:none;stroke:rgba(255,236,196,.6);stroke-width:.8}
+.ig-ad-timone{fill:none;stroke:#4A3320;stroke-width:1.1}
+.ig-borgo-suolo{fill:#D8C49A}
+.ig-borgo-t1{fill:#C98A62} .ig-borgo-t2{fill:#A4623F}
+.ig-borgo-muro{fill:none;stroke:#8E7A58;stroke-linejoin:round} .ig-borgo-merlo{fill:none;stroke:#EBDDBB;stroke-linejoin:round}
+.ig-borgo-torre{fill:#8E7A58;stroke:#5E4E34;stroke-width:.6} .ig-borgo-torre2{fill:#EBDDBB}
+.ig-ad-strada-b{stroke:#A88D5A;stroke-opacity:.7} .ig-ad-strada{stroke:#EFDFB6}
+.ig-omino.roma .ig-om-t,.ig-omino.mass .ig-om-t,.ig-omino.porpora .ig-om-t,.ig-omino.capo .ig-om-t{fill:#DDB68F;stroke:#6B4A30}
+.ig-omino.mass{fill:#5B6069;stroke:#2E3138} .ig-omino.roma{stroke:#5E1712} .ig-omino.porpora{stroke:#5E1F52}
+.ig-omino.perso .ig-om-t{fill:none;stroke:inherit}
+.ig-m-tevere-alone{stroke:#A79663;stroke-opacity:.75} .ig-m-tevere{stroke:#4F8E9C} .ig-m-tevere-luce{fill:none;stroke:rgba(214,238,236,.42);stroke-linecap:round;stroke-linejoin:round}
+.ig-m-via-bordo{stroke:#A88D5A} .ig-m-via{stroke:#F1E3BC}
+.ig-m-blocco.mass,.ig-m-blocco.cost,.ig-m-leg{stroke:none}
+.ig-ge-a{fill:#8A5A34;stroke:rgba(40,24,12,.6);stroke-width:.5} .ig-ge-b{fill:#5F6B4A;stroke:rgba(40,24,12,.6);stroke-width:.5} .ig-ge-t{fill:#DDB68F;stroke:rgba(60,36,18,.7);stroke-width:.4}
+.ig-omino.capo{fill:#7A1F2B;stroke:#3E0C14}
+.ig-bb-vig-b{fill:none;stroke:rgba(90,64,30,.45)}
+.ig-m-cita-filo{display:none}
+/* I barbari: la colonna su pergamena come gli altri quadri, non più riquadri scuri quasi vuoti (23 dicembre 2026) */
+.ig-barbari .ig-bb-pannello,.ig-barbari .tesi .ig-bb-pannello,.ig-barbari .ig-bb-notturna .ig-bb-pannello{fill:none}
+.ig-barbari .ig-p-col-d .ig-p-anno{fill:#7A1F2B} .ig-barbari .ig-p-col-d .ig-p-stato,.ig-barbari .ig-p-col-d .ig-p-sch-k{fill:#7A5617} .ig-barbari .ig-p-col-d .ig-p-sch-v{fill:#2A231D}
+.ig-barbari .ig-bb-tit{fill:#7A1F2B} .ig-barbari .ig-bb-sot{fill:#4A3F34} .ig-barbari .ig-p-sch-filo{stroke:#C9A24C;stroke-opacity:.6}
+.ig-barbari .ig-bb-card.ric .ig-bb-card-r{fill:#FFF8E6;stroke:#C9A24C} .ig-barbari .ig-bb-card.ric .ig-bb-card-k{fill:#7A5617} .ig-barbari .ig-bb-card.ric .ig-bb-card-t{fill:#2A231D}
+.ig-barbari .ig-bb-fascia{fill:#7A1F2B;stroke:#E3BC66}
+/* prestazioni (23 dicembre 2026): il rilievo già pronto non ha bisogno di fusione; ciò che non si vede non si anima */
+.ig-m-rilievo.piano{mix-blend-mode:normal}
+.ig-atto:not(.vis) *,.ig-cb-fuoco:not(.vis) *{animation:none!important}
+/* la città a tutto campo sotto le piante (23 dicembre 2026) */
+.ig-m-cornice.piena{stroke:none}
+.ig-aq-tavola .ig-aq-mura,.ig-cr-tavola .ig-aq-mura,.ig-ci-tavola .ig-aq-mura{fill:rgba(251,246,234,.1);stroke:#4a3a2e;stroke-width:2}
+.ig-aq-tevere-a{stroke:rgba(251,248,241,.45);stroke-width:8}
+.ig-aq-tevere{stroke-width:5}
+.ig-sc-scheda .ig-sc-mura{fill-opacity:.1;stroke-width:2}
+
+/* 23 dicembre 2026: telefono coricato. La barra di scorrimento, dove il sistema la disegna sopra, copriva l'ultima lettera della frase; le avvertenze sulle piante hanno l'alone chiaro. */
+@media (max-height:500px) and (orientation:landscape){.ig-tel .ig-frase{padding-right:12px}}
+.ig-m-schema.su-carta{paint-order:stroke;stroke:rgba(246,240,226,.92);stroke-width:3.2px;stroke-linejoin:round;fill:#4f4539}
+.ig-m-avverte.su-carta{fill:#4f4539}
