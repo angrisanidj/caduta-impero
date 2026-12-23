@@ -552,149 +552,83 @@ var MONETA={ titolo:"La moneta perde l'argento", sotto:"Come cambia il contenuto
     [274,"Aureliano stabilisce che la moneta contenga almeno il 5% d'argento e la fa rivestire con un sottile strato dello stesso metallo.","Aureliano: almeno il 5%"],[294,"Diocleziano introduce una nuova moneta, più grande, chiamata nummo, che contiene circa il 4% d'argento.","Diocleziano: il nummo"],
     [301,"Diocleziano raddoppia per legge il valore delle monete e stabilisce oltre 1.200 prezzi massimi.","L'editto dei prezzi"]],
   solido:"Tra il 309 e il 312 compare il solido, una moneta d'oro che rimarrà stabile per secoli.",
-  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete sono disegni realizzati a partire da fotografie di monete autentiche e dalle relative schede: il denario di Massimino (Roma, 236), gli antoniniani di Gallieno (Roma, 260-262), di Claudio II (Roma, 268) e di Aureliano (Ticino, ottobre 274), il nummo di Diocleziano (Aquileia, 303: non è stato trovato un esemplare del 294 o del 301 corredato di scheda) e il solido di Costantino (Treviri, 310-313). Le iscrizioni lungo il bordo riproducono quelle originali, lettera per lettera. I numeri di catalogo (RIC IV 7a, V 150, V 13, V 151, VI 37a) sono quelli delle schede di vendita (CNG); il solido è all'American Numismatic Society (1944.100.6007). Il colore rappresenta la composizione metallica, non necessariamente l'aspetto originario: la moneta del 274, appena coniata, era coperta da un velo d'argento (ric.mom.fr), e così è disegnata." };
-var METALLI={ argento:[[247,248,250],[201,205,211],[125,131,140]], rame:[[242,180,138],[184,105,58],[94,46,20]], oro:[[255,241,184],[217,169,58],[122,86,23]] };
-/* Le monete vere da cui vengono i disegni (fascicolo infografiche-disegni.md, sezione 1; fotografie guardate in src/prove/ricinfo/dl/m235 … sol). leg: [scritta, da gradi, a gradi]
-   in senso orario dal basso a sinistra (0 = destra, 90 = in basso), come sulle monete guardate; d: diametro in millimetri dalla scheda; rl, rw: raggi della corona */
-var CONI={ den:{leg:[['IMP MAXIMINVS PIVS AVG',138,402]],cor:'alloro',barba:1,veste:'misto',k:.8},      // denario di Massimino I, Roma, 236, 20 mm (CNG, RIC IV 7a): laureato, drappeggiato e corazzato
-  gal:{leg:[['GALLIENVS AVG',150,390]],ls:1.15,cor:'raggi',rl:11,rw:6,barba:.7,veste:'corazza',k:.84},      // antoniniano di Gallieno, Roma, 260-262 (CNG, RIC V 150 var.): raggi corti e larghi, corazzato
-  cla:{leg:[['IMP C CLAVDIVS AVG',138,402]],cor:'raggi',rl:21,rw:3.6,barba:1,veste:'drappo',k:.84,storta:1},      // antoniniano di Claudio II, Roma, 268, 21 mm (CNG, RIC V 13): raggi lunghi, tondello storto e crepato, conio fuori centro
-  aur:{leg:[['IMP C AVRELIANVS AVG',138,402]],cor:'raggi',rl:15,rw:4.6,barba:.35,veste:'corazza',k:.88},      // antoniniano riformato di Aureliano, Ticino, ottobre 274, 22 mm (CNG, RIC V 151): corazza a lamine
-  num:{leg:[['IMP DIOCLETIANVS P F AVG',128,412]],cor:'alloro',barba:1,testa:1,k:1.08},      // nummo di Diocleziano, Aquileia, 303, 27 mm (CNG, RIC VI 37a): solo la testa, laureata, grande
-  sol:{leg:[['CONSTAN',138,232],['TINVS P F AVG',302,402]],cor:'alloro',barba:0,veste:'drappo',k:1} };      // solido di Costantino, Treviri, 310-313 (ANS 1944.100.6007): laureato, senza barba, mantello con la fibula
-/* le lettere delle legende a tratti, come sulle monete (alte 12, larghezza in testa; solo M, L, C, Z, perché giraD le possa girare punto per punto) */
-var LETTERE={I:[0,'M0 0L0 -12'],M:[9.5,'M0 0L1 -12L4.8 -3L8.5 -12L9.5 0'],P:[6.5,'M0 0L0 -12L3.5 -12C7.5 -12 7.5 -5.5 3.5 -5.5L0 -5.5'],A:[8,'M0 0L4 -12L8 0M1.6 -4.5L6.4 -4.5'],
-  X:[8,'M0 -12L8 0M8 -12L0 0'],N:[8,'M0 0L0 -12L8 0L8 -12'],V:[8,'M0 -12L4 0L8 -12'],S:[7,'M6.5 -10.5C5.5 -12.5 .5 -12.5 .5 -9C.5 -5.5 6.5 -6.5 6.5 -3C6.5 .5 1 .5 0 -1.5'],
-  G:[8,'M7.5 -10.5C5.5 -12.8 0 -12.5 0 -6C0 .3 5.8 .6 7.5 -2L7.5 -5.5L4.5 -5.5'],L:[6.5,'M0 -12L0 0L6.5 0'],E:[6.5,'M6.5 -12L0 -12L0 0L6.5 0M0 -6L5 -6'],
-  C:[7.5,'M7.5 -10.5C5.5 -12.8 0 -12.5 0 -6C0 .3 5.5 .8 7.5 -1.5'],D:[8,'M0 0L0 -12L3 -12C9.5 -12 9.5 0 3 0Z'],O:[8.5,'M4.3 -12C-1.2 -12 -1.2 0 4.3 0C9.7 0 9.7 -12 4.3 -12Z'],
-  T:[8,'M0 -12L8 -12M4 -12L4 0'],F:[6.5,'M6.5 -12L0 -12L0 0M0 -6L5 -6'],R:[7,'M0 0L0 -12L3.5 -12C7.5 -12 7.5 -5.5 3.5 -5.5L1 -5.5L7 0'],' ':[4,'']};
-/* sposta e gira un tracciato fatto solo di M, L, C, Z: il punto (x+dx, y) va in (ox + k((x+dx)c - y s), oy + k((x+dx)s + y c)) */
-function giraD(d,ox,oy,c,s,k,dx){ var q=d.match(/[MLCZ]|-?\d*\.?\d+/g)||[], o='', i, x, y; k=k||1; dx=dx||0;
-  for(i=0;i<q.length;i++){ if(/[MLCZ]/.test(q[i])){ o+=q[i]; continue; } x=+q[i]+dx; y=+q[++i]; o+=r1(ox+k*(x*c-y*s))+' '+r1(oy+k*(x*s+y*c))+' '; }
-  return o; }
-function bez(P,t){ var u=1-t; return [0,1].map(function(j){ return u*u*u*P[0][j]+3*u*u*t*P[1][j]+3*u*t*t*P[2][j]+t*t*t*P[3][j]; }); }
-/* la moneta in un cerchio di raggio 100: tondello, perline, legenda, testa di profilo con la corona, busto. Rifatta il 7 dicembre 2026, notte, sulle monete guardate (CONI):
-   le forme sono un disegno nostro tratto da quelle fotografie, le scritte sono le loro */
-function moneta(p,id,k){
-  var c=CONI[k], g=el('g',{'class':'ig-moneta',transform:'scale('+c.k+')'},p), R=caso(c.k*1000+k.length), i, sb=c.storta?1.6:k==='gal'?.5:0, alloro=c.cor==='alloro';
-  var bordo=''; for(i=0;i<=144;i++){ var a0=i/144*Math.PI*2, rr=100+sb*(1.1*Math.sin(3*a0+1)+.7*Math.sin(5*a0+2)+.35*Math.sin(9*a0))-(c.storta?9*Math.exp(-Math.pow((a0-3.93)/.045,2)):0); bordo+=(i?'L':'M')+r1(Math.cos(a0)*rr)+' '+r1(Math.sin(a0)*rr); }
-  bordo+='Z'; el('path',{d:bordo,transform:'translate(0,6)',fill:'url(#'+id+'-o)'},g); el('path',{d:bordo,fill:'url(#'+id+')'},g);      // lo spessore e la faccia
-  el('path',{d:bordo,transform:'scale(.985)',fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':1.5},g);
-  var f=g; if(c.storta){ el('path',{d:'M-66 -69L-60 -62L-61.5 -56',fill:'none',stroke:'rgba(0,0,0,.5)','stroke-width':1.8},g);      // la crepa del bordo in alto a sinistra
-    var cp=el('clipPath',{id:id+'-tg'},g); el('path',{d:bordo},cp); f=el('g',{transform:'translate(7,-2)'},el('g',{'clip-path':'url(#'+id+'-tg)'},g)); }      // il conio uscito dal tondello verso destra, la scritta tagliata
-  function rilievo(d,w,dove){ el('path',{d:d,transform:'translate(.8,.9)',fill:'none',stroke:'rgba(0,0,0,.34)','stroke-width':w+.6,'stroke-linecap':'round','stroke-linejoin':'round'},dove||f);
-    el('path',{d:d,fill:'none',stroke:'rgba(255,255,255,.5)','stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},dove||f); }
-  var pe=''; for(i=0;i<76;i++){ var a=i/76*Math.PI*2; pe+='M'+r1(Math.cos(a)*92.5)+' '+r1(Math.sin(a)*92.5)+'l.01 0'; } rilievo(pe,3.4);      // le perline
-  var ls=c.ls||1, rb=88.5-12*ls, lg='';      // la legenda: lettere in piedi verso il bordo
-  c.leg.forEach(function(sg){ var ch=sg[0].split(''), tot=0; ch.forEach(function(q){ tot+=LETTERE[q][0]*ls; });
-    var L=rb*(sg[2]-sg[1])*Math.PI/180, gap=Math.min(7*ls,(L-tot)/(ch.length-1)), pos=(L-tot-gap*(ch.length-1))/2;
-    ch.forEach(function(q){ var w=LETTERE[q][0]*ls, th=sg[1]*Math.PI/180+(pos+w/2)/rb, ca=Math.cos(th), sa=Math.sin(th); if(q!==' ') lg+=giraD(LETTERE[q][1],rb*ca,rb*sa,-sa,ca,ls,-LETTERE[q][0]/2); pos+=w+gap; }); });
-  rilievo(lg,1.5);
-  var h=el('g',{transform:c.testa?'translate(-4,7) scale(1.24)':'translate(-3,1) scale(1.14)'},f);      // la testa riempie il campo, come sulle monete guardate; il nummo ancora di più
-  var BC=alloro?[[-29,-21],[-31,-46],[0,-63],[27,-44]]:[[-28,-19],[-30,-42],[-2,-58],[26,-42]];
-  var nas='M-29 -21C-36 -13 -33 -5 -40 3M-29 -21C-31 -11 -26 -3 -29 6';      // i due nastri della corona dietro la nuca
-  el('path',{d:nas,transform:'translate(.9,1)',fill:'none',stroke:'rgba(0,0,0,.35)','stroke-width':4,'stroke-linecap':'round'},h); el('path',{d:nas,fill:'none',stroke:'url(#'+id+')','stroke-width':3,'stroke-linecap':'round'},h);
-  var men=c.barba?'C33 12 33.5 13 34.5 15C37 19 36 26 30 28.5C25 30.5 20 29.5 17 28C16 32 16 36 16 40':'C32.5 12 32 13 32.5 14.5C34 17 34 20 31 22.5C28 25 23 25 19 25.5C17 29 16 34 16 40';
-  var testa='M-14 40C-16 30 -18 24 -24 14C-32 2 -36 -14 -34 -26C-31 -44 -14 -54 4 -54C18 -54 27 -47 30 -38C32 -32 31 -27 32 -23C33 -21 35 -20 34.5 -18C33.5 -17 32 -17 32.5 -15L42.5 -2.5C43.5 -1 42 1 39 1C37 1 35.5 1.5 35.5 2.5C36.5 4 36.5 5.5 35.5 6.5L34 7.5C35 8.5 35.3 10 34 11'+men+
-    (c.testa?'C8 43 -6 43 -14 40Z':'C26 42 40 46 50 54.5A74 74 0 0 1 -50 54.5C-46 44 -32 40 -24 39C-19 39 -15 39 -14 40Z');      // profilo verso destra: fronte, naso, labbra, mento (con la barba se c'è), collo; il busto tagliato sul bordo
-  el('path',{d:testa,transform:'translate(2,2.4)',fill:'rgba(0,0,0,.34)'},h); el('path',{d:testa,transform:'translate(-1.3,-1.5)',fill:'rgba(255,255,255,.5)'},h);
-  el('path',{d:testa,fill:'url(#'+id+')'},h); el('path',{d:testa,fill:'url(#ig-rilievo)',stroke:'rgba(0,0,0,.53)','stroke-width':.8},h);
-  var CAP=[[-33,-26],[-28,-42],[-14,-52],[4,-53],[20,-50],[28,-41],[24,-33],[14,-29],[4,-27],[-2,-25],[-13,-6],[-20,8],[-26,6],[-32,-10]], BAR=[[0,-13],[10,-9],[22,-3],[30,6],[35,16],[34,26],[28,29],[18,29],[10,24],[3,14],[-1,2]];
-  var ric='', gx, gy, x, y, u; for(gy=-56;gy<32;gy+=4.6) for(gx=-36;gx<38;gx+=4.6){ x=gx+(R()-.5)*2.4+(Math.round(gy/4.6)%2)*2.3; y=gy+(R()-.5)*2.4;      // le ciocche a file attorno alla nuca, la barba fitta a riccioli
-    if(dentro([x,y],CAP)&&!(x>-13&&x<-1&&y>-25&&y<-4)){ u=Math.atan2(y+22,x+4)+1.9+(R()-.5)*.6; ric+=giraD('M0 0C1.6 0 3.6 1.4 2.2 2.4',x,y,Math.cos(u),Math.sin(u)); }
-    else if(c.barba&&R()<c.barba&&dentro([x,y],BAR)&&!(x>25&&y>1&&y<13)){ u=R()*6.28; ric+=giraD('M0 0C1.1 0 2.3 .9 1.3 1.5',x,y,Math.cos(u),Math.sin(u)); } }
-  var vest=c.testa?'':{drappo:'M-50 50C-36 45 -20 46 -6 50M-46 58C-28 52 -6 54 12 60M-30 66C-12 60 8 62 26 68M20 44C30 48 38 54 42 62',      // le pieghe del mantello
-    corazza:'M14 46C26 47 38 50 48 55M12 52C24 54 36 58 44 64M10 58C22 61 32 66 38 72M-44 50C-32 42 -14 42 -2 48C-12 54 -32 56 -44 50ZM-30 45L-27 53M-18 43L-16 52',      // le lamine della corazza e lo spallaccio
-    misto:'M-52 52C-40 45 -26 44 -12 47M-48 60C-32 53 -16 53 -2 57M-40 68C-24 62 -8 62 6 66M14 46C26 47 38 50 48 55M12 52C24 54 36 58 44 64'}[c.veste];      // mantello sulla spalla, corazza sul petto
-  var det='M-2 -24C-10 -26 -14 -15 -11 -7C-9 -2 -4 -2 -3 -6M-6 -18C-9 -16 -9 -11 -6 -10'+      // l'orecchio
-    'M20 -18.5C23 -21 27 -20.5 29.5 -18.5C27 -16.5 23 -16.5 20 -18.5M18 -23.5C23 -26 28 -25 32 -21.5M36.5 -2.5C38 -1.5 38 0 36.5 1M31 7.5L34 7.5'+(c.barba?'':'M28 -6C29 -1 30 3 31.5 6M9 30C11 34 11 37 10 40');      // occhio, sopracciglio, narice, bocca
-  el('path',{d:ric,fill:'none',stroke:'rgba(0,0,0,.36)','stroke-linecap':'round','stroke-width':3},h);
-  rilievo(ric,1.1,h);
-  el('path',{d:det,fill:'none',stroke:'rgba(0,0,0,.65)','stroke-linecap':'round','stroke-width':2.8},h);
-  rilievo(det,1.25,h);
-  if(vest){ var cpb=el('clipPath',{id:id+'-'+k+'-b'},h); el('path',{d:testa},cpb); rilievo(vest,1.3,el('g',{'clip-path':'url(#'+id+'-'+k+'-b)'},h)); }      // le vesti restano dentro il busto
-  if(vest&&c.veste!=='corazza') rilievo('M-21 46a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0',1.4,h);      // la fibula del mantello
-  var cor='', fascia='M'+xy(BC[0])+'C'+xy(BC[1])+' '+xy(BC[2])+' '+xy(BC[3]);
-  for(i=0;i<=(alloro?7:8);i++){ var t=alloro?.03+i*.135:.12+i*.105, p0=bez(BC,t), p1=bez(BC,t+.01), tx0=p1[0]-p0[0], ty0=p1[1]-p0[1], tl=Math.hypot(tx0,ty0); tx0/=tl; ty0/=tl;
-    if(alloro) [-1,1].forEach(function(sd){ var an=Math.atan2(ty0,tx0)+sd*.5; cor+=giraD('M0 0C3 -3 8 -3.2 12 0C8 3.2 3 3 0 0Z',p0[0]+ty0*sd*3,p0[1]-tx0*sd*3,Math.cos(an),Math.sin(an),1.5); });      // due file di foglie d'alloro rivolte in avanti
-    else { var an2=Math.atan2(-tx0,ty0)-.32, tip=[p0[0]+Math.cos(an2)*c.rl,p0[1]+Math.sin(an2)*c.rl], rt=Math.hypot(tip[0],tip[1]+3)/62; if(rt>1) tip=[tip[0]/rt,(tip[1]+3)/rt-3];      // i raggi, piegati all'indietro
-      cor+='M'+xy([p0[0]-tx0*c.rw/2,p0[1]-ty0*c.rw/2])+'L'+xy(tip)+'L'+xy([p0[0]+tx0*c.rw/2,p0[1]+ty0*c.rw/2])+'Z'; } }
-  el('path',{d:fascia,fill:'none',stroke:'rgba(0,0,0,.3)','stroke-width':4.4,'stroke-linecap':'round'},h);
-  el('path',{d:cor,transform:'translate(1.3,1.5)',fill:'rgba(0,0,0,.45)'},h); el('path',{d:cor,fill:'url(#'+id+')',stroke:'rgba(0,0,0,.3)','stroke-width':.9,'stroke-linejoin':'round'},h);
-  el('path',{d:cor,transform:'translate(-.5,-.6)',fill:'none',stroke:'rgba(255,255,255,.6)','stroke-width':.8},h);      // foglie e raggi in rilievo: ombra, faccia, luce
-  rilievo(fascia,1.2,h); rilievo('M-31.5 -21a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0',1.2,h);      // la fascia e il nodo
-  el('circle',{cx:0,cy:0,r:100,fill:'url(#ig-luccica)','class':'ig-luccica'},g);
-  return g;
-}
-function gradMetallo(defs,id){
-  var g=el('radialGradient',{id:id,cx:'36%',cy:'30%',r:'78%'},defs), s=[el('stop',{offset:0},g),el('stop',{offset:.5},g),el('stop',{offset:1},g)];
-  var o=el('linearGradient',{id:id+'-o',x1:0,y1:0,x2:0,y2:1},defs), so=[el('stop',{offset:0},o),el('stop',{offset:1},o)];
-  return function(m){ [0,1,2].forEach(function(i){ fissa(s[i],'stop-color',m[i]); }); fissa(so[0],'stop-color',m[1]); fissa(so[1],'stop-color',m[2]); };
-}
+  fonte:"Percentuali indicative: le analisi della superficie delle monete sovrastimano l'argento (Butcher e Ponting). Dati di Walker (in Katsari 2002), RIC online, Burnett ed Estiot; l'editto dei prezzi del 301 nell'edizione di Kropff (2016). Tra il 309 e il 312 compare il solido d'oro, stabile per secoli. Le monete sono fotografie di esemplari autentici, ritagliate e in proporzione fra loro (Classical Numismatic Group, cngcoins.com, licenza CC BY-SA 2.5, e American Numismatic Society, CC0, da Wikimedia Commons): il denario di Massimino (Roma, 236), gli antoniniani di Gallieno (Roma, 260-262), di Claudio II (Roma, 268) e di Aureliano (Ticino, ottobre 274), il nummo di Diocleziano (Aquileia, 303: non è stato trovato un esemplare del 294 o del 301 corredato di scheda) e il solido di Costantino (Treviri, 310-313). I numeri di catalogo (RIC IV 7a, V 150, V 13, V 151, VI 37a) sono quelli delle schede di vendita (CNG); il solido è all'American Numismatic Society (1944.100.6007). Il disco accanto alla moneta è uno schema: la parte chiara occupa la percentuale d'argento. La moneta del 274, appena coniata, era coperta da un velo d'argento (ric.mom.fr): l'aspetto lucido è una nostra ricostruzione sulla stessa fotografia. Il diametro della moneta di Gallieno non è indicato nella scheda." };
+/* Rifatta il 23 dicembre 2026 (l'utente: «rivedi proprio le monete e migliorale. Sono sicuro che puoi fare meglio»): non più disegni ma le fotografie delle monete vere che facevano da modello, dritto e rovescio, ritagliate
+   (img/infografiche/monete/, da src/prove/notte/ritaglia-monete.py; Classical Numismatic Group, CC BY-SA 2.5, e American Numismatic Society, CC0; schede nel fascicolo infografiche-disegni.md, sezione 1). In proporzione fra loro
+   secondo i diametri delle schede (quello di Gallieno non è dato: 21 mm, come gli altri antoniniani). Accanto, un disco di metallo grande quanto la moneta: la parte d'argento occupa la sua percentuale dell'area.
+   Il 274 «appena coniato» è la stessa fotografia schiarita: il velo d'argento lo dice ric.mom.fr, l'aspetto è una ricostruzione, e la tavola lo scrive */
+var MONETE=[
+  {k:'den',mm:20,nome:'Denario di Massimino',dato:'Roma, 236 · 20 mm · 3,17 g',rov:'La Fedeltà dei soldati'},
+  {k:'gal',mm:21,nome:'Antoniniano di Gallieno',dato:'Roma, 260-262 · 3,70 g',rov:'Quattro cavalli e un carro'},
+  {k:'cla',mm:21,nome:'Antoniniano di Claudio II',dato:'Roma, 268 · 21 mm · 3,17 g',rov:"L'arrivo dell'imperatore"},
+  {k:'aur',mm:22,nome:'Antoniniano di Aureliano',dato:'Pavia, 274 · 22 mm · 3,44 g',rov:'Il Sole fra due prigionieri'},
+  {k:'num',mm:27,nome:'Nummo di Diocleziano',dato:'Aquileia, 303 · 27 mm · 9,04 g',rov:'La dea Moneta con la bilancia'}];
 function disegnaMoneta(svg,S,W,H){
-  var C=(D.CURVE||{}).argento; if(!C) return; var P=C.punti;
-  var oriz=W/H>=1.15, pad=16, cx, cy, r, kb, cb, gb, fsN, zw=0;
-  if(oriz){ zw=Math.min(W*0.36,H*0.95); r=Math.min(zw*0.36,H*0.25); cx=pad+zw/2; cy=pad+r+14; fsN=Math.min(62,zw/3.2); kb=[pad+zw/2,cy+r+22+fsN*.8,zw*0.78];
-    gb=[pad+zw+26,pad+6,W-(pad+zw+26)-pad,H-2*pad-4]; }
-  else { r=Math.min(W*0.17,H*0.14); cx=pad+r+2; cy=pad+r+8; fsN=Math.min(46,W/7.4); kb=[cx+r+22,pad+4,W-(cx+r+22)-pad]; gb=[pad,cy+r+26,W-2*pad,H-(cy+r+26)-2]; }
-  var defs=el('defs',null,svg), met=gradMetallo(defs,'ig-met'), oro=gradMetallo(defs,'ig-oro'); oro(METALLI.oro.map(function(c){ return 'rgb('+c.join(',')+')'; }));
-  /* Luce obliqua sul solo busto, comune ai conii. */
-  var luce=el('linearGradient',{id:'ig-rilievo',gradientUnits:'userSpaceOnUse',x1:-29,y1:-38,x2:22,y2:32},defs);
-  [[0,'#000',.44],[.39,'#000',.25],[.57,'#fff',.46],[.72,'#fff',.05],[1,'#000',.46]].forEach(function(q){ el('stop',{offset:q[0],'stop-color':q[1],'stop-opacity':q[2]},luce); });
-  var lu=el('linearGradient',{id:'ig-luccica',gradientUnits:'userSpaceOnUse',x1:-70,y1:-100,x2:70,y2:100},defs);
-  [[0,0],[.42,0],[.5,.6],[.58,0],[1,0]].forEach(function(q){ el('stop',{offset:q[0],'stop-color':'#fff','stop-opacity':q[1]},lu); });
-  var ag=el('linearGradient',{id:'ig-ag',gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:0,y2:0},defs); el('stop',{offset:0,'stop-color':'#C9CDD3'},ag); el('stop',{offset:.55,'stop-color':'#C89A78'},ag); el('stop',{offset:1,'stop-color':'#B8693A'},ag);
-  var al=el('linearGradient',{id:'ig-agl',gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:0,y2:0},defs); el('stop',{offset:0,'stop-color':'#6F7680'},al); el('stop',{offset:1,'stop-color':'#8A4A26'},al);
-  var rv=el('clipPath',{id:'ig-rv'},defs), rvR=el('rect',{x:0,y:0,width:0,height:H},rv);
-  /* la curva */
-  var tkx=gb[2]>480?[235,250,260,268,274,284,294,301,308]:gb[2]>300?[235,260,274,294,308]:[235,268,308];
-  var c=grafico(svg,gb,{x0:235,x1:308,y0:0,y1:50,tx:tkx,ty:gb[3]>220?[0,10,20,30,40,50]:[0,25,50],sopra:4,fy:function(v){ return v?v+'%':''; }});
-  [ag,al].forEach(function(g){ g.setAttribute('y1',r1(c.y(45))); g.setAttribute('y2',r1(c.y(0))); });
-  var gd=el('g',{'clip-path':'url(#ig-rv)'},svg), dl=P.map(function(p,i){ return (i?'L':'M')+xy([c.x(p[0]),c.y(p[1])]); }).join('');
-  el('path',{d:dl+'L'+xy([c.x(308),c.B])+'L'+xy([c.x(235),c.B])+'Z',fill:'url(#ig-ag)','class':'ig-ag-area'},gd); el('path',{d:dl,'class':'ig-linea metallo'},gd);
-  rvR.setAttribute('x',c.L-6); c.sopra();
-  /* la moneta */
-  var gm=el('g',{'class':'ig-mon-posto'},svg), ombra=el('ellipse',{cx:r1(cx),cy:r1(cy+r*1.06),rx:r1(r*0.86),ry:r1(r*0.12),'class':'ig-mon-ombra'},gm), mon=el('g',null,gm), luc=lu;
-  var MON=['den','gal','cla','aur','num'].map(function(k){ return moneta(mon,'ig-met',k); });      // una moneta per momento: 235, 260, 268, 274, 294 e 301
-  /* il contatore e la barra */
-  var gk=el('g',{'class':'ig-conta'},svg), an=oriz?'middle':'start', tN, tL, tA, bw=oriz?kb[2]:Math.min(kb[2],190), bx=oriz?kb[0]-bw/2:kb[0], by;
-  if(oriz){ tA=tx(gk,kb[0],Math.max(14,cy-r-16),'ig-k-anno','',an); tN=tx(gk,kb[0],kb[1],'ig-k-num','',an); tL=tx(gk,kb[0],kb[1]+22,'ig-k-lab',"d'argento nella moneta",an); by=kb[1]+40; }
-  else { tA=tx(gk,kb[0],kb[1]+12,'ig-k-anno',''); tN=tx(gk,kb[0],kb[1]+14+fsN*.88,'ig-k-num',''); tL=tx(gk,kb[0],kb[1]+14+fsN*.88+18,'ig-k-lab',"d'argento nella moneta"); by=kb[1]+14+fsN*.88+30; }
-  tN.style.fontSize=fsN+'px';
-  var barra=el('g',{'class':'ig-barra-lega'},gk); el('rect',{x:r1(bx),y:r1(by),width:r1(bw),height:9,rx:4.5,'class':'ig-barra-rame'},barra);
-  var bAg=el('rect',{x:r1(bx),y:r1(by),width:0,height:9,rx:4.5,'class':'ig-barra-ag'},barra), tBa=tx(barra,bx,by+24,'ig-leg','argento');
-  /* note, cursore */
-  var T0=1250, fer=MONETA.momenti.map(function(m){ return {anno:m[0],sosta:2600}; }); fer.push({anno:308,sosta:0});
-  var tm=Tempo(235,fer,{inizio:3300,vel:38,min:800}), n=MONETA.momenti.length;
-  var segni=MONETA.momenti.map(function(m,i){ return {t:tm.arrivi[i],fine:tm.arrivi[i+1],g:el('circle',{cx:r1(c.x(m[0])),cy:r1(c.y(valore(P,m[0]))),r:4,'class':'ig-segno'},svg)}; });
-  var cur=el('g',{'class':'ig-cursore'},svg), cl=el('line',{x1:0,x2:0,y1:6,y2:0,'class':'ig-cur-linea'},cur); el('circle',{r:9,'class':'ig-cur-alone'},cur); el('circle',{r:5,'class':'ig-cur-punto metallo'},cur);
-  var lineaPx=P.map(function(p){ return [c.x(p[0]),c.y(p[1])]; });
-  segni.forEach(function(sg,i){ var m=MONETA.momenti[i]; sg.fine=sg.t+2450; sg.n=nota(svg,{x:c.x(m[0]),y:c.y(valore(P,m[0])),anno:m[0],testo:m[2],box:[c.L,c.T-2,c.R,c.B],maxW:oriz?230:170,linea:lineaPx}); });
-  /* il finale: il solido d'oro, nell'angolo alto a destra della curva, dove la linea è ormai bassa */
-  var tSol=tm.arrivi[n]+900, rs=Math.min(r*0.72,(c.B-c.T)*0.26,62), sxo=c.R-rs-8, syo=c.T+rs+6;
-  var gso=el('g',{'class':'ig-solido'},svg), sol=el('g',{transform:'translate('+r1(sxo)+','+r1(syo)+') scale('+r1(rs/100*1000)/1000+')'},gso); moneta(sol,'ig-oro','sol');
-  var ts1=tx(gso,sxo-rs-12,syo-4,'ig-sol-1',"il solido d'oro",'end'), ts2=tx(gso,sxo-rs-12,syo+15,'ig-sol-2','309–312','end');
+  var C=(D.CURVE||{}).argento; if(!C) return; var P=C.punti, i;
+  var oriz=W/H>=1.15, basso=oriz&&H<400, sm=!oriz||basso, defs=el('defs',null,svg);
+  function sfuma(id,o,l){ var g=el(o.x1==null?'radialGradient':'linearGradient',{id:id},defs); for(var q in o) g.setAttribute(q,o[q]); l.forEach(function(s){ el('stop',{offset:s[0],'stop-color':s[1],'stop-opacity':s[2]==null?1:s[2]},g); }); return 'url(#'+id+')'; }
+  /* ---------- le misure ---------- */
+  var ph=Math.round(H*(basso?.64:oriz?.585:.545)), Dm=Math.min(ph-(basso?66:oriz?110:98),W*(oriz?.36:.44)), cy=(basso?12:oriz?24:14)+Dm/2, xa=oriz?W*.25:W*.255, xb=oriz?W*.75:W*.745, r27=Dm/2, yb=cy+Dm/2;
+  function rm(mm){ return r27*mm/27; }
+  /* ---------- il ripiano ---------- */
+  el('rect',{x:0,y:0,width:W,height:ph,rx:14,fill:sfuma('ig-mn-tav',{cx:.5,cy:.32,r:.85},[[0,'#FBF3E2'],[.55,'#EDDDBF'],[1,'#D3BA90']])},svg);
+  /* ---------- la moneta ---------- */
+  var om=el('ellipse',{cx:r1(xa),cy:r1(cy+r27*.1),rx:10,ry:10,'class':'ig-mn-om'},svg), gM=el('g',{'class':'ig-f'},svg);
+  function foto(k,par){ var im=el('image',{x:-100,y:-100,width:200,height:200,preserveAspectRatio:'none','class':'ig-mn-foto'},par||gM); href(im,'img/infografiche/monete/'+k+'.webp'); fissa(im,'display','none'); return im; }
+  var FO=MONETE.map(function(m){ return [foto(m.k+'0'),foto(m.k+'1')]; }), nuova=foto('aurn'), oro=foto('sol0');
+  var lc=el('clipPath',{id:'ig-mn-cl'},defs); el('circle',{r:95},lc); var gL=el('g',{'clip-path':'url(#ig-mn-cl)'},gM), lu=el('rect',{x:-60,y:-130,width:70,height:260,fill:sfuma('ig-mn-lu',{x1:0,x2:1,y1:0,y2:0},[[0,'#fff',0],[.5,'#fff',.5],[1,'#fff',0]])},gL);
+  /* ---------- il disco dei metalli ---------- */
+  var gD=el('g',{'class':'ig-f'},svg); el('ellipse',{cx:r1(xb),cy:r1(cy+r27*.1),rx:r1(r27*.76),ry:r1(r27*.76),'class':'ig-mn-om vis'},gD);
+  var gd=el('g',null,gD), gm=el('g',null,gd); el('circle',{r:100,cy:4,fill:'#6E3516'},gm); el('circle',{r:100,fill:sfuma('ig-mn-ra',{x1:.1,y1:0,x2:.9,y2:1},[[0,'#F4C29B'],[.35,'#CB7D4B'],[.62,'#A85B2E'],[1,'#7C3E1B']])},gm); el('circle',{r:95,fill:'none',stroke:'#F7D3B4','stroke-opacity':.55,'stroke-width':1.6},gm);
+  var ag=el('circle',{r:1,fill:sfuma('ig-mn-ag',{x1:.1,y1:0,x2:.9,y2:1},[[0,'#FFFFFF'],[.35,'#DCE0E6'],[.65,'#AEB5BF'],[1,'#7F8893']]),stroke:'#5D2C12','stroke-opacity':.5,'stroke-width':1.5},gm);
+  /* ---------- le scritte sotto ---------- */
+  function riga(x,y,cl,fs){ var t=tx(svg,x,y,'ig-mn-s '+cl,'','middle'); t.style.fontSize=fs+'px'; return t; }
+  var y1=yb+(basso?18:oriz?34:27), tN=riga(xa,y1,'ig-mn-nome',basso?13:oriz?21:14.5), tD=riga(xa,y1+(basso?14:oriz?20:17),'ig-mn-dato',basso?10.5:oriz?13:11), tR=riga(xa,y1+(basso?27:oriz?39:33),'ig-mn-rov',basso?11:oriz?14.5:12.5);
+  var tP=riga(xb,y1+(basso?7:oriz?16:12),'ig-mn-num',basso?25:oriz?46:31), tL=riga(xb,y1+(basso?23:oriz?38:31),'ig-mn-dato',basso?11:oriz?13.5:12);
+  function giusta(t,max,fs){ t.style.fontSize=fs+'px'; var l=largo(t); if(l>max) t.style.fontSize=r1(fs*max/l)+'px'; }
+  /* il doppio valore del 301 */
+  var gX=el('g',{'class':'ig-mn-due'},svg); el('circle',{cx:r1(xa+r27*.8),cy:r1(cy-r27*.72),r:basso?15:oriz?27:18},gX); var tX=tx(gX,xa+r27*.8,cy-r27*.72+(basso?5:oriz?9:6),'ig-mn-due-t','×2','middle'); tX.style.fontSize=(basso?15:oriz?25:17)+'px';
+  /* ---------- la curva ---------- */
+  var gb=[8,ph+(basso?8:14),W-16,H-ph-(basso?8:14)-2], c=grafico(svg,gb,{x0:oriz?230:226,x1:310,y0:0,y1:50,tx:oriz?[235,250,260,268,274,284,294,301,308]:[235,250,260,274,294,308],ty:gb[3]>150?[0,10,20,30,40,50]:[0,25,50],sopra:4,fy:function(v){ return v?v+'%':''; }});
+  var rv=el('clipPath',{id:'ig-mn-rv'},defs), rR=el('rect',{x:0,y:0,width:0,height:H},rv), gd2=el('g',{'clip-path':'url(#ig-mn-rv)'},svg), dl=P.map(function(p,j){ return (j?'L':'M')+xy([c.x(p[0]),c.y(p[1])]); }).join('');
+  el('path',{d:dl+'L'+xy([c.x(308),c.B])+'L'+xy([c.x(235),c.B])+'Z',fill:sfuma('ig-mn-ar',{x1:0,y1:0,x2:0,y2:1},[[0,'#C3C9D1',.95],[1,'#DDE1E6',.35]])},gd2); el('path',{d:dl,'class':'ig-linea ig-mn-linea'},gd2); c.sopra();
+  var rs=basso?11:oriz?19:12.5, TT=MONETA.momenti, seg=TT.map(function(m,j){ if(j===5) return null; var x=c.x(m[0]), y=c.y(valore(P,m[0])), g=el('g',{'class':'ig-mn-seg'},svg), s=rs*MONETE[j].mm/21, yy=Math.max(c.T+s,y-s-(basso?5:9)); if(j===0) x+=s*.9; var k=el('image',{x:r1(x-s),y:r1(yy-s),width:r1(2*s),height:r1(2*s)},g); href(k,'img/infografiche/monete/'+(j===3?'aurn':MONETE[j].k+'0')+'.webp'); el('circle',{cx:r1(c.x(m[0])),cy:r1(y),r:3.6,'class':'ig-mn-punto'},g); return g; });
+  var cur=el('g',{'class':'ig-f'},svg); el('line',{x1:0,x2:0,y1:0,y2:0},cur); el('circle',{r:oriz?6:5,'class':'ig-mn-cur'},cur);
+  /* ---------- il solido ---------- */
+  var gS=el('g',{'class':'ig-f'},svg), sx=xb, s1=testoM('ig-mn-sol',"Il solido d'oro",cy-(basso?14:oriz?26:20),basso?20:oriz?36:19), s2=testoM('ig-mn-num','309-312',cy+(basso?12:oriz?18:10),basso?20:oriz?34:23), s3=testoM('ig-mn-dato vis','stabile per secoli',cy+(basso?30:oriz?46:33),basso?12:oriz?16:13);
+  function testoM(cl,s,y,fs){ var t=tx(gS,sx,y,cl,s,'middle'); t.style.fontSize=fs+'px'; if(cl==='ig-mn-num') t.style.opacity=1; return t; }
+  var raggi=el('circle',{cx:r1(xa),cy:r1(cy),r:r1(r27*1.5),fill:sfuma('ig-mn-gl',{cx:.5,cy:.5,r:.5},[[0,'#FFE39A',.95],[.55,'#FFDB85',.5],[1,'#FFDB85',0]]),'class':'ig-f'},svg); svg.insertBefore(raggi,om);
+  /* ---------- il tempo ---------- */
+  var T0=500, SO=5000, tm=Tempo(235,TT.map(function(m){ return {anno:m[0],sosta:SO}; }).concat([{anno:308,sosta:0}]),{inizio:1700,vel:34,min:800}), n=TT.length, A=tm.arrivi, tS=A[n-1]+SO+500, visto='';
+  A[0]=1700;
   S.passo=function(t){
-    var a=tm.anno(t), v=valore(P,a), ks=clamp(v/45,0,1), f=fase(t,T0,T0+1800), fe=E.out(f);
-    var im=0, fl=1; for(var q=1;q<n;q++){ if(t>=tm.arrivi[q]) im=q; var dq=(t-tm.arrivi[q])/260; if(q<5&&dq>-1&&dq<1) fl=Math.min(fl,Math.abs(dq)); }      // a ogni momento la moneta gira e cambia
-    im=Math.min(im,4); MON.forEach(function(m,q){ fissa(m,'display',q===im?'inline':'none'); });
-    met([0,1,2].map(function(i){ var a=METALLI.rame[i], b=METALLI.argento[i], kk=im===3?.86:ks, s=im===2?.62:1; return 'rgb('+a.map(function(cc,j){ return Math.round((cc+(b[j]-cc)*kk)*s); }).join(',')+')'; }));      // il 274 col velo d'argento; il 268 scuro, come la moneta guardata
-    var giro=(1-fe)*Math.PI*5, sx=Math.cos(giro)*Math.max(.03,fl), sc=r/100, dy=-46*(1-E.out(fase(t,T0,T0+1100)));
-    fissa(mon,'transform','translate('+r1(cx)+','+r1(cy+dy)+') scale('+(Math.round(sx*sc*1000)/1000)+','+(Math.round(sc*1000)/1000)+')');
-    cls(gm,'vis',t>=T0); fissa(ombra,'rx',r1(r*0.86*CONI[['den','gal','cla','aur','num'][im]].k*Math.max(.15,Math.abs(sx))));
-    var lp=-1.4; [[T0+1500,T0+2700]].concat(segni.map(function(sg){ return [sg.t,sg.t+1200]; })).forEach(function(w){ if(t>=w[0]&&t<=w[1]) lp=lerp(-1.3,1.3,E.io(fase(t,w[0],w[1]))); });
-    fissa(luc,'gradientTransform','translate('+r1(lp*170)+',0)');
-    var mostra=t>=T0+700, vv=v*E.out(fase(t,T0+700,T0+2200))+(1-E.out(fase(t,T0+700,T0+2200)))*0;
-    cls(gk,'vis',mostra); scrivi(tN,virgola(Math.round(vv*10)/10)+'%'); scrivi(tA,'ANNO '+Math.round(a));
-    fissa(bAg,'width',r1(bw*clamp(vv/100,0,1)));
-    c.vis(t>=T0+900);
-    var xr=c.x(a), yr=c.y(v); fissa(rvR,'width',r1(Math.max(0,xr-c.L+6))); fissa(cur,'transform','translate('+r1(xr)+','+r1(yr)+')'); fissa(cl,'y2',r1(c.B-yr)); cls(cur,'vis',t>=T0+1200&&t<tSol);
-    segni.forEach(function(sg){ cls(sg.g,'vis',t>=sg.t); cls(sg.n,'vis',t>=sg.t&&t<sg.fine); });
-    var fs=fase(t,tSol,tSol+1300); cls(gso,'vis',fs>0); fissa(sol,'transform','translate('+r1(sxo+(1-E.out(fs))*60)+','+r1(syo)+') rotate('+r1((1-E.out(fs))*120)+') scale('+r1(rs/100*Math.max(.01,E.back(fs))*1000)/1000+')');
-    cls(ts1,'vis',fs>=.6); cls(ts2,'vis',fs>=.6); var fin=t>=tSol; if(tL._fin!==fin){ tL._fin=fin; tL.textContent=''; var nr=avvolgi(tL,fin?"d'argento nel 308 · era il "+P[0][1]+'% nel 235':"d'argento nella moneta",oriz?zw*0.98:W-kb[0]-pad,16); fissa(barra,'transform','translate(0,'+(nr-1)*16+')'); }
+    var a=tm.anno(t), v=valore(P,a), q=0, j; for(j=1;j<n;j++) if(t>=A[j]-260) q=j;
+    var im=Math.min(q,4), m=MONETE[im], sol=t>=tS, tq=t-A[q], giro=1, faccia=0, sc, F;
+    /* la moneta gira: al cambio di momento, e a metà della sosta per mostrare il rovescio */
+    if(q<5&&q>0&&t<A[q]+260&&t>A[q]-520) giro=Math.min(1,Math.abs(t-(A[q]-260))/260);
+    if(q!==5){ var g0=SO*.56, g1=SO*.94; if(tq>g0&&tq<g1+600&&!sol){ F=clamp((tq-g0)/520,0,1); giro=Math.min(giro,Math.abs(Math.cos(F*Math.PI))); faccia=F>.5?1:0; if(q===4&&tq>g1){ F=clamp((tq-g1)/520,0,1); giro=Math.min(giro,Math.abs(Math.cos(F*Math.PI))); faccia=F>.5?0:1; } } else if(tq>=g1+600) faccia=q===4?0:1; }
+    var ingr=E.out(fase(t,T0,T0+1100)), lancio=(1-ingr); if(lancio>0) giro=Math.abs(Math.cos(lancio*Math.PI*4));
+    if(sol){ F=fase(t,tS,tS+900); giro=Math.abs(Math.cos((1-E.out(F))*Math.PI*2.5)); faccia=0; }
+    var R=sol?r27*(.74+.26*E.out(fase(t,tS,tS+1200))):rm(m.mm); sc=R/100;
+    var gx=Math.max(.04,giro); fissa(gM,'transform','translate('+r1(xa)+','+r1(cy-lancio*r27*.5)+') scale('+(sc*gx).toFixed(4)+','+sc.toFixed(4)+')'); cls(gM,'vis',t>=T0); cls(om,'vis',t>=T0);
+    fissa(om,'rx',r1(R*1.04*Math.max(.2,gx))); fissa(om,'ry',r1(R*1.02));
+    var fresca=im===3&&!sol&&!faccia&&tq<SO*.4, velo=im===3&&tq>SO*.3&&tq<=SO*.4?1-(tq-SO*.3)/(SO*.1):fresca?1:0;
+    FO.forEach(function(f,z){ fissa(f[0],'display',!sol&&z===im&&!faccia?'inline':'none'); fissa(f[1],'display',!sol&&z===im&&faccia?'inline':'none'); });
+    fissa(nuova,'display',velo>0?'inline':'none'); fissa(nuova,'opacity',velo.toFixed(2)); fissa(oro,'display',sol?'inline':'none');
+    var lp=-1; [sol?tS+500:A[q]+250,q!==5&&!sol?A[q]+SO*.56+560:-9999].forEach(function(z){ if(t>z&&t<z+1100) lp=(t-z)/1100; }); fissa(gL,'display',lp>=0?'inline':'none'); if(lp>=0) fissa(lu,'transform','translate('+r1(lerp(-90,170,E.io(lp)))+',0) rotate(18)');
+    /* i metalli */
+    var Rv=lerp(rm(MONETE[Math.max(0,im-1)].mm),rm(m.mm),im?fase(t,A[im]-500,A[im]+100):1)/100, vv=v*E.out(fase(t,T0+500,T0+1600)); fissa(gd,'transform','translate('+r1(xb)+','+r1(cy)+') scale('+Rv.toFixed(4)+')'); fissa(ag,'r',r1(100*Math.sqrt(vv/100))); cls(gD,'vis',t>=T0+300&&!sol);
+    /* le scritte */
+    var st=sol?'sol':q+(faccia?'r':fresca?'n':'d'); if(st!==visto){ visto=st; var mx=oriz?W*.44:W*.49; tN.textContent=sol?'Solido di Costantino':m.nome; giusta(tN,mx,basso?13:oriz?21:14.5); tD.textContent=sol?'Treviri, 310-313':m.dato; giusta(tD,mx,basso?10.5:oriz?13:11);
+      tR.textContent=sol?'':q===5?'stessa moneta, valore doppio':faccia?m.rov:fresca?"appena coniata: velo d'argento":im===3?"come appare oggi":''; giusta(tR,mx,basso?11:oriz?14.5:12.5); }
+    var vs=t>=T0+500; [tN,tD,tR].forEach(function(e){ cls(e,'vis',vs); }); cls(tP,'vis',vs&&!sol); cls(tL,'vis',vs&&!sol); var sp=q===2&&!sol&&vv<3.5?'meno del 3%':Math.round(vv)+'%'; if(tP.textContent!==sp){ var cr=tP.textContent.length>3!==sp.length>3; scrivi(tP,sp); if(cr) giusta(tP,W*.4,(basso?25:oriz?46:31)*(sp.length>3?.72:1)); } scrivi(tL,"d'argento, il resto altri metalli");
+    cls(gX,'vis',q===5&&tq>500&&!sol); cls(gS,'vis',t>=tS+500); cls(raggi,'vis',sol);
+    /* la curva */
+    c.vis(t>=T0+200); var x=c.x(a), y=c.y(v); fissa(rR,'width',r1(Math.max(0,x+.5))); fissa(cur,'transform','translate('+r1(x)+','+r1(y)+')'); cls(cur,'vis',t>=T0+800&&!sol);
+    seg.forEach(function(s,z){ if(s){ cls(s,'vis',t>=A[z]); cls(s,'ora',!sol&&z===im); } });
   };
-  S.dura=tSol+5200;
-  S.battute=MONETA.momenti.map(function(m,i){ return {t:tm.arrivi[i],anno:m[0],testo:m[1]}; }).concat([{t:tSol,anno:'309–312',testo:MONETA.solido}]);
+  S.dura=tS+5600;
+  S.battute=TT.map(function(m,j){ return {t:A[j],anno:m[0],testo:m[1]}; }).concat([{t:tS,anno:'309–312',testo:MONETA.solido}]);
 }
 
 /* ======================================================================
@@ -1711,7 +1645,7 @@ function disegnaPantheon(svg,S,W,H){
      l'altare della Vittoria e i fondi per i riti», «le fonti divergono»; protagonisti: Eugenio 392-394. Sul nastro, 392-394 è segnato incerto.
    Dalla tappa del 384 si apre sul primo quadro del 357 (campo da di INFO). */
 var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio del 283 alla chiesa di Sant'Adriano",
-  fasi:[["Il Foro","Nel Foro romano sorge la Curia, l'edificio in cui si riunisce il Senato. Qui è rappresentata come appare nel modello della città nel 300, dopo la ricostruzione."],
+  fasi:[["Prima del 283","Nel Foro romano sorge la Curia, l'edificio in cui si riunisce il Senato. È quella di Augusto, con un portico davanti: qui è disegnata secondo l'ipotesi dell'archeologo Fatucci (2009)."],
     ["283","Al tempo dell'imperatore Carino (283-285) un incendio colpisce il Foro. La Curia brucia."],
     ["284-305","Diocleziano la fa ricostruire: un'aula di 25 metri per 18. È quella che si vede ancora oggi."],
     ["284-305","L'edificio è in calcestruzzo rivestito di mattoni, con un robusto sostegno (contrafforte) a ogni angolo. La parte inferiore della facciata è rivestita di lastre di marmo, quella superiore di stucco che imita blocchi di marmo bianco. Una scala conduce alla porta, alta quasi sei metri, sopra la quale si aprono tre grandi finestre. Le statue sul frontone, la parte superiore triangolare della facciata, non sono disegnate: le mostra solo un disegno del Cinquecento."],
@@ -1725,241 +1659,82 @@ var CURIA={ titolo:"La Curia nel tempo", sotto:"L'aula del Senato, dall'incendio
     ["625-638","Papa Onorio I trasforma la Curia nella chiesa del beato Adriano «ai Tre Fati» e aggiunge un'abside, uno spazio a pianta semicircolare. La facciata resta com'era: secondo Hülsen, molti frammenti dello stucco erano ancora visibili nel Cinquecento. La croce sul frontone è indicativa."],
     ["verso il 1660","Le porte di bronzo rimangono nella Curia per più di mille anni. Verso il 1660 l'architetto Borromini le trasferisce nella basilica di San Giovanni in Laterano, dove si trovano ancora oggi."],
     ["Oggi","La Curia è ancora in piedi: è stata una chiesa per più di mille anni. Così è arrivata fino a noi."]],      // 7 dicembre 2026: «fino al Novecento» non aveva una fonte letta (riserva 336); chiesa dal 625-638 (Liber Pontificalis) e ancora nel restauro del 1654 (Platner e Ashby, «Curia Iulia», p. 145)
-  fonte:"Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e il trasferimento delle porte al Laterano a opera di Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non precisano quando. Dopo i Goti la Curia «rimase abbandonata» per Hülsen (Il Foro Romano, 1905) ed era ancora «sostanzialmente intatta» nel VI secolo per Augenti (1999). La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte ricostruttive, come nel modello della città in 3D; le statue sul frontone non sono disegnate (le mostra solo un disegno del Cinquecento; sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce è indicativa; l'incendio e il cantiere sono disegni; la Curia di prima del 283 è un contorno, con davanti il portico ricostruito da Fatucci (2009), che è un'ipotesi. L'altare raffigurato è generico. Le immagini sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
+  fonte:"Le scene in tre dimensioni sono ricostruzioni: le misure della facciata vengono dal modello della città, mentre persone, volti, edifici vicini, impalcature e forma delle fiamme sono indicativi. Del portico davanti alla Curia di Augusto si segue l'ipotesi di Fatucci (2009). L'interno: tre file di gradini per lato, altare in fondo alla sala, pavimento a rosette e cornucopie, marmo sulle pareti (voci «Curia Julia», che cita Claridge, e «Altar of Victory» della Wikipedia inglese); la statua d'oro della Vittoria su un globo e i senatori che, entrando, vi bruciano incenso e versano vino sono in Erodiano (V 5, 7). Dopo la rimozione dell'altare le fonti non dicono che cosa accadde alla statua: qui resta al suo posto. Tappe del 293, del 357, del 384, del 394 e del 630, schede del Foro e di Sant'Adriano e voci di Simmaco (Relazione III 8 e 10), di Ambrogio (Lettera 18, 8 e 32, nel latino annotato fra le fonti della pagina: traduzione nostra) e del Liber Pontificalis (vita di Onorio I) in questa pagina; per Eugenio e Paolino di Milano la tappa del 394 e il suo riquadro degli storici, che dice che le fonti divergono. L'incendio «di Carino», la ricostruzione di Diocleziano, le misure (25,20 per 17,61 metri), i contrafforti, il marmo e lo stucco della facciata, la scala, la porta di 5,90 metri, le tre finestre, l'abside di Onorio I e il trasferimento delle porte al Laterano a opera di Borromini vengono dalla voce «Curia Iulia» di Platner e Ashby (1929). L'altare fu rimesso «probabilmente» sotto Giuliano: le fonti non precisano quando. Dopo i Goti la Curia «rimase abbandonata» per Hülsen (Il Foro Romano, 1905) ed era ancora «sostanzialmente intatta» nel VI secolo per Augenti (1999). La facciata è uno schema: l'altezza dell'aula, la forma dei contrafforti, il numero dei gradini e la grandezza delle finestre sono scelte ricostruttive, come nel modello della città in 3D; le statue sul frontone non sono disegnate (le mostra solo un disegno del Cinquecento; sulle monete la Curia di Augusto ha in cima una Vittoria) e la croce è indicativa; l'incendio e il cantiere sono disegni; la Curia di prima del 283 è un contorno, con davanti il portico ricostruito da Fatucci (2009), che è un'ipotesi. L'altare raffigurato è generico. Le immagini sono fotogrammi della città in 3D di questa pagina negli anni indicati." };
+/* La Curia nel tempo, rifatta il 23 dicembre 2026 con tavole del plastico (src/plastico/curia.js): si parte dalla Curia di Augusto col suo portico (ipotesi di Fatucci 2009), poi
+   l'incendio, il cantiere, l'aula con l'altare della Vittoria che va e viene, l'abbandono, la chiesa, le porte. La fine è quella di prima: le fotografie della città del 384 e del 700 */
 function disegnaCuria(svg,S,W,H){
-  var oriz=W/H>=1.15, pad=oriz?18:12, defs=el('defs',null,svg), fasi=CURIA.fasi;
-  var T=[1400,5200,8600,12600,17600,22400,27400,31000,34400,41000,47000,51200,56800,61400], tFin=T[13]+6200;      // 14 quadri dal 26 novembre 2026: il secondo 357 e il 392-394 vengono da «L'altare della Vittoria»
-  var fb, rb, cb, rib=oriz?66:70;
-  if(oriz){ var fw=Math.round(W*(W<700?0.6:0.62)); fb=[pad,pad,fw,H-2*pad-rib-8]; rb=[pad,H-pad-rib,fw,rib]; cb=[pad+fw+24,pad+4,W-(pad+fw+24)-pad,H-2*pad-4]; }
-  else { var fh=Math.round(Math.min(H*0.56,(W-2*pad)*0.95)); fb=[pad,pad,W-2*pad,fh]; rb=[pad,H-rib-2,W-2*pad,rib]; cb=[pad,fb[1]+fh+12,W-2*pad,rb[1]-(fb[1]+fh+12)-6]; }
-  grad(defs,'ig-c-cielo',[[0,'#FBF6EC'],[1,'#EADFC9']]); grad(defs,'ig-c-bronzo',[[0,'#8C6A3A'],[.5,'#B48A4A'],[1,'#6F5129']],{x1:0,y1:0,x2:1,y2:0});
-  grad(defs,'ig-c-fuoco',[[0,'#FFF6DA'],[.35,'#FFD36A'],[.75,'#F0782E'],[1,'#C2381C',.85]],{x1:0,y1:1,x2:0,y2:0});
-  var clip=el('clipPath',{id:'ig-c-clip'},defs); el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],rx:12},clip);
-  var tav=el('g',{'class':'ig-c-tavola'},svg); el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],rx:12,fill:'url(#ig-c-cielo)','class':'ig-c-fondo'},tav);
-  var dentro=el('g',{'clip-path':'url(#ig-c-clip)'},tav);
-  /* la facciata, in metri (dal modello): larga 19, muri alti 24, frontone fino a 30; il terreno a quota 0. La scala lascia posto fino a 36,5 m: la croce della chiesa arriva a 34,6 e prima usciva dal riquadro (24 novembre 2026) */
-  /* se la colonna non ha posto per l'altare (telefono coricato: lo stesso conto di mostraA più sotto), l'altare va nella tavola: la facciata si sposta a sinistra perché il riquadro
-     dell'altare e il cartellino delle porte abbiano posto (29 novembre 2026: a 812 x 375 le scritte scendevano a 11 punti e uscivano dal riquadro) */
-  var fsA0=oriz?Math.min(60,cb[2]/4.4):Math.min(34,W/10.5), ay0=cb[1]+fsA0*.82+(oriz?64:48), altInTav=oriz&&!(Math.min(92,cb[3]-(ay0-cb[1])-30)>=40&&cb[2]>=230);
-  var xF=fb[2]*(altInTav?.34:oriz?.5:.35), s=Math.min(fb[2]/34,(fb[3]-20)/36.5,(xF-4)/13), x0=fb[0]+xF, y0=fb[1]+fb[3]-14, M=function(x,y){ return [x0+x*s,y0-y*s]; };      // 19 dicembre 2026: la fronte nuova va da -12,5 a +11,9 m; a sinistra della porta servono 13 m
-  function R(p,x1,y1,x2,y2,cl){ var a=M(x1,y2), c=M(x2,y1); return el('rect',{x:r1(a[0]),y:r1(a[1]),width:r1(c[0]-a[0]),height:r1(c[1]-a[1]),'class':cl},p); }
-  el('rect',{x:fb[0],y:r1(y0),width:fb[2],height:r1(fb[1]+fb[3]-y0),'class':'ig-c-suolo'},dentro);
-  /* la Curia di prima, nel 283: solo un contorno */
-  /* 19 dicembre 2026 (giro unico della Curia; js/monumenti.js, curiaAugustea): la Curia di Augusto ha il corpo largo 20 m come quella di Diocleziano, senza speroni, e davanti,
-     come ipotesi, il portico di Fatucci (2009): podio di 1,9 m, otto colonne di 6,5 m a 3,1, 6,7, 10,3 e 13,9 m dall'asse, trabeazione e terrazza fino a 10,4 m. Resta un contorno */
-  var prima=el('g',{'class':'ig-c-prima'},dentro), pr1=M(-10.03,0), pr2=M(10.03,24), pr3=M(0,29.5);
-  function porticoAntico(){ var d='', q, c=[-13.9,-10.3,-6.7,-3.1,3.1,6.7,10.3,13.9];
-    function ret(x1,y1,x2,y2){ var a=M(x1,y2), b=M(x2,y1); return 'M'+xy(a)+' H'+r1(b[0])+' V'+r1(b[1])+' H'+r1(a[0])+' Z '; }
-    d+=ret(-17,0,14.8,1.9)+ret(-14.3,8.4,14.3,10.4); for(q=0;q<8;q++) d+=ret(c[q]-.36,1.9,c[q]+.36,8.4); return d; }
-  el('path',{d:'M'+xy(pr1)+' V'+r1(pr2[1])+' L'+xy(pr3)+' L'+r1(pr2[0])+' '+r1(pr2[1])+' V'+r1(pr1[1]),'class':'ig-c-contorno'},prima);
-  el('path',{d:porticoAntico(),'class':'ig-c-contorno'},prima);
-  /* L'incendio del 283, rifatto il 24 novembre 2026 (l'utente: «l'incendio più bello e credibile»): il cielo scurito dal fumo e arrossato in basso, il bagliore sul suolo,
-     il contorno annerito della Curia di prima, fiamme a due strati (rosse fuori, chiare dentro) dal basso, dentro l'aula e sul tetto, faville che salgono, colonne di fumo che si
-     alzano e piegano. È un disegno: le fonti dicono solo che il fuoco devastò il Foro (EVENTI tetrarchia293), non come bruciò */
-  grad(defs,'ig-c-notte',[[0,'#4A3B33'],[.5,'#8A5536'],[1,'#E39150']]); grad(defs,'ig-c-fuoco-in',[[0,'#FFFDF0'],[.5,'#FFE7A0'],[1,'#FFC45E',0]],{x1:0,y1:1,x2:0,y2:0});
-  grad(defs,'ig-c-bagl',[[0,'#FFB050',.8],[.45,'#F07A2E',.35],[1,'#E0602A',0]],{r:.5,cx:.5,cy:.5});
-  var fuoco=el('g',{'class':'ig-c-fuoco'},dentro), Rf=caso(283);
-  el('rect',{x:fb[0],y:fb[1],width:fb[2],height:r1(y0-fb[1]),fill:'url(#ig-c-notte)','class':'ig-c-notte'},fuoco);
-  var bag=M(0,9); el('ellipse',{cx:r1(bag[0]),cy:r1(bag[1]),rx:r1(21*s),ry:r1(19*s),fill:'url(#ig-c-bagl)'},fuoco);
-  var bs=M(0,0); el('ellipse',{cx:r1(bs[0]),cy:r1(bs[1]+3),rx:r1(20*s),ry:r1(3.2*s),fill:'url(#ig-c-bagl)'},fuoco);      // il suolo illuminato
-  el('path',{d:'M'+xy(pr1)+' V'+r1(pr2[1])+' L'+xy(pr3)+' L'+r1(pr2[0])+' '+r1(pr2[1])+' V'+r1(pr1[1])+' Z','class':'ig-c-annerito'},fuoco); el('path',{d:porticoAntico(),'class':'ig-c-annerito'},fuoco);
-  function fiamma(par,x,y,h,lean){ var w=h*(.17+Rf()*.08), lx=lean*w*2, g=el('g',{transform:'translate('+xy(M(x,y))+')'},par), d=function(w2,h2,l2){ return 'M'+r1(-w2)+' 0 C'+r1(-w2)+' '+r1(-h2*.42)+' '+r1(-w2*.35+l2*.4)+' '+r1(-h2*.6)+' '+r1(l2)+' '+r1(-h2)+' C'+r1(w2*.45+l2*.4)+' '+r1(-h2*.62)+' '+r1(w2)+' '+r1(-h2*.4)+' '+r1(w2)+' 0 Q0 '+r1(w2*.55)+' '+r1(-w2)+' 0 Z'; };
-    var f1=el('path',{d:d(w*s,h*s,lx*s),fill:'url(#ig-c-fuoco)','class':'ig-c-fiamma'},g), f2=el('path',{d:d(w*s*.5,h*s*.62,lx*s*.6),fill:'url(#ig-c-fuoco-in)','class':'ig-c-fiamma dentro'},g);
-    f1.style.animationDelay=(-Rf()*1.3).toFixed(2)+'s'; f2.style.animationDelay=(-Rf()*1.1).toFixed(2)+'s'; }
-  var fumo=el('g',{'class':'ig-c-fumo'},fuoco), dietro=el('g',null,fuoco), davanti=el('g',null,fuoco), favi=el('g',{'class':'ig-c-faville'},fuoco), q;
-  for(q=0;q<7;q++){ var pf=M(-6+q*2.3+(Rf()-.5)*2,25+Rf()*5), fu=el('ellipse',{cx:r1(pf[0]),cy:r1(pf[1]),rx:r1((3.2+Rf()*2.4)*s),ry:r1((2.6+Rf()*2)*s),'class':'ig-c-fumo-n'},fumo);
-    fu.style.setProperty('--fx',r1((4+Rf()*5)*s)+'px'); fu.style.setProperty('--fy',r1(-(9+Rf()*6)*s)+'px'); fu.style.animationDelay=(-q*1.05)+'s'; }
-  var fermo=el('path',{d:macchia(M(2,30)[0],M(2,30)[1],13*s,4.5*s,7,12),'class':'ig-c-fumo-f'},fumo);      // la nube ferma sopra il tetto (si vede anche senza animazioni)
-  /* fiamme strette e di altezze diverse, sparse e non in file: la maggior parte dal basso (più alte al centro), qualcuna dentro l'aula, poche sul tetto, piegate dal vento */
-  /* il letto del fuoco: una fascia di lingue unite lungo il suolo e lungo il tetto, perché le fiamme non sembrino candele staccate */
-  function letto(par,P,n,h0,h1,cl,grd){ var pts=[]; for(var j=0;j<=n;j++){ var f=j/n*(P.length-1), a=Math.floor(Math.min(f,P.length-1.001)), e=f-a; pts.push([lerp(P[a][0],P[a+1][0],e),lerp(P[a][1],P[a+1][1],e)]); }
-    var d='M'+xy(M(pts[0][0],pts[0][1])); for(j=0;j<n;j++){ var p=pts[j], r=pts[j+1], hh=h0+Rf()*(h1-h0), tx_=(p[0]+r[0])/2+(Rf()-.3)*.8, ty=(p[1]+r[1])/2+hh;
-      d+=' Q'+xy(M(p[0]+.15,(p[1]+ty)/2+hh*.1))+' '+xy(M(tx_,ty))+' Q'+xy(M(r[0]-.15,(r[1]+ty)/2-hh*.05))+' '+xy(M(r[0],r[1])); }
-    for(j=n;j>=0;j--) d+=' L'+xy(M(pts[j][0],pts[j][1])); return el('path',{d:d+' Z',fill:'url(#'+grd+')','class':'ig-c-letto '+cl},par); }
-  letto(dietro,[[-9.6,0],[9.6,0]],16,2,5.5,'',  'ig-c-fuoco'); letto(dietro,[[-9.6,23.6],[0,29.6],[9.6,23.6]],12,1.2,3.4,'','ig-c-fuoco');
-  var FL=[]; for(q=0;q<30;q++){ var u=Rf(), fx=(Rf()-.5)*18.4, cen=1-Math.abs(fx)/9.2, zona=u<.78?0:u<.84?1:2;
-    FL.push(zona===0?[fx,Rf()*2.2,4+Rf()*5+cen*7,(Rf()-.4)*.7]:zona===1?[fx*.8,6+Rf()*8,3+Rf()*3.5,(Rf()-.3)*.8]:[fx*.85,22+Rf()*2.5+(1-Math.abs(fx)/9)*3,3+Rf()*4,.4+Rf()*.7]); }
-  FL.sort(function(a,b){ return b[2]-a[2]; }).forEach(function(f,j){ fiamma(j<12?dietro:davanti,f[0],f[1],f[2],f[3]); });
-  letto(davanti,[[-9.6,0],[9.6,0]],22,.8,2.4,'basso','ig-c-fuoco-in');      // davanti, basso e chiaro: il cuore del fuoco
-  for(q=0;q<18;q++){ var pv=M((Rf()-.5)*16,6+Rf()*20), fv=el('circle',{cx:r1(pv[0]),cy:r1(pv[1]),r:r1(Math.max(.9,(.18+Rf()*.2)*s))},favi);
-    fv.style.setProperty('--fx',r1((Rf()-.3)*5*s)+'px'); fv.style.setProperty('--fy',r1(-(7+Rf()*8)*s)+'px'); fv.style.animationDuration=(2+Rf()*1.8).toFixed(2)+'s'; fv.style.animationDelay=(-Rf()*3).toFixed(2)+'s'; }
-  /* la nuova Curia: sale dal basso dentro il cantiere */
-  var cpC=el('clipPath',{id:'ig-c-sale'},defs), cpR=el('rect',{x:fb[0],y:r1(y0),width:fb[2],height:0},cpC);
-  var nuova=el('g',{'clip-path':'url(#ig-c-sale)'},dentro), fac=el('g',null,nuova);
-  /* 29 novembre 2026, sulla voce «Curia Iulia» di Platner e Ashby letta per intero e sul modello rifatto lo stesso giorno (js/monumenti.js, curiaAula e curiaScala): aula larga
-     17,61 m (prima 19), «a huge buttress at each angle», marmo in basso e stucco «in imitation of white marble blocks» in alto, «A flight of steps», porta «5.90 metres in height»
-     (prima 10,4), «Over the door were three large windows» (centri a ±5,5 m, da 10,5 a 16,5 m, archi in cima come nel modello); niente portichetto: la voce non lo nomina.
-     Altezza (24 m), forma dei contrafforti (3 m, fino a 24,5), cinque gradini fino a 2,5 m e misura delle finestre: schema, come nel modello */
-  /* 19 dicembre 2026 (giro unico della Curia): la facciata rifatta sul modello nuovo (js/monumenti.js, CURIA2 e curiaRivestita, misure di Sangallo in Lanciani 1883): una linea
-     sola larga 24,4 m, da 12,5 m a sinistra dell'asse della porta a 11,9 a destra, speroni dei fianchi a filo (2,45 e 1,9 m), cornicione da 22,9 a 24 m, colmo a 29,5 m; ripiano
-     davanti alto 1,6 m e salita di lato verso l'Argileto, a destra (Boni 1900); porta alta 5,9 m sopra la soglia; tre finestre da 12,2 a 17,1 m; marmo fino a 7,9 m (stima);
-     zoccolo di pavonazzetto, fascia di portasanta di 0,65 m e cornice (Boni); stucco a 30 finti blocchi per filare (Colonna in Lanciani); mensole sotto cornicione e spioventi,
-     36 e 18 per lato; niente statue (le dice solo il disegno di Colonna). L'altezza dei filari (1 m) è uno schema */
-  var cXL=-12.475, cXR=11.925, cHb=22.9, cSo=1.6, cMa=7.9, cDa=12.2;
-  R(fac,cXL,0,cXR,24,'ig-c-stucco');
-  var blocchi=el('g',{'class':'ig-c-blocchi'},fac), bd='', lb=(cXR-cXL)/30;
-  for(var yb=cMa;yb<cHb-.05;yb+=1){ var a1=M(cXL,yb), a2=M(cXR,yb); bd+='M'+xy(a1)+' H'+r1(a2[0])+' '; var off=Math.round(yb-cMa)%2?lb/2:0; for(var xb=cXL+off+lb;xb<cXR-.05;xb+=lb){ var v1=M(xb,yb), v2=M(xb,Math.min(cHb,yb+1)); bd+='M'+xy(v1)+' V'+r1(v2[1])+' '; } }
-  el('path',{d:bd},blocchi);
-  /* la luce (24 novembre 2026, «i dettagli più curati»): il sole da sinistra schiarisce il muro e lo scurisce verso destra, la cornice getta un'ombra sotto di sé */
-  grad(defs,'ig-c-luce',[[0,'#FFFFFF',.22],[.55,'#FFFFFF',0],[1,'#5A4430',.16]],{x1:0,y1:0,x2:1,y2:0}); grad(defs,'ig-c-sotto',[[0,'#5A4430',.32],[1,'#5A4430',0]]);
-  R(fac,cXL,cMa,cXR,24,'ig-c-luce'); R(fac,cXL,cHb-1.5,cXR,cHb,'ig-c-sottocornice');
-  var zoccolo=R(fac,cXL,0,cXR,cMa,'ig-c-marmo'), zl=''; for(var xz=cXL+1.6;xz<cXR-.3;xz+=1.6){ var z1=M(xz,cSo+1.45), z2=M(xz,cMa); zl+='M'+xy(z1)+' V'+r1(z2[1])+' '; } el('path',{d:zl,'class':'ig-c-giunti'},fac);
-  R(fac,cXL,cSo,cXR,cSo+.7,'ig-c-pav'); R(fac,cXL,cSo+.7,cXR,cSo+1.35,'ig-c-pst'); R(fac,cXL,cSo+1.35,cXR,cSo+1.45,'ig-c-pav');      // zoccolo, fascia di portasanta, cornice
-  R(fac,cXL,cMa-.25,cXR,cMa+.1,'ig-c-cornice');      // il listello dove finisce il marmo
-  /* gli speroni dei fianchi, a filo della fronte fino sotto il cornicione: dal davanti si leggono solo come due fasce ai lati */
-  [[cXL,-10.025],[10.025,cXR]].forEach(function(q){ R(fac,q[0],cMa+.1,q[1],cHb,'ig-c-contraff'); R(fac,q[0],cMa+.1,q[1],cHb,'ig-c-luce'); });
-  var cornice=R(fac,cXL-.25,cHb,cXR+.25,24,'ig-c-cornice');
-  var f1=M(cXL-.25,24), f2=M(cXR+.25,24), f3=M(0,29.5); var frontone=el('path',{d:'M'+xy(f1)+' L'+xy(f3)+' L'+xy(f2)+' Z','class':'ig-c-frontone'},fac);
-  el('path',{d:'M'+xy(M(cXL-.45,23.9))+' L'+xy(M(0,29.65))+' L'+xy(M(cXR+.45,23.9)),'class':'ig-c-coppi'},fac);      // l'orlo dei coppi sulle due falde (tetto di coppi: scelta del modello)
-  var fi1=M(cXL+3.2,25.1), fi2=M(cXR-3.2,25.1), fi3=M(0,28.4); el('path',{d:'M'+xy(fi1)+' L'+xy(fi3)+' L'+xy(fi2)+' Z','class':'ig-c-timpano'},fac);
-  var md='', km, pm; for(km=0;km<36;km++){ pm=M(cXL+(km+.5)*(cXR-cXL)/36,cHb); md+='M'+xy(pm)+' v'+r1(.45*s)+' '; }      // le mensole: 36 sotto il cornicione, 18 sotto ogni spiovente (Colonna)
-  for(km=0;km<18;km++){ var u=(km+.5)/18; [[cXL-.25,0],[cXR+.25,0]].forEach(function(q){ pm=M(q[0]+(0-q[0])*u,24+5.5*u); md+='M'+xy(pm)+' v'+r1(.5*s)+' '; }); }
-  el('path',{d:md,'class':'ig-c-mensole'},fac);
-  var finestre=el('g',{'class':'ig-c-finestre'},fac); [[-5.3,3.3],[0,3.8],[5.3,3.3]].forEach(function(q){ var a=M(q[0]-q[1]/2,cDa), b=M(q[0]+q[1]/2,cDa+4.3), c=M(q[0],cDa+4.3+.61*2); el('path',{d:'M'+xy(a)+' V'+r1(b[1])+' Q'+r1(c[0])+' '+r1(c[1])+' '+r1(b[0])+' '+r1(b[1])+' V'+r1(a[1])+' Z'},finestre); });      // archi ribassati, come nel modello
-  [[-5.3,3.3],[0,3.8],[5.3,3.3]].forEach(function(q){ R(fac,q[0]-q[1]/2-.35,cDa-.45,q[0]+q[1]/2+.35,cDa,'ig-c-marmo'); });      // i davanzali
-  R(fac,-2.3,7.5,2.3,cMa,'ig-c-marmo'); R(fac,-2.3,cSo,-1.8,7.5,'ig-c-marmo'); R(fac,1.8,cSo,2.3,7.5,'ig-c-marmo');      // architrave e stipiti della porta
-  var vano=R(fac,-1.8,cSo,1.8,7.5,'ig-c-vano');
-  var porte=el('g',{'class':'ig-c-porte'},fac); [-1,1].forEach(function(sx){ var g=el('g',null,porte), a=M(sx<0?-1.75:0.05,cSo), b=M(sx<0?-0.05:1.75,7.45); el('rect',{x:r1(a[0]),y:r1(b[1]),width:r1(b[0]-a[0]),height:r1(a[1]-b[1]),fill:'url(#ig-c-bronzo)','class':'ig-c-battente'},g);
-    for(var k=0;k<4;k++){ var c1=M(sx<0?-1.5:.3,cSo+.35+k*1.38), c2=M(sx<0?-.3:1.5,cSo+1.4+k*1.38); el('rect',{x:r1(c1[0]),y:r1(c2[1]),width:r1(c2[0]-c1[0]),height:r1(c1[1]-c2[1]),'class':'ig-c-formella'},g); } });
-  /* dove vanno le porte (fase del 1660, dal commento del monumento curia: in San Giovanni in Laterano dal 1660): un cartellino chiaro a destra della facciata, sopra la strada
-     dei battenti, a capo se serve; prima era una riga corsiva sottile sopra la facciata e sul telefono non si leggeva (24 novembre 2026) */
-  var pVia=el('g',{'class':'ig-c-porte-via'},dentro), xV=M(12.3,0)[0]+10, wV=fb[0]+fb[2]-10-xV, yV=M(0,24)[1], fV=wV<150?13:14.5;
-  var pViaR=el('rect',{x:r1(xV),y:r1(yV),rx:9,'class':'ig-c-porte-via-f'},pVia), pViaT=el('text',{x:r1(xV+10),y:r1(yV+fV+5),'class':'ig-c-porte-via-t'},pVia); pViaT.style.fontSize=fV+'px';
-  var nV=adatta(pViaT,'verso San Giovanni in Laterano →',wV*.88-20,{lh:fV*1.25}), wT=0; fV=corpo(pViaT); [].forEach.call(pViaT.childNodes,function(ts){ wT=Math.max(wT,largo(ts)); });
-  pViaR.setAttribute('width',r1(Math.min(wV,wT*1.1+20))); pViaR.setAttribute('height',r1(nV*fV*1.25+12));
-  /* (fino al 18 dicembre 2026) la scala: cinque gradini fino alla soglia, 2,5 m più su (numero e larghezza: schema, come nel modello). Resta anche nella chiesa: Platner e Ashby dicono che dopo Onorio I
-     si seppellivano corpi «in the concrete core of the steps» (prima nel 630 la scala diventava più bassa) */
-  /* 19 dicembre 2026 (giro unico): non più una scala larga quanto la fronte ma il ripiano di Boni (1900), alto 1,6 m lungo tutta la fronte, e a destra, verso l'Argileto, otto
-     gradini di 20 cm che scendono lungo la facciata (come nel modello: numero e passo sono un nostro conto) */
-  var gradini=el('g',{'class':'ig-c-gradini'},fac); R(gradini,cXL,0,8.7,cSo,''); for(var kg=0;kg<7;kg++) R(gradini,8.7+kg*.4,0,8.7+(kg+1)*.4,cSo-.2*(kg+1),'');
-  /* le statue sul frontone non si disegnano più (19 dicembre 2026, come nel modello: le dà solo il disegno di Colonna del Cinquecento); il gruppo resta vuoto */
-  var statue=el('g',{'class':'ig-c-statue'},fac);
-  var cr=M(0,29.5), croce=el('path',{d:'M'+r1(cr[0])+' '+r1(cr[1])+' v'+r1(-4.6*s)+' M'+r1(cr[0]-1.3*s)+' '+r1(cr[1]-3.4*s)+' h'+r1(2.6*s),'class':'ig-c-croce'},fac);
-  /* il ponteggio del cantiere */
-  var ponteggio=el('g',{'class':'ig-c-ponteggio'},dentro), pd=''; for(var xp=-13.4;xp<=13;xp+=4.4){ var q1=M(xp,0), q2=M(xp,31); pd+='M'+xy(q1)+' V'+r1(q2[1])+' '; } for(var yp=3;yp<=30;yp+=3.5){ var h1=M(-13.4,yp), h2=M(13,yp); pd+='M'+xy(h1)+' H'+r1(h2[0])+' '; }
-  el('path',{d:pd},ponteggio);
-  /* il velo del Senato vuoto (593) */
-  var velo=el('rect',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],'class':'ig-c-velo'},dentro);
-  var quota=el('g',{'class':'ig-p-quota'},dentro), qa=M(cXL,-1.6), qb=M(cXR,-1.6); el('path',{d:'M'+xy(qa)+' H'+r1(qb[0])+' M'+r1(qa[0])+' '+r1(qa[1]-4)+' v8 M'+r1(qb[0])+' '+r1(qb[1]-4)+' v8'},quota);
-  /* la nota «facciata: schema» sta nella striscia del suolo, sotto i gradini, su una riga sola e più scura: sul telefono, su tre righe, finiva sullo zoccolo e sulle colonne
-     del portico e si leggeva poco (26 novembre 2026) */
-  var etS=tx(dentro,fb[0]+10,fb[1]+fb[3]-3,'ig-p-dida vis','','start'); etS.style.fill='#5F554B'; adatta(etS,'facciata: schema dal modello',fb[2]-20,{righe:1});
-  /* le fotografie: il Foro nel 300 (all'inizio), la Curia nel 384 e Sant'Adriano nel 700 (alla fine, prima e dopo) */
-  var X0=.805, Z0=-5.13, ry=-.867, fx2=Math.sin(ry), fz2=Math.cos(ry), hC=.8;      // 5 dicembre 2026: la Curia girata sul contorno dei resti (js/monumenti.js); le pose la seguono
-  /* la posa vicina (384 e 700, prima e dopo): 75 m davanti alla facciata, un poco a destra, a 29 m d'altezza; si vedono la facciata, un fianco coi contrafforti, la scala e la croce.
-     Prima (108 m, molto di lato e dall'alto) la Curia era piccola e nel 384 la copriva in parte un edificio bianco in primo piano (29 novembre 2026) */
-  var posaV={t:[X0,hC+1.2,Z0],c:[X0+fx2*7.5+fz2*2.2,hC+2.9,Z0+fz2*7.5-fx2*2.2]}, posaF={t:[X0+1,hC+.6,Z0-2],c:[X0+fx2*20+6,hC+12.5,Z0+fz2*20]};
-  var foto=[0,1,2].map(function(){ return el('image',{x:fb[0],y:fb[1],width:fb[2],height:fb[3],preserveAspectRatio:'xMidYMid slice','class':'ig-p-img'},dentro); }), fOk=[false,false,false], pCuria=null, cW=.5;
-  var cpW=el('clipPath',{id:'ig-c-wipe'},defs), cpWr=el('rect',{x:fb[0],y:fb[1],width:fb[2]/2,height:fb[3]},cpW); foto[1].setAttribute('clip-path','url(#ig-c-wipe)'); dentro.insertBefore(foto[2],foto[1]);      // il 384 sta sopra il 700 e si vede a sinistra della lama
- 
-  var lama=el('g',{'class':'ig-c-lama'},dentro); el('line',{x1:0,x2:0,y1:fb[1],y2:fb[1]+fb[3]},lama); el('circle',{cx:0,cy:r1(fb[1]+fb[3]/2),r:13},lama); el('path',{d:'M-4 '+r1(fb[1]+fb[3]/2-5)+' l-5 5 l5 5 M4 '+r1(fb[1]+fb[3]/2-5)+' l5 5 l-5 5','class':'ig-c-lama-f'},lama);
-  var dW1=tx(dentro,fb[0]+12,fb[1]+fb[3]-14,'ig-c-wipe-t','384 · la Curia','start'), dW2=tx(dentro,fb[0]+fb[2]-12,fb[1]+fb[3]-14,'ig-c-wipe-t','700 · Sant\'Adriano','end');
-  var pd=cursorePD(S,fb,'Prima e dopo: la Curia nel 384 e Sant\'Adriano nel 700',function(f){ return f<.15?'quasi tutto il 700, Sant\'Adriano':f>.85?'quasi tutto il 384, la Curia':'a sinistra il 384, a destra il 700'; },function(){ if(ultimoT!=null) S.passo(ultimoT); });
-  var dida=el('g',{'class':'ig-p-dida-f'},dentro), didaR=el('rect',{x:fb[0]+10,y:fb[1]+fb[3]-30,height:20,rx:10,'class':'ig-p-dida-fondo'},dida), didaT=tx(dida,fb[0]+20,fb[1]+fb[3]-16,'ig-p-dida-t','La città di questa pagina, anno 300');
-  fissa(didaR,'width',r1(largo(didaT)+20)); didaR.style.fill='rgba(20,14,10,.72)';      // più scuro: sul cielo chiaro del 300 il contrasto era 4 a 1 (29 novembre 2026)
-  var fCuria=fumetto(dentro,fb,'la Curia','dx');
-  fotogrammi('curia',[{a:300,posa:posaF,punti:[['curia',X0,hC+1.6,Z0]]},{a:384,posa:posaV,punti:[['curia',X0,hC+1.3,Z0]]},{a:700,posa:posaV}],null,Math.round(fb[2]),Math.round(fb[3]),[],function(i,r){ href(foto[i],r.url); fOk[i]=true; if(i===0&&r.p&&r.p.curia) pCuria=r.p.curia; if(i===1&&r.p&&r.p.curia) cW=clamp(r.p.curia[0],.3,.7); if(ultimoT!=null) S.passo(ultimoT); });
-  /* i fumetti sulla facciata */
-  function frac(x,y){ var p=M(x,y); return [(p[0]-fb[0])/fb[2],(p[1]-fb[1])/fb[3]]; }
-  var F={zoccolo:[fumetto(svg,fb,'lastre di marmo','sx'),frac(-6,5)],stucco:[fumetto(svg,fb,'stucco a finti blocchi','sx'),frac(-3,20.5)],finestre:[fumetto(svg,fb,'tre finestre','dx'),frac(5.3,14.5)],
-    porte:[fumetto(svg,fb,'porte di bronzo','dx'),frac(1,5.2)],contrafforti:[fumetto(svg,fb,'contrafforte','sx'),frac(-11.25,15)],scala:[fumetto(svg,fb,'scala','dx'),frac(10.3,.9)],      // 19 dicembre 2026: punti sulla facciata nuova; il cartellino delle statue non si mostra più (le statue non si disegnano)
-    croce:[fumetto(svg,fb,'croce: indicativa','dx'),frac(0,32)],misura:[fumetto(svg,fb,'fronte: 24,4 m','dx'),frac(8,-1.6)]};
-  /* le voci del 384 e del 593, sopra la tavola */
-  function carta(x,y,w,q,chi,cl){ var g=el('g',{'class':'ig-c-voce '+(cl||'')},svg), t=el('text',{x:r1(x+14),y:r1(y+24),'class':'ig-c-voce-t'},g), n=avvolgi(t,q,w-28,20), hh=n*20+44;
-    el('rect',{x:r1(x),y:r1(y),width:r1(w),height:r1(hh),rx:10,'class':'ig-c-voce-fondo'},g).parentNode.insertBefore(g.lastChild,g.firstChild); tx(g,x+14,y+24+n*20+6,'ig-c-voce-chi',chi); g._h=hh; return g; }
-  var vw=fb[2]<520?fb[2]-24:Math.min(fb[2]*0.47,300), simm=carta(fb[0]+12,fb[1]+14,vw,'«Non si può arrivare per una sola strada a un mistero così grande.»','Simmaco, Relazione III, 10','sx'),
-    ambr=carta(fb[0]+fb[2]-vw-12,fb[1]+14+(fb[2]<520?simm._h+8:46),vw,'«Ciò che voi ignorate, noi l\'abbiamo conosciuto dalla voce di Dio.»','Ambrogio, Lettera 18, 8','dx');
-  var dove=el('g',{'class':'ig-c-dove'},svg), dq=tx(dove,fb[0]+fb[2]/2,fb[1]+fb[3]*0.42,'ig-c-dove-t','«Dov\'è il Senato?»','middle'), fsq=Math.min(44,fb[2]/11); dq.style.fontSize=r1(fsq)+'px';
-  tx(dove,fb[0]+fb[2]/2,fb[1]+fb[3]*0.42+fsq*0.62+8,'ig-c-dove-chi','Gregorio Magno, 593','middle');
-  /* il nastro: Senato, altare, chiesa (con un salto fra il 700 e il 1660) */
-  var rx0=rb[0]+(oriz?82:70), rxB=rb[0]+rb[2]-(oriz?92:76), rx1=rb[0]+rb[2]-4, A0=250, A1=700;
-  var X=function(a){ return a<=A1?rx0+(a-A0)/(A1-A0)*(rxB-rx0):a<2000?rxB+26:rx1; }, gR=el('g',{'class':'ig-p-nastro'},svg), rh=11, ys=[rb[1]+6,rb[1]+6+rh+5,rb[1]+6+2*(rh+5)];
-  ['SENATO','ALTARE','CHIESA'].forEach(function(n,i){ tx(gR,rb[0],ys[i]+rh-2,'ig-p-n-et',n); });
-  var cpN=el('clipPath',{id:'ig-c-cn'},defs), cpNr=el('rect',{x:r1(rx0-2),y:r1(ys[0]-6),width:0,height:r1(3*(rh+5)+10)},cpN), gB=el('g',{'clip-path':'url(#ig-c-cn)'},gR);
-  function banda(i,a,b,cl){ return el('rect',{x:r1(X(a)),y:r1(ys[i]),width:r1(Math.max(2,X(b)-X(a)-1)),height:rh,rx:2,'class':'ig-c-b '+cl},gB); }
-  var ptC=el('pattern',{id:'ig-c-trat',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs); el('rect',{width:5,height:5,fill:'#EFE6D4'},ptC); el('rect',{width:2,height:5,fill:'#B8A98E'},ptC);
-  banda(0,250,283,'senato'); banda(0,283,305,'cantiere'); banda(0,305,603,'senato');
-  banda(1,305,357,'altare'); banda(1,357,382,'forse'); banda(1,392,394,'forse'); banda(2,625,638,'cantiere'); banda(2,638,700,'chiesa'); el('rect',{x:r1(rxB+8),y:r1(ys[2]),width:r1(rx1-rxB-8),height:rh,rx:2,'class':'ig-c-b chiesa'},gB);
-  /* il tratto incerto dell'altare (357-382 e 392-394) è a trattini, senza il punto di domanda: stava sotto la linea del cursore (26 novembre 2026) */
-  el('path',{d:'M'+r1(rxB+4)+' '+r1(ys[0]-3)+' l5 '+r1(3*(rh+5))+' M'+r1(rxB+9)+' '+r1(ys[0]-3)+' l5 '+r1(3*(rh+5)),'class':'ig-c-salto'},gR);
-  [[283,'283','middle'],[357,'357','end'],[384,'384','start'],[603,'603','end'],[638,'630','start'],[1660,'1660','middle'],[3000,'oggi','end']].filter(function(q){ return rxB-rx0>=300||q[0]!==357; }).forEach(function(q){ var x=q[0]===638?X(625):X(q[0]); tx(gR,x,ys[2]+rh+14,'ig-p-n-anno',q[1],q[2]); });
-  var cur=el('g',{'class':'ig-p-cur'},gR); el('line',{x1:0,x2:0,y1:r1(ys[0]-5),y2:r1(ys[2]+rh+3),'class':'ig-p-cur-l'},cur); el('circle',{cx:0,cy:r1(ys[0]-5),r:4,'class':'ig-p-cur-p'},cur);
-  /* la colonna: l'anno, lo stato, l'altare */
-  var gC=el('g',{'class':'ig-p-col-d'},svg), stretta=cb[2]<230, fsA=oriz?Math.min(60,cb[2]/4.4):Math.min(34,W/10.5), tA=tx(gC,cb[0],cb[1]+fsA*.82,'ig-p-anno',''), tSt=el('text',{x:r1(cb[0]),y:r1(cb[1]+fsA*.82+24),'class':'ig-p-stato'},gC);
-  var STATI=['L\'AULA DEL SENATO','L\'INCENDIO','LA RICOSTRUZIONE','LA FACCIATA','VIA L\'ALTARE','MA I RITI RESTANO','L\'ALTARE TORNA','VIA DI NUOVO','LA RICHIESTA RESPINTA','EUGENIO','IL SENATO SCOMPARE','SANT\'ADRIANO','LE PORTE DI BRONZO','ANCORA IN PIEDI'];
-  /* l'altare della Vittoria: un altare qualsiasi, che entra ed esce */
-  var ay=cb[1]+fsA*.82+(oriz?64:48), ah=Math.min(oriz?92:62,cb[3]-(ay-cb[1])-30), gA=el('g',{'class':'ig-c-altare-box'},gC), mostraA=ah>=40&&!stretta, ayQ=ay, inTav=false, xL=0, wL=0, fondoA=null;
-  /* senza posto nella colonna (telefono in piedi) l'altare va nella tavola, a destra della facciata: prima stava in alto a sinistra e copriva il frontone */
-  if(!mostraA){ inTav=true; mostraA=true; xL=M(12.5,0)[0]+8; wL=fb[0]+fb[2]-8-xL; ah=Math.min(44,fb[3]*0.19); ay=fb[1]+16; svg.appendChild(gA); fondoA=el('rect',{x:r1(xL),y:r1(ay-8),width:r1(wL),rx:10,'class':'ig-c-altare-fondo'},gA); }
-  var aw=ah*0.62, ax=inTav?xL+10:cb[0]+8, alt=el('g',{'class':'ig-c-altare'},gA), alGhost=el('g',{'class':'ig-c-altare-ombra'},gA);
-  function altare(p){ var P=function(x,y){ return xy([ax+x*aw,ay+y*ah]); };
-    el('path',{d:'M'+P(.05,1)+' L'+P(.95,1)+' L'+P(.95,.9)+' L'+P(.85,.86)+' L'+P(.85,.32)+' L'+P(.95,.27)+' L'+P(.95,.18)+' L'+P(.05,.18)+' L'+P(.05,.27)+' L'+P(.15,.32)+' L'+P(.15,.86)+' L'+P(.05,.9)+' Z'},p);
-    el('path',{d:'M'+P(.02,.18)+' Q'+P(.02,.06)+' '+P(.16,.08)+' L'+P(.84,.08)+' Q'+P(.98,.06)+' '+P(.98,.18)+' Z'},p); el('path',{d:'M'+P(.3,.45)+' Q'+P(.5,.38)+' '+P(.7,.45)+' L'+P(.7,.7)+' Q'+P(.5,.76)+' '+P(.3,.7)+' Z','class':'ig-c-altare-rilievo'},p); }
-  altare(alt); altare(alGhost);
-  var tX=ax+aw+(inTav?10:14), aT=el('text',{x:r1(tX),y:r1(ay+ah*(inTav?.3:.38)),'class':'ig-c-alt-tit'},gA), nT=1;
-  if(inTav) nT=adatta(aT,'l\'altare della Vittoria',xL+wL-10-tX,{lh:17}); else { aT.textContent='l\'altare della Vittoria'; if(tX+largo(aT)>cb[0]+cb[2]) aT.textContent='l\'altare'; }
-  var sX=inTav?xL+10:tX, sY=inTav?Math.max(ay+ah,ay+ah*.3+(nT-1)*17)+18:ay+ah*0.38+19, wS=inTav?wL-20:cb[0]+cb[2]-tX, aS=el('text',{x:r1(sX),y:r1(sY),'class':'ig-c-alt-st'},gA);
-  function statoA(s0){ if(aS._s===s0) return; aS._s=s0; aS.textContent=''; aS.style.fontSize=''; if(inTav){ adatta(aS,s0,wS,{lh:15}); return; } aS.textContent=s0; if(largo(aS)>wS) aS.style.fontSize='12px'; }
-  if(fondoA){ var nMax=1; ['nella Curia','tolto da Costanzo II','rimesso, probabilmente sotto Giuliano','tolto da Graziano','la richiesta di Simmaco è respinta','sotto Eugenio: le fonti divergono'].forEach(function(s0){ aS.textContent=''; nMax=Math.max(nMax,avvolgi(aS,s0,wS,15)); }); aS.textContent=''; fondoA.setAttribute('height',r1(sY+(nMax-1)*15+12-(ay-8))); }
-  var yQ=inTav?ayQ:ay+ah+22, gQ=el('g',{'class':'ig-p-cita'},gC), qVista=-2;
-  var CQ={5:["«Ordinò di toglierlo, non ordinò di rimetterlo.»","Ambrogio, Lettera 18, 32, su Costanzo II"],11:["«Fece la chiesa del beato Adriano ai Tre Fati, la dedicò e vi offrì molti doni.»","Liber Pontificalis, vita di Onorio I"]};
-  var SCH={1:[['il fuoco','al tempo di Carino']],2:[['aula','25,2 × 17,6 m'],['la rifà','Diocleziano'],['anni','284-305']],9:[['Eugenio','cristiano, fa doni ai senatori pagani'],['Paolino','nomina anche l\'altare'],['le fonti','divergono']],10:[['il Senato','attestato fino al 603']],12:[['le porta via','Borromini'],['oggi','in San Giovanni in Laterano']],13:[['la Curia','ancora in piedi'],['chiesa','per più di mille anni']]};
-  function scriviQ(i){ gQ.textContent=''; var c=CQ[i]; if(stretta) return;
-    if(!c && SCH[i]){ var rr=SCH[i], rh2=oriz?28:24, y0q=mostraA&&!inTav&&i>=4&&i<10?yQ:ayQ, wl0=oriz?118:104; if(y0q+rr.length*rh2>cb[1]+cb[3]) rr=rr.slice(0,Math.max(0,Math.floor((cb[1]+cb[3]-y0q)/rh2)));
-      rr.forEach(function(r,j){ var y=y0q+j*rh2; el('line',{x1:r1(cb[0]),x2:r1(cb[0]+cb[2]),y1:r1(y),y2:r1(y),'class':'ig-p-sch-filo'},gQ); var kq=tx(gQ,cb[0],y+rh2*.66,'ig-p-sch-k',r[0].toUpperCase()), wl=Math.max(wl0,largo(kq)*1.1+12); var v=tx(gQ,cb[0]+wl,y+rh2*.68,'ig-p-sch-v',r[1]);      /* la chiave lunga («PORTE DI BRONZO») spinge il valore a destra: prima ci finiva sopra */ if(largo(v)>cb[2]-wl) v.style.fontSize='14px'; if(largo(v)>cb[2]-wl){ v.setAttribute('x',r1(cb[0])); v.setAttribute('y',r1(y+rh2*.68+16)); } });
-      return; }
-    if(!c) return; var yy=mostraA&&!inTav&&i>=4&&i<10?yQ:ayQ, hq=cb[1]+cb[3]-yy; if(hq<60) return; var fq=oriz?17:15, t=el('text',{x:r1(cb[0]+14),y:r1(yy+fq),'class':'ig-p-cita-t'},gQ); t.style.fontSize=fq+'px';
-    var n=avvolgi(t,c[0],cb[2]-16,fq*1.22), hh=n*fq*1.22; if(hh+24>hq){ gQ.textContent=''; return; } el('rect',{x:r1(cb[0]),y:r1(yy),width:3,height:r1(hh+20),rx:1.5,'class':'ig-m-cita-filo'},gQ); tx(gQ,cb[0]+14,yy+hh+fq*.4+12,'ig-m-cita-chi',c[1]); }
-  var visto=-1, ultimoT=null;
-  /* l'abside di Onorio I in una piccola pianta (7 dicembre 2026, riserva 334: la diceva solo il testo). Platner e Ashby, «Curia Iulia», p. 145: «who added the apse»; l'aula
-     25,20 x 17,61 m (p. 144). Dove stesse l'abside e quanto fosse grande la voce non lo dice: sul muro di fondo, di fronte alla porta, è uno schema, e la pianta lo scrive */
-  var aw=clamp(fb[2]*.2,100,118), ak=(aw-36)/17.61, ax=fb[0]+fb[2]-aw-10, ay=Math.max(fb[1]+10,fb[1]+fb[3]-(52+30.2*ak)-28), gAb=el('g',{'class':'ig-c-pianta'},svg), apx=ax+18, apy=ay+24+5*ak, amx=apx+17.61*ak/2;
+  var oriz=W/H>=1.15, basso=oriz&&H<420, sm=basso||!oriz, defs=el('defs',null,svg), fasi=CURIA.fasi, i, j;
+  var T=[900,7000,11800,16800,23400,30600,37400,42600,47600,57600,65200,71200,78200,84200], tFin=T[13]+6400;
+  var rh=basso?9:oriz?15:12, gp=basso?4:oriz?6:5, nh=basso?25:oriz?36:30, fh=nh+3*(rh+gp)+(basso?17:oriz?27:22), SB=[0,0,W,H-fh], yF=SB[3];
+  var STATI=['Il Senato nel Foro','L\'incendio','Si ricostruisce','La nuova Curia','Via l\'altare','Ma i riti restano','L\'altare torna','Via di nuovo','Due lettere','Eugenio e i senatori','Il Senato scompare','Sant\'Adriano','Le porte di bronzo','Ancora in piedi'];
+  var NOTE=['Il portico è l\'ipotesi di Fatucci (2009)','Al tempo dell\'imperatore Carino','L\'aula: 25,2 × 17,6 metri','Mattoni sotto, marmo e stucco in vista','L\'altare della Vittoria: tolto da Costanzo II','L\'altare manca, i riti tradizionali continuano','L\'altare: rimesso, probabilmente sotto Giuliano','L\'altare: tolto da Graziano','L\'altare: Simmaco lo rivuole, Ambrogio no','L\'altare sotto Eugenio: le fonti divergono','Il Senato è attestato fino al 603','Un\'abside in più; la croce è indicativa','Dal Foro a San Giovanni in Laterano','Chiesa per più di mille anni'];
+  var cp=el('clipPath',{id:'ig-cu-clip'},defs); el('rect',{x:0,y:0,width:W,height:r1(SB[3]),rx:5},cp); grad(defs,'ig-cu-bag',[[0,'#FFC060',.55],[.5,'#FF8A34',.22],[1,'#FF7A2A',0]],{cx:'50%',cy:'50%',r:'50%'});
+  var sc=el('g',{'clip-path':'url(#ig-cu-clip)'},svg), gB=svg, D='curia/';
+  /* una tavola che deve vedersi tutta anche in un riquadro alto: sta in basso, e sopra si continua il suo muro */
+  function intera(src,cs){ var hh=W/1.5; if(hh>=SB[3]-2) return quadroPl(sc,D+src,SB,.5,cs[2]||.62,0); var g=el('g',{'class':'ig-f'},sc), y=SB[3]-hh; el('rect',{x:0,y:0,width:r1(W/2+1),height:r1(y+2),fill:cs[0]},g); el('rect',{x:r1(W/2),y:0,width:r1(W/2+1),height:r1(y+2),fill:cs[1]},g); var q=quadroPl(g,D+src,[0,y,W,hh],.5,.5,0); cls(q.g,'vis',true); return {g:g,z:q.z,p:q.p,zoom:q.zoom,et:q.et}; }
+  var ex=oriz?.45:.42, ey=basso?.44:.5, L=[
+    [0,quadroPl(sc,D+'prima.webp',SB,ex,ey,.05)], [T[1],quadroPl(sc,D+'incendio.webp',SB,ex,basso?.36:.5,.05)], [T[2],quadroPl(sc,D+'cantiere0.webp',SB,oriz?.45:.4,basso?.6:.5,0)], [T[2]+2300,quadroPl(sc,D+'cantiere1.webp',SB,oriz?.45:.4,basso?.5:.5,0)],
+    [T[3],quadroPl(sc,D+'nuova.webp',SB,.42,basso?.52:.5,0)], [T[4],quadroPl(sc,D+'altare.webp',SB,.52,.52,.03)], [T[4]+2700,quadroPl(sc,D+'via.webp',SB,.52,.52,.03)], [T[5],quadroPl(sc,D+'ara0.webp',SB,.5,basso?.42:.5,.03)],
+    [T[6],quadroPl(sc,D+'ara1.webp',SB,.5,basso?.42:.5,.03)], [T[7]+500,quadroPl(sc,D+'ara0.webp',SB,.5,basso?.42:.5,.03)], [T[8],intera('lettere.webp',['#5E2016','#6E6652',.72])], [T[9],quadroPl(sc,D+'eugenio.webp',SB,.47,basso?.68:.5,.03)],
+    [T[10],quadroPl(sc,D+'abbandono.webp',SB,.42,basso?.52:.5,.05)], [T[11],quadroPl(sc,D+'chiesa.webp',SB,.42,basso?.44:.5,0)], [T[12],intera('porte.webp',['#DCD0B6','#DCD0B6',.72])]];
+  var bag=el('ellipse',{'class':'ig-cu-bag',fill:'url(#ig-cu-bag)'},L[1][1].g), pB=L[1][1].p(.42,.42); [['cx',pB[0]],['cy',pB[1]],['rx',W*.5],['ry',SB[3]*.6]].forEach(function(q){ bag.setAttribute(q[0],r1(q[1])); });
+  /* le fotografie della città alla fine: 384 e 700, prima e dopo */
+  var X0=.805, Z0=-5.13, ry=-.867, fx2=Math.sin(ry), fz2=Math.cos(ry), hC=.8, posaV={t:[X0,hC+1.2,Z0],c:[X0+fx2*7.5+fz2*2.2,hC+2.9,Z0+fz2*7.5-fx2*2.2]};      // la Curia girata sul contorno dei resti: 75 m davanti alla facciata, un poco a destra, a 29 m d'altezza
+  var foto=[0,1].map(function(){ return el('image',{x:0,y:0,width:W,height:r1(SB[3]),preserveAspectRatio:'xMidYMid slice','class':'ig-p-img'},sc); }), fOk=[false,false], cW=.5, ultimoT=null;
+  var cpW=el('clipPath',{id:'ig-c-wipe'},defs), cpWr=el('rect',{x:0,y:0,width:r1(W/2),height:r1(SB[3])},cpW); foto[0].setAttribute('clip-path','url(#ig-c-wipe)'); sc.insertBefore(foto[1],foto[0]);      // il 384 sta sopra il 700 e si vede a sinistra della lama
+  var lama=el('g',{'class':'ig-c-lama'},sc), ym=SB[3]/2; el('line',{x1:0,x2:0,y1:0,y2:r1(SB[3])},lama); el('circle',{cx:0,cy:r1(ym),r:13},lama); el('path',{d:'M-4 '+r1(ym-5)+' l-5 5 l5 5 M4 '+r1(ym-5)+' l5 5 l-5 5','class':'ig-c-lama-f'},lama);
+  var dW1=tx(sc,12,SB[3]-14,'ig-c-wipe-t','384 · la Curia','start'), dW2=tx(sc,W-12,SB[3]-14,'ig-c-wipe-t','700 · Sant\'Adriano','end');
+  var pd=cursorePD(S,SB,'Prima e dopo: la Curia nel 384 e Sant\'Adriano nel 700',function(f){ return f<.15?'quasi tutto il 700, Sant\'Adriano':f>.85?'quasi tutto il 384, la Curia':'a sinistra il 384, a destra il 700'; },function(){ if(ultimoT!=null) S.passo(ultimoT); });
+  fotogrammi('curia',[{a:384,posa:posaV,punti:[['curia',X0,hC+1.3,Z0]]},{a:700,posa:posaV}],null,Math.round(W),Math.round(SB[3]),[],function(k,r){ href(foto[k],r.url); fOk[k]=true; if(k===0&&r.p&&r.p.curia) cW=clamp(r.p.curia[0],.3,.7); if(ultimoT!=null) S.passo(ultimoT); });
+  /* la targa in alto a sinistra: l'anno e che cosa succede */
+  var gT=el('g',{'class':'ig-f vis'},svg), rT=el('rect',{x:10,y:10,rx:9,'class':'ig-v-targa'},gT), fA=basso?21:oriz?31:23, fS=basso?13:oriz?16:13.5, tA=tx(gT,22,10+fA*1.08,'ig-v-targa-a',''), tS=tx(gT,22,10+fA*1.08+fS*1.45,'ig-cu-titolo',''), hT=fA*1.08+fS*1.45+10; tA.style.fontSize=fA+'px'; tS.style.fontSize=fS+'px'; rT.setAttribute('height',r1(hT));
+  /* cartellini con le voci */
+  function carta(x,y,w,q,chi,fq){ var g=el('g',{'class':'ig-f'},svg), r=el('rect',{x:r1(x),y:r1(y),width:r1(w),rx:9,'class':'ig-v-targa'},g), t=el('text',{x:r1(x+12),y:r1(y+fq+9),'class':'ig-m-cita-t'},g); t.style.fontSize=fq+'px'; var n=avvolgi(t,q,w-24,fq*1.2), hh=(n-1)*fq*1.2+fq+9; var c=tx(g,x+12,y+hh+17,'ig-m-cita-chi',chi); if(largo(c)>w-20) c.style.fontSize='10.5px'; g._h=hh+28; r.setAttribute('height',r1(g._h)); return g; }
+  var fq=basso?13.5:oriz?18:14.5, y2=10+hT+10, w2=oriz?Math.min(W/2-26,330):W/2-15;
+  var simm=basso?carta(W*.23,10,W*.38-6,'«Non si può arrivare per una sola strada a un mistero così grande.»','Simmaco, Relazione III, 10',12.5):carta(oriz?W*.25-w2/2:10,y2,w2,'«Non si può arrivare per una sola strada a un mistero così grande.»','Simmaco, Relazione III, 10',fq);
+  var ambr=basso?carta(W*.61,10,W*.38-6,'«Ciò che voi ignorate, noi l\'abbiamo conosciuto dalla voce di Dio.»','Ambrogio, Lettera 18, 8',12.5):carta(oriz?W*.75-w2/2:W/2+5,y2,w2,'«Ciò che voi ignorate, noi l\'abbiamo conosciuto dalla voce di Dio.»','Ambrogio, Lettera 18, 8',fq);
+  var wc=basso?W*.4:oriz?300:W*.5, gOrd=carta(oriz?W-wc-10:10,oriz?10:y2,oriz?wc:W*.41,'«Ordinò di toglierlo, non ordinò di rimetterlo.»','Ambrogio, Lettera 18, 32',fq), gDov=carta(W-wc-10,10,wc,'«Dov\'è il Senato?»','Gregorio Magno, 593',basso?18:oriz?26:19), gTre=carta(W-wc-10,10,wc,'«Fece la chiesa del beato Adriano ai Tre Fati.»',sm?'Liber Pontificalis':'Liber Pontificalis, vita di Onorio I',fq);
+  /* il responso del 384 */
+  var gRe=el('g',{'class':'ig-f'},svg), rR=el('rect',{rx:8,'class':'ig-v-targa forte'},gRe), tR=tx(gRe,W/2,0,'ig-cu-resp','Valentiniano II: richiesta respinta','middle'), wR; tR.style.fontSize=(sm?13:17)+'px'; wR=Math.min(W-20,largo(tR)+(sm?26:40)); var yR=SB[3]-(sm?38:54); [['x',W/2-wR/2],['y',yR],['width',wR],['height',sm?28:40]].forEach(function(q){ rR.setAttribute(q[0],r1(q[1])); }); tR.setAttribute('y',r1(yR+(sm?18.5:26)));
+  /* i cartellini sulla facciata, uno per parte */
+  function fr(k,a,c){ var p=L[k][1].p(a,c); return [p[0]/W,p[1]/SB[3]]; }
+  var F=[['stucco a finti blocchi','sx',.40,.40],['lastre di marmo','sx',.34,.78],['contrafforte','dx',.11,.55],['tre finestre','dx',.545,.55],['porta di bronzo','dx',.485,.78],['scala','dx',.655,.85]].map(function(q){ return [fumetto(svg,SB,q[0],q[1]),fr(4,q[2],q[3])]; });
+  /* la misura della fronte, sul cantiere finito; la direzione delle porte */
+  var gM=el('g',{'class':'ig-f ig-cu-misura'},L[3][1].z), m1=L[3][1].p(.312,.985), m2=L[3][1].p(.665,.945), yM=Math.min(m1[1],SB[3]-12)-4; el('path',{d:'M'+r1(m1[0])+' '+r1(yM)+' L'+r1(m2[0])+' '+r1(yM)+' M'+r1(m1[0])+' '+r1(yM-6)+' v12 M'+r1(m2[0])+' '+r1(yM-6)+' v12'},gM); tx(gM,(m1[0]+m2[0])/2,yM-7,'ig-cb-et scuro vis','fronte: 24,4 m','middle');
+  var q1=L[14][1], pv=q1.p(.6,.34), gV=el('g',{'class':'ig-f'},svg), rV=el('rect',{rx:8,'class':'ig-v-targa'},gV), tV=tx(gV,0,0,'ig-cu-titolo','verso San Giovanni in Laterano','middle'); tV.style.fontSize=(sm?13:16)+'px'; var wV=largo(tV)+(sm?46:58), xV=basso?W-wV-10:clamp(pv[0]-wV/2,10,W-wV-10), yV=basso?10:Math.max(y2,pv[1]-16), hV=sm?28:36; [['x',xV],['y',yV],['width',wV],['height',hV]].forEach(function(q){ rV.setAttribute(q[0],r1(q[1])); }); tV.setAttribute('x',r1(xV+wV/2-(sm?11:14))); tV.setAttribute('y',r1(yV+hV*.66)); el('path',{d:'M'+r1(xV+wV-(sm?30:38))+' '+r1(yV+hV/2)+' h'+(sm?16:22)+' m-6 -5 l6 5 l-6 5','class':'ig-cu-fr'},gV);
+  /* l'abside di Onorio I in una piccola pianta: Platner e Ashby, «Curia Iulia», p. 145: «who added the apse»; aula di 25,20 x 17,61 m. Dove stesse e quanto fosse grande la voce non lo dice: è uno schema, e la pianta lo scrive */
+  var aw=basso?86:oriz?122:98, ak=(aw-36)/17.61, ax=W-aw-10, ay=SB[3]-(52+30.2*ak)-(basso?6:26), gAb=el('g',{'class':'ig-c-pianta'},svg), apx=ax+18, apy=ay+24+5*ak, amx=apx+17.61*ak/2;
   el('rect',{x:r1(ax),y:r1(ay),width:r1(aw),height:r1(24+30.2*ak+28),rx:8,'class':'ig-c-pianta-f'},gAb); tx(gAb,ax+aw/2,ay+15,'ig-c-pianta-t','pianta','middle');
   el('path',{d:'M'+r1(amx-5*ak)+' '+r1(apy)+' A'+r1(5*ak)+' '+r1(5*ak)+' 0 0 1 '+r1(amx+5*ak)+' '+r1(apy),'class':'ig-c-pianta-ab'},gAb);
   el('rect',{x:r1(apx),y:r1(apy),width:r1(17.61*ak),height:r1(25.2*ak),'class':'ig-c-pianta-m'},gAb); el('path',{d:'M'+r1(amx-1.6*ak)+' '+r1(apy+25.2*ak)+' h'+r1(3.2*ak),'class':'ig-c-pianta-p'},gAb);
-  tx(gAb,ax+aw/2,apy+25.2*ak+18,'ig-c-pianta-t','abside: schema','middle');
+  tx(gAb,ax+aw/2,apy+25.2*ak+18,'ig-c-pianta-t','abside: schema','middle').style.fontSize=basso?'10.5px':'12px';
+  /* la fascia: che cosa si vede, e il nastro di Senato, altare e chiesa (con un salto fra il 700 e il 1660) */
+  el('rect',{x:0,y:r1(yF),width:W,height:fh,'class':'ig-m-fascia'},svg); var tN=tx(svg,oriz?14:10,yF+nh*.66,'ig-cu-nota',''); tN.style.fontSize=(basso?13:oriz?17:13.5)+'px'; var tSc=tx(svg,W-(oriz?14:10),yF+nh*.66,'ig-cu-schema',oriz?'scena: ricostruzione':'','end');
+  var rx0=oriz&&!basso?84:66, rxB=W-(oriz&&!basso?96:70), rx1=W-(oriz?14:8), A0=250, A1=700, X=function(a){ return a<=A1?rx0+(a-A0)/(A1-A0)*(rxB-rx0):a<2000?rxB+(sm?18:26):rx1; }, gR=el('g',null,svg), ys=[0,1,2].map(function(k){ return yF+nh+k*(rh+gp); });
+  ['SENATO','ALTARE','CHIESA'].forEach(function(n,k){ var e=tx(gR,oriz?14:10,ys[k]+rh*.5+4,'ig-cu-riga',n); e.style.fontSize=(oriz&&!basso?12.5:11)+'px'; });
+  ys.forEach(function(y){ el('rect',{x:r1(rx0),y:r1(y),width:r1(rxB-rx0+2),height:rh,rx:3,'class':'ig-cu-letto'},gR); el('rect',{x:r1(rxB+9),y:r1(y),width:r1(rx1-rxB-9),height:rh,rx:3,'class':'ig-cu-letto'},gR); });
+  var cpN=el('clipPath',{id:'ig-c-cn'},defs), cpNr=el('rect',{x:r1(rx0-2),y:r1(ys[0]-6),width:0,height:r1(3*(rh+gp)+10)},cpN), gBa=el('g',{'clip-path':'url(#ig-c-cn)'},gR);
+  function banda(k,a,b,cl){ return el('rect',{x:r1(X(a)),y:r1(ys[k]),width:r1(Math.max(2,X(b)-X(a)-1)),height:rh,rx:3,'class':'ig-c-b '+cl},gBa); }
+  var ptC=el('pattern',{id:'ig-c-trat',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs); el('rect',{width:5,height:5,fill:'#EFE6D4'},ptC); el('rect',{width:2,height:5,fill:'#B8A98E'},ptC);
+  banda(0,250,283,'senato'); banda(0,283,305,'cantiere'); banda(0,305,603,'senato'); banda(1,305,357,'altare'); banda(1,357,382,'forse'); banda(1,392,394,'forse'); banda(2,625,638,'cantiere'); banda(2,638,700,'chiesa'); el('rect',{x:r1(rxB+9),y:r1(ys[2]),width:r1(rx1-rxB-9),height:rh,rx:3,'class':'ig-c-b chiesa'},gBa);      /* il tratto incerto dell'altare (357-382 e 392-394) è a trattini */
+  el('path',{d:'M'+r1(rxB+3)+' '+r1(ys[0]-2)+' l3 '+r1(3*(rh+gp))+' M'+r1(rxB+7)+' '+r1(ys[0]-2)+' l3 '+r1(3*(rh+gp)),'class':'ig-c-salto'},gR);
+  [[283,'283','middle'],[357,'357','end'],[384,'384','start'],[603,'603','end'],[638,'630','start'],[1660,sm?'':'1660','middle'],[3000,'oggi','end']].forEach(function(q){ tx(gR,q[0]===638?X(625):X(q[0]),ys[2]+rh+(basso?12:oriz?17:14),'ig-cu-anno',q[1],q[2]); });
+  var cur=el('g',{'class':'ig-p-cur'},gR); el('line',{x1:0,x2:0,y1:r1(ys[0]-4),y2:r1(ys[2]+rh+2),'class':'ig-p-cur-l'},cur); el('circle',{cx:0,cy:r1(ys[0]-4),r:sm?4:5,'class':'ig-p-cur-p'},cur);
+  var visto=-1, anni=[250,283,284,303,357,357,370,382,384,393,593,630,1660,3000];
   S.passo=function(t){
-    ultimoT=t; var i=-1; T.forEach(function(x,j){ if(t>=x) i=j; }); var ii=Math.max(0,i), fin=t>=T[13]+600;
-    cls(tav,'vis',t>=T[0]-400); cls(gAb,'vis',i===11&&!fin);
-    /* la fotografia del Foro all'inizio */
-    var f0=t<T[1]-300; cls(foto[0],'vis',fOk[0]&&f0&&t>=T[0]-400); cls(fCuria,'vis',fOk[0]&&f0&&t>=T[0]+900&&!!pCuria); if(pCuria) fCuria.metti(pCuria); cls(dida,'vis',fOk[0]&&f0&&t>=T[0]);
-    if(f0) fissa(foto[0],'transform','translate('+r1(fb[0]+fb[2]/2)+','+r1(fb[1]+fb[3]/2)+') scale('+r1(1+0.06*E.io(fase(t,T[0]-400,T[1])))+') translate('+r1(-fb[0]-fb[2]/2)+','+r1(-fb[1]-fb[3]/2)+')');
-    /* l'incendio */
-    cls(prima,'vis',t>=T[1]-300&&t<T[2]+400); cls(fuoco,'vis',t>=T[1]+200&&t<T[2]-200);
-    /* la ricostruzione */
-    var su=E.io(fase(t,T[2]+200,T[3]-600)); fissa(cpR,'y',r1(y0-su*(y0-fb[1]))); fissa(cpR,'height',r1(su*(y0-fb[1])+2)); cls(ponteggio,'vis',t>=T[2]&&t<T[3]+400);
-    cls(blocchi,'vis',t>=T[3]); cls(porte,'vis',true); cls(finestre,'vis',true);
-    var chiesa=i>=11, porteVia=i>=12;
-    cls(statue,'vis',su>=1&&i<10); cls(croce,'vis',chiesa);      // le statue: via nel 455 come nel modello, quindi già nel 593
-    var dp=E.io(fase(t,T[12]+500,T[12]+2200)); fissa(porte,'transform',dp>0?'translate('+r1(dp*fb[2]*0.7)+',0)':''); cls(porte,'via',dp>=1); cls(pVia,'vis',dp>0.15&&i===12);
-    cls(velo,'vis',i===10); cls(quota,'vis',i===2&&t>=T[2]+1600); cls(etS,'vis',t>=T[2]&&!(i===2&&t>=T[2]+1600)&&i!==10&&!(fin&&fOk[1]&&fOk[2]));      // non sotto il velo del 593
-    /* le fotografie della fine: prima e dopo */
-    var vF=fin&&fOk[1]&&fOk[2]; cls(foto[2],'vis',vF); cls(foto[1],'vis',vF); var wp=fase(t,T[13]+1400,T[13]+5200), fw=cW+0.2*Math.sin(wp*Math.PI*2)*(1-wp*0.4);
-    if(!fin) pd.libera(); if(pd.mano) fw=pd.f; else pd.metti(fw); pd.mostra(vF); var wx=fb[0]+fb[2]*fw;      // presa in mano, la lama sta dove la lascia chi guarda
-    fissa(cpWr,'width',r1(wx-fb[0])); fissa(lama,'transform','translate('+r1(wx)+',0)'); cls(lama,'vis',vF);
-    /* i due nomi degli anni si spengono quando la lama ci passa sopra (29 novembre 2026: la prova delle scritte la trovava sopra «700 · Sant'Adriano» a 393 punti) */
-    if(dW1._w==null){ dW1._w=largo(dW1); dW2._w=largo(dW2); } cls(dW1,'vis',vF&&wx>fb[0]+12+dW1._w+16); cls(dW2,'vis',vF&&wx<fb[0]+fb[2]-12-dW2._w-16);
-    /* i fumetti */
-    function Fu(k,da,a){ var f=F[k]; cls(f[0],'vis',t>=da&&t<a); f[0].metti(f[1]); }
-    var uno=fb[2]<520, seq=['stucco','zoccolo','contrafforti','finestre','porte','scala'];      // 19 dicembre 2026: senza le statue; sul telefono i cartellini della facciata vengono uno alla volta
-    Fu('misura',T[2]+1800,T[3]-200); seq.forEach(function(k,j){ var da=T[3]+200+j*(uno?660:400); Fu(k,da,uno?da+620:T[4]-300); });      // sette cartellini dal 29 novembre 2026: sul telefono finiscono prima del quadro dopo
-    Fu('croce',T[11]+1200,T[12]-200);
-    /* l'altare */
-    var st=i<4||i===4&&t<T[4]+1500?'c':i===4||i===5?'via':i===6?'forse':i===9?'eugenio':'via2';      // 392-394: solo l'ombra, col punto di domanda: le fonti divergono
-    cls(gA,'vis',mostraA&&i>=4&&i<10&&!(inTav&&i===8&&t>=T[8]+400)); cls(alt,'via',st==='via'||st==='via2'||st==='eugenio'); cls(alt,'forse',st==='forse'); cls(alGhost,'vis',st!=='c'); cls(alGhost,'dubbio',st==='eugenio');
-    statoA(st==='c'?'nella Curia':st==='via'?'tolto da Costanzo II':st==='forse'?'rimesso, probabilmente sotto Giuliano':st==='eugenio'?'sotto Eugenio: le fonti divergono':i>=8?'la richiesta di Simmaco è respinta':'tolto da Graziano');
-    cls(simm,'vis',i===8&&t>=T[8]+500); cls(ambr,'vis',i===8&&t>=T[8]+2600); cls(dove,'vis',i===10&&t>=T[10]+300);
-    /* il nastro */
-    var anni=[250,283,284,300,357,357,370,382,384,393,593,630,1660,3000], a=lerp(anni[ii],anni[Math.min(13,ii+1)],E.io(fase(t,T[Math.min(13,ii+1)]-900,T[Math.min(13,ii+1)])));
-    if(i<0) a=250; if(i===0) a=Math.min(a,283); if(i>=13) a=3000; if(i===12&&t<T[13]-900) a=1660;
-    cls(gR,'vis',t>=T[0]+300); fissa(cur,'transform','translate('+r1(X(a))+',0)'); fissa(cpNr,'width',r1(Math.max(0,X(a)-rx0+2)));
-    /* la colonna */
-    cls(gC,'vis',t>=T[0]-200);
-    if(i!==visto){ visto=i; scrivi(tA,i<0?'':fasi[ii][0]); var fa=fsA; tA.style.fontSize=fa+'px'; while(largo(tA)>cb[2]&&fa>18){ fa-=2; tA.style.fontSize=fa+'px'; } tSt.textContent=''; tSt.style.fontSize=''; if(i>=0){ avvolgi(tSt,STATI[ii],cb[2],17); var wS0=0; [].forEach.call(tSt.childNodes,function(q){ wS0=Math.max(wS0,largo(q)); }); if(wS0>cb[2]) tSt.style.fontSize=Math.max(12,Math.floor(15*cb[2]/wS0))+'px'; }      /* una parola sola più larga della colonna («RICOSTRUZIONE» a 812 x 375) si stringe */
-      scriviQ(ii); }
+    ultimoT=t; var i=0, k=0; T.forEach(function(x,q){ if(t>=x) i=q; }); L.forEach(function(q,h){ if(t>=q[0]) k=h; }); var fin=t>=T[13], vF=fin&&fOk[0]&&fOk[1];
+    if(fin) k=13;      // finché le fotografie della città non sono pronte resta la chiesa
+    L.forEach(function(q,h){ cls(q[1].g,'vis',h===k||h===k-1&&k!==13||k===13&&h===(fin?14:12)); if(h===k||h===k-1) q[1].zoom(E.io(fase(t,q[0],(L[h+1]||[tFin])[0]))); });
+    if(fin) cls(L[14][1].g,'vis',false);
+    cls(gM,'vis',i===2&&t>=T[2]+3300); cls(simm,'vis',i===8&&t>=T[8]+900); cls(ambr,'vis',i===8&&t>=T[8]+3600); cls(gRe,'vis',i===8&&t>=T[8]+6600); cls(gOrd,'vis',i===5&&t>=T[5]+900); cls(gDov,'vis',i===10&&t>=T[10]+900); cls(gTre,'vis',i===11&&t>=T[11]+900); cls(gV,'vis',i===12&&t>=T[12]+1000); cls(gAb,'vis',i===11&&t>=T[11]+1600);
+    F.forEach(function(f,j){ var da=T[3]+500+j*(sm?980:520); cls(f[0],'vis',i===3&&t>=da&&(!sm||t<da+960)); f[0].metti(f[1]); });
+    cls(foto[0],'vis',vF); cls(foto[1],'vis',vF); var wp=fase(t,T[13]+1400,T[13]+5400), fw=cW+.2*Math.sin(wp*Math.PI*2)*(1-wp*.4); if(!fin) pd.libera(); if(pd.mano) fw=pd.f; else pd.metti(fw); pd.mostra(vF); var wx=W*fw;      // presa in mano, la lama sta dove la lascia chi guarda
+    fissa(cpWr,'width',r1(wx)); fissa(lama,'transform','translate('+r1(wx)+',0)'); cls(lama,'vis',vF); if(dW1._w==null){ dW1._w=largo(dW1); dW2._w=largo(dW2); } cls(dW1,'vis',vF&&wx>28+dW1._w); cls(dW2,'vis',vF&&wx<W-28-dW2._w);
+    var a=i<13?lerp(anni[i],anni[i+1],E.io(fase(t,T[i+1]-900,T[i+1]))):3000; if(i===12) a=t<T[13]-500?1660:3000; if(i===11&&t>=T[12]-500) a=1660; else if(i===11) a=630;
+    fissa(cur,'transform','translate('+r1(X(a))+',0)'); fissa(cpNr,'width',r1(Math.max(0,X(a)-rx0+2)));
+    if(i!==visto){ visto=i; scrivi(tA,fasi[i][0]); scrivi(tS,STATI[i]); rT.setAttribute('width',r1(Math.max(largo(tA),largo(tS))+24)); scrivi(tN,NOTE[i]); tN.style.fontSize=(basso?13:oriz?17:13.5)+'px'; if(largo(tN)>W-20) tN.style.fontSize='12px'; cls(tSc,'vis',i<13); }
   };
-  S.dura=tFin;
-  S.battute=fasi.map(function(f,j){ return {t:T[j],anno:f[0],testo:f[1]}; });
+  S.dura=tFin; S.battute=fasi.map(function(f,j){ return {t:T[j],anno:f[0],testo:f[1]}; });
 }
 
 /* ---------- aiuti per le infografiche 11-13 (Adrianopoli, Campi Catalaunici, Capo Bon) ---------- */
@@ -5776,8 +5551,9 @@ var GOTI={
   titolo:'I Goti e Roma',      // TAPPE 378, 410, 418, 493, 552
   sotto:'Dal Danubio alle chiavi di Roma, dal 378 al 552',      // TAPPE 378 e 552
   invito:'Guarda gli undici quadri',      // GOTI.quadri
-  fonte:'Ammiano Marcellino, Orosio, Marcellino Comes, l’Anonimo Valesiano, la Vita di Fulgenzio e Procopio. Sull’accordo in Aquitania, Walter Goffart. Sul mosaico di Ravenna, il catalogo PatER della Regione Emilia-Romagna. Nei disegni figure, edifici e oggetti sono simbolici.',      // TAPPE 378, 410, 418 storici, 476, 493 voci, 526, 546, 552
-  schema:'Mosaico schematico · Figure di fantasia',      // GOTI.quadri
+  fonte:'Ammiano Marcellino, Orosio, Marcellino Comes, l’Anonimo Valesiano, la Vita di Fulgenzio e Procopio. Sull’accordo in Aquitania, Walter Goffart. Sul mosaico di Ravenna, il catalogo PatER della Regione Emilia-Romagna. I mosaici sono disegnati oggi: figure, edifici e oggetti sono simbolici. Solo l’aspetto di Teodorico segue un ritratto dell’epoca, il medaglione d’oro di Morro d’Alba: di fronte, senza barba, con la mano alzata nel gesto di chi parla (Monika Ożóg, 2017). I colori sono nostri. Barba e capelli lunghi servono a riconoscere i Goti, ma allora li portavano anche altri (Patrick Amory). Nel 526 le due sagome vuote stanno per Boezio e Simmaco.',      // TAPPE 378, 410, 418 storici, 476, 493 voci, 526, 546, 552
+  schema:'Mosaico di oggi · Figure di fantasia',
+  schemaRe:'Mosaico di oggi · Il re segue il suo medaglione d’oro',      // GOTI.quadri
   foto:{src:'img/infografiche/ravenna-giustiniano-teodorico.jpg',w:741,h:1000,sotto:'Mosaico vero · Ravenna, Sant’Apollinare Nuovo',
     alt:'Mosaico con un uomo dal diadema di perle e dal mantello viola, su fondo d’oro. In alto la scritta Iustinian.',
     autore:'Username.Ruge',licenza:'CC BY-SA 4.0',pagina:'https://commons.wikimedia.org/wiki/File:Ravenna_Basilica_of_Sant%27Apollinare_Nuovo_Justinian_or_Theoderic.jpg'},
@@ -5795,375 +5571,42 @@ var GOTI={
     ["552", "Le chiavi di Roma", "Narsete riconquista Roma e manda a Giustiniano le chiavi delle porte. Secondo Procopio è la quinta volta che la città cambia mano dall’inizio del regno dell’imperatore.", "Con la morte di Teia, ultimo re dei Goti in Italia, finisce il regno. L’Italia torna sotto il governo imperiale.", 12]      // TAPPE 552 · EVENTI.narsete552
   ]
 };
+/* Rifatta il 23 dicembre 2026 (l'utente: «la mano è ancora un po' strana. Poi puoi raffinarlo un po' soprattutto vestiti e visi che sono troppo schematici»): ogni quadro è un mosaico di tessere preparato con
+   src/mosaico (mosaico.js posa le tessere, goti.js disegna le figure). Il re del 493, 500 e 526 segue il medaglione d'oro di Teodorico. L'acqua del 537 si muove sopra il mosaico.
+   sc = immagini del quadro (la seconda entra dopo), pan = da dove a dove guarda lo schermo stretto, zu = quanto si avvicina e dove */
+var GOTI_SC=[{sc:['danubio'],pan:[.36,.64],zu:[.1,.46,.42]},{sc:['alarico0','alarico1'],pan:[.5,.5],zu:[.12,.5,.45]},{sc:['patto'],pan:[.5,.5],zu:[.12,.5,.5]},{sc:['insegne'],pan:[.36,.72],zu:[.08,.6,.5]},{sc:['teodorico'],pan:[.42,.56],zu:[.12,.42,.35],re:1},{foto:1},{sc:['parla'],pan:[.5,.5],zu:[.16,.5,.42],re:1},
+  {sc:['senatori0','senatori1'],pan:[.42,.6],zu:[.08,.5,.4],re:1},{sc:['acqua0','acqua1'],pan:[.44,.5],zu:[.06,.4,.4],acqua:1},{sc:['lasciare'],pan:[.34,.68],zu:[.08,.55,.4]},{sc:['chiavi'],pan:[.46,.54],zu:[.14,.5,.55]}];
 function disegnaGoti(svg,S,W,H){
-  var quadri=GOTI.quadri, gruppi=[], mosse=[], indice=-1, tempo=1300;
-  var defs=el('defs',{},svg), segno='#382735', pref='ig-go-';
-  function tinta(c){return c==='none'||c.charAt(0)==='#'?c:'url(#'+pref+c+')';}
-  function gruppo(p,tr){return el('g',tr?{transform:tr}:{},p);}
-  function simbolo(id){return el('g',{id:pref+id},defs);}
-  function usa(p,id,x,y,k){
-    return href(el('use',{transform:'translate('+x+','+y+') scale('+(k||1)+')'},p),'#'+pref+id);
-  }
-  function forma(p,d,f,w,c){
-    return el('path',{d:d,fill:tinta(f),'stroke-width':w==null?2.3:w,stroke:c||segno,'stroke-linejoin':'round','stroke-linecap':'round'},p);
-  }
-  function filo(p,d,w,c){return forma(p,d,'none',w,c);}
-  function tondo(p,x,y,r,f,w,c){return el('circle',{cx:x,cy:y,r:r,fill:tinta(f),stroke:c||segno,'stroke-width':w==null?2:w},p);}
-  function rett(p,x,y,w,h,f){return el('rect',{x:x,y:y,width:w,height:h,fill:tinta(f)},p);}
-  /* Un tracciato per tinta nel motivo ripetuto. La sequenza resta uguale dopo una rotazione dello schermo. */
-  function trama(id,colori,angolo){
-    var p=el('pattern',{id:pref+id,patternUnits:'userSpaceOnUse',width:36,height:36,patternTransform:'rotate('+angolo+')'},defs);
-    var d=colori.map(function(){return '';});
-    rett(p,0,0,36,36,id==='oro'?'#90642e':'#483133');
-    for(var i=0;i<6;i++)for(var j=-1;j<6;j++){
-      var x=j*6+i%2*3, y=i*6, n=(i*17+(j+2)*7+i*j*3+i*i)%d.length;
-      d[n]+='M'+(x+.23)+' '+(y+.26)+'l5.5 '+((i+j)%3*.15)+' -.13 5.45 -5.38 -.16Z';
-    }
-    d.forEach(function(a,b){forma(p,a,'#'+colori[b],0);});
-  }
-  trama('oro',['e4b64d','edc965','d59d39','f5d477','ddb04c','f4c754','dfac3f'],-6);
-  trama('blu',['213855','2e4767','27385a','324866','1b3556'],4);
-  trama('vino',['842736','9c3440','b4423d','791c39','93332d'],3);
-  trama('latte',['f7eacd','fdf7df','dfc9ac','f8e0b6','e6d4bb'],2);
-  trama('oliva',['386453','255555','46766a','3a615c','2f5e56'],-3);
-  trama('pelle',['edb679','ebaf68','f2c385','e7a969','e8b17d'],4);
-  trama('ombra',['bc7048','b86a46','c47f4a','bb7854','d38553'],2);
-  trama('porpora',['452b45','663755','512b45','432739','532e41'],-10);
-  trama('bruno',['492e2f','58352f','35252e','543130','463034'],3);
-  var gemma=simbolo('rombo');
-  forma(gemma,'M0 -7L9 0 0 7 -9 0Z','oro',1);
-  forma(gemma,'M0 -4L5 0 0 4 -5 0Z','vino',.9);
-  tondo(gemma,14,0,2.1,'#fff2c9',.6);
-  var col=simbolo('colonna');
-  forma(col,'M-9 0H9L12 220H-12Z','latte');
-  filo(col,'M5 0L7 220M-4 0L-5 220',2,'#ac8358');
-  forma(col,'M-18 0H18L10 15H-10Z','oro');
-  forma(col,'M-20 -6H20V0H-20Z','latte');
-  /* La fascia si allunga con il palco. I ritratti mantengono le proporzioni. */
-  var titoloH=Math.round(clamp(W*.105,34,60)), notaH=Math.round(clamp(W*.081,27,45));
-  var alto=H-titoloH-notaH, scala=Math.min(W/400,alto/264), largo=W/scala, fondo=alto/scala;
-  var bordo=(400-largo)/2, extra=fondo-264, mezzo=extra/2;
-  var radice=gruppo(svg,'translate('+((W-400*scala)/2)+','+titoloH+') scale('+scala+')');
-  var taglio=el('clipPath',{id:pref+'taglio'},defs);
-  rett(taglio,bordo,0,largo,fondo,'#fff');
-  radice.setAttribute('clip-path',tinta('taglio'));
-  var sfuma=el('linearGradient',{id:pref+'sfuma'},defs);
-  [0,.032,.968,1].forEach(function(v,i){el('stop',{offset:v,'stop-color':i===0||i===3?'#000':'#fff'},sfuma);});
-  var velo=el('mask',{id:pref+'veli',maskUnits:'userSpaceOnUse',x:bordo,y:0,width:largo,height:fondo},defs);
-  rett(velo,bordo,0,largo,fondo,'sfuma');
-  radice.setAttribute('mask',tinta('veli'));
-  rett(radice,bordo,0,largo,fondo,'oro');
-  var arco=gruppo(radice,'translate(0,'+mezzo+')');
-  var curva='M28 181V124Q30 '+(29-mezzo)+' 200 '+(29-mezzo)+'Q370 '+(29-mezzo)+' 372 124V181';
-  filo(arco,curva,17,'#51313b');filo(arco,curva,11,'#ebcc8d');
-  var tessere=filo(arco,curva,8,'#286061');
-  tessere.setAttribute('stroke-linecap','butt');tessere.setAttribute('stroke-dasharray','6 3');
-  usa(arco,'colonna',28,126);usa(arco,'colonna',372,126);
-  var fregio=simbolo('fregio');
-  rett(fregio,bordo,0,largo,17,'blu');
-  for(var j=-Math.ceil(largo/56);j<=Math.ceil(largo/56);j++)usa(fregio,'rombo',200+j*28,8.5);
-  /* I volti sono di fantasia. Il re è a capo scoperto. */
-  var occhio=simbolo('occhio');
-  filo(occhio,'M-23 -6Q-16 -13 -6 -6',2.6);
-  forma(occhio,'M-22 0Q-16 -7 -8 0Q-14 6 -22 0Z','#fff2d6',1.6);
-  tondo(occhio,-14,0,3.8,'#251d29',0);tondo(occhio,-13,-1,1,'#fff5ce',0);
-  function viso(id,anziano,re){
-    var g=simbolo(id), capelli=anziano?'latte':'bruno';
-    forma(g,re?'M-33 10Q-43 -17 -31 -35L-16 -44 6 -47 23 -42 35 -30 38 -10 32 12Z':'M-34 17L-38 -18Q-37 -45 0 -45Q37 -43 37 -17L34 20Z',capelli);
-    forma(g,'M-29 -22L-9 -29 2 -25 13 -30 29 -21 29 18 17 35 0 42 -18 35 -29 17Z','pelle');
-    forma(g,'M-28 -18L-21 -23 -23 11 -12 30 1 39 -17 33 -28 16Z','ombra',0);
-    if(re){
-      forma(g,'M-33 -12L-34 -27 -22 -39 -1 -43 23 -39 34 -28 32 -9 22 -21 12 -17 5 -24 -8 -19 -15 -25 -26 -20Z','bruno',1.7);
-      filo(g,'M-27 -25L-19 -34M-13 -26L-8 -36M1 -30L6 -37M16 -28L21 -33',2.2,'#a16a45');
-    }
-    if(anziano){
-      forma(g,'M-30 6L-14 19 0 15 13 19 29 6 25 36 10 48 -5 51 -22 39Z','latte');
-      filo(g,'M-17 26L-11 38M1 32L0 44M17 25L12 36M-15 -15H12',1.8,'#94755f');
-    }
-    usa(g,'occhio',0,0);usa(g,'occhio',0,0,'-1 1');
-    filo(g,'M-2 -6L-5 13 3 14',1.9);
-    forma(g,'M-10 23L0 21 10 23 0 26Z','#963e31',1.1);
-  }
-  viso('giovane',false,false);viso('anziano',true,false);viso('sovrano',false,true);
-  function romano(id,viso,abito){
-    var p=simbolo(id);
-    forma(p,'M-71 221L-62 76 -16 43 20 43 65 76 74 221Z',abito);
-    forma(p,'M-35 55L29 125 15 145 -51 66Z','oro');
-    forma(p,'M-13 31V45L0 54 13 45V31Z','ombra',1.5);
-    usa(p,viso,0,0,.93);
-  }
-  romano('senatore','anziano','latte');romano('cittadino','giovane','oliva');
-  var re=simbolo('re');
-  forma(re,'M-97 231L-79 80 -24 51 24 51 79 80 96 231Z','porpora',3);
-  forma(re,'M-45 65L-61 230 4 230 5 78Z','latte');
-  forma(re,'M-17 32V59L0 73 17 59V32Z','ombra');
-  usa(re,'sovrano',0,0);
-  forma(re,'M-79 86L-50 67 21 86 31 58 -33 81 -55 98Z','oro');
-  filo(re,'M-20 83Q26 97 70 86M-23 95Q25 124 76 104M-26 107Q31 145 79 128',3,'#997759');
-  tondo(re,-29,72,13,'oro');tondo(re,-29,72,8,'oliva');tondo(re,-31,70,2,'#fffad3',0);
-  var gesto=simbolo('gesto');
-  forma(gesto,'M-49 176L-31 104 -36 94 -68 109 -82 176Z','vino');
-  /* La mano aperta, col palmo verso chi guarda (21 dicembre 2026, l'utente: «Migliora la mano qui»): cinque dita, il pollice verso il corpo */
-  var destra=gruppo(gesto,'translate(-53.5,102) rotate(-19) scale(1.08)');
-  function dito(x,y,l,g,r){
-    return forma(gruppo(destra,'translate('+x+','+y+') rotate('+g+')'),'M'+-r+' 4L'+(-r*.9)+' '+(r-l)+'Q'+(-r*.8)+' '+-l+' 0 '+-l+'Q'+(r*.8)+' '+-l+' '+(r*.9)+' '+(r-l)+'L'+r+' 4Z','pelle',1.7);
-  }
-  dito(-9.6,-25,18.5,-13,2.9);dito(9.2,-28,23,7,3.3);dito(-3.7,-28,23.5,-5,3.3);dito(2.8,-29,26,1,3.4);
-  forma(destra,'M-7.5 6L-7 -5Q-12.5 -13 -12.6 -26Q-10 -29 -6.8 -28.5Q-3.5 -31 -.4 -30Q3 -32 6 -30Q9.5 -31 12.6 -27.5L12.4 -21Q17 -24 19.4 -31Q21.5 -35.5 24.3 -33.5Q26.6 -31.5 25 -27Q21 -14.5 13 -7Q8.4 -3 7.5 6Z','pelle',0);
-  forma(destra,'M-7.5 6L-7 -5Q-12.5 -13 -12.6 -25Q-9.4 -21 -9 -14Q-7 -7 -3 -3L-2.5 6Z','ombra',0);
-  filo(destra,'M-7.5 6L-7 -5Q-12.5 -13 -12.6 -26M12.6 -27.5L12.4 -21Q17 -24 19.4 -31Q21.5 -35.5 24.3 -33.5Q26.6 -31.5 25 -27Q21 -14.5 13 -7Q8.4 -3 7.5 6',1.8);
-  filo(destra,'M10.5 -20Q1.5 -17.5 2 -5M10 -24Q2 -22 -6 -18M-9.5 -23Q-2 -21.5 4 -26',1,'#8f4f35');
-  forma(gesto,'M-71 107L-39 91 -33 102 -65 119Z','oro');
-  var mano=simbolo('mano');
-  forma(mano,'M-180 119L75 153 94 174 72 210 -180 250Z','blu');
-  forma(mano,'M53 152L73 152 94 195 74 209Z','oro');
-  forma(mano,'M77 157L108 145 123 126Q130 123 129 131L124 147 153 145Q160 146 159 151L156 155Q165 159 157 165Q161 170 153 174L146 182 124 185 90 188Z','pelle');
-  filo(mano,'M156 155L127 159M157 165L129 169M153 174L133 177',1.4);
-  var scudo=simbolo('scudo');
-  ['vino','oro','blu','oro','ombra'].forEach(function(c,i){tondo(scudo,0,0,[79,68,59,23,14][i],c);});
-  for(j=0;j<12;j++)usa(gruppo(scudo,'rotate('+(j*30)+')'), 'rombo',0,-48,.77);
-  var rotolo=simbolo('rotolo');
-  forma(rotolo,'M107 67H205V201H107Z','latte');
-  forma(rotolo,'M103 65Q96 71 104 81H207Q213 74 208 65ZM103 190Q96 202 104 208H207Q213 198 208 190Z','ombra');
-  forma(rotolo,'M142 83H164V191H142Z','vino');
-  tondo(rotolo,153,127,23,'oro');tondo(rotolo,153,127,16,'vino');usa(rotolo,'rombo',153,127);
-  var porta=simbolo('porta');
-  forma(porta,'M84 360V157A116 106 0 0 1 316 157V360Z','bruno',4);
-  forma(porta,'M104 360V157A96 89 0 0 1 296 157V360Z','blu',3);
-  [93,307].forEach(function(x){usa(porta,'colonna',x,154,.8);});
-  var chiave=simbolo('chiave');
-  tondo(chiave,0,0,36,'oro',4);tondo(chiave,0,0,21,'blu',3);
-  forma(chiave,'M-9 33H9V146H-9ZM-9 99H-38V111H-26V120H-38V137H-9Z','oro',3);
-  forma(chiave,'M-16 45H16V55H-16ZM-14 82H14V91H-14Z','latte');
-  filo(chiave,'M0 58V79',3,'#fff3af');
-  var senato=simbolo('senato');
-  forma(senato,'M63 238V119H337V238Z','vino');
-  for(j=0;j<6;j++)usa(senato,'colonna',75+j*50,130,.62);
-  forma(senato,'M50 129V114L200 50 350 114V129Z','latte');
-  forma(senato,'M81 111L200 64 319 111Z','oliva');
-  usa(senato,'rombo',200,91,1.8);
-  forma(senato,'M56 228H344V237H355V246H364V350H36V246H45V237H56Z','latte');
-  var campata=simbolo('campata');
-  forma(campata,'M-56 322V112H56V322H39V184A39 39 0 0 0 -39 184V322Z','ombra');
-  filo(campata,'M-45 222V184A45 45 0 0 1 45 184V222',8,'#f3d9a1');
-  var conci=filo(campata,'M-45 222V184A45 45 0 0 1 45 184V222',7,'#af734d');
-  conci.setAttribute('stroke-linecap','butt');conci.setAttribute('stroke-dasharray','2 10');
-  forma(campata,'M-58 112H58V128H-58Z','latte');
-  var onda=simbolo('onda');
-  forma(onda,'M-250 190q25 -17 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V380H-250Z','blu');
-  for(j=0;j<4;j++)filo(onda,'M-250 '+(205+17*j)+'q25 -17 50 0'+'t50 0'.repeat(17),4,j%2?'#f4dfac':'#57a7a5');
-  var riva=el('clipPath',{id:pref+'riva'},defs);
-  rett(riva,bordo-70,0,270-bordo,420,'#fff');
-  var sponda=simbolo('sponda');
-  sponda.setAttribute('clip-path',tinta('riva'));
-  usa(sponda,'onda',0,14);
-  /* Ogni passaggio riguarda un gruppo intero. I valori sono funzioni del tempo anche tornando indietro. */
-  function mossa(e,da,a,x,y,inizio,fine){
-    var ultimo=-1;
-    mosse[indice].push(function(t){
-      var v=E.io(fase(t,da,a));
-      if(v===ultimo)return;
-      ultimo=v;
-      if(x||y)e.setAttribute('transform','translate('+r1(x*(1-v))+','+r1(y*(1-v))+')');
-      if(inizio!==fine)e.setAttribute('opacity',String(r1(100*(inizio+(fine-inizio)*v))/100));
-    });
-  }
-  function entra(p,da,x,y){
-    var g=gruppo(p);
-    mossa(g,da,da+1250,x,y,0,1);
-    return g;
-  }
-  /* 537 (rifatto il 21 dicembre 2026; l'utente: «L'acqua dovrebbe muoversi sopra non sotto e la rottura così non mi piace»): l'acqua corre nel canale in cima,
-     l'arcata di mezzo crolla a blocchi, l'acqua cade dal lato rotto e il tratto verso la città resta asciutto. Schema: i canali veri erano coperti */
-  function acquedotto(p){
-    var corrente=simbolo('corrente'), d='M-60 110V93', filoni=['',''], k, correnti=[];
-    for(k=0;k<18;k++)d+='q7 -4 14 0t14 0';
-    forma(corrente,d+'V110Z','#2f7f88',0);
-    filo(corrente,d.slice(d.indexOf('V93')+3).replace(/^/,'M-60 93'),2.2,'#d6f0e4');
-    for(k=0;k<18;k++)filoni[k%2]+='M'+(-56+k*28)+' '+(k%2?103:98.5)+'h'+(k%2?11:15);
-    filo(corrente,filoni[0],1.8,'#8fd0c8');filo(corrente,filoni[1],1.8,'#5fb0ae');
-    function acqua(g,id,x,l){
-      var c=el('clipPath',{id:pref+'acqua'+id},defs);
-      rett(c,x,84,l,23,'#fff');
-      var w=gruppo(g);w.setAttribute('clip-path',tinta('acqua'+id));
-      correnti.push(usa(w,'corrente',0,0));return w;
-    }
-    function canale(g,x,l){
-      forma(g,'M'+x+' 98H'+(x+l)+'V112H'+x+'Z','bruno');
-    }
-    forma(p,'M36 244Q110 236 200 243T364 241V420H36Z','oliva',2.6);
-    usa(p,'campata',88,0);usa(p,'campata',312,0);
-    /* i due monconi: il taglio segue i blocchi, un corso alla volta */
-    forma(p,'M144 128H172V139H165V150H169V161H160V173H164V185H161V322H144Z','ombra');
-    forma(p,'M256 128H233V137H238V149H230V160H237V172H242V185H239V322H256Z','ombra');
-    filo(p,'M144 139H165M144 150H165M144 161H160M144 173H160M144 185H161M256 137H238M256 149H238M256 160H237M256 172H242M256 185H242',1.4,'#8a4d34');
-    forma(p,'M142 112H176V120H168V128H142Z','latte');forma(p,'M258 112H228V119H235V128H258Z','latte');
-    var verso=acqua(p,'a',34,138), citta=acqua(p,'b',232,134);
-    canale(p,32,140);canale(p,232,136);
-    verso.parentNode.appendChild(verso);citta.parentNode.appendChild(citta);
-    mossa(citta,1700,3000,0,0,1,0);
-    /* le macerie, sotto il varco */
-    var cumulo=entra(p,1900,0,-16);
-    forma(cumulo,'M170 247L176 236 190 238 194 246ZM196 248L199 229 217 232 219 247ZM214 249L222 238 236 241 239 249ZM184 252L190 243 208 246 206 254Z','latte',1.8);
-    forma(cumulo,'M180 238L186 227 199 231 197 240ZM204 232L209 221 222 225 220 234ZM228 251L233 243 246 246 244 253ZM157 252L161 245 173 247 172 254Z','ombra',1.8);
-    /* il getto dal lato rotto */
-    var getto=entra(p,2100,0,0);
-    forma(getto,'M150 262Q176 249 214 256Q232 262 208 268Q172 274 150 262Z','#2f7f88',0);
-    forma(getto,'M170 94Q190 95 192 124L195 256H176L177 128Q177 112 170 107Z','#2f7f88',0);
-    filo(getto,'M170 94Q190 95 192 124L195 256',2.2,'#d6f0e4');
-    var righe=filo(getto,'M171 99Q184 101 185 126L189 254M171 104Q180 108 180 130L181 254',2,'#9ed8cf');
-    righe.setAttribute('stroke-dasharray','13 9');righe.setAttribute('stroke-linecap','butt');
-    /* l'arcata di mezzo, intera, che cede in tre pezzi */
-    var pezzi=[['M142 80H181V330H142Z',-3,1000],['M181 80H220V330H181Z',2,1180],['M220 80H258V330H220Z',5,1090]].map(function(q,n){
-      var c=el('clipPath',{id:pref+'pezzo'+n},defs);
-      forma(c,q[0],'#fff',0);
-      var g=gruppo(p), dentro=gruppo(g);
-      dentro.setAttribute('clip-path',tinta('pezzo'+n));
-      usa(dentro,'campata',200,0);acqua(dentro,'c'+n,144,112);canale(dentro,142,116);
-      dentro.appendChild(dentro.childNodes[1]);
-      return [g,q[1],q[2],200];
-    });
-    var prima=-1;
-    mosse[indice].push(function(t){
-      var v=r1(t*.022%28);
-      correnti.forEach(function(e){e.setAttribute('transform','translate('+v+',0)');});
-      righe.setAttribute('stroke-dashoffset',r1(-t*.07%22));
-      var ora=clamp(t,900,2400);
-      if(ora===prima)return;
-      prima=ora;
-      pezzi.forEach(function(q){
-        var u=clamp((ora-q[2])/900,0,1);
-        q[0].setAttribute('transform','translate(0,'+r1(120*u*u)+') rotate('+r1(q[1]*u*3)+',200,170)');
-        q[0].setAttribute('opacity',String(r1(100*(1-clamp((u-.45)/.55,0,1)))/100));
-      });
-    });
-  }
-  function quadro(p,i){
-    var g,u;
-    if(i===0){
-      usa(p,'senato',74,29,.63);
-      usa(entra(p,300,-40,0),'cittadino',100,114,.78);
-      usa(entra(p,800,40,0),'senatore',300,114,'-.78 .78');
-      for(j=0;j<2;j++){
-        g=gruppo(p);
-        usa(g,'sponda',j?438:-38,0,j?'-1 1':1);
-        mossa(g,1600,3200,j?-38:38,0,1,1);
-      }
-    }else if(i===1){
-      usa(p,'porta',0,0);
-      forma(p,'M113 330V164A87 84 0 0 1 287 164V330Z','bruno');
-      filo(p,'M200 84V310M119 178H281M119 217H281',5,'#be9151');
-      usa(entra(p,500,-75,0),'scudo',133,157,.94);
-      usa(entra(p,1300,50,0),'mano',406,26,'-1 1');
-    }else if(i===2){
-      usa(p,'scudo',246,160);
-      usa(entra(p,120,0,-18),'rotolo',0,0);
-      usa(entra(p,920,-40,0),'mano',0,10);
-      usa(entra(p,1450,40,0),'mano',400,37,'-1 1');
-    }else if(i===3){
-      usa(p,'senato',0,0);
-      g=gruppo(p);
-      forma(g,'M128 121H272V203L200 230 128 203Z','porpora');
-      filo(g,'M135 124V199L200 222 265 199V124',4,'#e4be61');
-      usa(g,'rombo',200,165,3);
-      mossa(g,1250,3500,-112,0,1,0);
-    }else if(i===4){
-      usa(p,'senato',19,14,.67);
-      usa(p,'porta',173,23,.59);
-      usa(entra(p,550,25,0),'re',264,119,1.02);
-      usa(entra(p,1650,-24,0),'senatore',97,169,.7);
-    }else if(i===5||i===6){
-      if(i===6){
-        g=entra(p,1200,0,0);
-        forma(g,'M43 366V133Q43 48 200 48Q357 48 357 133V366Z','blu',3);
-        filo(g,'M51 354V133Q51 56 200 56Q349 56 349 133V354',3,'#daab57');
-      }
-      for(j=0;j<2;j++){
-        g=gruppo(p);usa(g,j?'senatore':'cittadino',j?332:68,163,j?'-.71 .71':.71);
-        if(i===6)mossa(g,1500,3500,j?-28:28,0,1,.42);
-        else mossa(g,250,1100,j?24:-24,0,.4,1);
-      }
-      usa(p,'re',200,i===6?116:104,1.09);
-      if(i===5)usa(entra(p,1280,0,26),'gesto',200,104,1.09);
-    }else if(i===7){
-      acquedotto(p);
-    }else if(i===8){
-      usa(p,'porta',0,0);
-      g=gruppo(p);
-      usa(g,'cittadino',308,134,.8);usa(g,'cittadino',414,160,.68);
-      mossa(g,1100,3800,-90,0,1,0);
-      usa(p,'senatore',127,131,.92);
-    }else{
-      usa(p,'porta',0,0);
-      for(j=0;j<2;j++){
-        g=gruppo(p);usa(g,'rombo',j?343:57,103);
-        mossa(g,1750,2850,j?44:-44,0,0,1);
-      }
-      usa(gruppo(entra(p,450,0,-25),'translate(233 118) rotate(39)'),'chiave',0,0,.97);
-    }
-  }
-  /* La fotografia del mosaico vero, intera, in una cornice al centro del palco. */
-  var FO=GOTI.foto, disegno=0;
-  function fotografia(p){
-    var y=27-mezzo, a=fondo-54, l=Math.min(a*FO.w/FO.h,largo-24), g=entra(p,150,0,14);
-    a=l*FO.h/FO.w;
-    el('rect',{x:r1(200-l/2-5),y:r1(y-5),width:r1(l+10),height:r1(a+10),fill:'#382735'},g);
-    el('rect',{x:r1(200-l/2-2.5),y:r1(y-2.5),width:r1(l+5),height:r1(a+5),fill:'#e6c069'},g);
-    var im=href(el('image',{x:r1(200-l/2),y:r1(y),width:r1(l),height:r1(a),role:'img','aria-label':FO.alt},g),FO.src);
-    im.addEventListener('error',function(){im.remove();});
-  }
-  function credito(p){
-    var s=h('span','ig-go-credito',null,p);
-    s.appendChild(document.createTextNode('Foto: '));
-    [[FO.autore,FO.pagina],[FO.licenza,'https://creativecommons.org/licenses/by-sa/4.0/']].forEach(function(v,k){
-      if(k)s.appendChild(document.createTextNode(' · '));
-      var a=h('a',null,v[0],s);a.href=v[1];a.target='_blank';a.rel='noopener noreferrer';
-    });
-    s.appendChild(document.createTextNode(' · ritagliata'));
-  }
-  quadri.forEach(function(q,i){
-    indice=i;mosse[i]=[];
-    S.battute.push({anno:q[0],testo:q[2],t:tempo});tempo+=1000*q[4];
-    var g=gruppo(radice,'translate(0,'+mezzo+')');
-    gruppi.push(g);g.style.display='none';g.setAttribute('data-quadro',i+1);
-    if(q[5]==='foto')fotografia(g);else quadro(g,disegno++);
-  });
-  usa(radice,'fregio',0,0);usa(radice,'fregio',0,fondo-17);
-  var titolo=el('text',{x:W/2,y:titoloH*.7,'text-anchor':'middle','class':'ig-go-titolo','font-size':Math.min(33,W/18)},svg);
-  var nota=el('text',{x:W/2,y:H-notaH*.3,'text-anchor':'middle','class':'ig-go-nota','font-size':Math.min(22,W/23)},svg);
-  nota.textContent=GOTI.schema;
-  var lato=S.fuori('ig-go-postilla');
-  if(!TEL&&W>600)lato.parentNode.insertBefore(lato,lato.parentNode.querySelector('.ig-comandi'));
-  if(POCO)lato.hidden=true;
-  indice=-1;S.dura=tempo;
-  S.passo=function(t){
-    var i=0;
-    while(i+1<quadri.length&&t>=S.battute[i+1].t)i++;
-    if(i!==indice){
-      if(indice>=0)gruppi[indice].style.display='none';
-      gruppi[i].style.display='';indice=i;
-      titolo.textContent=quadri[i][1];lato.textContent=quadri[i][3];
-      nota.textContent=quadri[i][5]?FO.sotto:GOTI.schema;
-      if(quadri[i][5])credito(lato);
-    }
-    var dt=t-S.battute[i].t;
-    for(var j=0;j<mosse[i].length;j++)mosse[i][j](dt);
-  };
-  S.fermo=function(colonna){
-    var voci=colonna.querySelectorAll('.ig-elenco>li');
-    quadri.forEach(function(q,i){
-      if(!voci[i])return;
-      var nome=h('strong','ig-go-nome',q[1]);
-      voci[i].insertBefore(nome,voci[i].querySelector('b').nextSibling);
-      h('span','ig-go-riserva',' '+q[3],voci[i]);
-      if(q[5]){
-        var im=h('img','ig-go-foto',null,voci[i]);
-        im.width=FO.w;im.height=FO.h;im.alt=FO.alt;im.src=FO.src;
-        credito(voci[i]);
-      }
-    });
-    return document.createDocumentFragment();
-  };
+  var quadri=GOTI.quadri, basso=H<400, stretto=W<430, indice=-1, tempo=1300, FO=GOTI.foto, dir='img/infografiche/goti/';
+  var tiH=Math.round(basso?30:clamp(W*.085,34,58)), noH=Math.round(basso?22:clamp(W*.05,24,36)), frH=Math.round(clamp(W*.036,13,28));
+  var defs=el('defs',{},svg), y0=tiH+frH, h0=H-tiH-noH-frH*2, cp=el('clipPath',{id:'ig-go-taglio'},defs); el('rect',{x:0,y:y0-1,width:W,height:h0+2},cp);
+  var piano=el('g',{'clip-path':'url(#ig-go-taglio)'},svg), k=Math.max(W/1200,h0/820), LL=1200*k, AA=820*k, libero=LL-W, gruppi=[];
+  function img(par,n,x,y,w,h){ var e=el('image',{x:r1(x),y:r1(y),width:r1(w),height:r1(h),preserveAspectRatio:'none'},par); e._src=dir+n+'.webp'; return e; }
+  function carica(i){ var g=gruppi[i]; if(!g||g.pronto) return; g.pronto=true; g.im.forEach(function(e){ href(e,e._src); }); }
+  /* il fregio di rombi, a passo intero, sopra e sotto */
+  [tiH,H-noH-frH].forEach(function(y){ var w=frH*1200/44, n=Math.ceil(W/w)+1, x=(W-n*w)/2, id='ig-go-fr'+y, c=el('clipPath',{id:id},defs), g; el('rect',{x:0,y:y,width:W,height:frH},c); g=el('g',{'clip-path':'url(#'+id+')'},svg); for(var j=0;j<n;j++) href(img(g,'fregio',x+j*w,y,w+.6,frH),dir+'fregio.webp'); });
+  function filoOro(y){ el('rect',{x:0,y:r1(y-1),width:W,height:2,fill:'#6e4a1c','fill-opacity':.75},svg); } filoOro(y0); filoOro(y0+h0); filoOro(tiH); filoOro(H-noH);
+  quadri.forEach(function(q,i){ var sc=GOTI_SC[i], g=el('g',{'class':'ig-f'},piano), z=el('g',null,g), Q={g:g,z:z,sc:sc,im:[],lati:[]};
+    S.battute.push({anno:q[0],testo:q[2],t:tempo}); Q.t=tempo; tempo+=1000*q[4];
+    var oy=y0+(h0-AA)*.55;
+    (sc.foto?['fondo']:sc.sc).forEach(function(n,j){ var e=img(z,n,0,oy,LL,AA); if(j){ e.setAttribute('class','ig-go-dopo'); Q.dopo=e; } Q.im.push(e); });
+    Q.oy=oy;
+    if(sc.foto){ var a=h0*.94, l=Math.min(a*FO.w/FO.h,W-30); a=l*FO.h/FO.w; var x=(W-l)/2, y=y0+(h0-a)/2, c=el('g',null,g); el('rect',{x:r1(x-7),y:r1(y-7),width:r1(l+14),height:r1(a+14),rx:2,fill:'#5a3a22'},c); el('rect',{x:r1(x-4),y:r1(y-4),width:r1(l+8),height:r1(a+8),fill:'#ecc76b'},c); var f=el('image',{x:r1(x),y:r1(y),width:r1(l),height:r1(a),role:'img','aria-label':FO.alt},c); f._src=FO.src; Q.im.push(f); }
+    if(sc.acqua){ var w=el('g',{transform:'translate(0,'+r1(oy)+') scale('+k.toFixed(4)+')','class':'ig-go-acqua'},z); Q.w=[[ 'M-20 212H1220',0],['M-20 224H1220',0],['M-20 212H428C476 212 492 246 494 304L500 706',1],['M-20 224H428C462 226 470 262 470 312L470 706',1],['M396 726C440 744 540 744 590 722',1]].map(function(v,j){ return {e:el('path',{d:v[0],fill:'none',stroke:j%2?'#bfe3e2':'#f0fbf4','stroke-width':7,'stroke-dasharray':'10 5 10 38 10 24'},w),r:v[1],v:j===4?.03:.085+.02*(j%2)}; }); }
+    gruppi.push(Q); });
+  S.dura=tempo;
+  var titolo=el('text',{x:W/2,y:r1(tiH*.7),'text-anchor':'middle','class':'ig-go-titolo'},svg), nota=el('text',{x:W/2,y:r1(H-noH*.3),'text-anchor':'middle','class':'ig-go-nota','font-size':r1(clamp(W/27,12.5,19))},svg);
+  var lato=S.fuori('ig-go-postilla'); if(!TEL&&W>600) lato.parentNode.insertBefore(lato,lato.parentNode.querySelector('.ig-comandi')); if(POCO) lato.hidden=true;
+  function credito(p){ var s=h('span','ig-go-credito',null,p); s.appendChild(document.createTextNode('Foto: ')); [[FO.autore,FO.pagina],[FO.licenza,'https://creativecommons.org/licenses/by-sa/4.0/']].forEach(function(v,j){ if(j) s.appendChild(document.createTextNode(' · ')); var a=h('a',null,v[0],s); a.href=v[1]; a.target='_blank'; a.rel='noopener noreferrer'; }); s.appendChild(document.createTextNode(' · ritagliata')); }
+  function scrivi1(e,t,f){ e.textContent=t; e.style.fontSize=r1(f)+'px'; var l=largo(e); if(l>W-16) e.style.fontSize=r1(f*(W-16)/l)+'px'; }
+  S.passo=function(t){ var i=0; while(i+1<quadri.length&&t>=S.battute[i+1].t) i++;
+    if(i!==indice){ indice=i; carica(i); carica(i+1); gruppi.forEach(function(g,j){ cls(g.g,'vis',j===i); }); scrivi1(titolo,quadri[i][1],basso?21:clamp(W/19,20,33)); scrivi1(nota,quadri[i][5]?FO.sotto:gruppi[i].sc.re?GOTI.schemaRe:GOTI.schema,clamp(W/27,12.5,19)); lato.textContent=quadri[i][3]; if(quadri[i][5]) credito(lato); }
+    var g=gruppi[i], dt=t-g.t, dura=quadri[i][4]*1000, u=E.io(clamp(dt/(dura*.82),0,1)); if(g.sc.foto) return;
+    var s=1+g.sc.zu[0]*(g.dopo?u:1-u), fx=g.sc.zu[1]*LL, fy=g.oy+g.sc.zu[2]*AA, c=lerp(g.sc.pan[0],g.sc.pan[1],u)*LL, x=clamp(W/2-(fx+(c-fx)*s),W-(fx+(LL-fx)*s),-(fx-fx*s));
+    fissa(g.z,'transform','translate('+r1(x+fx*(1-s))+','+r1(fy*(1-s))+') scale('+s.toFixed(4)+')');
+    if(g.dopo) cls(g.dopo,'vis',dt>dura*(g.w?.3:.42));
+    if(g.w){ var rotto=dt>dura*.3; g.w.forEach(function(v){ cls(v.e,'via',v.r?!rotto:rotto); v.e.setAttribute('stroke-dashoffset',r1(-(dt*v.v)%97)); }); } };
+  S.fermo=function(colonna){ var voci=colonna.querySelectorAll('.ig-elenco>li'); quadri.forEach(function(q,i){ if(!voci[i]) return; var nome=h('strong','ig-go-nome',q[1]); voci[i].insertBefore(nome,voci[i].querySelector('b').nextSibling); h('span','ig-go-riserva',' '+q[3],voci[i]); if(q[5]){ var im=h('img','ig-go-foto',null,voci[i]); im.width=FO.w; im.height=FO.h; im.alt=FO.alt; im.src=FO.src; credito(voci[i]); } }); return document.createDocumentFragment(); };
 }
 
 /* Il Colosseo, storia di un luogo. A e B indicano le due parti della ricerca 7 del 21 dicembre 2026. */
@@ -7526,7 +6969,7 @@ var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno==
   sacco:{d:SACCO, disegna:disegnaSacco, tappe:function(t){ return t.anno===410&&!t.intermezzo; }},
   governo:{d:GOVERNO, disegna:disegnaGoverno, tappe:function(t){ return !t.intermezzo && (t.anno===476||t.anno===568||t.anno===800); }},
   valeriano:{d:VALERIANO, disegna:disegnaValeriano, tappe:function(t){ return t.anno===260&&!t.intermezzo; }},
-  curia:{d:CURIA, disegna:disegnaCuria, tappe:function(t){ return !t.intermezzo && (t.anno===384||t.anno===593||t.anno===630); }, da:function(t){ return t&&!t.intermezzo&&t.anno===384?'357':null; }},      // dal 26 novembre 2026 anche nel 384, al posto di «L'altare della Vittoria» (l'utente: «Sì»): da lì parte dal 357
+  curia:{d:CURIA, disegna:disegnaCuria, tappe:function(t){ return !t.intermezzo && (t.anno===384||t.anno===593||t.anno===630); }},      // dal 26 novembre 2026 anche nel 384, al posto di «L'altare della Vittoria» (l'utente: «Sì»): da lì parte dal 357
   pantheon:{d:PANTHEON, disegna:disegnaPantheon, tappe:function(t){ return !t.intermezzo && (t.anno===609||t.anno===663); }, da:function(t){ return t&&t.anno===663?'663':null; }},      // anche nella tappa di Costante II (24 novembre 2026, l'utente: «inserire»); aperta dal 663 parte dal suo quadro
   milvio:{d:MILVIO, disegna:disegnaMilvio, tappe:function(t){ return t.anno===312&&!t.intermezzo; }},
   adrianopoli:{d:ADRIANOPOLI, disegna:disegnaAdrianopoli, tappe:function(t){ return t.anno===378&&!t.intermezzo; }},

@@ -2478,3 +2478,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - PONTE MILVIO: si leggono i confini di chi governa? La battaglia e la rotta sul Tevere si seguono? La legenda sotto il disegno.
 - POITIERS: i due racconti su Eudo, i sette giorni, il muro dei Franchi, la morte di Abd al-Rahman nelle due versioni, le tende vuote all'alba.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 291 (23 dicembre 2026, primo pomeriggio): moneta, Curia, Goti
+
+- LA MONETA: le monete sono fotografie di pezzi veri.
+- LA CURIA: parte da zero, col portico di Augusto; poi l'incendio, il cantiere, l'altare che va e viene. La fine è quella di prima.
+- I GOTI: mosaici a tessere. La mano del re nel quadro del 500, i volti, le vesti. Nel 526 i due senatori diventano sagome vuote: si capisce?
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

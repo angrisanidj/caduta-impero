@@ -1893,3 +1893,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1671 | POITIERS: i confini dell'Aquitania di Eudo sono quelli della regione della carta, approssimativi; il luogo della battaglia è ignoto e la tavola lo scrive. |
 | 1672 | VALERIANO: lo sgabello è solo in Lattanzio, ostile all'imperatore; la targa dice «Ipotesi». |
 | 1673 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le tre infografiche. |
+| 1674 | GOTI: i mosaici sono disegni nostri; solo l'aspetto di Teodorico segue un ritratto dell'epoca, i colori no. Detto sulla tavola e in «Fonti e avvertenze». |
+| 1675 | GOTI: la tesi di Amory su barba e capelli è presa dal riassunto del capitolo, non dal libro. |
+| 1676 | CURIA: arredi, folla, edifici vicini e cantiere sono di fantasia; il portico di Augusto è l'ipotesi di Fatucci. Detto in pagina. |
+| 1677 | GOTI: circa 2,3 MB di immagini, caricate un quadro prima; su una rete lenta un quadro può arrivare in ritardo. |
+| 1678 | NON PROVATI: iPhone e Android veri, Safari, Firefox per moneta, Curia e Goti. |

@@ -2527,3 +2527,41 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 @keyframes ig-po-guizza{0%{transform:scale(1,.92) skewX(-3deg)}50%{transform:scale(.94,1.08) skewX(2deg)}100%{transform:scale(1.04,.97) skewX(4deg)}}
 .ig-po-fila{opacity:0;transition:opacity .5s}.ig-po-fila.vis{opacity:1}.ig-po-fila.ig-po-giu{opacity:.24}
 @media (prefers-reduced-motion:reduce){.ig-po-fiam{animation:none}}
+/* la moneta: fotografie vere (23 dicembre 2026) */
+.ig-mn-om{fill:rgba(74,48,22,.34);opacity:0;transition:opacity .4s;filter:blur(6px)}
+.ig-mn-om.vis{opacity:1}
+.ig-mn-s{opacity:0;transition:opacity .4s}
+.ig-mn-s.vis{opacity:1}
+.ig-mn-nome{font-family:var(--cap);font-weight:600;fill:#6B1A26}
+.ig-mn-dato{font-family:var(--ui);fill:#5F4B33}
+.ig-mn-rov{font-family:var(--serif);font-style:italic;fill:#4A3A28}
+.ig-mn-num{font-family:var(--cap);font-weight:600;fill:#6B1A26;font-variant-numeric:lining-nums tabular-nums}
+.ig-mn-sol{font-family:var(--cap);font-weight:600;fill:#7A5617}
+.ig-mn-due{opacity:0;transition:opacity .45s}
+.ig-mn-due.vis{opacity:1}
+.ig-mn-due circle{fill:#7A1F2B;stroke:#FFF8EA;stroke-width:2.5}
+.ig-mn-due-t{font-family:var(--ui);font-weight:700;fill:#FFF8EA}
+.ig-mn-linea{stroke:#6D7682}
+.ig-mn-seg{opacity:0;transition:opacity .5s}
+.ig-mn-seg.vis{opacity:.8}
+.ig-mn-seg.ora{opacity:1}
+.ig-mn-punto{fill:#FFFCF4;stroke:#7A1F2B;stroke-width:2}
+.ig-mn-cur{fill:#7A1F2B;stroke:#FFF8EA;stroke-width:2}
+/* ---------- la Curia rifatta con le tavole 3D (23 dicembre 2026) */
+.ig-cu-titolo{font-family:var(--ui);font-weight:700;fill:#4A3E30}
+.ig-cu-resp{font-family:var(--ui);font-weight:800;letter-spacing:.02em;fill:#FFF3D6}
+.ig-cu-nota{font-family:var(--serif);font-weight:600;fill:#3A3026}
+.ig-cu-schema{font-family:var(--ui);font-size:11.5px;fill:#6B5F50;opacity:0;transition:opacity .4s}.ig-cu-schema.vis{opacity:1}
+.ig-cu-riga{font-family:var(--ui);font-weight:700;letter-spacing:.05em;fill:#5A4A32}
+.ig-cu-anno{font-family:var(--ui);font-size:12px;font-weight:600;fill:#5A4A32}
+.ig-cu-letto{fill:#EDE3CC}
+.ig-cu-misura path{fill:none;stroke:#FFF8E8;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(60,40,20,.7))}
+.ig-cu-fr{fill:none;stroke:#7E1F2D;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ig-cu-bag{mix-blend-mode:screen;animation:ig-cu-bag 1.7s ease-in-out infinite alternate}
+@keyframes ig-cu-bag{0%{opacity:.35}40%{opacity:.8}70%{opacity:.5}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ig-cu-bag{animation:none}}
+/* I Goti a mosaico (23 dicembre 2026) */
+.ig-goti .ig-go-dopo{opacity:0;transition:opacity 1.4s ease}
+.ig-goti .ig-go-dopo.vis{opacity:1}
+.ig-goti .ig-go-acqua path{opacity:.8;transition:opacity .5s ease}
+.ig-goti .ig-go-acqua path.via{opacity:0}
