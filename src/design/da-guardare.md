@@ -2466,3 +2466,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - CAMPI CATALAUNICI: chi sta con chi, la corsa alla collina, il campo di Attila di giorno, l'ultimo quadro «Come si salva Attila».
 - PANTHEON: all'inizio e alla fine il tamburo ha gli archi di mattoni, come nella città.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 289 (23 dicembre 2026, tarda mattina): Capo Bon, Le navi scompaiono, colori
+
+- LE NAVI SCOMPAIONO: la nave da vicino all'inizio, poi il mare pieno che si vuota. Si capisce che ogni nave è un relitto su cento? Scorre sull'iPhone?
+- CAPO BON: si leggono i tre poteri sulla carta? Niente tagliato? La battaglia e la morte di Giovanni.
+- CARTA GRANDE dal 439 al 526: il regno dei Vandali è arancio.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

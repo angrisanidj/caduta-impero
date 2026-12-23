@@ -1885,3 +1885,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1663 | CAMPI CATALAUNICI: la salvezza di Attila è solo in Giordane, che scrive un secolo dopo e dalla parte dei Goti. |
 | 1664 | FOTO DELLA CITTÀ NELLE INFOGRAFICHE: i bassorilievi (scolpiti a parte quando ci si avvicina) possono mancare nella foto. Non tocca Pantheon e Curia. |
 | 1665 | ADRIANOPOLI E CATALAUNICI, NON PROVATI: iPhone e Android veri, Safari, Firefox. Un singolo scatto di circa due decimi quando si caricano le tavole delle scene ravvicinate. |
+| 1666 | LE NAVI: rotte, posizioni e ordine in cui le navi scompaiono sono uno schema; il dato conta i relitti, non dice dove viaggiavano. Detto sulla carta e in «Fonti e avvertenze». |
+| 1667 | LE NAVI: le coste seguono la tappa più vicina della carta grande; dal 642 si usano i confini della tappa del 663, perché la precedente è del 630, prima di Alessandria. |
+| 1668 | CAPO BON: numero delle navi, forma dei brulotti e gesti di Giovanni sono disegno nostro su Procopio (Guerra vandalica I 6). |
+| 1669 | NON PROVATI: iPhone e Android veri, Safari, Firefox per Capo Bon e Le navi. |
