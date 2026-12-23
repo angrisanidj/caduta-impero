@@ -2541,3 +2541,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - GLI ABITANTI: la fascia sotto l'immagine mette a confronto Roma e Costantinopoli.
 - TESTI: nuovi, da rileggere.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 300 (23 dicembre 2026, sera): «Artù» e «La vendetta di Cartagine?»
+
+- DOVE: Artù nelle tappe del 410 e del 597; Cartagine in quelle del 439, 455 e 534.
+- ARTÙ: le navi che partono, il Vallo, i Sassoni, Badon, la sagoma del «silenzio»; poi il libro miniato con Goffredo, Tavola Rotonda, Camelot, Glastonbury.
+- CARTAGINE: assedio, incendio con Scipione, colonia e lupi, città romana, Genserico alla porta, bottino e basilica di Deogratias, Belisario; la freccia del 146 a.C. e quella del 455 a confronto.
+- TESTI: nuovi, da rileggere.
+- NUMERI CORRETTI: Pantheon (quadro del 126), Colosseo (quadro dell'80), Sacco (cronisti), Dove finirono i Romani, Senza soldi (nota).
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

@@ -304,3 +304,17 @@ Cercato in: API di Commons (ricerca «too busy», 23 dicembre 2026), generatore 
 **Affidabilità di questo fascicolo**: tutto ciò che sta sotto la sigla S viene da Wikipedia o da risultati di ricerca letti da un riassunto automatico: è da verificare prima della pubblicazione in pagina; i soli testi primari davvero letti (in traduzione di Giles o Fordham, o nel Latino di la.wikisource) sono Gildas 13, 20, 22, 23, 25, 26, Beda I 14-16, HB 56 e 73 (Latino, estratto), Annales Cambriae (solo traduzione S).
 
 Non ho lanciato browser locali né creato altri file.
+
+---
+## 11. Riletture del 23 dicembre 2026 (per l'infografica «Artù: dalla storia alla leggenda»)
+
+Metodo: pagine rilette con WebFetch (riassunto del lettore, non testo grezzo). Esito:
+- **Gildas 14** (Wikisource, Giles): Maximus lascia la Britannia «priva di tutti i soldati e delle bande armate» (parafrasi; il lettore ha dato «deprived of all her soldiery and armed bands»). CONFERMATO. Artù: non nominato nella parte letta (primi 100.000 caratteri su 211.013).
+- **Rescritto di Onorio** (voce Wikipedia): 410, «look to their own defence»; destinatari discussi (Britannia o Bruzio/Brettia); Gildas 18 sostiene la lettura «Britannia». CONFERMATO come S.
+- **Tavola Rotonda**: compare per la prima volta nel Roman de Brut di Wace, 1155. CONFERMATO (S).
+- **Excalibur**: Robert de Boron, Merlin, c. 1200, prima opera con la spada nella roccia; Goffredo, Caliburnus, c. 1136. CONFERMATO (S).
+- **Glastonbury**: incendio 1184; 1191 ricerca ordinata dall'abate Henry de Sully; Gerald di Gales non testimone; Ralph di Coggeshall racconta un'altra scoperta; croce con «Hic jacet sepultus inclitus rex Arturius in insula Avalonia»; giudizio moderno: falso della fine del XII secolo, probabile raccolta di fondi. CONFERMATO (S).
+- **Le Morte d'Arthur**: finito nel 1469 o 1470; Caxton 1485; Camelot = Winchester. **CORRETTO**: la voce NON dice che Malory «fonde le due spade»: la spada della roccia e Excalibur (data dalla Dama del Lago) restano due. Il fascicolo (§2, riga 16, «fonde le due spade») era dalla voce Excalibur: in pagina si scrive «due spade». Il quadro 14 dice solo «due spade».
+- **Chrétien de Troyes**: Lancelot c. 1177-1181 (Camelot, Ginevra); Perceval c. 1181-1190, incompiuto (Graal). CONFERMATO (S). Le date del fascicolo («1170-1190») restano come etichetta larga.
+- NON RILETTI, quindi non in pagina: il verso del Gododdin («non era Artù»); le citazioni di Dumville e Charles-Edwards (nel finale i giudizi sono riportati senza nomi, «di seconda mano»); Zosimo e Orosio sul 407 (il 407 di Costantino III è S da Wikipedia, attribuito «secondo gli storici» solo nella nota); Birdoswald (date esatte); Gildas 18.
+- ORDINE: il consegna metteva Glastonbury (1191) dopo Robert de Boron (circa 1200); in pagina Glastonbury viene PRIMA (ordine cronologico).

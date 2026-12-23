@@ -1933,3 +1933,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1711 | COSTANTINOPOLI, ABITANTI: stime lette attraverso sintesi (Koç e Ward-Perkins su Mango e Durliat), non nei libri originali. Procopio, Edifici I 1, e Teofane non letti per intero. |
 | 1712 | COSTANTINOPOLI, SCHEMI DETTI IN PAGINA: muro di Costantino, case, strade, palazzo, mura ingrandite circa quattro volte e mezzo dall'alto, colonna a sette tamburi, gente e navi. |
 | 1713 | NON PROVATI per Costantinopoli: iPhone e Android veri, Safari, Firefox. |
+| 1714 | ARTÙ, LA LEGGENDA: Goffredo, Wace, Chrétien, Malory e il racconto di Glastonbury sono letti attraverso voci di Wikipedia, non nei testi originali (detto in «Fonti e avvertenze»); chiesti nella Ricerca 16, punto 8. |
+| 1715 | ARTÙ E CARTAGINE, SCHEMI DETTI IN PAGINA: case, navi, vesti, colli e folla; le distanze fra i luoghi di Cartagine sono accorciate circa tre volte; la cava delle pietre e lo sbarco del bottino non hanno una descrizione letta. |
+| 1716 | CARTAGINE: nel quadro del molo, sul telefono, un terzo della tavola in basso è pavimento vuoto. |
+| 1717 | NUMERI NON VERIFICATI: conteggi OxREP della curva delle navi, «vent'anni» della Sabbatina nel Liber Pontificalis, proporzione delle barre misurata a schermo; anno dello sperone di Stern (1806 per il Parco, 1807 altrove). |
+| 1718 | NON PROVATI per Artù e Cartagine: iPhone e Android veri, Safari, Firefox. |
