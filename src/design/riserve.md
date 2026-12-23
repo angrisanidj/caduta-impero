@@ -1843,7 +1843,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1621 | FREGI DELLE COLONNE COCLIDI (22 dicembre 2026): 23 e 21 giri con circa cinque e tre scene per giro invece delle oltre cento vere; ordine nostro fra le scene di posto noto; armi di bronzo e colore non messi; della Traiana la fascia della sottomissione di Decebalo è un tipo ripetuto; per Marco Aurelio nessuna scena ha la numerazione di Petersen verificata, salvo una. |
 | 1622 | CAPITELLI (22 dicembre 2026): foglie e volute a schema, uguali per tutti i templi; solo sul PC; colonne medie e piccole nelle file lunghe col capitello semplice di prima. |
 | 1623 | MONUMENTI DA VICINO (22 dicembre 2026): Tabularium (undici arcate in Platner e Ashby, tre in piedi; secondo ordine ipotetico), fronte di Santi Cosma e Damiano (larghezza, nicchie, altezza), Trofei di Mario (secondo livello, quadriga, Oceano) e colore dello stucco di Massenzio sono schema, detto in scheda; il distacco dello stucco con gli anni non è disegnato. |
-| 1624 | TEMPIO DI ROMOLO PRIMA DEL 527 (visto il 22 dicembre 2026): la rotonda sulla via Sacra compare solo con la chiesa dei Santi Cosma e Damiano; dal IV secolo al 527 il posto è vuoto. Data e nome antico della rotonda da verificare su una fonte letta (si veda la 39); da fare col Tempio della Pace, che la tocca. |
+| 1624 | CHIUSA il 23 dicembre 2026 (scheda 296). TEMPIO DI ROMOLO PRIMA DEL 527 (visto il 22 dicembre 2026): la rotonda sulla via Sacra compare solo con la chiesa dei Santi Cosma e Damiano; dal IV secolo al 527 il posto è vuoto. Data e nome antico della rotonda da verificare su una fonte letta (si veda la 39); da fare col Tempio della Pace, che la tocca. |
 | 1625 | VOTI DEL 22 DICEMBRE (sera): nessun monumento a 8, dieci ancora a 3; in 72 voci almeno una fotografia non era valida, quindi il voto vale meno; il giudizio balla di un punto. Elenco in `src/design/voti-20261222.md`. |
 | 1626 | MURI CIECHI (22 dicembre 2026): è il difetto più comune dopo la forma a schema (circa 90 voci): pareti lisce di mattone o intonaco senza filari di bipedali, buche dei ponteggi, archi di scarico. Da fare in un giro unico, con le fonti. |
 | 1627 | ISEO CAMPENSE (22 dicembre 2026): larghezza dalle fonti, ma cortile nord, tempietto e alzati sono schema; da terra è un muro cieco (voto 3). |
@@ -1877,7 +1877,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1655 | «A PIEDI», CADUTE: chi va oltre il ciglio di una terrazza scende anche di 6-9 metri in un passo solo, con la camera che scivola giù. Voluto per non restare chiusi in alto, ma non è bello. |
 | 1656 | «A PIEDI», INGOMBRI: al petto si può arrivare a sfiorare i tetti bassi e i cornicioni quasi piani; l'occhio non entra mai. Alcuni punti di partenza guardano un muro da vicino. |
 | 1657 | «A PIEDI», NON PROVATI: telefoni veri, Safari, Firefox, notte, scene delle tappe mentre si cammina. Costo per fotogramma su un PC lento non misurato. |
-| 1658 | TEMPIO DELLA PACE, AULA IN ROVINA (550, 800): dal Foro, dietro i Santi Cosma e Damiano, si vedono pezzi di muro e d'intonaco sospesi in aria sopra il rudere. C'era già; va col giro del Tempio della Pace, che rifà l'edificio. |
+| 1658 | CHIUSA il 23 dicembre 2026 (scheda 296). TEMPIO DELLA PACE, AULA IN ROVINA (550, 800): dal Foro, dietro i Santi Cosma e Damiano, si vedono pezzi di muro e d'intonaco sospesi in aria sopra il rudere. C'era già; va col giro del Tempio della Pace, che rifà l'edificio. |
 | 1659 | CARTE A PASSI: i percorsi fra un luogo e l'altro sono linee fra punti noti, non strade documentate; detto in legenda. |
 | 1660 | 452: perché Attila si ritirò non è certo; il passo nomina le tre cause dei contemporanei senza sceglierne una. |
 | 1661 | CARTE A PASSI, NON PROVATI: iPhone e Android veri, Safari, Firefox. |
@@ -1913,3 +1913,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1691 | SANTA COSTANZA: forma del tetto e portico esterno discussi; numero e passo delle colonne esterne non attestati. Detto in scheda. |
 | 1692 | BASILICA DI COSTANTINA: pilastri della navata schematici; non si sa quando caddero i muri della navata. |
 | 1693 | NON PROVATI: iPhone e Android veri, Safari, Firefox per Colosseo e Cielo. |
+| 1694 | TEMPIO DELLA PACE CONTRO LA VELIA: lo spigolo est dell'aula sta sotto il pendio, che nel modello lì è circa 4 m più alto del pavimento (rilievo accentuato 1,8 volte). Va col giro del rilievo (880). |
+| 1695 | TEMPIO DELLA PACE, FORMA DISCUSSA: sei colonne e portici senza attico (Meneghini) contro otto colonne e attico di 4 m (Tucci 2022). Costruita la prima; detto in scheda. |
+| 1696 | TEMPIO DELLA PACE, DATE NOSTRE: aula bruciata nel 500, portici senza tetto dal 545, colonne a terra dal 700, rotonda dal 310. Dette in scheda. |
+| 1697 | VIA SACRA DAVANTI ALLA ROTONDA: il nastro della via è un po' sollevato e sotto si vede il piede dell'edificio. C'era già. |
+| 1698 | NON PROVATI: iPhone e Android veri, Safari, Firefox per il Tempio della Pace. |

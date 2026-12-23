@@ -2509,3 +2509,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 
 - SANTA COSTANZA e SANT'AGNESE sulla via Nomentana, SAN LORENZO sulla Tiburtina: ricostruite sulle misure pubblicate.
 - Nell'800, accanto a Santa Costanza, la grande basilica abbandonata è una rovina senza tetto con i pilastri in piedi.
+## Scheda 296 (23 dicembre 2026, sera): il Tempio della Pace
+
+- NEL 300: la grande piazza a giardino accanto al foro di Nerva, con le sei vasche d'acqua, i portici e il tempio in fondo; dalla via Sacra, la rotonda di mattoni.
+- NEL 550: l'aula bruciata, i portici senza tetto, la sala d'angolo diventata chiesa.
+- NELL'800: orti, macerie, colonne giganti a terra.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
