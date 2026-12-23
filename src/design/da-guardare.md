@@ -2441,3 +2441,9 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TUTTE E 25, su PC: disegno a tutta la sinistra, numeri leggibili sopra il velo chiaro. In particolare Capo Bon, i barbari, i sacchi, il cristianesimo, Adrianopoli, ponte Milvio.
 - TELEFONO, dritto e coricato: scorrono senza scatti? Capo Bon e le navi erano le più lente.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 285 (23 dicembre 2026, notte): muri, porte, finestre, tetti e trenta monumenti
+
+- DA TERRA, vicino ai muri: porte a due battenti, finestre a scomparti, filari chiari di mattoni grandi, buche dei ponteggi negli anni tardi.
+- UNO PER UNO: Eurisace (anno 235, porta Maggiore), Santo Stefano Rotondo, colonna di Foca, arco di Giano, Colosseo (arcate aperte), Mausoleo di Augusto, tempio della Concordia, mulini sul Tevere (600), Marcello nell'800.
+- PERSONE da vicino: volti e stoffe.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox, «massima», notte.

@@ -14,6 +14,16 @@ function scafoMulino(L,W,H,Dk){      // scafo aperto, a sezioni a U che si strin
   for(k=0;k<NS;k++) for(j=0;j<PR.length-1;j++){ var a=k*PR.length+j, b=a+PR.length; idx.push(a,b,a+1, a+1,b,b+1); }
   [0,NS].forEach(function(k){ var o=k*PR.length; for(j=1;j<PR.length-1;j++) idx.push(o,o+j,o+j+1); });      // le due testate
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+/* 23 dicembre 2026: il fasciame dello scafo, prima un guscio liscio. Tre corsi di tavole a filo per fianco, ognuno di un tono suo, un filo di buio fra l'uno e l'altro, l'orlo sporgente e i dritti ai capi: SCHEMA */
+function fasciameMulino(B,lx,y,zc,L,W,H,Dk,toni){ var NS=RM.telDef||RM.piccolo?8:14, CO=[[.98,.74],[.72,.47],[.45,.12]];
+  function pt(t,f,s,o){ var w=W/2*Math.sqrt(Math.max(.06,1-Math.pow(Math.abs(t),3))), rim=H+.04*Math.pow(Math.abs(t),3), kl=-Dk*(1-.6*Math.pow(Math.abs(t),4)), u=f>.45?.97+.03*(f-.45)/.55:.62+.35*f/.45; return [lx+t*L/2,y+kl+(rim-kl)*f,zc+s*(u*w+o)]; }
+  [-1,1].forEach(function(s){ for(var k=0;k<NS;k++){ var a=k/NS*2-1, b=(k+1)/NS*2-1;
+    CO.forEach(function(c,j){ var q=[pt(a,c[1],s,.004),pt(b,c[1],s,.004),pt(b,c[0],s,.004),pt(a,c[0],s,.004)], col=toni[(j*2+(k>NS*(.35+.2*j)?1:0)+(s>0?1:0))%toni.length]; if(s<0) q.reverse(); B.quad(q[0],q[1],q[2],q[3],col); });
+    var i0=pt(a,1,s,-.012), i1=pt(b,1,s,-.012), e0=pt(a,1,s,.012), e1=pt(b,1,s,.012), g=.022, o=toni[3]; [i0,i1,e0,e1].forEach(function(p){ p[1]+=.008; });
+    var su=[e0,e1,i1,i0], giu=[[e0[0],e0[1]-g,e0[2]],[e1[0],e1[1]-g,e1[2]],e1,e0]; if(s<0){ su.reverse(); giu.reverse(); } B.quad(su[0],su[1],su[2],su[3],o).quad(giu[0],giu[1],giu[2],giu[3],o); } });
+  [-1,1].forEach(function(t){ var p=pt(t,1,1,0); B.scatola(.035,p[1]-y+.09,.05,lx+t*(L/2+.008),y-.04,zc,toni[3]); }); }
+function tettoAssi(B,x,y,z,w,h,d,toni){ var N=4, s, k;      // la tettoia di tavole: quattro assi per falda, dal colmo in giù, ognuna di un tono (schema)
+  for(s=-1;s<=1;s+=2) for(k=0;k<N;k++){ var a=k/N, b=(k+.94)/N, za=z+s*d/2*(1-a), zb=z+s*d/2*(1-b), ya=y+h*a, yb=y+h*b, q=[[x-w/2,ya,za],[x+w/2,ya,za],[x+w/2,yb,zb],[x-w/2,yb,zb]]; if(s<0) q.reverse(); B.quad(q[0],q[1],q[2],q[3],toni[(k*2+(s>0?1:0))%toni.length]); } }
 function funeMulino(B,a,b,r,col){      // una fune da a a b, un poco lenta: due tratti col mezzo più basso
   var m=[(a[0]+b[0])/2,(a[1]+b[1])/2-.015*Math.hypot(b[0]-a[0],b[2]-a[2]),(a[2]+b[2])/2];
   [[a,m],[m,b]].forEach(function(s){ var p=new THREE.Vector3(s[0][0],s[0][1],s[0][2]), q=new THREE.Vector3(s[1][0],s[1][1],s[1][2]), d=q.clone().sub(p), l=d.length(); if(l<1e-4) return;
@@ -85,7 +95,16 @@ function basilicaGiulia(B){
     if(!tel){ var pn=[], pw=[], pe=[], i; for(i=0;i<=17;i++) pn.push([xa+(xb-xa)*i/17,ZN]); for(i=1;i<=7;i++){ var z=za+.04+(zb-za-.04)*i/7; pw.push([XW,z]); pe.push([XE,z]); }
       mezzeColonne(B,pn,o[0],o[1]-o[0],.045,0,-1,MA); mezzeColonne(B,pw,o[0],o[1]-o[0],.045,-1,0,MA); mezzeColonne(B,pe,o[0],o[1]-o[0],.045,1,0,MA); }
   });
-  B.scatola(PW,YP+.03,PW,XW+PW/2-.01,0,ZN+PW/2-.02,MA).scatola(PW,YP+.03,PW,XE-PW/2+.01,0,ZN+PW/2-.02,MA);                                    // i pilastri d'angolo
+  B.scatola(PW,YP+.03,PW,XW+PW/2-.01,0,ZN+PW/2-.02,MA).scatola(PW,YP+.03,PW,XE-PW/2+.01,0,ZN+PW/2-.02,MA);
+  /* 23 dicembre 2026 (giro dei monumenti più visti): basi e capitelli dorici sulle diciotto mezze colonne di facciata, a tutti e due i piani, e le cornici di coronamento sulle due trabeazioni (Platner e Ashby: «mezze
+     colonne doriche»; Hülsen, fig. 16: due ordini di arcate, balaustre). Forma di basi e capitelli, aggetto delle cornici: SCHEMA, detto in scheda. Solo da vicino e solo sul PC. */
+  if(!tel) B.fine(function(B){
+    var i;
+    [[Y0,Y1],[Y2,Y3]].forEach(function(o){ for(i=0;i<=17;i++){ var x=xa+(xb-xa)*i/17;
+      var yb=o[0]===Y2?Y2+.006:o[0]; B.scatola(.11,.016,.1,x,yb,ZN-.006,MA).cilindro(.056,.012,x,yb+.016,ZN,MA,.049,8);      // la base: plinto e toro
+      B.cilindro(.054,.016,x,o[1]-.034,ZN,MA,.046,8).scatola(.115,.014,.1,x,o[1]-.018,ZN-.006,MA); } });      // il capitello dorico: echino e abaco, sotto la trabeazione (1,8 cm di vuoto)
+    [Y2,Y4].forEach(function(y){ B.scatola(L+.1,.016,T+.1,XC,y-.013,ZN+T/2-.045,MA); });      // le cornici di coronamento della facciata verso il Foro
+  });                                    // i pilastri d'angolo
   var zE0=ZN+T+.02, zEm=(zE0+ZT)/2, dE=ZT-zE0;                                                                                                  // i pezzi dei lati corti cominciano dove finisce quello lungo (niente facce doppie sugli angoli)
   [[Y1,Y2],[Y3,Y4]].forEach(function(f){ B.scatola(L+.04,f[1]-f[0],T+.04,XC,f[0],ZN+T/2,MA).scatola(T+.04,f[1]-f[0],dE,XW+T/2,f[0],zEm,MA).scatola(T+.04,f[1]-f[0],dE,XE-T/2,f[0],zEm,MA); });      // le trabeazioni
   B.scatola(L+.04,YP-Y4,T,XC,Y4,ZN+T/2,MA).scatola(T,YP-Y4,dE,XW+T/2,Y4,zEm,MA).scatola(T,YP-Y4,dE,XE-T/2,Y4,zEm,MA);                     // il parapetto delle terrazze
@@ -154,6 +173,7 @@ function piazzaTraiano(B){
    da fuori non si vedono). Sui telefoni gli attici senza statue. */
 function basilicaUlpia(B){
   var MR=P.marmo, GI=RM.col(0xd2b066), BR=P.bronzo, ZB=-10.4, ZF=-5.6, ZC=(ZB+ZF)/2, XL=6.5, H1=1.55, HN=2.45, ZN=1.3, Y0=.2, tel=RM.piccolo;
+  B.sv=.025; B.mostra={s:.03,c:MR,q:MR};      // 23 dicembre 2026: finestre a filo del muro (prima 75 cm fuori) con ghiera e stipiti di marmo
   B.scatola(2*XL,Y0,ZF-ZB,0,0,ZC,MR);                                                                                          // il pavimento rialzato di un metro
   B.scatola(2*XL,H1-Y0,ZF-ZB,0,Y0,ZC,MR);                                                                                       // il corpo delle navate laterali e delle gallerie
   B.aperture(XL-.3,ZB,-XL+.3,ZB,20,.75,.38,.22).aperture(-XL+.3,ZF,-1.2,ZF,7,.85,.36,.22).aperture(1.2,ZF,XL-.3,ZF,7,.85,.36,.22);      // le finestre della galleria (schema)
@@ -179,6 +199,13 @@ function basilicaUlpia(B){
     B.vano(x,Y0,ZF+.004,1,0,i===1?.5:.36,i===1?.75:.62);                                                                       // le tre porte
   });      // quadrighe e statue sugli attici (la fonte le nomina) non disegnate: non si sa quando sparirono, e nell'800 sarebbero ancora in piedi
   B.scatola(10.5,.18,.18,0,Y0+1.11,ZF+.09,MR);                                                                                 // l'attico sopra le colonne del muro
+  /* 23 dicembre 2026, notte (rassegna dei voti): la navata alta era una parete liscia con le finestre nere sotto un coperchio. Cornicione che sporge di 80 cm in cima ai due muri alti, lesene fra una finestra e l'altra,
+     ghiere e stipiti attorno alle finestre (B.mostra). Il coronamento di una basilica e le lesene sono forma d'ogni muro romano di quel livello; numero e misura sono SCHEMA, detti in scheda (la fonte non li dà) */
+  [-1,1].forEach(function(q){ var zq=ZC+q*ZN; B.scatola(2*XL+.12,.055,.12,0,HN-.062,zq+q*.03,MR); });      // il cornicione, 5 mm sotto la gronda del tetto (che sta a HN): niente facce alla stessa quota
+  if(!tel) B.fine(function(B){ var q, k, x; for(q=-1;q<=1;q+=2){ var zq=ZC+q*ZN;
+    for(k=0;k<=18;k++){ x=-XL+.3+(2*XL-.6)*k/18; B.scatola(.07,HN-H1-.065,.04,x,H1,zq+q*.02,MR); }      // le lesene fra le diciotto finestre
+    for(x=-XL+.05;x<XL-.04;x+=.11) B.scatola(.045,.03,.07,x,HN-.1,zq+q*.045,MR); } });      // le mensole sotto il cornicione, una ogni 1,1 m
+  B.sv=0; B.mostra=null;
 }
 /* Piazza porticata. Rifatta il 24 novembre 2026: prima le colonne stavano a 9,5 m l'una dall'altra, senza base né trabeazione, sotto una lastra di coppi piatta,
    e da media distanza il portico era una fila di stecchi staccati dal tetto. Ora, con le proporzioni di Vitruvio (non misure lette per i singoli portici):
@@ -562,25 +589,33 @@ function teatroVero(B,o){
   var r=o.r, n=o.archi, col=o.col||P.travertino, cor=col===P.travertino?TRAV_C:P.marmo, sem=o.semi||col, sed=o.sedili||P.tufo, H=o.ordini, top=o.attico?o.attico[1]:H[H.length-1][1], k;
   var e=RM.ellisse(r,r,n,0,PI), ri=r-.55, w=RM.ellisse(ri,ri,n,0,PI), passo=PI*r/n, ro=o.rorc||r*.25, hc=(o.caveaFino||top)-.12, NS=28;      // o.caveaFino (Pompeo, 12 dicembre 2026): la cima della cavea sotto un attico più alto; gli altri teatri come prima
   function an(q){ return RM.ellisse(q,q,NS,0,PI); }
-  for(k=0;k<n;k++) H.forEach(function(q){ campata(B,e[k],e[k+1],q[0],q[1],passo*.58,q[2],.24,col); });                                  // la facciata: arcate aperte
-  H.forEach(function(q,l){ var c=RM.ellisse(r+.07,r+.07,n,0,PI); B.striscia(c,q[1]-.09,c,q[1],cor,false).striscia(e,q[1]-.09,c,q[1]-.09,cor,false);    // cornice in cima a ogni ordine
-    var yq=q[1]-(o.summa&&l===H.length-1?.0035:0); B.striscia(w,yq,e,yq,col,false);                                                       // yq: a Pompeo l'ultimo piano sta 3,5 cm sotto la cima del podio del tempio di Venere, che gli sta sopra alla stessa quota (collaudo, facce.monumenti); il piano dell'ambulacro, che si vede dagli archi (14 dicembre 2026, riserva 1315: dall'anello interno all'esterno, se no guarda in giù ed è sempre in ombra; così anche la cima dell'attico e l'orchestra qui sotto)
+  var rov=o.rov||0;      // 23 dicembre 2026 (Marcello dal 700, anno scelto): il secondo ordine manca alle due estremità della curva e l'attico resta solo nel mezzo (ipotesi, detta in scheda); 0 = come sempre
+  function ok1(k){ return !rov||(k>2&&k<n-3); }
+  function ok2(k){ return !rov||(k>=12&&k<=29); }
+  function fette(f,fn){ var a=-1, kk; for(kk=0;kk<=n;kk++){ var si=kk<n&&f(kk); if(si&&a<0) a=kk; if(!si&&a>=0){ fn(a,kk+1>n?n+1:kk+1); a=-1; } } }      // i tratti di campate consecutive per cui f è vera: fn(primo punto, ultimo punto + 1)
+  for(k=0;k<n;k++) H.forEach(function(q,l){ if(l===1&&!ok1(k)) return; campata(B,e[k],e[k+1],q[0],q[1],passo*.58,q[2],.24,col); });                                  // la facciata: arcate aperte
+  H.forEach(function(q,l){ var c=RM.ellisse(r+.07,r+.07,n,0,PI); if(rov&&l===1) fette(ok1,function(a,b){ var cs=c.slice(a,b), es=e.slice(a,b); B.striscia(cs,q[1]-.09,cs,q[1],cor,false).striscia(es,q[1]-.09,cs,q[1]-.09,cor,false); }); else B.striscia(c,q[1]-.09,c,q[1],cor,false).striscia(e,q[1]-.09,c,q[1]-.09,cor,false);    // cornice in cima a ogni ordine
+    var yq=q[1]-(o.summa&&l===H.length-1?.0035:0); if(rov&&l===1) fette(ok1,function(a,b){ B.striscia(w.slice(a,b),yq,e.slice(a,b),yq,col,false); }); else B.striscia(w,yq,e,yq,col,false);                                                       // yq: a Pompeo l'ultimo piano sta 3,5 cm sotto la cima del podio del tempio di Venere, che gli sta sopra alla stessa quota (collaudo, facce.monumenti); il piano dell'ambulacro, che si vede dagli archi (14 dicembre 2026, riserva 1315: dall'anello interno all'esterno, se no guarda in giù ed è sempre in ombra; così anche la cima dell'attico e l'orchestra qui sotto)
     var sc=Array.isArray(sem)?sem[l]:sem;
-    e.forEach(function(p){ var ang=Math.atan2(p[0],p[1]), hh=q[1]-q[0]-.12;                                                               // semicolonne fra gli archi
-      B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.045,.05,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),sc); }); }); });
+    e.forEach(function(p,ki){ if(rov&&l===1&&!(ok1(ki-1)||ok1(ki))) return; var ang=Math.atan2(p[0],p[1]), hh=q[1]-q[0]-.12;                                                               // semicolonne fra gli archi
+      B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.geo(new THREE.CylinderGeometry(.045,.05,hh,5,1,true,-Math.PI/2,Math.PI).translate(0,hh/2,0),sc); });
+      if(o.capitelli&&!RM.piccolo&&!RM.telDef){ var nfK=B.tip.length; B.dentro(p[0]*1.004,q[0],p[1]*1.004,ang,function(B){ B.scatola(.14,.03,.07,0,.004,.012,sc).scatola(.15,.03,.08,0,hh-.015,.02,sc); if(l===0) B.cilindro(.052,.03,0,hh-.03,0,sc,.068,6); else B.scatola(.04,.04,.045,-.068,hh-.03,.028,sc).scatola(.04,.04,.045,.068,hh-.03,.028,sc); }); B.segnaFini(nfK); } }); });      // 23 dicembre 2026 (Marcello): base su plinto, echino dorico o volute ioniche, abaco (schema), solo da vicino
   if(o.attico){ var a0=o.attico[0], a1=o.attico[1];                                                                                       // l'attico: muro pieno, lesene, cornicione
-    B.striscia(e,a0,e,a1,col,false).striscia(w,a1,e,a1,col,false);
-    var lp=o.atticoLesene||2; e.forEach(function(p,q){ if(q%lp===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });      // lp (Pompeo): 1, una lesena sopra ogni pilastro; Marcello una ogni due, come prima
-    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); B.striscia(c3,a1-.08,c3,a1,cor,false);
+    if(rov) fette(ok2,function(a,b){ B.striscia(e.slice(a,b),a0,e.slice(a,b),a1,col,false).striscia(w.slice(a,b),a1,e.slice(a,b),a1,col,false); }); else B.striscia(e,a0,e,a1,col,false).striscia(w,a1,e,a1,col,false);
+    var lp=o.atticoLesene||2; e.forEach(function(p,q){ if(rov&&!(ok2(q-1)||ok2(q))) return; if(q%lp===0) B.scatola(.08,a1-a0-.06,.05,p[0]*1.004,a0,p[1]*1.004,col,Math.atan2(p[0],p[1])); });      // lp (Pompeo): 1, una lesena sopra ogni pilastro; Marcello una ogni due, come prima
+    var c3=RM.ellisse(r+.08,r+.08,n,0,PI); if(rov) fette(ok2,function(a,b){ var cs=c3.slice(a,b); B.striscia(cs,a1-.08,cs,a1,cor,false); }); else B.striscia(c3,a1-.08,c3,a1,cor,false);
     if(o.atticoFin) B.fornici(e,o.atticoFin[0],o.atticoFin[1],o.atticoFin[2],2,false,true); }      // o.atticoFin [quota, altezza, larghezza]: finestrelle quadre a campate alterne (Pompeo)
-  if(o.summa) summaCavea(B,o,w,ri,top,col); else B.striscia(w,0,w,top,col,false);                                                          // il muro di fondo dell'ambulacro, e con o.summa (Pompeo, teatri passo 7) il portico in summa cavea sopra le file
+  if(o.summa) summaCavea(B,o,w,ri,top,col); else if(rov){ [[ok2,top],[function(k){ return ok1(k)&&!ok2(k); },H[1][1]],[function(k){ return !ok1(k); },H[0][1]]].forEach(function(z){ fette(z[0],function(a,b){ B.striscia(w.slice(a,b),0,w.slice(a,b),z[1],col,false); }); }); } else B.striscia(w,0,w,top,col,false);                                                          // il muro di fondo dell'ambulacro, e con o.summa (Pompeo, teatri passo 7) il portico in summa cavea sopra le file
+  if(rov){ [2,1,n-2,n-1].forEach(function(ki,m){ var p=e[ki], an0=Math.atan2(p[0],p[1]), hs=(.12+.3*semePal(ki*3.7,7.3))*(m%2?.55:1), rm=(r+ri)/2/r; B.scatola(.16,hs,.4,p[0]*rm,H[1][0],p[1]*rm,col,an0); });      // 23 dicembre 2026: monconi di pilastri sul lato mancante del secondo ordine, di altezza diversa, perché il taglio non sia una linea retta (schema)
+    var lt0=B.lt, gS=suSuolo(-50.455,9.595,PI*.8944); B.lt=3; [[3,.62,.2,.34],[2,.5,-.15,.26],[1,.7,.1,.2],[n-3,.62,.2,.34],[n-2,.5,-.15,.26],[n-1,.7,.1,.2],[22,.8,.15,.22]].forEach(function(c,m){ var p=e[c[0]], f0=(r+c[1])/r, X=p[0]*f0, Z=p[1]*f0, NN=7, VV=[], i, a, q; for(i=0;i<NN;i++){ a=2*PI*i/NN; q=(.2+c[2]*.3)*(.75+.5*semePal(X*3+i+m,Z*2)); VV.push([X+q*Math.cos(a)*1.4,gS(X+q*Math.cos(a)*1.4,Z+q*Math.sin(a)*1.4)-.02,Z+q*Math.sin(a)*1.4]); } for(i=0;i<NN;i++) B.tri([X,gS(X,Z)+c[3]*.7,Z],VV[(i+1)%NN],VV[i],MACERIE_STADIO); }); B.lt=lt0; }      // e mucchi di macerie ai piedi dei capi spezzati e sotto la facciata, a tipo 3 (niente crolli dello shader)
   for(k=0;k<14;k++){ var ra=ro+(ri-ro)*k/14, rb=ro+(ri-ro)*(k+1)/14, ya=.3+(hc-.3)*k/14, yb=.3+(hc-.3)*(k+1)/14;                         // la cavea, a gradini
-    B.striscia(an(ra),ya,an(ra),yb,sed,false).striscia(an(ra),yb,an(rb),yb,sed,false); }
+    var A0=an(ra), B0=an(rb), hfx, s0, s1; if(rov&&k>4){ hfx=yb>H[1][1]+.02?8.4-semePal(k*2.3,4.1)*1.6:yb>H[0][1]+.02?Math.min(17,24-(k-4)*1.8):24-(k-4)*1.8; s0=Math.ceil((21-hfx)*NS/n); s1=Math.floor((21+hfx)*NS/n)+1; A0=A0.slice(s0,s1); B0=B0.slice(s0,s1); }      // 23 dicembre 2026 (rovina): i gradoni alti restano solo nel mezzo, sotto l'attico che resta; senza muro davanti, ai capi sarebbero fasce sospese (ipotesi, detta in scheda)
+    B.striscia(A0,ya,A0,yb,sed,false).striscia(A0,yb,B0,yb,sed,false); }
   var pr=ro+(ri-ro)*.5, yp=.3+(hc-.3)*.5; B.striscia(an(pr),yp,an(pr),yp+.12,col,false);                                                  // il muretto fra la parte bassa e quella alta della cavea
   B.striscia(an(ro),.15,an(ro),.3,P.marmo,false).striscia(an(ro).map(function(){ return [0,0]; }),.15,an(ro),.15,P.marmo,false);           // l'orchestra
   if(o.summa){ var ys=o.summa.y+.06; [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*ri,0,0],[s*ri,ys,0],[s*ro,.6,0],col).quad([s*ro,.6,0],[s*ri,ys,0],[s*ri,0,0],[s*ro,0,0],col)      // le testate sul profilo delle file (Pompeo, teatri passo 7)
       .quad([s*ri,0,0],[s*r,0,0],[s*r,top,0],[s*ri,top,0],col).quad([s*ri,top,0],[s*r,top,0],[s*r,0,0],[s*ri,0,0],col); }); }      // e il muro pieno che chiude il capo del portico e dell'ambulacro
-  else [-1,1].forEach(function(s){ B.quad([s*ro,0,0],[s*r,0,0],[s*r,top,0],[s*ro,.4,0],col).quad([s*ro,.4,0],[s*r,top,0],[s*r,0,0],[s*ro,0,0],col); });      // le testate della cavea
+  else [-1,1].forEach(function(s){ var tt=rov?H[1][1]:top; B.quad([s*ro,0,0],[s*r,0,0],[s*r,tt,0],[s*ro,.4,0],col).quad([s*ro,.4,0],[s*r,tt,0],[s*r,0,0],[s*ro,0,0],col); });      // le testate della cavea
   var S=o.scena, Ls=S[0], Sd=S[1], Sh=S[2], zf=-.6;
   if(o.scenaCR) return scenaMarcello(B,o,col,Sh);      // Marcello (12 dicembre 2026, teatri passo 5): la scena di Ciancio Rossetto 2008; Pompeo e Balbo come prima
   B.scatola(Ls*.92,.15,.6,0,0,-.3,P.marmo);                                                                                             // il palco
@@ -968,11 +1003,12 @@ function ludusMagnus(B,hs,dx,dz){
    «Per chi disegna» in src/testi/topografia-fonti.md, sezione «Le terme, una per una». Coordinate locali: x lungo l'asse maggiore del corpo centrale, +z verso il caldarium.
    Schema dichiarato nelle schede: altezze, numero e forma delle sale minori, numero delle arcate, posto delle esedre piccole. La vecchia terme(), uguale per tutte e non più chiamata, è stata tolta il 27 novembre 2026. */
 function muroTerme(B,x0,z0,x1,z1,h,s,col,liv,nArchi){                 // un tratto di recinto ad arcate fra due punti, nArchi (facoltativo, passo a bis delle terme di Traiano) fissa il numero delle arcate
-  var L=Math.hypot(x1-x0,z1-z0); B.dentro((x0+x1)/2,0,(z0+z1)/2,Math.atan2(-(z1-z0),x1-x0),function(B){ arcato(B,L,h,s,0,0,0,col||P.mattone,liv||1,Math.max(2,nArchi||Math.round(L/1.6))); });
+  var L=Math.hypot(x1-x0,z1-z0); B.dentro((x0+x1)/2,0,(z0+z1)/2,Math.atan2(-(z1-z0),x1-x0),function(B){ arcato(B,L,h,s,0,0,0,col||P.mattone,liv||1,Math.max(2,nArchi||Math.round(L/1.6))); if(!col) B.scatola(L+.02,.09,s+.22,0,h-.06,0,P.travertino); });      // 23 dicembre 2026: il cornicione sopra il recinto delle terme di Traiano (lo usa solo lui), schema
 }
 function esedraTerme(B,cx,cz,rx,rz,a0,a1,h,col,dentro){         // muro curvo da a0 ad a1 (0 = +x, PI/2 = +z); dentro: nicchie sul lato concavo, altrimenti arcate fuori
   var pr=RM.ellisse(rx,rz,14,a0,a1).map(function(p){ return [cx+p[0],cz+p[1]]; });
   B.striscia(pr,0,pr,h,col||P.mattone,false); if(dentro) vaniVerso(B,pr,cx,cz,h*.22,h*.5,.45); else B.fornici(pr,.2,h*.45,.5,1,false);
+  var pq=RM.ellisse(rx+.08,rz+.08,14,a0,a1).map(function(p){ return [cx+p[0],cz+p[1]]; }); B.striscia(pq,h-.06,pq,h+.04,P.travertino,false).striscia(pq,h+.04,pr,h+.04,P.travertino,false).striscia(pr,h-.062,pq,h-.062,P.travertino,false);      // 23 dicembre 2026: il cornicione di coronamento dell'esedra (sporge 80 cm), SCHEMA
   return pr;
 }
 function gradiTeatro(B,cx,cz,rx,rz,a0,a1,n,h){                 // gradinate a semicerchio che salgono verso il muro (le esedre-teatro)
@@ -1097,13 +1133,13 @@ function termeCaracalla(B){
       B.scatola(.15,a,Z0-ZP,s*(XO-.075),0,(ZP+Z0)/2,M); }      // la testata del portico all'angolo
     B.scatola(1,a-.85,Z1-Z0,0,.85,(Z0+Z1)/2,M);      // sopra l'ingresso (largo 10 m, alto 8,5: scelta nostra) il piano alto passa
     for(i=1;i<NP;i++) pila(-XO+.06+i*dP,ZP+.075,.06,.075,a);      // i pilastri del portico, alti fino al tetto (l'asse cade fra due pilastri, davanti all'ingresso)
-    B.scatola(2*XO,.1,.15,0,H1-.1,ZP+.075,M).scatola(2*XO,.12,.15,0,a-.12,ZP+.075,M);      // le fasce di muratura sopra le aperture dei due piani
+    B.scatola(2*XO,.1,.15,0,H1-.1,ZP+.075,M).scatola(2*XO,.12,.15,0,a-.12,ZP+.075,M).scatola(2*XO+.1,.06,.26,0,H1-.03,ZP+.075,P.travertino).scatola(2*XO+.1,.1,.34,0,a-.04,ZP+.04,P.travertino);      // 23 dicembre 2026: il marcapiano e il cornicione di travertino sulla fronte (sporgono 40 e 70 cm), SCHEMA;      // le fasce di muratura sopra le aperture dei due piani
     if(CAR_ROV<2) B.scatola(2*XO-.3,.04,Z0-ZP-.15,0,H1-.04,(ZP+.15+Z0)/2,P.tronco).scatola(2*XO-.3,.04,Z0-ZP-.15,0,a-.14,(ZP+.15+Z0)/2,P.tronco).scatola(2*XO,.04,Z0-ZP,0,a-.01,(ZP+Z0)/2,P.coppi);      // il pavimento di legno della galleria alta, il soffitto di legno e il tetto piano di coppi: cadono nel 700 coi tetti di legno (CAR_ROV)
   })();
   [[-XO,-8.2],[7.8,XO]].forEach(function(t){ var w=t[1]-t[0];      // il muro di fondo, alto 15 m come prima (altezza non letta), fra i fianchi; al mezzo fa da muro la faccia delle cisterne; archi ciechi solo sulla faccia di fuori (dentro stanno biblioteca, scala e stadio)
-    B.scatola(w,a,ZR-ZF,(t[0]+t[1])/2,0,(ZF+ZR)/2,P.mattone).aperture(t[0],ZR,t[1],ZR,Math.round(w/1.6),a*.14,a*.6); });
+    B.scatola(w,a,ZR-ZF,(t[0]+t[1])/2,0,(ZF+ZR)/2,P.mattone).scatola(w+.03,.07,ZR-ZF+.12,(t[0]+t[1])/2,a-.05,(ZF+ZR)/2,P.travertino).aperture(t[0],ZR,t[1],ZR,Math.round(w/1.6),a*.14,a*.6); });      // 23 dicembre 2026: il cornicione di coronamento (70 cm, sporge 60 cm), schema
   [-1,1].forEach(function(k){ var X=k*XF, I=P.intonaco, tel=RM.piccolo, EX=12.74, EZ=4.43, R=8.14, RI=6.45, T0=-1.0965, T1=1.0993, n=tel?14:20, HJ=a, pr=[], pi=[], i, t, q, c, sn;
-    B.scatola(SF,a,ZR-ZB,X,0,(ZB+ZR)/2,P.mattone).aperture(X+k*SF/2,k>0?ZR:ZB,X+k*SF/2,k>0?ZB:ZR,Math.round((ZR-ZB)/1.6),a*.14,a*.6);      // il fianco dopo l'esedra fino al muro di fondo (OSM 202937174); archi solo di fuori (dentro c'è la scala K)
+    B.scatola(SF,a,ZR-ZB,X,0,(ZB+ZR)/2,P.mattone).scatola(SF+.12,.07,ZR-ZB+.03,X,a-.05,(ZB+ZR)/2,P.travertino).aperture(X+k*SF/2,k>0?ZR:ZB,X+k*SF/2,k>0?ZB:ZR,Math.round((ZR-ZB)/1.6),a*.14,a*.6);      // il fianco dopo l'esedra fino al muro di fondo (OSM 202937174); archi solo di fuori (dentro c'è la scala K)
     for(i=0;i<=n;i++){ t=T0+(T1-T0)*i/n; c=Math.cos(t); sn=Math.sin(t); q=Math.min(R,Math.max(RI,(XO-EX)/c));      // l'esedra (Hülsen riportato, OSM 202943217): il muro curvo sul cerchio di centro (±12,74; 4,43), raggio 81 m, dal fianco a lz -2,8 al fianco a lz 11,7
       pr.push([k*(EX+R*c),EZ+R*sn]); pi.push([k*(EX+q*c),EZ+q*sn]); }
     B.striscia(pr,0,pr,HJ,P.mattone,false).striscia(pr,HJ-.08,pi,HJ-.08,P.travertino,false);      // il muro del portico J, alto 15 m come il recinto, e la copertura piana del portico e del corridoio H fino al muro delle sale o alla linea del fianco (altezza e forma della copertura: scelta nostra)
@@ -1184,16 +1220,16 @@ var TRA_TEATRO=5.4;
    non lo dice nessuna fonte letta per Traiano. */
 var TRA_SECCA=false;      // vero solo mentre si costruisce la geometria senz'acqua (dal 537: in fondo al file, «Le terme di Traiano senz'acqua»)
 var MATT_CIECO=RM.col(0x8a6c55);      // passo b2: il fondo di un arco cieco è mattone in ombra, non un vano buio (P.mattone scurito di un quarto: resa nostra)
-function arcoCieco(B,cx,y,cz,ux,uz,w,h){      // un arco cieco sulla parete: la forma del vano (js/costruttore.js) ma col fondo di mattone; (ux,uz) è la direzione della parete
-  var tel=RM.telDef||RM.piccolo, a=w/2, hr=h-a, N=tel?6:14, k, a0, a1, nx=-uz, nz=ux; function p(s,q){ return [cx+ux*s,y+q,cz+uz*s]; }
+function arcoCieco(B,cx,y,cz,ux,uz,w,h,fondo){      // un arco cieco sulla parete: la forma del vano (js/costruttore.js) ma col fondo di mattone; (ux,uz) è la direzione della parete
+  var tel=RM.telDef||RM.piccolo, a=w/2, hr=h-a, N=tel?6:14, k, a0, a1, nx=-uz, nz=ux, FC=fondo||MATT_CIECO, FCtop=fondo?fondo.clone().multiplyScalar(.84):FC; function p(s,q){ return [cx+ux*s,y+q,cz+uz*s]; }
   if(!tel){ var nf=B.tip.length;      // 22 dicembre 2026 (rassegna dei voti): l'arco cieco aveva solo il fondo dipinto. Ora la ghiera di bipedali e gli stipiti sporgono dal muro, col davanzale d'imposta e l'ombra sotto l'arco (schema)
-    var g=Math.min(.07,w*.12), e=a+g, c=P.mattone.clone().multiplyScalar(1.12), cs=MATT_CIECO.clone().multiplyScalar(.62), D=function(s,q,o){ return [cx+ux*s+nx*o,y+q,cz+uz*s+nz*o]; }, o1=.028;
+    var g=Math.min(.07,w*.12), e=a+g, c=P.mattone.clone().multiplyScalar(1.12), cs=FC.clone().multiplyScalar(.62), D=function(s,q,o){ return [cx+ux*s+nx*o,y+q,cz+uz*s+nz*o]; }, o1=.028;
     for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N; var c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
       B.quad(D(a*c0,hr+a*s0,o1),D(e*c0,hr+e*s0,o1),D(e*c1,hr+e*s1,o1),D(a*c1,hr+a*s1,o1),c).quad(D(a*c0,hr+a*s0,0),D(a*c0,hr+a*s0,o1),D(a*c1,hr+a*s1,o1),D(a*c1,hr+a*s1,0),cs).quad(D(e*c0,hr+e*s0,o1),D(e*c0,hr+e*s0,-.075),D(e*c1,hr+e*s1,-.075),D(e*c1,hr+e*s1,o1),c); }
     [-1,1].forEach(function(q){ var s0=q<0?-e:a, s1=q<0?-a:e; B.quad(D(s0,0,o1),D(s1,0,o1),D(s1,hr,o1),D(s0,hr,o1),c); var i=q<0?s1:s0, u=q<0?s0:s1;
       if(q<0) B.quad(D(i,0,o1),D(i,0,0),D(i,hr,0),D(i,hr,o1),cs).quad(D(u,0,-.075),D(u,0,o1),D(u,hr,o1),D(u,hr,-.075),c); else B.quad(D(i,0,0),D(i,0,o1),D(i,hr,o1),D(i,hr,0),cs).quad(D(u,0,o1),D(u,0,-.075),D(u,hr,-.075),D(u,hr,o1),c); }); B.segnaFini(nf); }
-  B.quad(p(-a,0),p(a,0),p(a,hr),p(-a,hr),MATT_CIECO);
-  for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N; B.tri(p(0,hr),p(a*Math.cos(a0),hr+a*Math.sin(a0)),p(a*Math.cos(a1),hr+a*Math.sin(a1)),MATT_CIECO); }
+  B.quad(p(-a,0),p(a,0),p(a,hr),p(-a,hr),FC);
+  for(k=0;k<N;k++){ a0=Math.PI*k/N; a1=Math.PI*(k+1)/N; B.tri(p(0,hr),p(a*Math.cos(a0),hr+a*Math.sin(a0)),p(a*Math.cos(a1),hr+a*Math.sin(a1)),FCtop); }
   return B; }
 function archiCiechi(B,x0,z0,x1,z1,quante,y,h,larga,suolo){      // una fila di archi ciechi, come B.aperture: sulla faccia a sinistra del verso da (x0,z0) a (x1,z1)
   var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), nx=-dz/L, nz=dx/L, i, t;
@@ -1219,7 +1255,7 @@ function corpoTraiano(B){
   function tamburo(r,h,x,z,col){ B.geo(new THREE.CylinderGeometry(r,r,h,tel?12:20,1,true).translate(x,h/2,z),col); }
   function giro(x,z,r,n,y,h,w){ for(var k=0;k<n;k++){ var t=(k+.5)/n*2*PI, ox=Math.cos(t), oz=Math.sin(t); B.vano(x+ox*(r+.03),y,z+oz*(r+.03),oz,-ox,w,h); } }      // vani attorno a un tamburo, rivolti fuori
   B.scatola(6.2,.1,6.3,0,0,-7.05,P.travertino).scatola(5.7,.02,5.2,0,.1,-6.65,TRA_SECCA?P.selce:P.acqua);      // la natatio scoperta e il suo lastrico; senz'acqua dal 537 (fondo di pietra)
-  B.scatola(16.8,2,.3,0,0,-10.35,I);      // la facciata nord, che è anche il muro nord della natatio
+  B.scatola(16.8,2,.3,0,0,-10.35,I).scatola(16.9,.09,.5,0,1.95,-10.35,P.travertino).scatola(16.9,.06,.42,0,1.07,-10.35,P.travertino);      // la facciata nord, che è anche il muro nord della natatio; 23 dicembre 2026: cornicione e marcapiano di travertino (sporgono 1 m e 60 cm), SCHEMA
   [-1,1].forEach(function(k){ B.aperture(k>0?8.3:-1.7,-10.5,k>0?1.7:-8.3,-10.5,5,.25,.75).aperture(k>0?8.3:-1.7,-10.5,k>0?1.7:-8.3,-10.5,5,1.2,.55); });      // due file di arcate sulla facciata
   B.aperture(-2.85,-10.2,2.85,-10.2,7,.2,.6); if(!tel) B.aperture(-2.85,-10.2,2.85,-10.2,7,1.05,.5);      // le nicchie su due ordini verso la natatio
   B.scatola(2.8,2.6,.9,0,0,-10.75,I).scatola(3,.1,1.05,0,2.6,-10.75,P.marmo).vano(0,0,-11.21,-1,0,1.1,1.9);      // il portale al centro della facciata (Platner e Ashby: «the main entrance in the middle»)
@@ -1315,7 +1351,7 @@ function corpoCostantino(B){
     var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, nx=-uz, nz=ux, a=w/2, N=tel?6:8, q, j, kk;
     for(q=0;q<n;q++){ var t=(q+.5)/n, cx=x0+dx*t+nx*.075, cz=z0+dz*t+nz*.075, n0=B.col.length, S=[];
       for(kk=0;kk<N;kk++){ var a0=PI*kk/N, a1=PI*(kk+1)/N; B.tri([cx,y,cz],[cx+ux*a*Math.cos(a0),y+a*Math.sin(a0),cz+uz*a*Math.cos(a0)],[cx+ux*a*Math.cos(a1),y+a*Math.sin(a1),cz+uz*a*Math.cos(a1)],P.ombra); S.push([0,0],[a*Math.cos(a0),a*Math.sin(a0)],[a*Math.cos(a1),a*Math.sin(a1)]); }
-      for(kk=0;kk<S.length;kk++){ j=n0+3*kk; B.col[j]=P.ombra.r+.012*(S[kk][0]+a)/(2*a); B.col[j+2]=P.ombra.b+.003+.012*S[kk][1]/a; }      // il posto nel vano scritto nel colore (VANO_DR, VANO_B0, VANO_DB di js/costruttore.js)
+      for(kk=0;kk<S.length;kk++){ j=n0+3*kk; B.col[j]=P.ombra.r+.012*(S[kk][0]+a)/(2*a); B.col[j+1]=P.ombra.g-.0008; B.col[j+2]=P.ombra.b+.003+.012*S[kk][1]/a; }      // il posto nel vano scritto nel colore (VANO_DR, VANO_B0, VANO_DB di js/costruttore.js)
       if(!tel) [-1,1].forEach(function(m){ B.scatola(.05,a*.94,.05,cx+ux*m*a/3+nx*.03,y,cz+uz*m*a/3+nz*.03,M); }); }
   }
   /* 1. LA FRONTE NORD (passo 3.6). Palladio (tav. XIV, foglio 91): agli angoli nord del corpo, dove finisce il giro di arcate, le sale D e K a tre crociere; K è aperta verso
@@ -1359,7 +1395,7 @@ function corpoCostantino(B){
     B.dentro(cx,0,cz,0,function(b){ b.striscia(ro,1.18,ro,1.25,V,false).striscia(ri,1.25,ro,1.25,V,false).striscia(ri,1.18,ro,1.18,V,false); });      // la trabeazione curva sulle colonne
     mezzaCupola(B,.76,.37,cx,1.25,cz,M,q[0]); });
   [PI/4,PI*.75,PI*1.25,PI*1.75].forEach(function(a){ var px=1.6*Math.cos(a), pz=5.82+1.6*Math.sin(a); B.scatola(.6,1.65,.6,px,-.4,pz,M,PI/4).scatola(.56,.02,.56,px,1.25,pz,T,PI/4); });      // i quattro piloni fra le absidi (Lanciani, tav. 22, e Palladio: piloni pieni con la scala a chiocciola dentro), alti come le absidi (schema)
-  B.dentro(0,0,5.82,0,function(b){ b.fornici(RM.ellisse(1.46,1.46,16),1.85,.35,.5,2); });      // le finestre in alto nel tamburo (schema)
+  B.dentro(0,0,5.82,0,function(b){ b.infisso='finestra'; b.fornici(RM.ellisse(1.46,1.46,16),1.85,.35,.5,2); b.infisso=null; });      // le finestre in alto nel tamburo (schema)
   /* 4. IL GIRO DI ARCATE DAVANTI (passo 3.6). Lanciani lo tratteggia (una sua ricostruzione): semicerchio di 50 m col centro sulla faccia nord; Platner: «an enclosure that
      extended across the front and was bounded on the north by a curved line». Palladio (tav. XIV, foglio 91; tav. XV, sez. d): un giro di arcate NUDO, un muro solo con le luci
      aperte e la cima piana; luce «12½» piedi (4,46 m) e pilastro «7.2» (2,56 m); 23 luci e 22 pilastri, con la luce di mezzo sull'asse fra due pilastri a croce. Sul giro di 50 m
@@ -1481,7 +1517,7 @@ function corpoDiocleziano(B){
     var dx=x1-x0, dz=z1-z0, L=Math.hypot(dx,dz), ux=dx/L, uz=dz/L, nx=-uz, nz=ux, a=w/2, N=tel?6:8, k, j;
     for(var q=0;q<n;q++){ var t=(q+.5)/n, cx=x0+dx*t+nx*.075, cz=z0+dz*t+nz*.075, n0=B.col.length, S=[];
       for(k=0;k<N;k++){ var a0=PI*k/N, a1=PI*(k+1)/N; B.tri([cx,y,cz],[cx+ux*a*Math.cos(a0),y+a*Math.sin(a0),cz+uz*a*Math.cos(a0)],[cx+ux*a*Math.cos(a1),y+a*Math.sin(a1),cz+uz*a*Math.cos(a1)],P.ombra); S.push([0,0],[a*Math.cos(a0),a*Math.sin(a0)],[a*Math.cos(a1),a*Math.sin(a1)]); }
-      for(k=0;k<S.length;k++){ j=n0+3*k; B.col[j]=P.ombra.r+.012*(S[k][0]+a)/(2*a); B.col[j+2]=P.ombra.b+.003+.012*S[k][1]/a; }      // il posto nel vano scritto nel colore, come in B.vano (.012, .003, .012: VANO_DR, VANO_B0, VANO_DB di js/costruttore.js, che non sono globali)
+      for(k=0;k<S.length;k++){ j=n0+3*k; B.col[j]=P.ombra.r+.012*(S[k][0]+a)/(2*a); B.col[j+1]=P.ombra.g-.0008; B.col[j+2]=P.ombra.b+.003+.012*S[k][1]/a; }      // il posto nel vano scritto nel colore, come in B.vano (.012, .003, .012: VANO_DR, VANO_B0, VANO_DB di js/costruttore.js, che non sono globali)
       if(!tel) [-1,1].forEach(function(m){ B.scatola(.05,a*.94,.05,cx+ux*m*a/3+nx*.03,y,cz+uz*m*a/3+nz*.03,I); }); }      // i due montanti
   }
   function cupolaD(r,x,y,z,alta,ocu,lati){ var g=new THREE.SphereGeometry(r,lati||(tel?12:18),tel?4:6,0,PI*2,ocu||0,PI/2-(ocu||0)); g.scale(1,alta/r,1); g.translate(x,y,z); B.geo(g,I); }      // cupola, con l'oculo se ocu (l'angolo del buco)
@@ -1583,11 +1619,11 @@ function recintoDiocleziano(B){
     for(j=0;j<pr.length;j++){ var p=pr[j], q=pr[(j+1)%pr.length]; B.tri([cx,y,cz],[p[0],y,p[1]],[q[0],y,q[1]],col); } }
   function muroCurvo(cx,cz,rx,rz,a0,a1,h,fasce){ var n=tel?8:12, t=SW/2, sp=function(dx,dz){ return RM.ellisse(rx+dx,rz+dz,n,a0,a1).map(function(p){ return [cx+p[0],cz+p[1]]; }); };      // muro curvo spesso 2,5 m, con le cornici sulla faccia di fuori
     var po=sp(t,t), pi=sp(-t,-t); B.striscia(po,0,po,h,M,false).striscia(pi,0,pi,h,M,false).striscia(pi,h,po,h,M,false);
-    if(fasce) FASCE.forEach(function(y){ var pf=sp(t+.005,t+.005); B.striscia(pf,y,pf,y+.04,T,false); });      // la cornice: una fascia 5 cm fuori dal muro (solo la faccia davanti: il peso)
+    if(fasce){ var pw=sp(t+.005,t+.005), pf, pc2=sp(t+.07,t+.07); FASCE.forEach(function(y){ pf=sp(t+.06,t+.06); B.striscia(pf,y,pf,y+.09,T,false).striscia(pf,y+.09,pw,y+.09,T,false).striscia(pw,y-.003,pf,y-.003,T,false); }); B.striscia(pc2,h-.05,pc2,h+.05,T,false).striscia(pc2,h+.05,po,h+.05,T,false).striscia(po,h-.052,pc2,h-.052,T,false); }      // 23 dicembre 2026: le fasce sporgono di 60 cm e sono alte 90 (prima 5 cm fuori e 40 di altezza: sulla parete di 20 m non si vedevano), più il cornicione di coronamento; misure SCHEMA      // la cornice: una fascia 5 cm fuori dal muro (solo la faccia davanti: il peso)
     return pi; }
   function muroDritto(x0,z0,x1,z1,h,fuori){ var lx=Math.abs(x1-x0), lz=Math.abs(z1-z0), cx=(x0+x1)/2, cz=(z0+z1)/2;      // un tratto di muro diritto lungo x (lz 0) o lungo z, con le cornici sulla faccia di fuori (fuori: verso di essa, ±1)
-    if(lz<.01){ B.scatola(lx,h,SW,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(lx,.04,.06,cx,y,cz+fuori*SW/2,T); }); }
-    else { B.scatola(SW,h,lz,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(.06,.04,lz,cx+fuori*SW/2,y,cz,T); }); } }
+    if(lz<.01){ B.scatola(lx,h,SW,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(lx,.09,.16,cx,y,cz+fuori*(SW/2+.03),T); }); B.scatola(lx+.04,.1,.3,cx,h-.04,cz+fuori*(SW/2+.04),T); }
+    else { B.scatola(SW,h,lz,cx,0,cz,M); FASCE.forEach(function(y){ B.scatola(.16,.098,lz,cx+fuori*(SW/2+.03),y-.004,cz,T); }); B.scatola(.3,.1,lz,cx+fuori*(SW/2+.04),h-.034,cz,T); } }
   function blocco(x0,x1,z0,z1,h){ B.scatola(x1-x0,h,z1-z0,(x0+x1)/2,0,(z0+z1)/2,M).scatola(x1-x0,.02,z1-z0,(x0+x1)/2,h,(z0+z1)/2,P.cocci); }      // un corpo murato col tetto piano di cocciopesto (la tinta è una scelta nostra)
   /* 1. IL LATO NORD-EST: muro continuo da un blocco d'angolo all'altro, alto 20 m */
   muroDritto(-16.9,ZW,16.9,ZW,H,-1);
@@ -1600,7 +1636,7 @@ function recintoDiocleziano(B){
     if(DIO_ROV>=2){ var pa=RM.ellisse(1.48,1.28,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; }), pb=RM.ellisse(1.62,1.42,tel?8:12,PI,2*PI).map(function(p){ return [k*9.5+p[0],ZW+p[1]]; });      // passo 2.10: dal 700 la terrazza (su legno) è caduta; resta l'architrave curvo sulle colonne
       B.striscia(pa,.95,pb,.95,T,false).striscia(pa,.87,pb,.87,T,false).striscia(pa,.87,pa,.95,T,false).striscia(pb,.87,pb,.95,T,false); }
     else B.striscia(pr0,.95,pr1,.95,P.cocci,false).striscia(pr0,.88,pr0,.95,P.cocci,false);      // la terrazza del portico curvo, a 9,5 m (altezza: schema, come il portico del lato)
-    var p26=muroCurvo(k*13.8,ZW,1.675,1.995,PI,2*PI,HS,true);      // XXVI, l'esedra scoperta: muro sul dorso a lz -15,75 (OSM 112662763)
+    var p26=muroCurvo(k*13.8,ZW,1.675,1.995,PI,2*PI,HS-.005,true);      // XXVI, l'esedra scoperta: muro sul dorso a lz -15,75 (OSM 112662763)
     pavimento(p26,.07,P.prato);
     var ps=RM.ellisse(1.42,1.74,tel?8:12,PI,2*PI).map(function(p){ return [k*13.8+p[0],ZW+p[1]]; });
     B.striscia(ps,.12,p26,.12,T,false).striscia(ps,0,ps,.12,T,false);      // il sedile lungo il muro curvo («garnie de bancs»: misure nostre)
@@ -1660,13 +1696,13 @@ function latoSudOvestDiocleziano(B){
   for(k=-1;k<=1;k+=2){ var xa=k*8.85, xb=k*13.35, xc=k*14.12, xr=k*15.3;
     muroX(k*6.75,k*17.07,ZG,H,false);      // il muro verso il giardino, dal capo dell'esedra fino dentro la rotonda e al muro del fianco
     var n2=tel?4:6; if(k>0) B.aperture(17.0,ZP,6.8,ZP,n2,.2,.8,.5); else B.aperture(-6.8,ZP,-17.0,ZP,n2,.2,.8,.5);      // verso il giardino vani ad arco, a schema, come sugli altri lati (le tre porte della biblioteca e le stanze XXXIV non si fanno)
-    muroX(xa,k*16.5,ZF,H,true);      // il muro di fuori, dalla biblioteca alla rotonda
-    muroZ(xa,ZG+SW/2,ZF,H); muroZ(xb,ZG+SW/2,ZF,H);      // i muri di testa della biblioteca; vuoti, passo 3 (12 dicembre 2026): partono dalla faccia di dentro del muro verso il giardino e non più dal suo asse, dove le due cime alla stessa quota si coprivano per 1 m (il caso «dentro di sé» di facce.monumenti dal 306)
-    muroX(xb,xr,15.45,H,false); muroX(xb,xr,16.65,H,false); muroZ(xc,ZG+SW/2,15.45,H); muroZ(xc,16.65,ZF,H);      // il vestibolo XXX, la dipendenza XXXI, i due cortili XXXII e il passaggio; vuoti, passo 3: anche qui dalla faccia di dentro del muro verso il giardino
+    muroX(xa-k*SW/2,k*16.5,ZF,H,true);      // il muro di fuori, dalla biblioteca alla rotonda
+    muroZ(xa,ZG+SW/2,ZF-SW/2,H); muroZ(xb,ZG+SW/2,ZF-SW/2,H);      // i muri di testa della biblioteca; vuoti, passo 3 (12 dicembre 2026): partono dalla faccia di dentro del muro verso il giardino e non più dal suo asse, dove le due cime alla stessa quota si coprivano per 1 m (il caso «dentro di sé» di facce.monumenti dal 306)
+    muroX(xb,xr,15.45,H,false); muroX(xb,xr,16.65,H,false); muroZ(xc,ZG+SW/2,15.45-SW/2,H); muroZ(xc,16.65+SW/2,ZF-SW/2,H);      // il vestibolo XXX, la dipendenza XXXI, i due cortili XXXII e il passaggio; vuoti, passo 3: anche qui dalla faccia di dentro del muro verso il giardino
     tetto(xa,xb,ZG,ZF,.15); tetto(xb,xc,ZG,15.45,.06); tetto(xb,xc,16.65,ZF,.06); tetto(xb,xr,15.45,16.65,.08);      // biblioteca, XXX, XXXI, passaggio; i cortili XXXII scoperti
     var c0=k*9.55, c1=k*12.7;      // il giro di colonne dentro la biblioteca (Paulin): nove per lato lungo, tre fra gli angoli sui lati corti (al telefono cinque e due)
     fila(c0,15.2,c1,15.2,tel?5:9); fila(c0,17.0,c1,17.0,tel?5:9);
-    if(tel){ fila(c0,15.8,c0,16.4,2,.6,.6); fila(c1,15.8,c1,16.4,2,.6,.6); } else { fila(c0,15.65,c0,16.55,3,.45,.45); fila(c1,15.65,c1,16.55,3,.45,.45); } }
+    if(tel){ fila(c0,15.8,c0,16.4,2,.54,.54); fila(c1,15.8,c1,16.4,2,.54,.54); } else { fila(c0,15.65,c0,16.55,3,.39,.39); fila(c1,15.65,c1,16.55,3,.39,.39); } }
 }
 /* La CISTERNA delle terme di Diocleziano, la «Botte di Termini» (11 dicembre 2026, terme, giro 2, passo 2.9; fascicolo src/testi/dossier/terme-e-vie.md, sezione di Paulin,
    punti 4 e 11). Fuori dal lato sud-est del recinto, separata da una via lastricata (Paulin p. 9), sul trapezio della «PISCINA» di Lanciani, Forma Urbis tav. 17 (riportata nel
@@ -1759,7 +1795,7 @@ function basilicaCristiana(B,o){
       B.aperture(xt-T.prof/2,s>0?nz+.3:-T.lung/2+.3,xt-T.prof/2,s>0?T.lung/2-.3:-nz-.3,T.fin.n,T.fin.y,T.fin.h,T.fin.w); }); }      // tre finestroni sulle testate e sul muro di fondo
   var xa=o.transetto?x0:x0, lati=tel?12:20;                                                                 // l'abside, mezza fuori dal muro di fondo
   B.cilindro(o.ra+.035,.05,xa,o.ha-.055,0,mS,null,lati).cilindro(o.ra+.02,.09,xa,0,0,mS,null,lati).cilindro(o.ra,o.ha,xa,0,0,P.mattone,null,lati).cono(o.ra+.04,Math.min(.5,o.ra*.45),xa,o.ha,0,P.coppi,lati);
-  if(o.fa) B.dentro(xa,0,0,0,function(B){ var pr=RM.ellisse(o.ra,o.ra,o.fa.n*2,PI*.5,PI*1.5); B.fornici(pr,o.fa.y,o.fa.h,o.fa.w/(PI*o.ra/(o.fa.n*2)),2,false); });
+  if(o.fa) B.dentro(xa,0,0,0,function(B){ var pr=RM.ellisse(o.ra,o.ra,o.fa.n*2,PI*.5,PI*1.5); B.infisso='finestra'; B.fornici(pr,o.fa.y,o.fa.h,o.fa.w/(PI*o.ra/(o.fa.n*2)),2,false); B.infisso=null; });
   /* la facciata della navata: un muro con la porta di mezzo aperta (parete), le altre porte e le finestre come vani */
   var pm=(o.porte||[]).filter(function(p){ return C&&p[0]===0; })[0], sp=.12;
   B.dentro(xf+sp/2-.01,0,0,PI/2,function(B){ parete(B,-nz,nz,sp,0,hn,pm?[[0,pm[1],0,pm[2]]]:[],P.mattone); });      // girato: la x del muro va verso -z
@@ -1911,7 +1947,7 @@ function listaM(B,T,pt,sp,agg,c){      // una cornice che segue i punti [u, y], 
    di finestre la galleria ad arcate dorica, piani superiori perduti. SCELTE NOSTRE, dette in scheda: undici arcate (le fonti divergono: undici in Platner, tre in piedi oggi); il secondo piano a arcate ioniche
    uguali è l'ipotesi del modello tedesco, non un fatto; le misure (zoccolo di 11 m, arcate di 3,6 x 7,5 m, passo di 6,7 m) e il colore del peperino. Fotografie non guardate in questo giro. */
 function tabulariumFacciata(B){
-  var ZOC=RM.col(0xa59882), PEP=RM.col(0x8f8472), TR=P.travertino, L=7.4, n=11, w=L/n, k, f2=[], fc=[];
+  var ZOC=RM.col(0x958a7a), PEP=RM.col(0x857c6f), TR=P.travertino, L=7.4, n=11, w=L/n, k, f2=[], fc=[], ltT=B.lt; B.lt=.2;      // 23 dicembre 2026: filari di tufo (tipo 0,2) e un grigio-bruno meno giallo, la pietra gabina e il tufo della sostruzione
   B.dentro(0,0,0,PI,function(B){      // in questo riferimento la facciata sta in x=-1,2 e guarda verso -x; il corpo sta dietro
     var fa=[{z:-3,w:.13,s:.01,i:.5}], fw=[-1.55,-.7,.15,1,1.85,2.7].map(function(z){ return {z:z,w:.09,s:.55,i:.95,r:true}; });
     muroArchi(B,-1.2,.1,-L/2,L/2,0,1.1,fa.concat(fw),ZOC); B.scatola(2.3,1.1,L,.05,0,0,ZOC);
@@ -1925,12 +1961,21 @@ function tabulariumFacciata(B){
       B.cilindro(.05,.62,-1.2,1.99,zz,PEP,.043,8); B.scatola(.14,.04,.14,-1.2,2.61,zz,TR); }      // e, sopra, quelle ioniche dell'ipotesi, più semplici
     B.scatola(.1,.09,L+.1,-1.22,1.83,0,TR); B.scatola(.14,.04,L+.1,-1.23,1.95,0,TR); B.scatola(.1,.09,L+.1,-1.22,2.7,0,TR); B.scatola(.14,.05,L+.1,-1.23,2.85,0,TR);      // gli architravi e le cornici di travertino
     B.scatola(.12,.1,L,-1.1,2.9,0,ZOC);      // il parapetto
-  });
+    B.scatola(.1,.058,L+.06,-1.21,1.028,0,TR); B.scatola(.08,.046,L+.04,-1.2,0,0,TR);      // la cornice fra lo zoccolo e la galleria, il piede (profili schema)
+    B.scatola(2.02,.02,.06,.19,2.98,-L/2+.03,TR); B.scatola(2.02,.02,.06,.19,2.98,L/2-.03,TR);      // le copertine dei muri di testa
+    B.dentro(.2,3.003,0,PI/2,function(B){ B.falde(L-.02,.28,2.12,0,0,0,P.coppi,0,ZOC); });      // il tetto a due falde sopra il corpo: ipotesi come il secondo piano (prima un piano liscio)
+  }); B.lt=ltT;
   return B; }
 /* La facciata della rotonda dei Santi Cosma e Damiano (22 dicembre 2026). Turismo Roma, «Tempio di Romolo» (letto): edificio circolare tutto di mattone con la cupola; facciata concava con quattro nicchie un tempo con
    statue; ai lati dell'ingresso due colonne di porfido con capitelli di marmo bianco e, sopra, una cornice di marmo bianco decorata; la porta di bronzo è antica. Madain Project (fonte debole) dà due colonne «scanalate»: qui
    il porfido. Fotografia non guardata in questo giro. SCHEMA: la larghezza della fronte (13 m), la curvatura, l'altezza (8,5 m), la misura delle nicchie e il posto delle colonne. La cupola è di mattone: nessuna fonte letta
    dice che cosa la coprisse (prima un bronzo giallo senza fonte). */
+/* Santi Cosma e Damiano, dettagli di muratura (23 dicembre 2026, giro dei monumenti più visti). Provati e tolti: zoccolo e coronamento dell'aula (una faccia doppia nel collaudo), zoccolo e cornice a due
+   fasce sulla rotonda (staccavano dalla sagoma come un cerchio). Resta solo la ghiera di mattoni sulle finestre, in cosma (B.mostra). Nessuna fonte letta dà forme e misure: schema, detto in scheda. */
+function cosmaDettagli(B){
+  B.fine(function(B){
+  });
+}
 function cosmaFronte(B,cx,cz){
   var N=10, h=.85, k, sh=new THREE.Shape(), zf=function(u){ return cz+.95+.3*(u/.65)*(u/.65); }, PO=RM.col(0x634349), MR=P.marmo;
   for(k=0;k<=N;k++){ var u=-.65+1.3*k/N; if(k===0) sh.moveTo(cx+u,-zf(u)); else sh.lineTo(cx+u,-zf(u)); }
@@ -2145,12 +2190,13 @@ function rotondaVaticana(B,fase){
     B.cilindro(1.8,.55,0,q-.3,0,P.mattone,null,24).cilindro(1.83,.08,0,q+.21,0,P.travertino,null,24)                    // il podio con la sua cornice (che parte 4 cm sotto il piano del podio: due facce in giù alla stessa quota contano nel collaudo delle facce)
       .cilindro(1.7,1.5,0,q+.25,0,P.mattone,null,24).cilindro(1.74,.07,0,q+1.75,0,P.travertino,null,24)                 // il cilindro di 34 m e il cornicione
       .cilindro(1.6,.16,0,q+1.82,0,P.mattone,null,24).cupola(1.55,0,q+1.98,0,P.coppi,.3);                               // l'anello d'imposta e la cupola bassa
-    B.scatola(.34,.62,.06,0,q+.25,-1.7,P.ombra);                                                                        // la porta, a nord
+    B.vano(0,q+.25,-1.712,-1,0,.34,.62,true);                                                                        // la porta, a nord
     for(k=0;k<5;k++) B.scatola(.8,.55-.05*k,.07,0,q-.3,-1.835-.07*k,P.travertino);                                      // cinque gradini
     return; }
   B.cilindro(1.485,.97,0,q-.27,0,P.mattone,null,24).cilindro(1.52,.06,0,q+.7,0,P.travertino,null,24)       // il tamburo basso e largo (il piede 2,7 m sotto il suolo del centro: più largo di prima, a 3 m il bordo a valle passava la soglia del collaudo)
     .cilindro(1.14,1.0,0,q+.76,0,P.mattone,null,20).cupola(1.16,0,q+1.76,0,P.coppi,.32);                    // il corpo con le finestre e la cupola bassa (Heemskerck)
-  for(k=0;k<8;k++){ a=k*PI/4+PI/8; B.scatola(.27,.42,.05,1.14*Math.cos(a),q+1.0,1.14*Math.sin(a),P.ombra,-a+PI/2); }      // otto aperture ad arco, scure
+  B.mostra=RM.telDef?null:{s:.03,c:mattoneScuro()}; for(k=0;k<8;k++){ a=k*PI/4+PI/8; B.vano(1.143*Math.cos(a),q+1.0,1.143*Math.sin(a),Math.sin(a),-Math.cos(a),.26,.44); } B.mostra=null;      // otto aperture ad arco (23 dicembre 2026: vani nel muro con la ghiera; prima blocchi scuri che sporgevano)
+  if(!RM.telDef&&!RM.piccolo){ var nR=B.tip.length; B.cilindro(1.175,.04,0,q+1.7,0,P.travertino,null,20).cilindro(1.165,.03,0,q+.93,0,mattoneScuro(),null,20); B.segnaFini(nR); }      // cornice sotto la cupola e marcadavanzale: SCHEMA
 }
 /* L'atrio di San Pietro prima dei portici laterali (giro «Basiliche bis», 7 dicembre 2026). Krautheimer, Corpus V: «The atrium, as it originally existed, had no lateral porticoes.
    They were added only in the later fifth or the early sixth centuries», cominciati da Simplicio (468-483) e finiti da Simmaco (498-514), che «ipsum vero atrium … compaginavit».
@@ -2727,6 +2773,34 @@ function cinqueColonne(B,x,passo,y){ for(var k=-2;k<=2;k++){ var g=k===0, hp=g?.
     colonnaCorinzia(B,x,y+hp,k*passo,h,.037,GRANITO_R); B.cilindro(.036,.025,x,y+hp+h,k*passo,P.marmo,.034,12); statuina(B,x,y+hp+h+.025,k*passo,PI/2,k+2); } }
 function bronziTribuna(B,X,Z,nz,nx){ fileRostri(B,X+.006,-Z,Z,0,nz,0); fileRostri(B,Z+.006,-X,X,0,nx,-PI/2,true); fileRostri(B,-Z-.006,-X,X,0,nx,PI/2,true); }
 
+/* I muri di mattoni più antichi di Domiziano non hanno ricorsi di bipedali (Van Deman 1912: Castra Praetoria, età di Claudio e Vespasiano): il tipo 0,02 li toglie nello shader (js/costruttore.js). 23 dicembre 2026 */
+function primaDiDomiziano(B){ for(var k=0;k<B.tip.length;k++) if(B.tip[k]===0) B.tip[k]=.02; }
+/* Il sepolcro di Eurisace (23 dicembre 2026; prima una scatola con dei buchi). Pianta: quattro lati di 8,75, 6,85, 5,80 e 4,05 m (Platner e Ashby, Sepulcrum Eurysacis); quale lato sia quale e gli angoli
+   sono SCHEMA (il lungo a sud, lo stretto a ovest, verso la porta). Dal basso (en.wikipedia, «Tomb of Eurysaces the Baker», e Peeters, University of Washington, letti oggi): zoccolo di tufo a tre filari,
+   coppie di cilindri in piedi fra pilastri piatti, la fascia dell'iscrizione, il piano con le bocche rotonde, pilastri d'angolo con capitello a volute, fregio col lavoro del pane, cornice a dentelli, tetto poco
+   inclinato (perduto, ricostruito così); a est, dove la fronte è perduta, il rilievo dei due sposi. Quante bocche e quanti cilindri, e le altezze dei piani: SCHEMA (in tutto 8 m: le fonti dicono «about 7» e 30 piedi). */
+function eurisaceTomba(B){ var T=P.travertino, tel=RM.telDef||RM.piccolo, Q=[[-.26,-.42],[.139,-.35],[.303,.315],[-.26,.455]], C=[-.02,0], k;
+  function an(f){ return Q.map(function(q){ return [C[0]+(q[0]-C[0])*f,C[1]+(q[1]-C[1])*f]; }); }
+  function fascia(f,y0,y1,c){ B.striscia(an(f),y0,an(f),y1,c||T); }
+  function piano(f0,f1,y,c){ B.striscia(an(f0),y,an(f1),y,c||T); }      // un ripiano fra due anelli: dal più stretto al più largo guarda in su, al contrario in giù
+  var F0=an(1.12), b0=baseGruppo(248.73,11.94), cE=Math.cos(1.187), sE=Math.sin(1.187), piede=F0.map(function(q){ return Math.max(-.3,Math.min(.04,RM.h(248.73+q[0]*cE+q[1]*sE,11.94-q[0]*sE+q[1]*cE)-b0-.07)); });      // lo zoccolo scende sotto il suolo vero di ogni spigolo, 70 cm
+  for(k=0;k<4;k++){ var k2=(k+1)%4; B.quad([F0[k][0],piede[k],F0[k][1]],[F0[k2][0],piede[k2],F0[k2][1]],[F0[k2][0],.1,F0[k2][1]],[F0[k][0],.1,F0[k][1]],P.tufo); } piano(.86,1.12,.1,P.tufo); fascia(.88,.1,.37); piano(1.05,.88,.37); fascia(1.05,.37,.395); piano(1.02,1.05,.395); fascia(1.02,.395,.44); piano(1.05,1.02,.44); fascia(1.05,.44,.455); piano(1,1.05,.455);
+  fascia(1,.455,.76); piano(1.1,1,.76); fascia(1.1,.76,.8);
+  var R=an(1.1); for(k=0;k<4;k++) B.tri([R[(k+1)%4][0],.8,R[(k+1)%4][1]],[R[k][0],.8,R[k][1]],[C[0],.86,C[1]],T);
+  for(k=0;k<4;k++){ (function(){ var a=Q[k], b=Q[(k+1)%4], dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz), nx=dz/L, nz=-dx/L, est=k===2;      // k 0 ovest, 1 nord, 2 est, 3 sud
+    if(nx*((a[0]+b[0])/2-C[0])+nz*((a[1]+b[1])/2-C[1])<0){ nx=-nx; nz=-nz; }
+    B.dentro((a[0]+b[0])/2,0,(a[1]+b[1])/2,Math.atan2(nx,nz),function(B){ var n=Math.max(1,Math.round((L-.14)/.2)), w=(L-.14)/n, q, r, m;
+      for(q=0;q<=n;q++) if(q&&q<n) B.scatola(.045,.27,.05,-L/2+.07+q*w,.1,-.025,T);
+      for(q=0;q<n;q++) [-1,1].forEach(function(z){ var ds=(w-.045)/4; B.cilindro(Math.min(.043,ds),.27,-L/2+.07+(q+.5)*w+z*ds,.1,-.012,T,null,tel?8:14); });
+      [-1,1].forEach(function(z){ B.scatola(.07,.27,.06,z*(L/2-.035),.1,-.02,T).scatola(.055,.2,.02,z*(L/2-.03),.455,.004,T).scatola(.066,.035,.03,z*(L/2-.03),.655,.006,T); });
+      var nf=B.tip.length;
+      if(!est){ m=Math.max(2,Math.floor((L-.16)/.088)); for(r=0;r<3;r++) for(q=0;q<m;q++){ var x=(q-(m-1)/2)*(L-.16)/m, y=.503+r*.068;
+          B.geo(new THREE.CircleGeometry(.024,tel?8:14).translate(x,y,.005),P.ombra); if(!tel) B.geo(new THREE.TorusGeometry(.0275,.006,5,14).translate(x,y,.004),T); } }
+      else { B.scatola(.36,.21,.02,0,.46,.002,T); uomo(B,-.07,.468,.02,1,TRAV_C,0); uomo(B,.07,.468,.02,.97,TRAV_C,0); }
+      if(!tel){ m=Math.round(L/.062); for(q=0;q<m;q++){ if((q*7+k*3)%5===0) B.scatola(.03,.018,.016,(q-(m-1)/2)*L/m,.704,.004,T); else uomo(B,(q-(m-1)/2)*L/m,.704,.004,.24,T,q%2?.5:-.5); }      // il fregio: gente e banchi, a schema
+        B.scatola(L,.006,.02,0,.696,.002,T); m=Math.round(L*1.05/.028); for(q=0;q<m;q++) B.scatola(.014,.014,.02,(q-(m-1)/2)*.028,.745,.012,T); }      // i dentelli
+      B.segnaFini(nf); }); })(); }
+}
 function uomo(B,x,y,z,s,col,ry){ return B.dentro(x,y,z,ry||0,function(){      // 22 dicembre 2026 (notte): tunica lunga e torace a pelle, testa con naso e capelli, braccia con gomito (circa 330 triangoli; prima circa 150); stessa misura e stesso verso
   var u=s*.01;
   function R(l){ return l.map(function(q){ return [q[0]*u,q[1]*u,q[2]*u,q[3]*u,(q[4]==null?q[3]:q[4])*u]; }); }
@@ -2947,6 +3021,10 @@ function basilicaMassenzio(B,aperto,spoglia){
     [-1.333,1.333].forEach(function(x){ B.dentro(x,0,s*2.3,-Math.PI/2,function(B){
       if(s<0||chiuso) pareteS(B,-.78,.78,.35,0,2.8,[[0,.9,Y0,1.3]],MA); else pareteS(B,-.78,.78,.35,0,1.2,[[0,.9,Y0,1.3]],MA); }); });      // 2 cm×10 dentro i muri lunghi, per non avere facce sulla stessa quota
   });
+  /* 23 dicembre 2026, notte (rassegna dei voti): sopra i muri lunghi mancava il cornicione, il blocco bianco finiva a coperchio. Due cornicioni di marmo, uno sul muro della navata (a 39 m) e uno sul muro esterno (a 28 m),
+     più lesene sul muro esterno ai capi delle campate; coronamento e lesene sono forma ordinaria di un muro romano di questo rango, misure SCHEMA, dette in scheda */
+  if(chiuso) [-1,1].forEach(function(s){ B.scatola(8.5,.07,.46,0,3.82,s*1.375,MR).scatola(8.4,.07,.34,0,2.722,s*3.175,MR);
+    if(!RM.piccolo&&!RM.telDef) B.fine(function(B){ [-4.05,4.05].forEach(function(x){ B.scatola(.13,2.5,.05,x,Y0,s*3.175+s*.1,MR); }); for(var x=-4.1;x<=4.1;x+=.14) B.scatola(.06,.05,.1,x,2.67,s*3.175+s*.1,MR); }); });
   /* i muri di testa: a ovest con l'arco dell'abside, a est il muro fra navate e vestibolo con le cinque porte, poi la facciata del vestibolo */
   B.dentro(-4.1,0,0,-Math.PI/2,function(B){ pareteS(B,-1.5,1.5,.2,0,3.9,[[0,2,Y0,3.3]],MA); pareteS(B,-3.25,-1.5,.2,0,2.8,[],MA); pareteS(B,1.5,3.25,.2,0,2.8,[],MA); });
   B.dentro(4.1,0,0,-Math.PI/2,function(B){ pareteS(B,-1.5,1.5,.2,0,3.9,[[-.75,.45,Y0,1],[0,.45,Y0,1],[.75,.45,Y0,1]],MA); pareteS(B,-3.25,-1.5,.2,0,2.8,[[-2.3,.5,Y0,1]],MA); pareteS(B,1.5,3.25,.2,0,2.8,[[2.3,.5,Y0,1]],MA); });
@@ -3249,7 +3327,7 @@ function curiaRivestita(B,chiesa){
       B.quad([sin,base,z],[des,base,z],[x+m,t,s],[x-m,t,s],pietra);
       B.quad([sin,base,z],[x-m,t,s],[x-m,b,s],[sin,b,z],ombra);
       B.quad([x+m,t,s],[des,base,z],[des,b,z],[x+m,b,s],ombra);
-      piano(x-m,t,x+m,b,s,P.ombra);
+      var nV=B.col.length; piano(x-m,t,x+m,b,s,P.ombra);
       var p=[sin,b,z], q=[x-m,b,s];
       for(var j=1;j<=n;j++){
         var u=2*j/n-1, v=f*(1-u*u), e=[x+r*u,b+v,z], g=[x+m*u,b+v*.83,s];
@@ -3257,6 +3335,7 @@ function curiaRivestita(B,chiesa){
         B.lt=lt; B.quad(p,q,g,e,ombra).tri([x,b,s],g,q,P.ombra);
         p=e; q=g;
       }
+      B.segnaVano(nV,'finestra');      // 23 dicembre 2026: il telaio delle finestre (schema)
       B.lt=giunti;
     });
     piano(a,base,xb,H,z,pietra); B.lt=lt;
@@ -3279,7 +3358,7 @@ function curiaRivestita(B,chiesa){
     [-.55,.57].forEach(function(x){      // 19 dicembre 2026 (giro unico, §10 ter del fascicolo): le due porte verso il Foro di Cesare sul prospetto posteriore di Bartoli (Spera 2012, fig. 17, misurato da noi prendendo il retro per 24,4 m): luce di circa 3 m, alta 3,8 m, centri a 5,5 m dall'asse verso l'Argileto e a 5,7 m verso il Secretarium (qui x è rovesciato); Lanciani, dalle quote di Sangallo, dava 4,46 m: scegliamo il rilievo di chi ha scavato il muro
       var a=.15, y0=.15, v=y0+.38;      // y0 (20 dicembre 2026): la soglia al piano della sala del foro di Cesare (latoCuriaCesare) e dell'aula (1,6 m); prima partivano da terra e il pavimento ne copriva un metro
       piano(x-a-stipite,y0,x+a+stipite,v+stipite,F*1.013,ombra);
-      piano(x-a,y0,x+a,v,F*1.015,chiesa?P.mattone:P.ombra);      // in Sant'Adriano murate di mattoni (ipotesi di Lanciani, p. 18)
+      var nP=B.col.length; piano(x-a,y0,x+a,v,F*1.015,chiesa?P.mattone:P.ombra); if(!chiesa) B.segnaVano(nP,'porta');      // in Sant'Adriano murate di mattoni (ipotesi di Lanciani, p. 18)
     });
   });
   B.dentro(0,0,0,PI/2,function(){      // fianco dell'Argileto (sud-est): qui x va dal retro alla fronte rovesciato, z è la distanza dall'asse
@@ -3343,6 +3422,22 @@ function curiaRivestita(B,chiesa){
     B.lt=lt;
   }
   portale();
+  /* 23 dicembre 2026 (giro dei monumenti più visti): sopra le lastre di marmo la facciata è stucco a finti blocchi. Fonti già lette: Platner e Ashby, Curia Iulia, «the brick facing of the exterior and cornice
+     were coated with stucco to represent marble»; Hülsen 1905, p. 99, resti dello stucco ancora nel Cinquecento; l'incisione di Giovannoli del 1616 con «file di finti blocchi sotto la cornice». Qui le
+     commessure di quei blocchi: corsi alti 60 cm, blocchi lunghi 1,2 m a giunti sfalsati, 4 cm davanti alla facciata, interrotti dalla porta e dalle tre finestre. Altezza dei corsi e lunghezza dei blocchi: SCHEMA. Solo da vicino. */
+  if(!tel) B.fine(function(B){
+    var gc=RM.col(0xc6beb0), y0=basso+.04, y1=Hb-.035, zz=F+.004, wd=[[-.53,.33],[0,.38],[.53,.33]], yw0=dav-.02, yw1=dav+h+.02, k, j, y, x, n=0;
+    function libero(xa,xb,ya,yb){      // vero se il tratto non cade sulla porta (in basso) né su una finestra
+      if(ya<1.0 && xb>-.3 && xa<.3) return false;
+      for(var q=0;q<3;q++){ var a=wd[q][0]-wd[q][1]/2-.03, b=wd[q][0]+wd[q][1]/2+.03; if(yb>yw0 && ya<yw1 && xb>a && xa<b) return false; }
+      return true; }
+    for(y=y0,k=0;y<y1;y+=.06,k++){
+      var xs0=XL+.01, seg=[], cur=null, nx=48, i;
+      for(i=0;i<nx;i++){ var xa=xs0+(XR-XL-.02)*i/nx, xb=xs0+(XR-XL-.02)*(i+1)/nx; if(libero(xa,xb,y,y+.004)){ if(cur) cur[1]=xb; else { cur=[xa,xb]; seg.push(cur); } } else cur=null; }
+      seg.forEach(function(g){ B.quad([g[0],y,zz],[g[1],y,zz],[g[1],y+.004,zz],[g[0],y+.004,zz],gc); });
+      for(x=XL+.06+(k%2?.06:0); x<XR-.02; x+=.12){ if(libero(x-.002,x+.002,y,y+.06)) B.quad([x-.002,y,zz],[x+.002,y,zz],[x+.002,y+.06,zz],[x-.002,y+.06,zz],gc); }
+    }
+  });
   /* Cornicione di giro e due spioventi. Le mensole hanno una faccia inclinata su una gola in ombra. */
   B.scatola(XR-XL+.02,fcor*2.22,2*Zc,(XL+XR)/2,Hb,0,pietra);      // il cornicione di giro: sui fianchi passa diritto sopra le rientranze, da sperone a sperone (scelta nostra), 10 cm fuori dalle facce degli speroni
   function fila(x,y,u,v,n,z){
@@ -4000,6 +4095,15 @@ function soleInsieme(B,f){
    Fronte di circa 25 m (Platner e Ashby). SCHEMA: altezza del podio (3,4 m) e dell'ordine, larghezza delle arcate, le statue come figure del modello, il fregio rosso come fascia; sopra il tetto del banco una casa del III secolo
    (it.wikipedia: sopra la tomba, verso l'Appia): muri di intonaco e tetto a due falde, forma a schema. Niente più tetto verde. f=1 (dal 600): la fronte coperta dalla terra fino a poco sotto la cornice, la casa a muri mozzi:
    it.wikipedia dice la tomba riscoperta solo nel 1616, quindi nell'800 non si legge come monumento (data nostra). */
+/* Fusto scanalato (23 dicembre 2026): venti scanalature a spigolo vivo, da y0 a y1, rastremato. Solo sul PC. */
+function fustoScanalato(B,x,z,y0,y1,r0,r1,col){ if(RM.piccolo||RM.telDef) return B; var N=40, i, f=function(q){ return q%2?.935:1; }, a=function(q){ return q/N*Math.PI*2; };
+  for(i=0;i<N;i++){ var p=a(i), q=a(i+1), u=f(i), v=f(i+1); B.quad([x+r0*v*Math.cos(q),y0,z+r0*v*Math.sin(q)],[x+r0*u*Math.cos(p),y0,z+r0*u*Math.sin(p)],[x+r1*u*Math.cos(p),y1,z+r1*u*Math.sin(p)],[x+r1*v*Math.cos(q),y1,z+r1*v*Math.sin(q)],col); }
+  return B; }
+/* Un tumulo di terra con l'erba (23 dicembre 2026): anelli mossi, pendenza che si addolcisce verso la cima e al piede. Solo la grana è nostra: raggio e altezza li dà chi chiama. */
+function cumuloErba(B,R,H,y0,sem){ var N=RM.piccolo?20:32, K=RM.piccolo?5:8, i, k, A=[];
+  for(k=0;k<=K;k++){ var t=k/K, a=[]; for(i=0;i<N;i++){ var an=i/N*Math.PI*2, g=RM.grana((i%N)*7+k*101,sem)-.5, m=k===0||k===K?0:1, rr=R*(1-t)*(1+m*.05*g)+(k===K?.0:0), yy=y0+H*(t-.06*Math.pow(t,6))*(1+m*.03*(RM.grana(i*13+k*57,sem+1)-.5)); a.push([rr*Math.cos(an),yy,rr*Math.sin(an)]); } A.push(a); }
+  for(k=0;k<K;k++) for(i=0;i<N;i++){ var j=(i+1)%N; if(k===K-1) B.tri(A[k][j],A[k][i],[0,A[K][0][1],0],P.prato); else B.quad(A[k][j],A[k][i],A[k+1][i],A[k+1][j],P.prato); }
+  return B; }
 function scipioniFronte(B,f){
   var TU=P.tufo, T2=gvC('tufoC',0xd3bd96), RO=gvC('onda',0xa4553f), IN=P.intonaco, tel=RM.telDef||RM.piccolo, H0=.34, k, x;
   B.scatola(2.8,.76,1.4,0,-.05,-.72,TU).scatola(2.84,.03,1.44,0,.71,-.72,P.terra);      // il banco di tufo e, in cima, terra e non erba
@@ -4768,6 +4872,8 @@ function settizodioFacciata(B,fase){
       B.colonne(f[0]+.32,zC,f[1]-.32,zC,2,h,o[3],o[0]).scatola(f[1]-f[0],tr,.36,(f[0]+f[1])/2,o[1]+.01,zC-.1,P.marmo); });
     [-1,1].forEach(function(s){ B.colonne(s*3.8,zC,s*3.8,zC,1,h,o[3],o[0]).scatola(.36,tr,.36,s*3.69,o[1],zC-.1,P.marmo);      // fra l'ultima nicchia e l'ala, e davanti all'ala
       B.colonne(s*4.05,1.9,s*4.7,1.9,pc?3:2,h,o[3],o[0]).scatola(.85,tr,.3,s*4.375,o[1],1.86,P.marmo); }); });
+  if(pc){ var fondoS=MATT_CIECO.clone().lerp(P.mattone,.3);      // arcate cieche sui pilastri fra le nicchie e sulla fronte delle ali, nel secondo e nel terzo ordine (schema: le fonti lette non descrivono il muro dietro le colonne)
+    [[-1.325,zF],[1.325,zF],[-4.375,1.75],[4.375,1.75]].forEach(function(q){ [[1,1.38,.5],[2,2.18,.4]].forEach(function(o){ if(!regge(q[0],o[0])||hP(q[0])<o[1]+o[2]+.05) return; arcoCieco(B,q[0],o[1],q[1],1,0,.34,o[2],fondoS); }); }); }
   B.scatola(8.85,.25,.4,0,-.05,2.26,P.marmo);                                                                               // la vasca lunga davanti alla facciata (Hülsen 1928): fondo, orlo, acqua; lunga 300 piedi, 88,50 m (Dombart 1922, frontespizio, in Knight 2013, fig. 125; prima 80 m, schema)
   B.scatola(8.85,.07,.04,0,.2,2.08,P.marmo).scatola(8.85,.07,.04,0,.2,2.44,P.marmo).scatola(.04,.07,.32,-4.405,.2,2.26,P.marmo).scatola(.04,.07,.32,4.405,.2,2.26,P.marmo);
   B.quad([-4.385,.245,2.42],[4.385,.245,2.42],[4.385,.245,2.1],[-4.385,.245,2.1],acqua);
@@ -4808,7 +4914,7 @@ function argentariArco(B){
   [-1,1].forEach(function(f){ var zf=f*.1725, zs=f*.171;      // fronte e retro, identici
     B.scatola(.63,.022,.012,0,.45,zf,M).scatola(.63,.026,.02,0,.472,f*.1765,M).scatola(.63,.008,.026,0,.498,f*.179,M);        // architrave: tre fasce che sporgono sempre di più, poi il listello
     B.scatola(.43,.036,.01,0,.507,f*.1705,M).scatola(.455,.006,.016,0,.543,f*.173,M);                                          // il campo dell'iscrizione (senza lettere) e il listello che lo chiude
-    if(PC) for(k=0;k<13;k++) B.scatola(.022,.022,.03,-.264+k*.044,.518,f*.18,M);                                              // i modiglioni sotto la corona (schema)
+    if(PC) for(k=0;k<13;k++) B.scatola(.022,.022,.03,-.264+k*.044,.518,f*.18,M);
     [-1,1].forEach(function(s){ var xp=s*.283;                                                                               // le lesene d'angolo coi capitelli
       B.scatola(.072,.03,.03,xp,.05,zf*1.04,M).scatola(.056,.355,.022,xp,.08,f*.176,M).scatola(.066,.012,.03,xp,.435,f*.178,M);   // base, fusto, collarino
       B.scatola(.074,.04,.034,xp,.447,f*.1795,M).scatola(.09,.011,.04,xp,.487,f*.1815,M); }); });                              // capitello (corpo a campana, abaco)
@@ -4822,9 +4928,9 @@ function arcoUno(B,w,p,h,f,hf,x,y,z,ry,col,quadro){
 }
 /* Modanature di un arco a un fornice (22 dicembre 2026, rassegna dei voti: da vicino erano blocchi lisci): zoccolo e base dei piloni, cornice d'imposta, archivolto a due fasce con la chiave,
    cornice in cima. Sono le parti di ogni arco onorario conservato; per questi le fonti non danno né forma né misure: SCHEMA. Solo sul PC. w, p, h, f, hf come in arcoUno. */
-function ornaArco(B,w,p,h,f,hf,c,cima){
+function ornaArco(B,w,p,h,f,hf,c,cima,solo){      // solo (23 dicembre 2026): niente basi dei piloni né cima, per gli archi a più fornici: l'archivolto e la chiave di un fornice solo
   if(RM.telDef||RM.piccolo) return B; c=c||P.marmo; var a=f/2, hs=hf-a, pw=w/2-a, xm=a+pw/2, N=18, k, q;
-  [-1,1].forEach(function(s){ B.scatola(pw+.05,.09,p+.05,s*xm,-.03,0,c).scatola(pw+.026,.03,p+.026,s*xm,.06,0,c).scatola(pw+.03,.022,p+.03,s*xm,hs-.05,0,c).scatola(pw+.055,.026,p+.055,s*xm,hs-.028,0,c); });
+  if(!solo) [-1,1].forEach(function(s){ B.scatola(pw+.05,.09,p+.05,s*xm,-.03,0,c).scatola(pw+.026,.03,p+.026,s*xm,.06,0,c).scatola(pw+.03,.022,p+.03,s*xm,hs-.05,0,c).scatola(pw+.055,.026,p+.055,s*xm,hs-.028,0,c); });
   for(q=-1;q<2;q+=2){ [[a,a+.055,.012],[a+.055,a+.085,.024]].forEach(function(g){ var z=q*(p/2+g[2]), zi=q*(p/2-.002);
       for(k=0;k<N;k++){ var t0=Math.PI*k/N, t1=Math.PI*(k+1)/N, c0=Math.cos(t0), s0=Math.sin(t0), c1=Math.cos(t1), s1=Math.sin(t1), P4=function(r,cc,ss,zz){ return [r*cc,hs+r*ss,zz]; };
         if(q>0) B.quad(P4(g[0],c0,s0,z),P4(g[1],c0,s0,z),P4(g[1],c1,s1,z),P4(g[0],c1,s1,z),c).quad(P4(g[1],c0,s0,z),P4(g[1],c0,s0,zi),P4(g[1],c1,s1,zi),P4(g[1],c1,s1,z),c).quad(P4(g[0],c0,s0,zi),P4(g[0],c0,s0,z),P4(g[0],c1,s1,z),P4(g[0],c1,s1,zi),c);
@@ -4832,6 +4938,24 @@ function ornaArco(B,w,p,h,f,hf,c,cima){
     B.scatola(.06,.11,.04,0,hf-.008,q*(p/2+.016),c); }
   if(cima!==false) B.scatola(w+.035,.025,p+.035,0,h-.055,0,c).scatola(w+.07,.036,p+.07,0,h-.03,0,c);
   return B; }
+/* Arco di Giano, 23 dicembre 2026 (giro della notte). Cornici d'imposta, archivolti e chiavi sono di ornaArco (schema comune degli archi onorari); qui l'attico e le cornici delle nicchie.
+   Platner e Ashby: «two rows of niches… forty-eight in all»; la parte alta «removed in 1827 as mediaeval, probably belonged to the attic»: l'attico c'è fino all'852. Forma e altezza
+   della cornice sono SCHEMA. fase 1 (dal 600, anno scelto, detto nella scheda): attico e cornice rotti sul lato nord, come li lascia un rivestimento di marmo portato via. */
+function gianoAttico(B,fase){
+  var M=P.marmo, PC=!RM.piccolo&&!RM.telDef;
+  if(!fase){ B.scatola(1.24,.06,1.24,0,1.6,0,M).scatola(1.2,.25,1.2,0,1.66,0,M); if(PC) B.scatola(1.3,.03,1.3,0,1.91,0,M).scatola(1.27,.03,1.27,0,1.94,0,M); return B; }
+  B.scatola(1.24,.06,.62,0,1.6,.31,M).scatola(.78,.06,.62,-.23,1.6,-.31,M).scatola(.4,.04,.3,.36,1.6,-.15,M);      // la cornice, senza l'angolo nord-est
+  B.scatola(1.2,.25,.6,0,1.66,.3,M).scatola(.72,.15,.6,-.24,1.66,-.3,M).scatola(.36,.07,.34,.38,1.66,-.12,M);      // l'attico: intero a sud, a gradini a nord
+  if(PC) B.scatola(1.3,.03,.65,0,1.91,.325,M).scatola(1.27,.03,.62,0,1.94,.31,M);
+  return B; }
+function gianoStatua(B,x,y,z,tx,tz,k){      // 23 dicembre 2026: una statua nella nicchia (IPOTESI: le fonti dicono solo che c'erano quarantotto nicchie; la scheda lo dice). Solo da vicino, solo sul PC
+  if(RM.piccolo||RM.telDef||(k*7)%3===0) return; var nx=-tz, nz=tx, nf=B.tip.length, h=.1+.016*((k*7)%3), M=P.marmo, xs=x+nx*.006, zs=z+nz*.006;
+  B.cilindro(.026,.012,xs,y+.004,zs,M,.022,6).cilindro(.019,h,xs,y+.016,zs,M,.012,6).cilindro(.0105,.026,xs,y+.016+h,zs,M,.0085,6);
+  B.segnaFini(nf); }
+function gianoNicchia(B,x,y,z,tx,tz){      // la cornice e la soglia di una nicchia (tx,tz: la direzione lungo la fronte; solo da vicino)
+  if(RM.piccolo||RM.telDef) return; var M=P.marmo, ry=Math.atan2(-tz,tx), nx=-tz, nz=tx, nf=B.tip.length;
+  B.scatola(.1,.016,.03,x+nx*.013,y+.255,z+nz*.013,M,ry).scatola(.085,.012,.034,x+nx*.015,y+.271,z+nz*.015,M,ry).scatola(.095,.014,.034,x+nx*.014,y-.014,z+nz*.014,M,ry);
+  B.segnaFini(nf); }
 /* Castra Praetoria: gli spigoli sono quelli delle mura del modello (js/roma-topo.js, da OpenStreetMap): nord-ovest, nord-est, sud-est; sud-ovest ricavato; SU è dove la cinta Aureliana
    lascia il lato sud. muri = lato ovest e metà ovest del lato sud (quelli che Aureliano non usa); camere = la fila di camere lungo l'interno dei quattro lati */
 var CASTRA=(function(){ var C=[179,-156.5], NO=[153.6,-170.3], NE=[189.1,-183.2], SE=[204.4,-142.7], SO=[168.9,-129.8], SU=[181.1,-132.4], S18=[198.7,-137.3], muri=[], camere=[], zone=[];
@@ -5145,6 +5269,15 @@ var M=[
       { var fcS=B.fc; B.fc=5000000; B.conStatue=true; [1.4,2.6].forEach(function(y,yi){ statuina(B,mx*.985,y+.09,mz*.985,am,q*2+yi,.09); }); B.fc=fcS; }      // fc 5000000: spariscono con lo spoglio (MANCA in js/costruttore.js); l'anno è schema, nessuna fonte letta lo dice                        // una statua in ogni arco del secondo e del terzo ordine
       (ricco?[.25,.5,.75]:[.5]).forEach(function(f){ var x=p[0]+(d[0]-p[0])*f, z=p[1]+(d[1]-p[1])*f;
         if(ricco) B.scatola(.05,.08,.07,x*1.006,4.5,z*1.006,P.travertino,am); }); });                              // le mensole del velario: tre per riquadro, duecentoquaranta in tutto; le antenne di legno stanno con la cima (colosseocima), perché di legno: se ne vanno con lei
+    /* 23 dicembre 2026 (giro della notte): basi e capitelli delle semicolonne, solo da vicino. Platner e Ashby: «doric, ionic and corinthian» semicolonne, una per ordine; qui il capitello dorico
+       (echino), quello ionico (due volute) e quello corinzio (a campana) in forma schematica, con la base su plinto (SCHEMA, detto in scheda). */
+    if(!RM.piccolo&&!RM.telDef){ var nfC=B.tip.length; e.forEach(function(p){ var ang=Math.atan2(p[0],p[1]);
+      PIANI.forEach(function(l,li){ var hh=l[1]-l[0]-.1; B.dentro(p[0]*1.004,l[0],p[1]*1.004,ang,function(B){
+        B.scatola(.14,.03,.07,0,0,.012,P.travertino);      // la base su plinto
+        if(li===0) B.cilindro(.052,.03,0,hh-.03,0,P.travertino,.068,6);      // echino dorico
+        else if(li===1) B.scatola(.04,.04,.045,-.068,hh-.008,.028,P.travertino).scatola(.04,.04,.045,.068,hh-.008,.028,P.travertino);      // le volute ioniche, ai due lati
+        else B.cilindro(.05,.075,0,hh-.065,0,P.travertino,.078,6);      // la campana corinzia
+      }); }); }); B.segnaFini(nfC); }
     /* l'ambulacro dietro le arcate: i piani, e il secondo anello, che oggi fa da facciata sul lato sud dove l'anello esterno è caduto */
     var w=RM.ellisse(8.7,7.2,n), wc=RM.ellisse(8.74,7.24,n);
     [1.3,2.5,3.72].forEach(function(y){ B.striscia(e,y,w,y,P.travertino); });
@@ -5351,6 +5484,11 @@ var M=[
  }},
  {id:'concordia', nome:'Tempio della Concordia', etichetta:'Concordia', x:-9.1,z:-4.9, ry:-.559, come:'fori', zone:[], fa:function(B){      // cella larga, messa di traverso, e pronao verso il Foro: «the cella … was 45 metres wide and only 24 deep, while the pronaos was only 34 metres wide and 14 deep» (Platner e Ashby, Concordia); 27 novembre 2026 (notte): girato di 12 gradi sul contorno di OpenStreetMap (relazione 1767601: centro -9,01, -4,93, come il modello; lati a 32 gradi, il modello a 20)
     B.scatola(2,1.7,4.4,-.6,.5,0,P.marmo).falde(4.4,.5,2.1,-.6,2.2,0,P.coppi,PI/2,P.marmo).scatola(2.2,.5,4.5,-.6,0,0,P.travertino); B.tempio(2.2,1.6,1.6,.9,0,PI/2,{fronte:6});
+    /* 22 dicembre 2026 (notte, rassegna dei voti): la cella era una scatola cieca. Platner e Ashby (Concordia): tempio di marmo rifatto da Tiberio, con la cella larga 45 m e profonda 24 e il pronao di 34 per 14. Le fonti lette non
+       descrivono i muri della cella: lesene d'angolo e lungo il lato del Tabularium, cornice sotto il tetto e zoccolo sono uno SCHEMA, detto in scheda. */
+    B.scatola(2.14,.07,4.54,-.6,2.12,0,P.marmo).scatola(2.1,.08,4.5,-.6,.49,0,P.marmo);
+    [-1,1].forEach(function(sz){ [-1.64,.44].forEach(function(x){ B.scatola(.16,1.62,.16,x,.57,sz*2.16,P.marmo).scatola(.2,.06,.2,x,2.06,sz*2.16,P.marmo); }); });
+    for(var kc=-4;kc<=4;kc++){ var zc=kc*.44; B.scatola(.12,1.56,.16,-1.62,.57,zc,P.marmo).scatola(.14,.06,.2,-1.62,2.06,zc,P.marmo); }
  }},
  {id:'vespasiano', nome:'Tempio di Vespasiano e Tito', etichetta:'Vespasiano', x:-11.4,z:-2.6, ry:-.576, come:'fori', zone:[], fa:function(B){      // «prostyle hexastyle, 33 metres long and 22 wide», addossato al Tabularium (Platner e Ashby, Divus Vespasianus)
     B.tempio(1.7,2.8,1.6,0,0,PI/2,{fronte:6,podio:.6,senzaScala:true});      // 4 dicembre 2026 (riserva 280): la scala non sporge più 7 m davanti al podio, dove passava il clivo Capitolino e toccava Saturno: «an unusual arrangement of the steps on account of the narrow space between the Tabularium … and the clivus Capitolinus» (Platner e Ashby); come fossero disposti la voce non lo dice e qui non si disegnano (schema)      // 27 novembre 2026 (notte): girato di 13 gradi sul contorno di OpenStreetMap (relazione 1767603: centro -11,43, -2,56, come il modello; lati a 33 gradi, il modello a 20) e podio lungo 33 m come la fonte (prima 35); il clivo Capitolino passa davanti alla scala
@@ -5364,7 +5502,7 @@ var M=[
     Schema, detto in scheda: altezza del podio del tempio, delle colonne e del tetto, numero dei gradini, grandezza dell'altare; i rostri delle navi di Azio non sono disegnati. */
  {id:'divogiulio', nome:'Tempio del Divo Giulio', etichetta:'Divo Giulio', x:6.81,z:5.565, ry:-.531, come:'fori', zone:[], fa:function(B){
     var L=2.9, W=2.6, HP=.35, RN=.415, ST=.38, TR=P.travertino, k, a, q;
-    B.scatola(L-RN,HP,W,RN/2,0,0,TR);                                                                                         // la piattaforma, 29 x 26 m (la pianta dà 29), alta 3,5 m
+    B.scatola(L-RN,HP,W,RN/2,0,0,TR).fasce(L-RN,HP,W,RN/2,0,0,0,{hz:.03,hc:.025,s:.03,cz:TR,cc:TR});                                                                                         // la piattaforma, 29 x 26 m (la pianta dà 29), alta 3,5 m
     [1,-1].forEach(function(q){ B.scatola(RN,HP,W/2-ST-RN,-L/2+RN/2,0,q*(RN+W/2-ST)/2,TR);                                    // ai lati della nicchia
       B.dentro(-L/2+RN,0,q*(W/2-ST/2),-PI/2,function(B){ B.gradinata(ST/2,HP,0,RN,TR); }); });                               // le due scale agli angoli della fronte (pianta di Platner; gradini: schema). Giro A (5 dicembre 2026): diciotto gradini di 19 cm al posto di cinque di 70
     var arco=[], rett=[];
@@ -5373,7 +5511,7 @@ var M=[
     B.cilindro(.11,.12,-L/2+.25,0,0,P.marmo,null,14);                                                                         // l'altare rotondo nella nicchia (grandezza: schema)
     B.dentro(.28,HP,0,-PI/2,function(B){                                                                                       // il tempio sulla piattaforma, la fronte verso la piazza (+z qui)
       var w=1.96, h=1.2, r=.065, hp=.1;
-      B.scatola(w,hp,2.03,0,0,0,TR);                                                                                          // il podio del tempio (pianta: 20 x 20 m)
+      B.scatola(w,hp,2.03,0,0,0,TR).fasce(w,hp,2.03,0,0,0,0,{hz:.025,hc:.02,s:.02,cz:TR,cc:TR});                                                                                          // il podio del tempio (pianta: 20 x 20 m)
       for(k=0;k<3;k++) B.scatola(w*.62,hp*(3-k)/3,.08,0,0,1.015+.04+k*.08,TR);                                                // tre gradini sul davanti
       B.scalaDritta(0,0,1.27,0,hp,1,3,w*.31);                                                                                  // giro A: la scala per il collaudo
       B.scatola(1.65,h,1.21,0,hp,-.345,P.marmo);                                                                              // la cella
@@ -5634,8 +5772,9 @@ var M=[
     /* 5 dicembre 2026 (archi da vicino): le proporzioni fra muro, trabeazione e attico prese dalle due fotografie delle facciate (src/immagini/archi.md), con la luce del fornice
        centrale (7 m) come metro; altezza totale, fornici e colonne restano quelli della fonte. Prima la trabeazione era alta 1,3 m e sotto restavano 4,2 m di muro sopra il
        fornice centrale; nelle foto la trabeazione è alta circa 2,2 m e comincia circa 1,5 m sopra la chiave del fornice, l'attico circa 6,8 m. */
-    muroForato(B,2.5,1.37,1.185,[[0,.7,1.2],[-.82,.3,.78],[.82,.3,.78]],P.marmo); B.scatola(2.62,.26,1.3,0,1.37,0,P.marmo).scatola(2.5,.68,1.185,0,1.63,0,P.marmo);      // i fornici, la trabeazione che gira tutt'attorno, l'attico
-    [1,-1].forEach(function(q){ var z=q*.71; [-1.11,-.51,.51,1.11].forEach(function(x){ B.scatola(.22,.49,.22,x,0,z,P.marmo).colonne(x,z,x,z,1,.88,.045,.49).scatola(.24,.25,.24,x,1.37,z,P.marmo); B.scatola(.12,1.37,.03,x,0,q*.6,P.marmo); });      // piedistallo con la base (alto 4,9 m, dalla foto), colonna libera (8,78 m, diametro 0,90), il suo tratto di trabeazione; dietro, la lesena
+    muroForato(B,2.5,1.37,1.185,[[0,.7,1.2],[-.82,.3,.78],[.82,.3,.78]],P.marmo); [[0,.7,1.2],[-.82,.3,.78],[.82,.3,.78]].forEach(function(o){ B.dentro(o[0],0,0,0,function(B){ ornaArco(B,2.5,1.185,1.37,o[1],o[2],P.marmo,false,true); }); }); B.scatola(2.62,.26,1.3,0,1.37,0,P.marmo).scatola(2.5,.68,1.185,0,1.63,0,P.marmo).scatola(2.62,.05,1.28,0,2.31,0,P.marmo).scatola(2.56,.035,1.23,0,2.36,0,P.marmo);      // i fornici, la trabeazione che gira tutt'attorno, l'attico
+    [1,-1].forEach(function(q){ var z=q*.71; [-1.11,-.51,.51,1.11].forEach(function(x){ B.scatola(.22,.49,.22,x,0,z,P.marmo).colonne(x,z,x,z,1,.88,.045,.49).scatola(.24,.255,.24,x,1.365,z,P.marmo); B.scatola(.12,1.37,.03,x,0,q*.6,P.marmo); if(!RM.piccolo&&!RM.telDef) B.fine(function(B){ RM.capitelloCorinzio(B,x,z,.045,1.284,.09,0,P.marmo); }); });      // 23 dicembre 2026: il capitello sotto il blocco della trabeazione (composito: schema, foglie d'acanto e quattro volute d'angolo), solo da vicino
+    //      // piedistallo con la base (alto 4,9 m, dalla foto), colonna libera (8,78 m, diametro 0,90), il suo tratto di trabeazione; dietro, la lesena
       B.scatola(1.9,.5,.02,0,1.72,q*.6,P.travertino); [-.82,.82].forEach(function(x){ B.scatola(.5,.45,.02,x,.9,q*.6,P.travertino).scatola(.4,.07,.02,x,.82,q*.6,P.travertino); }); });      // l'iscrizione dell'attico, i quattro grandi rilievi sopra i fornici laterali e le fasce strette sotto
  }},
  /* Arco di Tiberio (27 novembre 2026), dalla voce Arcus Tiberii di Platner e Ashby letta per intero (src/testi/topografia-fonti.md, «Gli archi, uno per uno»): eretto nel 16 d.C.;
@@ -6148,9 +6287,20 @@ var M=[
     /* La rotonda: tamburo di 56 m di diametro (43,2 dentro e muri di 6,2: Platner), alto circa 31, diviso in tre fasce da cornici; sopra, sette gradoni, il primo
        ancora rivestito di marmo, gli altri e la calotta coperti di tegole di bronzo (dorato secondo Cinti, ripreso da it.wikipedia; il Liber Pontificalis dice solo
        «tegulis aereis»): le toglie Costante II nel 663, Gregorio III (731-741) rifà il tetto «chartis plumbeis» (LP XCII 12). Il cambio di copertura sta nel modulo in fondo. */
-    B.cilindro(2.8,3.05,0,0,0,P.intonaco,null,44);
+    /* 22 dicembre 2026 (notte, rassegna dei voti): il tamburo non è più un cilindro liscio color crema. Letto: tre cornici sulla faccia esterna (la prima all'altezza del fregio interno, la seconda all'imposta
+       della cupola, la terza in cima), tre piani di archi di scarico e di rinforzo in cortina, a uno o due anelli di bipedali (Martines 2015, cap. 4, nel fascicolo dei muri di mattone); la cortina è di mattoni
+       (Van Deman 1912). SCHEMA, detto in scheda: quanti archi e di che luce, che la fascia bassa fosse rivestita di pietra e le altre di mattone nudo (oggi si vede il mattone; se in antico fosse stuccato
+       o rivestito di marmo le fonti lette non lo dicono), e dove stiano rispetto alle esedre interne. Gli archi e le ghiere si disegnano solo da vicino (arcoCieco). */
+    B.cilindro(2.8,1.22,0,0,0,P.travertino,null,44,true).cilindro(2.8,1.83,0,1.22,0,P.mattone,null,44,true);
+    (function(){ var nf=B.tip.length, R=2.806, fasce=[[1.4,.6,.74,1],[2.3,.5,.58,2]], fondoP=MATT_CIECO.clone().lerp(P.mattone,.4), f, j, th, nj=16;
+      fasce.forEach(function(q){ for(j=0;j<nj;j++){ th=(j+.5)*2*PI/nj+(q[3]%2?PI/nj:0);
+        var dd=Math.abs(Math.atan2(Math.sin(th),Math.cos(th))), dr=Math.abs(Math.atan2(Math.sin(th-PI),Math.cos(th-PI)));      // dd: distanza dalla fronte (+z), dr: dal retro
+        if(dd<.64) continue;
+        arcoCieco(B,R*Math.sin(th),q[0],R*Math.cos(th),Math.cos(th),-Math.sin(th),q[1],q[2],fondoP); } });
+      B.segnaFini(nf); })();
+    B.cilindro(2.84,.1,0,0,0,P.marmo,null,44,true).cilindro(2.83,.05,0,.6,0,P.marmo,null,44,true).cilindro(2.825,.04,0,.92,0,P.marmo,null,44,true);      // zoccolo e due marcapiani sulla fascia bassa (schema: le fonti lette non descrivono il rivestimento di quella fascia)
     [1.22,2.2,3.02].forEach(function(y){ B.cilindro(2.87,.09,0,y,0,P.marmo,null,44); });
-    for(var gr=0;gr<7;gr++) B.cilindro(2.74-gr*.075,.09,0,3.05+gr*.08,0,gr?P.bronzo:P.marmo,null,40);                                // i sette gradoni
+    for(var gr=0;gr<7;gr++) B.cilindro(2.74-gr*.075,.09,0,3.05+gr*.08,0,gr?P.bronzo.clone().multiplyScalar(gr%2?1.22:.8):P.marmo,null,40);                                // i sette gradoni
     B.cupola(2.24,0,3.6,0,P.bronzo,.44,.2);                                                                                            // calotta con l'occhio di 9 m; 6 dicembre 2026 (giro 4a): bronzo e non più oro, perché Platner e Ashby (Pantheon) e il Liber Pontificalis (LXXVIII 3) dicono tegole di bronzo, non dorate
     /* Avancorpo: il blocco fra pronao e rotonda, col secondo frontone più alto di quello del pronao; la punta arriva poco sotto la cima del tamburo (forma dalle foto, a memoria). */
     B.scatola(3.44,2.42,1.25,0,0,3,P.intonaco).scatola(3.5,.1,1.3,0,2.35,3,P.marmo).falde(1.3,.55,3.5,0,2.45,3,P.bronzo,PI/2,P.marmo);      // 27 novembre 2026: l'avancorpo alto 2,42 e non 2,45, sotto la cornice: le due facce di sopra stavano alla stessa quota
@@ -6165,7 +6315,7 @@ var M=[
     [zf-.48,zf-.96].forEach(function(z){ [-1.64,-.7,.7,1.64].forEach(function(x){ B.colonne(x,z,x,z,1,1.415,.074,.13,ROSA); }); });
     B.scatola(3.42,.2,1.6,0,1.545,4.4,P.marmo);                                                                                     // trabeazione; le iscrizioni del fregio e dell'architrave stanno in fondo al file
     B.falde(1.64,.68,3.5,0,1.745,4.42,P.bronzo,PI/2,P.marmo);                                                                       // frontone e tetto, retto da capriate di bronzo
-    B.vano(0,.13,3.66,1,0,.62,1.15);                                                                                                // la grande porta di bronzo
+    B.infisso='porta'; B.vano(0,.13,3.66,1,0,.62,1.15); B.infisso=null;                                                                                                // la grande porta di bronzo
     [-1.17,1.17].forEach(function(x){ B.vano(x,.25,3.66,1,0,.4,.85); });                                                           // le due nicchie in fondo alle navate laterali
  }},
  /* La piazza e l'aula a sud stanno in una maglia a parte, perché il cambio di copertura del Pantheon (663, 735) non tocchi i loro tetti di coppi */
@@ -6201,7 +6351,7 @@ var M=[
     luogo(B,-95.3,-52.4,-96.36,-52.22,-PI/2,3,function(B){ odeonInsieme(B,f); });
  }},
  {id:'domiziano', nome:'Stadio di Domiziano', x:-101.267,z:-73.186, ry:1.63101, lunga:[28,7.5], fa:function(B){ stadio(B,27.54,10.61,1.9,ARENA_DOMIZIANO); }},      // 275,40 x 106,10 m (Colini 1943), la curva a nord: è piazza Navona. Ordini di arcate e altezza della facciata sono ricostruiti. Teatri, passo 2 (12 dicembre 2026): posto e asse misurati sul contorno della piazza (OpenStreetMap, via 4247138; fascicolo dei teatri, in coda, «Stadio di Domiziano, posto e asse»): asse 3,45 gradi a ovest del nord (ry 90 + 3,45 gradi; prima nord esatto), centro dell'edificio (-101,267; -73,186) (prima (-101; -74), 8,6 m più a nord-est); arena 228,10 x 52,90 m (Colini) con la cima a 26,5 m dalla facciata nord (prima 224 x 55 simmetrica): i lati lunghi dell'arena cadono sulle facciate della piazza entro 0,8 m
- {id:'traiano', nome:'Terme di Traiano', x:88.887,z:-.271, ry:-.5688, zone:[[0,.93,[12.45,7.97],3.5]], libere:[[-.925,.93,[11.525,7.97],4.4],[0,10.9,7.2]], fa:function(B){ termeTraiano(B);      /* sessione principale, 11 dicembre 2026: la libera grande finisce a est 18,5 m prima (orlo a lx 17,4 invece di 19,25; a ovest resta a -19,25): così torna la casa a (109,40; 0,41), 32 m a est del muro, che il primo giro del passo a bis toglieva solo per il margine; col numero delle case tornato a 2.393 la classe «gente» del collaudo torna ai conti di prima (provato: su una copia di HEAD, tolta quella sola casa, il collaudo dava gli stessi numeri del passo: gente 550 +23, 852 +24, disegni 550 +2) */      /* passo a bis (11 dicembre 2026, riserva 932): centro da (87,73; -1,15) a (88,887; -0,271), 14,5 m verso est-sud-est, e ry da -0,524 a -0,5688 (asse a 32,6 gradi dal nord), sull'asse dei resti: quattro esedre in piedi, il centro dell'arco del teatro e la natatio della tav. 23 di Lanciani stanno su una retta entro 1,7 m (fascicolo, in coda, «Traiano, riserva 932: asse del recinto»); zona e libere crescono coi 9 x 8 m del recinto (stessi margini), la libera del teatro segue il raggio nuovo (5,4 più 1,8) */      /* passo b1 (11 dicembre 2026): tolta la zona [0,14.9,2.4,1.5] del teatro vecchio (alzava il suolo a un cono di terra davanti al muro curvo, visto da sud); il teatro nuovo poggia sul suo muro curvo e non spiana il terreno: la zona libera [0,10.5,8.1] tiene le case a 4 m e più dal muro curvo */      /* libere (29 novembre 2026): due case toccavano con un angolo il muro della piattaforma, a nord davanti al corpo e a est; ora il centro di una casa resta a 6,8 unità dal rettangolo, circa 3 oltre il muro */      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby) */
+ {id:'traiano', nome:'Terme di Traiano', x:88.887,z:-.271, ry:-.5688, zone:[[0,.93,[12.45,7.97],3.5]], libere:[[-.925,.93,[11.525,7.97],4.4],[0,10.9,7.2]], fa:function(B){ B.mostra={s:.032,c:mattoneScuro(),q:mattoneScuro()}; termeTraiano(B); B.mostra=null;      /* sessione principale, 11 dicembre 2026: la libera grande finisce a est 18,5 m prima (orlo a lx 17,4 invece di 19,25; a ovest resta a -19,25): così torna la casa a (109,40; 0,41), 32 m a est del muro, che il primo giro del passo a bis toglieva solo per il margine; col numero delle case tornato a 2.393 la classe «gente» del collaudo torna ai conti di prima (provato: su una copia di HEAD, tolta quella sola casa, il collaudo dava gli stessi numeri del passo: gente 550 +23, 852 +24, disegni 550 +2) */      /* passo a bis (11 dicembre 2026, riserva 932): centro da (87,73; -1,15) a (88,887; -0,271), 14,5 m verso est-sud-est, e ry da -0,524 a -0,5688 (asse a 32,6 gradi dal nord), sull'asse dei resti: quattro esedre in piedi, il centro dell'arco del teatro e la natatio della tav. 23 di Lanciani stanno su una retta entro 1,7 m (fascicolo, in coda, «Traiano, riserva 932: asse del recinto»); zona e libere crescono coi 9 x 8 m del recinto (stessi margini), la libera del teatro segue il raggio nuovo (5,4 più 1,8) */      /* passo b1 (11 dicembre 2026): tolta la zona [0,14.9,2.4,1.5] del teatro vecchio (alzava il suolo a un cono di terra davanti al muro curvo, visto da sud); il teatro nuovo poggia sul suo muro curvo e non spiana il terreno: la zona libera [0,10.5,8.1] tiene le case a 4 m e più dal muro curvo */      /* libere (29 novembre 2026): due case toccavano con un angolo il muro della piattaforma, a nord davanti al corpo e a est; ora il centro di una casa resta a 6,8 unità dal rettangolo, circa 3 oltre il muro */      /* 27 novembre 2026: pianta propria (termeTraiano); ry da -.62 a -.524, «at an angle of 30 degrees from the meridian» (Platner e Ashby) */
     /* Posizione (10 dicembre 2026, terme, passo a): il punto della voce è il centro del recinto di 280 x 210 m, adattato ai minimi quadrati sui resti riportati da due piante (Lanciani,
        Forma Urbis tavole 23 e 30; Cozza 1985, fig. 41): l'esedra nord-est (104,5; -3,1) sull'angolo nord-est, l'angolo esterno sud-ovest (68,3; 0,5) e l'esedra sud-ovest (OpenStreetMap 201942840)
        sull'angolo sud-ovest, la natatio di Lanciani sull'asse (src/testi/topografia-fonti.md, «Terme di Traiano, posto»). Prima stava a (97,4; 3,7), sul centro della relazione OpenStreetMap
@@ -6298,8 +6448,8 @@ var M=[
         if(!RM.piccolo) for(b=l[4]?0:1;b<=(l[5]?nb:nb-1);b++){ var t2=b/nb, x2=l[0]+dx*t2, z2=l[1]+dz*t2; if(hs(x2+nx*.3,z2+nz*.3)>-.3||(il>=2&&Math.abs(x2)<3)) continue; B.scatola(.3,3.37,.18,x2+nx*.09,-3.35,z2+nz*.09,P.mattone,Math.atan2(-dz,dx)); } });
     })();
  }},      // corpo centrale di circa 190 x 212 m, verso il lato nord del recinto (it.wikipedia, da Caruso e Volpe); il caldarium tondo è schematico
- {id:'caracalla', nome:'Terme di Caracalla', x:61.095,z:149.75, ry:-.7706, zone:[[0,0,25]], et:1, fa:function(B){ termeCaracalla(B); }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner). 11 dicembre 2026 (giro 2, passo 2.1): da (59; 150), ry -0,78, a qui, 21 m verso est: corpo e caldario sui due contorni di OpenStreetMap (relazione 2723446 e via 202943222) entro 1,9 m di media, 2,8 al più; misura in coda a src/testi/dossier/terme-e-vie.md, «Caracalla, posto del corpo e del recinto»
- {id:'diocleziano', nome:'Terme di Diocleziano', x:99.485,z:-120.889, ry:-.871, zone:[[0,0,27.5]], et:1, fa:function(B){ termeDiocleziano(B); }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner). 11 dicembre 2026, terme, giro 2, passo 2.2: la voce al posto misurato sui resti, (101; -122) ry -0,78 -> (99,485; -120,889) ry -0,871 (cinque direzioni dei lati in OpenStreetMap; rotonde, lati e transetto di Santa Maria degli Angeli; fascicolo terme-e-vie.md, misura dell'11 dicembre)
+ {id:'caracalla', nome:'Terme di Caracalla', x:61.095,z:149.75, ry:-.7706, zone:[[0,0,25]], et:1, fa:function(B){ B.mostra={s:.032,c:mattoneScuro(),q:mattoneScuro()}; termeCaracalla(B); B.mostra=null; }},      // 27 novembre 2026: pianta propria (termeCaracalla). Il caldarium rotondo, al centro del lato sud-ovest, ha una cupola di 35 m; sul fondo del recinto la gradinata e le cisterne, sui fianchi le due esedre (Platner). 11 dicembre 2026 (giro 2, passo 2.1): da (59; 150), ry -0,78, a qui, 21 m verso est: corpo e caldario sui due contorni di OpenStreetMap (relazione 2723446 e via 202943222) entro 1,9 m di media, 2,8 al più; misura in coda a src/testi/dossier/terme-e-vie.md, «Caracalla, posto del corpo e del recinto»
+ {id:'diocleziano', nome:'Terme di Diocleziano', x:99.485,z:-120.889, ry:-.871, zone:[[0,0,27.5]], et:1, fa:function(B){ B.mostra={s:.03,c:P.travertino,q:P.travertino}; termeDiocleziano(B); B.mostra=null; }},      // 27 novembre 2026: pianta propria (termeDiocleziano), recinto di 356 x 316 m invece di 376 x 360. Corpo centrale di 280 x 160 m, caldarium rettangolare che sporge a sud-ovest, tepidarium circolare, grande esedra al centro del lato sud-ovest, due sale rotonde agli angoli ovest e sud (Platner). 11 dicembre 2026, terme, giro 2, passo 2.2: la voce al posto misurato sui resti, (101; -122) ry -0,78 -> (99,485; -120,889) ry -0,871 (cinque direzioni dei lati in OpenStreetMap; rotonde, lati e transetto di Santa Maria degli Angeli; fascicolo terme-e-vie.md, misura dell'11 dicembre)
  {id:'massenzio', nome:'Basilica di Massenzio', x:25,z:7, ry:-.35, zone:[[0,0,7.5]], fa:function(B){ basilicaMassenzio(B,false); }},      // 29 novembre 2026: rifatta sulla voce letta, con l'interno (basilicaMassenzio, più sopra); prima un blocco pieno di 82 x 26 m con le campate laterali a scatole. Lo spaccato: RM.spaccato, più sotto
  {id:'colossocostantino', nome:'Statua colossale di Costantino', etichetta:'Colosso di Costantino', x:20.6601,z:5.4158, ry:-.35, come:'massenzio', zone:[], fa:function(B){ colossoCostantino(B); }},      // 28 novembre 2026: seduta nell'abside ovest della basilica, girata come lei, rivolta verso la navata; fino all'847 la si vede solo da dentro (o con lo spaccato). 29 novembre 2026: x -4,62 nel riferimento della basilica (l'abside nuova, di 20 m, ha il centro a x -4,2)
 
@@ -6338,11 +6488,14 @@ var M=[
        the inscription» (Platner e Ashby, Arcus Titi). Il fornice ora è aperto (23 novembre 2026). Che cosa stesse in cima la voce non lo dice: niente. */
     /* 5 dicembre 2026 (archi da vicino): la trabeazione comincia sopra i capitelli, a 9,3 m, ed è alta 1,7 m (dalla fotografia della facciata est, src/immagini/archi.md); prima
        il muro saliva fino a 10 m e la cornice era di un metro */
-    muroForato(B,1.35,.93,.475,[[0,.536,.83]],P.marmo);
-    B.scatola(1.45,.17,.58,0,.93,0,P.marmo).scatola(1.35,.44,.475,0,1.1,0,P.marmo);
+    muroForato(B,1.35,.93,.475,[[0,.536,.83]],P.marmo); ornaArco(B,1.35,.475,.93,.536,.83,P.marmo,false);
+    B.scatola(1.45,.17,.58,0,.93,0,P.marmo).scatola(1.35,.44,.475,0,1.1,0,P.marmo).scatola(1.43,.035,.545,0,1.54,0,P.marmo).scatola(1.39,.03,.5,0,1.575,0,P.marmo);      // 23 dicembre 2026: la cornice in cima all'attico (schema)
+
     [1,-1].forEach(function(q){ B.vano(q*.677,.42,0,0,-q,.13,.26,true); });      // 27 novembre 2026: «the sides of the piers … were adorned with niches like windows» (Platner e Ashby, Arcus Titi): una nicchia per fianco
     [1,-1].forEach(function(q){ [-.58,-.38,.38,.58].forEach(function(x){ B.scatola(.13,.2,.1,x,0,q*.27,P.marmo); }); B.colonne(-.58,q*.27,.58,q*.27,2,.73,.05,.2).colonne(-.38,q*.27,.38,q*.27,2,.73,.05,.2);
-      B.scatola(.7,.28,.02,0,1.18,q*.24,P.travertino); });                                                                                        // i piedistalli, le colonne, la lastra dell'iscrizione
+      B.scatola(.7,.28,.02,0,1.18,q*.24,P.travertino);
+      if(!RM.piccolo&&!RM.telDef) B.fine(function(B){ [-.58,-.38,.38,.58].forEach(function(x){ RM.capitelloCorinzio(B,x,q*.27,.05,.84,.09,0,P.marmo); }); });      // 23 dicembre 2026: capitelli compositi, solo da vicino (schema: foglie d'acanto e quattro volute d'angolo, senza le volute grandi del composito)
+      });      // i piedistalli, le colonne, la lastra dell'iscrizione (le lettere le scolpisce js/rilievi.js)
  }},
  /* Santa Maria Nova (25 novembre 2026, l'utente: «Papa Leone IV costruisce Santa Maria Nova fra le sue rovine. Non vedo la chiesa»). Prima era una chiesetta di CHIESE (js/nuclei.js):
     posata ai piedi del podio, alta una dozzina di metri sopra il suo piano, girata a caso, senza nome, coperta da ciò che restava del tetto del tempio.
@@ -6379,6 +6532,14 @@ var M=[
     /* basamento quadrato di circa 84 m di lato e 10 di altezza, tamburo di 64 m di diametro e 21 di altezza, sopra un giardino (Platner) */
     B.scatola(8.4,1,8.4,0,0,0,P.marmo).scatola(8.55,.12,8.55,0,1,0,P.marmo).cilindro(3.2,2.07,0,1.12,0,P.travertino,null,40).cilindro(3.27,.1,0,3.12,0,P.marmo,null,40).cilindro(3,.3,0,3.22,0,P.prato,2.2,24).scatola(1.5,1.7,1.5,0,3.4,0,P.marmo).scatola(1.6,.1,1.6,0,5.1,0,P.marmo);      // 27 novembre 2026: il tamburo alto 2,07 e non 2,1 (la sua cima ora sta dentro lo spessore della cornice), perché la sua faccia di sopra stava alla stessa quota della cornice e le due si contendevano i pixel (raggi verticali)
     B.vano(0,0,4.23,1,0,.7,.85);                                                                                // l'ingresso, verso il ponte
+    /* 22 dicembre 2026 (notte, rassegna dei voti): il basamento e il tamburo erano pareti lisce. Platner e Ashby («Mausoleum Hadriani», letta il 3 dicembre): basamento quadrato di 84 m, tamburo di 64 m, tutto di marmo
+       pario, con statue in cima. SCHEMA, detto in scheda: lo zoccolo di travertino, i pilastri d'angolo, il cordone a mezza altezza del basamento, le due cornici del tamburo e la cornice della porta (le fonti
+       lette non descrivono le modanature); i cipressi diventano ciuffi di altezza diversa sopra il tumulo. */
+    B.scatola(8.5,.16,8.5,0,0,0,P.travertino).scatola(8.46,.05,8.46,0,.5,0,P.marmo);
+    [-1,1].forEach(function(sx){ [-1,1].forEach(function(sz){ B.scatola(.34,.97,.34,sx*4.08,.02,sz*4.08,P.marmo).scatola(.4,.06,.4,sx*4.08,.99,sz*4.08,P.marmo); }); });
+    B.cilindro(3.26,.09,0,1.12,0,P.marmo,null,40,true).cilindro(3.28,.07,0,2.2,0,P.marmo,null,40,true);
+    if(!(RM.telDef||RM.piccolo)) for(var lp=0;lp<24;lp++){ var tl=lp*2*PI/24; B.scatola(.09,1.9,.05,3.225*Math.sin(tl),1.21,3.225*Math.cos(tl),P.marmo,tl); }      // le lesene del tamburo (Borgatti 1902: lesene scanalate e fregio sul tamburo; numero e misura schema)
+    B.scatola(.13,.8,.09,-.43,0,4.27,P.marmo).scatola(.13,.8,.09,.43,0,4.27,P.marmo).scatola(1.02,.09,.12,0,.8,4.27,P.marmo).scatola(1.16,.05,.16,0,.89,4.28,P.marmo);      // la cornice della porta
     /* 3 dicembre 2026: il recinto e l'ingresso dal ponte. Platner e Ashby, «Mausoleum Hadriani» (letta il 3 dicembre): «The whole monument was enclosed by a low wall; at the
        entrance from the bridge were four travertine pillars upon which stood the bronze peacocks», e fra i pilastri «bronze grilles». Prima il ponte arrivava a un metro dalla porta.
        Ora fra la testata del ponte e la porta ci sono circa 15 m di lastricato, chiuso a 8 m dalla porta dai quattro pilastri. Schema, detto in scheda: distanza e altezza del
@@ -6398,7 +6559,7 @@ var M=[
     [-.98,-.33,.33,.98].forEach(function(x){ var g=gs(x,RZ); B.scatola(.18,.66,.18,x,g-.3,RZ,P.travertino).scatola(.2,.03,.2,x,g+.36,RZ,P.travertino); });      // i quattro pilastri di travertino
     [-1,1].forEach(function(s){ var g=gs(s*.655,RZ); for(var k=0;k<6;k++) B.scatola(.012,.2,.012,s*(.41+k*.098),g,RZ,P.bronzo); B.scatola(.56,.015,.015,s*.655,g+.19,RZ,P.bronzo); });      // le grate di bronzo nei due varchi laterali
     for(var st=0;st<20;st+=5) uomo(B,3.05*Math.cos(st*PI/10),3.22,3.05*Math.sin(st*PI/10),2.2,P.marmo);            // le poche statue sull'orlo che restano dopo il 537: le altre stanno in 'adrianostatue'
-    for(var k=0;k<14;k++) B.cono(.22,1.2,2.5*Math.cos(k*.449),3.45,2.5*Math.sin(k*.449),P.chioma,6);
+    for(var k=0;k<14;k++){ var hk=semePal(k*2.3+.7,1.9), rr=2.5+.2*(k%3-1); B.cilindro(.03,.3,rr*Math.cos(k*.449),3.42,rr*Math.sin(k*.449),P.tronco,null,5).cono(.15+.05*hk,1.0+.5*hk,rr*Math.cos(k*.449),3.62,rr*Math.sin(k*.449),P.chioma,7); }      // cipressi stretti e di altezza diversa, con il piede (prima coni uguali)
  }},
  /* Le statue del mausoleo, che nel 537 spariscono. Procopio (Guerre V 22, 13-14 e 22, nella traduzione di Dewing, riletto il 22 novembre 2026): la tomba è di marmo pario e in alto
     ci sono statue dello stesso marmo, «representing men and horses»; gli assediati fanno a pezzi la maggior parte delle statue, che erano molto grandi, e ne gettano le pietre sui Goti.
@@ -6414,9 +6575,15 @@ var M=[
     B.scatola(.5,.16,.26,0,5.2,-.36,P.statua).scatola(.5,.12,.04,0,5.36,-.25,P.statua); uomo(B,0,5.36,-.38,2.2,P.statua);      // il carro e chi lo guida
  }},
  {id:'augusto', nome:'Mausoleo di Augusto', x:-74,z:-151, ry:0, zone:[[0,0,7]], fa:function(B){                             // mausoleo di Augusto; nome, scheda e storia dal 26 novembre 2026 (Platner e Ashby, Mausoleum Augusti: tamburo di 87 m, ingresso a sud, obelischi davanti, statua di bronzo in cima)
-    B.cilindro(4.4,1.2,0,0,0,P.travertino,null,40).cilindro(4,.3,0,1.2,0,P.prato,3.2,24).cilindro(2.6,1.1,0,1.4,0,P.travertino,null,30).cilindro(1,1.5,0,2.5,0,P.marmo,null,16).scatola(.3,.6,.3,0,4,0,P.bronzo);
+    B.cilindro(4.4,1.2,0,0,0,P.travertino,null,40).cilindro(4,.3,0,1.2,0,P.prato,3.2,24).cilindro(2.6,1.1,0,1.4,0,P.travertino,null,30).cilindro(1,1.5,0,2.5,0,P.marmo,null,16).scatola(.56,.56,.56,0,3.96,0,P.marmo).scatola(.66,.05,.66,0,4.5,0,P.marmo); uomo(B,0,4.55,0,3.2,P.bronzo,PI);      // sulla cima la statua di bronzo di Augusto (Strabone); posa e piedistallo sono schema, detti in scheda
     /* i cipressi della terrazza (Platner e Ashby, «Mausoleum Augusti»: «there were probably other tiers above, planted with evergreen trees», da Strabone) dal 22 dicembre 2026 sono gli alberi della città (CIPRESSI_AUG, in fondo al file) */
     B.vano(0,0,4.42,1,0,.5,.85);                                                                                 // l'ingresso, a sud
+    /* 22 dicembre 2026 (notte, rassegna dei voti): l'anello esterno era una parete liscia. Strabone (via Platner e Ashby): tumulo su un alto basamento di pietra bianca, piantato fino in cima. Aggiunti, a SCHEMA e detti in scheda:
+       lo zoccolo e la cornice dell'anello, la cornice del secondo ordine, la cornice della porta. Svetonio (Aug. 101) e le Res Gestae: il testo era inciso su due pilastri di bronzo davanti alla tomba (qui due, accanto alla porta). */
+    var aE=RM.ellisse(4.46,4.46,40), aI=RM.ellisse(4.08,4.08,40); B.striscia(aE,1.11,aE,1.215,P.marmo).striscia(aE,1.215,aI,1.215,P.marmo).striscia(aI,1.11,aE,1.11,P.marmo);      // la cornice dell'anello: solo la corona, senza il disco sopra il prato
+    B.cilindro(4.45,.16,0,-.01,0,P.travertino,4.43,40).cilindro(2.66,.12,0,2.45,0,P.marmo,2.64,28).cilindro(2.55,.09,0,2.51,0,P.prato,null,24);      // ogni pezzo parte dentro quello di sotto: mai due facce sullo stesso piano
+    B.scatola(.1,.88,.1,-.32,0,4.46,P.marmo).scatola(.1,.88,.1,.32,0,4.46,P.marmo).scatola(.86,.09,.14,0,.88,4.46,P.marmo).scatola(1,.05,.2,0,.97,4.46,P.marmo);
+    [-1,1].forEach(function(q){ B.scatola(.1,.95,.1,q*.7,0,4.95,P.bronzo).scatola(.14,.04,.14,q*.7,.95,4.95,P.bronzo); });
     // i due obelischi ai lati dell'ingresso sono voci a sé dal 27 novembre 2026 (obeliscomausoleo1, obeliscomausoleo2)
  }},
  /* Teatro di Pompeo, la sua storia (25 novembre 2026): Platner e Ashby, «Theatrum Pompei» (letto quel giorno), danno i restauri fino a quello di Simmaco per Teodorico,
@@ -6467,8 +6634,8 @@ var M=[
     dal nord in senso orario (letture fra 17 e 21 sulla tav. II di Ciancio Rossetto 2008 riportata sulla scena; ry = 180 - 19 gradi); centro sul cerchio dei pilastri di quella tavola
     (a 0,65 m dal suo centro libero) scelto perché l'arco in piedi di OpenStreetMap (via 86217821) cada sulla faccia esterna entro 1 m; raggio r 6,624: archi a 66,2 m, mezzo dei
     piloni (profondi 2,4 m) a 65,0 m come i pilastri della tavola, semicolonne e cornice a 67,0. Prima (-49,85; 9), 36 gradi, raggio 60 m. */
- {id:'marcello', nome:'Teatro di Marcello', x:-50.455,z:9.595, ry:PI*.8944, zone:[[0,0,7.5]], fa:function(B){
-    teatroVero(B,{r:6.624, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[7.7,2,3], nc:11, frons:2, scenaCR:{L:7.5, fronte:-.85, spessore:.2, platea:-2.25, par:.4, hPortico:1.1, nPortico:21, prop:[1.5,-2.6], aule:[4.4,1.5,-1.4,-3.2]}});      // 12 dicembre 2026 (teatri, passo 5): la scena di Ciancio Rossetto 2008 (funzione scenaMarcello); aule [centro, larghezza, capo nord, centro dell'abside]: l'abside arriva a -3,95 (17 dicembre 2026, sera: in profondità dove le mette Ciancio Rossetto, e 6 m più verso l'asse come l'aula est nella fig. 5 di Montalbano 2025, che disegna teatro e templi insieme; l'aula est passa a 1,1 m dallo spigolo del podio di Giano; i parasceni, a schema, stretti a 4 m e fermati contro l'aula; riserva 1402. Prima [5,1.5,-1.4,-3.2] e, per poche ore, [4.6,1.5,-2.97,-4.77]). Prima: scena 77 m invece di 85 (12 dicembre 2026, col centro e il raggio nuovi): con le due aule 127 m, più corta del diametro della facciata (132 m) come in Ciancio Rossetto 2008, e l'aula est a circa 1,2 m dal primo tempio del Foro Olitorio (fascicolo dei teatri, riga M11: meno di 2 m dal tempio di Giano); nc 11, le colonne della fronte di prima
+ {id:'marcello', nome:'Teatro di Marcello', x:-50.455,z:9.595, ry:PI*.8944, zone:[[0,0,7.5]], fa:function(B,f){
+    teatroVero(B,{rov:f||0, capitelli:1, r:6.624, archi:41, ordini:[[.05,1,.72],[1,2,.7]], attico:[2,3.26], sedili:P.marmo, rorc:1.85, scena:[7.7,2,3], nc:11, frons:2, scenaCR:{L:7.5, fronte:-.85, spessore:.2, platea:-2.25, par:.4, hPortico:1.1, nPortico:21, prop:[1.5,-2.6], aule:[4.4,1.5,-1.4,-3.2]}});      // 12 dicembre 2026 (teatri, passo 5): la scena di Ciancio Rossetto 2008 (funzione scenaMarcello); aule [centro, larghezza, capo nord, centro dell'abside]: l'abside arriva a -3,95 (17 dicembre 2026, sera: in profondità dove le mette Ciancio Rossetto, e 6 m più verso l'asse come l'aula est nella fig. 5 di Montalbano 2025, che disegna teatro e templi insieme; l'aula est passa a 1,1 m dallo spigolo del podio di Giano; i parasceni, a schema, stretti a 4 m e fermati contro l'aula; riserva 1402. Prima [5,1.5,-1.4,-3.2] e, per poche ore, [4.6,1.5,-2.97,-4.77]). Prima: scena 77 m invece di 85 (12 dicembre 2026, col centro e il raggio nuovi): con le due aule 127 m, più corta del diametro della facciata (132 m) come in Ciancio Rossetto 2008, e l'aula est a circa 1,2 m dal primo tempio del Foro Olitorio (fascicolo dei teatri, riga M11: meno di 2 m dal tempio di Giano); nc 11, le colonne della fronte di prima
     var es=RM.ellisse(2,1.6,14,PI,2*PI).map(function(p){ return [p[0],p[1]-3.5]; });                                                      // l'esedra dietro la scena (12 dicembre 2026: 9 m più a sud, dietro il propileo; prima il centro a -2,6)
     B.striscia(es,0,es,.9,P.travertino,false);
     [-.65,.65].forEach(function(x){ B.tempio(.55,.8,.5,x,-4.1,0,{fronte:4,podio:.2}); });      // 12 dicembre 2026: da (±0,8; -3,5): la scala non entra nel propileo e i podi stanno dentro il muro dell'esedra; i tempietti della Pietà e di Diana
@@ -6573,7 +6740,8 @@ var M=[
  /* L'obelisco del circo di Nerone (Caligola, anno 40) resta in piedi accanto alla rotonda di Sant'Andrea (it.wikipedia, Obelisco Vaticano): c'è da prima della basilica.
     Posizione originale dalla targa in piazza dei Protomartiri Romani (OpenStreetMap, nodo 13308484173, «Original Obelisk Position»). */
  {id:'obeliscovaticano', nome:'Obelisco vaticano', x:-258.3,z:-101.1, ry:0, come:'pietro', zone:[[0,0,.8]], fa:function(B){
-    B.scatola(.5,.3,.5,0,0,0,P.travertino).cilindro(.2,2.29,0,.3,0,P.granitoVaticano,.12,4).cono(.13,.245,0,2.59,0,P.granitoVaticano,4);      // 3 dicembre 2026: «a monolith of red granite, without hieroglyphs, 25.36 metres in height» (Platner e Ashby, Obeliscus Vaticanus): prima era color sabbia e alto 26,5 m; la tinta dalle fotografie di Wikimedia Commons
+    B.scatola(.56,.09,.56,0,0,0,P.travertino).scatola(.48,.16,.48,0,.085,0,P.travertino).scatola(.54,.035,.54,0,.235,0,P.travertino).scatola(.5,.03,.5,0,.27,0,P.travertino);      // 23 dicembre 2026: zoccolo e cornice al piedistallo (schema); fusto monolitico senza giunti (tipo 0,48)
+    var ltO=B.lt; B.lt=.48; B.cilindro(.2,2.29,0,.3,0,P.granitoVaticano,.12,4).cono(.13,.245,0,2.59,0,P.granitoVaticano,4); B.lt=ltO;      // 3 dicembre 2026: «a monolith of red granite, without hieroglyphs, 25.36 metres in height» (Platner e Ashby, Obeliscus Vaticanus): prima era color sabbia e alto 26,5 m; la tinta dalle fotografie di Wikimedia Commons
  }},
  /* 3 dicembre 2026, il Vaticano prima della basilica (fonti e tabella in coda a src/testi/topografia-fonti.md, «Il Vaticano prima della basilica e la via Cornelia»).
     Il circo di Gaio e Nerone: Platner e Ashby, Circus Gai et Neronis: «The axis of the circus ran east and west», «the carceres were at the east end, toward the Tiber, flanked by two towers
@@ -6601,10 +6769,10 @@ var M=[
        lateral arches are 7.40 metres high and 3.36 wide»; «eight fluted Corinthian columns of giallo antico» su piedistalli; «eight statues of Dacians in pavonazzetto… standing on
        the cornice in front of the attic, each above one of the giallo antico columns»; nell'attico l'iscrizione e otto rilievi rettangolari; sopra i fornici laterali, quattro tondi
        per facciata. I fornici ora sono aperti. Dei rilievi si vede solo dove stanno; se in cima ci fosse una quadriga la voce non lo dice: non c'è. */
-    muroForato(B,2.57,1.5,.74,[[0,.65,1.15],[-.8,.336,.74],[.8,.336,.74]],P.marmo);
+    muroForato(B,2.57,1.5,.74,[[0,.65,1.15],[-.8,.336,.74],[.8,.336,.74]],P.marmo); [[0,.65,1.15],[-.8,.336,.74],[.8,.336,.74]].forEach(function(o){ B.dentro(o[0],0,0,0,function(B){ ornaArco(B,2.57,.74,1.5,o[1],o[2],P.marmo,false,true); }); });
     B.scatola(2.69,.14,.86,0,1.5,0,P.marmo).scatola(2.57,.46,.74,0,1.64,0,P.marmo).scatola(2.63,.05,.8,0,2.08,0,P.marmo);                          // cornice, attico, coronamento
     [1,-1].forEach(function(q){ var z=q*.375, ry=q>0?0:Math.PI;
-      [-1.13,-.48,.48,1.13].forEach(function(x,i){ B.scatola(.2,.4,.2,x,0,q*.47,P.marmo).colonne(x,q*.47,x,q*.47,1,.98,.058,.4,RM.col(0xd2c6a8)).scatola(.22,.14,.22,x,1.5,q*.47,P.marmo);      // piedistallo, colonna di giallo antico, il suo tratto di trabeazione
+      [-1.13,-.48,.48,1.13].forEach(function(x,i){ B.scatola(.2,.4,.2,x,0,q*.47,P.marmo).colonne(x,q*.47,x,q*.47,1,.98,.058,.4,RM.col(0xd2c6a8)).scatola(.22,.14,.22,x,1.5,q*.47,P.marmo); if(!RM.piccolo&&!RM.telDef) B.fine(function(B){ RM.capitelloCorinzio(B,x,q*.47,.058,1.38,.12,0,P.marmo); });      // piedistallo, colonna di giallo antico, il suo tratto di trabeazione
         B.scatola(.19,.1,.19,x,1.64,q*.475,P.marmo).scatola(.205,.018,.2,x,1.738,q*.475,P.marmo).scatola(.17,.4,.03,x,1.64,q*.372,P.marmo); dace(B,x,1.756,q*.485,1.42,RM.col(0xd3cdce),ry,i+(q>0?0:1)); });                                                                                                  // i Daci
       B.scatola(.79,.38,.02,0,1.64,z,P.marmo); [-.87,-.655,.655,.87].forEach(function(x){ B.scatola(.205,.35,.02,x,1.655,z,P.marmo); });    // l'iscrizione e i rilievi dell'attico
       var yt=q>0?1.007:1.115, yf=q>0?.765:.855; [-.78,.77].forEach(function(x){ B.scatola(.5,.27,.012,q*x,yt-.135,q*.371,RM.col(0x5f4247)); }); (q>0?[-.9,-.64,.635,.895]:[-.92,-.665,.665,.92]).forEach(function(x){ disco(B,.1225,.02,q*x,yt,z,ry,P.marmo); });                                                         // i tondi
@@ -6774,17 +6942,26 @@ var M=[
     B.cilindro(2.1,1.2,0,0,0,P.mattone,null,32).cono(2.18,.45,0,1.2,0,P.coppi,32);
     for(k=0;k<4;k++){ a=PI/4+k*PI/2; B.scatola(1.35,1.25,1.1,2.66*Math.cos(a),0,2.66*Math.sin(a),P.mattone,-a).falde(1.4,.35,1.2,2.66*Math.cos(a),1.25,2.66*Math.sin(a),P.coppi,-a,P.mattone); }
     B.cilindro(1.125,2.2,0,0,0,P.mattone,null,22).cono(1.2,.5,0,2.2,0,P.coppi,22);
-    for(k=0;k<22;k++) B.scatola(.12,.3,.06,1.145*Math.cos(k*.2856),1.75,1.145*Math.sin(k*.2856),P.ombra,-k*.2856+PI/2);
+    /* 23 dicembre 2026: le ventidue finestre del tamburo sono vani ad arco nel muro (prima blocchi scuri che sporgevano); quattordici furono murate solo sotto Innocenzo II, quindi qui sono tutte aperte
+       (en.wikipedia e it.wikipedia, voci della chiesa, lette oggi). Ai corridoi esterni si entrava «mediante otto piccole porte» (it.wikipedia): due per ogni tratto fra i bracci. Posto lungo il
+       tratto, misure, forma dell'arco, cornici e zoccolo: SCHEMA. */
+    B.mostra=RM.telDef?null:{s:.026,c:mattoneScuro()};
+    for(k=0;k<22;k++){ a=k*PI/11; B.vano(1.119*Math.cos(a),1.7,1.119*Math.sin(a),Math.sin(a),-Math.cos(a),.14,.34); }
+    for(k=0;k<4;k++) [-1,1].forEach(function(q){ var b=k*PI/2+q*25*PI/180; B.vano(3.284*Math.cos(b),0,3.284*Math.sin(b),Math.sin(b),-Math.cos(b),.17,.31); });
+    B.mostra=null;
+    if(!RM.telDef&&!RM.piccolo){ var nfS=B.tip.length, c1=RM.ellisse(1.165,1.165,22), c2=RM.ellisse(1.125,1.125,22);
+      B.striscia(c1,2.12,c1,2.2,P.travertino).striscia(c2,2.12,c1,2.12,P.travertino).striscia(c1,1.5,c1,1.545,mattoneScuro()).striscia(c2,1.545,c1,1.545,mattoneScuro());
+      B.segnaFini(nfS); }
  }},
  {id:'cosma', nome:'Santi Cosma e Damiano', x:16.5,z:4, ry:-.35, come:'fori', fa:function(B){
-    B.scatola(1.9,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.1,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,.4,0,3.06,P.mattone,null,16).cupola(.9,.4,1.4,3.06,P.mattone,.6); cosmaFronte(B,.4,3.06);      // giro «Basiliche ter»: larga 19 m come nella pianta di Whitehead (Krautheimer I, fig. 86; prima 22)      // 4 dicembre 2026 (giro 2, riserva 567): la rotonda («tempio di Romolo») 6 m più in là, sul centro del contorno su OpenStreetMap (relazione 1841089, src/roma/grezzi/osm-q28.json)
+    B.scatola(1.9,2,3.6,0,0,0,P.mattone).falde(3.6,.6,2.1,0,2,0,P.coppi,PI/2,P.mattone).cilindro(.9,1.4,.4,0,3.06,P.mattone,null,16).cupola(.9,.4,1.4,3.06,P.mattone,.6); cosmaFronte(B,.4,3.06); cosmaDettagli(B);      // giro «Basiliche ter»: larga 19 m come nella pianta di Whitehead (Krautheimer I, fig. 86; prima 22)      // 4 dicembre 2026 (giro 2, riserva 567): la rotonda («tempio di Romolo») 6 m più in là, sul centro del contorno su OpenStreetMap (relazione 1841089, src/roma/grezzi/osm-q28.json)
     /* 7 dicembre 2026 (giro «Basiliche bis»), Krautheimer, Corpus I, pp. 139-141: l'aula è il recinto antico coperto da un tetto; sulla facciata cinque grandi finestre di 2,43 x 3,70 m
        a 1,14 m l'una dall'altra, sui fianchi rialzati cinque finestre per lato (circa 2,10 m), che «partono da un livello più alto»; in fondo un'abside di mattoni che divide il
        recinto in due parti, con «da ogni lato due aperture piuttosto strette ed alte», 2,65 x 10,25 m, e fra queste due finestre di 1,18 m; davanti, la rotonda fa da vestibolo.
        Raggio e altezza dell'abside, altezza delle finestre, il passaggio fra rotonda e aula: schema. */
     var kc, ac;
-    for(kc=0;kc<5;kc++) B.vano((kc-2)*.357,1.42,1.81,1,0,.243,.37);                                            // le cinque finestre della facciata, sopra la rotonda
-    B.aperture(-.88,-.1,-.88,1.6,5,1.5,.37,.21).aperture(.88,1.6,.88,-.1,5,1.5,.37,.21);                         // cinque finestre per fianco, più in alto, sulla parte dell'aula che fa da chiesa
+    B.mostra=RM.telDef?null:{s:.028,c:mattoneScuro(),q:mattoneScuro()}; for(kc=0;kc<5;kc++) B.vano((kc-2)*.357,1.42,1.81,1,0,.243,.37);                                            // le cinque finestre della facciata, sopra la rotonda
+    B.aperture(-.88,-.1,-.88,1.6,5,1.5,.37,.21).aperture(.88,1.6,.88,-.1,5,1.5,.37,.21); B.mostra=null;                         // cinque finestre per fianco, più in alto, sulla parte dell'aula che fa da chiesa
     /* giro «Basiliche ter» (7 dicembre 2026), pianta di Whitehead (Krautheimer I, fig. 86, con la scala): l'abside sta DENTRO il recinto antico, a circa 19 m dal muro verso la
        rotonda, e lo divide in due (la chiesa davanti, una stanza dietro): da fuori non si vede (prima era disegnata fuori dal muro di fondo, con le sue aperture). Fra la rotonda e il
        muro dell'aula, due muri curvi chiudono gli angoli e lasciano in mezzo il passaggio. Il recinto è lungo circa 40,7 m nella pianta, 36 nel modello (lasciato: allungarlo verso
@@ -6795,11 +6972,12 @@ var M=[
         B.scatola(Lg+.04,1.05,.09,(x+prev[0])/2,0,(z+prev[1])/2,P.mattone,Math.atan2(-dz,dx)); prev=[x,z]; } });
  }},
  {id:'foca', nome:'Colonna dell\'imperatore Foca', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){
-    B.scatola(1.1,.22,1.1,0,0,0,P.mattone).scatola(.7,.28,.7,0,.22,0,P.marmo).cilindro(.07,1.36,0,.5,0,P.marmo,.065,10).scatola(.2,.1,.2,0,1.86,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high», con «the statue of Phocas in gilt bronze» (Platner e Ashby, Columna Phocae)
+    B.scatola(1.1,.22,1.1,0,0,0,P.mattone).scatola(.44,.2,.44,0,.26,0,P.marmo).scatola(.52,.04,.52,0,.22,0,P.marmo).scatola(.5,.04,.5,0,.46,0,P.marmo).colonne(0,0,0,0,1,1.36,.0655,.5,P.marmo).scatola(.2,.096,.2,0,1.864,0,P.marmo);   // colonna «1.39 metres in diameter and 13.60 high», con «the statue of Phocas in gilt bronze» (Platner e Ashby, Columna Phocae)
+    fustoScanalato(B,0,0,.57,1.78,.0705,.0608,P.marmo);      // 23 dicembre 2026: colonna corinzia scanalata su un dado di marmo bianco «cubical», su un quadrato di mattoni (en.wikipedia, Column of Phocas, letta); profili del dado schema
  }},
  /* La statua di Foca in bronzo dorato, a parte dal 25 novembre 2026: Foca è ucciso nel 610, ma quando la statua sia stata tolta non si sa; nel modello va via nel 663
     con Costante II («omnia quae erant in aere ad ornatum civitatis», Liber Pontificalis, vita di Vitaliano). Scelta dichiarata nella scheda. */
- {id:'focastatua', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){ B.scatola(.12,.3,.12,0,1.96,0,P.oro); }},
+ {id:'focastatua', x:-3.7,z:.6, ry:-.35, come:'fori', fa:function(B){ uomo(B,0,1.96,0,1.76,P.oro,-PI/2); }},      // 23 dicembre 2026: prima un blocco
  /* ---- il quartiere di San Pietro: cresce mentre la città antica si svuota ---- */
  {id:'monasteripietro', nome:'Monastero dei Santi Giovanni e Paolo', x:-261,z:-108, ry:0, zone:[[0,0,14],[-15,4,5]], fa:function(B){
     var y=suTerreno(-261,-108,0);
@@ -6872,22 +7050,23 @@ var M=[
     misure di barche (18 x 4 m) e ruote (4 m di diametro, otto pale), le macine sotto una tettoia di tavole, dove le funi toccano le rive. La ruota gira (MULINI_RUOTE, più sotto). */
  {id:'mulini', nome:'Mulini sul Tevere', x:-111.7,z:4.6, ry:-.37, fa:function(B){
     var W0=.74, fune=RM.col(0x8a7a5a), legno=RM.col(0x6e553c), legnoS=RM.col(0x4f3d2b), pietra=RM.col(0x9a948a), tavole=RM.col(0x7d6a52);      // W0: il pelo dell'acqua, in unità del monumento
+    var ltM=B.lt, toniM=[RM.col(0x7a6a56),RM.col(0x6a5a47),RM.col(0x857560),RM.col(0x4d4033)]; B.lt=.48;      // .48: legno, niente giunti di muro; toni di legno esposto all'acqua (nessuna fonte sul colore)
     MULINI_X.forEach(function(lx,k){
       [-1,1].forEach(function(lato){ var zc=lato*.24;      // due barche affiancate, sessanta centimetri d'acqua fra l'una e l'altra («two feet apart»)
-        B.geo(scafoMulino(1.8,.42,.15,.09).translate(lx,W0,zc),legno);
+        B.geo(scafoMulino(1.8,.42,.15,.09).translate(lx,W0,zc),legnoS); fasciameMulino(B,lx,W0,zc,1.8,.42,.15,.09,toniM);
         B.scatola(1.5,.03,.34,lx,W0+.11,zc,legnoS);                                                     // il tavolato
         [-.38,.32].forEach(function(dx){ var mx=lx+dx;                                                  // due mulini per barca: macina sopra macina, la tramoggia, una tettoia su quattro pali
           B.geo(new THREE.CylinderGeometry(.075,.075,.04,10).translate(mx,W0+.16,zc),pietra).geo(new THREE.CylinderGeometry(.07,.07,.035,10).translate(mx,W0+.198,zc),pietra);
           B.geo(new THREE.CylinderGeometry(.06,.015,.07,4).translate(mx,W0+.27,zc),legno);
           [[-.2,-.13],[-.2,.13],[.2,-.13],[.2,.13]].forEach(function(q){ B.scatola(.025,.3,.025,mx+q[0],W0+.14,zc+q[1],legnoS); });
-          B.falde(.5,.1,.34,mx,W0+.44,zc,tavole,0,legno); });
+          B.falde(.5,.1,.34,mx,W0+.44,zc,legnoS,0,tavole); tettoAssi(B,mx,W0+.446,zc,.5,.1,.35,toniM); });
       });
       B.geo(new THREE.CylinderGeometry(.025,.025,.62,6).rotateX(PI/2).translate(lx,W0+.14,0),legnoS);  // l'albero della ruota, di traverso sulle due barche
       [-1,1].forEach(function(lato){ funeMulino(B,[lx+.88,W0+.12,lato*.24],[lx+.88+(MULINI_X[k+1]!=null?MULINI_X[k+1]-lx-1.76:0),W0+.12,lato*.24],.012,fune); });      // ogni coppia legata a quella che le sta dietro
     });
     var a=MULINI_X[0]-.88;      // le funi tese dalle due rive alla prima coppia, sotto l'arcata del ponte (le rive: misurate sul terreno del modello)
     funeMulino(B,[-8.6,W0+.42,-5.2],[a,W0+.13,-.24],.016,fune); funeMulino(B,[-8.6,W0+.42,6.1],[a,W0+.13,.24],.016,fune);
-    B.scatola(.06,.45,.06,-8.6,W0,-5.2,legnoS).scatola(.06,.45,.06,-8.6,W0,6.1,legnoS);      // i pali a riva
+    B.scatola(.06,.45,.06,-8.6,W0,-5.2,legnoS).scatola(.06,.45,.06,-8.6,W0,6.1,legnoS); B.lt=ltM;      // i pali a riva
  }},
  {id:'casenerva', nome:'Case nel foro di Nerva', x:10.7,z:-8.9, ry:.672, come:'fori', fa:function(B){
     casa(B,.1,-2.2,.2,3.4,2.2,1.7); B.aperture(-3.6,1.33,-.8,1.33,4,.1,.75,.4);        // domus a due piani con portico ad arcate
@@ -6981,7 +7160,7 @@ var M=[
        scarpata, e dove li tagliava restavano piccoli triangoli neri (fessure fra i pezzi e testate girate al contrario); ora la rampa è la scarpata stessa, scavata.
        Il colore di base è uno solo, screziato per vertice (più sotto): le fasce alterne di prima facevano da lontano una pila di dischi.
        Tutta la maglia è di tipo 3 (in fondo): niente conci, crepe e crolli dello shader del degrado, che sono cose da muro; il verde lo mettono lo shader del prato e il modulo qui sotto. */
-    var H=6.3, N=6, picc=RM.piccolo, n=picc?48:96, k, i, j, r, seme=11, ROSSI=[0x8c644d,0x936a52,0x88604a,0x997158].map(RM.col), CALCE=RM.col(0xb59a80), STRADA=RM.col(0xb38a66);
+    var H=6.3, N=6, picc=RM.piccolo, n=picc?48:96, k, i, j, r, seme=11, ROSSI=[0x8c6d5a,0x937562,0x82685a,0x9b8171].map(RM.col), CALCE=RM.col(0xb59a80), STRADA=RM.col(0xb38a66);
     function rnd(){ seme=(seme*16807)%2147483647; return (seme-1)/2147483646; }
     function hs(a,b){ var s=Math.sin(a*12.9898+b*78.233)*43758.5453; return s-Math.floor(s); }
     function idx(i){ return ((i%n)+n)%n; }
@@ -7204,6 +7383,7 @@ var M=[
     CASTRA_DENTRO.edifici.forEach(function(o){ castraEdificio(B,X,Z,o,false); });
     CASTRA_DENTRO.vie.forEach(function(v){ var a=CASTRA_DENTRO.campo(v[0][0],v[0][1]), b=CASTRA_DENTRO.campo(v[1][0],v[1][1]), L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/2)), ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);
       for(var k=0;k<n;k++){ var t=(k+.5)/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t; B.dentro(x-X,Math.max(RM.h(x,z),RM.h(x+.8,z),RM.h(x-.8,z),RM.h(x,z+.8),RM.h(x,z-.8))-quota(X,Z)-.05,z-Z,ang,function(B){ B.scatola(L/n+.05,.2,L<5?.5:.9,0,-.12,0,VIE_C); }); } });      // vie di 9 m (strada di Lanciani 5 m), posate sul punto più alto del tratto: schema
+    primaDiDomiziano(B);
  }},
  /* Dopo il 312: «Constantine disbanded the praetorian guard and dismantled their barracks, presumably by destroying the inner walls that had not been used by Aurelian»
     (Platner e Ashby, da Zosimo II 17: «destroyed the fortresses in which they used to reside»). Qui: il lato ovest e la metà ovest del lato sud rasati a monconi, salvo un
@@ -7216,6 +7396,7 @@ var M=[
     CASTRA.camere.forEach(function(p,i){ luogo(B,X,Z,p.x,p.z,p.ang,.6,function(B){ if(p.tiene) castraCamere(B,p,false); else if(i%4) castraCamere(B,p,true); }); });
     luogo(B,X,Z,CASTRA.porta[0],CASTRA.porta[1],CASTRA.ang,.6,function(B){ [-1,1].forEach(function(s){ B.scatola(.5,.2,.6,s*.55,-.05,0,P.mattone); }); });
     CASTRA_DENTRO.edifici.forEach(function(o){ castraEdificio(B,X,Z,o,true); });
+    primaDiDomiziano(B);
  }},
  /* Terme di Nerone (62 o 64), rifatte da Alessandro Severo nel 227 e da allora dette Alessandrine: «a rectangular area extending from the north-west corner of the Pantheon to the stadium
     of Domitian, an area of about 190 by 120 metres, and fronted north», con il caldarium che sporge dal centro del lato sud (Platner e Ashby, Thermae Neronianae). Il riquadro sta fra lo stadio
@@ -7290,6 +7471,7 @@ var M=[
        ora poggia sul terreno disegnato (scalaSuolo, più sopra), con gradini di 20 cm, e arriva alla cornice in cima ai muri (0,90) */
     scalaSuolo(B,[[-15.2,0],[-10.03,0]],1.2,suSuolo(64.72,50.57,-1.21),{fino:.9});
     scalaSuolo(B,[[12.6,0],[10.03,0]],.8,suSuolo(64.72,50.57,-1.21),{fino:.9});                     // sud: la rampa a gradini, fino al terreno del Celio (giro A: prima sei gradini di 40 cm che finivano 6 m sopra il suolo)
+    primaDiDomiziano(B);
  }},
  /* Le siepi del giardino del tempio di Claudio (27 novembre 2026, riserva 47): potate finché il tempio è curato; dopo la chiusura (392) nessuno le pota più e dal 440 al loro posto
     ci sono macchie e arbusti disordinati lungo le stesse file. Che le siepi si inselvatichissero non lo dice nessuna fonte: è ciò che succede a un giardino lasciato, e l'anno è una scelta. */
@@ -7301,6 +7483,9 @@ var M=[
     e la sua copia nella Wayback Machine non rispondevano). */
  {id:'tempioclaudiosiepi', x:64.72,z:50.57, ry:-1.21, come:'tempioclaudio', fa:function(B){
     [-1,1].forEach(function(q){ [2.2,3.4,4.6,5.8,7,8.2].forEach(function(dx){ B.scatola(.14,.12,6,q*dx,.93,3.6,P.chioma).scatola(.14,.12,6,q*dx,.93,-3.6,P.chioma); }); });      // le file a nord e a sud del tempio, ogni fila in due pezzi ai lati del sentiero nord-sud
+    /* 23 dicembre 2026: lo spazio libero davanti e dietro al tempio è ghiaia, come il sentiero, e un vialetto corre lungo il bordo della terrazza: prima era tutto prato fino all'orlo. La pianta
+       marmorea dà lo spazio libero e i sentieri; la ghiaia e il vialetto sul bordo sono SCHEMA. Stanno con le siepi: quando il giardino è lasciato a sé vanno via con loro. */
+    [-1,1].forEach(function(q){ B.scatola(3.5,.01,5.9,0,.925,q*5.05,P.sabbia).scatola(18.6,.01,.5,0,.925,q*8.3,P.sabbia).scatola(.5,.01,16.05,q*9.05,.925,0,P.sabbia); });
  }},
  {id:'tempioclaudiomacchie', x:64.72,z:50.57, ry:-1.21, come:'tempioclaudio', fa:function(B){
     /* 21 dicembre 2026 (l'utente: «palline verdi»): siepi lasciate a sé, non più sfere uguali. Ogni ciuffo sono due gobbe basse, girate e schiacciate a caso, in quattro verdi
@@ -7385,17 +7570,17 @@ var M=[
  {id:'portuno', nome:'Tempio di Portuno', etichetta:'Portuno', x:-36.45,z:36.11, ry:0, zone:[], fa:function(B){      // Platner e Ashby lo chiamano tempio di Mater Matuta (Mater Matuta, templum): ionico, tetrastilo, pseudoperiptero, 20 x 12 m, podio di 2,50 m
     luogo(B,-36.45,36.11,-36.45,36.11,-2.845,.9,function(B){ tempietto(B,1.06,1.95,.25,.88,4,0,0,0,false); });
  }},
- {id:'giano', nome:'Arco di Giano', etichetta:'Arco di Giano', x:-20.98,z:34.94, ry:0, zone:[], fa:function(B){      // Platner e Ashby, Ianus Quadrifrons: «12 metres square and 16 high», arcate alte 10,60 e larghe 5,70, «two rows of niches… forty-eight in all»
+ {id:'giano', nome:'Arco di Giano', etichetta:'Arco di Giano', x:-20.98,z:34.94, ry:0, zone:[], fa:function(B,f){      // Platner e Ashby, Ianus Quadrifrons: «12 metres square and 16 high», arcate alte 10,60 e larghe 5,70, «two rows of niches… forty-eight in all»
     /* 27 novembre 2026 (voce riletta per intero, confronto con una fotografia): prima era un blocco pieno con quattro porte dipinte; ora «four piers connected by quadripartite
        vaulting»: quattro piloni e quattro archi aperti, e sopra l'attico. La parte alta «removed in 1827 as mediaeval, probably belonged to the attic» (Hülsen, in Platner e Ashby):
        nell'800 l'arco aveva ancora l'attico. Quanto fosse alto la voce non lo dice (alto 2,5 m: schema, detto in scheda); la piramide che Hülsen ci mette sopra è una sua ricostruzione
        e non si disegna. Orientamento e centro tornano col contorno su OpenStreetMap (way 52924046). */
     luogo(B,-20.98,34.94,-20.98,34.94,.314,.7,function(B){
-      B.dentro(0,0,.4425,0,function(B){ muroForato(B,1.2,1.6,.315,[[0,.57,1.06]],P.marmo); }).dentro(0,0,-.4425,0,function(B){ muroForato(B,1.2,1.6,.315,[[0,.57,1.06]],P.marmo); });      // le due fronti nord e sud, coi piloni
-      [1,-1].forEach(function(q){ B.dentro(q*.4425,0,0,PI/2,function(B){ muroForato(B,.57,1.6,.315,[[0,.57,1.06]],P.marmo); }); });      // i due archi est e ovest, fra i piloni
-      B.scatola(.57,.54,.57,0,1.06,0,P.marmo).scatola(1.24,.06,1.24,0,1.6,0,P.marmo).scatola(1.2,.25,1.2,0,1.66,0,P.marmo);      // sopra la crociera; la cornice e l'attico
+      B.dentro(0,0,.4425,0,function(B){ muroForato(B,1.2,1.6,.315,[[0,.57,1.06]],P.marmo); ornaArco(B,1.2,.315,1.6,.57,1.06,P.marmo,false,true); }).dentro(0,0,-.4425,0,function(B){ muroForato(B,1.2,1.6,.315,[[0,.57,1.06]],P.marmo); ornaArco(B,1.2,.315,1.6,.57,1.06,P.marmo,false,true); });      // le due fronti nord e sud, coi piloni
+      [1,-1].forEach(function(q){ B.dentro(q*.4425,0,0,PI/2,function(B){ muroForato(B,.57,1.6,.315,[[0,.57,1.06]],P.marmo); ornaArco(B,1.2,.315,1.6,.57,1.06,P.marmo,false,true); }); });      // i due archi est e ovest, fra i piloni
+      B.scatola(.57,.54,.57,0,1.06,0,P.marmo); gianoAttico(B,f);      // sopra la crociera; la cornice e l'attico
       [[0,.61,1,0],[.61,0,0,-1],[0,-.61,-1,0],[-.61,0,0,1]].forEach(function(f){
-        [-1,1].forEach(function(s){ [.43,.9].forEach(function(y){ [-.09,0,.09].forEach(function(q){ var o=s*.45+q; B.vano(f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3],.068,.25); }); }); });   // tre nicchie per pilone, su due file; 5 dicembre 2026: quota e misura dalla fotografia della facciata (src/immagini/archi.md), prima più basse e piccole
+        [-1,1].forEach(function(s){ [.43,.9].forEach(function(y){ [-.09,0,.09].forEach(function(q){ var o=s*.45+q; B.vano(f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3],.068,.25); gianoNicchia(B,f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3]); gianoStatua(B,f[0]+f[2]*o,y,f[1]+f[3]*o,f[2],f[3],Math.round((o+1)*100+y*10)); }); }); });   // tre nicchie per pilone, su due file; 5 dicembre 2026: quota e misura dalla fotografia della facciata (src/immagini/archi.md), prima più basse e piccole
       });
     });
  }},
@@ -7470,11 +7655,11 @@ var M=[
     luogo(B,133.07,-36.43,133.07,-36.43,1.6,.6,function(B){
       /* 5 dicembre 2026 (archi da vicino): sopra la chiave del fornice c'è ancora circa 2,3 m di muro prima della trabeazione (fotografia della facciata ovest, src/immagini/archi.md,
          col fornice di 7,30 m come metro): prima la trabeazione toccava la chiave e l'arco era alto 11,5 m, ora 13,4 */
-      muroForato(B,1.13,1.11,.35,[[0,.73,.88]],P.travertino);                                                                    // il fornice di 7,30 x 8,80 fra i piloni di 1,40
+      muroForato(B,1.13,1.11,.35,[[0,.73,.88]],P.travertino); ornaArco(B,1.13,.35,1.11,.73,.88,P.travertino,false);                                                                    // il fornice di 7,30 x 8,80 fra i piloni di 1,40
       B.scatola(1.17,.2,.37,0,1.11,0,P.travertino).scatola(1.21,.03,.4,0,1.31,0,P.travertino);                                    // la trabeazione di 2 m, con l'iscrizione sull'architrave, e la cornice
       [-1,1].forEach(function(s){ [-1,1].forEach(function(q){ B.scatola(.07,1.11,.02,s*.53,0,q*.18,P.travertino).scatola(.09,.05,.03,s*.53,1.06,q*.18,P.travertino); });      // le lesene coi capitelli corinzi
         B.scatola(.16,.025,.37,s*.435,.495,0,P.travertino);                                                                      // la cornice semplice sotto l'imposta dell'arco
-        B.dentro(s*.835,0,0,0,function(B){ muroForato(B,.54,.44,.3,[[0,.24,.38]],P.travertino); B.scatola(.56,.04,.32,0,.44,0,P.travertino); }); });      // gli archi minori ai lati (schema)
+        B.dentro(s*.835,0,0,0,function(B){ muroForato(B,.54,.44,.3,[[0,.24,.38]],P.travertino); ornaArco(B,.54,.3,.44,.24,.38,P.travertino,false); B.scatola(.56,.04,.32,0,.44,0,P.travertino); }); });      // gli archi minori ai lati (schema)
     });
  }},
  {id:'trofeimario', nome:'Trofei di Mario (ninfeo di Alessandro)', etichetta:'Trofei di Mario', x:152.14,z:-30.42, ry:0, zone:[], fa:function(B){      // Platner e Ashby, Nymphaeum Alexandri: mostra d'acqua probabilmente di Alessandro Severo, «connected with the aqua Alexandrina»; i trofei portati in Campidoglio nel 1590
@@ -7548,10 +7733,7 @@ var M=[
  {id:'obeliscodogali', nome:"Obelisco di Dogali", x:-52.6,z:-61.5, ry:0, fa:function(B){ obelisco(B,.634,0,.12,0,0,0,0,P.granitoVaticano,1); }},      // «about 6 metres high», trovato nel 1883 sotto l'abside della Minerva (Obelisci Isei Campensis, 3)
  /* Sepolcro di Eurisace, il fornaio (fine della repubblica): trapezio di 8,75, 6,85, 5,80 e 4,05 m, rivestito di travertino, nell'angolo fra Prenestina e Labicana; quando Onorio rifà le mura
     una delle torri di porta Maggiore lo chiude dentro di sé (Platner e Ashby, Sepulchrum Eurysacis): sparisce alla vista nel 402. OpenStreetMap, way 585473524. Altezza (circa 10 m) a memoria. */
- {id:'eurisace', nome:'Sepolcro di Eurisace', x:248.73,z:11.94, ry:1.187, zone:[[0,0,.7]], fa:function(B){
-    B.scatola(.8,.95,.6,0,0,0,P.travertino).scatola(.84,.18,.64,0,.72,0,P.marmo);                    // il fregio con le scene della panificazione
-    [.2,.45].forEach(function(y){ B.aperture(-.4,.31,.4,.31,6,y,.14,.07).aperture(.4,-.31,-.4,-.31,6,y,.14,.07); });      // le file di bocche cilindriche
- }},
+ {id:'eurisace', nome:'Sepolcro di Eurisace', x:248.73,z:11.94, ry:1.187, zone:[[0,0,.7]], fa:function(B){ eurisaceTomba(B); }},
  /* Sepolcri lungo le vie (28 novembre 2026; l'utente: dei monumenti arrivati fino a noi «devono esserci tutti»). Fonti in coda a src/testi/topografia-fonti.md, «Colosso, Lupa, sepolcri,
     Cloaca Massima». La fronte del sepolcro guarda +z locale.
     Bibulo (Platner e Ashby, Sepulcrum Bibuli): sul lato est della via Flaminia, al piede del Campidoglio, dentro le mura; resta la fronte (lato sud-ovest) col principio del lato sud-est;
@@ -7559,7 +7741,11 @@ var M=[
     fregio con ghirlande, rosette e bucrani. Posto e verso dal contorno di OpenStreetMap (way 124808519: fronte di 6,4 m, rivolta a sud-ovest); spostato 1,8 m a nord-est perché la
     strada 18 del modello (il clivo Argentario) gli passerebbe sopra lo spigolo. Profondità (5 m) e altezza della parte alta sono schema. */
  {id:'sepolcrobibulo', nome:'Sepolcro di Bibulo', etichetta:'Bibulo', x:-17.13,z:-30.66, ry:-.571, zone:[[0,0,.45]], fa:function(B){
-    B.scatola(.65,.4,.5,0,-.4,0,P.tufo).scatola(.65,.476,.5,0,0,0,P.travertino).scatola(.61,.38,.46,0,.476,0,P.travertino).scatola(.67,.07,.52,0,.856,0,P.travertino);      // stereobate, parte alta, trabeazione
+    B.scatola(.65,.4,.5,0,-.4,0,P.travertino).scatola(.65,.476,.5,0,0,0,P.travertino).scatola(.61,.38,.46,0,.476,0,P.travertino);      // stereobate (23 dicembre 2026: sul pendio la parte sotto lo zero si vede, ed è di travertino come il resto della fronte), parte alta
+    B.scatola(.69,.025,.54,0,-.02,0,P.travertino).scatola(.68,.03,.53,0,.446,0,P.travertino).scatola(.63,.03,.48,0,.856,0,P.travertino).scatola(.615,.06,.465,0,.886,0,P.travertino).scatola(.66,.02,.51,0,.946,0,P.travertino).scatola(.71,.03,.56,0,.966,0,P.travertino);      // cornice dello stereobate, architrave, fregio, cornice alta: profili schema
+    [-.27,-.09,.09,.27].forEach(function(x){ B.scatola(.064,.022,.04,x,.476,.248,P.travertino).scatola(.062,.012,.038,x,.832,.248,P.travertino).scatola(.07,.012,.044,x,.844,.248,P.travertino); });      // base e capitello tuscanico delle lesene
+    var nB=B.pos.length; [-.27,-.09,.09,.27].forEach(function(x){ B.scatola(.03,.034,.014,x,.899,.2375,P.travertino).scatola(.05,.008,.012,x,.925,.2375,P.travertino); });      // le teste di bue del fregio
+    [-.18,0,.18].forEach(function(x){ for(var g=0;g<5;g++){ var u=(g-2)/2; B.scatola(.03,.013,.012,x+u*.056,.898+.022*u*u,.2375,P.travertino); } B.scatola(.018,.014,.01,x,.926,.2375,P.travertino); });      // le ghirlande con le rosette (Platner e Ashby: «ghirlande, rosette e bucrani»); numero e misure schema
     [-.27,-.09,.09,.27].forEach(function(x){ B.scatola(.05,.38,.03,x,.476,.245,P.travertino); });                                          // le quattro lesene tuscaniche
     [-.18,.18].forEach(function(x){ B.scatola(.1,.13,.02,x,.6,.245,P.marmo); });                                                         // le tavole delle iscrizioni
     B.vano(0,.55,.231,0,1,.1,.24).scatola(.6,.08,.02,0,.33,.255,P.marmo);                                                                // la nicchia e l'iscrizione sullo stereobate
@@ -7583,9 +7769,9 @@ var M=[
     il cono di terra è quello «probabile» della fonte. Sotto terra uno zoccolo di tufo, perché sul pendio il tamburo non resti sospeso. */
  {id:'sepolcropeto', nome:'Sepolcro di Lucilio Peto', etichetta:'Lucilio Peto', x:93.5,z:-249.9, ry:0, zone:[[0,0,2]], fa:function(B){
     B.cilindro(1.73,.5,0,-.5,0,P.tufo,null,28).cilindro(1.73,.45,0,0,0,P.travertino,null,28).cilindro(1.78,.06,0,.45,0,P.travertino,null,28);      // zoccolo, tamburo, cornice
-    var n0=B.col.length; B.cilindro(1.66,.04,0,.51,0,P.prato,null,28).cono(1.66,1.7,0,.55,0,P.prato,28);                                      // il cono di terra con l'erba
-    for(var i=n0, q=0;i<B.col.length;i+=3,q++){ var y=B.pos[i+1], t=Math.max(0,Math.min(1,(y-.5)/1.75)), f=.78+.14*t+.08*RM.grana(q,611);      // 5 dicembre 2026: erba secca e bruciata dal sole, come nella fotografia del sepolcro
-      B.col[i]*=f*1.14; B.col[i+1]*=f*.86; B.col[i+2]*=f*.52; }                                                                                         // (Wikimedia Commons, «M02 Q04 v Salaria mausoleo Lucilio Peto»): più scura al piede, mai verde acceso; il tipo «prato» resta
+    var n0=B.col.length; cumuloErba(B,1.66,1.7,.51,611);      // il cono di terra con l'erba (23 dicembre 2026: mosso e con la cima smussata, prima un cono liscio da tornio)
+    for(var i=n0;i<B.col.length;i+=3){ var y=B.pos[i+1], t=Math.max(0,Math.min(1,(y-.5)/1.75)), f=.72+.16*t+.22*RM.grana(Math.round(B.pos[i]*9)*31+Math.round(B.pos[i+2]*9),611);      // 5 dicembre 2026: erba secca e bruciata dal sole, come nella fotografia del sepolcro
+      B.col[i]*=f*1.1; B.col[i+1]*=f*.72; B.col[i+2]*=f*.9; }                                                                                         // (Wikimedia Commons, «M02 Q04 v Salaria mausoleo Lucilio Peto»): più scura al piede, mai verde acceso; il tipo «prato» resta
  }},
  /* Archi della via Lata. Arco di Claudio (51-52), sull'acqua Vergine dove passa la via Lata, «in ruins as early as the eighth century» (Platner e Ashby, Arcus Claudii); posizione da it.wikipedia
     (41,89932 N, 12,48110 E): l'acquedotto del modello, interpolato, passa una quarantina di metri più a nord. Arco di Portogallo, «close to the Ara Pacis», di età incerta, con rilievi di Adriano;
@@ -8259,7 +8445,7 @@ function termeElena(B){
       var ap=telL(205,745), A=.773, Bv=.464, N=PICC?6:10, k; for(k=0;k<N;k++){ var t0=PI*k/N, t1=PI*(k+1)/N; muro(ap[0]+A*Math.cos(t1),ap[1]+Bv*Math.sin(t1),ap[0]+A*Math.cos(t0),ap[1]+Bv*Math.sin(t0),yW);
         B.tri([ap[0],yW,ap[1]],[ap[0]+A*Math.cos(t1),yW,ap[1]+Bv*Math.sin(t1)],[ap[0]+A*Math.cos(t0),yW,ap[1]+Bv*Math.sin(t0)],VT); }      // il piano dei rinfianchi sull'abside
       catino(1,A,.62,Bv,ap[0],yT,ap[1],0);
-      if(!PICC) B.dentro(ap[0],0,ap[1],0,function(B){ B.fornici(RM.ellisse(A,Bv,8,PI,0),g(ap[0],ap[1]+Bv)+.38,.36,.5,2,false); });      // i finestroni dell'abside, verso il sole (schema)
+      if(!PICC) B.dentro(ap[0],0,ap[1],0,function(B){ B.infisso='finestra'; B.fornici(RM.ellisse(A,Bv,8,PI,0),g(ap[0],ap[1]+Bv)+.38,.36,.5,2,false); B.infisso=null; });      // i finestroni dell'abside, verso il sole (schema)
     }
     else { muro(u0,v1,u1,v1,yW); muro(u1,v1,u1,v0,yW); muro(u1,v0,u0,v0,yW); muro(u0,v0,u0,v1,yW); }
     if(q[5]==='c'){ var r3=w/6; for(var j=-1;j<=1;j++) B.volta(d+.02,r3,um+j*w/3,yT,vm,VT,PI/2);      // tre crociere da fuori: tre botti di traverso e una lungo la sala, col colmo alla stessa quota (come corpoTerme)
@@ -9599,6 +9785,8 @@ function fasiPerAnno(id,fasi,verde){ var o=perId[id]; if(!o||!o.g) return;
     g=RM.togliFondiDoppi(g,o.alto*.12,function(x,y,z){ var X=gx+x*cr+z*sr, Z=gz-x*sr+z*cr; return gy+y<=RM.hSuolo(X,Z)+.015; },o.alza||.004); g.computeBoundingBox(); g.computeBoundingSphere(); return g; });
   if(verde) o.geoVerde=G[G.length-1];
   RM.moduli.push(function(anno){ var q=gU, i; for(i=0;i<fasi.length;i++) if(anno>=fasi[i][0]) q=G[i]; if(o.g.geometry!==q){ o.g.geometry=q; if(RM.chiediOmbra) RM.chiediOmbra(); } }); }
+fasiPerAnno('giano',[[600,1]],true);      // 23 dicembre 2026: attico e cornice rotti a nord dal 600 (gianoAttico)
+fasiPerAnno('marcello',[[700,1]],true);      // 23 dicembre 2026: il secondo ordine perduto alle estremità e l'attico ridotto al mezzo dal 700 (teatroVero, rov)
 fasiPerAnno('horreaseiana',[[268,1],[700,2]],true);      // 22 dicembre 2026 (Ricerca 11): incendio verso il 268, poi interrato
 fasiPerAnno('hortidomitiaecavour',[[150,1]]);      // 22 dicembre 2026 (Ricerca 11): dalla metà del II secolo il muro con esedra
 fasiPerAnno('giove',[[455,1]]);      // 22 dicembre 2026 (Ricerca 10): dal 455 metà del tetto dorato senza oro (Genserico, Procopio)
@@ -10196,7 +10384,7 @@ function statoUno(o,anno){
      non scuriscano l'orlo. Le carte hanno la normale di una cupola e il colore più scuro dentro e sotto; alphaTest e ombra con la stessa trama. Una maglia a istanze per specie, un solo
      materiale nuovo (un programma in più). Forme, posti, numeri e altezze sono quelli di prima: cambia la resa, non ciò che cresce. */
   var LF=(function(){
-    var S=tel?256:512, H=S/2, sd=48611, i, x, y;
+    var S=tel?256:1024, H=S/2, sd=48611, i, x, y;      // 23 dicembre 2026: al PC 1024 punti, con foglie di una decina di centimetri (prima mezzo metro: ritagli di carta)
     function r(){ sd=(sd*16807)%2147483647; return (sd-1)/2147483646; }
     var cc=document.createElement('canvas'), cm=document.createElement('canvas'); cc.width=cc.height=cm.width=cm.height=S;
     var gc=cc.getContext('2d'), gm=cm.getContext('2d');
@@ -10204,7 +10392,7 @@ function statoUno(o,anno){
     function lente(g,L,W){ g.beginPath(); g.moveTo(-L,0); g.quadraticCurveTo(0,-2*W,L,0); g.quadraticCurveTo(0,2*W,-L,0); g.fill(); }
     function foglia(px,py,L,W,a,c){ gc.save(); gc.translate(px,py); gc.rotate(a); gc.fillStyle=c; lente(gc,L,W); gc.restore(); gm.save(); gm.translate(px,py); gm.rotate(a); gm.fillStyle='#fff'; lente(gm,L,W); gm.restore(); }
     function ramo(x0,y0,x1,y1,w){ gc.strokeStyle='#3b2f22'; gc.lineWidth=w; gc.beginPath(); gc.moveTo(x0,y0); gc.lineTo(x1,y1); gc.stroke(); gm.strokeStyle='#fff'; gm.lineWidth=w; gm.beginPath(); gm.moveTo(x0,y0); gm.lineTo(x1,y1); gm.stroke(); }
-    var PAL=[['#1b2a14','#223319','#2a3d1c'],['#33491f','#3e5424','#486029'],['#54692d','#62763a','#738140']];
+    var PAL=[['#25331d','#2c3b22','#334427'],['#37472a','#41512f','#4a5b35'],['#566540','#63714a','#717c54']];      // 23 dicembre 2026: verdi più grigi (leccio, olmo, alloro), prima vibravano al sole
     function ritaglia(cx,cy,f){ [gc,gm].forEach(function(g){ g.save(); g.beginPath(); g.rect(cx*H,cy*H,H,H); g.clip(); }); f(); gc.restore(); gm.restore(); }      // ogni disegno resta nel suo riquadro: le foglie che sbordavano finivano come trattini neri sull'orlo delle carte vicine
     function ciuffoCella(cx,cy,n,L,W,buchi,pal,secchi){ var x0=cx*H+H/2, y0=cy*H+H/2, R=H*.47, t, k, a, rr, px, py, m, b, hh=[];
       for(k=0;k<buchi;k++){ a=r()*6.2832; rr=(.25+r()*.4)*R; hh.push([x0+Math.cos(a)*rr,y0+Math.sin(a)*rr,H*(.035+.03*r())]); }
@@ -10214,15 +10402,15 @@ function statoUno(o,anno){
           var vuoto=false; for(b=0;b<hh.length;b++){ if(Math.hypot(px-hh[b][0],py-hh[b][1])<hh[b][2] && (t>0 || r()<.7)) vuoto=true; } if(vuoto) continue;
           var cl=pal[t][(r()*3)|0]; if(secchi && t>0 && r()<.22) cl=r()<.5?'#8a8250':'#6f6c3c';
           foglia(px,py,L*(.7+.6*r()),W*(.7+.6*r()),r()*6.2832,cl); } } }
-    ciuffoCella(0,0,Math.round(2300*S/512),H*.066,H*.027,0,PAL,false);      // 0: ciuffo d'albero fitto
-    ciuffoCella(1,0,Math.round(1750*S/512),H*.072,H*.029,7,PAL,false);      // 1: ciuffo d'albero aperto, coi vuoti
-    ciuffoCella(1,1,Math.round(3300*S/512),H*.04,H*.019,0,[['#2a371a','#323f1e','#3b4a22'],['#475629','#566530','#63703a'],['#7a7d44','#8a8a4c','#6f7a3c']],true);      // 3: rovo, foglie piccole e secche
-    ritaglia(0,1,function(){ var x0=0, y0=H, k, n=Math.round(3400*S/512), t, px, py, a, cl, P=['#29321f','#313c25','#39452b','#434f32','#4e5a39'];      // 2: edera, foglie larghe a scandole che puntano in giù
+    ciuffoCella(0,0,tel?1500:7600,H*(tel?.054:.03),H*(tel?.023:.0135),tel?0:9,PAL,false);      // 0: ciuffo d'albero fitto
+    ciuffoCella(1,0,tel?1150:5600,H*(tel?.058:.032),H*(tel?.025:.0145),tel?7:16,PAL,false);      // 1: ciuffo d'albero aperto, coi vuoti
+    ciuffoCella(1,1,tel?1650:7000,H*(tel?.04:.025),H*(tel?.019:.0125),0,[['#2a371a','#323f1e','#3b4a22'],['#475629','#566530','#63703a'],['#7a7d44','#8a8a4c','#6f7a3c']],true);      // 3: rovo, foglie piccole e secche
+    ritaglia(0,1,function(){ var x0=0, y0=H, k, n=tel?1700:7200, t, px, py, a, cl, P=['#29321f','#313c25','#39452b','#434f32','#4e5a39'];      // 2: edera, foglie larghe a scandole che puntano in giù
       function lim(u){ return .6+.14*Math.sin(u*17+1)+.09*Math.sin(u*41+2)+.06*Math.sin(u*97); }
       for(k=0;k<n;k++){ px=r()*H; py=y0+r()*H; t=(py-y0)/H; var uu=px/H, mL=.05+.09*(.5+.5*Math.sin(t*19+1.3))+.05*Math.sin(t*53+.4), mR=.05+.09*(.5+.5*Math.sin(t*23+4.1))+.05*Math.sin(t*61+2.2); if(uu<mL||uu>1-mR) continue; if(uu<mL+.1 && r()>(uu-mL)/.1) continue; if(uu>1-mR-.1 && r()>(1-mR-uu)/.1) continue; if(t>lim(px/H)+.04*(r()-.5)) continue;
-        if(t<.35 && r()<.0) continue; a=1.5708+(r()-.5)*1.3; cl=P[Math.min(4,Math.floor(r()*r()*5*(t<.3?.8:1.1)))]; if(k>n*.7) cl=P[3+((r()*2)|0)]; foglia(px,py,H*.034*(.8+.4*r()),H*.027*(.8+.4*r()),a,cl); }
+        if(t<.35 && r()<.0) continue; a=1.5708+(r()-.5)*1.3; cl=P[Math.min(4,Math.floor(r()*r()*5*(t<.3?.8:1.1)))]; if(k>n*.7) cl=P[3+((r()*2)|0)]; foglia(px,py,H*(tel?.034:.023)*(.8+.4*r()),H*(tel?.027:.0185)*(.8+.4*r()),a,cl); }
       for(k=0;k<60;k++){ px=H*(.12+.76*r()); py=y0+r()*H*.3; foglia(px,py,H*.05,H*.038,1.5708+(r()-.5),P[0]); } });      // il piede di sopra tutto coperto
-    gc.fillStyle='#ffffff'; gc.fillRect(0,0,6,6); gm.fillStyle='#fff'; gm.fillRect(0,0,6,6);      // un tassello opaco: i tronchi
+    gc.fillStyle='#ffffff'; gc.fillRect(0,0,6*S/512,6*S/512); gm.fillStyle='#fff'; gm.fillRect(0,0,6*S/512,6*S/512);      // un tassello opaco: i tronchi
     var dc=gc.getImageData(0,0,S,S).data, dm=gm.getImageData(0,0,S,S).data, px8=new Uint8Array(S*S*4);
     for(i=0;i<S*S;i++){ px8[i*4]=dc[i*4]; px8[i*4+1]=dc[i*4+1]; px8[i*4+2]=dc[i*4+2]; px8[i*4+3]=dm[i*4]; }
     var tx=new THREE.DataTexture(px8,S,S,THREE.RGBAFormat); tx.encoding=THREE.sRGBEncoding; tx.generateMipmaps=true; tx.minFilter=THREE.LinearMipmapLinearFilter; tx.magFilter=THREE.LinearFilter; tx.anisotropy=Math.min(4,RM.renderer.capabilities.getMaxAnisotropy()); tx.needsUpdate=true;
@@ -10230,13 +10418,18 @@ function statoUno(o,anno){
     mat.onBeforeCompile=function(sh){
       /* i ciuffi guardano sempre la camera (lfC il centro, lfA lo scarto dell'angolo nel piano dello schermo; zero per tronchi ed edera): viste di taglio le carte erano bastoncini neri.
          La luce viene dalla forma della chioma, un poco gonfiata ciuffo per ciuffo; l'ombra si legge appena fuori dalla chioma, che così non si annerisce da sola. */
-      sh.vertexShader='attribute vec3 lfC; attribute vec2 lfA;\n'+sh.vertexShader
-        .replace('#include <begin_vertex>','vec3 transformed=lfC; float lfS=length(instanceMatrix[1].xyz), lfK=step(0.0001,dot(lfA,lfA));')
+      sh.vertexShader='attribute vec3 lfC; attribute vec2 lfA; varying vec4 vLeg;\n'+sh.vertexShader
+        .replace('#include <begin_vertex>','vec3 transformed=lfC; float lfS=length(instanceMatrix[1].xyz), lfK=step(0.0001,dot(lfA,lfA)); vLeg=vec4(lfC*lfS*10.0,(uv.x<0.0065&&uv.y<0.0065)?1.0:0.0);')
         .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\n float lfL=length(lfA)+0.00001; transformedNormal=normalize(normalize(transformedNormal)+vec3(lfA/lfL*0.42,0.12)*step(0.01,lfL));')
         .replace('#include <project_vertex>','#include <project_vertex>\n float lfG=length(lfA)*lfS*projectionMatrix[1][1]/max(0.01,-mvPosition.z), lfQ=lfK>0.5?mix(0.3,1.0,smoothstep(0.004,0.016,lfG)):1.0; mvPosition.xy+=lfA*lfS/sqrt(lfQ); gl_Position=projectionMatrix*mvPosition; if(fract(dot(lfC,vec3(127.1,311.7,74.7)))>lfQ) gl_Position=vec4(2.0,2.0,2.0,1.0);')      // 22 dicembre 2026: da lontano (ciuffi sotto una dozzina di punti) ne resta fino a un terzo, più larghi: stessa massa, meno triangoli da colorare
         .replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP\n worldPosition.xyz+=inverseTransformDirection(transformedNormal,viewMatrix)*lfS*0.2*lfK;\n #endif\n #include <shadowmap_vertex>');
-      sh.fragmentShader=sh.fragmentShader.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = 1.0;').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n reflectedLight.directSpecular=vec3(0.0);'); };      // 22 dicembre 2026: niente riflesso del sole sulle foglie: in controluce il riflesso radente saliva al massimo e i ciuffi rivolti altrove diventavano bianchi
-    function uvc(c){ var q=(c===0?8:2)/S, cx=c%2, cy=(c>>1); return [cx*.5+q,cy*.5+q,cx*.5+.5-q,cy*.5+.5-q]; }      // il rettangolo dell'atlante, con un margine contro le sbavature
+      sh.fragmentShader=['varying vec4 vLeg;','float lgH(vec3 p){ p=fract(p*vec3(0.1031,0.1030,0.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }',
+        'float lgN(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(lgH(i),lgH(i+vec3(1,0,0)),f.x),mix(lgH(i+vec3(0,1,0)),lgH(i+vec3(1,1,0)),f.x),f.y),mix(mix(lgH(i+vec3(0,0,1)),lgH(i+vec3(1,0,1)),f.x),mix(lgH(i+vec3(0,1,1)),lgH(i+vec3(1,1,1)),f.x),f.y),f.z); }',''].join('\n')+sh.fragmentShader
+        /* la corteccia (vLeg.w: tronchi e rami, in metri): solchi lunghi, scaglie, un'ombra ai piedi; più grigia del legno vivo */
+        .replace('#include <color_fragment>',['#include <color_fragment>','if(vLeg.w>0.5){ vec3 lp=vLeg.xyz; float s1=lgN(lp*vec3(13.0,1.7,13.0)), s2=lgN(lp*vec3(34.0,6.0,34.0)+7.0), s3=lgN(lp*vec3(1.6,0.5,1.6)); float so=smoothstep(0.12,0.80,s1*0.6+s2*0.4);',
+          '  float lm=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11)); diffuseColor.rgb=mix(vec3(lm)*vec3(1.10,1.0,0.86),diffuseColor.rgb,0.35)*(0.72+0.62*so)*(0.85+0.4*s3)*(0.6+0.4*smoothstep(0.0,0.5,lp.y)); }'].join('\n'))
+        .replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = 1.0;').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n reflectedLight.directSpecular=vec3(0.0); if(vLeg.w<0.5){ float lgD=dot(reflectedLight.directDiffuse,vec3(0.3,0.59,0.11)); reflectedLight.directDiffuse=mix(vec3(lgD)*vec3(1.02,1.0,0.80),reflectedLight.directDiffuse,0.62)*0.66; reflectedLight.indirectDiffuse*=1.45; }'); };      // 22 dicembre 2026: niente riflesso del sole sulle foglie: in controluce il riflesso radente saliva al massimo e i ciuffi rivolti altrove diventavano bianchi
+    function uvc(c){ var q=(c===0?8:2)/512, cx=c%2, cy=(c>>1); return [cx*.5+q,cy*.5+q,cx*.5+.5-q,cy*.5+.5-q]; }      // il rettangolo dell'atlante, con un margine contro le sbavature
     function nuovo(){ return {P:[],N:[],C:[],U:[],K:[],A:[]}; }
     function norm(v){ var l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
     function cross(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }

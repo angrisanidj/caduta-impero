@@ -66,7 +66,7 @@ var mura=(function(){
      with two (one to every other bay), the third with only one» (p. 68). Qui un tipo solo: sette arcate verso la città e sette feritoie verso fuori per tratto. Disegnata per un
      tratto di 30 m e una galleria alta 9,4 m (HR-HA), poi scalata; vani scuri sulle due facce, come le finestre delle case. Luce e altezza delle arcate sono schema. */
   var gH=HR-HA;
-  function geoGalleria(nb){ var GA=new RM.Costruttore(), k; for(k=0;k<nb;k++){ var gx=-1.5+(k+.5)*3/nb; GA.vano(gx,.06,SP/2+.008,1,0,.27*7/nb,.62); GA.vano(gx,.3,-SP/2-.008,-1,0,.035,.22,true); } return GA.geometria(); }      // nb arcate per tratto
+  function geoGalleria(nb){ var GA=new RM.Costruttore(), k; GA.infisso='no'; for(k=0;k<nb;k++){ var gx=-1.5+(k+.5)*3/nb; GA.vano(gx,.06,SP/2+.008,1,0,.27*7/nb,.62); GA.vano(gx,.3,-SP/2-.008,-1,0,.035,.22,true); } return GA.geometria(); }      // nb arcate per tratto
   RM.QUALITA.galleria=[0,0,1,1,0];      // bassa, media, alta, massima, telefono: 1 sette arcate, 0 tre (stesse luci in tutto, meno triangoli); a «media» tre, perché nell'800 i triangoli restino entro l'1,5% in più
   var detGal=RM.QUALITA.galleria[RM.q]?1:0;
   /* Il rattoppo di Belisario (547): «Gathering stones which lay close by, he threw them one on top of the other, regardless of order, without putting anything at all between the stones,
@@ -706,7 +706,7 @@ var acque=(function(){
     if(su<sotto+.05) return;
     dove.dentro(mx,y0,mz,sopraArco?a[5]:Math.atan2(-(b[1]-a[1]),b[0]-a[0]),function(B){
       if(forma==='claudio'){ RM.muroForato(B,L,sotto,.95,[[-.5675,.635,1.7],[.5675,.635,1.7]],P.travertino,0);
-        [-1,1].forEach(function(k){ [0,-(L/2-.3),L/2-.3].forEach(function(x){ B.aperture(x-k*.12,k*.48,x+k*.12,k*.48,1,1.05,.42,.18); }); });      // le aperture con le semicolonne, sopra l'archetto e nei piloni dei lati
+        B.infisso='no'; [-1,1].forEach(function(k){ [0,-(L/2-.3),L/2-.3].forEach(function(x){ B.aperture(x-k*.12,k*.48,x+k*.12,k*.48,1,1.05,.42,.18); }); }); B.infisso=null;      // le aperture con le semicolonne, sopra l'archetto e nei piloni dei lati
         [.6,1.2].forEach(function(y){ B.scatola(L+.1,.05,1.0,0,sotto+y,0,P.travertino); });      // le fasce che dividono l'attico in tre
       }
       else if(forma==='augusto') RM.muroForato(B,L,sotto,.95,[[0,.55,1.0]],P.travertino,0);

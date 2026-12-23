@@ -530,8 +530,10 @@ var PELLE=[0xc2a088,0xa98570,0xd2b49e,0x946f5c].map(RM.col), CAPELLI=[0x2c2018,0
 function Parti(){ this.p=[]; this.n=[]; this.c=[]; this.o=[]; this.f=[]; this.s=[]; }
 Parti.prototype.metti=function(g,colore,osc,fisso,fc){ var q=g.index?g.toNonIndexed():g, P=q.attributes.position.array, N=q.attributes.normal.array, S=q.attributes.ombra?q.attributes.ombra.array:null, i, cc;      // fc(x,y,z): un colore diverso in quel punto (in metri), o null
   for(i=0;i<P.length;i+=3){ cc=(fc&&fc(P[i],P[i+1],P[i+2]))||colore; this.p.push(P[i]*.1,P[i+1]*.1,P[i+2]*.1); this.n.push(N[i],N[i+1],N[i+2]); this.c.push(cc.r,cc.g,cc.b); this.o.push(osc||0);
-    this.f.push(typeof fisso==='function'?(fisso(P[i],P[i+1],P[i+2])?1:0):(fisso?1:0)); this.s.push(S?S[i/3]:1); }      // fisso può essere una funzione del punto
+    this.f.push(typeof fisso==='function'?(fisso(P[i],P[i+1],P[i+2])?1:0):(fisso?fatto(cc,colore):0)); this.s.push(S?S[i/3]:1); }      // fisso può essere una funzione del punto
   return this; };
+/* 23 dicembre 2026: di che cosa è fatta una parte fissa, scritto nel numero stesso: 1 stoffa, 2 pelle, 3 capelli e barba, 4 cuoio, legno, ferro; lo legge lo shader (VOLTI, in matFigure). Chi guarda solo se è fissa non si accorge di nulla */
+function fatto(cc,c){ return CAPELLI.indexOf(c)>=0?3:PELLE.indexOf(c)>=0?(cc!==c&&cc.r+cc.g+cc.b<.75*(c.r+c.g+c.b)?3:2):(c===SANDALO||c===LEGNO||c===FERRO||c===CUOIO||c===CRINE)?4:1; }
 var SU=new THREE.Vector3(0,1,0);
 function tratto(a,b,r0,r1,lati){ var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]), L=d.length(), g=new THREE.CylinderGeometry(r1,r0,L,lati,1,true);      // un tronco di cono fra due punti, in metri
   g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(SU,d.normalize()))); g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2); return g; }
@@ -717,10 +719,43 @@ RM.figura={
   cavaliere:function(B,x,z,y,ry,colC,colU){ var k=contaF++;
     B.dentro(x,y,z,ry||0,function(B){ if(RM.cavalloStatua) RM.cavalloStatua(B,0,0,0,0,1,colC); B.dentro(0,.068,-.01,0,function(B){ B.geo(figuraTinta(4,k,colU),colU||BIANCO); }); }); return B; } };
 var uPasso={value:0};
+/* I volti e le stoffe da vicino (23 dicembre 2026; nelle vedute da terra le figure sembravano manichini di legno). Tutto nello shader, senza geometria: occhi, sopracciglia, labbra e guance; pelle e capelli di
+   tono diverso da persona a persona; pieghe della veste che si aprono verso l'orlo, trama, ombra sotto le braccia e sotto l'orlo, polvere in basso. Vale solo dove un pixel copre meno di circa 2 cm, e
+   solo sul PC. Disegno nostro (SCHEMA): nessun colore nuovo delle vesti, nessun ornamento. ?volti=no lo spegne. */
+var VOLTI=!/[?&]volti=no/.test(location.search)&&!RM.telDef&&!RM.piccolo;
+var VOLTI_T=['{ float fgW=max(length(dFdx(vFg)),length(dFdy(vFg))); float fgV=1.0-smoothstep(0.007,0.024,fgW); vec3 fgC=diffuseColor.rgb; float fgK=vFk.x, fgO=abs(vFk.y);',
+  '  if(fgK>1.5 && fgK<2.5) fgC*=mix(0.80,1.10,fract(vFk.z*7.13));',      // la carnagione, da persona a persona
+  '  if(fgK>2.5 && fgK<3.5) fgC*=mix(vec3(0.75),vec3(1.75,1.55,1.35),pow(fract(vFk.z*3.77),3.0));',
+  '  vec3 fgB=fgC;',
+  '  if(fgV>0.0){ vec3 q=vFg; float an=atan(q.x,q.z);',
+  '    if(fgK>1.5 && fgK<2.5){',
+  '      fgC*=1.0+0.14*(fgN(q.xy*vec2(55.0,55.0)+q.z*40.0)-0.5);',
+  '      if(fgO<0.5 && q.y>1.49 && q.z>0.012){ float ax=abs(q.x); float sf=max(fgW,0.0012);',      // il volto
+  '        fgC=mix(fgC,fgC*vec3(1.13,0.90,0.86),0.55*exp(-(pow((ax-0.036)/0.017,2.0)+pow((q.y-1.572)/0.016,2.0))));',      // le guance
+  '        fgC*=1.0-0.34*exp(-(pow((ax-0.028)/0.017,2.0)+pow((q.y-1.615)/0.009,2.0)));',      // l orbita
+  '        float ey=length(vec2((ax-0.028)/0.0125,(q.y-1.610)/0.0052)); float es=sf/0.0052; float eo=1.0-smoothstep(1.0-0.5*es,1.0+0.5*es,ey); fgC=mix(fgC,vec3(0.50,0.46,0.40),eo*0.85);',
+  '        float ir=length(vec2(ax-0.0275,q.y-1.6105)); fgC=mix(fgC,vec3(0.045,0.028,0.018),eo*(1.0-smoothstep(0.0046-0.5*sf,0.0046+0.5*sf,ir)));',
+  '        float pa=abs(q.y-1.6155+pow((ax-0.028)/0.0135,2.0)*0.0035); fgC*=1.0-0.62*(1.0-smoothstep(0.0009,0.0009+sf,pa))*step(ax,0.043)*step(0.013,ax);',      // la palpebra
+  '        float so=abs(q.y-1.6300+pow((ax-0.026)/0.018,2.0)*0.0045); fgC=mix(fgC,fgC*vec3(0.30,0.26,0.24),0.8*(1.0-smoothstep(0.0020,0.0020+sf,so))*smoothstep(0.008,0.013,ax)*(1.0-smoothstep(0.040,0.047,ax)));',      // il sopracciglio
+  '        float bo=length(vec2(q.x/0.0225,(q.y-1.5365)/0.0062)); fgC=mix(fgC,fgC*vec3(0.92,0.62,0.56),0.75*(1.0-smoothstep(0.7,1.15,bo)));',      // le labbra
+  '        fgC*=1.0-0.55*(1.0-smoothstep(0.0006,0.0006+sf,abs(q.y-1.5368-0.35*q.x*q.x/0.022)))*(1.0-smoothstep(0.018,0.023,ax));',
+  '        fgC*=1.0-0.30*exp(-(pow(q.x/0.012,2.0)+pow((q.y-1.5795)/0.0045,2.0))); }',      // sotto il naso
+  '    } else if(fgK>2.5 && fgK<3.5){ fgC*=0.72+0.62*fgN(vec2(an*26.0+4.0*fgN(q.xy*14.0),q.y*22.0)); }',      // le ciocche
+  '    else if(fgK<1.5){',
+  '      float w=clamp((1.36-q.y)/1.1,0.0,1.0), f1, f2;',
+  '      if(fgO<0.5){ float u=an*5.0+1.7*fgN(vec2(an*1.4+vFk.z,q.y*2.1))+vFk.z; f1=abs(sin(u)); f2=abs(sin(u*2.3+2.0*fgN(vec2(q.y*3.0,an*2.0)))); }',      // le pieghe che cadono
+  '      else { float u=q.y*21.0+3.0*fgN(vec2(an*3.0,q.y*6.0+vFk.z)); f1=abs(sin(u)); f2=abs(sin(u*1.9+q.x*30.0)); w=0.35; }',      // le grinze della manica
+  '      float pg=mix(1.0,0.66+0.44*smoothstep(0.02,0.62,f1),0.30+0.70*w)*mix(1.0,0.84+0.20*smoothstep(0.0,0.5,f2),0.35+0.65*w); fgC*=pg;',
+  '      fgC*=1.0+0.10*(fgN(vec2(an*60.0,q.y*300.0))-0.5)*(1.0-smoothstep(0.002,0.006,fgW));',      // la trama
+  '      if(fgO<0.5) fgC*=1.0-0.30*smoothstep(0.125,0.185,abs(q.x))*smoothstep(0.80,0.95,q.y)*(1.0-smoothstep(1.22,1.36,q.y));',      // l ombra del braccio sul fianco
+  '      fgC=mix(fgC,fgC*vec3(0.74,0.66,0.55),0.6*(1.0-smoothstep(0.02,0.30,q.y))*(0.5+0.5*fgN(q.xz*18.0+q.y*9.0))); }',      // la polvere della strada
+  '    else fgC*=0.82+0.34*fgN(vec2(an*20.0,q.y*46.0));',
+  '    fgC*=1.0-0.28*(1.0-smoothstep(0.0,0.10,abs(q.y-1.475)))*step(1.5,fgK)*(1.0-step(2.5,fgK))*(1.0-step(0.5,fgO))*step(q.y,1.50); }',      // il collo sotto il mento
+  '  diffuseColor.rgb=mix(fgB,fgC,fgV); }'].join(String.fromCharCode(10));
 function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), A=String.fromCharCode(10);
   m.onBeforeCompile=function(sh){ sh.uniforms.uPasso=uPasso;
-    sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute float oscilla; attribute float fisso; attribute float fase; attribute float moto; attribute vec3 posa; uniform float uPasso;'].join(A))
-      .replace('#include <color_vertex>',['#include <color_vertex>','vColor.xyz=mix(vColor.xyz,color.xyz,fisso);'].join(A))
+    sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute float oscilla; attribute float fisso; attribute float fase; attribute float moto; attribute vec3 posa; uniform float uPasso;',VOLTI?'varying vec3 vFg; varying vec3 vFk;':''].join(A))
+      .replace('#include <color_vertex>',['#include <color_vertex>','vColor.xyz=mix(vColor.xyz,color.xyz,min(fisso,1.0));',VOLTI?'vFg=position*10.0; vFk=vec3(fisso,oscilla,fract(fase*0.159155));':''].join(A))
       .replace('#include <begin_vertex>',['#include <begin_vertex>',
         'float fP=uPasso*5.6+fase; float ao=abs(oscilla); float sg=sign(oscilla);',
         'float alz=step(2.5,abs(posa.y)); float due=(abs(posa.y-2.0)<0.1 || posa.y>3.5)?1.0:0.0; float lt=posa.y-2.0*sign(posa.y)*alz;',      // 4 dicembre 2026: ±3 un braccio alzato alla spalla, 4 tutti e due (posaVertice, più sopra)
@@ -734,7 +769,9 @@ function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), 
         'float vw=(ao<0.5)?(1.0-smoothstep(0.0,0.093,transformed.y)):0.0; float va=atan(transformed.x,transformed.z+0.00001);',      // 22 dicembre 2026: l'orlo della veste ondeggia (le pieghe si spostano in giro, l'orlo va avanti e indietro col passo) e il busto si piega un poco secondo l'andatura; nessun programma nuovo. Con moto=0 non si muove nulla. La media (6 lati) ha un lobo ogni due vertici: lì è un respiro d'insieme
         'transformed.xz*=1.0+vw*vw*moto*0.07*sin(va*3.0-fP*0.5); transformed.z+=vw*vw*0.0012*moto*sin(fP+1.2);',
         'transformed.z+=0.017*(moto-0.8)*smoothstep(0.05,0.14,transformed.y)*step(0.5,moto);']).join(A));
-  }; return m; }
+    if(VOLTI) sh.fragmentShader=sh.fragmentShader.replace('#include <common>',['#include <common>','varying vec3 vFg; varying vec3 vFk;','float fgH(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
+      'float fgN(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(fgH(i),fgH(i+vec2(1.0,0.0)),f.x),mix(fgH(i+vec2(0.0,1.0)),fgH(i+vec2(1.0,1.0)),f.x),f.y); }'].join(A)).replace('#include <color_fragment>','#include <color_fragment>'+A+VOLTI_T);
+  }; if(VOLTI) m.extensions={derivatives:true}; return m; }
 /* I passanti per epoca (25 novembre 2026, sera): una maglia a istanze per ogni veste dell'epoca (EPOCHE, più sopra), fatte la prima volta che servono; cambiando epoca
    si spengono quelle dell'altra. Il colore della tunica (colT) e quello del punto lontano (col: il mantello o il velo, se ci sono) vengono dalle tinte della veste. */
 var figure=[], ombraFig, MAXF=Math.max.apply(null,RM.QUALITA.figure), EP=-1, SET=[], TAB=[], colT=new Float32Array(NP*3);

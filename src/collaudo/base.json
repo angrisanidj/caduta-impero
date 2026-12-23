@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-22T22:40:15.065Z",
- "commit": "8bccbd3",
- "costruzione_ms": 43179,
+ "quando": "2026-12-23T04:31:36.313Z",
+ "commit": "de2023b",
+ "costruzione_ms": 47184,
  "anni": {
   "235": {
    "anno": 235,
@@ -858,7 +858,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -1331,7 +1331,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -3410,7 +3410,7 @@
        "x": -95,
        "z": -30,
        "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
+       "quanto": 200,
        "dove": "Fori",
        "monumenti": [
         "concordia",
@@ -3426,6 +3426,17 @@
        "monumenti": [
         "mercatitraiano",
         "forotraiano"
+       ]
+      },
+      {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -3448,17 +3459,6 @@
        "monumenti": [
         "forocesare",
         "curiaantica"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -3517,25 +3517,25 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Caracalla (119 m)"
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": 1560.5,
@@ -3552,8 +3552,8 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
@@ -4401,7 +4401,7 @@
        "z": 1194.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (200 m)"
+       "dove": "Terme di Caracalla (201 m)"
       },
       {
        "punti": 1,
@@ -5081,7 +5081,7 @@
        "z": -994.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (379 m)"
+       "dove": "Terme di Diocleziano (378 m)"
       },
       {
        "punti": 2,
@@ -5345,7 +5345,7 @@
        "z": -1245.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (246 m)"
+       "dove": "Terme di Diocleziano (245 m)"
       },
       {
        "punti": 1,
@@ -5353,7 +5353,7 @@
        "z": -1391.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (161 m)"
+       "dove": "Terme di Diocleziano (160 m)"
       },
       {
        "punti": 1,
@@ -5361,7 +5361,7 @@
        "z": -1422.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (164 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -5569,7 +5569,7 @@
        "z": -1227.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (265 m)"
+       "dove": "Terme di Diocleziano (264 m)"
       },
       {
        "punti": 1,
@@ -5929,7 +5929,7 @@
        "z": -1368.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (164 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -6145,7 +6145,7 @@
        "z": -1406.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (163 m)"
+       "dove": "Terme di Diocleziano (162 m)"
       },
       {
        "punti": 1,
@@ -7018,7 +7018,7 @@
       "casa": 2,
       "acqua": 0
      },
-     "figure": 48886
+     "figure": 48876
     },
     "dati.monumenti": {
      "n": 1,
@@ -7037,16 +7037,16 @@
     }
    },
    "tempi": {
-    "prepara": 1264,
-    "strade": 619,
-    "piani": 191,
-    "acquedotti": 9,
-    "appoggio": 33,
-    "scale": 70,
-    "ingressi": 73,
-    "ingombri": 847,
-    "facce": 289,
-    "gente": 318
+    "prepara": 1493,
+    "strade": 593,
+    "piani": 219,
+    "acquedotti": 8,
+    "appoggio": 38,
+    "scale": 77,
+    "ingressi": 58,
+    "ingombri": 694,
+    "facce": 223,
+    "gente": 280
    },
    "dati": {
     "tappe": 59,
@@ -7060,14 +7060,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 227,
-    "triangoli": 2395617,
+    "disegni": 223,
+    "triangoli": 2396645,
     "programmi": 93,
-    "programmiUsati": 27,
+    "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4253
+   "ms": 4196
   },
   "300": {
    "anno": 300,
@@ -7924,7 +7924,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -8397,7 +8397,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -10467,7 +10467,7 @@
        "x": -95,
        "z": -30,
        "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
+       "quanto": 200,
        "dove": "Fori",
        "monumenti": [
         "concordia",
@@ -10497,6 +10497,17 @@
        ]
       },
       {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
+       ]
+      },
+      {
        "x": -20,
        "z": -225,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -10505,17 +10516,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -10570,7 +10570,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 19,
+     "n": 20,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -10589,25 +10589,25 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Caracalla (119 m)"
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": 1560.5,
@@ -10624,11 +10624,18 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -10710,7 +10717,7 @@
      ]
     },
     "gente": {
-     "n": 90,
+     "n": 89,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -11402,7 +11409,7 @@
        "z": 1194.2,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Caracalla (200 m)"
+       "dove": "Terme di Caracalla (201 m)"
       },
       {
        "punti": 1,
@@ -12018,7 +12025,7 @@
        "z": -994.7,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (379 m)"
+       "dove": "Terme di Diocleziano (378 m)"
       },
       {
        "punti": 1,
@@ -12234,7 +12241,7 @@
        "z": -1245.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (246 m)"
+       "dove": "Terme di Diocleziano (245 m)"
       },
       {
        "punti": 1,
@@ -12242,7 +12249,7 @@
        "z": -1391.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (161 m)"
+       "dove": "Terme di Diocleziano (160 m)"
       },
       {
        "punti": 1,
@@ -12250,7 +12257,7 @@
        "z": -1422.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (164 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -12370,7 +12377,7 @@
        "z": -1227.8,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (265 m)"
+       "dove": "Terme di Diocleziano (264 m)"
       },
       {
        "punti": 1,
@@ -12682,7 +12689,7 @@
        "z": -1368.9,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (164 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -12930,7 +12937,7 @@
        "z": -1420,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Terme di Diocleziano (164 m)"
+       "dove": "Terme di Diocleziano (163 m)"
       },
       {
        "punti": 1,
@@ -13162,7 +13169,7 @@
        "z": 306.3,
        "che": "fuori",
        "quanto": 1,
-       "dove": "Mulini sul Tevere (226 m)"
+       "dove": "Mulini sul Tevere (225 m)"
       },
       {
        "punti": 1,
@@ -14078,12 +14085,12 @@
       }
      ],
      "perMille": {
-      "fuori": 88,
+      "fuori": 87,
       "sotto": 0,
       "casa": 2,
       "acqua": 0
      },
-     "figure": 41544
+     "figure": 41574
     },
     "dati.monumenti": {
      "n": 1,
@@ -14102,16 +14109,16 @@
     }
    },
    "tempi": {
-    "prepara": 1339,
-    "strade": 553,
-    "piani": 191,
-    "acquedotti": 8,
-    "appoggio": 32,
-    "scale": 73,
-    "ingressi": 57,
-    "ingombri": 1038,
-    "facce": 223,
-    "gente": 317
+    "prepara": 1406,
+    "strade": 695,
+    "piani": 185,
+    "acquedotti": 7,
+    "appoggio": 31,
+    "scale": 60,
+    "ingressi": 48,
+    "ingombri": 711,
+    "facce": 224,
+    "gente": 265
    },
    "dati": {
     "tappe": 59,
@@ -14125,14 +14132,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 251,
-    "triangoli": 2681618,
+    "disegni": 246,
+    "triangoli": 2682882,
     "programmi": 93,
-    "programmiUsati": 32,
+    "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4354
+   "ms": 4094
   },
   "410": {
    "anno": 410,
@@ -15008,7 +15015,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -15481,7 +15488,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -17637,7 +17644,7 @@
        "x": -95,
        "z": -30,
        "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
+       "quanto": 200,
        "dove": "Fori",
        "monumenti": [
         "concordia",
@@ -17678,6 +17685,17 @@
        ]
       },
       {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
+       ]
+      },
+      {
        "x": -20,
        "z": -225,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -17686,17 +17704,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -17762,7 +17769,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 20,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -17788,25 +17795,25 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Caracalla (119 m)"
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": -147.4,
@@ -17816,11 +17823,160 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": -1540.6,
+       "z": -1186.1,
+       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
+      },
+      {
+       "x": -1528.5,
+       "z": 1164,
+       "che": "Horti di Cesare (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Horti di Cesare"
+      },
+      {
+       "x": 221.1,
+       "z": 479.1,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": -404.5,
+       "z": 389.7,
+       "che": "Sbocco della Cloaca Massima / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Sbocco della Cloaca Massima"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1646.5,
+       "z": -223.7,
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": 1304,
+       "z": -1140.5,
+       "che": "Porta Viminale / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Porta Viminale"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 17.5,
+       "z": -26.6,
+       "che": "Basilica Emilia (dentro di sé): 116 punti",
+       "quanto": 116,
+       "dove": "Fori"
+      },
+      {
+       "x": 757.2,
+       "z": -1572.6,
+       "che": "Horti Sallustiani (dentro di sé): 10 punti",
+       "quanto": 10,
+       "dove": "Horti Sallustiani"
+      },
+      {
+       "x": 498,
+       "z": 304.3,
+       "che": "Colosseo (dentro di sé): 7 punti",
+       "quanto": 7,
+       "dove": "Colosseo"
+      },
+      {
+       "x": -96.5,
+       "z": -41.4,
+       "che": "Tempio della Concordia (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
+      },
+      {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
+       "x": 612.2,
+       "z": 1477.4,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -18293,16 +18449,16 @@
     }
    },
    "tempi": {
-    "prepara": 1542,
-    "strade": 561,
-    "piani": 210,
+    "prepara": 1829,
+    "strade": 578,
+    "piani": 197,
     "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 91,
-    "ingressi": 73,
-    "ingombri": 835,
-    "facce": 225,
-    "gente": 525
+    "appoggio": 30,
+    "scale": 106,
+    "ingressi": 57,
+    "ingombri": 838,
+    "facce": 242,
+    "gente": 311
    },
    "dati": {
     "tappe": 59,
@@ -18316,14 +18472,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 289,
-    "triangoli": 2894630,
+    "disegni": 283,
+    "triangoli": 2895479,
     "programmi": 93,
-    "programmiUsati": 36,
+    "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4797
+   "ms": 4743
   },
   "550": {
    "anno": 550,
@@ -19183,7 +19339,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -19656,7 +19812,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -21840,7 +21996,7 @@
        "x": -95,
        "z": -30,
        "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
+       "quanto": 200,
        "dove": "Fori",
        "monumenti": [
         "concordia",
@@ -21892,6 +22048,17 @@
        ]
       },
       {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
+       ]
+      },
+      {
        "x": -20,
        "z": -225,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -21900,17 +22067,6 @@
        "monumenti": [
         "forocesare",
         "forotraiano"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -21976,7 +22132,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 20,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -21995,25 +22151,25 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Caracalla (119 m)"
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": -147.4,
@@ -22023,11 +22179,160 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": -1540.6,
+       "z": -1186.1,
+       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
+      },
+      {
+       "x": -1528.5,
+       "z": 1164,
+       "che": "Horti di Cesare (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Horti di Cesare"
+      },
+      {
+       "x": 221.1,
+       "z": 479.1,
+       "che": "Domus Augustana e stadio palatino (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Domus Augustana e stadio palatino"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
+      },
+      {
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": -404.5,
+       "z": 389.7,
+       "che": "Sbocco della Cloaca Massima / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Sbocco della Cloaca Massima"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1646.5,
+       "z": -223.7,
+       "che": "hortilamianiriquadri, senza nome a (1710, -280), Horti Lamiani (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti Lamiani (38 m)"
+      },
+      {
+       "x": 1002.7,
+       "z": 932.9,
+       "che": "Castra Peregrina / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Castra Peregrina"
+      },
+      {
+       "x": 1304,
+       "z": -1140.5,
+       "che": "Porta Viminale / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Porta Viminale"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": 757.2,
+       "z": -1572.6,
+       "che": "Horti Sallustiani (dentro di sé): 10 punti",
+       "quanto": 10,
+       "dove": "Horti Sallustiani"
+      },
+      {
+       "x": 498,
+       "z": 304.3,
+       "che": "Colosseo (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Colosseo"
+      },
+      {
+       "x": -96.5,
+       "z": -41.4,
+       "che": "Tempio della Concordia (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
+      },
+      {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
+       "x": 612.2,
+       "z": 1477.4,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -22675,16 +22980,16 @@
     }
    },
    "tempi": {
-    "prepara": 1332,
-    "strade": 830,
-    "piani": 414,
-    "acquedotti": 13,
-    "appoggio": 49,
-    "scale": 140,
-    "ingressi": 91,
-    "ingombri": 858,
-    "facce": 242,
-    "gente": 16
+    "prepara": 1354,
+    "strade": 544,
+    "piani": 176,
+    "acquedotti": 4,
+    "appoggio": 23,
+    "scale": 65,
+    "ingressi": 54,
+    "ingombri": 772,
+    "facce": 235,
+    "gente": 15
    },
    "dati": {
     "tappe": 59,
@@ -22698,14 +23003,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 266,
-    "triangoli": 3517731,
+    "disegni": 262,
+    "triangoli": 3526868,
     "programmi": 93,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4745
+   "ms": 3916
   },
   "800": {
    "anno": 800,
@@ -23565,7 +23870,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -24038,7 +24343,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -24098,7 +24403,7 @@
      ]
     },
     "piani.suoloSopra": {
-     "n": 4,
+     "n": 5,
      "soglia": "monumenti presenti con punti (griglia di 5 m) dove il suolo disegnato sta più di 2 cm sopra la superficie più alta del monumento; quanto = cm al punto peggiore",
      "tolleranza": 0,
      "casi": [
@@ -24141,6 +24446,16 @@
        "monumento": "castraperegrina",
        "punti": 1,
        "su": 21
+      },
+      {
+       "x": -520,
+       "z": 120.4,
+       "che": "Teatro di Marcello: 2 punti su 317",
+       "quanto": 10,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
+       "punti": 2,
+       "su": 317
       }
      ]
     },
@@ -25904,6 +26219,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -523.6,
+       "z": 38.3,
+       "che": "Teatro di Marcello: sepolto di 205 cm",
+       "quanto": 105,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
+       "tipo": "sepolto"
+      },
+      {
        "x": -175.4,
        "z": -306.3,
        "che": "Sepolcro di Bibulo: sepolto di 203 cm",
@@ -25964,15 +26288,6 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -463,
-       "z": 51.6,
-       "che": "Teatro di Marcello: sepolto di 167 cm",
-       "quanto": 67,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -26300,7 +26615,7 @@
        "x": -95,
        "z": -30,
        "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
+       "quanto": 200,
        "dove": "Fori",
        "monumenti": [
         "concordia",
@@ -26352,6 +26667,17 @@
        ]
       },
       {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
+       ]
+      },
+      {
        "x": -20,
        "z": -225,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -26371,17 +26697,6 @@
        "monumenti": [
         "pietro",
         "campanilepietro"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -26469,7 +26784,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 19,
+     "n": 20,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -26488,11 +26803,18 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": -1005.8,
@@ -26502,11 +26824,11 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -147.4,
@@ -26516,11 +26838,18 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -26549,13 +26878,6 @@
        "che": "Domus Tiberiana (dentro di sé): 1 punti",
        "quanto": 1,
        "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
-      },
-      {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 1 punti",
-       "quanto": 1,
-       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": 254.9,
@@ -27329,16 +27651,16 @@
     }
    },
    "tempi": {
-    "prepara": 2325,
-    "strade": 826,
-    "piani": 183,
-    "acquedotti": 7,
-    "appoggio": 25,
-    "scale": 79,
-    "ingressi": 66,
-    "ingombri": 736,
-    "facce": 231,
-    "gente": 37
+    "prepara": 1745,
+    "strade": 488,
+    "piani": 190,
+    "acquedotti": 5,
+    "appoggio": 22,
+    "scale": 63,
+    "ingressi": 61,
+    "ingombri": 766,
+    "facce": 220,
+    "gente": 24
    },
    "dati": {
     "tappe": 59,
@@ -27352,14 +27674,14 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 282,
-    "triangoli": 3763720,
+    "disegni": 273,
+    "triangoli": 3769248,
     "programmi": 93,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5441
+   "ms": 4550
   },
   "852": {
    "anno": 852,
@@ -28228,7 +28550,7 @@
        "z": -1537.1,
        "che": "via 0 inclinata di traverso",
        "quanto": 16,
-       "dove": "Mausoleo di Augusto (128 m)"
+       "dove": "Mausoleo di Augusto (126 m)"
       },
       {
        "punti": 3,
@@ -28701,7 +29023,7 @@
        "z": -1539.4,
        "che": "orlo della via 0 sospeso",
        "quanto": 56,
-       "dove": "Mausoleo di Augusto (136 m)"
+       "dove": "Mausoleo di Augusto (134 m)"
       },
       {
        "punti": 1,
@@ -28761,7 +29083,7 @@
      ]
     },
     "piani.suoloSopra": {
-     "n": 4,
+     "n": 5,
      "soglia": "monumenti presenti con punti (griglia di 5 m) dove il suolo disegnato sta più di 2 cm sopra la superficie più alta del monumento; quanto = cm al punto peggiore",
      "tolleranza": 0,
      "casi": [
@@ -28804,6 +29126,16 @@
        "monumento": "castraperegrina",
        "punti": 1,
        "su": 21
+      },
+      {
+       "x": -520,
+       "z": 120.4,
+       "che": "Teatro di Marcello: 2 punti su 317",
+       "quanto": 10,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
+       "punti": 2,
+       "su": 317
       }
      ]
     },
@@ -30611,6 +30943,15 @@
        "tipo": "sospeso"
       },
       {
+       "x": -523.6,
+       "z": 38.3,
+       "che": "Teatro di Marcello: sepolto di 205 cm",
+       "quanto": 105,
+       "dove": "Teatro di Marcello",
+       "monumento": "marcello",
+       "tipo": "sepolto"
+      },
+      {
        "x": -175.4,
        "z": -306.3,
        "che": "Sepolcro di Bibulo: sepolto di 203 cm",
@@ -30671,15 +31012,6 @@
        "quanto": 70,
        "dove": "Tempio di Ercole Vincitore",
        "monumento": "ercolevincitore",
-       "tipo": "sepolto"
-      },
-      {
-       "x": -463,
-       "z": 51.6,
-       "che": "Teatro di Marcello: sepolto di 167 cm",
-       "quanto": 67,
-       "dove": "Teatro di Marcello",
-       "monumento": "marcello",
        "tipo": "sepolto"
       },
       {
@@ -31012,6 +31344,17 @@
        ]
       },
       {
+       "x": -95,
+       "z": -30,
+       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
+       "quanto": 200,
+       "dove": "Fori",
+       "monumenti": [
+        "concordia",
+        "vespasiano"
+       ]
+      },
+      {
        "x": 110,
        "z": -70,
        "che": "Foro di Nerva e tempio di Minerva e Case nel foro di Nerva",
@@ -31020,17 +31363,6 @@
        "monumenti": [
         "foronerva",
         "casenerva"
-       ]
-      },
-      {
-       "x": -95,
-       "z": -30,
-       "che": "Tempio della Concordia e Tempio di Vespasiano e Tito",
-       "quanto": 175,
-       "dove": "Fori",
-       "monumenti": [
-        "concordia",
-        "vespasiano"
        ]
       },
       {
@@ -31078,6 +31410,17 @@
        ]
       },
       {
+       "x": -170,
+       "z": -305,
+       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
+       "quanto": 100,
+       "dove": "Sepolcro di Bibulo",
+       "monumenti": [
+        "sepolcrobibulo",
+        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
+       ]
+      },
+      {
        "x": -20,
        "z": -225,
        "che": "Foro di Cesare e tempio di Venere Genitrice e Foro di Traiano e basilica Ulpia",
@@ -31097,17 +31440,6 @@
        "monumenti": [
         "pietro",
         "campanilepietro"
-       ]
-      },
-      {
-       "x": -170,
-       "z": -305,
-       "che": "Sepolcro di Bibulo e campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta",
-       "quanto": 75,
-       "dove": "Sepolcro di Bibulo",
-       "monumenti": [
-        "sepolcrobibulo",
-        "campidoglio, senza nome a (-116.1, -153.1), Tempio di Giunone Moneta"
        ]
       },
       {
@@ -31195,7 +31527,7 @@
      ]
     },
     "facce.monumenti": {
-     "n": 20,
+     "n": 21,
      "soglia": "monumenti (o coppie monumento/monumento, monumento/suolo) con punti di una griglia di 5 m dove due facce rivolte allo stesso verso stanno a meno di 3 cm; n = monumenti o coppie, quanto = punti",
      "tolleranza": 0,
      "casi": [
@@ -31221,11 +31553,18 @@
        "dove": "Colosseo"
       },
       {
-       "x": -96,
-       "z": -41,
+       "x": -96.5,
+       "z": -41.4,
        "che": "Tempio della Concordia (dentro di sé): 6 punti",
        "quanto": 6,
        "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
       },
       {
        "x": -1005.8,
@@ -31235,11 +31574,11 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
-       "x": 822.6,
-       "z": -170.7,
-       "che": "Terme di Traiano (dentro di sé): 4 punti",
-       "quanto": 4,
-       "dove": "Terme di Traiano (98 m)"
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Terme di Caracalla (119 m)"
       },
       {
        "x": -147.4,
@@ -31249,11 +31588,18 @@
        "dove": "Colonna Traiana (75 m)"
       },
       {
-       "x": 612.1,
-       "z": 1478.3,
+       "x": 612.2,
+       "z": 1477.4,
        "che": "Terme di Caracalla / suolo: 2 punti",
        "quanto": 2,
        "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
       },
       {
        "x": -1540.6,
@@ -31284,11 +31630,146 @@
        "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
-       "x": 387.1,
-       "z": 1493.3,
-       "che": "Terme di Caracalla (dentro di sé): 1 punti",
+       "x": 254.9,
+       "z": 36.8,
+       "che": "Basilica di Massenzio (dentro di sé): 1 punti",
        "quanto": 1,
+       "dove": "Basilica di Massenzio"
+      },
+      {
+       "x": -2505.9,
+       "z": -1080,
+       "che": "Pigna di bronzo nell'atrio di San Pietro / San Pietro: 1 punti",
+       "quanto": 1,
+       "dove": "Residenze di papa Simmaco"
+      },
+      {
+       "x": -404.5,
+       "z": 389.7,
+       "che": "Sbocco della Cloaca Massima / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Sbocco della Cloaca Massima"
+      },
+      {
+       "x": -443.5,
+       "z": -1930.9,
+       "che": "Horti degli Acilii (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti degli Acilii"
+      },
+      {
+       "x": 1322.9,
+       "z": -243.2,
+       "che": "Horti di Mecenate (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Horti di Mecenate"
+      },
+      {
+       "x": 1017.7,
+       "z": 949,
+       "che": "Castra Peregrina / suolo: 1 punti",
+       "quanto": 1,
+       "dove": "Castra Peregrina"
+      }
+     ],
+     "tuttiCasi": [
+      {
+       "x": -3093.8,
+       "z": -1071.1,
+       "che": "Mura leonine (dentro di sé): 23 punti",
+       "quanto": 23,
+       "dove": "San Pietro (446 m)"
+      },
+      {
+       "x": 757.2,
+       "z": -1572.6,
+       "che": "Horti Sallustiani (dentro di sé): 10 punti",
+       "quanto": 10,
+       "dove": "Horti Sallustiani"
+      },
+      {
+       "x": 498,
+       "z": 304.3,
+       "che": "Colosseo (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Colosseo"
+      },
+      {
+       "x": -96.5,
+       "z": -41.4,
+       "che": "Tempio della Concordia (dentro di sé): 6 punti",
+       "quanto": 6,
+       "dove": "Tempio della Concordia"
+      },
+      {
+       "x": 712.6,
+       "z": 9.3,
+       "che": "Terme di Traiano (dentro di sé): 5 punti",
+       "quanto": 5,
+       "dove": "Terme di Tito (61 m)"
+      },
+      {
+       "x": -1005.8,
+       "z": -549.6,
+       "che": "Odeon di Domiziano (dentro di sé): 4 punti",
+       "quanto": 4,
+       "dove": "Odeon di Domiziano (32 m)"
+      },
+      {
+       "x": 387.2,
+       "z": 1492.4,
+       "che": "Terme di Caracalla (dentro di sé): 3 punti",
+       "quanto": 3,
        "dove": "Terme di Caracalla (119 m)"
+      },
+      {
+       "x": -147.4,
+       "z": -413.2,
+       "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Colonna Traiana (75 m)"
+      },
+      {
+       "x": 612.2,
+       "z": 1477.4,
+       "che": "Terme di Caracalla / suolo: 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Caracalla"
+      },
+      {
+       "x": 1043.7,
+       "z": -1117.7,
+       "che": "Terme di Diocleziano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Terme di Diocleziano"
+      },
+      {
+       "x": -1540.6,
+       "z": -1186.1,
+       "che": "Mausoleo di Adriano (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Mausoleo di Adriano"
+      },
+      {
+       "x": 1900.8,
+       "z": -1565.3,
+       "che": "Castra Praetoria (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Castra Praetoria"
+      },
+      {
+       "x": -1528.5,
+       "z": 1164,
+       "che": "Horti di Cesare (dentro di sé): 2 punti",
+       "quanto": 2,
+       "dove": "Horti di Cesare"
+      },
+      {
+       "x": 82.6,
+       "z": 161.9,
+       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "quanto": 1,
+       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
       },
       {
        "x": 254.9,
@@ -32382,16 +32863,16 @@
     }
    },
    "tempi": {
-    "prepara": 1766,
-    "strade": 826,
-    "piani": 220,
+    "prepara": 1509,
+    "strade": 561,
+    "piani": 206,
     "acquedotti": 6,
-    "appoggio": 24,
-    "scale": 72,
-    "ingressi": 67,
-    "ingombri": 737,
-    "facce": 276,
-    "gente": 70
+    "appoggio": 23,
+    "scale": 75,
+    "ingressi": 71,
+    "ingombri": 831,
+    "facce": 226,
+    "gente": 65
    },
    "dati": {
     "tappe": 59,
@@ -32405,19 +32886,19 @@
     "monumentiConNome": 215
    },
    "peso": {
-    "disegni": 267,
-    "triangoli": 3771791,
+    "disegni": 261,
+    "triangoli": 3779783,
     "programmi": 93,
-    "programmiUsati": 24,
+    "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5039
+   "ms": 4486
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 22192,
+  "ms": 22161,
   "errori": 0,
   "testi": []
  },
