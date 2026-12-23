@@ -6078,6 +6078,114 @@ var INFO={ roma:{d:ROMA, disegna:disegnaRoma, tappe:function(t){ return t.anno==
   cielo:{d:CIELO, disegna:disegnaCielo, tappe:function(t){ return !t.intermezzo && (t.anno===251||t.anno===542||t.anno===589||t.anno===791||t.anno===801); }, da:function(t){ return t&&t.anno===589?'589':t&&t.anno===791?'791':t&&t.anno===801?'801':null; }},      // 24 novembre 2026
   terre:{d:TERRE, disegna:disegnaTerre, tappe:function(t){ return t.anno===476&&t.intermezzo&&/esercito/i.test(t.titolo); }} };      /* solo nell'intermezzo «L'esercito»: dalla tappa del 439 (Cartagine) l'utente l'ha fatta togliere il 24 novembre 2026 */
 /* Poitiers: accesa il 24 novembre 2026 sulla tappa del 711, dopo le prove a 393, 1280 e 812x375 e con ?fermo=1 (prima era scritta ma spenta) */
+/* «Costantinopoli, la nuova Roma» (23 dicembre 2026). Una città vista SEMPRE dallo stesso punto (da sud-ovest e dall'alto: «il filo»), con scene da vicino.
+   Le tavole sono schemi in 3D (src/plastico/costantinopoli.js): fonti nel fascicolo src/testi/dossier/costantinopoli.md (§ citati accanto a ogni quadro). */
+var COSTANTINOPOLI={
+  titolo:'Costantinopoli, la nuova Roma',      // TAPPE 330, 542, 630
+  sotto:'La città che resta in piedi quando Roma cambia',      // dossier §10-12
+  invito:'Guarda la città in tredici quadri',      // COSTANTINOPOLI.quadri
+  schema:'Veduta schematica della città · Da sud-ovest',      // dossier §1
+  fonte:'Consularia Constantinopolitana (Mommsen, 1892), Procopio (Guerre I 24 e II 22-23, Edifici I 1), iscrizioni del 447 (Heidelberg EDH HD065177), van Millingen 1899, Turnbull 2004, Mango 1980 e 1985 e Durliat 1990 (nella sintesi di Koç e di Ward-Perkins), Teofane (nella sintesi delle voci sugli assedi), Wikipedia (Walls of Constantinople, Hagia Sophia, Siege of Constantinople 626, Second Arab siege). Coste e luoghi da OpenStreetMap (ODbL), controllati con le coordinate del fascicolo. Le tavole sono schemi in 3D: la costa è quella di oggi, senza i moli e il piazzale moderno di Yenikapı (scarto fino a 300-400 metri; il porto detto di Teodosio o di Eleuterio, oggi interrato, è ricostruito a mano; anche l’estensione del sobborgo di Sycae è uno schema), il rilievo è accentuato, nelle vedute dall’alto le mura e Santa Sofia sono ingrandite di circa quattro volte, il muro di Costantino è un’ipotesi, e case, palazzo, cisterne, barche, accampamenti, navi, persone e colori sono indicativi. Le forchette degli abitanti sono stime moderne e discusse.',
+  /* [anno (etichetta), titolo, testo, nota, secondi, tavole [chiave,fx,fy,fraz.], modo, anno numerico, etichette [u,v,testo]] */
+  quadri:[
+    ['324','Una città sul Bosforo','Bisanzio è una colonia greca. Dopo la vittoria su Licinio, nel 324 Costantino rifonda il sito: per ora è una piccola città sulla punta della penisola.','Case, mura e strade di questa Bisanzio non sono note: sono uno schema. La costa è quella di oggi, con scarti di centinaia di metri.',10,[['f324',.6,.4,0]],null,324,[[.16,.43,'Corno d’Oro'],[.86,.45,'Mar di Marmara'],[.84,.10,'Bosforo'],[.57,.33,'Bisanzio']]],      // dossier §5 (Cassio Dione via «Byzantium»), §12 q.1, §22; coste OSM
+    ['11 maggio 330','La nuova Roma','Secondo i fasti di Costantinopoli, la città è dedicata l’11 maggio 330: 14 regioni e sette alture, come Roma. Al centro la Mese e un foro ovale.','Il muro di Costantino (tratteggio) è un’ipotesi: il tracciato non è noto. Case e strade sono uno schema; qualcuno dà il 30 maggio per la dedica.',13,[['f330',.6,.4,0]],null,330,[[.29,.80,'Muro di Costantino (ipotesi)'],[.16,.43,'Corno d’Oro'],[.86,.45,'Mar di Marmara']]],      // dossier §14 (Mommsen, MGH AA IX, p. 234), §2, §23
+    ['330','Il foro e la colonna','Nel foro ovale si alza la colonna di porfido, con la statua dell’imperatore in cima. La gente passa, compra, parla.','I tamburi di porfido erano da 7 a 11, secondo gli studiosi: qui sette. Statua, portici, bancarelle e persone sono uno schema.',14,[['foro',.5,.5,0,[]],['mercato',.5,.5,.5]],null,330,[]],      // dossier §1.2, §9, §12 q.2; scheda sulla colonna
+    ['413','Le mura di Teodosio','Il prefetto Antemio chiude la città dal lato di terra, per 5,7 km: un fossato, un muro basso e un muro grande con le torri.','Misure circa (van Millingen, Turnbull), disegnate in sezione. Per un’iscrizione del 1993 i lavori durarono nove anni, dal 404-405. Asciutto o allagato, il fossato? Se ne discute.',15,[['mura',.5,.5,0]],'contiene',413,[[.02,.07,'Fossato: oltre 20 m, fino a 10 di fondo',.17,.86,'Fossato >20 m'],[.33,.19,'Muro esterno: 2 m × 8,5-9 m',.64,.52,'Esterno 9 m'],[.58,.05,'Muro interno: 4,5-6 m × 12 m, torri di 15-20 m',.92,.46,'Interno 12 m'],[.22,.50,'Un uomo: 1,75 m',.485,.70,'Uomo 1,75 m']]],      // dossier §2, §15, §23; van Millingen 1899 (sintesi), Turnbull 2004
+    ['447','Sessanta giorni','Il 6 novembre 447 un terremoto abbatte 57 torri. Il prefetto Costantino fa rifare le mura in meno di due mesi, con operai Blu e Verdi.','«Due mesi non compiuti» dice l’iscrizione latina, «sessanta giorni» le greche. I 16.000 operai sono di Turnbull. Macerie e cantiere sono uno schema.',14,[['crollo',.5,.5,0],['cantiere',.5,.5,.5]],null,447,[]],      // dossier §15 (van Millingen, EDH HD065177), §23
+    ['V secolo','Una città piena','Dentro le mura la città è piena: forse 300.000-400.000 abitanti, secondo Mango. Nello stesso tempo Roma ne perde.','Sono forchette, non cifre sicure: Durliat arriva a 500.000 e oltre. Case e strade sono uno schema; le mura sono disegnate più alte del vero.',13,[['f450',.6,.45,0]],null,430,[[.16,.43,'Corno d’Oro'],[.86,.45,'Mar di Marmara'],[.28,.86,'Mura di Teodosio']]],      // dossier §16 (Koç su Mango 1980, 1985; Ward-Perkins su Durliat), CURVE.popolazione per Roma
+    ['532','La rivolta Nika','Il 13-14 gennaio 532 Blu e Verdi si ribellano. Poi Belisario e Mundo entrano nell’ippodromo: secondo Procopio muoiono più di trentamila persone.','La cifra è di Procopio. Qui non c’è sangue: folla e soldati sono uno schema.',14,[['nika',.5,.5,0]],null,532,[]],      // dossier §18 (Procopio, Guerre I 24 nel testo Dewing), §23
+    ['537','Santa Sofia','Il 27 dicembre 537 si inaugura Santa Sofia: la cupola, di circa 31 metri, poggia su 40 finestre. Per Procopio sembra «sospesa dal cielo».','Una fonte dà il 26 dicembre; il diametro va da 30,6 a 33,5 m. La cupola crollò nel 558 e fu rialzata nel 562. Esterno e interno sono uno schema sulle misure.',17,[['f537',.6,.4,0],['sofia',.5,.5,.25],['dentro',.5,.5,.62]],null,537,[]],      // dossier §3, §6, §18 (Edifici I 1 solo in estratto), §23
+    ['542','La peste','Nel 542 la peste arriva a Costantinopoli: Procopio racconta fino a 5.000 morti al giorno, poi 10.000 e più. Per i corpi scoperchiano le torri di Sycae.','Quanti morirono è molto incerto: dal 20-40% degli abitanti a molto meno. Via, case e persone sono uno schema.',13,[['peste',.5,0,0]],null,542,[]],      // dossier §17 (Procopio, Guerre II 22-23, Dewing), §5
+    ['626','L’assedio','Nel 626 Avari e Slavi attaccano le mura di terra; i Persiani aspettano a Calcedonia. Il 7 agosto la flotta slava è distrutta. Il patriarca Sergio porta un’icona sulle mura.','Le cifre (circa 80.000 contro 12.000-15.000) sono di parte. Accampamenti e navi sono ingranditi; assalto, scale e icona sono uno schema.',16,[['f626',.42,.5,0,[[.10,.655,'Corno d’Oro'],[.17,.885,'Avari e Slavi'],[.62,.095,'Persiani a Calcedonia',null,null,'Persiani'],[.41,.265,'Bosforo'],[.60,.56,'Mar di Marmara']]],['assedio',.5,.5,.5]],null,626,[]],      // dossier §5 (Wikipedia, Kaegi, Howard-Johnston), §19
+    ['717–718','Neve e fuoco greco','Nel 717-718 gli Arabi assediano la città. Una catena chiude il Corno d’Oro, il fuoco greco brucia le navi, la neve resta oltre tre mesi.','Il fuoco greco è di Teofane (venti navi nel settembre 717). Numero di navi, tende, botti della catena e campo nella neve sono uno schema.',16,[['fuoco',.5,.5,0,[[.56,.30,'Fuoco greco'],[.06,.17,'La catena',.12,.265]]],['neve',.5,.5,.5]],null,718,[]],      // dossier §5 (Second Arab siege: Teofane, Stewart 2018)
+    ['circa 750','Una città svuotata','Dopo secoli di peste e di assedi gli abitanti sono forse 30.000-40.000, meno di 50.000 per Mango. Dentro le mura ci sono orti e campi.','Stima molto discussa. Gli orti sono uno schema; i monumenti restano in piedi. L’acquedotto di Valente è riparato solo nel 766.',12,[['f750',.6,.45,0]],null,750,[[.16,.43,'Corno d’Oro'],[.86,.45,'Mar di Marmara'],[.52,.62,'Orti dentro le mura']]],      // dossier §16 (Koç su Mango 1980, p. 89), tabella §16 (766)
+    ['800','Due Rome','Nell’800 le due città hanno poche decine di migliaia di abitanti. Una cambia padrone, l’altra resta capitale.','Forchette, non cifre sicure: Roma 20.000-60.000 (stime di questa pagina), Costantinopoli 30.000-40.000 a metà dell’VIII secolo (Mango). Le due vedute sono schemi.',13,[['due',.5,.5,0]],'due',800,[]]      // CURVE.popolazione (Roma 700-852); dossier §16
+  ]
+};
+var KS_VERT={foro:[1000,1000],mercato:[1000,1000],crollo:[1000,1000],cantiere:[1000,1000],dentro:[1000,1000],peste:[1000,1000],assedio:[1000,1000],neve:[1000,1000],sofia:[810,1080],nika:[810,1080],fuoco:[810,1080]};      // tavole che hanno anche la versione per il telefono (_v), con le loro misure
+var KS_ROMA=[[324,350000,1100000],[367,500000,1000000],[408,700000,1000000],[414,175000,500000],[419,250000,500000],[452,300000,580000],[476,150000,400000],[500,60000,200000],[535,50000,200000],[550,15000,100000],[600,20000,90000],[700,20000,60000],[820,20000,60000]];
+var KS_COST=[[413,300000,400000],[540,400000,600000],[750,30000,40000]];      // dossier §16: Mango 413; Mango e Durliat sotto Giustiniano; Mango e Koç a metà dell'VIII secolo
+function disegnaCostantinopoli(svg,S,W,H){
+  var Q=COSTANTINOPOLI.quadri, defs=el('defs',null,svg), i, k;
+  var oriz=W/H>=1.15, basso=oriz&&H<420, porta=!oriz;
+  var fz=basso?12.5:porta?13.5:clamp(W*.02,16,18.5), tw0=basso?0:(porta?W-28:W-44), nMax=1;
+  if(!basso){ var tm=el('text',{x:0,y:0,'class':'ig-cx-corpo'},svg); tm.style.fontSize=fz+'px'; tm.style.fontStyle='italic'; Q.forEach(function(q){ while(tm.firstChild) tm.removeChild(tm.firstChild); var n=avvolgi(tm,q[3],tw0,fz*1.3); if(n>nMax) nMax=n; }); svg.removeChild(tm); }
+  var fh=basso?0:Math.round(clamp((porta?40:48)+nMax*fz*1.3+(porta?8:10),porta?96:84,H*(porta?.3:.27))), IB, TB;
+  var sh=basso?100:porta?62:54;      // la fascia degli abitanti: sotto l'immagine (sul telefono coricato nella colonna del testo), così non copre mai la scena
+  if(basso){ var wi=Math.round(Math.min(W*.64,H*1.5)); IB=[0,0,wi,H]; TB=[wi,0,W-wi,H]; }
+  else { IB=[0,0,W,H-fh-sh]; TB=[0,H-fh-sh,W,fh+sh]; }
+  var vert=IB[2]/IB[3]<1.15, PW=vert?810:1350, PH=vert?1080:900;
+  el('rect',{x:0,y:0,width:W,height:H,fill:'#F6EFDD'},svg);
+  var gr=el('linearGradient',{id:'ig-ks-cielo',x1:0,y1:0,x2:0,y2:1},defs); [[0,'#96B8D4'],[.45,'#D6E0E0'],[1,'#ECE2CE']].forEach(function(s){ el('stop',{offset:s[0],'stop-color':s[1]},gr); });
+  var cp=el('clipPath',{id:'ig-ks-clip'},defs); el('rect',{x:IB[0],y:IB[1],width:IB[2],height:IB[3],rx:basso?6:4},cp);
+  var gI=el('g',{'clip-path':'url(#ig-ks-clip)'},svg); el('rect',{x:IB[0],y:IB[1],width:IB[2],height:IB[3],fill:'url(#ig-ks-cielo)'},gI);
+  el('rect',{x:TB[0],y:TB[1],width:TB[2],height:TB[3],'class':'ig-m-fascia'},svg);
+  var gT=el('g',null,svg), gC=el('g',null,svg);
+  /* ---- una tavola: 'cover' (ritaglio attorno a fx,fy) o 'contiene' (tutta, in alto) ---- */
+  function piastra(par,src,fx,fy,modo,PWi,PHi){ var g=el('g',{'class':'ig-f'},par), k2=modo==='contiene'?IB[2]/PWi:Math.max(IB[2]/PWi,IB[3]/PHi), w=PWi*k2, h=PHi*k2, x0=clamp(IB[0]+IB[2]/2-fx*w,IB[0]+IB[2]-w,IB[0]), y0=modo==='contiene'?IB[1]+Math.max(0,IB[3]-h)*.7:clamp(IB[1]+IB[3]/2-fy*h,IB[1]+IB[3]-h,IB[1]);
+    if(modo==='contiene'){ el('rect',{x:IB[0],y:IB[1],width:IB[2],height:r1(y0-IB[1]+2),fill:'#96B8D4'},g); el('rect',{x:IB[0],y:r1(y0+h-2),width:IB[2],height:r1(IB[1]+IB[3]-y0-h+4),fill:'#8B6840'},g); }
+    var im=el('image',{x:r1(x0),y:r1(y0),width:r1(w),height:r1(h),preserveAspectRatio:'none'},g); href(im,'img/infografiche/plastico/costantinopoli/'+src); return {g:g,x:x0,y:y0,w:w,h:h}; }
+  /* un cartellino sul disegno, in coordinate della tavola (u,v da 0 a 1); fuori dallo schermo non si disegna; con guida (gu,gv) verso il punto */
+  function etichetta(p,u,v,t0,gu,gv,tb){ var t=((porta||basso)&&tb)?tb:t0, X=p.x+u*p.w, Y=p.y+v*p.h, fs=basso?10:porta?11:12.5; if(X<IB[0]+4||Y<IB[1]+4||X>IB[0]+IB[2]-30||Y>IB[1]+IB[3]-20) return;
+    var g=el('g',{'class':'ig-ks-et'},p.g), tt=tx(g,X+9,Y+fs+4,'ig-ks-ett',t,'start'); tt.style.fontSize=fs+'px'; var lw=largo(tt)+18; if(X+lw>IB[0]+IB[2]-4){ X=IB[0]+IB[2]-4-lw; tt.setAttribute('x',r1(X+9)); }
+    if(gu!=null){ var GX=p.x+gu*p.w, GY=p.y+gv*p.h; if(GX>IB[0]&&GX<IB[0]+IB[2]) { el('line',{x1:r1(Math.max(X+10,Math.min(GX,X+lw-10))),y1:r1(Y+fs+9),x2:r1(GX),y2:r1(GY),'class':'ig-ks-guida'},g); el('circle',{cx:r1(GX),cy:r1(GY),r:3.2,'class':'ig-ks-punto'},g); } }
+    var rc=el('rect',{x:r1(X),y:r1(Y),width:r1(lw),height:fs+10,rx:(fs+10)/2,'class':'ig-ks-ec'},g); g.insertBefore(rc,tt); }
+  /* ---- le due Rome: due vedute affiancate (in colonna sul telefono) ---- */
+  function dueRome(){ var g=el('g',{'class':'ig-f'},gI), pw=vert?IB[2]-16:(IB[2]-24)/2, ph=vert?(IB[3]-24)/2:IB[3]-16, i2;
+    [['img/roma-800-carta.webp','Roma, 800 circa',.5,.5,true],['img/infografiche/plastico/costantinopoli/f750.webp','Costantinopoli, 750 circa',.6,.45,false]].forEach(function(p,n){
+      var x=vert?IB[0]+8:IB[0]+8+n*(pw+8), y=vert?IB[1]+8+n*(ph+8):IB[1]+8, id='ig-ks-d'+n, c=el('clipPath',{id:id},defs); el('rect',{x:r1(x),y:r1(y),width:r1(pw),height:r1(ph),rx:6},c);
+      var gg=el('g',{'clip-path':'url(#'+id+')'},g); el('rect',{x:r1(x),y:r1(y),width:r1(pw),height:r1(ph),fill:p[4]?'#E6DCC0':'url(#ig-ks-cielo)'},gg);
+      var iw=p[4]?1760:1500, ih=p[4]?1600:1000, k3=Math.max(pw/iw,ph/ih), w=iw*k3, h2=ih*k3, x0=clamp(x+pw/2-p[2]*w,x+pw-w,x), y0=clamp(y+ph/2-p[3]*h2,y+ph-h2,y), im=el('image',{x:r1(x0),y:r1(y0),width:r1(w),height:r1(h2),preserveAspectRatio:'none'},gg); href(im,p[0]);
+      var fs=basso?10.5:13, cy=y+ph-fs-24, t=tx(g,x+14,cy+fs+7,'ig-ks-ett',p[1],'start'); t.style.fontSize=fs+'px'; var lw=largo(t)+20; g.insertBefore(el('rect',{x:r1(x+6),y:r1(cy),width:r1(lw),height:fs+14,rx:(fs+14)/2,'class':'ig-ks-ec'},g),t); });
+    return {g:g}; }
+  /* ---- il filo sottile: gli abitanti di Roma e di Costantinopoli, sempre come fasce ---- */
+  var sx=TB[0]+(basso?8:8), sw=TB[2]-16, sy=basso?TB[1]+84:TB[1]+6, gF=el('g',{'class':'ig-f vis'},gC), cw=basso?sw-16:(sw-30)/2, fs2=basso?10.5:porta?11.5:13.5, due2=basso||porta, bh=basso||porta?8:9, sh2=sh-(basso?4:10), LO=Math.log(10000), LH=Math.log(1500000), bars=[];
+  el('rect',{x:r1(sx),y:r1(sy),width:r1(sw),height:sh2,rx:8,'class':'ig-cx-tcard'},gF);
+  function fr(n){ return clamp((Math.log(n)-LO)/(LH-LO),0,1); }
+  [['Roma','ig-ks-roma'],['Costantinopoli','ig-ks-cost']].forEach(function(c,n){ var x0=basso?sx+8:sx+10+n*(cw+10), dy=basso?n*45:0, tn=tx(gF,x0,sy+dy+fs2+7,n?'ig-ks-filc':'ig-ks-fil',c[0],'start'), tv=due2?tx(gF,x0,sy+dy+fs2*2+10,'ig-ks-fil ig-ks-val','','start'):tx(gF,x0+cw,sy+fs2+7,'ig-ks-fil ig-ks-val','','end'), yb=basso?sy+dy+36:sy+sh2-bh-6;
+    tn.style.fontSize=tv.style.fontSize=fs2+'px'; el('rect',{x:r1(x0),y:r1(yb),width:r1(cw),height:bh,rx:bh/2,'class':'ig-ks-pista'},gF); var br=el('rect',{x:r1(x0),y:r1(yb),width:6,height:bh,rx:bh/2,'class':c[1]},gF); bars.push({x0:x0,cw:cw,br:br,tv:tv}); });
+  function tondo(n){ var p=n>=100000?10000:5000; return Math.round(n/p)*p; }      // stime: niente cifre finte, si arrotonda a cinque o diecimila
+  function fmt(n){ return String(tondo(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function banda(T,a){ var i, l; if(a<T[0][0]) return null; for(i=0;i<T.length-1;i++) if(a<=T[i+1][0]){ var f=(a-T[i][0])/(T[i+1][0]-T[i][0]); return [T[i][1]+(T[i+1][1]-T[i][1])*f, T[i][2]+(T[i+1][2]-T[i][2])*f]; } return [T[T.length-1][1],T[T.length-1][2]]; }
+  function costVal(a){ if(a<413) return null; if(a<=500) return [300000,400000]; if(a<=600) return [400000,600000]; if(a<700) return null; return [30000,40000]; }
+  function barre(a){ [banda(KS_ROMA,a),costVal(a)].forEach(function(v,n){ var B=bars[n]; if(!v){ B.br.setAttribute('width',0); B.tv.textContent='nessuna stima'; return; } var f0=fr(v[0]), f1=fr(v[1]), x=B.x0+f0*B.cw, w=Math.max(8,(f1-f0)*B.cw); B.br.setAttribute('x',r1(x)); B.br.setAttribute('width',r1(w)); B.tv.textContent=due2?tondo(v[0])/1000+'-'+tondo(v[1])/1000+' mila':'circa '+fmt(v[0])+' - '+fmt(v[1]); }); }
+  /* ---- titolo ---- */
+  var tx0=basso?TB[0]+8:12, ty0=basso?10:12, tw=basso?TB[2]-16:porta?W-24:Math.min(W*.5,420), tfs=basso?18:porta?17.5:clamp(IB[2]*.02,19,25);
+  var gTit=el('g',{'class':'ig-f vis'},gC), tcard=el('rect',{x:tx0,y:ty0,width:r1(tw),height:10,rx:8,'class':'ig-cx-tcard'},gTit), tA=tx(gTit,tx0+14,ty0+(basso?17:20),'ig-m-testata','','start'), tTi=el('text',{x:tx0+14,y:0,'class':'ig-cx-titolo'},gTit);
+  tTi.style.fontSize=tfs+'px'; tA.style.fontSize=(basso?10.5:12)+'px';
+  /* ---- le tavole, create alla prima visita ---- */
+  var piani=Q.map(function(){ return null; });
+  function tavole(j){ if(piani[j]) return piani[j]; var q=Q[j]; piani[j]=q[5].map(function(p,n){
+      var pp; if(p[0]==='due') pp=dueRome(); else { var vv=vert&&KS_VERT[p[0]]; pp=piastra(gI,p[0]+(vv?'_v':'')+'.webp',p[1],p[2],q[6],vv?vv[0]:1500,vv?vv[1]:(q[6]==='contiene'?760:1000)); (p[4]||(n===q[5].length-1&&q[8])||[]).forEach(function(e){ etichetta(pp,e[0],e[1],e[2],e[3],e[4],e[5]); }); }
+      pp.g.setAttribute('data-q',p[0]); return {a:pp,da:p[3]||0}; }); return piani[j]; }
+  /* ---- il testo di ogni quadro ---- */
+  var gq=[];
+  Q.forEach(function(q,j){
+    var g=el('g',{'class':'ig-f'},gT), x=TB[0]+(basso?12:porta?14:22), w=basso?TB[2]-24:porta?W-28:W-2*x, y=TB[1]+(basso?84+sh+30:sh+(porta?34:40)), t;
+    var lab=tx(g,x,y-(basso?16:porta?20:24),'ig-m-testata','LIMITI E DIVERGENZE','start'); lab.style.fontSize=(basso?9.5:porta?10.5:12)+'px';
+    t=el('text',{x:r1(x),y:r1(y),'class':'ig-cx-corpo'},g); t.style.fontSize=fz+'px'; t.style.fontStyle='italic'; avvolgi(t,q[3],w,fz*1.3); gq.push(g); });
+  var tempo=1300; S.battute=[]; Q.forEach(function(q){ S.battute.push({anno:q[0],testo:q[2],t:tempo}); tempo+=1000*q[4]; });
+  S.dura=tempo;
+  var lato=S.fuori('ig-cl-postilla'); if(!TEL&&W>600) lato.parentNode.insertBefore(lato,lato.parentNode.querySelector('.ig-comandi')); lato.hidden=true;
+  var indice=-1;
+  function scrivi(j){ var q=Q[j]; tA.textContent=q[0].toUpperCase(); while(tTi.firstChild) tTi.removeChild(tTi.firstChild); tTi.setAttribute('x',r1(tx0+14)); tTi.setAttribute('y',r1(ty0+(basso?34:porta?40:44)));
+    var n=avvolgi(tTi,q[1],tw-28,tfs*1.15); tcard.setAttribute('width',r1(Math.min(tw,Math.max(largo(tTi),largo(tA))+30))); tcard.setAttribute('height',r1((basso?34:porta?40:44)+(n-1)*tfs*1.15+(basso?8:12)));
+    barre(q[7]); }
+  S.passo=function(t){
+    var j=0; while(j+1<Q.length&&t>=S.battute[j+1].t) j++;
+    var q=Q[j], dt=t-S.battute[j].t, fq=clamp(dt/(q[4]*1000),0,1);
+    if(j!==indice){ indice=j; scrivi(j); gq.forEach(function(g,m){ cls(g,'vis',m===j); }); tavole(j); if(Q[j+1]) tavole(j+1);
+      Object.keys(piani).forEach(function(m){ if(piani[m]) piani[m].forEach(function(p){ cls(p.a.g,'vis',+m===j&&fq>=p.da); }); }); }
+    var pq=piani[j]; if(pq) pq.forEach(function(p,n){ var on=fq>=p.da&&!(pq[n+1]&&fq>=pq[n+1].da); cls(p.a.g,'vis',on); });
+  };
+  S.fermo=function(colonna){
+    var voci=colonna.querySelectorAll('.ig-elenco>li');
+    Q.forEach(function(q,j){ if(!voci[j]) return; var nq=h('strong','ig-cl-voce',q[1]); voci[j].insertBefore(nq,voci[j].querySelector('b').nextSibling); h('span','ig-cl-riserva',' '+q[3],voci[j]); });
+    return document.createDocumentFragment();
+  };
+}
+
 INFO.poitiers={d:POITIERS, disegna:disegnaPoitiers, tappe:function(t){ return t.anno===711&&!t.intermezzo; }};
 INFO.partiti={d:PARTITI, disegna:disegnaPartiti, tappe:function(t){ return t.anno===590 || t.anno===852&&t.intermezzo || !t.intermezzo&&(t.anno===410||t.anno===455||t.anno===537||t.anno===546); }};      // 16 dicembre 2026: nell'intermezzo «La città», accanto a «Roma si svuota» (il suo invito viene dopo, perché INFO.roma è scritta prima)
 INFO.mura={d:CINTA,disegna:disegnaMura,tappe:function(t){return !t.intermezzo&&[271,537,546,846,852].indexOf(t.anno)>=0;},      // TAPPE 271, 537, 546, 846, 852
@@ -6087,8 +6195,9 @@ INFO.sanpietro={d:LUOGO,disegna:disegnaLuogo,tappe:function(t){return !t.interme
 INFO.goti={d:GOTI,disegna:disegnaGoti,tappe:function(t){return !t.intermezzo&&[378,418,493,526,552].indexOf(t.anno)>=0;},      // TAPPE 378, 418, 493, 526, 552
   da:function(t){return t&&!t.intermezzo?({418:'418 o 419',493:'493',526:'526',552:'552'})[t.anno]||null:null;}};      // TAPPE 418, 493, 526, 552
 INFO.colosseo={d:COLOSSEO,disegna:disegnaColosseo,tappe:function(t){return !t.intermezzo&&[235,357,493].indexOf(t.anno)>=0;}};      // TAPPE 235, 357 e 493; parte sempre dall'inizio
+INFO.costantinopoli={d:COSTANTINOPOLI,disegna:disegnaCostantinopoli,tappe:function(t){return !t.intermezzo&&[330,542,630].indexOf(t.anno)>=0;}};      // TAPPE 330, 542, 630; parte sempre dall'inizio
 INFO.abitare={d:ABITARE,disegna:disegnaAbitare,tappe:function(t){return !t.intermezzo&&t.anno===235;}};      // TAPPE 235
-var ORDINE=['sanpietro','colosseo','abitare','cielo','valeriano','mura','moneta','milvio','cristianesimo','adrianopoli','goti','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
+var ORDINE=['sanpietro','colosseo','abitare','cielo','valeriano','mura','moneta','milvio','cristianesimo','costantinopoli','adrianopoli','goti','curia','navi','barbari','sacco','catalaunici','sacchi','capobon','governo','terre','acquedotti','partiti','pantheon','poitiers','roma'];      /* «San Pietro, storia di un luogo» (sanpietro) dal 21 dicembre 2026, al posto della sua prima tappa, il 235: 22 in tutto */      /* «Le mura di Roma» (mura) dal 21 dicembre 2026, al posto della sua prima tappa, il 271: 21 in tutto */      /* «Dove finirono i Romani» (partiti) dal 16 dicembre 2026, al posto della sua prima tappa, il 590: 20 in tutto */      // in ordine di storia, secondo la PRIMA tappa in cui il bottone compare (251, 260, 284, 312, 330, 378, 384, 395, 406, 410, 451, 455, 468, 476, 476 «L'esercito», 537, 609, 711; «Roma si svuota» resta in fondo, come chiesto); rimesse in fila il 29 novembre 2026 (l'utente: «perchè quella sulla malattia che è la prima che si trova è la n. 15?»: era in fila dal 542 ma si apre già dal 251; anche Curia, Adrianopoli, Barbari e «L'esercito» stavano al posto di una tappa più tarda); riordinate il 23 novembre 2026 su richiesta dell'utente, con le tre nuove (ponte Milvio, Pantheon, Curia) aggiunte lo stesso giorno; «L'altare della Vittoria» è entrata nella Curia il 26 novembre 2026: 19 in tutto
 var ICO={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>',
   prima:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.5v11l-8.5-5.5z" fill="currentColor"/></svg>',
@@ -6098,7 +6207,8 @@ var ICO={ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l1
 ICO.indietro='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5v11L8 12z" fill="currentColor"/></svg>';
 ICO.avanti='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.5v11L16 12z" fill="currentColor"/></svg>';      /* un passo indietro o avanti; Inizio e Fine hanno la sbarra */
 /* le icone degli inviti: una per infografica */
-var GLIFI={ valeriano:'<path d="M7 12l2.2-5 2.6 3 2.2-4 2.2 4 2.6-3 2.2 5z"/><rect x="7" y="13" width="14" height="2.2" rx=".6"/><path d="M9 18.5h10" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="8" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+var GLIFI={ costantinopoli:'<path d="M6 20.5h16M7.5 20.5V12h13v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12a5.5 5.5 0 0 1 11 0z"/><path d="M14 3.2v3.2M12.6 4.8h2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10.5 20.5v-4.2a3.5 3.5 0 0 1 7 0v4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  valeriano:'<path d="M7 12l2.2-5 2.6 3 2.2-4 2.2 4 2.6-3 2.2 5z"/><rect x="7" y="13" width="14" height="2.2" rx=".6"/><path d="M9 18.5h10" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="8" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/>',
   roma:'<circle cx="9" cy="10" r="2.2"/><circle cx="15" cy="8" r="2.2"/><circle cx="20" cy="13" r="2.2"/><circle cx="12" cy="16" r="2.2"/><circle cx="18" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="20" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/>',
   terre:'<rect x="4" y="5" width="11" height="10" rx="1"/><rect x="16.5" y="5" width="7.5" height="5" rx="1" opacity=".55"/><rect x="16.5" y="11.5" width="7.5" height="3.5" rx="1"/><rect x="4" y="16.5" width="7" height="6.5" rx="1" opacity=".55"/><rect x="12.5" y="16.5" width="11.5" height="6.5" rx="1" opacity=".3"/>',
   moneta:'<circle cx="14" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="14" r="6.6" opacity=".55"/>',

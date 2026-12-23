@@ -1929,3 +1929,7 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1707 | RIVA DEL TEVERE a est del Foro Boario, da terra: il suolo vicino all'acqua è una distesa liscia senza grana. |
 | 1708 | PORTICI DEL CIRCO FLAMINIO, da terra: in alcuni punti si passa ancora sotto un piano basso fra 20 cm e 1,6 m. |
 | 1709 | NON PROVATI: iPhone e Android veri, Safari, Firefox per la vista da terra; tempi per fotogramma non rimisurati (disegni e triangoli uguali). |
+| 1710 | COSTANTINOPOLI, COSTA: è quella di oggi senza moli né piazzale moderno; il porto di Teodosio (o di Eleuterio), la sua bocca e l'estensione di Sycae sono ricostruiti a mano. Manca una pianta storica libera con scala. |
+| 1711 | COSTANTINOPOLI, ABITANTI: stime lette attraverso sintesi (Koç e Ward-Perkins su Mango e Durliat), non nei libri originali. Procopio, Edifici I 1, e Teofane non letti per intero. |
+| 1712 | COSTANTINOPOLI, SCHEMI DETTI IN PAGINA: muro di Costantino, case, strade, palazzo, mura ingrandite circa quattro volte e mezzo dall'alto, colonna a sette tamburi, gente e navi. |
+| 1713 | NON PROVATI per Costantinopoli: iPhone e Android veri, Safari, Firefox. |

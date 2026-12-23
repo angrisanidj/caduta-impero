@@ -2533,3 +2533,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - A PIEDI: si salgono i gradini, le persone vicine si scostano. Il bottone dice «beta».
 - PERSONE: il passo, col ginocchio che si piega e il piede fermo a terra.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 299 (23 dicembre 2026, sera): «Costantinopoli, la nuova Roma»
+
+- DOVE: tappe del 330, del 542 e del 630.
+- LA CITTÀ DALL'ALTO: nasce, si riempie, si svuota; Corno d'Oro, Galata, porto, mura.
+- LE SCENE DA VICINO: mercato e colonna, terremoto e cantiere del 447, Nika, interno di Santa Sofia, peste, assalto del 626, neve e fuoco greco del 717-718.
+- GLI ABITANTI: la fascia sotto l'immagine mette a confronto Roma e Costantinopoli.
+- TESTI: nuovi, da rileggere.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
