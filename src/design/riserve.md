@@ -1918,3 +1918,9 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1696 | TEMPIO DELLA PACE, DATE NOSTRE: aula bruciata nel 500, portici senza tetto dal 545, colonne a terra dal 700, rotonda dal 310. Dette in scheda. |
 | 1697 | VIA SACRA DAVANTI ALLA ROTONDA: il nastro della via è un po' sollevato e sotto si vede il piede dell'edificio. C'era già. |
 | 1698 | NON PROVATI: iPhone e Android veri, Safari, Firefox per il Tempio della Pace. |
+| 1699 | INFOGRAFICHE, PESO: 157 file nuovi o cambiati, circa 15 MB; `img/infografiche` ora pesa 25 MB in tutto. Ogni infografica scarica solo le sue tavole quando si apre. Da ridurre nell'ottimizzazione finale. |
+| 1700 | FUOCO E FUMO nelle tavole (rogo, brace, incendi): ancora schematici. |
+| 1701 | CURIA, CATALAUNICI, ADRIANOPOLI: sul telefono si vede il ritaglio della tavola larga, salvo «due lettere» che ha la sua tavola quadrata. |
+| 1702 | CATALAUNICI SUL TELEFONO CORICATO: nel «giorno dopo» la citazione copre in parte un'etichetta. |
+| 1703 | CARRI: le scene del plastico fatte prima (acquedotti, patti, sacchi) hanno ancora il carro vecchio. |
+| 1704 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le infografiche rifatte. |

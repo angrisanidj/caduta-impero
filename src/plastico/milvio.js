@@ -2,7 +2,7 @@
    L di Lattanzio 44, 9 (interrotto), E di Eusebio, Storia ecclesiastica IX 9, 5-7 (di barche), Z di Zosimo II 15-16 (due meta' di legno unite da ferri).
    Sono schemi: forme dei ponti, larghezza del fiume, numero e pose delle figure sono di fantasia. Rosso Costantino, viola Massenzio */
 (function(){ var S=PL.Solidi, dado=PL.dado, V=PL.v3, PI=Math.PI, M0=function(){ return new THREE.Matrix4(); };
-var CO={veste:'#b0372c',calzoni:'#6d5238',elmo:'#b9bfc2',cresta:'#cda23e',scudo:{col:'#a82a22',bordo:'#e6cb84'}}, MA={veste:'#7c4497',calzoni:'#4d3a52',elmo:'#a9adb8',cresta:false,scudo:{col:'#6a3488',bordo:'#e4d3ea'}};
+var CO={varia:{maglia:.5,clavi:'#e2c27a',barba:.4,capelli:['#4a3323','#2f2018','#6b4a2c']},veste:'#b0372c',calzoni:'#6d5238',elmo:'#b9bfc2',cresta:'#cda23e',scudo:{col:'#a82a22',bordo:'#e6cb84'}}, MA={varia:{maglia:.5,clavi:'#e4d3ea',barba:.4,capelli:['#4a3323','#2f2018','#6b4a2c']},veste:'#7c4497',calzoni:'#4d3a52',elmo:'#a9adb8',cresta:false,scudo:{col:'#6a3488',bordo:'#e4d3ea'}};
 var MX={veste:'#efe6d2',orlo:'#c79a3c',corazza:'#c99a35',manto:'#8d1f6b',capelli:'#3b2a1c',barba:1,diadema:'#e9c654',maniche:true,fine:18,alto:2.2}, CS={veste:'#efe6d2',orlo:'#c79a3c',corazza:'#c9a24a',manto:'#b3231f',capelli:'#4a3323',diadema:'#e9c654',maniche:true,fine:18,alto:1.86};
 function uo(G,b,x,y,z,ry,posa,o){ return PL.uomo(G,Object.assign({x:x,y:y,z:z,ry:ry,posa:posa,fine:11},b,o||{})); }
 function esci(G,vista,o){ var g=new THREE.Group(); g.add(G.maglia()); return {gruppo:g,vista:vista,opzioni:Object.assign({nb:.03,raggio:30,sole:[-.55,.7,.5],csole:[1.2,1.05,.86],ccielo:[.55,.66,.84],isole:1.12,icielo:.95,amb:.2,espo:1.05},o||{}),L:1500,A:1000}; }

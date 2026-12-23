@@ -2515,3 +2515,14 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - NEL 550: l'aula bruciata, i portici senza tetto, la sala d'angolo diventata chiesa.
 - NELL'800: orti, macerie, colonne giganti a terra.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 297 (23 dicembre 2026, sera): le infografiche con le figure nuove
+
+- I BARBARI: rifatta. Popoli coi carri e le famiglie, un viaggio alla volta con la strada e le date; i Vandali fino a Cartagine e Roma; finale con le cifre e i patti.
+- DOVE FINIRONO I ROMANI: i senatori in toga che partono; il finale in tre scene.
+- LA CURIA: la sala, le due lettere di Simmaco e Ambrogio, le porte di bronzo sul carro.
+- CAMPI CATALAUNICI: l'assedio al cerchio dei carri, il rogo di selle, la partenza.
+- ADRIANOPOLI: le due versioni della morte di Valente.
+- SACCO DEL 410: alla fine il quadro di Sylvestre del 1890.
+- VALERIANO, PONTE MILVIO, POITIERS, CASE, SENZA SOLDI, ACQUEDOTTI, PANTHEON, CAPO BON, NAVI, SAN PIETRO: figure e tavole più definite.
+- IL TRIONFO DEL CRISTIANESIMO: la Curia dall'inizio, «Sant'Adriano» dal 630.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

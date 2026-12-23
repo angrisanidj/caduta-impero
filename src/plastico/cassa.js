@@ -4,15 +4,17 @@
 (function(){ var S=PL.Solidi, dado=PL.dado, V=PL.v3, PI=Math.PI, M0=function(){ return new THREE.Matrix4(); };
 function mix(a,b,t){ return '#'+new THREE.Color(a).lerp(new THREE.Color(b),Math.max(0,Math.min(1,t))).getHexString(); }
 function suolo(G,x0,x1,z0,z1,p,fh,fc){ G.tipo=3; for(var x=x0;x<x1-1e-6;x+=p) for(var z=z0;z<z1-1e-6;z+=p){ var q=function(a,b){ return [a,fh(a,b),b]; }; G.quad(q(x,z),q(x,z+p),q(x+p,z+p),q(x+p,z),fc(x+p/2,z+p/2)); } G.tipo=0; }
-function esci(G,vista,o,altro,L,A){ var g=new THREE.Group(); g.add(G.maglia()); (altro||[]).forEach(function(m){ g.add(m); }); return {gruppo:g,vista:vista,opzioni:Object.assign({nb:.03,raggio:30,sole:[-.62,.66,.5],csole:[1.2,1.02,.82],ccielo:[.58,.68,.88],isole:1.15,icielo:.95,amb:.2,espo:1.06,ombra:2048},o||{}),L:L||1500,A:A||1000}; }
-function albero(G,x,z,h,seme,pino){ var R=dado(seme||3), y=0; G.tipo=6; G.cilindro(x,y,z,h*.045,h*.5,'#7a5a3e',6); G.tipo=3; var P=new PL.Penna(G,M0(),8); for(var i=0;i<10;i++){ var a=R()*6.28,q=R()*h*.24; P.ell(V(x+Math.cos(a)*q,y+h*(.55+R()*.35),z+Math.sin(a)*q),[h*.17,h*.14,h*.17],G.tono(pino?'#566f45':'#7a9250',.24)); } G.tipo=0; }
+function esci(G,vista,o,altro,L,A,giro){ var g=new THREE.Group(); g.add(G.maglia()); (altro||[]).forEach(function(m){ g.add(m); }); if(giro){ var h=g; h.rotation.y=giro; g=new THREE.Group(); g.add(h); } return {gruppo:g,vista:vista,opzioni:Object.assign({nb:.03,raggio:30,sole:[-.62,.66,.5],csole:[1.2,1.02,.82],ccielo:[.58,.68,.88],isole:1.15,icielo:.95,amb:.2,espo:1.06,ombra:2048},o||{}),L:L||1800,A:A||1200}; }
+/* pavimento a lastre vere (la posa dei conci era troppo grande per figure da vicino) */
+function lastre(G,x0,x1,z0,z1,col){ var R=dado(17), z=z0, r=0, l=.92; G.tipo=0; G.scatola((x0+x1)/2,-.3,(z0+z1)/2,x1-x0,.28,z1-z0,0,'#7f7361'); G.tipo=7; while(z<z1){ var x=x0-(r%2)*.7; while(x<x1){ var w=1+R()*.7; G.scatola(x+w/2,-.06,z+l/2,w-.025,.06+R()*.012,l-.025,0,G.tono(col,.16)); x+=w; } z+=l; r++; } G.tipo=0; }
+function albero(G,x,z,h,seme,pino){ var R=dado(seme||3), P=new PL.Penna(G,M0(),10), i; h*=1.2; G.tipo=6; P.arto(V(x,0,z),V(x+h*.03,h*.5,z),h*.035,h*.022,'#7a5a3e'); for(i=0;i<5;i++){ var b=i*1.3+R(); P.arto(V(x+h*.02,h*.36,z),V(x+Math.cos(b)*h*.17,h*.6,z+Math.sin(b)*h*.17),h*.016,h*.008,'#7a5a3e'); } G.tipo=3; P=new PL.Penna(G,M0(),8); for(i=0;i<620;i++){ var a=R()*6.28,q=Math.sqrt(R()),w=.42+R()*.54; q*=h*.31*(Math.sin((w-.36)/.64*PI)*.9+.2); P.ell(V(x+Math.cos(a)*q,h*w,z+Math.sin(a)*q),[h*.03,h*.02,h*.03],G.tono(pino?'#5f7a48':'#7f9a52',.45),[R()*3,R()*3,R()*3]); } G.tipo=0; }
 function bue(G,x,z,ry,col,k){ var M=new THREE.Matrix4().makeTranslation(x,0,z).multiply(new THREE.Matrix4().makeRotationY(ry||0)).multiply(new THREE.Matrix4().makeScale(k||1,k||1,k||1)), P=new PL.Penna(G,M,9), y=.95, cr='#e9dfc8';
   P.ell(V(0,y,0),[.78,.42,.36],col).ell(V(.5,y+.04,0),[.4,.4,.33],col).ell(V(-.5,y,0),[.4,.39,.34],col).ell(V(.36,y+.4,0),[.26,.2,.22],col);
   P.arto(V(.8,y+.1,0),V(1.18,y-.14,0),.18,.14,col); P.ell(V(1.3,y-.22,0),[.2,.15,.14],mix(col,'#d8c8b0',.4));
   [1,-1].forEach(function(s){ P.arto(V(1.12,y+.1,s*.1),V(1.18,y+.34,s*.31),.03,.014,cr); P.arto(V(1.18,y+.34,s*.31),V(1.22,y+.55,s*.26),.014,.008,cr); });
   [[.55,.18],[.55,-.18],[-.55,.18],[-.55,-.18]].forEach(function(q){ P.arto(V(q[0],y-.2,q[1]),V(q[0],.07,q[1]),.1,.06,col); P.ell(V(q[0],.04,q[1]),[.07,.045,.06],'#3a2c20'); });
   P.arto(V(-.85,y+.1,0),V(-1.05,y-.5,0),.04,.02,col); }
-function uomo(G,x,z,ry,posa,o,y){ return PL.uomo(G,Object.assign({x:x,z:z,y:y||0,ry:ry,posa:posa,fine:11},o||{})); }
+function uomo(G,x,z,ry,posa,o,y){ return PL.uomo(G,Object.assign({x:x,z:z,y:y||0,ry:ry,posa:posa,fine:16},o||{})); }
 var CON={veste:'#b89a68',calzoni:'#8a6a46',capelli:'#4a3323'}, CON2={veste:'#8f7a52',calzoni:'#6a5238',capelli:'#2e2218',barba:1}, RO={veste:'#b0372c',calzoni:'#6d5238',elmo:'#b9bfc2',cresta:'#cda23e',scudo:{col:'#a82a22',bordo:'#e6cb84'},lancia:true};
 /* il forziere: liv da 0 (vuoto) a 1 (colmo, con le monete che traboccano); il coperchio è rovesciato all'indietro. Lungo 2 m, largo 1,1, alto 1 */
 function forziere(G,x,y,z,ry,liv,k){ k=k||1; var M=new THREE.Matrix4().makeTranslation(x,y,z).multiply(new THREE.Matrix4().makeRotationY(ry||0)).multiply(new THREE.Matrix4().makeScale(k,k,k)), P=new PL.Penna(G,M,8), R=dado(41+Math.round(liv*10)), tp=G.tipo;
@@ -27,63 +29,62 @@ function forziere(G,x,y,z,ry,liv,k){ k=k||1; var M=new THREE.Matrix4().makeTrans
   else { var nn=liv<.1?0:Math.round(liv*130); for(var j=0;j<nn;j++) P.disco(V((R()*2-1)*(.4+R()*.45),.13+(R()<.3?.04:0),(R()*2-1)*(.15+R()*.28)),V((R()-.5)*.6,1,(R()-.5)*.6),.07,.07,['#f3cc55','#e8b83c','#d9a52c'][j%3],.022); }
   if(liv>=.85){ for(var s=0;s<16;s++){ var a=R()*6.28, rr=.5+R()*.7; P.disco(V(Math.cos(a)*(1.1+rr*.6),.03,.9+Math.abs(Math.sin(a))*rr),V((R()-.5)*.4,1,(R()-.5)*.4),.1,.1,'#e8b83c',.03); } }
   G.tipo=tp; return {M:M}; }
-function sacco(G,x,z,ry,h,col){ var M=new THREE.Matrix4().makeTranslation(x,0,z).multiply(new THREE.Matrix4().makeRotationY(ry||0)), P=new PL.Penna(G,M,9); P.ell(V(0,h*.38,0),[h*.34,h*.4,h*.3],col||'#b99a6a'); P.ell(V(0,h*.78,0),[h*.2,h*.22,h*.18],col||'#b99a6a'); P.arto(V(0,h*.66,0),V(0,h*.7,0),h*.17,h*.14,'#6b2f1f'); }
+function sacco(G,x,z,ry,h,col){ var M=new THREE.Matrix4().makeTranslation(x,0,z).multiply(new THREE.Matrix4().makeRotationY(ry||0)), P=new PL.Penna(G,M,9); P.ell(V(0,h*.38,0),[h*.34,h*.4,h*.3],col||'#b99a6a'); P.ell(V(0,h*.78,0),[h*.19,h*.13,h*.17],col||'#b99a6a').arto(V(0,h*.84,0),V(.02,h*1.02,0),h*.07,h*.15,col||'#b99a6a'); P.arto(V(0,h*.82,0),V(0,h*.87,0),h*.085,h*.085,'#6b2f1f'); }
 function banco(G,x,z,ry,lungo){ lungo=lungo||3.2; G.tipo=6; var M=new THREE.Matrix4().makeTranslation(x,0,z).multiply(new THREE.Matrix4().makeRotationY(ry||0)); function b(cx,cy,cz,sx,sy,sz,col){ G.geo(new THREE.BoxGeometry(sx,sy,sz),new THREE.Matrix4().multiplyMatrices(M,new THREE.Matrix4().makeTranslation(cx,cy,cz)),col); }
   b(0,.8,0,lungo,.1,1.1,'#9a6c3a'); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){ b(q[0]*(lungo/2-.14),.4,q[1]*.44,.12,.78,.12,'#6b4526'); }); b(0,.45,0,lungo-.3,.06,.8,'#7a5230'); G.tipo=0; return M; }
 function monete(G,M,cx,cz,n,r){ var P=new PL.Penna(G,M,9); G.tipo=0; for(var i=0;i<n;i++){ var h=.88+i*.045; P.disco(V(cx,h,cz),V(0,1,0),r,r,i%2?'#e8b83c':'#f3cc55',.03); } }
 function fondoMuro(G,z,larg,alto,col,archi){ G.tipo=2; var vani=[]; for(var i=0;i<archi;i++) vani.push({u:larg/(archi+1)*(i+1),w:2.6,b:0,h:alto*.72,arco:true}); G.pannello([-larg/2,z],[larg/2,z],0,alto,vani,.9,[0,-1],col); G.tipo=2; G.scatola(0,0,z-1.2,larg,alto,.4,0,'#3e2f22'); G.tipo=0; }
 function pavimento(G,larg,prof,z0,col){ G.tipo=1; G.scatola(0,-.3,z0+prof/2,larg,.3,prof,0,col); G.tipo=0; }
+/* 23 dicembre 2026, sera (l'utente: «va migliorata la parte iniziale, sembrano troppi omini, puoi fare in HD?»): poche figure, grandi, coi corpi nuovi */
+var GENTE=[{veste:'#b89a68',capelli:'#4a3323',barba:1},{veste:'#8f7a52',capelli:'#2e2218',calzoni:'#6a5238'},{veste:'#7f8f86',capelli:'#8f877b',barba:2,manto:'#6b4a38'},{veste:'#a8604a',capelli:'#33241c'}], VR={tinta:.05,maglia:.5,ferro:'#8d9598',barba:.6,capelli:['#4a3323','#2e2218','#6b4a30']}, ROM={veste:'#b0372c',calzoni:'#6d5238',stivali:'#4a3222',elmo:'#b9bfc2',cresta:'#cda23e',varia:VR}, SCU={col:'#a82a22',bordo:'#e6cb84'};
+function saccoSu(G,x,y,z,ry,col){ var P=new PL.Penna(G,M0().makeTranslation(x,y,z).multiply(M0().makeRotationY(ry||0)),12); P.ell(V(0,0,0),[.24,.2,.36],col||'#c9ab72').ell(V(.02,.05,.3),[.13,.12,.12],col||'#c9ab72'); P.arto(V(0,.03,.36),V(0,.05,.42),.05,.075,'#8a6a3e'); }
+function anfora(G,x,y,z,h,col){ var P=new PL.Penna(G,M0().makeTranslation(x,y,z),12); P.ell(V(0,h*.45,0),[h*.21,h*.34,h*.21],col).arto(V(0,.02,0),V(0,h*.2,0),h*.05,h*.12,col).arto(V(0,h*.72,0),V(0,h*.98,0),h*.1,h*.075,col); [1,-1].forEach(function(l){ P.arto(V(l*h*.08,h*.93,0),V(l*h*.2,h*.86,0),h*.025,h*.025,col).arto(V(l*h*.2,h*.86,0),V(l*h*.17,h*.62,0),h*.025,h*.025,col); }); }
+function sala(G,col){ PL.scala=.4; lastre(G,-15,15,-3.8,14,'#d6c8aa'); G.tipo=7; G.scatola(0,0,-4,30,6.4,.4,0,'#ead9b4'); G.scatola(0,0,-3.79,30,1.15,.03,0,'#a4503c'); G.tipo=0; G.scatola(0,1.15,-3.785,30,.06,.05,0,'#f4ead0'); G.scatola(0,1.24,-3.79,30,.05,.03,0,'#6f8f7a'); G.scatola(0,0,-3.77,30,.14,.07,0,'#8a7a62');
+  for(var i=-4;i<5;i++){ G.scatola(i*3.1+.4,0,-3.72,.46,4.6,.2,0,'#f0e4c8'); G.scatola(i*3.1+.4,0,-3.7,.6,.28,.28,0,'#e2d3b2'); G.scatola(i*3.1+.4,4.3,-3.7,.62,.24,.28,0,'#f4ead0'); G.scatola(i*3.1+1.95,1.62,-3.775,1.9,1.9,.02,0,i%2?'#c98f4e':'#8fa08a'); G.scatola(i*3.1+1.95,1.72,-3.77,1.7,1.7,.02,0,'#f1e4c4'); }
+  G.tipo=6; G.scatola(-1.1,1.9,-3.55,1.9,.07,.42,0,'#7a5230'); G.scatola(-1.1,2.45,-3.55,1.9,.07,.42,0,'#7a5230'); [-2,-.2].forEach(function(x){ G.scatola(x,1.6,-3.55,.08,1.35,.42,0,'#6b4526'); }); G.tipo=0; for(i=0;i<11;i++){ var c=['#e8d9b4','#d9c49a','#efe3c4'][i%3], m=new THREE.Matrix4().makeTranslation(-1.85+(i%6)*.29,i<6?2.05:2.6,-3.5).multiply(new THREE.Matrix4().makeRotationX(PI/2)); G.geo(new THREE.CylinderGeometry(.075,.075,.4,12),m,c); } }
 PL.opere.cassa={quadri:{
-  /* la terra: aratura con i buoi, grano da mietere, covoni, una fattoria con gli alberi e un carro */
-  terra:function(){ var G=new S(), R=dado(21), i;
-    function fh(x,z){ return .06*Math.sin(x*.4)*Math.sin(z*.33); }
-    function fc(x,z){ var bx=1.2, par=Math.floor(z/.4)%2, n=Math.sin(x*1.3+z*.9)*.5+.5;
-      if(x<bx) return mix(par?'#684529':'#7e5a36','#5a3d25',n*.35);
-      if(x<bx+1.3) return mix('#a8946a','#8e9a58',.5+.5*Math.sin(z*.6+x));
-      return mix(par?'#c9a43c':'#d9b650','#b08a2c',n*.4); }
-    suolo(G,-22,22,-22,22,.4,fh,fc);
-    G.tipo=3; for(i=0;i<5;i++) G.quad([-14,.035,-1.9+i*.3],[-14,.035,-1.7+i*.3],[-5.2,.035,-1.7+i*.3],[-5.2,.035,-1.9+i*.3],'#4a3220'); G.tipo=0;
-    [[-1.9,-1.6,'#8a5a3a'],[-1.9,-.4,'#c9b99a']].forEach(function(q){ bue(G,q[0],q[1],0,q[2],1.2); });
-    var P=new PL.Penna(G,M0(),8); P.arto(V(-1.2,1.55,-2.0),V(-1.2,1.55,.2),.07,.07,'#6b4526').arto(V(-1.2,1.35,-1),V(-5.0,.55,-1),.055,.055,'#6b4526').arto(V(-5.0,.55,-1),V(-5.5,1.5,-.8),.055,.055,'#6b4526').arto(V(-5.0,.55,-1),V(-5.5,0,-1),.08,.04,'#5a5d63');
-    uomo(G,-6.3,-.8,0,'passo1',Object.assign({lancia:[.3,1,0],asta:[1.2,.2],alto:1.85,fine:12},CON)); uomo(G,-1.6,-3.0,0,'passo2',Object.assign({lancia:[.2,1,0],asta:[1.7,.3],alto:1.8,fine:12},CON2));
-    [[3.6,-4.6,.3],[5.2,-1.6,-.4],[3.6,1.0,.5],[7,-3.4,.2]].forEach(function(q,k){ uomo(G,q[0],q[1],q[2],'fermo',Object.assign({alto:1.8,fine:11,ritocca:{C:20,L:58,Bd:[22,8,18],Bs:[34,2,30]}},k%2?CON:CON2)); });
-    var Pg=new PL.Penna(G,M0(),4); for(i=0;i<2600;i++){ var gx=2.8+R()*11, gz=-16+R()*17.5; if(gz>-5.6&&gx<4.6+(gz>-2.6?1.4:0)+(gz>-.2?-1.6:0)) continue; Pg.arto(V(gx,0,gz),V(gx+(R()-.4)*.16,.5+R()*.25,gz+(R()-.5)*.1),.03,.045,['#d9b650','#c9a43c','#e4c869'][i%3]); }      // il grano ancora in piedi, davanti ai mietitori
-    for(i=0;i<12;i++){ var cx=2.0+(i%6)*1.5+R()*.3, cz=i<6?3.2:5.0; G.tipo=3; G.cilindro(cx,0,cz,.42,1.05,G.tono('#d8b448',.2),8,.16); G.cilindro(cx,.4,cz,.44,.07,'#7a5a2e',8); G.tipo=0; }
-    PL.carro(G,9,-5.2,.5); [0,1,2].forEach(function(k){ sacco(G,8.4+k*.6,-5.4+k*.15,0,.7,'#c9ab72'); });
-    G.tipo=0; G.scatola(-7,0,-10.5,9,3.4,5,0,'#e9dcbc'); G.tetto(-7,3.4,-10.5,9,5,1.6,0,'#b8683f','#e9dcbc',.4); G.scatola(-1.6,0,-10.8,4,2.4,3.4,0,'#dccfae'); G.tetto(-1.6,2.4,-10.8,4,3.4,1.2,0,'#b8683f','#dccfae',.35);
-    [[-11,-5.5,4.2],[-9.5,5,3.6],[2,-9,4.5],[11,-9,4],[11.5,5,3.8],[-11,7,4.2]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],7+k,k===1); });
-    return esci(G,{cx:.4,cz:-2.2,w:14.5,el:28,y:1},{raggio:16},null); },
-  /* le tasse: l'esattore al banco coi registri e le monete, il forziere accanto, i contribuenti in fila coi sacchi, una guardia, l'arcata di mattoni dietro */
-  tasse:function(){ var G=new S(), R=dado(33), i; pavimento(G,28,30,-5,'#d3c6aa'); fondoMuro(G,-4.4,26,5.4,'#c9a578',5);
-    var M=banco(G,0,-.6,0,3.4); var Pm=new PL.Penna(G,M0(),8); monete(G,M0().makeTranslation(0,0,-.6),-.8,0,5,.12); monete(G,M0().makeTranslation(0,0,-.6),-.4,.15,3,.12); monete(G,M0().makeTranslation(0,0,-.6),.1,-.1,7,.12);
-    G.tipo=0; G.scatola(1.0,.85,-.7,.7,.06,.5,.2,'#ece0c0'); G.scatola(1.0,.91,-.7,.64,.03,.44,.2,'#d9c9a0'); G.tipo=6; G.cilindro(.45,.86,-.45,.07,.16,'#2c2a30',8);
-    G.tipo=6; G.scatola(0,0,-2.2,.7,.55,.6,0,'#7a5230'); G.tipo=0; uomo(G,0,-2.2,-PI/2,'siede',{veste:'#efe6d2',orlo:'#7c2a55',manto:'#7c2a55',lunga:0,capelli:'#8f877b',barba:0,alto:1.78,fine:14},.45);
-    G.tipo=6; G.scatola(2.3,0,-1.9,.6,.5,.5,0,'#7a5230'); G.tipo=0; uomo(G,2.3,-1.9,-PI/2,'siede',{veste:'#c9b38f',calzoni:'#6a5238',capelli:'#2e2218',alto:1.7,fine:12},.4);
-    forziere(G,-2.9,0,-2.3,-PI/2+.15,.78,.85); sacco(G,-4.1,-1.2,0,.9,'#c9ab72'); sacco(G,-4.5,-2,0,.8,'#b99a6a');
-    var cc=[[-1.8,2.0,CON],[-.4,3.0,CON2],[1.4,2.3,CON],[2.9,3.2,CON2],[-3.0,3.2,CON]]; cc.forEach(function(c,k){ uomo(G,c[0],c[1],PI/2-.1+(k%2)*.2,k%3===2?'fermo':'porta',Object.assign({alto:1.7+R()*.12},c[2])); if(k%3!==2){ sacco(G,c[0]-.1,c[1]-.05,0,.5,'#c9ab72'); } });
-    for(i=0;i<3;i++) G.tipo=0, sacco(G,-2.2+i*.5,2.9+i*.3,i,.8,'#c9ab72'); var P=new PL.Penna(G,M0(),8);
-    uomo(G,4.2,-1.0,PI-.3,'lancia',Object.assign({},RO,{alto:1.85,fine:12})); uomo(G,-4.6,-.3,.3,'lancia',Object.assign({},RO,{alto:1.85,fine:12}));
-    return esci(G,{cx:0,cz:.3,w:11.5,el:26,y:1.35},{raggio:12,nb:.02},null); },
-  /* la paga: l'ufficiale al banco coi sacchetti di monete, la cassa dello Stato accanto, una fila di soldati che aspetta e uno che riceve */
-  paga:function(){ var G=new S(), R=dado(12), i; pavimento(G,28,30,-5,'#d6c9aa'); fondoMuro(G,-4.8,26,5.6,'#d0b184',5);
-    banco(G,.2,-1,0,3.6); G.tipo=0; [[-1.1,-.15,'#b99a6a'],[-.5,.05,'#c9ab72'],[.4,-.05,'#b99a6a']].forEach(function(s){ var M=M0().makeTranslation(s[0]+.2,.85,-1+s[1]); var P=new PL.Penna(G,M,9); P.ell(V(0,.2,0),[.24,.26,.22],s[2]).ell(V(0,.5,0),[.14,.14,.12],s[2]); P.arto(V(0,.44,0),V(0,.5,0),.12,.1,'#6b2f1f'); });
-    monete(G,M0().makeTranslation(.2,0,-1),1.1,0,6,.12); monete(G,M0().makeTranslation(.2,0,-1),1.5,.2,3,.12);
-    uomo(G,.4,-2.2,-PI/2,'parla',Object.assign({},RO,{lancia:null,scudo:null,manto:'#7c1f2a',corazza:'#b98f3c',maniche:true,elmo:'#b9bfc2',pennacchio:'#c0392b',alto:1.9,fine:14,ritocca:{Bd:[88,18,28]}}));
-    G.tipo=6; G.scatola(-2.2,0,-2.2,.7,.55,.6,0,'#7a5230'); G.tipo=0; uomo(G,-2.2,-2.2,-PI/2,'siede',{veste:'#c9b38f',calzoni:'#6a5238',capelli:'#2e2218',alto:1.7,fine:12},.4);
-    forziere(G,3.5,0,-2.4,-PI/2-.2,.7,.85);
-    /* la fila: dal banco verso sinistra, uno dopo l'altro, in due file strette */
-    for(i=0;i<6;i++){ var z=.9+i*.92, x=-1+(i>2?-.2:0)+(i%2?.12:-.12); uomo(G,i===0?.2:-2.4+i*.05-i*.25,i===0?.65:z-.2,PI/2,i===0?'parla':'lancia',Object.assign({},RO,{scudo:i%2?RO.scudo:null,alto:1.85,fine:12,ritocca:i===0?{Bd:[82,12,34]}:{}})); }
-    for(i=0;i<4;i++) uomo(G,-4.4-i*.05,-.2+i*1.0,PI/2+.3,'lancia',Object.assign({},RO,{alto:1.85,fine:11}));
-    uomo(G,2.4,1.9,PI-.2,'lancia',Object.assign({},RO,{alto:1.9,asta:[1.9,.9],bandiera:'#7c1f2a',scudo:null,fine:12}));
-    return esci(G,{cx:-.4,cz:.4,w:11.5,el:28,y:1.35},{raggio:13,nb:.02},null); },
-  /* i soldati: la colonna in marcia, file serrate, aquile e bandiere, un ufficiale a cavallo davanti */
-  soldati:function(){ var G=new S(), R=dado(77), i, j; function fh(x,z){ return .05*Math.sin(x*.3)*Math.sin(z*.4); } function fc(x,z){ var s=Math.abs(z+1.6); return s<4.6?mix('#c9b58a','#b79f72',.5+.5*Math.sin(x*1.3+z*2)):mix('#8f9a58','#7a8a48',.5+.5*Math.sin(x*.5+z*.4)); } suolo(G,-40,40,-30,30,.8,fh,fc);
-    for(j=0;j<5;j++) for(i=0;i<9;i++){ var x=8-i*1.12+R()*.1, z=-3.6+j*1.0+R()*.05; uomo(G,x,z,.0,(i+j)%2?'passo1':'passo2',Object.assign({},RO,{scudo:(i+j)%3?RO.scudo:null,alto:1.8,fine:8,asta:[1.2,.9],lancia:[.3,1,0]})); }
-    [[8.9,-1.6],[8.9,.4],[3.2,-1.6],[-2.4,-1.6]].forEach(function(q,k){ uomo(G,q[0],q[1],0,'passo1',Object.assign({},RO,{scudo:null,alto:1.85,fine:10,asta:[2.2,.9],bandiera:k%2?'#7c1f2a':'#c0392b',lancia:[0,1,0]})); });
-    PL.cavaliere(G,Object.assign({x:11.8,z:-1.3,y:0,ry:0,passo:0,lancia:true,fine:11,cavallo:{col:'#7a5233',sella:'#a8501f'},manto:'#7c1f2a',corazza:'#b98f3c'},RO,{scudo:null,pennacchio:'#c0392b'}));
-    PL.carro(G,-12.5,-1.4,0); PL.carro(G,-16.5,-.8,0);
-    [[-8,-10,4.5],[2,-11,4],[14,-9,4.2],[-14,8,4]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],9+k,k%2); });
-    return esci(G,{cx:6.2,cz:-1.5,w:12.5,el:22,y:1.2},{raggio:16,nb:.03},null); },
+  /* la terra: aratura coi buoi in primo piano, mietitori nel grano, covoni, la fattoria */
+  terra:function(){ var G=new S(), R=dado(21), i; PL.scala=.4;
+    function fh(x,z){ var s=x<1.3?.055*Math.sin(z*PI*2/.72)*Math.min(1,(1.3-x)/.5):0; return .06*Math.sin(x*.4)*Math.sin(z*.33)+s; }
+    function fc(x,z){ var n=Math.sin(x*1.3+z*.9)*.5+.5, q=.5+.5*Math.sin(z*PI*2/.72); if(x<1.3) return mix('#55381f','#8a633d',q*.8+n*.2); if(x<2.5) return mix('#a8946a','#8e9a58',.5+.5*Math.sin(z*.6+x)); return mix('#c4a046','#b08a2c',n*.4); }
+    suolo(G,-18,18,-22,12,.18,fh,fc);
+    [[-2.2,-.95,'#e6dac2',.1],[-2.2,.35,'#9a6440',.6]].forEach(function(q){ PL.cavallo(G,{x:q[0],z:q[1],ry:0,bue:true,andatura:'passo',fase:q[3],col:q[2],sella:false,fine:16,k:1.05}); });
+    var P=new PL.Penna(G,M0(),12); P.arto(V(-1.5,1.62,-1.5),V(-1.5,1.62,.9),.07,.07,'#6b4526').arto(V(-1.5,1.5,-.3),V(-5.0,.5,-.3),.06,.07,'#6b4526').arto(V(-4.4,.62,-.3),V(-5.6,1.12,-.3),.06,.045,'#6b4526').arto(V(-5.0,.5,-.3),V(-4.5,-.02,-.3),.09,.04,'#5a5d63'); [-1.25,-.65,.05,.65].forEach(function(z){ P.arto(V(-1.5,1.62,z),V(-1.42,1.1,z),.025,.025,'#5a3b24',true); });
+    uomo(G,-6.1,-.3,0,'spinge',{veste:'#b89a68',capelli:'#4a3323',barba:1,alto:1.8,corta:1}); uomo(G,-3.1,1.75,-.35,'passo2',{veste:'#8f7a52',capelli:'#2e2218',alto:1.75,lancia:[.35,1,-.2],asta:[1.2,.6]});
+    [[3.5,.8,.2,0],[4.7,-1.6,-.2,1],[3.7,-3.6,.4,2]].forEach(function(q,k){ uomo(G,q[0],q[1],q[2],'arco',Object.assign({alto:1.76,ritocca:{L:58,C:16,H:.88,Bd:[26,8,30],Bs:[44,6,26],Gd:[-10,8,14],Gs:[26,8,30]}},GENTE[q[3]])); P.arto(V(q[0]+.62,.62,q[1]+.12),V(q[0]+.78,.5,q[1]+.3),.02,.018,'#8c9296').arto(V(q[0]+.78,.5,q[1]+.3),V(q[0]+.98,.62,q[1]+.3),.018,.008,'#aab0b4'); });
+    uomo(G,2.6,3.0,-.5,'porta',{donna:1,veste:'#b0655a',velo:'#e8dcc4',lunga:true,alto:1.66}); 
+    function covone(x,z,h,ry){ var Q=new PL.Penna(G,M0().makeTranslation(x,0,z).multiply(M0().makeRotationY(ry||0)),7), q=dado(Math.round(x*9+z*31)+90), n; for(n=0;n<150;n++){ var a=q()*6.28, d=Math.sqrt(q()), b=.32*d, t=.4*d; Q.arto(V(Math.cos(a)*b*1.15,0,Math.sin(a)*b*1.15),V(Math.cos(a)*b*.55,h*.55,Math.sin(a)*b*.55),.016,.016,['#d9b650','#c39a3a','#e4c869'][n%3],true).arto(V(Math.cos(a)*b*.55,h*.55,Math.sin(a)*b*.55),V(Math.cos(a)*t,h*(.95+q()*.12),Math.sin(a)*t),.016,.03,['#e4c869','#d0a840','#c39a3a'][n%3],true); } for(n=0;n<14;n++){ var a0=n/14*6.283,a1=(n+1)/14*6.283; Q.arto(V(Math.cos(a0)*.2,h*.55,Math.sin(a0)*.2),V(Math.cos(a1)*.2,h*.55,Math.sin(a1)*.2),.035,.035,'#8a6a2e',true); } }
+    [[3.6,4.3],[4.9,3.4],[6.2,4.4],[5.3,5.4],[7.4,3.2]].forEach(function(q,k){ covone(q[0],q[1],1.15,k); });
+    var Pg=new PL.Penna(G,M0(),4); for(i=0;i<5200;i++){ var gx=3.2+R()*10, gz=-15+R()*17.3, bordo=gz>-.6?4.5:gz>-2.7?5.7:gz>-4.8?4.7:3.2; if(gx<bordo) continue; var h=.85+R()*.25, dx=.1+R()*.14; Pg.arto(V(gx,0,gz),V(gx+dx,h,gz+(R()-.5)*.1),.014,.014,['#c9a43c','#d9b650','#b8923a'][i%3],true).arto(V(gx+dx,h,gz),V(gx+dx*1.7,h+.16,gz),.032,.014,['#e4c869','#d9b650','#edd488'][i%3],true); }
+    G.tipo=0; G.scatola(-7.5,0,-13.5,6.4,2.9,4.4,0,'#e9dcbc'); G.tetto(-7.5,2.9,-13.5,6.4,4.4,1.2,0,'#b8683f','#e9dcbc',.4); G.scatola(-2.6,0,-13.8,3.4,2.1,3.4,0,'#dccfae'); G.tetto(-2.6,2.1,-13.8,3.4,3.4,.9,0,'#b8683f','#dccfae',.35); G.tipo=6; G.scatola(-7.5,0,-11.28,1.05,1.95,.1,0,'#5a3b24'); [-9.4,-5.6].forEach(function(x){ G.scatola(x,1.3,-11.28,.6,.75,.1,0,'#4a3424'); }); G.scatola(-2.6,0,-12.08,1.2,1.7,.1,0,'#5a3b24'); G.tipo=0;
+    [[-12.4,-12,3.6],[1,-14,3.2],[8.4,-17,3.2],[-4.6,-17.5,4]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],7+k,k===1); });
+    return esci(G,{cx:-.6,cz:-1.2,w:14.4,el:13,y:2.7},{raggio:15,ombra:4096,nb:.02},null); },
+  /* le tasse: l'esattore al banco, lo scriba, tre contribuenti e una guardia */
+  tasse:function(){ var G=new S(), i; sala(G,'#c08a64'); banco(G,0,-.7,0,3.1); var b=M0().makeTranslation(0,0,-.7); monete(G,b,-1.0,.1,9,.1); monete(G,b,-.76,-.12,5,.1); monete(G,b,-.62,.2,7,.1); monete(G,b,.2,.25,3,.1); var P=new PL.Penna(G,M0(),10); for(i=0;i<9;i++) P.disco(V(-.3+(i*37%10)*.05,.87,-.55+(i*53%7)*.05),V(0,1,0),.1,.1,'#f0c24a',.02);
+    G.scatola(.85,.85,-.75,.72,.05,.5,.12,'#ece0c0'); G.scatola(.85,.9,-.75,.66,.02,.44,.12,'#f6edd6'); for(i=0;i<7;i++) G.scatola(.83,.921,-.92+i*.055,.5,.004,.012,.12,'#5a4636'); G.tipo=6; G.cilindro(.33,.85,-.62,.06,.12,'#2c2a30',12); G.tipo=0;
+    G.tipo=6; G.scatola(-.1,0,-2,.62,.5,.55,0,'#7a5230'); G.scatola(1.75,0,-1.85,.55,.46,.5,0,'#7a5230'); G.tipo=0;
+    uomo(G,-.1,-1.85,-PI/2,'siede',{veste:'#f0e7d3',clavi:'#7c2a55',manto:'#7c2a55',capelli:'#8f877b',barba:2,alto:1.8,fine:20,ritocca:{Bd:[62,16,46],Bs:[40,14,56]}},.42); uomo(G,1.7,-1.7,-PI/2-.35,'siede',{veste:'#c9b38f',capelli:'#2e2218',alto:1.7,fine:18,ritocca:{L:14,Bd:[56,4,52],Bs:[44,10,52]}},.38);
+    forziere(G,-2.7,0,-1.9,.35,.78,.8);
+    uomo(G,-.75,.95,PI/2,'parla',Object.assign({alto:1.74,fine:20},GENTE[0])); uomo(G,.95,1.25,PI/2+.25,'fermo',Object.assign({alto:1.76,fine:20,ritocca:{Bd:[118,10,96]}},GENTE[1])); saccoSu(G,.98,1.62,1.0,.4); uomo(G,2.25,1.75,PI/2+.35,'fermo',{donna:1,velo:'#e6d9bf',veste:'#8f5a4a',lunga:true,alto:1.62,fine:18}); uomo(G,2.75,1.35,PI/2+.5,'fermo',{bimbo:1,veste:'#c8a86a',capelli:'#5b3f2a',alto:1.12,fine:14}); uomo(G,-2.1,1.7,PI/2-.25,'fermo',Object.assign({alto:1.72,fine:18},GENTE[2]));
+    anfora(G,-1.35,0,1.75,.95,'#b8693f'); anfora(G,-1.6,0,2.15,.9,'#c98a55'); sacco(G,.25,1.9,.4,.72,'#c9ab72'); sacco(G,-.25,2.2,1,.62,'#b99a6a');
+    uomo(G,3.5,-1.1,PI+.5,'lancia',Object.assign({},ROM,{alto:1.86,fine:18,corazza:'#8d9598',scudo:SCU,lancia:true}));
+    return esci(G,{cx:.1,cz:-.2,w:7.8,el:18,y:1.25},{raggio:9,nb:.012,ombra:4096},null,0,0,.62); },
+  /* la paga: l'ufficiale consegna un sacchetto, altri tre aspettano */
+  paga:function(){ var G=new S(), i; sala(G,'#c79870'); banco(G,.3,-.8,0,2.9); [[-.75,0,'#b99a6a'],[-.32,.16,'#c9ab72'],[-.5,-.24,'#a98a5a']].forEach(function(q){ var P=new PL.Penna(G,M0().makeTranslation(q[0]+.3,.85,-.8+q[1]),12); P.ell(V(0,.15,0),[.17,.17,.16],q[2]).ell(V(0,.36,0),[.1,.09,.09],q[2]).arto(V(0,.29,0),V(0,.32,0),.075,.075,'#6b2f1f'); }); var b=M0().makeTranslation(.3,0,-.8); monete(G,b,.7,-.1,10,.1); monete(G,b,.95,.12,6,.1); monete(G,b,1.15,-.15,8,.1);
+    uomo(G,.55,-1.75,-PI/2,'parla',{veste:'#b0372c',manto:'#7c1f2a',clamide:1,corazza:'#b98f3c',calzoni:'#6d5238',stivali:'#4a3222',capelli:'#4a3323',barba:1,alto:1.86,fine:22,ritocca:{Bd:[72,10,28]}}); G.tipo=6; G.scatola(-1.55,0,-1.95,.55,.46,.5,0,'#7a5230'); G.tipo=0; uomo(G,-1.5,-1.8,-PI/2+.3,'siede',{veste:'#c9b38f',capelli:'#8f877b',alto:1.7,fine:18,ritocca:{L:12,Bd:[56,4,52],Bs:[44,10,52]}},.38);
+    forziere(G,2.9,0,-1.9,-.35,.72,.8);
+    uomo(G,.35,.75,PI/2,'parla',Object.assign({},ROM,{elmo:0,capelli:'#4a3323',alto:1.8,fine:22,scudo:null,ritocca:{Bd:[70,12,30],Bs:[58,8,40]}})); var Ps=new PL.Penna(G,M0().makeTranslation(.42,1.34,.02),12); Ps.ell(V(0,0,0),[.13,.14,.12],'#c9ab72').ell(V(0,.17,0),[.07,.06,.06],'#c9ab72').arto(V(0,.11,0),V(0,.13,0),.055,.055,'#6b2f1f');
+    [[-1.05,1.45,-.1],[-1.95,2.0,.05]].forEach(function(q,k){ uomo(G,q[0],q[1],PI/2+q[2],'lancia',Object.assign({},ROM,{alto:1.84,fine:20,lancia:true,scudo:k?SCU:null})); }); uomo(G,2.05,1.5,PI/2+.55,'lancia',Object.assign({},ROM,{alto:1.86,fine:20,asta:[1.7,1],bandiera:'#7c1f2a',lancia:[0,1,0],corazza:'#8d9598'}));
+    return esci(G,{cx:.1,cz:-.2,w:7.8,el:18,y:1.25},{raggio:9,nb:.012,ombra:4096},null,0,0,-.62); },
+  /* i soldati: una squadra in marcia vista da vicino, un ufficiale a cavallo, il mulo coi bagagli */
+  soldati:function(){ var G=new S(), R=dado(77), i, j; function fh(x,z){ return .05*Math.sin(x*.3)*Math.sin(z*.4); } function fc(x,z){ var s=Math.abs(z+.2+.35*Math.sin(x*.35)); return s<2.7?mix('#c9b58a','#b39a6a',.5+.5*Math.sin(x*1.3+z*2)):mix('#99a35e','#7d8b49',.5+.5*Math.sin(x*.5+z*.4)); } suolo(G,-26,26,-26,14,.35,fh,fc);
+    for(j=0;j<2;j++) for(i=0;i<5;i++) uomo(G,1.9-i*1.45+j*.5+(R()-.5)*.12,-1.0+j*1.35+(R()-.5)*.1,(R()-.5)*.08,(i+j)%2?'passo1':'passo2',Object.assign({},ROM,{scudo:SCU,alto:1.84,fine:18,asta:[1.35,.95],lancia:[.18,1,.02]}));
+    uomo(G,3.6,-.2,0,'passo1',Object.assign({},ROM,{alto:1.88,fine:20,asta:[1.95,1],bandiera:'#8c1f2c',lancia:[.05,1,0],corazza:'#8d9598'}));
+    PL.cavaliere(G,Object.assign({},ROM,{x:6.0,z:-.7,y:0,ry:0,passo:0,fine:20,varia:null,cavallo:{col:'#6f4a2f',andatura:'passo',fase:.3,sella:'#8c1f2c',fine:18},manto:'#7c1f2a',clamide:1,corazza:'#b98f3c',scudo:null,pennacchio:'#c0392b'}));
+    PL.cavallo(G,{x:-7.6,z:-.3,ry:0,andatura:'passo',fase:.7,col:'#8a7a66',crine:'#4a3a2c',sella:false,fine:14,k:.86}); saccoSu(G,-7.7,1.25,-.62,PI/2,'#b99a6a'); saccoSu(G,-7.7,1.25,.05,PI/2,'#c9ab72'); uomo(G,-6.4,.35,0,'passo2',{veste:'#8f7a52',capelli:'#33241c',alto:1.74,fine:16});
+    var Pe=new PL.Penna(G,M0(),5); for(i=0;i<900;i++){ var gx=-14+R()*28, gz=R()<.35?3+R()*4:-3.4-R()*11; for(j=0;j<4;j++) Pe.arto(V(gx,0,gz),V(gx+(R()-.5)*.3,.14+R()*.24,gz+(R()-.5)*.2),.018,.005,['#7f8f45','#6d7d3a','#96a05a'][j%3],true); }
+    [[-3.2,-8.6,2.5],[2.6,-9.6,2.3],[7,-8.4,2.6],[12,-14,5]].forEach(function(t,k){ albero(G,t[0],t[1],t[2],9+k,k%2); });
+    return esci(G,{cx:2.5,cz:-.5,w:10.8,el:14,y:1.75},{raggio:14,nb:.015,ombra:4096},null); },
   c0:function(){ return cas(1); }, c1:function(){ return cas(.75); }, c2:function(){ return cas(.5); }, c3:function(){ return cas(.25); }, c4:function(){ return cas(.04); }
 }};
 function cas(liv){ var G=new S(); forziere(G,0,0,0,0,liv,1); return esci(G,{cx:0,cz:.35,w:4.0,el:44,y:.35},{raggio:5,nb:.01,amb:.26},null,760,640); }
