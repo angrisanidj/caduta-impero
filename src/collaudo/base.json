@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-23T14:47:25.806Z",
- "commit": "2347497",
- "costruzione_ms": 56714,
+ "quando": "2026-12-23T19:20:08.757Z",
+ "commit": "4fd9a76",
+ "costruzione_ms": 49084,
  "anni": {
   "235": {
    "anno": 235,
@@ -293,24 +293,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -638,10 +638,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -665,7 +665,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -725,6 +725,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -733,12 +741,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -749,15 +757,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -806,6 +806,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -822,14 +830,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -843,14 +843,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -918,6 +910,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -931,14 +931,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -959,7 +951,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -968,7 +960,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -976,7 +968,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -984,362 +976,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -1357,12 +1059,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -1377,7 +1079,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -1385,7 +1087,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -3649,14 +3351,6 @@
       },
       {
        "punti": 1,
-       "x": -433.1,
-       "z": -1054.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Orologio di Augusto (103 m)"
-      },
-      {
-       "punti": 1,
        "x": 429.7,
        "z": 391.5,
        "che": "fuori",
@@ -3790,6 +3484,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Costantino (78 m)"
+      },
+      {
+       "punti": 1,
+       "x": 304,
+       "z": -602.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (81 m)"
       }
      ],
      "tuttiCasi": [
@@ -3808,14 +3510,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Obelisco del Mausoleo di Augusto (a est dell'ingresso)"
-      },
-      {
-       "punti": 1,
-       "x": -433.1,
-       "z": -1054.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Orologio di Augusto (103 m)"
       },
       {
        "punti": 1,
@@ -5059,14 +4753,6 @@
       },
       {
        "punti": 1,
-       "x": -249,
-       "z": -376.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (103 m)"
-      },
-      {
-       "punti": 1,
        "x": -216.4,
        "z": -341.1,
        "che": "fuori",
@@ -5299,14 +4985,6 @@
       },
       {
        "punti": 1,
-       "x": -1986.6,
-       "z": 440.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (718 m)"
-      },
-      {
-       "punti": 1,
        "x": -1524.8,
        "z": -637.5,
        "che": "fuori",
@@ -5371,8 +5049,8 @@
       },
       {
        "punti": 1,
-       "x": 734.1,
-       "z": -1326.2,
+       "x": 734.2,
+       "z": -1326.3,
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Diocleziano (182 m)"
@@ -5970,6 +5648,22 @@
        "dove": "Terme di Costantino (128 m)"
       },
       {
+       "punti": 2,
+       "x": -503.6,
+       "z": -145.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": -502.9,
+       "z": -144.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (59 m)"
+      },
+      {
        "punti": 1,
        "x": 1185.4,
        "z": -1703.4,
@@ -6432,6 +6126,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Sepolcro degli Scipioni (113 m)"
+      },
+      {
+       "punti": 1,
+       "x": -1461.2,
+       "z": 30.9,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Cantine del vino (66 m)"
       },
       {
        "punti": 1,
@@ -7019,16 +6721,16 @@
     }
    },
    "tempi": {
-    "prepara": 1616,
-    "strade": 765,
-    "piani": 361,
-    "acquedotti": 15,
-    "appoggio": 52,
-    "scale": 127,
-    "ingressi": 64,
-    "ingombri": 756,
-    "facce": 320,
-    "gente": 429
+    "prepara": 1571,
+    "strade": 639,
+    "piani": 195,
+    "acquedotti": 10,
+    "appoggio": 59,
+    "scale": 102,
+    "ingressi": 102,
+    "ingombri": 1009,
+    "facce": 232,
+    "gente": 300
    },
    "dati": {
     "tappe": 59,
@@ -7043,13 +6745,13 @@
    },
    "peso": {
     "disegni": 227,
-    "triangoli": 2402874,
+    "triangoli": 2404074,
     "programmi": 93,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5328
+   "ms": 4843
   },
   "300": {
    "anno": 300,
@@ -7341,24 +7043,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -7686,10 +7388,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -7713,7 +7415,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -7773,6 +7475,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -7781,12 +7491,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -7797,15 +7507,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -7854,6 +7556,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -7870,14 +7580,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -7891,14 +7593,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -7966,6 +7660,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -7979,14 +7681,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -8007,7 +7701,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -8016,7 +7710,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -8024,7 +7718,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -8032,362 +7726,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -8405,12 +7809,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -8425,7 +7829,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -8433,7 +7837,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -10703,14 +10107,6 @@
       },
       {
        "punti": 1,
-       "x": -433.1,
-       "z": -1054.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Orologio di Augusto (103 m)"
-      },
-      {
-       "punti": 1,
        "x": 429.7,
        "z": 391.5,
        "che": "fuori",
@@ -10844,6 +10240,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Costantino (78 m)"
+      },
+      {
+       "punti": 1,
+       "x": 304,
+       "z": -602.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Terme di Costantino (81 m)"
       }
      ],
      "tuttiCasi": [
@@ -10862,14 +10266,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Obelisco del Mausoleo di Augusto (a est dell'ingresso)"
-      },
-      {
-       "punti": 1,
-       "x": -433.1,
-       "z": -1054.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Orologio di Augusto (103 m)"
       },
       {
        "punti": 1,
@@ -11969,14 +11365,6 @@
       },
       {
        "punti": 1,
-       "x": -249,
-       "z": -376.6,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Sepolcro di Bibulo (103 m)"
-      },
-      {
-       "punti": 1,
        "x": -216.4,
        "z": -341.1,
        "che": "fuori",
@@ -12166,14 +11554,6 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Acquedotti"
-      },
-      {
-       "punti": 1,
-       "x": -1986.6,
-       "z": 440.7,
-       "che": "fuori",
-       "quanto": 1,
-       "dove": "Cantine del vino (718 m)"
       },
       {
        "punti": 1,
@@ -12686,6 +12066,22 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Terme di Costantino (98 m)"
+      },
+      {
+       "punti": 2,
+       "x": -503.6,
+       "z": -145.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (60 m)"
+      },
+      {
+       "punti": 1,
+       "x": -502.9,
+       "z": -144.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico d'Ottavia (59 m)"
       },
       {
        "punti": 1,
@@ -14046,6 +13442,14 @@
        "che": "fuori",
        "quanto": 1,
        "dove": "Colosseo (71 m)"
+      },
+      {
+       "punti": 1,
+       "x": 473.7,
+       "z": 326.5,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Arco di Costantino"
       }
      ],
      "perMille": {
@@ -14073,16 +13477,16 @@
     }
    },
    "tempi": {
-    "prepara": 1455,
-    "strade": 883,
-    "piani": 218,
-    "acquedotti": 5,
-    "appoggio": 30,
-    "scale": 84,
-    "ingressi": 71,
-    "ingombri": 760,
-    "facce": 251,
-    "gente": 270
+    "prepara": 1387,
+    "strade": 574,
+    "piani": 193,
+    "acquedotti": 6,
+    "appoggio": 27,
+    "scale": 91,
+    "ingressi": 47,
+    "ingombri": 716,
+    "facce": 224,
+    "gente": 253
    },
    "dati": {
     "tappe": 59,
@@ -14097,13 +13501,13 @@
    },
    "peso": {
     "disegni": 250,
-    "triangoli": 2689065,
+    "triangoli": 2690265,
     "programmi": 93,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4541
+   "ms": 3929
   },
   "410": {
    "anno": 410,
@@ -14143,7 +13547,7 @@
        "x": -1644,
        "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 13.6,
+       "quanto": 14.1,
        "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
@@ -14152,7 +13556,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.6,
+       "quanto": 11.9,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -14414,24 +13818,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -14759,10 +14163,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -14786,7 +14190,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -14846,6 +14250,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -14854,12 +14266,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -14870,15 +14282,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -14927,6 +14331,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -14943,14 +14355,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -14964,14 +14368,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -15039,6 +14435,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -15052,14 +14456,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -15080,7 +14476,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -15089,7 +14485,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -15097,7 +14493,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -15105,362 +14501,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -15478,12 +14584,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -15498,7 +14604,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -15506,7 +14612,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -18451,16 +17557,16 @@
     }
    },
    "tempi": {
-    "prepara": 1883,
-    "strade": 932,
-    "piani": 362,
-    "acquedotti": 13,
-    "appoggio": 45,
-    "scale": 82,
-    "ingressi": 66,
-    "ingombri": 1121,
-    "facce": 280,
-    "gente": 432
+    "prepara": 1531,
+    "strade": 549,
+    "piani": 212,
+    "acquedotti": 6,
+    "appoggio": 27,
+    "scale": 67,
+    "ingressi": 54,
+    "ingombri": 777,
+    "facce": 236,
+    "gente": 302
    },
    "dati": {
     "tappe": 59,
@@ -18475,13 +17581,13 @@
    },
    "peso": {
     "disegni": 287,
-    "triangoli": 2902349,
+    "triangoli": 2903549,
     "programmi": 93,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6245
+   "ms": 4273
   },
   "550": {
    "anno": 550,
@@ -18521,7 +17627,7 @@
        "x": -1644,
        "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 13.6,
+       "quanto": 14.1,
        "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
@@ -18530,7 +17636,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.6,
+       "quanto": 11.9,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -18776,24 +17882,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -19121,10 +18227,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -19148,7 +18254,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -19208,6 +18314,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -19216,12 +18330,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -19232,15 +18346,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -19289,6 +18395,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -19305,14 +18419,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -19326,14 +18432,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -19401,6 +18499,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -19414,14 +18520,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -19442,7 +18540,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -19451,7 +18549,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -19459,7 +18557,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -19467,362 +18565,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -19840,12 +18648,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -19860,7 +18668,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -19868,7 +18676,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -22401,7 +21209,7 @@
      ]
     },
     "gente": {
-     "n": 154,
+     "n": 160,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -22817,6 +21625,14 @@
       },
       {
        "punti": 1,
+       "x": -2382.6,
+       "z": -1051.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -2339.6,
        "z": -1052.5,
        "che": "fuori",
@@ -22921,6 +21737,14 @@
       },
       {
        "punti": 1,
+       "x": -2192,
+       "z": -1068.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -1827.6,
        "z": -1084.9,
        "che": "fuori",
@@ -22953,7 +21777,7 @@
       }
      ],
      "perMille": {
-      "fuori": 154,
+      "fuori": 160,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -22977,16 +21801,16 @@
     }
    },
    "tempi": {
-    "prepara": 2194,
-    "strade": 755,
-    "piani": 232,
-    "acquedotti": 7,
-    "appoggio": 27,
-    "scale": 83,
-    "ingressi": 95,
-    "ingombri": 795,
-    "facce": 248,
-    "gente": 22
+    "prepara": 1563,
+    "strade": 506,
+    "piani": 195,
+    "acquedotti": 5,
+    "appoggio": 23,
+    "scale": 71,
+    "ingressi": 67,
+    "ingombri": 775,
+    "facce": 221,
+    "gente": 14
    },
    "dati": {
     "tappe": 59,
@@ -23001,13 +21825,13 @@
    },
    "peso": {
     "disegni": 265,
-    "triangoli": 3528097,
+    "triangoli": 3529365,
     "programmi": 93,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5342
+   "ms": 4106
   },
   "800": {
    "anno": 800,
@@ -23047,7 +21871,7 @@
        "x": -1644,
        "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 13.6,
+       "quanto": 14.1,
        "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
@@ -23056,7 +21880,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.6,
+       "quanto": 11.9,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -23302,24 +22126,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -23647,10 +22471,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -23674,7 +22498,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -23734,6 +22558,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -23742,12 +22574,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -23758,15 +22590,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -23815,6 +22639,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -23831,14 +22663,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -23852,14 +22676,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -23927,6 +22743,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -23940,14 +22764,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -23968,7 +22784,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -23977,7 +22793,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -23985,7 +22801,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -23993,362 +22809,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -24366,12 +22892,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -24386,7 +22912,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -24394,7 +22920,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -27667,16 +26193,16 @@
     }
    },
    "tempi": {
-    "prepara": 2297,
-    "strade": 828,
-    "piani": 274,
-    "acquedotti": 7,
-    "appoggio": 27,
-    "scale": 80,
-    "ingressi": 133,
-    "ingombri": 897,
-    "facce": 315,
-    "gente": 44
+    "prepara": 1857,
+    "strade": 623,
+    "piani": 189,
+    "acquedotti": 5,
+    "appoggio": 25,
+    "scale": 64,
+    "ingressi": 75,
+    "ingombri": 743,
+    "facce": 229,
+    "gente": 16
    },
    "dati": {
     "tappe": 59,
@@ -27691,13 +26217,13 @@
    },
    "peso": {
     "disegni": 276,
-    "triangoli": 3778476,
+    "triangoli": 3779744,
     "programmi": 93,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6050
+   "ms": 4819
   },
   "852": {
    "anno": 852,
@@ -27737,7 +26263,7 @@
        "x": -1644,
        "z": -1106.4,
        "che": "via 7 sotto Portico dei pellegrini",
-       "quanto": 13.6,
+       "quanto": 14.1,
        "dove": "Ponte Elio (64 m)",
        "strada": 7,
        "monumento": "porticopietro"
@@ -27746,7 +26272,7 @@
        "x": -1835.6,
        "z": -1087.1,
        "che": "via 34 sotto Portico dei pellegrini",
-       "quanto": 11.6,
+       "quanto": 11.9,
        "dove": "Portico dei pellegrini",
        "strada": 34,
        "monumento": "porticopietro"
@@ -27755,7 +26281,7 @@
        "x": -1894.6,
        "z": -846.9,
        "che": "via 11 sotto Mura leonine",
-       "quanto": 8,
+       "quanto": 8.4,
        "dove": "Mura leonine",
        "strada": 11,
        "monumento": "leonine"
@@ -28001,24 +26527,24 @@
      "casi": [
       {
        "punti": 1,
-       "x": 1207.5,
-       "z": -501,
+       "x": 458.4,
+       "z": -1046.8,
        "che": "via/vicolo",
-       "quanto": 2.1,
-       "dove": "Santa Maria Maggiore (106 m)"
+       "quanto": 1.6,
+       "dove": "Dioscuri del Quirinale (420 m)"
       },
       {
        "punti": 1,
-       "x": -205,
-       "z": -332.2,
+       "x": 414.5,
+       "z": -1005.9,
        "che": "via/vicolo",
-       "quanto": 1.4,
-       "dove": "Sepolcro di Bibulo (41 m)"
+       "quanto": 0.9,
+       "dove": "Dioscuri del Quirinale (361 m)"
       }
      ]
     },
     "strade.inclinate": {
-     "n": 60,
+     "n": 59,
      "soglia": "sezioni delle vie con pendenza di traverso oltre il 15% (orli a più di 2 m), in gruppi di 30 m; quanto = pendenza in %",
      "tolleranza": 0,
      "casi": [
@@ -28346,10 +26872,10 @@
       },
       {
        "punti": 3,
-       "x": 462.5,
-       "z": -1060.9,
+       "x": 451.9,
+       "z": -1051.1,
        "che": "via 6 inclinata di traverso",
-       "quanto": 30,
+       "quanto": 29,
        "dove": "Dioscuri del Quirinale (404 m)"
       },
       {
@@ -28373,7 +26899,7 @@
        "x": -1895.7,
        "z": -851.8,
        "che": "via 11 inclinata di traverso",
-       "quanto": 27,
+       "quanto": 26,
        "dove": "Mura leonine"
       },
       {
@@ -28433,6 +26959,14 @@
        "dove": "Mura leonine"
       },
       {
+       "punti": 6,
+       "x": 240.6,
+       "z": -166.4,
+       "che": "via 8 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+      },
+      {
        "punti": 1,
        "x": 244.8,
        "z": -214.3,
@@ -28441,12 +26975,12 @@
        "dove": "Foro di Augusto e tempio di Marte Ultore (89 m)"
       },
       {
-       "punti": 6,
-       "x": 240.6,
-       "z": -166.4,
-       "che": "via 8 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro di Augusto e tempio di Marte Ultore (83 m)"
+       "punti": 1,
+       "x": -265.4,
+       "z": 416.3,
+       "che": "via 22 inclinata di traverso",
+       "quanto": 21,
+       "dove": "Foro Boario"
       },
       {
        "punti": 1,
@@ -28457,15 +26991,7 @@
        "dove": "Arco degli Argentari (62 m)"
       },
       {
-       "punti": 1,
-       "x": -265.4,
-       "z": 416.3,
-       "che": "via 22 inclinata di traverso",
-       "quanto": 20,
-       "dove": "Foro Boario"
-      },
-      {
-       "punti": 2,
+       "punti": 3,
        "x": -247.9,
        "z": 420.9,
        "che": "via 22 inclinata di traverso",
@@ -28514,6 +27040,14 @@
       },
       {
        "punti": 1,
+       "x": -240.4,
+       "z": 124.3,
+       "che": "via 17 inclinata di traverso",
+       "quanto": 18,
+       "dove": "Taberne del vico Iugario"
+      },
+      {
+       "punti": 1,
        "x": -1183.4,
        "z": 5239.1,
        "che": "via 2 inclinata di traverso",
@@ -28530,14 +27064,6 @@
       },
       {
        "punti": 1,
-       "x": -240.4,
-       "z": 124.3,
-       "che": "via 17 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
        "x": 568.8,
        "z": 689.8,
        "che": "via 20 inclinata di traverso",
@@ -28551,14 +27077,6 @@
        "che": "via 20 inclinata di traverso",
        "quanto": 17,
        "dove": "Arco di Dolabella e Silano"
-      },
-      {
-       "punti": 2,
-       "x": -393.8,
-       "z": 816,
-       "che": "via 30 inclinata di traverso",
-       "quanto": 17,
-       "dove": "Santa Sabina (83 m)"
       },
       {
        "punti": 1,
@@ -28626,6 +27144,14 @@
       },
       {
        "punti": 1,
+       "x": -393.8,
+       "z": 816,
+       "che": "via 30 inclinata di traverso",
+       "quanto": 16,
+       "dove": "Santa Sabina (83 m)"
+      },
+      {
+       "punti": 1,
        "x": -1517,
        "z": -4782,
        "che": "via 0 inclinata di traverso",
@@ -28639,14 +27165,6 @@
        "che": "via 0 inclinata di traverso",
        "quanto": 15,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -2009,
-       "z": 427.1,
-       "che": "via 3 inclinata di traverso",
-       "quanto": 15,
-       "dove": "Cantine del vino (727 m)"
       },
       {
        "punti": 1,
@@ -28667,7 +27185,7 @@
      ]
     },
     "strade.sospese": {
-     "n": 27,
+     "n": 11,
      "soglia": "orli delle vie più di 50 cm sopra la quota normale (1 m sopra il terreno disegnato), col vuoto sotto; in gruppi di 30 m; quanto = cm oltre la quota normale",
      "tolleranza": 0,
      "casi": [
@@ -28676,7 +27194,7 @@
        "x": 457.3,
        "z": -1045.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 190,
+       "quanto": 165,
        "dove": "Dioscuri del Quirinale (418 m)"
       },
       {
@@ -28684,7 +27202,7 @@
        "x": -1509.3,
        "z": -4784.2,
        "che": "orlo della via 0 sospeso",
-       "quanto": 167,
+       "quanto": 145,
        "dove": "Ponte Milvio"
       },
       {
@@ -28692,362 +27210,72 @@
        "x": 478.9,
        "z": -1087.2,
        "che": "orlo della via 6 sospeso",
-       "quanto": 149,
+       "quanto": 141,
        "dove": "Terme di Diocleziano (426 m)"
-      },
-      {
-       "punti": 1,
-       "x": 467.9,
-       "z": -1055.1,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 143,
-       "dove": "Dioscuri del Quirinale (433 m)"
       },
       {
        "punti": 1,
        "x": -1530.2,
        "z": -4856,
        "che": "orlo della via 0 sospeso",
-       "quanto": 141,
+       "quanto": 140,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1545.6,
-       "z": -4851.5,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 103,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1512.6,
-       "z": -4738,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 86,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1789.7,
-       "z": -576.8,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 83,
-       "dove": "Mura leonine (120 m)"
-      },
-      {
-       "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
-       "quanto": 75,
-       "dove": "Arco di Tito"
-      },
-      {
-       "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      }
-     ],
-     "tuttiCasi": [
-      {
-       "punti": 1,
-       "x": 457.3,
-       "z": -1045.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 190,
-       "dove": "Dioscuri del Quirinale (418 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1509.3,
-       "z": -4784.2,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 167,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 478.9,
-       "z": -1087.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 149,
-       "dove": "Terme di Diocleziano (426 m)"
       },
       {
        "punti": 1,
        "x": 467.9,
        "z": -1055.1,
        "che": "orlo della via 6 sospeso",
-       "quanto": 143,
+       "quanto": 129,
        "dove": "Dioscuri del Quirinale (433 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1530.2,
-       "z": -4856,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 141,
-       "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -1236.7,
-       "z": 5267.2,
-       "che": "orlo della via 2 sospeso",
-       "quanto": 125,
-       "dove": "San Paolo fuori le mura (1549 m)"
-      },
-      {
-       "punti": 1,
-       "x": 1152.4,
-       "z": 679,
-       "che": "orlo della via 20 sospeso",
-       "quanto": 114,
-       "dove": "Santo Stefano Rotondo (272 m)"
-      },
-      {
-       "punti": 1,
-       "x": 446,
-       "z": -1034.7,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 110,
-       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
        "x": -1545.6,
        "z": -4851.5,
        "che": "orlo della via 0 sospeso",
-       "quanto": 103,
+       "quanto": 102,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": -230.7,
-       "z": -383,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 90,
-       "dove": "Sepolcro di Bibulo (95 m)"
       },
       {
        "punti": 1,
        "x": -1512.6,
        "z": -4738,
        "che": "orlo della via 0 sospeso",
-       "quanto": 86,
+       "quanto": 83,
        "dove": "Ponte Milvio"
-      },
-      {
-       "punti": 1,
-       "x": 994.2,
-       "z": -1567.2,
-       "che": "orlo della via 6 sospeso",
-       "quanto": 86,
-       "dove": "Horti Sallustiani (141 m)"
       },
       {
        "punti": 1,
        "x": -1789.7,
        "z": -576.8,
        "che": "orlo della via 11 sospeso",
-       "quanto": 83,
+       "quanto": 79,
        "dove": "Mura leonine (120 m)"
       },
       {
        "punti": 1,
-       "x": -222.9,
-       "z": -399,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 80,
-       "dove": "Sepolcro di Bibulo (104 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1901.6,
-       "z": -850.4,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 79,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 1,
-       "x": 424.2,
-       "z": -1014.3,
+       "x": 446,
+       "z": -1034.7,
        "che": "orlo della via 6 sospeso",
-       "quanto": 78,
-       "dove": "Dioscuri del Quirinale (373 m)"
-      },
-      {
-       "punti": 2,
-       "x": -1846.3,
-       "z": -696.6,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 77,
-       "dove": "Mura leonine"
-      },
-      {
-       "punti": 2,
-       "x": 253.1,
-       "z": 194.5,
-       "che": "orlo della via 14 sospeso",
        "quanto": 75,
-       "dove": "Arco di Tito"
+       "dove": "Dioscuri del Quirinale (403 m)"
       },
       {
        "punti": 1,
-       "x": -1164.9,
-       "z": 5238.2,
+       "x": -1236.7,
+       "z": 5267.2,
        "che": "orlo della via 2 sospeso",
-       "quanto": 74,
-       "dove": "San Paolo fuori le mura (1499 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1209.1,
-       "z": 1263.7,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 67,
-       "dove": "Torri di Leone IV sul Tevere (143 m)"
-      },
-      {
-       "punti": 1,
-       "x": -390.3,
-       "z": 819.7,
-       "che": "orlo della via 30 sospeso",
-       "quanto": 65,
-       "dove": "Santa Sabina (83 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1640.8,
-       "z": -318.9,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 62,
-       "dove": "Cantine del vino (327 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1804.8,
-       "z": -1087.3,
-       "che": "orlo della via 7 sospeso",
-       "quanto": 59,
-       "dove": "Portico dei pellegrini"
-      },
-      {
-       "punti": 1,
-       "x": -1614.1,
-       "z": -248.7,
-       "che": "orlo della via 11 sospeso",
-       "quanto": 58,
-       "dove": "Cantine del vino (255 m)"
+       "quanto": 64,
+       "dove": "San Paolo fuori le mura (1549 m)"
       },
       {
        "punti": 1,
        "x": -247,
        "z": 92.6,
        "che": "orlo della via 41 sospeso",
-       "quanto": 57,
+       "quanto": 52,
        "dove": "Taberne del vico Iugario"
-      },
-      {
-       "punti": 1,
-       "x": -584.7,
-       "z": -1539.4,
-       "che": "orlo della via 0 sospeso",
-       "quanto": 56,
-       "dove": "Mausoleo di Augusto (134 m)"
-      },
-      {
-       "punti": 1,
-       "x": -1188.6,
-       "z": 1241.3,
-       "che": "orlo della via 10 sospeso",
-       "quanto": 50,
-       "dove": "Torri di Leone IV sul Tevere (113 m)"
       }
      ]
     },
@@ -29065,12 +27293,12 @@
        "dove": "Santo Stefano Rotondo (277 m)"
       },
       {
-       "punti": 2,
+       "punti": 3,
        "x": -389.9,
        "z": 818.5,
        "che": "gradino lungo la via 30",
-       "quanto": 47,
-       "dove": "Santa Sabina (94 m)"
+       "quanto": 48,
+       "dove": "Santa Sabina (91 m)"
       },
       {
        "punti": 4,
@@ -29085,7 +27313,7 @@
        "x": -227.5,
        "z": 84.5,
        "che": "gradino lungo la via 41",
-       "quanto": 20,
+       "quanto": 23,
        "dove": "Taberne del vico Iugario"
       },
       {
@@ -29093,7 +27321,7 @@
        "x": 233.4,
        "z": 214.8,
        "che": "gradino lungo la via 19",
-       "quanto": 17,
+       "quanto": 18,
        "dove": "Arco di Tito"
       }
      ]
@@ -31810,7 +30038,7 @@
      ]
     },
     "gente": {
-     "n": 232,
+     "n": 245,
      "soglia": "passanti (6 fotogrammi) fuori da vie, vicoli, monumenti e piazze, sotto il suolo o dentro una casa; quanto = per mille delle figure; fra due giri lo stesso anno varia di circa 15 per mille",
      "tolleranza": 20,
      "casi": [
@@ -32570,6 +30798,14 @@
       },
       {
        "punti": 1,
+       "x": -2382.6,
+       "z": -1051.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -2339.6,
        "z": -1052.5,
        "che": "fuori",
@@ -32674,6 +30910,14 @@
       },
       {
        "punti": 1,
+       "x": -2192,
+       "z": -1068.4,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Mura leonine"
+      },
+      {
+       "punti": 1,
        "x": -1827.6,
        "z": -1084.9,
        "che": "fuori",
@@ -32708,6 +30952,22 @@
        "punti": 1,
        "x": -1969.4,
        "z": -1083,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico dei pellegrini"
+      },
+      {
+       "punti": 1,
+       "x": -1839.5,
+       "z": -1089.1,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico dei pellegrini"
+      },
+      {
+       "punti": 1,
+       "x": -1870.5,
+       "z": -1088.6,
        "che": "fuori",
        "quanto": 1,
        "dove": "Portico dei pellegrini"
@@ -32802,6 +31062,14 @@
       },
       {
        "punti": 1,
+       "x": -1835.4,
+       "z": -1084.6,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico dei pellegrini"
+      },
+      {
+       "punti": 1,
        "x": -1719.7,
        "z": -1101,
        "che": "fuori",
@@ -32866,6 +31134,22 @@
       },
       {
        "punti": 1,
+       "x": -1928.5,
+       "z": -1085.7,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico dei pellegrini"
+      },
+      {
+       "punti": 1,
+       "x": -1845.3,
+       "z": -1085,
+       "che": "fuori",
+       "quanto": 1,
+       "dove": "Portico dei pellegrini"
+      },
+      {
+       "punti": 1,
        "x": -2256.3,
        "z": -1070.3,
        "che": "fuori",
@@ -32882,7 +31166,7 @@
       }
      ],
      "perMille": {
-      "fuori": 232,
+      "fuori": 245,
       "sotto": 0,
       "casa": 0,
       "acqua": 0
@@ -32906,16 +31190,16 @@
     }
    },
    "tempi": {
-    "prepara": 3534,
-    "strade": 926,
-    "piani": 253,
-    "acquedotti": 10,
-    "appoggio": 33,
-    "scale": 98,
-    "ingressi": 85,
-    "ingombri": 1031,
-    "facce": 415,
-    "gente": 104
+    "prepara": 1765,
+    "strade": 630,
+    "piani": 301,
+    "acquedotti": 11,
+    "appoggio": 27,
+    "scale": 78,
+    "ingressi": 94,
+    "ingombri": 814,
+    "facce": 245,
+    "gente": 60
    },
    "dati": {
     "tappe": 59,
@@ -32930,18 +31214,18 @@
    },
    "peso": {
     "disegni": 264,
-    "triangoli": 3788989,
+    "triangoli": 3790257,
     "programmi": 93,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 7858
+   "ms": 5021
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 37094,
+  "ms": 22485,
   "errori": 0,
   "testi": []
  },

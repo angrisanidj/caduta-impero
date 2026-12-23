@@ -35,7 +35,7 @@ function suStrada(x,z){
   for(var i=0;i<S.length;i++){ var b=STRADE_BB[i]; if(x<b[0]||x>b[2]||z<b[1]||z>b[3]) continue;
     var L=S[i], w=(W[i]||.5)*1.0;      // fino all'orlo (prima 0,95: le guardie del 593 sul bordo della Flaminia affondavano di un metro nel nastro della strada)
     for(var k=0;k<L.length-1;k++){ var ax=L[k][0], az=L[k][1], dx=L[k+1][0]-ax, dz=L[k+1][1]-az, l2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l2));
-      if(Math.hypot(x-ax-dx*t,z-az-dz*t)<w) return RM.hSuolo(x,z)+.1-(RM.viaBassa?RM.viaBassa(x,z):0); } }      // RM.viaBassa (js/base.js, 18 dicembre 2026, riserva 1478): dentro l'area Capitolina il clivo scende al suolo
+      if(Math.hypot(x-ax-dx*t,z-az-dz*t)<w){ var qs=RM.VIE_BASSE&&RM.quotaStrada?RM.quotaStrada(x,z):null; return qs!=null?qs:RM.VIE_BASSE?RM.hSuolo(x,z)+.035:RM.hSuolo(x,z)+.1-(RM.viaBassa?RM.viaBassa(x,z):0); } } }      // RM.viaBassa (js/base.js, 18 dicembre 2026, riserva 1478): dentro l'area Capitolina il clivo scende al suolo
   return -1e9;
 }
 /* figure a blocchi, come le statue di js/monumenti.js (s=1: uomo alto 1,85 m, cavallo lungo 2,2 m): le «pedine», che restano sui telefoni, nel gradino «bassa» e per le folle.

@@ -3666,7 +3666,7 @@ function muroDiocleziano(B){
    25 cm (scelta nostra) e largo 60 cm, salvo dove entra l'Argileto, fra la Curia e la basilica Emilia (8 m sul lato nord), dove la via entra in piano. Prima un rettangolo di 125 x 50 m */
 var FR_PIAZZA=[[.92,8.52],[3.85,8.99],[5.04,9.43],[4.76,11.63],[4.66,12.37],[4.30,12.75],[3.07,12.63],[1.69,12.49],[-1.82,12.18],[-3.92,12.01],[-6.25,12.01],[-6.09,11.21],[-6.21,11.20],[-6.13,10.68],[-4.91,10.76],[-4.66,8.02],[-4.56,7.69],[-1.47,8.14]];
 function piazzaForoRomano(B){
-  var P0=FR_PIAZZA, n=P0.length, C=[-1,11.2], a=.1, g=.025, w=.06, TR=RM.col(0xa9adb0), lt0=B.lt, k;      // TR (21 dicembre 2026, seconda mano): un grigio appena freddo perché sotto il sole caldo della scena arrivi al grigio chiaro appena caldo della fotografia (circa #bcbbb6, fascicolo dei pavimenti §2); con 0xbdb8ac a schermo veniva color crema
+  var P0=FR_PIAZZA, n=P0.length, C=[-1,11.2], a=RM.VIE_BASSE?.052:.1, g=.025, w=.06, TR=RM.col(0xa9adb0), lt0=B.lt, k;      // TR (21 dicembre 2026, seconda mano): un grigio appena freddo perché sotto il sole caldo della scena arrivi al grigio chiaro appena caldo della fotografia (circa #bcbbb6, fascicolo dei pavimenti §2); con 0xbdb8ac a schermo veniva color crema
   B.lt=.36; for(k=0;k<n;k++){ var p=P0[k], q=P0[(k+1)%n], ny=(q[0]-C[0])*(p[1]-C[1])-(p[0]-C[0])*(q[1]-C[1]);      // il piano, a ventaglio dal punto C (il contorno è visibile tutto da lì); ogni spicchio con la faccia in su
     if(ny<0) B.tri([C[0],a,C[1]],[q[0],a,q[1]],[p[0],a,p[1]],TR); else B.tri([C[0],a,C[1]],[p[0],a,p[1]],[q[0],a,q[1]],TR); } B.lt=lt0;
   for(k=0;k<n;k++){ var A=P0[k], Q=P0[(k+1)%n], dx=Q[0]-A[0], dz=Q[1]-A[1], L=Math.hypot(dx,dz), nx=dz/L, nz=-dx/L, mx=(A[0]+Q[0])/2-C[0], mz=(A[1]+Q[1])/2-C[1];
@@ -7427,7 +7427,7 @@ var M=[
            delle bestie della rampa (circa 2.700 triangoli in tutto); come quelle, solo negli anni dello scarico */
         var lin=((window.RM_TOPO||{}).strade||[])[35], gp=o.g.position;
         if(lin && lin.length>1 && RM.hSuolo){ var Bk=new RM.Costruttore(), A0=lin[0], A1=lin[lin.length-1], LL=Math.hypot(A1[0]-A0[0],A1[1]-A0[1]), ux=(A1[0]-A0[0])/LL, uz=(A1[1]-A0[1])/LL;
-          var bestia=function(x,z,ry,carico){ var y=RM.hSuolo(x,z)+.1-gp.y; Bk.dentro(x-gp.x,y,z-gp.z,ry,function(){
+          var bestia=function(x,z,ry,carico){ var y=RM.hSuolo(x,z)+RM.VIA_SU-gp.y; Bk.dentro(x-gp.x,y,z-gp.z,ry,function(){
             palla(Bk,.04,0,.1,0,MULO,.85,.9,1.9,6);
             [-1,1].forEach(function(a){ [-1,1].forEach(function(b){ arto(Bk,[a*.022,.07,b*.055],[a*.022,0,b*.058],.009,.008,MULO,4,false); }); });
             arto(Bk,[0,.11,.06],[0,.155,.1],.017,.013,MULO,5,false); palla(Bk,.021,0,.155,.118,MULO,.8,.8,1.5,5);
@@ -7436,7 +7436,7 @@ var M=[
           /* I mulattieri (28 novembre 2026; l'utente vuole anche chi guida le bestie). IPOTESI, come il bovaro delle chiatte (js/vita.js): nessuna fonte letta li nomina.
              Un uomo a piedi ogni due o tre bestie, sul lato esterno della stradella, all'altezza del collo della bestia; la figura comune della gente (RM.figura.uomo), ferma,
              in lana non tinta. Quanti e dove camminano è schema, detto nella scheda */
-          var posti=RM.testaccio.mulattieri=[], uomo=function(x,z,ry,k){ posti.push([x-gp.x,z-gp.z,RM.hSuolo(x,z)+.1-gp.y,ry,k]); };      // fatti più sotto, quando c'è RM.figura (js/vita.js si carica dopo)
+          var posti=RM.testaccio.mulattieri=[], uomo=function(x,z,ry,k){ posti.push([x-gp.x,z-gp.z,RM.hSuolo(x,z)+RM.VIA_SU-gp.y,ry,k]); };      // fatti più sotto, quando c'è RM.figura (js/vita.js si carica dopo)
           for(q2=0;q2<8;q2++){ var sA=1+q2*2.5; if(sA>LL-.6) break; bestia(A0[0]+ux*sA+uz*.09,A0[1]+uz*sA-ux*.09,ryA,true);      // all'andata, a destra
             if(q2%3===0) uomo(A0[0]+ux*(sA+.08)+uz*.22,A0[1]+uz*(sA+.08)-ux*.22,ryA,q2); }
           for(q2=0;q2<3;q2++){ var sR=3.2+q2*6; bestia(A0[0]+ux*sR-uz*.09,A0[1]+uz*sR+ux*.09,ryR,false);      // al ritorno, scariche

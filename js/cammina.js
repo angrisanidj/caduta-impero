@@ -10,7 +10,7 @@
 'use strict';
 var RM=window.RM; if(!RM || RM.guasto || !RM.vincoloCamera || !RM.vincoloCamera.piedi || !RM.camera || !RM.controlli || !RM.renderer) return;
 var PV=RM.vincoloCamera.piedi, cam=RM.camera, ctl=RM.controlli, tela=RM.renderer.domElement, B=document.body, PI=Math.PI;
-var OCCHIO=.17, RAG=.045, PASSO=.05, ACQUA_MIN=-.42, NEAR=.035, FOV_P=60, SUB=.02, DT=17.2, V_CAM=.4, V_CORRI=1.2, V_LEV=.6, SU=60*PI/180, GIU=50*PI/180;
+var OCCHIO=.17, RAG=.045, PASSO=.09, ACQUA_MIN=-.42, NEAR=.035, FOV_P=60, SUB=.02, DT=17.2, V_CAM=.4, V_CORRI=1.2, V_LEV=.6, SU=60*PI/180, GIU=50*PI/180;
 var MENO=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]moto=1/.test(location.search));
 var S={fase:null, x:0, z:0, y:0, yv:0, yaw:0, pitch:0, vx:0, vz:0, meta:null, volo:null, rotella:0, joy:{x:0,y:0}, tasti:{}, salvato:null, entrata:null, anno:null, tAnno:0, ferma:0, fine:0};
 var io=false, ultimaScheda=0, schede=0;      // io: le chiamate nostre a RM.vola; ultimaScheda: l'ora dell'ultima scheda aperta da un clic (il clic sul monumento non fa camminare)
@@ -31,7 +31,7 @@ var cx=0, cz=0, pf=0, PO={x:0,z:0};      // cx, cz, pf: dove si può andare, e l
 function libera(x,z,piede){      // true: il corpo sta libero (muri esatti di js/camera.js e piani sopra la testa); false: no; null: la pianta di qui non è pronta
   var st=PV.spingi(x,z,piede,PO); if(st===2) return null; if(st!==0) return false; st=PV.piani(x,z,piede); if(st===2) return null; return st===0; }
 function murati(x,z,piede){ var l=libera(x,z,piede); return l===true?0:(l===null?99:1); }      // per le prove
-function piedeIn(x,z,rif){ var g=RM.hSuolo(x,z), p=PV.pavimento(x,z,rif); return p>g?p:g; }
+function piedeIn(x,z,rif){ var g=RM.hSuolo(x,z), p=PV.pavimento(x,z,rif), q=RM.quotaStrada?RM.quotaStrada(x,z):null; if(q!=null && q>g && q<=Math.max(rif,g)+PASSO) g=q; return p>g?p:g; }      // 23 dicembre 2026, sera: sul lastricato delle vie si cammina sopra, non sul suolo sotto
 function prova(nx,nz){      // 0 si può (cx, cz, pf), 1 urto, 2 la pianta di là non è pronta
   var x=nx, z=nz, f, r, i, q;      // il corpo che entra in un muro viene spinto fuori, lungo il muro (si scivola); la quota del piede si rifà a ogni spinta
   for(i=0;i<3;i++){
@@ -43,7 +43,7 @@ function prova(nx,nz){      // 0 si può (cx, cz, pf), 1 urto, 2 la pianta di l�
      if(r===3) return 1; if(r===0) break; x=PO.x; z=PO.z; }
   if(i===3) return 1;
   if(f<S.y-.003){ for(i=0;i<3;i++){ r=PV.spingi(x,z,f,PO); if(r===2) return 2; if(r===3) return 1; if(r===0) break; x=PO.x; z=PO.z; if(!PV.pronto(x,z)) return 2; f=piedeIn(x,z,S.y); if(f>S.y+PASSO+.002||f<ACQUA_MIN) return 1; } if(i===3) return 1; }      // scendendo, atterrati i muri si contano di nuovo dalla quota nuova: dopo un salto il corpo non resta dentro la faccia che ha appena scavalcato (r15, avversario)
-  q=PV.piani(x,z,f); if(q===2) return 2; if(q) return 1;
+  q=PV.piani(x,z,f); if(q===2) return 2; if(q && PV.piani(S.x,S.z,S.y)!==1) return 1;      // chi si trova già sotto un piano basso può sempre uscirne
   cx=x; cz=z; pf=f; return 0; }
 function accetta(){ S.x=cx; S.z=cz; S.y=pf; }
 function avanza(sx,sz){
@@ -94,7 +94,7 @@ if(riq){
   lev=crea('div','levetta','',riq); lev.id='levetta'; lev.hidden=true; lev.setAttribute('aria-label','Levetta per camminare'); levPunto=crea('i','','',lev);
 }
 function dici(t,quanto){ if(!aiuto) return; aiuto.textContent=t; aiuto.hidden=!t; aiuto.classList.remove('via'); clearTimeout(aiutoT); if(quanto) aiutoT=setTimeout(function(){ aiuto.classList.add('via'); setTimeout(function(){ if(aiuto.classList.contains('via')) aiuto.hidden=true; },900); },quanto); }
-function aiutoTesto(){ return B.classList.contains('tocco')?'Un dito per guardare, la levetta per camminare. Tocca il suolo per andare lì.':'Trascina per guardare. W A S D o le frecce per camminare, Maiusc per correre. Clic sul suolo per andare lì. Esc per salire.'; }
+function aiutoTesto(){ return (B.classList.contains('tocco')?'Un dito per guardare, la levetta per camminare. Tocca il suolo per andare lì.':'Trascina per guardare. W A S D o le frecce per camminare, Maiusc per correre. Clic sul suolo per andare lì. Esc per salire.')+' Versione beta: qualche punto è ancora da sistemare.'; }
 /* ---- il volo d'entrata e il piano vicino ---- */
 var lerp=function(a,b,t){ return a+(b-a)*t; }, dolce=function(t){ return t*t*(3-2*t); };
 function fovP(){ var a=cam.aspect||1.6; return a<.9?Math.min(80,60+(0.9-a)*70):FOV_P; }      // in verticale (telefono) il campo orizzontale scenderebbe a 33 gradi: si allarga la veduta fino a circa 75 gradi in verticale
@@ -137,7 +137,7 @@ function parti(p){      // la pianta è pronta: il volo verso il punto trovato
 function esci(opz){
   opz=opz||{}; if(!S.fase) return; var f=S.fase, x=S.x, z=S.z;
   S.tasti={}; S.joy.x=S.joy.y=0; S.meta=null; S.vx=S.vz=0; S.rc=null; S.cerca=null; if(torna) torna.hidden=true; if(lev) lev.hidden=true; dici('',0);
-  B.classList.remove('a-piedi'); if(btn){ btn.setAttribute('aria-pressed','false'); btn.title='Scendi a piedi nella città'; }
+  B.classList.remove('a-piedi'); if(btn){ btn.setAttribute('aria-pressed','false'); btn.title='Scendi a piedi nella città: versione beta, in prova'; }
   RM.cameraPiedi=false; PV.attiva(false); etichetteRipristina();
   if(f==='prepara'){ S.fase=null; ripristina(); return; }
   S.fase='esce'; S.fine=performance.now(); S.volo=null;

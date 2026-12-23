@@ -2526,3 +2526,10 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - VALERIANO, PONTE MILVIO, POITIERS, CASE, SENZA SOLDI, ACQUEDOTTI, PANTHEON, CAPO BON, NAVI, SAN PIETRO: figure e tavole più definite.
 - IL TRIONFO DEL CRISTIANESIMO: la Curia dall'inizio, «Sant'Adriano» dal 630.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 298 (23 dicembre 2026, sera): la vista da terra, versione beta
+
+- STRADE: nel Foro, al Colosseo e nelle vie dell'età tarda il lastricato poggia sul terreno; niente più vuoto sotto.
+- PIAZZA DEL FORO: il fosso fra via e piazza non c'è più, resta un gradino di 25 cm.
+- A PIEDI: si salgono i gradini, le persone vicine si scostano. Il bottone dice «beta».
+- PERSONE: il passo, col ginocchio che si piega e il piede fermo a terra.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

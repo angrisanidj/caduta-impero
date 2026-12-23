@@ -1946,6 +1946,24 @@ RM.quotaStrada=function(x,z){ var M=RM.magliaStrade; if(!M) return null; var Q=R
     if(Math.abs(d)<1e-12) continue; var l1=((bz-cz2)*(x-cx2)+(cx2-bx)*(z-cz2))/d, l2=((cz2-az)*(x-cx2)+(ax-cx2)*(z-cz2))/d, l3=1-l1-l2;
     if(l1<-1e-6||l2<-1e-6||l3<-1e-6) continue; var y=l1*P2.getY(L[q])+l2*P2.getY(L[q+1])+l3*P2.getY(L[q+2]); if(best===null||y>best) best=y; }
   return best!==null && sopraPiazza(x,z,23)>.35 ? best+.018 : best; };      // sulla piazza del circo Flaminio chi cammina sta sulle lastre, 15 cm sopra il nastro della via 23 (giu, più sopra)
+/* Le vie posate a terra (23 dicembre 2026, sera; l'utente, camminando: «A livello di terreno ci sono una marea di bug», con quattro catture: strade che fanno da ponte, vuoto sotto).
+   Il nastro nasceva 1 m sopra il suolo disegnato, senza fianchi: un margine contro lo sfarfallio visto dall'alto, ma da terra sotto si vedeva il vuoto. Qui si abbassa fino a RM.VIA_SU (35 cm)
+   sopra il suolo, dove il suolo lo permette: un campo a celle di 20 m (D: di quanto si può scendere, al più GIU_V) misurato sui triangoli del nastro, nella posizione stretta e in quella
+   larga; il campo cambia al più di 7 mm di scena per unità, così le vie che si incrociano scendono insieme e restano nell'ordine di prima. Sulla piazza del circo Flaminio, dove il nastro
+   era già basso, scende quanto le lastre (3 cm di scena). Chi legge RM.quotaStrada (gente, vicoli, soglie, scene) trova già la quota nuova. ?vie=alte torna a prima. */
+RM.VIE_BASSE=!/[?&]vie=alte/.test(location.search); RM.VIA_SU=RM.VIE_BASSE?.035:.1;
+function abbassaVie(){ var M=RM.magliaStrade; if(!RM.VIE_BASSE || !M || !RM.hSuolo) return; var g=M.geometry, P=g.attributes.position.array, A=g.attributes.aAlt.array, I=g.index.array, GIU_V=.065, C=2, x0=1e9, z0=1e9, x1=-1e9, z1=-1e9, i, t, q, t0=performance.now();
+  [P,A].forEach(function(V){ for(i=0;i<V.length;i+=3){ if(V[i]<x0) x0=V[i]; if(V[i]>x1) x1=V[i]; if(V[i+2]<z0) z0=V[i+2]; if(V[i+2]>z1) z1=V[i+2]; } });
+  x0-=C; z0-=C; var nx=Math.ceil((x1-x0)/C)+2, nz=Math.ceil((z1-z0)/C)+2, D=new Float32Array(nx*nz).fill(GIU_V), k4=.007*C, kd=k4*1.414;
+  function segna(x,y,z){ var c=Math.floor((z-z0)/C)*nx+Math.floor((x-x0)/C), d; d=y-RM.hSuolo(x,z)-RM.VIA_SU; if(sopraPiazza(x,z,23)>-.2) d=Math.min(.03,d+RM.VIA_SU-.006); if(d<0) d=0; if(d<D[c]) D[c]=d; }
+  [P,A].forEach(function(V){ for(t=0;t<I.length;t+=3){ var a=I[t]*3, b=I[t+1]*3, c=I[t+2]*3; if(a===b||b===c||a===c) continue;
+    var n=Math.max(2,Math.min(12,Math.ceil(Math.max(Math.hypot(V[a]-V[b],V[a+2]-V[b+2]),Math.hypot(V[c]-V[b],V[c+2]-V[b+2]),Math.hypot(V[a]-V[c],V[a+2]-V[c+2]))/.45))), u, w;
+    for(u=0;u<=n;u++) for(w=0;w<=n-u;w++){ var l=u/n, m=w/n, o=1-l-m; segna(V[a]*l+V[b]*m+V[c]*o,V[a+1]*l+V[b+1]*m+V[c+1]*o,V[a+2]*l+V[b+2]*m+V[c+2]*o); } } });
+  for(q=0;q<2;q++){ var j, k, v; for(j=0;j<nz;j++) for(k=0;k<nx;k++){ i=j*nx+k; v=D[i]; if(k) v=Math.min(v,D[i-1]+k4); if(j){ v=Math.min(v,D[i-nx]+k4); if(k) v=Math.min(v,D[i-nx-1]+kd); if(k<nx-1) v=Math.min(v,D[i-nx+1]+kd); } D[i]=v; }
+    for(j=nz-1;j>=0;j--) for(k=nx-1;k>=0;k--){ i=j*nx+k; v=D[i]; if(k<nx-1) v=Math.min(v,D[i+1]+k4); if(j<nz-1){ v=Math.min(v,D[i+nx]+k4); if(k<nx-1) v=Math.min(v,D[i+nx+1]+kd); if(k) v=Math.min(v,D[i+nx-1]+kd); } D[i]=v; } }
+  function giuIn(x,z){ var fx=(x-x0)/C-.5, fz=(z-z0)/C-.5, ix=Math.max(0,Math.min(nx-2,Math.floor(fx))), iz=Math.max(0,Math.min(nz-2,Math.floor(fz))), a=Math.max(0,Math.min(1,fx-ix)), b=Math.max(0,Math.min(1,fz-iz)), o=iz*nx+ix; return (D[o]*(1-a)+D[o+1]*a)*(1-b)+(D[o+nx]*(1-a)+D[o+nx+1]*a)*b; }
+  [P,A].forEach(function(V){ for(i=0;i<V.length;i+=3) V[i+1]-=giuIn(V[i],V[i+2]); });
+  g.attributes.position.needsUpdate=true; g.attributes.aAlt.needsUpdate=true; RM.vieGiu={giuIn:giuIn, ms:Math.round(performance.now()-t0)}; }
 RM.posa=function(){
   if(RM.suolo) return;
   posaSuolo(); rivaMilvio(); ripianiVie(RIPIANI.concat(RM.ripianiMon||[],[RIP_COLLE]));      // 17 dicembre 2026: in fondo il colle del Campidoglio (RIP_COLLE)      // RM.ripianiMon (9 dicembre 2026, riserva 863): i piani sotto i monumenti, da js/monumenti.js
@@ -1964,7 +1982,7 @@ RM.posa=function(){
      battuti di terra (Meneghini, src/testi/dossier/vie-medioevo.md): battuta a est dei templi di largo Argentina, non nel tratto lungo il portico di Pompeo, di cui la fonte non dice */
   function tenuta(i){ return function(x,z){ if(TENUTE.indexOf(i)>=0) return 1; if(i===49) return RM.sfuma(-72,-66,x); var dm=PEL.length>1?RM.distLinea(x,z,PEL,false):1e9; return 1-RM.sfuma(3,6,dm); }; }
   var pezzi=stradeIncroci(fitta,tenuta,matStrada);      // 3 dicembre 2026: prima RM.nastro per ogni via, intero (si veda sopra, «Strade e incroci»)
-  unisciStrade(pezzi); RM.nVertStrade=RM.magliaStrade?RM.magliaStrade.geometry.attributes.position.count:0;
+  unisciStrade(pezzi); RM.nVertStrade=RM.magliaStrade?RM.magliaStrade.geometry.attributes.position.count:0; abbassaVie();
   if(FIUME_VAR){ RM.curvaFiume=new THREE.CatmullRomCurve3(RM.FIUME.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35); magliaFiume(); }      // la stessa curva che RM.nastro faceva per il fiume
   else RM.curvaFiume=RM.nastro(RM.FIUME,5.6,RM.matFiume,0,-.5).userData.curva;
 };

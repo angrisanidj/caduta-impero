@@ -2604,7 +2604,7 @@ var VIE_ERBA=[], vieMin=null, vieMag=null;
    viene dal posto delle case. I vicoli stanno nella stessa maglia delle strade (RM.magliaStrade): nessun disegno e nessun programma in più. Solo con la veste (RM.VESTE). */
 RM.vicoli=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.hSuolo) return null;
-  var HW=.22, HW0=.075, ALZA=[.05,.062], hq=RM.hSuolo, lotti={}, hash={}, HC=6, t0=performance.now();
+  var HW=.22, HW0=.075, ALZA=RM.VIE_BASSE?[.012,.018]:[.05,.062], TOL=RM.VIE_BASSE?.008:.03, hq=RM.hSuolo, lotti={}, hash={}, HC=6, t0=performance.now();
   isolati.forEach(function(b,n){ if(b.gq==null && b.fronte==null) return; if(b.gq!=null) lotti[b.gq+','+b.gi+','+b.gj]=n; var r=Math.hypot(b.w,b.d)/2+.1, x, z;      // le case a filo delle vie (b.fronte) non fanno vicoli ma li fermano
     for(x=Math.floor((b.x-r)/HC);x<=Math.floor((b.x+r)/HC);x++) for(z=Math.floor((b.z-r)/HC);z<=Math.floor((b.z+r)/HC);z++) (hash[(x+500)*2048+z+500]||(hash[(x+500)*2048+z+500]=[])).push(n); });
   var VUOTA=[]; function vicine(x,z){ return hash[(Math.floor(x/HC)+500)*2048+Math.floor(z/HC)+500]||VUOTA; }
@@ -2694,12 +2694,13 @@ RM.vicoli=(function(){
         var ax=qo.x+nx*qo.off, az=qo.z+nz*qo.off, bx=qi.x+nx*qi.off, bz=qi.z+nz*qi.off, lg=Math.hypot(bx-ax,bz-az); if(lg<1e-4) return;
         var T=1+.5/lg, tE=-1, tC=-1, t, c;
         for(t=0;t<=T;t+=.02/lg){ c=RM.campoStrade(ax+(bx-ax)*t,az+(bz-az)*t); if(tE<0 && c.e<-.03) tE=t; if(c.c<-.02){ tC=t; break; } }
-        if(tE<0) return; if(tC<0) tC=T; if(tC<tE+.01/lg) tC=tE+.01/lg;
+        if(tE<0) return; var sghembo=(RM.campoStrade(ax,az).e-RM.campoStrade(bx,bz).e)/lg<.35;      // il vicolo arriva quasi parallelo alla via: la rampa la taglierebbe di traverso, e la soglia sta 6 cm più su
+        if(tC<0) tC=T; if(tC<tE+.01/lg) tC=tE+.01/lg;
         function nuova(tt){ var cx=ax+(bx-ax)*tt, cz=az+(bz-az)*tt, q={x:cx-nx*qi.off, z:cz-nz*qi.off, off:qi.off, hw:qi.hw, st:qi.st, at:qi.at};
           q.lx=cx+nx*q.hw; q.lz=cz+nz*q.hw; q.rx=cx-nx*q.hw; q.rz=cz-nz*q.hw;
-          var yc=RM.quotaStrada(cx,cz), yl=RM.quotaStrada(q.lx,q.lz), yr=RM.quotaStrada(q.rx,q.rz); if(yc===null) yc=hq(cx,cz)+.1;
-          var su=(col?.007:.015)+(e?0:.004); q.ly=(yl!==null?yl:yc)+su; q.ry=(yr!==null?yr:yc)+su; q.sg=1; return q; }      // 7-19 cm: le due famiglie, e i due pezzi di un vicolo che attraversa la via, a 4 cm l'uno dall'altro
-        var tO=-1; for(t=tE;t>=0;t-=.02/lg){ var xo=ax+(bx-ax)*t, zo=az+(bz-az)*t; if(Math.min(RM.campoStrade(xo,zo).e,RM.campoStrade(xo+nx*qi.hw,zo+nz*qi.hw).e,RM.campoStrade(xo-nx*qi.hw,zo-nz*qi.hw).e)>.005){ tO=t; break; } }      // e la rampa sale fuori dal nastro della via, che così non la taglia
+          var yc=RM.quotaStrada(cx,cz), yl=RM.quotaStrada(q.lx,q.lz), yr=RM.quotaStrada(q.rx,q.rz); if(yc===null) yc=hq(cx,cz)+RM.VIA_SU;
+          var su=(col?.007:.015)+(e?0:.004)+(RM.VIE_BASSE?(sghembo?.014:.008):0); q.ly=(yl!==null?yl:yc)+su; q.ry=(yr!==null?yr:yc)+su; q.sg=1; return q; }      // 7-19 cm: le due famiglie, e i due pezzi di un vicolo che attraversa la via, a 4 cm l'uno dall'altro
+        var tO=-1; for(t=tE;t>=0;t-=.02/lg){ var xo=ax+(bx-ax)*t, zo=az+(bz-az)*t; if(Math.min(RM.campoStrade(xo,zo).e,RM.campoStrade(xo+nx*qi.hw,zo+nz*qi.hw).e,RM.campoStrade(xo-nx*qi.hw,zo-nz*qi.hw).e)>(RM.VIE_BASSE?.03:.005)){ tO=t; break; } }      // e la rampa sale fuori dal nastro della via, che così non la taglia
         var qE=nuova(tE), qC=nuova(tC), qO=tO>=0&&tO<tE-.005/lg?nuova(tO):null, k, sk, kx, kz; if(qO){ qO.ly=qE.ly; qO.ry=qE.ry; }
         else for(k=e-dir;k>=0&&k<n&&Math.abs(k-e)<=6;k-=dir){ sk=s[k]; kx=sk.x+nx*sk.off; kz=sk.z+nz*sk.off; sk.ly=qE.ly; sk.ry=qE.ry; sk.sg=1;      // il vicolo comincia già sul nastro della via: si alzano i campioni fino al primo fuori dal nastro
           if(Math.min(RM.campoStrade(kx,kz).e,RM.campoStrade(kx+nx*sk.hw,kz+nz*sk.hw).e,RM.campoStrade(kx-nx*sk.hw,kz-nz*sk.hw).e)>.005) break; }
@@ -2716,7 +2717,7 @@ RM.vicoli=(function(){
       for(w=2;w<n;w++){ var ok=w-u<=24; for(j=u+1;ok&&j<w;j++){ var A2=s[u], B2=s[w], C2=s[j], pA=A2.x*nz-A2.z*nx, pB=B2.x*nz-B2.z*nx, f=Math.abs(pB-pA)>1e-6?(C2.x*nz-C2.z*nx-pA)/(pB-pA):(j-u)/(w-u);      // la frazione si misura sulla lunghezza, non sul numero dei campioni (quelli della soglia sono fitti)
           var dL=C2.ly-(A2.ly+(B2.ly-A2.ly)*f), dR=C2.ry-(A2.ry+(B2.ry-A2.ry)*f);
           if(C2.sg && (dL>.002 || dR>.002)){ ok=false; break; }      // sulla soglia la retta non scende più di 2 cm sotto il campione: sotto c'è il lastricato
-          if(Math.abs(dL)>.03 || Math.abs(dR)>.03 || Math.abs(C2.hw-(A2.hw+(B2.hw-A2.hw)*f))>.025 || Math.abs(C2.off-(A2.off+(B2.off-A2.off)*f))>.025 || C2.at!==A2.at){ ok=false; break; } }
+          if(Math.abs(dL)>TOL || Math.abs(dR)>TOL || Math.abs(C2.hw-(A2.hw+(B2.hw-A2.hw)*f))>.025 || Math.abs(C2.off-(A2.off+(B2.off-A2.off)*f))>.025 || C2.at!==A2.at){ ok=false; break; } }
         if(!ok){ u=w-1; tieni.push(u); } }
       tieni.push(n-1);
       var base=V.length/3; nTratti++;
@@ -2768,7 +2769,7 @@ var PIAZZE=piazzeFonti(); function piazzeFonti(){ return [      // 12 dicembre 2
   {nome:'Circo Flaminio', at:-.6, cella:.6, senzaVicoli:true, sopra:23, salta:{ottaviapropileo:1,calderari:1,porticofilippo:1}, p:RM.PIAZZA_FLAMINIO}]; }      // terzo giro (20 dicembre 2026): il lastricato passa sotto l'edificio dei Calderari e ne è il pavimento, e arriva al piede del podio di Filippo      // 20 dicembre 2026 (giro fra Marcello e Balbo): la piazza arriva fino alle colonne dei portici (t 0; prima si fermava a 12 m, dove le fonti mettono la cunetta: Pasqui 1910, p. 243, platea di travertino fra la fila delle colonne e una cunetta a 11 m); verso il fiume resta com'era; la via 23 ora corre in quella fascia e sopra la piazza è travertino (sopra: la piazza non si ferma al suo nastro come alle altre vie, vi entra di 50 cm); contorno in js/base.js, RM.PIAZZA_FLAMINIO.      // 18 dicembre 2026 (piazza del circo Flaminio, fascicolo src/testi/dossier/fori-e-riva-tevere.md, sezioni 13.3 e 13.7, contorno A): lastricato di travertino come il Foro Olitorio (Notizie degli Scavi 1888, 1906, 1910: platea di travertino vista da piazza delle Scuole a piazza Cenci); 280 x 83 m, dalla via lungo i portici (12 m dalla fronte del portico d'Ottavia) ai gradini del tempio dei Castori; la larghezza è una scelta nostra dentro la forchetta letta (60-100 m), il capo nord-ovest non è letto (schema); a sud-est la piazza si ferma a propileo e teatro di Marcello (le loro scatole la tagliano); la via 23 vi passa sopra come la 47 sul Foro Olitorio; cella 0,6 (griglia di 6 m invece di 3): con 3 m la piazza costava 5.264 triangoli, il doppio del tetto della consegna; la trama delle lastre segue il mondo e non la griglia, e il suolo disegnato qui ha un vertice ogni 45 m: cambia solo l'orlo, tagliato ogni 6 m; senzaVicoli: i vicoli fra le case vicine si fermano all'orlo (prima uno attraversava il lastricato verso il teatro di Marcello, coplanare con la piazza)
 RM.piazze=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !RM.campoStrade || !RM.MONUMENTI) return null;
-  var C=.3, ALZA=.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
+  var C=.3, ALZA=RM.VIE_BASSE?.015:.05, hq=RM.hSuolo, celle={}, V=[], UV=[], NO=[], AT=[], AL=[], TP=[], IX=[], nc=0;
   var ROTONDI={ercolevincitore:1};      // 5 dicembre 2026: per il tempio rotondo l'ingombro è il cerchio, non il quadrato che lo contiene (la piazza arriva al piede dei gradini)
   var OB=RM.MONUMENTI.filter(function(o){ return o.g && o.g.geometry; }).map(function(o){ var g=o.g.geometry; if(!g.boundingBox) g.computeBoundingBox(); var b=g.boundingBox; o.g.updateMatrixWorld(true);
     var I=new THREE.Matrix4().copy(o.g.matrixWorld).invert(); return {id:o.id, b:b, I:I, tondo:!!ROTONDI[o.id], cx:(b.min.x+b.max.x)/2, cz:(b.min.z+b.max.z)/2, r:Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2}; });
@@ -2891,14 +2892,14 @@ ACCESSI=ACCESSI.concat([
   ["portaostienseovest",-56.46,190.31,-60.72,186.23,null,[270.6,309]],["portaostienseovest",-55.63,191.44,-52.68,195.47,'punta',[270.6,309]]]);
 RM.accessi=(function(){
   if(!RM.VESTE || !RM.magliaStrade || !ACCESSI.length) return null;
-  var HW=.175, ALZA=.056, PS=.4, hq=RM.hSuolo, V=[], UV=[], NO=[], AT=[], IX=[], AL=[], TP=[], n=0;
+  var HW=.175, ALZA=RM.VIE_BASSE?.021:.056, PS=.4, hq=RM.hSuolo, V=[], UV=[], NO=[], AT=[], IX=[], AL=[], TP=[], n=0;
   function anni(id){ var st=(D.MONUMENTI||{})[id], dal=-1e5, al=1e5, i; if(!st) return [dal,al]; if(st[0][1]==='assente' && st.length>1) dal=st[1][0]-6;
     for(i=1;i<st.length;i++) if(st[i][1]==='assente' && st[i][0]>dal+6){ al=st[i][0]; break; } return [dal,al]; }
   ACCESSI.forEach(function(A){ var x0=A[1], z0=A[2], x1=A[3], z1=A[4], L=Math.hypot(x1-x0,z1-z0); if(L<.05) return; var ux=(x1-x0)/L, uz=(z1-z0)/L, nx=-uz, nz=ux;
     var Y=A[6]||anni(A[0]), punta=A[5]==='punta', m=Math.max(2,Math.ceil(L/PS)), base=V.length/3, i;      // le porte minori portano gli anni e la punta (si veda sopra)
     /* l'ultimo tratto sale (o scende) fino alla quota del nastro della via, preso 1,5 m dentro la via: il capo non resta sotto il marciapiede né lo scavalca */
     var qv=(!punta && RM.quotaStrada)?RM.quotaStrada(x1+ux*.15,z1+uz*.15):null, rampa=Math.min(L,1);
-    function y(x,z,t){ var s=hq(x,z)+ALZA; if(qv==null || t<L-rampa) return s; var f=(t-(L-rampa))/rampa; return s+(qv-.004-s)*f; }
+    function y(x,z,t){ var s=hq(x,z)+ALZA; if(qv==null || t<L-rampa) return s; var f=(t-(L-rampa))/rampa; return s+(qv-(RM.VIE_BASSE?.006:.004)-s)*f; }
     for(i=0;i<=m;i++){ var t=L*i/m, hw=punta?HW*Math.max(.08,Math.min(1,(L-t)/2)):HW, cx=x0+ux*t, cz=z0+uz*t, lx=cx+nx*hw, lz=cz+nz*hw, rx=cx-nx*hw, rz=cz-nz*hw, yc=hq(cx,cz);      // a punta: gli ultimi 20 m si stringono
       V.push(lx,y(lx,lz,t),lz, rx,y(rx,rz,t),rz); AL.push(cx,yc-.3,cz, cx,yc-.3,cz); TP.push(Y[0],Y[1],Y[0],Y[1]); UV.push(.12,i/2,.88,i/2); NO.push(0,1,0,0,1,0); AT.push(-.8,-.8);      // -0,8 (5 dicembre 2026): lo shader delle strade li fa viottoli lastricati con l'orlo, che si leggono sul battuto
       if(i>0){ var a=base+(i-1)*2, e1x=V[(a+2)*3]-V[a*3], e1z=V[(a+2)*3+2]-V[a*3+2], e2x=V[(a+1)*3]-V[a*3], e2z=V[(a+1)*3+2]-V[a*3+2];

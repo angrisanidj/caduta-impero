@@ -188,7 +188,7 @@
     if(PIEDI){ var vv=new Map(); if(vecchi) vecchi.forEach(function(t,k){ vv.set(k,t); }); riq.forEach(function(t,k){ if(t.pronto) vv.set(k,t); }); vecchi=vv.size?vv:null; } else vecchi=null;      // a piedi la pianta di prima resta finché la nuova si fa a fette (r15)
     riq.clear(); ultimo=null; coda.length=0; ha=false; chiesto=null; versione++; } });      // ogni anno ha le sue case e i suoi monumenti: la pianta si rifà quando serve
   /* ---- A piedi (js/cammina.js) ---- */
-  var PASSO=.05, ALTEZZA=.19;      // il piede sale fino a 50 cm; la testa è 1,9 m sopra il piede
+  var PASSO=.09, ALTEZZA=.19;      // il piede sale fino a 90 cm (23 dicembre 2026, sera; prima 50: l'utente «non si può salire su un gradino»; i podi del modello hanno gradini alti fino a 80 cm); la testa è 1,9 m sopra il piede
   function cellaDi(x,z){ var r=riquadro(x,z); if(!r||!r.pronto) return null; return r.cel[Math.floor((z-r.z0)/C)*NC+Math.floor((x-r.x0)/C)]||0; }
 
   /* ---- i tratti di muro esatti (22 dicembre 2026, giro r15; l'utente: «senza però "penetrare" negli edifici») ----
@@ -257,7 +257,7 @@
       if(best<1e-4) break; x+=bx*(best+.0005); z+=bz*(best+.0005); }
     if(it===6) return 3; if(it>0){ o.x=x; o.z=z; return 1; } return 0; }
   var RN2=[]; (function(){ for(var k=0;k<16;k++) RN2.push(Math.cos(k*Math.PI/8)*R2, Math.sin(k*Math.PI/8)*R2); })();
-  function pianoPt(x,z,piede){ var c=cellaDi(x,z); if(c===null) return 2; if(!c) return 0; var lo2=piede+PASSO+.07, hi=piede+H2, k, v;
+  function pianoPt(x,z,piede){ var c=cellaDi(x,z); if(c===null) return 2; if(!c) return 0; var lo2=piede+PASSO+.005, hi=piede+H2, k, v;
     for(k=0;k<c.c.length;k++){ v=c.c[k]; if(v>lo2 && v<hi && !sotto(c,v,piede,piede+PASSO)) return 1; }
     if(c.f) for(k=0;k<c.f.length;k++){ v=c.f[k]; if(v>lo2 && v<hi && !sotto(c,v,piede,piede+PASSO)) return 1; }
     return 0; }
@@ -265,7 +265,7 @@
   var piedi={
     pronto:function(x,z){ var r=riquadro(x,z); return !!(r&&r.pronto); },
     pavimento:function(x,z,piede){ var c=cellaDi(x,z); if(c===null) return NaN; if(!c) return -1e9; var best=-1e9, lim=piede+PASSO+1e-4, k, v; if(c.f) for(k=0;k<c.f.length;k++){ v=c.f[k]; if(v<=lim && v>best) best=v; } for(k=0;k<c.c.length;k++){ v=c.c[k]; if(v<=lim && v>best) best=v; } return best; },
-    parete:function(x,z,piede){ var c=cellaDi(x,z); if(c===null) return 2; if(!c) return 0; var w=c.w, lo=piede+PASSO, lo2=piede+PASSO+.07, hi=piede+ALTEZZA, k, v; for(k=0;k<w.length;k+=2) if(w[k]<=hi && w[k+1]>=lo) return 1;
+    parete:function(x,z,piede){ var c=cellaDi(x,z); if(c===null) return 2; if(!c) return 0; var w=c.w, lo=piede+PASSO, lo2=piede+PASSO+.03, hi=piede+ALTEZZA, k, v; for(k=0;k<w.length;k+=2) if(w[k]<=hi && w[k+1]>=lo) return 1;
       for(k=0;k<c.c.length;k++){ v=c.c[k]; if(v>lo2 && v<hi && !sotto(c,v,piede,lo)) return 1; } if(c.f) for(k=0;k<c.f.length;k++){ v=c.f[k]; if(v>lo2 && v<hi && !sotto(c,v,piede,lo)) return 1; }      // falde, tettoie e sporti sotto 1,9 m dal piede (22 dicembre 2026, giro r11): una superficie piana tra 1,2 e 1,9 m sopra il piede è un tetto sulla testa; più in basso è un gradino o il raccordo di una rampa (ponti), che si sale o si scarta col salto massimo
       return 0; },
     soffitto:function(x,z,piede,alto){ var c=cellaDi(x,z); if(!c) return false; var lo=piede+ALTEZZA, hi=piede+(alto||1.2), k; for(k=0;k<c.c.length;k++) if(c.c[k]>lo && c.c[k]<hi) return true; return false; },

@@ -42,7 +42,7 @@ RM.vitaFattore=1;          // un altro modulo può diradare la gente per un mome
 RM.vitaEvita=[];           // e tenerla lontana da un luogo: {x, z, r} in unità della scena (oltre alle scene accese, che la vita evita da sola)
 
 /* Le strade sono un nastro 1 m sopra il terreno disegnato (RM.nastro(…,.1) in js/base.js): chi cammina su una strada sta su quel nastro, se no ci affonda (24 novembre 2026) */
-function hVia(x,z){ var a=RM.hRapida(x,z); return RM.hSuolo?Math.max(a,RM.hSuolo(x,z)+.1):a; }
+function hVia(x,z){ var a=RM.hRapida(x,z); return RM.hSuolo?Math.max(a,RM.hSuolo(x,z)+RM.VIA_SU):a; }
 /* vie campionate a passo costante, con la quota del nastro in ogni punto: a ogni fotogramma basta un'interpolazione (prima due quote per persona, per fotogramma) */
 var vie=RM.STRADE.map(function(s,i){
   var cv=new THREE.CatmullRomCurve3(s.map(function(p){ return new THREE.Vector3(p[0],0,p[1]); }),false,'catmullrom',.35), L=cv.getLength(), p=cv.getSpacedPoints(Math.max(2,Math.round(L/2))), y=new Float32Array(p.length), k;
@@ -752,6 +752,7 @@ var VOLTI_T=['{ float fgW=max(length(dFdx(vFg)),length(dFdy(vFg))); float fgV=1.
   '    else fgC*=0.82+0.34*fgN(vec2(an*20.0,q.y*46.0));',
   '    fgC*=1.0-0.28*(1.0-smoothstep(0.0,0.10,abs(q.y-1.475)))*step(1.5,fgK)*(1.0-step(2.5,fgK))*(1.0-step(0.5,fgO))*step(q.y,1.50); }',      // il collo sotto il mento
   '  diffuseColor.rgb=mix(fgB,fgC,fgV); }'].join(String.fromCharCode(10));
+var PASSI_VERI=!/[?&]passi=prima/.test(location.search);
 function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), A=String.fromCharCode(10);
   m.onBeforeCompile=function(sh){ sh.uniforms.uPasso=uPasso;
     sh.vertexShader=sh.vertexShader.replace('#include <common>',['#include <common>','attribute float oscilla; attribute float fisso; attribute float fase; attribute float moto; attribute vec3 posa; uniform float uPasso;',VOLTI?'varying vec3 vFg; varying vec3 vFk;':''].join(A))
@@ -762,10 +763,12 @@ function matFigure(){ var m=new THREE.MeshLambertMaterial({vertexColors:true}), 
         'float pg=(ao>1.5 && (due>0.5 || abs(lt-sg)<0.1))?1.0:0.0;',      // questo braccio è piegato (posaVertice, più sopra)
         'if(pg>0.5 && transformed.y<0.1125){ vec3 q=transformed; q.y-=0.1115; float b=alz>0.5?-2.8:(due>0.5?-1.3:-1.1); float cb=cos(b), sb=sin(b); transformed=vec3(q.x,q.y*cb-q.z*sb+0.1115,q.y*sb+q.z*cb); }',
         'transformed.x+=posa.z*(transformed.y<0.092?sin(1.5708*max(transformed.y,0.0)/0.092):1.0-0.6*smoothstep(0.092,0.145,transformed.y));',
-        'if(ao>0.5){ float br=step(1.5,ao); float pv=mix(0.092,0.138,br); float an=sin(fP)*moto*mix(0.42,-0.32,br)*sign(oscilla)*(1.0-mix(0.75,1.0,alz)*pg);',
+        'if(ao>0.5){ float br=step(1.5,ao); float pv=mix(0.092,0.138,br); float an=sin(fP)*moto*mix(0.42,-0.32,br)*sg*(1.0-mix(0.75,1.0,alz)*pg);',
+        PASSI_VERI?'  if(br<0.5 && transformed.y<0.0331){ float gi=moto*(0.12+0.95*max(0.0,-cos(fP)*sg)); float cg=cos(gi), sn=sin(gi); vec3 g=transformed; g.y-=0.033; transformed=vec3(g.x,g.y*cg-g.z*sn+0.033,g.y*sn+g.z*cg); } if(br>0.5 && pg<0.5 && transformed.y<0.1115){ float gi=-moto*(0.3+0.22*sin(fP)*sg); float cg=cos(gi), sn=sin(gi); vec3 g=transformed; g.y-=0.1115; transformed=vec3(g.x,g.y*cg-g.z*sn+0.1115,g.y*sn+g.z*cg); }':'',      // 23 dicembre 2026, sera (l'utente: «devi migliorare anche il modo di camminare delle persone»): il ginocchio si piega quando la gamba passa avanti, il gomito segue il braccio
         '  vec3 q=transformed; q.y-=pv; float ca=cos(an), sa=sin(an); transformed=vec3(q.x,q.y*ca-q.z*sa,q.y*sa+q.z*ca); transformed.y+=pv; }',
         '{ float t=posa.x*smoothstep(0.141,0.152,transformed.y); float ct=cos(t), st=sin(t); transformed.xz=vec2(transformed.x*ct+transformed.z*st,-transformed.x*st+transformed.z*ct); }',      // la testa girata
-        'transformed.y+=abs(sin(fP))*0.0035*moto;'].concat(PERS_PRIMA?[]:[
+        PASSI_VERI?'{ float hp=0.42*moto*sin(fP); transformed.y-=0.092*(1.0-cos(hp)); transformed.x+=0.0014*moto*cos(fP)*smoothstep(0.03,0.09,transformed.y); float tz=0.09*moto*sin(fP)*smoothstep(0.09,0.135,transformed.y)*(1.0-smoothstep(0.141,0.152,transformed.y)); transformed.xz+=vec2(transformed.z,-transformed.x)*tz; }':'transformed.y+=abs(sin(fP))*0.0035*moto;'].concat(      // il corpo si abbassa quando le gambe sono aperte (prima si alzava: i piedi si staccavano da terra), pende verso la gamba che porta, le spalle girano contro il bacino
+PERS_PRIMA?[]:[
         'float vw=(ao<0.5)?(1.0-smoothstep(0.0,0.093,transformed.y)):0.0; float va=atan(transformed.x,transformed.z+0.00001);',      // 22 dicembre 2026: l'orlo della veste ondeggia (le pieghe si spostano in giro, l'orlo va avanti e indietro col passo) e il busto si piega un poco secondo l'andatura; nessun programma nuovo. Con moto=0 non si muove nulla. La media (6 lati) ha un lobo ogni due vertici: lì è un respiro d'insieme
         'transformed.xz*=1.0+vw*vw*moto*0.07*sin(va*3.0-fP*0.5); transformed.z+=vw*vw*0.0012*moto*sin(fP+1.2);',
         'transformed.z+=0.017*(moto-0.8)*smoothstep(0.05,0.14,transformed.y)*step(0.5,moto);']).join(A));
@@ -821,7 +824,7 @@ if(MAXF){
    nessuna fonte scritta o figurata dà passo, velocità o gruppi dei Romani. ?persone=prima toglie tutto. */
 RM.QUALITA.mezze=[0,800,1500,3000,300];      // quante figure medie al più, per gradino (bassa, media, alta, massima, telefono)
 var MAXM=(MAXF&&!PERS_PRIMA)?Math.max.apply(null,RM.QUALITA.mezze):0, mezze=[], ombraPass=null, kM=3, nMedie=0, nPiene=0;
-var ANDATURE=[[.6,.85],[.85,1],[1.1,1.15]];      // moto e cadenza: strascicata, normale, svelta (schema)
+var LARGO=.095, ANDATURE=[[.8,1.12],[.93,1],[1.04,.9]];      // moto e cadenza: strascicata, normale, svelta (schema)
 function figuraMedia(lunga){
   var B=new Parti(), pel=PELLE[0], cap=CAPELLI[0], h=lunga?.02:.48;
   B.metti(girato([[.205,h],[.17,1.34],[.05,1.46]],6,1,.78),BIANCO,0,false);      // il busto e la veste, a campana
@@ -877,6 +880,7 @@ function figureVicine(n){
   for(var ii=0;ii<n;ii++){ i=ii<NLP?NP0+ii:ii-NLP; var o=i*3, y=pos[o+1]; if(y<-50) continue;      // 4 dicembre 2026: prima i portatori delle lettighe (in coda alla fila), che da vicino non hanno altro corpo che questo; poi gli altri come prima
     var dx=pos[o]-cx, dz=pos[o+2]-cz, dy=y-cy, d2=dx*dx+dy*dy+dz*dz, mx=pos[o]-prima[i*2], mz=pos[o+2]-prima[i*2+1], mv=mx*mx+mz*mz;
     if(mv>1e-8 && mv<1 && forza[i]!==2) dirF[i]=Math.atan2(mx,mz); prima[i*2]=pos[o]; prima[i*2+1]=pos[o+2];      // i portatori delle lettighe guardano dove va la lettiga (dirF scritto da muoviCarri), anche mentre gira (riserva 559)
+    if(RM.cameraPiedi && d2<.09 && forza[i]!==2){ var dl=Math.sqrt(dx*dx+dz*dz); if(dl<LARGO){ var kl=dl>1e-4?LARGO/dl:0; pos[o]=cx+(kl?dx*kl:LARGO); pos[o+2]=cz+dz*kl; dx=pos[o]-cx; dz=pos[o+2]-cz; } }      // 23 dicembre 2026, sera (l'utente: «si va a finire in mezzo alle persone»): a piedi chi sta a meno di 95 cm si sposta di lato e fa largo
     var media=false;
     if(cullF && d2>4){ var dpt=dx*fwx+dy*fwy+dz*fwz; if(dpt<0 || dpt*dpt<cos2*d2) continue; }
     if(pass){ if(d2<lim2*jA2[i] && tot<max); else if(maxM && d2<limX2 && nm<maxM && d2<limM2*jB2[i]) media=true; else continue; }      // piena (soglia propria fra il 90 e il 110%), media, o resta il punto

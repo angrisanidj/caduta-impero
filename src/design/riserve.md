@@ -1924,3 +1924,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1702 | CATALAUNICI SUL TELEFONO CORICATO: nel «giorno dopo» la citazione copre in parte un'etichetta. |
 | 1703 | CARRI: le scene del plastico fatte prima (acquedotti, patti, sacchi) hanno ancora il carro vecchio. |
 | 1704 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le infografiche rifatte. |
+| 1705 | «A PIEDI» È IN BETA (scritto nel bottone e nell'aiuto). Deciso dall'utente: più avanti varrà solo per una zona scelta della mappa, curata bene; proposta Foro Romano, via Sacra e Colosseo. |
+| 1706 | ROVINE SUI PENDII da terra: muri sottili, basi chiare, pietre poligonali enormi. Da rifare quando si riprende la terra. |
+| 1707 | RIVA DEL TEVERE a est del Foro Boario, da terra: il suolo vicino all'acqua è una distesa liscia senza grana. |
+| 1708 | PORTICI DEL CIRCO FLAMINIO, da terra: in alcuni punti si passa ancora sotto un piano basso fra 20 cm e 1,6 m. |
+| 1709 | NON PROVATI: iPhone e Android veri, Safari, Firefox per la vista da terra; tempi per fotogramma non rimisurati (disegni e triangoli uguali). |
