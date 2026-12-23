@@ -2484,3 +2484,18 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - LA CURIA: parte da zero, col portico di Augusto; poi l'incendio, il cantiere, l'altare che va e viene. La fine è quella di prima.
 - I GOTI: mosaici a tessere. La mano del re nel quadro del 500, i volti, le vesti. Nel 526 i due senatori diventano sagome vuote: si capisce?
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 292 (23 dicembre 2026, pomeriggio): mura, sacchi, cristianesimo, soldi, acquedotti
+
+- LE MURA: nel 271 parte dall'inizio; la cinta compare tutta insieme; frecce degli attacchi a porta Pinciana e porta Asinaria.
+- I SACCHI: colori delle frecce sulla carta, scene del tesoro, del tetto dorato e della città vuota.
+- CRISTIANESIMO: templi gialli, grigi quando sono chiusi, chiese viola intere anche ai bordi.
+- SENZA SOLDI: si capisce il giro terre, tasse, paga, soldati? E che cosa succede quando una terra si perde?
+- ACQUEDOTTI: la pianta cambia con gli anni; i condotti si vedono?
+
+## Scheda 293 (23 dicembre 2026, pomeriggio): barbari, dove finirono i Romani, case
+
+- I BARBARI: gli Ostrogoti si spostano all'arrivo degli Unni; Vandali e Svevi passano il Reno in colonna.
+- DOVE FINIRONO I ROMANI: le frecce non finiscono più sotto le città; nomi e colori di chi governa cambiano con l'anno.
+- LE CASE: la domus in 3D, prima col tetto e poi aperta.
+- Aprire due battaglie di fila (Adrianopoli, poi Campi Catalaunici): la seconda prima non partiva.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

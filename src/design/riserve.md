@@ -1898,3 +1898,11 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1676 | CURIA: arredi, folla, edifici vicini e cantiere sono di fantasia; il portico di Augusto è l'ipotesi di Fatucci. Detto in pagina. |
 | 1677 | GOTI: circa 2,3 MB di immagini, caricate un quadro prima; su una rete lenta un quadro può arrivare in ritardo. |
 | 1678 | NON PROVATI: iPhone e Android veri, Safari, Firefox per moneta, Curia e Goti. |
+| 1679 | SENZA SOLDI: la cassa e i dieci soldati seguono la quota di territorio e non indicano quantità; detto in «Fonti e avvertenze». |
+| 1680 | ACQUEDOTTI: numero di campate, macchine e gesti nelle scene sono uno schema; detto sulla scena. I nomi sulla pianta coricata restano vicini fra loro. |
+| 1681 | BARBARI: strade, posizioni e ordine delle colonne sono schemi; detto sotto la carta. |
+| 1682 | SACCHI: 46 fotogrammi al secondo nel primo passo sul banco da telefono, poi 58-60. |
+| 1683 | CASE: colori, arredi e persone delle scene sono ipotesi, le terme del V secolo uno schema; detto sotto ogni scena. Sul telefono la scena finale lascia terreno vuoto sotto. |
+| 1684 | DOVE FINIRONO I ROMANI: la scena dei «nati meno» è tratteggiata perché non c'è una fonte. |
+| 1685 | CRISTIANESIMO: i segni si scostano dal punto vero dove si toccano, con una lineetta verso il posto giusto. |
+| 1686 | NON PROVATI: iPhone e Android veri, Safari, Firefox per le otto infografiche del pomeriggio. |

@@ -1150,87 +1150,7 @@
 
 
 /* ---------- 15. i sacchi di Roma a confronto (js/infografiche.js, disegnaSacchi; gruppo 3) ---------- */
-.ig-sc-schede{opacity:0;transition:opacity .8s ease}
-.ig-sc-schede.vis{opacity:1}
-.ig-sc-schede.via{opacity:0;pointer-events:none}
-.ig-sc-scheda{--c:#7A5617;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.ig-sc-scheda.vis{opacity:1;transform:none}
-.ig-sc-scheda.spenta{opacity:.42}
-.ig-sc-fondo{fill:rgba(255,253,248,.88);stroke:rgba(34,28,24,.1);filter:drop-shadow(0 8px 18px rgba(34,28,24,.12))}
-.ig-sc-scheda.ora .ig-sc-fondo{stroke:var(--c);stroke-width:1.4}
-.ig-sc-filo{fill:var(--c)}
-.ig-sc-scheda .ig-sc-anno,.ig-sc-scheda.verticale .ig-sc-chi{fill:#fffdf6}
-.ig-sc-scheda.verticale .ig-sc-giorno{fill:#fff2cf}
-.ig-sc-scheda .ig-sc-mura{stroke:var(--c);fill:var(--c);fill-opacity:.13}
-.ig-sc-scheda .ig-sc-fine-t{font-weight:600}
-.ig-sc-scheda .ig-sc-fondo{filter:none;fill:#fffdf6}
-.ig-sc-anno{font-family:var(--cap);font-weight:700;fill:var(--c);font-variant-numeric:tabular-nums}
-.ig-sc-chi{font-family:var(--ui);font-size:13px;font-weight:700;fill:#2b231d}
-.ig-sc-giorno{font-family:var(--serif);font-style:italic;font-size:13.5px;fill:#5F554B}
-.ig-sc-pianta{opacity:0;transition:opacity .7s}
-.ig-sc-pianta.vis{opacity:1}
-.ig-sc-mura{fill:rgba(233,223,201,.75);stroke:#6b5f53;stroke-width:1.6;stroke-linejoin:round}
-.ig-sc-fiume{fill:none;stroke:#6E9FB3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.ig-sc-ingr,.ig-sc-fuoco,.ig-sc-rif,.ig-sc-campo,.ig-sc-tetto,.ig-sc-brecce,.ig-sc-nome{opacity:0;transition:opacity .6s}
-.ig-sc-ingr.vis,.ig-sc-fuoco.vis,.ig-sc-rif.vis,.ig-sc-campo.vis,.ig-sc-tetto.vis,.ig-sc-brecce.vis,.ig-sc-nome.vis{opacity:1}
-.ig-sc-ingr-l{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round}
-.ig-sc-ingr.schema .ig-sc-ingr-l{stroke-dasharray:5 4}
-.ig-sc-ingr.via .ig-sc-ingr-l{stroke:#8C6420;stroke-dasharray:2 4;stroke-width:2}
-.ig-sc-ingr.via .ig-sc-ingr-p{fill:#8C6420}
-.ig-sc-ingr-p{fill:var(--c)}
-.ig-sc-ingr.notte .ig-sc-ingr-l{stroke:#22070B}
-.ig-sc-ingr.notte .ig-sc-ingr-p{fill:#22070B}
-.ig-sc-nome{font-family:var(--ui);font-size:11.5px;font-weight:600;fill:#2b231d;paint-order:stroke;stroke:rgba(255,253,248,.95);stroke-width:3px;stroke-linejoin:round}
-.ig-sc-nome.piccolo{font-size:10.5px;font-weight:500}
-.ig-sc-vampa{transform-box:fill-box;transform-origin:center;animation:ig-pulsa 1.6s ease-in-out infinite}
-.ig-sc-rif-c{fill:rgba(241,217,154,.55);stroke:#B48A3C;stroke-width:1.2}
-.ig-sc-giu{fill:none;stroke:#7A5617;stroke-width:1.6;stroke-linecap:round}
-.ig-sc-tetto-a{fill:#E3C27A;stroke:#8C6420;stroke-width:1}
-.ig-sc-tetto-b{fill:#FBF6EA;stroke:#8C6420;stroke-width:1;stroke-dasharray:2 1.5}
-.ig-sc-tetto-c{fill:#EFE7D7;stroke:#8C6420;stroke-width:1}
-.ig-sc-breccia{stroke:#22070B;stroke-width:5;stroke-dasharray:3 3;stroke-linecap:butt}
-.ig-sc-dur,.ig-sc-cose,.ig-sc-fine{opacity:0;transition:opacity .6s}
-.ig-sc-dur.vis,.ig-sc-cose.vis,.ig-sc-fine.vis{opacity:1}
-.ig-sc-num{font-family:var(--cap);font-weight:700;fill:var(--c);font-variant-numeric:tabular-nums}
-.ig-sc-num-t{font-family:var(--ui);font-size:13px;font-weight:600;fill:#5F554B}
-.ig-sc-g{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .4s cubic-bezier(.3,1.6,.5,1)}
-.ig-sc-g.vis{opacity:1;transform:none}
-.ig-sc-g.pieno{fill:var(--c)}
-.ig-sc-g.forse{fill:url(#ig-sc-trat);stroke:var(--c);stroke-width:1}
-.ig-sc-g.vuoto{fill:#F6F1E6;stroke:#8a7d6c;stroke-width:1;stroke-dasharray:2 1.6}
-.ig-sc-nota{font-family:var(--ui);font-size:11.5px;fill:#5F554B}
-.ig-sc-cosa{opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.ig-sc-cosa.vis{opacity:1;transform:none}
-.ig-sc-cosa-t{font-family:var(--ui);fill:#2b231d}
-.ig-sc-ic{fill:var(--c);stroke:none}
-.ig-sc-ic.croce,.ig-sc-ic.lettera{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ig-sc-ic.fuoco{fill:#D9531E}
-.ig-sc-ic.forse{fill:none;stroke:#D9531E;stroke-width:1.4;stroke-dasharray:2 1.5}
-.ig-sc-fine-t{font-family:var(--serif);font-style:italic;fill:var(--c)}
-.ig-sc-corsia{--c:#7A5617;opacity:0;transition:opacity .6s}
-.ig-sc-corsia.vis{opacity:1}
-.ig-sc-c-anno{font-family:var(--cap);font-weight:700;fill:var(--c)}
-.ig-sc-c-base{stroke:rgba(34,28,24,.28);stroke-width:1.2}
-.ig-sc-c-ev{fill:var(--c);stroke:#fff;stroke-width:2}
-.ig-sc-fonte{opacity:0;transition:opacity .5s}
-.ig-sc-fonte.vis{opacity:1}
-.ig-sc-f-arco{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;opacity:.85}
-.ig-sc-f-p{fill:#fff;stroke:var(--c);stroke-width:2.2}
-.ig-sc-f-sec{fill:var(--c);opacity:.14}
-.ig-sc-f-n{font-family:var(--ui);font-size:12px;font-weight:700;fill:#2b231d;paint-order:stroke;stroke:rgba(251,248,241,.95);stroke-width:3px;stroke-linejoin:round}
-.ig-sc-f-s{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:#5F554B;paint-order:stroke;stroke:rgba(251,248,241,.95);stroke-width:3px;stroke-linejoin:round}
-.ig-sc-verd{opacity:0;transition:opacity .6s}
-.ig-sc-verd.vis{opacity:1}
-.ig-sc-verd-t{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.02em;fill:var(--c)}
 @media (prefers-reduced-motion:reduce){ .ig-sc-vampa{animation:none} .ig-sc-g,.ig-sc-cosa{transition:none} }
-.ig-sc-num-o{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.62em;fill:#5F554B}
-.ig-sc-croce{fill:none;stroke:#7A5617;stroke-width:1.8;stroke-linecap:round}
-.ig-sc-incerto{fill:none;stroke:#D9531E;stroke-width:1.2;stroke-dasharray:2.5 2.5}
-.ig-sc-c-riga{stroke:rgba(34,28,24,.07);stroke-width:1}
-.ig-sc-c-asse{stroke:var(--c);stroke-width:1.4;stroke-dasharray:2 2;opacity:.6}
-.ig-sc-f-ignoto{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:3 4;opacity:.6}
-.ig-sc-f-q{font-family:var(--cap);font-size:14px;font-weight:700;fill:var(--c)}
-.ig-sc-f-arco{stroke-width:3}
 
 /* ---------- 16. gli acquedotti tagliati (js/infografiche.js, disegnaAcquedotti; gruppo 3) ---------- */
 .ig-aq-tavola{opacity:0;transition:opacity 1s ease}
@@ -1869,7 +1789,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-cr-chiesa path,.ig-cr-chiesa.minore path,.ig-cr-chiesa.grande .ig-cr-c-croce,.ig-cr-chiesa.minore .ig-cr-c-croce{stroke:var(--ig-chiesa)}
 .ig-n-fiume,.ig-m-tevere,.ig-sc-fiume,.ig-aq-tevere,.ig-aq-acqua,.ig-v-fiume{stroke:var(--ig-acqua)}
 .ig-sc-ic.fuoco,.ig-ad-fiamma,.ig-sg-fiamma,.ig-cr-v-fiamma{fill:var(--ig-fuoco)}
-.ig-sc-incerto{stroke:var(--ig-dubbio);stroke-dasharray:3 3}
 @media (max-width:700px){
   .ig-comandi{gap:4px;padding-bottom:0}
   .ig-scorri{margin:0;height:47px}
@@ -2401,7 +2320,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-roma .ig-ab.pieno{stroke:#FFF8EA;stroke-width:1.1}
 .ig-roma .ig-ab.vuoto{fill:rgba(255,250,238,.75);stroke:#7A1F2B}
 .ig-roma .ig-citta-leg .ig-leg{paint-order:stroke;stroke:#FBF6EA;stroke-width:3.5px;stroke-linejoin:round;fill:#3d332a;font-weight:600}
-.ig-sc-pianta .ig-sc-mura{fill-opacity:.16}
 /* niente striscia laterale nei riquadri (23 dicembre 2026) */
 .ig-tr-scheda{border:1px solid #E3CB94;border-radius:8px}
 .ig-frase{border-left:0}
@@ -2448,7 +2366,6 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-aq-tavola .ig-aq-mura,.ig-cr-tavola .ig-aq-mura,.ig-ci-tavola .ig-aq-mura{fill:rgba(251,246,234,.1);stroke:#4a3a2e;stroke-width:2}
 .ig-aq-tevere-a{stroke:rgba(251,248,241,.45);stroke-width:8}
 .ig-aq-tevere{stroke-width:5}
-.ig-sc-scheda .ig-sc-mura{fill-opacity:.1;stroke-width:2}
 
 /* 23 dicembre 2026: telefono coricato. La barra di scorrimento, dove il sistema la disegna sopra, copriva l'ultima lettera della frase; le avvertenze sulle piante hanno l'alone chiaro. */
 @media (max-height:500px) and (orientation:landscape){.ig-tel .ig-frase{padding-right:12px}}
@@ -2565,3 +2482,386 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-goti .ig-go-dopo.vis{opacity:1}
 .ig-goti .ig-go-acqua path{opacity:.8;transition:opacity .5s ease}
 .ig-goti .ig-go-acqua path.via{opacity:0}
+/* ---------- i sacchi rifatti con le tavole 3D (23 dicembre 2026) */
+.ig-sk-velo{fill:#F3EAD6}.ig-sk-velo.vis{opacity:.42}
+.ig-sk-chiaro{fill:rgba(255,250,236,.42)}
+.ig-sk-fiume{fill:none;stroke:#6FA9C4;stroke-linejoin:round}
+.ig-sk-mura{fill:none;stroke:#7A4A34;stroke-linejoin:round}
+.ig-sk-fr{stroke:#FFFDF6;stroke-width:2;stroke-linejoin:round;paint-order:stroke}
+.ig-sk-porta{fill:#FFFDF6;stroke:#4A3E30;stroke-width:1.6}
+.ig-sk-et{font-family:var(--ui);font-weight:700}
+.ig-sk-g{opacity:.26;transition:opacity .25s}.ig-sk-g.acceso{opacity:1}
+.ig-sk-g-f{fill:#FFFDF6;stroke:var(--c);stroke-width:1.4}.ig-sk-g-t{fill:var(--c)}
+.ig-sk-g-n{font-family:var(--ui);font-weight:700;fill:#3A3026}
+.ig-sk-g.vuoto .ig-sk-g-f{stroke-dasharray:3 2.5;fill:#FBF7FD}.ig-sk-g.vuoto .ig-sk-g-t{opacity:.45}
+.ig-sk-gruppo{fill:#FFFDF6;stroke-width:1.2;stroke-opacity:.4}
+.ig-sk-letto{fill:#EDE3CC}.ig-sk-incerta{fill:#FFFDF6;opacity:.45}
+.ig-sk-dopo{font-family:var(--ui);font-weight:700;fill:#4A3E30}
+.ig-sk-au{transition:opacity .5s}.ig-sk-au.spento{opacity:.28}
+.ig-sk-tab{transition:opacity .5s}.ig-sk-tab.spento{opacity:.5}
+.ig-sk-tab-f{fill:#FFFDF6;stroke:#DCCDA8;stroke-width:1.2;transition:stroke .4s}.ig-sk-tab.ora .ig-sk-tab-f{stroke:var(--c);stroke-width:2.2}
+.ig-sk-num{font-family:var(--ui);font-weight:800}
+
+/* ---------- unione del 23 dicembre 2026: Mura e Cristianesimo */
+/* I sacchi di Roma a confronto, 23 dicembre 2026: frecce d'attacco piene col bordo bianco, porta segnata */
+/* Il trionfo del Cristianesimo, 23 dicembre 2026: segni con il bordo bianco e colori che nella carta non ci sono (templi oro acceso, chiusi grigio freddo, chiese viola-blu), legenda con i conteggi */
+.ig-cristianesimo .ig-cr-tempio .ig-cr-t-pieno{fill:#FFC21A;stroke:#fff;stroke-width:1.5;paint-order:stroke}
+.ig-cristianesimo .ig-cr-tempio.chiuso .ig-cr-t-pieno{fill:#8F98A6;stroke:#fff}
+.ig-cristianesimo .ig-cr-crepa{stroke:#3d4350;stroke-width:1.3}
+.ig-cristianesimo .ig-cr-chiesa .ig-cr-c-corpo{fill:#4A2BD8;stroke:#fff;stroke-width:1.4;paint-order:stroke}
+.ig-cristianesimo .ig-cr-chiesa path.ig-cr-c-croce,.ig-cristianesimo .ig-cr-chiesa.minore path.ig-cr-c-croce,.ig-cristianesimo .ig-cr-chiesa.grande path.ig-cr-c-croce{stroke:#4A2BD8;stroke-width:2.4}
+.ig-cristianesimo .ig-cr-chiesa path.ig-cr-c-bordo{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none}
+.ig-cristianesimo .ig-cr-chiesa.grande path.ig-cr-c-croce{stroke:#fff;stroke-width:0}
+.ig-cristianesimo .ig-cr-curia rect{fill:#fff;stroke:#2d2a33;stroke-width:1.4}
+.ig-cr-leg-n{font-family:var(--cap);font-size:20px;font-weight:700;fill:#2b231d;font-variant-numeric:tabular-nums}
+.ig-cr-leg-t{font-family:var(--ui);font-size:12.5px;font-weight:600;fill:#4a4036}
+.ig-cr-leg.zero{opacity:.55}
+/* Cristianesimo, segni come tavole del plastico (23 dicembre 2026, secondo giro) */
+.ig-cristianesimo .ig-cr-sg{pointer-events:none}
+.ig-cr-tempio .sg-chiuso{display:none}
+.ig-cr-tempio.chiuso .sg-aperto{display:none}
+.ig-cr-tempio.chiuso .sg-chiuso{display:inline}
+.ig-cr-guida{stroke:#3a2a66;stroke-width:1;opacity:.75}
+.ig-cr-guida-p{fill:#fff;stroke:#3a2a66;stroke-width:1}
+.ig-cristianesimo .ig-cr-curia rect{fill:#fff;stroke:#3a2a66;stroke-width:1.6}
+/* I sacchi, atto 1 grande (23 dicembre 2026, secondo giro): una pianta a tutto palco, tre schede piccole, statuine che marciano sulla freccia */
+/* I sacchi, terzo giro: pannello, finale a tre colonne (23 dicembre 2026) */
+.ig-cr-pann{fill:rgba(255,253,246,.93);stroke:rgba(34,28,24,.16);stroke-width:1.2px}
+.ig-cr-fasce.unica .ig-cr-fase:not(.ora){display:none}
+/* ---------- unione del 23 dicembre 2026: Barbari */
+/* ---------- «I barbari»: una carta sola, gettoni che si muovono (23 dicembre 2026, albero gb) ---------- */
+.ig-bn-carta .ig-fin-reg{fill-opacity:.46;transition:fill .9s ease,fill-opacity .9s ease}
+.ig-bn-carta .ig-fin-orlo{stroke-opacity:.35;transition:stroke .9s ease,stroke-opacity .9s ease}
+.ig-gb-nastro{opacity:0;transition:opacity .3s}
+.ig-gb-nastro.vis{opacity:1}
+.ig-gb-n-b{fill:none;stroke:#FFF8E8;stroke-linecap:round;stroke-linejoin:round}
+.ig-gb-n-c{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ig-gb-tok-s{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.ig-gb-tok-c{stroke:#fff;stroke-width:3}
+.ig-gb-scudo{fill:#fff}
+.ig-gb-sigla{font-family:var(--ui);font-weight:800}
+.ig-gb-becco{opacity:0;transition:opacity .2s}
+.ig-gb-becco-p{stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
+.ig-bn-pop{transition:opacity .5s}
+.ig-bn-pop.sp{opacity:.5}
+.ig-bn-pop.sp .ig-gb-tok-s{transform:scale(.62)}
+.ig-bn-pop.nasc{opacity:0}
+.ig-bn-pop.mov .ig-gb-becco{opacity:1}
+.ig-bn-nome,.ig-bn-regno{font-family:var(--ui);font-weight:700;font-size:13px;paint-order:stroke;stroke:rgba(251,246,234,.96);stroke-width:3.8px;stroke-linejoin:round;opacity:0;transition:opacity .45s}
+.ig-bn-regno{font-family:var(--cap);font-size:13.5px;letter-spacing:.01em}
+.ig-bn-nome.vis,.ig-bn-regno.vis{opacity:1}
+.ig-bn-pill{opacity:0;transition:opacity .4s}
+.ig-bn-pill.vis{opacity:1}
+.ig-bn-pill rect{stroke:#fff;stroke-width:1.8}
+.ig-bn-pill-t{fill:#fff;font-family:var(--ui);font-weight:700;font-size:11.5px}
+.ig-bn-y{font-family:var(--cap);font-weight:700;fill:#7A1F2B;paint-order:stroke;stroke:rgba(251,246,234,.92);stroke-width:5px;stroke-linejoin:round;font-variant-numeric:tabular-nums}
+.ig-bn-blob{transition:opacity .6s;pointer-events:none}
+.ig-bn-gir{opacity:0;transition:opacity .4s}
+.ig-bn-gir.vis{opacity:1}
+.ig-bn-gir g{opacity:0;transition:opacity .4s}
+.ig-bn-gir g.vis{opacity:1}
+.ig-bn-gir-t{font-family:var(--ui);font-weight:600;fill:#3b322b;paint-order:stroke;stroke:rgba(251,246,234,.95);stroke-width:3.4px}
+.ig-bn-chip{fill:#FBF6EA;stroke:rgba(34,28,24,.4)}
+.ig-bn-chip-t{fill:#2A231D;font-family:var(--ui);font-weight:600}
+.ig-bn-sch{font-family:var(--ui);font-weight:700;font-size:12.5px;paint-order:stroke;stroke:rgba(251,246,234,.96);stroke-width:3.6px;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.ig-bn-sch.vis{opacity:1}
+.ig-bn-leg{opacity:0;transition:opacity .6s}
+.ig-bn-leg.vis{opacity:1}
+.ig-bn-riga{transition:opacity .5s}
+.ig-bn-riga.spenta{opacity:.5}
+.ig-bn-riga.nasc{opacity:0}
+.ig-bn-l-n{font-family:var(--ui);font-weight:700;fill:#2A231D}
+.ig-bn-l-s{font-family:var(--ui);fill:#5F554B}
+.ig-bn-leg-fondo{fill:rgba(251,246,234,.92);stroke:rgba(34,28,24,.18)}
+.ig-bn-folla-t{fill:#E9DBB4;opacity:.55}
+.ig-bn-fig{opacity:0;transition:opacity .35s}
+.ig-bn-fig.vis{opacity:1}
+.ig-bn-fig .ig-omino{opacity:1;transition:opacity .4s}
+.ig-bn-uomo,.ig-bn-civile{fill:#6C5D49;stroke:#6C5D49}
+.ig-bn-civile{fill:#A8967A;stroke:#A8967A}
+.ig-bn-sprite{opacity:0;transition:opacity .5s}
+.ig-bn-fig.sprite .ig-bn-sprite{opacity:1}
+.ig-bn-fig.sprite .ig-omino{opacity:0}
+.ig-bn-fig.pallida.vis{opacity:.3}
+.ig-bn-fig.capo.vis .ig-bn-uomo{fill:#B88A1E;stroke:#B88A1E}
+.ig-bn-b1,.ig-bn-b2{opacity:0;transition:opacity .6s}
+.ig-bn-b1.vis,.ig-bn-b2.vis{opacity:1}
+.ig-bn-hea{fill:#2B5E9C}
+.ig-bn-hea2{fill:#2B5E9C;opacity:.55}
+.ig-bn-pop.sp{opacity:1}
+.ig-bn-pop.sp .ig-gb-tok,.ig-bn-pop.sp .ig-bn-nome{opacity:.55}
+.ig-bn-pop.sp .ig-gb-nastro.vis{opacity:.3}
+.ig-bn-pop.fin .ig-gb-nastro.vis{opacity:.28}
+.ig-bn-pop.fin .ig-gb-nastro.vis .ig-gb-n-b{stroke-opacity:.6}
+.ig-bn-fig.incerto.vis .ig-bn-sprite{opacity:.55}
+.ig-bn-blob{mix-blend-mode:multiply}
+.ig-bn-carta.regni .ig-fin-reg{fill-opacity:.86}
+.ig-bn-regno{fill:#fff!important;stroke:rgba(30,22,14,.62)!important;stroke-width:4.2px;font-weight:800;letter-spacing:.04em}
+.ig-bn-pop.fin .ig-gb-tok,.ig-bn-pop.fin .ig-bn-dr,.ig-bn-pop.fin .ig-bn-nome,.ig-bn-pop.fin .ig-bn-pill,.ig-bn-pop.fin .ig-bn-dot,.ig-bn-pop.fin .ig-gb-nastro,.ig-bn-pop.fin .ig-bn-guida{display:none}
+.ig-gb-tok.off,.ig-bn-dr.off{display:none}
+.ig-bn-guida{opacity:0;transition:opacity .4s}
+.ig-bn-guida.vis{opacity:1}
+.ig-bn-guida line{stroke:#6a5a44;stroke-width:1.1}
+.ig-bn-dot{opacity:0;transition:opacity .4s}
+.ig-bn-dot.vis{opacity:1}
+.ig-bn-dot circle{stroke:#fff;stroke-width:1.6}
+.ig-bn-yy{font-family:var(--ui);font-weight:700;font-size:11px;paint-order:stroke;stroke:rgba(251,246,234,.95);stroke-width:3px;stroke-linejoin:round}
+.ig-gb-fig{opacity:0;transition:opacity .35s}
+.ig-gb-fig.vis{opacity:1}
+.ig-bn-dr .ig-gb-fig,.ig-bb-card .ig-gb-fig,.ig-bn-dr{opacity:1}
+.ig-gb-fig.velata{opacity:.22}
+.ig-bn-off,.off.ig-gb-nastro{display:none}
+.ig-bb-sc-t{opacity:.9}
+.ig-bb-sc-sol{fill:none;stroke:#9a7b4a;stroke-width:2.2;stroke-linecap:round;opacity:.7}
+.ig-bb-sc-tab{fill:#fffaf0;stroke:#6a5a44;stroke-width:1}
+.ig-bb-sc-tl{fill:none;stroke:#6a5a44;stroke-width:1}
+.ig-bb-sc-ara{fill:none;stroke:#5a3a22;stroke-width:2.2;stroke-linecap:round}
+.ig-bb-sc-sac{fill:#c9a86a;stroke:#6a4a22;stroke-width:1}
+.ig-bb-sc-mon{fill:#e3c04a;stroke:#8a6a12;stroke-width:1}
+.ig-bn-blob{mix-blend-mode:normal}
+.ig-bn-blob.off{display:none}
+g.off{display:none}
+.ig-bb-card-pl{fill:#fffaf0;fill-opacity:.88}
+.ig-bb-card-sep{fill:#d9cfb8}
+.ig-bn-yp{fill:#fffaf0;fill-opacity:.94;stroke:#C9B98F;stroke-width:1.2}
+.ig-bn-y{stroke:none!important;stroke-width:0!important}
+.ig-bn-pop.sp .ig-gb-tok-s{transform:scale(.3)!important}
+.ig-bn-pop.sp .ig-gb-scudo,.ig-bn-pop.sp .ig-gb-sigla{display:none}
+.ig-bn-pop.sp .ig-gb-tok{opacity:.7}
+.ig-bn-riga.nasc,.ig-bn-leg-fondo.nasc{opacity:0;pointer-events:none}
+.ig-bn-pop.sp .ig-bn-nome{opacity:0}
+.ig-bn-pop.sp .ig-gb-tok{display:none}
+/* ingrandimenti (376 sul Danubio, 406 sul Reno) e quadro 409-455, un percorso per volta */
+.ig-bn-z{display:none;pointer-events:none}
+.ig-bn-z.on{display:inline}
+.ig-bn-zt{opacity:0;transition:opacity .45s}
+.ig-bn-zt.vis{opacity:1}
+.ig-bn-zlab{font-family:var(--ui);font-weight:800;paint-order:stroke;stroke:rgba(251,246,234,.97);stroke-width:4px;stroke-linejoin:round;opacity:0;transition:opacity .4s}
+.ig-bn-zlab.vis{opacity:1}
+.ig-bn-ghost{fill:none;stroke-width:2.4;stroke-dasharray:4 5;opacity:0;transition:opacity .4s}
+.ig-bn-ghost.vis{opacity:.8}
+.ig-gb-col{opacity:0;transition:opacity .4s}
+.ig-gb-col.vis{opacity:1}
+.ig-gb-nastro.vis.prec{opacity:.36}
+.ig-bn-pop.fi6 .ig-gb-tok,.ig-bn-pop.fi6 .ig-bn-dr,.ig-bn-pop.fi6 .ig-bn-nome,.ig-bn-pop.fi6 .ig-bn-pill,.ig-bn-pop.fi6 .ig-bn-dot,.ig-bn-pop.fi6 .ig-bn-guida{display:none}
+.ig-bn-pop.fi6 .ig-gb-nastro.vis{opacity:.62}
+.ig-bn-pop.fi6 .ig-gb-n-b{stroke-opacity:.55;stroke-width:3.2px!important}
+.ig-bn-pop.fi6 .ig-gb-n-c{stroke-width:1.7px!important}
+.ig-bn-pop.rep .ig-gb-nastro.vis{opacity:.3}
+.ig-bn-pop.rep .ig-gb-tok,.ig-bn-pop.rep .ig-bn-dot{opacity:.45}
+.ig-bn-pop.rep .ig-bn-nome,.ig-bn-pop.rep .ig-bn-pill{display:none}
+.ig-bn-lead{opacity:0;transition:opacity .4s}
+.ig-bn-lead.vis{opacity:1}
+.ig-bn-lead-b{stroke:rgba(251,246,234,.95);stroke-width:4px;stroke-linecap:round}
+.ig-bn-lead-c{stroke:#5b4a36;stroke-width:1.6px;stroke-linecap:round}
+.ig-bn-lead-p{fill:#5b4a36;stroke:#fff;stroke-width:1.4px}
+.ig-bn-regno-y{letter-spacing:.06em}
+/* la fotografia di apertura riempie tutto il palco: niente fasce scure, la didascalia sta sopra l'immagine su una sfumatura */
+.ig-barbari .ig-bb-foto{position:relative;display:block}
+.ig-barbari .ig-bb-foto img{position:absolute;left:0;top:0;width:100%;height:100%;flex:none;object-fit:cover;object-position:50% 38%}
+.ig-barbari .ig-bb-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 14px 9px;background:linear-gradient(to top,rgba(32,24,26,.86),rgba(32,24,26,.55) 55%,rgba(32,24,26,0))}
+.ig-barbari.ig-fermo .ig-bb-foto{position:static;display:flex}
+.ig-barbari.ig-fermo .ig-bb-foto img{position:static;height:auto;width:100%;max-height:380px;object-fit:contain}
+.ig-barbari.ig-fermo .ig-bb-foto figcaption{position:static;background:none;padding:9px 12px}
+.ig-bn-pop.nasc{opacity:0!important}
+/* ---------- «Dove finirono i Romani» rifatta: nastri curvi, gente sul nastro, carta con lo stato di allora (23 dicembre 2026, albero gb) ---------- */
+.ig-pv-punta{stroke:#fff;stroke-width:2;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.ig-pv-punta.vis{opacity:1}
+.ig-gb-nastro.vis.passata{opacity:.3}
+.ig-pv-gente{opacity:0;transition:opacity .2s}
+.ig-pv-gente.vis{opacity:1}
+.ig-pv-gente .ig-omino{opacity:1;fill:#fff;stroke:#2A231D;stroke-width:.9}
+.ig-pv-barca{fill:#fff;stroke:#2A231D;stroke-width:1.1;stroke-linejoin:round}
+.ig-pv-cart{opacity:0;transition:opacity .4s}
+.ig-pv-cart.vis{opacity:1}
+.ig-pv-cart rect{stroke:#fff;stroke-width:1.6}
+.ig-pv-cart-t{fill:#fff;font-family:var(--ui);font-weight:700;font-size:12px}
+.ig-pv-strip{opacity:0;transition:opacity .5s}
+.ig-pv-strip.vis{opacity:1}
+.ig-pv-strip-r{fill:rgba(255,253,248,.88);stroke:rgba(34,28,24,.14)}
+.ig-pv-st{font-family:var(--cap);font-weight:700;letter-spacing:.08em;fill:#7A1F2B;font-size:14.5px}
+.ig-pv-kr{font-family:var(--ui);fill:#2A231D}
+.ig-pv-kr-k{font-weight:700;fill:#7A5617;letter-spacing:.05em;font-size:.82em}
+.ig-pv-ico-c{stroke:#fff;stroke-width:3}
+.ig-pv-ico-x{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round}
+.ig-pv-ico-q{font-family:var(--cap);font-weight:700;fill:#8C7A55}
+.ig-pv-via .ig-omino.ig-pv-omb{opacity:1;fill:#fff;stroke:#fff}
+.ig-pv-via-k{font-family:var(--ui);font-weight:700;letter-spacing:.14em;fill:#7A1F2B}
+.ig-pv-via-t{font-family:var(--serif);fill:var(--ink,#221C18)}
+.ig-pv-via-s{font-family:var(--ui);fill:#5F554B}
+.ig-pv-vn{opacity:0}
+.ig-pv-vn.vis{opacity:1}
+.ig-pt-fin .ig-gb-n-b{stroke:#FFF8E8}
+.ig-pv-via.senza .ig-gb-n-c{opacity:.85}
+.ig-pv-st-no{display:none}
+.ig-pv-via-k,.ig-pv-via-t,.ig-pv-via-s{}
+/* ---------- unione del 23 dicembre 2026: Dove finirono i Romani */
+.ig-pv-strip-r{fill:rgba(255,253,248,.96);stroke:rgba(34,28,24,.14)}
+.ig-pv-strip-r.piena{fill:#FBF6EB;stroke:none}
+.ig-pv-do{font-family:var(--serif);font-style:italic;fill:#4A3F36}
+.ig-pv-pop{opacity:0;transition:opacity .5s}
+.ig-pv-pop.vis{opacity:1}
+.ig-pv-pop rect{fill:rgba(255,253,248,.94);stroke:#C9B98F;stroke-width:1.1}
+.ig-pv-pop-t{font-family:var(--ui);font-weight:700;fill:#7A1F2B}
+.ig-pv-pop-c{font-family:var(--ui);font-weight:700;fill:#7A1F2B;opacity:0;transition:opacity .5s}
+.ig-pv-pop-c.vis{opacity:1}
+/* ---------- unione del 23 dicembre 2026: Senza soldi e Acquedotti */
+/* ---------- «Senza soldi non c'è esercito», rifatta il 23 dicembre 2026 (classi ig-te-) ---------- */
+.ig-terre .ig-fin-reg{fill-opacity:.86;transition:fill .9s ease,fill-opacity .6s}
+.ig-terre .ig-fin-orlo{stroke-opacity:.55;transition:stroke .9s ease}
+.ig-terre .ig-fin-reg.ig-te-ora{stroke:#FFFDF4;stroke-width:2.6px;vector-effect:non-scaling-stroke;fill-opacity:1}
+.ig-te-leg{opacity:1;overflow:visible}
+.ig-te-anno{font-family:var(--cap);font-weight:700;fill:#7A1F2B;font-variant-numeric:tabular-nums}
+.ig-te-tit{font-family:var(--serif);font-style:italic;font-size:16px;fill:#4A4038}
+.ig-te-num{font-family:var(--cap);font-weight:700;fill:#7A1F2B;font-variant-numeric:tabular-nums}
+.ig-te-et{font-family:var(--serif);font-style:italic;font-size:13.5px;fill:#5F554B}
+.ig-te-lab{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:#5F554B}
+.ig-te-nota{font-family:var(--serif);font-style:italic;font-size:13px;fill:#5F554B;opacity:0;transition:opacity .5s}
+.ig-te-nota.vis{opacity:1}
+.ig-te-tesi{opacity:0;transition:opacity .7s}
+.ig-te-tesi.vis{opacity:1}
+.ig-te-tesi-r{fill:#FFF8E6;stroke:#C9A24E;stroke-width:1.6}
+.ig-te-tesi-t{font-family:var(--serif);font-size:15px;fill:#3B2F26}
+.ig-te-ombra{fill:rgba(60,40,20,.28)}
+.ig-te-s{opacity:0;transform:scale(.7);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .7s ease,transform .7s ease}
+.ig-te-s.via{opacity:1;transform:none}
+.ig-te-strato{opacity:0;transform:translateY(5px);transition:opacity .8s ease,transform .8s ease}
+.ig-te-strato.via{opacity:1;transform:none}
+.ig-te-tubo{fill:none;stroke:#E4D8C0;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ig-te-flusso{fill:none;stroke:#E8A91F;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 12;opacity:0;transition:opacity .6s;animation:ig-te-scorre 1.05s linear infinite}
+.ig-te-flusso.vivo{opacity:1}
+.ig-te-flusso.meta{opacity:.6;stroke-width:3.6;stroke-dasharray:.1 22}
+@keyframes ig-te-scorre{to{stroke-dashoffset:-12.1}}
+.ig-te-flusso.meta{animation-name:ig-te-scorre2}
+@keyframes ig-te-scorre2{to{stroke-dashoffset:-22.1}}
+.ig-te-punta-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round}
+.ig-te-punta{fill:#CFC6B4;stroke:#CFC6B4;stroke-width:1.5;stroke-linejoin:round;transition:fill .6s,stroke .6s}
+.ig-te-punta.pieno{fill:#E8A91F;stroke:#E8A91F}
+.ig-te-chip-r{fill:#EFE9DA;stroke:#CFC6B4;stroke-width:1.2;transition:fill .7s,stroke .7s}
+.ig-te-chip-t{font-family:var(--ui);font-size:12px;font-weight:700;fill:#6B6256;transition:fill .7s}
+.ig-te-chip.piena .ig-te-chip-r{fill:#9A2F2A;stroke:#7A1F2B}
+.ig-te-chip.piena .ig-te-chip-t{fill:#FFFDF6}
+.ig-te-chip.meta .ig-te-chip-r{fill:#E6C3B7;stroke:#B97A6A}
+.ig-te-chip.meta .ig-te-chip-t{fill:#5E241F}
+.ig-te-chip rect:last-of-type{stroke:rgba(255,255,255,.7);stroke-width:1}
+.ig-te-ct{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.16em;fill:#7A5617;opacity:0;transition:opacity .6s}
+.ig-te-ct.vis{opacity:1}
+.ig-te-cap{font-family:var(--serif);font-style:italic;font-size:21px;fill:#7A1F2B;opacity:0;transition:opacity .5s}
+.ig-te-cap.vis{opacity:1}
+.ig-te-nodo{opacity:.62;transition:opacity .6s}
+.ig-te-nodo.acceso,.ig-te-nodo.passato{opacity:1}
+.ig-te-disco{fill:url(#ig-te-nodo);stroke:#CFC1A4;stroke-width:2.2;transition:stroke .5s}
+.ig-te-alone{fill:none;stroke:#E8A91F;stroke-width:0;transition:stroke-width .4s}
+.ig-te-nodo.acceso .ig-te-disco{fill:url(#ig-te-nodoL);stroke:#9A2F2A;stroke-width:3.2}
+.ig-te-nodo.acceso .ig-te-alone{stroke-width:5;stroke-opacity:.55}
+.ig-te-nome{font-family:var(--cap);font-size:12px;font-weight:700;letter-spacing:.07em;fill:#4A3A2C;paint-order:stroke;stroke:rgba(255,253,246,.9);stroke-width:3px}
+.ig-te-arco-b{fill:none;stroke:#FFFFFF;stroke-width:13;stroke-linecap:round}
+.ig-te-arco-g{fill:none;stroke:#D8CFBB;stroke-width:7;stroke-linecap:round}
+.ig-te-arco-r{fill:none;stroke:#9A2F2A;stroke-width:7;stroke-linecap:round}
+.ig-te-arco.acceso .ig-te-arco-r,.ig-te-arco.passato .ig-te-arco-r{stroke:#9A2F2A}
+.ig-te-arco .ig-te-punta-b,.ig-te-arco .ig-te-punta{opacity:0;transition:opacity .3s}
+.ig-te-arco.acceso .ig-te-punta-b,.ig-te-arco.acceso .ig-te-punta,.ig-te-arco.passato .ig-te-punta-b,.ig-te-arco.passato .ig-te-punta{opacity:1}
+.ig-te-arco .ig-te-punta{fill:#9A2F2A;stroke:#9A2F2A}
+.ig-te-arco:not(.acceso):not(.passato) .ig-te-arco-r{stroke-dashoffset:0}
+.ig-te-fermo{font-family:var(--serif);font-style:italic;font-size:13px;color:#5F554B;margin:8px 0}
+/* ---------- Acquedotti, rivisti il 23 dicembre 2026 (classi ig-aq-): nastri azzurri col bordo bianco, la città che cambia con gli anni, le arcate ---------- */
+.ig-aq-condotto{stroke:#FFFFFF;stroke-width:11;opacity:.96}
+.ig-aq-acqua{stroke:#1E88D2;stroke-width:6.2}
+.ig-aq-acqua.torna{stroke:#1675BC;stroke-width:6.2}
+.ig-aq-scorre{stroke:#D6F0FF;stroke-width:2.6;stroke-dasharray:.1 11;animation-name:ig-aq-scorre}
+@keyframes ig-aq-scorre{to{stroke-dashoffset:-11.1}}
+.ig-aq-linea.secca .ig-aq-condotto{stroke:#CBBFA6;stroke-width:6;stroke-dasharray:4 6}
+.ig-aq-vedu{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:#3B2F26;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px}
+.ig-aq-nome{font-size:15px;font-weight:700;fill:#0F5E94;stroke:rgba(255,255,255,.95);stroke-width:4px}
+.ig-aq-nome.acceso{fill:#0B4F80}
+.ig-aq-anno{opacity:0;transition:opacity 1s ease}
+.ig-aq-anno.vis{opacity:1}
+.ig-aq-goccia{fill:#CFC6B4;transition:fill .6s}
+.ig-aq-goccia.su{fill:#1E88D2}
+.ig-aq-conto{font-family:var(--cap);font-size:22px;font-weight:700;fill:#0F5E94}
+.ig-aq-ar-colle{fill:#B8C79A;opacity:.8}
+.ig-aq-ar-terra{fill:#B59E74}
+.ig-aq-ar-p{opacity:0;transition:opacity .6s}
+.ig-aq-ar-p.on,.ig-aq-ar-p:not(.ig-aq-ar-p-m){}
+.ig-aq-ar-muro{stroke:#5A3B22;stroke-width:1.2}
+.ig-aq-ar-muro.vecchio{fill:#B9845A}
+.ig-aq-ar-muro.nuovo{fill:#E3B27E}
+.ig-aq-ar-canale.vecchio{fill:#A87650;stroke:#5A3B22;stroke-width:1}
+.ig-aq-ar-canale.nuovo{fill:#D9A56F;stroke:#5A3B22;stroke-width:1}
+.ig-aq-ar-lato{fill:#7C5434;stroke:#4A301C;stroke-width:1}
+.ig-aq-ar-piano{fill:#D8BC92;stroke:#5A3B22;stroke-width:.8}
+.ig-aq-ar-conci{fill:none;stroke:rgba(70,40,20,.5);stroke-width:1.1}
+.ig-aq-ar-acqua{fill:#2B8FD6;stroke:#1B6BA8;stroke-width:.8;transition:fill .8s}
+.ig-aq-ar-scorre{fill:none;stroke:#D6F0FF;stroke-width:1.6;stroke-dasharray:4 7;animation:ig-aq-ar-sc 1.2s linear infinite}
+@keyframes ig-aq-ar-sc{to{stroke-dashoffset:-11}}
+.ig-aq-ar-p.asciutto .ig-aq-ar-acqua{fill:#CDBA97;stroke:#9A8660}
+.ig-aq-ar-p.asciutto .ig-aq-ar-scorre{opacity:0}
+.ig-aq-ar-masso{fill:#A9774F;stroke:#5A3B22;stroke-width:.9}
+.ig-aq-ar-cade{fill:none;stroke:#2B8FD6;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:5 6;animation:ig-aq-ar-ca .7s linear infinite}
+@keyframes ig-aq-ar-ca{to{stroke-dashoffset:-11}}
+.ig-aq-ar-pozza{fill:rgba(43,143,214,.55)}
+.ig-aq-ar-t{font-family:var(--ui);font-size:14px;font-weight:700;fill:#1F4E63;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;stroke-linejoin:round}
+.ig-aq-ar-n{font-family:var(--serif);font-style:italic;font-size:12px;fill:#4A4038;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px}
+.ig-aq-ar .ig-aq-ar-p{opacity:0}
+.ig-aq-ar .ig-aq-ar-p.on{opacity:1}
+/* ---- 23 dicembre 2026, secondo giro: scene in 3D (src/plastico/cassa.js, acque.js) ---- */
+.ig-te-anello{fill:none;stroke:#FFFFFF;stroke-width:4}
+.ig-te-nodo.acceso .ig-te-anello{stroke:#9A2F2A;stroke-width:6}
+.ig-te-pill{fill:#FFFDF6;stroke:#CFC1A4;stroke-width:1.6}
+.ig-te-nodo.acceso .ig-te-pill{fill:#9A2F2A;stroke:#7A1F2B}
+.ig-te-nodo.acceso .ig-te-nome{fill:#FFFDF6;stroke:none}
+.ig-te-nome{paint-order:normal;stroke:none;font-size:14px}
+.ig-te-cl{opacity:0;transition:opacity .9s ease}
+.ig-te-cl.vis{opacity:1}
+.ig-te-moneta{fill:#F3CB5B;stroke:#8A5E10;stroke-width:1.2;opacity:0}
+.ig-te-moneta.vivo{animation:ig-te-cade 1.35s ease-in infinite}
+@keyframes ig-te-cade{0%{transform:translateY(-30px);opacity:0}18%{opacity:1}80%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.ig-te-w{opacity:0}
+.ig-te-lab{font-size:13px}
+.ig-aq-bordo{fill:none;stroke:#2C353F;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ig-aq-linea.secca .ig-aq-bordo{opacity:.9}
+.ig-aq-linea.secca .ig-aq-condotto{stroke:#7C8791;stroke-width:5.5;stroke-dasharray:7 6;opacity:1}
+.ig-aq-cart{fill:rgba(255,253,246,.93);stroke:#CFC1A4;stroke-width:1.4}
+.ig-aq-sc{opacity:0;transition:opacity .9s ease}
+.ig-aq-sc.vis{opacity:1}
+.ig-aq-sc-fondo{fill:#E9E1CC}
+.ig-aq-sc-n{font-family:var(--serif);font-style:italic;font-size:12.5px;fill:#4A4038;paint-order:stroke;stroke:rgba(255,253,246,.9);stroke-width:3.5px}
+.ig-aq-cart .ig-p-anno{}
+.ig-aq-fascia{fill:#FBF6EB}
+.ig-aq-fascia-l{stroke:#D9C79E;stroke-width:1.4}
+.ig-te-nodo{opacity:1}
+.ig-te-nodo.acceso .ig-te-anello{stroke:#E8A91F;stroke-width:7}
+.ig-te-nodo.acceso .ig-te-alone{stroke:#E8A91F;stroke-width:0}
+.ig-te-sp{font-size:12px}
+/* ---------- unione del 23 dicembre 2026: Colosseo */
+/* Il Colosseo rifatto (23 dicembre 2026) */
+.ig-cx-pcard{fill:#FBF6EB;fill-opacity:.94;stroke:#D9CBB0;stroke-width:1}
+.ig-cx-valle{fill:#DCE5C4;fill-opacity:.0;stroke:#7F9358;stroke-width:1.4;stroke-dasharray:5 4;opacity:0}.ig-cx-valle.vis{opacity:1;fill-opacity:.55}
+.ig-cx-piazza{fill:#EEDFBB;stroke:#B79F77;stroke-width:1;opacity:0}.ig-cx-piazza.vis{opacity:1}
+.ig-cx-arco{fill:#A9764F;stroke:#6F4A2E;stroke-width:.6;transition:fill .6s,opacity .6s}
+.ig-cx-arco.basso{fill:#D2B48C}
+.ig-cx-arco.giu{fill:#EFE6D2;stroke:#C9B896;stroke-dasharray:1.5 1.5;opacity:.85}
+.ig-cx-arena{fill:#E9CE96;stroke:#B79F77;stroke-width:.8}
+.ig-cx-sperone{fill:#B8643F;stroke:#6F4A2E;stroke-width:.8;opacity:0}.ig-cx-sperone.vis{opacity:1}
+.ig-cx-pn{font-family:var(--ui);font-weight:700;fill:#6B5430}
+.ig-cx-pt{font-family:var(--ui);font-weight:600;fill:#6B5430}
+.ig-cx-tcard{fill:#FBF6EB;fill-opacity:.93;stroke:#D9CBB0;stroke-width:1}
+.ig-cx-titolo{font-family:var(--serif);font-weight:700;fill:#4A3B2E}
+.ig-cx-corpo{font-family:var(--serif);fill:#3B2F26}
+.ig-cx-nota{font-family:var(--ui);font-style:italic;fill:#6B5F53}
+.ig-cx-cred{font-family:var(--ui);fill:#FBF6EB;paint-order:stroke;stroke:rgba(74,59,46,.75);stroke-width:3px;stroke-linejoin:round}
+.ig-cx-cred.ig-f{opacity:0}.ig-cx-cred.ig-f.vis{opacity:1}
+/* ---------- «Senza soldi non c'è esercito», rifatta con le scene 3D (23 dicembre 2026) */
+.ig-tr-did{font-family:var(--serif);font-weight:700;fill:#5E1B26}
+.ig-tr-p-f{fill:#FFFDF6;stroke:#D9C79E;stroke-width:1.4;transition:fill .4s,stroke .4s}.ig-tr-p-t{font-family:var(--ui);font-weight:700;fill:#8A7B66;transition:fill .4s}
+.ig-tr-p .ig-tr-fr{opacity:.35;transition:opacity .4s}.ig-tr-p.fatto .ig-tr-fr,.ig-tr-p.ora .ig-tr-fr{opacity:1}
+.ig-tr-p.fatto .ig-tr-p-f{stroke:#8E2A33}.ig-tr-p.fatto .ig-tr-p-t{fill:#8E2A33}.ig-tr-p.ora .ig-tr-p-f{fill:#8E2A33;stroke:#8E2A33}.ig-tr-p.ora .ig-tr-p-t{fill:#FFF6E2}
+.ig-tr-fr{fill:#C98A1E}.ig-tr-rit{fill:none;stroke:#C98A1E;stroke-linecap:round}
+.ig-tr-cas{fill:#FFFDF6;stroke:#DCCDA8;stroke-width:1.2}
+.ig-tr-so{transition:opacity .9s ease}.ig-tr-so.via{opacity:.13}
+.ig-tr-velo{fill:rgba(251,246,235,.35)}
+/* i nomi dei poteri di «Dove finirono i Romani»: uno per anno della carta */
+.ig-partiti .ig-potere{opacity:0;transition:opacity .6s ease}
+.ig-partiti .ig-potere.vis{opacity:1}
+/* ---------- «Come si abitava a Roma» con le tavole 3D (23 dicembre 2026) */
+.ig-ab-pioggia line{stroke:#E6F5F7;stroke-width:1.5;stroke-linecap:round;opacity:.85}
