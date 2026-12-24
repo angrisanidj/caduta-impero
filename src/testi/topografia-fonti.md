@@ -4530,3 +4530,21 @@ Costruzione della proposta «B2» della misura (`src/testi/dossier/terme-e-vie.m
 
 Il punto più a ovest del teatro passa da x 76,18 a 77,62: la via ricostruita da Cozza e il muro «Scavi 1812» (x 76-76,5) restano fuori, a 11 m. I fondi del teatro letti in Lanciani (83; 14,4) e Cozza (82,5; 15,0) cadono a 0,9 e 7,1 m dall'arco (prima 1,8 e 7,6). La larghezza resta divergente: Platner 280 m «excluding the exedral projections», i resti 294-299 m; il modello 289 (riserva).
 
+
+## Arco di Augusto: rifatto (24 dicembre 2026)
+
+Nel modello i tre passaggi erano tutti ad arco. Le fonti lette il 24 dicembre 2026 dicono un'altra cosa.
+
+| Che cosa | Fonte | Come nel modello |
+|---|---|---|
+| Tre passaggi; solo quello centrale coperto a volta, con ordine corinzio; i due laterali più bassi, dorici, a soffitto piano, con un timpano triangolare; sopra il centro l'iscrizione e Augusto in quadriga | Parco archeologico del Colosseo, «L'arco partico di Augusto nel Foro Romano», https://colosseo.it/mirabilia/larco-partico-di-augusto-nel-foro-romano/ (letta) | così |
+| Datazione 19-17 a.C.; moneta del 17-16 a.C. con due Parti sopra i passaggi laterali che porgono le insegne; posto dei Fasti incerto | S. Horacek, «Der Partherbogen», digitales forum romanum, 2014 (PDF letto, figure 1 e 2 guardate; le figure sono protette: solo studio) | due statue di Parti con le insegne; niente Fasti disegnati |
+| Gli operai del Cinquecento lo trovarono e lo distrussero (Lanciani); Simpson 1992 dubita dell'identificazione | Macquarie University, blog «Arch of Augustus», https://ancient-history-blog.mq.edu.au/cityOfRome/ArchofAugustus (letto) | nell'800 in piedi, senza statue, con l'attico rotto: quanto fosse rovinato allora nessuna fonte letta lo dice |
+| Pianta (pile 1,35 - 2,95 - 2,95 - 1,35 m; fornici 2,55 - 4,05 - 2,55 m; 17,75 m in tutto) | Platner e Ashby 1929, pp. 34-35 (letta il 27 novembre) | invariata |
+
+SCHEMA, senza fonte: le altezze (circa 14 m al centro senza le statue, 8 ai lati), la profondità, il numero e le proporzioni delle colonne, le cornici, il bronzo dorato delle statue. NON LETTI: Hölscher 2023 (Heidelberg, lo apre solo l'utente), Nedergaard nel LTUR I, Rich 1998.
+
+## Arco di Tiberio: rifatto (24 dicembre 2026)
+
+- Letto (già nel progetto): Platner e Ashby, *A Topographical Dictionary*, p. 45: un solo fornice, fondazioni di 9 x 6,3 m, gradini verso la piazza, dedica del 16 d.C. per le insegne di Varo recuperate.
+- NON trovato: ordine, altezza, rilievi, iscrizione. Archivolto, lesene, cornici e attico col riquadro vuoto sono uno schema, detto nella scheda; in rovina dal 700 per scelta nostra.

@@ -2571,3 +2571,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - CASE, 300: avvicinarsi a una via dell'Esquilino e a una domus con giardino; nell'800 le stesse case in rovina e gli orti.
 - PIAZZA DEL FORO: le donne col velo.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 304 (24 dicembre 2026, mattina): Foro, Palatino e Massenzio, secondo giro
+
+- PIAZZA DEL FORO, 300: i due archi ai capi della piazza (Augusto accanto al Divo Giulio, Tiberio accanto a Saturno), le basiliche Giulia ed Emilia, la gente da vicino.
+- VESTA e la casa delle Vestali, 320 e 800.
+- VIA SACRA, 330: la rotonda detta di Romolo con le colonne di porfido e il portico verde; la basilica di Massenzio dal lato sud.
+- 800: basilica Emilia in rovina, edera sui muri, intonaco che cade sulle case.
+- DOMUS TIBERIANA: è cambiata poco, tornerà nel giro dopo.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

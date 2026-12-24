@@ -1,7 +1,7 @@
 {
- "quando": "2026-12-24T04:10:07.770Z",
- "commit": "54c89b5",
- "costruzione_ms": 57206,
+ "quando": "2026-12-24T08:09:53.008Z",
+ "commit": "ad32334",
+ "costruzione_ms": 56393,
  "anni": {
   "235": {
    "anno": 235,
@@ -6706,16 +6706,16 @@
     }
    },
    "tempi": {
-    "prepara": 1859,
-    "strade": 756,
-    "piani": 218,
-    "acquedotti": 9,
+    "prepara": 1705,
+    "strade": 721,
+    "piani": 254,
+    "acquedotti": 10,
     "appoggio": 36,
-    "scale": 78,
+    "scale": 95,
     "ingressi": 60,
-    "ingombri": 808,
-    "facce": 335,
-    "gente": 376
+    "ingombri": 860,
+    "facce": 250,
+    "gente": 295
    },
    "dati": {
     "tappe": 59,
@@ -6730,13 +6730,13 @@
    },
    "peso": {
     "disegni": 230,
-    "triangoli": 2538553,
+    "triangoli": 2548443,
     "programmi": 94,
     "programmiUsati": 26,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5289
+   "ms": 4950
   },
   "300": {
    "anno": 300,
@@ -13447,16 +13447,16 @@
     }
    },
    "tempi": {
-    "prepara": 1487,
-    "strade": 676,
-    "piani": 231,
-    "acquedotti": 7,
-    "appoggio": 28,
-    "scale": 80,
-    "ingressi": 46,
-    "ingombri": 868,
-    "facce": 295,
-    "gente": 307
+    "prepara": 1673,
+    "strade": 977,
+    "piani": 245,
+    "acquedotti": 9,
+    "appoggio": 38,
+    "scale": 89,
+    "ingressi": 59,
+    "ingombri": 904,
+    "facce": 268,
+    "gente": 337
    },
    "dati": {
     "tappe": 59,
@@ -13471,13 +13471,13 @@
    },
    "peso": {
     "disegni": 253,
-    "triangoli": 2830049,
+    "triangoli": 2840015,
     "programmi": 94,
     "programmiUsati": 31,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4575
+   "ms": 5334
   },
   "410": {
    "anno": 410,
@@ -16814,6 +16814,13 @@
        "dove": "Terme di Tito (61 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -16833,13 +16840,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -17353,16 +17353,16 @@
     }
    },
    "tempi": {
-    "prepara": 1888,
-    "strade": 602,
-    "piani": 197,
-    "acquedotti": 9,
-    "appoggio": 328,
-    "scale": 136,
-    "ingressi": 72,
-    "ingombri": 928,
-    "facce": 323,
-    "gente": 386
+    "prepara": 1874,
+    "strade": 680,
+    "piani": 221,
+    "acquedotti": 6,
+    "appoggio": 27,
+    "scale": 317,
+    "ingressi": 83,
+    "ingombri": 992,
+    "facce": 263,
+    "gente": 336
    },
    "dati": {
     "tappe": 59,
@@ -17377,13 +17377,13 @@
    },
    "peso": {
     "disegni": 289,
-    "triangoli": 3040183,
+    "triangoli": 3052399,
     "programmi": 94,
     "programmiUsati": 35,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5734
+   "ms": 5783
   },
   "550": {
    "anno": 550,
@@ -20725,6 +20725,13 @@
        "dove": "Terme di Tito (61 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -20744,13 +20751,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -20867,6 +20867,13 @@
        "dove": "Terme di Tito (61 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -20886,13 +20893,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -21572,16 +21572,16 @@
     }
    },
    "tempi": {
-    "prepara": 1483,
-    "strade": 532,
-    "piani": 220,
-    "acquedotti": 9,
-    "appoggio": 33,
-    "scale": 96,
-    "ingressi": 67,
-    "ingombri": 941,
-    "facce": 274,
-    "gente": 19
+    "prepara": 1707,
+    "strade": 740,
+    "piani": 198,
+    "acquedotti": 8,
+    "appoggio": 29,
+    "scale": 83,
+    "ingressi": 72,
+    "ingombri": 899,
+    "facce": 258,
+    "gente": 21
    },
    "dati": {
     "tappe": 59,
@@ -21596,13 +21596,13 @@
    },
    "peso": {
     "disegni": 266,
-    "triangoli": 3585527,
+    "triangoli": 3599407,
     "programmi": 94,
     "programmiUsati": 29,
     "giri": 72,
     "fermo": true
    },
-   "ms": 4397
+   "ms": 4819
   },
   "800": {
    "anno": 800,
@@ -25065,6 +25065,13 @@
        "dove": "Odeon di Domiziano (32 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -25091,13 +25098,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -25128,11 +25128,11 @@
        "dove": "Horti di Cesare"
       },
       {
-       "x": 82.6,
-       "z": 161.9,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "x": 71.2,
+       "z": 86.5,
+       "che": "Tempio di Vesta e casa delle Vestali (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
+       "dove": "Tempio di Vesta e casa delle Vestali"
       },
       {
        "x": -2505.9,
@@ -25947,16 +25947,16 @@
     }
    },
    "tempi": {
-    "prepara": 2939,
-    "strade": 685,
-    "piani": 209,
-    "acquedotti": 9,
+    "prepara": 2504,
+    "strade": 748,
+    "piani": 228,
+    "acquedotti": 8,
     "appoggio": 34,
-    "scale": 104,
-    "ingressi": 86,
-    "ingombri": 979,
-    "facce": 304,
-    "gente": 49
+    "scale": 91,
+    "ingressi": 90,
+    "ingombri": 1178,
+    "facce": 851,
+    "gente": 110
    },
    "dati": {
     "tappe": 59,
@@ -25971,13 +25971,13 @@
    },
    "peso": {
     "disegni": 277,
-    "triangoli": 3799410,
+    "triangoli": 3815298,
     "programmi": 94,
     "programmiUsati": 28,
     "giri": 72,
     "fermo": true
    },
-   "ms": 6560
+   "ms": 7165
   },
   "852": {
    "anno": 852,
@@ -29526,6 +29526,13 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -29545,13 +29552,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -29582,11 +29582,11 @@
        "dove": "Horti di Cesare"
       },
       {
-       "x": 82.6,
-       "z": 161.9,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "x": 71.2,
+       "z": 86.5,
+       "che": "Tempio di Vesta e casa delle Vestali (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
+       "dove": "Tempio di Vesta e casa delle Vestali"
       },
       {
        "x": -2505.9,
@@ -29668,6 +29668,13 @@
        "dove": "Terme di Caracalla (119 m)"
       },
       {
+       "x": 229.9,
+       "z": 101.8,
+       "che": "Basilica di Massenzio (dentro di sé): 3 punti",
+       "quanto": 3,
+       "dove": "Basilica di Massenzio"
+      },
+      {
        "x": -147.4,
        "z": -413.2,
        "che": "Foro di Traiano e basilica Ulpia (dentro di sé): 2 punti",
@@ -29687,13 +29694,6 @@
        "che": "Terme di Diocleziano (dentro di sé): 2 punti",
        "quanto": 2,
        "dove": "Terme di Diocleziano"
-      },
-      {
-       "x": 239.9,
-       "z": 106.8,
-       "che": "Basilica di Massenzio (dentro di sé): 2 punti",
-       "quanto": 2,
-       "dove": "Basilica di Massenzio"
       },
       {
        "x": -1540.6,
@@ -29724,11 +29724,11 @@
        "dove": "Horti di Cesare"
       },
       {
-       "x": 82.6,
-       "z": 161.9,
-       "che": "Domus Tiberiana (dentro di sé): 1 punti",
+       "x": 71.2,
+       "z": 86.5,
+       "che": "Tempio di Vesta e casa delle Vestali (dentro di sé): 1 punti",
        "quanto": 1,
-       "dove": "Tempio di Vesta e casa delle Vestali (51 m)"
+       "dove": "Tempio di Vesta e casa delle Vestali"
       },
       {
        "x": -2505.9,
@@ -30863,16 +30863,16 @@
     }
    },
    "tempi": {
-    "prepara": 2295,
-    "strade": 639,
-    "piani": 213,
-    "acquedotti": 7,
-    "appoggio": 29,
-    "scale": 91,
-    "ingressi": 68,
-    "ingombri": 916,
-    "facce": 338,
-    "gente": 81
+    "prepara": 4080,
+    "strade": 668,
+    "piani": 242,
+    "acquedotti": 10,
+    "appoggio": 33,
+    "scale": 103,
+    "ingressi": 90,
+    "ingombri": 1050,
+    "facce": 271,
+    "gente": 106
    },
    "dati": {
     "tappe": 59,
@@ -30887,18 +30887,18 @@
    },
    "peso": {
     "disegni": 265,
-    "triangoli": 3810009,
+    "triangoli": 3826073,
     "programmi": 94,
     "programmiUsati": 23,
     "giri": 72,
     "fermo": true
    },
-   "ms": 5890
+   "ms": 7760
   }
  },
  "tappe": {
   "tappe": 59,
-  "ms": 29418,
+  "ms": 25652,
   "errori": 0,
   "testi": []
  },

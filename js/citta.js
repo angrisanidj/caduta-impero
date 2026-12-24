@@ -2093,7 +2093,7 @@ var FACC_FN=['float faOp; float faEm; vec4 faR; float faId; vec2 faP; vec2 faS; 
   '  vec3 c=mix(vec3(0.298,0.162,0.106),vec3(0.35,0.228,0.146),step(0.62,h)); c=mix(c,vec3(0.21,0.112,0.08),step(0.88,h)); c=mix(c,vec3(0.38,0.275,0.18),0.6*bip); c*=0.86+0.28*fract(h*17.3);',
   '  vec3 m=vec3(0.36,0.31,0.24)*0.82; vec3 med=vec3(0.302,0.186,0.122); float lar=0.9+0.2*cN(vec3(p*9.0,seme));',
   '  return mix(med,mix(m,c,gi),kM)*lar; }',      // mattoni di tre cotture, malta grigia; da lontano la media
-  'float faInt(vec2 p,float seme){ return 0.52*cN(vec3(p*3.1,seme))+0.23*cN(vec3(p*11.0,seme+7.0))+0.14*(faPx<0.016?cN(vec3(p*vec2(29.0,37.0),seme+13.0)):0.5)+0.11*(faPx<0.006?cN(vec3(p*vec2(97.0,83.0),seme+19.0)):0.5); }'].join(NLc);
+  'float faInt(vec2 p,float seme){ return 0.52*cN(vec3(p*3.1,seme))+0.043+0.29*abs(2.0*cN(vec3(p*vec2(9.0,11.0),seme+7.0))-1.0)+(faPx<0.016?0.022+0.19*abs(2.0*cN(vec3(p*vec2(29.0,37.0),seme+13.0))-1.0):0.07)+0.11*(faPx<0.006?cN(vec3(p*vec2(97.0,83.0),seme+19.0)):0.5); }'].join(NLc);
 /* il muro: prima della grana, del graticcio e delle aperture */
 function faccMuro(tipo){ var B=tipo==='ins'?'vec2(256.0,256.0)':tipo==='dom'?'vec2(256.0,128.0)':'vec2(128.0,128.0)';
   return ['faOp=0.0; faEm=1.0; faK=0.0; faR=vec4(0.0); faId=0.0; faS=vec2(0.0); faCorte=false;',
@@ -2125,7 +2125,7 @@ function faccMuro(tipo){ var B=tipo==='ins'?'vec2(256.0,256.0)':tipo==='dom'?'ve
   '        #ifdef USE_COLOR','        tin=vColor;','        #endif',
   '        liscio*=tin; vec3 zo=mix(liscio*vec3(0.40,0.19,0.15),liscio*vec3(0.58,0.55,0.5),step(0.4,fract(vHi*31.3))); float hz=0.13+0.05*fract(vHi*5.1);',
   '        vec3 into=mix(zo,liscio,smoothstep(hz-faPx*0.5,hz+faPx*0.5,hSu)); into*=spo*(0.94+0.12*cN(vec3(pM*60.0,se)));',      // lo zoccolo dipinto in basso (rosso o scuro), l'intonaco sopra
-  '        float qu=0.585+0.17*fract(vHi*13.1)-0.09*(1.0-smoothstep(0.0,0.5,hSu)); float mI=faInt(pM,se); float eI=0.012+2.0*faPx; float cad=smoothstep(qu-eI*0.5,qu+eI*0.5,mI); if(cad>0.0) mat=faMatt(pM,se);',
+  '        float qu=0.585+0.17*fract(vHi*13.1)-0.09*(1.0-smoothstep(0.0,0.5,hSu)); float mI=faInt(pM,se); float eI=0.012+2.0*faPx; float cad=smoothstep(qu-eI*0.5,qu+eI*0.5,mI); float qM=qu+0.026+0.03*cN(vec3(pM*5.0,se+23.0)); if(cad>0.0){ vec3 arr=mix(vec3(0.43,0.345,0.245),liscio*0.7,0.4)*(0.8+0.22*cN(vec3(pM*34.0,se+2.0))+0.2*cN(vec3(pM*7.0,se+4.0))); mat=mix(arr,faMatt(pM,se),smoothstep(qM-eI*0.5,qM+eI*0.5,mI)); }',
   '        if(faPx<0.004 && mI-qu>-0.03 && mI-qu<0.06){ vec2 gI=(vec2(faInt(pM+vec2(0.002,0.0),se),faInt(pM+vec2(0.0,0.002),se))-mI)/0.002; float lg=length(gI)+0.03; float di=(mI-qu)/lg; float giu=-gI.y/lg; mat*=1.0-(0.3+0.4*max(giu,0.0))*(1.0-smoothstep(0.0,0.0032,di))*step(0.0,di); into*=1.0+(0.25*max(-giu,0.0)-0.14*max(giu,0.0))*smoothstep(-0.0016,0.0,di)*step(di,0.0); }',      // l'orlo dell'intonaco: spessore e ombra
   '        col=mix(into,mat*spo*1.02*apF,cad); }',
   /* cornici dei piani, davanzali, piattabande */
@@ -2225,6 +2225,7 @@ function ombraCasa(){ var m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBA
 /* 21 dicembre 2026 (giro della pietra; riserva 1506 punto 7, «mattoni dei ruderi troppo arancio»): la trama (texRudere, chiazze di mattone) e la tinta della casa (MURO_VECCHIO) sono tutte e due brune
    e si moltiplicano: il muro usciva a croma 54 al sole, contro i 15-35 delle fotografie di cortine romane. RUDERE_TINTA riporta la tinta verso un bruno grigio prima di ogni altro conto. */
 var RUDERE_TINTA=RM.pietraPrima?'':'diffuseColor.rgb=mix(dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))*vec3(1.12,0.98,0.82),diffuseColor.rgb,0.42);';
+/* 24 dicembre 2026, secondo giro: le chiazze (intonaco caduto, cortina caduta) hanno l'orlo spigoloso: due ottave del rumore sono «a creste» (abs(2n-1)), con la stessa media di prima; col rumore liscio sembravano decalcomanie tonde (i giudici separati). Forma: schema */
 var RUDERE_F=[RUDERE_TINTA+'{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec2(vLC.z,vLC.y):vec2(vLC.x,vLC.y); float fwF=max(fwidth(cA.x),fwidth(vLC.y))+0.00001;',      // la grandezza del pixel fuori da ogni ramo (le derivate dentro un ramo non sono garantite)
   FACC && VANI_VERI ? ['  float kR=1.0-smoothstep('+(RM.telDef||RM.piccolo?'0.006,0.014':'0.014,0.034')+',fwF); float seR=floor(vDeg.w*997.0); faPx=fwF;',
   '  if(kR>0.0 && vUv.x<1500.0 && nA.y<0.5){ vec3 mtR=vec3(0.0); vec3 itR=vec3(0.0); float dentroR=step(900.0,vUv.x); float mR=faInt(cA+vec2(3.7,0.0),seR); float quR=mix(0.56,0.33,min(1.0,vDeg.y*0.75+vDeg.x*0.4))+0.05*dentroR-0.05*smoothstep(0.25,0.0,vAlto);',      // l'intonaco rimasto: più di metà appena lasciata, poche chiazze dopo due secoli; di più sui muri interni, di meno al piede
@@ -2250,13 +2251,13 @@ var RUDERE_F=[RUDERE_TINTA+'{ vec3 nA=abs(normalize(vNC)); vec2 cA=nA.x>nA.z?vec
   /* 22 dicembre 2026, notte: la cortina di mattoni caduta a chiazze, che lascia vedere il nucleo di calcestruzzo con le sue scaglie; le buche dei ponteggi in file; i ricorsi di mattoni grandi ogni
      metro e venti; da vicino i filari. È il modo in cui si consumano i muri di mattoni di Roma e di Ostia nelle fotografie già citate; dove e quanto è schema */
   '  if(vUv.x<1500.0 && nA.y<0.5 && vDeg.x>0.0){ float rq=cN(vec3(cA*2.1+vDeg.w*5.0,vDeg.w*3.0)), rf=cN(vec3(cA*9.0,3.0+vDeg.w));',
-  '    float sm=rq*0.72+rf*0.28; float nud=smoothstep(0.55,0.6,sm)*min(1.0,vDeg.x*2.0); float orn=smoothstep(0.5,0.55,sm)*(1.0-nud)*min(1.0,vDeg.x*2.0);',
+  '    float sm=rq*0.70+0.15+0.36*(0.25-abs(2.0*rf-1.0))+(fwF<0.03?0.16*(cN(vec3(cA*31.0,5.0+vDeg.w))-0.5)+0.09*(cN(vec3(cA*83.0,2.0+vDeg.w))-0.5):0.0); float nud=smoothstep(0.575,0.587+fwF*2.0,sm)*min(1.0,vDeg.x*2.0); float orn=nud*(1.0-smoothstep(0.585,0.65,sm));',
   '    float gs=1.0-smoothstep(0.01,0.035,fwF); float sc1=gs>0.0?cN(vec3(cA*vec2(38.0,52.0),1.7)):0.5; vec3 nuc=vec3(0.31,0.272,0.222)*(0.68+0.64*mix(0.5,sc1,gs))*(0.85+0.3*rf); nuc=mix(nuc,vec3(0.34,0.19,0.13),smoothstep(0.66,0.8,sc1)*gs*0.6);',
   '    float ric=1.0-smoothstep(0.006,0.006+fwF,abs(mod(cA.y,0.12)-0.06)); ric*=1.0-smoothstep(0.012,0.04,fwF);',
   '    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,0.86,0.76),ric*0.7);',
   '    vec2 bp=vec2(mod(cA.x+vDeg.w,0.27)-0.135,mod(cA.y+0.02,0.24)-0.12); float bu=(1.0-smoothstep(0.007,0.007+fwF,max(abs(bp.x),abs(bp.y))))*(1.0-smoothstep(0.008,0.03,fwF)); diffuseColor.rgb*=1.0-0.75*bu;',
   '    if(fwF<0.0035 && kR<0.5){ float fv=1.0-smoothstep(0.0012,0.0035,fwF); float fl=abs(fract(cA.y/0.0075)-0.5)*2.0; float fr=floor(cA.y/0.0075); float gi=max(smoothstep(0.66,0.9,fl),smoothstep(0.9,0.97,abs(fract(cA.x/0.026+fr*0.5)-0.5)*2.0)); diffuseColor.rgb*=mix(1.0,mix(1.08,0.66,gi),fv*(1.0-nud)); }',
-  '    diffuseColor.rgb=mix(diffuseColor.rgb,nuc,nud*0.92); diffuseColor.rgb*=1.0-0.42*orn*step(0.0,rf-0.42);',      // l'orlo della chiazza, dove la cortina fa ombra sul nucleo
+  '    diffuseColor.rgb=mix(diffuseColor.rgb,nuc,nud*0.92); diffuseColor.rgb*=1.0-0.38*orn;',      // l'orlo della chiazza, dove la cortina fa ombra sul nucleo
   '    float col=cN(vec3(cA.x*7.0,cA.y*0.7,8.0+vDeg.w)); diffuseColor.rgb*=1.0-0.34*smoothstep(0.55,0.78,col); }',      // colature d'acqua, dall'alto in basso
   '  if(nA.y>0.6 && vUv.x<1500.0){ float orlo=cN(vec3(vLC.xz*15.0,9.0+vDeg.w));',
   '    float scg=cN(vec3(vLC.xz*47.0,4.0+vDeg.w)); vec3 cre=diffuseColor.rgb*0.35+vec3(0.215,0.195,0.16)*(0.6+0.8*scg); diffuseColor.rgb=mix(cre,mix(vec3(0.3,0.275,0.15),vec3(0.16,0.19,0.085),scg),smoothstep(0.42,0.66,orlo)*min(vDeg.x*1.3,0.88))*(0.75+0.5*orlo); }',      // la cresta: malta chiara, poi erba (chiara, perché dall'alto si legga il disegno dei muri: una resa)

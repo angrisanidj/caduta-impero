@@ -168,7 +168,7 @@ function capitelloCorinzio(B,x,z,r,yb,ha,ang,c){
   for(k=0;k<4;k++){ var av=ang+Math.PI/4+k*Math.PI/2, rv=r*1.3; B.scatola(r*(CAP_FINI?.28:.4),hb*.3,r*(CAP_FINI?.28:.4),x+rv*Math.cos(av),yb+hb*.72,z+rv*Math.sin(av),c,-av); }
   var A=r*1.375, inn=A*.16, sh=new THREE.Shape(); sh.moveTo(A,A); sh.lineTo(0,A-inn); sh.lineTo(-A,A); sh.lineTo(-A+inn,0); sh.lineTo(-A,-A); sh.lineTo(0,-A+inn); sh.lineTo(A,-A); sh.lineTo(A-inn,0);
   var g=new THREE.ExtrudeGeometry(sh,{depth:abC+.0036,bevelEnabled:false}); g.rotateX(-Math.PI/2); if(ang) g.rotateY(ang); g.translate(x,yb+hb,z);      // l'abaco entra 3,6 cm nella trave: alla stessa quota la cima sfarfallava dove il tetto è caduto
-  B.geo(g,c); if(CAP_FINI&&r>=.05&&RM.capQui!==false) B.fine(function(B){ capitelloScolpito(B,x,z,r,yb,hb,ang,c); });
+  B.geo(g,c); if(CAP_FINI&&r>=.034&&RM.capQui!==false) B.fine(function(B){ capitelloScolpito(B,x,z,r,yb,hb,ang,c); });
   return B; }
 /* il capitello ionico (22 dicembre 2026), per i templi che la fonte dice ionici (B.ordine='ionico'): l'echino, i due cuscini con le volute sulla fronte e un abaco sottile. Proporzioni: schema. */
 function capitelloIonico(B,x,z,r,yb,ha,ang,c){
