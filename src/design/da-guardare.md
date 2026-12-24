@@ -2562,3 +2562,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - TELEFONO CORICATO: il bottone «Fine» non è più tagliato.
 - «RIDUCI MOVIMENTO»: chi l'ha acceso sul telefono o sul PC non apriva più le infografiche; ora le vede ferme, con l'elenco delle frasi.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 303 (24 dicembre 2026, notte): Campidoglio, Curia, Arce, tre templi del Foro, case e rovine
+
+- CAMPIDOGLIO, 300 e 800: dalla piazza del Foro guardare verso i Rostri: Tabularium ad arcate, Concordia con l'iscrizione e le statue.
+- CURIA, 300 e 800: la fronte e il fianco verso il Foro di Cesare; nell'800 stucco caduto e mattoni.
+- TEMPLI di Saturno, di Vespasiano e dei Castori, 300 e 800: iscrizioni, capitelli, colonne rosse di Saturno, podio dei Castori.
+- ARCE: la cima nord del Campidoglio non è più vuota.
+- CASE, 300: avvicinarsi a una via dell'Esquilino e a una domus con giardino; nell'800 le stesse case in rovina e gli orti.
+- PIAZZA DEL FORO: le donne col velo.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

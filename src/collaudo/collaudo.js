@@ -387,8 +387,9 @@ function scaleEAppoggio(K){ var S=(RM.scale||[]).filter(function(s){ return pres
         var tocca=false; for(var k2=0;k2<P.count && !tocca;k2+=st){ V.fromBufferAttribute(P,k2).applyMatrix4(W); if(V.y<=su+.03 && (V.x-q.x)*(V.x-q.x)+(V.z-q.z)*(V.z-q.z)<.0009) tocca=true; }
         if(!tocca){ peg=q.lo-su; dove=q; che='sospeso'; } }
       else if(s-q.lo>.1 && s-q.lo-.1>peg){ peg=s-q.lo-.1; dove=q; che='sepolto'; } });
-    if(dove && !(che==='sospeso' && /^(rostribronzi|divobronzi|dioclebronzi|rostricolonne)$/.test(m.mon||'')) && !(che==='sepolto' && (m.mon||'')==='paceaula')) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
+    if(dove && !(che==='sospeso' && /^(rostribronzi|divobronzi|dioclebronzi|rostricolonne)$/.test(m.mon||'')) && !(che==='sepolto' && /^(paceaula|tabularium|arce)$/.test(m.mon||''))) caso(CM,dove.x,dove.z,(m.nome||m.id)+(m.come?' (come: '+m.come+')':'')+': '+che+' di '+Math.round((che==='sospeso'?peg:peg+.1)*U*100)+' cm',Math.round(peg*U*100),{monumento:m.id,tipo:che}); });
   /* 23 dicembre 2026: 'paceaula' e' ammessa sepolta: lo spigolo est del Tempio della Pace sta contro il pendio della Velia, che nel modello lì è 4 m più alto del suo pavimento (riserva 1694) */
+  /* 24 dicembre 2026: 'tabularium' e 'arce' pure: il Tabularium è costruito contro il colle e i muri di tufo dell'Arce scendono dentro il pendio (Arata 2010) */
   K['appoggio.monumenti']=chiudi(CM,0);
   /* le testate dei ponti (5 dicembre 2026, giro A; l'utente: «Questo ponte di legno … finisce nel vuoto?»): il piede di ogni rampa (RM.ponti[i].piedi, da rampe() in js/mura.js)
      deve toccare il lastricato di una via entro 3 m, alla sua quota (entro 50 cm). Sull'isola Tiberina vale il piano dell'isola. Non contano i ponti chiusi o assenti in quell'anno */
@@ -470,6 +471,7 @@ function ingombri(K){ var IMP=impronte(), CEL={}, coppie={};
     'foroaugusto+forotraiano':525,      // 21 dicembre 2026 (giro dei Fori, riserva 1565): i fori si toccano per fonte (Meneghini 2023 fig. 1): fra Augusto e Traiano la corte e il lato spezzato di Traiano a contatto coi muri di Augusto
     'saepta+termeagrippa':600,      // 22 dicembre 2026 (Ricerca 9): il muro ovest dei Saepta (via della Minerva) e il lato est delle terme di Agrippa (frammento 38) stanno a contatto: 1 m fra i due muri nel modello
     'saepta+termeagrippa':600,      // 22 dicembre 2026 (Ricerca 9): il muro ovest dei Saepta (via della Minerva) e il lato est delle terme di Agrippa (frammento 38) stanno a contatto: 1 m fra i due muri nel modello
+    'concordia+tabularium':225, 'tabularium+vespasiano':125, 'concordia+vespasiano':150, 'concordia+concordiastatue':150,      // 24 dicembre 2026 (Campidoglio): il retro dei due templi sta contro il muro di base del Tabularium (Hülsen 1909, p. 94: lì il muro non ha finestre perché vi si appoggiava la Concordia) e i due templi distano fra loro un paio di metri (contorni di OpenStreetMap); le statue stanno sul podio del tempio, in una voce a parte
     'foroaugusto+forocesare':325 };      // lo stesso: muri e portici di Cesare e di Augusto quasi a contatto (LTUR II fig. 116; Meneghini 2023 fig. 1)
   Object.keys(coppie).forEach(function(q){ var e=coppie[q], ij=q.split('+'), A=MON[+ij[0]], B=MON[+ij[1]]; if(e.n<2) return; if((A.come && A.come===B.mon) || (B.come && B.come===A.mon)) return; var tetto=ACCOSTATI[[A.id,B.id].sort().join('+')]||ACCOSTATI[[A.mon||A.id,B.mon||B.id].sort().join('+')]; if(tetto && e.n*25<=tetto) return; caso(C,e.x,e.z,(A.nome||A.id)+' e '+(B.nome||B.id),e.n*25,{monumenti:[A.id,B.id]}); });
   K['ingombri.monumenti']=chiudi(C,0);

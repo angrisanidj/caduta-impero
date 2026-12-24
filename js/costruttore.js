@@ -135,16 +135,40 @@ C.prototype.coclide=function(r0,r1,h,x,y,z,giri,colore){
    l'abaco a lati concavi; circa 150 triangoli (prima circa 35). Solo sul PC (non telefoni): ?capitelli=prima torna al capitello di prima. Forma delle foglie e delle volute: SCHEMA. */
 RM.capitelliPrima=/[?&]capitelli=prima/.test(location.search);      // ?capitelli=prima: il capitello di prima, per i confronti
 RM.capitelloCorinzio=function(B,x,z,r,yb,ha,ang,c){ return capitelloCorinzio(B,x,z,r,yb,ha,ang,c); };      // 23 dicembre 2026: per gli archi, dove le colonne sono piccole e la B.colonne non mette il capitello
+/* 24 dicembre 2026: IL CAPITELLO CORINZIO DA VICINO. Prima, a dieci metri, si vedevano blocchi: foglie di tre facce e volute a dado. Sopra quelle, che restano per la vista da lontano, si aggiungono (solo sul PC e solo da
+   vicino, B.fine) due file di foglie incurvate, con la nervatura, i lobi e la punta che si arriccia in fuori, quattro volute a spirale sotto gli spigoli dell'abaco e un fiore al centro di ogni lato. Regole generali da Vitruvio IV 1
+   (due file di otto foglie, volute agli angoli, fiore sull'abaco); disegno delle foglie: SCHEMA, uguale per tutti i templi, mentre quelli veri erano diversi uno dall'altro. ?capitelli=ieri lo spegne. */
+var CAP_FINI=!RM.telDef&&!RM.piccolo&&!RM.capitelliPrima&&!/[?&]capitelli=ieri/.test(location.search);
+function capitelloScolpito(B,x,z,r,yb,hb,ang,c){ RM.contaScolpiti=(RM.contaScolpiti||0)+1;
+  var pos=[], col=[], idx=[], N=8, col5=r>=.085, S=col5?[-1,-.55,0,.55,1]:[-1,0,1], j, k, q, row;
+  function v(ro,an,y,m){ pos.push(x+ro*Math.cos(an),y,z+ro*Math.sin(an)); col.push(c.r*m,c.g*m,c.b*m); return pos.length/3-1; }
+  for(row=0;row<2;row++){ var y0=yb+(row?.26:0)*hb, H=(row?.64:.55)*hb, b0=r*(row?1.0:.9), tp=r*(row?1.42:1.27), half=Math.PI/N*(row?.98:.96);
+    var AN=[[b0,0,.7,.62],[b0+.07*r,.42,1,.8],[b0+.17*r,.76,.9,.93],[tp-.06*r,.985,.66,1.04],[tp,.9,.34,.96]];      // raggio, altezza, larghezza, tono: la foglia sale, si apre, esce e ricade con la punta
+    for(k=0;k<N;k++){ var a=ang+(row?Math.PI/N:0)+2*Math.PI*k/N, g=[];
+      AN.forEach(function(A,i){ g.push(S.map(function(s){ var rib=s===0?.055:Math.abs(s)<.8?-.03:.0, lob=Math.abs(s)>.8?(i%2?.0:-.05):0;
+        return v(A[0]+(rib+lob)*r*(i<4?1:.5), a+half*A[2]*s, y0+A[1]*H-(Math.abs(s)>.8?(i>1?.07:.03)*H:0), A[3]*(s===0?1.06:Math.abs(s)<.8?.84:.94)); })); });
+      for(j=0;j<4;j++) for(q=0;q<S.length-1;q++){ var A0=g[j][q],A1=g[j][q+1],B0=g[j+1][q],B1=g[j+1][q+1]; idx.push(A0,B0,B1,A0,B1,A1); }
+      var n=[]; for(j=2;j<5;j++) n.push(g[j].map(function(i){ pos.push(pos[i*3],pos[i*3+1]+.0006,pos[i*3+2]); col.push(col[i*3]*.97,col[i*3+1]*.97,col[i*3+2]*.97); return pos.length/3-1; }));      // il rovescio della punta, che si vede da fuori e dall'alto
+      for(j=0;j<2;j++) for(q=0;q<S.length-1;q++){ var a0=n[j][q],a1=n[j][q+1],b0_=n[j+1][q],b1=n[j+1][q+1]; idx.push(a0,b1,b0_,a0,a1,b1); } } }
+  for(k=0;k<4;k++){ var d=ang+Math.PI/4+k*Math.PI/2, cx=1.5*r, cy=yb+.79*hb, R0=.2*hb, M=10, w=.15*r, path=[[1.04*r,yb+.55*hb],[1.13*r,yb+.8*hb],[1.3*r,yb+.965*hb]], tx=-Math.sin(d), tz=Math.cos(d), L=[], D=[];
+    for(j=0;j<=M;j++){ var t=Math.PI/2-j/M*2*Math.PI*1.18, R=R0*(1-.72*j/M); path.push([cx+R*Math.cos(t),cy+R*Math.sin(t)]); }
+    path.forEach(function(P,i){ var m=.82+.2*(i/path.length); [-1,1].forEach(function(s){ var ww=w*(i<3?.75:1)*s; pos.push(x+P[0]*Math.cos(d)+tx*ww,P[1],z+P[0]*Math.sin(d)+tz*ww); col.push(c.r*m,c.g*m,c.b*m); (s<0?L:D).push(pos.length/3-1); }); });
+    for(j=0;j<path.length-1;j++) idx.push(L[j],D[j],D[j+1],L[j],D[j+1],L[j+1]);
+    [-1,1].forEach(function(s){ pos.push(x+cx*Math.cos(d)+tx*w*1.35*s,cy,z+cx*Math.sin(d)+tz*w*1.35*s); col.push(c.r,c.g,c.b); var ce=pos.length/3-1, rim=[]; for(j=3;j<path.length;j++){ var i=(s<0?L:D)[j]; pos.push(pos[i*3],pos[i*3+1],pos[i*3+2]); col.push(c.r*.78,c.g*.78,c.b*.78); rim.push(pos.length/3-1); }      // i fianchi della voluta, con l'occhio che sporge
+      for(j=0;j<rim.length-1;j++) if(s<0) idx.push(ce,rim[j],rim[j+1]); else idx.push(ce,rim[j+1],rim[j]); }); }
+  for(k=0;k<4;k++){ var e=ang+k*Math.PI/2, fr=r*.17, yf=yb+hb*1.06, ro=r*1.17, ex=-Math.sin(e), ez=Math.cos(e), cc; pos.push(x+(ro+.13*r)*Math.cos(e),yf,z+(ro+.13*r)*Math.sin(e)); col.push(c.r,c.g,c.b); cc=pos.length/3-1; var ring=[];
+    for(j=0;j<7;j++){ var f=j/7*2*Math.PI; pos.push(x+ro*Math.cos(e)+ex*Math.cos(f)*fr,yf+Math.sin(f)*fr*.8,z+ro*Math.sin(e)+ez*Math.cos(f)*fr); col.push(c.r*.8,c.g*.8,c.b*.8); ring.push(pos.length/3-1); } for(j=0;j<7;j++) idx.push(cc,ring[(j+1)%7],ring[j]); }
+  var G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); G.setIndex(idx); G.computeVertexNormals(); B.geo(G,c); return B; }
 function capitelloCorinzio(B,x,z,r,yb,ha,ang,c){
   var abC=Math.max(ha*.14,.0033), hb=ha-abC, N=r<.1?6:8, row, k, P=function(rr,aa,yy){ return [x+rr*Math.cos(aa),yy,z+rr*Math.sin(aa)]; };
   B.cilindro(r*.86,hb,x,yb,z,c,r*1.1,r<.1?8:12,true);
-  for(row=0;row<2;row++){ var off=row?Math.PI/N:0, y0=yb+(row?.34:.02)*hb, y1=yb+(row?.86:.55)*hb, ym=y0*.4+y1*.6, r0=r*(row?.98:.88), r1=r*(row?1.2:1.08), half=Math.PI/N*.86;
+  for(row=0;row<2;row++){ var off=row?Math.PI/N:0, y0=yb+(row?.34:.02)*hb, y1=yb+(row?.86:.55)*hb, ym=y0*.4+y1*.6, r0=r*(row?.98:.88), r1=r*(CAP_FINI?(row?1.08:.97):(row?1.2:1.08)), half=Math.PI/N*.86;
     for(k=0;k<N;k++){ var a=ang+off+2*Math.PI*k/N, L0=P(r0,a-half*.6,y0), R0=P(r0,a+half*.6,y0), L1=P(r1,a-half,ym), R1=P(r1,a+half,ym), T=P(r1*1.06,a,y1);
       B.quad(L0,L1,R1,R0,c); B.tri(R1,L1,T,c); } }
-  for(k=0;k<4;k++){ var av=ang+Math.PI/4+k*Math.PI/2, rv=r*1.3; B.scatola(r*.4,hb*.3,r*.4,x+rv*Math.cos(av),yb+hb*.72,z+rv*Math.sin(av),c,-av); }
+  for(k=0;k<4;k++){ var av=ang+Math.PI/4+k*Math.PI/2, rv=r*1.3; B.scatola(r*(CAP_FINI?.28:.4),hb*.3,r*(CAP_FINI?.28:.4),x+rv*Math.cos(av),yb+hb*.72,z+rv*Math.sin(av),c,-av); }
   var A=r*1.375, inn=A*.16, sh=new THREE.Shape(); sh.moveTo(A,A); sh.lineTo(0,A-inn); sh.lineTo(-A,A); sh.lineTo(-A+inn,0); sh.lineTo(-A,-A); sh.lineTo(0,-A+inn); sh.lineTo(A,-A); sh.lineTo(A-inn,0);
   var g=new THREE.ExtrudeGeometry(sh,{depth:abC+.0036,bevelEnabled:false}); g.rotateX(-Math.PI/2); if(ang) g.rotateY(ang); g.translate(x,yb+hb,z);      // l'abaco entra 3,6 cm nella trave: alla stessa quota la cima sfarfallava dove il tetto è caduto
-  B.geo(g,c);
+  B.geo(g,c); if(CAP_FINI&&r>=.05&&RM.capQui!==false) B.fine(function(B){ capitelloScolpito(B,x,z,r,yb,hb,ang,c); });
   return B; }
 /* il capitello ionico (22 dicembre 2026), per i templi che la fonte dice ionici (B.ordine='ionico'): l'echino, i due cuscini con le volute sulla fronte e un abaco sottile. Proporzioni: schema. */
 function capitelloIonico(B,x,z,r,yb,ha,ang,c){
@@ -499,6 +523,13 @@ var PIE_R=PIE_ON?'roughnessFactor=mix(roughnessFactor,0.64,pieM*0.9*(1.0-min(1.0
 var CONCI_T=[PAV_T,
   'if(vTipo<0.477 && vFascia<0.5){ vec3 anC=abs(vNor); vec2 qC=anC.y>0.7?vLoc.xz:vec2(anC.x>anC.z?vLoc.z:vLoc.x,vLoc.y);'+PIE_A,
   '  float rbC=vColor.g/max(vColor.r,0.001), bbC=vColor.b/max(vColor.r,0.001); float mtC=step(0.5,rbC)*step(rbC,0.7)*step(0.29,bbC)*step(bbC,0.4)*step(anC.y,0.7);'+(RM.pietraPrima?'':' diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.02*dot(diffuseColor.rgb,vec3(0.3,0.59,0.11))),0.12*mtC);'),      // 21 dicembre 2026: i muri di mattoni un poco meno carichi (croma a schermo sotto 35, come nelle fotografie). Il mattone (colori lineari: g/r 0,55-0,64, b/r 0,33-0,39; il granito rosso ha b/r 0,415 e resta pietra)
+  /* 24 dicembre 2026 (Curia, Sant'Adriano): lo stucco che cade a zone e lascia vedere i mattoni (tipi 0,041 e 0,032, B.lt). Hülsen 1905: nel Cinquecento ne restavano «molti avanzi»; quanto e dove è schema: più al piede, per
+     l'umidità, e sotto la cornice, meno sulla fronte. Dentro la lacuna il muro diventa mattone (mtC) e prende filari, malta e ricorsi come gli altri muri; l'orlo di sopra fa ombra */
+  '#define LAN(q) (0.5*ptN((q)*vec2(2.3,3.1))+0.27*ptN((q)*vec2(7.3,9.1)+3.1)+0.15*ptN((q)*vec2(23.0,29.0)+7.7)+0.08*ptN((q)*vec2(71.0,83.0)+1.3))',
+  '  if(vTipo>0.027 && vTipo<0.045 && anC.y<0.7){ float dLa=step(vTipo,0.036); float frL=step(0.7,vNor.z); vec2 qL=qC+vec2(dot(vNor,vec3(3.7,0.0,1.3)),0.0);',
+  '    float sLa=0.375+0.035*dLa-0.055*frL+(0.13+0.05*dLa)*(1.0-0.5*frL)*smoothstep(0.75,0.15,vLoc.y)+0.09*smoothstep(1.9,2.27,vLoc.y); float nLa=LAN(qL);',
+  '    if(nLa<sLa){ float suL=step(sLa,LAN(qL+vec2(0.0,0.005))); float gmL=ptN(qC*vec2(33.0,41.0)+5.0); float arL=1.0-smoothstep(0.022,0.03,sLa-nLa+0.026*(ptN(qC*vec2(13.0,17.0)+9.0)-0.5)); arL=max(arL,smoothstep(0.66,0.7,0.6*ptN(qC*vec2(5.0,7.0)+21.0)+0.4*gmL)); mtC=1.0-step(0.5,arL); vec3 maL=vec3(0.205,0.142,0.107)*(0.62+0.5*ptN(qC*vec2(1.7,9.0)+2.0)+0.34*ptN(qC*vec2(47.0,170.0)+6.0)); diffuseColor.rgb=mix(maL,vec3(0.40,0.355,0.285)*(0.68+0.5*gmL),step(0.5,arL))*(1.0-0.5*suL); }',
+  '    else { float tnL=ptN(qL*vec2(3.1,2.3)+11.0); diffuseColor.rgb*=mix(vec3(0.94,0.92,0.88),vec3(0.8,0.765,0.69),smoothstep(0.35,0.75,tnL)*(0.5+0.5*dLa))*(1.0-0.24*smoothstep(sLa+0.09,sLa,nLa)-0.12*dLa*smoothstep(0.9,0.2,vLoc.y)); } }',
   '  vec2 sC=mix(vec2(0.36,0.18)*CK*(1.0-0.51667*step(0.1,vTipo)-0.33333*step(0.025,vTipo)*step(vTipo,0.075)),vec2(0.03,0.0058),mtC);',      // 19 dicembre 2026 (giro della Curia): le facce col tipo 0,05 (lo stucco della Curia, B.lt=.05) hanno blocchi di 0,8 x 0,4 m: 30 per filare sulla fronte di 24,4 m (Giovanni Colonna, in Lanciani 1883 p. 20); l'altezza non è letta, resta la proporzione di 2 a 1; il concio o il mattone, in unità (10 m); 13 dicembre 2026 (vuoti, passo 5g): le facce col tipo 0,2 (B.lt=.2, oggi solo il lato sud del recinto dell'area Capitolina) hanno i conci a 0,4833 della misura: filari di 0,29 m e blocchi di 0,58 m coi conci di 1,2 x 0,6 (Mazzei 2019, scheda 65E); il tipo 0,2 vale 0 dappertutto (vTipo<0,5; Math.round in JS)
   '  vec2 fwD=vec2(fwidth(qC.x),fwidth(qC.y))*0.18/sC.y; float fwC=mix(max(fwD.x,fwD.y),fwD.y,max(mtC,step(anC.y,0.7))); float vrC=max(mtC,1.0-smoothstep(0.024,0.1,fwD.x)); float vicC=(1.0-smoothstep(mix(0.012,0.03,mtC),mix(0.03+0.02*vrC,0.06,mtC),fwC))*KF;',
   /* 22 dicembre 2026 (rassegna dei voti): i muri intonacati (P.intonaco: g/r 0,81, b/r 0,51 in luce lineare) erano disegnati a conci squadrati come la pietra. Un muro intonacato non ha giunti, salvo lo stucco a finti blocchi delle terme e della basilica di Massenzio (Platner e Ashby; B.finti, FINTI in js/monumenti.js, tipo 0,015): ora solo macchie larghe e una grana leggera (disegno nostro) */

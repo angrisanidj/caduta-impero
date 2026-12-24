@@ -1946,3 +1946,12 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1724 | CARTAGINE: veduta dalla parte del mare con le distanze accorciate di circa tre volte, persone, carri, navi e casse ingranditi (circa cinque volte); quartieri, mura del 425 alte 8 m, rovine, cantieri e cava sono uno schema; pianta e sezione del porto solo da Appiano, senza misure di scavo lette (detto in pagina). |
 | 1725 | TAPPA DI CASA: la scelta della tappa per ogni infografica è nostra (elenco in `CASA`); da rivedere con l'utente. |
 | 1726 | GUSCIO DELLE INFOGRAFICHE: indice, targa e richiami non provati su iPhone e Android veri, Safari, Firefox, tastiera e lettori di schermo; proposte 2 e 4 del designer ferme fino al sì dell'utente. |
+| 1727 | CONCORDIA: il disegno viene dalle monete, che semplificano; altezza delle colonne, statue ai lati oltre Ercole e Mercurio, posto esatto dell'iscrizione (fregio o architrave) restano ipotesi; retro e tetto schema. |
+| 1728 | TABULARIUM: il secondo ordine è un'ipotesi discussa (nessun resto in posto); retro senza fonte, muro liscio. |
+| 1729 | CURIA: quanto stucco fosse caduto nel 700 e nel 780 è una scelta nostra; zoccolo dei fianchi visto in fotografia, misura non letta. |
+| 1730 | ARCE: forma dell'auguraculum e della capanna ipotesi; posto discusso (Arata nord-est, altri giardino dell'Aracoeli); posti delle case dai muri della pianta di Tucci 2004 in Arata, forma no. |
+| 1731 | CASE: posto e misura di finestre, botteghe, ballatoi, aule e ninfei sono uno schema su confronti di Ostia; nessuna casa a graticcio e nessun titulus; sui telefoni i cortili e le colonne tonde non ci sono. |
+| 1732 | ORTI DELL'800: aiuole e solchi sono un disegno nostro. |
+| 1733 | COSTO: da vicino al PC fra +1,5 e +4 ms (la via con caseggiati passa da 14,1 a 17,4 ms, le rovine da 16,1 a 20,2), dall'alto circa +1; sul telefono pari. È resa comprata coi guadagni dei giorni scorsi, ma è un costo vero. |
+| 1734 | TEMPLI DI SATURNO, VESPASIANO, CASTORI: cella, frontone e tetto per analogia; altezza del podio di Vespasiano e larghezza di quello dei Castori (30 o 32 m) incerte; l'anno 700 come inizio della rovina è scelto; tutto il peristilio dei Castori in piedi fino all'852 senza fonte. Mancano Pensabene 1984, le voci del LTUR, Nielsen e Poulsen. |
+| 1735 | NON PROVATI: telefono vero, Safari, Firefox, «massima», notte per facciate, Campidoglio, Curia e templi nuovi. |

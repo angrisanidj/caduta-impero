@@ -18,7 +18,7 @@ RM.MURA = TOPO.mura;
 RM.STRADE = TOPO.strade;
 /* giardini dei colli: verdi dal principio alla fine */
 RM.HORTI = [[80,-167,20],[-36,-194,19],[138,-22,12],[171,-28,11],[221,-11,12],[20,-170,13],[236,48,9],[-150,120,12]];   // Sallustiani, Pincio, Mecenate, Lamiani, Liciniani, Luculliani, Spes Vetus, Cesare
-RM.PRATI = [[249.5,31,10.5],[256,41.5,5.5],[247.5,46.5,3.2],[-139,-121,8.5]];   // 6 dicembre 2026 (giro B bis, riserve 666 e 670): il prato del parco del palazzo Sessoriano e quello degli horti di Domizia, solo nel suolo (niente case né alberi da qui: le zone libere stanno nelle voci)
+RM.PRATI = [[249.5,31,10.5],[256,41.5,5.5],[247.5,46.5,3.2],[-139,-121,8.5],[-13.9,-19.8,1.5]];   // 6 dicembre 2026 (giro B bis, riserve 666 e 670): il prato del parco del palazzo Sessoriano e quello degli horti di Domizia, solo nel suolo (niente case né alberi da qui: le zone libere stanno nelle voci)
 var NPRATI = RM.HORTI.length+RM.PRATI.length;
 /* dove la città resiste fino alla fine: ansa del Tevere, Trastevere, poli cristiani */
 RM.NUCLEI = [[-102,-56,1,30],[-77,-22,1,26],[-115,40,.97,26],[-35,35,.97,20],[169,73,.97,13],[-240,-108,.5,30]]      // [x, z, tenuta, raggio]: Campo Marzio, Circo Flaminio, Trastevere, Ripa e Velabro, Laterano, Vaticano
@@ -1996,7 +1996,7 @@ var VELO={ alto:RM.col(0xa9b2ba), basso:RM.col(0xcfc9ba), sole:RM.col(0xc4d0e6) 
 RM.applicaVelo=function(v){ if(Math.abs(v-RM.velo)<.004) return; RM.velo=v; RM.applicaLuce(RM.notte); };
 /* La luce della veste del PC (24 novembre 2026): sole più caldo e un poco più forte, cielo più azzurro che riempie le ombre con una tinta fredda, la terra che rimanda
    un riflesso caldo; orizzonte meno giallo, perché la foschia della distanza (negli effetti a tutto schermo) è azzurrina. La notte resta quella di prima. */
-var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(RM.luce2?0xc2cfe0:0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.74, esp:.9 }, G1=G; RM.luceVeste=G2;
+var G2={ alto:RM.col(0x89abcc), basso:RM.col(0xe6e2d6), emiSu:RM.col(RM.luce2?0xccced2:0xb4cbeb), emiGiu:RM.col(0x7c6b55), sole:RM.col(RM.pietraPrima?0xffd9a6:0xffe7cc), iSole:RM.pietraPrima?3.2:2.9, iEmi:.74, esp:.9 }, G1=G; RM.luceVeste=G2;
 /* Il colore del sole (21 dicembre 2026, giro della pietra; riserve 1506, 1541 e 1568): ffd9a6 tingeva tutto di 6-14 unità di croma (misure in src/prove/gpietra/diagnosi.md): travertino e marmo
    uscivano crema e uguali fra loro, i mattoni arancio. Ora ffe7cc, circa metà del giallo, a pari luce (iSole 2,9 invece di 3,2): resta più caldo del cielo, che riempie le ombre d'azzurro.
    Nella penombra dell'interno dell'800 (PEN 0) e di notte resta la luce di prima. SOLE_VECCHIO è quel colore, usato lì. ?pietra=prima rimette tutto com'era prima di questo giro. */
