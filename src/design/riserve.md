@@ -1938,6 +1938,11 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1716 | CARTAGINE: nel quadro del molo, sul telefono, un terzo della tavola in basso è pavimento vuoto. |
 | 1717 | NUMERI NON VERIFICATI: conteggi OxREP della curva delle navi, «vent'anni» della Sabbatina nel Liber Pontificalis, proporzione delle barre misurata a schermo; anno dello sperone di Stern (1806 per il Parco, 1807 altrove). |
 | 1718 | NON PROVATI per Artù e Cartagine: iPhone e Android veri, Safari, Firefox. |
-| 1719 | ARTÙ, CARTAGINE E COSTANTINOPOLI sono una fila di illustrazioni da punti di vista diversi: l'utente le vuole sul modello di Colosseo (un luogo solo, stessa veduta che cambia) e San Pietro (piante e sezioni con le etichette). Da rifare subito dopo questa pubblicazione. |
+| 1719 | CHIUSA il 24 dicembre 2026 (ridisegnate, scheda 302). ARTÙ, CARTAGINE E COSTANTINOPOLI sono una fila di illustrazioni da punti di vista diversi: l'utente le vuole sul modello di Colosseo (un luogo solo, stessa veduta che cambia) e San Pietro (piante e sezioni con le etichette). Da rifare subito dopo questa pubblicazione. |
 | 1720 | «CHI GOVERNA», 476: sul telefono «regno dei Burgundi» e «regno d'Italia di Odoacre» si toccano; a 1280 la legenda ha una barra di scorrimento propria. |
 | 1721 | RICHIAMI: non provati su telefono vero, Safari, Firefox, tastiera e lettori di schermo. |
+| 1722 | ARTÙ: tutte le figure sono immagini medievali o schemi; luoghi di Badon e date restano proposte di singoli studiosi (detto in pagina). |
+| 1723 | COSTANTINOPOLI: posizione delle 57 torri cadute, delle case, delle navi e del campo arabo è uno schema; muro di Costantino ipotesi; van Millingen e Mainstone non letti. |
+| 1724 | CARTAGINE: veduta dalla parte del mare con le distanze accorciate di circa tre volte, persone, carri, navi e casse ingranditi (circa cinque volte); quartieri, mura del 425 alte 8 m, rovine, cantieri e cava sono uno schema; pianta e sezione del porto solo da Appiano, senza misure di scavo lette (detto in pagina). |
+| 1725 | TAPPA DI CASA: la scelta della tappa per ogni infografica è nostra (elenco in `CASA`); da rivedere con l'utente. |
+| 1726 | GUSCIO DELLE INFOGRAFICHE: indice, targa e richiami non provati su iPhone e Android veri, Safari, Firefox, tastiera e lettori di schermo; proposte 2 e 4 del designer ferme fino al sì dell'utente. |

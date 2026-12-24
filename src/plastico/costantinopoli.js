@@ -18,20 +18,21 @@ var BACINO=LL(41.0047,28.9522);
 (function(){ var d0=PLC.d, A=[-2200,470], B=[-2010,860], ux=B[0]-A[0], uz=B[1]-A[1], L2=ux*ux+uz*uz; PLC.d=function(x,z){ var d=d0(x,z), a=(x-BACINO[0])/330, b=(z-BACINO[1])/150, r=Math.sqrt(a*a+b*b), t=cl(((x-A[0])*ux+(z-A[1])*uz)/L2,0,1); if(r<2.4) d=Math.min(d,(r-1)*150); return Math.min(d,Math.max(Math.hypot(x-A[0]-ux*t,z-A[1]-uz*t)-75,-60)); }; })();
 function Y(x,z){ var d=PLC.d(x,z); if(d<0) return Math.max(-30,d*.12); var u=Math.min(d,170)*.15+Math.min(Math.max(d-170,0),1800)*.011; return EX*Math.min(u,46); }
 function vtx(G,p,n,c){ G.p.push(p[0],p[1],p[2]); G.n.push(n[0],n[1],n[2]); G.c.push(c[0],c[1],c[2]); G.t.push(G.tipo); }
+function nuvola(x,z){ var a=sin(x*.00071+z*.0004)*sin(z*.00093-x*.0003+1)+.5*sin(x*.0017+z*.0013+2), t=cl((a*.5+.5-.42)/.3,0,1); return 1-.13*t*t*(3-2*t); }      // ombre di nuvole, ferme in tutti i quadri
 function normale(x,z,f){ var e=14, a=f(x-e,z)-f(x+e,z), b=f(x,z-e)-f(x,z+e), l=Math.hypot(a,2*e,b); return [a/l,2*e/l,b/l]; }
 /* la terra e il mare. o: step, verde (colori), secco 0..1, bacino (porto di Eleuterio), campi */
 function dMod(x,z){ return PLC.d(x,z); }
 function terreno(G,R,o){ o=o||{}; var st=o.step||25, nx=Math.ceil((R[1]-R[0])/st), nz=Math.ceil((R[3]-R[2])/st), i,j, Rn=dado(21), grano=o.grano||1;
   function Yd(x,z){ var d=dMod(x,z); if(d<0) return Math.max(-30,d*.12); var u=Math.min(d,170)*.15+Math.min(Math.max(d-170,0),1800)*.011; return EX*Math.min(u,46); }
   var verde=o.verde||'#9ea866', verde2=o.verde2||'#868f52', alto='#b3ad76', sabbia='#d8c9a2', secco=o.secco||0;
-  function col(x,z,d,y){ var m=.5+.5*sin(x*.011+sin(z*.009)*2.1)*sin(z*.013+1.3)+.2*sin(x*.05)*sin(z*.043), c=mix(verde,verde2,m); if(secco) c=mix(c,'#c1b27c',secco*(.4+.4*m)); c=mix(c,alto,cl((y-30)/50,0,1)*.5); if(o.tan&&(dentroMura(x,z)||dSycae(x,z,1)>0)) c=mix(c,'#cdb88a',.78); return mix(c,sabbia,cl(1-(d-6)/22,0,1)); }
+  function col(x,z,d,y){ var m=.5+.5*sin(x*.011+sin(z*.009)*2.1)*sin(z*.013+1.3)+.2*sin(x*.05)*sin(z*.043), c=mix(verde,verde2,m); if(secco) c=mix(c,'#c1b27c',secco*(.4+.4*m)); c=mix(c,alto,cl((y-30)/50,0,1)*.5); if(o.tan&&(dentroMura(x,z)||dSycae(x,z,1)>0)) c=mix(c,'#cdb88a',.78); if(o.neve) c=mix(c,'#eef2f4',.8); c=mix(c,sabbia,cl(1-(d-6)/22,0,1)); return scala(c,nuvola(x,z)); }
   G.tipo=3; var Hs=[],Ds=[]; for(i=0;i<=nx;i++) for(j=0;j<=nz;j++){ var x=R[0]+i*st, z=R[2]+j*st; Hs.push(Yd(x,z)); Ds.push(dMod(x,z)); }
   function H(i,j){ return Hs[i*(nz+1)+j]; } function D(i,j){ return Ds[i*(nz+1)+j]; }
   function P(i,j){ var x=R[0]+i*st, z=R[2]+j*st, y=H(i,j), n=normale(x,z,Yd); return [[x,y,z],n,col(x,z,D(i,j),y)]; }
   for(i=0;i<nx;i++) for(j=0;j<nz;j++){ if(Math.max(D(i,j),D(i+1,j),D(i,j+1),D(i+1,j+1))<-45) continue; var a=P(i,j),b=P(i,j+1),c=P(i+1,j+1),d=P(i+1,j); [a,b,c,a,c,d].forEach(function(q){ vtx(G,q[0],q[1],q[2]); }); }
   /* il mare: piano a 50 m, colore dalla distanza dalla riva */
   G.tipo=5; var s2=50, mx=Math.ceil((R[1]-R[0])/s2), mz=Math.ceil((R[3]-R[2])/s2), prof=o.mare||['#7dbcbb','#2d718d'], nn=[0,1,0];
-  function Q(i,j){ var x=R[0]+i*s2, z=R[2]+j*s2, d=dMod(x,z); return [[x,0,z],nn,mix(prof[0],prof[1],cl(-d/520,0,1))]; }
+  function Q(i,j){ var x=R[0]+i*s2, z=R[2]+j*s2, d=dMod(x,z); return [[x,0,z],nn,scala(mix(prof[0],prof[1],cl(-d/520,0,1)),nuvola(x,z))]; }
   for(i=0;i<mx;i++) for(j=0;j<mz;j++){ var d0=Math.min(PLC.d(R[0]+i*s2,R[2]+j*s2),PLC.d(R[0]+(i+1)*s2,R[2]+(j+1)*s2)); if(d0>120&&dMod(R[0]+i*s2,R[2]+j*s2)>120&&dMod(R[0]+(i+1)*s2,R[2]+(j+1)*s2)>120) continue; var a2=Q(i,j),b2=Q(i,j+1),c2=Q(i+1,j+1),d2=Q(i+1,j); [a2,b2,c2,a2,c2,d2].forEach(function(q){ vtx(G,q[0],q[1],q[2]); }); }
   G.tipo=0; }
 /* ---- pezzi di città ---- */
@@ -40,12 +41,13 @@ function sulpoli(pts,f,passo){ var tot=0,i; for(i=0;i<pts.length-1;i++) tot+=Mat
 function torre(G,x,z,ry,w,h,col,tetto,y0){ var y=(y0==null?Y(x,z):y0)-2; G.tipo=2; G.scatola(x,y,z,w,h+2,w*.95,ry,col); G.tipo=1; G.scatola(x,y+h+2,z,w*1.15,2.2,w*1.1,ry,'#bfae8c'); if(tetto){ G.tipo=4; G.tetto(x,y+h+4.2,z,w*1.1,w*1.05,w*.35,ry,tetto,null,.4); } G.tipo=0; }
 function cupola(G,x,y,z,r,col,alta){ var m=new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeScale(r,r*(alta||.8),r)); G.geo(new T.SphereGeometry(1,20,10,0,2*PI,0,PI/2),m,col); }
 function colonna(G,x,z,r,h,col,y0){ var y=y0==null?Y(x,z):y0; G.tipo=1; G.cilindro(x,y,z,r*1.5,2,'#d9cfb8',12); G.cilindro(x,y+2,z,r,h,col,14,r*.92); G.cilindro(x,y+2+h,z,r*1.35,2.2,'#d9cfb8',12); G.tipo=0; }
+var NEVE=false; function mn(c){ return NEVE?mix(c,'#f1f4f6',.72):c; }
 var TEGOLE=['#b1694a','#bb7552','#a65f44','#c58459','#a97256','#9c6a54'], MURI=['#e0d2b0','#d6c29c','#e6d9ba','#cdb994'];
 /* le mura di terra di Teodosio: vertici del fascicolo §1.1 (OpenStreetMap), da sud a nord */
 var MURA=[[40.98887,28.92115],[40.98902,28.92015],[40.99245,28.92335],[40.99420,28.92207],[40.99708,28.92129],[40.99915,28.92072],[41.00225,28.92101],[41.00483,28.92162],[41.00819,28.92253],[41.01100,28.92258],[41.01409,28.92207],[41.01676,28.92290],[41.01920,28.92442],[41.02251,28.92730],[41.02418,28.92912],[41.02707,28.93207],[41.02868,28.93404],[41.03057,28.93560],[41.03389,28.94028]].map(function(p){ return LL(p[0],p[1]); });
 var PORTE=[['Porta d’Oro',40.99296,28.92264],['Belgrado',40.99983,28.92054],['Silivri',41.00608,28.92183]].map(function(p){ return LL(p[1],p[2]); });
 function muraTeodosio(G,o){ o=o||{}; var k=o.k||2.5, R=dado(4), rovine=o.rovine||[], crolla=function(s){ return rovine.some(function(r){ return s>r[0]&&s<r[1]; }); };
-  sulpoli(MURA,function(p,d,s){ var q=[p[0]+d[0]/Math.hypot(d[0],d[1])*14,p[1]+d[1]/Math.hypot(d[0],d[1])*14]; if(crolla(s)&&o.crollati) { G.tipo=2; bar(G,p,q,2.1*k,2.2*k,'#a9967a'); return; } G.tipo=2; bar(G,p,q,2.1*k,(o.alto||12)*k*.62,'#e7dbbd'); }, 14);
+  sulpoli(MURA,function(p,d,s){ var q=[p[0]+d[0]/Math.hypot(d[0],d[1])*14,p[1]+d[1]/Math.hypot(d[0],d[1])*14]; if(crolla(s)&&o.crollati) return; G.tipo=2; bar(G,p,q,2.1*k,(o.alto||12)*k*.62,'#e7dbbd'); }, 14);
   /* torri del muro grande ogni circa 55 m */
   var nT=0; sulpoli(MURA,function(p,d,s){ var L=Math.hypot(d[0],d[1]), n=[-d[1]/L,d[0]/L], ang=Math.atan2(-d[1],d[0]); if(!crolla(s)||!o.crollati) torre(G,p[0]+n[0]*(-3),p[1]+n[1]*(-3),ang,4.2*k,(17*k*.62),'#e7dbbd',null); else { G.tipo=2; G.scatola(p[0],Y(p[0],p[1])-1,p[1],4.2*k,3*k*.6,4*k,ang,'#a9967a'); } nT++; },55);
   /* muro esterno, più basso, e fossato scuro */
@@ -85,19 +87,20 @@ function palazzo(G,o){ var R=dado(31), i; G.tipo=2; var base=LL(41.00560,28.9779
   cupola(G,base[0]+4,Y(base[0],base[1])+14,base[1]+3,16,'#9bb0a3',.85); cupola(G,base[0]-62,Y(base[0]-62,base[1]+150)+12,base[1]+150,12,'#9bb0a3',.85);
   /* la Calce (ingresso verso l'Augusteon) */ var ch=LL(41.00775,28.97930); G.tipo=2; G.scatola(ch[0],Y(ch[0],ch[1])-1,ch[1],36,16,22,.3,'#e8d9b8'); G.tipo=4; G.tetto(ch[0],Y(ch[0],ch[1])+15,ch[1],38,24,6,.3,'#c0623f',null,.8); G.tipo=0; }
 /* ---- zone da lasciare libere dalle case e il tessuto delle case (schema: isolati di case a tetto di tegole, in file irregolari) ---- */
+function HH(i,j,k){ var t=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453; return t-Math.floor(t); }      // caso per cella: una casa che resta in due stati resta identica
 function Zn(p,a,b,ang){ return {c:p,a:a,b:b,t:ang||0}; }
 function dentro(z,x,y){ var dx=x-z.c[0], dz=y-z.c[1], c=cos(z.t), s=sin(z.t), u=(dx*c+dz*s)/z.a, v=(-dx*s+dz*c)/z.b; return u*u+v*v<1; }
 function tessuto(G,o){ var R=dado(o.seme||5), st=o.passo||30, th=o.th==null?-.42:o.th, c=cos(th), s=sin(th), n=0, Z=o.escludi||[];
-  for(var u=-7200;u<2600;u+=st) for(var v=-6200;v<4200;v+=st){ var x=c*u-s*v+(R()-.5)*7, z=s*u+c*v+(R()-.5)*7; if(x<o.x0||x>o.x1||z<o.z0||z>o.z1) continue; var de=o.dens(x,z)*(.62+.7*(.5+.5*sin(x*.0021+sin(z*.0017)*2)*sin(z*.0026+1))); if(de<=0||R()>de) continue; if(!o.grande&&((((u+9000)%150)<16)||(((v+9000)%110)<13))) continue; var d=PLC.d(x,z); if(d<(o.riva||30)) continue; var skip=false; for(var i=0;i<Z.length;i++) if(dentro(Z[i],x,z)){ skip=true; break; } if(skip) continue;
-    if(o.grande){ var gw=36+R()*14, gp=30+R()*13, gce=cl(1-Math.hypot(x+300,z+100)/2600,0,1), gh=(8+R()*12)*(1+.6*gce)+(R()<.12?9:0), gy=Y(x,z)-.6, gr=th+(R()-.5)*.1, qh=((Math.floor(x/420)*7+Math.floor(z/420)*13)&7), ti=(R()<.6?qh:(R()*6|0))%6, mi=(R()<.6?qh:(R()*4|0))%4; G.tipo=2; G.scatola(x,gy,z,gw,gh,gp,gr,MURI[mi]); G.tipo=4; G.tetto(x,gy+gh,z,gw*1.05,gp*1.05,3.6+R()*1.6,gr,TEGOLE[ti],null,.5); n++; continue; }
+  for(var u=-7200;u<2600;u+=st) for(var v=-6200;v<4200;v+=st){ var iu=Math.round((u+7200)/st), iv=Math.round((v+6200)/st), jx=o.grande?(HH(iu,iv,1)-.5)*7:(R()-.5)*7, jz=o.grande?(HH(iu,iv,2)-.5)*7:(R()-.5)*7, x=c*u-s*v+jx, z=s*u+c*v+jz; if(x<o.x0||x>o.x1||z<o.z0||z>o.z1) continue; var de=o.dens(x,z)*(.62+.7*(.5+.5*sin(x*.0021+sin(z*.0017)*2)*sin(z*.0026+1))); if(de<=0) continue; if(o.grande?HH(iu,iv,3)>de*(o.fine?.82:1.15):R()>de) continue; if(!o.grande&&((((u+9000)%150)<16)||(((v+9000)%110)<13))) continue; var d=PLC.d(x,z); if(d<(o.riva||30)) continue; var skip=false; for(var i=0;i<Z.length;i++) if(dentro(Z[i],x,z)){ skip=true; break; } if(skip) continue;
+    if(o.grande){ var gw=o.fine?14+HH(iu,iv,4)*8:34+HH(iu,iv,4)*16, gp=o.fine?11+HH(iu,iv,5)*6:28+HH(iu,iv,5)*15, gce=cl(1-Math.hypot(x+300,z+100)/2600,0,1), gh=o.fine?(6+HH(iu,iv,6)*5)*(1+.5*gce)+(HH(iu,iv,7)<.1?4:0):(8+HH(iu,iv,6)*12)*(1+.6*gce)+(HH(iu,iv,7)<.12?9:0), gy=Y(x,z)-.6, gr=th+(HH(iu,iv,8)-.5)*.1, qh=((Math.floor(x/420)*7+Math.floor(z/420)*13)&7), ti=(HH(iu,iv,9)<.6?qh:(HH(iu,iv,10)*6|0))%6, mi=(HH(iu,iv,11)<.6?qh:(HH(iu,iv,12)*4|0))%4; G.tipo=2; G.scatola(x,gy,z,gw,gh,gp,gr,MURI[mi]); G.tipo=4; G.tetto(x,gy+gh,z,gw*1.05,gp*1.05,(o.fine?2.4:3.6)+HH(iu,iv,13)*(o.fine?1:1.6),gr,mn(TEGOLE[ti]),null,.5); n++; continue; }
     var w=13+R()*13, p=9+R()*8, ce=cl(1-Math.hypot(x+300,z+100)/2600,0,1), h=(5+R()*5)*(1+.7*ce)+(R()<.07?5:0), y=Y(x,z)-.6, ry=th+(R()-.5)*.25;
     G.tipo=2; G.scatola(x,y,z,w,h,p,ry,MURI[(R()*4)|0]); G.tipo=4; G.tetto(x,y+h,z,w*1.04,p*1.04,2.4+R()*1.2,ry,TEGOLE[(R()*6)|0],null,.5); n++; }
   G.tipo=0; return n; }
 function strade(G,o){ var th=-.42, c=cos(th), s=sin(th), st=o.passo, tipi=[0,1], col=o.col||'#d3c194';
-  for(var dir=0;dir<2;dir++) for(var q=-7200+st/2; q<(dir?4200:2600); q+=st){ var run=[]; for(var t=(dir?-7200:-6200); t<(dir?2600:4200); t+=45){ var u=dir?t:q, v=dir?q:t, x=c*u-s*v, z=s*u+c*v, ok=(x>=o.x0&&x<=o.x1&&z>=o.z0&&z<=o.z1&&PLC.d(x,z)>34&&o.dens(x,z)>.14); if(ok) run.push([x,z]); else { if(run.length>2) nastro(G,run,11,col,.55); run=[]; } } if(run.length>2) nastro(G,run,11,col,.55); } }
+  for(var dir=0;dir<2;dir++) for(var q=-7200+st/2; q<(dir?4200:2600); q+=st){ var run=[]; for(var t=(dir?-7200:-6200); t<(dir?2600:4200); t+=45){ var u=dir?t:q, v=dir?q:t, x=c*u-s*v, z=s*u+c*v, ok=(x>=o.x0&&x<=o.x1&&z>=o.z0&&z<=o.z1&&PLC.d(x,z)>34&&o.dens(x,z)>(o.soglia||.14)); if(ok) run.push([x,z]); else { if(run.length>2) nastro(G,run,o.larga||11,col,.55); run=[]; } } if(run.length>2) nastro(G,run,o.larga||11,col,.55); } }
 function campi(G,o){ var R=dado(o.seme||8), th=-.42, c=cos(th), s=sin(th), cols=['#8fa24f','#a9ab57','#7d974a','#b8aa62','#9aa754']; G.tipo=3;
-  for(var u=-7200;u<2600;u+=70) for(var v=-6200;v<4200;v+=70){ var x=c*u-s*v, z=s*u+c*v; if(x<o.x0||x>o.x1||z<o.z0||z>o.z1) continue; var de=o.dens(x,z); if(de<=0||R()>de) continue; var d=PLC.d(x,z); if(d<40) continue; var ok=true; (o.escludi||[]).forEach(function(q){ if(dentro(q,x,z)) ok=false; }); if(!ok) continue;
-    var y=Y(x,z)+.5, w=34+R()*20, p=30+R()*18, col=cols[(R()*5)|0], ry=th+(R()<.5?0:1.57), cc=cos(ry), ss=sin(ry);
+  for(var u=-7200;u<2600;u+=70) for(var v=-6200;v<4200;v+=70){ var ju=Math.round((u+7200)/70), jv=Math.round((v+6200)/70), x=c*u-s*v, z=s*u+c*v; if(x<o.x0||x>o.x1||z<o.z0||z>o.z1) continue; var de=o.dens(x,z); if(de<=0||HH(ju,jv,21)>de) continue; var d=PLC.d(x,z); if(d<40) continue; var ok=true; (o.escludi||[]).forEach(function(q){ if(dentro(q,x,z)) ok=false; }); if(!ok) continue;
+    var y=Y(x,z)+.5, w=34+HH(ju,jv,22)*20, p=30+HH(ju,jv,23)*18, col=cols[(HH(ju,jv,24)*5)|0], ry=th+(HH(ju,jv,25)<.5?0:1.57), cc=cos(ry), ss=sin(ry);
     function q(a,b){ return [x+a*cc+b*ss,y,z-a*ss+b*cc]; } G.quad(q(-w/2,-p/2),q(-w/2,p/2),q(w/2,p/2),q(w/2,-p/2),col); G.quad(q(w/2,-p/2),q(w/2,p/2),q(-w/2,p/2),q(-w/2,-p/2),col);
     for(var k=-2;k<=2;k++){ var l0=q(-w/2+3,k*p/5.5), l1=q(w/2-3,k*p/5.5), l2=q(w/2-3,k*p/5.5+1.4), l3=q(-w/2+3,k*p/5.5+1.4); G.quad(l0,l1,l2,l3,'#6f8a3f'); } } G.tipo=0; }
 /* barchette sul Corno d'Oro e davanti ai porti: schema (scafo, vela) */
@@ -119,17 +122,17 @@ function sofiaAlto(G,tipo){ var x=SOFIA_P[0]+30, z=SOFIA_P[1]-5, y=Y(x,z)+1, k=w
 function bandaV(x,z){ return dentroMura(x,z)&&x<-2150+240*Math.sin(z*.0011)-80&&x>muroX(z)+70; }
 function moli(G,anno){ var pts=[BACINO,P_BUE,LL(41.0105,28.9500),LL(41.0205,28.9680),LL(41.0160,28.9560)]; pts.forEach(function(p){ var e=40, gx=PLC.d(p[0]+e,p[1])-PLC.d(p[0]-e,p[1]), gz=PLC.d(p[0],p[1]+e)-PLC.d(p[0],p[1]-e), l=Math.hypot(gx,gz)||1; gx/=l; gz/=l; var q=[p[0],p[1]], k=0; while(PLC.d(q[0],q[1])>0&&k++<80){ q[0]-=gx*12; q[1]-=gz*12; } if(k>=80) return; var ry=Math.atan2(gz,-gx), L=140, mx=q[0]-gx*(L/2-20), mz=q[1]-gz*(L/2-20); G.tipo=1; G.scatola(mx,-1.6,mz,L,2.6,16,ry,'#d9cba8'); G.tipo=6; for(var b=0;b<4;b++){ var u=(b-1.5)*32, bx=mx-gx*u*0+(-gz)*0+(-gx)*0, ox=mx+gz*24+(gx)*u*-1*0, oz=mz-gx*24; ox=mx+gz*24+(-gx)*u; oz=mz-gx*24+(-gz)*u; G.scatola(ox,-.6,oz,30,6,9,ry,'#6b4a2c'); G.scatola(ox,5,oz,3,22,3,0,'#5a3a20'); } G.tipo=0; }); }
 function citta(S){ var G=new S0(), R=[-9500,7500,-8800,6000], escl=[], ip, k;
-  terreno(G,R,{step:S.passo||50,verde:S.verde,verde2:S.verde2,secco:S.secco||0,grano:1,tan:S.grande});
+  NEVE=!!S.neve; terreno(G,R,{neve:S.neve,step:S.passo||50,verde:S.verde,verde2:S.verde2,secco:S.secco||0,grano:1,tan:S.grande&&S.anno>=413});
   var zIppo=Zn(P_IPPO,330,115,-ASSE_IPPO+PI/2); var zPal=Zn(LL(41.0058,28.9780),260,230,0), zSofia=Zn([30,-5],80*(window.KSOFIA||1.6)/1.6,70*(window.KSOFIA||1.6)/1.6,0), zIrene=Zn(P_IRENE,60,50,0);
   var zFori=[Zn(P_COST,95,70,0),Zn(P_TEO,110,90,.2),Zn(P_BUE,80,70,0),Zn(P_ARC,90,80,0)], zAcq=null, zCis=[Zn(P_ASPAR,95,70,0),Zn(P_AEZIO,120,60,0)], zPorto=Zn(BACINO,350,160,0);
   escl=[zIppo,zSofia,zIrene,zPorto].concat(S.fori?zFori:[],S.palazzo?[zPal]:[],S.cisterne?zCis:[]);
-  if(S.mura==='teodosio'){ muraTeodosio(G,{k:4.5,porte:true,rovine:S.rovine,crollati:S.crollati}); if(S.mare) muraMare(G,[-4700,1800,-5200,2400],1.8); }
+  if(S.mura==='teodosio'){ muraTeodosio(G,{k:6.5,porte:true,rovine:S.rovine,crollati:S.crollati}); if(S.mare) muraMare(G,[-4700,1800,-5200,2400],1.8); }
   if(S.muroCost){ var cs=[LL(41.0239,28.9594),LL(41.0200,28.9565),LL(41.0150,28.9540),LL(41.0095,28.9518),LL(41.0045,28.9506),LL(40.9985,28.9505)]; var tr=cs; G.tipo=0; sulpoli(tr,function(p,d,s){ if(Math.floor(s/60)%2) return; var q=[p[0]+d[0]/Math.hypot(d[0],d[1])*30,p[1]+d[1]/Math.hypot(d[0],d[1])*30]; bar(G,p,q,10,7,'#f0c24a',null,1); },30); }
   if(S.mese!==0) nastro(G,MESE.slice(0,S.mese||MESE.length),S.grande?40:16,S.grande?'#f4ecd2':'#d9c9a6',.9);
   if(S.fori){ [[P_COST,95,70,1],[P_TEO,95,80,0],[P_BUE,70,60,0],[P_ARC,80,70,0]].forEach(function(f,i){ if(i>=(S.fori||0)) return; var c=f[0], y=Y(c[0],c[1])+.9; G.tipo=1; G.scatola(c[0],y-1.4,c[1],f[1]*1.9,2,f[2]*1.9,f[3]?0:.2,'#e6d8b8'); }); var cc=P_COST; colonna(G,cc[0],cc[1],3.2,36,'#7a3f55'); G.tipo=0; G.scatola(cc[0],Y(cc[0],cc[1])+40,cc[1],3,5,3,0,'#c9a24a'); }
   var dd=S.dens; if(S.grande&&S.mura&&S.dens){ var d0=S.dens; dd=function(x,z){ return bandaV(x,z)?d0(x,z)*.3:d0(x,z); }; if(S.anno<700) campi(G,{dens:function(x,z){ return bandaV(x,z)?.62:0; },x0:-6800,x1:600,z0:-4300,z1:3200,escludi:escl,seme:13}); }
   if(S.grande) moli(G,S.anno);
-  var n=0; if(S.dens){ n=tessuto(G,{dens:dd,x0:S.x0||-6900,x1:S.x1||800,z0:S.z0||-4000,z1:S.z1||2500,escludi:escl,seme:S.seme||5,passo:S.grande?64:(S.casa||30),grande:S.grande}); if(S.grande) strade(G,{dens:dd,x0:S.x0||-6900,x1:S.x1||800,z0:S.z0||-4000,z1:S.z1||2500,passo:64}); }
+  var n=0; if(S.dens){ n=tessuto(G,{dens:dd,x0:S.x0||-6900,x1:S.x1||800,z0:S.z0||-4000,z1:S.z1||2500,escludi:escl,seme:S.seme||5,passo:S.fine?32:S.grande?64:(S.casa||30),grande:S.grande,fine:S.fine}); if(S.grande) strade(G,{dens:dd,x0:S.x0||-6900,x1:S.x1||800,z0:S.z0||-4000,z1:S.z1||2500,passo:S.fine?32:64,larga:S.fine?6.5:11,soglia:S.fine?.5:null,col:S.fine?'#eadfbf':null}); }
   if(S.fuori) campi(G,{dens:function(x,z){ return ((x<muroX(z)-70&&x>-6800&&z>-4300&&z<3200)||(oltreCorno(x,z)&&z>-4300&&!dSycae(x,z,1)))?.5:0; },x0:-6800,x1:600,z0:-4300,z1:3200,escludi:escl,seme:11});
   if(S.campi) campi(G,{dens:S.campi,x0:-5000,x1:600,z0:-4200,z1:2500,escludi:escl,seme:S.seme||5});
   if(S.ippo){ ip=ippodromo(G,{cavalli:S.anno>=330}); }
@@ -358,5 +361,38 @@ Q.f330=function(){ window.KSOFIA=5; return citta({grande:true,anno:330,dens:dCos
 Q.f450=function(){ window.KSOFIA=5; return citta({grande:true,fuori:true,anno:450,dens:dV(.97,.5),mura:'teodosio',fori:4,ippo:true,palazzo:true,sofia:1,acq:true,barche:90,alberi:90,mare:true,seme:6,vista:VG(-2200,-250,5400),luce:{sole:[-.5,.5,.6]}}); };
 Q.f537=function(){ window.KSOFIA=5; return citta({grande:true,fuori:true,anno:537,dens:dV(.97,.5),mura:'teodosio',fori:4,ippo:true,palazzo:true,sofia:2,irene:true,acq:true,cisterne:true,apostoli:true,barche:90,alberi:90,mare:true,seme:6,vista:VG(-1500,-250,4600),luce:{sole:[-.5,.5,.6]}}); };
 Q.f750=function(){ window.KSOFIA=5; return citta({grande:true,fuori:true,anno:750,dens:dSvuota,campi:dCampiVuoti,mura:'teodosio',fori:4,ippo:true,palazzo:true,sofia:2,irene:true,acq:true,cisterne:true,apostoli:true,barche:14,alberi:260,mare:true,seme:7,secco:.35,vista:VG(-2200,-250,5400),luce:{sole:[-.5,.5,.6]}}); };
+
+/* ---- extra delle vedute ---- */
+function sfera(G,x,y,z,r,col){ G.geo(new T.SphereGeometry(1,10,7),new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeScale(r,r*.8,r)),col); }
+function rogo(G,x,y,z,r,fumo){ var tp=G.tipo; G.tipo=0; [['#ff7a14',1.25,2.2,[3.6,1.3,.25],0,0],['#ffb62e',.8,1.8,[3.8,2.6,.6],.6,.45],['#ff5a0c',.75,1.5,[3.2,.9,.12],-.6,-.4]].forEach(function(q){ G.cilindro(x+q[4]*r,y,z+q[5]*r,r*q[1],r*q[2],q[3],9,r*q[1]*.08); });
+  var n=fumo||4, j; for(j=0;j<n;j++){ var t=j/n, g=.11+.12*t; sfera(G,x+r*(1.3+j*1.1),y+r*(1.7+j*.55),z-r*(.5+j*.4),r*(.65+j*.35),[g*1.05,g*.95,g*.85]); } G.tipo=tp; }
+function fuochi532(G){ var pp=[[30,-5,46,5],[-90,60,30,4],[-20,-120,32,4],[120,90,28,4],[-150,-40,24,3],[60,-150,24,3]]; pp.forEach(function(q){ rogo(G,q[0],Y(q[0],q[1])+14,q[1],q[2],q[3]); });
+  var ci=P_IPPO; rogo(G,ci[0]+70,Y(ci[0],ci[1])+14,ci[1]-40,28,4); rogo(G,ci[0]-90,Y(ci[0],ci[1])+14,ci[1]+50,24,3); }
+function crolli447(G){ var R=dado(47), k; [[250,650],[900,1250],[1500,1950],[2300,2750],[3000,3400],[3700,4100],[4400,4700],[5000,5400]].forEach(function(r){ sulpoli(MURA,function(p,d,s){ if(s<r[0]||s>r[1]) return; G.tipo=1; for(var i=0;i<3;i++) G.scatola(p[0]+(R()-.5)*40,Y(p[0],p[1])-1,p[1]+(R()-.5)*40,40+R()*30,12+R()*10,32+R()*20,R()*3,['#a47c58','#946e4c','#b8946c'][i]); },30); }); G.tipo=0; }
+function catena717(G,navi_){ var a=LL(41.0158,28.9775), b=LL(41.0252,28.9745), n=26, k; G.tipo=6; for(k=0;k<=n;k++){ var t=k/n, x=a[0]+(b[0]-a[0])*t, z=a[1]+(b[1]-a[1])*t; G.scatola(x,.2,z,28,9,28,0,'#5a3a20'); } G.tipo=0; }
+var MARE_V=[[340,520],[640,360],[500,420],[460,480],[600,400],[560,460],[520,380],[600,460],[600,300],[520,460],[380,500],[420,500],[560,360],[640,440],[500,500],[440,440],[540,420],[540,500]];      // punti di mare nel riquadro della veduta (cdb/p4.mjs)
+function navi717(G,fiamme){ var pp=MARE_V.map(function(q,i){ return [q[0],q[1],1.5+(i%3)*.25]; }); navi(G,pp,'#6b4a2c'); if(fiamme) pp.slice(0,11).forEach(function(q){ rogo(G,q[0],10,q[1],11,3); }); }
+function flotta626(G){ navi(G,MARE_V.slice(3,15).map(function(q,i){ return [q[0],q[1],1.1+(i%3)*.2]; }),'#8a5a3a'); }
+function peste542(G){ var R=dado(42), k; G.tipo=3; for(k=0;k<16;k++){ var t=k/16, x=muroX(-2000+t*4200)-120-R()*150, z=-2000+t*4200+(R()-.5)*60; if(PLC.d(x,z)<60) continue; var y=Y(x,z)+.6, w=34+R()*20, p=16+R()*14; G.quad([x-w/2,y,z-p/2],[x-w/2,y,z+p/2],[x+w/2,y,z+p/2],[x+w/2,y,z-p/2],'#5b4a34'); G.quad([x+w/2,y,z-p/2],[x+w/2,y,z+p/2],[x-w/2,y,z+p/2],[x-w/2,y,z-p/2],'#5b4a34'); }
+  [[-760,-1960],[-520,-1790],[-330,-1860],[-640,-2080]].forEach(function(q){ torre(G,q[0],q[1],0,24,52,'#cdbb94',null); G.tipo=0; G.scatola(q[0],Y(q[0],q[1])+50,q[1],24,2,24,0,'#4a3a2a'); }); G.tipo=0; }
+function accampamentiNeve(G){ var k; for(k=0;k<7;k++){ var z=-2300+k*430, x=muroX(z)-480+(k%2)*140; accampamento(G,[x,z],6,[330,300],'#f0f2f4','#2f7a4a'); } }
+/* ================= LA VEDUTA FISSA (23 dicembre 2026, sera): una camera sola per tutti i quadri ================= */
+var VC={cx:-60,cz:-10,w:1300,el:37,y:0,D:6000}, LUCEC={sole:[-.5,.5,.6]};
+var VCV={cx:-60,cz:0,w:900,el:38,y:0,D:6000};
+function veduta(S,v){ window.KSOFIA=3.6; var ex=window.VCAM_X; if(ex) VC=ex; var r=citta(Object.assign({grande:true,vista:v?VCV:VC,luce:LUCEC,seme:6,ippo:true},S)); if(v){ r.L=810; r.A=1080; } return r; }
+var CORE={fine:true,x0:-1500,x1:1300,z0:-1200,z1:1100,mare:true,palazzo:true,ippo:true,barche:30,alberi:50};
+var STATO={
+  g324:{anno:324,mese:0,dens:dBis,verde:'#a8ad6b'},
+  g330:{anno:330,dens:dCost,fori:1,muroCost:true,mese:5,extra:cantieri330},
+  g450:{anno:450,dens:dV(.97,.5),fori:4,sofia:1},
+  g532:{anno:532,dens:dV(.97,.5),fori:4,sofia:1,extra:fuochi532},
+  g537:{anno:537,dens:dV(.97,.5),fori:4,sofia:2,irene:true,cisterne:true,apostoli:true},
+  g626:{anno:626,dens:dV(.9,.45),fori:4,sofia:2,irene:true,cisterne:true,apostoli:true,barche:12,extra:flotta626},
+  g717a:{anno:717,dens:dSvuota,campi:dCampiVuoti,fori:4,sofia:2,irene:true,cisterne:true,apostoli:true,barche:0,alberi:120,secco:.2,extra:function(G){ navi717(G,true); }},
+  g717b:{anno:717,neve:true,dens:dSvuota,campi:dCampiVuoti,fori:4,sofia:2,irene:true,cisterne:true,apostoli:true,barche:0,alberi:120,secco:.2,extra:function(G){ navi717(G,false); }},
+  g750:{anno:750,dens:dSvuota,campi:dCampiVuoti,fori:4,sofia:2,irene:true,cisterne:true,apostoli:true,barche:14,alberi:200,secco:.35}
+};
+Object.keys(STATO).forEach(function(k){ STATO[k]=Object.assign({},CORE,STATO[k]); });
+Object.keys(STATO).forEach(function(k){ Q[k]=function(){ return veduta(STATO[k]); }; Q[k+'_v']=function(){ return veduta(STATO[k],true); }; });
 PL.opere.costantinopoli={quadri:Q};
 })();

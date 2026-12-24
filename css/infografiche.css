@@ -2137,7 +2137,7 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 }
 
 /* Le mura di Roma. Solo il dialogo di questa infografica e di «San Pietro, storia di un luogo» cambia disposizione. */
-.ig-mura .ig-palco,.ig-sanpietro .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
+.ig-mura .ig-palco,.ig-artu .ig-palco,.ig-costantinopoli .ig-palco,.ig-sanpietro .ig-palco{background:radial-gradient(ellipse at 42% 34%,#fcf9ef,#f4ecdb 72%,#eadcc7)}
 .ig-mu text{fill:#342922;font-family:var(--serif);font-weight:500}
 .ig-mu .ig-mu-titolo,.ig-mu .ig-mu-nome,.ig-mu .ig-mu-misura{font-weight:600;fill:#742030}
 .ig-mu .ig-mu-carta,.ig-mu .ig-mu-fiume,.ig-mu .ig-mu-roma,.ig-mu .ig-mu-numero{paint-order:stroke;stroke:#f9f4e8;stroke-width:3px;stroke-linejoin:round;font-weight:600}
@@ -2147,32 +2147,32 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-mu .ig-mu-nota{font-style:italic;fill:#54463b}
 .ig-mu-postilla{font:500 16px/1.26 var(--serif);color:#553e30;padding:8px 0 2px}
 .ig-mu-riserva{font-style:italic}
-.ig-mura .ig-frase-anno,.ig-sanpietro .ig-frase-anno{max-width:none}
+.ig-mura .ig-frase-anno,.ig-artu .ig-frase-anno,.ig-costantinopoli .ig-frase-anno,.ig-sanpietro .ig-frase-anno{max-width:none}
 @media(min-width:961px) and (min-height:601px){
-  .ig-finestra.ig-mura,.ig-finestra.ig-sanpietro{width:min(1360px,96vw);height:min(880px,94dvh)}
-  .ig-mura .ig-corpo,.ig-sanpietro .ig-corpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,420px);grid-template-rows:auto minmax(0,1fr);height:100%;box-sizing:border-box;column-gap:22px;padding:0 20px 16px}
-  .ig-mura .ig-testa,.ig-sanpietro .ig-testa{grid-column:1/3;grid-row:1;margin:0 -20px 14px}
-  .ig-mura .ig-palco,.ig-sanpietro .ig-palco{grid-column:1;grid-row:2;height:auto;min-height:0}
-  .ig-mura .ig-lato,.ig-sanpietro .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0}
-  .ig-mura .ig-lato>*,.ig-sanpietro .ig-lato>*{flex:none}
-  .ig-mura .ig-frase,.ig-sanpietro .ig-frase{flex-direction:column;gap:6px;margin:12px 0;font-size:21px}
-  .ig-mura .ig-comandi,.ig-sanpietro .ig-comandi{gap:4px;position:static;flex-wrap:wrap;justify-content:space-between}
-  .ig-mura .ig-b.ig-b-testo,.ig-sanpietro .ig-b.ig-b-testo{padding-inline:6px;min-width:0;font-size:13px}
-  .ig-mura .ig-comandi .ig-scorri,.ig-sanpietro .ig-comandi .ig-scorri{flex-basis:100%;order:-1;margin:0 6px}
-  .ig-mura .ig-mu-postilla,.ig-sanpietro .ig-mu-postilla{font-size:18px;border-bottom:1px solid var(--ig-riga);padding-bottom:12px}
-  .ig-mura .ig-fonte,.ig-sanpietro .ig-fonte{font-size:12.6px;line-height:1.34}
+  .ig-finestra.ig-mura,.ig-finestra.ig-artu,.ig-finestra.ig-costantinopoli,.ig-finestra.ig-sanpietro{width:min(1360px,96vw);height:min(880px,94dvh)}
+  .ig-mura .ig-corpo,.ig-artu .ig-corpo,.ig-costantinopoli .ig-corpo,.ig-sanpietro .ig-corpo{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,420px);grid-template-rows:auto minmax(0,1fr);height:100%;box-sizing:border-box;column-gap:22px;padding:0 20px 16px}
+  .ig-mura .ig-testa,.ig-artu .ig-testa,.ig-costantinopoli .ig-testa,.ig-sanpietro .ig-testa{grid-column:1/3;grid-row:1;margin:0 -20px 14px}
+  .ig-mura .ig-palco,.ig-artu .ig-palco,.ig-costantinopoli .ig-palco,.ig-sanpietro .ig-palco{grid-column:1;grid-row:2;height:auto;min-height:0}
+  .ig-mura .ig-lato,.ig-artu .ig-lato,.ig-costantinopoli .ig-lato,.ig-sanpietro .ig-lato{grid-column:2;grid-row:2;overflow:auto;min-height:0}
+  .ig-mura .ig-lato>*,.ig-artu .ig-lato>*,.ig-costantinopoli .ig-lato>*,.ig-sanpietro .ig-lato>*{flex:none}
+  .ig-mura .ig-frase,.ig-artu .ig-frase,.ig-costantinopoli .ig-frase,.ig-sanpietro .ig-frase{flex-direction:column;gap:6px;margin:12px 0;font-size:21px}
+  .ig-mura .ig-comandi,.ig-artu .ig-comandi,.ig-costantinopoli .ig-comandi,.ig-sanpietro .ig-comandi{gap:4px;position:static;flex-wrap:wrap;justify-content:space-between}
+  .ig-mura .ig-b.ig-b-testo,.ig-artu .ig-b.ig-b-testo,.ig-costantinopoli .ig-b.ig-b-testo,.ig-sanpietro .ig-b.ig-b-testo{padding-inline:6px;min-width:0;font-size:13px}
+  .ig-mura .ig-comandi .ig-scorri,.ig-artu .ig-comandi .ig-scorri,.ig-costantinopoli .ig-comandi .ig-scorri,.ig-sanpietro .ig-comandi .ig-scorri{flex-basis:100%;order:-1;margin:0 6px}
+  .ig-mura .ig-mu-postilla,.ig-artu .ig-mu-postilla,.ig-costantinopoli .ig-mu-postilla,.ig-sanpietro .ig-mu-postilla{font-size:18px;border-bottom:1px solid var(--ig-riga);padding-bottom:12px}
+  .ig-mura .ig-fonte,.ig-artu .ig-fonte,.ig-costantinopoli .ig-fonte,.ig-sanpietro .ig-fonte{font-size:12.6px;line-height:1.34}
 }
 @media(max-width:600px){
-  .ig-mura:not(.ig-fermo) .ig-palco,.ig-sanpietro:not(.ig-fermo) .ig-palco{height:clamp(285px,min(88vw,calc(100dvh - 286px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))),420px)}
-  .ig-mura .ig-frase,.ig-sanpietro .ig-frase{min-height:0}
-  .ig-mura .ig-fonte,.ig-sanpietro .ig-fonte{margin-top:7px}
+  .ig-mura:not(.ig-fermo) .ig-palco,.ig-artu:not(.ig-fermo) .ig-palco,.ig-costantinopoli:not(.ig-fermo) .ig-palco,.ig-sanpietro:not(.ig-fermo) .ig-palco{height:clamp(285px,min(88vw,calc(100dvh - 286px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))),420px)}
+  .ig-mura .ig-frase,.ig-artu .ig-frase,.ig-costantinopoli .ig-frase,.ig-sanpietro .ig-frase{min-height:0}
+  .ig-mura .ig-fonte,.ig-artu .ig-fonte,.ig-costantinopoli .ig-fonte,.ig-sanpietro .ig-fonte{margin-top:7px}
 }
 @media(max-height:500px) and (min-width:601px){
-  .ig-mura .ig-frase,.ig-sanpietro .ig-frase{min-height:0;font-size:15.5px}
-  .ig-mura .ig-mu-postilla,.ig-sanpietro .ig-mu-postilla{font-size:15px}
+  .ig-mura .ig-frase,.ig-artu .ig-frase,.ig-costantinopoli .ig-frase,.ig-sanpietro .ig-frase{min-height:0;font-size:15.5px}
+  .ig-mura .ig-mu-postilla,.ig-artu .ig-mu-postilla,.ig-costantinopoli .ig-mu-postilla,.ig-sanpietro .ig-mu-postilla{font-size:15px}
 }
 @media(max-width:600px) and (max-height:650px){
-  .ig-mura .ig-comandi .ig-tacca,.ig-sanpietro .ig-comandi .ig-tacca{width:7px;margin-left:-3.5px}
+  .ig-mura .ig-comandi .ig-tacca,.ig-artu .ig-comandi .ig-tacca,.ig-costantinopoli .ig-comandi .ig-tacca,.ig-sanpietro .ig-comandi .ig-tacca{width:7px;margin-left:-3.5px}
   .ig-mura .ig-comandi .ig-tacca::before,.ig-sanpietro .ig-comandi .ig-tacca::before{left:2.5px}
   .ig-mura .ig-comandi .ig-tacca[aria-current]::before,.ig-sanpietro .ig-comandi .ig-tacca[aria-current]::before{left:0}
 }
@@ -2949,18 +2949,7 @@ g.off{display:none}
 .ig-vg-nome{font-family:var(--ui);font-weight:800;letter-spacing:.06em}
 .ig-vg-citta{transition:opacity .6s}
 /* ---------- «Costantinopoli, la nuova Roma» (23 dicembre 2026) */
-.ig-ks-ec{fill:#FBF6EB;fill-opacity:.94;stroke:#D9CBB0;stroke-width:1}
-.ig-ks-ett{font-family:var(--ui);font-weight:600;fill:#4A3B2E}
-.ig-ks-guida{stroke:#6B5430;stroke-width:1.5;stroke-linecap:round;fill:none;opacity:.9}
-.ig-ks-punto{fill:#FBF6EB;stroke:#6B5430;stroke-width:1.5}
-.ig-ks-roma{fill:#B5703F;fill-opacity:.55;stroke:#8A5230;stroke-width:1}
-.ig-ks-cost{fill:#5B6FA6;fill-opacity:.85;stroke:#3F507E;stroke-width:1}
-.ig-ks-fil{font-family:var(--ui);font-weight:700;fill:#8A5230}
-.ig-ks-filc{font-family:var(--ui);font-weight:700;fill:#3F507E}
-.ig-ks-marc{stroke:#6B5430;stroke-width:1.4;stroke-dasharray:3 2;opacity:.8}
 
-.ig-ks-pista{fill:#E6DCC4;stroke:#CDBF9F;stroke-width:1}
-.ig-ks-val{font-weight:600}
 /* «Artù: dalla storia alla leggenda» (23 dicembre 2026): classi .ig-ar- */
 .ig-ar-tcard{fill:#FBF6EB;fill-opacity:.93;stroke:#D9CBB0;stroke-width:1}
 .ig-ar-titolo{font-family:var(--serif);font-weight:700;fill:#4A3B2E}
@@ -2983,9 +2972,9 @@ g.off{display:none}
 @keyframes ig-ar-nebbia{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 .ig-ar-brilla{opacity:.15;animation:ig-ar-brilla 3.4s ease-in-out infinite}
 @keyframes ig-ar-brilla{0%,100%{opacity:.12}50%{opacity:.95}}
-.ig-artu .ig-cl-voce{margin-left:4px;color:#742030}
-.ig-artu .ig-cl-voce::after{content:"";display:block}
-.ig-artu .ig-cl-riserva{font-style:italic}
+.ig-artu .ig-cl-voce,.ig-costantinopoli .ig-cl-voce{margin-left:4px;color:#742030}
+.ig-artu .ig-cl-voce::after,.ig-costantinopoli .ig-cl-voce::after{content:"";display:block}
+.ig-artu .ig-cl-riserva,.ig-costantinopoli .ig-cl-riserva{font-style:italic}
 @media (prefers-reduced-motion:reduce){.ig-ar-velo,.ig-ar-brilla{animation:none}}
 .ig-ar-fin{filter:contrast(1.35) saturate(1.3) brightness(.92)}
 .ig-ar-fin path{stroke-opacity:1}
@@ -3005,3 +2994,114 @@ g.off{display:none}
 .ig-kt-et{font-family:var(--ui);font-weight:600;fill:#4A3B2E}
 .ig-kt-filo{stroke:#FBF6EB;stroke-width:1.6;fill:none}
 .ig-kt-pt{fill:#9A2F2A;stroke:#FBF6EB;stroke-width:1.5}
+
+/* ---------- guscio comune, giro grafico del 23 dicembre 2026 (proposte 1, 3 e 5 approvate dall'utente) ---------- */
+/* l'indice dei quadri */
+.ig-indice{margin:4px 0 0;min-width:0}
+.ig-ind-testa{display:flex;justify-content:space-between;align-items:baseline;padding:8px 6px 6px;font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
+.ig-ind-n{letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.ig-ind-lista{list-style:none;margin:0;padding:0;position:relative;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.ig-ind-lista::-webkit-scrollbar{display:none}
+.ig-ind-lista li{margin:0;padding:0;position:relative}
+.ig-ind-v{position:relative;display:grid;grid-template-columns:22px minmax(64px,31%) minmax(0,1fr);align-items:baseline;column-gap:6px;width:100%;margin:0;padding:6px 8px 6px 0;border:0;border-radius:7px;background:none;text-align:left;cursor:pointer;color:var(--muted);font-family:var(--serif);font-size:16px;line-height:1.18}
+.ig-ind-v i{position:relative;align-self:center;justify-self:center;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid #B9A98F;background:#fcfaf5;z-index:1}
+.ig-ind-lista li::before{content:"";position:absolute;left:10.2px;top:0;bottom:0;width:1.6px;background:#DDD2BD}
+.ig-ind-lista li:first-child::before{top:50%}.ig-ind-lista li:last-child::before{bottom:50%}
+.ig-ind-a{font-family:var(--cap);font-weight:600;font-size:12.5px;line-height:1.15;color:#7d6a50;letter-spacing:.01em}
+.ig-ind-a.uguale{opacity:0}
+.ig-ind-v.passata i{background:var(--porpora);border-color:var(--porpora)}
+.ig-ind-v[aria-current]{background:#F5EAD2;color:var(--ink);font-weight:600}
+.ig-ind-v[aria-current] i{width:13px;height:13px;border:3px solid var(--porpora);background:#fffdf7}
+.ig-ind-v[aria-current] .ig-ind-a{color:var(--porpora)}
+.ig-ind-v[aria-current] .ig-ind-a.uguale{opacity:1}
+.ig-ind-v:hover{color:var(--ink);background:#FAF3E4}.ig-ind-v[aria-current]:hover{background:#F5EAD2}
+.ig-ind-v:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+@media(min-width:961px) and (min-height:601px){
+  .ig-finestra:not(.ig-fermo) .ig-lato>.ig-indice{flex:1 1 0;min-height:168px;display:flex;flex-direction:column}
+  .ig-indice .ig-ind-lista{flex:1 1 0;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent);padding:12px 0 18px}
+}
+@media(min-width:601px) and (max-height:600px),(min-width:601px) and (max-width:960px){
+  .ig-ind-lista{max-height:148px}
+  .ig-ind-v{font-size:14.5px;padding-block:5px}
+}
+/* telefono in piedi: comandi fissi in basso, il testo scorre sopra; la riga dei quadri sta sopra il cursore */
+.ig-piedi .ig-corpo{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding-bottom:0}
+.ig-piedi .ig-corpo>*{flex:none}
+.ig-piedi .ig-corpo>.ig-lato{flex:1 0 auto}
+.ig-piedi .ig-lato .ig-comandi{order:9;position:sticky;top:auto;bottom:0;margin:auto calc(-12px - env(safe-area-inset-right,0px)) 0 calc(-12px - env(safe-area-inset-left,0px));padding:6px calc(12px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));background:#fffdf8;border-top:1px solid #E6DBC6;box-shadow:0 -10px 18px -14px rgba(58,34,20,.45);z-index:7}
+.ig-piedi .ig-fonte{margin-bottom:14px}
+.ig-piedi .ig-comandi .ig-indice{order:-2;flex:1 0 100%;margin:0 -12px 2px}
+.ig-piedi .ig-ind-testa{display:none}
+.ig-piedi .ig-ind-lista{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 12px;-webkit-overflow-scrolling:touch}
+.ig-piedi .ig-ind-lista li{flex:none}.ig-piedi .ig-ind-lista li::before{display:none}
+.ig-piedi .ig-ind-v{display:flex;align-items:center;gap:6px;width:auto;min-height:32px;padding:4px 11px;border:1px solid #E6DBC6;border-radius:16px;background:#fffefb;font-size:14.5px;white-space:nowrap}
+.ig-piedi .ig-ind-v i{display:none}
+.ig-piedi .ig-ind-a{font-size:12px}
+.ig-piedi .ig-ind-a.uguale{display:none}
+.ig-piedi .ig-ind-v.passata{color:var(--muted);border-color:#DCC9A0}
+.ig-piedi .ig-ind-v[aria-current]{background:var(--porpora);border-color:var(--porpora);color:#FFF9EC}
+.ig-piedi .ig-ind-v[aria-current] .ig-ind-a{color:#F4D492}
+.ig-piedi .ig-comandi .ig-scorri{height:40px}
+/* la targa unica: anno in Cinzel vino, titolo in Garamond, cartella crema larga quanto il testo */
+.ig-targa-t{font-family:var(--serif);font-weight:600;fill:#2A231D}
+.ig-cx-tcard{fill:#FFFCF3;fill-opacity:.96;stroke:#D9C79E}
+.ig-cx-titolo{font-weight:600;fill:#2A231D}
+/* i richiami nelle altre tappe */
+.ig-k-anche{margin:12px 0 0}
+.ig-k-anche-t{display:block;margin:0 0 6px;font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
+.ig-k-anche-f{display:flex;flex-wrap:wrap;gap:6px 8px}
+.ig-k-r{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 14px 5px 10px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font-family:var(--ui);text-align:left;cursor:pointer;max-width:100%}
+.ig-k-r:hover{border-color:var(--gold2);background:#FFF9EC}
+.ig-k-r:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ig-k-r svg{flex:none;width:22px;height:22px;color:var(--porpora)}
+.ig-k-r span{display:flex;flex-direction:column;min-width:0}
+.ig-k-r b{font-size:13.5px;font-weight:600;line-height:1.25;color:var(--porpora)}
+.ig-k-r small{font-size:12px;line-height:1.3;color:var(--muted)}
+/* il riquadro a misura sul telefono in piedi, dove la carta non arrivava in fondo */
+@media(max-width:600px){
+  .ig-piedi.ig-adrianopoli .ig-palco{height:clamp(300px,51dvh,430px)}
+  .ig-piedi.ig-catalaunici .ig-palco{height:clamp(300px,54dvh,460px)}
+  .ig-piedi.ig-capobon .ig-palco{height:clamp(300px,54dvh,450px)}
+  .ig-piedi.ig-governo .ig-palco{height:clamp(300px,50dvh,430px)}
+}
+.ig-bn-yp{fill:#FFFCF3;fill-opacity:.96;stroke:#D9C79E;stroke-width:1px}
+/* Artù e Costantinopoli sul modello di San Pietro: la postilla prende le regole di sopra */
+.ig-artu .ig-mu-riserva,.ig-costantinopoli .ig-mu-riserva{font-style:italic}
+/* 24 dicembre 2026: sul telefono coricato la riga dei bottoni era qualche punto più larga della colonna e «Fine» perdeva il bordo destro */
+@media (max-height:500px) and (min-width:601px){
+  .ig-finestra .ig-comandi{padding-right:5px;gap:2px}
+  .ig-finestra .ig-comandi .ig-b.ig-b-testo{padding:0 4px 0 2px;font-size:12px}
+  .ig-finestra .ig-comandi .ig-b.ig-b-testo.fine{padding:0 2px 0 4px}
+}
+.ig-kt-pcard{fill:#FBF6EB;fill-opacity:.94;stroke:#D9CBB0;stroke-width:1}
+.ig-kt-pmare{fill:#BFD9DA;fill-opacity:.8}
+.ig-kt-pb{fill:#B98B5E;stroke:#8A5F3A;stroke-width:.5;transition:fill .6s,opacity .6s}
+.ig-kt-pb.vuoto{fill:#DCE5C4;stroke:#9DAE74;stroke-dasharray:2 2;opacity:.85}
+.ig-kt-pb.fuoco{fill:#E0702A;stroke:#A8431A}
+.ig-kt-pbirsa{fill:#F1E6CE;stroke:#8A5F3A;stroke-width:1}
+.ig-kt-pporto{fill:#8FC1C6;stroke:#4E8A92;stroke-width:1}
+.ig-kt-pmura{stroke:#6B5430;stroke-width:2.2;fill:none;opacity:0;transition:opacity .6s}.ig-kt-pmura.vis{opacity:1}
+.ig-kt-pn{font-family:var(--ui);font-weight:700;fill:#6B5430}
+.ig-kt-ps{font-family:var(--ui);font-weight:700;fill:#4A3B2E}
+.ig-kt-pt2{font-family:var(--ui);font-weight:600;fill:#6B5430}
+.ig-kt-carta{fill:#EFE3C6}
+.ig-kt-chiave{font-family:var(--ui);font-weight:600;fill:#7A2332}
+.ig-kt-cap.vino,.ig-kt-xe.vino{fill:#7A2332}
+.ig-kt-xe{font-family:var(--ui);font-weight:600;fill:#4A3B2E}
+.ig-kt-xt{font-family:var(--ui);font-weight:700;fill:#8A5A2A;letter-spacing:.08em}
+.ig-kt-xf{stroke:#6B5430;stroke-width:1.2;fill:none}
+.ig-kt-xp{fill:#7A2332}
+.ig-kt-xcornice{fill:#F7EFD9;stroke:#D9CBB0;stroke-width:1}
+.ig-kt-xmare{fill:#A9CFD1;stroke:none}
+.ig-kt-xcontorno{stroke:#4E8A92;stroke-width:1.4}
+.ig-kt-xmuro{fill:none;stroke:#8A7A5E;stroke-width:2;stroke-dasharray:6 3}
+.ig-kt-xrico{stroke:#8A5F3A;stroke-width:3;stroke-linecap:round}
+.ig-kt-xisola{fill:#D8C79B;stroke:#8A5F3A;stroke-width:1.2}
+.ig-kt-xcasa{fill:#B7533A;stroke:#7A3A28;stroke-width:1}
+.ig-kt-xcol{fill:#F1E6CE;stroke:#8A5F3A;stroke-width:1}
+.ig-kt-xcat{stroke:#6B5430;stroke-width:2.4;stroke-dasharray:3 3}
+.ig-kt-xterra{fill:#D8C79B;stroke:#8A5F3A;stroke-width:1.2}
+.ig-kt-xl{fill:#F7EFD9;fill-opacity:.92;stroke:none}
+@media(max-width:600px){
+  .ig-cartagine:not(.ig-fermo) .ig-palco{height:clamp(300px,calc(100vh - 318px),600px);height:clamp(300px,calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),600px)}
+}

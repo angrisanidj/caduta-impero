@@ -260,3 +260,8 @@ Elenco trovato scorrendo `Category:Maps of Carthage (city)` (36 voci) con l'API 
 | `Mappa murale di Cartagine.jpg` | Davide Mauro | CC BY-SA 4.0 | 3024 x 4032 | fotografia di un pannello: non è un rilievo |
 
 Dichiarare in pagina: «disegno nostro da una pianta di <autore>, licenza <...>». **Buco aperto, ma ora con candidati.** Nessuno dei sei è una pianta della cinta teodosiana o della città romana a scala dichiarata.
+
+
+## Fonti aggiunte il 23 dicembre 2026 (rifacimento a veduta fissa)
+
+- Appiano, Libica 95 (mura: una sul mare, triple verso terra, 45 piedi, torri ogni 200 piedi), 96 (porti: ingresso di 70 piedi chiudibile con catene, isola dell’ammiraglio, ricoveri per 220 navi, colonne ioniche), 121 (molo di Scipione: 24 piedi in cima, il quadruplo alla base), 127 (Cothon rettangolare e circolare), 128 (tre vie dal foro a Birsa, case di sei piani). Letto nella traduzione di White, archive.org `romanhistoryofap01appi`, file in `src/prove/notte/ricerche-23/cart/`.

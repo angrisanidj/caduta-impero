@@ -2554,3 +2554,11 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - DOVE: sotto il testo di ogni tappa. Una sola: 271 (mura) e 312 (Ponte Milvio); due: 378 e 418; tre: 455; quattro: 546, che scorrono col dito o con le frecce.
 - CARTA DELL'IMPERO, 439-533: i Vandali ora sono giallo oro come nelle infografiche.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 302 (24 dicembre 2026, notte): Artù, Cartagine, Costantinopoli e una tappa sola per infografica
+
+- ARTÙ (tappa 409), COSTANTINOPOLI (tappa 330), CARTAGINE (tappa 439): guardare se il disegno è in linea con San Pietro e il Colosseo.
+- TAPPE: ogni infografica ha la scheda grande in una tappa sola; altrove c'è una riga piccola. L'elenco delle tappe scelte è nel resoconto: si cambia in un minuto.
+- INDICE: a destra del disegno (sul telefono, le pastiglie sotto) si salta a un quadro qualsiasi.
+- TELEFONO CORICATO: il bottone «Fine» non è più tagliato.
+- «RIDUCI MOVIMENTO»: chi l'ha acceso sul telefono o sul PC non apriva più le infografiche; ora le vede ferme, con l'elenco delle frasi.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.
