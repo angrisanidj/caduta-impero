@@ -2579,3 +2579,12 @@ Senza `?fermo=30` nell'indirizzo nulla cambia. Con il parametro, quando nessuno 
 - 800: basilica Emilia in rovina, edera sui muri, intonaco che cade sulle case.
 - DOMUS TIBERIANA: è cambiata poco, tornerà nel giro dopo.
 - NON PROVATI: iPhone e Android veri, Safari, Firefox.
+## Scheda 305 (24 dicembre 2026, mattina): infografiche, prime correzioni
+
+- NUMERI E DURATA: nella pagina ogni infografica dice quanto dura; «Come si abitava a Roma» è la 1 di 28.
+- MONETE: gli ultimi quadri spiegano perché il solido d'oro sopravvive all'Occidente.
+- PONTE MILVIO: ponte che cede, «in hoc signo vinces», nome di Costantino leggibile, quadro finale coi numeri.
+- ADRIANOPOLI e CAMPI CATALAUNICI: quadro finale coi numeri.
+- CHI GOVERNA L'OCCIDENTE: nomi più grandi, quattro carte alla fine.
+- CRISTIANESIMO: San Paolo fuori le mura; Curia nella legenda solo fino al 630.
+- NON PROVATI: iPhone e Android veri, Safari, Firefox.

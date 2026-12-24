@@ -21,6 +21,8 @@
 .ig-k-occh{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--oro-t)}
 .ig-k-testi b{font-family:var(--cap);font-size:15px;font-weight:600;color:var(--porpora);line-height:1.22}
 .ig-k-sotto{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.ig-k-dura{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.3;font-weight:600;color:var(--porpora);font-variant-numeric:lining-nums tabular-nums}
+.ig-k-dura svg{width:13px;height:13px;flex:none}
 .ig-k-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;min-height:30px}
 .ig-k-etic,.ig-k-conta{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-t)}
 .ig-k-frecce{display:flex;gap:8px;margin-left:auto}
@@ -2492,6 +2494,11 @@ rect.ig-bb-leg-r{stroke:rgba(0,0,0,.2)}
 .ig-mn-due circle{fill:#7A1F2B;stroke:#FFF8EA;stroke-width:2.5}
 .ig-mn-due-t{font-family:var(--ui);font-weight:700;fill:#FFF8EA}
 .ig-mn-linea{stroke:#6D7682}
+.ig-mn-oro{stroke:#B07E1A;stroke-width:3.4}
+.ig-mn-via{opacity:0;transition:opacity .4s}
+.ig-mn-imp{font-family:var(--ui);font-weight:700;fill:#FFF8EA}
+.ig-mn-fine{stroke:#6B1A26;stroke-width:2;stroke-dasharray:5 4}
+.ig-mn-fine-t{font-family:var(--ui);font-weight:700;fill:#6B1A26}
 .ig-mn-seg{opacity:0;transition:opacity .5s}
 .ig-mn-seg.vis{opacity:.8}
 .ig-mn-seg.ora{opacity:1}
@@ -3062,7 +3069,7 @@ g.off{display:none}
   .ig-piedi.ig-adrianopoli .ig-palco{height:clamp(300px,51dvh,430px)}
   .ig-piedi.ig-catalaunici .ig-palco{height:clamp(300px,54dvh,460px)}
   .ig-piedi.ig-capobon .ig-palco{height:clamp(300px,54dvh,450px)}
-  .ig-piedi.ig-governo .ig-palco{height:clamp(300px,50dvh,430px)}
+  .ig-piedi.ig-governo .ig-palco{height:clamp(300px,46dvh,392px)}
 }
 .ig-bn-yp{fill:#FFFCF3;fill-opacity:.96;stroke:#D9C79E;stroke-width:1px}
 /* Artù e Costantinopoli sul modello di San Pietro: la postilla prende le regole di sopra */
@@ -3105,3 +3112,27 @@ g.off{display:none}
 @media(max-width:600px){
   .ig-cartagine:not(.ig-fermo) .ig-palco{height:clamp(300px,calc(100vh - 318px),600px);height:clamp(300px,calc(100dvh - 318px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),600px)}
 }
+/* «Chi governa l'Occidente» come un atlante (24 dicembre 2026): tele sotto, nomi grandi e scuri con l'alone chiaro sopra */
+.ig-carta .ig-g-tela{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:8px}
+.ig-governo .ig-carta svg{position:absolute;left:0;top:0}
+.ig-g-scritta{font-family:var(--serif);font-weight:700;paint-order:stroke;stroke:#fdf8ea;stroke-opacity:.95;stroke-linejoin:round}
+.ig-g-filo{fill:none;stroke-linecap:round}
+.ig-g-nome{opacity:0;transition:opacity .4s ease}
+.ig-regni-f.vis .ig-g-nome{opacity:1}
+.ig-regni-f:not(.vis) .ig-g-nome{transition-delay:0s!important;transition-duration:.25s}
+.ig-g-citta text{font-family:var(--serif);font-style:italic;font-weight:600;fill:#33231b;paint-order:stroke;stroke:#fdf8ea;stroke-opacity:.95;stroke-linejoin:round}
+.ig-mini:not([data-fase="0"]) .solo395{display:none}
+.ig-governo .ig-mini-luce{fill:rgba(255,250,232,.5)}
+.ig-g-quarto{display:block;width:100%;height:auto;aspect-ratio:810/518;border-radius:6px;box-shadow:0 10px 22px -16px rgba(34,28,24,.7),0 0 0 1px rgba(34,28,24,.08)}
+.ig-governo .ig-pannello .ig-p-titolo{color:#5a4335;font-size:17px}
+.ig-governo .ig-chip{font-family:var(--serif);font-size:15.5px;font-weight:600;color:#33231b}
+.ig-governo .ig-chip i{width:15px;height:15px;margin-top:2px}
+.ig-governo .ig-legenda[hidden]{display:none}
+.ig-governo .ig-pannello.sotto{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;align-content:start;column-gap:14px;row-gap:8px}
+.ig-governo .ig-pannello.sotto .ig-legenda{grid-column:1/-1}
+.ig-governo .ig-q figcaption{font-family:var(--serif);font-size:14px;color:#5a4335}
+@media (max-width:760px),(max-height:480px){.ig-governo .ig-chip{font-size:14px}.ig-governo .ig-legenda.fitta .ig-chip{font-size:12.5px}.ig-governo .ig-q figcaption{font-size:12.5px}}
+/* Il trionfo del cristianesimo, 24 dicembre 2026: la voce della Curia esce dalla legenda nel 630; freccina per le chiese oltre il bordo */
+.ig-cr-leg{transition:opacity .6s,transform .6s}
+.ig-cr-leg.via{opacity:0}
+.ig-cr-fuori{fill:none;stroke:#573F75;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

@@ -1963,3 +1963,8 @@ Fonti di questo elenco: messaggi dei commit dal 26 novembre alle 12 al 27 alle 7
 | 1741 | MASSENZIO nell'800: lo stucco caduto non lascia ancora vedere il mattone (andrebbe col tipo LAN dello shader, come Sant'Adriano). |
 | 1742 | COSTO DEL SECONDO GIRO: al PC da mezzo a un millisecondo e mezzo in più nel Foro e nella città dell'800 (Foro 29,3 → 30,9 ms, triangoli da 1,63 a 1,80 milioni; piazza del 300 17,8 → 18,4, da 2,21 a 2,45 milioni), al limite dell'oscillazione; si somma a quello del primo giro (+1,5/+4 da vicino). Sul banco da telefono niente. Da riprendere nell'ottimizzazione finale: statue dell'attico della Giulia, colonne scanalate, persone in primo piano. |
 | 1743 | NON PROVATI: telefono vero, Safari, Firefox, «massima», notte per tutto il secondo giro. |
+| 1744 | CRISTIANESIMO: sulla pianta San Paolo e Sant'Agnese restano più vicini del vero (San Paolo dista circa 1,9 km da porta Ostiense); lo dicono la freccina e, nel quadro del 330, la scritta «più a sud». |
+| 1745 | MONETE: la curva dell'oro fra il 312 e il 1030 è una linea piatta al 97% (la fonte dà una forchetta, 95,5-98); i punti dell'XI secolo stanno a metà di ciascun regno, scelta nostra. |
+| 1746 | DURATE: misurate con la velocità normale sul PC; se la pagina rallenta l'infografica dura di più. Vanno riscritte a ogni cambio di tempi. |
+| 1747 | ANTEPRIME DELLE INFOGRAFICHE: ancora tutte diverse; il modello unico è stato mandato all'utente e aspetta il suo sì. |
+| 1748 | NON PROVATI: iPhone e Android veri, Safari, Firefox per questo giro. |
